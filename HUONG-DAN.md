@@ -48,7 +48,12 @@ Mở http://localhost:8130/dev. Ở đây tạo tài khoản thử, cộng trừ
 ## 7. Hình 3D
 Mỗi trò có một thư mục ở `assets/generated/<tên trò>/lop`. Mỗi tệp `.webp` là một lớp chuyển động. Cách dựng lại hình: xem `assets/generated/nguon/README.md`.
 
-Máy yếu hoặc chóng mặt: vào Tính năng, bật **Giảm chuyển động**.
+Hình bên trong trò (chip, mặt bàn, biểu tượng) nằm ở `assets/generated/trong/lop`, hình giao diện ở `assets/generated/giaodien/lop`.
+
+Máy yếu hoặc chóng mặt: vào Tính năng, bật **Giảm chuyển động**. Máy nào đã tắt hiệu ứng trong cài đặt hệ thống thì game tự bật sẵn mục này.
+
+## Ngôn ngữ
+Mặc định là tiếng Việt. Vào Tính năng, mục **Ngôn ngữ**, chọn English. Từ điển nằm ở `g/en.js`, mỗi dòng một câu; thêm chữ mới vào game thì thêm một dòng ở đó. Trang quản trị chỉ có tiếng Việt.
 
 ## 8. Gặp lỗi
 - **Cổng 8123 đang bận:** đã có một cửa sổ khác đang chạy game, tắt nó đi.

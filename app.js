@@ -1,5 +1,5 @@
 const $ = id => document.getElementById(id);
-let w = { free: 0, paid: 0, locked: 0, chip: 0, day: '', spun: '', streak: 0, fav: [], sound: true, calm: false, played: 0, log: [], live: {}, spins: 0, claims: {}, prog: {} };
+let w = { free: 0, paid: 0, locked: 0, chip: 0, day: '', spun: '', streak: 0, fav: [], sound: true, calm: !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches, played: 0, log: [], live: {}, spins: 0, claims: {}, prog: {} };
 try { Object.assign(w, JSON.parse(localStorage.getItem('omegavi'))); } catch {}
 const fmt = n => n.toLocaleString('vi-VN');
 // So ngau nhien deu trong [0, n)

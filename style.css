@@ -6,7 +6,6 @@ button:disabled{cursor:default}
 :focus-visible{outline:3px solid #fff;outline-offset:2px}
 .puff>*{filter:url(#puff)}
 #sky{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
-.bay{position:fixed;inset:auto 0 0;width:100%;height:70vh;z-index:-2}
 .bob{animation:bob 5s ease-in-out infinite}
 .glint{stroke-dasharray:60 14;animation:glint 3s linear infinite}
 main{max-width:760px;margin:auto;padding:12px 12px 190px}
