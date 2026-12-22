@@ -28,6 +28,7 @@ test('hinh ben trong tro co tep that', () => {
     const k = khoa(f, t); assert.ok(k.length >= 5, t); k.forEach(x => co(d + x));
   }
   for (const [, n] of doc('g/bay.js').matchAll(/phu3d\('(\w+)'\)/g)) co(n);
+  for (const [, id] of doc('g/luoi.js').split('LU_FISH = [')[1].split('];')[0].matchAll(/id: '(\w+)'/g)) co('lu' + id + 'b');
   for (const t of ['rong', 'ho']) for (const m of ['idle', 'joy', 'tear']) co('lh' + t + m);
   for (const [, n] of doc('g/trong.css').matchAll(/trong\/lop\/(\w+)\.webp/g)) co(n);
 });

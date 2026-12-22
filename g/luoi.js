@@ -233,20 +233,40 @@ function luImg(draw, k, x = 0, y = 0) {
   draw(c);
   return e;
 }
+// Manh ca 3D (dung tu hinh ve o tren); chua tai xong thi tam dung hinh ve
+const LU_ANH = {};
+function luTai() {
+  if (typeof Image === 'undefined' || LU_ANH.com) return;
+  for (const { id } of LU_FISH) {
+    const a = LU_ART[id];
+    LU_ANH[id] = Object.fromEntries(['b', ...a.parts.map((_, i) => 'p' + i), ...(a.seg ? ['s'] : []), ...(a.tail ? ['t'] : [])].map(m => {
+      const i = new Image();
+      i.onload = () => { if (lu && lu.W) lu.sprites[id] = luSprite(id, LU_FISH.find(f => f.id === id).len * lu.s / 100 * lu.d); };
+      i.src = `assets/generated/trong/lop/lu${id}${m}.webp`;
+      return [m, i];
+    }));
+  }
+}
+const lu3d = (id, m, ve) => c => { const i = LU_ANH[id]?.[m]; i?.naturalWidth ? c.drawImage(i, -78, -78, 156, 156) : ve(c); };
 const luSprite = (id, k) => {
   const a = LU_ART[id];
-  return { body: luImg(a.body, k), parts: a.parts.map(p => ({ ...p, img: luImg(p.d, k) })), seg: a.seg && luImg(a.seg, k), tail: a.tail && luImg(a.tail, k) };
+  return { body: luImg(lu3d(id, 'b', a.body), k), parts: a.parts.map((p, i) => ({ ...p, img: luImg(lu3d(id, 'p' + i, p.d), k) })), seg: a.seg && luImg(lu3d(id, 's', a.seg), k), tail: a.tail && luImg(lu3d(id, 't', a.tail), k) };
 };
 // Anh nho cho bang he so
 function luThumb(f) {
+  luTai();
   const e = document.createElement('canvas'); e.width = 112; e.height = 80;
   const c = e.getContext('2d'), a = LU_ART[f.id];
-  c.translate(58, 40); c.scale(.7, .7);
-  for (const p of a.parts) {
-    const one = () => { c.save(); c.translate(p.x, p.y); p.d(c); c.restore(); };
-    p.mirror ? luBoth(c, one) : one();
-  }
-  a.body(c);
+  const ve = () => {
+    c.setTransform(.7, 0, 0, .7, 58, 40); c.clearRect(-100, -100, 200, 200);
+    a.parts.forEach((p, i) => {
+      const one = () => { c.save(); c.translate(p.x, p.y); lu3d(f.id, 'p' + i, p.d)(c); c.restore(); };
+      p.mirror ? luBoth(c, one) : one();
+    });
+    lu3d(f.id, 'b', a.body)(c);
+  };
+  ve();
+  for (const i of Object.values(LU_ANH[f.id] || {})) if (!i.complete) i.addEventListener('load', ve);
   return e;
 }
 
@@ -567,6 +587,7 @@ function luHud() {
   $('lu-haul').disabled = !(L && L.shots);
 }
 function luSize() {
+  luTai();
   const e = $('lu-cv'), W = e.clientWidth, H = e.clientHeight, d = Math.min(devicePixelRatio || 1, 2);
   if (!W || !H || (W === lu.W && H === lu.H && d === lu.d)) return;
   const fx = W / (lu.W || W), fy = H / (lu.H || H);
