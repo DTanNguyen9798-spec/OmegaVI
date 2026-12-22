@@ -1,0 +1,58 @@
+# Hướng dẫn chạy OmegaVI
+
+Dành cho máy Windows, thư mục `D:\Code\OMEGAVI`. Cần Node 24 trở lên (gõ `node -v` để xem).
+
+## 1. Lấy bản mới nhất
+Mở PowerShell:
+```
+cd D:\Code\OMEGAVI
+git fetch origin
+git switch claude/omegavi-ban-local-kiayj2
+git pull
+```
+Nếu Git báo có tệp sửa dở, đừng xóa: chụp thông báo lại rồi hỏi.
+
+## 2. Tạo tài khoản quản trị (chỉ làm một lần)
+```
+node server.js --tao-admin quantri
+```
+Máy hỏi mật khẩu, ít nhất 10 ký tự. Quên mật khẩu thì chạy lại lệnh này để đặt lại.
+
+## 3. Chạy game
+```
+node server.js
+```
+Giữ cửa sổ này mở, rồi vào:
+- Sảnh game: http://localhost:8123
+- Quản trị: http://localhost:8123/admin.html
+
+Tắt game: bấm `Ctrl + C` trong cửa sổ đó.
+
+## 4. Trang quản trị làm được gì
+- Thêm, sửa, tắt khuyến mãi và mã quà.
+- Bật hoặc tạm đóng từng trò.
+- Khóa người chơi, cộng trừ chip (phải ghi lý do, có nhật ký).
+
+## 5. Sao lưu
+```
+node server.js --sao-luu
+```
+Bản sao nằm trong `data\sao-luu`. Chép nó sang ổ khác hoặc USB. Thư mục `data` không lên GitHub, nên mất máy là mất dữ liệu nếu chưa chép.
+
+## 6. Công cụ Dev (để thử trò)
+```
+node dev.js
+```
+Mở http://localhost:8130/dev. Ở đây tạo tài khoản thử, cộng trừ chip, chọn sẵn kết quả ván kế. Dữ liệu thử nằm riêng, không đụng người chơi thật.
+
+## 7. Hình 3D
+Mỗi trò có một thư mục ở `assets/generated/<tên trò>/lop`. Mỗi tệp `.webp` là một lớp chuyển động. Cách dựng lại hình: xem `assets/generated/nguon/README.md`.
+
+Máy yếu hoặc chóng mặt: vào Tính năng, bật **Giảm chuyển động**.
+
+## 8. Gặp lỗi
+- **Cổng 8123 đang bận:** đã có một cửa sổ khác đang chạy game, tắt nó đi.
+- **Vào trang không thấy hình mới:** bấm `Ctrl + F5`.
+- **Kiểm tra toàn bộ:** `node --test`, dòng `fail 0` là ổn.
+
+Điểm và chip chỉ để chơi trong game: không nạp, không rút, không đổi thưởng.

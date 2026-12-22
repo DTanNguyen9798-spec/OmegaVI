@@ -49,10 +49,5 @@ const ART = {
 };
 // Do trang tri hai ben cho o game rong gap doi
 const WIDE = `<svg class="wide" viewBox="0 0 330 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${coin(26, 52, 15, -25) + coin(58, 98, 20, 12) + coin(20, 118, 13, -8) + coin(84, 34, 10, 30) + coin(302, 58, 17, 22) + coin(270, 100, 20, -14) + coin(312, 116, 13, 10) + coin(246, 32, 10, -30) + spark(52, 26, 10) + spark(92, 74, 7) + spark(282, 26, 10) + spark(238, 76, 7)}</svg>`;
-const ICON = {
-  gift: puff('<rect x="10" y="28" width="44" height="30" rx="5" fill="#ff3f6c"/><rect x="6" y="19" width="52" height="13" rx="4" fill="#ff6d8d"/><path d="M27 19h10v39H27Z" fill="#ffc62e"/><path d="M32 19Q10 18 16 8T32 19Q54 18 48 8T32 19Z" fill="#ffc62e"/>'),
-  wheel: puff('<circle cx="32" cy="32" r="27" fill="#ffc62e"/>') + [0, 1, 2, 3, 4, 5].map(i => `<path d="M32 32V10A22 22 0 0 1 51 21Z" transform="rotate(${i * 60} 32 32)" fill="${['#ff3f6c', '#fff4dc', '#7a35e8', '#2fe08a', '#fff4dc', '#17a5f0'][i]}"/>`).join('') + puff('<circle cx="32" cy="32" r="7" fill="#ffd95e"/>'),
-  chip: coin(24, 44, 17) + coin(36, 32, 17, -10) + coin(30, 19, 17, 5),
-  gear: puff('<path d="M27 5h10l2 8 6 3 8-4 6 8-6 6v7l6 6-6 9-8-4-6 3-2 8H27l-2-8-6-3-8 4-6-9 6-6v-7l-6-6 6-8 8 4 6-3Z" fill="#c4b5f5"/>') + '<circle cx="32" cy="30" r="8" fill="#2c1163"/>',
-};
-document.querySelectorAll('[data-ic]').forEach(e => e.insertAdjacentHTML('afterbegin', `<svg viewBox="0 0 64 64" aria-hidden="true">${ICON[e.dataset.ic]}</svg>`));
+const ICON = { gift: 'qua', wheel: 'banh', chip: 'chip', gear: 'rang' };
+document.querySelectorAll('[data-ic]').forEach(e => e.insertAdjacentHTML('afterbegin', `<img src="assets/generated/giaodien/lop/${ICON[e.dataset.ic]}.webp" alt="" draggable="false">`));

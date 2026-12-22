@@ -1,9 +1,28 @@
 // Hinh 3D nhieu lop cho o tro choi. Moi lop: [ten tep, kieu chuyen dong, tam xoay, goc]. Tro chua co hinh 3D thi dung SVG trong art.js.
-// Kieu: nen, xoe (bai dap xuong roi xoe), roi (roi xuong nay len), noi (lo lung ca lop), dua (dung dua), lac (rung lac), quay (xoay tron), bung (toe ra tu tam), lap (nhap nhay)
+// Kieu: nen, xoe (bai dap xuong roi xoe), roi (roi xuong nay len), noi (lo lung ca lop), dua (dung dua), lac (rung lac), quay (xoay tron), bung (toe ra tu tam), lap (nhap nhay), nhay, up (nap up xuong roi mo), dam (hai ben lao vao nhau), song, luon, boi, quaynguoc
 const ANH = {
   tienlen: [['nen', 'nen'], ['den1', 'dua', '7% -8%'], ['den2', 'dua', '93% -8%'], ['bich', 'xoe', '50% 80%', 39], ['chuon', 'xoe', '50% 80%', 13], ['ro', 'xoe', '50% 80%', -13], ['co', 'xoe', '50% 80%', -39], ['tien', 'noi'], ['tia', 'bung', '50% 74%']],
   phom: [['nen', 'nen'], ['9s', 'xoe', '34% 72%', 16], ['9c', 'xoe', '34% 72%', 0], ['9d', 'xoe', '34% 72%', -16], ['5h', 'xoe', '66% 82%', 18], ['6h', 'xoe', '66% 82%', 0], ['7h', 'xoe', '66% 82%', -18], ['tien', 'noi'], ['canhbay', 'bung', '50% 60%'], ['dom', 'lap']],
   poker: [['nen', 'nen'], ['gem', 'lac', '50% 22%'], ['10s', 'xoe', '50% 90%', 40], ['js', 'xoe', '50% 90%', 20], ['qs', 'xoe', '50% 90%', 0], ['ks', 'xoe', '50% 90%', -20], ['as', 'xoe', '50% 90%', -40], ['bay', 'noi'], ['bui', 'bung', '50% 60%']],
+  taixiu: [['nen', 'nen'], ['x1', 'roi', '40% 60%'], ['x3', 'roi', '61% 60%'], ['x2', 'roi', '50% 50%'], ['bay', 'noi'], ['tia', 'bung', '50% 68%']],
+  caothap: [['nen', 'nen'], ['ks', 'xoe', '47% 78%', 14], ['9d', 'xoe', '57% 82%', -14], ['len', 'nhay', '30% 42%'], ['xuong', 'nhay', '70% 44%'], ['bay', 'noi'], ['bui', 'lap']],
+  xidach: [['nen', 'nen'], ['as', 'xoe', '50% 80%', 17], ['kh', 'xoe', '50% 80%', -17], ['vuong', 'lac', '50% 24%'], ['bay', 'noi'], ['bui', 'lap']],
+  baucua: [['nen', 'nen'], ['bau', 'lac', '50% 40%'], ['x1', 'roi', '30% 63%'], ['x2', 'roi', '70% 63%'], ['x3', 'roi', '50% 44%'], ['bay', 'noi'], ['tia', 'bung', '50% 68%']],
+  xocdia: [['nen', 'nen'], ['q4', 'roi', '52% 66%'], ['q1', 'roi', '36% 68%'], ['q3', 'roi', '64% 68%'], ['q2', 'roi', '50% 68%'], ['bat', 'up', '52% 42%'], ['bay', 'noi'], ['tia', 'bung', '50% 68%']],
+  sicbo: [['nen', 'nen'], ['x1', 'roi', '40% 55%'], ['x2', 'roi', '60% 55%'], ['x3', 'roi', '50% 41%'], ['bay', 'noi'], ['bui', 'lap']],
+  hainhip: [['nen', 'nen'], ['set', 'lac', '50% 28%'], ['x1', 'roi', '20% 65%'], ['x2', 'roi', '36% 52%'], ['x3', 'roi', '39% 69%'], ['x4', 'roi', '80% 65%'], ['x5', 'roi', '64% 52%'], ['x6', 'roi', '61% 69%'], ['bay', 'noi'], ['tia', 'bung', '50% 72%']],
+  baccarat: [['nen', 'nen'], ['gem', 'lac', '50% 15%'], ['9h', 'xoe', '34% 70%', 20], ['ks', 'xoe', '34% 70%', 2], ['8h', 'xoe', '66% 76%', -2], ['qs', 'xoe', '66% 76%', -22], ['bay', 'noi'], ['bui', 'lap']],
+  longho: [['nen', 'nen'], ['rong', 'dam', '28% 47%', 9], ['ho', 'dam', '72% 47%', -9], ['bay', 'noi'], ['tia', 'bung', '50% 48%']],
+  keno: [['nen', 'nen'], ['b6', 'roi', '50% 28%'], ['b4', 'roi', '26% 43%'], ['b5', 'roi', '74% 43%'], ['b1', 'roi', '31% 66%'], ['b2', 'roi', '69% 66%'], ['b3', 'roi', '50% 52%'], ['bay', 'noi'], ['bui', 'lap']],
+  roulette: [['nen', 'nen'], ['banh', 'quay', '50% 41.2%'], ['bi', 'quaynguoc', '50% 41.2%'], ['bay', 'noi'], ['bui', 'lap']],
+  thabi: [['nen', 'nen'], ['b1', 'roi', '37% 28%'], ['b2', 'roi', '62% 42%'], ['b3', 'roi', '45% 53%'], ['b4', 'roi', '74% 21%'], ['b5', 'roi', '24% 45%'], ['bay', 'noi'], ['bui', 'lap']],
+  ruong: [['nen', 'nen'], ['ruong', 'lac', '50% 80%'], ['da', 'noi'], ['bay', 'noi'], ['bui', 'lap']],
+  khobau: [['nen', 'nen'], ['dua1', 'dua', '12% 72%'], ['dua2', 'dua', '90% 72%'], ['ruong', 'lac', '53% 78%'], ['bay', 'noi'], ['bui', 'lap'], ['tia', 'bung', '50% 55%']],
+  thuyen: [['nen', 'nen'], ['thuyen', 'dua', '50% 80%'], ['song1', 'song'], ['song2', 'song'], ['bay', 'noi'], ['bui', 'lap']],
+  dieu: [['nen', 'nen'], ['duoi', 'dua', '44% 62%'], ['dieu', 'luon', '50% 36%'], ['may1', 'noi'], ['may2', 'noi'], ['bay', 'noi'], ['bui', 'lap']],
+  trungthu: [['nen', 'nen'], ['sao1', 'dua', '15% 0%'], ['sao2', 'dua', '85% 0%'], ['banh2', 'roi', '23% 74%'], ['banh3', 'roi', '77% 74%'], ['banh1', 'lac', '50% 80%'], ['bay', 'noi'], ['bui', 'lap']],
+  denlong: [['nen', 'nen'], ['den2', 'dua', '22% 0%'], ['den3', 'dua', '77% 0%'], ['den4', 'dua', '18% 0%'], ['den5', 'dua', '82% 0%'], ['den1', 'dua', '50% 0%'], ['bay', 'noi'], ['bui', 'lap']],
+  luoi: [['nen', 'nen'], ['ca4', 'boi'], ['ca5', 'boi'], ['ca2', 'boi'], ['ca3', 'boi'], ['ca1', 'luon', '50% 40%'], ['bong', 'lap'], ['bay', 'noi']],
 };
 const anh3d = id => ANH[id] && `<span class="anh" aria-hidden="true">${ANH[id].map(([f, k, o = '50% 50%', a = 0], i) => `<img class="k-${k}" style="transform-origin:${o};--a:${a}deg;--i:${i}" src="assets/generated/${id}/lop/${f}.webp" alt="" loading="lazy" decoding="async" draggable="false">`).join('')}<i class="loe"></i><i class="vien"></i></span>`;
 // O ngoai man hinh thi dung chuyen dong, do hao pin

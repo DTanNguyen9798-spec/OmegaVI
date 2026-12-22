@@ -77,15 +77,19 @@ function claim(p) {
   save(); beep(520, 660, 880); lobby(); return true;
 }
 const PRIZES = [10, 20, 30, 50, 80, 100];
+// Hinh 3D cua giao dien (assets/generated/giaodien)
+const hinh = (n, c = '') => `<img class="${c}" src="assets/generated/giaodien/lop/${n}.webp" alt="" draggable="false">`;
+const dau = (vat, ten) => `<div class="dau">${hinh('dau', 'phong')}${hinh(vat, 'vat')}<h2>${ten}</h2></div>`;
+const HINH_KM = { gift: 'qua', daily: 'lich', mission: 'cup' };
 const views = {
   promo(note = '') {
     const l = activePromos(), shown = l.filter(p => p.type !== 'code');
-    $('body').innerHTML = `<h2>Sự kiện</h2><p class="msg">${esc(note)}</p>${shown.map(p => {
+    $('body').innerHTML = `${dau('qua', 'Sự kiện')}<p class="msg">${esc(note)}</p>${shown.map(p => {
       const s = promoState(p), g = GAMES.find(x => x.id === p.game);
-      return `<div class="cell promo"><div><b>${esc(p.title)}</b><small>${esc(p.desc)}</small><small>${p.type === 'mission' ? `${g ? g.name : 'Trò bất kỳ'}: ${Math.min(w.prog[p.id] || 0, p.goal)}/${p.goal} ván · ` : ''}${p.end ? `Đến ${dateVi(p.end)}` : 'Không giới hạn ngày'}</small><strong>${rewardText(p)}</strong></div>
+      return `<div class="cell promo ${s === 'ready' ? 'san' : ''}">${hinh(HINH_KM[p.type] || 'qua')}<div><b>${esc(p.title)}</b><small>${esc(p.desc)}</small><small>${p.type === 'mission' ? `${g ? g.name : 'Trò bất kỳ'}: ${Math.min(w.prog[p.id] || 0, p.goal)}/${p.goal} ván · ` : ''}${p.end ? `Đến ${dateVi(p.end)}` : 'Không giới hạn ngày'}</small><strong>${rewardText(p)}</strong></div>
         <button class="go" data-claim="${esc(p.id)}" ${s === 'ready' ? '' : 'disabled'}>${s === 'done' ? 'Đã nhận' : 'Nhận'}</button></div>`;
     }).join('') || '<p class="empty">Chưa có sự kiện nào.</p>'}
-      <form id="codeForm" class="codebox"><input type="search" id="code" placeholder="Nhập mã quà" aria-label="Mã quà" maxlength="20"><button class="go alt">Nhập mã</button></form>`;
+      <form id="codeForm" class="codebox">${hinh('ve')}<input type="search" id="code" placeholder="Nhập mã quà" aria-label="Mã quà" maxlength="20"><button class="go alt">Nhập mã</button></form>`;
     document.querySelectorAll('[data-claim]').forEach(b => b.onclick = () => {
       const p = l.find(x => x.id === b.dataset.claim);
       views.promo(claim(p) ? `Đã nhận ${rewardText(p)}` : 'Sự kiện này không còn nhận được');
@@ -99,8 +103,8 @@ const views = {
   checkin() {
     const done = w.day === day(), streak = done || w.day === day(1) ? w.streak : 0;
     const got = done ? (streak - 1) % 7 + 1 : streak % 7;
-    $('body').innerHTML = `<h2>Điểm danh 7 ngày</h2><p>Chuỗi hiện tại: ${streak} ngày</p>
-      <div class="week">${[1, 2, 3, 4, 5, 6, 7].map(i => `<span class="${i <= got ? 'got' : ''}">N${i}<b>100</b></span>`).join('')}</div>
+    $('body').innerHTML = `${dau('lich', 'Điểm danh 7 ngày')}<p>Chuỗi hiện tại: ${streak} ngày</p>
+      <div class="week">${[1, 2, 3, 4, 5, 6, 7].map(i => `<span class="${i <= got ? 'got' : ''}">N${i}${hinh('xu')}<b>100</b></span>`).join('')}</div>
       <button class="go" id="act" ${done ? 'disabled' : ''}>${done ? 'Đã nhận hôm nay' : 'Nhận 100 điểm'}</button>`;
     $('act').onclick = () => {
       if (w.day === day()) return;
@@ -112,7 +116,7 @@ const views = {
     const done = !spinsLeft(), pt = a => `${100 + 96 * Math.sin(a * Math.PI / 180)} ${100 - 96 * Math.cos(a * Math.PI / 180)}`;
     const colors = ['#ff3f6c', '#fff4dc', '#7a35e8', '#2fe08a', '#fff4dc', '#17a5f0'];
     $('body').innerHTML = `<h2>Vòng quay miễn phí</h2><div class="wheelbox"><svg id="wheel" viewBox="0 0 200 200">${PRIZES.map((p, i) =>
-      `<path d="M100 100L${pt(i * 60)}A96 96 0 0 1 ${pt(i * 60 + 60)}Z" fill="${colors[i]}"/><text x="100" y="38" font-size="20" font-weight="800" text-anchor="middle" fill="${i % 3 === 1 ? '#c3103f' : '#fff'}" transform="rotate(${i * 60 + 30} 100 100)">${p}</text>`).join('')}${coin(100, 100, 20, 0)}</svg><svg class="rim" viewBox="0 0 200 200"><circle cx="100" cy="100" r="93" fill="none" stroke="url(#gGold)" stroke-width="12"/>${Array.from({ length: 18 }, (_, i) => `<circle class="bulb" style="--i:${i % 2}" cx="${100 + 93 * Math.cos(i * .349)}" cy="${100 + 93 * Math.sin(i * .349)}" r="3.5" fill="#fff"/>`).join('')}</svg></div>
+      `<path d="M100 100L${pt(i * 60)}A96 96 0 0 1 ${pt(i * 60 + 60)}Z" fill="${colors[i]}"/><text x="100" y="38" font-size="20" font-weight="800" text-anchor="middle" fill="${i % 3 === 1 ? '#c3103f' : '#fff'}" transform="rotate(${i * 60 + 30} 100 100)">${p}</text>`).join('')}${coin(100, 100, 20, 0)}</svg>${hinh('vanh', 'rim')}</div>
       <p id="out">${done ? 'Mai quay tiếp nhé' : `Còn ${spinsLeft()} lượt`}</p><button class="go" id="act" ${done ? 'disabled' : ''}>Quay</button>`;
     $('act').onclick = () => {
       if (!spinsLeft()) return;
@@ -126,7 +130,7 @@ const views = {
   },
   shop() {
     // LOCKED khong mua duoc chip
-    $('body').innerHTML = `<h2>Đổi chip</h2><p>10 điểm = 100 chip</p><p>Điểm dùng được: ${fmt(w.free + w.paid)} · Điểm khóa: ${fmt(w.locked)}</p><p>Đang có ${fmt(w.chip)} chip</p>
+    $('body').innerHTML = `${dau('chip', 'Đổi chip')}<p>10 điểm = 100 chip</p><p>Điểm dùng được: ${fmt(w.free + w.paid)} · Điểm khóa: ${fmt(w.locked)}</p><p>Đang có ${fmt(w.chip)} chip</p>
       <button class="go" id="act" ${w.free + w.paid < 10 ? 'disabled' : ''}>Đổi 10 điểm</button><p class="rule">Chip chỉ để chơi, không đổi ngược ra điểm, tiền hay quà.</p>`;
     $('act').onclick = () => {
       if (w.free + w.paid < 10) return;
@@ -150,10 +154,11 @@ const views = {
     $('body').innerHTML = `<h2>Lịch sử ván</h2>${w.log.map(l => `<div class="row"><span>${GAMES.find(g => g.id === l[0])?.name ?? ''}</span><b>${l[1] > 0 ? '+' : ''}${fmt(l[1])} chip</b></div>`).join('') || '<p class="empty">Chưa chơi ván nào.</p>'}`;
   },
   menu() {
-    $('body').innerHTML = `<h2>Tính năng</h2><div class="grid2"><button class="cell" data-open="checkin">Điểm danh</button><button class="cell" data-open="spin">Vòng quay</button><button class="cell" data-open="shop">Đổi chip</button><button class="cell" data-open="log">Lịch sử ván</button></div>
-      <label class="row">Âm thanh<input type="checkbox" id="snd" ${w.sound ? 'checked' : ''}></label><label class="row">Giảm chuyển động<input type="checkbox" id="calm" ${w.calm ? 'checked' : ''}></label>`;
+    $('body').innerHTML = `${dau('rang', 'Tính năng')}<div class="grid2"><button class="cell" data-open="checkin">${hinh('lich')}Điểm danh</button><button class="cell" data-open="spin">${hinh('banh')}Vòng quay</button><button class="cell" data-open="shop">${hinh('chip')}Đổi chip</button><button class="cell" data-open="log">${hinh('so')}Lịch sử ván</button></div>
+      <label class="row">Ngôn ngữ<select id="ngu" data-goc><option value="vi">Tiếng Việt</option><option value="en" ${NGU === 'en' ? 'selected' : ''}>English</option></select></label><label class="row">Âm thanh<input type="checkbox" id="snd" ${w.sound ? 'checked' : ''}></label><label class="row">Giảm chuyển động<input type="checkbox" id="calm" ${w.calm ? 'checked' : ''}></label>`;
     $('snd').onchange = e => { w.sound = e.target.checked; save(); beep(660); };
     $('calm').onchange = e => { w.calm = e.target.checked; save(); };
+    $('ngu').onchange = e => doiNgu(e.target.value);
     window.onMenu?.();
   },
 };
@@ -181,7 +186,7 @@ document.addEventListener('click', e => {
 $('fav').onclick = () => { onlyFav = !onlyFav; tab = 'game'; lobby(); };
 $('close').onclick = () => $('dlg').close();
 $('dlg').onclose = () => { if ($('dlg').open) return lobby(); leave(); lobby(); };
-const drawBanner = () => { $('banner').innerHTML = BANNERS.map(([to, t, s, a, bg], i) => `<button class="${i ? '' : 'on'}" ${views[to] ? 'data-open' : 'data-game'}="${to}" style="--c1:${bg.split(',')[0]};--c2:${bg.split(',')[1]}"><strong>${t}</strong><span>${s}</span><em>Vào ngay</em><svg viewBox="0 0 160 125" aria-hidden="true">${ART[a]()}</svg></button>`).join(''); };
+const drawBanner = () => { $('banner').innerHTML = BANNERS.map(([to, t, s, a, bg], i) => `<button class="${i ? '' : 'on'}" ${views[to] ? 'data-open' : 'data-game'}="${to}" style="--c1:${bg.split(',')[0]};--c2:${bg.split(',')[1]}"><strong>${t}</strong><span>${s}</span><em>Vào ngay</em><span class="tile3d">${anh3d(a)}</span></button>`).join(''); };
 let slide = 0;
 setInterval(() => { slide = (slide + 1) % BANNERS.length; [...$('banner').children].forEach((b, i) => b.classList.toggle('on', i === slide)); }, 5000);
 // Trang quan tri o tab khac vua luu thi cap nhat ngay

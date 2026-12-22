@@ -1,0 +1,22 @@
+// Moi lop hinh 3D khai bao trong g/anh.js va giao dien deu phai co tep that va may chu cho phep phuc vu
+const test = require('node:test'), assert = require('node:assert'), fs = require('fs'), path = require('path');
+const R = path.join(__dirname, '..'), doc = f => fs.readFileSync(path.join(R, f), 'utf8');
+const ANH = new Function(doc('g/anh.js').split('const anh3d')[0] + ';return ANH')();
+const IDS = [...doc('config.js').matchAll(/{ id: '(\w+)', name: '[^']+', cat:/g)].map(m => m[1]);
+const webp = f => { const b = fs.readFileSync(path.join(R, f)); assert.equal(b.toString('latin1', 8, 12), 'WEBP', f); return b.length; };
+test('du 22 tro co hinh 3D, lop dau la nen', () => {
+  assert.equal(IDS.length, 22);
+  for (const id of IDS) { assert.ok(ANH[id], id); assert.equal(ANH[id][0][0], 'nen', id); }
+});
+test('moi lop co tep webp, moi tro khong qua 250 KB', () => {
+  for (const id of IDS) assert.ok(ANH[id].reduce((t, [f]) => t + webp(`assets/generated/${id}/lop/${f}.webp`), 0) < 250e3, id);
+});
+test('moi kieu chuyen dong deu co trong CSS', () => {
+  const css = doc('g/anh.css');
+  for (const l of Object.values(ANH)) for (const [, k] of l) assert.ok(css.includes(`.k-${k}{`), k);
+});
+test('hinh giao dien co tep that', () => {
+  const s = doc('app.js') + doc('art.js');
+  for (const n of ['dau', 'vinh', 'qua', 'lich', 'cup', 've', 'xu', 'chip', 'rang', 'banh', 'so', 'vanh']) webp(`assets/generated/giaodien/lop/${n}.webp`);
+  for (const m of s.matchAll(/hinh\('(\w+)'/g)) webp(`assets/generated/giaodien/lop/${m[1]}.webp`);
+});

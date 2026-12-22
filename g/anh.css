@@ -1,5 +1,5 @@
 /* O tro choi dung hinh 3D nhieu lop (g/anh.js). Mot nhip --n giay; moi o lech nhip nhau */
-.tile:has(.anh){--n:2.6s;--l:calc(var(--d)*.37)}
+.tile:has(.anh),.tile3d{--n:2.6s;--l:calc(var(--d,0s)*.37)}
 .anh,.anh img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .anh{overflow:hidden;animation:arung var(--n) var(--l) infinite}
 .anh img{object-fit:cover}
@@ -14,6 +14,13 @@
 .k-quay{animation:aquay var(--n) var(--l) cubic-bezier(.3,.1,.3,1) infinite}
 .k-bung{z-index:1;animation:abung var(--n) var(--l) infinite}
 .k-lap{animation:alap 1.1s var(--l) ease-in-out infinite}
+.k-quaynguoc{animation:aquayn var(--n) var(--l) cubic-bezier(.2,.1,.2,1) infinite}
+.k-nhay{animation:anhay .65s calc(var(--l) - var(--i)*.33s) ease-in-out infinite}
+.k-up{animation:aup var(--n) var(--l) infinite}
+.k-dam{animation:adam var(--n) var(--l) infinite}
+.k-song{animation:asong 1.7s calc(var(--l) - var(--i)*.55s) ease-in-out infinite}
+.k-luon{animation:aluon var(--n) var(--l) ease-in-out infinite}
+.k-boi{animation:aboi 1.7s calc(var(--l) - var(--i)*.4s) ease-in-out infinite}
 .loe{position:absolute;left:50%;top:70%;width:140%;aspect-ratio:1;translate:-50% -50%;opacity:0;background:radial-gradient(#fff3c4e6,#ffb03a77 24%,#0000 60%);mix-blend-mode:screen;animation:aloe var(--n) var(--l) infinite}
 .vien{position:absolute;z-index:2;inset:0;overflow:hidden;border-radius:19px;padding:3px;-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
 .vien:before{content:'';position:absolute;left:50%;top:50%;width:300%;aspect-ratio:1;translate:-50% -50%;background:conic-gradient(#0000 0 30%,#ffd24a 42%,#fff 49%,#0000 50% 80%,#ffd24a 92%,#fff 99%,#0000);animation:turn 1.8s linear infinite}
@@ -32,3 +39,10 @@
 @keyframes abung{0%,9%{transform:scale(.15);opacity:0}11%{opacity:1}34%{transform:scale(1.15);opacity:1}62%,100%{transform:scale(1.35) translateY(4%);opacity:0}}
 @keyframes alap{50%{opacity:.35;transform:translateY(-2%)}}
 @keyframes aloe{0%,9%{opacity:0;scale:.3}12%{opacity:1;scale:1}32%,100%{opacity:0;scale:1.25}}
+@keyframes aquayn{0%{transform:none}75%,100%{transform:rotate(-1080deg)}}
+@keyframes anhay{50%{transform:translateY(-5%) scale(1.08)}}
+@keyframes aup{0%{transform:translate(-3%,27%) rotate(-16deg);animation-timing-function:ease-in}3%{transform:translate(-5%,27%) rotate(-16deg)}5%{transform:translate(-1%,27%) rotate(-16deg)}8%{transform:translate(-4%,27%) rotate(-16deg);animation-timing-function:cubic-bezier(.1,.8,.3,1.3)}22%{transform:none}50%{transform:translateY(-3%) rotate(3deg)}84%{transform:none;animation-timing-function:ease-in}100%{transform:translate(-3%,27%) rotate(-16deg)}}
+@keyframes adam{0%{transform:translateX(calc(tan(var(--a))*-70%)) rotate(calc(var(--a)*-3));animation-timing-function:cubic-bezier(.7,0,1,.5)}10%{transform:translateX(calc(tan(var(--a))*30%)) scale(1.07);animation-timing-function:ease-out}20%{transform:translateX(calc(tan(var(--a))*-25%)) rotate(calc(var(--a)*-1))}32%,58%{transform:none}66%{transform:translateX(calc(tan(var(--a))*14%))}74%,86%{transform:none;animation-timing-function:ease-in}100%{transform:translateX(calc(tan(var(--a))*-70%)) rotate(calc(var(--a)*-3))}}
+@keyframes asong{0%,100%{transform:translate(-3%,1.5%) scale(1.08)}50%{transform:translate(3%,-2.5%) scale(1.08)}}
+@keyframes aluon{0%,100%{transform:translate(-4%,3%) rotate(-5deg)}14%{transform:translate(3%,-5%) rotate(6deg) scale(1.08)}50%{transform:translate(4%,2%) rotate(3deg)}72%{transform:translate(-2%,-4%) rotate(-3deg) scale(1.05)}}
+@keyframes aboi{0%,100%{transform:translate(-3%,1%)}50%{transform:translate(3%,-2%)}}
