@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OmegaVI</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:'Baloo 2',system-ui,sans-serif;color:#eafcff;min-height:100vh;
+ background:radial-gradient(circle at 50% -10%,#3b1a78,#120a33 55%,#05030f);padding:16px}
+main{max-width:960px;margin:auto}
+h1{text-align:center;font-size:clamp(44px,12vw,88px);font-weight:800;letter-spacing:4px;
+ background:linear-gradient(90deg,#22e6ff,#ff3df2,#b6ff3b,#22e6ff);background-size:300%;
+ -webkit-background-clip:text;background-clip:text;color:transparent;animation:run 4s linear infinite}
+.lights{display:flex;justify-content:space-between;margin:4px 0 14px}
+.lights i{width:10px;height:10px;border-radius:50%;background:#22e6ff;box-shadow:0 0 12px 3px currentColor;color:#22e6ff;animation:blink 1s steps(2) infinite}
+.lights i:nth-child(even){background:#ff3df2;color:#ff3df2;animation-delay:.5s}
+.box{border:2px solid #22e6ff;border-radius:6px 28px;padding:14px;background:#ffffff0d;box-shadow:0 0 18px #22e6ff66;margin-bottom:16px}
+.wallet{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}
+.wallet b{display:block;font-size:28px;color:#b6ff3b}
+button{font:800 16px 'Baloo 2',system-ui;border:0;border-radius:4px 16px;padding:10px 16px;cursor:pointer;
+ background:linear-gradient(135deg,#b6ff3b,#22e6ff);color:#10082b}
+button:disabled{filter:grayscale(1);opacity:.5;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;justify-content:center}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.game{text-align:center;font-size:30px;font-weight:800;padding:30px 10px;animation:glow 1.6s ease-in-out infinite alternate}
+.game small{display:block;font-size:14px;font-weight:500;opacity:.75}
+#msg{text-align:center;min-height:26px;color:#ffe14d}
+footer{text-align:center;font-size:13px;opacity:.7;margin-top:14px}
+@keyframes run{to{background-position:300%}}
+@keyframes blink{50%{opacity:.2}}
+@keyframes glow{to{box-shadow:0 0 34px #ff3df2aa;border-color:#ff3df2}}
+@media(max-width:520px){.wallet{grid-template-columns:repeat(2,1fr)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<main>
+<h1>OmegaVI</h1>
+<div class="lights" id="lights"></div>
+<section class="box">
+ <div class="wallet">
+  <div>FREE<b id="free">0</b></div><div>PAID<b id="paid">0</b></div>
+  <div>LOCKED<b id="locked">0</b></div><div>CHIP<b id="chip">0</b></div>
+ </div>
+ <div class="row">
+  <button id="daily">Nhận 100 điểm hôm nay</button>
+  <button id="buy">Đổi 10 điểm lấy 100 chip</button>
+ </div>
+ <p id="msg" aria-live="polite"></p>
+</section>
+<section class="games">
+ <div class="box game">TIẾN LÊN<small>Sắp mở</small></div>
+ <div class="box game">PHỎM<small>Sắp mở</small></div>
+ <div class="box game">POKER<small>Sắp mở</small></div>
+</section>
+<footer>Bản thử. Điểm và chip chỉ dùng trong game: không nạp, không rút, không đổi thưởng.</footer>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+$('lights').innerHTML = '<i></i>'.repeat(18);
+let w = { free: 0, paid: 0, locked: 0, chip: 0, day: '' };
+try { Object.assign(w, JSON.parse(localStorage.getItem('omegavi'))); } catch {}
+const today = () => new Date().toLocaleDateString('sv');
+function draw() {
+  for (const k of ['free', 'paid', 'locked', 'chip']) $(k).textContent = w[k];
+  $('daily').disabled = w.day === today();
+  // LOCKED khong mua duoc chip
+  $('buy').disabled = w.free + w.paid < 10;
+  try { localStorage.setItem('omegavi', JSON.stringify(w)); } catch {}
+}
+$('daily').onclick = () => {
+  if (w.day !== today()) { w.free += 100; w.day = today(); $('msg').textContent = 'Nhận được 100 điểm FREE'; }
+  draw();
+};
+$('buy').onclick = () => {
+  if (w.free + w.paid < 10) return;
+  const f = Math.min(10, w.free);
+  w.free -= f; w.paid -= 10 - f; w.chip += 100;
+  $('msg').textContent = 'Đã đổi 100 chip';
+  draw();
+};
+draw();
+</script>
+</body>
+</html>
