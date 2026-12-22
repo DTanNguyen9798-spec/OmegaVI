@@ -10,6 +10,9 @@ Sao lưu: `node server.js --sao-luu`. Kiểm thử: `node --test`. Cần Node 24
 
 Đừng chạy máy chủ tĩnh khác (như `python -m http.server`) ở thư mục này: nó phát luôn cơ sở dữ liệu trong `data/`.
 
+## Công cụ Dev
+`node dev.js`, rồi mở http://localhost:8130/dev: tạo tài khoản thử, cộng trừ chip, sắp sẵn kết quả ván kế. Chỉ chạy trên máy này, dữ liệu riêng ở `data/dev/`. Xem lệnh: `node dev.js --help`.
+
 ## Các tệp
 - `config.js`: danh sách trò chơi, khuyến mãi mặc định, dùng chung cho sảnh và quản trị.
 - `app.js`, `games.js`, `mini.js`, `art.js`, `sym.js` (nhân vật, symbol), `fx.js` (chuyển động), `style.css`: sảnh, trò chơi, hình SVG tự vẽ.

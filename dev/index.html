@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OmegaVI Dev</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Paytone+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/admin.css"><link rel="stylesheet" href="/dev/dev.css">
+</head><body class="out">
+<main>
+  <header class="head"><h1>Omega<em>VI</em> Dev</h1><a class="nut" href="/">Mở sảnh</a></header>
+  <p class="hint">Chỉ chạy trên máy này, với dữ liệu riêng. Không đụng dữ liệu thật.</p>
+
+  <section class="card"><div class="head"><h2>Tài khoản</h2>
+      <form id="fTao" class="hang"><input name="n" type="number" min="1" max="500" value="5" required aria-label="Số tài khoản"><button class="main">Tạo tới số này</button></form></div>
+    <input id="loc" type="search" placeholder="Tìm tên tài khoản" aria-label="Tìm tên tài khoản">
+    <div class="wrap cuon"><table><thead><tr><th>Tên</th><th>Chip</th><th>Điểm</th><th>Ván</th><th>Việc</th></tr></thead><tbody id="ds"></tbody></table></div>
+    <form id="fTen" class="hang" hidden><input name="ten" minlength="3" maxlength="20" required autocomplete="off" aria-label="Tên mới"><button class="main">Lưu tên</button><button type="button" id="thoiTen">Thôi</button></form>
+  </section>
+
+  <section class="card"><h2>Chip và điểm</h2>
+    <form id="fChip"><div class="ba"><label>Tài khoản<select name="pid" required></select></label>
+      <label>Loại<select name="loai"><option value="chip">Chip</option><option value="diem">Điểm</option></select></label>
+      <label>Số lượng<input name="so" inputmode="numeric" pattern="[0-9]{1,16}" title="Chỉ gồm chữ số" required autocomplete="off" value="1000"></label></div>
+      <div class="acts"><button class="main" data-viec="credit">Cộng</button><button data-viec="burn">Trừ</button><button data-viec="set">Đặt đúng số</button></div></form>
+    <p class="hint">Trừ quá số đang có thì cả lệnh bị từ chối. Mất kết nối thì bấm lại, lệnh không bị áp dụng hai lần.</p>
+  </section>
+
+  <section class="card"><h2>Sắp ván kế</h2>
+    <form id="fKe"><div class="ba hai"><label>Trò<select name="tro"></select></label><label>Kịch bản<select name="kb"></select></label></div>
+      <p id="mota" class="hint"></p><div class="acts"><button class="main">Sắp ván này</button></div></form>
+    <h3>Đang chờ</h3><div id="cho"></div>
+    <p class="hint">Chỉ áp dụng cho ván mới kế tiếp ở sảnh, người nào bắt đầu trước thì nhận. Ván đang dở không đổi. Ván sắp sẵn không tính vào thống kê.</p>
+  </section>
+
+  <section class="card"><h2>Sổ gần đây</h2><div class="wrap cuon"><table><thead><tr><th>Lúc</th><th>Tài khoản</th><th>Việc</th></tr></thead><tbody id="so"></tbody></table></div></section>
+</main>
+<div id="note" role="status"></div>
+<script src="/dev/trang.js"></script>
+</body></html>
