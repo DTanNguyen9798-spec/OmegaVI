@@ -16,3 +16,10 @@ mkdir -p r && bl/bin/python tex.py && bl/bin/python tex2.py && bl/bin/python tex
 - `lib.py` là vật liệu, đèn và các khối dùng chung; mỗi trò có một tệp riêng. Tiến Lên dựng trước, script nằm ở `../tienlen/nguon`.
 
 Cách các lớp chuyển động nằm ở `g/anh.js` (khai lớp) và `g/anh.css` (kiểu chuyển động).
+
+Hình bên trong trò (`../trong/lop`):
+
+1. `mkdir -p sy ph && node ve.js` chụp các hình tự vẽ trong code thành ảnh màu và ảnh viền (cần Playwright).
+2. `bl/bin/pip install scipy`, rồi `bl/bin/python phu.py 288 40 $PWD/ph bc-cua ...` dựng thành phù điêu men viền vàng.
+3. `bl/bin/python chipban.py 160 $PWD/ph/chip-do.png chip-do` dựng chip; tên `ban` là mặt bàn nỉ (đặt `TILE=1.5`).
+4. `bl/bin/python xuat-trong.py` nén webp vào dự án.

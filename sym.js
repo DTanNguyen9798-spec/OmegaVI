@@ -72,3 +72,6 @@ Object.assign(ART, {
   thuyen: () => halo(124, 30, 40) + '<circle cx="124" cy="30" r="17" fill="#fff3c4"/>' + `<g transform="translate(66 88) scale(.95)">${boat}</g>` + mascot('vit', 108, 66, .72) + puff('<path d="M-10 108q16-20 32-4t32 0 32 0 32 0 32 0 32 0v66H-10Z" fill="#17a5f0"/>') + '<path d="M4 114q12-9 24 0M70 112q12-9 24 0M124 116q12-9 24 0" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/>',
 });
 document.querySelector('.ava').innerHTML = bcIcon('cua');
+
+// Hinh 3D dung san cho mot chi tiet; VE_PHANG chi bat khi xuat hinh nguon
+const phu3d = n => window.VE_PHANG ? null : `<image href="assets/generated/trong/lop/${n}.webp" x="-5" y="-5" width="110" height="110"/>`;

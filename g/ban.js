@@ -188,7 +188,9 @@ const bnTiger = full => `${mir(`<circle cx="-29" cy="-27" r="14" ${rg('#ffc25a',
   <g fill="#3d0b2e"><path d="M-10-35h20l-4 5h-12ZM-8-27h16l-3 4h-10ZM-2-32h4v12h-4Z"/>${mir('<path d="M-38-6l15 4-14 3ZM-36 10l14-1-12 7ZM-27-28l12 9-14-3Z"/>')}</g>
   <path d="M0 6C14 2 28 12 24 24 18 38 8 32 0 30-8 32-18 38-24 24-28 12-14 2 0 6Z" fill="#fff6e8" ${OL}/><path d="M-7 10h14l-7 8Z" fill="#c0274a" ${OL}/><path d="M0 18v5" ${OL}/>
   ${mir('<path class="wave" d="M-20 18-48 16M-20 23l-26 8" stroke="#3d0b2e" stroke-width="2.2" fill="none" stroke-linecap="round"/>')}${bnEyes(-9, 16, full)}${bnMouth(24, full)}${blush(-29, 8)}${blush(29, 8)}`;
-const bnBeast = (draw, x, y, k = 1, full) => `<g transform="translate(${x} ${y}) scale(${k})"><g class="mas">${draw(full)}</g></g>`;
+// Trong tro dung phu dieu 3D ba net mat; o sanh cu van ve net
+const bnMat3d = t => ['idle', 'joy', 'tear'].map(m => `<g class="bn-${m}"><image href="assets/generated/trong/lop/lh${t}${m}.webp" x="-66" y="-72" width="132" height="132"/></g>`).join('');
+const bnBeast = (draw, x, y, k = 1, full) => `<g transform="translate(${x} ${y}) scale(${k})"><g class="mas">${full && !window.VE_PHANG ? bnMat3d(draw === bnDragon ? 'rong' : 'ho') : draw(full)}</g></g>`;
 PLAY.longho = (view = {}) => {
   const { res, shown, msg = 'Chọn chip rồi chạm vào cửa để đặt' } = view;
   const bets = bnBets.longho;

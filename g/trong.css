@@ -1,0 +1,35 @@
+/* Ben trong tro: phong nen 3D cua tung tro, mat ni, chip 3D */
+dialog[class^=g-]{border:3px solid #f0b445;background:linear-gradient(#1a052a66,#12032499 180px,#0b021df2 440px),var(--nen,none) 50% 0/auto 520px no-repeat,#0b021d;box-shadow:0 0 46px color-mix(in srgb,var(--g,#7a35e8) 70%,#0000),inset 0 1px 0 #ffe9b0aa}
+dialog[class^=g-] .table:not([style*=background]){background:radial-gradient(#0000 40%,#00180ecc),url(../assets/generated/trong/lop/ban.webp) 50%/cover;border-color:#e9b04a;box-shadow:inset 0 0 0 3px #7a3c08,inset 0 10px 24px #000a,0 5px 0 #7a3c08,0 10px 22px #000a}
+.g-tienlen .tl-felt,.g-phom .pm-felt{background:radial-gradient(#0000 45%,#00180ecc),url(../assets/generated/trong/lop/ban.webp) 50%/cover;border-color:#e9b04a;box-shadow:inset 0 0 0 3px #7a3c08,inset 0 10px 24px #000a,0 5px 0 #7a3c08,0 10px 22px #000a}
+dialog .chips button,.g-luoi .lu-bets button{border:0;color:#fff;text-shadow:0 1px 2px #000c,0 0 5px #0009;background:url(../assets/generated/trong/lop/chipdo.webp) 50%/107% no-repeat;box-shadow:0 5px 9px #000a}
+dialog .chips [data-stake="50"],.g-luoi .lu-bets [data-lu="1"]{background-image:url(../assets/generated/trong/lop/chipxanh.webp)}
+dialog .chips [data-stake="100"],.g-luoi .lu-bets [data-lu="5"]{background-image:url(../assets/generated/trong/lop/chipluc.webp)}
+dialog .chips [data-stake="500"]{background-image:url(../assets/generated/trong/lop/chiptim.webp)}
+.g-luoi .lu-bets [data-lu="10"]{background-image:url(../assets/generated/trong/lop/chipcam.webp)}
+.g-baccarat .bn-felt{background:radial-gradient(#0000 45%,#00180ecc),url(../assets/generated/trong/lop/ban.webp) 50%/cover}
+.cube i:after{content:'';position:absolute;inset:0;border-radius:inherit;background:radial-gradient(circle at 26% 18%,#fffc,#fff3 22%,#0000 42%),linear-gradient(135deg,#fff3,#0000 45%,#0005);box-shadow:inset 0 0 0 2px #fff4,inset 0 -6px 10px #0005}
+.g-khobau .kb-tile i{border-color:#e9b04a}
+dialog[class^=g-]{overflow-x:hidden}
+.g-taixiu{--nen:url(../assets/generated/taixiu/lop/nen.webp)}
+.g-baucua{--nen:url(../assets/generated/baucua/lop/nen.webp)}
+.g-xidach{--nen:url(../assets/generated/xidach/lop/nen.webp)}
+.g-caothap{--nen:url(../assets/generated/caothap/lop/nen.webp)}
+.g-xocdia{--nen:url(../assets/generated/xocdia/lop/nen.webp)}
+.g-tienlen{--nen:url(../assets/generated/tienlen/lop/nen.webp)}
+.g-phom{--nen:url(../assets/generated/phom/lop/nen.webp)}
+.g-poker{--nen:url(../assets/generated/poker/lop/nen.webp)}
+.g-denlong{--nen:url(../assets/generated/denlong/lop/nen.webp)}
+.g-ruong{--nen:url(../assets/generated/ruong/lop/nen.webp)}
+.g-luoi{--nen:url(../assets/generated/luoi/lop/nen.webp)}
+.g-dieu{--nen:url(../assets/generated/dieu/lop/nen.webp)}
+.g-thabi{--nen:url(../assets/generated/thabi/lop/nen.webp)}
+.g-hainhip{--nen:url(../assets/generated/hainhip/lop/nen.webp)}
+.g-thuyen{--nen:url(../assets/generated/thuyen/lop/nen.webp)}
+.g-trungthu{--nen:url(../assets/generated/trungthu/lop/nen.webp)}
+.g-khobau{--nen:url(../assets/generated/khobau/lop/nen.webp)}
+.g-roulette{--nen:url(../assets/generated/roulette/lop/nen.webp)}
+.g-baccarat{--nen:url(../assets/generated/baccarat/lop/nen.webp)}
+.g-longho{--nen:url(../assets/generated/longho/lop/nen.webp)}
+.g-sicbo{--nen:url(../assets/generated/sicbo/lop/nen.webp)}
+.g-keno{--nen:url(../assets/generated/keno/lop/nen.webp)}

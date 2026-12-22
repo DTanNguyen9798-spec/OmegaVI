@@ -20,3 +20,14 @@ test('hinh giao dien co tep that', () => {
   for (const n of ['dau', 'vinh', 'qua', 'lich', 'cup', 've', 'xu', 'chip', 'rang', 'banh', 'so', 'vanh']) webp(`assets/generated/giaodien/lop/${n}.webp`);
   for (const m of s.matchAll(/hinh\('(\w+)'/g)) webp(`assets/generated/giaodien/lop/${m[1]}.webp`);
 });
+test('hinh ben trong tro co tep that', () => {
+  const fs = require('fs'), path = require('path'), g = path.join(__dirname, '..'), doc = f => fs.readFileSync(path.join(g, f), 'utf8');
+  const co = n => assert.ok(fs.existsSync(path.join(g, 'assets/generated/trong/lop', n + '.webp')), n);
+  const khoa = (f, ten) => [...doc(f).split(`const ${ten} = {`)[1].split('\n};')[0].matchAll(/^ {2}(\w+)(?::|\()/gm)].map(m => m[1]);
+  for (const [f, t, d] of [['sym.js', 'BC', 'bc'], ['sym.js', 'RV', 'rv'], ['sym.js', 'MASCOT', 'ma'], ['g/slot.js', 'SL_SYM', 'sl']]) {
+    const k = khoa(f, t); assert.ok(k.length >= 5, t); k.forEach(x => co(d + x));
+  }
+  for (const [, n] of doc('g/bay.js').matchAll(/phu3d\('(\w+)'\)/g)) co(n);
+  for (const t of ['rong', 'ho']) for (const m of ['idle', 'joy', 'tear']) co('lh' + t + m);
+  for (const [, n] of doc('g/trong.css').matchAll(/trong\/lop\/(\w+)\.webp/g)) co(n);
+});
