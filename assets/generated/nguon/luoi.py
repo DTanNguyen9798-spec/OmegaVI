@@ -1,24 +1,41 @@
 import os,sys; exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'lib.py')).read())
 from mathutils import Matrix
-def ca(name,loc,rot,k,col,bung):
-    M=Matrix.Translation(loc)@Euler(rot).to_matrix().to_4x4()@Matrix.Diagonal((k,k,k,1)); ds=[]
-    m,b,nt=mat('ca'+name,col,.35,.2,Coat_Weight=1); t=img(nt,'vay.png',True); r=nt.nodes.new('ShaderNodeValToRGB'); e=r.color_ramp.elements; e[0].position=.1; e[0].color=(*bung,1); e[1].position=.7; e[1].color=(*col,1); nt.links.new(t.outputs[0],r.inputs[0]); nt.links.new(r.outputs[0],b.inputs['Base Color']); bu=nt.nodes.new('ShaderNodeBump'); bu.inputs['Strength'].default_value=.7; bu.inputs['Distance'].default_value=.05; nt.links.new(t.outputs[0],bu.inputs['Height']); nt.links.new(bu.outputs[0],b.inputs['Normal'])
-    o=ball(1,(0,0,0),m,name,seg=64)
-    for v in o.data.vertices: x=v.co.x; tp=(1-.55*max(0,x)**1.5); v.co=(x*1.25,v.co.y*.42*tp,v.co.z*.72*tp)
-    ds.append(o); vm=mat('vm'+name,bung,.1,.3,Coat_Weight=.8,Subsurface_Weight=.2,Emission_Color=(*bung,1),Emission_Strength=.12)[0]
-    def fin(pts,y=0,ry=0):
-        N=10; v=[];f=[]; a,b,c,d=[Vector((p[0],y,p[1])) for p in pts]
-        for i in range(N+1):
-            for j in range(N+1): s,t_=i/N,j/N; p=(a*(1-s)+b*s)*(1-t_)+(d*(1-s)+c*s)*t_; v.append((p.x,p.y+ry*t_+.035*math.sin(s*28)*t_,p.z+.05*math.sin(s*9)*t_))
-        for i in range(N):
-            for j in range(N): q=i*(N+1)+j; f.append((q,q+1,q+N+2,q+N+1))
-        me=bpy.data.meshes.new(name); me.from_pydata(v,[],f); o=add(name,me,vm); smooth(o); s_=o.modifiers.new('s','SOLIDIFY'); s_.thickness=.03; ds.append(o)
-    fin(((1.02,.18),(1.02,-.02),(1.95,.05),(2.05,.95))); fin(((1.02,.02),(1.02,-.18),(2.0,-.9),(1.95,-.05))); fin(((-.55,.55),(.75,.4),(1.0,.95),(.05,1.25))); fin(((-.2,-.55),(.4,-.45),(.65,-1.0),(.2,-1.1))); fin(((-.35,-.05),(-.3,-.25),(.4,-.6),(.35,-.1)),-.4,-.3)
-    for s in(-1,1): ds.append(ball(.17,(-.78,s*.24,.16),mat('mt',(.97,.97,.95),0,.08,Coat_Weight=1)[0],name,seg=24)); ds.append(ball(.10,(-.83,s*.35,.17),mat('cn',(.01,.01,.02),0,.05,Coat_Weight=1)[0],name,seg=24))
-    ds.append(tor(.17,.03,(-.78,-.29,.16),gold,(math.radians(80),0,.25),name))
-    bpy.context.view_layer.update()
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'khoi.py')).read())
+def vay_ca(ten,goc,dau,cuoi,mau1,mau2,m,cong=.12,N=14):  # vay lua: quat tu goc ra duong vien
+    G=Vector(goc); D=[Vector(p) for p in dau]; v=[]; f=[]; M=28
+    for i in range(M+1):
+        t=i/M*(len(D)-1); k=min(int(t),len(D)-2); u=t-k; a,b,c,d=D[max(k-1,0)],D[k],D[k+1],D[min(k+2,len(D)-1)]
+        e=.5*((2*b)+(-a+c)*u+(2*a-5*b+4*c-d)*u*u+(-a+3*b-3*c+d)*u**3); e=G+(e-G)*(1-.07*abs(math.sin(i*math.pi/3.5)))
+        for j in range(N+1): s_=j/N; p=G.lerp(e,s_); p.y+=math.sin(i*1.5)*cong*s_**1.5; v.append(p)
+    for i in range(M):
+        for j in range(N): q=i*(N+1)+j; f.append((q,q+1,q+N+2,q+N+1))
+    me=bpy.data.meshes.new(ten); me.from_pydata(v,[],f); at=me.color_attributes.new('mau','FLOAT_COLOR','POINT')
+    for q in range(len(v)): i,j=divmod(q,N+1); at.data[q].color=(*tron(mau1,mau2,(j/N)**1.4+(.35 if i%4==0 else 0)),1)
+    o=add(ten,me,m); smooth(o); so=o.modifiers.new('s','SOLIDIFY'); so.thickness=.012; return o
+def ca(name,loc,rot,k,col,bung,dom=None):
+    nhat=tron(col,bung,.8); toi=tuple(x*.45 for x in col)
+    def mau(p):
+        x,y,z=p; n=noise.noise(Vector((x*1.7,y*1.7,z*1.7+len(name)*3)))
+        c=tron(col,bung,(-z+.05)*2.2); c=tron(c,toi,(z-.45)*2.5)
+        if dom and n>.12 and x>-.55: c=tron(c,dom,(n-.12)*9)
+        return c
+    ds=[khoi(name,[((-.45,0,.02),(.7,.46,.62),(0,0,0)),((.1,0,.02),(.82,.42,.66),(0,0,0)),((.72,0,0),(.5,.24,.36),(0,0,0)),((1.08,0,0),(.3,.12,.22),(0,0,0)),((-.92,0,-.08),(.33,.3,.3),(0,0,0))],mau,.22,.028,(9,.55,.07),.25)]
+    mv,b,nt=mat('vay'+name,(1,1,1),.1,.22,Coat_Weight=.6,Transmission_Weight=.25,IOR=1.2); a=nt.nodes.new('ShaderNodeAttribute'); a.attribute_name='mau'; nt.links.new(a.outputs['Color'],b.inputs['Base Color']); nt.links.new(a.outputs['Color'],b.inputs['Emission Color']); b.inputs['Emission Strength'].default_value=.18
+    ds.append(vay_ca(name,(1.15,0,0),[(1.45,.1,.5),(2.15,.2,1.05),(2.05,.1,.45),(1.65,0,.05),(2.0,-.05,-.4),(2.2,-.1,-1.0),(1.4,0,-.5)],None,col,nhat,mv,.14))
+    ds.append(vay_ca(name,(.0,0,.45),[(-.5,0,.66),(-.2,0,1.25),(.45,.05,1.38),(.85,.1,1.1),(.62,0,.55)],None,col,nhat,mv,.09))
+    ds.append(vay_ca(name,(.2,0,-.45),[(-.25,0,-.6),(.05,-.05,-1.05),(.7,0,-1.15),(.55,0,-.5)],None,col,nhat,mv,.08))
+    for s in(-1,1):
+        ds.append(vay_ca(name,(-.35,s*.42,-.15),[(-.2,s*.62,.02),(.3,s*.86,-.12),(.45,s*.82,-.55),(-.05,s*.6,-.45)],None,col,nhat,mv,.05))
+        ds.append(ball(.21,(-.84,s*.25,.14),mat('mt'+name,(.96,.95,.9),0,.08,Coat_Weight=1)[0],name,seg=32))
+        ds.append(ball(.135,(-.9,s*.4,.14),mat('tm'+name,(.02,.16,.3),0,.05,Coat_Weight=1)[0],name,seg=24))
+        ds.append(ball(.082,(-.94,s*.49,.14),mat('cn'+name,(.002,.002,.004),0,.03,Coat_Weight=1)[0],name,seg=24))
+        ds.append(ball(.035,(-.99,s*.56,.22),mat('sg'+name,(1,1,1),0,.1,Emission_Color=(1,1,1,1),Emission_Strength=2)[0],name,seg=10))
+        ds.append(tor(.215,.028,(-.84,s*.28,.14),gold,(math.radians(90),0,-s*.22),name))
+        ds.append(ong(name,[(-.45,s*.4,.36),(-.33,s*.47,.0),(-.47,s*.4,-.34)],[.012,.026,.01],mat('mg'+name,toi,0,.3)[0],10))
+    ds.append(tor(.085,.04,(-1.2,0,-.1),mat('moi'+name,(.85,.16,.16),0,.25,Coat_Weight=1)[0],(0,math.radians(78),0),name))
+    bpy.context.view_layer.update(); M=Matrix.Translation(loc)@Euler(rot).to_matrix().to_4x4()@Matrix.Diagonal((k,k,k,1))
     for o in ds: o.matrix_world=M@o.matrix_world
-ca('ca1',(0,-1.0,2.9),(.05,.18,.25),1.25,(1,.42,.03),(1,.75,.2)); ca('ca2',(-1.95,-.2,1.45),(0,-.2,-.35),.72,(.9,.02,.06),(1,.45,.3)); ca('ca3',(1.95,-.3,1.4),(0,-.15,math.pi+.35),.72,(.05,.25,.95),(.4,.85,1)); ca('ca4',(-1.7,1.2,4.75),(0,.15,math.pi-.3),.5,(.6,.05,.85),(1,.6,1)); ca('ca5',(2.1,1.0,4.6),(0,.1,.3),.5,(.03,.6,.4),(.7,1,.5))
+ca('ca1',(0,-1.0,2.85),(.0,.16,.42),1.2,(1,.24,.003),(1,.72,.16),(.9,.012,.004)); ca('ca2',(-1.95,-.2,1.4),(0,-.2,-.45),.72,(.85,.008,.02),(1,.55,.3),(1,.85,.7)); ca('ca3',(1.95,-.3,1.35),(0,-.15,math.pi+.45),.72,(.01,.12,.85),(.3,.85,1),(1,.55,.02)); ca('ca4',(-1.7,1.2,4.7),(0,.15,math.pi-.4),.52,(.4,.02,.75),(1,.55,1)); ca('ca5',(2.1,1.0,4.55),(0,.1,.4),.52,(.0,.45,.3),(.65,1,.45),(1,.8,.05))
 # luoi vang cong sau dan ca
 N=26; pt=lambda i,j:Vector(((i/N-.5)*7.4,1.9+1.0*math.cos((i/N-.5)*3)-.9*(j/N-.5)**2*3,.0+6.0*j/N+.5*math.cos((i/N-.5)*6)))
 cu=bpy.data.curves.new('luoi','CURVE'); cu.dimensions='3D'; cu.bevel_depth=.022
