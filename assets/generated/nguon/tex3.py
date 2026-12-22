@@ -42,7 +42,7 @@ for row in range(22,-3,-1):
         for k in range(16): q=r-k*2; d.ellipse((x-q,y-q,x+q,y+q),fill=70+k*11)
 h.filter(ImageFilter.GaussianBlur(1.5)).save('r/vay.png')
 C=[(200,20,30),(240,170,20),(20,110,210),(20,150,80),(130,40,190),(235,100,20)]
-for i,n in enumerate((8,3,27,45,12,68,7,36,51,19,72,5)):
+for i,n in enumerate((8,3,27,40,12,38,7,36,21,19,32,5)):
     im=Image.new('RGB',(W,H),C[i%6]); d=ImageDraw.Draw(im); f=ImageFont.truetype(F,240)
     for cx in(512,1536): d.ellipse((cx-190,512-190,cx+190,512+190),fill=(250,245,232)); d.text((cx,512),str(n),font=f,fill=(24,14,30),anchor='mm')
     im.save(f'r/so{i}.png')

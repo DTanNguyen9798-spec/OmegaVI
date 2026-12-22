@@ -26,7 +26,7 @@ for q in range(-N,N+1,2):
     for d in(1,-1):
         P=[pt(i,(d*i+q)%(2*N) if False else d*i+q) for i in range(N+1) if 0<=d*i+q+(N if d<0 else 0)<=N] if d>0 else [pt(i,-i+q+N) for i in range(N+1) if 0<=-i+q+N<=N]
         if len(P)>1: s=cu.splines.new('POLY'); s.points.add(len(P)-1); [setattr(s.points[k],'co',(*p,1)) for k,p in enumerate(P)]
-cu.materials.append(gold); C.objects.link(bpy.data.objects.new('luoi',cu))
+cu.materials.append(gold); lo=bpy.data.objects.new('luoi',cu); C.objects.link(lo); bpy.context.view_layer.update(); me=bpy.data.meshes.new_from_object(lo.evaluated_get(bpy.context.evaluated_depsgraph_get())); bpy.data.objects.remove(lo); add('nenluoi',me,None)
 # san ho, day bien, bong bong
 o=ball(1,(0,1,-.7),mat('catb',(.35,.42,.4),0,.85)[0],seg=64); o.scale=(9,5,1.0)
 for i in range(26):

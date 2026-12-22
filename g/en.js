@@ -13,6 +13,7 @@ Vòng quay|Lucky wheel
 Tính năng|Menu
 Điểm|Points
 Khách|Guest
+Chip|Chips
 Đóng|Close
 Điểm danh mỗi ngày nhận # điểm|Check in daily for # points
 Một lượt vòng quay miễn phí mỗi ngày|One free wheel spin a day
