@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>OmegaVI Quản trị</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Paytone+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="admin.css">
+</head><body class="out">
+<aside hidden id="side"><h1>Omega<em>VI</em></h1>
+  <nav><button data-page="overview">Tổng quan</button><button data-page="promos">Khuyến mãi</button><button data-page="games">Trò chơi</button><button data-page="players">Người chơi</button><button data-page="audit">Nhật ký</button></nav>
+  <div class="who"><span id="who"></span><a href="index.html">Mở sảnh</a><button id="logout">Đăng xuất</button></div></aside>
+<main>
+  <section id="noapi" class="card gate" hidden><h1>Omega<em>VI</em></h1><h2>Chưa có máy chủ</h2><p>Trang quản trị cần máy chủ riêng của OmegaVI. Trong thư mục dự án, chạy:</p><pre>node server.js</pre><p>rồi mở <b>http://localhost:8123/admin.html</b>.</p></section>
+  <form id="login" class="card gate" hidden><h1>Omega<em>VI</em></h1><h2>Đăng nhập quản trị</h2>
+    <label>Tên<input name="name" required maxlength="20" autocomplete="username" autocapitalize="none" spellcheck="false"></label>
+    <label>Mật khẩu<input name="pass" type="password" required maxlength="128" autocomplete="current-password"></label>
+    <p class="err" id="lerr" role="alert"></p><button class="main">Đăng nhập</button>
+  </form>
+  <p id="note" role="status"></p>
+  <section id="page" hidden></section>
+</main>
+<dialog id="dlg"><form id="form" method="dialog">
+  <h2 id="ftitle"></h2>
+  <label>Tên khuyến mãi<input name="title" required maxlength="60"></label>
+  <label>Mô tả<textarea name="desc" rows="2" maxlength="200"></textarea></label>
+  <div class="two"><label>Loại<select name="type"></select></label><label data-for="code">Mã quà<input name="code" maxlength="20" pattern="[A-Za-z0-9]{4,20}" title="4 đến 20 chữ cái không dấu hoặc số"></label></div>
+  <div class="two" data-for="mission"><label>Trò chơi<select name="game"></select></label><label>Số ván cần chơi<input name="goal" type="number" min="1" max="1000" step="1"></label></div>
+  <div class="two"><label>Phần thưởng<select name="reward"></select></label><label>Số lượng<input name="amount" type="number" min="1" max="100000" step="1" required></label></div>
+  <div class="two"><label>Bắt đầu<input name="start" type="date"></label><label>Kết thúc<input name="end" type="date"></label></div>
+  <label class="check"><input name="on" type="checkbox">Đang bật</label>
+  <p id="err" class="err" role="alert"></p>
+  <div class="acts"><button type="button" data-close>Hủy</button><button class="main">Lưu</button></div>
+</form></dialog>
+<dialog id="pdlg"><div id="pbody"></div></dialog>
+<script src="config.js"></script><script src="admin.js"></script>
+</body></html>

@@ -1,0 +1,202 @@
+// Tai khoan va dong bo voi server.js. Khong co may chu (python http.server) thi khong lam gi, sanh chay kieu khach.
+// Khi dang nhap: ban luu that nam o may chu; localStorage luon giu ban cua KHACH, khong ghi du lieu tai khoan xuong may.
+(() => {
+  if (!('api' in (document.documentElement?.dataset || {}))) return;
+  let cur = null, ver = 0, guest = '', sent = '', dirty = false, timer = 0, busy = '', line = Promise.resolve(), cfgText = '';
+  // Cai dat cua may (tieng, chuyen dong) thi giu, con lai ve 0
+  const blank = () => ({ ...('music' in w && { music: w.music }), ...('vol' in w && { vol: w.vol }), free: 0, paid: 0, locked: 0, chip: 0, day: '', spun: '', streak: 0, fav: [], sound: w.sound, calm: w.calm, played: 0, log: [], live: {}, spins: 0, claims: {}, prog: {} });
+  const bc = window.BroadcastChannel ? new BroadcastChannel('omegavi') : null;
+
+  const css = document.createElement('style');
+  css.textContent = `#tkToast{margin:auto auto 110px;max-width:min(92vw,460px);padding:10px 18px;border:2px solid #ffc62e;border-radius:18px;background:#2a1170;color:#fff;font:700 16px/1.35 'Baloo 2',system-ui,sans-serif;text-align:center;box-shadow:0 6px 20px #000a}
+.tk{margin-top:16px;padding:14px;border:2px solid #9a6cf0;border-radius:16px;background:#1a074599;text-align:left}.tk b{overflow-wrap:anywhere}.tk .acts{margin-top:12px}
+.tkf{text-align:left}.tkf label{display:block;margin-top:12px;font-weight:700}.tkf input:not([type=checkbox]){display:block;width:100%;font:inherit;font-weight:500;padding:10px 16px;border-radius:16px;border:2px solid var(--line);background:#0006;color:#fff}
+.tkf .ck{display:flex;gap:10px;align-items:center}.tkf .ck input{flex:none}.tkf .msg{text-align:center}
+.me span:last-child{max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}@media(max-width:560px){.me span:last-child{max-width:84px}}`;
+  document.head.append(css);
+  const toastBox = document.createElement('div');
+  toastBox.id = 'tkToast'; toastBox.setAttribute('role', 'status'); toastBox.popover = 'manual';
+  document.body.append(toastBox);
+  let toastT = 0;
+  function toast(t) { // popover de noi tren ca hop thoai dang mo
+    if (!toastBox.showPopover) { // trinh duyet cu
+      toastBox.style.cssText = 'position:fixed;inset:auto 4vw 110px;z-index:9'; toastBox.textContent = t; toastBox.hidden = false;
+      ($('dlg').open ? $('dlg') : document.body).append(toastBox);
+      clearTimeout(toastT); toastT = setTimeout(() => { toastBox.hidden = true; }, 5000); return;
+    }
+    try { toastBox.hidePopover(); } catch {}
+    toastBox.textContent = t; toastBox.showPopover();
+    clearTimeout(toastT); toastT = setTimeout(() => { try { toastBox.hidePopover(); } catch {} }, 5000);
+  }
+
+  async function api(method, path, body) {
+    let r, d = {};
+    try {
+      r = await fetch('/api/' + path, method === 'GET' ? {} : { method, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), keepalive: method === 'PUT' });
+      d = await r.json();
+    } catch { if (!r || r.ok) return { ok: false, status: 0, error: 'Không nối được máy chủ' }; }
+    return { ...d, ok: r.ok, status: r.status };
+  }
+  const stopTimer = () => { clearTimeout(timer); timer = 0; };
+  const later = ms => { timer = setTimeout(() => { timer = 0; queue(() => flush(false)); }, ms); };
+  // Moi viec doi ban luu xep hang, khong chay chong len nhau
+  const queue = fn => (line = line.then(fn, fn));
+
+  function show(name) {
+    document.querySelector('.me span:last-child').firstChild.data = name;
+    if (typeof leave === 'function') leave();
+    if ($('dlg').open) $('dlg').close();
+    save(); lobby();
+  }
+  function adopt(r) {
+    if (!cur) guest = JSON.stringify(w);
+    cur = r.user; ver = r.ver; w = { ...blank(), ...r.w }; dirty = false; sent = JSON.stringify(w); stopTimer();
+    show(cur.name);
+  }
+  function toGuest() {
+    cur = null; dirty = false; stopTimer();
+    let g = {}; try { g = JSON.parse(guest); } catch {}
+    w = { ...blank(), ...g };
+    show('Khách');
+  }
+  // Loi chung khi may chu tu choi: tra ve true neu da xu ly
+  function refused(r) {
+    if (r.status === 409 && r.w) { adopt(r); toast('Tiến độ vừa được cập nhật ở nơi khác. Đã nạp bản mới nhất.'); return true; }
+    if (r.status === 409 && r.other) { dirty = false; queue(sync); return true; }
+    if (r.status === 401) { toGuest(); toast(r.error); return true; }
+    return false;
+  }
+
+  const prevSave = window.onSave;
+  window.onSave = () => {
+    prevSave?.();
+    if (!cur) return;
+    try { localStorage.setItem('omegavi', guest); } catch {} // app.js vua ghi du lieu tai khoan, tra lai ban khach
+    if (JSON.stringify(w) === sent) return;
+    dirty = true;
+    // Dem tu lan doi dau tien, khong dat lai: tro goi save() lien tuc (ban ca) van duoc luu deu
+    if (!timer) later(1500);
+  };
+  const payload = v => { dirty = false; sent = JSON.stringify(w); return { uid: cur.id, ver: v, w }; };
+  async function flush(all = true) { // all: gui toi khi khong con gi moi; hen gio thi chi gui mot lan
+    stopTimer();
+    while (cur && dirty) {
+      busy = 'save';
+      const r = await api('PUT', 'save', payload(ver));
+      busy = '';
+      if (r.ok) { ver = Math.max(ver, r.ver); if (all) continue; return; }
+      if (refused(r)) return;
+      if (r.status === 400 || r.status === 413) return toast(`Chưa lưu được: ${r.error}`);
+      dirty = true; sent = ''; toast('Mất kết nối máy chủ. Sẽ tự lưu lại, bạn đừng đóng trang.');
+      stopTimer(); later(5000);
+      return;
+    }
+  }
+  addEventListener('pagehide', () => {
+    // Lan luu truoc chua co tra loi thi no se tang phien ban them 1
+    if (cur && dirty) api('PUT', 'save', payload(ver + (busy === 'save' ? 1 : 0))).then(r => { if (r.ok) ver = Math.max(ver, r.ver); });
+  });
+
+  async function sync() {
+    const r = await api('GET', 'state?ver=' + (cur ? ver : ''));
+    if (!r.ok) return;
+    const t = JSON.stringify(r.cfg);
+    if (t !== cfgText) { cfgText = t; applyCfg(r.cfg); }
+    if (!r.user) { if (cur) { toGuest(); toast('Bạn đã đăng xuất.'); } return; }
+    if (cur?.id === r.user.id) { if (r.w && !dirty && !$('dlg').open) adopt(r); return; }
+    if (!r.w) return queue(sync); // trung so phien ban voi nguoi truoc: hoi lai khong kem ver
+    adopt(r);
+  }
+  const wake = () => { if (!document.hidden) queue(sync); else if (dirty) queue(() => flush()); };
+  document.addEventListener('visibilitychange', wake);
+  addEventListener('pageshow', e => { if (e.persisted) wake(); });
+  setInterval(() => { if (!document.hidden) queue(sync); }, 60000);
+  if (bc) bc.onmessage = e => queue(async () => { if (!cur) await sync(); else { dirty = false; cur = { id: 0 }; ver = ''; await sync(); } if (cur && typeof e.data === 'string') { guest = e.data; save(); } });
+
+  // Nhan qua o may chu roi cong dung phan do vao ban dang choi
+  const take = (path, body) => queue(async () => {
+    await flush();
+    if (!cur) return 'Hãy đăng nhập lại';
+    if (dirty) return 'Không nối được máy chủ';
+    busy = 'claim';
+    const r = await api('POST', path, { uid: cur.id, ver, ...body });
+    busy = '';
+    if (!r.ok) { refused(r); return r.error; }
+    ver = r.ver;
+    if (r.id) w.claims[r.id] = r.day; else { w.day = r.day; w.streak = r.streak; }
+    w[{ chip: 'chip', point: 'free', spin: 'spins' }[r.reward]] += r.amount;
+    save(); beep(520, 660, 880); lobby();
+    return `Đã nhận ${rewardText(r)}`;
+  });
+  const run = async (btn, path, body, then) => {
+    if (btn.disabled) return;
+    btn.disabled = true;
+    const m = await take(path, body);
+    if (btn.isConnected && $('dlg').open) then(m); else toast(m);
+  };
+  const promo0 = views.promo, checkin0 = views.checkin;
+  views.promo = (note = '') => {
+    promo0(note);
+    const f = $('codeForm');
+    f.onsubmit = e => {
+      e.preventDefault();
+      const code = $('code').value.trim();
+      if (!cur) return views.promo('Đăng nhập ở mục Tính năng để nhập mã quà');
+      if (code) run(f.querySelector('button'), 'code', { code }, views.promo);
+    };
+    if (cur) document.querySelectorAll('[data-claim]').forEach(b => b.onclick = () => run(b, 'claim', { id: b.dataset.claim }, views.promo));
+  };
+  views.checkin = () => {
+    checkin0();
+    if (cur) $('act').onclick = () => run($('act'), 'checkin', {}, m => { views.checkin(); toast(m); });
+  };
+
+  // --- giao dien tai khoan ---
+  function form(reg, note = '', name = '') {
+    $('body').innerHTML = `<h2>${reg ? 'Đăng ký' : 'Đăng nhập'}</h2><form class="tkf"><p class="msg" role="alert">${esc(note)}</p>
+      <label>Tên<input name="name" required minlength="3" maxlength="20" autocomplete="username" autocapitalize="none" spellcheck="false" value="${esc(name)}"></label>
+      <label>Mật khẩu<input name="pass" type="password" required minlength="8" maxlength="128" autocomplete="${reg ? 'new-password' : 'current-password'}"></label>
+      ${reg ? '<p class="rule">Tên từ 3 ký tự, mật khẩu từ 8 ký tự. Hãy nhớ mật khẩu: chưa có cách lấy lại.</p><label class="ck"><input name="carry" type="checkbox" checked>Chuyển tiến độ khách sang tài khoản này</label>' : '<p class="rule">Tiến độ khách vẫn giữ trên máy này, đăng xuất là thấy lại.</p>'}
+      <div class="acts"><button class="go">${reg ? 'Tạo tài khoản' : 'Đăng nhập'}</button><button type="button" class="go alt">${reg ? 'Đã có tài khoản' : 'Đăng ký mới'}</button></div></form>`;
+    const f = $('body').querySelector('form'), [ok, other] = f.querySelectorAll('button');
+    other.onclick = () => form(!reg, '', f.elements.name.value);
+    f.onsubmit = async e => {
+      e.preventDefault();
+      if (ok.disabled) return;
+      ok.disabled = true;
+      const { name: n, pass, carry } = f.elements, moved = reg && carry.checked;
+      await queue(async () => {
+        const r = await api('POST', reg ? 'register' : 'login', { name: n.value, pass: pass.value, ...(moved ? { w } : {}) });
+        if (!r.ok) { if (f.isConnected) form(reg, r.error, n.value); return; }
+        adopt(r);
+        // Tien do da chuyen di thi khach bat dau lai, de nguoi sau tren may nay khong mang theo lan nua
+        if (moved) { guest = JSON.stringify(blank()); save(); }
+        bc?.postMessage(guest);
+        toast(`Chào ${r.user.name}!`);
+      });
+    };
+  }
+  async function logout(btn) {
+    btn.disabled = true;
+    await queue(async () => {
+      await flush();
+      if (!cur) return;
+      if (dirty && !confirm('Chưa lưu được tiến độ mới nhất. Vẫn đăng xuất?')) { btn.disabled = false; return; }
+      const r = await api('POST', 'logout', {});
+      if (!r.ok) { btn.disabled = false; return toast(r.error); }
+      toGuest(); bc?.postMessage(null); toast('Đã đăng xuất.');
+    });
+  }
+  const prevMenu = window.onMenu;
+  window.onMenu = () => {
+    prevMenu?.();
+    const d = document.createElement('div');
+    d.className = 'tk';
+    d.innerHTML = cur ? `<b>${esc(cur.name)}</b><p>Tiến độ được lưu trên máy chủ.</p><div class="acts"><button class="go alt">Đăng xuất</button></div>`
+      : '<b>Tài khoản</b><p>Bạn đang chơi kiểu khách. Có tài khoản thì chơi tiếp được trên máy khác và nhập được mã quà.</p><div class="acts"><button class="go">Đăng nhập</button><button class="go alt">Đăng ký</button></div>';
+    $('body').append(d);
+    const [a, b] = d.querySelectorAll('button');
+    if (cur) a.onclick = () => logout(a); else { a.onclick = () => form(false); b.onclick = () => form(true); }
+  };
+  document.addEventListener('DOMContentLoaded', () => queue(sync));
+})();

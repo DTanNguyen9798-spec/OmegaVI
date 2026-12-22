@@ -1,0 +1,125 @@
+/* Banh Xe Vinh, Baccarat, Rong Ho */
+dialog.g-roulette{width:min(94vw,860px)}
+dialog.g-baccarat,dialog.g-longho{width:min(94vw,600px)}
+
+/* Lich su */
+:is(.g-roulette,.g-baccarat,.g-longho) .bn-hist{margin:8px 0;padding:6px 8px;border-radius:14px;background:#1a0745aa;border:1px solid var(--line);font-size:13px}
+:is(.g-roulette,.g-baccarat,.g-longho) .bn-beads{display:flex;justify-content:center;gap:4px}
+:is(.g-roulette,.g-baccarat,.g-longho) .bn-beads i{flex:0 1 26px;aspect-ratio:1;display:grid;place-items:center;border-radius:50%;background:var(--k);border:1.5px solid #fff9;font-style:normal;font-weight:800;font-size:12px;line-height:1}
+:is(.g-roulette,.g-baccarat,.g-longho) .bn-beads i{font-size:12px}
+.g-baccarat .bn-beads i{font-size:10px}
+:is(.g-roulette,.g-baccarat,.g-longho) .bn-beads i:last-child{box-shadow:0 0 0 2px var(--gold)}
+:is(.g-roulette,.g-baccarat,.g-longho) .bn-meter{display:flex;gap:2px;height:7px;margin:6px 0 2px;border-radius:5px;overflow:hidden}
+:is(.g-roulette,.g-baccarat,.g-longho) .bn-meter s{box-shadow:inset 0 0 0 1px #fff8;border-radius:4px}
+:is(.g-roulette,.g-baccarat,.g-longho) .busy .bn-beads i:last-child,:is(.g-roulette,.g-baccarat,.g-longho) .busy .bn-stat{visibility:hidden}
+
+/* Chip chong tren cua */
+:is(.g-roulette,.g-baccarat,.g-longho) .bn-chip{position:absolute;right:3px;top:50%;margin-top:-13px;min-width:26px;height:26px;padding:0 2px;display:grid;place-items:center;border-radius:20px;font-style:normal;font-size:11px;font-weight:800;line-height:1;color:#2a0a4a;background:#ffd23e;border:3px dashed #fff;box-shadow:0 0 0 1px #3d0b2e,0 3px 4px #000a;pointer-events:none;z-index:1}
+:is(.g-roulette,.g-baccarat,.g-longho) .bn-chip.s1{box-shadow:0 0 0 1px #3d0b2e,0 3px 0 #1683e8,0 5px 4px #000a}
+:is(.g-roulette,.g-baccarat,.g-longho) .bn-chip.s2{box-shadow:0 0 0 1px #3d0b2e,0 3px 0 #0ea573,0 6px 0 #064a32,0 8px 4px #000a}
+:is(.g-roulette,.g-baccarat,.g-longho) .bn-chip.s3{box-shadow:0 0 0 1px #3d0b2e,0 3px 0 #7a35e8,0 6px 0 #ffc62e,0 9px 0 #3b0f8f,0 11px 4px #000a}
+:is(.g-roulette,.g-baccarat,.g-longho) .bn-old .bn-chip{opacity:.75}
+:is(.g-roulette,.g-baccarat,.g-longho) .bn-old .bn-hit .bn-chip{opacity:1}
+:is(.g-roulette,.g-baccarat,.g-longho) #body:not(.busy) .bn-hit{box-shadow:0 0 0 3px #fff,0 0 0 6px #ffc62e,0 0 20px #ffd23e;animation:bnGlow .7s ease-in-out infinite;z-index:1}
+
+/* Thanh chip va nut dinh duoi cua so */
+:is(.g-roulette,.g-baccarat,.g-longho) .bn-dock{position:sticky;bottom:-18px;z-index:2;margin:8px -18px -18px;padding:6px 8px 12px;background:linear-gradient(#2a0f70f2,#17063c);border-top:2px solid #ffc62e}
+:is(.g-roulette,.g-baccarat,.g-longho) .bn-dock .chips{margin:10px 0 8px}
+:is(.g-roulette,.g-baccarat,.g-longho) .bn-dock .chips button{width:50px;height:50px;font-size:15px}
+:is(.g-roulette,.g-baccarat,.g-longho) .bn-dock .acts{margin-top:0;gap:8px;flex-wrap:nowrap}
+:is(.g-roulette,.g-baccarat,.g-longho) .bn-dock .go{min-height:42px;padding:6px 14px;font-size:16px;white-space:nowrap}
+
+/* ===== Banh xe */
+.g-roulette .bn-wheelbox{position:relative;width:min(100%,280px);margin:6px auto}
+.g-roulette .bn-wheel{display:block;width:100%;filter:drop-shadow(0 8px 10px #000a) drop-shadow(0 0 14px #ffb40066)}
+.g-roulette .bn-rotor{transform:rotate(var(--w))}
+.g-roulette .bn-orbit{transform:rotate(var(--a))}
+.g-roulette .bn-ball{transform:translateY(-52px)}
+.g-roulette .bn-wait{display:none}
+.g-roulette .bn-bulb{animation:blink .8s calc(var(--i)*-.4s) steps(1) infinite}
+.g-roulette .busy .bn-rotor{animation:bnSpin 4.5s cubic-bezier(.2,.55,.3,1) both}
+.g-roulette .busy .bn-orbit{animation:bnOrbit 4.5s both}
+.g-roulette .busy .bn-ball{animation:bnDrop 4.5s linear both}
+.g-roulette .busy .bn-res{display:none}
+.g-roulette .busy .bn-wait{display:inline}
+.g-roulette #body:not(.busy) .bn-res{animation:bnPop .5s cubic-bezier(.3,1.8,.5,1) both}
+
+.g-roulette .bn-board{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:40px;gap:3px;padding:7px;margin:8px 0;border-radius:18px;background:radial-gradient(#13996a,#064a3a);border:3px solid #ffc62e;box-shadow:inset 0 4px 16px #000a}
+.g-roulette .bn-board button{grid-area:var(--v);position:relative;min-width:0;border-radius:8px;border:1.5px solid #ffe9b0aa;font-weight:800;font-size:17px;line-height:1.05;background:var(--k,#0b6a4a)}
+.g-roulette .bn-board button small{display:block;font-size:10px;font-weight:700;color:#ffe9b0}
+.g-roulette .bn-board .bn-outer{font-size:15px}
+.g-roulette .bn-board .bn-red{background:#d3164a}
+.g-roulette .bn-board .bn-black{background:#221238}
+.g-roulette .bn-board button:active{transform:scale(.93)}
+.g-roulette .bn-board .bn-chip{top:-4px;right:-3px;margin:0;min-width:23px;height:23px;font-size:10px}
+.g-roulette .busy .bn-board{opacity:.75}
+
+@media(min-width:760px){
+  .g-roulette .bn-top{display:grid;grid-template-columns:300px 1fr;gap:18px;align-items:center}
+  .g-roulette .bn-board{grid-template-columns:repeat(14,1fr);grid-auto-rows:44px}
+  .g-roulette .bn-board button{grid-area:var(--h)}
+  .g-roulette .bn-dock{display:flex;justify-content:center;align-items:center;gap:24px}
+  .g-roulette .bn-dock .chips,.g-roulette .bn-dock .acts{margin:4px 0}
+}
+
+/* ===== Ban bai */
+:is(.g-baccarat,.g-longho) .bn-felt{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px;margin:8px 0;border-radius:26px;background:radial-gradient(#16b07a,#064a4a);border:4px solid #ffc62e;box-shadow:inset 0 6px 22px #000b,0 5px 0 #a85a00}
+.g-longho .bn-felt{background:linear-gradient(105deg,#0b4f9a,#10285e 46%,#5a1a20 54%,#a8480f)}
+:is(.g-baccarat,.g-longho) .bn-side{min-width:0;padding:4px 2px;border-radius:18px;border:2px solid #fff3}
+:is(.g-baccarat,.g-longho) .bn-hero{display:block;width:min(100%,150px);height:96px;margin:auto;overflow:visible}
+.g-longho .bn-hero{height:118px;transform-origin:50% 90%}
+:is(.g-baccarat,.g-longho) .bn-side h3{font-size:18px;line-height:1.5;text-shadow:0 2px 3px #000a}
+:is(.g-baccarat,.g-longho) output{display:inline-block;min-width:28px;border-radius:14px;background:var(--metal);color:var(--ink);text-shadow:none}
+:is(.g-baccarat,.g-longho) output:empty,:is(.g-baccarat,.g-longho) .busy output{visibility:hidden}
+:is(.g-baccarat,.g-longho) .bn-cards{display:flex;justify-content:center;gap:4px;min-height:74px;perspective:600px}
+:is(.g-baccarat,.g-longho) .bn-card{flex:0 1 58px;min-width:0}
+.g-longho .bn-card{flex-basis:76px}
+:is(.g-baccarat,.g-longho) .bn-card>span{display:block;position:relative;transform-style:preserve-3d}
+:is(.g-baccarat,.g-longho) .bn-card .pc{display:block;width:100%;height:auto;filter:none}
+/* Hai mat bai nam tren hai lop rieng; khong dat opacity len lop xoay vi se lam phang 3D */
+:is(.g-baccarat,.g-longho) .bn-face,:is(.g-baccarat,.g-longho) .bn-rear{display:block;backface-visibility:hidden}
+:is(.g-baccarat,.g-longho) .bn-rear{position:absolute;inset:0;transform:rotateY(180deg)}
+:is(.g-baccarat,.g-longho) .bn-empty .bn-card{opacity:.8}
+:is(.g-baccarat,.g-longho) .busy .bn-card{animation:fade .2s calc(var(--i)*.65s + .1s) both}
+:is(.g-baccarat,.g-longho) .busy .bn-card>span{animation:bnFlip .65s calc(var(--i)*.65s + .1s) ease-in-out both}
+.g-longho .busy .bn-card{animation-delay:calc(var(--i)*.9s + .15s)}
+.g-longho .busy .bn-card>span{animation-duration:.9s;animation-delay:calc(var(--i)*.9s + .15s)}
+.g-longho .bn-vs{position:absolute;left:50%;top:46px;translate:-50% 0;z-index:1;font-size:24px;font-weight:800;color:var(--ink);background:var(--metal);border-radius:50%;width:48px;height:48px;display:grid;place-items:center;border:3px solid #fff3b0;box-shadow:0 0 18px #ffb400;animation:pulse 1.2s infinite}
+
+/* Net mat: mac dinh cho, co ket qua thi mung hoac xiu */
+:is(.g-baccarat,.g-longho) :is(.bn-joy,.bn-tear){display:none}
+:is(.g-baccarat,.g-longho) #body:not(.busy) .bn-won :is(.bn-joy){display:inline}
+:is(.g-baccarat,.g-longho) #body:not(.busy) .bn-lost .bn-tear{display:inline}
+:is(.g-baccarat,.g-longho) #body:not(.busy) :is(.bn-won,.bn-lost) .bn-idle{display:none}
+:is(.g-baccarat,.g-longho) #body:not(.busy) .bn-won{background:radial-gradient(#ffe27a66,#ffe27a11);border-color:#ffd23e;box-shadow:0 0 18px #ffd23e}
+:is(.g-baccarat,.g-longho) #body:not(.busy) .bn-won .bn-hero{animation:cheer .65s ease-in-out infinite}
+:is(.g-baccarat,.g-longho) #body:not(.busy) .bn-lost .bn-hero{filter:saturate(.45) brightness(.8);transform:translateY(6px) rotate(-7deg) scale(.92)}
+:is(.g-baccarat,.g-longho) .busy .bn-felt .bn-hero{animation:bnTense .5s ease-in-out infinite}
+
+:is(.g-baccarat,.g-longho) .bn-spots{display:grid;grid-template-columns:1fr .85fr 1fr;gap:9px;margin:10px 0}
+:is(.g-baccarat,.g-longho) .bn-spots button{position:relative;min-width:0;min-height:74px;padding:6px 2px 8px;border-radius:18px;border:3px solid #ffc62e;box-shadow:0 4px 0 #a85a00;text-shadow:0 2px 2px #0009}
+:is(.g-baccarat,.g-longho) .bn-spots b{display:block;font-size:22px;line-height:1.2}
+:is(.g-baccarat,.g-longho) .bn-spots small{display:block;font-size:12px;font-weight:700}
+:is(.g-baccarat,.g-longho) .bn-spots .bn-chip{top:-8px;right:-4px;margin:0;text-shadow:none}
+:is(.g-baccarat,.g-longho) .bn-spots u{position:absolute;inset:auto 0 -9px;margin:auto;width:max-content;padding:0 7px;border-radius:10px;font-size:11px;font-weight:800;text-decoration:none;background:#fff;color:#1b1440;text-shadow:none}
+:is(.g-baccarat,.g-longho) .busy .bn-spots u{display:none}
+:is(.g-baccarat,.g-longho) .bn-spots button:active{transform:scale(.95)}
+:is(.g-baccarat,.g-longho) .bn-blue{background:radial-gradient(circle at 50% 30%,#4ab0ff,#1240a8)}
+:is(.g-baccarat,.g-longho) .bn-green{background:radial-gradient(circle at 50% 30%,#3fe08f,#066a3a)}
+:is(.g-baccarat,.g-longho) .bn-ruby{background:radial-gradient(circle at 50% 30%,#ff6d8d,#a80f36)}
+:is(.g-baccarat,.g-longho) .bn-orange{background:radial-gradient(circle at 50% 30%,#ffb04a,#b8440a)}
+.g-longho .busy .bn-note{visibility:hidden}
+.g-longho .bn-note{font-size:13px;color:var(--gold)}
+
+@keyframes bnSpin{from{transform:rotate(calc(var(--w) - 900deg))}to{transform:rotate(var(--w))}}
+/* Bi quay nguoc chieu banh xe, roi vao o o khoang 84% roi quay theo banh xe */
+@keyframes bnOrbit{0%{transform:rotate(calc(var(--a) + 2520deg));animation-timing-function:cubic-bezier(.25,.5,.45,1)}84%,100%{transform:rotate(var(--a))}}
+@keyframes bnDrop{0%,52%{transform:translateY(-87.5px)}64%{transform:translateY(-55px)}69%{transform:translateY(-72px)}75%{transform:translateY(-52px)}79%{transform:translateY(-62px)}84%,100%{transform:translateY(-52px)}}
+@keyframes bnPop{from{opacity:0;scale:.2}}
+@keyframes bnGlow{50%{filter:brightness(1.45)}}
+@keyframes bnFlip{0%{transform:translate(70px,-90px) rotate(30deg) rotateY(180deg)}40%{transform:rotateY(180deg)}55%{transform:translateY(-8px) rotateY(180deg)}100%{transform:rotateY(0)}}
+@keyframes bnTense{50%{transform:scale(1.06) translateY(-2px)}}
+@media(max-width:560px){
+  :is(.g-roulette,.g-baccarat,.g-longho) .bn-dock{bottom:-14px;margin:8px -12px -14px;padding:4px 4px 10px}
+  .g-roulette .bn-wheelbox{width:min(100%,260px)}
+}

@@ -1,0 +1,80 @@
+dialog.g-tienlen{width:min(96vw,700px);padding:12px 9px}
+.g-tienlen #body>h2+p{margin:0}
+.g-tienlen .tl-felt{position:relative;height:272px;margin:6px 0 10px;border:5px solid #ffc62e;border-radius:44px;background:radial-gradient(ellipse at 50% 50%,#1cc487,#0b7a5c 55%,#05403c);box-shadow:inset 0 0 0 3px #7a4a00,inset 0 8px 26px #000b,0 6px 0 #a85a00,0 10px 18px #0007}
+.g-tienlen .tl-felt:before{content:'';position:absolute;inset:12px;border-radius:30px;border:2px dashed #ffe27a44;pointer-events:none}
+.g-tienlen .tl-seat{position:absolute;z-index:2;display:flex;flex-direction:column;align-items:center;width:76px;line-height:1.1}
+.g-tienlen .tl-s1{right:2px;top:72px}
+.g-tienlen .tl-s3{left:2px;top:72px}
+.g-tienlen .tl-s2{left:50%;top:6px;width:170px;margin-left:-78px;flex-direction:row;gap:8px;text-align:left}
+.g-tienlen .tl-face{position:relative;width:56px;height:56px;flex:none;border-radius:50%;background:radial-gradient(#ffd9f0,#7a35e8);border:3px solid #ffe27a;box-shadow:0 4px 0 #0006}
+.g-tienlen .tl-face svg{width:100%;height:100%;overflow:visible}
+.g-tienlen .tl-face i{position:absolute;right:-10px;bottom:-4px;width:24px;height:30px;display:grid;place-items:center;border-radius:5px;background:linear-gradient(#ff6d8d,#c3103f);border:2px solid #ffe27a;font-style:normal;font-weight:800;font-size:13px;box-shadow:-4px 0 0 -1px #7a0a2a}
+.g-tienlen .tl-info{display:block;min-width:0}
+.g-tienlen .tl-info b{display:block;font-size:13px;white-space:nowrap;text-shadow:0 2px 2px #000}
+.g-tienlen .tl-info em{display:block;min-height:15px;font-style:normal;font-size:12px;font-weight:800;white-space:nowrap;color:#ffe27a;text-shadow:0 1px 2px #000}
+.g-tienlen .tl-on .tl-face{border-color:#fff;box-shadow:0 0 0 4px #ffd23e,0 0 22px 6px #ffd23e;animation:pulse .7s ease-in-out infinite}
+.g-tienlen .tl-out .tl-face{filter:grayscale(.85) brightness(.6)}
+.g-tienlen .tl-out .tl-info em{color:#c9c2e0}
+.g-tienlen .tl-won .tl-face{box-shadow:0 0 0 4px #ff3f6c,0 0 24px 8px #ffd23e;animation:cheer .8s ease-in-out infinite}
+
+.g-tienlen .tl-mid{position:absolute;inset:92px 76px 30px}
+.g-tienlen .tl-pile{--cw:44px;--room:150px;position:absolute;left:0;right:0;top:12px;display:flex;justify-content:center}
+.g-tienlen .tl-pile span{flex:none;width:var(--cw);line-height:0}
+.g-tienlen .tl-pile span+span{margin-left:calc(min(var(--cw) * .7, (var(--room) - var(--cw)) / var(--n)) - var(--cw))}
+.g-tienlen .tl-pile .pc{width:100%}
+.g-tienlen .tl-pile.tl-long{--room:286px;left:-60px;right:-60px;top:72px;z-index:3}
+.g-tienlen .tl-old.tl-long{top:56px}
+.g-tienlen .tl-long.tl-now span{transform:rotate(calc((var(--i) - var(--n) / 2) * 1.2deg))}
+.g-tienlen .tl-now span{transform:rotate(calc((var(--i) - var(--n) / 2) * 3deg))}
+.g-tienlen .tl-old{top:0;opacity:.45;transform:rotate(-9deg) scale(.86)}
+.g-tienlen .tl-fly{animation:tl-fly .34s cubic-bezier(.2,.8,.3,1.2) both}
+.g-tienlen .tl-tag{position:absolute;left:-6px;right:-6px;bottom:0;margin:0;font-size:13px;font-weight:800;color:#d8ffe8;text-shadow:0 1px 2px #000}
+.g-tienlen .tl-tag:empty{display:none}
+.g-tienlen .tl-logo{margin:18px 0 0;font-family:'Paytone One','Baloo 2',sans-serif;font-size:25px;line-height:1.2;color:#ffe27a;text-shadow:0 3px 0 #0006}
+.g-tienlen .tl-logo small{display:block;font-size:14px;color:#d8ffe8}
+.g-tienlen .tl-pot{position:absolute;left:14px;top:12px;font-size:12px;font-weight:800;padding:1px 9px;border-radius:12px;background:#0007;color:#ffe27a}
+.g-tienlen .tl-me{position:absolute;left:0;right:0;bottom:8px;font-size:13px;font-weight:800;color:#c9ffe4;pointer-events:none}
+
+.g-tienlen .msg{margin:4px 0;font-size:16px;line-height:1.3}
+.g-tienlen .tl-hand{display:flex;flex-wrap:wrap;justify-content:center;align-content:flex-start;row-gap:6px;min-height:148px;padding:11px 0 2px;border-radius:18px}
+.g-tienlen .tl-turn{background:linear-gradient(#ffd23e00,#ffd23e2e);box-shadow:0 3px 0 #ffd23e}
+.g-tienlen .tl-hand button{flex:0 0 14.28%;padding:0 1.5px;line-height:0;border-radius:7px;touch-action:manipulation;transition:transform .12s}
+.g-tienlen .tl-hand .pc{width:100%;max-width:56px}
+.g-tienlen .tl-hand [aria-pressed=true]{transform:translateY(-10px)}
+.g-tienlen .tl-hand [aria-pressed=true] .pc{filter:drop-shadow(0 0 3px #ffd23e) drop-shadow(0 0 7px #ffb400)}
+.g-tienlen .tl-hand .tl-gap{position:relative}
+.g-tienlen .tl-hand .tl-gap:before{content:'';position:absolute;left:-1px;top:10%;bottom:10%;width:3px;border-radius:3px;background:#ffd23e}
+.g-tienlen .tl-deal button{animation:tl-deal .35s calc(var(--i) * .045s) both}
+.g-tienlen .tl-acts{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:8px}
+.g-tienlen .tl-acts .go{min-height:44px;padding:7px 2px;font-size:15px;white-space:nowrap}
+.g-tienlen .chips{margin:12px 0}
+.g-tienlen #tl-deal{min-width:170px;min-height:44px}
+.g-tienlen.g-tienlen .busy #tl-deal{opacity:.55}
+.g-tienlen .tl-rules{margin-top:10px;text-align:left;font-size:13px;color:#e2d2ff}
+.g-tienlen .tl-rules summary{min-height:40px;line-height:40px;text-align:center;font-weight:800;cursor:pointer}
+.g-tienlen .tl-rules ul{padding-left:18px}
+
+.g-tienlen .tl-shout{position:fixed;left:0;right:0;top:30vh;z-index:4;pointer-events:none;font-family:'Paytone One','Baloo 2',sans-serif;font-size:clamp(40px,12vw,76px);color:#ffe27a;-webkit-text-stroke:2px #7a0a2a;text-shadow:0 5px 0 #c3103f,0 0 26px #ff3f6c,0 10px 14px #000a;animation:tl-shout 1.5s both}
+
+@media(min-width:600px){
+  dialog.g-tienlen{padding:14px 18px}
+  .g-tienlen .tl-felt{height:310px;border-radius:120px}
+  .g-tienlen .tl-felt:before{border-radius:106px}
+  .g-tienlen .tl-s1{right:26px;top:96px}
+  .g-tienlen .tl-s3{left:26px;top:96px}
+  .g-tienlen .tl-mid{inset:100px 130px 30px}
+  .g-tienlen .tl-pile{--cw:58px;--room:340px}
+  .g-tienlen .tl-pile.tl-long{--room:420px;left:-70px;right:-70px;top:54px}
+  .g-tienlen .tl-old.tl-long{top:40px}
+  .g-tienlen .tl-pot{left:66px;top:22px}
+  .g-tienlen .tl-hand{flex-wrap:nowrap;min-height:100px}
+  .g-tienlen .tl-hand button{flex-basis:7.69%}
+}
+@media(min-width:600px) and (max-height:760px){
+  .g-tienlen .tl-felt{height:264px}
+  .g-tienlen .tl-s1,.g-tienlen .tl-s3{top:78px}
+  .g-tienlen .tl-mid{inset:88px 130px 26px}
+}
+@keyframes tl-fly{from{opacity:.2;translate:var(--x) var(--y);rotate:35deg;scale:.6}}
+@keyframes tl-deal{from{opacity:0;translate:0 -200px;rotate:30deg}}
+@keyframes tl-shout{0%{opacity:0;scale:2.4;rotate:-14deg}14%{opacity:1;scale:1;rotate:-6deg}24%{scale:1.14}34%,78%{opacity:1;scale:1}100%{opacity:0;translate:0 -40px}}

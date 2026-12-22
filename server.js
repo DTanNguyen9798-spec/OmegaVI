@@ -1,0 +1,460 @@
+// May chu OmegaVI: trang tinh + API, chi dung thu vien co san cua Node.
+//   node server.js                    chay tai http://localhost:8123 (doi cong bang bien PORT)
+//   node server.js --tao-admin <ten>  tao hoac dat lai mat khau quan tri (hoi mat khau qua stdin)
+//   node server.js --sao-luu          chep co so du lieu vao data/sao-luu/
+// GIOI HAN: ket qua van choi tinh o trinh duyet, may chu chi luu lai. No kiem hinh dang du lieu, giu cho
+// hai thiet bi khong ghi de nhau va khong phat trung qua, nhung KHONG chung thuc duoc so chip: ai sua
+// yeu cau gui len van tu cho minh chip duoc. Dung coi so du o day la chong gian lan.
+const http = require('node:http'), fs = require('node:fs'), path = require('node:path'), vm = require('node:vm'), net = require('node:net');
+const crypto = require('node:crypto'), { promisify } = require('node:util'), { DatabaseSync } = require('node:sqlite');
+const ROOT = __dirname, scrypt = promisify(crypto.scrypt);
+const DAY = 864e5, MAX = Number.MAX_SAFE_INTEGER; // co tro tra ca ty chip mot van
+
+const { GAMES, PROMO_TYPES, REWARDS, DEFAULT_CFG } = JSON.parse(vm.runInNewContext(
+  fs.readFileSync(path.join(ROOT, 'config.js'), 'utf8') + ';JSON.stringify({ GAMES, PROMO_TYPES, REWARDS, DEFAULT_CFG })', { structuredClone }));
+
+// Chi nhung tep nay duoc phuc vu; so khop nguyen van, khong giai ma duong dan
+const PAGES = new Set(['index.html', 'admin.html', 'style.css', 'admin.css', 'config.js', 'art.js', 'sym.js', 'app.js', 'fx.js', 'games.js', 'mini.js', 'admin.js']);
+const staticFile = p => { const f = p === '/' ? 'index.html' : p.slice(1); return PAGES.has(f) || /^g\/[a-z0-9]+\.(js|css)$/.test(f) ? f : null; };
+const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8' };
+const HEADERS = {
+  'Content-Security-Policy': "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'",
+  'X-Content-Type-Options': 'nosniff', 'X-Frame-Options': 'DENY', 'Referrer-Policy': 'same-origin',
+  'Cross-Origin-Resource-Policy': 'same-origin', 'Cross-Origin-Opener-Policy': 'same-origin',
+};
+
+class Err extends Error { constructor(status, msg, extra) { super(msg); this.status = status; this.extra = extra; } }
+const bad = (msg = 'Dữ liệu không hợp lệ') => { throw new Err(400, msg); };
+const day = (back = 0) => new Date(Date.now() - back * DAY).toLocaleDateString('sv'); // theo gio cua may chu
+const isObj = v => v !== null && typeof v === 'object' && !Array.isArray(v);
+const nat = v => Number.isSafeInteger(v) && v >= 0 && v <= MAX;
+const isDay = v => v === '' || (typeof v === 'string' && /^\d{4}-\d\d-\d\d$/.test(v) && !isNaN(Date.parse(v)));
+const KEY = /^[A-Za-z0-9][\w-]{0,39}$/;
+
+// ---- Ban luu cua nguoi choi (bien w cua app.js) ----
+const NUMS = ['free', 'paid', 'locked', 'chip', 'streak', 'played', 'spins'];
+const blank = () => ({ free: 0, paid: 0, locked: 0, chip: 0, day: '', spun: '', streak: 0, fav: [], sound: true, calm: false, played: 0, log: [], live: {}, spins: 0, claims: {}, prog: {} });
+const tooDeep = (v, n) => v !== null && typeof v === 'object' && (n === 0 || Object.values(v).some(i => tooDeep(i, n - 1)));
+function cleanW(x) {
+  const o = blank(), no = k => bad(`Bản lưu sai ở mục ${k}`);
+  if (!isObj(x)) no('gốc');
+  const map = (k, ok, max) => { if (!isObj(x[k]) || Object.keys(x[k]).length > max || !Object.entries(x[k]).every(([a, v]) => KEY.test(a) && ok(v))) no(k); return x[k]; };
+  for (const k of Object.keys(x)) {
+    const v = x[k];
+    if (NUMS.includes(k)) { if (!nat(v)) no(k); o[k] = v; }
+    else if (k === 'day' || k === 'spun') { if (!isDay(v)) no(k); o[k] = v; }
+    else if (k === 'sound' || k === 'calm') { if (typeof v !== 'boolean') no(k); o[k] = v; }
+    else if (k === 'fav') { if (!Array.isArray(v) || v.length > 100 || !v.every(i => typeof i === 'string' && KEY.test(i))) no(k); o[k] = v; }
+    else if (k === 'log') {
+      if (!Array.isArray(v) || v.length > 20 || !v.every(l => Array.isArray(l) && typeof l[0] === 'string' && KEY.test(l[0]) && Number.isSafeInteger(l[1]) && Math.abs(l[1]) <= MAX)) no(k);
+      o[k] = v.map(l => [l[0], l[1]]);
+    }
+    else if (k === 'claims') o[k] = map(k, i => i !== '' && isDay(i), 1000);
+    else if (k === 'prog') o[k] = map(k, nat, 1000);
+    else if (k === 'live') o[k] = map(k, () => true, 200);
+    // Khoa rieng cua tung tro hay am thanh (dvHist, music, vol...): giu nguyen, chi chan bang kich thuoc chung cua body
+    else if (k !== '__proto__') o[k] = v;
+  }
+  if (tooDeep(o, 40)) no('gốc'); // json_extract cua SQLite hong khi long qua sau
+  return o;
+}
+
+function cleanPromo(x, promos) {
+  if (!isObj(x)) bad();
+  const s = (k, max) => { const v = x[k] ?? ''; if (typeof v !== 'string' || v.length > max) bad(); return v.trim(); };
+  const old = x.id ? promos.find(p => p.id === x.id) : null;
+  if (x.id && !old) throw new Err(404, 'Khuyến mãi này không còn nữa');
+  const p = { id: old?.id ?? crypto.randomUUID(), on: x.on === true, type: s('type', 20), title: s('title', 60), desc: s('desc', 200), reward: s('reward', 20), amount: x.amount, start: s('start', 10), end: s('end', 10), code: '', game: '', goal: 1 };
+  if (!p.title) bad('Nhập tên khuyến mãi.');
+  if (!Object.hasOwn(PROMO_TYPES, p.type) || !Object.hasOwn(REWARDS, p.reward)) bad();
+  if (!Number.isInteger(p.amount) || p.amount < 1 || p.amount > 100000) bad('Số lượng từ 1 đến 100.000.');
+  if (!isDay(p.start) || !isDay(p.end)) bad('Ngày không hợp lệ.');
+  if (p.start && p.end && p.end < p.start) bad('Ngày kết thúc phải sau ngày bắt đầu.');
+  if (p.type === 'code') {
+    p.code = s('code', 20).toUpperCase();
+    if (!/^[A-Z0-9]{4,20}$/.test(p.code)) bad('Mã quà gồm 4 đến 20 chữ cái không dấu hoặc số.');
+    if (promos.some(q => q.code === p.code && q.id !== p.id)) bad('Mã này đã dùng cho khuyến mãi khác.');
+  }
+  if (p.type === 'mission') {
+    p.game = s('game', 20); p.goal = x.goal;
+    if (p.game && !GAMES.some(g => g.id === p.game)) bad();
+    if (!Number.isInteger(p.goal) || p.goal < 1 || p.goal > 1000) bad('Số ván từ 1 đến 1.000.');
+  }
+  if (!old && promos.length >= 200) bad('Đã có quá nhiều khuyến mãi, hãy xóa bớt.');
+  return p;
+}
+const live = p => p.on && (!p.start || p.start <= day()) && (!p.end || p.end >= day());
+
+// ---- Mat khau, ten ----
+const hashPass = (pass, salt) => scrypt(pass.normalize('NFKC'), salt, 32, { N: 32768, r: 8, p: 1, maxmem: 128 * 1024 * 1024 });
+const DUMMY = crypto.randomBytes(16);
+async function checkPass(pass, row) { // ten khong ton tai van bam mot lan de thoi gian tra loi nhu nhau
+  const h = await hashPass(pass, row?.salt ?? DUMMY);
+  return !!row && crypto.timingSafeEqual(h, row.hash);
+}
+function cleanName(v) {
+  const n = typeof v === 'string' ? v.normalize('NFKC').trim() : '';
+  if (!/^[\p{Script=Latin}0-9_]{3,20}$/u.test(n)) bad('Tên gồm 3 đến 20 chữ cái, số hoặc dấu gạch dưới.');
+  return n;
+}
+function cleanPass(v, min = 8) {
+  if (typeof v !== 'string' || v.length < min || v.length > 128) bad(`Mật khẩu từ ${min} đến 128 ký tự.`);
+  return v;
+}
+const sha = s => crypto.createHash('sha256').update(s).digest('hex');
+
+// ---- Co so du lieu ----
+const DAU_DEV = 0x4f564456; // dau cua co so du lieu Dev (PRAGMA application_id), xem dev.js
+function openDb(dir, laDev = false) {
+  fs.mkdirSync(dir, { recursive: true });
+  const db = new DatabaseSync(path.join(dir, 'omegavi.db'));
+  // Ban thuong khong mo co so du lieu Dev, ban Dev khong mo co so du lieu thuong
+  const coDau = db.prepare('PRAGMA application_id').get().application_id === DAU_DEV;
+  if (coDau !== laDev) {
+    if (coDau || db.prepare('SELECT 1 FROM sqlite_master').get()) { db.close(); throw new Err(400, coDau ? 'Đây là cơ sở dữ liệu Dev, máy chủ thường không mở. Dùng: node dev.js' : 'Cơ sở dữ liệu này không có dấu Dev, công cụ Dev không mở.'); }
+    db.exec(`PRAGMA application_id = ${DAU_DEV}`);
+  }
+  db.exec(`PRAGMA busy_timeout=5000; PRAGMA journal_mode=WAL; PRAGMA synchronous=NORMAL; PRAGMA foreign_keys=ON;
+    CREATE TABLE IF NOT EXISTS players(id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, key TEXT NOT NULL UNIQUE, salt BLOB NOT NULL, hash BLOB NOT NULL, locked INTEGER NOT NULL DEFAULT 0, w TEXT NOT NULL, ver INTEGER NOT NULL DEFAULT 1, created INTEGER NOT NULL, seen INTEGER NOT NULL);
+    CREATE TABLE IF NOT EXISTS admins(id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, key TEXT NOT NULL UNIQUE, salt BLOB NOT NULL, hash BLOB NOT NULL);
+    CREATE TABLE IF NOT EXISTS sessions(token TEXT PRIMARY KEY, kind TEXT NOT NULL, uid INTEGER NOT NULL, expires INTEGER NOT NULL);
+    CREATE INDEX IF NOT EXISTS sessions_uid ON sessions(kind, uid);
+    CREATE TABLE IF NOT EXISTS claims(pid INTEGER NOT NULL REFERENCES players(id), promo TEXT NOT NULL, slot TEXT NOT NULL, day TEXT NOT NULL, PRIMARY KEY(pid, promo, slot));
+    CREATE TABLE IF NOT EXISTS plays(game TEXT PRIMARY KEY, n INTEGER NOT NULL);
+    CREATE TABLE IF NOT EXISTS config(id INTEGER PRIMARY KEY CHECK(id = 1), json TEXT NOT NULL);
+    CREATE TABLE IF NOT EXISTS audit(id INTEGER PRIMARY KEY AUTOINCREMENT, at INTEGER NOT NULL, admin TEXT NOT NULL, action TEXT NOT NULL, detail TEXT NOT NULL);
+    CREATE TRIGGER IF NOT EXISTS audit_upd BEFORE UPDATE ON audit BEGIN SELECT RAISE(ABORT, 'nhat ky chi them'); END;
+    CREATE TRIGGER IF NOT EXISTS audit_del BEFORE DELETE ON audit BEGIN SELECT RAISE(ABORT, 'nhat ky chi them'); END;`);
+  const cache = new Map();
+  const q = sql => { let s = cache.get(sql); if (!s) cache.set(sql, s = db.prepare(sql)); return s; };
+  const tx = fn => { db.exec('BEGIN IMMEDIATE'); try { const r = fn(); db.exec('COMMIT'); return r; } catch (e) { db.exec('ROLLBACK'); throw e; } };
+  if (!q('SELECT 1 FROM config').get()) {
+    // Ma trong config.js ai cung doc duoc, nen may chu tu sinh ma khac; xem ma trong trang quan tri
+    const promos = DEFAULT_CFG.promos.map(p => p.type === 'code' ? { ...p, code: crypto.randomBytes(4).toString('hex').toUpperCase() } : p);
+    q('INSERT OR IGNORE INTO config VALUES(1, ?)').run(JSON.stringify({ off: [], promos }));
+  }
+  return { db, q, tx, audit: (admin, action, detail) => q('INSERT INTO audit(at, admin, action, detail) VALUES(?, ?, ?, ?)').run(Date.now(), admin, action, detail) };
+}
+async function setAdmin({ q, tx, audit }, name, pass) {
+  name = cleanName(name); cleanPass(pass, 10);
+  const salt = crypto.randomBytes(16), hash = await hashPass(pass, salt), key = name.toLowerCase();
+  return tx(() => {
+    const old = q('SELECT id FROM admins WHERE key = ?').get(key);
+    if (old) { q('UPDATE admins SET salt = ?, hash = ? WHERE id = ?').run(salt, hash, old.id); q("DELETE FROM sessions WHERE kind = 'a' AND uid = ?").run(old.id); }
+    else q('INSERT INTO admins(name, key, salt, hash) VALUES(?, ?, ?, ?)').run(name, key, salt, hash);
+    audit('(dòng lệnh)', old ? 'Đặt lại mật khẩu quản trị' : 'Tạo quản trị', name);
+    return !old;
+  });
+}
+
+// ---- Gioi han so lan thu (trong bo nho, tinh theo cua so thoi gian) ----
+function limiter() {
+  const m = new Map();
+  return {
+    take(key, max, ms) {
+      const now = Date.now(); let e = m.get(key);
+      if (!e || e.until < now) {
+        if (m.size > 20000) for (const [k, v] of m) if (v.until < now || m.size > 20000) m.delete(k);
+        m.set(key, e = { n: 0, until: now + ms });
+      }
+      if (e.n >= max) throw new Err(429, `Thử quá nhiều lần. Đợi ${Math.ceil((e.until - now) / 60000)} phút rồi thử lại.`);
+      e.n++;
+    },
+    refund(key) { const e = m.get(key); if (e?.n) e.n--; },
+  };
+}
+
+function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limits = {}, dev = null } = {}) { // dev: chi dev.js truyen vao
+  const store = openDb(dir, !!dev), { q, tx, audit } = store, lim = limiter();
+  const LIM = { register: 10, login: 5, loginIp: 30, loginName: 50, code: 10, codeIp: 40, ...limits };
+  const COOKIE = { p: ['ov_choi', '/api', 30 * DAY], a: ['ov_quantri', '/api/admin', DAY / 2] };
+  const cfg = () => JSON.parse(q('SELECT json FROM config').get().json);
+  const setCfg = c => q('UPDATE config SET json = ?').run(JSON.stringify(c));
+  const publicCfg = () => {
+    const c = cfg();
+    return { off: c.off, promos: c.promos.filter(p => live(p) && p.type !== 'code') };
+  };
+
+  // --- phien ---
+  const token = (c, kind) => (c.req.headers.cookie || '').split(/;\s*/).find(x => x.startsWith(COOKIE[kind][0] + '='))?.slice(COOKIE[kind][0].length + 1);
+  const setCookie = (c, kind, val, age) => c.res.setHeader('Set-Cookie', `${COOKIE[kind][0]}=${val}; Path=${COOKIE[kind][1]}; Max-Age=${age}; HttpOnly; SameSite=Strict${https ? '; Secure' : ''}`);
+  function endSession(c, kind) { const t = token(c, kind); if (t) q('DELETE FROM sessions WHERE token = ?').run(sha(t)); setCookie(c, kind, '', 0); }
+  function startSession(c, kind, uid) {
+    endSession(c, kind);
+    q('DELETE FROM sessions WHERE expires < ?').run(Date.now());
+    const t = crypto.randomBytes(32).toString('base64url'), ms = COOKIE[kind][2];
+    q('INSERT INTO sessions VALUES(?, ?, ?, ?)').run(sha(t), kind, uid, Date.now() + ms);
+    setCookie(c, kind, t, ms / 1000);
+  }
+  const uidOf = (c, kind) => { const t = token(c, kind); return t ? q('SELECT uid FROM sessions WHERE token = ? AND kind = ? AND expires > ?').get(sha(t), kind, Date.now())?.uid : undefined; };
+  const playerOf = c => { const id = uidOf(c, 'p'); return id && q('SELECT * FROM players WHERE id = ? AND locked = 0').get(id); };
+  const adminOf = c => { const id = uidOf(c, 'a'); return id && q('SELECT id, name FROM admins WHERE id = ?').get(id); };
+
+  // --- dang nhap: dem truoc khi bam de gui song song khong lach duoc ---
+  async function login(c, kind) {
+    const { name, pass } = c.body;
+    if (typeof name !== 'string' || typeof pass !== 'string' || name.length > 60 || pass.length > 128) bad('Sai tên hoặc mật khẩu.');
+    const key = name.normalize('NFKC').trim().toLowerCase();
+    const keys = [[`${kind}ip:${c.ip}`, LIM.loginIp], [`${kind}ni:${c.ip}:${key}`, LIM.login], [`${kind}n:${key}`, LIM.loginName]];
+    keys.forEach(([k, n]) => lim.take(k, n, 15 * 60000));
+    const table = kind === 'p' ? 'players' : 'admins', row = q(`SELECT * FROM ${table} WHERE key = ?`).get(key);
+    if (!await checkPass(pass, row)) {
+      if (kind === 'a' && row) audit(row.name, 'Đăng nhập sai', `Từ ${c.ip}`);
+      throw new Err(401, 'Sai tên hoặc mật khẩu.');
+    }
+    keys.forEach(([k]) => lim.refund(k));
+    const now = q(`SELECT * FROM ${table} WHERE id = ?`).get(row.id); // doc lai: co the vua bi khoa hay doi mat khau
+    if (!now || Buffer.compare(now.hash, row.hash)) throw new Err(401, 'Sai tên hoặc mật khẩu.');
+    if (now.locked) throw new Err(403, 'Tài khoản này đang bị khóa.');
+    startSession(c, kind, row.id);
+    return now;
+  }
+
+  // --- ban luu ---
+  const full = p => ({ user: { id: p.id, name: p.name }, ver: p.ver, w: JSON.parse(p.w) });
+  // uid di kem de tab con giu nguoi cu khong ghi sang nguoi vua dang nhap o tab khac
+  function mine(c) {
+    if (c.body.uid !== c.player.id) throw new Err(409, 'Bạn vừa đổi tài khoản ở tab khác.', { other: true });
+    if (c.body.ver !== c.player.ver) throw new Err(409, 'Tiến độ vừa được cập nhật ở nơi khác.', full(c.player));
+    return JSON.parse(c.player.w);
+  }
+  function putW(p, w) {
+    q('UPDATE players SET w = ?, ver = ver + 1, seen = ? WHERE id = ?').run(JSON.stringify(w), Date.now(), p.id);
+    return p.ver + 1;
+  }
+  function countPlays(was, w) { // log xep moi truoc, nen dem dung so van tang them
+    const n = Math.min(Math.max(0, w.played - was), w.log.length);
+    for (const [g] of w.log.slice(0, n)) if (GAMES.some(x => x.id === g)) q('INSERT INTO plays VALUES(?, 1) ON CONFLICT(game) DO UPDATE SET n = n + 1').run(g);
+  }
+  function give(w, reward, amount) { const k = { chip: 'chip', point: 'free', spin: 'spins' }[reward]; w[k] = Math.min(MAX, w[k] + amount); }
+  function claim(c, promo) {
+    const p = c.player, slot = promo.type === 'daily' ? day() : '';
+    if (q('SELECT 1 FROM claims WHERE pid = ? AND promo = ? AND slot = ?').get(p.id, promo.id, slot)) throw new Err(400, promo.type === 'code' ? 'Bạn đã dùng mã này' : 'Bạn đã nhận quà này rồi');
+    const w = mine(c);
+    if (promo.type === 'mission' && (w.prog[promo.id] || 0) < promo.goal) throw new Err(400, 'Bạn chưa chơi đủ số ván');
+    q('INSERT INTO claims VALUES(?, ?, ?, ?)').run(p.id, promo.id, slot, day());
+    w.claims[promo.id] = day(); give(w, promo.reward, promo.amount);
+    return { ver: putW(p, w), id: promo.id, day: day(), reward: promo.reward, amount: promo.amount };
+  }
+
+  const pub = (max, fn) => ({ role: 'public', max, fn }), player = (max, fn) => ({ role: 'player', max, fn }), admin = fn => ({ role: 'admin', max: 8192, fn });
+  const getPlayer = id => { const p = Number.isSafeInteger(id) && q('SELECT * FROM players WHERE id = ?').get(id); if (!p) throw new Err(404, 'Không có người chơi này'); return p; };
+  const reason = c => { const r = typeof c.body.reason === 'string' ? c.body.reason.trim() : ''; if (r.length < 3 || r.length > 200) bad('Ghi lý do từ 3 đến 200 ký tự.'); return r; };
+  // Vai tro ghi ngay tung duong; ham dieu phoi ben duoi kiem truoc khi goi fn
+  const routes = {
+    'GET /api/state': pub(0, c => {
+      const p = playerOf(c), out = { cfg: publicCfg(), user: null };
+      if (!p) return out;
+      return { ...out, ...full(p), ...(c.query.get('ver') === String(p.ver) ? { w: undefined } : {}) };
+    }),
+    'POST /api/register': pub(65536, async c => {
+      const name = cleanName(c.body.name), pass = cleanPass(c.body.pass), w = c.body.w == null ? blank() : cleanW(c.body.w);
+      lim.take(`r:${c.ip}`, LIM.register, 3600000);
+      const key = name.toLowerCase(), taken = () => { if (q('SELECT 1 FROM players WHERE key = ?').get(key)) throw new Err(409, 'Tên này đã có người dùng.'); };
+      taken();
+      const salt = crypto.randomBytes(16), hash = await hashPass(pass, salt);
+      return tx(() => {
+        taken();
+        // Qua khach da nhan thi khong nhan lai lan nua sau khi dang ky
+        const promos = cfg().promos, now = Date.now();
+        w.claims = Object.fromEntries(Object.entries(w.claims).filter(([id]) => promos.some(p => p.id === id && p.type !== 'code')));
+        const id = Number(q('INSERT INTO players(name, key, salt, hash, w, created, seen) VALUES(?, ?, ?, ?, ?, ?, ?)').run(name, key, salt, hash, JSON.stringify(w), now, now).lastInsertRowid);
+        for (const [pr, d] of Object.entries(w.claims)) q('INSERT INTO claims VALUES(?, ?, ?, ?)').run(id, pr, promos.find(p => p.id === pr).type === 'daily' ? d : '', d);
+        countPlays(0, w); startSession(c, 'p', id);
+        return full(getPlayer(id));
+      });
+    }),
+    'POST /api/login': pub(4096, async c => { const p = await login(c, 'p'); q('UPDATE players SET seen = ? WHERE id = ?').run(Date.now(), p.id); return full(p); }),
+    'POST /api/logout': pub(1024, c => { endSession(c, 'p'); return {}; }),
+    'PUT /api/save': player(65536, c => {
+      const old = mine(c), w = cleanW(c.body.w);
+      // Nhung muc may chu tu giu: diem danh va qua da nhan
+      w.day = old.day; w.streak = old.streak; w.claims = old.claims;
+      countPlays(old.played, w);
+      return { ver: putW(c.player, w) };
+    }),
+    'POST /api/claim': player(4096, c => {
+      const p = cfg().promos.find(x => x.id === c.body.id && x.type !== 'code' && live(x));
+      if (!p) throw new Err(400, 'Sự kiện này không còn nhận được');
+      return claim(c, p);
+    }),
+    'POST /api/code': player(4096, c => {
+      const code = typeof c.body.code === 'string' ? c.body.code.trim().toUpperCase() : '';
+      lim.take(`c:${c.player.id}`, LIM.code, 600000); lim.take(`ci:${c.ip}`, LIM.codeIp, 600000);
+      const p = code && cfg().promos.find(x => x.type === 'code' && x.code === code && live(x));
+      if (!p) throw new Err(400, 'Mã không đúng hoặc đã hết hạn');
+      return claim(c, p);
+    }),
+    'POST /api/checkin': player(4096, c => {
+      if (JSON.parse(c.player.w).day === day()) throw new Err(400, 'Hôm nay bạn đã điểm danh rồi');
+      const w = mine(c);
+      w.streak = w.day === day(1) ? w.streak + 1 : 1; w.day = day(); give(w, 'point', 100);
+      return { ver: putW(c.player, w), day: w.day, streak: w.streak, reward: 'point', amount: 100 };
+    }),
+
+    'GET /api/admin/me': pub(0, c => ({ admin: adminOf(c)?.name ?? null })),
+    'POST /api/admin/login': pub(4096, async c => { const a = await login(c, 'a'); audit(a.name, 'Đăng nhập', `Từ ${c.ip}`); return { admin: a.name }; }),
+    'POST /api/admin/logout': admin(c => { endSession(c, 'a'); audit(c.admin.name, 'Đăng xuất', ''); return {}; }),
+    'GET /api/admin/config': admin(() => cfg()),
+    'POST /api/admin/promo': admin(c => {
+      const k = cfg(), p = cleanPromo(c.body.promo, k.promos), old = k.promos.find(x => x.id === p.id);
+      k.promos = old ? k.promos.map(x => x.id === p.id ? p : x) : [p, ...k.promos];
+      setCfg(k);
+      const diff = old && Object.keys(p).filter(i => p[i] !== old[i]).map(i => `${i}: ${JSON.stringify(old[i])} → ${JSON.stringify(p[i])}`).join('; ');
+      audit(c.admin.name, old ? 'Sửa khuyến mãi' : 'Tạo khuyến mãi', `${p.title}: ${old ? diff || 'không đổi gì' : JSON.stringify(p)}`);
+      return k;
+    }),
+    'POST /api/admin/promo/delete': admin(c => {
+      const k = cfg(), p = k.promos.find(x => x.id === c.body.id);
+      if (!p) throw new Err(404, 'Khuyến mãi này không còn nữa');
+      k.promos = k.promos.filter(x => x !== p); setCfg(k);
+      audit(c.admin.name, 'Xóa khuyến mãi', `${p.title}: ${JSON.stringify(p)}`);
+      return k;
+    }),
+    'POST /api/admin/game': admin(c => {
+      const k = cfg(), g = GAMES.find(x => x.id === c.body.id);
+      if (!g || typeof c.body.off !== 'boolean') bad();
+      k.off = k.off.filter(x => x !== g.id); if (c.body.off) k.off.push(g.id);
+      setCfg(k); audit(c.admin.name, c.body.off ? 'Tạm đóng trò chơi' : 'Mở lại trò chơi', g.name);
+      return k;
+    }),
+    'GET /api/admin/players': admin(c => {
+      const page = Math.max(0, Math.min(1e6, parseInt(c.query.get('page')) || 0));
+      const like = '%' + (c.query.get('q') || '').slice(0, 40).normalize('NFKC').trim().toLowerCase().replace(/[\\%_]/g, '\\$&') + '%';
+      const l = q("SELECT id, name, locked, w, seen FROM players WHERE key LIKE ? ESCAPE '\\' ORDER BY seen DESC, id DESC LIMIT 31 OFFSET ?").all(like, page * 30);
+      return { more: l.length > 30, list: l.slice(0, 30).map(({ w, ...p }) => { w = JSON.parse(w); return { ...p, chip: w.chip, points: w.free + w.paid + w.locked, played: w.played }; }) };
+    }),
+    'GET /api/admin/player': admin(c => {
+      const p = getPlayer(Number(c.query.get('id'))), w = JSON.parse(p.w), promos = cfg().promos;
+      return { id: p.id, name: p.name, locked: p.locked, created: p.created, seen: p.seen, chip: w.chip, free: w.free, paid: w.paid, lockedPoints: w.locked, spins: w.spins, streak: w.streak, played: w.played, log: w.log,
+        claims: q('SELECT promo, day FROM claims WHERE pid = ? ORDER BY day DESC LIMIT 20').all(p.id).map(x => ({ title: promos.find(y => y.id === x.promo)?.title ?? 'Khuyến mãi đã xóa', day: x.day })) };
+    }),
+    'POST /api/admin/player/lock': admin(c => {
+      const p = getPlayer(c.body.id), r = reason(c);
+      if (typeof c.body.locked !== 'boolean') bad();
+      q('UPDATE players SET locked = ? WHERE id = ?').run(+c.body.locked, p.id);
+      if (c.body.locked) q("DELETE FROM sessions WHERE kind = 'p' AND uid = ?").run(p.id);
+      audit(c.admin.name, c.body.locked ? 'Khóa người chơi' : 'Mở khóa người chơi', `${p.name} (#${p.id}). Lý do: ${r}`);
+      return {};
+    }),
+    'POST /api/admin/player/adjust': admin(c => {
+      const p = getPlayer(c.body.id), r = reason(c), { field, amount } = c.body, w = JSON.parse(p.w);
+      if (field !== 'chip' && field !== 'point') bad();
+      if (!Number.isSafeInteger(amount) || !amount || Math.abs(amount) > 1e6) bad('Số lượng là số nguyên khác 0, tối đa 1.000.000.');
+      const have = field === 'chip' ? w.chip : w.free + w.paid;
+      if (have + amount < 0) bad(`Người chơi chỉ còn ${have.toLocaleString('vi-VN')}, không trừ được chừng đó.`);
+      if (field === 'chip' || amount > 0) give(w, field, amount);
+      else { const f = Math.min(-amount, w.free); w.free -= f; w.paid -= -amount - f; }
+      putW(p, w);
+      const now = field === 'chip' ? w.chip : w.free + w.paid;
+      audit(c.admin.name, 'Chỉnh số dư', `${p.name} (#${p.id}): ${amount > 0 ? '+' : ''}${amount} ${field === 'chip' ? 'chip' : 'điểm'} (${have} → ${now}). Lý do: ${r}`);
+      return {};
+    }),
+    'GET /api/admin/audit': admin(c => {
+      const l = q('SELECT * FROM audit WHERE id < ? ORDER BY id DESC LIMIT 51').all(parseInt(c.query.get('before')) || Number.MAX_SAFE_INTEGER);
+      return { more: l.length > 50, list: l.slice(0, 50) };
+    }),
+    'GET /api/admin/overview': admin(() => ({
+      ...q("SELECT COUNT(*) players, TOTAL(locked) locked, TOTAL(seen > ?) active, TOTAL(json_extract(w, '$.played')) played FROM players").get(Date.now() - DAY),
+      games: q('SELECT game, n FROM plays ORDER BY n DESC LIMIT 10').all(),
+    })),
+  };
+
+  if (dev) Object.assign(routes, dev.routes({ store, pub, playerOf, startSession }));
+
+  // --- HTTP ---
+  // Chan DNS rebinding: chi nhan localhost, dia chi IP, hoac ten mien khai trong TEN_MIEN
+  const hostOk = h => { try { const n = new URL('http://' + h).hostname; return dev ? dev.hosts.includes(n) : n === 'localhost' || net.isIP(n.replace(/^\[|\]$/g, '')) > 0 || hosts.includes(n); } catch { return false; } };
+  async function readBody(req, max) {
+    const over = () => new Err(413, 'Dữ liệu gửi lên quá lớn');
+    if (+req.headers['content-length'] > max) throw over();
+    const parts = []; let n = 0;
+    for await (const b of req) { if ((n += b.length) > max) throw over(); parts.push(b); }
+    let v; try { v = JSON.parse(Buffer.concat(parts)); } catch { bad(); }
+    return isObj(v) ? v : bad();
+  }
+  async function handle(req, res) {
+    for (const [k, v] of Object.entries(HEADERS)) res.setHeader(k, v);
+    if (!hostOk(req.headers.host)) throw new Err(421, 'Sai tên máy chủ');
+    const [p, qs = ''] = req.url.split('?', 2);
+    if (!p.startsWith('/api/')) {
+      const f = dev?.file(p) || staticFile(p);
+      if (!f) throw new Err(404, 'Không tìm thấy');
+      if (req.method !== 'GET' && req.method !== 'HEAD') throw new Err(405, 'Không hỗ trợ');
+      let data = await fs.promises.readFile(path.join(ROOT, f)).catch(() => { throw new Err(404, 'Không tìm thấy'); });
+      // Dau hieu cho net.js va admin.js biet co API (may chu tinh thi khong co, khoi goi thu)
+      if (f.endsWith('.html')) data = data.toString().replace('<html', '<html data-api');
+      if (dev) data = dev.html(f, data);
+      res.writeHead(200, { 'Content-Type': MIME[path.extname(f)], 'Cache-Control': 'no-cache' });
+      return res.end(req.method === 'HEAD' ? undefined : data);
+    }
+    const r = Object.hasOwn(routes, `${req.method} ${p}`) && routes[`${req.method} ${p}`];
+    if (!r) throw new Err(404, 'Không tìm thấy');
+    const c = { req, res, query: new URLSearchParams(qs), ip: req.socket.remoteAddress.replace(/^::ffff:/, ''), body: {} };
+    if (req.method !== 'GET') {
+      const site = req.headers['sec-fetch-site'];
+      if (req.headers.origin !== `http${https ? 's' : ''}://${req.headers.host}` || (site && site !== 'same-origin')) throw new Err(403, 'Yêu cầu không đến từ trang này');
+      if (!/^application\/json\s*(;|$)/i.test(req.headers['content-type'] || '')) throw new Err(415, 'Cần gửi JSON');
+      c.body = await readBody(req, r.max);
+    }
+    // Kiem quyen sau khi doc xong body, roi chay fn dong bo ngay: khong co khe de phien vua bi huy van lot
+    const run = () => {
+      if (r.role === 'player' && !(c.player = playerOf(c))) throw new Err(401, 'Phiên đã hết, hãy đăng nhập lại.');
+      if (r.role === 'admin' && !(c.admin = adminOf(c))) throw new Err(401, 'Hãy đăng nhập quản trị.');
+      if (!['public', 'player', 'admin'].includes(r.role)) throw new Err(403, 'Không có quyền');
+      return r.fn(c);
+    };
+    const out = r.role === 'public' ? await run() : tx(run);
+    send(res, 200, out);
+  }
+  function send(res, status, obj) {
+    res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
+    res.end(JSON.stringify(obj));
+  }
+  const server = http.createServer({ requestTimeout: 15000, headersTimeout: 10000 }, (req, res) => {
+    handle(req, res).catch(e => {
+      if (!(e instanceof Err)) { if (e.code === 'ECONNRESET' || req.destroyed && !req.complete) return res.destroy(); console.error(e); }
+      if (res.headersSent) return res.destroy();
+      if (!req.complete) res.setHeader('Connection', 'close');
+      send(res, e instanceof Err ? e.status : 500, { error: e instanceof Err ? e.message : 'Máy chủ gặp lỗi, thử lại sau', ...e.extra });
+    });
+  });
+  return { ...store, server, routes, close: () => new Promise(r => { server.close(() => { store.db.close(); r(); }); server.closeAllConnections(); }) };
+}
+
+// ---- Dong lenh ----
+function askHidden(label) { // go mat khau khong hien ra man hinh
+  const rl = require('node:readline').createInterface({ input: process.stdin, output: new (require('node:stream').Writable)({ write(_, __, cb) { cb(); } }), terminal: !!process.stdin.isTTY });
+  process.stdout.write(label);
+  return new Promise(r => { let got = ''; rl.once('line', l => { got = l; rl.close(); }); rl.once('close', () => { process.stdout.write('\n'); r(got); }); });
+}
+async function main([cmd, ...args]) {
+  const dir = process.env.OMEGAVI_DATA ? path.resolve(process.env.OMEGAVI_DATA) : path.join(ROOT, 'data');
+  if (cmd === '--tao-admin') {
+    if (args.length !== 1) throw new Err(400, 'Dùng: node server.js --tao-admin <tên>. Mật khẩu sẽ được hỏi sau, đừng ghi vào dòng lệnh.');
+    cleanName(args[0]);
+    const pass = await askHidden('Mật khẩu quản trị (ít nhất 10 ký tự, gõ không hiện chữ): ');
+    if (process.stdin.isTTY && await askHidden('Gõ lại mật khẩu: ') !== pass) throw new Err(400, 'Hai lần gõ không giống nhau.');
+    const s = openDb(dir), fresh = await setAdmin(s, args[0], pass);
+    s.db.close();
+    return console.log(fresh ? 'Đã tạo tài khoản quản trị.' : 'Đã đặt lại mật khẩu và đăng xuất các phiên cũ.');
+  }
+  if (cmd === '--sao-luu') {
+    const s = openDb(dir), out = path.join(dir, 'sao-luu');
+    fs.mkdirSync(out, { recursive: true });
+    const f = path.join(out, `omegavi-${new Date().toISOString().replace(/[:.]/g, '-')}.db`);
+    s.q('VACUUM INTO ?').run(f); s.db.close();
+    return console.log(`Đã sao lưu: ${f}`);
+  }
+  if (cmd) throw new Err(400, 'Lệnh không có. Dùng: node server.js [--tao-admin <tên> | --sao-luu]');
+  const host = process.env.HOST || '127.0.0.1', port = Number(process.env.PORT || 8123);
+  const app = create({ dir, https: process.env.HTTPS === '1', hosts: (process.env.TEN_MIEN || '').split(',').filter(Boolean) });
+  app.server.on('error', e => { console.error(e.code === 'EADDRINUSE' ? `Cổng ${port} đang có chương trình khác dùng. Đổi cổng bằng biến PORT.` : e.message); process.exit(1); });
+  app.server.listen(port, host, () => {
+    console.log(`Sảnh: http://localhost:${port}   Quản trị: http://localhost:${port}/admin.html`);
+    if (!app.q('SELECT 1 FROM admins').get()) console.log('Chưa có quản trị. Tạo bằng: node server.js --tao-admin <tên>');
+  });
+  for (const s of ['SIGINT', 'SIGTERM']) process.once(s, () => app.close().then(() => process.exit(0)));
+}
+module.exports = { create, setAdmin, openDb, blank, cleanName, Err, GAMES };
+if (require.main === module) main(process.argv.slice(2)).catch(e => { console.error(e instanceof Err ? e.message : e); process.exit(1); });

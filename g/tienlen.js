@@ -1,0 +1,320 @@
+// Tien Len mien Nam: nguoi choi (ghe 0) va ba may. La bai la so 0..51 = bac * 4 + chat.
+// Bac 0..12 la 3..A, 2; chat 0..3 la bich, chuon, ro, co. So lon hon la la manh hon.
+const tlRank = c => c >> 2;
+const tlCode = ([r, s]) => (r === 2 ? 12 : r - 3) * 4 + s;
+const tlPair = c => [tlRank(c) === 12 ? 2 : tlRank(c) + 3, c & 3];
+const tlSort = h => h.slice().sort((a, b) => a - b);
+const tlName = c => `${face(tlPair(c)[0])}${'♠♣♦♥'[c & 3]}`;
+const tlPrize = bet => bet * 4 - Math.floor(bet * 4 * 5 / 100);
+const TL_BOTS = [null, ['Cáo Lém', 'cao'], ['Bác Cú', 'cu'], ['Khỉ Tí', 'khi']];
+const tlWho = p => p ? TL_BOTS[p][0] : 'Bạn';
+
+// ===== Nhan dang bo va so bai =====
+// Tra ve { t, n, top } hoac null. t: rac, doi, ba, quy, sanh, thong
+function tlType(cards) {
+  const h = tlSort(cards), n = h.length, r = h.map(tlRank);
+  if (!n) return null;
+  const top = h[n - 1], same = r.every(x => x === r[0]), of = t => ({ t, n, top });
+  if (same) return n <= 4 ? of(['rac', 'doi', 'ba', 'quy'][n - 1]) : null;
+  if (r[n - 1] === 12) return null; // heo khong nam trong sanh hay doi thong
+  if (n >= 3 && r.every((x, i) => x === r[0] + i)) return of('sanh');
+  if (n >= 6 && n % 2 === 0 && r.every((x, i) => x === r[0] + (i >> 1))) return of('thong');
+  return null;
+}
+// a, b la ket qua tlType. a co de duoc len b khong
+function tlBeats(a, b) {
+  if (!a) return false;
+  if (!b) return true;
+  if (a.t === b.t && a.n === b.n) return a.top > b.top;
+  const heo = tlRank(b.top) === 12;
+  const four = a.t === 'thong' && a.n >= 8;
+  if (heo && b.t === 'rac') return a.t === 'quy' || a.t === 'thong';
+  if (heo && b.t === 'doi') return a.t === 'quy' || four;
+  return b.t === 'quy' && four;
+}
+const tlIsBomb = m => m.t === 'quy' || m.t === 'thong';
+function tlLabel(cards) {
+  const m = tlType(cards), r = c => face(tlPair(c)[0]), h = tlSort(cards);
+  return m.t === 'rac' ? tlName(h[0]) : m.t === 'doi' ? `đôi ${r(h[0])}` : m.t === 'ba' ? `ba con ${r(h[0])}` : m.t === 'quy' ? `tứ quý ${r(h[0])}`
+    : m.t === 'sanh' ? `sảnh ${r(h[0])}-${r(m.top)}` : `${m.n / 2} đôi thông`;
+}
+
+// ===== Sinh nuoc =====
+const tlByRank = h => { const g = Array.from({ length: 13 }, () => []); tlSort(h).forEach(c => g[tlRank(c)].push(c)); return g; };
+const tlSubsets = (a, k) => !k ? [[]] : a.flatMap((c, i) => tlSubsets(a.slice(i + 1), k - 1).map(s => [c, ...s]));
+// Moi bo co the danh. Voi sanh va doi thong, cac bac duoi lay chat nho nhat vi chi la tren cung quyet dinh do manh
+function tlMoves(hand) {
+  const g = tlByRank(hand), out = [];
+  for (let r = 0; r < 13; r++) for (let k = 1; k <= g[r].length; k++) out.push(...tlSubsets(g[r], k));
+  for (const [k, min] of [[1, 3], [2, 3]]) for (let a = 0; a < 12; a++) {
+    const low = [];
+    for (let b = a; b < 12 && g[b].length >= k; b++) {
+      if (b - a + 1 >= min) for (const top of tlSubsets(g[b], k)) out.push([...low, ...top]);
+      low.push(...g[b].slice(0, k));
+    }
+  }
+  return out;
+}
+// table: cac la dang nam tren ban (hoac null). must: nuoc phai co 3 bich
+const tlLegal = (hand, table, must) => {
+  const b = table ? tlType(table) : null;
+  return tlMoves(hand).filter(m => tlBeats(tlType(m), b) && (!must || m.includes(0)));
+};
+
+// ===== Chia bo de may tinh toan va de xep bai =====
+const tlMemo = new Map();
+const tlWeight = (r, len, k) => len > 1 ? (k === 1 ? 1 : .5) : r === 12 ? (k === 1 ? .25 : .3) : k === 1 ? 1 + (11 - r) * .05 : k === 2 ? 1 + (11 - r) * .02 : k === 3 ? .95 : .4;
+// cnt: so la moi bac. Tra ve { v: do "nang" con lai, g: bo dau tien [bac, so bac, so la moi bac] }
+function tlSplit(cnt) {
+  const key = cnt.join('');
+  let best = tlMemo.get(key);
+  if (best) return best;
+  const r = cnt.findIndex(x => x);
+  if (r < 0) return { v: 0 };
+  best = { v: Infinity };
+  const tryIt = (len, k) => {
+    const c = cnt.slice();
+    for (let i = 0; i < len; i++) c[r + i] -= k;
+    const v = tlWeight(r, len, k) + tlSplit(c).v;
+    if (v < best.v) best = { v, g: [r, len, k] };
+  };
+  for (let k = 1; k <= cnt[r]; k++) tryIt(1, k);
+  for (const k of [1, 2]) for (let len = 1; r + len <= 12 && cnt[r + len - 1] >= k; len++) if (len >= 3) tryIt(len, k);
+  if (tlMemo.size > 30000) tlMemo.clear();
+  tlMemo.set(key, best);
+  return best;
+}
+const tlCost = h => tlSplit(tlByRank(h).map(a => a.length)).v;
+// Cac bo cua tay bai, bo yeu truoc
+function tlPlan(hand) {
+  const g = tlByRank(hand), out = [];
+  while (g.some(a => a.length)) {
+    const [r, len, k] = tlSplit(g.map(a => a.length)).g, group = [];
+    for (let i = 0; i < len; i++) group.push(...g[r + i].splice(0, k));
+    out.push(group);
+  }
+  return out.sort((a, b) => Math.max(...a) - Math.max(...b));
+}
+
+// ===== May. Chi nhan bai cua minh, bai tren ban va so la con lai cua moi ghe =====
+function tlBot({ hand, table, must, left, me }) {
+  const moves = tlLegal(hand, table, must);
+  if (!moves.length) return null;
+  const all = moves.find(m => m.length === hand.length);
+  if (all) return tlSort(all);
+  const cur = tlCost(hand), on = table ? tlType(table) : null;
+  const danger = Math.min(...left.filter((x, i) => i !== me));
+  const list = moves.map(m => {
+    const x = tlType(m), rest = tlCost(hand.filter(c => !m.includes(c)));
+    return { m, x, rest, d: rest - cur, top: tlRank(x.top), twos: m.filter(c => tlRank(c) === 12).length };
+  });
+  let pick;
+  if (!on) {
+    const s = o => o.rest + o.top * .06 + o.twos * 1.5 + (tlIsBomb(o.x) ? 1 : 0) - o.m.length * .12
+      + (left[(me + 1) % 4] === 1 && o.m.length === 1 ? 3 - o.x.top * .06 : 0);
+    pick = list.sort((a, b) => s(a) - s(b) || a.x.top - b.x.top)[0];
+  } else {
+    // Chat heo hay chat tu quy: luon ra tay, dung bo nho nhat
+    const chop = list.filter(o => tlIsBomb(o.x) && (o.x.t !== on.t || o.x.n !== on.n));
+    if (chop.length) return tlSort(chop.sort((a, b) => a.x.n - b.x.n || a.x.top - b.x.top)[0].m);
+    const slack = danger <= 3 ? 2.5 : hand.length <= 5 ? .8 : .3;
+    const ok = list.filter(o => o.d <= -.5 + (o.twos ? .35 : slack) || (danger <= 3 && o.d <= 2))
+      // Giu heo khi chua gap va bai tren ban con nho
+      .filter(o => !o.twos || danger <= 5 || hand.length <= 6 || tlRank(on.top) >= 10);
+    if (!ok.length) return null;
+    pick = ok.sort((a, b) => danger <= 2 ? b.x.top - a.x.top : (a.d + a.top * .05) - (b.d + b.top * .05) || a.x.top - b.x.top)[0];
+  }
+  return tlSort(pick.m);
+}
+
+// ===== Van bai =====
+function tlWhite(hand) {
+  const c = tlByRank(hand).map(a => a.length);
+  if (c[12] === 4) return 'Tứ quý heo';
+  if (c.slice(0, 12).every(x => x)) return 'Sảnh rồng';
+  if (c.reduce((s, x) => s + (x >> 1), 0) >= 6) return 'Sáu đôi';
+  return null;
+}
+// lead: ghe thang van truoc, null la van dau. cards: 52 la da xao
+function tlNew(bet, lead, cards) {
+  const hands = [0, 1, 2, 3].map(i => tlSort(cards.slice(i * 13, i * 13 + 13)));
+  const turn = lead ?? hands.findIndex(h => h.includes(0));
+  const g = { bet, hands, turn, must: lead == null, table: null, by: -1, prev: null, passed: [false, false, false, false], done: false };
+  // Nhieu nha toi trang: tu quy heo, roi sanh rong, roi sau doi; bang nhau thi ai gan luot di truoc
+  const kinds = ['Tứ quý heo', 'Sảnh rồng', 'Sáu đôi'];
+  const w0 = [0, 1, 2, 3].map(i => (turn + i) % 4).map(p => [p, kinds.indexOf(tlWhite(hands[p]))]).filter(x => x[1] >= 0).sort((a, b) => a[1] - b[1])[0];
+  if (w0) Object.assign(g, { done: true, win: w0[0], white: kinds[w0[1]] });
+  return g;
+}
+// cards = null la bo luot. Tra ve null neu nuoc khong hop le, nguoc lai { p, cards, chop }
+function tlApply(g, p, cards) {
+  if (g.done || p !== g.turn) return null;
+  let chop = '';
+  if (cards) {
+    const h = g.hands[p], x = tlType(cards), on = g.table ? tlType(g.table) : null;
+    if (new Set(cards).size !== cards.length || !cards.every(c => h.includes(c)) || !tlBeats(x, on) || (g.must && !cards.includes(0))) return null;
+    if (on && tlIsBomb(x) && (tlIsBomb(on) || tlRank(on.top) === 12) && !(on.t === 'thong' && x.t === 'thong' && x.n === on.n)) chop = tlIsBomb(on) ? 'CHẶT CHỒNG!' : 'CHẶT HEO!';
+    g.hands[p] = h.filter(c => !cards.includes(c));
+    g.prev = g.table; g.table = tlSort(cards); g.by = p; g.must = false;
+    if (!g.hands[p].length) { g.done = true; g.win = p; return { p, cards, chop }; }
+  } else {
+    if (!g.table) return null;
+    g.passed[p] = true;
+  }
+  let q = p;
+  do q = (q + 1) % 4; while (g.passed[q]);
+  g.turn = q;
+  if (q === g.by) { g.table = g.prev = null; g.passed = [false, false, false, false]; }
+  return { p, cards, chop };
+}
+const tlView = (g, p) => ({ hand: g.hands[p].slice(), table: g.table && g.table.slice(), must: g.must, left: g.hands.map(h => h.length), me: p });
+
+// ===== Giao dien =====
+let tlSel = new Set(), tlT = 0, tlSorted = false, tlHintAt = 0;
+const tlState = () => w.live.tienlen;
+const tlStop = () => { clearTimeout(tlT); document.querySelectorAll('.tl-shout').forEach(e => e.remove()); };
+// Chot chip dung mot lan cho moi van
+function tlSettle(g) {
+  if (!g.done || g.paid) return;
+  g.paid = true;
+  settle('tienlen', g.bet, g.win === 0 ? tlPrize(g.bet) : 0);
+}
+const tlNet = g => g.win === 0 ? tlPrize(g.bet) - g.bet : -g.bet;
+function tlEnd(g) {
+  const net = tlNet(g);
+  return `${g.white ? `${g.white}! ` : ''}${g.win === 0 ? 'Bạn về nhất' : `${tlWho(g.win)} về nhất`}. ${outcome(net)}`;
+}
+const tlFace = k => `<svg viewBox="-52 -58 104 108" aria-hidden="true">${mascot(k, 0, 0)}</svg>`;
+function tlSeat(g, p) {
+  const on = g && !g.done, n = g ? g.hands[p].length : 13;
+  return `<div class="tl-seat tl-s${p}${on && g.turn === p ? ' tl-on' : ''}${on && g.passed[p] ? ' tl-out' : ''}${g?.done && g.win === p ? ' tl-won' : ''}">
+    <span class="tl-face">${tlFace(TL_BOTS[p][1])}<i aria-label="Còn ${n} lá">${n}</i></span><span class="tl-info"><b>${TL_BOTS[p][0]}</b><em>${g?.done && g.win === p ? 'Nhất!' : on && g.passed[p] ? 'Bỏ lượt' : on && g.turn === p ? 'Đang nghĩ…' : n <= 2 && on ? 'Sắp hết!' : ''}</em></span></div>`;
+}
+function tlPile(cards, cls = '', style = '') {
+  if (!cards) return '';
+  return `<div class="tl-pile ${cls}${cards.length > 6 ? ' tl-long' : ''}" style="--n:${Math.max(1, cards.length - 1)};${style}">${cards.map((c, i) => `<span style="--i:${i}">${cardSvg(tlPair(c))}</span>`).join('')}</div>`;
+}
+const TL_FROM = [['0px', '190px'], ['150px', '0px'], ['0px', '-130px'], ['-150px', '0px']];
+// Thu tu la trong tay: theo bac, hoac gom theo bo
+const tlOrder = h => tlSorted ? tlPlan(h).flatMap((g, i) => g.map((c, j) => [c, j === 0 && i > 0])) : h.map(c => [c, false]);
+// Vi sao chua danh duoc cac la dang chon
+function tlWhy(g) {
+  if (!tlSel.size) return '';
+  const cards = [...tlSel], x = tlType(cards);
+  if (!x) return 'Các lá này không thành bộ';
+  if (g.must && !tlSel.has(0)) return 'Nước đầu phải có 3♠';
+  if (g.table && !tlBeats(x, tlType(g.table))) return `Không chặn được ${tlLabel(g.table)}`;
+  return '';
+}
+function tlSay(g) {
+  if (g.turn !== 0) return g.say || `Tới lượt ${tlWho(g.turn)}`;
+  if (g.must) return 'Bạn giữ 3♠, hãy đánh trước';
+  return `${g.say ? g.say + '. ' : ''}${g.table ? 'Tới bạn chặn' : 'Bạn được đánh tự do'}`;
+}
+function tlRender(msg, anim = {}) {
+  const g = tlState(), on = g && !g.done;
+  tlSel = new Set(on ? [...tlSel].filter(c => g.hands[0].includes(c)) : []);
+  const from = anim.fly != null ? `--x:${TL_FROM[anim.fly][0]};--y:${TL_FROM[anim.fly][1]};` : '';
+  const center = !g ? '<p class="tl-logo">TIẾN LÊN<small>Miền Nam</small></p>'
+    : g.white ? tlPile(tlSort([...g.hands[g.win]]), 'tl-now')
+      : g.table ? tlPile(g.prev, 'tl-old') + tlPile(g.table, `tl-now${from ? ' tl-fly' : ''}`, from) + `<p class="tl-tag">${tlWho(g.by)}: ${tlLabel(g.table)}</p>`
+        : `<p class="tl-tag">${on ? 'Vòng mới' : ''}</p>`;
+  const mine = on ? `<div class="tl-hand${g.turn === 0 ? ' tl-turn' : ''}${anim.deal ? ' tl-deal' : ''}">${tlOrder(g.hands[0]).map(([c, gap], i) => `<button data-tl="${c}" class="${gap ? 'tl-gap' : ''}" style="--i:${i}" aria-pressed="${tlSel.has(c)}" aria-label="${tlName(c)}">${cardSvg(tlPair(c))}</button>`).join('')}</div>
+    <div class="tl-acts"><button class="go" id="tl-play">Đánh</button><button class="go alt" id="tl-pass">Bỏ lượt</button><button class="go alt" id="tl-sort" aria-pressed="${tlSorted}">${tlSorted ? 'Xếp số' : 'Xếp bộ'}</button><button class="go alt" id="tl-hint">Gợi ý</button></div>`
+    : `${chipsRow()}<button class="go" id="tl-deal">${g ? 'Ván mới' : 'Chia bài'}</button><p class="rule">Bốn nhà cùng góp ${fmt(stake)}, về nhất nhận ${fmt(tlPrize(stake))} chip.</p>`;
+  $('body').innerHTML = `<h2>Tiến Lên</h2>${balance()}<div class="tl-felt">${[1, 2, 3].map(p => tlSeat(g, p)).join('')}<div class="tl-mid">${center}</div>
+    ${g ? `<span class="tl-pot">Hũ ${fmt(tlPrize(g.bet))}</span><span class="tl-me">${on && g.passed[0] ? 'Bạn đã bỏ lượt' : ''}</span>` : ''}</div>
+    <p class="msg" id="tl-msg" aria-live="polite">${msg || (on ? tlSay(g) : g ? tlEnd(g) : 'Chọn mức rồi chia bài')}</p>${mine}
+    <details class="tl-rules"><summary>Luật chơi</summary><ul>
+      <li>3 nhỏ nhất, 2 (heo) lớn nhất. Chất: ♠ &lt; ♣ &lt; ♦ &lt; ♥.</li>
+      <li>Bộ: rác, đôi, ba, tứ quý, sảnh từ 3 lá, đôi thông từ 3 đôi. Sảnh và đôi thông không chứa 2.</li>
+      <li>Ván đầu ai giữ 3♠ đi trước và phải đánh lá đó. Ván sau người về nhất đi trước.</li>
+      <li>Đã bỏ lượt thì chờ hết vòng.</li>
+      <li>3 đôi thông chặt 1 heo. Tứ quý chặt 1 heo hoặc đôi heo. 4 đôi thông chặt heo, đôi heo và tứ quý. Bộ cùng loại lớn hơn chặt bộ nhỏ.</li>
+      <li>Tới trắng, thắng ngay: tứ quý heo, sảnh rồng 3 đến A, sáu đôi.</li>
+      <li>Mỗi nhà góp mức cược. Về nhất nhận cả bốn phần, trừ 5% phế (làm tròn xuống).</li>
+      <li>Chỉ tính nhất, không phạt thối heo.</li></ul></details>`;
+  onLeave = tlStop;
+  if (!on) {
+    onStake(() => tlRender(msg));
+    $('tl-deal').onclick = tlDeal;
+    return;
+  }
+  const buttons = () => {
+    const mineTurn = g.turn === 0, why = tlWhy(g);
+    $('tl-play').disabled = !mineTurn || !tlSel.size || !!why;
+    $('tl-pass').disabled = !mineTurn || !g.table;
+    $('tl-hint').disabled = !mineTurn;
+    if (mineTurn) $('tl-msg').textContent = why || (tlSel.size ? `Đánh ${tlLabel([...tlSel])}` : msg || tlSay(g));
+  };
+  document.querySelectorAll('[data-tl]').forEach(b => b.onclick = () => {
+    const c = +b.dataset.tl;
+    tlSel.has(c) ? tlSel.delete(c) : tlSel.add(c);
+    b.setAttribute('aria-pressed', tlSel.has(c)); beep(700); buttons();
+  });
+  $('tl-play').onclick = () => tlAct(0, [...tlSel]);
+  $('tl-pass').onclick = () => { tlSel.clear(); tlAct(0, null); };
+  $('tl-sort').onclick = () => { tlSorted = !tlSorted; tlRender(); };
+  // Goi y: nuoc may se chon truoc, bam tiep de xem cac nuoc khac
+  $('tl-hint').onclick = () => {
+    const best = tlBot(tlView(g, 0)), key = m => tlSort(m).join();
+    const rest = tlLegal(g.hands[0], g.table, g.must).sort((a, b) => tlType(a).top - tlType(b).top);
+    const list = best ? [best, ...rest.filter(m => key(m) !== key(best))] : rest;
+    if (!list.length) { tlSel.clear(); return tlRender('Không chặn được, hãy bỏ lượt'); }
+    tlSel = new Set(list[tlHintAt++ % list.length]);
+    tlRender(); tlRun();
+    if (!best) $('tl-msg').textContent = 'Chặn được, nhưng nên giữ bài';
+  };
+  buttons();
+}
+function tlShout(text) {
+  if (still()) return;
+  const e = document.createElement('div');
+  e.className = 'tl-shout'; e.textContent = text;
+  $('dlg').append(e); setTimeout(() => e.remove(), 1500);
+}
+// Mot nuoc di cua ghe p: chot vao trang thai va chip truoc, roi moi dien
+function tlAct(p, cards) {
+  const g = tlState();
+  if (!g || g.done) return;
+  const ev = tlApply(g, p, cards);
+  if (!ev) return;
+  tlHintAt = 0;
+  g.say = ev.cards ? `${tlWho(p)} đánh ${tlLabel(ev.cards)}` : `${tlWho(p)} bỏ lượt`;
+  if (ev.chop) g.say = `${tlWho(p)}: ${ev.chop}`;
+  if (p === 0 && ev.cards) tlSel.clear();
+  tlSettle(g); save();
+  tlRender('', { fly: ev.cards ? p : null });
+  if (ev.chop) { tlShout(ev.chop); beep(880, 660, 990, 1320); } else if (ev.cards) beep(420 + p * 60);
+  if (g.done) return reveal(1100, 'tlend', tlNet(g), g.bet);
+  tlRun();
+}
+// Hen nuoc cua may neu dang toi luot may
+function tlRun() {
+  clearTimeout(tlT);
+  const g = tlState();
+  if (!g || g.done || g.turn === 0) return;
+  tlT = setTimeout(() => {
+    if ($('dlg').open && tlState() === g && !g.done) tlAct(g.turn, tlBot(tlView(g, g.turn)));
+  }, 600 + Math.random() * 300);
+}
+function tlDeal() {
+  const old = tlState();
+  if (old && !old.done) return;
+  if (!pay(stake)) return tlRender(need);
+  tlSel.clear(); tlHintAt = 0;
+  const g = w.live.tienlen = tlNew(stake, old ? old.win : null, deck().map(tlCode));
+  tlSettle(g); save();
+  tlRender('', { deal: true });
+  beep(360, 420, 480);
+  if (g.done) return reveal(1100, 'tlend', tlNet(g), g.bet);
+  tlRun();
+}
+PLAY.tienlen = () => { tlStop(); tlRender(''); tlRun(); };
+
+// O game: khi va cu thi tai sau bo tu quy heo
+ART.tienlen = () => halo(80, 62, 82)
+  + mascot('khi', 40, 44, .74) + mascot('cu', 121, 45, .74)
+  + puff('<ellipse cx="80" cy="124" rx="78" ry="34" fill="#0f9a68" stroke="#ffc62e" stroke-width="5"/>')
+  + [['♠', -33, 38, 98], ['♣', -11, 66, 87], ['♦', 11, 94, 87], ['♥', 33, 122, 98]].map(([s, r, x, y]) => pcard('2', s, x, y, r, .98)).join('')
+  + coin(17, 110, 12) + coin(144, 111, 12, 18) + spark(80, 22, 10) + spark(16, 80, 7) + spark(146, 80, 7);

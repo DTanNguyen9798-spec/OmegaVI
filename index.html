@@ -1,49 +1,36 @@
 <!doctype html>
-<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>OmegaVI</title>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;800&display=swap" rel="stylesheet">
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Baloo 2',system-ui,sans-serif;color:#fff;min-height:100vh;background:#04131f;overflow-x:hidden}
-body:before{content:'';position:fixed;inset:-50%;background:repeating-conic-gradient(from 0deg,#0e4a6b 0 8deg,#06243a 8deg 16deg);animation:spin 60s linear infinite;z-index:-2}
-body:after{content:'';position:fixed;inset:0;background:radial-gradient(circle at 50% 35%,transparent,#020a12 75%);z-index:-1}
-main{max-width:1100px;margin:auto;padding:12px}
-header{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
-.pill{background:linear-gradient(#123a55,#051a2b);border:2px solid #ffd35c;border-radius:40px;padding:4px 16px;box-shadow:0 0 12px #ffb30088;font-weight:800}
-.pill b{color:#ffe27a;margin-left:6px}
-h1{text-align:center;font-size:clamp(48px,11vw,96px);line-height:1.2;font-weight:800;background:linear-gradient(#fff6c2 25%,#ffc21f 55%,#c66a00);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 5px 0 #5a2600) drop-shadow(0 0 18px #ffb000);animation:pulse 1.4s ease-in-out infinite alternate}
-.marquee{height:14px;background:radial-gradient(circle,#fff 0 3px,#ffd35c 4px,transparent 7px) 0 0/28px 14px;animation:chase .6s steps(2) infinite}
-.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin:18px 0}
-.tile{position:relative;overflow:hidden;height:250px;border-radius:24px;border:4px solid #ffd35c;cursor:pointer;color:#fff;font:inherit;background:var(--bg);box-shadow:0 0 22px #ffc40066,inset 0 0 40px #0006;transition:transform .2s}
-.tile:hover{transform:translateY(-8px) scale(1.03)}
-.tile:after{content:'';position:absolute;top:0;bottom:0;width:60px;left:-90px;background:linear-gradient(90deg,transparent,#fff8,transparent);transform:skewX(-20deg);animation:shine 2.8s infinite}
-.fan{position:absolute;top:24px;left:50%}
-.card{position:absolute;left:-38px;width:76px;height:108px;border-radius:9px;background:#fff;box-shadow:0 4px 10px #0008;font-size:26px;font-weight:800;line-height:1;padding:8px;text-align:left;color:#111;transform-origin:50% 140%}
-.card.r{color:#d3122f}
-.name{position:absolute;bottom:14px;left:0;right:0;font-size:34px;font-weight:800;text-shadow:0 3px 0 #0009}
-.name small{display:block;font-size:14px;font-weight:500}
-nav{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
-nav button,.go{font:800 17px 'Baloo 2',system-ui;border:2px solid #fff3b0;border-radius:40px;padding:10px 20px;cursor:pointer;color:#4a2100;background:linear-gradient(#ffef9e,#ffb300 60%,#e07800);box-shadow:0 5px 0 #7a3b00}
-button:active{translate:0 3px}
-button:disabled{filter:grayscale(1);opacity:.6}
-dialog{margin:auto;width:min(92vw,420px);text-align:center;color:#fff;padding:20px;border-radius:24px;border:4px solid #ffd35c;background:linear-gradient(#14507a,#061e33)}
-dialog::backdrop{background:#000b}
-dialog h2{color:#ffe27a;margin-bottom:10px}
-dialog p,dialog li{margin:6px 0;list-style:none}
-dialog .go{margin:8px 4px 0}
-#wheel{width:220px;height:220px;margin:8px auto;border-radius:50%;border:8px solid #ffd35c;background:conic-gradient(#e6374f 0 60deg,#7b3fe4 0 120deg,#1593c9 0 180deg,#17a36b 0 240deg,#e08a00 0 300deg,#c72d8f 0);transition:transform 3s cubic-bezier(.15,.8,.2,1)}
-footer{text-align:center;font-size:13px;opacity:.75;margin-top:16px}
-@keyframes spin{to{transform:rotate(1turn)}}
-@keyframes pulse{to{transform:scale(1.04)}}
-@keyframes chase{to{background-position:28px 0}}
-@keyframes shine{40%,100%{left:120%}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
-</style></head><body><main>
-<header><span class="pill">👤 Khách</span><span class="pill">💎 Điểm<b id="pts">0</b></span><span class="pill">🪙 Chip<b id="chip">0</b></span></header>
-<h1>OmegaVI</h1><div class="marquee"></div>
-<section class="games"><button class="tile" style="--bg:linear-gradient(#d92b4b,#5c0a2a)" data-game="TIẾN LÊN"><span class="fan"><span class="card" style="transform:rotate(-22deg)">2<br>♠</span><span class="card" style="transform:rotate(0deg)">2<br>♣</span><span class="card r" style="transform:rotate(22deg)">2<br>♥</span></span><span class="name">TIẾN LÊN<small>Sắp mở</small></span></button><button class="tile" style="--bg:linear-gradient(#1fae74,#04402f)" data-game="PHỎM"><span class="fan"><span class="card r" style="transform:rotate(-22deg)">7<br>♦</span><span class="card r" style="transform:rotate(0deg)">8<br>♦</span><span class="card r" style="transform:rotate(22deg)">9<br>♦</span></span><span class="name">PHỎM<small>Sắp mở</small></span></button><button class="tile" style="--bg:linear-gradient(#8a4af3,#25085c)" data-game="POKER"><span class="fan"><span class="card" style="transform:rotate(-22deg)">A<br>♠</span><span class="card" style="transform:rotate(0deg)">K<br>♠</span><span class="card" style="transform:rotate(22deg)">Q<br>♠</span></span><span class="name">POKER<small>Sắp mở</small></span></button></section>
-<div class="marquee"></div><br>
-<nav><button data-open="checkin">📅 Điểm danh</button><button data-open="spin">🎡 Vòng quay</button><button data-open="shop">🪙 Đổi chip</button></nav>
-<footer>Bản thử. Điểm và chip chỉ dùng trong game: không nạp, không rút, không đổi thưởng.</footer>
-</main><dialog id="dlg"><div id="body"></div><button class="go" id="close">Đóng</button></dialog>
-<script src="app.js"></script></body></html>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Paytone+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="g/tienlen.css"><link rel="stylesheet" href="g/phom.css"><link rel="stylesheet" href="g/slot.css"><link rel="stylesheet" href="g/luoi.css"><link rel="stylesheet" href="g/bay.css"><link rel="stylesheet" href="g/ban.css"><link rel="stylesheet" href="g/so.css">
+</head><body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<svg class="bay" viewBox="0 0 1200 500" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs><linearGradient id="mt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a3fc4"/><stop offset="1" stop-color="#2a1170"/></linearGradient><linearGradient id="mt2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a1f96"/><stop offset="1" stop-color="#1a0a52"/></linearGradient><linearGradient id="wt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f6fe0"/><stop offset="1" stop-color="#130a44"/></linearGradient></defs>
+  <circle cx="960" cy="95" r="150" fill="url(#gHalo)"/><circle cx="960" cy="95" r="52" fill="#fff0c2"/>
+  <path d="M0 330V210q30-70 60-20 20-90 66-100 40 10 50 110 30-60 60-10 30 60 44 140ZM660 330q20-130 56-140 24 0 34 60 20-150 70-160 50 20 60 150 30-60 60-20 40-110 90-110 50 10 60 100 30-30 110-10v130Z" fill="url(#mt)"/>
+  <path d="M190 340q20-110 54-120 30 10 40 70 20-50 50-40 40 20 60 90ZM880 340q30-90 60-84 24 10 30 50 30-60 60-44 40 20 60 78Z" fill="url(#mt2)"/>
+  <path d="M0 330h1200v170H0Z" fill="url(#wt)"/>
+  <path class="glint" d="M870 350h180M900 372h120M925 394h70M120 366h90M430 356h70M620 384h90M250 410h120" stroke="#ffe27a" stroke-opacity=".6" stroke-width="5" stroke-linecap="round"/>
+  <g class="bob"><path d="M540 338h130l-26 28h-78ZM600 332V226q54 26 58 102ZM594 332v-84q-38 26-42 80Z" fill="#ff5a4d"/><circle cx="668" cy="326" r="26" fill="url(#gHalo)"/></g>
+</svg>
+<main>
+  <header>
+    <button class="me" data-open="menu"><span class="ava">Ω</span><span>Khách<small id="lv"></small></span></button>
+    <span class="wallet"><span>Điểm <b id="pts">0</b></span><button data-open="shop">Chip <b id="chip">0</b><i>+</i></button></span>
+    <h1>Omega<em>VI</em></h1>
+  </header>
+  <div class="ticker"><span>Điểm danh mỗi ngày nhận 100 điểm · Một lượt vòng quay miễn phí mỗi ngày · Chip chỉ để chơi, không quy đổi ra tiền</span></div>
+  <section class="banner" id="banner" aria-live="off"></section>
+  <div class="tabs" role="tablist"><button role="tab" data-tab="game">Trò chơi</button><button role="tab" data-tab="daily">Hôm nay</button></div>
+  <section id="lobby"></section>
+  <footer>Điểm và chip chỉ dùng trong game: không nạp, không rút, không đổi thưởng.</footer>
+</main>
+<div class="bottom">
+  <div class="filters"><button data-open="search">Tìm kiếm</button><button data-open="cats">Thể loại</button><button id="fav" aria-pressed="false">★ Yêu thích</button></div>
+  <nav><button data-open="promo" data-ic="gift">Sự kiện<i id="dot" hidden></i></button><button class="big" data-open="spin" data-ic="wheel">Vòng quay</button><button class="big alt" data-open="shop" data-ic="chip">Đổi chip</button><button data-open="menu" data-ic="gear">Tính năng</button></nav>
+</div>
+<dialog id="dlg"><button id="close" aria-label="Đóng">×</button><div id="body"></div><canvas id="fx" aria-hidden="true"></canvas></dialog>
+<script src="config.js"></script><script src="art.js"></script><script src="sym.js"></script><script src="app.js"></script><script src="fx.js"></script><script src="games.js"></script><script src="mini.js"></script>
+<script src="g/tienlen.js"></script><script src="g/phom.js"></script><script src="g/slot.js"></script><script src="g/luoi.js"></script><script src="g/bay.js"></script><script src="g/ban.js"></script><script src="g/so.js"></script><script src="g/audio.js"></script><script src="g/net.js"></script>
+</body></html>

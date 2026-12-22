@@ -1,0 +1,140 @@
+/* Quay hinh: denlong, trungthu */
+:is(.g-denlong,.g-trungthu) .sl-bal{display:flex;justify-content:center;gap:8px 22px;flex-wrap:wrap;font-weight:700}
+:is(.g-denlong,.g-trungthu) .sl-bal b{color:var(--gold);font-size:18px}
+:is(.g-denlong,.g-trungthu) .sl-board{position:relative;margin:8px auto 4px;width:100%}
+dialog.g-denlong{width:min(94vw,640px)}
+dialog.g-trungthu{width:min(94vw,620px)}
+dialog.g-denlong .sl-board{max-width:max(300px,calc((100dvh - 350px)*1.62))}
+dialog.g-trungthu .sl-board{max-width:max(300px,calc((100dvh - 350px)*1.18))}
+
+/* Khung may */
+:is(.g-denlong,.g-trungthu) .sl-frame{position:relative;padding:8px;border-radius:20px;border:4px solid #ffc62e;background:linear-gradient(#c4223f,#5a0a3a);box-shadow:0 5px 0 #a85a00,0 0 24px #ffb40088,inset 0 0 12px #000a}
+.g-trungthu .sl-frame{background:linear-gradient(#2a3ac0,#1a0a52)}
+:is(.g-denlong,.g-trungthu) .sl-grid{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px}
+:is(.g-denlong,.g-trungthu) .sl-col{position:relative;display:flex;flex-direction:column;gap:4px;min-width:0;overflow:hidden;border-radius:10px;background:#12043ccc}
+.g-trungthu .sl-grid{gap:3px}.g-trungthu .sl-col{gap:3px}
+:is(.g-denlong,.g-trungthu) .sl-c{position:relative;aspect-ratio:1;min-width:0}
+:is(.g-denlong,.g-trungthu) .sl-i{display:block;width:100%;height:100%}
+:is(.g-denlong,.g-trungthu) .sl-board.free .sl-frame{border-color:#fff3a0;background:linear-gradient(#ffb400,#c3103f);box-shadow:0 0 34px #ffd23e,0 5px 0 #a85a00}
+
+/* Nhan tren khung */
+:is(.g-denlong,.g-trungthu) .sl-tag{display:flex;justify-content:center;align-items:center;gap:6px;width:max-content;max-width:100%;margin:0 auto 6px;padding:1px 14px;border-radius:20px;background:#1a0745;border:2px solid #ffc62e;font-weight:800;font-size:14px;color:var(--gold)}
+.g-trungthu .sl-mults i{font-style:normal;min-width:36px;border-radius:14px;color:#b8a0e8;transition:transform .2s}
+.g-trungthu .sl-mults i.on{background:var(--metal);color:var(--ink);transform:scale(1.18)}
+
+/* Cot quay: keo dan hinh cho giong mo, khong dung bo loc */
+:is(.g-denlong,.g-trungthu) .sl-strip{position:absolute;inset:0 0 auto;display:flex;flex-direction:column;gap:4px;will-change:transform;animation:sl-run .24s linear infinite}
+:is(.g-denlong,.g-trungthu) .sl-strip .sl-i{flex:none;height:auto;aspect-ratio:1;transform:scaleY(1.22);opacity:.82}
+:is(.g-denlong,.g-trungthu) .sl-col.run .sl-c{visibility:hidden}
+:is(.g-denlong,.g-trungthu) .sl-col.land .sl-c{animation:sl-land .3s ease-out}
+@keyframes sl-run{from{transform:translateY(calc(-50% - 2px))}to{transform:none}}
+@keyframes sl-land{0%{transform:translateY(-22%)}55%{transform:translateY(7%)}78%{transform:translateY(-3%)}}
+
+/* Duong trung */
+:is(.g-denlong,.g-trungthu) .sl-lines{position:absolute;inset:8px;width:calc(100% - 16px);height:calc(100% - 16px);overflow:visible;pointer-events:none;z-index:1}
+.g-denlong .sl-lines polyline{fill:none;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+@keyframes sl-draw{from{clip-path:inset(-10px 100% -10px -10px)}to{clip-path:inset(-10px)}}
+.g-denlong .sl-lines.on{animation:sl-draw .45s ease-out,sl-fade 2.4s ease-in-out infinite}
+@keyframes sl-fade{0%,55%{opacity:1}75%,85%{opacity:.25}}
+
+/* O trung: co an mung (got) hoac chi vien (hit) */
+:is(.g-denlong,.g-trungthu) .sl-c.dim{opacity:.38}
+:is(.g-denlong,.g-trungthu) .sl-c.hit .sl-i>rect,:is(.g-denlong,.g-trungthu) .sl-c.got .sl-i>rect{stroke:#fff;stroke-width:7}
+:is(.g-denlong,.g-trungthu) .sl-c.got{filter:drop-shadow(0 0 6px #ffd23e)}
+
+/* Hinh trong luoi chi cu dong khi trung, cho nhe may */
+:is(.g-denlong,.g-trungthu) :is(.sl-grid,.sl-pays) .sl-i *{animation:none}
+:is(.g-denlong,.g-trungthu) .sl-x{display:none}
+:is(.g-denlong,.g-trungthu) .sl-c.got .sl-x{display:inline}
+:is(.g-denlong,.g-trungthu) :is(.sl-a,.sl-paw,.sl-jaw,.sl-stick,.sl-chay,.sl-leaf,.sl-ear,.sl-lua,.sl-may,.sl-sao,.sl-pop,.sl-aura,.sl-boom,.sl-steam,.sl-note){transform-box:fill-box;transform-origin:center}
+:is(.g-denlong,.g-trungthu) .sl-rays{transform-box:view-box;transform-origin:50px 50px}
+:is(.g-denlong,.g-trungthu) .sl-grid .sl-c.got .sl-rays{animation:turn 4s linear infinite}
+.g-denlong .sl-grid .sl-c.got .a-den{transform-origin:50% 0;animation:sl-swing .8s ease-in-out infinite}
+.g-denlong .sl-grid .sl-c.got .a-quat{transform-origin:50% 90%;animation:sl-flap .6s ease-in-out infinite}
+.g-denlong .sl-grid .sl-c.got .a-banh{transform-origin:50% 100%;animation:sl-squash .7s ease-in-out infinite}
+.g-denlong .sl-grid .sl-c.got .a-trong{transform-origin:50% 100%;animation:sl-beat .4s ease-in-out infinite}
+.g-denlong .sl-grid .sl-c.got .sl-stick{animation:sl-tap .2s ease-in-out infinite alternate}
+.g-denlong .sl-grid .sl-c.got .a-meo{animation:sl-nod .9s ease-in-out infinite}
+.g-denlong .sl-grid .sl-c.got .sl-paw{transform-origin:20% 100%;animation:sl-wave .45s ease-in-out infinite alternate}
+.g-denlong .sl-grid .sl-c.got .a-lan{animation:sl-lion .7s ease-in-out infinite}
+.g-denlong .sl-grid .sl-c.got .sl-jaw{transform-origin:50% 0;animation:sl-chomp .35s ease-in-out infinite alternate}
+.g-denlong .sl-grid .sl-c.got .sl-ear{animation:sl-flap .35s ease-in-out infinite alternate}
+.g-denlong .sl-grid .sl-c.got .a-wild{animation:pulse .5s ease-in-out infinite}
+.g-denlong .sl-grid .sl-c.got .a-lixi{animation:sl-shake .5s ease-in-out infinite}
+:is(.g-denlong,.g-trungthu) .sl-grid .sl-c.got .sl-pop{animation:sl-up .8s ease-out infinite}
+:is(.g-denlong,.g-trungthu) .sl-grid .sl-c.got .sl-aura{animation:pulse .6s ease-in-out infinite}
+:is(.g-denlong,.g-trungthu) .sl-grid .sl-c.got .sl-boom{animation:sl-ring .4s ease-out infinite}
+:is(.g-denlong,.g-trungthu) .sl-grid .sl-c.got .sl-steam{animation:bub 1s ease-out infinite}
+:is(.g-denlong,.g-trungthu) .sl-grid .sl-c.got .sl-note{animation:bub 1s ease-out infinite}
+.g-trungthu .sl-grid .sl-c.got .a-buoi{transform-origin:50% 100%;animation:cheer .6s ease-in-out infinite}
+.g-trungthu .sl-grid .sl-c.got .a-ca{animation:surf .7s ease-in-out infinite}
+.g-trungthu .sl-grid .sl-c.got .a-sao{animation:turn .9s linear infinite}
+.g-trungthu .sl-grid .sl-c.got .a-banhtt{animation:sl-flip .9s ease-in-out infinite}
+.g-trungthu .sl-grid .sl-c.got .a-tho{animation:cheer .6s ease-in-out infinite}
+.g-trungthu .sl-grid .sl-c.got .sl-chay{animation:sl-pound .3s ease-in infinite alternate}
+.g-trungthu .sl-grid .sl-c.got .a-cuoi{transform-origin:50% 100%;animation:sl-swing .9s ease-in-out infinite}
+.g-trungthu .sl-grid .sl-c.got .a-hang{animation:sl-float 1s ease-in-out infinite}
+.g-trungthu .sl-grid .sl-c.got .sl-lua{animation:sl-beat .5s ease-in-out infinite}
+.g-trungthu .sl-grid .sl-c.got .a-trang{animation:pulse .6s ease-in-out infinite}
+.g-trungthu .sl-grid .sl-c.got .sl-may{animation:sl-drift .9s ease-in-out infinite alternate}
+@keyframes sl-swing{0%,100%{transform:rotate(-11deg)}50%{transform:rotate(11deg)}}
+@keyframes sl-flap{50%{transform:rotate(-12deg) scale(1.08,.9)}}
+@keyframes sl-squash{30%{transform:scale(1.12,.86)}65%{transform:translateY(-7px) scale(.94,1.08)}}
+@keyframes sl-beat{50%{transform:scale(1.09,.9)}}
+@keyframes sl-tap{to{transform:translateY(-8px)}}
+@keyframes sl-nod{50%{transform:translateY(-3px) rotate(-5deg)}}
+@keyframes sl-wave{from{transform:rotate(-20deg)}to{transform:rotate(9deg)}}
+@keyframes sl-lion{25%{transform:translateY(-5px) rotate(-8deg)}75%{transform:translateY(-5px) rotate(8deg)}}
+@keyframes sl-chomp{to{transform:translateY(5px) scaleY(1.12)}}
+@keyframes sl-shake{20%{transform:rotate(-9deg) scale(1.06)}40%{transform:rotate(9deg) scale(1.1)}60%{transform:rotate(-5deg)}}
+@keyframes sl-up{from{transform:translateY(22px);opacity:0}30%{opacity:1}to{transform:translateY(-10px);opacity:0}}
+@keyframes sl-ring{from{transform:scale(.9)}to{transform:scale(1.14);opacity:0}}
+@keyframes sl-flip{50%{transform:scaleX(-1) scale(1.1)}}
+@keyframes sl-pound{to{transform:translateY(14px)}}
+@keyframes sl-float{50%{transform:translateY(-6px) scale(1.05)}}
+@keyframes sl-drift{from{transform:translateX(-4px)}to{transform:translateX(5px)}}
+
+/* Dem Trung Thu: roi, no */
+.g-trungthu .sl-c.out{animation:sl-out .22s ease-in forwards}
+.g-trungthu .sl-c.fall{animation:sl-fall .42s cubic-bezier(.45,0,.8,.6) backwards}
+.g-trungthu .sl-c.boom{animation:sl-burst .32s ease-in forwards;z-index:1}
+.g-trungthu .sl-c.boom:after{content:'';position:absolute;inset:-12%;border-radius:50%;background:radial-gradient(#fff 0 18%,#ffe27a 30%,#ff6a1f88 46%,#0000 66%)}
+@keyframes sl-out{to{transform:translateY(120%);opacity:0}}
+@keyframes sl-fall{0%{transform:translateY(calc(var(--d)*-100% - var(--d)*3px));animation-timing-function:cubic-bezier(.4,0,1,1)}72%{transform:none;animation-timing-function:ease-out}85%{transform:translateY(-9%)}100%{transform:none}}
+@keyframes sl-burst{40%{transform:scale(1.25)}100%{transform:scale(.2) rotate(40deg);opacity:0}}
+
+/* Bang chu trong khung */
+:is(.g-denlong,.g-trungthu) .sl-banner{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:20px;background:#17063ce0;animation:sl-pop-in .35s cubic-bezier(.2,1.6,.4,1)}
+:is(.g-denlong,.g-trungthu) .sl-banner .sl-i{width:min(28%,110px);height:auto;animation:sl-shake .7s infinite}
+:is(.g-denlong,.g-trungthu) .sl-banner strong{font:400 clamp(24px,7vw,40px)/1.3 'Paytone One','Baloo 2',sans-serif;color:var(--gold);text-shadow:0 3px 0 #7a2500}
+:is(.g-denlong,.g-trungthu) .sl-banner span{font-weight:800}
+@keyframes sl-pop-in{from{transform:scale(.3);opacity:0}}
+
+/* Man thang lon */
+:is(.g-denlong,.g-trungthu) .sl-big{position:fixed;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;cursor:pointer;background:radial-gradient(#7a1a8aee,#0c0226f5 70%);animation:fade .25s}
+:is(.g-denlong,.g-trungthu) .sl-big>*{position:relative}
+:is(.g-denlong,.g-trungthu) .sl-big .sl-sun{position:absolute;left:50%;top:50%;width:900px;height:900px;margin:-450px;background:repeating-conic-gradient(#ffd23e55 0 8deg,#0000 8deg 20deg);-webkit-mask:radial-gradient(#000,#0000 65%);mask:radial-gradient(#000,#0000 65%);animation:turn 18s linear infinite}
+:is(.g-denlong,.g-trungthu) .sl-hero{width:min(46vw,190px);animation:cheer .8s ease-in-out infinite}
+:is(.g-denlong,.g-trungthu) .sl-big strong{font:400 clamp(36px,11vw,62px)/1.3 'Paytone One','Baloo 2',sans-serif;text-transform:uppercase;color:var(--gold);text-shadow:0 4px 0 #a8410a,0 0 24px #ffb400;animation:pulse .8s ease-in-out infinite}
+:is(.g-denlong,.g-trungthu) .sl-big b{font:400 clamp(44px,14vw,80px)/1.2 'Paytone One','Baloo 2',sans-serif;color:#fff;text-shadow:0 4px 0 #c3103f,0 6px 14px #000;font-variant-numeric:tabular-nums}
+:is(.g-denlong,.g-trungthu) .sl-big small{color:#e2d2ff;font-size:14px}
+
+/* Nut */
+:is(.g-denlong,.g-trungthu) .chips{margin:12px 0}
+:is(.g-denlong,.g-trungthu) .chips button:disabled{opacity:.55}
+:is(.g-denlong,.g-trungthu) .sl-btns{display:flex;gap:8px;justify-content:center;align-items:center}
+:is(.g-denlong,.g-trungthu) .sl-btns .go{flex:1;max-width:150px;min-height:44px;padding:6px 4px;font-size:15px;line-height:1.2}
+:is(.g-denlong,.g-trungthu) .sl-btns .sl-spin{flex:1.3;max-width:190px;min-height:54px;font-size:22px;text-transform:uppercase}
+:is(.g-denlong,.g-trungthu) .sl-btns [aria-pressed=true]{background:linear-gradient(#ff8fa8,#d3104a);box-shadow:0 5px 0 #7a0628,0 0 14px #ff4d7a}
+:is(.g-denlong,.g-trungthu) .msg{font-size:16px;margin:6px 0}
+
+/* Bang tra thuong */
+:is(.g-denlong,.g-trungthu) .sl-help{margin-top:14px}
+:is(.g-denlong,.g-trungthu) .sl-help summary{min-height:40px;padding:8px;border-radius:14px;border:2px solid var(--line);background:#1a0745;font-weight:800;cursor:pointer}
+:is(.g-denlong,.g-trungthu) .sl-pays{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px;margin:8px 0}
+:is(.g-denlong,.g-trungthu) .sl-pays div{display:flex;align-items:center;gap:6px;padding:4px;border-radius:12px;background:#1a074599;text-align:left;min-width:0}
+:is(.g-denlong,.g-trungthu) .sl-pays .sl-i{width:44px;height:44px;flex:none}
+:is(.g-denlong,.g-trungthu) .sl-pays em{display:block;font-style:normal;font-size:12px;line-height:1.2}
+:is(.g-denlong,.g-trungthu) .sl-pays b{color:var(--gold);font-size:13px;white-space:nowrap}
+:is(.g-denlong,.g-trungthu) .sl-mini{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;font-size:11px}
+:is(.g-denlong,.g-trungthu) .sl-mini svg{display:block;width:100%}
