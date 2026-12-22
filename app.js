@@ -60,7 +60,11 @@ function lobby() {
   const sec = (title, l, mix = '') => l.length ? `<h2 class="sec"><span>${title}</span></h2><div class="games ${mix}">${l.map(tile).join('')}</div>` : '';
   if (!list.length) $('lobby').innerHTML = '<p class="empty">Chưa có trò nào ở đây. Bấm ★ trên ô game để thêm vào yêu thích.</p>';
   else if (cat !== 'all' || onlyFav) $('lobby').innerHTML = sec(`${onlyFav ? 'Yêu thích' : ''}${onlyFav && cat !== 'all' ? ' · ' : ''}${cat !== 'all' ? CATS[cat] : ''}`, list);
-  else $('lobby').innerHTML = sec('Đề xuất', list.filter(g => !g.sec), 'mixa') + sec('Khám phá', list.filter(g => g.sec));
+  else {
+    // Quan tri chon tro de xuat thi theo danh sach do, khong thi giu cach chia san
+    const feat = (CFG.feat || []).map(id => list.find(g => g.id === id)).filter(Boolean);
+    $('lobby').innerHTML = sec('Đề xuất', feat.length ? feat : list.filter(g => !g.sec), 'mixa') + sec('Khám phá', feat.length ? list.filter(g => !feat.includes(g)) : list.filter(g => g.sec));
+  }
 }
 
 const spinsLeft = () => (w.spun === day() ? 0 : 1) + w.spins;
@@ -188,10 +192,30 @@ document.addEventListener('click', e => {
 $('fav').onclick = () => { onlyFav = !onlyFav; tab = 'game'; lobby(); };
 $('close').onclick = () => $('dlg').close();
 $('dlg').onclose = () => { if ($('dlg').open) return lobby(); leave(); lobby(); };
-const drawBanner = () => { $('banner').innerHTML = BANNERS.map(([to, t, s, a, bg], i) => `<button class="${i ? '' : 'on'}" ${views[to] ? 'data-open' : 'data-game'}="${to}" style="--c1:${bg.split(',')[0]};--c2:${bg.split(',')[1]}"><strong>${t}</strong><span>${s}</span><em>Vào ngay</em><span class="tile3d">${anh3d(a)}</span></button>`).join(''); };
-let slide = 0;
-setInterval(() => { slide = (slide + 1) % BANNERS.length; [...$('banner').children].forEach((b, i) => b.classList.toggle('on', i === slide)); }, 5000);
+// Banner: canh vinh kho bau, cac tro de xuat, roi vong quay; cham nho ben duoi de chon
+let slide = 0, slideTimer = 0;
+const slideBtn = (to, t, sub, go, bg, art, cls = '') => `<button class="sl ${cls}" ${views[to] ? 'data-open' : 'data-game'}="${to}" style="--c1:${bg.split(',')[0]};--c2:${bg.split(',')[1]}"><strong>${t}</strong><span>${sub}</span><em>${go}</em><span class="tile3d">${anh3d(art)}</span></button>`;
+function showSlide(i) {
+  const b = [...$('banner').querySelectorAll('.sl')], d = [...$('banner').querySelectorAll('[data-dot]')];
+  slide = (i + b.length) % b.length;
+  b.forEach((x, k) => x.classList.toggle('on', k === slide));
+  d.forEach((x, k) => x.setAttribute('aria-current', k === slide));
+}
+function runSlides() { clearInterval(slideTimer); slideTimer = setInterval(() => showSlide(slide + 1), 5000); }
+function drawBanner() {
+  const ids = (CFG.feat || []).length ? CFG.feat : DEFAULT_FEAT;
+  const games = ids.map(id => GAMES.find(g => g.id === id)).filter(g => g && canPlay(g));
+  const [a, b] = BANNERS;
+  const html = slideBtn(a[0], a[1], a[2], 'Vào ngay', a[4], 'vinhkb', 'rong')
+    + games.map(g => slideBtn(g.id, g.name, 'Trò được đề xuất', 'Chơi ngay', g.bg, g.id, 'tro')).join('')
+    + slideBtn(b[0], b[1], b[2], 'Vào ngay', b[4], b[3]);
+  const n = games.length + 2;
+  $('banner').innerHTML = `${html}<div class="dots">${Array.from({ length: n }, (_, i) => `<button data-dot="${i}" aria-label="${i + 1}/${n}"></button>`).join('')}</div>`;
+  $('banner').querySelectorAll('[data-dot]').forEach(d => d.onclick = e => { e.stopPropagation(); showSlide(+d.dataset.dot); runSlides(); });
+  showSlide(slide < n ? slide : 0);
+}
+runSlides();
 // Trang quan tri o tab khac vua luu thi cap nhat ngay
 window.addEventListener('storage', e => { if (e.key === 'omegavi_admin') applyCfg(loadCfg()); });
-function applyCfg(c) { CFG = c; lobby(); }
+function applyCfg(c) { CFG = c; drawBanner(); lobby(); }
 document.addEventListener('DOMContentLoaded', () => { drawBanner(); save(); lobby(); }); // cho g/*.js nap xong hinh

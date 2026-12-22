@@ -172,7 +172,7 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
   const setCfg = c => q('UPDATE config SET json = ?').run(JSON.stringify(c));
   const publicCfg = () => {
     const c = cfg();
-    return { off: c.off, promos: c.promos.filter(p => live(p) && p.type !== 'code') };
+    return { off: c.off, feat: c.feat || [], promos: c.promos.filter(p => live(p) && p.type !== 'code') };
   };
 
   // --- phien ---
@@ -318,6 +318,16 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
       setCfg(k); audit(c.admin.name, c.body.off ? 'Tạm đóng trò chơi' : 'Mở lại trò chơi', g.name);
       return k;
     }),
+    // Tro de xuat: toi da 8, hien tren banner va muc De xuat
+    'POST /api/admin/feature': admin(c => {
+      const k = cfg(), g = GAMES.find(x => x.id === c.body.id);
+      if (!g || !g.ready || typeof c.body.on !== 'boolean') bad();
+      k.feat = (k.feat || []).filter(x => x !== g.id);
+      if (c.body.on) { if (k.feat.length >= 8) bad('Chỉ đề xuất tối đa 8 trò.'); k.feat.push(g.id); }
+      setCfg(k); audit(c.admin.name, c.body.on ? 'Đề xuất trò chơi' : 'Bỏ đề xuất trò chơi', g.name);
+      return k;
+    }),
+    'GET /api/admin/plays': admin(() => ({ list: q('SELECT game, n FROM plays ORDER BY n DESC').all() })),
     'GET /api/admin/players': admin(c => {
       const page = Math.max(0, Math.min(1e6, parseInt(c.query.get('page')) || 0));
       const like = '%' + (c.query.get('q') || '').slice(0, 40).normalize('NFKC').trim().toLowerCase().replace(/[\\%_]/g, '\\$&') + '%';

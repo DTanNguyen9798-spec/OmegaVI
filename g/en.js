@@ -85,6 +85,8 @@ Ngôn ngữ|Language
 Trò này đang tạm đóng.|This game is closed for now.
 Trò này đang được làm, sẽ mở sau.|This game is still being made.
 Vào ngay|Play now
+Chơi ngay|Play now
+Trò được đề xuất|Featured game
 Tất cả|All
 Xúc xắc|Dice
 Bài lá|Cards

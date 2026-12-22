@@ -61,3 +61,7 @@ Mặc định là tiếng Việt. Vào Tính năng, mục **Ngôn ngữ**, chọ
 - **Kiểm tra toàn bộ:** `node --test`, dòng `fail 0` là ổn.
 
 Điểm và chip chỉ để chơi trong game: không nạp, không rút, không đổi thưởng.
+
+## Trò đề xuất
+
+Vào trang quản trị, mục **Trò chơi**: bấm **Đề xuất** ở tối đa 8 trò. Các trò này hiện trên banner (bấm chấm nhỏ để chọn) và ở mục Đề xuất của sảnh. Cột **Số ván** xếp trò được chơi nhiều nhất lên đầu, chỉ tính người có tài khoản.

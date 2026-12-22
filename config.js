@@ -32,8 +32,11 @@ const GAMES = [
 const PROMO_TYPES = { gift: 'Quà một lần', daily: 'Quà mỗi ngày', code: 'Nhập mã', mission: 'Nhiệm vụ chơi' };
 const REWARDS = { chip: 'chip', point: 'điểm', spin: 'lượt quay' };
 const rewardText = p => `+${p.amount.toLocaleString('vi-VN')} ${REWARDS[p.reward]}`;
+// Tro gioi thieu tren banner khi quan tri chua chon
+const DEFAULT_FEAT = ['taixiu', 'longho', 'luoi', 'baucua'];
 const DEFAULT_CFG = {
   off: [],
+  feat: [],
   promos: [
     { id: 'chao', on: true, type: 'gift', title: 'Quà chào vịnh', desc: 'Tặng người mới ghé lần đầu', reward: 'chip', amount: 500, start: '', end: '', code: '', game: '', goal: 1 },
     { id: 'denngay', on: true, type: 'daily', title: 'Thắp đèn mỗi ngày', desc: 'Mỗi ngày thêm một lượt quay', reward: 'spin', amount: 1, start: '', end: '', code: '', game: '', goal: 1 },
