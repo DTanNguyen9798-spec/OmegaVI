@@ -55,7 +55,9 @@ PLAY.baucua = (res = ['bau', 'cua', 'ca'], msg = 'Chạm vào con vật để đ
 
 // La bai: [bac 2..14, chat 0..3]
 const face = r => ({ 11: 'J', 12: 'Q', 13: 'K', 14: 'A' }[r] || r);
-const cardSvg = c => `<svg class="pc" viewBox="0 0 48 68" role="img" aria-label="${c ? face(c[0]) + '♠♣♦♥'[c[1]] : 'Bài úp'}">${c ? pcard(face(c[0]), '♠♣♦♥'[c[1]], 24, 34) : '<rect x="1" y="1" width="46" height="66" rx="7" fill="url(#gRuby)" stroke="#ffc62e" stroke-width="2"/><rect x="6" y="6" width="36" height="56" rx="4" fill="none" stroke="#ffe27a" stroke-dasharray="3 2"/><text x="24" y="43" font-size="26" font-weight="800" text-anchor="middle" fill="url(#gGold)">Ω</text>'}</svg>`;
+// La bai dung hinh 3D (g/phu.js bat PHU3D); khong co thi ve tay
+const la3d = c => `<svg class="pc" viewBox="0 0 48 68" role="img" aria-label="${c ? face(c[0]) + '♠♣♦♥'[c[1]] : 'Bài úp'}"><image href="assets/generated/trong/lop/${c ? 'lamat' : 'lalung'}.webp" x="-10" y="0" width="68" height="68"/>${c ? `<text x="6" y="21" font-size="${c[0] === 10 ? 16 : 19}" font-weight="800" fill="${c[1] % 3 ? '#e3173e' : '#1b1440'}">${face(c[0])}</text><image href="assets/generated/trong/lop/chat${'scdh'[c[1]]}.webp" x="7" y="25" width="34" height="34"/>` : ''}</svg>`;
+const cardSvg = c => window.PHU3D ? la3d(c) : `<svg class="pc" viewBox="0 0 48 68" role="img" aria-label="${c ? face(c[0]) + '♠♣♦♥'[c[1]] : 'Bài úp'}">${c ? pcard(face(c[0]), '♠♣♦♥'[c[1]], 24, 34) : '<rect x="1" y="1" width="46" height="66" rx="7" fill="url(#gRuby)" stroke="#ffc62e" stroke-width="2"/><rect x="6" y="6" width="36" height="56" rx="4" fill="none" stroke="#ffe27a" stroke-dasharray="3 2"/><text x="24" y="43" font-size="26" font-weight="800" text-anchor="middle" fill="url(#gGold)">Ω</text>'}</svg>`;
 function deck() {
   const d = [];
   for (let r = 2; r < 15; r++) for (let s = 0; s < 4; s++) d.push([r, s]);

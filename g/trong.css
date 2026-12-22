@@ -33,3 +33,6 @@ dialog[class^=g-]{overflow-x:hidden}
 .g-longho{--nen:url(../assets/generated/longho/lop/nen.webp)}
 .g-sicbo{--nen:url(../assets/generated/sicbo/lop/nen.webp)}
 .g-keno{--nen:url(../assets/generated/keno/lop/nen.webp)}
+/* Dong xoc dia 3D */
+.plate i{background:url(../assets/generated/trong/lop/dongtrang.webp) center/contain no-repeat!important;box-shadow:none!important;border:0!important}
+.plate i.red{background-image:url(../assets/generated/trong/lop/dongdo.webp)!important}
