@@ -1,0 +1,22 @@
+/* O tro choi dung anh 3D nhieu lop (ANH trong app.js) */
+.anh,.anh img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.anh{overflow:hidden}
+.anh img{object-fit:cover}
+.anh+b{padding-top:14%;bottom:0!important;padding-bottom:3px!important}
+.anh:after{content:'';position:absolute;inset:62% 0 0;background:linear-gradient(#1a020200,#1a0202d0)}
+.tl .nen{animation:tlnen 9s ease-in-out infinite}
+.tl .den1{transform-origin:7% -8%;animation:tlden 4.2s ease-in-out infinite}
+.tl .den2{transform-origin:93% -8%;animation:tlden 4.8s -1.6s ease-in-out infinite}
+.tl .la{transform-origin:50% 80%;filter:drop-shadow(-1px 2px 2px #2a0600b0);animation:tlla 6s infinite}
+.tl .tien1{clip-path:inset(0 50% 0 0);animation:tltien 3.8s ease-in-out infinite}
+.tl .tien2{clip-path:inset(0 0 0 50%);animation:tltien 4.6s -2s ease-in-out infinite}
+.tl .tia1,.tl .tia2{transform-origin:50% 74%;animation:tltia 6s infinite}
+.tl .tia2{animation-delay:.12s;rotate:18deg}
+.tl .loe{position:absolute;left:50%;top:72%;width:130%;aspect-ratio:1;translate:-50% -50%;opacity:0;background:radial-gradient(#ffd27acc,#ff7a1f55 28%,#0000 60%);mix-blend-mode:screen;animation:tlloe 6s infinite}
+.calm .tl .tia2{display:none}
+@keyframes tlnen{50%{transform:scale(1.05)}}
+@keyframes tlden{0%,100%{transform:rotate(-2.4deg)}50%{transform:rotate(2.4deg)}}
+@keyframes tltien{0%,100%{transform:translateY(1.6%) rotate(-.8deg)}50%{transform:translateY(-1.8%) rotate(1deg) scale(1.025)}}
+@keyframes tlla{0%{transform:translateY(-16%) rotate(var(--a)) scale(1.06);animation-timing-function:cubic-bezier(.7,0,1,.6)}6%{transform:translateY(1%) rotate(var(--a));animation-timing-function:cubic-bezier(.2,.9,.3,1.35)}16%{transform:none}50%{transform:translateY(-1.4%) rotate(calc(var(--a)*-.05))}84%{transform:none;animation-timing-function:ease-in}100%{transform:translateY(-16%) rotate(var(--a)) scale(1.06)}}
+@keyframes tltia{0%,5%{transform:scale(.15);opacity:0}7%{opacity:1}26%{transform:scale(1.12);opacity:.9}48%,100%{transform:scale(1.25) translateY(3%);opacity:0}}
+@keyframes tlloe{0%,5%{opacity:0;scale:.3}8%{opacity:1;scale:1}30%,100%{opacity:0;scale:1.2}}

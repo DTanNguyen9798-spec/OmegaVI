@@ -39,7 +39,14 @@ const PLAY = {}; // games.js, mini.js, g/*.js dien vao
 let onLeave = null;
 function leave() { const f = onLeave; onLeave = null; f?.(); stopReveal(); $('dlg').className = ''; }
 let tab = 'game', cat = 'all', onlyFav = false;
-const tile = (g, i) => `<div class="tile ${canPlay(g) ? '' : 'off'}" style="--c1:${g.bg.split(',')[0]};--c2:${g.bg.split(',')[1]};--d:${-i * .7}s"><button class="play" data-game="${g.id}">${WIDE}<svg viewBox="0 0 160 160" aria-hidden="true">${ART[g.id]?.() ?? ''}</svg><b data-t="${g.name}">${g.name}</b></button>
+// Tro co anh 3D thi dung cac lop anh nay thay hinh SVG; tro khac giu hinh cu trong art.js
+const ANH = {
+  tienlen: () => {
+    const l = (f, c, st = '') => `<img class="${c}" style="${st}" src="assets/generated/tienlen/lop/${f}.webp" alt="" draggable="false">`;
+    return `<span class="anh tl" aria-hidden="true">${l('nen', 'nen')}${l('den1', 'den1')}${l('den2', 'den2')}<i class="loe"></i>${[['bich', 39], ['chuon', 13], ['ro', -13], ['co', -39]].map(([f, a]) => l(f, 'la', `--a:${a}deg`)).join('')}${l('tien', 'tien1')}${l('tien', 'tien2')}${l('tia', 'tia1')}${l('tia', 'tia2')}</span>`;
+  },
+};
+const tile = (g, i) => `<div class="tile ${canPlay(g) ? '' : 'off'}" style="--c1:${g.bg.split(',')[0]};--c2:${g.bg.split(',')[1]};--d:${-i * .7}s"><button class="play" data-game="${g.id}">${ANH[g.id]?.() ?? `${WIDE}<svg viewBox="0 0 160 160" aria-hidden="true">${ART[g.id]?.() ?? ''}</svg>`}<b data-t="${g.name}">${g.name}</b></button>
   <button class="star" data-fav="${g.id}" aria-label="Yêu thích ${g.name}" aria-pressed="${w.fav.includes(g.id)}">★</button>${canPlay(g) ? g.fresh ? '<span class="tag">Mới</span>' : '' : `<span class="tag soon">${g.ready ? 'Tạm đóng' : 'Sắp mở'}</span>`}</div>`;
 const canPlay = g => g.ready && PLAY[g.id] && !CFG.off.includes(g.id);
 function lobby() {
