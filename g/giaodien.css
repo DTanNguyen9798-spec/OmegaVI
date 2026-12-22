@@ -50,7 +50,6 @@ dialog:not([class*=g-]) input:not([type=checkbox],[type=range]){border-color:#c9
 .row select{font:inherit;font-weight:700;color:#fff3cf;background:#2a0710;border:2px solid #c98a36;border-radius:14px;padding:7px 12px}
 .calm .vinh{animation:none}
 @media(max-width:560px){nav img{width:50px;height:50px}nav .big img{width:38px;height:38px;margin:-14px -2px -10px -4px}.dau{height:150px}.dau .vat{height:114px;margin-left:-57px}.codebox img{width:42px;height:42px}.codebox{gap:6px}.codebox .go{padding-inline:14px}.cell>img{width:52px;height:52px}.wheelbox{transform:scale(.9);margin:22px auto}}
-@media(prefers-reduced-motion:reduce){.vinh,nav img,.dau img,.promo,.promo *,.banner em{animation:none!important}}
 @keyframes gvinh{50%{transform:scale(1.07) translateY(-1.5%)}}
 @keyframes gnay{0%,46%,100%{transform:none}8%{transform:translateY(4%) scale(1.08,.9)}20%{transform:translateY(-12%) rotate(-7deg)}28%{transform:translateY(-12%) rotate(7deg)}40%{transform:scale(1.05,.95)}}
 @keyframes gsang{50%{box-shadow:0 0 18px #ffb43a,inset 0 0 14px #ffb43a55}}

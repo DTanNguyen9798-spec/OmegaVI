@@ -1,6 +1,8 @@
 const $ = id => document.getElementById(id);
-let w = { free: 0, paid: 0, locked: 0, chip: 0, day: '', spun: '', streak: 0, fav: [], sound: true, calm: !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches, played: 0, log: [], live: {}, spins: 0, claims: {}, prog: {} };
+let w = { free: 0, paid: 0, locked: 0, chip: 0, day: '', spun: '', streak: 0, fav: [], sound: true, calm: false, played: 0, log: [], live: {}, spins: 0, claims: {}, prog: {} };
 try { Object.assign(w, JSON.parse(localStorage.getItem('omegavi'))); } catch {}
+// Hinh luon chuyen dong; chi dung khi nguoi choi tu bat Giam chuyen dong
+if (!w.calmTay) w.calm = false;
 const fmt = n => n.toLocaleString('vi-VN');
 // So ngau nhien deu trong [0, n)
 function rnd(n) {
@@ -157,7 +159,7 @@ const views = {
     $('body').innerHTML = `${dau('rang', 'Tính năng')}<div class="grid2"><button class="cell" data-open="checkin">${hinh('lich')}Điểm danh</button><button class="cell" data-open="spin">${hinh('banh')}Vòng quay</button><button class="cell" data-open="shop">${hinh('chip')}Đổi chip</button><button class="cell" data-open="log">${hinh('so')}Lịch sử ván</button></div>
       <label class="row">Ngôn ngữ<select id="ngu" data-goc><option value="vi">Tiếng Việt</option><option value="en" ${NGU === 'en' ? 'selected' : ''}>English</option></select></label><label class="row">Âm thanh<input type="checkbox" id="snd" ${w.sound ? 'checked' : ''}></label><label class="row">Giảm chuyển động<input type="checkbox" id="calm" ${w.calm ? 'checked' : ''}></label>`;
     $('snd').onchange = e => { w.sound = e.target.checked; save(); beep(660); };
-    $('calm').onchange = e => { w.calm = e.target.checked; save(); };
+    $('calm').onchange = e => { w.calm = e.target.checked; w.calmTay = true; save(); };
     $('ngu').onchange = e => doiNgu(e.target.value);
     window.onMenu?.();
   },

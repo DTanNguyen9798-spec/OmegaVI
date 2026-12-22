@@ -26,7 +26,6 @@
 .vien:before{content:'';position:absolute;left:50%;top:50%;width:300%;aspect-ratio:1;translate:-50% -50%;background:conic-gradient(#0000 0 30%,#ffd24a 42%,#fff 49%,#0000 50% 80%,#ffd24a 92%,#fff 99%,#0000);animation:turn 1.8s linear infinite}
 .ngu .anh,.ngu .anh *,.ngu .anh:before,.ngu .vien:before,.ngu .anh+b{animation-play-state:paused!important}
 .calm .k-bung{opacity:0}.calm .vien{display:none}
-@media(prefers-reduced-motion:reduce){.anh,.anh *,.anh+b,.vien:before{animation:none!important}.k-bung,.vien{display:none}}
 @keyframes arung{0%,9%,20%,100%{transform:none}11%{transform:translateY(2.4%) scale(1.03)}14%{transform:translateY(-1.4%) scale(1.02)}17%{transform:translateY(.7%)}}
 @keyframes aten{0%,9%{transform:none}13%{transform:scale(1.16)}20%{transform:scale(.97)}26%,56%{transform:none}60%{transform:scale(1.07)}66%,100%{transform:none}}
 @keyframes anen{50%{transform:scale(1.09)}}
