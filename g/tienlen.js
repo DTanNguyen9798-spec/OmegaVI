@@ -250,7 +250,7 @@ function tlRender(msg, anim = {}) {
   document.querySelectorAll('[data-tl]').forEach(b => b.onclick = () => {
     const c = +b.dataset.tl;
     tlSel.has(c) ? tlSel.delete(c) : tlSel.add(c);
-    b.setAttribute('aria-pressed', tlSel.has(c)); beep(700); buttons();
+    b.setAttribute('aria-pressed', tlSel.has(c)); window.sfx?.('pick'); buttons();
   });
   $('tl-play').onclick = () => tlAct(0, [...tlSel]);
   $('tl-pass').onclick = () => { tlSel.clear(); tlAct(0, null); };
@@ -285,7 +285,7 @@ function tlAct(p, cards) {
   if (p === 0 && ev.cards) tlSel.clear();
   tlSettle(g); save();
   tlRender('', { fly: ev.cards ? p : null });
-  if (ev.chop) { tlShout(ev.chop); beep(880, 660, 990, 1320); } else if (ev.cards) beep(420 + p * 60);
+  if (ev.chop) { tlShout(ev.chop); window.sfx?.('chop'); } else window.sfx?.(ev.cards ? 'place' : 'pass', p);
   if (g.done) return reveal(1100, 'tlend', tlNet(g), g.bet);
   tlRun();
 }
@@ -306,7 +306,7 @@ function tlDeal() {
   const g = w.live.tienlen = tlNew(stake, old ? old.win : null, deck().map(tlCode));
   tlSettle(g); save();
   tlRender('', { deal: true });
-  beep(360, 420, 480);
+  window.sfx?.('deal', .8);
   if (g.done) return reveal(1100, 'tlend', tlNet(g), g.bet);
   tlRun();
 }

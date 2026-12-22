@@ -251,7 +251,7 @@ function pmDraw(fx) {
   document.querySelectorAll('[data-pm]').forEach(b => b.onclick = () => {
     const k = +b.dataset.pm;
     if (can && !legal.has(k)) return void (document.querySelector('.g-phom .msg').textContent = eaten.has(k) ? 'Lá đã ăn phải giữ lại trong phỏm' : 'Đánh lá này sẽ phá phỏm có lá đã ăn');
-    pmSel = pmSel === k ? null : k; pmDraw();
+    pmSel = pmSel === k ? null : k; window.sfx?.('pick'); pmDraw();
   });
   if (!g || g.done) {
     onStake(() => pmDraw());
@@ -267,13 +267,13 @@ function pmDraw(fx) {
     $('pm-sort').onclick = () => { pmSort = (pmSort + 1) % 3; pmDraw(); };
     $('pm-out').onclick = () => {
       const i = g.hands[0].findIndex(c => pmKey(c) === pmSel), c = g.hands[0][i];
-      if (i >= 0 && pmDiscard(g, i)) { pmSel = null; beep(440); pmAfter({ p: 0, type: 'out', c, lay: g.turns[0] === 4 }); }
+      if (i >= 0 && pmDiscard(g, i)) { pmSel = null; window.sfx?.(g.turns[0] === 4 ? 'meld' : 'place'); pmAfter({ p: 0, type: 'out', c, lay: g.turns[0] === 4 }); }
     };
     if (g.turn !== 0) pmDue ||= Date.now() + 600 + Math.random() * 300;
     if (g.turn !== 0) pmTimer = setTimeout(() => {
       if (!$('dlg').open || w.live.phom !== g || g.done) return;
       const act = pmBotStep(g);
-      beep(act.type === 'eat' ? 700 : 360);
+      window.sfx?.(act.type === 'out' ? act.lay ? 'meld' : 'place' : act.type, act.p);
       pmAfter(act);
     }, Math.max(0, pmDue - Date.now()));
   }
@@ -281,7 +281,7 @@ function pmDraw(fx) {
 function pmMyTake(eat) {
   const g = w.live.phom, c = eat ? g.last?.c : g.stock.at(-1);
   if (g.turn !== 0 || !pmTake(g, eat)) return;
-  beep(eat ? 700 : 520);
+  window.sfx?.(eat ? 'eat' : 'draw');
   pmSel = null;
   pmAfter({ p: 0, type: eat ? 'eat' : 'draw', got: pmKey(c) });
 }

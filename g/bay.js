@@ -181,7 +181,7 @@ PLAY.dieu = (msg = '') => {
       const auto = dvParseAuto(dvAutoText);
       if (auto < 0) return PLAY.dieu(`Ô tự thu cần số từ ${dvFmt(DV_MIN)} trở lên, hoặc để trống`);
       if (!dvStart(stake, auto)) return PLAY.dieu(need);
-      beep(440, 660); PLAY.dieu();
+      window.sfx?.('launch'); PLAY.dieu();
     };
   }
   // Nhip logic chay ca khi tab khuat khong ve duoc
@@ -189,7 +189,7 @@ PLAY.dieu = (msg = '') => {
     const x = w.live.dieu;
     if (x && !x.done) {
       const res = dvResolve(x, Date.now());
-      if (res) { dvEnd(x, res); PLAY.dieu(); return celebrate(x.back - x.bet, x.bet); }
+      if (res) { dvEnd(x, res); if (!res.win) window.sfx?.('snap'); PLAY.dieu(); return celebrate(x.back - x.bet, x.bet); }
       const m = dvMul(Date.now() - x.t0), b = $('dvTake');
       if (b) { b.disabled = m < DV_MIN; b.textContent = `Thu dây · ${fmt(Math.floor(x.bet * m / 100))}`; }
     }
@@ -267,9 +267,9 @@ PLAY.khobau = (msg = '', fresh = -1) => {
       const i = +b.dataset.kb, r = kbOpen(i);
       if (!r) return;
       PLAY.khobau('', i);
-      if (r === 'trap') { beep(220, 160, 110); celebrate(-g.bet, g.bet); }
+      if (r === 'trap') { window.sfx?.('trap'); celebrate(-g.bet, g.bet); }
       else if (r === 'all') celebrate(g.back - g.bet, g.bet);
-      else beep(620, 880);
+      else window.sfx?.('gem', g.open.length);
     });
   } else {
     onStake(() => PLAY.khobau(msg));

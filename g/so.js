@@ -182,7 +182,7 @@ function knAnimate(res) {
     slot.firstChild.style.setProperty('--dy', `${a.bottom - b.top - b.height}px`);
     $('kn' + n).classList.add(got ? 'hit' : 'out');
     if (got) $('knmsg').textContent = `Đang trúng ${++hits}/${res.k} số`;
-    beep(...got ? [660, 990] : [330]);
+    window.sfx?.(got ? 'hit' : 'pop', hits);
   };
   const finish = () => {
     if (knRun !== run) return;

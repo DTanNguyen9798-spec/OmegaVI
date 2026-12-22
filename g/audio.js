@@ -155,6 +155,35 @@
         for (let i = 0; i < 6; i++) tone(o, t + .25 + i * .08, 500 - i * 40 + jit(i) * 120, .07, .09, { to: 900 - i * 60 });
         return Math.max(sec, .75);
       },
+      // ----- Bai: chon la, danh xuong ban (p la ghe), bo luot, chat, boc noc, an, ha phom -----
+      pick: (o, t) => { paper(o, t, .16, .05, 3800); wood(o, t + .02, 760, .08, .03); return .08; },
+      place: (o, t, p = 0) => { paper(o, t, .22, .07, 3000); wood(o, t + .06, [300, 250, 270, 230][p] ?? 260, .3, .08); return .16; },
+      pass: (o, t) => { wood(o, t, 210, .2, .07); wood(o, t + .12, 180, .16, .08); return .22; },
+      chop: (o, t) => {
+        paper(o, t, .3, .06, 2600); drum(o, t + .05, .42, 170); metal(o, t + .06, 900, .13, .5);
+        [587.33, 783.99, 1174.66].forEach((f, i) => pluck(o, t + .14 + i * .07, f, .15, .4));
+        return .75;
+      },
+      draw: (o, t) => { paper(o, t, .28, .14, 1900); return .17; },
+      eat: (o, t) => { paper(o, t, .26, .08, 3000); wood(o, t + .07, 330, .24, .08); pluck(o, t + .1, 587.33, .13, .22); pluck(o, t + .18, 880, .13, .28); return .48; },
+      meld: (o, t) => { [0, .08, .16].forEach((d, i) => { paper(o, t + d, .24, .06, 2600 + i * 300); wood(o, t + d + .05, 280 + i * 40, .2, .06); }); return .3; },
+      // ----- Ban choi: bi lan trong banh xe roi nay vao o (.84 cua bnOrbit), lat tung la -----
+      ball: (o, t, sec = 3) => {
+        const stop = sec * .8;
+        noise(o, t, stop, .13, { f: 1500, to: 520, q: 1.6, att: .12 });
+        for (let x = .1, i = 0; x < stop; i++) { wood(o, t + x, 1500 + (i % 2) * 130, .05 + .06 * x / stop, .025); x += .07 + .2 * (x / stop) ** 2; }
+        [0, .1, .17, .22].forEach((d, i) => wood(o, t + stop + d, 1250 - i * 90, .26 - i * .05, .05));
+        return stop + .3;
+      },
+      flips: (o, t, at = [0]) => { at.forEach(x => SFX.flip(o, t + x)); return at.at(-1) + .12; },
+      // ----- Keno: bong roi vao khay; trung thi ngan len, trung cang nhieu cang cao -----
+      pop: (o, t) => { tone(o, t, 420, .07, .16, { from: 250, glide: .03 }); wood(o, t + .03, 520, .14, .05); return .1; },
+      hit: (o, t, n = 1) => { SFX.pop(o, t); const f = 523.25 * 2 ** ([0, 2, 5, 7, 9, 12, 14, 17, 19, 21][Math.min(10, n) - 1] / 12); tone(o, t + .04, f, .32, .13); tone(o, t + .04, f * 2.76, .12, .035); return .37; },
+      // ----- Dieu va dao -----
+      launch: (o, t) => { noise(o, t, .7, .24, { f: 500, to: 2400, att: .25, q: .8 }); [392, 523.25, 698.46].forEach((f, i) => pluck(o, t + .1 + i * .1, f, .13, .3)); return .72; },
+      snap: (o, t) => { noise(o, t, .03, .32, { type: 'highpass', f: 2500 }); tone(o, t, 180, .5, .17, { from: 720, glide: .4, att: .001 }); noise(o, t + .05, .5, .16, { f: 1800, to: 350, att: .05 }); return .56; },
+      gem: (o, t, n = 1) => { paper(o, t, .16, .06, 2400); const f = 587.33 * 2 ** (Math.min(12, n) / 12); [1, 1.5].forEach((r, i) => { tone(o, t + .06 + i * .07, f * r, .34, .13); tone(o, t + .06 + i * .07, f * r * 2.76, .12, .035); }); return .48; },
+      trap: (o, t) => { drum(o, t, .4, 140); noise(o, t + .03, .45, .3, { type: 'lowpass', f: 2200, to: 260, att: .02 }); [311.13, 233.08].forEach((f, i) => tone(o, t + .12 + i * .16, f, .3, .12, { att: .01 })); return .6; },
       // Am thay cho beep(...) cua tro khac: giu dung cao do, doi sang tieng day go
       pluck: (o, t, notes = [660]) => { notes.forEach((f, i) => pluck(o, t + i * .09, f, .17, .22)); return notes.length * .09 + .16; },
     };
@@ -267,7 +296,7 @@
     try { E.SFX[name](out || E.fxBus, t + .005, arg); } catch { return false; }
     return true;
   }
-  window.sfx = name => sfx(name);
+  window.sfx = (name, arg) => sfx(name, arg);
   window.sfxEngine = engine; // cho kiem thu dung bang OfflineAudioContext
 
   // ===== Gan vao code co san =====
@@ -279,7 +308,6 @@
     if (key === '520,660,780') return void sfx('gift');
     if (key === '300,220') return void sfx('lose');
     if (key === '660') return void sfx('chip');
-    if (key === '220,160,110') return; // bay.js goi kem celebrate ngay sau, de celebrate phat
     // Tan so le la tieng dem nhip (reveal, tha bi): dang co tieng dai thi bo
     if (notes.length === 1 && !Number.isInteger(notes[0])) {
       if (E && E.ac.currentTime < rvEnd) return;
@@ -292,6 +320,8 @@
   window.celebrate = (net, bet = 10) => {
     mute++;
     try { oldCelebrate(net, bet); } finally { mute--; }
+    // Bay va dut day da co tieng thua rieng, khong chong them
+    if (net < 0 && E && E.ac.currentTime - Math.max(last.trap ?? -9, last.snap ?? -9) < .3) return;
     sfx(net === undefined ? 'flip' : net > 0 ? (net >= bet * 8 ? 'bigwin' : 'win') : net < 0 ? 'lose' : 'push');
   };
 
@@ -305,17 +335,19 @@
     setTimeout(() => b.disconnect(), 200);
   };
 
-  const KINDS = [[/sink/, 'sink'], [/sail|wave/, 'wave'], [/shake/, 'shake'], [/roll|dice/, 'dice'], [/spin|reel/, 'spin'], [/deal|card/, 'deal']];
+  // Muc thu ba tinh tham so tu so giay; bnflip khop nhip lat bai trong ban.css. Ten rong: im, tieng danh bai vua phat la du
+  const KINDS = [[/tlend|pm-end/, ''], [/bnflip two/, 'flips', () => [.45, 1.35]], [/bnflip/, 'flips', s => Array.from({ length: Math.round((s - .5) / .65) }, (_, i) => .35 + i * .65)], [/bnspin/, 'ball', () => 4.5], [/sink/, 'sink'], [/sail|wave/, 'wave'], [/shake/, 'shake'], [/roll|dice/, 'dice'], [/spin|reel/, 'spin'], [/deal|card/, 'deal']];
   const oldReveal = reveal;
   window.reveal = (ms, kind = '', net, bet) => {
     oldReveal(ms, kind, net, bet);
     if (still() || !E || !w.sound) return;
-    const name = KINDS.find(k => k[0].test(kind))?.[1];
+    const [, name, arg] = KINDS.find(k => k[0].test(kind)) || [];
+    if (name === undefined) return;
+    rvEnd = E.ac.currentTime + ms / 1000;
     if (!name) return;
     rvBus = E.gain(1, E.fxBus);
-    rvEnd = E.ac.currentTime + ms / 1000;
     delete last[name];
-    sfx(name, ms / 1000, rvBus);
+    sfx(name, arg ? arg(ms / 1000) : ms / 1000, rvBus);
   };
 
   if (typeof claim === 'function') {

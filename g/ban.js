@@ -92,7 +92,7 @@ function bnBind(id, view, render, ms, kind, text) {
   onStake(() => render(view));
   document.querySelectorAll('[data-bn]').forEach(b => b.onclick = () => {
     if (bnTotal(bets) + stake > w.chip) return render({ ...idle, msg: need });
-    bets[b.dataset.bn] = (bets[b.dataset.bn] || 0) + stake; beep(700);
+    bets[b.dataset.bn] = (bets[b.dataset.bn] || 0) + stake; window.sfx?.('chip');
     render({ ...idle, msg: 'Đặt thêm cửa khác hoặc bắt đầu' });
   });
   $('bnClear').onclick = () => { bnBets[id] = {}; render(idle); };
