@@ -60,6 +60,12 @@ function dvCloud(c, x, y, r, alpha) {
   for (const [dx, dy, k] of [[-1.1, .25, .62], [-.35, -.2, .92], [.55, -.05, .8], [1.25, .3, .52], [.1, .35, .9]]) { c.moveTo(x + dx * r + k * r, y + dy * r); c.arc(x + dx * r, y + dy * r, k * r, 0, 7); }
   c.fill(); c.globalAlpha = 1;
 }
+const DV_ANH = {};
+function dvAnh(mood) {
+  if (window.VE_PHANG || typeof Image === 'undefined') return null;
+  if (!DV_ANH[mood]) { DV_ANH[mood] = new Image(); DV_ANH[mood].onload = () => { if ($('dvSky')) dvDraw(); }; DV_ANH[mood].src = `assets/generated/trong/lop/dv${mood}.webp`; }
+  return DV_ANH[mood].naturalWidth ? DV_ANH[mood] : null;
+}
 function dvKite(c, x, y, s, rot, t, mood) {
   c.save(); c.translate(x, y); c.rotate(rot); c.scale(s, s);
   c.lineCap = c.lineJoin = 'round';
@@ -71,6 +77,9 @@ function dvKite(c, x, y, s, rot, t, mood) {
     const bx = -i * 2.6 + Math.sin(t / 160 + i * .6) * 6, by = 36 + i * 4;
     c.fillStyle = i % 8 ? '#2fe08a' : '#ff4d5e'; c.beginPath(); c.moveTo(bx, by); c.lineTo(bx - 8, by - 5); c.lineTo(bx - 8, by + 5); c.closePath(); c.moveTo(bx, by); c.lineTo(bx + 8, by - 5); c.lineTo(bx + 8, by + 5); c.closePath(); c.fill();
   }
+  // than dieu 3D, dung tu hinh ve ben duoi; chua tai xong thi ve tay
+  const a3 = dvAnh(mood);
+  if (a3) { c.drawImage(a3, -66, -69, 132, 132); c.restore(); return; }
   const pts = [[0, -44], [34, -4], [0, 38], [-34, -4]];
   [['#ffc62e', 0, 1], ['#ff4d5e', 1, 2], ['#ffc62e', 2, 3], ['#ff4d5e', 3, 0]].forEach(([col, a, b]) => { c.fillStyle = col; c.beginPath(); c.moveTo(0, -4); c.lineTo(...pts[a]); c.lineTo(...pts[b]); c.closePath(); c.fill(); });
   c.strokeStyle = '#3d0b2e'; c.lineWidth = 3; c.beginPath(); pts.forEach((p, i) => i ? c.lineTo(...p) : c.moveTo(...p)); c.closePath(); c.stroke();
