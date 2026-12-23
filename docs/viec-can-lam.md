@@ -38,7 +38,10 @@ Mục tiêu: khách vào nhanh, chơi không khựng, không mất chip. Làm th
 - [ ] **CDN** (như Cloudflare) phát ảnh thay máy chủ. Không lưu đệm `/api/`.
 - [ ] **Giảm dung lượng ảnh**: chỉ tải ảnh của trò đang mở, có cỡ nhỏ cho điện thoại.
 - [ ] **Đăng ký và đăng nhập dồn dập**: xếp hàng bước mã hóa mật khẩu, báo khách đang chờ, thử máy nhiều nhân hơn. Không hạ độ mạnh mã hóa.
-- [ ] **Máy chủ tính kết quả và giữ chip**: bắt buộc trước khi mở cho người lạ. Thay đổi lớn, chờ chủ dự án quyết.
+- [ ] **Máy chủ tính kết quả và giữ chip**: bắt buộc trước khi mở cho người lạ. Chủ dự án đã duyệt, làm trên DEV trước (`choi.js`, `dev/choi.js`).
+  - Xong: Tài Xỉu, khi đã đăng nhập. Gửi lại cùng mã ván thì không trừ hai lần.
+  - Còn lại: các trò khác. Chuyển hết rồi mới khóa `PUT /api/save` không cho đổi chip; trước lúc đó người chơi vẫn sửa được chip.
+  - Khi có chỉnh tỉ lệ (`g/tile.js`), `choi.js` phải đọc cùng mức tỉ lệ. Khách chưa đăng nhập vẫn tính ở trình duyệt.
 - [ ] **Mất mạng giữa ván**: tự nối lại, trở về đúng ván, không trừ cược hai lần.
 - [ ] **Sao lưu tự động** (`--sao-luu` theo lịch, chép ra máy khác, thử khôi phục), theo dõi lỗi và báo khi máy chủ ngừng, tự chạy lại.
 - [ ] **Đo tải trên mạng thật** với `tai/nguoi300.js` (cần sửa để gọi máy chủ ở xa) và điện thoại 4G. Đo lại sau khi có Casino Live. Mốc đề xuất: 95% yêu cầu dưới 300 ms, trang mở dưới 3 giây trên 4G.

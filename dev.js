@@ -11,7 +11,10 @@ const VIEC = { credit: 'Cộng', burn: 'Trừ', set: 'Đặt đúng' };
 const bad = msg => { throw new Err(400, msg); };
 const vi = n => n.toLocaleString('vi-VN');
 
+const { taoChoi } = require('./choi.js');
 const KICHBAN = JSON.parse(vm.runInNewContext(fs.readFileSync(path.join(__dirname, 'dev/kichban.js'), 'utf8') + ';JSON.stringify(DEV_KICHBAN)')); // chi con ten va mo ta
+// Ham tao() cua kich ban, cho van do may chu rut. Chi dung voi tro ma tao() khong doc bien cua sanh
+const KB_HAM = vm.runInNewContext(fs.readFileSync(path.join(__dirname, 'dev/kichban.js'), 'utf8') + ';DEV_KICHBAN');
 const tenTro = id => GAMES.find(g => g.id === id)?.name ?? id;
 
 function hangRao(env = process.env) {
@@ -132,15 +135,19 @@ function congCu(store) {
 }
 
 // ---- Phan gan vao server.js ----
-const TEP = { '/dev': 'dev/index.html', '/dev/': 'dev/index.html', '/dev/dev.css': 'dev/dev.css', '/dev/trang.js': 'dev/trang.js', '/dev/sanh.js': 'dev/sanh.js', '/dev/kichban.js': 'dev/kichban.js' };
+const TEP = { '/dev': 'dev/index.html', '/dev/': 'dev/index.html', '/dev/dev.css': 'dev/dev.css', '/dev/trang.js': 'dev/trang.js', '/dev/sanh.js': 'dev/sanh.js', '/dev/kichban.js': 'dev/kichban.js', '/dev/choi.js': 'dev/choi.js' };
 function gan() {
   return {
     hosts: LOOP,
     file: p => Object.hasOwn(TEP, p) ? TEP[p] : null,
-    html: (f, data) => f === 'index.html' ? data.replace('</body>', '<script src="/dev/kichban.js"></script><script src="/dev/sanh.js"></script></body>') : data,
-    routes({ store, pub, playerOf, startSession }) {
-      const cc = congCu(store);
+    html: (f, data) => f === 'index.html' ? data.replace('</body>', '<script src="/dev/kichban.js"></script><script src="/dev/sanh.js"></script><script src="/dev/choi.js"></script></body>') : data,
+    routes({ store, pub, player, playerOf, mine, putW, countPlays, publicCfg, startSession }) {
+      const cc = congCu(store), trong = congCu({ ...store, tx: fn => fn() }); // trong: goi khi da o trong giao dich cua van
+      const choi = taoChoi({ store, Err, player, mine, putW, countPlays, publicCfg,
+        sap: (tro, pid) => { const s = trong.batDau(tro, pid); return s.kb ? { ...s, q: [...KB_HAM[tro][s.kb].tao().q] } : null; },
+        xong: (s, dat, tra) => trong.ketThuc(s.id, dat, tra) });
       return {
+        ...choi.routes,
         'GET /api/dev/trang': pub(0, c => ({ toi: playerOf(c)?.id ?? null, ds: cc.list(), cho: cc.cho(), so: cc.so(), kichban: KICHBAN, tro: Object.fromEntries(Object.keys(KICHBAN).map(id => [id, tenTro(id)])) })),
         'GET /api/dev/cho': pub(0, c => { const p = playerOf(c); return { cho: Object.fromEntries(cc.cho().map(x => [x.tro, x.kb])), ver: p ? `${p.id}:${p.ver}` : '' }; }),
         'POST /api/dev/seed': pub(1024, c => cc.seed(c.body.n)),

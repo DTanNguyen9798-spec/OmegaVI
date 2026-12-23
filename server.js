@@ -378,7 +378,7 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
     })),
   };
 
-  if (dev) Object.assign(routes, dev.routes({ store, pub, playerOf, startSession }));
+  if (dev) Object.assign(routes, dev.routes({ store, pub, player, playerOf, mine, putW, countPlays, publicCfg, startSession }));
 
   // --- HTTP ---
   // Chan DNS rebinding: chi nhan localhost, dia chi IP, hoac ten mien khai trong TEN_MIEN
