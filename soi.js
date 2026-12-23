@@ -45,6 +45,8 @@ const TINH = {
   thuyen(g) { const p = { em: .95, vua: .88, dong: .75, bao: .6 }[g.lv]; return g.sunk ? -g.bet : Math.floor(g.bet * (g.n ? Math.floor(96 / p ** g.n) / 100 : 1) + 1e-6) - g.bet; },
   khobau(g) {
     if (g.hit >= 0) return -g.bet;
+    // So bay va so o mo do trinh duyet gui: khong chan thi n = 1e12 lam may chu lap mai
+    if (!(g.n >= 0 && g.n <= 25 && g.open.length <= 25)) return NaN;
     const c = (n, k) => { let r = 1; for (let i = 1; i <= k; i++) r = r * (n - k + i) / i; return Math.round(r); };
     return Math.floor(g.bet * Math.floor(96 * c(25, g.n) / c(25 - g.open.length, g.n)) / 100) - g.bet;
   },
@@ -60,13 +62,13 @@ const DO = {
   dieu: (a, b) => a.c !== b.c || a.t0 !== b.t0 || a.auto !== b.auto ? 'điểm đứt dây hoặc giờ thả bị đổi' : '',
   thuyen: (a, b) => a.lv !== b.lv || b.n < a.n ? 'mức biển hoặc số sóng bị đổi' : '',
   khobau: (a, b) => a.n !== b.n || !bang(a.traps, b.traps) || !dau(a.open, b.open) ? 'vị trí bẫy hoặc ô đã mở bị đổi' : '',
-  tienlen: (a, b) => b.hands.some((h, p) => h.some(c => !a.hands[p].includes(c))) ? 'bài trên tay có lá lạ' : '',
+  tienlen: (a, b) => b.hands.some((h, p) => { const co = new Set(a.hands[p]); return h.some(c => !co.has(c)); }) ? 'bài trên tay có lá lạ' : '',
   phom: (a, b) => !dau(b.stock, a.stock) || a.first !== b.first ? 'bài nọc bị đổi' : '',
 };
 // Loi cua chinh van do, khong can ban truoc
 const TU = {
   dieu: g => g.done && g.out > g.c ? 'thu dây ở hệ số cao hơn điểm đứt' : '',
-  khobau: g => g.open.some(i => g.traps.includes(i)) ? 'mở trúng bẫy mà vẫn tính là ngọc' : '',
+  khobau: g => { const t = new Set(g.traps); return g.open.some(i => t.has(i)) ? 'mở trúng bẫy mà vẫn tính là ngọc' : ''; },
   tienlen: g => g.done && !g.white && g.hands[g.win].length ? 'người thắng vẫn còn bài' : '',
   hainhip: g => g.bets.some(b => b.m > 5.82) ? 'hệ số cao hơn bảng' : '',
   thuyen: g => g.n > 10 ? 'quá 10 sóng' : '',

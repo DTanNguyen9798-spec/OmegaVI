@@ -17,9 +17,10 @@ const KICHBAN = JSON.parse(vm.runInNewContext(fs.readFileSync(path.join(__dirnam
 // Ham tao() cua kich ban, cho van do may chu rut: nap vao cung hop voi luat tro, vi co kich ban doc cua dang dat (bets) hay giay bai
 hopLuat(fs.readFileSync(path.join(__dirname, 'dev/kichban.js'), 'utf8'));
 function kbSo(tro, kb, cuoc) {
-  if (tro === 'baucua') hopLuat(`bets = ${JSON.stringify(cuoc.cua)}`);
+  const dat = { baucua: 'bets', xocdia: 'xdBets' }[tro];
+  if (dat) hopLuat(`${dat} = ${JSON.stringify(cuoc.cua)}`);
   try { return [...hopLuat(`DEV_KICHBAN[${JSON.stringify(tro)}][${JSON.stringify(kb)}].tao().q`)]; }
-  finally { if (tro === 'baucua') hopLuat('bets = {}'); }
+  finally { if (dat) hopLuat(`${dat} = {}`); }
 }
 const tenTro = id => GAMES.find(g => g.id === id)?.name ?? id;
 

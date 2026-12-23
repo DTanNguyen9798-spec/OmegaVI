@@ -149,6 +149,8 @@ test('lo 1: van sap san cua DEV chay o may chu', async t => {
   };
   let r = await thu('baucua', 'bacon', { ga: 100, bau: 10 }); assert.deepEqual(r.kq, ['ga', 'ga', 'ga']); assert.equal(r.tra, 400);
   r = await thu('xocdia', 'bondo', { do4: 10 }); assert.deepEqual(r.kq, [1, 1, 1, 1]); assert.equal(r.tra, 150);
+  r = await thu('xocdia', 'suyt', { trang4: 20, do4: 10 }); assert.deepEqual(r.kq, [0, 0, 0, 1]);
+  r = await thu('xocdia', 'suyt', { do4: 10 }); assert.deepEqual(r.kq, [1, 1, 1, 0]);
   r = await thu('longho', 'hoa', { h: 10 }); assert.equal(r.kq.win, 'h'); assert.equal(r.kq.d[0], 13); assert.equal(r.tra, 130);
   r = await thu('baccarat', 'hoa', { t: 10 }); assert.equal(r.kq.win, 't'); assert.equal(r.kq.ps, 9); assert.equal(r.tra, 100);
   r = await thu('baccarat', 'suyt', { p: 10 }); assert.equal(r.kq.ps, 8); assert.equal(r.kq.bs, 9);
