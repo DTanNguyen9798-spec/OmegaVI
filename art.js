@@ -10,6 +10,10 @@ document.body.insertAdjacentHTML('afterbegin', `<svg width="0" height="0" style=
 <feComposite in="lit" in2="s2" operator="arithmetic" k2="1" k3="1" result="o"/>
 <feDropShadow in="o" dx="0" dy="3" stdDeviation="2" flood-color="#12002e" flood-opacity=".55"/></filter>
 <linearGradient id="gGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6b8"/><stop offset=".45" stop-color="#ffc62e"/><stop offset=".55" stop-color="#f09a12"/><stop offset="1" stop-color="#ffdf6e"/></linearGradient>
+<linearGradient id="xxVang" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffbe0"/><stop offset=".3" stop-color="#f4c552"/><stop offset=".5" stop-color="#8c5a10"/><stop offset=".68" stop-color="#ffe9a0"/><stop offset="1" stop-color="#9a6614"/></linearGradient>
+<radialGradient id="xxNutVang" cx=".36" cy=".3" r=".75"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#ffefa8"/><stop offset=".7" stop-color="#f2b62c"/><stop offset="1" stop-color="#a86a06"/></radialGradient>
+<radialGradient id="xxNutRuby" cx=".36" cy=".3" r=".75"><stop offset="0" stop-color="#ffd9e0"/><stop offset=".25" stop-color="#e81c43"/><stop offset=".7" stop-color="#8d0020"/><stop offset="1" stop-color="#3a0010"/></radialGradient>
+<radialGradient id="xxNutNgoc" cx=".36" cy=".3" r=".75"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#fbf1d8"/><stop offset="1" stop-color="#c2a874"/></radialGradient>
 <linearGradient id="gRuby" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6d8d"/><stop offset="1" stop-color="#c3103f"/></linearGradient>
 <linearGradient id="gSea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5ff0ff"/><stop offset="1" stop-color="#0b63c9"/></linearGradient>
 <linearGradient id="gVio" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b98bff"/><stop offset="1" stop-color="#4b1da3"/></linearGradient>

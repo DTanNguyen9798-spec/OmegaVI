@@ -1,15 +1,4 @@
 /* Ban Tai Xiu: hinh dung bang Blender (assets/generated/nguon/taixiu_ban.py). #dlg de thang cac luat chung o trong.css */
-#dlg.g-taixiu .cube{--loi:#cbbc9b}
-#dlg.g-taixiu .cube i{background:#d8ccb0 50%/101% 101%}
-#dlg.g-taixiu .cube i svg{visibility:hidden}
-#dlg.g-taixiu .cube i:before{background:#1c0c04}
-#dlg.g-taixiu .cube i:after{background:radial-gradient(circle at 24% 16%,#fff9,#fff2 18%,#0000 36%);box-shadow:inset 0 0 0 1px #fff3}
-.g-taixiu .cube i[data-n="1"]{background-image:url(../assets/generated/taixiu/lop/mat1.webp)!important}
-.g-taixiu .cube i[data-n="2"]{background-image:url(../assets/generated/taixiu/lop/mat2.webp)!important}
-.g-taixiu .cube i[data-n="3"]{background-image:url(../assets/generated/taixiu/lop/mat3.webp)!important}
-.g-taixiu .cube i[data-n="4"]{background-image:url(../assets/generated/taixiu/lop/mat4.webp)!important}
-.g-taixiu .cube i[data-n="5"]{background-image:url(../assets/generated/taixiu/lop/mat5.webp)!important}
-.g-taixiu .cube i[data-n="6"]{background-image:url(../assets/generated/taixiu/lop/mat6.webp)!important}
 
 /* dia va bat */
 #dlg.g-taixiu .table:has(>.cube):before{width:calc(var(--k)*204px);height:calc(var(--k)*204px);margin:calc(var(--k)*-102px);border:0;background:url(../assets/generated/taixiu/lop/dia.webp) 50%/100% 100% no-repeat;box-shadow:0 10px 26px #000c,0 0 34px #ffb84a2e}

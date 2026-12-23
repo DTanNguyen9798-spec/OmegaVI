@@ -77,3 +77,22 @@ body:has(dialog[open])>:not(dialog),body:has(dialog[open])>:not(dialog) *,body:h
 @keyframes araut{from{transform:rotate(-4deg) skewY(-3deg)}to{transform:rotate(4deg) skewY(3deg) scale(1.04)}}
 @keyframes araup{from{transform:rotate(3deg) skewY(3deg)}to{transform:rotate(-4deg) skewY(-3deg) scale(1.04)}}
 @media(max-width:560px){.banner strong{font-size:22px}.banner button{padding-top:10px}.banner .sl>span:not(.tile3d){font-size:13px}.banner .dots{bottom:0}}
+
+/* O tro o trang chu: chuyen dong em va lien tuc (chu du an: khong giat, khong dap vao mat). Ghi de cac nhip o tren */
+.tile .anh,.tile .anh+b,.tile .anh:before,.tile .loe{animation:none}
+.tile .loe{opacity:0}
+.tile .anh img{animation-timing-function:ease-in-out!important;animation-duration:4.2s!important}
+.tile .anh img.k-nen{animation-duration:9s!important}
+.tile .anh img.k-quay,.tile .anh img.k-quaynguoc{animation-duration:14s!important;animation-timing-function:linear!important}
+.tile .anh img.k-mua{animation-duration:6s!important;animation-timing-function:linear!important}
+.tile .anh img.k-boi,.tile .anh img.k-luon{animation-name:aem-boi!important;animation-duration:5s!important}
+.tile .anh img:is(.k-roi,.k-nhay,.k-up,.k-dam,.k-lac){animation-name:aem-noi!important}
+.tile .anh img.k-xoe{animation-name:aem-xoe!important}
+.tile .anh img:is(.k-bung,.k-lap){animation-name:aem-sang!important}
+.tile .anh img:is(.k-vot,.k-vop,.k-hamt,.k-hamp){animation-name:aem-boi!important}
+.tile .anh img:is(.k-raut,.k-raup){animation-name:aem-xoe!important}
+.tile .tag:not(.soon){animation:none}
+@keyframes aem-boi{0%,100%{transform:translate(-2.5%,1%) rotate(-1.5deg)}50%{transform:translate(2.5%,-1.5%) rotate(1.5deg)}}
+@keyframes aem-noi{0%,100%{transform:translateY(1.2%) rotate(-1deg)}50%{transform:translateY(-2%) rotate(1deg)}}
+@keyframes aem-xoe{0%,100%{transform:rotate(-1.5deg)}50%{transform:rotate(1.5deg) translateY(-1%)}}
+@keyframes aem-sang{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:1;transform:scale(1.04)}}
