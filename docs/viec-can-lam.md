@@ -3,6 +3,7 @@
 Lưu lúc 10:15 ngày 23/12/2026 (giờ Việt Nam). Hạn dự án: 3/1/2027. Nhánh làm việc: `claude/omegavi-ban-local-kiayj2`. Bản cloud là bản chính; `D:\Code\OMEGAVI` trên máy chủ dự án là bản cũ, không sửa.
 
 ## Đang chạy (ghi 14:25 ngày 23/12/2026, giờ VN) — đọc mục này trước
+- **Cloud đang sửa (chiều 23/12), máy local tránh sửa hoặc kéo nhánh chính trước khi commit:** rồng–hổ đấu nhau và rồng, phượng cử động toàn thân (`g/sanhsong.js`, rồng trong `g/luoi.js`, hình mới); soi bố cục (CSS); 300 tài khoản Máy chat trên DEV (`dev/`, `donggoi.sh`). Cloud không sửa `choi.js`, `dev/choi.js` và phần dựng hình đang làm trên máy.
 - **Máy chủ dự án**, phiên Local "Chụp và phân tích game" ở `D:\Code\OMEGAVI-thamkhao` (Sonnet điều phối, đang để Bypass permissions, nhắc chủ dự án đổi lại khi xong). Agent trong `.claude\agents\`: `chup-game` (Haiku), `phan-tich-game` (Opus, đặc tả ở `dac-ta\`, đã có 19 tệp), `viet-script` (Opus), `dung-hinh` (Sonnet). Đang dựng Tài Xỉu và đầu rồng hổ ở `D:\Code\OMEGAVI-dung`, nhánh `claude/dung-hinh-local`, chưa commit.
 - Chủ dự án nhắn "sắp off" cho phiên đó thì nó commit, push và chép đặc tả vào `docs/tham-khao/` (quy tắc trong `CLAUDE.md` của thư mục đó; phiên đang chạy cần được dán câu bảo đọc một lần).
 - **Gom hình:** tác vụ "Gom hình OmegaVI mỗi giờ" (`trig_01XSbA8osrZYbay1gfvLgADZ`, phút 23, chạy lần đầu 15:23) tự gộp nhánh trên. Chưa chạy lần nào. Trang tác vụ chưa thấy gắn kho mã; điện thoại chưa bật thông báo.
@@ -20,7 +21,7 @@ Lưu lúc 10:15 ngày 23/12/2026 (giờ Việt Nam). Hạn dự án: 3/1/2027. N
 
 ## Đã xong
 - Tính năng bắn cá (cẩm nang, khóa, tự bắn, kỹ năng, bốn góc súng), bàn Rồng Hổ và Baccarat mới, xúc xắc lăn thật, hành động và kỹ xảo cho mọi trò, màn Xem thử ghi MINH HỌA.
-- DEV: kịch bản suýt trúng cho 21 trò, nút "Thử kết quả" ngay trong trò, lặp lại mỗi ván, cộng chip thử. Tiến Lên, Phỏm, Mẻ Lưới, Kho Báu, Xóc Đĩa chưa có kịch bản "suýt" riêng.
+- DEV: kịch bản suýt trúng cho 21 trò, nút "Thử kết quả" ngay trong trò, lặp lại mỗi ván, cộng chip thử. Tiến Lên, Phỏm, Mẻ Lưới, Kho Báu, Xóc Đĩa đã có kịch bản "suýt" riêng.
 - Đánh giá giao diện 27 trò: `danh-gia-giao-dien.md`.
 - Đo tải `node tai/nguoi300.js`: 300 người lưu ví và đồng bộ, p99 5 đến 6 ms, không lỗi (đo trên localhost). Riêng 300 người đăng ký cùng một lúc phải chờ 6 đến 12 giây vì bước mã hóa mật khẩu.
 
