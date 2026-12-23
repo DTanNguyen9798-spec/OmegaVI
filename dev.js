@@ -12,10 +12,15 @@ const VIEC = { credit: 'Cộng', burn: 'Trừ', set: 'Đặt đúng' };
 const bad = msg => { throw new Err(400, msg); };
 const vi = n => n.toLocaleString('vi-VN');
 
-const { taoChoi } = require('./choi.js'), { taoDangKy } = require('./dangky.js');
+const { taoChoi, hopLuat } = require('./choi.js'), { taoDangKy } = require('./dangky.js');
 const KICHBAN = JSON.parse(vm.runInNewContext(fs.readFileSync(path.join(__dirname, 'dev/kichban.js'), 'utf8') + ';JSON.stringify(DEV_KICHBAN)')); // chi con ten va mo ta
-// Ham tao() cua kich ban, cho van do may chu rut. Chi dung voi tro ma tao() khong doc bien cua sanh
-const KB_HAM = vm.runInNewContext(fs.readFileSync(path.join(__dirname, 'dev/kichban.js'), 'utf8') + ';DEV_KICHBAN');
+// Ham tao() cua kich ban, cho van do may chu rut: nap vao cung hop voi luat tro, vi co kich ban doc cua dang dat (bets) hay giay bai
+hopLuat(fs.readFileSync(path.join(__dirname, 'dev/kichban.js'), 'utf8'));
+function kbSo(tro, kb, cuoc) {
+  if (tro === 'baucua') hopLuat(`bets = ${JSON.stringify(cuoc.cua)}`);
+  try { return [...hopLuat(`DEV_KICHBAN[${JSON.stringify(tro)}][${JSON.stringify(kb)}].tao().q`)]; }
+  finally { if (tro === 'baucua') hopLuat('bets = {}'); }
+}
 const tenTro = id => GAMES.find(g => g.id === id)?.name ?? id;
 
 function hangRao(env = process.env) {
@@ -157,7 +162,7 @@ function gan(captcha) {
       dk = taoDangKy({ store, lim, Err, pub, player, captcha });
       const cc = congCu(store), trong = congCu({ ...store, tx: fn => fn() }); // trong: goi khi da o trong giao dich cua van
       const choi = taoChoi({ store, skTien, Err, player, mine, putW, countPlays, publicCfg, chot,
-        sap: (tro, pid) => { const s = trong.batDau(tro, pid); return s.kb ? { ...s, q: [...KB_HAM[tro][s.kb].tao().q] } : null; },
+        sap: (tro, pid, cuoc) => { const s = trong.batDau(tro, pid); return s.kb ? { ...s, q: kbSo(tro, s.kb, cuoc) } : null; },
         xong: (s, dat, tra) => { const { noHu } = trong.ketThuc(s.id, dat, tra); if (noHu) setImmediate(phatNoHu, noHu); } }); // phat sau khi giao dich xong
       return {
         ...choi.routes, ...dk.routes,

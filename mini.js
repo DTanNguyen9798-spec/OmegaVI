@@ -257,17 +257,22 @@ PLAY.xocdia = (res = [1, 0, 1, 0], msg = 'Chạm vào cửa để đặt', xong 
     if (!pay(total)) return PLAY.xocdia(res, need);
     const r = [1, 2, 3, 4].map(() => rnd(2)), n = r.reduce((a, b) => a + b, 0);
     const back = Object.entries(xdBets).reduce((s, [k, v]) => s + (XD[k][2](n) ? tron(v * XD[k][1]) : 0), 0);
-    const cuoc = xdBets, ve = Object.keys(XD).filter(k => XD[k][2](n));
+    const cuoc = xdBets;
     xdBets = {}; settle('xocdia', total, back);
-    PLAY.xocdia(r, `${n} đỏ ${4 - n} trắng, ${n % 2 ? 'Lẻ' : 'Chẵn'}. ${outcome(back - total)}`, { cuoc, ve });
-    hdDien(1700, 'shake', back - total, total, () => {
-      // Dong xu nhay len, cua thua ve nha cai, cua trung ve vi
-      document.querySelectorAll('.plate i').forEach((e, i) => { if (!hdTat()) hdDien2(e, [{ translate: '0px 0px' }, { translate: '0px -26px', scale: 1.2, offset: .4 }, { translate: '0px 0px' }], { duration: 340, delay: i * 70 }); });
-      for (const k in cuoc) { const o = document.querySelector(`[data-xd="${k}"]`); if (ve.includes(k)) { if (back > total) hdNo(o, { n: 12 }); hdChip(o, HD_VI, { n: 5 }); } else hdChip(o, '.plate', { n: 2, nay: false }); }
-      document.querySelectorAll('[data-xd] small').forEach(e => { e.textContent = ''; });
-    });
+    xdDien(r, cuoc, total, back);
   };
 };
+// Dien lai mot van da chot: dung chung voi van do may chu rut (dev/choi.js)
+function xdDien(r, cuoc, total, back) {
+  const n = r.reduce((a, b) => a + b, 0), ve = Object.keys(XD).filter(k => XD[k][2](n));
+  PLAY.xocdia(r, `${n} đỏ ${4 - n} trắng, ${n % 2 ? 'Lẻ' : 'Chẵn'}. ${outcome(back - total)}`, { cuoc, ve });
+  hdDien(1700, 'shake', back - total, total, () => {
+    // Dong xu nhay len, cua thua ve nha cai, cua trung ve vi
+    document.querySelectorAll('.plate i').forEach((e, i) => { if (!hdTat()) hdDien2(e, [{ translate: '0px 0px' }, { translate: '0px -26px', scale: 1.2, offset: .4 }, { translate: '0px 0px' }], { duration: 340, delay: i * 70 }); });
+    for (const k in cuoc) { const o = document.querySelector(`[data-xd="${k}"]`); if (ve.includes(k)) { if (back > total) hdNo(o, { n: 12 }); hdChip(o, HD_VI, { n: 5 }); } else hdChip(o, '.plate', { n: 2, nay: false }); }
+    document.querySelectorAll('[data-xd] small').forEach(e => { e.textContent = ''; });
+  });
+}
 
 // ===== Poker Nam La: chia nam la, tra theo bang
 const PK = [['Sảnh rồng', 1000], ['Thùng phá sảnh', 400], ['Tứ quý', 150], ['Cù lũ', 45], ['Thùng', 25], ['Sảnh', 15], ['Ba lá', 9], ['Hai đôi', 6], ['Đôi J trở lên', 2]];

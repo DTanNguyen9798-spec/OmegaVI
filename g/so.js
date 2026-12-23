@@ -39,8 +39,17 @@ function sbPlay() {
   const d = [rnd(6) + 1, rnd(6) + 1, rnd(6) + 1], back = sbBack(sbBets, d);
   sbLast = sbBets; sbBets = {};
   settle('sicbo', bet, back);
-  sbHist = [...sbHist, d[0] + d[1] + d[2]].slice(-10);
+  sbGhi(d);
   return { d, bet, back };
+}
+const sbGhi = d => { sbHist = [...sbHist, d[0] + d[1] + d[2]].slice(-10); };
+// Dien lai mot van da chot: dung chung voi van do may chu rut (dev/choi.js)
+function sbDien(r) {
+  const s = r.d[0] + r.d[1] + r.d[2], net = r.back - r.bet;
+  const kind = sbTriple(r.d) ? `bộ ba ${r.d[0]}` : `${s >= 11 ? 'Tài' : 'Xỉu'}, ${s % 2 ? 'Lẻ' : 'Chẵn'}`;
+  PLAY.sicbo(r.d, `${s} điểm, ${kind}. ${outcome(net)}`, true, sbLast);
+  $('dlg').scrollTop = 0;
+  reveal(1900, 'roll long', net, r.bet);
 }
 const sbBowl = '<i class="sbchup" aria-hidden="true"></i>'; // chup kinh, CSS trong g/dien.css
 
@@ -76,11 +85,7 @@ PLAY.sicbo = (dice = [1, 3, 5], msg = 'Chọn cửa, chạm để đặt chip', 
   $('sbshake').onclick = () => {
     const r = sbPlay();
     if (!r) return PLAY.sicbo(dice, need);
-    const s = r.d[0] + r.d[1] + r.d[2], net = r.back - r.bet;
-    const kind = sbTriple(r.d) ? `bộ ba ${r.d[0]}` : `${s >= 11 ? 'Tài' : 'Xỉu'}, ${s % 2 ? 'Lẻ' : 'Chẵn'}`;
-    PLAY.sicbo(r.d, `${s} điểm, ${kind}. ${outcome(net)}`, true, sbLast);
-    $('dlg').scrollTop = 0;
-    reveal(1900, 'roll long', net, r.bet);
+    sbDien(r);
   };
 };
 

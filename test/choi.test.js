@@ -1,5 +1,5 @@
 const test = require('node:test'), assert = require('node:assert'), http = require('node:http'), fs = require('node:fs'), os = require('node:os'), path = require('node:path'), crypto = require('node:crypto');
-const { create } = require('../server.js'), { taoDev } = require('../dev.js'), { LUAT } = require('../choi.js');
+const { create } = require('../server.js'), { taoDev } = require('../dev.js'), { LUAT, hopLuat } = require('../choi.js');
 
 async function mo(t, tao = taoDev) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'omegavi-choi-')), app = tao({ dir, limits: { register: 1000 } });
@@ -75,4 +75,82 @@ test('van sap san cua DEV: dung mot lan, khong vao lich su', async t => {
   const r = (await a.dat()).json; assert.deepEqual(r.kq, [6, 6, 5]); assert.equal(r.kb, 'tai17'); assert.equal(r.chip, 1100); a.ver = r.ver;
   const w = a.w(); assert.equal(w.played, 0); assert.deepEqual(w.log, []); assert.equal(w.devBu, 100);
   assert.equal((await a.dat()).json.kb, null); assert.equal(a.w().played, 1);
+});
+
+// ---- Lo 1: tro dat nhieu cua ----
+const LO1 = { baucua: { bau: 10, cua: 500 }, xocdia: { chan: 100, do4: 10 }, longho: { d: 50, h: 10 }, baccarat: { p: 100, b: 100, t: 10 }, sicbo: { tai: 100, s6: 10, any: 50, c12: 10 } };
+const tong = o => Object.values(o).reduce((a, b) => a + b, 0);
+const dem = (n, mat) => Array.from({ length: mat ** n }, (_, i) => Array.from({ length: n }, (_, j) => Math.floor(i / mat ** j) % mat));
+
+test('lo 1: ti le tra dem het ket qua dung nhu luat ban choi', () => {
+  const { BC, XD } = hopLuat('({ BC, XD })'), con = Object.keys(BC);
+  // Bau cua: ra n con thi nhan n + 1 lan
+  let s = 0; for (const d of dem(3, 6)) s += LUAT.baucua.tra({ cua: { [con[0]]: 100 } }, d.map(i => con[i]));
+  assert.equal(s, 100 * (75 * 2 + 15 * 3 + 1 * 4));
+  for (const [k, he, so] of [['chan', 1.9, 8], ['le', 1.9, 8], ['do3', 3.8, 4], ['trang3', 3.8, 4], ['do4', 15, 1], ['trang4', 15, 1]]) {
+    assert.ok(XD[k]);
+    let t = 0; for (const d of dem(4, 2)) t += LUAT.xocdia.tra({ cua: { [k]: 100 } }, d);
+    assert.equal(t, so * 100 * he, k);
+  }
+  const la = (r, c = 0) => [r, c], lh = (d, t) => ({ d: la(d), t: la(t, 1), win: d === t ? 'h' : (d % 14 === 0 ? 1 : d) > (t === 14 ? 1 : t) ? 'd' : 't' });
+  assert.equal(LUAT.longho.tra({ cua: { d: 100, t: 30, h: 10 } }, lh(13, 13)), 130 + 50 + 15);
+  assert.equal(LUAT.longho.tra({ cua: { d: 100, t: 30 } }, lh(13, 14)), 200);
+  assert.equal(LUAT.baccarat.tra({ cua: { p: 100, b: 10, t: 10 } }, { win: 't' }), 100 + 10 + 100);
+  assert.equal(LUAT.baccarat.tra({ cua: { b: 10 } }, { win: 'b' }), 19);
+  assert.equal(LUAT.baccarat.tra({ cua: { p: 100, b: 100 } }, { win: 'p' }), 200);
+  assert.equal(LUAT.sicbo.tra({ cua: { tai: 100, s6: 10, any: 10 } }, [6, 6, 6]), 130 + 350);
+  assert.equal(LUAT.sicbo.tra({ cua: { tai: 100, s6: 10 } }, [6, 6, 5]), 200 + 30);
+});
+
+test('lo 1: muc tra quan tri dat duoc ap roi tra bang ve mac dinh', () => {
+  const b = { cua: { d: 100 } }, k = { win: 'd' };
+  const moi = LUAT.longho.tra(b, k, 90);
+  assert.notEqual(moi, 200); assert.ok(moi < 200);
+  assert.equal(LUAT.longho.tra(b, k), 200);
+  for (const [tro, cuoc, kq] of [['baucua', { cua: { bau: 100 } }, ['bau', 'cua', 'ca']], ['xocdia', { cua: { chan: 100 } }, [1, 1, 0, 0]], ['baccarat', { cua: { p: 100 } }, { win: 'p' }], ['sicbo', { cua: { tai: 100 } }, [6, 6, 5]]]) {
+    const goc = LUAT[tro].tra(cuoc, kq);
+    assert.ok(LUAT[tro].tra(cuoc, kq, 85) <= goc, tro); assert.equal(LUAT[tro].tra(cuoc, kq), goc, tro);
+  }
+});
+
+test('lo 1: may chu tru, tra, dem van; gui lai cung ma khong tru hai lan', async t => {
+  const { app, nguoi } = await mo(t), a = await nguoi('lan_5', 100000);
+  let chip = 100000, van = 0;
+  for (const [tro, cua] of Object.entries(LO1)) for (let i = 0; i < 8; i++) {
+    const ma = crypto.randomUUID(), l = await Promise.all([1, 2, 3].map(() => a.dat({ ma, tro, cuoc: { cua } })));
+    assert.ok(l.every(r => r.status === 200), tro + JSON.stringify(l[0].json));
+    assert.equal(l.filter(r => !r.json.lap).length, 1);
+    const r = l.find(x => !x.json.lap).json;
+    assert.equal(r.dat, tong(cua)); assert.equal(r.tra, LUAT[tro].tra({ cua }, r.kq), tro);
+    chip += r.tra - r.dat; van++; assert.equal(r.chip, chip); a.ver = r.ver;
+    assert.equal((await a.dat({ ma, tro, cuoc: { cua } })).json.chip, chip);
+  }
+  const w = a.w(); assert.equal(w.chip, chip); assert.equal(w.played, van);
+  assert.deepEqual(Object.keys(w.so).sort(), Object.keys(LO1).sort());
+  assert.equal(app.q('SELECT COUNT(*) n FROM choi_van').get().n, van);
+});
+
+test('lo 1: tu choi cuoc sai, khong mat chip', async t => {
+  const { app, nguoi } = await mo(t), a = await nguoi('lan_6', 100);
+  for (const tro of Object.keys(LO1)) {
+    const k = Object.keys(LO1[tro])[0];
+    for (const cua of [undefined, null, {}, [], 'x', [10], { khongco: 10 }, { constructor: 10 }, { [k]: -10 }, { [k]: 0 }, { [k]: 15 }, { [k]: '10' }, { [k]: 10.5 }, { [k]: 1e300 }, { [k]: 100, khongco: -90 }])
+      assert.equal((await a.dat({ tro, cuoc: { cua } })).status, 400, tro + JSON.stringify(cua));
+    const thieu = await a.dat({ tro, cuoc: { cua: { [k]: 500 } } }); assert.equal(thieu.status, 400); assert.ok(thieu.json.thieu);
+  }
+  assert.equal(a.w().chip, 100); assert.equal(app.q('SELECT COUNT(*) n FROM choi_van').get().n, 0);
+});
+
+test('lo 1: van sap san cua DEV chay o may chu', async t => {
+  const { goi, nguoi } = await mo(t), a = await nguoi('lan_7', 100000);
+  const thu = async (tro, kb, cua) => {
+    assert.equal((await goi('POST', 'dev/next', { tro, kb })).status, 200);
+    const r = (await a.dat({ tro, cuoc: { cua } })).json; assert.equal(r.kb, kb, JSON.stringify(r)); a.ver = r.ver; return r;
+  };
+  let r = await thu('baucua', 'bacon', { ga: 100, bau: 10 }); assert.deepEqual(r.kq, ['ga', 'ga', 'ga']); assert.equal(r.tra, 400);
+  r = await thu('xocdia', 'bondo', { do4: 10 }); assert.deepEqual(r.kq, [1, 1, 1, 1]); assert.equal(r.tra, 150);
+  r = await thu('longho', 'hoa', { h: 10 }); assert.equal(r.kq.win, 'h'); assert.equal(r.kq.d[0], 13); assert.equal(r.tra, 130);
+  r = await thu('baccarat', 'hoa', { t: 10 }); assert.equal(r.kq.win, 't'); assert.equal(r.kq.ps, 9); assert.equal(r.tra, 100);
+  r = await thu('baccarat', 'suyt', { p: 10 }); assert.equal(r.kq.ps, 8); assert.equal(r.kq.bs, 9);
+  r = await thu('sicbo', 'boba', { b6: 10 }); assert.deepEqual(r.kq, [6, 6, 6]); assert.equal(r.tra, 2100);
 });

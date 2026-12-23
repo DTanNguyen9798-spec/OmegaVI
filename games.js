@@ -240,11 +240,15 @@ PLAY.baucua = (res = ['bau', 'cua', 'ca'], msg = 'Chạm vào con vật để đ
     const keys = Object.keys(BC), r = [1, 2, 3].map(() => keys[rnd(6)]), dat = bets;
     const back = Object.entries(bets).reduce((s, [k, v]) => { const n = r.filter(x => x === k).length; return s + (n ? tron(v * bcHe(n)) : 0); }, 0);
     bets = {}; settle('baucua', total, back);
-    PLAY.baucua(r, `${r.map(k => BC[k][0]).join(', ')}. ${outcome(back - total)}`, r, dat);
-    $('dlg').scrollTop = 0;
-    reveal(1850, 'roll bat', back - total, total);
+    bcDien(r, dat, total, back);
   };
 };
+// Dien lai mot van da chot: dung chung voi van do may chu rut (dev/choi.js)
+function bcDien(r, dat, total, back) {
+  PLAY.baucua(r, `${r.map(k => BC[k][0]).join(', ')}. ${outcome(back - total)}`, r, dat);
+  $('dlg').scrollTop = 0;
+  reveal(1850, 'roll bat', back - total, total);
+}
 
 // La bai: [bac 2..14, chat 0..3]
 const face = r => ({ 11: 'J', 12: 'Q', 13: 'K', 14: 'A' }[r] || r);

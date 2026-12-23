@@ -1,29 +1,67 @@
 // Chi ban DEV: tro da chuyen len may chu (choi.js) thi nut dat gui len may chu, khong rut o trinh duyet. Nap sau dev/sanh.js.
 // Khach chua dang nhap khong co vi o may chu nen van choi nhu cu.
 (() => {
-  let dang = false; // dang cho may chu: chan bam hai lan
-  const goc = PLAY.taixiu;
-  PLAY.taixiu = (...a) => {
-    goc(...a);
-    if (!window.choiMayChu?.co()) return;
-    const [dice, msg] = [a[0] ?? [1, 2, 3], a[1]];
-    const nut = () => [$('tai'), $('xiu')].forEach(b => { b.disabled = dang; });
-    const lac = async cua => {
-      if (dang) return;
-      const muc = stake;
-      if (w.chip < muc) return PLAY.taixiu(dice, need);
-      dang = true; nut();
-      const mo = $('dlg').className;
-      let r;
-      try { r = await window.choiMayChu.dat('taixiu', { cua, muc, tile: TILE.nay.taixiu ?? null }); } finally { dang = false; }
-      if (r.ok) document.dispatchEvent(new CustomEvent('devVan', { detail: { tro: 'taixiu', kb: r.kb } }));
-      if (!$('dlg').open || $('dlg').className !== mo || !$('tai')) return; // da roi tro: chip van dung, khong dien lai
-      if (!r.ok) return PLAY.taixiu(dice, r.thieu ? need : r.error);
-      const d = r.kq, s = d[0] + d[1] + d[2], ba = d[0] === d[1] && d[1] === d[2], net = r.tra - r.dat, tai = cua === 'tai';
-      PLAY.taixiu(d, `${s} điểm, ${ba ? 'bộ ba' : s >= 11 ? 'Tài' : 'Xỉu'}. ${outcome(net)}`, { tai, bet: r.dat, thang: r.tra > 0 });
-      reveal(1650, 'roll', net, r.dat);
-      datChip($(tai ? 'txt' : 'txx'));
+  let dang = ''; // tro dang cho may chu: chan bam hai lan va doi cua giua chung
+  const khoa = tro => { if (dang === tro) document.querySelectorAll('#body button').forEach(b => { b.disabled = true; }); };
+  const cong = o => Object.values(o).reduce((a, b) => a + b, 0);
+
+  // van(): { cuoc, tong, bao(loi), ghi(r): cap nhat trang thai tro, dien(r) }
+  async function gui(tro, nut, van) {
+    if (dang) return;
+    if (w.chip < van.tong) return van.bao(need);
+    dang = tro; khoa(tro);
+    let r;
+    try { r = await window.choiMayChu.dat(tro, { ...van.cuoc, tile: TILE.nay[tro] ?? null }); } finally { dang = ''; }
+    if (r.ok) { document.dispatchEvent(new CustomEvent('devVan', { detail: { tro, kb: r.kb } })); van.ghi?.(r); save(); }
+    if (!$('dlg').open || !$('dlg').classList.contains('g-' + tro) || !$(nut)) return; // da roi tro: chip van dung, khong dien lai
+    if (!r.ok) return van.bao(r.thieu ? need : r.error);
+    van.dien(r);
+  }
+  // Boc PLAY[tro]: sau khi ve, thay nut dat. a la tham so lan ve nay
+  function gan(tro, nuts, van) {
+    const goc = PLAY[tro];
+    PLAY[tro] = (...a) => {
+      goc(...a);
+      for (const nut of nuts) {
+        const b = $(nut), cu = b?.onclick;
+        if (cu) b.onclick = () => window.choiMayChu?.co() ? gui(tro, nut, van(a, nut)) : cu();
+      }
+      khoa(tro);
     };
-    nut(); $('tai').onclick = () => lac('tai'); $('xiu').onclick = () => lac('xiu');
-  };
+  }
+
+  gan('taixiu', ['tai', 'xiu'], (a, cua) => {
+    const dice = a[0] ?? [1, 2, 3], muc = stake, tai = cua === 'tai';
+    return {
+      cuoc: { cua, muc }, tong: muc,
+      bao: loi => PLAY.taixiu(dice, loi),
+      dien(r) {
+        const d = r.kq, s = d[0] + d[1] + d[2], ba = d[0] === d[1] && d[1] === d[2], net = r.tra - r.dat;
+        PLAY.taixiu(d, `${s} điểm, ${ba ? 'bộ ba' : s >= 11 ? 'Tài' : 'Xỉu'}. ${outcome(net)}`, { tai, bet: r.dat, thang: r.tra > 0 });
+        reveal(1650, 'roll', net, r.dat);
+        datChip($(tai ? 'txt' : 'txx'));
+      },
+    };
+  });
+  gan('baucua', ['shake'], a => {
+    const cua = { ...bets };
+    return { cuoc: { cua }, tong: cong(cua), bao: loi => PLAY.baucua(a[0], loi), ghi: () => { bets = {}; }, dien: r => bcDien(r.kq, cua, r.dat, r.tra) };
+  });
+  gan('xocdia', ['shake'], a => {
+    const cua = { ...xdBets };
+    return { cuoc: { cua }, tong: cong(cua), bao: loi => PLAY.xocdia(a[0], loi), ghi: () => { xdBets = {}; }, dien: r => xdDien(r.kq, cua, r.dat, r.tra) };
+  });
+  gan('sicbo', ['sbshake'], a => {
+    const cua = { ...sbBets };
+    return { cuoc: { cua }, tong: cong(cua), bao: loi => PLAY.sicbo(a[0], loi, a[2]), ghi: r => { sbLast = cua; sbBets = {}; sbGhi(r.kq); }, dien: r => sbDien({ d: r.kq, bet: r.dat, back: r.tra }) };
+  });
+  for (const tro of ['baccarat', 'longho']) gan(tro, ['bnGo'], a => {
+    const cua = { ...bnBets[tro] };
+    return {
+      cuoc: { cua }, tong: cong(cua),
+      bao: loi => PLAY[tro]({ res: a[0]?.res, look: a[0]?.look, msg: loi }),
+      ghi: r => { bnBets[tro] = {}; bnGhi(tro, cua, r.kq.win); },
+      dien: r => bnDien[tro]({ res: r.kq, bets: cua, bet: r.dat, back: r.tra, net: r.tra - r.dat }),
+    };
+  });
 })();
