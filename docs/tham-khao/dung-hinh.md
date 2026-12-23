@@ -84,3 +84,12 @@ Cần giữ khi dựng hàng loạt:
 Giữ nguyên của repo, đã xem và đạt: trùm `rongdau` + `rongthan`, `quy`, `thuyquai`, `casau`, `lunggu`; cá lớn `map`, `kiem`, `nghe`, `voitrang`, `baba`.
 
 Chưa đạt, chưa làm: mắt đồi mồi gần như khuất khi nhìn từ trên; mai ghẹ hơi mờ nét ở giữa khi phóng to; vệt sáng trên cánh cá đuối còn vụn. Cá ông và mực lá khổng lồ (ưu tiên B) chưa dựng, nên trò này chưa có trùm riêng nhìn từ trên; tạm dùng `quy`. Hệ số từng con: đặc tả ghi chưa rõ.
+
+## Xóc Đĩa Mini: đợt A (dung-hinh, 23/12/2026)
+
+Commit `92aaa94` (gộp nhánh chính ở `5e5fd84`), đã push `claude/dung-hinh-local`.
+
+- Xong: quân hai mặt (đỏ thoi vàng, ngà vòng chàm), khung gỗ sơn, thẻ cửa sáng khi trúng và tối khi thua, bát úp lúc đặt, lắc rồi trượt mở, vị trí quân ngẫu nhiên không chồng, sáu cửa ngang và dọc, chip ở cửa đã đặt, tia sau đĩa. Đĩa, bát, hai thẻ Chẵn/Lẻ dùng lại hình Tài Xỉu. Script `assets/generated/nguon/xocdia_ban.py`, ghép `g/xocdia.js`, `g/xocdia.css`. Ảnh thử `thu-dung\xoc-dia\`.
+- Không đổi tỉ lệ, luật, số dư, trả chip (`mini.js` giữ nguyên).
+- `node --test` trừ `live.test.js`: 224 đạt, 5 trượt, y hệt bản trước khi sửa.
+- Còn thiếu: Cược lại, Gấp đôi (đụng tập cược, chưa làm); nặn (B); lịch sử, bảng cầu (B); biển thắng lớn riêng (C), hũ (C); bàn Live và ô sảnh vẫn hình cũ; màn dọc 390x844 còn cuộn 3 px; chưa thử trên điện thoại thật.
