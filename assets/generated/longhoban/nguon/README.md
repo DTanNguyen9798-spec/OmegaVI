@@ -1,14 +1,17 @@
 # Nguồn hình bàn Rồng Hổ, Baccarat
 
-Dựng bằng Blender (bpy) như `../../nguon/README.md`; xuất webp cần thêm `scipy`. `T` là thư mục tạm.
+Dựng bằng Blender (bpy) như `../../nguon/README.md`. `T` là thư mục tạm.
 
 ```
 PY=../../nguon/bl/bin/python
-$PY bancasino.py 1300 48 T/B1.png ngang && $PY bancasino.py 900 48 T/B2.png doc
-$PY dausu.py 560 48 T/h4.png ho && $PY dausu.py 560 48 T/r4.png rong
-export MPFB=<mpfb2>/src/mpfb/data
-LOP=nguoi $PY nguoi.py 1000 64 T/N1.png than && LOP=ghe $PY nguoi.py 1000 32 T/G1.png than
+for h in "ngang 1600" "doc 960"; do set -- $h
+  $PY canhban.py $2 48 T/phong-$1.png phong $1
+  for m in xanh tim; do $PY canhban.py $2 48 T/ban-$1-$m.png ban $1 $m; done
+done
 $PY xuatban.py T ../lop
 ```
 
-Bàn, ghế, đầu rồng, đầu hổ, tóc, áo dài dựng hoàn toàn trong script. Riêng lưới cơ thể người gốc và các thông số khuôn mặt lấy từ MakeHuman, phát hành CC0 (https://github.com/makehumancommunity/mpfb2, `LICENSE.ASSETS.md`), không chứa trong dự án; khuôn mặt, dáng, trang phục do `nguoi.py`, `nguoi2.py` chỉnh nên không phải người thật nào.
+- `canhban.py`: phòng mờ (`phong*`) và bàn oval nền trong suốt, nỉ xanh cho Rồng Hổ (`banxanh*`), nỉ tím cho Baccarat (`bantim*`). Dựng hoàn toàn trong script.
+- `dausu.py`: đầu rồng, đầu hổ (`rong`, `ho`), nay chỉ in chìm trong ô cược: `$PY dausu.py 560 48 T/r4.png rong`, `... T/h4.png ho`, rồi thu về webp 520 px.
+- `nguoi.py`, `nguoi2.py`: chỉ còn dùng lớp ghế (`ghe`): `MPFB=<mpfb2>/src/mpfb/data LOP=ghe $PY nguoi.py 1000 32 T/G1.png than`, thu về webp 560 px. Người 3D không còn trong trò.
+- Người chia bài là ảnh chủ dự án gửi, ở `../../nguoichia/lop/nguoi.webp`; đổi ảnh bằng `BN_NGUOI` trong `g/ban.js`, vị trí ở `.bn-cho` trong `g/ban.css`.

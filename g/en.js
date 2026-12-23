@@ -135,6 +135,10 @@ Thắng # chip|Won # chips
 Thua # chip|Lost # chips
 Hòa, hoàn chip|Tie, chips returned
 Huề vốn|Break even
+Đặt cược|Place bets
+Mở bài|Reveal
+Đang mở bài|Revealing
+chạm để xem ngay|tap to skip
 Hoàn chip|Chips returned
 Chọn Tài hoặc Xỉu|Pick Big or Small
 Tài|Big
@@ -454,6 +458,42 @@ Sân Long Cung.|Dragon Palace court.
 Đáy biển băng.|Ice sea floor.
 Khúc sông miền Tây.|Western river bend.
 Hội đèn dưới vực.|Lantern feast in the deep.
+Khóa|Lock
+Tự bắn|Auto
+Băng|Freeze
+Bom|Bomb
+Mồi|Bait
+Cẩm nang|Guide
+Trùm|Boss
+Cá lớn|Big fish
+Cá vừa|Medium fish
+Cá nhỏ|Small fish
+Nút và kỹ năng|Buttons and skills
+Tắt máy chơi cùng|Hide bots
+Bật máy chơi cùng|Show bots
+Đang bắn # chip mỗi viên.|Shooting # chips per shot.
+Bấm vào con muốn ưu tiên khi khóa mục tiêu.|Tap the fish you want the lock to prefer.
+Tỉ lệ bắt #%|Catch chance #%
+Bắt được nhận #|Catch pays #
+Chạm vào cá để khóa|Tap a fish to lock on
+Tự bắn đã hết lượt, bấm lại để bắn tiếp|Auto run finished, tap again to continue
+Vòng nổ chưa có cá, không tốn chip|No fish in the blast, no chips spent
+Kéo vòng nổ tới đàn cá rồi thả tay|Drag the blast ring onto the fish, then let go
+: đạn đuổi theo đúng con đã chọn, bỏ qua con khác.|: shots chase the chosen fish and pass the others.
+Chạm vào cá để đổi con.|Tap another fish to switch.
+: bắn liên tục tối đa # viên rồi tắt, mỗi viên vẫn trừ chip như thường.|: fires up to # shots, then stops; every shot still costs chips.
+Tắt khi đổi súng, hết chip hoặc rời trò.|Stops when you change guns, run out of chips or leave.
+: cá đứng yên # giây, miễn phí, hồi # giây.|: fish stay still for # seconds, free, # second cooldown.
+: kéo vòng tròn tới chỗ muốn rồi thả tay.|: drag the ring where you want it, then let go.
+Mỗi con trong vòng tính là một viên, tối đa # con; số chip trừ hiện trên vòng trước khi thả.|Each fish inside counts as one shot, up to # fish; the cost shows on the ring before you let go.
+: gọi thêm một đàn cá, miễn phí, hồi # giây.|: calls in more fish, free, # second cooldown.
+Kỹ năng không đổi tỉ lệ bắt: mỗi viên trúng cá luôn trả về lý thuyết #%.|Skills never change the odds: every hit returns a theoretical #%.
+Ba súng còn lại do máy điều khiển, không phải người thật.|The other three guns are bots, not real people.
+Điểm của máy chỉ để xem, không lấy và không cộng chip của bạn.|Bot points are for show; they never take or add your chips.
+Con nào ai bắt được thì người đó nhận; viên của bạn vẫn đúng tỉ lệ như khi chơi một mình.|Whoever catches a fish keeps it; your shots have the same odds as playing alone.
+Kỹ năng, khóa mục tiêu và súng máy không đổi tỉ lệ này.|Skills, target lock and bot guns do not change this.
+Khóa mục tiêu và kỹ năng|Target lock and skills
+Cẩm nang: danh sách cá, hệ số và kỹ năng|Guide: fish list, multipliers and skills
 Hoàn|Refund
 Kéo lưới|Haul in
 Kéo lưới: # viên, bắn #|Hauled in: # shots, # spent
