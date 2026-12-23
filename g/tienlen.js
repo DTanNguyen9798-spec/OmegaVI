@@ -172,18 +172,27 @@ const tlView = (g, p) => ({ hand: g.hands[p].slice(), table: g.table && g.table.
 
 // ===== Giao dien =====
 let tlSel = new Set(), tlT = 0, tlSorted = false, tlHintAt = 0;
-const tlState = () => w.live.tienlen;
+// Bien the choi chung ban nay (g/demla.js) doi: khoa trong w.live, tien giu truoc, tien tra va may dong chu
+const TL_THUONG = {
+  khoa: 'tienlen', ten: 'Tiến Lên', phu: 'Miền Nam',
+  coc: () => stake, van() {}, tra: g => g.win === 0 ? tlPrize(g.bet) : 0, ket: () => '',
+  hu: g => `Hũ ${fmt(tlPrize(g.bet))}`,
+  cuoc: () => `Bốn nhà cùng góp ${fmt(stake)}, về nhất nhận ${fmt(tlPrize(stake))} chip.`,
+  luat: '<li>Mỗi nhà góp mức cược. Về nhất nhận cả bốn phần, trừ 5% phế (làm tròn xuống).</li><li>Chỉ tính nhất, không phạt thối heo.</li>',
+};
+let tlKieu = TL_THUONG;
+const tlState = () => w.live[tlKieu.khoa];
 const tlStop = () => { clearTimeout(tlT); hdDon(); document.querySelectorAll('.tl-shout').forEach(e => e.remove()); };
 // Chot chip dung mot lan cho moi van
 function tlSettle(g) {
   if (!g.done || g.paid) return;
   g.paid = true;
-  settle('tienlen', g.bet, g.win === 0 ? tlPrize(g.bet) : 0);
+  settle(tlKieu.khoa, g.bet, tlKieu.tra(g));
 }
-const tlNet = g => g.win === 0 ? tlPrize(g.bet) - g.bet : -g.bet;
+const tlNet = g => tlKieu.tra(g) - g.bet;
 function tlEnd(g) {
   const net = tlNet(g);
-  return `${g.white ? `${g.white}! ` : ''}${g.win === 0 ? 'Bạn về nhất' : `${tlWho(g.win)} về nhất`}. ${outcome(net)}`;
+  return `${g.white ? `${g.white}! ` : ''}${g.win === 0 ? 'Bạn về nhất' : `${tlWho(g.win)} về nhất`}.${tlKieu.ket(g)} ${outcome(net)}`;
 }
 // ===== La bai va huy hieu tu ve =====
 const TL_SUIT = ['M10 1C10 1 1 8 1 13a4.6 4.6 0 0 0 8 3c-.2 2-1 3-2.5 4h7c-1.500-1-2.300-2-2.500-4a4.600 4.600 0 0 0 8-3C19 8 10 1 10 1Z',
@@ -237,15 +246,15 @@ function tlSay(g) {
 function tlRender(msg) {
   const g = tlState(), on = g && !g.done;
   tlSel = new Set(on ? [...tlSel].filter(c => g.hands[0].includes(c)) : []);
-  const center = !g ? `${tlPile([48, 49, 50, 51], 'tl-khoe')}<p class="tl-logo">TIẾN LÊN<small>Miền Nam</small></p>`
+  const center = !g ? `${tlPile([48, 49, 50, 51], 'tl-khoe')}<p class="tl-logo">TIẾN LÊN<small>${tlKieu.phu}</small></p>`
     : g.white ? tlPile(tlSort([...g.hands[g.win]]), 'tl-now')
       : g.table ? tlPile(g.prev, 'tl-old') + tlPile(g.table, 'tl-now') + `<p class="tl-tag">${tlWho(g.by)}: ${tlLabel(g.table)}</p>`
         : `<p class="tl-tag">${on ? 'Vòng mới' : ''}</p>`;
   const mine = on ? `<div class="tl-hand${g.turn === 0 ? ' tl-turn' : ''}">${tlOrder(g.hands[0]).map(([c, gap], i) => `<button data-tl="${c}" class="${gap ? 'tl-gap' : ''}" style="--i:${i}" aria-pressed="${tlSel.has(c)}" aria-label="${tlName(c)}">${tlCard(c)}</button>`).join('')}</div>
     <div class="tl-acts"><button class="go" id="tl-play">Đánh</button><button class="go alt" id="tl-pass">Bỏ lượt</button><button class="go alt" id="tl-sort" aria-pressed="${tlSorted}">${tlSorted ? 'Xếp số' : 'Xếp bộ'}</button><button class="go alt" id="tl-hint">Gợi ý</button></div>`
-    : `${chipsRow()}<button class="go" id="tl-deal">${g ? 'Ván mới' : 'Chia bài'}</button><p class="rule">Bốn nhà cùng góp ${fmt(stake)}, về nhất nhận ${fmt(tlPrize(stake))} chip.</p>`;
-  $('body').innerHTML = `<h2>Tiến Lên</h2>${balance()}<div class="tl-felt"><span class="tl-den" aria-hidden="true"></span><span class="tl-in" aria-hidden="true">TIẾN LÊN<small>♠ ♣ ♦ ♥</small></span>${[1, 2, 3].map(p => tlSeat(g, p)).join('')}<div class="tl-mid">${center}</div>
-    ${g ? `<span class="tl-pot">Hũ ${fmt(tlPrize(g.bet))}</span><span class="tl-me">${on && g.passed[0] ? 'Bạn đã bỏ lượt' : ''}</span>` : ''}</div>
+    : `${chipsRow()}<button class="go" id="tl-deal">${g ? 'Ván mới' : 'Chia bài'}</button><p class="rule">${tlKieu.cuoc()}</p>`;
+  $('body').innerHTML = `<h2>${tlKieu.ten}</h2>${balance()}<div class="tl-felt"><span class="tl-den" aria-hidden="true"></span><span class="tl-in" aria-hidden="true">TIẾN LÊN<small>♠ ♣ ♦ ♥</small></span>${[1, 2, 3].map(p => tlSeat(g, p)).join('')}<div class="tl-mid">${center}</div>
+    ${g ? `<span class="tl-pot">${tlKieu.hu(g)}</span><span class="tl-me">${on && g.passed[0] ? 'Bạn đã bỏ lượt' : ''}</span>` : ''}</div>
     <p class="msg" id="tl-msg" aria-live="polite">${msg || (on ? tlSay(g) : g ? tlEnd(g) : 'Chọn mức rồi chia bài')}</p>${mine}
     <details class="tl-rules"><summary>Luật chơi</summary><ul>
       <li>3 nhỏ nhất, 2 (heo) lớn nhất. Chất: ♠ &lt; ♣ &lt; ♦ &lt; ♥.</li>
@@ -254,8 +263,7 @@ function tlRender(msg) {
       <li>Đã bỏ lượt thì chờ hết vòng.</li>
       <li>3 đôi thông chặt 1 heo. Tứ quý chặt 1 heo hoặc đôi heo. 4 đôi thông chặt heo, đôi heo và tứ quý. Bộ cùng loại lớn hơn chặt bộ nhỏ.</li>
       <li>Tới trắng, thắng ngay: tứ quý heo, sảnh rồng 3 đến A, sáu đôi.</li>
-      <li>Mỗi nhà góp mức cược. Về nhất nhận cả bốn phần, trừ 5% phế (làm tròn xuống).</li>
-      <li>Chỉ tính nhất, không phạt thối heo.</li></ul></details>`;
+      ${tlKieu.luat}</ul></details>`;
   onLeave = tlStop;
   if (!on) {
     onStake(() => tlRender(msg));
@@ -372,9 +380,11 @@ function tlRun(them = 0) {
 function tlDeal() {
   const old = tlState();
   if (old && !old.done) return;
-  if (!pay(stake)) return tlRender(need);
+  const coc = tlKieu.coc();
+  if (!pay(coc)) return tlRender(need);
   tlSel.clear(); tlHintAt = 0;
-  const g = w.live.tienlen = tlNew(stake, old ? old.win : null, deck().map(tlCode));
+  const g = w.live[tlKieu.khoa] = tlNew(coc, old ? old.win : null, deck().map(tlCode));
+  tlKieu.van(g);
   tlSettle(g); save();
   hdDon(); tlRender('');
   const ms = tlChia(g);
@@ -382,7 +392,7 @@ function tlDeal() {
   if (ms) { hdBoQua(() => { hdDon(); tlRun(); }); hdSau(ms, () => { hdXong = null; }); }
   tlRun(ms);
 }
-PLAY.tienlen = () => { tlStop(); tlRender(''); tlRun(); };
+PLAY.tienlen = () => { tlStop(); tlKieu = TL_THUONG; tlRender(''); tlRun(); };
 
 // O game: khi va cu thi tai sau bo tu quy heo
 ART.tienlen = () => halo(80, 62, 82)

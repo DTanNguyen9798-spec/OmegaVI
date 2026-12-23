@@ -41,8 +41,8 @@ const CHOI = {
   xidach: (g, m) => { g.bam('deal'); if (m !== 'lon') g.bam('stand'); },
   caothap: (g, m) => { g.bam('start'); g.ctx.DEV_CUA = 'hi'; const n = m === 'hu' ? 12 : m === 'lon' ? 6 : 1; for (let i = 0; i < n; i++) g.bam('hi'); if (m !== 'thua') g.bam('take'); },
   xocdia: (g, m) => { dat('xd', ...m === 'hu' ? ['do4'] : ['do4', 'chan'])(g); g.bam('shake'); },
-  tienlen: g => g.bam('tl-deal'), phom: g => g.bam('pm-deal'), poker: g => g.bam('deal'),
-  denlong: slot, trungthu: slot, caoboi: quay, movang: quay, rongbien: quay, xuongkeo: quay, ruong: quay,
+  tienlen: g => g.bam('tl-deal'), demla: g => g.bam('tl-deal'), phom: g => g.bam('pm-deal'), poker: g => g.bam('deal'),
+  denlong: slot, trungthu: slot, thantai: quay, khongoc: quay, caoboi: quay, movang: quay, rongbien: quay, xuongkeo: quay, ruong: quay,
   thabi: (g, m) => { if (m !== 'nho') g.cham('lv:gat'); quay(g); },
   dieu: (g, m) => dieu({ thua: 1.01, nho: 2, lon: 9, hu: 1000 }[m])(g),
   hainhip: g => { g.bam('xiu'); g.bam('xiu'); },
@@ -82,7 +82,7 @@ for (const tro of KHONG_CA()) test(`ep ket qua ${tro}`, () => {
       if (m === 'thua') assert.ok(x < 1, ten); else assert.ok(x > 1, ten);
       // Cua 1:1 hay mot muc thang: khong doi hoi hon. No hu: tu 10 lan (Thuyen o bien "Gon song" toi da khoang x3,4)
       if (m === 'hu' && !['thuyen', 'sicbo', 'roulette', 'baccarat', 'longho', 'keno', 'thabi'].includes(tro)) assert.ok(x >= 10, ten);
-      if (m === 'lon' && ['denlong', 'trungthu', 'caoboi', 'movang', 'rongbien', 'xuongkeo', 'ruong'].includes(tro)) assert.ok(x >= 10, ten);
+      if (m === 'lon' && ['denlong', 'trungthu', 'caoboi', 'movang', 'rongbien', 'xuongkeo', 'ruong', 'thantai', 'khongoc'].includes(tro)) assert.ok(x >= 10, ten);
       assert.ok(r.g.nhan().includes('VÁN SẮP SẴN'), ten);
       assert.equal(r.g.json('DEV_THU.xem().cho').hasOwnProperty(tro), false, ten + ' chi mot lan');
     }

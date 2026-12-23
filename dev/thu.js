@@ -75,6 +75,8 @@
   const quay = (id, muc) => () => tim(r => QY[id].round(stake, r).total / stake, muc);
   const slot = (id, muc) => () => tim(r => SL_GAME[id].round(stake, r).total / stake, muc);
   const ruong = muc => () => tim(r => { const g = Array.from({ length: 9 }, () => RV_BAG[r(RV_BAG.length)]); return RV_LINES.reduce((s, l) => s + rvLine(l.map(i => g[i])), 0) / 5; }, muc);
+  const thantai = muc => () => tim(r => tnVan(stake, r).total / stake, muc);
+  const khongoc = muc => () => tim(r => ncVan(stake, r).total / stake, muc);
   const thabi = muc => () => tim(r => { let p = 0; for (let i = 0; i < 8; i++) p += r(2); return TB[tbLv][1][p]; }, muc);
 
   // ----- Kich ban them. Ban ca: cung ba kich ban voi Me Luoi Day -----
@@ -112,6 +114,10 @@
   them('denlong', 'thua', 'Không trúng', 'Không trả gì', slot('denlong', 'thua'));
   them('ruong', 'nho', 'Thắng nhỏ', 'Trúng nhẹ', ruong('nho'));
   them('ruong', 'lon', 'Thắng lớn', 'Trả từ 10 lần mức đặt', ruong('lon'));
+  for (const [id, fn] of [['thantai', thantai], ['khongoc', khongoc]]) {
+    them(id, 'nho', 'Thắng nhỏ', 'Trúng nhẹ, khoảng 1 đến 3 lần mức đặt', fn('nho'));
+    them(id, 'lon', 'Thắng lớn', 'Trả từ 10 lần mức đặt', fn('lon'));
+  }
   them('thabi', 'nho', 'Thắng nhỏ', 'Rơi ô lời ít ở mức đang chọn', thabi('nho'));
   them('dieu', 'nho', 'Đứt ở 2.50x', 'Thu trước 2.50x thì thắng nhỏ', () => ({ q: [Math.floor(96 * DV_N / 250) - 1] }));
 
@@ -120,18 +126,19 @@
   const N = (thua, nho, lon, hu) => ({ thua, nho, lon, hu });
   const NHOM = {
     taixiu: N('thua', 'thang', null, null), baucua: N('truot', 'nho', 'bacon', null), xidach: N('nhacai', 'thang', 'xidach', null),
-    caothap: N('thua', 'thang', 'thang', 'leo'), xocdia: N('thua', 'nho', 'lon', 'bondo'), tienlen: N('suyt', 'toitrang', null, null),
+    caothap: N('thua', 'thang', 'thang', 'leo'), xocdia: N('thua', 'nho', 'lon', 'bondo'), tienlen: N('suyt', 'toitrang', null, null), demla: N('suyt', 'toitrang', null, null),
     phom: N('mayu', 'u', null, null), poker: N('thua', 'nho', 'sanhnho', 'sanhrong'), denlong: N('thua', 'nho', 'lon', 'denthan'),
     caoboi: N('truot', 'nho', 'lon', 'canhtruong'), movang: N('thua', 'nho', 'lon', 'cuocbac'), rongbien: N('truot', 'nho', 'lon', 'barong'),
     xuongkeo: N('truot', 'nho', 'lon', 'timsao'), ruong: N('truot', 'nho', 'lon', 'ngoc'), luoi: ca, mientay: ca, vucsau: ca, longcung: ca, bangcuc: ca,
     dieu: N('dutngay', 'nho', 'bay10', 'tran'), thabi: N('giua', 'nho', 'trai', 'trai'), hainhip: N('thua', 'thang', 'latkeo', null),
     thuyen: N('lat', 'quahet', 'quahet', 'quahet'), trungthu: N('truot', 'nho', 'lon', 'trang30'), khobau: N('giua', 'hangdau', 'hangdau', 'hangdau'),
     roulette: N('thua', 'nho', 'lon', 'trungso'), baccarat: N('thua', 'thang', 'lon', 'hoa'), longho: N('thua', 'thang', 'lon', 'hoa'),
+    thantai: N('truot', 'nho', 'lon', 'than'), khongoc: N('truot', 'nho', 'lon', 'bi'),
     sicbo: N('thua', 'nho', 'lon', 'boba'), keno: N('truothet', 'nho', 'trunghet', 'trunghet'),
   };
   const GHICHU = {
     taixiu: 'Chỉ trả 1:1 nên không có thắng lớn hay nổ hũ.', baucua: 'Trả cao nhất x4 nên không có nổ hũ.', xidach: 'Trả cao nhất x2,5 nên không có nổ hũ.',
-    tienlen: 'Chỉ có một mức thắng (x3,8).', phom: 'Chỉ có một mức thắng (x3,8).', hainhip: 'Hệ số thấp nên không có nổ hũ. Thắng lớn (Lật kèo) cần đặt Xỉu cả hai nhịp.',
+    tienlen: 'Chỉ có một mức thắng (x3,8).', demla: 'Tiền theo số lá còn lại, cao nhất khoảng x3,85 số chip giữ trước nên không có nổ hũ.', phom: 'Chỉ có một mức thắng (x3,8).', hainhip: 'Hệ số thấp nên không có nổ hũ. Thắng lớn (Lật kèo) cần đặt Xỉu cả hai nhịp.',
     luoi: 'Số chip thắng tùy con cá viên đạn trúng; cá lớn mới đủ mức nổ hũ.', thabi: 'Nổ hũ chỉ đủ 10 lần khi chọn mức Vừa hoặc Gắt.',
     keno: 'Cần chọn số trước khi quay.', caothap: 'Nổ hũ: luôn bấm Cao hơn đủ 12 lần rồi Dừng.', khobau: 'Lật từ ô cuối lên để an toàn.',
     thuyen: 'Thắng nhỏ: cập bến sớm; thắng lớn: đi đủ 10 sóng.', dieu: 'Phải bấm thu trước khi dây đứt.', sicbo: 'Các mức tính theo cửa đang đặt; nổ hũ ra bộ ba 6, cần đặt bộ ba.',

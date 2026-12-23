@@ -2,6 +2,7 @@
 // Kieu: nen, xoe (bai dap xuong roi xoe), roi (roi xuong nay len), noi (lo lung ca lop), dua (dung dua), lac (rung lac), quay (xoay tron), bung (toe ra tu tam), lap (nhap nhay), nhay, up (nap up xuong roi mo), dam (hai ben lao vao nhau), song, luon, boi, quaynguoc, mua (roi tu tren xuong lien tuc)
 const ANH = {
   tienlen: [['nen', 'nen'], ['den1', 'dua', '7% -8%'], ['den2', 'dua', '93% -8%'], ['bich', 'xoe', '50% 80%', 39], ['chuon', 'xoe', '50% 80%', 13], ['ro', 'xoe', '50% 80%', -13], ['co', 'xoe', '50% 80%', -39], ['tien', 'noi'], ['tia', 'bung', '50% 74%']],
+  demla: [['nen', 'nen'], ['l1', 'xoe', '50% 85%', 24], ['l2', 'xoe', '50% 85%', 8], ['l3', 'xoe', '50% 85%', -8], ['l4', 'xoe', '50% 85%', -24], ['so', 'roi', '50% 70%']],
   phom: [['nen', 'nen'], ['9s', 'xoe', '34% 72%', 16], ['9c', 'xoe', '34% 72%', 0], ['9d', 'xoe', '34% 72%', -16], ['5h', 'xoe', '66% 82%', 18], ['6h', 'xoe', '66% 82%', 0], ['7h', 'xoe', '66% 82%', -18], ['tien', 'noi'], ['canhbay', 'bung', '50% 60%'], ['dom', 'lap']],
   poker: [['nen', 'nen'], ['gem', 'lac', '50% 22%'], ['10s', 'xoe', '50% 90%', 40], ['js', 'xoe', '50% 90%', 20], ['qs', 'xoe', '50% 90%', 0], ['ks', 'xoe', '50% 90%', -20], ['as', 'xoe', '50% 90%', -40], ['bay', 'noi'], ['bui', 'bung', '50% 60%']],
   taixiu: [['nen', 'nen'], ['x1', 'roi', '40% 60%'], ['x3', 'roi', '61% 60%'], ['x2', 'roi', '50% 50%'], ['bay', 'noi'], ['tia', 'bung', '50% 68%']],
@@ -32,6 +33,8 @@ const ANH = {
   rongbien: [['nen', 'nen'], ['may1', 'song'], ['nv2', 'luon', '50% 85%'], ['may2', 'song'], ['xu', 'mua'], ['bui', 'lap']],
   xuongkeo: [['nen', 'nen'], ['nv2', 'luon', '50% 70%'], ['lo', 'dua', '50% 96%'], ['keo1', 'noi'], ['keo2', 'mua'], ['bui', 'lap']],
   vinhkb: [['nen', 'nen'], ['ruong', 'dam', '72% 80%'], ['bay', 'bung', '72% 60%'], ['tia', 'lap']],
+  thantai: [['nen', 'nen'], ['tuong', 'lac', '50% 56%'], ['vang', 'roi', '22% 70%'], ['coc', 'roi', '80% 70%'], ['xu', 'noi']],
+  khongoc: [['nen', 'nen'], ['mat', 'lac', '50% 30%'], ['do', 'roi', '20% 65%'], ['lam', 'roi', '80% 65%'], ['hat', 'noi']],
 };
 const anh3d = id => ANH[id] && `<span class="anh" aria-hidden="true">${ANH[id].map(([f, k, o = '50% 50%', a = 0], i) => `<img class="k-${k}" style="transform-origin:${o};--a:${a}deg;--i:${i}" src="assets/generated/${id}/lop/${f}.webp" alt="" loading="lazy" decoding="async" draggable="false">`).join('')}<i class="loe"></i><i class="vien"></i></span>`;
 // O ngoai man hinh thi dung chuyen dong, do hao pin
