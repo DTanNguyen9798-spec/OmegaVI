@@ -297,7 +297,7 @@ PLAY.poker = (h = null, msg = 'Chọn mức rồi chia bài', hit = -1) => {
     const c = deck().slice(0, 5), k = pkRank(c), back = k < 0 ? 0 : tron(stake * PK[k][1]);
     const bet = stake;
     settle('poker', stake, back); PLAY.poker(c, `${k < 0 ? 'Không có bộ' : PK[k][0]}. ${outcome(back - stake)}`, k);
-    hdDien(1420, 'hd-pk', back - bet, bet, () => { if (back > bet) { document.querySelectorAll('.pk-la.len').forEach((e, i) => { hdNo(e, { n: 7, luc: 60, cho: i * 60, vong: false }); hdKim(e, i * 90); }); hdChip('.table.hand', HD_VI, { n: 8 }); window.pkMung?.(k); } });
+    hdDien(1420, 'hd-pk', back - bet, bet, () => { if (back > bet) { document.querySelectorAll('.pk-la.len').forEach((e, i) => { hdNo(e, { n: 7, luc: 60, cho: i * 60, vong: false }); hdKim(e, i * 90); }); hdChip('.table.hand', HD_VI, { n: 8 }); window.pkMung?.(k, c); } });
     // Cuon 5 cot roi dung lan luot (g/poker.js); ket qua da chot o tren
     window.pkCuon?.(h);
   };
