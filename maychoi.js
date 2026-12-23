@@ -2,7 +2,7 @@
 // Chay trong luong phu nen khong lam cham may chu. Moi van deu di qua chinh ma tro nguoi choi dung: cung luat, cung bang tra, cung rnd that.
 const vm = require('node:vm'), fs = require('node:fs'), path = require('node:path'), { webcrypto } = require('node:crypto');
 const { Worker, isMainThread, parentPort } = require('node:worker_threads');
-const TEP = ['config.js', '', 'art.js', 'sym.js', 'games.js', 'mini.js', 'g/tienlen.js', 'g/phom.js', 'g/slot.js', 'g/quay.js', 'g/luoi.js', 'g/bay.js', 'g/ban.js', 'g/so.js', 'g/tile.js', 'g/thantai.js', 'g/khongoc.js', 'g/demla.js', 'g/baicao.js', 'g/vongquay.js', 'g/pokerdoi.js'];
+const TEP = ['config.js', '', 'art.js', 'sym.js', 'games.js', 'mini.js', 'g/tienlen.js', 'g/phom.js', 'g/slot.js', 'g/quay.js', 'g/luoi.js', 'g/bay.js', 'g/ban.js', 'g/so.js', 'g/tile.js', 'g/thantai.js', 'g/khongoc.js', 'g/demla.js', 'g/baicao.js', 'g/vongquay.js', 'g/pokerdoi.js', 'g/leothap.js'];
 
 function nap() {
   const nut = new Map();
@@ -31,6 +31,7 @@ const CACH = `const MAY = (() => {
     pokerdoi: () => mo('pokerdoi', () => bam('pdChia'), g => { PLAY.pokerdoi(); pdGiu(g.c).forEach((x, i) => x && bam('pdLa' + i)); bam('pdDoi'); }), thabi() { tbLv = chon(Object.keys(TB)); PLAY.thabi(); bam('act'); onLeave = null; },
     caothap: () => mo('caothap', () => bam('start'), g => { PLAY.caothap(); if (g.n) return bam('take'); bam(g.c[0] <= 8 ? 'hi' : 'lo'); }),
     hainhip: () => mo('hainhip', () => bam('tai'), () => { PLAY.hainhip(); bam('open2'); }),
+    leothap: () => mo('leothap', () => { ltLv = chon(Object.keys(LT)); PLAY.leothap(); bam('ltGo'); }, g => { PLAY.leothap(); if (g.n >= 2) return bam('ltTake'); bam('ltO' + rnd(LT[g.lv][1])); }),
     thuyen: () => mo('thuyen', () => { tvLv = chon(Object.keys(TV)); PLAY.thuyen(); bam('sail'); }, g => { PLAY.thuyen(); bam(g.n >= 2 ? 'take' : 'next'); }),
     xidach: () => mo('xidach', () => bam('deal'), g => { PLAY.xidach(); bam(score(g.me) < 16 ? 'hit' : 'stand'); }),
     dieu() { const t = Date.now(); if (!con('dieu')) dvStart(stake, chon([150, 200, 300, 500]), t); const g = w.live.dieu; dvEnd(g, dvResolve(g, g.t0 + 1e7)); },

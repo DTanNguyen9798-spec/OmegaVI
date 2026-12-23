@@ -35,6 +35,28 @@ Vòng Quay Lộc|Lucky Fortune Wheel
 Ô x#|Slice x#
 Bánh xe có # ô bằng nhau, ô nào cũng có cơ hội # phần #.|The wheel has # equal slices, each with a # in # chance.
 Lộc|Luck
+Leo Tháp|Tower Climb
+Dễ|Easy
+Khó|Hard
+Cực khó|Extreme
+Chân tháp|Tower base
+Chọn độ khó, chọn mức rồi vào tháp|Pick a difficulty and a bet, then enter the tower
+Vào tháp|Enter tower
+Chọn một ô ở tầng #|Pick a tile on floor #
+Tầng #: đang giữ # chip|Floor #: holding # chips
+Qua một tầng mới được dừng|Clear one floor to cash out
+Xuống tháp ở tầng #.|Left the tower at floor #.
+Sập bẫy!|Trapped!
+Mức dễ: mỗi tầng # ô, # ô bẫy.|Easy: # tiles per floor, # of them trapped.
+Mức vừa: mỗi tầng # ô, # ô bẫy.|Medium: # tiles per floor, # of them trapped.
+Mức khó: mỗi tầng # ô, # ô bẫy.|Hard: # tiles per floor, # of them trapped.
+Mức cực khó: mỗi tầng # ô, # ô bẫy.|Extreme: # tiles per floor, # of them trapped.
+Bẫy rút ngẫu nhiên lúc bạn chọn ô.|Traps are drawn at random the moment you pick.
+Trúng bẫy mất mức đặt; qua đủ # tầng thì tự lấy thưởng.|A trap loses the bet; clearing all # floors pays out automatically.
+Tổng trả về lý thuyết khoảng #%, dừng ở tầng nào và độ khó nào cũng vậy.|Theoretical return is about #%, whatever floor you stop at and whatever difficulty.
+Tầng #, ô #|Floor #, tile #
+Tầng #, ô #: bẫy|Floor #, tile #: trap
+Tầng #, ô #: an toàn|Floor #, tile #: safe
 Poker Đổi Bài|Draw Poker
 Giữ|Hold
 Chạm lá muốn giữ|Tap the cards to hold

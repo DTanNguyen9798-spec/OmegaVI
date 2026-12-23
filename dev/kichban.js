@@ -174,6 +174,11 @@ const DEV_KICHBAN = (() => {
       bao6: kb('Ba viên 6', 'Tổng 18 là Tài', () => xx(6, 6, 6)),
       suyt: kb('Suýt: Tài thiếu 1 điểm', 'Ra 4-3-3, tổng 10: đặt Tài thua sát nút', () => xx(4, 3, 3)),
     },
+    leothap: {
+      dinh: hu('Leo tới đỉnh', 'Ô nào chọn cũng an toàn, qua đủ 8 tầng thì tự lấy thưởng', () => ({ q: Array.from({ length: LT_TANG }, () => [LT[ltLv][1] - 1, ...lap(LT[ltLv][2], 0)]).flat() })),
+      roi: kb('Sập bẫy tầng đầu', 'Ô đầu tiên bạn chọn là bẫy', () => ({ q: [0] })),
+      suyt: kb('Suýt: sập bẫy sát đỉnh', 'Qua 7 tầng, ô chọn ở tầng 8 là bẫy', () => ({ q: [...Array.from({ length: LT_TANG - 1 }, () => [LT[ltLv][1] - 1, ...lap(LT[ltLv][2], 0)]).flat(), 0] })),
+    },
     thuyen: {
       quahet: hu('Qua đủ 10 sóng', 'Con sóng nào cũng qua, tự cập bến ở sóng 10', () => ({ q: lap(TV_MAX, 0) })),
       lat: kb('Lật ngay sóng đầu', 'Con sóng đầu tiên đánh lật thuyền', () => ({ q: [99] })),

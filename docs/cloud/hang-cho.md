@@ -42,6 +42,8 @@ C. Các trò còn lại: đối chiếu đặc tả và dựng hình mới, mỗ
 
 - 23/12 ca tối (cloud): Diều Gặp Gió thêm bảng trạng thái, vạch mốc tự thu, dải kết quả rõ hơn, hết tràn ở điện thoại (chỉ hiển thị); Opus review, sửa lỗi bấm trễ lúc dây đứt thành đặt ván mới.
 
+- 23/12 đêm: thêm trò Leo Tháp (mục 13, `leothap`); tỉ lệ trả 96% ở mọi độ khó, mọi điểm dừng, test tính chính xác trong `test/leothap.test.js`. Chưa có review Opus.
+
 ## Đã tự chọn
 - Diều: bỏ qua Thu 350ms sau khi thả và bỏ qua Thả 500ms sau khi ván kết thúc (hai nút cùng chỗ).
 - Vòng Quay Lộc: 24 ô bằng nhau, x8 x3 x2 x1,5 x1 x0,5 x0 theo số ô 1, 1, 3, 2, 2, 2, 13; không nổ hũ.
@@ -52,3 +54,5 @@ C. Các trò còn lại: đối chiếu đặc tả và dựng hình mới, mỗ
 - Poker Đổi Bài: bảng 800, 50, 25, 7, 5, 4, 3, 2, 1 (Đôi J trở lên hoàn chip), không cần đặt tối đa để được x800.
 - Poker Đổi Bài: lá thay thế chỉ rút lúc bấm Đổi (bản lưu không chứa sẵn để đọc trước). Đổi lại, cắt mạng rồi tải lại vẫn rút lại được, như các trò lưu ví ở trình duyệt.
 - Poker Đổi Bài: quản trị đổi mức trả thì nhân cả bảng cùng một số (ba chữ số lẻ); ván dở giữ bảng lúc chia.
+- Leo Tháp: 8 tầng; Dễ 4 ô 1 bẫy, Vừa 3 ô 1 bẫy, Khó 2 ô 1 bẫy, Cực khó 3 ô 2 bẫy; hệ số 0,96 / xác suất, giữ 4 số lẻ, chip lẻ làm tròn ngẫu nhiên.
+- Leo Tháp: bẫy chỉ rút lúc bấm chọn ô; chưa qua tầng nào thì không dừng được.

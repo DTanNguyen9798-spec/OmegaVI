@@ -46,6 +46,7 @@ const CHOI = {
   thabi: (g, m) => { if (m !== 'nho') g.cham('lv:gat'); quay(g); },
   dieu: (g, m) => dieu({ thua: 1.01, nho: 2, lon: 9, hu: 1000 }[m])(g),
   hainhip: g => { g.bam('xiu'); g.bam('xiu'); },
+  leothap: (g, m) => { g.bam('ltGo'); for (let i = 0; i < (m === 'thua' ? 1 : 8) && !g.json('w.live.leothap.done'); i++) g.bam('ltO0'); },
   thuyen: (g, m) => song({ thua: 1, nho: 3, lon: 10, hu: 10 }[m])(g),
   khobau: (g, m) => { g.bam('kbGo'); if (m === 'thua') return g.cham('kb:12'); const n = m === 'nho' ? 3 : 22; for (let i = 0; i < n; i++) g.cham('kb:' + (24 - i)); if (!g.json('w.live.khobau.done')) g.run('kbCash()'); },
   sicbo: g => { dat('sb', 'tai', 'any')(g); g.bam('sbshake'); },

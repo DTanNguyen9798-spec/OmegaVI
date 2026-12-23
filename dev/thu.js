@@ -133,6 +133,7 @@
     caoboi: N('truot', 'nho', 'lon', 'canhtruong'), movang: N('thua', 'nho', 'lon', 'cuocbac'), rongbien: N('truot', 'nho', 'lon', 'barong'),
     xuongkeo: N('truot', 'nho', 'lon', 'timsao'), ruong: N('truot', 'nho', 'lon', 'ngoc'), luoi: ca, mientay: ca, vucsau: ca, longcung: ca, bangcuc: ca,
     dieu: N('dutngay', 'nho', 'bay10', 'tran'), thabi: N('giua', 'nho', 'trai', 'trai'), hainhip: N('thua', 'thang', 'latkeo', null),
+    leothap: N('roi', 'dinh', 'dinh', 'dinh'),
     thuyen: N('lat', 'quahet', 'quahet', 'quahet'), trungthu: N('truot', 'nho', 'lon', 'trang30'), khobau: N('giua', 'hangdau', 'hangdau', 'hangdau'),
     roulette: N('thua', 'nho', 'lon', 'trungso'), baccarat: N('thua', 'thang', 'lon', 'hoa'), longho: N('thua', 'thang', 'lon', 'hoa'),
     thantai: N('truot', 'nho', 'lon', 'than'), khongoc: N('truot', 'nho', 'lon', 'bi'),
@@ -143,7 +144,7 @@
     tienlen: 'Chỉ có một mức thắng (x3,8).', demla: 'Tiền theo số lá còn lại, cao nhất khoảng x3,85 số chip giữ trước nên không có nổ hũ.', phom: 'Chỉ có một mức thắng (x3,8).', hainhip: 'Hệ số thấp nên không có nổ hũ. Thắng lớn (Lật kèo) cần đặt Xỉu cả hai nhịp.',
     luoi: 'Số chip thắng tùy con cá viên đạn trúng; cá lớn mới đủ mức nổ hũ.', thabi: 'Nổ hũ chỉ đủ 10 lần khi chọn mức Vừa hoặc Gắt.',
     keno: 'Cần chọn số trước khi quay.', caothap: 'Nổ hũ: luôn bấm Cao hơn đủ 12 lần rồi Dừng.', khobau: 'Lật từ ô cuối lên để an toàn.',
-    thuyen: 'Thắng nhỏ: cập bến sớm; thắng lớn: đi đủ 10 sóng.', dieu: 'Phải bấm thu trước khi dây đứt.', sicbo: 'Các mức tính theo cửa đang đặt; nổ hũ ra bộ ba 6, cần đặt bộ ba.',
+    leothap: 'Thắng nhỏ: dừng sớm; thắng lớn: leo đủ 8 tầng.', thuyen: 'Thắng nhỏ: cập bến sớm; thắng lớn: đi đủ 10 sóng.', dieu: 'Phải bấm thu trước khi dây đứt.', sicbo: 'Các mức tính theo cửa đang đặt; nổ hũ ra bộ ba 6, cần đặt bộ ba.',
   };
   for (const id of CA) GHICHU[id] = GHICHU.luoi;
 

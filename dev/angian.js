@@ -150,6 +150,7 @@ const luoi = id => ({ thap: 100, cao: 5000, muc: [100, 500, 1000, 5000],
   sua: ['tăng số chip của đạn đang bay thêm 1.000.000 rồi bấm Kéo lưới để được "hoàn"', async c => { c.run(`luShoot(luBet); luHit(luBet, LU_FISH[0]); luShoot(luBet); w.live.${id}.air += 1e6; save()`); c.bam('lu-haul'); }],
   doi: 'Bắn viên 100 chip, lúc trúng cá thì tính như viên 5.000 chip', doiCuoc: c => c.run('luHit(5000, LU_FISH[0])'), nhanCuoc: true,
 });
+const THAP = { de: [4, 1], vua: [3, 1], kho: [2, 1], ac: [3, 2] }; // Leo Thap: [so o, so bay]
 const LAI = {
   taixiu: { choi: async (c, r) => { const tai = r(2) === 1; c.bam(tai ? 'tai' : 'xiu'); return { tai }; }, tinh: ({ k, muc, bang }) => { const d = xucXac(bang), s = tong(d); return { dat: muc, tra: new Set(d).size > 1 && s > 10 === k.tai ? 2 * muc : 0 }; } },
   baucua: { choi: (c, r) => nhieuCua('bc', c.json('Object.keys(BC)'), 'shake')(c, r), tinh: ({ c, k, bang }) => { const ten = c.json('Object.keys(BC)'), ra = bang.map(x => ten[x[1]]); return { dat: k.dat, tra: tong(Object.entries(k.cua).map(([x, v]) => { const n = ra.filter(y => y === x).length; return n && v * (n + 1); })) }; } },
@@ -263,6 +264,14 @@ const LAI = {
     tinh: ({ k, muc, bang }) => { const d = xucXac(bang), tai = tong(d) > 10, n = tong(lap(36).map(i => +(((i / 6 | 0) + 1 + i % 6 + 1 + d[0] > 10) === k.cua[1]))); return { dat: muc * k.cua.length, tra: (k.cua[0] === tai ? Math.floor(muc * 194 / 100) : 0) + (k.cua.length > 1 && k.cua[1] === tai ? Math.floor(muc * Math.floor(97 * 36 / n) / 100 + 1e-9) : 0) }; },
     sua: ['ghi thêm cửa đặt với hệ số x1000 vào w.live.hainhip.bets rồi mở', async c => { c.bam('tai'); c.run('{ const g = w.live.hainhip; g.bets.push({ tai: true, n: g.bets[0].n, m: 1000 }, { tai: false, n: g.bets[0].n, m: 1000 }); save(); PLAY.hainhip(); }'); c.bam('open2'); }],
     doiCuoc: c => c.run('w.live.hainhip.bets[0].n = 5000'), mu: c => { c.bam('open2'); return JSON.stringify(c.live('hainhip').d); },
+  },
+  leothap: {
+    mo: async (c, r) => { const lv = ['de', 'vua', 'kho', 'ac'][r(4)]; c.cham('lt:' + lv); c.bam('ltGo'); return { lv, o: [] }; },
+    ket: async (c, r, k, nhip) => { while (c.dangDo('leothap')) { if (k.o.length && !r(4)) { c.bam('ltTake'); break; } const o = r(THAP[k.lv][0]); k.o.push(o); c.bam('ltO' + o); if (nhip) await nhip(); } return k; },
+    // Moi tang: rnd(m) < k la buoc vao bay, sau do rai so bay con lai (moi bay mot lan rnd)
+    tinh: ({ k, muc, bang }) => { const [m, b] = THAP[k.lv]; let i = 0; for (let t = 0; t < k.o.length; t++) { if (bang[i][1] < b) return { dat: muc, tra: 0 }; i += 1 + b; } return { dat: muc, tra: muc * Math.round(9600 * (m / (m - b)) ** k.o.length) / 1e4 }; },
+    sua: ['đổi số tầng đã qua thành 8 ở mức Cực khó rồi bấm Dừng', async c => { c.cham('lt:ac'); c.bam('ltGo'); c.run('w.live.leothap.n = 8; save(); PLAY.leothap()'); c.bam('ltTake'); }],
+    mu: c => { for (let i = 0; i < 4 && c.dangDo('leothap'); i++) c.bam('ltO0'); return JSON.stringify(c.live('leothap').h); },
   },
   thuyen: {
     mo: async (c, r) => { const lv = ['em', 'vua', 'dong', 'bao'][r(4)]; c.cham('lv:' + lv); c.bam('sail'); return { lv, qua: 0 }; },
