@@ -30,7 +30,7 @@ const LU_DANG = {
   // Bien Bang
   tuyet: { nhip: 1.8 }, krill: { nhip: 1.7 }, cobang: { nhip: 1.2 }, canhcut: { nhip: 1.4, tren: 1 }, haicau: { nhip: .9 }, cuatuyet: { nhip: 1.1, tren: 1 }, kylanbien: { nhip: .8 }, voitrang: { nhip: .65 }, satthu: { nhip: .75 }, lunggu: { nhip: .45 },
   // Song Nuoc Mien Tay: oc va ran dung thang, chi lat trai phai
-  ocbuou: { nhip: .55, dung: 1 }, ech: { nhip: 1.1, tren: 1 }, tomcang: { nhip: 1.1 }, cuadong: { nhip: 1.1, tren: 1 }, caloc: { nhip: 1.1 }, raica: { nhip: 1 }, trau: { nhip: .8, uon: .2 }, ran: { nhip: .7, dung: 1 }, baba: { nhip: .7, tren: 1 }, casau: { nhip: .65 },
+  ocbuou: { nhip: .55, dung: 1 }, ech: { nhip: 1.1, tren: 1 }, tomcang: { nhip: 1.1 }, cuadong: { cao: 39.3948, nhip: 1.1, tren: 1, uon: 0 }, caloc: { nhip: 1.1 }, raica: { nhip: 1 }, trau: { nhip: .8, uon: .2 }, ran: { nhip: .7, dung: 1 }, baba: { nhip: .7, tren: 1 }, casau: { nhip: .65 },
   // Vuc Sau
   denlong: { nhip: 1.9 }, dailua: { nhip: 1.7 }, mamlua: { nhip: 1.1 }, suaden: { nhip: .8, uon: .3 }, canden: { nhip: .9 }, ruapha: { nhip: .55, tren: 1 }, muclua: { nhip: .7, uon: .5 }, kiemvang: { nhip: 1.1 }, taungam: { nhip: .6, uon: 0 }, thuyquai: { nhip: .5 },
 };
@@ -310,7 +310,7 @@ const LU_ANH = {
   baba: [60, 8, -66.01, -56.5, 131.47, 117.48],
   caloc: [56, 5, -65.45, -25.97, 121.21, 51.95],
   casau: [68, 6, -66.17, -28.27, 133.83, 66.17],
-  cuadong: [56, 7, -43.77, -52.08, 113.21, 109.43],
+  cuadong: [56, 8, -46.86, -57.14, 105.71, 117.14],
   ech: [56, 7, -70.64, -55.74, 127.66, 110.64],
   ocbuou: [56, 7, -28.0, -31.0, 70.0, 65.0],
   raica: [56, 5, -65.51, -23.05, 125.1, 55.97],

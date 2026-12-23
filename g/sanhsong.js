@@ -89,8 +89,28 @@ function ssBan(s, sang, toi) {
 
 // ---- La bai ----
 const SS_LA = {};
+// Ten co dau * : bo bai moi dung trong tro (bnLa, g/ban.js; lung va J Q K: longho_bai.py)
+function ssLaMoi(ten) {
+  const lung = ten === '*lung', r = ten.slice(1, -1), ch = 'scdh'.indexOf(ten.slice(-1)), hinh = !lung && 'JQK'.includes(r);
+  const im = lung || hinh ? ssImg('longho/' + (lung ? 'lung' : r.toLowerCase() + (ch > 1 ? 'do' : 'den'))) : null;
+  const e = document.createElement('canvas'); e.width = 200; e.height = 280;
+  const c = e.getContext('2d');
+  if (lung && im) { c.drawImage(im, 0, 0, 200, 280); return SS_LA[ten] = e; }
+  const g = c.createLinearGradient(0, 0, 200, 280); g.addColorStop(0, lung ? '#8a3418' : '#fffefa'); g.addColorStop(1, lung ? '#4a1808' : '#eee6d4');
+  ssGocTron(c, 2, 2, 196, 276, 17); c.fillStyle = g; c.fill(); c.strokeStyle = '#b8964a'; c.lineWidth = 3; c.stroke();
+  if (lung) return e;
+  c.scale(200 / 63, 280 / 88); c.fillStyle = ch > 1 ? '#d2141f' : '#15151c';
+  c.font = `700 ${r === '10' ? 34 : 38}px 'Baloo 2',sans-serif`; c.textAlign = 'left'; c.textBaseline = 'alphabetic';
+  c.fillText(r, 4, 34, r === '10' ? 38 : undefined);
+  const nut = new Path2D(BN_CHAT[ch]);
+  const ve = (x, y, k) => { c.save(); c.translate(x, y); c.scale(k, k); c.fill(nut); c.restore(); };
+  ve(45, 6, .58);
+  if (!hinh) ve(11.5, 41, 1.68); else if (im) c.drawImage(im, 5, 35, 53, 53); else return e;
+  return SS_LA[ten] = e;
+}
 function ssLa(ten) {
   if (SS_LA[ten]) return SS_LA[ten];
+  if (ten[0] === '*') return ssLaMoi(ten);
   const e = document.createElement('canvas'); e.width = 200; e.height = 280;
   const c = e.getContext('2d');
   ssGocTron(c, 3, 3, 194, 274, 18);
@@ -115,7 +135,7 @@ function ssVeLa(c, ten, x, y, h, rot = 0, lat = 1, sang = 0) {
   const w = h * 5 / 7, k = Math.max(.04, Math.abs(Math.cos(lat * Math.PI))), nang = Math.sin(lat * Math.PI);
   c.save(); c.translate(x, y - nang * h * .12); c.rotate(rot); c.scale(k, 1 + nang * .06);
   c.fillStyle = '#0005'; ssGocTron(c, -w / 2 + h * .03, -h / 2 + h * (.05 + nang * .1), w, h, h * .06); c.fill();
-  c.drawImage(ssLa(lat > .5 ? ten : 'lung'), -w / 2, -h / 2, w, h);
+  c.drawImage(ssLa(lat > .5 ? ten : ten[0] === '*' ? '*lung' : 'lung'), -w / 2, -h / 2, w, h);
   if (sang > 0) { c.strokeStyle = `rgba(255,214,80,${sang})`; c.lineWidth = h * .05; ssGocTron(c, -w / 2, -h / 2, w, h, h * .07); c.stroke(); }
   c.restore();
 }
@@ -171,17 +191,36 @@ function ssPhom(s) {
   ssBay(c, moi, boc, [x + 3 * h * (s.rong ? .55 : .37), s.H * (s.rong ? .8 : .7) + h * .14 - ssEm(ssTron(v, 1.9, .25)) * (1 - ssTron(v, 3.2, .3)) * h * .1], h, ssTron(v, .5, .45), ssTron(v, .75, .3), .27);
   if (v > 2.2 && v < 3) ssNo(c, x, s.H * (s.rong ? .65 : .58), h * .9, (v - 2.2) / .8, 7);
 }
-function ssPoker(s) {
-  ssBan(s, '#7a1230', '#21030d'); ssNha(s);
-  const c = s.c, { h, bo, w, x } = ssCho(s), T = 4.4, v = s.t % T, thu = ssEm(ssTron(v, T - .5, .5));
-  ['10s', 'Js', 'Qs', 'Ks', 'As'].forEach((la, i) => {
-    const d = i - 2, p = ssTron(v, .15 + i * .14, .32), lat = ssTron(v, 1 + i * .34, .28), sang = v > 2.9 ? .5 + .5 * Math.sin(v * 12) : 0;
-    const den = [x + d * h * (s.rong ? .78 : .57), s.H * .5 + (s.rong ? 0 : d * d * h * .03) - (sang ? h * .06 : 0) + Math.sin(s.t * 4 + i) * h * .012];
-    ssBay(c, la, bo, [ssLon(den[0], bo[0], thu), ssLon(den[1], bo[1], thu)], h, p, lat * (1 - thu), d * .08, sang);
+const SS_PK = ['*10s', '*Js', '*Qs', '*Ks', '*As'], SS_PKTAM = ['*4h', '*9d', '*Kc', '*7s', '*2h', '*Qd', '*Ac', '*5d'];
+function ssPoker(s) { // go mun, khay 5 o cuon roi dung, la thang bung quat giua man nhu trong tro
+  ssCanh(s, 'poker/go', .05);
+  const c = s.c, T = 5, v = s.t % T, n = Math.floor(s.t / T);
+  const tw = s.rong ? Math.min(s.B.w * .86, s.H * 2.4) : s.W * 1.02, th = tw * .34, cx = s.cx, ty = s.H * (s.rong ? .6 : .57), ch = th * .6656, cw = tw * .162;
+  const quat = ssEm(ssTron(v, 2.3, .4)) * (1 - ssEm(ssTron(v, T - .45, .4)));
+  ssSang(c, cx, s.H * .1, s.u * .9, '#ffb860', .28);
+  if (quat > 0) { // tia sang sau quat bai
+    const r = s.u * .75, y = s.H * .36;
+    c.save(); c.translate(cx, y); c.rotate(s.t * .5); c.globalCompositeOperation = 'lighter'; c.fillStyle = `rgba(255,190,80,${.16 * quat})`;
+    for (let i = 0; i < 14; i++) { c.rotate(6.283 / 14); c.beginPath(); c.moveTo(0, 0); c.arc(0, 0, r, -.09, .09); c.fill(); }
+    c.restore(); ssSang(c, cx, y, r * .8, '#ffb632', .55 * quat);
+  }
+  ssAnh(c, 'poker/khay', cx, ty, th);
+  const qh = s.rong ? s.H * .44 : s.u * .4;
+  SS_PK.forEach((la, i) => {
+    const x = cx - tw / 2 + tw * (.144 + .178 * i), dung = .55 + i * .2;
+    if (v < dung) { // cot dang cuon
+      const p = s.t * 11 + i * .37, goc = Math.floor(p), du = p - goc;
+      c.save(); ssGocTron(c, x - cw / 2, ty - ch / 2, cw, ch, cw * .1); c.clip();
+      for (let k = -1; k < 2; k++) ssVeLa(c, SS_PKTAM[(goc - k + i * 3) % 8], x, ty + (k + du) * ch, ch, 0, 1);
+      c.restore(); return;
+    }
+    const nhun = Math.sin((v - dung) * 26) * Math.exp(-(v - dung) * 9) * ch * .12, d = i - 2, g = d * .24, R = qh * 1.45;
+    const fx = cx + Math.sin(g) * R, fy = s.H * .38 + (1 - Math.cos(g)) * R;
+    const thang = v > 1.6 ? ssEm(ssTron(v, 1.6, .2)) * (1 - ssEm(ssTron(v, T - .45, .4))) : 0;
+    ssVeLa(c, la, ssLon(x, fx, quat), ssLon(ty + nhun - thang * ch * .09, fy, quat), ssLon(ch, qh, quat), g * quat, 1, thang * (.65 + .35 * Math.sin(s.t * 12)));
   });
-  ssChipBay(s, [x - w * .42, s.H * .9], [x - w * .1, s.H * .72], 2.2);
-  ssChipBay(s, [x + w * .42, s.H * .9], [x + w * .12, s.H * .72], 2.2, 1.1);
-  if (v > 2.9) ssNo(c, x, s.H * .46, h * 1.2, (v - 2.9) / 1, 11, 14);
+  ssChipBay(s, [cx - s.u * .42, s.H * .95], [cx - s.u * .18, ty + th * .55], 2.5);
+  if (v > 2.6 && v < 3.8) ssNo(c, cx, s.H * .34, s.u * .55, (v - 2.6) / 1.2, n, 14);
 }
 function ssXiDach(s) {
   ssBan(s, '#0f6b3c', '#04200f'); ssNha(s);
@@ -206,20 +245,24 @@ function ssBaccarat(s) {
   if (v > 2.4) ssNo(c, x + (thang ? 1 : -1) * h * (s.rong ? 1.05 : .72), s.H * .52, h, (v - 2.4) / .9, 9);
   ssChipBay(s, [x, s.H * .98], [x + (thang ? 1 : -1) * w * .25, s.H * .76], 4, 2);
 }
-function ssCaoThap(s) {
-  ssBan(s, '#2a2580', '#090726'); ssNha(s);
-  const c = s.c, { h, bo, x } = ssCho(s), T = 1.8, n = Math.floor(s.t / T), v = s.t % T, day = ['7h', 'Ks', '4c', '10d', '2s', 'Qh', '5d', 'As'];
-  const H = h * 1.55, y = s.H * (s.rong ? .5 : .5), truoc = day[n % day.length], sau = day[(n + 1) % day.length], cao = (n + 1) % 2 === 0;
-  const e = ssEm(ssTron(v, 1.35, .4));
-  ssVeLa(c, truoc, ssLon(x - H * .34, x - H * 1.1, e), y, H * (1 - e * .25), -.04 - e * .2, 1);
-  ssBay(c, sau, bo, [ssLon(x + H * .42, x - H * .34, e), y], H, ssTron(v, 0, .35), ssTron(v, .55, .3), .04 * (1 - e), v > .85 ? .8 : 0);
-  if (v > .85 && v < 1.6) ssNo(c, x + H * .42, y, H * .6, (v - .85) / .75, n);
-  for (const len of [1, -1]) {
-    const bat = v > .85 && (len > 0) === cao, p = bat ? 1.25 + .15 * Math.sin(s.t * 16) : 1, ax = x + len * H * (s.rong ? 1.3 : .2), ay = s.rong ? y : y - len * H * .66, r = H * .14 * p;
-    if (bat) ssSang(c, ax, ay, r * 3, len > 0 ? '#35ff8a' : '#ff4a5a', .8);
-    c.fillStyle = len > 0 ? '#1fc46a' : '#e0304a'; c.strokeStyle = '#ffe39a'; c.lineWidth = H * .016;
-    c.beginPath(); c.moveTo(ax, ay - len * r); c.lineTo(ax + r, ay); c.lineTo(ax + r * .4, ay); c.lineTo(ax + r * .4, ay + len * r); c.lineTo(ax - r * .4, ay + len * r); c.lineTo(ax - r * .4, ay); c.lineTo(ax - r, ay); c.closePath(); c.fill(); c.stroke();
+function ssCaoThap(s) { // la bai giua, nut Thap trai, nut Cao phai nhu trong tro
+  ssCanh(s, 'caothap/nen', .3);
+  const c = s.c, T = 2.2, n = Math.floor(s.t / T), v = s.t % T, day = ['*7h', '*Ks', '*4c', '*10d', '*2s', '*Qh', '*5d', '*As'], BAC = [7, 13, 4, 10, 2, 12, 5, 14];
+  const d = s.rong ? s.H * .95 : Math.min(s.H, s.W / 1.9), H = d * .6, x = s.cx, y = s.H * .42;
+  const truoc = day[n % 8], sau = day[(n + 1) % 8], cao = BAC[(n + 1) % 8] > BAC[n % 8], e = ssEm(ssTron(v, 1.75, .4)), biet = v > 1.05 && v < 1.95;
+  ssSang(c, x, y, H * .9, biet ? cao ? '#ffb13c' : '#3f9bff' : '#b08cff', biet ? .65 : .3);
+  for (const len of [-1, 1]) { // nut: phai = Cao, trai = Thap
+    const bat = biet && (len > 0) === cao, lui = biet && !bat, nhip = bat ? 1.1 + .06 * Math.sin(s.t * 16) : 1 + .025 * Math.sin(s.t * 5 + len);
+    const nx = x + len * d * (s.rong ? .68 : .6), ny = y + d * .05, nh = d * .36 * nhip;
+    if (bat) ssSang(c, nx, ny, nh * 1.1, len > 0 ? '#ffc040' : '#50b0ff', .9);
+    ssAnh(c, len > 0 ? 'caothap/nut_cao' : 'caothap/nut_thap', nx, ny, nh, 0, 1, 1, lui ? .45 : 1);
+    c.save(); c.globalAlpha = lui ? .45 : 1; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = `800 ${nh * .24}px 'Paytone One',sans-serif`; c.lineJoin = 'round';
+    c.strokeStyle = '#1a0a02'; c.lineWidth = nh * .05; c.strokeText(len > 0 ? 'CAO' : 'THẤP', nx, ny + nh * .25); c.fillStyle = '#fff6da'; c.fillText(len > 0 ? 'CAO' : 'THẤP', nx, ny + nh * .25); c.restore();
   }
+  for (let i = 3; i > 0; i--) ssVeLa(c, '*lung', x + i * d * .012, y - i * d * .012, H, 0, 0);
+  ssVeLa(c, truoc, x - e * d * .2, y + e * d * .1, H * (1 - e * .4), -e * .25, 1);
+  ssBay(c, sau, [x + d * .04, y - d * .04], [x, y], H, ssTron(v, .25, .35), ssTron(v, .75, .3), 0, biet ? .85 : 0);
+  if (v > 1.05 && v < 1.8) ssNo(c, x, y, H * .7, (v - 1.05) / .75, n);
 }
 
 // ---- Xuc xac: khoi lap phuong that, moi mat mot hinh ----
@@ -323,11 +366,11 @@ function ssXocDia(s) {
     const p = ssTron(v, 1.3, .35);
     [[-.32, -.02], [.3, -.1], [.06, .2], [-.08, -.2]].forEach(([dx, dy], i) => {
       const do1 = ssNgau(n * 4 + i) > .5, nay = Math.abs(Math.sin(p * 9.4)) * (1 - p) * r * .3;
-      ssAnh(c, do1 ? 'trong/dongdo' : 'trong/dongtrang', x + dx * r, y + dy * r - nay, r * .36, 0, 1, .62);
+      ssAnh(c, do1 ? 'xocdia/quando' : 'xocdia/quantrang', x + dx * r, y + dy * r - nay, r * .42, 0, 1, .66);
     });
   }, 'taixiu/bat');
   if (v > 2 && v < 3.4) ssNo(c, x, y - r * .2, r, (v - 2) / 1.4, n, 10);
-  for (const d of [-1, 1]) for (let i = 0; i < 2; i++) { const a = s.t * 2 + i * 3 + d; ssAnh(c, i ? 'trong/dongdo' : 'trong/dongtrang', x + d * r * (s.rong ? 2 + i * .8 : 1.05), s.H * (.2 + i * .2) + Math.sin(a) * r * .15, r * .3, 0, Math.cos(a * 1.7), 1); }
+  for (const d of [-1, 1]) for (let i = 0; i < 2; i++) { const a = s.t * 2 + i * 3 + d; ssAnh(c, i ? 'xocdia/quando' : 'xocdia/quantrang', x + d * r * (s.rong ? 2 + i * .8 : 1.05), s.H * (.2 + i * .2) + Math.sin(a) * r * .15, r * .3, 0, Math.cos(a * 1.7), 1); }
 }
 
 // ---- Cuon quay ----
@@ -620,32 +663,41 @@ function ssKeno(s) {
   }
   if (p > .7) ssNo(c, tx, ty, br * 2.4, (p - .7) / .3, k, 6);
 }
-function ssThaBi(s) {
-  ssCanh(s, 'thabi/nen', .5);
-  const c = s.c, w = s.rong ? s.H * 1.5 : s.u * .9, x = s.rong ? s.B.x + s.B.w * .52 : s.cx, top = s.H * .07, cao = s.H * (s.rong ? .72 : .66), H = 7, b = w / 9, dy = cao / (H + .6);
-  const nay = {};
-  const vien = [];
-  for (let i = 0; i < 7; i++) {
-    const T = 2.3, p = (s.t / T + i / 7) % 1, v = p * (H + 1.4), hang = Math.floor(v), du = v - hang, hat = Math.floor(s.t / T + i / 7) * 13 + i;
-    let lech = 0; for (let q = 0; q < Math.min(hang, H); q++) lech += ssNgau(hat + q) > .5 ? .5 : -.5;
-    const toi = hang < H ? ssNgau(hat + hang) > .5 ? .5 : -.5 : 0;
-    const bx = x + (lech + toi * du) * b, by = top + Math.min(v, H + .7) * dy - (hang > 0 && hang <= H ? Math.sin(du * Math.PI) * dy * .42 : 0);
-    if (hang > 0 && hang <= H && du < .3) nay[`${hang},${Math.round((lech + (hang - 1) / 2) * 1)}`] = 1 - du / .3;
-    vien.push([bx, by, hang > H ? du : 0, Math.round(lech + 4)]);
+function ssThaBi(s) { // bang dem, chot sao, bi thuy tinh: cung toa do 280x226 nhu trong tro
+  const k = s.rong ? s.H * .9 / 226 : Math.min(s.W * 1.04 / 280, s.H * .8 / 226), x0 = s.cx - 140 * k, y0 = s.H * (s.rong ? .05 : .02);
+  const he = TB.vua[1], oTen = m => m < 1 ? 'o_lam' : m < 3 ? 'o_vang' : m < 10 ? 'o_cam' : 'o_do', X = (r, i) => 140 + (i - r / 2) * 30, Y = r => 18 + r * 22;
+  const c = s.c, ve = (p, x, y, w, h = w) => { const i = ssImg(p); if (i) c.drawImage(i, x0 + x * k, y0 + y * k, w * k, h * k); };
+  ssCanh(s, 'thabi/nen', .55);
+  c.fillStyle = '#05060f'; ssGocTron(c, x0 + 2 * k, y0 + 2 * k, 276 * k, 222 * k, 10 * k); c.fill();
+  ve('thabi/bang', 0, 0, 280, 226);
+  for (let r = 0; r < 8; r++) for (let i = 0; i <= r; i++) ve('thabi/chot', X(r, i) - 10, Y(r) - 10, 20);
+  const bi = [], trung = {};
+  for (let q = 0; q < 4; q++) { // bon vien lech nhip, moi vien mot duong roi theo hat
+    const T = 2.2, u = s.t / T + q / 4, hat = Math.floor(u) * 13 + q * 31, v = (u % 1) * 10;
+    const re = [0]; for (let r = 0; r < 8; r++) re.push(re[r] + (ssNgau(hat + r) > .5 ? 1 : 0));
+    const diem = t => {
+      if (t < 1) return [140, 9 * Math.max(.1, t)];
+      const i = Math.min(7, Math.floor(t - 1)), f = Math.min(1, t - 1 - i), ax = X(i, re[i]), bx = X(i + 1, re[i + 1]);
+      return [ax + (bx - ax) * f, ssLon(Y(i) - 9, i === 7 ? 196 : Y(i + 1) - 9, f * f) - 30 * f * (1 - f)];
+    };
+    if (v < 9) {
+      bi.push([0, 1, 2, 3, 4].map(j => diem(Math.max(0, v - j * .16))));
+      const i = Math.floor(v - 1); if (i >= 0 && v - 1 - i < .5) ve('thabi/chotsang', X(i, re[i]) - 14, Y(i) - 14, 28);
+    } else trung[re[8]] = Math.max(trung[re[8]] || 0, 10 - v);
   }
-  for (let r = 1; r <= H; r++) for (let j = 0; j <= r; j++) {
-    const px = x + (j - r / 2) * b, py = top + r * dy + b * .2, sang = nay[`${r},${Math.round(j - r / 2 + (r - 1) / 2)}`] || 0;
-    if (sang) ssSang(c, px, py, b * .7, '#ffe080', sang);
-    c.fillStyle = sang > .4 ? '#fff6c0' : '#f0d490'; c.beginPath(); c.arc(px, py, b * .11 * (1 + sang * .5), 0, 7); c.fill();
-  }
-  const he = [20, 8, 3, 1.5, .5, 1.5, 3, 8, 20], mau = ['#ff2e56', '#ff5a2e', '#ff9a1e', '#ffc41e', '#e8d030'];
-  he.forEach((h, i) => {
-    const trung = vien.reduce((m, v) => v[3] === i && v[2] > 0 ? Math.max(m, 1 - v[2]) : m, 0), px = x + (i - 4) * b, py = top + (H + .85) * dy + trung * b * .2;
-    c.fillStyle = mau[Math.min(i, 8 - i)]; ssGocTron(c, px - b * .46, py, b * .92, b * .7, b * .15); c.fill();
-    if (trung) ssSang(c, px, py + b * .3, b, '#fff0a0', trung);
-    c.fillStyle = '#2a0610'; c.font = `800 ${b * .32}px sans-serif`; c.textAlign = 'center'; c.fillText('x' + h, px, py + b * .47);
+  he.forEach((m, i) => {
+    const t = trung[i] || 0, x = X(8, i), y = 198 + Math.sin(ssK(1 - t) * Math.PI) * (t ? 4 : 0);
+    if (t && m >= 1) { const g = c.createLinearGradient(0, y0 + 198 * k, 0, y0 + 100 * k); g.addColorStop(0, `rgba(255,220,130,${.75 * t})`); g.addColorStop(1, 'rgba(255,180,60,0)'); c.fillStyle = g; c.fillRect(x0 + (x - 14) * k, y0 + 100 * k, 28 * k, 98 * k); }
+    ve('thabi/' + oTen(m), x - 14, y, 28, 22);
+    if (t) ssSang(c, x0 + x * k, y0 + (y + 11) * k, 26 * k, '#fff0a0', t);
+    c.font = `800 ${13 * k}px 'Baloo 2',sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#fff'; c.strokeStyle = '#0a0712'; c.lineWidth = 2.2 * k;
+    c.strokeText('x' + m, x0 + x * k, y0 + (y + 11.5) * k); c.fillText('x' + m, x0 + x * k, y0 + (y + 11.5) * k);
   });
-  vien.forEach(([bx, by, roi]) => { if (roi < .6) { ssSang(c, bx, by, b * .6, '#ff7040', .6); ssBong(c, bx, by, b * .27, '#ff5020', null); } });
+  for (const vet of bi) {
+    for (let j = 4; j > 0; j--) { c.fillStyle = `rgba(95,224,255,${.5 - j * .09})`; c.beginPath(); c.arc(x0 + vet[j][0] * k, y0 + vet[j][1] * k, (8 - j) * k, 0, 7); c.fill(); }
+    const [x, y] = vet[0];
+    ssSang(c, x0 + x * k, y0 + y * k, 20 * k, '#35d8ff', .7); ve('thabi/bi', x - 14, y - 14, 28);
+  }
 }
 function ssSong(c, s, y, a, dai, toc, mau) {
   c.beginPath(); c.moveTo(0, s.H);
@@ -719,7 +771,35 @@ function ssTiaSet(c, x0, y0, x1, y1, hat, lech, mau, day) { // tia set ngoan ngo
   for (let q = 1; q < 7; q++) { const p = q / 7; c.lineTo(x0 + (x1 - x0) * p + (ssNgau(hat + q) - .5) * lech, y0 + (y1 - y0) * p + (ssNgau(hat + q * 7) - .5) * lech); }
   c.lineTo(x1, y1); c.strokeStyle = mau; c.lineWidth = day; c.stroke();
 }
+function ssDauThu(s) { // o sanh: rong vang ben trai, ho bac ben phai, mat sang luan phien, gam vao nhau roi lat bai
+  ssCanh(s, 'longho/nen', .42);
+  const c = s.c, u = s.u, T = 3.2, v = s.t % T, n = Math.floor(s.t / T);
+  const lao = v < 1.5 ? -.35 * ssEm(ssTron(v, 1, .5)) : ssLon(-.35, 1, ssEm(ssTron(v, 1.5, .16))) * (1 - ssEm(ssTron(v, 2.2, .6))), cham = ssTron(v, 1.66, .8), tan = 1 - cham;
+  const h = u * .57 * (1 + .09 * Math.max(0, lao)), y = s.H * .39, rung = cham > 0 && cham < .5 ? (1 - cham * 2) * u * .014 : 0;
+  c.save(); c.translate(Math.sin(s.t * 91) * rung, Math.cos(s.t * 77) * rung);
+  ssSang(c, s.cx - u * .24, y, u * .5, '#ffa020', .38 + .1 * Math.sin(s.t * 5));
+  ssSang(c, s.cx + u * .24, y, u * .5, '#30c8ff', .38 + .1 * Math.cos(s.t * 5.6));
+  [['longho/daurong', 'longho/matrong', -1, 0], ['longho/dauho', 'longho/matho', 1, 1.6]].forEach(([dau, mat, ben, tre]) => {
+    const x = s.cx + ben * u * (.245 - .055 * lao), dy = y + Math.sin(s.t * 2.4 + tre) * u * .012;
+    ssAnh(c, dau, x, dy, h, -ben * .05 * lao);
+    const sang = cham > 0 && cham < .8 ? 1 : Math.max(0, Math.sin(s.t * 1.96 + tre * 1.96)) * .85;
+    c.save(); c.globalCompositeOperation = 'screen'; ssAnh(c, mat, x, dy, h, -ben * .05 * lao, 1, 1, sang);
+    ssAnh(c, mat, x, dy, h, -ben * .05 * lao, 1, 1, sang * .7); c.restore();
+  });
+  if (cham > 0 && cham < 1) {
+    ssSang(c, s.cx, y, u * (.16 + .3 * cham), '#fff2c0', .7 * tan ** 2);
+    c.save(); c.globalCompositeOperation = 'lighter';
+    c.strokeStyle = `rgba(255,236,200,${.8 * tan * tan})`; c.lineWidth = u * .02 * tan + .5; c.beginPath(); c.arc(s.cx, y, u * .5 * (1 - tan ** 3), 0, 7); c.stroke();
+    if (cham < .35) for (let j = 0; j < 6; j++) { const g = j * 1.047 + .4; ssTiaSet(c, s.cx, y, s.cx + Math.cos(g) * u * .36, y + Math.sin(g) * u * .3, Math.floor(s.t * 18) * 7 + j * 19, u * .08, j % 2 ? '#a8f4ff' : '#fff0c0', 1.6); }
+    c.restore();
+    ssNo(c, s.cx, y, u * .3, cham, n, 9);
+  }
+  c.restore();
+  const lh = u * .24, ly = s.H * .7, ra = ssEm(ssTron(v, T - .4, .4)), la = [['*Ks', '*9h'], ['*4d', '*Qs'], ['*Jh', '*7c']][n % 3];
+  [-1, 1].forEach((ben, i) => ssBay(c, la[i], [s.cx, s.H + lh], [s.cx + ben * u * .11, ly + ra * s.H * .4], lh, ssTron(v, .15 + i * .15, .35), ssTron(v, .8 + i * .45, .3), ben * .09, v > 1.7 && !i ? .7 : 0));
+}
 function ssLongHo(s) {
+  if (!s.rong) return ssDauThu(s);
   ssCanh(s, 'longho/nen', .48);
   const c = s.c, R = SS_RH, p = (s.t / R.T) % 1, k = Math.floor(p * R.n + 1e-6) % R.n;
   [0, 1, 2].forEach(d => ssImg(`longho/chien${d}`));
@@ -832,7 +912,7 @@ if (typeof document !== 'undefined' && 'IntersectionObserver' in window) {
       // may yeu: chia doi so o moi khung cho khoi giat
       if (nang > 1 && !s.rong && s.W && (i + khung) % nang) return;
       // canh chay theo dai khung dung san: chi ve lai khi sang khung moi (do nang may)
-      if (s.id === 'longho' && !dung) { const k = Math.floor((ms / 1000 + s.lech) * SS_RH.n / SS_RH.T); if (k === s.khung && s.moi === ssMoi) return; s.khung = k; }
+      if (s.id === 'longho' && s.rong && !dung) { const k = Math.floor((ms / 1000 + s.lech) * SS_RH.n / SS_RH.T); if (k === s.khung && s.moi === ssMoi) return; s.khung = k; }
       const W = s.cv.clientWidth, H = s.cv.clientHeight;
       if (!W || !H) return;
       if (s.W !== W || s.H !== H) { s.W = W; s.H = H; s.cv.width = Math.round(W * dpr); s.cv.height = Math.round(H * dpr); }
