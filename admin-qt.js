@@ -65,7 +65,7 @@ const QT = (() => {
     tl = await api('qt/tile'); doi = {};
     return `<div class="head"><h2>Tỉ lệ trả thưởng</h2></div><p class="luu-y">Mức trả là phần chip trung bình trả lại trên 100 chip đặt. Mức áp chung cho mọi người chơi, không theo người, số dư hay thắng thua. Bảng trả thưởng trong trò tự đổi theo. Ván đang dở giữ mức lúc bắt đầu, người đang mở trò thấy mức mới khi mở lại.</p>
       <form class="loc" data-moitro><label>Mức cho mọi trò (%)<input name="m" type="number" min="${tl.gioiHan.min}" max="${tl.gioiHan.max}" step="${tl.gioiHan.buoc}" placeholder="${tl.gioiHan.min} đến ${tl.gioiHan.max}" required></label><button>Điền cho mọi trò</button><button type="button" data-qt="tlve">Mọi trò về mặc định</button></form>
-      ${table(['Trò', 'Đang chạy', 'Tỉ lệ thật', 'Mức mới (%)', ''], Object.keys(tl.bang).map(id => `<tr data-tro="${id}"><td><b>${esc(gameName(id))}</b>${tl.buoc?.includes?.(id) ? '<small>Trò nhiều bước: mức tính cho mỗi bước</small>' : ''}</td><td><span class="st ${tl.muc[id] ? 'live' : ''}">${muc(tl.muc[id])}</span></td><td>${khoangTi(tl.bang[id])}</td>
+      ${table(['Trò', 'Đang chạy', 'Tỉ lệ thật', 'Mức mới (%)', ''], Object.keys(tl.bang).map(id => `<tr data-tro="${id}"><td><b>${esc(gameName(id))}</b>${tl.buoc?.includes?.(id) ? '<small>Trò nhiều bước: mức tính cho mỗi bước</small>' : ''}${Object.keys(tl.muc).some(k => k.startsWith(`ca:${id}:`)) ? '<small>Có cá chỉnh riêng ở mục Cá bắn</small>' : ''}${tl.muc[`hu:${id}`]?.bat ? '<small>Đang bật hũ, xem mục Nổ hũ</small>' : ''}</td><td><span class="st ${tl.muc[id] ? 'live' : ''}">${muc(tl.muc[id])}</span></td><td>${khoangTi(tl.bang[id])}</td>
         <td><div class="muc"><input type="number" data-muc="${id}" aria-label="Mức mới của ${esc(gameName(id))}" min="${tl.gioiHan.min}" max="${tl.gioiHan.max}" step="${tl.gioiHan.buoc}" value="${tl.muc[id] ?? ''}" placeholder="Mặc định"></div><div class="xem" role="status"></div></td><td><button data-qt="tlxem" data-id="${id}">Xem trước</button> <button data-qt="tlmd" data-id="${id}">Mặc định</button></td></tr>`), '')}
       <div class="thanhluu" id="tlLuu" hidden><span></span><div class="acts"><button data-qt="tlbo">Bỏ thay đổi</button><button class="main" data-qt="tlluu">Xem lại và lưu</button></div></div>
       <h3>Trò không chỉnh được</h3>${table(['Trò', 'Lý do'], Object.entries(tl.khong).map(([id, l]) => `<tr><td><b>${esc(gameName(id))}</b><small>Không chỉnh được</small></td><td class="long">${esc(l)}</td></tr>`), '')}
@@ -87,6 +87,68 @@ const QT = (() => {
     mo(`<h2>Lưu mức trả mới</h2><p>Áp ngay cho mọi người chơi.</p>${table(['Trò', 'Đổi', 'Tỉ lệ thật sau khi đổi'], Object.keys(d).map(id => `<tr><td><b>${esc(gameName(id))}</b></td><td>${muc(tl.muc[id])} → <b>${muc(d[id])}</b></td><td>${khoangTi(b[id])}</td></tr>`), '')}<form id="tlf">${lyDo}<div class="acts"><button type="button" data-close>Hủy</button><button class="main">Lưu ${Object.keys(d).length} trò</button></div></form>`, true);
     gui($('tlf'), 'qt/tile', () => ({ doi: d }), () => { hop.close(); note('Đã lưu mức trả mới.'); return render(); });
   }
+
+  // ===== Ca ban va no hu =====
+  let tm = null, sua2 = {}, caTro = 'luoi'; // sua2: { khoa: gia tri moi hoac null = mac dinh } chua luu
+  const nay2 = k => k in sua2 ? sua2[k] : tm.muc[k] ?? null;
+  const dat2 = (k, v) => { if (JSON.stringify(v) === JSON.stringify(tm.muc[k] ?? null)) delete sua2[k]; else sua2[k] = v; const n = Object.keys(sua2).length; $('tmLuu').hidden = !n; $('tmLuu').querySelector('span').textContent = `${n} mục mới, chưa lưu`; };
+  const so4 = v => (+v).toLocaleString('vi-VN', { maximumFractionDigits: 4 });
+  const thanhLuu = '<div class="thanhluu" id="tmLuu" hidden><span></span><div class="acts"><button data-qt="tmbo">Bỏ thay đổi</button><button class="main" data-qt="tmluu">Xem lại và lưu</button></div></div>';
+  const tenKhoa = k => { const [loai, id, f] = k.split(':'); return loai === 'ca' ? `${gameName(id)}: ${tm.ca[id]?.ds.find(x => x.id === f)?.ten ?? f}` : `${gameName(id)}: nổ hũ`; };
+  const giaTri = (k, v) => v === null ? 'Mặc định' : k.startsWith('ca:') ? `chết ${so4(v / 1e4)}%` : `${v.bat ? 'Bật' : 'Tắt'}, 1/${num(v.n)}, x${num(v.x)}`;
+  const lichSu = loai => `<h3>Lịch sử đổi</h3>${table(['Lúc', 'Mục', 'Đổi', 'Ai, lý do'], tm.lichsu.filter(h => h.khoa.startsWith(loai)).slice(0, 60).map(h => `<tr><td class="nw">${when(h.at)}</td><td>${esc(tenKhoa(h.khoa))}</td><td>${giaTri(h.khoa, h.truoc)} → <b>${giaTri(h.khoa, h.sau)}</b></td><td>${esc(h.ai)}<small>${esc(h.lydo)}</small></td></tr>`), 'Chưa đổi lần nào.')}`;
+  const tai = async () => { tm = await api('qt/them'); sua2 = {}; };
+
+  // Anh ca: o dau tien cua bang khung hinh
+  const anhCa = f => { const k = Math.min(72 / f.rong, 48 / f.cao); return `<span class="caanh"><i style="width:${Math.round(f.rong * k)}px;height:${Math.round(f.cao * k)}px;background-image:url('${esc(f.anh)}');background-size:${f.cot * 100}% ${f.hang * 100}%"></i></span>`; };
+  const traCa = f => { const c = nay2(`ca:${caTro}:${f.id}`) ?? f.chung; return { c, tra: f.m * c / 1e6, sai: c !== f.chung && (c < f.min || c > f.max) }; };
+  const oTra = f => { const x = traCa(f); return `<b class="${x.sai ? 'am' : ''}">${pt(x.tra)}</b>${x.sai ? '<small class="am">Ngoài khoảng cho phép</small>' : ''}`; };
+  pages.ca = async () => {
+    await tai();
+    const v = tm.ca[caTro], [lo, hi] = tm.khoang;
+    return `<div class="head"><h2>Cá bắn</h2></div><p class="luu-y">Tỉ lệ chết là cơ hội một viên trúng cá bắt được con đó. Tỉ lệ trả = hệ số × tỉ lệ chết, phải nằm trong ${pt(lo, 0)} đến ${pt(hi, 0)}. Áp chung cho mọi người chơi, không theo người, số dư hay thắng thua. Bảng trong trò đổi theo; người đang mở trò thấy mức mới khi mở lại. Để trống là theo mức chung của trò ở mục Tỉ lệ trả thưởng.</p>
+      <div class="acts chontro" role="group" aria-label="Chọn trò bắn cá">${Object.entries(tm.ca).map(([id, x]) => `<button data-qt="catro" data-id="${id}" aria-pressed="${id === caTro}">${esc(x.ten)}</button>`).join('')}</div>
+      <div class="acts" style="justify-content:flex-start"><button data-qt="cave">Trả mặc định cả trò này</button></div>
+      ${table(['Cá', 'Hệ số', 'Chết mỗi viên (%)', 'Tỉ lệ trả', ''], v.ds.map(f => { const c = nay2(`ca:${caTro}:${f.id}`); return `<tr data-ca="${f.id}" class="${`ca:${caTro}:${f.id}` in sua2 ? 'doi' : ''}"><td><div class="caten">${anhCa(f)}<b>${esc(f.ten)}</b></div></td><td>x${f.m}</td>
+        <td><div class="muc"><input type="number" data-ca="${f.id}" aria-label="Tỉ lệ chết của ${esc(f.ten)}" step="0.0001" min="${f.min / 1e4}" max="${f.max / 1e4}" value="${c === null ? '' : c / 1e4}" placeholder="${+(f.chung / 1e4).toFixed(4)}"></div><small>${so4(f.min / 1e4)} đến ${so4(f.max / 1e4)}</small></td><td class="tra">${oTra(f)}</td><td><button data-qt="camd" data-id="${f.id}">Mặc định</button></td></tr>`; }), '')}
+      ${thanhLuu}${lichSu(`ca:${caTro}:`)}`;
+  };
+  function datCa(id, chu) {
+    const f = tm.ca[caTro].ds.find(x => x.id === id), k = `ca:${caTro}:${id}`, tr = document.querySelector(`tr[data-ca="${id}"]`), i = tr.querySelector('input');
+    if (i.value !== chu) i.value = chu;
+    dat2(k, chu === '' ? null : Math.round(+chu * 1e4));
+    tr.classList.toggle('doi', k in sua2); tr.querySelector('.tra').innerHTML = oTra(f);
+  }
+
+  const huCua = id => nay2(`hu:${id}`);
+  const oTong = id => {
+    const g = tm.hu[id], h = huCua(id), bat = h?.bat && h.n > 0 && h.x > 0, them = bat ? h.x / h.n : 0, [a, b] = g.goc.map(v => v + them), sai = bat && (a < tm.khoang[0] - 1e-9 || b > tm.khoang[1] + 1e-9);
+    const chu = (x, y) => y - x < .00005 ? pt(y) : `${pt(x)} đến ${pt(y)}`;
+    return `<b class="${sai ? 'am' : ''}">${chu(a, b)}</b><small>Trò gốc ${g.uoc ? 'ước tính ' : ''}${chu(...g.goc)}, ${bat ? `hũ +${pt(them, 3)}` : 'hũ đang tắt'}</small>${sai ? '<small class="am">Vượt khoảng cho phép, chưa lưu được</small>' : ''}`;
+  };
+  pages.hu = async () => {
+    await tai();
+    const [lo, hi] = tm.khoang;
+    return `<div class="head"><h2>Nổ hũ</h2></div><p class="luu-y">Mỗi ván chơi xong, máy rút ngẫu nhiên với cơ hội 1/N; trúng thì nhận thêm số lần mức đặt. Trò bắn cá tính theo mỗi mẻ lưới. Tổng tỉ lệ trả (trò gốc cộng hũ) phải nằm trong ${pt(lo, 0)} đến ${pt(hi, 0)}; muốn hũ to hơn thì hạ mức trả của trò trước. Áp chung cho mọi người chơi. Mặc định tắt. Luật trong trò tự ghi đúng cơ hội và mức thưởng.</p>
+      <p class="luu-y">Chưa áp hũ: bàn Casino Live và Tài Xỉu khi đăng nhập ở bản DEV (kết quả do máy chủ rút). Xì Dách, Tiến Lên, Phỏm không có tỉ lệ cố định nên mức trò gốc là ước tính.</p>
+      ${table(['Trò', 'Bật', 'Cơ hội 1/N ván', 'Thưởng (lần cược)', 'Tổng tỉ lệ trả', ''], Object.keys(tm.hu).map(id => { const h = huCua(id); return `<tr data-hu="${id}"><td><b>${esc(gameName(id))}</b></td><td><input type="checkbox" class="hubat" aria-label="Bật hũ ${esc(gameName(id))}" ${h?.bat ? 'checked' : ''}></td>
+        <td><div class="muc"><input type="number" class="hun" aria-label="N của ${esc(gameName(id))}" min="10" max="10000000" step="1" value="${h?.n ?? ''}" placeholder="10000"></div></td><td><div class="muc"><input type="number" class="hux" aria-label="Thưởng của ${esc(gameName(id))}" min="1" max="100000" step="1" value="${h?.x ?? ''}" placeholder="100"></div></td><td class="tra">${oTong(id)}</td><td><button data-qt="humd" data-id="${id}">Mặc định</button></td></tr>`; }), '')}
+      ${thanhLuu}${lichSu('hu:')}`;
+  };
+  function datHu(tr, md) {
+    const id = tr.dataset.hu, bat = tr.querySelector('.hubat'), n = tr.querySelector('.hun'), x = tr.querySelector('.hux');
+    if (md) { bat.checked = false; n.value = x.value = ''; }
+    else if (bat.checked) { n.value ||= n.placeholder; x.value ||= x.placeholder; }
+    dat2(`hu:${id}`, !bat.checked && !n.value && !x.value ? null : { n: +(n.value || n.placeholder), x: +(x.value || x.placeholder), bat: bat.checked });
+    tr.classList.toggle('doi', `hu:${id}` in sua2); tr.querySelector('.tra').innerHTML = oTong(id);
+  }
+  function luuThem() {
+    const sai = [...document.querySelectorAll('#page .muc input')].find(i => !i.checkValidity()); if (sai) return sai.reportValidity();
+    const d = { ...sua2 };
+    mo(`<h2>Lưu mức mới</h2><p>Áp ngay cho mọi người chơi.</p>${table(['Mục', 'Đổi'], Object.keys(d).map(k => `<tr><td><b>${esc(tenKhoa(k))}</b></td><td>${giaTri(k, tm.muc[k] ?? null)} → <b>${giaTri(k, d[k])}</b></td></tr>`), '')}<form id="tlf">${lyDo}<div class="acts"><button type="button" data-close>Hủy</button><button class="main">Lưu ${Object.keys(d).length} mục</button></div></form>`, true);
+    gui($('tlf'), 'qt/them', () => ({ doi: d }), () => { hop.close(); sua2 = {}; note('Đã lưu.'); return render(); });
+  }
+  document.addEventListener('input', e => { const i = e.target; if (i.matches('input[data-ca]')) datCa(i.dataset.ca, i.value); else if (i.closest('tr[data-hu]')) datHu(i.closest('tr')); });
 
   // ===== Tai khoan may =====
   pages.may = async () => {
@@ -211,7 +273,10 @@ const QT = (() => {
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-qt]'); if (!b) return;
     const { qt, id, v } = b.dataset, n = +id, lam = async fn => { b.disabled = true; try { await fn(); } catch (x) { note(x.message, true); } finally { b.disabled = false; } };
-    if (qt === 'tlxem') lam(() => xemTile(id)); else if (qt === 'tlmd') datMuc(id, ''); else if (qt === 'tlve') Object.keys(tl.bang).forEach(i => datMuc(i, '')); else if (qt === 'tlbo') Object.keys(doi).forEach(i => datMuc(i, String(tl.muc[i] ?? ''))); else if (qt === 'tlluu') lam(luuTile);
+    if (qt === 'catro') { if (Object.keys(sua2).length) return note('Lưu hoặc bỏ thay đổi trước khi đổi trò.', true); caTro = id; render(); }
+    else if (qt === 'camd') datCa(id, ''); else if (qt === 'cave') tm.ca[caTro].ds.forEach(f => datCa(f.id, ''));
+    else if (qt === 'humd') datHu(b.closest('tr'), true); else if (qt === 'tmbo') { sua2 = {}; render(); } else if (qt === 'tmluu') lam(async () => luuThem());
+    else if (qt === 'tlxem') lam(() => xemTile(id)); else if (qt === 'tlmd') datMuc(id, ''); else if (qt === 'tlve') Object.keys(tl.bang).forEach(i => datMuc(i, '')); else if (qt === 'tlbo') Object.keys(doi).forEach(i => datMuc(i, String(tl.muc[i] ?? ''))); else if (qt === 'tlluu') lam(luuTile);
     else if (qt === 'mbat') act(b, () => api('qt/may/bat', { id: n, bat: !!v }));
     else if (qt === 'mon') suaMon(n || 0); else if (qt === 'monbat') { const m = dsMon.mon.find(x => x.id === n); act(b, () => api('qt/mon', { mon: { ...monGoc(m), bat: !m.bat } })); }
     else if (qt === 'sksua') suaSk(id); else if (qt === 'skban') suaSk(id, true); else if (qt === 'sknhan') lam(() => skNhan(id)); else if (qt === 'sktr') lam(() => skNhan(id, +v)); else if (qt === 'sklen' || qt === 'skxuong') act(b, () => api('promo/order', { id, huong: qt === 'sklen' ? -1 : 1 }));

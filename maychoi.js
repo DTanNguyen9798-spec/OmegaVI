@@ -42,7 +42,7 @@ const CACH = `const MAY = (() => {
     phom() { if (!con('phom')) { if (!pay(stake)) return; w.live.phom = pmDeal(stake); } const g = w.live.phom; for (let i = 0; !g.done && i < 1000; i++) pmBotStep(g); if (g.done && !g.paid) { g.paid = true; settle('phom', g.bet, g.winner === 0 ? pmPrize(g.bet) : 0); } },
   };
   // Ban ca: mot me 10 vien, vien nao cung trung mot con
-  function ban(id) { luVg = id; const muc = LU_BETS.filter(b => b <= stake).at(-1) || 1; for (let i = 0; i < 10; i++) { if (!luShoot(muc)) break; luHit(muc, chon(LU_FISH)); } luHaul(); luVg = 'luoi'; }
+  function ban(id) { luVg = id; const muc = LU_BETS.filter(b => b <= stake).at(-1) || 1; for (let i = 0; i < 10; i++) { if (!luShoot(muc)) break; luHit(muc, chon(luLoai())); } luHaul(); luVg = 'luoi'; }
   const quay = (id, van) => { const x = van(stake); if (!pay(stake)) return; settle(id, stake, x.total); };
   for (const id in SL_GAME) CHOI[id] = () => quay(id, SL_GAME[id].round);
   for (const id in QY) CHOI[id] = () => quay(id, QY[id].round);
@@ -55,19 +55,21 @@ const CACH = `const MAY = (() => {
       return JSON.stringify(w);
     },
     // Do thu: choi den khi du van hoac het gio. dat la tong chip dat, tra la tong nhan
-    thu(id, muc, van, ms) {
-      TILE.ap({ [id]: muc }, id); w = { chip: 1e14, live: {}, log: [], prog: {}, played: 0, calm: true }; stake = 100;
+    thu(id, muc, van, ms, them) {
+      TILE.ap({ ...them, [id]: muc }, id); w = { chip: 1e14, live: {}, log: [], prog: {}, played: 0, calm: true }; stake = 100;
       const het = performance.now() + ms; let n = 0, tb = 0, m2 = 0, truoc = [0, 0];
       while (n < van && (n % 64 || performance.now() < het)) { CHOI[id](); const s = w.so[id], x = (s[1] - truoc[1]) / (s[0] - truoc[0]); truoc = [s[0], s[1]]; n++; const d = x - tb; tb += d / n; m2 += d * (x - tb); }
       return { van: n, dat: truoc[0], tra: truoc[1], ti: truoc[1] / truoc[0], sai: 1.96 * Math.sqrt(m2 / Math.max(1, n - 1) / n) };
     },
-    xem(id, muc) { TILE.ap({ [id]: muc }, id); return TILE.TRO[id].cua(); },
+    xem(id, muc, them) { TILE.ap({ ...them, [id]: muc }, id); return TILE.TRO[id].cua(); },
   };
 })();`;
 
 const VIEC = {
   bang: (run, { tile }) => run(`TILE.ap({}); TILE.ap(${JSON.stringify(tile)}); JSON.stringify({ bang: TILE.bang(), khong: TILE.KHONG, buoc: Object.keys(TILE.TRO).filter(k => TILE.TRO[k].buoc) })`),
-  xem: (run, { id, muc, van, ms }) => run(`JSON.stringify({ cua: MAY.xem(${JSON.stringify(id)}, ${muc ?? 'undefined'}), thu: MAY.thu(${JSON.stringify(id)}, ${muc ?? 'undefined'}, ${van}, ${ms}) })`),
+  xem: (run, { id, muc, van, ms, them = {} }) => run(`JSON.stringify({ cua: MAY.xem(${JSON.stringify(id)}, ${muc ?? 'undefined'}, ${JSON.stringify(them)}), thu: MAY.thu(${JSON.stringify(id)}, ${muc ?? 'undefined'}, ${van}, ${ms}, ${JSON.stringify(them)}) })`),
+  them: (run, { tile }) => run(`JSON.stringify(TILE.bangThem(${JSON.stringify(tile)}))`),
+  kiem: (run, { tile }) => run(`JSON.stringify(TILE.kiem(${JSON.stringify(tile)}))`),
   choi: (run, { tile, tro, ds, n }) => { run(`TILE.ap(${JSON.stringify(tile)})`); return JSON.stringify(ds.map(([pid, ver, w]) => [pid, ver, run(`MAY.luot(${JSON.stringify(w)}, ${JSON.stringify(tro)}, ${n})`)])); },
 };
 

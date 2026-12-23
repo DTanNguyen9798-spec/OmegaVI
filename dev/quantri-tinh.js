@@ -103,7 +103,7 @@
   // ----- Ti le tra: tinh bang TILE cua trang choi dang mo phia sau -----
   const MUC = { min: 85, max: 99, buoc: .5 };
   const TI = () => CHA?.QT_TILE || bad('Mở quản trị bằng nút QUẢN TRỊ trong trang DEV thì mới tính được bảng tỉ lệ.');
-  function bangVoi(t) { const T = TI(), cu = { ...T.nay }; T.ap(t); try { return T.bang(); } finally { T.ap(cu); } }
+  function bangVoi(t) { const T = TI(); return T.thu(t, T.bang); }
   function kiemMuc(id, m) { if (!TI().TRO[id]) bad('Trò này không chỉnh được.'); if (m !== null && !(typeof m === 'number' && m >= MUC.min && m <= MUC.max && Number.isInteger(m * 2))) bad(`Mức trả từ ${MUC.min}% đến ${MUC.max}%, bước 0,5.`); }
   const mucMoi = d => { if (!d || !Object.keys(d).length) bad('Chưa đổi gì.'); const t = { ...cfg().tile }; for (const [id, m] of Object.entries(d)) { kiemMuc(id, m); if (m === null) delete t[id]; else t[id] = m; } return t; };
 
@@ -192,9 +192,25 @@
   const luuTile = b => {
     const lydo = lyDo(b.reason), k = cfg(), cu = k.tile || {}, t = mucMoi(b.doi), doi = Object.entries(b.doi).filter(([id, m]) => (cu[id] ?? null) !== m);
     if (!doi.length) bad('Mức mới giống mức đang chạy.');
+    const loi = TI().kiem(t); if (loi) bad(loi);
     ghi(TL, [...doi.map(([id, m]) => ({ at: Date.now(), ai: AI, tro: id, truoc: cu[id] ?? null, sau: m, lydo })), ...doc(TL, [])].slice(0, 200));
     k.tile = t; luuCfg(k);
     nhatKy('Đổi tỉ lệ trả', `${doi.map(([id, m]) => `${tro(id).name}: ${m === null ? 'mặc định' : m + '%'}`).join(', ')}. Lý do: ${lydo}`);
+    return { muc: t, trung: false };
+  };
+
+  // Ca ban va no hu: khoa 'ca:<tro>:<ca>', 'hu:<tro>' nam chung trong cfg.tile
+  const TS = 'omegavi_admin_them';
+  const xemThem = () => { const t = cfg().tile || {}; return { muc: t, lichsu: doc(TS, []).slice(0, 200), ...TI().bangThem(t) }; };
+  const luuThem = b => {
+    const lydo = lyDo(b.reason), k = cfg(), cu = k.tile || {}, t = { ...cu };
+    const doi = Object.entries(b.doi || {}).filter(([x, v]) => /^(ca:\w+:\w+|hu:\w+)$/.test(x) && JSON.stringify(cu[x] ?? null) !== JSON.stringify(v));
+    if (!doi.length) bad('Mức mới giống mức đang chạy.');
+    for (const [x, v] of doi) if (v === null) delete t[x]; else t[x] = v;
+    const loi = TI().kiem(t); if (loi) bad(loi);
+    ghi(TS, [...doi.map(([x, v]) => ({ at: Date.now(), ai: AI, khoa: x, truoc: cu[x] ?? null, sau: v, lydo })), ...doc(TS, [])].slice(0, 500));
+    k.tile = t; luuCfg(k);
+    nhatKy('Đổi tỉ lệ cá, hũ', `${doi.map(([x, v]) => `${x} = ${v === null ? 'mặc định' : JSON.stringify(v)}`).join(', ')}. Lý do: ${lydo}`);
     return { muc: t, trung: false };
   };
 
@@ -205,7 +221,7 @@
     if (!url) return f0(u, o);
     await sanSang;
     if (url.pathname === '/api/state') return new Response('{"cfg":{"dev":true}}');
-    const p = url.pathname.slice('/api/admin/'.length), fn = p === 'qt/tile' ? o?.body ? luuTile : xemTile : API[p];
+    const p = url.pathname.slice('/api/admin/'.length), fn = p === 'qt/tile' ? o?.body ? luuTile : xemTile : p === 'qt/them' ? o?.body ? luuThem : xemThem : API[p];
     try {
       if (!fn) throw new Loi(`${CAN}: bản DEV tĩnh không làm được mục này.`, 501);
       return new Response(JSON.stringify(fn(o?.body ? JSON.parse(o.body) : {}, url.searchParams)));

@@ -116,3 +116,11 @@ td a{color:var(--gold)}
 .sk-m{display:flex;flex-wrap:wrap;gap:8px;align-items:end;padding:6px 0 10px;border-bottom:1px solid var(--line);margin-bottom:8px}
 .sk-m label{margin:0;flex:1 1 90px;min-width:0}.sk-m label:first-child{flex-basis:100%}
 @media(max-width:760px){.sk-hai{grid-template-columns:minmax(0,1fr)}.sk-xt{position:static}.dssk .acts{justify-content:stretch}.dssk .acts button{flex:1 1 40%}}
+
+/* Ca ban, no hu */
+.caten{display:flex;align-items:center;gap:8px}
+.caanh{flex:none;display:flex;align-items:center;justify-content:center;width:76px;height:52px;border-radius:8px;background:#0b3a63}
+.caanh i{display:block;background-repeat:no-repeat;background-position:0 0}
+.chontro{justify-content:flex-start;flex-wrap:wrap}
+.chontro [aria-pressed=true]{background:#ffd23e;color:#2a0a4a}
+input.hubat{width:26px;height:26px}
