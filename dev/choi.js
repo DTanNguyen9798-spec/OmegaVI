@@ -9,7 +9,7 @@
   async function gui(tro, nut, van) {
     if (dang) return;
     if (w.chip < van.tong) return van.bao(need);
-    dang = tro; khoa(tro);
+    dang = tro; if (!van.tuKhoa) khoa(tro); // tuKhoa: tro tu khoa nut cua no (quay hinh khong ve lai man)
     let r;
     try { r = await window.choiMayChu.dat(tro, { ...van.cuoc, tile: TILE.nay[tro] ?? null }); } finally { dang = ''; }
     if (r.ok) { document.dispatchEvent(new CustomEvent('devVan', { detail: { tro, kb: r.kb } })); van.ghi?.(r); save(); }
@@ -74,4 +74,26 @@
   motMuc('thabi', 'act', () => ({ lv: tbLv }), (a, loi) => PLAY.thabi(a[0], loi), (r, a, c) => { tbLv = c.lv; tbDien(r.kq, r.dat, r.tra); });
   motMuc('keno', 'knspin', () => ({ so: [...knPicks] }), (a, loi) => PLAY.keno(loi), () => knDien(knLast),
     (r, c) => { knLast = { balls: r.kq, hits: r.kq.filter(n => c.so.includes(n)).length, back: r.tra, bet: r.dat, k: c.so.length }; });
+
+  // Quay hinh: nut Quay va Tu quay deu goi slSpin / qySpin nen thay chinh hai ham do
+  const quayHinh = (id, bet, k) => {
+    const tok = k.moi(), thoi = loi => { if (tok !== k.tok()) return; k.ban(false); k.thoiTuQuay(); k.ve(); k.bao(loi); };
+    k.ban(true); k.ve();
+    return gui(id, 'act', { tuKhoa: true, cuoc: { muc: bet }, tong: hopCuoc(bet) ? bet : Infinity, bao: thoi, dien: r => { if (tok === k.tok()) k.dien(r.kq, tok); } })
+      // Roi tro luc dang cho (mo lai hay mo tro quay khac): o Chip vua ve bang so cu, ghi lai theo vi
+      .then(() => { const o = $('slChip') || $('qyChip'); if (tok !== k.tok() && o && !slBusy && !qyBusy) o.textContent = fmt(w.chip); });
+  };
+  const gocSl = slSpin, gocQy = qySpin;
+  slSpin = () => {
+    if (!window.choiMayChu?.co()) return gocSl();
+    if (dang) { slAuto = 0; return slControls(); }
+    const id = slId, bet = stake;
+    return quayHinh(id, bet, { moi: () => ++slTok, tok: () => slTok, ban: x => { slBusy = x; }, thoiTuQuay: () => { slAuto = 0; }, ve: slControls, bao: slMsg, dien: (res, tok) => { slLuot = false; slDienVan(id, res, bet, tok); } });
+  };
+  qySpin = () => {
+    if (!window.choiMayChu?.co()) return gocQy();
+    if (dang) { qyAuto = 0; return qyControls(); }
+    const id = qyId, bet = stake;
+    return quayHinh(id, bet, { moi: () => ++qyTok, tok: () => qyTok, ban: x => { qyBusy = x; }, thoiTuQuay: () => { qyAuto = 0; }, ve: qyControls, bao: qyMsg, dien: (res, tok) => qyDienVan(id, res, bet, tok) });
+  };
 })();

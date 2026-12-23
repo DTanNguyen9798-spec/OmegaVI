@@ -35,6 +35,8 @@ const tong = a => a.reduce((s, x) => s + x, 0);
 const motMuc = (id, rut, tra, dung = () => true) => ({ kiem: c => hopCuoc(c.muc) && dung(c) ? c.muc : 0, rut, tra: (c, kq, tile) => theoTile(id, tile, () => tra(c, kq)) });
 // Keno: 1 den 10 so khac nhau trong 1..40
 const soKeno = c => Array.isArray(c.so) && c.so.length >= 1 && c.so.length <= 10 && new Set(c.so).size === c.so.length && c.so.every(n => Number.isInteger(n) && n >= 1 && n <= 40);
+// Tro quay hinh: ca van (chuoi no, luot mien phi) rut mot lan bang chinh ham round cua ban choi, duoi muc tra dang dat
+const quayHinh = (id, ten) => motMuc(id, (r, bai, c, tile) => theoTile(id, tile, () => L(ten).round(c.muc, r)), (c, kq) => kq.total);
 // Xao 52 la nhu deck() o games.js
 function xaoBai(r) {
   const d = [];
@@ -43,7 +45,7 @@ function xaoBai(r) {
   return d;
 }
 const BC_CON = Object.keys(BC);
-// Moi tro: kiem(cuoc) tra ve tong dat, 0 la khong hop le; rut(r, bai): r(n) la so deu trong [0, n), bai la bo bai sap san cua DEV; tra(cuoc, kq, tile): tong nhan lai
+// Moi tro: kiem(cuoc) tra ve tong dat, 0 la khong hop le; rut(r, bai, cuoc, tile): r(n) la so deu trong [0, n), bai la bo bai sap san cua DEV; tra(cuoc, kq, tile): tong nhan lai
 const LUAT = {
   taixiu: {
     kiem: c => (c.cua === 'tai' || c.cua === 'xiu') && hopCuoc(c.muc) ? c.muc : 0,
@@ -64,6 +66,8 @@ const LUAT = {
   poker: motMuc('poker', (r, bai) => (bai ?? xaoBai(r)).slice(0, 5), (c, kq) => { const k = pkRank(kq); return k < 0 ? 0 : tron(c.muc * PK[k][1]); }),
   thabi: motMuc('thabi', r => { const p = [0]; for (let i = 0; i < 8; i++) p.push(p[i] + r(2)); return p; },
     (c, kq) => tron(c.muc * TB[c.lv][1][kq[8]]), c => typeof c.lv === 'string' && Object.hasOwn(TB, c.lv)),
+  ...Object.fromEntries(['denlong', 'trungthu'].map(id => [id, quayHinh(id, `SL_GAME.${id}`)])),
+  ...Object.fromEntries(['caoboi', 'movang', 'rongbien', 'xuongkeo'].map(id => [id, quayHinh(id, `QY.${id}`)])),
   ruong: motMuc('ruong', r => Array.from({ length: 9 }, () => RV_BAG[r(RV_BAG.length)]),
     (c, kq) => tron(tong(RV_LINES.map(l => rvLine(l.map(i => kq[i])))) * c.muc / 5)),
 };
@@ -91,7 +95,7 @@ function taoChoi({ store, skTien, Err, player, mine, putW, countPlays, publicCfg
     if ('tile' in cuoc && cuoc.tile !== (tile ?? null)) loi(400, 'Tỉ lệ trả vừa đổi. Đóng trò rồi mở lại để xem mức mới.');
     if (w.chip < dat) loi(400, 'Không đủ chip.', { thieu: true });
     const s = sap(tro, p.id, cuoc), hang = s ? [...s.q] : [];
-    const kq = luat.rut(n => { let v = hang.shift(); if (typeof v === 'function') v = v(n); return Number.isInteger(v) && v >= 0 && v < n ? v : rnd(n); }, s?.bai), tra = luat.tra(cuoc, kq, tile);
+    const kq = luat.rut(n => { let v = hang.shift(); if (typeof v === 'function') v = v(n); return Number.isInteger(v) && v >= 0 && v < n ? v : rnd(n); }, s?.bai, cuoc, tile), tra = luat.tra(cuoc, kq, tile);
     w.chip += tra - dat;
     if (!Number.isSafeInteger(w.chip) || w.chip < 0) throw new Error(`Số chip sai: ${w.chip}`);
     if (s) w.devBu = (w.devBu || 0) + tra - dat; // van sap san: khong vao lich su, so van, nhiem vu

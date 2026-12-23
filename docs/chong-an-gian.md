@@ -39,7 +39,7 @@ Máy chủ:
 
 - **CHẶN:** chip âm, lẻ, NaN, quá lớn; tự cộng điểm, điểm mua, lượt quay; quay miễn phí nhiều lần một ngày; nhận quà, nhập mã, điểm danh hai lần; dò mã; ghi vào ví người khác; tài khoản bị khóa; vào quản trị không có quyền; vào trang Dev trên LIVE; mở nhầm cơ sở dữ liệu.
 - **LỌT:** ghi chip tùy ý; tự khai đủ ván để nhận quà nhiệm vụ; mang ví khách tự sửa vào lúc đăng ký; vòng quay lúc nào cũng khai trúng ô 100 điểm; quay trước lượt của ngày mai.
-- **Tài Xỉu, Bầu Cua, Xóc Đĩa, Rồng Hổ, Baccarat, Sicbo, Bánh Xe, Keno, Poker, Thả Bi, Rương rút ở máy chủ (chỉ DEV):** gửi lặp mã, đổi cửa cùng mã, phiên bản cũ, mức đặt sai và khai kèm kết quả đều CHẶN. Nhưng ví vẫn sửa được qua `PUT /api/save`, nên chưa kín cho tới khi khóa đường đó.
+- **Tài Xỉu, Bầu Cua, Xóc Đĩa, Rồng Hổ, Baccarat, Sicbo, Bánh Xe, Keno, Poker, Thả Bi, Rương, Phố Đèn Lồng, Đêm Trung Thu, Thị Trấn Bụi Đỏ, Mỏ Vàng, Rồng Biển, Xưởng Kẹo rút ở máy chủ (chỉ DEV):** gửi lặp mã, đổi cửa cùng mã, phiên bản cũ, mức đặt sai và khai kèm kết quả đều CHẶN. Nhưng ví vẫn sửa được qua `PUT /api/save`, nên chưa kín cho tới khi khóa đường đó.
 
 ## Bộ phát hiện làm được gì
 
@@ -49,7 +49,7 @@ Nó **chỉ ghi nhận**, không trừ chip, không khóa ai. Người khai mộ
 
 ## Phương án: máy chủ rút kết quả và giữ chip
 
-Nền đã có trong `choi.js` và chạy ở DEV cho Tài Xỉu, Bầu Cua, Xóc Đĩa, Rồng Hổ, Baccarat, Sicbo, Bánh Xe, Keno, Poker, Thả Bi, Rương: trình duyệt chỉ gửi cửa và mức đặt; máy chủ kiểm, rút, trừ và trả chip trong một giao dịch; mỗi ván có mã nên gửi lại không tính hai lần.
+Nền đã có trong `choi.js` và chạy ở DEV cho Tài Xỉu, Bầu Cua, Xóc Đĩa, Rồng Hổ, Baccarat, Sicbo, Bánh Xe, Keno, Poker, Thả Bi, Rương, Phố Đèn Lồng, Đêm Trung Thu, Thị Trấn Bụi Đỏ, Mỏ Vàng, Rồng Biển, Xưởng Kẹo: trình duyệt chỉ gửi cửa và mức đặt; máy chủ kiểm, rút, trừ và trả chip trong một giao dịch; mỗi ván có mã nên gửi lại không tính hai lần.
 
 | Bước | Trò | Việc | Rủi ro |
 |---|---|---|---|

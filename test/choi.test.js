@@ -234,3 +234,53 @@ test('lo 2: van sap san cua DEV chay o may chu', async t => {
   r = await thu('thabi', 'trai', { muc: 10, lv: 'gat' }); assert.equal(r.kq[8], 0); assert.equal(r.tra, 290);
   r = await thu('ruong', 'ngoc', { muc: 10 }); assert.equal(r.tra, 1000);
 });
+
+// ---- Lo 3: quay hinh ----
+const LO3 = ['denlong', 'trungthu', 'caoboi', 'movang', 'rongbien', 'xuongkeo'];
+// So gia ngau nhien co hat giong, de chay lai dung mot chuoi
+const hat = x => n => { x = (Math.imul(x, 1664525) + 1013904223) >>> 0; return Math.floor(x / 2 ** 32 * n); };
+const banChoi = id => hopLuat(id === 'denlong' || id === 'trungthu' ? `SL_GAME.${id}` : `QY.${id}`);
+
+test('lo 3: may chu rut ca van bang dung ham quay cua ban choi, tra = tong cac buoc', () => {
+  for (const id of LO3) for (let i = 1; i <= 300; i++) {
+    const kq = LUAT[id].rut(hat(i), undefined, { muc: 100 }), goc = banChoi(id).round(100, hat(i));
+    assert.deepEqual(JSON.parse(JSON.stringify(kq)), JSON.parse(JSON.stringify(goc)), id);
+    assert.equal(LUAT[id].tra({ muc: 100 }, kq), (kq.spins || kq.steps).reduce((a, b) => a + b.win, 0), id);
+  }
+});
+
+test('lo 3: muc tra quan tri dat duoc ap luc rut roi tra bang ve mac dinh', () => {
+  for (const id of LO3) {
+    let goc = 0, moi = 0;
+    for (let i = 1; i <= 2000; i++) { goc += LUAT[id].rut(hat(i), undefined, { muc: 1000 }).total; const kq = LUAT[id].rut(hat(i), undefined, { muc: 1000 }, 85); assert.ok(Number.isInteger(kq.total)); moi += kq.total; }
+    assert.ok(moi < goc * .95 && moi > goc * .8, `${id} ${moi} ${goc}`);
+    assert.equal(hopLuat('window.tile')(id), undefined, id);
+    assert.deepEqual(LUAT[id].rut(hat(7), undefined, { muc: 100 }), banChoi(id).round(100, hat(7)), id);
+  }
+});
+
+test('lo 3: may chu tru, tra; gui lai cung ma khong tru hai lan; tu choi muc sai', async t => {
+  const { app, nguoi } = await mo(t), a = await nguoi('lan_12', 100000);
+  let chip = 100000, van = 0;
+  for (const tro of LO3) {
+    for (const cuoc of [{}, { muc: 9 }, { muc: -100 }, { muc: 10.5 }, { muc: '10' }, { muc: 1e8 }]) assert.equal((await a.dat({ tro, cuoc })).status, 400, tro + JSON.stringify(cuoc));
+    for (let i = 0; i < 4; i++) {
+      const ma = crypto.randomUUID(), l = await Promise.all([1, 2, 3].map(() => a.dat({ ma, tro, cuoc: { muc: 100 } })));
+      assert.ok(l.every(r => r.status === 200), tro + JSON.stringify(l[0].json)); assert.equal(l.filter(r => !r.json.lap).length, 1);
+      const r = l.find(x => !x.json.lap).json;
+      assert.equal(r.dat, 100); assert.equal(r.tra, r.kq.total); assert.deepEqual(l[1].json.kq, r.kq);
+      chip += r.tra - 100; van++; assert.equal(r.chip, chip); a.ver = r.ver;
+    }
+  }
+  assert.equal(a.w().chip, chip); assert.equal(a.w().played, van);
+});
+
+test('lo 3: van sap san cua DEV chay o may chu', async t => {
+  const { goi, nguoi } = await mo(t), a = await nguoi('lan_13', 100000);
+  const thu = [['denlong', 'denthan', 150000], ['denlong', 'suyt', 0], ['trungthu', 'trang30', 2500], ['trungthu', 'truot', 0], ['caoboi', 'canhtruong', 6561 * 30 * 10], ['caoboi', 'truot', 0], ['movang', 'truot'], ['movang', 'suyt', 0], ['rongbien', 'barong', 25000], ['rongbien', 'truot', 0], ['xuongkeo', 'truot', 0], ['xuongkeo', 'suyt', 0]];
+  for (const [tro, kb, tra] of thu) {
+    if (tra === undefined) continue;
+    assert.equal((await goi('POST', 'dev/next', { tro, kb })).status, 200, tro + kb);
+    const r = (await a.dat({ tro, cuoc: { muc: 100 } })).json; assert.equal(r.kb, kb, JSON.stringify(r).slice(0, 200)); a.ver = r.ver; assert.equal(r.tra, tra, tro + ' ' + kb);
+  }
+});
