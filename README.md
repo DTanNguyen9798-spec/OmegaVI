@@ -13,7 +13,16 @@ Sao lưu: `node server.js --sao-luu`. Kiểm thử: `node --test`. Cần Node 24
 ## Công cụ Dev
 `node dev.js`, rồi mở http://localhost:8130/dev: tạo tài khoản thử, cộng trừ chip, sắp sẵn kết quả ván kế. Chỉ chạy trên máy này, dữ liệu riêng ở `data/dev/`. Xem lệnh: `node dev.js --help`.
 
+## Casino Live
+Năm bàn chung (Rồng Hổ, Baccarat, Roulette, Sicbo, Xóc Đĩa) ở đầu sảnh. Cần chạy bằng `node server.js` và đăng nhập. Máy chủ đếm giờ, khóa cược, rút kết quả, trả chip; người chia là hình minh họa.
+
+- Chip chơi ở đây được mang từ ví vào ví bàn do máy chủ giữ (bảng `lv_vi`), trình duyệt không ghi được. Mang vào và mang về đều tăng `ver` của bản lưu, nên bản lưu cũ không xóa hay nhân đôi được chip. Giải thích đầy đủ ở đầu `live.js`.
+- Máy chủ tắt giữa ván thì lần chạy sau tự hoàn chip.
+- Đo tải: `node tai/live.js 300 5` (thêm `--mot-ban` để tất cả ngồi một bàn). Dữ liệu tạm, không đụng `data/`.
+- Nối nhà cung cấp ngoài: đang tắt, xem `docs/cong-casino.md`.
+
 ## Các tệp
+- `live.js`, `g/live.js`, `g/live.css`: Casino Live (máy chủ, giao diện).
 - `config.js`: danh sách trò chơi, khuyến mãi mặc định, dùng chung cho sảnh và quản trị.
 - `app.js`, `games.js`, `mini.js`, `art.js`, `sym.js` (nhân vật, symbol), `fx.js` (chuyển động), `style.css`: sảnh, trò chơi, hình SVG tự vẽ.
 - `g/`: các trò mới, âm thanh (`audio.js`), tài khoản và đồng bộ (`net.js`).
@@ -21,4 +30,4 @@ Sao lưu: `node server.js --sao-luu`. Kiểm thử: `node --test`. Cần Node 24
 - `server.js`: trang tĩnh, tài khoản, khuyến mãi, quản trị. Dữ liệu ở `data/` (không đưa lên git).
 
 ## Giới hạn hiện tại
-Khách lưu ở trình duyệt, tài khoản lưu ở máy chủ. Kết quả ván chơi tính ở trình duyệt nên máy chủ không chứng thực được số chip. Chưa có HTTPS, chưa sẵn sàng đưa lên mạng.
+Khách lưu ở trình duyệt, tài khoản lưu ở máy chủ. Trừ Casino Live, kết quả ván chơi tính ở trình duyệt nên máy chủ không chứng thực được số chip. Chưa có HTTPS, chưa sẵn sàng đưa lên mạng.

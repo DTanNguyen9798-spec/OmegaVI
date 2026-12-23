@@ -162,6 +162,22 @@
       return r;
     }),
   };
+  // Cho g/live.js: chuyen chip giua vi va ban Casino Live. Luu het ban dang choi truoc, xong cong dung phan chenh; khong dong cua so dang mo
+  window.taiKhoan = {
+    nguoi: () => cur,
+    chuyen: (path, body) => queue(async () => {
+      await flush();
+      if (!cur) return { ok: false, error: 'Hãy đăng nhập lại' };
+      if (dirty) return { ok: false, error: 'Không nối được máy chủ' };
+      busy = 'claim';
+      const r = await api('POST', path, { uid: cur.id, ver, ...body });
+      busy = '';
+      if (r.ok) { ver = r.ver; w.chip += r.chip; sent = JSON.stringify(w); save(); return r; }
+      // Khong tu gui lai: co the lenh truoc da xong ma mat cau tra loi
+      if (r.status === 409 && r.w) { ver = r.ver; w = { ...blank(), ...r.w }; sent = JSON.stringify(w); save(); return { ok: false, error: 'Ví vừa thay đổi ở nơi khác, đã nạp số mới. Xem lại rồi bấm lần nữa nếu cần.' }; }
+      refused(r); return r;
+    }),
+  };
   const run = async (btn, path, body, then) => {
     if (btn.disabled) return;
     btn.disabled = true;

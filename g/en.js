@@ -6,6 +6,53 @@ Hôm nay|Today
 Tìm kiếm|Search
 Thể loại|Categories
 ★ Yêu thích|★ Favorites
+Casino Live|Live Casino
+Bàn chung, mọi người cùng xem một kết quả. Người chia là hình minh họa.|Shared tables, everyone sees the same result. The dealer is an illustration.
+Cần máy chủ|Server required
+Đang nối…|Connecting…
+Bàn trống, mời vào|Empty table, take a seat
+# người đang ngồi|# seated
+Mang về ví|Return to wallet
+Bạn còn|You have
+chip ở bàn Live|chips at the live tables
+Bàn chung|Shared table
+Hình minh họa|Illustration
+Luật|Rules
+Khóa cược|Bets closed
+Mở|Open
+Đang nối|Connecting
+Mời đặt cược|Place your bets
+Đã khóa cược|Bets are closed
+Đã khóa cược, chờ mở|Bets are closed, opening soon
+Đã khóa cược, đợi ván sau|Bets are closed, wait for the next round
+Đã khóa cược, đợi ván sau.|Bets are closed, wait for the next round.
+Đang mở ván mới|Starting a new round
+Bàn đang tạm đóng|This table is closed for now
+Bàn này đang tạm đóng.|This table is closed for now.
+Đang nối bàn…|Joining the table…
+Đang nối lại…|Reconnecting…
+Mất kết nối, đang nối lại… Cược đã nhận vẫn được giữ.|Connection lost, reconnecting… Accepted bets are kept.
+Bi đang chạy…|The ball is rolling…
+Đang mở…|Revealing…
+Không đủ chip ở bàn|Not enough chips at the table
+Không đủ chip ở bàn. Mang thêm chip vào.|Not enough chips at the table. Bring more in.
+Chip ở bàn|Chips at the table
+Ở bàn:|At the table:
+Ví:|Wallet:
+Số chip mang vào|Chips to bring in
+Mang vào bàn|Bring to the table
+Mang hết về ví|Return all to wallet
+Chỉ xem|Just watch
+Ví đang hết chip.|Your wallet is empty.
+Rời bàn thì chip còn lại tự về ví. Chip chỉ để chơi, không đổi ra tiền hay quà.|Leaving the table returns your remaining chips to the wallet. Chips are for play only, never for money or gifts.
+Đã mang # chip vào bàn|Brought # chips to the table
+Đã mang # chip về ví|Returned # chips to the wallet
+Ván trước bị ngắt, đã hoàn # chip|The last round was interrupted, # chips refunded
+Ván này bị ngắt, chip đặt đã được hoàn.|This round was interrupted, bets were refunded.
+Cần đăng nhập để ngồi bàn Live|Log in to sit at a live table
+Chip ở bàn chung do máy chủ giữ, nên cần có tài khoản.|Table chips are held by the server, so an account is needed.
+Bàn Live do máy chủ OmegaVI chia bài và giữ chip. Trang xem thử này không có máy chủ nên chưa vào được.|Live tables are dealt and held by the OmegaVI server. This preview page has no server, so you cannot join.
+Ví vừa thay đổi ở nơi khác, đã nạp số mới. Xem lại rồi bấm lần nữa nếu cần.|Your wallet just changed elsewhere and was reloaded. Check it and try again if needed.
 Yêu thích|Favorites
 Sự kiện|Events
 Vòng quay|Lucky wheel

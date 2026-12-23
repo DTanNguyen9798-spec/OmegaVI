@@ -50,7 +50,7 @@ async function moSanh(may, ng) {
   const $ = id => els[id] ||= gia({ id, open: false }), gan = (k, f) => (nghe[k] ||= []).push(f);
   const tim = sel => { const m = /\[data-([\w-]+)\]$/.exec(sel); return m ? [...($('body').innerHTML + '').matchAll(new RegExp(`data-${m[1]}="([^"]*)"`, 'g'))].map(x => nut[`${m[1]}:${x[1]}`] = gia({ dataset: { [m[1]]: x[1] } })) : []; };
   const c = { mang: true, loi: [], goi: [], dup: false };
-  const ctx = vm.createContext({ console: { ...console, error: (...a) => c.loi.push(a.join(' ')) }, crypto: crypto.webcrypto, structuredClone, performance, Path2D: class { arc() {} }, Event: class {}, Element: class {}, innerWidth: 800, innerHeight: 600, devicePixelRatio: 1,
+  const ctx = vm.createContext({ AbortController, console: { ...console, error: (...a) => c.loi.push(a.join(' ')) }, crypto: crypto.webcrypto, structuredClone, performance, Path2D: class { arc() {} }, Event: class {}, Element: class {}, innerWidth: 800, innerHeight: 600, devicePixelRatio: 1,
     setTimeout: (f, ms = 0) => (hen.set(++so, { f, at: luc + ms }), so), clearTimeout: k => hen.delete(k), setInterval: () => 0, clearInterval() {}, requestAnimationFrame: () => 0, cancelAnimationFrame() {}, addEventListener: gan,
     localStorage: { getItem: () => null, setItem() {}, removeItem() {} }, sessionStorage: { getItem: () => null, setItem() {} },
     fetch: async (u, o = {}) => {
