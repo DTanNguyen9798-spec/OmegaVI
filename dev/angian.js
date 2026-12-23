@@ -174,6 +174,10 @@ const LAI = {
       return { dat: muc, tra: a < b ? 0 : a === b ? muc : a === 10 ? muc * 3 : muc * 19 / 10 };
     },
   },
+  vongquay: {
+    choi: async c => { c.bam('vqQuay'); return {}; },
+    tinh: ({ muc, bang }) => ({ dat: muc, tra: muc * [8, 0, .5, 0, 2, 0, 1.5, 0, 1, 0, 2, 0, 0, 3, 0, .5, 0, 2, 0, 1.5, 0, 1, 0, 0][bang[0][1]] }),
+  },
   caothap: {
     mo: async c => { c.bam('start'); return { cao: [] }; },
     ket: async (c, r, k, nhip) => { while (c.dangDo('caothap')) { const g = c.live('caothap'); if (g.n && !r(3)) { c.bam('take'); break; } const cao = g.c[0] < 8 || (g.c[0] === 8 && r(2) === 1); k.cao.push(cao); c.bam(cao ? 'hi' : 'lo'); if (nhip) await nhip(); } return k; },

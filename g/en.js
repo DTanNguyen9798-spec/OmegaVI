@@ -31,6 +31,10 @@ Không so chất.|Suits do not matter.
 Hệ số là số chip nhận lại, gồm cả tiền đặt.|Multipliers are the total returned, stake included.
 Chip lẻ làm tròn ngẫu nhiên, trung bình đúng hệ số.|Fractional chips are rounded at random, exact on average.
 Bộ # lá xáo mới mỗi ván.|A fresh #-card deck is shuffled every round.
+Vòng Quay Lộc|Lucky Fortune Wheel
+Ô x#|Slice x#
+Bánh xe có # ô bằng nhau, ô nào cũng có cơ hội # phần #.|The wheel has # equal slices, each with a # in # chance.
+Lộc|Luck
 Thỏi vàng|Gold ingot
 Cóc ngậm tiền|Money toad
 Hồ lô ngọc|Jade gourd

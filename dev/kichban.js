@@ -48,6 +48,12 @@ const DEV_KICHBAN = (() => {
       hoa: kb('Bằng điểm', 'Hai bên cùng 7 nút: hoàn chip', () => ({ bai: bo([], [[2, 0], [3, 0], [2, 1], [3, 1], [3, 2], [14, 0]]) })),
       suyt: kb('Suýt: kém một nút', 'Bạn 8 nút, nhà cái 9 nút', () => ({ bai: bo([], [[2, 0], [3, 0], [2, 1], [3, 1], [4, 2], [3, 2]]) })),
     },
+    vongquay: {
+      lon: kb('Ô lộc lớn x8', 'Kim dừng ở ô x8', () => ({ q: [0] })),
+      nho: kb('Ô x2', 'Kim dừng ở một ô x2', () => ({ q: [4] })),
+      truot: kb('Ô x0', 'Kim dừng ở ô không trả', () => ({ q: [9] })),
+      suyt: kb('Suýt: sát ô x8', 'Kim dừng giữa ô x0 ngay cạnh ô x8', () => ({ q: [1] })),
+    },
     caothap: {
       leo: hu('Leo từ 2 tới A', 'Luôn bấm Cao hơn: đúng 12 lần liền rồi bấm Dừng', () => la(2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14)),
       bang: kb('Hai lá bằng nhau', 'Lá đầu 8, lá sau cũng 8: đoán gì cũng thua', () => la(8, 8)),

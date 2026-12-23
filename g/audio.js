@@ -336,7 +336,7 @@
   };
 
   // Muc thu ba tinh tham so tu so giay; bnflip khop nhip lat bai trong ban.css. Ten rong: im, tieng danh bai vua phat la du
-  const KINDS = [[/tlend|pm-end/, ''], [/bnflip two/, 'flips', () => [.45, 1.35]], [/bnflip/, 'flips', s => Array.from({ length: Math.round((s - .5) / .65) }, (_, i) => .35 + i * .65)], [/bnspin/, 'ball', () => 4.5], [/sink/, 'sink'], [/sail|wave/, 'wave'], [/shake/, 'shake'], [/roll|dice/, 'dice'], [/spin|reel/, 'spin'], [/deal|card/, 'deal']];
+  const KINDS = [[/tlend|pm-end/, ''], [/bnflip two/, 'flips', () => [.45, 1.35]], [/bnflip/, 'flips', s => Array.from({ length: Math.round((s - .5) / .65) }, (_, i) => .35 + i * .65)], [/bnspin/, 'ball', () => 4.5], [/vongquay/, 'wheel'], [/sink/, 'sink'], [/sail|wave/, 'wave'], [/shake/, 'shake'], [/roll|dice/, 'dice'], [/spin|reel/, 'spin'], [/deal|card/, 'deal']];
   const oldReveal = reveal;
   window.reveal = (ms, kind = '', net, bet) => {
     oldReveal(ms, kind, net, bet);
