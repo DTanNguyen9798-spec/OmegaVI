@@ -39,6 +39,28 @@ test('chi phuc vu tep cho phep, khong lo tep khac', async t => {
   assert.equal((await raw('GET', '/', { headers: { host: 'ke-xau.example' } })).status, 421);
 });
 
+test('tep tinh: nen, 304 va bo nho dem', async t => {
+  const { port, raw } = await boot(t), zlib = require('node:zlib');
+  const tho = (p, headers = {}, method = 'GET') => new Promise((ok, no) => http.request({ host: '127.0.0.1', port, method, path: p, headers, agent: false }, s => { const d = []; s.on('data', x => d.push(x)); s.on('end', () => ok({ status: s.statusCode, h: s.headers, d: Buffer.concat(d) })); }).on('error', no).end());
+  const goc = await tho('/app.js'), dia = fs.readFileSync(path.join(__dirname, '..', 'app.js'));
+  assert.ok(goc.d.equals(dia)); assert.equal(goc.h['content-encoding'], undefined); assert.equal(goc.h.vary, 'Accept-Encoding');
+  for (const [ae, k, mo] of [['gzip, deflate, br', 'br', zlib.brotliDecompressSync], ['gzip', 'gzip', zlib.gunzipSync], ['br;q=0, gzip', 'gzip', zlib.gunzipSync]]) {
+    const r = await tho('/app.js', { 'accept-encoding': ae });
+    assert.equal(r.h['content-encoding'], k); assert.ok(r.d.length < dia.length / 2); assert.equal(+r.h['content-length'], r.d.length); assert.ok(mo(r.d).equals(dia));
+  }
+  assert.match(zlib.brotliDecompressSync((await tho('/', { 'accept-encoding': 'br' })).d).toString(), /<html data-api/);
+  const lai = await tho('/app.js', { 'if-none-match': goc.h.etag, 'accept-encoding': 'br' });
+  assert.equal(lai.status, 304); assert.equal(lai.d.length, 0); assert.match(lai.h['content-security-policy'], /default-src 'none'/);
+  assert.equal((await tho('/app.js', { 'if-none-match': 'W/"cu"' })).status, 200);
+  const thu = path.join(__dirname, '../assets/generated'), a = fs.readdirSync(thu).filter(d => fs.existsSync(path.join(thu, d, 'lop'))).flatMap(d => fs.readdirSync(path.join(thu, d, 'lop')).filter(f => /^[a-z0-9]+\.webp$/.test(f)).map(f => `/assets/generated/${d}/lop/${f}`))[0];
+  const anh = await tho(a, { 'accept-encoding': 'br' });
+  assert.equal(anh.status, 200); assert.match(anh.h['cache-control'], /max-age=3600/); assert.equal(anh.h['content-encoding'], undefined);
+  assert.equal((await tho(a, { 'if-none-match': anh.h.etag })).status, 304);
+  const dau = await tho(a, {}, 'HEAD'); assert.equal(+dau.h['content-length'], anh.d.length); assert.equal(dau.d.length, 0);
+  assert.equal((await raw('GET', '/assets/generated/khongco/lop/x.webp')).status, 404);
+  assert.match((await raw('GET', '/api/state')).headers['cache-control'], /no-store/);
+});
+
 test('dang ky, dang nhap, dang xuat, cookie va phien', async t => {
   const { app, client, player } = await boot(t);
   const a = await player('Lan_1');

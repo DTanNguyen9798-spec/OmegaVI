@@ -5,7 +5,7 @@
 // GIOI HAN: ket qua van choi tinh o trinh duyet, may chu chi luu lai. No kiem hinh dang du lieu, giu cho
 // hai thiet bi khong ghi de nhau va khong phat trung qua, nhung KHONG chung thuc duoc so chip: ai sua
 // yeu cau gui len van tu cho minh chip duoc. Dung coi so du o day la chong gian lan.
-const http = require('node:http'), fs = require('node:fs'), path = require('node:path'), vm = require('node:vm'), net = require('node:net');
+const http = require('node:http'), fs = require('node:fs'), path = require('node:path'), vm = require('node:vm'), net = require('node:net'), zlib = require('node:zlib');
 const crypto = require('node:crypto'), { promisify } = require('node:util'), { DatabaseSync } = require('node:sqlite');
 const ROOT = __dirname, scrypt = promisify(crypto.scrypt);
 const DAY = 864e5, MAX = Number.MAX_SAFE_INTEGER; // co tro tra ca ty chip mot van
@@ -17,6 +17,14 @@ const { GAMES, PROMO_TYPES, REWARDS, DEFAULT_CFG } = JSON.parse(vm.runInNewConte
 const PAGES = new Set(['index.html', 'admin.html', 'style.css', 'admin.css', 'config.js', 'art.js', 'sym.js', 'app.js', 'fx.js', 'games.js', 'mini.js', 'admin.js']);
 const staticFile = p => { const f = p === '/' ? 'index.html' : p.slice(1); return PAGES.has(f) || /^g\/[a-z0-9]+\.(js|css)$/.test(f) || /^assets\/generated\/[a-z0-9]+\/lop\/[a-z0-9]+\.webp$/.test(f) ? f : null; };
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.webp': 'image/webp' };
+// ---- Nen va bo nho dem cho tep tinh (ban Live) ----
+const br = promisify(zlib.brotliCompress), gz = promisify(zlib.gzip);
+// Kieu nen trinh duyet nhan: uu tien br, roi gzip; q=0 la tu choi
+function kieuNen(h = '') {
+  const co = Object.fromEntries(h.toLowerCase().split(',').map(x => { const [k, ...t] = x.split(';').map(v => v.trim()); return [k, !t.some(v => /^q=0(\.0*)?$/.test(v))]; }));
+  return co.br ? 'br' : co.gzip ? 'gzip' : '';
+}
+const khop = (h, tag) => !!h && (h.trim() === '*' || h.split(',').some(x => x.trim().replace(/^W\//, '') === tag.slice(2)));
 const HEADERS = {
   'Content-Security-Policy': "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'",
   'X-Content-Type-Options': 'nosniff', 'X-Frame-Options': 'DENY', 'Referrer-Policy': 'same-origin',
@@ -383,6 +391,30 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
     let v; try { v = JSON.parse(Buffer.concat(parts)); } catch { bad(); }
     return isObj(v) ? v : bad();
   }
+  // Chu (html, js, css) giu san trong bo nho, moi kieu nen chi nen mot lan; tep doi thi doc lai. Anh da nen san, chi doc khi can gui
+  const kho = new Map();
+  async function phatTep(req, res, f, dung) {
+    const file = path.join(ROOT, f), st = await fs.promises.stat(file), dau = `${st.mtimeMs}-${st.size}`, anh = f.endsWith('.webp');
+    let m = anh ? null : kho.get(f);
+    if (!anh && m?.dau !== dau) {
+      const data = Buffer.from(dung(await fs.promises.readFile(file)));
+      m = { dau, tag: `W/"${sha(data).slice(0, 24)}"`, ban: { '': data } };
+      kho.set(f, m);
+    }
+    const tag = anh ? `W/"${dau}"` : m.tag;
+    // Anh dung lai 1 gio khong can hoi; chu thi luon hoi lai (304 neu chua doi) de ban cap nhat hien ngay
+    const h = { 'Content-Type': MIME[path.extname(f)], 'Cache-Control': anh ? 'public, max-age=3600' : 'no-cache', ETag: tag, ...(anh ? {} : { Vary: 'Accept-Encoding' }) };
+    if (khop(req.headers['if-none-match'], tag)) { delete h['Content-Type']; res.writeHead(304, h); return res.end(); }
+    let data;
+    if (anh) data = req.method === 'HEAD' ? null : await fs.promises.readFile(file);
+    else {
+      const k = kieuNen(req.headers['accept-encoding']), goc = m.ban[''];
+      if (k) { h['Content-Encoding'] = k; m.ban[k] ??= k === 'br' ? br(goc, { params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 9 } }) : gz(goc); }
+      data = await m.ban[k];
+    }
+    res.writeHead(200, { ...h, 'Content-Length': data ? data.length : st.size });
+    res.end(req.method === 'HEAD' ? undefined : data);
+  }
   async function handle(req, res) {
     for (const [k, v] of Object.entries(HEADERS)) res.setHeader(k, v);
     if (!hostOk(req.headers.host)) throw new Err(421, 'Sai tên máy chủ');
@@ -391,10 +423,11 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
       const f = dev?.file(p) || staticFile(p);
       if (!f) throw new Err(404, 'Không tìm thấy');
       if (req.method !== 'GET' && req.method !== 'HEAD') throw new Err(405, 'Không hỗ trợ');
-      let data = await fs.promises.readFile(path.join(ROOT, f)).catch(() => { throw new Err(404, 'Không tìm thấy'); });
       // Dau hieu cho net.js va admin.js biet co API (may chu tinh thi khong co, khoi goi thu)
-      if (f.endsWith('.html')) data = data.toString().replace('<html', '<html data-api');
-      if (dev) data = dev.html(f, data);
+      const dung = d => f.endsWith('.html') ? d.toString().replace('<html', '<html data-api') : d;
+      const mat = e => { throw e.code === 'ENOENT' ? new Err(404, 'Không tìm thấy') : e; };
+      if (!dev) return await phatTep(req, res, f, dung).catch(mat);
+      const data = dev.html(f, dung(await fs.promises.readFile(path.join(ROOT, f)).catch(mat)));
       res.writeHead(200, { 'Content-Type': MIME[path.extname(f)], 'Cache-Control': 'no-cache' });
       return res.end(req.method === 'HEAD' ? undefined : data);
     }

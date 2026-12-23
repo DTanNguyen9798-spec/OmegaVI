@@ -9,6 +9,8 @@ Lưu lúc 10:15 ngày 23/12/2026 (giờ Việt Nam). Hạn dự án: 3/1/2027. N
 - Máy chủ dự án: dùng để dựng hình được, trừ khoảng 11h và 17h thì chuyển về cloud. Không bật cửa sổ, không chiếm chuột.
 - Chip vui: không nạp tiền, không đổi ra tiền hay quà có giá trị thật. Tỉ lệ áp chung cho mọi người. Trên LIVE không dựng suýt trúng hay thắng giả, tài khoản máy phải ghi "Máy".
 
+- Làm và thử mọi thứ trên bản DEV. Xong hết mới chuyển một lần sang LIVE, không chuyển lẻ từng việc. Khi chuyển chỉ đưa code và hình; tài khoản thử và chip thử của DEV để lại.
+
 ## Đã xong
 - Tính năng bắn cá (cẩm nang, khóa, tự bắn, kỹ năng, bốn góc súng), bàn Rồng Hổ và Baccarat mới, xúc xắc lăn thật, hành động và kỹ xảo cho mọi trò, màn Xem thử ghi MINH HỌA.
 - DEV: kịch bản suýt trúng cho 21 trò, nút "Thử kết quả" ngay trong trò, lặp lại mỗi ván, cộng chip thử. Tiến Lên, Phỏm, Mẻ Lưới, Kho Báu, Xóc Đĩa chưa có kịch bản "suýt" riêng.
@@ -28,6 +30,18 @@ Lưu lúc 10:15 ngày 23/12/2026 (giờ Việt Nam). Hạn dự án: 3/1/2027. N
 7. **Sửa giao diện** (`dang-do/sua-giao-dien.patch`, chưa kiểm): Bầu Cua mất nút Lắc ở 1280x720, Sicbo đĩa đè chữ, Cao Thấp lá A hiện x0.00.
 
 Bản vá áp lên commit 090263a bằng `git apply`. Agent có thể đã làm thêm trong thư mục `.claude/worktrees/` nếu máy cloud này còn.
+
+## Tối ưu khi lên online
+Mục tiêu: khách vào nhanh, chơi không khựng, không mất chip. Làm theo thứ tự, xong thì đánh dấu.
+- [x] **Nén và bộ nhớ đệm** (`phatTep` trong `server.js`, chỉ chạy ở LIVE). Chữ nén br hoặc gzip; vào lại mà tệp chưa đổi thì trả 304. Ảnh dùng lại 1 giờ, nên thay ảnh cùng tên có thể chậm tối đa 1 giờ mới hiện. Đo ở commit 090263a: trang chủ cùng JS, CSS (36 tệp, chưa tính ảnh) từ 610 KB còn 213 KB, lần vào sau 0 KB nội dung.
+- [ ] **HTTPS và tên miền**: đặt sau proxy có HTTPS, chạy với `HTTPS=1`, `TEN_MIEN=<tên miền>`. Sửa cách lấy IP khách: sau proxy, máy chủ thấy mọi người chung một IP nên giới hạn đăng ký và đăng nhập sẽ chặn nhầm. Chỉ tin IP do đúng proxy của mình gửi.
+- [ ] **CDN** (như Cloudflare) phát ảnh thay máy chủ. Không lưu đệm `/api/`.
+- [ ] **Giảm dung lượng ảnh**: chỉ tải ảnh của trò đang mở, có cỡ nhỏ cho điện thoại.
+- [ ] **Đăng ký và đăng nhập dồn dập**: xếp hàng bước mã hóa mật khẩu, báo khách đang chờ, thử máy nhiều nhân hơn. Không hạ độ mạnh mã hóa.
+- [ ] **Máy chủ tính kết quả và giữ chip**: bắt buộc trước khi mở cho người lạ. Thay đổi lớn, chờ chủ dự án quyết.
+- [ ] **Mất mạng giữa ván**: tự nối lại, trở về đúng ván, không trừ cược hai lần.
+- [ ] **Sao lưu tự động** (`--sao-luu` theo lịch, chép ra máy khác, thử khôi phục), theo dõi lỗi và báo khi máy chủ ngừng, tự chạy lại.
+- [ ] **Đo tải trên mạng thật** với `tai/nguoi300.js` (cần sửa để gọi máy chủ ở xa) và điện thoại 4G. Đo lại sau khi có Casino Live. Mốc đề xuất: 95% yêu cầu dưới 300 ms, trang mở dưới 3 giây trên 4G.
 
 ## Làm sau
 - Dựng lại 12 bộ symbol và nhân vật theo thứ tự trong `danh-gia-giao-dien.md`; bỏ mắt to, thú bông, tên "Khỉ Tí", "Mèo Mun".
