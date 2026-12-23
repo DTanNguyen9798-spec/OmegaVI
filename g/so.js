@@ -42,15 +42,15 @@ function sbPlay() {
   sbHist = [...sbHist, d[0] + d[1] + d[2]].slice(-10);
   return { d, bet, back };
 }
-const sbBowl = `<svg class="sbbowl" viewBox="0 0 260 120" preserveAspectRatio="none" aria-hidden="true"><path d="M4 108Q10 10 130 10t126 98q-60 16-126 16T4 108Z" fill="url(#gVio)" stroke="#ffc62e" stroke-width="4"/><path d="M24 92q53-22 106 0t106 0" fill="none" stroke="#ffe27a" stroke-width="5"/><path d="M36 58Q56 26 100 20" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="7" stroke-linecap="round"/><ellipse cx="130" cy="12" rx="24" ry="11" fill="url(#gGold)" stroke="#a85a00" stroke-width="2"/></svg>`;
+const sbBowl = '<i class="sbchup" aria-hidden="true"></i>'; // chup kinh, CSS trong g/dien.css
 
-PLAY.sicbo = (dice = [1, 3, 5], msg = 'Chọn cửa, chạm để đặt chip', done = false) => {
+PLAY.sicbo = (dice = [1, 3, 5], msg = 'Chọn cửa, chạm để đặt chip', done = false, cu = {}) => {
   const total = sbSum(sbBets), won = k => done && SB[k].mul(dice) > 0;
-  const door = k => `<button class="sbdoor ${sbBets[k] ? 'on' : ''} ${won(k) ? 'hit' : ''}" data-sb="${k}" aria-label="${SB[k].name}, hệ số ${SB[k].m}"><span>${SB[k].label}</span>${k[0] === 's' ? '<em>x2·3·13</em>' : `<em>x${SB[k].m}</em>`}<small>${sbBets[k] ? fmt(sbBets[k]) : ''}</small></button>`;
+  const door = k => `<button class="sbdoor ${sbBets[k] ? 'on' : ''} ${won(k) ? 'hit' : ''}" data-sb="${k}" aria-label="${SB[k].name}, hệ số ${SB[k].m}"><span>${SB[k].label}</span>${k[0] === 's' ? '<em>x2·3·13</em>' : `<em>x${SB[k].m}</em>`}${cu[k] ? `<small class="luc">${fmt(cu[k])}</small><small class="tra" ${won(k) ? 'data-coc' : ''}>${won(k) ? '+' + fmt(Math.round(cu[k] * SB[k].mul(dice))) : ''}</small>` : `<small>${sbBets[k] ? fmt(sbBets[k]) : ''}</small>`}</button>`;
   const grid = (cls, keys) => `<div class="sbgrid ${cls}">${keys.map(door).join('')}</div>`;
   const keys = Object.keys(SB).filter(k => SB[k].tab === sbTab);
   const panel = sbTab === 'chinh' ? grid('two', keys.filter(k => k !== 'any')) + grid('one', ['any']) : sbTab === 'tong' ? grid('five', keys) : sbTab === 'doi' ? grid('three', keys.filter(k => k[0] === 'd')) + grid('three', keys.filter(k => k[0] === 'b')) + grid('one', ['any']) : grid(sbTab === 'cap' ? 'five pairs' : 'three', keys);
-  $('body').innerHTML = `<h2>Sicbo</h2>${balance()}<div class="table sbtable">${dice.map(n => dieCube(n)).join('')}${sbBowl}</div><p class="msg" aria-live="polite">${msg}</p>
+  $('body').innerHTML = `<h2>Sicbo</h2>${balance()}<div class="table xx sbtable">${dice.map(n => dieCube(n, '#fff1d8', '#241032')).join('')}${sbBowl}${done ? `<em class="tong">${dice[0] + dice[1] + dice[2]}</em>` : ''}</div><p class="msg" aria-live="polite">${msg}</p>
     <div class="sbhist" aria-label="Tổng các ván gần đây">${sbHist.map(s => `<span class="${s >= 11 ? 'big' : ''}">${s}</span>`).join('')}</div>
     <div class="sbtabs">${Object.entries(SB_TABS).map(([k, [n]]) => {
       const staked = Object.keys(sbBets).some(b => SB[b].tab === k);
@@ -64,7 +64,9 @@ PLAY.sicbo = (dice = [1, 3, 5], msg = 'Chọn cửa, chạm để đặt chip', 
   document.querySelectorAll('[data-tabsb]').forEach(b => b.onclick = () => { sbTab = b.dataset.tabsb; again(); });
   document.querySelectorAll('[data-sb]').forEach(b => b.onclick = () => {
     if (total + stake > w.chip) return PLAY.sicbo(dice, need);
-    sbBets[b.dataset.sb] = (sbBets[b.dataset.sb] || 0) + stake; PLAY.sicbo(dice, `${SB[b.dataset.sb].name}: ${fmt(sbBets[b.dataset.sb])}. Đặt thêm hoặc bấm Lắc`);
+    const k = b.dataset.sb;
+    sbBets[k] = (sbBets[k] || 0) + stake; PLAY.sicbo(dice, `${SB[k].name}: ${fmt(sbBets[k])}. Đặt thêm hoặc bấm Lắc`);
+    datChip(document.querySelector(`[data-sb=${k}] small`));
   });
   if (total) $('sbclear').onclick = () => { sbBets = {}; PLAY.sicbo(dice); };
   else if (sbLast) $('sbagain').onclick = () => {
@@ -76,9 +78,9 @@ PLAY.sicbo = (dice = [1, 3, 5], msg = 'Chọn cửa, chạm để đặt chip', 
     if (!r) return PLAY.sicbo(dice, need);
     const s = r.d[0] + r.d[1] + r.d[2], net = r.back - r.bet;
     const kind = sbTriple(r.d) ? `bộ ba ${r.d[0]}` : `${s >= 11 ? 'Tài' : 'Xỉu'}, ${s % 2 ? 'Lẻ' : 'Chẵn'}`;
-    PLAY.sicbo(r.d, `${s} điểm, ${kind}. ${outcome(net)}`, true);
+    PLAY.sicbo(r.d, `${s} điểm, ${kind}. ${outcome(net)}`, true, sbLast);
     $('dlg').scrollTop = 0;
-    reveal(2200, 'roll', net, r.bet);
+    reveal(1900, 'roll long', net, r.bet);
   };
 };
 
@@ -114,8 +116,8 @@ function knPlay() {
   return knLast = { balls, hits, back, bet, k };
 }
 const knBall = (n, cls = '') => `<span class="knball c${(n - 1) / 10 | 0} ${cls}">${n}</span>`;
-const knGlobe = () => `<div class="knglobe" id="knglobe" aria-hidden="true">${[7, 12, 23, 31, 4, 38, 19, 26, 15, 34].map((n, i) =>
-  `<b style="--x:${[8, 30, 52, 68, 18, 42, 62, 6, 34, 56][i]}px;--y:${[50, 62, 56, 42, 66, 46, 62, 36, 32, 28][i]}px;--i:${i}">${knBall(n)}</b>`).join('')}</div>`;
+const knGlobe = () => `<div class="knglobe" id="knglobe" aria-hidden="true">${[7, 12, 23, 31, 4, 38, 19, 26, 15, 34, 2, 40, 29, 11, 36, 21].map((n, i) =>
+  `<b style="--x:${[10, 30, 50, 70, 20, 40, 60, 80, 34, 54, 16, 74, 26, 46, 64, 40][i]}px;--y:${[62, 80, 82, 76, 70, 64, 66, 60, 50, 50, 48, 46, 36, 36, 38, 24][i]}px;--i:${i}">${knBall(n)}</b>`).join('')}</div>`;
 const knTray = r => Array.from({ length: KN_DRAW }, (_, i) => `<i id="knS${i}">${r ? knBall(r.balls[i], knPicks.includes(r.balls[i]) ? 'got' : '') : ''}</i>`).join('');
 const knSay = r => `Trúng ${r.hits}/${r.k} số${knMul(r.k, r.hits) ? `, x${knMul(r.k, r.hits)}` : ''}. ${outcome(r.back - r.bet)}`;
 function knStop() { if (knRun) { knRun.timers.forEach(clearTimeout); knRun = null; } }
@@ -153,6 +155,7 @@ PLAY.keno = (msg = '') => {
     if (!res) return PLAY.keno(need);
     PLAY.keno();
     $('dlg').scrollTop = 0;
+    datChip($('knglobe'));
     if (still()) return celebrate(res.back - res.bet, res.bet);
     knAnimate(res);
   };
@@ -173,24 +176,48 @@ function knAnimate(res) {
   for (let i = 0; i < KN_DRAW; i++) $('knS' + i).innerHTML = '';
   $('knspin').hidden = true;
   $('knskip').hidden = false;
+  // Long bong: 16 qua bi thoi tung, va vao thanh cau. Chi la hinh, so ra da chot tu truoc
+  const long = $('knglobe'), R = long.clientWidth / 2, bi = [...long.children].map(e => ({ e, r: e.offsetWidth / 2, x: e.offsetLeft + e.offsetWidth / 2 - R, y: e.offsetTop + e.offsetWidth / 2 - R, u: rand(-200, 200), v: rand(-300, 0), g: 0 }));
+  bi.forEach(q => { q.e.style.left = q.e.style.top = 0; });
+  let truoc = performance.now();
+  const khuay = () => {
+    if (knRun !== run || !long.isConnected) return;
+    const luc = performance.now(), dt = Math.min(.033, (luc - truoc) / 1000); truoc = luc;
+    for (const q of bi) {
+      q.v += 900 * dt; if (q.y > R * .35) { q.v -= rand(1500, 5200) * dt; q.u += rand(-1900, 1900) * dt; }
+      q.x += q.u * dt; q.y += q.v * dt; q.g += q.u * dt * 5;
+      const d = Math.hypot(q.x, q.y), m = R - q.r - 2;
+      if (d > m) { const a = q.x / d, b = q.y / d, k = q.u * a + q.v * b; q.x = a * m; q.y = b * m; if (k > 0) { q.u -= 1.8 * k * a; q.v -= 1.8 * k * b; } }
+      q.e.style.transform = `translate(${q.x + R - q.r}px,${q.y + R - q.r}px) rotate(${q.g}deg)`;
+    }
+    requestAnimationFrame(khuay);
+  };
+  khuay();
   let hits = 0;
   const show = i => {
     const n = res.balls[i], got = mine.has(n), slot = $('knS' + i);
+    // Qua gan day nhat roi khoi long
+    const roi = bi.reduce((a, b) => b.y > a.y ? b : a); bi.splice(bi.indexOf(roi), 1); roi.e.remove();
+    long.classList.remove('nha'); void long.offsetWidth; long.classList.add('nha');
     slot.innerHTML = knBall(n, `fly ${got ? 'got' : ''}`);
     const a = $('knglobe').getBoundingClientRect(), b = slot.getBoundingClientRect();
     slot.firstChild.style.setProperty('--dx', `${a.left + a.width / 2 - b.left - b.width / 2}px`);
     slot.firstChild.style.setProperty('--dy', `${a.bottom - b.top - b.height}px`);
     $('kn' + n).classList.add(got ? 'hit' : 'out');
-    if (got) $('knmsg').textContent = `Đang trúng ${++hits}/${res.k} số`;
+    if (got) {
+      $('knmsg').textContent = `Đang trúng ${++hits}/${res.k} số`;
+      q('.knpays [data-hit]').forEach(e => e.classList.toggle('got', +e.dataset.hit === hits));
+    }
     window.sfx?.(got ? 'hit' : 'pop', hits);
   };
   const finish = () => {
     if (knRun !== run) return;
     PLAY.keno();
     celebrate(res.back - res.bet, res.bet);
+    if (res.back > res.bet) chipBay(document.querySelector('.g-keno .knpays .got'), $('knchip'), 7, 250);
   };
-  res.balls.forEach((_, i) => run.timers.push(setTimeout(() => show(i), 500 + i * 420)));
-  run.timers.push(setTimeout(finish, 500 + KN_DRAW * 420 + 250));
+  res.balls.forEach((_, i) => run.timers.push(setTimeout(() => show(i), 380 + i * 290)));
+  run.timers.push(setTimeout(finish, 380 + KN_DRAW * 290 + 330));
   $('knskip').onclick = finish;
   onLeave = knStop;
 }

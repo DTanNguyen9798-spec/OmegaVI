@@ -111,20 +111,6 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--gold)}
 /* Ban choi */
 .table{position:relative;min-height:142px;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;background:radial-gradient(#16b07a,#064a4a);border:4px solid #ffc62e;border-radius:60px;padding:14px;margin:10px 0;box-shadow:inset 0 6px 22px #000b,0 5px 0 #a85a00;perspective:700px}
 .pc{width:80px;height:auto;overflow:visible;filter:drop-shadow(0 4px 4px #0008)}
-.cube{width:72px;height:72px;margin:6px;filter:drop-shadow(0 10px 6px #0007)}
-.cube>span{display:block;position:relative;width:100%;height:100%;transform-style:preserve-3d;transform:rotateX(-20deg) rotateY(24deg)}
-.cube i{position:absolute;inset:0;border-radius:11px;overflow:hidden;background:#fff4dc;backface-visibility:hidden;box-shadow:inset 0 0 10px #0004}
-.cube i svg{display:block;width:100%;height:100%}
-.cube i:nth-child(1){transform:translateZ(36px)}
-.cube i:nth-child(2){transform:rotateY(-90deg) translateZ(36px);filter:brightness(.72)}
-.cube i:nth-child(3){transform:rotateX(90deg) translateZ(36px);filter:brightness(1.16)}
-.cube i:nth-child(4){transform:rotateX(-90deg) translateZ(36px)}
-.cube i:nth-child(5){transform:rotateY(90deg) translateZ(36px);filter:brightness(.72)}
-.cube i:nth-child(6){transform:rotateY(180deg) translateZ(36px)}
-.busy.roll .cube>span{animation:roll 1.15s cubic-bezier(.2,.7,.3,1) both}
-.busy.roll .cube:nth-child(2)>span{animation-duration:1s}
-.busy.roll .cube:nth-child(3)>span{animation-duration:1.25s}
-.busy.roll.two .cube:first-child>span{animation:none}
 .busy .msg,.busy>h2+p b{visibility:hidden}
 .busy .acts,.busy .chips,.busy>.go,.busy .bc,.busy .lv{opacity:.55}
 .chips{display:flex;justify-content:center;gap:10px;margin:14px 0}
@@ -216,7 +202,6 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--gold)}
 @keyframes blink{50%{fill:#ff3f6c}}
 @keyframes fade{from{opacity:0}}
 @keyframes win{0%{opacity:0;scale:.2}20%{opacity:1;scale:1.25}32%,75%{opacity:1;scale:1}100%{opacity:0;scale:1.1;translate:0 -60px}}
-@keyframes roll{0%{transform:translateY(-170px) rotateX(980deg) rotateY(-760deg)}45%{transform:translateY(16px) rotateX(420deg) rotateY(-260deg)}65%{transform:translateY(-34px) rotateX(160deg) rotateY(-60deg)}85%{transform:translateY(4px) rotateX(0deg) rotateY(14deg)}100%{transform:rotateX(-20deg) rotateY(24deg)}}
 @keyframes shake{from{transform:translateX(-9px) rotate(-3deg)}to{transform:translateX(9px) rotate(3deg)}}
 @keyframes lift{0%,70%{opacity:1;transform:none}100%{opacity:0;transform:translate(70px,-120px) rotate(28deg)}}
 @keyframes deal{from{opacity:0;transform:translate(120px,-120px) rotate(50deg) rotateY(180deg)}}

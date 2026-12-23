@@ -1,0 +1,126 @@
+/* Hoat canh ban choi: xuc xac khoi, la bai lat, chip bay, nut bo qua. JS o dau games.js */
+/* ===== Xuc xac ===== */
+.cube{--d:54px;--z:0deg;position:relative;flex:none;width:var(--d);height:var(--d);will-change:transform}
+.cube>span{display:block;position:relative;width:100%;height:100%;transform-style:preserve-3d;transform:perspective(620px) rotateX(21deg) rotateZ(var(--z))}
+.cube:before{content:'';position:absolute;inset:-14% -22% -32% -14%;border-radius:50%;background:radial-gradient(closest-side,#000 40%,#0008 68%,#0000);opacity:calc(.75 - var(--h,0)*.5);transform:translate(var(--bx,0px),var(--by,0px)) rotate(var(--z)) scale(calc(1 - var(--h,0)*.12))}
+.cube i{position:absolute;inset:0;border-radius:18%;overflow:hidden;background:var(--loi,#8f0418);backface-visibility:hidden}
+.cube i svg{display:block;width:100%;height:100%}
+.cube circle{stroke:#0005;stroke-width:1.6}
+.cube i:nth-child(1){transform:translateZ(calc(var(--d)/2));--t:.02}
+.cube i:nth-child(2){transform:rotateY(-90deg) translateZ(calc(var(--d)/2));--t:.4}
+.cube i:nth-child(3){transform:rotateX(90deg) translateZ(calc(var(--d)/2));--t:.2}
+.cube i:nth-child(4){transform:rotateX(-90deg) translateZ(calc(var(--d)/2));--t:.6}
+.cube i:nth-child(5){transform:rotateY(90deg) translateZ(calc(var(--d)/2));--t:.5}
+.cube i:nth-child(6){transform:rotateY(180deg) translateZ(calc(var(--d)/2));--t:.6}
+/* Bong lang va toi sang theo huong den (--t do JS tinh) */
+.cube>span>i:after{content:'';z-index:2;position:absolute;inset:0;border-radius:inherit;background:radial-gradient(circle at 22% 14%,#fffc,#fff3 13%,#0000 32%),linear-gradient(135deg,#fff2,#0000 50%,#0003);box-shadow:inset 0 0 0 1px #fff2,inset 0 -4px 8px #0004}
+/* Bong toi tung mat */
+.cube i:before{content:'';position:absolute;inset:0;z-index:1;background:#14000f;opacity:var(--t)}
+/* Loi trong lap khe o goc bo tron */
+.cube>span:before,.cube>span:after{content:'';position:absolute;inset:2.5%;border-radius:12%;background:var(--loi,#8f0418)}
+.cube>span:before{transform:translateZ(calc(var(--d)*.47))}
+.cube>span:after{transform:translateZ(calc(var(--d)*-.47))}
+.g-sicbo .cube{--loi:#d9c39a}.g-baucua .cube{--loi:#d8b878}.g-hainhip .cube{--loi:#08704e}
+.g-sicbo .cube circle[r="9"]{fill:#e01237}
+.g-baucua .cube i{background:radial-gradient(#fffaf0,#ffe6b0)}
+
+.table>.cube{z-index:3!important}
+/* Dia tron giua ban; ba vien nam thanh tam giac */
+.table:has(>.cube,>.hid){--d:54px;min-height:206px;flex-wrap:nowrap!important}
+.table:has(>.cube,>.hid)>.cube,.table:has(>.cube,>.hid)>.hid{position:absolute;z-index:2;left:50%;top:50%;width:var(--d);height:var(--d);margin:calc(var(--y)*1px - var(--d)/2) 0 0 calc(var(--x)*1px - var(--d)/2)}
+.table>.cube:nth-of-type(1),.table:has(>.cube,>.hid)>.hid:nth-of-type(1){--x:-45;--y:-2;--z:-19deg}
+.table>.cube:nth-of-type(2),.table:has(>.cube,>.hid)>.hid:nth-of-type(2){--x:19;--y:-43;--z:13deg}
+.table>.cube:nth-of-type(3),.table:has(>.cube,>.hid)>.hid:nth-of-type(3){--x:27;--y:37;--z:-9deg}
+.table:has(>.cube,>.hid):before{content:'';z-index:1;position:absolute;left:50%;top:50%;width:192px;height:192px;margin:-96px;border-radius:50%;background:radial-gradient(#5a1420,#2c0713 62%,#160208);border:5px solid #f0b445;box-shadow:0 0 0 3px #6d3406,0 0 0 5px #ffe08a88,0 8px 16px #000b,inset 0 8px 22px #000d,inset 0 -4px 12px #ff9d3f44}
+.table:has(>.cube,>.hid):after{content:'';z-index:1;position:absolute;left:50%;top:50%;width:196px;height:196px;margin:-98px;border-radius:50%;border:5px solid #ffe27a;opacity:0;pointer-events:none}
+.table.no:after{animation:dn-vong .75s ease-out}
+.busy.roll .table:has(>.cube,>.hid){z-index:5}
+.tong{position:absolute;z-index:4;left:calc(50% - 112px);top:10px;min-width:46px;padding:0 10px;border-radius:24px;font-style:normal;font-weight:800;font-size:25px;line-height:38px;color:#ffe27a;background:linear-gradient(#b01230,#4d0614);border:2px solid #ffd23e;box-shadow:0 3px 8px #000a}
+.busy .tong,.busy .diem,.busy .tra{visibility:hidden}
+.no .tong{animation:dn-tong .45s cubic-bezier(.2,1.6,.4,1) both}
+.luc,.busy .luc+.tra{display:none!important}.busy .luc{display:block!important}
+.tra:not(:empty){color:#3b1200!important;background:var(--metal)!important;animation:dn-tra .3s both}
+
+/* Tai Xiu: hai ben ban */
+.txben{position:absolute;top:0;bottom:0;width:calc(50% - 98px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font:400 clamp(25px,6.6vw,54px)/1.2 'Paytone One','Baloo 2',sans-serif}
+.txben.tai{left:0}.txben.xiu{right:0}
+.txben span{position:relative;padding:.12em .1em 0;background:linear-gradient(#fff6b8,#ffb52e 48%,#e0620c 54%,#ffd27a);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 1px #2a0800) drop-shadow(0 2px 0 #4d1400) drop-shadow(0 2px 5px #000)}
+.txben.xiu span{background-image:linear-gradient(#fff,#cfe2f5 48%,#7b9cc2 54%,#eef6ff)}
+.txben small{padding:0 9px;border-radius:12px;font:800 14px/22px 'Baloo 2',sans-serif;color:#fff;background:#0b2a18e0;box-shadow:0 0 0 1.5px #ffd23e}
+.txben:before{content:'';position:absolute;left:50%;top:50%;width:230px;height:230px;margin:-115px;opacity:0;background:repeating-conic-gradient(#ffd23eb0 0 7deg,#ffb40000 13deg 24deg);-webkit-mask:radial-gradient(#000 8%,#0000 66%);mask:radial-gradient(#000 8%,#0000 66%);pointer-events:none}
+.no .txben.sang:before{opacity:1;animation:turn 7s linear infinite}
+.no .txben.sang span{filter:drop-shadow(0 0 1.5px #200600) drop-shadow(0 2px 0 #4d1400) drop-shadow(0 0 7px #000);animation:dn-dap .55s ease-in-out infinite alternate}
+.no .txben:not(.sang){opacity:.5}
+.table.thang{animation:dn-ban .5s 3 alternate}
+
+/* Bau Cua: bat su up, xoc roi hat len */
+.batup{position:absolute;z-index:3;left:50%;top:50%;width:182px;height:182px;margin:-91px;border-radius:50%;opacity:0;pointer-events:none;background:radial-gradient(circle at 32% 22%,#fff9 0 3%,#fff0 24%),radial-gradient(#e8b23c 0 3%,#7a1022 4% 15%,#ffd86b 15.5% 18%,#0000 18.5% 48%,#ffd86b 48.5% 50%,#0000 50.5% 53%,#ffd86b 53.5% 54.5%,#0000 55%),repeating-conic-gradient(#0000 0 12deg,#ffd86b30 12deg 15deg,#0000 15deg 30deg),radial-gradient(circle at 42% 36%,#e2284a,#9c0c28 42%,#4a0312 70%);box-shadow:0 0 0 4px #ffcf5a,0 16px 22px #000c,inset 0 -14px 26px #0009}
+.busy.roll .batup{animation:dn-bat 1.85s both}
+
+/* Sicbo: chup kinh */
+.g-sicbo .sbtable{min-height:150px;margin:4px 0;padding:0}
+.g-sicbo .sbtable>.cube{--d:46px}
+.g-sicbo .sbtable>.cube{margin:calc(var(--y)*.74px - var(--d)/2) 0 0 calc(var(--x)*.8px - var(--d)/2)}
+.g-sicbo .sbtable:before{width:142px;height:142px;margin:-71px;background:radial-gradient(#123a7c,#0a1c4c 62%,#040b26)}
+.g-sicbo .sbtable:after{width:146px;height:146px;margin:-73px}
+.g-sicbo .tong{left:calc(50% - 128px)}
+.sbchup{position:absolute;z-index:3;left:50%;top:50%;width:148px;height:148px;margin:-74px;border-radius:50%;opacity:0;pointer-events:none;background:radial-gradient(circle at 30% 22%,#fffd 0 5%,#fff5 13%,#fff0 30%),radial-gradient(circle at 74% 80%,#9fe6ff66,#fff0 24%),radial-gradient(#fff0 52%,#bfeaff3a 62%,#e8f8ffb0 69%);box-shadow:0 0 0 3px #ffd86b,0 0 24px #7fdcff88}
+.busy.roll .sbchup{animation:dn-chup 1.9s both}
+.busy.roll.long .table:before{animation:dn-may .09s linear infinite alternate}
+@media(min-width:700px){.table:has(>.cube,>.hid):not(.sbtable){--d:69px;min-height:264px}.table:has(>.cube,>.hid):not(.sbtable)>.cube{--d:69px}.table:has(>.cube,>.hid):not(.sbtable)>.cube,.table:has(>.cube,>.hid):not(.sbtable)>.hid{margin:calc(var(--y)*1.28px - var(--d)/2) 0 0 calc(var(--x)*1.28px - var(--d)/2)}.table:has(>.cube,>.hid):not(.sbtable):before{width:246px;height:246px;margin:-123px}.table:has(>.cube,>.hid):not(.sbtable):after{width:250px;height:250px;margin:-125px}.batup{scale:1.28}.xx:not(.sbtable) .tong{left:calc(50% - 146px)}.txben{width:calc(50% - 126px)}}
+
+/* Dien anh: toi quanh ban khi lac, vet anh kim quet qua luc chot */
+.busy:is(.roll,.bai):before{content:'';position:fixed;inset:0;z-index:4;pointer-events:none;background:radial-gradient(ellipse 72% 46% at 50% 24%,#0000 45%,#050008d9);animation:fade .25s both}
+.busy.bai .table{z-index:5}
+.quet{position:absolute;z-index:4;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none}
+.quet:before{content:'';position:absolute;inset:-30% auto -30% 0;width:26%;opacity:0;background:linear-gradient(90deg,#fff0,#fff3c466 40%,#ffffffb0 52%,#ffd86b55 62%,#fff0);transform:translateX(-140%) skewX(-22deg);mix-blend-mode:screen;animation:dn-quet .7s .08s ease-in-out}
+.hang.an .la>span:after,.ct.dung .moi>span:after{content:'';position:absolute;inset:3%;border-radius:8px;background:linear-gradient(110deg,#fff0 38%,#fffc 50%,#ffd86b66 56%,#fff0 66%) 150% 0/300% 100% no-repeat;animation:dn-kim .8s ease-in-out both}
+.busy .la>span:after{display:none}
+@keyframes dn-quet{0%{opacity:1}100%{opacity:1;transform:translateX(420%) skewX(-22deg)}}
+@keyframes dn-kim{to{background-position:-60% 0}}
+
+/* ===== La bai ===== */
+.la{position:relative;flex:none;display:block;width:74px}
+.la>span{display:block;transform-style:preserve-3d;transform:perspective(700px)}
+.la .pc{display:block;width:100%;backface-visibility:hidden}
+.la>span>i{position:absolute;inset:0;transform:rotateY(180deg);backface-visibility:hidden}
+.hopbai{position:absolute;z-index:3;right:12px;top:10px;width:54px;height:66px;border-radius:9px;background:linear-gradient(115deg,#3b1206,#8a3b12 45%,#2a0b04);border:2px solid #ffcf5a;box-shadow:0 7px 12px #000b,inset 0 2px 3px #ffe9b088}
+.hopbai i{position:absolute;left:7px;bottom:calc(5px + var(--k,0px));width:37px;height:50px;border-radius:5px;background:url(../assets/generated/trong/lop/lalung.webp) 50%/170% auto;box-shadow:0 1px 2px #000a}
+.hopbai i:nth-child(2){--k:3px}.hopbai i:nth-child(3){--k:6px}
+.table.xd{flex-direction:column;gap:2px;min-height:300px;padding:10px 12px;border-radius:44px}
+.table.xd.trong{min-height:180px}
+.hang{display:flex;justify-content:center;padding-left:26px;min-height:104px}
+.hang .la{margin-left:-26px}
+.hang:has(.la:nth-child(5)) .la{margin-left:-42px}.hang:has(.la:nth-child(5)){padding-left:42px}
+.diem{margin:0!important;padding:0 14px;border-radius:14px;font-weight:800;line-height:24px;background:#04180fc0;box-shadow:0 0 0 1.5px #ffd23e99}
+.coc{position:absolute;z-index:2;left:14px;top:50%;margin-top:-34px;width:52px;text-align:center}
+.coc img{display:block;width:46px;margin:0 auto -36px;filter:drop-shadow(0 3px 2px #0009)}
+.coc b{display:block;margin-top:38px;padding:0 6px;width:max-content;min-width:100%;border-radius:10px;font-size:14px;line-height:21px;color:#ffe27a;background:#04180fd0}
+.busy .hang.an .la,.busy .hang.kem .la{filter:none;animation:none}
+.hang.an .la{filter:drop-shadow(0 0 9px #ffd23e);animation:dn-nhay .5s 3}
+.hang.kem .la{filter:brightness(.55) saturate(.6)}
+.table.ct{min-height:196px;gap:16px}
+.ct .la{width:104px}
+.ct .la.cu{width:74px;rotate:-9deg;filter:brightness(.68)}
+.ct .la.trong{height:105px;border:2px dashed #ffe27a66;border-radius:10px;filter:none}
+.coc.chong{left:18px;top:auto;bottom:10px;margin:0}
+.coc.chong img{width:40px;margin-bottom:-33px}.coc.chong b{margin-top:34px}
+body #body:not(.busy) .ct.dung{box-shadow:inset 0 0 0 3px #7a3c08,inset 0 0 40px #2fe08a,0 5px 0 #7a3c08,0 0 26px #2fe08a}
+#body:not(.busy) .ct.dung .moi{animation:dn-nhay .45s 1}
+#body:not(.busy) .ct.sai .moi{filter:saturate(.6) drop-shadow(0 0 10px #ff1f3f);animation:dn-sai .4s}
+
+/* ===== Chip bay, bo qua ===== */
+.chipbay{position:fixed;z-index:6;left:-17px;top:-17px;width:34px;height:34px;pointer-events:none;filter:drop-shadow(0 4px 4px #0009)}
+.boqua{position:fixed;z-index:7;left:50%;bottom:max(16px,env(safe-area-inset-bottom));translate:-50%;min-height:44px;padding:6px 22px;border-radius:24px;font-weight:800;font-size:15px;color:#ffe9b0;background:#1c0409e8;border:2px solid #e9b04a;box-shadow:0 4px 14px #000a;animation:fade .3s .25s both}
+h2+p b{display:inline-block}
+
+@keyframes dn-vong{0%{opacity:1;transform:scale(.97);box-shadow:0 0 30px #ffb400,inset 0 0 30px #ffb400}100%{opacity:0;transform:scale(1.4);box-shadow:0 0 50px #ffb40000}}
+@keyframes dn-may{from{transform:translateY(2px) scale(1.01,.98)}to{transform:translateY(-3px) scale(.99,1.02)}}
+@keyframes dn-tong{from{opacity:0;transform:scale(2.4)}}
+@keyframes dn-tra{from{opacity:0;transform:scale(1.25)}}
+@keyframes dn-dap{from{transform:scale(1)}to{transform:scale(1.22)}}
+@keyframes dn-ban{to{box-shadow:inset 0 0 0 3px #ffe27a,inset 0 0 50px #ffb400aa,0 5px 0 #7a3c08,0 0 34px #ffd23e}}
+@keyframes dn-bat{0%{opacity:0;transform:translateY(-120px) scale(1.3)}7%{opacity:1;transform:none}12%{transform:translate(-13px,-8px) rotate(-16deg)}17%{transform:translate(13px,3px) rotate(14deg)}22%{transform:translate(-14px,3px) rotate(-14deg)}27%{transform:translate(13px,-9px) rotate(16deg)}32%{transform:translate(-9px,-5px) rotate(-10deg)}37%,42%{opacity:1;transform:none}52%{opacity:1;transform:translate(40px,-96px) rotate(50deg) scale(1.3)}60%,100%{opacity:0;transform:translate(120px,-190px) rotate(130deg) scale(1.45)}}
+@keyframes dn-chup{0%{opacity:0;transform:translateY(-60px)}6%,84%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-120px) scale(1.2)}}
+@keyframes dn-nhay{40%{transform:translateY(-14px)}}
+@keyframes dn-sai{20%,60%{transform:translateX(-9px) rotate(-4deg)}40%,80%{transform:translateX(9px) rotate(4deg)}}

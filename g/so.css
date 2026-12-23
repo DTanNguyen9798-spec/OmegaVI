@@ -1,8 +1,8 @@
+@import "dien.css"; /* hoat canh: xuc xac, la bai, chip bay */
 /* Sicbo va Keno */
 dialog.g-sicbo,dialog.g-keno{width:min(94vw,540px)}
 
 /* ===== Sicbo ===== */
-.g-sicbo .sbtable{min-height:104px;padding:6px;margin:6px 0}
 .g-sicbo h2{margin-bottom:0}
 .g-sicbo p{margin:3px 0}
 .g-sicbo .msg{font-size:16px;line-height:1.25}
@@ -12,9 +12,6 @@ dialog.g-sicbo,dialog.g-keno{width:min(94vw,540px)}
 .g-sicbo .sbfoot .chips [aria-pressed=true]{transform:translateY(-4px) scale(1.08)}
 .g-sicbo .sbfoot .acts{margin-top:0;gap:8px;flex-wrap:nowrap}
 .g-sicbo .sbfoot .go{flex:1;min-height:44px;padding:6px 8px;font-size:17px}
-.g-sicbo .sbbowl{position:absolute;left:3%;top:-6%;width:94%;height:108%;opacity:0;pointer-events:none;filter:drop-shadow(0 8px 8px #0009);z-index:2}
-.g-sicbo .busy.roll .sbbowl{animation:sb-bowl 2.2s both}
-.g-sicbo .busy.roll .cube>span,.g-sicbo .busy.roll .cube:nth-child(n)>span{animation:sb-land .6s 1.55s both}
 .g-sicbo .sbhist{display:flex;justify-content:center;gap:4px;margin:2px 0 4px}
 .g-sicbo .sbhist:empty{display:none}
 .g-sicbo .sbhist span{min-width:24px;height:24px;line-height:24px;border-radius:50%;font-size:13px;font-weight:800;background:linear-gradient(#5ff0ff,#0b63c9)}
@@ -38,7 +35,6 @@ dialog.g-sicbo,dialog.g-keno{width:min(94vw,540px)}
 .g-sicbo .sbgrid.pairs .sbdice svg{width:21px;height:21px}
 .g-sicbo .sbgrid.three:has(.sbdice) .sbdoor{min-height:48px;padding:2px}
 .g-sicbo .sbgrid.three .sbdice svg{width:20px;height:20px}
-.g-sicbo .table .cube{margin:4px 11px;zoom:.84}
 .g-sicbo .sbdoor{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;min-height:56px;padding:4px 2px;border-radius:13px;color:#6a1400;background:radial-gradient(circle at 50% 30%,#fff,#ffe9b0);border:2px solid #ffc62e;box-shadow:0 3px 0 #a85a00;line-height:1.15;transition:transform .12s}
 .g-sicbo .sbdoor:active{transform:scale(.94)}
 .g-sicbo .sbdoor b{display:block;font-size:19px}
@@ -56,21 +52,22 @@ dialog.g-sicbo,dialog.g-keno{width:min(94vw,540px)}
 .g-sicbo .sbdoor.hit{box-shadow:0 0 0 4px #ff3f6c,0 0 18px #ffd23e;animation:pulse .6s 6}
 .g-sicbo .busy .sbdoor.hit{box-shadow:0 3px 0 #a85a00;animation:none}
 .g-sicbo .busy .sbtabs,.g-sicbo .busy .sbpanel{opacity:.55}
-@keyframes sb-bowl{0%{opacity:1;transform:translateY(-70px)}12%{opacity:1;transform:none}20%{opacity:1;transform:translate(-14px,-10px) rotate(-6deg)}28%{opacity:1;transform:translate(14px,2px) rotate(6deg)}36%{opacity:1;transform:translate(-14px,-12px) rotate(-6deg)}44%{opacity:1;transform:translate(14px,0) rotate(6deg)}52%{opacity:1;transform:translate(-9px,-7px) rotate(-4deg)}60%,70%{opacity:1;transform:none}100%{opacity:0;transform:translate(90px,-110px) rotate(32deg)}}
-@keyframes sb-land{0%{transform:rotateX(-20deg) rotateY(24deg) scale(.9)}45%{transform:translateY(-14px) rotateX(-20deg) rotateY(24deg) scale(1.1)}100%{transform:rotateX(-20deg) rotateY(24deg)}}
 
 /* ===== Keno ===== */
 .g-keno .knstage{display:flex;align-items:center;gap:8px;margin:8px 0;padding:10px 8px;border-radius:22px;background:radial-gradient(#3a2ab0,#160a52);border:3px solid #ffc62e;box-shadow:0 4px 0 #a85a00,inset 0 0 18px #0009}
-.g-keno .knglobe{position:relative;flex:none;width:96px;height:96px;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 32% 26%,#fff 0 6%,#bfe8ff66 22%,#5a8ae044 70%,#bfe8ffaa);border:4px solid #ffc62e;box-shadow:0 0 16px #5ff0ff77}
+.g-keno .knglobe{position:relative;flex:none;width:112px;height:112px;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 32% 26%,#fff 0 6%,#bfe8ff66 22%,#5a8ae044 70%,#bfe8ffaa);border:4px solid #ffc62e;box-shadow:0 0 16px #5ff0ff77}
 .g-keno .knglobe b{position:absolute;left:var(--x);top:var(--y);width:21px;height:21px;animation:kn-idle 2.4s calc(var(--i)*-.31s) ease-in-out infinite alternate}
 .g-keno .knglobe .knball{width:21px;height:21px;font-size:9px;border-width:3px}
-.g-keno .knglobe.run b{animation:kn-mix .55s calc(var(--i)*-.13s) linear infinite}
+.g-keno .knglobe.run b{animation:none}
+.g-keno .knglobe:after{content:'';position:absolute;inset:0;border-radius:50%;pointer-events:none;background:repeating-conic-gradient(from 0deg,#ffe27a55 0 2deg,#0000 2deg 30deg),radial-gradient(circle at 32% 26%,#fff9 0 5%,#fff0 26%);animation:turn 9s linear infinite}
+.g-keno .knglobe.run:after{animation-duration:.9s}
+.g-keno .knglobe.nha{animation:kn-nha .24s}
 .g-keno .kntray{flex:1;display:grid;grid-template-columns:repeat(5,1fr);gap:6px;justify-items:center}
 .g-keno .kntray i{width:100%;max-width:40px;aspect-ratio:1;border-radius:50%;background:#0006;box-shadow:inset 0 3px 6px #000b}
 .g-keno .knball{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;font-style:normal;font-weight:800;font-size:14px;color:#2a0a4a;border:5px solid var(--c);background:#fff;box-shadow:inset 0 -3px 4px #0004,0 2px 3px #0007;line-height:1}
 .g-keno .knball.c0{--c:#ff3f6c}.g-keno .knball.c1{--c:#17a5f0}.g-keno .knball.c2{--c:#1fbf78}.g-keno .knball.c3{--c:#a24dff}
 .g-keno .knball.got{background:#ffe27a;box-shadow:0 0 0 2px #fff,0 0 12px #ffd23e}
-.g-keno .knball.fly{animation:kn-fly .4s cubic-bezier(.3,.7,.4,1.2) both}
+.g-keno .knball.fly{animation:kn-fly .46s ease-in both}
 .g-keno .msg{margin:4px 0}
 .g-keno .knboard{display:grid;grid-template-columns:repeat(8,1fr);gap:4px}
 .g-keno .knboard button{min-width:0;height:40px;border-radius:10px;font-weight:800;font-size:16px;background:linear-gradient(#5a35c0,#2e1676);border:2px solid #8a68e0;box-shadow:0 3px 0 #150838}
@@ -95,6 +92,6 @@ dialog.g-sicbo,dialog.g-keno{width:min(94vw,540px)}
 .g-keno .kndetail summary{cursor:pointer;min-height:40px;line-height:40px;text-align:center;font-weight:800;color:#e2d2ff}
 .g-keno .kndetail p{margin:4px 0}
 @keyframes kn-idle{to{transform:translateY(-4px)}}
-@keyframes kn-mix{0%{transform:none}25%{transform:translate(16px,-40px) rotate(90deg)}50%{transform:translate(-18px,-22px) rotate(180deg)}75%{transform:translate(14px,8px) rotate(270deg)}100%{transform:rotate(360deg)}}
-@keyframes kn-fly{from{transform:translate(var(--dx),var(--dy)) scale(.5) rotate(-300deg)}}
-@keyframes kn-pop{40%{transform:scale(1.25)}}
+@keyframes kn-nha{40%{transform:translateY(5px) scale(1.06,.95);box-shadow:0 0 26px #ffd23e}}
+@keyframes kn-fly{0%{transform:translate(var(--dx),var(--dy)) scale(.6) rotate(-540deg)}45%{transform:translate(calc(var(--dx)*.4),calc(var(--dy)*.4 - 34px)) scale(1.35) rotate(-200deg)}72%{transform:none}84%{transform:translateY(-9px) scale(1.06,.96)}100%{transform:none}}
+@keyframes kn-pop{40%{transform:scale(1.45) rotate(-8deg);z-index:2}}
