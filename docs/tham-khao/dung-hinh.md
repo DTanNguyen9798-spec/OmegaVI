@@ -130,3 +130,13 @@ Cần giữ khi dựng hàng loạt:
 - `nam1..3` có khung riêng, chưa khớp vị trí `x1..x3` (640x640) của ô sảnh: cần đặt lại vị trí trong `g/anh.js` hoặc ghép lên khung 640.
 
 Chưa đạt, chưa làm: chỉ vàng của nai hơi chìm trên nền rất tối ở cỡ 22 px, nên dùng từ 32 px; mặt bên của `nam1`, `nam2` xiên nhiều nên cá và tôm khó đọc; nền sảnh, quả bầu nhựa ở sảnh, khung, đĩa, bát của Bầu Cua chưa đụng tới; chưa xem trong game thật.
+
+## Bắn cá: bốn con giá trị cao ghép vào game (dung-hinh, 23/12/2026)
+
+Commit `0f6dcbd`, gộp nhánh chính ở `cb1da7a`, đã push `claude/dung-hinh-local`.
+
+- Xong: dựng đủ khung bằng `baicat.py` và thay hình: cá đuối ó (`ca/lop/duoi`), đồi mồi (`ca/lop/rua`), mực ống (`ca/lop/muc`) trong Mẻ Lưới Đầy; ghẹ xanh (`longcung/lop/cua`) trong Long Cung. Có dải bóng đổ `b`, mực có quầng xanh `q`. Dựng và ghép lại bằng `assets/generated/nguon/baicat.sh <thư mục tạm>` (phải chạy lại nếu `xuatca.sh`/`lamca.sh` đè lên bốn hình này).
+- `g/luoi.js`: cập nhật `LU_ANH`; bốn con tắt uốn thân thêm của game (mực vẫn uốn nhẹ, xoay theo hướng bơi). Cua giáp giữ vùng trúng đạn như cũ (`cao: 40`). Không đổi hệ số, tỉ lệ, số dư.
+- `node --test` trừ `live.test.js`: sau khi gộp nhánh chính 229 đạt, 5 mục trượt (trước khi gộp 224 đạt, 5 trượt, đúng số đã ghi ở các mục trên); không mục nào thuộc bắn cá.
+- Ảnh thử `thu-dung\jackpot-fishing\game-*.png`.
+- Còn thiếu: `cuadong` (Cua đồng, Miền Tây) chưa thay vì ghẹ xanh là con biển, cần một con cua đồng riêng; trên nền tối Long Cung ghẹ hơi chìm; bóng đổ trên nền tối khó thấy; cá ông, mực lá khổng lồ (trùm nhìn từ trên) chưa dựng; chưa thử trên điện thoại thật.
