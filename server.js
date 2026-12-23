@@ -553,13 +553,18 @@ function askHidden(label) { // go mat khau khong hien ra man hinh
   process.stdout.write(label);
   return new Promise(r => { let got = ''; rl.once('line', l => { got = l; rl.close(); }); rl.once('close', () => { process.stdout.write('\n'); r(got); }); });
 }
+// Hoi mat khau quan tri qua stdin, dung chung cho server.js va dev.js
+async function hoiMatKhau() {
+  const pass = await askHidden('Mật khẩu quản trị (ít nhất 10 ký tự, gõ không hiện chữ): ');
+  if (process.stdin.isTTY && await askHidden('Gõ lại mật khẩu: ') !== pass) throw new Err(400, 'Hai lần gõ không giống nhau.');
+  return pass;
+}
 async function main([cmd, ...args]) {
   const dir = process.env.OMEGAVI_DATA ? path.resolve(process.env.OMEGAVI_DATA) : path.join(ROOT, 'data');
   if (cmd === '--tao-admin') {
     if (args.length !== 1) throw new Err(400, 'Dùng: node server.js --tao-admin <tên>. Mật khẩu sẽ được hỏi sau, đừng ghi vào dòng lệnh.');
     cleanName(args[0]);
-    const pass = await askHidden('Mật khẩu quản trị (ít nhất 10 ký tự, gõ không hiện chữ): ');
-    if (process.stdin.isTTY && await askHidden('Gõ lại mật khẩu: ') !== pass) throw new Err(400, 'Hai lần gõ không giống nhau.');
+    const pass = await hoiMatKhau();
     const s = openDb(dir), fresh = await setAdmin(s, args[0], pass);
     s.db.close();
     return console.log(fresh ? 'Đã tạo tài khoản quản trị.' : 'Đã đặt lại mật khẩu và đăng xuất các phiên cũ.');
@@ -582,5 +587,5 @@ async function main([cmd, ...args]) {
   });
   for (const s of ['SIGINT', 'SIGTERM']) process.once(s, () => app.close().then(() => process.exit(0)));
 }
-module.exports = { create, setAdmin, openDb, docNghi, blank, cleanName, Err, GAMES };
+module.exports = { create, setAdmin, hoiMatKhau, openDb, docNghi, blank, cleanName, Err, GAMES };
 if (require.main === module) main(process.argv.slice(2)).catch(e => { console.error(e instanceof Err ? e.message : e); process.exit(1); });

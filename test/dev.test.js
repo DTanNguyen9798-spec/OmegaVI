@@ -277,3 +277,15 @@ test('hai tab: chi mot ben nhan kich ban; ket qua chi ghi mot lan', async t => {
   for (const b of [{ tro: 'taixiu', kb: 'constructor' }, { tro: '__proto__', kb: 'toString' }, {}]) assert.equal((await a.post('next', b)).status, 400);
   await a.post('next', { tro: 'keno', kb: 'trunghet' }); assert.equal((await a.post('clear', { tro: 'keno' })).json.n, 1); assert.equal((await a.post('clear', { tro: 'la' })).status, 400);
 });
+
+test('tao-admin: tao quan tri tren du lieu Dev, chay truoc hay sau khi co du lieu deu duoc', t => {
+  const dir = tam(t), env = { ...process.env, DEV_DATA: dir };
+  const chay = (args, input) => spawnSync(process.execPath, [path.join(ROOT, 'dev.js'), ...args], { encoding: 'utf8', env, input, timeout: 20000 });
+  for (const thong of [/Đã tạo/, /Đã đặt lại/]) {
+    const r = chay(['tao-admin', 'chu'], 'mat-khau-thu-12345\n');
+    assert.equal(r.status, 0, r.stderr); assert.match(r.stdout, thong);
+  }
+  assert.equal(chay(['accounts', 'list']).status, 0);
+  const s = openDb(dir, true);
+  try { assert.equal(s.q('SELECT COUNT(*) n FROM admins').get().n, 1); } finally { s.db.close(); }
+});
