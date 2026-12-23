@@ -21,3 +21,4 @@
 - Cần chủ dự án quyết: ghi vào mục "Chờ bạn" của hàng chờ trên nhánh làm việc, rồi làm việc khác.
 - Ca hằng ngày: từ 17:00 đến sáng hôm sau (giờ Việt Nam). Trước hàng chờ, làm nốt việc máy bàn giao: nhánh `ban-giao/*` (đọc commit "Ban giao" để biết còn dở gì).
 - Được tự quyết các lựa chọn kỹ thuật; mỗi lựa chọn ghi một dòng vào "Đã tự chọn" của hàng chờ để chủ dự án review sáng hôm sau.
+- Code đụng xu, số dư, tỉ lệ trả được tự sửa (chủ dự án chốt 23/12/2026): review bằng agent Opus, ghi vào "Đã tự chọn" để chủ dự án review. Vẫn chỉ chip/điểm: không tiền thật.
