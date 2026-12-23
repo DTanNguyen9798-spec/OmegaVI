@@ -41,6 +41,8 @@
   // ===== Trang quan tri =====
   const CHA = (() => { try { return window.parent !== window && window.parent.qtDong ? window.parent : null; } catch { return null; } })();
   const AI = 'DEV', CAN = 'Cần máy chủ';
+  const MAY = window.DEV_MAY, laMay = id => !!MAY?.laMay(id), NHAN = '<span class="nhanmay">Máy</span>';
+  const GIA = 'Tài khoản máy là dữ liệu giả lập chạy trong trình duyệt này, không phải người thật.';
   class Loi extends Error { constructor(m, s = 400) { super(m); this.status = s; } }
   const bad = (m = 'Dữ liệu không hợp lệ') => { throw new Loi(m); };
   const vi = () => ({ free: 0, paid: 0, locked: 0, chip: 0, day: '', spun: '', streak: 0, fav: [], sound: true, calm: false, played: 0, log: [], live: {}, spins: 0, claims: {}, prog: {}, ...doc(VI, {}) });
@@ -97,23 +99,35 @@
     'feature': b => { const k = cfg(), g = tro(b.id); k.feat = (k.feat || []).filter(x => x !== g.id); if (b.on) { if (k.feat.length >= 8) bad('Chỉ đề xuất tối đa 8 trò.'); k.feat.push(g.id); } nhatKy(b.on ? 'Đề xuất trò chơi' : 'Bỏ đề xuất trò chơi', g.name); return luuCfg(k); },
     'plays': () => ({ list: theoTro() }),
     'overview': () => ({ players: 1, active: 1, locked: 0, played: vi().played, games: theoTro().slice(0, 10) }),
-    'player': () => { const v = vi(), k = cfg(); return { id: 1, name: 'Khách (trình duyệt này)', locked: 0, created: 0, seen: 0, chip: v.chip, free: v.free, paid: v.paid, lockedPoints: v.locked, spins: v.spins, streak: v.streak, played: v.played, log: v.log, claims: Object.entries(v.claims).map(([id, d]) => ({ title: k.promos.find(p => p.id === id)?.title ?? 'Khuyến mãi đã xóa', day: d })) }; },
+    'player': (b, q) => { const id = +q.get('id'); if (laMay(id)) return mayChiTiet(id); const v = vi(), k = cfg(); return { id: 1, name: 'Khách (trình duyệt này)', locked: 0, created: 0, seen: 0, chip: v.chip, free: v.free, paid: v.paid, lockedPoints: v.locked, spins: v.spins, streak: v.streak, played: v.played, log: v.log, claims: Object.entries(v.claims).map(([id, d]) => ({ title: k.promos.find(p => p.id === id)?.title ?? 'Khuyến mãi đã xóa', day: d })) }; },
     'audit': (b, q) => { const l = doc(NK, []).filter(a => a.id < (+q.get('before') || Infinity)); return { more: l.length > 50, list: l.slice(0, 50) }; },
-    'qt/chitiet': () => ({ loai: 'nguoi', cho: dangGiu(vi().live), live: 0, lech: 0, lechDiem: 0, tui: {}, so: doc(NK, []).filter(a => a.so).slice(0, 30).map(a => a.so), nguon: [], tro: theoTro().map(x => ({ tro: x.game, dat: x.dat, tra: x.tra, van: x.n })) }),
+    'qt/chitiet': (b, q) => { const id = +q.get('id'), so = doc(NK, []).filter(a => a.so && (laMay(id) ? a.pid === id : !a.pid)).slice(0, 30).map(a => a.so), may = laMay(id); return { loai: may ? 'may' : 'nguoi', cho: may ? 0 : dangGiu(vi().live), live: 0, lech: 0, lechDiem: 0, tui: {}, so, nguon: [], tro: may ? [] : theoTro().map(x => ({ tro: x.game, dat: x.dat, tra: x.tra, van: x.n })) }; },
+    'qt/nguoi': (b, q) => {
+      const loai = q.get('loai') || '', tt = q.get('tt') || '', xep = q.get('xep') || '', tim = khongDau(q.get('q') || ''), trang = +q.get('trang') || 0, v = vi();
+      const khach = { id: 1, name: 'Khách (trình duyệt này)', loai: 'nguoi', locked: 0, chip: v.chip, diem: v.free + v.paid + v.locked, van: v.played, lech: 0, seen: Date.now() };
+      const ds = [khach, ...MAY.ds().map(m => ({ id: m.id, name: m.name, loai: 'may', locked: m.bat ? 0 : 1, chip: m.chip, diem: 0, van: m.van, lech: 0, seen: m.seen }))]
+        .filter(p => (!loai || p.loai === loai) && (!tim || khongDau(p.name).includes(tim)) && (!tt || (tt === 'mo' ? !p.locked : tt === 'khoa' ? p.locked : false)));
+      ds.sort({ chip: (a, b) => b.chip - a.chip, it: (a, b) => a.chip - b.chip, moi: (a, b) => b.id - a.id, ten: (a, b) => a.name.localeCompare(b.name, 'vi') }[xep] || ((a, b) => b.seen - a.seen));
+      return { list: ds.slice(trang * 30, trang * 30 + 30), more: ds.length > (trang + 1) * 30 };
+    },
+    'player/lock': b => { if (!laMay(b.id)) throw new Loi(`${CAN}: bản DEV tĩnh chỉ bật, tắt được tài khoản máy.`, 501); const lydo = lyDo(b.reason); MAY.bat(b.id, !b.locked); nhatKy(b.locked ? 'Tắt tài khoản máy' : 'Bật tài khoản máy', `${MAY.ten(b.id)} (Máy). Lý do: ${lydo}`); return {}; },
     'qt/chinh': b => {
       const lydo = lyDo(b.reason), { viec, dv, so } = b;
       if (!['cong', 'tru', 'dat'].includes(viec) || !['chip', 'diem'].includes(dv) || !Number.isSafeInteger(so) || so < (viec === 'dat' ? 0 : 1) || so > 1e9) bad('Số lượng là số nguyên, tối đa 1.000.000.000.');
       const lenh = doc(NK, []).find(a => a.key === b.key); if (lenh) return { truoc: lenh.so.truoc, sau: lenh.so.sau, trung: true };
-      const v = vi(), truoc = dv === 'chip' ? v.chip : v.free + v.paid, kem = viec === 'cong' ? so : viec === 'tru' ? -so : so - truoc, sau = truoc + kem, ten = dv === 'chip' ? 'chip' : 'điểm';
+      const may = laMay(b.id) ? MAY.lay(b.id) : null;
+      if (may && dv !== 'chip') bad('Tài khoản máy không có điểm.');
+      const v = may || vi(), truoc = dv === 'chip' ? v.chip : v.free + v.paid, kem = viec === 'cong' ? so : viec === 'tru' ? -so : so - truoc, sau = truoc + kem, ten = dv === 'chip' ? 'chip' : 'điểm';
       if (!kem) bad(`Đang có đúng ${num(so)} ${ten} rồi.`);
       if (sau < 0) bad(`Chỉ còn ${num(truoc)} ${ten}, không trừ được ${num(-kem)}.`);
-      if (dv === 'chip') {
+      if (may) MAY.chip(may.id, sau);
+      else if (dv === 'chip') {
         v.chip = sau; v.devCong = (v.devCong || 0) + Math.max(0, kem); v.devBu = (v.devBu || 0) + kem;
         v.tatNapThu = sau < 1e6; // ban DEV tu bu chip khi duoi 1 trieu: quan tri da dat thap hon thi giu nguyen
       } else if (kem > 0) v.free += kem; else { const f = Math.min(-kem, v.free); v.free -= f; v.paid -= -kem - f; }
-      luuVi(v);
+      if (!may) luuVi(v);
       const l = doc(NK, []);
-      l.unshift({ id: (l[0]?.id || 0) + 1, at: Date.now(), admin: AI, action: 'Chỉnh số dư', detail: `${num(truoc)} → ${num(sau)} ${ten}. Lý do: ${lydo}`, key: b.key, so: { at: Date.now(), ai: AI, viec, dv, so: kem, truoc, sau, lydo } });
+      l.unshift({ id: (l[0]?.id || 0) + 1, at: Date.now(), admin: AI, action: 'Chỉnh số dư', ...(may ? { pid: may.id } : {}), detail: `${may ? `${may.name} (Máy): ` : ''}${num(truoc)} → ${num(sau)} ${ten}. Lý do: ${lydo}`, key: b.key, so: { at: Date.now(), ai: AI, viec, dv, so: kem, truoc, sau, lydo } });
       ghi(NK, l.slice(0, 500));
       return { truoc, sau, trung: false };
     },
@@ -121,6 +135,8 @@
     'qt/tile/xem': b => { kiemMuc(b.id, b.muc); return { cua: bangVoi({ ...cfg().tile, [b.id]: b.muc })[b.id] }; },
     'qt/sukien': () => ({ so: {} }),
   };
+  const khongDau = x => x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').trim();
+  function mayChiTiet(id) { const m = MAY.lay(id); return { id, name: m.name, locked: m.bat ? 0 : 1, created: 0, seen: m.seen, chip: m.chip, free: 0, paid: 0, lockedPoints: 0, spins: 0, streak: 0, played: m.van, log: m.log, claims: [], thang: m.thang, thua: m.thua, lai: m.lai }; }
   const xemTile = () => { const t = cfg().tile || {}, T = TI(); return { muc: t, gioiHan: MUC, lichsu: doc(TL, []).slice(0, 60), bang: bangVoi(t), khong: T.KHONG, buoc: Object.keys(T.TRO).filter(k => T.TRO[k].buoc), macdinh: bangVoi({}) }; };
   const luuTile = b => {
     const lydo = lyDo(b.reason), k = cfg(), cu = k.tile || {}, t = mucMoi(b.doi), doi = Object.entries(b.doi).filter(([id, m]) => (cu[id] ?? null) !== m);
@@ -152,7 +168,7 @@
     const GHI = 'Bản DEV tĩnh: số liệu chỉ của trình duyệt này.';
     sua('overview', d => {
       d.querySelector('.hint').textContent = GHI;
-      d.querySelector('.stats').innerHTML = `<div class="card"><span>Ván đã chơi (máy này)</span><b>${num(vi().played)}</b></div><div class="card"><span>Chip đang có</span><b>${num(vi().chip)}</b></div><div class="card"><span>Người chơi, hoạt động, bị khóa</span><p>${CAN}</p></div>`;
+      d.querySelector('.stats').innerHTML = `<div class="card"><span>Ván đã chơi (trình duyệt này)</span><b>${num(vi().played)}</b></div><div class="card"><span>Chip đang có</span><b>${num(vi().chip)}</b></div><div class="card"><span>Tài khoản máy (giả lập)</span><b>${num(MAY.N)}</b></div><div class="card"><span>Người chơi, hoạt động, bị khóa</span><p>${CAN}</p></div>`;
     });
     sua('games', d => { const h = d.querySelector('.hint'); h.textContent = h.textContent.replace('Số ván chỉ tính người có tài khoản.', GHI); });
     sua('promos', d => {
@@ -160,16 +176,55 @@
       d.querySelector('.luu-y').textContent = 'Sự kiện hiện ở sảnh DEV trên máy này. Sự kiện có nhiều mức, giới hạn số lần, số suất hay điều kiện cần tài khoản nên ở bản tĩnh không nhận được; cửa sổ khi đăng nhập và hình tải lên cũng cần máy chủ.';
       d.querySelectorAll('.sk-so,[data-qt=sknhan]').forEach(e => e.remove());
     });
-    pages.players = async () => { const v = vi(); return `<div class="head"><h2>Người chơi</h2></div><p class="luu-y">Chỉ có ví của trình duyệt này. Người chơi khác và tài khoản: ${CAN.toLowerCase()}.</p>${table(['Tên', 'Chip', 'Điểm', 'Ván', ''], [`<tr><td><b>Khách (trình duyệt này)</b></td><td>${num(v.chip)}</td><td>${num(v.free + v.paid + v.locked)}</td><td>${num(v.played)}</td><td><button data-player="1">Cộng, trừ chip</button></td></tr>`])}`; };
+    sua('players', d => d.querySelector('.head').insertAdjacentHTML('afterend', `<p class="luu-y">Người thật chỉ có ví của trình duyệt này; người chơi khác: ${CAN.toLowerCase()}. ${GIA}</p>`));
     const xem = openPlayer;
     openPlayer = async (id, msg) => {
       await xem(id, msg);
-      const b = $('pbody');
-      b.querySelectorAll('tr').forEach(r => { if (['Đăng ký', 'Lần cuối', 'Đối chiếu sổ', 'Trạng thái'].includes(r.querySelector('th')?.textContent)) r.remove(); });
-      for (const d of b.querySelectorAll('details')) if (d.querySelector('#qchuyen,#qkhoa') || d.querySelector('summary').textContent === 'Nguồn chip và điểm') d.remove();
+      const b = $('pbody'), may = laMay(id);
+      b.querySelectorAll('tr').forEach(r => { if ((may ? ['Đăng ký', 'Đối chiếu sổ', 'Điểm dùng được', 'Điểm khóa'] : ['Đăng ký', 'Lần cuối', 'Đối chiếu sổ', 'Trạng thái']).includes(r.querySelector('th')?.textContent)) r.remove(); });
+      for (const d of b.querySelectorAll('details')) if (d.querySelector(may ? '#qchuyen' : '#qchuyen,#qkhoa') || d.querySelector('summary').textContent === 'Nguồn chip và điểm' || may && d.querySelector('summary').textContent === 'Theo trò') d.remove();
+      if (!may) return;
+      const m = mayChiTiet(id), dong = (a, v) => `<tr><th>${a}</th><td>${v}</td></tr>`;
+      b.querySelector('h2').insertAdjacentHTML('afterend', `<p class="luu-y">${GIA}</p>`);
+      b.querySelector('table tbody').insertAdjacentHTML('beforeend', dong('Thắng / thua', `${num(m.thang)} / ${num(m.thua)} ván`) + dong('Lãi, lỗ từ khi chơi', `${m.lai > 0 ? '+' : ''}${num(m.lai)} chip`));
+      b.querySelector('table').insertAdjacentHTML('afterend', `<h3>Ván gần nhất</h3>${table([], m.log.map(l => dong(esc(gameName(l[0])), `${l[1] > 0 ? '+' : ''}${num(l[1])} chip`)), 'Chưa chơi ván nào.')}`);
+      b.querySelector('#qchinh option[value=diem]')?.remove();
+      const k = b.querySelector('#qkhoa'); if (!k) return;
+      k.closest('details').querySelector('summary').textContent = `${m.locked ? 'Bật' : 'Tắt'} máy này`;
+      k.querySelector('.hint').textContent = m.locked ? 'Máy tự chơi và chat trở lại.' : 'Máy ngừng tự chơi và ngừng chat. Chip giữ nguyên.';
+      k.querySelector('button').textContent = m.locked ? 'Bật máy' : 'Tắt máy';
     };
     pages.baocao = async () => `<div class="head"><h2>Báo cáo</h2></div><p class="luu-y">${GHI} Báo cáo theo ngày, người chơi thật, máy, quảng cáo và xuất CSV: ${CAN.toLowerCase()}.</p><h3>Theo trò</h3>${table(['Trò', 'Chip đặt', 'Chip trả', 'Thua (âm là thắng)', 'Ván'], theoTro().map(x => `<tr><td>${esc(gameName(x.game))}</td><td>${num(x.dat)}</td><td>${num(x.tra)}</td><td>${num(x.dat - x.tra)}</td><td>${num(x.n)}</td></tr>`), 'Chưa có ván nào.')}`;
-    pages.may = async () => can('Tài khoản máy', 'Tài khoản máy chơi ở máy chủ. Bản DEV tĩnh không có.');
+    // Tai khoan may: trang rieng cua ban tinh, du lieu o dev/may.js
+    let loc = { q: '', tt: '', xep: 'chip' }, trang = 0;
+    const chon = (n, o) => `<select name="${n}">${Object.entries(o).map(([k, t]) => `<option value="${k}" ${k === loc[n] ? 'selected' : ''}>${t}</option>`).join('')}</select>`;
+    pages.may = async () => {
+      const c = MAY.cai(), ca = MAY.ds(), tim = khongDau(loc.q);
+      const ds = ca.filter(m => (!tim || khongDau(m.name).includes(tim)) && (!loc.tt || (loc.tt === 'bat' ? m.bat : loc.tt === 'tat' ? !m.bat : m.chip < 10000)));
+      ds.sort({ chip: (a, b) => b.chip - a.chip, it: (a, b) => a.chip - b.chip, van: (a, b) => b.van - a.van, lai: (a, b) => b.lai - a.lai, lo: (a, b) => a.lai - b.lai, ten: (a, b) => a.name.localeCompare(b.name, 'vi') }[loc.xep]);
+      const het = Math.max(0, Math.ceil(ds.length / 30) - 1); trang = Math.min(trang, het);
+      const dau = n => (n > 0 ? '+' : '') + num(n);
+      return `<div class="head"><h2>Tài khoản máy</h2><span class="st ${c.choi ? 'live' : ''}">${c.choi ? 'Đang tự chơi' : 'Đang nghỉ'}</span></div>
+        <p class="luu-y">${GIA} Người chơi luôn thấy chữ "Máy" sau tên. Máy chơi giả lập (trung bình trả 98%), không đụng tỉ lệ hay ví của người chơi.</p>
+        <div class="stats">${[['Tài khoản máy', ca.length], ['Đang bật', ca.filter(m => m.bat).length], ['Chip máy đang giữ', ca.reduce((t, m) => t + m.chip, 0)], ['Tổng ván máy', ca.reduce((t, m) => t + m.van, 0)]].map(([a, b]) => `<div class="card"><span>${a}</span><b>${num(b)}</b></div>`).join('')}</div>
+        <div class="acts" style="justify-content:flex-start;margin:14px 0"><button data-mq="choi">${c.choi ? 'Dừng tự chơi' : 'Cho tự chơi'}</button><button data-mq="chat">${c.chat ? 'Tắt máy chat' : 'Bật máy chat'}</button><button data-mq="bathet">Bật tất cả</button><button data-mq="tathet">Tắt tất cả</button><button data-mq="moi">Làm mới số liệu</button></div>
+        <form class="loc" data-mloc><label class="rong">Tìm biệt danh<input type="search" name="q" maxlength="40" value="${esc(loc.q)}"></label><label>Trạng thái${chon('tt', { '': 'Tất cả', bat: 'Đang bật', tat: 'Đang tắt', het: 'Gần hết chip' })}</label><label>Sắp xếp${chon('xep', { chip: 'Nhiều chip', it: 'Ít chip', van: 'Nhiều ván', lai: 'Lãi nhiều', lo: 'Lỗ nhiều', ten: 'Tên A-Z' })}</label><button class="main">Lọc</button></form>
+        <p class="hint">${num(ds.length)} máy khớp. Trang ${trang + 1}/${het + 1}.</p>
+        ${table(['Tên', 'Chip', 'Ván', 'Thắng / thua', 'Lãi, lỗ', 'Trạng thái', ''], ds.slice(trang * 30, trang * 30 + 30).map(m => `<tr><td><b>${esc(m.name)}</b>${NHAN}</td><td>${num(m.chip)}</td><td>${num(m.van)}</td><td>${num(m.thang)} / ${num(m.thua)}</td><td>${dau(m.lai)}</td><td><span class="st ${m.bat ? 'live' : ''}">${m.bat ? 'Bật' : 'Tắt'}</span></td><td><button data-mq="bat" data-id="${m.id}">${m.bat ? 'Tắt' : 'Bật'}</button> <button data-player="${m.id}">Xem, chỉnh chip</button></td></tr>`), 'Không có máy nào khớp bộ lọc.')}
+        <div class="acts pager"><button data-mq="truoc" ${trang ? '' : 'disabled'}>Trang trước</button><button data-mq="sau" ${trang < het ? '' : 'disabled'}>Trang sau</button></div>`;
+    };
+    document.addEventListener('submit', e => { if (!('mloc' in e.target.dataset)) return; e.preventDefault(); const x = e.target.elements; loc = { q: x.q.value.trim(), tt: x.tt.value, xep: x.xep.value }; trang = 0; render(); });
+    document.addEventListener('change', e => { if (e.target.tagName === 'SELECT' && e.target.closest('[data-mloc]')) e.target.form.requestSubmit(); });
+    document.addEventListener('click', e => {
+      const d = e.target.closest('[data-mq]')?.dataset; if (!d) return;
+      const v = d.mq, c = MAY.cai();
+      if (v === 'tathet' && !confirm('Tắt cả 300 máy?')) return;
+      if (v === 'bat') { const id = +d.id, moi = !MAY.lay(id).bat; MAY.bat(id, moi); nhatKy(moi ? 'Bật tài khoản máy' : 'Tắt tài khoản máy', `${MAY.ten(id)} (Máy)`); }
+      else if (v === 'choi' || v === 'chat') { MAY.datCai({ [v]: !c[v] }); nhatKy('Cài đặt máy', `${v === 'choi' ? 'Tự chơi' : 'Chat'}: ${c[v] ? 'tắt' : 'bật'}`); }
+      else if (v === 'bathet' || v === 'tathet') { MAY.batHet(v === 'bathet'); nhatKy('Cài đặt máy', v === 'bathet' ? 'Bật tất cả máy' : 'Tắt tất cả máy'); }
+      else if (v === 'truoc' || v === 'sau') trang += v === 'sau' ? 1 : -1;
+      render();
+    });
     pages.mon = async () => can('Đổi thưởng', 'Món đổi và lịch sử đổi nằm ở máy chủ, sảnh tĩnh không đọc được.');
     pages.qc = async () => can('Quảng cáo', 'Hình, lượt hiện, lượt bấm và doanh thu do máy chủ giữ.');
     pages.nghi = async () => can('Nghi vấn', 'Dấu hiệu gian lận được máy chủ ghi khi lưu ví.');
