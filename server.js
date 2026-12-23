@@ -13,8 +13,8 @@ const { taoLive } = require('./live.js'); // ban choi chung do may chu dieu khie
 const ROOT = __dirname, scrypt = promisify(crypto.scrypt);
 const DAY = 864e5, MAX = Number.MAX_SAFE_INTEGER; // co tro tra ca ty chip mot van
 
-const { GAMES, PROMO_TYPES, REWARDS, DEFAULT_CFG } = JSON.parse(vm.runInNewContext(
-  fs.readFileSync(path.join(ROOT, 'config.js'), 'utf8') + ';JSON.stringify({ GAMES, PROMO_TYPES, REWARDS, DEFAULT_CFG })', { structuredClone }));
+const { GAMES, PROMO_TYPES, REWARDS, DEFAULT_CFG, DIEM_NGAY } = JSON.parse(vm.runInNewContext(
+  fs.readFileSync(path.join(ROOT, 'config.js'), 'utf8') + ';JSON.stringify({ GAMES, PROMO_TYPES, REWARDS, DEFAULT_CFG, DIEM_NGAY })', { structuredClone }));
 const { promoLive: live, skMoc, skTien, skDuDk, SK_NOI, SK_KIEU, SK_DK } = vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'config.js'), 'utf8') + ';({ promoLive, skMoc, skTien, skDuDk, SK_NOI, SK_KIEU, SK_DK })', { structuredClone, localStorage: { getItem: () => null } });
 
 // Chi nhung tep nay duoc phuc vu; so khop nguyen van, khong giai ma duong dan
@@ -367,8 +367,8 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
     'POST /api/checkin': player(4096, c => {
       if (JSON.parse(c.player.w).day === day()) throw new Err(400, 'Hôm nay bạn đã điểm danh rồi');
       const w = mine(c);
-      w.streak = w.day === day(1) ? w.streak + 1 : 1; w.day = day(); give(w, 'point', 100); qt.nguon(c.player.id, 'diemdanh', 'diem', 100);
-      return { ver: putW(c.player, w), day: w.day, streak: w.streak, reward: 'point', amount: 100 };
+      w.streak = w.day === day(1) ? w.streak + 1 : 1; w.day = day(); give(w, 'point', DIEM_NGAY); qt.nguon(c.player.id, 'diemdanh', 'diem', DIEM_NGAY);
+      return { ver: putW(c.player, w), day: w.day, streak: w.streak, reward: 'point', amount: DIEM_NGAY };
     }),
 
     'GET /api/admin/me': pub(0, c => ({ admin: adminOf(c)?.name ?? null, moiTruong: MOI })),

@@ -170,7 +170,7 @@ test('khuyen mai: khong lo ma, moi nguoi mot lan ke ca song song', async t => {
     assert.equal(ok.length, 1, u + (b.id ?? '')); p.ver = ok[0].json.ver;
     assert.equal((await p.post(u, { ...at(), ...b })).status, 400, 'nhan lai');
   }
-  const s = (await p.get('state')).json; assert.equal(s.w.chip, 550); assert.equal(s.w.free, 100); assert.equal(s.w.spins, 1); assert.equal(s.w.streak, 1);
+  const s = (await p.get('state')).json; assert.equal(s.w.chip, 550); assert.equal(s.w.free, 1000); assert.equal(s.w.spins, 1); assert.equal(s.w.streak, 1);
   await p.put('save', { ...at(), w: { ...s.w, claims: {}, day: '' } }); p.ver++;
   assert.equal((await p.post('claim', { ...at(), id: 'chao' })).status, 400, 'xoa claims o may khach khong nhan lai duoc');
   assert.equal((await p.post('checkin', at())).status, 400);

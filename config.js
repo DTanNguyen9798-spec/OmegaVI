@@ -78,4 +78,6 @@ function loadCfg() {
 }
 let CFG = loadCfg();
 const promoLive = p => { const n = day() + ' ' + new Date().toLocaleTimeString('sv').slice(0, 5); return p.on && (!p.start || `${p.start} ${p.gioTu || '00:00'}` <= n) && (!p.end || `${p.end} ${p.gioDen || '23:59'}` >= n); };
+// Diem danh moi ngay (diem). May chu va sanh cung doc so nay
+const DIEM_NGAY = 1000, DIEM_NGAY_CHU = '1.000';
 const activePromos = () => CFG.promos.filter(promoLive);

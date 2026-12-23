@@ -75,7 +75,7 @@ test('quà, mã quà, điểm danh vào đúng nguồn', async t => {
   for (const x of [{ type: 'gift', reward: 'chip', amount: 70, code: '' }, { type: 'code', reward: 'point', amount: 30, code: 'THUMA1' }]) assert.equal((await a.post('admin/promo', { promo: { on: true, title: 'Thử', desc: '', game: '', goal: 1, start: '', end: '', ...x } })).status, 200);
   const st = (await p.get('state')).j, id = st.cfg.promos.find(x => x.type === 'gift' && x.amount === 70).id;
   let r = await p.post('claim', { uid: p.id, ver: p.ver, id }); assert.equal(r.status, 200); r = await p.post('code', { uid: p.id, ver: r.j.ver, code: 'thuma1' }); assert.equal(r.status, 200); r = await p.post('checkin', { uid: p.id, ver: r.j.ver }); assert.equal(r.status, 200);
-  const n = Object.fromEntries((await a.get('admin/qt/baocao')).j.nguon.map(x => [`${x.nguon}.${x.dv}`, x.vao])); assert.deepEqual(n, { 'qua.chip': 70, 'ma.diem': 30, 'diemdanh.diem': 100 }); await khop(a);
+  const n = Object.fromEntries((await a.get('admin/qt/baocao')).j.nguon.map(x => [`${x.nguon}.${x.dv}`, x.vao])); assert.deepEqual(n, { 'qua.chip': 70, 'ma.diem': 30, 'diemdanh.diem': 1000 }); await khop(a);
 });
 
 test('tỉ lệ: mức sai và trò không chỉnh được bị từ chối; lưu chung, có lịch sử, về mặc định', async t => {
