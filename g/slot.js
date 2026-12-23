@@ -139,7 +139,9 @@ const slRandGrid = g => { const keys = Object.keys(g.w).filter(k => k !== 'lixi'
 const slPut = (c, r, k, cls = '') => { const e = slCell(c, r); e.className = 'sl-c ' + cls; e.innerHTML = slIcon(k); return e; };
 const slPaint = grid => grid.forEach((col, c) => col.forEach((k, r) => slPut(c, r, k)));
 const slMsg = t => { $('slMsg').innerHTML = t; };
-const slSetWin = n => { clearInterval(slCountT); $('slWin').textContent = fmt(n); };
+// So thang cong don: co tien thi o sang len
+const slWinOn = n => { const e = $('slWin'); e.classList.toggle('co', n > 0); return e; };
+const slSetWin = n => { clearInterval(slCountT); slWinOn(n).textContent = fmt(n); };
 // Dem so tang dan; goi lai se huy lan dem truoc
 function slCount(el, from, to, ms) {
   clearInterval(slCountT);
@@ -152,19 +154,21 @@ function slCount(el, from, to, ms) {
 }
 
 function slPaytable() {
-  const rows = (table, keys, unit) => keys.map(k => `<div>${slIcon(k)}<span><em>${SL_SYM[k][0]}</em><b>${table[k].map(v => fmt(v * unit)).join(' · ')}</b></span></div>`).join('');
+  const row = (k, name, vals) => `<div>${slIcon(k)}<em>${name}</em>${vals.map(v => `<b>${fmt(v)}</b>`).join('')}</div>`;
+  const rows = (table, keys, unit) => keys.map(k => row(k, SL_SYM[k][0], table[k].map(v => v * unit))).join('');
+  const head = cols => `<div class="sl-head"><span></span><span></span>${cols.map(c => `<span>${c}</span>`).join('')}</div>`;
   if (slId === 'denlong') {
     const mini = l => `<svg viewBox="0 0 50 30" aria-hidden="true">${[0, 1, 2, 3, 4].flatMap(c => [0, 1, 2].map(r => `<rect x="${c * 10 + 1}" y="${r * 10 + 1}" width="8" height="8" rx="2" fill="${l[c] === r ? '#ffd23e' : '#ffffff22'}"/>`)).join('')}</svg>`;
     return `<p class="rule">Chip nhận cho một dòng ở mức đặt ${stake}, với 3 · 4 · 5 hình liền nhau từ trái sang.</p>
-      <div class="sl-pays">${rows(SL_DL.p, Object.keys(SL_DL.p).reverse(), stake / 20)}
-      <div>${slIcon('lixi')}<span><em>${SL_SYM.lixi[0]} (ô bất kỳ)</em><b>${[3, 4, 5].map(n => fmt(SL_DL.scat[n] * stake)).join(' · ')}</b></span></div></div>
+      <div class="sl-pays">${head([3, 4, 5])}${rows(SL_DL.p, Object.keys(SL_DL.p).reverse(), stake / 20)}
+      ${row('lixi', `${SL_SYM.lixi[0]} (ô bất kỳ)`, [3, 4, 5].map(n => SL_DL.scat[n] * stake))}</div>
       <p class="rule">Đèn thần thay mọi hình trừ Lì xì. Mỗi dòng trả một lần, lấy mức cao nhất; các dòng cộng dồn.</p>
       <p class="rule">3 · 4 · 5 lì xì trở lên được ${SL_DL.free[3]} · ${SL_DL.free[4]} · ${SL_DL.free[5]} lượt miễn phí, tiền thắng trong đó nhân ${SL_DL.freeMul}. Lượt miễn phí tự chạy, không cộng thêm lượt.</p>
       <p class="rule">20 dòng cố định, mức đặt chia đều cho 20 dòng:</p><div class="sl-mini">${SL_LINES.map((l, i) => `<span>${mini(l)}${i + 1}</span>`).join('')}</div>
       <p class="rule">Tổng trả về lý thuyết 96,2%. Mỗi ô bốc ngẫu nhiên độc lập.</p>`;
   }
   return `<p class="rule">Chip nhận ở mức đặt ${stake} khi có 8-9 · 10-11 · từ 12 hình giống nhau ở ô bất kỳ, chưa nhân hệ số.</p>
-    <div class="sl-pays">${rows(SL_TT.p, Object.keys(SL_TT.p).reverse(), stake / 10)}</div>
+    <div class="sl-pays">${head(['8-9', '10-11', '12+'])}${rows(SL_TT.p, Object.keys(SL_TT.p).reverse(), stake / 10)}</div>
     <p class="rule">Hình trúng nổ tung, hình phía trên rơi xuống và hình mới lấp chỗ trống. Hệ số theo từng lần trúng liên tiếp: x${SL_TT.mul.join(', x')}, sau đó giữ x${SL_TT.mul.at(-1)}.</p>
     <p class="rule">Tổng trả về lý thuyết khoảng 95,2%. Mỗi ô bốc ngẫu nhiên độc lập.</p>`;
 }
@@ -189,8 +193,8 @@ function slOpen(id) {
   slId = id;
   const g = SL_GAME[id], reel = id === 'denlong';
   slLast[id] ||= slRandGrid(g);
-  $('body').innerHTML = `<h2>${g.name}</h2><p class="sl-bal"><span>Chip: <b id="slChip">${fmt(w.chip)}</b></span><span>Thắng: <b id="slWin">0</b></span></p>
-    <div class="sl-board" id="slBoard">${reel ? '<div class="sl-tag" id="slTag">20 dòng</div>' : `<div class="sl-tag sl-mults">${SL_TT.mul.map((m, i) => `<i class="${i ? '' : 'on'}">x${m}</i>`).join('')}</div>`}
+  $('body').innerHTML = `<h2>${g.name}</h2><p class="sl-bal"><span>Chip: <b id="slChip">${fmt(w.chip)}</b></span><span class="sl-tong">Thắng: <b id="slWin">0</b></span></p>
+    <div class="sl-board" id="slBoard">${reel ? '<div class="sl-tag" id="slTag">20 dòng</div>' : `<div class="sl-tag sl-mults">${SL_TT.mul.map((m, i) => `<i class="${slBac(i, 0)}">x${m}</i>`).join('')}</div>`}
       <div class="sl-frame"><div class="sl-grid">${Array.from({ length: g.cols }, (_, c) => `<div class="sl-col" id="sl-col${c}">${Array.from({ length: g.rows }, (_, r) => `<div class="sl-c" id="sl-${c}-${r}"></div>`).join('')}</div>`).join('')}</div>
       ${reel ? '<svg class="sl-lines" id="slLines" viewBox="0 0 500 300" preserveAspectRatio="none" aria-hidden="true"></svg>' : ''}</div></div>
     <p class="msg" id="slMsg">${g.start}</p>${chipsRow()}
@@ -252,7 +256,10 @@ function slShowStill(res) {
     const s = res.spins.at(-1);
     slPaint(s.grid); slDlMarks(s, false);
     $('slTag').textContent = res.free ? `Đã chạy ${res.free} lượt miễn phí x${SL_DL.freeMul}` : '20 dòng';
-  } else slPaint(res.steps.at(-1).grid);
+  } else {
+    slPaint(res.steps.at(-1).grid);
+    slMultOn(res.steps.length - 1); // nhu luc dien xong: moi lan trung len mot nac
+  }
 }
 
 // ---------- Pho Den Long ----------
@@ -309,7 +316,7 @@ async function slShowDl(res, bet, tok) {
       if (s.lines.length) parts.push(`${s.lines.length} dòng trúng`);
       if (s.scWin) parts.push(`${s.sc.length} lì xì`);
       slMsg(`${parts.join(', ')}: ${fmt(s.win)}`);
-      slCount($('slWin'), sum, sum + s.win, 700);
+      slCount(slWinOn(s.win), sum, sum + s.win, 700);
       sum += s.win;
       if (party && res.spins.length > 1) slSfx('push');
       await slWait(res.free ? 1100 : 700);
@@ -337,7 +344,9 @@ async function slBanner(title, sub, tok) {
 }
 
 // ---------- Dem Trung Thu ----------
-const slMultOn = i => slEls('.sl-mults i').forEach((e, j) => e.classList.toggle('on', j === Math.min(i, SL_TT.mul.length - 1)));
+// Trang thai nac j sau i lan trung: da qua, dang ap dung, ke tiep
+const slBac = (j, i) => { const d = j - Math.min(i, SL_TT.mul.length - 1); return d < 0 ? 'qua' : !d ? 'on' : d === 1 ? 'ke' : ''; };
+const slMultOn = i => slEls('.sl-mults i').forEach((e, j) => { e.className = slBac(j, i); });
 // Hinh roi vao o tu cach do "rows" o
 function slDrop(c, r, k, rows, delay) {
   const e = slPut(c, r, k);
@@ -364,9 +373,9 @@ async function slShowTt(res, bet, tok) {
     if (!s.hits.length) break;
     const win = new Set(s.hits.map(h => h.sym));
     slMultOn(i);
-    s.grid.forEach((col, c) => col.forEach((k, r) => { slCell(c, r).className = 'sl-c ' + (win.has(k) ? (party ? 'got' : 'hit') : 'dim'); }));
+    s.grid.forEach((col, c) => col.forEach((k, r) => { const e = slCell(c, r); e.style.animationDelay = e.style.animationDuration = ''; e.className = 'sl-c ' + (win.has(k) ? (party ? 'got' : 'hit') : 'dim'); }));
     slMsg(`${s.hits.map(h => `${h.n} ${SL_SYM[h.sym][0]}`).join(', ')}${s.mult > 1 ? ` · x${s.mult}` : ''}: ${fmt(s.win)}`);
-    slCount($('slWin'), sum, sum + s.win, 600);
+    slCount(slWinOn(s.win), sum, sum + s.win, 600);
     sum += s.win;
     slSfx('chip');
     await slWait(900);
@@ -376,6 +385,7 @@ async function slShowTt(res, bet, tok) {
     slHd(() => { hdRung('.sl-frame', 5 + i * 2, 260); slEls('.sl-grid .sl-c.boom').slice(0, 14).forEach((e, j) => hdNo(e, { mau: party ? HD_VANG : HD_NUOC, n: 5, luc: 50, to: 6, cho: j * 12, vong: false })); });
     await slWait(340);
     if (tok !== slTok) return;
+    slMultOn(i + 1); // roi bu: he so len nac ke
     const next = res.steps[i + 1].grid;
     s.grid.forEach((col, c) => {
       const kept = [0, 1, 2, 3, 4].filter(r => !win.has(col[r])), gone = 5 - kept.length;

@@ -94,3 +94,18 @@ test('mot van: tru muc dat, settle dung mot lan', async () => {
     assert.equal(r[0], 1000 + r[1][0][1]);
   }
 });
+
+test('nac he so: da qua, hien tai, ke tiep; giu o nac cuoi', () => {
+  const bac = i => get(`SL_TT.mul.map((_, j) => slBac(j, ${i}))`);
+  assert.deepEqual(bac(0), ['on', 'ke', '', '', '']);
+  assert.deepEqual(bac(2), ['qua', 'qua', 'on', 'ke', '']);
+  assert.deepEqual(bac(9), ['qua', 'qua', 'qua', 'qua', 'on']);
+});
+
+test('bang tra thuong: moi hinh mot hang, so dung voi muc dat', () => {
+  for (const [id, n, unit] of [['denlong', 9, 5], ['trungthu', 8, 10]]) {
+    const html = g.run(`slId = '${id}'; stake = 100; slPaytable()`), p = get(id === 'denlong' ? 'SL_DL.p' : 'SL_TT.p');
+    assert.equal(html.match(/<em>/g).length, n);
+    for (const v of Object.values(p)) assert.ok(html.includes(v.map(x => `<b>${x * unit}</b>`).join('')), id);
+  }
+});
