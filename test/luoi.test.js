@@ -13,7 +13,7 @@ test('xac suat bat dung bang 955 / (1000 * he so) cho moi loai', () => {
 
 test('mo phong 100.000 vien: chip doi dung bang thu tru ban, lich su ghi dung', () => {
   const r = plain(fresh().run(`(() => {
-    w.chip = 1e7; const start = w.chip; let spent = 0, won = 0, fired = 0, bad = 0;
+    w.chip = 1e9; const start = w.chip; let spent = 0, won = 0, fired = 0, bad = 0;
     for (let i = 0; i < 100000; i++) {
       const bet = LU_BETS[rnd(4)], f = LU_FISH[rnd(LU_FISH.length)];
       if (!luShoot(bet)) { bad++; continue; }
