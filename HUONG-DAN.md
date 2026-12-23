@@ -28,6 +28,12 @@ Giữ cửa sổ này mở, rồi vào:
 
 Tắt game: bấm `Ctrl + C` trong cửa sổ đó.
 
+Vài trò mới ở sảnh:
+- **Vòng Quay Lộc:** chọn mức, bấm **Quay**.
+- **Poker Đổi Bài:** bấm **Chia bài**, chạm lá muốn giữ, rồi bấm **Đổi**.
+- **Leo Tháp:** chọn độ khó, bấm **Vào tháp**, chọn ô từng tầng. Bấm **Dừng, lấy** để nhận thưởng.
+- **Cào Thẻ:** bấm **Mua thẻ**, rồi cào hoặc bấm **Mở hết**.
+
 ## 4. Trang quản trị làm được gì
 - **Tổng quan:** số liệu chung.
 - **Sự kiện:** thêm, sửa, tắt khuyến mãi và mã quà.

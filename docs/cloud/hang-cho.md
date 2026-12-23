@@ -23,6 +23,7 @@ C. Các trò còn lại: đối chiếu đặc tả và dựng hình mới, mỗ
 - Gộp nhánh làm việc vào `main`.
 - Đăng ký nhận nguyên ví khách (chip, điểm, chuỗi điểm danh): khai chuỗi cao là đủ điều kiện quà theo chuỗi. Có chặn không?
 - Giới hạn thử đăng nhập/đăng ký tính theo IP: sau reverse proxy mọi người chung một IP, cần cấu hình khi đưa lên mạng.
+- Sâm Lốc nằm ở nhánh `claude/samloc-chua-dat`, CHƯA gộp: mô phỏng cho thấy người đếm bài giỏi thu về khoảng 120% (máy luôn chặn nên lộ bài). Chọn: dạy máy đếm bài rồi đo lại (đề xuất), hạ hệ số x3,0 / x3,75 (người chơi thường chỉ còn khoảng 76%), hoặc bỏ trò.
 
 ## Đã xong
 - 23/12 tối: gộp `ban-giao/ca-ngay-2312-bo-cuc`; soi mọi trò ở 375x667, 740x360, 1280x720 (hàng chờ việc 1), sửa nút khuất, bảng Poker tràn, cửa sổ Poker/Thần Tài/Kho Ngọc lệch trái trên desktop. Không có lỗi console.
@@ -45,6 +46,8 @@ C. Các trò còn lại: đối chiếu đặc tả và dựng hình mới, mỗ
 - 23/12 đêm: thêm trò Leo Tháp (mục 13, `leothap`); tỉ lệ trả 96% ở mọi độ khó, mọi điểm dừng, test tính chính xác trong `test/leothap.test.js`; Opus review không thấy lỗi chip. Tiến Lên: bộ trên bàn to hơn, bảng kết ván (chỉ hiển thị).
 
 - 23/12 đêm: thêm trò Cào Thẻ (mục 14, `caothe`), tỉ lệ trả 96% tính chính xác trong `test/caothe.test.js`; `soi.js` tính lại được ván Cào Thẻ và Leo Tháp. Chưa có review Opus.
+
+- 24/12 rạng sáng (cloud): thêm Cào Thẻ (96%), nâng hình trò quay rơi nối tiếp, soi.js tính lại Cào Thẻ và Leo Tháp (Opus review); cập nhật README, HUONG-DAN.
 
 ## Đã tự chọn
 - Diều: bỏ qua Thu 350ms sau khi thả và bỏ qua Thả 500ms sau khi ván kết thúc (hai nút cùng chỗ).
