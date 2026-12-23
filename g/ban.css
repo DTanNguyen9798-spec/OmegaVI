@@ -124,6 +124,19 @@ dialog.g-roulette{width:min(94vw,860px)}
 .bn-tay output{position:absolute;z-index:1;bottom:-7%;right:0;min-width:30px;padding:0 6px;border-radius:15px;text-align:center;font-size:17px;font-weight:800;line-height:28px;color:#2a1500;background:linear-gradient(#ffe9a6,#e0a63e);box-shadow:0 2px 5px #0009}
 .bn-tay.bn-trai output{right:auto;left:0}
 .busy .bn-tay output{animation:fade .2s calc(var(--tl) + .8s) both}
+/* Baccarat: la thu ba xoay ngang (sau la thi moi la nho lai cho du cho), diem doi theo nhip */
+.bn-sau-la .bn-tay{--h:min(15.5cqh,16cqw)}
+.bn-sau-la .bn-bai{height:var(--h)}
+.bn-sau-la .bn-ngang{margin:0 calc(var(--h)*.142)}
+.bn-tay output i{grid-area:1/1;font-style:normal}
+.bn-tay output{display:grid}
+.bn-tay output .bn-truoc{display:none}
+.busy .bn-tay output .bn-truoc{display:block;animation:bnHet 1ms calc(var(--t3) + .8s) forwards}
+.busy .bn-tay output .bn-sau{animation:fade .2s calc(var(--t3) + .8s) both}
+/* Baccarat: mo bai xong thi ben thang sang, ben thua toi (hoa thi giu nguyen Con, Cai vi duoc hoan chip) */
+.g-baccarat #body:not(.busy) .bn-cua.bn-thua{animation:bnToi .5s forwards}
+.g-baccarat #body:not(.busy) .bn-tay.bn-thua{animation:bnToi .5s forwards}
+.g-baccarat #body:not(.busy) .bn-tay.bn-thang .bn-la{box-shadow:0 0 0 2px #ffd65c,0 0 14px 3px #ffc93bb0}
 
 /* Dai chu: thuong la loi nhac, co ket qua thi thanh dai cam */
 .bn-san>p{position:absolute;z-index:2;left:50%;translate:-50% 0;top:75.2%;margin:0;min-width:64%;max-width:94%;width:max-content;padding:2px 26px;text-align:center;font-size:14px;font-weight:700;line-height:1.5;text-shadow:0 1px 3px #000}
@@ -182,6 +195,8 @@ dialog.g-roulette{width:min(94vw,860px)}
   .bn-tay.bn-trai{--tu:14cqw;left:27%;width:17%;top:27.5%;height:14.6%}
   .bn-tay.bn-phai{--tu:-13cqw;left:56%;width:17%;top:27.5%;height:14.6%}
   .bn-bai{height:min(100%,7.4cqw)}
+  .bn-sau-la .bn-tay{--h:min(14.6cqh,6.6cqw)}
+  .bn-sau-la .bn-bai{height:var(--h)}
   .bn-tay output{right:auto;left:-15%;bottom:34%}
   .bn-tay.bn-trai output{left:auto;right:-15%}
   .bn-san>p{left:50.3%;top:77%;min-width:40%;max-width:52%}
@@ -202,6 +217,8 @@ dialog.g-roulette{width:min(94vw,860px)}
 }
 
 @keyframes bnChia{from{translate:var(--tu) -12cqh;rotate:-28deg;scale:.6;opacity:0}15%{opacity:1}}
+@keyframes bnToi{to{filter:brightness(.55) saturate(.6)}}
+@keyframes bnHet{to{visibility:hidden}}
 @keyframes bnGom{to{translate:0 -45cqh;scale:.5;opacity:0}}
 @keyframes bnVe{to{translate:0 52cqh;scale:1.1;opacity:0}}
 @keyframes bnVen{0%{visibility:visible;clip-path:polygon(-400% 458%,600% -258%,-1000% -716%)}60%{visibility:visible;clip-path:polygon(-462% 458%,600% -302%,-1000% -716%)}99%{visibility:visible}to{visibility:hidden;clip-path:polygon(-645% 458%,600% -433%,-1000% -716%)}}

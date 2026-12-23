@@ -197,15 +197,21 @@ function bnCau(id, look) {
   return `<div class="bn-cau"><div class="bn-luoi" role="img" aria-label="Lịch sử ${h.length} ván, mới nhất bên phải">${h.map(k => `<i style="--k:${mau(k)[2]}">${mau(k)[3]}</i>`).join('')}</div>
     <div class="bn-tong">${look.map(([k, ten, c]) => `<span style="--k:${c}">${ten} ${h.filter(x => x === k).length}</span>`).join('')}</div></div>`;
 }
+// Tay bai mot ben. Du ba la: la thu ba nam ngang, diem hai la dau hien truoc, mo la thu ba moi doi sang diem cuoi.
+// kq: 'thang' | 'thua' | '' (hoa), chi de to sang toi sau khi mo
+function bnTay(cards, pt, cho, kq) {
+  const ba = cards[2], so = ba ? `<i class="bn-truoc">${bnSum(cards.slice(0, 2).map(c => c[0]))}</i><i class="bn-sau">${pt}</i>` : pt;
+  return `<div class="bn-tay bn-${cho} ${kq && `bn-${kq}`}">${cards.map(([c, g, l], i) => `<span class="bn-bai ${i > 1 ? 'bn-ngang' : ''}" style="--n:${[.6, -.9, 90][i]}deg;--tc:${g}s;--tl:${l}s">${bnLa(c)}<i class="bn-lung"></i><i class="bn-nep"></i></span>`).join('')}<output style="--tl:${Math.max(...cards.slice(0, 2).map(c => c[2]))}s${ba ? `;--t3:${ba[2]}s` : ''}">${so}</output></div>`;
+}
 // sides: [khoa, ten, cach an, la bai [[la, luc chia, luc lat]], diem, hinh chim], ben trai truoc. tie: [khoa, ten, cach an]
 function bnCasino(id, name, { mau, sides, tie, note, look, rule }, view, msg) {
   const { res, shown, cu } = view, chips = shown ? cu ? {} : shown : bnBets[id], hoa = res && res.win === tie[0];
   const cua = ([k, ten, odds, , , hinh], cho) => {
     const v = chips[k], ve = shown && (res.win === k || hoa); // chip ve nguoi choi: cua trung, hoac cua duoc hoan khi hoa
-    return `<button data-bn="${k}" class="bn-cua bn-${cho} ${shown && res.win === k ? 'bn-hit' : ''} ${ve ? 'bn-ve' : ''}">${hinh ? `<img class="bn-dau" src="assets/generated/longho/lop/dau${hinh}.webp" alt=""><img class="bn-mat" src="assets/generated/longho/lop/mat${hinh}.webp" alt="">` : ''}<b>${ten}</b><small>${odds}</small>${v ? `<em class="bn-tien">${bnShort(v)}</em><i class="bn-xu s${v >= 500 ? 3 : v >= 100 ? 2 : v >= 50 ? 1 : 0}"></i>` : ''}${note && k !== tie[0] && v ? note : ''}</button>`;
+    return `<button data-bn="${k}" class="bn-cua bn-${cho} ${shown && res.win === k ? 'bn-hit' : shown && !hoa ? 'bn-thua' : ''} ${ve ? 'bn-ve' : ''}">${hinh ? `<img class="bn-dau" src="assets/generated/longho/lop/dau${hinh}.webp" alt=""><img class="bn-mat" src="assets/generated/longho/lop/mat${hinh}.webp" alt="">` : ''}<b>${ten}</b><small>${odds}</small>${v ? `<em class="bn-tien">${bnShort(v)}</em><i class="bn-xu s${v >= 500 ? 3 : v >= 100 ? 2 : v >= 50 ? 1 : 0}"></i>` : ''}${note && k !== tie[0] && v ? note : ''}</button>`;
   };
-  const tay = ([, , , cards, pt], cho) => `<div class="bn-tay bn-${cho}">${shown ? cards.map(([c, g, l], i) => `<span class="bn-bai" style="--n:${[.6, -.9, .8][i]}deg;--tc:${g}s;--tl:${l}s">${bnLa(c)}<i class="bn-lung"></i><i class="bn-nep"></i></span>`).join('') + `<output style="--tl:${Math.max(...cards.map(c => c[2]))}s">${pt}</output>` : ''}</div>`;
-  $('body').innerHTML = `<div class="bnc bn-${mau} ${shown ? 'bn-xong' : ''}">${bnHuong('phong', 'bn-phong')}<div class="bn-san"><img class="bn-ghe" src="${bnHinh('ghe')}" alt="">${bnHuong('ban' + mau, 'bn-ban')}${BN_NGUOI ? `<img class="bn-cho" src="${BN_NGUOI}" alt="">` : ''}
+  const tay = ([k, , , cards, pt], cho) => shown ? bnTay(cards, pt, cho, hoa ? '' : res.win === k ? 'thang' : 'thua') : `<div class="bn-tay bn-${cho}"></div>`;
+  $('body').innerHTML = `<div class="bnc bn-${mau} ${shown ? 'bn-xong' : ''} ${shown && sides.some(x => x[3].length > 2) ? 'bn-sau-la' : ''}">${bnHuong('phong', 'bn-phong')}<div class="bn-san"><img class="bn-ghe" src="${bnHinh('ghe')}" alt="">${bnHuong('ban' + mau, 'bn-ban')}${BN_NGUOI ? `<img class="bn-cho" src="${BN_NGUOI}" alt="">` : ''}
     ${tay(sides[0], 'trai')}${tay(sides[1], 'phai')}${cua(sides[0], 'trai')}${cua(tie, 'hoa')}${cua(sides[1], 'phai')}
     <p class="msg">${msg}</p><p class="bn-cho-mo">Đang mở bài, chạm để xem ngay</p>${bnCau(id, look)}<div class="bn-dong"><span>Đặt cược</span><span>Mở bài</span></div></div>
     <div class="bn-tren"><h2>${name}</h2><details class="bn-luat"><summary>Luật chơi</summary><p class="rule">${rule}</p></details>${balance()}</div>${bnDock(id, 'Chia', bnTotal(bnBets[id]))}</div>`;
