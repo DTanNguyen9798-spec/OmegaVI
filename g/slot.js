@@ -285,7 +285,7 @@ async function slReels(grid, tok) {
     grid[c].forEach((k, r) => slPut(c, r, k));
     col.querySelector('.sl-strip')?.remove();
     col.classList.remove('run'); col.classList.add('land');
-    slHd(() => { hdRung('.sl-frame', 4, 150); const o = hdO(col); hdNo(hdDiem(o.x + o.width / 2, o.y + o.height), { n: 6, luc: 40, to: 5, vong: false }); });
+    slHd(() => { hdRung('.sl-frame', 4, 150); const o = hdO(col); if (o) hdNo(hdDiem(o.x + o.width / 2, o.y + o.height), { n: 6, luc: 40, to: 5, vong: false }); }); // o = null khi cua so vua dong
     slSfx('stop');
     await slWait(200);
   }
