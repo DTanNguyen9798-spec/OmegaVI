@@ -29,9 +29,13 @@ Giữ cửa sổ này mở, rồi vào:
 Tắt game: bấm `Ctrl + C` trong cửa sổ đó.
 
 ## 4. Trang quản trị làm được gì
-- Thêm, sửa, tắt khuyến mãi và mã quà.
-- Bật hoặc tạm đóng từng trò.
-- Khóa người chơi, cộng trừ chip (phải ghi lý do, có nhật ký).
+- **Tổng quan:** số liệu chung.
+- **Sự kiện:** thêm, sửa, tắt khuyến mãi và mã quà.
+- **Trò chơi:** đề xuất, tạm đóng hoặc mở lại từng trò.
+- **Người chơi:** khóa, cộng trừ chip (phải ghi lý do, có nhật ký).
+- **Tỉ lệ trả thưởng, Cá bắn, Nổ hũ:** chỉnh mức trả.
+- **Tài khoản máy, Đổi thưởng, Quảng cáo:** quản lý máy chơi tự động, món đổi và quảng cáo.
+- **Báo cáo, Nghi vấn, Nhật ký:** đối chiếu sổ, dấu hiệu lạ, thao tác quản trị.
 
 ## 5. Sao lưu
 ```
@@ -46,6 +50,8 @@ node dev.js
 Muốn vào trang quản trị của bản Dev (http://localhost:8130/admin.html), tạo tài khoản một lần bằng `node dev.js tao-admin chu`. Tài khoản tạo ở mục 2 chỉ dùng cho bản thật.
 
 Mở http://localhost:8130/dev. Ở đây tạo tài khoản thử, cộng trừ chip, chọn sẵn kết quả ván kế. Dữ liệu thử nằm riêng, không đụng người chơi thật.
+
+Các việc đó cũng làm được bằng dòng lệnh, xem `node dev.js --help`.
 
 ## 7. Hình 3D
 Mỗi trò có một thư mục ở `assets/generated/<tên trò>/lop`. Mỗi tệp `.webp` là một lớp chuyển động. Cách dựng lại hình: xem `assets/generated/nguon/README.md`.
