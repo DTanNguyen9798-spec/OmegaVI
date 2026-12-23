@@ -94,3 +94,15 @@
   #dlg.g-xocdia .xdq u{width:9px;height:9px}
   #dlg.g-xocdia .xdq{gap:2px}
 }
+/* dien thoai doc thap: thu dia va cua cuoc de chip, nut Xoc nam trong man */
+@media(orientation:portrait) and (max-width:699px) and (max-height:700px){
+  #dlg.g-xocdia #body{--d:min(40vw,21vh);gap:4px 8px}
+  #dlg.g-xocdia #body>h2{font-size:20px;margin:0}
+  #dlg.g-xocdia #body>h2+p{margin:0 0 6px}
+  #dlg.g-xocdia #body .bc button{min-height:52px;border-width:9px;border-image-width:9px}
+  #dlg.g-xocdia #body .bc button:is([data-xd=chan],[data-xd=le]){min-height:62px;border-width:11px;border-image-width:11px}
+  #dlg.g-xocdia #body .bc button:is([data-xd=chan],[data-xd=le]) b{font-size:26px;line-height:1.1}
+  #dlg.g-xocdia #body .bc button em{font-size:17px}
+  #dlg.g-xocdia #body .chips{margin:8px 0 0}
+  #dlg.g-xocdia #body .chips button{width:44px;height:44px;min-width:0;font-size:13px}
+}

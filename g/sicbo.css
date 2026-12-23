@@ -144,3 +144,5 @@
 #dlg.g-hainhip .table:has(>.cube,>.hid){--k:min(1.3,calc((100dvh - 60px)/214px))}
 }
 @media(max-width:380px){#dlg.g-hainhip .chips{gap:6px}#dlg.g-hainhip .chips button{width:44px;height:44px;font-size:13px}}
+/* xoay ngang: hang chip va nut Lac vua be ngang cot phai */
+@media(max-height:500px) and (orientation:landscape){#dlg.g-sicbo .sbfoot{gap:4px;margin-top:1px;padding:2px}#dlg.g-sicbo .sbfoot .chips{gap:2px}#dlg.g-sicbo .sbfoot .chips button{width:34px;height:34px;min-width:0;font-size:12px}#dlg.g-sicbo .sbfoot .acts{min-width:0}#dlg.g-sicbo .sbfoot .go{min-width:0;padding-inline:2px}}

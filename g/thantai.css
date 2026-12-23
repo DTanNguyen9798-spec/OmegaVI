@@ -30,3 +30,4 @@ dialog.g-thantai{width:min(94vw,460px)}
   #dlg.g-thantai .chips button{width:44px;height:44px;font-size:13px}
 }
 .g-thantai{--nen:url(../assets/generated/thantai/lop/nen.webp)}
+@media(min-width:760px){dialog.g-thantai{margin-inline:auto}}

@@ -234,4 +234,9 @@ dialog[class^=g-]:is(.g-taixiu,.g-baucua,.g-sicbo,.g-hainhip,.g-xidach,.g-caotha
 /* <<< xuc xac */
 
 /* Man thap (dien thoai nam ngang): hang nut choi dinh day man hinh, khoi phai cuon moi bam duoc */
-dialog[class^=g-] #body>:is(.go,.acts),dialog[class^=g-] :is(.sl-btns,.qy>.qy-btns){position:sticky;bottom:0;z-index:5}
+@media(max-height:520px){dialog[class^=g-] #body>:is(.go,.acts),dialog[class^=g-] :is(.sl-btns,.qy>.qy-btns){position:sticky;bottom:0;z-index:5}}
+
+/* xoay ngang: Keno thap lai cho nut Quay bong nam trong man */
+@media(max-height:380px) and (orientation:landscape){#dlg.g-keno .knboard button{height:26px}#dlg.g-keno .chips{margin:4px 0 2px}#dlg.g-keno .knpays{min-height:18px;margin:1px 0}#dlg.g-keno .knacts button:not(.go){height:34px}}
+/* dien thoai doc thap: Keno thap lai cho nut Quay bong khong de len chip */
+@media(orientation:portrait) and (max-width:699px) and (max-height:700px){#dlg.g-keno .knboard button{height:30px}#dlg.g-keno .knstage{gap:4px}#dlg.g-keno .knglobe{width:72px;height:72px}#dlg.g-keno .chips{margin:4px 0}#dlg.g-keno .msg{margin:2px 0}#dlg.g-keno .knpays{min-height:16px;margin:0}#dlg.g-keno .knacts button:not(.go){height:34px}}

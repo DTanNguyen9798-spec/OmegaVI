@@ -23,3 +23,8 @@ C. Các trò còn lại: đối chiếu đặc tả và dựng hình mới, mỗ
 - Gộp nhánh làm việc vào `main`.
 
 ## Đã xong
+- 23/12 tối: gộp `ban-giao/ca-ngay-2312-bo-cuc`; soi mọi trò ở 375x667, 740x360, 1280x720 (hàng chờ việc 1), sửa nút khuất, bảng Poker tràn, cửa sổ Poker/Thần Tài/Kho Ngọc lệch trái trên desktop. Không có lỗi console.
+
+## Đã tự chọn
+- Hàng nút chơi chỉ dính đáy khi màn cao không quá 520px; để ở mọi cỡ thì nút đè lên hàng chip trên điện thoại dọc.
+- Điện thoại dọc thấp (cao dưới 700px): thu nhỏ thẻ Tài Xỉu, cửa Xóc Đĩa, bảng số Keno thay vì bắt cuộn.

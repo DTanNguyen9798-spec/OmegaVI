@@ -33,3 +33,4 @@ dialog.g-khongoc{width:min(94vw,600px)}
   #dlg.g-khongoc .chips button{width:44px;height:44px;font-size:13px}
 }
 .g-khongoc{--nen:url(../assets/generated/khongoc/lop/nen.webp)}
+@media(min-width:760px){dialog.g-khongoc{margin-inline:auto}}
