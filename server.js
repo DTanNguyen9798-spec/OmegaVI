@@ -7,6 +7,7 @@
 // yeu cau gui len van tu cho minh chip duoc. Dung coi so du o day la chong gian lan.
 const http = require('node:http'), fs = require('node:fs'), path = require('node:path'), vm = require('node:vm'), net = require('node:net');
 const crypto = require('node:crypto'), { promisify } = require('node:util'), { DatabaseSync } = require('node:sqlite');
+const { taoLive } = require('./live.js'); // ban choi chung do may chu dieu khien
 const ROOT = __dirname, scrypt = promisify(crypto.scrypt);
 const DAY = 864e5, MAX = Number.MAX_SAFE_INTEGER; // co tro tra ca ty chip mot van
 
@@ -164,7 +165,7 @@ function limiter() {
   };
 }
 
-function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limits = {}, dev = null } = {}) { // dev: chi dev.js truyen vao
+function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limits = {}, dev = null, live: caiLive = {} } = {}) { // dev: chi dev.js truyen vao
   const store = openDb(dir, !!dev), { q, tx, audit } = store, lim = limiter();
   const LIM = { register: 10, login: 5, loginIp: 30, loginName: 50, code: 10, codeIp: 40, ...limits };
   const COOKIE = { p: ['ov_choi', '/api', 30 * DAY], a: ['ov_quantri', '/api/admin', DAY / 2] };
@@ -370,6 +371,8 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
     })),
   };
 
+  const casino = taoLive({ store, Err, playerOf, mine, putW, tat: id => cfg().off.includes(id), ...caiLive });
+  Object.assign(routes, casino.routes({ pub, player }));
   if (dev) Object.assign(routes, dev.routes({ store, pub, playerOf, startSession }));
 
   // --- HTTP ---
@@ -415,7 +418,7 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
       return r.fn(c);
     };
     const out = r.role === 'public' ? await run() : tx(run);
-    send(res, 200, out);
+    if (!res.headersSent) send(res, 200, out); // duong SSE cua Casino Live tu giu ket noi
   }
   function send(res, status, obj) {
     res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
@@ -429,7 +432,7 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
       send(res, e instanceof Err ? e.status : 500, { error: e instanceof Err ? e.message : 'Máy chủ gặp lỗi, thử lại sau', ...e.extra });
     });
   });
-  return { ...store, server, routes, close: () => new Promise(r => { server.close(() => { store.db.close(); r(); }); server.closeAllConnections(); }) };
+  return { ...store, server, routes, casino, close: () => new Promise(r => { casino.dong(); server.close(() => { store.db.close(); r(); }); server.closeAllConnections(); }) };
 }
 
 // ---- Dong lenh ----
