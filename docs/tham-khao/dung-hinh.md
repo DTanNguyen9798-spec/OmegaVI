@@ -39,3 +39,12 @@ Commit `3b72dab` (đã có trên `origin/claude/dung-hinh-local`).
 - Không sửa số dư, trả chip, tỉ lệ, luật (`games.js`, `choi.js`, `dev/choi.js` giữ nguyên). Chip đặt dùng lại hình `trong/lop/chip*.webp`.
 - `node --test` trừ `live.test.js`: 224 đạt, 5 trượt, y hệt bản gốc `f3476ca`. `live.test.js`: 11 đạt, 1 trượt rồi treo, cũng trên bản gốc.
 - Còn thiếu: nặn bát (B), lịch sử ván (B), biển thắng lớn (C), cân cửa và hũ (C, chờ chủ dự án), bản MD5, ô sảnh Tài Xỉu vẫn dùng xúc xắc đỏ cũ, chưa thử trên điện thoại thật.
+
+## Rồng Hổ: dựng bản đầy đủ và ghép game (dung-hinh, 23/12/2026)
+
+Commit `cf493ff`, đã push `claude/dung-hinh-local`.
+
+- Xong: hai đầu rồng, hổ trên ô cược (mắt sáng luân phiên, sáng hẳn khi đặt, gầm khi thắng, Hòa thì cả hai sáng), lưng bài và J Q K mới (dùng chung Baccarat). Sửa lỗi chữ "RỒNG" bị tách dấu. Ghép ở `g/longho.css`, `g/ban.js` (2 dòng); nén hình bằng `nguon/longho_xuat.py`. Ảnh thử `thu-dung\rong-ho\game-*.png`.
+- Không đổi tỉ lệ, luật, phần chip và số dư.
+- `node --test` trừ `live.test.js`: 225 đạt, 4 trượt (các test này cũng trượt trên bản gốc). `live.test.js` treo cả trên bản gốc nên không chạy lại.
+- Còn thiếu: ô sảnh Rồng Hổ vẫn hình cũ; J Q K là biểu tượng, chưa phải hình người; hổ còn vài chỗ vụn khi nhìn gần; đầu thú trên điện thoại khoảng 110 px (dưới mức 150 px mong muốn); băng cam khi thua giữ nguyên; góc cận khi lật (C), chưa thử trên điện thoại thật. `longhoban/lop/rong.webp`, `ho.webp` và `nguon/dausu.py` không còn dùng, chưa xóa.

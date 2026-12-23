@@ -5,9 +5,10 @@
 - Script dựng thử Rồng Hổ: longho_dau.py, longho_bai.py. CHƯA ghép game, chưa dựng cỡ đầy đủ.
 
 - Tài Xỉu đợt A: đã ghép game (3b72dab).
+- Rồng Hổ: đã ghép game (cf493ff).
 
 ## Đang dở
-- Ghép Rồng Hổ vào game (đang làm).
+
 - Script trùm Jackpot Fishing.
 - Chụp slot: cần người bấm qua màn mở đầu.
 
