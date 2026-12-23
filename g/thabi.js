@@ -3,7 +3,7 @@
 // Moi truong test dung DOM gia khong ve duoc SVG: khong boc gi ca
 if (document.createElementNS) {
   const HINH = 'assets/generated/thabi/lop/', ve = PLAY.thabi, NS = 'http://www.w3.org/2000/svg';
-  const oTen = m => m < 1 ? 'o_lam' : m < 3 ? 'o_vang' : m < 10 ? 'o_cam' : 'o_do';
+  const oTen = m => m < 1 ? 'olam' : m < 3 ? 'ovang' : m < 10 ? 'ocam' : 'odo';
   let vuaRoi = null; // bi vua roi toi o nao (chi de dien cu vao o), lichSu: cac o vua trung cua minh
   const lichSu = [];
   const anh = (ten, x, y, w, h, lop) => { const e = document.createElementNS(NS, 'image'); for (const [k, v] of Object.entries({ href: HINH + ten + '.webp', x, y, width: w, height: h, class: lop || '', preserveAspectRatio: 'none' })) e.setAttribute(k, v); return e; };

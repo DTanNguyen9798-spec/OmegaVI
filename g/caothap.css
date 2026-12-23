@@ -7,7 +7,7 @@
 .g-caothap .ct-lich>span:last-child{box-shadow:0 0 0 2px #ffd47a,0 0 10px #ffb63288}
 .g-caothap .busy .ct-lich>span:last-child{visibility:hidden}
 .g-caothap .ct-khu{--h:clamp(200px,calc(100dvh - 362px),470px);display:grid;grid-template-columns:auto auto auto;grid-template-areas:'lo san hi';align-items:center;justify-content:center;column-gap:clamp(8px,2vw,30px)}
-.g-caothap .ctsan{grid-area:san;position:relative;height:var(--h);width:calc(var(--h)*1.5625);background:url(../assets/generated/caothap/lop/san_ngang.webp) 50%/100% 100% no-repeat;filter:drop-shadow(0 14px 18px #000c)}
+.g-caothap .ctsan{grid-area:san;position:relative;height:var(--h);width:calc(var(--h)*1.5625);background:url(../assets/generated/caothap/lop/sanngang.webp) 50%/100% 100% no-repeat;filter:drop-shadow(0 14px 18px #000c)}
 #dlg.g-caothap .ctsan .la{position:absolute;aspect-ratio:63/88;height:auto;translate:-50% -50%;top:50%}
 #dlg.g-caothap .ctsan .la>span{width:100%;height:100%;position:relative}
 #dlg.g-caothap .ctsan .la.moi{left:50%;width:34.6%}
@@ -26,30 +26,30 @@
 #dlg.g-caothap #body.busy :is(.ct-dau,.coc b){visibility:hidden}
 @keyframes ct-hien{from{opacity:0;scale:.4}}
 /* hai nut lon */
-.g-caothap .ct-nut{position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;width:clamp(140px,17vw,230px);aspect-ratio:3/2;padding:0 6px 6%;border:0;background:url(../assets/generated/caothap/lop/nut_cao.webp) 50%/100% 100% no-repeat;color:#fff4dd;font:800 17px/1.1 'Baloo 2',sans-serif;text-shadow:0 1px 3px #000;cursor:pointer;filter:drop-shadow(0 8px 8px #000b);transition:transform .08s,filter .15s}
+.g-caothap .ct-nut{position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;width:clamp(140px,17vw,230px);aspect-ratio:3/2;padding:0 6px 6%;border:0;background:url(../assets/generated/caothap/lop/nutcao.webp) 50%/100% 100% no-repeat;color:#fff4dd;font:800 17px/1.1 'Baloo 2',sans-serif;text-shadow:0 1px 3px #000;cursor:pointer;filter:drop-shadow(0 8px 8px #000b);transition:transform .08s,filter .15s}
 .g-caothap .ct-hi{grid-area:hi}
-.g-caothap .ct-lo{grid-area:lo;background-image:url(../assets/generated/caothap/lop/nut_thap.webp);color:#eaf4ff}
+.g-caothap .ct-lo{grid-area:lo;background-image:url(../assets/generated/caothap/lop/nutthap.webp);color:#eaf4ff}
 .g-caothap .ct-nut em{font-style:normal;font-size:25px;line-height:1.05;font-variant-numeric:tabular-nums;color:#fff}
 .g-caothap .ct-nut small{font-size:11.5px;font-weight:700;opacity:.85}
 .g-caothap button.ct-nut:not(:disabled):hover{filter:drop-shadow(0 8px 8px #000b) brightness(1.15)}
 .g-caothap button.ct-nut:not(:disabled):active{transform:translateY(3px) scale(.97)}
-.g-caothap .ct-nut:is(:disabled,.cho){background-image:url(../assets/generated/caothap/lop/nut_khoa.webp);color:#a9a39a;justify-content:center;cursor:default}
+.g-caothap .ct-nut:is(:disabled,.cho){background-image:url(../assets/generated/caothap/lop/nutkhoa.webp);color:#a9a39a;justify-content:center;cursor:default}
 .g-caothap .ct-nut.cho.ct-hi::before,.g-caothap .ct-nut:disabled.ct-hi::before{content:'▲';font-size:30px;opacity:.45}
 .g-caothap .ct-nut.cho.ct-lo::before,.g-caothap .ct-nut:disabled.ct-lo::before{content:'▼';font-size:30px;opacity:.45}
 /* luc lat: nut giu mau, giau he so (he so cho biet la sap mo) */
-.g-caothap .busy button.ct-nut{background-image:url(../assets/generated/caothap/lop/nut_cao.webp);color:#fff4dd;justify-content:flex-end;filter:drop-shadow(0 8px 8px #000b) brightness(.6)}
-.g-caothap .busy button.ct-lo{background-image:url(../assets/generated/caothap/lop/nut_thap.webp)}
+.g-caothap .busy button.ct-nut{background-image:url(../assets/generated/caothap/lop/nutcao.webp);color:#fff4dd;justify-content:flex-end;filter:drop-shadow(0 8px 8px #000b) brightness(.6)}
+.g-caothap .busy button.ct-lo{background-image:url(../assets/generated/caothap/lop/nutthap.webp)}
 .g-caothap .busy button.ct-nut::before{content:none}
 .g-caothap .busy button.ct-nut :is(em,small){visibility:hidden}
-.g-caothap :is(.ct-dung,.ct-batdau){min-width:230px;min-height:52px;margin:2px auto 0;padding:4px 24px;border:0;background:url(../assets/generated/caothap/lop/nut_vang.webp) 50%/100% 100% no-repeat;color:#2a1503;font:800 20px/1.2 'Baloo 2',sans-serif;cursor:pointer;filter:drop-shadow(0 6px 7px #000b);transition:transform .08s}
+.g-caothap :is(.ct-dung,.ct-batdau){min-width:230px;min-height:52px;margin:2px auto 0;padding:4px 24px;border:0;background:url(../assets/generated/caothap/lop/nutvang.webp) 50%/100% 100% no-repeat;color:#2a1503;font:800 20px/1.2 'Baloo 2',sans-serif;cursor:pointer;filter:drop-shadow(0 6px 7px #000b);transition:transform .08s}
 .g-caothap :is(.ct-dung,.ct-batdau):not(:disabled):active{transform:translateY(3px) scale(.97)}
 .g-caothap .ct-dung u{text-decoration:none}
-.g-caothap .ct-dung:disabled{background-image:url(../assets/generated/caothap/lop/nut_khoa.webp);color:#a9a39a;cursor:default}
+.g-caothap .ct-dung:disabled{background-image:url(../assets/generated/caothap/lop/nutkhoa.webp);color:#a9a39a;cursor:default}
 .g-caothap .busy .ct-dung{visibility:hidden}
 /* man doc: khung tren, hai nut ben duoi */
 @media(max-aspect-ratio:1/1){
 .g-caothap .ct-khu{--w:min(100%,calc((100dvh - 462px)*1.18),520px);width:100%;grid-template-columns:1fr 1fr;grid-template-areas:'san san' 'lo hi';column-gap:8px;row-gap:8px}
-.g-caothap .ctsan{width:max(var(--w),230px);height:auto;aspect-ratio:800/680;justify-self:center;background-image:url(../assets/generated/caothap/lop/san_doc.webp)}
+.g-caothap .ctsan{width:max(var(--w),230px);height:auto;aspect-ratio:800/680;justify-self:center;background-image:url(../assets/generated/caothap/lop/sandoc.webp)}
 #dlg.g-caothap .ctsan .la.moi{width:39.4%}
 #dlg.g-caothap .ctsan .la.cu{left:17.9%;width:21.6%}
 .g-caothap .ct-nut{width:min(100%,210px);aspect-ratio:3/2.1;padding-bottom:6%}

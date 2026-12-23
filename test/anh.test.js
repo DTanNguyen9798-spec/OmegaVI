@@ -32,3 +32,15 @@ test('hinh ben trong tro co tep that', () => {
   for (const t of ['rong', 'ho']) for (const m of ['idle', 'joy', 'tear']) co('lh' + t + m);
   for (const [, n] of doc('g/trong.css').matchAll(/trong\/lop\/(\w+)\.webp/g)) co(n);
 });
+
+// May chu chi phat hinh ten chu thuong va so: ten co gach duoi tra ve 404 (nut Cao Thap, o Tha Bi tung bi vay)
+test('hinh trong assets/generated/*/lop deu duoc may chu phuc vu va CSS, JS tro dung tep', () => {
+  const chan = /^[a-z0-9]+\.webp$/;
+  for (const d of fs.readdirSync(path.join(R, 'assets/generated'))) {
+    const lop = path.join(R, 'assets/generated', d, 'lop');
+    if (fs.existsSync(lop)) for (const f of fs.readdirSync(lop)) if (f.endsWith('.webp')) assert.match(f, chan, `${d}/lop/${f}`);
+  }
+  for (const f of fs.readdirSync(path.join(R, 'g')).filter(f => f.endsWith('.css'))) for (const m of doc('g/' + f).matchAll(/url\(\.\.\/(assets\/generated\/[^)'"]+\.webp)\)/g)) webp(m[1]);
+  const thabi = doc('g/thabi.js');
+  for (const [, n] of thabi.split('const oTen')[1].split(';')[0].matchAll(/'(\w+)'/g)) webp(`assets/generated/thabi/lop/${n}.webp`);
+});

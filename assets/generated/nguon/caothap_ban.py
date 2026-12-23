@@ -1,6 +1,6 @@
 """Cao Thap: khung choi (ngang, doc) va bon tam nut (Cao ho phach, Thap xanh lam, khoa, vang). Nhin thang tu tren.
 
-  python caothap_ban.py [san_ngang,san_doc,nut_cao,nut_thap,nut_khoa,nut_vang]   ghi webp vao ../caothap/lop
+  python caothap_ban.py [sanngang,sandoc,nutcao,nutthap,nutkhoa,nutvang]   ghi webp vao ../caothap/lop
   NHANH=.5 dung thu nho; LUONG=8 so luong CPU (mac dinh chua 2 nhan)
 """
 import math, os, sys, bpy, bmesh
@@ -105,12 +105,12 @@ def nut(ten, men, vien, huong):
 
 
 LAM = {
-    'san_ngang': lambda: san(4.0, 2.55, 1200, 768, 'san_ngang'),
-    'san_doc': lambda: san(3.1, 2.6, 800, 680, 'san_doc', .66, .55, 2.0),
-    'nut_cao': lambda: nut('nut_cao', (.36, .085, .002), (.62, .42, .16), 1),
-    'nut_thap': lambda: nut('nut_thap', (.002, .06, .24), (.50, .60, .72), -1),
-    'nut_khoa': lambda: nut('nut_khoa', (.018, .019, .024), (.17, .17, .19), 0),
-    'nut_vang': lambda: nut('nut_vang', (.50, .25, .02), (.70, .50, .22), None),
+    'sanngang': lambda: san(4.0, 2.55, 1200, 768, 'sanngang'),
+    'sandoc': lambda: san(3.1, 2.6, 800, 680, 'sandoc', .66, .55, 2.0),
+    'nutcao': lambda: nut('nutcao', (.36, .085, .002), (.62, .42, .16), 1),
+    'nutthap': lambda: nut('nutthap', (.002, .06, .24), (.50, .60, .72), -1),
+    'nutkhoa': lambda: nut('nutkhoa', (.018, .019, .024), (.17, .17, .19), 0),
+    'nutvang': lambda: nut('nutvang', (.50, .25, .02), (.70, .50, .22), None),
 }
 if __name__ == '__main__':
     for t in (sys.argv[1].split(',') if len(sys.argv) > 1 else LAM):

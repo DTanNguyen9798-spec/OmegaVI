@@ -119,6 +119,8 @@ html dialog:is(.g-caoboi,.g-movang,.g-rongbien,.g-xuongkeo) #body{max-width:1160
 .qy-big strong{font:400 clamp(40px,12vw,84px)/1.3 'Paytone One','Baloo 2',sans-serif;text-transform:uppercase;color:var(--gold);text-shadow:0 4px 0 #a8410a,0 0 24px #ffb400;animation:pulse .8s ease-in-out infinite}
 .qy-big b{font:400 clamp(48px,15vw,100px)/1.15 'Paytone One','Baloo 2',sans-serif;color:#fff;text-shadow:0 4px 0 #c3103f,0 6px 14px #000;font-variant-numeric:tabular-nums}
 .qy-big small{color:#ffe9c8;font-size:15px}
+/* Man ngang thap: thu nho de nhan vat khong bi cat dau */
+@media (max-height:500px){.qy-hero{width:auto;height:36vh;margin-bottom:-3vh}.qy-big strong{font-size:12vh;line-height:1.2}.qy-big b{font-size:17vh}}
 
 /* Hat sang troi trong canh */
 .qy>.qy-bay{position:absolute;z-index:0;inset:-10px 0;overflow:hidden;pointer-events:none}

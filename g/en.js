@@ -919,13 +919,29 @@ Từ # đến #, đang có|From # to #, you have
 Tất tay|All in
 Đặt mức này|Use this amount
 Nhập số nguyên từ # đến #|Enter a whole number from # to #
-Mỗi cửa đặt số nguyên từ # chip.|Each spot takes a whole number of # chips or more.`;
+Mỗi cửa đặt số nguyên từ # chip.|Each spot takes a whole number of # chips or more.
+Các lá đã ra trong lượt|Cards seen this run
+Cao hơn|Higher
+Thấp hơn|Lower
+trúng #/# bậc|wins on #/# ranks
+✓ Đúng|✓ Correct
+✕ Chưa đúng|✕ Missed
+Dừng, lấy|Stop, take
+lấy|take
+# lì xì|Envelopes: #
+# dòng trúng|Winning lines: #
+Xác suất|Odds
+Kết quả gần nhất của bạn|Your recent results
+Đang trúng #/# số|#/# numbers hit so far`;
 const NGU = (() => { try { return localStorage.getItem('omegavi_lang') === 'en' ? 'en' : 'vi'; } catch { return 'vi'; } })();
 const DAU = /[À-ÖØ-öø-ÿĂăĐđĨĩŨũƠơƯưẠ-ỹ]/, SO = /\d+(?:[.,]\d+)*/g;
 const enSo = n => n.replace(/[.,]/g, (c, i) => /^\d{3}(?!\d)/.test(n.slice(i + 1)) && c === '.' ? ',' : '.');
 const enMap = new Map(EN_TU.trim().split('\n').map(l => { const i = l.indexOf('|'); return [l.slice(0, i), l.slice(i + 1)]; }));
 const enBai = s => s.replace(/^đôi thông/, 'pair run').replace(/^đôi (.+)/, 'pair of $1').replace(/^ba con (.+)/, 'three $1').replace(/^tứ quý/, 'four').replace(/^sảnh/, 'straight').replace(/^(\d+) đôi thông.*/, 'run of $1 pairs');
 const EN_MAU = [
+  // Cot quay: "9 Thỏ ngọc", "Ủng da 2 cách" (ten hinh da co trong tu dien)
+  [/^(\d+) (\D+)$/, (_, n, a) => enMap.has(a) ? `${n} × ${enMap.get(a)}` : null],
+  [/^(\D+) (\d+) cách$/, (_, a, n) => enMap.has(a) ? `${enMap.get(a)}: ${n} ${n === '1' ? 'way' : 'ways'}` : null],
   [/^N(\d)$/, (_, a) => 'D' + a],
   [/^(Rồng|Hổ) ([AJQK])$/, (_, a, b) => `${enDich(a)} ${b}`],
   [/^Yêu thích (.+)$/, (_, a) => `Favorite ${enDich(a)}`],
