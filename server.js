@@ -260,6 +260,7 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
       lim.take(`r:${c.ip}`, LIM.register, 3600000);
       const key = name.toLowerCase(), taken = () => { if (q('SELECT 1 FROM players WHERE key = ?').get(key)) throw new Err(409, 'Tên này đã có người dùng.'); };
       taken();
+      if (dev?.kiemDangKy) try { dev.kiemDangKy(c); } catch (e) { lim.refund(`r:${c.ip}`); throw e; }
       const salt = crypto.randomBytes(16), hash = await hashPass(pass, salt);
       return tx(() => {
         taken();
@@ -378,7 +379,7 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
     })),
   };
 
-  if (dev) Object.assign(routes, dev.routes({ store, pub, player, playerOf, mine, putW, countPlays, publicCfg, startSession }));
+  if (dev) Object.assign(routes, dev.routes({ store, pub, player, playerOf, mine, putW, countPlays, publicCfg, startSession, lim }));
 
   // --- HTTP ---
   // Chan DNS rebinding: chi nhan localhost, dia chi IP, hoac ten mien khai trong TEN_MIEN

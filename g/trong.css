@@ -72,7 +72,7 @@ dialog[class^=g-]:is(.g-taixiu,.g-baucua,.g-sicbo,.g-hainhip,.g-xidach,.g-caotha
 
 /* Bau Cua: sau o khac son den, hinh ong anh vang */
 .g-baucua .bc button{color:#f3dcae;border:1.5px solid var(--dong);border-radius:14px;background:radial-gradient(circle at 50% 38%,#6b2a1c,#260a0b 58%,#0d0404);box-shadow:inset 0 0 0 4px #0a0403,inset 0 0 0 5px #c99a4e66,inset 0 -10px 22px #000a,0 6px 12px #000a;text-shadow:0 1px 2px #000}
-.g-baucua .bc button svg{width:84px;height:84px;margin-bottom:-4px;filter:sepia(.62) saturate(1.35) contrast(1.12) brightness(.94) drop-shadow(0 5px 4px #000b)}
+.g-baucua .bc button svg{width:84px;height:84px;margin-bottom:5px;filter:brightness(1.12) drop-shadow(0 5px 4px #000b)}
 .g-baucua .bc button.on{border-color:#ffdf94;box-shadow:inset 0 0 0 4px #0a0403,inset 0 0 0 5px #ffd98a,0 0 14px #ffae3a66}
 .g-baucua .bc .on svg{animation:none}
 dialog[class^=g-]:is(.g-taixiu,.g-baucua,.g-sicbo,.g-hainhip,.g-xidach,.g-caothap,.g-keno) .tra{text-shadow:none!important}
@@ -81,7 +81,7 @@ dialog[class^=g-]:is(.g-taixiu,.g-baucua,.g-sicbo,.g-hainhip,.g-xidach,.g-caotha
 .g-baucua .busy .bc button.hit{background:radial-gradient(circle at 50% 38%,#6b2a1c,#260a0b 58%,#0d0404);border-color:var(--dong);box-shadow:inset 0 0 0 4px #0a0403,inset 0 0 0 5px #c99a4e66,inset 0 -10px 22px #000a}
 .g-baucua .bc .hit svg{animation:dn-nhay .6s 3}
 .g-baucua .bc small:not(:empty),.g-sicbo .sbdoor small:not(:empty){color:#ffe3a6;background:#0a0403e0;box-shadow:0 0 0 1px var(--dong)}
-.g-baucua .cube i svg{filter:sepia(.35) saturate(1.2) contrast(1.08)}
+.g-baucua .cube i svg{filter:drop-shadow(0 2px 2px #0007)}
 
 /* Sicbo: ban son den, cua khac chu dong */
 .g-sicbo .sbtabs button{color:#cdb88f;border-color:#6b5230;background:#120a0d}

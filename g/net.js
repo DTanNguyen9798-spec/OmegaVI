@@ -11,6 +11,7 @@
   css.textContent = `#tkToast{margin:auto auto 110px;max-width:min(92vw,460px);padding:10px 18px;border:2px solid #ffc62e;border-radius:18px;background:#2a1170;color:#fff;font:700 16px/1.35 'Baloo 2',system-ui,sans-serif;text-align:center;box-shadow:0 6px 20px #000a}
 .tk{margin-top:16px;padding:14px;border:2px solid #9a6cf0;border-radius:16px;background:#1a074599;text-align:left}.tk b{overflow-wrap:anywhere}.tk .acts{margin-top:12px}
 .tkf{text-align:left}.tkf label{display:block;margin-top:12px;font-weight:700}.tkf input:not([type=checkbox]){display:block;width:100%;font:inherit;font-weight:500;padding:10px 16px;border-radius:16px;border:2px solid var(--line);background:#0006;color:#fff}
+.cap{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:12px}.cap[hidden]{display:none}.cap img{border-radius:12px}.cap label{flex:1 1 100%;margin-top:0!important}
 .tkf .ck{display:flex;gap:10px;align-items:center}.tkf .ck input{flex:none}.tkf .msg{text-align:center}
 .me span:last-child{max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}@media(max-width:560px){.me span:last-child{max-width:84px}}`;
   document.head.append(css);
@@ -189,9 +190,18 @@
     $('body').innerHTML = `<h2>${reg ? 'Đăng ký' : 'Đăng nhập'}</h2><form class="tkf"><p class="msg" role="alert">${esc(note)}</p>
       <label>Tên<input name="name" required minlength="3" maxlength="20" autocomplete="username" autocapitalize="none" spellcheck="false" value="${esc(name)}"></label>
       <label>Mật khẩu<input name="pass" type="password" required minlength="8" maxlength="128" autocomplete="${reg ? 'new-password' : 'current-password'}"></label>
+      ${reg ? '<div class="cap" hidden><img alt="Mã gồm 5 chữ số" width="210" height="72"><button type="button" class="go alt">Đổi hình</button><label>Mã trong hình<input name="ma" inputmode="numeric" maxlength="5" autocomplete="off"></label></div>' : ''}
       ${reg ? '<p class="rule">Tên từ 3 ký tự, mật khẩu từ 8 ký tự. Hãy nhớ mật khẩu: chưa có cách lấy lại.</p><label class="ck"><input name="carry" type="checkbox" checked>Chuyển tiến độ khách sang tài khoản này</label>' : '<p class="rule">Tiến độ khách vẫn giữ trên máy này, đăng xuất là thấy lại.</p>'}
       <div class="acts"><button class="go">${reg ? 'Tạo tài khoản' : 'Đăng nhập'}</button><button type="button" class="go alt">${reg ? 'Đã có tài khoản' : 'Đăng ký mới'}</button></div></form>`;
-    const f = $('body').querySelector('form'), [ok, other] = f.querySelectorAll('button');
+    const f = $('body').querySelector('form'), [ok, other] = f.querySelectorAll('.acts button'), cap = f.querySelector('.cap');
+    let capId;
+    const hinh = async () => { // may chu khong co captcha thi an luon
+      const r = await api('GET', 'captcha');
+      if (!f.isConnected || (!r.ok && r.status === 404) || r.tat) return;
+      cap.hidden = false; f.elements.ma.required = true; f.elements.ma.value = '';
+      if (r.ok) { capId = r.id; cap.querySelector('img').src = r.hinh; } else f.querySelector('.msg').textContent = r.error;
+    };
+    if (cap) { cap.querySelector('button').onclick = hinh; hinh(); }
     other.onclick = () => form(!reg, '', f.elements.name.value);
     f.onsubmit = async e => {
       e.preventDefault();
@@ -199,7 +209,7 @@
       ok.disabled = true;
       const { name: n, pass, carry } = f.elements, moved = reg && carry.checked;
       await queue(async () => {
-        const r = await api('POST', reg ? 'register' : 'login', { name: n.value, pass: pass.value, ...(moved ? { w } : {}) });
+        const r = await api('POST', reg ? 'register' : 'login', { name: n.value, pass: pass.value, ...(capId ? { captcha: capId, ma: f.elements.ma.value } : {}), ...(moved ? { w } : {}) });
         if (!r.ok) { if (f.isConnected) form(reg, r.error, n.value); return; }
         adopt(r);
         // Tien do da chuyen di thi khach bat dau lai, de nguoi sau tren may nay khong mang theo lan nua
@@ -220,6 +230,23 @@
       toGuest(); bc?.postMessage(null); toast('Đã đăng xuất.');
     });
   }
+  // So dien thoai: luu truoc, gui ma OTP lam sau
+  async function soDt(d) {
+    const r = await api('GET', 'sdt');
+    if (!r.ok || !d.isConnected) return;
+    const f = document.createElement('form'); f.className = 'tkf';
+    const hien = (x, loi = '') => {
+      f.innerHTML = `<label>Số điện thoại<input name="so" type="tel" required maxlength="20" autocomplete="tel" placeholder="${x.sdt ? 'Nhập số mới để đổi' : '0912 345 678'}"></label><p class="rule" role="status">${esc(loi || (x.sdt ? `${x.sdt}: ${x.xacminh ? 'đã xác minh' : 'chưa xác minh. Gửi mã xác minh sẽ có sau.'}` : 'Thêm số để xác minh tài khoản sau này.'))}</p><button class="go alt">Lưu số</button>`;
+    };
+    hien(r); d.append(f);
+    f.onsubmit = async e => {
+      e.preventDefault();
+      const b = f.querySelector('button'), so = f.elements.so.value; b.disabled = true;
+      const x = await api('POST', 'sdt', { so });
+      if (!f.isConnected) return;
+      if (x.ok) hien(x); else { f.querySelector('.rule').textContent = x.error; b.disabled = false; }
+    };
+  }
   const prevMenu = window.onMenu;
   window.onMenu = () => {
     prevMenu?.();
@@ -229,7 +256,7 @@
       : '<b>Tài khoản</b><p>Bạn đang chơi kiểu khách. Có tài khoản thì chơi tiếp được trên máy khác và nhập được mã quà.</p><div class="acts"><button class="go">Đăng nhập</button><button class="go alt">Đăng ký</button></div>';
     $('body').append(d);
     const [a, b] = d.querySelectorAll('button');
-    if (cur) a.onclick = () => logout(a); else { a.onclick = () => form(false); b.onclick = () => form(true); }
+    if (cur) { a.onclick = () => logout(a); soDt(d); } else { a.onclick = () => form(false); b.onclick = () => form(true); }
   };
   document.addEventListener('DOMContentLoaded', () => queue(sync));
 })();

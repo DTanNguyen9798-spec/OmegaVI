@@ -46,6 +46,14 @@ Mục tiêu: khách vào nhanh, chơi không khựng, không mất chip. Làm th
 - [ ] **Sao lưu tự động** (`--sao-luu` theo lịch, chép ra máy khác, thử khôi phục), theo dõi lỗi và báo khi máy chủ ngừng, tự chạy lại.
 - [ ] **Đo tải trên mạng thật** với `tai/nguoi300.js` (cần sửa để gọi máy chủ ở xa) và điện thoại 4G. Đo lại sau khi có Casino Live. Mốc đề xuất: 95% yêu cầu dưới 300 ms, trang mở dưới 3 giây trên 4G.
 
+## Tài khoản, sự kiện (chủ dự án yêu cầu 23/12/2026, làm trên DEV)
+- [x] **Đăng ký**: tên tài khoản, mật khẩu, captcha 5 số tự vẽ (`dangky.js`). Chỉ bật khi chạy `node dev.js`; LIVE chưa có. Khi lên online nên cân nhắc Cloudflare Turnstile vì captcha chữ số chỉ chặn được bot đơn giản.
+- [x] **Số điện thoại**: lưu ở bảng `sdt`, chỉ trả về số đã che, luôn là "chưa xác minh".
+- [ ] **Gửi OTP xác minh số**: cần chọn nhà gửi tin. Khi có OTP thì mới chặn một số dùng cho nhiều tài khoản.
+- [ ] **Popup sự kiện và bảng quảng cáo khi đăng nhập**: nhiều sự kiện cùng lúc, trang quản trị tạo, hẹn giờ, theo dõi và tặng thưởng. Không có nạp tiền nên không làm sự kiện nạp.
+- [ ] **Cài đặt tài khoản**: đổi mật khẩu, ảnh đại diện, lịch sử.
+- [ ] **Gộp Casino Live** (nhánh `worktree-agent-add5d729b3cc34848`, commit fcc98c3). Báo cáo quản trị phải cộng thêm chip ở bàn (`lv_vi`).
+
 ## Làm sau
 - Dựng lại 12 bộ symbol và nhân vật theo thứ tự trong `danh-gia-giao-dien.md`; bỏ mắt to, thú bông, tên "Khỉ Tí", "Mèo Mun".
 - Trò mới theo `tro-moi.md`.

@@ -11,7 +11,7 @@ const VIEC = { credit: 'Cộng', burn: 'Trừ', set: 'Đặt đúng' };
 const bad = msg => { throw new Err(400, msg); };
 const vi = n => n.toLocaleString('vi-VN');
 
-const { taoChoi } = require('./choi.js');
+const { taoChoi } = require('./choi.js'), { taoDangKy } = require('./dangky.js');
 const KICHBAN = JSON.parse(vm.runInNewContext(fs.readFileSync(path.join(__dirname, 'dev/kichban.js'), 'utf8') + ';JSON.stringify(DEV_KICHBAN)')); // chi con ten va mo ta
 // Ham tao() cua kich ban, cho van do may chu rut. Chi dung voi tro ma tao() khong doc bien cua sanh
 const KB_HAM = vm.runInNewContext(fs.readFileSync(path.join(__dirname, 'dev/kichban.js'), 'utf8') + ';DEV_KICHBAN');
@@ -136,18 +136,21 @@ function congCu(store) {
 
 // ---- Phan gan vao server.js ----
 const TEP = { '/dev': 'dev/index.html', '/dev/': 'dev/index.html', '/dev/dev.css': 'dev/dev.css', '/dev/trang.js': 'dev/trang.js', '/dev/sanh.js': 'dev/sanh.js', '/dev/kichban.js': 'dev/kichban.js', '/dev/choi.js': 'dev/choi.js' };
-function gan() {
+function gan(captcha) {
+  let dk;
   return {
+    kiemDangKy: c => dk.kiem(c), maCaptcha: id => dk._ma(id),
     hosts: LOOP,
     file: p => Object.hasOwn(TEP, p) ? TEP[p] : null,
     html: (f, data) => f === 'index.html' ? data.replace('</body>', '<script src="/dev/kichban.js"></script><script src="/dev/sanh.js"></script><script src="/dev/choi.js"></script></body>') : data,
-    routes({ store, pub, player, playerOf, mine, putW, countPlays, publicCfg, startSession }) {
+    routes({ store, pub, player, playerOf, mine, putW, countPlays, publicCfg, startSession, lim }) {
+      dk = taoDangKy({ store, lim, Err, pub, player, captcha });
       const cc = congCu(store), trong = congCu({ ...store, tx: fn => fn() }); // trong: goi khi da o trong giao dich cua van
       const choi = taoChoi({ store, Err, player, mine, putW, countPlays, publicCfg,
         sap: (tro, pid) => { const s = trong.batDau(tro, pid); return s.kb ? { ...s, q: [...KB_HAM[tro][s.kb].tao().q] } : null; },
         xong: (s, dat, tra) => trong.ketThuc(s.id, dat, tra) });
       return {
-        ...choi.routes,
+        ...choi.routes, ...dk.routes,
         'GET /api/dev/trang': pub(0, c => ({ toi: playerOf(c)?.id ?? null, ds: cc.list(), cho: cc.cho(), so: cc.so(), kichban: KICHBAN, tro: Object.fromEntries(Object.keys(KICHBAN).map(id => [id, tenTro(id)])) })),
         'GET /api/dev/cho': pub(0, c => { const p = playerOf(c); return { cho: Object.fromEntries(cc.cho().map(x => [x.tro, x.kb])), ver: p ? `${p.id}:${p.ver}` : '' }; }),
         'POST /api/dev/seed': pub(1024, c => cc.seed(c.body.n)),
@@ -169,7 +172,8 @@ function gan() {
   };
 }
 const thuMuc = () => process.env.DEV_DATA ? path.resolve(process.env.DEV_DATA) : path.join(__dirname, 'data', 'dev');
-function taoDev({ dir = thuMuc(), ...o } = {}) { hangRao(); return create({ ...o, dir, https: false, hosts: [], dev: gan() }); }
+// captcha: mo sanh bang dong lenh thi bat; goi tu test thi tat, tru khi yeu cau
+function taoDev({ dir = thuMuc(), captcha = false, ...o } = {}) { hangRao(); const dev = gan(captcha); return Object.assign(create({ ...o, dir, https: false, hosts: [], dev }), { maCaptcha: dev.maCaptcha }); }
 
 // ---- Dong lenh ----
 const GIUP = `Công cụ Dev của OmegaVI, chỉ chạy trên máy này. Dữ liệu riêng ở data/dev/.
@@ -242,7 +246,7 @@ async function main(args) {
     try { lenh(args, congCu(s), t => console.log(t)); } finally { s.db.close(); }
     return;
   }
-  const host = process.env.HOST || '127.0.0.1', port = Number(process.env.PORT || 8130), app = taoDev();
+  const host = process.env.HOST || '127.0.0.1', port = Number(process.env.PORT || 8130), app = taoDev({ captcha: true });
   app.server.on('error', e => { console.error(e.code === 'EADDRINUSE' ? `Cổng ${port} đang có chương trình khác dùng. Đổi cổng bằng biến PORT.` : e.message); process.exit(1); });
   app.server.listen(port, host, () => console.log(`BẢN DEV, chỉ trên máy này\nTrang Dev: http://localhost:${port}/dev   Sảnh: http://localhost:${port}`));
   for (const s of ['SIGINT', 'SIGTERM']) process.once(s, () => app.close().then(() => process.exit(0)));
