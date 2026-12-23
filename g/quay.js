@@ -1,6 +1,7 @@
 // Bon tro quay hinh 3D dung chung mot khung: caoboi, movang, rongbien, xuongkeo. Thiet ke va ti le: docs/thiet-ke-slot.md
 // Ca van duoc quyet bang rnd truoc, settle mot lan roi moi dien. Math.random chi dung cho hinh trang tri.
-// Don vi tra u = muc dat / 10. Tong cua steps[].win luon bang total.
+// Don vi tra u = muc dat / 10, muc dat la so nguyen tu 10 nen tong co the le: tronBuoc lam tron mot lan cho ca van.
+// Tong cua steps[].win luon bang total; win, scWin, goc cua tung buoc la so nguyen.
 
 // ===================== Toan =====================
 const qySum = a => a.reduce((s, x) => s + x, 0);
@@ -65,7 +66,10 @@ function qyFreeRound(T, spin, bet, r) {
   };
   const base = man(1), free = base.scWin ? T.free[Math.min(base.sc.length, 5)] : 0, steps = [base];
   for (let i = 0; i < free; i++) steps.push(man(T.freeMul));
-  return { steps, free, total: tronBuoc(steps) };
+  const total = tronBuoc(steps);
+  // Muc dat le: phan cua tem/ngoc cung phai nguyen, khong vuot tien cua buoc; khong co dong trung thi ca buoc la cua no
+  for (const s of steps) if (s.scWin) s.scWin = s.marks.length ? Math.min(s.win, Math.round(s.scWin)) : s.win;
+  return { steps, free, total };
 }
 
 // ----- Mo Vang Chuot Chui: 10 dong va Giu Vang -----
@@ -106,7 +110,9 @@ function qyXkRound(bet, r) {
   const nhom = Object.keys(QY_XK.p).map(k => ({ sym: k, n: grid.flat().filter(x => x === k).length })).filter(x => x.n >= 6).map(x => ({ ...x, win: QY_XK.p[x.sym][qyTier(x.n)] * u }));
   const goc = qySum(nhom.map(x => x.win)), mul = qySum(sao.map(x => x[2])) || 1, win = goc * mul;
   const steps = [{ grid, sao, nhom, goc, mul, win, marks: win ? qyFind(grid, k => nhom.some(x => x.sym === k)).concat(sao) : [] }];
-  return { steps, free: 0, total: tronBuoc(steps) };
+  const total = tronBuoc(steps), [x] = steps;
+  x.goc = x.mul > 1 ? Math.min(x.win, Math.round(x.goc)) : x.win;
+  return { steps, free: 0, total };
 }
 
 // ===================== Khai bao tro =====================
@@ -220,7 +226,9 @@ function qyOpen(id) {
     <div class="qy-btns"><button class="go alt" id="qyFast">Quay nhanh</button><button class="go qy-spin" id="act">Quay</button><button class="go alt" id="qyAuto">Tự quay 10</button></div>
     <details class="qy-help"><summary>Bảng trả thưởng và luật</summary><div id="qyPay"></div></details></div>`;
   qyPaint(qyLast[id]); qyCount.v = 0;
-  const bang = () => { $('qyPay').innerHTML = QY[id].paytable() + qyRule(`Tổng trả về lý thuyết ${g.rtp}%.`, 'Mỗi ô bốc ngẫu nhiên độc lập.'); };
+  // Muc dat khong chia het cho 10 thi co chip le (tile.js da tu ghi cau nay khi quan tri doi ti le)
+  const le = () => stake % 10 && !(typeof TILE !== 'undefined' && TILE.nay[id] !== undefined) ? qyRule('Chip lẻ được làm tròn lên hoặc xuống ngẫu nhiên, cơ hội đúng bằng phần lẻ.') : '';
+  const bang = () => { $('qyPay').innerHTML = QY[id].paytable() + le() + qyRule(`Tổng trả về lý thuyết ${g.rtp}%.`, 'Mỗi ô bốc ngẫu nhiên độc lập.'); };
   bang();
   onStake(() => { qyControls(); bang(); });
   $('act').onclick = () => { if (!qyBusy) qySpin(); };
@@ -274,7 +282,8 @@ function qyMarks(marks, party, lines) {
   }).join('');
 }
 const qyRong = (c, r = 1) => $(`qy-col${c}`).insertAdjacentHTML('beforeend', `<div class="qy-rong" data-c="${c}" style="--r:${r}"><img src="${qySrc('rongdoc')}" alt="Rồng" draggable="false"></div>`);
-const qyVang = (l, cls = '') => l.forEach(([c, r, v]) => qyNum(qyPut(c, r, 'vang', 'giu ' + cls), fmt(v)));
+// So tren cuc vang: tu 10 nghin thi viet gon (lam tron xuong) cho vua o
+const qyVang = (l, cls = '') => l.forEach(([c, r, v]) => qyNum(qyPut(c, r, 'vang', 'giu ' + cls), v < 1e4 ? fmt(v) : gonMuc(v)));
 const qySao = s => s.sao?.forEach(([c, r, m]) => qyNum(qyCell(c, r), 'x' + m));
 
 // Giam chuyen dong: ve thang man cuoi
@@ -355,11 +364,26 @@ async function qyShow(res, party, tok) {
       if (s.sao?.length) { await qyGop(s, party, tok); if (tok !== qyTok) return; cong(tien - goc, 600); qyMsg(`${g.note(s).join(', ')} · x${s.mul}: ${fmt(tien)}`); await qyWait(700); if (tok !== qyTok) return; }
     } else if (i) await qyWait(260);
     if (!i && res.free) {
+      qyBay(s.sc); await qyWait(520); if (tok !== qyTok) return;
       await qyBanner(g.T.scat, `${res.free} lượt miễn phí`, 'Tiền thắng nhân 2', tok); if (tok !== qyTok) return;
       qyKhung('free', true);
     }
   }
   if (res.free) { qyKhung('free', false); qyTag(`Xong ${res.free} lượt miễn phí`); }
+}
+// Du 3 tem / ngoc roi moi chay: ban sao cua chung bay len bang dem luot
+function qyBay(sc) {
+  const khung = $('qyBoard'), goc = khung.getBoundingClientRect?.(), dich = $('qyTag').getBoundingClientRect?.();
+  if (!goc || !dich) return;
+  for (const [c, r] of sc) {
+    const hinh = qyCell(c, r).querySelector?.('.qy-i'), a = hinh?.getBoundingClientRect?.();
+    if (!a) continue;
+    const e = hinh.cloneNode();
+    e.style.cssText = `position:absolute;z-index:5;pointer-events:none;left:${a.x - goc.x}px;top:${a.y - goc.y}px;width:${a.width}px;height:${a.height}px`;
+    khung.append(e);
+    e.animate?.([{ transform: 'none' }, { transform: 'scale(1.35)', offset: .25 }, { transform: `translate(${dich.x + dich.width / 2 - a.x - a.width / 2}px,${dich.y - a.y}px) scale(.35)`, opacity: .5 }], { duration: qyMs(520), easing: 'ease-in', fill: 'forwards' });
+    qyTimers.push(setTimeout(() => e.remove(), qyMs(520)));
+  }
 }
 // So tren sao bay gop vao ong he so
 async function qyGop(s, party, tok) {
