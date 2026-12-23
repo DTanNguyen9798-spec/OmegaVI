@@ -78,21 +78,19 @@ body:has(dialog[open])>:not(dialog),body:has(dialog[open])>:not(dialog) *,body:h
 @keyframes araup{from{transform:rotate(3deg) skewY(3deg)}to{transform:rotate(-4deg) skewY(-3deg) scale(1.04)}}
 @media(max-width:560px){.banner strong{font-size:22px}.banner button{padding-top:10px}.banner .sl>span:not(.tile3d){font-size:13px}.banner .dots{bottom:0}}
 
-/* O tro o trang chu: chuyen dong em va lien tuc (chu du an: khong giat, khong dap vao mat). Ghi de cac nhip o tren */
-.tile .anh,.tile .anh+b,.tile .anh:before,.tile .loe{animation:none}
-.tile .loe{opacity:0}
-.tile .anh img{animation-timing-function:ease-in-out!important;animation-duration:4.2s!important}
-.tile .anh img.k-nen{animation-duration:9s!important}
-.tile .anh img.k-quay,.tile .anh img.k-quaynguoc{animation-duration:14s!important;animation-timing-function:linear!important}
-.tile .anh img.k-mua{animation-duration:6s!important;animation-timing-function:linear!important}
-.tile .anh img.k-boi,.tile .anh img.k-luon{animation-name:aem-boi!important;animation-duration:5s!important}
-.tile .anh img:is(.k-roi,.k-nhay,.k-up,.k-dam,.k-lac){animation-name:aem-noi!important}
-.tile .anh img.k-xoe{animation-name:aem-xoe!important}
-.tile .anh img:is(.k-bung,.k-lap){animation-name:aem-sang!important}
-.tile .anh img:is(.k-vot,.k-vop,.k-hamt,.k-hamp){animation-name:aem-boi!important}
-.tile .anh img:is(.k-raut,.k-raup){animation-name:aem-xoe!important}
+/* O tro va bang quang cao: canh song ve bang canvas (g/sanhsong.js). Hinh nhieu lop chi hien khi canh chua tai xong */
+.tile .anh,.tile .anh+b,.tile .anh:before,.tile .anh img,.banner .sl:not(.sks) .anh,.banner .sl:not(.sks) .anh img{animation:none!important}
+.tile .loe,.banner .loe{display:none}
+.anh .song{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.anh.co-song img,.sk-dau.co-song img{visibility:hidden}
+.banner .sks .sk-dau .song{position:absolute;inset:0;width:100%;height:100%}
+.banner .sl.sks>.sk-dau.co-song:after{display:none}
+.tile .anh:before{inset:74% 0 0;background:linear-gradient(#0000,#0b0010d0)}
 .tile .tag:not(.soon){animation:none}
-@keyframes aem-boi{0%,100%{transform:translate(-2.5%,1%) rotate(-1.5deg)}50%{transform:translate(2.5%,-1.5%) rotate(1.5deg)}}
-@keyframes aem-noi{0%,100%{transform:translateY(1.2%) rotate(-1deg)}50%{transform:translateY(-2%) rotate(1deg)}}
-@keyframes aem-xoe{0%,100%{transform:rotate(-1.5deg)}50%{transform:rotate(1.5deg) translateY(-1%)}}
-@keyframes aem-sang{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:1;transform:scale(1.04)}}
+
+/* Banner: canh cua chinh tro do phu kin khung */
+.banner{height:200px}
+.banner .sl:not(.sks){padding-right:52%}
+.banner .sl:not(.sks)>.tile3d{inset:0;left:0;width:100%;-webkit-mask:none;mask:none}
+.banner .sl:not(.sks)>.tile3d .anh:before{display:none}
+@media(max-width:560px){.banner{height:176px}.banner .sl:not(.sks){padding-right:44%}.banner .sl:not(.sks)>strong{font-size:19px}}

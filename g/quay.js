@@ -65,7 +65,7 @@ function qyFreeRound(T, spin, bet, r) {
   };
   const base = man(1), free = base.scWin ? T.free[Math.min(base.sc.length, 5)] : 0, steps = [base];
   for (let i = 0; i < free; i++) steps.push(man(T.freeMul));
-  return { steps, free, total: qySum(steps.map(s => s.win)) };
+  return { steps, free, total: tronBuoc(steps) };
 }
 
 // ----- Mo Vang Chuot Chui: 10 dong va Giu Vang -----
@@ -90,7 +90,7 @@ function qyMvRound(bet, r) {
     }
     if (co.length === 15) steps.push({ kind: 'day', vang: [], left: 0, n: 15, win: QY_MV.day * u });
   }
-  return { steps, free: 0, total: qySum(steps.map(s => s.win)) };
+  return { steps, free: 0, total: tronBuoc(steps) };
 }
 
 // ----- Xuong Keo Trai Cay: dem hinh, keo sao cong he so -----
@@ -105,7 +105,8 @@ function qyXkRound(bet, r) {
   const u = bet / 10, grid = qyGrid(QY_XK.bags, 4, r), sao = qyFind(grid, k => k === 'sao').map(([c, i]) => [c, i, QY_XKMUL[r(QY_XKMUL.length)]]);
   const nhom = Object.keys(QY_XK.p).map(k => ({ sym: k, n: grid.flat().filter(x => x === k).length })).filter(x => x.n >= 6).map(x => ({ ...x, win: QY_XK.p[x.sym][qyTier(x.n)] * u }));
   const goc = qySum(nhom.map(x => x.win)), mul = qySum(sao.map(x => x[2])) || 1, win = goc * mul;
-  return { steps: [{ grid, sao, nhom, goc, mul, win, marks: win ? qyFind(grid, k => nhom.some(x => x.sym === k)).concat(sao) : [] }], free: 0, total: win };
+  const steps = [{ grid, sao, nhom, goc, mul, win, marks: win ? qyFind(grid, k => nhom.some(x => x.sym === k)).concat(sao) : [] }];
+  return { steps, free: 0, total: tronBuoc(steps) };
 }
 
 // ===================== Khai bao tro =====================

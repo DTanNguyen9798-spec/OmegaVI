@@ -58,7 +58,7 @@ test('gui lap khong tinh hai lan, ke ca gui song song', async t => {
 test('tu choi: chua dang nhap, sai cuoc, thieu chip, ban luu cu, tro dong; khong mat chip', async t => {
   const { app, goi, nguoi } = await mo(t), a = await nguoi('lan_3', 50);
   assert.equal((await goi('POST', 'choi', { uid: a.id })).status, 401);
-  for (const cuoc of [null, {}, 'tai', { cua: 'tai', muc: -100 }, { cua: 'tai', muc: 15 }, { cua: 'tai', muc: '10' }, { cua: 'ba', muc: 10 }, { cua: ['tai'], muc: 10 }]) assert.equal((await a.dat({ cuoc })).status, 400, JSON.stringify(cuoc));
+  for (const cuoc of [null, {}, 'tai', { cua: 'tai', muc: -100 }, { cua: 'tai', muc: 9 }, { cua: 'tai', muc: 10.5 }, { cua: 'tai', muc: 1e7 + 1 }, { cua: 'tai', muc: '10' }, { cua: 'ba', muc: 10 }, { cua: ['tai'], muc: 10 }]) assert.equal((await a.dat({ cuoc })).status, 400, JSON.stringify(cuoc));
   for (const ma of [undefined, 'ngan', 5, 'x'.repeat(41)]) assert.equal((await a.dat({ ma })).status, 400);
   const thieu = await a.dat(); assert.equal(thieu.status, 400); assert.ok(thieu.json.thieu);
   for (const tro of ['khongco', 'constructor', null]) assert.equal((await a.dat({ tro })).status, 404);

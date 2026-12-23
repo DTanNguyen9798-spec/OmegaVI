@@ -905,7 +905,15 @@ Mỗi nhà góp mức cược.|Everyone puts in the bet.
 Về nhất nhận cả bốn phần, trừ #% phế (làm tròn xuống).|First place takes all four shares minus a #% fee, rounded down.
 Chỉ tính nhất, không phạt thối heo.|Only first place counts; no penalty for leftover twos.
 Không chặn được, hãy bỏ lượt|You cannot beat this, so pass
-Chặn được, nhưng nên giữ bài|You could beat this, but better to hold`;
+Chặn được, nhưng nên giữ bài|You could beat this, but better to hold
+Khác|Custom
+Tự đặt số chip|Custom bet amount
+Số chip muốn đặt|Chips to bet
+Từ # đến #, đang có|From # to #, you have
+Tất tay|All in
+Đặt mức này|Use this amount
+Nhập số nguyên từ # đến #|Enter a whole number from # to #
+Mỗi cửa đặt số nguyên từ # chip.|Each spot takes a whole number of # chips or more.`;
 const NGU = (() => { try { return localStorage.getItem('omegavi_lang') === 'en' ? 'en' : 'vi'; } catch { return 'vi'; } })();
 const DAU = /[À-ÖØ-öø-ÿĂăĐđĨĩŨũƠơƯưẠ-ỹ]/, SO = /\d+(?:[.,]\d+)*/g;
 const enSo = n => n.replace(/[.,]/g, (c, i) => /^\d{3}(?!\d)/.test(n.slice(i + 1)) && c === '.' ? ',' : '.');

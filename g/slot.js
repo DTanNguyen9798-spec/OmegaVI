@@ -88,11 +88,11 @@ function slDlRound(bet, r = rnd) {
   const base = slDlSpin(grid(), bet), spins = [base];
   const free = base.sc.length >= 3 ? SL_DL.free[Math.min(base.sc.length, 5)] : 0;
   for (let i = 0; i < free; i++) spins.push(slDlSpin(grid(), bet, SL_DL.freeMul));
-  return { spins, free, total: spins.reduce((s, x) => s + x.win, 0) };
+  return { spins, free, total: tronBuoc(spins) };
 }
 
 // ===================== Toan: Dem Trung Thu =====================
-// p: tong tra theo phan muoi muc dat cho 8-9, 10-11, 12+ hinh (muc dat la boi cua 10 nen luon nguyen)
+// p: tong tra theo phan muoi muc dat cho 8-9, 10-11, 12+ hinh (muc dat le thi tong ca van duoc lam tron, tronBuoc)
 const SL_TT = {
   w: { buoi: 19, ca: 18, sao: 16, banhtt: 14, tho: 12, cuoi: 10, hang: 7, trang: 4 },
   p: { buoi: [2, 4, 10], ca: [2, 5, 12], sao: [3, 6, 15], banhtt: [4, 10, 25], tho: [5, 12, 30], cuoi: [8, 18, 50], hang: [12, 30, 80], trang: [30, 80, 250] },
@@ -115,7 +115,7 @@ function slTtRound(bet, r = rnd) {
     if (!hits.length) break;
     grid = grid.map(col => { const keep = col.filter(k => count[k] < 8); return [...Array.from({ length: 5 - keep.length }, draw), ...keep]; });
   }
-  return { steps, total: steps.reduce((s, x) => s + x.win, 0) };
+  return { steps, total: tronBuoc(steps) };
 }
 
 // ===================== Engine dien =====================

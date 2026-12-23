@@ -9,12 +9,12 @@
 // Luon dung: chip = nap - rut - dat + tra, va cuoc chua chot deu nam trong lv_cuoc (tra IS NULL). kiem() doi chieu.
 const crypto = require('node:crypto');
 const { nap: napTro } = require('./maychoi.js');
-const MAX = Number.MAX_SAFE_INTEGER, TOI_DA = 1e9, BUOC = 10; // dat theo boi so cua 10 de lam tron khong bao gio co loi cho ai
+const MAX = Number.MAX_SAFE_INTEGER, TOI_DA = 1e9, IT_NHAT = 10; // moi cua it nhat 10 chip, so nguyen tuy y
 const NGAY = 864e5, GIU = 30 * NGAY;
 
 // Dung lai dung cong thuc cua ban choi don: nap ca bo tro nhu sanh (maychoi.js), chi lay phan luat
 const L = napTro();
-const { bnShoe, bnLhWin, bnLhBack, bnBacPlay, bnBacBack, bnRouMul, BN_OUT, SB, sbBack, XD } = L('({ bnShoe, bnLhWin, bnLhBack, bnBacPlay, bnBacBack, bnRouMul, BN_OUT, SB, sbBack, XD })');
+const { bnShoe, bnLhWin, bnLhBack, bnBacPlay, bnBacBack, bnRouMul, BN_OUT, SB, sbBack, XD, tron } = L('({ bnShoe, bnLhWin, bnLhBack, bnBacPlay, bnBacBack, bnRouMul, BN_OUT, SB, sbBack, XD, tron })');
 // Quan tri doi muc tra thi tinh bang chinh g/tile.js roi tra bang ve mac dinh ngay
 const traTheo = (id, tile, b, kq) => { const i = JSON.stringify(id); return Number(L(`TILE.ap(${JSON.stringify({ [id]: tile })}, ${i}); { const x = TILE.ban(${i}, ${JSON.stringify(b)}, ${JSON.stringify(kq)}); TILE.ap({}, ${i}); x; }`)); };
 const tong = o => Object.values(o).reduce((a, b) => a + b, 0);
@@ -25,7 +25,7 @@ const LUAT = {
   baccarat: { cua: ['p', 'b', 't'], rut: r => { const l = bnShoe(6, r); let i = 0; return bnBacPlay(() => l[i++]); }, ma: k => k.win, tra: (b, k) => bnBacBack(b, k.win), dien: k => 5400 + 1700 * (k.p.length + k.b.length - 4) },
   roulette: { cua: [...Array.from({ length: 37 }, (_, i) => 'n' + i), ...Object.keys(BN_OUT)], rut: r => ({ n: r(37) }), ma: k => k.n, tra: (b, k) => Object.entries(b).reduce((s, [c, v]) => s + v * bnRouMul(c, k.n), 0), dien: () => 5200 },
   sicbo: { cua: Object.keys(SB), rut: r => ({ d: [r(6) + 1, r(6) + 1, r(6) + 1] }), ma: k => tong(k.d), tra: (b, k) => sbBack(b, k.d), dien: () => 2800 },
-  xocdia: { cua: Object.keys(XD), rut: r => ({ d: [r(2), r(2), r(2), r(2)] }), ma: k => tong(k.d), tra: (b, k) => Object.entries(b).reduce((s, [c, v]) => s + (XD[c][2](tong(k.d)) ? Math.round(v * XD[c][1]) : 0), 0), dien: () => 2800 },
+  xocdia: { cua: Object.keys(XD), rut: r => ({ d: [r(2), r(2), r(2), r(2)] }), ma: k => tong(k.d), tra: (b, k) => Object.entries(b).reduce((s, [c, v]) => s + (XD[c][2](tong(k.d)) ? tron(v * XD[c][1]) : 0), 0), dien: () => 2800 },
 };
 for (const l of Object.values(LUAT)) l.cua = new Set(l.cua);
 
@@ -186,7 +186,7 @@ function taoLive({ store, Err, playerOf, mine, putW, tat = () => false, tile = (
     moCuoc(b, van);
     if ('tile' in c.body && c.body.tile !== (b.tile ?? null)) loi(400, 'Tỉ lệ trả vừa đổi. Đóng bàn rồi mở lại, hoặc đợi ván sau.');
     const l = cua !== null && typeof cua === 'object' && !Array.isArray(cua) ? Object.entries(cua) : [];
-    if (!l.length || !l.every(([k, v]) => b.luat.cua.has(k) && Number.isSafeInteger(v) && v > 0 && v % BUOC === 0)) loi(400, `Cửa hoặc số chip không hợp lệ. Mỗi cửa đặt theo bội số của ${BUOC}.`);
+    if (!l.length || !l.every(([k, v]) => b.luat.cua.has(k) && Number.isSafeInteger(v) && v >= IT_NHAT && v <= TOI_DA)) loi(400, `Cửa hoặc số chip không hợp lệ. Mỗi cửa đặt số nguyên từ ${IT_NHAT} chip.`);
     const lan = (b.lenh.get(pid) ?? 0) + 1; if (lan > 200) loi(429, 'Đặt quá nhiều lần trong một ván.');
     const cu = b.cuoc.get(pid), them = tong(cua), moi = { ...cu?.cua }, dat = (cu?.dat ?? 0) + them;
     if (dat > TOI_DA) loi(400, 'Mỗi ván đặt tối đa 1.000.000.000 chip.');
