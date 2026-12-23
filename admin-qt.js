@@ -1,4 +1,4 @@
-// Cac trang quan tri mo rong: nguoi choi, ti le tra, tai khoan may, doi thuong, quang cao, bao cao. Nap sau admin.js, may chu: quantri.js.
+// Cac trang quan tri mo rong: nguoi choi, ti le tra, tai khoan may, doi thuong, quang cao (bao cao o admin-bc.js). Nap sau admin.js, may chu: quantri.js.
 const QT = (() => {
   const DV = { chip: 'chip', diem: 'điểm' }, dau = n => (n > 0 ? '+' : '') + num(n), khoa = () => crypto.randomUUID?.() ?? Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, '0')).join('');
   const pt = (x, le = 2) => (x * 100).toFixed(le).replace('.', ',') + '%', muc = m => m == null ? 'Mặc định' : String(m).replace('.', ',') + '%';
@@ -201,48 +201,10 @@ const QT = (() => {
     gui(f, 'qt/qc', x => ({ qc: { ...(id ? { id } : {}), ten: x.ten.value, hinh: ma, link: x.link.value, vitri: x.vitri.value, tu: x.tu.value, den: x.den.value, thutu: +x.thutu.value, bat: x.bat.checked, cach: x.cach.value, gia: +x.gia.value } }), () => { hop.close(); note('Đã lưu chiến dịch.'); return render(); });
   }
 
-  // ===== Bao cao =====
-  let ky = { tu: day(29), den: day() }, bcLoai = 'nguoi', bcTrang = 0, bcSo = null;
-  const MAU = ['#3987e5', '#c98500'], ngan = n => Math.abs(n) >= 1e9 ? (n / 1e9).toFixed(1).replace('.', ',') + ' tỷ' : Math.abs(n) >= 1e6 ? (n / 1e6).toFixed(1).replace('.', ',') + ' tr' : Math.abs(n) >= 1e4 ? Math.round(n / 1e3) + ' N' : num(n);
-  // Cot doi dat va tra cua nguoi that moi ngay
-  function bieuDo(ds, tu, den) {
-    const ng = []; for (let d = new Date(tu + 'T12:00'); ng.length < 92; d.setDate(d.getDate() + 1)) { const s = d.toLocaleDateString('sv'); if (s > den) break; ng.push(s); }
-    const o = Object.fromEntries(ds.filter(x => x.loai === 'nguoi').map(x => [x.day, x])), W = 1000, H = 230, L = 62, D = 28, max = Math.max(0, ...ng.map(d => Math.max(o[d]?.dat || 0, o[d]?.tra || 0)));
-    if (!max) return '<p class="empty">Chưa có ván nào của người thật trong khoảng này.</p>';
-    const m10 = 10 ** Math.floor(Math.log10(max)), tr = [1, 2, 2.5, 5, 10].map(k => k * m10).find(k => k >= max), y = v => H - D - v / tr * (H - D - 10), b = (W - L) / ng.length, r = Math.max(2, Math.min(22, b * .36)), buoc = Math.ceil(ng.length / 8);
-    const cot = (x, v, c) => { const h = H - D - y(v), k = Math.min(4, r / 2, h); return h > 0 ? `<path fill="${c}" d="M${x} ${H - D}v${-(h - k)}q0 ${-k} ${k} ${-k}h${r - 2 * k}q${k} 0 ${k} ${k}v${h - k}z"/>` : ''; };
-    bcSo = ng.map(d => [d, o[d]?.dat || 0, o[d]?.tra || 0]);
-    return `<div class="bieudo"><div class="chugiai"><span><i style="background:${MAU[0]}"></i>Chip đặt</span><span><i style="background:${MAU[1]}"></i>Chip trả</span></div><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Chip người thật đặt và nhận lại mỗi ngày">${[0, .5, 1].map(k => `<path d="M${L} ${y(tr * k)}H${W}" stroke="#ffffff22"/><text x="${L - 8}" y="${y(tr * k) + 4}" text-anchor="end">${ngan(tr * k)}</text>`).join('')}${bcSo.map(([d, a, t], i) => { const x = L + b * i + b / 2; return cot(x - r - 1, a, MAU[0]) + cot(x + 1, t, MAU[1]) + (i % buoc ? '' : `<text x="${x}" y="${H - 8}" text-anchor="middle">${d.slice(8)}/${d.slice(5, 7)}</text>`) + `<rect class="cot" tabindex="0" data-cot="${i}" x="${L + b * i}" y="0" width="${b}" height="${H - D}" aria-label="${dateVi(d)}: đặt ${num(a)}, trả ${num(t)}"/>`; }).join('')}</svg><div class="meo" hidden></div></div>`;
-  }
-  const meo = e => { const c = e.target.closest?.('[data-cot]'), k = document.querySelector('.bieudo .meo'); if (!k) return; k.hidden = !c; if (!c) return; const [d, a, t] = bcSo[+c.dataset.cot], g = k.parentElement.getBoundingClientRect(), r = c.getBoundingClientRect(); k.innerHTML = `<b>${dateVi(d)}</b><br>Đặt ${num(a)}<br>Trả ${num(t)}<br>Người chơi thua ${num(a - t)}`; k.style.top = '40px'; k.style.left = Math.max(4, Math.min(g.width - k.offsetWidth - 8, r.left - g.left + r.width / 2 - k.offsetWidth / 2)) + 'px'; };
-  for (const v of ['pointermove', 'pointerdown', 'focusin']) document.addEventListener(v, meo);
-  const csv = (b, t) => `<a class="nut" href="/api/admin/qt/baocao/csv?bang=${b}&tu=${ky.tu}&den=${ky.den}" download>${t}</a>`;
-  async function bcNguoi() {
-    const r = await api(`qt/baocao/nguoi?loai=${bcLoai}&trang=${bcTrang}&tu=${ky.tu}&den=${ky.den}`);
-    return `${bang(['Tên', 'Chip đang có|', 'Đặt|', 'Trả|', 'Thua (âm là thắng)|', 'Chip nhận|', 'Ván|'], r.list.map(p => `<tr><td><button data-player="${p.id}">${esc(p.name)}</button>${may(p)}</td>${so(num(p.chip))}${so(num(p.dat))}${so(num(p.tra))}${so(num(p.dat - p.tra))}${so(num(p.nhan))}${so(num(p.van))}</tr>`), 'Chưa có ai chơi trong khoảng này.')}<div class="acts pager" ${bcTrang || r.more ? '' : 'hidden'}><button data-qt="bctr" data-v="-1" ${bcTrang ? '' : 'disabled'}>Trang trước</button><button data-qt="bctr" data-v="1" ${r.more ? '' : 'disabled'}>Trang sau</button></div>`;
-  }
-  pages.baocao = async () => {
-    bcTrang = 0; const [r, ds] = await Promise.all([api(`qt/baocao?tu=${ky.tu}&den=${ky.den}`), bcNguoi()]);
-    const tong = (l, k) => r.tro.filter(x => x.loai === l).reduce((s, x) => s + x[k], 0), nhan = l => r.nguon.filter(x => x.loai === l && x.dv === 'chip' && !['dau', 'lech', 'xoa'].includes(x.nguon)).reduce((s, x) => s + x.vao, 0), qc = r.qc.reduce((s, x) => s + x.tien, 0);
-    const khoi = (l, t) => { const x = r.tong[l], sai = x.lech || x.lechDiem || x.lechSo || x.nlech; return `<div class="khoi"><h3>${t}</h3><dl><dd class="to">${num(x.chip)}</dd><dt>Chip trong ván dở</dt><dd>${num(x.cho)}</dd><dt>Chip ở bàn Casino Live</dt><dd>${num(x.live)}</dd><dt>Tổng phát ra</dt><dd>${num(x.vao)}</dd><dt>Tổng thu về</dt><dd>${num(x.ra)}</dd><dt>Tổng đặt</dt><dd>${num(x.dat)}</dd><dt>Tổng trả</dt><dd>${num(x.tra)}</dd><dt>Chênh lệch (đặt trừ trả)</dt><dd>${num(x.dat - x.tra)}</dd><dt>Số tài khoản</dt><dd>${num(x.n)}</dd></dl><div class="dc ${sai ? 'sai' : ''}">${sai ? `⚠ Lệch sổ: ${dau(x.lech)} chip, ${dau(x.lechDiem)} điểm, ở ${num(x.nlech)} tài khoản${x.lechSo ? `. Tổng theo ngày lệch ${dau(x.lechSo)} chip so với sổ từng người` : ''}` : '✓ Khớp sổ'}</div>${x.nlech ? `<div class="acts" style="margin-top:8px"><button data-qt="bclech" data-v="${l}">Xem tài khoản lệch</button></div>` : ''}</div>`; };
-    const sauLoai = (ds, f) => ['nguoi', 'may'].flatMap(l => ds.filter(x => x.loai === l).map(f)), nl = x => x.loai === 'may' ? 'Máy' : 'Người thật';
-    return `<div class="head"><h2>Báo cáo</h2></div><p class="luu-y">${TIN}</p><div class="haicot">${khoi('nguoi', 'Chip người chơi thật')}${khoi('may', 'Chip máy')}</div><p class="hint">Hai ô trên tính từ lúc mở sổ tới bây giờ. Các bảng dưới tính theo ngày đã chọn. Số đang giữ + trong ván + ở bàn Live = phát ra - thu về + trả - đặt.</p>
-      <form class="loc" data-ky style="margin-top:18px"><label>Từ ngày<input type="date" name="tu" value="${ky.tu}" required></label><label>Đến ngày<input type="date" name="den" value="${ky.den}" required></label><button class="main">Xem</button><button type="button" data-qt="bcng" data-v="6">7 ngày</button><button type="button" data-qt="bcng" data-v="29">30 ngày</button></form>
-      <div class="stats">${[['Người chơi thua (chip)', num(tong('nguoi', 'dat') - tong('nguoi', 'tra'))], ['Người chơi nhận (chip)', num(nhan('nguoi'))], ['Số ván của người thật', num(tong('nguoi', 'van'))], ['Doanh thu quảng cáo', tien(qc)]].map(([a, b]) => `<div class="card"><span>${a}</span><b>${b}</b></div>`).join('')}</div><p class="hint">Không có nạp tiền. "Nhận" là chip được tặng, từ mã quà, quản trị cộng, chuyển đến và đổi điểm.</p>
-      <div class="dauh"><h3>Chip người thật đặt và nhận lại mỗi ngày</h3></div>${bieuDo(r.ngay, r.tu, r.den)}
-      <div class="dauh"><h3>Theo ngày</h3>${csv('ngay', 'Xuất CSV')}</div>${bang(['Ngày', 'Loại', 'Phát ra|', 'Thu về|', 'Đặt|', 'Trả|', 'Chênh lệch|', 'Ván|'], r.ngay.map(x => `<tr><td class="nw">${dateVi(x.day)}</td><td>${nl(x)}</td>${[x.vao, x.ra, x.dat, x.tra, x.dat - x.tra, x.van].map(n => so(num(n))).join('')}</tr>`), 'Chưa có số liệu.')}
-      <div class="dauh"><h3>Theo trò</h3>${csv('tro', 'Xuất CSV')}</div>${bang(['Trò', 'Loại', 'Đặt|', 'Trả|', 'Chênh lệch|', 'Tỉ lệ trả đo được|', 'Ván|'], sauLoai(r.tro, x => `<tr><td>${esc(gameName(x.tro))}</td><td>${nl(x)}</td>${[num(x.dat), num(x.tra), num(x.dat - x.tra), x.dat ? pt(x.tra / x.dat, 1) : '', num(x.van)].map(so).join('')}</tr>`), 'Chưa có ván nào.')}<p class="hint">Ít ván thì tỉ lệ đo được còn dao động nhiều quanh mức đã đặt.</p>
-      <div class="dauh"><h3>Nguồn chip và điểm</h3>${csv('nguon', 'Xuất CSV')}</div>${bang(['Nguồn', 'Loại', 'Đơn vị', 'Phát ra|', 'Thu về|'], sauLoai(r.nguon, x => `<tr><td>${esc(x.ten)}</td><td>${nl(x)}</td><td>${DV[x.dv]}</td>${so(num(x.vao))}${so(num(x.ra))}</tr>`), 'Chưa có gì.')}
-      <div class="dauh"><h3>Theo người</h3><div class="acts"><button data-qt="bcl" data-v="nguoi" class="${bcLoai === 'nguoi' ? 'main' : ''}">Người thật</button><button data-qt="bcl" data-v="may" class="${bcLoai === 'may' ? 'main' : ''}">Máy</button>${csv('nguoi', 'Xuất CSV')}</div></div><div id="bcn">${ds}</div>
-      <div class="dauh"><h3>Doanh thu quảng cáo (tiền Việt)</h3>${csv('quangcao', 'Xuất CSV')}</div>${bang(['Đối tác', 'Đơn giá', 'Lượt hiện|', 'Lượt bấm|', 'Doanh thu|'], r.qc.map(x => `<tr><td>${esc(x.ten)}</td><td>${num(x.gia)} ${GIA[x.cach]}</td>${so(num(x.hien))}${so(num(x.bam))}${so(tien(x.tien))}</tr>`), 'Chưa có lượt nào trong khoảng này.')}<p class="hint">Tính từ số đếm thật và đơn giá đã nhập, tách khỏi chip. Đây là số ước tính để đối chiếu với đối tác.</p>`;
-  };
-  const veNguoi = async () => { $('bcn').innerHTML = await bcNguoi(); };
-
   // ===== Su kien =====
   document.addEventListener('submit', e => {
     const f = e.target, x = f.elements;
     if ('loc' in f.dataset) { e.preventDefault(); loc = { q: x.q.value.trim(), loai: x.loai.value, tt: x.tt.value, xep: x.xep.value }; from = 0; render(); }
-    else if ('ky' in f.dataset) { e.preventDefault(); ky = { tu: x.tu.value, den: x.den.value }; render(); }
     else if ('moitro' in f.dataset) { e.preventDefault(); for (const id of Object.keys(tl.bang)) datMuc(id, x.m.value); }
   });
   document.addEventListener('change', e => { const d = e.target.dataset; if (d.muc) datMuc(d.muc, e.target.value); else if (e.target.closest('[data-loc]') && e.target.tagName === 'SELECT') e.target.form.requestSubmit(); });
@@ -254,10 +216,9 @@ const QT = (() => {
     else if (qt === 'mon') suaMon(n || 0); else if (qt === 'monbat') { const m = dsMon.mon.find(x => x.id === n); act(b, () => api('qt/mon', { mon: { ...monGoc(m), bat: !m.bat } })); }
     else if (qt === 'sksua') suaSk(id); else if (qt === 'skban') suaSk(id, true); else if (qt === 'sknhan') lam(() => skNhan(id)); else if (qt === 'sktr') lam(() => skNhan(id, +v)); else if (qt === 'sklen' || qt === 'skxuong') act(b, () => api('promo/order', { id, huong: qt === 'sklen' ? -1 : 1 }));
     else if (qt === 'qc') suaQc(n || 0); else if (qt === 'qcbat') { const x = dsQc.list.find(y => y.id === n); act(b, () => api('qt/qc', { qc: { ...qcGoc(x), bat: !x.bat } })); }
-    else if (qt === 'bcng') { ky = { tu: day(+v), den: day() }; render(); } else if (qt === 'bcl') lam(async () => { bcLoai = v; bcTrang = 0; await veNguoi(); document.querySelectorAll('[data-qt=bcl]').forEach(x => x.classList.toggle('main', x.dataset.v === v)); }); else if (qt === 'bctr') lam(() => { bcTrang += +v; return veNguoi(); });
-    else if (qt === 'bclech') { loc = { q: '', loai: v, tt: 'lech', xep: '' }; page = 'players'; from = 0; render(); }
   });
   // Dau moi truong: lay tu dau nam trong co so du lieu, de khong nham DEV voi LIVE
   if ('api' in document.documentElement.dataset) fetch('/api/state').then(r => r.json()).then(r => { const e = document.createElement('span'); e.className = 'moi' + (r.cfg.dev ? ' dev' : ''); e.textContent = r.cfg.dev ? 'DEV' : 'LIVE'; $('side').querySelector('h1').append(e); }).catch(() => {});
-  return { hop };
+  const xemLech = l => { loc = { q: '', loai: l, tt: 'lech', xep: '' }; page = 'players'; from = 0; render(); };
+  return { hop, xemLech, gui, bang, so, may, lech, pt, tien, TIN, DV };
 })();
