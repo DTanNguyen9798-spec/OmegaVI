@@ -18,6 +18,8 @@ test('dịch câu ghép, giữ đúng số', () => {
     '13 điểm, Tài. Thua 100 chip': '13 points, Big. Lost 100 chips',
     'Trả về trung bình: Rồng, Hổ 96,27% · Hòa 97,11%.': 'Average return: Dragon, Tiger 96.27% · Tie 97.11%.',
     'Khỉ Tếu đánh 9♠. Đến lượt bạn: bốc nọc': 'Jolly Monkey plays 9♠. Your turn: draw',
+    'Út Diễm đánh đôi 4. Tới bạn chặn': 'Ut Diem plays pair of 4. Your turn to beat it', 'Bảy Phong: CHẶT HEO!': 'Bay Phong: TWO CHOPPED!',
+    'Năm Khôi bỏ lượt. Bạn được đánh tự do': 'Nam Khoi passes. Play anything you like', 'Tới lượt Năm Khôi': "Nam Khoi's turn",
     'Nhịp 1: Tài 12 x1,95 · Nhịp 2: Xỉu 4 x2': 'Beat 1: Big 12 x1.95 · Beat 2: Small 4 x2',
     'Tổng 11-18 là Tài, 3-10 là Xỉu, tính cả bộ ba.': 'Totals 11-18 are Big and 3-10 are Small, triples included.',
     '7♥': '7♥', 'Cua': 'Crab', 'Quay': 'Spin', 'N3': 'D3', '+1 lượt quay': '+1 spin', '11 lá': '11 cards', '+500 chip': '+500 chips',
