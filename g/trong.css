@@ -192,7 +192,7 @@ dialog[class^=g-]:is(.g-taixiu,.g-baucua,.g-sicbo,.g-hainhip,.g-xidach,.g-caotha
 :is(.g-baucua,.g-keno) #body>*{grid-column:2/4!important}
 :is(.g-baucua,.g-keno) #body>:is(.table,.knstage){grid-column:1!important}
 :is(.g-baucua,.g-keno) #body>.chips{grid-column:2!important;gap:3px}:is(.g-baucua,.g-keno) #body>.chips button{width:42px;height:42px}
-.g-baucua #body>.acts,.g-keno #body>.knfoot{grid-column:3!important;align-self:center;margin:0;flex-wrap:nowrap}
+.g-baucua #body>.acts,.g-keno #body>.knfoot{grid-column:3!important;align-self:center;margin:0;flex-wrap:nowrap}.g-keno #body>.knfoot{bottom:0}
 .g-baucua #body>.acts .go{flex:1;font-size:14px;padding:4px}.g-keno #body>.knfoot .go{min-width:0}
 dialog[class^=g-]:is(.g-taixiu,.g-baucua,.g-sicbo,.g-hainhip,.g-xidach,.g-caothap,.g-keno) .tong{top:auto;bottom:10px}
 .g-sicbo .table.sbtable{--k:1.24;margin:4px 0}
@@ -232,3 +232,6 @@ dialog[class^=g-]:is(.g-taixiu,.g-baucua,.g-sicbo,.g-hainhip,.g-xidach,.g-caotha
 #dlg .no .cube:after{content:'';position:absolute;z-index:-1;inset:-38%;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,var(--quang,#ffc832) 45%,#0000);opacity:.55;animation:xx-quang 1.1s ease-out both}
 @keyframes xx-quang{0%{opacity:0;transform:scale(.5)}30%{opacity:1;transform:scale(1.2)}}
 /* <<< xuc xac */
+
+/* Man thap (dien thoai nam ngang): hang nut choi dinh day man hinh, khoi phai cuon moi bam duoc */
+dialog[class^=g-] #body>:is(.go,.acts),dialog[class^=g-] :is(.sl-btns,.qy>.qy-btns){position:sticky;bottom:0;z-index:5}
