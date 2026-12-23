@@ -93,3 +93,40 @@ Commit `92aaa94` (gộp nhánh chính ở `5e5fd84`), đã push `claude/dung-hin
 - Không đổi tỉ lệ, luật, số dư, trả chip (`mini.js` giữ nguyên).
 - `node --test` trừ `live.test.js`: 224 đạt, 5 trượt, y hệt bản trước khi sửa.
 - Còn thiếu: Cược lại, Gấp đôi (đụng tập cược, chưa làm); nặn (B); lịch sử, bảng cầu (B); biển thắng lớn riêng (C), hũ (C); bàn Live và ô sảnh vẫn hình cũ; màn dọc 390x844 còn cuộn 3 px; chưa thử trên điện thoại thật.
+
+## Bầu Cua: hình cỡ nhỏ và xúc xắc (viet-script, 23/12/2026)
+
+Chưa commit, chưa ghép game, chưa dựng bản đầy đủ. Ảnh thử: `D:\Code\OMEGAVI-thamkhao\thu-dung\bau-cua\` (xem `tong-hop.png` trước; có hàng thử 90, 54, 36, 24 px).
+
+Giữ nguyên của repo: sáu con vật lớn trong ô cược (`trong/lop/bc*.webp`, script `baucua_that.py`) đã tả thực và đạt, không dựng lại. Điểm 3 của Bầu Cua trong `docs/danh-gia-giao-dien.md` là chấm bộ mặt cười cũ, không còn đúng với sáu hình này.
+
+Chỗ yếu đã làm: hình lớn thu xuống mặt xúc xắc thì nai chìm vào nền ngà, cua và tôm cùng đỏ; mắt cua lớn rời khỏi cuống; xúc xắc ở ô sảnh (`baucua/lop/x1..x3`) vẫn là mặt cười.
+
+Script mới trong `D:\Code\OMEGAVI-dung\assets\generated\nguon\`:
+
+- `baucua_xx.py` (chạy độc lập): con vật pháp lam, men màu trong chỉ vàng. `<con>` là `nai bau ga ca cua tom`.
+  - `mat_<con>`: mặt xúc xắc ngà, 512 px, nén còn 256.
+  - `con_<con>`: riêng con vật nền trong, 384 px, nén còn 192, cho lịch sử, thống kê, nhãn x2 x3.
+  - `nam1`, `nam2`, `nam3`: viên nằm nghiêng thấy ba mặt, 384 px, cho ô sảnh.
+- `baucua_cua.py`: con cua lớn như cũ, chỉ nối lại mắt (nạp `baucua_that.py`, không sửa tệp đó). Ra `cua.png`, nén 288 px thay `trong/lop/bccua.webp`.
+
+Lệnh (PowerShell, T là thư mục tạm, để đường dẫn đầy đủ):
+
+```
+$env:LUONG='8'; $env:NHANH='1'; $env:PYTHONUTF8='1'
+D:\Code\OMEGAVI-bl\Scripts\python.exe D:\Code\OMEGAVI-dung\assets\generated\nguon\baucua_xx.py T het
+D:\Code\OMEGAVI-bl\Scripts\python.exe D:\Code\OMEGAVI-dung\assets\generated\nguon\baucua_cua.py T 576
+```
+
+`NHANH=.5` dựng nhỏ để thử: khoảng 35 đến 40 giây mỗi hình khi máy đang chạy việc khác. Bản `NHANH=1` chưa đo.
+
+Cần giữ khi dựng hàng loạt:
+
+- Màu từng con: nai nâu sừng hổ phách, bầu xanh ngọc đai đỏ, gà hổ phách đuôi lục, cá lam, cua đỏ, tôm cam. Không tăng độ rực bằng `quayxuat.py`, cua và tôm sẽ gần nhau lại.
+- Không vẽ đường ngang trên mai cua: bản thử đầu nhìn thành miệng cười.
+- Ghép mặt xúc xắc theo cách của Tài Xỉu trong `g/taixiu.css`: ảnh nền cho `.cube i`, ẩn svg. Hiện `bcCube` (`fx.js`) chưa ghi con nào ở mặt nào, cần thêm `data-n` hoặc tương đương. Nền ngà cùng tông với `taixiu/lop/mat*.webp`, dùng chung `--loi:#cbbc9b`.
+- Bản mờ và bản sáng làm bằng CSS trên `con_*` (`opacity`, `brightness`, `drop-shadow`), không dựng thêm ảnh.
+- Lăn xúc xắc do khối `.cube` CSS xoay sáu mặt này, không cần khung lăn riêng.
+- `nam1..3` có khung riêng, chưa khớp vị trí `x1..x3` (640x640) của ô sảnh: cần đặt lại vị trí trong `g/anh.js` hoặc ghép lên khung 640.
+
+Chưa đạt, chưa làm: chỉ vàng của nai hơi chìm trên nền rất tối ở cỡ 22 px, nên dùng từ 32 px; mặt bên của `nam1`, `nam2` xiên nhiều nên cá và tôm khó đọc; nền sảnh, quả bầu nhựa ở sảnh, khung, đĩa, bát của Bầu Cua chưa đụng tới; chưa xem trong game thật.
