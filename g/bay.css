@@ -1,6 +1,6 @@
 /* Dieu Gap Gio */
 dialog.g-dieu{width:min(94vw,720px)}
-.g-dieu .dv-sky{display:block;width:100%;height:clamp(190px,34dvh,340px);margin:8px 0;border:4px solid #ffc62e;border-radius:24px;box-shadow:0 5px 0 #a85a00;background:#48b8ff}
+.g-dieu .dv-sky{display:block;width:100%;height:clamp(190px,34dvh,340px);margin:8px 0;border:3px solid #e9b04a;border-radius:16px;box-shadow:0 0 0 2px #5a340a,0 14px 26px #000b;background:#1a0c22}
 .g-dieu .dv-hist{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;min-height:26px;justify-content:safe center}
 .g-dieu .dv-hist span{flex:none;padding:2px 9px;border-radius:14px;font-size:13px;font-weight:800;border:2px solid #fff5}
 .g-dieu .dv-hist .won{background:#0a8a4a}
@@ -15,22 +15,22 @@ dialog.g-khobau{width:min(94vw,520px)}
 .g-khobau .kb-info{display:flex;justify-content:center;gap:10px;margin:6px 0}
 .g-khobau .kb-info span{padding:3px 14px;border-radius:20px;background:#1a0745;border:2px solid var(--line);font-weight:700}
 .g-khobau .kb-info b{color:var(--gold)}
-.g-khobau .kb-board{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;width:min(100%,46dvh);min-width:min(100%,270px);margin:8px auto;padding:9px;border:4px solid #ffc62e;border-radius:22px;background:repeating-radial-gradient(circle at 50% 120%,#1a9ae0 0 14px,#1280c8 14px 28px);box-shadow:inset 0 4px 16px #0008,0 5px 0 #a85a00}
+.g-khobau .kb-board{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;width:min(100%,46dvh);min-width:min(100%,270px);margin:8px auto;padding:9px;border:3px solid #e9b04a;border-radius:16px;background:radial-gradient(ellipse at 50% 30%,#143240,#040a10);box-shadow:0 0 0 2px #5a340a,0 14px 26px #000b,inset 0 0 26px #000}
 .g-khobau .kb-tile{aspect-ratio:1;padding:0;min-width:0;border:0;background:none;perspective:420px;opacity:1}
 .g-khobau .kb-tile>span{display:block;position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .15s}
 .g-khobau .kb-tile:not(:disabled):hover>span{transform:translateY(-3px) rotateX(12deg)}
 .g-khobau .kb-tile:not(:disabled):active>span{transform:scale(.92)}
 .g-khobau .kb-tile i{position:absolute;inset:0;display:block;border-radius:12px;backface-visibility:hidden;border:2px solid #fff6;overflow:hidden}
 .g-khobau .kb-tile svg{display:block;width:100%;height:100%}
-.g-khobau .kb-front{background:linear-gradient(#ffe9a8,#f0b858);box-shadow:0 4px 0 #a86a20}
-.g-khobau .kb-back{transform:rotateY(180deg);background:radial-gradient(#3fd0c0,#0a5a7a);box-shadow:0 4px 0 #063a50}
+.g-khobau .kb-front{background:linear-gradient(145deg,#3a2a1a,#120b06);box-shadow:0 5px 9px #000b,inset 0 1px 0 #ffd98a66}
+.g-khobau .kb-back{transform:rotateY(180deg);background:radial-gradient(#17505a,#04121a);box-shadow:0 5px 9px #000b}
 .g-khobau .shown>span{transform:rotateY(180deg)}
-.g-khobau .trap .kb-back{background:radial-gradient(#ff8a7a,#8a1030);box-shadow:0 4px 0 #500a20}
+.g-khobau .trap .kb-back{background:radial-gradient(#5a0c10,#120103);box-shadow:0 5px 9px #000b}
 .g-khobau .rest .kb-back{opacity:.55}
 .g-khobau .rest.trap .kb-back{opacity:.9}
 .g-khobau .lv{flex-wrap:nowrap;gap:5px}
 .g-khobau .lv button{min-height:40px;padding:4px 11px;white-space:nowrap}
-.g-khobau .boom .kb-back{border-color:#fff;box-shadow:0 0 16px 4px #ff4d5e}
+.g-khobau .boom .kb-back{border-color:#ffb07a;box-shadow:0 0 26px 6px #ff3a1a}
 .g-khobau .flip>span{animation:kbFlip .55s cubic-bezier(.2,.7,.3,1.2) both}
 .g-khobau .shown.late>span{animation:kbFlip .5s var(--d) both}
 .g-khobau .kb-gem{transform-origin:50% 50%;animation:kbGlint 1.4s ease-in-out infinite}
@@ -43,3 +43,6 @@ dialog.g-khobau{width:min(94vw,520px)}
 @keyframes kbTwinkle{50%{opacity:.15}}
 @keyframes kbSpin{to{transform:rotate(360deg)}}
 @keyframes kbQuake{15%,55%,85%{transform:translate(-9px,3px) rotate(-1.5deg)}35%,70%{transform:translate(9px,-3px) rotate(1.5deg)}}
+/* Anh nang luot qua cac o chua lat */
+.g-khobau .kb-tile:not(:disabled) .kb-front:after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,#0000 38%,#ffe9a677 50%,#0000 62%);transform:translateX(-110%);animation:kbNang 2.6s calc(var(--d)*3) linear infinite}
+@keyframes kbNang{0%,60%{transform:translateX(-110%)}85%,100%{transform:translateX(110%)}}

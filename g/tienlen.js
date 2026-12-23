@@ -172,7 +172,7 @@ const tlView = (g, p) => ({ hand: g.hands[p].slice(), table: g.table && g.table.
 // ===== Giao dien =====
 let tlSel = new Set(), tlT = 0, tlSorted = false, tlHintAt = 0;
 const tlState = () => w.live.tienlen;
-const tlStop = () => { clearTimeout(tlT); document.querySelectorAll('.tl-shout').forEach(e => e.remove()); };
+const tlStop = () => { clearTimeout(tlT); hdDon(); document.querySelectorAll('.tl-shout').forEach(e => e.remove()); };
 // Chot chip dung mot lan cho moi van
 function tlSettle(g) {
   if (!g.done || g.paid) return;
@@ -190,11 +190,10 @@ function tlSeat(g, p) {
   return `<div class="tl-seat tl-s${p}${on && g.turn === p ? ' tl-on' : ''}${on && g.passed[p] ? ' tl-out' : ''}${g?.done && g.win === p ? ' tl-won' : ''}">
     <span class="tl-face">${tlFace(TL_BOTS[p][1])}<i aria-label="Còn ${n} lá">${n}</i></span><span class="tl-info"><b>${TL_BOTS[p][0]}</b><em>${g?.done && g.win === p ? 'Nhất!' : on && g.passed[p] ? 'Bỏ lượt' : on && g.turn === p ? 'Đang nghĩ…' : n <= 2 && on ? 'Sắp hết!' : ''}</em></span></div>`;
 }
-function tlPile(cards, cls = '', style = '') {
+function tlPile(cards, cls = '') {
   if (!cards) return '';
-  return `<div class="tl-pile ${cls}${cards.length > 6 ? ' tl-long' : ''}" style="--n:${Math.max(1, cards.length - 1)};${style}">${cards.map((c, i) => `<span style="--i:${i}">${cardSvg(tlPair(c))}</span>`).join('')}</div>`;
+  return `<div class="tl-pile ${cls}${cards.length > 6 ? ' tl-long' : ''}" style="--n:${Math.max(1, cards.length - 1)}">${cards.map((c, i) => `<span style="--i:${i}">${cardSvg(tlPair(c))}</span>`).join('')}</div>`;
 }
-const TL_FROM = [['0px', '190px'], ['150px', '0px'], ['0px', '-130px'], ['-150px', '0px']];
 // Thu tu la trong tay: theo bac, hoac gom theo bo
 const tlOrder = h => tlSorted ? tlPlan(h).flatMap((g, i) => g.map((c, j) => [c, j === 0 && i > 0])) : h.map(c => [c, false]);
 // Vi sao chua danh duoc cac la dang chon
@@ -211,15 +210,14 @@ function tlSay(g) {
   if (g.must) return 'Bạn giữ 3♠, hãy đánh trước';
   return `${g.say ? g.say + '. ' : ''}${g.table ? 'Tới bạn chặn' : 'Bạn được đánh tự do'}`;
 }
-function tlRender(msg, anim = {}) {
+function tlRender(msg) {
   const g = tlState(), on = g && !g.done;
   tlSel = new Set(on ? [...tlSel].filter(c => g.hands[0].includes(c)) : []);
-  const from = anim.fly != null ? `--x:${TL_FROM[anim.fly][0]};--y:${TL_FROM[anim.fly][1]};` : '';
   const center = !g ? '<p class="tl-logo">TIẾN LÊN<small>Miền Nam</small></p>'
     : g.white ? tlPile(tlSort([...g.hands[g.win]]), 'tl-now')
-      : g.table ? tlPile(g.prev, 'tl-old') + tlPile(g.table, `tl-now${from ? ' tl-fly' : ''}`, from) + `<p class="tl-tag">${tlWho(g.by)}: ${tlLabel(g.table)}</p>`
+      : g.table ? tlPile(g.prev, 'tl-old') + tlPile(g.table, 'tl-now') + `<p class="tl-tag">${tlWho(g.by)}: ${tlLabel(g.table)}</p>`
         : `<p class="tl-tag">${on ? 'Vòng mới' : ''}</p>`;
-  const mine = on ? `<div class="tl-hand${g.turn === 0 ? ' tl-turn' : ''}${anim.deal ? ' tl-deal' : ''}">${tlOrder(g.hands[0]).map(([c, gap], i) => `<button data-tl="${c}" class="${gap ? 'tl-gap' : ''}" style="--i:${i}" aria-pressed="${tlSel.has(c)}" aria-label="${tlName(c)}">${cardSvg(tlPair(c))}</button>`).join('')}</div>
+  const mine = on ? `<div class="tl-hand${g.turn === 0 ? ' tl-turn' : ''}">${tlOrder(g.hands[0]).map(([c, gap], i) => `<button data-tl="${c}" class="${gap ? 'tl-gap' : ''}" style="--i:${i}" aria-pressed="${tlSel.has(c)}" aria-label="${tlName(c)}">${cardSvg(tlPair(c))}</button>`).join('')}</div>
     <div class="tl-acts"><button class="go" id="tl-play">Đánh</button><button class="go alt" id="tl-pass">Bỏ lượt</button><button class="go alt" id="tl-sort" aria-pressed="${tlSorted}">${tlSorted ? 'Xếp số' : 'Xếp bộ'}</button><button class="go alt" id="tl-hint">Gợi ý</button></div>`
     : `${chipsRow()}<button class="go" id="tl-deal">${g ? 'Ván mới' : 'Chia bài'}</button><p class="rule">Bốn nhà cùng góp ${fmt(stake)}, về nhất nhận ${fmt(tlPrize(stake))} chip.</p>`;
   $('body').innerHTML = `<h2>Tiến Lên</h2>${balance()}<div class="tl-felt">${[1, 2, 3].map(p => tlSeat(g, p)).join('')}<div class="tl-mid">${center}</div>
@@ -273,6 +271,48 @@ function tlShout(text) {
   e.className = 'tl-shout'; e.textContent = text;
   $('dlg').append(e); setTimeout(() => e.remove(), 1500);
 }
+// ===== Dien nuoc di: do cho cu truoc khi ve lai, ve xong thi cho bai bay tu do sang cho moi =====
+const tlGhe = p => hdO(p ? `.tl-s${p} .tl-face` : HD_VI);
+const tlDo = () => ({ tay: new Map([...document.querySelectorAll('[data-tl]')].map(b => [+b.dataset.tl, hdO(b)])), ban: [...document.querySelectorAll('.tl-pile span')].map(e => [e.innerHTML, hdO(e)]) });
+function tlBay(p, ev, cu) {
+  if (hdTat()) return;
+  const g = tlState(), felt = document.querySelector('.tl-felt'), f = hdO(felt);
+  // Bai con lai tren tay don sat vao nhau
+  document.querySelectorAll('[data-tl]').forEach(b => hdTruot(b, cu.tay.get(+b.dataset.tl)));
+  if (ev.cards) {
+    const la = [...document.querySelectorAll('.tl-now span')], ms = 300, manh = ev.chop || ev.cards.length > 4;
+    la.forEach((e, i) => { const tu = p ? tlGhe(p) : cu.tay.get(tlSort(ev.cards)[i]); hdDen(e, tu, { ms, cho: i * 28, xoay: p ? 200 : -25, cong: p ? 26 : 44 }); });
+    const cho = ms + (la.length - 1) * 28;
+    hdSau(cho + 10, () => {
+      window.sfx?.('place', p);
+      const m = hdO(la[la.length >> 1]);
+      hdRung(felt, ev.chop ? 13 : manh ? 7 : 3, ev.chop ? 420 : 200);
+      hdNo(m, ev.chop ? { mau: HD_LUA, n: 34, luc: 170, to: 11 } : { mau: HD_BUI, n: manh ? 14 : 6, luc: manh ? 90 : 46, to: 5, vong: manh });
+      la.forEach((e, i) => { if (manh || ev.chop) hdKim(e, i * 40); });
+      if (ev.chop) { const c = hdThem('hd-chop', '', f); hdDien2(c, [{ opacity: 0 }, { opacity: .85, offset: .2 }, { opacity: 0 }], { duration: 360 }).addEventListener('finish', () => c.remove()); }
+    });
+  } else {
+    const ghe = p ? document.querySelector(`.tl-s${p}`) : document.querySelector('.tl-me');
+    hdRung(ghe, 7, 300); hdChu('Bỏ lượt', p ? tlGhe(p) : hdDiem(f.x + f.width / 2, f.y + f.height - 34));
+  }
+  // Het vong: gom bai tren ban sang goc, nhuong cho vong moi
+  if (!g.table && !g.done) cu.ban.forEach(([la, o], i) => hdBay(la, o, hdDiem(f.x + f.width - 34, f.y + 34, 26), { cls: 'tl-gom', ms: 360, cho: 120 + i * 18, xoay: -140, cong: 20, mo: true }));
+}
+// Bon nha gop chip, chia bai vong tron tu giua ban, bai minh lat ngua tung la. Tra ve do dai (ms)
+function tlChia(g) {
+  if (hdTat()) return 0;
+  const f = hdO('.tl-felt'), noc = hdDiem(f.x + f.width / 2, f.y + f.height * .56, 46), hu = '.tl-pot', lung = cardSvg(null);
+  [0, 1, 2, 3].forEach(p => hdChip(p ? tlGhe(p) : hdO(HD_VI), hu, { n: 2, gia: g.bet, ms: 320, nay: !p }));
+  const bo = [0, 1, 2].map(i => hdThem('', lung, { ...noc, x: noc.x - i * 2, y: noc.y - 14 - i * 3, height: 66 }));
+  for (let i = 0; i < 7; i++) for (let p = 1; p < 4; p++) hdBay(lung, noc, hdDiem(...hdTam(tlGhe(p)), 34), { ms: 240, cho: 160 + i * 105 + p * 26, xoay: 220, cong: 10, mo: true, an: true });
+  const tay = [...document.querySelectorAll('[data-tl]')];
+  tay.forEach((b, i) => { const cho = 160 + i * 58; hdDen(b, noc, { ms: 280, cho, xoay: -170, cong: 0, an: true }); hdLat(b, cho + 200, 220); });
+  hdSau(150, () => window.sfx?.('deal', .8)); hdSau(900, () => window.sfx?.('flip'));
+  hdSau(1000, () => bo.forEach(e => e.remove()));
+  return 1200;
+}
+// Hu ve tay nguoi nhat
+const tlHu = g => { const den = g.win ? document.querySelector(`.tl-s${g.win} .tl-face`) : document.querySelector(HD_VI); hdChip('.tl-pot', den, { n: 9, gia: g.bet }); };
 // Mot nuoc di cua ghe p: chot vao trang thai va chip truoc, roi moi dien
 function tlAct(p, cards) {
   const g = tlState();
@@ -284,19 +324,21 @@ function tlAct(p, cards) {
   if (ev.chop) g.say = `${tlWho(p)}: ${ev.chop}`;
   if (p === 0 && ev.cards) tlSel.clear();
   tlSettle(g); save();
-  tlRender('', { fly: ev.cards ? p : null });
-  if (ev.chop) { tlShout(ev.chop); window.sfx?.('chop'); } else window.sfx?.(ev.cards ? 'place' : 'pass', p);
-  if (g.done) return reveal(1100, 'tlend', tlNet(g), g.bet);
+  const cu = tlDo();
+  tlRender('');
+  tlBay(p, ev, cu);
+  if (ev.chop) { tlShout(ev.chop); window.sfx?.('chop'); } else if (!ev.cards || hdTat()) window.sfx?.(ev.cards ? 'place' : 'pass', p);
+  if (g.done) return hdDien(1100, 'tlend', tlNet(g), g.bet, () => tlHu(g));
   tlRun();
 }
 // Hen nuoc cua may neu dang toi luot may
-function tlRun() {
+function tlRun(them = 0) {
   clearTimeout(tlT);
   const g = tlState();
   if (!g || g.done || g.turn === 0) return;
   tlT = setTimeout(() => {
     if ($('dlg').open && tlState() === g && !g.done) tlAct(g.turn, tlBot(tlView(g, g.turn)));
-  }, 600 + Math.random() * 300);
+  }, them + 600 + Math.random() * 300);
 }
 function tlDeal() {
   const old = tlState();
@@ -305,10 +347,11 @@ function tlDeal() {
   tlSel.clear(); tlHintAt = 0;
   const g = w.live.tienlen = tlNew(stake, old ? old.win : null, deck().map(tlCode));
   tlSettle(g); save();
-  tlRender('', { deal: true });
-  window.sfx?.('deal', .8);
-  if (g.done) return reveal(1100, 'tlend', tlNet(g), g.bet);
-  tlRun();
+  hdDon(); tlRender('');
+  const ms = tlChia(g);
+  if (g.done) return hdDien(1300, 'tlend', tlNet(g), g.bet, () => tlHu(g));
+  if (ms) { hdBoQua(() => { hdDon(); tlRun(); }); hdSau(ms, () => { hdXong = null; }); }
+  tlRun(ms);
 }
 PLAY.tienlen = () => { tlStop(); tlRender(''); tlRun(); };
 

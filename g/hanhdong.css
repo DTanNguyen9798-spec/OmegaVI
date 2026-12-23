@@ -1,0 +1,83 @@
+/* Hanh dong dung chung (ham hd... trong mini.js) va cua cac tro nho */
+.hd{position:fixed;z-index:6;pointer-events:none;line-height:0}
+.hd>.pc,.hd>img,.hd>svg{display:block;width:100%;height:auto}
+.hd .pc{filter:none}
+.hd-lung{position:absolute;inset:0;line-height:0}
+.hd-lung .pc{width:100%!important;max-width:none}
+.hd-man{width:100vw;height:100dvh;inset:0}
+.hd-kim{overflow:hidden;border-radius:8px}
+.hd-kim i{position:absolute;inset:-20% auto -20% 0;width:28%;rotate:14deg;background:linear-gradient(90deg,#fff0,#ffe9a688 35%,#fffffff0 50%,#ffc85a77 65%,#fff0);mix-blend-mode:screen}
+.hd-chu{display:grid;place-items:center;white-space:nowrap}
+.hd-chu b,.win{letter-spacing:.02em}
+.hd-chu b{padding:.12em .1em 0;font:400 25px/1.2 'Paytone One','Baloo 2',sans-serif;text-transform:uppercase;background:linear-gradient(#fffbe6,#ffd76a 42%,#8a4c0c 50%,#ffcf5a 58%,#fff0b8);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 1px #000) drop-shadow(0 0 9px #ff8a1f)}
+.hd-chu.to b{font-size:clamp(58px,16vw,92px)}
+.hd-chop{background:radial-gradient(#fff3d0,#ff8a3a77 35%,#5a000088 80%)}
+/* Thang lon: toi quanh man, tia sang sau con so */
+.hd-toi{z-index:3!important;overflow:hidden;background:radial-gradient(ellipse 90% 60% at 50% 40%,#12030acc,#050008f0)}
+.hd-tia,.xt-tia{position:absolute;left:50%;top:40%;width:150vmax;height:150vmax;margin:-75vmax;background:repeating-conic-gradient(#ffd98a55 0 2deg,#ff9d2e18 5deg,#0000 9deg 15deg,#ffb84a33 17deg,#0000 22deg 30deg);-webkit-mask:radial-gradient(#000 4%,#0008 22%,#0000 52%);mask:radial-gradient(#000 4%,#0008 22%,#0000 52%);animation:turn 26s linear infinite}
+dialog .win{z-index:7;animation-name:hd-thang;font-variant-numeric:tabular-nums}
+@keyframes hd-thang{0%{opacity:0;scale:2.6;filter:blur(14px)}16%{opacity:1;scale:1;filter:drop-shadow(0 0 22px #fff3c0) drop-shadow(0 3px 2px #000)}78%{opacity:1;scale:1.05;filter:drop-shadow(0 0 10px #ff9d2e) drop-shadow(0 3px 2px #000)}100%{opacity:0;scale:1.14;filter:blur(8px)}}
+.calm .hd{display:none}
+
+/* Xoc Dia: dia va bat son mai, cua dat vien vang */
+.g-xocdia .plate{background:radial-gradient(ellipse at 50% 42%,#3c0a12,#19040a 58%,#070103);border:3px solid #e9b04a;box-shadow:0 0 0 2px #5a340a,0 12px 20px #000c,inset 0 0 0 7px #2a0509,inset 0 0 0 8px #d9a03e,inset 0 6px 18px #000}
+.g-xocdia .bowl{filter:drop-shadow(0 12px 10px #000b)}
+:is(.g-xocdia,.g-baucua) .busy.shake .table{background-color:#000}
+.g-xocdia .bc button{background:linear-gradient(#4a0e1c,#22050d 60%,#120207);color:#ffe3a0;border:1.5px solid #d9a03e;border-radius:12px;box-shadow:inset 0 1px 0 #ffd98a55,0 6px 12px #0009}
+.g-xocdia .bc small:not(:empty){background:linear-gradient(#ffe9a6,#c08a2a);color:#2a0a04}
+.g-xocdia .bc .xd-trung{background:linear-gradient(#8a5a12,#4a2806);color:#fff6d0;box-shadow:0 0 0 2px #ffe9a6,0 0 26px #ffb43a,inset 0 0 18px #ffd76a88;animation:xd-sang .7s 4 alternate}
+.g-xocdia .busy .xd-trung{background:linear-gradient(#4a0e1c,#22050d 60%,#120207)!important;color:#ffe3a0!important;box-shadow:inset 0 1px 0 #ffd98a55,0 6px 12px #0009!important;animation:none!important}
+@keyframes xd-sang{to{filter:brightness(1.45)}}
+
+/* Poker */
+.hand .pk-la{position:relative;flex:0 1 80px;min-width:0;line-height:0;transition:transform .25s}
+.hand .pk-la .pc{width:100%}
+.pk-la.len{transform:translateY(-10px)}
+.pk-la.len .pc{filter:drop-shadow(0 0 4px #ffd23e) drop-shadow(0 0 10px #ffb400)}
+.busy .pk-la.len{transform:none}
+.busy .pk-la.len .pc{filter:drop-shadow(0 4px 4px #0008)}
+
+/* Ruong Vinh Biec: khung dong toi, o kinh den */
+.g-ruong .reel{border:3px solid #e9b04a;border-radius:16px;background:linear-gradient(#3a1c0a,#150804);box-shadow:0 0 0 2px #5a340a,0 14px 26px #000b,inset 0 0 22px #000}
+.g-ruong .reel span,.g-ruong .reel em,.g-ruong .busy .reel .got{border-radius:8px;background:linear-gradient(#1a2434,#05070d)}
+.g-ruong .reel span:after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(160deg,#ffffff2e,#fff0 34%);box-shadow:inset 0 0 0 1px #e9b04a88,inset 0 -10px 16px #0008}
+.g-ruong .reel em svg{filter:blur(2.4px) brightness(1.1);scale:1 1.25}
+.g-ruong .reel .got{background:#2a1604;box-shadow:0 0 0 2px #ffe9a6,0 0 22px #ffab2e}
+.g-ruong .busy .reel .got{box-shadow:none}
+.g-ruong .reel .got .gem{animation:none!important}
+.g-ruong .reel{position:relative}
+.reel:not(.vui) .got,.reel:not(.vui) .got .gem{animation:none!important}
+.rv-duong{position:absolute!important;inset:12px;width:calc(100% - 24px)!important;height:calc(100% - 24px)!important;pointer-events:none}
+.rv-duong path{fill:none;stroke:#ffe08a;stroke-width:5;stroke-linecap:round;opacity:.9;stroke-dasharray:1;filter:drop-shadow(0 0 4px #fff) drop-shadow(0 0 10px #ff9d1f);animation:rv-ve .35s calc(var(--i)*.12s) backwards}
+@keyframes rv-ve{from{stroke-dashoffset:1;opacity:0}}
+
+/* Tha Bi: bang kinh den, chot dong */
+.g-thabi .pegs{border:3px solid #e9b04a;border-radius:16px;background:radial-gradient(ellipse 70% 60% at 50% 0,#4a2a5a66,#0000),linear-gradient(#170b22,#060309);box-shadow:0 0 0 2px #5a340a,0 14px 26px #000b,inset 0 0 40px #000}
+.g-thabi .pegs .hit{animation:xd-sang .4s 6 alternate}
+.g-thabi .pegs .hit rect{stroke:#ffe9a6}
+.tb-cho>g{animation:tb-cho .9s ease-in-out infinite}
+.peg.cham{transform-box:fill-box;transform-origin:center;animation:tb-cham .4s ease-out}
+@keyframes tb-cho{50%{transform:translateY(5px)}}
+@keyframes tb-cham{20%{transform:scale(1.55);filter:brightness(1.5) drop-shadow(0 0 4px #fff3b0)}}
+
+/* Thuyen Vuot Song */
+.g-thuyen .sea{border:3px solid #e9b04a;border-radius:16px;box-shadow:0 0 0 2px #5a340a,0 14px 26px #000b}
+.tv-truoc{animation:drift 1.7s linear infinite}
+.sea .back{animation-duration:2.2s}
+.tv-dong .boat{animation-duration:1.4s}.tv-bao .boat{animation-duration:.95s}
+.tv-dang{transform-box:fill-box;transform-origin:50% 100%;animation:tv-nho 1.3s ease-in-out infinite}
+.busy.sail .tv-dang{animation:tv-cao .6s ease-out}
+.busy.sail .tv-cuon .tv-song{animation:tv-cuon .6s ease-out both}
+.busy.sail .tv-cuon .boat{animation:tv-nhay .6s ease-out both}
+.busy.sink .boat{animation:tv-lat .9s ease-in both}
+.busy.sink .tv-song path{transform-box:fill-box;transform-origin:50% 100%;animation:tv-nuot .9s ease-in-out}
+.tv-mua{animation:tv-mua .5s linear infinite}
+.tv-chop{opacity:0;animation:tv-chop 3.8s linear infinite}
+@keyframes tv-nho{50%{transform:scaleY(1.09)}}
+@keyframes tv-cao{40%{transform:scaleY(1.8)}}
+@keyframes tv-cuon{from{transform:translateX(56px)}}
+@keyframes tv-nhay{45%{transform:translateY(-40px) rotate(-16deg)}80%{transform:translateY(4px) rotate(7deg)}}
+@keyframes tv-lat{0%{transform:translateY(-14px) rotate(-70deg)}30%{transform:translateY(-44px) rotate(-96deg)}60%{transform:translateY(-20px) rotate(-30deg)}}
+@keyframes tv-nuot{35%{transform:scaleY(2.1)}}
+@keyframes tv-mua{to{transform:translate(-45px,130px)}}
+@keyframes tv-chop{0%,91%,100%{opacity:0}92%,94%{opacity:.45}93%{opacity:.1}}

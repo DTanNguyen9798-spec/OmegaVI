@@ -186,16 +186,16 @@ const pmAva = p => `<span class="pm-ava">${PM_WHO[p][1] ? `<svg viewBox="-58 -62
 const pmMini = (c, cls = '') => `<span class="pm-mini ${c[1] > 1 ? 'red' : ''} ${cls}" role="img" aria-label="${pmName(c)}">${face(c[0])}<i>${'♠♣♦♥'[c[1]]}</i></span>`;
 const pmByRank = (a, b) => pmV(a) - pmV(b) || a[1] - b[1];
 const pmBySuit = (a, b) => a[1] - b[1] || pmV(a) - pmV(b);
-const pmMeldHtml = (g, p, fx) => g.melds[p].length ? `<div class="pm-melds ${fx?.p === p && (fx.lay || g.u === p) ? 'pm-pop' : ''}">${g.melds[p].map(m => `<span class="pm-meld">${[...m].sort(pmByRank).map(c => pmMini(c, g.sent.some(s => pmKey(s.c) === pmKey(c)) ? 'sent' : '')).join('')}</span>`).join('')}</div>` : '';
+const pmMeldHtml = (g, p) => g.melds[p].length ? `<div class="pm-melds">${g.melds[p].map(m => `<span class="pm-meld">${[...m].sort(pmByRank).map(c => pmMini(c, g.sent.some(s => pmKey(s.c) === pmKey(c)) ? 'sent' : '')).join('')}</span>`).join('')}</div>` : '';
 const pmPile = (g, p) => `<div class="pm-pile">${g.discards[p].map(c => pmMini(c)).join('')}</div>`;
 const pmScoreText = (g, r) => r.p === g.u ? 'Ù!' : g.u !== undefined ? 'Thua ù' : r.mom ? 'Móm' : `${r.pts} điểm`;
 
-function pmSeat(g, p, fx) {
-  if (!g) return `<div class="pm-seat">${pmAva(p)}<b>${PM_WHO[p][0]}</b></div>`;
+function pmSeat(g, p) {
+  if (!g) return `<div class="pm-seat" data-ghe="${p}">${pmAva(p)}<b>${PM_WHO[p][0]}</b></div>`;
   const on = !g.done && g.turn === p, r = g.done && pmRank(g).find(x => x.p === p);
-  return `<div class="pm-seat ${on ? 'on' : ''} ${g.done && g.winner === p ? 'win1' : ''}">${pmAva(p)}<b>${PM_WHO[p][0]}</b>
+  return `<div class="pm-seat ${on ? 'on' : ''} ${g.done && g.winner === p ? 'win1' : ''}" data-ghe="${p}">${pmAva(p)}<b>${PM_WHO[p][0]}</b>
     <small>${g.done ? pmScoreText(g, r) : `${g.hands[p].length} lá${g.turns[p] === 4 ? ' · đã hạ' : ''}`}</small>
-    ${g.done && g.hands[p].length ? `<div class="pm-left">${[...g.hands[p]].sort(pmBySuit).map(c => pmMini(c)).join('')}</div>` : ''}${pmMeldHtml(g, p, fx)}${pmPile(g, p)}</div>`;
+    ${g.done && g.hands[p].length ? `<div class="pm-left">${[...g.hands[p]].sort(pmBySuit).map(c => pmMini(c)).join('')}</div>` : ''}${pmMeldHtml(g, p)}${pmPile(g, p)}</div>`;
 }
 
 // Thu tu la tren tay va nhom phom de to sang
@@ -231,23 +231,21 @@ function pmDraw(fx) {
   const eatable = mine && pmEatable(g), eaten = new Set(g?.eaten[0].map(pmKey));
   const hand = view?.order.map(c => {
     const k = pmKey(c), m = view.group.get(k);
-    const cls = [m === undefined ? '' : `meld m${m}`, pmSel === k ? 'sel' : '', eaten.has(k) ? 'ate' : '', can && !legal.has(k) ? 'lock' : '',
-      fx?.p === 0 && fx.got === k ? 'pm-in' : ''].join(' ');
+    const cls = [m === undefined ? '' : `meld m${m}`, pmSel === k ? 'sel' : '', eaten.has(k) ? 'ate' : '', can && !legal.has(k) ? 'lock' : ''].join(' ');
     return `<button class="pm-card ${cls}" data-pm="${k}" aria-pressed="${pmSel === k}" aria-label="${pmName(c)}">${cardSvg(c)}</button>`;
   }).join('') ?? '';
   const center = !g ? `<p class="pm-hello">Bàn đã sẵn, chọn mức rồi chia bài</p>` : g.done ? `<ol class="pm-res">${pmRank(g).map(r => `<li class="${r.p === g.winner ? 'first' : ''}"><span>${PM_WHO[r.p][0]}</span><b>${pmScoreText(g, r)}</b></li>`).join('')}</ol>`
     : `<div class="pm-mid"><span class="pm-stock">${cardSvg(null)}<small>Nọc ${g.stock.length}</small></span>
-      <span class="pm-last ${fx?.type === 'out' ? `pm-from${fx.p}` : ''} ${eatable ? 'hot' : ''}">${g.last ? cardSvg(g.last.c) : '<i></i>'}<small>${g.last ? PM_WHO[g.last.p][0] + ' đánh' : 'Chưa có lá'}</small></span>
-      ${fx?.p && (fx.type === 'draw' || fx.type === 'eat') ? `<span class="pm-fly pm-to${fx.p}">${cardSvg(fx.type === 'eat' ? fx.c : null)}</span>` : ''}</div>`;
+      <span class="pm-last ${eatable ? 'hot' : ''}">${g.last ? cardSvg(g.last.c) : '<i></i>'}<small>${g.last ? PM_WHO[g.last.p][0] + ' đánh' : 'Chưa có lá'}</small></span></div>`;
 
-  $('body').innerHTML = `<h2>Phỏm</h2>${balance()}<div class="pm-felt"><div class="pm-foes">${[3, 2, 1].map(p => pmSeat(g, p, fx)).join('')}</div>
-    ${center}${g ? `<div class="pm-me ${mine ? 'on' : ''}">${pmPile(g, 0)}${pmMeldHtml(g, 0, fx)}${g.done && g.hands[0].length ? `<div class="pm-left">${view.order.map(c => pmMini(c)).join('')}</div>` : ''}</div>` : ''}</div>
+  $('body').innerHTML = `<h2>Phỏm</h2>${balance()}<div class="pm-felt"><div class="pm-foes">${[3, 2, 1].map(p => pmSeat(g, p)).join('')}</div>
+    ${center}${g ? `<div class="pm-me ${mine ? 'on' : ''}">${pmPile(g, 0)}${pmMeldHtml(g, 0)}${g.done && g.hands[0].length ? `<div class="pm-left">${view.order.map(c => pmMini(c)).join('')}</div>` : ''}</div>` : ''}</div>
     <p class="msg" aria-live="polite">${g ? pmMessage(g, fx) : ''}</p>
     ${g && !g.done ? `<div class="pm-hand">${hand}</div><p class="pm-info">Điểm lẻ của bạn: <b>${view.pts}</b> · Đang đặt ${fmt(g.bet)} · Lượt ${Math.min(4, g.turns[0] + 1)}/4</p>` : ''}
     ${g && !g.done ? `<div class="acts pm-acts"><button class="go" id="pm-draw" ${mine && g.phase === 'take' ? '' : 'disabled'}>Bốc</button><button class="go alt" id="pm-eat" ${eatable ? '' : 'disabled'}>Ăn</button><button class="go" id="pm-out" ${can && legal.has(pmSel) ? '' : 'disabled'}>Đánh</button><button class="go alt" id="pm-sort">Xếp bài</button></div>`
       : `${chipsRow()}<button class="go" id="pm-deal">${g ? 'Ván mới' : 'Chia bài'} (${fmt(stake)})</button><p class="rule">Nhất bàn nhận ${fmt(pmPrize(stake))} chip</p>`}${PM_RULE}`;
 
-  onLeave = () => clearTimeout(pmTimer);
+  onLeave = () => { clearTimeout(pmTimer); hdDon(); };
   document.querySelectorAll('[data-pm]').forEach(b => b.onclick = () => {
     const k = +b.dataset.pm;
     if (can && !legal.has(k)) return void (document.querySelector('.g-phom .msg').textContent = eaten.has(k) ? 'Lá đã ăn phải giữ lại trong phỏm' : 'Đánh lá này sẽ phá phỏm có lá đã ăn');
@@ -259,7 +257,7 @@ function pmDraw(fx) {
       if (!pay(stake)) return void (document.querySelector('.g-phom .msg').innerHTML = need);
       pmSel = null;
       w.live.phom = pmDeal(stake, g ? g.winner : 0);
-      if (!pmAfter({ p: w.live.phom.turn, deal: true })) reveal(700, 'deal');
+      pmAfter({ p: w.live.phom.turn, deal: true });
     };
   } else {
     $('pm-draw').onclick = () => pmMyTake(false);
@@ -285,14 +283,55 @@ function pmMyTake(eat) {
   pmSel = null;
   pmAfter({ p: 0, type: eat ? 'eat' : 'draw', got: pmKey(c) });
 }
+// ===== Dien: do cho cu truoc khi ve lai roi cho bai bay sang cho moi =====
+const pmGhe = p => hdO(p ? `[data-ghe="${p}"] .pm-ava` : '.pm-me');
+const pmDo = () => ({ tay: new Map([...document.querySelectorAll('[data-pm]')].map(b => [+b.dataset.pm, hdO(b)])), noc: hdO('.pm-stock .pc'), la: hdO('.pm-last .pc') });
+const pmGop = (g, den) => [0, 1, 2, 3].forEach(p => hdChip(p ? pmGhe(p) : hdO(HD_VI), den, { n: 2, gia: g.bet, ms: 340, nay: false }));
+function pmBay(g, fx, cu) {
+  if (hdTat()) return;
+  const p = fx.p, lung = cardSvg(null), felt = document.querySelector('.pm-felt'), tay = [...document.querySelectorAll('[data-pm]')];
+  if (fx.deal) {
+    const noc = hdO('.pm-stock .pc') || hdDiem(...hdTam(hdO(felt)), 52);
+    pmGop(g, '.pm-stock');
+    for (let i = 0; i < 6; i++) for (let q = 1; q < 4; q++) hdBay(lung, noc, hdDiem(...hdTam(pmGhe(q)), 34), { ms: 240, cho: 140 + i * 105 + q * 28, xoay: 220, cong: 10, mo: true, an: true });
+    tay.forEach((b, i) => { const cho = 140 + i * 70; hdDen(b, noc, { ms: 280, cho, xoay: -170, cong: 0, an: true }); hdLat(b, cho + 200, 220); });
+    hdSau(130, () => window.sfx?.('deal', .7)); hdSau(850, () => window.sfx?.('flip'));
+    return;
+  }
+  tay.forEach(b => { if (+b.dataset.pm !== fx.got) hdTruot(b, cu.tay.get(+b.dataset.pm)); });
+  const moi = tay.find(b => +b.dataset.pm === fx.got);
+  if (fx.type === 'draw') {
+    hdNay('.pm-stock .pc', .9);
+    if (p) hdBay(lung, cu.noc, hdDiem(...hdTam(pmGhe(p)), 34), { ms: 330, xoay: 160, mo: true, xong: () => hdNay(`[data-ghe="${p}"] .pm-ava`, 1.12) });
+    else if (moi) { hdDen(moi, cu.noc, { ms: 320, xoay: 170, cong: 30 }); hdLat(moi, 200, 240); }
+  } else if (fx.type === 'eat') {
+    const den = p ? hdDiem(...hdTam(pmGhe(p)), 40) : moi;
+    if (p) hdBay(cardSvg(fx.c), cu.la, den, { ms: 380, xoay: -200, mo: true }); else hdDen(moi, cu.la, { ms: 360, xoay: -200 });
+    hdSau(375, () => { hdNo(den, { n: 14, luc: 70 }); hdChu('Ăn', p ? pmGhe(p) : den); if (p) hdRung(`[data-ghe="${p}"]`, 5); });
+  } else if (fx.type === 'out') {
+    hdDen(document.querySelector('.pm-last .pc'), p ? pmGhe(p) : cu.tay.get(pmKey(fx.c)), { ms: 300, xoay: p ? 200 : -30, cong: 40 });
+    hdSau(310, () => { hdRung(felt, 3, 180); hdNo('.pm-last .pc', { mau: HD_BUI, n: 7, luc: 48, to: 5, vong: false }); });
+  }
+  // Ha phom, gui bai hoac u: tung bo dap xuong ban
+  const ha = q => [...document.querySelectorAll(q ? `[data-ghe="${q}"] .pm-meld` : '.pm-me .pm-meld')];
+  if (fx.lay || g.u === p) {
+    ha(p).forEach((m, i) => { hdDen(m, hdDiem(...hdTam(p ? pmGhe(p) : [...cu.tay.values()][4] || pmGhe(0)), 90), { ms: 340, cho: 200 + i * 170, xoay: 40, cong: 50 }); hdSau(555 + i * 170, () => { window.sfx?.('meld'); hdNo(m, { n: 10, luc: 60 }); hdKim(m); hdRung(felt, 5, 180); }); });
+    if (g.u === p) hdSau(300, () => { hdChu('Ù!', felt, 'to'); hdNo(felt, { mau: HD_LUA, n: 30, luc: 170, to: 11 }); window.sfx?.('chop'); });
+  }
+}
 // Luu van; het van thi tra chip dung mot lan roi moi dien. Tra ve true neu van da xong
 function pmAfter(fx) {
   const g = w.live.phom, end = g.done && !g.paid;
   const back = g.winner === 0 ? pmPrize(g.bet) : 0;
   pmDue = 0;
   if (end) { g.paid = true; settle('phom', g.bet, back); } else save();
-  pmDraw(fx);
-  if (end) reveal(900, 'pm-end', back - g.bet, g.bet);
+  const cu = pmDo();
+  hdXong = null;
+  if (fx.deal) { hdDon(); if (!end && !hdTat() && g.turn) pmDue = Date.now() + 1800; }
+  pmDraw(fx); pmBay(g, fx, cu);
+  // Gop chip roi don ca ve ghe nhat
+  if (end) hdDien(1200, 'pm-end', back - g.bet, g.bet, () => pmGop(g, g.winner ? `[data-ghe="${g.winner}"] .pm-ava` : HD_VI));
+  else if (fx.deal && !hdTat()) { hdBoQua(() => { hdDon(); if (g.turn) { pmDue = Date.now() + 400; pmDraw(); } }); hdSau(1300, () => { hdXong = null; }); }
   return end;
 }
 PLAY.phom = () => { pmSel = null; pmDue = 0; pmDraw(); };

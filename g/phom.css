@@ -28,12 +28,6 @@ dialog.g-phom{width:min(96vw,720px)}
 .g-phom .pm-stock .pc{box-shadow:3px 3px 0 #7a0c2a,6px 6px 0 #5a0820;border-radius:8px}
 .g-phom .pm-last i{width:52px;height:73px;border:2px dashed #ffe27a88;border-radius:8px}
 .g-phom .pm-last.hot .pc{filter:drop-shadow(0 0 9px #ffd23e);animation:pm-glow .8s ease-in-out infinite}
-.g-phom .pm-fly{position:absolute;left:calc(50% - 26px);top:0;pointer-events:none;z-index:2;animation:pm-fly .55s ease-in forwards}
-.g-phom .pm-from0{--x:0px;--y:110px}
-.g-phom .pm-from1,.g-phom .pm-to1{--x:110px;--y:-110px}
-.g-phom .pm-from2,.g-phom .pm-to2{--x:0px;--y:-120px}
-.g-phom .pm-from3,.g-phom .pm-to3{--x:-110px;--y:-110px}
-.g-phom [class*="pm-from"] .pc{animation:pm-from .4s cubic-bezier(.2,.8,.3,1.2) both}
 .g-phom .pm-me{display:flex;flex-direction:column;align-items:center;gap:3px;min-height:36px;border-radius:14px;padding:2px}
 .g-phom .pm-me.on{background:#ffd23e1f}
 .g-phom .pm-hello{padding:26px 0;font-weight:800;color:#ffe9b0}
@@ -52,11 +46,6 @@ dialog.g-phom{width:min(96vw,720px)}
 .g-phom .pm-card.sel{transform:translateY(-9px) scale(1.07);outline:3px solid #fff;outline-offset:3px}
 .g-phom .pm-card.ate:after{content:'ĂN';position:absolute;right:-4px;top:-6px;z-index:1;padding:0 5px;border-radius:8px;background:#d3104a;border:1px solid #fff;font-size:11px;font-weight:800}
 .g-phom .pm-card.lock .pc{filter:brightness(.72)}
-.g-phom .pm-in{animation:pm-in .5s cubic-bezier(.2,.8,.3,1.2) both}
-.g-phom .busy.deal .pm-card{animation:deal .45s both}
-.g-phom .pm-pop .pm-meld{animation:pm-pop .6s cubic-bezier(.2,.8,.3,1.5) both}
-.g-phom .pm-pop .pm-meld:nth-child(2){animation-delay:.15s}
-.g-phom .pm-pop .pm-meld:nth-child(3){animation-delay:.3s}
 .g-phom .pm-info{font-size:13px;color:#e2d2ff;margin:2px 0}
 .g-phom .pm-info b{color:var(--gold);font-size:16px}
 .g-phom .pm-acts{gap:8px;flex-wrap:nowrap;margin:6px 0 8px}
@@ -70,13 +59,8 @@ dialog.g-phom{width:min(96vw,720px)}
   .g-phom .pm-mini{width:26px;height:36px;font-size:14px}
   .g-phom .pm-ava{width:64px;height:64px}.g-phom .pm-ava svg{width:54px;height:54px}
 }
-@keyframes pm-in{from{opacity:0;transform:translateY(-150px) scale(.6) rotate(-25deg)}}
-@keyframes pm-from{from{opacity:.3;transform:translate(var(--x),var(--y)) scale(.5) rotate(40deg)}}
-@keyframes pm-fly{to{transform:translate(var(--x),var(--y)) scale(.4) rotate(-30deg);opacity:0}}
-@keyframes pm-pop{from{opacity:0;transform:translateY(24px) scale(.3)}}
 @keyframes pm-bounce{50%{transform:translateY(-5px)}}
 @keyframes pm-glow{50%{transform:scale(1.04)}}
-.calm .g-phom .pm-fly{display:none}
 .g-phom .pm-stock .pc{margin-bottom:6px}
 .g-phom .pm-me:empty:before{content:"";}
 .g-phom .pm-me .pm-pile:empty:before{content:"Bài bạn đánh hiện ở đây";font-size:12px;line-height:30px;color:#c9f5e0aa}

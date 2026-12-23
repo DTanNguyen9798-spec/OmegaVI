@@ -123,12 +123,16 @@ const SL_GAME = {
   denlong: { name: 'Phố Đèn Lồng', cols: 5, rows: 3, w: SL_DL.w, round: slDlRound, start: 'Chọn mức rồi quay', hero: 'lan' },
   trungthu: { name: 'Đêm Trung Thu', cols: 6, rows: 5, w: SL_TT.w, round: slTtRound, start: 'Đủ 8 hình giống nhau là trúng', hero: 'hang' },
 };
+let slLuot = false; // nguoi choi da cham de bo qua phan dien
 let slId = 'denlong', slTok = 0, slBusy = false, slFast = false, slAuto = 0, slTimers = [], slCountT;
 const slLast = {};
 
-const slMs = ms => ms * (slFast ? .35 : 1);
-const slWait = ms => new Promise(ok => slTimers.push(setTimeout(ok, slMs(ms))));
-const slSfx = name => window.sfx?.(name);
+const slCho = new Set();
+const slMs = ms => slLuot ? 0 : ms * (slFast ? .35 : 1);
+const slWait = ms => new Promise(ok => { const xong = () => { slCho.delete(xong); ok(); }; slCho.add(xong); slTimers.push(setTimeout(xong, slMs(ms))); });
+const slSfx = name => slLuot || window.sfx?.(name);
+// Hieu ung them quanh khung; dang bo qua thi thoi
+const slHd = fn => { if (!slLuot && !still()) fn(); };
 const slEls = sel => Array.from(document.querySelectorAll(sel));
 const slCell = (c, r) => $(`sl-${c}-${r}`);
 const slRandGrid = g => { const keys = Object.keys(g.w).filter(k => k !== 'lixi' && k !== 'wild'); return Array.from({ length: g.cols }, () => Array.from({ length: g.rows }, () => keys[Math.floor(Math.random() * keys.length)])); };
@@ -174,7 +178,7 @@ function slControls() {
 }
 
 function slStopAll() {
-  slTok++; slBusy = false; slAuto = 0;
+  slTok++; slBusy = false; slAuto = 0; slLuot = false; slCho.clear(); hdDon();
   slTimers.forEach(t => { clearTimeout(t); clearInterval(t); }); slTimers = [];
   clearInterval(slCountT);
   slEls('.sl-big,.sl-banner').forEach(e => e.remove());
@@ -196,6 +200,8 @@ function slOpen(id) {
   $('slPay').innerHTML = slPaytable();
   onStake(() => { slControls(); $('slPay').innerHTML = slPaytable(); });
   $('act').onclick = () => { if (!slBusy) slSpin(); };
+  // Cham vao khung khi dang quay: hien ket qua ngay
+  $('slBoard').onclick = () => { if (!slBusy || slLuot) return; slLuot = true; hdDon(); [...slCho].forEach(f => f()); };
   $('slFast').onclick = () => { slFast = !slFast; slControls(); };
   $('slAuto').onclick = () => {
     if (slAuto) { slAuto = 0; return slControls(); }
@@ -209,6 +215,7 @@ function slOpen(id) {
 // Chot chip truoc, dien sau
 async function slSpin() {
   const id = slId, g = SL_GAME[id], bet = stake;
+  slLuot = false;
   if (!pay(bet)) { slAuto = 0; slControls(); return slMsg(need); }
   const res = g.round(bet), net = res.total - bet, tok = ++slTok;
   settle(id, bet, res.total);
@@ -221,14 +228,18 @@ async function slSpin() {
   if (still()) slShowStill(res);
   else {
     slSfx('chip');
+    hdChip(hdChon(), '#slBoard', { n: 3, ms: 260, nay: false }); hdNay($('act'), .9);
+    $('slBoard').classList.add('chay');
     await (id === 'denlong' ? slShowDl : slShowTt)(res, bet, tok);
     if (tok !== slTok) return;
+    $('slBoard').classList.remove('chay');
   }
+  slLuot = false;
   slSetWin(res.total);
   $('slChip').textContent = fmt(w.chip);
   slMsg(!res.total ? `Chưa trúng. ${outcome(net)}` : `Nhận ${fmt(res.total)}. ${outcome(net)}`);
   if (net >= bet * 8) { await slBigWin(res.total, bet, tok); if (tok !== slTok) return; }
-  else celebrate(net, bet);
+  else { celebrate(net, bet); if (net > 0) { hdNay('#slWin', 1.5); hdChip('#slBoard', '#slChip', { n: 8 }); } }
   slBusy = false;
   const broke = slAuto && w.chip < stake;
   if (broke) { slAuto = 0; slMsg(need); }
@@ -274,6 +285,7 @@ async function slReels(grid, tok) {
     grid[c].forEach((k, r) => slPut(c, r, k));
     col.querySelector('.sl-strip')?.remove();
     col.classList.remove('run'); col.classList.add('land');
+    slHd(() => { hdRung('.sl-frame', 4, 150); const o = hdO(col); hdNo(hdDiem(o.x + o.width / 2, o.y + o.height), { n: 6, luc: 40, to: 5, vong: false }); });
     slSfx('stop');
     await slWait(200);
   }
@@ -292,6 +304,7 @@ async function slShowDl(res, bet, tok) {
     if (tok !== slTok) return;
     if (s.win) {
       slDlMarks(s, party);
+      if (party) slHd(() => slEls('.sl-grid .sl-c.got').slice(0, 8).forEach((e, i) => { hdNo(e, { n: 6, luc: 48, to: 6, cho: i * 40, vong: false }); hdKim(e, i * 60); }));
       const parts = [];
       if (s.lines.length) parts.push(`${s.lines.length} dòng trúng`);
       if (s.scWin) parts.push(`${s.sc.length} lì xì`);
@@ -360,6 +373,7 @@ async function slShowTt(res, bet, tok) {
     if (tok !== slTok) return;
     s.grid.forEach((col, c) => col.forEach((k, r) => slAnim(slCell(c, r), win.has(k) ? 'boom' : '', 320)));
     slSfx('push');
+    slHd(() => { hdRung('.sl-frame', 5 + i * 2, 260); slEls('.sl-grid .sl-c.boom').slice(0, 14).forEach((e, j) => hdNo(e, { mau: party ? HD_VANG : HD_NUOC, n: 5, luc: 50, to: 6, cho: j * 12, vong: false })); });
     await slWait(340);
     if (tok !== slTok) return;
     const next = res.steps[i + 1].grid;

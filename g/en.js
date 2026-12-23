@@ -277,6 +277,9 @@ Qua đủ # sóng tự cập bến.|After # waves it docks by itself.
 Cập bến sau # sóng.|Docked after # waves.
 Sóng đánh lật thuyền.|A wave tipped the boat.
 Thắng lớn|Big win
+Xem thử|Preview
+Minh họa|Demo
+Chạm để tắt|Tap to close
 Thắng Lớn|Big Win
 Đại Thắng|Huge Win
 Siêu Thắng|Super Win
