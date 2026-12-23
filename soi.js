@@ -122,6 +122,7 @@ function soiVan(cu, moi, them, { bu, now, du, van, chinh }) {
   for (const [id, a] of Object.entries(cu.live)) {
     const b = moi.live[id];
     if (!mo(a) || a.dev || b?.dev) continue; // dev: van sap san o ban Dev, khong ghi lich su
+    if (bang(a, b)) continue; // khong doi gi (van do may chu giu thi trinh duyet chi co phan duoc thay, khong tinh lai duoc)
     const xong = them.filter(l => l[0] === id).length, sua = nd => ra.push(['van_do', `${id}: ${nd}`]);
     if (!isObj(b)) { sua('ván đang dở biến mất'); continue; }
     if (!xong && !(b.done && laLuoi(b) && !b.shots) && b.done) { sua('ván đang dở kết thúc mà không ghi lịch sử'); continue; }

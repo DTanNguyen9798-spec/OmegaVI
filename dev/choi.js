@@ -75,6 +75,64 @@
   motMuc('keno', 'knspin', () => ({ so: [...knPicks] }), (a, loi) => PLAY.keno(loi), () => knDien(knLast),
     (r, c) => { knLast = { balls: r.kq, hits: r.kq.filter(n => c.so.includes(n)).length, back: r.tra, bet: r.dat, k: c.so.length }; });
 
+  // ----- Tro nhieu buoc: may chu giu van, trinh duyet chi ve phan duoc thay -----
+  // chip: so phai co de bam; dien(g, r, truoc): g la van moi, truoc la van truoc buoc nay
+  async function buoc(tro, viec, them, chip, dien) {
+    if (dang) return;
+    if (w.chip < chip) return PLAY[tro](need);
+    const truoc = w.live[tro], cu = truoc && !truoc.done ? { van: truoc.van, buoc: truoc.buoc } : {};
+    dang = tro; khoa(tro);
+    let r;
+    try { r = await window.choiMayChu.dat(tro, { viec, ...(viec === 'mo' ? { tile: TILE.nay[tro] ?? null } : cu), ...them }); } finally { dang = ''; }
+    if (r.ok) { document.dispatchEvent(new CustomEvent('devVan', { detail: { tro, kb: r.kb } })); save(); }
+    if (!$('dlg').open || !$('dlg').classList.contains('g-' + tro)) return; // da roi tro: chip van dung, khong dien lai
+    if (!r.ok) return PLAY[tro](r.thieu ? need : r.error);
+    if (r.kq.lai) return PLAY[tro](); // van da doi o noi khac: ve lai theo may chu
+    dien(w.live[tro], r, truoc);
+  }
+  // Boc PLAY[tro]: thay cac nut bang lenh gui len may chu. Van do cu cua trinh duyet (khong co may) choi not nhu cu
+  function ganNhieu(tro, nuts) {
+    const goc = PLAY[tro];
+    PLAY[tro] = (...a) => {
+      goc(...a);
+      const g = w.live[tro];
+      if (!window.choiMayChu?.co() || (g && !g.done && !g.may)) return;
+      for (const [chon, lam] of nuts) document.querySelectorAll('#body ' + chon).forEach(b => { b.onclick = () => lam(b, w.live[tro]); });
+      khoa(tro);
+    };
+  }
+  const muc = () => hopCuoc(stake) ? stake : Infinity; // muc la: de may chu khoi phai tu choi
+  const moXd = () => {
+    const nut = document.querySelector('#body [data-stake][aria-pressed=true]')?.getBoundingClientRect();
+    return buoc('xidach', 'mo', { muc: stake }, muc(), (g, r) => g.done ? xiXong(0, r.tra, g.bet) : xiChia(nut));
+  };
+  ganNhieu('xidach', [
+    ['#deal', moXd],
+    ['#hit', () => buoc('xidach', 'rut', {}, 0, (g, r, t) => { if (g.done) return xiXong(t.me.length, r.tra, g.bet); PLAY.xidach(); xiBai({ me: t.me.length }); })],
+    ['#stand', () => buoc('xidach', 'dung', {}, 0, (g, r, t) => xiXong(t.me.length, r.tra, g.bet))],
+  ]);
+  const doan = viec => () => buoc('caothap', viec, {}, 0, (g, r, t) => { ctCu = t.c; ctDien(g.done ? 'sai' : 'dung'); });
+  ganNhieu('caothap', [
+    ['#start', () => buoc('caothap', 'mo', { muc: stake }, muc(), () => { ctCu = null; ctDien('mo'); })],
+    ['#hi', doan('cao')], ['#lo', doan('thap')],
+    ['#take', () => buoc('caothap', 'lay', {}, 0, (g, r) => ctDien('lay', r.tra))],
+  ]);
+  const hn = tai => () => {
+    const g = w.live.hainhip, on = g && !g.done, tu = hdO(hdChon()), cua = tai ? 'tai' : 'xiu';
+    return buoc('hainhip', on ? 'them' : 'mo', { muc: stake, cua }, muc(), (g2, r) => { if (!on) return hnNhip1(tu, tai); hnMoBai(r.tra, r.kq.tong); hdChip(tu, $(cua), { n: 3, ms: 300 }); });
+  };
+  ganNhieu('hainhip', [['#tai', hn(true)], ['#xiu', hn(false)], ['#open2', () => buoc('hainhip', 'xem', {}, 0, (g, r) => hnMoBai(r.tra, r.kq.tong))]]);
+  ganNhieu('thuyen', [
+    ['#sail', () => { const tu = hdO(hdChon()); return buoc('thuyen', 'mo', { muc: stake, lv: tvLv }, muc(), () => tvDien('mo', 0, tu)); }],
+    ['#next', () => buoc('thuyen', 'song', {}, 0, (g, r) => tvDien(!g.done ? 'qua' : g.sunk ? 'lat' : 'ben', r.tra))],
+    ['#take', () => buoc('thuyen', 'ben', {}, 0, (g, r) => tvDien('ben', r.tra))],
+  ]);
+  ganNhieu('khobau', [
+    ['#kbGo', () => { const tu = hdO(hdChon()); return buoc('khobau', 'mo', { muc: stake, n: kbN }, muc(), () => kbChia(tu)); }],
+    ['[data-kb]', b => buoc('khobau', 'lat', { i: +b.dataset.kb }, 0, g => kbLat(+b.dataset.kb, g.hit >= 0 ? 'trap' : g.done ? 'all' : 'gem'))],
+    ['#kbTake', () => buoc('khobau', 'lay', {}, 0, () => kbLay())],
+  ]);
+
   // Quay hinh: nut Quay va Tu quay deu goi slSpin / qySpin nen thay chinh hai ham do
   const quayHinh = (id, bet, k) => {
     const tok = k.moi(), thoi = loi => { if (tok !== k.tok()) return; k.ban(false); k.thoiTuQuay(); k.ve(); k.bao(loi); };

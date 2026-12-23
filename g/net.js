@@ -154,10 +154,13 @@
       // Cong chenh lech, khong ghi de: trong luc cho co the vua doi muc khac cua ban luu
       const net = r.tra - r.dat;
       ver = r.ver; w.chip += net;
-      const so = w.so?.[tro] || [0, 0, 0]; w.so = { ...w.so, [tro]: [so[0] + r.dat, so[1] + r.tra, so[2] + 1] }; // may chu da cong y nhu vay
+      // Tro nhieu buoc (kq.nhieu): van do la phan may chu cho thay; so van, lich su chi ghi khi van xong (tong: ca van da dat)
+      const n = r.kq?.nhieu ? r.kq : null, xong = !n || !!n.live?.done && !n.lai, tong = n ? n.tong : r.dat;
+      if (n) { if (n.live) w.live = { ...w.live, [tro]: n.live }; else if (w.live[tro]?.may) delete w.live[tro]; }
+      if (xong) { const so = w.so?.[tro] || [0, 0, 0]; w.so = { ...w.so, [tro]: [so[0] + tong, so[1] + r.tra, so[2] + 1] }; } // may chu da cong y nhu vay
       if (r.kb) w.devBu = (w.devBu || 0) + net;
-      else {
-        w.played++; w.log = [[tro, net], ...w.log].slice(0, 20);
+      else if (xong) {
+        w.played++; w.log = [[tro, r.tra - tong], ...w.log].slice(0, 20);
         skTien(w.prog, activePromos(), tro);
       }
       if (!dirty) sent = JSON.stringify(w); // ban luu da khop voi may chu, khoi gui lai
