@@ -1,0 +1,50 @@
+/* Ban Tai Xiu: hinh dung bang Blender (assets/generated/nguon/taixiu_ban.py). #dlg de thang cac luat chung o trong.css */
+#dlg.g-taixiu .cube{--loi:#cbbc9b}
+#dlg.g-taixiu .cube i{background:#d8ccb0 50%/101% 101%}
+#dlg.g-taixiu .cube i svg{visibility:hidden}
+#dlg.g-taixiu .cube i:before{background:#1c0c04}
+#dlg.g-taixiu .cube i:after{background:radial-gradient(circle at 24% 16%,#fff9,#fff2 18%,#0000 36%);box-shadow:inset 0 0 0 1px #fff3}
+.g-taixiu .cube i[data-n="1"]{background-image:url(../assets/generated/taixiu/lop/mat1.webp)!important}
+.g-taixiu .cube i[data-n="2"]{background-image:url(../assets/generated/taixiu/lop/mat2.webp)!important}
+.g-taixiu .cube i[data-n="3"]{background-image:url(../assets/generated/taixiu/lop/mat3.webp)!important}
+.g-taixiu .cube i[data-n="4"]{background-image:url(../assets/generated/taixiu/lop/mat4.webp)!important}
+.g-taixiu .cube i[data-n="5"]{background-image:url(../assets/generated/taixiu/lop/mat5.webp)!important}
+.g-taixiu .cube i[data-n="6"]{background-image:url(../assets/generated/taixiu/lop/mat6.webp)!important}
+
+/* dia va bat */
+#dlg.g-taixiu .table:has(>.cube):before{width:calc(var(--k)*204px);height:calc(var(--k)*204px);margin:calc(var(--k)*-102px);border:0;background:url(../assets/generated/taixiu/lop/dia.webp) 50%/100% 100% no-repeat;box-shadow:0 10px 26px #000c,0 0 34px #ffb84a2e}
+#dlg.g-taixiu .table:has(>.cube):after{width:calc(var(--k)*198px);height:calc(var(--k)*198px);margin:calc(var(--k)*-99px);border-width:3px}
+#dlg.g-taixiu .batup{width:calc(var(--k)*184px);height:calc(var(--k)*184px);margin:calc(var(--k)*-92px);background:url(../assets/generated/taixiu/lop/bat.webp) 50%/100% 100% no-repeat;box-shadow:0 18px 26px #000d}
+#dlg.g-taixiu .tong{min-width:62px;font-size:31px;line-height:46px;text-align:center;z-index:5}
+#dlg.g-taixiu .no .tong{animation:dn-tong .45s .08s cubic-bezier(.2,1.6,.4,1) both}
+
+/* hai the cua */
+#dlg.g-taixiu .txben{top:12px;bottom:12px;width:calc(50% - var(--k)*102px - 24px);border:20px solid #0000;border-image:url(../assets/generated/taixiu/lop/cuatai.webp) 60 fill/20px stretch;gap:2px;font-size:clamp(32px,5.4vw,70px)}
+#dlg.g-taixiu .txben.tai{left:12px}
+#dlg.g-taixiu .txben.xiu{right:12px;border-image-source:url(../assets/generated/taixiu/lop/cuaxiu.webp)}
+#dlg.g-taixiu .txben:after{font:700 14px/18px 'Baloo 2',sans-serif;letter-spacing:2px;color:#cfae72;text-shadow:0 1px 2px #000}
+#dlg.g-taixiu .txben.tai:after{content:'11 – 17'}
+#dlg.g-taixiu .txben.xiu:after{content:'4 – 10';color:#aebdc9}
+#dlg.g-taixiu .txben small{order:3;margin-top:4px}
+#dlg.g-taixiu .txben small:before{content:'';display:inline-block;width:20px;height:20px;margin:0 4px 0 -6px;vertical-align:-5px;background:url(../assets/generated/trong/lop/chipdo.webp) 50%/108%}
+#dlg.g-taixiu .txben small[data-muc="50"]:before{background-image:url(../assets/generated/trong/lop/chipxanh.webp)}
+#dlg.g-taixiu .txben small[data-muc="100"]:before{background-image:url(../assets/generated/trong/lop/chipluc.webp)}
+#dlg.g-taixiu .txben small[data-muc="500"]:before{background-image:url(../assets/generated/trong/lop/chiptim.webp)}
+#dlg.g-taixiu .no .txben.sang:before{animation:turn 7s .2s linear infinite}
+
+/* man doc: dia o tren, hai the cua nam duoi */
+@media (orientation:portrait) and (max-width:699px){
+  #dlg.g-taixiu .table:has(>.cube){--k:min(1.4,calc((100vw - 48px)/224px));min-height:calc(var(--k)*218px);margin:8px 0 164px}
+  #dlg.g-taixiu .txben{top:calc(100% + 12px);bottom:auto;height:142px;width:calc(50% - 4px);border-width:14px;border-image-width:14px;font-size:36px}
+  #dlg.g-taixiu .txben.tai{left:-2px}
+  #dlg.g-taixiu .txben.xiu{right:-2px}
+}
+
+/* man ngang thap (dien thoai xoay ngang) */
+@media (max-height:500px) and (orientation:landscape){
+  #dlg.g-taixiu .table:has(>.cube){--k:min(1.24,calc((100dvh - 40px)/250px))}
+  #dlg.g-taixiu .txben{top:8px;bottom:8px;width:calc(50% - var(--k)*102px - 10px);border-width:9px;border-image-width:9px;font-size:27px}
+  #dlg.g-taixiu .txben.tai{left:6px}
+  #dlg.g-taixiu .txben.xiu{right:6px}
+  #dlg.g-taixiu .txben:after{font-size:11px;letter-spacing:0;white-space:nowrap}
+}
