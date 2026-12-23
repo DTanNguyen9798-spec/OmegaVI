@@ -6,16 +6,16 @@ const LU_GAP = 180; // ms giua hai vien
 const LU_AIR = 24; // so vien toi da dang bay
 // m: he so, len: chieu dai, spd: toc do, n: so con moi dan, max: toi da tren man, wt: do hay xuat hien
 const LU_FISH = [
-  { id: 'com', name: 'Cá cơm', m: 2, len: 42, spd: 70, n: 5, max: 12, wt: 26 },
-  { id: 'he', name: 'Cá hề', m: 3, len: 52, spd: 58, n: 3, max: 8, wt: 20 },
-  { id: 'buom', name: 'Cá bướm', m: 5, len: 56, spd: 50, n: 2, max: 6, wt: 16 },
-  { id: 'noc', name: 'Cá nóc', m: 8, len: 68, spd: 36, n: 1, max: 4, wt: 12 },
-  { id: 'duoi', name: 'Cá đuối', m: 12, len: 100, spd: 40, n: 1, max: 3, wt: 8 },
-  { id: 'rua', name: 'Rùa biển', m: 20, len: 100, spd: 28, n: 1, max: 2, wt: 7 },
-  { id: 'muc', name: 'Mực ống', m: 30, len: 108, spd: 46, n: 1, max: 2, wt: 5 },
-  { id: 'kiem', name: 'Cá kiếm', m: 45, len: 140, spd: 84, n: 1, max: 1, wt: 4 },
-  { id: 'map', name: 'Cá mập', m: 70, len: 176, spd: 34, n: 1, max: 1, wt: 2 },
-  { id: 'rong', name: 'Rồng biển', m: 150, len: 112, spd: 38, n: 1, max: 1, wt: 0 },
+  { id: 'com', name: 'Cá cơm', m: 2, len: 54, spd: 70, n: 5, max: 12, wt: 26 },
+  { id: 'he', name: 'Cá hề', m: 3, len: 70, spd: 58, n: 3, max: 8, wt: 20 },
+  { id: 'buom', name: 'Cá bướm', m: 5, len: 76, spd: 50, n: 2, max: 6, wt: 16 },
+  { id: 'noc', name: 'Cá nóc', m: 8, len: 90, spd: 36, n: 1, max: 4, wt: 12 },
+  { id: 'duoi', name: 'Cá đuối', m: 12, len: 136, spd: 40, n: 1, max: 3, wt: 8 },
+  { id: 'rua', name: 'Rùa biển', m: 20, len: 132, spd: 28, n: 1, max: 2, wt: 7 },
+  { id: 'muc', name: 'Mực ống', m: 30, len: 140, spd: 46, n: 1, max: 2, wt: 5 },
+  { id: 'kiem', name: 'Cá kiếm', m: 45, len: 196, spd: 84, n: 1, max: 1, wt: 4 },
+  { id: 'map', name: 'Cá mập', m: 70, len: 250, spd: 34, n: 1, max: 1, wt: 2 },
+  { id: 'rong', name: 'Rồng biển', m: 150, len: 140, spd: 38, n: 1, max: 1, wt: 0 },
 ];
 
 // ===== Toan va ke toan chip =====
@@ -234,23 +234,32 @@ function luImg(draw, k, x = 0, y = 0) {
   return e;
 }
 // Manh ca 3D (dung tu hinh ve o tren); chua tai xong thi tam dung hinh ve
-const LU_ANH = {};
+// Hinh 3D: moi loai mot dai khung boi (assets/generated/ca/lop). Chua tai xong thi ve hinh ve tay.
+const LU_CA = {};
+const LU_NHIP = { com: 2.2, he: 1.6, buom: 1.4, noc: 1.2, duoi: .8, rua: .7, muc: 1, kiem: 1.5, map: 1, rong: .9 }; // nhip quay moi giay
 function luTai() {
-  if (typeof Image === 'undefined' || LU_ANH.com) return;
-  for (const { id } of LU_FISH) {
-    const a = LU_ART[id];
-    LU_ANH[id] = Object.fromEntries(['b', ...a.parts.map((_, i) => 'p' + i), ...(a.seg ? ['s'] : []), ...(a.tail ? ['t'] : [])].map(m => {
-      const i = new Image();
-      i.onload = () => { if (lu && lu.W) lu.sprites[id] = luSprite(id, LU_FISH.find(f => f.id === id).len * lu.s / 100 * lu.d); };
-      i.src = `assets/generated/trong/lop/lu${id}${m}.webp`;
-      return [m, i];
-    }));
+  if (typeof Image === 'undefined' || LU_CA.com) return;
+  for (const n of [...LU_FISH.map(f => f.id).filter(i => i !== 'rong'), 'rongdau', 'rongthan', 'rongduoi']) {
+    const i = new Image();
+    i.src = `assets/generated/ca/lop/${n}.webp`;
+    LU_CA[n] = i;
   }
 }
-const lu3d = (id, m, ve) => c => { const i = LU_ANH[id]?.[m]; i?.naturalWidth ? c.drawImage(i, -78, -78, 156, 156) : ve(c); };
+const LU_NEN = {};
+function luNen(n) {
+  if (typeof Image === 'undefined') return null;
+  if (!LU_NEN[n]) { const i = LU_NEN[n] = new Image(); i.onload = () => { if (lu && lu.W) lu.bg = luBackdrop(); }; i.src = `assets/generated/ca/lop/${n}.webp`; }
+  return LU_NEN[n].naturalWidth ? LU_NEN[n] : null;
+}
+const luCa = id => { const i = LU_CA[id === 'rong' ? 'rongdau' : id]; return i?.naturalWidth ? i : null; };
+// ve khung k cua dai anh, canh o vuong canh D, tam tai (0,0)
+function luKhung(c, i, k, D) {
+  const h = i.naturalHeight, n = Math.round(i.naturalWidth / h);
+  c.drawImage(i, (Math.floor(k * n) % n) * h, 0, h, h, -D / 2, -D / 2, D, D);
+}
 const luSprite = (id, k) => {
   const a = LU_ART[id];
-  return { body: luImg(lu3d(id, 'b', a.body), k), parts: a.parts.map((p, i) => ({ ...p, img: luImg(lu3d(id, 'p' + i, p.d), k) })), seg: a.seg && luImg(lu3d(id, 's', a.seg), k), tail: a.tail && luImg(lu3d(id, 't', a.tail), k) };
+  return { body: luImg(a.body, k), parts: a.parts.map(p => ({ ...p, img: luImg(p.d, k) })), seg: a.seg && luImg(a.seg, k), tail: a.tail && luImg(a.tail, k) };
 };
 // Anh nho cho bang he so
 function luThumb(f) {
@@ -258,15 +267,19 @@ function luThumb(f) {
   const e = document.createElement('canvas'); e.width = 112; e.height = 80;
   const c = e.getContext('2d'), a = LU_ART[f.id];
   const ve = () => {
-    c.setTransform(.7, 0, 0, .7, 58, 40); c.clearRect(-100, -100, 200, 200);
-    a.parts.forEach((p, i) => {
-      const one = () => { c.save(); c.translate(p.x, p.y); lu3d(f.id, 'p' + i, p.d)(c); c.restore(); };
+    const i = luCa(f.id);
+    c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, 112, 80);
+    if (i) { c.translate(56, 40); luKhung(c, i, 0, f.id === 'rong' ? 118 : 140); return; }
+    c.setTransform(.7, 0, 0, .7, 58, 40);
+    a.parts.forEach(p => {
+      const one = () => { c.save(); c.translate(p.x, p.y); p.d(c); c.restore(); };
       p.mirror ? luBoth(c, one) : one();
     });
-    lu3d(f.id, 'b', a.body)(c);
+    a.body(c);
   };
   ve();
-  for (const i of Object.values(LU_ANH[f.id] || {})) if (!i.complete) i.addEventListener('load', ve);
+  const i = LU_CA[f.id === 'rong' ? 'rongdau' : f.id];
+  if (i && !i.complete) i.addEventListener('load', ve);
   return e;
 }
 
@@ -420,6 +433,18 @@ function luBackdrop() {
   const e = document.createElement('canvas'), { W, H, d, s } = lu;
   e.width = W * d; e.height = H * d;
   const c = e.getContext('2d'); c.scale(d, d);
+  const anh = luNen(W > H ? 'nenngang' : 'nendoc');
+  lu.anhNen = !!anh;
+  if (anh) { // phu kin, giu day bien o mep duoi, them den mau hai ben
+    const k = Math.max(W / anh.naturalWidth, H / anh.naturalHeight), w2 = anh.naturalWidth * k, h2 = anh.naturalHeight * k;
+    c.drawImage(anh, (W - w2) / 2, H - h2, w2, h2);
+    c.globalCompositeOperation = 'lighter';
+    for (const [x, y, col] of [[0, .2, '#7a2cff'], [1, .35, '#c81e8c'], [0, .8, '#1e50ff'], [1, .85, '#14b450']]) {
+      const g = c.createRadialGradient(x * W, y * H, 0, x * W, y * H, Math.max(W, H) * .45);
+      g.addColorStop(0, col + '66'); g.addColorStop(1, col + '00'); c.fillStyle = g; c.fillRect(0, 0, W, H);
+    }
+    return e;
+  }
   const sea = c.createLinearGradient(0, 0, 0, H);
   sea.addColorStop(0, '#4fe0f0'); sea.addColorStop(.25, '#1488cc'); sea.addColorStop(.65, '#10438f'); sea.addColorStop(1, '#130a44');
   c.fillStyle = sea; c.fillRect(0, 0, W, H);
@@ -465,7 +490,43 @@ function luWeeds(c, T) {
     c.beginPath(); c.moveTo(bx, by); c.bezierCurveTo(bx - sway, by - h * .35, bx + sway * 1.4, by - h * .65, bx + sway, by - h); c.stroke();
   });
 }
+// Ca 3D: nhin ngang thi lat trai phai va chi nghieng nhe; duoi, rua nhin tu tren nen xoay theo huong boi
+function luFish3d(c, f, img) {
+  const sp = f.sp, k = sp.len * lu.s / 100, D = 156 * k, gone = f.dead / .8;
+  const nhip = f.t * LU_NHIP[sp.id] * (f.dead ? 3 : 1) + f.ph / 6;
+  c.save();
+  if (gone) c.globalAlpha = gone < .5 ? 1 : 2 - gone * 2;
+  if (sp.id === 'rong') {
+    const gap = 30 * lu.s / f.L;
+    for (let i = 9; i; i--) {
+      const u = f.u - i * gap, [x, y] = luPos(f, u), [nx, ny] = luPos(f, u + .004), sc = 1 - i * .055;
+      const im = LU_CA[i === 9 ? 'rongduoi' : 'rongthan'];
+      if (!im.naturalWidth) continue;
+      c.save(); c.translate(x, y); c.rotate(Math.atan2(ny - y, nx - x)); c.scale(sc, (Math.cos(f.a) < 0 ? -sc : sc) * (1 - gone)); luKhung(c, im, 0, D); c.restore();
+    }
+  }
+  c.translate(f.x, f.y);
+  const shake = f.hit > 0 || f.dead ? Math.sin(f.t * 30) * .16 : 0, spin = shake + gone * gone * 5;
+  if (sp.id === 'duoi' || sp.id === 'rua') c.rotate(f.a + spin);
+  else {
+    if (Math.cos(f.a) < 0) c.scale(-1, 1);
+    c.rotate((sp.id === 'rong' ? Math.atan2(Math.sin(f.a), Math.abs(Math.cos(f.a))) : luClamp(Math.sin(f.a), -.5, .5)) + spin);
+  }
+  const pulse = 1 - gone * .55, lac = still() ? 0 : Math.sin(f.t * LU_NHIP[sp.id] * 6.28 + f.ph);
+  c.translate(0, lac * 3 * k); c.rotate(lac * .07); c.scale(pulse, pulse);
+  if (sp.m >= 30) { // ca lon co hao quang vang
+    const g = c.createRadialGradient(0, 0, 0, 0, 0, 62 * k);
+    g.addColorStop(0, '#ffd23a66'); g.addColorStop(1, '#ffd23a00');
+    c.save(); c.globalCompositeOperation = 'lighter'; c.scale(1, .65); c.fillStyle = g; c.fillRect(-70 * k, -70 * k, 140 * k, 140 * k); c.restore();
+  }
+  luKhung(c, img, nhip, D);
+  if (f.hit > .15) { c.globalCompositeOperation = 'lighter'; c.globalAlpha = .3; luKhung(c, img, nhip, D); }
+  c.restore();
+  if (sp.m >= 30 && !f.dead) luText(c, `x${sp.m}`, f.x, f.y - 40 * k - 6, 13 + sp.m / 30, '#ffe27a');
+}
 function luFishDraw(c, f) {
+  const anh = luCa(f.sp.id);
+  if (anh) return luFish3d(c, f, anh);
   const sp = f.sp, img = lu.sprites[sp.id], a = LU_ART[sp.id];
   const dw = img.body.width / lu.d, dh = img.body.height / lu.d, k = sp.len * lu.s / 100;
   const put = i => c.drawImage(i, -dw / 2, -dh / 2, dw, dh);
@@ -511,8 +572,14 @@ function luNet(c, x, y, r, rot) {
 }
 function luCannon(c) {
   const g = luGun(), s = lu.s, col = { 1: '#2fd0ff', 5: '#2fe08a', 10: '#ffb400', 50: '#ff4d7a' }[luBet];
+  const anh = luNen('sung' + ({ 1: 1, 5: 2, 10: 3, 50: 4 }[luBet] || 1));
   c.save(); c.translate(g.x, g.y);
   luO(c, 0, 16 * s, 46 * s, 14 * s, '#12002e66');
+  if (anh) {
+    const D = 170 * s;
+    c.save(); c.rotate(lu.ang + Math.PI / 2); c.translate(0, lu.kick * 8 * s); c.drawImage(anh, -D / 2, -D / 2, D, D); c.restore();
+    luText(c, String(luBet), 0, 20 * s, 15 * s, '#fff'); c.restore(); return;
+  }
   c.save(); c.scale(s, s); c.rotate(lu.ang + Math.PI / 2);
   c.translate(0, lu.kick * 8);
   luP(c, 'M-12 6V-36L-20-52H20L12-36V6Z', luRg(c, '#fff6b8', '#d88a10', -6, -30, 46), 3);
@@ -534,7 +601,7 @@ function luDraw() {
   c.globalAlpha = .28 + .08 * Math.sin(t * .7); c.drawImage(lu.rays, Math.sin(t * .25) * 24, 0, W, H);
   c.globalAlpha = .14 + .08 * Math.sin(t * .9 + 2); c.drawImage(lu.rays, 40 - Math.sin(t * .18) * 40, 0, W * 1.1, H);
   c.restore();
-  luWeeds(c, t);
+  if (!lu.anhNen) luWeeds(c, t);
   if (!calm) {
     c.strokeStyle = '#ffffff88'; c.lineWidth = 1.2; c.beginPath();
     for (const b of lu.bubbles) {
@@ -629,7 +696,7 @@ PLAY.luoi = () => {
   luQuit();
   $('body').innerHTML = `<h2>Mẻ Lưới Đầy</h2>
     <div class="lu-hud"><span>Chip <b id="lu-chip"></b></span><span>Viên <b id="lu-shots"></b></span><span>Lãi lỗ <b id="lu-net"></b></span></div>
-    <div class="lu-stage"><canvas id="lu-cv" tabindex="0" role="application" aria-label="Vịnh cá. Chạm hoặc giữ để bắn lưới; phím mũi tên xoay súng, phím cách để bắn"></canvas><div class="msg" id="lu-msg" aria-live="polite"></div></div>
+    <div class="lu-stage"><canvas id="lu-cv" tabindex="0" role="application" aria-label="Vịnh cá. Chạm hoặc giữ để bắn lưới; phím mũi tên xoay súng, phím cách để bắn"></canvas><button type="button" class="lu-doi tru" data-doi="-1" aria-label="Giảm súng">−</button><button type="button" class="lu-doi cong" data-doi="1" aria-label="Tăng súng">+</button><div class="msg" id="lu-msg" aria-live="polite"></div></div>
     <div class="lu-bar"><div class="lu-bets" role="group" aria-label="Chip mỗi viên">${LU_BETS.map(b => `<button data-lu="${b}" aria-pressed="${b === luBet}">${b}</button>`).join('')}</div><button class="go" id="lu-haul">Kéo lưới</button></div>
     <details class="lu-help"><summary>Luật và hệ số</summary><div class="lu-pays">${LU_FISH.map(f => `<figure data-fish="${f.id}"><figcaption>${f.name}<b>x${f.m}</b></figcaption></figure>`).join('')}</div>
     <p class="rule">Chạm vào đâu súng bắn về đó, giữ tay để bắn liên tục. Mỗi viên tốn đúng mức đã chọn. Viên trúng cá có tỉ lệ bắt bằng 95,5% chia cho hệ số của cá; bắt được thì nhận mức đạn nhân hệ số. Trả về lý thuyết 95,5% trên mỗi viên trúng cá, không phụ thuộc người chơi hay các viên trước. Mỗi viên chỉ tính một con, lưới bung chỉ là hình. Đạn nảy tường, không trúng con nào thì được hoàn chip. Bấm Kéo lưới hoặc đóng trò để ghi mẻ vào lịch sử.</p></details>`;
@@ -653,6 +720,10 @@ PLAY.luoi = () => {
   document.querySelectorAll('[data-lu]').forEach(b => b.onclick = () => {
     luBet = +b.dataset.lu; luSay('');
     document.querySelectorAll('[data-lu]').forEach(x => x.setAttribute('aria-pressed', x === b));
+  });
+  document.querySelectorAll('[data-doi]').forEach(b => b.onclick = () => {
+    const i = LU_BETS.indexOf(luBet) + +b.dataset.doi;
+    if (LU_BETS[i] != null) document.querySelector(`[data-lu="${LU_BETS[i]}"]`).onclick();
   });
   $('lu-haul').onclick = () => {
     lu.shots = []; lu.hold = lu.key = false;

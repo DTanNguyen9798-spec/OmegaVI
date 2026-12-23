@@ -34,3 +34,7 @@ dialog.g-luoi{width:min(98vw,1120px);max-width:98vw;max-height:96dvh;padding:10p
   .g-luoi .lu-bets button{width:42px;height:42px}
   .g-luoi .lu-bar .go{min-height:40px;padding:5px 12px}
 }
+.g-luoi .lu-doi{position:absolute;bottom:8px;left:50%;z-index:2;width:52px;height:52px;padding:0;border-radius:50%;border:3px solid #ffd23e;font:800 30px/1 'Baloo 2',sans-serif;color:#fff;background:radial-gradient(circle at 50% 30%,#4fd8ff,#0a4aa8 70%,#062a66);box-shadow:0 0 0 2px #7a4a00,0 6px 12px #000a;text-shadow:0 2px 3px #000;touch-action:manipulation}
+.g-luoi .lu-doi.tru{margin-left:-122px}
+.g-luoi .lu-doi.cong{margin-left:70px}
+.g-luoi .lu-doi:active{transform:scale(.92)}
