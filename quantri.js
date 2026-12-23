@@ -13,9 +13,9 @@ const TOI_DA = 1e9;
 
 // Chip dang nam trong van chua xong: da tru khoi vi nhung chua vao so dat/tra
 function dangGiu(live) {
-  let t = 0;
+  let t = 0; const so = v => typeof v === 'number' && v || 0; // du lieu trinh duyet gui: doi tuong la khong duoc lam sap
   for (const g of Object.values(live || {})) if (g && typeof g === 'object' && !g.done) {
-    const n = Array.isArray(g.bets) ? g.bets.reduce((s, b) => s + (+b?.n || 0), 0) : 'airN' in g ? (+g.bet || 0) - (+g.back || 0) : +g.bet || 0;
+    const n = Array.isArray(g.bets) ? g.bets.reduce((s, b) => s + so(b?.n), 0) : 'airN' in g ? so(g.bet) - so(g.back) : so(g.bet);
     if (Number.isSafeInteger(n)) t += n;
   }
   return t;
@@ -255,18 +255,18 @@ function gan({ store, laDev, Err, GAMES, blank, day, cfg, setCfg, lim, reason, g
   function tongHop() {
     const o = {};
     for (const loai of ['nguoi', 'may']) {
-      const t = q('SELECT COUNT(*) n, COALESCE(SUM(chip), 0) chip, COALESCE(SUM(diem), 0) diem, COALESCE(SUM(cho), 0) cho, COALESCE(SUM(live), 0) live, COALESCE(SUM(so_chip), 0) so, COALESCE(SUM(so_diem), 0) sodiem, COALESCE(SUM(chip <> so_chip - cho - live OR diem <> so_diem), 0) nlech FROM so_du WHERE loai = ?').get(loai);
-      const ng = q("SELECT COALESCE(SUM(vao), 0) vao, COALESCE(SUM(ra), 0) ra FROM nguon_ngay WHERE loai = ? AND dv = 'chip'").get(loai), tr = q('SELECT COALESCE(SUM(dat), 0) dat, COALESCE(SUM(tra), 0) tra, COALESCE(SUM(van), 0) van FROM tro_ngay WHERE loai = ?').get(loai);
+      const t = q('SELECT COUNT(*) n, TOTAL(chip) chip, TOTAL(diem) diem, TOTAL(cho) cho, TOTAL(live) live, TOTAL(so_chip) so, TOTAL(so_diem) sodiem, TOTAL(chip <> so_chip - cho - live OR diem <> so_diem) nlech FROM so_du WHERE loai = ?').get(loai);
+      const ng = q("SELECT TOTAL(vao) vao, TOTAL(ra) ra FROM nguon_ngay WHERE loai = ? AND dv = 'chip'").get(loai), tr = q('SELECT TOTAL(dat) dat, TOTAL(tra) tra, TOTAL(van) van FROM tro_ngay WHERE loai = ?').get(loai);
       o[loai] = { ...t, ...ng, ...tr, lech: t.chip + t.cho + t.live - t.so, lechDiem: t.diem - t.sodiem, lechSo: t.so - (ng.vao - ng.ra + tr.tra - tr.dat) };
     }
     return o;
   }
-  const bcNguon = (tu, den) => q('SELECT loai, nguon, dv, SUM(vao) vao, SUM(ra) ra FROM nguon_ngay WHERE day BETWEEN ? AND ? GROUP BY loai, nguon, dv ORDER BY loai DESC, dv, vao DESC').all(tu, den);
-  const bcTro = (tu, den) => q('SELECT loai, tro, SUM(dat) dat, SUM(tra) tra, SUM(van) van FROM tro_ngay WHERE day BETWEEN ? AND ? GROUP BY loai, tro ORDER BY loai DESC, dat DESC').all(tu, den);
-  const bcNgay = (tu, den) => q(`SELECT day, loai, SUM(vao) vao, SUM(ra) ra, SUM(dat) dat, SUM(tra) tra, SUM(van) van FROM (SELECT day, loai, vao, ra, 0 dat, 0 tra, 0 van FROM nguon_ngay WHERE dv = 'chip' AND day BETWEEN ?1 AND ?2 UNION ALL SELECT day, loai, 0, 0, dat, tra, van FROM tro_ngay WHERE day BETWEEN ?1 AND ?2) GROUP BY day, loai ORDER BY day DESC, loai DESC`).all(tu, den);
-  const bcNguoi = (tu, den, loai, n, tuDong) => q(`SELECT p.id, p.name, p.loai, s.chip, t.dat, t.tra, t.van, COALESCE((SELECT SUM(vao) FROM nguon_nguoi g WHERE g.pid = p.id AND g.dv = 'chip' AND g.nguon <> 'dau' AND g.day BETWEEN ?1 AND ?2), 0) nhan
-    FROM (SELECT pid, SUM(dat) dat, SUM(tra) tra, SUM(van) van FROM tro_nguoi WHERE day BETWEEN ?1 AND ?2 GROUP BY pid) t JOIN players p ON p.id = t.pid JOIN so_du s ON s.pid = t.pid WHERE p.loai = ?3 ORDER BY t.dat - t.tra DESC, p.id LIMIT ?4 OFFSET ?5`).all(tu, den, loai, n, tuDong);
-  const bcQc = (tu, den) => { qcDon(); return q('SELECT x.id, x.ten, x.vitri, x.cach, x.gia, x.bat, SUM(n.hien) hien, SUM(n.bam) bam, SUM(n.tien) tien FROM qc_ngay n JOIN qc x ON x.id = n.qc WHERE n.day BETWEEN ? AND ? GROUP BY x.id ORDER BY tien DESC, x.id').all(tu, den); };
+  const bcNguon = (tu, den) => q('SELECT loai, nguon, dv, TOTAL(vao) vao, TOTAL(ra) ra FROM nguon_ngay WHERE day BETWEEN ? AND ? GROUP BY loai, nguon, dv ORDER BY loai DESC, dv, vao DESC').all(tu, den);
+  const bcTro = (tu, den) => q('SELECT loai, tro, TOTAL(dat) dat, TOTAL(tra) tra, TOTAL(van) van FROM tro_ngay WHERE day BETWEEN ? AND ? GROUP BY loai, tro ORDER BY loai DESC, dat DESC').all(tu, den);
+  const bcNgay = (tu, den) => q(`SELECT day, loai, TOTAL(vao) vao, TOTAL(ra) ra, TOTAL(dat) dat, TOTAL(tra) tra, TOTAL(van) van FROM (SELECT day, loai, vao, ra, 0 dat, 0 tra, 0 van FROM nguon_ngay WHERE dv = 'chip' AND day BETWEEN ?1 AND ?2 UNION ALL SELECT day, loai, 0, 0, dat, tra, van FROM tro_ngay WHERE day BETWEEN ?1 AND ?2) GROUP BY day, loai ORDER BY day DESC, loai DESC`).all(tu, den);
+  const bcNguoi = (tu, den, loai, n, tuDong) => q(`SELECT p.id, p.name, p.loai, s.chip, t.dat, t.tra, t.van, COALESCE((SELECT TOTAL(vao) FROM nguon_nguoi g WHERE g.pid = p.id AND g.dv = 'chip' AND g.nguon <> 'dau' AND g.day BETWEEN ?1 AND ?2), 0) nhan
+    FROM (SELECT pid, TOTAL(dat) dat, TOTAL(tra) tra, TOTAL(van) van FROM tro_nguoi WHERE day BETWEEN ?1 AND ?2 GROUP BY pid) t JOIN players p ON p.id = t.pid JOIN so_du s ON s.pid = t.pid WHERE p.loai = ?3 ORDER BY t.dat - t.tra DESC, p.id LIMIT ?4 OFFSET ?5`).all(tu, den, loai, n, tuDong);
+  const bcQc = (tu, den) => { qcDon(); return q('SELECT x.id, x.ten, x.vitri, x.cach, x.gia, x.bat, TOTAL(n.hien) hien, TOTAL(n.bam) bam, TOTAL(n.tien) tien FROM qc_ngay n JOIN qc x ON x.id = n.qc WHERE n.day BETWEEN ? AND ? GROUP BY x.id ORDER BY tien DESC, x.id').all(tu, den); };
   const LOAI = { nguoi: 'Người thật', may: 'Máy' };
   const o = v => { let s = String(v ?? ''); if (typeof v === 'string' && /^[=+\-@\t\r]/.test(s)) s = "'" + s; return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
   const CSV = {
@@ -317,7 +317,7 @@ function gan({ store, laDev, Err, GAMES, blank, day, cfg, setCfg, lim, reason, g
     // Moi nguoi xem tinh toi da mot lan hien moi 30 phut va mot lan bam moi gio cho moi quang cao. Dau nhan nguoi xem chi nam trong bo nho, da bam voi muoi ngau nhien
     'POST /api/qc/dem': pub(1024, c => {
       lim.take(`qc:${c.ip}`, 3000, 600000);
-      const { hien = [], bam = [], skXem = [], skBam = [] } = c.body; if (![hien, bam, skXem, skBam].every(l => Array.isArray(l) && l.length <= 40)) bad('Dữ liệu không hợp lệ');
+      const { hien = [], bam = [], skXem = [], skBam = [] } = c.body; if (![hien, bam, skXem, skBam].every(l => Array.isArray(l) && l.length <= 40 && l.every(x => typeof x === 'number' || typeof x === 'string'))) bad('Dữ liệu không hợp lệ');
       const mo = new Set([...qcMo().map(x => x.id), ...cfg().promos.filter(x => x.on).map(x => 'sk:' + x.id)]), sk = l => l.map(x => 'sk:' + x), ai = crypto.createHmac('sha256', muoi).update(`${playerOf(c)?.id ?? `${c.ip}|${c.req.headers['user-agent']}`}`).digest('base64url').slice(0, 16), n = Date.now(); let k = 0;
       for (const [l, i, lau] of [[hien, 0, 18e5], [bam, 1, 36e5], [sk(skXem), 0, 18e5], [sk(skBam), 1, 36e5]]) for (const id of new Set(l)) {
         const d = `${i}|${id}|${ai}`; if (!mo.has(id) || thay.get(d) > n || thay.size > 2e5) continue;
@@ -340,12 +340,12 @@ function gan({ store, laDev, Err, GAMES, blank, day, cfg, setCfg, lim, reason, g
       const p = getPlayer(Number(c.query.get('id'))), s = q('SELECT * FROM so_du WHERE pid = ?').get(p.id), w = JSON.parse(p.w);
       return { loai: p.loai, tuchoi: p.loai === 'may' ? !!q('SELECT bat FROM may WHERE pid = ?').get(p.id)?.bat : undefined, cho: s.cho, live: s.live, lech: s.chip + s.cho + s.live - s.so_chip, lechDiem: s.diem - s.so_diem, tui: w.tui || {},
         so: q('SELECT at, ai, viec, dv, so, truoc, sau, lydo FROM so_chinh WHERE pid = ? ORDER BY id DESC LIMIT 30').all(p.id),
-        nguon: q('SELECT nguon, dv, SUM(vao) vao, SUM(ra) ra FROM nguon_nguoi WHERE pid = ? GROUP BY nguon, dv ORDER BY dv, vao DESC').all(p.id).map(x => ({ ...x, nguon: NGUON[x.nguon] })),
-        tro: q('SELECT tro, SUM(dat) dat, SUM(tra) tra, SUM(van) van FROM tro_nguoi WHERE pid = ? GROUP BY tro ORDER BY dat DESC LIMIT 30').all(p.id) };
+        nguon: q('SELECT nguon, dv, TOTAL(vao) vao, TOTAL(ra) ra FROM nguon_nguoi WHERE pid = ? GROUP BY nguon, dv ORDER BY dv, vao DESC').all(p.id).map(x => ({ ...x, nguon: NGUON[x.nguon] })),
+        tro: q('SELECT tro, TOTAL(dat) dat, TOTAL(tra) tra, TOTAL(van) van FROM tro_nguoi WHERE pid = ? GROUP BY tro ORDER BY dat DESC LIMIT 30').all(p.id) };
     }),
     'POST /api/admin/qt/chinh': admin(c => {
       const lydo = reason(c), { id, viec, dv, so } = c.body;
-      if (!['cong', 'tru', 'dat'].includes(viec) || !Object.hasOwn(DV, dv ?? '')) bad('Dữ liệu không hợp lệ'); soNguyen(so, viec === 'dat' ? 0 : 1);
+      if (!['cong', 'tru', 'dat'].includes(viec) || typeof dv !== 'string' || !Object.hasOwn(DV, dv)) bad('Dữ liệu không hợp lệ'); soNguyen(so, viec === 'dat' ? 0 : 1);
       return motLan(c, 'chinh', [id, viec, dv, so], (key, ai) => {
         const p = getPlayer(id), t = co(JSON.parse(p.w), dv), kem = viec === 'cong' ? so : viec === 'tru' ? -so : so - t;
         if (!kem) bad(`Tài khoản đang có đúng ${vi(so)} ${DV[dv]} rồi.`);
@@ -355,7 +355,7 @@ function gan({ store, laDev, Err, GAMES, blank, day, cfg, setCfg, lim, reason, g
       });
     }),
     'POST /api/admin/qt/chuyen': admin(c => {
-      const lydo = reason(c), { tu, den, dv, so } = c.body; if (!Object.hasOwn(DV, dv ?? '')) bad('Dữ liệu không hợp lệ'); soNguyen(so, 1);
+      const lydo = reason(c), { tu, den, dv, so } = c.body; if (typeof dv !== 'string' || !Object.hasOwn(DV, dv)) bad('Dữ liệu không hợp lệ'); soNguyen(so, 1);
       return motLan(c, 'chuyen', [tu, den, dv, so], (key, ai) => {
         if (tu === den) bad('Chọn hai tài khoản khác nhau.');
         const a = getPlayer(tu), b = getPlayer(den), x = apVi(a, 'chuyendi', 'chuyen', dv, -so, { ai, lydo, kia: b.id, key }), y = apVi(b, 'chuyenden', 'chuyen', dv, so, { ai, lydo, kia: a.id, key });
@@ -398,7 +398,7 @@ function gan({ store, laDev, Err, GAMES, blank, day, cfg, setCfg, lim, reason, g
     // ----- Tai khoan may -----
     'GET /api/admin/qt/may': admin(c => {
       const t = Math.max(0, Math.min(1e6, parseInt(c.query.get('trang')) || 0)), l = q('SELECT p.id, p.name, p.locked, p.seen, m.bat, s.chip, s.van FROM may m JOIN players p ON p.id = m.pid JOIN so_du s ON s.pid = m.pid ORDER BY p.id DESC LIMIT 31 OFFSET ?').all(t * 30);
-      return { cai: caiMay(), loi: loiMay, dev: laDev, ...q("SELECT COUNT(*) n, COALESCE(SUM(m.bat), 0) bat, COALESCE(SUM(s.chip < 10), 0) het, COALESCE(SUM(s.chip), 0) chip FROM may m JOIN so_du s ON s.pid = m.pid").get(), more: l.length > 30, list: l.slice(0, 30) };
+      return { cai: caiMay(), loi: loiMay, dev: laDev, ...q("SELECT COUNT(*) n, TOTAL(m.bat) bat, TOTAL(s.chip < 10) het, TOTAL(s.chip) chip FROM may m JOIN so_du s ON s.pid = m.pid").get(), more: l.length > 30, list: l.slice(0, 30) };
     }),
     'POST /api/admin/qt/may/tao': admin(c => {
       const { n, chip } = c.body; if (!Number.isInteger(n) || n < 1 || n > 200) bad('Mỗi lần tạo từ 1 đến 200 tài khoản máy.'); soNguyen(chip, 0, 1e7);
@@ -432,7 +432,7 @@ function gan({ store, laDev, Err, GAMES, blank, day, cfg, setCfg, lim, reason, g
     }),
 
     // ----- Quang cao -----
-    'GET /api/admin/qt/qc': admin(() => { qcDon(); return { vitri: VI_TRI, cach: CACH, list: q('SELECT x.*, COALESCE(SUM(n.hien), 0) hien, COALESCE(SUM(n.bam), 0) bam, COALESCE(SUM(n.tien), 0) tien FROM qc x LEFT JOIN qc_ngay n ON n.qc = x.id GROUP BY x.id ORDER BY x.vitri, x.thutu, x.id').all().map(x => ({ ...x, chay: qcChay(x) })) }; }),
+    'GET /api/admin/qt/qc': admin(() => { qcDon(); return { vitri: VI_TRI, cach: CACH, list: q('SELECT x.*, TOTAL(n.hien) hien, TOTAL(n.bam) bam, TOTAL(n.tien) tien FROM qc x LEFT JOIN qc_ngay n ON n.qc = x.id GROUP BY x.id ORDER BY x.vitri, x.thutu, x.id').all().map(x => ({ ...x, chay: qcChay(x) })) }; }),
     'POST /api/admin/qt/qc/hinh': admin(c => {
       const s = c.body.data; if (typeof s !== 'string' || !/^[A-Za-z0-9+/]+={0,2}$/.test(s)) bad('Hình không hợp lệ.');
       const b = Buffer.from(s, 'base64'), h = docHinh(b); if (b.length > 400 * 1024) bad('Hình tối đa 400 KB.'); if (!h) bad('Chỉ nhận hình PNG, JPG hoặc WebP.');
@@ -450,9 +450,9 @@ function gan({ store, laDev, Err, GAMES, blank, day, cfg, setCfg, lim, reason, g
     // ----- Su kien: so lieu theo doi. Tao, sua, xoa dung duong /api/admin/promo co san -----
     'GET /api/admin/qt/sukien': admin(() => {
       qcDon(); const o = {}, lay = id => o[id] ||= { xem: 0, bam: 0, nguoi: 0, luot: 0, chip: 0, point: 0, spin: 0 };
-      for (const x of q('SELECT promo, SUM(xem) xem, SUM(bam) bam FROM sk_ngay GROUP BY promo').all()) Object.assign(lay(x.promo), { xem: x.xem, bam: x.bam });
+      for (const x of q('SELECT promo, TOTAL(xem) xem, TOTAL(bam) bam FROM sk_ngay GROUP BY promo').all()) Object.assign(lay(x.promo), { xem: x.xem, bam: x.bam });
       for (const x of q('SELECT promo, COUNT(*) luot, COUNT(DISTINCT pid) nguoi FROM claims GROUP BY promo').all()) Object.assign(lay(x.promo), { luot: x.luot, nguoi: x.nguoi });
-      for (const x of q('SELECT promo, reward, SUM(amount) n FROM sk_nhan GROUP BY promo, reward').all()) lay(x.promo)[x.reward] = x.n;
+      for (const x of q('SELECT promo, reward, TOTAL(amount) n FROM sk_nhan GROUP BY promo, reward').all()) lay(x.promo)[x.reward] = x.n;
       return { so: o };
     }),
     'GET /api/admin/qt/sukien/nhan': admin(c => {
