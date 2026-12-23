@@ -261,6 +261,7 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
       lim.take(`r:${c.ip}`, LIM.register, 3600000);
       const key = name.toLowerCase(), taken = () => { if (q('SELECT 1 FROM players WHERE key = ?').get(key)) throw new Err(409, 'Tên này đã có người dùng.'); };
       taken();
+      if (dev?.kiemDangKy) try { dev.kiemDangKy(c); } catch (e) { lim.refund(`r:${c.ip}`); throw e; }
       const salt = crypto.randomBytes(16), hash = await hashPass(pass, salt);
       return tx(() => {
         taken();
@@ -383,7 +384,7 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
   Object.assign(routes, casino.routes({ pub, player }));
   const qt = require('./quantri.js').gan({ store, laDev: q('PRAGMA application_id').get().application_id === DAU_DEV, Err, GAMES, blank, day, cfg, setCfg, lim, reason, getPlayer, mine, putW, full, player, pub, playerOf });
   Object.assign(routes, qt.routes);
-  if (dev) { Object.assign(routes, dev.routes({ store, pub, player, playerOf, mine, putW, countPlays, publicCfg, startSession, chot: qt.luu })); qt.noiDev(); }
+  if (dev) { Object.assign(routes, dev.routes({ store, pub, player, playerOf, mine, putW, countPlays, publicCfg, startSession, lim, chot: qt.luu })); qt.noiDev(); }
 
   // --- HTTP ---
   // Chan DNS rebinding: chi nhan localhost, dia chi IP, hoac ten mien khai trong TEN_MIEN
