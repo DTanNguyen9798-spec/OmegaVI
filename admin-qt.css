@@ -38,14 +38,54 @@ dialog.rong{width:min(96vw,860px)}
 .xem b{color:#fff}
 tr.doi td:first-child{box-shadow:inset 4px 0 var(--gold)}
 .thanhluu{position:sticky;bottom:0;z-index:1;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:12px;padding:10px 14px;border:2px solid var(--gold);border-radius:16px;background:#2a1170}
-.bieudo{position:relative;background:#1a0745;border:2px solid var(--line);border-radius:16px;padding:12px 14px}
-.bieudo svg{display:block;width:100%;height:auto;overflow:visible}
-.bieudo text{fill:#d9c8ff;font:500 12px 'Baloo 2',sans-serif}
-.chugiai{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:6px;font-size:14px}
-.chugiai i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px}
-.meo{position:absolute;pointer-events:none;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:#12063c;font-size:14px;white-space:nowrap;box-shadow:0 4px 14px #000a}
-.cot:hover,.cot:focus{fill:#ffffff1c;outline:0}
-.cot{fill:transparent}
+/* Trang Bao cao (admin-bc.js) */
+.bc-loc{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-bottom:10px}
+.bc-nhom{display:flex;gap:4px;padding:4px;border:2px solid var(--line);border-radius:18px;background:#1a0745}
+.bc-nhom button{border-color:transparent;background:none;padding:2px 12px;white-space:nowrap}
+.bc-nhom [aria-pressed=true]{background:var(--metal);color:var(--ink)}
+.bc .bc-sat{margin:0 0 10px}
+.bc-canh{margin:0 0 12px;padding:10px 14px;border:2px dashed #ffd23e;border-radius:12px;background:#4a3200a0}
+.bc-canh b{color:#ffd23e;margin-right:8px}
+.bc-gl{display:inline-block;margin-left:8px;padding:0 7px;border:1px dashed #ffd23e;border-radius:8px;color:#ffd23e;font-size:12px;font-weight:700}
+.bc-the{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:6px}
+.bc-the b{display:block;font-size:28px;white-space:nowrap}
+.bc-the b.am{color:var(--red)}
+.bc-the small{display:block;color:var(--soft);font-size:13px;line-height:1.3}
+.bc-hai{margin-bottom:12px;align-items:start;grid-template-columns:repeat(2,minmax(0,1fr))}
+.bc-bd{min-width:0;margin:0;padding:12px;border:2px solid var(--line);border-radius:16px;background:#1a0745}
+.bc-bd figcaption{margin-bottom:6px}
+.bc-bd figcaption small{display:block;color:var(--soft);font-size:13px}
+.bc-ve{position:relative;width:100%;min-width:0;height:210px;touch-action:pan-y}
+.bc-ve svg{display:block;max-width:100%;overflow:visible}
+.bc-ve text{fill:#d9c8ff;font:500 12px 'Baloo 2',sans-serif}
+.bc-bd .empty{padding:12px 0}
+.chugiai{display:flex;flex-wrap:wrap;gap:4px 14px;margin-bottom:6px;font-size:14px}
+.chugiai i,.meo i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px}
+.chugiai i.net{height:0;border-radius:0;border-top:3px dashed;vertical-align:middle;width:16px}
+.meo{position:absolute;top:8px;z-index:1;pointer-events:none;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:#12063cf2;font-size:13px;white-space:nowrap;box-shadow:0 4px 14px #000a}
+.bc-ngang,.bc-ti{list-style:none}
+.bc-ngang li,.bc-ti li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:4px 0;font-size:14px}
+.bc-ngang i{grid-column:1/-1;height:9px;border-radius:0 4px 4px 0;background:#3987e5}
+.bc-ti small{color:var(--soft);font-weight:500}
+.bc-ray{grid-column:1/-1;position:relative;height:10px;margin:0 6px;background:linear-gradient(var(--line),var(--line)) center/100% 2px no-repeat}
+.bc-ray s{position:absolute;top:-2px;width:3px;height:14px;margin-left:-1px;background:#d9c8ff}
+.bc-ray em{position:absolute;top:0;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:#c98500;box-shadow:0 0 0 2px #1a0745}
+.bc h4{margin:0 0 6px}
+.bc-hai>div{min-width:0}
+.bc-cuon{max-height:430px;overflow:auto}
+.bc-t{font-size:14px}
+.bc-t th,.bc-t td{padding:7px 9px}
+.bc-t th{position:sticky;top:0;z-index:1;background:#2a1170}
+.bc-t td:first-child,.bc-t th:first-child{position:sticky;left:0;background:#1a0745}
+.bc-t th:first-child{z-index:2;background:#2a1170}
+.bc-t button{min-height:32px;margin:0;padding:0 10px}
+.bc-t button.bc-ten{border:0;background:none;padding:0;color:var(--gold);text-decoration:underline;text-align:left}
+.bc-phi .loc{margin-top:10px}
+.bc-phi .check{flex:none;min-height:42px}
+.bc .dauh button{min-height:36px}
+@media(max-width:1000px){.bc-the{grid-template-columns:repeat(2,minmax(0,1fr))}.bc-hai{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.bc-nhom{width:100%}.bc-nhom button{flex:1;padding:2px 4px;font-size:15px}.bc-the{gap:8px}.bc-the .card{padding:10px 12px}.bc-the b{font-size:23px}.bc-t thead{display:table-header-group}.bc-t td:first-child{max-width:130px}}
+
 .anhqc{display:block;width:100%;max-height:170px;object-fit:contain;border-radius:10px;background:#0006}
 .dsqc{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
 .dsqc .khoi{display:flex;flex-direction:column;gap:8px}

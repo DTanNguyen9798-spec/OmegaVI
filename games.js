@@ -266,6 +266,8 @@ PLAY.taixiu = (dice = [1, 2, 3], msg = 'Chọn Tài hoặc Xỉu', kq = null) =>
 
 let bets = {};
 const bcHe = n => window.tile?.('baucua')?.[n] ?? n + 1; // ra n con thi nhan lai may lan
+// Hoan tra trung binh tren 216 kha nang; khi quan tri doi muc thi g/tile.js tu ghi dong rieng
+const bcHoan = () => window.tile?.('baucua') ? '' : ` Hoàn trả trung bình khoảng ${((75 * bcHe(1) + 15 * bcHe(2) + bcHe(3)) / 216 * 100).toFixed(1).replace('.', ',')}%.`;
 // cu: chip da dat o van vua xong, hien trong luc lac roi doi thanh so chip tra ve
 PLAY.baucua = (res = ['bau', 'cua', 'ca'], msg = 'Chạm vào con vật để đặt', out = [], cu = {}) => {
   const total = Object.values(bets).reduce((a, b) => a + b, 0);
@@ -273,7 +275,7 @@ PLAY.baucua = (res = ['bau', 'cua', 'ca'], msg = 'Chạm vào con vật để đ
   const nho = k => cu[k] ? `<small class="luc">${fmt(cu[k])}</small><small class="tra" ${so(k) ? 'data-coc' : ''}>${so(k) ? '+' + fmt(+(cu[k] * bcHe(so(k))).toFixed(2)) : ''}</small>` : `<small>${bets[k] ? fmt(bets[k]) : ''}</small>`;
   $('body').innerHTML = `<h2>Bầu Cua</h2>${balance()}<div class="table xx">${res.map(bcCube).join('')}<i class="batup" aria-hidden="true"></i></div><p class="msg">${msg}</p>
     <div class="bc">${Object.keys(BC).map(k => `<button data-bc="${k}" class="${bets[k] ? 'on' : ''} ${out.includes(k) ? 'hit' : ''}">${bcIcon(k)}${BC[k][0]}${nho(k)}</button>`).join('')}</div>${chipsRow()}
-    <div class="acts"><button class="go" id="shake" ${total ? '' : 'disabled'}>Lắc (${fmt(total)})</button><button class="go alt" id="clear" ${total ? '' : 'disabled'}>Xóa đặt</button></div><p class="rule">Ra 1, 2, 3 con thì ăn 1, 2, 3 lần tiền đặt.</p>`;
+    <div class="acts"><button class="go" id="shake" ${total ? '' : 'disabled'}>Lắc (${fmt(total)})</button><button class="go alt" id="clear" ${total ? '' : 'disabled'}>Xóa đặt</button></div><p class="rule">Ra 1, 2, 3 con thì ăn 1, 2, 3 lần tiền đặt.${bcHoan()}</p>`;
   onStake(() => PLAY.baucua(res, msg));
   document.querySelectorAll('[data-bc]').forEach(b => b.onclick = () => {
     if (total + stake > w.chip) return PLAY.baucua(res, need);

@@ -6,6 +6,23 @@
   const doc = (k, md) => { try { return JSON.parse(localStorage.getItem(k)) ?? md; } catch { return md; } };
   const ghi = (k, v) => localStorage.setItem(k, JSON.stringify(v));
 
+  // ===== Nhat ky theo ngay, gio cua nguoi that tren trinh duyet nay (cho trang Bao cao) =====
+  // Vi chi giu tong dat/tra/van tung tro: ghi phan tang them vao gio dang chay. Van truoc lan mo dau tien khong biet ngay nen bo qua
+  const BCK = 'omegavi_bc';
+  function ghiVan() {
+    const so = doc(VI, {}).so || {}, k = doc(BCK, null);
+    if (!k) return ghi(BCK, { dau: day(), so, dong: [] });
+    const d = day(), gio = new Date().getHours(); let doi = false;
+    for (const [tro, x] of Object.entries(so)) {
+      const [dat, tra, van] = x.map((n, i) => n - (k.so[tro]?.[i] || 0));
+      if (!(dat || tra || van) || dat < 0 || tra < 0 || van < 0) continue;
+      let h = k.dong.findLast(r => r.day === d && r.gio === gio && r.tro === tro);
+      if (!h) k.dong.push(h = { day: d, gio, tro, dat: 0, tra: 0, van: 0 });
+      h.dat += dat; h.tra += tra; h.van += van; doi = true;
+    }
+    if (doi || JSON.stringify(so) !== JSON.stringify(k.so)) ghi(BCK, { dau: k.dau, so, dong: k.dong.slice(-5000) });
+  }
+
   // ===== Trang choi =====
   if (!document.getElementById('side')) {
     if (typeof TILE === 'object') window.QT_TILE = TILE; // trang quan tri can bang ti le tinh tu chinh ma cac tro
@@ -18,6 +35,7 @@
       save(); lobby();
     };
     addEventListener('storage', e => { if (e.key === VI) qtNapVi(); });
+    ghiVan(); setInterval(ghiVan, 3000); addEventListener('pagehide', ghiVan);
 
     const css = document.createElement('style');
     css.textContent = `#qtNut{position:fixed;right:0;top:46%;z-index:5;writing-mode:vertical-rl;padding:12px 7px;min-width:34px;min-height:96px;border:2px solid #fff3b0;border-right:0;border-radius:12px 0 0 12px;background:#ffd23e;color:#2a0a4a;font:800 15px 'Baloo 2',system-ui,sans-serif;cursor:pointer}
@@ -89,7 +107,40 @@
   function kiemMuc(id, m) { if (!TI().TRO[id]) bad('Trò này không chỉnh được.'); if (m !== null && !(typeof m === 'number' && m >= MUC.min && m <= MUC.max && Number.isInteger(m * 2))) bad(`Mức trả từ ${MUC.min}% đến ${MUC.max}%, bước 0,5.`); }
   const mucMoi = d => { if (!d || !Object.keys(d).length) bad('Chưa đổi gì.'); const t = { ...cfg().tile }; for (const [id, m] of Object.entries(d)) { kiemMuc(id, m); if (m === null) delete t[id]; else t[id] = m; } return t; };
 
+  // ----- Bao cao: nguoi that lay tu nhat ky trinh duyet nay; may la lich su GIA LAP (dev/bc-gialap.js) -----
+  const PHI = 'omegavi_admin_phi';
+  function baoCao(b, q) {
+    const tu = q.get('tu') || day(29), den = q.get('den') || day(), loai = q.get('loai') === 'may' ? 'may' : 'nguoi';
+    if (tu > den) bad('Ngày bắt đầu phải trước ngày kết thúc.');
+    if (BC.soNgay(tu, den) > 366) bad('Chọn khoảng tối đa 366 ngày.');
+    const [tu2, den2] = BC.kyTruoc(tu, den), muc = cfg().tile || {}, phi = doc(PHI, []);
+    let macdinh = {}; try { macdinh = bangVoi({}); } catch {} // mo admin.html truc tiep thi khong co bang ti le
+    const chung = { mayChu: false, tu, den, tu2, den2, loai, phi, muc, macdinh };
+    if (loai === 'nguoi') {
+      ghiVan(); const k = doc(BCK, { dau: day(), dong: [] });
+      return { ...chung, qc: [], ...BC.gop(k.dong.map(x => ({ ...x, pid: 1 })), new Map([[1, k.dau]]), () => 'Khách (trình duyệt này)', tu, den, tu2, den2) };
+    }
+    const g = { N: MAY.N, ID0: MAY.ID0, troDs: GAMES.filter(x => x.ready).map(x => x.id), homNay: day(), gio: new Date().getHours(), cong: BC.cong }, l = BC_GIALAP.lichSu(g), ai = {};
+    for (const x of l.dong) (ai[x.day] ||= new Set()).add(x.pid);
+    const qc = BC_GIALAP.quangCao({ ...g, soNguoi: Object.fromEntries(Object.entries(ai).map(([d, s]) => [d, s.size])) }).filter(x => x.day >= tu2 && x.day <= den);
+    return { ...chung, giaLap: true, qc, ...BC.gop(l.dong, l.vao, MAY.ten, tu, den, tu2, den2) };
+  }
+  function themPhi(b) {
+    const ten = typeof b.ten === 'string' ? b.ten.trim() : '', ds = doc(PHI, []);
+    if (!/^\d{4}-\d\d-\d\d$/.test(b.day)) bad('Ngày không hợp lệ.');
+    if (ten.length < 2 || ten.length > 60) bad('Tên khoản chi từ 2 đến 60 ký tự.');
+    if (!Number.isSafeInteger(b.tien) || b.tien < 1 || b.tien > 1e10) bad('Số tiền là số đồng nguyên, từ 1 đến 10 tỷ.');
+    if (ds.some(x => x.key === b.key)) return {};
+    ds.unshift({ id: ds.reduce((m, x) => Math.max(m, x.id), 0) + 1, key: b.key, day: b.day, ten, tien: b.tien, thang: b.thang ? 1 : 0 });
+    ghi(PHI, ds.sort((a, c) => c.day.localeCompare(a.day))); nhatKy('Thêm chi phí', `${ten}: ${num(b.tien)} đồng, ${b.day}`); return {};
+  }
+  function xoaPhi(b) {
+    const ds = doc(PHI, []), x = ds.find(y => y.id === b.id); if (!x) throw new Loi('Không có khoản chi này', 404);
+    ghi(PHI, ds.filter(y => y !== x)); nhatKy('Xóa chi phí', `${x.ten}: ${num(x.tien)} đồng, ${x.day}`); return {};
+  }
+
   const API = {
+    'qt/bc': baoCao, 'qt/phi': themPhi, 'qt/phi/xoa': xoaPhi,
     'me': () => ({ admin: AI, moiTruong: 'DEV' }),
     'config': () => cfg(),
     'promo': b => { const k = cfg(), p = sachPromo(b.promo, k.promos), cu = k.promos.some(x => x.id === p.id); k.promos = cu ? k.promos.map(x => x.id === p.id ? p : x) : [p, ...k.promos]; nhatKy(cu ? 'Sửa khuyến mãi' : 'Tạo khuyến mãi', `${p.title}: ${p.on ? 'bật' : 'tắt'}, +${p.amount} ${REWARDS[p.reward]}`); return luuCfg(k); },
@@ -194,7 +245,6 @@
       k.querySelector('.hint').textContent = m.locked ? 'Máy tự chơi và chat trở lại.' : 'Máy ngừng tự chơi và ngừng chat. Chip giữ nguyên.';
       k.querySelector('button').textContent = m.locked ? 'Bật máy' : 'Tắt máy';
     };
-    pages.baocao = async () => `<div class="head"><h2>Báo cáo</h2></div><p class="luu-y">${GHI} Báo cáo theo ngày, người chơi thật, máy, quảng cáo và xuất CSV: ${CAN.toLowerCase()}.</p><h3>Theo trò</h3>${table(['Trò', 'Chip đặt', 'Chip trả', 'Thua (âm là thắng)', 'Ván'], theoTro().map(x => `<tr><td>${esc(gameName(x.game))}</td><td>${num(x.dat)}</td><td>${num(x.tra)}</td><td>${num(x.dat - x.tra)}</td><td>${num(x.n)}</td></tr>`), 'Chưa có ván nào.')}`;
     // Tai khoan may: trang rieng cua ban tinh, du lieu o dev/may.js
     let loc = { q: '', tt: '', xep: 'chip' }, trang = 0;
     const chon = (n, o) => `<select name="${n}">${Object.entries(o).map(([k, t]) => `<option value="${k}" ${k === loc[n] ? 'selected' : ''}>${t}</option>`).join('')}</select>`;
