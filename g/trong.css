@@ -36,3 +36,8 @@ dialog[class^=g-]{overflow-x:hidden}
 /* Dong xoc dia 3D */
 .plate i{background:url(../assets/generated/trong/lop/dongtrang.webp) center/contain no-repeat!important;box-shadow:none!important;border:0!important}
 .plate i.red{background-image:url(../assets/generated/trong/lop/dongdo.webp)!important}
+/* Man choi phu kin man hinh, nen 3D lo ro */
+dialog[class^=g-]{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;border:0;border-radius:0;box-shadow:none;background:linear-gradient(#1a052a40,#12032466 40%,#0b021dd9),var(--nen,none) 50% 0/cover no-repeat,#0b021d}
+dialog[class^=g-] #body{max-width:760px;margin:0 auto}
+dialog.g-luoi #body{max-width:1100px}
+.banner strong,h2.sec span,dialog h2,.win{padding-top:.22em}

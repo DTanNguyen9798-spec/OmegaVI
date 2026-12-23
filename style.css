@@ -51,7 +51,7 @@ h2.sec:after{transform:scaleX(-1)}
 .play{position:absolute;inset:0;width:100%}
 .play svg{position:absolute;inset:0;width:100%;height:92%;animation:bob 3.2s var(--d) ease-in-out infinite;will-change:transform}
 .spark{transform-box:fill-box;transform-origin:center;animation:twinkle 1.8s var(--d,0s) ease-in-out infinite}
-.play b{position:absolute;inset:auto 0 3px;padding:0 3px;font-size:clamp(14px,3.9vw,25px);line-height:1.12;text-transform:uppercase;filter:drop-shadow(0 0 1px #4a0a1e) drop-shadow(0 2px 0 #6a1400) drop-shadow(0 2px 5px #000)}
+.play b{position:absolute;inset:auto 0 3px;padding:.3em 3px 0;font-size:clamp(14px,3.9vw,25px);line-height:1.12;text-transform:uppercase;filter:drop-shadow(0 0 1px #4a0a1e) drop-shadow(0 2px 0 #6a1400) drop-shadow(0 2px 5px #000)}
 .tile .star{position:absolute;top:0;left:0;width:38px;height:38px;font-size:22px;color:#fffb;text-shadow:0 2px 3px #000}
 .tile .star[aria-pressed=true]{color:var(--gold);text-shadow:0 0 8px #ff9d1f,0 2px 3px #000}
 .tag{position:absolute;top:13px;right:-30px;width:112px;text-align:center;transform:rotate(38deg);font-size:13px;font-weight:800;text-transform:uppercase;background:linear-gradient(#ff6d8d,#d3104a);box-shadow:0 2px 5px #0008;pointer-events:none}
