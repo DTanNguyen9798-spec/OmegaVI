@@ -30,3 +30,12 @@ Cần giữ khi dựng hàng loạt:
 Giữ nguyên của repo: bàn, phòng, chip (`trong/lop/chip*.webp`). `longhoban/nguon/dausu.py` (đầu sứ cũ) chỉ bỏ sau khi hình mới đã ghép xong.
 
 Chưa đạt: hổ nhìn gần thì viền hàm dưới còn hơi giống ống, vài vết lông trên trán và gò mày bên khuất còn vụn; J Q K là biểu tượng, chưa phải hình người.
+
+## Tài Xỉu: đợt A (dung-hinh, 23/12/2026)
+
+Commit `3b72dab` (đã có trên `origin/claude/dung-hinh-local`).
+
+- Xong: 6 mặt xúc xắc ngà (mặt đối cộng bằng 7), đĩa sơn mài viền đồng, bát úp mở mỗi ván, hai thẻ cửa (dọc: nằm dưới đĩa), số tổng to hơn, chip ở cửa đã đặt. Script `assets/generated/nguon/taixiu_ban.py`, phần ghép `g/taixiu.js`, `g/taixiu.css`.
+- Không sửa số dư, trả chip, tỉ lệ, luật (`games.js`, `choi.js`, `dev/choi.js` giữ nguyên). Chip đặt dùng lại hình `trong/lop/chip*.webp`.
+- `node --test` trừ `live.test.js`: 224 đạt, 5 trượt, y hệt bản gốc `f3476ca`. `live.test.js`: 11 đạt, 1 trượt rồi treo, cũng trên bản gốc.
+- Còn thiếu: nặn bát (B), lịch sử ván (B), biển thắng lớn (C), cân cửa và hũ (C, chờ chủ dự án), bản MD5, ô sảnh Tài Xỉu vẫn dùng xúc xắc đỏ cũ, chưa thử trên điện thoại thật.
