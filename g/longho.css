@@ -1,0 +1,29 @@
+/* Rong Ho: hai dau thu (longho_dau.py), lung bai va J Q K (longho_bai.py, dung chung voi Baccarat). Nap sau ban.css */
+.bnc .bn-lung{border:0;background:url(../assets/generated/longho/lop/lung.webp) 50%/100% 100%}
+
+.g-longho .bn-cua{overflow:visible;align-content:end;padding-bottom:4px;font-family:'Playfair Display','Times New Roman','Noto Serif',serif}
+.g-longho .bn-cua>:is(.bn-dau,.bn-mat){position:absolute;inset:0 2% auto;width:96%;height:80%;object-fit:contain;pointer-events:none}
+.g-longho .bn-cua>.bn-dau{opacity:1;filter:drop-shadow(0 5px 5px #000b);mix-blend-mode:normal;transition:filter .3s}
+.g-longho .bn-cua>.bn-mat{opacity:0;filter:blur(1px) brightness(1.5);mix-blend-mode:screen;animation:lh-mat 5s ease-in-out infinite}
+.g-longho .bn-cua.bn-phai>.bn-mat{animation-delay:-2.5s}
+.g-longho .bn-cua:has(.bn-xu)>.bn-mat{opacity:1;animation:none}
+.g-longho .bn-cua:not(.bn-hoa) b{position:relative;z-index:1;font-size:min(7.4cqw,4.2cqh);text-shadow:0 0 6px #000,0 2px 3px #000}
+.g-longho .bn-cua:not(.bn-hoa) small{position:relative;z-index:1;margin-top:.1em;text-shadow:0 0 5px #000,0 1px 2px #000}
+.g-longho .bn-cua .bn-tien{z-index:2}
+.g-longho .bn-cua>.bn-xu{top:5%;bottom:auto}
+.g-longho .bn-cua:is(.bn-trai,.bn-phai){top:45.2%;height:19.8%}
+/* mo bai xong: ben thang gam toi, ben thua toi lai; Hoa thi ca hai cung sang */
+.g-longho #body:not(.busy) .bn-hit>.bn-dau{animation:lh-gam .9s cubic-bezier(.2,1.5,.4,1) both;filter:drop-shadow(0 0 12px #ffc44a)}
+.g-longho #body:not(.busy) .bn-hit>.bn-mat{opacity:1;animation:lh-gam .9s cubic-bezier(.2,1.5,.4,1) both,lh-chop .5s .9s ease-in-out 6 alternate}
+.g-longho #body:not(.busy) .bn-xong .bn-cua:not(.bn-hit):not(.bn-hoa)>.bn-dau{filter:brightness(.5) saturate(.6)}
+.g-longho #body:not(.busy) .bn-san:has(.bn-hoa.bn-hit) .bn-cua>:is(.bn-dau,.bn-mat){opacity:1;filter:drop-shadow(0 0 12px #ffd98a);animation:lh-gam .9s cubic-bezier(.2,1.5,.4,1) both}
+.g-longho #body:not(.busy) .bn-san:has(.bn-hoa.bn-hit) .bn-cua>.bn-mat{filter:blur(1px) brightness(1.7)}
+@keyframes lh-mat{0%,45%,100%{opacity:0}20%{opacity:.85}}
+@keyframes lh-gam{35%{transform:scale(1.28)}100%{transform:scale(1.08)}}
+@keyframes lh-chop{to{opacity:.35}}
+
+@media(min-aspect-ratio:1/1){
+  .g-longho .bn-cua:is(.bn-trai,.bn-phai){top:43.5%;height:32.5%}
+  .g-longho .bn-cua:not(.bn-hoa) b{font-size:min(2.6cqw,5.8cqh)}
+}
+@media (prefers-reduced-motion:reduce){.g-longho .bn-cua>:is(.bn-dau,.bn-mat){animation:none!important}}

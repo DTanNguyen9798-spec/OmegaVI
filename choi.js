@@ -4,7 +4,7 @@
 // CHUA DU de chan sua chip: PUT /api/save van nhan nguyen vi vi cac tro khac con tinh o trinh duyet. Chuyen het roi moi khoa duong do.
 const crypto = require('node:crypto');
 const { nap } = require('./maychoi.js');
-const MUC = [10, 50, 100, 500], GIU = 30 * 864e5;
+const { hopCuoc } = require('./soi.js'), GIU = 30 * 864e5;
 
 // He so theo muc quan tri dat (CFG.tile), cung cong thuc voi g/tile.js; khong dat thi x2
 const heTaiXiu = p => p === undefined ? 2 : Math.round(p / 100 / (105 / 216) * 100) / 100;
@@ -20,12 +20,12 @@ function theoTile(id, tile, tinh) {
   L(`TILE.ap(${JSON.stringify({ [id]: tile })}, ${i})`);
   try { return tinh(); } finally { L(`TILE.ap({}, ${i})`); }
 }
-// Tro dat nhieu cua: cuoc.cua = { cua: chip }, moi muc la boi so cua 10 (cac nut chip deu la boi so cua 10). Tra ve tong dat
+// Tro dat nhieu cua: cuoc.cua = { cua: chip }. Moi cua la tong cac lan bam (moi lan 10..10 trieu, games.js) nen chi chan duoi, nhu ban choi. Tra ve tong dat
 function tongCua(c, ds) {
   const o = c.cua;
   if (o === null || typeof o !== 'object' || Array.isArray(o)) return 0;
   let s = 0;
-  for (const [k, v] of Object.entries(o)) { if (!ds.has(k) || !Number.isSafeInteger(v) || v <= 0 || v % 10) return 0; s += v; }
+  for (const [k, v] of Object.entries(o)) { if (!ds.has(k) || !Number.isSafeInteger(v) || v < 10) return 0; s += v; }
   return s;
 }
 const nhieuCua = (id, ds, rut, tra) => { const tap = new Set(ds); return { kiem: c => tongCua(c, tap), rut, tra: (c, kq, tile) => theoTile(id, tile, () => tra(c.cua, kq)) }; };
@@ -34,7 +34,7 @@ const BC_CON = Object.keys(BC);
 // Moi tro: kiem(cuoc) tra ve tong dat, 0 la khong hop le; rut(r): r(n) la so deu trong [0, n); tra(cuoc, kq, tile): tong nhan lai
 const LUAT = {
   taixiu: {
-    kiem: c => (c.cua === 'tai' || c.cua === 'xiu') && MUC.includes(c.muc) ? c.muc : 0,
+    kiem: c => (c.cua === 'tai' || c.cua === 'xiu') && hopCuoc(c.muc) ? c.muc : 0,
     rut: r => [r(6) + 1, r(6) + 1, r(6) + 1],
     tra: (c, d, tile) => { const s = d[0] + d[1] + d[2], ba = d[0] === d[1] && d[1] === d[2]; return !ba && (s >= 11) === (c.cua === 'tai') ? tron(c.muc * heTaiXiu(tile)) : 0; },
   },

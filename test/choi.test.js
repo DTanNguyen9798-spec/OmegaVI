@@ -58,7 +58,7 @@ test('gui lap khong tinh hai lan, ke ca gui song song', async t => {
 test('tu choi: chua dang nhap, sai cuoc, thieu chip, ban luu cu, tro dong; khong mat chip', async t => {
   const { app, goi, nguoi } = await mo(t), a = await nguoi('lan_3', 50);
   assert.equal((await goi('POST', 'choi', { uid: a.id })).status, 401);
-  for (const cuoc of [null, {}, 'tai', { cua: 'tai', muc: -100 }, { cua: 'tai', muc: 15 }, { cua: 'tai', muc: '10' }, { cua: 'ba', muc: 10 }, { cua: ['tai'], muc: 10 }]) assert.equal((await a.dat({ cuoc })).status, 400, JSON.stringify(cuoc));
+  for (const cuoc of [null, {}, 'tai', { cua: 'tai', muc: -100 }, { cua: 'tai', muc: 9 }, { cua: 'tai', muc: 10.5 }, { cua: 'tai', muc: 1e7 + 1 }, { cua: 'tai', muc: '10' }, { cua: 'ba', muc: 10 }, { cua: ['tai'], muc: 10 }]) assert.equal((await a.dat({ cuoc })).status, 400, JSON.stringify(cuoc));
   for (const ma of [undefined, 'ngan', 5, 'x'.repeat(41)]) assert.equal((await a.dat({ ma })).status, 400);
   const thieu = await a.dat(); assert.equal(thieu.status, 400); assert.ok(thieu.json.thieu);
   for (const tro of ['khongco', 'constructor', null]) assert.equal((await a.dat({ tro })).status, 404);
@@ -134,7 +134,7 @@ test('lo 1: tu choi cuoc sai, khong mat chip', async t => {
   const { app, nguoi } = await mo(t), a = await nguoi('lan_6', 100);
   for (const tro of Object.keys(LO1)) {
     const k = Object.keys(LO1[tro])[0];
-    for (const cua of [undefined, null, {}, [], 'x', [10], { khongco: 10 }, { constructor: 10 }, { [k]: -10 }, { [k]: 0 }, { [k]: 15 }, { [k]: '10' }, { [k]: 10.5 }, { [k]: 1e300 }, { [k]: 100, khongco: -90 }])
+    for (const cua of [undefined, null, {}, [], 'x', [10], { khongco: 10 }, { constructor: 10 }, { [k]: -10 }, { [k]: 0 }, { [k]: 9 }, { [k]: '10' }, { [k]: 10.5 }, { [k]: 1e300 }, { [k]: 100, khongco: -90 }])
       assert.equal((await a.dat({ tro, cuoc: { cua } })).status, 400, tro + JSON.stringify(cua));
     const thieu = await a.dat({ tro, cuoc: { cua: { [k]: 500 } } }); assert.equal(thieu.status, 400); assert.ok(thieu.json.thieu);
   }
@@ -153,4 +153,15 @@ test('lo 1: van sap san cua DEV chay o may chu', async t => {
   r = await thu('baccarat', 'hoa', { t: 10 }); assert.equal(r.kq.win, 't'); assert.equal(r.kq.ps, 9); assert.equal(r.tra, 100);
   r = await thu('baccarat', 'suyt', { p: 10 }); assert.equal(r.kq.ps, 8); assert.equal(r.kq.bs, 9);
   r = await thu('sicbo', 'boba', { b6: 10 }); assert.deepEqual(r.kq, [6, 6, 6]); assert.equal(r.tra, 2100);
+});
+
+test('lo 1: muc tu nhap (khong phai boi so cua 10) van dat duoc, chip khop', async t => {
+  const { nguoi } = await mo(t), a = await nguoi('lan_8', 100000);
+  let chip = 100000;
+  for (const [tro, cuoc] of Object.entries(LO1)) {
+    const cua = { [Object.keys(cuoc)[0]]: 13, [Object.keys(cuoc)[1]]: 12345 };
+    const r = await a.dat({ tro, cuoc: { cua } }); assert.equal(r.status, 200, tro + JSON.stringify(r.json));
+    assert.equal(r.json.dat, 12358); assert.ok(Number.isSafeInteger(r.json.tra) && r.json.tra >= 0);
+    chip += r.json.tra - r.json.dat; assert.equal(r.json.chip, chip); a.ver = r.json.ver;
+  }
 });

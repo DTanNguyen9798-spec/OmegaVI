@@ -49,6 +49,16 @@ test('bo soi: van that thi im, sua so thi ghi, hinh dang la thi khong sap', () =
   for (const live of [{ xidach: { bet: 10 } }, { luoi: [1, 2] }, { keno: 5 }, { khobau: { open: 'x' } }, { tienlen: null }, { luoi: { air: 'a', shots: {} } }]) { soi(w({ live }), w({})); soi(w({}), w({ live })); soi(w({ live }), w({ live: { xidach: 1, luoi: {} } })); }
 });
 
+test('mức tự nhập: số nguyên từ 10 không bị ghi nhầm; âm, lẻ, quá trần thì vẫn bắt', () => {
+  const van = (net, chip = 1e6) => ma(soi(w({ chip }), w({ chip: chip + net, played: 1, log: [['taixiu', net]] })));
+  for (const net of [13, -13, 12345, -999999]) assert.deepEqual(van(net), [], String(net));
+  assert.deepEqual(van(5), ['so_la']);
+  for (const [id, net] of [['xidach', 19], ['xidach', -13], ['tienlen', 37], ['phom', 36], ['thabi', -12], ['thabi', 1]]) assert.deepEqual(ma(soi(w({ chip: 1000 }), w({ chip: 1000 + net, played: 1, log: [[id, net]] }))), [], id + ' ' + net);
+  const dat = bet => ma(soi(w({ chip: 1000 }), w({ chip: 1000, live: { caothap: { bet, pot: bet, n: 0, c: [5, 0] } } })));
+  assert.ok(!dat(13).includes('dat_la'));
+  for (const bet of [-100, 0, 9, 10.5, 1e7 + 1, '50']) assert.ok(dat(bet).includes('dat_la'), String(bet));
+});
+
 test('nghi van chi ghi nhan: vi van luu dung, khong khoa, gui don dap chi gop mot dong', async t => {
   const app = taoDev({ dir: tam(t) }); t.after(() => app.close());
   const c = { player: null, body: {} }, r = app.q("INSERT INTO players(name, key, salt, hash, w, created, seen) VALUES('a_1', 'a_1', x'00', x'00', ?, 0, ?)").run(JSON.stringify(w()), Date.now()), id = Number(r.lastInsertRowid), hang = () => app.q('SELECT * FROM players WHERE id = ?').get(id);
@@ -79,7 +89,7 @@ test('Live khong nap va khong phuc vu ma dev', () => {
 });
 
 test('soi: trò đã đổi mức trả thì không báo nhầm theo hệ số gốc, sổ chip vẫn soi', () => {
-  const cu = w({}), moi = w({ chip: 1084, played: 1, log: [['taixiu', 84]] }); // thắng ở mức trả thấp hơn mặc định
+  const cu = w({}), moi = w({ chip: 1005, played: 1, log: [['taixiu', 5]] }); // thắng nhỏ hơn mức đặt tối thiểu: chỉ có được khi mức trả đã đổi
   assert.deepEqual(ma(soi(cu, moi)), ['so_la']); assert.deepEqual(ma(soi(cu, moi, { chinh: new Set(['taixiu']) })), []);
   assert.deepEqual(ma(soi(cu, w({ chip: 5000, played: 1, log: [['taixiu', 84]] }), { chinh: new Set(['taixiu']) })), ['chip_thua']);
 });

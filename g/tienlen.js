@@ -6,7 +6,8 @@ const tlPair = c => [tlRank(c) === 12 ? 2 : tlRank(c) + 3, c & 3];
 const tlSort = h => h.slice().sort((a, b) => a - b);
 const tlName = c => `${face(tlPair(c)[0])}${'♠♣♦♥'[c & 3]}`;
 const tlPrize = bet => bet * 4 - Math.floor(bet * 4 * 5 / 100);
-const TL_BOTS = [null, ['Cáo Lém', 'cao'], ['Bác Cú', 'cu'], ['Khỉ Tí', 'khi']];
+// May: ten, chu khac tren huy hieu, chat, hai mau men
+const TL_BOTS = [null, ['Bảy Phong', 'P', 0, '#2f5d8f', '#0a1c33'], ['Út Diễm', 'D', 3, '#9a1f38', '#33060f'], ['Năm Khôi', 'K', 1, '#2d6b52', '#082418']];
 const tlWho = p => p ? TL_BOTS[p][0] : 'Bạn';
 
 // ===== Nhan dang bo va so bai =====
@@ -184,15 +185,38 @@ function tlEnd(g) {
   const net = tlNet(g);
   return `${g.white ? `${g.white}! ` : ''}${g.win === 0 ? 'Bạn về nhất' : `${tlWho(g.win)} về nhất`}. ${outcome(net)}`;
 }
-const tlFace = k => `<svg viewBox="-52 -58 104 108" aria-hidden="true">${mascot(k, 0, 0)}</svg>`;
+// ===== La bai va huy hieu tu ve =====
+const TL_SUIT = ['M10 1C10 1 1 8 1 13a4.6 4.6 0 0 0 8 3c-.2 2-1 3-2.5 4h7c-1.500-1-2.300-2-2.500-4a4.600 4.600 0 0 0 8-3C19 8 10 1 10 1Z',
+  'M10 1a4.4 4.4 0 0 1 3.800 6.600A4.4 4.4 0 1 1 11 14c.2 2.500 1 4.500 2.500 6h-7C8 18.500 8.800 16.500 9 14A4.4 4.4 0 1 1 6.200 7.600 4.4 4.4 0 0 1 10 1Z',
+  'M10 0Q13 6 18 10Q13 14 10 20Q7 14 2 10Q7 6 10 0Z',
+  'M10 19C4 14 1 11 1 6.500A4.800 4.800 0 0 1 10 4a4.800 4.800 0 0 1 9 2.500C19 11 16 14 10 19Z'];
+const tlSuit = (s, x, y, size, fill, them = '') => `<path transform="translate(${x - size / 2} ${y - size / 2}) scale(${size / 20})" d="${TL_SUIT[s]}" fill="${fill}"${them}/>`;
+// c = null la lung bai
+function tlCard(c) {
+  if (c == null) return `<svg class="pc tl-pc" viewBox="0 0 48 68" role="img" aria-label="Bài úp"><rect x=".6" y=".6" width="46.8" height="66.8" rx="5" fill="#f4ead2" stroke="#5a4217"/><rect x="3" y="3" width="42" height="62" rx="3.500" fill="#4a0c18" stroke="#d8b56a"/><path d="M3 17 17 3M3 31 31 3M3 45 45 3M3 59 45 17M11 65 45 31M25 65 45 45M39 65 45 59M31 3 45 17M17 3 45 31M3 3 45 45M3 17 45 59M3 31 37 65M3 45 23 65M3 59 9 65" stroke="#d8b56a" stroke-opacity=".3" stroke-width=".7" fill="none"/><ellipse cx="24" cy="34" rx="12" ry="15" fill="#2b050d" stroke="#e8c87a" stroke-width="1.200"/><text x="24" y="40.500" font-family="Georgia,serif" font-size="18" font-weight="700" text-anchor="middle" fill="#f0d494">Ω</text></svg>`;
+  const [r, s] = tlPair(c), t = face(r), mau = s > 1 ? '#b30f24' : '#141019', heo = r === 2;
+  const goc = `<text x="11.500" y="19" font-family="Georgia,'Times New Roman',serif" font-size="20" font-weight="700" text-anchor="middle"${r === 10 ? ' textLength="17" lengthAdjust="spacingAndGlyphs"' : ''} fill="${mau}">${t}</text>${tlSuit(s, 11.5, 27, 11, mau)}`;
+  const giua = r >= 11 && r <= 13
+    ? `<rect x="19" y="24" width="24" height="37" rx="3" fill="${s > 1 ? '#7d0d1e' : '#1b1830'}" stroke="#c99a3f" stroke-width="1.400"/><path d="M23 36l1-7 4 4 3-6 3 6 4-4 1 7Z" fill="#efcd7a"/><text x="31" y="53" font-family="Georgia,serif" font-size="16" font-weight="700" text-anchor="middle" fill="#f7e3ab">${t}</text>`
+    : r === 14 ? `<circle cx="28" cy="43" r="16" fill="none" stroke="#c99a3f" stroke-width="1.200"/><circle cx="28" cy="43" r="13.500" fill="none" stroke="#c99a3f" stroke-width=".6" stroke-dasharray="1.500 1.500"/>${tlSuit(s, 28, 43, 20, mau)}`
+      : tlSuit(s, 29, 44, 27, mau);
+  return `<svg class="pc tl-pc${heo ? ' tl-heo' : ''}" viewBox="0 0 48 68" role="img" aria-label="${t}${'♠♣♦♥'[s]}"><rect x=".6" y=".6" width="46.8" height="66.8" rx="5" fill="${heo ? '#fff3cc' : '#fbf7ec'}" stroke="#5a4217"/><path d="M5 1H47V22Q28 36 1 42V5Q1 1 5 1Z" fill="#fff" opacity=".5"/><rect x="2.400" y="2.400" width="43.200" height="63.200" rx="3.500" fill="none" stroke="#c99a3f" stroke-width="${heo ? 1.8 : .6}"/>${giua}${goc}</svg>`;
+}
+function tlBadge(p) {
+  const [, chu, s, sang, toi] = TL_BOTS[p];
+  return `<svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="tlv${p}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0bd"/><stop offset=".35" stop-color="#c9963c"/><stop offset=".6" stop-color="#6e4712"/><stop offset="1" stop-color="#f0cd7c"/></linearGradient><radialGradient id="tlm${p}" cx=".38" cy=".3" r=".8"><stop offset="0" stop-color="${sang}"/><stop offset="1" stop-color="${toi}"/></radialGradient></defs>
+    <circle cx="50" cy="50" r="48" fill="url(#tlv${p})"/><circle cx="50" cy="50" r="40" fill="url(#tlm${p})" stroke="#3a2404" stroke-width="2"/><circle cx="50" cy="50" r="34" fill="none" stroke="#e8c87a" stroke-width="1.500" stroke-dasharray="1 4.300" stroke-linecap="round"/>
+    <text x="50" y="66" font-family="Georgia,'Times New Roman',serif" font-size="46" font-weight="700" text-anchor="middle" fill="url(#tlv${p})">${chu}</text>${tlSuit(s, 50, 21, 14, '#f0d494')}<path d="M22 24C36 4 66 6 78 24 62 14 38 14 22 24Z" fill="#fff" opacity=".16"/></svg>`;
+}
 function tlSeat(g, p) {
   const on = g && !g.done, n = g ? g.hands[p].length : 13;
   return `<div class="tl-seat tl-s${p}${on && g.turn === p ? ' tl-on' : ''}${on && g.passed[p] ? ' tl-out' : ''}${g?.done && g.win === p ? ' tl-won' : ''}">
-    <span class="tl-face">${tlFace(TL_BOTS[p][1])}<i aria-label="Còn ${n} lá">${n}</i></span><span class="tl-info"><b>${TL_BOTS[p][0]}</b><em>${g?.done && g.win === p ? 'Nhất!' : on && g.passed[p] ? 'Bỏ lượt' : on && g.turn === p ? 'Đang nghĩ…' : n <= 2 && on ? 'Sắp hết!' : ''}</em></span></div>`;
+    <span class="tl-face">${tlBadge(p)}<i aria-label="Còn ${n} lá">${n}</i></span><span class="tl-info"><b>${TL_BOTS[p][0]}</b><em>${g?.done && g.win === p ? 'Nhất!' : on && g.passed[p] ? 'Bỏ lượt' : on && g.turn === p ? 'Đang nghĩ…' : n <= 2 && on ? 'Sắp hết!' : ''}</em></span>
+    <span class="tl-fan" aria-hidden="true">${Array.from({ length: n }, (_, i) => `<i style="--i:${i - (n - 1) / 2}"></i>`).join('')}</span></div>`;
 }
 function tlPile(cards, cls = '') {
   if (!cards) return '';
-  return `<div class="tl-pile ${cls}${cards.length > 6 ? ' tl-long' : ''}" style="--n:${Math.max(1, cards.length - 1)}">${cards.map((c, i) => `<span style="--i:${i}">${cardSvg(tlPair(c))}</span>`).join('')}</div>`;
+  return `<div class="tl-pile ${cls}${cards.length > 6 ? ' tl-long' : ''}" style="--n:${Math.max(1, cards.length - 1)}">${cards.map((c, i) => `<span style="--i:${i}">${tlCard(c)}</span>`).join('')}</div>`;
 }
 // Thu tu la trong tay: theo bac, hoac gom theo bo
 const tlOrder = h => tlSorted ? tlPlan(h).flatMap((g, i) => g.map((c, j) => [c, j === 0 && i > 0])) : h.map(c => [c, false]);
@@ -213,14 +237,14 @@ function tlSay(g) {
 function tlRender(msg) {
   const g = tlState(), on = g && !g.done;
   tlSel = new Set(on ? [...tlSel].filter(c => g.hands[0].includes(c)) : []);
-  const center = !g ? '<p class="tl-logo">TIẾN LÊN<small>Miền Nam</small></p>'
+  const center = !g ? `${tlPile([48, 49, 50, 51], 'tl-khoe')}<p class="tl-logo">TIẾN LÊN<small>Miền Nam</small></p>`
     : g.white ? tlPile(tlSort([...g.hands[g.win]]), 'tl-now')
       : g.table ? tlPile(g.prev, 'tl-old') + tlPile(g.table, 'tl-now') + `<p class="tl-tag">${tlWho(g.by)}: ${tlLabel(g.table)}</p>`
         : `<p class="tl-tag">${on ? 'Vòng mới' : ''}</p>`;
-  const mine = on ? `<div class="tl-hand${g.turn === 0 ? ' tl-turn' : ''}">${tlOrder(g.hands[0]).map(([c, gap], i) => `<button data-tl="${c}" class="${gap ? 'tl-gap' : ''}" style="--i:${i}" aria-pressed="${tlSel.has(c)}" aria-label="${tlName(c)}">${cardSvg(tlPair(c))}</button>`).join('')}</div>
+  const mine = on ? `<div class="tl-hand${g.turn === 0 ? ' tl-turn' : ''}">${tlOrder(g.hands[0]).map(([c, gap], i) => `<button data-tl="${c}" class="${gap ? 'tl-gap' : ''}" style="--i:${i}" aria-pressed="${tlSel.has(c)}" aria-label="${tlName(c)}">${tlCard(c)}</button>`).join('')}</div>
     <div class="tl-acts"><button class="go" id="tl-play">Đánh</button><button class="go alt" id="tl-pass">Bỏ lượt</button><button class="go alt" id="tl-sort" aria-pressed="${tlSorted}">${tlSorted ? 'Xếp số' : 'Xếp bộ'}</button><button class="go alt" id="tl-hint">Gợi ý</button></div>`
     : `${chipsRow()}<button class="go" id="tl-deal">${g ? 'Ván mới' : 'Chia bài'}</button><p class="rule">Bốn nhà cùng góp ${fmt(stake)}, về nhất nhận ${fmt(tlPrize(stake))} chip.</p>`;
-  $('body').innerHTML = `<h2>Tiến Lên</h2>${balance()}<div class="tl-felt">${[1, 2, 3].map(p => tlSeat(g, p)).join('')}<div class="tl-mid">${center}</div>
+  $('body').innerHTML = `<h2>Tiến Lên</h2>${balance()}<div class="tl-felt"><span class="tl-den" aria-hidden="true"></span><span class="tl-in" aria-hidden="true">TIẾN LÊN<small>♠ ♣ ♦ ♥</small></span>${[1, 2, 3].map(p => tlSeat(g, p)).join('')}<div class="tl-mid">${center}</div>
     ${g ? `<span class="tl-pot">Hũ ${fmt(tlPrize(g.bet))}</span><span class="tl-me">${on && g.passed[0] ? 'Bạn đã bỏ lượt' : ''}</span>` : ''}</div>
     <p class="msg" id="tl-msg" aria-live="polite">${msg || (on ? tlSay(g) : g ? tlEnd(g) : 'Chọn mức rồi chia bài')}</p>${mine}
     <details class="tl-rules"><summary>Luật chơi</summary><ul>
@@ -269,7 +293,7 @@ function tlShout(text) {
   if (still()) return;
   const e = document.createElement('div');
   e.className = 'tl-shout'; e.textContent = text;
-  $('dlg').append(e); setTimeout(() => e.remove(), 1500);
+  $('dlg').append(e); setTimeout(() => e.remove(), 1100);
 }
 // ===== Dien nuoc di: do cho cu truoc khi ve lai, ve xong thi cho bai bay tu do sang cho moi =====
 const tlGhe = p => hdO(p ? `.tl-s${p} .tl-face` : HD_VI);
@@ -280,12 +304,17 @@ function tlBay(p, ev, cu) {
   // Bai con lai tren tay don sat vao nhau
   document.querySelectorAll('[data-tl]').forEach(b => hdTruot(b, cu.tay.get(+b.dataset.tl)));
   if (ev.cards) {
-    const la = [...document.querySelectorAll('.tl-now span')], ms = 300, manh = ev.chop || ev.cards.length > 4;
-    la.forEach((e, i) => { const tu = p ? tlGhe(p) : cu.tay.get(tlSort(ev.cards)[i]); hdDen(e, tu, { ms, cho: i * 28, xoay: p ? 200 : -25, cong: p ? 26 : 44 }); });
-    const cho = ms + (la.length - 1) * 28;
+    const la = [...document.querySelectorAll('.tl-now span')], ms = 210, manh = ev.chop || ev.cards.length > 4;
+    la.forEach((e, i) => { const tu = p ? tlGhe(p) : cu.tay.get(tlSort(ev.cards)[i]); hdDen(e, tu, { ms, cho: i * 18, xoay: p ? 200 : -25, cong: p ? 26 : 44 }); });
+    const cho = ms + (la.length - 1) * 18;
     hdSau(cho + 10, () => {
       window.sfx?.('place', p);
       const m = hdO(la[la.length >> 1]);
+      // Quang sang loe tren ni o cho bai vua dap xuong
+      if (m) {
+        const q = hdThem('tl-loe' + (ev.chop ? ' tl-do' : ''), '', hdDiem(...hdTam(m), manh || ev.chop ? 300 : 190));
+        hdDien2(q, [{ opacity: 0, scale: .3 }, { opacity: 1, scale: 1, offset: .25 }, { opacity: 0, scale: 1.35 }], { duration: 420, easing: 'ease-out', fill: 'both' }).addEventListener('finish', () => q.remove());
+      }
       hdRung(felt, ev.chop ? 13 : manh ? 7 : 3, ev.chop ? 420 : 200);
       hdNo(m, ev.chop ? { mau: HD_LUA, n: 34, luc: 170, to: 11 } : { mau: HD_BUI, n: manh ? 14 : 6, luc: manh ? 90 : 46, to: 5, vong: manh });
       la.forEach((e, i) => { if (manh || ev.chop) hdKim(e, i * 40); });
@@ -296,20 +325,20 @@ function tlBay(p, ev, cu) {
     hdRung(ghe, 7, 300); hdChu('Bỏ lượt', p ? tlGhe(p) : hdDiem(f.x + f.width / 2, f.y + f.height - 34));
   }
   // Het vong: gom bai tren ban sang goc, nhuong cho vong moi
-  if (!g.table && !g.done) cu.ban.forEach(([la, o], i) => hdBay(la, o, hdDiem(f.x + f.width - 34, f.y + 34, 26), { cls: 'tl-gom', ms: 360, cho: 120 + i * 18, xoay: -140, cong: 20, mo: true }));
+  if (!g.table && !g.done) cu.ban.forEach(([la, o], i) => hdBay(la, o, hdDiem(f.x + f.width - 34, f.y + 34, 26), { cls: 'tl-gom', ms: 260, cho: 70 + i * 12, xoay: -140, cong: 20, mo: true }));
 }
 // Bon nha gop chip, chia bai vong tron tu giua ban, bai minh lat ngua tung la. Tra ve do dai (ms)
 function tlChia(g) {
   if (hdTat()) return 0;
-  const f = hdO('.tl-felt'), noc = hdDiem(f.x + f.width / 2, f.y + f.height * .56, 46), hu = '.tl-pot', lung = cardSvg(null);
-  [0, 1, 2, 3].forEach(p => hdChip(p ? tlGhe(p) : hdO(HD_VI), hu, { n: 2, gia: g.bet, ms: 320, nay: !p }));
+  const f = hdO('.tl-felt'), noc = hdDiem(f.x + f.width / 2, f.y + f.height * .56, 46), hu = '.tl-pot', lung = tlCard(null);
+  [0, 1, 2, 3].forEach(p => hdChip(p ? tlGhe(p) : hdO(HD_VI), hu, { n: 2, gia: g.bet, ms: 240, nay: !p }));
   const bo = [0, 1, 2].map(i => hdThem('', lung, { ...noc, x: noc.x - i * 2, y: noc.y - 14 - i * 3, height: 66 }));
-  for (let i = 0; i < 7; i++) for (let p = 1; p < 4; p++) hdBay(lung, noc, hdDiem(...hdTam(tlGhe(p)), 34), { ms: 240, cho: 160 + i * 105 + p * 26, xoay: 220, cong: 10, mo: true, an: true });
+  for (let i = 0; i < 6; i++) for (let p = 1; p < 4; p++) hdBay(lung, noc, hdDiem(...hdTam(tlGhe(p)), 34), { ms: 170, cho: 60 + i * 66 + p * 16, xoay: 220, cong: 10, mo: true, an: true });
   const tay = [...document.querySelectorAll('[data-tl]')];
-  tay.forEach((b, i) => { const cho = 160 + i * 58; hdDen(b, noc, { ms: 280, cho, xoay: -170, cong: 0, an: true }); hdLat(b, cho + 200, 220); });
-  hdSau(150, () => window.sfx?.('deal', .8)); hdSau(900, () => window.sfx?.('flip'));
-  hdSau(1000, () => bo.forEach(e => e.remove()));
-  return 1200;
+  tay.forEach((b, i) => { const cho = 60 + i * 34; hdDen(b, noc, { ms: 200, cho, xoay: -170, cong: 0, an: true }); hdLat(b, cho + 130, 170); });
+  hdSau(60, () => window.sfx?.('deal', .5)); hdSau(520, () => window.sfx?.('flip'));
+  hdSau(600, () => bo.forEach(e => e.remove()));
+  return 740;
 }
 // Hu ve tay nguoi nhat
 const tlHu = g => { const den = g.win ? document.querySelector(`.tl-s${g.win} .tl-face`) : document.querySelector(HD_VI); hdChip('.tl-pot', den, { n: 9, gia: g.bet }); };
@@ -338,7 +367,7 @@ function tlRun(them = 0) {
   if (!g || g.done || g.turn === 0) return;
   tlT = setTimeout(() => {
     if ($('dlg').open && tlState() === g && !g.done) tlAct(g.turn, tlBot(tlView(g, g.turn)));
-  }, them + 600 + Math.random() * 300);
+  }, them + 380 + Math.random() * 220);
 }
 function tlDeal() {
   const old = tlState();

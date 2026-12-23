@@ -1,0 +1,96 @@
+/* Ban Xoc Dia Mini: hinh dung bang Blender (assets/generated/nguon/xocdia_ban.py; dia, bat, hai the lay cua Tai Xiu).
+   #dlg de thang cac luat cu o hanhdong.css va trong.css */
+#dlg.g-xocdia #body{--d:clamp(150px,36vh,260px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 10px;width:100%;max-width:900px;margin:0 auto;align-content:start;justify-items:stretch;align-items:stretch}
+#dlg.g-xocdia #body>*{grid-column:1/-1;min-width:0;position:relative;z-index:1}
+#dlg.g-xocdia #body>h2{grid-row:1;margin-bottom:0}
+#dlg.g-xocdia #body>h2+p{grid-row:2;margin:0 0 8px;justify-self:center}
+#dlg.g-xocdia #body>.table{grid-row:3;grid-column:2/4;display:grid;place-items:center;margin:0;padding:0;border:0;background:none;box-shadow:none;min-height:var(--d);border-radius:50%}
+#dlg.g-xocdia #body>.msg{grid-row:4;margin:0;min-height:1.5em;text-align:center}
+#dlg.g-xocdia #body>.chips{grid-row:6;margin:12px 0 0}
+#dlg.g-xocdia #body>.acts{grid-row:7;margin:0}
+#dlg.g-xocdia #body>.rule{grid-row:8;margin:0}
+#dlg.g-xocdia #body>.xdkhung{grid-row:3/6;margin:-12px -13px;z-index:0;pointer-events:none;border:22px solid #0000;border-image:url(../assets/generated/xocdia/lop/khung.webp) 56 fill/22px stretch;filter:drop-shadow(0 12px 18px #000c)}
+
+/* dia, quan, bat */
+#dlg.g-xocdia .plate{display:block;position:relative;width:var(--d);height:var(--d);padding:0;border:0;border-radius:50%;background:url(../assets/generated/taixiu/lop/dia.webp) 50%/100% 100% no-repeat;box-shadow:0 10px 24px #000d,0 0 30px #ffb84a26}
+#dlg.g-xocdia .plate i{position:absolute;width:22%;height:22%;border-radius:50%!important;background:url(../assets/generated/xocdia/lop/quantrang.webp) 50%/100% 100% no-repeat!important;box-shadow:2px 5px 7px #000c!important}
+#dlg.g-xocdia .plate i.red{background-image:url(../assets/generated/xocdia/lop/quando.webp)!important}
+#dlg.g-xocdia .bowl{display:none}
+#dlg.g-xocdia .xdbat{position:absolute;inset:6%;border-radius:50%;background:url(../assets/generated/taixiu/lop/bat.webp) 50%/100% 100% no-repeat;box-shadow:0 14px 22px #000d;z-index:2;pointer-events:none}
+#dlg.g-xocdia .xdmo .xdbat{display:none}
+#dlg.g-xocdia .busy.shake .xdbat{display:block;animation:xd-bat 1.7s both}
+@keyframes xd-bat{0%,64%{opacity:1;translate:0 0;scale:1;animation-timing-function:cubic-bezier(.3,.1,.2,1)}90%{opacity:1;translate:48% -46%;scale:1.08;box-shadow:-18px 30px 30px #0009}100%{opacity:0;translate:52% -50%;scale:1.08}}
+#dlg.g-xocdia .table.xdmo:before{content:'';position:absolute;z-index:-1;left:50%;top:50%;width:calc(var(--d)*1.45);height:calc(var(--d)*1.45);margin:calc(var(--d)*-.725) 0 0 calc(var(--d)*-.725);border:0;border-radius:50%;pointer-events:none;background:repeating-conic-gradient(#ffd98a2e 0 7deg,#0000 7deg 20deg);-webkit-mask:radial-gradient(closest-side,#000 55%,#0000);mask:radial-gradient(closest-side,#000 55%,#0000);animation:xd-tia 14s linear infinite}
+#dlg.g-xocdia .busy .table.xdmo:before{opacity:0}
+@keyframes xd-tia{to{rotate:360deg}}
+
+/* sau cua */
+#dlg.g-xocdia #body .bc{display:contents}
+#dlg.g-xocdia #body .bc button{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-width:0;min-height:96px;margin:0;padding:0;border:13px solid #0000;border-image:url(../assets/generated/taixiu/lop/cuatai.webp) 60 fill/13px stretch;border-radius:0;background:none;box-shadow:none;color:#f6e7c4;text-shadow:0 2px 3px #000}
+#dlg.g-xocdia .bc button:is([data-xd=chan],[data-xd^=trang]){border-image-source:url(../assets/generated/taixiu/lop/cuaxiu.webp)}
+#dlg.g-xocdia .bc button b{font:800 15px/1.2 'Baloo 2',sans-serif}
+#dlg.g-xocdia .bc button em{font:800 22px/1.15 'Baloo 2',sans-serif;font-style:normal;color:#ffd36a}
+#dlg.g-xocdia .bc button:is([data-xd=chan],[data-xd=le]){grid-row:3;border-width:18px;border-image-width:18px}
+#dlg.g-xocdia .bc button[data-xd=chan]{grid-column:1}
+#dlg.g-xocdia .bc button[data-xd=le]{grid-column:4}
+#dlg.g-xocdia .bc button:is([data-xd=chan],[data-xd=le]) b{font:400 clamp(30px,4.6vw,52px)/1.25 'Paytone One',sans-serif;color:#fff8ea}
+#dlg.g-xocdia .bc button[data-xd=le] b{color:#ff6450}
+#dlg.g-xocdia .bc button:not([data-xd=chan],[data-xd=le]){grid-row:5;padding-left:12px}
+#dlg.g-xocdia .bc button[data-xd=do3]{grid-column:1}
+#dlg.g-xocdia .bc button[data-xd=trang3]{grid-column:2}
+#dlg.g-xocdia .bc button[data-xd=do4]{grid-column:3}
+#dlg.g-xocdia .bc button[data-xd=trang4]{grid-column:4}
+#dlg.g-xocdia .xdq{position:absolute;left:-1px;top:50%;translate:0 -50%;display:flex;flex-direction:column;gap:3px}
+#dlg.g-xocdia .xdq u{width:13px;height:13px;border-radius:50%;background:url(../assets/generated/xocdia/lop/quantrang.webp) 50%/100% no-repeat;box-shadow:0 2px 3px #000b}
+#dlg.g-xocdia .xdq u.r{background-image:url(../assets/generated/xocdia/lop/quando.webp)}
+#dlg.g-xocdia .bc small{display:block;min-height:22px;margin:0;padding:0;font:800 14px/22px 'Baloo 2',sans-serif;background:none;color:#fff;text-shadow:none;border-radius:11px;box-shadow:none}
+#dlg.g-xocdia .bc small:not(:empty){padding:0 9px 0 3px;background:#0a0504e0;box-shadow:0 0 0 1.5px #c99a4e}
+#dlg.g-xocdia .bc small:not(:empty):before{content:'';display:inline-block;width:20px;height:20px;margin-right:4px;vertical-align:-5px;background:url(../assets/generated/trong/lop/chipdo.webp) 50%/108%}
+#dlg.g-xocdia .bc small[data-muc="50"]:before{background-image:url(../assets/generated/trong/lop/chipxanh.webp)}
+#dlg.g-xocdia .bc small[data-muc="100"]:before{background-image:url(../assets/generated/trong/lop/chipluc.webp)}
+#dlg.g-xocdia .bc small[data-muc="500"]:before{background-image:url(../assets/generated/trong/lop/chiptim.webp)}
+#dlg.g-xocdia .busy .bc button{opacity:.6}
+
+/* co ket qua: cua trung sang, cua thua toi */
+#dlg.g-xocdia #body:not(.busy) .xdxong button:not(.xd-trung){filter:brightness(.42) saturate(.6)}
+#dlg.g-xocdia #body:not(.busy) .bc button.xd-trung{border-image-source:url(../assets/generated/xocdia/lop/cuatrung.webp);box-shadow:0 0 26px #ffb43a;border-radius:10px;animation:xd-sang .45s 6 alternate}
+#dlg.g-xocdia #body:not(.busy) .bc button.xd-trung :is(b,em){color:#fff6d0}
+
+/* man doc: dia o tren, Chan Le giua, bon cua phu 2x2 */
+@media (orientation:portrait) and (max-width:699px){
+  #dlg.g-xocdia #body{--d:min(50vw,27vh);grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 8px;padding-inline:8px}
+  #dlg.g-xocdia #body>.table{grid-column:1/-1;width:var(--d);justify-self:center}
+  #dlg.g-xocdia #body>.chips{grid-row:8}
+  #dlg.g-xocdia #body>.acts{grid-row:9}
+  #dlg.g-xocdia #body>.rule{grid-row:10}
+  #dlg.g-xocdia #body>.xdkhung{grid-row:3/8;margin:-10px -8px}
+  #dlg.g-xocdia .bc button{min-height:80px}
+  #dlg.g-xocdia .bc button:is([data-xd=chan],[data-xd=le]){grid-row:5;min-height:104px}
+  #dlg.g-xocdia .bc button[data-xd=le]{grid-column:2}
+  #dlg.g-xocdia .bc button:is([data-xd=do3],[data-xd=trang3]){grid-row:6}
+  #dlg.g-xocdia .bc button:is([data-xd=do3],[data-xd=do4]){grid-column:1}
+  #dlg.g-xocdia .bc button:is([data-xd=trang3],[data-xd=trang4]){grid-column:2}
+  #dlg.g-xocdia .bc button:is([data-xd=do4],[data-xd=trang4]){grid-row:7}
+}
+
+/* man ngang thap (dien thoai xoay ngang) */
+@media (max-height:500px) and (orientation:landscape){
+  #dlg.g-xocdia #body{--d:min(116px,30vh);gap:3px 8px;max-width:700px}
+  #dlg.g-xocdia #body>h2{font-size:18px;margin:0}
+  #dlg.g-xocdia #body>h2+p{margin:0 0 8px;font-size:13px}
+  #dlg.g-xocdia #body>.msg{font-size:12px}
+  #dlg.g-xocdia #body>.rule{display:none}
+  #dlg.g-xocdia #body>.chips{grid-row:6;grid-column:1/3;margin:10px 0 0;align-self:center}
+  #dlg.g-xocdia #body>.acts{grid-row:6;grid-column:3/5;margin:10px 0 0;align-self:center}
+  #dlg.g-xocdia #body .chips button{width:40px;height:40px;min-width:0;font-size:12px}
+  #dlg.g-xocdia #body>.xdkhung{margin:-8px -10px;border-width:14px;border-image-width:14px}
+  #dlg.g-xocdia .bc button{min-height:50px;border-width:8px;border-image-width:8px}
+  #dlg.g-xocdia .bc button:is([data-xd=chan],[data-xd=le]){border-width:10px;border-image-width:10px}
+  #dlg.g-xocdia .bc button b{font-size:12px;line-height:1.1}
+  #dlg.g-xocdia .bc button:is([data-xd=chan],[data-xd=le]) b{font-size:26px}
+  #dlg.g-xocdia .bc button em{font-size:15px;line-height:1.1}
+  #dlg.g-xocdia .bc small{min-height:16px;font-size:12px;line-height:16px}
+  #dlg.g-xocdia .bc small:not(:empty):before{width:14px;height:14px;vertical-align:-3px}
+  #dlg.g-xocdia .xdq u{width:9px;height:9px}
+  #dlg.g-xocdia .xdq{gap:2px}
+}

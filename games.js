@@ -1,10 +1,42 @@
 // Bon tro choi bang chip. Chip bi tru khi dat, tra lai khi co ket qua.
+// Muc dat: cac chip co san hoac so nguyen tu dat trong [CUOC_MIN, CUOC_MAX] va khong qua so chip dang co
+const STAKES = [10, 50, 100, 500], CUOC_MIN = 10, CUOC_MAX = 1e7;
+const hopCuoc = n => Number.isSafeInteger(n) && n >= CUOC_MIN && n <= CUOC_MAX;
 let stake = 10;
-const STAKES = [10, 50, 100, 500];
-const chipsRow = () => `<div class="chips">${STAKES.map(s => `<button data-stake="${s}" aria-pressed="${s === stake}">${s}</button>`).join('')}</div>`;
+try { const m = +localStorage.getItem('omegavi_muc'); if (hopCuoc(m)) stake = m; } catch {}
+let tuMuc = STAKES.includes(stake) ? 0 : stake; // so tu nhap gan nhat, hien tren chip thu nam
+const nhoMuc = n => { if (!hopCuoc(n)) return; stake = n; if (!STAKES.includes(n)) tuMuc = n; try { localStorage.setItem('omegavi_muc', n); } catch {} };
+const gonMuc = n => n < 1e4 ? fmt(n) : n < 1e6 ? `${fmt(Math.floor(n / 100) / 10)}k` : `${fmt(Math.floor(n / 1e5) / 10)}tr`;
+const chipsRow = () => `<div class="chips">${STAKES.map(s => `<button data-stake="${s}" aria-pressed="${s === stake}">${s}</button>`).join('')}<button data-stake="${tuMuc}" data-tu aria-pressed="${!STAKES.includes(stake)}" aria-label="Tự đặt số chip">${tuMuc ? gonMuc(tuMuc) : 'Khác'}</button></div>`;
+// Chuoi nguoi nhap -> so chip; chi nhan chu so (cho phep cham hay cach ngan nghin). Sai thi NaN
+const docMuc = s => /^(\d+|\d{1,3}([. ]\d{3})+)$/.test(String(s).trim()) ? Number(String(s).replace(/[. ]/g, '')) : NaN;
+// Hop nhap so chip (dung chung voi Casino Live). co: so chip dang dung duoc; xong(n) chi nhan so hop le
+function hoiCuoc(dau, co, xong) {
+  const d = document.createElement('dialog'), max = Math.min(co, CUOC_MAX);
+  if (!d.showModal) return;
+  d.className = 'cuoc-hop';
+  d.innerHTML = `<form novalidate><h3>Tự đặt số chip</h3><p>Từ ${fmt(CUOC_MIN)} đến ${fmt(CUOC_MAX)}, đang có <b>${fmt(co)}</b></p><input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="10" aria-label="Số chip muốn đặt" value="${hopCuoc(dau) ? dau : CUOC_MIN}">
+    <div class="cuoc-nhanh"><button type="button" data-nhanh="nua">½</button><button type="button" data-nhanh="doi">x2</button><button type="button" data-nhanh="het">Tất tay</button></div><p class="cuoc-loi" role="alert"></p>
+    <div class="cuoc-nut"><button type="button" data-nhanh="thoi">Đóng</button><button class="cuoc-ok">Đặt mức này</button></div></form>`;
+  $('dlg').append(d);
+  const o = d.querySelector('input'), loi = d.querySelector('.cuoc-loi'), dong = () => { d.close(); d.remove(); };
+  d.addEventListener('close', () => d.remove());
+  d.querySelectorAll('[data-nhanh]').forEach(b => b.onclick = () => {
+    const k = b.dataset.nhanh, v = docMuc(o.value) || CUOC_MIN;
+    if (k === 'thoi') return dong();
+    o.value = Math.max(CUOC_MIN, Math.min(max, k === 'nua' ? Math.floor(v / 2) : k === 'doi' ? v * 2 : max)); loi.textContent = '';
+  });
+  d.querySelector('form').onsubmit = e => {
+    e.preventDefault();
+    const n = docMuc(o.value);
+    if (!hopCuoc(n) || n > co) { loi.textContent = co < CUOC_MIN ? 'Không đủ chip.' : `Nhập số nguyên từ ${fmt(CUOC_MIN)} đến ${fmt(max)}`; return; }
+    dong(); xong(n);
+  };
+  d.showModal(); o.select?.();
+}
 const balance = () => `<p>Chip: <b>${fmt(w.chip)}</b></p>`;
 const need = 'Không đủ chip. <button class="go alt" data-open="shop">Đổi chip</button>';
-function pay(n) { if (w.chip < n) return false; w.chip -= n; save(); return true; }
+function pay(n) { if (!Number.isSafeInteger(stake) || stake <= 0 || !Number.isSafeInteger(n) || n <= 0 || w.chip < n) return false; w.chip -= n; save(); return true; }
 // bet: tong da dat, back: tong tra lai
 const chime = win => win ? beep(520, 660, 880) : beep(300, 220);
 function settle(id, bet, back) {
@@ -16,7 +48,22 @@ function settle(id, bet, back) {
 // Chip le chi co khi quan tri doi ti le (g/tile.js): lam tron len voi co hoi dung bang phan le, nen ti le tra khong lech
 const tron = x => { const n = Math.round(x); return Math.abs(x - n) < 1e-6 ? n : Math.floor(x) + (crypto.getRandomValues(new Uint32Array(1))[0] / 2 ** 32 < x - Math.floor(x)); };
 const outcome = net => net > 0 ? `Thắng ${fmt(net)} chip` : net < 0 ? `Thua ${fmt(-net)} chip` : 'Huề vốn';
-const onStake = redraw => document.querySelectorAll('[data-stake]').forEach(b => b.onclick = () => { stake = +b.dataset.stake; redraw(); });
+// Tro tra theo phan cua muc dat (muc le ra so le): lam tron tong mot lan bang tron(), chia lai cho tung buoc de cong khop
+function tronBuoc(buoc) {
+  const tong = tron(buoc.reduce((s, x) => s + x.win, 0));
+  let a = 0, da = 0;
+  buoc.forEach((s, i) => { a += s.win; const moi = i === buoc.length - 1 ? tong : Math.min(tong, Math.ceil(a - 1e-6)); s.win = moi - da; da = moi; });
+  return tong;
+}
+const onStake = redraw => document.querySelectorAll('[data-stake]').forEach(b => b.onclick = () => {
+  if (b.dataset.tu === undefined) { nhoMuc(+b.dataset.stake); return redraw(); }
+  hoiCuoc(stake, w.chip, n => {
+    nhoMuc(n);
+    if (!STAKES.includes(n)) { b.dataset.stake = n; b.textContent = gonMuc(n); }
+    b.setAttribute?.('aria-pressed', !STAKES.includes(n));
+    redraw();
+  });
+});
 
 // ===== Hoat canh ban choi (CSS: g/dien.css) =====
 // Van da chot chip va ve san ket qua; phan nay chi dien lai. Dong ban, bo qua hay Giam chuyen dong deu khong doi ket qua.
@@ -297,7 +344,7 @@ PLAY.xidach = (msg = '', moi = {}) => {
     const x = g2();
     if (me <= 21 && !nat(x.me)) while (score(x.b) < 17) x.b.push(x.d.pop());
     const b = score(x.b);
-    const back = me > 21 ? 0 : nat(x.me) ? (nat(x.b) ? x.bet : x.bet * 2.5) : nat(x.b) ? 0 : b > 21 || me > b ? x.bet * 2 : me === b ? x.bet : 0;
+    const back = me > 21 ? 0 : nat(x.me) ? (nat(x.b) ? x.bet : Math.floor(x.bet * 2.5)) : nat(x.b) ? 0 : b > 21 || me > b ? x.bet * 2 : me === b ? x.bet : 0;
     x.done = true; settle('xidach', x.bet, back); PLAY.xidach(outcome(back - x.bet), { kq: Math.sign(back - x.bet) });
     dienBai({ me: tu, b: 2, lat: true }, back - x.bet, x.bet);
   };

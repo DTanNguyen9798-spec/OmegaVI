@@ -33,7 +33,7 @@
   gan('taixiu', ['tai', 'xiu'], (a, cua) => {
     const dice = a[0] ?? [1, 2, 3], muc = stake, tai = cua === 'tai';
     return {
-      cuoc: { cua, muc }, tong: muc,
+      cuoc: { cua, muc }, tong: hopCuoc(muc) ? muc : Infinity,
       bao: loi => PLAY.taixiu(dice, loi),
       dien(r) {
         const d = r.kq, s = d[0] + d[1] + d[2], ba = d[0] === d[1] && d[1] === d[2], net = r.tra - r.dat;

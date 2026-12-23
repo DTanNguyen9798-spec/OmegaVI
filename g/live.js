@@ -112,11 +112,17 @@
         <div class="lv-gio" id="lvGio"><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="26"/><circle class="v" cx="30" cy="30" r="26" pathLength="100"/></svg><b></b><small></small></div><div class="lv-dien" id="lvDien"></div></div>
       <div class="lv-ben"><div class="lv-cau" id="lvCau" role="img" aria-label="Kết quả các ván gần đây, mới nhất ở cuối"></div><div class="lv-ds"><h3 id="lvN">Đang nối…</h3><ul id="lvDs" data-goc></ul></div></div>
       <div class="lv-duoi"><p class="lv-tin" id="lvTin" aria-live="polite">Đang nối bàn…</p><div class="lv-o" id="lvO">${VEO[id]()}</div>
-        <div class="lv-dock"><div class="lv-chip">${CHIPL.map(n => `<button data-lvchip="${n}" style="--k:${{ 10: '#c4183c', 50: '#1768c4', 100: '#0c8a5a', 500: '#6a2fc8', 1000: '#1a1a1f', 5000: '#b87a10' }[n]}" aria-pressed="${n === chipL}">${n >= 1000 ? n / 1000 + 'k' : n}</button>`).join('')}</div><div class="lv-nut"><span id="lvTong">Đặt 0</span><button id="lvLai">Đặt lại</button><button id="lvXoa">Xóa</button></div></div></div>
+        <div class="lv-dock"><div class="lv-chip">${CHIPL.map(n => `<button data-lvchip="${n}" style="--k:${{ 10: '#c4183c', 50: '#1768c4', 100: '#0c8a5a', 500: '#6a2fc8', 1000: '#1a1a1f', 5000: '#b87a10' }[n]}" aria-pressed="${n === chipL}">${n >= 1000 ? n / 1000 + 'k' : n}</button>`).join('')}<button data-lvchip="${CHIPL.includes(chipL) ? 0 : chipL}" data-tu style="--k:#8a5a10" aria-pressed="${!CHIPL.includes(chipL)}" aria-label="Tự đặt số chip">${CHIPL.includes(chipL) ? 'Khác' : gonMuc(chipL)}</button></div><div class="lv-nut"><span id="lvTong">Đặt 0</span><button id="lvLai">Đặt lại</button><button id="lvXoa">Xóa</button></div></div></div>
       <form class="lv-nap" id="lvNap" hidden></form></div>`;
     S = { id, van: 0, pha: 'noi', den: 0, lau: 0, ds: new Map(), n: 0, toi: { chip: 0, cua: {}, dat: 0 }, cho: {}, bay: null, kq: null, cau: [], ra: [], dien: false, hen: [], cu: undefined, truoc: null, datVan: 0, daBao: 0, lan: 0 };
     document.querySelectorAll('.lvr [data-cua]').forEach(x => { x.onclick = () => dat(x.dataset.cua); });
-    document.querySelectorAll('.lvr [data-lvchip]').forEach(x => { x.onclick = () => { chipL = +x.dataset.lvchip; document.querySelectorAll('.lvr [data-lvchip]').forEach(y => y.setAttribute('aria-pressed', y === x)); }; });
+    document.querySelectorAll('.lvr [data-lvchip]').forEach(x => { x.onclick = () => {
+      const chon = n => { chipL = n; document.querySelectorAll('.lvr [data-lvchip]').forEach(y => y.setAttribute('aria-pressed', y === x)); };
+      if (x.dataset.tu === undefined) return chon(+x.dataset.lvchip);
+      // Tran la so chip o ban; chua mang chip vao thi mo o mang chip
+      if (conChip() < CUOC_MIN) { tinNhan('Không đủ chip ở bàn'); return moNap(); }
+      hoiCuoc(chipL, conChip(), n => { x.dataset.lvchip = n; x.textContent = gonMuc(n); chon(n); });
+    }; });
     const tabs = document.querySelectorAll('.lvr [data-lvtab]'), chonTab = k => { el('.lvb-sb').dataset.tab = k; tabs.forEach(x => x.setAttribute('aria-selected', x.dataset.lvtab === k)); };
     tabs.forEach(x => { x.onclick = () => chonTab(x.dataset.lvtab); }); if (tabs.length) chonTab('chinh');
     $('lvXoa').onclick = xoa; $('lvLai').onclick = datLai; $('lvVi').onclick = () => moNap(); $('lvNap').onsubmit = e => { e.preventDefault(); chuyenVao(+$('lvSo').value); };
