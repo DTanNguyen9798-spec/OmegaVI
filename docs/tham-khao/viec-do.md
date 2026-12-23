@@ -1,0 +1,14 @@
+# Việc dở (cập nhật 23/12/2026)
+
+## Xong
+- Đặc tả 20 trò trong dac-ta/ (chưa có tong-hop.md).
+- Script dựng thử Rồng Hổ: longho_dau.py, longho_bai.py. CHƯA ghép game, chưa dựng cỡ đầy đủ.
+
+## Đang dở
+- Tài Xỉu: dựng hình và ghép game (chưa commit).
+- Script trùm Jackpot Fishing.
+- Chụp slot: cần người bấm qua màn mở đầu.
+
+## Còn
+- Ghép Rồng Hổ vào game; các trò ưu tiên A còn lại.
+- Gộp tong-hop.md.
