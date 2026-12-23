@@ -1,21 +1,17 @@
-# Việc dở (cập nhật 23/12/2026)
+# Việc dở (chốt lúc chủ dự án "sắp off", 23/12/2026)
 
-## Xong
-- Đặc tả 21 trò trong dac-ta/ (chưa có tong-hop.md).
-- Script dựng thử Rồng Hổ: longho_dau.py, longho_bai.py. CHƯA ghép game, chưa dựng cỡ đầy đủ.
+## Xong (claude/dung-hinh-local, đã ghép game bản DEV)
+- Tài Xỉu đợt A, Rồng Hổ, Xóc Đĩa Mini, 4 con bắn cá, Bầu Cua, Mini Poker, Cao Thấp, Thả Bi, Sicbo, Tài Xỉu Hai Nhịp.
+- Opus review đạt: Bầu Cua (Cược lại, Gấp đôi), Mini Poker.
+- Đặc tả và tong-hop.md trong dac-ta/; chủ dự án chốt Q1-Q10 theo đề xuất.
 
-- Tài Xỉu đợt A: đã ghép game (3b72dab).
-- Rồng Hổ: đã ghép game (cf493ff).
-- Xóc Đĩa Mini: đã ghép game (92aaa94); còn Cược lại, Gấp đôi (đụng cược, cần Opus review).
-- Bắn cá: 4 con đã ghép (0f6dcbd). Bầu Cua: đã ghép (b6f93b8), Cược lại/Gấp đôi đã qua Opus review.
-- Mini Poker: đã ghép (0e80c2e), Opus review đạt. Lỗi nhẹ: quạt bài mừng có thể lộ bài ván mới (khe 20 ms, g/poker.js:44-46); chữ thắng lớn che bài. Xung đột mini.js với claude/may-chu-giu-chip.
-- Cao Thấp (1e0717c), Thả Bi (f742fc2): đã ghép. Màn 360x640 còn khuất nút Lật bài.
-
-## Đang dở
-
-- Script trùm Jackpot Fishing.
-- Chụp slot: cần người bấm qua màn mở đầu.
+## Dở
+- Điện thoại thấp còn phải cuộn: Sicbo 360x640 (164-193 px) và 844x390, Hai Nhịp 360x640 (105-162 px). CSS thu nhỏ chip Hai Nhịp (<=380 px) chưa chụp, chưa chạy test.
+- Sicbo chưa thử gộp với claude/may-chu-giu-chip; gộp nhánh đó có xung đột mini.js (giữ pkCuon, pkMung).
+- Mini Poker: quạt bài mừng có thể lộ bài ván mới (khe 20 ms, g/poker.js:44-46).
+- claude/may-chu-giu-chip: lô 4 (1d9474c) CHƯA review. PUT /api/save chưa khóa.
 
 ## Còn
-- Ghép Rồng Hổ vào game; các trò ưu tiên A còn lại.
-- Gộp tong-hop.md.
+- Xóc Đĩa: Cược lại, Gấp đôi. Tài Xỉu đợt B. Bầu Cua lịch sử, nặn. Ô sảnh mới các trò.
+- Theo tong-hop.md từ mục 7: Baccarat VIP, sảnh bàn chung, Diều, Xì Dách, Tiến Lên, slot.
+- Chụp còn thiếu: slot Pragmatic kẹt tải, bảng trả thưởng slot, bên trong bàn Live.
