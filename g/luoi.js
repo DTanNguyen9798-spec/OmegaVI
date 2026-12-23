@@ -358,6 +358,7 @@ function luNen(n, thu = 'ca') {
   return LU_NEN[k].naturalWidth ? LU_NEN[k] : null;
 }
 const luHinh = id => luDang(id).dau || id;
+const luTiet = () => window.DH?.cfg().tiet ?? 0; // muc do hoa thap thi bo bot lop ve (g/dohoa.js)
 const luCa = id => { const i = LU_CA[luHinh(id)]; return i?.naturalWidth ? i : null; };
 // Ve mot khung cua luoi anh. pha: 0..1 trong mot nhip quay; k: px moi don vi
 // uon: do cong than (moi don vi); than uon theo khuc cua bang cac lat doc xo nghieng noi lien nhau
@@ -365,7 +366,7 @@ const luCa = id => { const i = LU_CA[luHinh(id)]; return i?.naturalWidth ? i : n
 function luKhung(c, i, m, pha, k, uon = 0, chom = .7, vay = 0) {
   const [n, cot, x, y, w, h] = m, q = Math.floor((pha % 1 + 1) % 1 * n) % n, sw = (i.naturalWidth || i.width) / cot, sh = (i.naturalHeight || i.height) / Math.ceil(n / cot);
   const sx = q % cot * sw, sy = Math.floor(q / cot) * sh;
-  if (Math.abs(uon) * k < 6e-4 && Math.abs(vay) * k < .6) { // cong duoi 1px thi ve mot lan cho nhe
+  if (luTiet() > 1 || Math.abs(uon) * k < 6e-4 && Math.abs(vay) * k < .6) { // cong duoi 1px thi ve mot lan cho nhe
     c.drawImage(i, sx, sy, sw, sh, x * k, y * k, w * k, h * k); return; }
   const N = w * k > 260 ? 16 : w * k > 130 ? 11 : 8, b = w / N;
   const lech = v => { const t = (x + w - v) / w; return uon * v * v / 2 + vay * t * t * Math.sin(pha * 12.566 - t * 5); };
@@ -841,7 +842,7 @@ function luFish3d(c, f, img) {
   const sp = f.sp, k = sp.len * lu.s / 100, gone = f.dead / .8, g3 = luDang(sp.id), rong = !!g3.than, ten = luHinh(sp.id), m = LU_ANH[ten];
   c.save();
   if (gone) c.globalAlpha = gone < .5 ? 1 : 2 - gone * 2;
-  if (rong) { luRongThan(c, f, k, gone, true); luRongThan(c, f, k, gone); }
+  if (rong) { if (!luTiet()) luRongThan(c, f, k, gone, true); luRongThan(c, f, k, gone); }
   c.translate(f.x, f.y);
   const spin = (f.hit > 0 && !f.dead ? Math.sin(f.t * 14) * .07 * Math.min(1, f.hit * 5) : 0) + gone * gone * 4, trai = Math.cos(f.a) < 0;
   let uon = f.cong || 0;
@@ -855,11 +856,11 @@ function luFish3d(c, f, img) {
   const vay = rong || g3.dung || still() ? 0 : m[5] * (g3.uon === 0 ? 0 : g3.tren ? .06 : .11);
   if (rong || g3.dung) uon = 0; else uon *= g3.uon ?? 1;
   const bong = LU_CA[ten + 'b'], q = LU_CA[ten + 'q'];
-  if (bong?.naturalWidth) { // bong do lech xuong duoi ben phai man hinh, doi nguoc ve truc cua ca
+  if (bong?.naturalWidth && !luTiet()) { // bong do lech xuong duoi ben phai man hinh, doi nguoc ve truc cua ca
     const M = c.getTransform(), a = c.globalAlpha, h = (10 + sp.len * .09) * lu.s * lu.d;
     c.globalAlpha = a * .42; c.setTransform(M.a, M.b, M.c, M.d, M.e + h * .55, M.f + h); luKhung(c, bong, m, f.pha, k, 0, .7, vay); c.setTransform(M); c.globalAlpha = a;
   }
-  if (q?.naturalWidth) { const a = c.globalAlpha; c.globalAlpha = a * (.8 + .2 * Math.sin(f.t * 3)); luKhung(c, q, m, f.pha, k, uon, .15, vay); c.globalAlpha = a; }
+  if (q?.naturalWidth && luTiet() < 2) { const a = c.globalAlpha; c.globalAlpha = a * (.8 + .2 * Math.sin(f.t * 3)); luKhung(c, q, m, f.pha, k, uon, .15, vay); c.globalAlpha = a; }
   luKhung(c, img, m, f.pha, k, uon, .7, vay);
   if (f.hit > .22 || f.dead && f.dead < .2) { const i = luDo(ten, img); c.globalAlpha *= f.dead ? .6 : sp.m >= 20 ? .28 : .5; luKhung(c, i, m, f.pha, k, uon, .7, vay); }
   c.restore();
@@ -882,7 +883,7 @@ function luSao(c, x, y, r) {
   c.drawImage(luSaoO, x - r, y - r, r * 2, r * 2);
 }
 function luHaoSau(c, f) {
-  const h = LU_HANG(f.sp.m); if (!h || f.dead) return;
+  const h = LU_HANG(f.sp.m); if (!h || f.dead || luTiet() > 1) return;
   const s = lu.s, R = f.sp.len * s * (h > 2 ? .82 : .7), em = still(), T = em ? 0 : f.t, l = LU_TIAMAU[h];
   c.save(); c.globalCompositeOperation = 'lighter';
   c.globalAlpha = .34 + .08 * Math.sin(T * 2.4); luDom(c, f.x, f.y, R * 1.15, l[0]);
@@ -894,7 +895,7 @@ function luHaoSau(c, f) {
 }
 function luHaoTruoc(c, f) {
   const h = LU_HANG(f.sp.m); if (f.dead) return;
-  if (h && !still()) {
+  if (h && !still() && luTiet() < 2) {
     const s = lu.s, m = LU_ANH[luHinh(f.sp.id)] || [0, 0, -50, -30, 100, 60], a = f.sp.len * s / 100 * m[4] * .36, b = f.sp.len * s / 100 * m[5] * .26, co = Math.cos(f.a), si = Math.sin(f.a), dung = luDang(f.sp.id).dung;
     c.save(); c.globalCompositeOperation = 'lighter';
     for (let i = 0; i < 2 + h * 2; i++) { // sao nhay sang luan phien tren minh ca
@@ -1413,10 +1414,12 @@ function luDraw() {
   c.drawImage(lu.bg, 0, 0, W, H);
   if (lu.anhNen) luMangVe(c, t);
   else {
+  if (luTiet() < 2) {
   c.save(); c.globalCompositeOperation = 'lighter';
   c.globalAlpha = .28 + .08 * Math.sin(t * .7); c.drawImage(lu.rays, Math.sin(t * .25) * 24, 0, W, H);
-  c.globalAlpha = .14 + .08 * Math.sin(t * .9 + 2); c.drawImage(lu.rays, 40 - Math.sin(t * .18) * 40, 0, W * 1.1, H);
+  c.globalAlpha = .14 + .08 * Math.sin(t * .9 + 2); if (!luTiet()) c.drawImage(lu.rays, 40 - Math.sin(t * .18) * 40, 0, W * 1.1, H);
   c.restore();
+  }
   luWeeds(c, t);
   }
   if (!calm) {
@@ -1512,7 +1515,7 @@ function luHud() {
 }
 function luSize() {
   luTai();
-  const e = $('lu-cv'), W = e.clientWidth, H = e.clientHeight, d = Math.min(devicePixelRatio || 1, 2);
+  const e = $('lu-cv'), W = e.clientWidth, H = e.clientHeight, d = window.DH?.dpr() ?? 1;
   if (!W || !H || (W === lu.W && H === lu.H && d === lu.d)) return;
   const fx = W / (lu.W || W), fy = H / (lu.H || H);
   Object.assign(lu, { W, H, d, s: luClamp(Math.sqrt(W * H) / 660, .62, 1.2), cap: W * H < 250000 ? 19 : 25 });
@@ -1524,7 +1527,6 @@ function luSize() {
 }
 function luFrame(t) {
   if (!lu) return;
-  lu.raf = requestAnimationFrame(luFrame);
   const dt = Math.min(.05, Math.max(0, (t - lu.prev) / 1000)); lu.prev = t;
   luSize();
   if (!lu.W) return;
@@ -1533,8 +1535,8 @@ function luFrame(t) {
 }
 function luRun(on) {
   if (!lu) return;
-  cancelAnimationFrame(lu.raf); lu.raf = 0; lu.hold = lu.key = false; if (!on) luTat();
-  if (on) { lu.prev = performance.now(); lu.raf = requestAnimationFrame(luFrame); }
+  window.DH?.thoi(lu.raf); lu.raf = 0; lu.hold = lu.key = false; if (!on) luTat();
+  if (on) { lu.prev = performance.now(); lu.raf = window.DH?.vong(luFrame, () => DH.cfg().tro); }
 }
 const luVis = () => luRun(!document.hidden);
 function luQuit() {
