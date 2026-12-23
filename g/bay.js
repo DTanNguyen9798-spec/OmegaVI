@@ -20,7 +20,7 @@ function dvParseAuto(s) {
   const m = Math.round(Number(s) * 100);
   return m >= DV_MIN ? Math.min(DV_MAX, m) : -1;
 }
-let dvAutoText = '', dvTimer = 0, dvRaf = 0, dvEndAt = -1e9;
+let dvAutoText = '', dvTimer = 0, dvRaf = 0, dvEndAt = -1e9, dvFlyAt = -1e9;
 function dvStop() { clearInterval(dvTimer); window.DH?.thoi(dvRaf); dvTimer = dvRaf = 0; }
 function dvEnd(g, res) {
   if (g.done) return false;
@@ -43,6 +43,13 @@ function dvCash(now = Date.now()) {
   let res = dvResolve(g, now);
   if (!res) { const m = dvMul(now - g.t0); if (m < DV_MIN) return false; res = { win: true, m }; }
   return dvEnd(g, res);
+}
+
+// Bang trang thai duoi he so: [chu chinh, chu phu, mau]. Chi la hien thi
+function dvTrangThai(g) {
+  if (!g) return ['Sẵn sàng thả', '', '#ffcf52'];
+  if (!g.done) return ['Đang bay', g.auto ? 'Tự thu ở ' + dvFmt(g.auto) : '', '#ffcf52'];
+  return g.out ? ['Đã thu dây', `Nhận ${fmt(g.back)} chip`, '#4dffa6'] : ['Đứt dây!', '', '#ff5a4a'];
 }
 
 // ----- Ve canh troi -----
@@ -156,6 +163,12 @@ function dvDraw() {
   const x0 = W * .1, y0 = H - 24, p = cat + (1 - cat) * (1 - Math.exp(-h * 1.3)), sway = Math.sin(t / 420) * 4;
   let kx = x0 + 26 + p * (W * .72 - x0 - 26), ky = y0 - 34 - p * (y0 - 34 - H * .3) + (p ? sway : Math.sin(t / 260) * 5 - 5);
   const tx = kx, ty = ky, cx = x0 + (tx - x0) * .65, cy = y0;
+  // moc tu thu: vach ngang o dung do cao dieu se toi khi he so cham moc (cao qua thi vach nam sat tran bay)
+  if (on && g.auto) {
+    const ha = Math.log(g.auto / 100), ca = .24 * (1 - Math.exp(-ha / DV_K / 380)), pa = ca + (1 - ca) * (1 - Math.exp(-ha * 1.3)), ya = y0 - 34 - pa * (y0 - 34 - H * .3);
+    c.strokeStyle = c.fillStyle = '#4dffa6'; c.lineWidth = 2; c.globalAlpha = .85; c.setLineDash([7, 7]); c.beginPath(); c.moveTo(0, ya); c.lineTo(W, ya); c.stroke(); c.setLineDash([]);
+    c.font = '800 13px "Baloo 2",sans-serif'; c.textAlign = 'right'; c.textBaseline = 'bottom'; c.fillText(dvFmt(g.auto), W - 8, ya - 2); c.globalAlpha = 1;
+  }
   // duong bay cong
   if (p > 0) {
     const line = () => { c.beginPath(); c.moveTo(x0, y0); c.quadraticCurveTo(cx, cy, tx, ty); };
@@ -187,19 +200,34 @@ function dvDraw() {
   // so he so
   const size = Math.round(Math.min(68, W * .15));
   c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineJoin = 'round';
-  const text = (str, y, px, col) => { c.font = `800 ${px}px "Paytone One","Baloo 2",sans-serif`; c.save(); c.shadowColor = '#000'; c.shadowBlur = px * .16; c.shadowOffsetY = px * .05; const k = c.createLinearGradient(0, y - px * .42, 0, y + px * .42); k.addColorStop(0, '#fff'); k.addColorStop(.45, col); k.addColorStop(.52, '#7a3a08'); k.addColorStop(.62, col); k.addColorStop(1, '#fff1c0'); c.fillStyle = px < 34 ? col : k; c.fillText(str, W * .4, y); c.shadowBlur = px * .4; c.shadowColor = col; c.shadowOffsetY = 0; c.globalAlpha *= .5; c.fillText(str, W * .4, y); c.restore(); };
+  const text = (str, y, px, col) => { c.font = `800 ${px}px "Paytone One","Baloo 2",sans-serif`; c.save(); c.shadowColor = '#000'; c.shadowBlur = px * .16; c.shadowOffsetY = px * .05; const k = c.createLinearGradient(0, y - px * .42, 0, y + px * .42); k.addColorStop(0, '#fff'); k.addColorStop(.45, col); k.addColorStop(.52, '#7a3a08'); k.addColorStop(.62, col); k.addColorStop(1, '#fff1c0'); c.fillStyle = px < 34 ? col : k;
+    // moi chu so mot o rong bang nhau de he so khong giat khi nhay so
+    const o = Math.max(...[...'0123456789'].map(n => c.measureText(n).width)), rong = [...str].map(n => n >= '0' && n <= '9' ? o : c.measureText(n).width);
+    const ve = () => { let x = W * .4 - rong.reduce((a, b) => a + b, 0) / 2; [...str].forEach((n, i) => { c.fillText(n, x + rong[i] / 2, y); x += rong[i]; }); };
+    ve(); c.shadowBlur = px * .4; c.shadowColor = col; c.shadowOffsetY = 0; c.globalAlpha *= .5; ve(); c.restore(); };
+  const [chu, phu, mau] = dvTrangThai(g);
+  // quang sau he so: ho phach khi cho va bay, xanh ngoc khi da thu, do khi dut
+  c.save(); c.translate(W * .4, H * .2); c.scale(size * 2.6, size * 1.15);
+  const quang = c.createRadialGradient(0, 0, 0, 0, 0, 1); quang.addColorStop(0, mau + '80'); quang.addColorStop(1, mau + '00'); c.fillStyle = quang; c.fillRect(-1, -1, 2, 2); c.restore();
   // Qua moc tron: song sang va chu bat len canh dieu
   const mk = dvMoc && on ? (nay - dvMoc.t) / 900 : 1;
   if (mk < 1 && !still()) {
     c.globalAlpha = 1 - mk; c.strokeStyle = '#ffe27a'; c.lineWidth = 6 * (1 - mk) + 1; c.beginPath(); c.arc(kx, ky, 30 + mk * W * .4, 0, 7); c.stroke();
-    c.font = `800 ${Math.round(size * .6)}px "Paytone One","Baloo 2",sans-serif`; const chu = 'x' + dvMoc.m / 100;
-    c.fillStyle = '#ffe9a6'; c.shadowColor = '#ff9d1f'; c.shadowBlur = 16; c.fillText(chu, Math.min(W - 40, kx), ky + 74 + mk * 20); c.shadowBlur = 0; c.globalAlpha = 1;
+    c.font = `800 ${Math.round(size * .6)}px "Paytone One","Baloo 2",sans-serif`;
+    c.fillStyle = '#ffe9a6'; c.shadowColor = '#ff9d1f'; c.shadowBlur = 16; c.fillText('x' + dvMoc.m / 100, Math.min(W - 40, kx), ky + 74 + mk * 20); c.shadowBlur = 0; c.globalAlpha = 1;
   }
   const dap = !still() && on ? 1 + .05 * Math.max(0, Math.sin(t / 130)) + (mk < .3 ? .22 * (1 - mk / .3) : 0) : 1;
   text(dvFmt(m), H * .2, size * dap, lost ? '#ff5a4a' : '#ffcf52');
   const chop = lost && !still() ? (nay - dvEndAt) / 260 : 1;
   if (chop < 1) { c.globalAlpha = .8 * (1 - chop); c.fillStyle = '#ffd9b0'; c.fillRect(-9, -9, W + 18, H + 18); c.globalAlpha = 1; }
-  if (lost || won) text(lost ? 'Đứt dây!' : 'Đã thu dây', H * .2 + size * .8, Math.round(size * .4), '#fff');
+  // bang trang thai: vien cung mau quang, dong phu nam duoi
+  const px = Math.max(14, Math.round(size * (g && g.done ? .38 : .28))), y = H * .2 + size * .86;
+  c.textAlign = 'center'; c.textBaseline = 'middle';
+  c.font = `800 ${px}px "Baloo 2",sans-serif`; const rongChu = x => c.measureText(typeof enDich === 'function' ? enDich(x) : x).width; // en.js dich luc ve: do theo chu se hien
+  const r = Math.max(rongChu(chu), phu ? rongChu(phu) * .85 : 0) / 2 + px * .8, cao = px * (phu ? 2.75 : 1.65);
+  c.fillStyle = '#12051fcc'; c.strokeStyle = mau; c.lineWidth = 2; c.beginPath(); c.roundRect?.(W * .4 - r, y - px * .82, r * 2, cao, px * .8); c.fill(); c.stroke();
+  c.fillStyle = g && g.done ? mau : '#fff'; c.fillText(chu, W * .4, y);
+  if (phu) { c.font = `800 ${Math.round(px * .85)}px "Baloo 2",sans-serif`; c.fillStyle = '#fff'; c.fillText(phu, W * .4, y + px * 1.15); }
 }
 
 PLAY.dieu = (msg = '') => {
@@ -216,23 +244,26 @@ PLAY.dieu = (msg = '') => {
   const hist = (w.dvHist || []).map(([c, out]) => `<span class="${out ? 'won' : 'lost'}" title="${out ? 'Thu ở ' + dvFmt(out) : 'Đứt dây'}">${dvFmt(c)}</span>`).join('');
   $('body').innerHTML = `<h2>Diều Gặp Gió</h2>${balance()}<div class="dv-hist" aria-label="10 điểm đứt gần nhất">${hist || '<em>Chưa có ván nào</em>'}</div>
     <canvas id="dvSky" class="dv-sky" role="img" aria-label="Diều bay trên trời"></canvas><p class="msg" aria-live="polite">${msg}</p>
-    ${on ? `<p class="dv-auto">${g.auto ? 'Tự thu ở ' + dvFmt(g.auto) : 'Không tự thu'}</p><button class="go alt dv-btn" id="dvTake" disabled>Thu dây</button>`
-    : `<label class="dv-auto">Tự thu ở x <input id="dvAuto" type="text" inputmode="decimal" autocomplete="off" maxlength="8" placeholder="tắt" value="${esc(dvAutoText)}"></label>${chipsRow()}<button class="go dv-btn" id="dvFly">Thả diều</button>`}
+    <label class="dv-auto">Tự thu ở x <input ${on ? `disabled value="${g.auto ? g.auto / 100 : ''}"` : `id="dvAuto" value="${esc(dvAutoText)}"`} type="text" inputmode="decimal" autocomplete="off" maxlength="8" placeholder="tắt"></label>
+    ${on ? chipsRow().replace(/<button /g, '<button disabled ') : chipsRow()}
+    ${on ? '<button class="go alt dv-btn" id="dvTake" disabled>Thu dây</button>' : '<button class="go dv-btn" id="dvFly">Thả diều</button>'}
     <p class="rule">Hệ số bắt đầu 1.00x và tăng dần. Thu dây kịp thì nhận mức đặt nhân hệ số (làm tròn xuống), dây đứt thì mất. Thu được từ ${dvFmt(DV_MIN)}. Cơ hội dây còn tới mốc x là 0,96 / x; có ván đứt ngay ở 1.00x. Trần ${DV_MAX / 100}x. Đóng cửa sổ diều vẫn bay.</p>`;
-  if (on) $('dvTake').onclick = () => {
-    if (!dvCash()) return;
+  // Nut Tha va Thu nam cung cho: bo qua cu cham thu hai cua mot lan bam dup (chi chan bam that)
+  if (on) $('dvTake').onclick = e => {
+    if ((e?.isTrusted && performance.now() - dvFlyAt < 350) || !dvCash()) return;
     const x = w.live.dieu;
     PLAY.dieu(); dvKet(x); celebrate(x.back - x.bet, x.bet);
   };
   else {
     onStake(() => PLAY.dieu(msg));
     $('dvAuto').oninput = e => { dvAutoText = e.target.value; };
-    $('dvFly').onclick = () => {
+    $('dvFly').onclick = e => {
+      if (e?.isTrusted && performance.now() - dvEndAt < 500) return;
       const auto = dvParseAuto(dvAutoText);
       if (auto < 0) return PLAY.dieu(`Ô tự thu cần số từ ${dvFmt(DV_MIN)} trở lên, hoặc để trống`);
       if (!dvStart(stake, auto)) return PLAY.dieu(need);
       const tu = hdO(hdChon());
-      dvMoc = null; dvMocI = 0; dvHat = [];
+      dvFlyAt = performance.now(); dvMoc = null; dvMocI = 0; dvHat = [];
       window.sfx?.('launch'); PLAY.dieu();
       hdChip(tu, '#dvTake', { n: 3, ms: 300 }); const o = $('dvSky'); dvNo(o.clientWidth * .1 + 20, o.clientHeight - 30, 26, HD_BUI, 150);
     };
