@@ -114,3 +114,11 @@ test('la bai tu ve va chong bai up dung so la', () => {
   g.run(`var y = tlNew(10, 1, deck().map(tlCode))`);
   yes(`[1, 2, 3].every(p => (tlSeat(y, p).match(/<i style="--i:/g) || []).length === y.hands[p].length && tlSeat(y, p).includes(tlWho(p)))`);
 });
+test('bang ket van: nhat dung dau, lat dung la con lai cua tung nha', () => {
+  g.run(`var k = tlNew(10, 0, deck().map(tlCode)); Object.assign(k, { done: true, white: null, win: 2, table: [51], hands: [[0, 1, 2], [3], [], [4, 5]] })`);
+  const li = g.run('tlKet(k)').split('<li').slice(1);
+  assert.equal(li.length, 4);
+  assert.ok(li[0].includes('tl-nhat') && li[0].includes(g.run('tlWho(2)')) && li[0].includes(g.run('tlName(51)')));
+  assert.deepEqual(li.map(x => (x.match(/<svg /g) || []).length), [1, 3, 1, 2]);
+  assert.deepEqual(li.slice(1).map(x => x.match(/<em>(.*?)<\/em>/)[1]), ['3 lá', '1 lá', '2 lá']);
+});

@@ -171,7 +171,7 @@ function tlApply(g, p, cards) {
 const tlView = (g, p) => ({ hand: g.hands[p].slice(), table: g.table && g.table.slice(), must: g.must, left: g.hands.map(h => h.length), me: p });
 
 // ===== Giao dien =====
-let tlSel = new Set(), tlT = 0, tlSorted = false, tlHintAt = 0;
+let tlSel = new Set(), tlT = 0, tlSorted = false, tlHintAt = 0, tlDaKet = null;
 // Bien the choi chung ban nay (g/demla.js) doi: khoa trong w.live, tien giu truoc, tien tra va may dong chu
 const TL_THUONG = {
   khoa: 'tienlen', ten: 'Tiến Lên', phu: 'Miền Nam',
@@ -225,7 +225,15 @@ function tlSeat(g, p) {
 }
 function tlPile(cards, cls = '') {
   if (!cards) return '';
-  return `<div class="tl-pile ${cls}${cards.length > 6 ? ' tl-long' : ''}" style="--n:${Math.max(1, cards.length - 1)}">${cards.map((c, i) => `<span style="--i:${i}">${tlCard(c)}</span>`).join('')}</div>`;
+  return `<div class="tl-pile ${cls}${cards.length > 5 ? ' tl-long' : ''}" style="--n:${Math.max(1, cards.length - 1)}">${cards.map((c, i) => `<span style="--i:${i}">${tlCard(c)}</span>`).join('')}</div>`;
+}
+// Bang ket van tren ni: nhat dung dau (kem bo danh cuoi), ba nha con lai lat bai con tren tay
+function tlKet(g) {
+  const dong = p => {
+    const nhat = p === g.win, la = !nhat || g.white ? g.hands[p] : g.table || [];
+    return `<li${nhat ? ' class="tl-nhat"' : ''}><b>${tlWho(p)}</b><span class="tl-con" style="--n:${Math.max(1, la.length - 1)}">${la.map(c => `<span>${tlCard(c)}</span>`).join('')}</span><em>${nhat ? 'Nhất!' : `${g.hands[p].length} lá`}</em></li>`;
+  };
+  return `<div class="tl-ket">${g.white ? `<h3>${g.white}</h3>` : ''}<ol>${[g.win, ...[0, 1, 2, 3].filter(p => p !== g.win)].map(dong).join('')}</ol></div>`;
 }
 // Thu tu la trong tay: theo bac, hoac gom theo bo
 const tlOrder = h => tlSorted ? tlPlan(h).flatMap((g, i) => g.map((c, j) => [c, j === 0 && i > 0])) : h.map(c => [c, false]);
@@ -254,8 +262,8 @@ function tlRender(msg) {
     <div class="tl-acts"><button class="go" id="tl-play">Đánh</button><button class="go alt" id="tl-pass">Bỏ lượt</button><button class="go alt" id="tl-sort" aria-pressed="${tlSorted}">${tlSorted ? 'Xếp số' : 'Xếp bộ'}</button><button class="go alt" id="tl-hint">Gợi ý</button></div>`
     : `${chipsRow()}<button class="go" id="tl-deal">${g ? 'Ván mới' : 'Chia bài'}</button><p class="rule">${tlKieu.cuoc()}</p>`;
   $('body').innerHTML = `<h2>${tlKieu.ten}</h2>${balance()}<div class="tl-felt"><span class="tl-den" aria-hidden="true"></span><span class="tl-in" aria-hidden="true">TIẾN LÊN<small>♠ ♣ ♦ ♥</small></span>${[1, 2, 3].map(p => tlSeat(g, p)).join('')}<div class="tl-mid">${center}</div>
-    ${g ? `<span class="tl-pot">${tlKieu.hu(g)}</span><span class="tl-me">${on && g.passed[0] ? 'Bạn đã bỏ lượt' : ''}</span>` : ''}</div>
-    <p class="msg" id="tl-msg" aria-live="polite">${msg || (on ? tlSay(g) : g ? tlEnd(g) : 'Chọn mức rồi chia bài')}</p>${mine}
+    ${g ? `<span class="tl-pot">${tlKieu.hu(g)}</span><span class="tl-me">${on && g.passed[0] ? 'Bạn đã bỏ lượt' : ''}</span>` : ''}${g?.done ? tlKet(g) : ''}</div>
+    <p class="msg${on && g.turn === 0 ? ' tl-luot' : ''}" id="tl-msg" aria-live="polite">${msg || (on ? tlSay(g) : g ? tlEnd(g) : 'Chọn mức rồi chia bài')}</p>${mine}
     <details class="tl-rules"><summary>Luật chơi</summary><ul>
       <li>3 nhỏ nhất, 2 (heo) lớn nhất. Chất: ♠ &lt; ♣ &lt; ♦ &lt; ♥.</li>
       <li>Bộ: rác, đôi, ba, tứ quý, sảnh từ 3 lá, đôi thông từ 3 đôi. Sảnh và đôi thông không chứa 2.</li>
@@ -265,6 +273,8 @@ function tlRender(msg) {
       <li>Tới trắng, thắng ngay: tứ quý heo, sảnh rồng 3 đến A, sáu đôi.</li>
       ${tlKieu.luat}</ul></details>`;
   onLeave = tlStop;
+  // Ve lai van da xong (doi muc cuoc) thi bang ket van hien ngay, khong nhap nhay
+  if (g?.done) { if (tlDaKet === g) document.querySelector('.tl-ket').classList.add('tl-cu'); tlDaKet = g; }
   if (!on) {
     onStake(() => tlRender(msg));
     $('tl-deal').onclick = tlDeal;
