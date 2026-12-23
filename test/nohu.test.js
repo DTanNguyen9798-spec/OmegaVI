@@ -1,14 +1,14 @@
 const test = require('node:test'), assert = require('node:assert'), fs = require('node:fs'), os = require('node:os'), path = require('node:path'), http = require('node:http');
 const { create } = require('../server.js'), { taoDev, KICHBAN } = require('../dev.js');
-const ROOT = path.join(__dirname, '..');
+const ROOT = path.join(__dirname, '..'), thuLai = require('./thu-lai.js');
 async function mo(t, tao) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'omegavi-nohu-')), app = tao(dir);
   await new Promise(r => app.server.listen(0, '127.0.0.1', r));
   t.after(async () => { await app.close(); fs.rmSync(dir, { recursive: true, force: true }); });
-  const port = app.server.address().port, goi = (method, p, b, cookie = '') => new Promise((ok, no) => {
+  const port = app.server.address().port, goi = (method, p, b, cookie = '') => thuLai(() => new Promise((ok, no) => {
     const r = http.request({ host: '127.0.0.1', port, method, path: p, agent: false, headers: { cookie, origin: `http://127.0.0.1:${port}`, 'content-type': 'application/json' } }, s => { let d = ''; s.on('data', x => d += x); s.on('end', () => ok({ status: s.statusCode, json: JSON.parse(d), cookie: s.headers['set-cookie']?.at(-1).split(';')[0] })); });
     r.on('error', no); r.end(b && JSON.stringify(b));
-  });
+  }));
   return { app, goi, tin: async tu => (await goi('GET', '/api/nohu?tu=' + (tu ?? ''))).json };
 }
 
