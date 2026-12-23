@@ -31,4 +31,9 @@ Bốn trò quay (`caoboi`, `movang`, `rongbien`, `xuongkeo`), phần chung ở `
 1. `bl/bin/python caoboi.py L/caoboi het` dựng mọi hình ra PNG (thay `het` bằng tên hình, cách nhau dấu phẩy, để dựng lại vài hình).
 2. `bl/bin/python quayxuat.py L caoboi` cắt, viền, nén webp vào `../caoboi/lop`.
 
+Cảnh rồng đấu hổ ở bảng quảng cáo và ô Rồng Hổ (`rongho/`): hai con có xương, dựng từng khung bằng Cycles.
+`pip install bpy==5.3.1 numpy pillow scipy scikit-image`, rồi trong `rongho/`: `python3 canh.py <thư mục khung>` (72 khung 1152x512, khoảng 15-25 phút trên 4 nhân),
+`python3 xuat.py <thư mục khung>` ghép thành `../../longho/lop/chien0..2.webp`. `ho.py` là hổ (lưới SDF, xương, lông sợi), `rong.py` là rồng (vảy rời trên thân uốn),
+`canh.py` là biên đạo một vòng kín. Kỹ xảo va chạm vẽ thêm trên canvas (`ssLongHo` trong `g/sanhsong.js`); đổi nhịp đánh thì sửa cả mốc `SS_RH` ở đó.
+
 Ngoại lệ: hình người chia bài ở assets/generated/longhoban dùng lưới cơ thể MakeHuman (giấy phép CC0), xem README trong thư mục nguon của nó.

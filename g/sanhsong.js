@@ -724,20 +724,76 @@ function ssKhoBau(s) {
   }
   ssRuongMo(s, s.rong ? x0 + o * 4 + (s.W - x0 - o * 4) / 2 : s.cx, s.H * (s.rong ? .62 : .72), s.rong ? s.H * 1.2 : u * .76);
 }
+// Rong dau Ho: 72 khung dung san (assets/generated/nguon/rongho), 3 dai 4x6 o 576x256, lap kin vong.
+// Ky xao (khi the, chop va cham, tia lua, vet vuot, la bai) ve them tren canvas theo dung nhip cua khung.
+const SS_RH = { n: 72, T: 3.2, ow: 576, oh: 256, cham: [.45, .42], vuot: [[.457, .36], [.444, .52], [.497, .71]] };
+function ssRongHoKhung(c, k, x, y, w, h) {
+  const d = Math.floor(k / 24), i = ssImg(`longho/chien${d}`), o = k % 24;
+  if (i) c.drawImage(i, o % 4 * SS_RH.ow, Math.floor(o / 4) * SS_RH.oh, SS_RH.ow, SS_RH.oh, x, y, w, h);
+  return !!i;
+}
+function ssTiaSet(c, x0, y0, x1, y1, hat, lech, mau, day) { // tia set ngoan ngoeo tu (x0,y0) toi (x1,y1)
+  c.beginPath(); c.moveTo(x0, y0);
+  for (let q = 1; q < 7; q++) { const p = q / 7; c.lineTo(x0 + (x1 - x0) * p + (ssNgau(hat + q) - .5) * lech, y0 + (y1 - y0) * p + (ssNgau(hat + q * 7) - .5) * lech); }
+  c.lineTo(x1, y1); c.strokeStyle = mau; c.lineWidth = day; c.stroke();
+}
 function ssLongHo(s) {
-  ssCanh(s, 'longho/nen', .15);
-  const c = s.c, { x } = ssCho(s), T = 3, v = s.t % T, n = Math.floor(s.t / T), dam = Math.sin(ssTron(v, 1.5, .5) * Math.PI), thang = n % 2;
-  const h = s.rong ? s.H * 1.02 : s.u * .62, kc = s.rong ? Math.min(s.B.w * .34, s.H * 1.7) : s.u * .29, y = s.H * (s.rong ? .5 : .34);
-  const rx = x - kc + dam * kc * .35, hx = x + kc - dam * kc * .35;
-  if (s.rong) ssRong(s, t => [s.W * (.5 + .46 * Math.sin(t * .9)), s.H * (.5 + .3 * Math.sin(t * 2.1))], s.t, s.H / 300);
-  ssSang(c, rx, y, h * .8, '#20d8ff', .5 + .2 * Math.sin(s.t * 5)); ssSang(c, hx, y, h * .8, '#ff8a20', .5 + .2 * Math.cos(s.t * 5));
-  ssAnh(c, 'longhoban/rong', rx, y + Math.sin(s.t * 3) * h * .05, h * (1 + dam * .12), Math.sin(s.t * 2) * .08 + dam * .12);
-  ssAnh(c, 'longhoban/ho', hx, y + Math.cos(s.t * 3) * h * .05, h * (1 + dam * .12), -Math.sin(s.t * 2.4) * .08 - dam * .12);
-  if (v > 1.7 && v < 2.5) { ssNo(c, x, y, h * .5, (v - 1.7) / .8, n, 14); c.strokeStyle = '#e8f8ff'; c.lineWidth = 2; for (let j = 0; j < 5; j++) { c.beginPath(); c.moveTo(x, y); let px = x, py = y; for (let q = 0; q < 4; q++) { px += Math.cos(j * 1.26) * h * .1 + (ssNgau(n + j * 9 + q + Math.floor(s.t * 20)) - .5) * h * .1; py += Math.sin(j * 1.26) * h * .1 + (ssNgau(j + q * 5 + Math.floor(s.t * 20)) - .5) * h * .1; c.lineTo(px, py); } c.stroke(); } }
-  const lh = s.rong ? s.H * .46 : s.u * .3, ly = s.H * (s.rong ? .68 : .66), thu = ssEm(ssTron(v, 2.7, .3));
-  [['Ks', -1], ['9h', 1]].forEach(([la, ben], i) => {
-    const sang = v > 1.6 && (ben > 0) === !!thang ? .6 + .4 * Math.sin(v * 14) : 0;
-    ssBay(c, la, [x, -lh], [x + ben * lh * .46, ly - thu * s.H], lh, ssTron(v, i * .15, .3), ssTron(v, .6 + i * .45, .3), ben * .08, sang);
+  ssCanh(s, 'longho/nen', .48);
+  const c = s.c, R = SS_RH, p = (s.t / R.T) % 1, k = Math.floor(p * R.n + 1e-6) % R.n;
+  [0, 1, 2].forEach(d => ssImg(`longho/chien${d}`));
+  let h = s.rong ? Math.min(s.H * 1.04, s.B.w * 1.3 / 2.25) : s.W * 1.22 / 2.25;
+  const w = h * 2.25, x = s.rong ? Math.min(s.W - w * .96, s.B.x + (s.B.w - w) / 2 + w * .03) : s.cx - w / 2, y = s.rong ? (s.H - h) / 2 : s.H * .4 - h / 2;
+  const px = u => x + u * w, py = v => y + v * h, [mx, my] = [px(R.cham[0]), py(R.cham[1])];
+  const no = ssTron(p, .392, .17), rung = no > 0 && no < .45 ? (1 - no / .45) * h * .022 : 0, dong = Math.floor(s.t * 18);
+  c.save(); c.translate(Math.sin(s.t * 91) * rung, Math.cos(s.t * 77) * rung);
+  // khi the hai phe, manh len luc guom nhau
+  const cang = 1 - ssTron(p, .2, .15) + ssTron(p, .72, .2);
+  ssSang(c, px(.27), py(.48), h * .72, '#0fb8d8', .28 + .1 * Math.sin(s.t * 5));
+  ssSang(c, px(.74), py(.6), h * .7, '#ff6a10', .3 + .1 * Math.cos(s.t * 5.6));
+  for (const [u, mau] of [[.74, '#ff8a28'], [.27, '#30d8f0']]) ssSang(c, px(u), py(.93), h * .3, mau, .3);
+  // set tich tu giua hai con
+  if (cang > 0 && s.rong) {
+    c.save(); c.globalCompositeOperation = 'lighter'; c.globalAlpha = .55 * ssK(cang) * (ssNgau(dong) > .45 ? 1 : .15);
+    for (let j = 0; j < 2; j++) ssTiaSet(c, mx + (j - .5) * h * .08, -2, mx + (ssNgau(dong + j) - .5) * h * .3, py(.62 + .2 * j), dong * 13 + j * 31, h * .16, j ? '#ffb060' : '#8ff0ff', 1.4);
+    c.restore();
+  }
+  ssRongHoKhung(c, k, x, y, w, h);
+  c.globalCompositeOperation = 'lighter'; c.lineCap = 'round';
+  // vet vuot: ba lan mong quet theo duong vuot
+  const vv = ssTron(p, .43, .14);
+  if (vv > 0 && vv < 1) {
+    const [a, b, d] = R.vuot.map(([u, v]) => [px(u), py(v)]), dau = ssK(vv * 1.7), cuoi = ssK(vv * 1.7 - .55);
+    const diem = (t, lech) => [(1 - t) ** 2 * a[0] + 2 * t * (1 - t) * b[0] + t * t * d[0] + lech, (1 - t) ** 2 * a[1] + 2 * t * (1 - t) * b[1] + t * t * d[1]];
+    for (let j = -1; j < 2; j++) for (let q = 0; q < 14; q++) {
+      const t0 = cuoi + (dau - cuoi) * q / 14, t1 = cuoi + (dau - cuoi) * (q + 1) / 14, m = Math.sin((q + .5) / 14 * Math.PI);
+      c.beginPath(); c.moveTo(...diem(t0, j * h * .045)); c.lineTo(...diem(t1, j * h * .045));
+      c.strokeStyle = `rgba(255,226,170,${(1 - vv) * .9})`; c.lineWidth = h * .022 * m * (j ? .7 : 1); c.stroke();
+    }
+  }
+  // va cham: chop, vong xung kich, tia lua
+  if (no > 0 && no < 1) {
+    const tan = 1 - no;
+    ssSang(c, mx, my, h * (.2 + .5 * ssEm(ssK(no * 3))), '#fff2c0', tan ** 2.5);
+    ssSang(c, mx, my, h * (.5 + no * .5), '#ff8020', .55 * tan ** 2);
+    c.strokeStyle = `rgba(255,236,200,${.8 * tan ** 2})`; c.lineWidth = h * .025 * tan + .5; c.beginPath(); c.ellipse(mx, my, h * .75 * (1 - tan ** 3), h * .55 * (1 - tan ** 3), 0, 0, 7); c.stroke();
+    if (no < .28) for (let j = 0; j < 6; j++) { const g = j * 1.047 + .4; ssTiaSet(c, mx, my, mx + Math.cos(g) * h * .42, my + Math.sin(g) * h * .36, dong * 7 + j * 19, h * .09, j % 2 ? '#a8f4ff' : '#fff0c0', 1.6 * (1 - no * 3) + .4); }
+    for (let j = 0; j < 34; j++) {
+      const g = ssNgau(j + 3) * 6.283, v = h * (.3 + .75 * ssNgau(j + 60)), e = 1 - tan * tan, e0 = Math.max(0, e - .09), r = e => [mx + Math.cos(g) * v * e, my + Math.sin(g) * v * e * .7 + h * .35 * e * e];
+      c.beginPath(); c.moveTo(...r(e0)); c.lineTo(...r(e)); c.strokeStyle = j % 4 ? `rgba(255,${170 + j * 2},80,${tan})` : `rgba(150,240,255,${tan})`; c.lineWidth = h * .011 * tan + .4; c.stroke();
+    }
+  }
+  // tan lua bay len
+  for (let j = 0; j < (s.rong ? 22 : 8); j++) {
+    const q = (ssNgau(j + 8) + s.t * (.16 + .2 * ssNgau(j))) % 1, u = ssNgau(j + 21), r = h * .007 * (1 - q) + .5;
+    c.fillStyle = u < .45 ? `rgba(110,225,255,${.7 * (1 - q)})` : `rgba(255,160,60,${.8 * (1 - q)})`;
+    c.beginPath(); c.arc(px(u) + Math.sin(s.t * 2 + j) * h * .05, py(1 - q * 1.05), r, 0, 7); c.fill();
+  }
+  c.restore();
+  // la bai up lat ngua luc hai ben guom nhau, thu di truoc khi lao vao
+  const lh = s.rong ? s.H * .18 : s.u * .16, ly = s.rong ? s.H * .82 : s.H * .84 - lh * .5, q = (p + .28) % 1;
+  if (q < .46) [['Ks', -1], ['9h', 1]].forEach(([la, ben], i) => {
+    const vao = ssEm(ssTron(q, i * .03, .09)), ra = ssEm(ssTron(q, .38, .08));
+    ssBay(c, la, [px(.455), s.H + lh], [px(.455) + ben * lh * .4, ly + ra * (lh + s.H - ly)], lh, vao, ssTron(q, .13 + i * .05, .08), ben * .08, q > .27 && !i ? .7 : 0);
   });
 }
 
@@ -793,6 +849,8 @@ if (typeof document !== 'undefined' && 'IntersectionObserver' in window) {
     ds.forEach((s, i) => {
       // may yeu: chia doi so o moi khung cho khoi giat
       if (nang > 1 && !s.rong && s.W && (i + khung) % nang) return;
+      // canh chay theo dai khung dung san: chi ve lai khi sang khung moi (do nang may)
+      if (s.id === 'longho' && !dung) { const k = Math.floor((ms / 1000 + s.lech) * SS_RH.n / SS_RH.T); if (k === s.khung && s.moi === ssMoi) return; s.khung = k; }
       const W = s.cv.clientWidth, H = s.cv.clientHeight;
       if (!W || !H) return;
       if (s.W !== W || s.H !== H) { s.W = W; s.H = H; s.cv.width = Math.round(W * dpr); s.cv.height = Math.round(H * dpr); }
