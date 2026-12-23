@@ -123,7 +123,65 @@ const QT = (() => {
     gui($('monf'), 'qt/mon', x => ({ mon: { ...(id ? { id } : {}), ten: x.ten.value, loai: x.loai.value, gia: +x.gia.value, giatri: x.loai.value === 'chip' ? +x.chip.value : x[x.loai.value].value, bat: x.bat.checked, thutu: +x.thutu.value } }), () => { hop.close(); note('Đã lưu món.'); return render(); });
   }
 
+  // ===== Su kien =====
+  let sk = {}; const skRong = { xem: 0, bam: 0, nguoi: 0, luot: 0, chip: 0, point: 0, spin: 0 }, gopY = (o, v) => Object.entries(o).map(([k, t]) => `<option value="${k}" ${k === String(v ?? '') ? 'selected' : ''}>${t}</option>`).join('');
+  const troCo = GAMES.filter(g => g.ready).map(g => [g.id, g.name]), TOI = Object.fromEntries([['', 'Theo trò của nhiệm vụ'], ['checkin', 'Điểm danh'], ['spin', 'Vòng quay'], ['shop', 'Đổi chip'], ...troCo]);
+  const skTt = p => { const n = `${day()} ${new Date().toLocaleTimeString('sv').slice(0, 5)}`; return promoLive(p) ? 'Đang chạy' : !p.on ? 'Đang tắt' : p.start && `${p.start} ${p.gioTu || '00:00'}` > n ? 'Chưa tới giờ' : 'Đã kết thúc'; };
+  const phat = x => [['chip', 'chip'], ['point', 'điểm'], ['spin', 'lượt quay']].filter(([k]) => x[k]).map(([k, t]) => `${num(x[k])} ${t}`).join(', ') || '0';
+  pages.promos = async () => {
+    [CFG, sk] = [await api('config'), (await api('qt/sukien')).so]; const l = CFG.promos, t = { ...skRong }; for (const x of Object.values(sk)) for (const k in t) t[k] += x[k] || 0;
+    return `<div class="head"><h2>Sự kiện</h2><button class="main" data-qt="sksua">Tạo sự kiện</button></div>
+      <div class="stats">${[['Đang chạy', l.filter(promoLive).length], ['Lượt xem', t.xem], ['Lượt bấm', t.bam], ['Lượt nhận thưởng', t.luot]].map(([a, b]) => `<div class="card"><span>${a}</span><b>${num(b)}</b></div>`).join('')}</div>
+      <p class="luu-y">Tổng đã phát: ${phat(t)}. Máy chủ cấp thưởng và chặn nhận hai lần. Số ván của nhiệm vụ do trình duyệt đếm (trừ trò máy chủ rút kết quả), nên hãy đặt thưởng nhiệm vụ vừa phải. Mỗi người xem chỉ đếm một lần trong 30 phút.</p>
+      ${l.length ? `<div class="dssk">${l.map((p, i) => { const x = { ...skRong, ...sk[p.id] }, id = esc(p.id); return `<div class="khoi"><div class="sk-dong"><div class="sk-thu"><button data-qt="sklen" data-id="${id}" ${i ? '' : 'disabled'} aria-label="Đưa ${esc(p.title)} lên">▲</button><button data-qt="skxuong" data-id="${id}" ${i < l.length - 1 ? '' : 'disabled'} aria-label="Đưa ${esc(p.title)} xuống">▼</button></div>
+        <div class="sk-tin"><b>${esc(p.title)}</b> <span class="st ${promoLive(p) ? 'live' : ''}">${skTt(p)}</span><small>${PROMO_TYPES[p.type]}${p.type === 'code' ? ` ${esc(p.code)}` : ''} · ${p.moc?.length ? `${p.moc.length} phần thưởng` : rewardText(p)} · ${SK_NOI[p.noi || '']}</small><small>${p.start ? `${dateVi(p.start)} ${esc(p.gioTu || '')}` : 'Từ bây giờ'} đến ${p.end ? `${dateVi(p.end)} ${esc(p.gioDen || '')}` : 'không giới hạn'}${skDkChu(p) ? ` · ${skDkChu(p)}` : ''}</small></div></div>
+        <dl class="sk-so"><div><dt>Lượt xem</dt><dd>${num(x.xem)}</dd></div><div><dt>Lượt bấm</dt><dd>${num(x.bam)}</dd></div><div><dt>Người nhận</dt><dd>${num(x.nguoi)}</dd></div><div><dt>Lượt nhận</dt><dd>${num(x.luot)}${p.suat ? `/${num(p.suat)}` : ''}</dd></div><div><dt>Đã phát</dt><dd>${phat(x)}</dd></div></dl>
+        <div class="acts"><button data-toggle="${id}">${p.on ? 'Tắt' : 'Bật'}</button><button data-qt="sknhan" data-id="${id}">Người nhận</button><button data-qt="skban" data-id="${id}">Nhân bản</button><button data-qt="sksua" data-id="${id}">Sửa và xem trước</button><button class="del" data-del="${id}">Xóa</button></div></div>`; }).join('')}</div>` : '<p class="empty">Chưa có sự kiện nào. Bấm Tạo sự kiện để bắt đầu.</p>'}`;
+  };
+  async function skNhan(id, trang = 0) {
+    const p = CFG.promos.find(x => x.id === id), r = await api(`qt/sukien/nhan?id=${encodeURIComponent(id)}&trang=${trang}`);
+    mo(`<h2>Người nhận: ${esc(p.title)}</h2>${bang(['Lúc', 'Tên', 'Phần', 'Thưởng|'], r.list.map(x => { const m = +/-m(\d+)$/.exec(x.slot)?.[1]; return `<tr><td class="nw">${when(x.at)}</td><td>${esc(x.name ?? 'Đã xóa')}${may(x)}</td><td>${m ? esc(p.moc?.[m - 1]?.ten || `Mức ${m}`) : ''}</td>${so(`+${num(x.amount)} ${REWARDS[x.reward]}`)}</tr>`; }), 'Chưa có ai nhận.')}
+      <div class="acts" style="margin-top:12px">${trang ? `<button data-qt="sktr" data-id="${esc(id)}" data-v="${trang - 1}">Mới hơn</button>` : ''}${r.more ? `<button data-qt="sktr" data-id="${esc(id)}" data-v="${trang + 1}">Cũ hơn</button>` : ''}<button data-close>Đóng</button></div>`, true);
+  }
+  function suaSk(id, ban) {
+    const v = { type: 'gift', title: '', desc: '', noidung: '', reward: 'chip', amount: 100, start: '', end: '', gioTu: '', gioDen: '', code: '', game: '', goal: 10, noi: 'ca', kieu: 'anh', hinh: '', toi: '', nut: '', dk: '', dkn: 0, gioihan: 0, suat: 0, on: true, moc: [], ...(id ? CFG.promos.find(x => x.id === id) : {}) };
+    if (ban) { v.title = `${v.title.slice(0, 48)} (bản sao)`; v.on = false; v.code = ''; }
+    let ma = v.hinh, moc = (v.moc.length ? v.moc : [{ ten: '', game: '', goal: 10, reward: 'chip', amount: 100 }]).map(m => ({ ...m }));
+    const troO = x => gopY({ '': 'Trò bất kỳ', ...Object.fromEntries(troCo) }, x), so1 = (n, min, max, val) => `<input name="${n}" type="number" inputmode="numeric" min="${min}" max="${max}" step="1" required value="${val}">`;
+    mo(`<h2>${ban ? 'Nhân bản sự kiện' : id ? 'Sửa sự kiện' : 'Tạo sự kiện'}</h2><div class="sk-hai"><form id="skf">
+      <label>Tên sự kiện<input name="title" required maxlength="60" value="${esc(v.title)}"></label><label>Mô tả ngắn<input name="desc" maxlength="200" value="${esc(v.desc)}"></label><label>Nội dung chi tiết<textarea name="noidung" rows="3" maxlength="1000">${esc(v.noidung)}</textarea></label>
+      <label>Hình (PNG, JPG hoặc WebP, tối đa 400 KB, nên dùng 1200 x 400)<input name="tep" type="file" accept="image/png,image/jpeg,image/webp"></label><button type="button" data-bohinh>Dùng hình có sẵn</button>
+      <div class="two"><label>Loại<select name="type">${gopY(PROMO_TYPES, v.type)}</select></label><label data-k="mission">Cách trình bày<select name="kieu">${gopY(SK_KIEU, v.kieu)}</select></label><label data-k="code">Mã quà<input name="code" required maxlength="20" pattern="[A-Za-z0-9]{4,20}" title="4 đến 20 chữ cái không dấu hoặc số" value="${esc(v.code)}"></label></div>
+      <div class="two"><label data-k="tro">Trò chơi<select name="game">${troO(v.game)}</select></label><label data-k="van">Số ván cần chơi${so1('goal', 1, 1000, v.goal)}</label></div>
+      <div class="two" data-k="don"><label>Phần thưởng<select name="reward">${gopY(REWARDS, v.reward)}</select></label><label>Số lượng${so1('amount', 1, 100000, v.amount)}</label></div>
+      <fieldset data-k="moc" id="skmoc"></fieldset>
+      <div class="two"><label>Ai được nhận<select name="dk">${gopY(SK_DK, v.dk)}</select></label><label data-k="dkn">Số ngày${so1('dkn', 1, 365, v.dkn || 7)}</label></div>
+      <div class="two"><label>Mỗi người tối đa (0: không giới hạn)${so1('gioihan', 0, 1000, v.gioihan)}</label><label>Tổng số suất (0: không giới hạn)${so1('suat', 0, 1000000, v.suat)}</label></div>
+      <div class="two"><label>Ngày bắt đầu<input name="start" type="date" value="${v.start}"></label><label>Giờ bắt đầu<input name="gioTu" type="time" value="${v.gioTu}"></label></div><div class="two"><label>Ngày kết thúc<input name="end" type="date" value="${v.end}"></label><label>Giờ kết thúc<input name="gioDen" type="time" value="${v.gioDen}"></label></div>
+      <label data-k="hien">Vị trí hiện<select name="noi">${gopY(SK_NOI, v.noi)}</select></label><div class="two" data-k="hien"><label>Nút dẫn tới<select name="toi">${gopY(TOI, v.toi)}</select></label><label>Chữ trên nút<input name="nut" maxlength="30" placeholder="Tham gia" value="${esc(v.nut)}"></label></div>
+      <label class="check"><input type="checkbox" name="on" ${v.on ? 'checked' : ''}>Đang bật</label><p class="err" role="alert"></p><div class="acts"><button type="button" data-close>Hủy</button><button class="main">Lưu</button></div></form>
+      <div class="sk-xt"><p class="hint">Xem trước như người chơi thấy</p><div class="sk-nd" id="skx" inert></div></div></div>`, true);
+    const f = $('skf'), x = f.elements;
+    const doc = () => { const loai = x.type.value, nv = loai === 'mission', co = nv && x.kieu.value !== 'anh', quaMa = loai === 'code'; return { ...(id && !ban ? { id } : {}), type: loai, title: x.title.value, desc: x.desc.value, noidung: x.noidung.value, hinh: ma, kieu: nv ? x.kieu.value : 'anh', code: quaMa ? x.code.value : '', game: nv && x.kieu.value !== 'nv' ? x.game.value : '', goal: nv && !co ? +x.goal.value : 1, reward: co ? moc[0].reward : x.reward.value, amount: co ? moc[0].amount : +x.amount.value, ...(co ? { moc } : {}), dk: x.dk.value, dkn: x.dk.value ? +x.dkn.value : 0, gioihan: +x.gioihan.value, suat: +x.suat.value, start: x.start.value, end: x.end.value, gioTu: x.start.value && x.gioTu.value, gioDen: x.end.value && x.gioDen.value, noi: quaMa ? '' : x.noi.value, toi: quaMa ? '' : x.toi.value, nut: x.nut.value, on: x.on.checked }; };
+    const veMoc = () => { const nv = x.kieu.value === 'nv', o = (m, k, max) => `<input data-m="${k}" type="number" inputmode="numeric" min="1" max="${max}" step="1" required value="${m[k]}">`; $('skmoc').innerHTML = `<legend>${nv ? 'Danh sách nhiệm vụ' : 'Các mức thưởng, số ván tăng dần'}</legend>${moc.map((m, i) => `<div class="sk-m" data-i="${i}"><label>Tên (có thể bỏ trống)<input data-m="ten" maxlength="60" value="${esc(m.ten)}"></label>${nv ? `<label>Trò<select data-m="game">${troO(m.game)}</select></label>` : ''}<label>Số ván${o(m, 'goal', 100000)}</label><label>Thưởng${o(m, 'amount', 100000)}</label><label>Loại<select data-m="reward">${gopY(REWARDS, m.reward)}</select></label><button type="button" class="del" data-bomoc="${i}" ${moc.length > 1 ? '' : 'disabled'}>Bỏ</button></div>`).join('')}<button type="button" data-themmoc ${moc.length < 9 ? '' : 'disabled'}>Thêm phần thưởng</button>`; };
+    // An o khong dung toi va tat luon, de trinh duyet khong bat dien
+    const ve = () => {
+      const loai = x.type.value, nv = loai === 'mission', co = nv && x.kieu.value !== 'anh', bat = { mission: nv, code: loai === 'code', tro: nv && x.kieu.value !== 'nv', van: nv && !co, don: !co, moc: co, dkn: !!x.dk.value, hien: loai !== 'code' };
+      f.querySelectorAll('[data-k]').forEach(e => { e.hidden = !bat[e.dataset.k]; }); f.querySelectorAll('input,select,textarea').forEach(e => { e.disabled = !!e.closest('[data-k][hidden]'); });
+      $('skx').innerHTML = skVe({ ...doc(), id: id || 'moi' }, { tt: () => 'ready', tien: m => Math.floor(m.goal / 2) });
+    };
+    veMoc(); ve();
+    f.addEventListener('input', e => { const k = e.target.dataset.m; if (k) moc[+e.target.closest('.sk-m').dataset.i][k] = k === 'goal' || k === 'amount' ? +e.target.value : e.target.value; if (e.target === x.kieu || e.target === x.type) veMoc(); ve(); });
+    f.addEventListener('click', e => { const d = e.target.closest('button')?.dataset; if (!d) return; if ('themmoc' in d) moc.push({ ...moc.at(-1), ten: '', goal: Math.min(1e5, (moc.at(-1).goal || 1) * 2) }); else if (d.bomoc) moc.splice(+d.bomoc, 1); else if ('bohinh' in d) { ma = ''; x.tep.value = ''; } else return; veMoc(); ve(); });
+    x.tep.onchange = () => taiHinh(x.tep, f, m => { ma = m; ve(); });
+    gui(f, 'promo', () => ({ promo: doc() }), () => { hop.close(); note('Đã lưu sự kiện.'); return render(); });
+  }
+
   // ===== Quang cao =====
+  async function taiHinh(o, f, xong) {
+    const t = o.files[0], loi = f.querySelector('.err'), nut = f.querySelector('.main'); if (!t) return; loi.textContent = ''; nut.disabled = true;
+    try { if (t.size > 400 * 1024) throw new Error('Hình tối đa 400 KB.'); const b = new Uint8Array(await t.arrayBuffer()); let s = ''; for (let i = 0; i < b.length; i += 8192) s += String.fromCharCode(...b.subarray(i, i + 8192)); xong((await api('qt/qc/hinh', { data: btoa(s) })).ma); } catch (x) { loi.textContent = x.message; o.value = ''; } finally { nut.disabled = false; }
+  }
   let dsQc = null; const hinhQc = ma => '/api/qc/hinh?ma=' + encodeURIComponent(ma), GIA = { thang: 'đ mỗi tháng', nghin: 'đ cho 1.000 lượt hiện', bam: 'đ mỗi lượt bấm' };
   pages.qc = async () => {
     dsQc = await api('qt/qc');
@@ -139,10 +197,7 @@ const QT = (() => {
       <label>Link<input name="link" type="url" required maxlength="500" pattern="https://.+" title="Link bắt đầu bằng https://" value="${esc(v.link)}"></label><div class="two"><label>Vị trí<select name="vitri">${op(dsQc.vitri, v.vitri)}</select></label><label>Thứ tự<input name="thutu" type="number" min="0" max="999" step="1" value="${v.thutu}"></label></div><div class="two"><label>Bắt đầu<input name="tu" type="date" value="${v.tu}"></label><label>Kết thúc<input name="den" type="date" value="${v.den}"></label></div>
       <div class="two"><label>Cách tính tiền<select name="cach">${op(dsQc.cach, v.cach)}</select></label><label>Đơn giá (đồng)<input name="gia" type="number" min="0" max="10000000000" step="1" required value="${v.gia}"></label></div><p class="hint">Đổi đơn giá chỉ áp cho lượt đếm sau lúc lưu. Giá tháng chia đều theo ngày.</p><label class="check"><input type="checkbox" name="bat" ${v.bat ? 'checked' : ''}>Đang bật</label><p class="err" role="alert"></p><div class="acts"><button type="button" data-close>Hủy</button><button class="main">Lưu</button></div></form>`);
     const f = $('qcf'), ve = () => { $('qcx').innerHTML = ma ? `<p class="hint">Xem trước</p><img class="anhqc" src="${hinhQc(ma)}" alt="Hình quảng cáo">` : ''; }; ve();
-    f.elements.tep.onchange = async e => {
-      const t = e.target.files[0], loi = f.querySelector('.err'), nut = f.querySelector('.main'); if (!t) return; loi.textContent = ''; nut.disabled = true;
-      try { if (t.size > 400 * 1024) throw new Error('Hình tối đa 400 KB.'); const b = new Uint8Array(await t.arrayBuffer()); let s = ''; for (let i = 0; i < b.length; i += 8192) s += String.fromCharCode(...b.subarray(i, i + 8192)); ma = (await api('qt/qc/hinh', { data: btoa(s) })).ma; ve(); } catch (x) { loi.textContent = x.message; e.target.value = ''; } finally { nut.disabled = false; }
-    };
+    f.elements.tep.onchange = e => taiHinh(e.target, f, m => { ma = m; ve(); });
     gui(f, 'qt/qc', x => ({ qc: { ...(id ? { id } : {}), ten: x.ten.value, hinh: ma, link: x.link.value, vitri: x.vitri.value, tu: x.tu.value, den: x.den.value, thutu: +x.thutu.value, bat: x.bat.checked, cach: x.cach.value, gia: +x.gia.value } }), () => { hop.close(); note('Đã lưu chiến dịch.'); return render(); });
   }
 
@@ -197,6 +252,7 @@ const QT = (() => {
     if (qt === 'tlxem') lam(() => xemTile(id)); else if (qt === 'tlmd') datMuc(id, ''); else if (qt === 'tlve') Object.keys(tl.bang).forEach(i => datMuc(i, '')); else if (qt === 'tlbo') Object.keys(doi).forEach(i => datMuc(i, String(tl.muc[i] ?? ''))); else if (qt === 'tlluu') lam(luuTile);
     else if (qt === 'mbat') act(b, () => api('qt/may/bat', { id: n, bat: !!v }));
     else if (qt === 'mon') suaMon(n || 0); else if (qt === 'monbat') { const m = dsMon.mon.find(x => x.id === n); act(b, () => api('qt/mon', { mon: { ...monGoc(m), bat: !m.bat } })); }
+    else if (qt === 'sksua') suaSk(id); else if (qt === 'skban') suaSk(id, true); else if (qt === 'sknhan') lam(() => skNhan(id)); else if (qt === 'sktr') lam(() => skNhan(id, +v)); else if (qt === 'sklen' || qt === 'skxuong') act(b, () => api('promo/order', { id, huong: qt === 'sklen' ? -1 : 1 }));
     else if (qt === 'qc') suaQc(n || 0); else if (qt === 'qcbat') { const x = dsQc.list.find(y => y.id === n); act(b, () => api('qt/qc', { qc: { ...qcGoc(x), bat: !x.bat } })); }
     else if (qt === 'bcng') { ky = { tu: day(+v), den: day() }; render(); } else if (qt === 'bcl') lam(async () => { bcLoai = v; bcTrang = 0; await veNguoi(); document.querySelectorAll('[data-qt=bcl]').forEach(x => x.classList.toggle('main', x.dataset.v === v)); }); else if (qt === 'bctr') lam(() => { bcTrang += +v; return veNguoi(); });
     else if (qt === 'bclech') { loc = { q: '', loai: v, tt: 'lech', xep: '' }; page = 'players'; from = 0; render(); }

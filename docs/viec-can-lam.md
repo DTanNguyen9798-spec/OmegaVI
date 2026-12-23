@@ -50,9 +50,9 @@ Mục tiêu: khách vào nhanh, chơi không khựng, không mất chip. Làm th
 - [x] **Đăng ký**: tên tài khoản, mật khẩu, captcha 5 số tự vẽ (`dangky.js`). Chỉ bật khi chạy `node dev.js`; LIVE chưa có. Khi lên online nên cân nhắc Cloudflare Turnstile vì captcha chữ số chỉ chặn được bot đơn giản.
 - [x] **Số điện thoại**: lưu ở bảng `sdt`, chỉ trả về số đã che, luôn là "chưa xác minh".
 - [ ] **Gửi OTP xác minh số**: cần chọn nhà gửi tin. Khi có OTP thì mới chặn một số dùng cho nhiều tài khoản.
-- [ ] **Popup sự kiện và bảng quảng cáo khi đăng nhập**: nhiều sự kiện cùng lúc, trang quản trị tạo, hẹn giờ, theo dõi và tặng thưởng. Không có nạp tiền nên không làm sự kiện nạp.
+- [x] **Popup sự kiện và bảng quảng cáo khi đăng nhập** (`g/sukien.js`, trang quản trị mục Sự kiện). Dữ liệu nằm chung danh sách khuyến mãi. Sự kiện mẫu chỉ có ở DEV. Giờ bắt đầu, kết thúc theo giờ của máy chủ: khi lên online phải chạy với `TZ=Asia/Ho_Chi_Minh`.
 - [ ] **Cài đặt tài khoản**: đổi mật khẩu, ảnh đại diện, lịch sử.
-- [x] **Gộp Casino Live và chống ăn gian** (`live.js`, `soi.js`, `docs/chong-an-gian.md`). Báo cáo quản trị còn phải cộng thêm chip ở bàn (`lv_vi`).
+- [x] **Gộp Casino Live và chống ăn gian** (`live.js`, `soi.js`, `docs/chong-an-gian.md`). Báo cáo quản trị đã cộng chip ở bàn, cược treo và ván đã chốt của Casino Live.
 
 ## Làm sau
 - Dựng lại 12 bộ symbol và nhân vật theo thứ tự trong `danh-gia-giao-dien.md`; bỏ mắt to, thú bông, tên "Khỉ Tí", "Mèo Mun".

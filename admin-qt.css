@@ -1,7 +1,7 @@
 /* Cac trang quan tri mo rong (admin-qt.js) */
 html{background:#1a0a52}
 .moi{display:inline-block;margin-left:8px;padding:1px 9px;border-radius:8px;font:800 13px/1.6 'Baloo 2',sans-serif;vertical-align:middle;background:#0c7a48}
-.moi.dev{background:#ffd23e;color:#2a0a4a}
+.moi.dev{display:none} /* da co bang DEV o dau trang */
 .nhanmay{display:inline-block;margin-left:6px;padding:0 8px;border-radius:8px;background:#1757ac;font-size:13px;font-weight:700;white-space:nowrap}
 .loc{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:14px}
 .loc label{margin:0;flex:1 1 130px;max-width:230px}
@@ -57,3 +57,22 @@ td a{color:var(--gold)}
 .dauh{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:22px 0 8px}
 .dauh h3{margin:0}
 @media(max-width:760px){.haicot{grid-template-columns:1fr}nav{flex-wrap:nowrap!important;overflow-x:auto;padding-bottom:4px;margin:0 -12px;padding-left:12px;padding-right:12px}nav button{flex:none}.so[data-l]{text-align:left}.loc label{max-width:none;flex-basis:45%}.loc label.rong{flex-basis:100%}tr.doi{box-shadow:inset 4px 0 var(--gold)}tr.doi td:first-child{box-shadow:none}[data-l=""]:before{content:none}[data-l=""]{padding-left:12px}[data-l]{padding-left:132px}[data-l]:before{max-width:114px;line-height:1.3}}
+
+/* Su kien */
+.dssk{display:grid;gap:12px}
+.sk-dong{display:flex;gap:12px;align-items:flex-start}
+.sk-thu{display:flex;flex-direction:column;gap:4px}
+.sk-thu button{padding:0 12px;min-height:44px}
+.sk-tin{min-width:0;overflow-wrap:anywhere}.sk-tin small{display:block}
+.khoi .sk-so{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:6px 14px;margin:10px 0}
+.khoi .sk-so dd{text-align:left;margin:0}
+.dssk .acts button,#skf button{min-height:44px}
+.sk-hai{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;align-items:start}
+.sk-xt{position:sticky;top:0}
+#skx{max-height:none;color:#fff}
+#skx .go{border-radius:18px;background:var(--metal);color:var(--ink);font-weight:800;border:0}
+#skf [hidden]{display:none}
+#skmoc{margin:10px 0;padding:8px 12px 12px;border:2px solid var(--line);border-radius:14px;min-width:0}
+.sk-m{display:flex;flex-wrap:wrap;gap:8px;align-items:end;padding:6px 0 10px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.sk-m label{margin:0;flex:1 1 90px;min-width:0}.sk-m label:first-child{flex-basis:100%}
+@media(max-width:760px){.sk-hai{grid-template-columns:minmax(0,1fr)}.sk-xt{position:static}.dssk .acts{justify-content:stretch}.dssk .acts button{flex:1 1 40%}}

@@ -100,6 +100,15 @@ function gan({ store, laDev, Err, GAMES, blank, day, cfg, setCfg, lim, reason, g
 
   // Goi sau khi dev.js da tao bang dev_so
   function noiDev() {
+    // Su kien mau de xem giao dien, chi them mot lan vao co so du lieu Dev. Live khong co
+    if (laDev && !q("SELECT 1 FROM audit WHERE action = 'Thêm sự kiện mẫu'").get()) tx(() => {
+      const k = cfg(), mau = (id, x) => ({ id: 'mau-' + id, on: true, type: 'mission', title: '', desc: '', reward: 'chip', amount: 100, start: '', end: '', code: '', game: '', goal: 1, noi: 'ca', kieu: 'anh', noidung: '', hinh: '', toi: '', nut: '', dk: '', dkn: 0, gioihan: 0, suat: 0, gioTu: '', gioDen: '', ...x }), m = (goal, amount, reward = 'chip', game = '', ten = '') => ({ ten, game, goal, reward, amount });
+      k.promos.push(mau('muc', { title: 'Đường ra vịnh lớn', desc: 'Chơi càng nhiều ván, mở thêm mức thưởng', kieu: 'muc', moc: [m(10, 200), m(30, 500), m(80, 1200), m(150, 3, 'spin')] }),
+        mau('nv', { title: 'Sổ nhiệm vụ', desc: 'Thử mỗi trò vài ván để nhận chip', kieu: 'nv', moc: [m(5, 200, 'chip', 'taixiu'), m(5, 200, 'chip', 'baucua'), m(3, 1, 'spin', 'longho')] }),
+        mau('tanthu', { type: 'gift', title: 'Lì xì tân thủ', desc: 'Quà cho tài khoản mới tạo', amount: 1000, dk: 'moi', dkn: 7, suat: 500 }),
+        mau('diemdanh', { type: 'gift', title: 'Bảy ngày thắp đèn', desc: 'Điểm danh đủ chuỗi để nhận thưởng', amount: 200, reward: 'point', noi: 'popup', dk: 'diemdanh', dkn: 7, toi: 'checkin', nut: 'Đi điểm danh' }));
+      setCfg(k); audit('DEV', 'Thêm sự kiện mẫu', '4 sự kiện, chỉ ở môi trường DEV');
+    });
     // Lenh cong tru cua trang Dev ghi thang vao vi: doc tu so rieng cua no. Bang dev_so do dev.js tao, may chu Dev goi truoc
     if (laDev && q("SELECT 1 FROM sqlite_master WHERE name = 'dev_so'").get()) db.exec(`CREATE TRIGGER IF NOT EXISTS so_du_dev AFTER INSERT ON dev_so WHEN NEW.viec IN ('credit', 'burn', 'set') BEGIN
       ${ghiSql('NEW.pid', '(SELECT loai FROM so_du WHERE pid = NEW.pid)', "'dev'", 'chip', "CASE json_extract(NEW.nd, '$[2]') WHEN 'chip' THEN NEW.sau - NEW.truoc ELSE 0 END")}

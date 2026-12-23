@@ -2,6 +2,38 @@
 // Moi dong: tieng Viet|English. So trong cau viet la #, giu dung thu tu. Cau ghep thi dich tung ve.
 const EN_TU = `
 Bảng xếp hạng|Leaderboard
+Xem sự kiện|View event
+Danh sách sự kiện|Event list
+Có thưởng chưa nhận|Reward waiting
+Hôm nay không hiện nữa|Don't show again today
+Số ván|Rounds
+Thưởng|Reward
+Chưa đủ ván|Keep playing
+Chưa đủ điều kiện|Not eligible yet
+Hết suất|All claimed
+Tham gia|Join
+Bắt đầu #/#/#|Starts #/#/#
+Bắt đầu #/#/# #:#|Starts #/#/# #:#
+Kết thúc #/#/#|Ends #/#/#
+Kết thúc #/#/# #:#|Ends #/#/# #:#
+Mỗi ngày một lần|Once a day
+Tài khoản tạo trong # ngày gần đây|Accounts created in the last # days
+Điểm danh # ngày liên tiếp|Check in # days in a row
+Mỗi người tối đa # lần nhận|Up to # claims per person
+Tổng # suất|# rewards in total
+Bạn đã nhận đủ số lần của sự kiện này|You have claimed this event the maximum number of times
+Sự kiện này đã hết suất|All rewards for this event have been claimed
+Bạn chưa đủ điều kiện nhận|You are not eligible yet
+Đường ra vịnh lớn|Out to the big bay
+Chơi càng nhiều ván|The more rounds you play
+mở thêm mức thưởng|the more rewards unlock
+Sổ nhiệm vụ|Mission book
+Thử mỗi trò vài ván để nhận chip|Try a few rounds of each game for chips
+Lì xì tân thủ|Newcomer red envelope
+Quà cho tài khoản mới tạo|A gift for new accounts
+Bảy ngày thắp đèn|Seven days of lanterns
+Điểm danh đủ chuỗi để nhận thưởng|Complete the check-in streak to claim
+Đi điểm danh|Go check in
 Đang tải…|Loading…
 # tài khoản nhiều chip nhất.|Top # accounts by chips.
 Chip chỉ để chơi, không có giá trị tiền.|Chips are for play only and have no cash value.

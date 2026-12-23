@@ -27,6 +27,8 @@ Năm bàn chung (Rồng Hổ, Baccarat, Roulette, Sicbo, Xóc Đĩa) ở đầu 
 - `app.js`, `games.js`, `mini.js`, `art.js`, `sym.js` (nhân vật, symbol), `fx.js` (chuyển động), `style.css`: sảnh, trò chơi, hình SVG tự vẽ.
 - `g/`: các trò mới, âm thanh (`audio.js`), tài khoản và đồng bộ (`net.js`).
 - `admin.html`, `admin.js`, `admin.css`: trang quản trị.
+- `quantri.js`, `admin-qt.js`: chỉnh số dư, tỉ lệ trả thưởng, tài khoản máy, đổi thưởng, quảng cáo, sự kiện, báo cáo đối chiếu sổ.
+- `g/tile.js`, `maychoi.js`: mức trả của từng trò và máy tính thử mức đó. `g/sukien.js`: cửa sổ sự kiện và slide ở sảnh.
 - `server.js`: trang tĩnh, tài khoản, khuyến mãi, quản trị. Dữ liệu ở `data/` (không đưa lên git).
 
 ## Giới hạn hiện tại

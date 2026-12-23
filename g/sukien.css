@@ -1,6 +1,9 @@
 /* Cua so su kien va slide su kien (g/sukien.js): son mai do, vien vang */
 dialog.sk{width:min(94vw,920px);padding:14px 16px 12px}
 dialog.sk h2{margin-bottom:4px}
+/* Nut dong va thanh duoi du 44px de bam bang ngon tay; ban choi giu kich thuoc rieng */
+dialog:not([class*=g-]) #close{width:44px;height:44px}
+.bottom nav button{min-height:44px}
 dialog.sk .msg:empty{display:none}
 .sk-khung{display:grid;grid-template-columns:230px minmax(0,1fr);gap:14px;text-align:left}
 .sk-ds{display:flex;flex-direction:column;gap:8px;max-height:min(58dvh,470px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:#c98a36 #0000}
@@ -59,4 +62,5 @@ dialog.sk .codebox{margin:10px 0 0}
   .sk-muc td,.sk-muc th{padding-inline:4px}.sk-muc td:first-child{width:42%}
   .banner .sl.sks .sk-vat{right:6px}
 }
+@media(max-height:780px) and (min-width:701px){.sk-dau{height:112px}.sk-vat{height:90px}}
 @media(max-height:480px){.sk-dau{height:84px}.sk-vat{height:66px}.sk-nd,.sk-ds{max-height:54dvh}}
