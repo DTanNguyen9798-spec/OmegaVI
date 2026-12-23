@@ -48,3 +48,39 @@ Commit `cf493ff`, đã push `claude/dung-hinh-local`.
 - Không đổi tỉ lệ, luật, phần chip và số dư.
 - `node --test` trừ `live.test.js`: 225 đạt, 4 trượt (các test này cũng trượt trên bản gốc). `live.test.js` treo cả trên bản gốc nên không chạy lại.
 - Còn thiếu: ô sảnh Rồng Hổ vẫn hình cũ; J Q K là biểu tượng, chưa phải hình người; hổ còn vài chỗ vụn khi nhìn gần; đầu thú trên điện thoại khoảng 110 px (dưới mức 150 px mong muốn); băng cam khi thua giữ nguyên; góc cận khi lật (C), chưa thử trên điện thoại thật. `longhoban/lop/rong.webp`, `ho.webp` và `nguon/dausu.py` không còn dùng, chưa xóa.
+
+## Bắn cá Jackpot Fishing ("Bãi Cát Trong"): sinh vật giá trị cao (viet-script, 23/12/2026)
+
+Chưa commit, chưa ghép game, chưa dựng đủ khung. Ảnh thử: `D:\Code\OMEGAVI-thamkhao\thu-dung\jackpot-fishing\` (`tong-hop.png`, `co-that-1280x720.png` với nền cát chỉ để thử, `vong-boi.png` 12 khung, và 4 ảnh lẻ).
+
+Script mới: `D:\Code\OMEGAVI-dung\assets\generated\nguon\baicat.py` (nạp `cathuc.py`, không sửa tệp cũ).
+
+| Tên | Con | Số khung | Thay cho |
+|---|---|---|---|
+| `bcduoi` | cá đuối ó sao | 48 | `duoi` (chấm bi, trông như đồ chơi) |
+| `bcrua` | đồi mồi mai hổ phách | 48 | `rua` (xanh lá chói) |
+| `bcghe` | ghẹ xanh, chân bơi mái chèo | 36 | `cua`, `cuadong` (nhựa trơn) |
+| `bcmuc` | mực ống có đốm sáng | 48 | `muc` (hồng phẳng) |
+
+Lệnh (PowerShell, T là thư mục tạm; lặp lệnh ghép cho từng tên):
+
+```
+$env:LUONG='8'; $env:PYTHONUTF8='1'
+D:\Code\OMEGAVI-bl\Scripts\python.exe D:\Code\OMEGAVI-dung\assets\generated\nguon\baicat.py T het
+D:\Code\OMEGAVI-bl\Scripts\python.exe D:\Code\OMEGAVI-dung\assets\generated\nguon\ghep.py bcduoi T\bcduoi T\bcduoi.webp
+```
+
+Thử nhanh: `baicat.py T bcrua 48 0,12` (chỉ khung 0 và 12), `NHANH=.5` dựng nhỏ. Đo được 48 khung hết 5 phút; đủ 180 khung ước 20 phút.
+
+Cần giữ khi dựng hàng loạt:
+
+- Đầu quay sang phải (riêng mực: chóp áo đi trước, tay kéo sau). Nhìn từ trên nên đặt `tren: 1` trong `LU_DANG` để xoay theo hướng bơi.
+- Không đổi khung 1,6 đơn vị và `dx`: đuôi cá đuối và xúc tu mực vừa sát mép. Đã kiểm 12 khung, không con nào bị cắt.
+- Giữ đèn trong `quay()`: đèn chính cao trên trái, viền thấp quanh thân, để xoay hướng nào cũng còn khối.
+- Bóng đổ do game vẽ từ dải `b` mà `ghep.py` xuất kèm, lệch xuống phải; không nướng bóng vào hình.
+- Dòng thông số `ghep.py` in ra chép vào `LU_ANH`. Phải lấy lại từ bản đủ khung, không dùng số của bản thử.
+- 12 khung nặng 125 đến 208 KB, đủ khung ước 0,5 đến 0,8 MB mỗi con. Muốn nhẹ thì thêm 4 tên vào bảng `CO` của `ghep.py` (khoảng 400), không giảm số khung.
+
+Giữ nguyên của repo, đã xem và đạt: trùm `rongdau` + `rongthan`, `quy`, `thuyquai`, `casau`, `lunggu`; cá lớn `map`, `kiem`, `nghe`, `voitrang`, `baba`.
+
+Chưa đạt, chưa làm: mắt đồi mồi gần như khuất khi nhìn từ trên; mai ghẹ hơi mờ nét ở giữa khi phóng to; vệt sáng trên cánh cá đuối còn vụn. Cá ông và mực lá khổng lồ (ưu tiên B) chưa dựng, nên trò này chưa có trùm riêng nhìn từ trên; tạm dùng `quy`. Hệ số từng con: đặc tả ghi chưa rõ.
