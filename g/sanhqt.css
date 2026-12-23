@@ -1,0 +1,17 @@
+/* Bang xep hang, doi diem, khung anh, danh hieu, nhan Máy (g/sanhqt.js) */
+.bxh{list-style:none;padding:0;margin:0;text-align:left}
+.bxh li{display:flex;gap:12px;align-items:center;padding:9px 14px;border-radius:12px;background:#1a074599;margin-bottom:6px}
+.bxh li:nth-child(-n+3){background:#7a4a0a99;border:1px solid #ffc62e}
+.bxh i{flex:none;width:30px;font-style:normal;font-weight:800;color:var(--gold);text-align:center}
+.bxh span{flex:1;min-width:0;overflow-wrap:anywhere;font-weight:700}
+.bxh small{display:block;font-weight:500;color:var(--gold)}
+.bxh b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.doi .cell .ava{margin:0;flex:none;width:48px;height:48px}
+.me .ava,.doi .ava,.bxh .ava{position:relative}
+.ava[data-khung]{outline:3px solid var(--k1);outline-offset:2px;box-shadow:0 0 16px 3px var(--k2)}
+[data-khung=vang]{--k1:#ffe27a;--k2:#ffb400}[data-khung=ngoc]{--k1:#4ff0b8;--k2:#0c9a70}[data-khung=lua]{--k1:#ff7a2e;--k2:#e02a10}
+[data-khung=bang]{--k1:#bff1ff;--k2:#2f9be8}[data-khung=sen]{--k1:#ffb0d8;--k2:#d8408c}[data-khung=saobang]{--k1:#d9c8ff;--k2:#8a4bff}
+.hieu{display:block;max-width:130px;overflow:hidden;text-overflow:ellipsis;font-size:11px;line-height:1.2;color:#ffe9a8}
+/* Ban LIVE (hay khong biet moi truong): ghe may tren ban bai luon ghi ro */
+body.ghimay .tl-seat .tl-info b::after,body.ghimay .pm-seat:not([data-ghe="0"]) b::after{content:'Máy';display:inline-block;margin-left:5px;padding:0 6px;border-radius:7px;background:#1757ac;color:#fff;-webkit-text-fill-color:#fff;font-size:11px;font-weight:800;line-height:1.5;vertical-align:middle}
+html[lang=en] body.ghimay .tl-seat .tl-info b::after,html[lang=en] body.ghimay .pm-seat:not([data-ghe="0"]) b::after{content:'Bot'}

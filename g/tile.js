@@ -74,7 +74,7 @@ const TILE = (() => {
     tt('keno', { dat: L => { for (const k in KN_PAY) { Object.assign(KN_PAY[k], KNg[k]); if (L) { const x = L / knT(k); for (const h in KN_PAY[k]) KN_PAY[k][h] = lam(KNg[k][h] * x); } } }, cua: () => Object.keys(KN_PAY).map(k => [`Chọn ${k} số`, knT(k)]) });
 
     // ----- Quay hinh: ca bang tra nhan cung mot so, nen ti le tra nhan dung so do. Chip cua tung buoc lam tron roi moi cong -----
-    // nen: ti le mac dinh, tinh chinh xac (docs/thiet-ke-slot.md); rieng Dem Trung Thu do bang mo phong dai
+    // nen: ti le mac dinh, tinh chinh xac (docs/thiet-ke-slot.md); rieng Dem Trung Thu do bang mo phong 25 trieu van, sai so 0,1%
     const nhan = (id, nen, bang, xong) => {
       const luu = bang.map(([o, k]) => goc(o[k])), he = o => typeof o === 'number' ? 1 : 0; let x = 1;
       const doi = (o, k, v) => { if (he(v)) o[k] = v * x; else for (const i in v) doi(o[k], i, v[i]); };
@@ -85,7 +85,7 @@ const TILE = (() => {
     let slChu = null; const slP0 = slPaytable;
     slPaytable = () => { const L = nay[slId]; const h = slP0(); return L === undefined ? h : h.replace(/(Tổng trả về lý thuyết )(khoảng )?[\d,]+%/, `$1${vi(L)}%`); };
     nhan('denlong', .962399, [[SL_DL, 'p'], [SL_DL, 'scat']], () => {});
-    nhan('trungthu', .9516, [[SL_TT, 'p']], () => {});
+    nhan('trungthu', .9536, [[SL_TT, 'p']], () => {});
     for (const id in SL_GAME) bocVan(SL_GAME[id], id);
     for (const [id, nen, bang] of [['caoboi', .9663, [[QY_CB, 'p'], [QY_CB, 'sc']]], ['movang', .95973, [[QY_MV, 'p'], [QY_MV, 'day']]], ['rongbien', .95033, [[QY_RB, 'p'], [QY_RB, 'sc']]], ['xuongkeo', .95194, [[QY_XK, 'p']]]]) {
       const cu = QY[id].rtp; let v0;

@@ -333,6 +333,8 @@ function gan({ store, laDev, Err, GAMES, blank, day, cfg, setCfg, lim, reason, g
 
     // ----- Ti le tra -----
     'GET /api/admin/qt/tile': admin(async () => { const t = cfg().tile || {}, tr = q('SELECT t.*, (SELECT COUNT(*) FROM tile_so) n FROM tile_so t ORDER BY id DESC LIMIT 60').all(); return { muc: t, gioiHan: MUC, lichsu: tr, ...await luong.goi('bang', { tile: t }), macdinh: (await luong.goi('bang', { tile: {} })).bang }; }),
+    // Bang ti le tinh bang cong thuc cho ca bo muc dang dinh luu, chua ap gi
+    'POST /api/admin/qt/tile/bang': admin(c => { const d = c.body.doi || {}, t = { ...cfg().tile }; for (const [id, m] of Object.entries(d)) { if (!CHINH.includes(id)) bad('Trò này không chỉnh được.'); kiemMuc(m); if (m === null) delete t[id]; else t[id] = m; } return luong.goi('bang', { tile: t }); }),
     'POST /api/admin/qt/tile/xem': admin(async c => {
       const { id, muc } = c.body; if (!CHINH.includes(id)) bad('Trò này không chỉnh được.'); kiemMuc(muc); lim.take(`tile:${c.admin.id}`, 200, 600000);
       return luong.goi('xem', { id, muc, van: 3e5, ms: 1500 });

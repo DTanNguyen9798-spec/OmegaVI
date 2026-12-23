@@ -1,0 +1,59 @@
+/* Cac trang quan tri mo rong (admin-qt.js) */
+html{background:#1a0a52}
+.moi{display:inline-block;margin-left:8px;padding:1px 9px;border-radius:8px;font:800 13px/1.6 'Baloo 2',sans-serif;vertical-align:middle;background:#0c7a48}
+.moi.dev{background:#ffd23e;color:#2a0a4a}
+.nhanmay{display:inline-block;margin-left:6px;padding:0 8px;border-radius:8px;background:#1757ac;font-size:13px;font-weight:700;white-space:nowrap}
+.loc{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:14px}
+.loc label{margin:0;flex:1 1 130px;max-width:230px}
+.loc label.rong{flex:2 1 220px;max-width:none}
+.loc>button,.loc>a{flex:none;min-height:42px}
+.luu-y{margin:0 0 14px;padding:10px 14px;border-left:4px solid var(--gold);border-radius:8px;background:#1a0745b0;font-size:15px}
+.luu-y.loi{border-color:#ff6b81}
+.so{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+th.so{text-align:right}
+.am{color:var(--red)}
+.haicot{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.khoi{background:#1a0745b0;border:2px solid var(--line);border-radius:16px;padding:14px 16px;min-width:0}
+.khoi h3{margin:0 0 8px}
+.khoi dl,.dsqc dl{display:grid;grid-template-columns:1fr auto;gap:4px 12px}
+.khoi dd{font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.khoi dt{color:var(--soft)}
+tr[data-tro] td:last-child{white-space:nowrap}
+.khoi .to{grid-column:1/-1;font-size:30px;line-height:1.2;text-align:left;color:var(--gold);margin-bottom:4px}
+.dc{margin-top:10px;padding:8px 12px;border-radius:10px;font-weight:700;background:#0c7a48}
+.dc.sai{background:#a3123a}
+details{margin-top:14px;border-top:1px solid var(--line);padding-top:8px}
+summary{cursor:pointer;min-height:36px;font-weight:700;font-size:17px}
+.chon3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.chon3 label{margin:0;position:relative}
+.chon3 input{position:absolute;opacity:0;inset:0;min-height:0}
+.chon3 span{display:block;text-align:center;padding:8px;border:2px solid var(--line);border-radius:12px;background:#12063c}
+.chon3 :checked+span{background:var(--metal);color:var(--ink);border-color:#fff3b0}
+.chon3 :focus-visible+span{outline:3px solid #fff;outline-offset:2px}
+.sau{min-height:1.5em;margin-top:8px;color:var(--soft)}
+dialog.rong{width:min(96vw,860px)}
+.muc{display:flex;gap:6px;align-items:center}
+.muc input{width:122px!important;text-align:right}
+.xem{margin-top:6px;font-size:14px;color:var(--soft)}
+.xem b{color:#fff}
+tr.doi td:first-child{box-shadow:inset 4px 0 var(--gold)}
+.thanhluu{position:sticky;bottom:0;z-index:1;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:12px;padding:10px 14px;border:2px solid var(--gold);border-radius:16px;background:#2a1170}
+.bieudo{position:relative;background:#1a0745;border:2px solid var(--line);border-radius:16px;padding:12px 14px}
+.bieudo svg{display:block;width:100%;height:auto;overflow:visible}
+.bieudo text{fill:#d9c8ff;font:500 12px 'Baloo 2',sans-serif}
+.chugiai{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:6px;font-size:14px}
+.chugiai i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px}
+.meo{position:absolute;pointer-events:none;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:#12063c;font-size:14px;white-space:nowrap;box-shadow:0 4px 14px #000a}
+.cot:hover,.cot:focus{fill:#ffffff1c;outline:0}
+.cot{fill:transparent}
+.anhqc{display:block;width:100%;max-height:170px;object-fit:contain;border-radius:10px;background:#0006}
+.dsqc{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.dsqc .khoi{display:flex;flex-direction:column;gap:8px}
+.dsqc .acts{margin-top:auto}
+.dsqc small{color:var(--soft);overflow-wrap:anywhere}
+a.nut{display:inline-flex;align-items:center;min-height:40px;padding:4px 14px;border:2px solid var(--line);border-radius:14px;background:#1a0745;color:#fff;font-weight:700;text-decoration:none}
+a.nut:hover{border-color:var(--gold)}
+td a{color:var(--gold)}
+.dauh{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:22px 0 8px}
+.dauh h3{margin:0}
+@media(max-width:760px){.haicot{grid-template-columns:1fr}nav{flex-wrap:nowrap!important;overflow-x:auto;padding-bottom:4px;margin:0 -12px;padding-left:12px;padding-right:12px}nav button{flex:none}.so[data-l]{text-align:left}.loc label{max-width:none;flex-basis:45%}.loc label.rong{flex-basis:100%}tr.doi{box-shadow:inset 4px 0 var(--gold)}tr.doi td:first-child{box-shadow:none}[data-l=""]:before{content:none}[data-l=""]{padding-left:12px}[data-l]{padding-left:132px}[data-l]:before{max-width:114px;line-height:1.3}}

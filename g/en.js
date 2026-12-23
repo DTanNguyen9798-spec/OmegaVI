@@ -1,6 +1,34 @@
 // Tieng Anh: dich chu dang hien tren trang. Ma tro choi van viet tieng Viet; tep nay thay chu sau khi trang ve xong.
 // Moi dong: tieng Viet|English. So trong cau viet la #, giu dung thu tu. Cau ghep thi dich tung ve.
 const EN_TU = `
+Bảng xếp hạng|Leaderboard
+Đang tải…|Loading…
+# tài khoản nhiều chip nhất.|Top # accounts by chips.
+Chip chỉ để chơi, không có giá trị tiền.|Chips are for play only and have no cash value.
+Đổi điểm|Redeem points
+Đăng nhập ở mục Tính năng để đổi điểm.|Log in from the Menu to redeem points.
+Khung ảnh|Avatar frame
+Danh hiệu|Title
+Nhận # chip|Get # chips
+Đã có|Owned
+Đổi|Redeem
+Không dùng|None
+Chưa có món nào.|No items yet.
+Đã đổi xong|Redeemed
+Chỉ đổi được đồ dùng trong trò, không đổi ra tiền hay quà.|In-game items only, never cash or gifts.
+Tỉ lệ trả về lý thuyết của trò này: khoảng #%.|Theoretical return for this game: about #%.
+Tỉ lệ trả về lý thuyết của trò này: khoảng #% mỗi bước.|Theoretical return for this game: about #% per step.
+Thắng nhận lại x# mức đặt.|A win returns x# your bet.
+# con thì nhận lại x#|# matches returns x#
+x# tiền đặt.|x# your bet.
+Số đơn nhận lại x#.|A single number returns x#.
+#-#/#-# nhận lại x#.|#-#/#-# returns x#.
+Đỏ/Đen|Red/Black
+Chẵn/Lẻ|Even/Odd
+Tá và Cột nhận lại x#.|Dozens and columns return x#.
+nhận x#|pays x#
+Áp dụng như nhau cho mọi người chơi.|The same for every player.
+Chip lẻ được làm tròn lên hoặc xuống ngẫu nhiên, cơ hội đúng bằng phần lẻ.|Fractional chips round up or down at random, with odds equal to the fraction.
 Trò chơi|Games
 Hôm nay|Today
 Tìm kiếm|Search

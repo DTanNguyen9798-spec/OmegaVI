@@ -2,10 +2,10 @@
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>OmegaVI Quản trị</title>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Paytone+One&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="admin.css">
+<link rel="stylesheet" href="admin.css"><link rel="stylesheet" href="admin-qt.css">
 </head><body class="out">
 <aside hidden id="side"><h1>Omega<em>VI</em></h1>
-  <nav><button data-page="overview">Tổng quan</button><button data-page="promos">Khuyến mãi</button><button data-page="games">Trò chơi</button><button data-page="players">Người chơi</button><button data-page="audit">Nhật ký</button></nav>
+  <nav><button data-page="overview">Tổng quan</button><button data-page="promos">Khuyến mãi</button><button data-page="games">Trò chơi</button><button data-page="players">Người chơi</button><button data-page="tile">Tỉ lệ trả thưởng</button><button data-page="may">Tài khoản máy</button><button data-page="mon">Đổi thưởng</button><button data-page="qc">Quảng cáo</button><button data-page="baocao">Báo cáo</button><button data-page="audit">Nhật ký</button></nav>
   <div class="who"><span id="who"></span><a href="index.html">Mở sảnh</a><button id="logout">Đăng xuất</button></div></aside>
 <main>
   <section id="noapi" class="card gate" hidden><h1>Omega<em>VI</em></h1><h2>Chưa có máy chủ</h2><p>Trang quản trị cần máy chủ riêng của OmegaVI. Trong thư mục dự án, chạy:</p><pre>node server.js</pre><p>rồi mở <b>http://localhost:8123/admin.html</b>.</p></section>
@@ -30,5 +30,5 @@
   <div class="acts"><button type="button" data-close>Hủy</button><button class="main">Lưu</button></div>
 </form></dialog>
 <dialog id="pdlg"><div id="pbody"></div></dialog>
-<script src="config.js"></script><script src="admin.js"></script>
+<script src="config.js"></script><script src="admin.js"></script><script src="admin-qt.js"></script>
 </body></html>
