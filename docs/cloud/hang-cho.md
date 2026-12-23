@@ -4,6 +4,12 @@ Hạn: 03/01/2027 (`PLAN.md`). Luật chạy: `docs/cloud/LUAT.md`. Nhánh làm 
 
 Phiên tự động đọc cả bản này (trên `main`) lẫn bản trên nhánh làm việc; việc đã xong thì ghi ở bản trên nhánh, không làm lại.
 
+## Đang dở (ghi 06:42 ngày 24/12, giờ VN) — phiên mới đọc trước
+Chủ dự án bảo: "phần chờ t, m tự làm đi" (mục "Chờ bạn" của OmegaVI).
+- Xong và đã push: tăng điểm danh lên 1.000 điểm; chặn chuỗi điểm danh khai khống; `PROXY=1` cho giới hạn theo IP.
+- Đang làm: agent sửa máy chơi Tiến Lên, Đếm Lá, Sâm Lốc (nhánh `viec-may-bai`, worktree `.claude/worktrees/agent-a9d7ca04ab08e6e28`), tạm tắt hũ, Sâm Lốc chỉ gộp khi đo dưới 100%. Xong thì nó tự gộp và push nhánh làm việc. Chưa thấy commit đó trên nhánh thì kiểm worktree, không còn thì làm lại.
+- Còn lại, làm SAU khi phần trên đã vào nhánh: gộp nhánh làm việc vào `main` (đã được giao; xung đột duy nhất lúc 06:35 là `docs/cloud/hang-cho.md`), chạy `node --test` trước khi push.
+
 ## Việc dở từ máy chủ dự án (thêm 23/12/2026, làm TRƯỚC mục "Sẵn sàng")
 Đặc tả ở `docs/tham-khao/dac-ta/` (chỉ chữ); ghi chú ở `docs/tham-khao/dung-hinh.md` và `viec-do.md`. Đọc bản mới nhất, kể cả trên `origin/claude/dung-hinh-local` (có commit mới thì gộp trước).
 A. Rồng Hổ: dựng cỡ đầy đủ bằng `longho_dau.py`, `longho_bai.py` rồi ghép game theo `dung-hinh.md`.
