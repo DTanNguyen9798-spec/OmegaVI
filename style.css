@@ -232,3 +232,10 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--gold)}
 
 /* Dang trong tro thi giau vi o dau trang, khoi lo ket qua truoc hoat canh */
 body:has(dialog[class^="g-"][open]) .wallet{visibility:hidden}
+/* Ten tro moi o mot mau, chu to, de nhin nhu o game thuong mai */
+.play b{letter-spacing:.5px;filter:drop-shadow(0 0 1px #12031f) drop-shadow(0 2px 0 #3a0a1e) drop-shadow(0 3px 6px #000)}
+[data-game=taixiu] b,[data-game=cuatren] b,[data-game=caothap] b{--metal:linear-gradient(#fff 15%,#bfe4ff 45%,#3b9dff)}
+[data-game=baucua] b,[data-game=xocdia] b,[data-game=rongho] b,[data-game=longho] b{--metal:linear-gradient(#fffbe0 15%,#ffd23e 50%,#ff8a00)}
+[data-game=xidach] b,[data-game=keno] b,[data-game=daovang] b{--metal:linear-gradient(#f6ffd8 15%,#b6ff4a 50%,#28b81e)}
+[data-game=poker] b,[data-game=sicbo] b,[data-game=phom] b{--metal:linear-gradient(#fff 12%,#ffc4f4 45%,#e83ac8)}
+[data-game=tienlen] b,[data-game=luoi] b,[data-game=roulette] b,[data-game=baccarat] b{--metal:linear-gradient(#fff 15%,#aef7ff 45%,#12c8e8)}
