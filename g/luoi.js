@@ -22,10 +22,10 @@ const LU_FISH = [
 // Dang cua tung hinh. cao: nua be cao vung trung dan, nhip: nhip quay moi giay, tren: nhin tu tren nen xoay han theo huong boi, uon: do mem than, than: trum co than dai noi sau dau
 const LU_DANG = {
   com: { cao: 15, nhip: 2.1 }, neon: { cao: 17, nhip: 1.9 }, he: { cao: 26, nhip: 1.35 }, xanh: { cao: 27, nhip: 1.25 }, buom: { cao: 32, nhip: 1.1 }, noc: { cao: 28, nhip: 1 },
-  duoi: { cao: 42, nhip: .55, tren: 1 }, rua: { cao: 40, nhip: .5, tren: 1 }, muc: { cao: 18, nhip: .8, uon: .5 }, kiem: { cao: 20, nhip: 1.2 }, map: { cao: 25, nhip: .8 },
+  duoi: { cao: 42, nhip: .55, tren: 1, uon: 0 }, rua: { cao: 40, nhip: .5, tren: 1, uon: 0 }, muc: { cao: 18, nhip: .8, tren: 1, uon: .5 }, kiem: { cao: 20, nhip: 1.2 }, map: { cao: 25, nhip: .8 },
   rong: { nhip: .6, than: 'rongthan', dau: 'rongdau' },
   // Long Cung
-  cavang: { nhip: 1.5 }, koi: { nhip: 1.1, tren: 1 }, tien: { nhip: 1 }, haima: { nhip: .9, uon: .3 }, cua: { nhip: 1.2, tren: 1 }, ocanh: { nhip: .7, uon: .3 }, bachtuoc: { nhip: .7, uon: .4 }, carong: { nhip: 1 }, nghe: { nhip: .8 }, quy: { nhip: .45, tren: 1 },
+  cavang: { nhip: 1.5 }, koi: { nhip: 1.1, tren: 1 }, tien: { nhip: 1 }, haima: { nhip: .9, uon: .3 }, cua: { cao: 40, nhip: 1.2, tren: 1, uon: 0 }, ocanh: { nhip: .7, uon: .3 }, bachtuoc: { nhip: .7, uon: .4 }, carong: { nhip: 1 }, nghe: { nhip: .8 }, quy: { nhip: .45, tren: 1 },
   // Bien Bang
   tuyet: { nhip: 1.8 }, krill: { nhip: 1.7 }, cobang: { nhip: 1.2 }, canhcut: { nhip: 1.4, tren: 1 }, haicau: { nhip: .9 }, cuatuyet: { nhip: 1.1, tren: 1 }, kylanbien: { nhip: .8 }, voitrang: { nhip: .65 }, satthu: { nhip: .75 }, lunggu: { nhip: .45 },
   // Song Nuoc Mien Tay: oc va ran dung thang, chi lat trai phai
@@ -284,9 +284,9 @@ const LU_ANH = {
   xanh: [36, 6, -55.5, -36.5, 100.0, 70.0],
   buom: [36, 6, -56.82, -53.18, 109.09, 95.45],
   noc: [44, 4, -57.0, -44.5, 107.5, 82.5],
-  duoi: [60, 6, -75.79, -60.63, 122.11, 122.11],
-  rua: [60, 10, -61.82, -79.09, 120.45, 161.36],
-  muc: [60, 5, -73.6, -35.6, 142.0, 68.0],
+  duoi: [48, 6, -72.84, -59.37, 128.42, 126.32],
+  rua: [48, 8, -58.18, -70.0, 120.45, 150.0],
+  muc: [48, 4, -73.2, -29.2, 144.0, 62.0],
   kiem: [36, 4, -63.38, -48.62, 135.38, 89.23],
   map: [48, 6, -64.91, -43.47, 125.28, 89.06],
   rongdau: [40, 5, -77.45, -68.0, 145.45, 136.36],
@@ -294,7 +294,7 @@ const LU_ANH = {
   bachtuoc: [48, 6, -63.58, -37.47, 120.0, 77.89],
   carong: [36, 4, -65.67, -34.67, 123.33, 71.67],
   cavang: [36, 6, -78.18, -49.55, 120.45, 97.73],
-  cua: [36, 6, -43.76, -54.35, 110.59, 110.59],
+  cua: [36, 6, -56.94, -64.71, 129.41, 134.12],
   haima: [36, 6, -35.91, -50.45, 72.73, 106.82],
   koi: [36, 6, -67.27, -40.45, 118.18, 81.82],
   nghe: [40, 5, -73.92, -49.12, 140.8, 97.6],
