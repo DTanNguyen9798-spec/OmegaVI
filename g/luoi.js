@@ -2,8 +2,9 @@
 // Moi vien trung ca: xac suat bat = LU_RTP / (1000 * he so), tra he so * muc dan => tra ve ly thuyet 95,5%.
 const LU_RTP = 955, luTile = () => window.tile?.(luVg) ?? LU_RTP, luPhan = () => (luTile() / 10).toFixed(1).replace('.', ',');
 const LU_BETS = [1, 5, 10, 50];
-const LU_GAP = 180; // ms giua hai vien
-const LU_NHANH = 1.23; // nhip song cua ca vung: ca boi, dan, no, xu deu nhanh them 23%. Nhip ban LU_GAP giu nguyen de khong ton chip nhanh hon
+// ms giua hai vien theo tung khau sung (muc 1, 5, 10, 50 chip): sung nho ban nhanh, sung to ban cham. Ti le trung khong doi
+const LU_SUNG = { 1: { gap: 80, toc: 1.45 }, 5: { gap: 105, toc: 1.3 }, 10: { gap: 140, toc: 1.15 }, 50: { gap: 210, toc: 1 } };
+const LU_NHANH = 1.8; // nhip song cua ca vung: ca boi, dan, no, xu deu nhanh them 80%
 const LU_AIR = 24; // so vien toi da dang bay
 // m: he so, len: chieu dai, spd: toc do, n: so con moi dan, max: toi da tren man, wt: do hay xuat hien
 const LU_FISH = [
@@ -354,12 +355,14 @@ const luHinh = id => luDang(id).dau || id;
 const luCa = id => { const i = LU_CA[luHinh(id)]; return i?.naturalWidth ? i : null; };
 // Ve mot khung cua luoi anh. pha: 0..1 trong mot nhip quay; k: px moi don vi
 // uon: do cong than (moi don vi); than uon theo khuc cua bang cac lat doc xo nghieng noi lien nhau
-function luKhung(c, i, m, pha, k, uon = 0, chom = .7) {
+// vay: bien do song than (moi don vi) chay tu dau ra duoi, duoi quat manh nhat
+function luKhung(c, i, m, pha, k, uon = 0, chom = .7, vay = 0) {
   const [n, cot, x, y, w, h] = m, q = Math.floor((pha % 1 + 1) % 1 * n) % n, sw = (i.naturalWidth || i.width) / cot, sh = (i.naturalHeight || i.height) / Math.ceil(n / cot);
   const sx = q % cot * sw, sy = Math.floor(q / cot) * sh;
-  if (Math.abs(uon) * k < 6e-4) { // cong duoi 1px thi ve mot lan cho nhe
+  if (Math.abs(uon) * k < 6e-4 && Math.abs(vay) * k < .6) { // cong duoi 1px thi ve mot lan cho nhe
     c.drawImage(i, sx, sy, sw, sh, x * k, y * k, w * k, h * k); return; }
-  const N = w * k > 260 ? 12 : w * k > 130 ? 8 : 5, b = w / N, lech = v => uon * v * v / 2;
+  const N = w * k > 260 ? 16 : w * k > 130 ? 11 : 8, b = w / N;
+  const lech = v => { const t = (x + w - v) / w; return uon * v * v / 2 + vay * t * t * Math.sin(pha * 12.566 - t * 5); };
   for (let j = 0; j < N; j++) {
     const a = x + j * b, d = lech(a), e = (lech(a + b) - d) / b, them = j < N - 1 ? chom / k : 0; // chom len lat sau de khong ho mach
     c.save(); c.transform(1, e, 0, 1, 0, (d - e * a) * k);
@@ -531,7 +534,7 @@ function luMayBuoc(dt) {
     if (m.muc) { let d = Math.atan2(m.muc.y - m.y, m.muc.x - m.x) - m.ang; d = Math.atan2(Math.sin(d), Math.cos(d)); m.ang += d * Math.min(1, dt * 6); }
     if ((m.cho -= dt) > 0 || !m.muc) continue;
     if (m.con <= 0) { m.con = 4 + (Math.random() * 9 | 0); m.q = Math.random() * 4 | 0; m.cho = rand(1.2, 4); m.muc = null; continue; }
-    m.con--; m.cho = rand(.28, .5); m.giat = 1; const v = 560 * s + 100, c = Math.cos(m.ang), n = Math.sin(m.ang);
+    m.con--; m.cho = rand(.28, .5) * LU_SUNG[LU_BETS[m.q]].gap / 140; m.giat = 1; const v = (560 * s + 100) * LU_SUNG[LU_BETS[m.q]].toc, c = Math.cos(m.ang), n = Math.sin(m.ang);
     if (lu.dan.length < 18) lu.dan.push({ m, x: m.x + c * 34 * s, y: m.y + n * 34 * s, vx: c * v, vy: n * v, bet: LU_BETS[m.q], age: 0 });
   }
   lu.dan = lu.dan.filter(b => {
@@ -556,8 +559,8 @@ function luFire() {
   if (lu.cool > 0 || lu.shots.length >= LU_AIR) return;
   if (!luShoot(luBet)) { lu.hold = lu.key = false; luTat(); return luSay(need); }
   const muc = luMuc(); if (muc) luAim(muc.x, muc.y);
-  lu.cool = LU_GAP / 1000; lu.kick = lu.loe = 1; luSfx('pluck');
-  const g = luGun(), v = 620 * lu.s + 120, c = Math.cos(lu.ang), n = Math.sin(lu.ang);
+  lu.cool = LU_SUNG[luBet].gap / 1000; lu.kick = lu.loe = 1; luSfx('pluck');
+  const g = luGun(), v = (620 * lu.s + 120) * LU_SUNG[luBet].toc, c = Math.cos(lu.ang), n = Math.sin(lu.ang);
   lu.shots.push({ x: g.x + c * 48 * lu.s, y: g.y + n * 48 * lu.s, vx: c * v, vy: n * v, bet: luBet, age: 0, bounce: 0, muc });
   if (lu.tu && !lu.hold && !lu.key && !--lu.tu) { luNut(); luSay('Tự bắn đã hết lượt, bấm lại để bắn tiếp'); return luHud(); }
   luSay(''); luHud();
@@ -595,7 +598,7 @@ function luStep(dt0) {
     const da = f.hit > 0 ? .25 : 1 + .28 * Math.sin(f.t * .8 + f.ph);
     if (dung && !f.dead) continue; // dong bang: ca dung yen, dan va luoi van chay
     f.v = (f.v ?? 1) + (da - (f.v ?? 1)) * Math.min(1, dt * 5);
-    f.pha = (f.pha || 0) + dt * (luDang(f.sp.id).nhip || 1) * (f.nhip || 1) * (f.dead ? 2.5 : f.hit > 0 ? 1.8 : .45 + .55 * f.v);
+    f.pha = (f.pha || 0) + dt * 1.5 * (luDang(f.sp.id).nhip || 1) * (f.nhip || 1) * (f.dead ? 2.5 : f.hit > 0 ? 1.8 : .45 + .55 * f.v);
     if (f.dead) { f.dead += dt; continue; }
     f.u += f.rate * dt * f.v * f.L / (f.dai || f.L);
     luPlace(f);
@@ -791,15 +794,16 @@ function luFish3d(c, f, img) {
     c.rotate((g3.dung ? .16 * Math.tanh(g) : rong ? g * .8 : .8 * Math.tanh(g / .8)) + spin);
   }
   const co = 1 - gone * .55; c.scale(co, co);
+  const vay = rong || g3.dung || still() ? 0 : m[5] * (g3.uon === 0 ? 0 : g3.tren ? .06 : .11);
   if (rong || g3.dung) uon = 0; else uon *= g3.uon ?? 1;
   const bong = LU_CA[ten + 'b'], q = LU_CA[ten + 'q'];
   if (bong?.naturalWidth) { // bong do lech xuong duoi ben phai man hinh, doi nguoc ve truc cua ca
     const M = c.getTransform(), a = c.globalAlpha, h = (10 + sp.len * .09) * lu.s * lu.d;
-    c.globalAlpha = a * .42; c.setTransform(M.a, M.b, M.c, M.d, M.e + h * .55, M.f + h); luKhung(c, bong, m, f.pha, k, 0); c.setTransform(M); c.globalAlpha = a;
+    c.globalAlpha = a * .42; c.setTransform(M.a, M.b, M.c, M.d, M.e + h * .55, M.f + h); luKhung(c, bong, m, f.pha, k, 0, .7, vay); c.setTransform(M); c.globalAlpha = a;
   }
-  if (q?.naturalWidth) { const a = c.globalAlpha; c.globalAlpha = a * (.8 + .2 * Math.sin(f.t * 3)); luKhung(c, q, m, f.pha, k, uon, .15); c.globalAlpha = a; }
-  luKhung(c, img, m, f.pha, k, uon);
-  if (f.hit > .22 || f.dead && f.dead < .2) { const i = luDo(ten, img); c.globalAlpha *= f.dead ? .6 : sp.m >= 20 ? .28 : .5; luKhung(c, i, m, f.pha, k, uon); }
+  if (q?.naturalWidth) { const a = c.globalAlpha; c.globalAlpha = a * (.8 + .2 * Math.sin(f.t * 3)); luKhung(c, q, m, f.pha, k, uon, .15, vay); c.globalAlpha = a; }
+  luKhung(c, img, m, f.pha, k, uon, .7, vay);
+  if (f.hit > .22 || f.dead && f.dead < .2) { const i = luDo(ten, img); c.globalAlpha *= f.dead ? .6 : sp.m >= 20 ? .28 : .5; luKhung(c, i, m, f.pha, k, uon, .7, vay); }
   c.restore();
 }
 // Ca gia tri cao: tia sang quay va quang mau phia sau, hat sang va sao lap lanh phia truoc. Hang cang cao cang nhieu lop

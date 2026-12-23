@@ -30,12 +30,10 @@ test('mọi cảnh đều có chữ MINH HỌA và DEMO', () => {
   const g = mo(false);
   for (const id of JSON.parse(g.run('JSON.stringify(GAMES.map(x => x.id))'))) { const h = g.run(`xtHtml('${id}')`); assert.match(h, /MINH HỌA · DEMO/, id); assert.match(h, /not a real result/, id); }
 });
-test('tự chiếu đúng một lần mỗi trò trong phiên, không chiếu khi đang có ván hay giảm chuyển động', () => {
+test('mở trò không tự chiếu, chỉ chiếu khi bấm nút', () => {
   const g = mo(false), dem = () => g.ctx.tao.filter(e => /^xt( |$)/.test(e.className || '')).length;
-  g.run("play('taixiu')"); assert.equal(dem(), 1);
-  g.run("play('taixiu')"); assert.equal(dem(), 1);
-  g.run("w.live.dieu = { done: false }; play('dieu')"); assert.equal(dem(), 1);
-  const y = mo(true); y.run("play('taixiu')"); assert.equal(y.ctx.tao.filter(e => /^xt( |$)/.test(e.className || '')).length, 0);
+  for (const id of JSON.parse(g.run('JSON.stringify(GAMES.map(x => x.id))'))) { g.run(`play('${id}')`); chay(g); }
+  assert.equal(dem(), 0);
 });
 test('tệp xem thử không gọi hàm nào động tới chip', () => {
   const ma = doc('g/xemthu.js').replace(/^\s*\/\/.*$/gm, '');
