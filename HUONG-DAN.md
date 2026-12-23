@@ -43,6 +43,8 @@ Bản sao nằm trong `data\sao-luu`. Chép nó sang ổ khác hoặc USB. Thư 
 ```
 node dev.js
 ```
+Muốn vào trang quản trị của bản Dev (http://localhost:8130/admin.html), tạo tài khoản một lần bằng `node dev.js tao-admin chu`. Tài khoản tạo ở mục 2 chỉ dùng cho bản thật.
+
 Mở http://localhost:8130/dev. Ở đây tạo tài khoản thử, cộng trừ chip, chọn sẵn kết quả ván kế. Dữ liệu thử nằm riêng, không đụng người chơi thật.
 
 ## 7. Hình 3D

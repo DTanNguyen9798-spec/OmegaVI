@@ -105,7 +105,7 @@ function ssLa(ten) {
     const r = ten.slice(0, -1), ch = ten.slice(-1), mau = ch === 'h' || ch === 'd' ? '#c80f2c' : '#15121e', nut = { s: '♠', h: '♥', d: '♦', c: '♣' }[ch];
     const g = c.createLinearGradient(0, 0, 200, 280); g.addColorStop(0, '#fffdf6'); g.addColorStop(1, '#e8ddc4');
     c.fillStyle = g; c.fill(); c.strokeStyle = '#b8964a'; c.lineWidth = 4; c.stroke();
-    c.fillStyle = mau; c.textAlign = 'center'; c.font = 'bold 62px Georgia,serif'; c.fillText(r, 46, 66); c.font = '52px serif'; c.fillText(nut, 46, 118);
+    c.fillStyle = mau; c.textAlign = 'center'; c.font = 'bold 62px serif'; c.fillText(r, 46, 66); c.font = '52px serif'; c.fillText(nut, 46, 118);
     c.font = '150px serif'; c.fillText(nut, 120, 232);
   }
   return SS_LA[ten] = e;
@@ -578,7 +578,7 @@ function ssBanhXe(s, x, y, r, det, goc, mau, chu) { // banh xe nhin nghieng
   const go = c.createLinearGradient(-r, -r, r, r); go.addColorStop(0, '#8a4a1c'); go.addColorStop(.5, '#3c1a08'); go.addColorStop(1, '#a86a2a');
   c.fillStyle = go; c.beginPath(); c.arc(0, 0, r * 1.14, 0, 7); c.fill(); c.strokeStyle = '#f3cd68'; c.lineWidth = r * .035; c.stroke();
   c.rotate(goc);
-  c.textAlign = 'center'; c.font = `700 ${r * (n > 20 ? .1 : .2)}px Georgia,serif`;
+  c.textAlign = 'center'; c.font = `700 ${r * (n > 20 ? .1 : .2)}px serif`;
   for (let i = 0; i < n; i++) {
     c.fillStyle = mau(i); c.beginPath(); c.moveTo(0, 0); c.arc(0, 0, r, -b / 2, b / 2); c.closePath(); c.fill(); c.strokeStyle = '#f3cd6899'; c.lineWidth = r * .008; c.stroke();
     c.fillStyle = '#fff'; c.save(); c.rotate(Math.PI / 2); c.fillText(chu[i], 0, -r * (n > 20 ? .87 : .72)); c.restore(); c.rotate(b);
@@ -616,7 +616,7 @@ function ssBong(c, x, y, r, mau, so, a = 0) {
   const g = c.createRadialGradient(x - r * .35, y - r * .4, r * .1, x, y, r); g.addColorStop(0, '#fff'); g.addColorStop(.25, mau); g.addColorStop(1, '#14040c');
   c.fillStyle = g; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill();
   if (so == null) return;
-  c.save(); c.translate(x, y); c.rotate(a); c.fillStyle = '#fbf5e4'; c.beginPath(); c.arc(0, 0, r * .56, 0, 7); c.fill(); c.fillStyle = '#1a0c14'; c.font = `700 ${r * .68}px Georgia,serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(so, 0, r * .04); c.restore();
+  c.save(); c.translate(x, y); c.rotate(a); c.fillStyle = '#fbf5e4'; c.beginPath(); c.arc(0, 0, r * .56, 0, 7); c.fill(); c.fillStyle = '#1a0c14'; c.font = `700 ${r * .68}px serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(so, 0, r * .04); c.restore();
 }
 function ssKeno(s) {
   ssCanh(s, 'keno/nen', .35);

@@ -80,7 +80,7 @@ function dvKite(c, x, y, s, rot, t, mood) {
   c.strokeStyle = '#ffe08a'; c.lineWidth = 2.4; c.beginPath(); pts.forEach((p, i) => i ? c.lineTo(...p) : c.moveTo(...p)); c.closePath(); c.stroke();
   c.lineWidth = 1.2; c.beginPath(); c.moveTo(0, -50); c.lineTo(0, 44); c.moveTo(-38, -6); c.lineTo(38, -6); c.stroke();
   c.fillStyle = '#1c0308'; c.beginPath(); c.arc(0, -6, 12, 0, 7); c.fill(); c.lineWidth = 2; c.stroke();
-  c.fillStyle = '#ffe08a'; c.font = '700 17px Georgia,serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('Ω', 0, -5);
+  c.fillStyle = '#ffe08a'; c.font = '700 17px serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('Ω', 0, -5);
   // anh kim luot ngang than dieu
   if (!toi && !still()) { const q = (t / 1400 % 1) * 150 - 75; c.save(); c.beginPath(); pts.forEach((p, i) => i ? c.lineTo(...p) : c.moveTo(...p)); c.clip(); const g = c.createLinearGradient(q - 14, -14, q + 14, 14); g.addColorStop(0, '#fff0'); g.addColorStop(.5, '#fffb'); g.addColorStop(1, '#fff0'); c.fillStyle = g; c.fillRect(-60, -60, 120, 120); c.restore(); }
   c.restore();

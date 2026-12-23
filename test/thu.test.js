@@ -134,7 +134,7 @@ const nap = f => [...doc(f).matchAll(/(?:src|href)="([^"]+\.(?:js|css))"/g)].map
 test('goi LIVE va server.js khong nap ma thu ket qua', () => {
   const live = [...new Set(LIVE_HTML.flatMap(nap))];
   assert.ok(live.length > 20); assert.ok(!live.some(f => f.startsWith('dev')));
-  for (const f of [...live, 'server.js', 'soi.js', 'live.js', 'quantri.js', 'choi.js', ...LIVE_HTML]) assert.ok(!/DEV_THU|omegavi_thu|dev\/thu|DEV_KICHBAN|data-moi="DEV"/.test(doc(f)), f);
+  for (const f of [...live, 'server.js', 'soi.js', 'live.js', 'quantri.js', 'choi.js', ...LIVE_HTML]) assert.ok(!/DEV_THU|omegavi_thu|qt\/nohu|huGoiY|dev\/thu|DEV_KICHBAN|data-moi="DEV"/.test(doc(f)), f);
   // Goi Live dong tu index.html (docs/dang-do/goi.py); chi buoc goi DEV moi chep tep dev/
   const sh = doc('docs/dang-do/donggoi.sh');
   assert.ok(!/pub\/goi\/dev/.test(sh)); assert.match(sh, /pub\/goidev\/dev\//);
@@ -155,5 +155,53 @@ test('may chu LIVE khong phuc vu tep va khong co duong goi', async t => {
     r.on('error', no); r.end(method === 'POST' ? '{"tro":"taixiu","kb":"boba","lap":true}' : undefined);
   });
   for (const p of ['/dev/thu.js', '/dev/kichban.js', '/dev/sanh.js', '/dev/khongmaychu.js', '/api/dev/cho']) assert.equal(await goi('GET', p), 404, p);
-  for (const p of ['/api/dev/next', '/api/dev/lay', '/api/dev/clear', '/api/nohu']) assert.equal(await goi('POST', p), 404, p);
+  for (const p of ['/api/dev/next', '/api/dev/lay', '/api/dev/clear', '/api/nohu', '/api/admin/qt/nohu']) assert.equal(await goi('POST', p), 404, p);
+});
+
+// ===== Cho no hu: tim tai khoan theo ten hoac ma, cong chip trong du lieu DEV =====
+function quanTri() {
+  const els = {}, kho = new Map(), nghe = {}, note = [], thay = { pages: {} };
+  const phanTu = id => els[id] ||= { id, value: '', innerHTML: '', hidden: true, disabled: false, focus() {}, setAttribute() {}, scrollIntoView() {} };
+  const ctx = vm.createContext({ console, URL, Response, structuredClone, DEV_TINH: true, DEV_KICHBAN: {}, GAMES: [{ id: 'taixiu', name: 'Tài Xỉu', ready: true }], pages: thay.pages,
+    localStorage: { getItem: k => kho.get(k) ?? null, setItem: (k, v) => kho.set(k, String(v)), removeItem: k => kho.delete(k) },
+    num: n => n.toLocaleString('vi-VN'), note: (t, loi) => note.push([t, !!loi]), render: async () => {}, addEventListener: (k, f) => (nghe[k] ||= []).push(f),
+    document: { getElementById: id => id === 'side' ? {} : phanTu(id), querySelector: () => null, querySelectorAll: () => [], createElement: () => ({}), head: { append() {} }, documentElement: { dataset: {} }, addEventListener: (k, f) => (nghe['doc-' + k] ||= []).push(f) } });
+  ctx.window = ctx;
+  vm.runInContext(doc('dev/may.js'), ctx);
+  // api cua trang quan tri: di qua fetch gia cua quantri-tinh.js
+  vm.runInContext(doc('dev/quantri-tinh.js').replace('const API = {', 'window.API_THU = 0; const API = window.API_THU = {'), ctx);
+  ctx.api = async (p, b) => ctx.API_THU[p](b || {}, new URL(p, 'http://x').searchParams);
+  vm.runInContext(doc('dev/thu.js'), ctx);
+  nghe.DOMContentLoaded.at(-1)();
+  const phat = (k, e) => nghe['doc-' + k].forEach(f => f({ preventDefault() {}, ...e }));
+  const go = chu => phat('input', { target: Object.assign(phanTu('huTim'), { value: chu }) });
+  const bam = (d, id) => phat('click', { target: { closest: s => s === '[data-thu]' ? { dataset: d } : null, id } });
+  return { ctx, kho, note, phanTu, go, bam, phim: key => phat('keydown', { key, target: phanTu('huTim') }), json: k => JSON.parse(kho.get(k) ?? 'null') };
+}
+
+test('tìm tài khoản theo tên hoặc mã, không phân biệt dấu và hoa thường', () => {
+  const g = quanTri(), M = g.ctx.DEV_MAY, m = M.lay(1005), goi = () => g.phanTu('huGoiY').innerHTML;
+  assert.equal(M.ma(1), 'K001'); assert.equal(m.ma, 'M005'); assert.equal(new Set(M.ds().map(x => x.ma)).size, 300);
+  const khong = m.name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D');
+  for (const chu of [khong.toUpperCase(), m.name.toLowerCase(), 'm005']) { g.go(chu); assert.match(goi(), /data-id="1005"/, chu); }
+  g.go('khach'); assert.match(goi(), /data-id="1"/); assert.doesNotMatch(goi(), /nhanmay/);
+  g.go('zzzz'); assert.match(goi(), /Không có tài khoản nào khớp/);
+  // Ban phim: mui ten roi Enter
+  g.go('m01'); g.phim('ArrowDown'); g.phim('ArrowDown'); g.phim('Enter');
+  assert.match(g.phanTu('huChon').innerHTML, /M011/); assert.equal(g.phanTu('huNo').disabled, false); assert.equal(g.phanTu('huGoiY').hidden, true);
+  g.go('m01x'); assert.equal(g.phanTu('huNo').disabled, true, 'gõ lại thì bỏ tài khoản đã chọn');
+});
+
+test('cho nổ hũ cộng đúng chip vào tài khoản đã chọn, ghi nhật ký [THỬ]', async () => {
+  const g = quanTri(), M = g.ctx.DEV_MAY, cho = async (id, so) => { g.bam({ thu: 'chon', id: String(id) }); g.phanTu('huTro').value = 'taixiu'; g.phanTu('thuChip').value = so; g.bam({ thu: 'nohu' }); await new Promise(setImmediate); };
+  const c = M.lay(1005).chip;
+  await cho(1005, '500000');
+  assert.equal(M.lay(1005).chip, c + 500000);
+  assert.deepEqual([g.json('omegavi_thu_hu').ten, g.json('omegavi_thu_hu').tro, g.json('omegavi_thu_hu').chip], [`[THỬ] ${M.ten(1005)} (Máy)`, 'taixiu', 500000]);
+  assert.match(g.json('omegavi_admin_log')[0].action, /^\[THỬ\]/);
+  g.kho.set('omegavi', JSON.stringify({ chip: 2000 }));
+  await cho(1, '100000');
+  assert.equal(g.json('omegavi').chip, 102000); assert.equal(g.json('omegavi_thu_hu').ten, '[THỬ] Khách');
+  for (const so of ['0', '1.5', '-5', '', '2000000000']) { await cho(1, so); assert.equal(g.note.at(-1)[1], true, so); }
+  assert.equal(g.json('omegavi').chip, 102000); assert.equal(g.json('omegavi_admin_log').length, 2);
 });

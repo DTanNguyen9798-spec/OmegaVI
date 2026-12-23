@@ -60,7 +60,8 @@ test('mức tự nhập: số nguyên từ 10 không bị ghi nhầm; âm, lẻ,
 });
 
 test('nghi van chi ghi nhan: vi van luu dung, khong khoa, gui don dap chi gop mot dong', async t => {
-  const app = taoDev({ dir: tam(t) }); t.after(() => app.close());
+  let app; t.after(() => app.close()); // dong truoc khi xoa thu muc (hook chay theo thu tu dang ky), Windows khong xoa duoc tep dang mo
+  app = taoDev({ dir: tam(t) });
   const c = { player: null, body: {} }, r = app.q("INSERT INTO players(name, key, salt, hash, w, created, seen) VALUES('a_1', 'a_1', x'00', x'00', ?, 0, ?)").run(JSON.stringify(w()), Date.now()), id = Number(r.lastInsertRowid), hang = () => app.q('SELECT * FROM players WHERE id = ?').get(id);
   for (let i = 1; i <= 5; i++) { c.player = hang(); c.body = { uid: id, ver: hang().ver, w: w({ chip: 1000 + i * 1e6 }) }; app.routes['PUT /api/save'].fn(c); }
   assert.equal(JSON.parse(hang().w).chip, 1000 + 5e6); assert.equal(hang().locked, 0);
