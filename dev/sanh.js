@@ -130,7 +130,14 @@
     const s = id ? (nay ? `<b>VÁN SẮP SẴN: ${ten(nay)}</b>` : '') + (cho[id] ? `<i>${id === 'luoi' ? 'Đang chờ' : 'Ván kế'}: ${ten(cho[id])}</i>` : '') : '';
     if (s !== daVe) nhan.innerHTML = daVe = s;
   }
-  if (window.MutationObserver) new MutationObserver(() => { ve(); veBang(); }).observe($('dlg'), { attributes: true, attributeFilter: ['class'] });
+  // Ban DEV tu nap chip thu (chu du an yeu cau): con duoi 1 trieu thi bu len 5 trieu, khi mo trang va khi mo tro
+  function napThu() {
+    const them = 5e6 - w.chip;
+    if (!(w.chip < 1e6)) return;
+    w.chip += them; w.devCong = (w.devCong || 0) + them; w.devBu = (w.devBu || 0) + them; goc.save();
+  }
+  napThu();
+  if (window.MutationObserver) new MutationObserver(() => { napThu(); ve(); veBang(); }).observe($('dlg'), { attributes: true, attributeFilter: ['class'] });
 
   // Van do may chu rut (dev/choi.js): kich ban da duoc lay o may chu, o day chi hien nhan va sap lai neu dang lap
   document.addEventListener('devVan', ({ detail: { tro: id, kb } }) => {

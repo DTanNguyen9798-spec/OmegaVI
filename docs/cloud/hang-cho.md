@@ -1,0 +1,25 @@
+# Hàng chờ OmegaVI
+
+Hạn: 03/01/2027 (`PLAN.md`). Luật chạy: `docs/cloud/LUAT.md`. Nhánh làm việc: `claude/omegavi-ban-local-kiayj2`.
+
+Phiên tự động đọc cả bản này (trên `main`) lẫn bản trên nhánh làm việc; việc đã xong thì ghi ở bản trên nhánh, không làm lại.
+
+## Việc dở từ máy chủ dự án (thêm 23/12/2026, làm TRƯỚC mục "Sẵn sàng")
+Đặc tả ở `docs/tham-khao/dac-ta/` (chỉ chữ); ghi chú ở `docs/tham-khao/dung-hinh.md` và `viec-do.md`. Đọc bản mới nhất, kể cả trên `origin/claude/dung-hinh-local` (có commit mới thì gộp trước).
+A. Rồng Hổ: dựng cỡ đầy đủ bằng `longho_dau.py`, `longho_bai.py` rồi ghép game theo `dung-hinh.md`.
+B. Tài Xỉu còn thiếu: nặn bát, lịch sử ván, biển thắng lớn, ô sảnh dùng xúc xắc mới. "Cân cửa" và "hũ" chờ chủ dự án.
+C. Các trò còn lại: đối chiếu đặc tả và dựng hình mới, mỗi lần một trò. Hình tự làm, không chép của trang tham khảo.
+
+## Sẵn sàng (làm từ trên xuống)
+1. Chạy `node --test`, soi mọi trò ở 375px dọc, điện thoại ngang và desktop; sửa lỗi vỡ bố cục, lỗi console.
+2. Bắn cá: làm đủ năm vùng nước theo `docs/phan-tich-ban-ca.md` (chung engine, hệ số, tỉ lệ bắt).
+3. Bắn cá: bảng thắng lớn, nút, khung, chữ số theo mục 17 và 18 của tài liệu đó.
+4. Bốn trò quay mới: đối chiếu với `docs/thiet-ke-slot.md`, kiểm tỉ lệ trả 94-97% bằng test, làm nốt phần thiếu.
+5. Trò mới trong mục "15 trò làm trước" của `docs/tro-moi.md`, theo thứ tự, mức Dễ trước; trò đã có trong `config.js` thì bỏ qua.
+6. Rà bảo mật `server.js` và trang quản trị; thêm test chỗ thiếu.
+7. Cập nhật `HUONG-DAN.md` và `README.md` cho khớp code.
+
+## Chờ bạn
+- Gộp nhánh làm việc vào `main`.
+
+## Đã xong
