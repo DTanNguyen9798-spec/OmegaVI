@@ -180,8 +180,10 @@ function taoChoi({ store, skTien, Err, player, mine, putW, countPlays, publicCfg
       return ghiVan(p, ma, tro, cuoc, 0, 0, w, { nhieu: 1, lai: 1, live, tong: 0 }, null);
     };
     if (viec === 'mo') {
+      if (g) return lai(); // truoc kiem tra tat tro: van do van phai lay lai duoc de choi not
       if (cfg.off.includes(tro)) loi(403, 'Trò này đang tạm đóng.');
-      if (g) return lai();
+      const cuTrinhDuyet = w.live[tro]; // van do cu do trinh duyet giu: ghi de la mat chip dang cuoc
+      if (cuTrinhDuyet && !cuTrinhDuyet.done && !cuTrinhDuyet.may) loi(400, 'Còn ván đang dở, chơi nốt đã.');
       them = luat.mo.dat(cuoc);
       if (!them) loi(400, 'Cửa hoặc mức đặt không hợp lệ.');
     } else {

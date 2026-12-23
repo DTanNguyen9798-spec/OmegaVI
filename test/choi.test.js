@@ -378,3 +378,13 @@ test('lo 4: van sap san cua DEV chay o may chu, luat tra nhu ban choi', async t 
   r = await sap('khobau', 'giua'); assert.deepEqual(r.v.traps, []); r = await di('khobau', r, 'lat', { i: 12 }); assert.equal(r.v.hit, 12); assert.equal(r.v.traps.length, 3); assert.equal(r.tra, 0);
   r = await sap('khobau', 'hangdau'); for (let i = 24; i >= 3; i--) r = await di('khobau', r, 'lat', { i }); assert.ok(r.v.done); assert.equal(r.tra, Math.floor(100 * Math.floor(96 * 2300) / 100));
 });
+
+test('lo 4: khong ghi de van do cu cua trinh duyet; tro tat van lay lai duoc van dang do', async t => {
+  const { app, nguoi } = await mo(t), a = await nguoi('lan_17', 100000);
+  app.q("UPDATE players SET w = json_set(w, '$.live.thuyen', json(?)) WHERE id = ?").run(JSON.stringify({ bet: 5000, lv: 'em', n: 2 }), a.id);
+  assert.equal((await choiBuoc(a, 'thuyen', { viec: 'mo', ...MO.thuyen })).st, 400); assert.equal(a.w().chip, 100000); assert.equal(a.w().live.thuyen.bet, 5000);
+  const r = await choiBuoc(a, 'khobau', { viec: 'mo', ...MO.khobau });
+  app.q("UPDATE config SET json = json_set(json, '$.off', json_array('khobau'))").run();
+  app.q("UPDATE players SET w = json_remove(w, '$.live.khobau') WHERE id = ?").run(a.id);
+  const lai = await choiBuoc(a, 'khobau', { viec: 'mo', ...MO.khobau }); assert.equal(lai.st, 200, JSON.stringify(lai)); assert.equal(lai.v.van, r.v.van); assert.equal(a.w().chip, 99900);
+});
