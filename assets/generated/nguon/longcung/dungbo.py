@@ -1,0 +1,27 @@
+# dungbo.py <chu de> <thu muc ra> [so tien trinh song song] [so luong moi tien trinh]
+# Dung ca bo hinh cua mot tro ban ca roi ghep thanh webp + bang.txt (dong LU_ANH). Chay lai thi bo qua hinh da xong.
+import sys,os,subprocess,glob,threading
+from concurrent.futures import ThreadPoolExecutor
+D=os.path.dirname(os.path.abspath(__file__)); cd=sys.argv[1]; OUT=os.path.abspath(sys.argv[2]); SO=int(sys.argv[3]) if len(sys.argv)>3 else 1; LG=sys.argv[4] if len(sys.argv)>4 else '4'
+BO={'longcung':{'cavang':36,'koi':36,'tien':36,'haima':36,'cua':36,'ocanh':40,'bachtuoc':48,'carong':36,'nghe':40,'quy':48},
+ 'bangcuc':{},'mientay':{},'vucsau':{}}
+if os.environ.get('THU'): BO[cd]={g:2 for g in list(BO[cd])[-2:]}  # chay thu 2 loai, 2 khung
+E=dict(os.environ,OMP_NUM_THREADS=LG,LUONG=LG,QL='50',PYTHONUTF8='1'); lop=os.path.join(OUT,'lop'); os.makedirs(lop,exist_ok=True); khoa=threading.Lock()
+def chay(*a):
+    r=subprocess.run([sys.executable,*map(str,a)],env=E,capture_output=True,text=True,encoding='utf8',errors='replace'); 
+    if r.returncode or 'Traceback' in r.stderr: print('LOI',a[1:],r.stderr[-900:],flush=True)
+    return r.stdout
+def loai(x):
+    g,n=x; o=os.path.join(OUT,'khung',g); w=os.path.join(lop,g+'.webp'); b=os.path.join(lop,g+'.txt')
+    if os.path.exists(b): return print('bo qua',g,flush=True)
+    os.makedirs(o,exist_ok=True); chay(os.path.join(D,'cabien.py'),1,o,g,n); k=len(glob.glob(o+'/*.png'))
+    if k!=n: return print('LOI thieu khung',g,k,n,flush=True)
+    t=chay(os.path.join(D,'ghep.py'),g,o,w); dong=[l for l in t.splitlines() if '],' in l]
+    if dong: open(b,'w').write(dong[0][:dong[0].index('],')+2]+'\n')
+    print('xong',g,t.strip().splitlines()[-1] if t.strip() else '',flush=True)
+def nen(h):
+    from PIL import Image
+    p=os.path.join(OUT,f'nen{h}.png'); chay(os.path.join(D,'bansung.py'),1500 if h=='ngang' else 860,p,f'{cd}-{h}')
+    if os.path.exists(p): Image.open(p).convert('RGB').save(os.path.join(lop,f'nen{h}.webp'),quality=60,method=6); print('xong nen',h,flush=True)
+with ThreadPoolExecutor(SO) as ex: list(ex.map(lambda v:nen(v[1]) if v[0]=='nen' else loai(v),[('nen','ngang'),('nen','doc')]+sorted(BO[cd].items(),key=lambda v:-v[1])))
+open(os.path.join(lop,'bang.txt'),'w').write(''.join(open(f).read() for f in sorted(glob.glob(lop+'/*.txt')) if not f.endswith('bang.txt'))); print('HET',flush=True)
