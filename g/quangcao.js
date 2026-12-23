@@ -1,9 +1,10 @@
 // Quang cao doi tac o sanh va muc Su kien. CFG.qc do may chu gui: [{ id, ten, hinh, link, vitri }]. Khong hien trong hay giua van choi.
 (() => {
   if (!('api' in (document.documentElement?.dataset || {}))) return;
-  const daGui = new Map(); let cho = { hien: [], bam: [] }, hen = 0;
-  const gui = () => { clearTimeout(hen); hen = 0; const b = cho; if (!b.hien.length && !b.bam.length) return; cho = { hien: [], bam: [] }; fetch('/api/qc/dem', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(b), keepalive: true }).catch(() => {}); };
-  const them = (loai, id) => { const k = loai + id, n = Date.now(); if (daGui.get(k) > n) return; daGui.set(k, n + (loai === 'hien' ? 18e5 : 36e5)); cho[loai].push(id); if (loai === 'bam') gui(); else hen ||= setTimeout(gui, 3000); };
+  const daGui = new Map(); const moi = () => ({ hien: [], bam: [], skXem: [], skBam: [] }); let cho = moi(), hen = 0;
+  const gui = () => { clearTimeout(hen); hen = 0; const b = cho; if (!Object.values(b).some(l => l.length)) return; cho = moi(); fetch('/api/qc/dem', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(b), keepalive: true }).catch(() => {}); };
+  const them = (loai, id) => { const k = loai + id, n = Date.now(); if (daGui.get(k) > n) return; daGui.set(k, n + (loai === 'hien' || loai === 'skXem' ? 18e5 : 36e5)); cho[loai].push(id); if (loai === 'bam' || loai === 'skBam') gui(); else hen ||= setTimeout(gui, 3000); };
+  window.qcDem = them; // g/sukien.js dem luot xem, luot bam su kien
   // Tinh la mot lan hien khi it nhat nua hinh nam trong man hinh du mot giay
   const dong = new Map(), mat = window.IntersectionObserver && new IntersectionObserver(l => l.forEach(e => { const t = e.target; clearTimeout(dong.get(t)); dong.delete(t); if (e.isIntersecting) dong.set(t, setTimeout(() => { dong.delete(t); if (t.isConnected && !document.hidden && ($('dlg').contains(t) || !$('dlg').open)) them('hien', +t.dataset.qc); }, 1000)); }), { threshold: .5 });
   function day(vitri) {

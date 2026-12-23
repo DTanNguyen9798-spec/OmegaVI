@@ -143,10 +143,10 @@ function gan(captcha) {
     hosts: LOOP,
     file: p => Object.hasOwn(TEP, p) ? TEP[p] : null,
     html: (f, data) => f === 'index.html' ? data.replace('</body>', '<script src="/dev/kichban.js"></script><script src="/dev/sanh.js"></script><script src="/dev/choi.js"></script></body>') : data,
-    routes({ store, pub, player, playerOf, mine, putW, countPlays, publicCfg, startSession, lim, chot }) {
+    routes({ store, pub, player, playerOf, mine, putW, countPlays, publicCfg, startSession, lim, chot, skTien }) {
       dk = taoDangKy({ store, lim, Err, pub, player, captcha });
       const cc = congCu(store), trong = congCu({ ...store, tx: fn => fn() }); // trong: goi khi da o trong giao dich cua van
-      const choi = taoChoi({ store, Err, player, mine, putW, countPlays, publicCfg, chot,
+      const choi = taoChoi({ store, skTien, Err, player, mine, putW, countPlays, publicCfg, chot,
         sap: (tro, pid) => { const s = trong.batDau(tro, pid); return s.kb ? { ...s, q: [...KB_HAM[tro][s.kb].tao().q] } : null; },
         xong: (s, dat, tra) => trong.ketThuc(s.id, dat, tra) });
       return {

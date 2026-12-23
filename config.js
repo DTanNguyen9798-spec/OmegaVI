@@ -49,9 +49,21 @@ const DEFAULT_CFG = {
     { id: 'ma1', on: true, type: 'code', title: 'Mã vịnh đêm', desc: 'Mã tặng trên kênh cộng đồng', reward: 'point', amount: 50, start: '', end: '', code: 'VINHDEM', game: '', goal: 1 },
   ],
 };
+// Su kien: khuyen mai co them phan trinh bay. noi: hien o dau; kieu: cach trinh bay; dk: ai duoc nhan; moc: cac muc thuong hay nhiem vu nho
+const SK_NOI = { '': 'Chỉ trong mục Sự kiện', popup: 'Cửa sổ khi đăng nhập', bang: 'Bảng quảng cáo ở sảnh', ca: 'Cả cửa sổ và bảng' };
+const SK_KIEU = { anh: 'Hình, chữ và nút', muc: 'Bảng mức thưởng', nv: 'Danh sách nhiệm vụ' };
+const SK_DK = { '': 'Mọi người', moi: 'Tài khoản mới', diemdanh: 'Có chuỗi điểm danh' };
+// Tung phan thuong nhan rieng cua mot su kien: ma dung cho w.claims, w.prog va gui len may chu
+const skMoc = p => p.type === 'mission' && p.moc?.length ? p.moc.map((m, i) => ({ ...m, ma: `${p.id}-m${i + 1}`, tien: p.kieu === 'nv' ? `${p.id}-m${i + 1}` : p.id, game: p.kieu === 'nv' ? m.game : p.game }))
+  : [{ ma: p.id, tien: p.id, ten: '', game: p.game, goal: p.type === 'mission' ? p.goal : 0, reward: p.reward, amount: p.amount }];
+// Xong mot van o tro id: cong tien do cho moi nhiem vu hop voi tro do
+const skTien = (prog, promos, id) => { for (const p of promos) if (p.type === 'mission') for (const k of new Set(skMoc(p).filter(m => !m.game || m.game === id).map(m => m.tien))) prog[k] = (prog[k] || 0) + 1; };
+// Dieu kien nhan, chua tinh so van. t: { tao: ngay lap tai khoan, day, streak }
+const skDuDk = (p, t) => p.dk === 'moi' ? !!t.tao && t.tao > day(p.dkn) : p.dk === 'diemdanh' ? (t.day === day() || t.day === day(1)) && t.streak >= p.dkn : true;
+const skDkChu = p => p.dk === 'moi' ? `Tài khoản tạo trong ${p.dkn} ngày gần đây` : p.dk === 'diemdanh' ? `Điểm danh ${p.dkn} ngày liên tiếp` : '';
 function loadCfg() {
   try { return { ...structuredClone(DEFAULT_CFG), ...JSON.parse(localStorage.getItem('omegavi_admin')) }; } catch { return structuredClone(DEFAULT_CFG); }
 }
 let CFG = loadCfg();
-const promoLive = p => p.on && (!p.start || p.start <= day()) && (!p.end || p.end >= day());
+const promoLive = p => { const n = day() + ' ' + new Date().toLocaleTimeString('sv').slice(0, 5); return p.on && (!p.start || `${p.start} ${p.gioTu || '00:00'}` <= n) && (!p.end || `${p.end} ${p.gioDen || '23:59'}` >= n); };
 const activePromos = () => CFG.promos.filter(promoLive);

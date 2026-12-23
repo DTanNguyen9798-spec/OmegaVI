@@ -1,0 +1,62 @@
+/* Cua so su kien va slide su kien (g/sukien.js): son mai do, vien vang */
+dialog.sk{width:min(94vw,920px);padding:14px 16px 12px}
+dialog.sk h2{margin-bottom:4px}
+dialog.sk .msg:empty{display:none}
+.sk-khung{display:grid;grid-template-columns:230px minmax(0,1fr);gap:14px;text-align:left}
+.sk-ds{display:flex;flex-direction:column;gap:8px;max-height:min(58dvh,470px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:#c98a36 #0000}
+.sk-ds button{position:relative;flex:none;display:flex;align-items:center;gap:8px;min-height:56px;padding:6px 26px 6px 8px;text-align:left;font-weight:700;line-height:1.25;color:#ffe9c4;border:1px solid #8d5a26;border-radius:10px;background:linear-gradient(#4c0f1c,#26070e)}
+.sk-ds button img{width:38px;height:38px;flex:none}
+.sk-ds button span{min-width:0;overflow-wrap:anywhere}
+.sk-ds button[aria-selected=true]{color:#3a1200;border-color:#fff0b8;background:linear-gradient(#ffe7a0,#d99a33)}
+.sk-ds button i{position:absolute;right:9px;top:9px;width:11px;height:11px;border-radius:9px;background:#ff3b3b;box-shadow:0 0 0 2px #fff}
+.sk-ds button:focus-visible,.sk .go:focus-visible{outline:3px solid #fff;outline-offset:-3px}
+.sk-nd{min-width:0;max-height:min(58dvh,470px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:#c98a36 #0000;padding:0 14px 12px;border:1px solid #c98a36;border-radius:12px;background:#1a0509}
+.sk-dau{position:relative;height:150px;margin:0 -14px 10px;overflow:hidden;border-bottom:1px solid #c98a36}
+.sk-anh{width:100%;height:100%;object-fit:cover;display:block}
+.sk-vat{position:absolute;left:50%;top:50%;height:112px;transform:translate(-50%,-50%);filter:drop-shadow(0 6px 8px #000a)}
+.sk-nd h3{margin:0;font-size:23px;line-height:1.25;color:#ffd97a;overflow-wrap:anywhere}
+.sk-nd p{margin:4px 0;overflow-wrap:anywhere}
+.sk-chu{white-space:pre-line;color:#f3dcc4}
+.sk-phu,.sk-nd small{color:#e8c39c;display:block}
+.sk-nd .go{min-height:44px;padding:6px 14px;font-size:16px;margin:0;white-space:nowrap}
+.sk-nd .go:disabled{animation:none}
+.sk-mot,.sk-nv li{display:flex;align-items:center;gap:12px;padding:10px 12px;margin:8px 0;border:1px solid #8d5a26;border-radius:10px;background:linear-gradient(#4c0f1c,#2a0810)}
+.sk-mot>div,.sk-nv li>div{flex:1;min-width:0}
+.sk-mot strong{font-size:22px;line-height:1.3}
+.sk-nd strong{color:#ffe7a0;white-space:nowrap}
+.sk-nd .ready{border-color:#ffd86b}
+.sk-nd .done{opacity:.72}
+.sk-nv,.sk-dk{list-style:none;margin:0;padding:0}
+.sk-muc{width:100%;border-collapse:collapse;margin:6px 0}
+.sk-muc th{text-align:left;font-size:15px;color:#e8c39c;font-weight:700;padding:4px 8px}
+.sk-muc td{padding:7px 8px;border-top:1px solid #8d5a2699}
+.sk-muc td:first-child{width:50%}.sk-muc td:last-child{text-align:right}
+.sk-tien{position:relative;display:block;height:20px;margin-top:4px;border-radius:9px;background:#3a0d16;overflow:hidden;box-shadow:inset 0 0 0 1px #8d5a26}
+.sk-tien i{display:block;height:100%;background:#a8641c}
+.sk-tien b{position:absolute;inset:0;font-size:13px;line-height:20px;text-align:center;color:#fff;text-shadow:0 1px 2px #000}
+.sk-dk{display:flex;flex-wrap:wrap;gap:4px 18px;margin:8px 0;font-size:15px;color:#e8c39c}
+.sk-dk li:before{content:'◆';color:#d99a33;font-size:10px;margin-right:6px;vertical-align:2px}
+dialog.sk .codebox{margin:10px 0 0}
+.codebox .go{min-height:44px}
+.sk-nghi{display:inline-flex;align-items:center;gap:9px;min-height:44px;cursor:pointer}
+.sk-nghi input{width:22px;height:22px;accent-color:#e9b04a}
+/* Slide su kien o bang quang cao */
+.banner .sl.sks>.sk-dau{position:absolute;inset:0;height:auto;margin:0;border:0;z-index:0}
+.banner .sl.sks>.sk-dau:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#2a060ef2 20%,#2a060ea6 52%,#0000 78%)}
+.banner .sl.sks .sk-vat{left:auto;right:22px;transform:translateY(-50%)}
+.banner .sl.sks:before{display:none}
+.banner .sl.sks strong{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.banner .sl.sks>span.sk-mt{overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+@media(max-width:700px){
+  dialog.sk{padding:12px 10px 8px}
+  .sk-khung{grid-template-columns:minmax(0,1fr);gap:8px}
+  .sk-ds{flex-direction:row;overflow:auto hidden;max-height:none;position:relative;scrollbar-width:none;padding-bottom:2px}
+  .sk-ds button{max-width:190px;min-height:48px;font-size:15px}
+  .sk-ds button img{width:30px;height:30px}
+  .sk-nd{max-height:52dvh;padding:0 10px 10px}.sk-dau{height:118px;margin:0 -10px 8px}.sk-vat{height:92px}
+  .sk-nd .go{padding:6px 10px;font-size:15px}
+  .sk-nv li{flex-wrap:wrap;gap:6px 10px}.sk-nv li>div{flex-basis:100%}.sk-nv li strong{flex:1}
+  .sk-muc td,.sk-muc th{padding-inline:4px}.sk-muc td:first-child{width:42%}
+  .banner .sl.sks .sk-vat{right:6px}
+}
+@media(max-height:480px){.sk-dau{height:84px}.sk-vat{height:66px}.sk-nd,.sk-ds{max-height:54dvh}}

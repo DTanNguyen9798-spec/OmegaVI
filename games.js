@@ -9,7 +9,7 @@ function pay(n) { if (w.chip < n) return false; w.chip -= n; save(); return true
 const chime = win => win ? beep(520, 660, 880) : beep(300, 220);
 function settle(id, bet, back) {
   w.chip += back; if (bet >= 10) w.played++;
-  if (bet >= 10) activePromos().forEach(p => { if (p.type === 'mission' && (!p.game || p.game === id)) w.prog[p.id] = (w.prog[p.id] || 0) + 1; });
+  if (bet >= 10) skTien(w.prog, activePromos(), id);
   w.log = [[id, back - bet], ...w.log].slice(0, 20);
   save();
 }

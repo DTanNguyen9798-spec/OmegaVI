@@ -67,8 +67,11 @@ function gan({ store, laDev, Err, GAMES, blank, day, cfg, setCfg, lim, reason, g
     CREATE TABLE IF NOT EXISTS mon_doi(id INTEGER PRIMARY KEY AUTOINCREMENT, at INTEGER NOT NULL, pid INTEGER NOT NULL, mon INTEGER NOT NULL, ten TEXT NOT NULL, loai TEXT NOT NULL, gia INTEGER NOT NULL, giatri TEXT NOT NULL, key TEXT NOT NULL UNIQUE);
     CREATE TABLE IF NOT EXISTS qc(id INTEGER PRIMARY KEY AUTOINCREMENT, ten TEXT NOT NULL, hinh TEXT NOT NULL, link TEXT NOT NULL, vitri TEXT NOT NULL, tu TEXT NOT NULL, den TEXT NOT NULL, thutu INTEGER NOT NULL, bat INTEGER NOT NULL, cach TEXT NOT NULL, gia INTEGER NOT NULL);
     CREATE TABLE IF NOT EXISTS qc_hinh(ma TEXT PRIMARY KEY, kieu TEXT NOT NULL, r INTEGER NOT NULL, c INTEGER NOT NULL, data BLOB NOT NULL);
+    CREATE TABLE IF NOT EXISTS sk_nhan(id INTEGER PRIMARY KEY AUTOINCREMENT, at INTEGER NOT NULL, pid INTEGER NOT NULL, promo TEXT NOT NULL, slot TEXT NOT NULL, reward TEXT NOT NULL, amount INTEGER NOT NULL);
+    CREATE INDEX IF NOT EXISTS sk_nhan_promo ON sk_nhan(promo, id);
+    CREATE TABLE IF NOT EXISTS sk_ngay(promo TEXT NOT NULL, day TEXT NOT NULL, xem INTEGER NOT NULL, bam INTEGER NOT NULL, PRIMARY KEY(promo, day)) WITHOUT ROWID;
     CREATE TABLE IF NOT EXISTS qc_ngay(qc INTEGER NOT NULL, day TEXT NOT NULL, hien INTEGER NOT NULL, bam INTEGER NOT NULL, tien INTEGER NOT NULL, PRIMARY KEY(qc, day)) WITHOUT ROWID;
-    ${['lenh', 'so_chinh', 'tile_so', 'mon_doi'].map(chiThem).join('\n')}
+    ${['lenh', 'so_chinh', 'tile_so', 'mon_doi', 'sk_nhan'].map(chiThem).join('\n')}
     CREATE TRIGGER IF NOT EXISTS so_du_them AFTER INSERT ON players BEGIN
       INSERT INTO so_du(pid, loai, chip, diem, van, so_chip, so_diem) VALUES(NEW.id, NEW.loai, ${J('NEW', 'chip')}, ${diem('NEW')}, ${J('NEW', 'played')}, 0, 0);
       ${['chip', 'diem'].map(dv => ghiSql('NEW.id', 'NEW.loai', "CASE NEW.loai WHEN 'may' THEN 'capmay' ELSE 'dau' END", dv, dv === 'chip' ? J('NEW', 'chip') : diem('NEW'))).join('\n')} END;
@@ -197,6 +200,12 @@ function gan({ store, laDev, Err, GAMES, blank, day, cfg, setCfg, lim, reason, g
   const henMay = () => { clearInterval(hen); hen = null; const k = caiMay(); if (k.bat) { hen = setInterval(nhipMay, k.giay * 1000); hen.unref(); } };
   henMay();
 
+  // Su kien: may chu da ghi claims va cong thuong trong cung giao dich; o day ghi so va danh sach nguoi nhan
+  function nhanQua(pid, promo, slot, m) {
+    q('INSERT INTO sk_nhan(at, pid, promo, slot, reward, amount) VALUES(?, ?, ?, ?, ?, ?)').run(Date.now(), pid, promo.id, slot, m.reward, m.amount);
+    if (m.reward !== 'spin') nguon(pid, promo.type === 'code' ? 'ma' : 'qua', m.reward === 'chip' ? 'chip' : 'diem', m.amount);
+  }
+
   // ===== Quang cao =====
   const qcChay = (x, d = day()) => !!x.bat && !!x.hinh && (!x.tu || x.tu <= d) && (!x.den || x.den >= d);
   let qcNho = null, dem = new Map(), thay = new Map(), muoi = crypto.randomBytes(16);
@@ -205,7 +214,8 @@ function gan({ store, laDev, Err, GAMES, blank, day, cfg, setCfg, lim, reason, g
   // Gop so dem trong bo nho xuong co so du lieu. tien tinh bang phan nghin dong nen luon la so nguyen, tinh theo don gia luc dem
   function qcDon() {
     const ds = Object.fromEntries(q('SELECT id, cach, gia FROM qc').all().map(x => [x.id, x])), ghi = q('INSERT INTO qc_ngay VALUES(?, ?, ?, ?, ?) ON CONFLICT DO UPDATE SET hien = hien + excluded.hien, bam = bam + excluded.bam, tien = tien + excluded.tien');
-    for (const [k, [h, b]] of dem) { const [id, d] = k.split('|'), x = ds[id]; if (x) ghi.run(+id, d, h, b, x.cach === 'nghin' ? h * x.gia : x.cach === 'bam' ? b * x.gia * 1000 : 0); }
+    const ghiSk = q('INSERT INTO sk_ngay VALUES(?, ?, ?, ?) ON CONFLICT DO UPDATE SET xem = xem + excluded.xem, bam = bam + excluded.bam');
+    for (const [k, [h, b]] of dem) { const [id, d] = k.split('|'), x = ds[id]; if (id.startsWith('sk:')) ghiSk.run(id.slice(3), d, h, b); else if (x) ghi.run(+id, d, h, b, x.cach === 'nghin' ? h * x.gia : x.cach === 'bam' ? b * x.gia * 1000 : 0); }
     dem.clear();
     const d = day(); for (const x of qcMo()) if (x.cach === 'thang' && !q('SELECT 1 FROM qc_ngay WHERE qc = ? AND day = ? AND tien > 0').get(x.id, d)) ghi.run(x.id, d, 0, 0, Math.round(x.gia * 1000 / soNgay(d)));
     const n = Date.now(); for (const [k, t] of thay) if (t < n) thay.delete(k);
@@ -294,9 +304,9 @@ function gan({ store, laDev, Err, GAMES, blank, day, cfg, setCfg, lim, reason, g
     // Moi nguoi xem tinh toi da mot lan hien moi 30 phut va mot lan bam moi gio cho moi quang cao. Dau nhan nguoi xem chi nam trong bo nho, da bam voi muoi ngau nhien
     'POST /api/qc/dem': pub(1024, c => {
       lim.take(`qc:${c.ip}`, 3000, 600000);
-      const { hien = [], bam = [] } = c.body; if (![hien, bam].every(l => Array.isArray(l) && l.length <= 20)) bad('Dữ liệu không hợp lệ');
-      const mo = new Set(qcMo().map(x => x.id)), ai = crypto.createHmac('sha256', muoi).update(`${playerOf(c)?.id ?? `${c.ip}|${c.req.headers['user-agent']}`}`).digest('base64url').slice(0, 16), n = Date.now(); let k = 0;
-      for (const [l, i, lau] of [[hien, 0, 18e5], [bam, 1, 36e5]]) for (const id of new Set(l)) {
+      const { hien = [], bam = [], skXem = [], skBam = [] } = c.body; if (![hien, bam, skXem, skBam].every(l => Array.isArray(l) && l.length <= 40)) bad('Dữ liệu không hợp lệ');
+      const mo = new Set([...qcMo().map(x => x.id), ...cfg().promos.filter(x => x.on).map(x => 'sk:' + x.id)]), sk = l => l.map(x => 'sk:' + x), ai = crypto.createHmac('sha256', muoi).update(`${playerOf(c)?.id ?? `${c.ip}|${c.req.headers['user-agent']}`}`).digest('base64url').slice(0, 16), n = Date.now(); let k = 0;
+      for (const [l, i, lau] of [[hien, 0, 18e5], [bam, 1, 36e5], [sk(skXem), 0, 18e5], [sk(skBam), 1, 36e5]]) for (const id of new Set(l)) {
         const d = `${i}|${id}|${ai}`; if (!mo.has(id) || thay.get(d) > n || thay.size > 2e5) continue;
         thay.set(d, n + lau); const m = `${id}|${day()}`, v = dem.get(m) || [0, 0]; v[i]++; dem.set(m, v); k++;
       }
@@ -423,6 +433,19 @@ function gan({ store, laDev, Err, GAMES, blank, day, cfg, setCfg, lim, reason, g
       qcNho = null; audit(c.admin.name, id != null ? 'Sửa quảng cáo' : 'Tạo quảng cáo', `${x.ten}: ${VI_TRI[x.vitri]}, ${CACH[x.cach]} ${vi(x.gia)} đồng, ${x.bat ? 'đang bật' : 'đang tắt'}, ${x.link}`); return {};
     }),
 
+    // ----- Su kien: so lieu theo doi. Tao, sua, xoa dung duong /api/admin/promo co san -----
+    'GET /api/admin/qt/sukien': admin(() => {
+      qcDon(); const o = {}, lay = id => o[id] ||= { xem: 0, bam: 0, nguoi: 0, luot: 0, chip: 0, point: 0, spin: 0 };
+      for (const x of q('SELECT promo, SUM(xem) xem, SUM(bam) bam FROM sk_ngay GROUP BY promo').all()) Object.assign(lay(x.promo), { xem: x.xem, bam: x.bam });
+      for (const x of q('SELECT promo, COUNT(*) luot, COUNT(DISTINCT pid) nguoi FROM claims GROUP BY promo').all()) Object.assign(lay(x.promo), { luot: x.luot, nguoi: x.nguoi });
+      for (const x of q('SELECT promo, reward, SUM(amount) n FROM sk_nhan GROUP BY promo, reward').all()) lay(x.promo)[x.reward] = x.n;
+      return { so: o };
+    }),
+    'GET /api/admin/qt/sukien/nhan': admin(c => {
+      const id = c.query.get('id') || '', t = Math.max(0, Math.min(1e6, parseInt(c.query.get('trang')) || 0)), l = q('SELECT n.at, n.slot, n.reward, n.amount, n.pid, p.name, p.loai FROM sk_nhan n LEFT JOIN players p ON p.id = n.pid WHERE n.promo = ? ORDER BY n.id DESC LIMIT 31 OFFSET ?').all(id, t * 30);
+      return { more: l.length > 30, list: l.slice(0, 30) };
+    }),
+
     // ----- Bao cao -----
     'GET /api/admin/qt/baocao': admin(c => { const [tu, den] = khoang(c); return { tu, den, tong: tongHop(), nguon: bcNguon(tu, den).map(x => ({ ...x, ten: NGUON[x.nguon] ?? x.nguon })), tro: bcTro(tu, den), ngay: bcNgay(tu, den), qc: bcQc(tu, den) }; }),
     'GET /api/admin/qt/baocao/nguoi': admin(c => { const [tu, den] = khoang(c), t = Math.max(0, Math.min(1e5, parseInt(c.query.get('trang')) || 0)), l = bcNguoi(tu, den, c.query.get('loai') === 'may' ? 'may' : 'nguoi', 31, t * 30); return { more: l.length > 30, list: l.slice(0, 30) }; }),
@@ -435,7 +458,7 @@ function gan({ store, laDev, Err, GAMES, blank, day, cfg, setCfg, lim, reason, g
   function kiemMuc(m) { if (m !== null && !(typeof m === 'number' && m >= MUC.min && m <= MUC.max && Number.isInteger(m / MUC.buoc))) bad(`Mức trả từ ${MUC.min}% đến ${MUC.max}%, bước ${String(MUC.buoc).replace('.', ',')}.`); }
 
   return {
-    routes, noiDev, luu, moSo, nguon, nhipMay, qcDon, tenHien,
+    routes, nhanQua, noiDev, luu, moSo, nguon, nhipMay, qcDon, tenHien,
     cong: () => ({ dev: laDev, tile: cfg().tile || {}, qc: qcMo().map(({ id, ten, hinh, link, vitri }) => ({ id, ten, hinh, link, vitri })) }),
     dong: async () => { if (dong) return; dong = true; clearInterval(hen); clearInterval(henQc); try { tx(qcDon); } catch (e) { console.error(e); } await luong.dong(); },
   };

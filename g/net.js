@@ -50,9 +50,11 @@
     save(); lobby();
   }
   function adopt(r) {
+    const moi = cur?.id !== r.user.id; // vua dang nhap, hay mo lai sanh khi da dang nhap
     if (!cur) guest = JSON.stringify(w);
     cur = r.user; ver = r.ver; w = { ...blank(), ...r.w }; dirty = false; sent = JSON.stringify(w); stopTimer();
     show(cur.name);
+    if (moi) window.skVao?.();
   }
   function toGuest() {
     cur = null; dirty = false; stopTimer();
@@ -124,7 +126,7 @@
     busy = '';
     if (!r.ok) { refused(r); return r.error; }
     ver = r.ver;
-    if (r.id) w.claims[r.id] = r.day; else { w.day = r.day; w.streak = r.streak; }
+    if (r.id) { w.claims[r.id] = r.day; if (r.nhan) (cur.nhan ||= {})[r.km] = r.nhan; } else { w.day = r.day; w.streak = r.streak; }
     w[{ chip: 'chip', point: 'free', spin: 'spins' }[r.reward]] += r.amount;
     save(); beep(520, 660, 880); lobby();
     return `Đã nhận ${rewardText(r)}`;
@@ -156,7 +158,7 @@
       if (r.kb) w.devBu = (w.devBu || 0) + net;
       else {
         w.played++; w.log = [[tro, net], ...w.log].slice(0, 20);
-        activePromos().forEach(p => { if (p.type === 'mission' && (!p.game || p.game === tro)) w.prog[p.id] = (w.prog[p.id] || 0) + 1; });
+        skTien(w.prog, activePromos(), tro);
       }
       if (!dirty) sent = JSON.stringify(w); // ban luu da khop voi may chu, khoi gui lai
       save();
@@ -211,7 +213,7 @@
       if (!cur) return views.promo('Đăng nhập ở mục Tính năng để nhập mã quà');
       if (code) run(f.querySelector('button'), 'code', { code }, views.promo);
     };
-    if (cur) document.querySelectorAll('[data-claim]').forEach(b => b.onclick = () => run(b, 'claim', { id: b.dataset.claim }, views.promo));
+    if (cur) document.querySelectorAll('[data-claim]').forEach(b => b.onclick = () => run(b, 'claim', { id: b.dataset.claim, moc: b.dataset.moc }, views.promo));
   };
   views.checkin = () => {
     checkin0();

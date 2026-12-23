@@ -13,6 +13,7 @@ const DAY = 864e5, MAX = Number.MAX_SAFE_INTEGER; // co tro tra ca ty chip mot v
 
 const { GAMES, PROMO_TYPES, REWARDS, DEFAULT_CFG } = JSON.parse(vm.runInNewContext(
   fs.readFileSync(path.join(ROOT, 'config.js'), 'utf8') + ';JSON.stringify({ GAMES, PROMO_TYPES, REWARDS, DEFAULT_CFG })', { structuredClone }));
+const { promoLive: live, skMoc, skTien, skDuDk, SK_NOI, SK_KIEU, SK_DK } = vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'config.js'), 'utf8') + ';({ promoLive, skMoc, skTien, skDuDk, SK_NOI, SK_KIEU, SK_DK })', { structuredClone, localStorage: { getItem: () => null } });
 
 // Chi nhung tep nay duoc phuc vu; so khop nguyen van, khong giai ma duong dan
 const PAGES = new Set(['index.html', 'admin.html', 'style.css', 'admin.css', 'config.js', 'art.js', 'sym.js', 'app.js', 'fx.js', 'games.js', 'mini.js', 'admin.js', 'admin-qt.js', 'admin-qt.css']);
@@ -84,6 +85,26 @@ function cleanPromo(x, promos) {
     if (!/^[A-Z0-9]{4,20}$/.test(p.code)) bad('Mã quà gồm 4 đến 20 chữ cái không dấu hoặc số.');
     if (promos.some(q => q.code === p.code && q.id !== p.id)) bad('Mã này đã dùng cho khuyến mãi khác.');
   }
+  // Phan trinh bay va dieu kien cua su kien
+  const chon = (k, o) => { const v = s(k, 10); if (!Object.hasOwn(o, v)) bad(); return v; }, so = (k, min, max, ten) => { const v = x[k] ?? 0; if (!Number.isInteger(v) || (v !== 0 && v < min) || v > max) bad(`${ten} từ ${min} đến ${max.toLocaleString('vi-VN')}.`); return v; };
+  const gio = k => { const v = s(k, 5); if (v && !/^([01]\d|2[0-3]):[0-5]\d$/.test(v)) bad('Giờ không hợp lệ.'); return v; };
+  Object.assign(p, { noi: chon('noi', SK_NOI), kieu: x.kieu ? chon('kieu', SK_KIEU) : 'anh', noidung: s('noidung', 1000), hinh: s('hinh', 64), toi: s('toi', 20), nut: s('nut', 30), dk: chon('dk', SK_DK), dkn: so('dkn', 1, 365, 'Số ngày'), gioihan: so('gioihan', 1, 1000, 'Số lần mỗi người'), suat: so('suat', 1, 1e6, 'Tổng số suất'), gioTu: gio('gioTu'), gioDen: gio('gioDen') });
+  if (p.start && p.start === p.end && (p.gioDen || '23:59') < (p.gioTu || '00:00')) bad('Giờ kết thúc phải sau giờ bắt đầu.');
+  if (p.hinh && !/^[0-9a-f]{40}$/.test(p.hinh)) bad('Hình không hợp lệ.');
+  if (p.toi && !['checkin', 'spin', 'shop'].includes(p.toi) && !GAMES.some(g => g.id === p.toi)) bad();
+  if (p.dk && !p.dkn) bad('Nhập số ngày của điều kiện.'); if (!p.dk) p.dkn = 0;
+  if (p.type === 'code' && p.noi) bad('Mã quà không hiện ở cửa sổ hay bảng quảng cáo.');
+  if (p.kieu !== 'anh') {
+    if (p.type !== 'mission') bad('Bảng mức thưởng và danh sách nhiệm vụ chỉ dùng cho loại Nhiệm vụ chơi.');
+    if (!Array.isArray(x.moc) || x.moc.length < 1 || x.moc.length > 9) bad('Cần từ 1 đến 9 mức hoặc nhiệm vụ.');
+    p.moc = x.moc.map(m => {
+      const o = { ten: typeof m?.ten === 'string' ? m.ten.trim() : '', game: p.kieu === 'nv' ? m?.game ?? '' : '', goal: m?.goal, reward: m?.reward, amount: m?.amount };
+      if (o.ten.length > 60 || (o.game !== '' && !GAMES.some(g => g.id === o.game)) || typeof o.reward !== 'string' || !Object.hasOwn(REWARDS, o.reward)) bad();
+      if (!Number.isInteger(o.goal) || o.goal < 1 || o.goal > 1e5) bad('Số ván mỗi mức từ 1 đến 100.000.'); if (!Number.isInteger(o.amount) || o.amount < 1 || o.amount > 100000) bad('Thưởng mỗi mức từ 1 đến 100.000.');
+      return o;
+    });
+    if (p.kieu === 'muc' && p.moc.some((m, i) => i && m.goal <= p.moc[i - 1].goal)) bad('Các mức phải xếp số ván tăng dần.');
+  }
   if (p.type === 'mission') {
     p.game = s('game', 20); p.goal = x.goal;
     if (p.game && !GAMES.some(g => g.id === p.game)) bad();
@@ -92,7 +113,6 @@ function cleanPromo(x, promos) {
   if (!old && promos.length >= 200) bad('Đã có quá nhiều khuyến mãi, hãy xóa bớt.');
   return p;
 }
-const live = p => p.on && (!p.start || p.start <= day()) && (!p.end || p.end >= day());
 
 // ---- Mat khau, ten ----
 const hashPass = (pass, salt) => scrypt(pass.normalize('NFKC'), salt, 32, { N: 32768, r: 8, p: 1, maxmem: 128 * 1024 * 1024 });
@@ -129,6 +149,7 @@ function openDb(dir, laDev = false) {
     CREATE TABLE IF NOT EXISTS sessions(token TEXT PRIMARY KEY, kind TEXT NOT NULL, uid INTEGER NOT NULL, expires INTEGER NOT NULL);
     CREATE INDEX IF NOT EXISTS sessions_uid ON sessions(kind, uid);
     CREATE TABLE IF NOT EXISTS claims(pid INTEGER NOT NULL REFERENCES players(id), promo TEXT NOT NULL, slot TEXT NOT NULL, day TEXT NOT NULL, PRIMARY KEY(pid, promo, slot));
+    CREATE INDEX IF NOT EXISTS claims_promo ON claims(promo);
     CREATE TABLE IF NOT EXISTS plays(game TEXT PRIMARY KEY, n INTEGER NOT NULL);
     CREATE TABLE IF NOT EXISTS config(id INTEGER PRIMARY KEY CHECK(id = 1), json TEXT NOT NULL);
     CREATE TABLE IF NOT EXISTS audit(id INTEGER PRIMARY KEY AUTOINCREMENT, at INTEGER NOT NULL, admin TEXT NOT NULL, action TEXT NOT NULL, detail TEXT NOT NULL);
@@ -179,9 +200,12 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
   const COOKIE = { p: ['ov_choi', '/api', 30 * DAY], a: ['ov_quantri', '/api/admin', DAY / 2] };
   const cfg = () => JSON.parse(q('SELECT json FROM config').get().json);
   const setCfg = c => q('UPDATE config SET json = ?').run(JSON.stringify(c));
+  // Su kien het suat: dem lai nhieu nhat 5 giay mot lan, vi moi nguoi hoi cau hinh moi phut
+  let hetSk = { luc: 0, ds: {} };
+  const het = p => { if (!p.suat) return false; if (Date.now() - hetSk.luc > 5000) hetSk = { luc: Date.now(), ds: {} }; return hetSk.ds[p.id] ??= q('SELECT COUNT(*) n FROM claims WHERE promo = ?').get(p.id).n >= p.suat; };
   const publicCfg = () => {
     const c = cfg();
-    return { off: c.off, feat: c.feat || [], promos: c.promos.filter(p => live(p) && p.type !== 'code'), ...qt.cong() };
+    return { off: c.off, feat: c.feat || [], promos: c.promos.filter(p => live(p) && p.type !== 'code').map(p => het(p) ? { ...p, het: true } : p), ...qt.cong() };
   };
 
   // --- phien ---
@@ -220,7 +244,8 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
   }
 
   // --- ban luu ---
-  const full = p => ({ user: { id: p.id, name: p.name }, ver: p.ver, w: JSON.parse(p.w) });
+  const soNhan = pid => { const l = cfg().promos.filter(p => p.gioihan && live(p)); return l.length ? Object.fromEntries(l.map(p => [p.id, q('SELECT COUNT(*) n FROM claims WHERE pid = ? AND promo = ?').get(pid, p.id).n])) : undefined; };
+  const full = p => ({ user: { id: p.id, name: p.name, tao: new Date(p.created).toLocaleDateString('sv'), nhan: soNhan(p.id) }, ver: p.ver, w: JSON.parse(p.w) });
   // uid di kem de tab con giu nguoi cu khong ghi sang nguoi vua dang nhap o tab khac
   function mine(c) {
     if (c.body.uid !== c.player.id) throw new Err(409, 'Bạn vừa đổi tài khoản ở tab khác.', { other: true });
@@ -236,14 +261,19 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
     for (const [g] of w.log.slice(0, n)) if (GAMES.some(x => x.id === g)) q('INSERT INTO plays VALUES(?, 1) ON CONFLICT(game) DO UPDATE SET n = n + 1').run(g);
   }
   function give(w, reward, amount) { const k = { chip: 'chip', point: 'free', spin: 'spins' }[reward]; w[k] = Math.min(MAX, w[k] + amount); }
-  function claim(c, promo) {
-    const p = c.player, slot = promo.type === 'daily' ? day() : '';
+  // Phat thuong: chay trong mot giao dich, moi (nguoi, qua, ngay hay muc) chi co mot dong trong claims nen gui song song khong nhan hai lan
+  function claim(c, promo, moc) {
+    const p = c.player, ds = skMoc(promo), m = ds.length > 1 || promo.moc?.length ? ds.find(x => x.ma === moc) : ds[0]; if (!m) bad();
+    const slot = `${promo.type === 'daily' ? day() : ''}${m.ma === promo.id ? '' : m.ma.slice(promo.id.length)}`;
     if (q('SELECT 1 FROM claims WHERE pid = ? AND promo = ? AND slot = ?').get(p.id, promo.id, slot)) throw new Err(400, promo.type === 'code' ? 'Bạn đã dùng mã này' : 'Bạn đã nhận quà này rồi');
+    if (promo.gioihan && q('SELECT COUNT(*) n FROM claims WHERE pid = ? AND promo = ?').get(p.id, promo.id).n >= promo.gioihan) throw new Err(400, 'Bạn đã nhận đủ số lần của sự kiện này');
+    if (promo.suat && q('SELECT COUNT(*) n FROM claims WHERE promo = ?').get(promo.id).n >= promo.suat) throw new Err(400, 'Sự kiện này đã hết suất');
     const w = mine(c);
-    if (promo.type === 'mission' && (w.prog[promo.id] || 0) < promo.goal) throw new Err(400, 'Bạn chưa chơi đủ số ván');
+    if (m.goal && (w.prog[m.tien] || 0) < m.goal) throw new Err(400, 'Bạn chưa chơi đủ số ván');
+    if (!skDuDk(promo, { tao: new Date(p.created).toLocaleDateString('sv'), day: w.day, streak: w.streak })) throw new Err(400, 'Bạn chưa đủ điều kiện nhận');
     q('INSERT INTO claims VALUES(?, ?, ?, ?)').run(p.id, promo.id, slot, day());
-    w.claims[promo.id] = day(); give(w, promo.reward, promo.amount); if (promo.reward !== 'spin') qt.nguon(p.id, promo.type === 'code' ? 'ma' : 'qua', promo.reward === 'chip' ? 'chip' : 'diem', promo.amount);
-    return { ver: putW(p, w), id: promo.id, day: day(), reward: promo.reward, amount: promo.amount };
+    w.claims[m.ma] = day(); give(w, m.reward, m.amount); qt.nhanQua(p.id, promo, slot, m);
+    return { ver: putW(p, w), km: promo.id, nhan: promo.gioihan ? q('SELECT COUNT(*) n FROM claims WHERE pid = ? AND promo = ?').get(p.id, promo.id).n : undefined, id: m.ma, day: day(), reward: m.reward, amount: m.amount };
   }
 
   const pub = (max, fn) => ({ role: 'public', max, fn }), player = (max, fn) => ({ role: 'player', max, fn }), admin = fn => ({ role: 'admin', max: 8192, fn });
@@ -267,9 +297,9 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
         taken();
         // Qua khach da nhan thi khong nhan lai lan nua sau khi dang ky
         const promos = cfg().promos, now = Date.now(); delete w.deo;
-        w.claims = Object.fromEntries(Object.entries(w.claims).filter(([id]) => promos.some(p => p.id === id && p.type !== 'code')));
+        w.claims = Object.fromEntries(Object.entries(w.claims).filter(([id]) => promos.some(p => p.type !== 'code' && skMoc(p).some(m => m.ma === id))));
         const id = Number(q('INSERT INTO players(name, key, salt, hash, w, created, seen) VALUES(?, ?, ?, ?, ?, ?, ?)').run(name, key, salt, hash, JSON.stringify(w), now, now).lastInsertRowid);
-        for (const [pr, d] of Object.entries(w.claims)) q('INSERT INTO claims VALUES(?, ?, ?, ?)').run(id, pr, promos.find(p => p.id === pr).type === 'daily' ? d : '', d);
+        for (const [pr, d] of Object.entries(w.claims)) q('INSERT INTO claims VALUES(?, ?, ?, ?)').run(id, ...(() => { const p = promos.find(x => skMoc(x).some(m => m.ma === pr)); return [p.id, p.type === 'daily' ? d : pr.slice(p.id.length)]; })(), d);
         countPlays(0, w); startSession(c, 'p', id); qt.moSo(id, w);
         return full(getPlayer(id));
       });
@@ -286,7 +316,7 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
     'POST /api/claim': player(4096, c => {
       const p = cfg().promos.find(x => x.id === c.body.id && x.type !== 'code' && live(x));
       if (!p) throw new Err(400, 'Sự kiện này không còn nhận được');
-      return claim(c, p);
+      return claim(c, p, c.body.moc);
     }),
     'POST /api/code': player(4096, c => {
       const code = typeof c.body.code === 'string' ? c.body.code.trim().toUpperCase() : '';
@@ -307,11 +337,17 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
     'POST /api/admin/logout': admin(c => { endSession(c, 'a'); audit(c.admin.name, 'Đăng xuất', ''); return {}; }),
     'GET /api/admin/config': admin(() => cfg()),
     'POST /api/admin/promo': admin(c => {
-      const k = cfg(), p = cleanPromo(c.body.promo, k.promos), old = k.promos.find(x => x.id === p.id);
+      const k = cfg(), p = cleanPromo(c.body.promo, k.promos); if (p.hinh && !q('SELECT 1 FROM qc_hinh WHERE ma = ?').get(p.hinh)) bad('Hình chưa được tải lên.');
+      const old = k.promos.find(x => x.id === p.id);
       k.promos = old ? k.promos.map(x => x.id === p.id ? p : x) : [p, ...k.promos];
       setCfg(k);
       const diff = old && Object.keys(p).filter(i => p[i] !== old[i]).map(i => `${i}: ${JSON.stringify(old[i])} → ${JSON.stringify(p[i])}`).join('; ');
       audit(c.admin.name, old ? 'Sửa khuyến mãi' : 'Tạo khuyến mãi', `${p.title}: ${old ? diff || 'không đổi gì' : JSON.stringify(p)}`);
+      return k;
+    }),
+    'POST /api/admin/promo/order': admin(c => {
+      const k = cfg(), i = k.promos.findIndex(x => x.id === c.body.id), j = i + c.body.huong; if (i < 0 || ![1, -1].includes(c.body.huong)) bad();
+      if (j >= 0 && j < k.promos.length) { [k.promos[i], k.promos[j]] = [k.promos[j], k.promos[i]]; setCfg(k); audit(c.admin.name, 'Xếp thứ tự sự kiện', `${k.promos[j].title}: vị trí ${i + 1} → ${j + 1}`); }
       return k;
     }),
     'POST /api/admin/promo/delete': admin(c => {
@@ -384,7 +420,7 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
   Object.assign(routes, casino.routes({ pub, player }));
   const qt = require('./quantri.js').gan({ store, laDev: q('PRAGMA application_id').get().application_id === DAU_DEV, Err, GAMES, blank, day, cfg, setCfg, lim, reason, getPlayer, mine, putW, full, player, pub, playerOf });
   Object.assign(routes, qt.routes);
-  if (dev) { Object.assign(routes, dev.routes({ store, pub, player, playerOf, mine, putW, countPlays, publicCfg, startSession, lim, chot: qt.luu })); qt.noiDev(); }
+  if (dev) { Object.assign(routes, dev.routes({ store, pub, player, playerOf, mine, putW, countPlays, publicCfg, startSession, lim, skTien, chot: qt.luu })); qt.noiDev(); }
 
   // --- HTTP ---
   // Chan DNS rebinding: chi nhan localhost, dia chi IP, hoac ten mien khai trong TEN_MIEN

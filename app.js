@@ -45,7 +45,7 @@ const tile = (g, i) => `<div class="tile ${canPlay(g) ? '' : 'off'}" style="--c1
   <button class="star" data-fav="${g.id}" aria-label="Yêu thích ${g.name}" aria-pressed="${w.fav.includes(g.id)}">★</button>${canPlay(g) ? g.fresh ? '<span class="tag">Mới</span>' : '' : `<span class="tag soon">${g.ready ? 'Tạm đóng' : 'Sắp mở'}</span>`}</div>`;
 const canPlay = g => g.ready && PLAY[g.id] && !CFG.off.includes(g.id);
 function lobby() {
-  $('dot').hidden = !activePromos().some(p => p.type !== 'code' && promoState(p) === 'ready');
+  $('dot').hidden = !activePromos().some(p => p.type !== 'code' && skMoc(p).some(m => promoState(p, m) === 'ready'));
   document.querySelectorAll('[data-tab]').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === tab));
   $('fav').setAttribute('aria-pressed', onlyFav);
   if (tab === 'daily') {
@@ -69,10 +69,14 @@ function lobby() {
 
 const spinsLeft = () => (w.spun === day() ? 0 : 1) + w.spins;
 // Khuyen mai: ready = nhan duoc, done = da nhan, wait = nhiem vu chua xong
-function promoState(p) {
-  const got = w.claims[p.id];
-  if (got && (p.type !== 'daily' || got === day())) return 'done';
-  return p.type === 'mission' && (w.prog[p.id] || 0) < p.goal ? 'wait' : 'ready';
+// Them cua su kien: het = het suat, khach = can tai khoan, dk = chua du dieu kien. m: mot phan thuong trong skMoc(p)
+function promoState(p, m = skMoc(p)[0]) {
+  const got = w.claims[m.ma], tk = window.taiKhoan?.nguoi();
+  if ((got && (p.type !== 'daily' || got === day())) || (p.gioihan && tk?.nhan?.[p.id] >= p.gioihan)) return 'done';
+  if (p.het) return 'het';
+  if (!tk && (p.dk || p.suat || p.gioihan || p.moc)) return 'khach';
+  if (!skDuDk(p, { tao: tk?.tao, day: w.day, streak: w.streak })) return 'dk';
+  return m.goal && (w.prog[m.tien] || 0) < m.goal ? 'wait' : 'ready';
 }
 function claim(p) {
   if (!activePromos().some(x => x.id === p.id) || promoState(p) !== 'ready') return false;
@@ -86,26 +90,8 @@ const PRIZES = [10, 20, 30, 50, 80, 100];
 // Hinh 3D cua giao dien (assets/generated/giaodien)
 const hinh = (n, c = '') => `<img class="${c}" src="assets/generated/giaodien/lop/${n}.webp" alt="" draggable="false">`;
 const dau = (vat, ten) => `<div class="dau">${hinh('dau', 'phong')}${hinh(vat, 'vat')}<h2>${ten}</h2></div>`;
-const HINH_KM = { gift: 'qua', daily: 'lich', mission: 'cup' };
 const views = {
-  promo(note = '') {
-    const l = activePromos(), shown = l.filter(p => p.type !== 'code');
-    $('body').innerHTML = `${dau('qua', 'Sự kiện')}<p class="msg">${esc(note)}</p>${shown.map(p => {
-      const s = promoState(p), g = GAMES.find(x => x.id === p.game);
-      return `<div class="cell promo ${s === 'ready' ? 'san' : ''}">${hinh(HINH_KM[p.type] || 'qua')}<div><b>${esc(p.title)}</b><small>${esc(p.desc)}</small><small>${p.type === 'mission' ? `${g ? g.name : 'Trò bất kỳ'}: ${Math.min(w.prog[p.id] || 0, p.goal)}/${p.goal} ván · ` : ''}${p.end ? `Đến ${dateVi(p.end)}` : 'Không giới hạn ngày'}</small><strong>${rewardText(p)}</strong></div>
-        <button class="go" data-claim="${esc(p.id)}" ${s === 'ready' ? '' : 'disabled'}>${s === 'done' ? 'Đã nhận' : 'Nhận'}</button></div>`;
-    }).join('') || '<p class="empty">Chưa có sự kiện nào.</p>'}
-      <form id="codeForm" class="codebox">${hinh('ve')}<input type="search" id="code" placeholder="Nhập mã quà" aria-label="Mã quà" maxlength="20"><button class="go alt">Nhập mã</button></form>`;
-    document.querySelectorAll('[data-claim]').forEach(b => b.onclick = () => {
-      const p = l.find(x => x.id === b.dataset.claim);
-      views.promo(claim(p) ? `Đã nhận ${rewardText(p)}` : 'Sự kiện này không còn nhận được');
-    });
-    $('codeForm').onsubmit = e => {
-      e.preventDefault();
-      const c = $('code').value.trim().toUpperCase(), p = c && activePromos().find(x => x.type === 'code' && x.code === c);
-      views.promo(!p ? 'Mã không đúng hoặc đã hết hạn' : claim(p) ? `Đã nhận ${rewardText(p)}` : 'Bạn đã dùng mã này');
-    };
-  },
+  promo() {}, // g/sukien.js
   checkin() {
     const done = w.day === day(), streak = done || w.day === day(1) ? w.streak : 0;
     const got = done ? (streak - 1) % 7 + 1 : streak % 7;
@@ -206,10 +192,12 @@ function drawBanner() {
   const ids = (CFG.feat || []).length ? CFG.feat : DEFAULT_FEAT;
   const games = ids.map(id => GAMES.find(g => g.id === id)).filter(g => g && canPlay(g));
   const [a, b] = BANNERS;
-  const html = slideBtn(a[0], a[1], a[2], 'Vào ngay', a[4], 'vinhkb', 'rong')
+  // Su kien quan tri dat len bang quang cao di truoc; bam thi mo dung su kien (g/sukien.js)
+  const sk = activePromos().filter(p => p.type !== 'code' && ['bang', 'ca'].includes(p.noi)).slice(0, 8);
+  const html = sk.map(p => `<button class="sl sks" data-sk="${esc(p.id)}"><span class="sk-dau">${skAnh(p)}</span><strong>${esc(p.title)}</strong><span class="sk-mt">${esc(p.desc)}</span><em>Xem sự kiện</em></button>`).join('') + slideBtn(a[0], a[1], a[2], 'Vào ngay', a[4], 'vinhkb', 'rong')
     + games.map(g => slideBtn(g.id, g.name, 'Trò được đề xuất', 'Chơi ngay', g.bg, g.id, 'tro')).join('')
     + slideBtn(b[0], b[1], b[2], 'Vào ngay', b[4], b[3]);
-  const n = games.length + 2;
+  const n = sk.length + games.length + 2;
   $('banner').innerHTML = `${html}<div class="dots">${Array.from({ length: n }, (_, i) => `<button data-dot="${i}" aria-label="${i + 1}/${n}"></button>`).join('')}</div>`;
   $('banner').querySelectorAll('[data-dot]').forEach(d => d.onclick = e => { e.stopPropagation(); showSlide(+d.dataset.dot); runSlides(); });
   showSlide(slide < n ? slide : 0);

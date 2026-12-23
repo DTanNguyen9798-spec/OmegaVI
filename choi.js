@@ -19,7 +19,7 @@ const LUAT = {
 };
 
 // sap(tro, pid): kich ban thu cua DEV, tra ve { q: [so], kb, id } hoac null; xong(sap, dat, tra) goi khi van chot
-function taoChoi({ store, Err, player, mine, putW, countPlays, publicCfg, sap = () => null, xong = () => {}, chot = () => {}, rnd = n => crypto.randomInt(n) }) {
+function taoChoi({ store, skTien, Err, player, mine, putW, countPlays, publicCfg, sap = () => null, xong = () => {}, chot = () => {}, rnd = n => crypto.randomInt(n) }) {
   const { db, q } = store, loi = (st, m, them) => { throw new Err(st, m, them); };
   db.exec(`CREATE TABLE IF NOT EXISTS choi_van(pid INTEGER NOT NULL, ma TEXT NOT NULL, tro TEXT NOT NULL, luc INTEGER NOT NULL, cuoc TEXT NOT NULL, dat INTEGER NOT NULL, tra INTEGER NOT NULL, chip INTEGER NOT NULL, ver INTEGER NOT NULL, kq TEXT NOT NULL, kb TEXT, PRIMARY KEY(pid, ma)) WITHOUT ROWID;
     CREATE INDEX IF NOT EXISTS choi_van_luc ON choi_van(luc);`);
@@ -47,7 +47,7 @@ function taoChoi({ store, Err, player, mine, putW, countPlays, publicCfg, sap = 
     if (s) w.devBu = (w.devBu || 0) + tra - dat; // van sap san: khong vao lich su, so van, nhiem vu
     else {
       w.played++; w.log = [[tro, tra - dat], ...w.log].slice(0, 20);
-      for (const x of cfg.promos) if (x.type === 'mission' && (!x.game || x.game === tro)) w.prog[x.id] = (w.prog[x.id] || 0) + 1;
+      skTien(w.prog, cfg.promos, tro);
       countPlays(truoc, w);
     }
     const so = w.so?.[tro] || [0, 0, 0]; w.so = { ...w.so, [tro]: [so[0] + dat, so[1] + tra, so[2] + 1] }; chot(p, vi0, w); // so chip theo tro (quantri.js)
