@@ -11,8 +11,12 @@ const GAMES = [
   { id: 'caothap', name: 'Cao Thấp', cat: 'card', sec: 0, ready: 1, bg: '#5b7bff,#33118f' },
   { id: 'xocdia', name: 'Xóc Đĩa', cat: 'dice', sec: 0, ready: 1, fresh: 1, bg: '#ff4d7a,#5b1190' },
   { id: 'tienlen', name: 'Tiến Lên', cat: 'card', sec: 1, ready: 1, fresh: 1, bg: '#ff6a4d,#8a1050' },
+  { id: 'demla', name: 'Tiến Lên Đếm Lá', cat: 'card', sec: 1, ready: 1, fresh: 1, bg: '#c43a5e,#2a0620' },
   { id: 'phom', name: 'Phỏm', cat: 'card', sec: 1, ready: 1, fresh: 1, bg: '#19c9c0,#0b3f8a' },
+  { id: 'baicao', name: 'Bài Cào', cat: 'card', sec: 0, ready: 1, fresh: 1, bg: '#a3202c,#1c0508' },
   { id: 'poker', name: 'Poker Năm Lá', cat: 'card', sec: 0, ready: 1, fresh: 1, bg: '#a24dff,#3b0f8f' },
+  { id: 'pokerdoi', name: 'Poker Đổi Bài', cat: 'card', sec: 0, ready: 1, fresh: 1, bg: '#1d6fb8,#061a33' },
+  { id: 'vongquay', name: 'Vòng Quay Lộc', cat: 'table', sec: 0, ready: 1, fresh: 1, bg: '#d8342c,#3a0610' },
   { id: 'denlong', name: 'Phố Đèn Lồng', cat: 'reel', sec: 1, ready: 1, fresh: 1, bg: '#4a5cff,#1a1160' },
   { id: 'caoboi', name: 'Thị Trấn Bụi Đỏ', cat: 'reel', sec: 0, ready: 1, fresh: 1, bg: '#ff8a2e,#7a1a10' },
   { id: 'movang', name: 'Mỏ Vàng Chuột Chũi', cat: 'reel', sec: 0, ready: 1, fresh: 1, bg: '#ffc21f,#4a2010' },
@@ -28,13 +32,18 @@ const GAMES = [
   { id: 'thabi', name: 'Thả Bi', cat: 'fun', sec: 0, ready: 1, fresh: 1, bg: '#c44dff,#4a0f8a' },
   { id: 'hainhip', name: 'Tài Xỉu Hai Nhịp', cat: 'dice', sec: 0, ready: 1, fresh: 1, bg: '#22b8f0,#1b1d8f' },
   { id: 'thuyen', name: 'Thuyền Vượt Sóng', cat: 'fun', sec: 0, ready: 1, fresh: 1, bg: '#ff8a3c,#3a1a9a' },
+  { id: 'leothap', name: 'Leo Tháp', cat: 'fun', sec: 0, ready: 1, fresh: 1, bg: '#b8621d,#2a0f04' },
+  { id: 'caothe', name: 'Cào Thẻ', cat: 'fun', sec: 0, ready: 1, fresh: 1, bg: '#a24ad8,#26083e' },
   { id: 'trungthu', name: 'Đêm Trung Thu', cat: 'reel', sec: 1, ready: 1, fresh: 1, bg: '#ff9d2e,#6a1470' },
+  { id: 'vuontrai', name: 'Vườn Trái Ngọt', cat: 'reel', sec: 0, ready: 1, fresh: 1, bg: '#4ab83a,#0c3a1c' },
   { id: 'khobau', name: 'Đảo Kho Báu', cat: 'fun', sec: 1, ready: 1, fresh: 1, bg: '#2fd08a,#0a4a7a' },
   { id: 'roulette', name: 'Bánh Xe Vịnh', cat: 'table', sec: 1, ready: 1, fresh: 1, bg: '#ff4d5e,#4a0a3a' },
   { id: 'baccarat', name: 'Baccarat', cat: 'table', sec: 1, ready: 1, fresh: 1, bg: '#3a8aff,#1a1470' },
   { id: 'longho', name: 'Rồng Hổ', cat: 'table', sec: 1, ready: 1, fresh: 1, bg: '#ff7a2e,#7a0f2a' },
   { id: 'sicbo', name: 'Sicbo', cat: 'dice', sec: 1, ready: 1, fresh: 1, bg: '#c44dff,#2a0f7a' },
   { id: 'keno', name: 'Keno', cat: 'table', sec: 1, ready: 1, fresh: 1, bg: '#18c4c8,#123a8a' },
+  { id: 'thantai', name: 'Thần Tài 3x3', cat: 'reel', sec: 0, ready: 1, fresh: 1, bg: '#d0202c,#3a040a' },
+  { id: 'khongoc', name: 'Kho Ngọc Cổ', cat: 'reel', sec: 0, ready: 1, fresh: 1, bg: '#1f9a74,#062a20' },
 ];
 
 const PROMO_TYPES = { gift: 'Quà một lần', daily: 'Quà mỗi ngày', code: 'Nhập mã', mission: 'Nhiệm vụ chơi' };
@@ -69,4 +78,6 @@ function loadCfg() {
 }
 let CFG = loadCfg();
 const promoLive = p => { const n = day() + ' ' + new Date().toLocaleTimeString('sv').slice(0, 5); return p.on && (!p.start || `${p.start} ${p.gioTu || '00:00'}` <= n) && (!p.end || `${p.end} ${p.gioDen || '23:59'}` >= n); };
+// Diem danh moi ngay (diem). May chu va sanh cung doc so nay
+const DIEM_NGAY = 1000, DIEM_NGAY_CHU = '1.000';
 const activePromos = () => CFG.promos.filter(promoLive);

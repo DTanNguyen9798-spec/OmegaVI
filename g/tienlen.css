@@ -6,7 +6,7 @@ dialog.g-tienlen .tl-felt:before{content:'';position:absolute;z-index:-1;inset:1
 /* Duong chi khau tren da */
 .g-tienlen .tl-felt:after{content:'';position:absolute;z-index:-1;inset:4px;border:1.5px dashed #d8b47a70;border-radius:50px;pointer-events:none}
 .g-tienlen .tl-den{position:absolute;inset:15px;border-radius:40px;pointer-events:none;background:radial-gradient(ellipse 52% 46% at 50% 36%,#ffedb826,#ffd98a0c 55%,#0000 75%);animation:tl-den 5s ease-in-out infinite alternate}
-.g-tienlen .tl-in{position:absolute;left:0;right:0;top:64%;font:700 24px/1.1 Georgia,'Times New Roman',serif;letter-spacing:6px;color:#e9c77a2e;pointer-events:none}
+.g-tienlen .tl-in{position:absolute;left:0;right:0;top:64%;font:700 24px/1.1 'Times New Roman',serif;letter-spacing:6px;color:#e9c77a2e;pointer-events:none}
 .g-tienlen .tl-in small{display:block;font-size:14px;letter-spacing:8px}
 .g-tienlen .tl-seat{position:absolute;z-index:2;display:flex;flex-direction:column;align-items:center;width:78px;line-height:1.1}
 .g-tienlen .tl-s1{right:9px;top:36%}
@@ -35,21 +35,22 @@ dialog.g-tienlen .tl-felt:before{content:'';position:absolute;z-index:-1;inset:1
 .g-tienlen .tl-hand .hd-lung .pc{max-width:var(--la)}
 
 .g-tienlen .tl-mid{position:absolute;inset:122px 82px 38px}
-.g-tienlen .tl-pile{--cw:50px;--room:170px;position:absolute;left:0;right:0;top:14px;display:flex;justify-content:center}
+.g-tienlen .tl-pile{--cw:60px;--room:180px;position:absolute;left:0;right:0;top:14px;display:flex;justify-content:center}
 .g-tienlen .tl-pile span{flex:none;width:var(--cw);line-height:0;filter:drop-shadow(0 6px 7px #000b)}
 .g-tienlen .tl-pile span+span{margin-left:calc(min(var(--cw) * .7, (var(--room) - var(--cw)) / var(--n)) - var(--cw))}
 .g-tienlen .tl-pile .pc{width:100%}
-.g-tienlen .tl-pile.tl-long{--room:276px;left:-60px;right:-60px;top:52px;z-index:3}
-.g-tienlen .tl-old.tl-long{top:36px}
+.g-tienlen .tl-pile.tl-long{--cw:48px;--room:276px;left:-60px;right:-60px;top:34px;z-index:3}
+.g-tienlen .tl-old.tl-long{top:18px}
 .g-tienlen .tl-long.tl-now span{transform:rotate(calc((var(--i) - var(--n) / 2) * 1.2deg))}
 .g-tienlen .tl-now span{transform:rotate(calc((var(--i) - var(--n) / 2) * 4deg))}
 .g-tienlen .tl-now .pc{border-radius:5px;box-shadow:0 0 0 1.5px #ffd97a,0 0 16px #ffc24a99}
-.g-tienlen .tl-old{top:0;opacity:.4;filter:brightness(.8);transform:rotate(-9deg) scale(.84)}
+.g-tienlen .tl-old{top:0;opacity:.45;filter:brightness(.75);transform:translateX(-30px) rotate(-12deg) scale(.82)}
+.g-tienlen .tl-felt:has(.tl-pile) .tl-in{display:none}
 .g-tienlen .tl-khoe{top:-8px}
 .g-tienlen .tl-khoe span{transform:rotate(calc((var(--i) - 1.5) * 11deg)) translateY(calc((var(--i) - 1.5) * (var(--i) - 1.5) * 3px))}
 .g-tienlen .tl-tag{position:absolute;left:50%;bottom:-6px;translate:-50% 0;margin:0;padding:2px 12px;border-radius:12px;background:linear-gradient(#2a1a10,#0c0605);box-shadow:0 0 0 1px #d9ab5c,0 4px 8px #000a;font-size:13px;font-weight:800;white-space:nowrap;color:#ffe6ac}
 .g-tienlen .tl-tag:empty{display:none}
-.g-tienlen .tl-logo{position:absolute;left:0;right:0;top:80px;margin:0;font:700 24px/1.25 Georgia,'Times New Roman',serif;letter-spacing:2px;color:#f6d68c;text-shadow:0 2px 3px #000}
+.g-tienlen .tl-logo{position:absolute;left:0;right:0;top:80px;margin:0;font:700 24px/1.25 'Times New Roman',serif;letter-spacing:2px;color:#f6d68c;text-shadow:0 2px 3px #000}
 .g-tienlen .tl-logo small{display:block;font-size:13px;color:#cfe8da}
 .g-tienlen .tl-logo~.tl-tag{display:none}
 dialog.g-tienlen .tl-felt:has(.tl-logo) .tl-in{display:none}
@@ -60,17 +61,32 @@ dialog.g-tienlen .tl-felt:has(.tl-logo) .tl-in{display:none}
 .tl-loe.tl-do{background:radial-gradient(closest-side,#fff,#ff7a2acc 40%,#d0102a55 65%,#0000)}
 
 .g-tienlen .msg{margin:4px 0;font-size:16px;line-height:1.3}
-.g-tienlen .tl-hand{--la:58px;display:flex;flex-wrap:wrap;justify-content:center;align-content:flex-start;row-gap:6px;min-height:148px;padding:11px 0 2px;border-radius:18px}
+.g-tienlen .tl-hand{--la:58px;display:flex;flex-wrap:wrap;justify-content:center;align-content:flex-start;row-gap:6px;min-height:150px;padding:14px 0 1px;border-radius:18px}
 .g-tienlen .tl-turn{background:linear-gradient(#e9bd6a00,#e9bd6a30);box-shadow:0 2px 0 #e9bd6a}
 .g-tienlen .tl-hand button{flex:0 0 14.28%;padding:0 1.5px;line-height:0;border-radius:7px;touch-action:manipulation;transition:transform .12s}
 .g-tienlen .tl-hand .pc{width:100%;max-width:var(--la);filter:drop-shadow(0 4px 5px #000a)}
-.g-tienlen .tl-hand [aria-pressed=true]{transform:translateY(-10px)}
-.g-tienlen .tl-hand [aria-pressed=true] .pc{filter:drop-shadow(0 0 3px #ffd97a) drop-shadow(0 0 9px #ffac2a)}
+.g-tienlen .tl-hand [aria-pressed=true]{transform:translateY(-14px);z-index:1}
+.g-tienlen .tl-hand [aria-pressed=true] .pc{border-radius:5px;box-shadow:0 0 0 2px #ffd23e;filter:drop-shadow(0 0 4px #ffd97a) drop-shadow(0 7px 6px #000c)}
 .g-tienlen .tl-hand .tl-gap{position:relative}
 .g-tienlen .tl-hand .tl-gap:before{content:'';position:absolute;left:-1px;top:10%;bottom:10%;width:3px;border-radius:3px;background:#ffd23e}
 .g-tienlen .tl-acts{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:8px}
 .g-tienlen .tl-acts .go{min-height:44px;padding:7px 2px;font-size:15px;white-space:nowrap}
 dialog.g-tienlen .msg{color:#ffe7b0;text-shadow:0 1px 2px #000}
+/* Toi luot minh: dong chu thanh the vang co quang */
+dialog.g-tienlen .msg.tl-luot{width:fit-content;max-width:100%;margin-inline:auto;padding:2px 18px;border-radius:20px;font-weight:800;color:#2a1503;text-shadow:none;background:linear-gradient(#fff0bd,#e2ae4e);box-shadow:0 0 0 1px #6d4312,0 0 16px 2px #ffbe4a99}
+/* Bang ket van, hien sau khi la cuoi dap xuong ni */
+.g-tienlen .tl-ket{position:absolute;z-index:3;inset:18px 14px;display:flex;flex-direction:column;justify-content:center;gap:4px;padding:8px;border-radius:30px;background:linear-gradient(#170d08f5,#080403f5);box-shadow:0 0 0 1.5px #d9ab5c,0 10px 24px #000c;animation:tl-hien .3s .55s both}
+.g-tienlen .tl-ket h3{margin:0;font:900 22px/1.1 'Times New Roman',serif;letter-spacing:2px;color:#ffe9a6;text-shadow:0 0 12px #ff8a1f}
+.g-tienlen .tl-ket ol{display:grid;gap:4px;margin:0;padding:0;list-style:none}
+.g-tienlen .tl-ket li{--w:21px;display:grid;grid-template-columns:76px 1fr 40px;align-items:center;gap:5px;min-height:42px;padding:3px 8px;border-radius:12px;background:#ffffff0c}
+.g-tienlen .tl-ket li.tl-nhat{background:linear-gradient(90deg,#e9bd6a55,#e9bd6a22);box-shadow:inset 0 0 0 1.5px #ffd97a}
+.g-tienlen .tl-ket b{font-size:12px;text-align:left;white-space:nowrap;color:#f6e3b6}
+.g-tienlen .tl-ket em{font-style:normal;font-size:12px;font-weight:800;text-align:right;white-space:nowrap;color:#ffd98a}
+.g-tienlen .tl-nhat em{font-size:14px;color:#fff6d8}
+.g-tienlen .tl-con{display:flex;justify-content:center;min-width:0;container-type:inline-size;min-height:calc(var(--w) * 1.42)}
+.g-tienlen .tl-con span{flex:none;width:var(--w);line-height:0}
+.g-tienlen .tl-con span+span{margin-left:calc(min(var(--w) * .8, (100cqw - var(--w)) / var(--n)) - var(--w))}
+.g-tienlen .tl-con .pc{width:100%;filter:drop-shadow(-1px 1px 2px #000a)}
 .g-tienlen.g-tienlen .go{color:#2a1503;border:0;border-radius:12px;background:linear-gradient(#f6dc9c,#d2a04a 46%,#a56e22 54%,#c8923e);box-shadow:inset 0 1px 0 #fff2c8,inset 0 0 0 1px #6d4312,0 3px 0 #55330c,0 8px 14px #000a;text-shadow:0 1px 0 #ffe9b480}
 .g-tienlen.g-tienlen .go.alt{color:#f5dca8;background:linear-gradient(#5c1a1c,#3a0c10 48%,#28070a 54%,#40100f);box-shadow:inset 0 0 0 1.5px #b98a45,inset 0 1px 0 #ffd9a055,0 3px 0 #150405,0 8px 14px #000a;text-shadow:0 1px 2px #000}
 .g-tienlen.g-tienlen .go:disabled{color:#a8997c;background:linear-gradient(#2b211b,#17110e);box-shadow:inset 0 0 0 1px #6b5738;text-shadow:none}
@@ -81,7 +97,7 @@ dialog.g-tienlen .msg{color:#ffe7b0;text-shadow:0 1px 2px #000}
 .g-tienlen .tl-rules summary{min-height:40px;line-height:40px;text-align:center;font-weight:800;cursor:pointer}
 .g-tienlen .tl-rules ul{padding-left:18px}
 
-.g-tienlen .tl-shout{position:fixed;left:0;right:0;top:30vh;z-index:4;pointer-events:none;font:900 clamp(40px,11vw,76px)/1.1 Georgia,'Times New Roman',serif;letter-spacing:2px;color:#ffe9b0;text-shadow:0 0 14px #ff8a1f,0 0 34px #ff3a1a,0 4px 0 #5a0a0a,0 12px 16px #000c;animation:tl-shout 1.1s both}
+.g-tienlen .tl-shout{position:fixed;left:0;right:0;top:30vh;z-index:4;pointer-events:none;font:900 clamp(40px,11vw,76px)/1.1 'Times New Roman',serif;letter-spacing:2px;color:#ffe9b0;text-shadow:0 0 14px #ff8a1f,0 0 34px #ff3a1a,0 4px 0 #5a0a0a,0 12px 16px #000c;animation:tl-shout 1.1s both}
 
 @media(min-width:600px){
   dialog.g-tienlen.g-tienlen{padding:10px 18px}
@@ -98,13 +114,16 @@ dialog.g-tienlen .msg{color:#ffe7b0;text-shadow:0 1px 2px #000}
   .g-tienlen .tl-s2 .tl-info{width:90px}
   .g-tienlen .tl-s2 .tl-fan{width:100px}
   .g-tienlen .tl-mid{inset:118px 180px 40px}
-  .g-tienlen .tl-pile{--cw:72px;--room:360px;top:22px}
-  .g-tienlen .tl-pile.tl-long{--room:460px;left:-70px;right:-70px;top:28px}
+  .g-tienlen .tl-pile{--cw:80px;--room:360px;top:18px}
+  .g-tienlen .tl-pile.tl-long{--cw:72px;--room:460px;left:-70px;right:-70px;top:28px}
   .g-tienlen .tl-old.tl-long{top:12px}
   .g-tienlen .tl-khoe{top:-4px}
   .g-tienlen .tl-logo{top:118px}
   .g-tienlen .tl-pot{left:96px;top:36px;bottom:auto;font-size:14px}
   .g-tienlen .tl-me{bottom:24px}
+  .g-tienlen .tl-ket{inset:28px 70px;border-radius:80px;padding:8px 40px}
+  .g-tienlen .tl-ket li{--w:28px;grid-template-columns:100px 1fr 50px}
+  .g-tienlen .tl-ket b,.g-tienlen .tl-ket em{font-size:14px}
   .g-tienlen .tl-hand{--la:76px;flex-wrap:nowrap;min-height:122px}
   .g-tienlen .tl-hand button{flex:0 1 72px;min-width:0}
   .g-tienlen .tl-acts{max-width:640px;margin:8px auto 0}
@@ -114,8 +133,9 @@ dialog.g-tienlen .msg{color:#ffe7b0;text-shadow:0 1px 2px #000}
   dialog.g-tienlen .tl-felt{height:clamp(264px,100dvh - 404px,400px)}
   .g-tienlen .tl-face{width:58px;height:58px}
   .g-tienlen .tl-mid{inset:100px 180px 34px}
-  .g-tienlen .tl-pile{--cw:64px;top:20px}
-  .g-tienlen .tl-logo{top:100px}
+  .g-tienlen .tl-pile{--cw:72px;top:16px}
+  .g-tienlen .tl-pile.tl-long{--cw:64px}
+  .g-tienlen .tl-logo{top:120px}
   .g-tienlen .tl-hand{--la:68px;min-height:110px}
 }
 /* Dien thoai xoay ngang */
@@ -134,8 +154,8 @@ dialog.g-tienlen .msg{color:#ffe7b0;text-shadow:0 1px 2px #000}
   .g-tienlen .tl-s2{width:300px;margin-left:-150px;top:12px}
   .g-tienlen .tl-s2 .tl-info{width:78px}
   .g-tienlen .tl-mid{inset:64px 130px 20px}
-  .g-tienlen .tl-pile{--cw:40px;top:0}
-  .g-tienlen .tl-pile.tl-long{--room:380px;top:8px}
+  .g-tienlen .tl-pile{--cw:46px;top:-2px}
+  .g-tienlen .tl-pile.tl-long{--cw:42px;--room:380px;top:0}
   .g-tienlen .tl-old.tl-long{top:0}
   .g-tienlen .tl-khoe{top:-6px}
   .g-tienlen .tl-logo{top:64px;font-size:17px}
@@ -144,14 +164,22 @@ dialog.g-tienlen .msg{color:#ffe7b0;text-shadow:0 1px 2px #000}
   .g-tienlen .tl-pot{left:52px;top:14px;bottom:auto;font-size:12px}
   .g-tienlen .tl-me{bottom:12px;font-size:11px}
   .g-tienlen .msg{margin:0;font-size:13px}
-  .g-tienlen .tl-hand{--la:50px;min-height:0;padding:9px 0 2px}
+  dialog.g-tienlen .msg.tl-luot{margin-block:0;padding:0 14px}
+  .g-tienlen .tl-ket{inset:8px 34px;border-radius:50px;padding:4px 16px;gap:2px}
+  .g-tienlen .tl-ket h3{font-size:16px}
+  .g-tienlen .tl-ket ol{grid-template-columns:1fr 1fr;gap:4px 8px}
+  .g-tienlen .tl-ket li{--w:22px;grid-template-columns:66px 1fr 34px;min-height:40px;padding:2px 6px}
+  .g-tienlen .tl-ket b,.g-tienlen .tl-ket em{font-size:11px}
+  .g-tienlen .tl-hand{--la:50px;min-height:0;padding:12px 0 1px}
   .g-tienlen .tl-hand button{flex-basis:52px}
   .g-tienlen .tl-acts{margin-top:5px}
   .g-tienlen .tl-acts .go{min-height:36px;padding:4px 2px}
   .g-tienlen .chips{margin:4px 0}
   .g-tienlen .rule{margin:2px 0}
 }
+.g-tienlen .tl-ket.tl-cu{animation:none}
+@keyframes tl-hien{from{opacity:0;scale:.92}}
 @keyframes tl-den{to{opacity:.7}}
 @keyframes tl-xoay{to{rotate:360deg}}
-@media(prefers-reduced-motion:reduce){.g-tienlen .tl-den,.g-tienlen .tl-face:before{animation:none}}
+@media(prefers-reduced-motion:reduce){.g-tienlen .tl-den,.g-tienlen .tl-face:before,.g-tienlen .tl-ket{animation:none}}
 @keyframes tl-shout{0%{opacity:0;scale:3;filter:blur(14px)}14%{opacity:1;scale:1;filter:none}80%{opacity:1;scale:1.06;filter:none}100%{opacity:0;scale:1.2;filter:blur(9px)}}

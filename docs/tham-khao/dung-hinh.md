@@ -160,3 +160,32 @@ Commit `0e80c2e` (gộp nhánh chính ở `d9efe0a`), đã push `claude/dung-hin
 - Không đổi hệ số, luật, số dư, trả chip. `mini.js` chỉ đổi mấy dòng diễn hình trong nút Chia (nhánh `claude/may-chu-giu-chip` nếu tách hàm diễn thì gọi `pkCuon(bài cũ)` và `pkMung(bậc)`).
 - `node --test` trừ `live.test.js`: 239 đạt, 5 trượt, y hệt bản trước khi sửa.
 - Còn thiếu: hũ, ô hũ, cảnh nổ hũ (không làm theo yêu cầu); 3 máy, Siêu tốc, Tự động, lịch sử; ô sảnh riêng vẫn hình cũ (`g/anh.js`, `sanhsong.js`); chưa thử trên điện thoại thật.
+
+## Cao Thấp và Thả Bi: phần hình ưu tiên A (dung-hinh, 23/12/2026)
+
+Commit `1e0717c` (Cao Thấp), `f742fc2` (Thả Bi), gộp nhánh chính ở `e53ff05`, đã push `claude/dung-hinh-local`. Ảnh thử `thu-dung\cao-thap\`, `thu-dung\tha-bi\` (`tong.png`).
+
+Cao Thấp
+- Lỗi "lá A hiện x0.00": đã được sửa sẵn từ commit `b7e5d47` (nút ghi "Không có lá cao hơn"); chạy thử lại trên trình duyệt đúng như vậy. Không sửa phần tính tiền; `danh-gia-giao-dien.md` và `viec-can-lam.md` còn ghi lỗi cũ.
+- Xong: khung chơi ngang và dọc, hai nút lớn Cao/Thấp (mở, nhấn, khóa, đang lật) kèm hệ số và số bậc trúng, bộ bài mới, dải lá đã ra, dấu "Đúng" / "Chưa đúng", nút Lật bài và Dừng. `nguon/caothap_ban.py`, `g/caothap.css`, khối `PLAY.caothap` trong `games.js` (chỉ phần vẽ). Luật giữ nguyên (A lớn nhất, bằng là thua).
+- Còn thiếu: lá xòe quạt khi dừng thắng lớn (B), lịch sử lượt, ô sảnh vẫn hình cũ; 360x640 lúc chờ đặt phải cuộn mới thấy nút Lật bài (127 px).
+
+Thả Bi
+- Xong: bảng "đài quan sát đêm", đinh sao thường và lóe, bi thủy tinh có đuôi sáng, ô bốn màu (dưới x1 xám lam), rơi nhanh khoảng 1,2 s, ô lún, số nổi, cột sáng từ x2, sóng sáng qua đinh từ x10, dải 8 kết quả gần nhất, bảng lớn trên màn ngang. `nguon/thabi_ban.py`, `g/thabi.js`, `g/thabi.css`. Không sửa `mini.js`, giữ 8 hàng và ba mức Êm/Vừa/Gắt.
+- Còn thiếu: nhiều bi cùng lúc, thả tự động (đụng phần tiền), dải chữ mức x50 (repo tối đa x29), ô sảnh vẫn hình cũ; 360x640 cuộn 19 px.
+
+Chung
+- `node --test` trừ `live.test.js`: 240 đạt, 4 trượt (4 mục này cũng trượt trên bản trước khi sửa).
+- Chưa thử trên điện thoại thật.
+- Gộp với `claude/may-chu-giu-chip`: `games.js` tự gộp; `mini.js` xung đột ở phần Mini Poker (không do hai trò này), hàm `pkDien` của nhánh đó cần gọi `pkCuon`, `pkMung`.
+
+## Cao Thấp (sửa), Sicbo và Tài Xỉu Hai Nhịp (dung-hinh, 23/12/2026, dừng sớm vì tắt máy)
+
+Commit `5d52c09` (Cao Thấp), `d74ea82` (Sicbo, Hai Nhịp), gộp nhánh chính ở `81dffdb`, đã push `claude/dung-hinh-local`. Ảnh thử trong thư mục tạm của phiên (`C:\Users\Admin\AppData\Local\Temp\claude\s\606992191788\scratchpad\sbsau\`, chưa chép sang `thu-dung`, có thể mất).
+
+- Cao Thấp: 360x640 không còn cuộn, nút Lật bài và Dừng thấy ngay (kiểm thêm 375x667, 320x568; 360x560 còn cuộn 17 px nhưng nút vẫn thấy).
+- Sicbo: khung nỉ viền gỗ đồng mới (`nguon/sicbo_ban.py`), đĩa và bát của Tài Xỉu, bát úp lúc chờ, lắc rồi mở, dải "14 · Tài", hình xúc xắc ngọc trên ô, chip ở cửa đã đặt, ô trúng sáng và ô khác tối, màn rộng (từ 1000x620) hiện cả bàn không chia thẻ. 1280x720 không cuộn, đĩa không đè chữ. `g/sicbo.js`, `g/sicbo.css`; không sửa `g/so.js`.
+- Hai Nhịp: hai thẻ Tài/Xỉu lớn ghi hệ số và tiền đã đặt từng nhịp, thanh ba bước, viên chưa mở nằm dưới bát nhỏ, dải tổng điểm, khung đỏ riêng. Giữ xúc xắc vàng và ngọc đang có (không đổi sang ngà).
+- Không đổi luật, hệ số, số dư, trả chip.
+- `node --test` trừ `live.test.js`: 280 đạt, 5 trượt, các mục trượt y hệt bản trước khi sửa (quay.test.js, Casino Live, nghi vấn, no hũ, 300 người).
+- Còn dở: điện thoại thấp phải cuộn (Sicbo 360x640 khoảng 164 đến 193 px nhưng hàng chip và nút Lắc bám đáy; Hai Nhịp 360x640 cuộn khoảng 105 đến 162 px, hai thẻ và Mở luôn thấy ngay còn hàng chip phải cuộn một phần; Sicbo 844x390 cuộn 57 đến 82 px); luật thu chip ở 380 px thêm cuối cùng chưa chụp lại; chưa làm Gấp đôi, chủ thể trang trí (C), cam kết SHA-256; Sicbo gộp với `claude/may-chu-giu-chip` chưa thử (`g/sicbo.js` chỉ bọc `PLAY.sicbo`); chưa thử trên điện thoại thật.

@@ -23,11 +23,31 @@ const tong = a => a.reduce((s, x) => s + x, 0);
 
 // [he so tra cao nhat, tong dat cao nhat mot van, danh sach he so neu tro chi co mot muc dat]
 // MAT: tro khong co tran theo luat; thang tren 100.000 lan muc dat thi xac suat duoi 1 phan 100.000
+// Leo Thap: moi he so = 0,96 / xac suat qua n tang (4 o 1 bay, 3 o 1 bay, 2 o 1 bay, 3 o 2 bay), 8 tang
+const LT_HE = [0, ...[4 / 3, 3 / 2, 2, 3].flatMap(r => Array.from({ length: 8 }, (_, i) => Math.round(9600 * r ** (i + 1)) / 1e4))];
+// Cao The: 9 hinh (0..6), hang trung la hinh co du 3 cai
+const CT_HE = [100, 25, 10, 5, 3, 2, 1];
+// Poker Doi Bai: bang goc cung thu tu bo voi PK (mini.js). pdBac tra ve vi tri bo, -1 la khong co gi
+const PD_HE = [800, 50, 25, 7, 5, 4, 3, 2, 1];
+function pdBac(h) {
+  const r = h.map(c => c[0]).sort((a, b) => a - b), dem = {};
+  r.forEach(x => dem[x] = (dem[x] || 0) + 1);
+  const c = Object.values(dem).sort((a, b) => b - a), thung = h.every(x => x[1] === h[0][1]);
+  const sanh = c.length === 5 && (r[4] - r[0] === 4 || r.join() === '2,3,4,5,14');
+  if (sanh && thung) return r[0] === 10 ? 0 : 1;
+  if (c[0] === 4) return 2;
+  if (c[0] === 3) return c[1] === 2 ? 3 : 6;
+  if (thung) return 4;
+  if (sanh) return 5;
+  return c[0] !== 2 ? -1 : c[1] === 2 ? 7 : Object.keys(dem).some(k => dem[k] === 2 && +k >= 11) ? 8 : -1;
+}
+// Tien tra le lam tron len hoac xuong: nhan so trong van neu lech duoi 1 chip so voi muc x he so
+const lech1 = (back, dung) => Math.abs(back - dung) < 1 ? back : Math.floor(dung);
 const LUAT = {
-  taixiu: [2, TRAN, [0, 2]], baucua: [4], xidach: [2.5, TRAN, [0, 1, 2, 2.5]], caothap: [MAT, TRAN], xocdia: [15],
-  tienlen: [3.8, TRAN, [0, 3.8]], phom: [3.8, TRAN, [0, 3.8]], poker: [1000, TRAN, [0, 2, 6, 9, 15, 25, 45, 150, 400, 1000]],
-  denlong: [48050, TRAN], caoboi: [MAT * 10, TRAN], movang: [1975, TRAN], rongbien: [9300, TRAN], xuongkeo: [8400, TRAN], trungthu: [MAT, TRAN],
-  ruong: [100, TRAN], luoi: [150], longcung: [150], bangcuc: [150], mientay: [150], vucsau: [150], dieu: [1000, TRAN],
+  taixiu: [2, TRAN, [0, 2]], baucua: [4], xidach: [2.5, TRAN, [0, 1, 2, 2.5]], caothap: [MAT, TRAN], baicao: [3, TRAN, [0, 1, 1.9, 3]], vongquay: [8, TRAN, [0, .5, 1, 1.5, 2, 3, 8]], pokerdoi: [800, TRAN, [0, 1, 2, 3, 4, 5, 7, 25, 50, 800]], xocdia: [15], leothap: [6298.56, TRAN, LT_HE], caothe: [100, TRAN, [0, ...CT_HE]],
+  demla: [3.85, TRAN], tienlen: [3.8, TRAN, [0, 3.8]], phom: [3.8, TRAN, [0, 3.8]], poker: [1000, TRAN, [0, 2, 6, 9, 15, 25, 45, 150, 400, 1000]],
+  denlong: [48050, TRAN], caoboi: [MAT * 10, TRAN], movang: [1975, TRAN], rongbien: [9300, TRAN], xuongkeo: [8400, TRAN], trungthu: [MAT, TRAN], vuontrai: [MAT, TRAN],
+  thantai: [500, TRAN], khongoc: [2500, TRAN], ruong: [100, TRAN], luoi: [150], longcung: [150], bangcuc: [150], mientay: [150], vucsau: [150], dieu: [1000, TRAN],
   thabi: [29, TRAN, [.1, .3, .6, .7, .9, 1.1, 1.3, 1.4, 2, 2.8, 4, 5, 13, 29]], hainhip: [5.82, TRAN * 2], thuyen: [159, TRAN], khobau: [3138010, TRAN],
   roulette: [36], baccarat: [10], longho: [13], sicbo: [210], keno: [10000, TRAN],
 };
@@ -51,7 +71,11 @@ const TINH = {
     return Math.floor(g.bet * Math.floor(96 * c(25, g.n) / c(25 - g.open.length, g.n)) / 100) - g.bet;
   },
   tienlen: g => g.win === 0 ? g.bet * 4 - Math.floor(g.bet / 5) - g.bet : -g.bet,
+  demla(g) { const la = p => p === g.win ? 0 : g.white ? 13 : g.hands[p].length === 13 ? 26 : Math.min(26, g.hands[p].length + 2 * g.hands[p].filter(c => c >= 48).length); const thu = (la(0) + la(1) + la(2) + la(3)) * g.gia; return g.win === 0 ? thu - Math.floor(thu / 20) : -la(0) * g.gia; },
   phom: g => g.winner === 0 ? Math.floor(g.bet * 3.8) - g.bet : -g.bet,
+  pokerdoi: g => lech1(g.back, g.bet * (PD_HE[pdBac(g.c)] || 0)) - g.bet,
+  leothap(g) { if (g.fell) return -g.bet; const r = { de: 4 / 3, vua: 3 / 2, kho: 2, ac: 3 }[g.lv]; return lech1(g.back, g.bet * (Math.round(9600 * r ** g.n) / 1e4)) - g.bet; },
+  caothe(g) { const k = CT_HE.findIndex((_, i) => g.o.filter(x => x === i).length === 3); return lech1(g.back, g.bet * (CT_HE[k] || 0)) - g.bet; },
 };
 // Van do luc truoc (a) va chinh van do luc sau (b): nhung gi luat khong cho doi. Tra ve cau mo ta, '' la on
 const dau = (a, b) => bang(b.slice(0, a.length), a);
@@ -63,15 +87,22 @@ const DO = {
   thuyen: (a, b) => a.lv !== b.lv || b.n < a.n ? 'mức biển hoặc số sóng bị đổi' : '',
   khobau: (a, b) => a.n !== b.n || !bang(a.traps, b.traps) || !dau(a.open, b.open) ? 'vị trí bẫy hoặc ô đã mở bị đổi' : '',
   tienlen: (a, b) => b.hands.some((h, p) => { const co = new Set(a.hands[p]); return h.some(c => !co.has(c)); }) ? 'bài trên tay có lá lạ' : '',
+  demla: (a, b) => a.gia !== b.gia ? 'giá một lá bị đổi' : b.hands.some((h, p) => { const co = new Set(a.hands[p]); return h.some(c => !co.has(c)); }) ? 'bài trên tay có lá lạ' : '',
+  pokerdoi: (a, b) => !bang(a.he, b.he) || a.c.some((x, i) => (!b.done || b.giu[i]) && !bang(x, b.c[i])) ? 'bài đã chia hoặc bảng trả bị đổi' : '',
+  leothap: (a, b) => a.lv !== b.lv || b.n < a.n || !dau(a.h, b.h) ? 'độ khó hoặc các tầng đã leo bị đổi' : '',
   phom: (a, b) => !dau(b.stock, a.stock) || a.first !== b.first ? 'bài nọc bị đổi' : '',
 };
 // Loi cua chinh van do, khong can ban truoc
 const TU = {
+  pokerdoi: g => g.c.length !== 5 || new Set(g.c.map(String)).size !== 5 || !g.c.every(([b, c]) => b >= 2 && b <= 14 && c >= 0 && c <= 3) ? 'năm lá không hợp lệ' : '',
+  demla: g => g.gia * 26 !== g.bet ? 'giá một lá không khớp số chip giữ trước' : g.done && !g.white && g.hands[g.win].length ? 'người thắng vẫn còn bài' : '',
   dieu: g => g.done && g.out > g.c ? 'thu dây ở hệ số cao hơn điểm đứt' : '',
   khobau: g => { const t = new Set(g.traps); return g.open.some(i => t.has(i)) ? 'mở trúng bẫy mà vẫn tính là ngọc' : ''; },
   tienlen: g => g.done && !g.white && g.hands[g.win].length ? 'người thắng vẫn còn bài' : '',
   hainhip: g => g.bets.some(b => b.m > 5.82) ? 'hệ số cao hơn bảng' : '',
+  leothap: g => g.n > 8 || g.n !== g.h.length - (g.fell ? 1 : 0) || g.h.slice(0, g.n).some(x => x.b.includes(x.c)) ? 'số tầng đã qua không khớp các ô đã chọn' : '',
   thuyen: g => g.n > 10 ? 'quá 10 sóng' : '',
+  caothe: g => { const n = CT_HE.map((_, i) => g.o.filter(x => x === i).length); return g.o.length !== 9 || tong(n) !== 9 || n.some(x => x > 3) || n.filter(x => x === 3).length > 1 ? 'thẻ xếp sai luật' : ''; },
 };
 
 // chinh: cac tro dang hay vua doi muc tra (quantri.js), bang he so goc o tren khong con dung nen bo qua cac phep so theo he so
@@ -138,7 +169,7 @@ function soiVan(cu, moi, them, { bu, now, du, van, chinh }) {
     if (!isObj(b) || b.dev || bang(b, cu.live[id])) continue;
     if (laLuoi(b)) {
       const ca = tong(Object.values(b.got));
-      if (![b.bet, b.back, b.shots, b.air, b.airN].every(nat) || b.air > b.bet || b.bet > b.shots * 50 || ca > b.shots || b.back > ca * 50 * 150) ra.push(['van_do', `${id}: số viên, số chip bắn và số chip thu không khớp nhau`, b.back - b.bet]);
+      if (![b.bet, b.back, b.shots, b.air, b.airN].every(nat) || b.air > b.bet || b.bet > b.shots * 5000 || ca > b.shots || b.back > ca * 5000 * 150) ra.push(['van_do', `${id}: số viên, số chip bắn và số chip thu không khớp nhau`, b.back - b.bet]);
       continue;
     }
     const loi = chinh.has(id) && id === 'hainhip' ? '' : TU[id]?.(b); if (loi) ra.push(['van_do', `${id}: ${loi}`]);
@@ -158,7 +189,9 @@ function giu(cu, moi, { now = Date.now(), thay = now } = {}) {
   let ngayMoi = 0;
   if (moi.spun !== cu.spun) {
     if (moi.spun < cu.spun && cu.spun <= ngay(now + DAY)) { ra.push({ ma: 'vong_quay', nd: `Ngày quay lùi từ ${cu.spun} về ${moi.spun || 'trống'}: máy chủ giữ ngày cũ`, chip: 0 }); moi.spun = cu.spun; }
-    else if (moi.spun >= ngay(now - DAY) && moi.spun <= ngay(now + DAY)) ngayMoi = 1 + Math.max(0, Math.floor((now - thay) / DAY));
+    // Nhay toi tuong lai roi lui ve hom nay thi moi vong lai duoc them mot luot: giu ngay cu
+    else if (moi.spun > ngay(now + DAY)) { ra.push({ ma: 'vong_quay', nd: `Ngày quay ${moi.spun} ở tương lai: máy chủ giữ ngày cũ`, chip: 0 }); moi.spun = cu.spun; }
+    else if (moi.spun >= ngay(now - DAY)) ngayMoi = 1 + Math.max(0, Math.floor((now - thay) / DAY));
   }
   keo('spins', cu.spins, 'Lượt quay');
   keo('free', cu.free + 100 * (ngayMoi + cu.spins - moi.spins), 'Điểm');

@@ -13,13 +13,13 @@ const { taoLive } = require('./live.js'); // ban choi chung do may chu dieu khie
 const ROOT = __dirname, scrypt = promisify(crypto.scrypt);
 const DAY = 864e5, MAX = Number.MAX_SAFE_INTEGER; // co tro tra ca ty chip mot van
 
-const { GAMES, PROMO_TYPES, REWARDS, DEFAULT_CFG } = JSON.parse(vm.runInNewContext(
-  fs.readFileSync(path.join(ROOT, 'config.js'), 'utf8') + ';JSON.stringify({ GAMES, PROMO_TYPES, REWARDS, DEFAULT_CFG })', { structuredClone }));
+const { GAMES, PROMO_TYPES, REWARDS, DEFAULT_CFG, DIEM_NGAY } = JSON.parse(vm.runInNewContext(
+  fs.readFileSync(path.join(ROOT, 'config.js'), 'utf8') + ';JSON.stringify({ GAMES, PROMO_TYPES, REWARDS, DEFAULT_CFG, DIEM_NGAY })', { structuredClone }));
 const { promoLive: live, skMoc, skTien, skDuDk, SK_NOI, SK_KIEU, SK_DK } = vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'config.js'), 'utf8') + ';({ promoLive, skMoc, skTien, skDuDk, SK_NOI, SK_KIEU, SK_DK })', { structuredClone, localStorage: { getItem: () => null } });
 
 // Chi nhung tep nay duoc phuc vu; so khop nguyen van, khong giai ma duong dan
 const PAGES = new Set(['index.html', 'admin.html', 'style.css', 'admin.css', 'config.js', 'art.js', 'sym.js', 'app.js', 'fx.js', 'games.js', 'mini.js', 'admin.js', 'admin-qt.js', 'admin-qt.css', 'baocao-tinh.js', 'admin-bc.js']);
-const staticFile = p => { const f = p === '/' ? 'index.html' : p.slice(1); return PAGES.has(f) || /^g\/[a-z0-9]+\.(js|css)$/.test(f) || /^assets\/generated\/[a-z0-9]+\/lop\/[a-z0-9]+\.webp$/.test(f) ? f : null; };
+const staticFile = p => { const f = p === '/' ? 'index.html' : p.slice(1); return PAGES.has(f) || /^g\/[a-z0-9]+\.(js|css)$/.test(f) || /^assets\/generated\/[a-z0-9]+\/lop\/[a-z0-9_]+\.webp$/.test(f) ? f : null; };
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.webp': 'image/webp' };
 // ---- Nen va bo nho dem cho tep tinh (ban Live) ----
 const br = promisify(zlib.brotliCompress), gz = promisify(zlib.gzip);
@@ -209,7 +209,7 @@ function limiter() {
   };
 }
 
-function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limits = {}, dev = null, noHu = false, live: caiLive = {} } = {}) { // dev: chi dev.js truyen vao
+function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limits = {}, dev = null, noHu = false, live: caiLive = {}, proxy = false } = {}) { // dev: chi dev.js truyen vao
   const store = openDb(dir, !!dev), { q, tx, audit } = store, lim = limiter();
   const LIM = { register: 10, login: 5, loginIp: 30, loginName: 50, code: 10, codeIp: 40, ...limits };
   const MOI = dev ? 'DEV' : 'LIVE'; // co moi truong, hien o trang quan tri, trang Dev va API trang thai
@@ -332,6 +332,8 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
         taken();
         // Qua khach da nhan thi khong nhan lai lan nua sau khi dang ky
         const promos = cfg().promos, now = Date.now(); delete w.deo;
+        // Chuoi diem danh cua khach nam o trinh duyet, khai bao nhieu cung duoc: chi tinh toi da 1 ngay. Giu ngay da nhan de khong diem danh hai lan trong ngay
+        w.streak = w.day === day() || w.day === day(1) ? Math.min(w.streak, 1) : 0;
         w.claims = Object.fromEntries(Object.entries(w.claims).filter(([id]) => promos.some(p => p.type !== 'code' && skMoc(p).some(m => m.ma === id))));
         const id = Number(q('INSERT INTO players(name, key, salt, hash, w, created, seen) VALUES(?, ?, ?, ?, ?, ?, ?)').run(name, key, salt, hash, JSON.stringify(w), now, now).lastInsertRowid);
         for (const [pr, d] of Object.entries(w.claims)) q('INSERT INTO claims VALUES(?, ?, ?, ?)').run(id, ...(() => { const p = promos.find(x => skMoc(x).some(m => m.ma === pr)); return [p.id, p.type === 'daily' ? d : pr.slice(p.id.length)]; })(), d);
@@ -367,8 +369,8 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
     'POST /api/checkin': player(4096, c => {
       if (JSON.parse(c.player.w).day === day()) throw new Err(400, 'Hôm nay bạn đã điểm danh rồi');
       const w = mine(c);
-      w.streak = w.day === day(1) ? w.streak + 1 : 1; w.day = day(); give(w, 'point', 100); qt.nguon(c.player.id, 'diemdanh', 'diem', 100);
-      return { ver: putW(c.player, w), day: w.day, streak: w.streak, reward: 'point', amount: 100 };
+      w.streak = w.day === day(1) ? w.streak + 1 : 1; w.day = day(); give(w, 'point', DIEM_NGAY); qt.nguon(c.player.id, 'diemdanh', 'diem', DIEM_NGAY);
+      return { ver: putW(c.player, w), day: w.day, streak: w.streak, reward: 'point', amount: DIEM_NGAY };
     }),
 
     'GET /api/admin/me': pub(0, c => ({ admin: adminOf(c)?.name ?? null, moiTruong: MOI })),
@@ -385,7 +387,8 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
       return k;
     }),
     'POST /api/admin/promo/order': admin(c => {
-      const k = cfg(), i = k.promos.findIndex(x => x.id === c.body.id), j = i + c.body.huong; if (i < 0 || ![1, -1].includes(c.body.huong)) bad();
+      const k = cfg(), i = k.promos.findIndex(x => x.id === c.body.id); if (i < 0 || ![1, -1].includes(c.body.huong)) bad();
+      const j = i + c.body.huong;
       if (j >= 0 && j < k.promos.length) { [k.promos[i], k.promos[j]] = [k.promos[j], k.promos[i]]; setCfg(k); audit(c.admin.name, 'Xếp thứ tự sự kiện', `${k.promos[j].title}: vị trí ${i + 1} → ${j + 1}`); }
       return k;
     }),
@@ -515,7 +518,10 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
     }
     const r = Object.hasOwn(routes, `${req.method} ${p}`) && routes[`${req.method} ${p}`];
     if (!r) throw new Err(404, 'Không tìm thấy');
-    const c = { req, res, query: new URLSearchParams(qs), ip: req.socket.remoteAddress.replace(/^::ffff:/, ''), body: {} };
+    // Sau reverse proxy cung may (bien PROXY=1): lay dia chi cuoi trong X-Forwarded-For, la dia chi do chinh proxy ghi. Cac muc truoc do khach tu khai duoc
+    let ip = req.socket.remoteAddress.replace(/^::ffff:/, '');
+    if (proxy && (ip === '127.0.0.1' || ip === '::1')) ip = String(req.headers['x-forwarded-for'] || '').split(',').pop().trim() || ip;
+    const c = { req, res, query: new URLSearchParams(qs), ip, body: {} };
     if (req.method !== 'GET') {
       const site = req.headers['sec-fetch-site'];
       if (req.headers.origin !== `http${https ? 's' : ''}://${req.headers.host}` || (site && site !== 'same-origin')) throw new Err(403, 'Yêu cầu không đến từ trang này');
@@ -553,13 +559,18 @@ function askHidden(label) { // go mat khau khong hien ra man hinh
   process.stdout.write(label);
   return new Promise(r => { let got = ''; rl.once('line', l => { got = l; rl.close(); }); rl.once('close', () => { process.stdout.write('\n'); r(got); }); });
 }
+// Hoi mat khau quan tri qua stdin, dung chung cho server.js va dev.js
+async function hoiMatKhau() {
+  const pass = await askHidden('Mật khẩu quản trị (ít nhất 10 ký tự, gõ không hiện chữ): ');
+  if (process.stdin.isTTY && await askHidden('Gõ lại mật khẩu: ') !== pass) throw new Err(400, 'Hai lần gõ không giống nhau.');
+  return pass;
+}
 async function main([cmd, ...args]) {
   const dir = process.env.OMEGAVI_DATA ? path.resolve(process.env.OMEGAVI_DATA) : path.join(ROOT, 'data');
   if (cmd === '--tao-admin') {
     if (args.length !== 1) throw new Err(400, 'Dùng: node server.js --tao-admin <tên>. Mật khẩu sẽ được hỏi sau, đừng ghi vào dòng lệnh.');
     cleanName(args[0]);
-    const pass = await askHidden('Mật khẩu quản trị (ít nhất 10 ký tự, gõ không hiện chữ): ');
-    if (process.stdin.isTTY && await askHidden('Gõ lại mật khẩu: ') !== pass) throw new Err(400, 'Hai lần gõ không giống nhau.');
+    const pass = await hoiMatKhau();
     const s = openDb(dir), fresh = await setAdmin(s, args[0], pass);
     s.db.close();
     return console.log(fresh ? 'Đã tạo tài khoản quản trị.' : 'Đã đặt lại mật khẩu và đăng xuất các phiên cũ.');
@@ -573,7 +584,7 @@ async function main([cmd, ...args]) {
   }
   if (cmd) throw new Err(400, 'Lệnh không có. Dùng: node server.js [--tao-admin <tên> | --sao-luu]');
   const host = process.env.HOST || '127.0.0.1', port = Number(process.env.PORT || 8123);
-  const app = create({ dir, https: process.env.HTTPS === '1', hosts: (process.env.TEN_MIEN || '').split(',').filter(Boolean) });
+  const app = create({ dir, https: process.env.HTTPS === '1', proxy: process.env.PROXY === '1', hosts: (process.env.TEN_MIEN || '').split(',').filter(Boolean) });
   app.server.on('error', e => { console.error(e.code === 'EADDRINUSE' ? `Cổng ${port} đang có chương trình khác dùng. Đổi cổng bằng biến PORT.` : e.message); process.exit(1); });
   app.server.listen(port, host, () => {
     console.log(`[LIVE] Bản LIVE, dữ liệu thật: ${path.join(dir, 'omegavi.db')}`);
@@ -582,5 +593,5 @@ async function main([cmd, ...args]) {
   });
   for (const s of ['SIGINT', 'SIGTERM']) process.once(s, () => app.close().then(() => process.exit(0)));
 }
-module.exports = { create, setAdmin, openDb, docNghi, blank, cleanName, Err, GAMES };
+module.exports = { create, setAdmin, hoiMatKhau, openDb, docNghi, blank, cleanName, Err, GAMES };
 if (require.main === module) main(process.argv.slice(2)).catch(e => { console.error(e instanceof Err ? e.message : e); process.exit(1); });

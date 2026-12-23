@@ -32,7 +32,7 @@ function beep(...notes) {
 }
 
 const BANNERS = [
-  ['checkin', 'Ghé vịnh mỗi ngày', 'Điểm danh nhận 100 điểm', 'denlong', '#ff5a4d,#5a0f6e'],
+  ['checkin', 'Ghé vịnh mỗi ngày', `Điểm danh nhận ${DIEM_NGAY_CHU} điểm`, 'denlong', '#ff5a4d,#5a0f6e'],
   ['spin', 'Quay một vòng', 'Mỗi ngày một lượt miễn phí', 'ruong', '#17a5f0,#2a1590'],
   ['baucua', 'Bầu cua tôm cá', 'Đặt chip, lắc ba viên, vui là chính', 'baucua', '#ffa51f,#b3123f'],
 ];
@@ -50,7 +50,7 @@ function lobby() {
   $('fav').setAttribute('aria-pressed', onlyFav);
   if (tab === 'daily') {
     $('lobby').innerHTML = `<div class="grid2">
-      <button class="cell" data-open="checkin">Điểm danh<small>${w.day === day() ? 'Đã nhận hôm nay' : 'Đang chờ nhận 100 điểm'}</small></button>
+      <button class="cell" data-open="checkin">Điểm danh<small>${w.day === day() ? 'Đã nhận hôm nay' : `Đang chờ nhận ${DIEM_NGAY_CHU} điểm`}</small></button>
       <button class="cell" data-open="spin">Vòng quay<small>Còn ${spinsLeft()} lượt</small></button>
       <button class="cell" data-open="log">Lịch sử ván<small>${w.log.length} ván gần nhất</small></button>
       <button class="cell" data-open="shop">Đổi chip<small>10 điểm = 100 chip</small></button></div>`;
@@ -96,12 +96,12 @@ const views = {
     const done = w.day === day(), streak = done || w.day === day(1) ? w.streak : 0;
     const got = done ? (streak - 1) % 7 + 1 : streak % 7;
     $('body').innerHTML = `${dau('lich', 'Điểm danh 7 ngày')}<p>Chuỗi hiện tại: ${streak} ngày</p>
-      <div class="week">${[1, 2, 3, 4, 5, 6, 7].map(i => `<span class="${i <= got ? 'got' : ''}">N${i}${hinh('xu')}<b>100</b></span>`).join('')}</div>
-      <button class="go" id="act" ${done ? 'disabled' : ''}>${done ? 'Đã nhận hôm nay' : 'Nhận 100 điểm'}</button>`;
+      <div class="week">${[1, 2, 3, 4, 5, 6, 7].map(i => `<span class="${i <= got ? 'got' : ''}">N${i}${hinh('xu')}<b>${DIEM_NGAY_CHU}</b></span>`).join('')}</div>
+      <button class="go" id="act" ${done ? 'disabled' : ''}>${done ? 'Đã nhận hôm nay' : `Nhận ${DIEM_NGAY_CHU} điểm`}</button>`;
     $('act').onclick = () => {
       if (w.day === day()) return;
       w.streak = w.day === day(1) ? w.streak + 1 : 1;
-      w.day = day(); w.free += 100; save(); beep(520, 660, 780); lobby(); views.checkin();
+      w.day = day(); w.free += DIEM_NGAY; save(); beep(520, 660, 780); lobby(); views.checkin();
     };
   },
   spin() {

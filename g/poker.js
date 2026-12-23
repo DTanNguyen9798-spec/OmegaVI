@@ -41,7 +41,7 @@
     });
   };
   // Muc 4 (thung pha sanh, sanh rong): 5 la xoe quat giua man, mua chip. Cham de bo qua
-  window.pkMung = k => {
+  window.pkMung = (k, tay) => {
     if (hdTat() || !(CAP[k] === 4) || !tay) return;
     const r = Math.min(innerWidth, 520, innerHeight * 1.1), e = hdThem('pk-quat', tay.map((c, i) => `<span style="--i:${i - 2}">${bnLa(c)}</span>`).join('') + `<b>${PK[k][0]}</b>`, { x: (innerWidth - r) / 2, y: innerHeight * .5 - r * .3, width: r, height: r * .6 });
     hdMan().mua(70);

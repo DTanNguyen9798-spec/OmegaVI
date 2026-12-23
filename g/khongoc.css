@@ -1,0 +1,36 @@
+/* Kho Ngoc Co */
+dialog.g-khongoc{width:min(94vw,600px)}
+.g-khongoc .nc-may{position:relative;width:min(100%,max(300px,calc((100dvh - 380px)*1.6)));margin:6px auto 2px;padding:8px;border-radius:18px;border:3px solid #c99a3f;background:linear-gradient(#10372c,#03120d);box-shadow:0 0 0 2px #4a3208,0 14px 28px #000b,inset 0 0 22px #000}
+.g-khongoc .nc-nhan{width:max-content;margin:0 auto 6px;padding:0 14px;border-radius:20px;border:1px solid #e9b04a;background:#071c15;font-weight:800;font-size:13px;color:var(--gold)}
+.g-khongoc .nc-khung{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.g-khongoc .nc-cot{position:relative;display:flex;flex-direction:column;gap:4px;overflow:hidden;border-radius:10px;background:#020a07}
+.g-khongoc .nc-o{aspect-ratio:1;border-radius:9px;background:linear-gradient(#16251f,#050c09);box-shadow:inset 0 0 0 1px #c99a3f55}
+.g-khongoc .nc-o svg{display:block;width:100%;height:100%;padding:3%}
+.g-khongoc .nc-o.got{background:radial-gradient(#6b4a10,#1c1204);box-shadow:inset 0 0 0 2px #ffe08a,inset 0 0 16px #ffab2e99;animation:nc-nhip .7s ease-in-out infinite}
+.g-khongoc .nc-o.mo svg{opacity:.38}
+.g-khongoc .nc-cot>i{display:none;position:absolute;inset:0 0 auto;flex-direction:column;gap:4px;background:#020a07}
+.g-khongoc .nc-cot>i svg{flex:none;width:100%;height:auto;aspect-ratio:1;transform:scaleY(1.22);opacity:.8}
+.g-khongoc .busy .nc-cot>i{display:flex;animation:nc-cuon .28s linear infinite,nc-an 0s calc(.4s + var(--c)*.18s) forwards}
+.g-khongoc .busy .nc-o{animation:nc-dung .24s calc(.4s + var(--c)*.18s) ease-out both;box-shadow:inset 0 0 0 1px #c99a3f55;background:linear-gradient(#16251f,#050c09)}
+.g-khongoc .busy .nc-o.mo svg{opacity:1}
+.g-khongoc .busy .msg{visibility:hidden}
+.g-khongoc .msg{font-size:16px}
+.g-khongoc #act{min-width:180px}
+.g-khongoc .nc-bang{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:4px 8px;font-size:13px;text-align:left}
+.g-khongoc .nc-bang span{display:grid;grid-template-columns:34px 1fr;column-gap:6px;align-items:center;padding:3px 6px;border-radius:10px;background:#071c1599}
+.g-khongoc .nc-bang svg{grid-row:1/3;width:34px;height:34px}
+.g-khongoc .nc-bang em{font-style:normal;line-height:1.2}
+.g-khongoc .nc-bang b{color:var(--gold);line-height:1.2}
+@keyframes nc-cuon{from{transform:translateY(calc(-50% - 2px))}to{transform:none}}
+@keyframes nc-an{to{visibility:hidden}}
+@keyframes nc-dung{0%{transform:translateY(-30%);opacity:0}1%{opacity:1}60%{transform:translateY(7%)}100%{transform:none}}
+@keyframes nc-nhip{50%{filter:brightness(1.35)}}
+@media (max-height:500px) and (orientation:landscape) and (min-width:600px){
+  dialog.g-khongoc{width:min(96vw,860px)}
+  #dlg.g-khongoc #body{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);column-gap:12px;align-content:start}
+  #dlg.g-khongoc #body>*{grid-column:2}
+  #dlg.g-khongoc #body>.nc-may{grid-column:1;grid-row:1/10;width:min(100%,calc((100dvh - 110px)*1.5));margin:42px 0 0;align-self:start}
+  #dlg.g-khongoc .chips button{width:44px;height:44px;font-size:13px}
+}
+.g-khongoc{--nen:url(../assets/generated/khongoc/lop/nen.webp)}
+@media(min-width:760px){dialog.g-khongoc{margin-inline:auto}}

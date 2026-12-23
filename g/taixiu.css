@@ -37,3 +37,19 @@
   #dlg.g-taixiu .txben.xiu{right:6px}
   #dlg.g-taixiu .txben:after{font-size:11px;letter-spacing:0;white-space:nowrap}
 }
+/* dien thoai doc thap: thu the cua de hai nut Tai, Xiu nam trong man */
+@media(orientation:portrait) and (max-width:699px) and (max-height:700px){#dlg.g-taixiu .table:has(>.cube){margin-bottom:112px}#dlg.g-taixiu .txben{height:92px;font-size:28px}}
+
+/* nan bat: bat lac roi nam yen cho toi khi nguoi choi keo ra */
+#dlg.g-taixiu #body.busy.nan .batup{animation:tx-lac .9s both;opacity:1;pointer-events:auto;touch-action:none;cursor:grab}
+@keyframes tx-lac{0%{transform:translateY(-90px) scale(1.2)}20%{transform:none}35%{transform:translate(-13px,-6px) rotate(-14deg)}50%{transform:translate(13px,3px) rotate(14deg)}65%{transform:translate(-11px,2px) rotate(-11deg)}80%{transform:translate(9px,-6px) rotate(10deg)}100%{transform:none}}
+#dlg.g-taixiu .txnan{display:flex;align-items:center;justify-content:center;gap:8px;min-height:40px;font-weight:800;color:#e8d3a4}
+#dlg.g-taixiu .txnan input{width:20px;height:20px;accent-color:#e9b04a}
+#dlg.g-taixiu .txls{display:flex;justify-content:center;gap:3px;min-height:20px;flex-wrap:nowrap;overflow:hidden}
+#dlg.g-taixiu #body.busy .txls i:last-child{visibility:hidden}
+#dlg.g-taixiu .txls i{flex:0 1 20px;min-width:0;height:20px;border-radius:50%;font:800 11px/20px 'Baloo 2',sans-serif;font-style:normal;text-align:center}
+#dlg.g-taixiu .txls i.tai{background:#a3112a;color:#ffe9b0;box-shadow:inset 0 0 0 1px #ffd98a}
+#dlg.g-taixiu .txls i.xiu{background:#e9eef2;color:#16202a;box-shadow:inset 0 0 0 1px #8fa0ad}
+#dlg.g-taixiu .txls i.ba{background:#e9b04a;color:#2a1502}
+#dlg.g-taixiu .txls i:last-child{translate:0 -2px;box-shadow:0 0 0 2px #fff}
+#dlg.g-taixiu :is(.txnan,.txls){grid-column:1/-1!important;justify-self:center}#dlg.g-taixiu .txls{width:100%;max-width:400px}

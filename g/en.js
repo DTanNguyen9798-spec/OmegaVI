@@ -1,6 +1,138 @@
 // Tieng Anh: dich chu dang hien tren trang. Ma tro choi van viet tieng Viet; tep nay thay chu sau khi trang ve xong.
 // Moi dong: tieng Viet|English. So trong cau viet la #, giu dung thu tu. Cau ghep thi dich tung ve.
 const EN_TU = `
+Tiến Lên Đếm Lá|Tien Len Card Count
+Đếm lá|Card count
+Mỗi lá #|# per card
+Mỗi lá giá # chip.|Each card costs # chips.
+Giữ trước # (# lá), chơi xong trả lại phần dư.|# (# cards) is held up front; the rest is returned after the hand.
+Về nhất thì ba nhà còn lại trả theo số lá còn trên tay, mỗi lá bằng mức đặt.|The other three pay the winner for each card left, at your bet per card.
+Cóng (chưa đánh được lá nào) tính # lá.|Skunked (no card played) counts as # cards.
+Mỗi con # còn trên tay tính thêm # lá.|Each # left in hand adds # cards.
+Một nhà trả nhiều nhất # lá.|A player pays at most # cards.
+Tới trắng: mỗi nhà trả # lá.|Instant win: each player pays # cards.
+Người về nhất nhận số chip thu được, trừ #% phế (làm tròn xuống).|The winner collects the chips less a #% rake (rounded down).
+Thần Tài #x#|Wealth God #x#
+Kho Ngọc Cổ|Ancient Jade Vault
+Bài Cào|Three Card Cao
+Ba lá so nút|Three cards, closest to nine
+Ba Tây|Three Faces
+# nút|# pts
+Bù|Zero
+Nhà cái hơn điểm|Dealer scores higher
+Bạn hơn điểm|You score higher
+Bằng điểm|Tied score
+Thắng bằng Ba Tây|Win with Three Faces
+Bạn và nhà cái mỗi bên ba lá.|You and the dealer get three cards each.
+Điểm là hàng đơn vị của tổng ba lá: A tính #, # đến # theo số, # J Q K tính #.|Your score is the last digit of the three-card total: A is #, # to # count as shown, # J Q K count #.
+Ba lá đều là J, Q, K là Ba Tây, lớn nhất.|Three cards all J, Q or K make Three Faces, the top hand.
+Sau đó # nút xuống # nút, thấp nhất là Bù (# nút).|Then # down to # points; the lowest is Zero (# points).
+Không so chất.|Suits do not matter.
+Hệ số là số chip nhận lại, gồm cả tiền đặt.|Multipliers are the total returned, stake included.
+Chip lẻ làm tròn ngẫu nhiên, trung bình đúng hệ số.|Fractional chips are rounded at random, exact on average.
+Bộ # lá xáo mới mỗi ván.|A fresh #-card deck is shuffled every round.
+Vòng Quay Lộc|Lucky Fortune Wheel
+Ô x#|Slice x#
+Bánh xe có # ô bằng nhau, ô nào cũng có cơ hội # phần #.|The wheel has # equal slices, each with a # in # chance.
+Lộc|Luck
+Leo Tháp|Tower Climb
+Dễ|Easy
+Khó|Hard
+Cực khó|Extreme
+Chân tháp|Tower base
+Chọn độ khó, chọn mức rồi vào tháp|Pick a difficulty and a bet, then enter the tower
+Vào tháp|Enter tower
+Chọn một ô ở tầng #|Pick a tile on floor #
+Tầng #: đang giữ # chip|Floor #: holding # chips
+Qua một tầng mới được dừng|Clear one floor to cash out
+Xuống tháp ở tầng #.|Left the tower at floor #.
+Sập bẫy!|Trapped!
+Mức dễ: mỗi tầng # ô, # ô bẫy.|Easy: # tiles per floor, # of them trapped.
+Mức vừa: mỗi tầng # ô, # ô bẫy.|Medium: # tiles per floor, # of them trapped.
+Mức khó: mỗi tầng # ô, # ô bẫy.|Hard: # tiles per floor, # of them trapped.
+Mức cực khó: mỗi tầng # ô, # ô bẫy.|Extreme: # tiles per floor, # of them trapped.
+Bẫy rút ngẫu nhiên lúc bạn chọn ô.|Traps are drawn at random the moment you pick.
+Trúng bẫy mất mức đặt; qua đủ # tầng thì tự lấy thưởng.|A trap loses the bet; clearing all # floors pays out automatically.
+Tổng trả về lý thuyết khoảng #%, dừng ở tầng nào và độ khó nào cũng vậy.|Theoretical return is about #%, whatever floor you stop at and whatever difficulty.
+Tầng #, ô #|Floor #, tile #
+Tầng #, ô #: bẫy|Floor #, tile #: trap
+Tầng #, ô #: an toàn|Floor #, tile #: safe
+Cào Thẻ|Scratch Card
+Mua thẻ|Buy card
+Mở hết|Reveal all
+Cào ở đây|Scratch here
+Lớp phủ để cào|Scratch cover
+Chọn mức rồi mua thẻ|Pick a bet and buy a card
+Chip đã chốt lúc mua. Cào hoặc bấm Mở hết|Chips were settled at purchase. Scratch or tap Reveal all
+Không trúng.|No win.
+Không trúng|No win
+Ba hình giống nhau|Three of a kind
+Nhận lại|Returns
+Vương miện|Crown
+Viên ngọc|Gem
+Chuông vàng|Golden bell
+Đèn lồng|Lantern
+Ngôi sao|Star
+Cỏ bốn lá|Four-leaf clover
+Đồng xu|Coin
+Ba vương miện, x#.|Three crowns, x#.
+Ba viên ngọc, x#.|Three gems, x#.
+Ba chuông vàng, x#.|Three golden bells, x#.
+Ba đèn lồng, x#.|Three lanterns, x#.
+Ba ngôi sao, x#.|Three stars, x#.
+Ba cỏ bốn lá, x#.|Three four-leaf clovers, x#.
+Ba đồng xu, x#.|Three coins, x#.
+Hạng giải rút ngẫu nhiên lúc mua theo bảng trên, chip chốt ngay.|The prize tier is drawn at random from the table above when you buy, and chips settle at once.
+Cào chỉ để xem.|Scratching only reveals it.
+Thẻ không trúng: xáo # hình, mỗi loại đúng # hình, rồi lấy # hình.|Losing card: # symbols, exactly # of each kind, are shuffled and # are taken.
+Thẻ trúng: # hình trúng, # ô còn lại lấy từ các loại khác (mỗi loại nhiều nhất #), rồi xáo vị trí.|Winning card: # winning symbols, the other # cells come from other kinds (at most # each), then positions are shuffled.
+Hai hình giống nhau không được gì.|Two of a kind pays nothing.
+Loại nào cũng xếp như nhau, không cố làm cho giống sắp trúng.|Every kind is placed the same way; no card is arranged to look like a near win.
+Hệ số là số chip nhận lại, gồm cả giá thẻ.|The multiplier is the chips returned, card price included.
+Poker Đổi Bài|Draw Poker
+Giữ|Hold
+Chạm lá muốn giữ|Tap the cards to hold
+Đang có|Current
+Chưa có bộ|No hand yet
+Giữ cả năm lá|Hold all five
+Đổi # lá|Draw # cards
+Đã đặt|Bet
+Chia năm lá.|Five cards are dealt.
+Chạm để giữ, rồi đổi các lá còn lại một lần.|Tap to hold, then draw the rest once.
+Trả theo năm lá sau khi đổi.|Paid on the five cards after the draw.
+Tổng trả về lý thuyết khoảng #% khi giữ bài theo cách tối ưu, giữ cách khác thì thấp hơn.|Theoretical return is about #% with optimal holds; other holds return less.
+Thỏi vàng|Gold ingot
+Cóc ngậm tiền|Money toad
+Hồ lô ngọc|Jade gourd
+Tiền cổ|Old coin
+Quạt trầm|Sandalwood fan
+Thần Tài|Wealth God
+# đường trúng|# winning lines
+Chưa trúng|No win
+# Thần Tài|# Wealth Gods
+# Thỏi vàng|# Gold ingots
+# Cóc ngậm tiền|# Money toads
+# Hồ lô ngọc|# Jade gourds
+# Tiền cổ|# Old coins
+# Quạt trầm|# Sandalwood fans
+Tượng Thần Tài thay được mọi hình, đường có Thần Tài thay hình được nhân đôi.|The Wealth God stands in for any symbol, and a line it completes pays double.
+243 cách trúng|243 ways to win
+Ngọc bích|Jade disc
+Trống đồng|Bronze drum
+Đỉnh đồng|Bronze urn
+Cổ kiếm|Old sword
+Hồng ngọc|Ruby
+Lam ngọc|Sapphire
+Lục ngọc|Emerald
+Mặt nạ ngọc|Jade mask
+La bàn cổ|Old compass
+# cột ×|# reels ×
+# La bàn|# compasses
+Chip nhận cho một cách trúng ở mức đặt #, với # · # · # cột liền nhau|Chips per winning way at a # bet, for # · # · # reels in a row
+Hình giống nhau ở các cột liền nhau tính từ trái là trúng, ở hàng nào cũng được.|Matching symbols on neighbouring reels from the left win, on any row.
+Số cách bằng số ô khớp của từng cột nhân với nhau, các hình cộng dồn.|Ways are the matching cells on each reel multiplied together; all symbols add up.
+Mặt nạ ngọc chỉ ra ở ba cột giữa và thay mọi hình trừ La bàn.|The jade mask lands on the three middle reels and replaces any symbol but the compass.
+La bàn tính ở ô bất kỳ, # · # · # cái trở lên.|Compasses count anywhere: # · # · # or more.
 Bảng xếp hạng|Leaderboard
 Xem sự kiện|View event
 Danh sách sự kiện|Event list
@@ -193,6 +325,13 @@ Chưa chơi ván nào.|No rounds played yet.
 Nhạc nền|Music
 Âm lượng|Volume
 Giảm chuyển động|Reduce motion
+Đồ hoạ|Graphics
+Tự động|Automatic
+Tự động (Cao)|Automatic (High)
+Tự động (Vừa)|Automatic (Medium)
+Tự động (Nhẹ)|Automatic (Low)
+Cao|High
+Nhẹ|Low
 Ngôn ngữ|Language
 Trò này đang tạm đóng.|This game is closed for now.
 Trò này đang được làm, sẽ mở sau.|This game is still being made.
@@ -485,7 +624,9 @@ Dây đứt ở #x|String snapped at #x
 Dây đứt ở #x.|String snapped at #x.
 # điểm đứt gần nhất|Last # snap points
 Diều bay trên trời|Kite in the sky
-Không tự thu|No auto reel
+Sẵn sàng thả|Ready to fly
+Đang bay|In flight
+Tự thu ở #x|Auto reel at #x
 Thu dây|Reel in
 Thu dây · #|Reel in · #
 Tự thu ở x|Auto reel at x
@@ -858,6 +999,9 @@ Chọn nhanh #|Quick pick #
 Thêm số lượng chọn nhanh|More quick picks
 Quay bóng|Draw balls
 Bỏ qua hoạt cảnh|Skip animation
+Nặn bát|Squeeze the bowl
+Kéo bát để mở|Drag the bowl to open
+Các ván gần đây|Recent rounds
 Luật và bảng trả đầy đủ|Rules and full payouts
 Chọn # đến # số trong #.|Pick # to # numbers out of #.
 Máy quay # bóng, không trùng nhau.|The machine draws # different balls.
@@ -919,13 +1063,52 @@ Từ # đến #, đang có|From # to #, you have
 Tất tay|All in
 Đặt mức này|Use this amount
 Nhập số nguyên từ # đến #|Enter a whole number from # to #
-Mỗi cửa đặt số nguyên từ # chip.|Each spot takes a whole number of # chips or more.`;
+Mỗi cửa đặt số nguyên từ # chip.|Each spot takes a whole number of # chips or more.
+Các lá đã ra trong lượt|Cards seen this run
+Cao hơn|Higher
+Thấp hơn|Lower
+trúng #/# bậc|wins on #/# ranks
+✓ Đúng|✓ Correct
+✕ Chưa đúng|✕ Missed
+Dừng, lấy|Stop, take
+lấy|take
+# lì xì|Envelopes: #
+# dòng trúng|Winning lines: #
+Xác suất|Odds
+Kết quả gần nhất của bạn|Your recent results
+Đang trúng #/# số|#/# numbers hit so far
+Vườn Trái Ngọt|Sweet Fruit Garden
+Mận đỏ|Rose apple
+Chôm chôm|Rambutan
+Khế vàng|Star fruit
+Măng cụt|Mangosteen
+Thanh long|Dragon fruit
+Xoài chín|Ripe mango
+Dưa hấu|Watermelon
+Ong vàng|Golden bee
+thay mọi trái|replaces any fruit
+Hệ số theo lần nổ|Multiplier per burst
+Đủ # trái trên một dây là nổ|# fruits on one line burst
+Lần nổ #|Burst #
+# dây|# lines
+Nổ # lần, nhận #.|# bursts, received #.
+Chip nhận cho một dây ở mức đặt #, với # · # · # trái liền nhau, chưa nhân hệ số.|Chips paid per line at a bet of #, for # · # · # fruits in a row, before the multiplier.
+# dây cố định, tính từ cột ngoài cùng bên trái.|# fixed lines, counted from the leftmost column.
+Mỗi dây trả một lần, các dây cộng dồn.|Each line pays once; lines add up.
+Ong vàng chỉ ra ở cột #, #, #.|The golden bee appears only in columns #, #, #.
+Trái trúng nổ, trái phía trên rơi xuống và trái mới lấp chỗ trống.|Winning fruit bursts, fruit above falls and new fruit fills the gaps.
+Hết dây trúng thì xong ván.|The round ends when no line wins.
+Hệ số theo từng lần nổ liên tiếp: x#, x#, x#, x#, x#, sau đó giữ x#.|Multiplier for each burst in a row: x#, x#, x#, x#, x#, then stays at x#.
+`;
 const NGU = (() => { try { return localStorage.getItem('omegavi_lang') === 'en' ? 'en' : 'vi'; } catch { return 'vi'; } })();
 const DAU = /[À-ÖØ-öø-ÿĂăĐđĨĩŨũƠơƯưẠ-ỹ]/, SO = /\d+(?:[.,]\d+)*/g;
 const enSo = n => n.replace(/[.,]/g, (c, i) => /^\d{3}(?!\d)/.test(n.slice(i + 1)) && c === '.' ? ',' : '.');
 const enMap = new Map(EN_TU.trim().split('\n').map(l => { const i = l.indexOf('|'); return [l.slice(0, i), l.slice(i + 1)]; }));
 const enBai = s => s.replace(/^đôi thông/, 'pair run').replace(/^đôi (.+)/, 'pair of $1').replace(/^ba con (.+)/, 'three $1').replace(/^tứ quý/, 'four').replace(/^sảnh/, 'straight').replace(/^(\d+) đôi thông.*/, 'run of $1 pairs');
 const EN_MAU = [
+  // Cot quay: "9 Thỏ ngọc", "Ủng da 2 cách" (ten hinh da co trong tu dien)
+  [/^(\d+) (\D+)$/, (_, n, a) => enMap.has(a) ? `${n} × ${enMap.get(a)}` : null],
+  [/^(\D+) (\d+) cách$/, (_, a, n) => enMap.has(a) ? `${enMap.get(a)}: ${n} ${n === '1' ? 'way' : 'ways'}` : null],
   [/^N(\d)$/, (_, a) => 'D' + a],
   [/^(Rồng|Hổ) ([AJQK])$/, (_, a, b) => `${enDich(a)} ${b}`],
   [/^Yêu thích (.+)$/, (_, a) => `Favorite ${enDich(a)}`],

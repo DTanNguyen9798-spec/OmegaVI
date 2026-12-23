@@ -15,9 +15,17 @@ mkdir -p r && bl/bin/python tex.py && bl/bin/python tex2.py && bl/bin/python tex
 - Xem thử một trò: `bl/bin/python baucua.py 256 $PWD/r/thu.png tinh`.
 - `lib.py` là vật liệu, đèn và các khối dùng chung; mỗi trò có một tệp riêng. Tiến Lên dựng trước, script nằm ở `../tienlen/nguon`.
 
+Khung bơi của cá trong game (mỗi loài hơn bản gốc 20 khung) dựng bằng `python3 thembk.py <thư mục tạm> 2 3` (cần bpy, numpy, pillow, scikit-image, scipy). Muốn dựng lại từ đầu thì xóa `goc.json` chỉ khi `g/luoi.js` đang là bản gốc, vì tệp đó ghi số khung trước khi cộng. `xuatca.sh`, `lamca.sh`, `cathuc/dungbo.py`, `baicat.sh` còn dùng số khung cũ: chạy chúng sẽ đè mất khung mới.
+
 Cách các lớp chuyển động nằm ở `g/anh.js` (khai lớp) và `g/anh.css` (kiểu chuyển động).
 
 Riêng `rongbien` dựng theo hướng tả thực trên nền `cathuc.py` (đầu rồng trùm cá), không dùng `quayhinh.py`: `rongbien.py` (khung dựng), `rongbien_rong.py`, `rongbien_hinh.py`, `rongbien_nen.py`; cách chạy như trên, cần thêm `scipy` và `scikit-image`. `NHANH=.5` dựng thử nhỏ, `LUONG=8` giới hạn số CPU.
+
+Rồng và phượng nguyên con (ô Rồng Biển Mây, trùm trò Mẻ Lưới Đầy, khung quảng cáo): `linhthu.py` (vật liệu, lưới da liền khối, vảy, lông vũ, ánh sáng), `linhthu_rong.py`, `linhthu_phuong.py`; cần thêm `scikit-image`, `scipy`.
+
+1. `bl/bin/python linhthu.py rong K --px 900 --mau 24 --dai 40` và `... phuong K --px 640 --mau 24 --dai 40` dựng 40 khung lặp kín (đã có khung nào thì bỏ qua).
+2. `bl/bin/python linhthuxuat.py K` đóng thành dải khung `../ca/lop/rong.webp`, `../linhthu/lop/phuong.webp` và in dòng `LU_ANH.rong` để chép vào `g/luoi.js`.
+3. `bl/bin/python linhthu.py rong T --px 1600 --khung 0,21`, `... phuong T --px 1200`, rồi `bl/bin/python linhthuanh.py T` ra các ảnh tĩnh `nv1`, `nv2`, `rongdoc`, `swild`, `sphuong`.
 
 Hình bên trong trò (`../trong/lop`):
 
@@ -30,5 +38,10 @@ Bốn trò quay (`caoboi`, `movang`, `rongbien`, `xuongkeo`), phần chung ở `
 
 1. `bl/bin/python caoboi.py L/caoboi het` dựng mọi hình ra PNG (thay `het` bằng tên hình, cách nhau dấu phẩy, để dựng lại vài hình).
 2. `bl/bin/python quayxuat.py L caoboi` cắt, viền, nén webp vào `../caoboi/lop`.
+
+Cảnh rồng đấu hổ ở bảng quảng cáo và ô Rồng Hổ (`rongho/`): hai con có xương, dựng từng khung bằng Cycles.
+`pip install bpy==5.3.1 numpy pillow scipy scikit-image`, rồi trong `rongho/`: `python3 canh.py <thư mục khung>` (72 khung 1152x512, khoảng 15-25 phút trên 4 nhân),
+`python3 xuat.py <thư mục khung>` ghép thành `../../longho/lop/chien0..2.webp`. `ho.py` là hổ (lưới SDF, xương, lông sợi), `rong.py` là rồng (vảy rời trên thân uốn),
+`canh.py` là biên đạo một vòng kín. Kỹ xảo va chạm vẽ thêm trên canvas (`ssLongHo` trong `g/sanhsong.js`); đổi nhịp đánh thì sửa cả mốc `SS_RH` ở đó.
 
 Ngoại lệ: hình người chia bài ở assets/generated/longhoban dùng lưới cơ thể MakeHuman (giấy phép CC0), xem README trong thư mục nguon của nó.

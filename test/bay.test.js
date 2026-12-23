@@ -73,6 +73,15 @@ test('dieu: lich su giu 10 ket qua', () => {
   assert.equal(state(g).hist.length, 10); assert.equal(state(g).played, 14);
 });
 
+test('dieu: bang trang thai cho, bay, da thu, dut', () => {
+  const g = fresh(), t = x => JSON.parse(g.run(`JSON.stringify(dvTrangThai(${x}).slice(0, 2))`));
+  assert.deepEqual(t('null'), ['Sẵn sàng thả', '']);
+  assert.deepEqual(t('{ auto: 0 }'), ['Đang bay', '']);
+  assert.deepEqual(t('{ auto: 250 }'), ['Đang bay', 'Tự thu ở 2.50x']);
+  assert.deepEqual(t('{ done: true, out: 250, back: 250 }'), ['Đã thu dây', 'Nhận 250 chip']);
+  assert.deepEqual(t('{ done: true, out: 0, back: 0 }'), ['Đứt dây!', '']);
+});
+
 test('khobau: he so khop xac suat, ky vong moi k va so bay trong 0,94-0,96', () => {
   const g = fresh();
   for (const n of [1, 3, 5, 10]) {
@@ -134,4 +143,12 @@ test('khong du chip thi khong mo van', () => {
 test('art ve duoc', () => {
   const g = fresh();
   for (const id of ['dieu', 'khobau']) { const s = g.run(`ART.${id}()`); assert.ok(s.length > 500 && !/undefined|NaN/.test(s), id); }
+});
+
+test('dieu: bam that ngay sau khi day dut khong tha van moi', () => {
+  const g = fresh();
+  g.run('w.live.dieu = { bet: 100, c: 100, auto: 0, t0: Date.now() - 1000 }; PLAY.dieu()');
+  g.run("$('dvFly').onclick({ isTrusted: true })");
+  assert.equal(state(g).played, 1);
+  assert.ok(state(g).live.dieu.done);
 });

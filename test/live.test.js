@@ -2,14 +2,17 @@ const test = require('node:test'), assert = require('node:assert'), http = requi
 const { create, openDb } = require('../server.js'), { LUAT, NHA_CUNG_CAP, taoLive } = require('../live.js'), { load } = require('./load.js');
 const PASS = 'mat-khau-thu-1', NHANH = { dat: 500, khoa: 40, xem: 60, dien: .01, gom: 10 };
 const cho = ms => new Promise(r => setTimeout(r, ms));
-const ma = () => crypto.randomUUID();
+const ma = () => crypto.randomUUID(), DANG_MO = new Map();
 
 async function mo(t, { dir = fs.mkdtempSync(path.join(os.tmpdir(), 'omegavi-live-')), nhip = {}, rnd } = {}) {
   const app = create({ dir, limits: { register: 1000 }, live: { nhip: { ...NHANH, ...nhip }, ...(rnd && { rnd }) } });
   await new Promise(r => app.server.listen(0, '127.0.0.1', r));
   const port = app.server.address().port, origin = `http://127.0.0.1:${port}`; let tat = false;
   const dong = async () => { if (!tat) { tat = true; await app.close(); } };
-  t.after(async () => { await dong(); fs.rmSync(dir, { recursive: true, force: true }); });
+  // Nhieu may chu co the mo chung mot thu muc: dong het roi moi xoa, Windows khong xoa duoc tep dang mo
+  let ds = DANG_MO.get(dir);
+  if (!ds) { DANG_MO.set(dir, ds = []); t.after(async () => { for (const d of ds) await d(); fs.rmSync(dir, { recursive: true, force: true }); }); }
+  ds.push(dong);
   const khach = (jar = {}) => {
     const goi = (method, p, body) => new Promise((ok, no) => {
       const r = http.request({ host: '127.0.0.1', port, method, path: '/api/' + p, agent: false, headers: { cookie: Object.entries(jar).map(x => x.join('=')).join('; '), ...(method !== 'GET' && { origin, 'content-type': 'application/json' }) } }, s => { let d = ''; s.on('data', x => d += x); s.on('end', () => { for (const c of s.headers['set-cookie'] || []) { const [, k, v] = /^(\w+)=([^;]*)/.exec(c); jar[k] = v; } ok({ status: s.statusCode, ...JSON.parse(d) }); }); });

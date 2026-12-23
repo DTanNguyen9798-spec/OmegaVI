@@ -26,6 +26,10 @@ test('dịch câu ghép, giữ đúng số', () => {
   };
   for (const [vi, en] of Object.entries(thu)) assert.equal(c.enDich(vi), en);
 });
+test('cột quay, Cao Thấp, Keno: câu ghép không sót tiếng Việt', () => {
+  for (const vi of ['9 Thỏ ngọc', '6 Kẹo nho', '3 Tem thư', '3 lì xì', '1 dòng trúng', 'Quân A gỗ 2 cách', 'Nồi đậu 6 cách', 'trúng 11/13 bậc', 'Cao hơn', 'Thấp hơn', '✓ Đúng', '✕ Chưa đúng', 'Dừng, lấy', 'Xác suất', 'Kết quả gần nhất của bạn', 'Đang trúng 2/8 số', 'Các lá đã ra trong lượt'])
+    assert.doesNotMatch(c.enDich(vi), /[ăâđêôơưàáạảãìíịỉĩùúụủũ]/i, vi);
+});
 test('tên mọi trò và khuyến mãi mẫu đều có tiếng Anh', () => {
   for (const [, t] of doc('config.js').matchAll(/(?:name|title|sub|desc): ?'([^']+)'/g)) assert.doesNotMatch(c.enDich(t), /[ăâđêôơưạ-ỹ]/i, t);
 });

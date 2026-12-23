@@ -8,10 +8,34 @@ Sảnh game giải trí chạy trên trình duyệt. Điểm và chip chỉ dùn
 
 Sao lưu: `node server.js --sao-luu`. Kiểm thử: `node --test`. Cần Node 24 trở lên.
 
+Biến môi trường của `server.js`: `PORT` (mặc định 8123), `HOST` (mặc định 127.0.0.1), `OMEGAVI_DATA` (thư mục dữ liệu, mặc định `data/`), `TEN_MIEN` (tên miền được phép, cách nhau bằng dấu phẩy), `HTTPS=1` (khi đứng sau proxy HTTPS; máy chủ không tự chạy HTTPS), `PROXY=1` (chỉ bật khi proxy chạy cùng máy và ghi `X-Forwarded-For`, để giới hạn đăng nhập tính đúng IP từng khách), `CASINO_NGOAI` (xem `docs/cong-casino.md`).
+
 Đừng chạy máy chủ tĩnh khác (như `python -m http.server`) ở thư mục này: nó phát luôn cơ sở dữ liệu trong `data/`.
 
 ## Công cụ Dev
-`node dev.js`, rồi mở http://localhost:8130/dev: tạo tài khoản thử, cộng trừ chip, sắp sẵn kết quả ván kế. Chỉ chạy trên máy này, dữ liệu riêng ở `data/dev/`. Xem lệnh: `node dev.js --help`.
+`node dev.js`, rồi mở http://localhost:8130/dev: tạo tài khoản thử, cộng trừ chip, sắp sẵn kết quả ván kế. Chỉ chạy trên máy này, dữ liệu riêng ở `data/dev/` (đổi bằng `DEV_DATA`); đổi cổng bằng `PORT`.
+
+- `node dev.js tao-admin <tên>`: quản trị riêng của bản Dev (http://localhost:8130/admin.html).
+- `node dev.js accounts …`: tài khoản thử, chip, điểm. `node dev.js next …`: sắp ván kế.
+- `node dev.js angian [trò|maychu] [--van <số>]`: thử ăn gian trên máy chủ tạm. `node dev.js nghivan`: xem nghi vấn.
+- Xem đủ lệnh: `node dev.js --help`.
+
+## Trò chơi
+39 trò, khai trong `config.js`:
+- Xúc xắc: Tài Xỉu, Bầu Cua, Xóc Đĩa, Tài Xỉu Hai Nhịp, Sicbo.
+- Bài lá: Xì Dách, Cao Thấp, Tiến Lên, Tiến Lên Đếm Lá, Phỏm, Bài Cào, Poker Năm Lá, Poker Đổi Bài.
+- Quay hình: Phố Đèn Lồng, Thị Trấn Bụi Đỏ, Mỏ Vàng Chuột Chũi, Rồng Biển Mây, Xưởng Kẹo Trái Cây, Rương Vịnh Biếc, Đêm Trung Thu, Thần Tài 3x3, Kho Ngọc Cổ, Vườn Trái Ngọt.
+- Bàn chơi: Vòng Quay Lộc, Bánh Xe Vịnh, Baccarat, Rồng Hổ, Keno.
+- Giải trí: Mẻ Lưới Đầy, Sông Nước Miền Tây, Vực Sâu, Long Cung, Biển Băng, Diều Gặp Gió, Thả Bi, Thuyền Vượt Sóng, Leo Tháp, Cào Thẻ, Đảo Kho Báu.
+
+Tài Xỉu có **Nặn bát** và lịch sử các ván gần đây. Xóc Đĩa và Bầu Cua có **Cược lại**, **Gấp đôi**.
+
+Vài trò mới (mức trả là mức gốc, quản trị chỉnh được):
+- **Vòng Quay Lộc:** bánh xe 24 ô bằng nhau, hệ số từ x0 đến x8. Trả về 95,83%.
+- **Poker Đổi Bài:** chia năm lá, chọn lá giữ, đổi một lần. Đôi J trở lên mới có thưởng. Trả về khoảng 96,15% khi giữ tối ưu.
+- **Leo Tháp:** 8 tầng, 4 độ khó, mỗi tầng chọn một ô tránh bẫy. Qua ít nhất một tầng thì được dừng lấy thưởng. Trả về 96%.
+- **Cào Thẻ:** kết quả chốt ngay lúc mua, cào chỉ để xem. Ba hình giống nhau thì trúng. Trả về 96%.
+- **Vườn Trái Ngọt:** lưới 5×4, 10 dây. Trái trúng nổ, trái trên rơi xuống, mỗi lần nổ liên tiếp tăng hệ số (x1 đến x10). Trả về khoảng 95,13% (mô phỏng).
 
 ## Casino Live
 Năm bàn chung (Rồng Hổ, Baccarat, Roulette, Sicbo, Xóc Đĩa) ở đầu sảnh. Cần chạy bằng `node server.js` và đăng nhập. Máy chủ đếm giờ, khóa cược, rút kết quả, trả chip; người chia là hình minh họa.
@@ -30,6 +54,9 @@ Năm bàn chung (Rồng Hổ, Baccarat, Roulette, Sicbo, Xóc Đĩa) ở đầu 
 - `quantri.js`, `admin-qt.js`: chỉnh số dư, tỉ lệ trả thưởng, tài khoản máy, đổi thưởng, quảng cáo, sự kiện, báo cáo đối chiếu sổ.
 - `g/tile.js`, `maychoi.js`: mức trả của từng trò và máy tính thử mức đó. `g/sukien.js`: cửa sổ sự kiện và slide ở sảnh.
 - `server.js`: trang tĩnh, tài khoản, khuyến mãi, quản trị. Dữ liệu ở `data/` (không đưa lên git).
+- `admin-bc.js`, `baocao-tinh.js`: trang Báo cáo. `soi.js`: ghi dấu hiệu lạ khi lưu ví.
+- `dev.js`, `dev/`: công cụ Dev. `choi.js` (máy chủ rút ván), `dangky.js` (captcha đăng ký): hiện chỉ bản Dev dùng.
+- `test/`: kiểm thử (`node --test`). `tai/`: đo tải.
 
 ## Giới hạn hiện tại
-Khách lưu ở trình duyệt, tài khoản lưu ở máy chủ. Trừ Casino Live, kết quả ván chơi tính ở trình duyệt nên máy chủ không chứng thực được số chip. Chưa có HTTPS, chưa sẵn sàng đưa lên mạng.
+Khách lưu ở trình duyệt, tài khoản lưu ở máy chủ. Trừ Casino Live, kết quả ván chơi tính ở trình duyệt nên máy chủ không chứng thực được số chip (riêng bản Dev, Tài Xỉu đã rút ở máy chủ). Chưa có HTTPS, chưa sẵn sàng đưa lên mạng.

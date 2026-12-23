@@ -2,7 +2,7 @@
 // server.js goi gan() mot lan. Co so du lieu cu chi duoc THEM bang va cot, khong sua hay xoa dong nao.
 // So du nguoi that do trinh duyet gui len (PUT /api/save), nen so nay chi dang tin toi muc do; phan khong giai thich duoc hien thanh "lech".
 const crypto = require('node:crypto'), { moLuong } = require('./maychoi.js'), BC = require('./baocao-tinh.js');
-const KHONG_CHINH = ['xidach', 'tienlen', 'phom'], MUC = { min: 85, max: 99, buoc: .5 };
+const KHONG_CHINH = ['xidach', 'tienlen', 'demla', 'phom'], MUC = { min: 85, max: 99, buoc: .5 };
 const NGUON = { dau: 'Số dư lúc mở sổ', qua: 'Quà sự kiện', ma: 'Mã quà', diemdanh: 'Điểm danh', vongquay: 'Vòng quay', doidiem: 'Đổi điểm lấy chip', quantri: 'Quản trị cộng trừ', chuyen: 'Chuyển giữa tài khoản', doithuong: 'Đổi thưởng', capmay: 'Cấp cho máy', lech: 'Lệch đã xác nhận', dev: 'Công cụ Dev', xoa: 'Xóa tài khoản chưa chơi' };
 const KHUNG = { vang: 'Khung vàng', ngoc: 'Khung ngọc', lua: 'Khung lửa', bang: 'Khung băng', sen: 'Khung sen', saobang: 'Khung sao băng' };
 const VI_TRI = { dau: 'Đầu sảnh', giua: 'Giữa sảnh', khuyenmai: 'Trong khuyến mãi' };
@@ -67,6 +67,7 @@ function gan({ store, laDev, Err, GAMES, blank, day, cfg, setCfg, lim, reason, g
     CREATE TABLE IF NOT EXISTS so_chinh(id INTEGER PRIMARY KEY AUTOINCREMENT, at INTEGER NOT NULL, ai TEXT NOT NULL, pid INTEGER NOT NULL, viec TEXT NOT NULL, dv TEXT NOT NULL, so INTEGER NOT NULL, truoc INTEGER NOT NULL, sau INTEGER NOT NULL, lydo TEXT NOT NULL, kia INTEGER, key TEXT);
     CREATE INDEX IF NOT EXISTS so_chinh_pid ON so_chinh(pid, id);
     CREATE TABLE IF NOT EXISTS tile_so(id INTEGER PRIMARY KEY AUTOINCREMENT, at INTEGER NOT NULL, ai TEXT NOT NULL, tro TEXT NOT NULL, truoc REAL, sau REAL, lydo TEXT NOT NULL);
+    CREATE TABLE IF NOT EXISTS them_so(id INTEGER PRIMARY KEY AUTOINCREMENT, at INTEGER NOT NULL, ai TEXT NOT NULL, khoa TEXT NOT NULL, truoc TEXT, sau TEXT, lydo TEXT NOT NULL);
     CREATE TABLE IF NOT EXISTS may(pid INTEGER PRIMARY KEY REFERENCES players(id), bat INTEGER NOT NULL DEFAULT 1, lan INTEGER NOT NULL DEFAULT 0);
     CREATE INDEX IF NOT EXISTS may_lan ON may(bat, lan);
     CREATE TABLE IF NOT EXISTS mon(id INTEGER PRIMARY KEY AUTOINCREMENT, ten TEXT NOT NULL, loai TEXT NOT NULL, gia INTEGER NOT NULL, giatri TEXT NOT NULL, bat INTEGER NOT NULL, thutu INTEGER NOT NULL DEFAULT 0);
@@ -77,7 +78,7 @@ function gan({ store, laDev, Err, GAMES, blank, day, cfg, setCfg, lim, reason, g
     CREATE INDEX IF NOT EXISTS sk_nhan_promo ON sk_nhan(promo, id);
     CREATE TABLE IF NOT EXISTS sk_ngay(promo TEXT NOT NULL, day TEXT NOT NULL, xem INTEGER NOT NULL, bam INTEGER NOT NULL, PRIMARY KEY(promo, day)) WITHOUT ROWID;
     CREATE TABLE IF NOT EXISTS qc_ngay(qc INTEGER NOT NULL, day TEXT NOT NULL, hien INTEGER NOT NULL, bam INTEGER NOT NULL, tien INTEGER NOT NULL, PRIMARY KEY(qc, day)) WITHOUT ROWID;
-    ${['lenh', 'so_chinh', 'tile_so', 'mon_doi', 'sk_nhan'].map(chiThem).join('\n')}
+    ${['lenh', 'so_chinh', 'tile_so', 'them_so', 'mon_doi', 'sk_nhan'].map(chiThem).join('\n')}
     CREATE TRIGGER IF NOT EXISTS so_du_them AFTER INSERT ON players BEGIN
       INSERT INTO so_du(pid, loai, chip, diem, van, so_chip, so_diem) VALUES(NEW.id, NEW.loai, ${J('NEW', 'chip')}, ${diem('NEW')}, ${J('NEW', 'played')}, 0, 0);
       ${['chip', 'diem'].map(dv => ghiSql('NEW.id', 'NEW.loai', "CASE NEW.loai WHEN 'may' THEN 'capmay' ELSE 'dau' END", dv, dv === 'chip' ? J('NEW', 'chip') : diem('NEW'))).join('\n')} END;
@@ -153,7 +154,7 @@ function gan({ store, laDev, Err, GAMES, blank, day, cfg, setCfg, lim, reason, g
       q('INSERT INTO tro_ngay VALUES(?, ?, ?, ?, ?, ?) ON CONFLICT DO UPDATE SET dat = dat + excluded.dat, tra = tra + excluded.tra, van = van + excluded.van').run(day(), p.loai, id, d, t, v);
     }
     w.so = moi;
-    const doi0 = cu.doi || 0, doi = Number.isSafeInteger(w.doi) && w.doi > doi0 ? w.doi : doi0, d = doi - doi0; w.doi = doi; // diem da doi lay chip o sanh
+    const doi0 = Number.isSafeInteger(cu.doi) ? cu.doi : 0, doi = Number.isSafeInteger(w.doi) && w.doi > doi0 ? w.doi : doi0, d = doi - doi0; w.doi = doi; // diem da doi lay chip o sanh
     const them = w.free + w.paid + w.locked - cu.free - cu.paid - cu.locked + d, luot = (w.spun !== cu.spun) + Math.max(0, cu.spins - w.spins);
     if (d) { nguon(p.id, 'doidiem', 'chip', d * 10); nguon(p.id, 'doidiem', 'diem', -d); }
     if (them > 0 && them <= luot * 100) nguon(p.id, 'vongquay', 'diem', them);
@@ -217,7 +218,7 @@ function gan({ store, laDev, Err, GAMES, blank, day, cfg, setCfg, lim, reason, g
 
   // Tro dang chinh muc tra, hay vua doi trong 3 ngay (van do giu muc cu): soi.js khong so theo bang he so goc. Doc lai moi 30 giay va sau moi lan doi
   let chinhNho = null;
-  const daChinh = () => { if (!chinhNho || Date.now() - chinhNho.luc > 30000) chinhNho = { luc: Date.now(), ds: new Set([...Object.keys(cfg().tile || {}), ...q('SELECT DISTINCT tro FROM tile_so WHERE at > ?').all(Date.now() - 3 * 864e5).map(x => x.tro)]) }; return chinhNho.ds; };
+  const daChinh = () => { if (!chinhNho || Date.now() - chinhNho.luc > 30000) chinhNho = { luc: Date.now(), ds: new Set([...Object.keys(cfg().tile || {}), ...q('SELECT DISTINCT tro FROM tile_so WHERE at > ? UNION SELECT khoa FROM them_so WHERE at > ?').all(Date.now() - 3 * 864e5, Date.now() - 3 * 864e5).map(x => x.tro)].map(k => k.split(':')[1] ?? k)) }; return chinhNho.ds; };
 
   // Su kien: may chu da ghi claims va cong thuong trong cung giao dich; o day ghi so va danh sach nguoi nhan
   function nhanQua(pid, promo, slot, m) {
@@ -361,7 +362,7 @@ function gan({ store, laDev, Err, GAMES, blank, day, cfg, setCfg, lim, reason, g
       if (g('q').trim()) { dk.push("p.key LIKE ? ESCAPE '\\'"); ts.push('%' + g('q').slice(0, 40).normalize('NFKC').trim().toLowerCase().replace(/[\\%_]/g, '\\$&') + '%'); }
       if (['nguoi', 'may'].includes(g('loai'))) { dk.push('p.loai = ?'); ts.push(g('loai')); }
       if (g('tt') === 'khoa') dk.push('p.locked = 1'); if (g('tt') === 'mo') dk.push('p.locked = 0'); if (g('tt') === 'lech') dk.push('(s.chip <> s.so_chip - s.cho - s.live OR s.diem <> s.so_diem)');
-      const xep = { chip: 's.chip DESC, s.pid', it: 's.chip, s.pid', ten: 'p.key', moi: 'p.id DESC' }[g('xep')] || 'p.seen DESC, p.id DESC';
+      const xep = { chip: 's.chip DESC, s.pid', it: 's.chip, s.pid', ten: 'p.key', moi: 'p.id DESC', __proto__: null }[g('xep')] || 'p.seen DESC, p.id DESC';
       const l = q(`SELECT p.id, p.name, p.loai, p.locked, p.seen, p.created, s.chip, s.diem, s.van, s.chip + s.cho + s.live - s.so_chip lech FROM players p JOIN so_du s ON s.pid = p.id ${dk.length ? 'WHERE ' + dk.join(' AND ') : ''} ORDER BY ${xep} LIMIT 31 OFFSET ?`).all(...ts, trang * 30);
       return { more: l.length > 30, list: l.slice(0, 30) };
     }),
@@ -409,19 +410,38 @@ function gan({ store, laDev, Err, GAMES, blank, day, cfg, setCfg, lim, reason, g
     'POST /api/admin/qt/tile/bang': admin(c => { const d = c.body.doi || {}, t = { ...cfg().tile }; for (const [id, m] of Object.entries(d)) { if (!CHINH.includes(id)) bad('Trò này không chỉnh được.'); kiemMuc(m); if (m === null) delete t[id]; else t[id] = m; } return luong.goi('bang', { tile: t }); }),
     'POST /api/admin/qt/tile/xem': admin(async c => {
       const { id, muc } = c.body; if (!CHINH.includes(id)) bad('Trò này không chỉnh được.'); kiemMuc(muc); lim.take(`tile:${c.admin.id}`, 200, 600000);
-      return luong.goi('xem', { id, muc, van: 3e5, ms: 1500 });
+      return luong.goi('xem', { id, muc, van: 3e5, ms: 1500, them: Object.fromEntries(Object.entries(cfg().tile || {}).filter(([k]) => k.startsWith(`ca:${id}:`))) });
     }),
-    'POST /api/admin/qt/tile': admin(c => {
+    'POST /api/admin/qt/tile': admin(async c => {
       const lydo = reason(c), d = c.body.doi; if (!d || typeof d !== 'object' || Array.isArray(d) || !Object.keys(d).length) bad('Chưa đổi gì.');
       for (const [id, m] of Object.entries(d)) { if (!CHINH.includes(id)) bad(`${ten[id] ?? 'Trò này'} không chỉnh được.`); kiemMuc(m); }
-      return motLan(c, 'tile', d, (key, ai) => {
+      const giu = await kiemThem(d);
+      return tx(() => motLan(c, 'tile', d, (key, ai) => {
+        giu();
         const k = cfg(), t = k.tile || {}, doi = Object.entries(d).filter(([id, m]) => (t[id] ?? null) !== m); if (!doi.length) bad('Mức mới giống mức đang chạy.');
         chinhNho = null;
         for (const [id, m] of doi) { q('INSERT INTO tile_so(at, ai, tro, truoc, sau, lydo) VALUES(?, ?, ?, ?, ?, ?)').run(Date.now(), ai, id, t[id] ?? null, m, lydo); if (m === null) delete t[id]; else t[id] = m; }
         k.tile = t; setCfg(k);
         audit(ai, 'Đổi tỉ lệ trả', `${doi.map(([id, m]) => `${ten[id]}: ${m === null ? 'mặc định' : m + '%'}`).join(', ')}. Áp chung mọi người chơi. Lý do: ${lydo}`);
         return { muc: t };
-      });
+      }));
+    }),
+
+    // ----- Ca ban (ti le chet tung loai) va no hu: khoa 'ca:<tro>:<ca>', 'hu:<tro>' nam chung trong cfg.tile -----
+    'GET /api/admin/qt/them': admin(async () => { const t = cfg().tile || {}; return { muc: t, lichsu: q('SELECT * FROM them_so ORDER BY id DESC LIMIT 200').all().map(x => ({ ...x, truoc: JSON.parse(x.truoc), sau: JSON.parse(x.sau) })), ...await luong.goi('them', { tile: t }) }; }),
+    'POST /api/admin/qt/them': admin(async c => {
+      const lydo = reason(c), d = c.body.doi; if (!d || typeof d !== 'object' || Array.isArray(d) || !Object.keys(d).length) bad('Chưa đổi gì.');
+      if (!Object.keys(d).every(k => /^(ca:\w+:\w+|hu:\w+)$/.test(k))) bad();
+      const giu = await kiemThem(d);
+      return tx(() => motLan(c, 'them', d, (key, ai) => {
+        giu();
+        const k = cfg(), t = k.tile || {}, doi = Object.entries(d).filter(([x, v]) => JSON.stringify(t[x] ?? null) !== JSON.stringify(v)); if (!doi.length) bad('Mức mới giống mức đang chạy.');
+        chinhNho = null;
+        for (const [x, v] of doi) { q('INSERT INTO them_so(at, ai, khoa, truoc, sau, lydo) VALUES(?, ?, ?, ?, ?, ?)').run(Date.now(), ai, x, JSON.stringify(t[x] ?? null), JSON.stringify(v), lydo); if (v === null) delete t[x]; else t[x] = v; }
+        k.tile = t; setCfg(k);
+        audit(ai, 'Đổi tỉ lệ cá, hũ', `${doi.map(([x, v]) => `${x} = ${v === null ? 'mặc định' : JSON.stringify(v)}`).join(', ')}. Áp chung mọi người chơi. Lý do: ${lydo}`);
+        return { muc: t };
+      }));
     }),
 
     // ----- Tai khoan may -----
@@ -516,6 +536,13 @@ function gan({ store, laDev, Err, GAMES, blank, day, cfg, setCfg, lim, reason, g
       c.res.end('\ufeff' + [dau, ...dong].map(r => r.map(o).join(',')).join('\r\n') + '\r\n');
     }),
   };
+  // Kiem ca bo muc sau khi doi (ti le tra, tung con ca, hu cong lai phai trong khoang). Tra ve ham goi trong giao dich de chan hai quan tri luu chen nhau
+  async function kiemThem(d) {
+    const cu = JSON.stringify(cfg().tile || {}), t = JSON.parse(cu);
+    for (const [k, v] of Object.entries(d)) if (v === null) delete t[k]; else t[k] = v;
+    const loi = await luong.goi('kiem', { tile: t }); if (loi) bad(loi);
+    return () => { if (JSON.stringify(cfg().tile || {}) !== cu) throw new Err(409, 'Cấu hình vừa được người khác đổi. Tải lại trang rồi lưu lại.'); };
+  }
   function kiemMuc(m) { if (m !== null && !(typeof m === 'number' && m >= MUC.min && m <= MUC.max && Number.isInteger(m / MUC.buoc))) bad(`Mức trả từ ${MUC.min}% đến ${MUC.max}%, bước ${String(MUC.buoc).replace('.', ',')}.`); }
 
   return {

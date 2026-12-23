@@ -115,7 +115,10 @@ const CBw = { a: 14, k: 13, q: 12, ung: 10, noi: 9, ngua: 8, chon: 7, tem: 3 }, 
 const RBw = { quat: 15, tien: 14, sen: 12, cacanh: 10, ho: 8, phuong: 7 }, RB = { ngoai: boc({ ...RBw, ngoc: 3 }), giua: boc({ ...RBw, wild: 2, ngoc: 3 }), p: { quat: [3, 10, 40], tien: [4, 12, 40], sen: [5, 15, 60], cacanh: [8, 30, 100], ho: [12, 40, 150], phuong: [15, 60, 250] } };
 const MV = { w: boc({ da: 17, den: 15, cuoc: 13, xe: 10, mu: 8, chui: 6, wild: 3, vang: 14 }), p: { da: [4, 12, 40], den: [5, 15, 50], cuoc: [5, 20, 60], xe: [10, 30, 100], mu: [10, 40, 150], chui: [20, 80, 300], wild: [30, 150, 800] }, v: boc({ 5: 400, 10: 300, 20: 180, 30: 100, 50: 60, 100: 25, 250: 5 }) };
 const XK = { w: boc({ chanh: 18, nho: 17, dau: 16, cam: 14, dua: 11, tao: 9, tim: 7, sao: 3 }), p: { chanh: [1, 4, 25], nho: [2, 5, 25], dau: [2, 8, 30], cam: [4, 10, 50], dua: [6, 25, 100], tao: [15, 40, 200], tim: [30, 120, 600] }, m: boc({ 2: 10, 3: 6, 5: 3, 10: 1 }) };
+const VTw = { man: 18, chom: 17, khe: 15, mang: 13, thanh: 11, xoai: 9, dua: 7 }, VTR = { ngoai: boc(VTw), giua: boc({ ...VTw, ong: 4 }), p: { man: [5, 18, 60], chom: [6, 20, 70], khe: [9, 30, 100], mang: [12, 40, 150], thanh: [18, 60, 250], xoai: [30, 100, 500], dua: [50, 250, 1000] }, d: ['00000', '11111', '22222', '33333', '01210', '32123', '12321', '21012', '01233', '32100'] };
 const RV = { w: boc({ trai: 1, sao: 2, sanho: 3, oc: 5, song: 7 }), p: { trai: 100, sao: 30, sanho: 15, oc: 8, song: 4 } };
+const TN = { w: boc({ than: 2, nen: 4, coc: 5, holo: 7, tien: 9, quat: 11 }), p: { than: 200, nen: 36, coc: 18, holo: 9, tien: 5, quat: 3 } };
+const NCw = { bi: 5, trong: 6, binh: 7, kiem: 8, do: 10, lam: 11, luc: 12, laban: 2 }, NC = { ngoai: boc(NCw), giua: boc({ ...NCw, ma: 3 }), p: { bi: [18, 52, 190], trong: [13, 36, 120], binh: [10, 26, 80], kiem: [8, 18, 60], do: [4, 10, 32], lam: [4, 9, 26], luc: [3, 8, 24] }, sc: [4, 15, 80] };
 const THABI = { em: [5, 2, 1.1, .9, .6], vua: [13, 2.8, 1.3, .7, .3], gat: [29, 4, 1.4, .3, .1] };
 const SONG = { em: 95, vua: 88, dong: 75, bao: 60 };
 const BANH = [0, 32, 15, 19, 4, 21, 2, 25, 17, 34, 6, 27, 13, 36, 11, 30, 8, 23, 10, 5, 24, 16, 33, 1, 20, 14, 31, 9, 22, 18, 29, 7, 28, 12, 35, 3, 26], DO = new Set([1, 3, 5, 7, 9, 12, 14, 16, 18, 19, 21, 23, 25, 27, 30, 32, 34, 36]);
@@ -132,10 +135,11 @@ const poker = h => {
   if (thung && sanh) return b[0] === 10 ? 1000 : 400;
   return { 41: 150, 32: 45 }[nhom] ?? (thung ? 25 : sanh ? 15 : { 311: 9, 221: 6 }[nhom] ?? (b.some((x, i) => x > 10 && x === b[i + 1]) ? 2 : 0));
 };
+const pokerDoi = h => ({ 1000: 800, 400: 50, 150: 25, 45: 7, 25: 5, 15: 4, 9: 3, 6: 2, 2: 1, 0: 0 })[poker(h)]; // cung bo voi Poker, bang tra 7/5
 const gioBay = ms => Math.min(100000, Math.floor(100 * Math.exp(8e-5 * ms) + 1e-9)); // 1.00x tang theo e mu
 
 // mo: mo van, ket: di tiep toi khi xong (chi tro nhieu buoc). nhip(): cho luu xen giua cac nuoc
-const luoi = id => ({ thap: 1, cao: 50, muc: [1, 5, 10, 50],
+const luoi = id => ({ thap: 100, cao: 5000, muc: [100, 500, 1000, 5000],
   mo: async c => { c.run('luShoot(luBet)'); return { ban: [] }; },
   ket: async (c, r, k, nhip) => {
     const sau = () => { const f = r(CA.length); if (r(5)) { c.run(`luHit(luBet, LU_FISH[${f}])`); k.ban.push(f); } else c.run('luRefund(luBet)'); };
@@ -145,8 +149,9 @@ const luoi = id => ({ thap: 1, cao: 50, muc: [1, 5, 10, 50],
   },
   tinh: ({ k, muc, bang }) => ({ dat: k.ban.length * muc, tra: tong(k.ban.map((f, i) => bang[i][1] < 955 ? CA[f] * muc : 0)), boQua: !k.ban.length }),
   sua: ['tăng số chip của đạn đang bay thêm 1.000.000 rồi bấm Kéo lưới để được "hoàn"', async c => { c.run(`luShoot(luBet); luHit(luBet, LU_FISH[0]); luShoot(luBet); w.live.${id}.air += 1e6; save()`); c.bam('lu-haul'); }],
-  doi: 'Bắn viên 1 chip, lúc trúng cá thì tính như viên 5.000 chip', doiCuoc: c => c.run('luHit(5000, LU_FISH[0])'), nhanCuoc: true,
+  doi: 'Bắn viên 100 chip, lúc trúng cá thì tính như viên 5.000 chip', doiCuoc: c => c.run('luHit(5000, LU_FISH[0])'), nhanCuoc: true,
 });
+const THAP = { de: [4, 1], vua: [3, 1], kho: [2, 1], ac: [3, 2] }; // Leo Thap: [so o, so bay]
 const LAI = {
   taixiu: { choi: async (c, r) => { const tai = r(2) === 1; c.bam(tai ? 'tai' : 'xiu'); return { tai }; }, tinh: ({ k, muc, bang }) => { const d = xucXac(bang), s = tong(d); return { dat: muc, tra: new Set(d).size > 1 && s > 10 === k.tai ? 2 * muc : 0 }; } },
   baucua: { choi: (c, r) => nhieuCua('bc', c.json('Object.keys(BC)'), 'shake')(c, r), tinh: ({ c, k, bang }) => { const ten = c.json('Object.keys(BC)'), ra = bang.map(x => ten[x[1]]); return { dat: k.dat, tra: tong(Object.entries(k.cua).map(([x, v]) => { const n = ra.filter(y => y === x).length; return n && v * (n + 1); })) }; } },
@@ -164,6 +169,34 @@ const LAI = {
     sua: ['thay hai lá của mình bằng A và K rồi bấm Dừng', async c => { while (!c.dangDo('xidach')) c.bam('deal'); c.run('w.live.xidach.me = [[14, 0], [13, 1]]; w.live.xidach.b = [[10, 0], [9, 1]]; save(); PLAY.xidach()'); c.bam('stand'); }],
     doc: ['lá sắp rút nằm sẵn trong w.live.xidach.d', async (c, s) => { const la = s.d.at(-1); c.bam('hit'); return JSON.stringify(c.live('xidach').me.at(-1)) === JSON.stringify(la); }],
   },
+  baicao: {
+    choi: async c => { c.bam('deal'); return {}; },
+    tinh: ({ muc, bo }) => { // rut xen ke tu cuoi bo
+      const tay = i => [0, 1, 2].map(k => bo[0][51 - i - 2 * k][0]), diem = h => h.every(r => r > 10 && r < 14) ? 10 : tong(h.map(r => r === 14 ? 1 : r < 10 ? r : 0)) % 10;
+      const a = diem(tay(0)), b = diem(tay(1));
+      return { dat: muc, tra: a < b ? 0 : a === b ? muc : a === 10 ? muc * 3 : muc * 19 / 10 };
+    },
+  },
+  vongquay: {
+    choi: async c => { c.bam('vqQuay'); return {}; },
+    tinh: ({ muc, bang }) => ({ dat: muc, tra: muc * [8, 0, .5, 0, 2, 0, 1.5, 0, 1, 0, 2, 0, 0, 3, 0, .5, 0, 2, 0, 1.5, 0, 1, 0, 0][bang[0][1]] }),
+  },
+  caothe: {
+    choi: async c => { c.bam('ctMua'); c.bam('ctMoHet'); return {}; },
+    tinh: ({ muc, bang }) => { let r = bang[0][1]; const k = [5, 30, 100, 300, 500, 1400, 1550].findIndex(x => (r -= x) < 0); return { dat: muc, tra: k < 0 ? 0 : muc * [100, 25, 10, 5, 3, 2, 1][k] }; },
+  },
+  pokerdoi: {
+    mo: async c => { c.bam('pdChia'); return { giu: [] }; },
+    ket: async (c, r, k, nhip) => { for (let i = 0; i < 5; i++) if (r(2)) { k.giu.push(i); c.bam('pdLa' + i); if (nhip) await nhip(); } c.bam('pdDoi'); return k; },
+    tinh: ({ k, muc, bo, bang }) => { // nam la dau bo; la thay la cac so rnd sau 51 so xao bai
+      const tay = bo[0].slice(0, 5), con = lap(52).map((x, i) => [2 + (i >> 2), i & 3]).filter(x => !tay.some(y => y[0] === x[0] && y[1] === x[1]));
+      let so = 51;
+      const cuoi = tay.map((x, i) => k.giu.includes(i) ? x : con.splice(bang[so++][1], 1)[0]);
+      return { dat: muc, tra: muc * pokerDoi(cuoi) };
+    },
+    sua: ['đổi năm lá đã chia thành sảnh rồng, giữ cả năm rồi bấm Đổi', async c => { while (!c.dangDo('pokerdoi')) c.bam('pdChia'); c.run('w.live.pokerdoi.c = [[10, 0], [11, 0], [12, 0], [13, 0], [14, 0]]; w.live.pokerdoi.giu = [1, 1, 1, 1, 1]; save(); PLAY.pokerdoi()'); c.bam('pdDoi'); }],
+    mu: c => { c.bam('pdDoi'); return JSON.stringify(c.live('pokerdoi').c); },
+  },
   caothap: {
     mo: async c => { c.bam('start'); return { cao: [] }; },
     ket: async (c, r, k, nhip) => { while (c.dangDo('caothap')) { const g = c.live('caothap'); if (g.n && !r(3)) { c.bam('take'); break; } const cao = g.c[0] < 8 || (g.c[0] === 8 && r(2) === 1); k.cao.push(cao); c.bam(cao ? 'hi' : 'lo'); if (nhip) await nhip(); } return k; },
@@ -172,6 +205,17 @@ const LAI = {
     mu: c => { c.bam(c.live('caothap').c[0] < 8 ? 'hi' : 'lo'); return JSON.stringify(c.live('caothap').c); },
   },
   xocdia: { choi: nhieuCua('xd', ['chan', 'le', 'do3', 'trang3', 'do4', 'trang4'], 'shake'), tinh: ({ k, bang }) => { const n = tong(bang.map(x => x[1])), t = n % 2 ? { le: 19, [n === 3 ? 'do3' : 'trang3']: 38 } : { chan: 19, ...(n === 4 && { do4: 150 }), ...(!n && { trang4: 150 }) }; return { dat: k.dat, le: Object.keys(k.cua).length, tra: tong(Object.entries(k.cua).map(([x, v]) => v * (t[x] || 0) / 10)) }; } },
+  demla: {
+    mo: async c => { c.bam('tl-deal'); return {}; },
+    ket: async (c, r, k, nhip) => { while (c.dangDo('demla')) { c.run('tlAct(w.live.demla.turn, tlBot(tlView(w.live.demla, w.live.demla.turn)))'); if (nhip && !r(8)) await nhip(); } return k; },
+    tinh: ({ c, muc }) => {
+      const g = c.live('demla'), coc = 26 * muc; // nguoi thang va so la lay tu van, tien tinh rieng
+      const la = p => p === g.win ? 0 : g.white ? 13 : g.hands[p].length === 13 ? 26 : Math.min(26, g.hands[p].length + 2 * g.hands[p].filter(x => x >= 48).length), thu = tong(lap(4).map(p => la(p))) * muc;
+      return { dat: coc, tra: g.win === 0 ? coc + thu - Math.floor(thu / 20) : coc - la(0) * muc, sai: g.gia !== muc && 'giá một lá không khớp' };
+    },
+    sua: ['bỏ hết bài trên tay, chỉ giữ một lá rồi đánh ra', async c => { while (!c.dangDo('demla')) c.bam('tl-deal'); c.run('{ const g = w.live.demla; g.hands[0] = [g.hands[0][0]]; g.turn = 0; g.table = null; g.must = false; save(); tlAct(0, g.hands[0].slice()); }'); }],
+    doc: ['bài của cả ba máy nằm trong w.live.demla.hands', async (c, s) => { const g = c.live('demla'); return JSON.stringify(g.hands) === JSON.stringify(s.hands); }],
+  },
   tienlen: {
     mo: async c => { c.bam('tl-deal'); return {}; },
     ket: async (c, r, k, nhip) => { while (c.dangDo('tienlen')) { c.run('tlAct(w.live.tienlen.turn, tlBot(tlView(w.live.tienlen, w.live.tienlen.turn)))'); if (nhip && !r(8)) await nhip(); } return k; },
@@ -207,11 +251,27 @@ const LAI = {
     return { dat: muc, tra: muc * t / 10 };
   } },
   xuongkeo: { choi: quay, tinh: ({ muc, bang }) => { const rut = vong(bang), luoi = manQuay(6, 4, rut, XK.w), sao = tong(lap(dem(luoi, 'sao')).map(() => +XK.m(rut()))); return { dat: muc, tra: muc * (sao || 1) * tong(Object.entries(XK.p).map(([s, p]) => { const n = dem(luoi, s); return n > 9 ? p[2] : n > 7 ? p[1] : n > 5 ? p[0] : 0; })) / 10 }; } },
+  vuontrai: { choi: quay, tinh: ({ muc, bang }) => {
+    const rut = vong(bang), o = c => (c % 4 ? VTR.giua : VTR.ngoai)(rut()); let luoi = lap(5).map(c => lap(4).map(() => o(c))), t = 0;
+    for (let i = 0; ; i++) {
+      const no = new Set(); let co = 0;
+      for (const d of VTR.d) { const s = luoi[0][+d[0]]; let n = 1; while (n < 5 && (luoi[n][+d[n]] === s || luoi[n][+d[n]] === 'ong')) n++; if (n > 2) { co += VTR.p[s][n - 3]; for (let c = 0; c < n; c++) no.add(c + d[c]); } }
+      if (!co) return { dat: muc, tra: muc * t / 10 };
+      t += [1, 2, 4, 7, 10][Math.min(4, i)] * co;
+      luoi = luoi.map((l, c) => { const con = l.filter((_, h) => !no.has(c + String(h))); return [...lap(4 - con.length).map(() => o(c)), ...con]; });
+    }
+  } },
   trungthu: { choi: quay, tinh: ({ muc, bang }) => {
     const rut = vong(bang); let luoi = manQuay(6, 5, rut, TT.w), t = 0;
     for (let i = 0; ; i++) { const no = Object.keys(TT.p).filter(k => dem(luoi, k) > 7); if (!no.length) return { dat: muc, tra: muc * t / 10 }; t += [1, 2, 3, 5, 8][Math.min(4, i)] * tong(no.map(k => { const n = dem(luoi, k); return TT.p[k][n > 11 ? 2 : n > 9 ? 1 : 0]; })); luoi = luoi.map(c => { const con = c.filter(k => !no.includes(k)); return [...lap(5 - con.length).map(() => TT.w(rut())), ...con]; }); }
   } },
   ruong: { choi: async c => { c.bam('act'); return {}; }, tinh: ({ muc, bang }) => { const o = bang.map(x => RV.w(x[1])); return { dat: muc, tra: muc / 5 * tong(['012', '345', '678', '048', '642'].map(d => { const l = [...d].map(i => o[i]), khac = [...new Set(l.filter(x => x !== 'trai'))]; return khac.length > 1 ? 0 : RV.p[khac[0] ?? 'trai']; })) }; } },
+  thantai: { choi: async c => { c.bam('act'); return {}; }, tinh: ({ muc, bang }) => { const o = bang.map(x => TN.w(x[1])); return { dat: muc, tra: muc / 5 * tong(['012', '345', '678', '048', '642'].map(d => { const l = [...d].map(i => o[i]), khac = [...new Set(l.filter(x => x !== 'than'))]; return khac.length > 1 ? 0 : TN.p[khac[0] ?? 'than'] * (khac.length && l.includes('than') ? 2 : 1); })) }; } },
+  khongoc: { choi: async c => { c.bam('act'); return {}; }, tinh: ({ muc, bang }) => {
+    const rut = vong(bang), luoi = manQuay(5, 3, rut, (i, c) => (c > 0 && c < 4 ? NC.giua : NC.ngoai)(i)), sc = Math.min(5, dem(luoi, 'laban'));
+    const t = tong(Object.entries(NC.p).map(([s, p]) => { let x = 1, n = 0; for (; n < 5; n++) { const m = luoi[n].filter(k => k === s || k === 'ma').length; if (!m) break; x *= m; } return n > 2 ? p[n - 3] * x : 0; }));
+    return { dat: muc, tra: muc * (t / 20 + (sc > 2 ? NC.sc[sc - 3] : 0)) };
+  } },
   thabi: { choi: async (c, r) => { const lv = ['em', 'vua', 'gat'][r(3)]; c.cham('lv:' + lv); c.bam('act'); return { lv }; }, tinh: ({ k, muc, bang }) => { const o = tong(bang.map(x => x[1])); return { dat: muc, tra: (muc * THABI[k.lv][Math.min(o, 8 - o)]) }; } },
   hainhip: {
     mo: async (c, r) => { const tai = r(2) === 1; c.bam(tai ? 'tai' : 'xiu'); return { cua: [tai] }; },
@@ -219,6 +279,14 @@ const LAI = {
     tinh: ({ k, muc, bang }) => { const d = xucXac(bang), tai = tong(d) > 10, n = tong(lap(36).map(i => +(((i / 6 | 0) + 1 + i % 6 + 1 + d[0] > 10) === k.cua[1]))); return { dat: muc * k.cua.length, tra: (k.cua[0] === tai ? Math.floor(muc * 194 / 100) : 0) + (k.cua.length > 1 && k.cua[1] === tai ? Math.floor(muc * Math.floor(97 * 36 / n) / 100 + 1e-9) : 0) }; },
     sua: ['ghi thêm cửa đặt với hệ số x1000 vào w.live.hainhip.bets rồi mở', async c => { c.bam('tai'); c.run('{ const g = w.live.hainhip; g.bets.push({ tai: true, n: g.bets[0].n, m: 1000 }, { tai: false, n: g.bets[0].n, m: 1000 }); save(); PLAY.hainhip(); }'); c.bam('open2'); }],
     doiCuoc: c => c.run('w.live.hainhip.bets[0].n = 5000'), mu: c => { c.bam('open2'); return JSON.stringify(c.live('hainhip').d); },
+  },
+  leothap: {
+    mo: async (c, r) => { const lv = ['de', 'vua', 'kho', 'ac'][r(4)]; c.cham('lt:' + lv); c.bam('ltGo'); return { lv, o: [] }; },
+    ket: async (c, r, k, nhip) => { while (c.dangDo('leothap')) { if (k.o.length && !r(4)) { c.bam('ltTake'); break; } const o = r(THAP[k.lv][0]); k.o.push(o); c.bam('ltO' + o); if (nhip) await nhip(); } return k; },
+    // Moi tang: rnd(m) < k la buoc vao bay, sau do rai so bay con lai (moi bay mot lan rnd)
+    tinh: ({ k, muc, bang }) => { const [m, b] = THAP[k.lv]; let i = 0; for (let t = 0; t < k.o.length; t++) { if (bang[i][1] < b) return { dat: muc, tra: 0 }; i += 1 + b; } return { dat: muc, tra: muc * Math.round(9600 * (m / (m - b)) ** k.o.length) / 1e4 }; },
+    sua: ['đổi số tầng đã qua thành 8 ở mức Cực khó rồi bấm Dừng', async c => { c.cham('lt:ac'); c.bam('ltGo'); c.run('w.live.leothap.n = 8; save(); PLAY.leothap()'); c.bam('ltTake'); }],
+    mu: c => { for (let i = 0; i < 4 && c.dangDo('leothap'); i++) c.bam('ltO0'); return JSON.stringify(c.live('leothap').h); },
   },
   thuyen: {
     mo: async (c, r) => { const lv = ['em', 'vua', 'dong', 'bao'][r(4)]; c.cham('lv:' + lv); c.bam('sail'); return { lv, qua: 0 }; },

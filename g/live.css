@@ -10,7 +10,7 @@
 .lvc:after{content:'';position:absolute;inset:48% 0 0;z-index:-1;background:linear-gradient(#0000,#0d0705 62%)}
 .lvc-vat{z-index:0;height:auto;filter:drop-shadow(0 4px 6px #000)}
 .lvc-vat.v-longho{width:87%;left:6%;top:38%}.lvc-vat.v-baccarat{width:102%;left:-4%;top:26%}.lvc-vat.v-roulette{width:69%;left:-6%;top:42%}.lvc-vat.v-sicbo{width:151%;left:-40%;top:4%}.lvc-vat.v-xocdia{width:85%;left:-19%;top:42%}
-.lvc b{position:absolute;inset:auto 0 23px;font:700 17px/1.2 Georgia,'Noto Serif','Times New Roman',serif;color:#f6dca0;text-shadow:0 2px 3px #000}
+.lvc b{position:absolute;inset:auto 0 23px;font:700 17px/1.2 'Noto Serif','Times New Roman',serif;color:#f6dca0;text-shadow:0 2px 3px #000}
 .lvc small{position:absolute;inset:auto 0 6px;font-size:11.5px;line-height:1.3;color:#e8dcc4}
 .lv-giu{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;padding:8px 12px;border-radius:12px;border:1px solid #d9b36a;background:#170d08e8}
 .lv-giu b{color:#f6dca0}.lv-giu .go{padding:6px 14px;font-size:15px;flex:none}
@@ -24,7 +24,7 @@ dialog.g-live[open] #body{max-width:none;height:100%}
 .lvr button{touch-action:manipulation}
 .lvr p{margin:0}
 .lv-tren{position:absolute;z-index:6;inset:0 0 auto;display:flex;align-items:center;gap:8px;padding:max(6px,env(safe-area-inset-top)) 50px 6px 12px;background:linear-gradient(#000c,#0000)}
-.lv-tren h2{margin:0;background:none;filter:none;color:var(--vs);font:700 20px/34px Georgia,'Noto Serif','Times New Roman',serif;white-space:nowrap}
+.lv-tren h2{margin:0;background:none;filter:none;color:var(--vs);font:700 20px/34px 'Noto Serif','Times New Roman',serif;white-space:nowrap}
 .lv-hinh{margin-right:auto;font-size:11.5px;line-height:20px;padding:0 8px;border-radius:10px;border:1px solid #d9b36a77;color:#e9d6ac;white-space:nowrap}
 .lv-luat summary{list-style:none;cursor:pointer;padding:0 11px;border-radius:17px;border:1px solid #d9b36a77;background:#000a;font-size:13px;font-weight:700;line-height:32px}
 .lv-luat summary::-webkit-details-marker{display:none}
@@ -54,7 +54,7 @@ dialog.g-live[open] #body{max-width:none;height:100%}
 
 /* La bai */
 .lvt{position:relative;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
-.lvt>b{font:700 13px/18px Georgia,'Noto Serif',serif;padding:0 12px;border-radius:9px;color:#fff;background:#a71d2ad9}.lvt.lam>b{background:#17509dd9}
+.lvt>b{font:700 13px/18px 'Noto Serif',serif;padding:0 12px;border-radius:9px;color:#fff;background:#a71d2ad9}.lvt.lam>b{background:#17509dd9}
 .lvt>div{position:relative;display:flex;align-items:center;gap:4px;height:min(74%,150px)}
 .lvl{position:relative;height:100%;max-height:calc(var(--rong,30cqw)*88/63);aspect-ratio:63/88;animation:lvChia .42s var(--tc) cubic-bezier(.2,.7,.3,1) both;filter:drop-shadow(0 4px 5px #0008)}
 .lvl.trong{animation:none;filter:none;border:1.5px dashed #f6dca055;border-radius:8px}
@@ -132,9 +132,9 @@ dialog.g-live[open] #body{max-width:none;height:100%}
 .lvo-ban{position:absolute;left:5px;bottom:2px;font-style:normal;font-size:10.5px;font-weight:700;color:#d8ccb4;pointer-events:none}
 .lvo-ban:not(:empty):before{content:'Σ '}
 .lvb-ba{display:grid;grid-template-columns:1.25fr 1fr 1.25fr;gap:8px;padding-top:6px}
-.lvb-ba .lvo{height:92px}.lvb-ba .lvo-t{font:700 27px/1.15 Georgia,'Noto Serif','Times New Roman',serif}
+.lvb-ba .lvo{height:92px}.lvb-ba .lvo-t{font:700 27px/1.15 'Noto Serif','Times New Roman',serif}
 .lvb-xd{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;padding-top:6px}
-.lvb-xd .lvo{height:56px}.lvb-xd .to{grid-column:span 2;height:66px}.lvb-xd .to .lvo-t{font:700 25px/1.1 Georgia,'Noto Serif',serif}
+.lvb-xd .lvo{height:56px}.lvb-xd .to{grid-column:span 2;height:66px}.lvb-xd .to .lvo-t{font:700 25px/1.1 'Noto Serif',serif}
 .lvd{display:flex;gap:3px;margin-bottom:4px}.lvd i{width:13px;height:13px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#cfc8b8)}.lvd .r{background:radial-gradient(circle at 35% 30%,#ff9a92,#c01522)}
 .lvb-ro{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:minmax(34px,auto);gap:3px;padding-top:6px}
 .lvb-ro .lvo{grid-area:var(--v);min-height:0;border-radius:5px;font-size:16px}.lvb-ro .ng{font-size:13px}
@@ -167,7 +167,7 @@ dialog.g-live[open] #body{max-width:none;height:100%}
 /* Mang chip vao ban */
 .lv-nap{position:absolute;z-index:8;left:50%;top:50%;translate:-50% -50%;width:min(92vw,400px);max-height:92%;overflow:auto;padding:16px;border-radius:16px;border:1px solid var(--v);background:#140c08fa;box-shadow:0 0 0 100vmax #000a,0 20px 50px #000}
 .lv-nap[hidden]{display:none}
-.lv-nap h3{font:700 21px/1.3 Georgia,'Noto Serif',serif;color:var(--vs)}
+.lv-nap h3{font:700 21px/1.3 'Noto Serif',serif;color:var(--vs)}
 .lv-nap p b{color:var(--vs)}
 .lv-muc{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:10px 0}.lv-muc button{height:42px;font-size:15px}
 .lv-nap label{display:block;text-align:left;font-size:13px}

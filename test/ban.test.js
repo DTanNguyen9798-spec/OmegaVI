@@ -155,3 +155,13 @@ test('vẽ được ô sảnh', () => {
   // Ô sảnh không có CSS ẩn nét mặt nên chỉ được vẽ một nét mặt
   assert.ok(!/bn-(joy|tear)/.test(g.run('ART.longho()')));
 });
+
+test('baccarat hiển thị: lá thứ ba nằm ngang, điểm hai lá đầu hiện trước, bên thắng và thua có lớp riêng', () => {
+  const ba = g.run(`bnTay([[[2,0],.1,1],[[2,1],.7,2],[[4,0],5,5.5]], 8, 'trai', 'thang')`);
+  assert.match(ba, /bn-tay bn-trai bn-thang/);
+  assert.equal(ba.match(/bn-ngang/g).length, 1);
+  assert.match(ba, /class="bn-truoc">4<\/i><i class="bn-sau">8</);
+  assert.match(ba, /<output style="--tl:2s;--t3:5.5s">/);
+  const hai = g.run(`bnTay([[[9,0],.1,1],[[13,1],.7,2]], 9, 'phai', 'thua')`);
+  assert.ok(/bn-thua/.test(hai) && !/bn-ngang|bn-truoc|--t3/.test(hai));
+});

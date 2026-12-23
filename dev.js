@@ -4,7 +4,7 @@
 //   node dev.js --help   cac lenh
 // Du lieu rieng o data/dev/ (doi bang bien DEV_DATA). server.js khong mo du lieu nay, dev.js khong mo du lieu that.
 const fs = require('node:fs'), path = require('node:path'), vm = require('node:vm'), crypto = require('node:crypto');
-const { create, openDb, docNghi, blank, cleanName, Err, GAMES } = require('./server.js');
+const { create, setAdmin, hoiMatKhau, openDb, docNghi, blank, cleanName, Err, GAMES } = require('./server.js');
 const MAX = Number.MAX_SAFE_INTEGER, TOI_DA = 1e15, CAP = 100000;
 const LOOP = ['localhost', '127.0.0.1', '[::1]'];
 const LOAI = { chip: ['chip', 'chip'], diem: ['free', 'điểm'] }; // diem: phan diem thuong, khong dung toi diem PAID hay LOCKED
@@ -199,6 +199,7 @@ function taoDev({ dir = thuMuc(), captcha = false, ...o } = {}) { hangRao(); con
 const GIUP = `Công cụ Dev của OmegaVI, chỉ chạy trên máy này. Dữ liệu riêng ở data/dev/.
 
 node dev.js                                  Mở sảnh và trang Dev (http://localhost:8130/dev, đổi cổng bằng biến PORT)
+node dev.js tao-admin <tên>                 Tạo hoặc đặt lại mật khẩu quản trị của bản Dev (mật khẩu được hỏi sau)
 
 Tài khoản thử
   accounts seed <n>                          Tạo tài khoản thu_001 đến thu_n (tối đa 500), mỗi tài khoản 100.000 chip.
@@ -268,6 +269,13 @@ async function main(args) {
   if (['--help', '-h', 'help'].includes(args[0])) return console.log(GIUP);
   hangRao();
   if (args[0] === 'angian') return require('./dev/angian.js').lenh(args.slice(1), t => console.log(t));
+  if (args[0] === 'tao-admin') {
+    if (args.length !== 2) bad('Dùng: node dev.js tao-admin <tên>. Mật khẩu sẽ được hỏi sau, đừng ghi vào dòng lệnh.');
+    cleanName(args[1]);
+    const pass = await hoiMatKhau(), s = openDb(thuMuc(), true);
+    try { console.log(await setAdmin(s, args[1], pass) ? 'Đã tạo tài khoản quản trị Dev.' : 'Đã đặt lại mật khẩu và đăng xuất các phiên cũ.'); } finally { s.db.close(); }
+    return;
+  }
   if (args.length) {
     const s = openDb(thuMuc(), true);
     try { lenh(args, congCu(s), t => console.log(t)); } finally { s.db.close(); }

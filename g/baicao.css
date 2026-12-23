@@ -1,0 +1,40 @@
+/* Bai Cao: ban ni xanh vien go, khung dong theo phong cach ban choi */
+dialog.g-baicao{width:min(94vw,540px);padding:12px 14px;border:2px solid #c99a4e;background:radial-gradient(ellipse 90% 60% at 50% 30%,#3a1418,#150608 70%,#0a0504)}
+@media(min-width:760px){dialog.g-baicao{margin-inline:auto}}
+.g-baicao h2{color:#f6d58d}
+.g-baicao #body>h2+p b{color:#ffdf94;font-variant-numeric:tabular-nums}
+.g-baicao .bc-ban{--w:clamp(46px,min(19vw,10dvh),96px);position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;margin:4px 0;padding:10px 8px;border-radius:44px;border:6px solid #4a2410;background:radial-gradient(ellipse at 50% 45%,#137a55,#07452f 60%,#032418);box-shadow:0 0 0 2px #e9bd6a,inset 0 0 0 2px #e9bd6a88,inset 0 8px 24px #000a,0 12px 22px #000a;perspective:700px}
+.g-baicao .bc-ben{display:flex;flex-direction:column;align-items:center;gap:13px}
+.g-baicao .bc-ben>.diem{position:relative;z-index:2}
+.g-baicao .bc-ban .diem{font-size:14px;color:#ffdf94;background:#0a0504d0;box-shadow:0 0 0 1px #c99a4e}
+.g-baicao .hang{min-height:0;padding:0;gap:6px}
+.g-baicao .hang .la{width:var(--w);margin:0}
+.g-baicao .la>span{position:relative;aspect-ratio:63/88}
+.g-baicao .la .bn-la,.g-baicao .la .pc{display:block;width:100%;height:100%;border-radius:8%/6%;backface-visibility:hidden;box-shadow:inset 0 0 0 1px #0002,0 5px 10px #000a}
+.g-baicao .bc-lung{display:block;width:100%;height:100%;border-radius:8%/6%;background:url(../assets/generated/longho/lop/lung.webp) 50%/100% 100%;backface-visibility:hidden;box-shadow:0 5px 10px #000a}
+.g-baicao .la>span>b.bc-lung{position:absolute;inset:0}
+.g-baicao .la.up>span{transform:rotateY(180deg)}
+.g-baicao .bc-giua{position:relative;margin:0;min-height:26px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;letter-spacing:1px;color:#e9bd6acc}
+.g-baicao .bc-giua .coc{position:static;margin:0;display:flex;align-items:center;gap:6px;width:auto}
+.g-baicao .bc-giua .coc img{width:30px;margin:0}
+.g-baicao .bc-giua .coc b{margin:0;min-width:0}
+.g-baicao .hopbai{right:8px;top:calc(50% - 33px);scale:.62}
+.g-baicao .msg{margin:6px 0;font-size:16px;color:#ffdc93}
+.g-baicao .chips{margin:10px 0}
+.g-baicao #deal{display:block;min-width:220px;min-height:48px;margin:0 auto;color:#2a1503;border-radius:12px;background:linear-gradient(#f0d494,#cf9a45 46%,#a56e22 54%,#c8923e)}
+.g-baicao .bc-bang{display:flex;gap:6px;margin:10px 0 4px}
+.g-baicao .bc-bang span{flex:1;display:flex;flex-direction:column;justify-content:center;padding:4px 6px;border-radius:10px;font-size:13px;line-height:1.3;background:#0a0504c0;box-shadow:inset 0 0 0 1px #c99a4e66}
+.g-baicao .bc-bang b{color:#ffdf94;font-size:16px}
+.g-baicao .rule{margin:4px 0;font-size:13px}
+@media(max-width:400px){.g-baicao h2{font-size:21px;margin-bottom:2px}.g-baicao .chips{gap:6px;margin:8px 0}.g-baicao .chips button{width:48px;height:48px;font-size:14px}}
+@media(max-height:500px) and (orientation:landscape) and (min-width:600px){
+  dialog.g-baicao{width:min(96vw,800px);padding:8px 12px}
+  #dlg.g-baicao #body{display:grid;grid-template-columns:auto minmax(0,1fr);grid-auto-rows:min-content;column-gap:14px;align-content:start}
+  #dlg.g-baicao #body>*{grid-column:2;min-width:0}
+  #dlg.g-baicao #body>.bc-ban{--w:clamp(46px,17dvh,76px);grid-column:1;grid-row:1/span 12;align-self:start;margin:36px 0 0;padding:4px 22px;gap:2px;min-width:270px}
+  .g-baicao .bc-ben{gap:4px}
+  .g-baicao h2{font-size:21px;margin:0 40px 2px}
+  .g-baicao #body>p{margin:2px 0}
+  .g-baicao .chips{margin:12px 0 10px;gap:8px}
+  .g-baicao .chips button{width:46px;height:46px;font-size:14px}
+}

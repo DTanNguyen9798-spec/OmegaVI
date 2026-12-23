@@ -64,7 +64,7 @@ const hdDongXu = () => hdTranh('xu', 96, (c, r) => {
   const kim = (a, b) => { const g = c.createLinearGradient(a, a, b, b); [[0, '#fff4c2'], [.22, '#e8b13c'], [.45, '#8a5410'], [.6, '#ffe08a'], [.8, '#b87a1c'], [1, '#4a2806']].forEach(x => g.addColorStop(...x)); return g; };
   const tron = (k, f) => { c.fillStyle = f; c.beginPath(); c.arc(r, r, k, 0, 7); c.fill(); };
   tron(47, '#3a1e04'); tron(45, kim(8, 88)); tron(37, '#5a340a'); tron(35.5, kim(86, 12));
-  c.font = '700 44px Georgia,serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+  c.font = '700 44px serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
   c.fillStyle = '#fff0b8'; c.fillText('Ω', r - 1, r + 1); c.fillStyle = '#5a340a'; c.fillText('Ω', r + 1.5, r + 3.5); c.fillStyle = '#d09a34'; c.fillText('Ω', r, r + 2);
 });
 function hdTaoMan(cha, lop = 'hd', giu = false) {
@@ -318,7 +318,7 @@ PLAY.poker = (h = null, msg = 'Chọn mức rồi chia bài', hit = -1) => {
 function pkDien(h, c, bet, back) {
   const k = pkRank(c);
   PLAY.poker(c, `${k < 0 ? 'Không có bộ' : PK[k][0]}. ${outcome(back - bet)}`, k);
-  hdDien(1420, 'hd-pk', back - bet, bet, () => { if (back > bet) { document.querySelectorAll('.pk-la.len').forEach((e, i) => { hdNo(e, { n: 7, luc: 60, cho: i * 60, vong: false }); hdKim(e, i * 90); }); hdChip('.table.hand', HD_VI, { n: 8 }); window.pkMung?.(k); } });
+  hdDien(1420, 'hd-pk', back - bet, bet, () => { if (back > bet) { document.querySelectorAll('.pk-la.len').forEach((e, i) => { hdNo(e, { n: 7, luc: 60, cho: i * 60, vong: false }); hdKim(e, i * 90); }); hdChip('.table.hand', HD_VI, { n: 8 }); window.pkMung?.(k, c); } });
   // Cuon 5 cot roi dung lan luot (g/poker.js); ket qua da chot o tren
   window.pkCuon?.(h);
 }

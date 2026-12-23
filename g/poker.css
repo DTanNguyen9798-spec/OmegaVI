@@ -89,3 +89,8 @@
   .g-poker #body>h2+p,.g-poker #body>.msg{margin:2px 0}
   .g-poker #deal{margin-bottom:6px}
 }
+/* dien thoai hep: bang he so khong tran ngang */
+@media(max-width:420px){.g-poker .pays{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.g-poker .pays span{padding:0 2px;gap:2px;font-size:11.5px}.g-poker .pays small{font-size:9px}.g-poker .pays b{min-width:3em}}
+@media(min-width:760px){dialog.g-poker{margin-inline:auto}}
+/* xoay ngang: bang he so thap lai cho chip va nut Chia bai khong de nhau */
+@media(max-height:400px) and (orientation:landscape){#dlg.g-poker .pays{line-height:1.2;margin:2px 0;font-size:12px}#dlg.g-poker .pays small{font-size:9px}#dlg.g-poker .chips{margin:4px 0}#dlg.g-poker .msg{margin:0;font-size:12px}#dlg.g-poker #deal{padding:6px 24px;font-size:17px;margin:2px 0 6px}}

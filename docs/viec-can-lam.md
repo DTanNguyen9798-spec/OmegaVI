@@ -63,6 +63,12 @@ Mục tiêu: khách vào nhanh, chơi không khựng, không mất chip. Làm th
 - [ ] **Cài đặt tài khoản**: đổi mật khẩu, ảnh đại diện, lịch sử.
 - [x] **Gộp Casino Live và chống ăn gian** (`live.js`, `soi.js`, `docs/chong-an-gian.md`). Báo cáo quản trị đã cộng chip ở bàn, cược treo và ván đã chốt của Casino Live.
 
+## Cá bắn và nổ hũ trong quản trị (23/12/2026, nhánh `viec-tileca`)
+Xong: tỉ lệ chết từng con ở 5 trò bắn cá và hũ cho từng trò (khóa `ca:<trò>:<cá>`, `hu:<trò>` trong `cfg.tile`, logic ở `g/tile.js`, `test/them.test.js`). Còn thiếu:
+- Hũ chưa rút ở kết quả do máy chủ tính: Tài Xỉu khi đăng nhập ở DEV (`choi.js`, `dev/choi.js`) và các bàn Casino Live (`live.js`).
+- Hũ đang rút ở trình duyệt như mọi trò khác; khi chuyển kết quả lên máy chủ thì chuyển cả hũ, và phát thông báo nổ hũ cho mọi người (nay chỉ người trúng thấy).
+- Xì Dách, Tiến Lên, Phỏm không có tỉ lệ cố định: mức gốc dùng để chặn hũ là ước tính 98%, 95%, 95%.
+
 ## Làm sau
 - Dựng lại 12 bộ symbol và nhân vật theo thứ tự trong `danh-gia-giao-dien.md`; bỏ mắt to, thú bông, tên "Khỉ Tí", "Mèo Mun".
 - Trò mới theo `tro-moi.md`.

@@ -61,6 +61,16 @@ test('tep tinh: nen, 304 va bo nho dem', async t => {
   assert.match((await raw('GET', '/api/state')).headers['cache-control'], /no-store/);
 });
 
+test('moi anh trong cac thu muc lop/ deu phuc vu duoc', async t => {
+  const { raw } = await boot(t), thu = path.join(__dirname, '../assets/generated');
+  const anh = fs.readdirSync(thu).filter(d => fs.existsSync(path.join(thu, d, 'lop'))).flatMap(d => fs.readdirSync(path.join(thu, d, 'lop')).filter(f => f.endsWith('.webp')).map(f => `/assets/generated/${d}/lop/${f}`));
+  assert.ok(anh.some(p => p.endsWith('/nut_cao.webp')));
+  for (const p of anh) assert.equal((await raw('HEAD', p)).status, 200, p);
+  // Cho '_' o ten tep khong mo them duong dan nao khac
+  for (const p of ['/assets/generated/caothap/lop/../lop/nut_cao.webp', '/assets/generated/caothap/lop/..webp', '/assets/generated/caothap/lop/..%2fnut_cao.webp', '/assets/generated/caothap/lop/nut_cao.png', '/assets/generated/caothap/lop/nut_cao.webp/x'])
+    assert.equal((await raw('GET', p)).status, 404, p);
+});
+
 test('dang ky, dang nhap, dang xuat, cookie va phien', async t => {
   const { app, client, player } = await boot(t);
   const a = await player('Lan_1');
@@ -129,7 +139,7 @@ test('ban luu: phien ban, dung nguoi, dung hinh dang', async t => {
   const l = await Promise.all([1, 2, 3, 4].map(() => a.put('save', { uid: a.uid, ver: a.ver, w })));
   assert.deepEqual(l.map(r => r.status).sort(), [200, 409, 409, 409]);
   const no = l.find(r => r.status === 409).json; assert.equal(no.ver, 2); assert.equal(no.w.chip, 900);
-  assert.deepEqual([no.w.day, no.w.streak, no.w.claims], [today, 3, { chao: today }], 'may chu giu diem danh va qua');
+  assert.deepEqual([no.w.day, no.w.streak, no.w.claims], [today, 1, { chao: today }], 'may chu giu diem danh va qua; chuoi khach tu khai chi tinh 1 ngay');
   assert.deepEqual(app.q('SELECT * FROM plays ORDER BY game').all().map(x => [x.game, x.n]), [['baucua', 2], ['taixiu', 1]]);
   const o = await b.put('save', { uid: a.uid, ver: 1, w }); assert.equal(o.status, 409); assert.ok(o.json.other && !o.json.w);
   const deep = '['.repeat(20000) + ']'.repeat(20000);
@@ -160,7 +170,7 @@ test('khuyen mai: khong lo ma, moi nguoi mot lan ke ca song song', async t => {
     assert.equal(ok.length, 1, u + (b.id ?? '')); p.ver = ok[0].json.ver;
     assert.equal((await p.post(u, { ...at(), ...b })).status, 400, 'nhan lai');
   }
-  const s = (await p.get('state')).json; assert.equal(s.w.chip, 550); assert.equal(s.w.free, 100); assert.equal(s.w.spins, 1); assert.equal(s.w.streak, 1);
+  const s = (await p.get('state')).json; assert.equal(s.w.chip, 550); assert.equal(s.w.free, 1000); assert.equal(s.w.spins, 1); assert.equal(s.w.streak, 1);
   await p.put('save', { ...at(), w: { ...s.w, claims: {}, day: '' } }); p.ver++;
   assert.equal((await p.post('claim', { ...at(), id: 'chao' })).status, 400, 'xoa claims o may khach khong nhan lai duoc');
   assert.equal((await p.post('checkin', at())).status, 400);

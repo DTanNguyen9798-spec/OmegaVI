@@ -1,6 +1,11 @@
 /* Quay hinh: denlong, trungthu */
 :is(.g-denlong,.g-trungthu) .sl-bal{display:flex;justify-content:center;gap:8px 22px;flex-wrap:wrap;font-weight:700}
+:is(.g-denlong,.g-trungthu) .sl-bal{align-items:center}
 :is(.g-denlong,.g-trungthu) .sl-bal b{color:var(--gold);font-size:18px}
+/* So thang cong don */
+:is(.g-denlong,.g-trungthu) .sl-tong{padding:0 14px;border-radius:20px;border:2px solid var(--line);background:#1a0745}
+:is(.g-denlong,.g-trungthu) .sl-tong b{display:inline-block;min-width:2ch;font-size:24px;line-height:1.15;vertical-align:-2px;font-variant-numeric:tabular-nums}
+:is(.g-denlong,.g-trungthu) .sl-tong:has(.co){border-color:#ffd23e;box-shadow:0 0 12px #ffab2e99;background:#4a1f05}
 :is(.g-denlong,.g-trungthu) .sl-board{position:relative;margin:8px auto 4px;width:100%}
 dialog.g-denlong{width:min(94vw,640px)}
 dialog.g-trungthu{width:min(94vw,620px)}
@@ -19,8 +24,12 @@ dialog.g-trungthu .sl-board{max-width:max(300px,calc((100dvh - 350px)*1.18))}
 
 /* Nhan tren khung */
 :is(.g-denlong,.g-trungthu) .sl-tag{display:flex;justify-content:center;align-items:center;gap:6px;width:max-content;max-width:100%;margin:0 auto 6px;padding:1px 14px;border-radius:20px;background:#1a0745;border:2px solid #ffc62e;font-weight:800;font-size:14px;color:var(--gold)}
-.g-trungthu .sl-mults i{font-style:normal;min-width:36px;border-radius:14px;color:#b8a0e8;transition:transform .2s}
-.g-trungthu .sl-mults i.on{background:var(--metal);color:var(--ink);transform:scale(1.18)}
+.g-trungthu .sl-mults{gap:8px;padding:2px 12px}
+.g-trungthu .sl-mults i{font-style:normal;text-align:center;min-width:36px;border-radius:14px;border:2px solid transparent;color:#8c78bc;transition:transform .2s}
+.g-trungthu .sl-mults i.qua{color:#e9b04a}
+.g-trungthu .sl-mults i.ke{border:2px dashed #ffe08a;color:#fff3c8}
+.g-trungthu .sl-mults i.on{position:relative;z-index:1;background:var(--metal);color:var(--ink);transform:scale(1.35);box-shadow:0 0 12px #ffd23e;animation:sl-nac .35s ease-out}
+@keyframes sl-nac{50%{transform:scale(1.65)}}
 
 /* Cot quay: keo dan hinh cho giong mo, khong dung bo loc */
 :is(.g-denlong,.g-trungthu) .sl-strip{position:absolute;inset:0 0 auto;display:flex;flex-direction:column;gap:4px;will-change:transform;animation:sl-run .24s linear infinite}
@@ -41,6 +50,10 @@ dialog.g-trungthu .sl-board{max-width:max(300px,calc((100dvh - 350px)*1.18))}
 :is(.g-denlong,.g-trungthu) .sl-c.dim{opacity:.38}
 :is(.g-denlong,.g-trungthu) .sl-c.hit .sl-i>rect,:is(.g-denlong,.g-trungthu) .sl-c.got .sl-i>rect{stroke:#ffe08a;stroke-width:6}
 :is(.g-denlong,.g-trungthu) .sl-c.got{filter:drop-shadow(0 0 7px #ffab2e)}
+/* O trung loe sang truoc khi no */
+:is(.g-denlong,.g-trungthu) .sl-grid .sl-c:is(.got,.hit){animation:sl-sang .45s ease-out}
+@keyframes sl-sang{35%{filter:brightness(1.9) drop-shadow(0 0 10px #fff3a0);transform:scale(1.07)}}
+@media (prefers-reduced-motion:reduce){:is(.g-denlong,.g-trungthu) .sl-grid .sl-c:is(.got,.hit),.g-trungthu .sl-mults i.on{animation:none}}
 
 /* Hinh trong luoi chi cu dong khi trung, cho nhe may */
 :is(.g-denlong,.g-trungthu) :is(.sl-grid,.sl-pays) .sl-i *{animation:none}
@@ -118,6 +131,8 @@ dialog.g-trungthu .sl-board{max-width:max(300px,calc((100dvh - 350px)*1.18))}
 :is(.g-denlong,.g-trungthu) .sl-big strong{font:400 clamp(36px,11vw,62px)/1.3 'Paytone One','Baloo 2',sans-serif;text-transform:uppercase;color:var(--gold);text-shadow:0 0 28px #ff8a1f,0 3px 8px #000;filter:none}
 :is(.g-denlong,.g-trungthu) .sl-big b{font:400 clamp(44px,14vw,80px)/1.2 'Paytone One','Baloo 2',sans-serif;color:#fff3c8;text-shadow:0 0 26px #ff9d1f,0 4px 10px #000;font-variant-numeric:tabular-nums}
 :is(.g-denlong,.g-trungthu) .sl-big small{color:#e2d2ff;font-size:14px}
+/* Man ngang thap: thu nho de nhan vat khong bi cat dau */
+@media (max-height:500px){:is(.g-denlong,.g-trungthu) .sl-hero{width:34vh}:is(.g-denlong,.g-trungthu) .sl-big strong{font-size:12vh;line-height:1.2}:is(.g-denlong,.g-trungthu) .sl-big b{font-size:17vh}}
 
 /* Nut */
 :is(.g-denlong,.g-trungthu) .chips{margin:12px 0}
@@ -131,11 +146,13 @@ dialog.g-trungthu .sl-board{max-width:max(300px,calc((100dvh - 350px)*1.18))}
 /* Bang tra thuong */
 :is(.g-denlong,.g-trungthu) .sl-help{margin-top:14px}
 :is(.g-denlong,.g-trungthu) .sl-help summary{min-height:40px;padding:8px;border-radius:14px;border:2px solid var(--line);background:#1a0745;font-weight:800;cursor:pointer}
-:is(.g-denlong,.g-trungthu) .sl-pays{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px;margin:8px 0}
-:is(.g-denlong,.g-trungthu) .sl-pays div{display:flex;align-items:center;gap:6px;padding:4px;border-radius:12px;background:#1a074599;text-align:left;min-width:0}
-:is(.g-denlong,.g-trungthu) .sl-pays .sl-i{width:44px;height:44px;flex:none}
-:is(.g-denlong,.g-trungthu) .sl-pays em{display:block;font-style:normal;font-size:12px;line-height:1.2}
-:is(.g-denlong,.g-trungthu) .sl-pays b{color:var(--gold);font-size:13px;white-space:nowrap}
+:is(.g-denlong,.g-trungthu) .sl-pays{display:grid;grid-template-columns:36px minmax(0,1fr) repeat(3,minmax(40px,auto));margin:8px 0;padding:0 6px;border-radius:12px;background:#1a074599;text-align:left}
+:is(.g-denlong,.g-trungthu) .sl-pays div{display:contents}
+:is(.g-denlong,.g-trungthu) .sl-pays div>*{align-self:stretch;display:flex;align-items:center;padding:3px 0 3px 6px;border-bottom:1px solid #ffffff1f}
+:is(.g-denlong,.g-trungthu) .sl-pays .sl-i{width:36px;height:auto;align-self:center;padding:3px 0;border:0}
+:is(.g-denlong,.g-trungthu) .sl-pays em{font-style:normal;font-size:12px;line-height:1.2}
+:is(.g-denlong,.g-trungthu) .sl-pays b{justify-content:flex-end;color:var(--gold);font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}
+:is(.g-denlong,.g-trungthu) .sl-head span{justify-content:flex-end;font-weight:800;font-size:12px;color:#e2d2ff}
 :is(.g-denlong,.g-trungthu) .sl-mini{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;font-size:11px}
 :is(.g-denlong,.g-trungthu) .sl-mini svg{display:block;width:100%}
 /* Dang quay: vien khung chay sang */

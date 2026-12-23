@@ -218,7 +218,7 @@ function qyOpen(id) {
   qyLast[id] ||= Array.from({ length: g.cols }, () => Array.from({ length: g.rows }, () => qyMo(g)));
   $('body').innerHTML = `<div class="qy ${g.roi ? 'qy6' : 'qy5'}"><h2>${g.name}</h2><p class="qy-bal"><span>Chip: <b id="qyChip">${fmt(w.chip)}</b></span><span>Thắng: <b id="qyWin">0</b></span></p>
     <div class="qy-bay" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-    <div class="qy-board" id="qyBoard"><div class="qy-nv" id="qyNv" aria-hidden="true"><img class="n1" src="${qySrc('nv1')}" alt="" draggable="false"><img class="n2" src="${qySrc('nv2')}" alt="" draggable="false"></div>
+    <div class="qy-board" id="qyBoard"><div class="qy-nv" id="qyNv" aria-hidden="true"><canvas data-thu="rong"></canvas></div>
       <div class="qy-tag" id="qyTag">${g.tag}</div>
       <div class="qy-frame"><div class="qy-grid">${Array.from({ length: g.cols }, (_, c) => `<div class="qy-col" id="qy-col${c}">${Array.from({ length: g.rows }, (_, r) => `<div class="qy-c" id="qy-${c}-${r}"></div>`).join('')}</div>`).join('')}</div>
       <svg class="qy-lines" id="qyLines" viewBox="0 0 500 300" preserveAspectRatio="none" aria-hidden="true"></svg></div></div>
@@ -238,7 +238,7 @@ function qyOpen(id) {
     qyAuto = 10;
     if (qyBusy) qyControls(); else qySpin();
   };
-  qyControls();
+  qyControls(); qyThu();
   onLeave = qyStop;
 }
 
@@ -274,6 +274,7 @@ async function qyDienVan(id, res, bet, tok) {
   qyControls();
   if (qyAuto) { await qyWait(still() ? 900 : net > 0 ? 1500 : 650); if (tok === qyTok && qyAuto && !qyBusy) qySpin(); }
 }
+const qyThu = () => { if (typeof thuChay === 'function') thuChay(); }; // g/thu.js: rong dong
 const qyVui = on => $('qyNv').classList.toggle('vui', on);
 const qyClear = () => { $('qyLines').innerHTML = ''; qyEls('.qy-rong').forEach(e => e.remove()); qyEls('.qy-grid .qy-c').forEach(e => e.classList.remove('got', 'hit', 'dim')); };
 // party: ca van co lai thi o trung nay sang; khong lai thi chi vien, khong an mung
@@ -286,7 +287,7 @@ function qyMarks(marks, party, lines) {
     return `<polyline points="${pts}" stroke="#2a0a3a" stroke-width="8"/><polyline points="${pts}" stroke="hsl(${(l.i * 67 + 45) % 360},100%,62%)" stroke-width="4"/>`;
   }).join('');
 }
-const qyRong = (c, r = 1) => $(`qy-col${c}`).insertAdjacentHTML('beforeend', `<div class="qy-rong" data-c="${c}" style="--r:${r}"><img src="${qySrc('rongdoc')}" alt="Rồng" draggable="false"></div>`);
+const qyRong = (c, r = 1) => (qyThu(), $(`qy-col${c}`)).insertAdjacentHTML('beforeend', `<div class="qy-rong" data-c="${c}" style="--r:${r}"><canvas data-thu="rong" data-rot="-90" data-to="1.3" role="img" aria-label="Rồng"></canvas></div>`);
 // So tren cuc vang: tu 10 nghin thi viet gon (lam tron xuong) cho vua o
 const qyVang = (l, cls = '') => l.forEach(([c, r, v]) => qyNum(qyPut(c, r, 'vang', 'giu ' + cls), v < 1e4 ? fmt(v) : gonMuc(v)));
 const qySao = s => s.sao?.forEach(([c, r, m]) => qyNum(qyCell(c, r), 'x' + m));
@@ -436,7 +437,7 @@ function qyBig(total, bet, tok) {
   return new Promise(ok => {
     const e = document.createElement('div');
     e.className = 'qy-big'; e.setAttribute('role', 'button');
-    e.innerHTML = `<div class="qy-sun"></div><img class="qy-hero" src="${qySrc('nv2')}" alt="" draggable="false"><strong>${title}</strong><b>${fmt(still() ? total : 0)}</b><small>Chạm để tiếp tục</small>`;
+    e.innerHTML = `<div class="qy-sun"></div><canvas class="qy-hero" data-thu="rong"></canvas><strong>${title}</strong><b>${fmt(still() ? total : 0)}</b><small>Chạm để tiếp tục</small>`; qyThu();
     $('dlg').append(e);
     const num = e.querySelector('b'), ms = still() ? 0 : total >= bet * 25 ? 3600 : 2400, t0 = performance.now();
     let done = !ms;

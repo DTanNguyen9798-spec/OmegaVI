@@ -2,7 +2,7 @@
 // Chay trong luong phu nen khong lam cham may chu. Moi van deu di qua chinh ma tro nguoi choi dung: cung luat, cung bang tra, cung rnd that.
 const vm = require('node:vm'), fs = require('node:fs'), path = require('node:path'), { webcrypto } = require('node:crypto');
 const { Worker, isMainThread, parentPort } = require('node:worker_threads');
-const TEP = ['config.js', '', 'art.js', 'sym.js', 'games.js', 'mini.js', 'g/tienlen.js', 'g/phom.js', 'g/slot.js', 'g/quay.js', 'g/luoi.js', 'g/bay.js', 'g/ban.js', 'g/so.js', 'g/tile.js'];
+const TEP = ['config.js', '', 'art.js', 'sym.js', 'games.js', 'mini.js', 'g/tienlen.js', 'g/phom.js', 'g/slot.js', 'g/vuontrai.js', 'g/quay.js', 'g/luoi.js', 'g/bay.js', 'g/ban.js', 'g/so.js', 'g/tile.js', 'g/thantai.js', 'g/khongoc.js', 'g/demla.js', 'g/baicao.js', 'g/vongquay.js', 'g/pokerdoi.js', 'g/leothap.js', 'g/caothe.js'];
 
 function nap() {
   const nut = new Map();
@@ -27,9 +27,12 @@ const CACH = `const MAY = (() => {
     taixiu() { PLAY.taixiu(); bam(chon(['tai', 'xiu'])); },
     baucua() { bets = { [chon(Object.keys(BC))]: stake }; PLAY.baucua(); bam('shake'); bets = {}; },
     xocdia() { xdBets = { [chon(Object.keys(XD))]: stake }; PLAY.xocdia(); bam('shake'); xdBets = {}; },
-    poker() { PLAY.poker(); bam('deal'); }, ruong() { PLAY.ruong(); bam('act'); }, thabi() { tbLv = chon(Object.keys(TB)); PLAY.thabi(); bam('act'); onLeave = null; },
+    poker() { PLAY.poker(); bam('deal'); }, thantai() { PLAY.thantai(); bam('act'); }, khongoc() { PLAY.khongoc(); bam('act'); }, ruong() { PLAY.ruong(); bam('act'); }, baicao() { PLAY.baicao(); bam('deal'); }, vongquay() { PLAY.vongquay(); bam('vqQuay'); },
+    pokerdoi: () => mo('pokerdoi', () => bam('pdChia'), g => { PLAY.pokerdoi(); pdGiu(g.c).forEach((x, i) => x && bam('pdLa' + i)); bam('pdDoi'); }), thabi() { tbLv = chon(Object.keys(TB)); PLAY.thabi(); bam('act'); onLeave = null; },
     caothap: () => mo('caothap', () => bam('start'), g => { PLAY.caothap(); if (g.n) return bam('take'); bam(g.c[0] <= 8 ? 'hi' : 'lo'); }),
     hainhip: () => mo('hainhip', () => bam('tai'), () => { PLAY.hainhip(); bam('open2'); }),
+    leothap: () => mo('leothap', () => { ltLv = chon(Object.keys(LT)); PLAY.leothap(); bam('ltGo'); }, g => { PLAY.leothap(); if (g.n >= 2) return bam('ltTake'); bam('ltO' + rnd(LT[g.lv][1])); }),
+    caothe() { PLAY.caothe(); bam('ctMua'); bam('ctMoHet'); },
     thuyen: () => mo('thuyen', () => { tvLv = chon(Object.keys(TV)); PLAY.thuyen(); bam('sail'); }, g => { PLAY.thuyen(); bam(g.n >= 2 ? 'take' : 'next'); }),
     xidach: () => mo('xidach', () => bam('deal'), g => { PLAY.xidach(); bam(score(g.me) < 16 ? 'hit' : 'stand'); }),
     dieu() { const t = Date.now(); if (!con('dieu')) dvStart(stake, chon([150, 200, 300, 500]), t); const g = w.live.dieu; dvEnd(g, dvResolve(g, g.t0 + 1e7)); },
@@ -38,14 +41,31 @@ const CACH = `const MAY = (() => {
     baccarat() { bnBets.baccarat = { [chon(['p', 'b', 't'])]: stake }; bnRound('baccarat'); }, longho() { bnBets.longho = { [chon(['d', 't', 'h'])]: stake }; bnRound('longho'); },
     sicbo() { sbBets = { [chon(Object.keys(SB))]: stake }; sbPlay(); sbBets = {}; }, keno() { knPicks = knDraw(rnd(10) + 1); knPlay(); },
     ...Object.fromEntries(GAMES.filter(g => LU_VUNG[g.id]).map(g => [g.id, () => ban(g.id)])),
-    tienlen() { if (!con('tienlen')) { if (!pay(stake)) return; w.live.tienlen = tlNew(stake, null, deck().map(tlCode)); } const g = w.live.tienlen; for (let i = 0; !g.done && i < 1000; i++) tlApply(g, g.turn, tlBot(tlView(g, g.turn))); tlSettle(g); },
+    demla() { tlKieu = TL_DEMLA; if (!con('demla')) { const coc = tlKieu.coc(); if (!coc || !pay(coc)) return; tlKieu.van(w.live.demla = tlNew(coc, null, deck().map(tlCode))); } const g = w.live.demla; for (let i = 0; !g.done && i < 1000; i++) tlApply(g, g.turn, tlBot(tlView(g, g.turn))); tlSettle(g); },
+    tienlen() { tlKieu = TL_THUONG; if (!con('tienlen')) { if (!pay(stake)) return; w.live.tienlen = tlNew(stake, null, deck().map(tlCode)); } const g = w.live.tienlen; for (let i = 0; !g.done && i < 1000; i++) tlApply(g, g.turn, tlBot(tlView(g, g.turn))); tlSettle(g); },
     phom() { if (!con('phom')) { if (!pay(stake)) return; w.live.phom = pmDeal(stake); } const g = w.live.phom; for (let i = 0; !g.done && i < 1000; i++) pmBotStep(g); if (g.done && !g.paid) { g.paid = true; settle('phom', g.bet, g.winner === 0 ? pmPrize(g.bet) : 0); } },
   };
-  // Ban ca: mot me 10 vien, vien nao cung trung mot con
-  function ban(id) { luVg = id; const muc = LU_BETS.filter(b => b <= stake).at(-1) || 1; for (let i = 0; i < 10; i++) { if (!luShoot(muc)) break; luHit(muc, chon(LU_FISH)); } luHaul(); luVg = 'luoi'; }
+  // Cach giu don gian (gan toi uu) cho may choi Poker Doi Bai
+  function pdGiu(c) {
+    const k = pkRank(c);
+    if (k >= 0 && k !== 7 && k !== 8 && k !== 6 && k !== 2) return [1, 1, 1, 1, 1];
+    const theo = f => c.map((x, i) => f(x, i) ? 1 : 0), dem = r => c.filter(x => x[0] === r).length;
+    if (k >= 0) return theo(x => dem(x[0]) > 1);
+    // bon la cung chat, bon la lien nhau ho hai dau, doi nho, roi cac la cao
+    for (let s = 0; s < 4; s++) { const g = theo(x => x[1] === s && x[0] > 9); if (g.filter(Boolean).length >= 3) return g; }
+    for (let s = 0; s < 4; s++) if (c.filter(x => x[1] === s).length === 4) return theo(x => x[1] === s);
+    if (c.some(x => dem(x[0]) > 1)) return theo(x => dem(x[0]) > 1);
+    const bac = c.map(x => x[0]).sort((a, b) => a - b);
+    for (let i = 0; i < 2; i++) if (bac[i + 3] - bac[i] === 3 && bac[i + 3] < 14) return theo(x => x[0] >= bac[i] && x[0] <= bac[i + 3]);
+    const cao = c.map((x, i) => i).filter(i => c[i][0] > 10).sort((a, b) => c[a][0] - c[b][0]).slice(0, 2);
+    return theo((x, i) => cao.includes(i));
+  }
+  // Ban ca: mot me toi da 10 vien (tong dat xap xi 10 lan muc), vien nao cung trung mot con
+  function ban(id) { luVg = id; const muc = LU_BETS.filter(b => b <= stake).at(-1) || LU_BETS[0]; for (let i = 0, n = Math.min(10, Math.max(1, Math.round(stake * 10 / muc))); i < n; i++) { if (!luShoot(muc)) break; luHit(muc, chon(luLoai())); } luHaul(); luVg = 'luoi'; }
   const quay = (id, van) => { const x = van(stake); if (!pay(stake)) return; settle(id, stake, x.total); };
   for (const id in SL_GAME) CHOI[id] = () => quay(id, SL_GAME[id].round);
   for (const id in QY) CHOI[id] = () => quay(id, QY[id].round);
+  CHOI.vuontrai = () => quay('vuontrai', VT.round);
   return {
     CHOI,
     // Choi toi da n van cho mot vi; tra lai vi moi
@@ -55,19 +75,21 @@ const CACH = `const MAY = (() => {
       return JSON.stringify(w);
     },
     // Do thu: choi den khi du van hoac het gio. dat la tong chip dat, tra la tong nhan
-    thu(id, muc, van, ms) {
-      TILE.ap({ [id]: muc }, id); w = { chip: 1e14, live: {}, log: [], prog: {}, played: 0, calm: true }; stake = 100;
+    thu(id, muc, van, ms, them) {
+      TILE.ap({ ...them, [id]: muc }, id); w = { chip: 1e14, live: {}, log: [], prog: {}, played: 0, calm: true }; stake = 100;
       const het = performance.now() + ms; let n = 0, tb = 0, m2 = 0, truoc = [0, 0];
       while (n < van && (n % 64 || performance.now() < het)) { CHOI[id](); const s = w.so[id], x = (s[1] - truoc[1]) / (s[0] - truoc[0]); truoc = [s[0], s[1]]; n++; const d = x - tb; tb += d / n; m2 += d * (x - tb); }
       return { van: n, dat: truoc[0], tra: truoc[1], ti: truoc[1] / truoc[0], sai: 1.96 * Math.sqrt(m2 / Math.max(1, n - 1) / n) };
     },
-    xem(id, muc) { TILE.ap({ [id]: muc }, id); return TILE.TRO[id].cua(); },
+    xem(id, muc, them) { TILE.ap({ ...them, [id]: muc }, id); return TILE.TRO[id].cua(); },
   };
 })();`;
 
 const VIEC = {
   bang: (run, { tile }) => run(`TILE.ap({}); TILE.ap(${JSON.stringify(tile)}); JSON.stringify({ bang: TILE.bang(), khong: TILE.KHONG, buoc: Object.keys(TILE.TRO).filter(k => TILE.TRO[k].buoc) })`),
-  xem: (run, { id, muc, van, ms }) => run(`JSON.stringify({ cua: MAY.xem(${JSON.stringify(id)}, ${muc ?? 'undefined'}), thu: MAY.thu(${JSON.stringify(id)}, ${muc ?? 'undefined'}, ${van}, ${ms}) })`),
+  xem: (run, { id, muc, van, ms, them = {} }) => run(`JSON.stringify({ cua: MAY.xem(${JSON.stringify(id)}, ${muc ?? 'undefined'}, ${JSON.stringify(them)}), thu: MAY.thu(${JSON.stringify(id)}, ${muc ?? 'undefined'}, ${van}, ${ms}, ${JSON.stringify(them)}) })`),
+  them: (run, { tile }) => run(`JSON.stringify(TILE.bangThem(${JSON.stringify(tile)}))`),
+  kiem: (run, { tile }) => run(`JSON.stringify(TILE.kiem(${JSON.stringify(tile)}))`),
   choi: (run, { tile, tro, ds, n }) => { run(`TILE.ap(${JSON.stringify(tile)})`); return JSON.stringify(ds.map(([pid, ver, w]) => [pid, ver, run(`MAY.luot(${JSON.stringify(w)}, ${JSON.stringify(tro)}, ${n})`)])); },
 };
 

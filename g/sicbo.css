@@ -1,0 +1,148 @@
+/* Sicbo va Tai Xiu Hai Nhip: khung ban dung bang Blender (nguon/sicbo_ban.py), dia va bat dung lai cua Tai Xiu. #dlg de thang luat chung o trong.css */
+
+/* dia son mai, bat up (ca hai tro) */
+#dlg:is(.g-sicbo,.g-hainhip) #body .table:has(>.cube,>.hid){border:22px solid #0000;border-radius:0;border-image:url(../assets/generated/sicbo/lop/khung.webp) 60/22px stretch;background:radial-gradient(ellipse 70% 80% at 50% 45%,#23415f,#0d1a2b 75%) padding-box;box-shadow:none;filter:drop-shadow(0 8px 10px #000a)}
+#dlg.g-hainhip #body .table:has(>.cube,>.hid){border-image-source:url(../assets/generated/hainhip/lop/khung.webp);background-image:radial-gradient(ellipse 70% 80% at 50% 45%,#5a1a24,#1c070b 78%)}
+#dlg:is(.g-sicbo,.g-hainhip) .table:has(>.cube,>.hid):before{width:calc(var(--k)*204px);height:calc(var(--k)*204px);margin:calc(var(--k)*-102px);border:0;background:url(../assets/generated/taixiu/lop/dia.webp) 50%/100% 100% no-repeat;box-shadow:0 8px 20px #000c,0 0 30px #ffb84a26}
+#dlg:is(.g-sicbo,.g-hainhip) .table:has(>.cube,>.hid):after{width:calc(var(--k)*198px);height:calc(var(--k)*198px);margin:calc(var(--k)*-99px);border-width:3px}
+#dlg.g-sicbo .sbchup{display:none}
+#dlg.g-sicbo .batup{width:calc(var(--k)*184px);height:calc(var(--k)*184px);margin:calc(var(--k)*-92px);background:url(../assets/generated/taixiu/lop/bat.webp) 50%/100% 100% no-repeat;box-shadow:0 16px 24px #000d}
+#dlg.g-sicbo .up .batup{opacity:1}
+/* dai cong bo: "14 · Tai" */
+#dlg:is(.g-sicbo,.g-hainhip) .table .tong{left:50%;top:auto;bottom:-14px;translate:-50% 0;z-index:6;white-space:nowrap;padding:0 20px;font-size:24px;line-height:36px;border:2px solid #e9bd6a;border-radius:22px;color:#ffe9b0;background:linear-gradient(#a81c28,#50070f);box-shadow:0 0 22px #ffae3a99,0 4px 10px #000b}
+#dlg:is(.g-sicbo,.g-hainhip) .table .tong:after{content:' · ' attr(data-cua)}
+#dlg:is(.g-sicbo,.g-hainhip) .busy .tong{visibility:hidden}
+
+/* ===== Sicbo: ban ni, o bang ma, hinh xuc xac tren o ===== */
+#dlg.g-sicbo .sbpanel{border:14px solid #0000;border-radius:0;border-image:url(../assets/generated/sicbo/lop/khung.webp) 60/14px stretch;background:radial-gradient(ellipse 90% 90% at 50% 40%,#1f3d5e,#0c1828 80%) padding-box;box-shadow:none;padding:4px}
+#dlg.g-sicbo .sbdoor,#dlg.g-sicbo .sbdoor:is([data-sb=tai],[data-sb=xiu]){position:relative;border:1px solid #b08a48;border-radius:5px;background:linear-gradient(#ffffff14,#0000 45%,#0000002e);box-shadow:inset 0 0 0 2px #0006}
+#dlg.g-sicbo .sbdoor[data-sb=tai]{background:linear-gradient(#b02630,#4c0a12)}
+#dlg.g-sicbo .sbdoor[data-sb=xiu]{background:linear-gradient(#1c7a9c,#082c40)}
+#dlg.g-sicbo .sbdoor[data-sb=chan]{background:linear-gradient(#1f6a46,#0a2a1c)}
+#dlg.g-sicbo .sbdoor[data-sb=le]{background:linear-gradient(#56306e,#221030)}
+#dlg.g-sicbo .sbdoor[data-sb=any]{background:linear-gradient(#a35a18,#46220a)}
+#dlg.g-sicbo .sbdoor.on{border-color:#ffe2a0;box-shadow:inset 0 0 0 2px #ffd98a,0 0 12px #ffae3a88}
+#dlg.g-sicbo #body:not(.busy) .sbdoor.hit{border-color:#fff3c8;color:#fff8e0;background:linear-gradient(#d99a3a,#7a3f0c);box-shadow:inset 0 0 0 2px #ffe9a8,0 0 20px #ffae3a;z-index:1}
+#dlg.g-sicbo #body:not(.busy) .xong .sbdoor:not(.hit){filter:brightness(.55) saturate(.7)}
+.g-sicbo .sbdice svg{border-radius:22%;background:radial-gradient(circle at 42% 38%,#1cb277,#07683f 55%,#023520);box-shadow:inset 0 0 0 1px #ffe9a8,0 2px 3px #000b}
+.g-sicbo .sbdice svg rect{fill:none}
+.g-sicbo .sbdice svg circle{fill:#ffe9b0}
+.g-sicbo .sbdice svg circle:only-of-type{fill:#ff5a4a}
+/* chip o cua da dat */
+#dlg.g-sicbo .sbdoor small[data-muc]:before{content:'';display:inline-block;width:16px;height:16px;margin:0 3px 0 -4px;vertical-align:-3px;background:url(../assets/generated/trong/lop/chipdo.webp) 50%/108%}
+#dlg.g-sicbo .sbdoor small[data-muc="50"]:before{background-image:url(../assets/generated/trong/lop/chipxanh.webp)}
+#dlg.g-sicbo .sbdoor small[data-muc="100"]:before{background-image:url(../assets/generated/trong/lop/chipluc.webp)}
+#dlg.g-sicbo .sbdoor small[data-muc="500"]:before{background-image:url(../assets/generated/trong/lop/chiptim.webp)}
+
+/* man rong: ca ban tren mot mat ni, dia o tren */
+@media(min-width:1000px) and (min-height:620px){
+#dlg.g-sicbo.sbrong #body{display:flex;flex-direction:column;align-items:center;max-width:1200px;gap:0}
+#dlg.g-sicbo.sbrong #body>*{min-width:0;flex:none}
+#dlg.g-sicbo.sbrong .sbtabs,#dlg.g-sicbo.sbrong .sbpanel .rule{display:none}
+#dlg.g-sicbo.sbrong .table.sbtable{--k:clamp(.66,calc((100dvh - 640px)/192px),1.2);order:1;width:min(560px,60%);height:calc(var(--k)*204px + 30px);min-height:0;margin:0}
+#dlg.g-sicbo.sbrong .msg{order:2;margin:14px 0 4px;min-height:22px}
+#dlg.g-sicbo.sbrong .sbhist{order:3;position:absolute;right:14px;top:74px;flex-direction:row}
+#dlg.g-sicbo.sbrong .sbpanel{order:4;width:min(1150px,100%);margin:0;display:flex;flex-direction:column;gap:5px}
+#dlg.g-sicbo.sbrong .sbfoot{order:5;display:flex;align-items:center;gap:18px;position:static;margin:6px 0 0;padding:4px 14px}
+#dlg.g-sicbo.sbrong .sbfoot .chips{margin:4px 0;flex:none}
+#dlg.g-sicbo.sbrong .sbfoot .acts{margin:0}
+#dlg.g-sicbo.sbrong .sbfoot .go{min-width:170px}
+#dlg.g-sicbo.sbrong .rule{order:6}
+#dlg.g-sicbo.sbrong .sbpanel .sbdoor{min-height:0;height:100%;width:100%;padding:1px 2px;font-size:14px}
+.sbh1{display:grid;grid-template-columns:1.35fr 1.7fr .85fr 1.1fr .85fr 1.7fr 1.35fr;gap:5px;height:clamp(112px,16dvh,138px)}
+.sbh1>*{display:grid;gap:4px;min-width:0;min-height:0}
+.sbh1 .sbdoi{grid-template-columns:repeat(3,1fr);grid-template-rows:minmax(0,1.1fr) minmax(0,1fr)}
+.sbh1 .sbdoi>[data-sb=chan],.sbh1 .sbdoi>[data-sb=le]{grid-column:1/-1}
+.sbh1 .sbba{grid-template-rows:repeat(3,minmax(0,1fr))}
+#dlg.g-sicbo.sbrong .sbh1 .sbba .sbdoor{flex-direction:row;gap:5px}
+#dlg.g-sicbo.sbrong .sbh1 .sbben b{font-size:34px;letter-spacing:1px}
+#dlg.g-sicbo.sbrong .sbh1 .sbgiua b{font-size:16px}
+.sbh2{display:grid;grid-template-columns:repeat(14,1fr);gap:4px;height:50px}
+.sbh3{display:grid;grid-template-columns:repeat(15,1fr);gap:4px;height:52px}
+.sbh4{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;height:50px}
+#dlg.g-sicbo.sbrong :is(.sbh4,.sbh2) .sbdoor{flex-flow:row wrap;column-gap:8px;align-content:center}
+#dlg.g-sicbo.sbrong .sbh3 .sbdice{gap:1px}
+#dlg.g-sicbo.sbrong .sbh3 .sbdice svg,#dlg.g-sicbo.sbrong .sbh1 .sbdice svg{width:19px;height:19px}
+#dlg.g-sicbo.sbrong .sbh1 .sbba .sbdice svg{width:17px;height:17px}
+#dlg.g-sicbo.sbrong .sbdoor small{min-height:0;line-height:15px;font-size:11px}
+#dlg.g-sicbo.sbrong .sbdoor small:empty{display:none}
+/* so chip nam goc o, khong che ten cua */
+#dlg.g-sicbo.sbrong .sbdoor small:not(:empty){position:absolute;right:-3px;top:-6px;z-index:2;white-space:nowrap}
+#dlg.g-sicbo.sbrong .sbdoor .tra:not(:empty){top:auto;bottom:-6px}
+}
+@media(min-width:1000px) and (min-height:620px) and (max-height:760px){#dlg.g-sicbo.sbrong .rule{display:none}#dlg.g-sicbo.sbrong h2{font-size:22px;margin:0}}
+/* man doc thap: dia nho lai de thay them o cuoc */
+@media(max-width:699px) and (max-height:720px){
+#dlg.g-sicbo .table.sbtable{--k:.56}
+#dlg.g-sicbo .sbdoor{min-height:44px;padding:2px}
+#dlg.g-sicbo .sbgrid.two .sbdoor{min-height:52px}
+}
+
+/* ===== Tai Xiu Hai Nhip ===== */
+.g-hainhip .hnbuoc{display:flex;justify-content:center;gap:6px;margin:0 0 6px;padding:0;list-style:none;counter-reset:b}
+.g-hainhip .hnbuoc li{counter-increment:b;padding:0 12px 0 4px;border:1px solid #6b5230;border-radius:14px;font:700 12.5px/22px 'Baloo 2',sans-serif;color:#b9a47f;background:#0a0504d0}
+.g-hainhip .hnbuoc li:before{content:counter(b);display:inline-block;width:18px;margin-right:6px;border-radius:50%;text-align:center;line-height:18px;background:#3a2a18;color:#e9d2a2}
+.g-hainhip .hnbuoc li[aria-current]{color:#2a1503;border-color:#ffe2a0;background:linear-gradient(#f0d494,#c48f3c)}
+/* vien chua mo: nam duoi bat nho */
+#dlg.g-hainhip .table>.hid{font-size:0;border:0;box-shadow:0 8px 10px #000b;border-radius:50%;background:url(../assets/generated/taixiu/lop/bat.webp) 50%/100% 100% no-repeat;--d:calc(var(--k)*66px)}
+/* hai the cua: khung Tai Xiu, he so that to */
+#dlg.g-hainhip .acts .hncua{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;min-width:0;min-height:120px;padding:2px;border:16px solid #0000;border-radius:0;border-image:url(../assets/generated/taixiu/lop/cuatai.webp) 60 fill/16px stretch;background:none;box-shadow:none;color:#ffe9c4;text-shadow:0 2px 3px #000;filter:drop-shadow(0 8px 8px #000a)}
+#dlg.g-hainhip .acts #xiu.hncua{color:#e6f1fa;background:none;box-shadow:none;text-shadow:0 2px 3px #000;border-image-source:url(../assets/generated/taixiu/lop/cuaxiu.webp)}
+#dlg.g-hainhip .hncua:after{display:none}
+#dlg.g-hainhip .hncua b{font:400 30px/1.15 'Paytone One','Baloo 2',sans-serif}
+#dlg.g-hainhip .hncua em{font:800 32px/1.1 'Baloo 2',sans-serif;font-style:normal;color:#fff;font-variant-numeric:tabular-nums}
+#dlg.g-hainhip .hncua u{font-size:12px;font-weight:700;text-decoration:none;opacity:.75}
+#dlg.g-hainhip .hncua span{display:block}
+#dlg.g-hainhip .hncua small{display:block;margin-top:2px;padding:0 8px;border-radius:9px;font-size:11.5px;font-weight:800;white-space:nowrap;background:#0a0504c8}
+#dlg.g-hainhip .hncua small i{font-style:normal;color:#ffd66b}
+#dlg.g-hainhip .hnvan .hncua em{animation:hn-he .4s .1s cubic-bezier(.2,1.6,.4,1) both}
+#dlg.g-hainhip #body:not(.busy) .hncua.sang{filter:drop-shadow(0 0 16px #ffae3a) brightness(1.25)}
+#dlg.g-hainhip #body:not(.busy) .hncua.toi{filter:brightness(.5) saturate(.6)}
+@keyframes hn-he{from{transform:scale(1.6);color:#ffd23e}}
+#dlg.g-hainhip #body>p:not(.msg,.rule,:first-of-type){display:none}
+#dlg.g-hainhip #open2{grid-column:1/-1}
+
+/* man doc: xuc xac lon tren, hai the canh nhau */
+@media(max-width:699px){
+#dlg.g-hainhip #body{display:flex;flex-direction:column;align-items:stretch}
+#dlg.g-hainhip #body>*{min-width:0;flex:none}
+#dlg.g-hainhip h2,#dlg.g-hainhip #body>h2+p{align-self:center}
+#dlg.g-hainhip .table:has(>.cube,>.hid){--k:min(1.3,calc((100dvh - 470px)/206px),calc((100vw - 60px)/214px));min-height:calc(var(--k)*214px)}
+#dlg.g-hainhip .msg{order:1;margin:14px 0 4px}
+#dlg.g-hainhip .acts{order:2;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0}
+#dlg.g-hainhip .chips{order:3}
+#dlg.g-hainhip #body>.rule{order:4}
+}
+@media(max-width:699px) and (max-height:720px){
+#dlg.g-hainhip .table:has(>.cube,>.hid){--k:min(1,calc((100dvh - 430px)/206px))}
+#dlg.g-hainhip .acts .hncua{min-height:96px;border-width:11px;border-image-width:11px}
+#dlg.g-hainhip .hncua b{font-size:22px}#dlg.g-hainhip .hncua em{font-size:25px}
+#dlg.g-hainhip .hncua u{display:none}
+}
+/* man ngang du cao: the Tai, dia, the Xiu */
+@media(min-width:700px) and (min-height:501px){
+#dlg.g-hainhip #body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) minmax(0,1fr);column-gap:14px;max-width:1100px;align-content:start}
+#dlg.g-hainhip #body>*{grid-column:1/-1;min-width:0}
+#dlg.g-hainhip h2,#dlg.g-hainhip #body>h2+p{justify-self:center}
+#dlg.g-hainhip .hnbuoc{grid-row:3}
+#dlg.g-hainhip .table:has(>.cube,>.hid){grid-area:4/2;--k:min(1.5,calc((100dvh - 390px)/214px));min-height:calc(var(--k)*218px);margin:0}
+#dlg.g-hainhip .acts{display:contents}
+#dlg.g-hainhip #tai{grid-area:4/1;align-self:center;min-height:200px}
+#dlg.g-hainhip #xiu{grid-area:4/3;align-self:center;min-height:200px}
+#dlg.g-hainhip #open2{grid-area:7/2;justify-self:center;min-width:200px}
+#dlg.g-hainhip .msg{grid-row:5;margin:18px 0 4px}
+#dlg.g-hainhip .chips{grid-row:6}
+#dlg.g-hainhip #body>.rule{grid-row:8}
+#dlg.g-hainhip .hncua b{font-size:42px}#dlg.g-hainhip .hncua em{font-size:40px}#dlg.g-hainhip .hncua small{font-size:13px}
+}
+/* dien thoai xoay ngang: dia ben trai, the ben phai */
+@media(max-height:500px) and (orientation:landscape){
+#dlg.g-hainhip .hnbuoc{display:none}
+#dlg.g-hainhip #body>.acts{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#dlg.g-hainhip .acts .hncua{min-height:78px;border-width:9px;border-image-width:9px}
+#dlg.g-hainhip .hncua b{font-size:19px;line-height:1}#dlg.g-hainhip .hncua em{font-size:22px}#dlg.g-hainhip .hncua u{display:none}
+#dlg.g-hainhip .table:has(>.cube,>.hid){--k:min(1.3,calc((100dvh - 60px)/214px))}
+}
+@media(max-width:380px){#dlg.g-hainhip .chips{gap:6px}#dlg.g-hainhip .chips button{width:44px;height:44px;font-size:13px}}
+/* xoay ngang: hang chip va nut Lac vua be ngang cot phai */
+@media(max-height:500px) and (orientation:landscape){#dlg.g-sicbo .sbfoot{gap:4px;margin-top:1px;padding:2px}#dlg.g-sicbo .sbfoot .chips{gap:2px}#dlg.g-sicbo .sbfoot .chips button{width:34px;height:34px;min-width:0;font-size:12px}#dlg.g-sicbo .sbfoot .acts{min-width:0}#dlg.g-sicbo .sbfoot .go{min-width:0;padding-inline:2px}}

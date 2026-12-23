@@ -5,10 +5,20 @@ dialog.g-dieu{width:min(94vw,720px)}
 .g-dieu .dv-hist span{flex:none;padding:2px 9px;border-radius:14px;font-size:13px;font-weight:800;border:2px solid #fff5}
 .g-dieu .dv-hist .won{background:#0a8a4a}
 .g-dieu .dv-hist .lost{background:#a81038}
+.g-dieu .dv-hist .won:before{content:'✓ '}
+.g-dieu .dv-hist span:first-child{border-color:#ffe27a;box-shadow:inset 0 0 0 1px #ffe27a}
+.g-dieu .dv-hist span{font-variant-numeric:tabular-nums;white-space:nowrap}
 .g-dieu .dv-hist em{font-size:13px;color:#e2d2ff}
 .g-dieu .dv-auto{display:flex;align-items:center;justify-content:center;gap:8px;font-weight:800;min-height:42px;margin:4px 0}
 .g-dieu .dv-auto input{width:96px;height:42px;font:inherit;font-size:17px;font-weight:800;text-align:center;color:#fff;background:#0007;border:2px solid var(--line);border-radius:14px}
 .g-dieu .dv-btn{min-width:200px;min-height:50px;margin:4px 0 8px;font-variant-numeric:tabular-nums}
+.g-dieu .dv-auto input:disabled,.g-dieu .chips button:disabled{opacity:.45}
+/* Cho hai dong thong bao san: nut chinh khong nhay cho giua luc cho va luc bay */
+.g-dieu .msg{display:flex;align-items:center;justify-content:center;min-height:2.6em;font-size:15px;line-height:1.3}
+.g-dieu .chips{margin:8px 0}
+.g-dieu .rule{font-size:12px;line-height:1.4}
+#dlg.g-dieu #body>.rule{font-size:12px;line-height:1.28;margin-top:0}
+@media(max-width:560px){.g-dieu .dv-sky{height:clamp(190px,31dvh,340px)}}
 
 /* Dao Kho Bau */
 dialog.g-khobau{width:min(94vw,520px)}
