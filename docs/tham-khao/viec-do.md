@@ -9,6 +9,7 @@
 - Xóc Đĩa Mini: đã ghép game (92aaa94); còn Cược lại, Gấp đôi (đụng cược, cần Opus review).
 - Bắn cá: 4 con đã ghép (0f6dcbd). Bầu Cua: đã ghép (b6f93b8), Cược lại/Gấp đôi đã qua Opus review.
 - Mini Poker: đã ghép (0e80c2e), Opus review đạt. Lỗi nhẹ: quạt bài mừng có thể lộ bài ván mới (khe 20 ms, g/poker.js:44-46); chữ thắng lớn che bài. Xung đột mini.js với claude/may-chu-giu-chip.
+- Cao Thấp (1e0717c), Thả Bi (f742fc2): đã ghép. Màn 360x640 còn khuất nút Lật bài.
 
 ## Đang dở
 
