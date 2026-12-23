@@ -44,7 +44,7 @@ const TILE = (() => {
     buoc('dieu', 96, p => p, L => [['Thu ở x2', dvThat(200, L)], ['Thu ở x10', dvThat(1000, L)]], L => [['là 0,96 / x', `là ${vi(L, 3)} / x`]]);
     const dvThat = (m, L) => L * 100 / m * m / 100;
     buoc('khobau', 96, p => p, () => KB_TRAPS.map(n => [`${n} bẫy, dừng sau 3 ô`, kbMul(n, 3) / 100 * kbC(22, n) / kbC(25, n)]), L => [['0,96 chia cho', `${vi(L, 3)} chia cho`]]);
-    for (const id of ['luoi', 'longcung', 'mientay']) buoc(id, 95.5, p => Math.round(p * 10), L => [['Mỗi viên trúng cá', L]]);
+    for (const { id } of GAMES.filter(g => LU_VUNG[g.id])) buoc(id, 95.5, p => Math.round(p * 10), L => [['Mỗi viên trúng cá', L]]);
 
     // ----- Ban choi -----
     const OUTp = k => { let n = 0; for (let i = 0; i < 37; i++) if (BN_OUT[k][2](i)) n++; return n / 37; };
@@ -128,7 +128,7 @@ const TILE = (() => {
     const e = luat.at(-1) || body.querySelector('.pays') || body.querySelector('.msg');
     if (!e || body.querySelector('.tile-chu')) return;
     const x = document.createElement('p'); x.className = 'rule tile-chu';
-    x.textContent = `Tỉ lệ trả về lý thuyết của trò này: khoảng ${vi(p)}%${TRO[id].buoc && !['luoi', 'longcung', 'mientay'].includes(id) ? ' mỗi bước' : ''}. Áp dụng như nhau cho mọi người chơi.${TRO[id].buoc ? '' : ' ' + LE}`;
+    x.textContent = `Tỉ lệ trả về lý thuyết của trò này: khoảng ${vi(p)}%${TRO[id].buoc && !LU_VUNG[id] ? ' mỗi bước' : ''}. Áp dụng như nhau cho mọi người chơi.${TRO[id].buoc ? '' : ' ' + LE}`;
     e.after(x);
   }
   for (const id in TRO) if (PLAY[id]) { const ve0 = PLAY[id]; PLAY[id] = (...a) => { const r = ve0(...a); vietLuat(id); return r; }; }

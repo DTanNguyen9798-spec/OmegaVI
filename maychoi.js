@@ -37,7 +37,7 @@ const CACH = `const MAY = (() => {
     roulette() { bnBets.roulette = { [chon(['n' + rnd(37), ...Object.keys(BN_OUT)])]: stake }; bnRound('roulette'); },
     baccarat() { bnBets.baccarat = { [chon(['p', 'b', 't'])]: stake }; bnRound('baccarat'); }, longho() { bnBets.longho = { [chon(['d', 't', 'h'])]: stake }; bnRound('longho'); },
     sicbo() { sbBets = { [chon(Object.keys(SB))]: stake }; sbPlay(); sbBets = {}; }, keno() { knPicks = knDraw(rnd(10) + 1); knPlay(); },
-    luoi: () => ban('luoi'), longcung: () => ban('longcung'), mientay: () => ban('mientay'),
+    ...Object.fromEntries(GAMES.filter(g => LU_VUNG[g.id]).map(g => [g.id, () => ban(g.id)])),
     tienlen() { if (!con('tienlen')) { if (!pay(stake)) return; w.live.tienlen = tlNew(stake, null, deck().map(tlCode)); } const g = w.live.tienlen; for (let i = 0; !g.done && i < 1000; i++) tlApply(g, g.turn, tlBot(tlView(g, g.turn))); tlSettle(g); },
     phom() { if (!con('phom')) { if (!pay(stake)) return; w.live.phom = pmDeal(stake); } const g = w.live.phom; for (let i = 0; !g.done && i < 1000; i++) pmBotStep(g); if (g.done && !g.paid) { g.paid = true; settle('phom', g.bet, g.winner === 0 ? pmPrize(g.bet) : 0); } },
   };
