@@ -24,7 +24,8 @@
       goc(...a);
       for (const nut of nuts) {
         const b = $(nut), cu = b?.onclick;
-        if (cu) b.onclick = () => window.choiMayChu?.co() ? gui(tro, nut, van(a, nut)) : cu();
+        // e di theo ca hai duong: cac tro chan cham dup dua vao su kien. chan(e): nut nay dang khong duoc bam
+        if (cu) b.onclick = e => { if (!window.choiMayChu?.co()) return cu(e); const v = van(a, nut); if (!v.chan?.(e)) return gui(tro, nut, v); };
       }
       khoa(tro);
     };
@@ -65,10 +66,15 @@
     };
   });
   // Tro mot muc dat. them(): lua chon kem theo; bao, dien nhu tren
-  const motMuc = (tro, nut, them, bao, dien, ghi) => gan(tro, [nut], a => {
+  const motMuc = (tro, nut, them, bao, dien, ghi, chan) => gan(tro, [nut], a => {
     const muc = stake, chon = them(a);
-    return { cuoc: { muc, ...chon }, tong: hopCuoc(muc) ? muc : Infinity, bao: loi => bao(a, loi), ghi: ghi && (r => ghi(r, chon)), dien: r => dien(r, a, chon) };
+    return { chan, cuoc: { muc, ...chon }, tong: hopCuoc(muc) ? muc : Infinity, bao: loi => bao(a, loi), ghi: ghi && (r => ghi(r, chon)), dien: r => dien(r, a, chon) };
   });
+  motMuc('baicao', 'deal', () => ({}), (a, loi) => PLAY.baicao(loi), r => bc3Dien(r.kq.me, r.kq.cai, r.dat, r.tra));
+  motMuc('vongquay', 'vqQuay', () => ({}), (a, loi) => PLAY.vongquay(loi), r => vqDien(r.kq.i, r.dat, r.tra));
+  motMuc('thantai', 'act', () => ({}), (a, loi) => PLAY.thantai(loi), r => tnDien(r.kq, r.dat));
+  motMuc('khongoc', 'act', () => ({}), (a, loi) => PLAY.khongoc(loi), r => ncDien(r.kq, r.dat));
+  motMuc('caothe', 'ctMua', () => ({}), (a, loi) => PLAY.caothe(loi), () => ctDienMua(), undefined, e => ctChan(e));
   motMuc('poker', 'deal', () => ({}), (a, loi) => PLAY.poker(a[0], loi), (r, a) => pkDien(a[0], r.kq, r.dat, r.tra));
   motMuc('ruong', 'act', () => ({}), (a, loi) => PLAY.ruong(a[0], loi), r => ruongDien(r.kq, r.dat, r.tra));
   motMuc('thabi', 'act', () => ({ lv: tbLv }), (a, loi) => PLAY.thabi(a[0], loi), (r, a, c) => { tbLv = c.lv; tbDien(r.kq, r.dat, r.tra); });
@@ -97,7 +103,7 @@
       goc(...a);
       const g = w.live[tro];
       if (!window.choiMayChu?.co() || (g && !g.done && !g.may)) return;
-      for (const [chon, lam] of nuts) document.querySelectorAll('#body ' + chon).forEach(b => { b.onclick = () => lam(b, w.live[tro]); });
+      for (const [chon, lam] of nuts) document.querySelectorAll('#body ' + chon).forEach(b => { b.onclick = e => lam(b, w.live[tro], e); });
       khoa(tro);
     };
   }
@@ -133,15 +139,32 @@
     ['#kbTake', () => buoc('khobau', 'lay', {}, 0, () => kbLay())],
   ]);
 
+  const pdMoi = (b, g, e) => (g && !g.done) || pdChamDoi(e) ? undefined : buoc('pokerdoi', 'mo', { muc: stake }, muc(), () => pdDienChia());
+  ganNhieu('pokerdoi', [
+    ['#pdChia', pdMoi],
+    ['#pdDoi', (b, g, e) => pdChamDoi(e) ? undefined : buoc('pokerdoi', 'doi', { giu: [...g.giu] }, 0, g2 => pdDienDoi(g2, [0, 1, 2, 3, 4].filter(i => !g2.giu[i])))],
+  ]);
+  ganNhieu('leothap', [
+    ['#ltGo', (b, g, e) => { if (ltChan(e)) return; const tu = hdO(hdChon()); return buoc('leothap', 'mo', { muc: stake, lv: ltLv }, muc(), () => ltDienVao(tu)); }],
+    ['[data-lto]', (b, g, e) => { if (ltChamDoi(e)) return; const tu = hdO('.lt-nguoi'); return buoc('leothap', 'chon', { o: +b.dataset.lto }, 0, g2 => ltDienChon(g2, g2.fell ? 'bay' : g2.done ? 'dinh' : 'qua', tu)); }],
+    ['#ltTake', () => buoc('leothap', 'lay', {}, 0, g2 => ltDienLay(g2))],
+  ]);
+
   // Quay hinh: nut Quay va Tu quay deu goi slSpin / qySpin nen thay chinh hai ham do
   const quayHinh = (id, bet, k) => {
     const tok = k.moi(), thoi = loi => { if (tok !== k.tok()) return; k.ban(false); k.thoiTuQuay(); k.ve(); k.bao(loi); };
     k.ban(true); k.ve();
     return gui(id, 'act', { tuKhoa: true, cuoc: { muc: bet }, tong: hopCuoc(bet) ? bet : Infinity, bao: thoi, dien: r => { if (tok === k.tok()) k.dien(r.kq, tok); } })
       // Roi tro luc dang cho (mo lai hay mo tro quay khac): o Chip vua ve bang so cu, ghi lai theo vi
-      .then(() => { const o = $('slChip') || $('qyChip'); if (tok !== k.tok() && o && !slBusy && !qyBusy) o.textContent = fmt(w.chip); });
+      .then(() => { const o = $('slChip') || $('qyChip') || $('vtChip'); if (tok !== k.tok() && o && !slBusy && !qyBusy && !vtBusy) o.textContent = fmt(w.chip); });
   };
-  const gocSl = slSpin, gocQy = qySpin;
+  const gocSl = slSpin, gocQy = qySpin, gocVt = vtSpin;
+  vtSpin = () => {
+    if (!window.choiMayChu?.co()) return gocVt();
+    if (dang) { vtAuto = 0; return vtControls(); }
+    const bet = stake;
+    return quayHinh('vuontrai', bet, { moi: () => ++vtTok, tok: () => vtTok, ban: x => { vtBusy = x; }, thoiTuQuay: () => { vtAuto = 0; }, ve: vtControls, bao: vtMsg, dien: (res, tok) => vtDien(res, bet, tok) });
+  };
   slSpin = () => {
     if (!window.choiMayChu?.co()) return gocSl();
     if (dang) { slAuto = 0; return slControls(); }

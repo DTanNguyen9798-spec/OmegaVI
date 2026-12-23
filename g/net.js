@@ -157,6 +157,7 @@
       // Tro nhieu buoc (kq.nhieu): van do la phan may chu cho thay; so van, lich su chi ghi khi van xong (tong: ca van da dat)
       const n = r.kq?.nhieu ? r.kq : null, xong = !n || !!n.live?.done && !n.lai, tong = n ? n.tong : r.dat;
       if (n) { if (n.live) w.live = { ...w.live, [tro]: n.live }; else if (w.live[tro]?.may) delete w.live[tro]; }
+      else if (r.kq?.live) w.live = { ...w.live, [tro]: r.kq.live }; // tro mot buoc co de lai van (the cao)
       if (xong) { const so = w.so?.[tro] || [0, 0, 0]; w.so = { ...w.so, [tro]: [so[0] + tong, so[1] + r.tra, so[2] + 1] }; } // may chu da cong y nhu vay
       if (r.kb) w.devBu = (w.devBu || 0) + net;
       else if (xong) {

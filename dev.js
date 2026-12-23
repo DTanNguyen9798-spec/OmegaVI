@@ -17,7 +17,7 @@ const KICHBAN = JSON.parse(vm.runInNewContext(fs.readFileSync(path.join(__dirnam
 // Ham tao() cua kich ban, cho van do may chu rut: nap vao cung hop voi luat tro, vi co kich ban doc cua dang dat (bets) hay giay bai
 hopLuat(fs.readFileSync(path.join(__dirname, 'dev/kichban.js'), 'utf8'));
 function kbSo(tro, kb, cuoc) {
-  const [bien, gt, ve] = { baucua: ['bets', cuoc.cua, '{}'], xocdia: ['xdBets', cuoc.cua, '{}'], roulette: ['bnBets.roulette', cuoc.cua, '{}'], keno: ['knPicks', cuoc.so, '[]'], khobau: ['kbN', cuoc.n, '3'] }[tro] ?? [];
+  const [bien, gt, ve] = { baucua: ['bets', cuoc.cua, '{}'], xocdia: ['xdBets', cuoc.cua, '{}'], roulette: ['bnBets.roulette', cuoc.cua, '{}'], keno: ['knPicks', cuoc.so, '[]'], khobau: ['kbN', cuoc.n, '3'], leothap: ['ltLv', cuoc.lv, "'vua'"] }[tro] ?? [];
   if (bien) hopLuat(`${bien} = ${JSON.stringify(gt)}`);
   try {
     const x = hopLuat(`DEV_KICHBAN[${JSON.stringify(tro)}][${JSON.stringify(kb)}].tao()`);

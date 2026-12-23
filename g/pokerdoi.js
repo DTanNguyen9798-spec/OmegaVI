@@ -9,9 +9,9 @@ const PD_P = [.00002489287743, .00010777060859, .00236213647333, .01151088060541
 const pdRtp = (he = PD_HE) => PD_P.reduce((s, p, i) => s + p * he[i], 0);
 const pdBo = () => Array.from({ length: 52 }, (_, i) => [2 + (i >> 2), i & 3]);
 // La khong giu duoc thay bang la rut tu 47 la con lai; la da bo khong quay lai
-function pdRut(c, giu) {
+function pdRut(c, giu, boc = rnd) {
   const con = pdBo().filter(x => !c.some(y => y[0] === x[0] && y[1] === x[1]));
-  return c.map((la, i) => giu[i] ? la : con.splice(rnd(con.length), 1)[0]);
+  return c.map((la, i) => giu[i] ? la : con.splice(boc(con.length), 1)[0]);
 }
 
 const pdSo = x => String(+x.toFixed(3)).replace('.', ',');
@@ -20,6 +20,24 @@ const pdMat = c => !c ? pdLung : typeof bnLa === 'function' ? bnLa(c) : cardSvg(
 const pdTen = k => k < 0 ? 'Chưa có bộ' : PK[k][0];
 let pdLuc = -1e9; // luc bam Chia hoac Doi gan nhat: cham doi khong duoc lam ca hai viec
 const pdChamDoi = e => { if (!e) return false; if (e.timeStamp - pdLuc < 450) return true; pdLuc = e.timeStamp; return false; };
+
+// Dien chia bai va doi bai cua van o w.live.pokerdoi: dung chung voi van do may chu giu (dev/choi.js)
+function pdDienChia() {
+  PLAY.pokerdoi();
+  if (still()) return;
+  stopReveal();
+  trongBody('.pd-ban .la').forEach((e, i) => chiaBai(e, i * 140));
+  reveal(1200, 'bai');
+}
+function pdDienDoi(g, doi) {
+  const k = pkRank(g.c), net = g.back - g.bet;
+  PLAY.pokerdoi(`${k < 0 ? 'Không có bộ' : PK[k][0]}. ${outcome(net)}`);
+  if (still() || !doi.length) return reveal(0, 'bai', net, g.bet);
+  stopReveal();
+  const L = trongBody('.pd-ban .la');
+  doi.forEach((i, n) => chiaBai(L[i], n * 160));
+  reveal(Math.max(800, doi.length * 160 + 650), 'bai', net, g.bet);
+}
 
 PLAY.pokerdoi = (msg = '') => {
   const g = w.live.pokerdoi, dang = !!g && !g.done, he = dang ? g.he : PD_HE, k = g ? pkRank(g.c) : -1;
@@ -51,12 +69,7 @@ PLAY.pokerdoi = (msg = '') => {
       const k = pkRank(g.c), back = k < 0 ? 0 : tron(g.bet * g.he[k]), net = back - g.bet;
       g.back = back; // soi.js doi chieu (chip le lam tron ngau nhien)
       settle('pokerdoi', g.bet, back); // settle luu ca van da xong
-      PLAY.pokerdoi(`${k < 0 ? 'Không có bộ' : PK[k][0]}. ${outcome(net)}`);
-      if (still() || !doi.length) return reveal(0, 'bai', net, g.bet);
-      stopReveal();
-      const L = trongBody('.pd-ban .la');
-      doi.forEach((i, n) => chiaBai(L[i], n * 160));
-      reveal(Math.max(800, doi.length * 160 + 650), 'bai', net, g.bet);
+      pdDienDoi(g, doi);
     };
     return;
   }
@@ -65,11 +78,7 @@ PLAY.pokerdoi = (msg = '') => {
     if ((w.live.pokerdoi && !w.live.pokerdoi.done) || pdChamDoi(e)) return;
     if (!pay(stake)) return PLAY.pokerdoi(need);
     w.live.pokerdoi = { bet: stake, c: deck().slice(0, 5), giu: [0, 0, 0, 0, 0], he: [...PD_HE], done: false };
-    save(); PLAY.pokerdoi();
-    if (still()) return;
-    stopReveal();
-    trongBody('.pd-ban .la').forEach((e, i) => chiaBai(e, i * 140));
-    reveal(1200, 'bai');
+    save(); pdDienChia();
   };
 };
 

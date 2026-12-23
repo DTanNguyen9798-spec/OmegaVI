@@ -388,3 +388,84 @@ test('lo 4: khong ghi de van do cu cua trinh duyet; tro tat van lay lai duoc van
   app.q("UPDATE players SET w = json_remove(w, '$.live.khobau') WHERE id = ?").run(a.id);
   const lai = await choiBuoc(a, 'khobau', { viec: 'mo', ...MO.khobau }); assert.equal(lai.st, 200, JSON.stringify(lai)); assert.equal(lai.v.van, r.v.van); assert.equal(a.w().chip, 99900);
 });
+
+// ---- Lo 5: Bai Cao, Vong Quay, Than Tai, Kho Ngoc, Vuon Trai, Cao The (mot buoc); Poker Doi Bai, Leo Thap (nhieu buoc) ----
+const DON5 = ['baicao', 'vongquay', 'thantai', 'khongoc', 'vuontrai', 'caothe'];
+const choi5 = async (a, tro, muc = 100) => { const r = await a.dat({ tro, cuoc: { muc } }); if (r.status === 200) a.ver = r.json.ver; return { st: r.status, ...r.json }; };
+const luu5 = async (goi, a) => { const r = await goi('PUT', 'save', { uid: a.id, ver: a.ver, w: a.w() }, a.ck); assert.equal(r.status, 200); a.ver = r.json.ver; };
+
+test('lo 5 mot buoc: may chu tru, tra theo dung luat tro; chip khop so; luu lai vi khong bi nghi', async t => {
+  const { app, goi, nguoi } = await mo(t), a = await nguoi('lan_51', 1000000);
+  for (const tro of DON5) for (let i = 0; i < 12; i++) {
+    const r = await choi5(a, tro); assert.equal(r.st, 200, tro + JSON.stringify(r)); assert.equal(r.dat, 100);
+    const kq = r.kq;
+    if (tro === 'baicao') { const x = hopLuat('bcXet')(kq.me, kq.cai); assert.equal(r.tra, Math.round(100 * x.he)); assert.equal(new Set([...kq.me, ...kq.cai].map(String)).size, 6); }
+    if (tro === 'vongquay') assert.equal(r.tra, Math.round(100 * hopLuat('VQ_HE')[kq.i]));
+    if (tro === 'thantai') assert.equal(r.tra, kq.he.reduce((s, x) => s + x, 0) * 20);
+    if (tro === 'khongoc') assert.equal(r.tra, hopLuat('ncXet')(kq.grid).dv * 5);
+    if (tro === 'vuontrai') assert.equal(r.tra, kq.steps.reduce((s, x) => s + x.win, 0));
+    if (tro === 'caothe') { assert.deepEqual(a.w().live.caothe, { bet: 100, o: kq.o, he: kq.he, back: r.tra, done: true, mo: false }); assert.equal(r.tra, 100 * kq.he); }
+    await luu5(goi, a);
+    assert.equal(a.w().chip, 1000000 + app.q('SELECT SUM(tra - dat) s FROM choi_van').get().s);
+  }
+  assert.equal(a.w().played, 12 * DON5.length);
+  assert.equal(app.q('SELECT COUNT(*) n FROM nghi_van').get().n, 0, JSON.stringify(app.q('SELECT ma, nd FROM nghi_van').all()));
+});
+
+test('lo 5 mot buoc: muc sai, thieu chip thi khong mat chip', async t => {
+  const { app, nguoi } = await mo(t), a = await nguoi('lan_52', 50);
+  for (const tro of DON5) {
+    for (const muc of [9, -100, 10.5, '10', 1e7 + 1]) assert.equal((await choi5(a, tro, muc)).st, 400, tro + muc);
+    assert.equal((await choi5(a, tro, 100)).thieu, true, tro);
+  }
+  assert.equal(a.w().chip, 50); assert.equal(app.q('SELECT COUNT(*) n FROM choi_van').get().n, 0);
+});
+
+test('lo 5: muc tra quan tri dat duoc ap o may chu roi tra bang ve mac dinh', () => {
+  const he = () => JSON.stringify([hopLuat('VQ_HE'), hopLuat('CT_HE'), hopLuat('PD_HE')]), cu = he();
+  assert.equal(LUAT.vongquay.tra({ muc: 1000 }, { i: 0 }), 8000);
+  const thap = LUAT.vongquay.tra({ muc: 1000 }, { i: 0 }, 85); assert.ok(thap < 8000 && thap > 6000, `${thap}`);
+  LUAT.caothe.rut(() => 0, undefined, { muc: 100 }, 85);
+  assert.equal(he(), cu);
+});
+
+test('lo 5 nhieu buoc: chip khop so, la thay va o bay khong lo truoc; gui sai khong tinh', async t => {
+  const { app, goi, nguoi } = await mo(t), a = await nguoi('lan_53', 1000000);
+  for (let i = 0; i < 8; i++) {
+    let r = await choiBuoc(a, 'pokerdoi', { viec: 'mo', muc: 100 }); assert.equal(r.st, 200, JSON.stringify(r)); assert.equal(r.v.c.length, 5); assert.equal(r.v.done, false); assert.equal(r.v.d, undefined);
+    await luu5(goi, a);
+    for (const giu of [undefined, [1, 1], [1, 1, 1, 1, 2], 'aaaaa', [true, 0, 0, 0, 0]]) assert.equal((await choiBuoc(a, 'pokerdoi', tiep(r.v, 'doi', { giu }))).st, 400, `${giu}`);
+    const giu = [1, i % 2, 0, 0, 1], c = r.v.c;
+    r = await choiBuoc(a, 'pokerdoi', tiep(r.v, 'doi', { giu })); assert.ok(r.v.done);
+    giu.forEach((g, j) => g ? assert.deepEqual(r.v.c[j], c[j]) : assert.ok(!c.some(x => `${x}` === `${r.v.c[j]}`)));
+    const k = hopLuat('pkRank')(r.v.c); assert.equal(r.tra, k < 0 ? 0 : 100 * r.v.he[k]); assert.equal(r.v.back, r.tra);
+    await luu5(goi, a);
+
+    r = await choiBuoc(a, 'leothap', { viec: 'mo', muc: 100, lv: 'vua' }); assert.equal(r.st, 200); assert.deepEqual(r.v.h, []);
+    assert.equal((await choiBuoc(a, 'leothap', tiep(r.v, 'lay'))).st, 400);
+    for (const o of [-1, 3, 1.5, '0', undefined]) assert.equal((await choiBuoc(a, 'leothap', tiep(r.v, 'chon', { o }))).st, 400, `${o}`);
+    r = await choiBuoc(a, 'leothap', tiep(r.v, 'chon', { o: 0 })); assert.equal(r.st, 200);
+    if (!r.v.done) { await luu5(goi, a); r = await choiBuoc(a, 'leothap', tiep(r.v, 'lay')); assert.equal(r.tra, 144); }
+    else assert.equal(r.tra, 0);
+    await luu5(goi, a);
+    assert.equal(a.w().chip, 1000000 + app.q('SELECT SUM(tra - dat) s FROM choi_van').get().s);
+  }
+  for (const lv of [undefined, 'xx', 'constructor']) assert.equal((await choiBuoc(a, 'leothap', { viec: 'mo', muc: 100, lv })).st, 400, `${lv}`);
+  assert.equal(a.w().played, 16); assert.equal(app.q('SELECT COUNT(*) n FROM choi_do').get().n, 0);
+  assert.equal(app.q('SELECT COUNT(*) n FROM nghi_van').get().n, 0, JSON.stringify(app.q('SELECT ma, nd FROM nghi_van').all()));
+});
+
+test('lo 5: van sap san cua DEV chay o may chu', async t => {
+  const { goi, nguoi } = await mo(t), a = await nguoi('lan_54', 100000);
+  const sap = async (tro, kb) => assert.equal((await goi('POST', 'dev/next', { tro, kb })).status, 200, tro + kb);
+  for (const [tro, kb, tra] of [['baicao', 'batay', 300], ['vongquay', 'lon', 800], ['caothe', 'vuongmien', 10000], ['thantai', 'than', 20000], ['khongoc', 'truot', 0], ['vuontrai', 'truot', 0]]) {
+    await sap(tro, kb); const r = await choi5(a, tro); assert.equal(r.kb, kb, tro + JSON.stringify(r).slice(0, 200)); assert.equal(r.tra, tra, tro + kb);
+  }
+  await sap('pokerdoi', 'sanhrong'); let r = await choiBuoc(a, 'pokerdoi', { viec: 'mo', muc: 100 }); assert.equal(r.kb, 'sanhrong');
+  r = await choiBuoc(a, 'pokerdoi', tiep(r.v, 'doi', { giu: [0, 0, 0, 0, 0] })); assert.equal(r.tra, 80000);
+  for (const lv of ['de', 'ac']) {
+    await sap('leothap', 'dinh'); r = await choiBuoc(a, 'leothap', { viec: 'mo', muc: 100, lv });
+    for (let i = 0; i < 8; i++) r = await choiBuoc(a, 'leothap', tiep(r.v, 'chon', { o: 0 }));
+    assert.ok(r.v.done && !r.v.fell, lv); assert.equal(r.v.n, 8);
+  }
+});

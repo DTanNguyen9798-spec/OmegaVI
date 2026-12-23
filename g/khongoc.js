@@ -84,8 +84,14 @@ PLAY.khongoc = (msg = 'Chọn mức rồi quay', v = null) => {
   onStake(() => PLAY.khongoc(msg, v));
   $('act').onclick = () => {
     if (!pay(stake)) return PLAY.khongoc(need);
-    const r = ncVan(stake), bet = stake, net = r.total - bet;
+    const r = ncVan(stake), bet = stake;
     settle('khongoc', bet, r.total);
+    ncDien(r, bet);
+  };
+};
+// Dien lai mot van da chot: dung chung voi van do may chu rut (dev/choi.js)
+function ncDien(r, bet) {
+    const net = r.total - bet;
     ncCu.grid = r.grid;
     const loi = [...r.trung.map(t => `${NC[t.k][0]} ${t.n} cột × ${t.cach}`), ...(r.scDv ? [`${r.sc} La bàn`] : [])];
     PLAY.khongoc(`${loi.length ? loi.join(', ') : 'Chưa trúng'}. ${outcome(net)}`, r);
@@ -96,8 +102,7 @@ PLAY.khongoc = (msg = 'Chọn mức rồi quay', v = null) => {
       hdChip('.nc-may', HD_VI, { n: 8 });
     });
     if (!hdTat()) [0, 1, 2, 3, 4].forEach(c => hdSau(420 + c * 180, () => { window.sfx?.('stop', Math.min(2, c)); hdRung('.nc-may', 3, 130); }));
-  };
-};
+}
 
 ART.khongoc = () => halo(80, 60, 80) + [['do', 6, 68, 52], ['lam', 104, 70, 50]].map(([k, x, y, s]) => `<g transform="translate(${x} ${y}) scale(${s / 100})">${NC_HINH[k]}</g>`).join('')
   + `<g transform="translate(30 6)">${NC_HINH.ma.replace('>THAY<', '><')}</g>` + coin(66, 116, 11) + coin(96, 114, 10, 14) + spark(24, 26, 9) + spark(138, 30, 8);
