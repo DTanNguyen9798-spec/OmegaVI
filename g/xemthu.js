@@ -1,11 +1,8 @@
 // Man "Xem thu": canh thang lon DUNG SAN cua tung tro, luon co chu MINH HOA. Khong phai van choi:
 // khong goi pay / settle / celebrate / save, khong dung toi w (chip, lich su, bang cau), khong lay ket qua nao.
-// Tu chieu mot lan khi mo tro lan dau trong phien; sau do chi chieu khi bam nut. Giam chuyen dong: khong tu chieu, bam nut thi hien hinh tinh.
+// Khong tu chieu (chu du an yeu cau): chi chieu khi bam nut. Giam chuyen dong: bam nut thi hien hinh tinh.
 const XT_MS = 5200, XT_SO = 88888;
 let xtMan = null, xtHen = [], xtDem = 0, xtId = '';
-const xtDaXem = () => { try { return JSON.parse(sessionStorage.getItem('omegavi_xemthu')) || []; } catch { return []; } };
-const xtGhi = id => { try { sessionStorage.setItem('omegavi_xemthu', JSON.stringify([...new Set([...xtDaXem(), id])])); } catch { xtBoNho.add(id); } };
-const xtBoNho = new Set();
 // Chi chieu khi khong co van dang do va ban khong dang dien
 const xtRanh = id => { const v = w.live[id]; return !(v && !v.done) && !$('body').inert && !document.querySelector('#body .chay, #body [aria-busy=true]') && !(typeof slBusy !== 'undefined' && slBusy) && !(typeof qyBusy !== 'undefined' && qyBusy); };
 const xtHtml = id => `<div class="xt-rung"><i class="xt-tia"></i><div class="xt-hinh">${(typeof anh3d === 'function' && anh3d(id)) || `<svg viewBox="0 0 160 130" aria-hidden="true">${ART[id]?.() ?? ''}</svg>`}</div><i class="xt-kim"></i><div class="xt-chu"><strong>Thắng lớn</strong><b>${fmt(0)}</b></div></div>
@@ -41,7 +38,7 @@ function xtMo(id) {
   const dem = t => { const k = Math.min(1, Math.max(0, (t - t0) / 2350)); so.textContent = fmt(Math.round(XT_SO * (1 - (1 - k) ** 3))); if (k < 1) xtDem = requestAnimationFrame(dem); };
   xtDem = requestAnimationFrame(dem);
 }
-// Nut va lan chieu dau tien
+// Nut Xem thu
 {
   const nut = document.createElement('button'), choi = play, roi = leave;
   nut.className = 'xt-nut'; nut.type = 'button'; nut.textContent = 'Xem thử'; nut.hidden = true;
@@ -54,8 +51,6 @@ function xtMo(id) {
     choi(id);
     if (!PLAY[id] || !canPlay(GAMES.find(g => g.id === id))) return;
     xtId = id; soat();
-    if (still() || !xtRanh(id) || xtDaXem().includes(id) || xtBoNho.has(id)) return;
-    xtGhi(id); xtMo(id);
   };
   // Phim Esc khi dang chieu: chi tat canh minh hoa
   $('dlg').addEventListener('cancel', e => { if (xtMan) { e.preventDefault(); xtDong(); } });
