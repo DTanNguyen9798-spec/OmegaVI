@@ -31,7 +31,7 @@ const CT_HE = [100, 25, 10, 5, 3, 2, 1];
 const lech1 = (back, dung) => Math.abs(back - dung) < 1 ? back : Math.floor(dung);
 const LUAT = {
   taixiu: [2, TRAN, [0, 2]], baucua: [4], xidach: [2.5, TRAN, [0, 1, 2, 2.5]], caothap: [MAT, TRAN], baicao: [3, TRAN, [0, 1, 1.9, 3]], vongquay: [8, TRAN, [0, .5, 1, 1.5, 2, 3, 8]], pokerdoi: [800, TRAN, [0, 1, 2, 3, 4, 5, 7, 25, 50, 800]], xocdia: [15], leothap: [6298.56, TRAN, LT_HE], caothe: [100, TRAN, [0, ...CT_HE]],
-  demla: [3.85, TRAN], tienlen: [3.8, TRAN, [0, 3.8]], phom: [3.8, TRAN, [0, 3.8]], poker: [1000, TRAN, [0, 2, 6, 9, 15, 25, 45, 150, 400, 1000]],
+  demla: [3.85, TRAN], samloc: [4.75, TRAN, [0, 3.8, 4.75]], tienlen: [3.8, TRAN, [0, 3.8]], phom: [3.8, TRAN, [0, 3.8]], poker: [1000, TRAN, [0, 2, 6, 9, 15, 25, 45, 150, 400, 1000]],
   denlong: [48050, TRAN], caoboi: [MAT * 10, TRAN], movang: [1975, TRAN], rongbien: [9300, TRAN], xuongkeo: [8400, TRAN], trungthu: [MAT, TRAN],
   thantai: [500, TRAN], khongoc: [2500, TRAN], ruong: [100, TRAN], luoi: [150], longcung: [150], bangcuc: [150], mientay: [150], vucsau: [150], dieu: [1000, TRAN],
   thabi: [29, TRAN, [.1, .3, .6, .7, .9, 1.1, 1.3, 1.4, 2, 2.8, 4, 5, 13, 29]], hainhip: [5.82, TRAN * 2], thuyen: [159, TRAN], khobau: [3138010, TRAN],
@@ -58,6 +58,7 @@ const TINH = {
   },
   tienlen: g => g.win === 0 ? g.bet * 4 - Math.floor(g.bet / 5) - g.bet : -g.bet,
   demla(g) { const la = p => p === g.win ? 0 : g.white ? 13 : g.hands[p].length === 13 ? 26 : Math.min(26, g.hands[p].length + 2 * g.hands[p].filter(c => c >= 48).length); const thu = (la(0) + la(1) + la(2) + la(3)) * g.gia; return g.win === 0 ? thu - Math.floor(thu / 20) : -la(0) * g.gia; },
+  samloc: g => g.win !== 0 ? -g.bet : g.sam === 0 ? Math.floor(g.bet * 475 / 100) - g.bet : g.bet * 4 - Math.floor(g.bet / 5) - g.bet,
   phom: g => g.winner === 0 ? Math.floor(g.bet * 3.8) - g.bet : -g.bet,
   leothap(g) { if (g.fell) return -g.bet; const r = { de: 4 / 3, vua: 3 / 2, kho: 2, ac: 3 }[g.lv]; return lech1(g.back, g.bet * (Math.round(9600 * r ** g.n) / 1e4)) - g.bet; },
   caothe(g) { const k = CT_HE.findIndex((_, i) => g.o.filter(x => x === i).length === 3); return lech1(g.back, g.bet * (CT_HE[k] || 0)) - g.bet; },
@@ -73,6 +74,7 @@ const DO = {
   khobau: (a, b) => a.n !== b.n || !bang(a.traps, b.traps) || !dau(a.open, b.open) ? 'vị trí bẫy hoặc ô đã mở bị đổi' : '',
   tienlen: (a, b) => b.hands.some((h, p) => { const co = new Set(a.hands[p]); return h.some(c => !co.has(c)); }) ? 'bài trên tay có lá lạ' : '',
   demla: (a, b) => a.gia !== b.gia ? 'giá một lá bị đổi' : b.hands.some((h, p) => { const co = new Set(a.hands[p]); return h.some(c => !co.has(c)); }) ? 'bài trên tay có lá lạ' : '',
+  samloc: (a, b) => !a.hoi && (b.hoi || b.sam !== a.sam) ? 'việc báo Sâm bị đổi' : b.hands.some((h, p) => { const co = new Set(a.hands[p]); return h.some(c => !co.has(c)); }) ? 'bài trên tay có lá lạ' : '',
   pokerdoi: (a, b) => !bang(a.he, b.he) || a.c.some((x, i) => (!b.done || b.giu[i]) && !bang(x, b.c[i])) ? 'bài đã chia hoặc bảng trả bị đổi' : '',
   leothap: (a, b) => a.lv !== b.lv || b.n < a.n || !dau(a.h, b.h) ? 'độ khó hoặc các tầng đã leo bị đổi' : '',
   phom: (a, b) => !dau(b.stock, a.stock) || a.first !== b.first ? 'bài nọc bị đổi' : '',
@@ -80,6 +82,7 @@ const DO = {
 // Loi cua chinh van do, khong can ban truoc
 const TU = {
   demla: g => g.gia * 26 !== g.bet ? 'giá một lá không khớp số chip giữ trước' : g.done && !g.white && g.hands[g.win].length ? 'người thắng vẫn còn bài' : '',
+  samloc: g => !g.done || g.white ? '' : g.chan ? g.sam == null || g.win === g.sam ? 'bị chặn Sâm mà không có người báo' : '' : g.hands[g.win].length ? 'người thắng vẫn còn bài' : g.sam != null && g.win !== g.sam ? 'có người báo Sâm nhưng người khác ra hết bài' : '',
   dieu: g => g.done && g.out > g.c ? 'thu dây ở hệ số cao hơn điểm đứt' : '',
   khobau: g => { const t = new Set(g.traps); return g.open.some(i => t.has(i)) ? 'mở trúng bẫy mà vẫn tính là ngọc' : ''; },
   tienlen: g => g.done && !g.white && g.hands[g.win].length ? 'người thắng vẫn còn bài' : '',

@@ -102,10 +102,11 @@ const TILE = (() => {
   const KHONG = {
     xidach: 'Tỉ lệ trả phụ thuộc người chơi rút hay dừng lúc nào, nên không có một con số chung để đặt.',
     tienlen: 'Bài đối kháng: thắng thua do lá bài và cách đánh. Người nhất nhận 95% tổng cược, ép tỉ lệ sẽ thành chia bài gian.',
+    samloc: 'Bài đối kháng: thắng thua do lá bài, cách đánh và lúc báo Sâm. Ép tỉ lệ sẽ thành chia bài gian.',
     phom: 'Bài đối kháng: thắng thua do lá bài và cách đánh. Người thắng nhận 95% tổng cược, ép tỉ lệ sẽ thành chia bài gian.',
   };
 
-  const KHOANG = [.85, .99], NEN = { xidach: .98, tienlen: .95, demla: .98, phom: .95 }; // NEN: muc uoc tinh cua cac tro khong co ti le co dinh
+  const KHOANG = [.85, .99], NEN = { xidach: .98, tienlen: .95, demla: .98, samloc: .96, phom: .95 }; // NEN: muc uoc tinh cua cac tro khong co ti le co dinh
   const tenTro = id => GAMES.find(g => g.id === id)?.name ?? id, phan = v => `${vi(v * 100)}%`;
   const moiTro = () => [...Object.keys(TRO), ...Object.keys(KHONG)];
   const laCa = id => typeof luLoai === 'function' && Object.hasOwn(LU_VUNG, id) && Object.hasOwn(TRO, id);

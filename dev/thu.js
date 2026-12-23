@@ -128,7 +128,7 @@
   const N = (thua, nho, lon, hu) => ({ thua, nho, lon, hu });
   const NHOM = {
     taixiu: N('thua', 'thang', null, null), baucua: N('truot', 'nho', 'bacon', null), xidach: N('nhacai', 'thang', 'xidach', null),
-    caothap: N('thua', 'thang', 'thang', 'leo'), xocdia: N('thua', 'nho', 'lon', 'bondo'), tienlen: N('suyt', 'toitrang', null, null), demla: N('suyt', 'toitrang', null, null),
+    caothap: N('thua', 'thang', 'thang', 'leo'), xocdia: N('thua', 'nho', 'lon', 'bondo'), tienlen: N('suyt', 'toitrang', null, null), demla: N('suyt', 'toitrang', null, null), samloc: N('suyt', 'toitrang', null, null),
     baicao: N('thua', 'thang', 'batay', null), vongquay: N('truot', 'nho', 'lon', null), caothe: N('truot', 'nho', 'lon', 'vuongmien'), pokerdoi: N('truot', 'haidoi', 'culu', 'sanhrong'), phom: N('mayu', 'u', null, null), poker: N('thua', 'nho', 'sanhnho', 'sanhrong'), denlong: N('thua', 'nho', 'lon', 'denthan'),
     caoboi: N('truot', 'nho', 'lon', 'canhtruong'), movang: N('thua', 'nho', 'lon', 'cuocbac'), rongbien: N('truot', 'nho', 'lon', 'barong'),
     xuongkeo: N('truot', 'nho', 'lon', 'timsao'), ruong: N('truot', 'nho', 'lon', 'ngoc'), luoi: ca, mientay: ca, vucsau: ca, longcung: ca, bangcuc: ca,
@@ -141,7 +141,7 @@
   };
   const GHICHU = {
     baicao: 'Trả cao nhất x3 nên không có nổ hũ.', vongquay: 'Trả cao nhất x8 nên không có nổ hũ.', taixiu: 'Chỉ trả 1:1 nên không có thắng lớn hay nổ hũ.', baucua: 'Trả cao nhất x4 nên không có nổ hũ.', xidach: 'Trả cao nhất x2,5 nên không có nổ hũ.',
-    tienlen: 'Chỉ có một mức thắng (x3,8).', demla: 'Tiền theo số lá còn lại, cao nhất khoảng x3,85 số chip giữ trước nên không có nổ hũ.', phom: 'Chỉ có một mức thắng (x3,8).', hainhip: 'Hệ số thấp nên không có nổ hũ. Thắng lớn (Lật kèo) cần đặt Xỉu cả hai nhịp.',
+    samloc: 'Trả cao nhất x4,75 (báo Sâm) nên không có nổ hũ.', tienlen: 'Chỉ có một mức thắng (x3,8).', demla: 'Tiền theo số lá còn lại, cao nhất khoảng x3,85 số chip giữ trước nên không có nổ hũ.', phom: 'Chỉ có một mức thắng (x3,8).', hainhip: 'Hệ số thấp nên không có nổ hũ. Thắng lớn (Lật kèo) cần đặt Xỉu cả hai nhịp.',
     luoi: 'Số chip thắng tùy con cá viên đạn trúng; cá lớn mới đủ mức nổ hũ.', thabi: 'Nổ hũ chỉ đủ 10 lần khi chọn mức Vừa hoặc Gắt.',
     keno: 'Cần chọn số trước khi quay.', caothap: 'Nổ hũ: luôn bấm Cao hơn đủ 12 lần rồi Dừng.', khobau: 'Lật từ ô cuối lên để an toàn.',
     leothap: 'Thắng nhỏ: dừng sớm; thắng lớn: leo đủ 8 tầng.', thuyen: 'Thắng nhỏ: cập bến sớm; thắng lớn: đi đủ 10 sóng.', dieu: 'Phải bấm thu trước khi dây đứt.', sicbo: 'Các mức tính theo cửa đang đặt; nổ hũ ra bộ ba 6, cần đặt bộ ba.',

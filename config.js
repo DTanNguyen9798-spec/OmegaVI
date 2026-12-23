@@ -11,6 +11,7 @@ const GAMES = [
   { id: 'caothap', name: 'Cao Thấp', cat: 'card', sec: 0, ready: 1, bg: '#5b7bff,#33118f' },
   { id: 'xocdia', name: 'Xóc Đĩa', cat: 'dice', sec: 0, ready: 1, fresh: 1, bg: '#ff4d7a,#5b1190' },
   { id: 'tienlen', name: 'Tiến Lên', cat: 'card', sec: 1, ready: 1, fresh: 1, bg: '#ff6a4d,#8a1050' },
+  { id: 'samloc', name: 'Sâm Lốc', cat: 'card', sec: 1, ready: 1, fresh: 1, bg: '#2f9a8a,#04261a' },
   { id: 'demla', name: 'Tiến Lên Đếm Lá', cat: 'card', sec: 1, ready: 1, fresh: 1, bg: '#c43a5e,#2a0620' },
   { id: 'phom', name: 'Phỏm', cat: 'card', sec: 1, ready: 1, fresh: 1, bg: '#19c9c0,#0b3f8a' },
   { id: 'baicao', name: 'Bài Cào', cat: 'card', sec: 0, ready: 1, fresh: 1, bg: '#a3202c,#1c0508' },

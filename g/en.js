@@ -1076,7 +1076,89 @@ lấy|take
 # dòng trúng|Winning lines: #
 Xác suất|Odds
 Kết quả gần nhất của bạn|Your recent results
-Đang trúng #/# số|#/# numbers hit so far`;
+Đang trúng #/# số|#/# numbers hit so far
+Sâm Lốc|Sam Loc
+SÂM LỐC|SAM LOC
+Mười lá|Ten cards
+Báo Sâm trọn lọt nhận # chip.|A Sam call that goes through takes # chips.
+Mỗi nhà # lá.|# cards each.
+Không xét chất|Suits do not count
+cùng bậc thì không chặn được nhau.|equal ranks cannot beat each other.
+Bộ|Sets
+rác|single
+đôi|pair
+tứ quý|four of a kind
+sảnh từ # lá (không chứa #).|straights of # or more cards (without #).
+Không có đôi thông.|There are no pair runs.
+Chặn bằng bộ cùng loại|Beat with the same kind of set
+cùng số lá|same number of cards
+bậc cao hơn.|higher rank.
+Người đi trước rút ngẫu nhiên mỗi ván.|The first player is drawn at random each game.
+Chặt heo|Chopping twos
+tứ quý chặt # heo hoặc đôi heo.|four of a kind beats # two or a pair of twos.
+Chặt chỉ giành lượt|A chop only wins the turn
+không phạt thêm chip.|no extra chips are taken.
+Được về bằng heo|You may finish on a two
+không phạt thối.|no penalty for leftover twos.
+thắng ngay|an instant win
+sảnh mười lá liền nhau|a ten-card straight
+năm đôi.|five pairs.
+Mỗi nhà góp một mức cược khi chia bài.|Each player puts in one bet at the deal.
+Về nhất nhận cả bốn phần|First place takes all four shares
+trừ #% phế (# lần mức đặt|less a #% rake (# times your bet
+làm tròn xuống).|rounded down).
+Báo Sâm|Call Sam
+trước lá đầu|before the first card
+bạn được hỏi trước|you are asked first
+sau đó từng máy chỉ nhìn bài của mình mà quyết.|then each computer decides from its own cards only.
+Người báo đi trước và phải ra hết bài mà không bị ai chặn.|The caller leads and must play every card without being beaten.
+Chặn được một lần là ván kết thúc ngay|One block ends the game at once
+người chặn thắng (bạn chặn được thì nhận # lần).|the blocker wins (if you block, you take # times).
+Bạn báo Sâm trọn lọt thì nhận # lần mức đặt (đã trừ phế).|If your Sam call goes through you take # times your bet (rake already off).
+Báo hỏng chỉ mất mức đã đặt|A failed call loses only your bet
+không trừ thêm.|nothing more.
+Máy luôn chặn khi chặn được.|The computers always block when they can.
+Đây là trò đối kháng có kỹ năng|This is a skill game against opponents
+mô phỏng nhiều ván|in large simulations
+đánh như máy thu về khoảng #%|playing like the computers returns about #%
+chọn lúc báo Sâm kỹ thì khoảng #%.|choosing Sam calls carefully returns about #%.
+Người tính bài giỏi hơn máy có thể thu cao hơn.|A player who counts cards better than the computers can earn more.
+Xem bài rồi chọn|Look at your cards
+báo Sâm hay không?|call Sam or not?
+Không báo|No call
+Báo Sâm trọn lọt nhận #|A Sam call that goes through takes #
+bị chặn là thua.|one block and you lose.
+Không báo thì Bảy Phong đi trước.|Without a call Bay Phong leads.
+Không báo thì Út Diễm đi trước.|Without a call Ut Diem leads.
+Không báo thì Năm Khôi đi trước.|Without a call Nam Khoi leads.
+Không báo thì bạn vẫn đi trước.|Without a call you still lead.
+Bạn báo Sâm|You call Sam
+Bảy Phong báo Sâm|Bay Phong calls Sam
+Út Diễm báo Sâm|Ut Diem calls Sam
+Năm Khôi báo Sâm|Nam Khoi calls Sam
+BÁO SÂM!|SAM CALL!
+Bạn chặn được Sâm của Bảy Phong.|You blocked Bay Phong's Sam.
+Bạn chặn được Sâm của Út Diễm.|You blocked Ut Diem's Sam.
+Bạn chặn được Sâm của Năm Khôi.|You blocked Nam Khoi's Sam.
+Bảy Phong chặn được Sâm của Bạn.|Bay Phong blocked your Sam.
+Út Diễm chặn được Sâm của Bạn.|Ut Diem blocked your Sam.
+Năm Khôi chặn được Sâm của Bạn.|Nam Khoi blocked your Sam.
+Bạn báo Sâm thành công.|Your Sam call went through.
+Bảy Phong báo Sâm thành công.|Bay Phong's Sam call went through.
+Út Diễm báo Sâm thành công.|Ut Diem's Sam call went through.
+Năm Khôi báo Sâm thành công.|Nam Khoi's Sam call went through.
+Bảy Phong chặn được Sâm của Út Diễm.|Bay Phong blocked Ut Diem's Sam.
+Bảy Phong chặn được Sâm của Năm Khôi.|Bay Phong blocked Nam Khoi's Sam.
+Út Diễm chặn được Sâm của Bảy Phong.|Ut Diem blocked Bay Phong's Sam.
+Út Diễm chặn được Sâm của Năm Khôi.|Ut Diem blocked Nam Khoi's Sam.
+Năm Khôi chặn được Sâm của Bảy Phong.|Nam Khoi blocked Bay Phong's Sam.
+Năm Khôi chặn được Sâm của Út Diễm.|Nam Khoi blocked Ut Diem's Sam.
+Sảnh mười lá!|Ten-card straight!
+Năm đôi!|Five pairs!
+Bài đối kháng: thắng thua do lá bài, cách đánh và lúc báo Sâm. Ép tỉ lệ sẽ thành chia bài gian.|A head-to-head card game: results come from the cards, the play and the Sam calls. Forcing a return rate would mean rigged dealing.
+Tới trắng|Instant win
+tứ quý heo|four twos
+`;
 const NGU = (() => { try { return localStorage.getItem('omegavi_lang') === 'en' ? 'en' : 'vi'; } catch { return 'vi'; } })();
 const DAU = /[À-ÖØ-öø-ÿĂăĐđĨĩŨũƠơƯưẠ-ỹ]/, SO = /\d+(?:[.,]\d+)*/g;
 const enSo = n => n.replace(/[.,]/g, (c, i) => /^\d{3}(?!\d)/.test(n.slice(i + 1)) && c === '.' ? ',' : '.');

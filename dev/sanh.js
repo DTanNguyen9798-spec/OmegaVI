@@ -2,7 +2,7 @@
 // Van bat dau khi pay() tru chip xong ma tro khong co van dang do; luc do hoi may chu (dong bo) va lay kich ban dung mot lan.
 (() => {
   const KB = DEV_KICHBAN;
-  const goc = { rnd, deck, pay, settle, save, leave, tlNew, pmDeal, luFire, luHit, luRefund };
+  const goc = { rnd, deck, pay, settle, save, leave, tlNew, pmDeal, luFire, luHit, luRefund, smNew };
   let van = null; // kich ban cua van dang dung, giu tu pay() toi settle() hoac toi khi van nam trong w.live
   let hien = null; // ket qua dang tren man la cua van sap san nao
   let cho = {}; // { tro: kich ban } dang cho, hoi dinh ky; chi de hien nhan va cho Me Luoi Day
@@ -49,6 +49,7 @@
   };
   deck = () => { const b = van?.bai; if (!b) return goc.deck(); van.bai = null; return b; };
   tlNew = (bet, lead, cards) => goc.tlNew(bet, van ? van.truoc ?? lead : lead, cards);
+  smNew = (bet, turn, cards) => goc.smNew(bet, van?.truoc ?? turn, cards);
   pmDeal = (bet, first, d) => goc.pmDeal(bet, van?.truoc ?? first, d);
   // Van nhieu buoc: ghi phan con lai cua kich ban vao van dang do, tai lai trang van dung
   save = () => {

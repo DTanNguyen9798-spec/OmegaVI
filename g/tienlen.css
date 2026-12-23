@@ -71,6 +71,9 @@ dialog.g-tienlen .tl-felt:has(.tl-logo) .tl-in{display:none}
 .g-tienlen .tl-hand .tl-gap:before{content:'';position:absolute;left:-1px;top:10%;bottom:10%;width:3px;border-radius:3px;background:#ffd23e}
 .g-tienlen .tl-acts{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:8px}
 .g-tienlen .tl-acts .go{min-height:44px;padding:7px 2px;font-size:15px;white-space:nowrap}
+/* Sam Loc: hai nut bao Sam */
+.g-tienlen .tl-acts.sm-hoi{grid-template-columns:1fr 1fr}
+.g-tienlen .sm-hoi+.rule{margin:6px 0 0}
 dialog.g-tienlen .msg{color:#ffe7b0;text-shadow:0 1px 2px #000}
 /* Toi luot minh: dong chu thanh the vang co quang */
 dialog.g-tienlen .msg.tl-luot{width:fit-content;max-width:100%;margin-inline:auto;padding:2px 18px;border-radius:20px;font-weight:800;color:#2a1503;text-shadow:none;background:linear-gradient(#fff0bd,#e2ae4e);box-shadow:0 0 0 1px #6d4312,0 0 16px 2px #ffbe4a99}

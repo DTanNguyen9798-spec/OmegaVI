@@ -46,6 +46,8 @@ C. Các trò còn lại: đối chiếu đặc tả và dựng hình mới, mỗ
 
 - 23/12 đêm: thêm trò Cào Thẻ (mục 14, `caothe`), tỉ lệ trả 96% tính chính xác trong `test/caothe.test.js`; `soi.js` tính lại được ván Cào Thẻ và Leo Tháp. Chưa có review Opus.
 
+- 23/12 đêm: thêm trò Sâm Lốc (mục 6, `samloc`): 1 người 3 máy, 10 lá, báo Sâm, chặt heo bằng tứ quý; dùng chung g/tienlen.js (Tiến Lên, Đếm Lá giữ nguyên hành vi). `test/samloc.test.js`; `soi.js` tính lại được ván. CHƯA có review Opus (đụng chip).
+
 ## Đã tự chọn
 - Diều: bỏ qua Thu 350ms sau khi thả và bỏ qua Thả 500ms sau khi ván kết thúc (hai nút cùng chỗ).
 - Vòng Quay Lộc: 24 ô bằng nhau, x8 x3 x2 x1,5 x1 x0,5 x0 theo số ô 1, 1, 3, 2, 2, 2, 13; không nổ hũ.
@@ -61,3 +63,8 @@ C. Các trò còn lại: đối chiếu đặc tả và dựng hình mới, mỗ
 - Cào Thẻ: ba hình giống nhau trên 9 ô; x100, 25, 10, 5, 3, 2, 1 với xác suất 0,05 / 0,3 / 1 / 3 / 5 / 14 / 15,5% (không trúng 61,15%); không chỉnh thì tổng trả 96%.
 - Cào Thẻ: thẻ không trúng lấy 9 hình từ bộ 14 (7 loại, mỗi loại 2); thẻ trúng 3 hình trúng + 6 hình từ 12 hình còn lại, xáo vị trí; ghi rõ trong trò.
 - Cào Thẻ: cào được khoảng 60% thì mở hết; thẻ còn che thì số dư chưa cộng thưởng và không mua thẻ mới; phần đã cào không lưu (mở lại thì che kín, kết quả giữ nguyên).
+- Sâm Lốc: không xét chất, sảnh không chứa 2, không đôi thông; tứ quý chặt 1 heo hoặc đôi heo, chặt không phạt chip; được về bằng heo; tới trắng là tứ quý heo, sảnh mười lá, năm đôi (trả x3,8).
+- Sâm Lốc: người đi trước rút ngẫu nhiên mỗi ván (nếu người thắng đi trước thì tăng cược sau khi thắng là ăn được).
+- Sâm Lốc: thu một mức đặt lúc chia; về nhất x3,8; bạn báo Sâm trọn lọt x4,75, báo hỏng không mất thêm. Người chơi được hỏi báo Sâm trước máy.
+- Sâm Lốc mô phỏng (người chơi ghế 0): đánh như máy 95%; báo Sâm khôn (thử mọi cách chia bài, rút thử bài đối thủ, 160.000 ván) 97,2%; x6 sẽ là 99,4%, x7,6 là 102% nên chốt 4,75. Các kiểu đánh dễ (120.000 ván mỗi kiểu) cao nhất 97%; báo Sâm khôn ghép kiểu đánh tốt nhất khoảng 98% (40.000 ván, sai số khoảng 1%). Chưa thử người chơi mô phỏng tới cuối ván (đếm bài), kiểu đó có thể quá 100% như mọi trò bài đối kháng.
+- Sâm Lốc: máy không bao giờ bỏ lượt khi chặn được. Bản đầu (theo máy Tiến Lên, hay bỏ lượt) bị người chơi "luôn chặn" ăn 106%.

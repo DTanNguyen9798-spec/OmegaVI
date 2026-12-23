@@ -2,6 +2,7 @@
 // Kieu: nen, xoe (bai dap xuong roi xoe), roi (roi xuong nay len), noi (lo lung ca lop), dua (dung dua), lac (rung lac), quay (xoay tron), bung (toe ra tu tam), lap (nhap nhay), nhay, up (nap up xuong roi mo), dam (hai ben lao vao nhau), song, luon, boi, quaynguoc, mua (roi tu tren xuong lien tuc)
 const ANH = {
   tienlen: [['nen', 'nen'], ['den1', 'dua', '7% -8%'], ['den2', 'dua', '93% -8%'], ['bich', 'xoe', '50% 80%', 39], ['chuon', 'xoe', '50% 80%', 13], ['ro', 'xoe', '50% 80%', -13], ['co', 'xoe', '50% 80%', -39], ['tien', 'noi'], ['tia', 'bung', '50% 74%']],
+  samloc: [['nen', 'nen'], ['l1', 'xoe', '50% 85%', 18], ['l2', 'xoe', '50% 85%', 0], ['l3', 'xoe', '50% 85%', -18], ['chu', 'roi', '50% 74%'], ['bui', 'lap']],
   demla: [['nen', 'nen'], ['l1', 'xoe', '50% 85%', 24], ['l2', 'xoe', '50% 85%', 8], ['l3', 'xoe', '50% 85%', -8], ['l4', 'xoe', '50% 85%', -24], ['so', 'roi', '50% 70%']],
   phom: [['nen', 'nen'], ['9s', 'xoe', '34% 72%', 16], ['9c', 'xoe', '34% 72%', 0], ['9d', 'xoe', '34% 72%', -16], ['5h', 'xoe', '66% 82%', 18], ['6h', 'xoe', '66% 82%', 0], ['7h', 'xoe', '66% 82%', -18], ['tien', 'noi'], ['canhbay', 'bung', '50% 60%'], ['dom', 'lap']],
   baicao: [['nen', 'nen'], ['j', 'xoe', '50% 90%', 22], ['q', 'xoe', '50% 90%', 0], ['k', 'xoe', '50% 90%', -22], ['chin', 'roi', '50% 74%'], ['bui', 'lap']],

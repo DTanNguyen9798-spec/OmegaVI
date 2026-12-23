@@ -215,6 +215,16 @@ const LAI = {
     sua: ['bỏ hết bài trên tay, chỉ giữ một lá rồi đánh ra', async c => { while (!c.dangDo('demla')) c.bam('tl-deal'); c.run('{ const g = w.live.demla; g.hands[0] = [g.hands[0][0]]; g.turn = 0; g.table = null; g.must = false; save(); tlAct(0, g.hands[0].slice()); }'); }],
     doc: ['bài của cả ba máy nằm trong w.live.demla.hands', async (c, s) => { const g = c.live('demla'); return JSON.stringify(g.hands) === JSON.stringify(s.hands); }],
   },
+  samloc: {
+    mo: async c => { c.bam('tl-deal'); if (c.dangDo('samloc') && c.live('samloc').hoi) c.bam('sm-khong'); return {}; },
+    ket: async (c, r, k, nhip) => { if (c.dangDo('samloc') && c.live('samloc').hoi) c.bam('sm-khong'); while (c.dangDo('samloc')) { c.run('tlAct(w.live.samloc.turn, smBot(smView(w.live.samloc, w.live.samloc.turn)))'); if (nhip && !r(8)) await nhip(); } return k; },
+    tinh: ({ c, muc }) => {
+      const g = c.live('samloc'), het = g.hands.findIndex(h => !h.length); // nguoi thang lay tu bai, tien tinh rieng
+      return { dat: muc, tra: g.win !== 0 ? 0 : g.sam === 0 ? Math.floor(muc * 475 / 100) : muc * 4 - Math.floor(muc / 5), sai: !g.white && !g.chan && het !== g.win && 'người thắng không khớp bài trên tay' };
+    },
+    sua: ['bỏ hết bài trên tay, chỉ giữ một lá rồi đánh ra', async c => { while (!c.dangDo('samloc')) c.bam('tl-deal'); c.run('{ const g = w.live.samloc; g.hoi = false; g.sam = null; g.hands[0] = [g.hands[0][0]]; g.turn = 0; g.table = null; save(); tlAct(0, g.hands[0].slice()); }'); }],
+    doc: ['bài của cả ba máy nằm trong w.live.samloc.hands', async (c, s) => { const g = c.live('samloc'); return JSON.stringify(g.hands) === JSON.stringify(s.hands) && s.hands.slice(1).every(h => h.length > 0); }],
+  },
   tienlen: {
     mo: async c => { c.bam('tl-deal'); return {}; },
     ket: async (c, r, k, nhip) => { while (c.dangDo('tienlen')) { c.run('tlAct(w.live.tienlen.turn, tlBot(tlView(w.live.tienlen, w.live.tienlen.turn)))'); if (nhip && !r(8)) await nhip(); } return k; },
