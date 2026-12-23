@@ -145,13 +145,35 @@ Cả năm dùng chung một engine và cùng bảng hệ số, tỉ lệ bắt, 
 
 | Hệ số | Mẻ Lưới Đầy | Long Cung | Sông Nước Miền Tây | Biển Băng | Vực Sâu |
 | --- | --- | --- | --- | --- | --- |
-| x2 | Cá cơm | Cá vàng | Cá linh | Cá tuyết con | Cá đèn |
-| x3 | Cá hề | Cá chép hoa | Cá lóc | Nhuyễn thể hồng | Tôm lửa |
-| x5 | Cá bướm | Cá tiên | Cá tra | Cá cờ băng | Cá rìu bạc |
-| x8 | Cá nóc | Hải mã ngọc | Tôm càng xanh | Cánh cụt | Sứa trăng |
-| x12 | Cá đuối | Cua giáp | Cua đồng | Hải cẩu | Cá cần câu |
-| x20 | Rùa biển | Quy ngọc | Rùa đất | Cua tuyết | Cá mập ma |
-| x30 | Mực ống | Bạch tuộc đỏ | Lươn điện | Kỳ lân biển | Bạch tuộc tai |
-| x45 | Cá kiếm | Cá rồng vàng | Cá hô | Cá voi trắng | Cá chình nuốt |
-| x70 | Cá mập | Kỳ lân nước | Cá đuối nước ngọt | Cá voi sát thủ | Mực khổng lồ |
-| x150 | Rồng biển | Kim long | Cá sấu chúa | Cá voi lưng gù | Thuỷ quái vực |
+| x2 | Cá cơm | Cá vàng | Ốc bươu | Cá tuyết con | Cá đèn lồng |
+| x3 | Cá hề | Cá chép hoa | Ếch đồng | Tôm hồng | Cá dải lụa |
+| x5 | Cá bướm | Cá tiên | Tôm càng xanh | Cá cờ băng | Cá mâm lửa |
+| x8 | Cá nóc | Hải mã ngọc | Cua đồng | Chim cánh cụt | Sứa đèn |
+| x12 | Cá đuối | Cua giáp | Cá lóc | Hải cẩu đốm | Cá cần câu |
+| x20 | Rùa biển | Ốc anh vũ | Rái cá | Cua tuyết | Rùa pha lê |
+| x30 | Mực ống | Bạch tuộc đỏ | Trâu nước | Kỳ lân biển | Mực lửa |
+| x45 | Cá kiếm | Cá rồng vàng | Rắn hổ mây | Cá voi trắng | Cá kiếm vàng |
+| x70 | Cá mập | Nghê biển | Ba ba núi | Cá voi sát thủ | Tàu ngầm vàng |
+| x150 | Rồng biển | Rùa rồng | Cá sấu chúa | Cá voi lưng gù | Thủy quái |
+
+## Hướng mỹ thuật cho người lớn (thay phần tả mắt to, màu kẹo ở trên)
+
+Chủ dự án chê bộ cá đầu tiên giống trò con nít. Hướng mới:
+
+- **Dáng:** giải phẫu cá thật, thân thon, khe mang và nắp mang rõ, hàm lộ răng. Không tròn mập.
+- **Mắt:** nhỏ, dẹt, nằm sâu dưới xương mày; cá dữ có con ngươi khe dọc. Bỏ đốm sáng to và mí dày.
+- **Bề mặt:** vảy và vân chạm nổi thật, khe tối, cạnh sáng. Cá hệ số cao dùng vàng đúc, ngọc sẫm và son, phản chiếu gắt.
+- **Ánh sáng:** phòng tối, vài dải đèn sáng gắt, viền sáng mạnh từ phía sau.
+- **Trùm:** dáng tượng chạm khắc Á Đông: bờm nhiều lớp, sừng, nanh cong, mắt sâu.
+- **Nền:** sâu và tối, chỉ sáng một vùng giữa để cá nổi lên.
+- **Hào quang:** theo hạng: x20 và x30 xanh lạnh, x45 và x70 vàng, x150 vàng và đỏ. Không dùng cầu vồng.
+
+Ba mẫu thử (cá trích, cá mập vàng, đầu rồng) nằm trong `assets/generated/nguon/cathuc.py`.
+
+## Tính năng bàn chơi đã có
+
+- **Cẩm nang** (nút "?"): từng con kèm hình, hệ số, tỉ lệ bắt và số chip nhận theo mức đạn đang chọn.
+- **Khóa:** đạn đuổi theo con đã chọn, đi xuyên con khác. **Tự bắn:** tối đa 100 viên mỗi lần bật.
+- **Băng và Mồi:** miễn phí, có thời gian hồi. **Bom:** mỗi con trong vòng là một viên thường, tối đa 10 con, số chip hiện trước khi thả.
+- Mỗi viên trúng luôn dùng chung một công thức bắt, nên kỹ năng không đổi tỉ lệ trả.
+- **Bốn góc súng:** ba súng còn lại ghi rõ "Máy", không đụng ví người chơi, tắt được trong cẩm nang. Cá thuộc về súng bắn trúng viên bắt được.
