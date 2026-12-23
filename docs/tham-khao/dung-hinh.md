@@ -160,3 +160,21 @@ Commit `0e80c2e` (gộp nhánh chính ở `d9efe0a`), đã push `claude/dung-hin
 - Không đổi hệ số, luật, số dư, trả chip. `mini.js` chỉ đổi mấy dòng diễn hình trong nút Chia (nhánh `claude/may-chu-giu-chip` nếu tách hàm diễn thì gọi `pkCuon(bài cũ)` và `pkMung(bậc)`).
 - `node --test` trừ `live.test.js`: 239 đạt, 5 trượt, y hệt bản trước khi sửa.
 - Còn thiếu: hũ, ô hũ, cảnh nổ hũ (không làm theo yêu cầu); 3 máy, Siêu tốc, Tự động, lịch sử; ô sảnh riêng vẫn hình cũ (`g/anh.js`, `sanhsong.js`); chưa thử trên điện thoại thật.
+
+## Cao Thấp và Thả Bi: phần hình ưu tiên A (dung-hinh, 23/12/2026)
+
+Commit `1e0717c` (Cao Thấp), `f742fc2` (Thả Bi), gộp nhánh chính ở `e53ff05`, đã push `claude/dung-hinh-local`. Ảnh thử `thu-dung\cao-thap\`, `thu-dung\tha-bi\` (`tong.png`).
+
+Cao Thấp
+- Lỗi "lá A hiện x0.00": đã được sửa sẵn từ commit `b7e5d47` (nút ghi "Không có lá cao hơn"); chạy thử lại trên trình duyệt đúng như vậy. Không sửa phần tính tiền; `danh-gia-giao-dien.md` và `viec-can-lam.md` còn ghi lỗi cũ.
+- Xong: khung chơi ngang và dọc, hai nút lớn Cao/Thấp (mở, nhấn, khóa, đang lật) kèm hệ số và số bậc trúng, bộ bài mới, dải lá đã ra, dấu "Đúng" / "Chưa đúng", nút Lật bài và Dừng. `nguon/caothap_ban.py`, `g/caothap.css`, khối `PLAY.caothap` trong `games.js` (chỉ phần vẽ). Luật giữ nguyên (A lớn nhất, bằng là thua).
+- Còn thiếu: lá xòe quạt khi dừng thắng lớn (B), lịch sử lượt, ô sảnh vẫn hình cũ; 360x640 lúc chờ đặt phải cuộn mới thấy nút Lật bài (127 px).
+
+Thả Bi
+- Xong: bảng "đài quan sát đêm", đinh sao thường và lóe, bi thủy tinh có đuôi sáng, ô bốn màu (dưới x1 xám lam), rơi nhanh khoảng 1,2 s, ô lún, số nổi, cột sáng từ x2, sóng sáng qua đinh từ x10, dải 8 kết quả gần nhất, bảng lớn trên màn ngang. `nguon/thabi_ban.py`, `g/thabi.js`, `g/thabi.css`. Không sửa `mini.js`, giữ 8 hàng và ba mức Êm/Vừa/Gắt.
+- Còn thiếu: nhiều bi cùng lúc, thả tự động (đụng phần tiền), dải chữ mức x50 (repo tối đa x29), ô sảnh vẫn hình cũ; 360x640 cuộn 19 px.
+
+Chung
+- `node --test` trừ `live.test.js`: 240 đạt, 4 trượt (4 mục này cũng trượt trên bản trước khi sửa).
+- Chưa thử trên điện thoại thật.
+- Gộp với `claude/may-chu-giu-chip`: `games.js` tự gộp; `mini.js` xung đột ở phần Mini Poker (không do hai trò này), hàm `pkDien` của nhánh đó cần gọi `pkCuon`, `pkMung`.
