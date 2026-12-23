@@ -241,7 +241,7 @@ function chiaBai(el, tre, { bay = true, lat = true, cham = 260 } = {}) {
     }
   };
   // Cham bat ky dau trong luc dien cung la bo qua (tranh cham doi ngay sau nut dat)
-  $('dlg').addEventListener('pointerdown', e => { if (dien.ket && !e.target.closest?.('#close') && performance.now() - dien.luc > 280) dien.ket(); });
+  $('dlg').addEventListener('pointerdown', e => { if (dien.ket && !e.target.closest?.('#close,#body.nan .batup') && performance.now() - dien.luc > 280) dien.ket(); });
 }
 
 // kq: van vua xong { tai, bet, thang } de ben thang sang len

@@ -910,6 +910,9 @@ Chọn nhanh #|Quick pick #
 Thêm số lượng chọn nhanh|More quick picks
 Quay bóng|Draw balls
 Bỏ qua hoạt cảnh|Skip animation
+Nặn bát|Squeeze the bowl
+Kéo bát để mở|Drag the bowl to open
+Các ván gần đây|Recent rounds
 Luật và bảng trả đầy đủ|Rules and full payouts
 Chọn # đến # số trong #.|Pick # to # numbers out of #.
 Máy quay # bóng, không trùng nhau.|The machine draws # different balls.
