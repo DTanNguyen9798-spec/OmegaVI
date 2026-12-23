@@ -13,6 +13,7 @@ const tron = x => { const n = Math.round(x); return Math.abs(x - n) < 1e-6 ? n :
 // Dung lai dung luat va bang tra cua ban choi o trinh duyet: nap ca bo tro nhu sanh (maychoi.js), nhu live.js
 const L = nap();
 const { BC, XD, SB, bnShoe, bnBacPlay, bnBacBack, bnLhWin, bnLhBack, sbBack } = L('({ BC, XD, SB, bnShoe, bnBacPlay, bnBacBack, bnLhWin, bnLhBack, sbBack })');
+const { BN_WHEEL, BN_OUT, PK, pkRank, RV_BAG, RV_LINES, rvLine, TB, knMul } = L('({ BN_WHEEL, BN_OUT, PK, pkRank, RV_BAG, RV_LINES, rvLine, TB, knMul })');
 // Quan tri doi muc tra thi tinh bang chinh g/tile.js roi tra bang ve mac dinh ngay
 function theoTile(id, tile, tinh) {
   if (tile === undefined) return tinh();
@@ -30,8 +31,19 @@ function tongCua(c, ds) {
 }
 const nhieuCua = (id, ds, rut, tra) => { const tap = new Set(ds); return { kiem: c => tongCua(c, tap), rut, tra: (c, kq, tile) => theoTile(id, tile, () => tra(c.cua, kq)) }; };
 const tong = a => a.reduce((s, x) => s + x, 0);
+// Tro mot muc dat: cuoc.muc; dung(cuoc) kiem phan lua chon con lai
+const motMuc = (id, rut, tra, dung = () => true) => ({ kiem: c => hopCuoc(c.muc) && dung(c) ? c.muc : 0, rut, tra: (c, kq, tile) => theoTile(id, tile, () => tra(c, kq)) });
+// Keno: 1 den 10 so khac nhau trong 1..40
+const soKeno = c => Array.isArray(c.so) && c.so.length >= 1 && c.so.length <= 10 && new Set(c.so).size === c.so.length && c.so.every(n => Number.isInteger(n) && n >= 1 && n <= 40);
+// Xao 52 la nhu deck() o games.js
+function xaoBai(r) {
+  const d = [];
+  for (let v = 2; v < 15; v++) for (let s = 0; s < 4; s++) d.push([v, s]);
+  for (let i = 51; i; i--) { const j = r(i + 1); [d[i], d[j]] = [d[j], d[i]]; }
+  return d;
+}
 const BC_CON = Object.keys(BC);
-// Moi tro: kiem(cuoc) tra ve tong dat, 0 la khong hop le; rut(r): r(n) la so deu trong [0, n); tra(cuoc, kq, tile): tong nhan lai
+// Moi tro: kiem(cuoc) tra ve tong dat, 0 la khong hop le; rut(r, bai): r(n) la so deu trong [0, n), bai la bo bai sap san cua DEV; tra(cuoc, kq, tile): tong nhan lai
 const LUAT = {
   taixiu: {
     kiem: c => (c.cua === 'tai' || c.cua === 'xiu') && hopCuoc(c.muc) ? c.muc : 0,
@@ -45,9 +57,18 @@ const LUAT = {
   longho: nhieuCua('longho', ['d', 't', 'h'], r => { const [d, t] = bnShoe(2, r); return { d, t, win: bnLhWin(d, t) }; }, (b, kq) => bnLhBack(b, kq.win)),
   baccarat: nhieuCua('baccarat', ['p', 'b', 't'], r => { const l = bnShoe(6, r); let i = 0; return bnBacPlay(() => l[i++]); }, (b, kq) => bnBacBack(b, kq.win)),
   sicbo: nhieuCua('sicbo', Object.keys(SB), r => [r(6) + 1, r(6) + 1, r(6) + 1], (b, kq) => sbBack(b, kq)),
+  // r(37) la vi tri o tren banh xe, khong phai so (kich ban DEV cung tinh theo vi tri)
+  roulette: nhieuCua('roulette', [...Array.from({ length: 37 }, (_, i) => 'n' + i), ...Object.keys(BN_OUT)], r => ({ n: BN_WHEEL[r(37)] }), (b, kq) => L('TILE.ban')('roulette', b, kq)),
+  keno: motMuc('keno', r => { const a = Array.from({ length: 40 }, (_, i) => i + 1); for (let i = 0; i < 10; i++) { const j = i + r(40 - i); [a[i], a[j]] = [a[j], a[i]]; } return a.slice(0, 10); },
+    (c, kq) => tron(c.muc * knMul(c.so.length, kq.filter(n => c.so.includes(n)).length)), soKeno),
+  poker: motMuc('poker', (r, bai) => (bai ?? xaoBai(r)).slice(0, 5), (c, kq) => { const k = pkRank(kq); return k < 0 ? 0 : tron(c.muc * PK[k][1]); }),
+  thabi: motMuc('thabi', r => { const p = [0]; for (let i = 0; i < 8; i++) p.push(p[i] + r(2)); return p; },
+    (c, kq) => tron(c.muc * TB[c.lv][1][kq[8]]), c => typeof c.lv === 'string' && Object.hasOwn(TB, c.lv)),
+  ruong: motMuc('ruong', r => Array.from({ length: 9 }, () => RV_BAG[r(RV_BAG.length)]),
+    (c, kq) => tron(tong(RV_LINES.map(l => rvLine(l.map(i => kq[i])))) * c.muc / 5)),
 };
 
-// sap(tro, pid, cuoc): kich ban thu cua DEV, tra ve { q: [so hoac ham n => so], kb, id } hoac null; xong(sap, dat, tra) goi khi van chot
+// sap(tro, pid, cuoc): kich ban thu cua DEV, tra ve { q: [so hoac ham n => so], bai, kb, id } hoac null; xong(sap, dat, tra) goi khi van chot
 function taoChoi({ store, skTien, Err, player, mine, putW, countPlays, publicCfg, sap = () => null, xong = () => {}, chot = () => {}, rnd = n => crypto.randomInt(n) }) {
   const { db, q } = store, loi = (st, m, them) => { throw new Err(st, m, them); };
   db.exec(`CREATE TABLE IF NOT EXISTS choi_van(pid INTEGER NOT NULL, ma TEXT NOT NULL, tro TEXT NOT NULL, luc INTEGER NOT NULL, cuoc TEXT NOT NULL, dat INTEGER NOT NULL, tra INTEGER NOT NULL, chip INTEGER NOT NULL, ver INTEGER NOT NULL, kq TEXT NOT NULL, kb TEXT, PRIMARY KEY(pid, ma)) WITHOUT ROWID;
@@ -70,7 +91,7 @@ function taoChoi({ store, skTien, Err, player, mine, putW, countPlays, publicCfg
     if ('tile' in cuoc && cuoc.tile !== (tile ?? null)) loi(400, 'Tỉ lệ trả vừa đổi. Đóng trò rồi mở lại để xem mức mới.');
     if (w.chip < dat) loi(400, 'Không đủ chip.', { thieu: true });
     const s = sap(tro, p.id, cuoc), hang = s ? [...s.q] : [];
-    const kq = luat.rut(n => { let v = hang.shift(); if (typeof v === 'function') v = v(n); return Number.isInteger(v) && v >= 0 && v < n ? v : rnd(n); }), tra = luat.tra(cuoc, kq, tile);
+    const kq = luat.rut(n => { let v = hang.shift(); if (typeof v === 'function') v = v(n); return Number.isInteger(v) && v >= 0 && v < n ? v : rnd(n); }, s?.bai), tra = luat.tra(cuoc, kq, tile);
     w.chip += tra - dat;
     if (!Number.isSafeInteger(w.chip) || w.chip < 0) throw new Error(`Số chip sai: ${w.chip}`);
     if (s) w.devBu = (w.devBu || 0) + tra - dat; // van sap san: khong vao lich su, so van, nhiem vu

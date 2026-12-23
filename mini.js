@@ -300,18 +300,24 @@ PLAY.poker = (h = null, msg = 'Chọn mức rồi chia bài', hit = -1) => {
   $('deal').onclick = () => {
     if (!pay(stake)) return PLAY.poker(h, need);
     const c = deck().slice(0, 5), k = pkRank(c), back = k < 0 ? 0 : tron(stake * PK[k][1]);
-    const cu = h && [...document.querySelectorAll('.pk-la')].map(e => [e.innerHTML, hdO(e)]), bet = stake;
-    settle('poker', stake, back); PLAY.poker(c, `${k < 0 ? 'Không có bộ' : PK[k][0]}. ${outcome(back - stake)}`, k);
-    hdDien(1420, 'hd-pk', back - bet, bet, () => { if (back > bet) { document.querySelectorAll('.pk-la.len').forEach((e, i) => { hdNo(e, { n: 7, luc: 60, cho: i * 60, vong: false }); hdKim(e, i * 90); }); hdChip('.table.hand', HD_VI, { n: 8 }); } });
-    if (hdTat()) return;
-    // Gom bai cu, chia nam la up tu bo bai goc phai, roi lat deu tay tung la
-    const b = hdO('.table.hand'), noc = hdDiem(b.x + b.width - 30, b.y + 10, 50);
-    cu?.forEach(([la, o], i) => hdBay(la, o, hdDiem(b.x + 20, b.y - 60, 50), { ms: 240, cho: i * 25, xoay: 40, cong: 10, mo: true }));
-    hdChip(hdChon(), '.table.hand', { n: 3, ms: 280, nay: false });
-    window.sfx?.('deal', .6);
-    document.querySelectorAll('.pk-la').forEach((e, i) => { hdDen(e, noc, { cho: 120 + i * 80, ms: 280, xoay: 160, cong: 20 }); hdLat(e, 640 + i * 130, 240); hdSau(680 + i * 130, () => window.sfx?.('flip')); });
+    const bet = stake;
+    settle('poker', stake, back);
+    pkDien(h, c, bet, back);
   };
 };
+// Dien lai mot van da chot: dung chung voi van do may chu rut (dev/choi.js). h: bai van truoc dang tren man
+function pkDien(h, c, bet, back) {
+  const k = pkRank(c), cu = h && [...document.querySelectorAll('.pk-la')].map(e => [e.innerHTML, hdO(e)]);
+  PLAY.poker(c, `${k < 0 ? 'Không có bộ' : PK[k][0]}. ${outcome(back - bet)}`, k);
+  hdDien(1420, 'hd-pk', back - bet, bet, () => { if (back > bet) { document.querySelectorAll('.pk-la.len').forEach((e, i) => { hdNo(e, { n: 7, luc: 60, cho: i * 60, vong: false }); hdKim(e, i * 90); }); hdChip('.table.hand', HD_VI, { n: 8 }); } });
+  if (hdTat()) return;
+  // Gom bai cu, chia nam la up tu bo bai goc phai, roi lat deu tay tung la
+  const b = hdO('.table.hand'), noc = hdDiem(b.x + b.width - 30, b.y + 10, 50);
+  cu?.forEach(([la, o], i) => hdBay(la, o, hdDiem(b.x + 20, b.y - 60, 50), { ms: 240, cho: i * 25, xoay: 40, cong: 10, mo: true }));
+  hdChip(hdChon(), '.table.hand', { n: 3, ms: 280, nay: false });
+  window.sfx?.('deal', .6);
+  document.querySelectorAll('.pk-la').forEach((e, i) => { hdDen(e, noc, { cho: 120 + i * 80, ms: 280, xoay: 160, cong: 20 }); hdLat(e, 640 + i * 130, 240); hdSau(680 + i * 130, () => window.sfx?.('flip')); });
+}
 
 // ===== Ruong Vinh Biec: 3x3, nam duong, ngoc trai thay moi hinh
 const RV_BAG = Object.entries(RV).flatMap(([k, v]) => Array(v[1]).fill(k));
@@ -328,8 +334,13 @@ PLAY.ruong = (grid = ['song', 'oc', 'sanho', 'sao', 'trai', 'sao', 'sanho', 'oc'
     const g = Array.from({ length: 9 }, () => RV_BAG[rnd(RV_BAG.length)]);
     const hit = RV_LINES.map(l => rvLine(l.map(i => g[i]))), back = tron(hit.reduce((a, b) => a + b, 0) * stake / 5);
     settle('ruong', stake, back);
-    PLAY.ruong(g, `${hit.filter(Boolean).length} đường trúng. ${outcome(back - stake)}`, RV_LINES.filter((l, i) => hit[i]).flat(), back > stake);
-    const bet = stake;
+    ruongDien(g, stake, back);
+  };
+};
+// Dien lai mot van da chot: dung chung voi van do may chu rut (dev/choi.js)
+function ruongDien(g, bet, back) {
+    const hit = RV_LINES.map(l => rvLine(l.map(i => g[i])));
+    PLAY.ruong(g, `${hit.filter(Boolean).length} đường trúng. ${outcome(back - bet)}`, RV_LINES.filter((l, i) => hit[i]).flat(), back > bet);
     hdChip(hdChon(), '.reel', { n: 3, ms: 280, nay: false });
     hdDien(1600, 'spin', back - bet, bet, () => {
       // Ve tung duong trung; chi ban hat khi nhan nhieu hon dat
@@ -342,8 +353,7 @@ PLAY.ruong = (grid = ['song', 'oc', 'sanho', 'sao', 'trai', 'sao', 'sanho', 'oc'
       hdRung('.reel', 4, 180);
       document.querySelectorAll(`.reel span:nth-child(3n+${c + 1})>svg`).forEach(e => hdDien2(e, [{ translate: '0 -38%' }, { translate: '0 12%', offset: .5 }, { translate: '0 -5%', offset: .75 }, { translate: '0 0' }], { duration: 300, easing: 'ease-out' }));
     }));
-  };
-};
+}
 
 // ===== Tha Bi: tam hang chot, chin o, ba muc
 const TB = {
@@ -369,18 +379,23 @@ PLAY.thabi = (at = -1, msg = 'Chọn mức rồi thả bi', path = null) => {
     const bet = stake, back = tron(bet * pay9[p[8]]);
     // Chot chip ngay, dong cua so giua chung khong mat ket qua
     settle('thabi', bet, back);
-    PLAY.thabi(p[8], 'Bi đang rơi...', p);
-    const net = back - bet, xong = () => {
-      onLeave?.(); onLeave = null;
-      PLAY.thabi(p[8], `Ô x${pay9[p[8]]}. ${outcome(net)}`); celebrate(net, bet);
-      const o = document.querySelector(`[data-o="${p[8]}"]`);
-      hdRung('#pegs', 3, 160);
-      if (net > 0) { hdNo(o, { n: 20 }); hdChip(o, HD_VI, { n: 7 }); }
-    };
-    if (still()) return xong();
-    tbRoi(p.map((k, row) => [140 + (k - row / 2) * 30, 9 + row * 22]), p, xong);
+    tbDien(p, bet, back);
   };
 };
+// Dien lai mot van da chot: dung chung voi van do may chu rut (dev/choi.js)
+function tbDien(p, bet, back) {
+  const pay9 = TB[tbLv][1];
+  PLAY.thabi(p[8], 'Bi đang rơi...', p);
+  const net = back - bet, xong = () => {
+    onLeave?.(); onLeave = null;
+    PLAY.thabi(p[8], `Ô x${pay9[p[8]]}. ${outcome(net)}`); celebrate(net, bet);
+    const o = document.querySelector(`[data-o="${p[8]}"]`);
+    hdRung('#pegs', 3, 160);
+    if (net > 0) { hdNo(o, { n: 20 }); hdChip(o, HD_VI, { n: 7 }); }
+  };
+  if (still()) return xong();
+  tbRoi(p.map((k, row) => [140 + (k - row / 2) * 30, 9 + row * 22]), p, xong);
+}
 // Bi nay qua tung chot, moi chot cham vao thi loe sang. Nhip deu nhau o moi chot
 const TB_NHIP = 165;
 function tbRoi(pts, p, xong) {

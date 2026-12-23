@@ -158,13 +158,17 @@ PLAY.keno = (msg = '') => {
     if (knRun) return;
     const res = knPlay();
     if (!res) return PLAY.keno(need);
-    PLAY.keno();
-    $('dlg').scrollTop = 0;
-    datChip($('knglobe'));
-    if (still()) return celebrate(res.back - res.bet, res.bet);
-    knAnimate(res);
+    knDien(res);
   };
 };
+// Dien lai mot van da chot: dung chung voi van do may chu rut (dev/choi.js)
+function knDien(res) {
+  PLAY.keno();
+  $('dlg').scrollTop = 0;
+  datChip($('knglobe'));
+  if (still()) return celebrate(res.back - res.bet, res.bet);
+  knAnimate(res);
+}
 
 // Dien lai ket qua da chot: tung bong bay ra khoi long
 function knAnimate(res) {

@@ -55,13 +55,23 @@
     const cua = { ...sbBets };
     return { cuoc: { cua }, tong: cong(cua), bao: loi => PLAY.sicbo(a[0], loi, a[2]), ghi: r => { sbLast = cua; sbBets = {}; sbGhi(r.kq); }, dien: r => sbDien({ d: r.kq, bet: r.dat, back: r.tra }) };
   });
-  for (const tro of ['baccarat', 'longho']) gan(tro, ['bnGo'], a => {
-    const cua = { ...bnBets[tro] };
+  for (const tro of ['baccarat', 'longho', 'roulette']) gan(tro, ['bnGo'], a => {
+    const cua = { ...bnBets[tro] }, rou = tro === 'roulette', ma = kq => rou ? kq.n : kq.win;
     return {
       cuoc: { cua }, tong: cong(cua),
       bao: loi => PLAY[tro]({ res: a[0]?.res, look: a[0]?.look, msg: loi }),
-      ghi: r => { bnBets[tro] = {}; bnGhi(tro, cua, r.kq.win); },
-      dien: r => bnDien[tro]({ res: r.kq, bets: cua, bet: r.dat, back: r.tra, net: r.tra - r.dat }),
+      ghi: r => { bnBets[tro] = {}; bnGhi(tro, cua, ma(r.kq)); },
+      dien: r => bnDien[tro]({ res: rou ? r.kq.n : r.kq, bets: cua, bet: r.dat, back: r.tra, net: r.tra - r.dat }),
     };
   });
+  // Tro mot muc dat. them(): lua chon kem theo; bao, dien nhu tren
+  const motMuc = (tro, nut, them, bao, dien, ghi) => gan(tro, [nut], a => {
+    const muc = stake, chon = them(a);
+    return { cuoc: { muc, ...chon }, tong: hopCuoc(muc) ? muc : Infinity, bao: loi => bao(a, loi), ghi: ghi && (r => ghi(r, chon)), dien: r => dien(r, a, chon) };
+  });
+  motMuc('poker', 'deal', () => ({}), (a, loi) => PLAY.poker(a[0], loi), (r, a) => pkDien(a[0], r.kq, r.dat, r.tra));
+  motMuc('ruong', 'act', () => ({}), (a, loi) => PLAY.ruong(a[0], loi), r => ruongDien(r.kq, r.dat, r.tra));
+  motMuc('thabi', 'act', () => ({ lv: tbLv }), (a, loi) => PLAY.thabi(a[0], loi), (r, a, c) => { tbLv = c.lv; tbDien(r.kq, r.dat, r.tra); });
+  motMuc('keno', 'knspin', () => ({ so: [...knPicks] }), (a, loi) => PLAY.keno(loi), () => knDien(knLast),
+    (r, c) => { knLast = { balls: r.kq, hits: r.kq.filter(n => c.so.includes(n)).length, back: r.tra, bet: r.dat, k: c.so.length }; });
 })();

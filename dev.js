@@ -17,10 +17,12 @@ const KICHBAN = JSON.parse(vm.runInNewContext(fs.readFileSync(path.join(__dirnam
 // Ham tao() cua kich ban, cho van do may chu rut: nap vao cung hop voi luat tro, vi co kich ban doc cua dang dat (bets) hay giay bai
 hopLuat(fs.readFileSync(path.join(__dirname, 'dev/kichban.js'), 'utf8'));
 function kbSo(tro, kb, cuoc) {
-  const dat = { baucua: 'bets', xocdia: 'xdBets' }[tro];
-  if (dat) hopLuat(`${dat} = ${JSON.stringify(cuoc.cua)}`);
-  try { return [...hopLuat(`DEV_KICHBAN[${JSON.stringify(tro)}][${JSON.stringify(kb)}].tao().q`)]; }
-  finally { if (dat) hopLuat(`${dat} = {}`); }
+  const [bien, gt, ve] = { baucua: ['bets', cuoc.cua, '{}'], xocdia: ['xdBets', cuoc.cua, '{}'], roulette: ['bnBets.roulette', cuoc.cua, '{}'], keno: ['knPicks', cuoc.so, '[]'] }[tro] ?? [];
+  if (bien) hopLuat(`${bien} = ${JSON.stringify(gt)}`);
+  try {
+    const x = hopLuat(`DEV_KICHBAN[${JSON.stringify(tro)}][${JSON.stringify(kb)}].tao()`);
+    return { q: [...(x.q ?? [])], ...(x.bai && { bai: [...x.bai] }) };
+  } finally { if (bien) hopLuat(`${bien} = ${ve}`); }
 }
 const tenTro = id => GAMES.find(g => g.id === id)?.name ?? id;
 
@@ -163,7 +165,7 @@ function gan(captcha) {
       dk = taoDangKy({ store, lim, Err, pub, player, captcha });
       const cc = congCu(store), trong = congCu({ ...store, tx: fn => fn() }); // trong: goi khi da o trong giao dich cua van
       const choi = taoChoi({ store, skTien, Err, player, mine, putW, countPlays, publicCfg, chot,
-        sap: (tro, pid, cuoc) => { const s = trong.batDau(tro, pid); return s.kb ? { ...s, q: kbSo(tro, s.kb, cuoc) } : null; },
+        sap: (tro, pid, cuoc) => { const s = trong.batDau(tro, pid); return s.kb ? { ...s, ...kbSo(tro, s.kb, cuoc) } : null; },
         xong: (s, dat, tra) => { const { noHu } = trong.ketThuc(s.id, dat, tra); if (noHu) setImmediate(phatNoHu, noHu); } }); // phat sau khi giao dich xong
       return {
         ...choi.routes, ...dk.routes,
