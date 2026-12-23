@@ -19,8 +19,10 @@ test('hinh trong canh co tep that', () => {
     for (const t of ten) { co(`${thu}/${t}`); assert.match(luoi, new RegExp(`\\n  ${t}: \\[`), t); }
   }
 });
-test('canh rong dau ho: du ba dai khung, ba dai gon hon 1,6 MB', () => {
-  const tep = [0, 1, 2].map(d => path.join(R, `assets/generated/longho/lop/chien${d}.webp`));
-  assert.ok(tep.reduce((t, f) => t + fs.statSync(f).size, 0) < 1.6e6);
-  assert.match(js, /SS_RH = \{ n: 72,/);
+test('canh rong dau ho: dau thu, mat, la bai dung hinh trong tro, co tep that, khong dung chip', () => {
+  const canh = js.split('function ssLongHo(s) {')[1].split('\n}\n')[0];
+  for (const p of ['longho/nen', 'longho/daurong', 'longho/matrong', 'longho/dauho', 'longho/matho']) { assert.ok(canh.includes(`'${p}'`), p); co(p); }
+  for (const p of ['lung', 'jden', 'jdo', 'qden', 'qdo', 'kden', 'kdo']) co('longho/' + p);
+  assert.match(canh, /'\*Ks'/); // bo bai moi
+  assert.doesNotMatch(canh, /chip/i);
 });
