@@ -1,0 +1,6 @@
+# Dong goi hai trang tu ma da commit: Live (pub/goi) va Dev (pub/goidev)
+cd "$(dirname "$0")"; R=/home/user/OmegaVI; rm -rf sach; mkdir sach; git -C $R archive HEAD | tar -x -C sach
+T=$(grep -o '<meta name="claude:search"[^>]*>' pub/game.html); sed "s#</title>#</title>$T#" sach/index.html > pub/game.html
+python3 goisach.py > goisach.out; rm -rf pub/goidev; cp -r pub/goi pub/goidev; mkdir pub/goidev/dev; cp sach/dev/{khongmaychu,kichban,sanh}.js pub/goidev/dev/
+sed -i 's#<title>[^<]*</title>#<title>OmegaVI Dev</title>#; s#</body>#<script src="dev/khongmaychu.js"></script><script src="dev/kichban.js"></script><script src="dev/sanh.js"></script></body>#' pub/goidev/index.html
+node thugoi.js & node thudev.js & wait
