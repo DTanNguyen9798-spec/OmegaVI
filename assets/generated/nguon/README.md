@@ -15,6 +15,8 @@ mkdir -p r && bl/bin/python tex.py && bl/bin/python tex2.py && bl/bin/python tex
 - Xem thử một trò: `bl/bin/python baucua.py 256 $PWD/r/thu.png tinh`.
 - `lib.py` là vật liệu, đèn và các khối dùng chung; mỗi trò có một tệp riêng. Tiến Lên dựng trước, script nằm ở `../tienlen/nguon`.
 
+Khung bơi của cá trong game (mỗi loài hơn bản gốc 20 khung) dựng bằng `python3 thembk.py <thư mục tạm> 2 3` (cần bpy, numpy, pillow, scikit-image, scipy). Muốn dựng lại từ đầu thì xóa `goc.json` chỉ khi `g/luoi.js` đang là bản gốc, vì tệp đó ghi số khung trước khi cộng. `xuatca.sh`, `lamca.sh`, `cathuc/dungbo.py`, `baicat.sh` còn dùng số khung cũ: chạy chúng sẽ đè mất khung mới.
+
 Cách các lớp chuyển động nằm ở `g/anh.js` (khai lớp) và `g/anh.css` (kiểu chuyển động).
 
 Riêng `rongbien` dựng theo hướng tả thực trên nền `cathuc.py` (đầu rồng trùm cá), không dùng `quayhinh.py`: `rongbien.py` (khung dựng), `rongbien_rong.py`, `rongbien_hinh.py`, `rongbien_nen.py`; cách chạy như trên, cần thêm `scipy` và `scikit-image`. `NHANH=.5` dựng thử nhỏ, `LUONG=8` giới hạn số CPU.

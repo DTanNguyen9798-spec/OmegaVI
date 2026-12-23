@@ -244,15 +244,15 @@ for (const [tro, l] of Object.entries(KICHBAN)) if (tro !== 'luoi') test(`kich b
 });
 
 test('kich ban luoi: vien ban truoc do khong an, vien hoan chip khong mat kich ban', async t => {
-  for (const [kb, thang] of [['batca', 150], ['truot', 0], ['suyt', 0]]) {
-    const g = sanh(t); g.run("play('luoi'); luBet = 1; Object.assign(lu, { W: 500, H: 500, s: 1, cap: 0, filling: false, bossIn: 1e9 }); const ca = () => ({ sp: LU_FISH[9], u: .5, t: 0, hit: 0, dead: 0, waves: 0, amp: 0, ph: 0, L: 1000, rate: 0, p: [.5, .3, .5, .3, .5, .3, .5, .3] }), ban = () => { lu.cool = 0; luFire(); }, chay = n => { for (let i = 0; i < n; i++) luStep(.02); }; const h0 = luHit; window.trung = []; luHit = (...a) => { const r = h0(...a); trung.push(r); return r; };");
+  for (const [kb, thang] of [['batca', 15000], ['truot', 0], ['suyt', 0]]) {
+    const g = sanh(t); g.run("play('luoi'); luBet = 100; Object.assign(lu, { W: 500, H: 500, s: 1, cap: 0, filling: false, bossIn: 1e9 }); const ca = () => ({ sp: LU_FISH[9], u: .5, t: 0, hit: 0, dead: 0, waves: 0, amp: 0, ph: 0, L: 1000, rate: 0, p: [.5, .3, .5, .3, .5, .3, .5, .3] }), ban = () => { lu.cool = 0; luFire(); }, chay = n => { for (let i = 0; i < n; i++) luStep(.02); }; const h0 = luHit; window.trung = []; luHit = (...a) => { const r = h0(...a); trung.push(r); return r; };");
     g.run('ban()'); g.app.cc.dat('luoi', kb); await g.hoi(); // sanh.js hoi dinh ky, o day goi tay
     g.run('ban(); lu.fish = []; chay(300)'); // ca hai vien khong trung ca: hoan chip
     assert.equal(g.run('w.chip'), 1e6); assert.equal(g.app.cc.cho().length, 1, 'chua dung den');
     g.run('ban(); lu.fish = [ca()]; luPlace(lu.fish[0]); chay(60)');
-    assert.deepEqual(g.json('trung'), [thang], kb); assert.equal(g.run('w.chip'), 1e6 - 1 + thang); assert.equal(g.app.cc.cho().length, 0);
-    assert.ok(g.nhan().includes(`VÁN SẮP SẴN: ${KICHBAN.luoi[kb].ten}`), kb); assert.match(g.app.cc.so()[0].nd, new RegExp(`Đặt 1, trả ${thang}$`));
-    g.bam('lu-haul'); assert.equal(g.run('w.chip'), 1e6 - 1 + thang); assert.equal(g.run('w.played'), 7); assert.deepEqual(g.loi, []);
+    assert.deepEqual(g.json('trung'), [thang], kb); assert.equal(g.run('w.chip'), 1e6 - 100 + thang); assert.equal(g.app.cc.cho().length, 0);
+    assert.ok(g.nhan().includes(`VÁN SẮP SẴN: ${KICHBAN.luoi[kb].ten}`), kb); assert.match(g.app.cc.so()[0].nd, new RegExp(`Đặt 100, trả ${thang.toLocaleString("vi-VN")}$`));
+    g.bam('lu-haul'); assert.equal(g.run('w.chip'), 1e6 - 100 + thang); assert.equal(g.run('w.played'), 7); assert.deepEqual(g.loi, []);
   }
 });
 
