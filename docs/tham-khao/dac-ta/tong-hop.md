@@ -40,7 +40,9 @@ Boom Legend: đặc tả không ghi ưu tiên cho cả trò, tôi xếp cuối v
 
 **Mượn ngay cho nhiều trò:** câu trạng thái rõ khi chờ (Xóc Đĩa Live), hệ số ghi ngay trên mục tiêu (Boom Legend), hiệu ứng xu nổ (Happy Fishing), nấc hệ số hiện tại ở giữa và thấy nấc kế tiếp (Wild Bounty).
 
-## 3. Quyết định chủ dự án cần chốt
+## 3. Quyết định đã chốt
+
+**23/12/2026: chủ dự án chốt "theo đề xuất" cho Q1-Q10.** Q3: giữ luật Bầu Cua, ghi rõ hoàn 92,1% trong luật. Q4: giữ x1,9 / x3,8 / x15. Bảng dưới giữ lại để tra.
 
 Tỉ lệ hoàn trả "đang chạy" là tôi tính từ code hiện tại; `PLAN.md` đặt mục tiêu 94-97%.
 
