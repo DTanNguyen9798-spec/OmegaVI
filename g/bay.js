@@ -21,7 +21,7 @@ function dvParseAuto(s) {
   return m >= DV_MIN ? Math.min(DV_MAX, m) : -1;
 }
 let dvAutoText = '', dvTimer = 0, dvRaf = 0, dvEndAt = -1e9;
-function dvStop() { clearInterval(dvTimer); cancelAnimationFrame(dvRaf); dvTimer = dvRaf = 0; }
+function dvStop() { clearInterval(dvTimer); window.DH?.thoi(dvRaf); dvTimer = dvRaf = 0; }
 function dvEnd(g, res) {
   if (g.done) return false;
   const back = res.win ? Math.floor(g.bet * res.m / 100) : 0;
@@ -105,7 +105,7 @@ function dvKet(x) {
 function dvDraw() {
   const cv = $('dvSky'), c = cv && cv.getContext && cv.getContext('2d');
   if (!c || !(cv.clientWidth > 0)) return;
-  const W = cv.clientWidth, H = cv.clientHeight, d = Math.min(window.devicePixelRatio || 1, 2);
+  const W = cv.clientWidth, H = cv.clientHeight, d = window.DH?.dpr() ?? 1;
   if (cv.width !== Math.round(W * d) || cv.height !== Math.round(H * d)) { cv.width = Math.round(W * d); cv.height = Math.round(H * d); }
   c.setTransform(d, 0, 0, d, 0, 0);
   const nay = performance.now(), dt = Math.min(.05, (nay - dvPrev) / 1000); dvPrev = nay;
@@ -249,9 +249,9 @@ PLAY.dieu = (msg = '') => {
     }
     if (still()) dvDraw();
   };
-  const frame = () => { dvRaf = requestAnimationFrame(frame); if (!still()) dvDraw(); };
+  const frame = () => { if (!still()) dvDraw(); };
   dvTimer = setInterval(tick, 80); tick();
-  if (!still()) frame();
+  if (!still()) { frame(); dvRaf = window.DH?.vong(frame, () => DH.cfg().tro); }
   setTimeout(dvDraw, 30);
   onLeave = () => { dvStop(); hdDon(); };
   // Van vua phan dinh luc mo lai: bao thang sau khi cua so da mo

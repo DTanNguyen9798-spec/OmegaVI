@@ -193,6 +193,13 @@ Chưa chơi ván nào.|No rounds played yet.
 Nhạc nền|Music
 Âm lượng|Volume
 Giảm chuyển động|Reduce motion
+Đồ hoạ|Graphics
+Tự động|Automatic
+Tự động (Cao)|Automatic (High)
+Tự động (Vừa)|Automatic (Medium)
+Tự động (Nhẹ)|Automatic (Low)
+Cao|High
+Nhẹ|Low
 Ngôn ngữ|Language
 Trò này đang tạm đóng.|This game is closed for now.
 Trò này đang được làm, sẽ mở sau.|This game is still being made.
