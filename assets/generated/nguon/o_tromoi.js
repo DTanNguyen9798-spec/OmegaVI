@@ -1,4 +1,4 @@
-// Dung anh o sanh cho thantai va khongoc tu chinh hinh ve trong g/*.js. Chay: node assets/generated/nguon/o_tromoi.js (can playwright)
+// Dung anh o sanh cho thantai, khongoc, demla tu chinh hinh ve trong g/*.js. Chay: node assets/generated/nguon/o_tromoi.js (can playwright)
 const { chromium } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path');
 const R = path.join(__dirname, '../../..'), MIME = { '.js': 'text/javascript', '.css': 'text/css', '.html': 'text/html', '.webp': 'image/webp' };
 const srv = http.createServer((q, r) => { const f = path.join(R, decodeURIComponent(q.url.split('?')[0]).replace(/^\/$/, '/index.html')); if (!fs.existsSync(f)) { r.statusCode = 404; return r.end(); } r.setHeader('content-type', MIME[path.extname(f)] || 'application/octet-stream'); fs.createReadStream(f).pipe(r); });
@@ -22,7 +22,15 @@ srv.listen(0, async () => {
     const ngoc = [[10, 18, 3], [89, 22, 4], [7, 54, 2.5], [93, 58, 3], [28, 7, 2], [74, 9, 2.5]].map(([x, y, r]) => `<path d="M${x} ${y - r}L${x + r * .8} ${y}L${x} ${y + r}L${x - r * .8} ${y}Z" fill="url(#ncNgoc)" stroke="#d8fbe6" stroke-width=".3"/><circle cx="${x + r}" cy="${y - r}" r=".5" fill="#fff"/>`).join('');
     const vom = `<path d="M8 100V44Q10 10 50 8T92 44V100" fill="none" stroke="#c99a3f" stroke-width="1.5" opacity=".6"/><path d="M14 100V46Q16 17 50 15T86 46V100" fill="#010806" opacity=".45"/><path d="M0 76H100V100H0Z" fill="#03140f" opacity=".85"/><path d="M0 76H100" stroke="#e8b64a" stroke-width=".6"/>`;
     const ban = `<path d="M0 74Q50 66 100 74V100H0Z" fill="url(#tnDo)"/><path d="M0 74Q50 66 100 74" stroke="#f2c14e" stroke-width=".8" fill="none"/>`;
+    // Tien len dem la: bon la bai (ve bang tlCard) va huy hieu so la
+    const la = (c, x, y, h) => tlCard(c).replace('<svg ', `<svg x="${x}" y="${y}" width="${h * 48 / 68}" height="${h}" `);
+    const ni = `<radialGradient id="ni" cx=".5" cy=".4" r=".75"><stop offset="0" stop-color="#8a2240"/><stop offset=".6" stop-color="#3a0a1c"/><stop offset="1" stop-color="#140308"/></radialGradient><rect width="100" height="100" fill="url(#ni)"/><ellipse cx="50" cy="52" rx="47" ry="38" fill="none" stroke="#c99a3f" stroke-width=".8" opacity=".6"/><ellipse cx="50" cy="52" rx="43" ry="34" fill="none" stroke="#e8c87a" stroke-width=".4" stroke-dasharray="1.5 2" opacity=".5"/>`;
+    const so = `<circle cx="50" cy="66" r="11" fill="#12060c" stroke="url(#gGold)" stroke-width="2.5"/><text x="50" y="70.5" font-family="Georgia,serif" font-size="13" font-weight="700" text-anchor="middle" fill="#ffe9a6">13</text>`;
     return {
+      'demla/nen': await anh(ni),
+      // ve san theo quat: moi la nghieng quanh (50, 85), khop goc trong g/anh.js
+      ...Object.fromEntries(await Promise.all([[0, -24], [49, -8], [50, 8], [51, 24]].map(async ([c, goc], n) => [`demla/l${n + 1}`, await anh(`<g transform="rotate(${goc} 50 85)">${la(c, 34, 16, 46)}</g>`)]))),
+      'demla/so': await anh(so),
       'thantai/nen': await anh(nen('#c22a22', '#6a0a10', '#1a0204', '#ffd860') + ban),
       'thantai/tuong': await anh(vat(TN_HINH.than, 24, 6, 52)),
       'thantai/vang': await anh(vat(TN_HINH.nen, 3, 50, 36, -8)),

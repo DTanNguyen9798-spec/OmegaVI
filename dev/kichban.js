@@ -59,6 +59,10 @@ const DEV_KICHBAN = (() => {
       chatheo: kb('Chặt heo', 'Máy đánh heo ngay trước lượt đầu của bạn, bạn có tứ quý để chặt', () => ({ bai: DEV_CHATHEO.map(tlPair), truoc: 1 })),
       suyt: kb('Suýt: tới trắng thiếu lá A', 'Bạn có đủ từ 3 tới K, thiếu A mới thành sảnh rồng. Bảy Phong có bốn con 2 và tới trắng', () => ({ bai: bo([...[3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13].map((r, i) => [r, i % 4]), [3, 1], [4, 2], ...[0, 1, 2, 3].map(s => [2, s])]) })),
     },
+    demla: {
+      toitrang: kb('Tới trắng sảnh rồng', 'Bạn có đủ 3 tới A, ba nhà còn lại trả mỗi nhà 13 lá', () => ({ bai: bo([3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 2].map((r, i) => [r, i % 4])), truoc: 0 })),
+      suyt: kb('Suýt: tới trắng thiếu lá A', 'Bạn thiếu A mới thành sảnh rồng. Bảy Phong có bốn con 2 và tới trắng, bạn trả 13 lá', () => ({ bai: bo([...[3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13].map((r, i) => [r, i % 4]), [3, 1], [4, 2], ...[0, 1, 2, 3].map(s => [2, s])]) })),
+    },
     phom: {
       u: kb('Ù ngay', 'Bạn đi đầu với ba phỏm và một lá lẻ, ù khi vừa chia', () => ({ bai: bo([], [[3, 0], [3, 1], [3, 2], [9, 0], [9, 1], [9, 3], [5, 3], [6, 3], [7, 3], [13, 0]]), truoc: 0 })),
       mayu: kb('Máy ù ngay', 'Mèo Mun đi đầu và ù khi vừa chia, bạn thua', () => {

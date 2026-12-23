@@ -91,3 +91,13 @@ if (typeof TILE === 'object') {
   };
   if (typeof CFG === 'object') TILE.ap(CFG.tile);
 }
+
+// Canh song o trang chu cho cac tro trong tep rieng (thantai, khongoc, demla): nen, quang sang, cac lop hinh nhun va lac
+function tmCanh(s, [nen, ...lop]) {
+  ssCanh(s, nen, .2);
+  const x = s.cx, y = s.H * (s.rong ? .5 : .43), h = s.rong ? s.H * 1.15 : Math.min(s.W, s.H) * .96;
+  ssSang(s.c, x, y - h * .1, h * .55, '#ffd45a', .26 + .14 * Math.sin(s.t * 3));
+  lop.forEach((p, i) => ssAnh(s.c, p, x, y + Math.sin(s.t * (2.4 + i * .4) + i * 1.9) * h * .022, h * (1 + Math.sin(s.t * 3.1 + i) * .014), Math.sin(s.t * 1.8 + i * 2) * .03));
+  ssMua(s, s.rong ? 12 : 5, s.u * .08);
+}
+if (typeof SS_CANHS === 'object') SS_CANHS.thantai = s => tmCanh(s, ['thantai/nen', 'thantai/tuong', 'thantai/vang', 'thantai/coc']);

@@ -80,7 +80,7 @@ test('quà, mã quà, điểm danh vào đúng nguồn', async t => {
 
 test('tỉ lệ: mức sai và trò không chỉnh được bị từ chối; lưu chung, có lịch sử, về mặc định', async t => {
   const m = await mo(t), a = await m.quan(), p = await m.nguoi('xem_tile'), goi = (doi, k = khoa()) => a.post('admin/qt/tile', { doi, reason: 'thử mức', key: k });
-  const s = (await a.get('admin/qt/tile')).j; assert.deepEqual(s.muc, {}); assert.deepEqual(Object.keys(s.khong).sort(), ['phom', 'tienlen', 'xidach']); assert.equal(Object.keys(s.bang).length, require('../server.js').GAMES.length - 3);
+  const s = (await a.get('admin/qt/tile')).j; assert.deepEqual(s.muc, {}); assert.deepEqual(Object.keys(s.khong).sort(), ['demla', 'phom', 'tienlen', 'xidach']); assert.equal(Object.keys(s.bang).length, require('../server.js').GAMES.length - 4);
   for (const d of [{ taixiu: 84 }, { taixiu: 99.5 }, { taixiu: 90.2 }, { taixiu: '90' }, { tienlen: 90 }, { khongco: 90 }, {}]) assert.equal((await goi(d)).status, 400, JSON.stringify(d));
   const x = (await a.post('admin/qt/tile/xem', { id: 'taixiu', muc: 90 })).j; assert.ok(Math.abs(x.cua[0][1] - .9) < .005); assert.ok(Math.abs(x.thu.ti - .9) < 5 * x.thu.sai + .005, JSON.stringify(x.thu));
   assert.deepEqual((await p.get('state')).j.cfg.tile, {}, 'xem trước không áp');

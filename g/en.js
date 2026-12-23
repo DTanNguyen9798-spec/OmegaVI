@@ -1,6 +1,17 @@
 // Tieng Anh: dich chu dang hien tren trang. Ma tro choi van viet tieng Viet; tep nay thay chu sau khi trang ve xong.
 // Moi dong: tieng Viet|English. So trong cau viet la #, giu dung thu tu. Cau ghep thi dich tung ve.
 const EN_TU = `
+Tiến Lên Đếm Lá|Tien Len Card Count
+Đếm lá|Card count
+Mỗi lá #|# per card
+Mỗi lá giá # chip.|Each card costs # chips.
+Giữ trước # (# lá), chơi xong trả lại phần dư.|# (# cards) is held up front; the rest is returned after the hand.
+Về nhất thì ba nhà còn lại trả theo số lá còn trên tay, mỗi lá bằng mức đặt.|The other three pay the winner for each card left, at your bet per card.
+Cóng (chưa đánh được lá nào) tính # lá.|Skunked (no card played) counts as # cards.
+Mỗi con # còn trên tay tính thêm # lá.|Each # left in hand adds # cards.
+Một nhà trả nhiều nhất # lá.|A player pays at most # cards.
+Tới trắng: mỗi nhà trả # lá.|Instant win: each player pays # cards.
+Người về nhất nhận số chip thu được, trừ #% phế (làm tròn xuống).|The winner collects the chips less a #% rake (rounded down).
 Thần Tài #x#|Wealth God #x#
 Kho Ngọc Cổ|Ancient Jade Vault
 Thỏi vàng|Gold ingot

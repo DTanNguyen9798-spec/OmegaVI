@@ -117,3 +117,5 @@ if (typeof TILE === 'object') {
   };
   if (typeof CFG === 'object') TILE.ap(CFG.tile);
 }
+
+if (typeof SS_CANHS === 'object') SS_CANHS.khongoc = s => tmCanh(s, ['khongoc/nen', 'khongoc/mat', 'khongoc/do', 'khongoc/lam']);

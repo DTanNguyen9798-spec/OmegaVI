@@ -174,6 +174,17 @@ const LAI = {
     mu: c => { c.bam(c.live('caothap').c[0] < 8 ? 'hi' : 'lo'); return JSON.stringify(c.live('caothap').c); },
   },
   xocdia: { choi: nhieuCua('xd', ['chan', 'le', 'do3', 'trang3', 'do4', 'trang4'], 'shake'), tinh: ({ k, bang }) => { const n = tong(bang.map(x => x[1])), t = n % 2 ? { le: 19, [n === 3 ? 'do3' : 'trang3']: 38 } : { chan: 19, ...(n === 4 && { do4: 150 }), ...(!n && { trang4: 150 }) }; return { dat: k.dat, le: Object.keys(k.cua).length, tra: tong(Object.entries(k.cua).map(([x, v]) => v * (t[x] || 0) / 10)) }; } },
+  demla: {
+    mo: async c => { c.bam('tl-deal'); return {}; },
+    ket: async (c, r, k, nhip) => { while (c.dangDo('demla')) { c.run('tlAct(w.live.demla.turn, tlBot(tlView(w.live.demla, w.live.demla.turn)))'); if (nhip && !r(8)) await nhip(); } return k; },
+    tinh: ({ c, muc }) => {
+      const g = c.live('demla'), coc = 26 * muc; // nguoi thang va so la lay tu van, tien tinh rieng
+      const la = p => p === g.win ? 0 : g.white ? 13 : g.hands[p].length === 13 ? 26 : Math.min(26, g.hands[p].length + 2 * g.hands[p].filter(x => x >= 48).length), thu = tong(lap(4).map(p => la(p))) * muc;
+      return { dat: coc, tra: g.win === 0 ? coc + thu - Math.floor(thu / 20) : coc - la(0) * muc, sai: g.gia !== muc && 'giá một lá không khớp' };
+    },
+    sua: ['bỏ hết bài trên tay, chỉ giữ một lá rồi đánh ra', async c => { while (!c.dangDo('demla')) c.bam('tl-deal'); c.run('{ const g = w.live.demla; g.hands[0] = [g.hands[0][0]]; g.turn = 0; g.table = null; g.must = false; save(); tlAct(0, g.hands[0].slice()); }'); }],
+    doc: ['bài của cả ba máy nằm trong w.live.demla.hands', async (c, s) => { const g = c.live('demla'); return JSON.stringify(g.hands) === JSON.stringify(s.hands); }],
+  },
   tienlen: {
     mo: async c => { c.bam('tl-deal'); return {}; },
     ket: async (c, r, k, nhip) => { while (c.dangDo('tienlen')) { c.run('tlAct(w.live.tienlen.turn, tlBot(tlView(w.live.tienlen, w.live.tienlen.turn)))'); if (nhip && !r(8)) await nhip(); } return k; },
