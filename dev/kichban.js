@@ -8,6 +8,12 @@ const DEV_KICHBAN = (() => {
   // Bo bai du 52 la: dau o dau bo, rut lay tu cuoi bo theo dung thu tu ghi, phan con lai ngau nhien
   const bo = (dau, rut = []) => [...dau, ...tru(deck(), [...dau, ...rut]), ...rut.slice().reverse()];
   const nhieuNhat = o => Object.entries(o).sort((a, b) => b[1] - a[1])[0]?.[0];
+  // Poker Doi Bai: chia nam la roi (khong dung toi nam la muon ra), khi doi ca nam thi rnd chon dung cac la do
+  const doi = muon => {
+    const dau = tru(deck(), muon).slice(0, 5), con = [];
+    for (let r = 2; r < 15; r++) for (let s = 0; s < 4; s++) con.push([r, s]);
+    return { bai: [...dau, ...tru(deck(), dau)], q: muon.map((c, i) => tru(con, [...dau, ...muon.slice(0, i)]).findIndex(x => khoa(x) === khoa(c))) };
+  };
   // Cao thap: moi la la rnd(13) roi rnd(4)
   const la = (...bac) => ({ q: bac.flatMap((r, i) => [r - 2, i % 4]) });
   // Giay bai 8 bo giu nguyen giua cac van nen phai tim la luc rut
@@ -47,6 +53,15 @@ const DEV_KICHBAN = (() => {
       batay: kb('Ba Tây', 'Bạn J Q K, thắng bằng Ba Tây x3', () => ({ bai: bo([], [[11, 0], [9, 1], [12, 1], [13, 3], [13, 2], [6, 0]]) })),
       hoa: kb('Bằng điểm', 'Hai bên cùng 7 nút: hoàn chip', () => ({ bai: bo([], [[2, 0], [3, 0], [2, 1], [3, 1], [3, 2], [14, 0]]) })),
       suyt: kb('Suýt: kém một nút', 'Bạn 8 nút, nhà cái 9 nút', () => ({ bai: bo([], [[2, 0], [3, 0], [2, 1], [3, 1], [4, 2], [3, 2]]) })),
+    },
+    // Poker Doi Bai: nam la dau bo la bai chia; cac so q la la thay the khi KHONG giu la nao
+    pokerdoi: {
+      nho: kb('Đôi J sau khi đổi', 'Đừng giữ lá nào rồi bấm Đổi: ra đôi J, hoàn chip x1', () => doi([[11, 0], [11, 1], [5, 2], [7, 3], [9, 0]])),
+      haidoi: kb('Hai đôi sau khi đổi', 'Không giữ lá nào: ra hai đôi, x2', () => doi([[11, 0], [11, 1], [5, 2], [5, 3], [9, 0]])),
+      culu: kb('Cù lũ sau khi đổi', 'Không giữ lá nào: ra cù lũ, x7', () => doi([[9, 0], [9, 1], [9, 2], [5, 3], [5, 0]])),
+      sanhrong: hu('Sảnh rồng sau khi đổi', 'Không giữ lá nào: ra 10 J Q K A cùng chất, x800', () => doi([[10, 3], [11, 3], [12, 3], [13, 3], [14, 3]])),
+      truot: kb('Không ra bộ', 'Không giữ lá nào: ra năm lá rời', () => doi([[3, 0], [5, 1], [7, 2], [9, 3], [13, 0]])),
+      suyt: kb('Suýt: hụt sảnh rồng', 'Không giữ lá nào: ra 10 J Q K cùng chất, lá thứ năm là 2', () => doi([[10, 2], [11, 2], [12, 2], [13, 2], [2, 0]])),
     },
     vongquay: {
       lon: kb('Ô lộc lớn x8', 'Kim dừng ở ô x8', () => ({ q: [0] })),

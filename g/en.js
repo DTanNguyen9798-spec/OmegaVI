@@ -35,6 +35,18 @@ Vòng Quay Lộc|Lucky Fortune Wheel
 Ô x#|Slice x#
 Bánh xe có # ô bằng nhau, ô nào cũng có cơ hội # phần #.|The wheel has # equal slices, each with a # in # chance.
 Lộc|Luck
+Poker Đổi Bài|Draw Poker
+Giữ|Hold
+Chạm lá muốn giữ|Tap the cards to hold
+Đang có|Current
+Chưa có bộ|No hand yet
+Giữ cả năm lá|Hold all five
+Đổi # lá|Draw # cards
+Đã đặt|Bet
+Chia năm lá.|Five cards are dealt.
+Chạm để giữ, rồi đổi các lá còn lại một lần.|Tap to hold, then draw the rest once.
+Trả theo năm lá sau khi đổi.|Paid on the five cards after the draw.
+Tổng trả về lý thuyết khoảng #% khi giữ bài theo cách tối ưu, giữ cách khác thì thấp hơn.|Theoretical return is about #% with optimal holds; other holds return less.
 Thỏi vàng|Gold ingot
 Cóc ngậm tiền|Money toad
 Hồ lô ngọc|Jade gourd
@@ -558,7 +570,9 @@ Dây đứt ở #x|String snapped at #x
 Dây đứt ở #x.|String snapped at #x.
 # điểm đứt gần nhất|Last # snap points
 Diều bay trên trời|Kite in the sky
-Không tự thu|No auto reel
+Sẵn sàng thả|Ready to fly
+Đang bay|In flight
+Tự thu ở #x|Auto reel at #x
 Thu dây|Reel in
 Thu dây · #|Reel in · #
 Tự thu ở x|Auto reel at x

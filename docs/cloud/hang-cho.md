@@ -38,9 +38,17 @@ C. Các trò còn lại: đối chiếu đặc tả và dựng hình mới, mỗ
 
 - 23/12 ca tối (cloud): thêm trò Vòng Quay Lộc (việc 5, tỉ lệ 95,83%); Baccarat lá thứ ba nằm ngang, điểm hiện theo nhịp lật, cửa thua tối đi; Mini Poker: quạt bài mừng lấy đúng bài của ván vừa chốt. Opus review không thấy lỗi chip.
 
+- 23/12 đêm: thêm trò Poker Đổi Bài (mục 12, `pokerdoi`); tỉ lệ trả khi giữ tối ưu 96,147%, vét cạn trong `test/pokerdoi.test.js`. Chưa có review Opus.
+
+- 23/12 ca tối (cloud): Diều Gặp Gió thêm bảng trạng thái, vạch mốc tự thu, dải kết quả rõ hơn, hết tràn ở điện thoại (chỉ hiển thị); Opus review, sửa lỗi bấm trễ lúc dây đứt thành đặt ván mới.
+
 ## Đã tự chọn
+- Diều: bỏ qua Thu 350ms sau khi thả và bỏ qua Thả 500ms sau khi ván kết thúc (hai nút cùng chỗ).
 - Vòng Quay Lộc: 24 ô bằng nhau, x8 x3 x2 x1,5 x1 x0,5 x0 theo số ô 1, 1, 3, 2, 2, 2, 13; không nổ hũ.
 - Baccarat: ván Hòa không làm tối Con, Cái (hai cửa được hoàn chip).
 - Bài Cào: thắng x1,9, thắng bằng Ba Tây x3, bằng điểm hoàn chip.
 - Hàng nút chơi chỉ dính đáy khi màn cao không quá 520px; để ở mọi cỡ thì nút đè lên hàng chip trên điện thoại dọc.
 - Điện thoại dọc thấp (cao dưới 700px): thu nhỏ thẻ Tài Xỉu, cửa Xóc Đĩa, bảng số Keno thay vì bắt cuộn.
+- Poker Đổi Bài: bảng 800, 50, 25, 7, 5, 4, 3, 2, 1 (Đôi J trở lên hoàn chip), không cần đặt tối đa để được x800.
+- Poker Đổi Bài: lá thay thế chỉ rút lúc bấm Đổi (bản lưu không chứa sẵn để đọc trước). Đổi lại, cắt mạng rồi tải lại vẫn rút lại được, như các trò lưu ví ở trình duyệt.
+- Poker Đổi Bài: quản trị đổi mức trả thì nhân cả bảng cùng một số (ba chữ số lẻ); ván dở giữ bảng lúc chia.

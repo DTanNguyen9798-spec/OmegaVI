@@ -161,6 +161,8 @@ const CHOI = {
   baucua: { bacon: [g => { dat('bc', 'cua', 'tom', 'tom')(g); g.bam('shake'); }, 300, 800, /Tôm, Tôm, Tôm/], truot: [g => { dat('bc', 'cua', 'tom')(g); g.bam('shake'); }, 200, 0] },
   xidach: { xidach: [g => g.bam('deal'), 100, 250, /Bạn: 21/], xiban: [g => { g.bam('deal'); assert.match(g.chu(), /Bạn: 12/); g.bam('hit'); }, 100, 200, /Bạn: 21/],
     ngulinh: [g => { g.bam('deal'); g.bam('hit'); g.bam('hit'); g.bam('hit'); assert.equal(g.json('w.live.xidach.me').length, 5); g.bam('stand'); }, 100, 200, /Bạn: 20/], nhacai: [g => { g.bam('deal'); g.bam('stand'); }, 100, 0, /Nhà cái: 21/] },
+  // Poker Doi Bai: chia roi doi ca nam la (khong giu la nao)
+  pokerdoi: Object.fromEntries([['nho', 100, /Đôi J trở lên\./], ['haidoi', 200, /Hai đôi\./], ['culu', 700, /Cù lũ\./], ['sanhrong', 80000, /Sảnh rồng\./], ['truot', 0, /Không có bộ\./]].map(([k, tra, re]) => [k, [g => { g.bam('pdChia'); g.bam('pdDoi'); }, 100, tra, re]])),
   vongquay: { lon: [g => g.bam('vqQuay'), 100, 800, /Ô x8\./], nho: [g => g.bam('vqQuay'), 100, 200, /Ô x2\./], truot: [g => g.bam('vqQuay'), 100, 0, /Ô x0\./] },
   baicao: { batay: [g => g.bam('deal'), 100, 300, /Ba Tây/], hoa: [g => g.bam('deal'), 100, 100, /Bằng điểm/] },
   // 100 * tich (0.96 * 13 / so la cao hon), 12 buoc tu bac 2 toi K
@@ -205,7 +207,7 @@ const CHOI = {
 const SUYT = {
   taixiu: [g => g.bam('tai'), 100, 0, /10 điểm/], baucua: [g => { dat('bc', 'cua', 'tom', 'tom')(g); g.bam('shake'); }, 300, 600],
   xidach: [g => { g.bam('deal'); g.bam('hit'); }, 100, 0, /Bạn: 22/], caothap: [g => { g.bam('start'); for (let i = 0; i < 12; i++) g.bam('hi'); }, 100, 0],
-  baicao: [g => g.bam('deal'), 100, 0, /Nhà cái hơn điểm/], vongquay: [g => g.bam('vqQuay'), 100, 0, /Ô x0\./], poker: [g => g.bam('deal'), 100, 0], denlong: [g => g.run('slSpin()'), 100, 0], trungthu: [g => g.run('slSpin()'), 100, 0],
+  baicao: [g => g.bam('deal'), 100, 0, /Nhà cái hơn điểm/], vongquay: [g => g.bam('vqQuay'), 100, 0, /Ô x0\./], pokerdoi: [g => { g.bam('pdChia'); g.bam('pdDoi'); }, 100, 0, /Không có bộ/], poker: [g => g.bam('deal'), 100, 0], denlong: [g => g.run('slSpin()'), 100, 0], trungthu: [g => g.run('slSpin()'), 100, 0],
   caoboi: [g => g.bam('act'), 100, 0], movang: [g => g.bam('act'), 100, 0], rongbien: [g => g.bam('act'), 100, 0], xuongkeo: [g => g.bam('act'), 100, 0],
   ruong: [g => g.bam('act'), 100, 0, /0 đường trúng/], thantai: [g => g.bam('act'), 100, 0, /Chưa trúng/], khongoc: [g => g.bam('act'), 100, 0, /Chưa trúng/], dieu: [g => { g.bam('dvFly'); g.run('w.live.dieu.t0 -= 60000; PLAY.dieu()'); }, 100, 0, /Dây đứt ở 9\.99x/],
   thabi: [g => { g.cham('lv:gat'); g.bam('act'); }, 100, 400], hainhip: [g => { g.bam('tai'); g.bam('open2'); }, 100, 0, /10 điểm, Xỉu/],

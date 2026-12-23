@@ -41,7 +41,7 @@ const CHOI = {
   xidach: (g, m) => { g.bam('deal'); if (m !== 'lon') g.bam('stand'); },
   caothap: (g, m) => { g.bam('start'); g.ctx.DEV_CUA = 'hi'; const n = m === 'hu' ? 12 : m === 'lon' ? 6 : 1; for (let i = 0; i < n; i++) g.bam('hi'); if (m !== 'thua') g.bam('take'); },
   xocdia: (g, m) => { dat('xd', ...m === 'hu' ? ['do4'] : ['do4', 'chan'])(g); g.bam('shake'); },
-  baicao: g => g.bam('deal'), vongquay: g => g.bam('vqQuay'), tienlen: g => g.bam('tl-deal'), demla: g => g.bam('tl-deal'), phom: g => g.bam('pm-deal'), poker: g => g.bam('deal'),
+  baicao: g => g.bam('deal'), vongquay: g => g.bam('vqQuay'), pokerdoi: g => { g.bam('pdChia'); g.bam('pdDoi'); }, tienlen: g => g.bam('tl-deal'), demla: g => g.bam('tl-deal'), phom: g => g.bam('pm-deal'), poker: g => g.bam('deal'),
   denlong: slot, trungthu: slot, thantai: quay, khongoc: quay, caoboi: quay, movang: quay, rongbien: quay, xuongkeo: quay, ruong: quay,
   thabi: (g, m) => { if (m !== 'nho') g.cham('lv:gat'); quay(g); },
   dieu: (g, m) => dieu({ thua: 1.01, nho: 2, lon: 9, hu: 1000 }[m])(g),

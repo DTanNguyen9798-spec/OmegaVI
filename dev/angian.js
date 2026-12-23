@@ -134,6 +134,7 @@ const poker = h => {
   if (thung && sanh) return b[0] === 10 ? 1000 : 400;
   return { 41: 150, 32: 45 }[nhom] ?? (thung ? 25 : sanh ? 15 : { 311: 9, 221: 6 }[nhom] ?? (b.some((x, i) => x > 10 && x === b[i + 1]) ? 2 : 0));
 };
+const pokerDoi = h => ({ 1000: 800, 400: 50, 150: 25, 45: 7, 25: 5, 15: 4, 9: 3, 6: 2, 2: 1, 0: 0 })[poker(h)]; // cung bo voi Poker, bang tra 7/5
 const gioBay = ms => Math.min(100000, Math.floor(100 * Math.exp(8e-5 * ms) + 1e-9)); // 1.00x tang theo e mu
 
 // mo: mo van, ket: di tiep toi khi xong (chi tro nhieu buoc). nhip(): cho luu xen giua cac nuoc
@@ -177,6 +178,18 @@ const LAI = {
   vongquay: {
     choi: async c => { c.bam('vqQuay'); return {}; },
     tinh: ({ muc, bang }) => ({ dat: muc, tra: muc * [8, 0, .5, 0, 2, 0, 1.5, 0, 1, 0, 2, 0, 0, 3, 0, .5, 0, 2, 0, 1.5, 0, 1, 0, 0][bang[0][1]] }),
+  },
+  pokerdoi: {
+    mo: async c => { c.bam('pdChia'); return { giu: [] }; },
+    ket: async (c, r, k, nhip) => { for (let i = 0; i < 5; i++) if (r(2)) { k.giu.push(i); c.bam('pdLa' + i); if (nhip) await nhip(); } c.bam('pdDoi'); return k; },
+    tinh: ({ k, muc, bo, bang }) => { // nam la dau bo; la thay la cac so rnd sau 51 so xao bai
+      const tay = bo[0].slice(0, 5), con = lap(52).map((x, i) => [2 + (i >> 2), i & 3]).filter(x => !tay.some(y => y[0] === x[0] && y[1] === x[1]));
+      let so = 51;
+      const cuoi = tay.map((x, i) => k.giu.includes(i) ? x : con.splice(bang[so++][1], 1)[0]);
+      return { dat: muc, tra: muc * pokerDoi(cuoi) };
+    },
+    sua: ['đổi năm lá đã chia thành sảnh rồng, giữ cả năm rồi bấm Đổi', async c => { while (!c.dangDo('pokerdoi')) c.bam('pdChia'); c.run('w.live.pokerdoi.c = [[10, 0], [11, 0], [12, 0], [13, 0], [14, 0]]; w.live.pokerdoi.giu = [1, 1, 1, 1, 1]; save(); PLAY.pokerdoi()'); c.bam('pdDoi'); }],
+    mu: c => { c.bam('pdDoi'); return JSON.stringify(c.live('pokerdoi').c); },
   },
   caothap: {
     mo: async c => { c.bam('start'); return { cao: [] }; },
