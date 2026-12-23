@@ -224,3 +224,17 @@ body:has(dialog[class^="g-"][open]) .wallet{visibility:hidden}
 [data-game=xidach] b,[data-game=keno] b,[data-game=daovang] b{--metal:linear-gradient(#f6ffd8 15%,#b6ff4a 50%,#28b81e)}
 [data-game=poker] b,[data-game=sicbo] b,[data-game=phom] b{--metal:linear-gradient(#fff 12%,#ffc4f4 45%,#e83ac8)}
 [data-game=tienlen] b,[data-game=luoi] b,[data-game=roulette] b,[data-game=baccarat] b{--metal:linear-gradient(#fff 15%,#aef7ff 45%,#12c8e8)}
+
+/* Chip tu dat va hop nhap so (games.js). #dlg de thang kieu chip rieng cua tung tro */
+.chips{flex-wrap:wrap}
+#dlg .chips button[data-tu],#dlg .lv-chip button[data-tu]{background:radial-gradient(circle,#2a1a05 0 55%,#f0c46a 57% 63%,#5a3a08 65% 74%,#0000 75%),repeating-conic-gradient(#f0c46a 0 15deg,#3a2405 15deg 45deg);border-radius:50%;color:#ffe9b0;text-shadow:0 1px 2px #000;white-space:nowrap;overflow:hidden;padding:0}
+.cuoc-hop{width:min(92vw,330px);margin:auto;padding:16px;border:1px solid #e9bd6a;border-radius:16px;background:linear-gradient(#241610,#120b08);color:#fff1d8;text-align:center;box-shadow:0 20px 60px #000c}
+.cuoc-hop::backdrop{background:#000a}
+.cuoc-hop h3{margin:0 0 4px}.cuoc-hop p{margin:4px 0 10px;font-size:14px}
+.cuoc-hop input{width:100%;box-sizing:border-box;padding:8px;font:800 24px/1.2 inherit;font-family:inherit;text-align:center;color:#ffe9b0;background:#0008;border:2px solid #e9bd6a88;border-radius:10px}
+.cuoc-nhanh,.cuoc-nut{display:flex;gap:8px;margin-top:10px}
+.cuoc-hop button{flex:1;min-height:42px;margin:0;font:700 15px/1 inherit;font-family:inherit;color:#fff1d8;background:#3a2618;border:1px solid #e9bd6a66;border-radius:10px;cursor:pointer}
+.cuoc-hop button.cuoc-ok{flex:2;color:#2a1700;background:linear-gradient(#ffe08a,#d99a2b)}
+.cuoc-hop .cuoc-loi{color:#ff8a80;margin:6px 0 0;min-height:1.2em}
+/* Casino Live dien thoai: them chip tu dat nen thu chip nho lai cho du cho nut Dat lai, Xoa */
+@media(max-width:520px){#dlg .lv-dock{gap:4px}#dlg .lv-chip{gap:3px}#dlg .lv-chip button{width:32px;height:32px;font-size:11px}#dlg .lv-nut{gap:3px}#dlg .lv-nut button{padding:0 6px;font-size:12.5px}}

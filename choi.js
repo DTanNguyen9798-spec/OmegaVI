@@ -3,7 +3,7 @@
 //   ma: ma van do trinh duyet dat, giu nguyen khi gui lai. Da co ma do thi tra lai ket qua cu, khong tinh lan nua.
 // CHUA DU de chan sua chip: PUT /api/save van nhan nguyen vi vi cac tro khac con tinh o trinh duyet. Chuyen het roi moi khoa duong do.
 const crypto = require('node:crypto');
-const MUC = [10, 50, 100, 500], GIU = 30 * 864e5;
+const { hopCuoc } = require('./soi.js'), GIU = 30 * 864e5;
 
 // He so theo muc quan tri dat (CFG.tile), cung cong thuc voi g/tile.js; khong dat thi x2
 const heTaiXiu = p => p === undefined ? 2 : Math.round(p / 100 / (105 / 216) * 100) / 100;
@@ -12,7 +12,7 @@ const tron = x => { const n = Math.round(x); return Math.abs(x - n) < 1e-6 ? n :
 // Moi tro: kiem(cuoc) tra ve tong dat, 0 la khong hop le; rut(r): r(n) la so deu trong [0, n); tra(cuoc, kq, tile): tong nhan lai
 const LUAT = {
   taixiu: {
-    kiem: c => (c.cua === 'tai' || c.cua === 'xiu') && MUC.includes(c.muc) ? c.muc : 0,
+    kiem: c => (c.cua === 'tai' || c.cua === 'xiu') && hopCuoc(c.muc) ? c.muc : 0,
     rut: r => [r(6) + 1, r(6) + 1, r(6) + 1],
     tra: (c, d, tile) => { const s = d[0] + d[1] + d[2], ba = d[0] === d[1] && d[1] === d[2]; return !ba && (s >= 11) === (c.cua === 'tai') ? tron(c.muc * heTaiXiu(tile)) : 0; },
   },

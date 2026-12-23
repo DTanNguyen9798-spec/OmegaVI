@@ -3,7 +3,17 @@
 //   soi(cu, moi): CHI GHI NHAN dau hieu la, khong tru chip, khong khoa ai.
 // May chu khong rut ket qua van choi nen khong biet van nao that. O day chi doi chieu so sach va luat:
 // ai khai mot van thang hop le ma khong he choi thi soi() KHONG thay. Xem docs/chong-an-gian.md.
-const DAY = 864e5, MUC = [10, 50, 100, 500], MAT = 1e5;
+const DAY = 864e5, MAT = 1e5;
+// Muc dat nguoi choi tu nhap duoc: so nguyen 10..10 trieu (games.js). TRAN: tran cua tro mot cua
+const CUOC_MIN = 10, TRAN = 1e7;
+const hopCuoc = n => Number.isSafeInteger(n) && n >= CUOC_MIN && n <= TRAN;
+// Lai lo net co ra duoc tu mot muc dat hop le (toi da max) voi he so h khong. Tien le lam tron len hoac xuong nen lech duoi 1 chip
+function khopHe(net, h, max) {
+  if (h === 1) return net === 0;
+  const a = (net - 1) / (h - 1), b = (net + 1) / (h - 1);
+  for (let m = Math.max(CUOC_MIN, Math.ceil(Math.min(a, b))), i = 0; i < 200 && m <= Math.min(max, TRAN, Math.max(a, b)); m++, i++) if (Math.abs(m * h - m - net) < 1) return true;
+  return false;
+}
 const isObj = v => v !== null && typeof v === 'object' && !Array.isArray(v);
 const nat = v => Number.isSafeInteger(v) && v >= 0;
 const vi = n => n.toLocaleString('vi-VN');
@@ -14,12 +24,12 @@ const tong = a => a.reduce((s, x) => s + x, 0);
 // [he so tra cao nhat, tong dat cao nhat mot van, danh sach he so neu tro chi co mot muc dat]
 // MAT: tro khong co tran theo luat; thang tren 100.000 lan muc dat thi xac suat duoi 1 phan 100.000
 const LUAT = {
-  taixiu: [2, 500, [0, 2]], baucua: [4], xidach: [2.5, 500, [0, 1, 2, 2.5]], caothap: [MAT, 500], xocdia: [15],
-  tienlen: [3.8, 500, [0, 3.8]], phom: [3.8, 500, [0, 3.8]], poker: [1000, 500, [0, 2, 6, 9, 15, 25, 45, 150, 400, 1000]],
-  denlong: [48050, 500], caoboi: [MAT * 10, 500], movang: [1975, 500], rongbien: [9300, 500], xuongkeo: [8400, 500], trungthu: [MAT, 500],
-  ruong: [100, 500], luoi: [150], longcung: [150], bangcuc: [150], mientay: [150], vucsau: [150], dieu: [1000, 500],
-  thabi: [29, 500, [.1, .3, .6, .7, .9, 1.1, 1.3, 1.4, 2, 2.8, 4, 5, 13, 29]], hainhip: [5.82, 1000], thuyen: [159, 500], khobau: [3138010, 500],
-  roulette: [36], baccarat: [10], longho: [13], sicbo: [210], keno: [10000, 500],
+  taixiu: [2, TRAN, [0, 2]], baucua: [4], xidach: [2.5, TRAN, [0, 1, 2, 2.5]], caothap: [MAT, TRAN], xocdia: [15],
+  tienlen: [3.8, TRAN, [0, 3.8]], phom: [3.8, TRAN, [0, 3.8]], poker: [1000, TRAN, [0, 2, 6, 9, 15, 25, 45, 150, 400, 1000]],
+  denlong: [48050, TRAN], caoboi: [MAT * 10, TRAN], movang: [1975, TRAN], rongbien: [9300, TRAN], xuongkeo: [8400, TRAN], trungthu: [MAT, TRAN],
+  ruong: [100, TRAN], luoi: [150], longcung: [150], bangcuc: [150], mientay: [150], vucsau: [150], dieu: [1000, TRAN],
+  thabi: [29, TRAN, [.1, .3, .6, .7, .9, 1.1, 1.3, 1.4, 2, 2.8, 4, 5, 13, 29]], hainhip: [5.82, TRAN * 2], thuyen: [159, TRAN], khobau: [3138010, TRAN],
+  roulette: [36], baccarat: [10], longho: [13], sicbo: [210], keno: [10000, TRAN],
 };
 const laLuoi = g => isObj(g) && 'air' in g && 'shots' in g;
 const mo = g => isObj(g) && !g.done;
@@ -29,7 +39,7 @@ const giam = g => !mo(g) ? 0 : laLuoi(g) ? g.bet - g.back : Array.isArray(g.bets
 const diemXd = h => { let t = tong(h.map(c => c[0] === 14 ? 11 : Math.min(c[0], 10))), a = h.filter(c => c[0] === 14).length; while (t > 21 && a--) t -= 10; return t; };
 // Lai lo dung cua mot van da xong, tinh lai tu chinh van do. undefined: khong tinh duoc
 const TINH = {
-  xidach(g) { const a = diemXd(g.me), b = diemXd(g.b), n = h => h.length === 2 && diemXd(h) === 21; return a > 21 ? -g.bet : n(g.me) ? n(g.b) ? 0 : g.bet * 1.5 : n(g.b) ? -g.bet : b > 21 || a > b ? g.bet : a === b ? 0 : -g.bet; },
+  xidach(g) { const a = diemXd(g.me), b = diemXd(g.b), n = h => h.length === 2 && diemXd(h) === 21; return a > 21 ? -g.bet : n(g.me) ? n(g.b) ? 0 : Math.floor(g.bet * 2.5) - g.bet : n(g.b) ? -g.bet : b > 21 || a > b ? g.bet : a === b ? 0 : -g.bet; },
   hainhip(g) { const tai = tong(g.d) >= 11; return tong(g.bets.map(b => (b.tai === tai ? Math.floor(b.n * b.m + 1e-6) : 0) - b.n)); },
   dieu: g => g.out ? Math.floor(g.bet * g.out / 100) - g.bet : -g.bet,
   thuyen(g) { const p = { em: .95, vua: .88, dong: .75, bao: .6 }[g.lv]; return g.sunk ? -g.bet : Math.floor(g.bet * (g.n ? Math.floor(96 / p ** g.n) / 100 : 1) + 1e-6) - g.bet; },
@@ -102,8 +112,8 @@ function soiVan(cu, moi, them, { bu, now, du, van, chinh }) {
   for (const [g, net] of [...them].reverse()) {
     const [cao, tran = Infinity, he] = chinh.has(g) ? [Infinity, LUAT[g]?.[1]] : LUAT[g] || [Infinity], dat = Math.min(co, tran);
     if (-net > dat) ra.push(['dat_qua', `${g}: thua ${vi(-net)} trong khi chỉ đặt được tối đa ${vi(dat)}`, net]);
-    else if (net > dat * (cao - 1) + .5) ra.push(['thang_qua', `${g}: thắng ${vi(net)}, cao nhất theo luật là ${vi(Math.floor(dat * (cao - 1)))}`, net]);
-    else if (he && !MUC.some(m => he.some(h => Math.round(m * h) - m === net))) ra.push(['so_la', `${g}: lãi lỗ ${vi(net)} không khớp mức đặt và hệ số nào`, net]);
+    else if (net > dat * (cao - 1) + .999) ra.push(['thang_qua', `${g}: thắng ${vi(net)}, cao nhất theo luật là ${vi(Math.floor(dat * (cao - 1)))}`, net]);
+    else if (he && !he.some(h => khopHe(net, h, dat))) ra.push(['so_la', `${g}: lãi lỗ ${vi(net)} không khớp mức đặt và hệ số nào`, net]);
     co += net;
   }
 
@@ -129,7 +139,7 @@ function soiVan(cu, moi, them, { bu, now, du, van, chinh }) {
       continue;
     }
     const loi = chinh.has(id) && id === 'hainhip' ? '' : TU[id]?.(b); if (loi) ra.push(['van_do', `${id}: ${loi}`]);
-    if (mo(b) && MUC.indexOf(Array.isArray(b.bets) ? b.bets[0].n : b.bet) < 0) ra.push(['dat_la', `${id}: mức đặt ${vi(giam(b))} không có trên bàn`]);
+    if (mo(b) && !(Array.isArray(b.bets) ? b.bets.every(x => hopCuoc(x.n)) : hopCuoc(b.bet))) ra.push(['dat_la', `${id}: mức đặt ${vi(giam(b))} không có trên bàn`]);
     if (id === 'dieu' && b.done && b.out && Math.log(b.out / 100) / 8e-5 > now - b.t0 + 60000) ra.push(['dong_ho', `dieu: thu ở ${b.out / 100}x sớm hơn thời gian bay cần có`]);
     const moiNhat = them.find(l => l[0] === id);
     if (b.done && moiNhat && TINH[id] && !chinh.has(id) && TINH[id](b) !== moiNhat[1]) ra.push(['sai_ket_qua', `${id}: ván ra ${vi(TINH[id](b))} nhưng lịch sử ghi ${vi(moiNhat[1])}`, moiNhat[1] - TINH[id](b)]);
@@ -153,4 +163,4 @@ function giu(cu, moi, { now = Date.now(), thay = now } = {}) {
   if (moi.locked !== cu.locked) { ra.push({ ma: 'diem', nd: `Điểm khóa đổi từ ${vi(cu.locked)} thành ${vi(moi.locked)}: máy chủ giữ số cũ`, chip: 0 }); moi.locked = cu.locked; }
   return ra;
 }
-module.exports = { soi, giu, LUAT };
+module.exports = { soi, giu, LUAT, hopCuoc };

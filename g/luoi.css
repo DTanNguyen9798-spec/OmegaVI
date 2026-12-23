@@ -54,6 +54,9 @@ dialog.lu-tro{width:min(98vw,1120px);max-width:98vw;max-height:96dvh;padding:10p
 .lu-tro .lu-kn button,.lu-tro .lu-hoi{position:relative;width:50px;height:50px;padding:0;border-radius:50%;border:2.5px solid #ffe08a;color:#fff;background:radial-gradient(circle at 50% 18%,#fff8,#fff0 42%),radial-gradient(circle,var(--nc,#0a4a9a) 40%,#0a0428);box-shadow:0 0 0 2px #4a2400,0 4px 8px #000a;touch-action:manipulation}
 .lu-tro .lu-kn svg{position:absolute;left:12px;top:5px;width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .lu-tro .lu-kn span{position:absolute;inset:auto -4px 5px;font:800 11px/1 'Baloo 2',sans-serif;text-shadow:0 1px 2px #000,0 0 3px #000;white-space:nowrap}
+/* Ba nut ky nang lay mau rieng cua tro (--kn) */
+.lu-tro .lu-kn button[style]{border-color:var(--kn);box-shadow:0 0 0 2px #05030f,0 0 10px -1px var(--kn),0 4px 8px #000a}
+.lu-tro .lu-kn button[style] svg{stroke:var(--kn);filter:drop-shadow(0 0 3px var(--kn))}
 .lu-tro .lu-kn [aria-pressed=true]{background:radial-gradient(circle at 50% 18%,#fffa,#fff0 42%),radial-gradient(circle,#ff7a1a 40%,#a01030);box-shadow:0 0 0 2px #4a2400,0 0 14px 3px #ffc83a}
 .lu-tro .lu-kn button:not([data-so=''])::after{content:attr(data-so);position:absolute;inset:0;display:grid;place-items:center;border-radius:50%;font:800 20px/1 'Baloo 2',sans-serif;background:#0a0428b8;text-shadow:0 1px 2px #000}
 .lu-tro .lu-kn #lu-tu:not([data-so=''])::after{inset:-7px -7px auto auto;min-width:26px;height:20px;padding:0 3px;border-radius:10px;font-size:13px;background:#c3103f;border:1.5px solid #ffe08a}

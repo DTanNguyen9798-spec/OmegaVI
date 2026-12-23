@@ -11,7 +11,7 @@
     const lac = async cua => {
       if (dang) return;
       const muc = stake;
-      if (w.chip < muc) return PLAY.taixiu(dice, need);
+      if (!hopCuoc(muc) || w.chip < muc) return PLAY.taixiu(dice, need);
       dang = true; nut();
       const mo = $('dlg').className;
       let r;

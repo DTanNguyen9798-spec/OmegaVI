@@ -108,3 +108,9 @@ test('chot chip dung mot lan, ghe 0 nhan dung tien', () => {
   })()`);
   assert.equal(r, 0);
 });
+test('la bai tu ve va chong bai up dung so la', () => {
+  yes(`[...Array(52).keys()].every(c => tlCard(c).includes('aria-label="' + tlName(c) + '"') && tlCard(c).includes('class="pc'))`);
+  yes(`tlCard(null).includes('Bài úp') && tlCard(0) !== tlCard(null)`);
+  g.run(`var y = tlNew(10, 1, deck().map(tlCode))`);
+  yes(`[1, 2, 3].every(p => (tlSeat(y, p).match(/<i style="--i:/g) || []).length === y.hands[p].length && tlSeat(y, p).includes(tlWho(p)))`);
+});

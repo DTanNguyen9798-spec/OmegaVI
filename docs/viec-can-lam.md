@@ -6,7 +6,7 @@ Lưu lúc 10:15 ngày 23/12/2026 (giờ Việt Nam). Hạn dự án: 3/1/2027. N
 - **Máy chủ dự án**, phiên Local "Chụp và phân tích game" ở `D:\Code\OMEGAVI-thamkhao` (Sonnet điều phối, đang để Bypass permissions, nhắc chủ dự án đổi lại khi xong). Agent trong `.claude\agents\`: `chup-game` (Haiku), `phan-tich-game` (Opus, đặc tả ở `dac-ta\`, đã có 19 tệp), `viet-script` (Opus), `dung-hinh` (Sonnet). Đang dựng Tài Xỉu và đầu rồng hổ ở `D:\Code\OMEGAVI-dung`, nhánh `claude/dung-hinh-local`, chưa commit.
 - Chủ dự án nhắn "sắp off" cho phiên đó thì nó commit, push và chép đặc tả vào `docs/tham-khao/` (quy tắc trong `CLAUDE.md` của thư mục đó; phiên đang chạy cần được dán câu bảo đọc một lần).
 - **Gom hình:** tác vụ "Gom hình OmegaVI mỗi giờ" (`trig_01XSbA8osrZYbay1gfvLgADZ`, phút 23, chạy lần đầu 15:23) tự gộp nhánh trên. Chưa chạy lần nào. Trang tác vụ chưa thấy gắn kho mã; điện thoại chưa bật thông báo.
-- **Xong trên nhánh chính:** người chia bài mới (Baccarat, Rồng Hổ, Casino Live), Rồng Biển Mây hình mới. Trang DEV riêng chưa đóng gói lại. Nút "Xem thử" còn đè tên trò ở Baccarat.
+- **Xong trên nhánh chính:** người chia bài mới (Baccarat, Rồng Hổ, Casino Live), Rồng Biển Mây hình mới. Trang DEV riêng đã cập nhật 15:27 ngày 23/12 (bản 3e91c64: tự nhập chip, ô trang chủ chuyển động, Tiến Lên mới, nút QUẢN TRỊ). Nút "Xem thử" còn đè tên trò ở Baccarat.
 - **WinAZ:** quét từ phiên cloud bị chế độ tự động chặn (gõ đăng nhập, bấm đóng quảng cáo), nên chuyển sang phiên Local. Ô xác minh do chủ dự án tự bấm.
 
 ## Cách làm việc chủ dự án muốn
