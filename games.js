@@ -361,14 +361,23 @@ PLAY.xidach = (msg = '', moi = {}) => {
 };
 
 const draw = () => [rnd(13) + 2, rnd(4)];
-let ctCu = null; // la truoc, chi de ve
+let ctCu = null, ctLich = []; // la truoc va cac la da ra trong luot, chi de ve
+// Bo bai moi (bnLa, g/ban.js) va lung bai chung; khi test khong nap g/ thi dung la SVG cu
+const ctLung = '<b class="ct-lung"></b>';
+const ctMat = c => !c ? ctLung : typeof bnLa === 'function' ? bnLa(c) : cardSvg(c);
+const ctLa = (c, cls) => `<span class="la ${cls}"><span>${ctMat(c)}<i aria-hidden="true">${ctLung}</i></span></span>`;
 // kq: mo (la dau), dung, sai, lay (dung lai lay chip)
 PLAY.caothap = (msg = '', kq = '') => {
   const g = w.live.caothap, on = g && !g.done;
   // He so moi buoc = 0.96 / xac suat trung
   const mul = n => n ? Math.max(1.01, (window.tile?.('caothap') ?? .96) * 13 / n) : 0, up = on ? 14 - g.c[0] : 0, down = on ? g.c[0] - 2 : 0;
-  $('body').innerHTML = `<h2>Cao Thấp</h2>${balance()}<div class="table ct ${kq}">${g && ctCu ? laLat(ctCu, 'cu') : '<span class="la cu trong"></span>'}${laLat(g ? g.c : null, 'moi')}${hopBai}${on || kq === 'lay' ? `<span class="coc chong" data-coc>${`<img src="${chipAnh(g.bet)}" alt="">`.repeat(Math.min(9, g.n + 1))}<b>${fmt(Math.floor(g.pot))}</b></span>` : ''}</div><p class="msg">${msg || (on ? `Đang giữ ${fmt(Math.floor(g.pot))} chip` : 'Chọn mức rồi lật lá đầu')}</p>
-    ${on ? `<div class="acts"><button class="go" id="hi" ${up ? '' : 'disabled'}>${up ? `Cao hơn x${mul(up).toFixed(2)}` : 'Không có lá cao hơn'}</button><button class="go alt" id="lo" ${down ? '' : 'disabled'}>${down ? `Thấp hơn x${mul(down).toFixed(2)}` : 'Không có lá thấp hơn'}</button><button class="go" id="take" ${g.n ? '' : 'disabled'}>Dừng, lấy ${fmt(Math.floor(g.pot))}</button></div>` : chipsRow() + '<button class="go" id="start">Lật bài</button>'}
+  // Hai nut lon hai ben la bai; chua vao luot thi chi la tam khoa
+  const nut = (id, ten, ben, n) => on ? `<button class="ct-nut ct-${id}" id="${id}" ${n ? '' : 'disabled'}><b>${ten} hơn</b>${n ? `<em>x${mul(n).toFixed(2)}</em><small>trúng ${n}/13 bậc</small>` : `<small>Không có lá ${ben} hơn</small>`}</button>` : `<span class="ct-nut ct-${id} cho"><b>${ten} hơn</b></span>`;
+  const lich = g && ctLich.length && `${ctLich.at(-1)}` === `${g.c}` ? ctLich : g ? [g.c] : [];
+  $('body').innerHTML = `<h2>Cao Thấp</h2>${balance()}<div class="ct-lich" role="img" aria-label="Các lá đã ra trong lượt">${lich.slice(-12).map(c => `<span>${ctMat(c)}</span>`).join('')}</div>
+    <div class="ct-khu">${nut('lo', 'Thấp', 'thấp', down)}<div class="ctsan ct ${kq}">${g && ctCu ? ctLa(ctCu, 'cu') : ''}${ctLa(g ? g.c : null, 'moi')}${hopBai}${kq === 'dung' ? '<b class="ct-dau">✓ Đúng</b>' : kq === 'sai' ? '<b class="ct-dau">✕ Chưa đúng</b>' : ''}${on || kq === 'lay' ? `<span class="coc chong" data-coc>${`<img src="${chipAnh(g.bet)}" alt="">`.repeat(Math.min(9, g.n + 1))}<b>${fmt(Math.floor(g.pot))}</b></span>` : ''}</div>${nut('hi', 'Cao', 'cao', up)}</div>
+    <p class="msg">${msg || (on ? `Đang giữ ${fmt(Math.floor(g.pot))} chip` : 'Chọn mức rồi lật lá đầu')}</p>
+    ${on ? `<button class="ct-dung" id="take" ${g.n ? '' : 'disabled'}>Dừng, lấy <u>${fmt(Math.floor(g.pot))}</u></button>` : chipsRow() + '<button class="ct-batdau" id="start">Lật bài</button>'}
     <p class="rule">Đoán lá sau cao hay thấp hơn. Bằng nhau tính là thua. A lớn nhất, 2 nhỏ nhất.</p>`;
   onStake(() => PLAY.caothap(msg));
   const lat = (ms, net, bet) => { if (!still()) { stopReveal(); chiaBai(document.querySelector('#body .la.moi'), 0, { cham: 420 }); } reveal(ms, 'bai', net, bet); };
@@ -376,13 +385,13 @@ PLAY.caothap = (msg = '', kq = '') => {
     const guess = (hi, m) => {
       const c = draw(), ok = hi ? c[0] > g.c[0] : c[0] < g.c[0];
       ctCu = g.c; g.c = c;
-      if (ok) { g.pot *= m; g.n++; save(); PLAY.caothap(`Đúng! Đang giữ ${fmt(Math.floor(g.pot))} chip`, 'dung'); lat(760); if (!still()) sau(700, () => tieng('hit', g.n)); }
+      if (ok) { g.pot *= m; g.n++; save(); PLAY.caothap(`Đúng! Đang giữ ${fmt(Math.floor(g.pot))} chip`, 'dung'); lat(760); if (!still()) sau(700, () => { tieng('hit', g.n); if (typeof hdNo === 'function') hdNo(document.querySelector('#body .la.moi'), { n: 12 }); }); }
       else { g.done = true; settle('caothap', g.bet, 0); PLAY.caothap(outcome(-g.bet), 'sai'); lat(760, -g.bet, g.bet); }
     };
     $('hi').onclick = () => guess(true, mul(up)); $('lo').onclick = () => guess(false, mul(down));
     $('take').onclick = () => { const back = Math.floor(g.pot); g.done = true; settle('caothap', g.bet, back); PLAY.caothap(outcome(back - g.bet), 'lay'); celebrate(back - g.bet, g.bet); };
   } else $('start').onclick = () => {
     if (!pay(stake)) return PLAY.caothap(need);
-    w.live.caothap = { bet: stake, pot: stake, n: 0, c: draw(), ...window.tileMoi?.('caothap') }; ctCu = null; save(); PLAY.caothap('', 'mo'); lat(760);
+    w.live.caothap = { bet: stake, pot: stake, n: 0, c: draw(), ...window.tileMoi?.('caothap') }; ctCu = null; ctLich = [w.live.caothap.c]; save(); PLAY.caothap('', 'mo'); lat(760);
   };
 };
