@@ -179,6 +179,9 @@ const CHOI = {
   rongbien: { barong: [g => g.bam('act'), 100, 25000], ngoc5: [g => { g.run('const r0 = QY.rongbien.round; QY.rongbien.round = (...a) => window.kq = r0(...a)'); g.bam('act'); assert.deepEqual([g.json('kq.free'), g.json('kq.steps').length, g.json('kq.steps[0].scWin')], [15, 16, 5000]); }, 100, g => g.json('kq.total')], truot: [g => g.bam('act'), 100, 0] },
   xuongkeo: { timsao: [g => g.bam('act'), 100, 600 * 20 * 10], truot: [g => g.bam('act'), 100, 0] },
   ruong: { ngoc: [g => g.bam('act'), 100, 10000, /5 đường trúng/], sao: [g => g.bam('act'), 100, 3000, /5 đường trúng/], truot: [g => g.bam('act'), 100, 0, /0 đường trúng/] },
+  thantai: { than: [g => g.bam('act'), 100, 5 * 200 * 20, /5 đường trúng/], truot: [g => g.bam('act'), 100, 0, /Chưa trúng/] },
+  // 243 cach x 190 phan 20 muc dat
+  khongoc: { bi: [g => g.bam('act'), 100, 243 * 190 * 5], truot: [g => g.bam('act'), 100, 0, /Chưa trúng/] },
   dieu: { dutngay: [g => { g.bam('dvFly'); g.run('w.live.dieu.t0 -= 200; PLAY.dieu()'); }, 100, 0, /Dây đứt ở 1\.00x/],
     bay10: [g => { g.bam('dvFly'); assert.equal(g.json('w.live.dieu.c'), 1000); g.run('w.live.dieu.t0 = Date.now() - Math.log(9.9) / DV_K; const n0 = Date.now(); Date.now = () => n0'); g.bam('dvTake'); }, 100, g => { const m = g.json('w.live.dieu.out'); assert.ok(m >= 988 && m <= 992, m); return m; }], tran: [g => { g.bam('dvFly'); g.run('w.live.dieu.t0 -= 90000; PLAY.dieu()'); }, 100, 100000] },
   thabi: { trai: [g => g.bam('act'), 100, 500], phai: [g => { g.cham('lv:gat'); g.bam('act'); }, 100, 2900], giua: [g => { g.cham('lv:em'); g.bam('act'); }, 100, 60] },
@@ -200,7 +203,7 @@ const SUYT = {
   xidach: [g => { g.bam('deal'); g.bam('hit'); }, 100, 0, /Bạn: 22/], caothap: [g => { g.bam('start'); for (let i = 0; i < 12; i++) g.bam('hi'); }, 100, 0],
   poker: [g => g.bam('deal'), 100, 0], denlong: [g => g.run('slSpin()'), 100, 0], trungthu: [g => g.run('slSpin()'), 100, 0],
   caoboi: [g => g.bam('act'), 100, 0], movang: [g => g.bam('act'), 100, 0], rongbien: [g => g.bam('act'), 100, 0], xuongkeo: [g => g.bam('act'), 100, 0],
-  ruong: [g => g.bam('act'), 100, 0, /0 đường trúng/], dieu: [g => { g.bam('dvFly'); g.run('w.live.dieu.t0 -= 60000; PLAY.dieu()'); }, 100, 0, /Dây đứt ở 9\.99x/],
+  ruong: [g => g.bam('act'), 100, 0, /0 đường trúng/], thantai: [g => g.bam('act'), 100, 0, /Chưa trúng/], khongoc: [g => g.bam('act'), 100, 0, /Chưa trúng/], dieu: [g => { g.bam('dvFly'); g.run('w.live.dieu.t0 -= 60000; PLAY.dieu()'); }, 100, 0, /Dây đứt ở 9\.99x/],
   thabi: [g => { g.cham('lv:gat'); g.bam('act'); }, 100, 400], hainhip: [g => { g.bam('tai'); g.bam('open2'); }, 100, 0, /10 điểm, Xỉu/],
   thuyen: [g => { g.bam('sail'); for (let i = 0; i < 10; i++) g.bam('next'); }, 100, 0, /lật thuyền/],
   roulette: [g => { dat('bn', 'n23')(g); g.bam('bnGo'); }, 100, 0, /Ra 10 đen/], baccarat: [g => { dat('bn', 'p')(g); g.bam('bnGo'); }, 100, 0, /Con 8, Cái 9/],

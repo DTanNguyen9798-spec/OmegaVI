@@ -1,6 +1,40 @@
 // Tieng Anh: dich chu dang hien tren trang. Ma tro choi van viet tieng Viet; tep nay thay chu sau khi trang ve xong.
 // Moi dong: tieng Viet|English. So trong cau viet la #, giu dung thu tu. Cau ghep thi dich tung ve.
 const EN_TU = `
+Thần Tài #x#|Wealth God #x#
+Kho Ngọc Cổ|Ancient Jade Vault
+Thỏi vàng|Gold ingot
+Cóc ngậm tiền|Money toad
+Hồ lô ngọc|Jade gourd
+Tiền cổ|Old coin
+Quạt trầm|Sandalwood fan
+Thần Tài|Wealth God
+# đường trúng|# winning lines
+Chưa trúng|No win
+# Thần Tài|# Wealth Gods
+# Thỏi vàng|# Gold ingots
+# Cóc ngậm tiền|# Money toads
+# Hồ lô ngọc|# Jade gourds
+# Tiền cổ|# Old coins
+# Quạt trầm|# Sandalwood fans
+Tượng Thần Tài thay được mọi hình, đường có Thần Tài thay hình được nhân đôi.|The Wealth God stands in for any symbol, and a line it completes pays double.
+243 cách trúng|243 ways to win
+Ngọc bích|Jade disc
+Trống đồng|Bronze drum
+Đỉnh đồng|Bronze urn
+Cổ kiếm|Old sword
+Hồng ngọc|Ruby
+Lam ngọc|Sapphire
+Lục ngọc|Emerald
+Mặt nạ ngọc|Jade mask
+La bàn cổ|Old compass
+# cột ×|# reels ×
+# La bàn|# compasses
+Chip nhận cho một cách trúng ở mức đặt #, với # · # · # cột liền nhau|Chips per winning way at a # bet, for # · # · # reels in a row
+Hình giống nhau ở các cột liền nhau tính từ trái là trúng, ở hàng nào cũng được.|Matching symbols on neighbouring reels from the left win, on any row.
+Số cách bằng số ô khớp của từng cột nhân với nhau, các hình cộng dồn.|Ways are the matching cells on each reel multiplied together; all symbols add up.
+Mặt nạ ngọc chỉ ra ở ba cột giữa và thay mọi hình trừ La bàn.|The jade mask lands on the three middle reels and replaces any symbol but the compass.
+La bàn tính ở ô bất kỳ, # · # · # cái trở lên.|Compasses count anywhere: # · # · # or more.
 Bảng xếp hạng|Leaderboard
 Xem sự kiện|View event
 Danh sách sự kiện|Event list

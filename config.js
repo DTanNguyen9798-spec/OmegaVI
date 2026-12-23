@@ -35,6 +35,8 @@ const GAMES = [
   { id: 'longho', name: 'Rồng Hổ', cat: 'table', sec: 1, ready: 1, fresh: 1, bg: '#ff7a2e,#7a0f2a' },
   { id: 'sicbo', name: 'Sicbo', cat: 'dice', sec: 1, ready: 1, fresh: 1, bg: '#c44dff,#2a0f7a' },
   { id: 'keno', name: 'Keno', cat: 'table', sec: 1, ready: 1, fresh: 1, bg: '#18c4c8,#123a8a' },
+  { id: 'thantai', name: 'Thần Tài 3x3', cat: 'reel', sec: 0, ready: 1, fresh: 1, bg: '#d0202c,#3a040a' },
+  { id: 'khongoc', name: 'Kho Ngọc Cổ', cat: 'reel', sec: 0, ready: 1, fresh: 1, bg: '#1f9a74,#062a20' },
 ];
 
 const PROMO_TYPES = { gift: 'Quà một lần', daily: 'Quà mỗi ngày', code: 'Nhập mã', mission: 'Nhiệm vụ chơi' };

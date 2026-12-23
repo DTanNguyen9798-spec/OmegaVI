@@ -32,6 +32,8 @@ const ANH = {
   rongbien: [['nen', 'nen'], ['may1', 'song'], ['nv2', 'luon', '50% 85%'], ['may2', 'song'], ['xu', 'mua'], ['bui', 'lap']],
   xuongkeo: [['nen', 'nen'], ['nv2', 'luon', '50% 70%'], ['lo', 'dua', '50% 96%'], ['keo1', 'noi'], ['keo2', 'mua'], ['bui', 'lap']],
   vinhkb: [['nen', 'nen'], ['ruong', 'dam', '72% 80%'], ['bay', 'bung', '72% 60%'], ['tia', 'lap']],
+  thantai: [['nen', 'nen'], ['tuong', 'lac', '50% 56%'], ['vang', 'roi', '22% 70%'], ['coc', 'roi', '80% 70%'], ['xu', 'noi']],
+  khongoc: [['nen', 'nen'], ['mat', 'lac', '50% 30%'], ['do', 'roi', '20% 65%'], ['lam', 'roi', '80% 65%'], ['hat', 'noi']],
 };
 const anh3d = id => ANH[id] && `<span class="anh" aria-hidden="true">${ANH[id].map(([f, k, o = '50% 50%', a = 0], i) => `<img class="k-${k}" style="transform-origin:${o};--a:${a}deg;--i:${i}" src="assets/generated/${id}/lop/${f}.webp" alt="" loading="lazy" decoding="async" draggable="false">`).join('')}<i class="loe"></i><i class="vien"></i></span>`;
 // O ngoai man hinh thi dung chuyen dong, do hao pin

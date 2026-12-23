@@ -111,6 +111,16 @@ const DEV_KICHBAN = (() => {
       truot: kb('Không đường nào', 'Cả 5 đường đều trượt', () => ({ q: ['song', 'oc', 'song', 'oc', 'song', 'oc', 'oc', 'song', 'oc'].map(k => RV_BAG.indexOf(k)) })),
       suyt: kb('Suýt: hai sao biển', 'Hàng đầu có hai Sao biển, ô thứ ba trượt', () => ({ q: ['sao', 'sao', 'oc', 'oc', 'song', 'oc', 'song', 'oc', 'song'].map(k => RV_BAG.indexOf(k)) })),
     },
+    thantai: {
+      than: hu('5 đường Thần Tài', 'Cả 9 ô là tượng Thần Tài', () => ({ q: lap(9, TN_TUI.indexOf('than')) })),
+      truot: kb('Không đường nào', 'Cả 5 đường đều trượt', () => ({ q: ['nen', 'coc', 'nen', 'coc', 'nen', 'coc', 'coc', 'nen', 'coc'].map(k => TN_TUI.indexOf(k)) })),
+      suyt: kb('Suýt: hai thỏi vàng', 'Hàng đầu có hai Thỏi vàng, ô thứ ba trượt', () => ({ q: ['nen', 'nen', 'coc', 'coc', 'holo', 'coc', 'holo', 'coc', 'holo'].map(k => TN_TUI.indexOf(k)) })),
+    },
+    khongoc: {
+      bi: hu('Toàn ngọc bích', '243 cách, năm cột Ngọc bích', () => ({ q: lap(5, 0).flatMap((x, c) => lap(3, NC_TUI[c].indexOf('bi'))) })),
+      truot: kb('Không trúng', 'Cột hai không có hình nào khớp cột một', () => ({ q: ['do', 'lam', 'luc', 'bi', 'trong', 'binh'].flatMap(k => lap(3, k)).slice(0, 15).map((k, i) => NC_TUI[Math.floor(i / 3)].indexOf(k)) })),
+      suyt: kb('Suýt: hai La bàn', 'Hai La bàn, thiếu một cái mới được trả', () => ({ q: ['laban', 'do', 'do', 'lam', 'lam', 'lam', 'laban', 'luc', 'luc', 'bi', 'bi', 'bi', 'trong', 'trong', 'trong'].map((k, i) => NC_TUI[Math.floor(i / 3)].indexOf(k)) })),
+    },
     luoi: {
       batca: hu('Viên kế bắt được cá', 'Viên bắn sau khi sắp chắc chắn bắt được con cá đầu tiên nó trúng. Viên hoàn chip thì tính viên sau', () => ({ q: [0] })),
       truot: kb('Viên kế trượt', 'Viên bắn sau khi sắp trúng cá nhưng không bắt được', () => ({ q: [n => n - 1] })),

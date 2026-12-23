@@ -74,6 +74,8 @@
   const quay = (id, muc) => () => tim(r => QY[id].round(stake, r).total / stake, muc);
   const slot = (id, muc) => () => tim(r => SL_GAME[id].round(stake, r).total / stake, muc);
   const ruong = muc => () => tim(r => { const g = Array.from({ length: 9 }, () => RV_BAG[r(RV_BAG.length)]); return RV_LINES.reduce((s, l) => s + rvLine(l.map(i => g[i])), 0) / 5; }, muc);
+  const thantai = muc => () => tim(r => tnVan(stake, r).total / stake, muc);
+  const khongoc = muc => () => tim(r => ncVan(stake, r).total / stake, muc);
   const thabi = muc => () => tim(r => { let p = 0; for (let i = 0; i < 8; i++) p += r(2); return TB[tbLv][1][p]; }, muc);
 
   // ----- Kich ban them. Ban ca: cung ba kich ban voi Me Luoi Day -----
@@ -111,6 +113,10 @@
   them('denlong', 'thua', 'Không trúng', 'Không trả gì', slot('denlong', 'thua'));
   them('ruong', 'nho', 'Thắng nhỏ', 'Trúng nhẹ', ruong('nho'));
   them('ruong', 'lon', 'Thắng lớn', 'Trả từ 10 lần mức đặt', ruong('lon'));
+  for (const [id, fn] of [['thantai', thantai], ['khongoc', khongoc]]) {
+    them(id, 'nho', 'Thắng nhỏ', 'Trúng nhẹ, khoảng 1 đến 3 lần mức đặt', fn('nho'));
+    them(id, 'lon', 'Thắng lớn', 'Trả từ 10 lần mức đặt', fn('lon'));
+  }
   them('thabi', 'nho', 'Thắng nhỏ', 'Rơi ô lời ít ở mức đang chọn', thabi('nho'));
   them('dieu', 'nho', 'Đứt ở 2.50x', 'Thu trước 2.50x thì thắng nhỏ', () => ({ q: [Math.floor(96 * DV_N / 250) - 1] }));
 
@@ -126,6 +132,7 @@
     dieu: N('dutngay', 'nho', 'bay10', 'tran'), thabi: N('giua', 'nho', 'trai', 'trai'), hainhip: N('thua', 'thang', 'latkeo', null),
     thuyen: N('lat', 'quahet', 'quahet', 'quahet'), trungthu: N('truot', 'nho', 'lon', 'trang30'), khobau: N('giua', 'hangdau', 'hangdau', 'hangdau'),
     roulette: N('thua', 'nho', 'lon', 'trungso'), baccarat: N('thua', 'thang', 'lon', 'hoa'), longho: N('thua', 'thang', 'lon', 'hoa'),
+    thantai: N('truot', 'nho', 'lon', 'than'), khongoc: N('truot', 'nho', 'lon', 'bi'),
     sicbo: N('thua', 'nho', 'lon', 'boba'), keno: N('truothet', 'nho', 'trunghet', 'trunghet'),
   };
   const GHICHU = {
