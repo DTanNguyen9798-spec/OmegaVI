@@ -22,7 +22,7 @@ async function mo(t, app) {
 
 test('may chu thuong khong lo /dev va khong mo du lieu co dau dev; dev khong mo du lieu thuong', async t => {
   const thuong = tam(t), dev = tam(t), a = await mo(t, create({ dir: thuong }));
-  for (const p of ['/dev', '/dev/', '/dev.js', '/dev/index.html', '/dev/dev.css', '/dev/trang.js', '/dev/sanh.js', '/dev/kichban.js', '/api/dev/trang', '/api/dev/cho']) assert.equal((await a.raw('GET', p)).status, 404, p);
+  for (const p of ['/dev', '/dev/', '/dev.js', '/dev/index.html', '/dev/dev.css', '/dev/trang.js', '/dev/sanh.js', '/dev/kichban.js', '/dev/khongmaychu.js', '/api/dev/trang', '/api/dev/cho']) assert.equal((await a.raw('GET', p)).status, 404, p);
   for (const p of ['seed', 'chip', 'login', 'lay', 'next']) assert.equal((await a.post(p, { n: 1, pid: 1 })).status, 404, p);
   assert.ok(!(await a.raw('GET', '/')).text.includes('/dev/')); assert.ok(!Object.keys(a.app.routes).some(k => k.includes('/dev')));
   assert.throws(() => taoDev({ dir: thuong }), /không có dấu Dev/);
@@ -194,6 +194,27 @@ const CHOI = {
   sicbo: { boba: [g => { dat('sb', 'tai', 'chan', 'any')(g); g.bam('sbshake'); }, 300, 3500, /bộ ba 6/], tong4: [g => { g.cham('tabsb:tong'); g.cham('sb:t4'); g.bam('sbshake'); }, 100, 7000, /4 điểm/] },
   keno: { trunghet: [g => { dat('kn', 3, 17, 40, 8, 22)(g); g.bam('knspin'); }, 100, 35000, /Trúng 5\/5 số/], truothet: [g => { dat('kn', 3, 17, 40)(g); g.bam('knspin'); }, 100, 0, /Trúng 0\/3 số/] },
 };
+// Suyt trung: van thua (hoac chi tra phan da trung that theo bang), khong duoc tu cong them gi
+const SUYT = {
+  taixiu: [g => g.bam('tai'), 100, 0, /10 điểm/], baucua: [g => { dat('bc', 'cua', 'tom', 'tom')(g); g.bam('shake'); }, 300, 600],
+  xidach: [g => { g.bam('deal'); g.bam('hit'); }, 100, 0, /Bạn: 22/], caothap: [g => { g.bam('start'); for (let i = 0; i < 12; i++) g.bam('hi'); }, 100, 0],
+  poker: [g => g.bam('deal'), 100, 0], denlong: [g => g.run('slSpin()'), 100, 0], trungthu: [g => g.run('slSpin()'), 100, 0],
+  caoboi: [g => g.bam('act'), 100, 0], movang: [g => g.bam('act'), 100, 0], rongbien: [g => g.bam('act'), 100, 0], xuongkeo: [g => g.bam('act'), 100, 0],
+  ruong: [g => g.bam('act'), 100, 0, /0 đường trúng/], dieu: [g => { g.bam('dvFly'); g.run('w.live.dieu.t0 -= 60000; PLAY.dieu()'); }, 100, 0, /Dây đứt ở 9\.99x/],
+  thabi: [g => { g.cham('lv:gat'); g.bam('act'); }, 100, 400], hainhip: [g => { g.bam('tai'); g.bam('open2'); }, 100, 0, /10 điểm, Xỉu/],
+  thuyen: [g => { g.bam('sail'); for (let i = 0; i < 10; i++) g.bam('next'); }, 100, 0, /lật thuyền/],
+  roulette: [g => { dat('bn', 'n23')(g); g.bam('bnGo'); }, 100, 0, /Ra 10 đen/], baccarat: [g => { dat('bn', 'p')(g); g.bam('bnGo'); }, 100, 0, /Con 8, Cái 9/],
+  longho: [g => { dat('bn', 'd')(g); g.bam('bnGo'); }, 100, 0, /Rồng Q, Hổ K/], sicbo: [g => { dat('sb', 'any')(g); g.bam('sbshake'); }, 100, 0],
+  keno: [g => { dat('kn', 3, 17, 40, 8, 22)(g); g.bam('knspin'); }, 100, 2800, /Trúng 4\/5 số/],
+};
+for (const [tro, x] of Object.entries(SUYT)) CHOI[tro].suyt = x;
+test('suyt trung chi co o ban Dev', () => {
+  assert.deepEqual(Object.keys(KICHBAN).filter(k => KICHBAN[k].suyt).sort(), Object.keys(SUYT).sort());
+  const live = [...fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8').matchAll(/src="([^"]+\.js)"/g)].map(m => m[1]);
+  assert.ok(live.length > 5); assert.ok(!live.some(f => f.startsWith('dev') || f.includes('/dev')));
+  for (const f of live) assert.ok(!/DEV_KICHBAN|DEV_TINH|api\/dev/.test(fs.readFileSync(path.join(ROOT, f), 'utf8')), f);
+});
+
 for (const [tro, l] of Object.entries(KICHBAN)) if (tro !== 'luoi') test(`kich ban ${tro}`, t => {
   assert.deepEqual(Object.keys(CHOI[tro]), Object.keys(l), 'moi kich ban deu co bai kiem'); assert.ok(Object.keys(l).length >= 2);
   for (const kb of Object.keys(l)) {

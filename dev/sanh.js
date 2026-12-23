@@ -6,6 +6,8 @@
   let van = null; // kich ban cua van dang dung, giu tu pay() toi settle() hoac toi khi van nam trong w.live
   let hien = null; // ket qua dang tren man la cua van sap san nao
   let cho = {}; // { tro: kich ban } dang cho, hoi dinh ky; chi de hien nhan va cho Me Luoi Day
+  const lap = {}; // { tro: kich ban } tu sap lai sau moi van
+  let mo = false; // bang chon kich ban dang mo
   let vien = null; // vien luoi danh dau vua cham ca
 
   const tro = () => /(?:^| )g-(\w+)/.exec($('dlg').className)?.[1];
@@ -23,6 +25,7 @@
     const p = goi('lay', { tro: id });
     delete cho[id];
     if (!p?.kb || !KB[id]?.[p.kb]) return null;
+    if (lap[id] && goi('next', { tro: id, kb: lap[id] })) cho[id] = lap[id];
     try { return { tro: id, id: p.id, kb: p.kb, q: [], ...KB[id][p.kb].tao() }; }
     catch (e) { console.error('Kịch bản lỗi, ván này ngẫu nhiên', e); return null; }
   }
@@ -60,7 +63,7 @@
     save();
     if (id !== 'luoi') chot(p.id, bet, back); // ban ca da ghi so theo tung vien
   };
-  leave = () => { goc.leave(); hien = null; ve(); };
+  leave = () => { goc.leave(); hien = null; mo = false; ve(); veBang(); };
 
   // Ban ca: danh dau vien ban ra khi dang co kich ban cho; vien danh dau dau tien cham ca thi lay kich ban.
   // luHit khong biet vien nao goi, nen vien danh dau tu bao khi luStep doc b.bet ngay truoc do.
@@ -91,10 +94,33 @@
   css.textContent = `#devNhan{margin:0 44px 6px;text-align:center;font-weight:800;font-size:14px;line-height:1.3}#devNhan:empty{display:none}#devNhan b,#devNhan i{display:inline-block;margin:2px;padding:3px 12px;border-radius:12px;font-style:normal}
 #devNhan b{background:#ffd23e;color:#2a0a4a;border:2px dashed #c3103f}#devNhan i{background:#1a0745;color:#ffe27a;border:2px dashed #ffd23e}
 #devThe{position:fixed;left:0;top:46%;z-index:5;writing-mode:vertical-rl;padding:12px 7px;min-width:32px;border-radius:0 12px 12px 0;background:#ffd23e;color:#2a0a4a;font-weight:800;text-decoration:none;box-shadow:0 2px 8px #000a}`;
+  css.textContent += `
+#devBang{position:sticky;top:0;z-index:30;margin:0 44px 8px;text-align:center;font-weight:800;font-size:14px}#devBang:empty{display:none}
+#devBang button{min-height:44px;margin:3px;padding:6px 12px;border-radius:12px;border:2px solid #ffd23e;background:#1a0745;color:#ffe27a;font:inherit;cursor:pointer}
+#devBang button.chon{background:#ffd23e;color:#2a0a4a}#devBang div{max-height:46vh;overflow:auto;margin-top:4px;padding:8px;border-radius:14px;background:#0d0326f2;border:2px dashed #ffd23e;text-align:left}
+#devBang div button{display:block;width:100%;margin:0 0 6px;text-align:left}#devBang small{display:block;font-weight:500;color:#e9dcff}`;
   document.head.append(css);
   const nhan = document.createElement('div'); nhan.id = 'devNhan'; nhan.setAttribute('role', 'status');
   $('dlg').prepend(nhan);
-  const the = document.createElement('a'); the.id = 'devThe'; the.href = '/dev'; the.textContent = 'BẢN DEV';
+  // Bang chon kich ban ngay trong tro
+  const bang = document.createElement('div'); bang.id = 'devBang'; nhan.after(bang);
+  function veBang() {
+    const id = tro();
+    if (!id || !KB[id]) return void (bang.innerHTML = '');
+    bang.innerHTML = `<button data-dev="mo" aria-expanded="${mo}">Thử kết quả ${mo ? '▴' : '▾'}</button>` + (mo ? `<div><button data-dev="lap" aria-pressed="${!!lap[id]}" class="${lap[id] ? 'chon' : ''}">Lặp lại mỗi ván: ${lap[id] ? 'BẬT' : 'TẮT'}</button><button data-dev="chip">Cộng 1.000.000 chip thử</button>` +
+      Object.entries(KB[id]).map(([k, x]) => `<button data-kb="${k}" class="${cho[id] === k ? 'chon' : ''}">${x.ten}<small>${x.mota}</small></button>`).join('') + '<button data-dev="huy">Ngẫu nhiên như thật</button></div>' : '');
+  }
+  bang.onclick = e => {
+    const d = e.target.closest('button')?.dataset, id = tro();
+    if (!d || !id) return;
+    if (d.dev === 'mo') mo = !mo;
+    else if (d.dev === 'chip') { w.chip += 1e6; goc.save(); }
+    else if (d.dev === 'lap') { if (lap[id]) delete lap[id]; else if (cho[id] || hien?.tro === id) { lap[id] = cho[id] || hien.kb; if (goi('next', { tro: id, kb: lap[id] })) cho[id] = lap[id]; } }
+    else if (d.dev === 'huy') { delete lap[id]; goi('clear', { tro: id }); delete cho[id]; mo = false; }
+    else if (d.kb && goi('next', { tro: id, kb: d.kb })) { cho[id] = d.kb; if (lap[id]) lap[id] = d.kb; mo = false; }
+    ve(); veBang();
+  };
+  const the = document.createElement('a'); the.id = 'devThe'; if (!window.DEV_TINH) the.href = '/dev'; the.textContent = 'BẢN DEV';
   document.body.append(the);
   let daVe = '';
   function ve() {
@@ -103,7 +129,7 @@
     const s = id ? (nay ? `<b>VÁN SẮP SẴN: ${ten(nay)}</b>` : '') + (cho[id] ? `<i>${id === 'luoi' ? 'Đang chờ' : 'Ván kế'}: ${ten(cho[id])}</i>` : '') : '';
     if (s !== daVe) nhan.innerHTML = daVe = s;
   }
-  if (window.MutationObserver) new MutationObserver(ve).observe($('dlg'), { attributes: true, attributeFilter: ['class'] });
+  if (window.MutationObserver) new MutationObserver(() => { ve(); veBang(); }).observe($('dlg'), { attributes: true, attributeFilter: ['class'] });
 
   // ----- Hoi dinh ky: van dang cho, va so du vua doi tu trang Dev thi nap lai -----
   let ver;
