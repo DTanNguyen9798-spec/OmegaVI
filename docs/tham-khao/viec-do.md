@@ -8,6 +8,7 @@
 - Rồng Hổ: đã ghép game (cf493ff).
 - Xóc Đĩa Mini: đã ghép game (92aaa94); còn Cược lại, Gấp đôi (đụng cược, cần Opus review).
 - Bắn cá: 4 con đã ghép (0f6dcbd). Bầu Cua: đã ghép (b6f93b8), Cược lại/Gấp đôi đã qua Opus review.
+- Mini Poker: đã ghép (0e80c2e).
 
 ## Đang dở
 

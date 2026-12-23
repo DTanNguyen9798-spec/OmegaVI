@@ -151,3 +151,12 @@ Commit `b6f93b8` (gộp nhánh chính ở `cadc5c3`), đã push `claude/dung-hin
 - `node --test` trừ `live.test.js`: 233 đạt, 5 trượt (4 trượt sẵn, thêm 1 mục Casino Live trong `quantri.test.js` chập chờn theo giờ, trượt cả trên bản gốc).
 - Có sửa 2 dòng `ssMatBc` trong `g/sanhsong.js` (cloud cũng đang sửa tệp này).
 - Còn thiếu: lịch sử và thống kê ván (B), nặn (B), biển thắng lớn riêng (C), hũ (C), máy trạng thái ở máy chủ (A trong đặc tả, chưa làm vì đụng phần tiền); 844x390 còn cuộn 2 px; 360x640 dòng luật phải cuộn mới thấy hết; `nam1..3` đã ghép vào `x1..x3` nhưng sảnh dùng cảnh vẽ động nên ít thấy; chưa thử trên điện thoại thật.
+
+## Mini Poker: phần hình A/B (dung-hinh, 23/12/2026)
+
+Commit `0e80c2e` (gộp nhánh chính ở `d9efe0a`), đã push `claude/dung-hinh-local`.
+
+- Xong: khay 5 ô (gỗ mun, nỉ ngọc, viền đồng) và nền gỗ mun (`nguon/poker_ban.py`, `poker/lop/khay.webp`, `go.webp`), bộ bài mới (bnLa, lưng trống đồng), 5 cột cuộn nhòe dừng trái sang phải nhịp cố định, lá thắng nhô lên và lá kia tối, dải tên tổ hợp, tia sau bài (cù lũ, tứ quý), quạt 5 lá và mưa chip (thùng phá sảnh, sảnh rồng), bảng hệ số có dòng sáng kèm xác suất 1/N, nút Chia mới, bố cục ngang (bảng bên trái). Ghép `g/poker.js`, `g/poker.css`. Ảnh thử `thu-dung\mini-poker\` (`tong-*.png`).
+- Không đổi hệ số, luật, số dư, trả chip. `mini.js` chỉ đổi mấy dòng diễn hình trong nút Chia (nhánh `claude/may-chu-giu-chip` nếu tách hàm diễn thì gọi `pkCuon(bài cũ)` và `pkMung(bậc)`).
+- `node --test` trừ `live.test.js`: 239 đạt, 5 trượt, y hệt bản trước khi sửa.
+- Còn thiếu: hũ, ô hũ, cảnh nổ hũ (không làm theo yêu cầu); 3 máy, Siêu tốc, Tự động, lịch sử; ô sảnh riêng vẫn hình cũ (`g/anh.js`, `sanhsong.js`); chưa thử trên điện thoại thật.
