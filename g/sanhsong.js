@@ -783,12 +783,11 @@ if (typeof document !== 'undefined' && 'IntersectionObserver' in window) {
   };
   new MutationObserver(nap).observe(document.body, { childList: true, subtree: true });
   const vong = ms => {
-    requestAnimationFrame(vong);
     khung++;
     if (document.hidden || $('dlg').open) return;
     const dung = still();
     if (dung && khung % 20) return;
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.5), ds = [...san.values()].filter(s => s.thay && (!s.sl || s.sl.classList.contains('on')));
+    const dpr = DH.dpr(), ds = [...san.values()].filter(s => s.thay && (!s.sl || s.sl.classList.contains('on')));
     const bat = performance.now();
     ds.forEach((s, i) => {
       // may yeu: chia doi so o moi khung cho khoi giat
@@ -804,5 +803,6 @@ if (typeof document !== 'undefined' && 'IntersectionObserver' in window) {
     cuoi = cuoi * .9 + (performance.now() - bat) * .1;
     nang = cuoi > 11 ? 3 : cuoi > 7 ? 2 : cuoi < 4 ? 1 : nang;
   };
-  requestAnimationFrame(vong);
+  DH.khiDoi(() => { for (const s of san.values()) s.W = 0; });
+  DH.vong(vong, () => DH.cfg().song);
 }

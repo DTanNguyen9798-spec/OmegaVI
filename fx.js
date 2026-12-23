@@ -7,16 +7,18 @@ const rand = (a, b) => a + Math.random() * (b - a); // chi dung cho hinh, khong 
 const sky = $('sky'), sc = sky.getContext('2d');
 let SW, SH, stars = [], lamps = [], sparks = [], nextBoom = 0, prev = 0, drawn = false;
 function sizeSky() {
-  const d = Math.min(devicePixelRatio, 1.5);
+  const d = Math.min(devicePixelRatio, DH.cfg().dprNen);
   SW = innerWidth; SH = innerHeight; sky.width = SW * d; sky.height = SH * d; sc.setTransform(d, 0, 0, d, 0, 0);
   stars = Array.from({ length: 90 }, () => [rand(0, SW), rand(0, SH * .6), rand(.5, 1.8), rand(0, 6)]);
   lamps = Array.from({ length: Math.min(16, 6 + SW / 90 | 0) }, () => ({ x: rand(0, SW), y: rand(0, SH), k: rand(.35, 1), p: rand(0, 6) }));
   drawn = false;
 }
+// Quang den ve san mot lan, moi khung chi chep lai
+const quang = document.createElement('canvas'); quang.width = quang.height = 128;
+{ const q = quang.getContext('2d'), g = q.createRadialGradient(64, 64, 1, 64, 64, 64); g.addColorStop(0, 'rgba(255,190,80,1)'); g.addColorStop(1, 'rgba(255,120,40,0)'); q.fillStyle = g; q.fillRect(0, 0, 128, 128); }
 function lamp({ x, y, k, p }, t) {
-  x += Math.sin(t / 1800 + p) * 18; const r = 17 * k, g = sc.createRadialGradient(x, y, 1, x, y, r * 3.4);
-  g.addColorStop(0, `rgba(255,190,80,${.75 * k})`); g.addColorStop(1, 'rgba(255,120,40,0)');
-  sc.fillStyle = g; sc.fillRect(x - r * 4, y - r * 4, r * 8, r * 8);
+  x += Math.sin(t / 1800 + p) * 18; const r = 17 * k;
+  sc.globalAlpha = .75 * k; sc.drawImage(quang, x - r * 3.4, y - r * 3.4, r * 6.8, r * 6.8); sc.globalAlpha = 1;
   sc.fillStyle = `rgba(255,${150 + 40 * Math.sin(t / 300 + p) | 0},70,${.5 + .5 * k})`;
   sc.beginPath(); sc.moveTo(x - r * .75, y - r); sc.quadraticCurveTo(x, y - r * 1.5, x + r * .75, y - r); sc.lineTo(x + r * .55, y + r * .8); sc.lineTo(x - r * .55, y + r * .8); sc.fill();
 }
@@ -25,8 +27,7 @@ function boom() {
   for (let i = 0; i < n; i++) { const a = i / n * 6.283, v = rand(60, 190); sparks.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: rand(.9, 1.6), t: 0, h: hue + rand(-25, 25) }); }
 }
 function frame(t) {
-  requestAnimationFrame(frame);
-  const s = still();
+  const s = still() || !DH.cfg().nen;
   // Dang mo ban choi, tab an hoac giam chuyen dong thi khong ve lai
   if (document.hidden || $('dlg').open || (s && drawn)) { prev = t; return; }
   const dt = Math.min(.05, (t - prev) / 1000); prev = t; drawn = true;
@@ -43,7 +44,7 @@ function frame(t) {
   for (const l of lamps) { l.y -= 22 * l.k * dt; if (l.y < -60) { l.y = SH + 60; l.x = rand(0, SW); } lamp(l, t); }
   sc.globalCompositeOperation = 'source-over';
 }
-addEventListener('resize', sizeSky); sizeSky(); requestAnimationFrame(frame);
+addEventListener('resize', sizeSky); DH.khiDoi(sizeSky); sizeSky(); DH.vong(frame, () => DH.cfg().nen || 4);
 
 // ===== Mua xu trong cua so choi =====
 const cv = $('fx'), cc = cv.getContext('2d');
@@ -52,8 +53,8 @@ function rain(n) {
   if (still()) return;
   const idle = !coins.length; cv.width = innerWidth; cv.height = innerHeight;
   const cx = innerWidth / 2, cy = innerHeight * .45;
-  for (let i = 0; i < n && coins.length < 200; i++) coins.push({ x: cx + rand(-60, 60), y: cy, vx: rand(-420, 420), vy: rand(-900, -300), r: rand(8, 17), a: rand(0, 6), s: rand(5, 13), d: rand(0, .35) });
-  if (idle) { cPrev = performance.now(); requestAnimationFrame(rainFrame); }
+  for (let i = 0; i < n * DH.cfg().hat && coins.length < 200; i++) coins.push({ x: cx + rand(-60, 60), y: cy, vx: rand(-420, 420), vy: rand(-900, -300), r: rand(8, 17), a: rand(0, 6), s: rand(5, 13), d: rand(0, .35) });
+  if (idle) { cPrev = performance.now(); DH.vong(rainFrame, () => DH.cfg().tro); }
 }
 function rainFrame(t) {
   const dt = Math.min(.05, (t - cPrev) / 1000); cPrev = t;
@@ -68,7 +69,7 @@ function rainFrame(t) {
     cc.fillStyle = k > .6 ? '#ffe27a' : '#ffb400'; cc.beginPath(); cc.arc(0, 0, c.r, 0, 7); cc.fill();
     cc.strokeStyle = '#d98300'; cc.lineWidth = 2; cc.beginPath(); cc.arc(0, 0, c.r * .65, 0, 7); cc.stroke(); cc.restore();
   }
-  if (coins.length) requestAnimationFrame(rainFrame);
+  return coins.length > 0;
 }
 function celebrate(net, bet = 10) {
   if (net === undefined) return beep(600);
