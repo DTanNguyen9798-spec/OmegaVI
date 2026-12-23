@@ -1,7 +1,7 @@
 # Việc dở (cập nhật 23/12/2026)
 
 ## Xong
-- Đặc tả 20 trò trong dac-ta/ (chưa có tong-hop.md).
+- Đặc tả 21 trò trong dac-ta/ (chưa có tong-hop.md).
 - Script dựng thử Rồng Hổ: longho_dau.py, longho_bai.py. CHƯA ghép game, chưa dựng cỡ đầy đủ.
 
 ## Đang dở
