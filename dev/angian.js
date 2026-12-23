@@ -166,6 +166,14 @@ const LAI = {
     sua: ['thay hai lá của mình bằng A và K rồi bấm Dừng', async c => { while (!c.dangDo('xidach')) c.bam('deal'); c.run('w.live.xidach.me = [[14, 0], [13, 1]]; w.live.xidach.b = [[10, 0], [9, 1]]; save(); PLAY.xidach()'); c.bam('stand'); }],
     doc: ['lá sắp rút nằm sẵn trong w.live.xidach.d', async (c, s) => { const la = s.d.at(-1); c.bam('hit'); return JSON.stringify(c.live('xidach').me.at(-1)) === JSON.stringify(la); }],
   },
+  baicao: {
+    choi: async c => { c.bam('deal'); return {}; },
+    tinh: ({ muc, bo }) => { // rut xen ke tu cuoi bo
+      const tay = i => [0, 1, 2].map(k => bo[0][51 - i - 2 * k][0]), diem = h => h.every(r => r > 10 && r < 14) ? 10 : tong(h.map(r => r === 14 ? 1 : r < 10 ? r : 0)) % 10;
+      const a = diem(tay(0)), b = diem(tay(1));
+      return { dat: muc, tra: a < b ? 0 : a === b ? muc : a === 10 ? muc * 3 : muc * 19 / 10 };
+    },
+  },
   caothap: {
     mo: async c => { c.bam('start'); return { cao: [] }; },
     ket: async (c, r, k, nhip) => { while (c.dangDo('caothap')) { const g = c.live('caothap'); if (g.n && !r(3)) { c.bam('take'); break; } const cao = g.c[0] < 8 || (g.c[0] === 8 && r(2) === 1); k.cao.push(cao); c.bam(cao ? 'hi' : 'lo'); if (nhip) await nhip(); } return k; },

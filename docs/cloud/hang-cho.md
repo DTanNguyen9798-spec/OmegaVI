@@ -33,6 +33,10 @@ C. Các trò còn lại: đối chiếu đặc tả và dựng hình mới, mỗ
 
 - 23/12 tối: cập nhật HUONG-DAN.md, README.md; rà bảo mật, vá 4 lỗi (nhận điểm lặp bằng ngày quay giả, ba lỗi 500), thêm test.
 
+- 23/12 đêm: thêm trò Bài Cào (việc 5), tỉ lệ trả tính chính xác 96,58%; Opus review không thấy lỗi chip. Sửa dòng công bố nổ hũ cho các trò nạp sau g/tile.js.
+- Còn lại: hình mới các trò khác (việc dở C), ô sảnh, và các trò Dễ tiếp theo (Vòng Quay, Poker đổi bài, Leo Tháp, Cào Thẻ).
+
 ## Đã tự chọn
+- Bài Cào: thắng x1,9, thắng bằng Ba Tây x3, bằng điểm hoàn chip.
 - Hàng nút chơi chỉ dính đáy khi màn cao không quá 520px; để ở mọi cỡ thì nút đè lên hàng chip trên điện thoại dọc.
 - Điện thoại dọc thấp (cao dưới 700px): thu nhỏ thẻ Tài Xỉu, cửa Xóc Đĩa, bảng số Keno thay vì bắt cuộn.

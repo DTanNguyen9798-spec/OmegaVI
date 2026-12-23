@@ -14,6 +14,23 @@ Tới trắng: mỗi nhà trả # lá.|Instant win: each player pays # cards.
 Người về nhất nhận số chip thu được, trừ #% phế (làm tròn xuống).|The winner collects the chips less a #% rake (rounded down).
 Thần Tài #x#|Wealth God #x#
 Kho Ngọc Cổ|Ancient Jade Vault
+Bài Cào|Three Card Cao
+Ba lá so nút|Three cards, closest to nine
+Ba Tây|Three Faces
+# nút|# pts
+Bù|Zero
+Nhà cái hơn điểm|Dealer scores higher
+Bạn hơn điểm|You score higher
+Bằng điểm|Tied score
+Thắng bằng Ba Tây|Win with Three Faces
+Bạn và nhà cái mỗi bên ba lá.|You and the dealer get three cards each.
+Điểm là hàng đơn vị của tổng ba lá: A tính #, # đến # theo số, # J Q K tính #.|Your score is the last digit of the three-card total: A is #, # to # count as shown, # J Q K count #.
+Ba lá đều là J, Q, K là Ba Tây, lớn nhất.|Three cards all J, Q or K make Three Faces, the top hand.
+Sau đó # nút xuống # nút, thấp nhất là Bù (# nút).|Then # down to # points; the lowest is Zero (# points).
+Không so chất.|Suits do not matter.
+Hệ số là số chip nhận lại, gồm cả tiền đặt.|Multipliers are the total returned, stake included.
+Chip lẻ làm tròn ngẫu nhiên, trung bình đúng hệ số.|Fractional chips are rounded at random, exact on average.
+Bộ # lá xáo mới mỗi ván.|A fresh #-card deck is shuffled every round.
 Thỏi vàng|Gold ingot
 Cóc ngậm tiền|Money toad
 Hồ lô ngọc|Jade gourd
