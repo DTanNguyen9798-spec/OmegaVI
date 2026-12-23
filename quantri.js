@@ -200,6 +200,10 @@ function gan({ store, laDev, Err, GAMES, blank, day, cfg, setCfg, lim, reason, g
   const henMay = () => { clearInterval(hen); hen = null; const k = caiMay(); if (k.bat) { hen = setInterval(nhipMay, k.giay * 1000); hen.unref(); } };
   henMay();
 
+  // Tro dang chinh muc tra, hay vua doi trong 3 ngay (van do giu muc cu): soi.js khong so theo bang he so goc. Doc lai moi 30 giay va sau moi lan doi
+  let chinhNho = null;
+  const daChinh = () => { if (!chinhNho || Date.now() - chinhNho.luc > 30000) chinhNho = { luc: Date.now(), ds: new Set([...Object.keys(cfg().tile || {}), ...q('SELECT DISTINCT tro FROM tile_so WHERE at > ?').all(Date.now() - 3 * 864e5).map(x => x.tro)]) }; return chinhNho.ds; };
+
   // Su kien: may chu da ghi claims va cong thuong trong cung giao dich; o day ghi so va danh sach nguoi nhan
   function nhanQua(pid, promo, slot, m) {
     q('INSERT INTO sk_nhan(at, pid, promo, slot, reward, amount) VALUES(?, ?, ?, ?, ?, ?)').run(Date.now(), pid, promo.id, slot, m.reward, m.amount);
@@ -374,6 +378,7 @@ function gan({ store, laDev, Err, GAMES, blank, day, cfg, setCfg, lim, reason, g
       for (const [id, m] of Object.entries(d)) { if (!CHINH.includes(id)) bad(`${ten[id] ?? 'Trò này'} không chỉnh được.`); kiemMuc(m); }
       return motLan(c, 'tile', d, (key, ai) => {
         const k = cfg(), t = k.tile || {}, doi = Object.entries(d).filter(([id, m]) => (t[id] ?? null) !== m); if (!doi.length) bad('Mức mới giống mức đang chạy.');
+        chinhNho = null;
         for (const [id, m] of doi) { q('INSERT INTO tile_so(at, ai, tro, truoc, sau, lydo) VALUES(?, ?, ?, ?, ?, ?)').run(Date.now(), ai, id, t[id] ?? null, m, lydo); if (m === null) delete t[id]; else t[id] = m; }
         k.tile = t; setCfg(k);
         audit(ai, 'Đổi tỉ lệ trả', `${doi.map(([id, m]) => `${ten[id]}: ${m === null ? 'mặc định' : m + '%'}`).join(', ')}. Áp chung mọi người chơi. Lý do: ${lydo}`);
@@ -458,7 +463,7 @@ function gan({ store, laDev, Err, GAMES, blank, day, cfg, setCfg, lim, reason, g
   function kiemMuc(m) { if (m !== null && !(typeof m === 'number' && m >= MUC.min && m <= MUC.max && Number.isInteger(m / MUC.buoc))) bad(`Mức trả từ ${MUC.min}% đến ${MUC.max}%, bước ${String(MUC.buoc).replace('.', ',')}.`); }
 
   return {
-    routes, nhanQua, noiDev, luu, moSo, nguon, nhipMay, qcDon, tenHien,
+    routes, nhanQua, daChinh, noiDev, luu, moSo, nguon, nhipMay, qcDon, tenHien,
     cong: () => ({ dev: laDev, tile: cfg().tile || {}, qc: qcMo().map(({ id, ten, hinh, link, vitri }) => ({ id, ten, hinh, link, vitri })) }),
     dong: async () => { if (dong) return; dong = true; clearInterval(hen); clearInterval(henQc); try { tx(qcDon); } catch (e) { console.error(e); } await luong.dong(); },
   };

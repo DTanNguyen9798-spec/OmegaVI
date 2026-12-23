@@ -5,7 +5,7 @@
 <link rel="stylesheet" href="/admin.css"><link rel="stylesheet" href="/dev/dev.css">
 </head><body class="out">
 <main>
-  <header class="head"><h1>Omega<em>VI</em> Dev</h1><a class="nut" href="/">Mở sảnh</a></header>
+  <header class="head"><h1>Omega<em>VI</em> Dev</h1><b id="moiDev" hidden></b><a class="nut" href="/">Mở sảnh</a></header>
   <p class="hint">Chỉ chạy trên máy này, với dữ liệu riêng. Không đụng dữ liệu thật.</p>
 
   <section class="card"><div class="head"><h2>Tài khoản</h2>
@@ -29,6 +29,17 @@
     <h3>Đang chờ</h3><div id="cho"></div>
     <p class="hint">Chỉ áp dụng cho ván mới kế tiếp ở sảnh, người nào bắt đầu trước thì nhận. Ván đang dở không đổi. Ván sắp sẵn không tính vào thống kê.</p>
   </section>
+
+  <section class="card"><h2>Thử ăn gian</h2>
+    <form id="fGian"><div class="ba hai"><label>Thử ở<select name="tro"></select></label></div>
+      <div class="acts"><button class="main" data-het="">Thử mục này</button><button data-het="1">Thử tất cả</button></div></form>
+    <p class="hint">Chạy thật trên máy chủ tạm với tài khoản tạm, xong thì xóa, không đụng tài khoản thử ở trên. CHẶN là không ăn gian được, LỌT là ăn gian được. Phần đúng sai chơi 60 ván ngẫu nhiên rồi so chip với phép tính riêng.</p>
+    <p id="gianTong" role="status"></p><div id="gian"></div>
+  </section>
+
+  <section class="card"><h2>Danh sách nghi vấn</h2>
+    <p class="hint">Dấu hiệu lạ khi lưu ví trong dữ liệu Dev. Chỉ ghi nhận, không trừ chip, không khóa ai. Ai khai ván thắng đúng luật mà không chơi thì danh sách này không thấy được.</p>
+    <div class="wrap cuon"><table><thead><tr><th>Lần cuối</th><th>Tài khoản</th><th>Dấu hiệu</th><th>Số lần</th><th>Chip lệch</th></tr></thead><tbody id="nghi"></tbody></table></div></section>
 
   <section class="card"><h2>Sổ gần đây</h2><div class="wrap cuon"><table><thead><tr><th>Lúc</th><th>Tài khoản</th><th>Việc</th></tr></thead><tbody id="so"></tbody></table></div></section>
 </main>

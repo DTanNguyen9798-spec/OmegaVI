@@ -52,7 +52,7 @@ test('mọi trò, mọi ván: chip vào ra khớp số đếm', () => {
   for (const muc of [undefined, 91.5]) {
     run('w = { chip: 1e8, live: {}, log: [], prog: {}, played: 0, calm: true }'); if (muc) tatCa(muc);
     run('for (const id in MAY.CHOI) for (let i = 0; i < 40; i++) { stake = [10, 50, 100][i % 3]; MAY.CHOI[id](); }');
-    const so = J('w.so'); assert.equal(Object.keys(so).length, 27);
+    const so = J('w.so'); assert.equal(Object.keys(so).length, 28);
     assert.equal(run('w.chip'), 1e8 + Object.values(so).reduce((s, [d, t]) => s + t - d, 0)); assert.ok(Object.values(so).every(x => x.every(Number.isSafeInteger)));
   }
   run('TILE.ap({})');

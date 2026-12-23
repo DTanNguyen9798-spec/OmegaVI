@@ -20,3 +20,8 @@ tr.mo{opacity:.6}
 .sap{color:var(--gold);font-weight:700}
 @media(max-width:760px){.ba{grid-template-columns:1fr 1fr}.ba:not(.hai)>:first-child{grid-column:1/-1}.acts button{flex:1}}
 @media(max-width:480px){.hai{grid-template-columns:1fr}}
+#moiDev{margin-right:auto;padding:1px 14px;border-radius:12px;background:#ffd23e;color:#2a0a4a;border:2px dashed #c3103f}
+#gian details{margin-top:8px;border:1px solid var(--line);border-radius:12px;padding:0 12px}#gian summary{display:flex;flex-wrap:wrap;gap:8px;align-items:center;min-height:44px;cursor:pointer}#gian summary b{flex:1 1 140px}
+.kq{flex:none;align-self:start;padding:1px 10px;border-radius:9px;font-weight:800;font-size:14px;color:#fff}.kq.CHAN{background:#147a4b}.kq.LOT{background:#c3103f}.kq.LOI{background:#7a5a10}
+.cach{display:flex;gap:10px;padding:8px 0;border-top:1px solid var(--line)}.cach .kq{min-width:66px;text-align:center}.cach small{display:block;overflow-wrap:anywhere}
+#gian summary{padding:8px 0}#gian summary .kq{align-self:center}

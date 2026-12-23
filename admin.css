@@ -62,3 +62,7 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--gold)}
 .pager{margin-top:12px}
 [hidden]{display:none!important}
 @media(max-width:760px){body{display:block}aside{border:0;border-bottom:3px solid #ffc62e;padding:10px 12px;gap:8px}aside h1{font-size:24px}nav{flex-direction:row;flex-wrap:wrap}nav button{padding:4px 11px;font-size:15px;border-color:var(--line)}.who{flex-direction:row;align-items:center;margin:0}.who span{flex:1}main{padding:14px 12px 70px}#find{width:100%}thead{display:none}tr:has([data-l]){display:block;padding:10px 0;border-bottom:1px solid var(--line)}[data-l]{display:block;position:relative;padding:3px 12px 3px 104px;border:0;min-height:30px}[data-l]:before{content:attr(data-l);position:absolute;left:12px;color:var(--soft);font-size:14px}.long{min-width:0}}
+/* Co moi truong: luon thay o giua mep tren man hinh */
+#moi{position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:9;padding:0 14px;border-radius:0 0 12px 12px;white-space:nowrap;font-weight:800;pointer-events:none}
+#moi.live{background:#c3103f;color:#fff;border:2px solid #fff;border-top:0}
+#moi.dev{background:#ffd23e;color:#2a0a4a;border:2px dashed #c3103f;border-top:0}

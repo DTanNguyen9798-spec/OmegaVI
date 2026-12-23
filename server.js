@@ -4,9 +4,11 @@
 //   node server.js --sao-luu          chep co so du lieu vao data/sao-luu/
 // GIOI HAN: ket qua van choi tinh o trinh duyet, may chu chi luu lai. No kiem hinh dang du lieu, giu cho
 // hai thiet bi khong ghi de nhau va khong phat trung qua, nhung KHONG chung thuc duoc so chip: ai sua
-// yeu cau gui len van tu cho minh chip duoc. Dung coi so du o day la chong gian lan.
+// yeu cau gui len van tu cho minh chip duoc. Dung coi so du o day la chong gian lan. soi.js chi ghi lai dau hieu la.
+// Ban nay la LIVE. Ban DEV chay bang dev.js, khac co so du lieu; moi ben giu dau rieng trong tep de khong mo nham.
 const http = require('node:http'), fs = require('node:fs'), path = require('node:path'), vm = require('node:vm'), net = require('node:net'), zlib = require('node:zlib');
 const crypto = require('node:crypto'), { promisify } = require('node:util'), { DatabaseSync } = require('node:sqlite');
+const { soi, giu } = require('./soi.js');
 const { taoLive } = require('./live.js'); // ban choi chung do may chu dieu khien
 const ROOT = __dirname, scrypt = promisify(crypto.scrypt);
 const DAY = 864e5, MAX = Number.MAX_SAFE_INTEGER; // co tro tra ca ty chip mot van
@@ -133,15 +135,20 @@ function cleanPass(v, min = 8) {
 const sha = s => crypto.createHash('sha256').update(s).digest('hex');
 
 // ---- Co so du lieu ----
-const DAU_DEV = 0x4f564456; // dau cua co so du lieu Dev (PRAGMA application_id), xem dev.js
+// Dau cua tung co so du lieu (PRAGMA application_id). Du lieu Live co tu truoc khi co dau thi mang so 0, mo lan dau se duoc dong dau
+const DAU_DEV = 0x4f564456, DAU_LIVE = 0x4f564c56;
 function openDb(dir, laDev = false) {
   fs.mkdirSync(dir, { recursive: true });
   const db = new DatabaseSync(path.join(dir, 'omegavi.db'));
-  // Ban thuong khong mo co so du lieu Dev, ban Dev khong mo co so du lieu thuong
-  const coDau = db.prepare('PRAGMA application_id').get().application_id === DAU_DEV;
-  if (coDau !== laDev) {
-    if (coDau || db.prepare('SELECT 1 FROM sqlite_master').get()) { db.close(); throw new Err(400, coDau ? 'Đây là cơ sở dữ liệu Dev, máy chủ thường không mở. Dùng: node dev.js' : 'Cơ sở dữ liệu này không có dấu Dev, công cụ Dev không mở.'); }
-    db.exec(`PRAGMA application_id = ${DAU_DEV}`);
+  // Ban Live khong mo co so du lieu Dev, ban Dev khong mo co so du lieu Live
+  db.exec('PRAGMA busy_timeout=5000');
+  const dau = db.prepare('PRAGMA application_id').get().application_id, can = laDev ? DAU_DEV : DAU_LIVE;
+  if (dau !== can) {
+    if (dau || (laDev && db.prepare('SELECT 1 FROM sqlite_master').get())) {
+      db.close();
+      throw new Err(400, dau === DAU_DEV ? 'Đây là cơ sở dữ liệu Dev, máy chủ thường không mở. Dùng: node dev.js' : laDev ? 'Cơ sở dữ liệu này không có dấu Dev, công cụ Dev không mở.' : 'Tệp này không phải cơ sở dữ liệu của OmegaVI.');
+    }
+    db.exec(`PRAGMA application_id = ${can}`);
   }
   db.exec(`PRAGMA busy_timeout=5000; PRAGMA journal_mode=WAL; PRAGMA synchronous=NORMAL; PRAGMA foreign_keys=ON;
     CREATE TABLE IF NOT EXISTS players(id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, key TEXT NOT NULL UNIQUE, salt BLOB NOT NULL, hash BLOB NOT NULL, locked INTEGER NOT NULL DEFAULT 0, w TEXT NOT NULL, ver INTEGER NOT NULL DEFAULT 1, created INTEGER NOT NULL, seen INTEGER NOT NULL);
@@ -153,6 +160,7 @@ function openDb(dir, laDev = false) {
     CREATE TABLE IF NOT EXISTS plays(game TEXT PRIMARY KEY, n INTEGER NOT NULL);
     CREATE TABLE IF NOT EXISTS config(id INTEGER PRIMARY KEY CHECK(id = 1), json TEXT NOT NULL);
     CREATE TABLE IF NOT EXISTS audit(id INTEGER PRIMARY KEY AUTOINCREMENT, at INTEGER NOT NULL, admin TEXT NOT NULL, action TEXT NOT NULL, detail TEXT NOT NULL);
+    CREATE TABLE IF NOT EXISTS nghi_van(pid INTEGER NOT NULL, ma TEXT NOT NULL, ngay TEXT NOT NULL, n INTEGER NOT NULL, dau INTEGER NOT NULL, cuoi INTEGER NOT NULL, nd TEXT NOT NULL, chip INTEGER NOT NULL, PRIMARY KEY(pid, ma, ngay));
     CREATE TRIGGER IF NOT EXISTS audit_upd BEFORE UPDATE ON audit BEGIN SELECT RAISE(ABORT, 'nhat ky chi them'); END;
     CREATE TRIGGER IF NOT EXISTS audit_del BEFORE DELETE ON audit BEGIN SELECT RAISE(ABORT, 'nhat ky chi them'); END;`);
   const cache = new Map();
@@ -165,6 +173,11 @@ function openDb(dir, laDev = false) {
   }
   return { db, q, tx, audit: (admin, action, detail) => q('INSERT INTO audit(at, admin, action, detail) VALUES(?, ?, ?, ?)').run(Date.now(), admin, action, detail) };
 }
+// Danh sach nghi van: moi nguoi, moi loai, moi ngay mot dong va dem so lan, nen gui don dap cung khong lam day o dia
+function ghiNghi({ q }, pid, ds) {
+  for (const { ma, nd, chip } of ds) q(`INSERT INTO nghi_van VALUES(?, ?, ?, 1, ?, ?, ?, ?) ON CONFLICT(pid, ma, ngay) DO UPDATE SET n = n + 1, cuoi = excluded.cuoi, nd = excluded.nd, chip = MAX(-9e15, MIN(9e15, chip + excluded.chip))`).run(pid, ma, day(), Date.now(), Date.now(), nd.slice(0, 300), chip);
+}
+const docNghi = ({ q }, n = 100) => q('SELECT v.*, p.name FROM nghi_van v LEFT JOIN players p ON p.id = v.pid ORDER BY v.cuoi DESC, v.rowid DESC LIMIT ?').all(n).map(({ pid, name, ...v }) => ({ pid, ten: name ?? `#${pid}`, ...v }));
 async function setAdmin({ q, tx, audit }, name, pass) {
   name = cleanName(name); cleanPass(pass, 10);
   const salt = crypto.randomBytes(16), hash = await hashPass(pass, salt), key = name.toLowerCase();
@@ -194,10 +207,12 @@ function limiter() {
   };
 }
 
-function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limits = {}, dev = null, live: caiLive = {} } = {}) { // dev: chi dev.js truyen vao
+function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limits = {}, dev = null, noHu = false, live: caiLive = {} } = {}) { // dev: chi dev.js truyen vao
   const store = openDb(dir, !!dev), { q, tx, audit } = store, lim = limiter();
   const LIM = { register: 10, login: 5, loginIp: 30, loginName: 50, code: 10, codeIp: 40, ...limits };
-  const COOKIE = { p: ['ov_choi', '/api', 30 * DAY], a: ['ov_quantri', '/api/admin', DAY / 2] };
+  const MOI = dev ? 'DEV' : 'LIVE'; // co moi truong, hien o trang quan tri, trang Dev va API trang thai
+  // Trinh duyet dung chung cookie cho moi cong cua localhost: ban Dev dat ten rieng de khong da phien cua ban Live
+  const DUOI = dev ? '_dev' : '', COOKIE = { p: ['ov_choi' + DUOI, '/api', 30 * DAY], a: ['ov_quantri' + DUOI, '/api/admin', DAY / 2] };
   const cfg = () => JSON.parse(q('SELECT json FROM config').get().json);
   const setCfg = c => q('UPDATE config SET json = ?').run(JSON.stringify(c));
   // Su kien het suat: dem lai nhieu nhat 5 giay mot lan, vi moi nguoi hoi cau hinh moi phut
@@ -243,6 +258,19 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
     return now;
   }
 
+  // --- thong bao no hu ---
+  // Giu trong bo nho, moi tin 60 giay. Ban Live mac dinh TAT vi ket qua van con do trinh duyet khai: chi bat (noHu: true)
+  // cho van ma chinh may chu rut ket qua, va chi may chu goi phatNoHu(). Khong co duong API nao de trinh duyet phat tin.
+  const coTin = !!dev || noHu === true, tin = [];
+  let mocTin = Date.now();
+  function phatNoHu({ ten, tro, chip }) {
+    if (!coTin || typeof ten !== 'string' || !ten || !GAMES.some(g => g.id === tro) || !Number.isSafeInteger(chip) || chip <= 0) return false;
+    mocTin = Math.max(mocTin + 1, Date.now());
+    tin.push({ id: mocTin, ten: ten.slice(0, 40), tro, chip });
+    if (tin.length > 20) tin.shift();
+    return true;
+  }
+
   // --- ban luu ---
   const soNhan = pid => { const l = cfg().promos.filter(p => p.gioihan && live(p)); return l.length ? Object.fromEntries(l.map(p => [p.id, q('SELECT COUNT(*) n FROM claims WHERE pid = ? AND promo = ?').get(pid, p.id).n])) : undefined; };
   const full = p => ({ user: { id: p.id, name: p.name, tao: new Date(p.created).toLocaleDateString('sv'), nhan: soNhan(p.id) }, ver: p.ver, w: JSON.parse(p.w) });
@@ -282,9 +310,14 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
   // Vai tro ghi ngay tung duong; ham dieu phoi ben duoi kiem truoc khi goi fn
   const routes = {
     'GET /api/state': pub(0, c => {
-      const p = playerOf(c), out = { cfg: publicCfg(), user: null };
+      const p = playerOf(c), out = { moiTruong: MOI, cfg: publicCfg(), user: null };
       if (!p) return out;
       return { ...out, ...full(p), ...(c.query.get('ver') === String(p.ver) ? { w: undefined } : {}) };
+    }),
+    'GET /api/nohu': pub(0, c => {
+      if (!coTin) return { tat: true };
+      const tu = Number(c.query.get('tu')) || mocTin, han = Date.now() - 60000; // lan hoi dau chi lay moc, khong hien tin cu
+      return { moc: mocTin, ds: tin.filter(x => x.id > tu && x.id > han) };
     }),
     'POST /api/register': pub(65536, async c => {
       const name = cleanName(c.body.name), pass = cleanPass(c.body.pass), w = c.body.w == null ? blank() : cleanW(c.body.w);
@@ -300,6 +333,8 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
         w.claims = Object.fromEntries(Object.entries(w.claims).filter(([id]) => promos.some(p => p.type !== 'code' && skMoc(p).some(m => m.ma === id))));
         const id = Number(q('INSERT INTO players(name, key, salt, hash, w, created, seen) VALUES(?, ?, ?, ?, ?, ?, ?)').run(name, key, salt, hash, JSON.stringify(w), now, now).lastInsertRowid);
         for (const [pr, d] of Object.entries(w.claims)) q('INSERT INTO claims VALUES(?, ?, ?, ?)').run(id, ...(() => { const p = promos.find(x => skMoc(x).some(m => m.ma === pr)); return [p.id, p.type === 'daily' ? d : pr.slice(p.id.length)]; })(), d);
+        // Vi cua khach nam o trinh duyet nen khong kiem duoc; mang theo nhieu thi ghi lai de quan tri xem
+        if (w.chip >= 100000 || w.paid || w.locked) ghiNghi(store, id, [{ ma: 'dang_ky', nd: `Đăng ký mang theo ${w.chip.toLocaleString('vi-VN')} chip, ${w.paid + w.locked} điểm mua hoặc khóa, ${w.played} ván`, chip: w.chip }]);
         countPlays(0, w); startSession(c, 'p', id); qt.moSo(id, w);
         return full(getPlayer(id));
       });
@@ -310,6 +345,8 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
       const old = mine(c), w = cleanW(c.body.w);
       // Nhung muc may chu tu giu: diem danh va qua da nhan
       w.day = old.day; w.streak = old.streak; w.claims = old.claims;
+      const now = Date.now(), nghi = [...giu(old, w, { now, thay: c.player.seen }), ...soi(old, w, { now, bu: dev ? dev.bu(old, w) : 0, chinh: qt.daChinh() })];
+      if (nghi.length) ghiNghi(store, c.player.id, nghi); // chi ghi nhan: van luu nhu thuong
       countPlays(old.played, w); qt.luu(c.player, old, w);
       return { ver: putW(c.player, w) };
     }),
@@ -332,7 +369,7 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
       return { ver: putW(c.player, w), day: w.day, streak: w.streak, reward: 'point', amount: 100 };
     }),
 
-    'GET /api/admin/me': pub(0, c => ({ admin: adminOf(c)?.name ?? null })),
+    'GET /api/admin/me': pub(0, c => ({ admin: adminOf(c)?.name ?? null, moiTruong: MOI })),
     'POST /api/admin/login': pub(4096, async c => { const a = await login(c, 'a'); audit(a.name, 'Đăng nhập', `Từ ${c.ip}`); return { admin: a.name }; }),
     'POST /api/admin/logout': admin(c => { endSession(c, 'a'); audit(c.admin.name, 'Đăng xuất', ''); return {}; }),
     'GET /api/admin/config': admin(() => cfg()),
@@ -406,6 +443,7 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
       audit(c.admin.name, 'Chỉnh số dư', `${p.name} (#${p.id}): ${amount > 0 ? '+' : ''}${amount} ${field === 'chip' ? 'chip' : 'điểm'} (${have} → ${now}). Lý do: ${r}`);
       return {};
     }),
+    'GET /api/admin/nghivan': admin(() => ({ list: docNghi(store) })),
     'GET /api/admin/audit': admin(c => {
       const l = q('SELECT * FROM audit WHERE id < ? ORDER BY id DESC LIMIT 51').all(parseInt(c.query.get('before')) || Number.MAX_SAFE_INTEGER);
       return { more: l.length > 50, list: l.slice(0, 50) };
@@ -420,7 +458,7 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
   Object.assign(routes, casino.routes({ pub, player }));
   const qt = require('./quantri.js').gan({ store, laDev: q('PRAGMA application_id').get().application_id === DAU_DEV, Err, GAMES, blank, day, cfg, setCfg, lim, reason, getPlayer, mine, putW, full, player, pub, playerOf });
   Object.assign(routes, qt.routes);
-  if (dev) { Object.assign(routes, dev.routes({ store, pub, player, playerOf, mine, putW, countPlays, publicCfg, startSession, lim, skTien, chot: qt.luu })); qt.noiDev(); }
+  if (dev) { Object.assign(routes, dev.routes({ store, pub, player, playerOf, mine, putW, countPlays, publicCfg, startSession, phatNoHu, lim, skTien, chot: qt.luu })); qt.noiDev(); }
 
   // --- HTTP ---
   // Chan DNS rebinding: chi nhan localhost, dia chi IP, hoac ten mien khai trong TEN_MIEN
@@ -466,7 +504,7 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
       if (!f) throw new Err(404, 'Không tìm thấy');
       if (req.method !== 'GET' && req.method !== 'HEAD') throw new Err(405, 'Không hỗ trợ');
       // Dau hieu cho net.js va admin.js biet co API (may chu tinh thi khong co, khoi goi thu)
-      const dung = d => f.endsWith('.html') ? d.toString().replace('<html', '<html data-api') : d;
+      const dung = d => f.endsWith('.html') ? d.toString().replace('<html', `<html data-api data-moi="${MOI}"`) : d;
       const mat = e => { throw e.code === 'ENOENT' ? new Err(404, 'Không tìm thấy') : e; };
       if (!dev) return await phatTep(req, res, f, dung).catch(mat);
       const data = dev.html(f, dung(await fs.promises.readFile(path.join(ROOT, f)).catch(mat)));
@@ -504,7 +542,7 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
       send(res, e instanceof Err ? e.status : 500, { error: e instanceof Err ? e.message : 'Máy chủ gặp lỗi, thử lại sau', ...e.extra });
     });
   });
-  return { ...store, server, routes, qt, casino, close: async () => { casino.dong(); await qt.dong(); return new Promise(r => { server.close(() => { store.db.close(); r(); }); server.closeAllConnections(); }); } };
+  return { ...store, server, routes, phatNoHu, qt, casino, close: async () => { casino.dong(); await qt.dong(); return new Promise(r => { server.close(() => { store.db.close(); r(); }); server.closeAllConnections(); }); } };
 }
 
 // ---- Dong lenh ----
@@ -536,10 +574,11 @@ async function main([cmd, ...args]) {
   const app = create({ dir, https: process.env.HTTPS === '1', hosts: (process.env.TEN_MIEN || '').split(',').filter(Boolean) });
   app.server.on('error', e => { console.error(e.code === 'EADDRINUSE' ? `Cổng ${port} đang có chương trình khác dùng. Đổi cổng bằng biến PORT.` : e.message); process.exit(1); });
   app.server.listen(port, host, () => {
+    console.log(`[LIVE] Bản LIVE, dữ liệu thật: ${path.join(dir, 'omegavi.db')}`);
     console.log(`Sảnh: http://localhost:${port}   Quản trị: http://localhost:${port}/admin.html`);
     if (!app.q('SELECT 1 FROM admins').get()) console.log('Chưa có quản trị. Tạo bằng: node server.js --tao-admin <tên>');
   });
   for (const s of ['SIGINT', 'SIGTERM']) process.once(s, () => app.close().then(() => process.exit(0)));
 }
-module.exports = { create, setAdmin, openDb, blank, cleanName, Err, GAMES };
+module.exports = { create, setAdmin, openDb, docNghi, blank, cleanName, Err, GAMES };
 if (require.main === module) main(process.argv.slice(2)).catch(e => { console.error(e instanceof Err ? e.message : e); process.exit(1); });

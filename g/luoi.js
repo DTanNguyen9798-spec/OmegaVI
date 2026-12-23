@@ -27,21 +27,21 @@ const LU_DANG = {
   cavang: { nhip: 1.5 }, koi: { nhip: 1.1, tren: 1 }, tien: { nhip: 1 }, haima: { nhip: .9, uon: .3 }, cua: { nhip: 1.2, tren: 1 }, ocanh: { nhip: .7, uon: .3 }, bachtuoc: { nhip: .7, uon: .4 }, carong: { nhip: 1 }, nghe: { nhip: .8 }, quy: { nhip: .45, tren: 1 },
   // Bien Bang
   tuyet: { nhip: 1.8 }, krill: { nhip: 1.7 }, cobang: { nhip: 1.2 }, canhcut: { nhip: 1.4, tren: 1 }, haicau: { nhip: .9 }, cuatuyet: { nhip: 1.1, tren: 1 }, kylanbien: { nhip: .8 }, voitrang: { nhip: .65 }, satthu: { nhip: .75 }, lunggu: { nhip: .45 },
-  // Song Nuoc Mien Tay: thu ngoi phao nen khong xoay theo duong boi, chi lat trai phai
-  ocbuou: { nhip: .55, dung: 1 }, ech: { nhip: .8, dung: 1 }, tomcang: { nhip: .75, dung: 1 }, cuadong: { nhip: .75, dung: 1 }, caloc: { nhip: .8, dung: 1 }, raica: { nhip: .7, dung: 1 }, trau: { nhip: .6, dung: 1 }, ran: { nhip: .7, dung: 1 }, baba: { nhip: .55, dung: 1 }, casau: { nhip: .65, dung: 1 },
+  // Song Nuoc Mien Tay: oc va ran dung thang, chi lat trai phai
+  ocbuou: { nhip: .55, dung: 1 }, ech: { nhip: 1.1, tren: 1 }, tomcang: { nhip: 1.1 }, cuadong: { nhip: 1.1, tren: 1 }, caloc: { nhip: 1.1 }, raica: { nhip: 1 }, trau: { nhip: .8, uon: .2 }, ran: { nhip: .7, dung: 1 }, baba: { nhip: .7, tren: 1 }, casau: { nhip: .65 },
   // Vuc Sau
   denlong: { nhip: 1.9 }, dailua: { nhip: 1.7 }, mamlua: { nhip: 1.1 }, suaden: { nhip: .8, uon: .3 }, canden: { nhip: .9 }, ruapha: { nhip: .55, tren: 1 }, muclua: { nhip: .7, uon: .5 }, kiemvang: { nhip: 1.1 }, taungam: { nhip: .6, uon: 0 }, thuyquai: { nhip: .5 },
 };
 const luDang = id => LU_DANG[id] || {};
 // Moi vung nuoc la mot tro: cung bang he so LU_FISH, chi khac hinh, ten, nen va mau. loai: [hinh, ten, chieu dai neu khac]
 const LU_VUNG = {
-  luoi: { ten: 'Mẻ Lưới Đầy', thu: 'ca', canh: 'Vịnh cá', trum: 'Rồng biển xuất hiện!', nuoc: '#0b4a86', song: .1 },
+  luoi: { ten: 'Mẻ Lưới Đầy', thu: 'ca', canh: 'Vịnh cá', trum: 'Rồng biển xuất hiện!', nuoc: '#0b4a86', song: .1, nhuom: '#2a9ac830' },
   // nhuom: lop mau phu nhe len nen, toi: hai mau toi dan ra mep, mang: mau vet nang, dai: khoang cao ca duoc boi, no: kieu no rieng, luoi: mau luoi bung
   longcung: { ten: 'Long Cung', thu: 'longcung', canh: 'Sân Long Cung', trum: 'Rùa rồng thức giấc!', nuoc: '#02303a', song: .07, nhuom: '#0a504c50', toi: ['#02202850', '#010e14e0'], mang: [120, 255, 214], no: 'xu', luoi: '#4affc8',
     loai: [['cavang', 'Cá vàng', 78], ['koi', 'Cá chép hoa', 104], ['tien', 'Cá tiên', 104], ['haima', 'Hải mã ngọc', 118], ['cua', 'Cua giáp', 132], ['ocanh', 'Ốc anh vũ', 156], ['bachtuoc', 'Bạch tuộc đỏ', 184], ['carong', 'Cá rồng vàng', 236], ['nghe', 'Nghê biển', 268], ['quy', 'Rùa rồng', 350]] },
   bangcuc: { ten: 'Biển Băng', thu: 'bangcuc', canh: 'Đáy biển băng', trum: 'Cá voi lưng gù ngoi lên!', nuoc: '#24465a', song: .1, nhuom: '#ffffff18', toi: ['#1c405800', '#0a2038c8'], mang: [225, 246, 255], no: 'bot', luoi: '#ff9a3a',
     loai: [['tuyet', 'Cá tuyết con', 70], ['krill', 'Tôm hồng', 82], ['cobang', 'Cá cờ băng', 104], ['canhcut', 'Chim cánh cụt', 118], ['haicau', 'Hải cẩu đốm', 160], ['cuatuyet', 'Cua tuyết', 158], ['kylanbien', 'Kỳ lân biển', 196], ['voitrang', 'Cá voi trắng', 240], ['satthu', 'Cá voi sát thủ', 292], ['lunggu', 'Cá voi lưng gù', 350]] },
-  mientay: { ten: 'Sông Nước Miền Tây', thu: 'mientay', canh: 'Khúc sông miền Tây', trum: 'Cá sấu chúa nổi lên!', nuoc: '#0a5aa8', song: .09, nhuom: '#fff2c010', toi: ['#0a285000', '#06203890'], mang: [210, 240, 255], dai: [.25, .7], no: 'lua', luoi: '#38c8ff',
+  mientay: { ten: 'Sông Nước Miền Tây', thu: 'mientay', canh: 'Khúc sông miền Tây', trum: 'Cá sấu chúa nổi lên!', nuoc: '#0a5aa8', song: .09, nhuom: '#fff2c010', toi: ['#04142a70', '#020a16f0'], mang: [210, 240, 255], dai: [.25, .7], no: 'lua', luoi: '#38c8ff',
     loai: [['ocbuou', 'Ốc bươu', 104], ['ech', 'Ếch đồng', 122], ['tomcang', 'Tôm càng xanh', 128], ['cuadong', 'Cua đồng', 138], ['caloc', 'Cá lóc', 150], ['raica', 'Rái cá', 158], ['trau', 'Trâu nước', 178], ['ran', 'Rắn hổ mây', 194], ['baba', 'Ba ba núi', 220], ['casau', 'Cá sấu chúa', 330]] },
   vucsau: { ten: 'Vực Sâu', thu: 'vucsau', canh: 'Hội đèn dưới vực', trum: 'Thủy quái vực sâu trỗi dậy!', nuoc: '#0c0e44', song: .06, nhuom: '#4a2aff28', toi: ['#08083000', '#030318d8'], mang: [170, 120, 255], no: 'vang', luoi: '#c86aff', dom: '#d88aff',
     loai: [['denlong', 'Cá đèn lồng', 74], ['dailua', 'Cá dải lụa', 94], ['mamlua', 'Cá mâm lửa', 106], ['suaden', 'Sứa đèn', 116], ['canden', 'Cá cần câu', 146], ['ruapha', 'Rùa pha lê', 160], ['muclua', 'Mực lửa', 206], ['kiemvang', 'Cá kiếm vàng', 300], ['taungam', 'Tàu ngầm vàng', 270], ['thuyquai', 'Thủy quái', 380]] },
@@ -277,29 +277,39 @@ function luImg(draw, k, x = 0, y = 0) {
 const LU_CA = {};
 // [so khung, so cot, trai, tren, rong, cao]: vi tri khung quanh tam ca, don vi 1/100 chieu dai than. ghep.py in ra bang nay
 const LU_ANH = {
-  com: [24, 4, -60.0, -30.62, 109.38, 56.25],
+  com: [24, 3, -56.25, -22.5, 106.25, 46.88],
   neon: [24, 4, -58.12, -36.25, 106.25, 62.5],
   he: [36, 6, -62.0, -41.0, 110.0, 75.0],
   xanh: [36, 6, -55.5, -36.5, 100.0, 70.0],
   buom: [36, 6, -56.82, -53.18, 109.09, 95.45],
   noc: [44, 4, -57.0, -44.5, 107.5, 82.5],
   duoi: [60, 6, -75.79, -60.63, 122.11, 122.11],
-  rua: [60, 10, -61.82, -79.55, 120.45, 161.36],
+  rua: [60, 10, -61.82, -79.09, 120.45, 161.36],
   muc: [60, 5, -73.6, -35.6, 142.0, 68.0],
-  kiem: [36, 4, -63.08, -48.62, 135.38, 89.23],
-  map: [48, 6, -73.06, -60.08, 132.83, 120.75],
-  rongdau: [40, 5, -77.47, -73.47, 141.05, 138.95],
-  rongthan: [1, 1, -200.0, -47.2, 368.0, 110.67],
+  kiem: [36, 4, -63.38, -48.62, 135.38, 89.23],
+  map: [48, 6, -64.91, -43.47, 125.28, 89.06],
+  rongdau: [40, 5, -77.45, -68.0, 145.45, 136.36],
+  rongthan: [1, 1, -200.0, -46.93, 368.0, 110.67],
   bachtuoc: [48, 6, -63.58, -37.47, 120.0, 77.89],
   carong: [36, 4, -65.67, -34.67, 123.33, 71.67],
   cavang: [36, 6, -78.18, -49.55, 120.45, 97.73],
-  cua: [36, 6, -43.76, -54.82, 110.59, 112.94],
+  cua: [36, 6, -43.76, -54.35, 110.59, 110.59],
   haima: [36, 6, -35.91, -50.45, 72.73, 106.82],
   koi: [36, 6, -67.27, -40.45, 118.18, 81.82],
-  nghe: [40, 5, -73.92, -49.12, 136.0, 97.6],
-  ocanh: [40, 5, -32.48, -35.39, 84.85, 77.58],
-  quy: [48, 8, -62.67, -64.13, 126.67, 130.67],
+  nghe: [40, 5, -73.92, -49.12, 140.8, 97.6],
+  ocanh: [40, 5, -32.48, -35.15, 84.85, 77.58],
+  quy: [48, 6, -62.67, -64.0, 141.33, 130.67],
   tien: [36, 6, -55.45, -55.0, 93.18, 113.64],
+  baba: [40, 5, -65.83, -56.23, 130.29, 116.57],
+  caloc: [36, 4, -64.76, -25.33, 120.0, 51.43],
+  casau: [48, 4, -65.88, -28.24, 132.94, 65.88],
+  cuadong: [36, 6, -43.6, -52.0, 110.0, 106.0],
+  ech: [36, 6, -70.0, -55.2, 124.0, 108.0],
+  ocbuou: [36, 6, -27.73, -30.93, 66.67, 64.0],
+  raica: [36, 4, -65.45, -22.73, 123.64, 56.36],
+  ran: [40, 8, -32.52, -61.42, 80.0, 87.74],
+  tomcang: [36, 4, -52.0, -21.2, 132.0, 56.0],
+  trau: [40, 5, -58.13, -50.67, 120.0, 101.33],
 };
 function luTai() {
   if (typeof Image === 'undefined') return;

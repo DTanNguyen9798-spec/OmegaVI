@@ -52,7 +52,7 @@ Mục tiêu: khách vào nhanh, chơi không khựng, không mất chip. Làm th
 - [ ] **Gửi OTP xác minh số**: cần chọn nhà gửi tin. Khi có OTP thì mới chặn một số dùng cho nhiều tài khoản.
 - [ ] **Popup sự kiện và bảng quảng cáo khi đăng nhập**: nhiều sự kiện cùng lúc, trang quản trị tạo, hẹn giờ, theo dõi và tặng thưởng. Không có nạp tiền nên không làm sự kiện nạp.
 - [ ] **Cài đặt tài khoản**: đổi mật khẩu, ảnh đại diện, lịch sử.
-- [ ] **Gộp Casino Live** (nhánh `worktree-agent-add5d729b3cc34848`, commit fcc98c3). Báo cáo quản trị phải cộng thêm chip ở bàn (`lv_vi`).
+- [x] **Gộp Casino Live và chống ăn gian** (`live.js`, `soi.js`, `docs/chong-an-gian.md`). Báo cáo quản trị còn phải cộng thêm chip ở bàn (`lv_vi`).
 
 ## Làm sau
 - Dựng lại 12 bộ symbol và nhân vật theo thứ tự trong `danh-gia-giao-dien.md`; bỏ mắt to, thú bông, tên "Khỉ Tí", "Mèo Mun".

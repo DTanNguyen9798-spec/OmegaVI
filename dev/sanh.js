@@ -20,6 +20,7 @@
     } catch { return null; }
   }
   const chot = (id, bet, back) => fetch('/api/dev/chot', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id, bet, back }), keepalive: true }).catch(() => {});
+  // w.devBu: chip doi vi cong cu Dev chu khong vi van choi, de bo phat hien (soi.js) khong bao nham
   // Lay kich ban dang cho cua tro; null thi van ngau nhien nhu thuong
   function lay(id) {
     const p = goi('lay', { tro: id });
@@ -59,7 +60,7 @@
     // Chip chot nhu that, con so van, lich su va tien do nhiem vu thi tra ve nhu cu: may chu dem plays tu hai muc dau
     const cu = { played: w.played, log: w.log, prog: { ...w.prog } };
     goc.settle(id, bet, back);
-    Object.assign(w, cu); hien = { tro: id, kb: p.kb };
+    Object.assign(w, cu); w.devBu = (w.devBu || 0) + back - bet; hien = { tro: id, kb: p.kb };
     save();
     if (id !== 'luoi') chot(p.id, bet, back); // ban ca da ghi so theo tung vien
   };
@@ -114,7 +115,7 @@
     const d = e.target.closest('button')?.dataset, id = tro();
     if (!d || !id) return;
     if (d.dev === 'mo') mo = !mo;
-    else if (d.dev === 'chip') { w.chip += 1e6; w.devCong = (w.devCong || 0) + 1e6; goc.save(); }
+    else if (d.dev === 'chip') { w.chip += 1e6; w.devCong = (w.devCong || 0) + 1e6; w.devBu = (w.devBu || 0) + 1e6; goc.save(); }
     else if (d.dev === 'lap') { if (lap[id]) delete lap[id]; else if (cho[id] || hien?.tro === id) { lap[id] = cho[id] || hien.kb; if (goi('next', { tro: id, kb: lap[id] })) cho[id] = lap[id]; } }
     else if (d.dev === 'huy') { delete lap[id]; goi('clear', { tro: id }); delete cho[id]; mo = false; }
     else if (d.kb && goi('next', { tro: id, kb: d.kb })) { cho[id] = d.kb; if (lap[id]) lap[id] = d.kb; mo = false; }
