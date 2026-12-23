@@ -149,60 +149,56 @@ PLAY.roulette = (view = {}) => {
   bnBind('roulette', view, PLAY.roulette, () => 4600, 'bnspin', n => `Ra ${n} ${bnColor(n)}${n ? `, ${n % 2 ? 'Lẻ' : 'Chẵn'}` : ''}`);
 };
 
-// ===== Baccarat
-const bnSpots = (list, bets, shown, win, push) => {
-  const chips = shown || bets;
-  return `<div class="bn-spots ${shown ? 'bn-old' : ''}">${list.map(([k, name, odds, cls]) => `<button data-bn="${k}" class="${cls} ${shown && win === k ? 'bn-hit' : ''}"><b>${name}</b><small>${odds}</small>${bnStack(chips[k])}${shown && chips[k] && push.includes(k) ? '<u>Hoàn chip</u>' : ''}</button>`).join('')}</div>`;
-};
+// ===== Ban casino chung cho Baccarat va Rong Ho: hinh 3D rieng trong assets/generated/longhoban, cua cuoc la nut dat tren mat ni
+const bnHinh = n => `assets/generated/longhoban/lop/${n}.webp`;
 const bnCard = (c, i) => `<span class="bn-card" style="--i:${i}"><span><span class="bn-face">${cardSvg(c)}</span><span class="bn-rear">${cardSvg(null)}</span></span></span>`;
-const bnMascot = k => `<svg class="bn-hero" viewBox="-60 -62 120 112" aria-hidden="true">${mascot(k, 0, 0)}<g class="bn-joy">${spark(-46, -38, 9)}${spark(46, -30, 8)}${spark(34, -52, 6)}</g><g class="bn-tear" fill="#7ad8ff" stroke="#1668b8" stroke-width="1.5"><path d="M-22 6q7 11 0 13t0-13Z"/><path d="M22 6q7 11 0 13t0-13Z"/></g></svg>`;
+// sides: [khoa, ten, cach an, hinh, la bai [[la, thu tu lat]], diem], ben trai truoc. tie: [khoa, ten, cach an]. note: nhan ghi tren cua duoc hoan khi hoa
+function bnCasino(id, name, { sides, tie, note, look, rule }, view, msg) {
+  const { res, shown } = view, bets = bnBets[id], chips = shown || bets;
+  const spot = (k, ten, odds, cls, pic = '') => `<button data-bn="${k}" class="bn-cua ${cls} ${shown && res.win === k ? 'bn-hit' : ''}"><b>${ten}</b>${pic}<small>${odds}</small>${bnStack(chips[k])}${note && k !== tie[0] && chips[k] ? note : ''}</button>`;
+  const mood = k => !res || res.win === tie[0] ? '' : res.win === k ? 'bn-won' : 'bn-lost';
+  $('body').innerHTML = `<h2>${name}</h2>${balance()}<details class="bn-luat"><summary>Luật chơi</summary><p class="rule">${rule}</p></details><div class="bn-khung"><div class="bn-san ${shown ? 'bn-old' : ''} ${res ? '' : 'bn-empty'}">
+    <img class="bn-ghe" src="${bnHinh('ghe')}" alt=""><picture><source media="(min-aspect-ratio:1/1)" srcset="${bnHinh('banngang')}"><img class="bn-mat" src="${bnHinh('bandoc')}" alt=""></picture><img class="bn-nguoi" src="${bnHinh('nguoi')}" alt="">
+    ${sides.map(([k, ten, odds, pic, cards, pt], i) => `<div class="bn-tay ${i ? 'bn-phai' : 'bn-trai'} ${mood(k)}"><div class="bn-cards">${cards.map(([c, n]) => bnCard(c, n)).join('')}</div><output>${pt}</output></div>${spot(k, ten, odds, `${i ? 'bn-phai' : 'bn-trai'} ${mood(k)}`, `<img class="bn-dau" src="${pic}" alt="">`)}`).join('')}
+    ${spot(...tie, 'bn-hoa')}</div>${bnHist(id, look)}</div>
+    <p class="msg">${msg}</p>${bnDock(id, 'Chia', bnTotal(bets))}`;
+}
 PLAY.baccarat = (view = {}) => {
-  const { res, shown, msg = 'Chọn chip rồi chạm vào cửa để đặt' } = view;
-  const bets = bnBets.baccarat;
+  const { res, msg = 'Chọn chip rồi chạm vào cửa để đặt' } = view;
   // Thu tu chia: Con, Cai, Con, Cai, roi la thu ba cua Con, cua Cai
   const order = (side, i) => i < 2 ? i * 2 + side : side && res.p.length === 3 ? 5 : 4;
-  const side = (key, s, name, who) => {
-    const h = res && res[key], mood = !res || res.win === 't' ? '' : res.win === key ? 'bn-won' : 'bn-lost';
-    return `<div class="bn-side bn-${key} ${mood}">${bnMascot(who)}<h3>${name} <output>${res ? (key === 'p' ? res.ps : res.bs) : ''}</output></h3><div class="bn-cards">${h ? h.map((c, i) => bnCard(c, order(s, i))).join('') : bnCard(null, 0) + bnCard(null, 1)}</div></div>`;
-  };
-  $('body').innerHTML = `<h2>Baccarat</h2>${balance()}<div class="bn-felt ${res ? '' : 'bn-empty'}">${side('p', 0, 'Con', 'tho')}${side('b', 1, 'Cái', 'cao')}</div><p class="msg">${msg}</p>
-    ${bnSpots([['p', 'Con', 'ăn 1:1', 'bn-blue'], ['t', 'Hòa', 'ăn 9:1', 'bn-green'], ['b', 'Cái', 'ăn 0,95:1', 'bn-ruby']], bets, shown, res?.win, res?.win === 't' ? ['p', 'b'] : [])}
-    ${bnHist('baccarat', { kind: k => k, label: k => ({ p: 'Con', b: 'Cái', t: 'Hòa' }[k]), kinds: [['p', 'Con', '#1668d8'], ['b', 'Cái', '#d3164a'], ['t', 'Hòa', '#0f9d58']] })}
-    <p class="rule">Giày 8 bộ, trộn lại mỗi ván. A tính 1, 10-J-Q-K tính 0, lấy hàng đơn vị. Rút lá thứ ba theo luật chuẩn. Hòa thì cửa Con, Cái được hoàn chip.<br>Trả về trung bình: Con 98,76% · Cái 98,94% · Hòa 95,16%. Tiền thắng cửa Cái làm tròn xuống: đặt 10 ăn 9 (còn 96,65%), đặt bội số của 20 thì đủ.</p>${bnDock('baccarat', 'Chia', bnTotal(bets))}`;
+  const hand = (key, s) => res ? res[key].map((c, i) => [c, order(s, i)]) : [[null, 0], [null, 1]];
+  bnCasino('baccarat', 'Baccarat', {
+    sides: [['p', 'Con', 'ăn 1:1', 'assets/generated/trong/lop/matho.webp', hand('p', 0), res ? res.ps : ''], ['b', 'Cái', 'ăn 0,95:1', 'assets/generated/trong/lop/macao.webp', hand('b', 1), res ? res.bs : '']],
+    tie: ['t', 'Hòa', 'ăn 9:1'], note: view.shown && res.win === 't' ? '<u>Hoàn chip</u>' : '',
+    look: { kind: k => k, label: k => ({ p: 'Con', b: 'Cái', t: 'Hòa' }[k]), kinds: [['p', 'Con', '#1668d8'], ['b', 'Cái', '#d3164a'], ['t', 'Hòa', '#0f9d58']] },
+    rule: 'Giày 8 bộ, trộn lại mỗi ván. A tính 1, 10-J-Q-K tính 0, lấy hàng đơn vị. Rút lá thứ ba theo luật chuẩn. Hòa thì cửa Con, Cái được hoàn chip.<br>Trả về trung bình: Con 98,76% · Cái 98,94% · Hòa 95,16%. Tiền thắng cửa Cái làm tròn xuống: đặt 10 ăn 9 (còn 96,65%), đặt bội số của 20 thì đủ.',
+  }, view, msg);
   bnBind('baccarat', view, PLAY.baccarat, r => (r.p.length + r.b.length) * 650 + 500, 'bnflip', r => `Con ${r.ps}, Cái ${r.bs}: ${{ p: 'Con thắng', b: 'Cái thắng', t: 'Hòa' }[r.win]}`);
 };
 
-// ===== Rong Ho: hai nhan vat rieng, co ba net mat (cho, mung, xiu)
-// full=false (o sanh, khong co CSS an) thi chi ve net mat cho
-const bnEyes = (y, dx, full) => `<g class="bn-idle">${eye(-dx, y, 8.5)}${eye(dx, y, 8.5, -1)}<path d="M${-dx - 10} ${y - 16}l18 7M${dx + 10} ${y - 16}l-18 7" ${OL} fill="none" stroke-width="4.5"/></g>` + (!full ? '' : `
-  <g class="bn-joy" ${OL} fill="none">${[-dx, dx].map(x => `<path d="M${x - 8} ${y + 3}q8-14 16 0" stroke-width="4.5"/>`).join('')}</g>
-  <g class="bn-tear">${eye(-dx, y + 2, 8, 0)}${eye(dx, y + 2, 8, 0)}<path d="M${-dx - 9} ${y - 10}l17-7M${dx + 9} ${y - 10}l-17-7" ${OL} fill="none" stroke-width="4"/><g fill="#7ad8ff" stroke="#1668b8" stroke-width="1.5"><path d="M${-dx} ${y + 11}q8 13 0 15t0-15Z"/><path d="M${dx} ${y + 11}q8 13 0 15t0-15Z"/></g></g>`);
-const bnMouth = (y, full) => `<g class="bn-idle"><path d="M-12 ${y}q12 9 24 0" ${OL} fill="none"/><path d="M-9 ${y + 3}l3 7 4-5ZM9 ${y + 3}l-3 7-4-5Z" fill="#fff" stroke="#3d0b2e" stroke-width="1.5"/></g>` + (!full ? '' : `
-  <g class="bn-joy">${smile(0, y, 13)}</g><g class="bn-tear"><path d="M-11 ${y + 9}q11-13 22 0" ${OL} fill="none"/></g>`);
-const bnDragon = full => `${mir(`<path d="M-16-28Q-40-34-38-56-28-50-25-44-24-56-13-58-17-44-6-30Z" fill="url(#gGold)" ${OL}/><path class="wing" d="M-32-14Q-56-30-56-6L-46-6-58 8-44 8-52 26Q-34 26-30 12Z" ${rg('#8af0ff', '#0b63c9')} ${OL}/>`)}
+// ===== Rong Ho: hai nhan vat ve net cho o sanh; trong tro dung dau phu dieu 3D
+const bnEyes = (y, dx) => `<g>${eye(-dx, y, 8.5)}${eye(dx, y, 8.5, -1)}<path d="M${-dx - 10} ${y - 16}l18 7M${dx + 10} ${y - 16}l-18 7" ${OL} fill="none" stroke-width="4.5"/></g>`;
+const bnMouth = y => `<g><path d="M-12 ${y}q12 9 24 0" ${OL} fill="none"/><path d="M-9 ${y + 3}l3 7 4-5ZM9 ${y + 3}l-3 7-4-5Z" fill="#fff" stroke="#3d0b2e" stroke-width="1.5"/></g>`;
+const bnDragon = () => `${mir(`<path d="M-16-28Q-40-34-38-56-28-50-25-44-24-56-13-58-17-44-6-30Z" fill="url(#gGold)" ${OL}/><path class="wing" d="M-32-14Q-56-30-56-6L-46-6-58 8-44 8-52 26Q-34 26-30 12Z" ${rg('#8af0ff', '#0b63c9')} ${OL}/>`)}
   <path d="M0-36C26-36 38-20 36-4 46 10 40 32 22 38Q0 48-22 38C-40 32-46 10-36-4-38-20-26-36 0-36Z" ${rg('#5ff0d0', '#067a8a')} ${OL}/>
   <path d="M-10-36Q-8-50 0-46 8-50 10-36 4-28 0-33-4-28-10-36Z" ${rg('#ffe27a', '#ff7a1f')} ${OL}/><ellipse cy="20" rx="24" ry="17" fill="#d8fff2" ${OL}/>
-  <path d="M-8 11q-3-2-4 1M8 11q3-2 4 1" ${OL} fill="none"/>${mir('<path class="wave" d="M-18 17Q-48 8-52 34-50 42-44 36" stroke="#ffc62e" stroke-width="4.5" fill="none" stroke-linecap="round"/>')}${bnEyes(-9, 15, full)}${bnMouth(23, full)}${blush(-28, 8)}${blush(28, 8)}`;
-const bnTiger = full => `${mir(`<circle cx="-29" cy="-27" r="14" ${rg('#ffc25a', '#e8641a')} ${OL}/><circle cx="-29" cy="-27" r="6.5" fill="#ffd0c0"/>`)}
+  <path d="M-8 11q-3-2-4 1M8 11q3-2 4 1" ${OL} fill="none"/>${mir('<path class="wave" d="M-18 17Q-48 8-52 34-50 42-44 36" stroke="#ffc62e" stroke-width="4.5" fill="none" stroke-linecap="round"/>')}${bnEyes(-9, 15)}${bnMouth(23)}${blush(-28, 8)}${blush(28, 8)}`;
+const bnTiger = () => `${mir(`<circle cx="-29" cy="-27" r="14" ${rg('#ffc25a', '#e8641a')} ${OL}/><circle cx="-29" cy="-27" r="6.5" fill="#ffd0c0"/>`)}
   <path d="M0-36C26-36 40-20 39 0L48 8 38 14 45 24 31 26Q18 40 0 40T-31 26L-45 24-38 14-48 8-39 0C-40-20-26-36 0-36Z" ${rg('#ffd060', '#f0721a')} ${OL}/>
   <g fill="#3d0b2e"><path d="M-10-35h20l-4 5h-12ZM-8-27h16l-3 4h-10ZM-2-32h4v12h-4Z"/>${mir('<path d="M-38-6l15 4-14 3ZM-36 10l14-1-12 7ZM-27-28l12 9-14-3Z"/>')}</g>
   <path d="M0 6C14 2 28 12 24 24 18 38 8 32 0 30-8 32-18 38-24 24-28 12-14 2 0 6Z" fill="#fff6e8" ${OL}/><path d="M-7 10h14l-7 8Z" fill="#c0274a" ${OL}/><path d="M0 18v5" ${OL}/>
-  ${mir('<path class="wave" d="M-20 18-48 16M-20 23l-26 8" stroke="#3d0b2e" stroke-width="2.2" fill="none" stroke-linecap="round"/>')}${bnEyes(-9, 16, full)}${bnMouth(24, full)}${blush(-29, 8)}${blush(29, 8)}`;
-// Trong tro dung phu dieu 3D ba net mat; o sanh cu van ve net
-const bnMat3d = t => ['idle', 'joy', 'tear'].map(m => `<g class="bn-${m}"><image href="assets/generated/trong/lop/lh${t}${m}.webp" x="-66" y="-72" width="132" height="132"/></g>`).join('');
-const bnBeast = (draw, x, y, k = 1, full) => `<g transform="translate(${x} ${y}) scale(${k})"><g class="mas">${full && !window.VE_PHANG ? bnMat3d(draw === bnDragon ? 'rong' : 'ho') : draw(full)}</g></g>`;
+  ${mir('<path class="wave" d="M-20 18-48 16M-20 23l-26 8" stroke="#3d0b2e" stroke-width="2.2" fill="none" stroke-linecap="round"/>')}${bnEyes(-9, 16)}${bnMouth(24)}${blush(-29, 8)}${blush(29, 8)}`;
+const bnBeast = (draw, x, y, k = 1) => `<g transform="translate(${x} ${y}) scale(${k})"><g class="mas">${draw()}</g></g>`;
 PLAY.longho = (view = {}) => {
   const { res, shown, msg = 'Chọn chip rồi chạm vào cửa để đặt' } = view;
-  const bets = bnBets.longho;
-  const side = (key, i, name, draw) => {
-    const mood = !res || res.win === 'h' ? '' : res.win === key ? 'bn-won' : 'bn-lost';
-    return `<div class="bn-side bn-${key} ${mood}"><svg class="bn-hero" viewBox="-62 -66 124 118" role="img" aria-label="${name}">${bnBeast(draw, 0, 0, 1, true)}<g class="bn-joy">${spark(-48, -46, 9)}${spark(50, -40, 8)}${spark(0, -60, 7)}</g></svg><h3>${name}</h3><div class="bn-cards">${bnCard(res ? res[key] : null, i)}</div></div>`;
-  };
-  $('body').innerHTML = `<h2>Rồng Hổ</h2>${balance()}<div class="bn-felt ${res ? '' : 'bn-empty'}">${side('d', 0, 'Rồng', bnDragon)}<span class="bn-vs">VS</span>${side('t', 1, 'Hổ', bnTiger)}</div><p class="msg">${msg}</p>
-    ${bnSpots([['d', 'Rồng', 'ăn 1:1', 'bn-blue'], ['h', 'Hòa', 'ăn 12:1', 'bn-green'], ['t', 'Hổ', 'ăn 1:1', 'bn-orange']], bets, shown, res?.win, [])}
-    ${shown && res.win === 'h' && (shown.d || shown.t) ? '<p class="bn-note">Hòa: cửa Rồng, Hổ được hoàn một nửa</p>' : ''}
-    ${bnHist('longho', { kind: k => k, label: k => ({ d: 'R', t: 'H', h: '=' }[k]), kinds: [['d', 'Rồng', '#1668d8'], ['t', 'Hổ', '#e8641a'], ['h', 'Hòa', '#0f9d58']] })}
-    <p class="rule">Mỗi bên một lá từ giày 8 bộ, trộn lại mỗi ván. A nhỏ nhất, K lớn nhất, không tính chất. Hòa thì cửa Rồng, Hổ được hoàn một nửa (làm tròn xuống).<br>Trả về trung bình: Rồng, Hổ 96,27% · Hòa 97,11%.</p>${bnDock('longho', 'Chia', bnTotal(bets))}`;
+  const half = shown && res.win === 'h' && (shown.d || shown.t);
+  const side = (k, i, name) => [k, name, 'ăn 1:1', bnHinh(i ? 'ho' : 'rong'), [[res ? res[k] : null, i]], res ? face(res[k][0]) : ''];
+  bnCasino('longho', 'Rồng Hổ', {
+    sides: [side('d', 0, 'Rồng'), side('t', 1, 'Hổ')], tie: ['h', 'Hòa', 'ăn 12:1'],
+    look: { kind: k => k, label: k => ({ d: 'R', t: 'H', h: '=' }[k]), kinds: [['d', 'Rồng', '#1668d8'], ['t', 'Hổ', '#e8641a'], ['h', 'Hòa', '#0f9d58']] },
+    rule: 'Mỗi bên một lá từ giày 8 bộ, trộn lại mỗi ván. A nhỏ nhất, K lớn nhất, không tính chất. Hòa thì cửa Rồng, Hổ được hoàn một nửa (làm tròn xuống).<br>Trả về trung bình: Rồng, Hổ 96,27% · Hòa 97,11%.',
+  }, view, half ? `${msg}<small>Hòa: cửa Rồng, Hổ được hoàn một nửa</small>` : msg);
   bnBind('longho', view, PLAY.longho, () => 2100, 'bnflip two', r => `Rồng ${face(r.d[0])}, Hổ ${face(r.t[0])}: ${{ d: 'Rồng thắng', t: 'Hổ thắng', h: 'Hòa' }[r.win]}`);
 };
 

@@ -104,6 +104,10 @@ Miền Nam|Southern rules
 Phỏm|Phom Rummy
 Poker Năm Lá|Five-Card Poker
 Phố Đèn Lồng|Lantern Street
+Thị Trấn Bụi Đỏ|Red Dust Town
+Mỏ Vàng Chuột Chũi|Mole Gold Mine
+Rồng Biển Mây|Cloud Sea Dragon
+Xưởng Kẹo Trái Cây|Fruit Candy Works
 Rương Vịnh Biếc|Emerald Chest
 Mẻ Lưới Đầy|Full Net
 Diều Gặp Gió|Kite Rider
@@ -126,6 +130,7 @@ Không đủ chip.|Not enough chips.
 Thắng # chip|Won # chips
 Thua # chip|Lost # chips
 Hòa, hoàn chip|Tie, chips returned
+Huề vốn|Break even
 Hoàn chip|Chips returned
 Chọn Tài hoặc Xỉu|Pick Big or Small
 Tài|Big
@@ -527,6 +532,74 @@ Chip nhận ở mức đặt # khi có #-#|Chips at a bet of # for #-#
 từ # hình giống nhau ở ô bất kỳ, chưa nhân hệ số.|# or more matching symbols anywhere, before the multiplier.
 Hình trúng nổ tung, hình phía trên rơi xuống và hình mới lấp chỗ trống.|Winning symbols burst, those above fall and new ones fill the gaps.
 Hệ số theo từng lần trúng liên tiếp: x#, x#, x#, x#, x#, sau đó giữ x#.|The multiplier for wins in a row: x#, x#, x#, x#, x#, then stays at x#.
+# cách|# ways
+Hệ số x#|Multiplier x#
+Quân A gỗ|Wooden A
+Quân K gỗ|Wooden K
+Quân Q gỗ|Wooden Q
+Ủng da|Leather boot
+Nồi đậu|Bean pot
+Ngựa gỗ|Rocking horse
+Cảnh trưởng Gấu Mèo|Sheriff Raccoon
+Huy hiệu x#|x# badge
+Tem thư|Stamped letter
+Tem thư (ô bất kỳ)|Stamped letter (anywhere)
+Đá quặng|Ore
+Đèn dầu|Oil lamp
+Cuốc|Pickaxe
+Xe goòng|Mine cart
+Mũ đèn|Lamp helmet
+Chuột chũi|Mole
+Cuốc bạc|Silver pickaxes
+Cục vàng|Gold nugget
+Quạt lụa|Silk fan
+Đồng tiền cổ|Old coins
+Hoa sen|Lotus
+Cá chép|Carp
+Hổ đá|Stone tiger
+Phượng|Phoenix
+Ngọc rồng|Dragon pearl
+Ngọc rồng (ô bất kỳ)|Dragon pearl (anywhere)
+Kẹo chanh|Lemon candy
+Kẹo nho|Grape candy
+Kẹo dâu|Strawberry candy
+Kẹo cam|Orange candy
+Kẹo dứa|Pineapple candy
+Táo bọc đường|Candy apple
+Tim thạch|Jelly heart
+Kẹo sao|Star candy
+Thay hình, tính # ô|Wild, counts as # cells
+Phủ kín cột, thay hình|Fills its reel, wild
+Từ # cục|# nuggets or more
+Vào Giữ Vàng|Starts Hold the Gold
+Cộng vào hệ số|Adds to the multiplier
+Chip nhận cho mỗi cách ở mức đặt #, với #|Chips for each way at a bet of #, with #
+# cột liền nhau từ trái sang.|# reels in a row from the left.
+Hình giống nhau ở các cột liền nhau, hàng nào cũng được.|Match symbols on neighbouring reels, on any row.
+Số cách bằng tích số ô khớp của từng cột.|The number of ways is the matching cells on each reel multiplied together.
+Huy hiệu thay mọi hình trừ Tem thư.|Badges stand in for anything but the letter.
+# tem trở lên được #|# or more letters give #
+# ngọc trở lên được #|# or more pearls give #
+Cuốc bạc thay mọi hình trừ Cục vàng.|Silver pickaxes stand in for anything but the nugget.
+Giữ Vàng|Hold the Gold
+Giữ Vàng: cục vàng đứng yên, được # lượt.|Hold the Gold: nuggets stay put and you get # turns.
+Mỗi ô trống ở mỗi lượt ra vàng với xác suất #%; có cục mới thì đếm lại # lượt.|Each empty cell has a #% chance of gold on each turn; a new nugget resets the count to # turns.
+Hết lượt thì cộng giá trị mọi cục.|When the turns run out, all nugget values are added up.
+Mỗi cục mang #|Each nugget is worth #
+# chip, số nhỏ ra nhiều hơn.|# chips; small values are more common.
+Đầy # ô: thưởng thêm # chip, khoảng # trong # ván.|All # cells filled: # extra chips, about # in # rounds.
+Đầy # ô|All # cells filled
+Có # lượt, thêm cục mới thì đếm lại|# turns, and a new nugget resets the count
+# cục|# nuggets
+Rồng thay mọi hình trừ Ngọc rồng.|The dragon stands in for anything but the pearl.
+Ngọc được đếm trước khi rồng phủ cột.|Pearls are counted before the dragon covers the reel.
+Có trúng thì tổng chip nhân với tổng các số trên Kẹo sao.|A win is multiplied by the sum of the numbers on the star candies.
+Không có sao thì nhân #.|With no stars it is times #.
+Số trên sao: x# ra # phần, x# ra # phần, x# ra # phần, x# ra # phần.|Star numbers: x# has # parts, x# has # parts, x# has # parts, x# has # parts.
+# lượt miễn phí|# free spins
+Tiền thắng nhân #|Wins times #
+Miễn phí #/#|Free #/#
+Xong # lượt miễn phí|# free spins done
 Tự quay #|Auto spin #
 Thắng:|Won:
 Bảng trả thưởng và luật|Payouts and rules
@@ -662,7 +735,7 @@ function enTra(s) {
   return null;
 }
 function enDich(s) {
-  if (!DAU.test(s) && !/\b(chip|Con|Cua|Nai|Quay|Xem)\b|^N\d$/.test(s)) return s;
+  if (!DAU.test(s) && !/\b(chip|Con|Cua|Hoa sen|Nai|Quay|Xem)\b|^N\d$/.test(s)) return s;
   const [, a, t, b] = /^(\s*)([\s\S]*?)(\s*)$/.exec(s), gon = t.replace(/\s+/g, ' '), ca = enTra(gon);
   if (ca !== null) return a + ca + b;
   for (const cat of [' · ', /(?<=[.!?]) (?=\S)/, ': ', ', ']) {

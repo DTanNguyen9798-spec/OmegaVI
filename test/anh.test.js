@@ -4,8 +4,8 @@ const R = path.join(__dirname, '..'), doc = f => fs.readFileSync(path.join(R, f)
 const ANH = new Function(doc('g/anh.js').split('const anh3d')[0] + ';return ANH')();
 const IDS = [...doc('config.js').matchAll(/{ id: '(\w+)', name: '[^']+', cat:/g)].map(m => m[1]);
 const webp = f => { const b = fs.readFileSync(path.join(R, f)); assert.equal(b.toString('latin1', 8, 12), 'WEBP', f); return b.length; };
-test('du 22 tro co hinh 3D, lop dau la nen', () => {
-  assert.equal(IDS.length, 22);
+test('moi tro trong config co hinh 3D, lop dau la nen', () => {
+  assert.equal(IDS.length, 26);
   for (const id of IDS) { assert.ok(ANH[id], id); assert.equal(ANH[id][0][0], 'nen', id); }
 });
 test('moi lop co tep webp, moi tro khong qua 250 KB', () => {

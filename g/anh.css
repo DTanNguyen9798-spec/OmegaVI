@@ -20,6 +20,7 @@
 .k-dam{animation:adam var(--n) var(--l) infinite}
 .k-song{animation:asong 1.7s calc(var(--l) - var(--i)*.55s) ease-in-out infinite}
 .k-luon{animation:aluon var(--n) var(--l) ease-in-out infinite}
+.k-mua{animation:amua 2.8s var(--l) linear infinite}
 .k-boi{animation:aboi 1.7s calc(var(--l) - var(--i)*.4s) ease-in-out infinite}
 .loe{position:absolute;left:50%;top:70%;width:140%;aspect-ratio:1;translate:-50% -50%;opacity:0;background:radial-gradient(#fff3c4e6,#ffb03a77 24%,#0000 60%);mix-blend-mode:screen;animation:aloe var(--n) var(--l) infinite}
 .vien{position:absolute;z-index:2;inset:0;overflow:hidden;border-radius:19px;padding:3px;-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
@@ -44,6 +45,7 @@
 @keyframes adam{0%{transform:translateX(calc(tan(var(--a))*-70%)) rotate(calc(var(--a)*-3));animation-timing-function:cubic-bezier(.7,0,1,.5)}10%{transform:translateX(calc(tan(var(--a))*30%)) scale(1.07);animation-timing-function:ease-out}20%{transform:translateX(calc(tan(var(--a))*-25%)) rotate(calc(var(--a)*-1))}32%,58%{transform:none}66%{transform:translateX(calc(tan(var(--a))*14%))}74%,86%{transform:none;animation-timing-function:ease-in}100%{transform:translateX(calc(tan(var(--a))*-70%)) rotate(calc(var(--a)*-3))}}
 @keyframes asong{0%,100%{transform:translate(-3%,1.5%) scale(1.08)}50%{transform:translate(3%,-2.5%) scale(1.08)}}
 @keyframes aluon{0%,100%{transform:translate(-4%,3%) rotate(-5deg)}14%{transform:translate(3%,-5%) rotate(6deg) scale(1.08)}50%{transform:translate(4%,2%) rotate(3deg)}72%{transform:translate(-2%,-4%) rotate(-3deg) scale(1.05)}}
+@keyframes amua{from{transform:translateY(-100%)}to{transform:translateY(100%)}}
 @keyframes aboi{0%,100%{transform:translate(-3%,1%)}50%{transform:translate(3%,-2%)}}
 .anh{isolation:isolate}.anh+b{z-index:3}
 /* Dang mo hop thoai thi sanh phia sau dung yen, de may danh suc cho tro */

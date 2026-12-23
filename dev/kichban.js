@@ -16,6 +16,8 @@ const DEV_KICHBAN = (() => {
   const khac = () => { const a = Array.from({ length: 40 }, (_, i) => i + 1).filter(n => !knPicks.includes(n)); return a.map(n => [rnd(1e6), n]).sort((x, y) => x[0] - y[0]).map(x => x[1]); };
   const dieu = c => ({ q: [Math.floor(96 * DV_N / c) - 1] });
   const den = l => ({ q: l.map(k => SL_DLBAG.indexOf(k)) }), trang = l => ({ q: l.map(k => SL_TTBAG.indexOf(k)) });
+  // Bon tro quay moi (g/quay.js): moi cot mot tui boc rieng
+  const quay = (id, l) => ({ q: l.map((k, i) => QY[id].T.bags[Math.floor(i / QY[id].rows)].indexOf(k)) });
   const xep = () => Array.from({ length: 30 }, (_, i) => Object.keys(SL_TT.w)[i % 8]); // moi hinh nhieu nhat 4 o
   const kb = (ten, mota, tao) => ({ ten, mota, tao });
   return {
@@ -63,6 +65,25 @@ const DEV_KICHBAN = (() => {
     denlong: {
       denthan: kb('Toàn đèn thần', '15 ô đều là Đèn thần, cả 20 dòng trúng mức cao nhất', () => den(lap(15, 'wild'))),
       lixi5: kb('5 lì xì', 'Năm lì xì: 15 lượt miễn phí. Các lượt miễn phí ngẫu nhiên', () => den(['xanh', 'tim', 'xanh', 'tim', 'xanh'].flatMap(k => ['lixi', k, k]))),
+    },
+    caoboi: {
+      canhtruong: kb('Toàn Cảnh trưởng', 'Hai cột ngoài là Cảnh trưởng, ba cột giữa toàn huy hiệu x3: 6.561 cách x30', () => quay('caoboi', [0, 1, 2, 3, 4].flatMap(c => lap(3, c % 4 ? 'w3' : 'chon')))),
+      tem5: kb('5 tem thư', 'Năm tem: 20 lượt miễn phí. Các lượt miễn phí ngẫu nhiên', () => quay('caoboi', ['a', 'k', 'q', 'ung', 'noi'].flatMap(k => ['tem', k, k]))),
+      truot: kb('Không trúng', 'Không hình nào nối đủ 3 cột', () => quay('caoboi', ['a', 'k', 'q', 'ung', 'noi'].flatMap(k => lap(3, k)))),
+    },
+    movang: {
+      daylo: kb('Đầy lò vàng', '15 cục vàng ngay màn đầu, mỗi cục giá trị nhỏ nhất, thưởng đầy 15 ô', () => ({ q: [...quay('movang', lap(15, 'vang')).q, ...lap(15, 0)] })),
+      giuvang: kb('Giữ Vàng', '6 cục vàng, lượt đầu thêm một cục, sau đó hết 3 lượt', () => ({ q: [...quay('movang', ['vang', 'vang', 'da', 'vang', 'vang', 'den', 'vang', 'vang', 'xe', 'mu', 'da', 'den', 'da', 'xe', 'mu']).q, ...lap(6, 0), 0, 0, ...lap(8 + 24, 99)] })),
+      cuocbac: kb('Toàn Cuốc bạc', '15 ô đều là Cuốc bạc, cả 10 dòng mức cao nhất', () => quay('movang', lap(15, 'wild'))),
+    },
+    rongbien: {
+      barong: kb('Ba cột rồng', 'Rồng phủ kín ba cột giữa, hai cột ngoài toàn Phượng: 10 dòng mức cao nhất', () => quay('rongbien', ['phuong', 'phuong', 'phuong', ...['quat', 'wild', 'sen', 'wild', 'tien', 'ho', 'sen', 'quat', 'wild'], 'phuong', 'phuong', 'phuong'])),
+      ngoc5: kb('5 ngọc rồng', 'Năm ngọc: 15 lượt miễn phí. Các lượt miễn phí ngẫu nhiên', () => quay('rongbien', ['quat', 'tien', 'sen', 'cacanh', 'ho'].flatMap(k => ['ngoc', k, k]))),
+      truot: kb('Không trúng', 'Không dòng nào trúng', () => quay('rongbien', ['quat', 'tien', 'sen', 'cacanh', 'ho'].flatMap(k => lap(3, k)))),
+    },
+    xuongkeo: {
+      timsao: kb('Tim thạch nhân 20', '22 tim thạch và hai kẹo sao x10', () => ({ q: [...quay('xuongkeo', ['sao', 'sao', ...lap(22, 'tim')]).q, 19, 19] })),
+      truot: kb('Có sao nhưng không trúng', 'Không hình nào đủ 6 ô nên sao không có tác dụng', () => ({ q: [...quay('xuongkeo', ['sao', ...Array.from({ length: 23 }, (_, i) => ['chanh', 'nho', 'dau', 'cam', 'dua', 'tao'][i % 6])]).q, 19] })),
     },
     ruong: {
       ngoc: kb('5 đường ngọc trai', 'Cả 9 ô là Ngọc trai, 5 đường x100', () => ({ q: lap(9, RV_BAG.indexOf('trai')) })),

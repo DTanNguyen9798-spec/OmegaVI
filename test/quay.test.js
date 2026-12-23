@@ -1,0 +1,90 @@
+// Bon tro quay moi: so tung van voi script kiem trong docs/thiet-ke-slot.md (cung hat giong), roi doi chieu ti le tinh chinh xac
+const test = require('node:test'), assert = require('node:assert'), fs = require('node:fs'), path = require('node:path'), vm = require('node:vm'), { load } = require('./load.js');
+const doc = fs.readFileSync(path.join(__dirname, '..', 'docs/thiet-ke-slot.md'), 'utf8');
+const goc = vm.createContext({ process: { argv: [] } }), chay = c => vm.runInContext(c, goc);
+chay(doc.split('```js kiem\n')[1].split('\nconst N = ')[0]);
+const g = load('g/quay.js'), get = e => JSON.parse(g.run(`JSON.stringify(${e})`));
+g.run('const hat = s => { let seed = s; return n => { seed = (seed + 0x6D2B79F5) >>> 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t ^= t + Math.imul(t ^ t >>> 7, 61 | t); return ((t ^ t >>> 14) >>> 0) % n; }; };');
+const TRO = { caoboi: ['CB', 'cb'], movang: ['MV', 'mv'], rongbien: ['RG', 'rg'], xuongkeo: ['KT', 'kt'] };
+// Dong bang dau tai lieu: | `id` | ten | luoi | diem rieng | **96,630%** | 42,6% | 16,8% | ...
+const BANG = Object.fromEntries([...doc.split('\n## 1.')[0].matchAll(/^\| `(\w+)` \|(.+)\|$/gm)].map(m => { const o = m[2].split('|').map(x => x.trim()), so = i => parseFloat(o[i].replace(/\*/g, '').replace(',', '.')); return [m[1], { ten: o[0], rtp: so(3), trung: so(4), du: so(5) }]; }));
+
+for (const [id, [b, t]] of Object.entries(TRO)) {
+  test(`${id}: bang trong so va bang tra dung nhu tai lieu`, () => {
+    const p = get(`QY.${id}.T.p`), d = JSON.parse(chay(`JSON.stringify(${b}.p)`)); if (id === 'rongbien') delete d.wild; // rong khong tu thanh dong
+    assert.deepEqual(p, d);
+    for (const k of ['sc', 'free', 'freeMul']) assert.deepEqual(get(`QY.${id}.T.${k} ?? null`), JSON.parse(chay(`JSON.stringify(${b}.${k} ?? null)`)), k);
+    assert.equal(get(`QY.${id}.name`), BANG[id].ten);
+    // Bang markdown cua tai lieu cung khop: | Ten (`khoa`) | trong so | a · b · c |
+    let n = 0;
+    for (const s of doc.split(`(\`${id}\`)\n`)[1].split('\n## ')[0].matchAll(/^\| [^|]+\(`(\w+)`\)[^|]*\| (\d+) \| (\d+) · (\d+) · (\d+) \|/gm)) { assert.deepEqual(p[s[1]], [+s[3], +s[4], +s[5]], s[1]); assert.equal(get(`QY.${id}.T.w`)[s[1]], +s[2]); n++; }
+    assert.equal(n, Object.keys(p).length);
+  });
+  test(`${id}: 100 nghin van trung khop tung van voi script tai lieu`, () => {
+    g.run('var r0 = hat(2026)'); chay('seed = 2026');
+    const minh = get(`Array.from({ length: 1e5 }, () => QY.${id}.round(10, r0).total)`), kia = JSON.parse(chay(`JSON.stringify(Array.from({ length: 1e5 }, () => Math.round(${t}Round() * 10)))`));
+    assert.deepEqual(minh, kia);
+    const tl = f => minh.filter(f).length / 1e3;
+    assert.ok(Math.abs(tl(x => x > 0) - BANG[id].trung) < .8, 'van co nhan ' + tl(x => x > 0)); assert.ok(Math.abs(tl(x => x >= 10) - BANG[id].du) < .8, 'van du von ' + tl(x => x >= 10));
+  });
+  test(`${id}: tra ve tinh chinh xac bang so da cong bo`, () => {
+    const v = chay(`${t}Exact().rtp`) * 100;
+    assert.equal(v.toFixed(3), BANG[id].rtp.toFixed(3)); assert.equal(get(`QY.${id}.rtp`), v.toFixed(2).replace('.', ','));
+  });
+  test(`${id}: moi muc dat tra so nguyen, ti le nhu nhau, tong khop tung buoc`, () => {
+    assert.equal(g.run(`(() => { for (const bet of [50, 100, 500]) { const a = hat(bet), b = hat(bet); for (let i = 0; i < 4000; i++) {
+      const x = QY.${id}.round(bet, a), y = QY.${id}.round(10, b); if (!Number.isInteger(x.total) || x.total !== y.total * bet / 10) return 'ti le';
+      if (x.total !== qySum(x.steps.map(s => s.win)) || !x.steps.every(s => Number.isInteger(s.win))) return 'tong';
+      if (x.steps.some(s => s.grid && (s.win > 0) !== (s.marks.length + (s.scWin ? 1 : 0) > 0))) return 'danh dau';
+    } } return 'ok'; })()`), 'ok');
+  });
+}
+
+// Bo sinh theo danh sach hinh muon ra
+const luoi = (id, l, them = []) => get(`(() => { const T = QY.${id}.T, h = ${JSON.stringify(l)}, q = h.map((k, i) => T.bags[Math.floor(i / (h.length / T.bags.length))].indexOf(k)).concat(${JSON.stringify(them)}); if (q.includes(-1)) throw Error('hinh sai cot'); return QY.${id}.round(10, n => q.length ? q.shift() : n - 1); })()`);
+test('caoboi: huy hieu x2, x3 nhan so cach; tem khong bi thay', () => {
+  const x = luoi('caoboi', ['chon', 'a', 'k', 'w2', 'chon', 'q', 'w3', 'a', 'a', 'noi', 'noi', 'noi', 'q', 'q', 'q']);
+  // chon: 1 x (2+1) x 3 = 9 cach; a: 1 x 2 x (3+2) = 10 cach; k: 1 x 2 x 3 = 6 cach
+  assert.deepEqual(x.steps[0].ways.map(y => [y.sym, y.n, y.x, y.win]), [['a', 3, 10, 10], ['k', 3, 6, 6], ['chon', 3, 9, 27]]); assert.equal(x.free, 0);
+  const t = luoi('caoboi', ['tem', 'a', 'k', 'w2', 'noi', 'noi', 'tem', 'ngua', 'ngua', 'w3', 'q', 'q', 'q', 'q', 'q']); assert.equal(t.free, 0); assert.equal(t.steps[0].sc.length, 2); assert.equal(t.total, 0);
+});
+test('luot mien phi: dung so luot, nhan 2, khong cong them', () => {
+  for (const [id, bang] of [['caoboi', [8, 12, 20]], ['rongbien', [8, 12, 15]]]) assert.equal(g.run(`(() => { const r = hat(5); let co = 0; for (let i = 0; i < 2e4; i++) { const x = QY.${id}.round(10, r), n = x.steps[0].sc.length, can = n < 3 ? 0 : ${JSON.stringify(bang)}[Math.min(n, 5) - 3];
+    if (x.free !== can || x.steps.length !== can + 1 || x.steps.slice(1).some(s => s.mul !== 2)) return 'sai'; co += !!can; } return co > 50 ? 'ok' : 'it'; })()`), 'ok', id);
+});
+test('rongbien: rong phu cot, ngoc bi phu van duoc dem', () => {
+  const x = luoi('rongbien', ['ngoc', 'sen', 'quat', 'ngoc', 'wild', 'tien', 'ngoc', 'sen', 'ho', 'quat', 'tien', 'ho', 'ho', 'ho', 'ho']), s = x.steps[0];
+  assert.deepEqual(s.rong, [1]); assert.equal(s.scWin, 20); assert.equal(x.free, 8); assert.ok(s.lines.some(l => l.sym === 'sen' && l.n === 3 && l.i === 0));
+  assert.throws(() => luoi('rongbien', ['wild', ...Array(14).fill('sen')]), /sai cot/);
+});
+test('movang: 5 cuc khong vao Giu Vang, 6 cuc thi vao; co cuc moi dem lai 3 luot; day 15 o thuong them', () => {
+  const o = ['da', 'den', 'xe', 'mu'], it = n => Array.from({ length: 15 }, (_, i) => i < n ? 'vang' : o[(i + Math.floor(i / 3)) % 4]);
+  assert.equal(luoi('movang', it(5)).steps.length, 1);
+  // 6 cuc gia tri 5; luot 1 truot ca 9 o, luot 2 o dau ra vang (gia tri 5), roi truot 3 luot
+  const x = luoi('movang', it(6), [...Array(6).fill(0), ...Array(9).fill(7), 6, 0]);
+  assert.deepEqual(x.steps.slice(1).map(s => [s.kind, s.left, s.n, s.win]), [['khoa', 3, 6, 30], ['giu', 2, 6, 0], ['giu', 3, 7, 5], ['giu', 2, 7, 0], ['giu', 1, 7, 0], ['giu', 0, 7, 0]]);
+  const d = luoi('movang', it(15), Array(15).fill(0)); assert.deepEqual(d.steps.map(s => s.kind ?? null), [null, 'khoa', 'day']); assert.equal(d.total, 75 + 8000);
+});
+test('xuongkeo: 5 hinh khong tra, sao cong he so, khong trung thi sao vo hieu', () => {
+  const m = ['chanh', 'nho', 'dau', 'cam', 'dua', 'tao'], deu = Array.from({ length: 24 }, (_, i) => m[i % 6]); assert.equal(luoi('xuongkeo', ['sao', ...deu.slice(1)], [19]).total, 0);
+  // 6 tim va hai sao x2, x10: 30 x 12
+  const l = ['tim', 'tim', 'tim', 'tim', 'tim', 'tim', 'sao', 'sao', ...deu.slice(0, 16)], x = luoi('xuongkeo', l, [0, 19]); assert.deepEqual([x.steps[0].goc, x.steps[0].mul, x.total], [30, 12, 360]);
+});
+test('ket qua khong phu thuoc so du, lich su; round khong dung DOM hay Math.random', () => {
+  const ma = g.run('[qyFreeRound, qyMvRound, qyXkRound, qyCbSpin, qyRbSpin, qyGrid, qyLine].join("\\n")'); assert.doesNotMatch(ma, /Math\.random|document|\$\(|w\.(chip|log|played|live)/);
+});
+test('mo tro, bang tra, mot van: tru muc dat va settle dung mot lan', () => {
+  for (const id of Object.keys(TRO)) {
+    g.run(`PLAY.${id}()`); assert.doesNotMatch(g.run(`QY.${id}.paytable()`), /undefined|NaN/); assert.ok(g.run(`ART.${id}()`).length > 500);
+    const r = get(`(() => { w.chip = 1000; w.log = []; w.played = 0; stake = 10; qySpin(); return [w.chip, w.log, w.played]; })()`);
+    assert.equal(r[2], 1); assert.equal(r[1][0][0], id); assert.equal(r[0], 1000 + r[1][0][1]); g.run('onLeave()');
+    g.run('w.chip = 5; w.log = []; qySpin()'); assert.equal(g.run('w.chip'), 5); assert.equal(get('w.log').length, 0);
+  }
+});
+test('du tep hinh cho moi bieu tuong, moi tro duoi 400 KB', () => {
+  for (const id of Object.keys(TRO)) {
+    const D = path.join(__dirname, '..', 'assets/generated', id, 'lop'), can = get(`Object.keys(QY.${id}.sym)`).map(k => 's' + k).concat('nv1', 'nv2', 'nen', id === 'rongbien' ? ['rongdoc'] : []);
+    for (const f of can) assert.equal(fs.readFileSync(path.join(D, f + '.webp')).toString('latin1', 8, 12), 'WEBP', `${id}/${f}`);
+    assert.ok(fs.readdirSync(D).reduce((t, f) => t + fs.statSync(path.join(D, f)).size, 0) < 400e3, id);
+  }
+});

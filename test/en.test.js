@@ -24,6 +24,6 @@ test('dịch câu ghép, giữ đúng số', () => {
   };
   for (const [vi, en] of Object.entries(thu)) assert.equal(c.enDich(vi), en);
 });
-test('tên 22 trò và khuyến mãi mẫu đều có tiếng Anh', () => {
+test('tên mọi trò và khuyến mãi mẫu đều có tiếng Anh', () => {
   for (const [, t] of doc('config.js').matchAll(/(?:name|title|sub|desc): ?'([^']+)'/g)) assert.doesNotMatch(c.enDich(t), /[ăâđêôơưạ-ỹ]/i, t);
 });

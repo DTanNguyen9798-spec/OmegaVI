@@ -172,6 +172,12 @@ const CHOI = {
   poker: { sanhrong: [g => g.bam('deal'), 100, 100000, /Sảnh rồng\. /], tuquy: [g => g.bam('deal'), 100, 15000, /Tứ quý\. /], sanhnho: [g => g.bam('deal'), 100, 1500, /Sảnh\. /] },
   // 20 dong, moi dong 1500 phan 20 muc dat
   denlong: { denthan: [g => g.run('slSpin()'), 100, 150000], lixi5: [g => { g.run('const r0 = slDlRound; slDlRound = (...a) => window.kq = r0(...a); SL_GAME.denlong.round = slDlRound; slSpin()'); assert.deepEqual([g.json('kq.free'), g.json('kq.spins').length, g.json('kq.spins[0].win'), g.json('kq.spins[0].sc').length], [15, 16, 5000, 5]); }, 100, g => g.json('kq.total')] },
+  // 1 x 3 x 3 x 3 moi o: 3 * 9^3 * 3 = 6561 cach, moi cach 30 phan muoi muc dat
+  caoboi: { canhtruong: [g => g.bam('act'), 100, 6561 * 30 * 10], tem5: [g => { g.run('const r0 = QY.caoboi.round; QY.caoboi.round = (...a) => window.kq = r0(...a)'); g.bam('act'); assert.deepEqual([g.json('kq.free'), g.json('kq.steps').length, g.json('kq.steps[0].scWin')], [20, 21, 5000]); }, 100, g => g.json('kq.total')], truot: [g => g.bam('act'), 100, 0] },
+  // Phan muoi muc dat: 15 cuc x 5 + 8000; 7 cuc x 5; 10 dong x 800
+  movang: { daylo: [g => g.bam('act'), 100, 80750], giuvang: [g => g.bam('act'), 100, 350], cuocbac: [g => g.bam('act'), 100, 80000] },
+  rongbien: { barong: [g => g.bam('act'), 100, 25000], ngoc5: [g => { g.run('const r0 = QY.rongbien.round; QY.rongbien.round = (...a) => window.kq = r0(...a)'); g.bam('act'); assert.deepEqual([g.json('kq.free'), g.json('kq.steps').length, g.json('kq.steps[0].scWin')], [15, 16, 5000]); }, 100, g => g.json('kq.total')], truot: [g => g.bam('act'), 100, 0] },
+  xuongkeo: { timsao: [g => g.bam('act'), 100, 600 * 20 * 10], truot: [g => g.bam('act'), 100, 0] },
   ruong: { ngoc: [g => g.bam('act'), 100, 10000, /5 đường trúng/], sao: [g => g.bam('act'), 100, 3000, /5 đường trúng/], truot: [g => g.bam('act'), 100, 0, /0 đường trúng/] },
   dieu: { dutngay: [g => { g.bam('dvFly'); g.run('w.live.dieu.t0 -= 200; PLAY.dieu()'); }, 100, 0, /Dây đứt ở 1\.00x/],
     bay10: [g => { g.bam('dvFly'); assert.equal(g.json('w.live.dieu.c'), 1000); g.run('w.live.dieu.t0 = Date.now() - Math.log(9.9) / DV_K; const n0 = Date.now(); Date.now = () => n0'); g.bam('dvTake'); }, 100, g => { const m = g.json('w.live.dieu.out'); assert.ok(m >= 988 && m <= 992, m); return m; }], tran: [g => { g.bam('dvFly'); g.run('w.live.dieu.t0 -= 90000; PLAY.dieu()'); }, 100, 100000] },

@@ -23,3 +23,10 @@ Hình bên trong trò (`../trong/lop`):
 2. `bl/bin/pip install scipy`, rồi `bl/bin/python phu.py 288 40 $PWD/ph bc-cua ...` dựng thành phù điêu men viền vàng.
 3. `bl/bin/python chipban.py 160 $PWD/ph/chip-do.png chip-do` dựng chip; tên `ban` là mặt bàn nỉ (đặt `TILE=1.5`).
 4. `bl/bin/python xuat-trong.py` nén webp vào dự án.
+
+Bốn trò quay (`caoboi`, `movang`, `rongbien`, `xuongkeo`), phần chung ở `quayhinh.py`:
+
+1. `bl/bin/python caoboi.py L/caoboi het` dựng mọi hình ra PNG (thay `het` bằng tên hình, cách nhau dấu phẩy, để dựng lại vài hình).
+2. `bl/bin/python quayxuat.py L caoboi` cắt, viền, nén webp vào `../caoboi/lop`.
+
+Ngoại lệ: hình người chia bài ở assets/generated/longhoban dùng lưới cơ thể MakeHuman (giấy phép CC0), xem README trong thư mục nguon của nó.
