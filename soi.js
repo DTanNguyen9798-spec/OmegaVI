@@ -137,7 +137,7 @@ function soiVan(cu, moi, them, { bu, now, du, van, chinh }) {
     if (!isObj(b) || b.dev || bang(b, cu.live[id])) continue;
     if (laLuoi(b)) {
       const ca = tong(Object.values(b.got));
-      if (![b.bet, b.back, b.shots, b.air, b.airN].every(nat) || b.air > b.bet || b.bet > b.shots * 50 || ca > b.shots || b.back > ca * 50 * 150) ra.push(['van_do', `${id}: số viên, số chip bắn và số chip thu không khớp nhau`, b.back - b.bet]);
+      if (![b.bet, b.back, b.shots, b.air, b.airN].every(nat) || b.air > b.bet || b.bet > b.shots * 5000 || ca > b.shots || b.back > ca * 5000 * 150) ra.push(['van_do', `${id}: số viên, số chip bắn và số chip thu không khớp nhau`, b.back - b.bet]);
       continue;
     }
     const loi = chinh.has(id) && id === 'hainhip' ? '' : TU[id]?.(b); if (loi) ra.push(['van_do', `${id}: ${loi}`]);

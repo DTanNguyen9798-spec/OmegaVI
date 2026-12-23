@@ -41,8 +41,8 @@ const CACH = `const MAY = (() => {
     tienlen() { if (!con('tienlen')) { if (!pay(stake)) return; w.live.tienlen = tlNew(stake, null, deck().map(tlCode)); } const g = w.live.tienlen; for (let i = 0; !g.done && i < 1000; i++) tlApply(g, g.turn, tlBot(tlView(g, g.turn))); tlSettle(g); },
     phom() { if (!con('phom')) { if (!pay(stake)) return; w.live.phom = pmDeal(stake); } const g = w.live.phom; for (let i = 0; !g.done && i < 1000; i++) pmBotStep(g); if (g.done && !g.paid) { g.paid = true; settle('phom', g.bet, g.winner === 0 ? pmPrize(g.bet) : 0); } },
   };
-  // Ban ca: mot me 10 vien, vien nao cung trung mot con
-  function ban(id) { luVg = id; const muc = LU_BETS.filter(b => b <= stake).at(-1) || 1; for (let i = 0; i < 10; i++) { if (!luShoot(muc)) break; luHit(muc, chon(LU_FISH)); } luHaul(); luVg = 'luoi'; }
+  // Ban ca: mot me toi da 10 vien (tong dat xap xi 10 lan muc), vien nao cung trung mot con
+  function ban(id) { luVg = id; const muc = LU_BETS.filter(b => b <= stake).at(-1) || LU_BETS[0]; for (let i = 0, n = Math.min(10, Math.max(1, Math.round(stake * 10 / muc))); i < n; i++) { if (!luShoot(muc)) break; luHit(muc, chon(LU_FISH)); } luHaul(); luVg = 'luoi'; }
   const quay = (id, van) => { const x = van(stake); if (!pay(stake)) return; settle(id, stake, x.total); };
   for (const id in SL_GAME) CHOI[id] = () => quay(id, SL_GAME[id].round);
   for (const id in QY) CHOI[id] = () => quay(id, QY[id].round);

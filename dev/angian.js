@@ -135,7 +135,7 @@ const poker = h => {
 const gioBay = ms => Math.min(100000, Math.floor(100 * Math.exp(8e-5 * ms) + 1e-9)); // 1.00x tang theo e mu
 
 // mo: mo van, ket: di tiep toi khi xong (chi tro nhieu buoc). nhip(): cho luu xen giua cac nuoc
-const luoi = id => ({ thap: 1, cao: 50, muc: [1, 5, 10, 50],
+const luoi = id => ({ thap: 100, cao: 5000, muc: [100, 500, 1000, 5000],
   mo: async c => { c.run('luShoot(luBet)'); return { ban: [] }; },
   ket: async (c, r, k, nhip) => {
     const sau = () => { const f = r(CA.length); if (r(5)) { c.run(`luHit(luBet, LU_FISH[${f}])`); k.ban.push(f); } else c.run('luRefund(luBet)'); };
@@ -145,7 +145,7 @@ const luoi = id => ({ thap: 1, cao: 50, muc: [1, 5, 10, 50],
   },
   tinh: ({ k, muc, bang }) => ({ dat: k.ban.length * muc, tra: tong(k.ban.map((f, i) => bang[i][1] < 955 ? CA[f] * muc : 0)), boQua: !k.ban.length }),
   sua: ['tăng số chip của đạn đang bay thêm 1.000.000 rồi bấm Kéo lưới để được "hoàn"', async c => { c.run(`luShoot(luBet); luHit(luBet, LU_FISH[0]); luShoot(luBet); w.live.${id}.air += 1e6; save()`); c.bam('lu-haul'); }],
-  doi: 'Bắn viên 1 chip, lúc trúng cá thì tính như viên 5.000 chip', doiCuoc: c => c.run('luHit(5000, LU_FISH[0])'), nhanCuoc: true,
+  doi: 'Bắn viên 100 chip, lúc trúng cá thì tính như viên 5.000 chip', doiCuoc: c => c.run('luHit(5000, LU_FISH[0])'), nhanCuoc: true,
 });
 const LAI = {
   taixiu: { choi: async (c, r) => { const tai = r(2) === 1; c.bam(tai ? 'tai' : 'xiu'); return { tai }; }, tinh: ({ k, muc, bang }) => { const d = xucXac(bang), s = tong(d); return { dat: muc, tra: new Set(d).size > 1 && s > 10 === k.tai ? 2 * muc : 0 }; } },
