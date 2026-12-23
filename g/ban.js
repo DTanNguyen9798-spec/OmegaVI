@@ -158,7 +158,7 @@ PLAY.roulette = (view = {}) => {
 // ===== Ban casino chung cho Baccarat va Rong Ho. Lop hinh tu xa den gan: phong mo, ghe, ban oval, nguoi chia; o cuoc, bai, chip la HTML
 const bnHinh = n => `assets/generated/longhoban/lop/${n}.webp`;
 // Nguoi chia bai: anh chu du an gui, nen trong suot (webp dong, gif hay webp tinh deu duoc). De trong thi chi thay ghe. Than anh cat ngang ngay mep sau ban, hai tay de len mep nen lop nay nam tren ban; vi tri o .bn-cho trong ban.css
-const BN_NGUOI = 'assets/generated/nguoichia/lop/nguoi.webp';
+const BN_NGUOI = 'assets/generated/dealer/lop/nguoi.webp';
 const BN_CHAT = ['M12 1C18 7.5 22.5 10.5 22.5 15 22.5 18 20.3 19.8 17.8 19.8 15.8 19.8 14 18.8 13.2 17.2 13.4 19.6 14.2 21.6 16 23H8C9.8 21.6 10.6 19.6 10.8 17.2 10 18.8 8.2 19.8 6.2 19.8 3.7 19.8 1.5 18 1.5 15 1.5 10.5 6 7.5 12 1Z',
   'M12 1A5.3 5.3 0 0 1 16.3 9.4 5.4 5.4 0 1 1 13.3 16.9C13.5 19.5 14.3 21.6 16 23H8C9.7 21.6 10.5 19.5 10.7 16.9A5.4 5.4 0 1 1 7.7 9.4 5.3 5.3 0 0 1 12 1Z', 'M12 .5 20.5 12 12 23.5 3.5 12Z', 'M12 22C5 16 1 12.3 1 7.7 1 4.4 3.5 2 6.4 2 8.8 2 11 3.4 12 5.8 13 3.4 15.2 2 17.6 2 20.5 2 23 4.4 23 7.7 23 12.3 19 16 12 22Z'];
 const bnLa = c => `<svg class="bn-la" viewBox="0 0 63 88" preserveAspectRatio="none" role="img" aria-label="${face(c[0])}${'♠♣♦♥'[c[1]]}" fill="${c[1] > 1 ? '#d2141f' : '#15151c'}"><text x="4" y="34" font-size="${c[0] === 10 ? 34 : 38}" ${c[0] === 10 ? 'textLength="38" lengthAdjust="spacingAndGlyphs"' : ''}>${face(c[0])}</text><path transform="translate(45 6) scale(.58)" d="${BN_CHAT[c[1]]}"/><path transform="translate(11.5 41) scale(1.68)" d="${BN_CHAT[c[1]]}"/></svg>`;

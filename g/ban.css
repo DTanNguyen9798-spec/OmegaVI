@@ -69,8 +69,8 @@ dialog.g-roulette{width:min(94vw,860px)}
 .bn-san{position:relative;flex:1;min-height:0;container-type:size;--ox:2%;--oy:25%;--ow:96%;--oh:74%}
 .bn-ban{position:absolute;left:var(--ox);top:var(--oy);width:var(--ow);height:var(--oh);pointer-events:none;user-select:none;filter:drop-shadow(0 1.5cqh 2cqh #000c)}
 .bn-ghe{position:absolute;left:50%;translate:-50% 0;top:9%;height:21%;width:auto;filter:brightness(.8) sepia(.35) hue-rotate(-60deg) saturate(1.3)}
-/* Nguoi chia bai: --mep la mep sau ban, --cao chieu cao tu dinh dau toi cho cat ngang (90% anh), khong qua 1,3 lan co that */
-.bn-cho{--mep:26%;--cao:min(18.5cqh,455px);position:absolute;left:50%;top:var(--mep);height:calc(var(--cao)/.9);translate:-48% -90%;width:auto;pointer-events:none;user-select:none;filter:drop-shadow(0 2px 5px #0008)}
+/* Nguoi chia bai: --mep la mep sau ban, --cao chieu cao tu dinh dau toi cho cat ngang (87% anh), khong qua 1,3 lan co that */
+.bn-cho{--mep:26%;--cao:min(18.5cqh,455px);position:absolute;left:50%;top:var(--mep);height:calc(var(--cao)/.87);translate:-50% -87%;width:auto;pointer-events:none;user-select:none;filter:drop-shadow(0 2px 5px #0008)}
 
 /* Thanh tren */
 .bnc:before{content:'';position:absolute;z-index:3;inset:0 0 auto;height:70px;background:linear-gradient(#000b,#0000);pointer-events:none}
@@ -168,7 +168,7 @@ dialog.g-roulette{width:min(94vw,860px)}
   .bn-tren{padding-left:18px}
   .bn-san{--ox:6%;--oy:21%;--ow:90%;--oh:72%}
   .bn-ghe{left:50.9%;top:6%;height:27%}
-  .bn-cho{--mep:22%;--cao:min(20cqh,455px);left:50.8%}
+  .bn-cho{--mep:22%;--cao:min(20cqh,455px)}
   .bn-cua.bn-trai{left:27%;width:17%;top:44%;height:31%}
   .bn-cua.bn-hoa{left:45%;width:10%;top:44%;height:31%}
   .bn-cua.bn-phai{left:56%;width:17%;top:44%;height:31%}

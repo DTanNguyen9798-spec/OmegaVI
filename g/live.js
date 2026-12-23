@@ -29,7 +29,7 @@
     const b = tin?.ban.find(x => x.id === id);
     return !b ? 'Đang nối…' : b.pha === 'dong' ? 'Tạm đóng' : b.n ? `${b.n} người đang ngồi` : 'Bàn trống, mời vào';
   };
-  const cong1 = ([id, b]) => `<button class="lvc" data-live="${id}"><img class="lvc-nen" src="${ANHL}longhoban/lop/phongdoc.webp" alt="" loading="lazy"><img class="lvc-ng" src="${ANHL}nguoichia/lop/nguoi.webp" alt="" loading="lazy"><img class="lvc-vat v-${id}" src="${ANHL}${b.vat}.webp" alt="" loading="lazy"><b>${b.ten}</b><small data-lvt="${id}">${trangThai(id)}</small></button>`;
+  const cong1 = ([id, b]) => `<button class="lvc" data-live="${id}"><img class="lvc-nen" src="${ANHL}longhoban/lop/phongdoc.webp" alt="" loading="lazy"><img class="lvc-ng" src="${ANHL}dealer/lop/nguoi.webp" alt="" loading="lazy"><img class="lvc-vat v-${id}" src="${ANHL}${b.vat}.webp" alt="" loading="lazy"><b>${b.ten}</b><small data-lvt="${id}">${trangThai(id)}</small></button>`;
   const giu = () => tin?.toi?.chip && nguoi() ? `<div class="lv-giu"><span>Bạn còn <b>${fmt(tin.toi.chip)}</b> chip ở bàn Live</span><button class="go" id="lvVe">Mang về ví</button></div>` : '';
   const sanh0 = lobby;
   lobby = () => {
