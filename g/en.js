@@ -110,6 +110,10 @@ Rồng Biển Mây|Cloud Sea Dragon
 Xưởng Kẹo Trái Cây|Fruit Candy Works
 Rương Vịnh Biếc|Emerald Chest
 Mẻ Lưới Đầy|Full Net
+Long Cung|Dragon Palace
+Biển Băng|Frozen Sea
+Sông Nước Miền Tây|Western Rivers
+Vực Sâu|The Abyss
 Diều Gặp Gió|Kite Rider
 Thả Bi|Ball Drop
 Tài Xỉu Hai Nhịp|Two-Beat Big Small
@@ -400,6 +404,56 @@ Cá kiếm|Swordfish
 Cá mập|Shark
 Rồng biển|Sea dragon
 Rồng biển xuất hiện!|The sea dragon is here!
+Cá neon|Neon fish
+Cá đuôi vàng|Yellowtail
+Cá vàng|Goldfish
+Cá chép hoa|Koi
+Cá tiên|Angelfish
+Hải mã ngọc|Jade seahorse
+Cua giáp|Armored crab
+Ốc anh vũ|Nautilus
+Bạch tuộc đỏ|Red octopus
+Cá rồng vàng|Golden arowana
+Nghê biển|Sea guardian
+Rùa rồng|Dragon turtle
+Rùa rồng thức giấc!|The dragon turtle awakens!
+Cá tuyết con|Baby cod
+Tôm hồng|Pink krill
+Cá cờ băng|Ice sailfish
+Chim cánh cụt|Penguin
+Hải cẩu đốm|Spotted seal
+Cua tuyết|Snow crab
+Kỳ lân biển|Narwhal
+Cá voi trắng|Beluga
+Cá voi sát thủ|Orca
+Cá voi lưng gù|Humpback whale
+Cá voi lưng gù ngoi lên!|The humpback whale rises!
+Ốc bươu|Pond snail
+Ếch đồng|Field frog
+Tôm càng xanh|River prawn
+Cua đồng|Field crab
+Cá lóc|Snakehead
+Rái cá|Otter
+Trâu nước|Water buffalo
+Rắn hổ mây|King cobra
+Ba ba núi|Mountain turtle
+Cá sấu chúa|King crocodile
+Cá sấu chúa nổi lên!|The king crocodile surfaces!
+Cá đèn lồng|Lanternfish
+Cá dải lụa|Ribbonfish
+Cá mâm lửa|Fire discus
+Sứa đèn|Lamp jellyfish
+Cá cần câu|Anglerfish
+Rùa pha lê|Crystal turtle
+Mực lửa|Fire squid
+Cá kiếm vàng|Golden swordfish
+Tàu ngầm vàng|Golden submarine
+Thủy quái|Sea monster
+Thủy quái vực sâu trỗi dậy!|The deep monster rises!
+Sân Long Cung.|Dragon Palace court.
+Đáy biển băng.|Ice sea floor.
+Khúc sông miền Tây.|Western river bend.
+Hội đèn dưới vực.|Lantern feast in the deep.
 Hoàn|Refund
 Kéo lưới|Haul in
 Kéo lưới: # viên, bắn #|Hauled in: # shots, # spent

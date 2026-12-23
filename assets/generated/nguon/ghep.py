@@ -3,9 +3,9 @@ import sys,glob,math,os
 import numpy as np
 from PIL import Image,ImageFilter
 g,vao,out=sys.argv[1:4]; F=[Image.open(x).convert('RGBA') for x in sorted(glob.glob(vao+'/*.png'))]; W,H=F[0].size
-CO={'map':530,'kiem':520,'rongdau':380,'rongthan':1500,'rua':352,'duoi':380,'muc':400,'noc':320}.get(g,W)  # be ngang o khi xuat (dung to roi thu cho net)
+CO={'lunggu':620,'satthu':520,'voitrang':440,'kylanbien':380,'cuatuyet':350,'haicau':350,'casau':680,'baba':350,'ran':310,'trau':300,'thuyquai':600,'kiemvang':540,'taungam':470,'muclua':390,'ruapha':350,'canden':320,'quy':600,'nghe':500,'carong':480,'bachtuoc':380,'cua':340,'ocanh':330,'map':530,'kiem':520,'rongdau':380,'rongthan':1500,'rua':352,'duoi':380,'muc':400,'noc':320}.get(g,W)  # be ngang o khi xuat (dung to roi thu cho net)
 if CO<W: F=[f.resize((CO,round(H*CO/W)),Image.LANCZOS) for f in F]; W,H=F[0].size
-QUANG={'map':('#ff9a00',.028,1.5),'rongdau':('#ff6a00',.022,1.3),'kiem':('#2ad4ff',.016,1.0),'muc':('#ff5ae0',.012,.8)}
+QUANG={'lunggu':('#4ad8ff',.020,1.2),'satthu':('#ff5a3a',.014,.9),'cuatuyet':('#ff9ad8',.014,.8),'casau':('#ffb01a',.020,1.2),'baba':('#ff8a1a',.014,.9),'ran':('#ff4aa0',.014,.8),'thuyquai':('#c84aff',.024,1.4),'taungam':('#ffb82a',.018,1.1),'kiemvang':('#ff9a1a',.018,1.2),'muclua':('#ff5a2a',.014,.9),'ruapha':('#4affff',.014,.9),'quy':('#3affc0',.022,1.3),'nghe':('#ff8a1a',.018,1.1),'carong':('#ffb01a',.014,.9),'map':('#ff9a00',.028,1.5),'rongdau':('#ff6a00',.022,1.3),'kiem':('#2ad4ff',.016,1.0),'muc':('#ff5ae0',.012,.8)}
 def mau(h): return np.array([int(h[i:i+2],16) for i in(1,3,5)],np.float32)
 def xl(im,q_=False):
     a=np.asarray(im,np.float32); al=a[...,3]/255; c=a[...,:3]/255
@@ -14,7 +14,7 @@ def xl(im,q_=False):
     lop=[(c,al)]; phang=lambda h:np.broadcast_to(mau(h),c.shape)
     if q_: h,r,s=QUANG[g]; lop=[(phang(h),np.maximum(m(R*r*.45,1.1)*.8,m(R*r,s)*.75))]
     elif g in QUANG: lop.append((phang('#d0ffff' if g=='kiem' else '#fff2a8'),m(R*.0035,1.5)*.8))
-    else: lop.append((phang('#0a0a38'),m(R*.0055,1.5)*.6))
+    else: lop.append((phang('#0a0a38'),m(R*.007,1.7)*.85))
     C=np.zeros_like(c); T=np.zeros_like(al)
     for q,b in lop: w=(1-T)*b; C+=q*w[...,None]; T+=w
     C=C/np.maximum(T,1e-4)[...,None]; return Image.fromarray(np.concatenate([np.clip(C,0,255),np.clip(T*255,0,255)[...,None]],2).astype(np.uint8),'RGBA')

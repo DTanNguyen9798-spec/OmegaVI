@@ -23,6 +23,7 @@ const ANH = {
   trungthu: [['nen', 'nen'], ['sao1', 'dua', '15% 0%'], ['sao2', 'dua', '85% 0%'], ['banh2', 'roi', '23% 74%'], ['banh3', 'roi', '77% 74%'], ['banh1', 'lac', '50% 80%'], ['bay', 'noi'], ['bui', 'lap']],
   denlong: [['nen', 'nen'], ['den2', 'dua', '22% 0%'], ['den3', 'dua', '77% 0%'], ['den4', 'dua', '18% 0%'], ['den5', 'dua', '82% 0%'], ['den1', 'dua', '50% 0%'], ['bay', 'noi'], ['bui', 'lap']],
   luoi: [['nen', 'nen'], ['ca4', 'boi'], ['ca5', 'boi'], ['ca2', 'boi'], ['ca3', 'boi'], ['ca1', 'luon', '50% 40%'], ['bong', 'lap'], ['bay', 'noi']],
+  longcung: [['nen', 'nen'], ['ca4', 'boi'], ['ca5', 'boi'], ['ca2', 'boi'], ['ca3', 'boi'], ['ca1', 'luon', '50% 40%'], ['bong', 'lap'], ['bay', 'noi']],
   caoboi: [['nen', 'nen'], ['nv2', 'lac', '50% 90%'], ['huy', 'noi'], ['xu', 'mua'], ['bui', 'lap']],
   movang: [['nen', 'nen'], ['nv2', 'lac', '50% 90%'], ['xe', 'dua', '28% 88%'], ['xu', 'mua'], ['bui', 'lap']],
   rongbien: [['nen', 'nen'], ['may1', 'song'], ['nv2', 'luon', '50% 85%'], ['may2', 'song'], ['xu', 'mua'], ['bui', 'lap']],

@@ -40,3 +40,12 @@ dialog.lu-tro{width:min(98vw,1120px);max-width:98vw;max-height:96dvh;padding:10p
 .lu-tro .lu-doi.tru{margin-left:calc(-54px - 68px*var(--s,1))}
 .lu-tro .lu-doi.cong{margin-left:calc(4px + 68px*var(--s,1))}
 .lu-tro .lu-doi:active{transform:translateY(2px) scale(.94)}
+/* Mau rieng cua tung vung nuoc: --nc nen bang, --ng ngoc o goc khung */
+.lu-tro[data-vung=longcung]{--nen:url(../assets/generated/longcung/lop/nen.webp);--nc:#04464a;--ng:#2affb0}
+.lu-tro[data-vung=bangcuc]{--nen:url(../assets/generated/bangcuc/lop/nen.webp);--nc:#2b5973;--ng:#58d8ff}
+.lu-tro[data-vung=mientay]{--nen:url(../assets/generated/mientay/lop/nen.webp);--nc:#1a6a30;--ng:#ffb02a}
+.lu-tro[data-vung=vucsau]{--nen:url(../assets/generated/vucsau/lop/nen.webp);--nc:#241458;--ng:#d85aff}
+.lu-tro[data-vung=longcung] .lu-stage{border-color:#d8ffe0 #2aa880 #0a5a4c #2aa880;box-shadow:0 0 0 2px #02241f,0 6px 18px #0009}
+.lu-tro[data-vung=bangcuc] .lu-stage{border-color:#fff #8ac4e0 #3a7a9c #8ac4e0;box-shadow:0 0 0 2px #0e2c40,0 6px 18px #0009}
+.lu-tro[data-vung=mientay] .lu-stage{border-color:#ffe0a0 #a8682a #6a3a10 #a8682a;box-shadow:0 0 0 2px #2c1604,0 6px 18px #0009}
+.lu-tro[data-vung=vucsau] .lu-stage{border-color:#ffd8ff #9a48e8 #4a1698 #9a48e8;box-shadow:0 0 0 2px #12043a,0 6px 18px #0009}

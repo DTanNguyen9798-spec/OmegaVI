@@ -8,7 +8,7 @@ def mat(n,col=(1,1,1),metal=0,rough=.4,**k):
     for a,v in k.items(): b.inputs[a.replace('_',' ')].default_value=v
     return m,b,m.node_tree
 def img(nt,f,data=False,vec=None):
-    t=nt.nodes.new('ShaderNodeTexImage'); t.image=bpy.data.images.load(os.path.join(os.path.dirname(os.path.abspath(__file__)),'r',f)); 
+    t=nt.nodes.new('ShaderNodeTexImage'); t.image=bpy.data.images.load(f'/tmp/claude-0/s/472085126564/scratchpad/r/{f}'); 
     if data: t.image.colorspace_settings.name='Non-Color'
     if vec: nt.links.new(vec,t.inputs[0])
     return t
