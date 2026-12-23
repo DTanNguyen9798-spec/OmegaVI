@@ -1,9 +1,10 @@
 // Cong cu Dev, chi chay tren may nay: tai khoan thu, chip va diem, sap san ket qua van ke.
 //   node dev.js          sanh + API + trang Dev tai http://localhost:8130/dev
+//   node dev.js angian   thu an gian moi tro tren may chu tam (xem dev/angian.js)
 //   node dev.js --help   cac lenh
 // Du lieu rieng o data/dev/ (doi bang bien DEV_DATA). server.js khong mo du lieu nay, dev.js khong mo du lieu that.
 const fs = require('node:fs'), path = require('node:path'), vm = require('node:vm'), crypto = require('node:crypto');
-const { create, openDb, blank, cleanName, Err, GAMES } = require('./server.js');
+const { create, openDb, docNghi, blank, cleanName, Err, GAMES } = require('./server.js');
 const MAX = Number.MAX_SAFE_INTEGER, TOI_DA = 1e15, CAP = 100000;
 const LOOP = ['localhost', '127.0.0.1', '[::1]'];
 const LOAI = { chip: ['chip', 'chip'], diem: ['free', 'điểm'] }; // diem: phan diem thuong, khong dung toi diem PAID hay LOCKED
@@ -26,7 +27,7 @@ function hangRao(env = process.env) {
 
 // ---- Viec, dung chung cho dong lenh va trang Dev ----
 function congCu(store) {
-  const { db, q, tx } = store;
+  const { db, q, tx } = store, nho = new Map(); // nho: van sap san dang choi, de biet van nao la no hu
   db.exec(`CREATE TABLE IF NOT EXISTS dev_tk(so INTEGER PRIMARY KEY, pid INTEGER NOT NULL);
     CREATE TABLE IF NOT EXISTS dev_xoa(pid INTEGER PRIMARY KEY);
     CREATE TABLE IF NOT EXISTS dev_cho(tro TEXT PRIMARY KEY, kb TEXT NOT NULL, at INTEGER NOT NULL);
@@ -45,6 +46,7 @@ function congCu(store) {
 
   return {
     lay,
+    nghi: () => docNghi(store),
     tim(ten) {
       const p = typeof ten === 'string' && q('SELECT id FROM players WHERE key = ?').get(ten.normalize('NFKC').trim().toLowerCase());
       if (!p) throw new Err(404, `Không có tài khoản ${ten}.`);
@@ -117,13 +119,20 @@ function congCu(store) {
       const x = typeof tro === 'string' && q('SELECT kb FROM dev_cho WHERE tro = ?').get(tro);
       if (!x) return {};
       q('DELETE FROM dev_cho WHERE tro = ?').run(tro);
-      return kich(tro, x.kb) ? { kb: x.kb, id: ghi('van', `${tenTro(tro)}: ${KICHBAN[tro][x.kb].ten}`, { pid }) } : {};
+      if (!kich(tro, x.kb)) return {};
+      const id = ghi('van', `${tenTro(tro)}: ${KICHBAN[tro][x.kb].ten}`, { pid });
+      nho.set(id, [tro, x.kb]); if (nho.size > 1000) nho.delete(nho.keys().next().value);
+      return { kb: x.kb, id };
     }),
     ketThuc: (id, bet, back) => tx(() => {
       const v = Number.isSafeInteger(id) && q("SELECT * FROM dev_so WHERE id = ? AND viec = 'van'").get(id);
       if (!v || ![bet, back].every(n => Number.isSafeInteger(n) && n >= 0)) bad('Dữ liệu không hợp lệ.');
       const key = `van:${id}`; // khoa nguoi dung khong co dau hai cham nen khong dung nhau
-      if (!q('SELECT 1 FROM dev_so WHERE key = ?').get(key)) ghi('chot', `${v.nd}. Đặt ${vi(bet)}, trả ${vi(back)}`, { key, pid: v.pid });
+      if (!q('SELECT 1 FROM dev_so WHERE key = ?').get(key)) {
+        ghi('chot', `${v.nd}. Đặt ${vi(bet)}, trả ${vi(back)}`, { key, pid: v.pid });
+        const [tro, kb] = nho.get(id) || []; nho.delete(id);
+        if (tro && KICHBAN[tro][kb].noHu && bet > 0 && back >= 10 * bet) return { noHu: { ten: q('SELECT name FROM players WHERE id = ?').get(v.pid)?.name ?? 'Khách', tro, chip: back } };
+      }
       return {};
     }),
     so: (n = 50) => q('SELECT s.*, p.name FROM dev_so s LEFT JOIN players p ON p.id = s.pid ORDER BY s.id DESC LIMIT ?').all(n).map(s => {
@@ -141,17 +150,18 @@ function gan(captcha) {
   return {
     kiemDangKy: c => dk.kiem(c), maCaptcha: id => dk._ma(id),
     hosts: LOOP,
+    bu: (cu, moi) => [cu, moi].map(w => Number.isSafeInteger(w.devBu) ? w.devBu : 0).reduce((a, b) => b - a), // chip do cong cu Dev cong o sanh.js
     file: p => Object.hasOwn(TEP, p) ? TEP[p] : null,
     html: (f, data) => f === 'index.html' ? data.replace('</body>', '<script src="/dev/kichban.js"></script><script src="/dev/sanh.js"></script><script src="/dev/choi.js"></script></body>') : data,
-    routes({ store, pub, player, playerOf, mine, putW, countPlays, publicCfg, startSession, lim }) {
+    routes({ store, pub, player, playerOf, mine, putW, countPlays, publicCfg, startSession, phatNoHu, lim }) {
       dk = taoDangKy({ store, lim, Err, pub, player, captcha });
       const cc = congCu(store), trong = congCu({ ...store, tx: fn => fn() }); // trong: goi khi da o trong giao dich cua van
       const choi = taoChoi({ store, Err, player, mine, putW, countPlays, publicCfg,
         sap: (tro, pid) => { const s = trong.batDau(tro, pid); return s.kb ? { ...s, q: [...KB_HAM[tro][s.kb].tao().q] } : null; },
-        xong: (s, dat, tra) => trong.ketThuc(s.id, dat, tra) });
+        xong: (s, dat, tra) => { const { noHu } = trong.ketThuc(s.id, dat, tra); if (noHu) setImmediate(phatNoHu, noHu); } }); // phat sau khi giao dich xong
       return {
         ...choi.routes, ...dk.routes,
-        'GET /api/dev/trang': pub(0, c => ({ toi: playerOf(c)?.id ?? null, ds: cc.list(), cho: cc.cho(), so: cc.so(), kichban: KICHBAN, tro: Object.fromEntries(Object.keys(KICHBAN).map(id => [id, tenTro(id)])) })),
+        'GET /api/dev/trang': pub(0, c => ({ moiTruong: 'DEV', nghi: docNghi(store), gian: Object.fromEntries(require('./dev/angian.js').NHOM.slice(1).map(id => [id, tenTro(id)])), toi: playerOf(c)?.id ?? null, ds: cc.list(), cho: cc.cho(), so: cc.so(), kichban: KICHBAN, tro: Object.fromEntries(Object.keys(KICHBAN).map(id => [id, tenTro(id)])) })),
         'GET /api/dev/cho': pub(0, c => { const p = playerOf(c); return { cho: Object.fromEntries(cc.cho().map(x => [x.tro, x.kb])), ver: p ? `${p.id}:${p.ver}` : '' }; }),
         'POST /api/dev/seed': pub(1024, c => cc.seed(c.body.n)),
         'POST /api/dev/rename': pub(1024, c => cc.rename(c.body.pid, c.body.ten)),
@@ -160,7 +170,9 @@ function gan(captcha) {
         'POST /api/dev/next': pub(1024, c => cc.dat(c.body.tro, c.body.kb)),
         'POST /api/dev/clear': pub(1024, c => cc.huy(c.body.tro)),
         'POST /api/dev/lay': pub(1024, c => cc.batDau(c.body.tro, playerOf(c)?.id ?? null)),
-        'POST /api/dev/chot': pub(1024, c => cc.ketThuc(c.body.id, c.body.bet, c.body.back)),
+        'POST /api/dev/chot': pub(1024, c => { const { noHu } = cc.ketThuc(c.body.id, c.body.bet, c.body.back); if (noHu) phatNoHu(noHu); return {}; }),
+        // Chay tren may chu tam voi thu muc tam, khong dung toi tai khoan thu dang co
+        'POST /api/dev/angian': pub(1024, c => { const { thu, NHOM } = require('./dev/angian.js'); if (!NHOM.includes(c.body.tro)) bad('Không có trò này.'); return thu(c.body.tro, { van: 60 }); }),
         'POST /api/dev/login': pub(1024, c => store.tx(() => {
           const p = cc.lay(c.body.pid);
           if (p.locked) throw new Err(403, 'Tài khoản này đang bị khóa.');
@@ -197,7 +209,12 @@ Sắp ván kế
   next <trò> <kịch bản>                      Ván mới kế tiếp của trò đó ra kết quả định sẵn, rồi ngẫu nhiên lại
   next list [trò]                            Xem các trò và kịch bản
   next status                                Xem ván đang chờ
-  next clear [trò]                           Hủy ván đang chờ`;
+  next clear [trò]                           Hủy ván đang chờ
+
+Thử ăn gian (trên máy chủ tạm, không đụng dữ liệu nào)
+  angian [trò|maychu] [--van <số>]           Thử mọi cách ăn gian, báo CHẶN hay LỌT, rồi đối chiếu chip qua nhiều ván
+                                             ngẫu nhiên (mặc định 200). Bỏ trống thì thử hết
+  nghivan                                    Xem danh sách nghi vấn trong dữ liệu Dev`;
 
 function lenh(args, cc, in_) {
   const [nhom, viec, ...a] = args, can = (n, cach) => { if (a.length !== n) bad(`Dùng: node dev.js ${cach}`); };
@@ -236,11 +253,13 @@ function lenh(args, cc, in_) {
     if (viec === 'clear') { if (a.length > 1) can(1, 'next clear [trò]'); const { n } = cc.huy(a[0]); return in_(n ? `Đã hủy ${n} ván đang chờ.` : 'Không có ván nào đang chờ.'); }
     if (viec) { can(1, 'next <trò> <kịch bản>'); const r = cc.dat(viec, a[0]); return in_(`Ván mới kế tiếp của ${tenTro(r.tro)}: ${r.ten}. ${r.mota}.`); }
   }
+  if (nhom === 'nghivan') { if (viec) bad('Dùng: node dev.js nghivan'); const l = cc.nghi(); return in_(l.map(v => `${new Date(v.cuoi).toLocaleString('vi-VN')}  ${v.ten}  x${v.n}  ${v.nd}`).join('\n') || 'Chưa có dấu hiệu nào.'); }
   bad('Không có lệnh này. Xem: node dev.js --help');
 }
 async function main(args) {
   if (['--help', '-h', 'help'].includes(args[0])) return console.log(GIUP);
   hangRao();
+  if (args[0] === 'angian') return require('./dev/angian.js').lenh(args.slice(1), t => console.log(t));
   if (args.length) {
     const s = openDb(thuMuc(), true);
     try { lenh(args, congCu(s), t => console.log(t)); } finally { s.db.close(); }
@@ -248,7 +267,7 @@ async function main(args) {
   }
   const host = process.env.HOST || '127.0.0.1', port = Number(process.env.PORT || 8130), app = taoDev({ captcha: true });
   app.server.on('error', e => { console.error(e.code === 'EADDRINUSE' ? `Cổng ${port} đang có chương trình khác dùng. Đổi cổng bằng biến PORT.` : e.message); process.exit(1); });
-  app.server.listen(port, host, () => console.log(`BẢN DEV, chỉ trên máy này\nTrang Dev: http://localhost:${port}/dev   Sảnh: http://localhost:${port}`));
+  app.server.listen(port, host, () => console.log(`[DEV] Bản DEV, chỉ trên máy này, dữ liệu thử: ${path.join(thuMuc(), 'omegavi.db')}\nTrang Dev: http://localhost:${port}/dev   Sảnh: http://localhost:${port}`));
   for (const s of ['SIGINT', 'SIGTERM']) process.once(s, () => app.close().then(() => process.exit(0)));
 }
 module.exports = { taoDev, congCu, hangRao, KICHBAN };

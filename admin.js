@@ -4,6 +4,9 @@ const num = n => (n || 0).toLocaleString('vi-VN');
 const when = t => new Date(t).toLocaleString('vi-VN', { dateStyle: 'short', timeStyle: 'short' });
 const gameName = id => GAMES.find(g => g.id === id)?.name ?? id;
 const status = p => !p.on ? 'Đang tắt' : p.end && p.end < day() ? 'Hết hạn' : p.start && p.start > day() ? 'Chưa tới ngày' : 'Đang chạy';
+// Co moi truong do may chu gan vao trang: LIVE la nguoi choi that, DEV la du lieu thu
+const MOI = document.documentElement.dataset.moi;
+if (MOI) { $('moi').hidden = false; $('moi').className = MOI === 'DEV' ? 'dev' : 'live'; $('moi').textContent = MOI === 'DEV' ? 'DEV · dữ liệu thử' : 'LIVE · người chơi thật'; document.title = `[${MOI}] ${document.title}`; }
 let page = 'overview', editing = null, find = '', from = 0, auditFrom = [], turn = 0;
 
 async function api(path, body) {
@@ -62,6 +65,11 @@ const pages = {
     const r = await api(`players?page=${from}&q=${encodeURIComponent(find)}`);
     return `<div class="head"><h2>Người chơi</h2><form id="find"><input type="search" name="q" placeholder="Tìm theo tên" aria-label="Tìm theo tên" maxlength="40" value="${esc(find)}"><button>Tìm</button></form></div>
       ${table(['Tên', 'Chip', 'Điểm', 'Ván', 'Lần cuối', ''], r.list.map(p => `<tr><td><b>${esc(p.name)}</b>${p.locked ? '<small class="del">Đang khóa</small>' : ''}</td><td>${num(p.chip)}</td><td>${num(p.points)}</td><td>${num(p.played)}</td><td>${when(p.seen)}</td><td><button data-player="${p.id}">Xem</button></td></tr>`), find ? 'Không thấy ai tên như vậy.' : 'Chưa có ai đăng ký.')}${pager(from > 0, r.more)}`;
+  },
+  async nghi() {
+    const r = await api('nghivan');
+    return `<div class="head"><h2>Nghi vấn</h2></div><p class="hint">Chỉ ghi nhận, không tự trừ chip hay khóa ai. Mỗi dòng gộp một loại dấu hiệu của một người trong một ngày. Ai khai ván thắng đúng luật mà không chơi thì danh sách này không thấy được.</p>
+      ${table(['Lần cuối', 'Người chơi', 'Dấu hiệu gần nhất', 'Số lần', 'Chip lệch', ''], r.list.map(v => `<tr><td class="nw">${when(v.cuoi)}</td><td><b>${esc(v.ten)}</b></td><td class="long">${esc(v.nd)}</td><td>${num(v.n)}</td><td>${num(v.chip)}</td><td><button data-player="${v.pid}">Xem</button></td></tr>`), 'Chưa có dấu hiệu nào.')}`;
   },
   async audit() {
     const r = await api('audit' + (auditFrom.length ? `?before=${auditFrom.at(-1)}` : ''));
