@@ -117,7 +117,7 @@ function knPlay() {
 }
 const knBall = (n, cls = '') => `<span class="knball c${(n - 1) / 10 | 0} ${cls}">${n}</span>`;
 const knGlobe = () => `<div class="knglobe" id="knglobe" aria-hidden="true">${[7, 12, 23, 31, 4, 38, 19, 26, 15, 34, 2, 40, 29, 11, 36, 21].map((n, i) =>
-  `<b style="--x:${[10, 30, 50, 70, 20, 40, 60, 80, 34, 54, 16, 74, 26, 46, 64, 40][i]}px;--y:${[62, 80, 82, 76, 70, 64, 66, 60, 50, 50, 48, 46, 36, 36, 38, 24][i]}px;--i:${i}">${knBall(n)}</b>`).join('')}</div>`;
+  `<b style="--x:${[10, 30, 50, 70, 20, 40, 60, 80, 34, 54, 16, 74, 26, 46, 64, 40][i] / 1.12}%;--y:${[62, 80, 82, 76, 70, 64, 66, 60, 50, 50, 48, 46, 36, 36, 38, 24][i] / 1.12}%;--i:${i}">${knBall(n)}</b>`).join('')}</div>`;
 const knTray = r => Array.from({ length: KN_DRAW }, (_, i) => `<i id="knS${i}">${r ? knBall(r.balls[i], knPicks.includes(r.balls[i]) ? 'got' : '') : ''}</i>`).join('');
 const knSay = r => `Trúng ${r.hits}/${r.k} số${knMul(r.k, r.hits) ? `, x${knMul(r.k, r.hits)}` : ''}. ${outcome(r.back - r.bet)}`;
 function knStop() { if (knRun) { knRun.timers.forEach(clearTimeout); knRun = null; } }
@@ -167,7 +167,7 @@ function knAnimate(res) {
   const mine = new Set(knPicks);
   const q = s => document.querySelectorAll(`.g-keno ${s}`);
   // Che ket qua cho toi khi bong ra
-  $('knchip').textContent = '...';
+  $('knchip').textContent = fmt(w.chip - res.back);
   $('knmsg').textContent = 'Bóng đang quay...';
   $('knglobe').classList.add('run');
   q('[data-kn]').forEach(b => { b.classList.remove('hit', 'out'); b.disabled = true; });
@@ -214,6 +214,7 @@ function knAnimate(res) {
     if (knRun !== run) return;
     PLAY.keno();
     celebrate(res.back - res.bet, res.bet);
+    if (res.back > res.bet) demLen($('knchip'), w.chip - res.back, w.chip);
     if (res.back > res.bet) chipBay(document.querySelector('.g-keno .knpays .got'), $('knchip'), 7, 250);
   };
   res.balls.forEach((_, i) => run.timers.push(setTimeout(() => show(i), 380 + i * 290)));

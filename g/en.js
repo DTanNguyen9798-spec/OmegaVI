@@ -195,6 +195,8 @@ Hai lá đầu được # ăn #:#.|A two-card # pays #:#.
 Đang giữ # chip (x#)|Holding # chips (x#)
 Chọn mức rồi lật lá đầu|Pick a bet, then flip the first card
 Cao hơn x#|Higher x#
+Không có lá cao hơn|No higher card
+Không có lá thấp hơn|No lower card
 Thấp hơn x#|Lower x#
 Dừng, lấy #|Stop, take #
 Lật bài|Flip
