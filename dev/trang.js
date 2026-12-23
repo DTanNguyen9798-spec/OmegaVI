@@ -25,8 +25,8 @@ function veDs() {
 function giu(sel, html) { const v = sel.value; sel.innerHTML = html; if ([...sel.options].some(o => o.value === v)) sel.value = v; }
 function veKb() {
   const f = $('fKe').elements, l = tt.kichban[f.tro.value];
-  giu(f.kb, Object.entries(l).map(([k, x]) => `<option value="${k}">${esc(x.ten)}</option>`).join(''));
-  $('mota').textContent = l[f.kb.value].mota + '.';
+  giu(f.kb, Object.entries(l).map(([k, x]) => `<option value="${k}">${x.noHu ? 'NỔ HŨ · ' : ''}${esc(x.ten)}</option>`).join(''));
+  $('mota').textContent = l[f.kb.value].mota + '.' + (l[f.kb.value].noHu ? ' Trả từ 10 lần mức đặt thì mọi người đang mở sảnh Dev thấy thông báo nổ hũ.' : '');
 }
 async function nap() {
   const r = await goi('trang');

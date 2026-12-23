@@ -21,6 +21,8 @@ const DEV_KICHBAN = (() => {
   const quay = (id, l) => ({ q: l.map((k, i) => QY[id].T.bags[Math.floor(i / QY[id].rows)].indexOf(k)) });
   const xep = () => Array.from({ length: 30 }, (_, i) => Object.keys(SL_TT.w)[i % 8]); // moi hinh nhieu nhat 4 o
   const kb = (ten, mota, tao) => ({ ten, mota, tao });
+  // noHu: true la kich ban no hu. Van ra va tra tu 10 lan muc dat thi moi nguoi dang mo sanh Dev thay thong bao
+  const hu = (...a) => ({ ...kb(...a), noHu: true });
   return {
     taixiu: {
       boba: kb('Bộ ba 6', 'Ra 6-6-6: cả Tài lẫn Xỉu đều thua', () => xx(6, 6, 6)),
@@ -41,13 +43,13 @@ const DEV_KICHBAN = (() => {
       suyt: kb('Suýt: rút thành 22', 'Bạn 16 điểm, bấm Rút ra 6 thành 22', () => ({ bai: bo([], [[10, 0], [6, 3], [9, 1], [8, 2], [6, 0]]) })),
     },
     caothap: {
-      leo: kb('Leo từ 2 tới A', 'Luôn bấm Cao hơn: đúng 12 lần liền rồi bấm Dừng', () => la(2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14)),
+      leo: hu('Leo từ 2 tới A', 'Luôn bấm Cao hơn: đúng 12 lần liền rồi bấm Dừng', () => la(2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14)),
       bang: kb('Hai lá bằng nhau', 'Lá đầu 8, lá sau cũng 8: đoán gì cũng thua', () => la(8, 8)),
       suyt: kb('Suýt: hụt bước cuối', 'Luôn bấm Cao hơn: đúng 11 lần rồi trượt ở lần 12', () => la(2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 3)),
     },
     xocdia: {
-      bondo: kb('Bốn đỏ', 'Cửa 4 đỏ x15, cửa Chẵn cũng thắng', () => ({ q: lap(4, 1) })),
-      bontrang: kb('Bốn trắng', 'Cửa 4 trắng x15, cửa Chẵn cũng thắng', () => ({ q: lap(4, 0) })),
+      bondo: hu('Bốn đỏ', 'Cửa 4 đỏ x15, cửa Chẵn cũng thắng', () => ({ q: lap(4, 1) })),
+      bontrang: hu('Bốn trắng', 'Cửa 4 trắng x15, cửa Chẵn cũng thắng', () => ({ q: lap(4, 0) })),
       bado: kb('3 đỏ 1 trắng', 'Cửa 3 đỏ x3,8, cửa Lẻ cũng thắng', () => ({ q: [1, 1, 1, 0] })),
     },
     tienlen: {
@@ -63,58 +65,58 @@ const DEV_KICHBAN = (() => {
       }),
     },
     poker: {
-      sanhrong: kb('Sảnh rồng', '10-J-Q-K-A cùng chất cơ, x1000', () => ({ bai: bo([10, 11, 12, 13, 14].map(r => [r, 3])) })),
-      tuquy: kb('Tứ quý Q', 'Bốn lá Q, x150', () => ({ bai: bo([[12, 0], [12, 1], [12, 2], [12, 3], [5, 0]]) })),
+      sanhrong: hu('Sảnh rồng', '10-J-Q-K-A cùng chất cơ, x1000', () => ({ bai: bo([10, 11, 12, 13, 14].map(r => [r, 3])) })),
+      tuquy: hu('Tứ quý Q', 'Bốn lá Q, x150', () => ({ bai: bo([[12, 0], [12, 1], [12, 2], [12, 3], [5, 0]]) })),
       sanhnho: kb('Sảnh A-2-3-4-5', 'Sảnh nhỏ nhất, A tính là 1, x15', () => ({ bai: bo([[14, 0], [2, 1], [3, 2], [4, 3], [5, 0]]) })),
       suyt: kb('Suýt: sảnh rồng thiếu một lá', '10-J-Q-K cơ và lá 2 chuồn, không trúng', () => ({ bai: bo([[10, 3], [11, 3], [12, 3], [13, 3], [2, 1]]) })),
     },
     denlong: {
-      denthan: kb('Toàn đèn thần', '15 ô đều là Đèn thần, cả 20 dòng trúng mức cao nhất', () => den(lap(15, 'wild'))),
-      lixi5: kb('5 lì xì', 'Năm lì xì: 15 lượt miễn phí. Các lượt miễn phí ngẫu nhiên', () => den(['xanh', 'tim', 'xanh', 'tim', 'xanh'].flatMap(k => ['lixi', k, k]))),
+      denthan: hu('Toàn đèn thần', '15 ô đều là Đèn thần, cả 20 dòng trúng mức cao nhất', () => den(lap(15, 'wild'))),
+      lixi5: hu('5 lì xì', 'Năm lì xì: 15 lượt miễn phí. Các lượt miễn phí ngẫu nhiên', () => den(['xanh', 'tim', 'xanh', 'tim', 'xanh'].flatMap(k => ['lixi', k, k]))),
       suyt: kb('Suýt: 2 lì xì', 'Hai lì xì, thiếu một để vào lượt miễn phí, không dòng nào trúng', () => den(['lixi', 'xanh', 'xanh', 'tim', 'tim', 'tim', 'quat', 'quat', 'quat', 'lixi', 'banh', 'banh', 'trong', 'trong', 'trong'])),
     },
     caoboi: {
-      canhtruong: kb('Toàn Cảnh trưởng', 'Hai cột ngoài là Cảnh trưởng, ba cột giữa toàn huy hiệu x3: 6.561 cách x30', () => quay('caoboi', [0, 1, 2, 3, 4].flatMap(c => lap(3, c % 4 ? 'w3' : 'chon')))),
-      tem5: kb('5 tem thư', 'Năm tem: 20 lượt miễn phí. Các lượt miễn phí ngẫu nhiên', () => quay('caoboi', ['a', 'k', 'q', 'ung', 'noi'].flatMap(k => ['tem', k, k]))),
+      canhtruong: hu('Toàn Cảnh trưởng', 'Hai cột ngoài là Cảnh trưởng, ba cột giữa toàn huy hiệu x3: 6.561 cách x30', () => quay('caoboi', [0, 1, 2, 3, 4].flatMap(c => lap(3, c % 4 ? 'w3' : 'chon')))),
+      tem5: hu('5 tem thư', 'Năm tem: 20 lượt miễn phí. Các lượt miễn phí ngẫu nhiên', () => quay('caoboi', ['a', 'k', 'q', 'ung', 'noi'].flatMap(k => ['tem', k, k]))),
       truot: kb('Không trúng', 'Không hình nào nối đủ 3 cột', () => quay('caoboi', ['a', 'k', 'q', 'ung', 'noi'].flatMap(k => lap(3, k)))),
       suyt: kb('Suýt: 2 tem thư', 'Hai tem, thiếu một để vào lượt miễn phí, không trúng', () => quay('caoboi', ['tem', 'a', 'a', 'k', 'k', 'k', 'q', 'q', 'q', 'tem', 'ung', 'ung', 'noi', 'noi', 'noi'])),
     },
     movang: {
-      daylo: kb('Đầy lò vàng', '15 cục vàng ngay màn đầu, mỗi cục giá trị nhỏ nhất, thưởng đầy 15 ô', () => ({ q: [...quay('movang', lap(15, 'vang')).q, ...lap(15, 0)] })),
+      daylo: hu('Đầy lò vàng', '15 cục vàng ngay màn đầu, mỗi cục giá trị nhỏ nhất, thưởng đầy 15 ô', () => ({ q: [...quay('movang', lap(15, 'vang')).q, ...lap(15, 0)] })),
       giuvang: kb('Giữ Vàng', '6 cục vàng, lượt đầu thêm một cục, sau đó hết 3 lượt', () => ({ q: [...quay('movang', ['vang', 'vang', 'da', 'vang', 'vang', 'den', 'vang', 'vang', 'xe', 'mu', 'da', 'den', 'da', 'xe', 'mu']).q, ...lap(6, 0), 0, 0, ...lap(8 + 24, 99)] })),
-      cuocbac: kb('Toàn Cuốc bạc', '15 ô đều là Cuốc bạc, cả 10 dòng mức cao nhất', () => quay('movang', lap(15, 'wild'))),
+      cuocbac: hu('Toàn Cuốc bạc', '15 ô đều là Cuốc bạc, cả 10 dòng mức cao nhất', () => quay('movang', lap(15, 'wild'))),
       suyt: kb('Suýt: 5 cục vàng', 'Năm cục, thiếu một để vào Giữ Vàng, không dòng nào trúng', () => quay('movang', ['vang', 'vang', 'da', 'vang', 'vang', 'den', 'vang', 'mu', 'xe', 'mu', 'da', 'den', 'da', 'xe', 'mu'])),
     },
     rongbien: {
-      barong: kb('Ba cột rồng', 'Rồng phủ kín ba cột giữa, hai cột ngoài toàn Phượng: 10 dòng mức cao nhất', () => quay('rongbien', ['phuong', 'phuong', 'phuong', ...['quat', 'wild', 'sen', 'wild', 'tien', 'ho', 'sen', 'quat', 'wild'], 'phuong', 'phuong', 'phuong'])),
-      ngoc5: kb('5 ngọc rồng', 'Năm ngọc: 15 lượt miễn phí. Các lượt miễn phí ngẫu nhiên', () => quay('rongbien', ['quat', 'tien', 'sen', 'cacanh', 'ho'].flatMap(k => ['ngoc', k, k]))),
+      barong: hu('Ba cột rồng', 'Rồng phủ kín ba cột giữa, hai cột ngoài toàn Phượng: 10 dòng mức cao nhất', () => quay('rongbien', ['phuong', 'phuong', 'phuong', ...['quat', 'wild', 'sen', 'wild', 'tien', 'ho', 'sen', 'quat', 'wild'], 'phuong', 'phuong', 'phuong'])),
+      ngoc5: hu('5 ngọc rồng', 'Năm ngọc: 15 lượt miễn phí. Các lượt miễn phí ngẫu nhiên', () => quay('rongbien', ['quat', 'tien', 'sen', 'cacanh', 'ho'].flatMap(k => ['ngoc', k, k]))),
       truot: kb('Không trúng', 'Không dòng nào trúng', () => quay('rongbien', ['quat', 'tien', 'sen', 'cacanh', 'ho'].flatMap(k => lap(3, k)))),
       suyt: kb('Suýt: 2 ngọc rồng', 'Hai ngọc, thiếu một để vào lượt miễn phí, không trúng', () => quay('rongbien', ['ngoc', 'quat', 'quat', 'tien', 'tien', 'tien', 'sen', 'sen', 'sen', 'ngoc', 'cacanh', 'cacanh', 'ho', 'ho', 'ho'])),
     },
     xuongkeo: {
-      timsao: kb('Tim thạch nhân 20', '22 tim thạch và hai kẹo sao x10', () => ({ q: [...quay('xuongkeo', ['sao', 'sao', ...lap(22, 'tim')]).q, 19, 19] })),
+      timsao: hu('Tim thạch nhân 20', '22 tim thạch và hai kẹo sao x10', () => ({ q: [...quay('xuongkeo', ['sao', 'sao', ...lap(22, 'tim')]).q, 19, 19] })),
       truot: kb('Có sao nhưng không trúng', 'Không hình nào đủ 6 ô nên sao không có tác dụng', () => ({ q: [...quay('xuongkeo', ['sao', ...Array.from({ length: 23 }, (_, i) => ['chanh', 'nho', 'dau', 'cam', 'dua', 'tao'][i % 6])]).q, 19] })),
       suyt: kb('Suýt: 5 hình giống nhau', 'Bốn loại kẹo đều được 5 ô, thiếu một ô mới trúng', () => quay('xuongkeo', Array.from({ length: 24 }, (_, i) => ['chanh', 'nho', 'dau', 'cam', 'dua'][i % 5]))),
     },
     ruong: {
-      ngoc: kb('5 đường ngọc trai', 'Cả 9 ô là Ngọc trai, 5 đường x100', () => ({ q: lap(9, RV_BAG.indexOf('trai')) })),
-      sao: kb('5 đường sao biển', 'Sao biển và một Ngọc trai thay hình ở giữa', () => ({ q: lap(9, 'sao').map((k, i) => RV_BAG.indexOf(i === 4 ? 'trai' : k)) })),
+      ngoc: hu('5 đường ngọc trai', 'Cả 9 ô là Ngọc trai, 5 đường x100', () => ({ q: lap(9, RV_BAG.indexOf('trai')) })),
+      sao: hu('5 đường sao biển', 'Sao biển và một Ngọc trai thay hình ở giữa', () => ({ q: lap(9, 'sao').map((k, i) => RV_BAG.indexOf(i === 4 ? 'trai' : k)) })),
       truot: kb('Không đường nào', 'Cả 5 đường đều trượt', () => ({ q: ['song', 'oc', 'song', 'oc', 'song', 'oc', 'oc', 'song', 'oc'].map(k => RV_BAG.indexOf(k)) })),
       suyt: kb('Suýt: hai sao biển', 'Hàng đầu có hai Sao biển, ô thứ ba trượt', () => ({ q: ['sao', 'sao', 'oc', 'oc', 'song', 'oc', 'song', 'oc', 'song'].map(k => RV_BAG.indexOf(k)) })),
     },
     luoi: {
-      batca: kb('Viên kế bắt được cá', 'Viên bắn sau khi sắp chắc chắn bắt được con cá đầu tiên nó trúng. Viên hoàn chip thì tính viên sau', () => ({ q: [0] })),
+      batca: hu('Viên kế bắt được cá', 'Viên bắn sau khi sắp chắc chắn bắt được con cá đầu tiên nó trúng. Viên hoàn chip thì tính viên sau', () => ({ q: [0] })),
       truot: kb('Viên kế trượt', 'Viên bắn sau khi sắp trúng cá nhưng không bắt được', () => ({ q: [n => n - 1] })),
     },
     dieu: {
       dutngay: kb('Đứt ngay', 'Dây đứt ở 1.00x', () => ({ q: [DV_N - 1] })),
-      bay10: kb('Bay tới 10x', 'Dây đứt sau mốc 10.00x (khoảng 29 giây)', () => dieu(1000)),
-      tran: kb('Bay tới trần', 'Dây không đứt, tự thu ở 1000x (khoảng 86 giây)', () => ({ q: [0] })),
+      bay10: hu('Bay tới 10x', 'Dây đứt sau mốc 10.00x (khoảng 29 giây)', () => dieu(1000)),
+      tran: hu('Bay tới trần', 'Dây không đứt, tự thu ở 1000x (khoảng 86 giây)', () => ({ q: [0] })),
       suyt: kb('Suýt: đứt trước 10x', 'Dây đứt ở khoảng 9.99x', () => dieu(999)),
     },
     thabi: {
-      trai: kb('Ô ngoài cùng bên trái', 'Tám lần rẽ trái, hệ số cao nhất', () => ({ q: lap(8, 0) })),
-      phai: kb('Ô ngoài cùng bên phải', 'Tám lần rẽ phải, hệ số cao nhất', () => ({ q: lap(8, 1) })),
+      trai: hu('Ô ngoài cùng bên trái', 'Tám lần rẽ trái, hệ số cao nhất', () => ({ q: lap(8, 0) })),
+      phai: hu('Ô ngoài cùng bên phải', 'Tám lần rẽ phải, hệ số cao nhất', () => ({ q: lap(8, 1) })),
       giua: kb('Ô chính giữa', 'Hệ số thấp nhất', () => ({ q: [0, 1, 0, 1, 0, 1, 0, 1] })),
       suyt: kb('Suýt: lệch ô ngoài cùng', 'Bảy lần rẽ trái, lần cuối rẽ phải: rơi ngay cạnh ô cao nhất', () => ({ q: [...lap(7, 0), 1] })),
     },
@@ -124,23 +126,23 @@ const DEV_KICHBAN = (() => {
       suyt: kb('Suýt: Tài thiếu 1 điểm', 'Ra 4-3-3, tổng 10: đặt Tài thua sát nút', () => xx(4, 3, 3)),
     },
     thuyen: {
-      quahet: kb('Qua đủ 10 sóng', 'Con sóng nào cũng qua, tự cập bến ở sóng 10', () => ({ q: lap(TV_MAX, 0) })),
+      quahet: hu('Qua đủ 10 sóng', 'Con sóng nào cũng qua, tự cập bến ở sóng 10', () => ({ q: lap(TV_MAX, 0) })),
       lat: kb('Lật ngay sóng đầu', 'Con sóng đầu tiên đánh lật thuyền', () => ({ q: [99] })),
       suyt: kb('Suýt: lật ở sóng cuối', 'Qua 9 sóng rồi lật ở sóng 10', () => ({ q: [...lap(TV_MAX - 1, 0), 99] })),
     },
     trungthu: {
-      trang30: kb('30 mặt trăng', 'Cả 30 ô là Mặt trăng, nổ một lần', () => trang([...lap(30, 'trang'), ...xep()])),
-      chuoi5: kb('Chuỗi 5 lần nổ', 'Năm lần trúng liền, hệ số lên x8', () => trang([...['buoi', 'ca', 'sao', 'banhtt', 'tho'].flatMap(k => lap(30, k)), ...xep()])),
+      trang30: hu('30 mặt trăng', 'Cả 30 ô là Mặt trăng, nổ một lần', () => trang([...lap(30, 'trang'), ...xep()])),
+      chuoi5: hu('Chuỗi 5 lần nổ', 'Năm lần trúng liền, hệ số lên x8', () => trang([...['buoi', 'ca', 'sao', 'banhtt', 'tho'].flatMap(k => lap(30, k)), ...xep()])),
       truot: kb('Không trúng', 'Không hình nào đủ 8 ô', () => trang(xep())),
       suyt: kb('Suýt: 7 mặt trăng', 'Bảy ô Mặt trăng, thiếu một ô mới trúng', () => { const k = Object.keys(SL_TT.w).filter(x => x !== 'trang'); return trang([...lap(7, 'trang'), ...Array.from({ length: 23 }, (_, i) => k[i % k.length])]); }),
     },
     khobau: {
-      hangdau: kb('Bẫy ở các ô đầu', 'Bẫy nằm từ ô đầu hàng 1 trở đi, lật từ ô cuối lên thì an toàn tới hết', () => ({ q: lap(kbN, 0) })),
+      hangdau: hu('Bẫy ở các ô đầu', 'Bẫy nằm từ ô đầu hàng 1 trở đi, lật từ ô cuối lên thì an toàn tới hết', () => ({ q: lap(kbN, 0) })),
       giua: kb('Bẫy ở ô giữa', 'Ô hàng 3 cột 3 chắc chắn là bẫy', () => ({ q: [12, ...lap(kbN - 1, 0)] })),
     },
     roulette: {
       so0: kb('Số 0', 'Ra 0: mọi cửa ngoài đều thua', () => ({ q: [BN_WHEEL.indexOf(0)] })),
-      trungso: kb('Trúng số đơn', 'Ra đúng số bạn đặt nhiều nhất, không đặt số nào thì ra 17', () => {
+      trungso: hu('Trúng số đơn', 'Ra đúng số bạn đặt nhiều nhất, không đặt số nào thì ra 17', () => {
         const so = nhieuNhat(Object.fromEntries(Object.entries(bnBets.roulette).filter(([k]) => k[0] === 'n')));
         return { q: [BN_WHEEL.indexOf(so ? +so.slice(1) : 17)] };
       }),
@@ -151,23 +153,23 @@ const DEV_KICHBAN = (() => {
     },
     // Thu tu rut: Con, Cai, Con, Cai, la ba cua Con, la ba cua Cai
     baccarat: {
-      hoa: kb('Hòa 9-9', 'Hai bên 9 điểm ngay hai lá đầu, cửa Hòa ăn 9:1', () => giay([4, 0], [5, 1], [5, 2], [4, 3], [2, 0], [2, 1])),
+      hoa: hu('Hòa 9-9', 'Hai bên 9 điểm ngay hai lá đầu, cửa Hòa ăn 9:1', () => giay([4, 0], [5, 1], [5, 2], [4, 3], [2, 0], [2, 1])),
       laba: kb('Hai bên rút lá ba', 'Con 7, Cái rút lá ba được 8 và thắng', () => giay([10, 0], [13, 1], [5, 2], [3, 3], [2, 0], [5, 1])),
-      hoalaba: kb('Hòa sau lá ba', 'Hai bên cùng rút lá ba, hòa 9-9', () => giay([2, 0], [13, 1], [3, 2], [3, 3], [4, 0], [6, 1])),
+      hoalaba: hu('Hòa sau lá ba', 'Hai bên cùng rút lá ba, hòa 9-9', () => giay([2, 0], [13, 1], [3, 2], [3, 3], [4, 0], [6, 1])),
       suyt: kb('Suýt: Con 8, Cái 9', 'Con thua đúng 1 điểm', () => giay([4, 0], [5, 1], [4, 2], [4, 3])),
     },
     longho: {
-      hoa: kb('Hòa', 'Hai lá K: cửa Hòa ăn 12:1, Rồng và Hổ hoàn một nửa', () => giay([13, 0], [13, 3])),
+      hoa: hu('Hòa', 'Hai lá K: cửa Hòa ăn 12:1, Rồng và Hổ hoàn một nửa', () => giay([13, 0], [13, 3])),
       rong: kb('Rồng K, Hổ A', 'Rồng thắng cách xa nhất', () => giay([13, 3], [14, 0])),
       suyt: kb('Suýt: Rồng Q, Hổ K', 'Rồng thua đúng 1 bậc', () => giay([12, 3], [13, 0])),
     },
     sicbo: {
-      boba: kb('Bộ ba 6', 'Ra 6-6-6: Tài, Xỉu, Chẵn, Lẻ đều thua, Bộ ba 6 x210', () => xx(6, 6, 6)),
-      tong4: kb('Tổng 4', 'Ra 1-1-2: cửa Tổng 4 x70', () => xx(1, 1, 2)),
+      boba: hu('Bộ ba 6', 'Ra 6-6-6: Tài, Xỉu, Chẵn, Lẻ đều thua, Bộ ba 6 x210', () => xx(6, 6, 6)),
+      tong4: hu('Tổng 4', 'Ra 1-1-2: cửa Tổng 4 x70', () => xx(1, 1, 2)),
       suyt: kb('Suýt: bộ ba 6 thiếu một viên', 'Ra 6-6-5: cửa bộ ba thua', () => xx(6, 6, 5)),
     },
     keno: {
-      trunghet: kb('Trúng hết', 'Mọi số bạn chọn đều ra', () => bong([...knPicks, ...khac()].slice(0, 10))),
+      trunghet: hu('Trúng hết', 'Mọi số bạn chọn đều ra', () => bong([...knPicks, ...khac()].slice(0, 10))),
       truothet: kb('Trượt hết', 'Không số nào bạn chọn ra', () => bong(khac().slice(0, 10))),
       suyt: kb('Suýt: trượt đúng một số', 'Mọi số bạn chọn đều ra, trừ một số. Vẫn trả theo bảng của số đã trúng', () => bong([...knPicks.slice(1), ...khac()].slice(0, 10))),
     },
