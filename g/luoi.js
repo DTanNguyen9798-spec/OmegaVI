@@ -6,16 +6,16 @@ const LU_GAP = 180; // ms giua hai vien
 const LU_AIR = 24; // so vien toi da dang bay
 // m: he so, len: chieu dai, spd: toc do, n: so con moi dan, max: toi da tren man, wt: do hay xuat hien
 const LU_FISH = [
-  { id: 'com', name: 'Cá cơm', m: 2, len: 54, spd: 70, n: 5, max: 12, wt: 26 },
-  { id: 'he', name: 'Cá hề', m: 3, len: 70, spd: 58, n: 3, max: 8, wt: 20 },
-  { id: 'buom', name: 'Cá bướm', m: 5, len: 76, spd: 50, n: 2, max: 6, wt: 16 },
-  { id: 'noc', name: 'Cá nóc', m: 8, len: 90, spd: 36, n: 1, max: 4, wt: 12 },
-  { id: 'duoi', name: 'Cá đuối', m: 12, len: 136, spd: 40, n: 1, max: 3, wt: 8 },
-  { id: 'rua', name: 'Rùa biển', m: 20, len: 132, spd: 28, n: 1, max: 2, wt: 7 },
-  { id: 'muc', name: 'Mực ống', m: 30, len: 140, spd: 46, n: 1, max: 2, wt: 5 },
-  { id: 'kiem', name: 'Cá kiếm', m: 45, len: 196, spd: 84, n: 1, max: 1, wt: 4 },
-  { id: 'map', name: 'Cá mập', m: 70, len: 250, spd: 34, n: 1, max: 1, wt: 2 },
-  { id: 'rong', name: 'Rồng biển', m: 150, len: 140, spd: 38, n: 1, max: 1, wt: 0 },
+  { id: 'com', name: 'Cá cơm', m: 2, len: 64, spd: 70, n: 5, max: 12, wt: 26 },
+  { id: 'he', name: 'Cá hề', m: 3, len: 86, spd: 58, n: 3, max: 8, wt: 20 },
+  { id: 'buom', name: 'Cá bướm', m: 5, len: 98, spd: 50, n: 2, max: 6, wt: 16 },
+  { id: 'noc', name: 'Cá nóc', m: 8, len: 106, spd: 36, n: 1, max: 4, wt: 12 },
+  { id: 'duoi', name: 'Cá đuối', m: 12, len: 170, spd: 40, n: 1, max: 3, wt: 8 },
+  { id: 'rua', name: 'Rùa biển', m: 20, len: 170, spd: 28, n: 1, max: 2, wt: 7 },
+  { id: 'muc', name: 'Mực ống', m: 30, len: 188, spd: 46, n: 1, max: 2, wt: 5 },
+  { id: 'kiem', name: 'Cá kiếm', m: 45, len: 246, spd: 84, n: 1, max: 1, wt: 4 },
+  { id: 'map', name: 'Cá mập', m: 70, len: 296, spd: 34, n: 1, max: 1, wt: 2 },
+  { id: 'rong', name: 'Rồng biển', m: 150, len: 150, spd: 38, n: 1, max: 1, wt: 0 },
 ];
 
 // ===== Toan va ke toan chip =====
@@ -236,26 +236,52 @@ function luImg(draw, k, x = 0, y = 0) {
 // Manh ca 3D (dung tu hinh ve o tren); chua tai xong thi tam dung hinh ve
 // Hinh 3D: moi loai mot dai khung boi (assets/generated/ca/lop). Chua tai xong thi ve hinh ve tay.
 const LU_CA = {};
-const LU_NHIP = { com: 2.2, he: 1.6, buom: 1.4, noc: 1.2, duoi: .8, rua: .7, muc: 1, kiem: 1.5, map: 1, rong: .9 }; // nhip quay moi giay
+const LU_NHIP = { com: 2.1, he: 1.35, buom: 1.1, noc: 1, duoi: .55, rua: .5, muc: .8, kiem: 1.2, map: .8, rong: .6 }; // nhip quay moi giay luc boi deu
+// [so khung, so cot, trai, tren, rong, cao]: vi tri khung quanh tam ca, don vi 1/100 chieu dai than. ghep.py in ra bang nay
+const LU_ANH = {
+  com: [24, 4, -59.38, -30.0, 109.38, 56.25],
+  he: [30, 5, -61.0, -40.0, 110.0, 72.5],
+  buom: [30, 5, -55.45, -52.27, 106.82, 95.45],
+  noc: [40, 5, -56.5, -43.5, 105.0, 82.5],
+  duoi: [40, 5, -75.37, -59.79, 122.11, 120.0],
+  rua: [40, 8, -61.36, -75.91, 120.45, 152.27],
+  muc: [40, 4, -73.6, -35.6, 142.0, 68.0],
+  kiem: [30, 5, -63.08, -48.62, 135.38, 89.23],
+  map: [40, 5, -73.06, -60.08, 132.83, 120.75],
+  rongdau: [40, 5, -77.47, -73.47, 141.05, 138.95],
+  rongthan: [1, 1, -200.0, -46.4, 366.67, 109.33],
+};
 function luTai() {
   if (typeof Image === 'undefined' || LU_CA.com) return;
-  for (const n of [...LU_FISH.map(f => f.id).filter(i => i !== 'rong'), 'rongdau', 'rongthan', 'rongduoi']) {
+  // duoi b: bong do, duoi q: hao quang
+  for (const n of [...Object.keys(LU_ANH).flatMap(i => [i, i + 'b']), 'mapq', 'kiemq', 'mucq', 'rongdauq']) {
     const i = new Image();
     i.src = `assets/generated/ca/lop/${n}.webp`;
     LU_CA[n] = i;
   }
+  for (const n of [1, 2, 3, 4]) luNen('sung' + n); // tai san de doi sung khong nhay hinh
 }
-const LU_NEN = {};
+const LU_NEN = {}; // nen va sung
 function luNen(n) {
   if (typeof Image === 'undefined') return null;
   if (!LU_NEN[n]) { const i = LU_NEN[n] = new Image(); i.onload = () => { if (lu && lu.W) lu.bg = luBackdrop(); }; i.src = `assets/generated/ca/lop/${n}.webp`; }
   return LU_NEN[n].naturalWidth ? LU_NEN[n] : null;
 }
 const luCa = id => { const i = LU_CA[id === 'rong' ? 'rongdau' : id]; return i?.naturalWidth ? i : null; };
-// ve khung k cua dai anh, canh o vuong canh D, tam tai (0,0)
-function luKhung(c, i, k, D) {
-  const h = i.naturalHeight, n = Math.round(i.naturalWidth / h);
-  c.drawImage(i, (Math.floor(k * n) % n) * h, 0, h, h, -D / 2, -D / 2, D, D);
+// Ve mot khung cua luoi anh. pha: 0..1 trong mot nhip quay; k: px moi don vi
+// uon: do cong than (moi don vi); than uon theo khuc cua bang cac lat doc xo nghieng noi lien nhau
+function luKhung(c, i, m, pha, k, uon = 0, chom = .7) {
+  const [n, cot, x, y, w, h] = m, q = Math.floor((pha % 1 + 1) % 1 * n) % n, sw = (i.naturalWidth || i.width) / cot, sh = (i.naturalHeight || i.height) / Math.ceil(n / cot);
+  const sx = q % cot * sw, sy = Math.floor(q / cot) * sh;
+  if (Math.abs(uon) * k < 6e-4) { // cong duoi 1px thi ve mot lan cho nhe
+    c.drawImage(i, sx, sy, sw, sh, x * k, y * k, w * k, h * k); return; }
+  const N = w * k > 260 ? 12 : w * k > 130 ? 8 : 5, b = w / N, lech = v => uon * v * v / 2;
+  for (let j = 0; j < N; j++) {
+    const a = x + j * b, d = lech(a), e = (lech(a + b) - d) / b, them = j < N - 1 ? chom / k : 0; // chom len lat sau de khong ho mach
+    c.save(); c.transform(1, e, 0, 1, 0, (d - e * a) * k);
+    c.drawImage(i, sx + j * sw / N, sy, (b + them) / w * sw, sh, a * k, y * k, (b + them) * k, h * k);
+    c.restore();
+  }
 }
 const luSprite = (id, k) => {
   const a = LU_ART[id];
@@ -269,7 +295,7 @@ function luThumb(f) {
   const ve = () => {
     const i = luCa(f.id);
     c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, 112, 80);
-    if (i) { c.translate(56, 40); luKhung(c, i, 0, f.id === 'rong' ? 118 : 140); return; }
+    if (i) { const m = LU_ANH[f.id === 'rong' ? 'rongdau' : f.id], k = Math.min(108 / m[4], 76 / m[5]); c.translate(56 - (m[2] + m[4] / 2) * k, 40 - (m[3] + m[5] / 2) * k); luKhung(c, i, m, 0, k); return; }
     c.setTransform(.7, 0, 0, .7, 58, 40);
     a.parts.forEach(p => {
       const one = () => { c.save(); c.translate(p.x, p.y); p.d(c); c.restore(); };
@@ -296,19 +322,20 @@ function luPos(f, u) {
   return [x * lu.W, y * lu.H + Math.sin(u * f.waves + f.ph) * f.amp * lu.s];
 }
 function luPath(f, dir, y0) {
-  const margin = .02 + f.sp.len * lu.s / lu.W * .5; // than rong keo sau dau nen chi can tinh dau
-  const y = () => rand(.07, .74);
-  f.p = [-margin, y0 ?? y(), rand(.2, .42), y(), rand(.58, .8), y(), 1 + margin, y()];
+  const margin = .02 + f.sp.len * lu.s / lu.W * .68; // than rong keo sau dau nen chi can tinh dau
+  const y = () => rand(.07, .78), giua = () => rand(-.08, .92);
+  f.p = [-margin, y0 ?? y(), rand(.2, .42), giua(), rand(.58, .8), giua(), 1 + margin, y()];
   if (dir < 0) for (let i = 0; i < 8; i += 2) f.p[i] = 1 - f.p[i];
   let L = 0, q = [f.p[0] * lu.W, f.p[1] * lu.H];
   for (let i = 1; i <= 12; i++) { const [x, y] = luBez(f.p, i / 12), n = [x * lu.W, y * lu.H]; L += Math.hypot(n[0] - q[0], n[1] - q[1]); q = n; }
   f.L = L;
+  if (f.sp.id === 'rong') f.waves = L / (64 * lu.s); // khuc luon cua rong dai chung mot than
 }
 function luSpawn(sp, u = 0) {
   const dir = Math.random() < .5 ? 1 : -1, n = sp.n > 1 ? sp.n - (Math.random() * 2 | 0) : 1;
   let base = null;
   for (let i = 0; i < n && lu.fish.length < lu.cap + 1; i++) {
-    const f = { sp, u: u - i * sp.len * .9 * lu.s / lu.W, ph: rand(0, 6), t: rand(0, 9), hit: 0, dead: 0, waves: rand(5, 11), amp: sp.id === 'rong' ? 26 : rand(4, 16), x: -999, y: -999, a: 0 };
+    const f = { sp, u: u - i * sp.len * .9 * lu.s / lu.W, ph: rand(0, 6), t: rand(0, 9), hit: 0, dead: 0, waves: rand(3, 6), amp: sp.id === 'rong' ? 42 : rand(4, 14), x: -999, y: -999, a: 0, pha: rand(0, 1), nhip: rand(.9, 1.12) };
     if (base) { f.p = base.p.map((v, j) => j % 2 ? v + (i % 2 ? 1 : -1) * Math.ceil(i / 2) * .028 : v); f.L = base.L; f.waves = base.waves; f.amp = base.amp; }
     else { luPath(f, dir); base = f; }
     f.rate = sp.spd * lu.s * (still() ? .8 : 1) / f.L;
@@ -317,10 +344,22 @@ function luSpawn(sp, u = 0) {
   }
   lu.fish.sort((a, b) => b.sp.len - a.sp.len); // ca to nam phia sau
 }
+// Huong lay theo day cung dai bang than nen doi huong em; hieu huong nua truoc va nua sau cho do cong than
 function luPlace(f) {
-  const a = luPos(f, f.u), b = luPos(f, f.u + .004);
-  f.x = a[0]; f.y = a[1]; f.a = Math.atan2(b[1] - a[1], b[0] - a[0]);
+  const s = lu.s, k = f.sp.len * s / 100, h = 45 * k / f.L, a = luPos(f, f.u), b = luPos(f, f.u + h), z = luPos(f, f.u - h);
+  f.x = a[0]; f.y = a[1]; f.a = Math.atan2(b[1] - z[1], b[0] - z[0]);
+  f.dai = Math.max(f.L * .4, Math.hypot(b[0] - z[0], b[1] - z[1]) / h / 2); // px moi don vi u, de boi deu toc do
+  let g = Math.atan2(b[1] - a[1], b[0] - a[0]) - Math.atan2(a[1] - z[1], a[0] - z[0]);
+  g = Math.atan2(Math.sin(g), Math.cos(g));
+  f.cong = luClamp(g / 45, -.011, .011);
+  if (f.sp.id !== 'rong') return;
+  // cac dot than rong cach deu nhau doc duong boi, tinh tu gay ve duoi
+  const m = LU_ANH.rongthan, b1 = m[4] / LU_DOT * k; let u = f.u - 12 * k / f.dai, p = luPos(f, u); f.than = [p];
+  for (let i = 0; i < LU_DOT; i++) {
+    const e = luPos(f, u - .003), d = Math.max(f.L * .2, Math.hypot(e[0] - p[0], e[1] - p[1]) / .003); u -= b1 / d; p = luPos(f, u); f.than.push(p);
+  }
 }
+const LU_DOT = 48;
 function luStock(dt) {
   const live = lu.fish.filter(f => !f.dead);
   if ((lu.bossIn -= dt) <= 0 && !live.some(f => f.sp.id === 'rong')) {
@@ -336,15 +375,13 @@ function luStock(dt) {
 function luTouch(f, x, y) {
   const s = lu.s;
   if (f.sp.id === 'rong') {
-    const gap = 30 * s / f.L;
-    for (let i = 0; i < 9; i++) {
-      const [px, py] = i ? luPos(f, f.u - i * gap) : [f.x, f.y];
-      if (Math.hypot(x - px, y - py) < (i ? 27 - i * 1.5 : 34) * s * f.sp.len / 112) return true;
-    }
+    const k = f.sp.len * s / 100;
+    if (Math.hypot(x - f.x, y - f.y) < 32 * k) return true;
+    for (let i = 0; i < LU_DOT; i += 3) if (Math.hypot(x - f.than[i][0], y - f.than[i][1]) < (25 - i * .38) * k) return true;
     return false;
   }
   const k = f.sp.len * s / 100, c = Math.cos(f.a), n = Math.sin(f.a), dx = x - f.x, dy = y - f.y;
-  const tall = { com: 20, he: 30, buom: 36, noc: 40, duoi: 42, rua: 36, muc: 26, kiem: 18, map: 25 }[f.sp.id];
+  const tall = { com: 15, he: 26, buom: 32, noc: 28, duoi: 42, rua: 40, muc: 18, kiem: 20, map: 25 }[f.sp.id];
   return ((dx * c + dy * n) / (48 * k + 4)) ** 2 + ((-dx * n + dy * c) / (tall * k + 4)) ** 2 <= 1;
 }
 
@@ -388,11 +425,15 @@ function luStep(dt) {
   luStock(dt);
   for (const f of lu.fish) {
     f.t += dt * (f.hit > 0 ? 3 : 1); f.hit -= dt;
+    // luc nhanh luc cham nhu ca that; duoi quay nhanh theo toc do
+    const da = f.hit > 0 ? .25 : 1 + .28 * Math.sin(f.t * .8 + f.ph);
+    f.v = (f.v ?? 1) + (da - (f.v ?? 1)) * Math.min(1, dt * 5);
+    f.pha = (f.pha || 0) + dt * (LU_NHIP[f.sp.id] || 1) * (f.nhip || 1) * (f.dead ? 2.5 : f.hit > 0 ? 1.8 : .45 + .55 * f.v);
     if (f.dead) { f.dead += dt; continue; }
-    f.u += f.rate * dt * (f.hit > 0 ? .25 : 1);
+    f.u += f.rate * dt * f.v * f.L / (f.dai || f.L);
     luPlace(f);
   }
-  lu.fish = lu.fish.filter(f => f.dead < .8 && f.u < (f.sp.id === 'rong' ? 1 + 270 * s / f.L : 1));
+  lu.fish = lu.fish.filter(f => f.dead < .8 && f.u < (f.sp.id === 'rong' ? 1 + 4 * f.sp.len * s / f.L : 1));
   let changed = false;
   lu.shots = lu.shots.filter(b => {
     b.age += dt;
@@ -421,8 +462,8 @@ function luStep(dt) {
   lu.coins = lu.coins.filter(c => {
     if ((c.t += dt) < 0) return true;
     if (c.t < .45) { c.vy += 600 * dt; c.x += c.vx * dt; c.y += c.vy * dt; }
-    else { const k = Math.min(1, dt * 9); c.x += (30 - c.x) * k; c.y += (10 - c.y) * k; }
-    return c.t < 1.2 && !(c.t > .5 && Math.hypot(c.x - 30, c.y - 10) < 16);
+    else { const k = Math.min(1, dt * 8), g = luGun(); c.x += (g.x - c.x) * k; c.y += (g.y - c.y) * k; if (c.t > .5 && Math.hypot(c.x - g.x, c.y - g.y) < 22) return false; }
+    return c.t < 1.3;
   });
   if (lu.note && (lu.note.t -= dt) <= 0) lu.note = null;
 }
@@ -441,8 +482,14 @@ function luBackdrop() {
     c.globalCompositeOperation = 'lighter';
     for (const [x, y, col] of [[0, .2, '#7a2cff'], [1, .35, '#c81e8c'], [0, .8, '#1e50ff'], [1, .85, '#14b450']]) {
       const g = c.createRadialGradient(x * W, y * H, 0, x * W, y * H, Math.max(W, H) * .45);
-      g.addColorStop(0, col + '66'); g.addColorStop(1, col + '00'); c.fillStyle = g; c.fillRect(0, 0, W, H);
+      g.addColorStop(0, col + '40'); g.addColorStop(1, col + '00'); c.fillStyle = g; c.fillRect(0, 0, W, H);
     }
+    // phu mot lop nuoc xanh de san ho lui ra sau, ca noi len truoc
+    c.globalCompositeOperation = 'source-over';
+    const nuoc = c.createLinearGradient(0, 0, 0, H);
+    nuoc.addColorStop(0, '#0a8cc022'); nuoc.addColorStop(.5, '#0a3c9040'); nuoc.addColorStop(1, '#0a2270a0'); c.fillStyle = nuoc; c.fillRect(0, 0, W, H);
+    const toi = c.createRadialGradient(W / 2, H * .42, Math.min(W, H) * .35, W / 2, H * .5, Math.hypot(W, H) * .6);
+    toi.addColorStop(0, '#04103800'); toi.addColorStop(1, '#041038a0'); c.fillStyle = toi; c.fillRect(0, 0, W, H);
     return e;
   }
   const sea = c.createLinearGradient(0, 0, 0, H);
@@ -490,39 +537,76 @@ function luWeeds(c, T) {
     c.beginPath(); c.moveTo(bx, by); c.bezierCurveTo(bx - sway, by - h * .35, bx + sway * 1.4, by - h * .65, bx + sway, by - h); c.stroke();
   });
 }
-// Ca 3D: nhin ngang thi lat trai phai va chi nghieng nhe; duoi, rua nhin tu tren nen xoay theo huong boi
+// Ca 3D: nhin ngang thi lat trai phai va nghieng theo duong boi; duoi, rua nhin tu tren nen xoay han theo huong boi
+// Ban nhuom do nho cua luoi anh, lam mot lan khi ca trung dan lan dau
+const LU_DO = {};
+function luDo(ten, img) {
+  if (LU_DO[ten]) return LU_DO[ten];
+  const e = document.createElement('canvas'); e.width = img.naturalWidth >> 1; e.height = img.naturalHeight >> 1;
+  const c = e.getContext('2d'); c.drawImage(img, 0, 0, e.width, e.height);
+  c.globalCompositeOperation = 'source-atop'; c.fillStyle = '#ff1a10c0'; c.fillRect(0, 0, e.width, e.height);
+  return LU_DO[ten] = e;
+}
+// Dan mot tam giac anh (u,v) len man hinh (x,y), noi rong nua px de khong ho mach
+function luTam(c, im, u0, v0, u1, v1, u2, v2, x0, y0, x1, y1, x2, y2, no = 1.6) {
+  const D = (u1 - u0) * (v2 - v0) - (u2 - u0) * (v1 - v0), A = ((x1 - x0) * (v2 - v0) - (x2 - x0) * (v1 - v0)) / D, B = ((y1 - y0) * (v2 - v0) - (y2 - y0) * (v1 - v0)) / D;
+  const C = ((x2 - x0) * (u1 - u0) - (x1 - x0) * (u2 - u0)) / D, E = ((y2 - y0) * (u1 - u0) - (y1 - y0) * (u2 - u0)) / D, gx = (x0 + x1 + x2) / 3, gy = (y0 + y1 + y2) / 3;
+  c.save(); c.beginPath();
+  for (const [x, y] of [[x0, y0], [x1, y1], [x2, y2]]) { const d = Math.hypot(x - gx, y - gy) || 1; c.lineTo(x + (x - gx) / d * no, y + (y - gy) / d * no); }
+  c.clip(); c.transform(A, B, C, E, x0 - A * u0 - C * v0, y0 - B * u0 - E * v0);
+  const l = Math.max(0, Math.min(u0, u1, u2) - 4), r = Math.min(im.naturalWidth, Math.max(u0, u1, u2) + 4);
+  c.drawImage(im, l, 0, r - l, im.naturalHeight, l, 0, r - l, im.naturalHeight); c.restore();
+}
+function luRongThan(c, f, k, gone, bong) {
+  const im = LU_CA[bong ? 'rongthanb' : 'rongthan'], m = LU_ANH.rongthan, P = f.than;
+  if (!im?.naturalWidth || !P) return;
+  if (bong) { c.save(); c.translate(13 * lu.s, 24 * lu.s); c.globalAlpha *= .4; }
+  else { c.save(); c.globalCompositeOperation = 'lighter'; c.lineCap = c.lineJoin = 'round'; c.strokeStyle = '#ff7a10';
+  const mo = c.globalAlpha;
+  for (let j = 0; j < 9; j++) {
+    const day = 84 - j * 6, a = .018 + j * .004;
+    c.globalAlpha = mo * a; c.lineWidth = day * k; c.beginPath(); P.forEach((p, i) => i < LU_DOT - 8 && (i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1]))); c.stroke();
+  }
+  c.restore(); }
+  // than uon theo luoi tam giac: moi dot mot cap duong ngang vuong goc voi duong boi nen lung, chan khong bi xe
+  const lat = (Math.cos(f.a) < 0 ? -1 : 1) * (1 - gone) * k, buoc = bong ? 4 : 1, H = im.naturalHeight, N = LU_DOT / buoc, sw = im.naturalWidth / N;
+  const ngang = i => {
+    const p = P[Math.max(0, i - 2)], q = P[Math.min(LU_DOT, i + 2)], d = Math.hypot(p[0] - q[0], p[1] - q[1]) || 1, x = (q[1] - p[1]) / d * lat, y = (p[0] - q[0]) / d * lat, o = P[i];
+    return [o[0] + x * m[3], o[1] + y * m[3], o[0] + x * (m[3] + m[5]), o[1] + y * (m[3] + m[5])];
+  };
+  for (let j = 0; j < N; j++) { // tu duoi len gay
+    const a = ngang(LU_DOT - j * buoc), b = ngang(LU_DOT - (j + 1) * buoc), u = j * sw;
+    luTam(c, im, u, 0, u + sw, 0, u, H, a[0], a[1], b[0], b[1], a[2], a[3], bong ? .3 : 1.6);
+    luTam(c, im, u + sw, H, u, H, u + sw, 0, b[2], b[3], a[2], a[3], b[0], b[1], bong ? .3 : 1.6);
+  }
+  if (bong) c.restore();
+}
 function luFish3d(c, f, img) {
-  const sp = f.sp, k = sp.len * lu.s / 100, D = 156 * k, gone = f.dead / .8;
-  const nhip = f.t * LU_NHIP[sp.id] * (f.dead ? 3 : 1) + f.ph / 6;
+  const sp = f.sp, k = sp.len * lu.s / 100, gone = f.dead / .8, rong = sp.id === 'rong', ten = rong ? 'rongdau' : sp.id, m = LU_ANH[ten];
   c.save();
   if (gone) c.globalAlpha = gone < .5 ? 1 : 2 - gone * 2;
-  if (sp.id === 'rong') {
-    const gap = 30 * lu.s / f.L;
-    for (let i = 9; i; i--) {
-      const u = f.u - i * gap, [x, y] = luPos(f, u), [nx, ny] = luPos(f, u + .004), sc = 1 - i * .055;
-      const im = LU_CA[i === 9 ? 'rongduoi' : 'rongthan'];
-      if (!im.naturalWidth) continue;
-      c.save(); c.translate(x, y); c.rotate(Math.atan2(ny - y, nx - x)); c.scale(sc, (Math.cos(f.a) < 0 ? -sc : sc) * (1 - gone)); luKhung(c, im, 0, D); c.restore();
-    }
-  }
+  if (rong) { luRongThan(c, f, k, gone, true); luRongThan(c, f, k, gone); }
   c.translate(f.x, f.y);
-  const shake = f.hit > 0 || f.dead ? Math.sin(f.t * 30) * .16 : 0, spin = shake + gone * gone * 5;
+  const spin = (f.hit > 0 && !f.dead ? Math.sin(f.t * 14) * .07 * Math.min(1, f.hit * 5) : 0) + gone * gone * 4, trai = Math.cos(f.a) < 0;
+  let uon = f.cong || 0;
   if (sp.id === 'duoi' || sp.id === 'rua') c.rotate(f.a + spin);
   else {
-    if (Math.cos(f.a) < 0) c.scale(-1, 1);
-    c.rotate((sp.id === 'rong' ? Math.atan2(Math.sin(f.a), Math.abs(Math.cos(f.a))) : luClamp(Math.sin(f.a), -.5, .5)) + spin);
+    if (trai) { c.scale(-1, 1); uon = -uon; }
+    const g = Math.atan2(Math.sin(f.a), Math.abs(Math.cos(f.a)));
+    c.rotate((rong ? g * .8 : .8 * Math.tanh(g / .8)) + spin);
   }
-  const pulse = 1 - gone * .55, lac = still() ? 0 : Math.sin(f.t * LU_NHIP[sp.id] * 6.28 + f.ph);
-  c.translate(0, lac * 3 * k); c.rotate(lac * .07); c.scale(pulse, pulse);
-  if (sp.m >= 30) { // ca lon co hao quang vang
-    const g = c.createRadialGradient(0, 0, 0, 0, 0, 62 * k);
-    g.addColorStop(0, '#ffd23a66'); g.addColorStop(1, '#ffd23a00');
-    c.save(); c.globalCompositeOperation = 'lighter'; c.scale(1, .65); c.fillStyle = g; c.fillRect(-70 * k, -70 * k, 140 * k, 140 * k); c.restore();
+  const co = 1 - gone * .55; c.scale(co, co);
+  if (rong) uon = 0; else if (sp.id === 'muc') uon *= .5;
+  const bong = LU_CA[ten + 'b'], q = LU_CA[ten + 'q'];
+  if (bong?.naturalWidth) { // bong do lech xuong duoi ben phai man hinh, doi nguoc ve truc cua ca
+    const M = c.getTransform(), a = c.globalAlpha, h = (10 + sp.len * .09) * lu.s * lu.d;
+    c.globalAlpha = a * .42; c.setTransform(M.a, M.b, M.c, M.d, M.e + h * .55, M.f + h); luKhung(c, bong, m, f.pha, k, 0); c.setTransform(M); c.globalAlpha = a;
   }
-  luKhung(c, img, nhip, D);
-  if (f.hit > .15) { c.globalCompositeOperation = 'lighter'; c.globalAlpha = .3; luKhung(c, img, nhip, D); }
+  if (q?.naturalWidth) { const a = c.globalAlpha; c.globalAlpha = a * (.8 + .2 * Math.sin(f.t * 3)); luKhung(c, q, m, f.pha, k, uon, .15); c.globalAlpha = a; }
+  luKhung(c, img, m, f.pha, k, uon);
+  if (f.hit > .15 || f.dead && f.dead < .2) { const i = luDo(ten, img); c.globalAlpha *= .6; luKhung(c, i, m, f.pha, k, uon); }
   c.restore();
-  if (sp.m >= 30 && !f.dead) luText(c, `x${sp.m}`, f.x, f.y - 40 * k - 6, 13 + sp.m / 30, '#ffe27a');
+  if (sp.m >= 30 && !f.dead) luText(c, `x${sp.m}`, f.x, f.y - (rong ? 78 : 48) * k - 4, 14 + sp.m / 30, '#ffe27a');
 }
 function luFishDraw(c, f) {
   const anh = luCa(f.sp.id);
@@ -576,7 +660,7 @@ function luCannon(c) {
   c.save(); c.translate(g.x, g.y);
   luO(c, 0, 16 * s, 46 * s, 14 * s, '#12002e66');
   if (anh) {
-    const D = 170 * s;
+    const D = [150, 168, 190, 216][Math.max(0, LU_BETS.indexOf(luBet))] * s;
     c.save(); c.rotate(lu.ang + Math.PI / 2); c.translate(0, lu.kick * 8 * s); c.drawImage(anh, -D / 2, -D / 2, D, D); c.restore();
     luText(c, String(luBet), 0, 20 * s, 15 * s, '#fff'); c.restore(); return;
   }
@@ -621,9 +705,10 @@ function luDraw() {
   for (const b of lu.shots) {
     const a = Math.atan2(b.vy, b.vx);
     c.save(); c.translate(b.x, b.y); c.rotate(a); c.scale(s, s);
-    luP(c, 'M-4-4L-30 0-4 4Z', '#ffffff66', 0);
-    c.strokeStyle = '#fff4dc'; c.lineWidth = 1.8; luNet(c, 0, 0, 9, T * 9);
-    luO(c, 0, 0, 3.5, 3.5, '#ffd23e', 1.5);
+    const mau = { 1: '#2fd0ff', 5: '#3dff8a', 10: '#ffb400', 50: '#ff3d6a' }[b.bet] || '#fff', co = { 1: 1, 5: 1.15, 10: 1.35, 50: 1.65 }[b.bet] || 1;
+    c.scale(co, co); c.globalCompositeOperation = 'lighter';
+    luP(c, 'M4-7Q-22-7-46 0-22 7 4 7 12 4 12 0 12-4 4-7Z', mau + '55', 0); luP(c, 'M4-4Q-16-4-32 0-16 4 4 4 9 2 9 0 9-2 4-4Z', mau, 0); luO(c, 3, 0, 5, 2.6, '#ffffff');
+    c.globalCompositeOperation = 'source-over';
     c.restore();
   }
   luCannon(c);
