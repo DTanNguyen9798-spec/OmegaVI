@@ -1,7 +1,7 @@
 // Phan quan tri mo rong cua may chu: so chip, chinh va chuyen chip, ti le tra, tai khoan may, doi thuong, quang cao, bao cao.
 // server.js goi gan() mot lan. Co so du lieu cu chi duoc THEM bang va cot, khong sua hay xoa dong nao.
 // So du nguoi that do trinh duyet gui len (PUT /api/save), nen so nay chi dang tin toi muc do; phan khong giai thich duoc hien thanh "lech".
-const crypto = require('node:crypto'), { moLuong } = require('./maychoi.js');
+const crypto = require('node:crypto'), { moLuong } = require('./maychoi.js'), BC = require('./baocao-tinh.js');
 const KHONG_CHINH = ['xidach', 'tienlen', 'phom'], MUC = { min: 85, max: 99, buoc: .5 };
 const NGUON = { dau: 'Số dư lúc mở sổ', qua: 'Quà sự kiện', ma: 'Mã quà', diemdanh: 'Điểm danh', vongquay: 'Vòng quay', doidiem: 'Đổi điểm lấy chip', quantri: 'Quản trị cộng trừ', chuyen: 'Chuyển giữa tài khoản', doithuong: 'Đổi thưởng', capmay: 'Cấp cho máy', lech: 'Lệch đã xác nhận', dev: 'Công cụ Dev', xoa: 'Xóa tài khoản chưa chơi' };
 const KHUNG = { vang: 'Khung vàng', ngoc: 'Khung ngọc', lua: 'Khung lửa', bang: 'Khung băng', sen: 'Khung sen', saobang: 'Khung sao băng' };
@@ -47,6 +47,8 @@ function gan({ store, laDev, Err, GAMES, blank, day, cfg, setCfg, lim, reason, g
   const ghiSql = (pid, loai, ng, dv, so) => `INSERT INTO nguon_nguoi SELECT ${pid}, ${NAY}, ${ng}, '${dv}', max(0, x), max(0, -x) FROM (SELECT ${so} x) WHERE x <> 0 ON CONFLICT DO UPDATE SET vao = vao + excluded.vao, ra = ra + excluded.ra;
       INSERT INTO nguon_ngay SELECT ${NAY}, ${loai}, ${ng}, '${dv}', max(0, x), max(0, -x) FROM (SELECT ${so} x) WHERE x <> 0 ON CONFLICT DO UPDATE SET vao = vao + excluded.vao, ra = ra + excluded.ra;
       UPDATE so_du SET so_${dv} = so_${dv} + (${so}) WHERE pid = ${pid};`;
+  // Theo gio: moi thay doi cua tro_ngay (luu vi, ban Live, may) cong vao gio dang chay. Chi co so tu khi co bang nay
+  const ghiGio = (d, t, v) => `INSERT INTO tro_gio VALUES(NEW.day, CAST(strftime('%H', 'now', 'localtime') AS INTEGER), NEW.loai, ${d}, ${t}, ${v}) ON CONFLICT DO UPDATE SET dat = dat + excluded.dat, tra = tra + excluded.tra, van = van + excluded.van;`;
   tx(() => {
     if (!q("SELECT 1 FROM pragma_table_info('players') WHERE name = 'loai'").get()) db.exec("ALTER TABLE players ADD COLUMN loai TEXT NOT NULL DEFAULT 'nguoi'");
     db.exec(`CREATE INDEX IF NOT EXISTS players_seen ON players(seen DESC, id DESC);
@@ -57,6 +59,10 @@ function gan({ store, laDev, Err, GAMES, blank, day, cfg, setCfg, lim, reason, g
     CREATE TABLE IF NOT EXISTS tro_nguoi(pid INTEGER NOT NULL, day TEXT NOT NULL, tro TEXT NOT NULL, dat INTEGER NOT NULL, tra INTEGER NOT NULL, van INTEGER NOT NULL, PRIMARY KEY(pid, day, tro)) WITHOUT ROWID;
     CREATE INDEX IF NOT EXISTS tro_nguoi_day ON tro_nguoi(day, pid);
     CREATE TABLE IF NOT EXISTS tro_ngay(day TEXT NOT NULL, loai TEXT NOT NULL, tro TEXT NOT NULL, dat INTEGER NOT NULL, tra INTEGER NOT NULL, van INTEGER NOT NULL, PRIMARY KEY(day, loai, tro)) WITHOUT ROWID;
+    CREATE TABLE IF NOT EXISTS tro_gio(day TEXT NOT NULL, gio INTEGER NOT NULL, loai TEXT NOT NULL, dat INTEGER NOT NULL, tra INTEGER NOT NULL, van INTEGER NOT NULL, PRIMARY KEY(day, gio, loai)) WITHOUT ROWID;
+    CREATE TABLE IF NOT EXISTS chi_phi(id INTEGER PRIMARY KEY AUTOINCREMENT, day TEXT NOT NULL, ten TEXT NOT NULL, tien INTEGER NOT NULL, thang INTEGER NOT NULL, at INTEGER NOT NULL, ai TEXT NOT NULL);
+    CREATE TRIGGER IF NOT EXISTS tro_gio_them AFTER INSERT ON tro_ngay BEGIN ${ghiGio('NEW.dat', 'NEW.tra', 'NEW.van')} END;
+    CREATE TRIGGER IF NOT EXISTS tro_gio_doi AFTER UPDATE ON tro_ngay BEGIN ${ghiGio('NEW.dat - OLD.dat', 'NEW.tra - OLD.tra', 'NEW.van - OLD.van')} END;
     CREATE TABLE IF NOT EXISTS lenh(key TEXT PRIMARY KEY, at INTEGER NOT NULL, ai TEXT NOT NULL, nd TEXT NOT NULL, kq TEXT NOT NULL);
     CREATE TABLE IF NOT EXISTS so_chinh(id INTEGER PRIMARY KEY AUTOINCREMENT, at INTEGER NOT NULL, ai TEXT NOT NULL, pid INTEGER NOT NULL, viec TEXT NOT NULL, dv TEXT NOT NULL, so INTEGER NOT NULL, truoc INTEGER NOT NULL, sau INTEGER NOT NULL, lydo TEXT NOT NULL, kia INTEGER, key TEXT);
     CREATE INDEX IF NOT EXISTS so_chinh_pid ON so_chinh(pid, id);
@@ -267,6 +273,29 @@ function gan({ store, laDev, Err, GAMES, blank, day, cfg, setCfg, lim, reason, g
   const bcNguoi = (tu, den, loai, n, tuDong) => q(`SELECT p.id, p.name, p.loai, s.chip, t.dat, t.tra, t.van, COALESCE((SELECT TOTAL(vao) FROM nguon_nguoi g WHERE g.pid = p.id AND g.dv = 'chip' AND g.nguon <> 'dau' AND g.day BETWEEN ?1 AND ?2), 0) nhan
     FROM (SELECT pid, TOTAL(dat) dat, TOTAL(tra) tra, TOTAL(van) van FROM tro_nguoi WHERE day BETWEEN ?1 AND ?2 GROUP BY pid) t JOIN players p ON p.id = t.pid JOIN so_du s ON s.pid = t.pid WHERE p.loai = ?3 ORDER BY t.dat - t.tra DESC, p.id LIMIT ?4 OFFSET ?5`).all(tu, den, loai, n, tuDong);
   const bcQc = (tu, den) => { qcDon(); return q('SELECT x.id, x.ten, x.vitri, x.cach, x.gia, x.bat, TOTAL(n.hien) hien, TOTAL(n.bam) bam, TOTAL(n.tien) tien FROM qc_ngay n JOIN qc x ON x.id = n.qc WHERE n.day BETWEEN ? AND ? GROUP BY x.id ORDER BY tien DESC, x.id').all(tu, den); };
+  // Du lieu cho trang Bao cao (admin-bc.js): ky dang xem va ky truoc cung so ngay. Phep tinh o baocao-tinh.js
+  async function bcDayDu(c) {
+    const [tu, den] = khoang(c), loai = c.query.get('loai') === 'may' ? 'may' : 'nguoi';
+    if (BC.soNgay(tu, den) > 366) bad('Chọn khoảng tối đa 366 ngày.');
+    const [tu2, den2] = BC.kyTruoc(tu, den), ngay = new Map(), mot = day => { let x = ngay.get(day); if (!x) ngay.set(day, x = { day, dat: 0, tra: 0, van: 0, choi: 0, moi: 0 }); return x; };
+    for (const x of q('SELECT day, TOTAL(dat) dat, TOTAL(tra) tra, TOTAL(van) van FROM tro_ngay WHERE loai = ? AND day BETWEEN ? AND ? GROUP BY day').all(loai, tu2, den)) Object.assign(mot(x.day), x);
+    for (const x of q('SELECT t.day, COUNT(DISTINCT t.pid) n FROM tro_nguoi t JOIN players p ON p.id = t.pid WHERE p.loai = ? AND t.day BETWEEN ? AND ? GROUP BY t.day').all(loai, tu2, den)) mot(x.day).choi = x.n;
+    for (const x of q("SELECT date(created / 1000, 'unixepoch', 'localtime') day, COUNT(*) n FROM players WHERE loai = ? GROUP BY 1 HAVING day BETWEEN ? AND ?").all(loai, tu2, den)) mot(x.day).moi = x.n;
+    const choi = [[tu, den], [tu2, den2]].map(([a, b]) => q('SELECT COUNT(DISTINCT t.pid) n FROM tro_nguoi t JOIN players p ON p.id = t.pid WHERE p.loai = ? AND t.day BETWEEN ? AND ?').get(loai, a, b).n);
+    const nguoiTro = Object.fromEntries(q('SELECT t.tro, COUNT(DISTINCT t.pid) n FROM tro_nguoi t JOIN players p ON p.id = t.pid WHERE p.loai = ? AND t.day BETWEEN ? AND ? GROUP BY t.tro').all(loai, tu, den).map(x => [x.tro, x.n]));
+    const dau = xep => q(`SELECT p.id, p.name, TOTAL(t.dat) dat, TOTAL(t.tra) tra, TOTAL(t.van) van FROM tro_nguoi t JOIN players p ON p.id = t.pid WHERE p.loai = ? AND t.day BETWEEN ? AND ? GROUP BY p.id HAVING ${xep} > 0 ORDER BY ${xep} DESC, p.id LIMIT 10`).all(loai, tu, den);
+    qcDon();
+    const t = cfg().tile || {}, md = await luong.goi('bang', { tile: {} });
+    return {
+      mayChu: true, tu, den, tu2, den2, loai, ngay: [...ngay.values()], choi,
+      tro: bcTro(tu, den).filter(x => x.loai === loai).map(({ loai: _, ...x }) => ({ ...x, nguoi: nguoiTro[x.tro] || 0 })),
+      gio: q('SELECT gio, TOTAL(dat) dat, TOTAL(tra) tra, TOTAL(van) van FROM tro_gio WHERE loai = ? AND day BETWEEN ? AND ? GROUP BY gio ORDER BY gio').all(loai, tu, den),
+      thang: dau('TOTAL(t.tra) - TOTAL(t.dat)'), thua: dau('TOTAL(t.dat) - TOTAL(t.tra)'),
+      qc: q('SELECT n.day, x.id, x.ten, n.hien, n.bam, n.tien FROM qc_ngay n JOIN qc x ON x.id = n.qc WHERE n.day BETWEEN ? AND ? ORDER BY n.day, x.id').all(tu2, den),
+      phi: q('SELECT id, day, ten, tien, thang FROM chi_phi ORDER BY day DESC, id DESC').all(),
+      muc: t, macdinh: md.bang,
+    };
+  }
   const LOAI = { nguoi: 'Người thật', may: 'Máy' };
   const o = v => { let s = String(v ?? ''); if (typeof v === 'string' && /^[=+\-@\t\r]/.test(s)) s = "'" + s; return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
   const CSV = {
@@ -461,6 +490,24 @@ function gan({ store, laDev, Err, GAMES, blank, day, cfg, setCfg, lim, reason, g
     }),
 
     // ----- Bao cao -----
+    'GET /api/admin/qt/bc': admin(bcDayDu),
+    // Chi phi chu du an tu nhap (dong), chi dung de tinh lai lo tien that
+    'POST /api/admin/qt/phi': admin(c => {
+      const { day: d, ten, tien, thang } = c.body, n = typeof ten === 'string' ? ten.trim() : '';
+      if (typeof d !== 'string' || !/^\d{4}-\d\d-\d\d$/.test(d) || isNaN(Date.parse(d))) bad('Ngày không hợp lệ.');
+      if (n.length < 2 || n.length > 60) bad('Tên khoản chi từ 2 đến 60 ký tự.');
+      if (!Number.isSafeInteger(tien) || tien < 1 || tien > 1e10) bad('Số tiền là số đồng nguyên, từ 1 đến 10 tỷ.');
+      if (typeof thang !== 'boolean') bad('Dữ liệu không hợp lệ');
+      return motLan(c, 'phi', [d, n, tien, thang], (key, ai) => {
+        if (q('SELECT COUNT(*) n FROM chi_phi').get().n >= 5000) bad('Đã có quá nhiều khoản chi.');
+        q('INSERT INTO chi_phi(day, ten, tien, thang, at, ai) VALUES(?, ?, ?, ?, ?, ?)').run(d, n, tien, +thang, Date.now(), ai);
+        audit(ai, 'Thêm chi phí', `${n}: ${vi(tien)} đồng, ${d}${thang ? ', chia đều cả tháng' : ''}`); return {};
+      });
+    }),
+    'POST /api/admin/qt/phi/xoa': admin(c => {
+      const x = Number.isSafeInteger(c.body.id) && q('SELECT * FROM chi_phi WHERE id = ?').get(c.body.id); if (!x) throw new Err(404, 'Không có khoản chi này');
+      q('DELETE FROM chi_phi WHERE id = ?').run(x.id); audit(c.admin.name, 'Xóa chi phí', `${x.ten}: ${vi(x.tien)} đồng, ${x.day}`); return {};
+    }),
     'GET /api/admin/qt/baocao': admin(c => { const [tu, den] = khoang(c); return { tu, den, tong: tongHop(), nguon: bcNguon(tu, den).map(x => ({ ...x, ten: NGUON[x.nguon] ?? x.nguon })), tro: bcTro(tu, den), ngay: bcNgay(tu, den), qc: bcQc(tu, den) }; }),
     'GET /api/admin/qt/baocao/nguoi': admin(c => { const [tu, den] = khoang(c), t = Math.max(0, Math.min(1e5, parseInt(c.query.get('trang')) || 0)), l = bcNguoi(tu, den, c.query.get('loai') === 'may' ? 'may' : 'nguoi', 31, t * 30); return { more: l.length > 30, list: l.slice(0, 30) }; }),
     'GET /api/admin/qt/baocao/csv': admin(c => {
