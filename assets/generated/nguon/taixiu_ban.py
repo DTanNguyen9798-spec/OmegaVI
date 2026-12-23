@@ -283,5 +283,6 @@ def the_cua(ten, son_mau, kl_mau, nham):
 VIEC = {**{f'mat{i}': (lambda i=i: mat_xx(i)) for i in range(1, 7)}, 'dia': dia, 'bat': bat,
         'cuatai': lambda: the_cua('cuatai', (.075, .003, .006), (.70, .43, .15), .28),
         'cuaxiu': lambda: the_cua('cuaxiu', (.004, .012, .028), (.58, .62, .68), .24)}
-for ten in (sys.argv[1].split(',') if len(sys.argv) > 1 else VIEC):
-    VIEC[ten]()
+if __name__ == '__main__':
+    for ten in (sys.argv[1].split(',') if len(sys.argv) > 1 else VIEC):
+        VIEC[ten]()
