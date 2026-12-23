@@ -245,10 +245,10 @@ function ssKhoi(c, x, y, canh, rx, ry, rz, mat) {
 const SS_MBC = {};
 function ssMatBc(ten) {
   if (SS_MBC[ten]) return SS_MBC[ten];
-  const i = ssImg('trong/bc' + ten);
+  const i = ssImg('baucua/mat' + ten);
   if (!i) return null;
   const e = document.createElement('canvas'); e.width = e.height = 128;
-  const c = e.getContext('2d'); c.fillStyle = '#f7ecd4'; c.fillRect(0, 0, 128, 128); c.strokeStyle = '#b8862a'; c.lineWidth = 6; c.strokeRect(9, 9, 110, 110); c.drawImage(i, 12, 12, 104, 104);
+  const c = e.getContext('2d'); c.drawImage(i, 0, 0, 128, 128);
   return SS_MBC[ten] = e;
 }
 const ssMatXx = () => [1, 6, 2, 5, 3, 4].map(n => ssImg('taixiu/mat' + n));

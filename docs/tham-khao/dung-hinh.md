@@ -93,3 +93,70 @@ Commit `92aaa94` (gộp nhánh chính ở `5e5fd84`), đã push `claude/dung-hin
 - Không đổi tỉ lệ, luật, số dư, trả chip (`mini.js` giữ nguyên).
 - `node --test` trừ `live.test.js`: 224 đạt, 5 trượt, y hệt bản trước khi sửa.
 - Còn thiếu: Cược lại, Gấp đôi (đụng tập cược, chưa làm); nặn (B); lịch sử, bảng cầu (B); biển thắng lớn riêng (C), hũ (C); bàn Live và ô sảnh vẫn hình cũ; màn dọc 390x844 còn cuộn 3 px; chưa thử trên điện thoại thật.
+
+## Bầu Cua: hình cỡ nhỏ và xúc xắc (viet-script, 23/12/2026)
+
+Chưa commit, chưa ghép game, chưa dựng bản đầy đủ. Ảnh thử: `D:\Code\OMEGAVI-thamkhao\thu-dung\bau-cua\` (xem `tong-hop.png` trước; có hàng thử 90, 54, 36, 24 px).
+
+Giữ nguyên của repo: sáu con vật lớn trong ô cược (`trong/lop/bc*.webp`, script `baucua_that.py`) đã tả thực và đạt, không dựng lại. Điểm 3 của Bầu Cua trong `docs/danh-gia-giao-dien.md` là chấm bộ mặt cười cũ, không còn đúng với sáu hình này.
+
+Chỗ yếu đã làm: hình lớn thu xuống mặt xúc xắc thì nai chìm vào nền ngà, cua và tôm cùng đỏ; mắt cua lớn rời khỏi cuống; xúc xắc ở ô sảnh (`baucua/lop/x1..x3`) vẫn là mặt cười.
+
+Script mới trong `D:\Code\OMEGAVI-dung\assets\generated\nguon\`:
+
+- `baucua_xx.py` (chạy độc lập): con vật pháp lam, men màu trong chỉ vàng. `<con>` là `nai bau ga ca cua tom`.
+  - `mat_<con>`: mặt xúc xắc ngà, 512 px, nén còn 256.
+  - `con_<con>`: riêng con vật nền trong, 384 px, nén còn 192, cho lịch sử, thống kê, nhãn x2 x3.
+  - `nam1`, `nam2`, `nam3`: viên nằm nghiêng thấy ba mặt, 384 px, cho ô sảnh.
+- `baucua_cua.py`: con cua lớn như cũ, chỉ nối lại mắt (nạp `baucua_that.py`, không sửa tệp đó). Ra `cua.png`, nén 288 px thay `trong/lop/bccua.webp`.
+
+Lệnh (PowerShell, T là thư mục tạm, để đường dẫn đầy đủ):
+
+```
+$env:LUONG='8'; $env:NHANH='1'; $env:PYTHONUTF8='1'
+D:\Code\OMEGAVI-bl\Scripts\python.exe D:\Code\OMEGAVI-dung\assets\generated\nguon\baucua_xx.py T het
+D:\Code\OMEGAVI-bl\Scripts\python.exe D:\Code\OMEGAVI-dung\assets\generated\nguon\baucua_cua.py T 576
+```
+
+`NHANH=.5` dựng nhỏ để thử: khoảng 35 đến 40 giây mỗi hình khi máy đang chạy việc khác. Bản `NHANH=1` chưa đo.
+
+Cần giữ khi dựng hàng loạt:
+
+- Màu từng con: nai nâu sừng hổ phách, bầu xanh ngọc đai đỏ, gà hổ phách đuôi lục, cá lam, cua đỏ, tôm cam. Không tăng độ rực bằng `quayxuat.py`, cua và tôm sẽ gần nhau lại.
+- Không vẽ đường ngang trên mai cua: bản thử đầu nhìn thành miệng cười.
+- Ghép mặt xúc xắc theo cách của Tài Xỉu trong `g/taixiu.css`: ảnh nền cho `.cube i`, ẩn svg. Hiện `bcCube` (`fx.js`) chưa ghi con nào ở mặt nào, cần thêm `data-n` hoặc tương đương. Nền ngà cùng tông với `taixiu/lop/mat*.webp`, dùng chung `--loi:#cbbc9b`.
+- Bản mờ và bản sáng làm bằng CSS trên `con_*` (`opacity`, `brightness`, `drop-shadow`), không dựng thêm ảnh.
+- Lăn xúc xắc do khối `.cube` CSS xoay sáu mặt này, không cần khung lăn riêng.
+- `nam1..3` có khung riêng, chưa khớp vị trí `x1..x3` (640x640) của ô sảnh: cần đặt lại vị trí trong `g/anh.js` hoặc ghép lên khung 640.
+
+Chưa đạt, chưa làm: chỉ vàng của nai hơi chìm trên nền rất tối ở cỡ 22 px, nên dùng từ 32 px; mặt bên của `nam1`, `nam2` xiên nhiều nên cá và tôm khó đọc; nền sảnh, quả bầu nhựa ở sảnh, khung, đĩa, bát của Bầu Cua chưa đụng tới; chưa xem trong game thật.
+
+## Bắn cá: bốn con giá trị cao ghép vào game (dung-hinh, 23/12/2026)
+
+Commit `0f6dcbd`, gộp nhánh chính ở `cb1da7a`, đã push `claude/dung-hinh-local`.
+
+- Xong: dựng đủ khung bằng `baicat.py` và thay hình: cá đuối ó (`ca/lop/duoi`), đồi mồi (`ca/lop/rua`), mực ống (`ca/lop/muc`) trong Mẻ Lưới Đầy; ghẹ xanh (`longcung/lop/cua`) trong Long Cung. Có dải bóng đổ `b`, mực có quầng xanh `q`. Dựng và ghép lại bằng `assets/generated/nguon/baicat.sh <thư mục tạm>` (phải chạy lại nếu `xuatca.sh`/`lamca.sh` đè lên bốn hình này).
+- `g/luoi.js`: cập nhật `LU_ANH`; bốn con tắt uốn thân thêm của game (mực vẫn uốn nhẹ, xoay theo hướng bơi). Cua giáp giữ vùng trúng đạn như cũ (`cao: 40`). Không đổi hệ số, tỉ lệ, số dư.
+- `node --test` trừ `live.test.js`: sau khi gộp nhánh chính 229 đạt, 5 mục trượt (trước khi gộp 224 đạt, 5 trượt, đúng số đã ghi ở các mục trên); không mục nào thuộc bắn cá.
+- Ảnh thử `thu-dung\jackpot-fishing\game-*.png`.
+- Còn thiếu: `cuadong` (Cua đồng, Miền Tây) chưa thay vì ghẹ xanh là con biển, cần một con cua đồng riêng; trên nền tối Long Cung ghẹ hơi chìm; bóng đổ trên nền tối khó thấy; cá ông, mực lá khổng lồ (trùm nhìn từ trên) chưa dựng; chưa thử trên điện thoại thật.
+
+## Bầu Cua: dựng bản đầy đủ và ghép game (dung-hinh, 23/12/2026)
+
+Commit `b6f93b8` (gộp nhánh chính ở `cadc5c3`), đã push `claude/dung-hinh-local`.
+
+- Xong: xúc xắc ngà pháp lam (`baucua/lop/mat*`), cua lớn nối lại mắt, đĩa và bát dùng lại của Tài Xỉu, ô sảnh dùng xúc xắc mới và quả bầu tả thực, tỉ lệ x1 · x2 · x3 trong ô, ô trúng có viền lửa và nhãn số viên, chip ở cửa đã đặt, nút Cược lại và Gấp đôi, luật ghi "Hoàn trả trung bình khoảng 92,1%" (199/216; khi quản trị đổi mức thì dòng của `g/tile.js` thay). Ghép `g/baucua.js`, `g/baucua.css`; nén hình `nguon/baucua_xuat.py`. Ảnh thử `thu-dung\bau-cua\game\`.
+- Nút Lắc: nằm trong màn ở 1280x720, 1280x600, 1366x650, 390x844, 360x640, 844x390.
+- Không đổi luật, tỉ lệ, số dư, trả chip. Cược lại và Gấp đôi chỉ xếp cửa đặt trước khi lắc.
+- `node --test` trừ `live.test.js`: 233 đạt, 5 trượt (4 trượt sẵn, thêm 1 mục Casino Live trong `quantri.test.js` chập chờn theo giờ, trượt cả trên bản gốc).
+- Có sửa 2 dòng `ssMatBc` trong `g/sanhsong.js` (cloud cũng đang sửa tệp này).
+- Còn thiếu: lịch sử và thống kê ván (B), nặn (B), biển thắng lớn riêng (C), hũ (C), máy trạng thái ở máy chủ (A trong đặc tả, chưa làm vì đụng phần tiền); 844x390 còn cuộn 2 px; 360x640 dòng luật phải cuộn mới thấy hết; `nam1..3` đã ghép vào `x1..x3` nhưng sảnh dùng cảnh vẽ động nên ít thấy; chưa thử trên điện thoại thật.
+
+## Mini Poker: phần hình A/B (dung-hinh, 23/12/2026)
+
+Commit `0e80c2e` (gộp nhánh chính ở `d9efe0a`), đã push `claude/dung-hinh-local`.
+
+- Xong: khay 5 ô (gỗ mun, nỉ ngọc, viền đồng) và nền gỗ mun (`nguon/poker_ban.py`, `poker/lop/khay.webp`, `go.webp`), bộ bài mới (bnLa, lưng trống đồng), 5 cột cuộn nhòe dừng trái sang phải nhịp cố định, lá thắng nhô lên và lá kia tối, dải tên tổ hợp, tia sau bài (cù lũ, tứ quý), quạt 5 lá và mưa chip (thùng phá sảnh, sảnh rồng), bảng hệ số có dòng sáng kèm xác suất 1/N, nút Chia mới, bố cục ngang (bảng bên trái). Ghép `g/poker.js`, `g/poker.css`. Ảnh thử `thu-dung\mini-poker\` (`tong-*.png`).
+- Không đổi hệ số, luật, số dư, trả chip. `mini.js` chỉ đổi mấy dòng diễn hình trong nút Chia (nhánh `claude/may-chu-giu-chip` nếu tách hàm diễn thì gọi `pkCuon(bài cũ)` và `pkMung(bậc)`).
+- `node --test` trừ `live.test.js`: 239 đạt, 5 trượt, y hệt bản trước khi sửa.
+- Còn thiếu: hũ, ô hũ, cảnh nổ hũ (không làm theo yêu cầu); 3 máy, Siêu tốc, Tự động, lịch sử; ô sảnh riêng vẫn hình cũ (`g/anh.js`, `sanhsong.js`); chưa thử trên điện thoại thật.

@@ -1,0 +1,92 @@
+/* Ban Bau Cua: hinh dung bang Blender (assets/generated/nguon/baucua_xx.py). #dlg de thang cac luat chung o trong.css */
+
+/* xuc xac nga kham phap lam */
+#dlg.g-baucua .cube{--loi:#cbbc9b}
+#dlg.g-baucua .cube i{background:#d8c9a8 50%/100% 100% no-repeat}
+#dlg.g-baucua .cube i>*{display:none}
+#dlg.g-baucua .cube i[data-con=nai]{background-image:url(../assets/generated/baucua/lop/matnai.webp)}
+#dlg.g-baucua .cube i[data-con=bau]{background-image:url(../assets/generated/baucua/lop/matbau.webp)}
+#dlg.g-baucua .cube i[data-con=ga]{background-image:url(../assets/generated/baucua/lop/matga.webp)}
+#dlg.g-baucua .cube i[data-con=ca]{background-image:url(../assets/generated/baucua/lop/matca.webp)}
+#dlg.g-baucua .cube i[data-con=cua]{background-image:url(../assets/generated/baucua/lop/matcua.webp)}
+#dlg.g-baucua .cube i[data-con=tom]{background-image:url(../assets/generated/baucua/lop/mattom.webp)}
+
+/* dia va bat (dung chung voi Tai Xiu) */
+#dlg.g-baucua .table:has(>.cube):before{width:calc(var(--k)*204px);height:calc(var(--k)*204px);margin:calc(var(--k)*-102px);border:0;background:url(../assets/generated/taixiu/lop/dia.webp) 50%/100% 100% no-repeat;box-shadow:0 10px 26px #000c,0 0 34px #ffb84a2e}
+#dlg.g-baucua .table:has(>.cube):after{width:calc(var(--k)*198px);height:calc(var(--k)*198px);margin:calc(var(--k)*-99px);border-width:3px}
+#dlg.g-baucua .batup{width:calc(var(--k)*184px);height:calc(var(--k)*184px);margin:calc(var(--k)*-92px);background:url(../assets/generated/taixiu/lop/bat.webp) 50%/100% 100% no-repeat;box-shadow:0 18px 26px #000d}
+
+/* o cuoc: ti le, chip, o trung */
+#dlg.g-baucua .bc button{position:relative}
+#dlg.g-baucua .bchs{display:block;font:700 12px/15px 'Baloo 2',sans-serif;font-style:normal;letter-spacing:.5px;color:#c9a368;white-space:nowrap}
+#dlg.g-baucua .bc small[data-muc]:before{content:'';display:inline-block;width:18px;height:18px;margin:0 4px 0 -4px;vertical-align:-4px;background:url(../assets/generated/trong/lop/chipdo.webp) 50%/108%}
+#dlg.g-baucua .bc small[data-muc="50"]:before{background-image:url(../assets/generated/trong/lop/chipxanh.webp)}
+#dlg.g-baucua .bc small[data-muc="100"]:before{background-image:url(../assets/generated/trong/lop/chipluc.webp)}
+#dlg.g-baucua .bc small[data-muc="500"]:before{background-image:url(../assets/generated/trong/lop/chiptim.webp)}
+#dlg.g-baucua .bc small.tra:empty:before{display:none}
+#dlg.g-baucua .bcn{position:absolute;z-index:2;top:6px;right:6px;display:flex;align-items:center;padding:0 7px 0 4px;border-radius:14px;background:#0a0403e6;box-shadow:0 0 0 1px #ffd98a,0 0 12px #ffae3a;animation:bc-no .4s cubic-bezier(.2,1.7,.4,1) both}
+#dlg.g-baucua .bcn img{width:22px;height:22px;margin-right:-4px}
+#dlg.g-baucua .bcn b{margin-left:8px;font-size:15px;line-height:24px;color:#ffe6a6}
+#dlg.g-baucua .busy .bcn{display:none}
+#dlg.g-baucua .bc button.hit:after{content:'';position:absolute;inset:-5px;border-radius:18px;padding:4px;pointer-events:none;background:conic-gradient(from var(--bcg),#ff6a1f00,#ffd76a,#fff6d0,#ff8a2a,#ff6a1f00 40%,#ff6a1f00 50%,#ffd76a,#fff6d0,#ff8a2a,#ff6a1f00 90%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;filter:drop-shadow(0 0 7px #ffae3a);animation:bc-lua .9s linear infinite}
+#dlg.g-baucua .busy .bc button.hit:after{display:none}
+@property --bcg{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes bc-lua{to{--bcg:360deg}}
+@keyframes bc-no{from{opacity:0;scale:2.2}}
+
+/* bon nut: Cuoc lai, Gap doi, Lac, Xoa */
+#dlg.g-baucua #body>.acts{display:grid;grid-template-columns:1fr 1fr 1.7fr 1fr;gap:8px;align-items:stretch}
+#dlg.g-baucua .acts .go{min-width:0;margin:0;padding:4px 6px;font-size:16px;line-height:1.15}
+#dlg.g-baucua .acts #shake{font-size:21px}
+
+/* man ngang: dia ben trai, sau o ben phai, moi thu nam gon trong chieu cao man */
+@media (min-width:700px) and (min-height:481px) and (orientation:landscape){
+  #dlg.g-baucua .table{--k:min(1.7,calc((100dvh - 290px)/220px))}
+  #dlg.g-baucua .bc{gap:clamp(6px,1.4dvh,14px)}
+  #dlg.g-baucua .bc button{padding:4px}
+  #dlg.g-baucua .bc button svg{width:min(140px,15dvh);height:min(140px,15dvh);margin:0 auto}
+  #dlg.g-baucua #body>.rule{margin-top:8px}
+}
+
+/* man doc */
+@media (orientation:portrait) and (max-width:699px){
+  #dlg.g-baucua .bc button svg{width:min(78px,8dvh);height:min(78px,8dvh);margin:0 auto}
+  #dlg.g-baucua .bc button{padding:3px}
+  #dlg.g-baucua #body>.rule{margin-top:5px;padding:3px 8px;font-size:11.5px;line-height:1.3}
+  #dlg.g-baucua .acts .go{min-height:46px;font-size:13.5px;padding:2px}
+  #dlg.g-baucua .acts #shake{font-size:17px}
+  #dlg.g-baucua .bcn{top:3px;right:3px}
+  #dlg.g-baucua .bcn img{width:16px;height:16px}
+  #dlg.g-baucua .bcn b{margin-left:6px;font-size:13px;line-height:20px}
+}
+
+/* dien thoai nam ngang */
+@media (max-height:480px) and (orientation:landscape){
+  #dlg.g-baucua .bc button{padding:1px}
+  #dlg.g-baucua #body>.rule{margin:3px auto 0;padding:1px 8px;font-size:11px;line-height:1.3}
+  #dlg.g-baucua .bc small{min-height:15px;line-height:15px}
+  #dlg.g-baucua .chips{margin:3px 0 2px}
+  #dlg.g-baucua .bc{gap:4px}
+  #dlg.g-baucua .bc button svg{width:min(54px,11dvh);height:min(54px,11dvh);margin:0 auto}
+  #dlg.g-baucua .bchs{font-size:10px;line-height:12px}
+  #dlg.g-baucua #body>.acts{grid-template-columns:1fr 1fr;gap:5px}
+  #dlg.g-baucua #body>.acts .go{font-size:13px;min-height:40px}
+  #dlg.g-baucua .bcn{top:2px;right:2px}
+  #dlg.g-baucua .bcn img{width:14px;height:14px}
+  #dlg.g-baucua .bcn b{margin-left:6px;font-size:12px;line-height:18px}
+}
+
+/* man doc thap (dien thoai nho): thu dia va o; nut Lac luon bam day man */
+@media (orientation:portrait) and (max-width:699px){
+  #dlg.g-baucua #body>.acts{position:sticky;bottom:0;z-index:6}
+}
+@media (orientation:portrait) and (max-width:699px) and (max-height:780px){
+  #dlg.g-baucua .table:has(>.cube){--k:.88;margin-bottom:0}
+  #dlg.g-baucua .bc{gap:4px}
+  #dlg.g-baucua .bc button svg{width:min(50px,6.6dvh);height:min(50px,6.6dvh)}
+  #dlg.g-baucua .bc small{min-height:16px;line-height:16px}
+  #dlg.g-baucua .bchs{font-size:10px;line-height:12px}
+  #dlg.g-baucua .chips{margin:5px 0 4px}
+  #dlg.g-baucua .chips button{width:42px;height:42px}
+  #dlg.g-baucua .msg{margin:3px 0}
+}

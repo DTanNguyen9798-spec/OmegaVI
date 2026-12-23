@@ -275,6 +275,9 @@ Ba viên giống nhau thì cả hai cửa đều thua.|Three of a kind loses on 
 Chạm vào con vật để đặt|Tap an animal to bet
 Lắc|Shake
 Lắc (#)|Shake (#)
+Cược lại|Rebet
+Gấp đôi|Double
+Hoàn trả trung bình khoảng #%|Average return about #%
 Xóc (#)|Shake (#)
 Xóa đặt|Clear bets
 Xóa|Clear
