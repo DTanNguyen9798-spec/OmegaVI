@@ -4,12 +4,12 @@ const { DatabaseSync } = require('node:sqlite');
 const { create, setAdmin, blank, openDb } = require('../server.js'), { taoDev, congCu } = require('../dev.js'), { heTaiXiu } = require('../choi.js'), { docHinh, dangGiu } = require('../quantri.js');
 const MK = 'mat-khau-thu-1', khoa = () => crypto.randomUUID(), ngay = (lui = 0) => new Date(Date.now() - lui * 864e5).toLocaleDateString('sv');
 
-async function mo(t, { dir = fs.mkdtempSync(path.join(os.tmpdir(), 'qt-')), dev } = {}) {
-  const app = (dev ? taoDev : create)({ dir, limits: { register: 1e5 } }); await new Promise(r => app.server.listen(0, '127.0.0.1', r));
+async function mo(t, { dir = fs.mkdtempSync(path.join(os.tmpdir(), 'qt-')), dev, live } = {}) {
+  const app = (dev ? taoDev : create)({ dir, limits: { register: 1e5 }, live }); await new Promise(r => app.server.listen(0, '127.0.0.1', r));
   const o = `http://127.0.0.1:${app.server.address().port}`; let dong = false;
   const tat = async () => { if (dong) return; dong = true; await app.close(); };
   t.after(async () => { await tat(); fs.rmSync(dir, { recursive: true, force: true }); });
-  const khach = () => { let ck = ''; const g = async (m, p, b) => { const r = await fetch(`${o}/api/${p}`, { method: m, headers: { cookie: ck, origin: o, ...(m === 'GET' ? {} : { 'content-type': 'application/json' }) }, body: m === 'GET' ? undefined : JSON.stringify(b ?? {}) }); const s = r.headers.getSetCookie().map(x => x.split(';')[0]); if (s.length) ck = s.join('; '); const buf = Buffer.from(await r.arrayBuffer()); let j = null; try { j = JSON.parse(buf); } catch {} return { status: r.status, j, buf, headers: r.headers }; }; return { get: p => g('GET', p), post: (p, b) => g('POST', p, b), put: (p, b) => g('PUT', p, b) }; };
+  const khach = () => { let ck = ''; const g = async (m, p, b) => { const r = await fetch(`${o}/api/${p}`, { method: m, headers: { cookie: ck, origin: o, ...(m === 'GET' ? {} : { 'content-type': 'application/json' }) }, body: m === 'GET' ? undefined : JSON.stringify(b ?? {}) }); const s = r.headers.getSetCookie().map(x => x.split(';')[0]); if (s.length) ck = s.join('; '); const buf = Buffer.from(await r.arrayBuffer()); let j = null; try { j = JSON.parse(buf); } catch {} return { status: r.status, j, buf, headers: r.headers }; }; return { nghe: async b => { const h = new AbortController(), r = await fetch(`${o}/api/live/nghe?ban=${b}`, { headers: { cookie: ck }, signal: h.signal }); (async () => { try { for await (const _ of r.body); } catch {} })(); return () => h.abort(); }, get: p => g('GET', p), post: (p, b) => g('POST', p, b), put: (p, b) => g('PUT', p, b) }; };
   const nguoi = async (ten, w) => { const c = khach(), r = await c.post('register', { name: ten, pass: MK, w: { ...blank(), ...w } }); assert.equal(r.status, 200, JSON.stringify(r.j)); return Object.assign(c, { id: r.j.user.id, ver: r.j.ver, w: r.j.w, luu: async w => { const s = await c.put('save', { uid: c.id, ver: c.ver, w }); if (s.status === 200) { c.ver = s.j.ver; c.w = w; } return s; } }); };
   const quan = async (ten = 'quan_ly') => { await setAdmin(app, ten, MK); const c = khach(); assert.equal((await c.post('admin/login', { name: ten, pass: MK })).status, 200); return c; };
   const vi = id => JSON.parse(app.q('SELECT w FROM players WHERE id = ?').get(id).w);
@@ -122,6 +122,24 @@ test('DEV: tài khoản thử, cộng trừ ở trang Dev, ván máy chủ rút 
   for (let i = 0; i < 40; i++) { const r = await dat(85); assert.equal(r.status, 200); p.ver = r.j.ver; if (r.j.tra) { thang++; assert.equal(r.j.tra, 175); } }
   assert.ok(thang > 5); const g = await khop(a); assert.deepEqual([g.nguoi.dat, g.nguoi.van], [4000, 40]);
   p.w = m.vi(p.id); await p.luu({ ...p.w, chip: p.w.chip + 1e6, devCong: 1e6 }); await khop(a);
+});
+
+test('Casino Live: chip ở bàn, cược treo, ván đã chốt đều vào sổ; trả theo mức lúc mở ván', async t => {
+  const m = await mo(t, { live: { nhip: { dat: 400, khoa: 20, xem: 60, dien: .01, gom: 10 } } }), a = await m.quan(), p = await m.nguoi('ngoi_live', { chip: 5000 }), b = m.app.casino.ban.xocdia, doi = async f => { for (let i = 0; i < 400 && !f(); i++) await new Promise(r => setTimeout(r, 10)); assert.ok(f()); };
+  assert.equal((await p.post('live/nap', { uid: p.id, ver: p.ver, so: 4000 })).status, 200); let g = await khop(a); assert.deepEqual([g.nguoi.chip, g.nguoi.live], [1000, 4000]);
+  await a.post('admin/qt/tile', { doi: { xocdia: 85 }, reason: 'thử', key: khoa() }); const thoi = await p.nghe('xocdia'); await doi(() => b.pha === 'dat');
+  let van = 0, dat = 0, tra = 0;
+  for (let i = 0; i < 6; i++) {
+    await doi(() => b.pha === 'dat' && b.van !== van && b.den - Date.now() > 150); van = b.van;
+    if (!i) assert.equal((await p.post('live/dat', { uid: p.id, ban: 'xocdia', ma: khoa(), van, cua: { le: 100 }, tile: null })).status, 400, 'mức đang xem đã cũ');
+    const r = await p.post('live/dat', { uid: p.id, ban: 'xocdia', ma: khoa(), van, cua: { le: 100, chan: 100 }, tile: 85 }); assert.equal(r.status, 200, JSON.stringify(r.j));
+    if (!i) { g = await khop(a); assert.equal(g.nguoi.live, 4000, 'cược treo vẫn tính'); }
+    await doi(() => m.app.q('SELECT tra FROM lv_cuoc WHERE van = ?').get(van)?.tra != null); const c = m.app.q('SELECT dat, tra FROM lv_cuoc WHERE van = ?').get(van); dat += c.dat; tra += c.tra; assert.equal(c.tra, 170);
+  }
+  thoi(); g = await khop(a); assert.deepEqual([g.nguoi.dat, g.nguoi.tra, g.nguoi.van, g.nguoi.live], [dat, tra, 6, 4000 - dat + tra]);
+  assert.deepEqual((await a.get('admin/qt/baocao')).j.tro.map(x => [x.loai, x.tro, x.dat]), [['nguoi', 'xocdia', dat]]); assert.deepEqual(m.app.casino.kiem(), []);
+  const { LUAT, traTheo } = require('../live.js'), cuoc = { longho: [{ d: 100 }, 'd'], baccarat: [{ b: 1000 }, 'b'], roulette: [{ n7: 100 }], sicbo: [{ tai: 100 }], xocdia: [{ do4: 100 }] }, kq = { longho: { win: 'd' }, baccarat: { win: 'b' }, roulette: { n: 7 }, sicbo: { d: [6, 5, 4] }, xocdia: { d: [1, 1, 1, 1] } };
+  for (const id in cuoc) { assert.equal(traTheo(id, undefined, cuoc[id][0], kq[id]), LUAT[id].tra(cuoc[id][0], kq[id]), id); assert.ok(traTheo(id, 85, cuoc[id][0], kq[id]) < LUAT[id].tra(cuoc[id][0], kq[id]), id); }
 });
 
 test('đổi thưởng: trừ điểm, giao món một lần, không cho món có giá trị thật', async t => {

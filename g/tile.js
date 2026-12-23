@@ -21,7 +21,7 @@ const TILE = (() => {
 
   // ----- Tro nhan he so theo cua -----
   // dat(L): L la ti le (0,95) hoac undefined de ve mac dinh; cua(): [[ten cua, ti le that]] tinh lai tu chinh bang dang ap
-  let tx, bc; // he so Tai Xiu, Bau Cua dang ap
+  let tx, bc, bac, lh, so36 = 36; // he so dang ap cua tro khong co bang rieng
   tt('taixiu', { dat: L => { tx = L && lam(L / (105 / 216)); }, cua: () => [['Tài hoặc Xỉu', 105 / 216 * (tx ?? 2)]], chu: () => [['Thắng ăn 1:1', `Thắng nhận lại x${tx} mức đặt`]] });
   tt('baucua', { dat: L => { const k = L / tong([1, 2, 3].map(n => BC_P[n] * (n + 1))); bc = L && { 1: lam(2 * k), 2: lam(3 * k), 3: lam(4 * k) }; }, cua: () => [['Mỗi con vật', tong([1, 2, 3].map(n => BC_P[n] * (bc?.[n] ?? n + 1)))]],
     chu: () => [['thì ăn 1, 2, 3 lần tiền đặt', `thì nhận lại x${bc[1]}, x${bc[2]}, x${bc[3]} tiền đặt`]] });
@@ -48,12 +48,12 @@ const TILE = (() => {
 
     // ----- Ban choi -----
     const OUTp = k => { let n = 0; for (let i = 0; i < 37; i++) if (BN_OUT[k][2](i)) n++; return n / 37; };
-    const OUTg = Object.fromEntries(Object.keys(BN_OUT).map(k => [k, BN_OUT[k][1]])), rouG = BN_DRAW.roulette; let so36 = 36;
+    const OUTg = Object.fromEntries(Object.keys(BN_OUT).map(k => [k, BN_OUT[k][1]])), rouG = BN_DRAW.roulette;
     tt('roulette', { dat: L => { for (const k in BN_OUT) BN_OUT[k][1] = L ? lam(L / OUTp(k)) : OUTg[k]; so36 = L ? lam(L * 37) : 36;
       BN_DRAW.roulette = L ? () => { const n = BN_WHEEL[rnd(37)]; return { res: n, code: n, back: b => tong(Object.entries(b).map(([k, v]) => k[0] === 'n' ? +k.slice(1) === n ? tron(v * so36) : 0 : tron(v * bnRouMul(k, n)))) }; } : rouG; },
       cua: () => [['Số đơn', so36 / 37], ['Đỏ/Đen, Chẵn/Lẻ, 1-18/19-36', OUTp('red') * BN_OUT.red[1]], ['Tá và Cột', OUTp('d1') * BN_OUT.d1[1]]],
       chu: () => [['Số đơn ăn 35:1', `Số đơn nhận lại x${so36}`], ['1-18/19-36 ăn 1:1', `1-18/19-36 nhận lại x${BN_OUT.red[1]}`], ['Tá và Cột ăn 2:1', `Tá và Cột nhận lại x${BN_OUT.d1[1]}`], [/ Cửa nào cũng trả về trung bình [\d,]+%\./, ''], [/^2:1$/, `x${BN_OUT.d1[1]}`]] });
-    let bac, lh; const bacG = bnBacBack, lhG = bnLhBack;
+    const bacG = bnBacBack, lhG = bnLhBack;
     bnBacBack = (b, win) => !bac ? bacG(b, win) : win === 't' ? tron((b.t || 0) * bac.t) + (b.p || 0) + (b.b || 0) : tron((b[win] || 0) * bac[win]);
     bnLhBack = (b, win) => !lh ? lhG(b, win) : win === 'h' ? tron((b.h || 0) * lh.h) + Math.floor((b.d || 0) / 2) + Math.floor((b.t || 0) / 2) : tron((b[win] || 0) * lh.d);
     tt('baccarat', { dat: L => { bac = L && { p: lam((L - BAC.t) / BAC.p), b: lam((L - BAC.t) / BAC.b), t: lam(L / BAC.t) }; }, cua: () => { const m = bac || { p: 2, b: 1.95, t: 10 }; return [['Con', BAC.p * m.p + BAC.t], ['Cái', BAC.b * m.b + BAC.t], ['Hòa', BAC.t * m.t]]; },
@@ -147,5 +147,12 @@ const TILE = (() => {
     applyCfg = c => { cfg0(c); if (!$('dlg').open) ap(CFG.tile); };
     ap(CFG.tile);
   }
-  return { TRO, KHONG, ap, hop, nay, bang: () => Object.fromEntries(Object.keys(TRO).map(id => [id, TRO[id].cua()])) };
+  // ----- Ban chung Casino Live: may chu (live.js) tra bang ban(), giao dien (g/live.js) hien bang heLive() va luatLive() -----
+  const ban = (id, b, k) => id === 'longho' ? bnLhBack(b, k.win) : id === 'baccarat' ? bnBacBack(b, k.win) : id === 'sicbo' ? sbBack(b, k.d)
+    : tong(Object.entries(b).map(([c, v]) => id === 'xocdia' ? XD[c][2](tong(k.d)) ? tron(v * XD[c][1]) : 0 : c[0] === 'n' ? +c.slice(1) === k.n ? tron(v * so36) : 0 : tron(v * bnRouMul(c, k.n))));
+  const heLive = (id, k) => { const m = id === 'longho' ? lh : bac; return m && 'x' + String(m[k]).replace('.', ','); };
+  const luatLive = (id, s) => { if (nay[id] === undefined) return s; const h = x => 'x' + String(x).replace('.', ','), cua = { longho: () => `Rồng, Hổ nhận lại ${h(lh.d)}, Hòa ${h(lh.h)}.`, baccarat: () => `Con nhận lại ${h(bac.p)}, Cái ${h(bac.b)}, Hòa ${h(bac.t)}.`, roulette: () => `Số đơn nhận lại ${h(so36)}. Đỏ/Đen, Chẵn/Lẻ, 1-18/19-36 nhận lại ${h(BN_OUT.red[1])}. Tá và Cột nhận lại ${h(BN_OUT.d1[1])}.` }[id];
+    return `${cua ? s.replace(/(Rồng, Hổ ăn|Con ăn|Số đơn ăn).*?(12:1|9:1|ăn 2:1)\./, cua) : s} Tỉ lệ trả về lý thuyết của trò này: khoảng ${vi(nay[id])}%. ${LE}`; };
+
+  return { ban, heLive, luatLive, TRO, KHONG, ap, hop, nay, bang: () => Object.fromEntries(Object.keys(TRO).map(id => [id, TRO[id].cua()])) };
 })();

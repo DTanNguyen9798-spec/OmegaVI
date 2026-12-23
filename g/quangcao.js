@@ -17,7 +17,7 @@
     return d;
   }
   const don = g => g.querySelectorAll('[data-qc]').forEach(a => { mat?.unobserve(a); clearTimeout(dong.get(a)); dong.delete(a); });
-  const sanh0 = lobby; lobby = () => { don($('lobby')); sanh0(); if (tab !== 'game') return; const a = day('dau'), b = day('giua'), h = [...$('lobby').querySelectorAll('h2.sec')]; if (a) $('lobby').prepend(a); if (b && h[1]) h[1].before(b); else if (b && h.length) $('lobby').append(b); };
+  const sanh0 = lobby; lobby = () => { don($('lobby')); sanh0(); if (tab !== 'game') return; const a = day('dau'), b = day('giua'), h = [...$('lobby').querySelectorAll('h2.sec')]; if (a) $('lobby').prepend(a); if (b && h.length > 1) h.at(-1).before(b); else if (b && h.length) $('lobby').append(b); };
   const km0 = views.promo; views.promo = (...a) => { km0(...a); const d = day('khuyenmai'); if (d) $('codeForm').before(d); };
   addEventListener('pagehide', gui);
 })();

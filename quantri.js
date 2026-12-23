@@ -38,9 +38,10 @@ function docHinh(b) {
 
 function gan({ store, laDev, Err, GAMES, blank, day, cfg, setCfg, lim, reason, getPlayer, mine, putW, full, player, pub, playerOf }) {
   const { db, q, tx, audit } = store, bad = m => { throw new Err(400, m); }, vi = n => n.toLocaleString('vi-VN');
-  const ten = Object.fromEntries(GAMES.map(g => [g.id, g.name])), CHINH = GAMES.map(g => g.id).filter(id => !KHONG_CHINH.includes(id));
+  const ten = Object.fromEntries(GAMES.map(g => [g.id, g.name]).concat([['ngoai', 'Casino ngoài']])), CHINH = GAMES.map(g => g.id).filter(id => !KHONG_CHINH.includes(id));
   const chiThem = b => `CREATE TRIGGER IF NOT EXISTS ${b}_upd BEFORE UPDATE ON ${b} BEGIN SELECT RAISE(ABORT, 'so chi them'); END; CREATE TRIGGER IF NOT EXISTS ${b}_del BEFORE DELETE ON ${b} BEGIN SELECT RAISE(ABORT, 'so chi them'); END;`;
   const J = (r, k) => `COALESCE(json_extract(${r}.w, '$.${k}'), 0)`, diem = r => `${J(r, 'free')} + ${J(r, 'paid')} + ${J(r, 'locked')}`;
+  const moLive = []; // chip da nam o ban Live truoc khi co so
   // Ghi mot dong nguon ngay trong trigger, de moi duong them tai khoan hay doi so du o Dev deu vao so
   const NAY = "date('now', 'localtime')";
   const ghiSql = (pid, loai, ng, dv, so) => `INSERT INTO nguon_nguoi SELECT ${pid}, ${NAY}, ${ng}, '${dv}', max(0, x), max(0, -x) FROM (SELECT ${so} x) WHERE x <> 0 ON CONFLICT DO UPDATE SET vao = vao + excluded.vao, ra = ra + excluded.ra;
@@ -49,7 +50,7 @@ function gan({ store, laDev, Err, GAMES, blank, day, cfg, setCfg, lim, reason, g
   tx(() => {
     if (!q("SELECT 1 FROM pragma_table_info('players') WHERE name = 'loai'").get()) db.exec("ALTER TABLE players ADD COLUMN loai TEXT NOT NULL DEFAULT 'nguoi'");
     db.exec(`CREATE INDEX IF NOT EXISTS players_seen ON players(seen DESC, id DESC);
-    CREATE TABLE IF NOT EXISTS so_du(pid INTEGER PRIMARY KEY, loai TEXT NOT NULL, chip INTEGER NOT NULL, diem INTEGER NOT NULL, van INTEGER NOT NULL, cho INTEGER NOT NULL DEFAULT 0, so_chip INTEGER NOT NULL, so_diem INTEGER NOT NULL);
+    CREATE TABLE IF NOT EXISTS so_du(pid INTEGER PRIMARY KEY, loai TEXT NOT NULL, chip INTEGER NOT NULL, diem INTEGER NOT NULL, van INTEGER NOT NULL, cho INTEGER NOT NULL DEFAULT 0, live INTEGER NOT NULL DEFAULT 0, so_chip INTEGER NOT NULL, so_diem INTEGER NOT NULL);
     CREATE INDEX IF NOT EXISTS so_du_chip ON so_du(chip DESC, pid);
     CREATE TABLE IF NOT EXISTS nguon_nguoi(pid INTEGER NOT NULL, day TEXT NOT NULL, nguon TEXT NOT NULL, dv TEXT NOT NULL, vao INTEGER NOT NULL, ra INTEGER NOT NULL, PRIMARY KEY(pid, day, nguon, dv)) WITHOUT ROWID;
     CREATE TABLE IF NOT EXISTS nguon_ngay(day TEXT NOT NULL, loai TEXT NOT NULL, nguon TEXT NOT NULL, dv TEXT NOT NULL, vao INTEGER NOT NULL, ra INTEGER NOT NULL, PRIMARY KEY(day, loai, nguon, dv)) WITHOUT ROWID;
@@ -76,6 +77,24 @@ function gan({ store, laDev, Err, GAMES, blank, day, cfg, setCfg, lim, reason, g
       ${['chip', 'diem'].map(dv => ghiSql('OLD.id', 'OLD.loai', "'xoa'", dv, `(SELECT -so_${dv} FROM so_du WHERE pid = OLD.id)`)).join('\n')} DELETE FROM so_du WHERE pid = OLD.id; END;`);
   });
 
+  // Chip o ban Casino Live nam trong bang rieng (live.js): theo doi bang trigger. live = vi o ban + cuoc chua chot; chot thi ghi dat, tra vao so
+  const treoV = r => `(CASE WHEN ${r}.tra IS NULL THEN ${r}.dat ELSE 0 END)`, treoN = r => `(CASE WHEN ${r}.tra IS NULL AND ${r}.huy = 0 THEN ${r}.dat ELSE 0 END)`, liv = (r, x) => `UPDATE so_du SET live = live + ${x} WHERE pid = ${r}.pid;`;
+  const chotSql = (tro, dk) => `INSERT INTO tro_nguoi SELECT NEW.pid, ${NAY}, ${tro}, NEW.dat, NEW.tra, 1 WHERE ${dk} ON CONFLICT DO UPDATE SET dat = dat + excluded.dat, tra = tra + excluded.tra, van = van + 1;
+      INSERT INTO tro_ngay SELECT ${NAY}, loai, ${tro}, NEW.dat, NEW.tra, 1 FROM so_du WHERE pid = NEW.pid AND ${dk} ON CONFLICT DO UPDATE SET dat = dat + excluded.dat, tra = tra + excluded.tra, van = van + 1;
+      UPDATE so_du SET so_chip = so_chip + NEW.tra - NEW.dat WHERE pid = NEW.pid AND ${dk};`;
+  tx(() => {
+    if (!q("SELECT 1 FROM sqlite_master WHERE name = 'lv_vi'").get() || q("SELECT 1 FROM sqlite_master WHERE name = 'so_lv_vi'").get()) return;
+    if (!q("SELECT 1 FROM pragma_table_info('so_du') WHERE name = 'live'").get()) db.exec('ALTER TABLE so_du ADD COLUMN live INTEGER NOT NULL DEFAULT 0');
+    db.exec(`CREATE TRIGGER so_lv_vi AFTER INSERT ON lv_vi BEGIN ${liv('NEW', 'NEW.chip')} END;
+    CREATE TRIGGER so_lv_vi2 AFTER UPDATE OF chip ON lv_vi BEGIN ${liv('NEW', 'NEW.chip - OLD.chip')} END;
+    CREATE TRIGGER so_lv_c1 AFTER INSERT ON lv_cuoc BEGIN ${liv('NEW', treoV('NEW'))} END;
+    CREATE TRIGGER so_lv_c2 AFTER UPDATE ON lv_cuoc BEGIN ${liv('NEW', `${treoV('NEW')} - ${treoV('OLD')}`)} ${chotSql('NEW.ban', 'OLD.tra IS NULL AND NEW.tra IS NOT NULL AND NEW.hoan = 0')} END;
+    CREATE TRIGGER so_lv_c3 AFTER DELETE ON lv_cuoc BEGIN ${liv('OLD', `-${treoV('OLD')}`)} END;
+    CREATE TRIGGER so_lv_n1 AFTER INSERT ON lv_ngoai BEGIN ${liv('NEW', treoN('NEW'))} END;
+    CREATE TRIGGER so_lv_n2 AFTER UPDATE ON lv_ngoai BEGIN ${liv('NEW', `${treoN('NEW')} - ${treoN('OLD')}`)} ${chotSql("'ngoai'", 'OLD.tra IS NULL AND NEW.tra IS NOT NULL')} END;`);
+    for (const x of q('SELECT v.pid, v.chip + (SELECT COALESCE(SUM(dat), 0) FROM lv_cuoc c WHERE c.pid = v.pid AND c.tra IS NULL) + (SELECT COALESCE(SUM(dat), 0) FROM lv_ngoai n WHERE n.pid = v.pid AND n.tra IS NULL AND n.huy = 0) n FROM lv_vi v JOIN so_du s ON s.pid = v.pid').all()) { q('UPDATE so_du SET live = ? WHERE pid = ?').run(x.n, x.pid); moLive.push([x.pid, x.n]); }
+  });
+
   // Goi sau khi dev.js da tao bang dev_so
   function noiDev() {
     // Lenh cong tru cua trang Dev ghi thang vao vi: doc tu so rieng cua no. Bang dev_so do dev.js tao, may chu Dev goi truoc
@@ -100,12 +119,13 @@ function gan({ store, laDev, Err, GAMES, blank, day, cfg, setCfg, lim, reason, g
   tx(() => {
     const cu = q('SELECT id, loai, w FROM players WHERE id NOT IN (SELECT pid FROM so_du)').all();
     for (const p of cu) { const w = { ...blank(), ...JSON.parse(p.w) }; q('INSERT INTO so_du(pid, loai, chip, diem, van, so_chip, so_diem) VALUES(?, ?, ?, ?, ?, 0, 0)').run(p.id, p.loai, w.chip, w.free + w.paid + w.locked, w.played); nguon(p.id, 'dau', 'chip', w.chip); nguon(p.id, 'dau', 'diem', w.free + w.paid + w.locked); moSo(p.id, w); }
+    for (const [pid, n] of moLive) nguon(pid, 'dau', 'chip', n);
   });
   const so3 = v => Array.isArray(v) && v.length === 3 && v.every(n => Number.isSafeInteger(n) && n >= 0);
   // Moi lan luu vi: so dem dat/tra cua tung tro (w.so) chi tang, phan tang them ghi vao so theo ngay
   function luu(p, cu, w) {
     const a = cu.so || {}, b = w.so && typeof w.so === 'object' && !Array.isArray(w.so) ? w.so : {}, moi = {}; let lai = 0;
-    for (const id of Object.keys(ten)) {
+    for (const { id } of GAMES) {
       const x = so3(a[id]) ? a[id] : [0, 0, 0], y = so3(b[id]) && b[id].every((n, i) => n >= x[i]) ? b[id] : x;
       if (y.some(Boolean)) moi[id] = y;
       const [d, t, v] = y.map((n, i) => n - x[i]);
@@ -212,9 +232,9 @@ function gan({ store, laDev, Err, GAMES, blank, day, cfg, setCfg, lim, reason, g
   function tongHop() {
     const o = {};
     for (const loai of ['nguoi', 'may']) {
-      const t = q('SELECT COUNT(*) n, COALESCE(SUM(chip), 0) chip, COALESCE(SUM(diem), 0) diem, COALESCE(SUM(cho), 0) cho, COALESCE(SUM(so_chip), 0) so, COALESCE(SUM(so_diem), 0) sodiem, COALESCE(SUM(chip <> so_chip - cho OR diem <> so_diem), 0) nlech FROM so_du WHERE loai = ?').get(loai);
+      const t = q('SELECT COUNT(*) n, COALESCE(SUM(chip), 0) chip, COALESCE(SUM(diem), 0) diem, COALESCE(SUM(cho), 0) cho, COALESCE(SUM(live), 0) live, COALESCE(SUM(so_chip), 0) so, COALESCE(SUM(so_diem), 0) sodiem, COALESCE(SUM(chip <> so_chip - cho - live OR diem <> so_diem), 0) nlech FROM so_du WHERE loai = ?').get(loai);
       const ng = q("SELECT COALESCE(SUM(vao), 0) vao, COALESCE(SUM(ra), 0) ra FROM nguon_ngay WHERE loai = ? AND dv = 'chip'").get(loai), tr = q('SELECT COALESCE(SUM(dat), 0) dat, COALESCE(SUM(tra), 0) tra, COALESCE(SUM(van), 0) van FROM tro_ngay WHERE loai = ?').get(loai);
-      o[loai] = { ...t, ...ng, ...tr, lech: t.chip + t.cho - t.so, lechDiem: t.diem - t.sodiem, lechSo: t.so - (ng.vao - ng.ra + tr.tra - tr.dat) };
+      o[loai] = { ...t, ...ng, ...tr, lech: t.chip + t.cho + t.live - t.so, lechDiem: t.diem - t.sodiem, lechSo: t.so - (ng.vao - ng.ra + tr.tra - tr.dat) };
     }
     return o;
   }
@@ -288,14 +308,14 @@ function gan({ store, laDev, Err, GAMES, blank, day, cfg, setCfg, lim, reason, g
       const g = k => c.query.get(k) || '', trang = Math.max(0, Math.min(1e6, parseInt(g('trang')) || 0)), dk = [], ts = [];
       if (g('q').trim()) { dk.push("p.key LIKE ? ESCAPE '\\'"); ts.push('%' + g('q').slice(0, 40).normalize('NFKC').trim().toLowerCase().replace(/[\\%_]/g, '\\$&') + '%'); }
       if (['nguoi', 'may'].includes(g('loai'))) { dk.push('p.loai = ?'); ts.push(g('loai')); }
-      if (g('tt') === 'khoa') dk.push('p.locked = 1'); if (g('tt') === 'mo') dk.push('p.locked = 0'); if (g('tt') === 'lech') dk.push('(s.chip <> s.so_chip - s.cho OR s.diem <> s.so_diem)');
+      if (g('tt') === 'khoa') dk.push('p.locked = 1'); if (g('tt') === 'mo') dk.push('p.locked = 0'); if (g('tt') === 'lech') dk.push('(s.chip <> s.so_chip - s.cho - s.live OR s.diem <> s.so_diem)');
       const xep = { chip: 's.chip DESC, s.pid', it: 's.chip, s.pid', ten: 'p.key', moi: 'p.id DESC' }[g('xep')] || 'p.seen DESC, p.id DESC';
-      const l = q(`SELECT p.id, p.name, p.loai, p.locked, p.seen, p.created, s.chip, s.diem, s.van, s.chip + s.cho - s.so_chip lech FROM players p JOIN so_du s ON s.pid = p.id ${dk.length ? 'WHERE ' + dk.join(' AND ') : ''} ORDER BY ${xep} LIMIT 31 OFFSET ?`).all(...ts, trang * 30);
+      const l = q(`SELECT p.id, p.name, p.loai, p.locked, p.seen, p.created, s.chip, s.diem, s.van, s.chip + s.cho + s.live - s.so_chip lech FROM players p JOIN so_du s ON s.pid = p.id ${dk.length ? 'WHERE ' + dk.join(' AND ') : ''} ORDER BY ${xep} LIMIT 31 OFFSET ?`).all(...ts, trang * 30);
       return { more: l.length > 30, list: l.slice(0, 30) };
     }),
     'GET /api/admin/qt/chitiet': admin(c => {
       const p = getPlayer(Number(c.query.get('id'))), s = q('SELECT * FROM so_du WHERE pid = ?').get(p.id), w = JSON.parse(p.w);
-      return { loai: p.loai, tuchoi: p.loai === 'may' ? !!q('SELECT bat FROM may WHERE pid = ?').get(p.id)?.bat : undefined, cho: s.cho, lech: s.chip + s.cho - s.so_chip, lechDiem: s.diem - s.so_diem, tui: w.tui || {},
+      return { loai: p.loai, tuchoi: p.loai === 'may' ? !!q('SELECT bat FROM may WHERE pid = ?').get(p.id)?.bat : undefined, cho: s.cho, live: s.live, lech: s.chip + s.cho + s.live - s.so_chip, lechDiem: s.diem - s.so_diem, tui: w.tui || {},
         so: q('SELECT at, ai, viec, dv, so, truoc, sau, lydo FROM so_chinh WHERE pid = ? ORDER BY id DESC LIMIT 30').all(p.id),
         nguon: q('SELECT nguon, dv, SUM(vao) vao, SUM(ra) ra FROM nguon_nguoi WHERE pid = ? GROUP BY nguon, dv ORDER BY dv, vao DESC').all(p.id).map(x => ({ ...x, nguon: NGUON[x.nguon] })),
         tro: q('SELECT tro, SUM(dat) dat, SUM(tra) tra, SUM(van) van FROM tro_nguoi WHERE pid = ? GROUP BY tro ORDER BY dat DESC LIMIT 30').all(p.id) };
@@ -324,7 +344,7 @@ function gan({ store, laDev, Err, GAMES, blank, day, cfg, setCfg, lim, reason, g
     'POST /api/admin/qt/lech': admin(c => {
       const lydo = reason(c);
       return motLan(c, 'lech', [c.body.id], (key, ai) => {
-        const p = getPlayer(c.body.id), s = q('SELECT * FROM so_du WHERE pid = ?').get(p.id), lc = s.chip + s.cho - s.so_chip, ld = s.diem - s.so_diem; if (!lc && !ld) bad('Tài khoản này không lệch.');
+        const p = getPlayer(c.body.id), s = q('SELECT * FROM so_du WHERE pid = ?').get(p.id), lc = s.chip + s.cho + s.live - s.so_chip, ld = s.diem - s.so_diem; if (!lc && !ld) bad('Tài khoản này không lệch.');
         nguon(p.id, 'lech', 'chip', lc); nguon(p.id, 'lech', 'diem', ld);
         for (const [dv, n, t] of [['chip', lc, s.chip], ['diem', ld, s.diem]]) if (n) q("INSERT INTO so_chinh(at, ai, pid, viec, dv, so, truoc, sau, lydo, key) VALUES(?, ?, ?, 'lech', ?, ?, ?, ?, ?, ?)").run(Date.now(), ai, p.id, dv, n, t, t, lydo, key);
         audit(ai, 'Xác nhận lệch sổ', `${p.name} (#${p.id}): ${vi(lc)} chip, ${vi(ld)} điểm. Lý do: ${lydo}`); return { chip: lc, diem: ld };
@@ -353,7 +373,7 @@ function gan({ store, laDev, Err, GAMES, blank, day, cfg, setCfg, lim, reason, g
 
     // ----- Tai khoan may -----
     'GET /api/admin/qt/may': admin(c => {
-      const t = Math.max(0, Math.min(1e6, parseInt(c.query.get('trang')) || 0)), l = q('SELECT p.id, p.name, p.locked, p.seen, m.bat, s.chip, s.van, s.so_chip - s.chip - s.cho lech FROM may m JOIN players p ON p.id = m.pid JOIN so_du s ON s.pid = m.pid ORDER BY p.id DESC LIMIT 31 OFFSET ?').all(t * 30);
+      const t = Math.max(0, Math.min(1e6, parseInt(c.query.get('trang')) || 0)), l = q('SELECT p.id, p.name, p.locked, p.seen, m.bat, s.chip, s.van FROM may m JOIN players p ON p.id = m.pid JOIN so_du s ON s.pid = m.pid ORDER BY p.id DESC LIMIT 31 OFFSET ?').all(t * 30);
       return { cai: caiMay(), loi: loiMay, dev: laDev, ...q("SELECT COUNT(*) n, COALESCE(SUM(m.bat), 0) bat, COALESCE(SUM(s.chip < 10), 0) het, COALESCE(SUM(s.chip), 0) chip FROM may m JOIN so_du s ON s.pid = m.pid").get(), more: l.length > 30, list: l.slice(0, 30) };
     }),
     'POST /api/admin/qt/may/tao': admin(c => {

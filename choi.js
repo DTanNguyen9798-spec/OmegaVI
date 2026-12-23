@@ -58,4 +58,4 @@ function taoChoi({ store, Err, player, mine, putW, countPlays, publicCfg, sap = 
   }
   return { routes: { 'POST /api/choi': player(1024, choi) } };
 }
-module.exports = { taoChoi, LUAT, heTaiXiu };
+module.exports = { taoChoi, LUAT, heTaiXiu, tron };
