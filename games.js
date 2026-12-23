@@ -48,6 +48,17 @@ function chipBay(tu, den, n = 3, tre = 0) {
 }
 // Bui vang va rung man dung chung voi mini.js
 const buiVang = (e, n, luc, vong = true, cho = 0) => { if (e && typeof hdNo === 'function') hdNo(e, { n, luc, vong, cho, to: 6 }); };
+// So chip chay tu a len b; so cuoi luon la so that
+function demLen(e, a, b) {
+  if (!e || still()) return;
+  const t0 = performance.now() + 500, buoc = () => {
+    if (!e.isConnected) return;
+    const u = Math.min(1, Math.max(0, (performance.now() - t0) / 700));
+    e.textContent = fmt(u < 1 ? Math.round(a + (b - a) * u) : w.chip);
+    if (u < 1) requestAnimationFrame(buoc);
+  };
+  buoc();
+}
 const datChip = den => { chipBay(document.querySelector('#body [data-stake][aria-pressed=true]'), den, 3); };
 
 // ----- Xuc xac: khoi lap phuong CSS, JS tinh duong bay, vong xoay va do sang tung mat moi khung hinh -----
@@ -144,6 +155,8 @@ function chiaBai(el, tre, { bay = true, lat = true, cham = 260 } = {}) {
     dien.hinh.forEach(a => a.finish()); dien.hinh = [];
     dien.xx?.ket(); dien.xx = null; dien.ket = null;
     document.querySelectorAll('.boqua, .chipbay').forEach(e => e.remove());
+    const vi = document.querySelector('#body>h2+p b.giu');
+    if (vi) { vi.classList.remove('giu'); vi.textContent = fmt(w.chip); }
     dung();
   };
   window.reveal = (ms, kind = '', net, bet) => {
@@ -151,6 +164,8 @@ function chiaBai(el, tre, { bay = true, lat = true, cham = 260 } = {}) {
     cu(ms, kind, net, bet);
     dien.hen = hen; dien.hinh = hinh;
     if (still() || !TRO_DIEN.test($('dlg').className)) return;
+    const vi = document.querySelector('#body>h2+p b');
+    if (vi) { vi.textContent = fmt(w.chip - (net === undefined ? 0 : net + bet)); vi.classList.add('giu'); }
     if (/^bai/.test(kind)) clearInterval(rvTick); // tung la bai da co tieng rieng
     if (/roll/.test(kind)) xxLan(ms, /bat/.test(kind) ? 'bat' : /long/.test(kind) ? 'long' : 'tung', /two/.test(kind));
     if (ms < 700) return;
@@ -174,6 +189,7 @@ function chiaBai(el, tre, { bay = true, lat = true, cham = 260 } = {}) {
       if (lon) { buiVang(ban, 40, 280, true, 180); if (typeof hdRung === 'function') hdRung($('body'), 7, 420, 60); }
       const vi = document.querySelector('#body>h2+p b'), coc = trongBody('[data-coc]').slice(0, 6);
       coc.forEach((e, i) => chipBay(e, vi, coc.length > 2 ? 3 : 6, 250 + i * 70));
+      demLen(vi, w.chip - net - bet, w.chip);
       if (coc.length) vi?.animate([{ transform: 'none' }, { transform: 'scale(1.5)' }, { transform: 'none' }], { duration: 420, delay: 780 });
     }
   };
@@ -185,7 +201,7 @@ function chiaBai(el, tre, { bay = true, lat = true, cham = 260 } = {}) {
 PLAY.taixiu = (dice = [1, 2, 3], msg = 'Chọn Tài hoặc Xỉu', kq = null) => {
   const sum = dice[0] + dice[1] + dice[2], ba = dice[0] === dice[1] && dice[1] === dice[2];
   const ben = tai => `<b class="txben ${tai ? 'tai' : 'xiu'} ${kq && !ba && sum >= 11 === tai ? 'sang' : ''}" id="${tai ? 'txt' : 'txx'}"><span>${tai ? 'Tài' : 'Xỉu'}</span>${kq && kq.tai === tai ? `<small ${kq.thang ? 'data-coc' : ''}>${fmt(kq.bet)}</small>` : ''}</b>`;
-  $('body').innerHTML = `<h2>Tài Xỉu</h2>${balance()}<div class="table xx">${ben(true)}${dice.map(n => dieCube(n, '#b00018', '#fff6e0')).join('')}${ben(false)}${kq ? `<em class="tong">${sum}</em>` : ''}</div><p class="msg">${msg}</p>${chipsRow()}
+  $('body').innerHTML = `<h2>Tài Xỉu</h2>${balance()}<div class="table xx">${ben(true)}${dice.map(n => dieCube(n, '#8f0011', '#fff6e0')).join('')}${ben(false)}${kq ? `<em class="tong">${sum}</em>` : ''}</div><p class="msg">${msg}</p>${chipsRow()}
     <div class="acts"><button class="go" id="tai">Tài 11-17</button><button class="go alt" id="xiu">Xỉu 4-10</button></div><p class="rule">Thắng ăn 1:1. Ba viên giống nhau thì cả hai cửa đều thua.</p>`;
   onStake(() => PLAY.taixiu(dice, msg));
   const roll = tai => {
@@ -233,7 +249,10 @@ PLAY.baucua = (res = ['bau', 'cua', 'ca'], msg = 'Chạm vào con vật để đ
 // La bai: [bac 2..14, chat 0..3]
 const face = r => ({ 11: 'J', 12: 'Q', 13: 'K', 14: 'A' }[r] || r);
 // La bai dung hinh 3D (g/phu.js bat PHU3D); khong co thi ve tay
-const la3d = c => `<svg class="pc" viewBox="0 0 48 68" role="img" aria-label="${c ? face(c[0]) + '♠♣♦♥'[c[1]] : 'Bài úp'}"><image href="assets/generated/trong/lop/${c ? 'lamat' : 'lalung'}.webp" x="-10" y="0" width="68" height="68"/>${c ? `<text x="6" y="21" font-size="${c[0] === 10 ? 16 : 19}" font-weight="800" fill="${c[1] > 1 ? '#e3173e' : '#1b1440'}">${face(c[0])}</text><image href="assets/generated/trong/lop/chat${'scdh'[c[1]]}.webp" x="7" y="25" width="34" height="34"/>` : ''}</svg>`;
+const la3d = c => {
+  const goc = c && `<text x="4" y="${c[0] === 10 ? 17 : 18}" font-size="${c[0] === 10 ? 15 : 18}" font-weight="800" ${c[0] === 10 ? 'textLength="15" lengthAdjust="spacingAndGlyphs"' : ''} fill="${c[1] > 1 ? '#a80f22' : '#17120f'}">${face(c[0])}</text>`;
+  return `<svg class="pc" viewBox="0 0 48 68" role="img" aria-label="${c ? face(c[0]) + '♠♣♦♥'[c[1]] : 'Bài úp'}">${c ? `<rect x=".6" y=".6" width="46.8" height="66.8" rx="4.6" fill="#f7f0df" stroke="#6e5526"/><rect x="2.4" y="2.4" width="43.2" height="63.2" rx="3.2" fill="none" stroke="#b89a5a" stroke-opacity=".55" stroke-width=".6"/>${goc}<g transform="rotate(180 24 34)">${goc}</g><image href="assets/generated/trong/lop/chat${'scdh'[c[1]]}.webp" x="9" y="19" width="30" height="30"/>` : '<image href="assets/generated/trong/lop/lalung.webp" x="-10" y="0" width="68" height="68"/>'}</svg>`;
+};
 const cardSvg = c => window.PHU3D ? la3d(c) : `<svg class="pc" viewBox="0 0 48 68" role="img" aria-label="${c ? face(c[0]) + '♠♣♦♥'[c[1]] : 'Bài úp'}">${c ? pcard(face(c[0]), '♠♣♦♥'[c[1]], 24, 34) : '<rect x="1" y="1" width="46" height="66" rx="7" fill="url(#gRuby)" stroke="#ffc62e" stroke-width="2"/><rect x="6" y="6" width="36" height="56" rx="4" fill="none" stroke="#ffe27a" stroke-dasharray="3 2"/><text x="24" y="43" font-size="26" font-weight="800" text-anchor="middle" fill="url(#gGold)">Ω</text>'}</svg>`;
 function deck() {
   const d = [];
@@ -300,7 +319,7 @@ PLAY.caothap = (msg = '', kq = '') => {
   // He so moi buoc = 0.96 / xac suat trung
   const mul = n => n ? Math.max(1.01, (window.tile?.('caothap') ?? .96) * 13 / n) : 0, up = on ? 14 - g.c[0] : 0, down = on ? g.c[0] - 2 : 0;
   $('body').innerHTML = `<h2>Cao Thấp</h2>${balance()}<div class="table ct ${kq}">${g && ctCu ? laLat(ctCu, 'cu') : '<span class="la cu trong"></span>'}${laLat(g ? g.c : null, 'moi')}${hopBai}${on || kq === 'lay' ? `<span class="coc chong" data-coc>${`<img src="${chipAnh(g.bet)}" alt="">`.repeat(Math.min(9, g.n + 1))}<b>${fmt(Math.floor(g.pot))}</b></span>` : ''}</div><p class="msg">${msg || (on ? `Đang giữ ${fmt(Math.floor(g.pot))} chip` : 'Chọn mức rồi lật lá đầu')}</p>
-    ${on ? `<div class="acts"><button class="go" id="hi" ${up ? '' : 'disabled'}>Cao hơn x${mul(up).toFixed(2)}</button><button class="go alt" id="lo" ${down ? '' : 'disabled'}>Thấp hơn x${mul(down).toFixed(2)}</button><button class="go" id="take" ${g.n ? '' : 'disabled'}>Dừng, lấy ${fmt(Math.floor(g.pot))}</button></div>` : chipsRow() + '<button class="go" id="start">Lật bài</button>'}
+    ${on ? `<div class="acts"><button class="go" id="hi" ${up ? '' : 'disabled'}>${up ? `Cao hơn x${mul(up).toFixed(2)}` : 'Không có lá cao hơn'}</button><button class="go alt" id="lo" ${down ? '' : 'disabled'}>${down ? `Thấp hơn x${mul(down).toFixed(2)}` : 'Không có lá thấp hơn'}</button><button class="go" id="take" ${g.n ? '' : 'disabled'}>Dừng, lấy ${fmt(Math.floor(g.pot))}</button></div>` : chipsRow() + '<button class="go" id="start">Lật bài</button>'}
     <p class="rule">Đoán lá sau cao hay thấp hơn. Bằng nhau tính là thua. A lớn nhất, 2 nhỏ nhất.</p>`;
   onStake(() => PLAY.caothap(msg));
   const lat = (ms, net, bet) => { if (!still()) { stopReveal(); chiaBai(document.querySelector('#body .la.moi'), 0, { cham: 420 }); } reveal(ms, 'bai', net, bet); };
