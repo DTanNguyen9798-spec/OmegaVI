@@ -7,7 +7,7 @@
 - Tài Xỉu đợt A: đã ghép game (3b72dab).
 - Rồng Hổ: đã ghép game (cf493ff).
 - Xóc Đĩa Mini: đã ghép game (92aaa94); còn Cược lại, Gấp đôi (đụng cược, cần Opus review).
-- Bắn cá: 4 con đã ghép (0f6dcbd). Bầu Cua: đã ghép (b6f93b8), Cược lại/Gấp đôi chờ Opus review.
+- Bắn cá: 4 con đã ghép (0f6dcbd). Bầu Cua: đã ghép (b6f93b8), Cược lại/Gấp đôi đã qua Opus review.
 
 ## Đang dở
 
