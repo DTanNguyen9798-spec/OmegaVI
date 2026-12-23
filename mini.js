@@ -295,16 +295,11 @@ PLAY.poker = (h = null, msg = 'Chọn mức rồi chia bài', hit = -1) => {
   $('deal').onclick = () => {
     if (!pay(stake)) return PLAY.poker(h, need);
     const c = deck().slice(0, 5), k = pkRank(c), back = k < 0 ? 0 : tron(stake * PK[k][1]);
-    const cu = h && [...document.querySelectorAll('.pk-la')].map(e => [e.innerHTML, hdO(e)]), bet = stake;
+    const bet = stake;
     settle('poker', stake, back); PLAY.poker(c, `${k < 0 ? 'Không có bộ' : PK[k][0]}. ${outcome(back - stake)}`, k);
-    hdDien(1420, 'hd-pk', back - bet, bet, () => { if (back > bet) { document.querySelectorAll('.pk-la.len').forEach((e, i) => { hdNo(e, { n: 7, luc: 60, cho: i * 60, vong: false }); hdKim(e, i * 90); }); hdChip('.table.hand', HD_VI, { n: 8 }); } });
-    if (hdTat()) return;
-    // Gom bai cu, chia nam la up tu bo bai goc phai, roi lat deu tay tung la
-    const b = hdO('.table.hand'), noc = hdDiem(b.x + b.width - 30, b.y + 10, 50);
-    cu?.forEach(([la, o], i) => hdBay(la, o, hdDiem(b.x + 20, b.y - 60, 50), { ms: 240, cho: i * 25, xoay: 40, cong: 10, mo: true }));
-    hdChip(hdChon(), '.table.hand', { n: 3, ms: 280, nay: false });
-    window.sfx?.('deal', .6);
-    document.querySelectorAll('.pk-la').forEach((e, i) => { hdDen(e, noc, { cho: 120 + i * 80, ms: 280, xoay: 160, cong: 20 }); hdLat(e, 640 + i * 130, 240); hdSau(680 + i * 130, () => window.sfx?.('flip')); });
+    hdDien(1420, 'hd-pk', back - bet, bet, () => { if (back > bet) { document.querySelectorAll('.pk-la.len').forEach((e, i) => { hdNo(e, { n: 7, luc: 60, cho: i * 60, vong: false }); hdKim(e, i * 90); }); hdChip('.table.hand', HD_VI, { n: 8 }); window.pkMung?.(k); } });
+    // Cuon 5 cot roi dung lan luot (g/poker.js); ket qua da chot o tren
+    window.pkCuon?.(h);
   };
 };
 
