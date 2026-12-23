@@ -4,8 +4,10 @@
 - Đặc tả 21 trò trong dac-ta/ (chưa có tong-hop.md).
 - Script dựng thử Rồng Hổ: longho_dau.py, longho_bai.py. CHƯA ghép game, chưa dựng cỡ đầy đủ.
 
+- Tài Xỉu đợt A: đã ghép game (3b72dab).
+
 ## Đang dở
-- Tài Xỉu: dựng hình và ghép game (chưa commit).
+- Ghép Rồng Hổ vào game (đang làm).
 - Script trùm Jackpot Fishing.
 - Chụp slot: cần người bấm qua màn mở đầu.
 
