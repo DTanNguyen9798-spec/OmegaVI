@@ -28,7 +28,7 @@ test('moi vung ghi me va lich su rieng', () => {
 test('vung da len sanh phai du hinh va bang khung', () => {
   const ids = new Set([...fs.readFileSync(path.join(R, 'config.js'), 'utf8').matchAll(/{ id: '(\w+)', name: '[^']+', cat:/g)].map(m => m[1])), g = fresh();
   for (const id of VUNG.filter(v => ids.has(v))) {
-    const { thu, ds } = plain(g.run(`({ thu: LU_VUNG.${id}.thu, ds: luLoai('${id}').flatMap(f => { const d = luDang(f.id); return d.than ? [d.dau, d.than] : [f.id]; }).map(i => [i, LU_ANH[i], LU_QUANG.includes(i)]) })`));
+    const { thu, ds } = plain(g.run(`({ thu: LU_VUNG.${id}.thu, ds: luLoai('${id}').map(f => f.id).map(i => [i, LU_ANH[i], LU_QUANG.includes(i)]) })`));
     const co = n => { const f = path.join(R, 'assets/generated', thu, 'lop', n + '.webp'); assert.ok(fs.existsSync(f), `${thu}/${n}`); return fs.statSync(f).size; };
     let tong = co('nenngang') + co('nendoc');
     for (const [i, m, q] of ds) { assert.equal(m?.length, 6, i); tong += co(i) + co(i + 'b') + (q ? co(i + 'q') : 0); }
