@@ -1,6 +1,6 @@
 // Bon tro quay moi: so tung van voi script kiem trong docs/thiet-ke-slot.md (cung hat giong), roi doi chieu ti le tinh chinh xac
 const test = require('node:test'), assert = require('node:assert'), fs = require('node:fs'), path = require('node:path'), vm = require('node:vm'), { load } = require('./load.js');
-const doc = fs.readFileSync(path.join(__dirname, '..', 'docs/thiet-ke-slot.md'), 'utf8');
+const doc = fs.readFileSync(path.join(__dirname, '..', 'docs/thiet-ke-slot.md'), 'utf8').replace(/\r\n/g, '\n'); // git tren Windows co the doi sang CRLF
 const goc = vm.createContext({ process: { argv: [] } }), chay = c => vm.runInContext(c, goc);
 chay(doc.split('```js kiem\n')[1].split('\nconst N = ')[0]);
 const g = load('g/quay.js'), get = e => JSON.parse(g.run(`JSON.stringify(${e})`));

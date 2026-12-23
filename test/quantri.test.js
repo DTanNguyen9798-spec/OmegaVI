@@ -1,7 +1,7 @@
 // So chip, chinh va chuyen, ti le tra, tai khoan may, doi thuong, quang cao, bao cao (quantri.js)
 const test = require('node:test'), assert = require('node:assert'), fs = require('node:fs'), os = require('node:os'), path = require('node:path'), crypto = require('node:crypto'), zlib = require('node:zlib');
 const { DatabaseSync } = require('node:sqlite');
-const { create, setAdmin, blank, openDb } = require('../server.js'), { taoDev, congCu } = require('../dev.js'), { heTaiXiu } = require('../choi.js'), { docHinh, dangGiu } = require('../quantri.js');
+const { create, setAdmin, blank, openDb } = require('../server.js'), { taoDev, congCu } = require('../dev.js'), { heTaiXiu } = require('../choi.js'), { docHinh, dangGiu } = require('../quantri.js'), thuLai = require('./thu-lai.js');
 const MK = 'mat-khau-thu-1', khoa = () => crypto.randomUUID(), ngay = (lui = 0) => new Date(Date.now() - lui * 864e5).toLocaleDateString('sv');
 
 async function mo(t, { dir = fs.mkdtempSync(path.join(os.tmpdir(), 'qt-')), dev, live } = {}) {
@@ -80,7 +80,7 @@ test('quà, mã quà, điểm danh vào đúng nguồn', async t => {
 
 test('tỉ lệ: mức sai và trò không chỉnh được bị từ chối; lưu chung, có lịch sử, về mặc định', async t => {
   const m = await mo(t), a = await m.quan(), p = await m.nguoi('xem_tile'), goi = (doi, k = khoa()) => a.post('admin/qt/tile', { doi, reason: 'thử mức', key: k });
-  const s = (await a.get('admin/qt/tile')).j; assert.deepEqual(s.muc, {}); assert.deepEqual(Object.keys(s.khong).sort(), ['phom', 'tienlen', 'xidach']); assert.equal(Object.keys(s.bang).length, require('../server.js').GAMES.length - 3);
+  const s = (await a.get('admin/qt/tile')).j; assert.deepEqual(s.muc, {}); assert.deepEqual(Object.keys(s.khong).sort(), ['demla', 'phom', 'tienlen', 'xidach']); assert.equal(Object.keys(s.bang).length, require('../server.js').GAMES.length - 4);
   for (const d of [{ taixiu: 84 }, { taixiu: 99.5 }, { taixiu: 90.2 }, { taixiu: '90' }, { tienlen: 90 }, { khongco: 90 }, {}]) assert.equal((await goi(d)).status, 400, JSON.stringify(d));
   const x = (await a.post('admin/qt/tile/xem', { id: 'taixiu', muc: 90 })).j; assert.ok(Math.abs(x.cua[0][1] - .9) < .005); assert.ok(Math.abs(x.thu.ti - .9) < 5 * x.thu.sai + .005, JSON.stringify(x.thu));
   assert.deepEqual((await p.get('state')).j.cfg.tile, {}, 'xem trước không áp');
@@ -125,12 +125,12 @@ test('DEV: tài khoản thử, cộng trừ ở trang Dev, ván máy chủ rút 
 });
 
 test('Casino Live: chip ở bàn, cược treo, ván đã chốt đều vào sổ; trả theo mức lúc mở ván', async t => {
-  const m = await mo(t, { live: { nhip: { dat: 400, khoa: 20, xem: 60, dien: .01, gom: 10 } } }), a = await m.quan(), p = await m.nguoi('ngoi_live', { chip: 5000 }), b = m.app.casino.ban.xocdia, doi = async f => { for (let i = 0; i < 400 && !f(); i++) await new Promise(r => setTimeout(r, 10)); assert.ok(f()); };
+  const m = await mo(t, { live: { nhip: { dat: 1500, khoa: 20, xem: 60, dien: .01, gom: 10 } } }), a = await m.quan(), p = await m.nguoi('ngoi_live', { chip: 5000 }), b = m.app.casino.ban.xocdia, doi = async f => { for (let i = 0; i < 400 && !f(); i++) await new Promise(r => setTimeout(r, 10)); assert.ok(f()); };
   assert.equal((await p.post('live/nap', { uid: p.id, ver: p.ver, so: 4000 })).status, 200); let g = await khop(a); assert.deepEqual([g.nguoi.chip, g.nguoi.live], [1000, 4000]);
   await a.post('admin/qt/tile', { doi: { xocdia: 85 }, reason: 'thử', key: khoa() }); const thoi = await p.nghe('xocdia'); await doi(() => b.pha === 'dat');
   let van = 0, dat = 0, tra = 0;
   for (let i = 0; i < 6; i++) {
-    await doi(() => b.pha === 'dat' && b.van !== van && b.den - Date.now() > 150); van = b.van;
+    await doi(() => b.pha === 'dat' && b.van !== van && b.den - Date.now() > 1000); van = b.van; // con du 1 giay de gui cuoc tren may cham
     if (!i) assert.equal((await p.post('live/dat', { uid: p.id, ban: 'xocdia', ma: khoa(), van, cua: { le: 100 }, tile: null })).status, 400, 'mức đang xem đã cũ');
     const r = await p.post('live/dat', { uid: p.id, ban: 'xocdia', ma: khoa(), van, cua: { le: 100, chan: 100 }, tile: 85 }); assert.equal(r.status, 200, JSON.stringify(r.j));
     if (!i) { g = await khop(a); assert.equal(g.nguoi.live, 4000, 'cược treo vẫn tính'); }
@@ -197,6 +197,6 @@ test('300 người cùng lưu, cùng đếm quảng cáo: không lỗi, sổ kh�
   // Phien dang nhap that cho mot nguoi de biet dang luu, roi nhan ra
   const mau = await m.nguoi('mau_1'), s = q("SELECT * FROM sessions WHERE kind = 'p' AND uid = ?").get(mau.id); assert.ok(s);
   const cot = Object.keys(s), them = q(`INSERT INTO sessions(${cot.join(',')}) VALUES(${cot.map(() => '?').join(',')})`), sha = x => crypto.createHash('sha256').update(x).digest('hex'); for (const [id, tk] of ds) them.run(...cot.map(k => k === 'uid' ? id : typeof s[k] === 'string' && s[k].length === 64 ? sha(tk) : s[k]));
-  const goi = async ([id, tk]) => { let ver = null; for (let v = 1; v <= 5; v++) { ver ??= q('SELECT ver FROM players WHERE id = ?').get(id).ver; const r = await fetch(m.o + '/api/save', { method: 'PUT', headers: { cookie: `ov_choi=${tk}`, origin: m.o, 'content-type': 'application/json' }, body: JSON.stringify({ uid: id, ver, w: { ...blank(), chip: 1000 - v * 10, played: v, so: { taixiu: [v * 10, 0, v] } } }) }); assert.equal(r.status, 200, await r.clone().text()); ver = (await r.json()).ver; } };
+  const goi = async ([id, tk]) => { let ver = null; for (let v = 1; v <= 5; v++) { ver ??= q('SELECT ver FROM players WHERE id = ?').get(id).ver; const r = await thuLai(() => fetch(m.o + '/api/save', { method: 'PUT', headers: { cookie: `ov_choi=${tk}`, origin: m.o, 'content-type': 'application/json' }, body: JSON.stringify({ uid: id, ver, w: { ...blank(), chip: 1000 - v * 10, played: v, so: { taixiu: [v * 10, 0, v] } } }) })); assert.equal(r.status, 200, await r.clone().text()); ver = (await r.json()).ver; } };
   await Promise.all(ds.map(goi)); const g = await khop(a); assert.equal(g.nguoi.dat, 300 * 50);
 });

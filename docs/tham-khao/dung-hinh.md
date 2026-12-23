@@ -178,3 +178,14 @@ Chung
 - `node --test` trừ `live.test.js`: 240 đạt, 4 trượt (4 mục này cũng trượt trên bản trước khi sửa).
 - Chưa thử trên điện thoại thật.
 - Gộp với `claude/may-chu-giu-chip`: `games.js` tự gộp; `mini.js` xung đột ở phần Mini Poker (không do hai trò này), hàm `pkDien` của nhánh đó cần gọi `pkCuon`, `pkMung`.
+
+## Cao Thấp (sửa), Sicbo và Tài Xỉu Hai Nhịp (dung-hinh, 23/12/2026, dừng sớm vì tắt máy)
+
+Commit `5d52c09` (Cao Thấp), `d74ea82` (Sicbo, Hai Nhịp), gộp nhánh chính ở `81dffdb`, đã push `claude/dung-hinh-local`. Ảnh thử trong thư mục tạm của phiên (`C:\Users\Admin\AppData\Local\Temp\claude\s\606992191788\scratchpad\sbsau\`, chưa chép sang `thu-dung`, có thể mất).
+
+- Cao Thấp: 360x640 không còn cuộn, nút Lật bài và Dừng thấy ngay (kiểm thêm 375x667, 320x568; 360x560 còn cuộn 17 px nhưng nút vẫn thấy).
+- Sicbo: khung nỉ viền gỗ đồng mới (`nguon/sicbo_ban.py`), đĩa và bát của Tài Xỉu, bát úp lúc chờ, lắc rồi mở, dải "14 · Tài", hình xúc xắc ngọc trên ô, chip ở cửa đã đặt, ô trúng sáng và ô khác tối, màn rộng (từ 1000x620) hiện cả bàn không chia thẻ. 1280x720 không cuộn, đĩa không đè chữ. `g/sicbo.js`, `g/sicbo.css`; không sửa `g/so.js`.
+- Hai Nhịp: hai thẻ Tài/Xỉu lớn ghi hệ số và tiền đã đặt từng nhịp, thanh ba bước, viên chưa mở nằm dưới bát nhỏ, dải tổng điểm, khung đỏ riêng. Giữ xúc xắc vàng và ngọc đang có (không đổi sang ngà).
+- Không đổi luật, hệ số, số dư, trả chip.
+- `node --test` trừ `live.test.js`: 280 đạt, 5 trượt, các mục trượt y hệt bản trước khi sửa (quay.test.js, Casino Live, nghi vấn, no hũ, 300 người).
+- Còn dở: điện thoại thấp phải cuộn (Sicbo 360x640 khoảng 164 đến 193 px nhưng hàng chip và nút Lắc bám đáy; Hai Nhịp 360x640 cuộn khoảng 105 đến 162 px, hai thẻ và Mở luôn thấy ngay còn hàng chip phải cuộn một phần; Sicbo 844x390 cuộn 57 đến 82 px); luật thu chip ở 380 px thêm cuối cùng chưa chụp lại; chưa làm Gấp đôi, chủ thể trang trí (C), cam kết SHA-256; Sicbo gộp với `claude/may-chu-giu-chip` chưa thử (`g/sicbo.js` chỉ bọc `PLAY.sicbo`); chưa thử trên điện thoại thật.

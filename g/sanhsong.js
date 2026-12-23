@@ -105,7 +105,7 @@ function ssLa(ten) {
     const r = ten.slice(0, -1), ch = ten.slice(-1), mau = ch === 'h' || ch === 'd' ? '#c80f2c' : '#15121e', nut = { s: '♠', h: '♥', d: '♦', c: '♣' }[ch];
     const g = c.createLinearGradient(0, 0, 200, 280); g.addColorStop(0, '#fffdf6'); g.addColorStop(1, '#e8ddc4');
     c.fillStyle = g; c.fill(); c.strokeStyle = '#b8964a'; c.lineWidth = 4; c.stroke();
-    c.fillStyle = mau; c.textAlign = 'center'; c.font = 'bold 62px Georgia,serif'; c.fillText(r, 46, 66); c.font = '52px serif'; c.fillText(nut, 46, 118);
+    c.fillStyle = mau; c.textAlign = 'center'; c.font = 'bold 62px serif'; c.fillText(r, 46, 66); c.font = '52px serif'; c.fillText(nut, 46, 118);
     c.font = '150px serif'; c.fillText(nut, 120, 232);
   }
   return SS_LA[ten] = e;
@@ -449,42 +449,23 @@ function ssRuongMo(s, x, y, h) { // ruong rung roi phun ngoc va xu
 }
 
 // ---- Rong, phuong ----
-// Rong bien cua tro ban ca: than uon theo duong bay duong(t), dau 40 khung
-function ssRong(s, duong, t, k) {
-  if (!LU_CA.rongthan) { const i = LU_CA.rongthan = new Image(); i.src = SS_GOC + 'ca/lop/rongthan.webp'; }
-  const c = s.c, dau = ssImg('ca/rongdau'), m = LU_ANH.rongthan, b1 = m[4] / LU_DOT * k;
-  const lui = (u, d) => { const p = duong(u), e = duong(u - .01); return u - d / Math.max(30, Math.hypot(e[0] - p[0], e[1] - p[1]) / .01); };
-  let u = lui(t, 12 * k); const P = [duong(u)];
-  for (let i = 0; i < LU_DOT; i++) { u = lui(u, b1); P.push(duong(u)); }
-  const d = duong(t), e = duong(t - .05), a = Math.atan2(d[1] - e[1], d[0] - e[0]);
-  ssSang(c, d[0], d[1], 90 * k, '#ff8a20', .35);
-  luRongThan(c, { sp: { id: 'rong' }, than: P, a }, k, 0);
-  if (!dau) return;
-  const trai = Math.cos(a) < 0, g = Math.atan2(Math.sin(a), Math.abs(Math.cos(a)));
-  c.save(); c.translate(d[0], d[1]); if (trai) c.scale(-1, 1); c.rotate(g * .8); luKhung(c, dau, LU_ANH.rongdau, t * .9, k); c.restore();
+// Dai khung nguyen con (g/thu.js); (x, y) tam, w be ngang
+function ssRong(s, x, y, w, lat) { ssSang(s.c, x, y, w * .42, '#ff8a20', .22); thuVe(s.c, 'rong', s.t, x, y, w, 0, lat); }
+function ssPhuong(s, x, y, w, lat) {
+  ssSang(s.c, x, y, w * .55, '#ff7a20', .42); thuVe(s.c, 'phuong', s.t + .7, x, y, w, 0, lat);
 }
-// Phuong hoang: hai canh vo theo lat doc, duoi phat phoi
-function ssPhuong(s, x, y, h, rot = 0) {
-  const i = ssImg('rongbien/sphuong');
-  if (!i) return;
-  const c = s.c, N = 18, w = h, vo = Math.sin(s.t * 6.5);
-  const cao = k => { const d = (k / N - .5) * 2, a = Math.abs(d) < .16 ? 0 : (Math.abs(d) - .16) / .84; return -vo * a ** 1.5 * h * .26; };
-  c.save(); c.translate(x, y + vo * h * .05); c.rotate(rot);
-  ssSang(c, 0, 0, h * .75, '#ff7a20', .5);
-  for (let k = 0; k < N; k++) {
-    const a = cao(k), e = (cao(k + 1) - a) / (w / N), x0 = -w / 2 + k * w / N;
-    c.save(); c.transform(1, e, 0, 1, 0, a - e * x0); c.drawImage(i, k * i.width / N, 0, i.width / N + 1, i.height, x0, -h / 2, w / N + .8, h); c.restore();
+function ssRongPhuong(s) {
+  const rong = s.rong, W = rong ? s.B.w : s.W, x0 = rong ? s.B.x : 0, H = s.H, lac = (a, p) => Math.sin(s.t * a + p) * H * .025;
+  if (rong) {
+    ssPhuong(s, x0 + W * .79 + lac(.7, 2), H * .47 + lac(1.3, 1), Math.min(H * .98, W * .46), true);
+    ssRong(s, x0 + W * .36 + lac(.5, 0) * 2, H * .53 + lac(1.1, 0), Math.min(H * 1.62, W * .72));
+  } else {
+    ssPhuong(s, W * .29 + lac(.7, 2), H * .25 + lac(1.3, 1), Math.min(H * .66, W * .5));
+    ssRong(s, W * .5 + lac(.5, 0), H * .62 + lac(1.1, 0), Math.min(H * 1.5, W * .96));
   }
-  c.restore();
-  for (let k = 0; k < 10; k++) { const p = (s.t * 1.4 + k / 10) % 1; ssSang(c, x + Math.sin(k * 7 + s.t * 3) * h * .12, y + h * (.3 + p * .5), h * .07 * (1 - p), '#ffb830', 1 - p); }
 }
-function ssRongPhuong(s, ngoc = 1) {
-  const c = s.c, rong = s.rong, W = rong ? s.B.w : s.W, x0 = rong ? s.B.x : 0, u = rong ? s.H * 1.15 : s.u;
-  const duong = t => [x0 + W * (.5 + (rong ? .46 : .38) * Math.sin(t * 1.25)), s.H * (.45 + .2 * Math.sin(t * 2.5) + .05 * Math.sin(t * 5.3))];
-  ssPhuong(s, x0 + W * (rong ? .5 + .4 * Math.sin(s.t * .9 + 2.4) : .74 + .1 * Math.sin(s.t * 1.1)), s.H * (.3 + .08 * Math.sin(s.t * 1.8)), u * (rong ? .62 : .42), Math.sin(s.t * 1.1) * .12);
-  if (ngoc) { const [px, py] = duong(s.t + .35); ssSang(c, px, py, u * .16, '#60e8ff', .9); ssAnh(c, 'rongbien/sngoc', px, py, u * .16, s.t * 2); }
-  ssRong(s, duong, s.t, u / (rong ? 270 : 210));
-}
+// Rong luon qua lai trong vung hinh (khong chay ra sau chu), mat quay sang phai
+function ssRongBay(s, w, cao) { ssRong(s, s.B.x + s.B.w * (.5 + .14 * Math.sin(s.t * .4)), s.H * (cao + .06 * Math.sin(s.t * 1.1)), Math.min(w, s.B.w * .72)); }
 function ssRongBien(s) {
   ssCanh(s, 'rongbien/nen', 0);
   const c = s.c, T = 2.7, v = s.t % T, n = Math.floor(s.t / T);
@@ -500,7 +481,7 @@ function ssRongBien(s) {
   }
   ssMua(s, s.rong ? 12 : 5, s.u * .08); ssRongPhuong(s);
 }
-function ssVinh(s) { ssCanh(s, 'ruong/nen', .1); ssMua(s, s.rong ? 22 : 8, s.u * .09, .24); if (s.rong) ssRuongMo(s, s.W - s.H * .6, s.H * .66, s.H * 1.1); ssRongPhuong(s, 1); }
+function ssVinh(s) { ssCanh(s, 'ruong/nen', .1); ssMua(s, s.rong ? 22 : 8, s.u * .09, .24); ssRongPhuong(s); if (s.rong) ssRuongMo(s, s.B.x + s.B.w * .65, s.H * .83, s.H * .5); }
 
 // ---- Ban ca: ca boi quay duoi, sung ban, no xu ----
 const SS_VUNG = {
@@ -522,16 +503,17 @@ function ssBanCa(s, id) {
   }
   const n = s.rong ? Math.min(14, 7 + Math.round(s.W / s.H)) : 7, P = .34, dan = Math.floor(s.t / P);
   const sx = s.rong ? s.B.x + s.B.w * .55 : s.cx, sy = s.H * (s.rong ? .9 : .74), sh = s.rong ? s.H * .5 : s.u * .3;
+  const coTrum = i => id === 'luoi' && s.rong && i % 5 === 0; // bang co rong thi bot ca to cho do roi
   const dich = k => { // con ca ma vien thu k nham toi, tinh luc dan toi
     const t = k * P + .26;
-    for (let j = 0; j < n; j++) { const i = (Math.floor(k / 4) * 3 + j) % n, f = ssCaVi(s, i, t); if (f[0] > s.W * (s.rong ? .34 : .08) && f[0] < s.W * .92 && f[1] < sy - sh * .6) return [i, f]; }
+    for (let j = 0; j < n; j++) { const i = (Math.floor(k / 4) * 3 + j) % n, f = ssCaVi(s, i, t); if (!coTrum(i) && f[0] > s.W * (s.rong ? .34 : .08) && f[0] < s.W * .92 && f[1] < sy - sh * .6) return [i, f]; }
     return [0, [s.cx, s.H * .3, 0]];
   };
   const trung = {};
   for (let j = 0; j < 3; j++) { const k = dan - j, tuoi = s.t - k * P - .26; if (tuoi >= 0 && tuoi < .22) trung[dich(k)[0]] = 1 - tuoi / .22; }
   for (let i = n - 1; i >= 0; i--) {
     const sp = ten[i % 5 === 0 ? 0 : 1 + i % 4], im = ssImg(`${thu}/${sp}`), m = LU_ANH[sp];
-    if (!im) continue;
+    if (!im || coTrum(i)) continue;
     const [x, y, dai, dir, nghieng] = ssCaVi(s, i, s.t), g = luDang(sp), k = dai / 100, pha = s.t * (g.nhip || 1) * 1.25 + i * .37;
     const vay = g.dung ? 0 : m[5] * (g.uon === 0 ? 0 : g.tren ? .06 : .11), bong = ssImg(`${thu}/${sp}b`);
     const ve = (hinh, dx, dy) => { c.save(); c.translate(x + dx, y + dy); c.scale(dir, 1); c.rotate(nghieng); luKhung(c, hinh, m, pha, k, 0, .7, vay); c.restore(); };
@@ -539,7 +521,7 @@ function ssBanCa(s, id) {
     ve(im, 0, 0);
     if (trung[i]) { c.save(); c.globalCompositeOperation = 'lighter'; c.globalAlpha = trung[i] * .7; ve(im, 0, 0); c.restore(); }
   }
-  if (id === 'luoi' && s.rong) ssRong(s, t => [s.W * (.62 + .42 * Math.sin(t * .8)), s.H * (.4 + .26 * Math.sin(t * 1.7))], s.t, s.H / 330);
+  if (id === 'luoi' && s.rong) ssRongBay(s, s.H * 1.35, .42);
   // dan, luoi bung, xu
   for (let j = 0; j < 7; j++) {
     const k = dan - j, tuoi = s.t - k * P, [, f] = dich(k), tx = f[0], ty = f[1];
@@ -578,7 +560,7 @@ function ssBanhXe(s, x, y, r, det, goc, mau, chu) { // banh xe nhin nghieng
   const go = c.createLinearGradient(-r, -r, r, r); go.addColorStop(0, '#8a4a1c'); go.addColorStop(.5, '#3c1a08'); go.addColorStop(1, '#a86a2a');
   c.fillStyle = go; c.beginPath(); c.arc(0, 0, r * 1.14, 0, 7); c.fill(); c.strokeStyle = '#f3cd68'; c.lineWidth = r * .035; c.stroke();
   c.rotate(goc);
-  c.textAlign = 'center'; c.font = `700 ${r * (n > 20 ? .1 : .2)}px Georgia,serif`;
+  c.textAlign = 'center'; c.font = `700 ${r * (n > 20 ? .1 : .2)}px serif`;
   for (let i = 0; i < n; i++) {
     c.fillStyle = mau(i); c.beginPath(); c.moveTo(0, 0); c.arc(0, 0, r, -b / 2, b / 2); c.closePath(); c.fill(); c.strokeStyle = '#f3cd6899'; c.lineWidth = r * .008; c.stroke();
     c.fillStyle = '#fff'; c.save(); c.rotate(Math.PI / 2); c.fillText(chu[i], 0, -r * (n > 20 ? .87 : .72)); c.restore(); c.rotate(b);
@@ -616,7 +598,7 @@ function ssBong(c, x, y, r, mau, so, a = 0) {
   const g = c.createRadialGradient(x - r * .35, y - r * .4, r * .1, x, y, r); g.addColorStop(0, '#fff'); g.addColorStop(.25, mau); g.addColorStop(1, '#14040c');
   c.fillStyle = g; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill();
   if (so == null) return;
-  c.save(); c.translate(x, y); c.rotate(a); c.fillStyle = '#fbf5e4'; c.beginPath(); c.arc(0, 0, r * .56, 0, 7); c.fill(); c.fillStyle = '#1a0c14'; c.font = `700 ${r * .68}px Georgia,serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(so, 0, r * .04); c.restore();
+  c.save(); c.translate(x, y); c.rotate(a); c.fillStyle = '#fbf5e4'; c.beginPath(); c.arc(0, 0, r * .56, 0, 7); c.fill(); c.fillStyle = '#1a0c14'; c.font = `700 ${r * .68}px serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(so, 0, r * .04); c.restore();
 }
 function ssKeno(s) {
   ssCanh(s, 'keno/nen', .35);
@@ -729,7 +711,7 @@ function ssLongHo(s) {
   const c = s.c, { x } = ssCho(s), T = 3, v = s.t % T, n = Math.floor(s.t / T), dam = Math.sin(ssTron(v, 1.5, .5) * Math.PI), thang = n % 2;
   const h = s.rong ? s.H * 1.02 : s.u * .62, kc = s.rong ? Math.min(s.B.w * .34, s.H * 1.7) : s.u * .29, y = s.H * (s.rong ? .5 : .34);
   const rx = x - kc + dam * kc * .35, hx = x + kc - dam * kc * .35;
-  if (s.rong) ssRong(s, t => [s.W * (.5 + .46 * Math.sin(t * .9)), s.H * (.5 + .3 * Math.sin(t * 2.1))], s.t, s.H / 300);
+  if (s.rong) ssRongBay(s, s.H * 1.2, .46);
   ssSang(c, rx, y, h * .8, '#20d8ff', .5 + .2 * Math.sin(s.t * 5)); ssSang(c, hx, y, h * .8, '#ff8a20', .5 + .2 * Math.cos(s.t * 5));
   ssAnh(c, 'longhoban/rong', rx, y + Math.sin(s.t * 3) * h * .05, h * (1 + dam * .12), Math.sin(s.t * 2) * .08 + dam * .12);
   ssAnh(c, 'longhoban/ho', hx, y + Math.cos(s.t * 3) * h * .05, h * (1 + dam * .12), -Math.sin(s.t * 2.4) * .08 - dam * .12);
@@ -783,12 +765,11 @@ if (typeof document !== 'undefined' && 'IntersectionObserver' in window) {
   };
   new MutationObserver(nap).observe(document.body, { childList: true, subtree: true });
   const vong = ms => {
-    requestAnimationFrame(vong);
     khung++;
     if (document.hidden || $('dlg').open) return;
     const dung = still();
     if (dung && khung % 20) return;
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.5), ds = [...san.values()].filter(s => s.thay && (!s.sl || s.sl.classList.contains('on')));
+    const dpr = DH.dpr(), ds = [...san.values()].filter(s => s.thay && (!s.sl || s.sl.classList.contains('on')));
     const bat = performance.now();
     ds.forEach((s, i) => {
       // may yeu: chia doi so o moi khung cho khoi giat
@@ -804,5 +785,6 @@ if (typeof document !== 'undefined' && 'IntersectionObserver' in window) {
     cuoi = cuoi * .9 + (performance.now() - bat) * .1;
     nang = cuoi > 11 ? 3 : cuoi > 7 ? 2 : cuoi < 4 ? 1 : nang;
   };
-  requestAnimationFrame(vong);
+  DH.khiDoi(() => { for (const s of san.values()) s.W = 0; });
+  DH.vong(vong, () => DH.cfg().song);
 }

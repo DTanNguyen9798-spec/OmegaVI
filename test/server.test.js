@@ -61,6 +61,16 @@ test('tep tinh: nen, 304 va bo nho dem', async t => {
   assert.match((await raw('GET', '/api/state')).headers['cache-control'], /no-store/);
 });
 
+test('moi anh trong cac thu muc lop/ deu phuc vu duoc', async t => {
+  const { raw } = await boot(t), thu = path.join(__dirname, '../assets/generated');
+  const anh = fs.readdirSync(thu).filter(d => fs.existsSync(path.join(thu, d, 'lop'))).flatMap(d => fs.readdirSync(path.join(thu, d, 'lop')).filter(f => f.endsWith('.webp')).map(f => `/assets/generated/${d}/lop/${f}`));
+  assert.ok(anh.some(p => p.endsWith('/nut_cao.webp')));
+  for (const p of anh) assert.equal((await raw('HEAD', p)).status, 200, p);
+  // Cho '_' o ten tep khong mo them duong dan nao khac
+  for (const p of ['/assets/generated/caothap/lop/../lop/nut_cao.webp', '/assets/generated/caothap/lop/..webp', '/assets/generated/caothap/lop/..%2fnut_cao.webp', '/assets/generated/caothap/lop/nut_cao.png', '/assets/generated/caothap/lop/nut_cao.webp/x'])
+    assert.equal((await raw('GET', p)).status, 404, p);
+});
+
 test('dang ky, dang nhap, dang xuat, cookie va phien', async t => {
   const { app, client, player } = await boot(t);
   const a = await player('Lan_1');

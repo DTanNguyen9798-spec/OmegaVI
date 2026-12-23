@@ -68,3 +68,13 @@
 }
 @media(max-aspect-ratio:1/1) and (max-height:720px){.g-caothap .ct-lich{display:none}.g-caothap .ct-khu{--w:min(100%,calc((100dvh - 410px)*1.18),520px)}}
 @media(max-width:380px){#dlg.g-caothap .chips{gap:6px}#dlg.g-caothap .chips button{width:44px;height:44px;font-size:13px}}
+/* man doc thap: thu gon khung va nut, nut Lat bai/Dung luon bam day man hinh (ke ca khi trinh duyet con thanh dia chi) */
+@media(max-aspect-ratio:1/1) and (max-height:720px){
+.g-caothap .ct-khu{--w:min(100%,calc((100dvh - 440px)*1.18),520px)}
+.g-caothap .ctsan{width:max(var(--w),200px)}
+.g-caothap .ct-khu .ct-nut{aspect-ratio:3/1.6;padding-bottom:4%}
+.g-caothap .ct-khu .ct-nut.cho::before,.g-caothap .ct-khu button.ct-nut:disabled::before{font-size:20px;line-height:1.1}
+.g-caothap .msg{margin:6px 0}
+#dlg.g-caothap .chips{margin:6px 0}
+#dlg.g-caothap #body>:is(.ct-batdau,.ct-dung){position:sticky;bottom:6px;z-index:6}
+}

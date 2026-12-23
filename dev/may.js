@@ -7,6 +7,8 @@
   const DAU = ['Tư', 'Ba', 'Út', 'Sáu', 'Bảy', 'Tám', 'Chín', 'Hai', 'Tí', 'Cu', 'Mười', 'Lão', 'Bé', 'Đại', 'Sơn', 'Hùng'];
   const DUOI = ['Sẹo', 'Lì', 'Chuột', 'Cá Lóc', 'Đầu Đinh', 'Lầy', 'Bụi', 'Gấu', 'Cọp', 'Liều', 'Xăm', 'Đô', 'Cồ', 'Ria Mép', 'Lém', 'Nổ', 'Quậy', 'Phong Trần', 'Bến Xe', 'Bốc Đầu', 'Mắt Kiếng', 'Cá Sấu', 'Sói', 'Ó Đêm', 'Hổ Mang', 'Xế Nổ', 'Tay Bài', 'Thần Tài', 'Cà Khịa', 'Số Đỏ'];
   const ten = id => { const k = ((id - ID0 - 1) * 97 + 13) % (DAU.length * DUOI.length); return `${DAU[k % DAU.length]} ${DUOI[Math.floor(k / DAU.length)]}`; };
+  // Ma ngan de tim: khach K001, may M001..M300
+  const ma = id => id > ID0 ? 'M' + String(id - ID0).padStart(3, '0') : 'K' + String(id).padStart(3, '0');
   const bam = n => { const v = Math.sin(n * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); }; // so co dinh theo may
   const tron = n => Math.max(1000, Math.round(n / 1000) * 1000);
 
@@ -47,11 +49,11 @@
       }
       nho = d; ghi(d); return d;
     }
-    const ra = (s, i) => ({ id: ID0 + i + 1, name: ten(ID0 + i + 1), ...s });
+    const ra = (s, i) => ({ id: ID0 + i + 1, name: ten(ID0 + i + 1), ma: ma(ID0 + i + 1), ...s });
     const sua = fn => { const d = nhip(), kq = fn(d); ghi(d); return kq; };
     const tim = (d, id) => Number.isInteger(id) && d.ds[id - ID0 - 1] || null;
     return {
-      N, ID0, ten, nhip,
+      N, ID0, ten, ma, nhip,
       laMay: id => Number.isInteger(id) && id > ID0 && id <= ID0 + N,
       cai: () => nhip().cai,
       datCai: k => sua(d => Object.assign(d.cai, k)),
@@ -63,6 +65,6 @@
     };
   }
 
-  if (typeof module === 'object' && module.exports) module.exports = { taoMay, N, ID0, ten };
+  if (typeof module === 'object' && module.exports) module.exports = { taoMay, N, ID0, ten, ma };
   else goc.DEV_MAY = taoMay({ kho: localStorage, troDs: GAMES.filter(g => g.ready).map(g => g.id) });
 })(typeof window === 'object' ? window : globalThis);

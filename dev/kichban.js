@@ -59,6 +59,10 @@ const DEV_KICHBAN = (() => {
       chatheo: kb('Chặt heo', 'Máy đánh heo ngay trước lượt đầu của bạn, bạn có tứ quý để chặt', () => ({ bai: DEV_CHATHEO.map(tlPair), truoc: 1 })),
       suyt: kb('Suýt: tới trắng thiếu lá A', 'Bạn có đủ từ 3 tới K, thiếu A mới thành sảnh rồng. Bảy Phong có bốn con 2 và tới trắng', () => ({ bai: bo([...[3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13].map((r, i) => [r, i % 4]), [3, 1], [4, 2], ...[0, 1, 2, 3].map(s => [2, s])]) })),
     },
+    demla: {
+      toitrang: kb('Tới trắng sảnh rồng', 'Bạn có đủ 3 tới A, ba nhà còn lại trả mỗi nhà 13 lá', () => ({ bai: bo([3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 2].map((r, i) => [r, i % 4])), truoc: 0 })),
+      suyt: kb('Suýt: tới trắng thiếu lá A', 'Bạn thiếu A mới thành sảnh rồng. Bảy Phong có bốn con 2 và tới trắng, bạn trả 13 lá', () => ({ bai: bo([...[3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13].map((r, i) => [r, i % 4]), [3, 1], [4, 2], ...[0, 1, 2, 3].map(s => [2, s])]) })),
+    },
     phom: {
       u: kb('Ù ngay', 'Bạn đi đầu với ba phỏm và một lá lẻ, ù khi vừa chia', () => ({ bai: bo([], [[3, 0], [3, 1], [3, 2], [9, 0], [9, 1], [9, 3], [5, 3], [6, 3], [7, 3], [13, 0]]), truoc: 0 })),
       mayu: kb('Máy ù ngay', 'Mèo Mun đi đầu và ù khi vừa chia, bạn thua', () => {
@@ -110,6 +114,16 @@ const DEV_KICHBAN = (() => {
       sao: hu('5 đường sao biển', 'Sao biển và một Ngọc trai thay hình ở giữa', () => ({ q: lap(9, 'sao').map((k, i) => RV_BAG.indexOf(i === 4 ? 'trai' : k)) })),
       truot: kb('Không đường nào', 'Cả 5 đường đều trượt', () => ({ q: ['song', 'oc', 'song', 'oc', 'song', 'oc', 'oc', 'song', 'oc'].map(k => RV_BAG.indexOf(k)) })),
       suyt: kb('Suýt: hai sao biển', 'Hàng đầu có hai Sao biển, ô thứ ba trượt', () => ({ q: ['sao', 'sao', 'oc', 'oc', 'song', 'oc', 'song', 'oc', 'song'].map(k => RV_BAG.indexOf(k)) })),
+    },
+    thantai: {
+      than: hu('5 đường Thần Tài', 'Cả 9 ô là tượng Thần Tài', () => ({ q: lap(9, TN_TUI.indexOf('than')) })),
+      truot: kb('Không đường nào', 'Cả 5 đường đều trượt', () => ({ q: ['nen', 'coc', 'nen', 'coc', 'nen', 'coc', 'coc', 'nen', 'coc'].map(k => TN_TUI.indexOf(k)) })),
+      suyt: kb('Suýt: hai thỏi vàng', 'Hàng đầu có hai Thỏi vàng, ô thứ ba trượt', () => ({ q: ['nen', 'nen', 'coc', 'coc', 'holo', 'coc', 'holo', 'coc', 'holo'].map(k => TN_TUI.indexOf(k)) })),
+    },
+    khongoc: {
+      bi: hu('Toàn ngọc bích', '243 cách, năm cột Ngọc bích', () => ({ q: lap(5, 0).flatMap((x, c) => lap(3, NC_TUI[c].indexOf('bi'))) })),
+      truot: kb('Không trúng', 'Cột hai không có hình nào khớp cột một', () => ({ q: ['do', 'lam', 'luc', 'bi', 'trong', 'binh'].flatMap(k => lap(3, k)).slice(0, 15).map((k, i) => NC_TUI[Math.floor(i / 3)].indexOf(k)) })),
+      suyt: kb('Suýt: hai La bàn', 'Hai La bàn, thiếu một cái mới được trả', () => ({ q: ['laban', 'do', 'do', 'lam', 'lam', 'lam', 'laban', 'luc', 'luc', 'bi', 'bi', 'bi', 'trong', 'trong', 'trong'].map((k, i) => NC_TUI[Math.floor(i / 3)].indexOf(k)) })),
     },
     luoi: {
       batca: hu('Viên kế bắt được cá', 'Viên bắn sau khi sắp chắc chắn bắt được con cá đầu tiên nó trúng. Viên hoàn chip thì tính viên sau', () => ({ q: [0] })),

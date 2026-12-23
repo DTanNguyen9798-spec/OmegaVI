@@ -168,6 +168,8 @@ const CHOI = {
     chatheo: [g => { g.bam('tl-deal'); const may = () => g.run('(() => { const g = w.live.tienlen; while (!g.done && g.turn) tlAct(g.turn, tlBot(tlView(g, g.turn))); })()'); may();
       assert.equal(g.run('tlRank(w.live.tienlen.table[0])'), 12); assert.equal(g.json('w.live.tienlen.table').length, 1); g.run('tlAct(0, [16, 17, 18, 19])'); assert.match(g.json('w.live.tienlen.say'), /CHẶT HEO/); assert.match(g.nhan(), /VÁN SẮP SẴN: Chặt heo/);
       while (!g.json('w.live.tienlen.done')) { g.run('tlAct(0, tlBot(tlView(w.live.tienlen, 0)))'); may(); } }, 100, 380, /Bạn về nhất/] },
+  // Giu truoc 26 x 100; toi trang thu 3 x 13 x 100 tru 5%
+  demla: { toitrang: [g => g.bam('tl-deal'), 2600, 2600 + 3900 - 195, /Sảnh rồng! Bạn về nhất/] },
   phom: { u: [g => g.bam('pm-deal'), 100, 380, /Bạn ù!/], mayu: [g => g.bam('pm-deal'), 100, 0, /Mèo Mun ù!/] },
   poker: { sanhrong: [g => g.bam('deal'), 100, 100000, /Sảnh rồng\. /], tuquy: [g => g.bam('deal'), 100, 15000, /Tứ quý\. /], sanhnho: [g => g.bam('deal'), 100, 1500, /Sảnh\. /] },
   // 20 dong, moi dong 1500 phan 20 muc dat
@@ -179,6 +181,9 @@ const CHOI = {
   rongbien: { barong: [g => g.bam('act'), 100, 25000], ngoc5: [g => { g.run('const r0 = QY.rongbien.round; QY.rongbien.round = (...a) => window.kq = r0(...a)'); g.bam('act'); assert.deepEqual([g.json('kq.free'), g.json('kq.steps').length, g.json('kq.steps[0].scWin')], [15, 16, 5000]); }, 100, g => g.json('kq.total')], truot: [g => g.bam('act'), 100, 0] },
   xuongkeo: { timsao: [g => g.bam('act'), 100, 600 * 20 * 10], truot: [g => g.bam('act'), 100, 0] },
   ruong: { ngoc: [g => g.bam('act'), 100, 10000, /5 đường trúng/], sao: [g => g.bam('act'), 100, 3000, /5 đường trúng/], truot: [g => g.bam('act'), 100, 0, /0 đường trúng/] },
+  thantai: { than: [g => g.bam('act'), 100, 5 * 200 * 20, /5 đường trúng/], truot: [g => g.bam('act'), 100, 0, /Chưa trúng/] },
+  // 243 cach x 190 phan 20 muc dat
+  khongoc: { bi: [g => g.bam('act'), 100, 243 * 190 * 5], truot: [g => g.bam('act'), 100, 0, /Chưa trúng/] },
   dieu: { dutngay: [g => { g.bam('dvFly'); g.run('w.live.dieu.t0 -= 200; PLAY.dieu()'); }, 100, 0, /Dây đứt ở 1\.00x/],
     bay10: [g => { g.bam('dvFly'); assert.equal(g.json('w.live.dieu.c'), 1000); g.run('w.live.dieu.t0 = Date.now() - Math.log(9.9) / DV_K; const n0 = Date.now(); Date.now = () => n0'); g.bam('dvTake'); }, 100, g => { const m = g.json('w.live.dieu.out'); assert.ok(m >= 988 && m <= 992, m); return m; }], tran: [g => { g.bam('dvFly'); g.run('w.live.dieu.t0 -= 90000; PLAY.dieu()'); }, 100, 100000] },
   thabi: { trai: [g => g.bam('act'), 100, 500], phai: [g => { g.cham('lv:gat'); g.bam('act'); }, 100, 2900], giua: [g => { g.cham('lv:em'); g.bam('act'); }, 100, 60] },
@@ -200,7 +205,7 @@ const SUYT = {
   xidach: [g => { g.bam('deal'); g.bam('hit'); }, 100, 0, /Bạn: 22/], caothap: [g => { g.bam('start'); for (let i = 0; i < 12; i++) g.bam('hi'); }, 100, 0],
   poker: [g => g.bam('deal'), 100, 0], denlong: [g => g.run('slSpin()'), 100, 0], trungthu: [g => g.run('slSpin()'), 100, 0],
   caoboi: [g => g.bam('act'), 100, 0], movang: [g => g.bam('act'), 100, 0], rongbien: [g => g.bam('act'), 100, 0], xuongkeo: [g => g.bam('act'), 100, 0],
-  ruong: [g => g.bam('act'), 100, 0, /0 đường trúng/], dieu: [g => { g.bam('dvFly'); g.run('w.live.dieu.t0 -= 60000; PLAY.dieu()'); }, 100, 0, /Dây đứt ở 9\.99x/],
+  ruong: [g => g.bam('act'), 100, 0, /0 đường trúng/], thantai: [g => g.bam('act'), 100, 0, /Chưa trúng/], khongoc: [g => g.bam('act'), 100, 0, /Chưa trúng/], dieu: [g => { g.bam('dvFly'); g.run('w.live.dieu.t0 -= 60000; PLAY.dieu()'); }, 100, 0, /Dây đứt ở 9\.99x/],
   thabi: [g => { g.cham('lv:gat'); g.bam('act'); }, 100, 400], hainhip: [g => { g.bam('tai'); g.bam('open2'); }, 100, 0, /10 điểm, Xỉu/],
   thuyen: [g => { g.bam('sail'); for (let i = 0; i < 10; i++) g.bam('next'); }, 100, 0, /lật thuyền/],
   roulette: [g => { dat('bn', 'n23')(g); g.bam('bnGo'); }, 100, 0, /Ra 10 đen/], baccarat: [g => { dat('bn', 'p')(g); g.bam('bnGo'); }, 100, 0, /Con 8, Cái 9/],
@@ -208,6 +213,7 @@ const SUYT = {
   keno: [g => { dat('kn', 3, 17, 40, 8, 22)(g); g.bam('knspin'); }, 100, 2800, /Trúng 4\/5 số/],
   xocdia: [g => { dat('xd', 'do4')(g); g.bam('shake'); }, 100, 0, /3 đỏ 1 trắng/],
   tienlen: [g => { g.bam('tl-deal'); assert.equal(g.run('tlWhite(w.live.tienlen.hands[0])'), null); }, 100, 0, /Tứ quý heo! Bảy Phong về nhất/],
+  demla: [g => g.bam('tl-deal'), 2600, 1300, /Bạn 13 lá/],
   phom: [g => { g.bam('pm-deal'); assert.equal(g.run('pmBest(w.live.phom.hands[0]).rest.length'), 3); assert.ok(g.run('!!pmU([...w.live.phom.hands[0], [11, 2]])')); }, 100, 0, /Mèo Mun ù!/],
   // 3 bay o 22-24: mo 21 o ngoc dau roi giam bay
   khobau: [g => { g.bam('kbGo'); for (let i = 0; i <= 21; i++) g.cham('kb:' + i); assert.equal(g.json('w.live.khobau.open.length'), 21); }, 100, 0, /Trúng bẫy/],
@@ -276,4 +282,16 @@ test('hai tab: chi mot ben nhan kich ban; ket qua chi ghi mot lan', async t => {
   for (const b of [{ id: 999, bet: 1, back: 1 }, { id: l[0].id, bet: -1, back: 0 }, { id: 'x' }]) assert.equal((await a.post('chot', b)).status, 400);
   for (const b of [{ tro: 'taixiu', kb: 'constructor' }, { tro: '__proto__', kb: 'toString' }, {}]) assert.equal((await a.post('next', b)).status, 400);
   await a.post('next', { tro: 'keno', kb: 'trunghet' }); assert.equal((await a.post('clear', { tro: 'keno' })).json.n, 1); assert.equal((await a.post('clear', { tro: 'la' })).status, 400);
+});
+
+test('tao-admin: tao quan tri tren du lieu Dev, chay truoc hay sau khi co du lieu deu duoc', t => {
+  const dir = tam(t), env = { ...process.env, DEV_DATA: dir };
+  const chay = (args, input) => spawnSync(process.execPath, [path.join(ROOT, 'dev.js'), ...args], { encoding: 'utf8', env, input, timeout: 20000 });
+  for (const thong of [/Đã tạo/, /Đã đặt lại/]) {
+    const r = chay(['tao-admin', 'chu'], 'mat-khau-thu-12345\n');
+    assert.equal(r.status, 0, r.stderr); assert.match(r.stdout, thong);
+  }
+  assert.equal(chay(['accounts', 'list']).status, 0);
+  const s = openDb(dir, true);
+  try { assert.equal(s.q('SELECT COUNT(*) n FROM admins').get().n, 1); } finally { s.db.close(); }
 });

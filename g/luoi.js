@@ -20,11 +20,11 @@ const LU_FISH = [
   { id: 'map', name: 'Cá mập', m: 70, len: 296, spd: 34, n: 1, max: 1, wt: 2 },
   { id: 'rong', name: 'Rồng biển', m: 150, len: 150, spd: 38, n: 1, max: 1, wt: 0 },
 ];
-// Dang cua tung hinh. cao: nua be cao vung trung dan, nhip: nhip quay moi giay, tren: nhin tu tren nen xoay han theo huong boi, uon: do mem than, than: trum co than dai noi sau dau
+// Dang cua tung hinh. cao: nua be cao vung trung dan, nhip: nhip quay moi giay, tren: nhin tu tren nen xoay han theo huong boi, uon: do mem than, trum: rong trum (dai khung nguyen con, khong uon anh, khong bi hut)
 const LU_DANG = {
   com: { cao: 15, nhip: 2.1 }, neon: { cao: 17, nhip: 1.9 }, he: { cao: 26, nhip: 1.35 }, xanh: { cao: 27, nhip: 1.25 }, buom: { cao: 32, nhip: 1.1 }, noc: { cao: 28, nhip: 1 },
   duoi: { cao: 42, nhip: .55, tren: 1, uon: 0 }, rua: { cao: 40, nhip: .5, tren: 1, uon: 0 }, muc: { cao: 18, nhip: .8, tren: 1, uon: .5 }, kiem: { cao: 20, nhip: 1.2 }, map: { cao: 25, nhip: .8 },
-  rong: { nhip: .6, than: 'rongthan', dau: 'rongdau' },
+  rong: { nhip: .4, dung: 1, trum: 1 },
   // Long Cung
   cavang: { nhip: 1.5 }, koi: { nhip: 1.1, tren: 1 }, tien: { nhip: 1 }, haima: { nhip: .9, uon: .3 }, cua: { cao: 40, nhip: 1.2, tren: 1, uon: 0 }, ocanh: { nhip: .7, uon: .3 }, bachtuoc: { nhip: .7, uon: .4 }, carong: { nhip: 1 }, nghe: { nhip: .8 }, quy: { nhip: .45, tren: 1 },
   // Bien Bang
@@ -59,7 +59,13 @@ function luLoai(id = luVg) {
 }
 
 // ===== Toan va ke toan chip =====
-const luRoll = (m, r = rnd) => r(1000 * m) < luTile();
+// Quan tri chinh rieng tung loai (g/tile.js): co hoi bat tinh tren 1 trieu; khong chinh thi muc chung chia he so
+const luRieng = id => window.caChet?.(luVg, id);
+const luChet = f => luRieng(f.id) ?? luTile() * 1000 / f.m;
+const luCoRieng = () => luLoai().some(f => luRieng(f.id) !== undefined);
+const luPt = v => v.toLocaleString('vi-VN', { maximumFractionDigits: 4 });
+const luKhoang = () => { const a = luLoai().map(f => Math.round(f.m * luChet(f) / 100) / 100), lo = Math.min(...a), hi = Math.max(...a); return lo === hi ? `${luPt(lo)}%` : `từ ${luPt(lo)}% đến ${luPt(hi)}% tùy loài`; };
+const luRoll = (m, r = rnd, id) => { const c = id === undefined ? undefined : luRieng(id); return c === undefined ? r(1000 * m) < luTile() : r(1e6) < c; };
 const luFresh = () => ({ done: false, bet: 0, back: 0, shots: 0, air: 0, airN: 0, got: {}, ...window.tileMoi?.(luVg) });
 const luCur = () => w.live[luVg] && !w.live[luVg].done ? w.live[luVg] : null;
 // Ban mot vien: tru chip ngay, ghi vao me dang do
@@ -75,7 +81,7 @@ function luHit(bet, f, r = rnd) {
   if (!L) return 0;
   L.air -= bet; L.airN--;
   let win = 0;
-  if (luRoll(f.m, r)) { win = bet * f.m; w.chip += win; L.back += win; L.got[f.id] = (L.got[f.id] || 0) + 1; }
+  if (luRoll(f.m, r, f.id)) { win = bet * f.m; w.chip += win; L.back += win; L.got[f.id] = (L.got[f.id] || 0) + 1; }
   save();
   return win;
 }
@@ -290,8 +296,7 @@ const LU_ANH = {
   muc: [68, 4, -73.33, -29.05, 145.24, 61.9],
   kiem: [56, 7, -63.54, -48.97, 135.09, 88.65],
   map: [68, 4, -64.9, -43.33, 125.84, 88.09],
-  rongdau: [40, 5, -77.45, -68.0, 145.45, 136.36],
-  rongthan: [1, 1, -200.0, -46.93, 368.0, 110.67],
+  rong: [40, 5, -160.97, -99.73, 305.8, 199.47],
   bachtuoc: [68, 4, -63.84, -37.71, 121.21, 78.11],
   carong: [56, 7, -65.9, -34.82, 123.42, 70.52],
   cavang: [36, 6, -78.18, -49.55, 120.45, 97.73],
@@ -337,14 +342,14 @@ function luTai() {
   if (typeof Image === 'undefined') return;
   const v = LU_VUNG[luVg];
   // duoi b: bong do, duoi q: hao quang
-  for (const n of luLoai().flatMap(f => { const d = luDang(f.id); return d.than ? [d.dau, d.than] : [f.id]; }).flatMap(i => [i, i + 'b', ...(LU_QUANG.includes(i) ? [i + 'q'] : [])])) {
+  for (const n of luLoai().map(f => f.id).flatMap(i => [i, i + 'b', ...(LU_QUANG.includes(i) ? [i + 'q'] : [])])) {
     if (LU_CA[n]) continue;
     const i = LU_CA[n] = new Image();
     i.src = `assets/generated/${v.thu}/lop/${n}.webp`;
   }
   luNen('xu');
 }
-const LU_QUANG = ['map', 'kiem', 'muc', 'rongdau', 'quy', 'nghe', 'carong', 'lunggu', 'satthu', 'cuatuyet', 'casau', 'baba', 'ran', 'thuyquai', 'taungam', 'kiemvang', 'muclua', 'ruapha'];
+const LU_QUANG = ['map', 'kiem', 'muc', 'quy', 'nghe', 'carong', 'lunggu', 'satthu', 'cuatuyet', 'casau', 'baba', 'ran', 'thuyquai', 'taungam', 'kiemvang', 'muclua', 'ruapha'];
 const LU_NEN = {}; // nen, xu
 function luNen(n, thu = 'ca') {
   if (typeof Image === 'undefined') return null;
@@ -353,6 +358,7 @@ function luNen(n, thu = 'ca') {
   return LU_NEN[k].naturalWidth ? LU_NEN[k] : null;
 }
 const luHinh = id => luDang(id).dau || id;
+const luTiet = () => window.DH?.cfg().tiet ?? 0; // muc do hoa thap thi bo bot lop ve (g/dohoa.js)
 const luCa = id => { const i = LU_CA[luHinh(id)]; return i?.naturalWidth ? i : null; };
 // Ve mot khung cua luoi anh. pha: 0..1 trong mot nhip quay; k: px moi don vi
 // uon: do cong than (moi don vi); than uon theo khuc cua bang cac lat doc xo nghieng noi lien nhau
@@ -367,7 +373,7 @@ function luKhung(c, i, m, pha, k, uon = 0, chom = .7, vay = 0, tron = false) {
   }
   const [n, cot, x, y, w, h] = m, q = Math.floor((pha % 1 + 1) % 1 * n) % n, sw = (i.naturalWidth || i.width) / cot, sh = (i.naturalHeight || i.height) / Math.ceil(n / cot);
   const sx = q % cot * sw, sy = Math.floor(q / cot) * sh;
-  if (Math.abs(uon) * k < 6e-4 && Math.abs(vay) * k < .6) { // cong duoi 1px thi ve mot lan cho nhe
+  if (luTiet() > 1 || Math.abs(uon) * k < 6e-4 && Math.abs(vay) * k < .6) { // cong duoi 1px thi ve mot lan cho nhe
     c.drawImage(i, sx, sy, sw, sh, x * k, y * k, w * k, h * k); return; }
   const N = w * k > 260 ? 16 : w * k > 130 ? 11 : 8, b = w / N;
   const lech = v => { const t = (x + w - v) / w; return uon * v * v / 2 + vay * t * t * Math.sin(pha * 12.566 - t * 5); };
@@ -390,7 +396,7 @@ function luThumb(f) {
   const ve = () => {
     const i = luCa(f.id);
     c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, 112, 80);
-    if (i) { const m = LU_ANH[luHinh(f.id)], k = Math.min(108 / m[4], 76 / m[5]); c.translate(56 - (m[2] + m[4] / 2) * k, 40 - (m[3] + m[5] / 2) * k); luKhung(c, i, m, 0, k); return; }
+    if (i) { const m = LU_ANH[f.id], k = Math.min(108 / m[4], 76 / m[5]); c.translate(56 - (m[2] + m[4] / 2) * k, 40 - (m[3] + m[5] / 2) * k); luKhung(c, i, m, 0, k); return; }
     if (!a) return;
     c.setTransform(.7, 0, 0, .7, 58, 40);
     a.parts.forEach(p => {
@@ -400,7 +406,7 @@ function luThumb(f) {
     a.body(c);
   };
   ve();
-  const i = LU_CA[luHinh(f.id)];
+  const i = LU_CA[f.id];
   if (i && !i.complete) i.addEventListener('load', ve);
   return e;
 }
@@ -427,13 +433,12 @@ function luPath(f, dir, y0) {
   let L = 0, q = [f.p[0] * lu.W, f.p[1] * lu.H];
   for (let i = 1; i <= 12; i++) { const [x, y] = luBez(f.p, i / 12), n = [x * lu.W, y * lu.H]; L += Math.hypot(n[0] - q[0], n[1] - q[1]); q = n; }
   f.L = L;
-  if (luDang(f.sp.id).than) f.waves = L / (64 * lu.s); // khuc luon cua rong dai chung mot than
 }
 function luSpawn(sp, u = 0) {
   const dir = Math.random() < .5 ? 1 : -1, n = sp.n > 1 ? sp.n - (Math.random() * 2 | 0) : 1;
   let base = null;
   for (let i = 0; i < n && lu.fish.length < lu.cap + 1; i++) {
-    const f = { sp, u: u - i * sp.len * .9 * lu.s / lu.W, ph: rand(0, 6), t: rand(0, 9), hit: 0, dead: 0, waves: rand(3, 6), amp: luDang(sp.id).than ? 42 : rand(4, 14), x: -999, y: -999, a: 0, pha: rand(0, 1), nhip: rand(.9, 1.12), cho: luDang(sp.id).than ? null : rand(1, 7) };
+    const f = { sp, u: u - i * sp.len * .9 * lu.s / lu.W, ph: rand(0, 6), t: rand(0, 9), hit: 0, dead: 0, waves: rand(3, 6), amp: luDang(sp.id).trum ? 20 : rand(4, 14), x: -999, y: -999, a: 0, pha: rand(0, 1), nhip: rand(.9, 1.12), cho: luDang(sp.id).trum ? null : rand(1, 7) };
     if (base) { f.p = base.p.map((v, j) => j % 2 ? v + (i % 2 ? 1 : -1) * Math.ceil(i / 2) * .028 : v); f.L = base.L; f.waves = base.waves; f.amp = base.amp; }
     else { luPath(f, dir); base = f; }
     f.rate = sp.spd * lu.s * (still() ? .8 : 1) / f.L;
@@ -450,14 +455,7 @@ function luPlace(f) {
   let g = Math.atan2(b[1] - a[1], b[0] - a[0]) - Math.atan2(a[1] - z[1], a[0] - z[0]);
   g = Math.atan2(Math.sin(g), Math.cos(g));
   f.cong = luClamp(g / 45, -.011, .011);
-  if (!luDang(f.sp.id).than) return;
-  // cac dot than rong cach deu nhau doc duong boi, tinh tu gay ve duoi
-  const m = LU_ANH[luDang(f.sp.id).than], b1 = m[4] / LU_DOT * k; let u = f.u - 12 * k / f.dai, p = luPos(f, u); f.than = [p];
-  for (let i = 0; i < LU_DOT; i++) {
-    const e = luPos(f, u - .003), d = Math.max(f.L * .2, Math.hypot(e[0] - p[0], e[1] - p[1]) / .003); u -= b1 / d; p = luPos(f, u); f.than.push(p);
-  }
 }
-const LU_DOT = 48;
 function luStock(dt) {
   const live = lu.fish.filter(f => !f.dead);
   if ((lu.bossIn -= dt) <= 0 && !live.some(f => f.sp.m === 150)) {
@@ -470,13 +468,13 @@ function luStock(dt) {
   if (sp) luSpawn(sp, lu.filling ? rand(.12, .8) : 0);
 }
 // Cac hinh tron / elip de va cham
+const LU_VONG = [[83, -45, 32], [33, -14, 18], [17, 27, 22], [-14, 32, 17], [-46, -5, 17], [-80, 6, 19], [-121, 25, 15], [-146, 1, 12], [17, 63, 17], [-83, 41, 14]];
 function luTouch(f, x, y) {
   const s = lu.s;
-  if (luDang(f.sp.id).than) {
-    const k = f.sp.len * s / 100;
-    if (Math.hypot(x - f.x, y - f.y) < 32 * k) return true;
-    for (let i = 0; i < LU_DOT; i += 3) if (Math.hypot(x - f.than[i][0], y - f.than[i][1]) < (25 - i * .38) * k) return true;
-    return false;
+  if (luDang(f.sp.id).trum) { // rong: chuoi vong tron theo dang chu S trong khung hinh (don vi 1/100 chieu dai, mat quay phai)
+    const k = f.sp.len * s / 100, trai = Math.cos(f.a) < 0, g = .16 * Math.tanh(Math.atan2(Math.sin(f.a), Math.abs(Math.cos(f.a))));
+    const dx = (x - f.x) * (trai ? -1 : 1), dy = y - f.y, u = (dx * Math.cos(g) + dy * Math.sin(g)) / k, v = (-dx * Math.sin(g) + dy * Math.cos(g)) / k;
+    return LU_VONG.some(([a, b, r]) => Math.hypot(u - a, v - b) < r);
   }
   const k = f.sp.len * s / 100, c = Math.cos(f.a), n = Math.sin(f.a), dx = x - f.x, dy = y - f.y;
   const tall = luDang(f.sp.id).cao || (LU_ANH[f.sp.id]?.[5] || 72) * .36;
@@ -545,7 +543,7 @@ function luMoi() { // ho tro: goi them ca hoac gom ca, mien phi
     const ds = lu.loai.filter(f => f.wt && f.m <= 12), cu = lu.cap, truoc = new Set(lu.fish); lu.cap = cu + 8;
     for (let i = 0; i < 3; i++) luSpawn(ds[Math.random() * ds.length | 0], k.kieu === 'ho' ? .3 + i * .2 : .04 + i * .06);
     lu.cap = cu;
-    if (k.kieu === 'ho') for (const f of lu.fish) if (!truoc.has(f) && !luDang(f.sp.id).than) { f.kx = x - f.x; f.ky = y - f.y; luPlace(f); } // ca phun len tu ho
+    if (k.kieu === 'ho') for (const f of lu.fish) if (!truoc.has(f) && !luDang(f.sp.id).trum) { f.kx = x - f.x; f.ky = y - f.y; luPlace(f); } // ca phun len tu ho
   }
   if (k.kieu === 'den' || k.kieu === 'hut') lu.hut = { x, y, t: 0, dai: k.dai };
   lu.fx.push({ k: k.kieu, t: 0, song: k.dai, x, y, mau: k.mau }); luSfx('wave'); luNut();
@@ -596,7 +594,7 @@ function luMayBuoc(dt) {
     for (let i = 0; i < n; i++) {
       b.x += b.vx * dt / n; b.y += b.vy * dt / n;
       const f = lu.fish.find(f => !f.dead && luTouch(f, b.x, b.y)); if (!f) continue;
-      f.hit = Math.max(f.hit, .2); const got = Math.random() * 1000 * f.sp.m < luTile(); lu.nets.push({ x: b.x, y: b.y, t: 0, r: 24 * s, got, mo: .5 });
+      f.hit = Math.max(f.hit, .2); const got = luRoll(f.sp.m, n => Math.random() * n, f.sp.id); lu.nets.push({ x: b.x, y: b.y, t: 0, r: 24 * s, got, mo: .5 });
       if (got) { f.dead = .001; const win = b.bet * f.sp.m; b.m.diem += win; lu.texts.push({ x: f.x, y: f.y, t: 0, s: `${b.m.ten} +${fmt(win)}`, may: LU_MAU[lu.may.indexOf(b.m)] || '#fff' }); }
       return false;
     }
@@ -657,7 +655,7 @@ function luStep(dt0) {
       else if ((f.cho -= dt) <= 0) { f.cho = rand(4, 11); if (f.sp.len < 200) f.lao = rand(.7, 1.3); }
     }
     const da = f.hit > 0 ? .3 : (1 + .28 * Math.sin(f.t * .8 + f.ph)) * (f.lao > 0 ? 2.1 : 1);
-    if (!f.dead && !luDang(f.sp.id).than) { // hut: ca don ve tam, het thi tra ve duong boi
+    if (!f.dead && !luDang(f.sp.id).trum) { // hut: ca don ve tam, het thi tra ve duong boi
       const h = lu.hut;
       if (h) { const k = Math.min(1, dt0 * 1.6), goc = f.ph * 7; f.kx = (f.kx || 0) + (h.x + Math.cos(goc) * 170 * s - f.x) * k; f.ky = (f.ky || 0) + (h.y + Math.sin(goc) * 105 * s - f.y) * k; }
       else if (f.kx || f.ky) { const k = Math.max(0, 1 - dt0 * 1.2); f.kx *= k; f.ky *= k; }
@@ -667,7 +665,7 @@ function luStep(dt0) {
     f.v = (f.v ?? 1) + (da - (f.v ?? 1)) * Math.min(1, dt * (da > (f.v ?? 1) ? 3.2 : 1.8)); // tang toc dut khoat, giam toc troi dai
     const buoc = f.dead ? 0 : f.rate * f.v * cham * f.L; // px moi don vi dt
     // nhip duoi theo quang duong boi: moi nhip di duoc khoang 3/4 than, them chut khua nhe khi dung troi
-    const dang = luDang(f.sp.id), vong = dang.than ? 1.5 * (.45 + .55 * f.v) * cham : Math.min(2, .3 * (dang.nhip || 1) * cham + buoc / (f.sp.len * s * .75)) * (f.hit > 0 ? 1.8 : 1);
+    const dang = luDang(f.sp.id), vong = dang.trum ? 1.5 * (dang.nhip || 1) * (.45 + .55 * f.v) * cham : Math.min(2, .3 * (dang.nhip || 1) * cham + buoc / (f.sp.len * s * .75)) * (f.hit > 0 ? 1.8 : 1);
     const nhip = f.dead ? 2.5 * 1.5 * (dang.nhip || 1) : vong * (f.nhip || 1);
     f.pha = (f.pha || 0) + dt * nhip; f.hz = nhip * LU_NHANH;
     if (f.dead) { f.dead += dt; continue; }
@@ -678,12 +676,12 @@ function luStep(dt0) {
     f.huong = huong; f.quay = f.quay == null ? huong : f.quay + luClamp(huong - f.quay, -dt * 3.2, dt * 3.2);
     f.goc = f.goc == null ? f.a : f.goc + Math.atan2(Math.sin(f.a - f.goc), Math.cos(f.a - f.goc)) * Math.min(1, dt * 6);
     // vet bot khi lao nhanh
-    if (f.lao > 0 && f.v > 1.45 && !still() && (f.bot = (f.bot || 0) - dt) <= 0) {
+    if (f.lao > 0 && f.v > 1.45 && !still() && !luTiet() && (f.bot = (f.bot || 0) - dt) <= 0) {
       const l = f.sp.len * s * .42; f.bot = .045;
       (lu.bot ||= []).push({ x: f.x - Math.cos(f.a) * l + rand(-5, 5) * s, y: f.y - Math.sin(f.a) * l + rand(-7, 7) * s, t: 0, r: rand(1.4, 3.6) * s });
     }
   }
-  lu.fish = lu.fish.filter(f => f.dead < .8 && f.u < (luDang(f.sp.id).than ? 1 + 4 * f.sp.len * s / f.L : 1));
+  lu.fish = lu.fish.filter(f => f.dead < .8 && f.u < (luDang(f.sp.id).trum ? 1 + 1.7 * f.sp.len * s / f.L : 1));
   let changed = false;
   const bo = b => { if (Object.getOwnPropertyDescriptor(b, 'bet')?.writable) (lu.kho ||= []).push(b); return false; }; // dung lai doi tuong dan (ban DEV gan getter thi bo qua)
   lu.shots = lu.shots.filter(b => {
@@ -830,65 +828,30 @@ function luDo(ten, img) {
   c.globalCompositeOperation = 'source-atop'; c.fillStyle = '#ff1a10c0'; c.fillRect(0, 0, e.width, e.height);
   return LU_DO[ten] = e;
 }
-// Dan mot tam giac anh (u,v) len man hinh (x,y), noi rong nua px de khong ho mach
-function luTam(c, im, u0, v0, u1, v1, u2, v2, x0, y0, x1, y1, x2, y2, no = 1.6) {
-  const D = (u1 - u0) * (v2 - v0) - (u2 - u0) * (v1 - v0), A = ((x1 - x0) * (v2 - v0) - (x2 - x0) * (v1 - v0)) / D, B = ((y1 - y0) * (v2 - v0) - (y2 - y0) * (v1 - v0)) / D;
-  const C = ((x2 - x0) * (u1 - u0) - (x1 - x0) * (u2 - u0)) / D, E = ((y2 - y0) * (u1 - u0) - (y1 - y0) * (u2 - u0)) / D, gx = (x0 + x1 + x2) / 3, gy = (y0 + y1 + y2) / 3;
-  c.save(); c.beginPath();
-  for (const [x, y] of [[x0, y0], [x1, y1], [x2, y2]]) { const d = Math.hypot(x - gx, y - gy) || 1; c.lineTo(x + (x - gx) / d * no, y + (y - gy) / d * no); }
-  c.clip(); c.transform(A, B, C, E, x0 - A * u0 - C * v0, y0 - B * u0 - E * v0);
-  const l = Math.max(0, Math.min(u0, u1, u2) - 4), r = Math.min(im.naturalWidth, Math.max(u0, u1, u2) + 4);
-  c.drawImage(im, l, 0, r - l, im.naturalHeight, l, 0, r - l, im.naturalHeight); c.restore();
-}
-function luRongThan(c, f, k, gone, bong) {
-  const th = luDang(f.sp.id).than, im = LU_CA[bong ? th + 'b' : th], m = LU_ANH[th], P = f.than;
-  if (!im?.naturalWidth || !P) return;
-  if (bong) { c.save(); c.translate(13 * lu.s, 24 * lu.s); c.globalAlpha *= .4; }
-  else { c.save(); c.globalCompositeOperation = 'lighter'; c.lineCap = c.lineJoin = 'round'; c.strokeStyle = '#ff7a10';
-  const mo = c.globalAlpha;
-  for (let j = 0; j < 9; j++) {
-    const day = 84 - j * 6, a = .018 + j * .004;
-    c.globalAlpha = mo * a; c.lineWidth = day * k; c.beginPath(); P.forEach((p, i) => i < LU_DOT - 8 && (i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1]))); c.stroke();
-  }
-  c.restore(); }
-  // than uon theo luoi tam giac: moi dot mot cap duong ngang vuong goc voi duong boi nen lung, chan khong bi xe
-  const lat = (Math.cos(f.a) < 0 ? -1 : 1) * (1 - gone) * k, buoc = bong ? 4 : 1, H = im.naturalHeight, N = LU_DOT / buoc, sw = im.naturalWidth / N;
-  const ngang = i => {
-    const p = P[Math.max(0, i - 2)], q = P[Math.min(LU_DOT, i + 2)], d = Math.hypot(p[0] - q[0], p[1] - q[1]) || 1, x = (q[1] - p[1]) / d * lat, y = (p[0] - q[0]) / d * lat, o = P[i];
-    return [o[0] + x * m[3], o[1] + y * m[3], o[0] + x * (m[3] + m[5]), o[1] + y * (m[3] + m[5])];
-  };
-  for (let j = 0; j < N; j++) { // tu duoi len gay
-    const a = ngang(LU_DOT - j * buoc), b = ngang(LU_DOT - (j + 1) * buoc), u = j * sw;
-    luTam(c, im, u, 0, u + sw, 0, u, H, a[0], a[1], b[0], b[1], a[2], a[3], bong ? .3 : 1.6);
-    luTam(c, im, u + sw, H, u, H, u + sw, 0, b[2], b[3], a[2], a[3], b[0], b[1], bong ? .3 : 1.6);
-  }
-  if (bong) c.restore();
-}
 function luFish3d(c, f, img) {
-  const sp = f.sp, k = sp.len * lu.s / 100, gone = f.dead / .8, g3 = luDang(sp.id), rong = !!g3.than, ten = luHinh(sp.id), m = LU_ANH[ten];
+  const sp = f.sp, k = sp.len * lu.s / 100, gone = f.dead / .8, g3 = luDang(sp.id), ten = sp.id, m = LU_ANH[ten];
   c.save();
   if (gone) c.globalAlpha = gone < .5 ? 1 : 2 - gone * 2;
-  if (rong) { luRongThan(c, f, k, gone, true); luRongThan(c, f, k, gone); }
   c.translate(f.x, f.y);
-  const spin = (f.hit > 0 && !f.dead ? Math.sin(f.t * 14) * .07 * Math.min(1, f.hit * 5) : 0) + gone * gone * 4, goc = rong ? f.a : f.goc ?? f.a, quay = rong ? 0 : f.quay ?? 0, trai = quay ? quay < 0 : Math.cos(f.a) < 0;
+  const spin = (f.hit > 0 && !f.dead ? Math.sin(f.t * 14) * .07 * Math.min(1, f.hit * 5) : 0) + gone * gone * 4, goc = g3.trum ? f.a : f.goc ?? f.a, quay = g3.trum ? 0 : f.quay ?? 0, trai = quay ? quay < 0 : Math.cos(f.a) < 0;
   let uon = f.cong || 0;
   if (g3.tren) c.rotate(goc + spin);
   else {
     const be = quay ? Math.max(.16, Math.abs(quay)) : 1; // dang quay dau thi than thu lai theo phoi canh
     if (trai) { c.scale(-be, 1); uon = -uon; } else if (be < 1) c.scale(be, 1);
     const g = Math.atan2(Math.sin(goc), Math.abs(Math.cos(goc)));
-    c.rotate((g3.dung ? .16 * Math.tanh(g) : rong ? g * .8 : .8 * Math.tanh(g / .8)) + spin);
+    c.rotate((g3.dung ? .16 * Math.tanh(g) : .8 * Math.tanh(g / .8)) + spin);
   }
   const co = 1 - gone * .55; c.scale(co, co);
-  const vay = rong || g3.dung || still() ? 0 : m[5] * (g3.uon === 0 ? 0 : g3.tren ? .06 : .11) * luClamp(.35 + .65 * (f.v ?? 1), .5, 1.6); // boi nhanh quat manh, troi thi nhe
-  const tron = !rong && f.hz * m[0] < 40;
-  if (rong || g3.dung) uon = 0; else uon *= g3.uon ?? 1;
+  const vay = g3.dung || still() ? 0 : m[5] * (g3.uon === 0 ? 0 : g3.tren ? .06 : .11) * luClamp(.35 + .65 * (f.v ?? 1), .5, 1.6); // boi nhanh quat manh, troi thi nhe
+  const tron = !g3.trum && f.hz * m[0] < 40 && !luTiet();
+  if (g3.dung) uon = 0; else uon *= g3.uon ?? 1;
   const bong = LU_CA[ten + 'b'], q = LU_CA[ten + 'q'];
-  if (bong?.naturalWidth) { // bong do lech xuong duoi ben phai man hinh, doi nguoc ve truc cua ca
+  if (bong?.naturalWidth && !luTiet()) { // bong do lech xuong duoi ben phai man hinh, doi nguoc ve truc cua ca
     const M = c.getTransform(), a = c.globalAlpha, h = (10 + sp.len * .09) * lu.s * lu.d;
     c.globalAlpha = a * .42; c.setTransform(M.a, M.b, M.c, M.d, M.e + h * .55, M.f + h); luKhung(c, bong, m, f.pha, k, 0, .7, vay); c.setTransform(M); c.globalAlpha = a;
   }
-  if (q?.naturalWidth) { const a = c.globalAlpha; c.globalAlpha = a * (.8 + .2 * Math.sin(f.t * 3)); luKhung(c, q, m, f.pha, k, uon, .15, vay); c.globalAlpha = a; }
+  if (q?.naturalWidth && luTiet() < 2) { const a = c.globalAlpha; c.globalAlpha = a * (.8 + .2 * Math.sin(f.t * 3)); luKhung(c, q, m, f.pha, k, uon, .15, vay); c.globalAlpha = a; }
   luKhung(c, img, m, f.pha, k, uon, .7, vay, tron);
   if (f.hit > .22 || f.dead && f.dead < .2) { const i = luDo(ten, img); c.globalAlpha *= f.dead ? .6 : sp.m >= 20 ? .28 : .5; luKhung(c, i, m, f.pha, k, uon, .7, vay); }
   c.restore();
@@ -911,7 +874,7 @@ function luSao(c, x, y, r) {
   c.drawImage(luSaoO, x - r, y - r, r * 2, r * 2);
 }
 function luHaoSau(c, f) {
-  const h = LU_HANG(f.sp.m); if (!h || f.dead) return;
+  const h = LU_HANG(f.sp.m); if (!h || f.dead || luTiet() > 1) return;
   const s = lu.s, R = f.sp.len * s * (h > 2 ? .82 : .7), em = still(), T = em ? 0 : f.t, l = LU_TIAMAU[h];
   c.save(); c.globalCompositeOperation = 'lighter';
   c.globalAlpha = .34 + .08 * Math.sin(T * 2.4); luDom(c, f.x, f.y, R * 1.15, l[0]);
@@ -923,7 +886,7 @@ function luHaoSau(c, f) {
 }
 function luHaoTruoc(c, f) {
   const h = LU_HANG(f.sp.m); if (f.dead) return;
-  if (h && !still()) {
+  if (h && !still() && luTiet() < 2) {
     const s = lu.s, m = LU_ANH[luHinh(f.sp.id)] || [0, 0, -50, -30, 100, 60], a = f.sp.len * s / 100 * m[4] * .36, b = f.sp.len * s / 100 * m[5] * .26, co = Math.cos(f.a), si = Math.sin(f.a), dung = luDang(f.sp.id).dung;
     c.save(); c.globalCompositeOperation = 'lighter';
     for (let i = 0; i < 2 + h * 2; i++) { // sao nhay sang luan phien tren minh ca
@@ -933,7 +896,7 @@ function luHaoTruoc(c, f) {
     c.restore();
   }
   if (f.sp.m >= 12 && f.x > 0 && f.x < lu.W) { // bien he so
-    const h2 = Math.max(1, h), z = (12 + h2 * 3) * Math.max(.85, lu.s), y = f.y - (LU_ANH[luHinh(f.sp.id)]?.[5] || 70) * .4 * f.sp.len * lu.s / 100 - z * .4, w = z * (String(f.sp.m).length * .58 + 1.5), x = luClamp(f.x, w / 2, lu.W - w / 2);
+    const h2 = Math.max(1, h), z = (12 + h2 * 3) * Math.max(.85, lu.s), y = f.y - (LU_ANH[f.sp.id]?.[5] || 70) * .4 * f.sp.len * lu.s / 100 - z * .4, w = z * (String(f.sp.m).length * .58 + 1.5), x = luClamp(f.x, w / 2, lu.W - w / 2);
     c.save(); c.beginPath(); c.roundRect(x - w / 2, y - z * .62, w, z * 1.24, z * .62); c.fillStyle = ['', '#0c3a8ae0', '#a01436e8', '#6a10b0f0'][h2]; c.fill(); c.lineWidth = 1.6; c.strokeStyle = h > 1 ? '#ffe28a' : '#9ae8ff'; c.stroke(); luSo(c, `x${f.sp.m}`, x, y + z * .06, z); c.restore();
   }
 }
@@ -1041,7 +1004,7 @@ function luNoVung(c, n, kieu) {
 }
 // Song Nuoc: con lon bi hat van thang vao man hinh, kinh nut roi truot xuong
 function luKinh(c) {
-  const v = lu.kinh, im = luCa(v.sp.id), m = LU_ANH[luHinh(v.sp.id)], { W, H, s } = lu, bay = Math.min(1, v.t / .38), sau = Math.max(0, v.t - .38), x = v.x + (v.dx - v.x) * bay, y = v.y + (v.dy - v.y) * bay - 90 * s * Math.sin(bay * Math.PI) + 170 * s * sau ** 2;
+  const v = lu.kinh, im = luCa(v.sp.id), m = LU_ANH[v.sp.id], { W, H, s } = lu, bay = Math.min(1, v.t / .38), sau = Math.max(0, v.t - .38), x = v.x + (v.dx - v.x) * bay, y = v.y + (v.dy - v.y) * bay - 90 * s * Math.sin(bay * Math.PI) + 170 * s * sau ** 2;
   c.save(); c.globalAlpha = .95 * Math.min(1, (1.35 - v.t) * 3.5);
   if (im) { c.save(); const k = v.sp.len * s / 100 * (1 + Math.max(0, H * .36 / (v.sp.len * s) - 1) * bay) * (sau > 0 && sau < .1 ? 1.06 : 1); c.translate(x, y); c.rotate(bay * 6.283 + v.g * .05); if (v.lat) c.scale(-1, 1); luKhung(c, im, m, v.t, k); c.restore(); }
   if (sau > 0) {
@@ -1090,7 +1053,7 @@ function luThangVe(c) {
   vong(R * 1.06, '#5a2400', '#3a1200'); vong(R * 1.03, '#fff4b0', '#e08a10'); vong(R * .94, '#b05a08', '#ffd850'); vong(R * .88, '#2a0c00', '#2a0c00');
   luO(c, 0, 0, R * .86, R * .86, luRg(c, '#2f8cff', '#081a5a', 0, -R * .2, R * 1.05));
   for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6 + .26, x = Math.cos(a) * R * .985, y = Math.sin(a) * R * .985; luO(c, x, y, R * .05, R * .05, i % 2 ? '#ff2a5a' : '#38e0ff'); luO(c, x - R * .012, y - R * .016, R * .018, R * .018, '#fff'); }
-  const im = luCa(q.sp.id), m = LU_ANH[luHinh(q.sp.id)];
+  const im = luCa(q.sp.id), m = LU_ANH[q.sp.id];
   if (im) { const k = Math.min(R * 2.1 / m[4], R * 1.5 / m[5]); c.save(); c.translate(-(m[2] + m[4] / 2) * k, -(m[3] + m[5] / 2) * k - R * .1); luKhung(c, im, m, u * (luDang(q.sp.id).nhip || 1), k); c.restore(); }
   // dai lua ghi ten va he so
   const bw = R * 1.25, by = R * .74, bh = R * .2, g = c.createLinearGradient(0, by - bh, 0, by + bh); g.addColorStop(0, '#ff5a4a'); g.addColorStop(.5, '#d01030'); g.addColorStop(1, '#7a0828');
@@ -1442,10 +1405,12 @@ function luDraw() {
   c.drawImage(lu.bg, 0, 0, W, H);
   if (lu.anhNen) luMangVe(c, t);
   else {
+  if (luTiet() < 2) {
   c.save(); c.globalCompositeOperation = 'lighter';
   c.globalAlpha = .28 + .08 * Math.sin(t * .7); c.drawImage(lu.rays, Math.sin(t * .25) * 24, 0, W, H);
-  c.globalAlpha = .14 + .08 * Math.sin(t * .9 + 2); c.drawImage(lu.rays, 40 - Math.sin(t * .18) * 40, 0, W * 1.1, H);
+  c.globalAlpha = .14 + .08 * Math.sin(t * .9 + 2); if (!luTiet()) c.drawImage(lu.rays, 40 - Math.sin(t * .18) * 40, 0, W * 1.1, H);
   c.restore();
+  }
   luWeeds(c, t);
   }
   if (!calm) {
@@ -1523,8 +1488,8 @@ function luCamNang() {
   const e = $('lu-cam'), nhom = [['Trùm', f => f.m >= 150], ['Cá lớn', f => f.m >= 20 && f.m < 150], ['Cá vừa', f => f.m >= 5 && f.m < 20], ['Cá nhỏ', f => f.m < 5]];
   const so = v => v.toLocaleString('vi-VN', { maximumFractionDigits: 2 });
   e.innerHTML = `<div class="lu-cam-dau"><b>Cẩm nang</b><button type="button" class="go" id="lu-dong">Đóng</button></div><p>Đang bắn ${luBet} chip mỗi viên. Bấm vào con muốn ưu tiên khi khóa mục tiêu.</p>
-  ${nhom.map(([n, k]) => `<h3>${n}</h3><div class="lu-ds">${lu.loai.filter(k).sort((a, b) => b.m - a.m).map(f => `<button type="button" class="h${LU_HANG(f.m)}" data-chon="${f.id}" aria-pressed="${lu.chon.has(f.id)}"><i data-hinh="${f.id}"></i><span><b>${f.name}</b><em>x${f.m}</em><small>Tỉ lệ bắt ${so(luTile() / 10 / f.m)}%</small><small>Bắt được nhận ${fmt(f.m * luBet)}</small></span></button>`).join('')}</div>`).join('')}
-  <h3>Súng và đạn</h3><p><b>${luBo().sung}</b>, bắn ${luBo().dan}. Bốn mức đạn là bốn cỡ súng; súng to bắn chậm hơn.</p><h3>Nút và kỹ năng</h3><ul><li><b>Khóa</b>: đạn đuổi theo đúng con đã chọn, bỏ qua con khác. Chạm vào cá để đổi con.</li><li><b>Tự bắn</b>: bắn liên tục tối đa ${LU_TU} viên rồi tắt, mỗi viên vẫn trừ chip như thường. Tắt khi đổi súng, hết chip hoặc rời trò.</li>${luMoTa().map(([n, t]) => `<li><b>${n}</b>: ${t}</li>`).join('')}</ul><p>Kỹ năng không đổi tỉ lệ bắt: mỗi viên trúng cá luôn trả về lý thuyết ${so(luTile() / 10)}%.</p>
+  ${nhom.map(([n, k]) => `<h3>${n}</h3><div class="lu-ds">${lu.loai.filter(k).sort((a, b) => b.m - a.m).map(f => `<button type="button" class="h${LU_HANG(f.m)}" data-chon="${f.id}" aria-pressed="${lu.chon.has(f.id)}"><i data-hinh="${f.id}"></i><span><b>${f.name}</b><em>x${f.m}</em><small>Tỉ lệ bắt ${luPt(luChet(f) / 1e4)}%</small><small>Bắt được nhận ${fmt(f.m * luBet)}</small></span></button>`).join('')}</div>`).join('')}
+  <h3>Súng và đạn</h3><p><b>${luBo().sung}</b>, bắn ${luBo().dan}. Bốn mức đạn là bốn cỡ súng; súng to bắn chậm hơn.</p><h3>Nút và kỹ năng</h3><ul><li><b>Khóa</b>: đạn đuổi theo đúng con đã chọn, bỏ qua con khác. Chạm vào cá để đổi con.</li><li><b>Tự bắn</b>: bắn liên tục tối đa ${LU_TU} viên rồi tắt, mỗi viên vẫn trừ chip như thường. Tắt khi đổi súng, hết chip hoặc rời trò.</li>${luMoTa().map(([n, t]) => `<li><b>${n}</b>: ${t}</li>`).join('')}</ul><p>Kỹ năng không đổi tỉ lệ bắt: mỗi viên trúng cá luôn trả về lý thuyết ${luKhoang()}.</p>
   <h3>Bàn chơi</h3><p>Ba súng còn lại do máy điều khiển, không phải người thật. Điểm của máy chỉ để xem, không lấy và không cộng chip của bạn. Con nào ai bắt được thì người đó nhận; viên của bạn vẫn đúng tỉ lệ như khi chơi một mình.</p><button type="button" class="go" id="lu-may" aria-pressed="${lu.coMay}">${lu.coMay ? 'Tắt máy chơi cùng' : 'Bật máy chơi cùng'}</button>`;
   for (const f of lu.loai) e.querySelector?.(`[data-hinh="${f.id}"]`)?.append(luThumb(f));
   e.querySelectorAll?.('[data-chon]').forEach(b => b.onclick = () => { const i = b.dataset.chon; lu.chon.has(i) ? lu.chon.delete(i) : lu.chon.add(i); b.setAttribute('aria-pressed', lu.chon.has(i)); lu.muc = null; });
@@ -1542,7 +1507,7 @@ function luHud() {
 }
 function luSize() {
   luTai();
-  const e = $('lu-cv'), W = e.clientWidth, H = e.clientHeight, d = Math.min(devicePixelRatio || 1, 2);
+  const e = $('lu-cv'), W = e.clientWidth, H = e.clientHeight, d = window.DH?.dpr() ?? 1;
   if (!W || !H || (W === lu.W && H === lu.H && d === lu.d)) return;
   const fx = W / (lu.W || W), fy = H / (lu.H || H);
   Object.assign(lu, { W, H, d, s: luClamp(Math.sqrt(W * H) / 660, .62, 1.2), cap: W * H < 250000 ? 19 : 25 });
@@ -1554,7 +1519,6 @@ function luSize() {
 }
 function luFrame(t) {
   if (!lu) return;
-  lu.raf = requestAnimationFrame(luFrame);
   const dt = Math.min(.05, Math.max(0, (t - lu.prev) / 1000)); lu.prev = t;
   luSize();
   if (!lu.W) return;
@@ -1563,8 +1527,8 @@ function luFrame(t) {
 }
 function luRun(on) {
   if (!lu) return;
-  cancelAnimationFrame(lu.raf); lu.raf = 0; lu.hold = lu.key = false; if (!on) luTat();
-  if (on) { lu.prev = performance.now(); lu.raf = requestAnimationFrame(luFrame); }
+  window.DH?.thoi(lu.raf); lu.raf = 0; lu.hold = lu.key = false; if (!on) luTat();
+  if (on) { lu.prev = performance.now(); lu.raf = window.DH?.vong(luFrame, () => DH.cfg().tro); }
 }
 const luVis = () => luRun(!document.hidden);
 const luNha = () => { if (lu) { lu.hold = lu.key = false; luTat(); } }; // roi cua so hay mo bang: ngung ban ngay
@@ -1588,8 +1552,8 @@ function luMo(id) {
     <div class="lu-hud"><span>Chip <b id="lu-chip"></b></span><span>Viên <b id="lu-shots"></b></span><span>Lãi lỗ <b id="lu-net"></b></span></div>
     <div class="lu-stage"><canvas id="lu-cv" tabindex="0" role="application" aria-label="${v.canh}. Chạm hoặc giữ để bắn; phím mũi tên xoay súng, phím cách để bắn"></canvas><button type="button" class="lu-doi tru" data-doi="-1" aria-label="Giảm súng">−</button><button type="button" class="lu-doi cong" data-doi="1" aria-label="Tăng súng">+</button><button type="button" class="lu-hoi" id="lu-hoi" aria-label="Cẩm nang: danh sách cá, hệ số và kỹ năng">?</button><div class="lu-kn" role="group" aria-label="Khóa mục tiêu và kỹ năng">${[['khoa', 'Khóa', 'M12 3v5M12 16v5M3 12h5M16 12h5M12 6.5a5.5 5.5 0 1 0 .01 0'], ['tu', 'Tự bắn', 'M5 12a7 7 0 0 1 12-5l2 2M19 4v5h-5M19 12a7 7 0 0 1-12 5l-2-2M5 20v-5h5'], ...Object.entries(LU_BO[id].kn).map(([k, v]) => [k, v.ten, v.d, v.mau])].map(([k, n, d, m]) => `<button type="button" id="lu-${k}" aria-pressed="false" data-so=""${m ? ` style="--kn:${m}"` : ''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg><span>${n}</span></button>`).join('')}</div><div class="lu-cam" id="lu-cam" role="region" aria-label="Cẩm nang" hidden></div><div class="msg" id="lu-msg" aria-live="polite"></div></div>
     <div class="lu-bar"><div class="lu-bets" role="group" aria-label="Chip mỗi viên">${LU_BETS.map(b => `<button data-lu="${b}" aria-label="${fmt(b)} chip" aria-pressed="${b === luBet}">${luNhan(b)}</button>`).join('')}</div><button class="go" id="lu-haul">Kéo lưới</button></div>
-    <details class="lu-help"><summary>Luật và hệ số</summary><div class="lu-pays">${loai.map(f => `<figure data-fish="${f.id}"><figcaption>${f.name}<b>x${f.m}</b></figcaption></figure>`).join('')}</div>
-    <p class="rule">${v.ten} dùng ${LU_BO[id].sung.toLowerCase()}, bắn ${LU_BO[id].dan}, kỹ năng ${Object.values(LU_BO[id].kn).map(k => k.ten).join(', ')}. Chạm vào đâu súng bắn về đó, giữ tay để bắn liên tục. Mỗi viên tốn đúng mức đã chọn. Viên trúng cá có tỉ lệ bắt bằng ${luPhan()}% chia cho hệ số của cá; bắt được thì nhận mức đạn nhân hệ số. Trả về lý thuyết ${luPhan()}% trên mỗi viên trúng cá, không phụ thuộc người chơi hay các viên trước. Mỗi viên chỉ tính một con, hiệu ứng lan rộng chỉ là hình. Đạn nảy tường, không trúng con nào thì được hoàn chip. Kỹ năng, khóa mục tiêu và súng máy không đổi tỉ lệ này. Bấm Kéo lưới hoặc đóng trò để ghi mẻ vào lịch sử.</p></details>`;
+    <details class="lu-help"><summary>Luật và hệ số</summary><div class="lu-pays">${loai.map(f => `<figure data-fish="${f.id}"><figcaption>${f.name}<b>x${f.m}</b>${luCoRieng() ? `<small>bắt ${luPt(luChet(f) / 1e4)}%</small>` : ''}</figcaption></figure>`).join('')}</div>
+    <p class="rule">${v.ten} dùng ${LU_BO[id].sung.toLowerCase()}, bắn ${LU_BO[id].dan}, kỹ năng ${Object.values(LU_BO[id].kn).map(k => k.ten).join(', ')}. Chạm vào đâu súng bắn về đó, giữ tay để bắn liên tục. Mỗi viên tốn đúng mức đã chọn. ${luCoRieng() ? `Tỉ lệ bắt mỗi viên trúng của từng loài ghi dưới tên loài ở trên; bắt được thì nhận mức đạn nhân hệ số. Trả về lý thuyết trên mỗi viên trúng cá ${luKhoang()}` : `Viên trúng cá có tỉ lệ bắt bằng ${luPhan()}% chia cho hệ số của cá; bắt được thì nhận mức đạn nhân hệ số. Trả về lý thuyết ${luPhan()}% trên mỗi viên trúng cá`}, không phụ thuộc người chơi hay các viên trước. Mỗi viên chỉ tính một con, hiệu ứng lan rộng chỉ là hình. Đạn nảy tường, không trúng con nào thì được hoàn chip. Kỹ năng, khóa mục tiêu và súng máy không đổi tỉ lệ này. Bấm Kéo lưới hoặc đóng trò để ghi mẻ vào lịch sử.</p></details>`;
   $('dlg').classList.add('lu-tro', 'g-luoi'); // g-luoi: moi vung dung chung kieu nut va be rong
   $('dlg').dataset.vung = id;
   lu = { gx: .5, may: [], coMay: luCoMay, dan: [], khoa: false, tu: 0, muc: null, chon: new Set(), hoi: { bang: 0, bom: 0, moi: 0 }, bang: 0, ngam: null, nho: {}, fx: [], hut: null, loai, no: [], thang: null, kinh: null, loe: 0, nhan: 0, rung: 0, nang: 0, c: $('lu-cv').getContext('2d'), sprites: {}, fish: [], shots: [], nets: [], texts: [], coins: [], W: 0, H: 0, d: 1, s: 1, cap: 19, ang: -Math.PI / 2, cool: 0, kick: 0, T: 0, bossIn: 9, filling: true, hold: false, key: false, raf: 0, prev: 0, note: null, said: '',

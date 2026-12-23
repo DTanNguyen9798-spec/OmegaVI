@@ -1,0 +1,13 @@
+/* Theo muc do hoa (g/dohoa.js). Nap sau cung. */
+/* Moi muc: chi dung nhung chuyen dong khong ai thay (hinh da co canvas che, slide an, o ngoai man, sanh sau hop thoai) */
+.anh.co-song img,.sk-dau.co-song img{animation:none!important}
+.banner button:not(.on),.banner button:not(.on) *,.banner button:not(.on):before,.tile.ngu:before,.tile.ngu:after,
+html.che .vinh,html.che :is(main,.bottom) *,html.che :is(main,.bottom) *:before,html.che :is(main,.bottom) *:after{animation-play-state:paused!important}
+
+/* Vua: bo cac lop xoay, luot sang va nhip cua khung o; canh canvas van chay */
+html:is([data-dohoa=vua],[data-dohoa=nhe]) :is(.vinh,.tile:before,.tile:after,.banner button:before,.tile .anh,.tile .anh *,.anh+b){animation:none!important}
+html:is([data-dohoa=vua],[data-dohoa=nhe]) :is(.tile,.tile3d) .vien{display:none}
+
+/* Nhe: sanh chi con canh canvas, bo hoat anh trang tri */
+html[data-dohoa=nhe] :is(main,.bottom) *,html[data-dohoa=nhe] :is(main,.bottom) *:before,html[data-dohoa=nhe] :is(main,.bottom) *:after{animation:none!important}
+html[data-dohoa=nhe] .ticker span{padding-left:0}
