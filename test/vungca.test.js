@@ -37,28 +37,54 @@ test('vung da len sanh phai du hinh va bang khung', () => {
 });
 
 // ===== Khoa, tu ban, ky nang, may choi cung =====
-const MAN = `window.rand = (a, b) => a + Math.random() * (b - a); lu = { gx: .5, may: [], coMay: false, dan: [], khoa: false, tu: 0, muc: null, chon: new Set(), hoi: { bang: 0, bom: 0, moi: 0 }, bang: 0, ngam: null, nho: {}, loai: luLoai(), no: [], thang: null, kinh: null, loe: 0, nhan: 0, rung: 0, nang: 0, fish: [], shots: [], nets: [], texts: [], coins: [], W: 800, H: 500, d: 1, s: 1, cap: 0, ang: -1.57, cool: 0, kick: 0, T: 0, bossIn: 1e9, said: '' };
+const MAN = `window.rand = (a, b) => a + Math.random() * (b - a); lu = { gx: .5, may: [], coMay: false, dan: [], khoa: false, tu: 0, muc: null, chon: new Set(), hoi: { bang: 0, bom: 0, moi: 0 }, bang: 0, fx: [], hut: null, ngam: null, nho: {}, loai: luLoai(), no: [], thang: null, kinh: null, loe: 0, nhan: 0, rung: 0, nang: 0, fish: [], shots: [], nets: [], texts: [], coins: [], W: 800, H: 500, d: 1, s: 1, cap: 0, ang: -1.57, cool: 0, kick: 0, T: 0, bossIn: 1e9, said: '' };
   const ca = (i, x, y) => { const f = { sp: LU_FISH[i], u: .5, t: 0, hit: 0, dead: 0, waves: 0, amp: 0, ph: 0, L: 1e4, rate: 0, p: [x / 800, y / 500, x / 800, y / 500, x / 800, y / 500, x / 800, y / 500], x, y, a: 0 }; lu.fish.push(f); return f; };
   w.chip = 1e6; luBet = 10;`;
 const man = than => plain(fresh().run(`(() => { ${MAN} ${than} })()`));
-test('bom: moi con trong vong la mot vien cung muc dan, tru va tra dung so', () => {
-  const r = man(`let hit = []; const h = luHit; luHit = (b, f, q) => { const v = h(b, f, () => hit.length === 1 ? 0 : 1e9); hit.push([b, f.m, v]); return v; };
-    for (const [i, x] of [[4, 400], [0, 430], [2, 460], [8, 780]]) ca(i, x, 200); const n = luBom(400, 200); return { n, hit, chip: w.chip, L: w.live.luoi, hoi: lu.hoi.bom, lai: luBom(400, 200) };`);
-  assert.equal(r.n, 3); assert.deepEqual(r.hit, [[10, 12, 0], [10, 2, 20], [10, 5, 0]]);
-  assert.equal(r.chip, 1e6 - 30 + 20); assert.deepEqual([r.L.bet, r.L.back, r.L.shots, r.L.air, r.L.airN], [30, 20, 3, 0, 0]);
-  assert.ok(r.hoi > 0); assert.equal(r.lai, 0, 'dang hoi thi khong no, khong tru chip');
+const trong = (vg, than) => plain(fresh().run(`(() => { luVg = '${vg}'; ${MAN} lu.loai = luLoai(); ${than} })()`));
+test('moi tro mot bo rieng: ten ky nang, kieu danh, sung va dan khong trung nhau', () => {
+  const g = fresh(), bo = plain(g.run('Object.values(LU_BO)'));
+  assert.equal(bo.length, VUNG.length);
+  for (const k of ['sung', 'dan']) assert.equal(new Set(bo.map(b => b[k])).size, 5, k);
+  assert.equal(new Set(bo.flatMap(b => Object.values(b.kn).map(k => k.ten))).size, 15);
+  assert.equal(new Set(bo.flatMap(b => Object.values(b.kn).map(k => k.d))).size, 15);
+  assert.equal(new Set(bo.map(b => b.kn.bom.kieu)).size, 5);
+  assert.ok(g.run('Object.keys(LU_VUNG).every(id => LU_BO[id] && LU_SUNGVE[id] && LU_DEMAU[id])'));
 });
-test('bom: toi da 10 con; vong trong hoac thieu chip thi khong tru gi', () => {
-  const r = man(`const a = luBom(400, 200), c1 = [w.chip, lu.hoi.bom]; for (let i = 0; i < 15; i++) ca(9, 400 + i, 200); w.chip = 99; const b = luBom(400, 200), c2 = [w.chip, lu.hoi.bom]; w.chip = 1000; const n = luBom(400, 200); return { a, c1, b, c2, n, shots: w.live.luoi.shots, bet: w.live.luoi.bet };`);
-  assert.deepEqual(r, { a: 0, c1: [1e6, 0], b: 0, c2: [99, 0], n: 10, shots: 10, bet: 100 });
+test('don danh cua ca nam tro: moi con trung la mot vien cung muc dan, tru va tra dung so', () => {
+  for (const vg of VUNG) {
+    const r = trong(vg, `let hit = []; const h = luHit; luHit = (b, f, q) => { const v = h(b, f, () => hit.length === 1 ? 0 : 1e9); hit.push([b, f.m, v]); return v; };
+      for (const [i, x] of [[4, 400], [0, 430], [2, 445]]) ca(i, x, 200); const n = luBom(400, 200); return { n, hit, chip: w.chip, L: w.live.${vg}, hoi: lu.hoi.bom, lai: luBom(400, 200) };`);
+    assert.equal(r.n, 3, vg); assert.ok(r.hit.every(h => h[0] === 10), vg);
+    const thang = r.hit.reduce((a, h) => a + h[2], 0);
+    assert.equal(r.chip, 1e6 - 30 + thang, vg); assert.deepEqual([r.L.bet, r.L.back, r.L.shots, r.L.air, r.L.airN], [30, thang, 3, 0, 0], vg);
+    assert.ok(r.hoi > 0); assert.equal(r.lai, 0, 'dang hoi thi khong danh, khong tru chip');
+  }
 });
-test('bom: mo phong tra ve quanh 95,5% nhu vien thuong', () => {
-  const v = man(`w.chip = 1e8; for (let i = 0; i < 12000; i++) { lu.fish = []; lu.texts = []; lu.coins = []; lu.no = []; lu.hoi.bom = 0; for (let j = 0; j < 8; j++) ca(j % 4, 400, 200); luBom(400, 200); } const L = w.live.luoi; return [L.back / L.bet, L.shots, w.chip - 1e8 + L.bet - L.back];`);
-  assert.ok(v[0] > .915 && v[0] < .995, String(v[0])); assert.equal(v[1], 96000); assert.equal(v[2], 0);
+test('don danh: dung vung, dung so con toi da; vung trong hoac thieu chip thi khong tru gi', () => {
+  for (const vg of VUNG) {
+    const r = trong(vg, `const a = luBom(400, 200), c1 = [w.chip, lu.hoi.bom]; for (let i = 0; i < 15; i++) ca(9, 400, 200 - i); const max = luKn().bom.max; w.chip = max * 10 - 1; const b = luBom(400, 200), c2 = [w.chip, lu.hoi.bom]; w.chip = 1000; const n = luBom(400, 200); return { a, c1, b, c2, n, max, shots: w.live.${vg}.shots, bet: w.live.${vg}.bet };`);
+    assert.deepEqual(r, { a: 0, c1: [1e6, 0], b: 0, c2: [r.max * 10 - 1, 0], n: r.max, max: r.max, shots: r.max, bet: r.max * 10 }, vg);
+  }
+  const ngoai = (vg, x, y) => trong(vg, `ca(0, ${x}, ${y}); return luBomCa(400, 200).length;`);
+  assert.equal(ngoai('bangcuc', 780, 200), 0); assert.equal(ngoai('mientay', 780, 200), 0);
+  assert.equal(ngoai('luoi', 780, 200), 1, 'luoi vet quet ca dai ngang'); assert.equal(ngoai('luoi', 400, 420), 0);
+  assert.equal(ngoai('vucsau', 400, 60), 1, 'tia xuyen thang tu sung'); assert.equal(ngoai('vucsau', 100, 200), 0);
+  assert.deepEqual(trong('longcung', `for (const i of [0, 8, 1, 7, 2, 6, 3, 5]) ca(i, 100 + i * 70, 100); return luBomCa(0, 0).map(f => f.sp.m);`), [70, 45, 30, 20, 8, 5]);
 });
-test('dong bang va moi khong tru chip; dong bang thi ca dung yen roi boi lai', () => {
-  const r = man(`const f = ca(4, 300, 200); f.rate = .01; luBang(); luMoi(); const u = f.u; for (let i = 0; i < 60; i++) luStep(1 / 60); const dung = f.u === u, hoi = lu.hoi.bang; for (let i = 0; i < 360; i++) luStep(1 / 60); return { dung, boi: f.u > u, hoi, chip: w.chip, me: w.live.luoi === undefined, dan: lu.fish.length > 1 };`);
-  assert.ok(r.dung && r.boi && r.dan && r.hoi > 38 && r.me); assert.equal(r.chip, 1e6);
+test('don danh: mo phong tra ve quanh 95,5% nhu vien thuong', () => {
+  for (const vg of VUNG) {
+    const v = trong(vg, `w.chip = 1e8; for (let i = 0; i < 9000; i++) { lu.fish = []; lu.texts = []; lu.coins = []; lu.no = []; lu.nets = []; lu.fx = []; lu.hoi.bom = 0; for (let j = 0; j < 8; j++) ca(j % 4, 400, 200); luBom(400, 200); } const L = w.live.${vg}; return [L.back / L.bet, L.shots / 9000, luKn().bom.max, w.chip - 1e8 + L.bet - L.back];`);
+    assert.ok(v[0] > .915 && v[0] < .995, vg + ' ' + v[0]); assert.equal(v[1], Math.min(8, v[2])); assert.equal(v[3], 0);
+  }
+});
+test('khong che va ho tro cua ca nam tro: khong tru chip, ca dung hoac cham roi boi lai', () => {
+  for (const vg of VUNG) {
+    const r = trong(vg, `const f = ca(4, 300, 200); f.rate = .01; lu.cap = 0; luBang(); const u = f.u; for (let i = 0; i < 60; i++) luStep(1 / 60); const sau = f.u - u, k = luKn().bang; for (let i = 0; i < 600; i++) luStep(1 / 60); const u1 = f.u; for (let i = 0; i < 60; i++) luStep(1 / 60); const boi = f.u - u1; luMoi(); for (let i = 0; i < 30; i++) luStep(1 / 60); return { sau, boi, kieu: k.kieu, hoi: lu.hoi.moi > 0, chip: w.chip, me: w.live.${vg} === undefined, dan: lu.fish.length > 1, keo: !!lu.hut, mk: luKn().moi.kieu };`);
+    if (r.kieu === 'dung') assert.equal(r.sau, 0, vg); else assert.ok(r.sau > 0 && r.sau < r.boi * .5, vg);
+    assert.ok(r.boi > 0 && r.hoi && r.me, vg); assert.equal(r.chip, 1e6);
+    assert.equal(r.dan, r.mk !== 'hut', vg); assert.equal(r.keo, r.mk === 'hut' || r.mk === 'den', vg);
+  }
 });
 test('tu ban: dung dung sau 100 vien, tat khi het chip, cho khi khoa ma chua co ca', () => {
   const chay = `for (let i = 0; i < 3000; i++) { luStep(1 / 60); lu.shots = []; }`;
