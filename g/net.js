@@ -128,6 +128,56 @@
     save(); beep(520, 660, 880); lobby();
     return `Đã nhận ${rewardText(r)}`;
   });
+  // Van do may chu rut ket qua (choi.js). Mat mang thi gui lai cung ma, may chu khong tinh hai lan
+  window.choiMayChu = {
+    co: () => !!cur,
+    dat: (tro, cuoc) => queue(async () => {
+      await flush();
+      if (!cur) return { ok: false, error: 'Hãy đăng nhập lại' };
+      if (dirty) return { ok: false, error: 'Không nối được máy chủ' };
+      const goi = { uid: cur.id, ver, ma: crypto.randomUUID(), tro, cuoc };
+      let r;
+      busy = 'choi';
+      for (const cho of [0, 700, 1500, 3000]) {
+        if (cho) await new Promise(ok => setTimeout(ok, cho));
+        r = await api('POST', 'choi', goi);
+        if (r.status && r.status < 500) break;
+      }
+      busy = '';
+      if (!r.ok) {
+        if (!refused(r) && !r.status) { r.error = 'Mất kết nối. Nếu ván đã được tính, số chip sẽ tự cập nhật khi có mạng lại.'; ver = -1; queue(sync); } // -1: lan toi buoc phai lay ban moi
+        return r;
+      }
+      // Cong chenh lech, khong ghi de: trong luc cho co the vua doi muc khac cua ban luu
+      const net = r.tra - r.dat;
+      ver = r.ver; w.chip += net;
+      const so = w.so?.[tro] || [0, 0, 0]; w.so = { ...w.so, [tro]: [so[0] + r.dat, so[1] + r.tra, so[2] + 1] }; // may chu da cong y nhu vay
+      if (r.kb) w.devBu = (w.devBu || 0) + net;
+      else {
+        w.played++; w.log = [[tro, net], ...w.log].slice(0, 20);
+        activePromos().forEach(p => { if (p.type === 'mission' && (!p.game || p.game === tro)) w.prog[p.id] = (w.prog[p.id] || 0) + 1; });
+      }
+      if (!dirty) sent = JSON.stringify(w); // ban luu da khop voi may chu, khoi gui lai
+      save();
+      return r;
+    }),
+  };
+  // Doi thuong: may chu tru diem, giao mon, tra ve vi moi. Mat mang thi gui lai cung khoa
+  window.doiThuong = {
+    co: () => !!cur,
+    doi: id => queue(async () => {
+      await flush();
+      if (!cur) return { ok: false, error: 'Hãy đăng nhập lại' };
+      if (dirty) return { ok: false, error: 'Không nối được máy chủ' };
+      const goi = { uid: cur.id, ver, id, key: crypto.randomUUID() }; let r;
+      busy = 'claim';
+      for (const cho of [0, 700, 1500]) { if (cho) await new Promise(ok => setTimeout(ok, cho)); r = await api('POST', 'doithuong', goi); if (r.status && r.status < 500) break; }
+      busy = '';
+      if (!r.ok) { if (!refused(r) && !r.status) { ver = -1; queue(sync); } return r; }
+      ver = r.ver; w = { ...blank(), ...r.w }; sent = JSON.stringify(w); save(); lobby();
+      return r;
+    }),
+  };
   const run = async (btn, path, body, then) => {
     if (btn.disabled) return;
     btn.disabled = true;

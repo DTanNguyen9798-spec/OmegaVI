@@ -114,7 +114,7 @@
     const d = e.target.closest('button')?.dataset, id = tro();
     if (!d || !id) return;
     if (d.dev === 'mo') mo = !mo;
-    else if (d.dev === 'chip') { w.chip += 1e6; goc.save(); }
+    else if (d.dev === 'chip') { w.chip += 1e6; w.devCong = (w.devCong || 0) + 1e6; goc.save(); }
     else if (d.dev === 'lap') { if (lap[id]) delete lap[id]; else if (cho[id] || hien?.tro === id) { lap[id] = cho[id] || hien.kb; if (goi('next', { tro: id, kb: lap[id] })) cho[id] = lap[id]; } }
     else if (d.dev === 'huy') { delete lap[id]; goi('clear', { tro: id }); delete cho[id]; mo = false; }
     else if (d.kb && goi('next', { tro: id, kb: d.kb })) { cho[id] = d.kb; if (lap[id]) lap[id] = d.kb; mo = false; }
@@ -130,6 +130,13 @@
     if (s !== daVe) nhan.innerHTML = daVe = s;
   }
   if (window.MutationObserver) new MutationObserver(() => { ve(); veBang(); }).observe($('dlg'), { attributes: true, attributeFilter: ['class'] });
+
+  // Van do may chu rut (dev/choi.js): kich ban da duoc lay o may chu, o day chi hien nhan va sap lai neu dang lap
+  document.addEventListener('devVan', ({ detail: { tro: id, kb } }) => {
+    hien = kb ? { tro: id, kb } : null;
+    if (kb) { delete cho[id]; if (lap[id] && goi('next', { tro: id, kb: lap[id] })) cho[id] = lap[id]; }
+    ve();
+  });
 
   // ----- Hoi dinh ky: van dang cho, va so du vua doi tu trang Dev thi nap lai -----
   let ver;

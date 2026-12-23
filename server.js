@@ -61,7 +61,7 @@ function cleanW(x) {
     else if (k === 'prog') o[k] = map(k, nat, 1000);
     else if (k === 'live') o[k] = map(k, () => true, 200);
     // Khoa rieng cua tung tro hay am thanh (dvHist, music, vol...): giu nguyen, chi chan bang kich thuoc chung cua body
-    else if (k !== '__proto__') o[k] = v;
+    else if (k !== '__proto__' && k !== 'tui') o[k] = v; // tui: do da doi, chi may chu ghi (quantri.js)
   }
   if (tooDeep(o, 40)) no('gốc'); // json_extract cua SQLite hong khi long qua sau
   return o;
@@ -264,7 +264,7 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
       return tx(() => {
         taken();
         // Qua khach da nhan thi khong nhan lai lan nua sau khi dang ky
-        const promos = cfg().promos, now = Date.now();
+        const promos = cfg().promos, now = Date.now(); delete w.deo;
         w.claims = Object.fromEntries(Object.entries(w.claims).filter(([id]) => promos.some(p => p.id === id && p.type !== 'code')));
         const id = Number(q('INSERT INTO players(name, key, salt, hash, w, created, seen) VALUES(?, ?, ?, ?, ?, ?, ?)').run(name, key, salt, hash, JSON.stringify(w), now, now).lastInsertRowid);
         for (const [pr, d] of Object.entries(w.claims)) q('INSERT INTO claims VALUES(?, ?, ?, ?)').run(id, pr, promos.find(p => p.id === pr).type === 'daily' ? d : '', d);
@@ -380,7 +380,7 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
 
   const qt = require('./quantri.js').gan({ store, laDev: q('PRAGMA application_id').get().application_id === DAU_DEV, Err, GAMES, blank, day, cfg, setCfg, lim, reason, getPlayer, mine, putW, full, player, pub, playerOf });
   Object.assign(routes, qt.routes);
-  if (dev) Object.assign(routes, dev.routes({ store, pub, playerOf, startSession }));
+  if (dev) { Object.assign(routes, dev.routes({ store, pub, player, playerOf, mine, putW, countPlays, publicCfg, startSession, chot: qt.luu })); qt.noiDev(); }
 
   // --- HTTP ---
   // Chan DNS rebinding: chi nhan localhost, dia chi IP, hoac ten mien khai trong TEN_MIEN
@@ -449,7 +449,7 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
       if (!['public', 'player', 'admin'].includes(r.role)) throw new Err(403, 'Không có quyền');
       return r.fn(c);
     };
-    const out = r.role === 'public' ? await run() : await tx(run);
+    const out = r.role === 'public' ? await run() : await tx(run); // viec cho luong phu thi chay sau khi giao dich da dong
     if (!res.writableEnded) send(res, 200, out); // hinh va CSV tu gui lay
   }
   function send(res, status, obj) {

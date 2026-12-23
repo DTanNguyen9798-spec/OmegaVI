@@ -3,7 +3,7 @@
 // So du nguoi that do trinh duyet gui len (PUT /api/save), nen so nay chi dang tin toi muc do; phan khong giai thich duoc hien thanh "lech".
 const crypto = require('node:crypto'), { moLuong } = require('./maychoi.js');
 const KHONG_CHINH = ['xidach', 'tienlen', 'phom'], MUC = { min: 85, max: 99, buoc: .5 };
-const NGUON = { dau: 'Số dư lúc mở sổ', qua: 'Quà sự kiện', ma: 'Mã quà', diemdanh: 'Điểm danh', vongquay: 'Vòng quay', doidiem: 'Đổi điểm lấy chip', quantri: 'Quản trị cộng trừ', chuyen: 'Chuyển giữa tài khoản', doithuong: 'Đổi thưởng', capmay: 'Cấp cho máy', lech: 'Lệch đã xác nhận' };
+const NGUON = { dau: 'Số dư lúc mở sổ', qua: 'Quà sự kiện', ma: 'Mã quà', diemdanh: 'Điểm danh', vongquay: 'Vòng quay', doidiem: 'Đổi điểm lấy chip', quantri: 'Quản trị cộng trừ', chuyen: 'Chuyển giữa tài khoản', doithuong: 'Đổi thưởng', capmay: 'Cấp cho máy', lech: 'Lệch đã xác nhận', dev: 'Công cụ Dev', xoa: 'Xóa tài khoản chưa chơi' };
 const KHUNG = { vang: 'Khung vàng', ngoc: 'Khung ngọc', lua: 'Khung lửa', bang: 'Khung băng', sen: 'Khung sen', saobang: 'Khung sao băng' };
 const VI_TRI = { dau: 'Đầu sảnh', giua: 'Giữa sảnh', khuyenmai: 'Trong khuyến mãi' };
 const CACH = { thang: 'Theo tháng', nghin: 'Theo 1.000 lượt hiện', bam: 'Theo lượt bấm' };
@@ -41,6 +41,11 @@ function gan({ store, laDev, Err, GAMES, blank, day, cfg, setCfg, lim, reason, g
   const ten = Object.fromEntries(GAMES.map(g => [g.id, g.name])), CHINH = GAMES.map(g => g.id).filter(id => !KHONG_CHINH.includes(id));
   const chiThem = b => `CREATE TRIGGER IF NOT EXISTS ${b}_upd BEFORE UPDATE ON ${b} BEGIN SELECT RAISE(ABORT, 'so chi them'); END; CREATE TRIGGER IF NOT EXISTS ${b}_del BEFORE DELETE ON ${b} BEGIN SELECT RAISE(ABORT, 'so chi them'); END;`;
   const J = (r, k) => `COALESCE(json_extract(${r}.w, '$.${k}'), 0)`, diem = r => `${J(r, 'free')} + ${J(r, 'paid')} + ${J(r, 'locked')}`;
+  // Ghi mot dong nguon ngay trong trigger, de moi duong them tai khoan hay doi so du o Dev deu vao so
+  const NAY = "date('now', 'localtime')";
+  const ghiSql = (pid, loai, ng, dv, so) => `INSERT INTO nguon_nguoi SELECT ${pid}, ${NAY}, ${ng}, '${dv}', max(0, x), max(0, -x) FROM (SELECT ${so} x) WHERE x <> 0 ON CONFLICT DO UPDATE SET vao = vao + excluded.vao, ra = ra + excluded.ra;
+      INSERT INTO nguon_ngay SELECT ${NAY}, ${loai}, ${ng}, '${dv}', max(0, x), max(0, -x) FROM (SELECT ${so} x) WHERE x <> 0 ON CONFLICT DO UPDATE SET vao = vao + excluded.vao, ra = ra + excluded.ra;
+      UPDATE so_du SET so_${dv} = so_${dv} + (${so}) WHERE pid = ${pid};`;
   tx(() => {
     if (!q("SELECT 1 FROM pragma_table_info('players') WHERE name = 'loai'").get()) db.exec("ALTER TABLE players ADD COLUMN loai TEXT NOT NULL DEFAULT 'nguoi'");
     db.exec(`CREATE INDEX IF NOT EXISTS players_seen ON players(seen DESC, id DESC);
@@ -64,10 +69,20 @@ function gan({ store, laDev, Err, GAMES, blank, day, cfg, setCfg, lim, reason, g
     CREATE TABLE IF NOT EXISTS qc_ngay(qc INTEGER NOT NULL, day TEXT NOT NULL, hien INTEGER NOT NULL, bam INTEGER NOT NULL, tien INTEGER NOT NULL, PRIMARY KEY(qc, day)) WITHOUT ROWID;
     ${['lenh', 'so_chinh', 'tile_so', 'mon_doi'].map(chiThem).join('\n')}
     CREATE TRIGGER IF NOT EXISTS so_du_them AFTER INSERT ON players BEGIN
-      INSERT INTO so_du(pid, loai, chip, diem, van, so_chip, so_diem) VALUES(NEW.id, NEW.loai, ${J('NEW', 'chip')}, ${diem('NEW')}, ${J('NEW', 'played')}, 0, 0); END;
+      INSERT INTO so_du(pid, loai, chip, diem, van, so_chip, so_diem) VALUES(NEW.id, NEW.loai, ${J('NEW', 'chip')}, ${diem('NEW')}, ${J('NEW', 'played')}, 0, 0);
+      ${['chip', 'diem'].map(dv => ghiSql('NEW.id', 'NEW.loai', "CASE NEW.loai WHEN 'may' THEN 'capmay' ELSE 'dau' END", dv, dv === 'chip' ? J('NEW', 'chip') : diem('NEW'))).join('\n')} END;
     CREATE TRIGGER IF NOT EXISTS so_du_doi AFTER UPDATE OF w ON players BEGIN UPDATE so_du SET chip = ${J('NEW', 'chip')}, diem = ${diem('NEW')}, van = ${J('NEW', 'played')} WHERE pid = NEW.id; END;
-    CREATE TRIGGER IF NOT EXISTS so_du_xoa AFTER DELETE ON players BEGIN DELETE FROM so_du WHERE pid = OLD.id AND van = 0; END;`);
+    CREATE TRIGGER IF NOT EXISTS so_du_xoa AFTER DELETE ON players BEGIN
+      ${['chip', 'diem'].map(dv => ghiSql('OLD.id', 'OLD.loai', "'xoa'", dv, `(SELECT -so_${dv} FROM so_du WHERE pid = OLD.id)`)).join('\n')} DELETE FROM so_du WHERE pid = OLD.id; END;`);
   });
+
+  // Goi sau khi dev.js da tao bang dev_so
+  function noiDev() {
+    // Lenh cong tru cua trang Dev ghi thang vao vi: doc tu so rieng cua no. Bang dev_so do dev.js tao, may chu Dev goi truoc
+    if (laDev && q("SELECT 1 FROM sqlite_master WHERE name = 'dev_so'").get()) db.exec(`CREATE TRIGGER IF NOT EXISTS so_du_dev AFTER INSERT ON dev_so WHEN NEW.viec IN ('credit', 'burn', 'set') BEGIN
+      ${ghiSql('NEW.pid', '(SELECT loai FROM so_du WHERE pid = NEW.pid)', "'dev'", 'chip', "CASE json_extract(NEW.nd, '$[2]') WHEN 'chip' THEN NEW.sau - NEW.truoc ELSE 0 END")}
+      ${ghiSql('NEW.pid', '(SELECT loai FROM so_du WHERE pid = NEW.pid)', "'dev'", 'diem', "CASE json_extract(NEW.nd, '$[2]') WHEN 'chip' THEN 0 ELSE NEW.sau - NEW.truoc END")} END`);
+  }
 
   // ===== So chip =====
   function nguon(pid, ng, dv, so) {
@@ -77,16 +92,14 @@ function gan({ store, laDev, Err, GAMES, blank, day, cfg, setCfg, lim, reason, g
     q('INSERT INTO nguon_ngay VALUES(?, ?, ?, ?, ?, ?) ON CONFLICT DO UPDATE SET vao = vao + excluded.vao, ra = ra + excluded.ra').run(day(), loai, ng, dv, v, r);
     q(dv === 'chip' ? 'UPDATE so_du SET so_chip = so_chip + ? WHERE pid = ?' : 'UPDATE so_du SET so_diem = so_diem + ? WHERE pid = ?').run(so, pid);
   }
-  // Mo so cho tai khoan moi hoac tai khoan co truoc khi co so: so du hien co la dong dau tien
-  function moSo(pid, w, ng = 'dau') {
-    const cho = dangGiu(w.live); if (cho) q('UPDATE so_du SET cho = ? WHERE pid = ?').run(cho, pid);
-    nguon(pid, ng, 'chip', w.chip + cho); nguon(pid, ng, 'diem', w.free + w.paid + w.locked);
+  // Trigger da mo so bang so du luc tao; con thieu phan chip dang nam trong van do mang theo
+  function moSo(pid, w) {
+    const cho = dangGiu(w.live); if (!cho) return;
+    q('UPDATE so_du SET cho = ? WHERE pid = ?').run(cho, pid); nguon(pid, 'dau', 'chip', cho);
   }
   tx(() => {
     const cu = q('SELECT id, loai, w FROM players WHERE id NOT IN (SELECT pid FROM so_du)').all();
-    for (const p of cu) { const w = { ...blank(), ...JSON.parse(p.w) }; q('INSERT INTO so_du(pid, loai, chip, diem, van, so_chip, so_diem) VALUES(?, ?, ?, ?, ?, 0, 0)').run(p.id, p.loai, w.chip, w.free + w.paid + w.locked, w.played); moSo(p.id, w); }
-    // Tai khoan do cong cu Dev tao thang vao bang: trigger da co dong so_du, con thieu dong mo so
-    if (laDev) for (const p of q("SELECT s.pid, p.w FROM so_du s JOIN players p ON p.id = s.pid WHERE s.so_chip = 0 AND s.so_diem = 0 AND s.van = 0 AND (s.chip > 0 OR s.diem > 0) AND NOT EXISTS (SELECT 1 FROM nguon_nguoi n WHERE n.pid = s.pid)").all()) moSo(p.pid, { ...blank(), ...JSON.parse(p.w) });
+    for (const p of cu) { const w = { ...blank(), ...JSON.parse(p.w) }; q('INSERT INTO so_du(pid, loai, chip, diem, van, so_chip, so_diem) VALUES(?, ?, ?, ?, ?, 0, 0)').run(p.id, p.loai, w.chip, w.free + w.paid + w.locked, w.played); nguon(p.id, 'dau', 'chip', w.chip); nguon(p.id, 'dau', 'diem', w.free + w.paid + w.locked); moSo(p.id, w); }
   });
   const so3 = v => Array.isArray(v) && v.length === 3 && v.every(n => Number.isSafeInteger(n) && n >= 0);
   // Moi lan luu vi: so dem dat/tra cua tung tro (w.so) chi tang, phan tang them ghi vao so theo ngay
@@ -106,6 +119,7 @@ function gan({ store, laDev, Err, GAMES, blank, day, cfg, setCfg, lim, reason, g
     const them = w.free + w.paid + w.locked - cu.free - cu.paid - cu.locked + d, luot = (w.spun !== cu.spun) + Math.max(0, cu.spins - w.spins);
     if (d) { nguon(p.id, 'doidiem', 'chip', d * 10); nguon(p.id, 'doidiem', 'diem', -d); }
     if (them > 0 && them <= luot * 100) nguon(p.id, 'vongquay', 'diem', them);
+    if (laDev && w.devCong > (cu.devCong || 0)) nguon(p.id, 'dev', 'chip', w.devCong - (cu.devCong || 0)); // nut cong chip thu ngay trong tro
     const cho = dangGiu(w.live) - dangGiu(cu.live);
     if (lai || cho) q('UPDATE so_du SET so_chip = so_chip + ?, cho = cho + ? WHERE pid = ?').run(lai, cho, p.id);
     // Do da doi do may chu giu; chi duoc deo thu da co
@@ -345,7 +359,7 @@ function gan({ store, laDev, Err, GAMES, blank, day, cfg, setCfg, lim, reason, g
       return motLan(c, 'may', [n, chip], (key, ai) => {
         if (q('SELECT COUNT(*) n FROM may').get().n + n > 2000) bad('Tối đa 2.000 tài khoản máy.');
         const now = Date.now(), w = { ...blank(), chip };
-        for (let i = 0; i < n; i++) { const t = nick(), id = Number(q("INSERT INTO players(name, key, salt, hash, w, created, seen, loai) VALUES(?, ?, ?, ?, ?, ?, ?, 'may')").run(t, t, crypto.randomBytes(16), crypto.randomBytes(32), JSON.stringify(w), now, now).lastInsertRowid); q('INSERT INTO may(pid) VALUES(?)').run(id); moSo(id, w, 'capmay'); }
+        for (let i = 0; i < n; i++) { const t = nick(), id = Number(q("INSERT INTO players(name, key, salt, hash, w, created, seen, loai) VALUES(?, ?, ?, ?, ?, ?, ?, 'may')").run(t, t, crypto.randomBytes(16), crypto.randomBytes(32), JSON.stringify(w), now, now).lastInsertRowid); q('INSERT INTO may(pid) VALUES(?)').run(id); }
         audit(ai, 'Tạo tài khoản máy', `${n} tài khoản, mỗi tài khoản ${vi(chip)} chip`); return { n };
       });
     }),
@@ -399,9 +413,9 @@ function gan({ store, laDev, Err, GAMES, blank, day, cfg, setCfg, lim, reason, g
   function kiemMuc(m) { if (m !== null && !(typeof m === 'number' && m >= MUC.min && m <= MUC.max && Number.isInteger(m / MUC.buoc))) bad(`Mức trả từ ${MUC.min}% đến ${MUC.max}%, bước ${String(MUC.buoc).replace('.', ',')}.`); }
 
   return {
-    routes, luu, moSo, nguon, nhipMay, qcDon, tenHien,
+    routes, noiDev, luu, moSo, nguon, nhipMay, qcDon, tenHien,
     cong: () => ({ dev: laDev, tile: cfg().tile || {}, qc: qcMo().map(({ id, ten, hinh, link, vitri }) => ({ id, ten, hinh, link, vitri })) }),
-    dong: async () => { dong = true; clearInterval(hen); clearInterval(henQc); try { tx(qcDon); } catch (e) { console.error(e); } await luong.dong(); },
+    dong: async () => { if (dong) return; dong = true; clearInterval(hen); clearInterval(henQc); try { tx(qcDon); } catch (e) { console.error(e); } await luong.dong(); },
   };
 }
 module.exports = { gan, dangGiu, docHinh, KHONG_CHINH };
