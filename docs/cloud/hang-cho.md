@@ -24,6 +24,7 @@ C. Các trò còn lại: đối chiếu đặc tả và dựng hình mới, mỗ
 - Đăng ký nhận nguyên ví khách (chip, điểm, chuỗi điểm danh): khai chuỗi cao là đủ điều kiện quà theo chuỗi. Có chặn không?
 - Giới hạn thử đăng nhập/đăng ký tính theo IP: sau reverse proxy mọi người chung một IP, cần cấu hình khi đưa lên mạng.
 - Sâm Lốc nằm ở nhánh `claude/samloc-chua-dat`, CHƯA gộp: mô phỏng cho thấy người đếm bài giỏi thu về khoảng 120% (máy luôn chặn nên lộ bài). Chọn: dạy máy đếm bài rồi đo lại (đề xuất), hạ hệ số x3,0 / x3,75 (người chơi thường chỉ còn khoảng 76%), hoặc bỏ trò.
+- Tiến Lên và Đếm Lá (đang có sẵn) bị ăn quá 100%, đo trên code thật 24/12: người chơi giỏi (chương trình tính) 136% và 116%; Đếm Lá chỉ cần "luôn chặn khi chặn được" đã 102%. Máy không đếm bài. Đề xuất: dạy máy rút thử bài rồi mô phỏng (thử nhanh còn khoảng 99-112%, chưa chắc dưới 100%), tạm không bật hũ cho hai trò. Chưa sửa gì.
 
 ## Đã xong
 - 23/12 tối: gộp `ban-giao/ca-ngay-2312-bo-cuc`; soi mọi trò ở 375x667, 740x360, 1280x720 (hàng chờ việc 1), sửa nút khuất, bảng Poker tràn, cửa sổ Poker/Thần Tài/Kho Ngọc lệch trái trên desktop. Không có lỗi console.
