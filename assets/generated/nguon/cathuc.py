@@ -37,18 +37,26 @@ class Nan:  # luoi nua ben (truc doi xung y, y>=0), don vi cung hinh
         if C is not None: a=me.color_attributes.new('mau','FLOAT_COLOR','POINT'); a.data.foreach_set('color',np.concatenate([C[:,:3],np.ones((len(C),1))],1).astype(np.float32).ravel())
         if C is not None and C.shape[1]>3: b=me.attributes.new('kim','FLOAT','POINT'); b.data.foreach_set('value',C[:,3].astype(np.float32))
         o=add(ten,me,m); smooth(o); return o
-def vl(ten,mau=None,metal=1,rough=.25,gi=(.02,.006,.002),sau=.1,mu=1.6,canh_=.5,coat=.0,thuoc=False,e=0,bump=None):
+def nuong(objs,_n=nuong):  # ghi vi tri goc de van da bam theo than khi uon
+    _n(objs)
+    for o in objs: a=o.data.attributes.new('goc','FLOAT_VECTOR','POINT'); a.data.foreach_set('vector',toa(o).ravel())
+def vl(ten,mau=None,metal=1,rough=.25,gi=(.02,.006,.002),sau=.1,mu=1.6,canh_=.5,coat=.0,thuoc=False,e=0,bump=None,da=0):
     # vat lieu cham: khe toi theo do khuat (AO), canh loi sang mon, do bong khong deu
     m,b,nt=mat(ten,mau or(1,1,1),metal,rough,Coat_Weight=coat,Coat_Roughness=.08); L=nt.links.new; N=nt.nodes.new
-    ao=N('ShaderNodeAmbientOcclusion'); ao.inputs['Distance'].default_value=sau; ao.samples=6; pw=N('ShaderNodeMath'); pw.operation='POWER'; pw.inputs[1].default_value=mu; L(ao.outputs['AO'],pw.inputs[0])
+    ao=N('ShaderNodeAmbientOcclusion'); ao.inputs['Distance'].default_value=sau; ao.samples=2; pw=N('ShaderNodeMath'); pw.operation='POWER'; pw.inputs[1].default_value=mu; L(ao.outputs['AO'],pw.inputs[0])
     mx=N('ShaderNodeMix'); mx.data_type='RGBA'; mx.inputs[6].default_value=(*gi,1); L(pw.outputs[0],mx.inputs[0]); src=None
     if thuoc: a=N('ShaderNodeAttribute'); a.attribute_name='mau'; src=a.outputs['Color']; k=N('ShaderNodeAttribute'); k.attribute_name='kim'; L(k.outputs['Fac'],b.inputs['Metallic'])
     if src: L(src,mx.inputs[7])
     else: mx.inputs[7].default_value=(*(mau or(1,1,1)),1)
     ge=N('ShaderNodeNewGeometry'); mr=N('ShaderNodeMapRange'); mr.inputs[1].default_value=.51; mr.inputs[2].default_value=.6; mr.inputs[4].default_value=canh_; L(ge.outputs['Pointiness'],mr.inputs[0])
     m2=N('ShaderNodeMix'); m2.data_type='RGBA'; m2.inputs[7].default_value=(1,.86,.5,1); L(mr.outputs[0],m2.inputs[0]); L(mx.outputs[2],m2.inputs[6]); L(m2.outputs[2],b.inputs['Base Color'])
-    n=N('ShaderNodeTexNoise'); n.inputs['Scale'].default_value=22; n.inputs['Detail'].default_value=6; r=N('ShaderNodeMapRange'); r.inputs[3].default_value=rough*.65; r.inputs[4].default_value=rough*1.5; L(n.outputs[0],r.inputs[0]); L(r.outputs[0],b.inputs['Roughness'])
-    if bump: bu=N('ShaderNodeBump'); bu.inputs['Strength'].default_value=bump; bu.inputs['Distance'].default_value=.006; n2=N('ShaderNodeTexNoise'); n2.inputs['Scale'].default_value=55; n2.inputs['Detail'].default_value=5; L(n2.outputs[0],bu.inputs['Height']); L(bu.outputs[0],b.inputs['Normal'])
+    gc=N('ShaderNodeAttribute'); gc.attribute_name='goc'; gc=gc.outputs['Vector']
+    n=N('ShaderNodeTexNoise'); L(gc,n.inputs[0]); n.inputs['Scale'].default_value=22; n.inputs['Detail'].default_value=6; r=N('ShaderNodeMapRange'); r.inputs[3].default_value=rough*.65; r.inputs[4].default_value=rough*1.5; L(n.outputs[0],r.inputs[0]); L(r.outputs[0],b.inputs['Roughness'])
+    if bump: bu=N('ShaderNodeBump'); bu.inputs['Strength'].default_value=bump; bu.inputs['Distance'].default_value=.006; n2=N('ShaderNodeTexNoise'); n2.inputs['Scale'].default_value=55; n2.inputs['Detail'].default_value=5; L(gc,n2.inputs[0]); L(n2.outputs[0],bu.inputs['Height']); L(bu.outputs[0],b.inputs['Normal'])
+    if da:  # da that: dom loang dam nhat va hat san nho theo vi tri goc
+        n3=N('ShaderNodeTexNoise'); L(gc,n3.inputs[0]); n3.inputs['Scale'].default_value=26; n3.inputs['Detail'].default_value=7; n3.inputs['Roughness'].default_value=.65; r3=N('ShaderNodeMapRange'); r3.inputs[1].default_value=.36; r3.inputs[2].default_value=.66; r3.inputs[3].default_value=.22; r3.inputs[4].default_value=1.25; L(n3.outputs[0],r3.inputs[0])
+        mu_=N('ShaderNodeVectorMath'); mu_.operation='SCALE'; L(m2.outputs[2],mu_.inputs[0]); L(r3.outputs[0],mu_.inputs['Scale']); L(mu_.outputs[0],b.inputs['Base Color'])
+        v=N('ShaderNodeTexVoronoi'); L(gc,v.inputs[0]); v.inputs['Scale'].default_value=da; bu=N('ShaderNodeBump'); bu.invert=True; bu.inputs['Strength'].default_value=.75; bu.inputs['Distance'].default_value=.006; L(v.outputs['Distance'],bu.inputs['Height']); L(bu.outputs[0],b.inputs['Normal'])
     if e: L(m2.outputs[2],b.inputs['Emission Color']); b.inputs['Emission Strength'].default_value=e
     return m
 VANG=(1.0,.60,.14)
@@ -73,7 +81,7 @@ def canh3(goc,px,rong,cao,am,ven,mau=40):
     canh(goc,px,rong,cao,am,ven,mau)
     for o in list(C.objects):
         if o.type=='LIGHT': bpy.data.objects.remove(o)
-    the_gioi3(am); area((-.3,-2.6,3.2),(0,0,0),1.0,75,(1,.95,.86)); area((-1.8,2.2,1.6),(0,0,.05),.7,170,ven); area((2.0,2.2,1.2),(0,0,.05),.7,150,ven); area((.2,.4,-2.6),(0,0,0),1.2,30,ven); S.cycles.max_bounces=5
+    the_gioi3(am); area((-.3,-2.6,3.2),(0,0,0),1.0,75,(1,.95,.86)); area((-1.8,2.2,1.6),(0,0,.05),.7,170,ven); area((2.0,2.2,1.2),(0,0,.05),.7,150,ven); area((.2,.4,-2.6),(0,0,0),1.2,30,ven); S.cycles.max_bounces=3; S.cycles.samples=int(os.environ.get('MAU',14)); S.cycles.adaptive_threshold=.06
 W_=lambda X:X.shape[1]
 H_=lambda X:X.shape[0]
 # ===== 1. ca nho: ca trich bac, lung xanh den van song =====
@@ -151,6 +159,7 @@ def luaa(ten,pts,w,m,det=.42,ran=4,xoay=(0,0,1),N=40,mui=.03):  # lon bom chay n
         t=i/43; tg=P[min(i+1,43)]-P[max(i-1,0)]; tg/=np.linalg.norm(tg)+1e-9; a=np.cross(tg,np.array(xoay,float)); a/=np.linalg.norm(a)+1e-9; b=np.cross(a,tg); r=w*(mui+(1-t)**.75*(1-math.exp(-t*9)*.35))*(1+.25*math.sin(math.pi*min(1,t*1.4)))
         for j in range(N): q=2*math.pi*j/N; g=1-.27*(1-abs(math.sin(q*ran/2+t*1.5)))**2.2; V.append(p+a*math.cos(q)*r*g+b*math.sin(q)*r*det*g); uv.append((t,j/N))
     return luoi2(ten,V,uv,44,N,m,True)
+RM=[(.006,.13,.115),(.03,.16,.06),(.95,.028,.012),(1,.33,.02),VANG]  # da, anh vay, bom trong, bom giua
 def c_rong():
     class T:  # chuyen (x,y,z) cu -> luoi (y,x,z)
         def __getattr__(s,k):
@@ -175,11 +184,11 @@ def c_rong():
         y,x,z=P[:,0],P[:,1],P[:,2]; q=np.arctan2(z-.1,np.abs(x)+.02)/np.pi*2; h,_=mau_vay(y*-1,q*1.5,8.5,2.6); da=mem(va,.0,.06)*mem(y,-.75,-.45); r=.03*h*da; nh=np.sin(x*61+np.sin(y*30))*np.sin(y*57)*np.sin(z*63); r+=.006*nh*mem(va,.0,.05)*(1-mem(y,-.75,-.45)); go=np.sin(y*70+x*25+z*40)*np.sin(z*30+x*50); return r+.0028*go*(1-mem(va,.0,.03))
     def mau(P,n,va):
         y,x,z=P[:,0],P[:,1],P[:,2]; q=np.arctan2(z-.1,np.abs(x)+.02)/np.pi*2; h,rn=mau_vay(y*-1,q*1.5,8.5,2.6); v=mem(va,.045,.005)[:,None]; k=(mem(h,.45,.9)*mem(y,-.75,-.45))[:,None]
-        c=np.array([.006,.13,.115])*(1+.9*k)+np.array([.03,.16,.06])*k*rn[:,None]; c=c+np.array([.25,.13,.02])*mem(z,.42,.62)[:,None]*.35; tr=((n[:,2]<.3)&(z<.02)&(np.abs(x)<.26)&(y<-.1)&(va>.03)); c=np.where(tr[:,None],np.array([.10,.002,.004]),c); c=c*(1-v)+np.array(VANG)*v; return np.concatenate([c,np.maximum(v[:,0],.75*(~tr))[:,None]],1)
+        c=np.array(RM[0])*(1+.9*k)+np.array(RM[1])*k*rn[:,None]; c=c+np.array([.25,.13,.02])*mem(z,.42,.62)[:,None]*.35; tr=((n[:,2]<.3)&(z<.02)&(np.abs(x)<.26)&(y<-.1)&(va>.03)); c=np.where(tr[:,None],np.array([.10,.002,.004]),c); c=c*(1-v)+np.array(RM[4])*v; return np.concatenate([c,np.maximum(v[:,0],.75*(~tr))[:,None]],1)
     def ra(G_,ten,m,ch,ma):
         o=G_.luoi(ten,m,ch,ma); co=toa(o); o.data.vertices.foreach_set('co',co[:,[1,0,2]].ravel()); bm=bmesh.new(); bm.from_mesh(o.data); bmesh.ops.reverse_faces(bm,faces=bm.faces); bm.to_mesh(o.data); smooth(o); return o
     da=vl('darong',rough=.24,sau=.13,mu=1.9,gi=(.006,.004,.006),canh_=.45,thuoc=True); ra(G2,'rong',da,cham,mau)
-    vg=vl('vangr',VANG,rough=.2,sau=.1,mu=1.9,gi=(.09,.018,.003),canh_=.55); do=vl('doson',(.95,.028,.012),.55,.24,sau=.12,mu=1.8,gi=(.05,.0,.006),canh_=.85,e=.10,coat=.4); cam_=vl('cam',(1,.33,.02),.7,.22,sau=.12,mu=1.8,gi=(.12,.008,.0),canh_=.85,e=.10,coat=.4)
+    vg=vl('vangr',RM[4],rough=.2,sau=.1,mu=1.9,gi=(.09,.018,.003),canh_=.55); do=vl('doson',RM[2],.55,.24,sau=.12,mu=1.8,gi=(.05,.0,.006),canh_=.85,e=.10,coat=.4); cam_=vl('cam',RM[3],.7,.22,sau=.12,mu=1.8,gi=(.12,.008,.0),canh_=.85,e=.10,coat=.4)
     ng=mat('nga',(.9,.82,.62),0,.18,Coat_Weight=1)[0]; sung=vl('sung',(.62,.36,.12),.6,.34,sau=.1,mu=2,gi=(.05,.012,.004),canh_=.8)
     ds=[]
     for s in(-1,1):
@@ -209,14 +218,158 @@ def c_rong():
         for i in range(8): t=i/7; y=-1.5+t*1.1; x=.17+.15*min(1,t*1.8); L=.36 if i==0 else .13+.05*(i%2); r=.065 if i==0 else .036; ong('ronghq',[(s*x,y,-.33),(s*(x+.02),y-.05,-.33+L*.55),(s*(x-.01),y+.02,-.33+L)],[r,r*.66,.003],ng,12)
         for i in range(4): luaa('ronghq',[(s*(.06+.06*i),-1.38+.14*i,-.5),(s*(.1+.08*i),-1.25+.16*i,-.85-.05*(i%2)),(s*(.12+.1*i),-.95+.18*i,-1.1),(s*(.1+.1*i),-.85+.2*i,-1.32+.08*i)],.085,(vg,do,cam_,do)[i],.45,4,(1,0,0))
     return set(C.objects)-truoc
-F3=dict(com=(c_com,14,16,1,.055,360,.62,False,(.55,.85,1)),map=(c_map,14,24,1,.075,760,.75,True,(1,.72,.3)))
+
+# ===== lop chuyen: dung lai hinh cua cabien/caloai theo kieu that (mat nho sau, da co vay va dom loang, mau tram, kim loai co gi) =====
+VAY_CO={'he':34,'buom':40,'xanh':44,'neon':46,'cavang':32,'koi':38,'tien':42,'tuyet':44,'cobang':46,'dailua':44,'mamlua':38,'denlong':40,'carong':22,'nghe':26,'caloc':34}
+KIM={'kiem':.55,'carong':.95,'nghe':.75,'quy':.7,'kiemvang':1,'taungam':1,'neon':.6,'xanh':.45,'cobang':.6,'tuyet':.75,'dailua':.7,'koi':.35,'cavang':.5,'tien':.4,'buom':.4,'he':.3,'cua':.4,'cuatuyet':.45,'ruapha':.5,'rua':.3,'bachtuoc':.12,'muc':.15,'muclua':.2,'mamlua':.45,'denlong':.4,'thuyquai':.45}
+THUB=('haicau','kylanbien','voitrang','satthu','lunggu','canhcut')  # thu bien: da tron, vay day khong tia, mat nho
+SAC={'caloc':(1.1,(2.0,1.8,1.4)),'raica':(1.0,(2.0,1.75,1.5)),'trau':(1.,(1.6,1.5,1.5)),'tomcang':(.7,(.55,1.35,1.15),(2,1,0)),'cuadong':(.6,(.75,.62,.72)),'ocbuou':(.7,(1,.85,.65)),'casau':(.7,(1.1,1,.7)),'ran':(.85,(.95,1,.8)),'taungam':(.75,(.95,.82,.62)),'kiemvang':(1.05,(1.45,1.25,1.0)),'thuyquai':(.8,(.9,.85,1)),'suaden':(.85,(.9,.9,1)),'ruapha':(.75,(.95,.95,1)),'haicau':(.6,(1.05,.95,.8)),'kylanbien':(.5,(.85,.85,1.0)),'voitrang':(.45,(1.05,1.05,1.05)),'satthu':(.95,(.9,.95,1.05)),'lunggu':(.95,(.95,1,1)),'canhcut':(.7,(.8,.85,.95)),'krill':(.85,(1.05,.8,.75)),'tuyet':(.85,(1,1,1.05)),'cuatuyet':(.75,(.9,1,1.1)),'rua':(.42,(1.12,.9,.6)),'noc':(.42,(1.12,.95,.62)),'muc':(.8,(1.05,.85,.8)),'duoi':(.85,(.8,.9,1.0)),'rongthan':(.7,(.95,.85,.6)),'bachtuoc':(.9,(1.,.8,.7)),'koi':(.9,(1,.95,.9)),'haima':(.6,(1.1,.9,.6)),'ocanh':(.75,(1,.85,.7)),'carong':(1.05,(1.35,1.15,.9)),'quy':(.6,(.95,.9,.75)),'cua':(.9,(.95,.8,.7))}  # do ruc va am mau rieng tung loai
+_o=dict(chat=chat,don=don,than=than,vay=vay,mat_=mat_)
+def tong(c,k=1.45,m=True):
+    c=np.clip(np.asarray(c,np.float32),0,1); y=(c@np.array([.3,.59,.11],np.float32))[...,None]; sd,sm,*pm=SAC.get(TEN,(1.,(1,1,1))); c=c[...,list(pm[0])] if pm else c; c=np.clip((y+(c-y)*1.12*sd)*np.array(sm,np.float32),0,1)**k*.95
+    if m and c.shape[0]>150 and c.shape[1]>150: h,w=c.shape[:2]; n=nhieu2(w,h,60,36,21)*.55+nhieu2(w,h,190,90,22)*.45; c=c*((.86+.24*mem(n,.2,.8)) if TEN in THUB else (.62+.72*mem(n,.2,.8)))[...,None]
+    return np.clip(c,0,1)
+def that():
+    km=KIM.get(TEN,.18)
+    def chat2(ten,mau,cao=None,kim=None,rough=.52,metal=0,e=.26,coat=.12,bump=.6,sang=None,mo=None,vien=.72,net=True):
+        if ten.startswith('mt'): return _o['chat'](ten,mau,cao,kim,rough,metal,e,coat,bump,sang,mo,vien,False)
+        if sang is not None: sang=np.asarray(sang,np.float32); sang=np.clip((sang-np.median(sang))*(1.6 if TEN in('denlong','muclua','suaden','canden','thuyquai','mamlua','dailua') else .55),0,1)+.02
+        m=_o['chat'](ten,tong(mau),cao,kim,max(.2,rough*.62),max(metal,km if kim is None else 0),.025,max(coat,.3),max(bump,.9)*(.4 if TEN in THUB else 1.1),sang,mo,max(vien,.5),False)
+        nt=m.node_tree; b=next(x for x in nt.nodes if x.type=='BSDF_PRINCIPLED'); l=b.inputs['Base Color'].links[0].from_socket; ao=nt.nodes.new('ShaderNodeAmbientOcclusion'); ao.inputs['Distance'].default_value=.05; ao.samples=2; pw=nt.nodes.new('ShaderNodeMath'); pw.operation='POWER'; pw.inputs[1].default_value=1.7; nt.links.new(ao.outputs['AO'],pw.inputs[0]); mx=nt.nodes.new('ShaderNodeMix'); mx.data_type='RGBA'; mx.inputs[6].default_value=(.008,.005,.012,1); nt.links.new(pw.outputs[0],mx.inputs[0]); nt.links.new(l,mx.inputs[7]); nt.links.new(mx.outputs[2],b.inputs['Base Color']); return m
+    def don2(c,**k):
+        q=lin(tong(hx(c)[None,None],1.35,False)[0,0]); return vl('don'+str(rs.randint(1e6)),tuple(q),metal=max(.15,km),rough=max(.2,k.get('rough',.4)*.75),sau=.05,mu=2.0,canh_=.22,coat=.3,e=.0,da=75)
+    def than2(ten,P,ve,W=1400,H=520,M=170,K=88,mu=1.0,**kw):
+        co=VAY_CO.get(TEN) if ten=='than' else None
+        def ve2(X,Q,Z,S):
+            r=ve(X,Q,Z,S); r=dict(r) if isinstance(r,dict) else {'mau':r}
+            if co:
+                h,rn=mau_vay(X,Q,co,1.1); k=(1-mem(X,.15,.2))*(1-.0*Q); c=r['mau']; c=c*(1-k*.55*(1-mem(h,.0,.5)))[...,None]*(1+k*(rn-.5)*.4)[...,None]; r['mau']=c; r['cao']=np.where(k>.5,h,r.get('cao',.6*np.ones_like(h))); g=mang(X,Q,.175,.05); r['mau']=pha(np.clip(c,0,1),np.zeros(3)+.01,.85*np.exp(-(g/.006)**2)*mem(Q,-.85,-.6)*(1-mem(Q,.45,.7)))
+            elif 'cao' not in r: n=nhieu2(X.shape[1],X.shape[0],240,110,9); r['cao']=n*.35
+            return r
+        return _o['than'](ten,P,ve2,max(W,1600) if ten=='than' else W,max(H,600) if ten=='than' else H,M,K,mu,**kw)
+    def vay2(ten,goc,vien,cs,tia=12,day=.012,**k):
+        k['mau_tia']=min(.3,k.get('mau_tia',.55)); k['rang']=max(.045,k.get('rang',.05))
+        if TEN in THUB: k.update(mau_tia=1,rang=0); tia=1; day=.05
+        return _o['vay'](ten,goc,vien,cs,int(tia*1.5),day*.6,**k)
+    def mat3(p,r,nhin,mong='#ffb020',mi=None,nghieng=.35,sup=.3,ten='m',trang='#ffffff',con=.5,rong=False):
+        q=Vector(nhin).normalized(); m0=hx(mong); du=TEN in('map','kiem','nghe','carong','casau','ran','canden','thuyquai','satthu','quy','bachtuoc','muc','muclua','kiemvang','baba')
+        mat_that(Vector(p)+q*r*(.3 if du else .62 if TEN in THUB else .42),q,r*(.5 if TEN in('noc','ocbuou') else .42 if TEN in THUB else .62),(tuple(np.clip(m0*1.1+.12,0,1)),tuple(m0),tuple(m0*.35)) if False else (_hex(np.clip(m0*1.05+.15,0,1)),mong,_hex(m0*.3)),.34 if du else .9,.5,.5 if du else .15,vanh=don2(mi or '#20242c'))
+        if du:  # xuong may sup, lam mat du
+            s=np.sign(p[1]) or -1; ong('mat',[Vector(p)+Vector((-.8*r,s*.1*r,.45*r)),Vector(p)+Vector((0,s*.5*r,.52*r)),Vector(p)+Vector((.85*r,s*.3*r,.2*r))],[r*.08,r*.24,r*.1],don2(mi or '#20242c'),12)
+    globals().update(chat=chat2,don=don2,than=than2,vay=vay2,mat_=mat3,phao=lambda *a,**k:None)
+def gan_dau(cat,x0,y0,k,z0,mau=None,ten=None,gac=1):  # thay dau tron cu bang dau rong cham
+    global RM
+    if mau: RM=mau
+    bpy.context.view_layer.update()
+    for o in [o for o in S.objects if o.type=='MESH']:
+        co=toa(o)@np.array(o.matrix_world.to_3x3()).T+np.array(o.matrix_world.translation)
+        if co[:,0].mean()>cat: bpy.data.objects.remove(o)
+    cu=set(S.objects); c_rong()
+    for o in set(S.objects)-cu:
+        if o.type!='MESH': continue
+        o.data.transform(o.matrix_world); o.matrix_world=Matrix(); c=toa(o); q=np.stack([x0-(c[:,1]-y0)*k,c[:,0]*k,(c[:,2]-.15)*k+z0],1).astype(np.float32); o.data.vertices.foreach_set('co',q.ravel()); o.data.update()
+        if ten: o.name=ten
+def c_nghe(): F['nghe'][0](); gan_dau(.2,.12,.35,.2,.02,[(.008,.035,.22),(.02,.10,.30),(.95,.028,.012),(1,.33,.02),VANG])
+def c_quy(): F['quy'][0](); gan_dau(.33,.36,.35,.155,.03,[(.006,.13,.09),(.05,.18,.06),(.02,.30,.16),(.75,.42,.05),VANG],'dau')
+def c_thuyquai():  # thuy quai vuc sau: dau quai long giap thep, khong bom khong gac, sung vuot nguoc
+    F['thuyquai'][0](); cu=set(S.objects); gan_dau(.37,.42,.35,.165,.36,[(.035,.006,.09),(.10,.02,.22),(.2,.02,.4),(.1,.3,.5),(.30,.52,.66)])
+    for o in [o for o in S.objects if o.type=='MESH' and o not in cu]:
+        if o.name.split('.')[0] in('bom','sung','rongrau'): bpy.data.objects.remove(o)
+        else: o.name='dau'
+    m=vl('sungv',(.20,.16,.24),.7,.3,sau=.05,mu=1.8,canh_=.8)
+    for s in(-1,1): luaa('dau',[(.46,s*.07,.46),(.34,s*.13,.58),(.18,s*.17,.6),(.04,s*.2,.52)],.036,m,.9,7); luaa('dau',[(.44,s*.09,.42),(.34,s*.17,.46),(.24,s*.21,.42)],.024,m,.9,6)
+def loang(p,f,seed=0):  # nhieu mem theo vi tri, 0..1
+    o=Vector((seed*7.3,seed*3.1,seed)); return np.array([noise.noise(Vector(v)*f+o)*.5+.5 for v in p.tolist()])
+def soc_(p): return np.array(p,float)
+def da_sdf(G,ten,m,mau,cham=None): return G.luoi(ten,m,cham,lambda p,n,va:np.concatenate([np.clip(mau(p,n,va),0,1),np.zeros((len(p),1))],1))
+def L3(h): return np.array(lin(hx(h)))
+def c_caloc():
+    P=[(-.46,.045,-.04,.025),(-.34,.075,-.075,.05),(-.12,.105,-.115,.085),(.12,.115,-.12,.1),(.28,.095,-.1,.095),(.4,.065,-.075,.078),(.48,.035,-.05,.055),(.52,.012,-.03,.025)]
+    def ve(X,Q,Z,S):
+        c=nen([(-1,'#d8d4b0'),(-.55,'#a8a070'),(-.2,'#5a6a34'),(.3,'#27351c'),(1,'#10180e')],S); v=np.abs(((X*7-np.abs(Q-.1)*.8)%1)-.5); c=pha(c,hx('#0a0d08'),.85*(1-mem(v,.16,.3))*mem(Q,-.75,-.3)); n=nhieu2(W_(X),H_(X),90,40,5); c=pha(c,hx('#c8b45a'),.5*mem(n,.62,.8)); return dict(mau=c)
+    than('than',P,ve); cs=[(0,'#1c2614'),(.6,'#4a5a28'),(1,'#a8983c')]
+    vay('lung',[(-.4,0,.055),(-.1,0,.1),(.18,0,.108)],[(-.5,0,.13),(-.36,0,.17),(-.1,0,.2),(.13,0,.17)],cs,22,rung=(0,.03,0)); vay('bung',[(-.4,0,-.05),(-.08,0,-.108)],[(-.48,0,-.13),(-.34,0,-.17),(-.12,0,-.18)],cs,14,rung=(0,.03,0)); vay('duoi',[(-.44,0,.04),(-.45,0,-.036)],[(-.56,0,.1),(-.64,0,.04),(-.645,0,-.04),(-.56,0,-.1)],cs,12,rung=(0,.05,0))
+    hai(lambda s:vay('nguc',[(.2,s*.09,-.05),(.18,s*.085,-.085)],[(.04,s*.2,-.06),(.0,s*.2,-.13),(.08,s*.16,-.16)],cs,8,rung=(0,s*.03,.04),tre=.8)); mat2(.41,.066,.03,.032,'#d88a1a',mi='#1a2212',nghieng=.6,sup=.3)
+    mo_c=don('#4a4a2a'); ong('moi',[(.37,-.074,-.045),(.46,-.052,-.04),(.518,0,-.02),(.46,.052,-.04),(.37,.074,-.045)],[.005,.009,.011,.009,.005],mo_c,12)
+    ng=mat('nga2',(.85,.8,.62),0,.2,Coat_Weight=1)[0]
+    for s in(-1,1):
+        for i in range(5): x=.5-.028*i; y=s*(.018+.013*i); ong('rang',[(x,y,-.03),(x+.003,y*1.05,-.052-.008*(i%2))],[.005,.0005],ng,6)
+def c_tomcang():
+    F2['krill'][0](); xa=don('#ffb040'); xl=don('#ff5a20')
+    for s in(-1,1):
+        T_=[(.22,s*.06,-.02),(.34,s*.15,-.1),(.5,s*.17,-.02),(.62,s*.15,.04)]; ong('cang',T_,[.018,.02,.022,.026],don('#ff6a1a'),16); ong('cang',[(.61,s*.15,.04),(.68,s*.155,.085),(.77,s*.13,.09)],[.026,.018,.002],don('#ff7a2a'),14); ong('cang',[(.61,s*.15,.03),(.69,s*.13,.025),(.77,s*.12,.055)],[.02,.014,.002],don('#ff7a2a'),14)
+def c_ech():
+    G=Nan((-.5,-.005,-.2),(.5,.55,.25),.0052); G.el((-.02,0,.02),(.25,.17,.105)); G.el((.2,0,.02),(.17,.16,.085),k=.06); G.el((.31,0,.005),(.08,.1,.055),k=.05); G.el((.19,.1,.085),(.055,.045,.05),k=.03); G.ong([(-.2,.07,.07),(.0,.115,.085),(.12,.12,.07)],[.012,.016,.01],k=.02,vang=True); G.ong([(.36,-.01,-.01),(.32,.09,-.012),(.22,.15,-.015)],[.007,.009,.005],k=.008,tru=True); G.el((.345,.025,.04),(.008,.007,.01),k=.006,tru=True)
+    def mau(p,n,va): b=mem(loang(p,11),.5,.6)[:,None]; l=mem(p[:,2],-.05,-.08)[:,None]; c=L3('#5a7a24')*(1-b)+L3('#141c0a')*b; v=mem(va,.02,.0)[:,None]; c=c*(1-v)+L3('#b89a3a')*v; return c*(1-l)+L3('#d8cfa0')*l
+    m=vl('daech',rough=.22,sau=.05,mu=1.8,gi=(.01,.012,.004),canh_=.12,coat=.6,thuoc=True,da=60); da_sdf(G,'than',m,mau)
+    for s in(-1,1):
+        for ten,D in((f'chs{s}',[[(-.2,.1,.0),(-.05,.27,.01),(.02,.33,-.0)],[(.02,.33,.0),(-.18,.37,-.01),(-.32,.36,-.02)],[(-.32,.36,-.02),(-.4,.38,-.025),(-.47,.44,-.03)]]),(f'cht{s}',[[(.14,.13,-.02),(.2,.24,-.03),(.24,.27,-.04)],[(.24,.27,-.04),(.32,.29,-.05),(.36,.3,-.055)]])):
+            H=Nan((-.6,.05,-.15),(.5,.6,.12),.0055); rr=[[.075,.07,.05],[.05,.055,.022],[.02,.02,.012]] if 's' in ten[:3] else [[.05,.036,.03],[.03,.022,.016]]
+            for q,r in zip(D,rr): H.ong(q,r,k=.03)
+            e=D[-1][-1]; g0=(math.pi*.9 if 'chs' in ten else .25)
+            for j in(-.6,-.2,.2,.6): H.ong([e,(e[0]+.05*math.cos(g0+j),e[1]+.05*math.sin(g0+j),e[2]),(e[0]+.11*math.cos(g0+j),e[1]+.11*math.sin(g0+j),e[2]-.005)],[.012,.008,.011],k=.012)
+            V,F_,_,_=marching_cubes(gaussian_filter(H.D,.7),0); W=V.astype(np.float32)*H.vx+H.lo; W[:,1]*=s; F_=F_ if s<0 else F_[:,::-1]; me=bpy.data.meshes.new(ten); me.from_pydata(W.tolist(),[],F_.tolist()); a=me.color_attributes.new('mau','FLOAT_COLOR','POINT'); n0=np.zeros_like(W); c=np.concatenate([mau(W,n0,np.ones(len(W))),np.ones((len(W),1))],1); a.data.foreach_set('color',c.astype(np.float32).ravel()); k_=me.attributes.new('kim','FLOAT','POINT'); bm=bmesh.new(); bm.from_mesh(me); bmesh.ops.recalc_face_normals(bm,faces=bm.faces); bm.to_mesh(me); smooth(add(ten,me,m))
+        mat_that((.2,s*.126,.122),(.25,s*.75,.75),.038,('#fff0a0','#d89a1a','#5a2a04'),1.9,.42,.3,vanh=don('#5a6a1c'))
+def c_baba():
+    G=Nan((-.56,-.005,-.15),(.62,.4,.24),.0052); G.el((-.07,0,.0),(.36,.29,.05)); G.el((-.06,0,.03),(.28,.215,.12),k=.09); G.ong([(.2,0,.0),(.34,0,.02),(.42,0,.035)],[.085,.07,.06],k=.05); G.el((.46,0,.04),(.1,.07,.055),k=.03); G.ong([(.52,0,.035),(.585,0,.03)],[.03,.018],k=.02); G.ong([(.38,.045,.07),(.45,.052,.085),(.5,.03,.07)],[.012,.018,.008],k=.015,vang=True); G.ong([(.55,-.01,.008),(.5,.05,.005),(.42,.075,.0)],[.004,.007,.004],k=.006,tru=True)
+    for i in range(5): G.ong([(-.32+.12*i,0,.115 if i in(1,2,3) else .085),(-.345+.12*i,0,.19 if i in(1,2,3) else .13)],[.026,.002],k=.025,vang=True)
+    for x in(-.27,-.16,-.05,.06): G.ong([(x,.11,.1),(x-.02,.125,.145)],[.02,.002],k=.02,vang=True)
+    for i in range(13): a=-2.75+i*.44/1.0*1.0; ca,sa=math.cos(a),math.sin(a); (sa>0) and G.ong([(-.07+.33*ca,.27*sa,.0),(-.07+.4*ca,.335*sa,.004)],[.022,.002],k=.02,vang=True)
+    def mau(p,n,va): x,y,z=p.T; r=np.hypot((x+.07)/.36,y/.29); b=mem(loang(p,13),.48,.62)[:,None]; c=L3('#5a4a20')*(1-b)+L3('#1a1608')*b; ta=mem(np.cos(np.arctan2(y,x+.07)*18),.4,.9)*mem(r,.4,.75)*(r<1.05); c=c*(1-.6*ta[:,None]); v=mem(va,.016,.0)[:,None]; c=c*(1-v)+L3('#c89434')*v; l=mem(z,-.01,-.035)[:,None]; return c*(1-l)+L3('#b8a878')*l
+    da_sdf(G,'than',vl('dabb',rough=.24,sau=.05,mu=1.8,gi=(.012,.008,.003),canh_=.2,coat=.5,thuoc=True,da=52),mau); dc=don('#6a5a2c'); vu=mat('vuot',(.75,.66,.45),0,.25,Coat_Weight=.8)[0]; cs=[(0,'#5a4a22'),(.7,'#7a6a34'),(1,'#a89048')]
+    for s in(-1,1):
+        for ten,a in((f'cht{s}',[(.13,s*.2,-.02),(.2,s*.32,-.025),(.24,s*.4,-.035)]),(f'chs{s}',[(-.27,s*.18,-.02),(-.36,s*.3,-.025),(-.42,s*.36,-.035)])):
+            ong(ten,a,[.07,.055,.035],dc,18); e=a[-1]; g0=s*(.95 if 'cht' in ten else 2.4); D=[(e[0]+.11*math.cos(g0+j),e[1]+.11*math.sin(g0+j),e[2]) for j in(-.75,-.35,0,.35,.75)]; vay(ten,[(e[0],e[1]-.02,e[2]+.012),(e[0]+.01,e[1]+.02,e[2]+.012)],D,cs,4,.03,rung=(0,0,0))
+            for q in D[1:]+D[:1]: d=(Vector(q)-Vector(e)).normalized(); ong(ten,[Vector(q)-d*.02,Vector(q)+d*.045],[.009,.001],vu,8)
+        mat_that((.485,s*.062,.072),(.35,s*.8,.6),.024,('#ffe88a','#e8a01a','#6a2a04'),.5,.42,.4,vanh=don('#3a3216'))
+def c_raica():
+    P=[(-.68,.008,-.008,.008),(-.5,.03,-.03,.03),(-.34,.055,-.06,.055),(-.2,.095,-.1,.09),(.0,.12,-.12,.105),(.18,.105,-.11,.1),(.3,.085,-.09,.08),(.4,.09,-.075,.085),(.48,.07,-.055,.07),(.55,.03,-.03,.035),(.565,.012,-.012,.015)]
+    def ve(X,Q,Z,S):
+        c=nen([(-1,'#c8a880'),(-.5,'#9a7048'),(-.1,'#5a3618'),(1,'#22120a')],S+.12*mem(X,.3,.5)*(S<0)); a=nhieu2(X.shape[1],X.shape[0],90,300,3); b=nhieu2(X.shape[1],X.shape[0],220,520,4); l=a*.5+b*.5; return dict(mau=np.clip(c*(.45+1.1*mem(l,.25,.75))[...,None],0,1),cao=l)
+    than('than',P,ve,1800,900,bump=1.4,rough=.5,coat=.1); d=don('#4a2a14'); de=don('#141010',rough=.2)
+    ball(.021,(.565,0,.012),de,'mui',(.8,1.25,.75),20)
+    for s in(-1,1):
+        ball(.028,(.375,s*.075,.062),d,'tai',(.55,.6,1),16); mat_that((.465,s*.071,.036),(.4,s*.9,.3),.02,('#a8783a','#5a3414','#1a0c04'),1,.62,.2,vanh=de)
+        for ten,a in(('cht',[(.2,s*.08,-.07),(.27,s*.12,-.15),(.35,s*.13,-.17)]),('chs',[(-.2,s*.07,-.06),(-.3,s*.12,-.13),(-.4,s*.13,-.14)])):
+            ong(ten,a,[.045,.032,.022],d,14); e=a[-1]; g=1 if ten=='cht' else -1
+            for j in(-.03,-.01,.01,.03): ong(ten,[e,(e[0]+g*.05,e[1]+j,e[2]-.01)],[.013,.006],d,8)
+        for i in range(4): ong('rau',[(.545,s*.022,-.004-.006*i),(.55,s*.075,.012-.018*i),(.51,s*.125,.02-.03*i)],[.0022,.0016,.0005],mat('rm'+str(s*i),(.85,.8,.7),0,.4)[0],6)
+def c_trau():
+    G=Nan((-.6,-.005,-.42),(.62,.24,.34),.0062); G.el((-.16,0,.0),(.32,.155,.17)); G.el((-.36,0,.02),(.15,.135,.15),k=.08); G.el((.08,0,.03),(.17,.14,.185),k=.08); G.ong([(.12,0,.05),(.28,0,.07),(.36,0,.08)],[.14,.11,.085],k=.06); G.el((.38,0,.1),(.1,.078,.085),k=.05); G.ong([(.38,0,.07),(.5,0,-.0),(.555,0,-.03)],[.07,.055,.05],k=.04); G.ong([(.28,0,-.05),(.18,0,-.12)],[.03,.05],k=.08)
+    G.ong([(.4,.06,.12),(.45,.066,.105)],[.018,.014],k=.02); G.el((.585,.026,-.018),(.014,.012,.01),k=.008,tru=True); G.ong([(.6,-.01,-.052),(.55,.045,-.05),(.49,.052,-.03)],[.004,.006,.003],k=.006,tru=True)
+    for x,l in((-.4,-1),(.1,1)): G.ong([(x,.09,-.08),(x+.05*l,.1,-.2),(x-.02,.1,-.29),(x+.02,.1,-.37)],[.085,.048,.034,.03],k=.05); G.ong([(x+.02,.1,-.37),(x+.035,.1,-.4)],[.036,.04],k=.01,vang=True)
+    def mau(p,n,va): a=mem(loang(p*np.array([1,1,.5]),17),.3,.75)[:,None]; c=L3('#1e1e28')*(1-a)+L3('#66626e')*a; v=mem(va,.012,.0)[:,None]; mo=mem(p[:,0],.54,.6)[:,None]; c=c*(1-mo)+L3('#1a1416')*mo; return c*(1-v)+L3('#0a0807')*v
+    da_sdf(G,'than',vl('datr',rough=.3,sau=.06,mu=1.7,gi=(.006,.005,.008),canh_=.16,coat=.45,thuoc=True,da=48),mau); su=vl('sungt',(.16,.13,.10),.35,.26,sau=.03,mu=1.9,canh_=.85,coat=.4); d=don('#26242c'); 
+    for s in(-1,1):
+        luaa('sung',[(.36,s*.05,.165),(.33,s*.2,.2),(.2,s*.32,.27),(.04,s*.3,.37),(-.02,s*.22,.42)],.046,su,.7,5,mui=.04); luaa('tai',[(.33,s*.075,.11),(.31,s*.16,.09),(.27,s*.22,.05)],.036,d,.35,2); mat_that((.42,s*.098,.115),(.35,s*.95,.2),.021,('#ff9a4a','#c81a08','#3a0402'),1.6,.5,.8,vanh=mat('vt'+str(s),(.01,.01,.012),0,.3)[0])
+    tor(.03,.0065,(.605,0,-.055),mat('khoen',VANG,1,.2)[0],(0,math.pi/2,0),'than'); ong('duoi',[(-.5,0,.06),(-.57,0,-.05),(-.58,.02,-.17)],[.017,.011,.008],d,10); luaa('duoi',[(-.58,.02,-.16),(-.585,.025,-.22),(-.57,.02,-.29)],.022,mat('ld',(.02,.018,.02),0,.5)[0],.8,5)
+def c_cuadong():  # cua dong: gai mai, cang lech to nho
+    F2['cua'][0](); d=don('#8a5a4a')
+    for i in range(9):
+        a=-2.2+i*.55; ong('mai',[(.2*math.cos(a)-.02,.21*math.sin(a),.05),(.255*math.cos(a)-.02,.265*math.sin(a),.06)],[.02,.002],d,8)
+def c_casau():
+    F['casau'][0](); bpy.context.view_layer.update()
+    for o in [o for o in S.objects if o.type=='MESH' and o.name.split('.')[0]=='mien']: bpy.data.objects.remove(o)
+MT={'caloc':(c_caloc,22,18,1,.1,420),'tomcang':(c_tomcang,24,18,1,.045,400),'ech':(c_ech,58,0,3,.05,400),'baba':(c_baba,58,0,3,.07,480),'raica':(c_raica,24,18,10,.09,440),'trau':(c_trau,20,24,12,.035,460),'cuadong':(c_cuadong,60,0,5,.05,400)}
+MT['casau']=(c_casau,40,14,12,.09,800)
+def _hex(c): return '#%02x%02x%02x'%tuple(int(v*255) for v in c)
+F3=dict(com=(c_com,14,16,1,.09,420,.62,False,(.55,.85,1)),map=(c_map,14,24,1,.095,900,.75,True,(1,.72,.3)))
+AM=('map','kiemvang','taungam','carong','casau','quy','nghe')
+if TEN in F and TEN not in F3: that(); _f=MT.get(TEN,F[TEN]); F3[TEN]=({'nghe':c_nghe,'quy':c_quy,'thuyquai':c_thuyquai}.get(TEN,_f[0]),_f[1],_f[2],_f[3],_f[4],_f[5],1.08 if TEN in TREN else CAO,TEN in AM,(1,.72,.3) if TEN in AM else (.45,.8,1))
 if TEN in F3:
-    fn,goc,yaw,kieu,A,p0,cao,am,ven=F3[TEN]; fn(); objs=[o for o in S.objects if o.type=='MESH']; nuong(objs); g=[]
+    fn,goc,yaw,kieu,A,p0,cao,am,ven=F3[TEN];fn()
+    for m_ in bpy.data.materials:  # den va kinh sang phang: ha xuong cho con khoi
+        if m_.use_nodes and TEN in('taungam','canden'):
+            b_=next((x for x in m_.node_tree.nodes if x.type=='BSDF_PRINCIPLED'),None)
+            if b_ and b_.inputs['Emission Strength'].default_value>.8 and m_.name[:2]!='mt': b_.inputs['Emission Strength'].default_value=.35; b_.inputs['Emission Color'].default_value=(1,.42,.08,1); b_.inputs['Base Color'].default_value=(.5,.2,.03,1); b_.inputs['Roughness'].default_value=.12
+    objs=[o for o in S.objects if o.type=='MESH']; nuong(objs); g=[]
     for o in objs:
         fs=None
         if 'fs' in o.data.attributes: fs=np.empty(len(o.data.vertices),np.float32); o.data.attributes['fs'].data.foreach_get('value',fs)
         g.append((o,o.name.split('.')[0],toa(o),fs,tuple(o.get('rung',(0,0,0))),o.get('tre',0)))
-    canh3(goc,int(sys.argv[5]) if len(sys.argv)>5 else p0,1.36,cao,am,ven); w=math.radians(-yaw)
+    CO={'com':256,'rongdau':440,'lunggu':620,'satthu':520,'voitrang':440,'kylanbien':380,'cuatuyet':350,'haicau':350,'casau':680,'baba':350,'ran':310,'trau':300,'thuyquai':600,'kiemvang':540,'taungam':470,'muclua':390,'ruapha':350,'canden':320,'quy':600,'nghe':500,'carong':480,'bachtuoc':380,'cua':340,'ocanh':330,'map':530,'kiem':520,'rongthan':1500,'rua':352,'duoi':380,'muc':400,'noc':320}
+    p0=min(p0,CO.get(TEN,p0))
+    canh3(goc,int(sys.argv[5]) if len(sys.argv)>5 else p0,RONG,cao,am,ven); w=math.radians(-yaw)
     for k in ([int(v) for v in sys.argv[6].split(',')] if len(sys.argv)>6 else range(NF)):
         ph=k/NF*2*math.pi
         for o,n,c0,fs,ru,tr in g: p=boi(kieu,A,ph,n,c0,fs,ru,tr); q=np.stack([p[:,0]*math.cos(w)-p[:,1]*math.sin(w),p[:,0]*math.sin(w)+p[:,1]*math.cos(w),p[:,2]],1).astype(np.float32); o.data.vertices.foreach_set('co',q.ravel()); o.data.update()
@@ -230,6 +383,9 @@ elif TEN=='rongdau':
             if laham: a=math.radians(17+9*math.sin(ph)); y=p[:,1]-.15; z=p[:,2]+.2; p[:,1]=.15+y*math.cos(a)-z*math.sin(a); p[:,2]=-.2+y*math.sin(a)+z*math.cos(a)
             if ten=='rongrau': t=np.clip((p[:,1]+1.7)/1.2,0,1.6); p[:,2]+=.2*t*np.sin(p[:,1]*3.2-ph); p[:,0]+=.1*t*np.cos(p[:,1]*3.2-ph)
             elif ten=='bom': t=np.clip((p[:,1]-.4)/1.3,0,1.2)**1.3; p[:,2]+=.13*t*np.sin(ph-p[:,1]*3.0); p[:,0]+=.08*t*np.cos(ph-p[:,1]*3.0)
-            q=np.stack([-(p[:,1]+.1)*.33,p[:,0]*.33,(p[:,2]-.42)*.33],1); w=math.radians(-30); q=np.stack([q[:,0]*math.cos(w)-q[:,1]*math.sin(w),q[:,0]*math.sin(w)+q[:,1]*math.cos(w),q[:,2]],1).astype(np.float32)
+            q=np.stack([-(p[:,1]+.16)*.305,p[:,0]*.305,(p[:,2]-.42)*.305],1); w=math.radians(-30); q=np.stack([q[:,0]*math.cos(w)-q[:,1]*math.sin(w),q[:,0]*math.sin(w)+q[:,1]*math.cos(w),q[:,2]],1).astype(np.float32)
             o.data.vertices.foreach_set('co',q.ravel()); o.data.update()
         S.render.filepath=f'{OUT}/{k:02d}.png'; bpy.ops.render.render(write_still=True)
+elif TEN=='rongthan':
+    that(); exec('def than_dai'+open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'carong.py'),encoding='utf8').read().split('def than_dai')[1].split('LOAI=')[0]); KIM['rongthan']=.75
+    than_dai(); nuong([o for o in S.objects if o.type=='MESH']); canh3(20,int(sys.argv[5]) if len(sys.argv)>5 else 1700,4.0,.32,True,(1,.62,.25)); S.render.filepath=f'{OUT}/00.png'; bpy.ops.render.render(write_still=True)
