@@ -19,7 +19,7 @@ def xl(im,q_=False):
     for q,b in lop: w=(1-T)*b; C+=q*w[...,None]; T+=w
     C=C/np.maximum(T,1e-4)[...,None]; return Image.fromarray(np.concatenate([np.clip(C,0,255),np.clip(T*255,0,255)[...,None]],2).astype(np.uint8),'RGBA')
 G=[xl(f,True) for f in F] if g in QUANG else []; F=[xl(f) for f in F]; bb=[f.getchannel('A').point(lambda v:255*(v>5)).getbbox() for f in (G or F)]; x0,y0=max(0,min(b[0] for b in bb)-1),max(0,min(b[1] for b in bb)-1); x1,y1=min(W,max(b[2] for b in bb)+1),min(H,max(b[3] for b in bb)+1); w,h=(x1-x0+4)//5*5,(y1-y0+4)//5*5; x1,y1=x0+w,y0+h
-n=len(F); co=min(range(1,n+1),key=lambda c:max(c*w,math.ceil(n/c)*h)+(0 if n%c==0 else 9999)); S=Image.new('RGBA',(co*w,math.ceil(n/co)*h))
+n=len(F); co=min(range(1,n+1),key=lambda c:max(c*w,math.ceil(n/c)*h)+(0 if n%c==0 else int(os.environ.get('PHAT',9999)))); S=Image.new('RGBA',(co*w,math.ceil(n/co)*h))
 for i,f in enumerate(F): S.paste(f.crop((x0,y0,x1,y1)),(i%co*w,i//co*h))
 if G:  # hao quang la dai rieng nho bang 1/5, phong len van mem ma nhe
     Q=Image.new('RGBA',(co*w//5,S.height//5),QUANG[g][0]+'00')

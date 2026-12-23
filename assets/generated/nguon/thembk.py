@@ -10,7 +10,7 @@ SO=int(sys.argv[2]) if len(sys.argv)>2 else 1; LG=sys.argv[3] if len(sys.argv)>3
 UUTIEN='kiem map carong voitrang ran kiemvang muc bachtuoc kylanbien trau muclua quy lunggu casau thuyquai nghe satthu baba taungam duoi cua haicau caloc canden com neon cavang tuyet denlong he xanh koi krill ech dailua buom tien cobang tomcang mamlua noc haima canhcut cuadong suaden rua ocanh cuatuyet raica ruapha ocbuou'.split()
 THU={'luoi':'ca','longcung':'longcung','bangcuc':'bangcuc','mientay':'mientay','vucsau':'vucsau'}
 BAICAT={'duoi':('bcduoi',520),'rua':('bcrua',500),'cua':('bcghe',500),'muc':('bcmuc',520)}
-QL={'duoi':'46','rua':'46','muc':'46','cua':'50'}
+QL=os.environ.get('QL','24')
 os.makedirs(T,exist_ok=True); JS=GOC+'/g/luoi.js'; khoa=threading.Lock()
 def bang():
     return {m[1]:[float(x) for x in m[2].split(',')] for m in re.finditer(r"^  (\w+): \[([-\d., ]+)\],$",open(JS,encoding='utf8').read(),re.M)}
@@ -25,7 +25,7 @@ G=json.load(open(T+'/goc.json'))
 def loai(g):
     if os.path.exists(f'{T}/{g}.xong'): return
     q=G[g]; n=q['n']+THEM; px=round(q['o']*max(.8,math.sqrt(q['n']/n))); t0=time.time()
-    E=dict(os.environ,OMP_NUM_THREADS=LG,LUONG=LG,QL=QL.get(g,'46'),PYTHONUTF8='1')
+    E=dict(os.environ,OMP_NUM_THREADS=LG,LUONG=LG,QL=QL,PHAT='0',PYTHONUTF8='1')
     bc=BAICAT.get(g); o=f'{T}/{bc[0]}' if bc else f'{T}/{g}'; os.makedirs(o,exist_ok=True)
     thieu=[k for k in range(n) if not os.path.exists(f'{o}/{k:02d}.png') or os.path.getsize(f'{o}/{k:02d}.png')<200]
     def chay(*a):
