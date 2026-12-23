@@ -22,6 +22,7 @@ const GAMES = [
   { id: 'luoi', name: 'Mẻ Lưới Đầy', cat: 'fun', sec: 1, ready: 1, fresh: 1, bg: '#2b9dff,#101f86' },
   { id: 'mientay', name: 'Sông Nước Miền Tây', cat: 'fun', sec: 1, ready: 1, fresh: 1, bg: '#5ad83a,#0a5aa0' },
   { id: 'longcung', name: 'Long Cung', cat: 'fun', sec: 1, ready: 1, fresh: 1, bg: '#2ad8a0,#04363a' },
+  { id: 'bangcuc', name: 'Biển Băng', cat: 'fun', sec: 1, ready: 1, fresh: 1, bg: '#8ae0ff,#1c4a78' },
   { id: 'dieu', name: 'Diều Gặp Gió', cat: 'fun', sec: 1, ready: 1, fresh: 1, bg: '#5cd0ff,#2a4fc4' },
   { id: 'thabi', name: 'Thả Bi', cat: 'fun', sec: 0, ready: 1, fresh: 1, bg: '#c44dff,#4a0f8a' },
   { id: 'hainhip', name: 'Tài Xỉu Hai Nhịp', cat: 'dice', sec: 0, ready: 1, fresh: 1, bg: '#22b8f0,#1b1d8f' },

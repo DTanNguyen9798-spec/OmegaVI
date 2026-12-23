@@ -25,6 +25,7 @@ const ANH = {
   luoi: [['nen', 'nen'], ['ca4', 'boi'], ['ca5', 'boi'], ['ca2', 'boi'], ['ca3', 'boi'], ['ca1', 'luon', '50% 40%'], ['bong', 'lap'], ['bay', 'noi']],
   longcung: [['nen', 'nen'], ['ca4', 'boi'], ['ca5', 'boi'], ['ca2', 'boi'], ['ca3', 'boi'], ['ca1', 'luon', '50% 40%'], ['bong', 'lap'], ['bay', 'noi']],
   mientay: [['nen', 'nen'], ['ca4', 'boi'], ['ca5', 'boi'], ['ca2', 'boi'], ['ca3', 'boi'], ['ca1', 'luon', '50% 40%'], ['bong', 'lap'], ['bay', 'noi']],
+  bangcuc: [['nen', 'nen'], ['ca4', 'boi'], ['ca5', 'boi'], ['ca2', 'boi'], ['ca3', 'boi'], ['ca1', 'luon', '50% 40%'], ['bong', 'lap'], ['bay', 'noi']],
   caoboi: [['nen', 'nen'], ['nv2', 'lac', '50% 90%'], ['huy', 'noi'], ['xu', 'mua'], ['bui', 'lap']],
   movang: [['nen', 'nen'], ['nv2', 'lac', '50% 90%'], ['xe', 'dua', '28% 88%'], ['xu', 'mua'], ['bui', 'lap']],
   rongbien: [['nen', 'nen'], ['may1', 'song'], ['nv2', 'luon', '50% 85%'], ['may2', 'song'], ['xu', 'mua'], ['bui', 'lap']],
