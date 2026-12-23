@@ -77,3 +77,17 @@ test('nhiều ván với cách giữ của máy chơi: chip khớp sổ', () => 
   const r = JSON.parse(nap()(`JSON.stringify((() => { ${moi} for (let i = 0; i < 3000; i++) MAY.CHOI.pokerdoi(); return { n: ds.length, chip: w.chip === 1e6 + ds.reduce((s, x) => s + x[2] - x[1], 0) }; })())`));
   assert.deepEqual(r, { n: 3000, chip: true });
 });
+
+test('soi.js tinh lai van: bai rac khai thang lon, la trung bi ghi; van that thi im', () => {
+  const { soi } = require('../soi.js');
+  const w = x => ({ chip: 1000, free: 0, paid: 0, locked: 0, spins: 0, spun: '', played: 0, log: [], prog: {}, live: {}, ...x });
+  const he = [800, 50, 25, 7, 5, 4, 3, 2, 1], rac = [[2, 0], [5, 1], [7, 2], [9, 3], [13, 0]], culu = [[9, 0], [9, 1], [9, 2], [4, 0], [4, 1]];
+  const choi = (c, back) => {
+    const g = { bet: 100, c, giu: [1, 1, 1, 1, 1], he, done: false };
+    return soi(w({ chip: 900, live: { pokerdoi: g } }), w({ chip: 900 + back, played: 1, log: [['pokerdoi', back - 100]], live: { pokerdoi: { ...g, done: true, back } } })).map(x => x.ma);
+  };
+  assert.deepEqual(choi(culu, 700), []);
+  assert.deepEqual(choi(rac, 0), []);
+  assert.deepEqual(choi(rac, 80000), ['sai_ket_qua']);
+  assert.ok(choi([[9, 0], [9, 0], [9, 0], [9, 0], [9, 0]], 0).includes('van_do'));
+});

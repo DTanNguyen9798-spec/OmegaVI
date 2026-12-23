@@ -89,6 +89,7 @@ const TILE = (() => {
     nhan('denlong', .962399, [[SL_DL, 'p'], [SL_DL, 'scat']], () => {});
     nhan('trungthu', .9536, [[SL_TT, 'p']], () => {});
     for (const id in SL_GAME) bocVan(SL_GAME[id], id);
+    if (typeof VT === 'object') { nhan('vuontrai', .95132, [[VT, 'p']], () => {}); bocVan(VT, 'vuontrai'); } // nen: mo phong 15 ti van
     for (const [id, nen, bang] of [['caoboi', .9663, [[QY_CB, 'p'], [QY_CB, 'sc']]], ['movang', .95973, [[QY_MV, 'p'], [QY_MV, 'day']]], ['rongbien', .95033, [[QY_RB, 'p'], [QY_RB, 'sc']]], ['xuongkeo', .95194, [[QY_XK, 'p']]]]) {
       const cu = QY[id].rtp; let v0;
       nhan(id, nen, bang, L => { QY[id].rtp = L ? vi(L * 100) : cu; });

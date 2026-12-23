@@ -184,6 +184,9 @@
       snap: (o, t) => { noise(o, t, .03, .32, { type: 'highpass', f: 2500 }); tone(o, t, 180, .5, .17, { from: 720, glide: .4, att: .001 }); noise(o, t + .05, .5, .16, { f: 1800, to: 350, att: .05 }); return .56; },
       gem: (o, t, n = 1) => { paper(o, t, .16, .06, 2400); const f = 587.33 * 2 ** (Math.min(12, n) / 12); [1, 1.5].forEach((r, i) => { tone(o, t + .06 + i * .07, f * r, .34, .13); tone(o, t + .06 + i * .07, f * r * 2.76, .12, .035); }); return .48; },
       trap: (o, t) => { drum(o, t, .4, 140); noise(o, t + .03, .45, .3, { type: 'lowpass', f: 2200, to: 260, att: .02 }); [311.13, 233.08].forEach((f, i) => tone(o, t + .12 + i * .16, f, .3, .12, { att: .01 })); return .6; },
+      // ----- Vuon trai: trai no (n lan no lien tiep, cang cao cang trong), trai moi roi xuong -----
+      vtNo: (o, t, n = 1) => { noise(o, t, .09, .26, { f: 900, to: 2600, q: 1.2 }); const f = 392 * 2 ** ([0, 4, 7, 12, 16][Math.min(5, n) - 1] / 12); [1, 1.25, 1.5].forEach((r, i) => tone(o, t + .02 + i * .045, f * r, .24, .12, { from: f * r * .7, glide: .04 })); return .36; },
+      vtRoi: (o, t) => { [0, .06, .11, .18].forEach((d, i) => { wood(o, t + d, 230 + i * 35, .15, .05); tone(o, t + d, 520 - i * 40, .05, .05); }); return .24; },
       // Am thay cho beep(...) cua tro khac: giu dung cao do, doi sang tieng day go
       pluck: (o, t, notes = [660]) => { notes.forEach((f, i) => pluck(o, t + i * .09, f, .17, .22)); return notes.length * .09 + .16; },
     };

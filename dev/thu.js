@@ -120,6 +120,7 @@
     them(id, 'nho', 'Thắng nhỏ', 'Trúng nhẹ, khoảng 1 đến 3 lần mức đặt', fn('nho'));
     them(id, 'lon', 'Thắng lớn', 'Trả từ 10 lần mức đặt', fn('lon'));
   }
+  for (const [kb, ten, mota] of [['nho', 'Thắng nhỏ', 'Trúng nhẹ, khoảng 1 đến 3 lần mức đặt'], ['lon', 'Thắng lớn', 'Trả từ 10 lần mức đặt']]) them('vuontrai', kb, ten, mota, () => tim(r => VT.round(stake, r).total / stake, kb));
   them('thabi', 'nho', 'Thắng nhỏ', 'Rơi ô lời ít ở mức đang chọn', thabi('nho'));
   them('dieu', 'nho', 'Đứt ở 2.50x', 'Thu trước 2.50x thì thắng nhỏ', () => ({ q: [Math.floor(96 * DV_N / 250) - 1] }));
 
@@ -134,7 +135,7 @@
     xuongkeo: N('truot', 'nho', 'lon', 'timsao'), ruong: N('truot', 'nho', 'lon', 'ngoc'), luoi: ca, mientay: ca, vucsau: ca, longcung: ca, bangcuc: ca,
     dieu: N('dutngay', 'nho', 'bay10', 'tran'), thabi: N('giua', 'nho', 'trai', 'trai'), hainhip: N('thua', 'thang', 'latkeo', null),
     leothap: N('roi', 'dinh', 'dinh', 'dinh'),
-    thuyen: N('lat', 'quahet', 'quahet', 'quahet'), trungthu: N('truot', 'nho', 'lon', 'trang30'), khobau: N('giua', 'hangdau', 'hangdau', 'hangdau'),
+    thuyen: N('lat', 'quahet', 'quahet', 'quahet'), trungthu: N('truot', 'nho', 'lon', 'trang30'), vuontrai: N('truot', 'nho', 'lon', 'duahau'), khobau: N('giua', 'hangdau', 'hangdau', 'hangdau'),
     roulette: N('thua', 'nho', 'lon', 'trungso'), baccarat: N('thua', 'thang', 'lon', 'hoa'), longho: N('thua', 'thang', 'lon', 'hoa'),
     thantai: N('truot', 'nho', 'lon', 'than'), khongoc: N('truot', 'nho', 'lon', 'bi'),
     sicbo: N('thua', 'nho', 'lon', 'boba'), keno: N('truothet', 'nho', 'trunghet', 'trunghet'),

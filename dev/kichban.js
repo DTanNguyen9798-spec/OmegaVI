@@ -26,6 +26,9 @@ const DEV_KICHBAN = (() => {
   // Bon tro quay moi (g/quay.js): moi cot mot tui boc rieng
   const quay = (id, l) => ({ q: l.map((k, i) => QY[id].T.bags[Math.floor(i / QY[id].rows)].indexOf(k)) });
   const xep = () => Array.from({ length: 30 }, (_, i) => Object.keys(SL_TT.w)[i % 8]); // moi hinh nhieu nhat 4 o
+  // Vuon Trai Ngot: moi cot mot tui boc. vuonXep: moi cot mot loai trai nen khong day nao trung
+  const vuon = l => ({ q: l.map((k, i) => VT.bags()[Math.floor(i / VT.rows) % VT.cols].indexOf(k)) });
+  const vuonXep = () => ['man', 'chom', 'khe', 'mang', 'thanh'].flatMap(k => lap(4, k));
   const kb = (ten, mota, tao) => ({ ten, mota, tao });
   // noHu: true la kich ban no hu. Van ra va tra tu 10 lan muc dat thi moi nguoi dang mo sanh Dev thay thong bao
   const hu = (...a) => ({ ...kb(...a), noHu: true });
@@ -197,6 +200,11 @@ const DEV_KICHBAN = (() => {
       chuoi5: hu('Chuỗi 5 lần nổ', 'Năm lần trúng liền, hệ số lên x8', () => trang([...['buoi', 'ca', 'sao', 'banhtt', 'tho'].flatMap(k => lap(30, k)), ...xep()])),
       truot: kb('Không trúng', 'Không hình nào đủ 8 ô', () => trang(xep())),
       suyt: kb('Suýt: 7 mặt trăng', 'Bảy ô Mặt trăng, thiếu một ô mới trúng', () => { const k = Object.keys(SL_TT.w).filter(x => x !== 'trang'); return trang([...lap(7, 'trang'), ...Array.from({ length: 23 }, (_, i) => k[i % k.length])]); }),
+    },
+    vuontrai: {
+      duahau: hu('Cả vườn dưa hấu', '20 ô đều là Dưa hấu: 10 dây năm trái, nổ một lần', () => vuon([...lap(20, 'dua'), ...vuonXep()])),
+      truot: kb('Không trúng', 'Không dây nào đủ 3 trái', () => vuon(vuonXep())),
+      suyt: kb('Suýt: dưa hấu đứt ở cột 3', 'Hai cột đầu toàn Dưa hấu, cột 3 không có: không dây nào trúng', () => vuon([...lap(8, 'dua'), ...vuonXep().slice(8)])),
     },
     khobau: {
       hangdau: hu('Bẫy ở các ô đầu', 'Bẫy nằm từ ô đầu hàng 1 trở đi, lật từ ô cuối lên thì an toàn tới hết', () => ({ q: lap(kbN, 0) })),

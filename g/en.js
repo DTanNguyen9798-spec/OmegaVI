@@ -1076,7 +1076,30 @@ lấy|take
 # dòng trúng|Winning lines: #
 Xác suất|Odds
 Kết quả gần nhất của bạn|Your recent results
-Đang trúng #/# số|#/# numbers hit so far`;
+Đang trúng #/# số|#/# numbers hit so far
+Vườn Trái Ngọt|Sweet Fruit Garden
+Mận đỏ|Rose apple
+Chôm chôm|Rambutan
+Khế vàng|Star fruit
+Măng cụt|Mangosteen
+Thanh long|Dragon fruit
+Xoài chín|Ripe mango
+Dưa hấu|Watermelon
+Ong vàng|Golden bee
+thay mọi trái|replaces any fruit
+Hệ số theo lần nổ|Multiplier per burst
+Đủ # trái trên một dây là nổ|# fruits on one line burst
+Lần nổ #|Burst #
+# dây|# lines
+Nổ # lần, nhận #.|# bursts, received #.
+Chip nhận cho một dây ở mức đặt #, với # · # · # trái liền nhau, chưa nhân hệ số.|Chips paid per line at a bet of #, for # · # · # fruits in a row, before the multiplier.
+# dây cố định, tính từ cột ngoài cùng bên trái.|# fixed lines, counted from the leftmost column.
+Mỗi dây trả một lần, các dây cộng dồn.|Each line pays once; lines add up.
+Ong vàng chỉ ra ở cột #, #, #.|The golden bee appears only in columns #, #, #.
+Trái trúng nổ, trái phía trên rơi xuống và trái mới lấp chỗ trống.|Winning fruit bursts, fruit above falls and new fruit fills the gaps.
+Hết dây trúng thì xong ván.|The round ends when no line wins.
+Hệ số theo từng lần nổ liên tiếp: x#, x#, x#, x#, x#, sau đó giữ x#.|Multiplier for each burst in a row: x#, x#, x#, x#, x#, then stays at x#.
+`;
 const NGU = (() => { try { return localStorage.getItem('omegavi_lang') === 'en' ? 'en' : 'vi'; } catch { return 'vi'; } })();
 const DAU = /[À-ÖØ-öø-ÿĂăĐđĨĩŨũƠơƯưẠ-ỹ]/, SO = /\d+(?:[.,]\d+)*/g;
 const enSo = n => n.replace(/[.,]/g, (c, i) => /^\d{3}(?!\d)/.test(n.slice(i + 1)) && c === '.' ? ',' : '.');

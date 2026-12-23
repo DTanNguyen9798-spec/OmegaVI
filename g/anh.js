@@ -6,6 +6,7 @@ const ANH = {
   phom: [['nen', 'nen'], ['9s', 'xoe', '34% 72%', 16], ['9c', 'xoe', '34% 72%', 0], ['9d', 'xoe', '34% 72%', -16], ['5h', 'xoe', '66% 82%', 18], ['6h', 'xoe', '66% 82%', 0], ['7h', 'xoe', '66% 82%', -18], ['tien', 'noi'], ['canhbay', 'bung', '50% 60%'], ['dom', 'lap']],
   baicao: [['nen', 'nen'], ['j', 'xoe', '50% 90%', 22], ['q', 'xoe', '50% 90%', 0], ['k', 'xoe', '50% 90%', -22], ['chin', 'roi', '50% 74%'], ['bui', 'lap']],
   leothap: [['nen', 'nen'], ['thap', 'lac', '50% 92%'], ['nguoi', 'noi'], ['bui', 'lap']],
+  vuontrai: [['nen', 'nen'], ['cay', 'lac', '50% 0%'], ['trai', 'noi'], ['ong', 'bung', '74% 24%'], ['bui', 'lap']],
   caothe: [['nen', 'nen'], ['the', 'lac', '50% 60%'], ['xu', 'noi'], ['bui', 'lap']],
   pokerdoi: [['nen', 'nen'], ['l1', 'xoe', '50% 90%', 16], ['l2', 'xoe', '50% 90%', -2], ['moi', 'roi', '66% 50%'], ['giu', 'bung', '38% 74%'], ['bui', 'lap']],
   vongquay: [['nen', 'nen'], ['vong', 'quay', '50% 52%'], ['kim', 'lac', '50% 10%'], ['bui', 'lap']],

@@ -2,7 +2,7 @@
 // Chay trong luong phu nen khong lam cham may chu. Moi van deu di qua chinh ma tro nguoi choi dung: cung luat, cung bang tra, cung rnd that.
 const vm = require('node:vm'), fs = require('node:fs'), path = require('node:path'), { webcrypto } = require('node:crypto');
 const { Worker, isMainThread, parentPort } = require('node:worker_threads');
-const TEP = ['config.js', '', 'art.js', 'sym.js', 'games.js', 'mini.js', 'g/tienlen.js', 'g/phom.js', 'g/slot.js', 'g/quay.js', 'g/luoi.js', 'g/bay.js', 'g/ban.js', 'g/so.js', 'g/tile.js', 'g/thantai.js', 'g/khongoc.js', 'g/demla.js', 'g/baicao.js', 'g/vongquay.js', 'g/pokerdoi.js', 'g/leothap.js', 'g/caothe.js'];
+const TEP = ['config.js', '', 'art.js', 'sym.js', 'games.js', 'mini.js', 'g/tienlen.js', 'g/phom.js', 'g/slot.js', 'g/vuontrai.js', 'g/quay.js', 'g/luoi.js', 'g/bay.js', 'g/ban.js', 'g/so.js', 'g/tile.js', 'g/thantai.js', 'g/khongoc.js', 'g/demla.js', 'g/baicao.js', 'g/vongquay.js', 'g/pokerdoi.js', 'g/leothap.js', 'g/caothe.js'];
 
 function nap() {
   const nut = new Map();
@@ -65,6 +65,7 @@ const CACH = `const MAY = (() => {
   const quay = (id, van) => { const x = van(stake); if (!pay(stake)) return; settle(id, stake, x.total); };
   for (const id in SL_GAME) CHOI[id] = () => quay(id, SL_GAME[id].round);
   for (const id in QY) CHOI[id] = () => quay(id, QY[id].round);
+  CHOI.vuontrai = () => quay('vuontrai', VT.round);
   return {
     CHOI,
     // Choi toi da n van cho mot vi; tra lai vi moi

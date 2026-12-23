@@ -50,6 +50,8 @@ C. Các trò còn lại: đối chiếu đặc tả và dựng hình mới, mỗ
 
 - 24/12 rạng sáng (cloud): thêm Cào Thẻ (96%), nâng hình trò quay rơi nối tiếp, soi.js tính lại Cào Thẻ và Leo Tháp (Opus review); cập nhật README, HUONG-DAN.
 
+- 24/12 sáng (cloud): thêm Vườn Trái Ngọt (mục 3, Opus review không thấy lỗi chip); review Poker Đổi Bài (không lỗi chip), sửa bảng hệ số tô sáng nhầm sau khi đổi mức, soi.js tính lại được ván. Vườn Trái Ngọt chưa nghe thử âm thanh, chưa thử "Tự quay 10" và máy thật.
+
 ## Đã tự chọn
 - Diều: bỏ qua Thu 350ms sau khi thả và bỏ qua Thả 500ms sau khi ván kết thúc (hai nút cùng chỗ).
 - Vòng Quay Lộc: 24 ô bằng nhau, x8 x3 x2 x1,5 x1 x0,5 x0 theo số ô 1, 1, 3, 2, 2, 2, 13; không nổ hũ.
@@ -65,3 +67,5 @@ C. Các trò còn lại: đối chiếu đặc tả và dựng hình mới, mỗ
 - Cào Thẻ: ba hình giống nhau trên 9 ô; x100, 25, 10, 5, 3, 2, 1 với xác suất 0,05 / 0,3 / 1 / 3 / 5 / 14 / 15,5% (không trúng 61,15%); không chỉnh thì tổng trả 96%.
 - Cào Thẻ: thẻ không trúng lấy 9 hình từ bộ 14 (7 loại, mỗi loại 2); thẻ trúng 3 hình trúng + 6 hình từ 12 hình còn lại, xáo vị trí; ghi rõ trong trò.
 - Cào Thẻ: cào được khoảng 60% thì mở hết; thẻ còn che thì số dư chưa cộng thưởng và không mua thẻ mới; phần đã cào không lưu (mở lại thì che kín, kết quả giữ nguyên).
+- Vườn Trái Ngọt (`vuontrai`, mục 3 của `docs/tro-moi.md`): lưới 5×4, 10 dây, ăn từ 3 trái tính từ cột trái, ong vàng thay mọi trái (cột 2-4), nổ liên tiếp x1, x2, x4, x7, x10; tỉ lệ trả 95,13% (mô phỏng, không tính chính xác được); không lượt miễn phí; hình SVG phẳng tự vẽ. Chưa tra nhãn hiệu cho tên.
+- Poker Đổi Bài: soi.js tính lại ván theo bảng gốc. Ván bỏ dở quá 3 ngày qua lần quản trị đổi mức có thể bị ghi nhầm vào sổ nghi vấn (chỉ ghi, không trừ chip); chưa sửa.

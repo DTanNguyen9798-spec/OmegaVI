@@ -24,14 +24,16 @@ const pdChamDoi = e => { if (!e) return false; if (e.timeStamp - pdLuc < 450) re
 PLAY.pokerdoi = (msg = '') => {
   const g = w.live.pokerdoi, dang = !!g && !g.done, he = dang ? g.he : PD_HE, k = g ? pkRank(g.c) : -1;
   const trung = g ? pkBo(g.c, k) : [];
+  const bangCu = !!g?.done && String(g.he) !== String(PD_HE); // quan tri doi muc khi van dang do: khong to sang bang moi
   const la = i => {
     const c = g?.c[i], giu = dang && g.giu[i];
     return `<button class="la ${giu ? 'giu' : ''} ${trung[i] ? 'len' : ''}" id="pdLa${i}" ${dang ? `aria-pressed="${!!giu}"` : 'disabled'} aria-label="${c ? `${face(c[0])}${'♠♣♦♥'[c[1]]}` : 'Bài úp'}"><span>${pdMat(c)}<i aria-hidden="true">${pdLung}</i></span><em>Giữ</em></button>`;
   };
   const doi = dang ? 5 - g.giu.filter(Boolean).length : 0;
-  $('body').innerHTML = `<h2>Poker Đổi Bài</h2>${balance()}<div class="pd-trai"><div class="pd-bang">${PK.map(([n], i) => `<span class="${g?.done && i === k ? 'got' : ''}">${n}<b>x${pdSo(he[i])}</b></span>`).join('')}</div>
+  $('body').innerHTML = `<h2>Poker Đổi Bài</h2>${balance()}<div class="pd-trai"><div class="pd-bang">${PK.map(([n], i) => `<span class="${g?.done && !bangCu && i === k ? 'got' : ''}">${n}<b>x${pdSo(he[i])}</b></span>`).join('')}</div>
     <div class="table pd-ban">${hopBai}<div class="hang${g?.done && k >= 0 ? ' an' : ''}">${[0, 1, 2, 3, 4].map(la).join('')}</div></div></div>
     <div class="pd-phai">    <p class="msg" role="status">${msg || (dang ? k >= 0 ? `Đang có: ${PK[k][0]}. Chạm lá muốn giữ` : 'Chạm lá muốn giữ' : g ? k >= 0 ? PK[k][0] : 'Không có bộ' : 'Chọn mức rồi chia bài')}</p>
+    ${bangCu && k >= 0 ? `<p class="rule">Ván vừa rồi trả x${pdSo(g.he[k])} theo bảng lúc chia. Bảng đang hiện áp dụng cho ván sau.</p>` : ''}
     ${dang ? `<p class="pd-coc"><img src="${chipAnh(g.bet)}" alt=""> Đã đặt <b>${fmt(g.bet)}</b> chip</p><button class="go" id="pdDoi">${doi ? `Đổi ${doi} lá` : 'Giữ cả năm lá'}</button>`
     : `${chipsRow()}<button class="go" id="pdChia">Chia bài</button>`}
     <p class="rule">Chia năm lá. Chạm để giữ, rồi đổi các lá còn lại một lần. Trả theo năm lá sau khi đổi.</p>
@@ -47,6 +49,7 @@ PLAY.pokerdoi = (msg = '') => {
       const doi = [0, 1, 2, 3, 4].filter(i => !g.giu[i]);
       g.c = pdRut(g.c, g.giu); g.done = true;
       const k = pkRank(g.c), back = k < 0 ? 0 : tron(g.bet * g.he[k]), net = back - g.bet;
+      g.back = back; // soi.js doi chieu (chip le lam tron ngau nhien)
       settle('pokerdoi', g.bet, back); // settle luu ca van da xong
       PLAY.pokerdoi(`${k < 0 ? 'Không có bộ' : PK[k][0]}. ${outcome(net)}`);
       if (still() || !doi.length) return reveal(0, 'bai', net, g.bet);

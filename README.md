@@ -21,10 +21,10 @@ Biến môi trường của `server.js`: `PORT` (mặc định 8123), `HOST` (m�
 - Xem đủ lệnh: `node dev.js --help`.
 
 ## Trò chơi
-38 trò, khai trong `config.js`:
+39 trò, khai trong `config.js`:
 - Xúc xắc: Tài Xỉu, Bầu Cua, Xóc Đĩa, Tài Xỉu Hai Nhịp, Sicbo.
 - Bài lá: Xì Dách, Cao Thấp, Tiến Lên, Tiến Lên Đếm Lá, Phỏm, Bài Cào, Poker Năm Lá, Poker Đổi Bài.
-- Quay hình: Phố Đèn Lồng, Thị Trấn Bụi Đỏ, Mỏ Vàng Chuột Chũi, Rồng Biển Mây, Xưởng Kẹo Trái Cây, Rương Vịnh Biếc, Đêm Trung Thu, Thần Tài 3x3, Kho Ngọc Cổ.
+- Quay hình: Phố Đèn Lồng, Thị Trấn Bụi Đỏ, Mỏ Vàng Chuột Chũi, Rồng Biển Mây, Xưởng Kẹo Trái Cây, Rương Vịnh Biếc, Đêm Trung Thu, Thần Tài 3x3, Kho Ngọc Cổ, Vườn Trái Ngọt.
 - Bàn chơi: Vòng Quay Lộc, Bánh Xe Vịnh, Baccarat, Rồng Hổ, Keno.
 - Giải trí: Mẻ Lưới Đầy, Sông Nước Miền Tây, Vực Sâu, Long Cung, Biển Băng, Diều Gặp Gió, Thả Bi, Thuyền Vượt Sóng, Leo Tháp, Cào Thẻ, Đảo Kho Báu.
 
@@ -35,6 +35,7 @@ Vài trò mới (mức trả là mức gốc, quản trị chỉnh được):
 - **Poker Đổi Bài:** chia năm lá, chọn lá giữ, đổi một lần. Đôi J trở lên mới có thưởng. Trả về khoảng 96,15% khi giữ tối ưu.
 - **Leo Tháp:** 8 tầng, 4 độ khó, mỗi tầng chọn một ô tránh bẫy. Qua ít nhất một tầng thì được dừng lấy thưởng. Trả về 96%.
 - **Cào Thẻ:** kết quả chốt ngay lúc mua, cào chỉ để xem. Ba hình giống nhau thì trúng. Trả về 96%.
+- **Vườn Trái Ngọt:** lưới 5×4, 10 dây. Trái trúng nổ, trái trên rơi xuống, mỗi lần nổ liên tiếp tăng hệ số (x1 đến x10). Trả về khoảng 95,13% (mô phỏng).
 
 ## Casino Live
 Năm bàn chung (Rồng Hổ, Baccarat, Roulette, Sicbo, Xóc Đĩa) ở đầu sảnh. Cần chạy bằng `node server.js` và đăng nhập. Máy chủ đếm giờ, khóa cược, rút kết quả, trả chip; người chia là hình minh họa.

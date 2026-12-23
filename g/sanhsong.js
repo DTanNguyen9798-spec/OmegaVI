@@ -780,6 +780,7 @@ function ssLongHo(s) {
 }
 
 const SS_CANHS = {
+  vuontrai: s => tmCanh(s, ['vuontrai/nen', 'vuontrai/cay', 'vuontrai/trai', 'vuontrai/ong']),
   tienlen: ssTienLen, phom: ssPhom, poker: ssPoker, xidach: ssXiDach, baccarat: ssBaccarat, caothap: ssCaoThap,
   taixiu: ssTaiXiu, baucua: ssBauCua, sicbo: ssSicbo, hainhip: ssHaiNhip, xocdia: ssXocDia,
   denlong: ssDenLong, trungthu: ssTrungThu, caoboi: ssCaoBoi, movang: ssMoVang, xuongkeo: ssXuongKeo, ruong: ssRuong, rongbien: ssRongBien,

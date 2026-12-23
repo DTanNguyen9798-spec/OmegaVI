@@ -115,6 +115,7 @@ const CBw = { a: 14, k: 13, q: 12, ung: 10, noi: 9, ngua: 8, chon: 7, tem: 3 }, 
 const RBw = { quat: 15, tien: 14, sen: 12, cacanh: 10, ho: 8, phuong: 7 }, RB = { ngoai: boc({ ...RBw, ngoc: 3 }), giua: boc({ ...RBw, wild: 2, ngoc: 3 }), p: { quat: [3, 10, 40], tien: [4, 12, 40], sen: [5, 15, 60], cacanh: [8, 30, 100], ho: [12, 40, 150], phuong: [15, 60, 250] } };
 const MV = { w: boc({ da: 17, den: 15, cuoc: 13, xe: 10, mu: 8, chui: 6, wild: 3, vang: 14 }), p: { da: [4, 12, 40], den: [5, 15, 50], cuoc: [5, 20, 60], xe: [10, 30, 100], mu: [10, 40, 150], chui: [20, 80, 300], wild: [30, 150, 800] }, v: boc({ 5: 400, 10: 300, 20: 180, 30: 100, 50: 60, 100: 25, 250: 5 }) };
 const XK = { w: boc({ chanh: 18, nho: 17, dau: 16, cam: 14, dua: 11, tao: 9, tim: 7, sao: 3 }), p: { chanh: [1, 4, 25], nho: [2, 5, 25], dau: [2, 8, 30], cam: [4, 10, 50], dua: [6, 25, 100], tao: [15, 40, 200], tim: [30, 120, 600] }, m: boc({ 2: 10, 3: 6, 5: 3, 10: 1 }) };
+const VTw = { man: 18, chom: 17, khe: 15, mang: 13, thanh: 11, xoai: 9, dua: 7 }, VTR = { ngoai: boc(VTw), giua: boc({ ...VTw, ong: 4 }), p: { man: [5, 18, 60], chom: [6, 20, 70], khe: [9, 30, 100], mang: [12, 40, 150], thanh: [18, 60, 250], xoai: [30, 100, 500], dua: [50, 250, 1000] }, d: ['00000', '11111', '22222', '33333', '01210', '32123', '12321', '21012', '01233', '32100'] };
 const RV = { w: boc({ trai: 1, sao: 2, sanho: 3, oc: 5, song: 7 }), p: { trai: 100, sao: 30, sanho: 15, oc: 8, song: 4 } };
 const TN = { w: boc({ than: 2, nen: 4, coc: 5, holo: 7, tien: 9, quat: 11 }), p: { than: 200, nen: 36, coc: 18, holo: 9, tien: 5, quat: 3 } };
 const NCw = { bi: 5, trong: 6, binh: 7, kiem: 8, do: 10, lam: 11, luc: 12, laban: 2 }, NC = { ngoai: boc(NCw), giua: boc({ ...NCw, ma: 3 }), p: { bi: [18, 52, 190], trong: [13, 36, 120], binh: [10, 26, 80], kiem: [8, 18, 60], do: [4, 10, 32], lam: [4, 9, 26], luc: [3, 8, 24] }, sc: [4, 15, 80] };
@@ -250,6 +251,16 @@ const LAI = {
     return { dat: muc, tra: muc * t / 10 };
   } },
   xuongkeo: { choi: quay, tinh: ({ muc, bang }) => { const rut = vong(bang), luoi = manQuay(6, 4, rut, XK.w), sao = tong(lap(dem(luoi, 'sao')).map(() => +XK.m(rut()))); return { dat: muc, tra: muc * (sao || 1) * tong(Object.entries(XK.p).map(([s, p]) => { const n = dem(luoi, s); return n > 9 ? p[2] : n > 7 ? p[1] : n > 5 ? p[0] : 0; })) / 10 }; } },
+  vuontrai: { choi: quay, tinh: ({ muc, bang }) => {
+    const rut = vong(bang), o = c => (c % 4 ? VTR.giua : VTR.ngoai)(rut()); let luoi = lap(5).map(c => lap(4).map(() => o(c))), t = 0;
+    for (let i = 0; ; i++) {
+      const no = new Set(); let co = 0;
+      for (const d of VTR.d) { const s = luoi[0][+d[0]]; let n = 1; while (n < 5 && (luoi[n][+d[n]] === s || luoi[n][+d[n]] === 'ong')) n++; if (n > 2) { co += VTR.p[s][n - 3]; for (let c = 0; c < n; c++) no.add(c + d[c]); } }
+      if (!co) return { dat: muc, tra: muc * t / 10 };
+      t += [1, 2, 4, 7, 10][Math.min(4, i)] * co;
+      luoi = luoi.map((l, c) => { const con = l.filter((_, h) => !no.has(c + String(h))); return [...lap(4 - con.length).map(() => o(c)), ...con]; });
+    }
+  } },
   trungthu: { choi: quay, tinh: ({ muc, bang }) => {
     const rut = vong(bang); let luoi = manQuay(6, 5, rut, TT.w), t = 0;
     for (let i = 0; ; i++) { const no = Object.keys(TT.p).filter(k => dem(luoi, k) > 7); if (!no.length) return { dat: muc, tra: muc * t / 10 }; t += [1, 2, 3, 5, 8][Math.min(4, i)] * tong(no.map(k => { const n = dem(luoi, k); return TT.p[k][n > 11 ? 2 : n > 9 ? 1 : 0]; })); luoi = luoi.map(c => { const con = c.filter(k => !no.includes(k)); return [...lap(5 - con.length).map(() => TT.w(rut())), ...con]; }); }

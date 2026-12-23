@@ -33,6 +33,7 @@ Vài trò mới ở sảnh:
 - **Poker Đổi Bài:** bấm **Chia bài**, chạm lá muốn giữ, rồi bấm **Đổi**.
 - **Leo Tháp:** chọn độ khó, bấm **Vào tháp**, chọn ô từng tầng. Bấm **Dừng, lấy** để nhận thưởng.
 - **Cào Thẻ:** bấm **Mua thẻ**, rồi cào hoặc bấm **Mở hết**.
+- **Vườn Trái Ngọt:** chọn mức, bấm **Quay**. Chạm vào vườn để xem kết quả ngay.
 
 ## 4. Trang quản trị làm được gì
 - **Tổng quan:** số liệu chung.

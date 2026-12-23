@@ -35,6 +35,7 @@ const GAMES = [
   { id: 'leothap', name: 'Leo Tháp', cat: 'fun', sec: 0, ready: 1, fresh: 1, bg: '#b8621d,#2a0f04' },
   { id: 'caothe', name: 'Cào Thẻ', cat: 'fun', sec: 0, ready: 1, fresh: 1, bg: '#a24ad8,#26083e' },
   { id: 'trungthu', name: 'Đêm Trung Thu', cat: 'reel', sec: 1, ready: 1, fresh: 1, bg: '#ff9d2e,#6a1470' },
+  { id: 'vuontrai', name: 'Vườn Trái Ngọt', cat: 'reel', sec: 0, ready: 1, fresh: 1, bg: '#4ab83a,#0c3a1c' },
   { id: 'khobau', name: 'Đảo Kho Báu', cat: 'fun', sec: 1, ready: 1, fresh: 1, bg: '#2fd08a,#0a4a7a' },
   { id: 'roulette', name: 'Bánh Xe Vịnh', cat: 'table', sec: 1, ready: 1, fresh: 1, bg: '#ff4d5e,#4a0a3a' },
   { id: 'baccarat', name: 'Baccarat', cat: 'table', sec: 1, ready: 1, fresh: 1, bg: '#3a8aff,#1a1470' },
