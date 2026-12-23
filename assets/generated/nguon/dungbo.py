@@ -9,6 +9,7 @@ BO={'luoi':{'com':24,'neon':24,'he':36,'xanh':36,'buom':36,'noc':44,'duoi':60,'r
  'mientay':{'ocbuou':36,'ech':36,'tomcang':36,'cuadong':36,'caloc':36,'raica':36,'trau':40,'ran':40,'baba':40,'casau':48},
  'vucsau':{'denlong':36,'dailua':36,'mamlua':36,'suaden':44,'canden':40,'ruapha':44,'muclua':48,'kiemvang':40,'taungam':40,'thuyquai':48}}
 if os.environ.get('THU'): BO[cd]={g:(1 if g=='rongthan' else 2) for g in list(BO[cd])[-2:]}  # chay thu 2 loai, 2 khung
+if os.environ.get('CHI'): BO[cd]={g:n for g,n in BO[cd].items() if g in os.environ['CHI'].split(',')}  # chi dung vai loai
 E=dict(os.environ,OMP_NUM_THREADS=LG,LUONG=LG,QL='50',PYTHONUTF8='1'); lop=os.path.join(OUT,'lop'); os.makedirs(lop,exist_ok=True); khoa=threading.Lock()
 def chay(*a):
     r=subprocess.run([sys.executable,*map(str,a)],env=E,capture_output=True,text=True,encoding='utf8',errors='replace'); 
