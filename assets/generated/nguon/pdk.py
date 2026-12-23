@@ -11,6 +11,6 @@ if g not in s: a="  rongthan: [1, 1, -200.0, -47.2, 368.0, 110.67],\n"; assert s
 truoc={'longcung':'luoi','bangcuc':'longcung','mientay':'bangcuc','vucsau':'mientay'}[id]
 c=open(R+'config.js').read(); l=[x for x in c.split('\n') if x.startswith("  { id: '%s',"%truoc)] or [x for x in c.split('\n') if x.startswith("  { id: 'luoi',")]
 sua('config.js',l[0]+'\n',l[0]+"\n  { id: '%s', name: '%s', cat: 'fun', sec: 1, ready: 1, fresh: 1, bg: '%s' },\n"%(id,*TT))
-sua('g/anh.js',"\n  caoboi: [","\n  %s: [['nen', 'nen'], ['ca4', 'boi'], ['ca5', 'boi'], ['ca2', 'boi'], ['ca3', 'boi'], ['ca1', 'luon', '50%% 40%%'], ['bong', 'lap'], ['bay', 'noi']],\n  caoboi: ["%id)
+if '\n  %s: ['%id not in open(R+'g/anh.js').read(): sua('g/anh.js',"\n  caoboi: [","\n  %s: [['nen', 'nen'], ['ca4', 'boi'], ['ca5', 'boi'], ['ca2', 'boi'], ['ca3', 'boi'], ['ca1', 'luon', '50%% 40%%'], ['bong', 'lap'], ['bay', 'noi']],\n  caoboi: ["%id)
 n=len(re.findall(r"{ id: '\w+', name: '[^']+', cat:",open(R+'config.js').read())); t=open(R+'test/anh.test.js').read(); open(R+'test/anh.test.js','w').write(re.sub(r"IDS\.length, \d+","IDS.length, %d"%n,t))
 print(id,n)
