@@ -155,9 +155,9 @@
     'qt/chitiet': (b, q) => { const id = +q.get('id'), so = doc(NK, []).filter(a => a.so && (laMay(id) ? a.pid === id : !a.pid)).slice(0, 30).map(a => a.so), may = laMay(id); return { loai: may ? 'may' : 'nguoi', cho: may ? 0 : dangGiu(vi().live), live: 0, lech: 0, lechDiem: 0, tui: {}, so, nguon: [], tro: may ? [] : theoTro().map(x => ({ tro: x.game, dat: x.dat, tra: x.tra, van: x.n })) }; },
     'qt/nguoi': (b, q) => {
       const loai = q.get('loai') || '', tt = q.get('tt') || '', xep = q.get('xep') || '', tim = khongDau(q.get('q') || ''), trang = +q.get('trang') || 0, v = vi();
-      const khach = { id: 1, name: 'Khách (trình duyệt này)', loai: 'nguoi', locked: 0, chip: v.chip, diem: v.free + v.paid + v.locked, van: v.played, lech: 0, seen: Date.now() };
-      const ds = [khach, ...MAY.ds().map(m => ({ id: m.id, name: m.name, loai: 'may', locked: m.bat ? 0 : 1, chip: m.chip, diem: 0, van: m.van, lech: 0, seen: m.seen }))]
-        .filter(p => (!loai || p.loai === loai) && (!tim || khongDau(p.name).includes(tim)) && (!tt || (tt === 'mo' ? !p.locked : tt === 'khoa' ? p.locked : false)));
+      const khach = { id: 1, ma: MAY.ma(1), name: 'Khách (trình duyệt này)', loai: 'nguoi', locked: 0, chip: v.chip, diem: v.free + v.paid + v.locked, van: v.played, lech: 0, seen: Date.now() };
+      const ds = [khach, ...MAY.ds().map(m => ({ id: m.id, ma: m.ma, name: m.name, loai: 'may', locked: m.bat ? 0 : 1, chip: m.chip, diem: 0, van: m.van, lech: 0, seen: m.seen }))]
+        .filter(p => (!loai || p.loai === loai) && (!tim || khongDau(p.name).includes(tim) || khongDau(p.ma).includes(tim)) && (!tt || (tt === 'mo' ? !p.locked : tt === 'khoa' ? p.locked : false)));
       ds.sort({ chip: (a, b) => b.chip - a.chip, it: (a, b) => a.chip - b.chip, moi: (a, b) => b.id - a.id, ten: (a, b) => a.name.localeCompare(b.name, 'vi') }[xep] || ((a, b) => b.seen - a.seen));
       return { list: ds.slice(trang * 30, trang * 30 + 30), more: ds.length > (trang + 1) * 30 };
     },
@@ -181,6 +181,19 @@
       l.unshift({ id: (l[0]?.id || 0) + 1, at: Date.now(), admin: AI, action: 'Chỉnh số dư', ...(may ? { pid: may.id } : {}), detail: `${may ? `${may.name} (Máy): ` : ''}${num(truoc)} → ${num(sau)} ${ten}. Lý do: ${lydo}`, key: b.key, so: { at: Date.now(), ai: AI, viec, dv, so: kem, truoc, sau, lydo } });
       ghi(NK, l.slice(0, 500));
       return { truoc, sau, trung: false };
+    },
+    // Cho no hu (muc Thu ket qua, dev/thu.js): cong chip vao tai khoan duoc chon trong du lieu DEV, ghi nhat ky [THU]
+    'qt/nohu': b => {
+      const { id, so } = b, g = tro(b.tro), may = laMay(id) ? MAY.lay(id) : null;
+      if (!may && id !== 1) bad('Chọn một tài khoản trong danh sách gợi ý.');
+      if (!Number.isSafeInteger(so) || so < 1 || so > 1e9) bad('Số chip là số nguyên từ 1 đến 1.000.000.000.');
+      const v = may || vi(), truoc = v.chip, sau = truoc + so, name = may ? may.name : 'Khách';
+      if (may) MAY.chip(id, sau);
+      else { v.chip = sau; v.devCong = (v.devCong || 0) + so; v.devBu = (v.devBu || 0) + so; v.tatNapThu = !!v.tatNapThu && sau < 1e6; luuVi(v); }
+      const l = doc(NK, []);
+      l.unshift({ id: (l[0]?.id || 0) + 1, at: Date.now(), admin: AI, action: '[THỬ] Cho nổ hũ', ...(may ? { pid: id } : {}), detail: `[THỬ] ${name}${may ? ' (Máy)' : ''} · ${MAY.ma(id)} · ${g.name}: ${num(truoc)} → ${num(sau)} chip (+${num(so)})`, so: { at: Date.now(), ai: AI, viec: 'cong', dv: 'chip', so, truoc, sau, lydo: `[THỬ] Nổ hũ ${g.name}` } });
+      ghi(NK, l.slice(0, 500));
+      return { name, may: !!may, truoc, sau };
     },
     'qt/tile/bang': b => ({ bang: bangVoi(mucMoi(b.doi)) }),
     'qt/tile/xem': b => { kiemMuc(b.id, b.muc); return { cua: bangVoi({ ...cfg().tile, [b.id]: b.muc })[b.id] }; },
@@ -214,6 +227,7 @@
 
   // ----- Trang: bo so lieu chi may chu moi co -----
   function thayTrang() {
+    const maNho = id => `<small class="ma">Mã ${MAY.ma(id)}</small>`;
     const can = (ten, ly) => `<div class="head"><h2>${ten}</h2></div><div class="card"><h3 style="margin-top:0">${CAN}</h3><p>${ly}</p></div>`;
     const sua = (ten, fn) => { const cu = pages[ten]; pages[ten] = async () => { const d = document.createElement('div'); d.innerHTML = await cu(); fn(d); return d.innerHTML; }; };
     const GHI = 'Bản DEV tĩnh: số liệu chỉ của trình duyệt này.';
@@ -227,11 +241,16 @@
       d.querySelector('.luu-y').textContent = 'Sự kiện hiện ở sảnh DEV trên máy này. Sự kiện có nhiều mức, giới hạn số lần, số suất hay điều kiện cần tài khoản nên ở bản tĩnh không nhận được; cửa sổ khi đăng nhập và hình tải lên cũng cần máy chủ.';
       d.querySelectorAll('.sk-so,[data-qt=sknhan]').forEach(e => e.remove());
     });
-    sua('players', d => d.querySelector('.head').insertAdjacentHTML('afterend', `<p class="luu-y">Người thật chỉ có ví của trình duyệt này; người chơi khác: ${CAN.toLowerCase()}. ${GIA}</p>`));
+    sua('players', d => {
+      d.querySelector('.head').insertAdjacentHTML('afterend', `<p class="luu-y">Người thật chỉ có ví của trình duyệt này; người chơi khác: ${CAN.toLowerCase()}. ${GIA}</p>`);
+      const nhan = d.querySelector('.loc label.rong'); if (nhan) nhan.firstChild.textContent = 'Tìm theo tên hoặc mã';
+      d.querySelectorAll('button[data-player]').forEach(b => b.closest('tr').querySelector('td').insertAdjacentHTML('beforeend', maNho(+b.dataset.player)));
+    });
     const xem = openPlayer;
     openPlayer = async (id, msg) => {
       await xem(id, msg);
       const b = $('pbody'), may = laMay(id);
+      b.querySelector('h2')?.insertAdjacentHTML('beforeend', ` <small>Mã ${MAY.ma(id)}</small>`);
       b.querySelectorAll('tr').forEach(r => { if ((may ? ['Đăng ký', 'Đối chiếu sổ', 'Điểm dùng được', 'Điểm khóa'] : ['Đăng ký', 'Lần cuối', 'Đối chiếu sổ', 'Trạng thái']).includes(r.querySelector('th')?.textContent)) r.remove(); });
       for (const d of b.querySelectorAll('details')) if (d.querySelector(may ? '#qchuyen' : '#qchuyen,#qkhoa') || d.querySelector('summary').textContent === 'Nguồn chip và điểm' || may && d.querySelector('summary').textContent === 'Theo trò') d.remove();
       if (!may) return;
@@ -250,7 +269,7 @@
     const chon = (n, o) => `<select name="${n}">${Object.entries(o).map(([k, t]) => `<option value="${k}" ${k === loc[n] ? 'selected' : ''}>${t}</option>`).join('')}</select>`;
     pages.may = async () => {
       const c = MAY.cai(), ca = MAY.ds(), tim = khongDau(loc.q);
-      const ds = ca.filter(m => (!tim || khongDau(m.name).includes(tim)) && (!loc.tt || (loc.tt === 'bat' ? m.bat : loc.tt === 'tat' ? !m.bat : m.chip < 10000)));
+      const ds = ca.filter(m => (!tim || khongDau(m.name).includes(tim) || khongDau(m.ma).includes(tim)) && (!loc.tt || (loc.tt === 'bat' ? m.bat : loc.tt === 'tat' ? !m.bat : m.chip < 10000)));
       ds.sort({ chip: (a, b) => b.chip - a.chip, it: (a, b) => a.chip - b.chip, van: (a, b) => b.van - a.van, lai: (a, b) => b.lai - a.lai, lo: (a, b) => a.lai - b.lai, ten: (a, b) => a.name.localeCompare(b.name, 'vi') }[loc.xep]);
       const het = Math.max(0, Math.ceil(ds.length / 30) - 1); trang = Math.min(trang, het);
       const dau = n => (n > 0 ? '+' : '') + num(n);
@@ -258,9 +277,9 @@
         <p class="luu-y">${GIA} Người chơi luôn thấy chữ "Máy" sau tên. Máy chơi giả lập (trung bình trả 98%), không đụng tỉ lệ hay ví của người chơi.</p>
         <div class="stats">${[['Tài khoản máy', ca.length], ['Đang bật', ca.filter(m => m.bat).length], ['Chip máy đang giữ', ca.reduce((t, m) => t + m.chip, 0)], ['Tổng ván máy', ca.reduce((t, m) => t + m.van, 0)]].map(([a, b]) => `<div class="card"><span>${a}</span><b>${num(b)}</b></div>`).join('')}</div>
         <div class="acts" style="justify-content:flex-start;margin:14px 0"><button data-mq="choi">${c.choi ? 'Dừng tự chơi' : 'Cho tự chơi'}</button><button data-mq="chat">${c.chat ? 'Tắt máy chat' : 'Bật máy chat'}</button><button data-mq="bathet">Bật tất cả</button><button data-mq="tathet">Tắt tất cả</button><button data-mq="moi">Làm mới số liệu</button></div>
-        <form class="loc" data-mloc><label class="rong">Tìm biệt danh<input type="search" name="q" maxlength="40" value="${esc(loc.q)}"></label><label>Trạng thái${chon('tt', { '': 'Tất cả', bat: 'Đang bật', tat: 'Đang tắt', het: 'Gần hết chip' })}</label><label>Sắp xếp${chon('xep', { chip: 'Nhiều chip', it: 'Ít chip', van: 'Nhiều ván', lai: 'Lãi nhiều', lo: 'Lỗ nhiều', ten: 'Tên A-Z' })}</label><button class="main">Lọc</button></form>
+        <form class="loc" data-mloc><label class="rong">Tìm biệt danh hoặc mã<input type="search" name="q" maxlength="40" value="${esc(loc.q)}"></label><label>Trạng thái${chon('tt', { '': 'Tất cả', bat: 'Đang bật', tat: 'Đang tắt', het: 'Gần hết chip' })}</label><label>Sắp xếp${chon('xep', { chip: 'Nhiều chip', it: 'Ít chip', van: 'Nhiều ván', lai: 'Lãi nhiều', lo: 'Lỗ nhiều', ten: 'Tên A-Z' })}</label><button class="main">Lọc</button></form>
         <p class="hint">${num(ds.length)} máy khớp. Trang ${trang + 1}/${het + 1}.</p>
-        ${table(['Tên', 'Chip', 'Ván', 'Thắng / thua', 'Lãi, lỗ', 'Trạng thái', ''], ds.slice(trang * 30, trang * 30 + 30).map(m => `<tr><td><b>${esc(m.name)}</b>${NHAN}</td><td>${num(m.chip)}</td><td>${num(m.van)}</td><td>${num(m.thang)} / ${num(m.thua)}</td><td>${dau(m.lai)}</td><td><span class="st ${m.bat ? 'live' : ''}">${m.bat ? 'Bật' : 'Tắt'}</span></td><td><button data-mq="bat" data-id="${m.id}">${m.bat ? 'Tắt' : 'Bật'}</button> <button data-player="${m.id}">Xem, chỉnh chip</button></td></tr>`), 'Không có máy nào khớp bộ lọc.')}
+        ${table(['Tên', 'Chip', 'Ván', 'Thắng / thua', 'Lãi, lỗ', 'Trạng thái', ''], ds.slice(trang * 30, trang * 30 + 30).map(m => `<tr><td><b>${esc(m.name)}</b>${NHAN}${maNho(m.id)}</td><td>${num(m.chip)}</td><td>${num(m.van)}</td><td>${num(m.thang)} / ${num(m.thua)}</td><td>${dau(m.lai)}</td><td><span class="st ${m.bat ? 'live' : ''}">${m.bat ? 'Bật' : 'Tắt'}</span></td><td><button data-mq="bat" data-id="${m.id}">${m.bat ? 'Tắt' : 'Bật'}</button> <button data-player="${m.id}">Xem, chỉnh chip</button></td></tr>`), 'Không có máy nào khớp bộ lọc.')}
         <div class="acts pager"><button data-mq="truoc" ${trang ? '' : 'disabled'}>Trang trước</button><button data-mq="sau" ${trang < het ? '' : 'disabled'}>Trang sau</button></div>`;
     };
     document.addEventListener('submit', e => { if (!('mloc' in e.target.dataset)) return; e.preventDefault(); const x = e.target.elements; loc = { q: x.q.value.trim(), tt: x.tt.value, xep: x.xep.value }; trang = 0; render(); });
