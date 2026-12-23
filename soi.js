@@ -113,7 +113,10 @@ function soiVan(cu, moi, them, { bu, now, du, van }) {
     if (!isObj(b)) { sua('ván đang dở biến mất'); continue; }
     if (!xong && !(b.done && laLuoi(b) && !b.shots) && b.done) { sua('ván đang dở kết thúc mà không ghi lịch sử'); continue; }
     if (xong > 1 || (xong && !b.done)) continue; // da sang van khac, khong con ban cu de so
-    if (laLuoi(a)) { if (b.shots < a.shots - a.airN || b.bet < a.bet - a.air || b.back < a.back) sua('số viên hoặc số chip của mẻ bị giảm'); continue; }
+    if (laLuoi(a)) {
+      if (b.done && !b.shots && (xong || a.shots === a.airN)) continue; // me hoan het dan thi dong ma khong ghi lich su
+      if (b.shots < a.shots - a.airN || b.bet < a.bet - a.air || b.back < a.back) sua('số viên hoặc số chip của mẻ bị giảm'); continue;
+    }
     if (a.bet !== b.bet) { sua(`mức đặt đổi từ ${a.bet} thành ${b.bet}`); continue; }
     const loi = DO[id]?.(a, b); if (loi) sua(loi);
   }
