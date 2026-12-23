@@ -22,5 +22,9 @@ for f in sorted(glob.glob(f'{L}/{g}/*.png')):
             c=Image.new('RGBA',(W,H)); c.paste(im,((W-im.width)//2,(H-im.height)//2-1)); im=vien(c,2)
         elif n.startswith('nv'): im=vien(im,2,120); q=80
         else: q=74
-    o=D+n+'.webp'; im.save(o,quality=q,method=6,alpha_quality=80); t+=os.path.getsize(o)
+    aq=80
+    if g=='rongbien':  # hinh ta thuc nhieu chi tiet: nen manh hon cho ca tro duoi 400 KB
+        aq=60; q=62 if n.startswith('nv') else 74 if n[0]=='s' else 68 if n=='nen' else 55
+        if n.startswith('nv'): im=im.resize((576,576),Image.LANCZOS)
+    o=D+n+'.webp'; im.save(o,quality=q,method=6,alpha_quality=aq); t+=os.path.getsize(o)
 print('XUAT',g,t//1024,'KB')

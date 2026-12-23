@@ -2,7 +2,8 @@
 html dialog:is(.g-caoboi,.g-movang,.g-rongbien,.g-xuongkeo) #body{max-width:1160px}
 .g-caoboi{--v1:#c9762c;--v2:#5a2408;--v3:#ffd36a;--cot:#2b0f08e0;--cot2:#5e2a10c0;--diem:#ffb24a}
 .g-movang{--v1:#8a5a34;--v2:#2c1710;--v3:#ffc93a;--cot:#150c1ce8;--cot2:#3b2230c8;--diem:#ffd23e}
-.g-rongbien{--v1:#12a08c;--v2:#083a5a;--v3:#ffe08a;--cot:#0a1040e0;--cot2:#26308ac0;--diem:#8fe9ff}
+.g-rongbien{--v1:#0e5c4a;--v2:#1c0a06;--v3:#d9a53c;--cot:#03070df0;--cot2:#0d2630e0;--diem:#8fe9ff}
+.g-rongbien .qy-rong{background:linear-gradient(#12040af2,#07262af2 50%,#2a0804f2);box-shadow:inset 0 0 0 3px #d9a53c,inset 0 0 22px #ff7a18}
 .g-xuongkeo{--v1:#ff5f94;--v2:#b8134f;--v3:#fff0f5;--cot:#5a0f4ee0;--cot2:#a8347cc0;--diem:#ffd0e4}
 .qy{position:relative}
 .qy>*{position:relative;z-index:1}

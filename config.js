@@ -16,7 +16,7 @@ const GAMES = [
   { id: 'denlong', name: 'Phố Đèn Lồng', cat: 'reel', sec: 1, ready: 1, fresh: 1, bg: '#4a5cff,#1a1160' },
   { id: 'caoboi', name: 'Thị Trấn Bụi Đỏ', cat: 'reel', sec: 0, ready: 1, fresh: 1, bg: '#ff8a2e,#7a1a10' },
   { id: 'movang', name: 'Mỏ Vàng Chuột Chũi', cat: 'reel', sec: 0, ready: 1, fresh: 1, bg: '#ffc21f,#4a2010' },
-  { id: 'rongbien', name: 'Rồng Biển Mây', cat: 'reel', sec: 1, ready: 1, fresh: 1, bg: '#3ad0c8,#1a1a80' },
+  { id: 'rongbien', name: 'Rồng Biển Mây', cat: 'reel', sec: 1, ready: 1, fresh: 1, bg: '#1d4a52,#05070f' },
   { id: 'xuongkeo', name: 'Xưởng Kẹo Trái Cây', cat: 'reel', sec: 1, ready: 1, fresh: 1, bg: '#ff6fa8,#8a1060' },
   { id: 'ruong', name: 'Rương Vịnh Biếc', cat: 'reel', sec: 0, ready: 1, fresh: 1, bg: '#18c4e8,#0c3a9a' },
   { id: 'luoi', name: 'Mẻ Lưới Đầy', cat: 'fun', sec: 1, ready: 1, fresh: 1, bg: '#2b9dff,#101f86' },

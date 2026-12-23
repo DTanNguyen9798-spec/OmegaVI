@@ -17,6 +17,8 @@ mkdir -p r && bl/bin/python tex.py && bl/bin/python tex2.py && bl/bin/python tex
 
 Cách các lớp chuyển động nằm ở `g/anh.js` (khai lớp) và `g/anh.css` (kiểu chuyển động).
 
+Riêng `rongbien` dựng theo hướng tả thực trên nền `cathuc.py` (đầu rồng trùm cá), không dùng `quayhinh.py`: `rongbien.py` (khung dựng), `rongbien_rong.py`, `rongbien_hinh.py`, `rongbien_nen.py`; cách chạy như trên, cần thêm `scipy` và `scikit-image`. `NHANH=.5` dựng thử nhỏ, `LUONG=8` giới hạn số CPU.
+
 Hình bên trong trò (`../trong/lop`):
 
 1. `mkdir -p sy ph && node ve.js && node veca.js` chụp các hình tự vẽ trong code thành ảnh màu và ảnh viền (cần Playwright).
