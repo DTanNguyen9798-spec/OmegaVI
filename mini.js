@@ -191,12 +191,12 @@ $('dlg').addEventListener('click', e => {
 });
 
 // ===== Tai Xiu Hai Nhip: mo vien dau, he so doi, duoc dat them roi mo hai vien con lai
-const HN_RATE = .97;
+const HN_RATE = .97, hnRate = () => window.tile?.('hainhip') ?? HN_RATE, hnDau = () => Math.floor(200 * hnRate() + 1e-6) / 100;
 // Xac suat ra Tai khi da biet vien dau (hai vien con lai tong >= 11 - d)
 const hnTai = d => { let n = 0; for (let a = 1; a < 7; a++) for (let b = 1; b < 7; b++) if (a + b + d >= 11) n++; return n / 36; };
-const hnMul = (d, tai) => Math.floor(100 * HN_RATE / (tai ? hnTai(d) : 1 - hnTai(d))) / 100;
+const hnMul = (d, tai) => Math.floor(100 * hnRate() / (tai ? hnTai(d) : 1 - hnTai(d))) / 100;
 PLAY.hainhip = (msg = '') => {
-  const g = w.live.hainhip, on = g && !g.done, m = tai => (on ? hnMul(g.d[0], tai) : 1.94).toFixed(2);
+  const g = w.live.hainhip, on = g && !g.done, m = tai => (on ? hnMul(g.d[0], tai) : hnDau()).toFixed(2);
   const name = tai => tai ? 'Tài' : 'Xỉu';
   $('body').innerHTML = `<h2>Tài Xỉu Hai Nhịp</h2>${balance()}<div class="table">${[0, 1, 2].map(i => g && g.d[i] ? dieCube(g.d[i], '#0ea573', '#fff') : '<span class="hid">?</span>').join('')}</div>
     <p class="msg">${msg || (on ? `Viên đầu ra ${g.d[0]}. Đặt thêm hoặc mở luôn` : 'Nhịp 1: chọn Tài hoặc Xỉu')}</p>${g ? `<p>${g.bets.map((b, i) => `Nhịp ${i + 1}: ${name(b.tai)} ${fmt(b.n)} x${b.m.toFixed(2)}`).join(' · ')}</p>` : ''}${chipsRow()}
@@ -219,10 +219,10 @@ PLAY.hainhip = (msg = '') => {
   const hnDap = (i, cho) => { if (!hdTat()) hdSau(cho, () => { const x = hdO(`.g-hainhip .cube:nth-child(${i})`); if (x) hdNo(hdDiem(x.x + x.width / 2, x.y + x.height), { mau: HD_BUI, n: 9, luc: 46, to: 7, vong: false }); hdRung('.g-hainhip .table', 5, 200); }); };
   const pick = tai => {
     const tu = hdO(hdChon());
-    const mul = on ? hnMul(g.d[0], tai) : 1.94;
+    const mul = on ? hnMul(g.d[0], tai) : hnDau();
     if (!pay(stake)) return PLAY.hainhip(need);
     if (on) { g.bets.push({ tai, n: stake, m: mul }); finish(); return hdChip(tu, $(tai ? 'tai' : 'xiu'), { n: 3, ms: 300 }); }
-    w.live.hainhip = { d: [rnd(6) + 1], bets: [{ tai, n: stake, m: mul }] }; save(); PLAY.hainhip(); hdDien(1200, 'roll', undefined, undefined, () => hdNay('.g-hainhip .cube', 1.18));
+    w.live.hainhip = { d: [rnd(6) + 1], bets: [{ tai, n: stake, m: mul }], ...window.tileMoi?.('hainhip') }; save(); PLAY.hainhip(); hdDien(1200, 'roll', undefined, undefined, () => hdNay('.g-hainhip .cube', 1.18));
     hdChip(tu, $(tai ? 'tai' : 'xiu'), { n: 3, ms: 300 }); hnDap(1, 900);
   };
   $('tai').onclick = () => pick(true); $('xiu').onclick = () => pick(false);
@@ -256,7 +256,7 @@ PLAY.xocdia = (res = [1, 0, 1, 0], msg = 'Chạm vào cửa để đặt', xong 
   $('shake').onclick = () => {
     if (!pay(total)) return PLAY.xocdia(res, need);
     const r = [1, 2, 3, 4].map(() => rnd(2)), n = r.reduce((a, b) => a + b, 0);
-    const back = Object.entries(xdBets).reduce((s, [k, v]) => s + (XD[k][2](n) ? Math.round(v * XD[k][1]) : 0), 0);
+    const back = Object.entries(xdBets).reduce((s, [k, v]) => s + (XD[k][2](n) ? tron(v * XD[k][1]) : 0), 0);
     const cuoc = xdBets, ve = Object.keys(XD).filter(k => XD[k][2](n));
     xdBets = {}; settle('xocdia', total, back);
     PLAY.xocdia(r, `${n} đỏ ${4 - n} trắng, ${n % 2 ? 'Lẻ' : 'Chẵn'}. ${outcome(back - total)}`, { cuoc, ve });
@@ -294,7 +294,7 @@ PLAY.poker = (h = null, msg = 'Chọn mức rồi chia bài', hit = -1) => {
   onStake(() => PLAY.poker(h, msg, hit));
   $('deal').onclick = () => {
     if (!pay(stake)) return PLAY.poker(h, need);
-    const c = deck().slice(0, 5), k = pkRank(c), back = k < 0 ? 0 : stake * PK[k][1];
+    const c = deck().slice(0, 5), k = pkRank(c), back = k < 0 ? 0 : tron(stake * PK[k][1]);
     const cu = h && [...document.querySelectorAll('.pk-la')].map(e => [e.innerHTML, hdO(e)]), bet = stake;
     settle('poker', stake, back); PLAY.poker(c, `${k < 0 ? 'Không có bộ' : PK[k][0]}. ${outcome(back - stake)}`, k);
     hdDien(1420, 'hd-pk', back - bet, bet, () => { if (back > bet) { document.querySelectorAll('.pk-la.len').forEach((e, i) => { hdNo(e, { n: 7, luc: 60, cho: i * 60, vong: false }); hdKim(e, i * 90); }); hdChip('.table.hand', HD_VI, { n: 8 }); } });
@@ -321,7 +321,7 @@ PLAY.ruong = (grid = ['song', 'oc', 'sanho', 'sao', 'trai', 'sao', 'sanho', 'oc'
   $('act').onclick = () => {
     if (!pay(stake)) return PLAY.ruong(grid, need);
     const g = Array.from({ length: 9 }, () => RV_BAG[rnd(RV_BAG.length)]);
-    const hit = RV_LINES.map(l => rvLine(l.map(i => g[i]))), back = hit.reduce((a, b) => a + b, 0) * stake / 5;
+    const hit = RV_LINES.map(l => rvLine(l.map(i => g[i]))), back = tron(hit.reduce((a, b) => a + b, 0) * stake / 5);
     settle('ruong', stake, back);
     PLAY.ruong(g, `${hit.filter(Boolean).length} đường trúng. ${outcome(back - stake)}`, RV_LINES.filter((l, i) => hit[i]).flat(), back > stake);
     const bet = stake;
@@ -361,7 +361,7 @@ PLAY.thabi = (at = -1, msg = 'Chọn mức rồi thả bi', path = null) => {
   $('act').onclick = () => {
     if (!pay(stake)) return PLAY.thabi(at, need);
     const p = [0]; for (let i = 0; i < 8; i++) p.push(p[i] + rnd(2));
-    const bet = stake, back = Math.round(bet * pay9[p[8]]);
+    const bet = stake, back = tron(bet * pay9[p[8]]);
     // Chot chip ngay, dong cua so giua chung khong mat ket qua
     settle('thabi', bet, back);
     PLAY.thabi(p[8], 'Bi đang rơi...', p);
@@ -406,7 +406,7 @@ function tbRoi(pts, p, xong) {
 // ===== Thuyen Vuot Song: moi con song co xac suat qua p, dung luc nao cung duoc
 const TV = { em: ['Biển êm', .95], vua: ['Gợn sóng', .88], dong: ['Biển động', .75], bao: ['Giông bão', .6] };
 const TV_MAX = 10;
-const tvMul = (lv, n) => n ? Math.floor(100 * .96 / TV[lv][1] ** n) / 100 : 1;
+const tvMul = (lv, n) => n ? Math.floor(100 * (window.tile?.('thuyen') ?? .96) / TV[lv][1] ** n) / 100 : 1;
 let tvLv = 'vua';
 PLAY.thuyen = (msg = '', dien = '') => {
   onLeave ||= hdDon;
@@ -435,7 +435,7 @@ PLAY.thuyen = (msg = '', dien = '') => {
   } else $('sail').onclick = () => {
     if (!pay(stake)) return PLAY.thuyen(need);
     const tu = hdO(hdChon());
-    w.live.thuyen = { bet: stake, lv: tvLv, n: 0 }; save(); PLAY.thuyen();
+    w.live.thuyen = { bet: stake, lv: tvLv, n: 0, ...window.tileMoi?.('thuyen') }; save(); PLAY.thuyen();
     window.sfx?.('wave', .6); hdChip(tu, '.boat', { n: 4, nay: false }); hdDen(document.querySelector('.boat'), hdDiem(hdTam(hdO('.boat'))[0] - 60, hdTam(hdO('.boat'))[1], hdO('.boat').width), { ms: 520, xoay: -10, cong: 8 }); tvToe(420, 10, 50);
   };
 };

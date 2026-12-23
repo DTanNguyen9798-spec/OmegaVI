@@ -31,7 +31,7 @@ const SB_TABS = {
 };
 let sbBets = {}, sbLast = null, sbTab = 'chinh', sbHist = [];
 const sbSum = o => Object.values(o).reduce((a, b) => a + b, 0);
-const sbBack = (bets, d) => Object.entries(bets).reduce((s, [k, v]) => s + Math.round(v * SB[k].mul(d)), 0);
+const sbBack = (bets, d) => Object.entries(bets).reduce((s, [k, v]) => s + tron(v * SB[k].mul(d)), 0);
 // Chot mot van: tru chip, lac, tra chip, ghi van dung mot lan. null la khong dat duoc
 function sbPlay() {
   const bet = sbSum(sbBets);
@@ -46,7 +46,7 @@ const sbBowl = '<i class="sbchup" aria-hidden="true"></i>'; // chup kinh, CSS tr
 
 PLAY.sicbo = (dice = [1, 3, 5], msg = 'Chọn cửa, chạm để đặt chip', done = false, cu = {}) => {
   const total = sbSum(sbBets), won = k => done && SB[k].mul(dice) > 0;
-  const door = k => `<button class="sbdoor ${sbBets[k] ? 'on' : ''} ${won(k) ? 'hit' : ''}" data-sb="${k}" aria-label="${SB[k].name}, hệ số ${SB[k].m}"><span>${SB[k].label}</span>${k[0] === 's' ? '<em>x2·3·13</em>' : `<em>x${SB[k].m}</em>`}${cu[k] ? `<small class="luc">${fmt(cu[k])}</small><small class="tra" ${won(k) ? 'data-coc' : ''}>${won(k) ? '+' + fmt(Math.round(cu[k] * SB[k].mul(dice))) : ''}</small>` : `<small>${sbBets[k] ? fmt(sbBets[k]) : ''}</small>`}</button>`;
+  const door = k => `<button class="sbdoor ${sbBets[k] ? 'on' : ''} ${won(k) ? 'hit' : ''}" data-sb="${k}" aria-label="${SB[k].name}, hệ số ${SB[k].m}"><span>${SB[k].label}</span>${k[0] === 's' ? '<em>x' + SB_SINGLE.slice(1).join('·') + '</em>' : `<em>x${SB[k].m}</em>`}${cu[k] ? `<small class="luc">${fmt(cu[k])}</small><small class="tra" ${won(k) ? 'data-coc' : ''}>${won(k) ? '+' + fmt(+(cu[k] * SB[k].mul(dice)).toFixed(2)) : ''}</small>` : `<small>${sbBets[k] ? fmt(sbBets[k]) : ''}</small>`}</button>`;
   const grid = (cls, keys) => `<div class="sbgrid ${cls}">${keys.map(door).join('')}</div>`;
   const keys = Object.keys(SB).filter(k => SB[k].tab === sbTab);
   const panel = sbTab === 'chinh' ? grid('two', keys.filter(k => k !== 'any')) + grid('one', ['any']) : sbTab === 'tong' ? grid('five', keys) : sbTab === 'doi' ? grid('three', keys.filter(k => k[0] === 'd')) + grid('three', keys.filter(k => k[0] === 'b')) + grid('one', ['any']) : grid(sbTab === 'cap' ? 'five pairs' : 'three', keys);
@@ -111,7 +111,7 @@ let knPicks = [], knQuick = 5, knLast = null, knRun = null;
 function knPlay() {
   const k = knPicks.length, bet = stake;
   if (!k || k > KN_MAX || !pay(bet)) return null;
-  const balls = knDraw(), hits = balls.filter(n => knPicks.includes(n)).length, back = Math.round(bet * knMul(k, hits));
+  const balls = knDraw(), hits = balls.filter(n => knPicks.includes(n)).length, back = tron(bet * knMul(k, hits));
   settle('keno', bet, back);
   return knLast = { balls, hits, back, bet, k };
 }

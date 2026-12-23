@@ -1,6 +1,6 @@
 // Me Luoi Day: ban luoi bat ca tren canvas. Moi ten dung tien to lu/LU.
 // Moi vien trung ca: xac suat bat = LU_RTP / (1000 * he so), tra he so * muc dan => tra ve ly thuyet 95,5%.
-const LU_RTP = 955;
+const LU_RTP = 955, luTile = () => window.tile?.(luVg) ?? LU_RTP, luPhan = () => (luTile() / 10).toFixed(1).replace('.', ',');
 const LU_BETS = [1, 5, 10, 50];
 const LU_GAP = 180; // ms giua hai vien
 const LU_NHANH = 1.23; // nhip song cua ca vung: ca boi, dan, no, xu deu nhanh them 23%. Nhip ban LU_GAP giu nguyen de khong ton chip nhanh hon
@@ -57,8 +57,8 @@ function luLoai(id = luVg) {
 }
 
 // ===== Toan va ke toan chip =====
-const luRoll = (m, r = rnd) => r(1000 * m) < LU_RTP;
-const luFresh = () => ({ done: false, bet: 0, back: 0, shots: 0, air: 0, airN: 0, got: {} });
+const luRoll = (m, r = rnd) => r(1000 * m) < luTile();
+const luFresh = () => ({ done: false, bet: 0, back: 0, shots: 0, air: 0, airN: 0, got: {}, ...window.tileMoi?.(luVg) });
 const luCur = () => w.live[luVg] && !w.live[luVg].done ? w.live[luVg] : null;
 // Ban mot vien: tru chip ngay, ghi vao me dang do
 function luShoot(bet) {
@@ -509,7 +509,7 @@ function luMayBuoc(dt) {
     for (let i = 0; i < n; i++) {
       b.x += b.vx * dt / n; b.y += b.vy * dt / n;
       const f = lu.fish.find(f => !f.dead && luTouch(f, b.x, b.y)); if (!f) continue;
-      f.hit = Math.max(f.hit, .2); const got = Math.random() * 1000 * f.sp.m < LU_RTP; lu.nets.push({ x: b.x, y: b.y, t: 0, r: 24 * s, got, mo: .5 });
+      f.hit = Math.max(f.hit, .2); const got = Math.random() * 1000 * f.sp.m < luTile(); lu.nets.push({ x: b.x, y: b.y, t: 0, r: 24 * s, got, mo: .5 });
       if (got) { f.dead = .001; const win = b.bet * f.sp.m; b.m.diem += win; lu.texts.push({ x: f.x, y: f.y, t: 0, s: `${b.m.ten} +${fmt(win)}`, may: LU_MAU[lu.may.indexOf(b.m)] || '#fff' }); }
       return false;
     }
@@ -1140,8 +1140,8 @@ function luCamNang() {
   const e = $('lu-cam'), nhom = [['Trùm', f => f.m >= 150], ['Cá lớn', f => f.m >= 20 && f.m < 150], ['Cá vừa', f => f.m >= 5 && f.m < 20], ['Cá nhỏ', f => f.m < 5]];
   const so = v => v.toLocaleString('vi-VN', { maximumFractionDigits: 2 });
   e.innerHTML = `<div class="lu-cam-dau"><b>Cẩm nang</b><button type="button" class="go" id="lu-dong">Đóng</button></div><p>Đang bắn ${luBet} chip mỗi viên. Bấm vào con muốn ưu tiên khi khóa mục tiêu.</p>
-  ${nhom.map(([n, k]) => `<h3>${n}</h3><div class="lu-ds">${lu.loai.filter(k).sort((a, b) => b.m - a.m).map(f => `<button type="button" class="h${LU_HANG(f.m)}" data-chon="${f.id}" aria-pressed="${lu.chon.has(f.id)}"><i data-hinh="${f.id}"></i><span><b>${f.name}</b><em>x${f.m}</em><small>Tỉ lệ bắt ${so(LU_RTP / 10 / f.m)}%</small><small>Bắt được nhận ${fmt(f.m * luBet)}</small></span></button>`).join('')}</div>`).join('')}
-  <h3>Nút và kỹ năng</h3><ul><li><b>Khóa</b>: đạn đuổi theo đúng con đã chọn, bỏ qua con khác. Chạm vào cá để đổi con.</li><li><b>Tự bắn</b>: bắn liên tục tối đa ${LU_TU} viên rồi tắt, mỗi viên vẫn trừ chip như thường. Tắt khi đổi súng, hết chip hoặc rời trò.</li><li><b>Băng</b>: cá đứng yên ${LU_KN.bang.dai} giây, miễn phí, hồi ${LU_KN.bang.hoi} giây.</li><li><b>Bom</b>: kéo vòng tròn tới chỗ muốn rồi thả tay. Mỗi con trong vòng tính là một viên, tối đa ${LU_KN.bom.max} con; số chip trừ hiện trên vòng trước khi thả.</li><li><b>Mồi</b>: gọi thêm một đàn cá, miễn phí, hồi ${LU_KN.moi.hoi} giây.</li></ul><p>Kỹ năng không đổi tỉ lệ bắt: mỗi viên trúng cá luôn trả về lý thuyết ${so(LU_RTP / 10)}%.</p>
+  ${nhom.map(([n, k]) => `<h3>${n}</h3><div class="lu-ds">${lu.loai.filter(k).sort((a, b) => b.m - a.m).map(f => `<button type="button" class="h${LU_HANG(f.m)}" data-chon="${f.id}" aria-pressed="${lu.chon.has(f.id)}"><i data-hinh="${f.id}"></i><span><b>${f.name}</b><em>x${f.m}</em><small>Tỉ lệ bắt ${so(luTile() / 10 / f.m)}%</small><small>Bắt được nhận ${fmt(f.m * luBet)}</small></span></button>`).join('')}</div>`).join('')}
+  <h3>Nút và kỹ năng</h3><ul><li><b>Khóa</b>: đạn đuổi theo đúng con đã chọn, bỏ qua con khác. Chạm vào cá để đổi con.</li><li><b>Tự bắn</b>: bắn liên tục tối đa ${LU_TU} viên rồi tắt, mỗi viên vẫn trừ chip như thường. Tắt khi đổi súng, hết chip hoặc rời trò.</li><li><b>Băng</b>: cá đứng yên ${LU_KN.bang.dai} giây, miễn phí, hồi ${LU_KN.bang.hoi} giây.</li><li><b>Bom</b>: kéo vòng tròn tới chỗ muốn rồi thả tay. Mỗi con trong vòng tính là một viên, tối đa ${LU_KN.bom.max} con; số chip trừ hiện trên vòng trước khi thả.</li><li><b>Mồi</b>: gọi thêm một đàn cá, miễn phí, hồi ${LU_KN.moi.hoi} giây.</li></ul><p>Kỹ năng không đổi tỉ lệ bắt: mỗi viên trúng cá luôn trả về lý thuyết ${so(luTile() / 10)}%.</p>
   <h3>Bàn chơi</h3><p>Ba súng còn lại do máy điều khiển, không phải người thật. Điểm của máy chỉ để xem, không lấy và không cộng chip của bạn. Con nào ai bắt được thì người đó nhận; viên của bạn vẫn đúng tỉ lệ như khi chơi một mình.</p><button type="button" class="go" id="lu-may" aria-pressed="${lu.coMay}">${lu.coMay ? 'Tắt máy chơi cùng' : 'Bật máy chơi cùng'}</button>`;
   for (const f of lu.loai) e.querySelector?.(`[data-hinh="${f.id}"]`)?.append(luThumb(f));
   e.querySelectorAll?.('[data-chon]').forEach(b => b.onclick = () => { const i = b.dataset.chon; lu.chon.has(i) ? lu.chon.delete(i) : lu.chon.add(i); b.setAttribute('aria-pressed', lu.chon.has(i)); lu.muc = null; });
@@ -1204,7 +1204,7 @@ function luMo(id) {
     <div class="lu-stage"><canvas id="lu-cv" tabindex="0" role="application" aria-label="${v.canh}. Chạm hoặc giữ để bắn lưới; phím mũi tên xoay súng, phím cách để bắn"></canvas><button type="button" class="lu-doi tru" data-doi="-1" aria-label="Giảm súng">−</button><button type="button" class="lu-doi cong" data-doi="1" aria-label="Tăng súng">+</button><button type="button" class="lu-hoi" id="lu-hoi" aria-label="Cẩm nang: danh sách cá, hệ số và kỹ năng">?</button><div class="lu-kn" role="group" aria-label="Khóa mục tiêu và kỹ năng">${[['khoa', 'Khóa', 'M12 3v5M12 16v5M3 12h5M16 12h5M12 6.5a5.5 5.5 0 1 0 .01 0'], ['tu', 'Tự bắn', 'M5 12a7 7 0 0 1 12-5l2 2M19 4v5h-5M19 12a7 7 0 0 1-12 5l-2-2M5 20v-5h5'], ['bang', 'Băng', 'M12 2v20M3.3 7l17.4 10M20.7 7 3.3 17M9 4l3 3 3-3M9 20l3-3 3 3'], ['bom', 'Bom', 'M11 8a6.5 6.5 0 1 0 .01 0M14 8l2-3 3 1M19 3v0'], ['moi', 'Mồi', 'M3 12q6-7 12 0 3-3 6-4-2 4 0 8-3-1-6-4-6 7-12 0M7 11v0']].map(([k, n, d]) => `<button type="button" id="lu-${k}" aria-pressed="false" data-so=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg><span>${n}</span></button>`).join('')}</div><div class="lu-cam" id="lu-cam" role="region" aria-label="Cẩm nang" hidden></div><div class="msg" id="lu-msg" aria-live="polite"></div></div>
     <div class="lu-bar"><div class="lu-bets" role="group" aria-label="Chip mỗi viên">${LU_BETS.map(b => `<button data-lu="${b}" aria-pressed="${b === luBet}">${b}</button>`).join('')}</div><button class="go" id="lu-haul">Kéo lưới</button></div>
     <details class="lu-help"><summary>Luật và hệ số</summary><div class="lu-pays">${loai.map(f => `<figure data-fish="${f.id}"><figcaption>${f.name}<b>x${f.m}</b></figcaption></figure>`).join('')}</div>
-    <p class="rule">Chạm vào đâu súng bắn về đó, giữ tay để bắn liên tục. Mỗi viên tốn đúng mức đã chọn. Viên trúng cá có tỉ lệ bắt bằng 95,5% chia cho hệ số của cá; bắt được thì nhận mức đạn nhân hệ số. Trả về lý thuyết 95,5% trên mỗi viên trúng cá, không phụ thuộc người chơi hay các viên trước. Mỗi viên chỉ tính một con, lưới bung chỉ là hình. Đạn nảy tường, không trúng con nào thì được hoàn chip. Kỹ năng, khóa mục tiêu và súng máy không đổi tỉ lệ này. Bấm Kéo lưới hoặc đóng trò để ghi mẻ vào lịch sử.</p></details>`;
+    <p class="rule">Chạm vào đâu súng bắn về đó, giữ tay để bắn liên tục. Mỗi viên tốn đúng mức đã chọn. Viên trúng cá có tỉ lệ bắt bằng ${luPhan()}% chia cho hệ số của cá; bắt được thì nhận mức đạn nhân hệ số. Trả về lý thuyết ${luPhan()}% trên mỗi viên trúng cá, không phụ thuộc người chơi hay các viên trước. Mỗi viên chỉ tính một con, lưới bung chỉ là hình. Đạn nảy tường, không trúng con nào thì được hoàn chip. Kỹ năng, khóa mục tiêu và súng máy không đổi tỉ lệ này. Bấm Kéo lưới hoặc đóng trò để ghi mẻ vào lịch sử.</p></details>`;
   $('dlg').classList.add('lu-tro', 'g-luoi'); // g-luoi: moi vung dung chung kieu nut va be rong
   $('dlg').dataset.vung = id;
   lu = { gx: .5, may: [], coMay: luCoMay, dan: [], khoa: false, tu: 0, muc: null, chon: new Set(), hoi: { bang: 0, bom: 0, moi: 0 }, bang: 0, ngam: null, nho: {}, loai, no: [], thang: null, kinh: null, loe: 0, nhan: 0, rung: 0, nang: 0, c: $('lu-cv').getContext('2d'), sprites: {}, fish: [], shots: [], nets: [], texts: [], coins: [], W: 0, H: 0, d: 1, s: 1, cap: 19, ang: -Math.PI / 2, cool: 0, kick: 0, T: 0, bossIn: 9, filling: true, hold: false, key: false, raf: 0, prev: 0, note: null, said: '',

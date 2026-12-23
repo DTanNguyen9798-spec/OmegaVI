@@ -141,7 +141,7 @@ const views = {
     $('act').onclick = () => {
       if (w.free + w.paid < 10) return;
       const f = Math.min(10, w.free);
-      w.free -= f; w.paid -= 10 - f; w.chip += 100; save(); beep(660); views.shop();
+      w.free -= f; w.paid -= 10 - f; w.chip += 100; w.doi = (w.doi || 0) + 10; save(); beep(660); views.shop();
     };
   },
   search() {

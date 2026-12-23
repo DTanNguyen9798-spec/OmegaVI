@@ -1,0 +1,151 @@
+// Ti le tra thuong do quan tri dat, nap sau cac tro. CFG.tile = { tro: muc phan tram }; tro khong co trong do thi giu nguyen nhu cu.
+// Mot muc ap chung cho moi nguoi: khong nhin nguoi choi, so du hay lich su thang thua. Chi doi HE SO TRA, khong doi cach rut ket qua
+// (rieng Dieu va ban ca he so la co dinh nen doi co hoi, dung nhu luat cua hai tro do da ghi).
+// Muc moi chi ap khi mo hoac dong mot tro, nen bang tra dang nhin luon la bang dang tinh. Van nhieu buoc ghi muc luc bat dau (truong tile).
+const TILE = (() => {
+  const co = typeof SL_DL !== 'undefined' && typeof QY !== 'undefined' && typeof SB !== 'undefined' && typeof BN_OUT !== 'undefined'; // test co the chi nap vai tro
+  const lam = m => m >= 100 ? Math.round(m) : m >= 20 ? Math.round(m * 10) / 10 : Math.round(m * 100) / 100;
+  const tong = a => a.reduce((s, x) => s + x, 0), vi = (x, le = 2) => x.toFixed(le).replace('.', ',').replace(/,?0+$/, '');
+  const to = (n, k) => { let r = 1; for (let i = 1; i <= k; i++) r = r * (n - k + i) / i; return r; };
+  const nay = {}; // muc dang ap { tro: phan tram }
+  const TRO = {}, tt = (id, x) => { TRO[id] = x; };
+
+  // ----- Xac suat tung cua (dem het moi ket qua) -----
+  const XX = []; for (let a = 1; a < 7; a++) for (let b = 1; b < 7; b++) for (let c = 1; c < 7; c++) XX.push([a, b, c]);
+  const BC_P = { 1: 75 / 216, 2: 15 / 216, 3: 1 / 216 };
+  const PK_P = [4, 36, 624, 3744, 5108, 10200, 54912, 123552, 337920].map(n => n / 2598960);
+  const TB_P = [1, 8, 28, 56, 70, 56, 28, 8, 1].map(n => n / 256);
+  const BAC = { p: .4462466, b: .4585974, t: .095156 }, LH = 31 / 415; // giay 8 bo
+  const KN_P = (k, h) => to(k, h) * to(40 - k, 10 - h) / to(40, 10);
+  const RV_P = () => { const n = {}; for (const a of RV_BAG) for (const b of RV_BAG) for (const c of RV_BAG) { const s = [a, b, c].filter(k => k !== 'trai'), k = !s.length ? 'trai' : s.every(x => x === s[0]) ? s[0] : ''; if (k) n[k] = (n[k] || 0) + 1 / RV_BAG.length ** 3; } return n; };
+
+  // ----- Tro nhan he so theo cua -----
+  // dat(L): L la ti le (0,95) hoac undefined de ve mac dinh; cua(): [[ten cua, ti le that]] tinh lai tu chinh bang dang ap
+  let tx, bc; // he so Tai Xiu, Bau Cua dang ap
+  tt('taixiu', { dat: L => { tx = L && lam(L / (105 / 216)); }, cua: () => [['Tài hoặc Xỉu', 105 / 216 * (tx ?? 2)]], chu: () => [['Thắng ăn 1:1', `Thắng nhận lại x${tx} mức đặt`]] });
+  tt('baucua', { dat: L => { const k = L / tong([1, 2, 3].map(n => BC_P[n] * (n + 1))); bc = L && { 1: lam(2 * k), 2: lam(3 * k), 3: lam(4 * k) }; }, cua: () => [['Mỗi con vật', tong([1, 2, 3].map(n => BC_P[n] * (bc?.[n] ?? n + 1)))]],
+    chu: () => [['thì ăn 1, 2, 3 lần tiền đặt', `thì nhận lại x${bc[1]}, x${bc[2]}, x${bc[3]} tiền đặt`]] });
+  const goc = o => structuredClone(o);
+  const XDp = { chan: .5, le: .5, do3: .25, trang3: .25, do4: 1 / 16, trang4: 1 / 16 }, XDg = Object.fromEntries(Object.keys(XD).map(k => [k, XD[k][1]]));
+  tt('xocdia', { dat: L => { for (const k in XD) XD[k][1] = L ? lam(L / XDp[k]) : XDg[k]; }, cua: () => Object.keys(XD).map(k => [XD[k][0], XDp[k] * XD[k][1]]) });
+  const PKg = PK.map(x => x[1]), pkT = () => tong(PK.map((x, i) => x[1] * PK_P[i]));
+  tt('poker', { dat: L => { PK.forEach((x, i) => { x[1] = PKg[i]; }); if (L) { const k = L / pkT(); PK.forEach((x, i) => { x[1] = lam(PKg[i] * k); }); } }, cua: () => [['Mỗi ván', pkT()]] });
+  let rvp; const RVg = Object.fromEntries(Object.keys(RV).map(k => [k, RV[k][2]])), rvT = () => { rvp ??= RV_P(); return tong(Object.keys(rvp).map(k => rvp[k] * RV[k][2])); };
+  tt('ruong', { dat: L => { for (const k in RV) RV[k][2] = RVg[k]; if (L) { const x = L / rvT(); for (const k in RV) RV[k][2] = lam(RVg[k] * x); } }, cua: () => [['Mỗi đường', rvT()]] });
+  const TBg = goc(Object.fromEntries(Object.keys(TB).map(k => [k, TB[k][1]]))), tbT = a => tong(a.map((m, i) => m * TB_P[i]));
+  tt('thabi', { dat: L => { for (const k in TB) TB[k][1] = L ? TBg[k].map(m => lam(m * L / tbT(TBg[k]))) : TBg[k]; }, cua: () => Object.values(TB).map(([n, a]) => [`Mức ${n}`, tbT(a)]) });
+
+  // ----- Tro nhieu buoc: he so = muc / xac suat -----
+  const buoc = (id, macDinh, doi, cua, chu) => tt(id, { buoc: 1, dat() {}, macDinh, doi, cua: () => cua((nay[id] ?? macDinh) / 100), chu });
+  buoc('caothap', 96, p => p / 100, L => [...new Set([12, 10, 8, 6, 4, 2, 1])].map(n => [`Còn ${n} bậc thắng, mỗi bước`, n / 13 * Math.max(1.01, L * 13 / n)]));
+  buoc('hainhip', 97, p => p / 100, () => [['Nhịp 1', hnDau() / 2], ...[1, 2, 3, 4, 5, 6].map(d => [`Nhịp 2, viên đầu ${d}, cửa Tài`, hnMul(d, true) * hnTai(d)])]);
+  buoc('thuyen', 96, p => p / 100, () => Object.entries(TV).map(([k, [n, p]]) => [`${n}, dừng sau 3 sóng`, tvMul(k, 3) * p ** 3]));
+  if (co) {
+    buoc('dieu', 96, p => p, L => [['Thu ở x2', dvThat(200, L)], ['Thu ở x10', dvThat(1000, L)]], L => [['là 0,96 / x', `là ${vi(L, 3)} / x`]]);
+    const dvThat = (m, L) => L * 100 / m * m / 100;
+    buoc('khobau', 96, p => p, () => KB_TRAPS.map(n => [`${n} bẫy, dừng sau 3 ô`, kbMul(n, 3) / 100 * kbC(22, n) / kbC(25, n)]), L => [['0,96 chia cho', `${vi(L, 3)} chia cho`]]);
+    for (const id of ['luoi', 'longcung']) buoc(id, 95.5, p => Math.round(p * 10), L => [['Mỗi viên trúng cá', L]]);
+
+    // ----- Ban choi -----
+    const OUTp = k => { let n = 0; for (let i = 0; i < 37; i++) if (BN_OUT[k][2](i)) n++; return n / 37; };
+    const OUTg = Object.fromEntries(Object.keys(BN_OUT).map(k => [k, BN_OUT[k][1]])), rouG = BN_DRAW.roulette; let so36 = 36;
+    tt('roulette', { dat: L => { for (const k in BN_OUT) BN_OUT[k][1] = L ? lam(L / OUTp(k)) : OUTg[k]; so36 = L ? lam(L * 37) : 36;
+      BN_DRAW.roulette = L ? () => { const n = BN_WHEEL[rnd(37)]; return { res: n, code: n, back: b => tong(Object.entries(b).map(([k, v]) => k[0] === 'n' ? +k.slice(1) === n ? tron(v * so36) : 0 : tron(v * bnRouMul(k, n)))) }; } : rouG; },
+      cua: () => [['Số đơn', so36 / 37], ['Đỏ/Đen, Chẵn/Lẻ, 1-18/19-36', OUTp('red') * BN_OUT.red[1]], ['Tá và Cột', OUTp('d1') * BN_OUT.d1[1]]],
+      chu: () => [['Số đơn ăn 35:1', `Số đơn nhận lại x${so36}`], ['1-18/19-36 ăn 1:1', `1-18/19-36 nhận lại x${BN_OUT.red[1]}`], ['Tá và Cột ăn 2:1', `Tá và Cột nhận lại x${BN_OUT.d1[1]}`], [/ Cửa nào cũng trả về trung bình [\d,]+%\./, ''], [/^2:1$/, `x${BN_OUT.d1[1]}`]] });
+    let bac, lh; const bacG = bnBacBack, lhG = bnLhBack;
+    bnBacBack = (b, win) => !bac ? bacG(b, win) : win === 't' ? tron((b.t || 0) * bac.t) + (b.p || 0) + (b.b || 0) : tron((b[win] || 0) * bac[win]);
+    bnLhBack = (b, win) => !lh ? lhG(b, win) : win === 'h' ? tron((b.h || 0) * lh.h) + Math.floor((b.d || 0) / 2) + Math.floor((b.t || 0) / 2) : tron((b[win] || 0) * lh.d);
+    tt('baccarat', { dat: L => { bac = L && { p: lam((L - BAC.t) / BAC.p), b: lam((L - BAC.t) / BAC.b), t: lam(L / BAC.t) }; }, cua: () => { const m = bac || { p: 2, b: 1.95, t: 10 }; return [['Con', BAC.p * m.p + BAC.t], ['Cái', BAC.b * m.b + BAC.t], ['Hòa', BAC.t * m.t]]; },
+      chu: () => [[/^ăn 1:1$/, `nhận x${bac.p}`], [/^ăn 0,95:1$/, `nhận x${bac.b}`], [/^ăn 9:1$/, `nhận x${bac.t}`], [/<br>[\s\S]*$/, '']] });
+    tt('longho', { dat: L => { lh = L && { d: lam((L - LH / 2) / ((1 - LH) / 2)), h: lam(L / LH) }; }, cua: () => { const m = lh || { d: 2, h: 13 }; return [['Rồng, Hổ', (1 - LH) / 2 * m.d + LH / 2], ['Hòa', LH * m.h]]; },
+      chu: () => [[/^ăn 1:1$/, `nhận x${lh.d}`], [/^ăn 12:1$/, `nhận x${lh.h}`], [/<br>[\s\S]*$/, '']] });
+
+    // ----- Sicbo, Keno -----
+    const sbG = Object.fromEntries(Object.keys(SB).map(k => [k, [SB[k].m, SB[k].mul]])), donG = [...SB_SINGLE], tabG = goc(SB_TABS), sbP = {};
+    const don = [0, 75 / 216, 15 / 216, 1 / 216], donT = () => tong(don.map((p, i) => p * SB_SINGLE[i])), motMat = k => k[0] === 's';
+    for (const k in SB) if (!motMat(k)) sbP[k] = XX.filter(d => sbG[k][1](d)).length / 216;
+    tt('sicbo', { dat: L => {
+      donG.forEach((m, i) => { SB_SINGLE[i] = m; }); if (L) { const x = L / donT(); donG.forEach((m, i) => { SB_SINGLE[i] = lam(m * x); }); }
+      for (const k in SB) if (!motMat(k)) { const m = L ? lam(L / sbP[k]) : sbG[k][0]; SB[k].m = m; SB[k].mul = L ? d => sbG[k][1](d) ? m : 0 : sbG[k][1]; }
+      SB_TABS.mat[1] = L ? `Mặt ra 1 viên x${SB_SINGLE[1]}, 2 viên x${SB_SINGLE[2]}, 3 viên x${SB_SINGLE[3]}.` : tabG.mat[1]; SB_TABS.cap[1] = L ? `Cả hai số cùng xuất hiện: x${SB.c12.m}.` : tabG.cap[1];
+    }, cua: () => [...Object.keys(sbP).filter(k => !/^(xiu|le|[dbc][2-6]\d?|t1[1-7])$/.test(k) && !/^c1[3-6]$/.test(k)).map(k => [SB[k].name, sbP[k] * SB[k].m]), ['Một mặt', donT()]] });
+    const KNg = goc(KN_PAY), knT = k => tong(Object.entries(KN_PAY[k]).map(([h, m]) => m * KN_P(k, +h)));
+    tt('keno', { dat: L => { for (const k in KN_PAY) { Object.assign(KN_PAY[k], KNg[k]); if (L) { const x = L / knT(k); for (const h in KN_PAY[k]) KN_PAY[k][h] = lam(KNg[k][h] * x); } } }, cua: () => Object.keys(KN_PAY).map(k => [`Chọn ${k} số`, knT(k)]) });
+
+    // ----- Quay hinh: ca bang tra nhan cung mot so, nen ti le tra nhan dung so do. Chip cua tung buoc lam tron roi moi cong -----
+    // nen: ti le mac dinh, tinh chinh xac (docs/thiet-ke-slot.md); rieng Dem Trung Thu do bang mo phong dai
+    const nhan = (id, nen, bang, xong) => {
+      const luu = bang.map(([o, k]) => goc(o[k])), he = o => typeof o === 'number' ? 1 : 0; let x = 1;
+      const doi = (o, k, v) => { if (he(v)) o[k] = v * x; else for (const i in v) doi(o[k], i, v[i]); };
+      tt(id, { dat: L => { x = L ? L / nen : 1; bang.forEach(([o, k], i) => { if (L) doi(o, k, luu[i]); else traLai(o, k, luu[i]); }); xong(L); }, cua: () => [['Mỗi ván', nen * x]], quay: 1 });
+    };
+    const traLai = (o, k, v) => { if (typeof v === 'number') o[k] = v; else for (const i in v) traLai(o[k], i, v[i]); };
+    const bocVan = (g, id) => { const r0 = g.round; g.round = (bet, ...r) => { const v = r0(bet, ...r); if (nay[id] === undefined) return v; v.total = 0; for (const s of v.spins || v.steps) { s.win = tron(s.win); v.total += s.win; } return v; }; };
+    let slChu = null; const slP0 = slPaytable;
+    slPaytable = () => { const L = nay[slId]; const h = slP0(); return L === undefined ? h : h.replace(/(Tổng trả về lý thuyết )(khoảng )?[\d,]+%/, `$1${vi(L)}%`); };
+    nhan('denlong', .962399, [[SL_DL, 'p'], [SL_DL, 'scat']], () => {});
+    nhan('trungthu', .9516, [[SL_TT, 'p']], () => {});
+    for (const id in SL_GAME) bocVan(SL_GAME[id], id);
+    for (const [id, nen, bang] of [['caoboi', .9663, [[QY_CB, 'p'], [QY_CB, 'sc']]], ['movang', .95973, [[QY_MV, 'p'], [QY_MV, 'day']]], ['rongbien', .95033, [[QY_RB, 'p'], [QY_RB, 'sc']]], ['xuongkeo', .95194, [[QY_XK, 'p']]]]) {
+      const cu = QY[id].rtp; let v0;
+      nhan(id, nen, bang, L => { QY[id].rtp = L ? vi(L * 100) : cu; });
+      bocVan(QY[id], id);
+    }
+    // Gia tri cuc vang nam trong mang const: doi tung phan tu, va dong chu ghi muc cuc vang
+    const vangG = [...QY_MVVAL], mv = TRO.movang, mvD = mv.dat, mvB = QY.movang.paytable;
+    mv.dat = L => { mvD(L); const x = L ? L / .95973 : 1; vangG.forEach((v, i) => { QY_MVVAL[i] = L ? v * x : v; }); };
+    QY.movang.paytable = function () { const h = mvB.call(this); if (nay.movang === undefined) return h; const x = nay.movang / 95.973; return h.replace(/Mỗi cục mang [^<]*? chip,/, `Mỗi cục mang ${[5, 10, 20, 30, 50, 100, 250].map(v => qyU(v * x)).join(' · ')} chip,`); };
+  }
+  const KHONG = {
+    xidach: 'Tỉ lệ trả phụ thuộc người chơi rút hay dừng lúc nào, nên không có một con số chung để đặt.',
+    tienlen: 'Bài đối kháng: thắng thua do lá bài và cách đánh. Người nhất nhận 95% tổng cược, ép tỉ lệ sẽ thành chia bài gian.',
+    phom: 'Bài đối kháng: thắng thua do lá bài và cách đánh. Người thắng nhận 95% tổng cược, ép tỉ lệ sẽ thành chia bài gian.',
+  };
+
+  const hop = p => typeof p === 'number' && p >= 85 && p <= 99 && Number.isInteger(p * 2);
+  // Ap cau hinh cho moi tro (hoac chi mot tro). Muc sai thi coi nhu mac dinh
+  function ap(cfg = {}, chi) {
+    for (const id in TRO) if (!chi || chi === id) {
+      const p = hop(cfg?.[id]) ? cfg[id] : undefined;
+      if (p === nay[id]) continue;
+      if (p === undefined) delete nay[id]; else nay[id] = p;
+      TRO[id].dat(p && p / 100);
+    }
+  }
+  // Muc dang dung cho tro: van dang do thi theo muc ghi luc bat dau (khong ghi = mac dinh)
+  const mucCua = id => { const g = w.live[id]; return TRO[id]?.buoc && g && !g.done ? g.tile : nay[id]; };
+  window.tile = id => { if (id === 'taixiu') return tx; if (id === 'baucua') return bc; const p = mucCua(id); return p === undefined ? undefined : TRO[id]?.doi(p); };
+  window.tileMoi = id => nay[id] === undefined ? {} : { tile: nay[id] };
+
+  // ----- Luat va bang tra nguoi choi thay -----
+  const LE = 'Chip lẻ được làm tròn lên hoặc xuống ngẫu nhiên, cơ hội đúng bằng phần lẻ.';
+  function vietLuat(id) {
+    const p = mucCua(id), body = $('body');
+    if (p === undefined || !body?.querySelectorAll) return;
+    const L = p / 100, chu = TRO[id].chu?.(L) || [], luat = [...body.querySelectorAll('.rule')];
+    if (chu.length) for (const e of [...luat, ...body.querySelectorAll('small')]) { let h = e.innerHTML; for (const [a, b] of chu) h = h.replace(a, b); if (h !== e.innerHTML) e.innerHTML = h; }
+    const e = luat.at(-1) || body.querySelector('.pays') || body.querySelector('.msg');
+    if (!e || body.querySelector('.tile-chu')) return;
+    const x = document.createElement('p'); x.className = 'rule tile-chu';
+    x.textContent = `Tỉ lệ trả về lý thuyết của trò này: khoảng ${vi(p)}%${TRO[id].buoc && id !== 'luoi' && id !== 'longcung' ? ' mỗi bước' : ''}. Áp dụng như nhau cho mọi người chơi.${TRO[id].buoc ? '' : ' ' + LE}`;
+    e.after(x);
+  }
+  for (const id in TRO) if (PLAY[id]) { const ve0 = PLAY[id]; PLAY[id] = (...a) => { const r = ve0(...a); vietLuat(id); return r; }; }
+
+  // ----- Dem chip dat, tra theo tro: may chu dung de lap bao cao. so: { tro: [dat, tra, van] }, chi tang -----
+  const settle0 = settle;
+  settle = (id, bet, back) => {
+    const s = (w.so ||= {}), o = s[id] || [0, 0, 0];
+    s[id] = [o[0] + bet, o[1] + back, o[2] + 1];
+    settle0(id, bet, back);
+  };
+
+  if (typeof leave === 'function' && typeof applyCfg === 'function') {
+    const leave0 = leave, cfg0 = applyCfg;
+    leave = () => { leave0(); ap(CFG.tile); };
+    applyCfg = c => { cfg0(c); if (!$('dlg').open) ap(CFG.tile); };
+    ap(CFG.tile);
+  }
+  return { TRO, KHONG, ap, hop, nay, bang: () => Object.fromEntries(Object.keys(TRO).map(id => [id, TRO[id].cua()])) };
+})();

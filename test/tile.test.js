@@ -1,0 +1,66 @@
+const test = require('node:test'), assert = require('node:assert'), fs = require('node:fs'), path = require('node:path');
+const { nap, moLuong } = require('../maychoi.js');
+const run = nap(), J = c => JSON.parse(run(`JSON.stringify(${c})`));
+const IDS = J('Object.keys(TILE.TRO)'), tatCa = p => run(`TILE.ap(Object.fromEntries(Object.keys(TILE.TRO).map(k => [k, ${p}])))`);
+const ANH = 'JSON.stringify([XD, PK, TB, SB_SINGLE, SB_TABS, KN_PAY, BN_OUT, SL_DL, SL_TT, QY_CB, QY_MV, QY_RB, QY_XK, QY_MVVAL, Object.values(RV).map(x => x[2]), Object.values(SB).map(x => x.m), Object.values(QY).map(x => x.rtp), TILE.bang()])';
+
+test('mọi trò: chỉnh được hoặc nói rõ lý do không', () => {
+  assert.deepEqual([...IDS, ...J('Object.keys(TILE.KHONG)')].sort(), J('GAMES.map(g => g.id)').sort());
+  assert.deepEqual(J('Object.keys(TILE.KHONG)').sort(), ['phom', 'tienlen', 'xidach']);
+});
+test('đặt rồi về mặc định thì mọi bảng trả y như cũ', () => {
+  const cu = run(ANH); tatCa(88); assert.notEqual(run(ANH), cu); tatCa(97.5); run('TILE.ap({})'); assert.equal(run(ANH), cu);
+  for (const x of ['84', '99.5', '90.3', '"95"', 'null', 'NaN']) { tatCa(x); assert.equal(run(ANH), cu, x); }
+});
+test('công thức: tỉ lệ từng cửa sát mức đặt ở mọi mức', () => {
+  for (let p = 85; p <= 99; p += .5) {
+    tatCa(p);
+    for (const [id, cua] of Object.entries(J('TILE.bang()'))) for (const [ten, v] of cua) {
+      if (id === 'caothap') { assert.ok(v * 100 > p - .01 && v < 1, `${p} ${ten} ${v}`); continue; } // co san x1.01 nen la qua an toan cao hon muc
+      assert.ok(Math.abs(v * 100 - p) < 1, `${id} ${p} ${ten}: ${v * 100}`);
+    }
+  }
+  run('TILE.ap({})');
+});
+test('mô phỏng bằng chính mã trò: đo được đúng mức đặt', () => {
+  // So voi cong thuc, cho lech 5 lan khoang tin cay de khong bao gia
+  for (const [id, muc, van] of [['taixiu', 90, 6e4], ['baucua', 90, 4e4], ['longho', 98, 6e4], ['caothap', 90, 5e4], ['dieu', 88, 8e4], ['hainhip', 98, 4e4], ['luoi', 90, 2e4], ['thabi', 90, 4e4], ['denlong', 90, 5e4], ['xuongkeo', 90, 3e4], ['khobau', 90, 3e4], ['thuyen', 90, 3e4]]) {
+    const r = J(`MAY.thu('${id}', ${muc}, ${van}, 20000)`), them = ['khobau', 'thuyen', 'hainhip', 'caothap'].includes(id) ? .012 : 0;
+    assert.ok(Math.abs(r.ti - muc / 100) < r.sai * 2.5 + them, `${id} ${muc}: ${r.ti} ±${r.sai}, ${r.van} ván`);
+  }
+  run('TILE.ap({})');
+});
+test('không theo người chơi, số dư hay lịch sử', () => {
+  const ma = fs.readFileSync(path.join(__dirname, '../g/tile.js'), 'utf8');
+  assert.doesNotMatch(ma, /w\.(chip|log|played|free|paid|prog)/);
+  const m = chip => J(`(w = { chip: ${chip}, live: {}, log: [['taixiu', 1e6]], prog: {}, played: 5 }, TILE.ap({ taixiu: 90, thuyen: 90 }), [tile('taixiu'), tile('thuyen')])`);
+  assert.deepEqual(m(10), m(1e12)); run('TILE.ap({})');
+});
+test('ván dở giữ mức lúc bắt đầu; ván cũ chưa ghi mức thì giữ mặc định', () => {
+  run("w = { chip: 1e6, live: {}, log: [], prog: {}, played: 0, calm: true }; stake = 100; TILE.ap({ thuyen: 90, khobau: 90 }); PLAY.thuyen(); $('sail').onclick(); kbStart(100, 3)");
+  assert.equal(run('w.live.thuyen.tile'), 90); const a = J("[tvMul('vua', 3), kbMul(3, 3)]");
+  run('TILE.ap({ thuyen: 98, khobau: 98 })'); assert.deepEqual(J("[tvMul('vua', 3), kbMul(3, 3)]"), a);
+  run('w.live = {}'); assert.notDeepEqual(J("[tvMul('vua', 3), kbMul(3, 3)]"), a);
+  run('w.live = { khobau: { bet: 100, n: 3, traps: [0, 1, 2], open: [] } }'); assert.equal(run('kbMul(3, 1)'), Math.floor(96 * 25 / 22));
+  run('w.live = {}; TILE.ap({})');
+});
+test('làm tròn chip lẻ không lệch, số nguyên thì giữ nguyên', () => {
+  assert.equal(run('[...Array(500)].every(() => tron(19.0000000001) === 19 && tron(7) === 7)'), true);
+  const tb = run('(() => { let s = 0; for (let i = 0; i < 2e5; i++) s += tron(9.3); return s / 2e5; })()'); assert.ok(Math.abs(tb - 9.3) < .006, String(tb));
+});
+test('mọi trò, mọi ván: chip vào ra khớp số đếm', () => {
+  for (const muc of [undefined, 91.5]) {
+    run('w = { chip: 1e8, live: {}, log: [], prog: {}, played: 0, calm: true }'); if (muc) tatCa(muc);
+    run('for (const id in MAY.CHOI) for (let i = 0; i < 40; i++) { stake = [10, 50, 100][i % 3]; MAY.CHOI[id](); }');
+    const so = J('w.so'); assert.equal(Object.keys(so).length, 27);
+    assert.equal(run('w.chip'), 1e8 + Object.values(so).reduce((s, [d, t]) => s + t - d, 0)); assert.ok(Object.values(so).every(x => x.every(Number.isSafeInteger)));
+  }
+  run('TILE.ap({})');
+});
+test('luồng phụ: xem trước và chơi cho máy', async t => {
+  const l = moLuong(); t.after(() => l.dong());
+  const x = await l.goi('xem', { id: 'taixiu', muc: 90, van: 500, ms: 2000 }); assert.equal(x.thu.van, 500); assert.ok(Math.abs(x.cua[0][1] - .9) < .01);
+  const vi = JSON.stringify({ chip: 5000, live: {}, log: [], prog: {}, played: 0 }), [[pid, ver, w]] = await l.goi('choi', { tile: {}, tro: ['taixiu', 'keno'], ds: [[7, 3, vi]], n: 5 });
+  const o = JSON.parse(w); assert.deepEqual([pid, ver, o.played], [7, 3, 5]);
+  await assert.rejects(l.goi('xem', { id: 'khongco', van: 1, ms: 1 }));
+});

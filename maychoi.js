@@ -1,0 +1,93 @@
+// Nap dung cac tro cua sanh vao mot hop rieng (khong giao dien) de: tinh va do thu ti le tra, va cho tai khoan may choi.
+// Chay trong luong phu nen khong lam cham may chu. Moi van deu di qua chinh ma tro nguoi choi dung: cung luat, cung bang tra, cung rnd that.
+const vm = require('node:vm'), fs = require('node:fs'), path = require('node:path'), { webcrypto } = require('node:crypto');
+const { Worker, isMainThread, parentPort } = require('node:worker_threads');
+const TEP = ['config.js', '', 'art.js', 'sym.js', 'games.js', 'mini.js', 'g/tienlen.js', 'g/phom.js', 'g/slot.js', 'g/quay.js', 'g/luoi.js', 'g/bay.js', 'g/ban.js', 'g/so.js', 'g/tile.js'];
+
+function nap() {
+  const nut = new Map();
+  const rong = () => new Proxy(function () {}, { get: (t, k) => k === Symbol.toPrimitive ? () => '' : k === 'classList' ? { add() {}, remove() {}, toggle() {}, contains: () => false } : k === 'dataset' || k === 'style' ? {} : k === 'querySelectorAll' ? () => [] : k in t ? t[k] : rong(), set: (t, k, v) => (t[k] = v, true), apply: () => rong() });
+  const theoId = id => { if (!nut.has(id)) nut.set(id, rong()); return nut.get(id); };
+  const ctx = vm.createContext({ console, crypto: webcrypto, structuredClone, setTimeout: () => 0, clearTimeout() {}, setInterval: () => 0, clearInterval() {}, requestAnimationFrame: () => 0, cancelAnimationFrame() {}, performance, addEventListener() {}, localStorage: { getItem: () => null, setItem() {}, removeItem() {} } });
+  ctx.window = ctx;
+  ctx.document = { getElementById: theoId, querySelector: rong, querySelectorAll: () => [], addEventListener() {}, createElement: rong, body: rong() };
+  for (const f of TEP) vm.runInContext(f ? fs.readFileSync(path.join(__dirname, f), 'utf8') : `const $ = document.getElementById, PLAY = {}, fmt = String; let onLeave = null, w = { chip: 0, live: {}, log: [], prog: {}, played: 0, calm: true };
+    const kho = new Uint32Array(8192); let o = kho.length; // lay so ngau nhien tung me cho nhanh, van la crypto
+    function rnd(n) { const max = Math.floor(2 ** 32 / n) * n; let v; do { if (o === kho.length) { crypto.getRandomValues(kho); o = 0; } v = kho[o++]; } while (v >= max); return v % n; }
+    const save = () => {}, beep = () => {}, still = () => true, reveal = () => {}, stopReveal = () => {}, celebrate = () => {}, rain = () => {}, dieCube = () => '', bcCube = () => '', cube = () => '';`, ctx, { filename: f || 'nen' });
+  vm.runInContext(CACH, ctx, { filename: 'cachchoi' });
+  return c => vm.runInContext(c, ctx);
+}
+
+// Cach choi cua may: chon cua nhu nguoi choi binh thuong. Moi ham choi dung mot van voi muc stake; tra false la khong choi duoc
+const CACH = `const MAY = (() => {
+  const chon = a => a[rnd(a.length)], bam = id => $(id).onclick(), con = id => w.live[id] && !w.live[id].done;
+  const mo = (id, bat, buoc) => { if (!con(id)) { PLAY[id](); bat(); } for (let i = 0; con(id) && i < 200; i++) buoc(w.live[id]); return true; };
+  const CHOI = {
+    taixiu() { PLAY.taixiu(); bam(chon(['tai', 'xiu'])); },
+    baucua() { bets = { [chon(Object.keys(BC))]: stake }; PLAY.baucua(); bam('shake'); bets = {}; },
+    xocdia() { xdBets = { [chon(Object.keys(XD))]: stake }; PLAY.xocdia(); bam('shake'); xdBets = {}; },
+    poker() { PLAY.poker(); bam('deal'); }, ruong() { PLAY.ruong(); bam('act'); }, thabi() { tbLv = chon(Object.keys(TB)); PLAY.thabi(); bam('act'); onLeave = null; },
+    caothap: () => mo('caothap', () => bam('start'), g => { PLAY.caothap(); if (g.n) return bam('take'); bam(g.c[0] <= 8 ? 'hi' : 'lo'); }),
+    hainhip: () => mo('hainhip', () => bam('tai'), () => { PLAY.hainhip(); bam('open2'); }),
+    thuyen: () => mo('thuyen', () => { tvLv = chon(Object.keys(TV)); PLAY.thuyen(); bam('sail'); }, g => { PLAY.thuyen(); bam(g.n >= 2 ? 'take' : 'next'); }),
+    xidach: () => mo('xidach', () => bam('deal'), g => { PLAY.xidach(); bam(score(g.me) < 16 ? 'hit' : 'stand'); }),
+    dieu() { const t = Date.now(); if (!con('dieu')) dvStart(stake, chon([150, 200, 300, 500]), t); const g = w.live.dieu; dvEnd(g, dvResolve(g, g.t0 + 1e7)); },
+    khobau: () => mo('khobau', () => kbStart(stake, chon(KB_TRAPS)), g => g.open.length >= 2 ? kbCash() : kbOpen(chon(Array.from({ length: 25 }, (_, i) => i).filter(i => !g.open.includes(i))))),
+    roulette() { bnBets.roulette = { [chon(['n' + rnd(37), ...Object.keys(BN_OUT)])]: stake }; bnRound('roulette'); },
+    baccarat() { bnBets.baccarat = { [chon(['p', 'b', 't'])]: stake }; bnRound('baccarat'); }, longho() { bnBets.longho = { [chon(['d', 't', 'h'])]: stake }; bnRound('longho'); },
+    sicbo() { sbBets = { [chon(Object.keys(SB))]: stake }; sbPlay(); sbBets = {}; }, keno() { knPicks = knDraw(rnd(10) + 1); knPlay(); },
+    luoi: () => ban('luoi'), longcung: () => ban('longcung'),
+    tienlen() { if (!con('tienlen')) { if (!pay(stake)) return; w.live.tienlen = tlNew(stake, null, deck().map(tlCode)); } const g = w.live.tienlen; for (let i = 0; !g.done && i < 1000; i++) tlApply(g, g.turn, tlBot(tlView(g, g.turn))); tlSettle(g); },
+    phom() { if (!con('phom')) { if (!pay(stake)) return; w.live.phom = pmDeal(stake); } const g = w.live.phom; for (let i = 0; !g.done && i < 1000; i++) pmBotStep(g); if (g.done && !g.paid) { g.paid = true; settle('phom', g.bet, g.winner === 0 ? pmPrize(g.bet) : 0); } },
+  };
+  // Ban ca: mot me 10 vien, vien nao cung trung mot con
+  function ban(id) { luVg = id; const muc = LU_BETS.filter(b => b <= stake).at(-1) || 1; for (let i = 0; i < 10; i++) { if (!luShoot(muc)) break; luHit(muc, chon(LU_FISH)); } luHaul(); luVg = 'luoi'; }
+  const quay = (id, van) => { const x = van(stake); if (!pay(stake)) return; settle(id, stake, x.total); };
+  for (const id in SL_GAME) CHOI[id] = () => quay(id, SL_GAME[id].round);
+  for (const id in QY) CHOI[id] = () => quay(id, QY[id].round);
+  return {
+    CHOI,
+    // Choi toi da n van cho mot vi; tra lai vi moi
+    luot(vi, tro, n) {
+      w = JSON.parse(vi); w.calm = true;
+      for (let i = 0; i < n; i++) { const muc = [10, 10, 10, 50, 50, 100].filter(m => m * 20 <= w.chip), id = tro[rnd(tro.length)]; stake = muc.length ? muc[rnd(muc.length)] : 10; if (w.chip < 10) break; CHOI[id](); }
+      return JSON.stringify(w);
+    },
+    // Do thu: choi den khi du van hoac het gio. dat la tong chip dat, tra la tong nhan
+    thu(id, muc, van, ms) {
+      TILE.ap({ [id]: muc }, id); w = { chip: 1e14, live: {}, log: [], prog: {}, played: 0, calm: true }; stake = 100;
+      const het = performance.now() + ms; let n = 0, tb = 0, m2 = 0, truoc = [0, 0];
+      while (n < van && (n % 64 || performance.now() < het)) { CHOI[id](); const s = w.so[id], x = (s[1] - truoc[1]) / (s[0] - truoc[0]); truoc = [s[0], s[1]]; n++; const d = x - tb; tb += d / n; m2 += d * (x - tb); }
+      return { van: n, dat: truoc[0], tra: truoc[1], ti: truoc[1] / truoc[0], sai: 1.96 * Math.sqrt(m2 / Math.max(1, n - 1) / n) };
+    },
+    xem(id, muc) { TILE.ap({ [id]: muc }, id); return TILE.TRO[id].cua(); },
+  };
+})();`;
+
+const VIEC = {
+  bang: (run, { tile }) => run(`TILE.ap({}); TILE.ap(${JSON.stringify(tile)}); JSON.stringify({ bang: TILE.bang(), khong: TILE.KHONG, buoc: Object.keys(TILE.TRO).filter(k => TILE.TRO[k].buoc) })`),
+  xem: (run, { id, muc, van, ms }) => run(`JSON.stringify({ cua: MAY.xem(${JSON.stringify(id)}, ${muc ?? 'undefined'}), thu: MAY.thu(${JSON.stringify(id)}, ${muc ?? 'undefined'}, ${van}, ${ms}) })`),
+  choi: (run, { tile, tro, ds, n }) => { run(`TILE.ap(${JSON.stringify(tile)})`); return JSON.stringify(ds.map(([pid, ver, w]) => [pid, ver, run(`MAY.luot(${JSON.stringify(w)}, ${JSON.stringify(tro)}, ${n})`)])); },
+};
+
+if (!isMainThread && parentPort) {
+  const hop = {}; // hop choi va hop do thu tach nhau, khong lan muc cua nhau
+  parentPort.on('message', ({ so, viec, ts }) => {
+    try { const k = viec === 'choi' ? 'choi' : 'thu'; parentPort.postMessage({ so, kq: VIEC[viec](hop[k] ||= nap(), ts) }); }
+    catch (e) { parentPort.postMessage({ so, loi: String(e.stack || e) }); }
+  });
+}
+// Phia may chu: goi(viec, tham so) -> Promise. Luong phu chi mo khi can, hong thi mo lai o lan goi sau
+function moLuong() {
+  let l = null, so = 0; const cho = new Map();
+  const hong = e => { for (const [, x] of cho) x[1](e); cho.clear(); l = null; };
+  return {
+    goi: (viec, ts) => new Promise((ok, loi) => {
+      if (!l) { const m = l = new Worker(__filename); m.unref(); m.on('message', r => { const x = cho.get(r.so); cho.delete(r.so); r.loi ? x?.[1](new Error(r.loi)) : x?.[0](JSON.parse(r.kq)); if (!cho.size) m.unref(); }); m.on('error', hong); m.on('exit', () => { if (l === m) hong(new Error('Luồng phụ đã dừng')); }); }
+      l.ref(); cho.set(++so, [ok, loi]); l.postMessage({ so, viec, ts });
+    }),
+    dong: async () => { const m = l; l = null; hong(new Error('Máy chủ đang tắt')); await m?.terminate(); },
+  };
+}
+module.exports = { nap, moLuong };

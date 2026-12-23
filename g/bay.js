@@ -4,7 +4,7 @@ const dvFmt = m => (m / 100).toFixed(2) + 'x';
 // ===================== Dieu Gap Gio =====================
 const DV_N = 2 ** 30, DV_K = 8e-5, DV_MIN = 101, DV_MAX = 100000;
 // Diem dut C (phan tram): P(C >= m) = 96/m voi moi m tu 101 toi DV_MAX. C = 100 la dut ngay
-const dvPoint = u => Math.max(100, Math.min(DV_MAX, Math.floor(96 * DV_N / u)));
+const dvPoint = u => Math.max(100, Math.min(DV_MAX, Math.floor((window.tile?.('dieu') ?? 96) * DV_N / u)));
 const dvMul = ms => Math.min(DV_MAX, Math.floor(100 * Math.exp(DV_K * Math.max(0, ms)) + 1e-9));
 // null = con bay. Con thu duoc khi he so <= C, vuot C la day da dut
 function dvResolve(g, now) {
@@ -33,7 +33,7 @@ function dvEnd(g, res) {
 function dvStart(bet, auto, now = Date.now()) {
   if (w.live.dieu && !w.live.dieu.done) return false;
   if (!pay(bet)) return false;
-  w.live.dieu = { bet, auto, c: dvPoint(rnd(DV_N) + 1), t0: now }; save();
+  w.live.dieu = { bet, auto, c: dvPoint(rnd(DV_N) + 1), t0: now, ...window.tileMoi?.('dieu') }; save();
   return true;
 }
 // Bam Thu day. Tra ve true neu van vua ket thuc (thang hoac da dut tu truoc)
@@ -262,7 +262,7 @@ PLAY.dieu = (msg = '') => {
 const KB_TRAPS = [1, 3, 5, 10];
 const kbC = (n, k) => { let r = 1; for (let i = 1; i <= k; i++) r = r * (n - k + i) / i; return Math.round(r); };
 // He so sau k o: 0.96 / P(song k o) = 0.96 * C(25,n) / C(25-k,n), lam tron xuong 2 so le
-const kbMul = (n, k) => k ? Math.floor(96 * kbC(25, n) / kbC(25 - k, n)) : 100;
+const kbMul = (n, k) => k ? Math.floor((window.tile?.('khobau') ?? 96) * kbC(25, n) / kbC(25 - k, n)) : 100;
 let kbN = 3;
 const kbPot = g => Math.floor(g.bet * kbMul(g.n, g.open.length) / 100);
 function kbStart(bet, n) {
@@ -270,7 +270,7 @@ function kbStart(bet, n) {
   if (!pay(bet)) return false;
   const all = Array.from({ length: 25 }, (_, i) => i);
   for (let i = 0; i < n; i++) { const j = i + rnd(25 - i); [all[i], all[j]] = [all[j], all[i]]; }
-  w.live.khobau = { bet, n, traps: all.slice(0, n), open: [] }; save();
+  w.live.khobau = { bet, n, traps: all.slice(0, n), open: [], ...window.tileMoi?.('khobau') }; save();
   return true;
 }
 function kbEnd(g, back) {

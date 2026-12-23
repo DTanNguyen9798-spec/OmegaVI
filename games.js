@@ -13,6 +13,8 @@ function settle(id, bet, back) {
   w.log = [[id, back - bet], ...w.log].slice(0, 20);
   save();
 }
+// Chip le chi co khi quan tri doi ti le (g/tile.js): lam tron len voi co hoi dung bang phan le, nen ti le tra khong lech
+const tron = x => { const n = Math.round(x); return Math.abs(x - n) < 1e-6 ? n : Math.floor(x) + (crypto.getRandomValues(new Uint32Array(1))[0] / 2 ** 32 < x - Math.floor(x)); };
 const outcome = net => net > 0 ? `Thắng ${fmt(net)} chip` : net < 0 ? `Thua ${fmt(-net)} chip` : 'Huề vốn';
 const onStake = redraw => document.querySelectorAll('[data-stake]').forEach(b => b.onclick = () => { stake = +b.dataset.stake; redraw(); });
 
@@ -189,21 +191,23 @@ PLAY.taixiu = (dice = [1, 2, 3], msg = 'Chọn Tài hoặc Xỉu', kq = null) =>
   const roll = tai => {
     if (!pay(stake)) return PLAY.taixiu(dice, need);
     const d = [1, 2, 3].map(() => rnd(6) + 1), sum = d[0] + d[1] + d[2];
-    const triple = d[0] === d[1] && d[1] === d[2], win = !triple && (sum >= 11) === tai;
-    settle('taixiu', stake, win ? stake * 2 : 0);
-    PLAY.taixiu(d, `${sum} điểm, ${triple ? 'bộ ba' : sum >= 11 ? 'Tài' : 'Xỉu'}. ${outcome(win ? stake : -stake)}`, { tai, bet: stake, thang: win });
-    reveal(1650, 'roll', win ? stake : -stake, stake);
+    const triple = d[0] === d[1] && d[1] === d[2], win = !triple && (sum >= 11) === tai,
+      back = win ? tron(stake * (window.tile?.('taixiu') ?? 2)) : 0;
+    settle('taixiu', stake, back);
+    PLAY.taixiu(d, `${sum} điểm, ${triple ? 'bộ ba' : sum >= 11 ? 'Tài' : 'Xỉu'}. ${outcome(back - stake)}`, { tai, bet: stake, thang: win });
+    reveal(1650, 'roll', back - stake, stake);
     datChip($(tai ? 'txt' : 'txx'));
   };
   $('tai').onclick = () => roll(true); $('xiu').onclick = () => roll(false);
 };
 
 let bets = {};
+const bcHe = n => window.tile?.('baucua')?.[n] ?? n + 1; // ra n con thi nhan lai may lan
 // cu: chip da dat o van vua xong, hien trong luc lac roi doi thanh so chip tra ve
 PLAY.baucua = (res = ['bau', 'cua', 'ca'], msg = 'Chạm vào con vật để đặt', out = [], cu = {}) => {
   const total = Object.values(bets).reduce((a, b) => a + b, 0);
   const so = k => out.filter(x => x === k).length;
-  const nho = k => cu[k] ? `<small class="luc">${fmt(cu[k])}</small><small class="tra" ${so(k) ? 'data-coc' : ''}>${so(k) ? '+' + fmt(cu[k] * (so(k) + 1)) : ''}</small>` : `<small>${bets[k] ? fmt(bets[k]) : ''}</small>`;
+  const nho = k => cu[k] ? `<small class="luc">${fmt(cu[k])}</small><small class="tra" ${so(k) ? 'data-coc' : ''}>${so(k) ? '+' + fmt(+(cu[k] * bcHe(so(k))).toFixed(2)) : ''}</small>` : `<small>${bets[k] ? fmt(bets[k]) : ''}</small>`;
   $('body').innerHTML = `<h2>Bầu Cua</h2>${balance()}<div class="table xx">${res.map(bcCube).join('')}<i class="batup" aria-hidden="true"></i></div><p class="msg">${msg}</p>
     <div class="bc">${Object.keys(BC).map(k => `<button data-bc="${k}" class="${bets[k] ? 'on' : ''} ${out.includes(k) ? 'hit' : ''}">${bcIcon(k)}${BC[k][0]}${nho(k)}</button>`).join('')}</div>${chipsRow()}
     <div class="acts"><button class="go" id="shake" ${total ? '' : 'disabled'}>Lắc (${fmt(total)})</button><button class="go alt" id="clear" ${total ? '' : 'disabled'}>Xóa đặt</button></div><p class="rule">Ra 1, 2, 3 con thì ăn 1, 2, 3 lần tiền đặt.</p>`;
@@ -218,7 +222,7 @@ PLAY.baucua = (res = ['bau', 'cua', 'ca'], msg = 'Chạm vào con vật để đ
   $('shake').onclick = () => {
     if (!pay(total)) return PLAY.baucua(res, need);
     const keys = Object.keys(BC), r = [1, 2, 3].map(() => keys[rnd(6)]), dat = bets;
-    const back = Object.entries(bets).reduce((s, [k, v]) => { const n = r.filter(x => x === k).length; return s + (n ? v * (n + 1) : 0); }, 0);
+    const back = Object.entries(bets).reduce((s, [k, v]) => { const n = r.filter(x => x === k).length; return s + (n ? tron(v * bcHe(n)) : 0); }, 0);
     bets = {}; settle('baucua', total, back);
     PLAY.baucua(r, `${r.map(k => BC[k][0]).join(', ')}. ${outcome(back - total)}`, r, dat);
     $('dlg').scrollTop = 0;
@@ -294,7 +298,7 @@ let ctCu = null; // la truoc, chi de ve
 PLAY.caothap = (msg = '', kq = '') => {
   const g = w.live.caothap, on = g && !g.done;
   // He so moi buoc = 0.96 / xac suat trung
-  const mul = n => n ? Math.max(1.01, .96 * 13 / n) : 0, up = on ? 14 - g.c[0] : 0, down = on ? g.c[0] - 2 : 0;
+  const mul = n => n ? Math.max(1.01, (window.tile?.('caothap') ?? .96) * 13 / n) : 0, up = on ? 14 - g.c[0] : 0, down = on ? g.c[0] - 2 : 0;
   $('body').innerHTML = `<h2>Cao Thấp</h2>${balance()}<div class="table ct ${kq}">${g && ctCu ? laLat(ctCu, 'cu') : '<span class="la cu trong"></span>'}${laLat(g ? g.c : null, 'moi')}${hopBai}${on || kq === 'lay' ? `<span class="coc chong" data-coc>${`<img src="${chipAnh(g.bet)}" alt="">`.repeat(Math.min(9, g.n + 1))}<b>${fmt(Math.floor(g.pot))}</b></span>` : ''}</div><p class="msg">${msg || (on ? `Đang giữ ${fmt(Math.floor(g.pot))} chip` : 'Chọn mức rồi lật lá đầu')}</p>
     ${on ? `<div class="acts"><button class="go" id="hi" ${up ? '' : 'disabled'}>Cao hơn x${mul(up).toFixed(2)}</button><button class="go alt" id="lo" ${down ? '' : 'disabled'}>Thấp hơn x${mul(down).toFixed(2)}</button><button class="go" id="take" ${g.n ? '' : 'disabled'}>Dừng, lấy ${fmt(Math.floor(g.pot))}</button></div>` : chipsRow() + '<button class="go" id="start">Lật bài</button>'}
     <p class="rule">Đoán lá sau cao hay thấp hơn. Bằng nhau tính là thua. A lớn nhất, 2 nhỏ nhất.</p>`;
@@ -311,6 +315,6 @@ PLAY.caothap = (msg = '', kq = '') => {
     $('take').onclick = () => { const back = Math.floor(g.pot); g.done = true; settle('caothap', g.bet, back); PLAY.caothap(outcome(back - g.bet), 'lay'); celebrate(back - g.bet, g.bet); };
   } else $('start').onclick = () => {
     if (!pay(stake)) return PLAY.caothap(need);
-    w.live.caothap = { bet: stake, pot: stake, n: 0, c: draw() }; ctCu = null; save(); PLAY.caothap('', 'mo'); lat(760);
+    w.live.caothap = { bet: stake, pot: stake, n: 0, c: draw(), ...window.tileMoi?.('caothap') }; ctCu = null; save(); PLAY.caothap('', 'mo'); lat(760);
   };
 };
