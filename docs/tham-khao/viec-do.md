@@ -9,7 +9,7 @@
 - Điện thoại thấp còn phải cuộn: Sicbo 360x640 (164-193 px) và 844x390, Hai Nhịp 360x640 (105-162 px). CSS thu nhỏ chip Hai Nhịp (<=380 px) chưa chụp, chưa chạy test.
 - Sicbo chưa thử gộp với claude/may-chu-giu-chip; gộp nhánh đó có xung đột mini.js (giữ pkCuon, pkMung).
 - Mini Poker: quạt bài mừng có thể lộ bài ván mới (khe 20 ms, g/poker.js:44-46).
-- claude/may-chu-giu-chip: lô 4 (1d9474c) CHƯA review. PUT /api/save chưa khóa.
+- claude/may-chu-giu-chip: lô 4 đã review (ceda544), chưa merge. PUT /api/save chưa khóa.
 
 ## Còn
 - Xóc Đĩa: Cược lại, Gấp đôi. Tài Xỉu đợt B. Bầu Cua lịch sử, nặn. Ô sảnh mới các trò.
