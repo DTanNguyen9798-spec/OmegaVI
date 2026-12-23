@@ -869,6 +869,9 @@ trúng # x#|hit # x#
 Chỉ được chọn tối đa # số|You can pick up to # numbers
 Bóng đang quay...|Drawing balls...
 Đang trúng #|# hits so far
+Bảy Phong|Bay Phong
+Út Diễm|Ut Diem
+Năm Khôi|Nam Khoi
 Tứ quý heo|Four twos
 Tứ quý heo!|Four twos!
 Sáu đôi|Six pairs
@@ -931,10 +934,10 @@ const EN_MAU = [
   [/^Tới lượt (.+)$/, (_, a) => `${enDich(a)}'s turn`],
   [/^Không chặn được (.+)$/, (_, a) => `This does not beat ${enBai(a)}`],
   [/^Đánh (.+)$/, (_, a) => `Play ${enBai(a)}`],
-  [/^(Bạn|Mèo Mun|Bác Cú|Khỉ Tếu|Khỉ Tí|Cáo Lém)( |: )((?:(?!\. ).)+)$/, (_, ai, noi, v) => {
+  [/^(Bạn|Mèo Mun|Bác Cú|Khỉ Tếu|Khỉ Tí|Cáo Lém|Bảy Phong|Út Diễm|Năm Khôi)( |: )((?:(?!\. ).)+)$/, (_, ai, noi, v) => {
     const ban = ai === 'Bạn', t = enDich(ai), s = ban ? '' : 's';
-    if (noi === ': ') return `${t}: ${enMap.get(v) || enBai(v)}`;
-    if (/^bỏ lượt/.test(v)) return `${t} pass${ban ? '' : 'es'}`;
+    if (noi === ': ') { const x = enTra(v) ?? enBai(v); return DAU.test(x) ? null : `${t}: ${x}`; } // null: enDich tach o dau ': ' va dich tung ve
+    if (/^bỏ lượt/.test(v)) return `${t} pass${ban ? '' : 'es'}${v.endsWith('.') ? '.' : ''}`;
     if (/^bốc nọc/.test(v)) return `${t} draw${s}`;
     if (/^đang tính/.test(v)) return `${t} ${ban ? 'are' : 'is'} thinking…`;
     if (/^về nhất/.test(v)) return `${t} ${ban ? 'come' : 'comes'} first${v.endsWith('.') ? '.' : ''}`;

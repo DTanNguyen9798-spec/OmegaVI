@@ -164,7 +164,9 @@ function openDb(dir, laDev = false) {
     CREATE TRIGGER IF NOT EXISTS audit_upd BEFORE UPDATE ON audit BEGIN SELECT RAISE(ABORT, 'nhat ky chi them'); END;
     CREATE TRIGGER IF NOT EXISTS audit_del BEFORE DELETE ON audit BEGIN SELECT RAISE(ABORT, 'nhat ky chi them'); END;`);
   const cache = new Map();
-  const q = sql => { let s = cache.get(sql); if (!s) cache.set(sql, s = db.prepare(sql)); return s; };
+  // So tong co the vuot 2^53 (vi do nguoi choi khai): doc kieu BigInt roi doi ve Number (lam tron) thay vi nem loi lam sap trang quan tri
+  const doi = r => { if (r) for (const k in r) if (typeof r[k] === 'bigint') r[k] = Number(r[k]); return r; };
+  const q = sql => { let s = cache.get(sql); if (!s) { const g = db.prepare(sql); g.setReadBigInts(true); cache.set(sql, s = { get: (...a) => doi(g.get(...a)), all: (...a) => g.all(...a).map(doi), run: (...a) => doi(g.run(...a)) }); } return s; };
   const tx = fn => { db.exec('BEGIN IMMEDIATE'); try { const r = fn(); db.exec('COMMIT'); return r; } catch (e) { db.exec('ROLLBACK'); throw e; } };
   if (!q('SELECT 1 FROM config').get()) {
     // Ma trong config.js ai cung doc duoc, nen may chu tu sinh ma khac; xem ma trong trang quan tri

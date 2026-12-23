@@ -51,17 +51,24 @@ const DEV_KICHBAN = (() => {
       bondo: hu('Bốn đỏ', 'Cửa 4 đỏ x15, cửa Chẵn cũng thắng', () => ({ q: lap(4, 1) })),
       bontrang: hu('Bốn trắng', 'Cửa 4 trắng x15, cửa Chẵn cũng thắng', () => ({ q: lap(4, 0) })),
       bado: kb('3 đỏ 1 trắng', 'Cửa 3 đỏ x3,8, cửa Lẻ cũng thắng', () => ({ q: [1, 1, 1, 0] })),
+      suyt: kb('Suýt: bốn đồng thiếu một', 'Ra 3 đỏ 1 trắng (đặt 4 trắng nhiều hơn 4 đỏ thì ra 3 trắng 1 đỏ): cửa bốn cùng màu thua, cửa khác trúng vẫn trả theo bảng', () => ({ q: (xdBets.trang4 || 0) > (xdBets.do4 || 0) ? [0, 0, 0, 1] : [1, 1, 1, 0] })),
     },
     tienlen: {
       toitrang: kb('Tới trắng sảnh rồng', 'Bạn có đủ 3 tới A, thắng ngay', () => ({ bai: bo([3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 2].map((r, i) => [r, i % 4])), truoc: 0 })),
       tuquyheo: kb('Tới trắng tứ quý heo', 'Bạn có bốn con 2, thắng ngay', () => ({ bai: bo([0, 1, 2, 3].map(s => [2, s])) })),
       chatheo: kb('Chặt heo', 'Máy đánh heo ngay trước lượt đầu của bạn, bạn có tứ quý để chặt', () => ({ bai: DEV_CHATHEO.map(tlPair), truoc: 1 })),
+      suyt: kb('Suýt: tới trắng thiếu lá A', 'Bạn có đủ từ 3 tới K, thiếu A mới thành sảnh rồng. Bảy Phong có bốn con 2 và tới trắng', () => ({ bai: bo([...[3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13].map((r, i) => [r, i % 4]), [3, 1], [4, 2], ...[0, 1, 2, 3].map(s => [2, s])]) })),
     },
     phom: {
       u: kb('Ù ngay', 'Bạn đi đầu với ba phỏm và một lá lẻ, ù khi vừa chia', () => ({ bai: bo([], [[3, 0], [3, 1], [3, 2], [9, 0], [9, 1], [9, 3], [5, 3], [6, 3], [7, 3], [13, 0]]), truoc: 0 })),
       mayu: kb('Máy ù ngay', 'Mèo Mun đi đầu và ù khi vừa chia, bạn thua', () => {
         const u = [[4, 0], [4, 1], [4, 2], [10, 0], [10, 1], [10, 3], [6, 2], [7, 2], [8, 2], [13, 0]], b = tru(deck(), u);
         return { bai: [...b.slice(9), ...u, ...b.slice(0, 9)], truoc: 1 };
+      }),
+      suyt: kb('Suýt: ù thiếu một lá', 'Bạn có hai phỏm và đôi J, thêm một lá J là ù. Mèo Mun đi đầu và ù trước', () => {
+        const u = [[4, 0], [4, 1], [4, 2], [10, 0], [10, 1], [10, 3], [6, 2], [7, 2], [8, 2], [13, 0]];
+        const ban = [[3, 0], [3, 1], [3, 3], [9, 0], [9, 1], [9, 3], [11, 0], [11, 1], [5, 3]];
+        return { bai: [...tru(deck(), [...u, ...ban]), ...u, ...ban], truoc: 1 };
       }),
     },
     poker: {
@@ -107,6 +114,7 @@ const DEV_KICHBAN = (() => {
     luoi: {
       batca: hu('Viên kế bắt được cá', 'Viên bắn sau khi sắp chắc chắn bắt được con cá đầu tiên nó trúng. Viên hoàn chip thì tính viên sau', () => ({ q: [0] })),
       truot: kb('Viên kế trượt', 'Viên bắn sau khi sắp trúng cá nhưng không bắt được', () => ({ q: [n => n - 1] })),
+      suyt: kb('Suýt: cá thoát sát nút', 'Viên bắn sau khi sắp trúng cá, số rút hụt đúng một nấc nên cá thoát. Hình và tiếng như một lần trượt', () => ({ q: [n => Math.min(n - 1, Math.ceil(luTile()))] })),
     },
     dieu: {
       dutngay: kb('Đứt ngay', 'Dây đứt ở 1.00x', () => ({ q: [DV_N - 1] })),
@@ -139,6 +147,8 @@ const DEV_KICHBAN = (() => {
     khobau: {
       hangdau: hu('Bẫy ở các ô đầu', 'Bẫy nằm từ ô đầu hàng 1 trở đi, lật từ ô cuối lên thì an toàn tới hết', () => ({ q: lap(kbN, 0) })),
       giua: kb('Bẫy ở ô giữa', 'Ô hàng 3 cột 3 chắc chắn là bẫy', () => ({ q: [12, ...lap(kbN - 1, 0)] })),
+      // Bay nam o kbN o lien truoc o cuoi: lat theo thu tu thi chet khi chi con mot o ngoc chua mo
+      suyt: kb('Suýt: bẫy sát đích', 'Lật lần lượt từ ô đầu: trúng bẫy khi chỉ còn một viên ngọc là mở hết đảo', () => ({ q: lap(kbN, 24 - kbN) })),
     },
     roulette: {
       so0: kb('Số 0', 'Ra 0: mọi cửa ngoài đều thua', () => ({ q: [BN_WHEEL.indexOf(0)] })),

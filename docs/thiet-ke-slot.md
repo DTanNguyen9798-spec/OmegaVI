@@ -12,7 +12,7 @@ Tỉ lệ dưới đây là của bản thiết kế, đã kiểm bằng script 
 
 Ba cột cuối đo từ 20 triệu ván mô phỏng, đơn vị độ lệch là số lần mức đặt.
 
-**Đơn vị trả:** mọi số trong bảng thưởng tính theo `u = mức đặt / 10`. Mức đặt 10 · 50 · 100 · 500 nên tiền luôn là số nguyên. Trọng số là số phần trong túi bốc của một ô: xác suất = trọng số / tổng túi.
+**Đơn vị trả:** mọi số trong bảng thưởng tính theo `u = mức đặt / 10`. Người chơi chọn chip sẵn (10 · 50 · 100 · 500) hoặc tự đặt số nguyên bất kỳ từ 10. Mức chia hết cho 10 thì tiền luôn nguyên; mức khác thì tổng tiền cả ván được làm tròn một lần (`tronBuoc`, cơ hội đúng bằng phần lẻ) nên tỉ lệ trả không đổi. Trọng số là số phần trong túi bốc của một ô: xác suất = trọng số / tổng túi.
 
 ## 1. Thị Trấn Bụi Đỏ (`caoboi`)
 
