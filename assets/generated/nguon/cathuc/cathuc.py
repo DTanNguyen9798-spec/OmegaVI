@@ -159,7 +159,7 @@ def luaa(ten,pts,w,m,det=.42,ran=4,xoay=(0,0,1),N=40,mui=.03):  # lon bom chay n
         t=i/43; tg=P[min(i+1,43)]-P[max(i-1,0)]; tg/=np.linalg.norm(tg)+1e-9; a=np.cross(tg,np.array(xoay,float)); a/=np.linalg.norm(a)+1e-9; b=np.cross(a,tg); r=w*(mui+(1-t)**.75*(1-math.exp(-t*9)*.35))*(1+.25*math.sin(math.pi*min(1,t*1.4)))
         for j in range(N): q=2*math.pi*j/N; g=1-.27*(1-abs(math.sin(q*ran/2+t*1.5)))**2.2; V.append(p+a*math.cos(q)*r*g+b*math.sin(q)*r*det*g); uv.append((t,j/N))
     return luoi2(ten,V,uv,44,N,m,True)
-RM=[(.006,.13,.115),(.03,.16,.06),(.95,.028,.012),(1,.33,.02)]  # da, anh vay, bom trong, bom giua
+RM=[(.006,.13,.115),(.03,.16,.06),(.95,.028,.012),(1,.33,.02),VANG]  # da, anh vay, bom trong, bom giua
 def c_rong():
     class T:  # chuyen (x,y,z) cu -> luoi (y,x,z)
         def __getattr__(s,k):
@@ -184,11 +184,11 @@ def c_rong():
         y,x,z=P[:,0],P[:,1],P[:,2]; q=np.arctan2(z-.1,np.abs(x)+.02)/np.pi*2; h,_=mau_vay(y*-1,q*1.5,8.5,2.6); da=mem(va,.0,.06)*mem(y,-.75,-.45); r=.03*h*da; nh=np.sin(x*61+np.sin(y*30))*np.sin(y*57)*np.sin(z*63); r+=.006*nh*mem(va,.0,.05)*(1-mem(y,-.75,-.45)); go=np.sin(y*70+x*25+z*40)*np.sin(z*30+x*50); return r+.0028*go*(1-mem(va,.0,.03))
     def mau(P,n,va):
         y,x,z=P[:,0],P[:,1],P[:,2]; q=np.arctan2(z-.1,np.abs(x)+.02)/np.pi*2; h,rn=mau_vay(y*-1,q*1.5,8.5,2.6); v=mem(va,.045,.005)[:,None]; k=(mem(h,.45,.9)*mem(y,-.75,-.45))[:,None]
-        c=np.array(RM[0])*(1+.9*k)+np.array(RM[1])*k*rn[:,None]; c=c+np.array([.25,.13,.02])*mem(z,.42,.62)[:,None]*.35; tr=((n[:,2]<.3)&(z<.02)&(np.abs(x)<.26)&(y<-.1)&(va>.03)); c=np.where(tr[:,None],np.array([.10,.002,.004]),c); c=c*(1-v)+np.array(VANG)*v; return np.concatenate([c,np.maximum(v[:,0],.75*(~tr))[:,None]],1)
+        c=np.array(RM[0])*(1+.9*k)+np.array(RM[1])*k*rn[:,None]; c=c+np.array([.25,.13,.02])*mem(z,.42,.62)[:,None]*.35; tr=((n[:,2]<.3)&(z<.02)&(np.abs(x)<.26)&(y<-.1)&(va>.03)); c=np.where(tr[:,None],np.array([.10,.002,.004]),c); c=c*(1-v)+np.array(RM[4])*v; return np.concatenate([c,np.maximum(v[:,0],.75*(~tr))[:,None]],1)
     def ra(G_,ten,m,ch,ma):
         o=G_.luoi(ten,m,ch,ma); co=toa(o); o.data.vertices.foreach_set('co',co[:,[1,0,2]].ravel()); bm=bmesh.new(); bm.from_mesh(o.data); bmesh.ops.reverse_faces(bm,faces=bm.faces); bm.to_mesh(o.data); smooth(o); return o
     da=vl('darong',rough=.24,sau=.13,mu=1.9,gi=(.006,.004,.006),canh_=.45,thuoc=True); ra(G2,'rong',da,cham,mau)
-    vg=vl('vangr',VANG,rough=.2,sau=.1,mu=1.9,gi=(.09,.018,.003),canh_=.55); do=vl('doson',RM[2],.55,.24,sau=.12,mu=1.8,gi=(.05,.0,.006),canh_=.85,e=.10,coat=.4); cam_=vl('cam',RM[3],.7,.22,sau=.12,mu=1.8,gi=(.12,.008,.0),canh_=.85,e=.10,coat=.4)
+    vg=vl('vangr',RM[4],rough=.2,sau=.1,mu=1.9,gi=(.09,.018,.003),canh_=.55); do=vl('doson',RM[2],.55,.24,sau=.12,mu=1.8,gi=(.05,.0,.006),canh_=.85,e=.10,coat=.4); cam_=vl('cam',RM[3],.7,.22,sau=.12,mu=1.8,gi=(.12,.008,.0),canh_=.85,e=.10,coat=.4)
     ng=mat('nga',(.9,.82,.62),0,.18,Coat_Weight=1)[0]; sung=vl('sung',(.62,.36,.12),.6,.34,sau=.1,mu=2,gi=(.05,.012,.004),canh_=.8)
     ds=[]
     for s in(-1,1):
@@ -222,18 +222,19 @@ def c_rong():
 # ===== lop chuyen: dung lai hinh cua cabien/caloai theo kieu that (mat nho sau, da co vay va dom loang, mau tram, kim loai co gi) =====
 VAY_CO={'he':34,'buom':40,'xanh':44,'neon':46,'cavang':32,'koi':38,'tien':42,'tuyet':44,'cobang':46,'dailua':44,'mamlua':38,'denlong':40,'carong':22,'nghe':26,'caloc':34}
 KIM={'kiem':.55,'carong':.95,'nghe':.75,'quy':.7,'kiemvang':1,'taungam':1,'neon':.6,'xanh':.45,'cobang':.6,'tuyet':.75,'dailua':.7,'koi':.35,'cavang':.5,'tien':.4,'buom':.4,'he':.3,'cua':.4,'cuatuyet':.45,'ruapha':.5,'rua':.3,'bachtuoc':.12,'muc':.15,'muclua':.2,'mamlua':.45,'denlong':.4,'thuyquai':.45}
-SAC={'rua':(.42,(1.12,.9,.6)),'noc':(.42,(1.12,.95,.62)),'muc':(.8,(1.05,.85,.8)),'duoi':(.85,(.8,.9,1.0)),'rongthan':(.7,(.95,.85,.6)),'bachtuoc':(.9,(1.,.8,.7)),'koi':(.9,(1,.95,.9)),'haima':(.6,(1.1,.9,.6)),'ocanh':(.75,(1,.85,.7)),'carong':(1.05,(1.35,1.15,.9)),'quy':(.6,(.95,.9,.75)),'cua':(.9,(.95,.8,.7))}  # do ruc va am mau rieng tung loai
+THUB=('haicau','kylanbien','voitrang','satthu','lunggu','canhcut')  # thu bien: da tron, vay day khong tia, mat nho
+SAC={'taungam':(.75,(.95,.82,.62)),'kiemvang':(1.05,(1.45,1.25,1.0)),'thuyquai':(.8,(.9,.85,1)),'suaden':(.85,(.9,.9,1)),'ruapha':(.75,(.95,.95,1)),'haicau':(.6,(1.05,.95,.8)),'kylanbien':(.5,(.85,.85,1.0)),'voitrang':(.45,(1.05,1.05,1.05)),'satthu':(.95,(.9,.95,1.05)),'lunggu':(.95,(.95,1,1)),'canhcut':(.7,(.8,.85,.95)),'krill':(.85,(1.05,.8,.75)),'tuyet':(.85,(1,1,1.05)),'cuatuyet':(.75,(.9,1,1.1)),'rua':(.42,(1.12,.9,.6)),'noc':(.42,(1.12,.95,.62)),'muc':(.8,(1.05,.85,.8)),'duoi':(.85,(.8,.9,1.0)),'rongthan':(.7,(.95,.85,.6)),'bachtuoc':(.9,(1.,.8,.7)),'koi':(.9,(1,.95,.9)),'haima':(.6,(1.1,.9,.6)),'ocanh':(.75,(1,.85,.7)),'carong':(1.05,(1.35,1.15,.9)),'quy':(.6,(.95,.9,.75)),'cua':(.9,(.95,.8,.7))}  # do ruc va am mau rieng tung loai
 _o=dict(chat=chat,don=don,than=than,vay=vay,mat_=mat_)
 def tong(c,k=1.45,m=True):
     c=np.clip(np.asarray(c,np.float32),0,1); y=(c@np.array([.3,.59,.11],np.float32))[...,None]; sd,sm=SAC.get(TEN,(1.,(1,1,1))); c=np.clip((y+(c-y)*1.12*sd)*np.array(sm,np.float32),0,1)**k*.95
-    if m and c.shape[0]>150 and c.shape[1]>150: h,w=c.shape[:2]; n=nhieu2(w,h,60,36,21)*.55+nhieu2(w,h,190,90,22)*.45; c=c*(.62+.72*mem(n,.2,.8))[...,None]
+    if m and c.shape[0]>150 and c.shape[1]>150: h,w=c.shape[:2]; n=nhieu2(w,h,60,36,21)*.55+nhieu2(w,h,190,90,22)*.45; c=c*((.86+.24*mem(n,.2,.8)) if TEN in THUB else (.62+.72*mem(n,.2,.8)))[...,None]
     return np.clip(c,0,1)
 def that():
     km=KIM.get(TEN,.18)
     def chat2(ten,mau,cao=None,kim=None,rough=.52,metal=0,e=.26,coat=.12,bump=.6,sang=None,mo=None,vien=.72,net=True):
         if ten.startswith('mt'): return _o['chat'](ten,mau,cao,kim,rough,metal,e,coat,bump,sang,mo,vien,False)
         if sang is not None: sang=np.asarray(sang,np.float32); sang=np.clip((sang-np.median(sang))*(1.6 if TEN in('denlong','muclua','suaden','canden','thuyquai','mamlua','dailua') else .55),0,1)+.02
-        m=_o['chat'](ten,tong(mau),cao,kim,max(.2,rough*.62),max(metal,km if kim is None else 0),.025,max(coat,.3),max(bump,.9)*1.1,sang,mo,max(vien,.5),False)
+        m=_o['chat'](ten,tong(mau),cao,kim,max(.2,rough*.62),max(metal,km if kim is None else 0),.025,max(coat,.3),max(bump,.9)*(.4 if TEN in THUB else 1.1),sang,mo,max(vien,.5),False)
         nt=m.node_tree; b=next(x for x in nt.nodes if x.type=='BSDF_PRINCIPLED'); l=b.inputs['Base Color'].links[0].from_socket; ao=nt.nodes.new('ShaderNodeAmbientOcclusion'); ao.inputs['Distance'].default_value=.05; ao.samples=6; pw=nt.nodes.new('ShaderNodeMath'); pw.operation='POWER'; pw.inputs[1].default_value=1.7; nt.links.new(ao.outputs['AO'],pw.inputs[0]); mx=nt.nodes.new('ShaderNodeMix'); mx.data_type='RGBA'; mx.inputs[6].default_value=(.008,.005,.012,1); nt.links.new(pw.outputs[0],mx.inputs[0]); nt.links.new(l,mx.inputs[7]); nt.links.new(mx.outputs[2],b.inputs['Base Color']); return m
     def don2(c,**k):
         q=lin(tong(hx(c)[None,None],1.35,False)[0,0]); return vl('don'+str(rs.randint(1e6)),tuple(q),metal=max(.15,km),rough=max(.2,k.get('rough',.4)*.75),sau=.05,mu=2.0,canh_=.22,coat=.3,e=.0,da=75)
@@ -247,10 +248,12 @@ def that():
             return r
         return _o['than'](ten,P,ve2,max(W,1600) if ten=='than' else W,max(H,600) if ten=='than' else H,M,K,mu,**kw)
     def vay2(ten,goc,vien,cs,tia=12,day=.012,**k):
-        k['mau_tia']=min(.3,k.get('mau_tia',.55)); k['rang']=max(.045,k.get('rang',.05)); return _o['vay'](ten,goc,vien,cs,int(tia*1.5),day*.6,**k)
+        k['mau_tia']=min(.3,k.get('mau_tia',.55)); k['rang']=max(.045,k.get('rang',.05))
+        if TEN in THUB: k.update(mau_tia=1,rang=0); tia=1; day=.05
+        return _o['vay'](ten,goc,vien,cs,int(tia*1.5),day*.6,**k)
     def mat3(p,r,nhin,mong='#ffb020',mi=None,nghieng=.35,sup=.3,ten='m',trang='#ffffff',con=.5,rong=False):
         q=Vector(nhin).normalized(); m0=hx(mong); du=TEN in('map','kiem','nghe','carong','casau','ran','canden','thuyquai','satthu','quy','bachtuoc','muc','muclua','kiemvang','baba')
-        mat_that(Vector(p)+q*r*(.3 if du else .42),q,r*(.5 if TEN=='noc' else .62),(tuple(np.clip(m0*1.1+.12,0,1)),tuple(m0),tuple(m0*.35)) if False else (_hex(np.clip(m0*1.05+.15,0,1)),mong,_hex(m0*.3)),.34 if du else .9,.5,.5 if du else .15,vanh=don2(mi or '#20242c'))
+        mat_that(Vector(p)+q*r*(.3 if du else .62 if TEN in THUB else .42),q,r*(.5 if TEN=='noc' else .42 if TEN in THUB else .62),(tuple(np.clip(m0*1.1+.12,0,1)),tuple(m0),tuple(m0*.35)) if False else (_hex(np.clip(m0*1.05+.15,0,1)),mong,_hex(m0*.3)),.34 if du else .9,.5,.5 if du else .15,vanh=don2(mi or '#20242c'))
         if du:  # xuong may sup, lam mat du
             s=np.sign(p[1]) or -1; ong('mat',[Vector(p)+Vector((-.8*r,s*.1*r,.45*r)),Vector(p)+Vector((0,s*.5*r,.52*r)),Vector(p)+Vector((.85*r,s*.3*r,.2*r))],[r*.08,r*.24,r*.1],don2(mi or '#20242c'),12)
     globals().update(chat=chat2,don=don2,than=than2,vay=vay2,mat_=mat3,phao=lambda *a,**k:None)
@@ -266,14 +269,26 @@ def gan_dau(cat,x0,y0,k,z0,mau=None,ten=None,gac=1):  # thay dau tron cu bang da
         if o.type!='MESH': continue
         o.data.transform(o.matrix_world); o.matrix_world=Matrix(); c=toa(o); q=np.stack([x0-(c[:,1]-y0)*k,c[:,0]*k,(c[:,2]-.15)*k+z0],1).astype(np.float32); o.data.vertices.foreach_set('co',q.ravel()); o.data.update()
         if ten: o.name=ten
-def c_nghe(): F['nghe'][0](); gan_dau(.2,.12,.35,.2,.02,[(.008,.035,.22),(.02,.10,.30),(.95,.028,.012),(1,.33,.02)])
-def c_quy(): F['quy'][0](); gan_dau(.33,.36,.35,.155,.03,[(.006,.13,.09),(.05,.18,.06),(.02,.30,.16),(.75,.42,.05)],'dau')
+def c_nghe(): F['nghe'][0](); gan_dau(.2,.12,.35,.2,.02,[(.008,.035,.22),(.02,.10,.30),(.95,.028,.012),(1,.33,.02),VANG])
+def c_quy(): F['quy'][0](); gan_dau(.33,.36,.35,.155,.03,[(.006,.13,.09),(.05,.18,.06),(.02,.30,.16),(.75,.42,.05),VANG],'dau')
+def c_thuyquai():  # thuy quai vuc sau: dau quai long giap thep, khong bom khong gac, sung vuot nguoc
+    F['thuyquai'][0](); cu=set(S.objects); gan_dau(.37,.42,.35,.165,.36,[(.035,.006,.09),(.10,.02,.22),(.2,.02,.4),(.1,.3,.5),(.30,.52,.66)])
+    for o in [o for o in S.objects if o.type=='MESH' and o not in cu]:
+        if o.name.split('.')[0] in('bom','sung','rongrau'): bpy.data.objects.remove(o)
+        else: o.name='dau'
+    m=vl('sungv',(.20,.16,.24),.7,.3,sau=.05,mu=1.8,canh_=.8)
+    for s in(-1,1): luaa('dau',[(.46,s*.07,.46),(.34,s*.13,.58),(.18,s*.17,.6),(.04,s*.2,.52)],.036,m,.9,7); luaa('dau',[(.44,s*.09,.42),(.34,s*.17,.46),(.24,s*.21,.42)],.024,m,.9,6)
 def _hex(c): return '#%02x%02x%02x'%tuple(int(v*255) for v in c)
 F3=dict(com=(c_com,14,16,1,.09,420,.62,False,(.55,.85,1)),map=(c_map,14,24,1,.095,900,.75,True,(1,.72,.3)))
 AM=('map','kiemvang','taungam','carong','casau','quy','nghe')
-if TEN in F and TEN not in F3: that(); _f=F[TEN]; F3[TEN]=({'nghe':c_nghe,'quy':c_quy}.get(TEN,_f[0]),_f[1],_f[2],_f[3],_f[4],_f[5],1.08 if TEN in TREN else CAO,TEN in AM,(1,.72,.3) if TEN in AM else (.45,.8,1))
+if TEN in F and TEN not in F3: that(); _f=F[TEN]; F3[TEN]=({'nghe':c_nghe,'quy':c_quy,'thuyquai':c_thuyquai}.get(TEN,_f[0]),_f[1],_f[2],_f[3],_f[4],_f[5],1.08 if TEN in TREN else CAO,TEN in AM,(1,.72,.3) if TEN in AM else (.45,.8,1))
 if TEN in F3:
-    fn,goc,yaw,kieu,A,p0,cao,am,ven=F3[TEN]; fn(); objs=[o for o in S.objects if o.type=='MESH']; nuong(objs); g=[]
+    fn,goc,yaw,kieu,A,p0,cao,am,ven=F3[TEN];fn()
+    for m_ in bpy.data.materials:  # den va kinh sang phang: ha xuong cho con khoi
+        if m_.use_nodes and TEN in('taungam','canden'):
+            b_=next((x for x in m_.node_tree.nodes if x.type=='BSDF_PRINCIPLED'),None)
+            if b_ and b_.inputs['Emission Strength'].default_value>.8 and m_.name[:2]!='mt': b_.inputs['Emission Strength'].default_value=.35; b_.inputs['Emission Color'].default_value=(1,.42,.08,1); b_.inputs['Base Color'].default_value=(.5,.2,.03,1); b_.inputs['Roughness'].default_value=.12
+    objs=[o for o in S.objects if o.type=='MESH']; nuong(objs); g=[]
     for o in objs:
         fs=None
         if 'fs' in o.data.attributes: fs=np.empty(len(o.data.vertices),np.float32); o.data.attributes['fs'].data.foreach_get('value',fs)

@@ -1,0 +1,467 @@
+diff --git a/admin.css b/admin.css
+index c970c39..c17c934 100644
+--- a/admin.css
++++ b/admin.css
+@@ -62,3 +62,7 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--gold)}
+ .pager{margin-top:12px}
+ [hidden]{display:none!important}
+ @media(max-width:760px){body{display:block}aside{border:0;border-bottom:3px solid #ffc62e;padding:10px 12px;gap:8px}aside h1{font-size:24px}nav{flex-direction:row;flex-wrap:wrap}nav button{padding:4px 11px;font-size:15px;border-color:var(--line)}.who{flex-direction:row;align-items:center;margin:0}.who span{flex:1}main{padding:14px 12px 70px}#find{width:100%}thead{display:none}tr:has([data-l]){display:block;padding:10px 0;border-bottom:1px solid var(--line)}[data-l]{display:block;position:relative;padding:3px 12px 3px 104px;border:0;min-height:30px}[data-l]:before{content:attr(data-l);position:absolute;left:12px;color:var(--soft);font-size:14px}.long{min-width:0}}
++/* Co moi truong: luon thay o giua mep tren man hinh */
++#moi{position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:9;padding:0 14px;border-radius:0 0 12px 12px;white-space:nowrap;font-weight:800;pointer-events:none}
++#moi.live{background:#c3103f;color:#fff;border:2px solid #fff;border-top:0}
++#moi.dev{background:#ffd23e;color:#2a0a4a;border:2px dashed #c3103f;border-top:0}
+diff --git a/admin.html b/admin.html
+index fc271f4..3e02fdc 100644
+--- a/admin.html
++++ b/admin.html
+@@ -4,8 +4,9 @@
+ <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Paytone+One&display=swap" rel="stylesheet">
+ <link rel="stylesheet" href="admin.css">
+ </head><body class="out">
++<p id="moi" role="note" hidden></p>
+ <aside hidden id="side"><h1>Omega<em>VI</em></h1>
+-  <nav><button data-page="overview">Tổng quan</button><button data-page="promos">Khuyến mãi</button><button data-page="games">Trò chơi</button><button data-page="players">Người chơi</button><button data-page="audit">Nhật ký</button></nav>
++  <nav><button data-page="overview">Tổng quan</button><button data-page="promos">Khuyến mãi</button><button data-page="games">Trò chơi</button><button data-page="players">Người chơi</button><button data-page="nghi">Nghi vấn</button><button data-page="audit">Nhật ký</button></nav>
+   <div class="who"><span id="who"></span><a href="index.html">Mở sảnh</a><button id="logout">Đăng xuất</button></div></aside>
+ <main>
+   <section id="noapi" class="card gate" hidden><h1>Omega<em>VI</em></h1><h2>Chưa có máy chủ</h2><p>Trang quản trị cần máy chủ riêng của OmegaVI. Trong thư mục dự án, chạy:</p><pre>node server.js</pre><p>rồi mở <b>http://localhost:8123/admin.html</b>.</p></section>
+diff --git a/admin.js b/admin.js
+index 4800934..d77dccb 100644
+--- a/admin.js
++++ b/admin.js
+@@ -4,6 +4,9 @@ const num = n => (n || 0).toLocaleString('vi-VN');
+ const when = t => new Date(t).toLocaleString('vi-VN', { dateStyle: 'short', timeStyle: 'short' });
+ const gameName = id => GAMES.find(g => g.id === id)?.name ?? id;
+ const status = p => !p.on ? 'Đang tắt' : p.end && p.end < day() ? 'Hết hạn' : p.start && p.start > day() ? 'Chưa tới ngày' : 'Đang chạy';
++// Co moi truong do may chu gan vao trang: LIVE la nguoi choi that, DEV la du lieu thu
++const MOI = document.documentElement.dataset.moi;
++if (MOI) { $('moi').hidden = false; $('moi').className = MOI === 'DEV' ? 'dev' : 'live'; $('moi').textContent = MOI === 'DEV' ? 'DEV · dữ liệu thử' : 'LIVE · người chơi thật'; document.title = `[${MOI}] ${document.title}`; }
+ let page = 'overview', editing = null, find = '', from = 0, auditFrom = [], turn = 0;
+ 
+ async function api(path, body) {
+@@ -63,6 +66,11 @@ const pages = {
+     return `<div class="head"><h2>Người chơi</h2><form id="find"><input type="search" name="q" placeholder="Tìm theo tên" aria-label="Tìm theo tên" maxlength="40" value="${esc(find)}"><button>Tìm</button></form></div>
+       ${table(['Tên', 'Chip', 'Điểm', 'Ván', 'Lần cuối', ''], r.list.map(p => `<tr><td><b>${esc(p.name)}</b>${p.locked ? '<small class="del">Đang khóa</small>' : ''}</td><td>${num(p.chip)}</td><td>${num(p.points)}</td><td>${num(p.played)}</td><td>${when(p.seen)}</td><td><button data-player="${p.id}">Xem</button></td></tr>`), find ? 'Không thấy ai tên như vậy.' : 'Chưa có ai đăng ký.')}${pager(from > 0, r.more)}`;
+   },
++  async nghi() {
++    const r = await api('nghivan');
++    return `<div class="head"><h2>Nghi vấn</h2></div><p class="hint">Chỉ ghi nhận, không tự trừ chip hay khóa ai. Mỗi dòng gộp một loại dấu hiệu của một người trong một ngày. Ai khai ván thắng đúng luật mà không chơi thì danh sách này không thấy được.</p>
++      ${table(['Lần cuối', 'Người chơi', 'Dấu hiệu gần nhất', 'Số lần', 'Chip lệch', ''], r.list.map(v => `<tr><td class="nw">${when(v.cuoi)}</td><td><b>${esc(v.ten)}</b></td><td class="long">${esc(v.nd)}</td><td>${num(v.n)}</td><td>${num(v.chip)}</td><td><button data-player="${v.pid}">Xem</button></td></tr>`), 'Chưa có dấu hiệu nào.')}`;
++  },
+   async audit() {
+     const r = await api('audit' + (auditFrom.length ? `?before=${auditFrom.at(-1)}` : ''));
+     pages.audit.last = r.list.at(-1)?.id;
+diff --git a/dev.js b/dev.js
+index 18d4d0a..9300f1c 100644
+--- a/dev.js
++++ b/dev.js
+@@ -1,9 +1,10 @@
+ // Cong cu Dev, chi chay tren may nay: tai khoan thu, chip va diem, sap san ket qua van ke.
+ //   node dev.js          sanh + API + trang Dev tai http://localhost:8130/dev
++//   node dev.js angian   thu an gian moi tro tren may chu tam (xem dev/angian.js)
+ //   node dev.js --help   cac lenh
+ // Du lieu rieng o data/dev/ (doi bang bien DEV_DATA). server.js khong mo du lieu nay, dev.js khong mo du lieu that.
+ const fs = require('node:fs'), path = require('node:path'), vm = require('node:vm'), crypto = require('node:crypto');
+-const { create, openDb, blank, cleanName, Err, GAMES } = require('./server.js');
++const { create, openDb, docNghi, blank, cleanName, Err, GAMES } = require('./server.js');
+ const MAX = Number.MAX_SAFE_INTEGER, TOI_DA = 1e15, CAP = 100000;
+ const LOOP = ['localhost', '127.0.0.1', '[::1]'];
+ const LOAI = { chip: ['chip', 'chip'], diem: ['free', 'điểm'] }; // diem: phan diem thuong, khong dung toi diem PAID hay LOCKED
+@@ -42,6 +43,7 @@ function congCu(store) {
+ 
+   return {
+     lay,
++    nghi: () => docNghi(store),
+     tim(ten) {
+       const p = typeof ten === 'string' && q('SELECT id FROM players WHERE key = ?').get(ten.normalize('NFKC').trim().toLowerCase());
+       if (!p) throw new Err(404, `Không có tài khoản ${ten}.`);
+@@ -136,12 +138,13 @@ const TEP = { '/dev': 'dev/index.html', '/dev/': 'dev/index.html', '/dev/dev.css
+ function gan() {
+   return {
+     hosts: LOOP,
++    bu: (cu, moi) => [cu, moi].map(w => Number.isSafeInteger(w.devBu) ? w.devBu : 0).reduce((a, b) => b - a), // chip do cong cu Dev cong o sanh.js
+     file: p => Object.hasOwn(TEP, p) ? TEP[p] : null,
+     html: (f, data) => f === 'index.html' ? data.replace('</body>', '<script src="/dev/kichban.js"></script><script src="/dev/sanh.js"></script></body>') : data,
+     routes({ store, pub, playerOf, startSession }) {
+       const cc = congCu(store);
+       return {
+-        'GET /api/dev/trang': pub(0, c => ({ toi: playerOf(c)?.id ?? null, ds: cc.list(), cho: cc.cho(), so: cc.so(), kichban: KICHBAN, tro: Object.fromEntries(Object.keys(KICHBAN).map(id => [id, tenTro(id)])) })),
++        'GET /api/dev/trang': pub(0, c => ({ moiTruong: 'DEV', nghi: docNghi(store), toi: playerOf(c)?.id ?? null, ds: cc.list(), cho: cc.cho(), so: cc.so(), kichban: KICHBAN, tro: Object.fromEntries(Object.keys(KICHBAN).map(id => [id, tenTro(id)])) })),
+         'GET /api/dev/cho': pub(0, c => { const p = playerOf(c); return { cho: Object.fromEntries(cc.cho().map(x => [x.tro, x.kb])), ver: p ? `${p.id}:${p.ver}` : '' }; }),
+         'POST /api/dev/seed': pub(1024, c => cc.seed(c.body.n)),
+         'POST /api/dev/rename': pub(1024, c => cc.rename(c.body.pid, c.body.ten)),
+@@ -151,6 +154,8 @@ function gan() {
+         'POST /api/dev/clear': pub(1024, c => cc.huy(c.body.tro)),
+         'POST /api/dev/lay': pub(1024, c => cc.batDau(c.body.tro, playerOf(c)?.id ?? null)),
+         'POST /api/dev/chot': pub(1024, c => cc.ketThuc(c.body.id, c.body.bet, c.body.back)),
++        // Chay tren may chu tam voi thu muc tam, khong dung toi tai khoan thu dang co
++        'POST /api/dev/angian': pub(1024, c => { const { thu, NHOM } = require('./dev/angian.js'); if (!NHOM.includes(c.body.tro)) bad('Không có trò này.'); return thu(c.body.tro, { van: 60 }); }),
+         'POST /api/dev/login': pub(1024, c => store.tx(() => {
+           const p = cc.lay(c.body.pid);
+           if (p.locked) throw new Err(403, 'Tài khoản này đang bị khóa.');
+@@ -186,7 +191,12 @@ Sắp ván kế
+   next <trò> <kịch bản>                      Ván mới kế tiếp của trò đó ra kết quả định sẵn, rồi ngẫu nhiên lại
+   next list [trò]                            Xem các trò và kịch bản
+   next status                                Xem ván đang chờ
+-  next clear [trò]                           Hủy ván đang chờ`;
++  next clear [trò]                           Hủy ván đang chờ
++
++Thử ăn gian (trên máy chủ tạm, không đụng dữ liệu nào)
++  angian [trò|maychu] [--van <số>]           Thử mọi cách ăn gian, báo CHẶN hay LỌT, rồi đối chiếu chip qua nhiều ván
++                                             ngẫu nhiên (mặc định 200). Bỏ trống thì thử hết
++  nghivan                                    Xem danh sách nghi vấn trong dữ liệu Dev`;
+ 
+ function lenh(args, cc, in_) {
+   const [nhom, viec, ...a] = args, can = (n, cach) => { if (a.length !== n) bad(`Dùng: node dev.js ${cach}`); };
+@@ -225,11 +235,13 @@ function lenh(args, cc, in_) {
+     if (viec === 'clear') { if (a.length > 1) can(1, 'next clear [trò]'); const { n } = cc.huy(a[0]); return in_(n ? `Đã hủy ${n} ván đang chờ.` : 'Không có ván nào đang chờ.'); }
+     if (viec) { can(1, 'next <trò> <kịch bản>'); const r = cc.dat(viec, a[0]); return in_(`Ván mới kế tiếp của ${tenTro(r.tro)}: ${r.ten}. ${r.mota}.`); }
+   }
++  if (nhom === 'nghivan') { if (viec) bad('Dùng: node dev.js nghivan'); const l = cc.nghi(); return in_(l.map(v => `${new Date(v.cuoi).toLocaleString('vi-VN')}  ${v.ten}  x${v.n}  ${v.nd}`).join('\n') || 'Chưa có dấu hiệu nào.'); }
+   bad('Không có lệnh này. Xem: node dev.js --help');
+ }
+ async function main(args) {
+   if (['--help', '-h', 'help'].includes(args[0])) return console.log(GIUP);
+   hangRao();
++  if (args[0] === 'angian') return require('./dev/angian.js').lenh(args.slice(1), t => console.log(t));
+   if (args.length) {
+     const s = openDb(thuMuc(), true);
+     try { lenh(args, congCu(s), t => console.log(t)); } finally { s.db.close(); }
+@@ -237,7 +249,7 @@ async function main(args) {
+   }
+   const host = process.env.HOST || '127.0.0.1', port = Number(process.env.PORT || 8130), app = taoDev();
+   app.server.on('error', e => { console.error(e.code === 'EADDRINUSE' ? `Cổng ${port} đang có chương trình khác dùng. Đổi cổng bằng biến PORT.` : e.message); process.exit(1); });
+-  app.server.listen(port, host, () => console.log(`BẢN DEV, chỉ trên máy này\nTrang Dev: http://localhost:${port}/dev   Sảnh: http://localhost:${port}`));
++  app.server.listen(port, host, () => console.log(`[DEV] Bản DEV, chỉ trên máy này, dữ liệu thử: ${path.join(thuMuc(), 'omegavi.db')}\nTrang Dev: http://localhost:${port}/dev   Sảnh: http://localhost:${port}`));
+   for (const s of ['SIGINT', 'SIGTERM']) process.once(s, () => app.close().then(() => process.exit(0)));
+ }
+ module.exports = { taoDev, congCu, hangRao, KICHBAN };
+diff --git a/dev/sanh.js b/dev/sanh.js
+index 6639618..4bba263 100644
+--- a/dev/sanh.js
++++ b/dev/sanh.js
+@@ -20,6 +20,7 @@
+     } catch { return null; }
+   }
+   const chot = (id, bet, back) => fetch('/api/dev/chot', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id, bet, back }), keepalive: true }).catch(() => {});
++  // w.devBu: chip doi vi cong cu Dev chu khong vi van choi, de bo phat hien (soi.js) khong bao nham
+   // Lay kich ban dang cho cua tro; null thi van ngau nhien nhu thuong
+   function lay(id) {
+     const p = goi('lay', { tro: id });
+@@ -59,7 +60,7 @@
+     // Chip chot nhu that, con so van, lich su va tien do nhiem vu thi tra ve nhu cu: may chu dem plays tu hai muc dau
+     const cu = { played: w.played, log: w.log, prog: { ...w.prog } };
+     goc.settle(id, bet, back);
+-    Object.assign(w, cu); hien = { tro: id, kb: p.kb };
++    Object.assign(w, cu); w.devBu = (w.devBu || 0) + back - bet; hien = { tro: id, kb: p.kb };
+     save();
+     if (id !== 'luoi') chot(p.id, bet, back); // ban ca da ghi so theo tung vien
+   };
+@@ -114,7 +115,7 @@
+     const d = e.target.closest('button')?.dataset, id = tro();
+     if (!d || !id) return;
+     if (d.dev === 'mo') mo = !mo;
+-    else if (d.dev === 'chip') { w.chip += 1e6; goc.save(); }
++    else if (d.dev === 'chip') { w.chip += 1e6; w.devBu = (w.devBu || 0) + 1e6; goc.save(); }
+     else if (d.dev === 'lap') { if (lap[id]) delete lap[id]; else if (cho[id] || hien?.tro === id) { lap[id] = cho[id] || hien.kb; if (goi('next', { tro: id, kb: lap[id] })) cho[id] = lap[id]; } }
+     else if (d.dev === 'huy') { delete lap[id]; goi('clear', { tro: id }); delete cho[id]; mo = false; }
+     else if (d.kb && goi('next', { tro: id, kb: d.kb })) { cho[id] = d.kb; if (lap[id]) lap[id] = d.kb; mo = false; }
+diff --git a/server.js b/server.js
+index 0fbef55..aeaba05 100644
+--- a/server.js
++++ b/server.js
+@@ -4,9 +4,11 @@
+ //   node server.js --sao-luu          chep co so du lieu vao data/sao-luu/
+ // GIOI HAN: ket qua van choi tinh o trinh duyet, may chu chi luu lai. No kiem hinh dang du lieu, giu cho
+ // hai thiet bi khong ghi de nhau va khong phat trung qua, nhung KHONG chung thuc duoc so chip: ai sua
+-// yeu cau gui len van tu cho minh chip duoc. Dung coi so du o day la chong gian lan.
++// yeu cau gui len van tu cho minh chip duoc. Dung coi so du o day la chong gian lan. soi.js chi ghi lai dau hieu la.
++// Ban nay la LIVE. Ban DEV chay bang dev.js, khac co so du lieu; moi ben giu dau rieng trong tep de khong mo nham.
+ const http = require('node:http'), fs = require('node:fs'), path = require('node:path'), vm = require('node:vm'), net = require('node:net');
+ const crypto = require('node:crypto'), { promisify } = require('node:util'), { DatabaseSync } = require('node:sqlite');
++const { soi, giu } = require('./soi.js');
+ const ROOT = __dirname, scrypt = promisify(crypto.scrypt);
+ const DAY = 864e5, MAX = Number.MAX_SAFE_INTEGER; // co tro tra ca ty chip mot van
+ 
+@@ -104,15 +106,20 @@ function cleanPass(v, min = 8) {
+ const sha = s => crypto.createHash('sha256').update(s).digest('hex');
+ 
+ // ---- Co so du lieu ----
+-const DAU_DEV = 0x4f564456; // dau cua co so du lieu Dev (PRAGMA application_id), xem dev.js
++// Dau cua tung co so du lieu (PRAGMA application_id). Du lieu Live co tu truoc khi co dau thi mang so 0, mo lan dau se duoc dong dau
++const DAU_DEV = 0x4f564456, DAU_LIVE = 0x4f564c56;
+ function openDb(dir, laDev = false) {
+   fs.mkdirSync(dir, { recursive: true });
+   const db = new DatabaseSync(path.join(dir, 'omegavi.db'));
+-  // Ban thuong khong mo co so du lieu Dev, ban Dev khong mo co so du lieu thuong
+-  const coDau = db.prepare('PRAGMA application_id').get().application_id === DAU_DEV;
+-  if (coDau !== laDev) {
+-    if (coDau || db.prepare('SELECT 1 FROM sqlite_master').get()) { db.close(); throw new Err(400, coDau ? 'Đây là cơ sở dữ liệu Dev, máy chủ thường không mở. Dùng: node dev.js' : 'Cơ sở dữ liệu này không có dấu Dev, công cụ Dev không mở.'); }
+-    db.exec(`PRAGMA application_id = ${DAU_DEV}`);
++  // Ban Live khong mo co so du lieu Dev, ban Dev khong mo co so du lieu Live
++  db.exec('PRAGMA busy_timeout=5000');
++  const dau = db.prepare('PRAGMA application_id').get().application_id, can = laDev ? DAU_DEV : DAU_LIVE;
++  if (dau !== can) {
++    if (dau || (laDev && db.prepare('SELECT 1 FROM sqlite_master').get())) {
++      db.close();
++      throw new Err(400, dau === DAU_DEV ? 'Đây là cơ sở dữ liệu Dev, máy chủ thường không mở. Dùng: node dev.js' : laDev ? 'Cơ sở dữ liệu này không có dấu Dev, công cụ Dev không mở.' : 'Tệp này không phải cơ sở dữ liệu của OmegaVI.');
++    }
++    db.exec(`PRAGMA application_id = ${can}`);
+   }
+   db.exec(`PRAGMA busy_timeout=5000; PRAGMA journal_mode=WAL; PRAGMA synchronous=NORMAL; PRAGMA foreign_keys=ON;
+     CREATE TABLE IF NOT EXISTS players(id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, key TEXT NOT NULL UNIQUE, salt BLOB NOT NULL, hash BLOB NOT NULL, locked INTEGER NOT NULL DEFAULT 0, w TEXT NOT NULL, ver INTEGER NOT NULL DEFAULT 1, created INTEGER NOT NULL, seen INTEGER NOT NULL);
+@@ -123,6 +130,7 @@ function openDb(dir, laDev = false) {
+     CREATE TABLE IF NOT EXISTS plays(game TEXT PRIMARY KEY, n INTEGER NOT NULL);
+     CREATE TABLE IF NOT EXISTS config(id INTEGER PRIMARY KEY CHECK(id = 1), json TEXT NOT NULL);
+     CREATE TABLE IF NOT EXISTS audit(id INTEGER PRIMARY KEY AUTOINCREMENT, at INTEGER NOT NULL, admin TEXT NOT NULL, action TEXT NOT NULL, detail TEXT NOT NULL);
++    CREATE TABLE IF NOT EXISTS nghi_van(pid INTEGER NOT NULL, ma TEXT NOT NULL, ngay TEXT NOT NULL, n INTEGER NOT NULL, dau INTEGER NOT NULL, cuoi INTEGER NOT NULL, nd TEXT NOT NULL, chip INTEGER NOT NULL, PRIMARY KEY(pid, ma, ngay));
+     CREATE TRIGGER IF NOT EXISTS audit_upd BEFORE UPDATE ON audit BEGIN SELECT RAISE(ABORT, 'nhat ky chi them'); END;
+     CREATE TRIGGER IF NOT EXISTS audit_del BEFORE DELETE ON audit BEGIN SELECT RAISE(ABORT, 'nhat ky chi them'); END;`);
+   const cache = new Map();
+@@ -135,6 +143,11 @@ function openDb(dir, laDev = false) {
+   }
+   return { db, q, tx, audit: (admin, action, detail) => q('INSERT INTO audit(at, admin, action, detail) VALUES(?, ?, ?, ?)').run(Date.now(), admin, action, detail) };
+ }
++// Danh sach nghi van: moi nguoi, moi loai, moi ngay mot dong va dem so lan, nen gui don dap cung khong lam day o dia
++function ghiNghi({ q }, pid, ds) {
++  for (const { ma, nd, chip } of ds) q(`INSERT INTO nghi_van VALUES(?, ?, ?, 1, ?, ?, ?, ?) ON CONFLICT(pid, ma, ngay) DO UPDATE SET n = n + 1, cuoi = excluded.cuoi, nd = excluded.nd, chip = MAX(-9e15, MIN(9e15, chip + excluded.chip))`).run(pid, ma, day(), Date.now(), Date.now(), nd.slice(0, 300), chip);
++}
++const docNghi = ({ q }, n = 100) => q('SELECT v.*, p.name FROM nghi_van v LEFT JOIN players p ON p.id = v.pid ORDER BY v.cuoi DESC, v.rowid DESC LIMIT ?').all(n).map(({ pid, name, ...v }) => ({ pid, ten: name ?? `#${pid}`, ...v }));
+ async function setAdmin({ q, tx, audit }, name, pass) {
+   name = cleanName(name); cleanPass(pass, 10);
+   const salt = crypto.randomBytes(16), hash = await hashPass(pass, salt), key = name.toLowerCase();
+@@ -167,7 +180,9 @@ function limiter() {
+ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limits = {}, dev = null } = {}) { // dev: chi dev.js truyen vao
+   const store = openDb(dir, !!dev), { q, tx, audit } = store, lim = limiter();
+   const LIM = { register: 10, login: 5, loginIp: 30, loginName: 50, code: 10, codeIp: 40, ...limits };
+-  const COOKIE = { p: ['ov_choi', '/api', 30 * DAY], a: ['ov_quantri', '/api/admin', DAY / 2] };
++  const MOI = dev ? 'DEV' : 'LIVE'; // co moi truong, hien o trang quan tri, trang Dev va API trang thai
++  // Trinh duyet dung chung cookie cho moi cong cua localhost: ban Dev dat ten rieng de khong da phien cua ban Live
++  const DUOI = dev ? '_dev' : '', COOKIE = { p: ['ov_choi' + DUOI, '/api', 30 * DAY], a: ['ov_quantri' + DUOI, '/api/admin', DAY / 2] };
+   const cfg = () => JSON.parse(q('SELECT json FROM config').get().json);
+   const setCfg = c => q('UPDATE config SET json = ?').run(JSON.stringify(c));
+   const publicCfg = () => {
+@@ -243,7 +258,7 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
+   // Vai tro ghi ngay tung duong; ham dieu phoi ben duoi kiem truoc khi goi fn
+   const routes = {
+     'GET /api/state': pub(0, c => {
+-      const p = playerOf(c), out = { cfg: publicCfg(), user: null };
++      const p = playerOf(c), out = { moiTruong: MOI, cfg: publicCfg(), user: null };
+       if (!p) return out;
+       return { ...out, ...full(p), ...(c.query.get('ver') === String(p.ver) ? { w: undefined } : {}) };
+     }),
+@@ -260,6 +275,8 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
+         w.claims = Object.fromEntries(Object.entries(w.claims).filter(([id]) => promos.some(p => p.id === id && p.type !== 'code')));
+         const id = Number(q('INSERT INTO players(name, key, salt, hash, w, created, seen) VALUES(?, ?, ?, ?, ?, ?, ?)').run(name, key, salt, hash, JSON.stringify(w), now, now).lastInsertRowid);
+         for (const [pr, d] of Object.entries(w.claims)) q('INSERT INTO claims VALUES(?, ?, ?, ?)').run(id, pr, promos.find(p => p.id === pr).type === 'daily' ? d : '', d);
++        // Vi cua khach nam o trinh duyet nen khong kiem duoc; mang theo nhieu thi ghi lai de quan tri xem
++        if (w.chip >= 100000 || w.paid || w.locked) ghiNghi(store, id, [{ ma: 'dang_ky', nd: `Đăng ký mang theo ${w.chip.toLocaleString('vi-VN')} chip, ${w.paid + w.locked} điểm mua hoặc khóa, ${w.played} ván`, chip: w.chip }]);
+         countPlays(0, w); startSession(c, 'p', id);
+         return full(getPlayer(id));
+       });
+@@ -270,6 +287,8 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
+       const old = mine(c), w = cleanW(c.body.w);
+       // Nhung muc may chu tu giu: diem danh va qua da nhan
+       w.day = old.day; w.streak = old.streak; w.claims = old.claims;
++      const now = Date.now(), nghi = [...giu(old, w, { now, thay: c.player.seen }), ...soi(old, w, { now, bu: dev ? dev.bu(old, w) : 0 })];
++      if (nghi.length) ghiNghi(store, c.player.id, nghi); // chi ghi nhan: van luu nhu thuong
+       countPlays(old.played, w);
+       return { ver: putW(c.player, w) };
+     }),
+@@ -292,7 +311,7 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
+       return { ver: putW(c.player, w), day: w.day, streak: w.streak, reward: 'point', amount: 100 };
+     }),
+ 
+-    'GET /api/admin/me': pub(0, c => ({ admin: adminOf(c)?.name ?? null })),
++    'GET /api/admin/me': pub(0, c => ({ admin: adminOf(c)?.name ?? null, moiTruong: MOI })),
+     'POST /api/admin/login': pub(4096, async c => { const a = await login(c, 'a'); audit(a.name, 'Đăng nhập', `Từ ${c.ip}`); return { admin: a.name }; }),
+     'POST /api/admin/logout': admin(c => { endSession(c, 'a'); audit(c.admin.name, 'Đăng xuất', ''); return {}; }),
+     'GET /api/admin/config': admin(() => cfg()),
+@@ -360,6 +379,7 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
+       audit(c.admin.name, 'Chỉnh số dư', `${p.name} (#${p.id}): ${amount > 0 ? '+' : ''}${amount} ${field === 'chip' ? 'chip' : 'điểm'} (${have} → ${now}). Lý do: ${r}`);
+       return {};
+     }),
++    'GET /api/admin/nghivan': admin(() => ({ list: docNghi(store) })),
+     'GET /api/admin/audit': admin(c => {
+       const l = q('SELECT * FROM audit WHERE id < ? ORDER BY id DESC LIMIT 51').all(parseInt(c.query.get('before')) || Number.MAX_SAFE_INTEGER);
+       return { more: l.length > 50, list: l.slice(0, 50) };
+@@ -393,7 +413,7 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
+       if (req.method !== 'GET' && req.method !== 'HEAD') throw new Err(405, 'Không hỗ trợ');
+       let data = await fs.promises.readFile(path.join(ROOT, f)).catch(() => { throw new Err(404, 'Không tìm thấy'); });
+       // Dau hieu cho net.js va admin.js biet co API (may chu tinh thi khong co, khoi goi thu)
+-      if (f.endsWith('.html')) data = data.toString().replace('<html', '<html data-api');
++      if (f.endsWith('.html')) data = data.toString().replace('<html', `<html data-api data-moi="${MOI}"`);
+       if (dev) data = dev.html(f, data);
+       res.writeHead(200, { 'Content-Type': MIME[path.extname(f)], 'Cache-Control': 'no-cache' });
+       return res.end(req.method === 'HEAD' ? undefined : data);
+@@ -461,10 +481,11 @@ async function main([cmd, ...args]) {
+   const app = create({ dir, https: process.env.HTTPS === '1', hosts: (process.env.TEN_MIEN || '').split(',').filter(Boolean) });
+   app.server.on('error', e => { console.error(e.code === 'EADDRINUSE' ? `Cổng ${port} đang có chương trình khác dùng. Đổi cổng bằng biến PORT.` : e.message); process.exit(1); });
+   app.server.listen(port, host, () => {
++    console.log(`[LIVE] Bản LIVE, dữ liệu thật: ${path.join(dir, 'omegavi.db')}`);
+     console.log(`Sảnh: http://localhost:${port}   Quản trị: http://localhost:${port}/admin.html`);
+     if (!app.q('SELECT 1 FROM admins').get()) console.log('Chưa có quản trị. Tạo bằng: node server.js --tao-admin <tên>');
+   });
+   for (const s of ['SIGINT', 'SIGTERM']) process.once(s, () => app.close().then(() => process.exit(0)));
+ }
+-module.exports = { create, setAdmin, openDb, blank, cleanName, Err, GAMES };
++module.exports = { create, setAdmin, openDb, docNghi, blank, cleanName, Err, GAMES };
+ if (require.main === module) main(process.argv.slice(2)).catch(e => { console.error(e instanceof Err ? e.message : e); process.exit(1); });
+diff --git a/soi.js b/soi.js
+new file mode 100644
+index 0000000..c1cac41
+--- /dev/null
++++ b/soi.js
+@@ -0,0 +1,152 @@
++// Soi cac lan luu vi cua nguoi choi. server.js goi ham nay moi khi nhan PUT /api/save. Dung cho ca ban Live va ban Dev.
++//   giu(cu, moi): chan cac muc may chu tinh lai duoc chac chan (diem, luot quay, diem khoa). Sua thang vao ban moi.
++//   soi(cu, moi): CHI GHI NHAN dau hieu la, khong tru chip, khong khoa ai.
++// May chu khong rut ket qua van choi nen khong biet van nao that. O day chi doi chieu so sach va luat:
++// ai khai mot van thang hop le ma khong he choi thi soi() KHONG thay. Xem docs/chong-an-gian.md.
++const DAY = 864e5, MUC = [10, 50, 100, 500], MAT = 1e5;
++const isObj = v => v !== null && typeof v === 'object' && !Array.isArray(v);
++const nat = v => Number.isSafeInteger(v) && v >= 0;
++const vi = n => n.toLocaleString('vi-VN');
++const bang = (a, b) => JSON.stringify(a) === JSON.stringify(b);
++const ngay = t => new Date(t).toLocaleDateString('sv');
++const tong = a => a.reduce((s, x) => s + x, 0);
++
++// [he so tra cao nhat, tong dat cao nhat mot van, danh sach he so neu tro chi co mot muc dat]
++// MAT: tro khong co tran theo luat; thang tren 100.000 lan muc dat thi xac suat duoi 1 phan 100.000
++const LUAT = {
++  taixiu: [2, 500, [0, 2]], baucua: [4], xidach: [2.5, 500, [0, 1, 2, 2.5]], caothap: [MAT, 500], xocdia: [15],
++  tienlen: [3.8, 500, [0, 3.8]], phom: [3.8, 500, [0, 3.8]], poker: [1000, 500, [0, 2, 6, 9, 15, 25, 45, 150, 400, 1000]],
++  denlong: [48050, 500], caoboi: [MAT * 10, 500], movang: [1975, 500], rongbien: [9300, 500], xuongkeo: [8400, 500], trungthu: [MAT, 500],
++  ruong: [100, 500], luoi: [150], longcung: [150], bangcuc: [150], mientay: [150], vucsau: [150], dieu: [1000, 500],
++  thabi: [29, 500, [.1, .3, .6, .7, .9, 1.1, 1.3, 1.4, 2, 2.8, 4, 5, 13, 29]], hainhip: [5.82, 1000], thuyen: [159, 500], khobau: [3138010, 500],
++  roulette: [36], baccarat: [10], longho: [13], sicbo: [210], keno: [10000, 500],
++};
++const laLuoi = g => isObj(g) && 'air' in g && 'shots' in g;
++const mo = g => isObj(g) && !g.done;
++// Chip dang nam trong van do: da tru khoi vi nhung chua ghi lich su
++const giam = g => !mo(g) ? 0 : laLuoi(g) ? g.bet - g.back : Array.isArray(g.bets) ? tong(g.bets.map(b => b.n)) : g.bet;
++
++const diemXd = h => { let t = tong(h.map(c => c[0] === 14 ? 11 : Math.min(c[0], 10))), a = h.filter(c => c[0] === 14).length; while (t > 21 && a--) t -= 10; return t; };
++// Lai lo dung cua mot van da xong, tinh lai tu chinh van do. undefined: khong tinh duoc
++const TINH = {
++  xidach(g) { const a = diemXd(g.me), b = diemXd(g.b), n = h => h.length === 2 && diemXd(h) === 21; return a > 21 ? -g.bet : n(g.me) ? n(g.b) ? 0 : g.bet * 1.5 : n(g.b) ? -g.bet : b > 21 || a > b ? g.bet : a === b ? 0 : -g.bet; },
++  hainhip(g) { const tai = tong(g.d) >= 11; return tong(g.bets.map(b => (b.tai === tai ? Math.floor(b.n * b.m + 1e-6) : 0) - b.n)); },
++  dieu: g => g.out ? Math.floor(g.bet * g.out / 100) - g.bet : -g.bet,
++  thuyen(g) { const p = { em: .95, vua: .88, dong: .75, bao: .6 }[g.lv]; return g.sunk ? -g.bet : Math.floor(g.bet * (g.n ? Math.floor(96 / p ** g.n) / 100 : 1) + 1e-6) - g.bet; },
++  khobau(g) {
++    if (g.hit >= 0) return -g.bet;
++    const c = (n, k) => { let r = 1; for (let i = 1; i <= k; i++) r = r * (n - k + i) / i; return Math.round(r); };
++    return Math.floor(g.bet * Math.floor(96 * c(25, g.n) / c(25 - g.open.length, g.n)) / 100) - g.bet;
++  },
++  tienlen: g => g.win === 0 ? g.bet * 4 - Math.floor(g.bet / 5) - g.bet : -g.bet,
++  phom: g => g.winner === 0 ? Math.floor(g.bet * 3.8) - g.bet : -g.bet,
++};
++// Van do luc truoc (a) va chinh van do luc sau (b): nhung gi luat khong cho doi. Tra ve cau mo ta, '' la on
++const dau = (a, b) => bang(b.slice(0, a.length), a);
++const DO = {
++  xidach(a, b) { const r = a.d.slice(b.d.length).reverse(), them = [...b.me.slice(a.me.length), ...b.b.slice(a.b.length)]; return !dau(a.me, b.me) || !dau(a.b, b.b) || !dau(b.d, a.d) || !bang(r, them) ? 'lá bài đã chia bị đổi' : ''; },
++  caothap: (a, b) => b.n < a.n || (b.n === a.n && !b.done && (b.pot !== a.pot || !bang(a.c, b.c))) ? 'lá đang mở hoặc số bước bị đổi' : b.pot > a.pot * 12.48 ** (b.n - a.n) * 1.000001 ? 'số chip đang giữ tăng quá luật' : '',
++  hainhip: (a, b) => a.d[0] !== b.d[0] || !bang(a.bets[0], b.bets[0]) ? 'viên đầu hoặc cửa đặt đầu bị đổi' : '',
++  dieu: (a, b) => a.c !== b.c || a.t0 !== b.t0 || a.auto !== b.auto ? 'điểm đứt dây hoặc giờ thả bị đổi' : '',
++  thuyen: (a, b) => a.lv !== b.lv || b.n < a.n ? 'mức biển hoặc số sóng bị đổi' : '',
++  khobau: (a, b) => a.n !== b.n || !bang(a.traps, b.traps) || !dau(a.open, b.open) ? 'vị trí bẫy hoặc ô đã mở bị đổi' : '',
++  tienlen: (a, b) => b.hands.some((h, p) => h.some(c => !a.hands[p].includes(c))) ? 'bài trên tay có lá lạ' : '',
++  phom: (a, b) => !dau(b.stock, a.stock) || a.first !== b.first ? 'bài nọc bị đổi' : '',
++};
++// Loi cua chinh van do, khong can ban truoc
++const TU = {
++  dieu: g => g.done && g.out > g.c ? 'thu dây ở hệ số cao hơn điểm đứt' : '',
++  khobau: g => g.open.some(i => g.traps.includes(i)) ? 'mở trúng bẫy mà vẫn tính là ngọc' : '',
++  tienlen: g => g.done && !g.white && g.hands[g.win].length ? 'người thắng vẫn còn bài' : '',
++  hainhip: g => g.bets.some(b => b.m > 5.82) ? 'hệ số cao hơn bảng' : '',
++  thuyen: g => g.n > 10 ? 'quá 10 sóng' : '',
++};
++
++function soi(cu, moi, { bu = 0, now = Date.now() } = {}) {
++  const ra = [], bao = (ma, nd, chip = 0) => ra.push({ ma, nd, chip: Number.isSafeInteger(Math.round(chip)) ? Math.round(chip) : 0 });
++  try {
++    const van = moi.played - cu.played;
++    if (van < 0) bao('van_giam', `Số ván đã chơi giảm từ ${vi(cu.played)} xuống ${vi(moi.played)}: có thể nạp lại ví cũ`, moi.chip - cu.chip);
++    if (van > 20) bao('qua_nhieu_van', `${vi(van)} ván trong một lần lưu, lịch sử chỉ giữ 20 nên không đối chiếu được (mất mạng lâu cũng có thể ra vậy)`, moi.chip - cu.chip);
++    for (const id of Object.keys(moi.prog)) if (moi.prog[id] - (cu.prog[id] || 0) > Math.max(0, van)) { bao('nhiem_vu', `Tiến độ nhiệm vụ ${id} tăng ${vi(moi.prog[id] - (cu.prog[id] || 0))} nhưng chỉ thêm ${vi(Math.max(0, van))} ván`); break; }
++
++    // Tim so dong lich su moi them. Nhieu cach khop thi lay cach it dau hieu la nhat
++    const L = moi.log, C = cu.log; let nhat = null;
++    for (let k = 0; k <= L.length; k++) {
++      const cuoi = L.slice(k);
++      if (cuoi.length !== Math.min(C.length, 20 - k) || !bang(cuoi, C.slice(0, cuoi.length))) continue;
++      const l = soiVan(cu, moi, L.slice(0, k), { bu, now, du: k < 20 || van <= 20, van });
++      if (!nhat || l.length < nhat.length) nhat = l;
++      if (!l.length) break;
++    }
++    if (nhat) nhat.forEach(x => bao(...x));
++    else bao('lich_su', 'Lịch sử ván cũ bị sửa hoặc bị xóa', moi.chip - cu.chip);
++  } catch { bao('hinh_dang', 'Ván đang dở có hình dạng lạ, không đọc được', (moi.chip || 0) - (cu.chip || 0)); }
++  return ra;
++}
++function soiVan(cu, moi, them, { bu, now, du, van }) {
++  const ra = [], nho = them.filter(([g]) => laLuoi(moi.live[g])).length; // van dat duoi 10 chip khong tang so van: chi ban ca co
++  if (van >= 0 && van <= 20 && (them.length < van || them.length - van > nho)) ra.push(['so_van', `Số ván tăng ${van} nhưng lịch sử thêm ${them.length} dòng`]);
++
++  // So chip: vi moi = vi cu + lai lo cac van + chip doi tu diem + chip cua van do cu - chip cua van do moi
++  const doCu = tong(Object.values(cu.live).map(giam)), doMoi = tong(Object.values(moi.live).map(giam));
++  const luot = Math.max(0, cu.spins - moi.spins) + (moi.spun !== cu.spun ? 1 : 0);
++  const tieu = cu.free + cu.paid - moi.free - moi.paid; // diem da tieu, chua ke diem trung vong quay
++  const lech = moi.chip - cu.chip - tong(them.map(l => l[1])) - doCu + doMoi - bu - 10 * tieu;
++  if (!Number.isFinite(lech)) throw new Error('hinh dang la');
++  if (du && (luot ? lech < 0 || lech > 1000 * luot || lech % 100 : lech)) ra.push([lech > 0 ? 'chip_thua' : 'chip_thieu', `Chip ${lech > 0 ? 'nhiều' : 'ít'} hơn sổ ${vi(Math.abs(lech))}: ví ${vi(cu.chip)} → ${vi(moi.chip)}, ${them.length} ván mới`, lech]);
++
++  // Tung van: khong thang qua muc cao nhat cua tro, khong dat qua so chip dang co
++  let co = cu.chip + doCu + Math.max(0, bu) + 10 * Math.max(0, tieu) + 1000 * luot;
++  for (const [g, net] of [...them].reverse()) {
++    const [cao, tran = Infinity, he] = LUAT[g] || [Infinity], dat = Math.min(co, tran);
++    if (-net > dat) ra.push(['dat_qua', `${g}: thua ${vi(-net)} trong khi chỉ đặt được tối đa ${vi(dat)}`, net]);
++    else if (net > dat * (cao - 1) + .5) ra.push(['thang_qua', `${g}: thắng ${vi(net)}, cao nhất theo luật là ${vi(Math.floor(dat * (cao - 1)))}`, net]);
++    else if (he && !MUC.some(m => he.some(h => Math.round(m * h) - m === net))) ra.push(['so_la', `${g}: lãi lỗ ${vi(net)} không khớp mức đặt và hệ số nào`, net]);
++    co += net;
++  }
++
++  for (const [id, a] of Object.entries(cu.live)) {
++    const b = moi.live[id];
++    if (!mo(a) || a.dev || b?.dev) continue; // dev: van sap san o ban Dev, khong ghi lich su
++    const xong = them.filter(l => l[0] === id).length, sua = nd => ra.push(['van_do', `${id}: ${nd}`]);
++    if (!isObj(b)) { sua('ván đang dở biến mất'); continue; }
++    if (!xong && !(b.done && laLuoi(b) && !b.shots) && b.done) { sua('ván đang dở kết thúc mà không ghi lịch sử'); continue; }
++    if (xong > 1 || (xong && !b.done)) continue; // da sang van khac, khong con ban cu de so
++    if (laLuoi(a)) { if (b.shots < a.shots - a.airN || b.bet < a.bet - a.air || b.back < a.back) sua('số viên hoặc số chip của mẻ bị giảm'); continue; }
++    if (a.bet !== b.bet) { sua(`mức đặt đổi từ ${a.bet} thành ${b.bet}`); continue; }
++    const loi = DO[id]?.(a, b); if (loi) sua(loi);
++  }
++  for (const [id, b] of Object.entries(moi.live)) {
++    if (!isObj(b) || b.dev || bang(b, cu.live[id])) continue;
++    if (laLuoi(b)) {
++      const ca = tong(Object.values(b.got));
++      if (![b.bet, b.back, b.shots, b.air, b.airN].every(nat) || b.air > b.bet || b.bet > b.shots * 50 || ca > b.shots || b.back > ca * 50 * 150) ra.push(['van_do', `${id}: số viên, số chip bắn và số chip thu không khớp nhau`, b.back - b.bet]);
++      continue;
++    }
++    const loi = TU[id]?.(b); if (loi) ra.push(['van_do', `${id}: ${loi}`]);
++    if (mo(b) && MUC.indexOf(Array.isArray(b.bets) ? b.bets[0].n : b.bet) < 0) ra.push(['dat_la', `${id}: mức đặt ${vi(giam(b))} không có trên bàn`]);
++    if (id === 'dieu' && b.done && b.out && Math.log(b.out / 100) / 8e-5 > now - b.t0 + 60000) ra.push(['dong_ho', `dieu: thu ở ${b.out / 100}x sớm hơn thời gian bay cần có`]);
++    const moiNhat = them.find(l => l[0] === id);
++    if (b.done && moiNhat && TINH[id] && TINH[id](b) !== moiNhat[1]) ra.push(['sai_ket_qua', `${id}: ván ra ${vi(TINH[id](b))} nhưng lịch sử ghi ${vi(moiNhat[1])}`, moiNhat[1] - TINH[id](b)]);
++  }
++  return ra;
++}
++
++// Nguoi choi that chi tang diem luc luu bang vong quay (cao nhat 100 diem moi luot); qua va diem danh do may chu cong.
++// paid, locked chi may chu duoc tang. Lech thi keo ve muc cao nhat hop le, luong choi binh thuong khong bao gio cham toi.
++// thay: lan cuoi may chu gap nguoi nay, de may mat mang nhieu ngay van giu du diem moi ngay mot luot
++function giu(cu, moi, { now = Date.now(), thay = now } = {}) {
++  const ra = [], keo = (k, max, ten) => { if (moi[k] > max) { ra.push({ ma: 'diem', nd: `${ten} gửi lên ${vi(moi[k])}, cao nhất hợp lệ ${vi(max)}: máy chủ giữ mức hợp lệ`, chip: 0 }); moi[k] = max; } };
++  let ngayMoi = 0;
++  if (moi.spun !== cu.spun) {
++    if (moi.spun < cu.spun && cu.spun <= ngay(now + DAY)) { ra.push({ ma: 'vong_quay', nd: `Ngày quay lùi từ ${cu.spun} về ${moi.spun || 'trống'}: máy chủ giữ ngày cũ`, chip: 0 }); moi.spun = cu.spun; }
++    else if (moi.spun >= ngay(now - DAY) && moi.spun <= ngay(now + DAY)) ngayMoi = 1 + Math.max(0, Math.floor((now - thay) / DAY));
++  }
++  keo('spins', cu.spins, 'Lượt quay');
++  keo('free', cu.free + 100 * (ngayMoi + cu.spins - moi.spins), 'Điểm');
++  keo('paid', cu.paid, 'Điểm mua');
++  if (moi.locked !== cu.locked) { ra.push({ ma: 'diem', nd: `Điểm khóa đổi từ ${vi(cu.locked)} thành ${vi(moi.locked)}: máy chủ giữ số cũ`, chip: 0 }); moi.locked = cu.locked; }
++  return ra;
++}
++module.exports = { soi, giu, LUAT };
