@@ -11,6 +11,7 @@
   let vien = null; // vien luoi danh dau vua cham ca
 
   const tro = () => /(?:^| )g-(\w+)/.exec($('dlg').className)?.[1];
+  const laCa = id => id === 'luoi' || typeof LU_VUNG === 'object' && Object.hasOwn(LU_VUNG, id); // ban ca: lay kich ban theo tung vien
   const conDo = id => w.live[id] && !w.live[id].done;
   function goi(path, body) { // dong bo: pay() can cau tra loi truoc khi ket qua duoc rut
     try {
@@ -26,13 +27,14 @@
     const p = goi('lay', { tro: id });
     delete cho[id];
     if (!p?.kb || !KB[id]?.[p.kb]) return null;
+    if (p.lap === true) lap[id] = p.kb; else if (p.lap === false) delete lap[id]; // ban tinh: che do lap do kho chung giu
     if (lap[id] && goi('next', { tro: id, kb: lap[id] })) cho[id] = lap[id];
     try { return { tro: id, id: p.id, kb: p.kb, q: [], ...KB[id][p.kb].tao() }; }
     catch (e) { console.error('Kịch bản lỗi, ván này ngẫu nhiên', e); return null; }
   }
 
   pay = n => {
-    const id = tro(), moi = id && id !== 'luoi' && KB[id] && !conDo(id);
+    const id = tro(), moi = id && !laCa(id) && KB[id] && !conDo(id);
     if (!goc.pay(n)) return false;
     if (moi) { hien = null; van = lay(id); if (van) hien = { tro: id, kb: van.kb }; ve(); }
     return true;
@@ -62,7 +64,7 @@
     goc.settle(id, bet, back);
     Object.assign(w, cu); w.devBu = (w.devBu || 0) + back - bet; hien = { tro: id, kb: p.kb };
     save();
-    if (id !== 'luoi') chot(p.id, bet, back); // ban ca da ghi so theo tung vien
+    if (!laCa(id)) chot(p.id, bet, back); // ban ca da ghi so theo tung vien
   };
   leave = () => { goc.leave(); hien = null; mo = false; ve(); veBang(); };
 
@@ -72,17 +74,17 @@
     const truoc = lu.shots.at(-1);
     goc.luFire();
     const b = lu.shots.at(-1);
-    if (!b || b === truoc || !cho.luoi) return; // khong doc bet cua vien cu: doc la tinh thanh cham ca
+    if (!b || b === truoc || !cho[tro()]) return; // khong doc bet cua vien cu: doc la tinh thanh cham ca
     const bet = b.bet;
     Object.defineProperty(b, 'bet', { configurable: true, get() { vien = b; return bet; } });
   };
   luHit = (bet, f, r) => {
     const b = vien; vien = null;
     if (b) Object.defineProperty(b, 'bet', { value: bet });
-    const p = b && lay('luoi');
+    const p = b && lay(tro());
     if (!p) return goc.luHit(bet, f, r);
     van = p;
-    w.live.luoi.dev = { id: p.id, kb: p.kb };
+    w.live[p.tro].dev = { id: p.id, kb: p.kb };
     const win = goc.luHit(bet, f, rnd);
     van = null;
     chot(p.id, bet, win); ve();
@@ -118,7 +120,7 @@
     if (!d || !id) return;
     if (d.dev === 'mo') mo = !mo;
     else if (d.dev === 'chip') { w.chip += 1e6; w.devCong = (w.devCong || 0) + 1e6; w.devBu = (w.devBu || 0) + 1e6; goc.save(); }
-    else if (d.dev === 'lap') { if (lap[id]) delete lap[id]; else if (cho[id] || hien?.tro === id) { lap[id] = cho[id] || hien.kb; if (goi('next', { tro: id, kb: lap[id] })) cho[id] = lap[id]; } }
+    else if (d.dev === 'lap') { if (lap[id]) { delete lap[id]; if (cho[id]) goi('next', { tro: id, kb: cho[id], lap: false }); } else if (cho[id] || hien?.tro === id) { lap[id] = cho[id] || hien.kb; if (goi('next', { tro: id, kb: lap[id], lap: true })) cho[id] = lap[id]; } }
     else if (d.dev === 'huy') { delete lap[id]; goi('clear', { tro: id }); delete cho[id]; mo = false; }
     else if (d.kb && goi('next', { tro: id, kb: d.kb })) { cho[id] = d.kb; if (lap[id]) lap[id] = d.kb; mo = false; }
     ve(); veBang();
@@ -129,7 +131,7 @@
   function ve() {
     const id = tro(), ten = k => KB[id]?.[k]?.ten ?? k, g = id && w.live[id];
     const nay = !id ? null : hien?.tro === id ? hien.kb : g?.dev?.kb;
-    const s = id ? (nay ? `<b>VÁN SẮP SẴN: ${ten(nay)}</b>` : '') + (cho[id] ? `<i>${id === 'luoi' ? 'Đang chờ' : 'Ván kế'}: ${ten(cho[id])}</i>` : '') : '';
+    const s = id ? (nay ? `<b>VÁN SẮP SẴN: ${ten(nay)}</b>` : '') + (cho[id] ? `<i>${laCa(id) ? 'Đang chờ' : 'Ván kế'}${lap[id] ? ' (lặp lại)' : ''}: ${ten(cho[id])}</i>` : '') : '';
     if (s !== daVe) nhan.innerHTML = daVe = s;
   }
   // Ban DEV tu nap chip thu (chu du an yeu cau): con duoi 1 trieu thi bu len 5 trieu, khi mo trang va khi mo tro
@@ -156,7 +158,7 @@
       const r = await fetch('/api/dev/cho');
       if (!r.ok) return;
       const d = await r.json();
-      cho = d.cho; ve();
+      cho = d.cho; if (d.lap) { for (const k of Object.keys(lap)) delete lap[k]; for (const k in d.lap) if (cho[k]) lap[k] = cho[k]; } ve();
       if ($('dlg').open) return; // net.js chi nap lai khi khong mo tro
       if (ver !== undefined && ver !== d.ver) document.dispatchEvent(new Event('visibilitychange')); // net.js nghe su kien nay de dong bo
       ver = d.ver;
