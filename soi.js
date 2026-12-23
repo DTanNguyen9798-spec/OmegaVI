@@ -160,7 +160,9 @@ function giu(cu, moi, { now = Date.now(), thay = now } = {}) {
   let ngayMoi = 0;
   if (moi.spun !== cu.spun) {
     if (moi.spun < cu.spun && cu.spun <= ngay(now + DAY)) { ra.push({ ma: 'vong_quay', nd: `Ngày quay lùi từ ${cu.spun} về ${moi.spun || 'trống'}: máy chủ giữ ngày cũ`, chip: 0 }); moi.spun = cu.spun; }
-    else if (moi.spun >= ngay(now - DAY) && moi.spun <= ngay(now + DAY)) ngayMoi = 1 + Math.max(0, Math.floor((now - thay) / DAY));
+    // Nhay toi tuong lai roi lui ve hom nay thi moi vong lai duoc them mot luot: giu ngay cu
+    else if (moi.spun > ngay(now + DAY)) { ra.push({ ma: 'vong_quay', nd: `Ngày quay ${moi.spun} ở tương lai: máy chủ giữ ngày cũ`, chip: 0 }); moi.spun = cu.spun; }
+    else if (moi.spun >= ngay(now - DAY)) ngayMoi = 1 + Math.max(0, Math.floor((now - thay) / DAY));
   }
   keo('spins', cu.spins, 'Lượt quay');
   keo('free', cu.free + 100 * (ngayMoi + cu.spins - moi.spins), 'Điểm');

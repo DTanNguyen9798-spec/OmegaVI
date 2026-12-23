@@ -385,7 +385,8 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
       return k;
     }),
     'POST /api/admin/promo/order': admin(c => {
-      const k = cfg(), i = k.promos.findIndex(x => x.id === c.body.id), j = i + c.body.huong; if (i < 0 || ![1, -1].includes(c.body.huong)) bad();
+      const k = cfg(), i = k.promos.findIndex(x => x.id === c.body.id); if (i < 0 || ![1, -1].includes(c.body.huong)) bad();
+      const j = i + c.body.huong;
       if (j >= 0 && j < k.promos.length) { [k.promos[i], k.promos[j]] = [k.promos[j], k.promos[i]]; setCfg(k); audit(c.admin.name, 'Xếp thứ tự sự kiện', `${k.promos[j].title}: vị trí ${i + 1} → ${j + 1}`); }
       return k;
     }),

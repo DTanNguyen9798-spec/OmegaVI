@@ -21,6 +21,8 @@ C. Các trò còn lại: đối chiếu đặc tả và dựng hình mới, mỗ
 
 ## Chờ bạn
 - Gộp nhánh làm việc vào `main`.
+- Đăng ký nhận nguyên ví khách (chip, điểm, chuỗi điểm danh): khai chuỗi cao là đủ điều kiện quà theo chuỗi. Có chặn không?
+- Giới hạn thử đăng nhập/đăng ký tính theo IP: sau reverse proxy mọi người chung một IP, cần cấu hình khi đưa lên mạng.
 
 ## Đã xong
 - 23/12 tối: gộp `ban-giao/ca-ngay-2312-bo-cuc`; soi mọi trò ở 375x667, 740x360, 1280x720 (hàng chờ việc 1), sửa nút khuất, bảng Poker tràn, cửa sổ Poker/Thần Tài/Kho Ngọc lệch trái trên desktop. Không có lỗi console.
@@ -28,6 +30,8 @@ C. Các trò còn lại: đối chiếu đặc tả và dựng hình mới, mỗ
 - 23/12 tối: Tài Xỉu thêm nặn bát (bật bằng ô "Nặn bát"), lịch sử 17 ván, biển "Thắng lớn" khi lãi từ 20% số dư. Ô sảnh đã dùng xúc xắc mới (cảnh động).
 
 - 23/12 tối: Xóc Đĩa thêm "Cược lại", "Gấp đôi" (chỉ xếp lại cửa đặt, chip vẫn trừ khi bấm Xóc; đã review bằng agent Opus, không thấy lỗi chip).
+
+- 23/12 tối: cập nhật HUONG-DAN.md, README.md; rà bảo mật, vá 4 lỗi (nhận điểm lặp bằng ngày quay giả, ba lỗi 500), thêm test.
 
 ## Đã tự chọn
 - Hàng nút chơi chỉ dính đáy khi màn cao không quá 520px; để ở mọi cỡ thì nút đè lên hàng chip trên điện thoại dọc.

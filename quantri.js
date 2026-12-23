@@ -154,7 +154,7 @@ function gan({ store, laDev, Err, GAMES, blank, day, cfg, setCfg, lim, reason, g
       q('INSERT INTO tro_ngay VALUES(?, ?, ?, ?, ?, ?) ON CONFLICT DO UPDATE SET dat = dat + excluded.dat, tra = tra + excluded.tra, van = van + excluded.van').run(day(), p.loai, id, d, t, v);
     }
     w.so = moi;
-    const doi0 = cu.doi || 0, doi = Number.isSafeInteger(w.doi) && w.doi > doi0 ? w.doi : doi0, d = doi - doi0; w.doi = doi; // diem da doi lay chip o sanh
+    const doi0 = Number.isSafeInteger(cu.doi) ? cu.doi : 0, doi = Number.isSafeInteger(w.doi) && w.doi > doi0 ? w.doi : doi0, d = doi - doi0; w.doi = doi; // diem da doi lay chip o sanh
     const them = w.free + w.paid + w.locked - cu.free - cu.paid - cu.locked + d, luot = (w.spun !== cu.spun) + Math.max(0, cu.spins - w.spins);
     if (d) { nguon(p.id, 'doidiem', 'chip', d * 10); nguon(p.id, 'doidiem', 'diem', -d); }
     if (them > 0 && them <= luot * 100) nguon(p.id, 'vongquay', 'diem', them);
@@ -362,7 +362,7 @@ function gan({ store, laDev, Err, GAMES, blank, day, cfg, setCfg, lim, reason, g
       if (g('q').trim()) { dk.push("p.key LIKE ? ESCAPE '\\'"); ts.push('%' + g('q').slice(0, 40).normalize('NFKC').trim().toLowerCase().replace(/[\\%_]/g, '\\$&') + '%'); }
       if (['nguoi', 'may'].includes(g('loai'))) { dk.push('p.loai = ?'); ts.push(g('loai')); }
       if (g('tt') === 'khoa') dk.push('p.locked = 1'); if (g('tt') === 'mo') dk.push('p.locked = 0'); if (g('tt') === 'lech') dk.push('(s.chip <> s.so_chip - s.cho - s.live OR s.diem <> s.so_diem)');
-      const xep = { chip: 's.chip DESC, s.pid', it: 's.chip, s.pid', ten: 'p.key', moi: 'p.id DESC' }[g('xep')] || 'p.seen DESC, p.id DESC';
+      const xep = { chip: 's.chip DESC, s.pid', it: 's.chip, s.pid', ten: 'p.key', moi: 'p.id DESC', __proto__: null }[g('xep')] || 'p.seen DESC, p.id DESC';
       const l = q(`SELECT p.id, p.name, p.loai, p.locked, p.seen, p.created, s.chip, s.diem, s.van, s.chip + s.cho + s.live - s.so_chip lech FROM players p JOIN so_du s ON s.pid = p.id ${dk.length ? 'WHERE ' + dk.join(' AND ') : ''} ORDER BY ${xep} LIMIT 31 OFFSET ?`).all(...ts, trang * 30);
       return { more: l.length > 30, list: l.slice(0, 30) };
     }),

@@ -55,3 +55,23 @@ test('bộ soi: số bẫy bịa đặt không làm máy chủ lặp mãi', () =
   const l = soi(blank(), { ...blank(), played: 1, log: [['khobau', 5]], live: { khobau: van } });
   assert.ok(l.some(x => x.ma === 'sai_ket_qua'));
 });
+
+test('vòng quay: ngày quay ở tương lai không đổi qua đổi lại để lấy thêm điểm được', async t => {
+  const m = await mo(t), p = await m.nguoi('nguoi_quay'), nay = new Date().toLocaleDateString('sv');
+  let ver = p.ver, w = blank();
+  for (const spun of [nay, '9999-01-01', nay, '9999-01-01', nay]) {
+    const r = await p('PUT', 'save', { uid: p.id, ver, w: { ...w, spun, free: w.free + 100 } });
+    assert.equal(r.status, 200); ver = r.j.ver; w = (await p('GET', 'state')).j.w;
+  }
+  assert.equal(w.free, 100); assert.equal(w.spun, nay);
+});
+
+test('số điểm đã đổi, hướng xếp sự kiện và cách sắp xếp có hình dạng lạ không gây lỗi 500', async t => {
+  const m = await mo(t), a = await m.quan(), la = { toString: 1, valueOf: 1 };
+  const p = await m.nguoi('nguoi_doi', { doi: la });
+  assert.equal((await p('PUT', 'save', { uid: p.id, ver: p.ver, w: blank() })).status, 200);
+  const { promos } = (await a('GET', 'admin/config')).j;
+  for (const huong of [la, [la], '1', 0, null]) assert.equal((await a('POST', 'admin/promo/order', { id: promos[0].id, huong })).status, 400);
+  assert.deepEqual((await a('POST', 'admin/promo/order', { id: promos[0].id, huong: 1 })).j.promos.slice(0, 2).map(x => x.id), [promos[1].id, promos[0].id]);
+  for (const xep of ['__proto__', 'toString', 'constructor', 'chip']) assert.equal((await a('GET', 'admin/qt/nguoi?xep=' + xep)).status, 200, xep);
+});
