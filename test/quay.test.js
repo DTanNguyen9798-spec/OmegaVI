@@ -40,6 +40,15 @@ for (const [id, [b, t]] of Object.entries(TRO)) {
   });
 }
 
+test('muc dat tu nhap (so nguyen tu 10): chip tung buoc nguyen, tong khop, lam tron khong lech', () => {
+  for (const id of Object.keys(TRO)) assert.equal(g.run(`(() => { for (const bet of [11, 13, 27, 99, 1234, 9999999]) { const a = hat(bet), b = hat(bet); for (let i = 0; i < 3000; i++) {
+    const x = QY.${id}.round(bet, a), le = QY.${id}.round(10, b).total * bet / 10;
+    if (!Number.isSafeInteger(x.total) || Math.abs(x.total - le) >= 1) return 'lam tron ' + bet;
+    if (x.total !== qySum(x.steps.map(s => s.win))) return 'tong ' + bet;
+    if (!x.steps.every(s => [s.win, s.scWin ?? 0, s.goc ?? 0].every(v => Number.isInteger(v) && v >= 0 && v <= s.win))) return 'buoc ' + bet;
+  } } return 'ok'; })()`), 'ok', id);
+});
+
 // Bo sinh theo danh sach hinh muon ra
 const luoi = (id, l, them = []) => get(`(() => { const T = QY.${id}.T, h = ${JSON.stringify(l)}, q = h.map((k, i) => T.bags[Math.floor(i / (h.length / T.bags.length))].indexOf(k)).concat(${JSON.stringify(them)}); if (q.includes(-1)) throw Error('hinh sai cot'); return QY.${id}.round(10, n => q.length ? q.shift() : n - 1); })()`);
 test('caoboi: huy hieu x2, x3 nhan so cach; tem khong bi thay', () => {
