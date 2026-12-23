@@ -58,13 +58,17 @@
     ban.insertAdjacentHTML('beforeend', '<i class="batup" aria-hidden="true"></i>');
     mo(1850, 'roll bat', net, bet);
     // Giam chuyen dong thi mo() da hien ket qua ngay, khong co gi de nan
-    if (w.txNan && !still()) { clearTimeout(rvT); nan(ban.querySelector('.batup')); }
+    if (w.txNan && !still()) { clearTimeout(rvT); clearInterval(rvTick); nan(ban.querySelector('.batup')); }
   };
 
   // Thang lon: lai tu 20% so du truoc van (w.chip luc nay da cong tien tra)
   const mung = window.celebrate;
   window.celebrate = (net, bet) => {
     const lon = $('dlg').classList.contains('g-taixiu') && net > 0 && net * 5 >= w.chip - net;
-    mung(net, lon ? Math.min(bet, net / 8) : bet);
+    mung(net, bet);
+    const bien = lon && document.querySelector('#dlg>.win:not(.big)');
+    if (!bien) return;
+    bien.classList.add('big'); bien.insertAdjacentHTML('afterbegin', '<small>Thắng lớn</small>');
+    rain(130); window.sfx?.('bigwin');
   };
 }

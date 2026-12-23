@@ -27,6 +27,8 @@ C. Các trò còn lại: đối chiếu đặc tả và dựng hình mới, mỗ
 
 - 23/12 tối: Tài Xỉu thêm nặn bát (bật bằng ô "Nặn bát"), lịch sử 17 ván, biển "Thắng lớn" khi lãi từ 20% số dư. Ô sảnh đã dùng xúc xắc mới (cảnh động).
 
+- 23/12 tối: Xóc Đĩa thêm "Cược lại", "Gấp đôi" (chỉ xếp lại cửa đặt, chip vẫn trừ khi bấm Xóc; đã review bằng agent Opus, không thấy lỗi chip).
+
 ## Đã tự chọn
 - Hàng nút chơi chỉ dính đáy khi màn cao không quá 520px; để ở mọi cỡ thì nút đè lên hàng chip trên điện thoại dọc.
 - Điện thoại dọc thấp (cao dưới 700px): thu nhỏ thẻ Tài Xỉu, cửa Xóc Đĩa, bảng số Keno thay vì bắt cuộn.

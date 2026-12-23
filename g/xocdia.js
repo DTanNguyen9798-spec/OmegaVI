@@ -1,7 +1,9 @@
-// Ban Xoc Dia Mini: dia son mai, bat up lac roi truot mo, quan hai mat, sau cua (hinh: assets/generated/nguon/xocdia_ban.py).
+// Ban Xoc Dia Mini: dia son mai, bat up lac roi truot mo, quan hai mat, sau cua, Cuoc lai va Gap doi (hinh: assets/generated/nguon/xocdia_ban.py).
 // Chi lo phan nhin: khong dung toi ket qua, so du hay muc tra. Nap sau mini.js, truoc dev/choi.js.
 {
   const ve = PLAY.xocdia, SO = { do3: 3, trang3: 1, do4: 4, trang4: 0 };
+  const tong = c => Object.values(c).reduce((t, v) => t + v, 0);
+  let truoc = {}; // cua dat cua van vua xoc
   PLAY.xocdia = (...a) => {
     ve(...a);
     const body = $('body'), ban = document.querySelector('#body .table'), dia = ban?.querySelector('.plate');
@@ -27,5 +29,19 @@
       if (muc) o.dataset.muc = [500, 100, 50].find(m => muc >= m) || 10;
     }
     body.insertAdjacentHTML('beforeend', '<i class="xdkhung" aria-hidden="true"></i>');
+    // Cuoc lai, Gap doi chi xep lai cua dat; chip van chi tru khi bam Xoc
+    if (a[2]?.cuoc) truoc = { ...a[2].cuoc };
+    const them = (id, chu, tat, moi) => {
+      const n = document.createElement('button');
+      n.className = 'go alt'; n.id = id; n.textContent = chu; n.disabled = tat;
+      n.onclick = () => {
+        const c = moi();
+        if (tong(c) > w.chip) return PLAY.xocdia(a[0], need);
+        xdBets = c; PLAY.xocdia(a[0], 'Đặt thêm hoặc bấm Xóc');
+      };
+      document.querySelector('#body .acts').insertBefore(n, $('shake'));
+    };
+    them('xdlai', 'Cược lại', !tong(truoc), () => ({ ...truoc }));
+    them('xddoi', 'Gấp đôi', !tong(xdBets), () => Object.fromEntries(Object.entries(xdBets).map(([k, v]) => [k, v * 2])));
   };
 }
