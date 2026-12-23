@@ -140,3 +140,14 @@ Commit `0f6dcbd`, gộp nhánh chính ở `cb1da7a`, đã push `claude/dung-hinh
 - `node --test` trừ `live.test.js`: sau khi gộp nhánh chính 229 đạt, 5 mục trượt (trước khi gộp 224 đạt, 5 trượt, đúng số đã ghi ở các mục trên); không mục nào thuộc bắn cá.
 - Ảnh thử `thu-dung\jackpot-fishing\game-*.png`.
 - Còn thiếu: `cuadong` (Cua đồng, Miền Tây) chưa thay vì ghẹ xanh là con biển, cần một con cua đồng riêng; trên nền tối Long Cung ghẹ hơi chìm; bóng đổ trên nền tối khó thấy; cá ông, mực lá khổng lồ (trùm nhìn từ trên) chưa dựng; chưa thử trên điện thoại thật.
+
+## Bầu Cua: dựng bản đầy đủ và ghép game (dung-hinh, 23/12/2026)
+
+Commit `b6f93b8` (gộp nhánh chính ở `cadc5c3`), đã push `claude/dung-hinh-local`.
+
+- Xong: xúc xắc ngà pháp lam (`baucua/lop/mat*`), cua lớn nối lại mắt, đĩa và bát dùng lại của Tài Xỉu, ô sảnh dùng xúc xắc mới và quả bầu tả thực, tỉ lệ x1 · x2 · x3 trong ô, ô trúng có viền lửa và nhãn số viên, chip ở cửa đã đặt, nút Cược lại và Gấp đôi, luật ghi "Hoàn trả trung bình khoảng 92,1%" (199/216; khi quản trị đổi mức thì dòng của `g/tile.js` thay). Ghép `g/baucua.js`, `g/baucua.css`; nén hình `nguon/baucua_xuat.py`. Ảnh thử `thu-dung\bau-cua\game\`.
+- Nút Lắc: nằm trong màn ở 1280x720, 1280x600, 1366x650, 390x844, 360x640, 844x390.
+- Không đổi luật, tỉ lệ, số dư, trả chip. Cược lại và Gấp đôi chỉ xếp cửa đặt trước khi lắc.
+- `node --test` trừ `live.test.js`: 233 đạt, 5 trượt (4 trượt sẵn, thêm 1 mục Casino Live trong `quantri.test.js` chập chờn theo giờ, trượt cả trên bản gốc).
+- Có sửa 2 dòng `ssMatBc` trong `g/sanhsong.js` (cloud cũng đang sửa tệp này).
+- Còn thiếu: lịch sử và thống kê ván (B), nặn (B), biển thắng lớn riêng (C), hũ (C), máy trạng thái ở máy chủ (A trong đặc tả, chưa làm vì đụng phần tiền); 844x390 còn cuộn 2 px; 360x640 dòng luật phải cuộn mới thấy hết; `nam1..3` đã ghép vào `x1..x3` nhưng sảnh dùng cảnh vẽ động nên ít thấy; chưa thử trên điện thoại thật.
