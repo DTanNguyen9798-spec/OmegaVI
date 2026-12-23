@@ -57,6 +57,38 @@ Tổng trả về lý thuyết khoảng #%, dừng ở tầng nào và độ kh�
 Tầng #, ô #|Floor #, tile #
 Tầng #, ô #: bẫy|Floor #, tile #: trap
 Tầng #, ô #: an toàn|Floor #, tile #: safe
+Cào Thẻ|Scratch Card
+Mua thẻ|Buy card
+Mở hết|Reveal all
+Cào ở đây|Scratch here
+Lớp phủ để cào|Scratch cover
+Chọn mức rồi mua thẻ|Pick a bet and buy a card
+Chip đã chốt lúc mua. Cào hoặc bấm Mở hết|Chips were settled at purchase. Scratch or tap Reveal all
+Không trúng.|No win.
+Không trúng|No win
+Ba hình giống nhau|Three of a kind
+Nhận lại|Returns
+Vương miện|Crown
+Viên ngọc|Gem
+Chuông vàng|Golden bell
+Đèn lồng|Lantern
+Ngôi sao|Star
+Cỏ bốn lá|Four-leaf clover
+Đồng xu|Coin
+Ba vương miện, x#.|Three crowns, x#.
+Ba viên ngọc, x#.|Three gems, x#.
+Ba chuông vàng, x#.|Three golden bells, x#.
+Ba đèn lồng, x#.|Three lanterns, x#.
+Ba ngôi sao, x#.|Three stars, x#.
+Ba cỏ bốn lá, x#.|Three four-leaf clovers, x#.
+Ba đồng xu, x#.|Three coins, x#.
+Hạng giải rút ngẫu nhiên lúc mua theo bảng trên, chip chốt ngay.|The prize tier is drawn at random from the table above when you buy, and chips settle at once.
+Cào chỉ để xem.|Scratching only reveals it.
+Thẻ không trúng: xáo # hình, mỗi loại đúng # hình, rồi lấy # hình.|Losing card: # symbols, exactly # of each kind, are shuffled and # are taken.
+Thẻ trúng: # hình trúng, # ô còn lại lấy từ các loại khác (mỗi loại nhiều nhất #), rồi xáo vị trí.|Winning card: # winning symbols, the other # cells come from other kinds (at most # each), then positions are shuffled.
+Hai hình giống nhau không được gì.|Two of a kind pays nothing.
+Loại nào cũng xếp như nhau, không cố làm cho giống sắp trúng.|Every kind is placed the same way; no card is arranged to look like a near win.
+Hệ số là số chip nhận lại, gồm cả giá thẻ.|The multiplier is the chips returned, card price included.
 Poker Đổi Bài|Draw Poker
 Giữ|Hold
 Chạm lá muốn giữ|Tap the cards to hold

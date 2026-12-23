@@ -180,6 +180,10 @@ const LAI = {
     choi: async c => { c.bam('vqQuay'); return {}; },
     tinh: ({ muc, bang }) => ({ dat: muc, tra: muc * [8, 0, .5, 0, 2, 0, 1.5, 0, 1, 0, 2, 0, 0, 3, 0, .5, 0, 2, 0, 1.5, 0, 1, 0, 0][bang[0][1]] }),
   },
+  caothe: {
+    choi: async c => { c.bam('ctMua'); c.bam('ctMoHet'); return {}; },
+    tinh: ({ muc, bang }) => { let r = bang[0][1]; const k = [5, 30, 100, 300, 500, 1400, 1550].findIndex(x => (r -= x) < 0); return { dat: muc, tra: k < 0 ? 0 : muc * [100, 25, 10, 5, 3, 2, 1][k] }; },
+  },
   pokerdoi: {
     mo: async c => { c.bam('pdChia'); return { giu: [] }; },
     ket: async (c, r, k, nhip) => { for (let i = 0; i < 5; i++) if (r(2)) { k.giu.push(i); c.bam('pdLa' + i); if (nhip) await nhip(); } c.bam('pdDoi'); return k; },

@@ -63,6 +63,14 @@ const DEV_KICHBAN = (() => {
       truot: kb('Không ra bộ', 'Không giữ lá nào: ra năm lá rời', () => doi([[3, 0], [5, 1], [7, 2], [9, 3], [13, 0]])),
       suyt: kb('Suýt: hụt sảnh rồng', 'Không giữ lá nào: ra 10 J Q K cùng chất, lá thứ năm là 2', () => doi([[10, 2], [11, 2], [12, 2], [13, 2], [2, 0]])),
     },
+    // q: so dau rut hang giai tren 10.000, cac so sau xep o
+    caothe: {
+      vuongmien: hu('Ba vương miện x100', 'Trúng giải cao nhất', () => ({ q: [0] })),
+      lon: kb('Ba chuông vàng x10', 'Trúng x10', () => ({ q: [35] })),
+      nho: kb('Ba cỏ bốn lá x2', 'Trúng x2', () => ({ q: [935] })),
+      truot: kb('Không trúng', 'Không loại hình nào đủ ba', () => ({ q: [9999] })),
+      suyt: kb('Suýt: hai vương miện', 'Thẻ không trúng có hai vương miện', () => ({ q: [9999, ...lap(9, 0)] })),
+    },
     vongquay: {
       lon: kb('Ô lộc lớn x8', 'Kim dừng ở ô x8', () => ({ q: [0] })),
       nho: kb('Ô x2', 'Kim dừng ở một ô x2', () => ({ q: [4] })),

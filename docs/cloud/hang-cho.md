@@ -44,6 +44,8 @@ C. Các trò còn lại: đối chiếu đặc tả và dựng hình mới, mỗ
 
 - 23/12 đêm: thêm trò Leo Tháp (mục 13, `leothap`); tỉ lệ trả 96% ở mọi độ khó, mọi điểm dừng, test tính chính xác trong `test/leothap.test.js`; Opus review không thấy lỗi chip. Tiến Lên: bộ trên bàn to hơn, bảng kết ván (chỉ hiển thị).
 
+- 23/12 đêm: thêm trò Cào Thẻ (mục 14, `caothe`), tỉ lệ trả 96% tính chính xác trong `test/caothe.test.js`; `soi.js` tính lại được ván Cào Thẻ và Leo Tháp. Chưa có review Opus.
+
 ## Đã tự chọn
 - Diều: bỏ qua Thu 350ms sau khi thả và bỏ qua Thả 500ms sau khi ván kết thúc (hai nút cùng chỗ).
 - Vòng Quay Lộc: 24 ô bằng nhau, x8 x3 x2 x1,5 x1 x0,5 x0 theo số ô 1, 1, 3, 2, 2, 2, 13; không nổ hũ.
@@ -56,3 +58,6 @@ C. Các trò còn lại: đối chiếu đặc tả và dựng hình mới, mỗ
 - Poker Đổi Bài: quản trị đổi mức trả thì nhân cả bảng cùng một số (ba chữ số lẻ); ván dở giữ bảng lúc chia.
 - Leo Tháp: 8 tầng; Dễ 4 ô 1 bẫy, Vừa 3 ô 1 bẫy, Khó 2 ô 1 bẫy, Cực khó 3 ô 2 bẫy; hệ số 0,96 / xác suất, giữ 4 số lẻ, chip lẻ làm tròn ngẫu nhiên.
 - Leo Tháp: bẫy chỉ rút lúc bấm chọn ô; chưa qua tầng nào thì không dừng được.
+- Cào Thẻ: ba hình giống nhau trên 9 ô; x100, 25, 10, 5, 3, 2, 1 với xác suất 0,05 / 0,3 / 1 / 3 / 5 / 14 / 15,5% (không trúng 61,15%); không chỉnh thì tổng trả 96%.
+- Cào Thẻ: thẻ không trúng lấy 9 hình từ bộ 14 (7 loại, mỗi loại 2); thẻ trúng 3 hình trúng + 6 hình từ 12 hình còn lại, xáo vị trí; ghi rõ trong trò.
+- Cào Thẻ: cào được khoảng 60% thì mở hết; thẻ còn che thì số dư chưa cộng thưởng và không mua thẻ mới; phần đã cào không lưu (mở lại thì che kín, kết quả giữ nguyên).
