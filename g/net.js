@@ -186,7 +186,7 @@
     if (cur?.id === r.user.id) { if (r.w && !dirty && !$('dlg').open) adopt(r); return; }
     adopt(r);
   }
-  const wake = () => { if (!document.hidden) queue(sync); else if (dirty) queue(() => flush()); };
+  const wake = () => { if (!document.hidden) queue(sync); else if (dirty) queue(() => treo ? tuNoi() : flush()); };
   document.addEventListener('visibilitychange', wake);
   addEventListener('pageshow', e => { if (e.persisted) wake(); });
   addEventListener('online', wake);

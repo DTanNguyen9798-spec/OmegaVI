@@ -221,6 +221,14 @@ test('hai tab: lenh cua tab nay chua toi nhung tab kia da di tiep thi ve lai ban
   n.ve.length = 0; n.coMang(); await doi(() => n.ve.length, 'khong ve lai'); assert.deepEqual(n.ve, [['leothap', 'Đã có mạng lại. Máy chủ chưa nhận lệnh vừa rồi.']]); assert.equal(n.L('w.live.leothap.buoc'), v.buoc + 1);
 });
 
+test('trang bi an dung luc co mang lai, con cai dat chua luu: van noi lai xong va ve lai van dang do', async t => {
+  const s = await mo(t), n = await s.sanh(); n.moTro('leothap'); let v;
+  do v = (await n.dat('leothap', { viec: 'mo', muc: 100, lv: 'de' })).kq.live; while (v.done);
+  n.mang.hong = mat('ve'); await n.dat('leothap', { viec: 'chon', van: v.van, buoc: v.buoc, o: 0 }); n.ve.length = 0;
+  n.L('w.fav = ["taixiu"]; window.onSave(); document.hidden = true'); n.coMang(); await doi(() => n.ve.length, 'khong ve lai');
+  assert.equal(n.ve.at(-1)[0], 'leothap'); assert.equal(n.chip(), s.vi().chip);
+  n.L('document.hidden = false; window.onSave()'); await doi(() => JSON.stringify(s.vi().fav) === '["taixiu"]', 'chua luu'); // luu xong de tab khong con hen gio thu lai
+});
 test('Cao The: mat cau tra loi thi ve lai the chua cao, khong noi truoc thang thua', async t => {
   const s = await mo(t), n = await s.sanh(); n.moTro('caothe'); n.mang.hong = mat('ve'); assert.equal((await n.dat('caothe', { muc: 100 })).ok, false); assert.equal(s.van(), 1);
   n.bao.length = 0; n.coMang(); await doi(() => n.ve.length, 'khong ve lai the'); assert.deepEqual(n.ve, [['caothe', 'Đã có mạng lại. Ván đang dở vẫn còn, bạn chơi tiếp được.']]); assert.equal(n.L('w.live.caothe.mo'), false); assert.ok(!n.bao.some(x => /Thắng|Thua|Huề/.test(x)));
