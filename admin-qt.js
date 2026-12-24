@@ -88,6 +88,61 @@ const QT = (() => {
     gui($('tlf'), 'qt/tile', () => ({ doi: d }), () => { hop.close(); note('Đã lưu mức trả mới.'); return render(); });
   }
 
+  // ===== Muc dan, muc cuoc cua tung sanh (SANH, kiemSanh o config.js) =====
+  let ms = null;
+  const mucChu = (id, v) => v ? SANH[id].map(s => (SANH[id].length > 1 ? s.ten + ': ' : '') + v[s.id].map(num).join(', ')).join(' · ') : 'Mặc định';
+  pages.sanh = async () => {
+    ms = await api('qt/sanh');
+    const chua = Object.keys(SANH).filter(id => !SANH_NOI.includes(id));
+    return `<div class="head"><h2>Mức sảnh</h2></div><p class="luu-y">Mức đạn mỗi viên của trò bắn cá, mức cược mỗi ván của trò bài (Đếm Lá: giá một lá). Nhập các mức tăng dần, cách nhau bằng dấu phẩy. Để trống là mặc định. Trò bài đặt mức riêng thì người chơi chỉ chọn được các mức đó, không còn nút tự nhập. Hệ số và tỉ lệ trả không đổi. Ván đang dở giữ mức cũ.</p>
+      ${table(['Trò', 'Sảnh', 'Đang chạy', 'Mức mới', ''], SANH_NOI.flatMap(id => SANH[id].map(s => { const m = ms.muc[id]?.[s.id], g = sanhGioi(id); return `<tr><td><b>${esc(gameName(id))}</b></td><td>${esc(s.ten)}</td><td><span class="st ${m ? 'live' : ''}">${m ? m.map(num).join(', ') : `Mặc định (${s.muc.map(num).join(', ')}${coPhao(id) ? '' : ', tự nhập'})`}</span></td>
+        <td><div class="muc"><input data-sanh="${id}:${s.id}" style="width:200px!important" maxlength="70" autocomplete="off" aria-label="Mức mới của ${esc(gameName(id))}, ${esc(s.ten)}" value="${m ? m.join(', ') : ''}" placeholder="${s.muc.join(', ')}"></div><small>${g.tu} đến ${g.den} mức, từ ${num(g.min)} đến ${num(g.max)}</small></td><td><button data-qt="sanhmd" data-id="${id}">Mặc định</button></td></tr>`; })), '')}
+      <div class="acts" style="margin-top:12px"><button class="main" data-qt="sanhluu">Xem lại và lưu</button></div>
+      ${chua.length ? `<p class="hint">Chưa chỉnh được ở đây: ${chua.map(id => esc(gameName(id))).join(', ')}.</p>` : ''}
+      <h3>Lịch sử đổi</h3>${table(['Lúc', 'Trò', 'Đổi', 'Ai, lý do'], ms.lichsu.map(h => `<tr><td class="nw">${when(h.at)}</td><td>${esc(gameName(h.tro))}</td><td>${mucChu(h.tro, h.truoc)} → <b>${mucChu(h.tro, h.sau)}</b></td><td>${esc(h.ai)}<small>${esc(h.lydo)}</small></td></tr>`), 'Chưa đổi lần nào.')}`;
+  };
+  // "1.000, 5000" -> [1000, 5000]; chu la thi NaN de kiemSanh bao loi
+  const docDs = s => s.split(/[,;\s]+/).filter(Boolean).map(x => /^(\d+|\d{1,3}(\.\d{3})+)$/.test(x) ? +x.replace(/\./g, '') : NaN);
+  async function luuSanh() {
+    const d = {};
+    for (const id of SANH_NOI) {
+      const ds = SANH[id].map(s => [s, docDs(document.querySelector(`[data-sanh="${id}:${s.id}"]`).value)]), v = ds.some(([, m]) => m.length) ? Object.fromEntries(ds.map(([s, m]) => [s.id, m.length ? m : s.muc])) : null, loi = v && kiemSanh(id, v);
+      if (loi) throw new Error(`${gameName(id)}: ${loi}`);
+      if (JSON.stringify(v) !== JSON.stringify(ms.muc[id] ?? null)) d[id] = v;
+    }
+    if (!Object.keys(d).length) return note('Chưa đổi gì.', true);
+    mo(`<h2>Lưu mức sảnh</h2><p>Áp cho mọi người chơi từ ván sau.</p>${table(['Trò', 'Đổi'], Object.keys(d).map(id => `<tr><td><b>${esc(gameName(id))}</b></td><td>${mucChu(id, ms.muc[id])} → <b>${mucChu(id, d[id])}</b></td></tr>`), '')}<form id="tlf">${lyDo}<div class="acts"><button type="button" data-close>Hủy</button><button class="main">Lưu ${Object.keys(d).length} trò</button></div></form>`, true);
+    gui($('tlf'), 'qt/sanh', () => ({ doi: d }), () => { hop.close(); note('Đã lưu mức sảnh.'); return render(); });
+  }
+
+  // ===== Phao cua tro ban ca (PHAO_GOC, tiLePhao o config.js) =====
+  let mp = null;
+  const x2 = v => 'x' + String(v).replace('.', ','), phaoChu = v => v ? `giá ${x2(v.gia)}, bắt ${x2(v.bat)}, nhịp ${x2(v.nhip)}, phí ${num(v.phi)}` : 'Mặc định';
+  const khoang2 = ([a, b]) => b - a < .0005 ? pt(b) : `${pt(a)} đến ${pt(b)}`;
+  const phaoTi = (id, v) => { const r = tiLePhao(mp, id, v); return `<b class="${phaoLo(r) ? 'am' : ''}">${khoang2(r.phao)}</b>${phaoLo(r) ? '<small class="am">⚠ TRÊN 100%: người chơi lãi dài hạn</small>' : ''}${r.tran ? '<small>Có loài đã chắc chắn bắt được, thực tế trả thấp hơn</small>' : ''}`; };
+  const docPhao = r => Object.fromEntries(Object.keys(PHAO_GH).map(k => { const s = r.querySelector(`[data-phao="${k}"]`).value; return [k, s === '' ? PHAO_GOC[k] : +s]; }));
+  pages.phao = async () => {
+    mp = await api('qt/phao');
+    return `<div class="head"><h2>Pháo bắn cá</h2></div><p class="luu-y">Giá mỗi viên = giá × mức đạn. Tỉ lệ trả của pháo = tỉ lệ trả súng thường × bắt / giá, đã gồm hũ nếu đang bật, chưa trừ phí đổi pháo. Trên 100% là người chơi lãi dài hạn. Đổi tỉ lệ trả hoặc cá bắn thì tỉ lệ của pháo đổi theo, hãy xem lại trang này.</p>
+      ${table(['Trò', 'Pháo trả', 'Súng thường', ...Object.values(PHAO_GH).map(x => x[0]), ''], Object.keys(SANH).filter(coPhao).map(id => { const v = mp.phao[id] || PHAO_GOC; return `<tr data-phaotro="${id}"><td><b>${esc(gameName(id))}</b><small>${mp.phao[id] ? 'Đặt riêng' : 'Mặc định'}</small></td><td class="pti" role="status">${phaoTi(id, v)}</td><td>${khoang2(tiLePhao(mp, id, v).sung)}</td>${Object.entries(PHAO_GH).map(([k, [t, a, b, buoc]]) => `<td><div class="muc"><input type="number" style="width:88px!important" data-phao="${k}" aria-label="${t}, ${esc(gameName(id))}" min="${a}" max="${b}" step="${buoc}" value="${v[k]}" placeholder="${PHAO_GOC[k]}"></div></td>`).join('')}<td><button data-qt="phaomd" data-id="${id}">Mặc định</button></td></tr>`; }), '')}
+      <div class="acts" style="margin-top:12px"><button class="main" data-qt="phaoluu">Xem lại và lưu</button></div>
+      <h3>Lịch sử đổi</h3>${table(['Lúc', 'Trò', 'Đổi', 'Ai, lý do'], mp.lichsu.map(h => `<tr><td class="nw">${when(h.at)}</td><td>${esc(gameName(h.tro))}</td><td>${phaoChu(h.truoc)} → <b>${phaoChu(h.sau)}</b></td><td>${esc(h.ai)}<small>${esc(h.lydo)}</small></td></tr>`), 'Chưa đổi lần nào.')}`;
+  };
+  const vePhao = r => { r.querySelector('.pti').innerHTML = phaoTi(r.dataset.phaotro, docPhao(r)); };
+  document.addEventListener('input', e => { const r = e.target.dataset.phao && e.target.closest('[data-phaotro]'); if (r) vePhao(r); });
+  async function luuPhao() {
+    const d = {};
+    for (const r of document.querySelectorAll('[data-phaotro]')) {
+      const id = r.dataset.phaotro, x = docPhao(r), loi = kiemPhao(id, x), v = JSON.stringify(x) === JSON.stringify(PHAO_GOC) ? null : x;
+      if (loi) throw new Error(`${gameName(id)}: ${loi}`);
+      if (JSON.stringify(v) !== JSON.stringify(mp.phao[id] ?? null)) d[id] = v;
+    }
+    const ids = Object.keys(d); if (!ids.length) return note('Chưa đổi gì.', true);
+    const lo = ids.filter(id => phaoLo(tiLePhao(mp, id, d[id] ?? PHAO_GOC)));
+    mo(`<h2>Lưu pháo bắn cá</h2><p>Áp cho mọi người chơi.</p>${table(['Trò', 'Đổi', 'Pháo trả'], ids.map(id => `<tr><td><b>${esc(gameName(id))}</b></td><td>${phaoChu(mp.phao[id])} → <b>${phaoChu(d[id])}</b></td><td>${phaoTi(id, d[id] ?? PHAO_GOC)}</td></tr>`), '')}<form id="tlf">${lo.length ? `<p class="am"><b>⚠ ${lo.map(id => esc(gameName(id))).join(', ')}: pháo trả trên 100%, càng bắn người chơi càng lãi.</b></p><label class="check"><input type="checkbox" name="xacnhan" required>Tôi hiểu và vẫn muốn lưu</label>` : ''}${lyDo}<div class="acts"><button type="button" data-close>Hủy</button><button class="main">Lưu ${ids.length} trò</button></div></form>`, true);
+    gui($('tlf'), 'qt/phao', x => ({ doi: d, xacnhan: !!x.xacnhan?.checked }), () => { hop.close(); note('Đã lưu pháo bắn cá.'); return render(); });
+  }
+
   // ===== Ca ban va no hu =====
   let tm = null, sua2 = {}, caTro = 'luoi'; // sua2: { khoa: gia tri moi hoac null = mac dinh } chua luu
   const nay2 = k => k in sua2 ? sua2[k] : tm.muc[k] ?? null;
@@ -277,6 +332,8 @@ const QT = (() => {
     else if (qt === 'camd') datCa(id, ''); else if (qt === 'cave') tm.ca[caTro].ds.forEach(f => datCa(f.id, ''));
     else if (qt === 'humd') datHu(b.closest('tr'), true); else if (qt === 'tmbo') { sua2 = {}; render(); } else if (qt === 'tmluu') lam(async () => luuThem());
     else if (qt === 'tlxem') lam(() => xemTile(id)); else if (qt === 'tlmd') datMuc(id, ''); else if (qt === 'tlve') Object.keys(tl.bang).forEach(i => datMuc(i, '')); else if (qt === 'tlbo') Object.keys(doi).forEach(i => datMuc(i, String(tl.muc[i] ?? ''))); else if (qt === 'tlluu') lam(luuTile);
+    else if (qt === 'sanhmd') document.querySelectorAll(`[data-sanh^="${id}:"]`).forEach(i => { i.value = ''; }); else if (qt === 'sanhluu') lam(luuSanh);
+    else if (qt === 'phaomd') { const r = b.closest('tr'); r.querySelectorAll('[data-phao]').forEach(i => { i.value = PHAO_GOC[i.dataset.phao]; }); vePhao(r); } else if (qt === 'phaoluu') lam(luuPhao);
     else if (qt === 'mbat') act(b, () => api('qt/may/bat', { id: n, bat: !!v }));
     else if (qt === 'mon') suaMon(n || 0); else if (qt === 'monbat') { const m = dsMon.mon.find(x => x.id === n); act(b, () => api('qt/mon', { mon: { ...monGoc(m), bat: !m.bat } })); }
     else if (qt === 'sksua') suaSk(id); else if (qt === 'skban') suaSk(id, true); else if (qt === 'sknhan') lam(() => skNhan(id)); else if (qt === 'sktr') lam(() => skNhan(id, +v)); else if (qt === 'sklen' || qt === 'skxuong') act(b, () => api('promo/order', { id, huong: qt === 'sklen' ? -1 : 1 }));

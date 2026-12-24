@@ -212,3 +212,30 @@ Tên làm việc: "Kho Báu Đáy Vịnh". Nhân vật chính: nữ thợ lặn 
 8. Cá xanh có điện và bong bóng tím trắng: là gì, trả bao nhiêu.
 9. Menu bên phải khi mở.
 10. Màn dọc trên điện thoại.
+
+---
+
+## Bổ sung 24/12/2026
+
+Nguồn: xem lại chuỗi b, c, d, s. Không có ảnh mới của trò này.
+
+- [Thấy] Màn d1 dày hơn các trò kia: đếm mắt khoảng 50-60 con, riêng đàn cá cam khoảng 25. Sai số có thể lớn vì cá chồng nhau.
+- [Thấy] s3 có năm vòng nhân x2-x5 cùng lúc và ba bong bóng tím trắng; vòng có hai kiểu hình.
+- [Thấy] Hình ba kỹ năng xám: sao băng rơi, tâm ngắm có xương cá, quả cầu lửa có đuôi. Tên, giá, tác dụng chưa rõ.
+- [Thấy] Cá mập vàng rộng khoảng 26% màn, đi khoảng 4,9% bề ngang/s.
+- [Thấy] Cùng tên LaniQuynh89 nhưng ảnh đại diện khác nhau giữa chuỗi b và d. Số dư giảm 28.886, 17.442, 28.332, không chia hết cho 20.000. Chưa rõ là người thật, máy, hay số đang chạy.
+- Hình tiên cá của họ hở ngực: không dùng làm mẫu.
+
+## So với bản OmegaVI đang có
+
+Phần chung ở `jackpot-fishing.md` mục 11. Bảng hệ số của mình đã rõ hơn: có cả tỉ lệ bắt và số nhận.
+
+| Còn thiếu hoặc khác | Bản mình hiện nay | Nên làm | Độ khó | Mức |
+|---|---|---|---|---|
+| Đàn cá nhỏ dày | đàn tối đa 5 con | đàn 8-10 con nhỏ ở đồ họa Cao, trong trần cá chung | Vừa | B |
+| Nhiều nấc hệ số nhỏ | 2, 3, 5, 8, 12, 20, 30, 45, 70, 150 | đủ dùng; thêm loài thì phải chạy lại test tỉ lệ | | C |
+| Vòng nhân x2-x5 quanh cá | không có | chỉ khi chủ dự án duyệt. Hiện hệ số đã nhân ngay trên cá; tỉ lệ bắt chia theo hệ số đó để vẫn 95,5% | Vừa | B |
+| Súng mỗi cấp khác dáng | 4 súng x 5 vùng | đã có; so ở cỡ điện thoại xem 100 và 500 có đủ khác nhau | Dễ | C |
+| Chọn phòng theo mức | một bàn, bốn mức đạn | không cần | | Không làm |
+
+Cách tính vòng nhân an toàn: cá x5 mang vòng x3 thì hiện x15 và tỉ lệ bắt là 95,5% / 15, khoảng 6,4%. Con cá trở nên khó bắt hơn, phải ghi rõ trong luật.

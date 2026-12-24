@@ -183,3 +183,24 @@ dialog.g-tienlen .msg.tl-luot{width:fit-content;max-width:100%;margin-inline:aut
 @keyframes tl-xoay{to{rotate:360deg}}
 @media(prefers-reduced-motion:reduce){.g-tienlen .tl-den,.g-tienlen .tl-face:before,.g-tienlen .tl-ket{animation:none}}
 @keyframes tl-shout{0%{opacity:0;scale:3;filter:blur(14px)}14%{opacity:1;scale:1;filter:none}80%{opacity:1;scale:1.06;filter:none}100%{opacity:0;scale:1.2;filter:blur(9px)}}
+
+/* Ban that dung bang Blender (assets/generated/nguon/banbai.py), den long hai goc, la bai bo moi */
+dialog.g-tienlen .tl-felt{border-radius:0;box-shadow:none;background:url(../assets/generated/tienlen/lop/ban_doc.webp) 50%/100% 100% no-repeat;filter:drop-shadow(0 14px 16px #000c)}
+dialog.g-tienlen .tl-felt:before,dialog.g-tienlen .tl-felt:after{content:'';position:absolute;inset:auto;top:-10px;left:0;z-index:1;width:36px;height:54px;border:0;border-radius:0;box-shadow:none;background:url(../assets/generated/tienlen/lop/den.webp) 50%/contain no-repeat;transform-origin:50% 0;animation:tl-lac 3.4s ease-in-out infinite alternate;filter:drop-shadow(0 0 12px #ff5a1faa);pointer-events:none}
+dialog.g-tienlen .tl-felt:after{left:auto;right:0;animation-delay:-1.7s}
+dialog.g-tienlen .tl-felt .tl-den{inset:14% 10%;border-radius:50%}
+.g-tienlen .bn-la.tl-pc{position:static;display:block;height:auto;aspect-ratio:63/88;box-shadow:inset 0 0 0 1px #0003;font-family:'Baloo 2',sans-serif}
+.g-tienlen .bn-la.tl-heo{background:linear-gradient(165deg,#fffdf2,#ffe9a8);box-shadow:inset 0 0 0 2px #c99a3f}
+.g-tienlen .tl-lung{display:block;border-radius:4px}
+.g-tienlen .tl-fan i{border:0;background:url(../assets/generated/longho/lop/lung.webp) 50%/100% 100%}
+.g-tienlen .tl-face{box-shadow:0 6px 10px #000c}
+@media(min-width:600px){
+  dialog.g-tienlen .tl-felt{background-image:url(../assets/generated/tienlen/lop/ban_ngang.webp)}
+  dialog.g-tienlen .tl-felt:before,dialog.g-tienlen .tl-felt:after{width:60px;height:90px;top:-14px;left:14px}
+  dialog.g-tienlen .tl-felt:after{left:auto;right:14px}
+}
+@media(orientation:landscape) and (max-height:500px){
+  dialog.g-tienlen .tl-felt:before,dialog.g-tienlen .tl-felt:after{display:none}
+}
+@keyframes tl-lac{from{rotate:-4deg}to{rotate:4deg}}
+@media(prefers-reduced-motion:reduce){dialog.g-tienlen .tl-felt:before,dialog.g-tienlen .tl-felt:after{animation:none}}

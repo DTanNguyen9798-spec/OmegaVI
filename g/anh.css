@@ -63,19 +63,11 @@ body:has(dialog[open])>:not(dialog),body:has(dialog[open])>:not(dialog) *,body:h
 .banner .dots button:before{content:'';display:block;position:static;width:9px;height:9px;margin:auto;border-radius:9px;background:#fff9;box-shadow:0 0 3px #000;-webkit-mask:none;mask:none;animation:none}
 .banner .dots button[aria-current=true]:before{width:20px;background:#ffd23e}
 .ava img{width:100%;height:100%;object-fit:contain;transform:scale(1.12)}
-/* Rong ho: lao vao nhau, ham tap, rau bay phap phoi */
+/* Rong ho: hai dau thu lao vao nhau */
 .k-vot{animation:avot var(--n) var(--l) ease-in-out infinite}
 .k-vop{animation:avop var(--n) var(--l) ease-in-out infinite}
-.k-hamt{animation:ahamt var(--n) var(--l) ease-in-out infinite}
-.k-hamp{animation:ahamp var(--n) var(--l) ease-in-out infinite}
-.k-raut{animation:araut .5s var(--l) ease-in-out infinite alternate}
-.k-raup{animation:araup .45s var(--l) ease-in-out infinite alternate}
 @keyframes avot{0%,100%{translate:-2% 0;scale:1}35%{translate:-3.5% -1%;scale:.98}50%{translate:4% 0;scale:1.07}56%{translate:2.6% .8%}62%{translate:4% -.6%}70%{translate:2.6% .4%}}
 @keyframes avop{0%,100%{translate:2% 0;scale:1}35%{translate:3.5% -1%;scale:.98}50%{translate:-4% 0;scale:1.07}56%{translate:-2.6% .8%}62%{translate:-4% -.6%}70%{translate:-2.6% .4%}}
-@keyframes ahamt{0%,100%{translate:-2% 0;scale:1;rotate:-5deg}35%{translate:-3.5% -1%;scale:.98;rotate:-9deg}50%{translate:4% 0;scale:1.07;rotate:6deg}56%{translate:2.6% .8%;rotate:1deg}62%{translate:4% -.6%;rotate:6deg}70%{translate:2.6% .4%;rotate:0deg}}
-@keyframes ahamp{0%,100%{translate:2% -1%;scale:1}35%{translate:3.5% -3%;scale:.98}50%{translate:-4% 2.6%;scale:1.07}56%{translate:-2.6% .6%}62%{translate:-4% 2.6%}70%{translate:-2.6% .4%}}
-@keyframes araut{from{transform:rotate(-4deg) skewY(-3deg)}to{transform:rotate(4deg) skewY(3deg) scale(1.04)}}
-@keyframes araup{from{transform:rotate(3deg) skewY(3deg)}to{transform:rotate(-4deg) skewY(-3deg) scale(1.04)}}
 @media(max-width:560px){.banner strong{font-size:22px}.banner button{padding-top:10px}.banner .sl>span:not(.tile3d){font-size:13px}.banner .dots{bottom:0}}
 
 /* O tro va bang quang cao: canh song ve bang canvas (g/sanhsong.js). Hinh nhieu lop chi hien khi canh chua tai xong */

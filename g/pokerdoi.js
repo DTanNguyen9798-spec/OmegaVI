@@ -53,7 +53,7 @@ PLAY.pokerdoi = (msg = '') => {
     <div class="pd-phai">    <p class="msg" role="status">${msg || (dang ? k >= 0 ? `Đang có: ${PK[k][0]}. Chạm lá muốn giữ` : 'Chạm lá muốn giữ' : g ? k >= 0 ? PK[k][0] : 'Không có bộ' : 'Chọn mức rồi chia bài')}</p>
     ${bangCu && k >= 0 ? `<p class="rule">Ván vừa rồi trả x${pdSo(g.he[k])} theo bảng lúc chia. Bảng đang hiện áp dụng cho ván sau.</p>` : ''}
     ${dang ? `<p class="pd-coc"><img src="${chipAnh(g.bet)}" alt=""> Đã đặt <b>${fmt(g.bet)}</b> chip</p><button class="go" id="pdDoi">${doi ? `Đổi ${doi} lá` : 'Giữ cả năm lá'}</button>`
-    : `${chipsRow()}<button class="go" id="pdChia">Chia bài</button>`}
+    : `${chipsSanh('pokerdoi')}<button class="go" id="pdChia">Chia bài</button>`}
     <p class="rule">Chia năm lá. Chạm để giữ, rồi đổi các lá còn lại một lần. Trả theo năm lá sau khi đổi.</p>
     <p class="rule">Hệ số là số chip nhận lại, gồm cả tiền đặt. Chip lẻ làm tròn ngẫu nhiên, trung bình đúng hệ số.</p>
     <p class="rule">Tổng trả về lý thuyết khoảng ${pdSo(+(pdRtp(he) * 100).toFixed(2))}% khi giữ bài theo cách tối ưu, giữ cách khác thì thấp hơn. Bộ 52 lá xáo mới mỗi ván.</p></div>`;

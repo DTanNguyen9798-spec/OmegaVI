@@ -78,3 +78,10 @@
 #dlg.g-caothap .chips{margin:6px 0}
 #dlg.g-caothap #body>:is(.ct-batdau,.ct-dung){position:sticky;bottom:6px;z-index:6}
 }
+/* dien thoai xoay ngang: bo tieu de, khung thap lai de nut Lat bai/Dung nam trong man hinh */
+@media(min-aspect-ratio:1/1) and (max-height:480px){
+#dlg.g-caothap h2{display:none}
+.g-caothap .ct-khu{--h:calc(100dvh - 192px)}
+.g-caothap .ct-khu:has(.cho){--h:calc(100dvh - 232px)}
+#dlg.g-caothap #body>:is(.ct-batdau,.ct-dung){position:sticky;bottom:0;z-index:6}
+}

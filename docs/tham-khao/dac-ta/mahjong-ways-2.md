@@ -272,3 +272,23 @@ Dở:
 6. Vòng miễn phí: màn vào, thanh hệ số tới x10, màn tổng kết. Nguồn như mục 5.
 7. Các mức thắng lớn. Nguồn như mục 5.
 8. Màn ngang rộng, và màn dọc trên điện thoại thật.
+
+## 9. So với bản OmegaVI đang có (24/12/2026)
+
+Xem lại ảnh: không có ảnh mới, không có cảnh quay hay bảng trả thưởng, nên phần nhìn thấy ở trên giữ nguyên. So bằng cách đọc `g/slot.js`, `g/quay.js`, `g/vuontrai.js`, `g/khongoc.js` ở `b0ded3d`; **chưa chạy thử game**.
+
+**Đã có, không cần làm lại:** rơi nối tiếp có thang hệ số với nấc đã qua, đang sáng, kế tiếp (`trungthu` x1, 2, 3, 5, 8; `vuontrai` x1, 2, 4, 7, 10); trò nhiều đường (`caoboi`, `khongoc`, 243 cách); quay nhanh; bảng trả thưởng và tỉ lệ hoàn trong trò; lượt miễn phí tự chạy; màn thắng lớn; không ăn mừng khi ván không lãi; nhịp dừng cột không theo kết quả.
+
+| # | Còn thiếu hoặc khác | Bản mình hiện nay | Nên làm | Độ khó | Mức |
+|---|---|---|---|---|---|
+| 1 | Kết quả ở máy chủ | trình duyệt rút | bước 2 của `docs/chong-an-gian.md`. Cần Opus review | Vừa-Khó | A |
+| 2 | Chạm để bỏ qua | `slot.js`, `vuontrai.js` có; `quay.js` (4 trò) không có, chỉ bỏ qua được màn thắng lớn | thêm cho `quay.js`, dùng cùng cách với `slot.js` | Dễ | A |
+| 3 | Tự quay | cố định 10, chỉ tự dừng khi hết chip | chọn 10 / 30 / 50; dừng khi giảm quá một mức chip, khi có lượt miễn phí hoặc thắng lớn | Dễ | A |
+| 4 | Hiện phép tính thắng | `caoboi` ghi số cách, trò khác ghi tổng | một dòng "4 cột x 6 cách x hệ số 3 = 720" | Dễ | A |
+| 5 | Câu dạy luật lúc chờ | không có | 3-4 câu ngắn, đổi mỗi 5 s, dừng khi quay | Dễ | B |
+| 6 | Hình khung vàng đổi thành hình thay thế | không có | để cho trò mới ở việc 7; phải tính lại toàn bộ tỉ lệ | Khó | B |
+| 7 | Nhiều đường + rơi nối tiếp + thang hệ số trong một trò | có từng phần ở các trò khác nhau, chưa trò nào đủ ba | một trò mới, mô phỏng 94-97% trước khi dựng hình | Khó | B |
+| 8 | Lượt miễn phí có thang cao hơn | `trungthu` không có lượt miễn phí; trò khác chỉ nhân cố định | gộp vào trò mới, không sửa toán trò đang chạy | Khó | B |
+| 9 | Ba bộ code quay gần giống nhau | `slot.js`, `quay.js`, `vuontrai.js` | gom phần nút, tự quay, bỏ qua; làm trước trò mới. Không đụng phần toán | Vừa | B |
+
+Việc 2, 3, 4 chỉ đổi giao diện, không đổi tỉ lệ, làm được trước việc 1.
