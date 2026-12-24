@@ -161,9 +161,12 @@ test('gioi han thua moi ngay: tu choi khi dat them ma thua het thi qua muc; no h
     if (lo + muc > 1000) { chan++; assert.equal(r.status, 403, `${lo} ${muc}`); assert.equal(r.json.gioiHan, true); assert.match(r.json.error, /thua mỗi ngày bạn đã đặt: 1\.000 chip/); assert.ok(r.json.error.includes(`còn được thua ${(1000 - lo).toLocaleString('vi-VN')} chip`), r.json.error); assert.equal(a.w().chip, chip); }
     else { assert.equal(r.status, 200, `${lo} ${muc} ${r.json.error}`); lo += r.json.dat - r.json.tra; hu += r.json.hu || 0; }
     assert.equal((await a.goi('GET', 'gioihan')).json.homNay.lo, lo);
-    if (lo > 900) { await a.goi('POST', 'claim', { uid: a.id, ver: a.ver, id: 'chao' }).then(x => { if (x.status === 200) a.ver = x.json.ver; }); app.q('UPDATE gh_tra SET tra = tra + 800 WHERE pid = ?').run(a.id); lo -= 800; } // go bot de chay tiep; qua 500 chip khong doi lo
+    if (lo > 900) { await a.goi('POST', 'claim', { uid: a.id, ver: a.ver, id: 'chao' }).then(x => { if (x.status === 200) a.ver = x.json.ver; }); app.q('INSERT INTO gh_tra VALUES(?, ?, 800) ON CONFLICT DO UPDATE SET tra = tra + 800').run(a.id, new Date().toLocaleDateString('sv')); lo -= 800; } // go bot de chay tiep (thua lien tu dau thi chua co dong nao de UPDATE); qua 500 chip khong doi lo
   }
-  assert.ok(chan > 5 && hu > 0, `${chan} ${hu}`);
+  assert.ok(hu > 0, `${chan} ${hu}`);
+  // Vong tren an may thi it khi cham muc: dua so thua len dung 950 de chac chan co lan bi chan
+  app.q('INSERT INTO gh_tra VALUES(?, ?, ?) ON CONFLICT DO UPDATE SET tra = tra + excluded.tra').run(a.id, new Date().toLocaleDateString('sv'), lo - 950); assert.equal((await a.goi('GET', 'gioihan')).json.homNay.lo, 950);
+  const chip = a.w().chip, x = await a.tx(100); assert.equal(x.status, 403); assert.match(x.json.error, /còn được thua 50 chip, lệnh này có thể thua 100/); assert.equal(a.w().chip, chip);
   let r = (await a.dat({ thuaNgay: 5000 })).json; assert.equal(r.muc.thuaNgay, 1000); assert.ok(r.cho.thuaNgay.tu - Date.now() > 6 * 864e5); assert.equal((await a.dat({ thuaNgay: 500 })).json.muc.thuaNgay, 500); assert.equal((await a.dat({ thuaNgay: 0 })).status, 400);
 });
 
