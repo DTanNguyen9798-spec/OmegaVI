@@ -43,7 +43,7 @@ Quy ước dùng trong tài liệu: **[Thấy]** có trong ảnh. **[Suy đoán]
 | Đông cứng | giá ghi 30.000 | thời gian đông cứng, tác dụng lên cá lớn. Giá giữ nguyên 30.000 ở cả mức 200 và 10.000 |
 | Tích lũy | đồng hồ tròn góc trái dưới | tích gì, đầy thì được gì |
 | Cá ngũ sắc | biển báo "cơ hội mở bàn xoay" | bàn xoay có những ô nào |
-| Cua ba nòng pháo | chết thì nổ cầu sáng trắng xanh | hạ thêm bao nhiêu cá |
+| Cua ba nòng pháo | có cầu sáng trắng xanh ở cua, cá quanh đó phóng to rồi nhỏ lại (mục 10) | cua đã chết hay đang ra chiêu; hạ thêm bao nhiêu cá |
 | Sét | cầu điện bọc từng con, nối bằng tia | con nào kích hoạt |
 
 ---
@@ -90,9 +90,10 @@ Trò chạy liên tục, không chia ván.
 | Đổi mức cược | đổi ngay | [Thấy] số, hình pháo và hũ cùng đổi |
 | Biển "Mở khóa" / "Gấp bội" | chưa rõ | hiện trên pháo khi qua mốc |
 | Trúng đạn | đạn hóa lưới, cá nhuộm đỏ/hồng | [Thấy] thời lượng chưa đo được |
-| Cua pháo nổ | cầu trắng còn sáng qua ít nhất 2 khung, tức trên 0,4 s | [Thấy] c1-c2 |
+| Cua pháo nổ | cầu trắng còn sáng suốt 4 khung, tức ít nhất 1,2 s | [Thấy] c1-c4 (sửa 24/12, trước ghi 0,4 s) |
 | Chuỗi sét | hiện ở cả hotro1 và hotro2, cách nhau khoảng 2 s | [Thấy] không chắc là cùng một lần sét |
 | Vòng thắng lớn | chưa rõ | chỉ một khung (menu.jpg) |
+| Đợt cá xếp hình | có thật, xem mục 10; dài bao lâu chưa rõ | [Thấy] 0.jpg, anh/03, anh/04 |
 | Đổi cảnh, đợt cá trùm | chưa rõ | chưa chụp được |
 
 ---
@@ -101,13 +102,13 @@ Trò chạy liên tục, không chia ván.
 
 - [Thấy] Cá nhỏ đi thành đàn 4-10 con, lệch pha nhau. Mực lớn co duỗi xúc tu và đảo mắt. Cá đuối vỗ vây. Đồng xu xoay quanh cá quái. Đuôi cá ngũ sắc uốn mềm.
 - [Thấy] Trúng đạn: lưới màu cam dính trên thân, cả thân nhuộm đỏ hoặc hồng.
-- [Thấy] Cua pháo chết: cầu trắng xanh rộng khoảng 15% màn, bong bóng tỏa ra xung quanh.
+- [Thấy] Cua pháo nổ (chưa chắc là chết): cầu trắng xanh rộng khoảng 15% màn, bong bóng tỏa ra xung quanh.
 - [Thấy] Sét: cầu điện xanh bọc từng con, đường kính 9-19% tùy cỡ cá, nối nhau bằng tia.
 
 | Mức thắng | Bản tham khảo | Đề xuất OmegaVI |
 |---|---|---|
 | Nhỏ (dưới x10) | chưa rõ | số nổi 0,6 s, 3-5 xu bay về pháo |
-| Vừa (x10 đến dưới x50) | chưa rõ | số lớn hơn, 10-15 xu, một tiếng chuông |
+| Vừa (x10 đến dưới x50) | x40 đã có huy hiệu tròn nhỏ trên pháo người thắng (mục 10) | số lớn hơn, 10-15 xu, một tiếng chuông |
 | Lớn (x50 đến dưới x200) | vòng cầu vồng có mặt linh vật, số vàng bên dưới | huy hiệu tròn OmegaVI 1,5 s, không che pháo |
 | Rất lớn (từ x200) / hũ | chưa rõ | biển giữa trên 3 s, chạm để bỏ qua, cá vẫn bơi |
 
@@ -200,4 +201,76 @@ Tên làm việc: "Bãi Cát Trong". Mọi hình tự dựng, không dùng tên 
 6. Trúng hũ từ đầu đến cuối.
 7. Danh sách sảnh khi bấm mũi tên; menu Balo, Thắng thêm.
 8. Bàn đủ người, để xác định có 3 hay 4 chỗ.
-9. Màn dọc trên điện thoại.
+9. Màn dọc trên điện thoại thật (cửa sổ gần vuông đã có, mục 10).
+
+---
+
+## 10. Bổ sung 24/12/2026
+
+Nguồn: xem lại chuỗi c, d, sung, hotro và 21 ảnh mới trong `anh/jackpot-fishing/` (01-05, no-01 đến no-16). Bảng cá vẫn chưa chụp được.
+
+### Đợt cá và đội hình
+- [Thấy] **Có đợt cá xếp hình.** 0.jpg và anh/04: hai cua ở hai mép, khoảng 10 bạch tuộc nối thành đường cong chữ S, 4-5 cá vàng dài chen giữa. anh/03: các hàng chéo cá nhỏ, cá vàng tròn và sư tử tạo thành chữ X.
+- [Thấy] **Cảnh có kịch bản sẵn.** sung3 (23/12) và anh/05 (24/12) là hai lần vào bàn khác nhau nhưng cùng mực lớn, cá quái vành xu, cá đuối lam và vàng, sứa, sư tử, gần như trùng từng vị trí.
+- [Thấy] anh/03, 04, 05 cách nhau 17-18 s theo giờ lưu tệp: hai cảnh xếp hình, rồi cảnh mực lớn. `ghi-nhanh.md` ghi khoảng 3 giây; tôi lấy theo giờ lưu tệp.
+- [Thấy] Khoảng 23-25 con trên màn.
+
+### Người khác hạ cá lớn (no-01 đến no-16)
+Số thứ tự tệp không theo thời gian. Tôi xếp lại theo số dư giảm dần và số hũ tăng dần: 03, 02, 01, 04; rồi 05, 08, 06 và 13, 12, 10, 09 và 11, 07, 14 và 15, 16. Khoảng cách giữa các khung chưa rõ.
+
+| Lần | Cá | Mức cược | Thưởng | Bội số suy ra |
+|---|---|---|---|---|
+| 1 | cá vàng dài | 500 | 27.500 | x55 |
+| 2 | cá quái tím vành xu | 400 | 16.000 | x40 |
+
+- [Suy đoán] Bội số đúng nếu thưởng là của một con và mức cược chưa đổi. Mỗi loài mới có một lần, chưa biết hệ số cố định hay có khoảng.
+- [Thấy] Mức thắng này dùng **huy hiệu tròn nhỏ** ngay trên pháo người thắng: vòng cầu vồng, hình con cá vừa hạ ở giữa, số vàng bên dưới. Rộng khoảng 13-15% bề ngang bàn, giữa màn vẫn trống.
+- [Thấy] Thêm số "+27.500", "+16.000" ở chỗ thấp hơn. Lần 1 có cụm khoảng 11 xu mờ xếp hình thoi giữa màn.
+- [Thấy] Huy hiệu còn hiện khi người đó đã bắn thêm 8 viên (695.205 còn 692.005); số cộng mất trước, sau khoảng 5-7 viên. Người thắng không phải ngừng bắn. [Suy đoán] Khoảng 1 s nếu nhịp bắn là 7-8 viên/s.
+- [Thấy] Quầng tròn quanh pháo mình phồng lên thu lại suốt lúc chờ.
+- [Thấy] Bàn này có nền khác: cát sáng, san hô lục và cam. Trò có ít nhất hai nền.
+
+### Nhịp và tốc độ (đo từ khung hình)
+| Việc | Số đo | Căn cứ |
+|---|---|---|
+| Nhịp bắn người khác | 7,2 và 8,2 viên/s | số dư giảm 14 viên trong 1,945 s (d3-d8); 17 viên trong 2,06 s (hotro1-2) |
+| Cá vàng tròn, cá quái vành xu | khoảng 8-9% bề ngang/s | hai khung liền nhau |
+| Mực lớn, cá đuối | khoảng 6% bề ngang/s | hai khung liền nhau |
+| Lưới dính trên cá heo | ít nhất 1 s | d5-d8 |
+
+- [Thấy] Cá heo hồng ở d5-d6, xanh lại ở d7, hồng ở d8: nhuộm nháy theo từng viên trúng, không nhuộm liên tục.
+- [Thấy] c1-c4: cua lật ngửa đứng yên, có luồng xoáy; một bạch tuộc to gấp khoảng 2,5 lần rồi nhỏ lại. [Suy đoán] Cá bị hất về phía người xem. Chưa rõ là hút vào hay thổi ra.
+
+### Giao diện
+- [Thấy] Bệ pháo có nhãn "LV0" và thanh tiến độ. Công dụng chưa rõ.
+- [Thấy] Hũ khóa thay phiên giữa số và chữ "Cược 5đ mở khóa", "Cược 0,8đ mở khóa", trong khi bảng dấu hỏi ghi 5000 và 800. Hai đơn vị trong một trò, dễ nhầm.
+- [Thấy] Cửa sổ gần vuông (911x967): bàn giữ 16:9, nằm khoảng y 20-79%, phần trên dưới để đen. Bàn không dàn lại theo màn dọc.
+- [Thấy] Tranh giới thiệu có "99999.99", "888X", "35520". Đây là quảng cáo, không phải bảng trả thưởng.
+- Nút tròn hình mặt ở x khoảng 96%, y 13% thuộc trang chứa trò, không thuộc trò.
+
+---
+
+## 11. So với bản OmegaVI đang có (chung cho cả 5 bàn cá)
+
+Đọc `g/luoi.js` ở `b0ded3d`, `docs/phan-tich-ban-ca.md`, ảnh trong `thu-dung/jackpot-fishing/`. **Chưa chạy thử game.** Năm bàn `luoi`, `longcung`, `bangcuc`, `mientay`, `vucsau` dùng chung một engine nên bảng này áp cho cả năm; các đặc tả bắn cá khác chỉ ghi phần riêng.
+
+**Đã có, không cần làm lại:** bóng đổ; bốn cỡ súng khác hình; nhãn hệ số trên cá từ x12; nhuộm đỏ khi trúng; lưới bung theo vùng; xu bay về súng; Khóa, Tự bắn, ba kỹ năng mỗi vùng; trùm có báo trước; biển thắng lớn từ x20; bảng luật có hệ số và tỉ lệ bắt; ba tài khoản ghi "Máy"; giảm chuyển động và ba mức đồ họa.
+
+**Bản mình hơn:** ghi rõ hệ số, tỉ lệ bắt và 95,5% ngay trong trò; hoàn chip viên trượt; kỹ năng không đổi xác suất.
+
+| # | Còn thiếu hoặc khác | Bản mình hiện nay | Nên làm | Độ khó | Mức |
+|---|---|---|---|---|---|
+| 1 | Kết quả ở máy chủ | trình duyệt rút kết quả và cộng chip | bước 6 của `docs/chong-an-gian.md`: gửi đạn theo loạt, máy chủ quyết. Cần Opus review | Khó | A |
+| 2 | Nhịp bắn và tốc độ tiêu chip | nhịp cài đặt 42 / 32 / 24 / 17 viên/s ở mức 100 / 500 / 1K / 5K, so với 3-8 của các trò tham khảo | **chủ dự án chốt**, vì bản nhanh là chỉnh có chủ ý (`ee95f2b`). Tối thiểu nên hiện chip mỗi giây | Dễ | A |
+| 3 | Tự bắn | 100 viên rồi tắt: chỉ khoảng 2,4 s ở mức 100, 6 s ở mức 5K | cho chọn 100 / 300 / 1.000 viên và mức chip dừng; hiện số viên còn lại | Dễ | A |
+| 4 | Gộp số thắng | mỗi con một số; ảnh thử Miền Tây có "+200" và "+500" chồng nhau | gộp số của mình trong 0,4 s thành một số; số của "Máy" nhỏ và mờ hơn | Dễ | A |
+| 5 | Ăn mừng theo lãi | biển thắng lớn hiện giữa bàn 2,7 s cho mọi con từ x20, không xét chip đã bắn; giữ súng vào cá x20 thì có thể bắt khoảng 0,8-2 con mỗi giây nên biển gần như hiện liên tục | mức mừng xét lãi ròng của mẻ; mẻ lỗ chỉ hiện số nhận. Cá x20-x45 dùng huy hiệu nhỏ cạnh súng (như mục 10), biển giữa để cho x70 trở lên | Vừa | A |
+| 6 | Đợt cá xếp hình | thả ngẫu nhiên, đàn tối đa 5 con | 4-5 đội hình tự nghĩ (vòng tròn, chữ V, hai hàng ngược chiều, đường cong), cách 60-90 s, báo trước 2 s. Chỉ đổi đường bơi, giữ nguyên tỉ lệ bắt từng con | Vừa | A |
+| 7 | Chỉ chỗ cho người mới | dòng "Chạm vào cá để bắn" nằm giữa màn, che cá | mũi tên và quầng sáng ở súng mình, mất sau phát đầu; chuyển câu nhắc xuống gần súng | Dễ | A |
+| 8 | Mật độ | trần 25 con, màn nhỏ 19 | ở đồ họa Cao thử trần 35, thêm cho cá nhỏ; đo khung hình trước | Vừa | B |
+| 9 | Cá có tính năng | không có | chỉ làm khi chủ dự án duyệt luật. Giá trị các con bị hạ kèm phải tính vào tỉ lệ bắt con gốc để tổng vẫn 95,5% | Khó | B |
+| 10 | Kịch bản cảnh | thứ tự ngẫu nhiên hoàn toàn | xen cảnh thưa, đội hình, trùm để có nhịp; mỗi lúc một con lớn | Vừa | B |
+| 11 | Nút trùng việc | có cả nút cộng trừ và hàng chip để chọn mức đạn | giữ hàng chip, bỏ cộng trừ ở màn nhỏ | Dễ | C |
+| 12 | Hũ | không có | giữ như đã chốt trong `phan-tich-ban-ca.md`: không làm ô jackpot | | Không làm |
+
+Về mục 2: nếu mọi viên đều trúng cá, nhịp cài đặt tương ứng tối đa khoảng 4.200 chip/s ở mức 100 và 83.000 chip/s ở mức 5K; mức hao kỳ vọng 4,5% là khoảng 190 và 3.750 chip/s. Nhịp thật có thể thấp hơn vì chỉ cho 40 viên bay cùng lúc và máy chậm.

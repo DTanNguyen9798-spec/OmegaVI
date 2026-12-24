@@ -1,44 +1,51 @@
 # Tổng hợp đặc tả và thứ tự việc
 
-Lập 23/12/2026 từ 23 đặc tả trong `dac-ta\`, `dung-hinh.md`, và đọc lướt code ở `D:\Code\OMEGAVI-dung` (nhánh `claude/dung-hinh-local`, `c5bf95d`). Hạn dự án: 03/01/2027.
+Lập 23/12/2026, viết lại mục 1, 2, 4 ngày 24/12/2026. Nguồn: đặc tả trong `dac-ta\`, `dung-hinh.md`, `docs/cloud/hang-cho.md` và code ở `D:\Code\OMEGAVI-dung` (`b0ded3d`). Hạn dự án: 03/01/2027.
 
-**Điểm chính:** phần lớn đặc tả viết như làm từ đầu, nhưng repo đã có 30 trò chơi được. Thứ tự dưới đây vì vậy là **nâng cấp trò đang có**, không phải dựng trò mới. Cột "Trò trong repo" ghép theo tên và luật trong code, tôi chưa chạy thử game.
+**Điểm chính:** phần hình của các trò ưu tiên đã ghép gần hết. Việc còn lại chủ yếu là **máy chủ giữ kết quả và chip**, rồi tới cách chơi của bắn cá và slot. Tôi so bằng cách đọc code và ghi chú, chưa chạy thử game.
 
-## 1. Đã dựng hình, ghép game (theo `dung-hinh.md`)
+## 1. Đã xong (theo `dung-hinh.md`, hàng chờ và lịch sử commit)
 
-| Trò | Hình | Ghép game | Còn thiếu |
-|---|---|---|---|
-| Tài Xỉu | Xong đợt A: xúc xắc, đĩa, bát, thẻ cửa | Xong, `3b72dab` | Nặn bát, lịch sử, biển thắng lớn, ô sảnh, bản MD5, thử điện thoại thật |
-| Rồng Hổ | Xong: đầu rồng, đầu hổ, lưng bài, J Q K | Xong, `cf493ff` | Ô sảnh; đầu thú trên điện thoại khoảng 110 px (muốn 150); vài chỗ vụn ở hổ; thử điện thoại thật |
-| Baccarat | Dùng chung lưng bài, J Q K mới | Có theo Rồng Hổ | Chưa làm riêng theo đặc tả |
-| Bắn cá (Bãi Cát Trong) | Mới dựng thử 4 con: đuối, đồi mồi, ghẹ, mực | **Chưa** | Đủ 180 khung (ước 20 phút dựng), ghép, trùm riêng |
-| Các trò còn lại | Chưa có ghi nhận trong `dung-hinh.md` | Chưa | Xem mục 2 |
+| Trò | Đã có | Còn thiếu |
+|---|---|---|
+| Tài Xỉu | hình mới, nặn bát, lịch sử, biển thắng lớn | bản MD5 |
+| Rồng Hổ | hình mới, ô sảnh, băng quảng cáo | vài chỗ vụn ở đầu hổ |
+| Xóc Đĩa | hình mới, Cược lại, Gấp đôi, ô sảnh | |
+| Bầu Cua | hình mới | |
+| Mini Poker, Cao Thấp, Thả Bi | hình mới, ô sảnh | |
+| Sicbo, Tài Xỉu Hai Nhịp | hình mới | điện thoại thấp còn phải cuộn |
+| Baccarat | lá thứ ba nằm ngang, điểm theo nhịp lật, sáng cửa thắng | vén bài, dải kết quả: chưa kiểm |
+| Diều | bảng trạng thái, vạch tự thu | |
+| Bắn cá, 5 bàn | hình mới gồm cua đồng riêng, 20 khung bơi thêm, bốn mức đạn, kỹ năng, bảng luật | xem mục 2 |
+| Slot | thang hệ số, ô trúng lóe, bảng trả thưởng; thêm Vườn Trái Ngọt, Kho Ngọc Cổ | xem mục 2 |
 
-Mục "chưa commit" của Rồng Hổ và bắn cá trong `dung-hinh.md` đã cũ: hình Rồng Hổ ở `cf493ff`, script bắn cá ở `12099ec`.
+Hầu hết ghi chú dựng hình đều ghi chưa thử trên điện thoại thật.
 
 ## 2. Thứ tự nên làm
 
-| # | Việc | Trò trong repo | Vì sao ở vị trí này | Độ khó |
-|---|---|---|---|---|
-| 1 | **Máy chủ rút kết quả và giữ chip** cho các trò chơi đơn, rồi khóa đường gửi nguyên ví `PUT /api/save` | Mọi trò; trên DEV mới có Tài Xỉu (`choi.js`) | Hiện người chơi có thể tự sửa số chip. Mọi đặc tả đều xếp việc này mức A, và phải xong trước LIVE. Đi theo lô: Bầu Cua, Xóc Đĩa, Rồng Hổ, Baccarat, Sicbo trước. Cần Opus review. Chờ chốt Q1 | Khó |
-| 2 | **Bầu Cua**: sửa lỗi mất nút Lắc ở 1280x720, dựng lại 6 con, đĩa, xúc xắc | `baucua` | Đặc tả A, hình rẻ, dùng lại đĩa và xúc xắc Tài Xỉu | Dễ-Vừa |
-| 3 | **Xóc Đĩa**: đĩa, bát, quân hai mặt; lắc và trượt mở; câu trạng thái rõ | `xocdia` | Đặc tả A, dùng lại bát đĩa Tài Xỉu | Dễ-Vừa |
-| 4 | **Tài Xỉu đợt B**: lịch sử, nặn bát, ô sảnh; kèm ô sảnh Rồng Hổ | `taixiu`, `longho` | Hoàn tất hai trò gần xong. Nặn bát dùng lại cho Xóc Đĩa. Việc này cũng nằm trong `docs/cloud/hang-cho.md` (mục B), cần giao một bên để không làm trùng | Vừa |
-| 5 | **Bắn cá**: dựng đủ khung 4 con và ghép; bóng đổ, pháo 5 cấp, bảng hệ số trong bàn, xu nổ, gộp số thắng | `luoi` trước, rồi 4 vùng nước còn lại | Script đã sẵn; phần dùng chung lợi cho cả 5 trò. Nền tối, phát sáng để cho `vucsau` | Vừa-Khó |
-| 6 | **Mini Poker**: khay 5 lá, cuộn và dừng, bảng hệ số có dòng sáng | `poker` | Đặc tả A, chơi một người, dùng bộ bài mới. Chưa làm hũ và 3 máy | Vừa |
-| 7 | **Baccarat VIP**: vén bài, dải kết quả; thêm cửa phụ nếu chốt | `baccarat` | B, dùng lại Rồng Hổ | Vừa |
-| 8 | **Thả Bi, Cao Thấp** | `thabi`, `caothap` | B, ít hình. Cao Thấp có lỗi lá A hiện x0.00, sửa sớm | Dễ-Vừa |
-| 9 | **Sicbo, Tài Xỉu Hai Nhịp** | `sicbo`, `hainhip` | B, dùng lại xúc xắc. Sicbo có lỗi đĩa đè chữ | Vừa |
-| 10 | **Sảnh bàn chung**: ô bàn, đồng hồ, lịch sử, nhãn "Máy" | `live.js` có 5 bàn | B. Đặc tả đòi 3-4 bàn chạy ổn trước; cần chạy thử để xác nhận | Vừa |
-| 11 | **Diều** (cùng kiểu Aviator), **Xì Dách**, **Tiến Lên** | `dieu`, `xidach`, `tienlen` | B. Vòng ván chung hoặc lượt nhiều người là phần nặng, có thể để sau hạn | Khó |
-| 12 | **Slot rơi nối tiếp** | Đã có luật rơi, hệ số tăng trong `g/slot.js` | B. Nâng trò đang có trước khi làm trò mới | Khó |
-| 13 | Để sau: Boom Legend, Wild Bounty, Lô Đề, Baccarat một người, Xóc Đĩa Live/Bình luận, Happy Fishing và Ocean King thành sân riêng, hũ | | C, hoặc chưa đủ dữ liệu | |
+| # | Việc | Trò trong repo | Vì sao ở vị trí này | Độ khó | Mức |
+|---|---|---|---|---|---|
+| 1 | **Máy chủ rút kết quả và giữ chip**, rồi khóa `PUT /api/save` | mọi trò, đi theo 7 bước của `docs/chong-an-gian.md` | người chơi còn sửa được chip; bắt buộc trước LIVE. Cần Opus review, làm lần lượt | Khó | A |
+| 2 | **Bắn cá, sửa nhanh**: gộp số thắng, thu nhỏ số của "Máy", chỉ chỗ người mới, chọn số viên và mức dừng cho Tự bắn, hiện chip mỗi giây | 5 bàn chung `g/luoi.js` | lợi cho cả 5 bàn, không đổi tỉ lệ. Nhịp bắn chờ chủ dự án chốt | Dễ | A |
+| 3 | **Slot, sửa nhanh**: chạm bỏ qua ở `quay.js`, chọn số lượt và mức dừng Tự quay, hiện phép tính thắng | các trò quay | không đổi tỉ lệ | Dễ | A |
+| 4 | **Bắn cá: ăn mừng theo lãi ròng của mẻ**, huy hiệu nhỏ cạnh súng cho cá x20-x45 | 5 bàn | tránh mừng khi đang lỗ; biển giữa bàn hiện quá dày khi bắn nhanh | Vừa | A |
+| 5 | **Bắn cá: đợt cá xếp hình** | 5 bàn | khác biệt lớn nhất về cảm giác chơi; chỉ đổi đường bơi | Vừa | A |
+| 6 | Thử trên điện thoại thật | mọi trò | cần người cầm máy | Dễ | A |
+| 7 | Bắn cá: nổ lệch nhịp, đàn cá nhỏ dày hơn ở đồ họa Cao, nhãn hệ số cho con đang ngắm, kính nứt theo vùng | 5 bàn | tô điểm, cần đo khung hình | Vừa | B |
+| 8 | Slot: câu dạy luật lúc chờ, phóng to nấc hệ số, gom phần code chung | các trò quay | làm trước trò quay mới | Vừa | B |
+| 9 | Baccarat vén bài, dải kết quả; sảnh bàn chung | `baccarat`, `live.js` | kiểm lại phần đã có trước khi làm | Vừa | B |
+| 10 | Cá có tính năng, vòng nhân | 5 bàn | chờ chủ dự án duyệt luật; tính vào 95,5%; sau việc 1 | Khó | B |
+| 11 | Trò quay mới: nhiều đường, rơi nối tiếp, thang hệ số | mới | mô phỏng trước khi dựng hình; có thể sau hạn | Khó | B |
+| 12 | Xì Dách, Tiến Lên theo Q7, Q8 | `xidach`, `tienlen` | lỗi Tiến Lên và Đếm Lá bị ăn quá 100% đã nằm ở mục "Chờ bạn" của hàng chờ | Khó | B |
+| 13 | Để sau: bàn bắn trên sông, trùm hệ số thay đổi, thang nhân đôi, Quay Số, Baccarat một người, Xóc Đĩa Live/Bình luận | | chưa đủ dữ liệu hoặc quá nặng | | C |
 
-Boom Legend: đặc tả không ghi ưu tiên cho cả trò, tôi xếp cuối vì phải dựng nhiều nhân vật mới.
+**Chạy song song được:** việc 2, 4, 5, 7 cùng sửa `g/luoi.js` nên làm lần lượt; việc 3 và 8 ở nhóm slot chạy song song với nhóm bắn cá được. Việc 1 làm riêng.
 
-**Chạy song song được:** việc 1 đụng máy chủ và chip, làm lần lượt; hình của việc 2, 3, 5 dựng cùng lúc được. Khi ghép, các việc cùng đụng `games.js` hoặc `mini.js` thì làm lần lượt.
+**Chờ chủ dự án chốt:**
+1. Nhịp bắn cá. Đang cài 17-42 viên/s, các trò tham khảo đo được 3-8. Giữ nhanh thì nên hiện chip mỗi giây; hoặc hạ xuống khoảng 8-12.
+2. Có làm cá tính năng và vòng nhân không.
 
-**Mượn ngay cho nhiều trò:** câu trạng thái rõ khi chờ (Xóc Đĩa Live), hệ số ghi ngay trên mục tiêu (Boom Legend), hiệu ứng xu nổ (Happy Fishing), nấc hệ số hiện tại ở giữa và thấy nấc kế tiếp (Wild Bounty).
+Chi tiết từng việc: bắn cá ở `jackpot-fishing.md` mục 11, slot ở `mahjong-ways-2.md` mục 9.
 
 ## 3. Quyết định đã chốt
 
@@ -65,13 +72,14 @@ Rồng Hổ không cần chốt gấp: code đã trả nửa cược khi Hòa đ
 
 Chỉ xem hoặc dùng chế độ thử, không cược.
 
-1. **Mini Poker**: cuộn hộp hướng dẫn để thấy bảng hệ số. Chỉ cần xem.
-2. **Bắn cá (cả 5 trò)**: bảng cá và hệ số trong menu; chuỗi trúng rồi hạ cá, khung 100 ms trở xuống. Riêng Mỹ Nhân Ngư đã có bảng hệ số.
-3. **Bầu Cua, Xóc Đĩa Mini, Tài Xỉu**: chuỗi lắc và mở bát, 200-300 ms một ảnh; trang luật (nút "?").
-4. **Màn dọc trên điện thoại thật** cho hầu hết các trò: nhiều bố cục dọc trong đặc tả mới là đề xuất, chưa có ảnh đối chiếu.
-5. **Slot** (Mahjong Ways 2, Wild Bounty): bảng trả thưởng và một lượt quay.
-6. **Bên trong bàn Live**: đủ một vòng cược, khóa, mở, trả.
-7. **Plinko, Aviator, Cao Thấp**: quay liền một lượt từ đầu tới lúc trả.
+1. **Bảng cá và hệ số của 4 trò bắn cá** (Jackpot Fishing, Ocean King, Happy Fishing, Boom Legend). Đợt 24/12 chưa chụp được: nút "?" và "Tiếp tục" bị một lớp trong suốt chặn. Mỹ Nhân Ngư đã có.
+2. **Bắn cá**: chuỗi trúng rồi hạ cá, khung 100 ms trở xuống; một đợt cá xếp hình từ đầu đến cuối.
+3. **Slot** (Mahjong Ways 2, Wild Bounty): bảng trả thưởng và một lượt quay.
+4. **Mini Poker**: cuộn hộp hướng dẫn để thấy bảng hệ số.
+5. **Bầu Cua, Xóc Đĩa Mini, Tài Xỉu**: chuỗi lắc và mở bát, 200-300 ms một ảnh; trang luật.
+6. **Màn dọc trên điện thoại thật** cho hầu hết các trò.
+7. **Bên trong bàn Live**: đủ một vòng cược, khóa, mở, trả.
+8. **Plinko, Aviator, Cao Thấp**: quay liền một lượt từ đầu tới lúc trả.
 
 Có ảnh nhưng chưa có đặc tả: `5-lions-dance`, `gates-of-olympus` (kẹt ở màn tải) và `avia-masters` (mới có màn khởi động). Chưa đủ để viết, cần chụp lại.
 

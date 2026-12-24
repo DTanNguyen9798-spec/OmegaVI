@@ -83,6 +83,8 @@ Chạy `node dev.js`. Thành viên: http://localhost:8130/gioithieu.html và htt
 - Đại lý là tài khoản đạt cấp từ bậc thứ hai trở lên, hoặc được quản trị chỉ định. Trang của đại lý: từ trang giới thiệu, mục **Đại lý và mã khuyến mãi** (tạo mã, xem chip đã dùng và doanh thu nhánh mình).
 - Người chơi đổi mã ở đúng ô nhập mã của mục Sự kiện.
 
+Báo cáo so kỳ và dự báo (chỉ DEV): trang quản trị, **Báo cáo**, thẻ **So kỳ và dự báo**. Muốn xem thử biểu đồ khi chưa có số thì bấm **Tạo dữ liệu mẫu**; số mẫu không ghi vào cơ sở dữ liệu.
+
 ## 7. Hình 3D
 Mỗi trò có một thư mục ở `assets/generated/<tên trò>/lop`. Mỗi tệp `.webp` là một lớp chuyển động. Cách dựng lại hình: xem `assets/generated/nguon/README.md`.
 

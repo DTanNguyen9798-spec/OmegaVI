@@ -81,3 +81,65 @@ const promoLive = p => { const n = day() + ' ' + new Date().toLocaleTimeString('
 // Diem danh moi ngay (diem). May chu va sanh cung doc so nay
 const DIEM_NGAY = 1000, DIEM_NGAY_CHU = '1.000';
 const activePromos = () => CFG.promos.filter(promoLive);
+
+// ===== Muc cua tung sanh (dan moi vien, chip moi van) do quan tri dat: CFG.sanh = { tro: { sanh: [muc] } }. Khong dat thi tro giu muc cua minh =====
+const SANH_BAN = [{ id: 'thuong', ten: 'Sảnh Thường', muc: [100, 500] }, { id: 'lon', ten: 'Sảnh Lớn', muc: [1000, 5000] }], SANH_BAI = [{ id: 'chinh', ten: 'Sảnh chính', muc: [10, 50, 100, 500] }];
+const SANH = { ...Object.fromEntries(['luoi', 'mientay', 'vucsau', 'longcung', 'bangcuc'].map(id => [id, SANH_BAN])), ...Object.fromEntries(['tienlen', 'demla', 'phom', 'xidach', 'caothap', 'baicao', 'poker', 'pokerdoi', 'baccarat'].map(id => [id, SANH_BAI])) };
+// Tro da doc muc tu day. Chua noi thi quan tri va may chu khong nhan muc rieng (neu nhan, nguoi choi dat muc cu se bi ghi nghi van oan)
+const SANH_NOI = ['luoi', 'mientay', 'vucsau', 'longcung', 'bangcuc', 'phom', 'baicao', 'poker', 'pokerdoi', 'tienlen', 'demla', 'xidach', 'caothap', 'baccarat'];
+// Dem La giu truoc 26 lan muc nen tran thap hon (26 x muc <= 10 trieu)
+const sanhGioi = id => SANH[id] === SANH_BAN ? { min: 10, max: 1e5, tu: 1, den: 4 } : { min: 10, max: id === 'demla' ? 384615 : 1e7, tu: 1, den: 5 };
+// '' la hop le, nguoc lai la cau bao loi. Muc tang dan qua ca cac sanh cua tro
+function kiemSanh(id, c) {
+  if (!SANH_NOI.includes(id)) return 'Trò này chưa chỉnh được mức.';
+  const g = sanhGioi(id), so = n => n.toLocaleString('vi-VN'); let truoc = 0;
+  if (c === null || typeof c !== 'object' || Object.keys(c).length !== SANH[id].length) return 'Cần đủ mức cho mọi sảnh của trò.';
+  for (const s of SANH[id]) {
+    const m = Object.hasOwn(c, s.id) ? c[s.id] : null;
+    if (!Array.isArray(m) || m.length < g.tu || m.length > g.den) return `${s.ten}: cần từ ${g.tu} đến ${g.den} mức.`;
+    for (const n of m) {
+      if (!Number.isSafeInteger(n) || n < g.min || n > g.max) return `${s.ten}: mỗi mức là số nguyên từ ${so(g.min)} đến ${so(g.max)}.`;
+      if (n <= truoc) return `${s.ten}: các mức phải tăng dần, sảnh sau cao hơn sảnh trước.`;
+      truoc = n;
+    }
+  }
+  return '';
+}
+// Muc quan tri da dat: [{ id, ten, muc }], hoac undefined de tro dung mac dinh cua minh
+const mucSanh = id => { const c = CFG.sanh?.[id]; return c && !kiemSanh(id, c) ? SANH[id].map(s => ({ id: s.id, ten: s.ten, muc: [...c[s.id]] })) : undefined; };
+// Phao cua tro ban ca: CFG.phao = { tro: { gia, bat, nhip, phi } }. gia: gia moi vien = gia x muc dan; bat: nhan xac suat bat; nhip: nhan khoang cach hai vien; phi: chip tra khi doi sang phao
+const PHAO_GOC = { gia: 2, bat: 2, nhip: 3, phi: 5000 };
+// [ten, nho nhat, lon nhat, buoc]
+const PHAO_GH = { gia: ['Giá mỗi viên', 1, 20, .5], bat: ['Tỉ lệ bắt', .1, 20, .01], nhip: ['Khoảng cách hai viên', .2, 20, .01], phi: ['Phí đổi pháo', 0, 1e6, 1] };
+const coPhao = id => SANH[id] === SANH_BAN;
+function kiemPhao(id, c) {
+  if (typeof id !== 'string' || !Object.hasOwn(SANH, id) || !coPhao(id)) return 'Trò này không có pháo.';
+  if (c === null || typeof c !== 'object' || Object.keys(c).length !== 4) return 'Cần đủ giá, tỉ lệ bắt, nhịp và phí.';
+  for (const [k, [ten, a, b, buoc]] of Object.entries(PHAO_GH)) {
+    const v = Object.hasOwn(c, k) ? c[k] : null, n = v / buoc;
+    if (typeof v !== 'number' || !(v >= a && v <= b) || Math.abs(n - Math.round(n)) > 1e-6) return `${ten}: từ ${a.toLocaleString('vi-VN')} đến ${b.toLocaleString('vi-VN')}, bước ${String(buoc).replace('.', ',')}.`;
+  }
+  return '';
+}
+const phaoCa = id => { const c = CFG.phao?.[id]; return !Object.hasOwn(SANH, id) || !coPhao(id) ? undefined : { ...PHAO_GOC, ...(c && !kiemPhao(id, c) ? c : {}) }; };
+// Ti le tra [thap nhat, cao nhat] theo loai ca. t: { muc: CFG.tile, ca } nhu /api/admin/qt/them. sung: sung thuong; phao = sung x bat / gia; ca hai cong phan hu.
+// tran: co loai ca cham 100% xac suat bat nen thuc te tra thap hon so nay. Chua tru phi doi phao
+function tiLePhao(t, id, p) {
+  const h = t.muc[`hu:${id}`], hu = h?.bat ? h.x / h.n : 0, co = t.ca[id].ds.map(f => [f.m, (t.muc[`ca:${id}:${f.id}`] ?? f.chung) / 1e6]), a = co.map(([m, c]) => m * c), k = [Math.min(...a), Math.max(...a)];
+  return { sung: k.map(x => x + hu), phao: k.map(x => x * p.bat / p.gia + hu), tran: co.some(([, c]) => c * p.bat > 1) };
+}
+const phaoLo = r => r.phao[1] > 1 + 1e-9; // tren 100%: nguoi choi lai dai han
+// Doi ti le tra tu cu sang moi ({ muc, ca } nhu tiLePhao) thi phao cua tro nao bi day len tren 100%. Tro da tren 100% tu truoc la do quan tri xac nhan, khong tinh
+const phaoVuot = (cu, moi, phao) => Object.keys(SANH).filter(id => { const p = phao?.[id]; return p && coPhao(id) && phaoLo(tiLePhao(moi, id, p)) && !phaoLo(tiLePhao(cu, id, p)); });
+const PHAO_VUOT = 'mức mới làm pháo trả trên 100%, người chơi lãi dài hạn. Hãy hạ tỉ lệ bắt của pháo ở mục Pháo bắn cá trước.';
+if (typeof window === 'object') { window.mucSanh = mucSanh; window.phaoCa = phaoCa; }
+// Hang chip cua tro bai, thay chipsRow() (games.js). Da dat muc rieng thi chi con cac muc do, khong co nut tu nhap.
+// Muc dang chon khong co trong sanh thi lay muc gan nhat phia duoi; roi tro thi tra lai muc cu de tro khac khong bi tang muc dat
+let mucTruoc = null;
+const traMuc = () => { if (mucTruoc !== null) nhoMuc(mucTruoc); mucTruoc = null; };
+function chipsSanh(id) {
+  const ds = mucSanh(id)?.flatMap(s => s.muc);
+  if (!ds) { traMuc(); return chipsRow(); }
+  if (!ds.includes(stake)) { mucTruoc ??= stake; stake = ds.filter(m => m <= stake).at(-1) ?? ds[0]; }
+  return `<div class="chips">${ds.map(s => `<button data-stake="${s}" aria-pressed="${s === stake}">${gonMuc(s)}</button>`).join('')}</div>`;
+}

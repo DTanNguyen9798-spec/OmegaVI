@@ -15,3 +15,12 @@
 - Báo cáo doanh thu (tính bằng chip) của đại lý và các cấp con, theo mốc thời gian.
 - Nhận mã khuyến mãi từ bộ quản trị đưa xuống.
 - Đại lý chỉ thấy nhánh của mình, máy chủ chặn xem nhánh khác; có test.
+
+## Bổ sung (24/12): chip đã phát và chỉnh mức phát
+- Thống kê tổng chip đã phát trên toàn máy chủ: từ trước tới nay, theo ngày/tuần/tháng và khoảng tự chọn, theo từng nguồn, từng hoạt động, từng sự kiện. Tách chip phát miễn phí với chip thắng cược, người thật với máy, và ván DEV bị ép.
+- Kèm: chip đang lưu hành, chip đã thu về, chênh lệch (chip phình), số người nhận, trung bình mỗi người.
+- Quản trị chỉnh mức phát cho từng hoạt động và sự kiện: điểm danh (từng ngày trong chuỗi), vòng quay, quà chào, mã quà, nhiệm vụ, sự kiện, giới thiệu, khuyến mãi. Bật/tắt, trần mỗi người mỗi ngày, trần toàn máy chủ, hẹn giờ áp dụng.
+- Trước khi lưu: xem ước tính mỗi ngày phát thêm bao nhiêu. Mỗi lần đổi ghi nhật ký (ai, lúc nào, từ mấy lên mấy).
+- Báo cáo hiệu quả từng hoạt động, sự kiện; xuất CSV.
+- Điểm và chip là hai đơn vị (10 điểm = 100 chip): hiện rõ đơn vị, có dòng quy ra chip, không cộng hai lần khi đổi điểm sang chip.
+- Mức ghi trên sảnh (ví dụ "nhận 1.000 điểm") phải lấy từ cấu hình này.

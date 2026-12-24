@@ -202,10 +202,11 @@
   const khongDau = x => x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').trim();
   function mayChiTiet(id) { const m = MAY.lay(id); return { id, name: m.name, locked: m.bat ? 0 : 1, created: 0, seen: m.seen, chip: m.chip, free: 0, paid: 0, lockedPoints: 0, spins: 0, streak: 0, played: m.van, log: m.log, claims: [], thang: m.thang, thua: m.thua, lai: m.lai }; }
   const xemTile = () => { const t = cfg().tile || {}, T = TI(); return { muc: t, gioiHan: MUC, lichsu: doc(TL, []).slice(0, 60), bang: bangVoi(t), khong: T.KHONG, buoc: Object.keys(T.TRO).filter(k => T.TRO[k].buoc), macdinh: bangVoi({}) }; };
+  const kiemPhaoVuot = (cu, moi) => { const xem = muc => ({ muc, ca: TI().bangThem(muc).ca }), lo = phaoVuot(xem(cu), xem(moi), cfg().phao); if (lo.length) bad(`${lo.map(id => tro(id).name).join(', ')}: ${PHAO_VUOT}`); };
   const luuTile = b => {
     const lydo = lyDo(b.reason), k = cfg(), cu = k.tile || {}, t = mucMoi(b.doi), doi = Object.entries(b.doi).filter(([id, m]) => (cu[id] ?? null) !== m);
     if (!doi.length) bad('Mức mới giống mức đang chạy.');
-    const loi = TI().kiem(t); if (loi) bad(loi);
+    const loi = TI().kiem(t); if (loi) bad(loi); kiemPhaoVuot(cu, t);
     ghi(TL, [...doi.map(([id, m]) => ({ at: Date.now(), ai: AI, tro: id, truoc: cu[id] ?? null, sau: m, lydo })), ...doc(TL, [])].slice(0, 200));
     k.tile = t; luuCfg(k);
     nhatKy('Đổi tỉ lệ trả', `${doi.map(([id, m]) => `${tro(id).name}: ${m === null ? 'mặc định' : m + '%'}`).join(', ')}. Lý do: ${lydo}`);
@@ -220,11 +221,41 @@
     const doi = Object.entries(b.doi || {}).filter(([x, v]) => /^(ca:\w+:\w+|hu:\w+)$/.test(x) && JSON.stringify(cu[x] ?? null) !== JSON.stringify(v));
     if (!doi.length) bad('Mức mới giống mức đang chạy.');
     for (const [x, v] of doi) if (v === null) delete t[x]; else t[x] = v;
-    const loi = TI().kiem(t); if (loi) bad(loi);
+    const loi = TI().kiem(t); if (loi) bad(loi); kiemPhaoVuot(cu, t);
     ghi(TS, [...doi.map(([x, v]) => ({ at: Date.now(), ai: AI, khoa: x, truoc: cu[x] ?? null, sau: v, lydo })), ...doc(TS, [])].slice(0, 500));
     k.tile = t; luuCfg(k);
     nhatKy('Đổi tỉ lệ cá, hũ', `${doi.map(([x, v]) => `${x} = ${v === null ? 'mặc định' : JSON.stringify(v)}`).join(', ')}. Lý do: ${lydo}`);
     return { muc: t, trung: false };
+  };
+
+  // Muc cua tung sanh: cung luat voi may chu (kiemSanh o config.js)
+  const SS = 'omegavi_admin_sanh';
+  const xemSanh = () => ({ muc: cfg().sanh || {}, lichsu: doc(SS, []).slice(0, 60) });
+  const luuSanh = b => {
+    const lydo = lyDo(b.reason), k = cfg(), t = { ...k.sanh }, doi = Object.entries(b.doi || {}).filter(([id, v]) => JSON.stringify(t[id] ?? null) !== JSON.stringify(v));
+    if (!doi.length) bad('Mức mới giống mức đang chạy.');
+    for (const [id, v] of doi) { const loi = !SANH_NOI.includes(id) ? 'Trò này chưa chỉnh được mức.' : v !== null && kiemSanh(id, v); if (loi) bad(`${tro(id).name}: ${loi}`); }
+    ghi(SS, [...doi.map(([id, v]) => ({ at: Date.now(), ai: AI, tro: id, truoc: t[id] ?? null, sau: v, lydo })), ...doc(SS, [])].slice(0, 200));
+    for (const [id, v] of doi) if (v === null) delete t[id]; else t[id] = v;
+    k.sanh = t; luuCfg(k);
+    nhatKy('Đổi mức sảnh', `${doi.map(([id, v]) => `${tro(id).name}: ${v === null ? 'mặc định' : SANH[id].map(s => v[s.id].join(', ')).join(' | ')}`).join('; ')}. Lý do: ${lydo}`);
+    return { muc: t, trung: false };
+  };
+
+  // Phao cua tro ban ca: cung luat voi may chu (kiemPhao, tiLePhao o config.js)
+  const SP = 'omegavi_admin_phao';
+  const xemPhao = () => { const t = cfg().tile || {}; return { phao: cfg().phao || {}, muc: t, ca: TI().bangThem(t).ca, lichsu: doc(SP, []).slice(0, 60) }; };
+  const luuPhao = b => {
+    const lydo = lyDo(b.reason), k = cfg(), t = { ...k.phao }, muc = k.tile || {}, { ca } = TI().bangThem(muc), doi = Object.entries(b.doi || {}).filter(([id, v]) => JSON.stringify(t[id] ?? null) !== JSON.stringify(v));
+    if (!doi.length) bad('Mức mới giống mức đang chạy.');
+    for (const [id, v] of doi) { const loi = kiemPhao(id, v ?? PHAO_GOC); if (loi) bad(`${tro(id).name}: ${loi}`); }
+    const cao = Object.fromEntries(doi.map(([id, v]) => [id, tiLePhao({ muc, ca }, id, v ?? PHAO_GOC)])), lo = doi.filter(([id]) => phaoLo(cao[id])).map(([id]) => id);
+    if (lo.length && b.xacnhan !== true) bad(`Pháo trả trên 100% ở ${lo.map(id => tro(id).name).join(', ')}: người chơi lãi dài hạn. Cần đánh dấu xác nhận mới lưu được.`);
+    ghi(SP, [...doi.map(([id, v]) => ({ at: Date.now(), ai: AI, tro: id, truoc: t[id] ?? null, sau: v, lydo })), ...doc(SP, [])].slice(0, 200));
+    for (const [id, v] of doi) if (v === null) delete t[id]; else t[id] = v;
+    k.phao = t; luuCfg(k);
+    nhatKy('Đổi pháo bắn cá', `${doi.map(([id, v]) => `${tro(id).name}: ${v === null ? 'mặc định' : `giá x${v.gia}, bắt x${v.bat}, nhịp x${v.nhip}, phí ${num(v.phi)}`}, trả cao nhất ${(cao[id].phao[1] * 100).toFixed(2)}%${lo.includes(id) ? ' (TRÊN 100%, đã xác nhận)' : ''}`).join('; ')}. Lý do: ${lydo}`);
+    return { phao: t, trung: false };
   };
 
   const sanSang = new Promise(ok => addEventListener('DOMContentLoaded', () => { thayTrang(); ok(); }));
@@ -234,7 +265,7 @@
     if (!url) return f0(u, o);
     await sanSang;
     if (url.pathname === '/api/state') return new Response('{"cfg":{"dev":true}}');
-    const p = url.pathname.slice('/api/admin/'.length), fn = p === 'qt/tile' ? o?.body ? luuTile : xemTile : p === 'qt/them' ? o?.body ? luuThem : xemThem : API[p];
+    const p = url.pathname.slice('/api/admin/'.length), fn = p === 'qt/tile' ? o?.body ? luuTile : xemTile : p === 'qt/sanh' ? o?.body ? luuSanh : xemSanh : p === 'qt/phao' ? o?.body ? luuPhao : xemPhao : p === 'qt/them' ? o?.body ? luuThem : xemThem : API[p];
     try {
       if (!fn) throw new Loi(`${CAN}: bản DEV tĩnh không làm được mục này.`, 501);
       return new Response(JSON.stringify(fn(o?.body ? JSON.parse(o.body) : {}, url.searchParams)));

@@ -1,0 +1,15 @@
+/* The "So ky va du bao" cua trang Bao cao (chi DEV). Dung lai kieu .bc trong admin-qt.css */
+.bkt .bc-cuon{max-height:640px}
+.bkt-nhom{display:inline-flex;flex-wrap:wrap;margin-bottom:12px}
+.bkt-thieu{color:var(--soft);font-style:italic;font-size:13px}
+.bkt td small{display:block;color:var(--soft);font-size:12px;white-space:normal}
+.bkt .bc-t td .am{color:var(--red)}
+.bkt-tin{display:inline-block;padding:0 8px;border-radius:8px;border:1px solid currentColor;font-size:12px;font-weight:700}
+.bkt-tin.t0{color:#ff9aa8}.bkt-tin.t1{color:#ffd23e}.bkt-tin.t2{color:#6fe0a8}
+.bkt .bc-bd{margin-bottom:12px}
+.bkt-ve{overflow-x:auto}
+.bkt-ve svg{display:block;width:100%;min-width:520px;max-width:900px}
+.bkt-ve text{fill:#d9c8ff;font:500 11px 'Baloo 2',sans-serif}
+.bkt .dauh{margin-top:18px}
+.bkt ul{padding-left:20px}
+@media(max-width:760px){.bkt-nhom{display:flex}.bkt-nhom button{flex:1 1 auto}}

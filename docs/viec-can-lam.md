@@ -3,6 +3,7 @@
 Lưu lúc 10:15 ngày 23/12/2026 (giờ Việt Nam). Hạn dự án: 3/1/2027. Nhánh làm việc: `claude/omegavi-ban-local-kiayj2`. Bản cloud là bản chính; `D:\Code\OMEGAVI` trên máy chủ dự án là bản cũ, không sửa.
 
 ## Đang chạy (ghi 14:25 ngày 23/12/2026, giờ VN) — đọc mục này trước
+- **24/12, máy chủ giữ chip:** cloud đang gộp nhánh `claude/may-chu-giu-chip` (tới `0a2a1a1`) vào nhánh chính, làm sổ cái và bước 7 khóa `PUT /api/save` trên DEV. Phiên trên máy chủ dự án không làm bước 7; phần nào chưa push thì push lên nhánh của mình.
 - **Cloud đang sửa (chiều 23/12), máy local tránh sửa hoặc kéo nhánh chính trước khi commit:** rồng–hổ đấu nhau và rồng, phượng cử động toàn thân (`g/sanhsong.js`, rồng trong `g/luoi.js`, hình mới); soi bố cục (CSS); 300 tài khoản Máy chat trên DEV (`dev/`, `donggoi.sh`). Cloud không sửa `choi.js`, `dev/choi.js` và phần dựng hình đang làm trên máy.
 - **Máy chủ dự án**, phiên Local "Chụp và phân tích game" ở `D:\Code\OMEGAVI-thamkhao` (Sonnet điều phối, đang để Bypass permissions, nhắc chủ dự án đổi lại khi xong). Agent trong `.claude\agents\`: `chup-game` (Haiku), `phan-tich-game` (Opus, đặc tả ở `dac-ta\`, đã có 19 tệp), `viet-script` (Opus), `dung-hinh` (Sonnet). Đang dựng Tài Xỉu và đầu rồng hổ ở `D:\Code\OMEGAVI-dung`, nhánh `claude/dung-hinh-local`, chưa commit.
 - Chủ dự án nhắn "sắp off" cho phiên đó thì nó commit, push và chép đặc tả vào `docs/tham-khao/` (quy tắc trong `CLAUDE.md` của thư mục đó; phiên đang chạy cần được dán câu bảo đọc một lần).
@@ -47,7 +48,11 @@ Mục tiêu: khách vào nhanh, chơi không khựng, không mất chip. Làm th
 - [ ] **Giảm dung lượng ảnh**: chỉ tải ảnh của trò đang mở, có cỡ nhỏ cho điện thoại.
 - [ ] **Đăng ký và đăng nhập dồn dập**: xếp hàng bước mã hóa mật khẩu, báo khách đang chờ, thử máy nhiều nhân hơn. Không hạ độ mạnh mã hóa.
 - [ ] **Máy chủ tính kết quả và giữ chip**: bắt buộc trước khi mở cho người lạ. Chủ dự án đã duyệt, làm trên DEV trước (`choi.js`, `dev/choi.js`).
-  - Xong: Tài Xỉu, khi đã đăng nhập. Gửi lại cùng mã ván thì không trừ hai lần.
+  - Xong: Tài Xỉu, Bầu Cua, Xóc Đĩa, Rồng Hổ, Baccarat, Sicbo, Bánh Xe, Keno, Poker, Thả Bi, Rương, Phố Đèn Lồng, Đêm Trung Thu, Thị Trấn Bụi Đỏ, Mỏ Vàng, Rồng Biển, Xưởng Kẹo, khi đã đăng nhập (chỉ DEV). Gửi lại cùng mã ván thì không trừ hai lần.
+  - Thêm: Cao Thấp, Xì Dách, Tài Xỉu Hai Nhịp, Thuyền, Kho Báu (lô 4, đã review), trên DEV.
+  - Thêm: Bài Cào, Vòng Quay Lộc, Thần Tài, Kho Ngọc, Vườn Trái, Cào Thẻ, Poker Đổi Bài, Leo Tháp (lô 5, đã review), trên DEV. Còn 9 trò: Diều, Tiến Lên, Đếm Lá, Phỏm và 5 trò bắn cá.
+  - Thêm: Diều (lô 6, đã review), trên DEV. Sau đó đã chuyển thêm 5 trò bắn cá (kể cả chế độ pháo, đã review). Thêm nữa: Tiến Lên, Đếm Lá, Phỏm (chờ review). Mọi trò đã chuyển, trên DEV.
+  - Máy chủ rút nổ hũ cho các trò đã chuyển (ván sắp sẵn của DEV không rút). Đã review.
   - Còn lại: các trò khác. Chuyển hết rồi mới khóa `PUT /api/save` không cho đổi chip; trước lúc đó người chơi vẫn sửa được chip.
   - Khi có chỉnh tỉ lệ (`g/tile.js`), `choi.js` phải đọc cùng mức tỉ lệ. Khách chưa đăng nhập vẫn tính ở trình duyệt.
 - [ ] **Mất mạng giữa ván**: tự nối lại, trở về đúng ván, không trừ cược hai lần.

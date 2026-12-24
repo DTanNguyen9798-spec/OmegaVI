@@ -77,7 +77,7 @@ test('cược hai cửa đối nhau và ván hòa gần như không tính; ván 
   m.van(b, 20000, 19500); // dat hai cua: chi lech 500
   m.van(b, 10000, 10000); // hoa hoan tien
   m.van(b, 100, 3600); // trung so: chi tinh toi da bang chip dat
-  m.app.q("INSERT INTO choi_van VALUES(?, 'ma-sap-san-0000001', 'taixiu', ?, '{}', 100000, 0, 0, 1, '[]', 'bao')").run(b.id, Date.now());
+  m.app.q("INSERT INTO choi_van(pid, ma, tro, luc, cuoc, dat, tra, chip, ver, kq, kb) VALUES(?, 'ma-sap-san-0000001', 'taixiu', ?, '{}', 100000, 0, 0, 1, '[]', 'bao')").run(b.id, Date.now());
   await q.post('admin/gt/chot');
   assert.equal(m.app.q('SELECT ds FROM gt_ds WHERE pid = ? AND ngay = ?').get(b.id, HOM_NAY).ds, 600);
 });
