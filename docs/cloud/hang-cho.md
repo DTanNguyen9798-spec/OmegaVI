@@ -53,6 +53,7 @@ C. Các trò còn lại: đối chiếu đặc tả và dựng hình mới, mỗ
 - 24/12 (cloud): hàng chờ việc 2 và 3 (bắn cá). Đối chiếu thì năm vùng nước, bảng thắng lớn, nút và khung đã có từ trước; chụp lại cả năm ở 375x667, 740x360, 1280x720, không lỗi console. Làm nốt: số trên thanh chip và cẩm nang chuyển màu vàng viền tối (mục 18); chữ "Vị trí của bạn" hết chui dưới ô chọn sảnh ở màn ngang thấp. Chỉ đổi hiển thị. Chưa thử máy thật.
 
 ## Đã tự chọn
+- Thống kê phát, thu đọc từ sổ cái (DEV): ngày mở sổ cái và trước đó vẫn lấy sổ nguồn cũ; trần phát vẫn đọc sổ nguồn vì sổ cái ghi ở cuối giao dịch. Chưa có review Opus. Chi tiết và đề xuất dọn sổ: `docs/so-cai-thong-ke.md`.
 - Diều: bỏ qua Thu 350ms sau khi thả và bỏ qua Thả 500ms sau khi ván kết thúc (hai nút cùng chỗ).
 - Vòng Quay Lộc: 24 ô bằng nhau, x8 x3 x2 x1,5 x1 x0,5 x0 theo số ô 1, 1, 3, 2, 2, 2, 13; không nổ hũ.
 - Baccarat: ván Hòa không làm tối Con, Cái (hai cửa được hoàn chip).
