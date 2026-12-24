@@ -638,6 +638,7 @@ Thu được từ #x.|Puedes recoger a partir de #x.
 Cơ hội dây còn tới mốc x là # / x; có ván đứt ngay ở #x.|La probabilidad de llegar a x es # / x; algunas rondas se rompen enseguida en #x.
 Trần #x.|Tope #x.
 Đóng cửa sổ diều vẫn bay.|La cometa sigue volando aunque cierres la ventana.
+Hệ số nhận tính lúc máy chủ nhận được lệnh thu.|El multiplicador es el del momento en que el servidor recibe tu orden.
 Ô tự thu cần số từ # trở lên, hoặc để trống|La recogida automática necesita un número desde #, o déjala vacía
 Hàng # cột #: ô chưa lật|Fila # columna #: oculta
 Hàng # cột #: bẫy|Fila # columna #: trampa
@@ -773,6 +774,47 @@ Mỗi viên chỉ tính một con, lưới bung chỉ là hình.|Cada tiro cuent
 Bấm Kéo lưới hoặc đóng trò để ghi mẻ vào lịch sử.|Pulsa Recoger red o cierra el juego para registrar la pesca.
 Mẻ dở vẫn còn, bắn tiếp hoặc bấm Kéo lưới|Tu pesca sigue abierta: sigue disparando o pulsa Recoger red
 Chạm vào cá để bắn|Toca un pez para disparar
+Vị trí của bạn|Tu posición
+Chọn sảnh|Elegir sala
+Đổi Pháo|Usar cañón
+Súng thường|Arma normal
+miễn phí|gratis
+phí #|cuota #
+Đã về súng thường|Has vuelto al arma normal
+Đang dùng pháo|Cañón activado
+Đang chờ máy chủ, súng tạm dừng|Esperando al servidor, arma en pausa
+Giá pháo vừa đổi. Bấm Đổi Pháo lại để xem giá mới.|El precio del cañón acaba de cambiar. Pulsa Usar cañón de nuevo para ver el nuevo precio.
+Mức đạn này không còn trong sảnh. Đóng trò rồi mở lại.|Esta apuesta ya no está en la sala. Cierra el juego y vuelve a abrirlo.
+Chưa đổi sang pháo.|Aún no has cambiado al cañón.
+mỗi viên # chip|# fichas por disparo
+Đổi sang pháo?|¿Cambiar al cañón?
+Phí # chip, không hoàn.|Cuota: # fichas, no reembolsable.
+Mỗi viên trừ x# mức đạn, tỉ lệ bắt x#, bắn chậm hơn # lần.|Cada disparo cuesta x# la apuesta, probabilidad de captura x#, # veces más lento.
+Đổi, trừ # chip|Cambiar por # fichas
+Thôi|Cancelar
+Không đủ chip để đổi pháo: phí #, bạn còn #.|No tienes fichas suficientes para el cañón: la cuota es #, tienes #.
+Không đủ chip để đổi pháo.|No tienes fichas suficientes para el cañón.
+Chọn sảnh có mức đạn nhỏ hơn hoặc|Elige una sala con disparos más pequeños o
+Phí đổi pháo # chip.|Cuota del cañón: # fichas.
+Mọi mức đạn bắn cùng một nhịp.|Todas las apuestas disparan al mismo ritmo.
+Tỉ lệ bắt #% · Pháo #%|Captura #% · Cañón #%
+Pháo #%|Cañón #%
+Pháo|Cañón
+Phí mỗi lần đổi sang pháo: # chip.|Cuota cada vez que cambias al cañón: # fichas.
+Phí không hoàn khi về súng thường hoặc rời bàn.|La cuota no se devuelve al volver al arma normal ni al dejar la mesa.
+Mỗi viên pháo trừ x# mức đạn.|Cada disparo de cañón cuesta x# la apuesta.
+Tỉ lệ bắt nhân x#, cao nhất #%.|La probabilidad de captura se multiplica por #, hasta #%.
+Pháo bắn chậm hơn # lần.|El cañón dispara # veces más lento.
+Tiền thắng vẫn là mức đạn nhân hệ số của cá.|La ganancia sigue siendo la apuesta por el multiplicador del pez.
+Viên trượt được hoàn đúng số chip đã trừ.|Un disparo fallado devuelve exactamente lo que costó.
+Trả về lý thuyết mỗi viên pháo trúng cá, chưa tính phí đổi: #%.|Retorno teórico por impacto de cañón, sin contar la cuota de cambio: #%.
+Trả về lý thuyết mỗi viên pháo trúng cá, chưa tính phí đổi: từ #% đến #% tùy loài.|Retorno teórico por impacto de cañón, sin contar la cuota de cambio: de #% a #% según la especie.
+Mỗi viên súng thường tốn đúng mức đã chọn, viên pháo tốn theo giá ghi trong cẩm nang.|El disparo normal cuesta la cantidad elegida; el de cañón, el precio indicado en la guía.
+Sảnh Thường|Sala normal
+Sảnh Lớn|Gran sala
+đạn # chip|# fichas por disparo
+đạn #|# por disparo
+Các sảnh chỉ khác nhau ở mức đạn, hệ số và tỉ lệ bắt như nhau.|Las salas solo difieren en la apuesta por disparo; multiplicadores y capturas son iguales.
 Không nối được máy chủ|No se puede conectar con el servidor
 Tiến độ vừa được cập nhật ở nơi khác.|Tu progreso se acaba de actualizar en otro sitio.
 Đã nạp bản mới nhất.|Se ha cargado la última versión.

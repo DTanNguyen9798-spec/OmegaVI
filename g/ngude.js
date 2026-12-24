@@ -638,6 +638,7 @@ Thu được từ #x.|Ab #x kannst du einholen.
 Cơ hội dây còn tới mốc x là # / x; có ván đứt ngay ở #x.|Die Chance, x zu erreichen, ist # / x; manche Runden reißen sofort bei #x.
 Trần #x.|Obergrenze #x.
 Đóng cửa sổ diều vẫn bay.|Der Drachen fliegt weiter, auch wenn du das Fenster schließt.
+Hệ số nhận tính lúc máy chủ nhận được lệnh thu.|Es gilt der Faktor zu dem Zeitpunkt, an dem der Server deinen Befehl erhält.
 Ô tự thu cần số từ # trở lên, hoặc để trống|Automatisches Einholen braucht eine Zahl ab #, oder leer lassen
 Hàng # cột #: ô chưa lật|Reihe # Spalte #: verdeckt
 Hàng # cột #: bẫy|Reihe # Spalte #: Falle
@@ -773,6 +774,47 @@ Mỗi viên chỉ tính một con, lưới bung chỉ là hình.|Jeder Schuss z�
 Bấm Kéo lưới hoặc đóng trò để ghi mẻ vào lịch sử.|Tippe Netz einholen oder schließe das Spiel, um den Fang zu buchen.
 Mẻ dở vẫn còn, bắn tiếp hoặc bấm Kéo lưới|Dein Fang ist noch offen: weiterschießen oder Netz einholen tippen
 Chạm vào cá để bắn|Zum Schießen einen Fisch antippen
+Vị trí của bạn|Deine Position
+Chọn sảnh|Halle wählen
+Đổi Pháo|Kanone nutzen
+Súng thường|Normale Waffe
+miễn phí|gratis
+phí #|Gebühr #
+Đã về súng thường|Zurück zur normalen Waffe
+Đang dùng pháo|Kanone aktiv
+Đang chờ máy chủ, súng tạm dừng|Warten auf den Server, Waffe pausiert
+Giá pháo vừa đổi. Bấm Đổi Pháo lại để xem giá mới.|Der Kanonenpreis hat sich gerade geändert. Tippe erneut auf Kanone nutzen, um den neuen Preis zu sehen.
+Mức đạn này không còn trong sảnh. Đóng trò rồi mở lại.|Diesen Einsatz gibt es in der Halle nicht mehr. Schließe das Spiel und öffne es neu.
+Chưa đổi sang pháo.|Du hast noch nicht zur Kanone gewechselt.
+mỗi viên # chip|# Chips pro Schuss
+Đổi sang pháo?|Zur Kanone wechseln?
+Phí # chip, không hoàn.|Gebühr: # Chips, nicht erstattbar.
+Mỗi viên trừ x# mức đạn, tỉ lệ bắt x#, bắn chậm hơn # lần.|Jeder Schuss kostet x# den Einsatz, Fangchance x#, # Mal langsamer.
+Đổi, trừ # chip|Für # Chips wechseln
+Thôi|Abbrechen
+Không đủ chip để đổi pháo: phí #, bạn còn #.|Nicht genug Chips für die Kanone: Gebühr #, du hast #.
+Không đủ chip để đổi pháo.|Nicht genug Chips für die Kanone.
+Chọn sảnh có mức đạn nhỏ hơn hoặc|Wähle eine Halle mit kleineren Schüssen oder
+Phí đổi pháo # chip.|Kanonengebühr # Chips.
+Mọi mức đạn bắn cùng một nhịp.|Alle Einsätze feuern im selben Takt.
+Tỉ lệ bắt #% · Pháo #%|Fangchance #% · Kanone #%
+Pháo #%|Kanone #%
+Pháo|Kanone
+Phí mỗi lần đổi sang pháo: # chip.|Gebühr bei jedem Wechsel zur Kanone: # Chips.
+Phí không hoàn khi về súng thường hoặc rời bàn.|Die Gebühr wird beim Zurückwechseln oder Verlassen des Tisches nicht erstattet.
+Mỗi viên pháo trừ x# mức đạn.|Jeder Kanonenschuss kostet x# den Einsatz.
+Tỉ lệ bắt nhân x#, cao nhất #%.|Die Fangchance wird mit # multipliziert, höchstens #%.
+Pháo bắn chậm hơn # lần.|Die Kanone feuert # Mal langsamer.
+Tiền thắng vẫn là mức đạn nhân hệ số của cá.|Der Gewinn bleibt Einsatz mal Faktor des Fisches.
+Viên trượt được hoàn đúng số chip đã trừ.|Ein Fehlschuss erstattet genau seine Kosten.
+Trả về lý thuyết mỗi viên pháo trúng cá, chưa tính phí đổi: #%.|Theoretische Rückzahlung je Kanonentreffer, ohne Wechselgebühr: #%.
+Trả về lý thuyết mỗi viên pháo trúng cá, chưa tính phí đổi: từ #% đến #% tùy loài.|Theoretische Rückzahlung je Kanonentreffer, ohne Wechselgebühr: #% bis #% je nach Art.
+Mỗi viên súng thường tốn đúng mức đã chọn, viên pháo tốn theo giá ghi trong cẩm nang.|Normale Schüsse kosten den gewählten Betrag; Kanonenschüsse den Preis im Leitfaden.
+Sảnh Thường|Normale Halle
+Sảnh Lớn|Große Halle
+đạn # chip|# Chips pro Schuss
+đạn #|# pro Schuss
+Các sảnh chỉ khác nhau ở mức đạn, hệ số và tỉ lệ bắt như nhau.|Die Hallen unterscheiden sich nur im Einsatz pro Schuss; Faktoren und Fangchancen sind gleich.
 Không nối được máy chủ|Server nicht erreichbar
 Tiến độ vừa được cập nhật ở nơi khác.|Dein Fortschritt wurde gerade anderswo aktualisiert.
 Đã nạp bản mới nhất.|Die neueste Version ist geladen.

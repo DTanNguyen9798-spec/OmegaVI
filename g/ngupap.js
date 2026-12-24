@@ -638,6 +638,7 @@ Thu được từ #x.|Bo por hisa aden for di #x.
 Cơ hội dây còn tới mốc x là # / x; có ván đứt ngay ở #x.|E chèns di yega x ta # / x; algun ronda ta kibra mes ora na #x.
 Trần #x.|Máksimo #x.
 Đóng cửa sổ diều vẫn bay.|E flieger ta sigui bula asta si bo sera e bentana.
+Hệ số nhận tính lúc máy chủ nhận được lệnh thu.|E faktor ta esun di e momentu ku e server risibí bo òrdu.
 Ô tự thu cần số từ # trở lên, hoặc để trống|Hisa outomátiko mester di un number for di #, òf laga bashí
 Hàng # cột #: ô chưa lật|Fila # kolom #: skondí
 Hàng # cột #: bẫy|Fila # kolom #: trampa
@@ -773,6 +774,47 @@ Mỗi viên chỉ tính một con, lưới bung chỉ là hình.|Kada tiru ta ko
 Bấm Kéo lưới hoặc đóng trò để ghi mẻ vào lịch sử.|Primi Hisa reda òf sera e wega pa registrá e piská.
 Mẻ dở vẫn còn, bắn tiếp hoặc bấm Kéo lưới|Bo piská ta habrí ainda: sigui tira òf primi Hisa reda
 Chạm vào cá để bắn|Primi un piská pa tira
+Vị trí của bạn|Bo posishon
+Chọn sảnh|Skohe sala
+Đổi Pháo|Usa kañon
+Súng thường|Arma normal
+miễn phí|grátis
+phí #|kosto #
+Đã về súng thường|A bolbe na e arma normal
+Đang dùng pháo|Kañon aktivo
+Đang chờ máy chủ, súng tạm dừng|Ta warda e server, arma ta na pousa
+Giá pháo vừa đổi. Bấm Đổi Pháo lại để xem giá mới.|E preis di kañon a kaba di kambia. Primi Usa kañon atrobe pa mira e preis nobo.
+Mức đạn này không còn trong sảnh. Đóng trò rồi mở lại.|E apuesta aki no ta den e sala mas. Sera e wega i habri'é atrobe.
+Chưa đổi sang pháo.|Bo no a kambia pa kañon ainda.
+mỗi viên # chip|# chip pa tiru
+Đổi sang pháo?|Kambia pa kañon?
+Phí # chip, không hoàn.|Kosto: # chip, no ta wòrdu debolbí.
+Mỗi viên trừ x# mức đạn, tỉ lệ bắt x#, bắn chậm hơn # lần.|Kada tiru ta kosta x# e apuesta, chèns di kohe x#, # biaha mas poko poko.
+Đổi, trừ # chip|Kambia pa # chip
+Thôi|Kanselá
+Không đủ chip để đổi pháo: phí #, bạn còn #.|No tin sufisiente chip pa kañon: kosto ta #, bo tin #.
+Không đủ chip để đổi pháo.|No tin sufisiente chip pa kañon.
+Chọn sảnh có mức đạn nhỏ hơn hoặc|Skohe un sala ku tiru mas chikitu òf
+Phí đổi pháo # chip.|Kosto di kañon # chip.
+Mọi mức đạn bắn cùng một nhịp.|Tur apuesta ta tira na mesun ritmo.
+Tỉ lệ bắt #% · Pháo #%|Chèns #% · Kañon #%
+Pháo #%|Kañon #%
+Pháo|Kañon
+Phí mỗi lần đổi sang pháo: # chip.|Kosto kada biaha ku bo kambia pa kañon: # chip.
+Phí không hoàn khi về súng thường hoặc rời bàn.|E kosto no ta bin bèk ora bo bolbe na arma normal òf laga e mesa.
+Mỗi viên pháo trừ x# mức đạn.|Kada tiru di kañon ta kosta x# e apuesta.
+Tỉ lệ bắt nhân x#, cao nhất #%.|E chèns di kohe ta wòrdu multipliká ku #, te ku #%.
+Pháo bắn chậm hơn # lần.|E kañon ta tira # biaha mas poko poko.
+Tiền thắng vẫn là mức đạn nhân hệ số của cá.|E ganashi ta keda apuesta biaha e faktor di e piska.
+Viên trượt được hoàn đúng số chip đã trừ.|Un tiru ku fayo ta debolbé eksaktamente loke el a kosta.
+Trả về lý thuyết mỗi viên pháo trúng cá, chưa tính phí đổi: #%.|Retorno teóriko pa kada dal di kañon, sin e kosto di kambio: #%.
+Trả về lý thuyết mỗi viên pháo trúng cá, chưa tính phí đổi: từ #% đến #% tùy loài.|Retorno teóriko pa kada dal di kañon, sin e kosto di kambio: #% te #% segun e sorto.
+Mỗi viên súng thường tốn đúng mức đã chọn, viên pháo tốn theo giá ghi trong cẩm nang.|Tiru normal ta kosta e kantidat skohé; tiru di kañon ta kosta e preis den e guia.
+Sảnh Thường|Sala normal
+Sảnh Lớn|Sala grandi
+đạn # chip|# chip pa tiru
+đạn #|# pa tiru
+Các sảnh chỉ khác nhau ở mức đạn, hệ số và tỉ lệ bắt như nhau.|E salanan ta diferensiá solamente den apuesta pa tiru; faktor i chèns ta meskos.
 Không nối được máy chủ|No por yega na server
 Tiến độ vừa được cập nhật ở nơi khác.|Bo progreso a wòrdu aktualisá djis awor na otro lugá.
 Đã nạp bản mới nhất.|E último vershon a wòrdu kargá.

@@ -638,6 +638,7 @@ Thu được từ #x.|Je kunt binnenhalen vanaf #x.
 Cơ hội dây còn tới mốc x là # / x; có ván đứt ngay ở #x.|De kans om x te halen is # / x; sommige rondes breken meteen op #x.
 Trần #x.|Maximum #x.
 Đóng cửa sổ diều vẫn bay.|De vlieger blijft vliegen als je het venster sluit.
+Hệ số nhận tính lúc máy chủ nhận được lệnh thu.|De factor geldt op het moment dat de server je opdracht ontvangt.
 Ô tự thu cần số từ # trở lên, hoặc để trống|Automatisch binnenhalen vraagt een getal vanaf #, of laat leeg
 Hàng # cột #: ô chưa lật|Rij # kolom #: dicht
 Hàng # cột #: bẫy|Rij # kolom #: val
@@ -773,6 +774,47 @@ Mỗi viên chỉ tính một con, lưới bung chỉ là hình.|Elk schot telt 
 Bấm Kéo lưới hoặc đóng trò để ghi mẻ vào lịch sử.|Tik op Net ophalen of sluit het spel om de vangst vast te leggen.
 Mẻ dở vẫn còn, bắn tiếp hoặc bấm Kéo lưới|Je vangst is nog open: blijf schieten of tik op Net ophalen
 Chạm vào cá để bắn|Tik op een vis om te schieten
+Vị trí của bạn|Je positie
+Chọn sảnh|Kies een hal
+Đổi Pháo|Kanon gebruiken
+Súng thường|Gewoon wapen
+miễn phí|gratis
+phí #|kosten #
+Đã về súng thường|Terug naar het gewone wapen
+Đang dùng pháo|Kanon actief
+Đang chờ máy chủ, súng tạm dừng|Wachten op de server, wapen gepauzeerd
+Giá pháo vừa đổi. Bấm Đổi Pháo lại để xem giá mới.|De kanonprijs is net veranderd. Tik opnieuw op Kanon gebruiken voor de nieuwe prijs.
+Mức đạn này không còn trong sảnh. Đóng trò rồi mở lại.|Deze inzet is niet meer beschikbaar in de hal. Sluit het spel en open het opnieuw.
+Chưa đổi sang pháo.|Je bent nog niet overgestapt op het kanon.
+mỗi viên # chip|# chips per schot
+Đổi sang pháo?|Overstappen op het kanon?
+Phí # chip, không hoàn.|Kosten: # chips, niet terugbetaald.
+Mỗi viên trừ x# mức đạn, tỉ lệ bắt x#, bắn chậm hơn # lần.|Elk schot kost x# de inzet, vangkans x#, # keer trager.
+Đổi, trừ # chip|Wisselen voor # chips
+Thôi|Annuleren
+Không đủ chip để đổi pháo: phí #, bạn còn #.|Niet genoeg chips voor het kanon: de kosten zijn #, je hebt #.
+Không đủ chip để đổi pháo.|Niet genoeg chips voor het kanon.
+Chọn sảnh có mức đạn nhỏ hơn hoặc|Kies een hal met kleinere schoten of
+Phí đổi pháo # chip.|Kanonkosten # chips.
+Mọi mức đạn bắn cùng một nhịp.|Elke inzet vuurt in hetzelfde tempo.
+Tỉ lệ bắt #% · Pháo #%|Vangkans #% · Kanon #%
+Pháo #%|Kanon #%
+Pháo|Kanon
+Phí mỗi lần đổi sang pháo: # chip.|Kosten per overstap op het kanon: # chips.
+Phí không hoàn khi về súng thường hoặc rời bàn.|De kosten worden niet terugbetaald als je terugwisselt of de tafel verlaat.
+Mỗi viên pháo trừ x# mức đạn.|Elk kanonschot kost x# de inzet.
+Tỉ lệ bắt nhân x#, cao nhất #%.|De vangkans wordt vermenigvuldigd met #, tot #%.
+Pháo bắn chậm hơn # lần.|Het kanon vuurt # keer trager.
+Tiền thắng vẫn là mức đạn nhân hệ số của cá.|De winst blijft inzet maal de factor van de vis.
+Viên trượt được hoàn đúng số chip đã trừ.|Een misschot geeft precies de kosten terug.
+Trả về lý thuyết mỗi viên pháo trúng cá, chưa tính phí đổi: #%.|Theoretische uitkering per kanontreffer, zonder overstapkosten: #%.
+Trả về lý thuyết mỗi viên pháo trúng cá, chưa tính phí đổi: từ #% đến #% tùy loài.|Theoretische uitkering per kanontreffer, zonder overstapkosten: #% tot #% afhankelijk van de soort.
+Mỗi viên súng thường tốn đúng mức đã chọn, viên pháo tốn theo giá ghi trong cẩm nang.|Gewone schoten kosten het gekozen bedrag; kanonschoten de prijs uit de gids.
+Sảnh Thường|Gewone hal
+Sảnh Lớn|Grote hal
+đạn # chip|# chips per schot
+đạn #|# per schot
+Các sảnh chỉ khác nhau ở mức đạn, hệ số và tỉ lệ bắt như nhau.|Hallen verschillen alleen in inzet per schot; factoren en vangkansen zijn gelijk.
 Không nối được máy chủ|Server niet bereikbaar
 Tiến độ vừa được cập nhật ở nơi khác.|Je voortgang is net elders bijgewerkt.
 Đã nạp bản mới nhất.|De nieuwste versie is geladen.

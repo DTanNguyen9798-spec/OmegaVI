@@ -638,6 +638,7 @@ Thu được từ #x.|Bisa digulung mulai #x.
 Cơ hội dây còn tới mốc x là # / x; có ván đứt ngay ở #x.|Peluang mencapai x adalah # / x; sebagian ronde langsung putus di #x.
 Trần #x.|Batas #x.
 Đóng cửa sổ diều vẫn bay.|Layang-layang tetap terbang meski jendela ditutup.
+Hệ số nhận tính lúc máy chủ nhận được lệnh thu.|Pengali yang berlaku adalah saat server menerima perintah Anda.
 Ô tự thu cần số từ # trở lên, hoặc để trống|Gulung otomatis perlu angka mulai #, atau kosongkan
 Hàng # cột #: ô chưa lật|Baris # kolom #: tertutup
 Hàng # cột #: bẫy|Baris # kolom #: jebakan
@@ -773,6 +774,47 @@ Mỗi viên chỉ tính một con, lưới bung chỉ là hình.|Tiap tembakan h
 Bấm Kéo lưới hoặc đóng trò để ghi mẻ vào lịch sử.|Ketuk Angkat jaring atau tutup permainan untuk mencatat tangkapan.
 Mẻ dở vẫn còn, bắn tiếp hoặc bấm Kéo lưới|Tangkapanmu masih terbuka: terus menembak atau ketuk Angkat jaring
 Chạm vào cá để bắn|Ketuk ikan untuk menembak
+Vị trí của bạn|Posisi Anda
+Chọn sảnh|Pilih aula
+Đổi Pháo|Pakai meriam
+Súng thường|Senjata biasa
+miễn phí|gratis
+phí #|biaya #
+Đã về súng thường|Kembali ke senjata biasa
+Đang dùng pháo|Meriam aktif
+Đang chờ máy chủ, súng tạm dừng|Menunggu server, senjata dijeda
+Giá pháo vừa đổi. Bấm Đổi Pháo lại để xem giá mới.|Harga meriam baru saja berubah. Ketuk Pakai meriam lagi untuk melihat harga baru.
+Mức đạn này không còn trong sảnh. Đóng trò rồi mở lại.|Taruhan ini sudah tidak ada di aula. Tutup permainan lalu buka lagi.
+Chưa đổi sang pháo.|Anda belum beralih ke meriam.
+mỗi viên # chip|# chip per tembakan
+Đổi sang pháo?|Beralih ke meriam?
+Phí # chip, không hoàn.|Biaya: # chip, tidak dikembalikan.
+Mỗi viên trừ x# mức đạn, tỉ lệ bắt x#, bắn chậm hơn # lần.|Tiap tembakan memotong x# taruhan, peluang tangkap x#, # kali lebih lambat.
+Đổi, trừ # chip|Ganti, potong # chip
+Thôi|Batal
+Không đủ chip để đổi pháo: phí #, bạn còn #.|Chip tidak cukup untuk meriam: biaya #, Anda punya #.
+Không đủ chip để đổi pháo.|Chip tidak cukup untuk meriam.
+Chọn sảnh có mức đạn nhỏ hơn hoặc|Pilih aula dengan tembakan lebih kecil atau
+Phí đổi pháo # chip.|Biaya meriam # chip.
+Mọi mức đạn bắn cùng một nhịp.|Semua taruhan menembak dengan irama sama.
+Tỉ lệ bắt #% · Pháo #%|Peluang #% · Meriam #%
+Pháo #%|Meriam #%
+Pháo|Meriam
+Phí mỗi lần đổi sang pháo: # chip.|Biaya tiap kali beralih ke meriam: # chip.
+Phí không hoàn khi về súng thường hoặc rời bàn.|Biaya tidak dikembalikan saat kembali ke senjata biasa atau meninggalkan meja.
+Mỗi viên pháo trừ x# mức đạn.|Tiap tembakan meriam memotong x# taruhan.
+Tỉ lệ bắt nhân x#, cao nhất #%.|Peluang tangkap dikali #, maksimal #%.
+Pháo bắn chậm hơn # lần.|Meriam menembak # kali lebih lambat.
+Tiền thắng vẫn là mức đạn nhân hệ số của cá.|Kemenangan tetap taruhan dikali pengali ikan.
+Viên trượt được hoàn đúng số chip đã trừ.|Tembakan meleset dikembalikan persis sebesar yang dipotong.
+Trả về lý thuyết mỗi viên pháo trúng cá, chưa tính phí đổi: #%.|Pengembalian teoretis per kena meriam, belum termasuk biaya ganti: #%.
+Trả về lý thuyết mỗi viên pháo trúng cá, chưa tính phí đổi: từ #% đến #% tùy loài.|Pengembalian teoretis per kena meriam, belum termasuk biaya ganti: #% sampai #% tergantung jenis.
+Mỗi viên súng thường tốn đúng mức đã chọn, viên pháo tốn theo giá ghi trong cẩm nang.|Tembakan biasa seharga yang dipilih; tembakan meriam sesuai harga di panduan.
+Sảnh Thường|Aula Biasa
+Sảnh Lớn|Aula Besar
+đạn # chip|# chip per tembakan
+đạn #|# per tembakan
+Các sảnh chỉ khác nhau ở mức đạn, hệ số và tỉ lệ bắt như nhau.|Aula hanya berbeda pada taruhan per tembakan; pengali dan peluang tangkap sama.
 Không nối được máy chủ|Tidak bisa menghubungi server
 Tiến độ vừa được cập nhật ở nơi khác.|Kemajuanmu baru diperbarui di tempat lain.
 Đã nạp bản mới nhất.|Versi terbaru sudah dimuat.

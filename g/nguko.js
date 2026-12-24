@@ -638,6 +638,7 @@ Thu được từ #x.|#x부터 감을 수 있습니다.
 Cơ hội dây còn tới mốc x là # / x; có ván đứt ngay ở #x.|x에 도달할 확률은 # / x이며, 일부 판은 #x에서 바로 끊어집니다.
 Trần #x.|상한 #x.
 Đóng cửa sổ diều vẫn bay.|창을 닫아도 연은 계속 납니다.
+Hệ số nhận tính lúc máy chủ nhận được lệnh thu.|배수는 서버가 회수 요청을 받은 시점 기준입니다.
 Ô tự thu cần số từ # trở lên, hoặc để trống|자동 회수는 # 이상의 숫자를 넣거나 비워 두세요
 Hàng # cột #: ô chưa lật|# 행 # 열: 덮임
 Hàng # cột #: bẫy|# 행 # 열: 함정
@@ -773,6 +774,47 @@ Mỗi viên chỉ tính một con, lưới bung chỉ là hình.|한 발은 물�
 Bấm Kéo lưới hoặc đóng trò để ghi mẻ vào lịch sử.|'그물 걷기'를 누르거나 게임을 닫으면 어획이 기록됩니다.
 Mẻ dở vẫn còn, bắn tiếp hoặc bấm Kéo lưới|어획이 아직 열려 있습니다: 계속 쏘거나 '그물 걷기'를 누르세요
 Chạm vào cá để bắn|물고기를 눌러 쏘기
+Vị trí của bạn|내 위치
+Chọn sảnh|홀 선택
+Đổi Pháo|대포 사용
+Súng thường|일반 총
+miễn phí|무료
+phí #|요금 #
+Đã về súng thường|일반 총으로 돌아왔습니다
+Đang dùng pháo|대포 사용 중
+Đang chờ máy chủ, súng tạm dừng|서버 응답 대기 중, 발사 일시 중지
+Giá pháo vừa đổi. Bấm Đổi Pháo lại để xem giá mới.|대포 가격이 방금 바뀌었습니다. 대포 사용을 다시 눌러 새 가격을 확인하세요.
+Mức đạn này không còn trong sảnh. Đóng trò rồi mở lại.|이 베팅액은 홀에 더 이상 없습니다. 게임을 닫았다가 다시 여세요.
+Chưa đổi sang pháo.|아직 대포로 바꾸지 않았습니다.
+mỗi viên # chip|한 발 #칩
+Đổi sang pháo?|대포로 바꿀까요?
+Phí # chip, không hoàn.|요금 #칩, 환불되지 않습니다.
+Mỗi viên trừ x# mức đạn, tỉ lệ bắt x#, bắn chậm hơn # lần.|한 발에 베팅의 x#, 포획 확률 x#, #배 느리게 발사합니다.
+Đổi, trừ # chip|#칩 내고 변경
+Thôi|취소
+Không đủ chip để đổi pháo: phí #, bạn còn #.|대포로 바꿀 칩이 부족합니다. 요금 #, 보유 #.
+Không đủ chip để đổi pháo.|대포로 바꿀 칩이 부족합니다.
+Chọn sảnh có mức đạn nhỏ hơn hoặc|발당 금액이 더 작은 홀을 고르거나
+Phí đổi pháo # chip.|대포 요금 #칩.
+Mọi mức đạn bắn cùng một nhịp.|모든 베팅액이 같은 속도로 발사됩니다.
+Tỉ lệ bắt #% · Pháo #%|포획 #% · 대포 #%
+Pháo #%|대포 #%
+Pháo|대포
+Phí mỗi lần đổi sang pháo: # chip.|대포로 바꿀 때마다 요금 #칩.
+Phí không hoàn khi về súng thường hoặc rời bàn.|일반 총으로 돌아가거나 자리를 떠나도 요금은 환불되지 않습니다.
+Mỗi viên pháo trừ x# mức đạn.|대포는 한 발마다 베팅의 x#를 차감합니다.
+Tỉ lệ bắt nhân x#, cao nhất #%.|포획 확률에 #를 곱하며 최대 #%입니다.
+Pháo bắn chậm hơn # lần.|대포는 #배 느리게 발사합니다.
+Tiền thắng vẫn là mức đạn nhân hệ số của cá.|당첨금은 그대로 베팅 × 물고기 배수입니다.
+Viên trượt được hoàn đúng số chip đã trừ.|빗나간 탄은 차감된 만큼 그대로 환급됩니다.
+Trả về lý thuyết mỗi viên pháo trúng cá, chưa tính phí đổi: #%.|대포 명중당 이론 환급률(변경 요금 제외): #%.
+Trả về lý thuyết mỗi viên pháo trúng cá, chưa tính phí đổi: từ #% đến #% tùy loài.|대포 명중당 이론 환급률(변경 요금 제외): 어종에 따라 #%~#%.
+Mỗi viên súng thường tốn đúng mức đã chọn, viên pháo tốn theo giá ghi trong cẩm nang.|일반 탄은 선택한 금액, 대포 탄은 안내서의 가격이 듭니다.
+Sảnh Thường|일반 홀
+Sảnh Lớn|큰 홀
+đạn # chip|한 발 #칩
+đạn #|발당 #
+Các sảnh chỉ khác nhau ở mức đạn, hệ số và tỉ lệ bắt như nhau.|홀은 발당 금액만 다르고 배수와 포획 확률은 같습니다.
 Không nối được máy chủ|서버에 연결할 수 없습니다
 Tiến độ vừa được cập nhật ở nơi khác.|진행 상황이 다른 곳에서 업데이트되었습니다.
 Đã nạp bản mới nhất.|최신 버전을 불러왔습니다.

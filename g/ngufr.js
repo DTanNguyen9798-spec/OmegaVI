@@ -638,6 +638,7 @@ Thu được từ #x.|Vous pouvez ramener à partir de #x.
 Cơ hội dây còn tới mốc x là # / x; có ván đứt ngay ở #x.|La chance d'atteindre x est # / x ; certains tours cassent aussitôt à #x.
 Trần #x.|Plafond #x.
 Đóng cửa sổ diều vẫn bay.|Le cerf-volant continue de voler même si vous fermez la fenêtre.
+Hệ số nhận tính lúc máy chủ nhận được lệnh thu.|Le coefficient est celui au moment où le serveur reçoit votre ordre.
 Ô tự thu cần số từ # trở lên, hoặc để trống|Le retour auto exige un nombre à partir de #, ou laissez vide
 Hàng # cột #: ô chưa lật|Rangée # colonne # : cachée
 Hàng # cột #: bẫy|Rangée # colonne # : piège
@@ -773,6 +774,47 @@ Mỗi viên chỉ tính một con, lưới bung chỉ là hình.|Chaque tir ne c
 Bấm Kéo lưới hoặc đóng trò để ghi mẻ vào lịch sử.|Touchez Remonter le filet ou fermez le jeu pour enregistrer la prise.
 Mẻ dở vẫn còn, bắn tiếp hoặc bấm Kéo lưới|Votre prise est encore ouverte : continuez à tirer ou touchez Remonter le filet
 Chạm vào cá để bắn|Touchez un poisson pour tirer
+Vị trí của bạn|Votre position
+Chọn sảnh|Choisir la salle
+Đổi Pháo|Passer au canon
+Súng thường|Arme normale
+miễn phí|gratuit
+phí #|frais #
+Đã về súng thường|Retour à l'arme normale
+Đang dùng pháo|Canon activé
+Đang chờ máy chủ, súng tạm dừng|En attente du serveur, tir en pause
+Giá pháo vừa đổi. Bấm Đổi Pháo lại để xem giá mới.|Le prix du canon vient de changer. Touchez à nouveau Passer au canon pour voir le nouveau prix.
+Mức đạn này không còn trong sảnh. Đóng trò rồi mở lại.|Cette mise n'est plus proposée dans la salle. Fermez le jeu puis rouvrez-le.
+Chưa đổi sang pháo.|Vous n'êtes pas encore passé au canon.
+mỗi viên # chip|# jetons par tir
+Đổi sang pháo?|Passer au canon ?
+Phí # chip, không hoàn.|Frais : # jetons, non remboursables.
+Mỗi viên trừ x# mức đạn, tỉ lệ bắt x#, bắn chậm hơn # lần.|Chaque tir coûte x# la mise, chance de capture x#, # fois plus lent.
+Đổi, trừ # chip|Changer pour # jetons
+Thôi|Annuler
+Không đủ chip để đổi pháo: phí #, bạn còn #.|Pas assez de jetons pour le canon : les frais sont de #, vous avez #.
+Không đủ chip để đổi pháo.|Pas assez de jetons pour le canon.
+Chọn sảnh có mức đạn nhỏ hơn hoặc|Choisissez une salle aux tirs moins chers ou
+Phí đổi pháo # chip.|Frais de canon : # jetons.
+Mọi mức đạn bắn cùng một nhịp.|Toutes les mises tirent à la même cadence.
+Tỉ lệ bắt #% · Pháo #%|Capture #% · Canon #%
+Pháo #%|Canon #%
+Pháo|Canon
+Phí mỗi lần đổi sang pháo: # chip.|Frais à chaque passage au canon : # jetons.
+Phí không hoàn khi về súng thường hoặc rời bàn.|Les frais ne sont pas remboursés si vous revenez à l'arme normale ou quittez la table.
+Mỗi viên pháo trừ x# mức đạn.|Chaque tir de canon coûte x# la mise.
+Tỉ lệ bắt nhân x#, cao nhất #%.|La chance de capture est multipliée par #, jusqu'à #%.
+Pháo bắn chậm hơn # lần.|Le canon tire # fois plus lentement.
+Tiền thắng vẫn là mức đạn nhân hệ số của cá.|Le gain reste la mise multipliée par le coefficient du poisson.
+Viên trượt được hoàn đúng số chip đã trừ.|Un tir manqué rembourse exactement son coût.
+Trả về lý thuyết mỗi viên pháo trúng cá, chưa tính phí đổi: #%.|Retour théorique par touche au canon, hors frais de passage : #%.
+Trả về lý thuyết mỗi viên pháo trúng cá, chưa tính phí đổi: từ #% đến #% tùy loài.|Retour théorique par touche au canon, hors frais de passage : de #% à #% selon l'espèce.
+Mỗi viên súng thường tốn đúng mức đã chọn, viên pháo tốn theo giá ghi trong cẩm nang.|Le tir normal coûte la mise choisie ; le tir au canon coûte le prix indiqué dans le guide.
+Sảnh Thường|Salle normale
+Sảnh Lớn|Grande salle
+đạn # chip|# jetons par tir
+đạn #|# par tir
+Các sảnh chỉ khác nhau ở mức đạn, hệ số và tỉ lệ bắt như nhau.|Les salles ne diffèrent que par la mise par tir ; coefficients et captures sont identiques.
 Không nối được máy chủ|Impossible de joindre le serveur
 Tiến độ vừa được cập nhật ở nơi khác.|Votre progression vient d'être mise à jour ailleurs.
 Đã nạp bản mới nhất.|La dernière version est chargée.

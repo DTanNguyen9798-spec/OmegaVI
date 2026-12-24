@@ -638,6 +638,7 @@ Thu được từ #x.|#x から巻き取れます。
 Cơ hội dây còn tới mốc x là # / x; có ván đứt ngay ở #x.|x に到達する確率は # / x。#x ですぐ切れる回もあります。
 Trần #x.|上限 #x。
 Đóng cửa sổ diều vẫn bay.|ウィンドウを閉じても凧は飛び続けます。
+Hệ số nhận tính lúc máy chủ nhận được lệnh thu.|倍率はサーバーが回収の指示を受けた時点のものです。
 Ô tự thu cần số từ # trở lên, hoặc để trống|自動回収は # 以上の数字を入力するか、空欄にしてください
 Hàng # cột #: ô chưa lật|# 行 # 列:伏せ
 Hàng # cột #: bẫy|# 行 # 列:ワナ
@@ -773,6 +774,47 @@ Mỗi viên chỉ tính một con, lưới bung chỉ là hình.|1発で数え�
 Bấm Kéo lưới hoặc đóng trò để ghi mẻ vào lịch sử.|「網を引き上げる」を押すかゲームを閉じると漁獲が記録されます。
 Mẻ dở vẫn còn, bắn tiếp hoặc bấm Kéo lưới|漁獲は未確定です:撃ち続けるか「網を引き上げる」を押してください
 Chạm vào cá để bắn|魚をタップして撃つ
+Vị trí của bạn|あなたの位置
+Chọn sảnh|ホールを選ぶ
+Đổi Pháo|大砲に切替
+Súng thường|通常の銃
+miễn phí|無料
+phí #|料金 #
+Đã về súng thường|通常の銃に戻しました
+Đang dùng pháo|大砲を使用中
+Đang chờ máy chủ, súng tạm dừng|サーバー応答待ち、射撃は一時停止中
+Giá pháo vừa đổi. Bấm Đổi Pháo lại để xem giá mới.|大砲の価格が変わりました。もう一度「大砲に切替」を押して新価格を確認してください。
+Mức đạn này không còn trong sảnh. Đóng trò rồi mở lại.|このベット額はホールにありません。ゲームを閉じて開き直してください。
+Chưa đổi sang pháo.|まだ大砲に切り替えていません。
+mỗi viên # chip|1発 #チップ
+Đổi sang pháo?|大砲に切り替えますか？
+Phí # chip, không hoàn.|料金#チップ、返金されません。
+Mỗi viên trừ x# mức đạn, tỉ lệ bắt x#, bắn chậm hơn # lần.|1発はベットのx#、捕獲率x#、連射は#倍遅くなります。
+Đổi, trừ # chip|切替（#チップ）
+Thôi|やめる
+Không đủ chip để đổi pháo: phí #, bạn còn #.|大砲に切り替えるチップが足りません。料金#、所持#。
+Không đủ chip để đổi pháo.|大砲に切り替えるチップが足りません。
+Chọn sảnh có mức đạn nhỏ hơn hoặc|弾額の小さいホールを選ぶか
+Phí đổi pháo # chip.|大砲切替料 #チップ。
+Mọi mức đạn bắn cùng một nhịp.|どのベット額も同じ間隔で撃ちます。
+Tỉ lệ bắt #% · Pháo #%|捕獲率#% · 大砲#%
+Pháo #%|大砲 #%
+Pháo|大砲
+Phí mỗi lần đổi sang pháo: # chip.|大砲への切替料（毎回）：#チップ。
+Phí không hoàn khi về súng thường hoặc rời bàn.|通常の銃に戻すか席を離れても料金は返りません。
+Mỗi viên pháo trừ x# mức đạn.|大砲は1発ごとにベットのx#を消費します。
+Tỉ lệ bắt nhân x#, cao nhất #%.|捕獲率は#倍、最大#%。
+Pháo bắn chậm hơn # lần.|大砲は#倍遅く撃ちます。
+Tiền thắng vẫn là mức đạn nhân hệ số của cá.|獲得額はベット×魚の倍率のままです。
+Viên trượt được hoàn đúng số chip đã trừ.|外れた弾は消費した分がそのまま返ります。
+Trả về lý thuyết mỗi viên pháo trúng cá, chưa tính phí đổi: #%.|大砲1命中あたりの理論還元率（切替料を除く）：#%。
+Trả về lý thuyết mỗi viên pháo trúng cá, chưa tính phí đổi: từ #% đến #% tùy loài.|大砲1命中あたりの理論還元率（切替料を除く）：魚種により#%～#%。
+Mỗi viên súng thường tốn đúng mức đã chọn, viên pháo tốn theo giá ghi trong cẩm nang.|通常弾は選んだ額、大砲弾は図鑑の価格がかかります。
+Sảnh Thường|通常ホール
+Sảnh Lớn|大ホール
+đạn # chip|1発 #チップ
+đạn #|1発 #
+Các sảnh chỉ khác nhau ở mức đạn, hệ số và tỉ lệ bắt như nhau.|ホールの違いは1発の額だけで、倍率と捕獲率は同じです。
 Không nối được máy chủ|サーバーに接続できません
 Tiến độ vừa được cập nhật ở nơi khác.|進行状況が別の場所で更新されました。
 Đã nạp bản mới nhất.|最新版を読み込みました。

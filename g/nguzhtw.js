@@ -638,6 +638,7 @@ Thu được từ #x.|從 #x 起可以收線。
 Cơ hội dây còn tới mốc x là # / x; có ván đứt ngay ở #x.|達到 x 的機率為 # / x;有些局會在 #x 立即斷線。
 Trần #x.|上限 #x。
 Đóng cửa sổ diều vẫn bay.|即使關閉視窗風箏也會繼續飛。
+Hệ số nhận tính lúc máy chủ nhận được lệnh thu.|倍數以伺服器收到收取指令時為準。
 Ô tự thu cần số từ # trở lên, hoặc để trống|自動收線須填 # 以上的數字,或留空
 Hàng # cột #: ô chưa lật|第 # 行第 # 列:未翻開
 Hàng # cột #: bẫy|第 # 行第 # 列:陷阱
@@ -773,6 +774,47 @@ Mỗi viên chỉ tính một con, lưới bung chỉ là hình.|每發只計一
 Bấm Kéo lưới hoặc đóng trò để ghi mẻ vào lịch sử.|點"收網"或關閉遊戲以記錄漁獲。
 Mẻ dở vẫn còn, bắn tiếp hoặc bấm Kéo lưới|本次漁獲尚未結束:繼續射擊或點"收網"
 Chạm vào cá để bắn|點一條魚射擊
+Vị trí của bạn|你的位置
+Chọn sảnh|選擇大廳
+Đổi Pháo|換大炮
+Súng thường|普通槍
+miễn phí|免費
+phí #|費用 #
+Đã về súng thường|已換回普通槍
+Đang dùng pháo|正在使用大炮
+Đang chờ máy chủ, súng tạm dừng|等待伺服器，暫停射擊
+Giá pháo vừa đổi. Bấm Đổi Pháo lại để xem giá mới.|大炮價格剛剛變動。請再點“換大炮”檢視新價格。
+Mức đạn này không còn trong sảnh. Đóng trò rồi mở lại.|本大廳已沒有這個注額。請關閉遊戲後重新開啟。
+Chưa đổi sang pháo.|尚未換成大炮。
+mỗi viên # chip|每發 # 籌碼
+Đổi sang pháo?|換成大炮？
+Phí # chip, không hoàn.|費用 # 籌碼，不退還。
+Mỗi viên trừ x# mức đạn, tỉ lệ bắt x#, bắn chậm hơn # lần.|每發扣除 x# 注額，捕獲率 x#，射速慢 # 倍。
+Đổi, trừ # chip|更換，扣 # 籌碼
+Thôi|算了
+Không đủ chip để đổi pháo: phí #, bạn còn #.|籌碼不足，無法換炮：費用 #，你有 #。
+Không đủ chip để đổi pháo.|籌碼不足，無法換炮。
+Chọn sảnh có mức đạn nhỏ hơn hoặc|請選擇注額更小的大廳或
+Phí đổi pháo # chip.|換炮費用 # 籌碼。
+Mọi mức đạn bắn cùng một nhịp.|所有注額射速相同。
+Tỉ lệ bắt #% · Pháo #%|捕獲率 #% · 大炮 #%
+Pháo #%|大炮 #%
+Pháo|大炮
+Phí mỗi lần đổi sang pháo: # chip.|每次換成大炮的費用：# 籌碼。
+Phí không hoàn khi về súng thường hoặc rời bàn.|換回普通槍或離桌時費用不退還。
+Mỗi viên pháo trừ x# mức đạn.|大炮每發扣除 x# 注額。
+Tỉ lệ bắt nhân x#, cao nhất #%.|捕獲率乘以 #，最高 #%。
+Pháo bắn chậm hơn # lần.|大炮射速慢 # 倍。
+Tiền thắng vẫn là mức đạn nhân hệ số của cá.|贏得的仍是注額乘以魚的倍數。
+Viên trượt được hoàn đúng số chip đã trừ.|打空的一發按實際扣除額退還。
+Trả về lý thuyết mỗi viên pháo trúng cá, chưa tính phí đổi: #%.|大炮每次命中的理論返還（不含換炮費）：#%。
+Trả về lý thuyết mỗi viên pháo trúng cá, chưa tính phí đổi: từ #% đến #% tùy loài.|大炮每次命中的理論返還（不含換炮費）：#% 至 #%，視魚種而定。
+Mỗi viên súng thường tốn đúng mức đã chọn, viên pháo tốn theo giá ghi trong cẩm nang.|普通槍每發按所選注額扣費；大炮每發按圖鑑標價扣費。
+Sảnh Thường|普通大廳
+Sảnh Lớn|大型大廳
+đạn # chip|每發 # 籌碼
+đạn #|每發 #
+Các sảnh chỉ khác nhau ở mức đạn, hệ số và tỉ lệ bắt như nhau.|各大廳只有注額不同，倍數和捕獲率相同。
 Không nối được máy chủ|無法連線伺服器
 Tiến độ vừa được cập nhật ở nơi khác.|你的進度剛在別處更新。
 Đã nạp bản mới nhất.|已載入最新版本。
