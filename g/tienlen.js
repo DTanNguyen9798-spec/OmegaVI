@@ -570,7 +570,7 @@ PLAY.tienlen = msg => { tlStop(); if (msg) tlSel.clear(); tlKieu = TL_THUONG; tl
 
 // O game: khi va cu thi tai sau bo tu quy heo
 ART.tienlen = () => halo(80, 62, 82)
-  + mascot('khi', 40, 44, .74) + mascot('cu', 121, 45, .74)
+  + [[3, 6, 16, 54], [1, 100, 16, 54], [2, 51, 2, 58]].map(([p, x, y, c]) => tlBadge(p).replace('<svg ', `<svg x="${x}" y="${y}" width="${c}" height="${c}" `)).join('')
   + puff('<ellipse cx="80" cy="124" rx="78" ry="34" fill="#0f9a68" stroke="#ffc62e" stroke-width="5"/>')
   + [['♠', -33, 38, 98], ['♣', -11, 66, 87], ['♦', 11, 94, 87], ['♥', 33, 122, 98]].map(([s, r, x, y]) => pcard('2', s, x, y, r, .98)).join('')
-  + coin(17, 110, 12) + coin(144, 111, 12, 18) + spark(80, 22, 10) + spark(16, 80, 7) + spark(146, 80, 7);
+  + coin(17, 110, 12) + coin(144, 111, 12, 18) + spark(14, 12, 9) + spark(16, 80, 7) + spark(146, 80, 7);

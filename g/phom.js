@@ -179,13 +179,48 @@ function pmBotStep(g) {
 }
 
 // ===== Giao dien =====
-const PM_WHO = [['Bạn', null], ['Tuyết Lan', 'meo'], ['Tám Nghĩa', 'cu'], ['Hai Thành', 'khi']];
+const PM_WHO = [['Bạn', null], ['Tuyết Lan', 'lan'], ['Tám Nghĩa', 'nghia'], ['Hai Thành', 'thanh']];
+// Chan dung ba may, ve trong o 100x100, den roi tu ben trai: Tuyet Lan bui toc deo ngoc trai, Tam Nghia toc muoi tieu deo kinh, Hai Thanh vest toi
+const PM_DEN = (id, a, b, c) => `<linearGradient id="${id}" x2="1" y2=".25"><stop stop-color="${a}"/><stop offset=".5" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></linearGradient>`;
+// Mat nhin thang: hoc mat toi, mi tren dam, long den nho co mot diem sang
+const pmMatNhin = (x, y, k = 1) => `<path d="M${x - 5.5} ${y + .4}Q${x} ${y - 3.6 * k} ${x + 5.5} ${y + .2} ${x} ${y + 2.8 * k} ${x - 5.5} ${y + .4}Z" fill="#e9dccb"/><circle cx="${x}" cy="${y - .2}" r="${2.1 * k}" fill="#1d0f0a"/><circle cx="${x - .7}" cy="${y - 1}" r=".55" fill="#fff"/><path d="M${x - 6} ${y + .6}Q${x} ${y - 4.6 * k} ${x + 6} ${y}" fill="none" stroke="#1d0f0a" stroke-width="1.3" stroke-linecap="round"/>`;
+const PM_MAT = {
+  lan: ['#7d2236', '#1d050c', () => `<path d="M50 11C28 10 25 32 29 50 31 60 37 67 43 69H57C63 67 69 60 71 50 75 32 72 10 50 11Z" fill="#140c0e"/><ellipse cx="50" cy="13" rx="13" ry="8.500" fill="#1b1012"/><path d="M40 11Q49 5 60 11" fill="none" stroke="#6b4a44" stroke-width="1.200"/>
+    <path d="M42 60H58V78L50 84 42 78Z" fill="#b97e5e"/><path d="M42 64Q50 73 58 63V74Q50 78 42 70Z" fill="#6d3a2a" opacity=".6"/>
+    <path d="M10 104Q12 84 40 77L50 82 60 77Q88 84 90 104Z" fill="url(#pmAoL)"/><path d="M40 70Q50 77 60 70L61 79Q50 86 39 79Z" fill="url(#pmAoL)"/><path d="M40 70Q50 77 60 70M39 79Q50 86 61 79Q66 90 80 97" fill="none" stroke="#e5bd72" stroke-width="1.200"/>
+    <path d="M50 20C35 20 31 32 32 45 33 57 42 69 50 69S67 57 68 45C69 32 65 20 50 20Z" fill="url(#pmDaL)"/><path d="M57 22C68 26 69 36 68 45 67 57 58 69 50 69 57 62 62 54 61 46Z" fill="#7a3f2c" opacity=".35"/>
+    <path d="M35 40Q41 36.500 46.500 39M54 39Q60 36.500 65.500 40" fill="none" stroke="#2a1713" stroke-width="1.500" stroke-linecap="round"/>${pmMatNhin(41, 45)}${pmMatNhin(59.5, 45)}
+    <path d="M51.500 44Q52 51 53.500 54 51 56.500 47.500 55" fill="none" stroke="#8a4a35" stroke-width="1.100" stroke-linecap="round"/><path d="M43.500 60.500Q47.500 58.300 50 59.400 52.500 58.300 56.500 60.500 50 66 43.500 60.500Z" fill="#a3283a"/><path d="M43.500 60.500Q50 62 56.500 60.500" fill="none" stroke="#5a1220" stroke-width=".8"/>
+    <path d="M44 17C28 20 27 38 30 53 34 46 33 36 44 24 58 26 67 33 69 53 74 36 72 17 50 14Z" fill="#1b1012"/><path d="M42 19Q32 25 31 38M49 18Q63 20 69 34" fill="none" stroke="#6b4a44" stroke-width="1" opacity=".8"/>
+    <circle cx="31.500" cy="58" r="2.300" fill="#fff6e4"/><circle cx="68.500" cy="58" r="2.300" fill="#d9c4a4"/>`],
+  nghia: ['#6b5230', '#1a0f06', () => `<path d="M37 60H63V80L50 88 37 80Z" fill="#9a6748"/><path d="M37 66Q50 78 63 65V76Q50 82 37 72Z" fill="#54301f" opacity=".6"/>
+    <path d="M36 76L50 96 64 76 70 104H30Z" fill="#efe7d8"/><path d="M36 76L42 88 50 82 58 88 64 76 62 72 50 81 38 72Z" fill="#fffaf0"/><path d="M50 82V104" stroke="#b9ab94" stroke-width=".9"/>
+    <path d="M2 104Q7 83 35 75L50 101 65 75Q93 83 98 104Z" fill="url(#pmAoN)"/><path d="M35 75L50 101 65 75" fill="none" stroke="#c99a4e" stroke-width="1.200"/>
+    <path d="M28.500 42Q24.500 42 26 49.500T31 56ZM71.500 42Q75.500 42 74 49.500T69 56Z" fill="#a87050"/>
+    <path d="M50 17C33 17 29 30 29.500 44 30 54 31.500 61 37 67 42 71.500 46 73 50 73S58 71.500 63 67C68.500 61 70 54 70.500 44 71 30 67 17 50 17Z" fill="url(#pmDaN)"/><path d="M59 19C70 25 71 35 70.500 44 70 54 68.500 61 63 67 58 71.500 54 73 50 73 59 65 64 55 63 46Z" fill="#5c3020" opacity=".36"/>
+    <path d="M40 30.500Q50 28.500 60 30.500M44.500 56.500Q40.500 59 40 63.500M57 56.500Q60.500 59 61 63.500M47 69.500Q50 70.500 53 69.500" fill="none" stroke="#6d3d28" stroke-width="1" stroke-linecap="round" opacity=".7"/>
+    <path d="M34 38.500Q40 35 46.500 38M54 38Q60 35 66.500 38.500" fill="none" stroke="#77706a" stroke-width="2.100" stroke-linecap="round"/>${pmMatNhin(41, 45.5, .8)}${pmMatNhin(59.5, 45.5, .8)}
+    <path d="M52 46Q52.500 51 55 54.500 51 57.500 46.500 55.500" fill="none" stroke="#6d3a26" stroke-width="1.300" stroke-linecap="round"/><path d="M44 63Q50 61.500 56.500 62.500 50 66.500 44 63Z" fill="#a0604c"/><path d="M43 62.500Q50 64 57.500 62" fill="none" stroke="#5c2a20" stroke-width="1.100" stroke-linecap="round"/>
+    <path d="M33 41H48L47 49Q41 53 35 49ZM52.500 41H67.500L65.500 49Q60 53 53.500 49Z" fill="#fff" fill-opacity=".1" stroke="#e5bd72" stroke-width="1.300" stroke-linejoin="round"/><path d="M48 43Q50 41.500 52.500 43M33 42.500L29 44M67.500 42.500L71 44" fill="none" stroke="#e5bd72" stroke-width="1.200"/>
+    <path d="M29.500 46C22 26 32 10 52 11S79 27 70.500 46L69 36Q67 29 62 27 48 28 40 22 33 27 32 35Z" fill="url(#pmTocN)"/><path d="M39 22Q48 14 60 17M43 24Q54 25 65 24M29.500 36L30.500 42" fill="none" stroke="#fff" stroke-width=".9" opacity=".5"/>`],
+  thanh: ['#3a4a6e', '#0a0f1e', () => `<path d="M39 58H62V80L50 88 39 80Z" fill="#a06a48"/><path d="M39 64Q50 77 62 62V77Q50 82 39 71Z" fill="#50291a" opacity=".6"/>
+    <path d="M36 76L50 95 64 76 68 104H32Z" fill="#ece4d6"/><path d="M4 104Q8 83 37 75L50 104ZM96 104Q92 83 63 75L50 104Z" fill="url(#pmAoT)"/><path d="M37 75L31 86 38 88 50 104M63 75L69 86 62 88 50 104" fill="none" stroke="#7484ab" stroke-width="1"/>
+    <path d="M30 41Q26 41 27.500 48T32 54ZM70 41Q74 41 72.500 48T68 54Z" fill="#a87050"/>
+    <path d="M50 17C34 17 30.500 29 31 43 31 52 33 59 38 65 43 71 46 72 50 72S57 71 62 65C67 59 69 52 69 43 69.500 29 66 17 50 17Z" fill="url(#pmDaT)"/><path d="M58 19C69 25 70 35 69 43 69 52 67 59 62 65 57 71 54 72 50 72 58 64 63 54 62 46Z" fill="#54291a" opacity=".42"/>
+    <path d="M32 53Q36 60 43 58 50 55.500 57 58 64 60 68 53 67 60 62 65 57 72 50 72S43 71 38 65 33 60 32 53Z" fill="#2a1a16" opacity=".28"/>
+    <path d="M34 39.500Q40 36 46.500 39.500M54 39.500Q60 36 66 39.500" fill="none" stroke="#1d110d" stroke-width="2.300" stroke-linecap="round"/>${pmMatNhin(41, 45, .85)}${pmMatNhin(59.5, 45, .85)}
+    <path d="M52 43Q52.500 50 54.500 54 51 56.500 47 55" fill="none" stroke="#6d3823" stroke-width="1.300" stroke-linecap="round"/><path d="M43.500 62Q50 60 56.500 61.500 50 66 43.500 62Z" fill="#8f4a3a"/><path d="M43 62Q50 62.800 57.500 61" fill="none" stroke="#4d2018" stroke-width="1.100" stroke-linecap="round"/>
+    <path d="M31 43C25 25 33 10 52 10S76 24 69 43L67 33Q64 27 60 25 47 28 38 23 33 29 33 34Z" fill="#17100f"/><path d="M38 21Q46 13 57 15M45 23Q56 23 64 21" fill="none" stroke="#6b5648" stroke-width="1" opacity=".8"/>`],
+};
+const PM_MAU = PM_DEN('pmDaL', '#f8d9ba', '#e6b48f', '#b97a5a') + PM_DEN('pmDaN', '#e6b58c', '#c98f66', '#8f5a3c') + PM_DEN('pmDaT', '#efc299', '#d39a6e', '#935b3c') + PM_DEN('pmAoL', '#b8324c', '#7a1730', '#3a0815') + PM_DEN('pmAoN', '#5a4630', '#33241a', '#120a06') + PM_DEN('pmAoT', '#33405f', '#1a2238', '#080c18') + PM_DEN('pmTocN', '#c9c4bc', '#8b857e', '#3f3b39');
+// Khung dong dung chung voi huy hieu Tien Len (tlBadge)
+const pmChan = k => { const [a, b, ve] = PM_MAT[k]; return `<defs>${PM_MAU}<radialGradient id="pmNen-${k}" cx=".32" cy=".28" r=".85"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></radialGradient><clipPath id="pmO-${k}"><circle cx="50" cy="50" r="40"/></clipPath></defs><image href="assets/generated/tienlen/lop/vanh.webp" width="100" height="100"/><g clip-path="url(#pmO-${k})"><path d="M0 0H100V100H0Z" fill="url(#pmNen-${k})"/><g transform="translate(3 5.500) scale(.94)">${ve()}</g></g>`; };
 let pmDue = 0; // gio bot se di; ve lai (cham bai, xep bai) khong duoc hen lai tu dau
 let pmTimer, pmSel = null, pmSort = 0;
 // Van do may chu giu (dev/choi.js): dien lai tung buoc may chu da tinh, cung cach voi tlPhat (g/tienlen.js)
 let pmPhat = null;
 const pmState = () => pmPhat ? pmPhat.g : w.live.phom;
-const pmAva = p => `<span class="pm-ava">${PM_WHO[p][1] ? `<svg viewBox="-58 -62 116 114" aria-hidden="true">${mascot(PM_WHO[p][1], 0, 0)}</svg>` : bcIcon('cua')}</span>`;
+const pmAva = p => `<span class="pm-ava">${PM_WHO[p][1] ? `<svg viewBox="0 0 100 100" aria-hidden="true">${pmChan(PM_WHO[p][1])}</svg>` : bcIcon('cua')}</span>`;
 const pmMini = (c, cls = '') => `<span class="pm-mini ${c[1] > 1 ? 'red' : ''} ${cls}" role="img" aria-label="${pmName(c)}">${face(c[0])}<i>${'♠♣♦♥'[c[1]]}</i></span>`;
 const pmByRank = (a, b) => pmV(a) - pmV(b) || a[1] - b[1];
 const pmBySuit = (a, b) => a[1] - b[1] || pmV(a) - pmV(b);
@@ -352,7 +387,7 @@ function pmAfter(fx) {
 }
 PLAY.phom = msg => { pmSel = null; pmDue = 0; pmPhat = null; pmDraw(null, msg); };
 
-ART.phom = () => halo(80, 56, 78) + mascot('meo', 44, 52, .82) + mascot('cu', 116, 56, .82)
+ART.phom = () => halo(80, 56, 78) + [['thanh', 4, 12, 56], ['lan', 100, 12, 56], ['nghia', 50, 0, 60]].map(([k, x, y, c]) => `<svg x="${x}" y="${y}" width="${c}" height="${c}" viewBox="0 0 100 100">${pmChan(k)}</svg>`).join('')
   + puff('<ellipse cx="80" cy="112" rx="74" ry="24" fill="#0f9f6e"/>') + '<ellipse cx="80" cy="110" rx="62" ry="17" fill="none" stroke="#ffe27a" stroke-width="2" stroke-dasharray="5 4"/>'
   + pcard('5', '♥', 46, 96, -20, .92) + pcard('6', '♥', 80, 86, 0, 1) + pcard('7', '♥', 114, 96, 20, .92)
-  + coin(16, 108, 12, -20) + coin(144, 108, 12, 18) + spark(80, 16, 10) + spark(18, 32, 7) + spark(144, 30, 8);
+  + coin(16, 108, 12, -20) + coin(144, 108, 12, 18) + spark(12, 12, 8) + spark(148, 10, 9);
