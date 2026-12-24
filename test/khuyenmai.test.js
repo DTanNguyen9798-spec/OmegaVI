@@ -116,3 +116,32 @@ test('đại lý bị khóa tài khoản thì mã đã phát không đổi đư�
   assert.equal((await khoa(false)).status, 200);
   assert.equal((await con.doi(ma)).status, 200); assert.equal(con.chip(), truoc + 100);
 });
+
+test('nhật ký của quản trị chỉ giữ mã số; lý do và tên bộ tự gõ có #số không bị đổi thành tên người khác', async t => {
+  const m = await mo(t), { a, con, q, bo } = await dung(m);
+  assert.equal((await q.post('admin/km/tao', { bo, so: 1, luot: 1, chu: 'dai_ly', nhan: 'con_a' })).status, 200);
+  const lyDo = `trùng với #${a.id}, xem #${con.id}: phiếu 9`;
+  assert.equal((await q.post('admin/km/daily', { id: con.id, chon: true, reason: lyDo })).status, 200);
+  assert.equal((await q.post('admin/km/bo', { bo: { ...BO, ten: `Bo #${con.id}` } })).status, 200);
+  const so = () => JSON.stringify(m.app.q("SELECT nd FROM km_nk WHERE vai = 'qt'").all()), nk = async viec => (await q.get('admin/km/nk')).j.list.find(d => d.vai === 'qt' && d.viec === viec).nd;
+  assert.doesNotMatch(so(), /con_a|dai_ly/, 'sổ chỉ giữ mã số');
+  assert.match(await nk('Tạo mã'), /^1 mã, giao đại lý dai_ly, cho con_a: \w{10}$/);
+  assert.equal(await nk('Đổi quyền đại lý'), `con_a: chỉ định đại lý, mở quyền mã. Lý do: ${lyDo}`);
+  assert.equal(JSON.parse(await nk('Tạo bộ mã')).ten, `Bo #${con.id}`);
+  assert.equal((await con.post('xoataikhoan', { uid: con.id, pass: MK })).status, 200);
+  assert.doesNotMatch(JSON.stringify((await q.get('admin/km/nk')).j), /con_a/);
+});
+
+test('người đang tự khóa cược: không gán được mã riêng, câu từ chối gửi đại lý không lộ lý do; hết khóa thì gán được', async t => {
+  const m = await mo(t), { a, con, chau, q, bo } = await dung(m), tao = nhan => a.post('dl/tao', { bo, so: 1, luot: 1, nhan });
+  assert.equal((await con.post('gioihan/khoa', { uid: con.id, ngay: 1, dongY: true })).status, 200);
+  m.app.q('UPDATE players SET locked = 1 WHERE id = ?').run(chau.id);
+  const r = await tao('con_a'); assert.equal(r.status, 403); assert.doesNotMatch(r.chu, /khóa|giới hạn|cược/i);
+  for (const ten of ['con_b', 'chau']) { const x = await tao(ten); assert.deepEqual([x.status, x.chu], [r.status, r.chu], ten); }
+  const v = await q.post('admin/km/tao', { bo, so: 1, luot: 1, nhan: 'con_a' }); assert.equal(v.status, 403); assert.match(v.j.error, /đang tự khóa/);
+  assert.equal(m.app.q('SELECT COUNT(*) n FROM km_ma').get().n, 0, 'không mã nào được tạo');
+  assert.ok(!(await a.get('dl')).chu.includes('khoaCuoc'));
+  m.app.q('UPDATE gh SET khoa = ? WHERE pid = ?').run(Date.now() - 1, con.id);
+  assert.equal((await tao('con_a')).status, 200);
+  assert.equal((await q.post('admin/km/tao', { bo, so: 1, luot: 1, nhan: 'con_a' })).status, 200);
+});

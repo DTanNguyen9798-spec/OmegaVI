@@ -68,3 +68,24 @@ test('nội dung quản trị nhập được thoát HTML ở cửa sổ, slide 
 test('sự kiện mẫu chỉ thêm ở DEV và chỉ một lần', async t => {
   const co = async dev => (await (await mo(t, dev)).a('GET', 'admin/config')).j.promos.filter(p => p.id.startsWith('mau-')).length; assert.equal(await co(false), 0); assert.equal(await co(true), 4);
 });
+
+test('cửa sổ sự kiện tự hiện: DEV hỏi máy chủ, đang tự khóa cược hay hỏi không được thì không hiện; LIVE không hỏi', async () => {
+  const g = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
+  async function vao(moi, tra, trongLucHoi) {
+    const hoi = [], hen = [], nghe = {}, o = {}, el = id => (o[id] ||= { open: false, className: '', style: { removeProperty() {} }, addEventListener: (k, f) => { nghe[k] = f; }, querySelector: () => null, querySelectorAll: () => [] });
+    let mo = 0; const ctx = vm.createContext({ $: el, views: {}, w: { prog: {} }, promoState: () => 'done', hinh: () => '', leave() {}, open() { mo++; el('dlg').open = true; }, showSlide() {}, day: () => '2026-12-24',
+      localStorage: { getItem: () => null }, document: { hidden: false, documentElement: { dataset: { api: '', moi } }, addEventListener() {} }, setTimeout: f => hen.push(f), structuredClone, taiKhoan: { nguoi: () => ({ id: 7 }) },
+      fetch: async u => { hoi.push(u); trongLucHoi?.(el('dlg')); return tra(); } });
+    ctx.window = ctx; vm.runInContext(g('config.js') + "CFG.promos = [{ id: 'a', on: true, type: 'gift', title: 'Thử', desc: '', reward: 'chip', amount: 1, start: '', end: '', goal: 1, noi: 'ca' }];" + g('g/sukien.js'), ctx);
+    const chay = async () => { while (hen.length) await hen.shift()(); };
+    ctx.skVao(); await chay(); const lan1 = mo; el('dlg').open = false; trongLucHoi = null; nghe.close(); await chay();
+    return [lan1, mo, hoi];
+  }
+  const u = '/api/gioihan', khoa = n => () => ({ ok: true, json: async () => ({ khoa: n }) });
+  assert.deepEqual(await vao('LIVE', khoa(0)), [1, 1, []]);
+  assert.deepEqual(await vao('DEV', khoa(0)), [1, 1, [u]]);
+  assert.deepEqual(await vao('DEV', khoa(Date.now() + 1e6)), [0, 0, [u]]);
+  assert.deepEqual(await vao('DEV', () => ({ ok: false })), [0, 0, [u]]);
+  assert.deepEqual(await vao('DEV', () => { throw new Error('mất mạng'); }), [0, 0, [u]]);
+  assert.deepEqual(await vao('DEV', khoa(0), d => { d.open = true; }), [0, 1, [u, u]], 'đang mở cửa sổ khác thì đợi về sảnh');
+});

@@ -1,7 +1,7 @@
 // Ma khuyen mai theo cap dai ly, va bao cao nhanh cua dai ly. CHI ban DEV (server.js gan).
 // Khong phai he rieng: ma doi o dung o "Nhap ma" san co (POST /api/code), di qua claim() cua server.js, ghi claims va sk_nhan nhu ma su kien.
 // Quan tri tao BO MA (phan thuong, han muc, cap dai ly duoc dung). Dai ly tao ma trong bo, khong vuot han muc; quan tri thay va khoa duoc tat ca.
-const crypto = require('node:crypto');
+const crypto = require('node:crypto'), { dangKhoa } = require('./dev/gioihan.js');
 const CHU = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', NGAY = 864e5;
 const TEP = { '/daily.html': 'daily.html', '/daily-web.js': 'daily-web.js', '/qt-khuyenmai.html': 'qt-khuyenmai.html', '/qt-khuyenmai.js': 'qt-khuyenmai.js', '/gioithieu.css': 'gioithieu.css' };
 const THUONG = ['chip', 'point', 'spin'];
@@ -27,15 +27,18 @@ function gan({ store, Err, player, admin, getPlayer, reason, cfg, them }) {
   const tim = v => { const p = typeof v === 'string' && q("SELECT id FROM players WHERE key = ? AND loai = 'nguoi'").get(v.normalize('NFKC').trim().toLowerCase()); if (!p) loi(404, `Không thấy người chơi ${String(v).slice(0, 30)}.`); return p.id; };
   const bo = id => { const b = Number.isSafeInteger(id) && q('SELECT * FROM km_bo WHERE id = ?').get(id); if (!b) loi(404, 'Không có bộ mã này.'); return { ...b, caps: JSON.parse(b.caps), dl: JSON.parse(b.dl) }; };
 
-  // Dong nhat ky do nguoi choi tao chi giu ma so (#id), ten tra luc doc: xoa tai khoan thi ten khong con sot trong so chi them
+  // Nhat ky chi giu ma so (#id), ten tra luc doc: xoa tai khoan thi ten khong con sot trong so chi them
   const theoMa = s => s.replace(/#(\d+)/g, (_, id) => ten(Number(id)));
-  const hienTen = d => d.vai === 'qt' ? d : { ...d, ai: theoMa(d.ai), nd: theoMa(d.nd) };
+  // Dong cua quan tri co chu tu go (ly do, ten bo): chi doi ma so o cho may chu ghi. Ten nguoi choi khong co dau # nen dong cu khong bi nham
+  const hienTen = d => d.vai !== 'qt' ? { ...d, ai: theoMa(d.ai), nd: theoMa(d.nd) } : d.viec === 'Tạo mã' ? { ...d, nd: theoMa(d.nd) } : d.viec === 'Đổi quyền đại lý' ? { ...d, nd: d.nd.replace(/^#\d+(?=: )/, theoMa) } : d;
 
   // ---- Dai ly va nhanh ----
   const capCua = pid => Math.min(q('SELECT cap FROM gt_tv WHERE pid = ?').get(pid)?.cap ?? 0, gt.cau().cap.length - 1);
   const tinhTrang = pid => q('SELECT chon, khoa FROM km_dl WHERE pid = ?').get(pid) ?? { chon: 0, khoa: 0 };
   // Dai ly: dat cap tu bac 1 tro len, hoac duoc quan tri chi dinh
   const laDaiLy = pid => !!tinhTrang(pid).chon || capCua(pid) >= 1;
+  // Dai ly tao ma rieng cho ai. Moi ly do tu choi cung mot cau, de dai ly khong biet nguoi do dang tu khoa cuoc
+  const nhanDuoc = (b, chu, pid) => trongNhanh(chu, pid) && !dangKhoa(q, pid) && !q('SELECT locked FROM players WHERE id = ?').get(pid).locked && !q('SELECT nghi FROM gt_tv WHERE pid = ?').get(pid)?.nghi && q('SELECT COUNT(*) n FROM km_dung WHERE pid = ? AND bo = ?').get(pid, b.id).n < b.moiNguoi;
   const duocDung = (b, pid) => laDaiLy(pid) && !tinhTrang(pid).khoa && (b.dl.includes(pid) || b.caps.includes(capCua(pid)));
   // Ca nhanh duoi pid: [{ pid, tang }], theo cay hien tai
   function nhanh(pid) {
@@ -175,7 +178,7 @@ function gan({ store, Err, player, admin, getPlayer, reason, cfg, them }) {
       const b = bo(c.body.bo); if (!duocDung(b, pid) || !b.bat || (b.den && ngayCua(Date.now()) > b.den)) loi(403, 'Bạn không được tạo mã trong bộ này.');
       const { so, luot, han = '', nhan = '' } = c.body;
       if (!Number.isSafeInteger(so) || demMa(b.id, pid) + so > b.moiDaiLy) loi(400, `Bạn còn tạo được ${Math.max(0, b.moiDaiLy - demMa(b.id, pid))} mã trong bộ này.`);
-      let ai = null; if (nhan !== '') { ai = tim(nhan); if (!trongNhanh(pid, ai)) loi(403, 'Người này không thuộc nhánh của bạn.'); }
+      let ai = null; if (nhan !== '') { ai = tim(nhan); if (!nhanDuoc(b, pid, ai)) loi(403, 'Không tạo được mã riêng cho người này: không thuộc nhánh của bạn hoặc không đủ điều kiện nhận mã.'); }
       const ds = taoMa(b, { so, luot, han, chu: pid, nhan: ai });
       nk('dl', `#${c.player.id}`, 'Tạo mã', b.id, null, `${ds.length} mã, ${luot} lượt${ai == null ? '' : `, cho #${ai}`}: ${ds.join(' ')}`);
       return { ds };
@@ -209,8 +212,10 @@ function gan({ store, Err, player, admin, getPlayer, reason, cfg, them }) {
     }),
     'POST /api/admin/km/tao': admin(c => {
       const b = bo(c.body.bo), { so, luot, han = '', chu = '', nhan = '' } = c.body;
-      const ds = taoMa(b, { so, luot, han, chu: chu === '' ? null : tim(chu), nhan: nhan === '' ? null : tim(nhan) });
-      nk('qt', c.admin.name, 'Tạo mã', b.id, null, `${ds.length} mã${chu ? `, giao đại lý ${chu}` : ''}${nhan ? `, cho ${nhan}` : ''}: ${ds.join(' ')}`); audit(c.admin.name, 'Tạo mã khuyến mãi', `${b.ten}: ${ds.length} mã`);
+      const dl = chu === '' ? null : tim(chu), ai = nhan === '' ? null : tim(nhan);
+      if (ai != null && dangKhoa(q, ai)) loi(403, 'Người này đang tự khóa đặt cược, không gán mã khuyến mãi riêng được.');
+      const ds = taoMa(b, { so, luot, han, chu: dl, nhan: ai });
+      nk('qt', c.admin.name, 'Tạo mã', b.id, null, `${ds.length} mã${dl == null ? '' : `, giao đại lý #${dl}`}${ai == null ? '' : `, cho #${ai}`}: ${ds.join(' ')}`); audit(c.admin.name, 'Tạo mã khuyến mãi', `${b.ten}: ${ds.length} mã`);
       return { ds };
     }),
     'GET /api/admin/km/ma': admin(c => {
@@ -230,8 +235,8 @@ function gan({ store, Err, player, admin, getPlayer, reason, cfg, them }) {
       const pid = c.body.id != null ? getPlayer(c.body.id).id : tim(c.body.ten), r = reason(c), cu = tinhTrang(pid), { chon = !!cu.chon, khoa = !!cu.khoa } = c.body;
       if (typeof chon !== 'boolean' || typeof khoa !== 'boolean') loi(400, 'Dữ liệu không hợp lệ');
       q('INSERT INTO km_dl VALUES(?, ?, ?) ON CONFLICT(pid) DO UPDATE SET chon = excluded.chon, khoa = excluded.khoa').run(pid, +chon, +khoa);
-      const nd = `${ten(pid)}: ${chon ? 'chỉ định đại lý' : 'không chỉ định'}, ${khoa ? 'khóa quyền mã' : 'mở quyền mã'}. Lý do: ${r}`;
-      nk('qt', c.admin.name, 'Đổi quyền đại lý', null, null, nd); audit(c.admin.name, 'Đổi quyền đại lý', nd); return {};
+      const nd = `${chon ? 'chỉ định đại lý' : 'không chỉ định'}, ${khoa ? 'khóa quyền mã' : 'mở quyền mã'}. Lý do: ${r}`;
+      nk('qt', c.admin.name, 'Đổi quyền đại lý', null, null, `#${pid}: ${nd}`); audit(c.admin.name, 'Đổi quyền đại lý', `${ten(pid)}: ${nd}`); return {};
     }),
     'GET /api/admin/km/nk': admin(c => {
       const l = q('SELECT * FROM km_nk WHERE id < ? ORDER BY id DESC LIMIT 51').all(parseInt(c.query.get('truoc')) || Number.MAX_SAFE_INTEGER);
