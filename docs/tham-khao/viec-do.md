@@ -47,9 +47,9 @@ Dở (dùng được nhưng chưa phải bản cuối):
 - H4 macu, makhi, H5 ththuyen: ĐÃ XONG đủ cỡ (24/12, chưa xem trong game).
 
 Chưa làm:
-- H1 còn 7 hình gốc: slca, slsao, slbanhtt, sltho, slcuoi, slhang, sltrang (trungthu đang lẫn cũ mới). Chữ "PHÚC" trên lì xì còn mờ.
+- H1: ĐÃ XONG đủ 17 hình, chữ "PHÚC" đọc được (24/12). Còn yếu: slcuoi rối ở cỡ 64 px, slbanh và slbuoi còn viền gãy góc.
 - H5 kbngoc: ĐÃ XONG (24/12, chưa xem trong game).
-- Thêm sauo.py, slhinh.py, vatpham.py vào `nguon/README.md`.
+- README của `nguon/`: ĐÃ THÊM sauo.py, slhinh.py, vatpham.py.
 
 Cách dựng (cần bpy), chạy trong `assets/generated/nguon`, <tam> là thư mục ngoài repo:
 - H1: `python slhinh.py <tam> het` rồi `python slhinh.py <tam> xuat` (bước xuat cần đủ 17 PNG; lâu hơn 10 phút).
