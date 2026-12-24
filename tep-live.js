@@ -14,5 +14,5 @@ const G = [
   ...'zhcn zhtw hi es fr ar bn pt ru id ja de ko th nl pap'.split(' ').map(m => `ngu${m}.js`),
 ];
 // Ma chay o may chu, khong bao gio phat ra trinh duyet
-const MAYCHU = ['server.js', 'cauhinh.js', 'tep-live.js', 'phongthu.js', 'quantri.js', 'live.js', 'soi.js', 'maychoi.js'];
+const MAYCHU = ['server.js', 'cauhinh.js', 'tep-live.js', 'phongthu.js', 'quantri.js', 'live.js', 'soi.js', 'maychoi.js', 'saoluu.js', 'canhbao.js'];
 module.exports = { TRANG, G, MAYCHU };
