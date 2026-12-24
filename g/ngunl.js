@@ -1413,4 +1413,18 @@ Chưa có ván nào trong khoảng này.|Geen rondes in deze periode.
 Bạn đã dùng hết lượt của bộ mã này.|Je gebruik van deze codeset is op.
 Tài khoản này chưa phải đại lý.|Dit account is geen agent.
 Người này không thuộc nhánh của bạn.|Deze persoon zit niet in jouw tak.
+Lô Tô|Loto
+Chọn mức rồi dò số|Kies een inzet en trek
+Đổi tờ|Nieuwe kaart
+Bi #/#|Bal #/#
+Dò nhanh|Snel trekken
+Dò số|Trekken
+Đang kêu số|Nummers worden omgeroepen
+Kinh ở bi thứ #!|Rij vol bij bal #!
+Chưa kinh.|Geen rij.
+Kinh trước bi #|Rij vóór bal #
+Tờ có # hàng, mỗi hàng # số.|Een kaart heeft # rijen van # nummers.
+Mỗi ván rút tối đa # bi trong # số, hàng nào đủ # số trước là Kinh.|Per ronde worden hoogstens # van # ballen getrokken; de eerste rij met alle # nummers wint.
+Kinh càng sớm hệ số càng cao; tờ nào cũng có cơ hội như nhau.|Hoe eerder de rij, hoe hoger de vermenigvuldiger; elke kaart heeft dezelfde kans.
+Các bi đã ra|Getrokken ballen
 `);

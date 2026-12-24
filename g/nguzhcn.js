@@ -1413,4 +1413,18 @@ Chưa có ván nào trong khoảng này.|本期没有牌局。
 Bạn đã dùng hết lượt của bộ mã này.|你在该码组合的使用次数已用完。
 Tài khoản này chưa phải đại lý.|该账户不是代理。
 Người này không thuộc nhánh của bạn.|此人不在你的分支内。
+Lô Tô|越南乐透
+Chọn mức rồi dò số|选择投注后开号
+Đổi tờ|换一张
+Bi #/#|第#/#球
+Dò nhanh|快速开号
+Dò số|开号
+Đang kêu số|正在叫号
+Kinh ở bi thứ #!|第#球连成一行！
+Chưa kinh.|未连成。
+Kinh trước bi #|第#球之前连成
+Tờ có # hàng, mỗi hàng # số.|每张票有#行，每行#个号码。
+Mỗi ván rút tối đa # bi trong # số, hàng nào đủ # số trước là Kinh.|每局最多抽#个球（号码共#个），最先集齐一行#个号码即中。
+Kinh càng sớm hệ số càng cao; tờ nào cũng có cơ hội như nhau.|连成越早倍数越高；每张票机会相同。
+Các bi đã ra|已开出的球
 `);

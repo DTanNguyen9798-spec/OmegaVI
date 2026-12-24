@@ -1413,4 +1413,18 @@ Chưa có ván nào trong khoảng này.|Aucune manche sur cette période.
 Bạn đã dùng hết lượt của bộ mã này.|Vous avez épuisé vos utilisations de ce lot.
 Tài khoản này chưa phải đại lý.|Ce compte n'est pas agent.
 Người này không thuộc nhánh của bạn.|Cette personne n'est pas dans votre branche.
+Lô Tô|Loto
+Chọn mức rồi dò số|Choisissez une mise puis tirez
+Đổi tờ|Changer de carton
+Bi #/#|Boule #/#
+Dò nhanh|Tirage rapide
+Dò số|Tirer
+Đang kêu số|Annonce des numéros
+Kinh ở bi thứ #!|Ligne à la boule # !
+Chưa kinh.|Pas de ligne.
+Kinh trước bi #|Ligne avant la boule #
+Tờ có # hàng, mỗi hàng # số.|Un carton a # rangées de # numéros.
+Mỗi ván rút tối đa # bi trong # số, hàng nào đủ # số trước là Kinh.|Chaque tour tire au plus # boules sur # ; la première rangée aux # numéros complets gagne.
+Kinh càng sớm hệ số càng cao; tờ nào cũng có cơ hội như nhau.|Plus la ligne arrive tôt, plus le multiplicateur est élevé ; chaque carton a la même chance.
+Các bi đã ra|Boules tirées
 `);

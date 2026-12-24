@@ -1413,4 +1413,18 @@ Chưa có ván nào trong khoảng này.|Sem rondas neste período.
 Bạn đã dùng hết lượt của bộ mã này.|Esgotou os seus usos deste conjunto de códigos.
 Tài khoản này chưa phải đại lý.|Esta conta não é agente.
 Người này không thuộc nhánh của bạn.|Esta pessoa não está no seu ramo.
+Lô Tô|Loto
+Chọn mức rồi dò số|Escolha a aposta e sorteie
+Đổi tờ|Trocar cartela
+Bi #/#|Bola #/#
+Dò nhanh|Sorteio rápido
+Dò số|Sortear
+Đang kêu số|Cantando números
+Kinh ở bi thứ #!|Linha na bola #!
+Chưa kinh.|Sem linha.
+Kinh trước bi #|Linha antes da bola #
+Tờ có # hàng, mỗi hàng # số.|A cartela tem # linhas de # números.
+Mỗi ván rút tối đa # bi trong # số, hàng nào đủ # số trước là Kinh.|Cada rodada sorteia até # bolas de #; vence a primeira linha com os # números.
+Kinh càng sớm hệ số càng cao; tờ nào cũng có cơ hội như nhau.|Quanto mais cedo a linha, maior o multiplicador; todas as cartelas têm a mesma chance.
+Các bi đã ra|Bolas sorteadas
 `);
