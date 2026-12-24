@@ -77,3 +77,8 @@ Phạm vi: mọi số tiền là giả lập và ghi rõ như vậy trên màn h
 - OmegaVI không triển khai ở Việt Nam. Chỉ ngôn ngữ là tiếng Việt; thị trường, người dùng, pháp lý đều tính theo Curaçao.
 - Mọi yêu cầu về nạp, rút làm ở bản DEV. Đưa lên LIVE thì chủ dự án và Claude cùng xem xét trước, không tự đưa lên.
 - Nạp, rút trên DEV là giả lập: không nối ngân hàng thật, không nhận thẻ cào thật (giới hạn do Claude nêu).
+
+## Hình nhóm A đã xong hết (H1-H5, D1), 24/12 chiều
+- Đã xem trong game bản DEV ở 1024x768 và 375x812: Đêm Trung Thu, ô sảnh, Kho Báu (ngọc nổi rõ trên nền). Ở 1024x768: Thuyền Vượt Sóng, Phỏm. Không lỗi console. Phố Đèn Lồng mới thấy lúc đang chuyển cảnh. Chưa thử điện thoại thật.
+- Còn sửa: Thuyền Vượt Sóng, thuyền ở "Bến" bị cắt mép trái (`mini.js`, ảnh rộng 84 đặt giữa cột 56); lỗi có từ ảnh cũ. Sửa sau khi gộp với cloud.
+- Phiên trên máy đang làm nạp, rút mô phỏng và VIP ở nhánh riêng `claude/nap-rut-mo-phong` (chưa push). Cloud đừng làm trùng.
