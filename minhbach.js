@@ -6,7 +6,7 @@
 const { Worker, isMainThread, workerData, parentPort } = require('node:worker_threads');
 const NGAY = 864e5, CUA_SO = 28; // ngay; ngan hon 30 ngay luu de khong dinh van da bi don mat mot phan
 const VAN_IT = 1000, NGUOI_IT = 3, PHAN_MAX = .5, HIEU_IT = 100; // HIEU_IT: so van quy doi theo muc cuoc, thap hon thi vai van cuoc lon quyet dinh ca con so. PHAN_MAX: phan lon nhat cua mot nguoi trong tong cuoc va trong so van, qua thi ti le do gan nhu la cua rieng nguoi do
-const GIU = 5 * 60000, CU_NHAT = 30 * 60000, NGHI_LOI = 30000, HAN = 60000, DONG_SU = 30;
+const GIU = 5 * 60000, CU_NHAT = 30 * 60000, NGHI_LOI = 30000, HAN = 60000, DONG_SU = 30, CHAM_DO = 7 * 36e5; // CHAM_DO: hai nhip do cua dev/caudao.js deu hong
 const TEP = Object.fromEntries(['minhbach.html', 'minhbach-web.js'].map(f => ['/' + f, f]));
 
 // Ti le tra = tong tra / tong dat. Moi quan sat (d, t) la mot van doc lap; phuong sai tinh tu chenh lech that t - R.d cua tung van (uoc luong ti so).
@@ -116,8 +116,19 @@ function gan({ store, Err, pub, cfg }, { giu = GIU, han = HAN } = {}) {
     for (let i = 0; i < 3 && !dong; i++) { const kq = await chay(); if (!dong && kq.khoa === khoaCua(cfg())) return kq; }
     throw ban();
   }
+  // Den ti le tra o trang tong quan quan tri: chi doc ket qua da co (dev/caudao.js cho do 2 phut sau khi mo may roi 3 gio mot lan), khong bao gio tu tinh lai.
+  // Tro dang lech la dung cac dot canh bao dang mo; nguong, cach chong bao nham o dev/caudao.js
+  function denTra() {
+    const tro = store.q("SELECT 1 FROM sqlite_master WHERE name = 'cau_dao'").get() ? store.q('SELECT tro FROM cau_dao ORDER BY luc').all().map(x => x.tro) : [];
+    if (tro.length) return { muc: 'do', chu: `${tro.length} trò trả lệch xa mức công bố:`, tro };
+    if (!nho) return { muc: 'xam', chu: 'Chưa đo xong từ lúc mở máy chủ. Lần đo đầu bắt đầu sau khoảng 2 phút.' };
+    if (nho.khoa !== khoaCua(cfg())) return { muc: 'xam', chu: 'Tỉ lệ vừa đổi, chờ lần đo sau.' };
+    if (Date.now() - nho.luc > CHAM_DO) return { muc: 'vang', chu: 'Đã hơn 7 giờ chưa đo lại được.' };
+    const { khoang, xet } = require('./dev/caudao.js'), ds = nho.tro.map(x => [khoang(x), nho.tho[x.id]]).filter(([k]) => k), du = ds.filter(([k, s]) => xet(s, k) !== null).length;
+    return du ? { muc: 'xanh', chu: `${du}/${ds.length} trò đã đủ ván để xét, không trò nào lệch xa mức công bố.` } : { muc: 'xam', chu: 'Chưa trò nào đủ ván để kết luận.' };
+  }
   return {
-    soDo, routes: { 'GET /api/minhbach': pub(0, xem) },
+    soDo, denTra, routes: { 'GET /api/minhbach': pub(0, xem) },
     file: p => Object.hasOwn(TEP, p) ? TEP[p] : null,
     html: (f, d) => f === 'index.html' ? d.replace('<section id="lobby">', '<p style="margin:10px 0"><a class="go" href="minhbach.html" style="display:block;text-align:center;text-decoration:none">Tỉ lệ trả công khai</a></p><section id="lobby">') : d,
     dong: () => { dong = true; luong?.terminate(); },

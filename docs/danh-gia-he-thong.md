@@ -121,7 +121,7 @@ Thiếu một mục trong phần A hoặc B thì chưa mở. Dấu [x] là đã 
 ## 6. Hệ thống đánh giá còn thiếu gì
 Đã có: báo cáo theo ngày, giờ, trò; xuất CSV; nhật ký quản trị không sửa được qua phần mềm; danh sách nghi vấn; công cụ thử ăn gian. Còn thiếu, xếp theo ích lợi:
 
-1. **Trang tổng quan DEV**, một màn hình có đèn xanh, vàng, đỏ: test, kết quả thử ăn gian, tỉ lệ trả đo được so với công bố, chip phình, việc chốt LIVE còn thiếu.
+1. **Trang tổng quan** đã có sáu đèn xanh, vàng, đỏ (sổ chip, sao lưu, lỗi trang, cảnh báo, tỉ lệ trả, bàn Live). Còn thiếu: test, kết quả thử ăn gian, việc chốt LIVE còn thiếu.
 2. **[Xong DEV] Tách ván có can thiệp** (ván ép ghi riêng nguồn `epbai`, không vào lịch sử, có test): ván ép bài, sắp kết quả phải được gắn dấu và loại khỏi báo cáo tỉ lệ trả. Hiện ván ép có dấu lúc đang chơi và có nhật ký, nhưng sổ báo cáo không dùng dấu đó, nên số DEV bị lẫn.
 3. **[Xong DEV] Báo cáo chip phình chung** (trang Phát chip, `phat-so.js`): chip sinh ra từ quà, hoa hồng, đầu tư so với chip thu về ở trò chơi.
 4. **[Xong phần bộ soi LIVE] Đo gian lận** (`tai/do-soi.js`, số ở `chong-an-gian.md`): 42 trò, 0 báo nhầm khi lưu bình thường, nhưng lưu bù quá 20 ván thì luôn bị ghi. Bắt 100% khi chip không khớp sổ hoặc nạp lại ví cũ; bắt 0% khi khai ván thắng đúng luật. Còn thiếu: ván ép ở DEV do máy chủ giữ nên bộ soi bỏ qua. DEV đã báo người thắng quá may qua nhiều ván (`datk.js`), trừ các trò đấu trí.

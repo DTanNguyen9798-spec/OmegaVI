@@ -268,7 +268,7 @@ function limiter() {
   };
 }
 
-function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limits = {}, dev = null, noHu = false, live: caiLive = {}, proxy = false, bat2Lop = https, inRa = false, guiNgoai = null } = {}) { // dev: chi dev.js truyen vao
+function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limits = {}, dev = null, noHu = false, live: caiLive = {}, proxy = false, bat2Lop = https, inRa = false, guiNgoai = null, saoLuuGio = 0 } = {}) { // dev: chi dev.js truyen vao
   const store = openDb(dir, !!dev), { q, tx, audit } = store, lim = limiter();
   const LIM = { register: 10, login: 5, loginIp: 30, loginName: 50, code: 10, codeIp: 40, hai: 8, ip: dev ? Infinity : 6000, nguoi: dev ? Infinity : 900, bamMang: dev ? Infinity : 30, phienChoi: 10, nghiQt: 60, hanMuc: 2e6, canDuyet: 1e7, sucKhoe: 30, baoChinh: 1e7, baoThang: 1e7, baoSai: 200, baoDangKy: 8, trung: 5, trungNgay: 15, loi: 20, loiChung: 300, loiDong: 500, ...limits }; // loi, loiChung: so loi trang nhan moi phut cua mot mang, cua ca may chu; loiDong: tran so dong (nhatloi.js); ip, nguoi: so lenh API moi phut; nghiQt: phut; sucKhoe: so lan goi /api/suckhoe moi phut cua mot mang; bamMang: so lan bam mat khau cung cho cua mot mang khi co mang khac cung cho (taoHang)
   const MOI = dev ? 'DEV' : 'LIVE'; // co moi truong, hien o trang quan tri, trang Dev va API trang thai
@@ -394,6 +394,49 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
     w.claims[m.ma] = day(); give(w, m.reward, m.amount); qt.nhanQua(p.id, promo, slot, m);
     return { ver: putW(p, w), km: promo.id, nhan: promo.gioihan ? q('SELECT COUNT(*) n FROM claims WHERE pid = ? AND promo = ?').get(p.id, promo.id).n : undefined, id: m.ma, day: day(), reward: m.reward, amount: m.amount };
   }
+
+  // --- den xanh, vang, do o trang tong quan: chi doc so da co, moi den chi gui cho vai mo duoc muc chi tiet cua no. xam: ban nay khong co hoac chua du so, KHONG phai la on ---
+  let nhoLive = { luc: 0, n: 0 }; // casino.kiem() doc ca 30 ngay cuoc: nhieu nhat 5 phut mot lan
+  const coBang = t => !!q('SELECT 1 FROM sqlite_master WHERE name = ?').get(t);
+  function banSao() { // luc cua ban sao luu moi nhat, tinh theo ten tep nhu saoluu.js; 0 la chua co ban nao
+    let ds = []; try { ds = fs.readdirSync(path.join(dir, 'sao-luu')); } catch (e) { if (e.code !== 'ENOENT') throw e; }
+    return ds.reduce((m, f) => { const x = /^(?:tu-dong|omegavi)-(\d{4}-\d\d-\d\d)T(\d\d)-(\d\d)-(\d\d)-(\d{3})Z\.db$/.exec(f), t = x ? Date.parse(`${x[1]}T${x[2]}:${x[3]}:${x[4]}.${x[5]}Z`) : 0; return t > m && t <= Date.now() ? t : m; }, 0);
+  }
+  const DEN = [ // ma, duong ma vai phai co, ham tra ve { muc, chu }
+    ['so', 'GET overview', now => {
+      if (now - nhoLive.luc > 5 * 60000) nhoLive = { luc: now, n: casino.kiem().length };
+      const n = Object.fromEntries(['nguoi', 'may'].map(l => [l, q('SELECT TOTAL(chip <> so_chip - cho - live OR diem <> so_diem) n FROM so_du WHERE loai = ?').get(l).n]));
+      if (coBang('dung_cuoc') && q('SELECT co FROM dung_cuoc').get()?.co) return { muc: 'do', chu: 'Sổ chip lệch, máy chủ đang ngừng nhận cược.' };
+      if (nhoLive.n) return { muc: 'do', chu: `Sổ Casino Live lệch ${nhoLive.n} chỗ.` };
+      if (n.may) return { muc: 'do', chu: `${n.may} tài khoản máy có ví khác sổ.` };
+      return n.nguoi ? { muc: 'vang', chu: `${n.nguoi} người chơi có ví khác sổ. Lọc "Lệch sổ" ở mục Người chơi.` } : { muc: 'xanh', chu: 'Ví của mọi tài khoản khớp sổ.' };
+    }],
+    ['saoluu', 'POST pt/xem', now => {
+      if (dev) return { muc: 'xam', chu: 'Bản DEV không sao lưu, chỉ có dữ liệu thử.' };
+      const t = banSao(), gio = (now - t) / 36e5, lau = gio < 1 ? 'chưa tới 1 giờ' : gio < 48 ? `${Math.floor(gio)} giờ` : `${Math.floor(gio / 24)} ngày`, tat = saoLuuGio ? '' : ' Sao lưu tự động đang tắt.';
+      if (!t) return { muc: 'do', chu: `Chưa có bản sao lưu nào.${tat}` };
+      if (gio > (saoLuuGio ? 3 * saoLuuGio : 7 * 24)) return { muc: 'do', chu: `Bản mới nhất đã ${lau} trước.${tat}` };
+      if (q("SELECT 1 FROM canh_bao WHERE khoa LIKE '%|sao_luu' AND luc >= ?").get(t)) return { muc: 'vang', chu: `Bản mới nhất ${lau} trước, nhưng sau đó có cảnh báo sao lưu.` };
+      return { muc: tat || gio > 1.5 * saoLuuGio + 1 ? 'vang' : 'xanh', chu: `Bản mới nhất ${lau} trước.${tat}` }; // 1.5 nhip va mot gio: loi mot lan thi mot gio sau moi thu lai
+    }],
+    ['loi', 'GET loi', now => {
+      const x = q('SELECT COUNT(*) n, TOTAL(CASE WHEN luc > ?1 THEN n ELSE 0 END) moi FROM loi_js WHERE cuoi > ?1').get(now - DAY);
+      return !x.n ? { muc: 'xanh', chu: 'Không có lỗi nào trong 24 giờ qua.' } : { muc: x.moi >= 100 ? 'do' : 'vang', chu: `${x.n} loại lỗi trong 24 giờ qua${x.moi ? `, lỗi mới gặp ${x.moi.toLocaleString('vi-VN')} lần` : ', đều là lỗi cũ'}.` };
+    }],
+    ['canhbao', 'POST pt/xem', () => {
+      const x = q('SELECT COUNT(*) n, TOTAL(nang) nang FROM canh_bao WHERE xem IS NULL').get();
+      return !x.n ? { muc: 'xanh', chu: 'Đã xem hết cảnh báo.' } : { muc: x.nang ? 'do' : 'vang', chu: `${x.n} cảnh báo chưa xem${x.nang ? `, trong đó ${x.nang} nặng` : ''}.` };
+    }],
+    ['tra', 'GET qt/tile', () => them.map(x => x.denTra?.()).find(Boolean) ?? { muc: 'xam', chu: 'Bản này chưa tự đo: ván chơi ở trình duyệt nên số gửi về không đủ tin.' }],
+    ['live', 'GET overview', now => {
+      const l = Object.values(casino.ban), dung = l.filter(b => b.pha !== 'nghi' && now - b.den > 15000).length, dong = cfg().off, tam = l.filter(b => dong.includes(b.goc)).length; // tre hen 15 giay la van khong tu chay tiep
+      const treo = q('SELECT COUNT(*) n FROM lv_cuoc WHERE tra IS NULL AND van < ?').get(now - 10 * 60000).n; // van la luc mo van
+      if (dung || treo) return { muc: 'do', chu: [dung && `${dung} bàn đang đứng`, treo && `${treo} cược quá 10 phút chưa trả`].filter(Boolean).join(', ') + '.' };
+      return { muc: tam ? 'vang' : 'xanh', chu: tam ? `${tam}/${l.length} bàn đang tạm đóng.` : `${l.length} bàn chạy bình thường, ${l.reduce((s, b) => s + b.ngoi.size, 0)} chỗ đang ngồi.` };
+    }],
+  ];
+  // Mot den hong thi chi den do bao, trang tong quan van mo duoc
+  const den = a => DEN.filter(([, duong]) => PT.duocLam(a.vai, duong)).map(([ma, , xem]) => { try { return { ma, ...xem(Date.now()) }; } catch (e) { console.error(e); return { ma, muc: 'vang', chu: 'Không đọc được số liệu này.' }; } });
 
   const pub = (max, fn) => ({ role: 'public', max, fn }), player = (max, fn) => ({ role: 'player', max, fn }), admin = fn => ({ role: 'admin', max: 8192, fn });
   const getPlayer = id => { const p = Number.isSafeInteger(id) && q('SELECT * FROM players WHERE id = ?').get(id); if (!p) throw new Err(404, 'Không có người chơi này'); return p; };
@@ -562,9 +605,11 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
     'GET /api/admin/nghivan': admin(() => ({ list: docNghi(store) })),
     'GET /api/admin/audit': admin(c => {
       const l = q('SELECT * FROM audit WHERE id < ? ORDER BY id DESC LIMIT 51').all(parseInt(c.query.get('before')) || Number.MAX_SAFE_INTEGER);
-      return { more: l.length > 50, list: l.slice(0, 50) };
+      const ten = x => x.action === PT.XEM_HO_SO ? { ten: q('SELECT name FROM players WHERE id = ?').get(Number(x.detail.slice(1)))?.name } : null; // nhat ky chi giu ma so, ten tra luc xem
+      return { more: l.length > 50, list: l.slice(0, 50).map(x => ({ ...x, ...ten(x) })) };
     }),
-    'GET /api/admin/overview': admin(() => ({
+    'GET /api/admin/overview': admin(c => ({
+      den: den(c.admin),
       ...q("SELECT COUNT(*) players, TOTAL(locked) locked, TOTAL(seen > ?) active, (SELECT TOTAL(van) FROM so_du WHERE loai = 'nguoi') played, (SELECT COUNT(*) FROM may) may FROM players WHERE loai = 'nguoi'").get(Date.now() - DAY),
       games: q('SELECT game, n FROM plays ORDER BY n DESC LIMIT 10').all(),
     })),
@@ -751,7 +796,7 @@ async function main([cmd, ...args]) {
     return console.log('Xong. Các phiên của người này đã bị đăng xuất.');
   }
   if (cmd) throw new Err(400, 'Lệnh không có. Dùng: node server.js [--tao-admin <tên> | --sao-luu | --thu-khoi-phuc <tệp> | --thu-canh-bao | --kiem-nhat-ky | --vai-tro <tên> <vai> | --tat-2lop <tên>]');
-  const app = create({ dir, https, proxy, inRa: true, hosts, guiNgoai: CB.taoGui(ch.canhBaoUrl) });
+  const app = create({ dir, https, proxy, inRa: true, hosts, guiNgoai: CB.taoGui(ch.canhBaoUrl), saoLuuGio: ch.saoLuuGio });
   let dungLich = () => {};
   app.server.on('error', e => { console.error(e.code === 'EADDRINUSE' ? `Cổng ${port} đang có chương trình khác dùng. Đổi cổng bằng biến PORT.` : e.message); process.exit(1); });
   app.server.listen(port, host, () => {

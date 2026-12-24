@@ -94,7 +94,7 @@ Số ngẫu nhiên của ván chơi đã dùng loại mạnh (`rnd()` trong `app
 
 ### 2.2. Kiểm định số ngẫu nhiên và tỉ lệ trả
 - **Đang có:** nhiều trò có bài kiểm thử tỉ lệ trả (`test/`); trang quản trị tính và mô phỏng tỉ lệ (`g/tile.js`, `maychoi.js`); mức chỉnh từ 85% đến 99%, áp chung mọi người, có lịch sử (`quantri.js`).
-- **Thiếu:** chứng nhận của phòng kiểm định độc lập; tài liệu luật và toán cho từng trò; số phiên bản gắn với từng ván; quy trình "đổi mã trò thì kiểm lại"; cảnh báo khi tỉ lệ trả đo được lệch xa công bố.
+- **Thiếu:** chứng nhận của phòng kiểm định độc lập; tài liệu luật và toán cho từng trò; số phiên bản gắn với từng ván; quy trình "đổi mã trò thì kiểm lại". **[Xong DEV]** Cảnh báo khi tỉ lệ trả đo được lệch xa công bố (`dev/caudao.js`).
 - **Yêu cầu:** CGA có chế độ công nhận phòng kiểm định, đòi chứng chỉ ISO/IEC 17025 ([mẫu đơn CGA](https://portal.cga.cw/uploads/forms/Gaming%20Test%20House%20Application%20Form%20V250525.pdf)) [G]; phạm vi gồm số ngẫu nhiên, tỉ lệ trả, tính công bằng ([4H Agency](https://4h.agency/everything-else/tpost/jrp67dk5p1-curaao-gaming-authority-opens-recognitio)) [P]. Hạn chót và cách áp cho trò tự làm: [?].
 - **Giá tham khảo:** 5.000 đến 25.000 USD mỗi trò mỗi nước ([SourceCodeLab](https://sourcecodelab.co/rng-certification-for-gaming-compliance-guide-2026/), [Tech Insider](https://tech-insider.org/?p=8898)) [P]. Đây là số của bên bán dịch vụ và blog, phải xin báo giá.
 - **Cách rẻ nhất:** một bộ rút số dùng chung cho mọi trò, chỉ đem kiểm 5 trò luật đơn giản. Ứng viên: Baccarat, Rồng Hổ, Roulette, Sicbo, Tài Xỉu. Bắn cá để sau cùng vì khó chứng minh nhất.
@@ -152,7 +152,7 @@ Số ngẫu nhiên của ván chơi đã dùng loại mạnh (`rnd()` trong `app
 - **Cách rẻ nhất:** một máy chủ thuê, [Cloudflare](https://developers.cloudflare.com/plans/) đứng trước (gói miễn phí có chống DDoS; Pro 20 đến 25 USD mỗi tháng) [G]. Điều khoản Cloudflare với cờ bạc: [?]. Sao lưu mã hóa sang một hãng khác. Tự chấm theo danh sách IG1 trước khi thuê ai.
 
 ### 2.10. Phân quyền quản trị và nhật ký
-- **[Xong]** Bốn vai, xác thực hai bước, hạn mức cộng chip mỗi ngày, nhật ký nối chuỗi phát hiện sửa (`phongthu.js`, `test/phongthu.test.js`). **[Xong DEV]** Người thứ hai duyệt lệnh lớn (`test/quyen-duyet.test.js`). Chưa thấy: nhật ký ai xem hồ sơ khách, bản nhật ký để ngoài máy chủ.
+- **[Xong]** Bốn vai, xác thực hai bước, hạn mức cộng chip mỗi ngày, nhật ký nối chuỗi phát hiện sửa (`phongthu.js`, `test/phongthu.test.js`). **[Xong DEV]** Người thứ hai duyệt lệnh lớn (`test/quyen-duyet.test.js`). **[Xong]** Nhật ký ghi ai mở hồ sơ người chơi. Chưa thấy: bản nhật ký để ngoài máy chủ.
 - **Đang có:** nhật ký quản trị chỉ ghi thêm, bắt ghi lý do khi chỉnh số dư, khóa chống bấm trùng.
 - **Thiếu:** phân vai (hiện quản trị nào cũng làm được mọi thứ, cộng tới 1 tỷ chip mỗi lệnh); xác thực hai bước; hai người duyệt lệnh lớn; nhật ký ai **xem** hồ sơ khách; bản nhật ký để ngoài máy chủ, vì người giữ máy chủ vẫn sửa được tệp dữ liệu.
 - **Cách rẻ nhất:** tự làm. Bốn vai là đủ: chủ, vận hành, hỗ trợ, kiểm toán chỉ xem. Mã hai bước dùng chuẩn mở, ứng dụng miễn phí.

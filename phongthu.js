@@ -70,6 +70,7 @@ const QUYEN = {
   ketoan: new Set([...AI_CUNG, ...XEM, ...TIEN, 'POST qt/phi', 'POST qt/phi/xoa', 'GET ch', ...PHAT_XEM]),
   quanly: new Set([...AI_CUNG, ...XEM, ...TIEN, ...HT, 'POST ht/mau', 'POST ht/phieumau', 'GET ch', 'POST ch/khoa', 'POST ch/cho', 'POST ch/hoan', ...PHAT_XEM, 'POST phat', 'POST phat/huy', 'POST pt/duyet', 'GET config', 'POST player/lock', 'POST player/adjust', 'POST qt/chinh', 'POST qt/chuyen', 'POST promo', 'POST promo/order', 'POST promo/delete', 'POST game', 'POST feature', 'POST qt/mon', 'POST qt/qc', 'POST qt/qc/hinh', 'POST qt/may/bat', 'POST qt/may/cap', 'POST pt/xem']),
 };
+const XEM_HO_SO = 'Xem hồ sơ người chơi';
 const duocLam = (vai, duong) => vai === 'chu' || !!QUYEN[vai]?.has(duong.replace('/api/admin/', ''));
 const quyenCua = vai => vai === 'chu' ? undefined : [...QUYEN[vai] ?? []]; // gui cho trang quan tri de an nut; quyen that van kiem o truoc()
 // Chua cai hai lop ma ban nay bat buoc: chi mo dung nhung duong can de cai
@@ -179,7 +180,18 @@ function gan({ store, Err, lim, LIM, pub, admin, day, playerOf, getPlayer, reaso
     'POST /api/admin/qt/lech': (c, r) => Math.abs(r.chip) + Math.abs(r.diem), 'POST /api/admin/qt/may/cap': (c, r) => c.body.chip * r.n, 'POST /api/admin/qt/may/tao': (c, r) => c.body.chip * r.n,
     ...(duyet && { 'POST /api/admin/qt/mon': (c, r) => r.them, 'POST /api/admin/promo': (c, r) => r.them, 'POST /api/admin/phat': (c, r) => r.them }), // chip mon doi thuong, chip va diem su kien duoc phep phat them (doi muc phat cung lam su kien phat them); LIVE khong co
   };
+  // Ai mo ho so nguoi choi nao: mot dong nhat ky cho mot nguoi xem, mot ho so trong 10 phut (trang goi hai duong mot luc, va goi lai sau moi lan luu).
+  // Chi ghi ma so: nhat ky khong xoa duoc, nguoi choi xoa tai khoan thi ten khong duoc con o day. Trang Nhat ky tu tra ten luc xem (server.js). Tai khoan may khong phai ho so cua ai
+  const HO_SO = new Set(['GET /api/admin/player', 'GET /api/admin/qt/chitiet']), GOP_XEM = 600000, daXem = new Map(); // khoa -> luc ghi; mo lai may chu thi cung lam du mot dong
+  function ghiXem(c) {
+    const id = Number(c.query.get('id')), k = `${c.admin.id}|${id}`, now = Date.now(); if (now - daXem.get(k) < GOP_XEM) return;
+    if (q('SELECT loai FROM players WHERE id = ?').get(id)?.loai !== 'nguoi') return;
+    audit(c.admin.name, XEM_HO_SO, `#${id}`);
+    daXem.delete(k); daXem.set(k, now); // xep theo luc ghi: dau danh sach la cu nhat
+    for (const [x, luc] of daXem) { if (daXem.size <= 5000 && now - luc < GOP_XEM) break; daXem.delete(x); }
+  }
   function sau(c, duong, r, { dem, lenh } = {}) { // nam trong cung giao dich voi lenh: qua han muc thi ca lenh bi huy
+    if (HO_SO.has(duong)) return ghiXem(c);
     if (r?.trung) return;
     const tinh = Object.hasOwn(DEM, duong) ? DEM[duong] : dem, dong = tinh ? hanMuc(c, tinh(c, r)) : 0;
     if (duyet) canNguoiHai(c, duong, r, dong, lenh); // ngoai dieu kien DEM: giao chip don cho (ch/cho) chi co trong CONG
@@ -347,4 +359,4 @@ function gan({ store, Err, lim, LIM, pub, admin, day, playerOf, getPlayer, reaso
   if (duyet) routes['POST /api/admin/pt/duyet'] = admin(xuLy);
   return { routes, xinDuyet, daCong, khiTuVao: fn => { tuVao = fn; }, bao, quet, nguoiSai, nguoiMoi, kiem2, sauDangNhap, saiQuanTri, truoc, sau, thieu2, dong: () => clearInterval(hen) };
 }
-module.exports = { gan, phatThem, dauSk, noiNhatKy, layKhoa, TEP_KHOA, VAI, duocLam, quyenCua, maTotp, khopTotp, b32, buocNay, mang, matKhauYeu, tenGia, devBiMo, tuMayNay };
+module.exports = { gan, phatThem, dauSk, noiNhatKy, layKhoa, TEP_KHOA, VAI, XEM_HO_SO, duocLam, quyenCua, maTotp, khopTotp, b32, buocNay, mang, matKhauYeu, tenGia, devBiMo, tuMayNay };
