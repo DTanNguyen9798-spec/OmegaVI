@@ -130,3 +130,9 @@
 /* man may tinh: dai lich su nam truoc dong luat va van thay duoc khong can cuon */
 @media (min-width:700px) and (min-height:501px){#dlg.g-xocdia #body>.vls{grid-row:8}#dlg.g-xocdia #body>.rule{grid-row:9}}
 @media (min-width:700px) and (min-height:501px) and (max-height:800px){#dlg.g-xocdia #body{--d:clamp(150px,28vh,220px)}}
+
+/* trung 4 do, 4 trang: bon dong roi tam dia xep thanh vong, men dia sang len (bnHiem trong ban.js) */
+.bnh-men{fill:#c9d6de;opacity:.22;animation:bnh-mo .5s .5s both}
+.bnh-men.do{fill:#c4182c;opacity:.4}
+.bnh-xu{filter:drop-shadow(0 5px 5px #000a);animation:xd-bung .5s calc(var(--i)*.07s) cubic-bezier(.2,.9,.3,1) both}
+@keyframes xd-bung{from{opacity:0;transform:translate(var(--x),var(--y)) scale(.5) rotate(-90deg)}}

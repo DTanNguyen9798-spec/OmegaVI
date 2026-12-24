@@ -93,3 +93,16 @@ test('keno: settle dung mot lan, chip khop', () => {
 test('o game co hinh rieng', () => {
   for (const id of ['sicbo', 'keno']) assert.ok(g.run(`ART.${id}()`).includes('class="mas"'));
 });
+
+test('sicbo: cảnh bộ ba chỉ khi đặt cửa bộ ba, ra đúng ba viên và cả ván có lãi', () => {
+  const b = load('g/ban.js', 'g/so.js'), cua = (d, cuoc) => {
+    const net = b.run(`sbBack(${JSON.stringify(cuoc)}, ${JSON.stringify(d)}) - sbSum(${JSON.stringify(cuoc)})`);
+    return b.run(`bnHiemCua('sicbo', ${JSON.stringify(d)}, ${JSON.stringify(cuoc)}, ${net})`);
+  };
+  for (const d of ALL) for (const [cuoc, k] of [[{ any: 10 }, 'any'], [{ b6: 10 }, 'b6'], [{ b6: 10, any: 10 }, d[0] === 6 ? 'b6' : 'any'], [{ s6: 10, d6: 10 }, null]]) {
+    const ba = d[0] === d[1] && d[1] === d[2], trung = ba && k && (k === 'any' || d[0] === 6);
+    assert.strictEqual(cua(d, cuoc), trung ? k : null, `${d} ${JSON.stringify(cuoc)}`);
+  }
+  assert.strictEqual(cua([2, 2, 2], { any: 10, tai: 500 }), null); // trúng bộ ba mà cả ván lỗ
+  for (let n = 1; n < 7; n++) assert.doesNotMatch(b.run(`BN_HIEM.sicbo([${n}, ${n}, ${n}])`), /undefined|NaN/);
+});

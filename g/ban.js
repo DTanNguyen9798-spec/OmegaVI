@@ -119,6 +119,7 @@ function bnBind(id, view, render, ms, kind, text) {
   const dien = bnDien[id] = r => {
     render({ res: r.res, shown: r.bets, msg: `${text(r.res)}. ${outcome(r.net)}`, look: Math.floor(Math.random() * 360) });
     $('dlg').scrollTop = 0;
+    bnHiemDat(id, r.res, r.bets, r.net, r.bet);
     const lau = ms(r.res);
     reveal(lau.ms || lau, kind, r.net, r.bet);
     if (lau.ms) bnMoBai(lau, r);
@@ -267,6 +268,71 @@ PLAY.longho = (view = {}) => {
     rule: 'Mỗi bên một lá từ giày 8 bộ, trộn lại mỗi ván. A nhỏ nhất, K lớn nhất, không tính chất. Hòa thì cửa Rồng, Hổ được hoàn một nửa (làm tròn xuống).<br>Trả về trung bình: Rồng, Hổ 96,27% · Hòa 97,11%.',
   }, view, half ? `${msg}<small>Hòa: cửa Rồng, Hổ được hoàn một nửa</small>` : msg);
   bnBind('longho', view, PLAY.longho, () => BN_LH, 'bnmo', r => `Rồng ${face(r.d[0])}, Hổ ${face(r.t[0])}: ${{ d: 'Rồng thắng', t: 'Hổ thắng', h: 'Hòa' }[r.win]}`);
+};
+
+// ===== Canh rieng khi trung cua hiem: Hoa, dung mot so, bon dong cung mau, bo ba. Xoc Dia va Sicbo dung chung (g/xocdia.js, g/sicbo.js).
+// Chi de nhin: chay sau khi ket qua da mo, truoc man chuc mung, cham de bo qua. Khong co gi trong trang truoc luc do.
+const BN_HIEM_MS = 1700;
+// Cua hiem nguoi choi vua trung, null neu ca van khong co lai, khong dat cua do hay ket qua khong hiem
+function bnHiemCua(id, kq, cuoc, net) {
+  if (!(net > 0)) return null;
+  const tong = Array.isArray(kq) ? kq.reduce((a, b) => a + b, 0) : 0;
+  const cua = { baccarat: () => kq.win === 't' && ['t'], longho: () => kq.win === 'h' && ['h'], roulette: () => ['n' + kq], xocdia: () => tong === 4 ? ['do4'] : tong === 0 && ['trang4'], sicbo: () => kq[0] === kq[1] && kq[1] === kq[2] && ['b' + kq[0], 'any'] }[id]?.();
+  return (cua || []).find(k => cuoc?.[k] > 0) ?? null;
+}
+let bnHiemCho = null, bnHiemDang = null, bnHiemGan = false;
+// Goi ngay truoc reveal(): nho canh cho toi luc chuc mung cua dung van nay
+function bnHiemDat(id, kq, cuoc, net, bet) {
+  bnHiemCho = !hdTat() && bnHiemCua(id, kq, cuoc, net) ? { id, kq, net, bet } : null;
+  if (!bnHiemCho || bnHiemGan) return;
+  bnHiemGan = true; // boc luc dung lan dau nen nam ngoai cung: tieng thang cung doi het canh
+  const mung = window.celebrate, dung = window.stopReveal;
+  window.stopReveal = () => { bnHiemDang?.huy(); dung(); };
+  window.celebrate = (...a) => {
+    const c = bnHiemCho; bnHiemCho = null;
+    if (!c || c.net !== a[0] || c.bet !== a[1] || hdTat() || !$('dlg').open || !$('dlg').classList.contains('g-' + c.id)) return mung(...a);
+    bnHiemDien(c, () => mung(...a));
+  };
+}
+// Viec phai doi het canh (chip bay ve vi)
+const bnHiemSau = fn => { if (bnHiemDang) bnHiemDang.sau.push(fn); else fn?.(); };
+function bnHiemDien(c, xong) {
+  const dlg = $('dlg'), body = $('body'), luc = performance.now();
+  // So du khong bi che: canh nam duoi so du; so du o cot trai (Banh Xe, dien thoai xoay ngang) thi canh nam ben phai no
+  const o = hdO('.bn-tren>p') || hdO('#body>h2+p'), duoi = Math.max(0, o ? o.y + o.height + 6 : 0), ben = duoi > innerHeight * .4 && o.x + o.width < innerWidth * .4;
+  const x = ben ? o.x + o.width + 6 : 0, y = ben ? 0 : Math.min(innerHeight * .4, duoi);
+  const e = hdThem('bn-hiem' + (ben ? ' bnh-ben' : ''), `<svg viewBox="0 0 400 300">${BN_HIEM_KHUNG}${BN_HIEM[c.id](c.kq)}</svg>`, { x, y, width: innerWidth - x, height: innerHeight - y });
+  // Tro dem so du luc chuc mung (games.js) thi giu so cu toi luc do, khoi nhay len roi tut xuong
+  const vi = TRO_DIEN.test(dlg.className) && document.querySelector(HD_VI);
+  if (vi) { vi.textContent = fmt(w.chip - c.net - c.bet); vi.classList.add('giu'); }
+  body.inert = true; window.sfx?.('gem', 6);
+  const no = setTimeout(() => { const r = hdO(e.querySelector('.bnh-tam')); if (r) hdNo(r, { n: 12, luc: 90, to: 6, vong: false }); }, 520);
+  const ket = () => { if (bnHiemDang !== m) return; m.huy(); vi && vi.classList.remove('giu'); xong(); m.sau.forEach(f => f?.()); };
+  const cham = ev => { if (ev.target.id !== 'close' && performance.now() - luc > 250) ket(); }; // 250 ms dau la chinh cu cham vua mo ket qua
+  const hen = setTimeout(ket, BN_HIEM_MS), m = bnHiemDang = { sau: [], huy() { clearTimeout(hen); clearTimeout(no); dlg.removeEventListener('click', cham); e.remove(); body.inert = false; bnHiemDang = null; } };
+  dlg.addEventListener('click', cham);
+}
+const BN_HIEM_KHUNG = `<defs><linearGradient id="bnhV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffaf0"/><stop offset=".42" stop-color="#f0cd80"/><stop offset=".56" stop-color="#a8762c"/><stop offset="1" stop-color="#ffe9b4"/></linearGradient>
+  <radialGradient id="bnhQ"><stop offset="0" stop-color="#ffe3a0" stop-opacity=".55"/><stop offset=".5" stop-color="#d99a3c" stop-opacity=".18"/><stop offset="1" stop-color="#d99a3c" stop-opacity="0"/></radialGradient>
+  <radialGradient id="bnhB" cx=".38" cy=".25" r=".9"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient></defs>
+  <circle class="bnh-quang" cx="200" cy="118" r="190" fill="url(#bnhQ)"/>`;
+// Ten canh: chu co chan, hai vach manh keo ra hai ben
+const bnHiemTen = t => `<g class="bnh-ten"><text x="200" y="274" text-anchor="middle" fill="url(#bnhV)">${t}</text></g><path class="bnh-vach" d="M70 292H190M210 292H330M200 287l5 5-5 5-5-5Z" stroke="url(#bnhV)" stroke-width="1.2" fill="#f0cd80"/>`;
+// Huy hieu tron men mau, vien vang
+const bnHiemHuy = (x, y, r, mau, chu, co) => `<circle cx="${x}" cy="${y}" r="${r}" fill="url(#bnhV)"/><circle cx="${x}" cy="${y}" r="${r * .92}" fill="#1a0d08"/><circle cx="${x}" cy="${y}" r="${r * .87}" fill="${mau}"/><circle cx="${x}" cy="${y}" r="${r * .87}" fill="url(#bnhB)"/><circle cx="${x}" cy="${y}" r="${r * .76}" fill="none" stroke="#ffe9b4" stroke-opacity=".5"/><text x="${x}" y="${y + co * .34}" font-size="${co}" text-anchor="middle" fill="#fff8e6">${chu}</text>`;
+const BN_HIEM = {
+  // Hai diem so khep vao giua, duong vang noi lien
+  baccarat: r => `<path class="bnh-noi" d="M130 118H270" stroke="url(#bnhV)" stroke-width="3"/><path class="bnh-noi" d="M150 111H250M150 125H250" stroke="#f0cd80" stroke-opacity=".5"/><g class="bnh-trai">${bnHiemHuy(104, 118, 52, '#1762c4', r.ps, 62)}</g><g class="bnh-phai">${bnHiemHuy(296, 118, 52, '#b81a28', r.bs, 62)}</g><path class="bnh-tam" d="M200 98l12 20-12 20-12-20Z" fill="url(#bnhV)"/>${bnHiemTen('Hòa')}`,
+  // Rong va ho lao vao nhau, hai la cung bac dung yen o giua
+  longho: r => `<path class="bnh-tia" d="${Array.from({ length: 24 }, (_, i) => { const a = i * 15, d = i % 2 ? 96 : 128; return `M${bnArc(38, a - .9)}L${bnArc(d, a)}L${bnArc(38, a + .9)}Z`; }).join('')}" fill="#ffe3a0"/><image class="bnh-trai" href="assets/generated/longho/lop/daurong.webp" x="-8" y="26" width="184" height="184"/><image class="bnh-phai" href="assets/generated/longho/lop/dauho.webp" x="224" y="26" width="184" height="184"/>
+    <g class="bnh-la">${[r.d, r.t].map((c, i) => `<g transform="translate(${i ? 202 : 144} 80) scale(.86)"><rect x="-2" y="-2" width="67" height="92" rx="7" fill="url(#bnhV)"/>${bnLa(c).replace('<svg ', '<svg width="63" height="88" ')}</g>`).join('')}</g><rect class="bnh-tam" x="185" y="103" width="30" height="30" fill="none"/>${bnHiemTen('Hòa')}`,
+  // Vanh so quay ve, ranh trung dung tren dinh, so khac noi o giua
+  roulette: n => `<g transform="translate(200 118)"><g class="bnh-vanh"><g transform="rotate(${-BN_WHEEL.indexOf(n) * BN_STEP})">${BN_WHEEL.map((x, i) => bnPocket(x, i, 82, 106) + `<text transform="rotate(${i * BN_STEP})" y="-90" font-size="10" text-anchor="middle" fill="#fff">${x}</text>`).join('')}</g></g>
+    <circle r="107" fill="none" stroke="url(#bnhV)" stroke-width="3"/><circle r="80" fill="#1a0d08" stroke="url(#bnhV)" stroke-width="2.5"/><path class="bnh-ranh" d="M${bnArc(108, -BN_STEP / 2)}A108 108 0 0 1 ${bnArc(108, BN_STEP / 2)}L${bnArc(80, BN_STEP / 2)}A80 80 0 0 0 ${bnArc(80, -BN_STEP / 2)}Z" fill="none" stroke="#fff3c8" stroke-width="3"/><circle class="bnh-lua" r="112" pathLength="1" fill="none" stroke="#ffe3a0" stroke-width="2.5" transform="rotate(-90)"/><g class="bnh-so">${bnHiemHuy(0, 0, 66, bnHex(n), n, 74)}</g><circle class="bnh-tam" cy="-73" r="5.5" fill="#fff" stroke="#b9ad98"/></g>${bnHiemTen(`Số ${n}`)}`,
+  // Bon dong roi dia, xep vong quanh vanh sang
+  xocdia: r => `<circle cx="200" cy="118" r="108" fill="#16070a" stroke="url(#bnhV)" stroke-width="3"/><circle class="bnh-men ${r[0] ? 'do' : ''}" cx="200" cy="118" r="101"/><circle class="bnh-lua" cx="200" cy="118" r="94" pathLength="1" fill="none" stroke="#ffe3a0" stroke-width="1.6" transform="rotate(-90 200 118)"/>${[[0, -1], [1, 0], [0, 1], [-1, 0]].map(([x, y], i) => `<g style="--x:${-x * 50}px;--y:${-y * 50}px;--i:${i}" class="bnh-xu"><image href="assets/generated/xocdia/lop/quan${r[0] ? 'do' : 'trang'}.webp" x="${166 + x * 50}" y="${84 + y * 50}" width="68" height="68"/></g>`).join('')}<path class="bnh-tam" d="M200 108l6 10-6 10-6-10Z" fill="url(#bnhV)"/>${bnHiemTen(r[0] ? '4 đỏ' : '4 trắng')}`,
+  // Ba vien nga xep hang, kinh nut sang phia sau
+  sicbo: d => `<g class="bnh-nut" fill="none" stroke="#fff3d6" stroke-width="1.4">${[[-168, -46, -96, -58, -40, -20], [-150, 66, -88, 38, -34, 14], [172, -58, 104, -34, 44, -22], [160, 62, 92, 50, 38, 16], [-36, -112, -22, -66, -8, -28], [48, -108, 24, -70, 10, -26], [-58, 104, -20, 62, -6, 26], [40, 108, 30, 66, 8, 26]].map(p => `<path pathLength="1" d="M200 118L${200 + p[4]} ${118 + p[5]} ${200 + p[2]} ${118 + p[3]} ${200 + p[0]} ${118 + p[1]}"/>`).join('')}</g>${d.map((n, i) => `<g class="bnh-vien" style="--i:${i}"><g transform="translate(${62 + i * 96} 76)"><rect x="-1" y="3" width="86" height="86" rx="17" fill="#000" opacity=".5"/><rect width="84" height="84" rx="16" fill="url(#bnhV)"/><rect x="2" y="2" width="80" height="80" rx="14.5" fill="#f7efdd"/><rect x="7" y="7" width="70" height="70" rx="22" fill="#fffaf0"/>${PIPS[n].map(([a, b]) => `<circle cx="${42 + a * 21}" cy="${42 + b * 21}" r="${n === 1 ? 13 : 7.6}" fill="${n === 1 || n === 4 ? '#b3121f' : '#1d1620'}"/>`).join('')}</g></g>`).join('')}<rect class="bnh-khung" x="46" y="60" width="308" height="116" rx="20" pathLength="1" fill="none" stroke="url(#bnhV)" stroke-width="2"/><rect class="bnh-tam" x="185" y="103" width="30" height="30" fill="none"/>${bnHiemTen(`Bộ ba ${d[0]}`)}`,
 };
 
 // ===== O game o sanh

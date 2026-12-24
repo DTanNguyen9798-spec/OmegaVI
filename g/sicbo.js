@@ -50,6 +50,7 @@
     const ban = $('dlg').classList.contains('g-sicbo') && kind === 'roll long' && document.querySelector('#body .sbtable');
     if (!ban) return mo(ms, kind, net, bet);
     ban.insertAdjacentHTML('beforeend', '<i class="batup" aria-hidden="true"></i>');
+    bnHiemDat('sicbo', cuoi[0], cuoi[3], net, bet); // trung bo ba: canh rieng truoc man chuc mung (g/ban.js)
     mo(1850, 'roll bat', net, bet);
   };
 

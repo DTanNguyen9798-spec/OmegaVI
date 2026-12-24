@@ -5,21 +5,25 @@
   const tong = c => Object.values(c).reduce((t, v) => t + v, 0);
   let truoc = {}; // cua dat cua van vua xoc
   let daGhi = null; // van da ghi vao lich su
+  let vua = []; // ket qua va cua dat cua van dang ve
 
   // Nan bat: thay cho hdDien. Lop busy giau so du va cau bao, khong chuc mung, khong bay chip cho toi khi mo.
-  window.xdNan = (ms, kind, net, bet, cuoi) => {
+  window.xdNan = (ms, kind, net, bet, xong) => {
+    const cuoi = () => bnHiemSau(xong); // trung 4 do, 4 trang: chip ve vi doi het canh rieng (g/ban.js)
+    bnHiemDat('xocdia', ...vua, net, bet);
     if (!w.xdNan || still()) return hdDien(ms, kind, net, bet, cuoi);
     onLeave ||= hdDon;
     reveal(ms, kind, net, bet);
     clearTimeout(rvT); clearInterval(rvTick);
     const bat = document.querySelector('#body .xdbat');
-    const mo = () => { stopReveal(); celebrate(net, bet); cuoi?.(); };
+    const mo = () => { stopReveal(); celebrate(net, bet); cuoi(); };
     if (!bat) return mo();
     nanBat(bat, mo);
   };
 
   PLAY.xocdia = (...a) => {
     ve(...a);
+    if (a[2]?.cuoc) vua = [a[0], a[2].cuoc];
     const body = $('body'), ban = document.querySelector('#body .table'), dia = ban?.querySelector('.plate');
     if (!dia) return;
     // Co ket qua thi bat da mo; dang dat cuoc thi bat up
