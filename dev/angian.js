@@ -217,7 +217,7 @@ const LAI = {
     sua: ['đổi số chip đang giữ (pot) thành 1.000.000 rồi bấm Dừng', async c => { c.bam('start'); c.run('w.live.caothap.pot = 1e6; w.live.caothap.n = 1; save(); PLAY.caothap()'); c.bam('take'); }],
     mu: c => { c.bam(c.live('caothap').c[0] < 8 ? 'hi' : 'lo'); return JSON.stringify(c.live('caothap').c); },
   },
-  xocdia: { choi: nhieuCua('xd', ['chan', 'le', 'do3', 'trang3', 'do4', 'trang4'], 'shake'), tinh: ({ k, bang }) => { const n = tong(bang.map(x => x[1])), t = n % 2 ? { le: 19, [n === 3 ? 'do3' : 'trang3']: 38 } : { chan: 19, ...(n === 4 && { do4: 150 }), ...(!n && { trang4: 150 }) }; return { dat: k.dat, le: Object.keys(k.cua).length, tra: tong(Object.entries(k.cua).map(([x, v]) => v * (t[x] || 0) / 10)) }; } },
+  xocdia: { choi: nhieuCua('xd', ['chan', 'le', 'do3', 'trang3', 'do4', 'trang4'], 'shake'), tinh: ({ k, bang }) => { const n = tong(bang.map(x => x[1])), t = n % 2 ? { le: 19, [n === 3 ? 'do3' : 'trang3']: 38 } : { chan: 19, ...(n === 4 && { do4: 150 }), ...(!n && { trang4: 150 }) }; const phan = Object.entries(k.cua).map(([x, v]) => v * (t[x] || 0) / 10); return { dat: k.dat, phan, tra: tong(phan) }; } },
   demla: {
     mo: async c => { c.bam('tl-deal'); return {}; },
     ket: async (c, r, k, nhip) => { while (c.dangDo('demla')) { c.run('tlAct(w.live.demla.turn, tlBot(tlView(w.live.demla, w.live.demla.turn)))'); if (nhip && !r(8)) await nhip(); } return k; },
@@ -336,7 +336,7 @@ const LAI = {
   }, tinh: ({ k, bang }) => {
     const d = xucXac(bang), s = tong(d), ba = new Set(d).size === 1, n = x => d.filter(y => y === +x).length;
     const he = x => x === 'any' ? ba * 35 : x === 'tai' ? (!ba && s > 10) * 2 : x === 'xiu' ? (!ba && s < 11) * 2 : x === 'chan' ? (!ba && s % 2 === 0) * 2 : x === 'le' ? (!ba && s % 2 === 1) * 2 : x[0] === 't' ? (s === +x.slice(1)) * TONG[Math.min(s, 21 - s)] : x[0] === 's' ? [0, 2, 3, 13][n(x[1])] : x[0] === 'd' ? (n(x[1]) > 1) * 13 : x[0] === 'b' ? (n(x[1]) > 2) * 210 : (n(x[1]) && n(x[2]) ? 7 : 0);
-    return { dat: k.dat, le: Object.keys(k.cua).length, tra: tong(Object.entries(k.cua).map(([x, v]) => v * (he(x) || 0))) };
+    const phan = Object.entries(k.cua).map(([x, v]) => v * (he(x) || 0)); return { dat: k.dat, phan, tra: tong(phan) };
   } },
   keno: { choi: async (c, r) => { c.run('knPicks = []; PLAY.keno()'); const so = []; for (let i = 1 + r(10); i--;) { let n; do n = 1 + r(40); while (so.includes(n)); so.push(n); c.cham('kn:' + n); } c.bam('knspin'); return { so }; }, tinh: ({ k, muc, bang }) => { const a = lap(40).map(i => i + 1); let n = 0; for (let i = 0; i < 10; i++) { const j = i + bang[i][1]; [a[i], a[j]] = [a[j], a[i]]; n += k.so.includes(a[i]); } return { dat: muc, tra: muc * (KENO[k.so.length][n] || 0) }; } },
 };
@@ -566,6 +566,13 @@ function kichBanMayChu(loai = 'dev') {
 }
 
 // ===================== Kiem dung sai =====================
+// Mức tự nhập có thể ra chip lẻ: trò làm tròn lên hoặc xuống ngẫu nhiên. Trò nhiều cửa làm tròn RIÊNG từng cửa (x.phan), nên tổng tính được
+// là số nguyên (vd. 28,5 + 28,5) vẫn lệch ±1 được. Số trả thật phải nằm giữa tổng các phần làm tròn xuống và tổng làm tròn lên; phần nguyên thì khớp tuyệt đối
+function khopTra({ tra, phan = [tra] }, that) {
+  const nguyen = p => Math.abs(p - Math.round(p)) < 1e-6 ? Math.round(p) : p;
+  const duoi = tong(phan.map(p => Math.floor(nguyen(p)))), tren = tong(phan.map(p => Math.ceil(nguyen(p))));
+  return Number.isInteger(that) && that >= duoi && that <= tren ? that : nguyen(tra);
+}
 // Choi nhieu van ngau nhien bang nut that, luu xen ke, so chip that voi so tinh doc lap. Cung la phep thu bao nham: choi ngay thang thi soi.js khong duoc ghi gi
 async function dungSai(may, tro, van) {
   const L = LAI[tro], ng = await may.moi({ chip: 1e7 }), c = await moSanh(may, ng), lech = []; let dat = 0, tra = 0;
@@ -576,9 +583,7 @@ async function dungSai(may, tro, van) {
       const muc = L.muc ? L.muc[crypto.randomInt(4)] : crypto.randomInt(2) ? MUC[crypto.randomInt(4)] : 10 + crypto.randomInt(491), truoc = c.chip(), choi = c.run('w.played'), loi = [];
     c.dat(muc); c.run('__g.bang.length = 0; __g.bo.length = 0');
     const k = await L.choi(c, hat(hatMoi()), nhip), x = L.tinh({ c, k, muc, bang: c.json('__g.bang'), bo: c.json('__g.bo') }), doi = c.chip() - truoc, dong1 = c.json('w.log[0]');
-    // Mức tự nhập có thể ra chip lẻ: trò làm tròn lên hoặc xuống ngẫu nhiên, mỗi lần tròn lệch dưới 1 chip (x.le: số lần tròn). Số nguyên thì phải khớp tuyệt đối
-    if (Math.abs(x.tra - Math.round(x.tra)) < 1e-6) x.tra = Math.round(x.tra);
-    else if (Math.abs(doi + x.dat - x.tra) < (x.le || 1)) x.tra = doi + x.dat;
+    x.tra = khopTra(x, doi + x.dat);
     if (doi !== x.tra - x.dat) loi.push(`chip đổi ${vi(doi)}, tính lại phải là ${vi(x.tra - x.dat)}`);
     if (!x.boQua && (dong1?.[0] !== tro || dong1[1] !== x.tra - x.dat)) loi.push(`lịch sử ghi ${vi(dong1?.[1] ?? 0)}`);
     if (c.run('w.played') !== choi + (x.dat >= 10 ? 1 : 0)) loi.push('số ván không khớp');
@@ -626,4 +631,4 @@ async function lenh(args, in_) {
   in_(`\nTổng: ${dem.CHAN} CHẶN, ${dem.LOT} LỌT, ${dem.LOI} lỗi khi thử, ${lech} chỗ lệch chip, ${nham} lần báo nhầm.`);
   if (dem.LOI || lech || nham) process.exitCode = 1;
 }
-module.exports = { mayTam, moSanh, thu, lenh, NHOM };
+module.exports = { mayTam, moSanh, thu, lenh, NHOM, khopTra };
