@@ -18,6 +18,8 @@ open(O+'goi.js','w').write('const GOI='+json.dumps(A)+""";
   const c = Element.prototype.insertAdjacentHTML; Element.prototype.insertAdjacentHTML = function (v, s) { return c.call(this, v, doi(s)); };
 })();
 """)
+N=['g/'+os.path.basename(p) for p in glob.glob(R+'g/ngu*.js')]
+for f in N: shutil.copy(R+f,O+f)  # tep ngon ngu: khong co trong the script, en.js tai khi nguoi choi chon
 i=h.index('<script src='); h=h[:i]+'<script src="goi.js"></script>'+h[i:]; open(O+'index.html','w').write(h)
 print(len(F),re.findall(r'.{30}assets/generated.{20}',h),[ (f,os.path.getsize(O+f)//1024) for f in ['goi.js','g/trong.css','g/giaodien.css']])
-print(json.dumps([{"as":x,"path":O+x} for x in ['index.html','goi.js']+F],separators=(',',':')))
+print(json.dumps([{"as":x,"path":O+x} for x in ['index.html','goi.js']+F+N],separators=(',',':')))

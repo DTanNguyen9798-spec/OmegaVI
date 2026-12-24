@@ -10,6 +10,8 @@ const G = [
   'sanhsong.js', 'sicbo.css', 'sicbo.js', 'slot.css', 'slot.js', 'so.css', 'so.js', 'sukien.css', 'sukien.js', 'taixiu.css', 'taixiu.js', 'thabi.css',
   'thabi.js', 'thantai.css', 'thantai.js', 'thu.js', 'tienlen.css', 'tienlen.js', 'tile.js', 'trong.css', 'vongquay.css', 'vongquay.js',
   'vuontrai.css', 'vuontrai.js', 'xemthu.css', 'xemthu.js', 'xidach.css', 'xocdia.css', 'xocdia.js',
+  // Ban dich, chi nap khi nguoi choi chon ngon ngu do
+  ...'zhcn zhtw hi es fr ar bn pt ru id ja de ko th nl pap'.split(' ').map(m => `ngu${m}.js`),
 ];
 // Ma chay o may chu, khong bao gio phat ra trinh duyet
 const MAYCHU = ['server.js', 'tep-live.js', 'phongthu.js', 'quantri.js', 'live.js', 'soi.js', 'maychoi.js'];
