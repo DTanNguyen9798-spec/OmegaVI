@@ -349,6 +349,8 @@ function gan({ store, laDev, Err, GAMES, blank, day, cfg, setCfg, lim, reason, g
     const con = conPhat({ tran, da: cu?.da ?? 0 }), reHon = cu && BigInt(m.giatri) * BigInt(cu.gia) > BigInt(cu.giatri) * BigInt(m.gia);
     return { tran, them: !cu || reHon ? con : Math.max(0, con - conPhat(cu)) };
   }
+  // Mon dang ra sao, de biet nguoi khac da sua tu luc mo trang hay tu luc xin duyet. Khong gom 'da' vi nguoi choi doi lien tuc
+  const dauMon = id => { const m = q('SELECT * FROM mon WHERE id = ?').get(id); return JSON.stringify([m.ten, m.gia, m.giatri, m.bat, m.thutu, m.tran]); };
   const maKhoa = c => { if (typeof c.body.key !== 'string' || !/^[\w-]{8,64}$/.test(c.body.key)) bad('Thiếu khóa chống gửi trùng.'); return c.body.key; };
 
   const routes = {
@@ -535,10 +537,12 @@ function gan({ store, laDev, Err, GAMES, blank, day, cfg, setCfg, lim, reason, g
     }),
 
     // ----- Doi thuong -----
-    'GET /api/admin/qt/mon': admin(() => ({ khung: KHUNG, ...(laDev && { coTran: true }), mon: q('SELECT m.*, (SELECT COUNT(*) FROM mon_doi d WHERE d.mon = m.id) n FROM mon m ORDER BY thutu, id').all(), so: q('SELECT d.id, d.at, d.ten, d.loai, d.gia, d.giatri, p.name FROM mon_doi d LEFT JOIN players p ON p.id = d.pid ORDER BY d.id DESC LIMIT 60').all() })),
+    'GET /api/admin/qt/mon': admin(() => ({ khung: KHUNG, ...(laDev && { coTran: true }), mon: q('SELECT m.*, (SELECT COUNT(*) FROM mon_doi d WHERE d.mon = m.id) n FROM mon m ORDER BY thutu, id').all().map(m => laDev ? { ...m, cu: dauMon(m.id) } : m), so: q('SELECT d.id, d.at, d.ten, d.loai, d.gia, d.giatri, p.name FROM mon_doi d LEFT JOIN players p ON p.id = d.pid ORDER BY d.id DESC LIMIT 60').all() })),
     'POST /api/admin/qt/mon': admin(c => {
       const m = docMon(c.body.mon), v = [m.ten, m.loai, m.gia, m.giatri, m.bat, m.thutu], { id } = c.body.mon; let cu = null;
-      if (id != null) { cu = lapKq(c, id); if (cu.loai !== m.loai || (m.loai !== 'chip' && cu.giatri !== m.giatri)) bad('Không đổi được loại hay nội dung món đã tạo. Hãy tắt món này và tạo món mới.'); q('UPDATE mon SET ten = ?, loai = ?, gia = ?, giatri = ?, bat = ?, thutu = ? WHERE id = ?').run(...v, id); }
+      if (id != null) { cu = lapKq(c, id); if (cu.loai !== m.loai || (m.loai !== 'chip' && cu.giatri !== m.giatri)) bad('Không đổi được loại hay nội dung món đã tạo. Hãy tắt món này và tạo món mới.');
+        if (laDev && c.body.mon.cu != null && c.body.mon.cu !== dauMon(id)) throw new Err(409, 'Món này vừa được người khác sửa. Tải lại trang rồi làm lại.');
+        q('UPDATE mon SET ten = ?, loai = ?, gia = ?, giatri = ?, bat = ?, thutu = ? WHERE id = ?').run(...v, id); }
       else { if (q('SELECT COUNT(*) n FROM mon').get().n >= 200) bad('Đã có quá nhiều món.'); q('INSERT INTO mon(ten, loai, gia, giatri, bat, thutu) VALUES(?, ?, ?, ?, ?, ?)').run(...v); }
       const t = laDev && tranMon(m, cu, c.body.mon); if (t) q('UPDATE mon SET tran = ? WHERE id = ?').run(t.tran, id ?? q('SELECT MAX(id) id FROM mon').get().id);
       audit(c.admin.name, id != null ? 'Sửa món đổi thưởng' : 'Tạo món đổi thưởng', `${m.ten}: ${m.loai} ${m.giatri}, giá ${vi(m.gia)} điểm, ${m.bat ? 'đang bật' : 'đang tắt'}${t && t.tran ? `, tổng phát tối đa ${vi(t.tran)} chip` : ''}`); return t ? { them: t.them } : {};
@@ -615,7 +619,7 @@ function gan({ store, laDev, Err, GAMES, blank, day, cfg, setCfg, lim, reason, g
   function kiemMuc(m) { if (m !== null && !(typeof m === 'number' && m >= MUC.min && m <= MUC.max && Number.isInteger(m / MUC.buoc))) bad(`Mức trả từ ${MUC.min}% đến ${MUC.max}%, bước ${String(MUC.buoc).replace('.', ',')}.`); }
 
   return {
-    phat, routes, nhanQua, daChinh, mucHop, noiDev, luu, moSo, nguon, nhipMay, qcDon, tenHien,
+    phat, routes, dauMon, nhanQua, daChinh, mucHop, noiDev, luu, moSo, nguon, nhipMay, qcDon, tenHien,
     cong: () => ({ dev: laDev, tile: cfg().tile || {}, sanh: cfg().sanh || {}, phao: cfg().phao || {}, qc: qcMo().map(({ id, ten, hinh, link, vitri }) => ({ id, ten, hinh, link, vitri })) }),
     dong: async () => { if (dong) return; dong = true; clearInterval(hen); clearInterval(henQc); try { tx(qcDon); } catch (e) { console.error(e); } await luong.dong(); },
   };
