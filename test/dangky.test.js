@@ -56,5 +56,5 @@ test('LIVE giữ nguyên cách đăng ký: tên trùng vẫn báo 409, không c�
 
 test('form đăng ký: DEV nói có mã khôi phục, LIVE vẫn nói chưa có cách lấy lại', () => {
   const d = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'g/net.js'), 'utf8');
-  assert.match(d, /\$\{khoa \? 'Tạo xong sẽ hiện mã khôi phục một lần[^']*' : 'Hãy nhớ mật khẩu: chưa có cách lấy lại\.'\}/);
+  assert.match(d, /\$\{DEV \? 'Tạo xong sẽ hiện mã khôi phục một lần[^']*' : 'Hãy nhớ mật khẩu: chưa có cách lấy lại\.'\}/);
 });

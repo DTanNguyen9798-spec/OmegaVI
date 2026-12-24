@@ -123,6 +123,35 @@ test('đối chiếu: sổ có dòng số lẻ từ bản cũ thì báo đúng d
   assert.ok(so().startsWith(truoc.slice(0, -1)), 'dòng sổ giữ nguyên'); assert.ok(!soCai.doiChieu().dut.some(x => x.pid === q2.id));
 });
 
+test('sổ cái theo tùy chọn: LIVE không truyền thì không có; nối lại ghi phần đổi lúc tắt là luc_tat, không lẫn khong_ro, không ghi hai lần', async t => {
+  const { openDb } = require('../server.js'), soCai = require('../socai.js').moSoCai, m = await mo(t, { dev: false }), dir = m.dir;
+  const ten = ['nguoi_doi', 'nguoi_yen', 'nguoi_xoa'], id = []; for (const x of ten) id.push((await m.nguoi(x, 0, { ...blank(), chip: 1000, free: 50 })).id); await m.tat();
+  const mo2 = (tuy, viec) => { const s = openDb(dir, tuy); try { return viec(s); } finally { s.db.close(); } }, bang = s => s.q("SELECT COUNT(*) n FROM sqlite_master WHERE name LIKE 'so!_cai%' ESCAPE '!'").get().n;
+  const dong = (s, pid) => s.soCai.cua(pid, 200).reverse().map(x => [x.lydo, x.dv, x.so, x.sau]), dat = (s, pid, k, v) => s.q(`UPDATE players SET w = json_set(w, '$.${k}', ?) WHERE id = ?`).run(v, pid);
+  for (const tuy of [undefined, false, {}, { laDev: false }, { noiLai: true }]) mo2(tuy, s => { assert.equal(s.soCai, undefined); assert.equal(s.lyDo, undefined); assert.equal(bang(s), 0); });
+  mo2({ soCai }, s => { for (const p of id) assert.deepEqual(dong(s, p), [['dau', 'chip', 1000, 1000], ['dau', 'diem', 50, 50]]); });
+  // Tat: may chu LIVE thuong, vi do trinh duyet khai; trigger mat (dung lai bang) thi van phai thay
+  let moi; { const k = await mo(t, { dev: false, dir }); dat(k.app, id[0], 'chip', 700); k.app.db.exec('DROP TRIGGER so_cai_doi'); dat(k.app, id[0], 'free', 90); k.app.q('DELETE FROM so_cai_cho').run();
+    moi = (await k.nguoi('nguoi_moi', 0, { ...blank(), chip: 20 })).id; k.app.q('DELETE FROM players WHERE id = ?').run(id[2]); assert.equal(k.app.soCai, undefined); await k.tat(); }
+  const xem = s => {
+    assert.deepEqual(dong(s, id[0]), [['dau', 'chip', 1000, 1000], ['dau', 'diem', 50, 50], ['luc_tat', 'chip', -300, 700], ['luc_tat', 'diem', 40, 90]]); assert.equal(dong(s, id[1]).length, 2);
+    assert.deepEqual(dong(s, moi), [['dau', 'chip', 20, 20], ['dau', 'diem', 0, 0]]); assert.deepEqual(dong(s, id[2]).slice(2), [['xoa', 'chip', -1000, 0], ['xoa', 'diem', -50, 0]]); khop(s);
+  };
+  // Hong giua chung: lui het, mo lai ghi du tu dau
+  mo2({}, s => s.db.exec("CREATE TRIGGER hong BEFORE INSERT ON so_cai WHEN NEW.lydo = 'xoa' BEGIN SELECT RAISE(ABORT, 'hong giua chung'); END")); assert.throws(() => openDb(dir, { soCai, noiLai: true }), /hong giua chung/);
+  mo2({}, s => { assert.equal(s.q("SELECT COUNT(*) n FROM so_cai WHERE lydo = 'luc_tat'").get().n, 0); s.db.exec('DROP TRIGGER hong'); });
+  mo2({ soCai, noiLai: true }, xem); mo2({ soCai, noiLai: true }, xem); mo2({ soCai }, xem);
+  // Khong noi lai (so van bat): sua thang vi van lo ra la khong ro
+  mo2({}, s => dat(s, id[1], 'chip', 1777)); mo2({ soCai }, s => assert.deepEqual(dong(s, id[1]).at(-1), ['khong_ro', 'chip', 777, 1777]));
+  // Du lieu DEV va LIVE van khong mo nham, ke ca khi truyen tuy chon
+  assert.throws(() => openDb(dir, { laDev: true, soCai }), /không có dấu Dev/);
+});
+test('đóng máy chủ thì tự dừng luồng đối chiếu đang chạy', async t => {
+  const m = await mo(t); await m.nguoi('nguoi_dong', 100); const dang = m.app.soCai.doiChieuNen().then(() => 'xong', e => e.message);
+  let lan = 0; const { dong } = m.app.soCai; m.app.soCai.dong = () => { lan++; assert.ok(m.app.db.isOpen, 'dừng luồng trước khi đóng dữ liệu'); return dong(); };
+  await m.tat(); assert.equal(lan, 1); assert.ok(['xong', 'Luồng đối chiếu đã dừng'].includes(await dang));
+});
+
 test('mở lại dữ liệu DEV cũ: ví vào sổ bằng số dư đầu, ván dở của trình duyệt được trả chip một lần', async t => {
   let m = await mo(t); const p = await m.nguoi('nguoi_cu', 3000); m.app.qt; await m.tat();
   const db = new DatabaseSync(path.join(m.dir, 'omegavi.db')); // nhu ban truoc khi co so cai

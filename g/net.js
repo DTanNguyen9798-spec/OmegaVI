@@ -2,7 +2,7 @@
 // Khi dang nhap: ban luu that nam o may chu; localStorage luon giu ban cua KHACH, khong ghi du lieu tai khoan xuong may.
 (() => {
   if (!('api' in (document.documentElement?.dataset || {}))) return;
-  const DEV = document.documentElement.dataset.moi === 'DEV'; // captcha va so dien thoai chi may chu DEV co
+  const DEV = document.documentElement.dataset.moi === 'DEV'; // captcha, so dien thoai va ma khoi phuc chi may chu DEV co
   let khoa = null; // vi khoa o may chu: { cai, ve } la cac muc duoc luu, con lai chi may chu doi (vi.js)
   let cur = null, ver = 0, guest = '', sent = '', dirty = false, timer = 0, busy = '', line = Promise.resolve(), cfgText = '', loi = false, daLuu = 0;
   // Tu quay tam dung khi ban luu chua len duoc may chu: qua 20 van mot lan luu thi soi.js ghi nghi van (mat mang that)
@@ -179,10 +179,22 @@
   const BAN = document.documentElement.dataset.ban;
   let banMoi = null;
   const ranh = () => !$('dlg').open && !Object.values(w.live).some(v => v && (!v.done || v.mo === false));
+  // Vi khoa ma trang khong co g/choi.js (tab mo tu truoc khi may chu giu chip, hay tep do tai hong): van choi o day khong vao vi that.
+  // Buoc tai lai, moi ma ban mot lan. Tai roi van thieu, hay khong nho duoc la da tai, thi thoi: chi bao o sanh de nguoi choi tu bam
+  const TAI = 'ov_tailai', thieu = () => !!khoa && !window.choiTro;
+  function buocTai(ban) {
+    if (!khoa) return false;
+    try {
+      if (!thieu()) sessionStorage.removeItem(TAI);
+      else if (sessionStorage.getItem(TAI) !== ban) { sessionStorage.setItem(TAI, ban); if (sessionStorage.getItem(TAI) === ban) { location.reload(); return true; } }
+    } catch {}
+    return false;
+  }
   function xemBan(ban) {
     if (!BAN || !ban) return;
+    const cu = ban !== BAN || thieu();
     if (!banMoi) {
-      if (ban === BAN) return;
+      if (!cu) return;
       banMoi = document.createElement('div'); banMoi.id = 'banMoi'; banMoi.hidden = true; banMoi.setAttribute('role', 'status');
       banMoi.innerHTML = '<span>Có bản mới, tải lại trang</span><button class="go">Tải lại</button>';
       const b = banMoi.querySelector('button');
@@ -193,7 +205,7 @@
       document.querySelector('.bottom').append(banMoi);
       new MutationObserver(() => veBan()).observe($('dlg'), { attributes: true, attributeFilter: ['open'] });
     }
-    banMoi.dataset.co = ban === BAN ? '' : '1'; veBan();
+    banMoi.dataset.co = cu ? '1' : ''; veBan();
   }
   const veBan = () => { if (banMoi) banMoi.hidden = !banMoi.dataset.co || !ranh(); };
 
@@ -203,7 +215,7 @@
     // Nguoi khac ma trung so phien ban thi khong co w: hoi lai ngay, khong kem ver (xep hang lai o day thi hang tu cho chinh no)
     if (r.ok && r.user && r.user.id !== cur?.id && !r.w) r = await api('GET', 'state?ver=');
     if (!r.ok) return;
-    khoa = r.khoaVi || null; xemBan(r.ban);
+    khoa = r.khoaVi || null; if (buocTai(r.ban)) return; xemBan(r.ban);
     const t = JSON.stringify(r.cfg);
     if (t !== cfgText) { cfgText = t; applyCfg(r.cfg); }
     if (!r.user) { if (cur) { toGuest(); toast('Bạn đã đăng xuất.'); } return; }
@@ -365,7 +377,7 @@
       <label>Tên<input name="name" required minlength="3" maxlength="20" autocomplete="username" autocapitalize="none" spellcheck="false" value="${esc(name)}"></label>
       <label>Mật khẩu<input name="pass" type="password" required minlength="8" maxlength="128" autocomplete="${reg ? 'new-password' : 'current-password'}"></label>
       ${reg ? '<div class="cap" hidden><img alt="Mã gồm 5 chữ số" width="210" height="72"><button type="button" class="go alt">Đổi hình</button><label>Mã trong hình<input name="ma" inputmode="numeric" maxlength="5" autocomplete="off"></label></div>' : ''}
-      ${reg ? `<p class="rule">Tên từ 3 ký tự, mật khẩu từ 8 ký tự. ${khoa ? 'Tạo xong sẽ hiện mã khôi phục một lần: chép lại để dùng khi quên mật khẩu.' : 'Hãy nhớ mật khẩu: chưa có cách lấy lại.'}</p>` + (khoa ? '<p class="rule">Chip chơi kiểu khách ở lại máy này, không chuyển sang tài khoản. Tài khoản mới có quà chào riêng.</p>' : '<label class="ck"><input name="carry" type="checkbox" checked>Chuyển tiến độ khách sang tài khoản này</label>') : '<p class="rule">Tiến độ khách vẫn giữ trên máy này, đăng xuất là thấy lại.</p>'}
+      ${reg ? `<p class="rule">Tên từ 3 ký tự, mật khẩu từ 8 ký tự. ${DEV ? 'Tạo xong sẽ hiện mã khôi phục một lần: chép lại để dùng khi quên mật khẩu.' : 'Hãy nhớ mật khẩu: chưa có cách lấy lại.'}</p>` + (khoa ? '<p class="rule">Chip chơi kiểu khách ở lại máy này, không chuyển sang tài khoản. Tài khoản mới có quà chào riêng.</p>' : '<label class="ck"><input name="carry" type="checkbox" checked>Chuyển tiến độ khách sang tài khoản này</label>') : '<p class="rule">Tiến độ khách vẫn giữ trên máy này, đăng xuất là thấy lại.</p>'}
       <div class="acts"><button class="go">${reg ? 'Tạo tài khoản' : 'Đăng nhập'}</button><button type="button" class="go alt">${reg ? 'Đã có tài khoản' : 'Đăng ký mới'}</button></div></form>`;
     const f = $('body').querySelector('form'), [ok, other] = f.querySelectorAll('.acts button'), cap = f.querySelector('.cap');
     let capId;

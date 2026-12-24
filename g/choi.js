@@ -11,7 +11,9 @@
   const han = () => ({ signal: window.AbortSignal?.timeout?.(4000) });
   const datGoc = window.choiMayChu?.dat;
   if (datGoc) window.choiMayChu.dat = async (tro, cuoc, uid) => { const ai = window.taiKhoan?.nguoi?.()?.id; // nguoi dang dang nhap luc bam: cho cam ket xong ma doi tai khoan thi net.js tu choi
-    if (!cuoc.viec || ['mo', 'ban', 'phao'].includes(cuoc.viec)) {
+    // Me ca dang do dung hat cua lenh mo me (choi.js banCa chi lay hat khi chua co me): khong hoi lai cho moi loat dan
+    const L = w.live[tro], doMe = ['ban', 'phao'].includes(cuoc.viec) && L?.may && !L.done;
+    if (!doMe && (!cuoc.viec || ['mo', 'ban', 'phao'].includes(cuoc.viec))) {
       try {
         const r = await (await fetch(`api/congbang/camket?tro=${tro}`, han())).json();
         if (r.camKet) cuoc = { ...cuoc, camKet: r.camKet, hatKhach: Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, '0')).join('') };

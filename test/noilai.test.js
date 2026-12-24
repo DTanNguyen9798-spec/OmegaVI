@@ -16,11 +16,12 @@ async function mo(t, live) {
   const r = await goi('POST', 'register', { name: 'noi_lai', pass: 'mat-khau-thu-1' }), id = r.json.user.id;
   app.q("UPDATE players SET w = json_set(w, '$.chip', 100000) WHERE id = ?").run(id);
   const vi = () => JSON.parse(app.q('SELECT w FROM players WHERE id = ?').get(id).w), van = () => app.q('SELECT COUNT(*) n FROM choi_van WHERE pid = ? AND dat > 0').get(id).n;
-  return { app, id, ck: r.ck, vi, van, goi: (m, p, b) => goi(m, p, b, r.ck), goiThang: goi, sanh: ban => sanh(goi, r.ck, live, ban) };
+  return { app, id, ck: r.ck, vi, van, goi: (m, p, b) => goi(m, p, b, r.ck), goiThang: goi, sanh: (ban, o) => sanh(goi, r.ck, live, ban, o) };
 }
 
 // mang.hong(p, body): cat kieu nao; mang.gui: cac lenh da toi may chu; bao: cac cau bao hien ra; ve: cac lan ve lai tro
-async function sanh(goi, ck, live, ban) {
+// choi: co nap g/choi.js khong; kho: sessionStorage cua tab; sua(p, json): doi cau tra loi cua may chu
+async function sanh(goi, ck, live, ban, { choi = !live, kho, sua } = {}) {
   const L = require('../maychoi.js').nap(), ctx = L('globalThis'), d = L('document'), nghe = {}, ngheW = {}, mang = { hong: null, gui: [], ck }, bao = [], ve = [];
   // Hen gio nhanh gap 100 lan
   ctx.setTimeout = (fn, ms) => { const h = setTimeout(fn, ms / 100); h.unref?.(); return h; }; ctx.clearTimeout = clearTimeout;
@@ -33,6 +34,7 @@ async function sanh(goi, ck, live, ban) {
     if (b) mang.gui.push([p, b]);
     const r = await goi(o.method || 'GET', p.replace(/^\/?api\//, ''), b, mang.ck);
     if (k === 've') throw new Error('mat mang');
+    sua?.(p, r.json);
     if (typeof k === 'number') return { ok: false, status: k, json: async () => { throw new Error('trang loi HTML'); } };
     return { ok: r.status === 200, status: r.status, json: async () => r.json };
   };
@@ -43,7 +45,7 @@ async function sanh(goi, ck, live, ban) {
   L('var views = { checkin() {} }, leave = () => {}, lobby = () => {}, applyCfg = c => { CFG = c; }; window.onSave = undefined');
   // Hop thoai doc duoc trang thai mo; save() cua maychoi.js la rong nen noi thang vao onSave nhu app.js
   L(doc('g/net.js').replace(/\$\('dlg'\)/g, 'hopThu').replace(/\bsave\(\)/g, 'window.onSave()'));
-  if (!live) L(doc('g/choi.js'));
+  if (kho) ctx.sessionStorage = kho; if (choi) L(doc('g/choi.js'));
   await nghe.DOMContentLoaded(); await doi(() => L('choiMayChu.co()'));
   const dat = (tro, cuoc) => { ctx.cuocThu = cuoc; return L(`choiMayChu.dat('${tro}', cuocThu)`); };
   const moTro = tro => { hop.open = true; hop.lop = 'g-' + tro; L(`PLAY['${tro}'] = m => veThu('${tro}', m)`); };
@@ -257,4 +259,31 @@ for (const live of [false, true]) test(`trang mở từ trước lần cập nh�
   n.L("w.live.poker = { done: true }; window.onSave()"); assert.equal(b.hidden, false); assert.equal(n.taiLai(), 0, 'không tự tải lại');
   n.mang.hong = () => 'di'; n.L('w.sound = !w.sound; window.onSave()'); b.nut.onclick(); await doi(() => !b.nut.disabled); assert.equal(n.taiLai(), 0, 'chưa lưu được thì không tải lại');
   n.mang.hong = null; b.nut.onclick(); await doi(() => n.taiLai() === 1); assert.equal(s.vi().sound, n.L('w.sound'));
+});
+
+test('tab mở từ trước khi máy chủ giữ chip (có khoaVi, thiếu g/choi.js): tự tải lại đúng một lần, không lặp; tải rồi vẫn thiếu thì chỉ báo ở sảnh', async t => {
+  const s = await mo(t), ban = (await s.goi('GET', 'state')).json.ban, m = new Map(), kho = { getItem: k => m.get(k) ?? null, setItem: (k, v) => { m.set(k, String(v)); }, removeItem: k => { m.delete(k); } };
+  let bat = false; const sua = (p, j) => { if (!bat) delete j.khoaVi; }, hoiMai = async n => { for (let i = 0; i < 4; i++) { n.hoi(); await nghi(40); } };
+  const cu = await s.sanh('ban-cu', { choi: false, kho, sua }); await hoiMai(cu); assert.equal(cu.taiLai(), 0, 'chưa khóa ví thì để yên'); assert.equal(m.size, 0);
+  cu.moTro('taixiu'); bat = true; cu.hoi(); await doi(() => cu.taiLai() === 1, 'không tải lại'); await hoiMai(cu); assert.equal(cu.taiLai(), 1, 'tải lại nhiều lần');
+  // Tai lai roi ma g/choi.js van hong
+  const hong = await s.sanh(ban, { choi: false, kho, sua }); await hoiMai(hong); assert.equal(hong.taiLai(), 0, 'lặp vô hạn'); assert.equal(hong.the().id, 'banMoi'); assert.equal(hong.the().hidden, false);
+  hong.the().nut.onclick(); await doi(() => hong.taiLai() === 1);
+  // Tai du tep thi thoi bao, lan sau can thi lai tai duoc
+  const du = await s.sanh(ban, { kho, sua }); await hoiMai(du); assert.equal(du.taiLai(), 0); assert.notEqual(du.the().id, 'banMoi'); assert.equal(m.size, 0);
+  // Trinh duyet chan sessionStorage: khong nho duoc thi khong tu tai lai
+  const nem = () => { throw new Error('bi chan'); };
+  for (const k of [{ getItem: nem, setItem: nem, removeItem: nem }, { getItem: () => null, setItem() {}, removeItem() {} }]) { const n = await s.sanh(ban, { choi: false, kho: k, sua }); await hoiMai(n); assert.equal(n.taiLai(), 0); assert.equal(n.the().id, 'banMoi'); }
+});
+
+test('bắn cá: chỉ hỏi cam kết lúc mở mẻ, không hỏi lại cho mỗi loạt; mẻ vẫn kiểm được, mẻ sau hỏi cam kết mới', async t => {
+  const s = await mo(t), n = await s.sanh(), hoi = []; n.mang.hong = p => { if (p.includes('congbang/camket')) hoi.push(p); return null; };
+  const ban = () => { n.L('luVg = "luoi"'); return n.dat('luoi', JSON.parse(n.L('JSON.stringify({ viec: "ban", ti: luLoai().map(luChet), hu: TILE.hu.luoi ? { n: TILE.hu.luoi.n, x: TILE.hu.luoi.x } : null, dan: [[100, luLoai()[0].id, 0]] })'))); };
+  const cam = [];
+  for (let me = 1; me <= 2; me++) {
+    for (let i = 0; i < 4; i++) { const r = await ban(); assert.equal(r.ok, true, r.error); if (!i) cam.push(r.cb.camKet); assert.equal(r.cb.camKet, cam.at(-1)); assert.equal(r.cb.thay, true); assert.equal(hoi.length, me, `mẻ ${me}, loạt ${i}`); }
+    const k = await n.dat('luoi', { viec: 'keo' }); assert.equal(k.ok, true, k.error); assert.equal(k.cb.thay, true); assert.equal(k.cb.camKet, cam.at(-1)); assert.equal(hoi.length, me, 'kéo lưới không hỏi');
+  }
+  assert.notEqual(cam[0], cam[1]); assert.equal(n.chip(), s.vi().chip);
+  await n.dat('taixiu', MOT.taixiu); await n.dat('taixiu', MOT.taixiu); assert.equal(hoi.length, 4, 'trò khác vẫn hỏi mỗi ván');
 });

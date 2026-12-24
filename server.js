@@ -191,7 +191,10 @@ const sha = s => crypto.createHash('sha256').update(s).digest('hex');
 // ---- Co so du lieu ----
 // Dau cua tung co so du lieu (PRAGMA application_id). Du lieu Live co tu truoc khi co dau thi mang so 0, mo lan dau se duoc dong dau
 const DAU_DEV = 0x4f564456, DAU_LIVE = 0x4f564c56;
-function openDb(dir, laDev = false) {
+// tuy: { laDev, soCai, noiLai }, hay true/false la laDev nhu truoc. soCai: ham moSoCai (socai.js); DEV mac dinh lay openDb.soCai do dev.js gan vao, LIVE khong truyen thi khong co so cai.
+// noiLai: so cai vua bi tat mot thoi gian, vi doi trong luc do ghi la 'luc_tat'
+function openDb(dir, tuy = false) {
+  const { laDev = false, soCai = laDev ? openDb.soCai : null, noiLai = false } = tuy !== null && typeof tuy === 'object' ? tuy : { laDev: !!tuy };
   fs.mkdirSync(dir, { recursive: true, mode: 0o700 });
   const db = new DatabaseSync(path.join(dir, 'omegavi.db'));
   // Ban Live khong mo co so du lieu Dev, ban Dev khong mo co so du lieu Live
@@ -230,7 +233,7 @@ function openDb(dir, laDev = false) {
   // Phien: may nao, lan cuoi dung luc nao (de quan tri bo quen thi tu het phien)
   const cot = new Set(q("SELECT name FROM pragma_table_info('sessions')").all().map(x => x.name));
   for (const [k, kieu] of [['seen', 'INTEGER'], ['ip', 'TEXT']]) if (!cot.has(k)) db.exec(`ALTER TABLE sessions ADD COLUMN ${k} ${kieu}`);
-  const so = laDev && openDb.soCai ? openDb.soCai({ db, q, tx }) : { tx }; // so cai: dev.js gan vao, ban Live chua co
+  const so = soCai ? soCai({ db, q, tx, noiLai }) : { tx };
   return { db, q, ...so, ...PT.noiNhatKy({ db, q, tx: so.tx, dir }) };
 }
 // Danh sach nghi van: moi nguoi, moi loai, moi ngay mot dong va dem so lan, nen gui don dap cung khong lam day o dia
@@ -269,7 +272,7 @@ function limiter() {
 }
 
 function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limits = {}, dev = null, noHu = false, live: caiLive = {}, proxy = false, bat2Lop = https, inRa = false, guiNgoai = null, saoLuuGio = 0 } = {}) { // dev: chi dev.js truyen vao
-  const store = openDb(dir, !!dev), { q, tx, audit } = store, lim = limiter();
+  const store = openDb(dir, { laDev: !!dev }), { q, tx, audit } = store, lim = limiter();
   const LIM = { register: 10, login: 5, loginIp: 30, loginName: 50, code: 10, codeIp: 40, hai: 8, ip: dev ? Infinity : 6000, nguoi: dev ? Infinity : 900, bamMang: dev ? Infinity : 30, phienChoi: 10, nghiQt: 60, hanMuc: 2e6, canDuyet: 1e7, sucKhoe: 30, baoChinh: 1e7, baoThang: 1e7, baoSai: 200, baoDangKy: 8, trung: 5, trungNgay: 15, loi: 20, loiChung: 300, loiDong: 500, ...limits }; // loi, loiChung: so loi trang nhan moi phut cua mot mang, cua ca may chu; loiDong: tran so dong (nhatloi.js); ip, nguoi: so lenh API moi phut; nghiQt: phut; sucKhoe: so lan goi /api/suckhoe moi phut cua mot mang; bamMang: so lan bam mat khau cung cho cua mot mang khi co mang khac cung cho (taoHang)
   const MOI = dev ? 'DEV' : 'LIVE'; // co moi truong, hien o trang quan tri, trang Dev va API trang thai
   // Trinh duyet dung chung cookie cho moi cong cua localhost: ban Dev dat ten rieng de khong da phien cua ban Live
@@ -736,7 +739,7 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
   });
   // Goi thang listen('0.0.0.0') voi ban DEV cung bi dong lai
   if (dev) server.on('listening', () => { const d = server.address()?.address; if (!PT.tuMayNay(d)) { server.close(); server.emit('error', new Err(403, `Bản DEV chỉ được nghe trên máy này (127.0.0.1), không được mở ra ${d}.`)); } });
-  return { ...store, server, routes, phatNoHu, qt, casino, pt, close: async () => { pt.dong(); casino.dong(); them.forEach(x => x.dong()); await qt.dong(); return new Promise(r => { server.close(() => { store.db.close(); r(); }); server.closeAllConnections(); }); } };
+  return { ...store, server, routes, phatNoHu, qt, casino, pt, close: async () => { if (store.soCai) await store.soCai.dong(); pt.dong(); casino.dong(); them.forEach(x => x.dong()); await qt.dong(); return new Promise(r => { server.close(() => { store.db.close(); r(); }); server.closeAllConnections(); }); } };
 }
 
 // ---- Dong lenh ----
