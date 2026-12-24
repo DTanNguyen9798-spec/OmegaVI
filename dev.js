@@ -180,7 +180,7 @@ function gan(captcha, canSoi) { // canSoi: tu ngung nhan cuoc khi so chip lech
       const gh = taoGioiHan({ store, Err, player, day }), cs = canSoi ? taoCanSoi({ store, Err, admin, bao, casino }) : null;
       chanDat = (...a) => { cs?.chan(); gh.chan(...a); }; // lech so thi ngung truoc, roi moi toi gioi han cua nguoi choi
       nhaDat = gh.nha; traDat = gh.traVe;
-      const choTra = traCho.splice(0); if (choTra.length) store.tx(() => choTra.forEach(a => traDat(...a)));
+      const choTra = traCho.splice(0); if (choTra.length && !gh.moiCo) store.tx(() => choTra.forEach(a => traDat(...a))); // moiCo: bang vua lay lai tu so van, da gom phan hoan nay, cong nua la hai lan
       const cc = congCu(store), trong = congCu({ ...store, tx: fn => fn() }); // trong: goi khi da o trong giao dich cua van
       // Van may chu dang giu, du ca bai up; van da xong thi bai nam trong vi. ep: van vua xong co bi ep khong
       const vanDo = (pid, tro) => {

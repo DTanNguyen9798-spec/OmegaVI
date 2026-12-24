@@ -197,3 +197,13 @@ test('gioi han thua o Casino Live: cong chung voi tro khac, rut cuoc thi nha, va
   // Nang cap giua ngay: bang chua co thi lay tu so van hom nay
   m2.app.q('DROP TABLE gh_tra').run(); await m2.app.close(); const m3 = await mo2({ dat: 200 }); assert.equal((await m3.goi('GET', 'gioihan', null, a.ck)).json.homNay.lo, 300 - v.tra);
 });
+
+test('nang cap dung luc con cuoc Live bi ngat: phan hoan chi tinh la da tra mot lan', async t => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'omegavi-gh3-')); t.after(() => fs.rmSync(dir, { recursive: true, force: true })); const mo2 = async () => { const m = await mo(t, o => taoDev({ ...o, dir }), { live: { nhip: { dat: 60000 } } }), dong = m.app.close; let p; m.app.close = () => p ??= dong(); return m; };
+  const { nguoi, app } = await mo2(), a = await nguoi('gh_31'), c = new AbortController(); t.after(() => c.abort());
+  assert.equal((await a.goi('POST', 'live/nap', { uid: a.id, ver: app.q('SELECT ver FROM players WHERE id = ?').get(a.id).ver, so: 5000 })).status, 200);
+  await fetch(`http://127.0.0.1:${app.server.address().port}/api/live/nghe?ban=sicbo`, { headers: { cookie: a.ck }, signal: c.signal }); const b = app.casino.ban.sicbo; for (let i = 0; i < 200 && b.pha !== 'dat'; i++) await new Promise(r => setTimeout(r, 10));
+  assert.equal((await a.goi('POST', 'live/dat', { uid: a.id, ban: 'sicbo', ma: crypto.randomUUID(), van: b.van, cua: { tai: 300 } })).status, 200);
+  app.q('DROP TABLE gh_tra').run(); c.abort(); await app.close(); // du lieu cua ban cu: chua co bang nay
+  const m = await mo2(); assert.equal(m.app.q('SELECT hoan FROM lv_cuoc WHERE pid = ?').get(a.id).hoan, 1); assert.equal((await m.goi('GET', 'gioihan', null, a.ck)).json.homNay.lo, 0);
+});

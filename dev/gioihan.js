@@ -13,7 +13,7 @@ function taoGioiHan({ store: { db, q }, Err, player, day, nay = Date.now }) {
   db.exec(`CREATE TABLE IF NOT EXISTS gh(pid INTEGER PRIMARY KEY, muc TEXT NOT NULL, cho TEXT NOT NULL, khoa INTEGER NOT NULL);
     CREATE TABLE IF NOT EXISTS gh_ngay(pid INTEGER NOT NULL, ngay TEXT NOT NULL, dat INTEGER NOT NULL, ms INTEGER NOT NULL, cuoi INTEGER NOT NULL, PRIMARY KEY(pid, ngay)) WITHOUT ROWID;`);
   const homNayTu = () => new Date(`${day()}T00:00:00`).getTime(), coBang = t => q('SELECT 1 FROM sqlite_master WHERE name = ?').get(t);
-  if (!coBang('gh_tra')) { // lan dau: lay lai phan da tra hom nay tu so van, khong thi moi nguoi bi tinh la dang thua ca so da dat
+  const moiCo = !coBang('gh_tra'); if (moiCo) { // lan dau: lay lai phan da tra hom nay tu so van, khong thi moi nguoi bi tinh la dang thua ca so da dat
     db.exec('CREATE TABLE gh_tra(pid INTEGER NOT NULL, ngay TEXT NOT NULL, tra INTEGER NOT NULL, PRIMARY KEY(pid, ngay)) WITHOUT ROWID');
     for (const [bang, tra, luc] of [['choi_van', 'tra - hu', 'luc'], ['lv_cuoc', 'tra', 'van']]) if (coBang(bang)) q(`INSERT INTO gh_tra SELECT pid, ?, SUM(${tra}) FROM ${bang} WHERE ${luc} >= ? AND tra IS NOT NULL GROUP BY pid ON CONFLICT DO UPDATE SET tra = tra + excluded.tra`).run(day(), homNayTu());
   }
@@ -73,7 +73,7 @@ function taoGioiHan({ store: { db, q }, Err, player, day, nay = Date.now }) {
     luu(pid, h);
     return ra(pid);
   }
-  return { chan, nha, traVe, ra, routes: { 'GET /api/gioihan': player(0, c => ra(c.player.id)), 'POST /api/gioihan': player(1024, dat), 'POST /api/gioihan/khoa': player(1024, khoa) } };
+  return { chan, nha, traVe, ra, moiCo, routes: { 'GET /api/gioihan': player(0, c => ra(c.player.id)), 'POST /api/gioihan': player(1024, dat), 'POST /api/gioihan/khoa': player(1024, khoa) } };
 }
 // Phan khac cua DEV hoi (naprut.js): dang tu khoa toi luc nao, 0 la khong
 const dangKhoa = (q, pid, t = Date.now()) => { const k = q('SELECT khoa FROM gh WHERE pid = ?').get(pid)?.khoa ?? 0; return k > t ? k : 0; };
