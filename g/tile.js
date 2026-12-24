@@ -203,7 +203,8 @@ const TILE = (() => {
 
   // No hu: hien tin va hieu ung sau khi tro dien xong ket qua
   function anHu(chip, bet) {
-    const dien = lan => $('body')?.inert && lan < 40 ? setTimeout(dien, 500, lan + 1) : setTimeout(() => window.celebrate?.(chip, bet), 1600);
+    const phat = () => $('body')?.inert || (typeof tlPhat !== 'undefined' && tlPhat) || (typeof pmPhat !== 'undefined' && pmPhat); // phat: may chu da tinh, man choi con dang dien lai
+    const dien = lan => phat() && lan < 40 ? setTimeout(dien, 500, lan + 1) : setTimeout(() => window.celebrate?.(chip, bet), 1600);
     dien(0);
   }
   function baoHu(id, chip, bet) {

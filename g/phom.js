@@ -182,6 +182,9 @@ function pmBotStep(g) {
 const PM_WHO = [['Bạn', null], ['Mèo Mun', 'meo'], ['Bác Cú', 'cu'], ['Khỉ Tếu', 'khi']];
 let pmDue = 0; // gio bot se di; ve lai (cham bai, xep bai) khong duoc hen lai tu dau
 let pmTimer, pmSel = null, pmSort = 0;
+// Van do may chu giu (dev/choi.js): dien lai tung buoc may chu da tinh, cung cach voi tlPhat (g/tienlen.js)
+let pmPhat = null;
+const pmState = () => pmPhat ? pmPhat.g : w.live.phom;
 const pmAva = p => `<span class="pm-ava">${PM_WHO[p][1] ? `<svg viewBox="-58 -62 116 114" aria-hidden="true">${mascot(PM_WHO[p][1], 0, 0)}</svg>` : bcIcon('cua')}</span>`;
 const pmMini = (c, cls = '') => `<span class="pm-mini ${c[1] > 1 ? 'red' : ''} ${cls}" role="img" aria-label="${pmName(c)}">${face(c[0])}<i>${'♠♣♦♥'[c[1]]}</i></span>`;
 const pmByRank = (a, b) => pmV(a) - pmV(b) || a[1] - b[1];
@@ -222,9 +225,9 @@ const PM_RULE = `<details class="pm-rules"><summary>Luật chơi</summary>
   <p class="rule">Lá đã ăn phải nằm trong phỏm, không được đánh ra. Mỗi người đánh 4 lượt; lượt cuối tự hạ phỏm và gửi lá vào phỏm đã hạ. Ít điểm lá lẻ nhất thắng, bằng điểm thì ai hạ trước thắng. Không có phỏm là móm (cả bốn cùng móm thì so điểm). Ù khi không còn lá lẻ, thắng ngay.</p>
   <p class="rule">Tiền bàn giản lược: mỗi người góp mức cược, người nhất nhận 4 phần trừ 5% phế (làm tròn xuống). Không tính ăn chốt, không đền.</p></details>`;
 
-function pmDraw(fx) {
+function pmDraw(fx, msg) {
   clearTimeout(pmTimer);
-  const g = w.live.phom, mine = g && !g.done && g.turn === 0, can = mine && g.phase === 'discard';
+  const g = pmState(), mine = g && !g.done && g.turn === 0, can = mine && g.phase === 'discard';
   const view = g ? pmHandView(g) : null;
   if (!view?.order.some(c => pmKey(c) === pmSel)) pmSel = null;
   const legal = can ? new Set(pmDiscards(g.hands[0], g.eaten[0]).map(i => pmKey(g.hands[0][i]))) : null;
@@ -238,14 +241,14 @@ function pmDraw(fx) {
     : `<div class="pm-mid"><span class="pm-stock">${cardSvg(null)}<small>Nọc ${g.stock.length}</small></span>
       <span class="pm-last ${eatable ? 'hot' : ''}">${g.last ? cardSvg(g.last.c) : '<i></i>'}<small>${g.last ? PM_WHO[g.last.p][0] + ' đánh' : 'Chưa có lá'}</small></span></div>`;
 
-  $('body').innerHTML = `<h2>Phỏm</h2>${balance()}<div class="pm-felt"><div class="pm-foes">${[3, 2, 1].map(p => pmSeat(g, p)).join('')}</div>
+  $('body').innerHTML = `<h2>Phỏm</h2>${balance(pmPhat?.chip)}<div class="pm-felt"><div class="pm-foes">${[3, 2, 1].map(p => pmSeat(g, p)).join('')}</div>
     ${center}${g ? `<div class="pm-me ${mine ? 'on' : ''}">${pmPile(g, 0)}${pmMeldHtml(g, 0)}${g.done && g.hands[0].length ? `<div class="pm-left">${view.order.map(c => pmMini(c)).join('')}</div>` : ''}</div>` : ''}</div>
-    <p class="msg" aria-live="polite">${g ? pmMessage(g, fx) : ''}</p>
+    <p class="msg" aria-live="polite">${msg || (g ? pmMessage(g, fx) : '')}</p>
     ${g && !g.done ? `<div class="pm-hand">${hand}</div><p class="pm-info">Điểm lẻ của bạn: <b>${view.pts}</b> · Đang đặt ${fmt(g.bet)} · Lượt ${Math.min(4, g.turns[0] + 1)}/4</p>` : ''}
     ${g && !g.done ? `<div class="acts pm-acts"><button class="go" id="pm-draw" ${mine && g.phase === 'take' ? '' : 'disabled'}>Bốc</button><button class="go alt" id="pm-eat" ${eatable ? '' : 'disabled'}>Ăn</button><button class="go" id="pm-out" ${can && legal.has(pmSel) ? '' : 'disabled'}>Đánh</button><button class="go alt" id="pm-sort">Xếp bài</button></div>`
       : `${chipsSanh('phom')}<button class="go" id="pm-deal">${g ? 'Ván mới' : 'Chia bài'} (${fmt(stake)})</button><p class="rule">Nhất bàn nhận ${fmt(pmPrize(stake))} chip</p>`}${PM_RULE}`;
 
-  onLeave = () => { clearTimeout(pmTimer); hdDon(); };
+  onLeave = () => { clearTimeout(pmTimer); pmPhat = null; hdDon(); };
   document.querySelectorAll('[data-pm]').forEach(b => b.onclick = () => {
     const k = +b.dataset.pm;
     if (can && !legal.has(k)) return void (document.querySelector('.g-phom .msg').textContent = eaten.has(k) ? 'Lá đã ăn phải giữ lại trong phỏm' : 'Đánh lá này sẽ phá phỏm có lá đã ăn');
@@ -253,28 +256,41 @@ function pmDraw(fx) {
   });
   if (!g || g.done) {
     onStake(() => pmDraw());
-    $('pm-deal').onclick = () => {
-      if (!pay(stake)) return void (document.querySelector('.g-phom .msg').innerHTML = need);
-      pmSel = null;
-      w.live.phom = pmDeal(stake, g ? g.winner : 0);
-      pmAfter({ p: w.live.phom.turn, deal: true });
-    };
+    $('pm-deal').onclick = () => pmMo();
   } else {
     $('pm-draw').onclick = () => pmMyTake(false);
     $('pm-eat').onclick = () => pmMyTake(true);
     $('pm-sort').onclick = () => { pmSort = (pmSort + 1) % 3; pmDraw(); };
-    $('pm-out').onclick = () => {
-      const i = g.hands[0].findIndex(c => pmKey(c) === pmSel), c = g.hands[0][i];
-      if (i >= 0 && pmDiscard(g, i)) { pmSel = null; window.sfx?.(g.turns[0] === 4 ? 'meld' : 'place'); pmAfter({ p: 0, type: 'out', c, lay: g.turns[0] === 4 }); }
-    };
+    $('pm-out').onclick = () => pmOut();
     if (g.turn !== 0) pmDue ||= Date.now() + 600 + Math.random() * 300;
     if (g.turn !== 0) pmTimer = setTimeout(() => {
-      if (!$('dlg').open || w.live.phom !== g || g.done) return;
+      if (!$('dlg').open || pmState() !== g || g.done) return;
+      if (pmPhat) return pmDuyet();
       const act = pmBotStep(g);
-      window.sfx?.(act.type === 'out' ? act.lay ? 'meld' : 'place' : act.type, act.p);
-      pmAfter(act);
+      pmTieng(act); pmAfter(act);
     }, Math.max(0, pmDue - Date.now()));
   }
+}
+const pmTieng = fx => window.sfx?.(fx.type === 'out' ? fx.lay ? 'meld' : 'place' : fx.type, fx.p);
+function pmMo() {
+  const g = w.live.phom;
+  if (!pay(stake)) return void (document.querySelector('.g-phom .msg').innerHTML = need);
+  pmSel = null;
+  w.live.phom = pmDeal(stake, g ? g.winner : 0);
+  pmAfter({ p: w.live.phom.turn, deal: true });
+}
+function pmOut() {
+  const g = w.live.phom, i = g.hands[0].findIndex(c => pmKey(c) === pmSel), c = g.hands[0][i];
+  if (i >= 0 && pmDiscard(g, i)) { const fx = { p: 0, type: 'out', c, lay: g.turns[0] === 4 }; pmSel = null; pmTieng(fx); pmAfter(fx); }
+}
+// Nhan cac buoc may chu vua tinh roi dien tung buoc
+function pmNhan(di, chip) { pmPhat = { di, chip }; pmDuyet(); }
+function pmDuyet() {
+  const [fx, g] = pmPhat.di.shift();
+  if (g) pmPhat.g = g; else pmPhat = null;
+  if (!fx.p || fx.deal) pmSel = null;
+  if (!fx.deal) pmTieng(fx);
+  pmAfter(fx);
 }
 function pmMyTake(eat) {
   const g = w.live.phom, c = eat ? g.last?.c : g.stock.at(-1);
@@ -321,10 +337,10 @@ function pmBay(g, fx, cu) {
 }
 // Luu van; het van thi tra chip dung mot lan roi moi dien. Tra ve true neu van da xong
 function pmAfter(fx) {
-  const g = w.live.phom, end = g.done && !g.paid;
+  const g = pmState(), may = pmPhat || g.may, end = g.done && (may || !g.paid); // may: may chu da chot chip
   const back = g.winner === 0 ? pmPrize(g.bet) : 0;
   pmDue = 0;
-  if (end) { g.paid = true; settle('phom', g.bet, back); } else save();
+  if (may) { /* chi dien */ } else if (end) { g.paid = true; settle('phom', g.bet, back); } else save();
   const cu = pmDo();
   hdXong = null;
   if (fx.deal) { hdDon(); if (!end && !hdTat() && g.turn) pmDue = Date.now() + 1800; }
@@ -334,7 +350,7 @@ function pmAfter(fx) {
   else if (fx.deal && !hdTat()) { hdBoQua(() => { hdDon(); if (g.turn) { pmDue = Date.now() + 400; pmDraw(); } }); hdSau(1300, () => { hdXong = null; }); }
   return end;
 }
-PLAY.phom = () => { pmSel = null; pmDue = 0; pmDraw(); };
+PLAY.phom = msg => { pmSel = null; pmDue = 0; pmPhat = null; pmDraw(null, msg); };
 
 ART.phom = () => halo(80, 56, 78) + mascot('meo', 44, 52, .82) + mascot('cu', 116, 56, .82)
   + puff('<ellipse cx="80" cy="112" rx="74" ry="24" fill="#0f9f6e"/>') + '<ellipse cx="80" cy="110" rx="62" ry="17" fill="none" stroke="#ffe27a" stroke-width="2" stroke-dasharray="5 4"/>'

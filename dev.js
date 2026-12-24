@@ -21,7 +21,7 @@ function kbSo(tro, kb, cuoc) {
   if (bien) hopLuat(`${bien} = ${JSON.stringify(gt)}`);
   try {
     const x = hopLuat(`DEV_KICHBAN[${JSON.stringify(tro)}][${JSON.stringify(kb)}].tao()`);
-    return { q: [...(x.q ?? [])], ...(x.bai && { bai: [...x.bai] }) };
+    return { q: [...(x.q ?? [])], ...(x.bai && { bai: [...x.bai] }), ...(x.truoc !== undefined && { truoc: x.truoc }) };
   } finally { if (bien) hopLuat(`${bien} = ${ve}`); }
 }
 const tenTro = id => GAMES.find(g => g.id === id)?.name ?? id;

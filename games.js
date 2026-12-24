@@ -34,7 +34,7 @@ function hoiCuoc(dau, co, xong) {
   };
   d.showModal(); o.select?.();
 }
-const balance = () => `<p>Chip: <b>${fmt(w.chip)}</b></p>`;
+const balance = (chip = w.chip) => `<p>Chip: <b>${fmt(chip)}</b></p>`;
 const need = 'Không đủ chip. <button class="go alt" data-open="shop">Đổi chip</button>';
 function pay(n) { if (!Number.isSafeInteger(stake) || stake <= 0 || !Number.isSafeInteger(n) || n <= 0 || w.chip < n) return false; w.chip -= n; save(); return true; }
 // bet: tong da dat, back: tong tra lai

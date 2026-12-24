@@ -168,6 +168,12 @@ function tlApply(g, p, cards) {
   if (q === g.by) { g.table = g.prev = null; g.passed = [false, false, false, false]; }
   return { p, cards, chop };
 }
+// Danh mot nuoc va ghi cau thong bao; may chu (choi.js) cung goi
+function tlDanh(g, p, cards) {
+  const ev = tlApply(g, p, cards);
+  if (ev) g.say = ev.chop ? `${tlWho(p)}: ${ev.chop}` : ev.cards ? `${tlWho(p)} đánh ${tlLabel(ev.cards)}` : `${tlWho(p)} bỏ lượt`;
+  return ev;
+}
 const tlView = (g, p) => ({ hand: g.hands[p].slice(), table: g.table && g.table.slice(), must: g.must, left: g.hands.map(h => h.length), me: p });
 
 // ===== Giao dien =====
@@ -181,8 +187,11 @@ const TL_THUONG = {
   luat: '<li>Mỗi nhà góp mức cược. Về nhất nhận cả bốn phần, trừ 5% phế (làm tròn xuống).</li><li>Chỉ tính nhất, không phạt thối heo.</li>',
 };
 let tlKieu = TL_THUONG;
-const tlState = () => w.live[tlKieu.khoa];
-const tlStop = () => { clearTimeout(tlT); hdDon(); document.querySelectorAll('.tl-shout').forEach(e => e.remove()); };
+// Van do may chu giu (dev/choi.js): may chu da danh het cac nuoc cua may, o day dien lai tung nuoc.
+// di: [[nuoc, ban sau nuoc do], ...], nuoc cuoi khong kem ban vi la chinh w.live; g: ban dang dien; chip: so chip truoc khi van chot. Roi tro hay tai lai thi thay ngay w.live
+let tlPhat = null;
+const tlState = () => tlPhat ? tlPhat.g : w.live[tlKieu.khoa];
+const tlStop = () => { clearTimeout(tlT); tlPhat = null; hdDon(); document.querySelectorAll('.tl-shout').forEach(e => e.remove()); };
 // Chot chip dung mot lan cho moi van
 function tlSettle(g) {
   if (!g.done || g.paid) return;
@@ -265,7 +274,7 @@ function tlRender(msg) {
   const mine = on ? `<div class="tl-hand${g.turn === 0 ? ' tl-turn' : ''}">${tlOrder(g.hands[0]).map(([c, gap], i) => `<button data-tl="${c}" class="${gap ? 'tl-gap' : ''}" style="--i:${i}" aria-pressed="${tlSel.has(c)}" aria-label="${tlName(c)}">${tlCard(c)}</button>`).join('')}</div>
     <div class="tl-acts"><button class="go" id="tl-play">Đánh</button><button class="go alt" id="tl-pass">Bỏ lượt</button><button class="go alt" id="tl-sort" aria-pressed="${tlSorted}">${tlSorted ? 'Xếp số' : 'Xếp bộ'}</button><button class="go alt" id="tl-hint">Gợi ý</button></div>`
     : `${chipsSanh(tlKieu.khoa)}<button class="go" id="tl-deal">${g ? 'Ván mới' : 'Chia bài'}</button><p class="rule">${tlKieu.cuoc()}</p>`;
-  $('body').innerHTML = `<h2>${tlKieu.ten}</h2>${balance()}<div class="tl-felt"><span class="tl-den" aria-hidden="true"></span><span class="tl-in" aria-hidden="true">TIẾN LÊN<small>♠ ♣ ♦ ♥</small></span>${[1, 2, 3].map(p => tlSeat(g, p)).join('')}<div class="tl-mid">${center}</div>
+  $('body').innerHTML = `<h2>${tlKieu.ten}</h2>${balance(tlPhat?.chip)}<div class="tl-felt"><span class="tl-den" aria-hidden="true"></span><span class="tl-in" aria-hidden="true">TIẾN LÊN<small>♠ ♣ ♦ ♥</small></span>${[1, 2, 3].map(p => tlSeat(g, p)).join('')}<div class="tl-mid">${center}</div>
     ${g ? `<span class="tl-pot">${tlKieu.hu(g)}</span><span class="tl-me">${on && g.passed[0] ? 'Bạn đã bỏ lượt' : ''}</span>` : ''}${g?.done ? tlKet(g) : ''}</div>
     <p class="msg${on && g.turn === 0 ? ' tl-luot' : ''}" id="tl-msg" aria-live="polite">${msg || (on ? tlSay(g) : g ? tlEnd(g) : 'Chọn mức rồi chia bài')}</p>${mine}
     <details class="tl-rules"><summary>Luật chơi</summary><ul>
@@ -368,14 +377,15 @@ const tlHu = g => { const den = g.win ? document.querySelector(`.tl-s${g.win} .t
 function tlAct(p, cards) {
   const g = tlState();
   if (!g || g.done) return;
-  const ev = tlApply(g, p, cards);
+  const ev = tlDanh(g, p, cards);
   if (!ev) return;
-  tlHintAt = 0;
-  g.say = ev.cards ? `${tlWho(p)} đánh ${tlLabel(ev.cards)}` : `${tlWho(p)} bỏ lượt`;
-  if (ev.chop) g.say = `${tlWho(p)}: ${ev.chop}`;
-  if (p === 0 && ev.cards) tlSel.clear();
   tlSettle(g); save();
-  const cu = tlDo();
+  tlDien(ev);
+}
+function tlDien(ev) {
+  const g = tlState(), p = ev.p, cu = tlDo();
+  tlHintAt = 0;
+  if (p === 0 && ev.cards) tlSel.clear();
   tlRender('');
   tlBay(p, ev, cu);
   if (ev.chop) { tlShout(ev.chop); window.sfx?.('chop'); } else if (!ev.cards || hdTat()) window.sfx?.(ev.cards ? 'place' : 'pass', p);
@@ -388,7 +398,7 @@ function tlRun(them = 0) {
   const g = tlState();
   if (!g || g.done || g.turn === 0) return;
   tlT = setTimeout(() => {
-    if ($('dlg').open && tlState() === g && !g.done) tlAct(g.turn, tlBot(tlView(g, g.turn)));
+    if ($('dlg').open && tlState() === g && !g.done) tlPhat ? tlDuyet() : tlAct(g.turn, tlBot(tlView(g, g.turn)));
   }, them + 380 + Math.random() * 220);
 }
 function tlDeal() {
@@ -400,13 +410,24 @@ function tlDeal() {
   const g = w.live[tlKieu.khoa] = tlNew(coc, old ? old.win : null, deck().map(tlCode));
   tlKieu.van(g);
   tlSettle(g); save();
+  tlMoVan();
+}
+// Nhan cac nuoc may chu vua tinh roi dien tung nuoc
+function tlNhan(di, chip) { tlPhat = { di, chip }; tlDuyet(); }
+function tlDuyet() {
+  const [ev, g] = tlPhat.di.shift();
+  if (g) tlPhat.g = g; else tlPhat = null;
+  if (ev.deal) { tlSel.clear(); tlHintAt = 0; tlMoVan(); } else tlDien(ev);
+}
+function tlMoVan() {
+  const g = tlState();
   hdDon(); tlRender('');
   const ms = tlChia(g);
   if (g.done) return hdDien(1300, 'tlend', tlNet(g), g.bet, () => tlHu(g));
   if (ms) { hdBoQua(() => { hdDon(); tlRun(); }); hdSau(ms, () => { hdXong = null; }); }
   tlRun(ms);
 }
-PLAY.tienlen = () => { tlStop(); tlKieu = TL_THUONG; tlRender(''); tlRun(); };
+PLAY.tienlen = msg => { tlStop(); if (msg) tlSel.clear(); tlKieu = TL_THUONG; tlRender(msg || ''); tlRun(); };
 
 // O game: khi va cu thi tai sau bo tu quy heo
 ART.tienlen = () => halo(80, 62, 82)
