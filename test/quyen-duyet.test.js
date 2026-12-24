@@ -131,6 +131,69 @@ test('DEV: chỉ có một quản trị thì nói rõ; người duyệt vừa t�
   } finally { Date.now = that; }
 });
 
+test('DEV: cửa sổ 24 giờ trượt và tính theo người nhận: chia qua nửa đêm, chia hai quản trị, trường thừa đều không lách được', async t => {
+  const m = await mo(t, taoDev, { canDuyet: 1000, hanMuc: 900 }), p = await m.nguoi('khach_a'), o = await m.nguoi('khach_b'), a = await m.quan('sep'), b = await m.quan('pho'), ql = await m.quan('nv_quanly', 'quanly');
+  const cong = (c, so, x = {}) => c('POST', 'admin/qt/chinh', { id: p.id, viec: 'cong', dv: 'chip', so, reason: 'thử cửa sổ', key: khoa(), ...x });
+  // Lui moi dong ve truoc bay nhieu gio; so theo ngay lich coi nhu da sang ngay moi
+  const lui = gio => { m.app.q('UPDATE pt_tu SET luc = luc - ?').run(gio * 36e5); m.app.q("UPDATE pt_chip SET day = '2000-01-01' WHERE day <> '2000-01-01'").run(); }, sach = () => ['pt_tu', 'pt_chip'].forEach(x => m.app.q(`DELETE FROM ${x}`).run()), dau = m.chip(p);
+  // Qua nua dem: 600 luc 23 gio truoc van tinh; qua 24 gio thi thoi
+  assert.equal((await cong(a, 600)).st, 200); lui(23); assert.equal((await cong(a, 600)).st, 409, 'qua nửa đêm'); lui(1.01); assert.equal((await cong(a, 600)).st, 200); assert.equal(m.chip(p), dau + 1200);
+  // Han muc rieng cua Quan ly cung theo cua so 24 gio, tinh ca lenh tru
+  sach(); assert.equal((await cong(ql, 500)).st, 200); lui(23); assert.equal((await cong(ql, 500, { viec: 'tru' })).st, 403); lui(1.01); assert.equal((await cong(ql, 500, { id: o.id })).st, 200);
+  // Hai quan tri cung cong cho mot nguoi, moi nguoi duoi muc
+  sach(); assert.equal((await cong(a, 600)).st, 200); const r = await cong(b, 400); assert.equal(r.st, 409, 'chia hai quản trị'); assert.equal((await cong(b, 400, { id: o.id })).st, 200, 'người nhận khác');
+  assert.match((await a('GET', 'admin/pt')).j.cho.find(x => x.id === r.j.choDuyet).mota, /cho khach_a\..*người nhận 1\.000 \(có phần của sep\)/);
+  // Moi duong cong cho cung mot nguoi deu dem chung: chuyen so du, duong cu, don cua hang
+  assert.equal((await b('POST', 'admin/qt/chuyen', { tu: o.id, den: p.id, dv: 'chip', so: 400, reason: 'thử chuyển', key: khoa() })).st, 409);
+  assert.equal((await b('POST', 'admin/player/adjust', { id: p.id, field: 'chip', amount: 400, reason: 'đường cũ' })).st, 409);
+  const don = Number(m.app.q("INSERT INTO ch_don(at, pid, key, goi, ten, chip, gia, dau) VALUES(?, ?, 'don-24h', 'thu', 'Thử', 400, 99, 'cho')").run(Date.now(), p.id).lastInsertRowid);
+  assert.equal((await b('POST', 'admin/ch/cho', { don, duyet: true, reason: 'thử giao' })).st, 409);
+  // Truong thua khong do cho nguoi khac, khong lam sai mo ta cho nguoi duyet
+  const g = await cong(b, 400, { den: o.id, tu: o.id, don: 9, mon: { id: 99 } }); assert.equal(g.st, 409);
+  const mt = (await a('GET', 'admin/pt')).j.cho.find(x => x.id === g.j.choDuyet).mota; assert.match(mt, /^Cộng số dư: 400 chip cho khach_a\./); assert.doesNotMatch(mt, /khach_b|đơn|món/);
+  // Hai quan tri gui song song cho cung mot nguoi
+  sach(); const truoc = m.chip(p), l = await Promise.all(Array.from({ length: 12 }, (_, i) => cong(i % 2 ? a : b, 300))); assert.equal(l.filter(x => x.st === 200).length, 3); assert.equal(m.chip(p), truoc + 900);
+  // Lenh da co nguoi thu hai duyet thi khong tinh vao muc cua ai
+  sach(); const d = (await cong(a, 5000)).j.choDuyet; assert.equal((await b('POST', 'admin/pt/duyet', { id: d, ok: true })).st, 200); assert.equal((await cong(b, 600)).st, 200);
+  // May tao, cap hang loat: hai quan tri dem chung
+  sach(); assert.equal((await a('POST', 'admin/qt/may/tao', { n: 1, chip: 600, key: khoa() })).st, 200); assert.equal((await b('POST', 'admin/qt/may/tao', { n: 1, chip: 600, key: khoa() })).st, 409);
+});
+
+test('DEV: món đổi thưởng: hai quản trị đếm chung; bản sửa cũ hay lệnh chờ cũ không đè lên món vừa đổi', async t => {
+  const m = await mo(t, taoDev, { canDuyet: 1000 }), a = await m.quan('sep'), b = await m.quan('pho');
+  const luu = (c, x) => c('POST', 'admin/qt/mon', { mon: { ten: 'Món thử', loai: 'chip', gia: 10, giatri: 100, bat: true, thutu: 0, ...x } }), mon = () => ({ ...m.app.q('SELECT gia, bat, tran FROM mon WHERE id = 1').get() });
+  assert.equal((await luu(a, { tran: 600 })).st, 200); assert.equal((await luu(b, { tran: 600 })).st, 409, 'món thứ hai'); assert.equal((await luu(b, { id: 1, tran: 1000 })).st, 409, 'nâng món của người kia'); assert.equal((await luu(b, { tran: 300 })).st, 200);
+  // Trang cu: b mo danh sach, a doi gia, b bam Tat voi du lieu cu
+  const cu = (await b('GET', 'admin/qt/mon')).j.mon.find(x => x.id === 1).cu; assert.equal((await luu(a, { id: 1, gia: 50 })).st, 200);
+  assert.equal((await luu(b, { id: 1, bat: false, cu })).st, 409); assert.deepEqual(mon(), { gia: 50, bat: 1, tran: 600 });
+  const moi = (await b('GET', 'admin/qt/mon')).j.mon.find(x => x.id === 1).cu; assert.equal((await luu(b, { id: 1, gia: 50, cu: moi })).st, 200);
+  // a xin nang muc, b tat mon khan cap, roi duyet nham lenh cu: khong duoc bat lai mon
+  const id = (await luu(a, { id: 1, gia: 50, tran: 5000 })).j.choDuyet; assert.ok(id); assert.equal((await luu(b, { id: 1, gia: 50, bat: false })).st, 200);
+  assert.equal((await b('POST', 'admin/pt/duyet', { id, ok: true })).st, 409); assert.deepEqual(mon(), { gia: 50, bat: 0, tran: 600 });
+  // Khong ai sua thi duyet binh thuong
+  const id2 = (await luu(a, { id: 1, gia: 50, tran: 5000 })).j.choDuyet; assert.notEqual(id2, id); assert.equal((await b('POST', 'admin/pt/duyet', { id: id2, ok: true })).st, 200); assert.deepEqual(mon(), { gia: 50, bat: 1, tran: 5000 });
+});
+
+test('DEV: cơ sở dữ liệu cũ đếm theo ngày: hôm qua và hôm nay vẫn được tính sau khi nâng cấp, mở lại không nhân đôi', async t => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'qd-')); t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  let app = taoDev({ dir }); const ngay = n => new Date(Date.now() - n * 864e5).toLocaleDateString('sv');
+  app.db.exec('DROP TABLE pt_tu; CREATE TABLE pt_tu(ai TEXT NOT NULL, day TEXT NOT NULL, so INTEGER NOT NULL, PRIMARY KEY(ai, day)) WITHOUT ROWID');
+  for (const [n, so] of [[0, 300], [1, 400], [5, 9999]]) for (const x of ['pt_tu', 'pt_chip']) app.q(`INSERT INTO ${x} VALUES('sep', ?, ?)`).run(ngay(n), so); await app.close();
+  app = taoDev({ dir }); await app.close();
+  const m = await mo(t, o => taoDev({ ...o, dir }), { canDuyet: 1000 }), tong = m.app.q('SELECT SUM(so) so, SUM(dong) dong FROM pt_tu').get(); assert.deepEqual({ ...tong }, { so: 700, dong: 700 });
+  const p = await m.nguoi('khach_a'), a = await m.quan('sep'), cong = so => a('POST', 'admin/qt/chinh', { id: p.id, viec: 'cong', dv: 'chip', so, reason: 'thử nâng cấp', key: khoa() });
+  assert.equal((await cong(300)).st, 409); assert.equal((await cong(299)).st, 200);
+});
+
+test('LIVE không đổi: hạn mức vẫn theo ngày lịch, không có sổ 24 giờ, danh sách món không có dấu', async t => {
+  const m = await mo(t, create, { hanMuc: 1000 }), p = await m.nguoi('khach_a'), ql = await m.quan('nv_quanly', 'quanly');
+  const cong = () => ql('POST', 'admin/qt/chinh', { id: p.id, viec: 'cong', dv: 'chip', so: 600, reason: 'thử live', key: khoa() });
+  assert.equal((await cong()).st, 200); const r = await cong(); assert.equal(r.st, 403); assert.match(r.j.error, /mỗi ngày/); m.app.q("UPDATE pt_chip SET day = '2000-01-01'").run(); assert.equal((await cong()).st, 200);
+  assert.ok(!m.app.q("SELECT 1 FROM sqlite_master WHERE name = 'pt_tu'").get());
+  const mon = { ten: 'Món thử', loai: 'chip', gia: 1, giatri: 5, bat: true, thutu: 0 }; assert.equal((await ql('POST', 'admin/qt/mon', { mon })).st, 200);
+  assert.ok(!('cu' in (await ql('GET', 'admin/qt/mon')).j.mon[0])); assert.equal((await ql('POST', 'admin/qt/mon', { mon: { ...mon, id: 1, cu: 'khác' } })).st, 200);
+});
+
 test('LIVE không đổi: lệnh lớn áp ngay, không có đường duyệt hay bảng mới', async t => {
   const m = await mo(t, create, { canDuyet: 10 }), p = await m.nguoi('khach_a'), a = await m.quan('sep'), dau = m.chip(p);
   assert.equal((await a('POST', 'admin/qt/chinh', { id: p.id, viec: 'cong', dv: 'chip', so: 5e7, reason: 'thử live', key: khoa() })).st, 200);
