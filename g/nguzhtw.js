@@ -1445,7 +1445,6 @@ Chip chỉ để chơi, không đổi ra tiền, quà hay hàng hóa, không chu
 Cửa hàng chip có thu tiền thật không?|籌碼商店會收真錢嗎？
 Cửa hàng là bản mô phỏng, không thu tiền và không hỏi số thẻ.|商店僅為模擬，不收費，也不會索取卡號。
 Tôi quên mật khẩu thì làm sao?|忘記密碼怎麼辦？
-Hiện chưa tự đặt lại được.|目前尚不支援自行重設。
 Hãy liên hệ người quản lý game.|請聯絡遊戲管理員。
 Ai được chơi?|誰可以玩？
 Chỉ người từ # tuổi.|僅限#歲以上人士。
@@ -1734,4 +1733,10 @@ Không có người chơi này|沒有此玩家
 Không có quyền|無權限
 Đại lý|代理
 Súng và đạn|槍與子彈
+Bấm Quên mật khẩu ở sảnh.|在大廳點擊「忘記密碼」。
+Dùng mã khôi phục được cấp lúc tạo tài khoản, hoặc gửi yêu cầu để người quản lý duyệt.|使用建立帳號時發放的復原碼,或提交申請由管理員審核。
+Tạo xong sẽ hiện mã khôi phục một lần: chép lại để dùng khi quên mật khẩu.|註冊完成後復原碼只顯示一次:請抄下來,忘記密碼時使用。
+Quên mật khẩu?|忘記密碼?
+Có yêu cầu đặt lại mật khẩu tài khoản của bạn.|有人申請重設您帳號的密碼。
+Xem ngay|立即查看
 `);

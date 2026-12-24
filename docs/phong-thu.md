@@ -91,9 +91,9 @@ Thử lại bất cứ lúc nào: `node --test test/phongthu.test.js` và `node 
 ## Lấy lại mật khẩu (chỉ DEV)
 Không cần email hay SMS. LIVE chưa có.
 - **Mã khôi phục** 20 ký tự, hiện một lần lúc đăng ký, máy chủ chỉ giữ dạng băm, dùng xong đổi mã khác. Đổi mật khẩu thì mã cũ hết hiệu lực; cấp lại ở trang **Quên mật khẩu** (phải gõ mật khẩu).
-- **Mất mã:** khách gửi yêu cầu và giữ mã phiếu. Chỉ **Chủ** duyệt (trang quản trị, **Khôi phục mật khẩu**). Phải chờ 24 giờ; chủ tài khoản thấy báo, hủy được, còn đăng nhập hay chơi thì phiếu không dùng được. "Bị chiếm" thì không chờ và đăng xuất mọi máy.
-- Trang khôi phục trả lời giống nhau dù tên có hay không. **Ô đăng ký vẫn báo "Tên này đã có người dùng"** nên vẫn dò được tên nào đã có.
-- Hở: Chủ duyệt nhầm là mất tài khoản; khách không đăng nhập trong 24 giờ thì không biết có người gửi yêu cầu giả.
+- **Mất mã:** khách gửi yêu cầu và giữ mã phiếu. Chỉ **Chủ** duyệt (trang quản trị, **Khôi phục mật khẩu**). Phải chờ 24 giờ; chủ tài khoản thấy báo, hủy được, còn đăng nhập, chơi (kể cả Casino Live), đổi mật khẩu hay cấp mã mới thì phiếu không dùng được. "Bị chiếm" thì không chờ và đăng xuất mọi máy.
+- Trang khôi phục trả lời giống nhau dù tên có hay không. Ô đăng ký vẫn báo "Tên này đã có người dùng", nhưng trên DEV phải đúng captcha trước và mỗi mạng chỉ được nghe câu đó 5 lần một giờ, 15 lần một ngày; hết lượt thì tên nào cũng bị từ chối như nhau. Đổi nhiều mạng thì vẫn dò được. LIVE chưa có phần này.
+- Hở: Chủ duyệt nhầm là mất tài khoản; khách không đăng nhập trong 24 giờ thì không biết có người gửi yêu cầu giả. Duyệt "bị chiếm" chỉ đăng xuất, không khóa: kẻ đang biết mật khẩu vào lại được và hủy phiếu trước khi khách dùng. Gặp vậy thì khóa tài khoản rồi xử lý tay.
 
 ## Yêu cầu cho phần khác
 **Máy chủ giữ chip** (Đỏ)

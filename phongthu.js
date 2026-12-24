@@ -204,10 +204,15 @@ function gan({ store, Err, lim, LIM, pub, admin, day, playerOf, getPlayer, reaso
   const layAdmin = ten => (typeof ten === 'string' && q('SELECT * FROM admins WHERE key = ?').get(ten.normalize('NFKC').trim().toLowerCase())) || bad('Không có quản trị này.', 404);
   const dungMk = async (bang, id, pass, khoaLim) => { lim.take(khoaLim, LIM.login, 15 * 60000); const r = q(`SELECT * FROM ${bang} WHERE id = ?`).get(id); if (typeof pass !== 'string' || pass.length > 128 || !await checkPass(pass, r)) bad('Mật khẩu hiện tại không đúng.'); lim.refund(khoaLim); const n = q(`SELECT * FROM ${bang} WHERE id = ?`).get(id); if (!n || Buffer.compare(n.hash, r.hash)) bad('Tài khoản vừa thay đổi, thử lại.', 409); return n; };
   async function doiMk(c, kind, bang, r, min) {
-    await dungMk(bang, r.id, c.body.cu, `mk${kind}:${r.id}`);
+    const cu = await dungMk(bang, r.id, c.body.cu, `mk${kind}:${r.id}`);
     const moi = cleanPass(c.body.moi, min); if (moi === c.body.cu) bad('Mật khẩu mới phải khác mật khẩu cũ.'); if (matKhauYeu(moi, r.name)) bad('Mật khẩu này quá dễ đoán. Chọn câu dài hơn.');
     const salt = crypto.randomBytes(16), hash = await hashPass(moi, salt);
-    tx(() => { q(`UPDATE ${bang} SET salt = ?, hash = ? WHERE id = ?`).run(salt, hash, r.id); q('DELETE FROM sessions WHERE kind = ? AND uid = ?').run(kind, r.id); startSession(c, kind, r.id); if (kind === 'a') audit(r.name, 'Đổi mật khẩu', 'Đã đăng xuất các máy khác'); });
+    tx(() => {
+      // Trong luc bam, mat khau co the vua duoc dat lai (khoiphuc.js) hay doi o may khac: khong de len
+      if (Buffer.compare(q(`SELECT hash FROM ${bang} WHERE id = ?`).get(r.id)?.hash ?? Buffer.alloc(0), cu.hash)) bad('Tài khoản vừa thay đổi, thử lại.', 409);
+      if (kind === 'p' && coBang('kp_yc')) q("UPDATE kp_yc SET tt = 'huy' WHERE pid = ? AND tt IN ('cho', 'duyet')").run(r.id); // DEV: con nho mat khau thi yeu cau dat lai het hieu luc
+      q(`UPDATE ${bang} SET salt = ?, hash = ? WHERE id = ?`).run(salt, hash, r.id); q('DELETE FROM sessions WHERE kind = ? AND uid = ?').run(kind, r.id); startSession(c, kind, r.id); if (kind === 'a') audit(r.name, 'Đổi mật khẩu', 'Đã đăng xuất các máy khác');
+    });
     return {};
   }
   const cuaToi = c => { const p = playerOf(c); if (!p) bad('Phiên đã hết, hãy đăng nhập lại.', 401); if (c.body.uid !== p.id) bad('Bạn vừa đổi tài khoản ở tab khác.', 409, { other: true }); return p; };
@@ -219,6 +224,7 @@ function gan({ store, Err, lim, LIM, pub, admin, day, playerOf, getPlayer, reaso
     q('UPDATE players SET name = ?, key = ?, salt = ?, hash = ?, locked = 1, w = ?, ver = ver + 1 WHERE id = ?').run(ten, ten, crypto.randomBytes(16), crypto.randomBytes(32), JSON.stringify(blank()), p.id);
     q('UPDATE so_du SET cho = 0 WHERE pid = ?').run(p.id); q("DELETE FROM sessions WHERE kind = 'p' AND uid = ?").run(p.id);
     if (coBang('sdt')) q('DELETE FROM sdt WHERE pid = ?').run(p.id); if (coBang('gt_tv')) q('UPDATE gt_tv SET ip = NULL WHERE pid = ?').run(p.id);
+    if (coBang('kp_yc')) for (const b of ['kp_yc', 'kp_ma']) q(`DELETE FROM ${b} WHERE pid = ?`).run(p.id); // mo ta trong yeu cau la chu cua nguoi choi
     audit('(người chơi)', 'Tự xóa tài khoản', `#${p.id}`);
   }
   const routes = {

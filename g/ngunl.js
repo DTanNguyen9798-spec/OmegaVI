@@ -1445,7 +1445,6 @@ Chip chỉ để chơi, không đổi ra tiền, quà hay hàng hóa, không chu
 Cửa hàng chip có thu tiền thật không?|Rekent de chipwinkel echt geld?
 Cửa hàng là bản mô phỏng, không thu tiền và không hỏi số thẻ.|De winkel is een simulatie. Er wordt niets gerekend en nooit een kaartnummer gevraagd.
 Tôi quên mật khẩu thì làm sao?|Wat als ik mijn wachtwoord vergeet?
-Hiện chưa tự đặt lại được.|Zelf opnieuw instellen kan nog niet.
 Hãy liên hệ người quản lý game.|Neem contact op met de spelbeheerder.
 Ai được chơi?|Wie mag spelen?
 Chỉ người từ # tuổi.|Alleen personen van # jaar en ouder.
@@ -1734,4 +1733,10 @@ Không có người chơi này|Die speler bestaat niet
 Không có quyền|Niet toegestaan
 Đại lý|Agenten
 Súng và đạn|Wapens en munitie
+Bấm Quên mật khẩu ở sảnh.|Tik in de lobby op "Wachtwoord vergeten".
+Dùng mã khôi phục được cấp lúc tạo tài khoản, hoặc gửi yêu cầu để người quản lý duyệt.|Gebruik de herstelcode die je bij het aanmaken van je account kreeg, of stuur een verzoek dat een beheerder goedkeurt.
+Tạo xong sẽ hiện mã khôi phục một lần: chép lại để dùng khi quên mật khẩu.|Daarna zie je één keer een herstelcode: schrijf die op voor als je je wachtwoord vergeet.
+Quên mật khẩu?|Wachtwoord vergeten?
+Có yêu cầu đặt lại mật khẩu tài khoản của bạn.|Er is gevraagd om het wachtwoord van je account opnieuw in te stellen.
+Xem ngay|Nu bekijken
 `);

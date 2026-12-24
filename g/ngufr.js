@@ -1445,7 +1445,6 @@ Chip chỉ để chơi, không đổi ra tiền, quà hay hàng hóa, không chu
 Cửa hàng chip có thu tiền thật không?|La boutique de jetons prélève-t-elle de l'argent réel ?
 Cửa hàng là bản mô phỏng, không thu tiền và không hỏi số thẻ.|La boutique est une simulation. Elle ne facture rien et ne demande aucun numéro de carte.
 Tôi quên mật khẩu thì làm sao?|Et si j'oublie mon mot de passe ?
-Hiện chưa tự đặt lại được.|La réinitialisation en libre-service n'est pas encore disponible.
 Hãy liên hệ người quản lý game.|Contactez le responsable du jeu.
 Ai được chơi?|Qui peut jouer ?
 Chỉ người từ # tuổi.|Uniquement les # ans et plus.
@@ -1734,4 +1733,10 @@ Không có người chơi này|Ce joueur n'existe pas
 Không có quyền|Non autorisé
 Đại lý|Agents
 Súng và đạn|Armes et munitions
+Bấm Quên mật khẩu ở sảnh.|Touchez « Mot de passe oublié » dans le salon.
+Dùng mã khôi phục được cấp lúc tạo tài khoản, hoặc gửi yêu cầu để người quản lý duyệt.|Utilisez le code de récupération reçu à la création du compte, ou envoyez une demande à faire approuver par un administrateur.
+Tạo xong sẽ hiện mã khôi phục một lần: chép lại để dùng khi quên mật khẩu.|Un code de récupération s’affichera une seule fois : notez-le en cas d’oubli du mot de passe.
+Quên mật khẩu?|Mot de passe oublié ?
+Có yêu cầu đặt lại mật khẩu tài khoản của bạn.|Une réinitialisation du mot de passe de votre compte a été demandée.
+Xem ngay|Voir maintenant
 `);

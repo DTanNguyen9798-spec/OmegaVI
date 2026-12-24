@@ -1445,7 +1445,6 @@ Chip chỉ để chơi, không đổi ra tiền, quà hay hàng hóa, không chu
 Cửa hàng chip có thu tiền thật không?|Verlangt der Chip-Shop echtes Geld?
 Cửa hàng là bản mô phỏng, không thu tiền và không hỏi số thẻ.|Der Shop ist eine Simulation. Er berechnet nichts und fragt nie nach einer Kartennummer.
 Tôi quên mật khẩu thì làm sao?|Was, wenn ich mein Passwort vergesse?
-Hiện chưa tự đặt lại được.|Selbst zurücksetzen geht noch nicht.
 Hãy liên hệ người quản lý game.|Bitte wende dich an den Spielbetreiber.
 Ai được chơi?|Wer darf spielen?
 Chỉ người từ # tuổi.|Nur Personen ab # Jahren.
@@ -1734,4 +1733,10 @@ Không có người chơi này|Diesen Spieler gibt es nicht
 Không có quyền|Nicht erlaubt
 Đại lý|Vertreter
 Súng và đạn|Waffen und Munition
+Bấm Quên mật khẩu ở sảnh.|Tippe in der Lobby auf „Passwort vergessen“.
+Dùng mã khôi phục được cấp lúc tạo tài khoản, hoặc gửi yêu cầu để người quản lý duyệt.|Nutze den Wiederherstellungscode, den du beim Erstellen des Kontos erhalten hast, oder sende eine Anfrage, die ein Administrator genehmigt.
+Tạo xong sẽ hiện mã khôi phục một lần: chép lại để dùng khi quên mật khẩu.|Danach wird einmalig ein Wiederherstellungscode angezeigt: Notiere ihn, falls du dein Passwort vergisst.
+Quên mật khẩu?|Passwort vergessen?
+Có yêu cầu đặt lại mật khẩu tài khoản của bạn.|Für dein Konto wurde das Zurücksetzen des Passworts angefordert.
+Xem ngay|Jetzt ansehen
 `);

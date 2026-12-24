@@ -1445,7 +1445,6 @@ Chip chỉ để chơi, không đổi ra tiền, quà hay hàng hóa, không chu
 Cửa hàng chip có thu tiền thật không?|Apakah toko chip menarik uang asli?
 Cửa hàng là bản mô phỏng, không thu tiền và không hỏi số thẻ.|Toko hanya simulasi, tidak menarik biaya dan tidak meminta nomor kartu.
 Tôi quên mật khẩu thì làm sao?|Bagaimana jika lupa kata sandi?
-Hiện chưa tự đặt lại được.|Belum bisa mengatur ulang sendiri.
 Hãy liên hệ người quản lý game.|Hubungi pengelola game.
 Ai được chơi?|Siapa boleh bermain?
 Chỉ người từ # tuổi.|Hanya usia # tahun ke atas.
@@ -1734,4 +1733,10 @@ Không có người chơi này|Pemain itu tidak ada
 Không có quyền|Tidak diizinkan
 Đại lý|Agen
 Súng và đạn|Senjata dan peluru
+Bấm Quên mật khẩu ở sảnh.|Ketuk "Lupa kata sandi" di lobi.
+Dùng mã khôi phục được cấp lúc tạo tài khoản, hoặc gửi yêu cầu để người quản lý duyệt.|Gunakan kode pemulihan yang diberikan saat akun dibuat, atau kirim permintaan untuk disetujui pengelola.
+Tạo xong sẽ hiện mã khôi phục một lần: chép lại để dùng khi quên mật khẩu.|Setelah akun dibuat, kode pemulihan tampil satu kali: catat untuk dipakai jika lupa kata sandi.
+Quên mật khẩu?|Lupa kata sandi?
+Có yêu cầu đặt lại mật khẩu tài khoản của bạn.|Ada permintaan untuk mengatur ulang kata sandi akunmu.
+Xem ngay|Lihat sekarang
 `);

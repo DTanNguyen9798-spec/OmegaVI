@@ -1445,7 +1445,6 @@ Chip chỉ để chơi, không đổi ra tiền, quà hay hàng hóa, không chu
 Cửa hàng chip có thu tiền thật không?|क्या चिप दुकान असली पैसा लेती है?
 Cửa hàng là bản mô phỏng, không thu tiền và không hỏi số thẻ.|दुकान एक सिमुलेशन है। यह कुछ नहीं लेती और कार्ड नंबर नहीं पूछती।
 Tôi quên mật khẩu thì làm sao?|पासवर्ड भूल जाऊँ तो?
-Hiện chưa tự đặt lại được.|अभी खुद से रीसेट नहीं हो सकता।
 Hãy liên hệ người quản lý game.|खेल के प्रबंधक से संपर्क करें।
 Ai được chơi?|कौन खेल सकता है?
 Chỉ người từ # tuổi.|केवल # वर्ष या अधिक के लोग।
@@ -1734,4 +1733,10 @@ Không có người chơi này|ऐसा कोई खिलाड़ी नह�
 Không có quyền|अनुमति नहीं
 Đại lý|एजेंट
 Súng và đạn|तोपें और गोलियाँ
+Bấm Quên mật khẩu ở sảnh.|लॉबी में "पासवर्ड भूल गए" दबाएं।
+Dùng mã khôi phục được cấp lúc tạo tài khoản, hoặc gửi yêu cầu để người quản lý duyệt.|खाता बनाते समय मिला रिकवरी कोड इस्तेमाल करें, या प्रबंधक की मंज़ूरी के लिए अनुरोध भेजें।
+Tạo xong sẽ hiện mã khôi phục một lần: chép lại để dùng khi quên mật khẩu.|खाता बनने के बाद रिकवरी कोड एक ही बार दिखेगा: पासवर्ड भूलने पर काम आएगा, इसे लिख लें।
+Quên mật khẩu?|पासवर्ड भूल गए?
+Có yêu cầu đặt lại mật khẩu tài khoản của bạn.|आपके खाते का पासवर्ड रीसेट करने का अनुरोध आया है।
+Xem ngay|अभी देखें
 `);
