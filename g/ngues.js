@@ -860,6 +860,9 @@ Phiên đã hết, hãy đăng nhập lại.|Tu sesión terminó, inicia sesión
 Bạn đã nhận quà này rồi|Ya cobraste este regalo
 Bạn chưa chơi đủ số ván|No has jugado suficientes rondas
 Hôm nay bạn đã điểm danh rồi|Ya te registraste hoy
+Chip chơi kiểu khách ở lại máy này, không chuyển sang tài khoản. Tài khoản mới có quà chào riêng.|Las fichas de invitado se quedan en este dispositivo y no pasan a la cuenta. Las cuentas nuevas tienen su propio regalo de bienvenida.
+Hôm nay bạn đã hết lượt quay|Hoy ya no te quedan giros
+Cần ít nhất 10 điểm|Necesitas al menos 10 puntos
 Mèo Mun|Gato Negro
 Bác Cú|Tío Búho
 Khỉ Tếu|Mono Alegre

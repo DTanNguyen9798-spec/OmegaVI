@@ -76,9 +76,9 @@ test('tai khoan: tao khong trung, doi ten, xoa giu lich su, dang nhap nhanh', as
   // xoa: chua co lich su thi mat han
   assert.deepEqual((await a.post('delete', { pid: p3.id })).json, { han: true }); assert.equal(q('SELECT 1 FROM players WHERE id = ?').get(p3.id), undefined);
   // da choi: giu lich su, mat ten va phien
-  assert.equal((await a.raw('PUT', '/api/save', { cookie, origin: a.origin, 'content-type': 'application/json' }, JSON.stringify({ uid: p2.id, ver: st.ver, w: { ...st.w, chip: 5, played: 1, log: [['taixiu', -10]] } }))).status, 200);
+  assert.equal((await a.raw('POST', '/api/choi', { cookie, origin: a.origin, 'content-type': 'application/json' }, JSON.stringify({ uid: p2.id, ver: st.ver, ma: 'van-thu-xoa-tk-0001', tro: 'taixiu', cuoc: { cua: 'tai', muc: 10 } }))).status, 200);
   assert.deepEqual((await a.post('delete', { pid: p2.id })).json, { han: false });
-  const r = q('SELECT * FROM players WHERE id = ?').get(p2.id); assert.ok(!r.name.includes('thu_002') && !r.key.includes('thu_002')); assert.equal(r.locked, 1); assert.deepEqual(JSON.parse(r.w).log, [['taixiu', -10]]);
+  const r = q('SELECT * FROM players WHERE id = ?').get(p2.id); assert.ok(!r.name.includes('thu_002') && !r.key.includes('thu_002')); assert.equal(r.locked, 1); assert.equal(JSON.parse(r.w).log[0][0], 'taixiu');
   assert.equal((await a.raw('GET', '/api/state', { cookie })).json.user, null);
   // chi co so chip cung la lich su; so khong con ten
   await a.post('chip', { viec: 'credit', pid: p1.id, loai: 'chip', so: 7, key: 'khoa-lich-su' });

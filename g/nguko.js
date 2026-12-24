@@ -860,6 +860,9 @@ Phiên đã hết, hãy đăng nhập lại.|세션이 끝났습니다. 다시 �
 Bạn đã nhận quà này rồi|이미 받은 선물입니다
 Bạn chưa chơi đủ số ván|플레이한 판이 부족합니다
 Hôm nay bạn đã điểm danh rồi|오늘은 이미 출석했습니다
+Chip chơi kiểu khách ở lại máy này, không chuyển sang tài khoản. Tài khoản mới có quà chào riêng.|게스트 칩은 이 기기에 남으며 계정으로 옮겨지지 않습니다. 새 계정에는 별도의 환영 선물이 있습니다.
+Hôm nay bạn đã hết lượt quay|오늘은 남은 회전이 없습니다
+Cần ít nhất 10 điểm|최소 10포인트가 필요합니다
 Mèo Mun|검은 고양이
 Bác Cú|부엉이 아저씨
 Khỉ Tếu|명랑한 원숭이

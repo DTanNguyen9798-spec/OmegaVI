@@ -860,6 +860,9 @@ Phiên đã hết, hãy đăng nhập lại.|Deine Sitzung ist abgelaufen, bitte
 Bạn đã nhận quà này rồi|Du hast dieses Geschenk schon abgeholt
 Bạn chưa chơi đủ số ván|Du hast nicht genug Runden gespielt
 Hôm nay bạn đã điểm danh rồi|Du hast heute schon eingecheckt
+Chip chơi kiểu khách ở lại máy này, không chuyển sang tài khoản. Tài khoản mới có quà chào riêng.|Gast-Chips bleiben auf diesem Gerät und gehen nicht auf das Konto über. Neue Konten haben ihr eigenes Willkommensgeschenk.
+Hôm nay bạn đã hết lượt quay|Du hast heute keine Drehungen mehr
+Cần ít nhất 10 điểm|Du brauchst mindestens 10 Punkte
 Mèo Mun|Schwarze Katze
 Bác Cú|Onkel Eule
 Khỉ Tếu|Fröhlicher Affe

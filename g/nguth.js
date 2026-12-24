@@ -860,6 +860,9 @@ Phiên đã hết, hãy đăng nhập lại.|เซสชันหมดอา�
 Bạn đã nhận quà này rồi|คุณรับของขวัญนี้แล้ว
 Bạn chưa chơi đủ số ván|คุณเล่นยังไม่ครบจำนวนตา
 Hôm nay bạn đã điểm danh rồi|วันนี้คุณเช็กอินแล้ว
+Chip chơi kiểu khách ở lại máy này, không chuyển sang tài khoản. Tài khoản mới có quà chào riêng.|ชิปของผู้เยี่ยมชมจะอยู่ในเครื่องนี้ ไม่ย้ายไปยังบัญชี บัญชีใหม่มีของขวัญต้อนรับของตัวเอง
+Hôm nay bạn đã hết lượt quay|วันนี้คุณหมุนครบแล้ว
+Cần ít nhất 10 điểm|ต้องมีอย่างน้อย 10 แต้ม
 Mèo Mun|แมวดำ
 Bác Cú|ลุงนกฮูก
 Khỉ Tếu|ลิงจอมฮา

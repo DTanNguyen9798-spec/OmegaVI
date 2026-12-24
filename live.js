@@ -208,13 +208,13 @@ function taoLive({ store, Err, playerOf, mine, putW, tat = () => false, tile = (
     const w = mine(c), n = so(c.body.so), pid = c.player.id;
     if (n > w.chip) loi(400, `Ví chỉ còn ${w.chip.toLocaleString('vi-VN')} chip.`);
     if (vi(pid) + n > MAX / 1000) loi(400, 'Ví ở bàn đã quá lớn.');
-    w.chip -= n;
+    w.chip -= n; store.lyDo?.(pid, 'chip', -n, 'live');
     q('INSERT INTO lv_vi(pid, chip, nap) VALUES(?, ?, ?) ON CONFLICT(pid) DO UPDATE SET chip = chip + excluded.chip, nap = nap + excluded.nap').run(pid, n, n);
     baoVi(pid); return { ver: putW(c.player, w), chip: -n, live: vi(pid), treo: treo(pid) };
   }
   function rut(c) {
     const w = mine(c), pid = c.player.id, n = Math.min(vi(pid), MAX - w.chip);
-    if (n > 0) { w.chip += n; q('UPDATE lv_vi SET chip = chip - ?, rut = rut + ? WHERE pid = ?').run(n, n, pid); baoVi(pid); }
+    if (n > 0) { w.chip += n; store.lyDo?.(pid, 'chip', n, 'live'); q('UPDATE lv_vi SET chip = chip - ?, rut = rut + ? WHERE pid = ?').run(n, n, pid); baoVi(pid); }
     return { ver: n > 0 ? putW(c.player, w) : c.player.ver, chip: n, live: vi(pid), treo: treo(pid) };
   }
   const sanh = c => {

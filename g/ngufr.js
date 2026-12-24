@@ -860,6 +860,9 @@ Phiên đã hết, hãy đăng nhập lại.|Votre session a expiré, reconnecte
 Bạn đã nhận quà này rồi|Vous avez déjà réclamé ce cadeau
 Bạn chưa chơi đủ số ván|Vous n'avez pas joué assez de tours
 Hôm nay bạn đã điểm danh rồi|Vous avez déjà pointé aujourd'hui
+Chip chơi kiểu khách ở lại máy này, không chuyển sang tài khoản. Tài khoản mới có quà chào riêng.|Les jetons d'invité restent sur cet appareil et ne passent pas sur le compte. Les nouveaux comptes ont leur propre cadeau de bienvenue.
+Hôm nay bạn đã hết lượt quay|Vous n'avez plus de tours aujourd'hui
+Cần ít nhất 10 điểm|Il faut au moins 10 points
 Mèo Mun|Chat Noir
 Bác Cú|Oncle Hibou
 Khỉ Tếu|Singe Joyeux

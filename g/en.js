@@ -862,6 +862,9 @@ Phiên đã hết, hãy đăng nhập lại.|Your session ended, please log in a
 Bạn đã nhận quà này rồi|You already claimed this gift
 Bạn chưa chơi đủ số ván|You have not played enough rounds
 Hôm nay bạn đã điểm danh rồi|You already checked in today
+Chip chơi kiểu khách ở lại máy này, không chuyển sang tài khoản. Tài khoản mới có quà chào riêng.|Guest chips stay on this device and do not move to the account. New accounts get their own welcome gift.
+Hôm nay bạn đã hết lượt quay|You have no spins left today
+Cần ít nhất 10 điểm|You need at least 10 points
 Mèo Mun|Black Cat
 Bác Cú|Uncle Owl
 Khỉ Tếu|Jolly Monkey

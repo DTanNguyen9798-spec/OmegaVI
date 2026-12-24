@@ -184,7 +184,8 @@ function openDb(dir, laDev = false) {
   // Phien: may nao, lan cuoi dung luc nao (de quan tri bo quen thi tu het phien)
   const cot = new Set(q("SELECT name FROM pragma_table_info('sessions')").all().map(x => x.name));
   for (const [k, kieu] of [['seen', 'INTEGER'], ['ip', 'TEXT']]) if (!cot.has(k)) db.exec(`ALTER TABLE sessions ADD COLUMN ${k} ${kieu}`);
-  return { db, q, tx, ...PT.noiNhatKy({ db, q, tx, dir }) };
+  const so = laDev && openDb.soCai ? openDb.soCai({ db, q, tx }) : { tx }; // so cai: dev.js gan vao, ban Live chua co
+  return { db, q, ...so, ...PT.noiNhatKy({ db, q, tx: so.tx, dir }) };
 }
 // Danh sach nghi van: moi nguoi, moi loai, moi ngay mot dong va dem so lan, nen gui don dap cung khong lam day o dia
 function ghiNghi({ q }, pid, ds) {
@@ -330,7 +331,7 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
   // Vai tro ghi ngay tung duong; ham dieu phoi ben duoi kiem truoc khi goi fn
   const routes = {
     'GET /api/state': pub(0, c => {
-      const p = playerOf(c), out = { moiTruong: MOI, cfg: publicCfg(), user: null };
+      const p = playerOf(c), out = { moiTruong: MOI, ...(dev && { khoaVi: dev.khoaVi }), cfg: publicCfg(), user: null };
       if (!p) return out;
       return { ...out, ...full(p), ...(c.query.get('ver') === String(p.ver) ? { w: undefined } : {}) };
     }),
@@ -340,7 +341,7 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
       return { moc: mocTin, ds: tin.filter(x => x.id > tu && x.id > han) };
     }),
     'POST /api/register': pub(65536, async c => {
-      const name = cleanName(c.body.name), pass = cleanPass(c.body.pass), w = c.body.w == null ? blank() : cleanW(c.body.w);
+      const name = cleanName(c.body.name), pass = cleanPass(c.body.pass), w = c.body.w == null || dev ? blank() : cleanW(c.body.w); // Dev: khach choi vi rieng, khong mang chip vao tai khoan
       if (PT.tenGia(name)) bad('Tên này dễ nhầm với nhân viên của trang. Chọn tên khác.'); if (PT.matKhauYeu(pass, name)) bad('Mật khẩu này quá dễ đoán. Chọn câu dài hơn.');
       lim.take(`r:${PT.mang(c.ip)}`, LIM.register, 3600000);
       const key = name.toLowerCase(), taken = () => { if (q('SELECT 1 FROM players WHERE key = ?').get(key)) throw new Err(409, 'Tên này đã có người dùng.'); };
@@ -485,7 +486,7 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
   Object.assign(routes, qt.routes);
   const pt = PT.gan({ store, Err, lim, LIM, pub, admin, day, playerOf, getPlayer, reason, checkPass, cleanPass, hashPass, startSession, endSession, can2Lop: !dev && !!bat2Lop, inRa, blank, qt });
   Object.assign(routes, pt.routes);
-  if (dev) { Object.assign(routes, dev.routes({ store, pub, player, playerOf, mine, putW, countPlays, publicCfg, startSession, phatNoHu, lim, skTien, chot: qt.luu, nguon: qt.nguon })); qt.noiDev(); }
+  if (dev) { Object.assign(routes, dev.routes({ store, pub, player, playerOf, mine, putW, countPlays, publicCfg, startSession, phatNoHu, lim, skTien, chot: qt.luu, nguon: qt.nguon, admin, getPlayer, ghiNghi, day })); qt.noiDev(); }
   // Phan them chi co o ban DEV: danh sach nam o dev.js (THEM), nen goi LIVE khong nhac toi tep nao cua no. Tung tep tu lo duong, tep tinh va html cua minh
   const them = [];
   if (dev) for (const m of dev.them) them.push(m.gan({ store, Err, mine, putW, player, pub, admin, getPlayer, reason, lim, qt, cfg, them })); // khuyenmai.js doc cac phan truoc no qua them
