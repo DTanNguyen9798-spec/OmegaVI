@@ -16,7 +16,7 @@ const gon = v => typeof v === 'string' && v.length <= 64 ? v.toUpperCase().repla
 const sha = s => crypto.createHash('sha256').update(s).digest('hex');
 const bang = (a, b) => crypto.timingSafeEqual(Buffer.from(a), Buffer.from(b));
 
-function gan({ store, Err, pub, player, admin, getPlayer, reason, lim, playerOf, checkPass, cleanPass, hashPass, LIM }) {
+function gan({ store, Err, pub, player, admin, getPlayer, reason, lim, playerOf, checkPass, cleanPass, hashPass, xepBam, LIM }) {
   const { db, q, tx, audit, khoa } = store, loi = (m, st = 400) => { throw new Err(st, m); };
   const cho = LIM.kpCho ?? NGAY;
   db.exec(`CREATE TABLE IF NOT EXISTS kp_ma(pid INTEGER PRIMARY KEY, bam TEXT NOT NULL, at INTEGER NOT NULL);
@@ -48,13 +48,14 @@ function gan({ store, Err, pub, player, admin, getPlayer, reason, lim, playerOf,
   // Khong dem gop moi mang theo ten: ma 100 bit khong do duoc, con tran chung thi ke pha doi vai mang la chan duoc chu that lay lai tai khoan
   function dem(c, loai, key) {
     const ds = [[`${loai}ip:${PT.mang(c.ip)}`, 30], [`${loai}ni:${PT.mang(c.ip)}:${key}`, 5]];
+    xepBam(c, 'p'); // hang bam mat khau dong thi 503 truoc khi tru luot thu
     ds.forEach(([k, n]) => lim.take(k, n, 15 * 60000));
     return () => ds.forEach(([k]) => lim.refund(k));
   }
   // Mat khau moi: kiem va bam TRUOC khi nhin vao tai khoan, nen thoi gian va loi khong noi gi ve tai khoan
   async function datMk(c, key, tim) {
     const moi = cleanPass(c.body.moi); if (PT.matKhauYeu(moi, key)) loi('Mật khẩu này quá dễ đoán. Chọn câu dài hơn.');
-    const salt = crypto.randomBytes(16), hash = await hashPass(moi, salt);
+    const salt = crypto.randomBytes(16), hash = await hashPass(moi, salt, xepBam(c, 'p'));
     return tx(() => {
       const { p, cach } = tim();
       q('UPDATE players SET salt = ?, hash = ?, ver = ver + 1 WHERE id = ?').run(salt, hash, p.id);
@@ -77,9 +78,9 @@ function gan({ store, Err, pub, player, admin, getPlayer, reason, lim, playerOf,
     // Cap ma moi (ma cu het hieu luc). Phai go lai mat khau: may bo quen khong lay duoc ma
     'POST /api/kp/cap': pub(1024, async c => {
       const p = dangNhap(c); if (c.body.uid !== p.id) loi('Bạn vừa đổi tài khoản ở tab khác.', 409);
-      lim.take(`kpcap:${p.id}`, 5, 15 * 60000);
+      const bam = xepBam(c, 'p'); lim.take(`kpcap:${p.id}`, 5, 15 * 60000);
       const { pass } = c.body;
-      if (typeof pass !== 'string' || pass.length > 128 || !await checkPass(pass, q('SELECT * FROM players WHERE id = ?').get(p.id))) loi('Mật khẩu không đúng.');
+      if (typeof pass !== 'string' || pass.length > 128 || !await checkPass(pass, q('SELECT * FROM players WHERE id = ?').get(p.id), bam)) loi('Mật khẩu không đúng.');
       lim.refund(`kpcap:${p.id}`);
       return tx(() => { const n = dangNhap(c); if (Buffer.compare(n.hash, p.hash)) loi('Tài khoản vừa thay đổi, thử lại.', 409); huyYc(n.id); return { ma: capMa(n.id) }; }); // go dung mat khau: khong mat mat khau
     }),

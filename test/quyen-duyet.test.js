@@ -376,6 +376,19 @@ test('DEV: bộ mã khuyến mãi: sức chứa tính vào hạn mức và mức
   assert.equal((await tao(cu, 1, 500)).j.them, 50000); assert.equal((await tao(cu, 1, 500)).st, 409); assert.equal((await dl('POST', 'dl/tao', { bo: cu, so: 1, luot: 1 })).st, 200); assert.equal((await bo({ id: cu, luot: 1000, tong: 1000, bat: false })).j.them, 0); assert.equal((await bo({ id: cu, luot: 1000, tong: 1000 })).st, 409, 'bật lại bộ chưa tính');
 });
 
+test('DEV nâng cấp: bộ mã cũ vượt mức cần duyệt bị tạm tắt, ghi nhật ký, báo quản trị, bật lại phải qua duyệt; bộ nhỏ, bộ đã tắt, bộ đã dùng hết giữ nguyên', async t => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'qd-')); t.after(() => fs.rmSync(dir, { recursive: true, force: true })); const lim = { canDuyet: 100000 }, app = taoDev({ dir, limits: lim }), them = (ten, luot, tong, x = {}) => Number(app.q("INSERT INTO km_bo(ten, reward, amount, luot, moiDaiLy, tong, moiNguoi, tu, den, chiNhanh, bat, caps, dl, at) VALUES(?, ?, 100, ?, 5, ?, 1, '', '', 0, ?, '[]', '[]', 1)").run(ten, x.reward || 'chip', luot, tong, x.bat ?? 1).lastInsertRowid);
+  const lon = them('Lớn', 100, 10), nho = them('Nhỏ', 10, 10), tat = them('Tắt', 1000, 10, { bat: 0 }), quay = them('Quay', 10, 1, { reward: 'spin' }), het = them('Hết', 1000, 1);
+  app.q("INSERT INTO km_ma(ma, bo, luot, han, at) VALUES('HETROI2222', ?, 1000, '', 1)").run(het); for (let i = 0; i < 1000; i++) app.q("INSERT INTO km_dung(at, pid, ma, bo, reward, amount) VALUES(1, ?, 'HETROI2222', ?, 'chip', 100)").run(i, het);
+  app.q('ALTER TABLE km_bo DROP COLUMN tinh').run(); await app.close();
+  const m = await mo(t, o => taoDev({ ...o, dir }), lim), a = await m.quan('sep'), b = await m.quan('pho'), bat = () => Object.fromEntries(m.app.q('SELECT id, bat FROM km_bo').all().map(x => [x.id, x.bat]));
+  assert.deepEqual(bat(), { [lon]: 0, [nho]: 1, [tat]: 0, [quay]: 0, [het]: 1 }); assert.equal(m.app.q("SELECT COUNT(*) n FROM audit WHERE action = 'Tạm tắt bộ mã khuyến mãi'").get().n, 2); assert.match(m.app.q("SELECT GROUP_CONCAT(nd) s FROM canh_bao WHERE khoa LIKE '%|km_cu%'").get().s, /Lớn.*100\.000 chip/s);
+  assert.equal(m.app.q("SELECT COUNT(*) n FROM km_nk WHERE viec = 'Tạm tắt bộ mã'").get().n, 2);
+  const BO = { id: lon, ten: 'Lớn', reward: 'chip', amount: 100, luot: 100, moiDaiLy: 5, tong: 10, moiNguoi: 1, tu: '', den: '', chiNhanh: false, bat: true, caps: [], dl: [] }, r = await a('POST', 'admin/km/bo', { bo: BO }); assert.equal(r.st, 409); assert.equal(bat()[lon], 0);
+  assert.equal((await b('POST', 'admin/pt/duyet', { id: r.j.choDuyet, ok: true })).st, 200); assert.equal(bat()[lon], 1);
+  await m.app.close(); const k = taoDev({ dir, limits: lim }); assert.equal(k.q('SELECT bat FROM km_bo WHERE id = ?').get(lon).bat, 1, 'đã duyệt thì mở máy lại không bị tắt nữa'); m.app.close = () => k.close();
+});
+
 test('DEV: hai quản trị cùng sửa một sự kiện: trang cũ không đè lên bản vừa đổi; trang quản trị gửi lại dấu', async t => {
   const m = await mo(t), a = await m.quan('sep'), b = await m.quan('pho'), lay = async (c, id) => (await c('GET', 'admin/config')).j.promos.find(x => x.id === id), gui = (c, promo) => c('POST', 'admin/promo', { promo }), kho = id => JSON.parse(m.app.q('SELECT json FROM config').get().json).promos.find(x => x.id === id);
   const tao = await gui(a, { on: true, type: 'gift', title: 'Quà chung', desc: '', reward: 'chip', amount: 100, start: '', end: '', goal: 1, suat: 10 }); assert.equal(tao.st, 200); const id = tao.j.promos[0].id;

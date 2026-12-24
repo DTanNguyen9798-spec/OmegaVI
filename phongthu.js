@@ -104,7 +104,7 @@ function phatThem(p, cu, daNhan, quay, ap = x => x) {
   return !cu || JSON.stringify(dieuKien(p)) !== JSON.stringify(dieuKien(cu)) ? con(p) : Math.max(0, con(p) - con(cu));
 }
 
-function gan({ store, Err, lim, LIM, pub, admin, day, playerOf, getPlayer, reason, checkPass, cleanPass, hashPass, startSession, endSession, can2Lop, inRa = false, guiNgoai = null, blank, qt, duyet = false, layDuong, chanXoa = () => {} }) {
+function gan({ store, Err, lim, LIM, pub, admin, day, playerOf, getPlayer, reason, checkPass, cleanPass, hashPass, xepBam, startSession, endSession, can2Lop, inRa = false, guiNgoai = null, blank, qt, duyet = false, layDuong, chanXoa = () => {} }) {
   const { db, q, tx, audit, khoa } = store, bad = (m, st = 400, x) => { throw new Err(st, m, x); }, vi = n => n.toLocaleString('vi-VN'), cho = new Map();
   tx(() => {
     if (!q("SELECT 1 FROM pragma_table_info('admins') WHERE name = 'vai'").get()) db.exec("ALTER TABLE admins ADD COLUMN vai TEXT NOT NULL DEFAULT 'chu'");
@@ -280,11 +280,11 @@ function gan({ store, Err, lim, LIM, pub, admin, day, playerOf, getPlayer, reaso
   const layAdmin = ten => (typeof ten === 'string' && q('SELECT * FROM admins WHERE key = ?').get(ten.normalize('NFKC').trim().toLowerCase())) || bad('Không có quản trị này.', 404);
   // DEV: Chu vua duyet "bi chiem" trong luc dang bam mat khau thi lenh cua ke giu phien cu khong duoc di tiep
   const kiemChiem = pid => { if (coBang('kp_khoa') && q('SELECT 1 FROM kp_khoa WHERE pid = ?').get(pid)) bad('Tài khoản vừa thay đổi, thử lại.', 409); };
-  const dungMk = async (bang, id, pass, khoaLim) => { lim.take(khoaLim, LIM.login, 15 * 60000); const r = q(`SELECT * FROM ${bang} WHERE id = ?`).get(id); if (typeof pass !== 'string' || pass.length > 128 || !await checkPass(pass, r)) bad('Mật khẩu hiện tại không đúng.'); lim.refund(khoaLim); const n = q(`SELECT * FROM ${bang} WHERE id = ?`).get(id); if (!n || Buffer.compare(n.hash, r.hash)) bad('Tài khoản vừa thay đổi, thử lại.', 409); if (bang === 'players') kiemChiem(id); return n; };
+  const dungMk = async (c, bang, id, pass, khoaLim) => { const bam = xepBam(c, bang === 'admins' ? 'a' : 'p'); lim.take(khoaLim, LIM.login, 15 * 60000); const r = q(`SELECT * FROM ${bang} WHERE id = ?`).get(id); if (typeof pass !== 'string' || pass.length > 128 || !await checkPass(pass, r, bam)) bad('Mật khẩu hiện tại không đúng.'); lim.refund(khoaLim); const n = q(`SELECT * FROM ${bang} WHERE id = ?`).get(id); if (!n || Buffer.compare(n.hash, r.hash)) bad('Tài khoản vừa thay đổi, thử lại.', 409); if (bang === 'players') kiemChiem(id); return n; };
   async function doiMk(c, kind, bang, r, min) {
-    const cu = await dungMk(bang, r.id, c.body.cu, `mk${kind}:${r.id}`);
+    const cu = await dungMk(c, bang, r.id, c.body.cu, `mk${kind}:${r.id}`);
     const moi = cleanPass(c.body.moi, min); if (moi === c.body.cu) bad('Mật khẩu mới phải khác mật khẩu cũ.'); if (matKhauYeu(moi, r.name)) bad('Mật khẩu này quá dễ đoán. Chọn câu dài hơn.');
-    const salt = crypto.randomBytes(16), hash = await hashPass(moi, salt);
+    const salt = crypto.randomBytes(16), hash = await hashPass(moi, salt, xepBam(c, kind));
     tx(() => {
       // Trong luc bam, mat khau co the vua duoc dat lai (khoiphuc.js) hay doi o may khac: khong de len
       if (Buffer.compare(q(`SELECT hash FROM ${bang} WHERE id = ?`).get(r.id)?.hash ?? Buffer.alloc(0), cu.hash)) bad('Tài khoản vừa thay đổi, thử lại.', 409);
@@ -310,7 +310,7 @@ function gan({ store, Err, lim, LIM, pub, admin, day, playerOf, getPlayer, reaso
   const routes = {
     // Doi mat khau: moi may khac bi dang xuat. Cong khai vi phai bam mat khau ngoai giao dich; tu kiem phien o cuaToi
     'POST /api/matkhau': pub(4096, async c => doiMk(c, 'p', 'players', cuaToi(c), 8)),
-    'POST /api/xoataikhoan': pub(4096, async c => { const p = await dungMk('players', cuaToi(c).id, c.body.pass, `mkp:${c.body.uid}`); tx(() => xoaTk(getPlayer(p.id))); endSession(c, 'p'); return {}; }),
+    'POST /api/xoataikhoan': pub(4096, async c => { const p = await dungMk(c, 'players', cuaToi(c).id, c.body.pass, `mkp:${c.body.uid}`); tx(() => xoaTk(getPlayer(p.id))); endSession(c, 'p'); return {}; }),
     'POST /api/thoathet': pub(1024, c => { const p = cuaToi(c); q("DELETE FROM sessions WHERE kind = 'p' AND uid = ?").run(p.id); startSession(c, 'p', p.id); return {}; }),
 
     'GET /api/admin/pt': admin(c => {
@@ -331,7 +331,7 @@ function gan({ store, Err, lim, LIM, pub, admin, day, playerOf, getPlayer, reaso
       return { ma: m, uri: `otpauth://totp/OmegaVI:${encodeURIComponent(c.admin.name)}?secret=${m}&issuer=OmegaVI` };
     }),
     'POST /api/admin/2lop/bat': admin(async c => {
-      const a = await dungMk('admins', c.admin.id, c.body.pass, `mka:${c.admin.id}`), x = cho.get(a.id); if (!x || x.het < Date.now()) bad('Đã quá 10 phút. Bấm tạo mã lại.');
+      const a = await dungMk(c, 'admins', c.admin.id, c.body.pass, `mka:${c.admin.id}`), x = cho.get(a.id); if (!x || x.het < Date.now()) bad('Đã quá 10 phút. Bấm tạo mã lại.');
       lim.take(`a2:${a.id}`, LIM.hai, 15 * 60000); const b = khopTotp(x.bi, typeof c.body.ma === 'string' ? c.body.ma.replace(/\s/g, '') : '', 0); if (!b) bad('Mã 6 số không đúng. Kiểm tra giờ trên điện thoại.');
       const du = Array.from({ length: 8 }, () => b32(crypto.randomBytes(7)).slice(0, 10)); cho.delete(a.id); lim.refund(`a2:${a.id}`);
       tx(() => { q('INSERT INTO admin_2lop VALUES(?, ?, ?, ?, ?)').run(a.id, goi(khoa, x.bi), b, JSON.stringify(du.map(d => crypto.createHash('sha256').update(d).digest('hex'))), Date.now()); q("DELETE FROM sessions WHERE kind = 'a' AND uid = ?").run(a.id); startSession(c, 'a', a.id); audit(a.name, 'Bật xác thực hai lớp', ''); });
@@ -339,7 +339,7 @@ function gan({ store, Err, lim, LIM, pub, admin, day, playerOf, getPlayer, reaso
     }),
     'POST /api/admin/2lop/tat': admin(async c => {
       if (can2Lop) bad('Bản này bắt buộc xác thực hai lớp. Mất điện thoại thì đặt lại bằng dòng lệnh trên máy chủ.', 403);
-      const a = await dungMk('admins', c.admin.id, c.body.pass, `mka:${c.admin.id}`); if (!co2(a.id)) bad('Xác thực hai lớp chưa bật.'); kiem2(a, c.body.ma);
+      const a = await dungMk(c, 'admins', c.admin.id, c.body.pass, `mka:${c.admin.id}`); if (!co2(a.id)) bad('Xác thực hai lớp chưa bật.'); kiem2(a, c.body.ma);
       tx(() => { q('DELETE FROM admin_2lop WHERE aid = ?').run(a.id); audit(a.name, 'Tắt xác thực hai lớp', ''); bao(`tat_2lop:${a.name}`, true, `${a.name} vừa tắt xác thực hai lớp.`); }); return {};
     }),
     'POST /api/admin/matkhau': admin(async c => doiMk(c, 'a', 'admins', c.admin, 10)),

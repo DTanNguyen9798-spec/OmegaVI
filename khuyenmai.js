@@ -10,7 +10,7 @@ const lui = (d, n) => { const a = new Date(`${d}T12:00:00`); a.setDate(a.getDate
 const moc = (d, cong = 0) => { const a = new Date(`${d}T00:00:00`); a.setDate(a.getDate() + cong); return a.getTime(); };
 const laNgay = v => typeof v === 'string' && /^\d{4}-\d\d-\d\d$/.test(v) && !isNaN(Date.parse(v));
 
-function gan({ store, Err, player, admin, getPlayer, reason, cfg, them, qt }) {
+function gan({ store, Err, player, admin, getPlayer, reason, cfg, them, qt, bao, canDuyet }) {
   const { db, q, audit } = store, loi = (s, m) => { throw new Err(s, m); }, gt = them.find(x => x.cau);
   const chiThem = b => `CREATE TRIGGER IF NOT EXISTS ${b}_upd BEFORE UPDATE ON ${b} BEGIN SELECT RAISE(ABORT, 'so chi them'); END; CREATE TRIGGER IF NOT EXISTS ${b}_del BEFORE DELETE ON ${b} BEGIN SELECT RAISE(ABORT, 'so chi them'); END;`;
   db.exec(`CREATE TABLE IF NOT EXISTS km_bo(id INTEGER PRIMARY KEY AUTOINCREMENT, ten TEXT NOT NULL, reward TEXT NOT NULL, amount INTEGER NOT NULL, luot INTEGER NOT NULL, moiDaiLy INTEGER NOT NULL, tong INTEGER NOT NULL, moiNguoi INTEGER NOT NULL, tu TEXT NOT NULL, den TEXT NOT NULL, chiNhanh INTEGER NOT NULL, bat INTEGER NOT NULL, caps TEXT NOT NULL, dl TEXT NOT NULL, at INTEGER NOT NULL);
@@ -98,6 +98,14 @@ function gan({ store, Err, player, admin, getPlayer, reason, cfg, them, qt }) {
   // Dau cua bo: lenh cho duyet khong de len bo vua bi nguoi khac sua hay tat
   const dauBo = b => crypto.createHash('sha256').update(JSON.stringify(COT.map(k => b[k]))).digest('hex'), dongBo = id => q('SELECT * FROM km_bo WHERE id = ?').get(id);
   const vi = n => n.toLocaleString('vi-VN'), DV = { chip: 'chip', point: 'điểm', spin: 'lượt quay' }, lenhKm = mota => ({ dem: (c, r) => r.them, lenh: { so: (c, r) => r.them, nhan: () => 'sk', mota, xin: c => { const x = c.body.bo; if (x?.id != null) x.cu ??= dauBo(dongBo(x.id)); } } }); // 'sk': cong chung mot muc voi moi su kien
+  // Moi lan mo may: bo dang bat ma phan con co the phat chua tung duoc tinh (bo co tu truoc cot tinh) toi muc can nguoi thu hai thi tam tat. Bat lai phai qua duyet
+  store.tx(() => {
+    for (const b of q('SELECT * FROM km_bo WHERE bat = 1').all()) {
+      const luot = sucChua(b) - Math.max(b.tinh, q('SELECT COUNT(*) n FROM km_dung WHERE bo = ?').get(b.id).n), n = luot * giaLuot(b); if (n < canDuyet) continue;
+      const nd = `Bộ #${b.id} "${b.ten}" có từ trước, còn có thể phát ${vi(n)} ${b.reward === 'chip' ? 'chip' : 'điểm'} mà chưa ai duyệt nên đã tạm tắt. Bật lại ở trang Mã khuyến mãi thì phải có người thứ hai duyệt.`;
+      q('UPDATE km_bo SET bat = 0 WHERE id = ?').run(b.id); nk('qt', '(máy chủ)', 'Tạm tắt bộ mã', b.id, null, nd); audit('(máy chủ)', 'Tạm tắt bộ mã khuyến mãi', nd); bao(`km_cu:${b.id}`, true, nd);
+    }
+  });
   const dsMa = (dk, ts, gioiHan = 200, bo_ = 0) => q(`SELECT m.ma, m.bo, b.ten, b.reward, b.amount, m.chu, m.nhan, m.luot, m.han, m.khoa, m.at, (SELECT COUNT(*) FROM km_dung d WHERE d.ma = m.ma) daDung FROM km_ma m JOIN km_bo b ON b.id = m.bo ${dk} ORDER BY m.at DESC, m.ma LIMIT ? OFFSET ?`).all(...ts, gioiHan, bo_).map(x => ({ ...x, chu: ten(x.chu), nhan: ten(x.nhan) }));
 
   // ---- Khoang ngay ----
