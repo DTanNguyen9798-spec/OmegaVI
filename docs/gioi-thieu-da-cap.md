@@ -28,7 +28,7 @@ Bản này viết cho chủ dự án. Mọi con số dưới đây là **mức t
 
 **Điểm yếu phải biết:** ví chip hiện do trình duyệt gửi lên, người rành máy có thể tự sửa số chip rồi mang vào bàn Live cược. Hoa hồng tính đúng số đã cược, nhưng số chip đem cược có thể là giả. Vì vậy **trần chi** (mục 7) là chốt chặn thật sự. Muốn chắc hơn thì phải chuyển việc giữ ví về máy chủ.
 
-**Cược hợp lệ** = số nhỏ hơn giữa *chip đặt* và *chip thật sự thắng hoặc thua* của ván. Đặt Con 100, Cái 100 để "quay vòng" thì chỉ được tính khoảng 5 chip, không phải 200. Ván hòa hoàn tiền tính 0.
+**Cược hợp lệ** = số nhỏ hơn giữa *chip đặt* và *chip thật sự thắng hoặc thua* của ván. Đặt Con 100, Cái 100 để "quay vòng" thì chỉ được tính khoảng 5 chip, không phải 200. Ván hòa hoàn tiền tính 0. Trò nhiều bước (và mẻ lưới bắn cá) tính một lần cho cả ván lúc ván chốt: tổng đã đặt so với tổng nhận về.
 
 ## 4. Cấp bậc
 Xét theo **30 ngày gần nhất**.

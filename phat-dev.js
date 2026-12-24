@@ -17,7 +17,7 @@ const hoatDong = p => !p ? 'sukien' : p.id.startsWith('km-') ? 'khuyenmai' : p.i
 const TOI_DA = 1e6, TRAN_MAX = 1e12;
 // Nguon la phep doi hay chuyen: chi phan chenh moi la phat hay thu, khong dem hai lan khi doi diem sang chip
 const DOI = new Set(['doidiem', 'doithuong', 'chuyen', 'dautu']);
-const NHOM = { dau: 'mang', dev: 'dev', lech: 'lech' }; // khong tinh la phat mien phi: so mang vao, cong cu Dev, lech da xac nhan
+const NHOM = { dau: 'mang', dev: 'dev', lech: 'lech', epbai: 'ep' }; // khong tinh la phat mien phi: so mang vao, cong cu Dev, lech da xac nhan, van thu bi ep
 const SK_DV = { chip: 'chip', point: 'diem', spin: 'luot' };
 
 // Mo phong tran tren cac lan phat da co: ds [{day, pid, n}] (chip quy doi). Tra ve tong duoc phat
@@ -158,22 +158,21 @@ function gan({ store, Err, admin, qt, cfg, reason }) {
     const khac = so.nguoi.filter(x => x.vao && ['diemdanh', 'vongquay', 'gioithieu', 'khuyenmai'].includes(x.nguon));
     const hd = hang(new Map([...theoLoai(khac, x => x.nguon), ...theoLoai(so.sk, x => hoatDong(promos.find(p => p.id === x.promo) ?? { id: x.promo }))])).map(x => { const [id, loai] = x.k.split('|'); return { ...x, id, loai, ten: HD[id]?.ten ?? id }; });
     const suKien = hang(theoLoai(so.sk, x => x.promo)).map(x => { const [id, loai] = x.k.split('|'); return { ...x, id, loai, ten: promos.find(p => p.id === id)?.title ?? `Sự kiện đã xóa (${id})` }; });
-    // Cuoc va thang cuoc; van DEV bi ep (choi.js, kb) tach rieng
+    // Cuoc va thang cuoc. Van DEV bi ep khong vao tro_ngay: may chu ghi lai lo cua no vao so nguon 'epbai'
     const cuoc = q('SELECT day, loai, TOTAL(dat) dat, TOTAL(tra) tra FROM tro_ngay WHERE day BETWEEN ? AND ? GROUP BY day, loai').all(tu, den);
-    const ep = !q("SELECT 1 FROM sqlite_master WHERE name = 'choi_van'").get() ? [] : q('SELECT v.luc, v.dat, v.tra, p.loai FROM choi_van v JOIN players p ON p.id = v.pid WHERE v.kb IS NOT NULL').all().map(x => ({ ...x, day: ngayCua(x.luc) })).filter(x => x.day >= tu && x.day <= den);
     const tongHop = loai => {
       const l = gop(so.ngay).filter(x => x.loai === loai), tatCa = gop(ca.ngay).filter(x => x.loai === loai), t = (ds, k) => ds.reduce((s, x) => s + x[k], 0);
-      const cu = cuoc.filter(x => x.loai === loai), e = ep.filter(x => x.loai === loai), sd = q('SELECT TOTAL(chip + cho + live) chip, TOTAL(diem) diem, COUNT(*) n FROM so_du WHERE loai = ?').get(loai);
-      const dat = t(cu, 'dat') - t(e, 'dat'), tra = t(cu, 'tra') - t(e, 'tra'), phat = t(l, 'phat'), thu = t(l, 'thu');
-      return { phatTatCa: t(tatCa, 'phat'), thuTatCa: t(tatCa, 'thu'), phat, thu, dat, thang: tra, epDat: t(e, 'dat'), epTra: t(e, 'tra'), mang: t(l.filter(x => x.nhom === 'mang'), 'mang'), dev: t(l.filter(x => x.nhom === 'dev'), 'mang'), phinh: phat - thu + tra - dat, luuHanhChip: sd.chip, luuHanhDiem: sd.diem, taiKhoan: sd.n };
+      const cu = cuoc.filter(x => x.loai === loai), e = l.filter(x => x.nhom === 'ep'), sd = q('SELECT TOTAL(chip + cho + live) chip, TOTAL(diem) diem, COUNT(*) n FROM so_du WHERE loai = ?').get(loai);
+      const dat = t(cu, 'dat'), tra = t(cu, 'tra'), phat = t(l, 'phat'), thu = t(l, 'thu');
+      return { phatTatCa: t(tatCa, 'phat'), thuTatCa: t(tatCa, 'thu'), phat, thu, dat, thang: tra, epThang: t(e, 'chip') + quyChip('diem', t(e, 'diem')), epThua: t(e, 'raChip') + quyChip('diem', t(e, 'raDiem')), mang: t(l.filter(x => x.nhom === 'mang'), 'mang'), dev: t(l.filter(x => x.nhom === 'dev'), 'mang'), phinh: phat - thu + tra - dat, luuHanhChip: sd.chip, luuHanhDiem: sd.diem, taiKhoan: sd.n };
     };
     // Theo ngay, tuan, thang
     const cot = [];
     for (let k = ky(nhom, tu); k.tu <= den && cot.length < 800; k = ky(nhom, BC.cong(k.den, 1))) {
       const trong = x => x.day >= k.tu && x.day <= k.den, mot = { ten: k.ten, tu: k.tu < tu ? tu : k.tu, den: k.den > den ? den : k.den };
       for (const loai of ['nguoi', 'may']) {
-        const l = gop(so.ngay.filter(x => x.loai === loai && trong(x))), cu = cuoc.filter(x => x.loai === loai && trong(x)), e = ep.filter(x => x.loai === loai && trong(x)), t = (ds, c2) => ds.reduce((s, x) => s + x[c2], 0);
-        mot[loai] = { phat: t(l, 'phat'), thu: t(l, 'thu'), thang: t(cu, 'tra') - t(e, 'tra'), dat: t(cu, 'dat') - t(e, 'dat') };
+        const l = gop(so.ngay.filter(x => x.loai === loai && trong(x))), cu = cuoc.filter(x => x.loai === loai && trong(x)), t = (ds, c2) => ds.reduce((s, x) => s + x[c2], 0);
+        mot[loai] = { phat: t(l, 'phat'), thu: t(l, 'thu'), thang: t(cu, 'tra'), dat: t(cu, 'dat') };
       }
       cot.push(mot);
     }

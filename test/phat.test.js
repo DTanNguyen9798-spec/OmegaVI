@@ -89,6 +89,9 @@ test('thống kê: theo nguồn, hoạt động, sự kiện; đổi điểm san
   assert.deepEqual(x.suKien.map(y => [y.id, y.chip, y.nguoi]), [['chao', 500, 1]]); assert.equal(x.cot.at(-1).nguoi.phat, 10500);
   assert.equal(x.nguon.find(y => y.nguon === 'doidiem').phat, 0);
   for (const q of ['tu=2026-02-31', 'tu=2030-01-02&den=2030-01-01', 'nhom=x', 'tu=2020-01-01']) assert.equal((await a('GET', 'api/admin/phat/bc?' + q)).status, 400, q);
+  // Van bi ep (nguon 'epbai'): tinh rieng, khong vao phat mien phi hay chip phinh
+  app.q("INSERT INTO nguon_ngay VALUES(?, 'nguoi', 'epbai', 'chip', 900, 100)").run(hom());
+  const t2 = (await a('GET', 'api/admin/phat/bc')).j.tong.nguoi; assert.deepEqual([t2.epThang, t2.epThua, t2.phat, t2.phinh], [900, 100, t1.phat, t1.phinh]);
   // Uoc tinh: chua co ngay nao tron
   const u = (await a('POST', 'api/admin/phat/uoc', { khoa: 'hd:diemdanh', muc: { bat: true, muc: Array(7).fill(2000), capNguoi: null, capMay: null } })).j; assert.equal(u.ngay, 0);
   const hq = new Date(Date.now() - 864e5).toLocaleDateString('sv');

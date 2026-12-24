@@ -29,8 +29,9 @@ Cách kiểm: đọc code, chạy `node --test` (441 bài, đạt hết), chạy
 | Yêu cầu | Tình trạng | Bằng chứng, ghi chú |
 |---|---|---|
 | Mã giới thiệu, cây, cấp bậc, hoa hồng, thưởng doanh số và quản lý, trang quản trị | Có | `gioithieu.js`, `test/gioithieu.test.js`. Mới vào nhánh chính trong lúc viết |
-| Trang hoa hồng và cấp bậc cho người chơi | Có một phần | Đã có cấp, điều kiện, còn thiếu bao nhiêu, sổ từng khoản. Chưa có tổng hoa hồng theo từng người mình giới thiệu |
-| Trang đại lý, mã khuyến mãi theo cấp đại lý, báo cáo toàn trang | Thiếu | Yêu cầu mới ghi 24/12, chưa thấy mã |
+| Trang hoa hồng và cấp bậc cho người chơi | Có | Mã và link mời, hoa hồng theo từng người mình giới thiệu và tổng, mọi cấp, còn thiếu bao nhiêu, sổ từng khoản. `gioithieu-web.js`, `test/gioithieu.test.js` |
+| Trang đại lý, mã khuyến mãi theo cấp đại lý | Có, chỉ DEV | `khuyenmai.js`, `daily.html`, `qt-khuyenmai.html`, `test/khuyenmai.test.js` |
+| Báo cáo toàn trang: so kỳ, dự báo | Có, chỉ DEV | `baocao-kytinh.js`, `test/baocao-kytinh.test.js` |
 | "Đầu tư": gói, trả theo kỳ, không trả hai lần, báo cáo, đẩy đồ thị, tạm dừng | Có | `dautu.js`, `test/dautu.test.js`. Đồ thị chỉ để xem, không đổi số chip trả |
 | Đầu tư "theo hướng minh bạch hơn" | Chưa có thiết kế | Cả ba gói mặc định đều chắc chắn lời (2%, 4%, 7%), chip lời do máy chủ tự sinh. Xem câu hỏi 2 |
 
