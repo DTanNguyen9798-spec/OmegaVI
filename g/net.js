@@ -244,7 +244,7 @@
       ok.disabled = true;
       const { name: n, pass, carry } = f.elements, moved = reg && carry.checked;
       await queue(async () => {
-        const r = await api('POST', reg ? 'register' : 'login', { name: n.value, pass: pass.value, ...(capId ? { captcha: capId, ma: f.elements.ma.value } : {}), ...(moved ? { w } : {}) });
+        const r = await api('POST', reg ? 'register' : 'login', { name: n.value, pass: pass.value, ...(capId ? { captcha: capId, ma: f.elements.ma.value } : {}), ...(f.elements.ma_gt?.value ? { gt: f.elements.ma_gt.value } : {}), ...(moved ? { w } : {}) });
         if (!r.ok) { if (f.isConnected) form(reg, r.error, n.value); return; }
         adopt(r);
         // Tien do da chuyen di thi khach bat dau lai, de nguoi sau tren may nay khong mang theo lan nua
