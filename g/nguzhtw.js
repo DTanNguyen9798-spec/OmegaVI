@@ -784,6 +784,7 @@ phí #|費用 #
 Đang dùng pháo|正在使用大炮
 Đang chờ máy chủ, súng tạm dừng|等待伺服器，暫停射擊
 Giá pháo vừa đổi. Bấm Đổi Pháo lại để xem giá mới.|大炮價格剛剛變動。請再點“換大炮”檢視新價格。
+Mức của sảnh đã đổi, hãy chọn chip và đặt lại từ đầu|大廳的注額已更改，請選擇籌碼並重新下注
 Mức đạn này không còn trong sảnh. Đóng trò rồi mở lại.|本大廳已沒有這個注額。請關閉遊戲後重新開啟。
 Chưa đổi sang pháo.|尚未換成大炮。
 mỗi viên # chip|每發 # 籌碼
@@ -1737,6 +1738,32 @@ Bấm Quên mật khẩu ở sảnh.|在大廳點擊「忘記密碼」。
 Dùng mã khôi phục được cấp lúc tạo tài khoản, hoặc gửi yêu cầu để người quản lý duyệt.|使用建立帳號時發放的復原碼，或提交申請等待管理員核准。
 Quên mật khẩu?|忘記密碼？
 Có yêu cầu đặt lại mật khẩu tài khoản của bạn.|有人申請重設您帳號的密碼。
+Chẵn #|雙 #
+Lẻ #|單 #
+# đỏ #|# 紅 #
+# trắng #|# 白 #
+# cột|# 轉軸
+hệ số nhân #|倍數 #
+(làm tròn)|(取整後)
+Lượt đầu|首輪
+Tự quay|自動旋轉
+Số lượt|旋轉次數
+Lỗ tối đa (chip)|最大虧損(籌碼)
+Không giới hạn|不限
+Dừng khi vào vòng thưởng|進入獎勵回合時停止
+Dừng khi thắng lớn (từ # lần mức đặt)|大贏時停止(達下注額 # 倍以上)
+Bắt đầu tự quay|開始自動旋轉
+Dừng tự quay: đã vào vòng thưởng.|自動旋轉已停止:進入獎勵回合。
+Tạm dừng tự quay: đang chờ lưu lên máy chủ.|自動旋轉暫停:等待儲存到伺服器。
+Dừng tự quay: thắng lớn.|自動旋轉已停止:大贏。
+Dừng tự quay: chạm mức lỗ đã chọn.|自動旋轉已停止:達到所選虧損上限。
+Đàn cá xếp hình!|魚群列陣!
+Số viên|發射次數
+Dừng khi số dư còn|餘額剩到此數時停止
+Để # là không dừng theo số dư.|填 # 表示不按餘額停止。
+Bắn|發射
+Số dư đã tới mức dừng, tự bắn đã tắt|餘額已到停止線,自動射擊已關閉
+: chọn số viên (mặc định #) và mức số dư để dừng, mỗi viên vẫn trừ chip như thường.|:選擇發數(預設 #)和停止餘額;每發仍照常扣籌碼。
 Xem ngay|立即查看
 Tạo xong sẽ hiện mã khôi phục một lần: chép lại để dùng khi quên mật khẩu.|註冊完成後復原碼只顯示一次:請抄下來,忘記密碼時使用。
 `);

@@ -1,3 +1,5 @@
+// KHONG CHAY NUA: hinh o sanh nay da thay bang hinh dung 3D (sauo.py, sauo_xuat.py). Chay se de mat hinh moi.
+if (require.main === module) process.exit(1);
 // Dung anh o sanh cho Cao The (tu ve). Chay: node assets/generated/nguon/o_caothe.js (can playwright)
 const { chromium } = require('playwright'), fs = require('fs'), path = require('path');
 const R = path.join(__dirname, '../../..');

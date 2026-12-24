@@ -784,6 +784,7 @@ phí #|요금 #
 Đang dùng pháo|대포 사용 중
 Đang chờ máy chủ, súng tạm dừng|서버 응답 대기 중, 발사 일시 중지
 Giá pháo vừa đổi. Bấm Đổi Pháo lại để xem giá mới.|대포 가격이 방금 바뀌었습니다. 대포 사용을 다시 눌러 새 가격을 확인하세요.
+Mức của sảnh đã đổi, hãy chọn chip và đặt lại từ đầu|홀의 베팅 금액이 변경되었습니다. 칩을 고르고 처음부터 다시 베팅하세요
 Mức đạn này không còn trong sảnh. Đóng trò rồi mở lại.|이 베팅액은 홀에 더 이상 없습니다. 게임을 닫았다가 다시 여세요.
 Chưa đổi sang pháo.|아직 대포로 바꾸지 않았습니다.
 mỗi viên # chip|한 발 #칩
@@ -1737,6 +1738,32 @@ Bấm Quên mật khẩu ở sảnh.|로비에서 "비밀번호 찾기"를 누�
 Dùng mã khôi phục được cấp lúc tạo tài khoản, hoặc gửi yêu cầu để người quản lý duyệt.|계정을 만들 때 받은 복구 코드를 사용하거나, 요청을 보내 관리자의 승인을 받으세요.
 Quên mật khẩu?|비밀번호를 잊으셨나요?
 Có yêu cầu đặt lại mật khẩu tài khoản của bạn.|내 계정의 비밀번호 재설정 요청이 있습니다.
+Chẵn #|짝 #
+Lẻ #|홀 #
+# đỏ #|빨강 #개 #
+# trắng #|하양 #개 #
+# cột|릴 #
+hệ số nhân #|배수 #
+(làm tròn)|(반올림)
+Lượt đầu|첫 판
+Tự quay|자동 돌리기
+Số lượt|횟수
+Lỗ tối đa (chip)|최대 손실 (칩)
+Không giới hạn|제한 없음
+Dừng khi vào vòng thưởng|보너스 라운드에서 멈춤
+Dừng khi thắng lớn (từ # lần mức đặt)|대박 시 멈춤 (베팅의 # 배 이상)
+Bắt đầu tự quay|자동 돌리기 시작
+Dừng tự quay: đã vào vòng thưởng.|자동 돌리기 정지: 보너스 라운드.
+Tạm dừng tự quay: đang chờ lưu lên máy chủ.|자동 돌리기 일시정지: 서버 저장 대기 중.
+Dừng tự quay: thắng lớn.|자동 돌리기 정지: 대박.
+Dừng tự quay: chạm mức lỗ đã chọn.|자동 돌리기 정지: 손실 한도 도달.
+Đàn cá xếp hình!|물고기 대형 출현!
+Số viên|발사 수
+Dừng khi số dư còn|잔액이 이만큼 남으면 멈춤
+Để # là không dừng theo số dư.|잔액으로 멈추지 않으려면 # 으로 두세요.
+Bắn|발사
+Số dư đã tới mức dừng, tự bắn đã tắt|잔액이 정지 기준에 도달해 자동 발사가 꺼졌습니다
+: chọn số viên (mặc định #) và mức số dư để dừng, mỗi viên vẫn trừ chip như thường.|: 발사 수(기본 #)와 멈출 잔액을 고르세요. 발마다 평소처럼 칩이 듭니다.
 Xem ngay|지금 보기
 Tạo xong sẽ hiện mã khôi phục một lần: chép lại để dùng khi quên mật khẩu.|가입 후 복구 코드가 한 번만 표시됩니다. 비밀번호를 잊었을 때 쓰도록 적어 두세요.
 `);
