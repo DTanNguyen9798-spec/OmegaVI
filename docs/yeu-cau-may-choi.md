@@ -11,3 +11,9 @@ Lời chủ dự án: máy học tất cả trò mà máy vào chơi với ngư�
 - Danh sách bàn đang chơi, mở xem được bài của mọi ghế và diễn biến.
 - Đặt cho ván sau: mẫu bài cho từng ghế máy hoặc tất cả máy (3 đôi thông, tứ quý, 3 heo, 4 heo, sảnh rồng...; Phỏm: ù, gần ù; trò có nhà cái: xì bàn, xì dách, ba tây...), hoặc tự chọn từng lá. Không trùng lá, đủ 52 lá.
 - Bàn đang ép phải hiện rõ nhãn. Mã này chỉ có trên máy chủ DEV; bản LIVE không có route và không có mã ép bài, có test chứng minh.
+
+## Phần B bổ sung (24/12, chỉ DEV)
+- Nhiều tài khoản quản trị. Quản trị vào một bàn có máy thì tự được xếp vào một ghế máy còn trống (mỗi ghế một người). Hết ghế thì quản trị vào sau nhận báo "Các máy trong phòng đã đầy".
+- Quản trị đang ngồi ghế máy xem được bài người chơi, bài trên bàn và bài của các máy (poker và mọi trò bài có lật lá).
+- Trên màn hình bàn của quản trị: chỉnh bài sắp ra theo hướng có lợi, hoặc tự chọn đúng con bài sắp ra (lá bốc, lá rút thêm, lá lật kế tiếp...).
+- Tạm hiểu (chủ dự án chưa nói): quản trị được tự đánh thay máy ở ghế đó; không bấm gì quá thời gian chờ thì máy tự đánh. Quản trị rời bàn thì ghế trả về cho máy.
