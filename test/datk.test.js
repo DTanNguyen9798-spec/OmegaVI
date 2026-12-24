@@ -86,6 +86,45 @@ test('khóa thưởng chặn quà, mã, điểm danh, nhận hoa hồng; không 
   for (const [u, b] of [['code', { code: ma }], ['gt/nhan']]) assert.equal((await p.goi(u, b)).status, 200, u);
 });
 
+test('hết hạn 30 ngày thật: tự dọn khi mở máy, không cần ai đăng nhập hay mở trang; tài khoản xóa bằng công cụ Dev cũng hết dấu', async t => {
+  const m = await mo(t), may = m.khach(), a = await m.nguoi('han_a', undefined, may), b = await m.nguoi('han_b', undefined, may), c = await m.nguoi('han_c');
+  const ngay = n => new Date(Date.now() - n * 864e5).toLocaleDateString('sv'), con = () => m.app.q('SELECT DISTINCT pid FROM dtk_dau ORDER BY pid').all().map(x => x.pid);
+  const bao = () => m.app.q("SELECT COUNT(*) n FROM canh_bao WHERE khoa LIKE '%|datk:%'").get().n, moMay = () => require('../datk.js').gan({ store: m.app, Err: Error, admin: f => f, qt: { phat: {} } }).dong();
+  m.app.q('UPDATE dtk_dau SET ngay = ? WHERE pid = ?').run(ngay(30), a.id); m.app.q('UPDATE dtk_dau SET ngay = ? WHERE pid = ?').run(ngay(29), b.id);
+  assert.equal(bao(), 1); moMay(); assert.deepEqual(con(), [b.id, c.id]); assert.equal(bao(), 1);
+  // Dong canh bao cung noi hai tai khoan voi nhau nen het han theo; canh bao khac giu nguyen
+  m.app.q("INSERT INTO canh_bao(khoa, luc, nang, nd) VALUES('2000-01-01|khac', 0, 0, 'giữ')").run(); m.app.q("UPDATE canh_bao SET luc = ? WHERE khoa LIKE '%|datk:%'").run(Date.now() - 31 * 864e5);
+  moMay(); assert.equal(bao(), 0); assert.equal(m.app.q("SELECT COUNT(*) n FROM canh_bao WHERE khoa = '2000-01-01|khac'").get().n, 1);
+  assert.equal((await b.may.post('dev/delete', { pid: b.id })).status, 200); moMay(); assert.deepEqual(con(), [c.id]);
+});
+
+test('không báo oan: quán đông chỉ nêu người có dấu hiệu; người quen ngồi cùng bàn đặt tự do thì không', async t => {
+  const m = await mo(t), a = await m.nguoi('quan_a'), b = await m.nguoi('quan_b', a.ma), kh = [], q = await m.quan();
+  for (let i = 0; i < 4; i++) kh.push(await m.nguoi('khach_' + i));
+  for (const p of [a, b, ...kh]) m.mang(p, '203.0.113.50');
+  let ds = await m.vu(q);
+  assert.equal(m.cua(ds, a, b)?.muc, 'vua'); assert.equal(m.cua(ds, a, b, ...kh)?.muc, 'thap');
+  assert.ok(!ds.some(v => v.muc !== 'thap' && v.nguoi.some(n => kh.some(k => k.id === n.id))));
+  // Nua so van tinh co doi nhau
+  for (let i = 0; i < 20; i++) m.van('longho', [a, { d: 100 }], [b, { [i % 2 ? 't' : 'd']: 100 }]);
+  assert.equal(m.cua(await m.vu(q), a, b)?.muc, 'vua');
+  // Co y doi nhau roi chen nhieu van nho cung cua: van lo
+  const [x, y] = kh;
+  for (let i = 0; i < 4; i++) m.van('baccarat', [x, { p: 100 }], [y, { b: 100 }]);
+  for (let i = 0; i < 20; i++) { m.van('baccarat', [x, { p: 1 }], [y, { p: 1 }]); m.app.q('UPDATE lv_cuoc SET dat = 1 WHERE van = (SELECT MAX(van) FROM lv_cuoc)').run(); }
+  assert.equal(m.cua(await m.vu(q), x, y)?.muc, 'cao');
+});
+
+test('chỉ Chủ xem và khóa được; khách, người chơi và vai khác bị từ chối', async t => {
+  const m = await mo(t), p = await m.nguoi('nguoi_thuong'), q = await m.quan(), lenh = { id: p.id, khoa: true, reason: 'thử quyền' };
+  for (const [c, st] of [[m.khach(), 401], [p.may, 401]]) { assert.equal((await c.get('admin/datk')).status, st); assert.equal((await c.post('admin/datk/khoa', lenh)).status, st); }
+  for (const vai of ['quanly', 'ketoan', 'hotro']) {
+    m.app.q('UPDATE admins SET vai = ?').run(vai);
+    assert.equal((await q.get('admin/datk')).status, 403, vai); assert.equal((await q.post('admin/datk/khoa', lenh)).status, 403, vai);
+  }
+  assert.equal(m.app.q('SELECT COUNT(*) n FROM dtk_khoa').get().n, 0);
+});
+
 test('LIVE: không có đường, trang, bảng hay cookie của phần này', async t => {
   const m = await mo(t, false), p = await m.nguoi('nguoi_live');
   for (const u of ['qt-datk.html', 'qt-datk.js', 'datk.js']) assert.equal((await p.may.raw(u)).status, 404, u);
