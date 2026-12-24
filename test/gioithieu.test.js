@@ -111,6 +111,19 @@ test('cấp bậc, thưởng doanh số, thưởng quản lý, chip nhận từ 
   await q.post('admin/gt/chot'); assert.equal(m.so(a.id), 620 + 20 + 200 + 3);
 });
 
+test('trang người chơi: mã, hoa hồng từng người được giới thiệu, tổng, và mức hưởng đúng cái máy chủ trả', async t => {
+  const m = await mo(t), a = await m.nguoi('ong_a'), b = await m.nguoi('ong_b', a.ma), c = await m.nguoi('ong_c', a.ma), d = await m.nguoi('ong_d', b.ma), q = await m.quan();
+  const cau = { ...structuredClone(MAC_DINH), cap: [{ ten: 'Thanh vien', f1: 0, nhom: 0, heSo: 2, tang: 1, ql: 0 }, { ten: 'Vang', f1: 9, nhom: 900000, heSo: 3, tang: 3, ql: 5 }] };
+  await q.post('admin/gt/cau', { cau });
+  m.van(b, 100000, 0); m.van(c, 50000, 0); m.van(d, 70000, 0); await q.post('admin/gt/chot');
+  const x = (await a.get('gt/toi')).j;
+  assert.equal(x.ma, a.ma);
+  assert.deepEqual(x.ds.map(k => [k.cuoc, k.nhan, k.ql]), [[[0.6, 0, 0], [2], 0], [[0.9, 0.3, 0.15], [3], 5]]);
+  assert.deepEqual(x.f1.map(y => [y.ten, y.hh, y.hoatDong]), [['ong_b', 600, true], ['ong_c', 300, true]]); // dung muc 0,6% hien o cap dang giu
+  assert.deepEqual([x.nguon.tang, x.nguon.doanhso, x.nguon.tong, x.cho], [[900, 0, 0], 200, 1100, 1100]);
+  assert.equal(x.dsThang, 150000);
+});
+
 test('cấu hình vô lý bị từ chối; đường quản trị cần đăng nhập quản trị', async t => {
   const m = await mo(t), p = await m.nguoi('nguoi_thuong'), q = await m.quan();
   for (const x of [{ tyLe: [6] }, { tyLe: [3, 2, 1] }, { tyLe: [-1] }, { cap: [] }, { tran: { nguoiNgay: -1, heThongNgay: 0 } }, { mocDs: [{ ds: 1000, thuong: 1000 }] }]) assert.equal((await q.post('admin/gt/cau', { cau: { ...structuredClone(MAC_DINH), ...x } })).status, 400, JSON.stringify(x));
