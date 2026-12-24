@@ -24,12 +24,11 @@ Nạp lại 24/12 tối. Mỗi việc một nhóm file riêng nên giao song son
 10. Đo tải Casino Live bằng `tai/live.js`, ghi số vào `docs/hieu-nang.md`. File: `docs/hieu-nang.md`, `tai/live.js`.
 11. Thêm test cho quảng cáo đối tác (chưa có test riêng). File: `test/quangcao.test.js` (mới), `g/quangcao.js` nếu test lộ lỗi.
 12. Sửa tài liệu cũ: `docs/viec-can-lam.md` (mục "Đang chạy" của 23/12, mục "Đang làm dở") và `docs/lich-chay-va-theo-doi.md` (còn ghi 45/60 phút, nay là 25 phút).
-13. Review độc lập chưa làm: `dev/gioihan.js`, `dev/congbang*.js`, `dev/bienlai.js`, `dev/cansoi.js`, commit `6721c22`: chip, quyền, dữ liệu cá nhân.
+- Review độc lập chưa làm: `dev/gioihan.js`, `dev/congbang*.js`, `dev/bienlai.js`, `dev/cansoi.js`, commit `6721c22`: chip, quyền, dữ liệu cá nhân.
 
 Làm sau, sau khi các nhánh đang dở đã gộp (đụng cùng file):
 - Hạn mức chip mỗi ngày chưa tính lệnh tạo sự kiện phát chip (`phongthu.js`, `POST /api/admin/promo`).
 - Casino Live chưa rút nổ hũ ở máy chủ (`live.js`).
-- Đua Thú ảo (trò còn thiếu mức Vừa trong `docs/tro-moi.md`): đụng `config.js`, `app.js`, `tep-live.js`.
 
 ## Chờ bạn
 Trả lời được câu nào thì trả lời; chưa trả lời thì việc khác vẫn chạy.
@@ -43,19 +42,19 @@ Trả lời được câu nào thì trả lời; chưa trả lời thì việc k
 7. **Mã xác minh qua tin nhắn:** có muốn làm không? Phải trả phí cho nhà gửi tin.
 8. **Đưa game lên mạng:** cần thuê máy chủ, mua tên miền (tốn tiền). Muốn mở lúc nào?
 9. **Tiền thật, giấy phép:** cần bạn hỏi luật sư trước; hiện chỉ dùng chip chơi.
+- **Tên người đã xóa tài khoản trong dữ liệu cũ (DEV):** nhật ký ghi trước bản sửa, nội dung tự gõ trong phiếu hỗ trợ và nhật ký quản trị vẫn còn tên. Giữ, hay cho phép xóa tên?
 
 ## Ghi chú kỹ thuật (không cần trả lời)
 - Công bằng và giới hạn chưa phủ: Casino Live (chưa có cam kết băm và biên lai, đã bị giới hạn và ngừng cược), ván khách chưa đăng nhập (rút ở trình duyệt, không bị chặn). Hạt bí mật nằm trong cơ sở dữ liệu nên ai mở được tệp đó thì đọc được; muốn giấu cả với quản trị phải tách dịch vụ rút số.
 - Duyệt hai người (DEV): một người giữ cả hai tài khoản thì bước duyệt mất tác dụng. Chi tiết: `docs/phong-thu.md`.
 - Sâm Lốc nằm ở nhánh `claude/samloc-chua-dat`. Máy mô phỏng: người đánh đơn giản thu khoảng 88-91%, người giỏi đo được 97,7% ±5,2 và 99,5% ±5,2 (mỗi số 4.000 ván). Bản thử ở nhánh `viec-may-sam` (chỉ trên máy phiên cloud).
 - Tiến Lên, Đếm Lá: số đo ở mục "Đo máy bài"; khóa hũ bằng `CAM_HU` ở `g/tile.js`.
-- "15 trò làm trước" còn thiếu: Đua Thú ảo (Vừa), Mậu Binh và Liêng (Khó, máy chơi cùng phải đo như Sâm Lốc), Sâm Lốc. Săn Thủy Quái thuộc phần bắn cá.
-- Ba trò Thị Trấn Bụi Đỏ, Mỏ Vàng, Xưởng Kẹo đang dùng con rồng làm nhân vật đứng cạnh khung (từ commit `edc4e11`), lệch `docs/thiet-ke-slot.md` (gấu mèo, chuột chũi, thợ ong). Hình cũ còn đó nhưng là kiểu mắt to, trái yêu cầu phong cách người lớn, nên CHƯA trả lại. Chọn: dựng nhân vật mới, trả hình cũ, hay giữ rồng.
-- Dữ liệu DEV cũ còn tên người đã xóa tài khoản (dòng nhật ký ghi trước bản sửa; nội dung tự gõ trong phiếu hỗ trợ; nhật ký quản trị). Nhật ký chỉ ghi thêm nên chưa đụng. Chọn: giữ, hay cho phép xóa tên.
+- "15 trò làm trước" còn thiếu: Mậu Binh và Liêng (Khó, máy chơi cùng phải đo như Sâm Lốc), Sâm Lốc. Săn Thủy Quái thuộc phần bắn cá.
 
 ## Đã xong
 - 24/12 (cloud): rà mã ví, sổ cái, phát chip, phân quyền, bắn cá: không thấy lỗi chip chắc chắn; sửa lỗi xóa tài khoản còn sót tên trong nhật ký mã đại lý và hỗ trợ (kèm test). Soi mọi trò bản DEV ở 375x667, 740x360, 1280x720: không lỗi console; sửa Bầu Cua, Poker, Bánh Xe ở điện thoại ngang, cuộn ngang và tiêu đề bị che ở màn hẹp. Chưa soi bản LIVE, chưa thử máy thật, chưa nghe âm thanh, chưa có người khác review.
 - 24/12 (cloud): DEV công bằng và bảo vệ người chơi, trang `/toi`: cam kết băm trước ván và mở hạt sau ván (`dev/congbang.js`), biên lai từ sổ cái (`dev/bienlai.js`), giới hạn cược/thời gian và tự khóa (`dev/gioihan.js`), tự ngừng nhận cược khi sổ chip lệch (`dev/cansoi.js`). Test `congbang`, `gioihan`, `cansoi`. CHƯA có review bằng agent Opus (phiên làm không gọi được agent).
+- 24/12: DEV lấy lại mật khẩu không cần email/SMS (mã khôi phục, hoặc yêu cầu hỗ trợ do Chủ duyệt), `test/khoiphuc.test.js`. CHƯA có agent khác review.
 - 24/12: DEV lấy lại mật khẩu không cần email/SMS (mã khôi phục, hoặc yêu cầu hỗ trợ do Chủ duyệt), `test/khoiphuc.test.js`. Đã review (24/12, agent Opus), xem "Đã tự chọn".
 - 24/12: đăng ký chỉ tính tối đa 1 ngày chuỗi điểm danh khách tự khai; `PROXY=1` cho giới hạn theo IP khi đứng sau proxy cùng máy (chip, điểm khách khai vẫn nhận, chờ máy chủ giữ chip).
 - 23/12 tối: gộp `ban-giao/ca-ngay-2312-bo-cuc`; soi mọi trò ở 375x667, 740x360, 1280x720 (hàng chờ việc 1), sửa nút khuất, bảng Poker tràn, cửa sổ Poker/Thần Tài/Kho Ngọc lệch trái trên desktop. Không có lỗi console.
@@ -93,7 +92,12 @@ Trả lời được câu nào thì trả lời; chưa trả lời thì việc k
 
 - 24/12 (cloud): Opus review phát hiện nhiều tài khoản (`datk.js`, `qt-datk.*`). Quyền (chỉ Chủ), mã băm có khóa, LIVE: đạt, thêm test quyền. Đã sửa: dấu chỉ hết hạn khi có người đăng nhập hay mở trang (nay tự dọn lúc mở máy và mỗi giờ, đúng 30 ngày; xóa cả cảnh báo "chung thiết bị" cũ và dấu của tài khoản xóa bằng công cụ Dev); quán đông bị nêu tên cả quán (nay chỉ nêu người có dấu hiệu); hai người quen đặt tự do cùng bàn bị báo mức Cao. Còn lại: hai người cùng mạng cùng nhận quà ai cũng có vẫn bị báo mức Vừa (chỉ báo, không khóa); trong lúc khóa thưởng, chuỗi điểm danh và quà hết hạn thì mất, trang đã ghi rõ.
 
+- 24/12 (cloud): thêm Đua Thú (`duathu`, mục 15 của `docs/tro-moi.md`): sáu con thú tự vẽ bằng canvas, máy chủ DEV rút thứ hạng và giữ chip; tỉ lệ trả 95,2 đến 96% tùy cửa, test `test/duathu.test.js`. Đã thử ở 375x667, 740x360, 1280x720 (Chromium giả lập), chưa thử máy thật; bản dịch 16 tiếng là máy dịch. **CHỜ REVIEW bằng agent Opus** (đụng chip).
+
 ## Đã tự chọn
+- Nhật ký do người chơi tạo ra (mã đại lý, hỗ trợ) lưu `#<mã số>` thay cho tên; trang quản trị đổi ra tên hiện tại khi xem.
+- Màn ngang rất thấp (cao dưới 400px): Bầu Cua ẩn dòng hệ số trong ô (luật vẫn ghi dưới bàn).
+- Đua Thú (24/12, đụng chip, CHỜ Opus review): một loại cửa "về nhất", đặt được nhiều con; trọng số Báo 30, Ngựa 24, Sói 18, Hươu 14, Hổ 9, Bò Tót 5 trên 100; hệ số 3,2 / 4 / 5,3 / 6,8 / 10,6 / 19,2; quản trị đổi mức thì mỗi hệ số làm tròn xuống hai số lẻ; thứ hạng chốt lúc bấm Đua; không có kịch bản nổ hũ riêng ở trang Dev.
 - Món đổi thưởng cho chip (DEV, đụng chip, 24/12): mỗi món có tổng chip được phát, hết thì tự ẩn; phần có thể phát thêm tính vào hạn mức ngày (2 triệu, trừ Chủ) và mức 10 triệu cần người thứ hai duyệt. Làm món rẻ hơn thì tính lại toàn bộ phần còn lại; tính cả món đang tắt. Món cũ chưa có mức thì tạm ẩn tới khi đặt. LIVE không đổi. Chưa có agent khác review.
 - Công bằng: mỗi (người, trò) một hạt cam kết; bắn cá một hạt cho cả mẻ. Trang người chơi tính lại số ngẫu nhiên và bộ bài xáo, chưa chạy lại toàn bộ luật trả. Máy chủ DEV xếp lại giày Baccarat/Rồng Hổ như mới mỗi ván để kết quả chỉ phụ thuộc hạt.
 - Giới hạn: nới hoặc bỏ chờ 7 ngày; khóa 24 giờ, 7, 30, 180, 365 ngày hoặc vĩnh viễn; thời gian chơi tính theo các lần cược cách nhau không quá 5 phút. Đếm Lá tính theo số chip giữ trước (26 lá).
@@ -105,8 +109,6 @@ Trả lời được câu nào thì trả lời; chưa trả lời thì việc k
 - Chốt hoa hồng (24/12, đụng chip): cộng dồn tổng ngày thay vì cộng lại từng dòng, thêm chỉ mục; đã so sổ cũ/mới giống nhau. Opus đã review 24/12, xem "Đã xong".
 - Thống kê phát, thu đọc từ sổ cái (DEV): ngày mở sổ cái và trước đó vẫn lấy sổ nguồn cũ; trần phát vẫn đọc sổ nguồn vì sổ cái ghi ở cuối giao dịch. Đã review (24/12, agent Opus), xem dòng dưới. Chi tiết và đề xuất dọn sổ: `docs/so-cai-thong-ke.md`.
 - Review thống kê sổ cái (DEV): sửa một lỗi, lãi lỗ ván bị ép ở trò nhiều bước bị cộng riêng bước đặt và bước trả; nay lấy từ sổ nguồn. Không thấy đường nào lách trần phát. Đối chiếu sổ cái chạy ở luồng phụ, vẫn kiểm cả sổ (không dùng mốc, để dòng cũ bị sửa vẫn lộ): 1 triệu dòng giả, máy chủ đứng lâu nhất 43 mili giây thay vì cả lần đếm. Còn nhỏ, chưa sửa: giao dịch chạy vắt qua nửa đêm đúng ngày mở sổ cái có thể bị tính ở cả hai sổ.
-- Nhật ký do người chơi tạo ra (mã đại lý, hỗ trợ) lưu `#<mã số>` thay cho tên; trang quản trị đổi ra tên hiện tại khi xem.
-- Màn ngang rất thấp (cao dưới 400px): Bầu Cua ẩn dòng hệ số trong ô (luật vẫn ghi dưới bàn).
 - Diều: bỏ qua Thu 350ms sau khi thả và bỏ qua Thả 500ms sau khi ván kết thúc (hai nút cùng chỗ).
 - Vòng Quay Lộc: 24 ô bằng nhau, x8 x3 x2 x1,5 x1 x0,5 x0 theo số ô 1, 1, 3, 2, 2, 2, 13; không nổ hũ.
 - Baccarat: ván Hòa không làm tối Con, Cái (hai cửa được hoàn chip).
@@ -134,8 +136,23 @@ Trả lời được câu nào thì trả lời; chưa trả lời thì việc k
 - Chống báo giả "bị chiếm" (DEV): khóa ngay nhưng phiếu vẫn chờ 24 giờ, trừ khi khách khai đúng số điện thoại đã lưu từ 7 ngày trước; chỉ Chủ mở lại mật khẩu cũ, có ghi nhật ký, và phiếu bị thu hồi theo.
 - Ô mã giới thiệu ở form đăng ký DEV: đúng là không hiện (thử bằng trình duyệt), đã sửa `gioithieu-sanh.js` nhận form qua ô mật khẩu mới. Câu mã khôi phục ở form và hộp mã sau khi đăng ký hiện đúng.
 - Còn mở (LIVE, chưa sửa): `g/so.css` gọi `g/dien.css` nhưng tệp này không có trong `tep-live.js`, nên LIVE báo 404 và thiếu hoạt cảnh xúc xắc, lá bài, chip bay.
+- Máy Tiến Lên, Đếm Lá: trong ván chơi thử coi người khác luôn chịu bẻ bộ để chặn (đo thấy mạnh hơn); không đụng chia bài hay cách trả, hũ vẫn khóa.
 
 ## Đo máy bài (24/12, máy đối thủ đếm bài và chơi thử)
+**Đo lại 24/12 (tối) sau khi đổi cách nghĩ của máy.** Trong ván chơi thử, máy giờ coi người khác chịu bẻ đôi, ba, sảnh để chặn (trước chỉ thỉnh thoảng). Đo bằng `tai/do-may-bai.js`, bộ bài mới, ba ghế kia cùng một máy, số là phần người chơi thu lại, ± là 95%:
+
+| Người chơi | Máy trước khi đổi | Máy sau khi đổi |
+|---|---|---|
+| Đếm Lá, đánh đơn giản (858 ván) | 96,6% ±3,2 | 91,3% ±3,0 |
+| Đếm Lá, nghĩ như máy sau khi đổi (858 ván) | 108,6% ±3,5 | khoảng 99% (ngang nhau, tính từ luật) |
+| Tiến Lên, đánh đơn giản (783 ván) | 106% ±12 | 89% ±11 |
+| Tiến Lên, nghĩ như máy sau khi đổi (783 ván) | 117% ±12 | 95% (ngang nhau, tính từ luật) |
+
+- Máy trước khi đổi đã bị bác: có người chơi thu trên 100% ở cả hai trò. Máy mới mạnh hơn, nhưng CHƯA chứng minh được dưới 100% với người chơi giỏi nhất, nên hũ vẫn khóa.
+- Đo thử chỉ tìm ra người chơi ăn được máy, không chứng minh được là không ai ăn được. Đếm Lá: hai bên ngang tài đã thu khoảng 99% (phế 5% chỉ lấy từ người nhất), nên chỉ cần nhỉnh hơn 1% là vượt 100%. Với luật này gần như không mở hũ Đếm Lá được.
+- Cấp máy Đếm Lá (1.884 ván, người đánh đơn giản): cấp 3 thu 98,5% ±2,3; cấp 4 93,4% ±2,0; cấp 5 92,2% ±2,0. Cấp 4, 5 tách rõ khỏi cấp 3; cấp 4 và 5 chưa tách nhau. Tiến Lên và Phỏm chưa đo lại.
+- Bảng bên dưới và bảng "Máy 5 cấp" (Tiến Lên, Đếm Lá cấp 4, 5) là số của máy trước khi đổi.
+
 Máy rút thử cách chia các lá còn ẩn rồi chơi tới hết ván (240 ván cho mỗi nước). Chỉ dùng bài của nó và thông tin công khai; `test/demla.test.js` đổi bài người khác thì nước đi không đổi. Không đụng chia bài, không đụng kết quả. Số là phần người chơi thu lại, ± là khoảng tin cậy 95%.
 
 | Người chơi | Tiến Lên: máy cũ | Tiến Lên: máy mới | Đếm Lá: máy cũ | Đếm Lá: máy mới |

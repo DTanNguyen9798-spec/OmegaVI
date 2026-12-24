@@ -1768,4 +1768,21 @@ Quên mật khẩu?|Passwort vergessen?
 Có yêu cầu đặt lại mật khẩu tài khoản của bạn.|Es gibt eine Anfrage, das Passwort deines Kontos zurückzusetzen.
 Xem ngay|Jetzt ansehen
 Tạo xong sẽ hiện mã khôi phục một lần: chép lại để dùng khi quên mật khẩu.|Danach wird einmalig ein Wiederherstellungscode angezeigt: Notiere ihn, falls du dein Passwort vergisst.
+Đua Thú|Tierrennen
+Báo Đốm|Fleckenleopard
+Ngựa Ô|Rappe
+Sói Xám|Grauwolf
+Hươu Sừng|Geweihhirsch
+Hổ Vằn|Streifentiger
+Bò Tót|Kampfstier
+Đặt thêm hoặc bấm Đua|Mehr setzen oder Rennen tippen
+Đua (#)|Rennen (#)
+Đua nhanh|Schnellrennen
+Đang đua|Rennen läuft
+Đường đua|Rennbahn
+Về nhất|Sieger
+Sáu con đua, chọn con về nhất; đặt được nhiều con.|Sechs Tiere rennen; wähle den Sieger, mehrere Einsätze möglich.
+Hệ số là số chip nhận lại khi con đó về nhất, gồm cả tiền đặt.|Der Faktor ist die Chipauszahlung, wenn das Tier siegt, inklusive Einsatz.
+Thứ hạng được chốt lúc bấm Đua, đường đua chỉ diễn lại.|Die Reihenfolge steht beim Tippen auf Rennen fest; die Bahn zeigt sie nur.
+Tổng trả về lý thuyết từ #% đến #% tùy con.|Theoretische Gesamtauszahlung je nach Tier #% bis #%.
 `);

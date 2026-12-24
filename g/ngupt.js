@@ -1768,4 +1768,21 @@ Quên mật khẩu?|Esqueceu a senha?
 Có yêu cầu đặt lại mật khẩu tài khoản của bạn.|Há um pedido para redefinir a senha da sua conta.
 Xem ngay|Ver agora
 Tạo xong sẽ hiện mã khôi phục một lần: chép lại để dùng khi quên mật khẩu.|Ao terminar, um código de recuperação aparece uma única vez: anote-o para usar se esquecer a senha.
+Đua Thú|Corrida das feras
+Báo Đốm|Leopardo pintado
+Ngựa Ô|Cavalo negro
+Sói Xám|Lobo cinzento
+Hươu Sừng|Cervo galhudo
+Hổ Vằn|Tigre listrado
+Bò Tót|Touro bravo
+Đặt thêm hoặc bấm Đua|Aposte mais ou toque Correr
+Đua (#)|Correr (#)
+Đua nhanh|Corrida rápida
+Đang đua|Correndo
+Đường đua|Pista
+Về nhất|Vencedor
+Sáu con đua, chọn con về nhất; đặt được nhiều con.|Seis animais correm; escolha o vencedor, pode apostar em vários.
+Hệ số là số chip nhận lại khi con đó về nhất, gồm cả tiền đặt.|O multiplicador é o que você recebe se esse animal vencer, incluindo a aposta.
+Thứ hạng được chốt lúc bấm Đua, đường đua chỉ diễn lại.|A ordem é definida ao tocar Correr; a pista apenas a reproduz.
+Tổng trả về lý thuyết từ #% đến #% tùy con.|O retorno total teórico vai de #% a #% conforme o animal.
 `);
