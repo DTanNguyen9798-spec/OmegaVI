@@ -715,6 +715,7 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
     let out;
     try { out = r.role === 'public' ? await run() : await tx(run); } // viec cho luong phu thi chay sau khi giao dich da dong
     catch (e) {
+      if (e.sau) tx(e.sau); // choi.js: bo hat, giu ket qua van bi tu choi. Chay ngay, truoc moi yeu cau khac
       if (!e.canDuyet) throw e; // DEV: lenh lon da bi huy, ghi lai cho nguoi thu hai duyet
       const { id, coNguoi } = tx(() => pt.xinDuyet(c, e.canDuyet));
       throw new Err(409, `Lệnh lớn: chưa áp dụng, đã ghi chờ người thứ hai duyệt (lệnh #${id}, xem mục Bảo vệ).${coNguoi ? '' : ' Hiện chưa có ai khác đủ quyền duyệt: cần thêm một tài khoản quản trị cho người thứ hai.'}`, { choDuyet: id });

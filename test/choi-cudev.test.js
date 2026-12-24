@@ -42,7 +42,8 @@ test('khong truyen cuDev: moi tro deu khong ep duoc, gui them kb, sap, bai khong
   // Truyen theo kieu cu, ngoai cuDev: khong duoc goi toi
   const { app, nguoi, may } = await khongCuDev(t, { sap: bay('sap'), xong: bay('xong'), epSo: bay('epSo'), tay: { buoc: bay('buoc'), may: bay('may'), sau: bay('sau'), chup: bay('chup') } });
   const a = await nguoi('sach_1', 1e8), b = await nguoi('ep_1', 1e8), { mot, nhieu } = CUOC_THU();
-  const gon = r => { const { ver, chip, ...x } = JSON.parse(JSON.stringify(r.json)); delete x.kq?.live?.van; delete x.kq?.live?.t0; return x; };
+  const gon = r => { const { ver, chip, ...x } = JSON.parse(JSON.stringify(r.json)); delete x.kq?.live?.van; delete x.kq?.live?.t0; delete x.kq?.live?.ms; // t0, ms: gio that luc choi (Dieu), hai lan goi lech nhau vai mili giay
+   return x; };
   // Gui cung lenh voi cung day so: a sach, b kem moi thu trong nhu lenh ep, o than lenh va trong cuoc
   const haiBen = async (tro, ca, cb = ca) => { may.hat++; const x = await a.dat({ tro, cuoc: ca }), y = await b.dat({ tro, ...EP_LA, cuoc: { ...EP_LA, ...cb } }); assert.equal(x.status, 200, `${tro} ${x.json.error}`); assert.equal(y.status, 200, `${tro} ${y.json.error}`); assert.equal(x.json.kb, null); assert.equal(y.json.kb, null, tro); return [x, y]; };
   for (const [tro, cuoc] of Object.entries(mot)) for (let i = 0; i < 5; i++) { const [x, y] = await haiBen(tro, cuoc); assert.deepEqual(gon(y), gon(x), tro); }

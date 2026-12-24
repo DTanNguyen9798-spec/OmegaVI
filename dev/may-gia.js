@@ -40,6 +40,7 @@
     },
     run: (...a) => {
       if (sql.startsWith('INSERT OR REPLACE INTO choi_do')) van[a[1]] = [a[2], a[3]];
+      else if (sql.startsWith('UPDATE choi_do SET g')) { if (van[a[2]]?.[1] === a[3]) van[a[2]][1] = a[0]; }
       else if (sql.startsWith('DELETE FROM choi_do')) delete van[a[1]];
       else if (sql.startsWith('INSERT INTO choi_van')) {
         const [, ma, tro, , cuoc, dat, tra, chip, ver, kq, kb, hu, cb] = a;
@@ -97,7 +98,7 @@
       p = nguoi();
       let r;
       try { r = JSON.parse(JSON.stringify(routes['POST /api/choi']({ player: p, body: { uid: 1, ver: 1, ma: crypto.randomUUID(), tro, cuoc } }))); }
-      catch (e) { van = JSON.parse(truoc); if (!(e instanceof MayErr)) console.error(e); return { ok: false, status: e.status || 500, error: e.message, ...e.them }; }
+      catch (e) { van = JSON.parse(truoc); if (e.sau) { e.sau(); luu(); } if (!(e instanceof MayErr)) console.error(e); return { ok: false, status: e.status || 500, error: e.message, ...e.them }; }
       luu();
       const moi = JSON.parse(p.moi);
       for (const k of ['chip', 'live', 'so', 'log', 'played', 'prog', 'devBu']) if (moi[k] !== undefined) w[k] = moi[k];

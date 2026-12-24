@@ -319,12 +319,12 @@ function taoChoi({ store, skTien, Err, player, mine, putW, countPlays, publicCfg
   for (const cot of ['cb', 'van']) if (!q('PRAGMA table_info(choi_van)').all().some(x => x.name === cot)) db.exec(`ALTER TABLE choi_van ADD COLUMN ${cot} TEXT`);
   // hu: phan thuong no hu nam trong cot tra
   if (!q('PRAGMA table_info(choi_van)').all().some(x => x.name === 'hu')) db.exec('ALTER TABLE choi_van ADD COLUMN hu INTEGER NOT NULL DEFAULT 0');
-  // Vi se vuot 2^53: huy ca lenh, khong tru chip. sau: viec ghi lai sau khi giao dich da huy (choiGiuBai), de ket qua vua lo ra khong dung duoc cho lenh khac
+  // Vi se vuot 2^53: huy ca lenh, khong tru chip. sau: viec ghi lai, noi goi (server.js, dev/may-gia.js) chay NGAY khi giao dich vua huy, truoc moi lenh khac, de ket qua vua lo ra khong ai dung duoc. chot: buoc nay da chot ket qua vao treo
   const QUA_LON = 'Ví đã quá lớn.';
-  function kiemVi(w, sau) {
+  function kiemVi(w, sau, chot = false) {
     if (Number.isSafeInteger(w.chip) && w.chip >= 0) return;
     if (!(w.chip > Number.MAX_SAFE_INTEGER)) throw new Error(`Số chip sai: ${w.chip}`);
-    throw Object.assign(new Err(400, QUA_LON), { sau });
+    throw Object.assign(new Err(400, QUA_LON), { sau, chot });
   }
   // Van mo ra bi tu choi: bo hat vua rut. Giu lai thi ai cung biet van ke thang, bot chip roi dat lon
   const boHat = (pid, tro, st) => () => { if (st) q('DELETE FROM cb_cam WHERE pid = ? AND tro = ? AND hat = ?').run(pid, tro, st.hat); };
@@ -401,7 +401,9 @@ function taoChoi({ store, skTien, Err, player, mine, putW, countPlays, publicCfg
         try { chan(p.id, itNhat, itNhat); } catch (e) { e.message += ' Trò này cần 2 lần mức mới chơi tiếp được.'; throw e; }
       } finally { db.exec('ROLLBACK TO xet; RELEASE xet'); }
     }
-    if (treo && them > 0) try { chan(p.id, them, tongDat(luat, g) + them); } catch {} // cuoc nay da duoc nhan truoc khi treo; gioi han dat sau do khong giu chip thang lai
+    // Cuoc cua van treo da duoc nhan tu truoc: gioi han dat sau do khong giu chip thang lai, nhung van phai vao so cuoc ngay (dev/gioihan.js), vi traVe se ghi ca tien tra
+    if (treo && them > 0) try { chan(p.id, them, tongDat(luat, g) + them); }
+    catch (e) { if (!e.extra?.gioiHan && !e.extra?.dungCuoc) throw e; q('INSERT INTO gh_ngay VALUES(?, ?, ?, 0, 0) ON CONFLICT DO UPDATE SET dat = dat + excluded.dat').run(p.id, new Date().toLocaleDateString('sv'), them); }
     else if (them > 0) chan(p.id, them, (g ? tongDat(luat, g) : 0) + them);
     let s;
     if (viec === 'mo') { const x = sap(tro, p.id, cuoc, truoc1); s = x && { id: x.id, kb: x.kb, q: [...x.q], bai: x.bai, truoc: x.truoc, cap: x.cap }; } else s = g.sap;
@@ -434,7 +436,7 @@ function taoChoi({ store, skTien, Err, player, mine, putW, countPlays, publicCfg
     const ep = !!s || canThiep, cbv = st && (xong ? cb.mo(p.id, tro, g.cb, ep) : cb.dong(st, ep));
     w.chip += tra + hu - them;
     // Van moi: bo hat. Van do: giu man hinh va buoc cu, cat ket qua vao treo de lan sau tra (dieu dut day hay may danh lai cung khong mat)
-    kiemVi(w, viec === 'mo' ? boHat(p.id, tro, st) : treo ? undefined : () => ghiDo(p.id, tro, hang.g, { ...JSON.parse(hang.g), treo: { g, back, hu, them, epTu, di } }));
+    kiemVi(w, viec === 'mo' ? boHat(p.id, tro, st) : treo ? undefined : () => ghiDo(p.id, tro, hang.g, { ...JSON.parse(hang.g), treo: { g, back, hu, them, epTu, di } }), viec !== 'mo' && !treo);
     const live = xemVan(luat, g);
     w.live = { ...w.live, [tro]: live };
     if (s) w.devBu = (w.devBu || 0) + tra - them; // van sap san: khong vao lich su, so van, nhiem vu
@@ -585,8 +587,8 @@ function taoChoi({ store, skTien, Err, player, mine, putW, countPlays, publicCfg
     if (!Object.hasOwn(LUAT, tro) && !Object.hasOwn(NHIEU, tro) && !CA_TRO.includes(tro)) loi(404, 'Trò này chưa chạy ở máy chủ.');
     return { camKet: cb.camKet(c.player.id, tro) };
   };
-  // Bai quan tri xep va la da chon nam trong bo nho (dev/ban-may-chu.js), khong theo giao dich: lenh bi tu choi thi tra lai nhu truoc
-  const choiGiuBai = c => { const tra = tay?.chup?.(c.player.id, c.body.tro); try { return choi(c); } catch (e) { tra?.(); if (e.sau) setImmediate(() => { try { store.tx(e.sau); } catch (x) { console.error(x); } }); throw e; } };
+  // Bai quan tri xep va la da chon nam trong bo nho (dev/ban-may-chu.js), khong theo giao dich: lenh bi tu choi thi tra lai nhu truoc. Rieng buoc da chot vao treo (e.chot) la da dung bai: tra lai thi van sau bi ep
+  const choiGiuBai = c => { const tra = tay?.chup?.(c.player.id, c.body.tro); try { return choi(c); } catch (e) { if (!e.chot) tra?.(); throw e; } };
   return { routes: { 'POST /api/choi': player(4096, choiGiuBai), 'GET /api/choi/dieu': player(0, dieuHoi), ...(cb && { 'GET /api/congbang/camket': player(0, hoiCamKet) }) } };
 }
 module.exports = { taoChoi, LUAT, NHIEU, MAY_BAI, CA_TRO, theoCa, heTaiXiu, tron, xepLaiShoe, hopLuat: L, mucHu };
