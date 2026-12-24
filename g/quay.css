@@ -23,6 +23,8 @@ html dialog:is(.g-caoboi,.g-movang,.g-rongbien,.g-xuongkeo) #body{max-width:1160
 .qy-col{position:relative;display:flex;flex-direction:column;gap:3px;min-width:0;overflow:hidden;border-radius:12px;background:linear-gradient(#0006,#ffffff14 50%,#0006);box-shadow:inset 0 0 0 1px #ffffff1c}
 .qy-c{position:relative;aspect-ratio:1;min-width:0;border-radius:12px}
 .qy-i{display:block;width:100%;height:100%;object-fit:contain;user-select:none}
+/* Hinh ta thuc sam mau: quang sang sau hinh de tach khoi nen toi */
+:is(.g-caoboi,.g-movang,.g-xuongkeo) .qy-c:is(.t0,.t1):not(.trong){background:radial-gradient(#ffe6c024,#0000 68%)}
 .qy-c.t2{background:radial-gradient(#ffffff2e,#0000 68%)}
 .qy-c.t3{background:radial-gradient(color-mix(in srgb,var(--diem) 62%,#0000),#0000 70%)}
 .qy-n{position:absolute;inset:0;display:grid;place-items:center;font:400 5cqw/1 'Paytone One','Baloo 2',sans-serif;color:#fff;-webkit-text-stroke:1.1cqw #5a1500;paint-order:stroke fill;font-variant-numeric:tabular-nums;pointer-events:none}
