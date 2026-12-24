@@ -13,8 +13,8 @@ C. Các trò còn lại: đối chiếu đặc tả và dựng hình mới, mỗ
 ## Sẵn sàng (làm từ trên xuống)
 Cập nhật 24/12, 22:35 giờ VN (ca-2412-1415). Mỗi việc một nhóm file riêng nên giao song song được. Việc đụng chip, quyền: một agent sửa mỗi lúc, agent khác review trước khi push. Chữ mới gộp vào `g/en.js`, `g/ngu*.js` một lần ở cuối.
 
-Đang làm trong ca này (phần dở nằm ở nhánh `claude/elegant-edison-4l7sor`):
-- Soi nốt giao diện 5 ngôn ngữ còn lại (bn, zhcn, zhtw, pap, ko).
+Đang làm trong ca này (phần dở nằm ở nhánh `claude/elegant-edison-4l7sor`): việc 3, 4, 6, 7, 8, 9, 10 bên dưới.
+- Khi phông tự phục vụ xong: đo lại bố cục cả 42 trò và các trang bằng phông Baloo 2 thật, tiếng Việt trước rồi các ngôn ngữ khác. Các lần đo trước ở máy cloud hiện bằng phông dự phòng vì không tải được phông Google.
 
 Còn lại (nạp lại 24/12, 24:20 giờ VN, đối chiếu tài liệu với code ở `d648e19`):
 1. Dựng sẵn đường "LIVE máy chủ giữ chip", mặc định TẮT, không phát hành. Tách phần dùng chung khỏi `dev/`, LIVE không có đường ép bài hay sắp bài, test gói có cờ. Đụng chip, lớn, làm một mình, có review. File: `server.js`, `choi.js`, `vi.js`, `socai.js`, `dev.js`, `dev/choi.js`, `g/net.js`, `tep-live.js`, `dong-goi.js`.
