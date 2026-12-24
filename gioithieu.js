@@ -1,7 +1,7 @@
 // Ma gioi thieu, cap bac, hoa hong bang chip. server.js chi gan o ban DEV; LIVE khong co duong nao. Thiet ke: docs/gioi-thieu-da-cap.md
 // Chi tinh tu so cua MAY CHU: van Casino Live (lv_cuoc), van may chu rut (choi_van, bo van sap san), qua chip su kien (sk_nhan).
 // So hoa hong (gt_so) chi them. Chot lai mot ngay chi bu phan con thieu nen khong cong hai lan.
-const crypto = require('node:crypto');
+const crypto = require('node:crypto'), { mang } = require('./phongthu.js');
 const CHU = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', NGAY = 864e5;
 const TEP = { '/gioithieu.html': 'gioithieu.html', '/gioithieu-web.js': 'gioithieu-web.js', '/gioithieu-sanh.js': 'gioithieu-sanh.js', '/qt-gioithieu.html': 'qt-gioithieu.html', '/qt-gioithieu.js': 'qt-gioithieu.js', '/gioithieu.css': 'gioithieu.css' };
 const cap = (ten, f1, nhom, heSo, tang, ql) => ({ ten, f1, nhom, heSo, tang, ql });
@@ -92,7 +92,7 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, lim, qt
     if (!theoMa(m)) loi(400, 'Mã giới thiệu không đúng. Kiểm tra lại, hoặc để trống ô này.');
   }
   function dangKy(c, id) {
-    const m = maGui(c), c0 = cau(), ip = crypto.createHash('sha256').update('gt|' + c.ip).digest('hex').slice(0, 24);
+    const m = maGui(c), c0 = cau(), ip = crypto.createHmac('sha256', store.khoa).update('gt|' + mang(c.ip)).digest('hex').slice(0, 24); // ca /64 IPv6 la mot mang; khoa bi mat: khong do nguoc duoc
     tv(id); q('UPDATE gt_tv SET ip = ? WHERE pid = ?').run(ip, id);
     const cha = m && c0.bat ? theoMa(m) : undefined; if (!cha) return;
     ganCha(id, cha);
