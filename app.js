@@ -167,7 +167,7 @@ function play(id) {
   $('dlg').style.setProperty('--g', g.bg.split(',')[1]);
   const live = w.live[id] && !w.live[id].done;
   if (PLAY[id] && (canPlay(g) || live)) PLAY[id]();
-  else $('body').innerHTML = `<h2>${g.name}</h2><svg viewBox="0 0 160 130" width="200" aria-hidden="true">${ART[id]?.() ?? ''}</svg><p>${g.ready ? 'Trò này đang tạm đóng.' : 'Trò này đang được làm, sẽ mở sau.'}</p>`;
+  else $('body').innerHTML = `<h2>${g.name}</h2><div class="o-dong">${anh3d(id) ?? `<svg viewBox="0 0 160 130" aria-hidden="true">${ART[id]?.() ?? ''}</svg>`}</div><p>${g.ready ? 'Trò này đang tạm đóng.' : 'Trò này đang được làm, sẽ mở sau.'}</p>`;
   open();
 }
 document.addEventListener('click', e => {

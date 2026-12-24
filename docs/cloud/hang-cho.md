@@ -26,7 +26,6 @@ Còn lại:
 6. Đo bộ soi gian lận: ép N ván thì bắt được bao nhiêu, bỏ sót bao nhiêu. File: `tai/do-soi.js` (mới), `docs/chong-an-gian.md`.
 7. Cầu dao từng trò: tỉ lệ trả đo được lệch xa mức đặt thì cảnh báo quản trị (bản đầu chỉ cảnh báo, không tự dừng). File: `dev/caudao.js` (mới), `dev.js`.
 8. Trang `/toi` chưa tính lại kết quả theo luật từng trò, chỉ kiểm hạt và dãy số.
-9. Hình `ART` còn linh thú ở hộp "Trò đang tạm đóng": Tài Xỉu, Xì Dách, Cao Thấp, Xóc Đĩa, Poker, Rương, Thả Bi, Hai Nhịp, Bánh Xe, Baccarat, Mẻ Lưới.
 10. Hình còn yếu: `slcuoi` rối ở 64 px, `slbanh` và `slbuoi` viền gãy góc; mũ, cuốc ở ô Leo Tháp; chữ "Lộc" ở ô Vòng Quay tối.
 11. Marketing mô phỏng (DEV): chiến dịch, kênh, ngân sách, chi phí mỗi người mới. Không giúp người chơi trực tiếp nên xếp cuối.
 - Hình rồng, phượng ở bảng quảng cáo (1,7 MB): nén lại thì xấu đi rõ, giữ nguyên. Muốn nhẹ hơn thì xuất lại từ `assets/generated/nguon/linhthu*.py`.

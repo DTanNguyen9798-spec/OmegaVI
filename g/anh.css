@@ -87,3 +87,12 @@ body:has(dialog[open])>:not(dialog),body:has(dialog[open])>:not(dialog) *,body:h
 .banner .sl:not(.sks)>.tile3d{inset:0;left:0;width:100%;-webkit-mask:none;mask:none}
 .banner .sl:not(.sks)>.tile3d .anh:before{display:none}
 @media(max-width:560px){.banner{height:176px}.banner .sl:not(.sks){padding-right:44%}.banner .sl:not(.sks)>strong{font-size:19px}}
+
+/* Hop "tam dong": hinh o sanh cua tro, dung yen, vien vang manh */
+.o-dong{position:relative;width:min(240px,62vw,42dvh);aspect-ratio:1;margin:12px auto;border-radius:18px;overflow:hidden;border:2px solid #e9b04a;box-shadow:0 10px 26px #000a,0 0 0 1px #3a1a06}
+.o-dong svg{width:100%;height:100%}
+.o-dong .anh,.o-dong .anh img{animation:none}
+.o-dong .vien,.o-dong .loe,.o-dong .anh:before{display:none}
+#body:has(>.o-dong){display:block!important;min-height:0!important}
+#body:has(>.o-dong)>h2{display:block!important;margin-inline:46px}
+.o-dong img:is([src*="caothap/lop/o_cao"],[src*="caothap/lop/o_thap"]){display:none} /* hai bien Cao, Thap bi cat chu o khung vuong */
