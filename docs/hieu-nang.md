@@ -63,6 +63,9 @@ Báo cáo không nhanh hơn: mở luồng tốn thêm một chút, và luồng p
 - Một lần chạy quá 60 giây thì báo lỗi và dừng luồng. Câu SQL đang chạy phải xong thì luồng mới dừng hẳn; trong lúc đó chưa mở luồng khác. Quá 8 báo cáo khác nhau đang chờ thì từ chối.
 - Còn tính ở luồng chính trong hai trường hợp: cơ sở dữ liệu trong bộ nhớ, và `phat/bc` khi có ví vừa bị sửa ngoài giao dịch mà sổ cái chưa kịp ghi (hiếm, giao dịch kế tiếp là hết), để vẫn báo được phần lệch.
 
+## Trang tỉ lệ trả công khai (chỉ DEV, 24/12/2026)
+`minhbach.js` tính ở luồng phụ và giữ kết quả 5 phút. Để đọc nhanh, nó tạo hai chỉ mục trên `choi_van` (`choi_van_mb`, `choi_van_ep`). Lần mở máy đầu tiên với cơ sở dữ liệu chưa có hai chỉ mục này mất thêm khoảng 4 giây với 400 nghìn ván (người review đo); máy chủ chưa nhận khách trong lúc đó. Chỉ tốn một lần, các lần mở sau không tạo lại.
+
 ## Còn chậm, chưa sửa (2000 người, DEV)
 Các đường quản trị này cộng gộp cả lịch sử, chỉ chạy khi quản trị mở trang, nhưng vẫn chặn mọi người trong lúc chạy:
 - `/api/admin/socai` (đối chiếu 400 nghìn dòng sổ cái): 2 s, đã chạy ở luồng phụ (`socai.js`) nên không chặn người chơi.

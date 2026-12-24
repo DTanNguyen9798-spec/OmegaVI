@@ -1,20 +1,20 @@
 // Trang minh bach cho nguoi choi (chi DEV, dev.js THEM): moi tro co ti le tra dang cong bo, ti le do duoc, so van, sai so 95% va lich su doi ti le.
-// CHI TRA SO GOP: khong ten quan tri, ly do, gio doi (chi ngay), ma hay so chip cua nguoi choi. Duoi VAN_IT van hoac NGUOI_IT nguoi thi khong dua so nao;
+// CHI TRA SO GOP: khong ten quan tri, ly do, gio doi (chi ngay), ma hay so chip cua nguoi choi. Duoi VAN_IT van, duoi NGUOI_IT nguoi, hay mot nguoi chiem qua nua thi khong dua so nao;
 // so van lam tron xuong tram, ti le do 0,1% de khong tru hai lan xem ra duoc mot van cua ai.
 // Do tu tung van that o may chu (choi_van, lv_cuoc giu 30 ngay), khong tu tro_ngay: so ngay chi co tong nen khong tinh duoc phuong sai.
 // Tinh o luong phu, ket noi chi doc, giu ket qua vai phut: goi don dap cung chi doc co so du lieu mot lan.
 const { Worker, isMainThread, workerData, parentPort } = require('node:worker_threads');
 const NGAY = 864e5, CUA_SO = 28; // ngay; ngan hon 30 ngay luu de khong dinh van da bi don mat mot phan
-const VAN_IT = 1000, NGUOI_IT = 3, HIEU_IT = 100; // HIEU_IT: so van quy doi theo muc cuoc, thap hon thi vai van cuoc lon quyet dinh ca con so
+const VAN_IT = 1000, NGUOI_IT = 3, PHAN_MAX = .5, HIEU_IT = 100; // HIEU_IT: so van quy doi theo muc cuoc, thap hon thi vai van cuoc lon quyet dinh ca con so. PHAN_MAX: phan lon nhat cua mot nguoi trong tong cuoc va trong so van, qua thi ti le do gan nhu la cua rieng nguoi do
 const GIU = 5 * 60000, CU_NHAT = 30 * 60000, NGHI_LOI = 30000, HAN = 60000, DONG_SU = 30;
 const TEP = Object.fromEntries(['minhbach.html', 'minhbach-web.js'].map(f => ['/' + f, f]));
 
 // Ti le tra = tong tra / tong dat. Moi quan sat (d, t) la mot van doc lap; phuong sai tinh tu chenh lech that t - R.d cua tung van (uoc luong ti so).
-// x: n, d = tong d, t = tong t, dd = tong d^2, tt = tong t^2, dt = tong d.t. sai = null: khong tinh duoc
+// x: n, d = tong d, t = tong t, dd = tong d^2, tt = tong t^2, dt = tong d.t. sai = null: khong tinh duoc; tiLe = null: khong du van de noi gi
 function uocLuong({ n, d, t, dd, tt, dt }) {
-  if (!(n > 1) || !(d > 0)) return { tiLe: null, sai: null };
+  if (!(n > 1) || !(d > 0) || d * d / dd < HIEU_IT) return { tiLe: null, sai: null };
   const R = t / d, du = tt - 2 * R * dt + R * R * dd;
-  if (d * d / dd < HIEU_IT || !(du > 1e-9 * (tt + dd))) return { tiLe: R, sai: null }; // moi van tra y het nhau thi mau khong noi gi ve sai so
+  if (!(du > 1e-9 * (tt + dd))) return { tiLe: R, sai: null }; // moi van tra y het nhau thi mau khong noi gi ve sai so
   return { tiLe: R, sai: 1.96 * Math.sqrt(du * n / (n - 1)) / d };
 }
 
@@ -25,20 +25,21 @@ const EP = `instr(cb, '"ep":true') > 0`, CHI_MUC = `CREATE INDEX IF NOT EXISTS c
 function doVan(q, moc, banThem) {
   const AI = "pid IN (SELECT id FROM players WHERE loai = 'nguoi' AND id NOT IN (SELECT pid FROM dev_tk) AND id NOT IN (SELECT pid FROM dev_xoa))", M = 'm(tro, luc) AS (SELECT key, value FROM json_each(?))';
   const TONG = 'COUNT(*) n, TOTAL(d) d, TOTAL(t) t, TOTAL(1.0 * d * d) dd, TOTAL(1.0 * t * t) tt, TOTAL(1.0 * d * t) dt', ds = JSON.stringify(moc), ra = {};
-  const cua = tro => ra[tro] ||= { n: 0, d: 0, t: 0, dd: 0, tt: 0, dt: 0, ai: new Set() };
+  const cua = tro => ra[tro] ||= { n: 0, d: 0, t: 0, dd: 0, tt: 0, dt: 0, ai: new Map() }; // ai: pid -> [chip dat, so van co dat]
   const cong = (tro, x) => { const o = cua(tro); for (const k of ['n', 'd', 't', 'dd', 'tt', 'dt']) o[k] += x[k]; return o; };
+  const gop = (o, x) => { const a = o.ai.get(x.pid) || [0, 0]; o.ai.set(x.pid, [a[0] + x.d, a[1] + x.n]); };
   // Van nhieu buoc va me ca gom moi dong cung ma van. Bo van con do, va ca van neu co buoc nao bi ep (kich ban, sap bai, quan tri danh thay)
   for (const x of q(`WITH ${M}, dang AS (SELECT json_extract(g, '$.van') van FROM choi_do WHERE json_extract(g, '$.van') IS NOT NULL),
       e AS (SELECT van FROM choi_van INDEXED BY choi_van_ep WHERE ${EP}),
       v AS (SELECT tro, pid, MIN(luc) luc, SUM(dat) d, SUM(tra) t, MAX(kb IS NOT NULL) ep FROM choi_van INDEXED BY choi_van_mb WHERE van IS NOT NULL AND van NOT IN (SELECT van FROM dang) AND van NOT IN (SELECT van FROM e WHERE van IS NOT NULL) AND ${AI} GROUP BY pid, van)
-    SELECT v.tro, v.pid, ${TONG} FROM v JOIN m ON m.tro = v.tro WHERE v.luc >= m.luc AND v.ep = 0 AND v.d > 0 GROUP BY v.tro, v.pid`).all(ds)) cong(x.tro, x).ai.add(x.pid);
+    SELECT v.tro, v.pid, ${TONG} FROM v JOIN m ON m.tro = v.tro WHERE v.luc >= m.luc AND v.ep = 0 AND v.d > 0 GROUP BY v.tro, v.pid`).all(ds)) gop(cong(x.tro, x), x);
   // Casino Live: ca ban chung mot ket qua nen mot van cua ban la MOT quan sat, khong phai moi nguoi mot quan sat
   const coLive = q("SELECT 1 FROM sqlite_master WHERE name = 'lv_cuoc'").get(), ban = JSON.stringify(banThem);
   const LIVE = `${M}, b(ban, tro) AS (SELECT key, value FROM json_each(?)), c AS (SELECT COALESCE(b.tro, l.ban) tro, l.ban, l.van, l.pid, l.dat, l.tra FROM lv_cuoc l LEFT JOIN b ON b.ban = l.ban WHERE l.tra IS NOT NULL AND l.hoan = 0 AND l.${AI}),
     h AS (SELECT c.* FROM c JOIN m ON m.tro = c.tro WHERE c.van >= m.luc)`;
   if (coLive) {
     for (const x of q(`WITH ${LIVE}, v AS (SELECT tro, SUM(dat) d, SUM(tra) t FROM h GROUP BY tro, ban, van) SELECT tro, ${TONG} FROM v GROUP BY tro`).all(ds, ban)) cong(x.tro, x);
-    for (const x of q(`WITH ${LIVE} SELECT DISTINCT tro, pid FROM h`).all(ds, ban)) cua(x.tro).ai.add(x.pid);
+    for (const x of q(`WITH ${LIVE} SELECT tro, pid, COUNT(*) n, TOTAL(dat) d FROM h GROUP BY tro, pid`).all(ds, ban)) gop(cua(x.tro), x);
   }
   return ra;
 }
@@ -46,8 +47,10 @@ function doVan(q, moc, banThem) {
 const phanTram = v => Math.round(v * 1e4) / 100, motLe = v => Math.round(v * 1e3) / 10, ngayCua = t => new Date(t).toLocaleDateString('sv');
 function gonDo(x, tu) {
   if (!x || x.n < VAN_IT) return { thieu: 'van' };
-  if (x.ai.size < NGUOI_IT) return { thieu: 'nguoi' };
-  const { tiLe, sai } = uocLuong(x), o = { van: Math.floor(x.n / 100) * 100, tu: ngayCua(tu), tiLe: motLe(tiLe) };
+  const { tiLe, sai } = uocLuong(x); if (tiLe === null) return { thieu: 'van' };
+  const ai = [...x.ai.values()]; // mau so la tong cac phan nguoi: o Casino Live nhieu nguoi chung mot van
+  if (ai.length < NGUOI_IT || [0, 1].some(k => ai.reduce((m, a) => Math.max(m, a[k]), 0) > PHAN_MAX * ai.reduce((s, a) => s + a[k], 0))) return { thieu: 'nguoi' };
+  const o = { van: Math.floor(x.n / 100) * 100, tu: ngayCua(tu), tiLe: motLe(tiLe) };
   return sai === null ? o : { ...o, khoang: [Math.max(0, Math.floor((tiLe - sai) * 1e3) / 10), Math.ceil((tiLe + sai) * 1e3) / 10] }; // lam tron ra ngoai
 }
 
@@ -106,8 +109,10 @@ function gan({ store, Err, pub, cfg }, { giu = GIU, han = HAN } = {}) {
     const now = Date.now(), cu = nho?.khoa === khoaCua(cfg()) && now - nho.luc < CU_NHAT ? nho : null; // vua doi ti le thi khong dua so cu
     if (cu && now - cu.luc < giu) return gui(cu);
     if (!dang && now - loiLuc < NGHI_LOI) { if (cu) return gui(cu); throw ban(); }
-    const hua = chay(); if (cu) { hua.catch(() => {}); return gui(cu); } // qua han mot chut: dua so cu ngay, tinh lai phia sau
-    return gui(await hua);
+    if (cu) { chay().catch(() => {}); return gui(cu); } // qua han mot chut: dua so cu ngay, tinh lai phia sau
+    // Ti le doi trong luc dang tinh thi anh chup do da cu: tinh lai, nhieu nhat hai lan
+    for (let i = 0; i < 3 && !dong; i++) { const kq = await chay(); if (!dong && kq.khoa === khoaCua(cfg())) return gui(kq); }
+    throw ban();
   }
   return {
     routes: { 'GET /api/minhbach': pub(0, xem) },

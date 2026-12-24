@@ -1,7 +1,7 @@
 // Trang minh bach (minhbach.js, chi DEV): so gop dung, sai so theo phuong sai that, khong lo du lieu, co bo nho dem, LIVE khong co
 const test = require('node:test'), assert = require('node:assert'), fs = require('node:fs'), os = require('node:os'), path = require('node:path'), wt = require('node:worker_threads'), crypto = require('node:crypto');
 const TEP = path.join(__dirname, '..', 'minhbach.js'), dem = { mo: 0 }, Goc = wt.Worker;
-wt.Worker = class extends Goc { constructor(f, o) { super(f, o); if (f === TEP) dem.mo++; } };
+wt.Worker = class extends Goc { constructor(f, o) { super(f, o); if (f === TEP) { dem.mo++; this.once('message', () => dem.khiXong?.()); } } };
 const { create, setAdmin, blank } = require('../server.js'), { taoDev } = require('../dev.js'), { gan, uocLuong } = require('../minhbach.js');
 class Err extends Error { constructor(status, m) { super(m); this.status = status; } }
 const NGAY = 864e5, MK = 'mat-khau-thu-1';
@@ -27,7 +27,7 @@ test('sai số: bằng công thức phương sai của ước lượng tỉ số
   for (let k = 0; k < 2000; k++) { const x = uocLuong(gop(Array.from({ length: 1000 }, () => { const d = [10, 50, 100, 500][Math.floor(rnd() * 4)]; return [d, rnd() < .475 ? 2 * d : 0]; }))); trung += Math.abs(x.tiLe - .95) <= x.sai; }
   assert.ok(trung > 1860 && trung < 1940, `phủ ${trung / 20}%`);
   assert.equal(uocLuong(gop(Array.from({ length: 2000 }, () => [100, 95]))).sai, null, 'ván nào cũng trả y nhau');
-  assert.equal(uocLuong(gop([...deu, [1e9, 0]])).sai, null, 'một ván cược lớn quyết định cả con số');
+  assert.deepEqual(uocLuong(gop([...deu, [1e9, 0]])), { tiLe: null, sai: null }, 'một ván cược lớn quyết định cả con số');
   assert.equal(uocLuong(gop([])).tiLe, null);
 });
 
@@ -60,6 +60,33 @@ test('chỉ tính ván thật của người thật; đủ ván mới hiện s�
   // Tro khong chinh duoc noi dung nhu vay, dung bang KHONG_CHINH cua quan tri
   assert.deepEqual(j.tro.filter(g => !g.chinh).map(g => g.id).sort(), [...require('../quantri.js').KHONG_CHINH].sort()); assert.ok(j.tro.filter(g => !g.chinh).every(g => !g.muc && !g.cua));
   assert.deepEqual(x.taixiu.muc, [97.22, 97.22]); assert.deepEqual(x.baccarat.muc, [95.16, 98.94]);
+});
+
+test('không lộ kết quả của một người: ván cược lớn át cả mẫu, hoặc một người chiếm quá nửa số ván hay tiền cược', async t => {
+  const { q, tx, goi, nguoi, dong } = await mo(t);
+  const live = (ban, i, pid, dat) => q("INSERT INTO lv_cuoc(van, ban, pid, cua, dat, tra) VALUES(?, ?, ?, '{}', ?, ?)").run(Date.now() - NGAY + i, ban, pid, dat, i % 2 ? 2 * dat : 0);
+  tx(() => {
+    for (let i = 1; i <= 5; i++) nguoi(i);
+    for (let i = 0; i < 1200; i++) dong(1 + i % 4, 'taixiu', 10, i % 2 ? 19 : 0); dong(5, 'taixiu', 1e7, 1.94e7);
+    for (let i = 0; i < 1500; i++) dong(1, 'baucua', 100, i % 3 ? 0 : 200); dong(2, 'baucua', 10, 0); dong(3, 'baucua', 10, 0);
+    for (let i = 0; i < 1200; i++) dong(i % 10 < 4 ? 1 : 2 + i % 4, 'xocdia', i % 10 < 4 ? 1000 : 100, i % 2 ? 190 : 0); // it van hon nua nhung qua nua tien
+    for (let i = 0; i < 1200; i++) dong(i % 10 < 6 ? 1 : 2 + i % 4, 'poker', i % 10 < 6 ? 10 : 100, i % 2 ? 19 : 0); // it tien nhung qua nua so van
+    for (let i = 0; i < 1200; i++) dong(1 + i % 4, 'keno', 100, i % 2 ? 190 : 0); // chia deu: van hien
+    for (let i = 0; i < 1200; i++) { live('roulette', i, 1, 1000); live('roulette', i, 2, 10); live('roulette', i, 3, 10); for (const pid of [1, 2, 3]) live('sicbo', i, pid, 100); }
+  });
+  const x = Object.fromEntries((await goi('api/minhbach')).j.tro.map(g => [g.id, g.do]));
+  assert.deepEqual(x.taixiu, { thieu: 'van' }); for (const id of ['baucua', 'xocdia', 'poker', 'roulette']) assert.deepEqual(x[id], { thieu: 'nguoi' }, id);
+  assert.equal(x.keno.tiLe, 95); assert.equal(x.sicbo.tiLe, 100); assert.equal(x.sicbo.van, 1200);
+});
+
+test('đổi tỉ lệ trong lúc đang tính: người hỏi nhận mức mới; đổi mãi thì tính lại tối đa hai lần rồi 503', async t => {
+  const { app, q } = await mo(t), cfg = () => JSON.parse(q('SELECT json FROM config').get().json), dat = m => { const c = cfg(); c.tile = { taixiu: m }; q('UPDATE config SET json = ?').run(JSON.stringify(c)); };
+  t.after(() => { dem.khiXong = null; });
+  const g = gan({ store: app, Err, pub: (_, fn) => fn, cfg }), xem = g.routes['GET /api/minhbach'], muc = r => r.tro.find(x => x.id === 'taixiu').muc[0];
+  dat(95); let n0 = dem.mo; dem.khiXong = () => { dem.khiXong = null; dat(90); };
+  const [a, b] = await Promise.all([xem(), xem()]); assert.ok(Math.abs(muc(a) - 90) < 1 && Math.abs(muc(b) - 90) < 1, `${muc(a)} ${muc(b)}`); assert.equal(dem.mo - n0, 2);
+  let m = 90; dem.khiXong = () => dat(m = m === 90 ? 91 : m + 1); dat(89); n0 = dem.mo; await assert.rejects(async () => xem(), { status: 503 }); assert.equal(dem.mo - n0, 3);
+  dem.khiXong = null; assert.ok(Math.abs(muc(await xem()) - m) < 1); g.dong();
 });
 
 test('lịch sử đổi tỉ lệ: ngày, cũ, mới; không có tên quản trị, lý do, giờ; đổi xong thì đo lại từ đầu và không đưa số cũ', async t => {
