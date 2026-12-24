@@ -48,7 +48,7 @@
     q.length = 0; console.error('Kịch bản không khớp với trò', id); return goc.rnd(n);
   };
   deck = () => { const b = van?.bai; if (!b) return goc.deck(); van.bai = null; return b; };
-  tlNew = (bet, lead, cards) => goc.tlNew(bet, van ? van.truoc ?? lead : lead, cards);
+  tlNew = (bet, lead, cards) => { const g = goc.tlNew(bet, van ? van.truoc ?? lead : lead, cards); if (van?.cap) g.cap = van.cap; return g; };
   pmDeal = (bet, first, d) => goc.pmDeal(bet, van?.truoc ?? first, d);
   // Van nhieu buoc: ghi phan con lai cua kich ban vao van dang do, tai lai trang van dung
   save = () => {

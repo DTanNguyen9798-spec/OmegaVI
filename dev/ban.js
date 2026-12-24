@@ -67,7 +67,7 @@
     const g = tlState(), tro = tlKieu.khoa;
     if (!g || g.done || g.turn === 0 || !tuDanh(tro, g.turn)) return goc.tlRun(them);
     clearTimeout(tlT);
-    tlT = hen(`${tro}|${maTl(g)}`, () => { if ($('dlg').open && tlState() === g && !g.done) tlAct(g.turn, tlBot(tlView(g, g.turn))); });
+    tlT = hen(`${tro}|${maTl(g)}`, () => { if ($('dlg').open && tlState() === g && !g.done) tlAct(g.turn, tlMayDi(g, g.turn)); });
   };
   function mayPhom(g) { const act = pmBotStep(g); window.sfx?.(act.type === 'out' ? act.lay ? 'meld' : 'place' : act.type, act.p); pmAfter(act); }
   pmDraw = fx => {

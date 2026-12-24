@@ -70,13 +70,19 @@ function bnRound(id) {
   const bets = bnBets[id], bet = bnTotal(bets);
   if (!bet || !pay(bet)) return null;
   bnBets[id] = {};
-  const d = BN_DRAW[id](), back = d.back(bets), m = bnMem(id);
-  const cau = [...(m.cau || m.hist), d.code];
-  m.hist = [...m.hist, d.code].slice(-10); m.last = bets;
-  m.cau = cau.length > BN_COT * 6 ? cau.slice(6) : cau; // bang cau day thi bo cot cu nhat
+  const d = BN_DRAW[id](), back = d.back(bets);
+  bnGhi(id, bets, d.code);
   settle(id, bet, back);
   return { res: d.res, bets, bet, back, net: back - bet };
 }
+
+function bnGhi(id, bets, code) {
+  const m = bnMem(id), cau = [...(m.cau || m.hist), code];
+  m.hist = [...m.hist, code].slice(-10); m.last = bets;
+  m.cau = cau.length > BN_COT * 6 ? cau.slice(6) : cau; // bang cau day thi bo cot cu nhat
+}
+// Dien lai mot van da chot cua tung tro, do bnBind gan. Dung chung voi van do may chu rut (dev/choi.js)
+const bnDien = {};
 
 const bnShort = v => v < 1000 ? v : `${String(Math.round(v / 100) / 10).replace('.', ',')}k`;
 // Chip chong tren cua: cang nhieu cang cao
@@ -88,7 +94,7 @@ function bnHist(id, look) {
   return `<div class="bn-hist" aria-label="Lịch sử 10 ván, mới nhất bên phải"><div class="bn-beads">${h.map(x => `<i style="--k:${look.kinds.find(k => k[0] === look.kind(x))[2]}">${look.label(x)}</i>`).join('')}</div>
     <div class="bn-stat"><div class="bn-meter">${kinds.map(([, c, n]) => n ? `<s style="flex:${n};background:${c}"></s>` : '').join('')}</div><small>${kinds.map(([name, , n]) => `${name} ${n}`).join(' · ')}</small></div></div>`;
 }
-const bnDock = (id, verb, total) => `<div class="bn-dock">${chipsRow()}<div class="acts"><button class="go" id="bnGo" ${total ? '' : 'disabled'}>${verb} (${fmt(total)})</button><button class="go alt" id="bnClear" ${total ? '' : 'disabled'}>Xóa đặt</button><button class="go alt" id="bnAgain" ${bnMem(id).last ? '' : 'disabled'}>Đặt lại</button></div></div>`;
+const bnDock = (id, verb, total) => `<div class="bn-dock">${chipsSanh(id)}<div class="acts"><button class="go" id="bnGo" ${total ? '' : 'disabled'}>${verb} (${fmt(total)})</button><button class="go alt" id="bnClear" ${total ? '' : 'disabled'}>Xóa đặt</button><button class="go alt" id="bnAgain" ${bnMem(id).last ? '' : 'disabled'}>Đặt lại</button></div></div>`;
 // Gan su kien chung. ms(ket qua): thoi gian dien; text(ket qua): cau bao
 function bnBind(id, view, render, ms, kind, text) {
   const bets = bnBets[id], idle = { res: view.res, look: view.look };
@@ -106,14 +112,17 @@ function bnBind(id, view, render, ms, kind, text) {
     if (bnTotal(last) > w.chip) return render({ ...idle, msg: need });
     bnBets[id] = { ...last }; render({ ...idle, msg: 'Đã đặt lại như ván trước' });
   };
-  $('bnGo').onclick = () => {
-    const r = bnRound(id);
-    if (!r) return render({ ...idle, msg: need });
+  const dien = bnDien[id] = r => {
     render({ res: r.res, shown: r.bets, msg: `${text(r.res)}. ${outcome(r.net)}`, look: Math.floor(Math.random() * 360) });
     $('dlg').scrollTop = 0;
     const lau = ms(r.res);
     reveal(lau.ms || lau, kind, r.net, r.bet);
     if (lau.ms) bnMoBai(lau, r);
+  };
+  $('bnGo').onclick = () => {
+    const r = bnRound(id);
+    if (!r) return render({ ...idle, msg: need });
+    dien(r);
   };
 }
 

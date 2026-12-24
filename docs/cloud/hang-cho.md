@@ -85,10 +85,11 @@ Máy rút thử cách chia các lá còn ẩn rồi chơi tới hết ván (240 
 | Luôn chặn (bộ to nhất) | chưa đo | 56,1% ±5,9 | chưa đo | 90,6% ±1,8 |
 | Giữ bài | chưa đo | 82,7% ±6,9 | chưa đo | 79,7% ±2,2 |
 | Đếm bài (luật đơn giản) | 68,8% ±1,4 | 58,9% ±6,0 | 98,8% ±0,4 | 94,9% ±1,8 |
-| Mô phỏng (cùng cách máy mới) | 105,2% ±2,6 | đang đo | 102,7% ±0,8 | 99,8% ±0,7 |
+| Mô phỏng (cùng cách máy mới) | 105,2% ±2,6 | chưa đo xong | 102,7% ±0,8 | 99,8% ±0,7 |
 | Mô phỏng, biết đúng cách máy cũ đánh | 117,8% ±12 | không áp dụng | 114,1% ±4,1 | không áp dụng |
 
-- Cỡ mẫu: máy cũ 40.000 ván (mô phỏng 16.000, biết đúng cách máy 800); máy mới các cách đơn giản 2.000 ván, mô phỏng Đếm Lá 20.000 ván; Tiến Lên mô phỏng đang chạy.
+- Cỡ mẫu: máy cũ 40.000 ván (mô phỏng 16.000, biết đúng cách máy 800); máy mới các cách đơn giản 2.000 ván, mô phỏng Đếm Lá 20.000 ván; Tiến Lên mô phỏng với máy mới phải dừng giữa chừng nên chưa có số.
 - Chưa đo: người mô phỏng biết đúng cách máy MỚI đánh (quá chậm để chạy). Người như vậy có thể ăn cao hơn dòng "Mô phỏng", nên chưa kết luận là dưới 100%.
 - Thời gian máy nghĩ (Node trên máy chủ cloud, một nước): trung bình khoảng 15ms, 95% dưới 50-60ms, chậm nhất khoảng 230ms. Điện thoại ước chậm hơn 3-5 lần; chưa đo trên điện thoại thật.
 - Máy chơi hộ tài khoản máy (`maychoi.js`) dùng cùng mã nhưng chỉ thử 24 ván mỗi nước cho nhẹ. Nút Gợi ý vẫn dùng cách đánh đơn giản.
+- Bàn bài do máy chủ DEV giữ (`choi.js`) cũng dùng máy mới. Kịch bản DEV "Chặt heo" đặt `cap: 1` (máy đánh cách đơn giản) để máy còn đánh đúng bài đã sắp.

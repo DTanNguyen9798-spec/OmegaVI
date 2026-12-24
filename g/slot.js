@@ -221,8 +221,13 @@ async function slSpin() {
   const id = slId, g = SL_GAME[id], bet = stake;
   slLuot = false;
   if (!pay(bet)) { slAuto = 0; slControls(); return slMsg(need); }
-  const res = g.round(bet), net = res.total - bet, tok = ++slTok;
+  const res = g.round(bet), tok = ++slTok;
   settle(id, bet, res.total);
+  return slDienVan(id, res, bet, tok);
+}
+// Dien mot van da chot: dung chung voi van do may chu rut (dev/choi.js)
+async function slDienVan(id, res, bet, tok) {
+  const net = res.total - bet;
   slTimers = [];
   slLast[id] = (res.spins || res.steps).at(-1).grid;
   slBusy = true;
