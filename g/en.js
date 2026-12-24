@@ -1811,6 +1811,32 @@ Chính sách riêng tư|Privacy policy
 Đã dừng: ván không đặt được.|Stopped: the bet was not accepted.
 Mất kết nối|Connection lost
 Cam kết vừa đổi. Đặt lại.|The commitment just changed. Place your bet again.
+Dữ liệu gửi lên quá lớn|The data sent is too large
+Sai tên máy chủ|Wrong server name
+Không hỗ trợ|Not supported
+Yêu cầu không đến từ trang này|The request did not come from this page
+Cần gửi JSON|JSON is required
+Mật khẩu từ # đến # ký tự.|Passwords are # to # characters.
+Tên này dễ nhầm với nhân viên của trang.|This name could be mistaken for site staff.
+Chọn tên khác.|Pick another name.
+Mật khẩu này quá dễ đoán.|This password is too easy to guess.
+Chọn câu dài hơn.|Choose a longer phrase.
+Mật khẩu hiện tại không đúng.|The current password is wrong.
+Mật khẩu mới phải khác mật khẩu cũ.|The new password must differ from the old one.
+Tài khoản vừa thay đổi, thử lại.|The account just changed, try again.
+Bản lưu sai|Invalid save data
+Bản lưu sai ở mục @|Invalid save data in field @
+Cần ít nhất # điểm|At least # points are needed
+Không có món này|No such item
+Khóa này đã dùng cho món khác.|This request key was already used for another item.
+Món này đang tạm dừng.|This item is paused.
+Bạn đã có món này rồi.|You already own this item.
+Món này đã phát hết mức.|This item has been fully given out.
+Bạn còn chip ở bàn Casino Live.|You still have chips at a Casino Live table.
+Mang chip về ví rồi xóa.|Move the chips back to your wallet, then delete.
+Ván đang dở vẫn chơi nốt được.|A round in progress can still be finished.
+Quá nhiều hạt trong một ván.|Too many seeds in one round.
+Đợi ván sau.|Wait for the next round.
 `;
 const NGU_DS = [['vi', 'Tiếng Việt'], ['en', 'English'], ['zhcn', '简体中文', 'zh-Hans'], ['zhtw', '繁體中文', 'zh-Hant'], ['hi', 'हिन्दी'], ['es', 'Español'], ['fr', 'Français'], ['ar', 'العربية'], ['bn', 'বাংলা'], ['pt', 'Português'],
   ['ru', 'Русский'], ['id', 'Bahasa Indonesia'], ['ja', '日本語'], ['de', 'Deutsch'], ['ko', '한국어'], ['th', 'ไทย'], ['nl', 'Nederlands'], ['pap', 'Papiamentu']];
@@ -1829,6 +1855,8 @@ const EN_MAU = [
   [/^(Rồng|Hổ) ([AJQK])$/, (_, a, b) => `${enDich(a)} ${b}`],
   [/^Yêu thích (.+)$/, (_, a) => `Favorite ${enDich(a)}`],
   [/^Đến (\d\d)-(\d\d)-(\d{4})$/, (_, d, m, y) => `Until ${y}-${m}-${d}`],
+  [/^Bản lưu sai ở mục (\S+)$/, (_, a) => `Invalid save data in field ${a}`],
+  [/^Không thấy người chơi (.+)\.$/, (_, a) => `Player ${a} not found.`],
   [/^Chào (.+)$/, (_, a) => `Hello ${a}`],
   [/^Đăng ký (.+) giá ([\d.]+) chip\?$/, (_, g, n) => `Sign up for ${enDich(g)} at ${enSo(n)} chips?`],
   [/^Đã đăng ký (.+?)\.$/, (_, g) => `Signed up for ${enDich(g)}.`],

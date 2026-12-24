@@ -25,7 +25,7 @@
       for (let k = 0; x === null; k++) x = T.chon(new Uint8Array(await crypto.subtle.sign('HMAC', khoa, ma(T.thu(v.hatKhach, i, k)))), n);
       if (x !== so) sai++;
     }
-    const thieu = !!v.hatCuaBan && !v.hatKhach.split('.').includes(v.hatCuaBan); // Casino Live: hat cua minh phai nam trong hat cua ban
+    const thieu = !!v.hatCuaBan && !v.hatCuaBan.split('.').every(h => v.hatKhach.split('.').includes(h)); // Casino Live: moi hat cua minh phai nam trong hat cua ban
     return { camKetKhop, sai, thieu };
   }
   // Bo bai xao (xi dach, Poker, Tien Len...) dung lai tu 51 so dau, cung cach voi may chu
@@ -83,7 +83,7 @@
     }
   }
 
-  const nhan = t => tao('div', ...NHAN[t]);
+  const nhan = (t, live) => live && t === 'kiem_duoc' ? tao('div', 'Đã mở hạt: kiểm được một phần', 'ok') : tao('div', ...NHAN[t]);
   async function chiTiet(van, o) {
     const b = await api('GET', 'bienlai/mot?van=' + encodeURIComponent(van)), c = b.congBang, them = (chu, lop) => o.append(tao('div', chu, lop)), dau = n => (n >= 0 ? '+' : '') + vi(n);
     o.textContent = '';
@@ -120,6 +120,7 @@
       ra.append(tao('div', r.camKetKhop ? 'Hạt đúng với cam kết ghi trong biên lai.' : 'HẠT KHÔNG ĐÚNG VỚI CAM KẾT GHI TRONG BIÊN LAI.', r.camKetKhop ? 'ok' : 'ep'),
         tao('div', r.sai ? `${r.sai} số KHÔNG khớp.` : c.cat ? `${c.rut.length} số ngẫu nhiên tính lại đều khớp (mẻ dài, chỉ ghi phần đầu).` : `${c.rut.length} số ngẫu nhiên tính lại đều khớp.`, r.sai ? 'ep' : 'ok'));
       if (c.hatCuaBan) ra.append(tao('div', r.thieu ? 'HẠT CỦA BẠN KHÔNG CÓ TRONG HẠT CỦA VÁN.' : 'Hạt của bạn có trong hạt của ván. Hạt của người khác bạn không kiểm được.', r.thieu ? 'ep' : 'ok'));
+      if (b.live) ra.append(tao('div', 'Máy chủ biết trước hạt bí mật, nên có thể tự thêm hạt trước khi khóa cược, hoặc ngắt ván rồi hoàn chip, để chọn kết quả. Phần kiểm lại không loại trừ được việc đó.', 'mo'));
       veTinhLai(ra, tl, !r.camKetKhop || r.sai > 0 || r.thieu);
       if (dc === 'khac') ra.append(tao('div', ...DOI.khac));
       ra.append(ma2('Các số theo thứ tự rút (số trong khoảng 0 tới n−1)', c.rut.map(([n, so]) => `${so}/${n}`).join('  ')));
@@ -134,7 +135,7 @@
     for (const v of ds) {
       const li = tao('li'), o = tao('div'), nut = tao('button', 'Xem biên lai');
       nut.onclick = () => chiTiet(v.van, o).catch(loi);
-      li.append(tho('div', `${v.live ? 'Casino Live · ' : ''}${v.tro} · ${gio(v.luc)}`), tao('div', v.trangThai === 'dang_choi' ? `Đặt ${vi(v.dat)}.` : v.lai >= 0 ? `Đặt ${vi(v.dat)}, lãi ${vi(v.lai)}.` : `Đặt ${vi(v.dat)}, lỗ ${vi(-v.lai)}.`), nhan(v.trangThai), nut, o);
+      li.append(tho('div', `${v.live ? 'Casino Live · ' : ''}${v.tro} · ${gio(v.luc)}`), tao('div', v.trangThai === 'dang_choi' ? `Đặt ${vi(v.dat)}.` : v.lai >= 0 ? `Đặt ${vi(v.dat)}, lãi ${vi(v.lai)}.` : `Đặt ${vi(v.dat)}, lỗ ${vi(-v.lai)}.`), nhan(v.trangThai, v.live), nut, o);
       $('ds').append(li);
       moc = v.luc;
     }

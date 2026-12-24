@@ -8,7 +8,7 @@
   function doiChieu(luu, b) {
     const c = b.congBang;
     if (c.trangThai === 'ep' || c.trangThai === 'hoan') return null;
-    return !luu ? 'khong_luu' : c.camKet === luu.c && (b.live ? c.hatCuaBan : c.hatKhach) === luu.h ? 'khop' : 'khac';
+    return !luu ? 'khong_luu' : c.camKet === luu.c && (b.live ? (c.hatCuaBan ?? '').split('.').includes(luu.h) : c.hatKhach === luu.h) ? 'khop' : 'khac';
   }
   const api = { thu, chon, doiChieu };
   if (typeof module !== 'undefined') module.exports = api; else G.congBangTinh = api;

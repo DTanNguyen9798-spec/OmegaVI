@@ -2300,4 +2300,45 @@ Tuần bắt đầu thứ Hai, tháng tính theo lịch, theo giờ máy chủ.|
 Số thua là chip đã đặt trừ chip các ván trả lại, tính vào ngày mở ván.|हानि = लगाई गई चिप घटा दौरों से लौटी चिप, दौर शुरू होने वाले दिन में गिनी जाती है।
 Cam kết vừa đổi. Đặt lại.|प्रतिबद्धता अभी बदली है। फिर से दाँव लगाएँ।
 Mất kết nối|कनेक्शन टूट गया
+Dữ liệu gửi lên quá lớn|भेजा गया डेटा बहुत बड़ा है
+Sai tên máy chủ|सर्वर का नाम गलत है
+Không hỗ trợ|समर्थित नहीं
+Yêu cầu không đến từ trang này|अनुरोध इस पेज से नहीं आया
+Cần gửi JSON|JSON भेजना आवश्यक है
+Mật khẩu từ # đến # ký tự.|पासवर्ड # से # अक्षरों का होता है।
+Tên này dễ nhầm với nhân viên của trang.|यह नाम साइट के कर्मचारी जैसा लग सकता है।
+Chọn tên khác.|कोई दूसरा नाम चुनें।
+Mật khẩu này quá dễ đoán.|यह पासवर्ड आसानी से अनुमान लगाया जा सकता है।
+Chọn câu dài hơn.|कोई लंबा वाक्यांश चुनें।
+Mật khẩu hiện tại không đúng.|मौजूदा पासवर्ड गलत है।
+Mật khẩu mới phải khác mật khẩu cũ.|नया पासवर्ड पुराने से अलग होना चाहिए।
+Tài khoản vừa thay đổi, thử lại.|खाता अभी बदला है, फिर कोशिश करें।
+Bản lưu sai|सेव डेटा अमान्य है
+Bản lưu sai ở mục @|सेव डेटा फ़ील्ड @ में अमान्य है
+Cần ít nhất # điểm|कम से कम # अंक चाहिए
+Không có món này|ऐसी कोई वस्तु नहीं है
+Khóa này đã dùng cho món khác.|यह अनुरोध कुंजी किसी दूसरी वस्तु में इस्तेमाल हो चुकी है।
+Món này đang tạm dừng.|यह वस्तु अभी रोकी गई है।
+Bạn đã có món này rồi.|यह वस्तु आपके पास पहले से है।
+Món này đã phát hết mức.|यह वस्तु पूरी बाँटी जा चुकी है।
+Bạn còn chip ở bàn Casino Live.|Casino Live टेबल पर आपके चिप अभी बाकी हैं।
+Mang chip về ví rồi xóa.|पहले चिप वॉलेट में लाएँ, फिर हटाएँ।
+Mật khẩu không đúng.|गलत पासवर्ड।
+Nhập tên tài khoản.|खाते का नाम लिखें।
+Tạm ngừng nhận cược để đối chiếu sổ chip.|चिप बही मिलान के लिए दाँव रोके गए हैं।
+Ván đang dở vẫn chơi nốt được.|चल रही बाज़ी पूरी की जा सकती है।
+Phần thưởng của tài khoản này đang bị khóa.|इस खाते के इनाम लॉक हैं।
+Liên hệ hỗ trợ.|सहायता से संपर्क करें।
+Phần thưởng này đang tạm dừng.|यह इनाम अभी रोका गया है।
+Hôm nay bạn đã nhận đủ mức của phần thưởng này.|आज इस इनाम की आपकी सीमा पूरी हो गई।
+Hôm nay phần thưởng này đã phát hết mức, mai quay lại nhé.|आज इस इनाम का कोटा खत्म, कल आइए।
+Giới hạn là số nguyên từ # trở lên, hoặc để trống.|सीमा # या उससे बड़ी पूर्ण संख्या हो, या खाली छोड़ें।
+Chọn thời gian khóa và xác nhận.|लॉक अवधि चुनें और पुष्टि करें।
+Không thấy người chơi @.|खिलाड़ी @ नहीं मिला।
+Vì vậy Casino Live chỉ kiểm được một phần.|इसलिए Casino Live की केवल आंशिक जाँच हो सकती है।
+Máy chủ biết trước hạt bí mật, nên có thể tự thêm hạt trước khi khóa cược, hoặc ngắt ván rồi hoàn chip, để chọn kết quả.|सर्वर गुप्त सीड पहले से जानता है, इसलिए नतीजा चुनने के लिए वह दांव बंद होने से पहले अपने सीड जोड़ सकता है, या राउंड रोककर चिप लौटा सकता है।
+Phần kiểm lại không loại trừ được việc đó.|दोबारा जाँच इसे नकार नहीं सकती।
+Đã mở hạt: kiểm được một phần|सीड खुला: आंशिक रूप से जाँचने योग्य
+Quá nhiều hạt trong một ván.|एक राउंड में बहुत अधिक सीड।
+Đợi ván sau.|अगले राउंड का इंतज़ार करें।
 `);
