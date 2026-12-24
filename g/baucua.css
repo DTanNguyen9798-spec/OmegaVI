@@ -84,8 +84,8 @@
   #dlg.g-baucua #body>h2+p{margin:1px auto;line-height:19px;font-size:13px}
   #dlg.g-baucua .msg{margin:1px 0;font-size:13px}
   #dlg.g-baucua .chips{margin:4px 0 2px}
-  #dlg.g-baucua #body>.chips button{width:38px;height:38px;font-size:12px}
-  #dlg.g-baucua #body>.acts .go{min-height:36px}
+  #dlg.g-baucua #body>.chips button{width:40px;height:40px;font-size:12px}
+  #dlg.g-baucua #body>.acts .go{min-height:40px}
 }
 
 /* man doc thap (dien thoai nho): thu dia va o; nut Lac luon bam day man */

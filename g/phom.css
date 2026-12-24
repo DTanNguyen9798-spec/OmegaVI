@@ -65,6 +65,11 @@ dialog.g-phom{width:min(96vw,720px)}
   .g-phom .pm-mini{width:26px;height:36px;font-size:16px}
   .g-phom .pm-ava{width:70px;height:70px;margin:-3px 0}
 }
+/* May tinh man thap: bang xep hang hai cot de nut Van moi nam trong man */
+@media(min-width:600px) and (min-height:501px) and (max-height:800px){
+  .g-phom .pm-res{display:grid;grid-template-columns:1fr 1fr;gap:4px 8px;max-width:520px;margin:4px auto}
+  .g-phom .pm-res li{margin:0}
+}
 @keyframes pm-bounce{50%{transform:translateY(-5px)}}
 @keyframes pm-glow{50%{transform:scale(1.04)}}
 .g-phom .pm-mid .pc{margin-bottom:6px}

@@ -196,7 +196,7 @@ dialog.g-roulette{width:min(94vw,860px)}
 .bnc .chips button{width:42px;height:42px;font-size:13px}
 .bnc .chips [aria-pressed=true]{transform:translateY(-6px);box-shadow:0 7px 8px #000a;outline:2px dashed #ffcf5a;outline-offset:2px}
 .bnc .acts{margin:0;gap:7px;flex-wrap:nowrap}
-.bnc .acts .go{margin:0;min-height:38px;padding:4px 14px;font-size:15px;white-space:nowrap}
+.bnc .acts .go{margin:0;min-height:40px;padding:4px 14px;font-size:15px;white-space:nowrap}
 
 @media(max-height:720px) and (max-aspect-ratio:1/1){
   .bn-san>p{font-size:12.5px;line-height:1.35}
@@ -236,10 +236,13 @@ dialog.g-roulette{width:min(94vw,860px)}
 @media(min-aspect-ratio:1/1) and (max-height:560px){
   .bn-cau{--o:min(1.6cqw,2.7cqh)}
   .bn-tong span{font-size:9.5px;line-height:13px}
-  .bnc .bn-dock{padding-bottom:4px;gap:10px;right:6%}
-  .bnc .chips button{width:34px;height:34px;font-size:11px}
+  .bnc .bn-dock{padding-bottom:2px;gap:10px;right:6%}
+  .bnc .chips button{width:40px;height:40px;font-size:12px}
   .bnc .chips [aria-pressed=true]{transform:translateY(-3px)}
-  .bnc .acts .go{min-height:32px;padding:2px 11px;font-size:13px}
+  .bnc .acts .go{padding:2px 11px;font-size:13px}
+  /* ba la chiem het tay bai: diem dung han ra ngoai, khong che goc la */
+  .g-baccarat .bn-tay.bn-phai output{left:auto;right:calc(100% + 2px)}
+  .g-baccarat .bn-tay.bn-trai output{right:auto;left:calc(100% + 2px)}
   .bn-san>p{font-size:12.5px;padding:0 20px}
   .bn-xong .bn-san>.msg{font-size:13px}
 }
