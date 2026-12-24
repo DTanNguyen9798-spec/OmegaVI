@@ -225,7 +225,7 @@ PLAY.baccarat = (view = {}) => {
     tie: ['t', 'Hòa', 'ăn 9:1'], note: view.shown && res.win === 't' ? '<u>Hoàn chip</u>' : '',
     look: [['p', 'Con', '#1762c4', 'Con'], ['b', 'Cái', '#cf1f2e', 'Cái'], ['t', 'Hòa', '#12904a', 'H']],
     rule: 'Giày 8 bộ, trộn lại mỗi ván. A tính 1, 10-J-Q-K tính 0, lấy hàng đơn vị. Rút lá thứ ba theo luật chuẩn. Hòa thì cửa Con, Cái được hoàn chip.<br>Trả về trung bình: Con 98,76% · Cái 98,94% · Hòa 95,16%. Tiền thắng cửa Cái làm tròn xuống: đặt 10 ăn 9 (còn 96,65%), đặt bội số của 20 thì đủ.',
-  }, view, msg);
+  }, view, view.shown ? `<b class="bn-ten">${{ p: 'CON THẮNG', b: 'CÁI THẮNG', t: 'HÒA' }[res.win]}</b>${msg}` : msg);
   bnBind('baccarat', view, PLAY.baccarat, r => { const n = bnBacNhip(r), co = i => [...n.p[i], ...n.b[i]].filter(Boolean); return { ms: n.ms, chia: co(0), lat: co(1) }; }, 'bnmo', r => `Con ${r.ps}, Cái ${r.bs}: ${{ p: 'Con thắng', b: 'Cái thắng', t: 'Hòa' }[r.win]}`);
 };
 

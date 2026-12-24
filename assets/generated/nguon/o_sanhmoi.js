@@ -1,4 +1,4 @@
-// Ghep lop hinh tinh cho o sanh Rong Ho, Xoc Dia, Mini Poker, Cao Thap, Tha Bi tu hinh da dung trong tro (khong can Blender).
+// Ghep lop hinh tinh cho o sanh Rong Ho, Xoc Dia, Mini Poker, Cao Thap, Tha Bi, Dieu Gap Gio tu hinh da dung trong tro (khong can Blender).
 // Chay (tu thu muc goc): node assets/generated/nguon/o_sanhmoi.js . Can Node 22 tro len va Edge/Chrome (doi bang bien BROWSER), chay an.
 const http = require('http'), fs = require('fs'), path = require('path'), os = require('os'), { spawn } = require('child_process');
 const R = path.join(__dirname, '../../..'), ngu = ms => new Promise(r => setTimeout(r, ms));
@@ -48,6 +48,18 @@ async function ghep() {
     const g = c.createRadialGradient(x + d / 2, y + d / 2, d * .2, x + d / 2, y + d / 2, d * .75); g.addColorStop(0, '#35d8ffaa'); g.addColorStop(1, '#35d8ff00');
     c.fillStyle = g; c.fillRect(x - d, y - d, d * 3, d * 3); c.drawImage(bi, x, y, d, d);
   }));
+  // Dieu Gap Gio: dai 12 khung dieu nho cho canh dong, va cac lop tinh
+  const sh = await tai('dieu/dv_dieu');
+  xuat('dieu/o_dieu', 1024, 576, c => { for (let f = 0; f < 12; f++) c.drawImage(sh, f * 2 % 8 * 384, (f * 2 >> 3) * 288, 384, 288, f % 4 * 256, (f >> 2) * 192, 256, 192); }, .82);
+  await tai('dieu/dv_lang');
+  xuat('dieu/o_canh', 640, 640, c => ssTroiDieu(c, 640, 640), .8);
+  const may = [await tai('dieu/dv_may0'), await tai('dieu/dv_may1')];
+  xuat('dieu/o_may', 640, 640, c => { c.drawImage(may[0], -40, 60, 420, 210); c.globalAlpha = .7; c.drawImage(may[1], 300, 250, 360, 180); });
+  xuat('dieu/o_kite', 640, 640, c => {
+    c.lineCap = 'round'; c.strokeStyle = '#fff2d8'; c.lineWidth = 3; c.beginPath(); c.moveTo(20, 560); c.quadraticCurveTo(230, 470, 360, 290); c.stroke();
+    for (const d of [-1, 1]) dvLua(c, 360 + d * 180, 215 + d * 26, 2.75 + d * .12, 190, 11, 400, d * 2, d < 0 ? ['#ffd873', '#e0431f'] : ['#ff5a48', '#9a0c34']);
+    c.translate(360, 290); c.rotate(.14); c.drawImage(sh, 0, 0, 384, 288, -225, -213, 450, 338);
+  });
   return ra;
 }
 const T = { '.js': 'text/javascript', '.css': 'text/css', '.html': 'text/html; charset=utf-8', '.webp': 'image/webp' };
@@ -61,9 +73,9 @@ const T = { '.js': 'text/javascript', '.css': 'text/css', '.html': 'text/html; c
   const tb = spawn(process.env.BROWSER || 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', ['--headless=new', '--remote-debugging-port=9342', '--user-data-dir=' + prof, '--mute-audio', `http://127.0.0.1:${srv.address().port}/`]);
   try {
     let t; for (let i = 0; i < 60 && !t; i++) { await ngu(200); try { t = (await (await fetch('http://127.0.0.1:9342/json')).json()).find(x => x.type === 'page'); } catch {} }
-    await ngu(2000);
+    await ngu(500);
     const ws = new WebSocket(t.webSocketDebuggerUrl); await new Promise(r => ws.onopen = r);
-    const kq = await new Promise(r => { ws.onmessage = e => { const m = JSON.parse(e.data); if (m.id === 1) r(m.result); }; ws.send(JSON.stringify({ id: 1, method: 'Runtime.evaluate', params: { expression: `(${ghep})()`, awaitPromise: true, returnByValue: true } })); });
+    const kq = await new Promise(r => { ws.onmessage = e => { const m = JSON.parse(e.data); if (m.id === 1) r(m.result); }; ws.send(JSON.stringify({ id: 1, method: 'Runtime.evaluate', params: { expression: `(async()=>{while(typeof ssTroiDieu!=="function"||typeof TB==="undefined")await new Promise(r=>setTimeout(r,200));return (${ghep})()})()`, awaitPromise: true, returnByValue: true } })); });
     if (kq.exceptionDetails) throw new Error(kq.exceptionDetails.exception.description);
     for (const [ten, v] of Object.entries(kq.result.value)) {
       const b = Buffer.from(v.split(',')[1], 'base64'), [tro, f] = ten.split('/');

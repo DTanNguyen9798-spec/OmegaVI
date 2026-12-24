@@ -1,0 +1,42 @@
+/* Xi Dach: ban, cho ngoi, la bai bo moi (hinh: assets/generated/nguon/banbai.py). Phan ve o games.js PLAY.xidach */
+.g-xidach .xdban{--la:clamp(60px,18vw,88px);position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;justify-content:space-between;width:min(100%,520px);height:clamp(340px,100dvh - 350px,560px);margin:4px auto;padding:14px 0 16px;background:url(../assets/generated/xidach/lop/ban_doc.webp) 50%/100% 100% no-repeat;filter:drop-shadow(0 14px 16px #000c)}
+.g-xidach .xdban:before{content:'XÌ DÁCH';position:absolute;z-index:-1;left:0;right:0;top:50%;translate:0 -50%;font:700 26px/1 'Times New Roman',serif;letter-spacing:7px;text-align:center;color:#e9c77a2a}
+.g-xidach .xdban:not(.trong):before{display:none}
+.g-xidach .xd-cho{display:flex;align-items:center;gap:7px}
+.g-xidach .xd-cho>span{display:grid;place-items:center;width:40px;height:40px;background:url(../assets/generated/tienlen/lop/vanh.webp) 50%/contain;font:700 17px 'Times New Roman',serif;color:#f3d58c;filter:drop-shadow(0 4px 5px #000b)}
+#dlg.g-xidach .xdban .diem{position:static;margin:0;padding:1px 12px;border-radius:12px;font-size:14px;font-weight:800;line-height:22px;white-space:nowrap}
+.g-xidach .xdban .hang{position:relative;min-height:calc(var(--la)*1.4);padding-left:20px}
+.g-xidach .xdban .hang .la{width:var(--la);margin-left:-20px}
+.g-xidach .xdban .hang:has(.la:nth-child(5)){padding-left:calc(var(--la)*.45)}
+.g-xidach .xdban .hang:has(.la:nth-child(5)) .la{margin-left:calc(var(--la)*-.45)}
+.g-xidach .xdban .la>span{position:relative;aspect-ratio:63/88}
+.g-xidach .xdban .la>span>.xd-lung:first-child{backface-visibility:hidden}
+.g-xidach .xd-lung{display:block;position:absolute;inset:0;border-radius:9%/6.5%;background:url(../assets/generated/longho/lop/lung.webp) 50%/100% 100%}
+.g-xidach .xdban .bn-la{backface-visibility:hidden;box-shadow:inset 0 0 0 1px #0002,0 5px 10px #000a}
+/* vong cuoc giua ban, chip nam trong vong */
+.g-xidach .xd-giua{position:relative;width:74px;height:74px;flex:none;border-radius:50%;box-shadow:0 0 0 1.5px #e9bd6a88,inset 0 0 0 5px #0000,inset 0 0 0 6px #e9bd6a44}
+.g-xidach .xdban.trong .xd-giua{visibility:hidden}
+.g-xidach .xdban .coc{left:50%;top:50%;margin:-28px 0 0 -26px}
+/* nhan trang thai: vien thuoc de len bai, giau khi con dang dien */
+.g-xidach .xd-nhan{position:absolute;z-index:4;left:50%;bottom:-4px;translate:-50% 0;padding:1px 14px;border-radius:14px;font-size:14px;line-height:22px;white-space:nowrap;box-shadow:0 3px 8px #000b;animation:xd-nhan .3s cubic-bezier(.2,1.6,.4,1) both}
+.g-xidach .xd-nhan.dung{color:#062b17;background:linear-gradient(#b7ffd2,#35c873)}
+.g-xidach .xd-nhan.quac{color:#ffe3e3;background:linear-gradient(#7a4a52,#3c2428);box-shadow:0 0 0 1px #c98d93}
+.g-xidach .xd-nhan.xi{color:#2a1503;background:linear-gradient(#fff0bd,#e2ae4e);box-shadow:0 0 16px 3px #ffbe4a99;font-size:17px}
+#dlg.g-xidach .busy .xd-nhan{visibility:hidden}
+#dlg.g-xidach #body:not(.busy) .hang:has(.quac) .la{filter:saturate(.35) brightness(.72)}
+.g-xidach .xdban .hopbai{right:9%;top:24px;scale:.8}
+@keyframes xd-nhan{from{opacity:0;scale:.4}}
+@media(min-width:700px){
+.g-xidach .xdban{--la:clamp(62px,11.4dvh,100px);width:min(100%,860px,(100dvh - 300px)*2);height:clamp(360px,100dvh - 336px,520px);background-image:url(../assets/generated/xidach/lop/ban_ngang.webp)}
+.g-xidach .xdban .hopbai{right:17%;top:40px;scale:1}
+.g-xidach .xd-giua{width:66px;height:66px}
+}
+@media(max-height:720px){.g-xidach .xdban .xd-giua{width:56px;height:56px}}
+/* dien thoai xoay ngang: ban o cot trai (cot phai do g/trong.css xep) */
+@media(max-height:480px) and (min-width:600px){
+#dlg.g-xidach #body>.xdban{--la:clamp(46px,14dvh,62px);grid-area:1/1/span 12/2;align-self:start;width:100%;height:calc(100dvh - 24px);min-height:0;padding:6px 0}
+.g-xidach .xdban .xd-giua{width:52px;height:52px}
+.g-xidach .xdban:before{display:none}
+.g-xidach .xd-cho>span{width:30px;height:30px}
+}
+@media(prefers-reduced-motion:reduce){.g-xidach .xd-nhan{animation:none}}

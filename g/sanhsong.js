@@ -720,23 +720,32 @@ function ssThuyen(s) {
   const tx = s.rong ? x - h * .62 : s.cx, ty = s.H * (s.rong ? .34 : .13); c.strokeText(so.toFixed(2) + 'x', tx, ty); c.fillText(so.toFixed(2) + 'x', tx, ty);
   if (v > 3.3) ssNo(c, tx, ty, u * .2, (v - 3.3) / .7, 1);
 }
+// Dieu Gap Gio: cung canh voi trong tro (g/bay.js): troi hoang hon, lang ben song, may, dieu sao va hai dai lua
+function ssTroiDieu(c, W, H) {
+  const [top, bot] = dvSkyAt(0), g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, top); g.addColorStop(1, bot); c.fillStyle = g; c.fillRect(0, 0, W, H);
+  dvSang(c, W * .72, H * .68, Math.max(W * .4, H * .7), '255,190,110', .6);
+  const l = ssImg('dieu/dv_lang');
+  if (l) { const w = Math.max(W, H * .46 * l.width / l.height), h = w * l.height / l.width; c.drawImage(l, (W - w) * .7, H - h, w, h); }
+}
 function ssDieu(s) {
-  ssCanh(s, 'dieu/nen', .1);
-  const c = s.c, u = s.u;
-  for (let j = 0; j < 2; j++) { const i = ssImg('dieu/may' + (j + 1)), h = Math.max(s.H, s.W / 2), lech = (s.t * (j ? 60 : 34)) % h; if (i) for (let x = -lech; x < s.W; x += h) c.drawImage(i, x, s.H - h + (j ? u * .05 : 0), h + 1, h); }
-  const n = s.rong ? 3 : 2;
-  for (let k = n - 1; k >= 0; k--) {
-    const x0 = s.rong ? s.B.x + s.B.w * [.56, .16, .9][k] : s.W * [.54, .24][k], y0 = s.H * [.36, .28, .3][k], h = (s.rong ? s.H * .8 : u * .44) * (k ? .55 : 1), t = s.t * (1 + k * .13) + k * 2.6;
-    const x = x0 + Math.sin(t * 1.3) * h * .2, y = y0 + Math.sin(t * 2.6) * h * .09, goc = Math.cos(t * 1.3) * .25;
-    c.strokeStyle = '#fff8'; c.lineWidth = 1; c.beginPath(); c.moveTo(x, y + h * .1); c.quadraticCurveTo(x - h * .1, s.H * .8, x0 - h * .6, s.H); c.stroke();
-    ['#ff3a4a', '#ffd040', '#ff8a20'].forEach((mau, d) => {
-      c.strokeStyle = mau; c.lineWidth = h * .03; c.lineCap = 'round'; c.beginPath();
-      for (let q = 0; q <= 14; q++) { const p = q / 14, px = x + (d - 1) * h * (.08 + p * .14) - Math.sin(goc) * p * h * .7 + Math.sin(t * 7 - p * 7 + d) * p * h * .11, py = y + h * .14 + p * h * .66; q ? c.lineTo(px, py) : c.moveTo(px, py); }
-      c.stroke();
-    });
-    ssAnh(c, 'dieu/dieu', x, y + h * .16, h * 1.3, goc, 1 + Math.sin(t * 8) * .025, 1);
+  ssNen(s, 'dieu', c => ssTroiDieu(c, s.W, s.H));
+  const c = s.c, u = s.rong ? s.H * 1.15 : s.u;
+  for (let i = 0; i < (s.rong ? 5 : 3); i++) { // may troi nguoc chieu gio
+    const im = ssImg('dieu/dv_may' + i % 3), w = u * (.55 + .4 * ssNgau(i + 5)), dai = s.W + w, x = ((ssNgau(i + 7) * dai - s.t * u * (.05 + .02 * i)) % dai + dai) % dai - w;
+    if (im) { c.globalAlpha = i % 2 ? .6 : .85; c.drawImage(im, x, s.H * (.06 + .4 * ssNgau(i + 31)) - w / 6, w, w / 2); c.globalAlpha = 1; }
   }
-  ssMua(s, s.rong ? 8 : 3, u * .08);
+  const k = u * (s.rong ? .76 : .8) / 200, kx = (s.rong ? s.B.x + s.B.w * .62 : s.W * .57) + Math.sin(s.t * 1.3) * u * .05, ky = s.H * .46 + Math.sin(s.t * 2.6) * u * .025;
+  const x0 = s.rong ? s.B.x + s.B.w * .08 : s.W * .04, y0 = s.H * .84, rot = .14 + Math.sin(s.t * 2) * .09;
+  c.lineCap = 'round';
+  for (const [mau, day] of [['#ffcf7a55', 4], ['#fff2d8', 1.3]]) { c.strokeStyle = mau; c.lineWidth = day; c.beginPath(); c.moveTo(x0, y0); c.quadraticCurveTo((x0 + kx) / 2 + u * .05, (y0 + ky) / 2 + u * .13, kx, ky); c.stroke(); }
+  c.save(); c.globalCompositeOperation = 'lighter'; dvSang(c, kx, ky - 12 * k, 110 * k, '255,140,50', .42); c.restore();
+  for (const d of [-1, 1]) { // hai dai lua o dau canh
+    const dx = d * 80 * k, dy = -33 * k;
+    dvLua(c, kx + dx * Math.cos(rot) - dy * Math.sin(rot), ky + dx * Math.sin(rot) + dy * Math.cos(rot), 2.75 + d * .12, 110 * k * (d < 0 ? 1.15 : .9), 5 * k, s.t * 1000, d * 2, d < 0 ? ['#ffd873', '#e0431f'] : ['#ff5a48', '#9a0c34']);
+  }
+  const im = ssImg('dieu/o_dieu'); // 12 khung phap phoi 256x192
+  if (im) { const f = Math.floor(s.t * 9) % 12; c.save(); c.translate(kx, ky); c.rotate(rot); c.drawImage(im, f % 4 * 256, (f >> 2) * 192, 256, 192, -100 * k, -94.5 * k, 200 * k, 150 * k); c.restore(); }
+  ssMua(s, s.rong ? 6 : 2, s.u * .08);
 }
 function ssKhoBau(s) {
   ssCanh(s, 'khobau/nen', .08);

@@ -62,11 +62,53 @@ function dvSkyAt(h) {
   return [dvMix(a[1], b[1], t), dvMix(a[2], b[2], t)];
 }
 const dvSeed = i => { const x = Math.sin(i * 91.7 + 4.2) * 43758.5; return x - Math.floor(x); };
-function dvCloud(c, x, y, r, alpha) {
-  const g = c.createLinearGradient(0, y - r, 0, y + r * 1.2); g.addColorStop(0, '#7a3a48'); g.addColorStop(1, '#f0a050');
-  c.globalAlpha = alpha * .4; c.fillStyle = g; c.beginPath();
-  for (const [dx, dy, k] of [[-1.1, .25, .62], [-.35, -.2, .92], [.55, -.05, .8], [1.25, .3, .52], [.1, .35, .9]]) { c.moveTo(x + dx * r + k * r, y + dy * r); c.arc(x + dx * r, y + dy * r, k * r, 0, 7); }
-  c.fill(); c.globalAlpha = 1;
+// Hinh dung san (nguon/dieu_sao.py, dieu_canh.py). Chua tai xong thi tra null, ve ban du phong
+const dvKho = {};
+function dvA(n) {
+  if (typeof Image === 'undefined') return null;
+  let i = dvKho[n];
+  if (!i) { i = dvKho[n] = new Image(); i.onload = () => { if ($('dvSky')) dvDraw(); }; i.src = `assets/generated/dieu/lop/dv_${n}.webp`; }
+  return i.complete && i.naturalWidth ? i : null;
+}
+function dvSang(c, x, y, r, rgb, a) {
+  const g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, `rgba(${rgb},${a})`); g.addColorStop(1, `rgba(${rgb},0)`);
+  c.fillStyle = g; c.fillRect(x - r, y - r, r * 2, r * 2);
+}
+// Dieu sao: khung 0-23 phap phoi theo gio, 24-47 nhao lon khi dut day. (x, y) la cho buoc day
+function dvVeDieu(c, x, y, s, rot, k, mood, t) {
+  const a = dvA('dieu');
+  if (!a) return dvKite(c, x, y, s * .9, rot, t, mood);
+  const w = 200 * s, h = 150 * s;
+  c.save(); c.translate(x, y); c.rotate(rot);
+  c.drawImage(a, k % 8 * 384, (k >> 3) * 288, 384, 288, -w / 2, -h * .63, w, h);
+  c.restore();
+}
+// Dai lua: tha tu (x, y) theo huong goc, uon song, thon dan ve duoi
+function dvLua(c, x, y, goc, dai, rong, t, pha, mau) {
+  const tren = [], duoi = [], cs = Math.cos(goc), sn = Math.sin(goc);
+  for (let i = 0; i <= 18; i++) {
+    const q = i / 18, u = q * dai, v = Math.sin(t / 130 - q * 9 + pha) * q * dai * .13, d = rong * (1 - q * .85) * (.45 + .55 * Math.abs(Math.cos(t / 210 - q * 5 + pha)));
+    const px = x + cs * u - sn * v, py = y + sn * u + cs * v;
+    tren.push([px - sn * d, py + cs * d]); duoi.unshift([px + sn * d, py - cs * d]);
+  }
+  const g = c.createLinearGradient(x, y, x + cs * dai, y + sn * dai);
+  g.addColorStop(0, mau[0]); g.addColorStop(.5, mau[1]); g.addColorStop(1, mau[1] + '00');
+  c.fillStyle = g; c.beginPath(); [...tren, ...duoi].forEach((p, i) => i ? c.lineTo(...p) : c.moveTo(...p)); c.closePath(); c.fill();
+}
+// Day dut: nua duoi quat ve cuon, nua tren lung lang theo dieu, cho dut loe sang va toe soi
+function dvDut(c, x0, y0, bx, by, kx, ky, f) {
+  const roi = Math.min(1, f / .9), ex = bx - (bx - x0) * .35 * roi, ey = by + (y0 - by) * .85 * roi * roi, song = Math.sin(f * 26) * 34 * Math.max(0, 1 - f);
+  c.strokeStyle = '#ffe9c4'; c.lineWidth = 1.6;
+  c.beginPath(); c.moveTo(x0, y0); c.bezierCurveTo(x0 + (ex - x0) * .3 + song, y0 - 30, ex - song, ey - 26 + song, ex, ey); c.stroke();
+  c.beginPath(); c.moveTo(kx, ky); c.bezierCurveTo(kx - 8, ky + 34, kx - 46 + song, ky + 26, kx - 38 - song * .6, ky + 70); c.stroke();
+  if (f >= .6) return;
+  const q = f / .6;
+  c.save(); c.globalCompositeOperation = 'lighter';
+  dvSang(c, bx, by, 70 * (1 - q) + 14, '255,236,190', 1 - q);
+  c.strokeStyle = '#ffd27a'; c.globalAlpha = 1 - q; c.lineWidth = 3 * (1 - q) + .5;
+  c.beginPath(); c.arc(bx, by, 8 + q * 80, 0, 7); c.stroke();
+  for (let i = 0; i < 12; i++) { const a = i * .524 + dvSeed(i), r = 10 + q * (50 + dvSeed(i + 4) * 60); c.beginPath(); c.moveTo(bx + Math.cos(a) * r * .5, by + Math.sin(a) * r * .5); c.lineTo(bx + Math.cos(a) * r, by + Math.sin(a) * r); c.stroke(); }
+  c.restore();
 }
 function dvKite(c, x, y, s, rot, t, mood) {
   c.save(); c.translate(x, y); c.rotate(rot); c.scale(s, s);
@@ -106,7 +148,7 @@ function dvVeHat(c, dt) {
 // Ket thuc mot van dang mo tren man hinh: dut thi giat day va vun giay, thu duoc thi xu tung ra va chip ve vi (chi khi loi)
 function dvKet(x) {
   const [a, b] = dvO, r = hdO('#dvSky');
-  if (!x.out) { dvNo(a, b, 34, HD_LUA, 230); hdRung('#dvSky', 9, 380); }
+  if (!x.out) { const o = $('dvSky'); if (o) dvNo((o.clientWidth * .1 + a) / 2, (o.clientHeight - 24 + b) / 2 + 14, 26, HD_VANG, 210); dvNo(a, b, 34, HD_LUA, 230); hdRung('#dvSky', 9, 380); }
   else if (x.back > x.bet) { dvNo(a, b, 44, HD_VANG, 260); if (r) hdChip(hdDiem(r.x + a, r.y + b), HD_VI, { n: 9, gia: x.bet }); }
 }
 function dvDraw() {
@@ -123,9 +165,11 @@ function dvDraw() {
   // sao va trang hien dan khi len cao
   const night = Math.min(1, Math.max(0, (h - .9) / 1.4));
   if (night) {
+    const nh = dvA('sao'), tr = dvA('trang');
+    if (nh) { const nw = Math.max(W, H * 1.73) * 1.08; c.globalAlpha = night; c.drawImage(nh, (W - nw) / 2, h * 6 - H * .1, nw, nw * .578); }
     c.fillStyle = '#fff';
-    for (let i = 0; i < 60; i++) { c.globalAlpha = night * (.5 + .5 * Math.sin(t / 500 + i)); const r = i % 9 ? 1.6 : 2.8; c.fillRect(dvSeed(i) * W, dvSeed(i + 99) * H * .85, r, r); }
-    c.globalAlpha = night; c.fillStyle = '#fff3c4'; c.beginPath(); c.arc(W * .88, H * .16, 17, 0, 7); c.fill(); c.globalAlpha = 1;
+    for (let i = 0; i < 40; i++) { c.globalAlpha = night * (.5 + .5 * Math.sin(t / 500 + i)); const r = i % 9 ? 1.6 : 2.8; c.fillRect(dvSeed(i) * W, dvSeed(i + 99) * H * .85, r, r); }
+    c.globalAlpha = night; const rt = Math.max(70, H * .34); if (tr) c.drawImage(tr, W * .87 - rt / 2, H * .17 - rt / 2, rt, rt); c.globalAlpha = 1;
   }
   // Cang len cao khung canh cang rung nhe
   if (on && h > .7 && !still()) { const k = Math.min(3, (h - .7) * 2); c.translate(Math.sin(t / 31) * k, Math.cos(t / 23) * k); }
@@ -134,21 +178,22 @@ function dvDraw() {
   if (nang) { const sx = W * .72, sy = H * .86 + h * H * .5; c.globalCompositeOperation = 'lighter'; for (const [rx, ry, a] of [[H * .75, H * .75, .5], [H * .2, H * .2, .9], [W * .7, H * .03, .55]]) { c.save(); c.translate(sx, sy); c.scale(rx, ry); const g = c.createRadialGradient(0, 0, 0, 0, 0, 1); g.addColorStop(0, `rgba(255,214,140,${a * nang})`); g.addColorStop(.4, `rgba(255,120,40,${a * nang * .35})`); g.addColorStop(1, 'rgba(255,80,20,0)'); c.fillStyle = g; c.fillRect(-1, -1, 2, 2); c.restore(); } c.globalCompositeOperation = 'source-over'; }
   // may troi xuong khi dieu len cao
   const drift = h * H * .9;
-  for (let i = 0; i < 7; i++) {
-    const x = ((dvSeed(i + 7) * (W + 160) - t / (on ? 16 + i * 3 : 60 + i * 9)) % (W + 160) + W + 160) % (W + 160) - 80;
-    const y = (dvSeed(i + 31) * H + drift * (.5 + dvSeed(i))) % (H + 60) - 30;
-    dvCloud(c, x, y, 12 + dvSeed(i + 5) * 16, (.8 - night * .6) * (i % 2 ? .7 : 1));
+  for (let i = 0; i < 6; i++) {
+    const im = dvA('may' + i % 3), mw = H * (.42 + dvSeed(i + 5) * .5), span = W + mw;
+    const x = ((dvSeed(i + 7) * span - t / (on ? 16 + i * 3 : 60 + i * 9)) % span + span) % span - mw;
+    const y = (dvSeed(i + 31) * H * .8 + drift * (.5 + dvSeed(i))) % (H + mw / 2) - mw / 4;
+    c.globalAlpha = (.82 - night * .55) * (i % 2 ? .65 : 1);
+    if (im) c.drawImage(im, x, y, mw, mw / 2);
   }
+  c.globalAlpha = 1;
   c.strokeStyle = '#0d0714'; c.lineWidth = 2; c.lineCap = 'round';
   for (let i = 0; i < 3 && night < .8; i++) {
     const x = (t / (22 + i * 7) + dvSeed(i + 50) * W) % (W + 60) - 30, y = H * (.22 + i * .17) + Math.sin(t / 600 + i) * 6, f = Math.sin(t / 110 + i * 2) * 5;
     c.beginPath(); c.moveTo(x - 9, y - f); c.quadraticCurveTo(x - 4, y - 5, x, y); c.quadraticCurveTo(x + 4, y - 5, x + 9, y - f); c.stroke();
   }
-  // doi lang
-  const gy = H - 26 + drift * .8;
-  if (gy < H + 40) {
-    c.fillStyle = '#0d0714'; c.beginPath(); c.moveTo(0, H + 80); c.lineTo(0, gy - 8); c.quadraticCurveTo(W * .2, gy - 34, W * .45, gy); c.quadraticCurveTo(W * .75, gy - 28, W, gy - 6); c.lineTo(W, H + 80); c.fill();
-  }
+  // lang ben song: nui, mat nuoc, luy tre (tut xuong khi dieu len cao)
+  const lang = dvA('lang'), tl = Math.max((W + 12) / 1536, H * .56 / 440), lw = 1536 * tl, lh = 440 * tl, gy = H - lh + drift * .8 + 6;
+  if (lang && gy < H) c.drawImage(lang, (W - lw) * .7, gy, lw, lh);
   // Vet gio: nhanh va day dan theo he so
   if (on && !still()) {
     c.strokeStyle = '#fff'; c.lineCap = 'round';
@@ -161,11 +206,11 @@ function dvDraw() {
   // cat: doan voi len nhanh ngay sau khi tha, tinh theo gio bay
   const cat = .24 * (1 - Math.exp(-h / DV_K / 380));
   const x0 = W * .1, y0 = H - 24, p = cat + (1 - cat) * (1 - Math.exp(-h * 1.3)), sway = Math.sin(t / 420) * 4;
-  let kx = x0 + 26 + p * (W * .72 - x0 - 26), ky = y0 - 34 - p * (y0 - 34 - H * .3) + (p ? sway : Math.sin(t / 260) * 5 - 5);
+  let kx = x0 + 26 + p * (W * .77 - x0 - 26), ky = y0 - 34 - p * (y0 - 34 - H * .38) + (p ? sway : Math.sin(t / 260) * 5 - 5);
   const tx = kx, ty = ky, cx = x0 + (tx - x0) * .65, cy = y0;
   // moc tu thu: vach ngang o dung do cao dieu se toi khi he so cham moc (cao qua thi vach nam sat tran bay)
   if (on && g.auto) {
-    const ha = Math.log(g.auto / 100), ca = .24 * (1 - Math.exp(-ha / DV_K / 380)), pa = ca + (1 - ca) * (1 - Math.exp(-ha * 1.3)), ya = y0 - 34 - pa * (y0 - 34 - H * .3);
+    const ha = Math.log(g.auto / 100), ca = .24 * (1 - Math.exp(-ha / DV_K / 380)), pa = ca + (1 - ca) * (1 - Math.exp(-ha * 1.3)), ya = y0 - 34 - pa * (y0 - 34 - H * .38);
     c.strokeStyle = c.fillStyle = '#4dffa6'; c.lineWidth = 2; c.globalAlpha = .85; c.setLineDash([7, 7]); c.beginPath(); c.moveTo(0, ya); c.lineTo(W, ya); c.stroke(); c.setLineDash([]);
     c.font = '800 13px "Baloo 2",sans-serif'; c.textAlign = 'right'; c.textBaseline = 'bottom'; c.fillText(dvFmt(g.auto), W - 8, ya - 2); c.globalAlpha = 1;
   }
@@ -177,25 +222,36 @@ function dvDraw() {
     line(); c.lineTo(tx, y0); c.closePath(); c.fillStyle = area; c.fill();
     line(); c.strokeStyle = `rgb(${rgb})`; c.lineWidth = 3; c.shadowColor = `rgb(${rgb})`; c.shadowBlur = 14; c.stroke(); c.shadowBlur = 0;
   }
-  let rot = .28 + Math.sin(t / 300) * .08, mood = 'happy';
+  let rot = .18 + Math.sin(t / 300) * .07, mood = 'happy';
   // Vua thu day: dieu nhao mot vong
   const vong = won && !still() ? (nay - dvEndAt) / 700 : 1;
   if (vong < 1) { const a = vong * 6.283; kx += Math.sin(a) * 34; ky += (Math.cos(a) - 1) * 24; rot += a; }
-  const s = Math.max(.6, Math.min(1, H / 300));
-  c.strokeStyle = '#fff'; c.lineWidth = 1.5;
+  const s = Math.max(.6, Math.min(1.05, H / 280, W / 480));
+  let khung = Math.floor(t / 55) % 24, fDut = 0;
   if (lost) {
-    // day dut: dieu chao xuong
-    const f = still() ? 1.6 : Math.min(1.6, (performance.now() - dvEndAt) / 1000);
-    c.beginPath(); c.moveTo(x0, y0); c.quadraticCurveTo((x0 + tx) / 2, y0 + 12, x0 + (tx - x0) * (.75 - f * .3), Math.min(y0, ty + (y0 - ty) * (.25 + f * .5))); c.stroke();
+    // day dut: dieu chao xuong, lon nhao
+    const f = fDut = still() ? 1.6 : Math.min(1.6, (performance.now() - dvEndAt) / 1000);
     kx = tx + Math.sin(f * 7) * 46 * Math.min(1, f * 2) + f * 16; ky = Math.min(H - 40, Math.max(ty, ty + f * f * H * .34));
-    rot = Math.sin(f * 9) * .9 + f * .8; mood = 'sad';
+    rot = Math.sin(f * 9) * .5 + f * .8; mood = 'sad'; khung = 24 + Math.floor(f * 34) % 24;
+    // day do 55% duong day luc dut
+    dvDut(c, x0, y0, x0 * .2025 + (x0 + tx) / 2 * .495 + tx * .3025, y0 * .2025 + (y0 + ty + 52) / 2 * .495 + ty * .3025, kx, ky, f);
   } else {
-    c.beginPath(); c.moveTo(x0, y0); c.quadraticCurveTo((x0 + kx) / 2 + 10, (y0 + ky) / 2 + 26, kx, ky); c.stroke();
+    const day = () => { c.beginPath(); c.moveTo(x0, y0); c.quadraticCurveTo((x0 + kx) / 2 + 10, (y0 + ky) / 2 + 26, kx, ky); c.stroke(); };
+    c.strokeStyle = '#ffcf7a55'; c.lineWidth = 4; day(); c.strokeStyle = '#fff2d8'; c.lineWidth = 1.3; day();
   }
-  c.fillStyle = '#c4622d'; c.strokeStyle = '#3d0b2e'; c.lineWidth = 2.5; c.beginPath(); c.arc(x0, y0, 8, 0, 7); c.fill(); c.stroke();
-  if (on && !still() && Math.random() < .5) dvHat.push({ x: kx - 20, y: ky + 30, vx: rand(-90, -30), vy: rand(-20, 40), t: 0, life: rand(.4, .8), r: rand(1, 2.6), mau: HD_VANG[Math.floor(Math.random() * 3)] });
+  // cuon day: tang go vien dong, quay khi day dang nha
+  c.save(); c.translate(x0, y0); c.fillStyle = '#2a0f08'; c.strokeStyle = '#e9b04a'; c.lineWidth = 2.5; c.beginPath(); c.arc(0, 0, 10, 0, 7); c.fill(); c.stroke();
+  c.rotate(on && !still() ? t / 120 : 0); c.lineWidth = 1.5; for (let i = 0; i < 3; i++) { c.rotate(1.047); c.beginPath(); c.moveTo(-10, 0); c.lineTo(10, 0); c.stroke(); } c.restore();
+  // quang lua quanh dieu va hai dai lua o dau canh
+  if (!lost) { c.globalCompositeOperation = 'lighter'; dvSang(c, kx, ky - 12 * s, (90 + Math.min(40, h * 18)) * s, won ? '255,214,120' : '255,140,50', won ? .55 : .3); c.globalCompositeOperation = 'source-over'; }
+  const dai = (on ? 76 + Math.min(70, h * 40) : 58) * s, gio = lost ? -1.9 : 2.75 - (on ? 0 : .7);
+  for (const k of [-1, 1]) {
+    const dx = lost ? k * 14 * s : k * 80 * s, dy = lost ? 0 : -33 * s;
+    dvLua(c, kx + dx * Math.cos(rot) - dy * Math.sin(rot), ky + dx * Math.sin(rot) + dy * Math.cos(rot), gio + k * .12, dai * (k < 0 ? 1.15 : .9), 4.5 * s, t, k * 2, k < 0 ? ['#ffd873', '#e0431f'] : ['#ff5a48', '#9a0c34']);
+  }
+  if (on && !still() && Math.random() < .5) dvHat.push({ x: kx - 70 * s, y: ky + 6 * s, vx: rand(-90, -30), vy: rand(-20, 40), t: 0, life: rand(.4, .8), r: rand(1, 2.6), mau: HD_VANG[Math.floor(Math.random() * 3)] });
   if (on) dvO = [kx, ky];
-  dvKite(c, kx, ky, s, rot, t, mood);
+  dvVeDieu(c, kx, ky, s, rot, khung, mood, t);
   if (!still()) dvVeHat(c, dt);
   // so he so
   const size = Math.round(Math.min(68, W * .15));
