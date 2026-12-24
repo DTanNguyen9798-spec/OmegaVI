@@ -2054,4 +2054,19 @@ Tính cả hũ, tỉ lệ trả về lý thuyết ước tính từ #% đến #%
 Tỉ lệ trả về lý thuyết của trò này: khoảng #% (chưa tính hũ).|Theoretische uitkering van dit spel: ongeveer #% (zonder jackpot).
 Tỉ lệ trả về lý thuyết của trò này: khoảng #% mỗi bước (chưa tính hũ).|Theoretische uitkering van dit spel: ongeveer #% per stap (zonder jackpot).
 Bạn đã tự khóa đặt cược tới #:#:# #/#/#, chưa mua gói mới được. Gói đang có vẫn chạy và nhận được.|Je hebt je inzetten zelf geblokkeerd tot #:#:# #/#/#, dus je kunt nog geen nieuw pakket kopen. Je huidige pakketten lopen door en je kunt ze nog steeds ophalen.
+Đổi hình|Andere afbeelding
+Mã trong hình|Afbeeldingscode
+Mã gồm # chữ số|Code van # cijfers
+Xì bàng|Dubbele aas
+Xì dách|Natuurlijke blackjack
+Ngũ linh|Vijfkaartenhand
+Thắng thường|Gewone winst
+Quắc|Kapot
+Dằn|Passen
+Đủ # điểm mới được dằn|Je hebt # punten nodig om te passen
+Cùng bậc hoặc bằng điểm thì hoàn chip.|Bij gelijke rang of gelijke punten krijg je de chips terug.
+Xì bàng là hai lá A, xì dách là A với #, J, Q hoặc K, ngũ linh là # lá không quá #.|Dubbele aas is twee azen, een natuurlijke blackjack is een aas met #, J, Q of K, een vijfkaartenhand is # kaarten van samen hoogstens #.
+Xếp từ lớn xuống: xì bàng, xì dách, ngũ linh, rồi tới điểm.|Van hoog naar laag: dubbele aas, natuurlijke blackjack, vijfkaartenhand, daarna punten.
+A tính #, # hoặc #.|Een aas telt #, # of #.
+Đủ # điểm mới được dằn, nhà cái dằn từ #.|Je hebt # punten nodig om te passen; de bank past vanaf #.
 `);

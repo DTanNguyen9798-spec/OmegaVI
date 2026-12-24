@@ -1704,6 +1704,21 @@ Tính cả hũ, tỉ lệ trả về lý thuyết ước tính từ #% đến #%
 Tỉ lệ trả về lý thuyết của trò này: khoảng #% (chưa tính hũ).|Theoretical return for this game: about #% (jackpot not included).
 Tỉ lệ trả về lý thuyết của trò này: khoảng #% mỗi bước (chưa tính hũ).|Theoretical return for this game: about #% per step (jackpot not included).
 Bạn đã tự khóa đặt cược tới #:#:# #/#/#, chưa mua gói mới được. Gói đang có vẫn chạy và nhận được.|You have locked your own betting until #:#:# #/#/#, so you cannot buy a new package yet. Your current packages keep running and can still be claimed.
+Đổi hình|New picture
+Mã trong hình|Picture code
+Mã gồm # chữ số|#-digit code
+Xì bàng|Double Aces
+Xì dách|Natural 21
+Ngũ linh|Five-card hand
+Thắng thường|Regular win
+Quắc|Bust
+Dằn|Stand
+Đủ # điểm mới được dằn|You need # points to stand
+Cùng bậc hoặc bằng điểm thì hoàn chip.|Same rank or same score: your bet is returned.
+Xì bàng là hai lá A, xì dách là A với #, J, Q hoặc K, ngũ linh là # lá không quá #.|Double Aces is two aces, a Natural 21 is an ace with #, J, Q or K, a five-card hand is # cards not over #.
+Xếp từ lớn xuống: xì bàng, xì dách, ngũ linh, rồi tới điểm.|Highest first: Double Aces, Natural 21, five-card hand, then points.
+A tính #, # hoặc #.|An ace counts as #, # or #.
+Đủ # điểm mới được dằn, nhà cái dằn từ #.|You need # points to stand; the dealer stands from #.
 `;
 const NGU_DS = [['vi', 'Tiếng Việt'], ['en', 'English'], ['zhcn', '简体中文', 'zh-Hans'], ['zhtw', '繁體中文', 'zh-Hant'], ['hi', 'हिन्दी'], ['es', 'Español'], ['fr', 'Français'], ['ar', 'العربية'], ['bn', 'বাংলা'], ['pt', 'Português'],
   ['ru', 'Русский'], ['id', 'Bahasa Indonesia'], ['ja', '日本語'], ['de', 'Deutsch'], ['ko', '한국어'], ['th', 'ไทย'], ['nl', 'Nederlands'], ['pap', 'Papiamentu']];
@@ -1789,13 +1804,13 @@ function enDich(s) {
 // Dich ca trang roi canh moi thay doi
 function nguBat() {
   if (document.title) document.title = enDich(document.title);
-  const TT = ['aria-label', 'placeholder', 'title', 'data-t'];
+  const TT = ['aria-label', 'placeholder', 'title', 'alt', 'data-t'];
   const chu = n => { const p = n.parentNode; if (!p || /^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName) || p.closest?.('[data-goc]')) return; const v = enDich(n.data); if (v !== n.data) n.data = v; };
   const the = e => { for (const k of TT) if (e.hasAttribute(k)) { const o = e.getAttribute(k), v = enDich(o); if (v !== o) e.setAttribute(k, v); } };
   const quet = g => {
     if (g.nodeType === 3) return chu(g);
     if (g.nodeType !== 1) return;
-    the(g); g.querySelectorAll('[aria-label],[placeholder],[title],[data-t]').forEach(the);
+    the(g); g.querySelectorAll('[aria-label],[placeholder],[title],[alt],[data-t]').forEach(the);
     const d = document.createTreeWalker(g, NodeFilter.SHOW_TEXT); while (d.nextNode()) chu(d.currentNode);
   };
   quet(document.body);

@@ -2054,4 +2054,19 @@ Tính cả hũ, tỉ lệ trả về lý thuyết ước tính từ #% đến #%
 Tỉ lệ trả về lý thuyết của trò này: khoảng #% (chưa tính hũ).|Theoretische Rückzahlung dieses Spiels: etwa #% (ohne Jackpot).
 Tỉ lệ trả về lý thuyết của trò này: khoảng #% mỗi bước (chưa tính hũ).|Theoretische Rückzahlung dieses Spiels: etwa #% je Schritt (ohne Jackpot).
 Bạn đã tự khóa đặt cược tới #:#:# #/#/#, chưa mua gói mới được. Gói đang có vẫn chạy và nhận được.|Du hast deine Einsätze bis #:#:# #/#/# selbst gesperrt und kannst daher noch kein neues Paket kaufen. Deine laufenden Pakete bleiben aktiv und lassen sich weiterhin abholen.
+Đổi hình|Anderes Bild
+Mã trong hình|Bildcode
+Mã gồm # chữ số|Code mit # Ziffern
+Xì bàng|Doppel-Ass
+Xì dách|Natürlicher Blackjack
+Ngũ linh|Fünf-Karten-Hand
+Thắng thường|Normaler Gewinn
+Quắc|Überkauft
+Dằn|Halten
+Đủ # điểm mới được dằn|Halten geht erst ab # Punkten
+Cùng bậc hoặc bằng điểm thì hoàn chip.|Bei gleichem Rang oder gleicher Punktzahl gibt es die Chips zurück.
+Xì bàng là hai lá A, xì dách là A với #, J, Q hoặc K, ngũ linh là # lá không quá #.|Doppel-Ass sind zwei Asse, ein natürlicher Blackjack ist ein Ass mit #, J, Q oder K, eine Fünf-Karten-Hand sind # Karten mit höchstens #.
+Xếp từ lớn xuống: xì bàng, xì dách, ngũ linh, rồi tới điểm.|Von hoch nach niedrig: Doppel-Ass, natürlicher Blackjack, Fünf-Karten-Hand, dann Punkte.
+A tính #, # hoặc #.|Ein Ass zählt #, # oder #.
+Đủ # điểm mới được dằn, nhà cái dằn từ #.|Halten geht erst ab # Punkten; die Bank hält ab #.
 `);

@@ -2054,4 +2054,19 @@ Tính cả hũ, tỉ lệ trả về lý thuyết ước tính từ #% đến #%
 Tỉ lệ trả về lý thuyết của trò này: khoảng #% (chưa tính hũ).|Pengembalian teoretis permainan ini: sekitar #% (belum termasuk jackpot).
 Tỉ lệ trả về lý thuyết của trò này: khoảng #% mỗi bước (chưa tính hũ).|Pengembalian teoretis permainan ini: sekitar #% tiap langkah (belum termasuk jackpot).
 Bạn đã tự khóa đặt cược tới #:#:# #/#/#, chưa mua gói mới được. Gói đang có vẫn chạy và nhận được.|Kamu mengunci sendiri taruhanmu sampai #:#:# #/#/#, jadi belum bisa membeli paket baru. Paket yang ada tetap berjalan dan masih bisa diklaim.
+Đổi hình|Ganti gambar
+Mã trong hình|Kode gambar
+Mã gồm # chữ số|Kode # angka
+Xì bàng|Dua As
+Xì dách|Blackjack alami
+Ngũ linh|Lima kartu
+Thắng thường|Menang biasa
+Quắc|Bust
+Dằn|Cukup
+Đủ # điểm mới được dằn|Perlu # poin untuk berhenti
+Cùng bậc hoặc bằng điểm thì hoàn chip.|Peringkat sama atau poin sama: chip dikembalikan.
+Xì bàng là hai lá A, xì dách là A với #, J, Q hoặc K, ngũ linh là # lá không quá #.|Dua As adalah dua kartu A, Blackjack alami adalah A dengan #, J, Q atau K, Lima kartu adalah # kartu tidak lebih dari #.
+Xếp từ lớn xuống: xì bàng, xì dách, ngũ linh, rồi tới điểm.|Dari yang tertinggi: Dua As, Blackjack alami, Lima kartu, lalu poin.
+A tính #, # hoặc #.|A bernilai #, # atau #.
+Đủ # điểm mới được dằn, nhà cái dằn từ #.|Perlu # poin untuk berhenti; bandar berhenti mulai #.
 `);

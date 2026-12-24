@@ -2054,4 +2054,19 @@ Tính cả hũ, tỉ lệ trả về lý thuyết ước tính từ #% đến #%
 Tỉ lệ trả về lý thuyết của trò này: khoảng #% (chưa tính hũ).|このゲームの理論還元率:約 #%（ジャックポットを除く）。
 Tỉ lệ trả về lý thuyết của trò này: khoảng #% mỗi bước (chưa tính hũ).|このゲームの理論還元率:1ステップ約 #%（ジャックポットを除く）。
 Bạn đã tự khóa đặt cược tới #:#:# #/#/#, chưa mua gói mới được. Gói đang có vẫn chạy và nhận được.|#:#:# #/#/# まで賭けを自己ロックしているため、新しいパックはまだ購入できません。現在のパックは継続し、受け取りもできます。
+Đổi hình|画像を変更
+Mã trong hình|画像コード
+Mã gồm # chữ số|# 桁のコード
+Xì bàng|ダブルエース
+Xì dách|ナチュラルブラックジャック
+Ngũ linh|ファイブカード
+Thắng thường|通常の勝ち
+Quắc|バスト
+Dằn|スタンド
+Đủ # điểm mới được dằn|# 点以上でスタンドできます
+Cùng bậc hoặc bằng điểm thì hoàn chip.|同じ役または同点ならチップを返します。
+Xì bàng là hai lá A, xì dách là A với #, J, Q hoặc K, ngũ linh là # lá không quá #.|ダブルエースは A 2枚、ナチュラルブラックジャックは A と #、J、Q、K のいずれか、ファイブカードは # 枚で # 以下です。
+Xếp từ lớn xuống: xì bàng, xì dách, ngũ linh, rồi tới điểm.|強い順に、ダブルエース、ナチュラルブラックジャック、ファイブカード、その次が点数です。
+A tính #, # hoặc #.|A は #、#、# のいずれかで数えます。
+Đủ # điểm mới được dằn, nhà cái dằn từ #.|# 点以上でスタンドできます。親は # からスタンドします。
 `);

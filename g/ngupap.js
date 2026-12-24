@@ -2054,4 +2054,19 @@ Tính cả hũ, tỉ lệ trả về lý thuyết ước tính từ #% đến #%
 Tỉ lệ trả về lý thuyết của trò này: khoảng #% (chưa tính hũ).|Retorno teorétiko di e wega aki: rònt di #% (sin konta jackpot).
 Tỉ lệ trả về lý thuyết của trò này: khoảng #% mỗi bước (chưa tính hũ).|Retorno teorétiko di e wega aki: rònt di #% pa stap (sin konta jackpot).
 Bạn đã tự khóa đặt cược tới #:#:# #/#/#, chưa mua gói mới được. Gói đang có vẫn chạy và nhận được.|Bo a blòkia bo apuestanan te #:#:# dia #/#/#, p'esei bo no por kumpra un pakèt nobo ainda. Bo pakètnan aktual ta sigui kore i bo por tuma nan ainda.
+Đổi hình|Otro imágen
+Mã trong hình|Kódigo di imágen
+Mã gồm # chữ số|Kódigo di # sifra
+Xì bàng|Dos as
+Xì dách|Blackjack natural
+Ngũ linh|Man di sinku karta
+Thắng thường|Gananshi normal
+Quắc|A pasa di mas
+Dằn|Keda
+Đủ # điểm mới được dằn|Bo mester di # punto pa keda
+Cùng bậc hoặc bằng điểm thì hoàn chip.|Si e rango òf e puntonan ta igual, e chipnan ta bèk pa bo.
+Xì bàng là hai lá A, xì dách là A với #, J, Q hoặc K, ngũ linh là # lá không quá #.|Dos as ta dos karta A, blackjack natural ta un A ku #, J, Q òf K, man di sinku karta ta # karta ku no ta pasa #.
+Xếp từ lớn xuống: xì bàng, xì dách, ngũ linh, rồi tới điểm.|Di haltu pa abou: dos as, blackjack natural, man di sinku karta, despues punto.
+A tính #, # hoặc #.|Un A ta konta #, # òf #.
+Đủ # điểm mới được dằn, nhà cái dằn từ #.|Bo mester di # punto pa keda; e banka ta keda for di #.
 `);

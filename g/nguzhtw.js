@@ -2054,4 +2054,19 @@ Tính cả hũ, tỉ lệ trả về lý thuyết ước tính từ #% đến #%
 Tỉ lệ trả về lý thuyết của trò này: khoảng #% (chưa tính hũ).|本遊戲理論返還率:約 #%（未計頭獎）。
 Tỉ lệ trả về lý thuyết của trò này: khoảng #% mỗi bước (chưa tính hũ).|本遊戲理論返還率:每步約 #%（未計頭獎）。
 Bạn đã tự khóa đặt cược tới #:#:# #/#/#, chưa mua gói mới được. Gói đang có vẫn chạy và nhận được.|您已自行鎖定下注至 #:#:# #/#/#，暫時不能購買新套餐。現有套餐照常運行，仍可領取。
+Đổi hình|換一張
+Mã trong hình|圖形驗證碼
+Mã gồm # chữ số|# 位數字驗證碼
+Xì bàng|雙A
+Xì dách|天生二十一點
+Ngũ linh|五小龍
+Thắng thường|普通獲勝
+Quắc|爆牌
+Dằn|停牌
+Đủ # điểm mới được dằn|滿 # 點才能停牌
+Cùng bậc hoặc bằng điểm thì hoàn chip.|牌型相同或點數相同時退還籌碼。
+Xì bàng là hai lá A, xì dách là A với #, J, Q hoặc K, ngũ linh là # lá không quá #.|雙A是兩張 A，天生二十一點是 A 配 #、J、Q 或 K，五小龍是 # 張牌且不超過 # 點。
+Xếp từ lớn xuống: xì bàng, xì dách, ngũ linh, rồi tới điểm.|從大到小：雙A、天生二十一點、五小龍，然後比點數。
+A tính #, # hoặc #.|A 算 #、# 或 #。
+Đủ # điểm mới được dằn, nhà cái dằn từ #.|滿 # 點才能停牌，莊家從 # 點起停牌。
 `);

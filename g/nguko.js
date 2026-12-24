@@ -2054,4 +2054,19 @@ Tính cả hũ, tỉ lệ trả về lý thuyết ước tính từ #% đến #%
 Tỉ lệ trả về lý thuyết của trò này: khoảng #% (chưa tính hũ).|이 게임의 이론 환급률: 약 #% (잭팟 제외).
 Tỉ lệ trả về lý thuyết của trò này: khoảng #% mỗi bước (chưa tính hũ).|이 게임의 이론 환급률: 단계당 약 #% (잭팟 제외).
 Bạn đã tự khóa đặt cược tới #:#:# #/#/#, chưa mua gói mới được. Gói đang có vẫn chạy và nhận được.|#:#:# #/#/#까지 베팅을 직접 잠근 상태라 아직 새 상품을 구매할 수 없습니다. 기존 상품은 계속 진행되며 받을 수 있습니다.
+Đổi hình|그림 바꾸기
+Mã trong hình|그림 코드
+Mã gồm # chữ số|# 자리 숫자 코드
+Xì bàng|더블 에이스
+Xì dách|내추럴 블랙잭
+Ngũ linh|파이브 카드
+Thắng thường|일반 승리
+Quắc|버스트
+Dằn|스탠드
+Đủ # điểm mới được dằn|# 점 이상이어야 스탠드할 수 있습니다
+Cùng bậc hoặc bằng điểm thì hoàn chip.|같은 족보이거나 점수가 같으면 칩을 돌려줍니다.
+Xì bàng là hai lá A, xì dách là A với #, J, Q hoặc K, ngũ linh là # lá không quá #.|더블 에이스는 A 두 장, 내추럴 블랙잭은 A와 #, J, Q, K 중 하나, 파이브 카드는 # 장으로 #을 넘지 않는 패입니다.
+Xếp từ lớn xuống: xì bàng, xì dách, ngũ linh, rồi tới điểm.|높은 순서: 더블 에이스, 내추럴 블랙잭, 파이브 카드, 그다음 점수.
+A tính #, # hoặc #.|A는 #, # 또는 #로 셉니다.
+Đủ # điểm mới được dằn, nhà cái dằn từ #.|# 점 이상이어야 스탠드할 수 있고, 딜러는 #부터 스탠드합니다.
 `);
