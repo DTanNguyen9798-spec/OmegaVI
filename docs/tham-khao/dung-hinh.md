@@ -189,3 +189,20 @@ Commit `5d52c09` (Cao Thấp), `d74ea82` (Sicbo, Hai Nhịp), gộp nhánh chín
 - Không đổi luật, hệ số, số dư, trả chip.
 - `node --test` trừ `live.test.js`: 280 đạt, 5 trượt, các mục trượt y hệt bản trước khi sửa (quay.test.js, Casino Live, nghi vấn, no hũ, 300 người).
 - Còn dở: điện thoại thấp phải cuộn (Sicbo 360x640 khoảng 164 đến 193 px nhưng hàng chip và nút Lắc bám đáy; Hai Nhịp 360x640 cuộn khoảng 105 đến 162 px, hai thẻ và Mở luôn thấy ngay còn hàng chip phải cuộn một phần; Sicbo 844x390 cuộn 57 đến 82 px); luật thu chip ở 380 px thêm cuối cùng chưa chụp lại; chưa làm Gấp đôi, chủ thể trang trí (C), cam kết SHA-256; Sicbo gộp với `claude/may-chu-giu-chip` chưa thử (`g/sicbo.js` chỉ bọc `PLAY.sicbo`); chưa thử trên điện thoại thật.
+
+## Ô sảnh: Rồng Hổ, Xóc Đĩa, Mini Poker, Cao Thấp, Thả Bi (dung-hinh, 24/12/2026)
+
+Chưa commit (agent không chạy git). Không dựng Blender mới.
+
+- Xong: cảnh động trong `g/sanhsong.js` dùng hình trong trò (đầu rồng, hổ và lá bài mới; quân hai mặt; khay gỗ 5 ô; hai nút Cao/Thấp; bảng sao, bi thủy tinh, hệ số mức Vừa). Lớp tĩnh `*/lop/o_*.webp` ghép bằng `assets/generated/nguon/o_sanhmoi.js`, khai ở `g/anh.js`; bỏ kiểu `hamt, hamp, raut, raup` trong `g/anh.css`.
+- `node --test` trừ `live.test.js`: 403 đạt, 0 trượt. Ảnh thử 375x667 và 1280x720.
+- Còn thiếu: băng quảng cáo Rồng Hổ (khung rộng) vẫn là cảnh rồng đấu hổ cũ (`longho/lop/chien0..2`); hình cũ không còn dùng ở ô chưa xóa; chưa thử trên điện thoại thật.
+
+## Bắn cá: cua đồng riêng cho Sông Nước Miền Tây (viet-script, 24/12/2026, chưa commit)
+
+- Trước đó `cuadong` là cua đỏ chấm vàng (thân của Cua giáp cũ thêm gai). Nay là con dựng mới `bccua` trong `assets/generated/nguon/baicat.py`: mai nhẵn nâu ô liu, tám chân nhọn, càng phải to, càng trái bằng 0,64.
+- Lệnh: `baicat.py <thư mục tạm> bccua` (56 khung, 500 px, khoảng 3 phút), rồi `QL=45 ghep.py cuadong <thư mục tạm>/bccua assets/generated/mientay/lop/cuadong.webp`. `baicat.sh` đã có dòng này; phải chạy lại nếu `dungbo.py mientay` đè lên. `thembk.py`, `ghep.py` thêm mục `cuadong`.
+- `g/luoi.js`: dòng `LU_ANH.cuadong` mới, tắt uốn thân, đặt `cao: 39.3948` để vùng trúng đạn đúng như cũ (0,36 x 109,43). Dựng lại thì giữ số này. Không đổi hệ số, tỉ lệ, số dư.
+- Ảnh thử `thu-dung\jackpot-fishing\game-mientay-*.png` (1280x720, 390x844; vài con được ép ra giữa màn để chụp).
+- `node --test` trừ `live.test.js`: 403 đạt, 0 trượt.
+- Còn thiếu: chưa thử trên điện thoại thật.

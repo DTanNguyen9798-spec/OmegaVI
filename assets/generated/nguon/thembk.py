@@ -9,7 +9,7 @@ D=os.path.dirname(os.path.abspath(__file__)); GOC=os.path.abspath(D+'/../../..')
 SO=int(sys.argv[2]) if len(sys.argv)>2 else 1; LG=sys.argv[3] if len(sys.argv)>3 else '4'; THEM=20
 UUTIEN='kiem map carong voitrang ran kiemvang muc bachtuoc kylanbien trau muclua quy lunggu casau thuyquai nghe satthu baba taungam duoi cua haicau caloc canden com neon cavang tuyet denlong he xanh koi krill ech dailua buom tien cobang tomcang mamlua noc haima canhcut cuadong suaden rua ocanh cuatuyet raica ruapha ocbuou'.split()
 THU={'luoi':'ca','longcung':'longcung','bangcuc':'bangcuc','mientay':'mientay','vucsau':'vucsau'}
-BAICAT={'duoi':('bcduoi',520),'rua':('bcrua',500),'cua':('bcghe',500),'muc':('bcmuc',520)}
+BAICAT={'duoi':('bcduoi',520),'rua':('bcrua',500),'cua':('bcghe',500),'muc':('bcmuc',520),'cuadong':('bccua',500)}
 QL=os.environ.get('QL','24')
 os.makedirs(T,exist_ok=True); JS=GOC+'/g/luoi.js'; khoa=threading.Lock()
 def bang():
