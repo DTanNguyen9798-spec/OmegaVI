@@ -32,7 +32,7 @@ Viết ngày 24/12/2026 cho người không phải lập trình viên. **Không 
 | Tiêm SQL | Đọc, xóa cơ sở dữ liệu | Dữ liệu người dùng luôn truyền tách khỏi câu lệnh | Không thấy | Xanh |
 | Xem dữ liệu người khác (IDOR) | Lộ số dư, lịch sử, nhánh đại lý | Máy chủ lấy người chơi từ phiên, không tin số gửi lên | Trang đại lý (chỉ DEV) lấy người từ phiên và có bài thử chỉ thấy nhánh mình; cần rà lại khi đưa lên LIVE | Xanh |
 | Chiếm tài khoản quản trị | Mất toàn bộ quyền điều khiển | Hai lớp, bắt buộc khi `HTTPS=1`. Báo khi vào từ địa chỉ lạ và khi có người dò | Kẻ xấu cố tình đăng nhập sai nhiều lần có thể khóa cửa quản trị 15 phút | Xanh sau khi bật hai lớp |
-| Người trong nhà lạm quyền | Cộng chip, chỉnh tỉ lệ cho người quen | Bốn vai trò. Người không phải Chủ chỉ cộng trừ tối đa 2.000.000 chip mỗi ngày. Nhật ký nối chuỗi. Cảnh báo lệnh từ 10 triệu | Chủ vẫn một mình cộng được 1 tỷ (chỉ có cảnh báo). Chưa có người thứ hai duyệt lệnh lớn | Vàng |
+| Người trong nhà lạm quyền | Cộng chip, chỉnh tỉ lệ cho người quen | Bốn vai trò. Người không phải Chủ chỉ cộng trừ tối đa 2.000.000 chip mỗi ngày. Nhật ký nối chuỗi. Cảnh báo lệnh từ 10 triệu | LIVE: Chủ vẫn một mình cộng được 1 tỷ (chỉ có cảnh báo). DEV: lệnh cộng lớn phải có người thứ hai duyệt | Vàng |
 | DDoS (dội cho sập) | Trang ngừng | Giới hạn 900 lệnh mỗi phút một người, 6.000 mỗi phút một mạng; hàng đợi băm mật khẩu có trần | Tấn công lớn làm nghẽn đường truyền trước khi tới máy chủ. Cần Cloudflare | Đỏ khi lên mạng |
 | Lộ bí mật | Giả phiên, giải mã khóa hai lớp | Không có mật khẩu hay khóa trong kho mã. Tệp `khoa-bi-mat` chỉ chủ máy đọc được và không được phát ra web | Trên Windows, quyền tệp theo tài khoản Windows | Xanh |
 | Thư viện ngoài | Mã độc lẫn vào gói cài | Không dùng gói ngoài nào | Node.js phải tự cập nhật. Phông chữ tải từ Google | Xanh |
@@ -68,6 +68,21 @@ Thử lại bất cứ lúc nào: `node --test test/phongthu.test.js` và `node 
 ## Cách dùng phần mới
 - **Hai lớp:** trang quản trị, mục **Bảo vệ**, bấm **Cài đặt**. Nhập khóa vào Google Authenticator hoặc Aegis, gõ mã 6 số. **Chép 8 mã dự phòng ra giấy.** Mất cả điện thoại lẫn mã dự phòng thì chạy trên máy chủ: `node server.js --tat-2lop <tên>`.
 - **Vai trò:** Chủ, Quản lý, Kế toán, Hỗ trợ. Tài khoản có sẵn đều là Chủ. Đổi ở mục Bảo vệ hoặc `node server.js --vai-tro <tên> <chu|quanly|ketoan|hotro>`. Chức năng mới mà quên khai quyền thì chỉ Chủ dùng được.
+- **Hỗ trợ, cửa hàng mô phỏng, phát chip (chỉ DEV):**
+
+  | Việc | Hỗ trợ | Kế toán | Quản lý | Chủ |
+  |---|---|---|---|---|
+  | Xem, trả lời, sửa phiếu hỗ trợ; xem báo cáo hỗ trợ | có | không | có | có |
+  | Sửa mẫu trả lời, nạp phiếu mẫu | không | không | có | có |
+  | Xem sổ đơn cửa hàng mô phỏng | có | có | có | có |
+  | Khóa mua | có | không | có | có |
+  | Mở khóa mua | không | không | có | có |
+  | Duyệt, hủy đơn chờ; hoàn đơn | không | không | có | có |
+  | Đổi gói chip | không | không | không | có |
+  | Xem mức phát chip và báo cáo, ước tính | không | có | có | có |
+  | Đổi, hủy hẹn mức phát chip | không | không | có | có |
+
+- **Người thứ hai duyệt (chỉ DEV):** một quản trị cộng từ 10.000.000 chip hay điểm trong một ngày (một lệnh hoặc cộng dồn) thì lệnh làm tổng chạm mức đó không được áp dụng mà nằm chờ ở mục **Bảo vệ**. Người khác (Chủ hoặc Quản lý có quyền làm chính lệnh đó) bấm Duyệt thì mới áp dụng; người xin chỉ rút lại được. Chờ quá 24 giờ thì hết hạn. Tính cả: cộng, chuyển số dư, cấp chip cho máy, tạo tài khoản máy, giao chip đơn chờ. Chưa tính: mức phát tự động, mã khuyến mãi, gói chip, công cụ Dev. Chỉ có một quản trị thì lệnh lớn không ai duyệt được: tạo thêm tài khoản.
 - **Nhật ký:** `node server.js --kiem-nhat-ky` in ra "dấu cuối". Chép dấu này ra ngoài mỗi tuần: nếu ai cắt mất đoạn cuối nhật ký thì dấu sẽ khác, còn máy không tự biết được. Người lấy được cả tệp `khoa-bi-mat` thì làm giả được nhật ký.
 - **Cảnh báo** hiện ở mục Bảo vệ và cửa sổ máy chủ. Chưa gửi về điện thoại.
 - **Người chơi** đổi mật khẩu và xóa tài khoản trong menu. Xóa là bỏ tên, số điện thoại, chip; dòng sổ và nhật ký cũ vẫn giữ để đối chiếu, trong đó còn tên cũ.
@@ -112,6 +127,6 @@ Khi nghi bị xâm nhập: đăng xuất mọi quản trị ở mục Bảo vệ
 - Một người nhiều tài khoản trên nhiều mạng; hai người thông đồng.
 - DDoS lớn nếu không có Cloudflare.
 - Người có quyền trên máy chủ, hoặc máy của quản trị bị nhiễm mã độc.
-- Lệnh lớn của Chủ không cần người thứ hai duyệt.
+- LIVE: lệnh lớn của Chủ không cần người thứ hai duyệt (bản DEV đã cần).
 - DEV: mức sảnh quản trị đặt cho bài (tiến lên, phỏm, poker...) chỉ áp ở giao diện; gọi thẳng `/api/choi` vẫn đặt được mức ngoài sảnh (trong khoảng 10 đến 10 triệu) và không bị ghi nghi vấn. Bắn cá thì máy chủ có chặn.
 - Cảnh báo chưa gửi về điện thoại; sao lưu chưa tự chạy.
