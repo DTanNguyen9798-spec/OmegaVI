@@ -14,7 +14,7 @@ function hopLuat() {
   try { require(path.join(ROOT, 'maychoi.js')).nap(); } finally { vm.runInContext = chay; }
   return [...ra, doc('dev/kichban.js'), doc('dev/thu.js')];
 }
-const luatGoi = () => `window.LUAT_GOI = { hop: ${JSON.stringify(hopLuat())}, cjs: {${['choi.js', 'soi.js'].map(f => `\n'${f}': function (module, exports, require) {\n${doc(f)}\n}`)} } };\n`;
+const luatGoi = () => `window.LUAT_GOI = { hop: ${JSON.stringify(hopLuat())}, cjs: {${['choi.js', 'soi.js'].map(f => `\n'${f}': function (module, exports, require, setImmediate) {\n${doc(f)}\n}`)} } };\n`;
 
 function css(f) {
   return doc(f)

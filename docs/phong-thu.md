@@ -36,7 +36,7 @@ Viết ngày 24/12/2026 cho người không phải lập trình viên. **Không 
 | DDoS (dội cho sập) | Trang ngừng | Giới hạn 900 lệnh mỗi phút một người, 6.000 mỗi phút một mạng; hàng đợi băm mật khẩu có trần | Tấn công lớn làm nghẽn đường truyền trước khi tới máy chủ. Cần Cloudflare | Đỏ khi lên mạng |
 | Lộ bí mật | Giả phiên, giải mã khóa hai lớp | Không có mật khẩu hay khóa trong kho mã. Tệp `khoa-bi-mat` chỉ chủ máy đọc được và không được phát ra web | Trên Windows, quyền tệp theo tài khoản Windows | Xanh |
 | Thư viện ngoài | Mã độc lẫn vào gói cài | Không dùng gói ngoài nào | Node.js phải tự cập nhật. Phông chữ tải từ Google | Xanh |
-| Mất dữ liệu | Mất hết tài khoản | `--sao-luu` và `--thu-khoi-phuc` | Chưa tự chạy theo lịch, chưa tự chép sang máy khác | Đỏ khi lên mạng |
+| Mất dữ liệu | Mất hết tài khoản | Máy chủ tự sao lưu mỗi 24 giờ, mở thử từng bản, giữ 14 bản; `--sao-luu` và `--thu-khoi-phuc` | Chưa tự chép sang máy khác | Đỏ khi lên mạng |
 | Máy chủ DEV hay công cụ ép bài lọt ra mạng | Ai cũng chọn được kết quả, cộng chip, không cần mật khẩu | DEV chỉ nghe trên máy này, từ chối lệnh đi qua đường hầm hay proxy. LIVE chỉ phát tệp có tên trong danh sách. Gói LIVE không chứa tệp DEV | Một đường hầm xóa sạch mọi dấu vết proxy thì DEV không nhận ra. Đừng bao giờ mở đường hầm vào cổng 8130 | Xanh nếu làm đúng |
 
 ## Kết quả thử thật
@@ -85,7 +85,7 @@ Thử lại bất cứ lúc nào: `node --test test/phongthu.test.js` và `node 
 
 - **Người thứ hai duyệt (chỉ DEV):** một quản trị cộng từ 10.000.000 chip hay điểm trong một ngày (một lệnh hoặc cộng dồn) thì lệnh làm tổng chạm mức đó không được áp dụng mà nằm chờ ở mục **Bảo vệ**. Người khác (Chủ hoặc Quản lý có quyền làm chính lệnh đó) bấm Duyệt thì mới áp dụng; người xin chỉ rút lại được. Chờ quá 24 giờ thì hết hạn. Tính cả: cộng, chuyển số dư, cấp chip cho máy, tạo tài khoản máy, giao chip đơn chờ. Chưa tính: mức phát tự động, mã khuyến mãi, gói chip, công cụ Dev. Chỉ có một quản trị thì lệnh lớn không ai duyệt được: tạo thêm tài khoản.
 - **Nhật ký:** `node server.js --kiem-nhat-ky` in ra "dấu cuối". Chép dấu này ra ngoài mỗi tuần: nếu ai cắt mất đoạn cuối nhật ký thì dấu sẽ khác, còn máy không tự biết được. Người lấy được cả tệp `khoa-bi-mat` thì làm giả được nhật ký.
-- **Cảnh báo** hiện ở mục Bảo vệ và cửa sổ máy chủ. Chưa gửi về điện thoại.
+- **Cảnh báo** hiện ở mục Bảo vệ và cửa sổ máy chủ. Gửi ra ngoài được qua webhook (`CANH_BAO_URL`), tắt sẵn, xem HUONG-DAN mục 5.
 - **Người chơi** đổi mật khẩu và xóa tài khoản trong menu. Xóa là bỏ tên, số điện thoại, chip; dòng sổ và nhật ký cũ vẫn giữ để đối chiếu, trong đó còn tên cũ.
 
 ## Lấy lại mật khẩu (chỉ DEV)
@@ -123,7 +123,7 @@ Phương án rẻ nhất, theo thứ tự. Giá là ước lượng, xem lại t
 | 6. Chạy | `HTTPS=1 PROXY=1 TEN_MIEN=<tên miền> TZ=Asia/Ho_Chi_Minh node server.js`, giữ `HOST` mặc định | 0 |
 | 7. Tường lửa | Chặn mọi cổng vào; SSH chỉ bằng khóa, tắt mật khẩu | 0 |
 | 8. Tài khoản bên ngoài | Bật hai lớp cho Cloudflare, nhà bán tên miền, VPS, GitHub, email. Mất một trong số này là mất trang | 0 |
-| 9. Sao lưu | Mỗi đêm `--sao-luu`, chép sang máy khác. Mỗi tháng `--thu-khoi-phuc <tệp>`. Cất `khoa-bi-mat` **riêng** với bản sao | 0 nếu chép về máy nhà |
+| 9. Sao lưu | Máy chủ tự sao lưu mỗi ngày; chép sang máy khác. Mỗi tháng `--thu-khoi-phuc <tệp>`. Cất `khoa-bi-mat` **riêng** với bản sao | 0 nếu chép về máy nhà |
 | 10. Cập nhật | Hệ điều hành tự vá; Node.js bản LTS, xem mỗi tháng | 0 |
 | 11. Giám sát | Dịch vụ gọi thử trang miễn phí, báo qua email khi trang ngừng. Xem mục Bảo vệ mỗi ngày | 0 |
 | 12. Kiểm thử độc lập | Rẻ nhất: nhờ một lập trình viên khác thử theo bảng trên. Trước khi có tiền thật: thuê đơn vị chuyên nghiệp | Từ 0; thuê thật thường vài nghìn USD |
@@ -136,4 +136,4 @@ Khi nghi bị xâm nhập: đăng xuất mọi quản trị ở mục Bảo vệ
 - DDoS lớn nếu không có Cloudflare.
 - Người có quyền trên máy chủ, hoặc máy của quản trị bị nhiễm mã độc.
 - LIVE: lệnh lớn của Chủ không cần người thứ hai duyệt (bản DEV đã cần).
-- Cảnh báo chưa gửi về điện thoại; sao lưu chưa tự chạy.
+- Cảnh báo ra điện thoại chỉ có khi tự khai webhook; máy chủ sập thì không báo. Sao lưu chưa tự chép sang máy khác.
