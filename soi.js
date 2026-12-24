@@ -45,7 +45,7 @@ function pdBac(h) {
 // Tien tra le lam tron len hoac xuong: nhan so trong van neu lech duoi 1 chip so voi muc x he so
 const lech1 = (back, dung) => Math.abs(back - dung) < 1 ? back : Math.floor(dung);
 const LUAT = {
-  taixiu: [2, TRAN, [0, 2]], baucua: [4], xidach: [2.5, TRAN, [0, 1, 2, 2.5]], caothap: [MAT, TRAN], baicao: [3, TRAN, [0, 1, 1.9, 3]], lieng: [3.8, TRAN], vongquay: [8, TRAN, [0, .5, 1, 1.5, 2, 3, 8]], loto: [100, TRAN, [0, 1, 2, 4, 9, 25, 100]], pokerdoi: [800, TRAN, [0, 1, 2, 3, 4, 5, 7, 25, 50, 800]], xocdia: [15], leothap: [6298.56, TRAN, LT_HE], caothe: [100, TRAN, [0, ...CT_HE]],
+  taixiu: [2, TRAN, [0, 2]], baucua: [4], xidach: [2.5, TRAN, [0, 1, 2, 2.5]], caothap: [MAT, TRAN], baicao: [3, TRAN, [0, 1, 1.9, 3]], lieng: [3.8, TRAN], vongquay: [8, TRAN, [0, .5, 1, 1.5, 2, 3, 8]], loto: [100, TRAN, [0, 1, 2, 4, 9, 25, 100]], duathu: [20], pokerdoi: [800, TRAN, [0, 1, 2, 3, 4, 5, 7, 25, 50, 800]], xocdia: [15], leothap: [6298.56, TRAN, LT_HE], caothe: [100, TRAN, [0, ...CT_HE]],
   demla: [3.85, TRAN], tienlen: [3.8, TRAN, [0, 3.8]], phom: [3.8, TRAN, [0, 3.8]], poker: [1000, TRAN, [0, 2, 6, 9, 15, 25, 45, 150, 400, 1000]],
   denlong: [48050, TRAN], caoboi: [MAT * 10, TRAN], movang: [1975, TRAN], rongbien: [9300, TRAN], xuongkeo: [8400, TRAN], trungthu: [MAT, TRAN], vuontrai: [MAT, TRAN],
   thantai: [500, TRAN], khongoc: [2500, TRAN], ruong: [100, TRAN], luoi: [150], longcung: [150], bangcuc: [150], mientay: [150], vucsau: [150], dieu: [1000, TRAN],

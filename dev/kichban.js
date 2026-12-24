@@ -35,12 +35,23 @@ const DEV_KICHBAN = (() => {
   // Lo To: thu tu bi muon ra, di theo cach xao cua loRut; to dang cam la loTo
   const biLoto = muon => { const a = Array.from({ length: 90 }, (_, i) => i + 1); return { q: muon.map((t, i) => { const j = a.indexOf(t); [a[i], a[j]] = [a[j], a[i]]; return j - i; }) }; };
   const ngoaiTo = () => Array.from({ length: 90 }, (_, i) => i + 1).filter(n => !loTo.flat().includes(n)).map(n => [rnd(1e6), n]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
+  // Dua Thu: ep ca thu hang theo cach rut cua dtRut (moi lan lay mot con trong cac con con lai)
+  const dtEp = thu => { const con = DT.map(x => [x[0], x[2]]); return { q: thu.map(k => { const i = con.findIndex(c => c[0] === k), v = con.slice(0, i).reduce((s, c) => s + c[1], 0); con.splice(i, 1); return v; }) }; };
+  const dtDau = (...dau) => dtEp([...dau, ...DT.map(x => x[0]).filter(k => !dau.includes(k))]);
+  const dtTraCon = k => (dtBets[k] || 0) * DT_HE[k], dtXep = () => DT.map(x => x[0]).sort((a, b) => dtTraCon(a) - dtTraCon(b));
+  const dtKhac = () => dtXep()[0]; // con khong dat (hoac dat tra it nhat)
   return {
     // Lieng chia xen ke tu cuoi bo: ban, may 1, 2, 3. Ba may trong ca ba van deu du manh de theo o moi cap
     lieng: {
       thang: kb('Sáp Át', 'Bạn ba lá A, ba máy đều Ảnh: bấm Theo gà hay Tố đều thắng cả gà', () => ({ bai: bo([], [[14, 3], [11, 0], [11, 1], [11, 2], [14, 2], [12, 0], [12, 1], [12, 2], [14, 1], [13, 0], [13, 1], [13, 2]]) })),
       thua: kb('Máy có Sáp', 'Bạn 1 điểm, Mèo Mun ba lá A: theo là thua', () => ({ bai: bo([], [[2, 0], [14, 3], [11, 1], [11, 2], [3, 0], [14, 2], [12, 1], [12, 2], [6, 1], [14, 1], [13, 1], [13, 2]]) })),
       suyt: kb('Suýt: 9 điểm thua Ảnh', 'Bạn 9 điểm, ba máy đều Ảnh', () => ({ bai: bo([], [[2, 0], [11, 0], [11, 1], [11, 2], [3, 0], [12, 0], [12, 1], [12, 2], [4, 1], [13, 0], [13, 1], [13, 2]]) })),
+    },
+    duathu: {
+      nho: kb('Con đặt về nhất, lời ít nhất', 'Con bạn đặt có mức trả nhỏ nhất mà vẫn lời về nhất', () => dtDau(dtXep().find(k => dtTraCon(k) > Object.values(dtBets).reduce((a, b) => a + b, 0)) ?? dtXep().at(-1))),
+      lon: kb('Con đặt trả cao nhất về nhất', 'Con bạn đặt trả nhiều nhất về nhất', () => dtDau(dtXep().at(-1))),
+      truot: kb('Con bạn không đặt về nhất', 'Đặt cả sáu con thì con trả ít nhất về nhất', () => dtDau(dtKhac())),
+      suyt: kb('Suýt: con đặt về nhì', 'Con bạn đặt trả nhiều nhất về sát sau con khác', () => { const a = dtXep().at(-1); return dtDau(dtXep().find(k => k !== a), a); }),
     },
     loto: {
       kinhsom: hu('Kinh ở bi thứ 5', 'Hàng đầu đủ ngay 5 bi đầu', () => biLoto([...loTo[0], ...ngoaiTo()].slice(0, 60))),

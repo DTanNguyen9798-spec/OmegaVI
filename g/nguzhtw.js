@@ -1768,6 +1768,23 @@ Số dư đã tới mức dừng, tự bắn đã tắt|餘額已到停止線,�
 : chọn số viên (mặc định #) và mức số dư để dừng, mỗi viên vẫn trừ chip như thường.|:選擇發數(預設 #)和停止餘額;每發仍照常扣籌碼。
 Xem ngay|立即查看
 Tạo xong sẽ hiện mã khôi phục một lần: chép lại để dùng khi quên mật khẩu.|註冊完成後復原碼只顯示一次:請抄下來,忘記密碼時使用。
+Đua Thú|猛獸競速
+Báo Đốm|斑點豹
+Ngựa Ô|黑駿馬
+Sói Xám|灰狼
+Hươu Sừng|雄鹿
+Hổ Vằn|斑紋虎
+Bò Tót|鬥牛
+Đặt thêm hoặc bấm Đua|繼續下注或點開賽
+Đua (#)|開賽 (#)
+Đua nhanh|快速比賽
+Đang đua|比賽中
+Đường đua|賽道
+Về nhất|第一名
+Sáu con đua, chọn con về nhất; đặt được nhiều con.|六隻動物賽跑，選第一名；可押多隻。
+Hệ số là số chip nhận lại khi con đó về nhất, gồm cả tiền đặt.|倍數是該動物獲勝時返還的籌碼，含本金。
+Thứ hạng được chốt lúc bấm Đua, đường đua chỉ diễn lại.|名次在點開賽時已定，賽道只是重現。
+Tổng trả về lý thuyết từ #% đến #% tùy con.|理論總返還率因動物而異，從 #% 到 #%。
 Liêng|越南三張
 Úp|棄牌
 Theo gà|跟注

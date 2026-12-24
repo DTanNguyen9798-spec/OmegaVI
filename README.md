@@ -8,7 +8,9 @@ Sảnh game giải trí chạy trên trình duyệt. Điểm và chip chỉ dùn
 
 Sao lưu: `node server.js --sao-luu`; thử bản sao: `--thu-khoi-phuc <tệp>`. Gói đưa lên máy chủ, không có mã DEV: `node dong-goi.js`. Bảo mật: `docs/phong-thu.md`. Kiểm thử: `node --test`. Cần Node 24 trở lên.
 
-Biến môi trường của `server.js`: `PORT` (mặc định 8123), `HOST` (mặc định 127.0.0.1), `OMEGAVI_DATA` (thư mục dữ liệu, mặc định `data/`), `TEN_MIEN` (tên miền được phép, cách nhau bằng dấu phẩy), `HTTPS=1` (khi đứng sau proxy HTTPS; máy chủ không tự chạy HTTPS), `PROXY=1` (chỉ bật khi proxy chạy cùng máy và ghi `X-Forwarded-For`, để giới hạn đăng nhập tính đúng IP từng khách), `CASINO_NGOAI` (xem `docs/cong-casino.md`).
+Biến môi trường của `server.js`: `PORT` (mặc định 8123), `HOST` (mặc định 127.0.0.1), `OMEGAVI_DATA` (thư mục dữ liệu, mặc định `data/`), `TEN_MIEN` (tên miền được phép, cách nhau bằng dấu phẩy), `HTTPS=1` (khi đứng sau proxy HTTPS; máy chủ không tự chạy HTTPS), `PROXY=1` (chỉ bật khi proxy chạy cùng máy và ghi `X-Forwarded-For`, để giới hạn đăng nhập tính đúng IP từng khách), `TZ` (múi giờ), `SAO_LUU_GIO` (tự sao lưu mỗi mấy giờ, mặc định 24, 0 là tắt), `SAO_LUU_GIU` (giữ mấy bản, mặc định 14), `CANH_BAO_URL` (webhook cảnh báo, tắt sẵn), `CASINO_NGOAI` (xem `docs/cong-casino.md`). Trừ `CASINO_NGOAI`, các mục này đặt được trong tệp `may-chu.env` cạnh `server.js`; biến môi trường được ưu tiên hơn.
+
+Lệnh khác của `server.js`: `--vai-tro <tên> <chu|quanly|ketoan|hotro>`, `--tat-2lop <tên>`, `--kiem-nhat-ky`, `--thu-canh-bao`.
 
 Đừng chạy máy chủ tĩnh khác (như `python -m http.server`) ở thư mục này: nó phát luôn cơ sở dữ liệu trong `data/`.
 
@@ -18,19 +20,23 @@ Biến môi trường của `server.js`: `PORT` (mặc định 8123), `HOST` (m�
 - `node dev.js tao-admin <tên>`: quản trị riêng của bản Dev (http://localhost:8130/admin.html).
 - `node dev.js accounts …`: tài khoản thử, chip, điểm. `node dev.js next …`: sắp ván kế.
 - `node dev.js angian [trò|maychu] [--van <số>]`: thử ăn gian trên máy chủ tạm. `node dev.js nghivan`: xem nghi vấn.
+- `node dev.js doichieu`: so sổ cái với ví.
 - Xem đủ lệnh: `node dev.js --help`.
 
+Chỉ bản Dev có: ví khóa (chỉ máy chủ đổi chip) và sổ cái; "Ván của tôi" ở `/toi` (biên lai, tự kiểm kết quả, giới hạn chơi); lấy lại mật khẩu; giới thiệu, đại lý, đầu tư mô phỏng; cửa hàng chip mô phỏng và trợ giúp; phát hiện nhiều tài khoản; cấp máy 5 bậc; phát chip. Cách dùng: `HUONG-DAN.md`.
+
 ## Trò chơi
-39 trò, khai trong `config.js`:
+40 trò, khai trong `config.js`:
 - Xúc xắc: Tài Xỉu, Bầu Cua, Xóc Đĩa, Tài Xỉu Hai Nhịp, Sicbo.
 - Bài lá: Xì Dách, Cao Thấp, Tiến Lên, Tiến Lên Đếm Lá, Phỏm, Bài Cào, Poker Năm Lá, Poker Đổi Bài.
 - Quay hình: Phố Đèn Lồng, Thị Trấn Bụi Đỏ, Mỏ Vàng Chuột Chũi, Rồng Biển Mây, Xưởng Kẹo Trái Cây, Rương Vịnh Biếc, Đêm Trung Thu, Thần Tài 3x3, Kho Ngọc Cổ, Vườn Trái Ngọt.
-- Bàn chơi: Vòng Quay Lộc, Bánh Xe Vịnh, Baccarat, Rồng Hổ, Keno.
+- Bàn chơi: Lô Tô, Vòng Quay Lộc, Bánh Xe Vịnh, Baccarat, Rồng Hổ, Keno.
 - Giải trí: Mẻ Lưới Đầy, Sông Nước Miền Tây, Vực Sâu, Long Cung, Biển Băng, Diều Gặp Gió, Thả Bi, Thuyền Vượt Sóng, Leo Tháp, Cào Thẻ, Đảo Kho Báu.
 
 Tài Xỉu có **Nặn bát** và lịch sử các ván gần đây. Xóc Đĩa và Bầu Cua có **Cược lại**, **Gấp đôi**.
 
 Vài trò mới (mức trả là mức gốc, quản trị chỉnh được):
+- **Lô Tô:** tờ 3 hàng 5 số, rút tối đa 60 bi trong 90, kinh càng sớm thưởng càng lớn. Trả về 96,39%.
 - **Vòng Quay Lộc:** bánh xe 24 ô bằng nhau, hệ số từ x0 đến x8. Trả về 95,83%.
 - **Poker Đổi Bài:** chia năm lá, chọn lá giữ, đổi một lần. Đôi J trở lên mới có thưởng. Trả về khoảng 96,15% khi giữ tối ưu.
 - **Leo Tháp:** 8 tầng, 4 độ khó, mỗi tầng chọn một ô tránh bẫy. Qua ít nhất một tầng thì được dừng lấy thưởng. Trả về 96%.
@@ -55,8 +61,12 @@ Năm bàn chung (Rồng Hổ, Baccarat, Roulette, Sicbo, Xóc Đĩa) ở đầu 
 - `g/tile.js`, `maychoi.js`: mức trả của từng trò và máy tính thử mức đó. `g/sukien.js`: cửa sổ sự kiện và slide ở sảnh.
 - `server.js`: trang tĩnh, tài khoản, khuyến mãi, quản trị. Dữ liệu ở `data/` (không đưa lên git).
 - `admin-bc.js`, `baocao-tinh.js`: trang Báo cáo. `soi.js`: ghi dấu hiệu lạ khi lưu ví.
+- `cauhinh.js` (cấu hình, `may-chu.env`), `phongthu.js` (xác thực hai lớp, vai trò, hạn mức), `saoluu.js`, `canhbao.js`: vận hành.
+- `tep-live.js` (danh sách tệp bản thật được phát), `dong-goi.js` (đóng gói).
+- `socai.js`, `vi.js`: sổ cái và ví khóa (đang dùng ở Dev).
+- `gioithieu*`, `daily*`, `dautu*`, `khuyenmai*`, `cuahang*`, `hotro*`, `vanhanh*`, `khoiphuc*`, `datk.js`, `phat-*`, `baocao-dev.js`: tính năng chỉ có ở Dev.
 - `dev.js`, `dev/`: công cụ Dev. `choi.js` (máy chủ rút ván), `dangky.js` (captcha đăng ký): hiện chỉ bản Dev dùng.
 - `test/`: kiểm thử (`node --test`). `tai/`: đo tải.
 
 ## Giới hạn hiện tại
-Khách lưu ở trình duyệt, tài khoản lưu ở máy chủ. Trừ Casino Live, kết quả ván chơi tính ở trình duyệt nên máy chủ không chứng thực được số chip (riêng bản Dev, Tài Xỉu đã rút ở máy chủ). Chưa có HTTPS, chưa sẵn sàng đưa lên mạng.
+Bản thật (`server.js`): khách lưu ở trình duyệt, tài khoản lưu ở máy chủ; trừ Casino Live, kết quả ván tính ở trình duyệt nên người chơi sửa được số chip. Bản Dev: khi đã đăng nhập, máy chủ rút kết quả và giữ chip; phần này chưa chuyển sang bản thật. Máy chủ không tự chạy HTTPS. Chưa sẵn sàng đưa lên mạng.

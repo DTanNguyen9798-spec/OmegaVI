@@ -4,8 +4,9 @@
 // Moi duong cong khai tra loi GIONG NHAU du ten co ton tai hay khong.
 const crypto = require('node:crypto');
 const PT = require('./phongthu.js'), { coSoThe } = require('./vanhanh.js');
-const GIO = 36e5, NGAY = 864e5, HAN_CHO = 7 * NGAY, HAN_DUNG = 3 * NGAY, TOI_DA_CHO = 500;
+const GIO = 36e5, NGAY = 864e5, HAN_CHO = 7 * NGAY, HAN_DUNG = 3 * NGAY, SDT_CU = 7 * NGAY, TOI_DA_CHO = 500;
 const SAI_MA = 'Không đặt lại được. Kiểm tra tên và mã khôi phục.';
+const DANG_KHOA = 'Tài khoản đang tạm khóa vì có người báo bị chiếm. Vào trang Quên mật khẩu: dùng mã phiếu để đặt mật khẩu mới. Nếu bạn không báo việc này, gửi yêu cầu hỗ trợ ở đó ngay.';
 const SAI_PHIEU = 'Chưa dùng được: yêu cầu chưa được duyệt, còn trong thời gian chờ, đã hết hạn, hoặc thông tin không đúng.';
 const TEP = Object.fromEntries(['khoiphuc.html', 'khoiphuc-web.js', 'khoiphuc-sanh.js', 'qt-khoiphuc.html', 'qt-khoiphuc.js'].map(f => ['/' + f, f]));
 
@@ -19,7 +20,11 @@ function gan({ store, Err, pub, player, admin, getPlayer, reason, lim, playerOf,
   const { db, q, tx, audit, khoa } = store, loi = (m, st = 400) => { throw new Err(st, m); };
   const cho = LIM.kpCho ?? NGAY;
   db.exec(`CREATE TABLE IF NOT EXISTS kp_ma(pid INTEGER PRIMARY KEY, bam TEXT NOT NULL, at INTEGER NOT NULL);
-    CREATE TABLE IF NOT EXISTS kp_yc(id INTEGER PRIMARY KEY AUTOINCREMENT, pid INTEGER, bam TEXT NOT NULL, nd TEXT NOT NULL, sdt INTEGER, tt TEXT NOT NULL, luc INTEGER NOT NULL, duyet INTEGER, tu INTEGER, chiem INTEGER NOT NULL DEFAULT 0, ai TEXT NOT NULL DEFAULT '')`);
+    CREATE TABLE IF NOT EXISTS kp_yc(id INTEGER PRIMARY KEY AUTOINCREMENT, pid INTEGER, bam TEXT NOT NULL, nd TEXT NOT NULL, sdt INTEGER, tt TEXT NOT NULL, luc INTEGER NOT NULL, duyet INTEGER, tu INTEGER, chiem INTEGER NOT NULL DEFAULT 0, ai TEXT NOT NULL DEFAULT '');
+    CREATE TABLE IF NOT EXISTS kp_khoa(pid INTEGER PRIMARY KEY, at INTEGER NOT NULL, ai TEXT NOT NULL)`);
+  // Co dong trong kp_khoa: tai khoan bi chiem, mat khau cu va ma khoi phuc khong dung duoc cho toi khi dat mat khau moi bang phieu, hoac Chu mo lai.
+  // Khong tu mo khi phieu het han (ke chiem chi can doi). phongthu.js cung xem bang nay khi doi mat khau, xoa tai khoan
+  const biKhoa = pid => !!q('SELECT 1 FROM kp_khoa WHERE pid = ?').get(pid);
 
   // Ma gan voi mat khau luc cap: doi mat khau thi ma cu (ke ca ma ke chiem da lay) het hieu luc
   const bamMa = (p, ma) => crypto.createHmac('sha256', khoa).update(`${p.id}|${ma}|${Buffer.from(p.hash).toString('hex')}`).digest('hex');
@@ -51,12 +56,15 @@ function gan({ store, Err, pub, player, admin, getPlayer, reason, lim, playerOf,
       const { p, cach } = tim();
       q('UPDATE players SET salt = ?, hash = ?, ver = ver + 1 WHERE id = ?').run(salt, hash, p.id);
       q("DELETE FROM sessions WHERE kind = 'p' AND uid = ?").run(p.id);
-      huyYc(p.id);
+      huyYc(p.id); q('DELETE FROM kp_khoa WHERE pid = ?').run(p.id);
       audit('(người chơi)', 'Đặt lại mật khẩu', `#${p.id} bằng ${cach}`);
       return { ma: capMa(p.id) };
     });
   }
-  const dangNhap = c => { const p = playerOf(c); if (!p) loi('Phiên đã hết, hãy đăng nhập lại.', 401); return p; };
+  // Khach khai dung so dien thoai da luu tu truoc it nhat 7 ngay (ke chiem vua doi so thi khong tinh): duyet "bi chiem" khoi cho.
+  // Khong co bang chung nay thi van khoa ngay nhung phieu phai cho, de chu that bi bao gia con kip len tieng
+  const sdtTin = y => y.sdt === 1 && !!q('SELECT 1 FROM sdt WHERE pid = ? AND at <= ?').get(y.pid, y.luc - SDT_CU);
+  const dangNhap = c => { const p = playerOf(c); if (!p) loi('Phiên đã hết, hãy đăng nhập lại.', 401); if (biKhoa(p.id)) loi(DANG_KHOA, 403); return p; };
 
   const routes = {
     'GET /api/kp/toi': player(0, c => {
@@ -72,14 +80,14 @@ function gan({ store, Err, pub, player, admin, getPlayer, reason, lim, playerOf,
       lim.refund(`kpcap:${p.id}`);
       return tx(() => { const n = dangNhap(c); if (Buffer.compare(n.hash, p.hash)) loi('Tài khoản vừa thay đổi, thử lại.', 409); huyYc(n.id); return { ma: capMa(n.id) }; }); // go dung mat khau: khong mat mat khau
     }),
-    'POST /api/kp/huy': player(256, c => { huyYc(c.player.id); return {}; }),
+    'POST /api/kp/huy': player(256, c => { if (biKhoa(c.player.id)) loi(DANG_KHOA, 403); huyYc(c.player.id); return {}; }),
 
     'POST /api/kp/dat': pub(2048, async c => {
       const key = tenKhoa(c.body.name), ma = gon(c.body.ma), hoan = dem(c, 'kp', key);
       const ra = await datMk(c, key, () => {
         const p = theoTen(key), m = p && q('SELECT bam FROM kp_ma WHERE pid = ?').get(p.id);
         const dung = bang(bamMa(p ?? { id: 0, hash: Buffer.alloc(32) }, ma), m?.bam ?? '0'.repeat(64));
-        if (!m || !dung) loi(SAI_MA);
+        if (!m || !dung || biKhoa(p.id)) loi(SAI_MA); // ke biet mat khau tu cap duoc ma moi, nen luc bi khoa ma cung khong dung duoc
         return { p, cach: 'mã khôi phục' };
       });
       hoan(); return ra;
@@ -115,9 +123,9 @@ function gan({ store, Err, pub, player, admin, getPlayer, reason, lim, playerOf,
 
     'GET /api/admin/kp': admin(() => {
       don();
-      return { choGio: cho / GIO, ds: q(`SELECT y.id, y.pid, y.nd, y.sdt, y.tt, y.luc, y.duyet, y.tu, y.chiem, y.ai, p.name, p.created, p.seen, p.locked,
+      return { choGio: cho / GIO, khoa: q('SELECT k.pid, k.at, k.ai, p.name FROM kp_khoa k JOIN players p ON p.id = k.pid ORDER BY k.at DESC').all(), ds: q(`SELECT y.id, y.pid, y.nd, y.sdt, y.tt, y.luc, y.duyet, y.tu, y.chiem, y.ai, p.name, p.created, p.seen, p.locked,
           (SELECT COUNT(*) FROM kp_yc z WHERE z.pid = y.pid) soYc
-        FROM kp_yc y JOIN players p ON p.id = y.pid ORDER BY y.tt <> 'cho', y.id DESC LIMIT 100`).all().map(({ seen, ...y }) => ({ ...y, seen, conDung: conDung({ id: y.pid, seen }, y.luc) })) };
+        FROM kp_yc y JOIN players p ON p.id = y.pid ORDER BY y.tt <> 'cho', y.id DESC LIMIT 100`).all().map(({ seen, ...y }) => ({ ...y, seen, khoa: biKhoa(y.pid), sdtTin: sdtTin(y), conDung: conDung({ id: y.pid, seen }, y.luc) })) };
     }),
     'POST /api/admin/kp/xu': admin(c => {
       don();
@@ -126,19 +134,29 @@ function gan({ store, Err, pub, player, admin, getPlayer, reason, lim, playerOf,
       const y = q("SELECT * FROM kp_yc WHERE id = ? AND pid IS NOT NULL AND tt IN ('cho', 'duyet')").get(id);
       if (!y) loi('Không có yêu cầu này.', 404);
       if (duyet && y.tt !== 'cho') loi('Yêu cầu này đã duyệt rồi.');
-      const p = getPlayer(y.pid), nay = Date.now();
+      const p = getPlayer(y.pid), nay = Date.now(), ngay = chiem && sdtTin(y);
       if (duyet && p.locked) loi('Tài khoản đang bị khóa. Mở khóa trước.');
       if (duyet) {
         q("UPDATE kp_yc SET tt = 'tuchoi', ai = ? WHERE pid = ? AND id <> ? AND tt IN ('cho', 'duyet')").run(c.admin.name, y.pid, id);
-        q("UPDATE kp_yc SET tt = 'duyet', duyet = ?, tu = ?, chiem = ?, ai = ? WHERE id = ?").run(nay, nay + (chiem ? 0 : cho), +chiem, c.admin.name, id);
-        if (chiem) q("DELETE FROM sessions WHERE kind = 'p' AND uid = ?").run(y.pid);
+        q("UPDATE kp_yc SET tt = 'duyet', duyet = ?, tu = ?, chiem = ?, ai = ? WHERE id = ?").run(nay, nay + (ngay ? 0 : cho), +chiem, c.admin.name, id);
+        if (chiem) { q("DELETE FROM sessions WHERE kind = 'p' AND uid = ?").run(y.pid); q('INSERT INTO kp_khoa VALUES(?, ?, ?) ON CONFLICT(pid) DO NOTHING').run(y.pid, nay, c.admin.name); }
       } else q("UPDATE kp_yc SET tt = 'tuchoi', ai = ? WHERE id = ?").run(c.admin.name, id);
-      audit(c.admin.name, duyet ? 'Duyệt đặt lại mật khẩu' : 'Từ chối đặt lại mật khẩu', `${p.name} (#${p.id}), yêu cầu #${id}${chiem ? ', tài khoản bị chiếm, không chờ' : ''}. Lý do: ${r}`);
+      audit(c.admin.name, duyet ? 'Duyệt đặt lại mật khẩu' : 'Từ chối đặt lại mật khẩu', `${p.name} (#${p.id}), yêu cầu #${id}${chiem ? `, tài khoản bị chiếm, đã khóa mật khẩu cũ, ${ngay ? 'không chờ' : 'phiếu vẫn phải chờ'}` : ''}. Lý do: ${r}`);
+      return {};
+    }),
+    // Bao gia hay duyet nham: mat khau cu dung lai duoc. Phieu da duyet cung bi thu hoi, khong thi nguoi bao gia van lay duoc tai khoan
+    'POST /api/admin/kp/mo': admin(c => {
+      const r = reason(c), p = getPlayer(c.body.pid);
+      if (!biKhoa(p.id)) loi('Tài khoản này không bị khóa vì báo bị chiếm.', 404);
+      q('DELETE FROM kp_khoa WHERE pid = ?').run(p.id);
+      q("UPDATE kp_yc SET tt = 'tuchoi', ai = ? WHERE pid = ? AND tt = 'duyet'").run(c.admin.name, p.id);
+      audit(c.admin.name, 'Mở lại mật khẩu cũ', `${p.name} (#${p.id}). Lý do: ${r}`);
       return {};
     }),
   };
   return {
     routes,
+    chanVao: p => { if (biKhoa(p.id)) loi(DANG_KHOA, 403); }, // server.js goi sau khi mat khau da dung, nen khong lo gi cho nguoi do ten
     dangKy: (c, id) => ({ maKhoiPhuc: capMa(id) }),
     file: p => Object.hasOwn(TEP, p) ? TEP[p] : null,
     html: (f, d) => f === 'index.html' ? d.replace('</body>', '<script src="khoiphuc-sanh.js"></script></body>') : f === 'admin.html' ? d.replace('<a href="index.html">', '<a href="qt-khoiphuc.html">Khôi phục mật khẩu</a><a href="index.html">') : d,

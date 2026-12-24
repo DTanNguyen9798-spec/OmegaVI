@@ -47,5 +47,6 @@ function do_(toHop, mau, buoc) {
 const TO_HOP = [];
 for (let a = 1; a <= 5; a++) for (let b = a; b <= 5; b++) for (let c = b; c <= 5; c++) TO_HOP.push([a, b, c]);
 module.exports = { do_, TO_HOP };
-if (require.main === module) for (const r of do_(TO_HOP, +process.argv[2] || 1000, +process.argv[3] || 1))
+// node --test cung nap tep nay (thu muc test/): khi do khong chay phep do dai
+if (require.main === module && !process.env.NODE_TEST_CONTEXT) for (const r of do_(TO_HOP, +process.argv[2] || 1000, +process.argv[3] || 1))
   console.log(`cap ${r.cap}: thu ${(r.thu * 100).toFixed(2)}% · lai ${r.duoi.toFixed(4)} den ${r.tren.toFixed(4)} muc/van · dat ${r.dat.toFixed(2)} muc`);

@@ -2,7 +2,7 @@
 // Chay trong luong phu nen khong lam cham may chu. Moi van deu di qua chinh ma tro nguoi choi dung: cung luat, cung bang tra, cung rnd that.
 const vm = require('node:vm'), fs = require('node:fs'), path = require('node:path'), { webcrypto } = require('node:crypto');
 const { Worker, isMainThread, parentPort } = require('node:worker_threads');
-const TEP = ['config.js', '', 'art.js', 'sym.js', 'games.js', 'mini.js', 'g/tienlen.js', 'g/phom.js', 'g/slot.js', 'g/vuontrai.js', 'g/quay.js', 'g/luoi.js', 'g/bay.js', 'g/ban.js', 'g/so.js', 'g/tile.js', 'g/thantai.js', 'g/khongoc.js', 'g/demla.js', 'g/baicao.js', 'g/lieng.js', 'g/vongquay.js', 'g/loto.js', 'g/pokerdoi.js', 'g/leothap.js', 'g/caothe.js'];
+const TEP = ['config.js', '', 'art.js', 'sym.js', 'games.js', 'mini.js', 'g/tienlen.js', 'g/phom.js', 'g/slot.js', 'g/vuontrai.js', 'g/quay.js', 'g/luoi.js', 'g/bay.js', 'g/ban.js', 'g/so.js', 'g/tile.js', 'g/thantai.js', 'g/khongoc.js', 'g/demla.js', 'g/baicao.js', 'g/lieng.js', 'g/vongquay.js', 'g/loto.js', 'g/duathu.js', 'g/pokerdoi.js', 'g/leothap.js', 'g/caothe.js'];
 
 function nap() {
   const nut = new Map();
@@ -28,7 +28,7 @@ const CACH = `const MAY = (() => {
     taixiu() { PLAY.taixiu(); bam(chon(['tai', 'xiu'])); },
     baucua() { bets = { [chon(Object.keys(BC))]: stake }; PLAY.baucua(); bam('shake'); bets = {}; },
     xocdia() { xdBets = { [chon(Object.keys(XD))]: stake }; PLAY.xocdia(); bam('shake'); xdBets = {}; },
-    poker() { PLAY.poker(); bam('deal'); }, loto() { PLAY.loto(); bam('loDo'); }, thantai() { PLAY.thantai(); bam('act'); }, khongoc() { PLAY.khongoc(); bam('act'); }, ruong() { PLAY.ruong(); bam('act'); }, baicao() { PLAY.baicao(); bam('deal'); }, lieng: () => mo('lieng', () => bam('deal'), g => { PLAY.lieng(); bam(lgManh(g.me) < .5 ? 'lgUp' : lgManh(g.me) < .85 ? 'lgTheo' : 'lgTo'); }), vongquay() { PLAY.vongquay(); bam('vqQuay'); },
+    poker() { PLAY.poker(); bam('deal'); }, loto() { PLAY.loto(); bam('loDo'); }, duathu() { dtBets = { [chon(DT.map(x => x[0]))]: stake }; PLAY.duathu(); bam('dtGo'); dtBets = {}; }, thantai() { PLAY.thantai(); bam('act'); }, khongoc() { PLAY.khongoc(); bam('act'); }, ruong() { PLAY.ruong(); bam('act'); }, baicao() { PLAY.baicao(); bam('deal'); }, lieng: () => mo('lieng', () => bam('deal'), g => { PLAY.lieng(); bam(lgManh(g.me) < .5 ? 'lgUp' : lgManh(g.me) < .85 ? 'lgTheo' : 'lgTo'); }), vongquay() { PLAY.vongquay(); bam('vqQuay'); },
     pokerdoi: () => mo('pokerdoi', () => bam('pdChia'), g => { PLAY.pokerdoi(); pdGiu(g.c).forEach((x, i) => x && bam('pdLa' + i)); bam('pdDoi'); }), thabi() { tbLv = chon(Object.keys(TB)); PLAY.thabi(); bam('act'); onLeave = null; },
     caothap: () => mo('caothap', () => bam('start'), g => { PLAY.caothap(); if (g.n) return bam('take'); bam(g.c[0] <= 8 ? 'hi' : 'lo'); }),
     hainhip: () => mo('hainhip', () => bam('tai'), () => { PLAY.hainhip(); bam('open2'); }),

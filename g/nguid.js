@@ -1768,6 +1768,23 @@ Số dư đã tới mức dừng, tự bắn đã tắt|Saldo mencapai batas ber
 : chọn số viên (mặc định #) và mức số dư để dừng, mỗi viên vẫn trừ chip như thường.|: pilih jumlah tembakan (bawaan #) dan saldo untuk berhenti; tiap tembakan tetap memakai chip.
 Xem ngay|Lihat sekarang
 Tạo xong sẽ hiện mã khôi phục một lần: chép lại để dùng khi quên mật khẩu.|Setelah akun dibuat, kode pemulihan tampil satu kali: catat untuk dipakai jika lupa kata sandi.
+Đua Thú|Balap Satwa
+Báo Đốm|Macan Tutul
+Ngựa Ô|Kuda Hitam
+Sói Xám|Serigala Abu
+Hươu Sừng|Rusa Bertanduk
+Hổ Vằn|Harimau Loreng
+Bò Tót|Banteng Aduan
+Đặt thêm hoặc bấm Đua|Tambah taruhan atau ketuk Balap
+Đua (#)|Balap (#)
+Đua nhanh|Balap cepat
+Đang đua|Sedang balap
+Đường đua|Lintasan
+Về nhất|Pemenang
+Sáu con đua, chọn con về nhất; đặt được nhiều con.|Enam satwa berlomba; pilih pemenang, boleh bertaruh pada beberapa.
+Hệ số là số chip nhận lại khi con đó về nhất, gồm cả tiền đặt.|Pengali adalah chip yang kembali bila satwa itu menang, termasuk taruhan.
+Thứ hạng được chốt lúc bấm Đua, đường đua chỉ diễn lại.|Urutan finis ditetapkan saat mengetuk Balap; lintasan hanya memutar ulang.
+Tổng trả về lý thuyết từ #% đến #% tùy con.|Total pengembalian teoretis #% sampai #% tergantung satwa.
 Liêng|Lieng
 Úp|Lipat
 Theo gà|Ikut

@@ -1,0 +1,40 @@
+/* Dua Thu: san dem den pha, o cua son den vien dong */
+dialog.g-duathu{width:min(96vw,620px);padding:10px 8px;border:2px solid #a9813c;background:radial-gradient(ellipse 90% 55% at 50% 12%,#2a2038,#120c16 70%,#07050a)}
+.g-duathu h2{color:#f0d08a;margin:0 0 2px;font-size:22px}
+.g-duathu h2+p{margin:2px 0}
+.g-duathu h2+p b{color:#ffdf94;font-variant-numeric:tabular-nums}
+.g-duathu .dt-trai,.g-duathu .dt-phai{min-width:0}
+.g-duathu .dt-san{display:block;width:100%;height:clamp(196px,32vh,290px);margin:4px 0;border-radius:10px;border:1px solid #c79a4a;box-shadow:0 8px 18px #000a;cursor:pointer;touch-action:manipulation}
+.g-duathu .msg{margin:2px 0;font-size:15px;min-height:20px;color:#ffdc93}
+.g-duathu .dt-cua{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.g-duathu .dt-cua button{position:relative;display:grid;justify-items:center;gap:0;min-width:0;padding:3px 2px 2px;border:1px solid #7a5f30;border-radius:9px;color:#efe1c0;background:linear-gradient(#2c2236,#15101c);font:inherit;cursor:pointer}
+.g-duathu .dt-cua button:disabled{cursor:default}
+.g-duathu .dt-cua button.on{border-color:#ffd23e;box-shadow:0 0 0 2px #ffd23e,inset 0 0 16px #ffb52e44}
+.g-duathu .dt-cua button.hit{background:linear-gradient(#8a5a14,#3a2306);box-shadow:0 0 0 3px #ffd23e,0 0 16px #ffd23e}
+.g-duathu .dt-cua i{position:absolute;left:4px;top:3px;width:16px;height:16px;border-radius:50%;font:700 10px/16px system-ui;color:#1a0d06;background:#d9c49a}
+.g-duathu .dt-cua b{position:absolute;right:5px;top:3px;font-size:13px;color:#ffd87a;font-variant-numeric:tabular-nums}
+.g-duathu .dt-cua canvas{width:100%;height:46px}
+.g-duathu .dt-cua span{font:700 13px/1.2 'Playfair Display',Georgia,serif}
+.g-duathu .dt-cua small{min-height:15px;font-size:12px;line-height:15px;color:#ffe9a8;font-variant-numeric:tabular-nums}
+.g-duathu .chips{margin:8px 0}
+.g-duathu .dt-nut{display:flex;justify-content:center;gap:8px}
+.g-duathu .dt-nut button{min-height:46px;font-size:14px;padding:6px 10px}
+.g-duathu #dtGo{flex:1;max-width:220px;font-size:17px;color:#2a1503;border-radius:12px;background:linear-gradient(#f0d494,#cf9a45 46%,#a56e22 54%,#c8923e)}
+.g-duathu #dtNhanh[aria-pressed=true]{box-shadow:0 0 0 3px #ffd23e}
+.g-duathu .rule{margin:4px 0;font-size:13px;color:#e6d3b0}
+@media(max-width:400px){.g-duathu .chips{gap:6px}.g-duathu .chips button{width:46px;height:46px;font-size:14px}}
+/* Man ngang thap: duong dua ben trai, cua dat va nut ben phai */
+@media(max-height:500px) and (orientation:landscape) and (min-width:600px){
+  dialog.g-duathu{width:min(98vw,900px);padding:6px 10px}
+  #dlg.g-duathu #body{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);grid-auto-rows:min-content;column-gap:10px;align-content:start;align-items:start}
+  #dlg.g-duathu #body>.rule,#dlg.g-duathu #body>p{grid-column:1/-1}
+  .g-duathu .dt-phai{padding-top:40px}
+  .g-duathu h2{font-size:18px;margin:0}
+  .g-duathu .dt-san{height:calc(100vh - 124px);max-height:270px}
+  .g-duathu .dt-cua canvas{height:34px}
+  .g-duathu .dt-cua{gap:4px}
+  .g-duathu .chips{margin:12px 0 8px;gap:5px}
+  .g-duathu .chips button{width:40px;height:40px;font-size:13px}
+  .g-duathu .dt-nut{gap:5px}
+  .g-duathu .dt-nut button{min-height:40px;font-size:13px;padding:4px 8px}
+}

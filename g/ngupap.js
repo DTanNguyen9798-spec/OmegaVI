@@ -1768,6 +1768,23 @@ Quên mật khẩu?|Bo a lubidá bo kontraseña?
 Có yêu cầu đặt lại mật khẩu tài khoản của bạn.|Tin un petishon pa reset e kontraseña di bo kuenta.
 Xem ngay|Wak awor
 Tạo xong sẽ hiện mã khôi phục một lần: chép lại để dùng khi quên mật khẩu.|Despues lo mira un kódigo di rekuperashon un biaha so: skirbié pa ora bo lubidá bo kontraseña.
+Đua Thú|Kareda di bestia
+Báo Đốm|Leopardo manchá
+Ngựa Ô|Kabai pretu
+Sói Xám|Lobo shinishi
+Hươu Sừng|Biná ku kachu
+Hổ Vằn|Tiger strepiá
+Bò Tót|Toro di pelea
+Đặt thêm hoặc bấm Đua|Pone mas òf primi Kore
+Đua (#)|Kore (#)
+Đua nhanh|Kareda lihé
+Đang đua|Koriendo
+Đường đua|Pista
+Về nhất|Ganadó
+Sáu con đua, chọn con về nhất; đặt được nhiều con.|Seis bestia ta kore; skohe e ganadó, bo por pone riba vários.
+Hệ số là số chip nhận lại khi con đó về nhất, gồm cả tiền đặt.|E múltiplo ta e chip ku bo ta haña bèk si e bestia ei gana, inkluyendo bo apuesta.
+Thứ hạng được chốt lúc bấm Đua, đường đua chỉ diễn lại.|E òrdu ta keda fiho ora bo primi Kore; e pista ta mustr'é so.
+Tổng trả về lý thuyết từ #% đến #% tùy con.|Retorno total teóriko di #% te #% segun e bestia.
 Liêng|Lieng
 Úp|Pasa
 Theo gà|Sigui

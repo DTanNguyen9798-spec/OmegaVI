@@ -1768,6 +1768,23 @@ Số dư đã tới mức dừng, tự bắn đã tắt|잔액이 정지 기준�
 : chọn số viên (mặc định #) và mức số dư để dừng, mỗi viên vẫn trừ chip như thường.|: 발사 수(기본 #)와 멈출 잔액을 고르세요. 발마다 평소처럼 칩이 듭니다.
 Xem ngay|지금 보기
 Tạo xong sẽ hiện mã khôi phục một lần: chép lại để dùng khi quên mật khẩu.|가입 후 복구 코드가 한 번만 표시됩니다. 비밀번호를 잊었을 때 쓰도록 적어 두세요.
+Đua Thú|맹수 경주
+Báo Đốm|점박이 표범
+Ngựa Ô|흑마
+Sói Xám|회색 늑대
+Hươu Sừng|뿔사슴
+Hổ Vằn|줄무늬 호랑이
+Bò Tót|투우
+Đặt thêm hoặc bấm Đua|더 걸거나 경주를 누르세요
+Đua (#)|경주 (#)
+Đua nhanh|빠른 경주
+Đang đua|경주 중
+Đường đua|경주로
+Về nhất|1등
+Sáu con đua, chọn con về nhất; đặt được nhiều con.|여섯 동물이 달립니다. 1등을 고르세요. 여러 곳에 걸 수 있습니다.
+Hệ số là số chip nhận lại khi con đó về nhất, gồm cả tiền đặt.|배수는 그 동물이 이기면 돌려받는 칩이며 건 금액을 포함합니다.
+Thứ hạng được chốt lúc bấm Đua, đường đua chỉ diễn lại.|순위는 경주를 누를 때 정해지고 경주로는 다시 보여줄 뿐입니다.
+Tổng trả về lý thuyết từ #% đến #% tùy con.|이론상 총 환급률은 동물에 따라 #%에서 #%입니다.
 Liêng|리엥
 Úp|폴드
 Theo gà|콜

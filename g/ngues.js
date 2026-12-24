@@ -1768,6 +1768,23 @@ Quên mật khẩu?|¿Olvidaste tu contraseña?
 Có yêu cầu đặt lại mật khẩu tài khoản của bạn.|Hay una solicitud para restablecer la contraseña de tu cuenta.
 Xem ngay|Ver ahora
 Tạo xong sẽ hiện mã khôi phục một lần: chép lại để dùng khi quên mật khẩu.|Al terminar verás un código de recuperación una sola vez: anótalo por si olvidas la contraseña.
+Đua Thú|Carrera de fieras
+Báo Đốm|Leopardo moteado
+Ngựa Ô|Caballo negro
+Sói Xám|Lobo gris
+Hươu Sừng|Ciervo astado
+Hổ Vằn|Tigre rayado
+Bò Tót|Toro bravo
+Đặt thêm hoặc bấm Đua|Apuesta más o pulsa Correr
+Đua (#)|Correr (#)
+Đua nhanh|Carrera rápida
+Đang đua|En carrera
+Đường đua|Pista
+Về nhất|Ganador
+Sáu con đua, chọn con về nhất; đặt được nhiều con.|Corren seis fieras; elige la ganadora, puedes apostar a varias.
+Hệ số là số chip nhận lại khi con đó về nhất, gồm cả tiền đặt.|El multiplicador es lo que recibes si esa fiera gana, apuesta incluida.
+Thứ hạng được chốt lúc bấm Đua, đường đua chỉ diễn lại.|El orden queda fijado al pulsar Correr; la pista solo lo reproduce.
+Tổng trả về lý thuyết từ #% đến #% tùy con.|El retorno total teórico va del #% al #% según la fiera.
 Liêng|Lieng
 Úp|Retirarse
 Theo gà|Igualar

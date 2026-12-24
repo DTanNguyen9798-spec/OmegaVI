@@ -1458,6 +1458,23 @@ Tờ có # hàng, mỗi hàng # số.|A card has # rows of # numbers each.
 Mỗi ván rút tối đa # bi trong # số, hàng nào đủ # số trước là Kinh.|Up to # of # balls are drawn each round; the first row with all # numbers wins.
 Kinh càng sớm hệ số càng cao; tờ nào cũng có cơ hội như nhau.|The earlier the line, the higher the multiplier; every card has the same chance.
 Các bi đã ra|Balls drawn
+Đua Thú|Beast Race
+Báo Đốm|Spotted Leopard
+Ngựa Ô|Black Horse
+Sói Xám|Grey Wolf
+Hươu Sừng|Antlered Stag
+Hổ Vằn|Striped Tiger
+Bò Tót|Fighting Bull
+Đặt thêm hoặc bấm Đua|Add more or tap Race
+Đua (#)|Race (#)
+Đua nhanh|Quick race
+Đang đua|Racing
+Đường đua|Race track
+Về nhất|Winner
+Sáu con đua, chọn con về nhất; đặt được nhiều con.|Six beasts race; pick the winner, and you may back several.
+Hệ số là số chip nhận lại khi con đó về nhất, gồm cả tiền đặt.|The multiplier is the chips returned when that beast wins, stake included.
+Thứ hạng được chốt lúc bấm Đua, đường đua chỉ diễn lại.|The finishing order is fixed when you tap Race; the track only replays it.
+Tổng trả về lý thuyết từ #% đến #% tùy con.|Theoretical total return ranges from #% to #% depending on the beast.
 Ván của tôi: biên lai, tự kiểm, giới hạn chơi|My rounds: receipts, self-check, play limits
 Máy #|Bot #
 Máy # +#|Bot # +#

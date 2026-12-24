@@ -1768,6 +1768,23 @@ Quên mật khẩu?|Wachtwoord vergeten?
 Có yêu cầu đặt lại mật khẩu tài khoản của bạn.|Er is een verzoek om het wachtwoord van je account opnieuw in te stellen.
 Xem ngay|Nu bekijken
 Tạo xong sẽ hiện mã khôi phục một lần: chép lại để dùng khi quên mật khẩu.|Daarna zie je één keer een herstelcode: schrijf die op voor als je je wachtwoord vergeet.
+Đua Thú|Dierenrace
+Báo Đốm|Gevlekte luipaard
+Ngựa Ô|Zwart paard
+Sói Xám|Grijze wolf
+Hươu Sừng|Hert met gewei
+Hổ Vằn|Gestreepte tijger
+Bò Tót|Vechtstier
+Đặt thêm hoặc bấm Đua|Zet meer in of tik op Race
+Đua (#)|Race (#)
+Đua nhanh|Snelle race
+Đang đua|Race bezig
+Đường đua|Racebaan
+Về nhất|Winnaar
+Sáu con đua, chọn con về nhất; đặt được nhiều con.|Zes dieren racen; kies de winnaar, meerdere inzetten mag.
+Hệ số là số chip nhận lại khi con đó về nhất, gồm cả tiền đặt.|De factor is wat je terugkrijgt als dat dier wint, inclusief inzet.
+Thứ hạng được chốt lúc bấm Đua, đường đua chỉ diễn lại.|De volgorde ligt vast zodra je op Race tikt; de baan toont die alleen.
+Tổng trả về lý thuyết từ #% đến #% tùy con.|Theoretische totale uitkering van #% tot #% per dier.
 Liêng|Lieng
 Úp|Passen
 Theo gà|Meegaan
