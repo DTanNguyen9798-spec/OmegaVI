@@ -1926,6 +1926,36 @@ Sáp|Tres igual
 Bạn và ba máy mỗi bên ba lá. Đặt gà một mức, xem bài rồi chọn úp, theo (thêm # mức) hoặc tố (thêm # mức).|Abo i tres bot ta haña tres karta kada un. Pone un apuesta den e pòt, wak bo kartanan i skohe pasa, sigui (# apuesta mas) òf subi (# apuesta mas).
 Sáp (ba lá cùng số) lớn nhất, rồi Liêng (ba lá liên tiếp, Q K A lớn nhất, A # # nhỏ nhất), rồi Ảnh (ba lá J, Q, K), cuối cùng tính điểm hàng đơn vị.|Tres igual ta mas haltu, despues Lieng (tres tras di otro, Q K A mas haltu, A # # mas abou), despues tres figura (J, Q, K), sino e último sifra di e suma.
 Bằng nhau thì so lá to nhất, rồi chất: cơ, rô, chuồn, bích.|Si nan ta igual, e karta mas haltu ta konta, despues e tipo: kurason, diamanti, klaver, skòp.
-Máy theo thì góp bằng bạn, máy úp mất phần gà. Máy chỉ nhìn bài của nó.|Un bot ku sigui ta pone meskos ku bo; un bot ku pasa ta pèrdè su apuesta. Bot ta wak su mes kartanan so.
+Máy theo thì góp bằng bạn, máy úp mất phần gà. Máy chỉ nhìn bài của nó và nước của bạn.|Un bot ku sigui ta pone meskos ku bo; un bot ku pasa ta pèrdè su apuesta. Bot ta wak su mes kartanan i bo hugada so.
 Người thắng nhận #% cả gà, làm tròn xuống.|E ganadó ta haña #% di e pòt, rondá pabou.
+Chip/giây|Chip/sekònde
+Không tạo được mã riêng cho người này: không thuộc nhánh của bạn hoặc không đủ điều kiện nhận mã.|No por krea un kódigo personal pa e persona aki: e no ta den bo rama òf e no ta kumpli ku e kondishonnan pa haña kódigo.
+Người này đang tự khóa đặt cược, không gán mã khuyến mãi riêng được.|E persona aki a blòkia su mes apuestanan, p'esei no por asigná un kódigo promoshonal personal.
+Kết quả trước không ảnh hưởng ván sau|Resultadonan anterior no ta afektá e siguiente ronda
+Mỗi ván bốc ngẫu nhiên, không theo ván trước.|Kada ronda ta na suerte i no ta sigui e ronda anterior.
+Dòng trúng cần từ # hình giống nhau, liền từ cột #.|Un liña ganadó mester di # òf mas símbolo igual, pegá for di rol #.
+Đủ # hình giống nhau ở ô bất kỳ là trúng.|# símbolo igual riba kualke vaki ta gana.
+Hình trúng nổ, hình trên rơi xuống, hình mới bù vào.|E símbolonan ganadó ta eksplotá, esnan ariba ta kai, i nobo ta yena e lugá.
+Trúng nối tiếp: hệ số x#, x#, x#, x#, rồi giữ x#.|Ganashi tras di otro: multiplikadó x#, x#, x#, x#, despues e ta keda x#.
+Hình giống nhau ở cột #, # và # là trúng.|Símbolo igual riba rol #, # i # ta gana.
+Huy hiệu x# tính là # ô, x# tính là # ô.|Un bèdj x# ta konta komo # vaki, x# komo # vaki.
+Cục vàng không tính dòng; đủ # cục thì vào Giữ Vàng.|Pida oro no ta paga riba liña; ku # pida ta kuminsá Wanta e Oro.
+Rồng phủ kín cột và thay mọi hình trừ Ngọc rồng.|E draak ta yena su rol i ta remplasá tur kos ménos e pèrla di draak.
+Kẹo sao không tính hình trúng, chỉ cộng vào hệ số.|Mangel strea no ta símbolo ganadó; e ta suma na e multiplikadó so.
+Khi có trúng, chip nhân với tổng số trên Kẹo sao.|Ora tin gananshi, e chipnan ta wòrdu multipliká pa e suma di number riba e mangelnan strea.
+Cam kết ván này|Kompromiso di e ronda aki
+Đang lấy cam kết…|Ta buska e kompromiso…
+Chưa lấy được cam kết. Vẫn đặt được, biên lai sẽ ghi bạn chưa nhận cam kết.|No por a haña e kompromiso. Tòg bo por apostá; e resibu lo bisa ku bo no a risibí e kompromiso.
+Máy chủ đã khóa hạt của ván bằng mã này trước khi bạn đặt.|E server a sera e simia di e ronda aki ku e kódigo aki promé ku bo a apostá.
+Xem biên lai|Wak resibu
+Tài khoản này đã bị xóa.|E kuenta aki a wòrdu kitá.
+Mỗi ván Liêng đặt tối đa # chip, mà tố là # lần mức, nên mức cao nhất là # chip.|Na Lieng apuesta máksimo pa ronda ta # chip i subi ta # biaha e apuesta, p'esei e apuesta mas haltu ta # chip.
+Liêng cần ít nhất # lần mức để còn theo được: # chip.|Lieng mester di por lo ménos # biaha e apuesta pa bo por sigui: # chip.
+Chọn mức nhỏ hơn.|Skohe un apuesta mas chikí.
+Phải có ít nhất # lần mức mới chia bài, để còn theo được. Mức cao nhất # chip.|Bo mester tin por lo ménos # biaha e apuesta pa parti karta, pa bo por sigui despues. E apuesta mas haltu ta # chip.
+Trò này cần # lần mức mới chơi tiếp được.|E wega aki mester di # biaha e apuesta pa bo por sigui hunga.
+Mở trang Ván của tôi ở sảnh (/toi) để đặt giới hạn cược, giới hạn thời gian chơi hoặc tự khóa đặt cược.|Habri e página Mi rondanan den e lobi (/toi) pa pone límite di apuesta, límite di tempu di wega òf blòkia bo apuestanan.
+Giới hạn chơi|Límite di wega
+Hôm nay bạn đã chơi # giờ.|Awe bo a hunga # ora.
+Hôm nay bạn đã chơi # giờ # phút.|Awe bo a hunga # ora # minüt.
 `);

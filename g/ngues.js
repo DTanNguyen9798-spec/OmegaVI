@@ -1926,6 +1926,36 @@ Sáp|Trío
 Bạn và ba máy mỗi bên ba lá. Đặt gà một mức, xem bài rồi chọn úp, theo (thêm # mức) hoặc tố (thêm # mức).|Tú y tres bots reciben tres cartas cada uno. Pon una apuesta en el bote, mira tus cartas y elige retirarte, igualar (añade # apuesta) o subir (añade # apuestas).
 Sáp (ba lá cùng số) lớn nhất, rồi Liêng (ba lá liên tiếp, Q K A lớn nhất, A # # nhỏ nhất), rồi Ảnh (ba lá J, Q, K), cuối cùng tính điểm hàng đơn vị.|El trío es lo más alto, luego Lieng (tres seguidas, Q K A la mayor, A # # la menor), luego tres figuras (J, Q, K); si no, la última cifra de la suma.
 Bằng nhau thì so lá to nhất, rồi chất: cơ, rô, chuồn, bích.|En empate gana la carta más alta y luego el palo: corazones, diamantes, tréboles, picas.
-Máy theo thì góp bằng bạn, máy úp mất phần gà. Máy chỉ nhìn bài của nó.|El bot que iguala pone lo mismo que tú; el que se retira pierde su apuesta. Los bots solo ven sus cartas.
+Máy theo thì góp bằng bạn, máy úp mất phần gà. Máy chỉ nhìn bài của nó và nước của bạn.|El bot que iguala pone lo mismo que tú; el que se retira pierde su apuesta. Los bots solo ven sus cartas y tu jugada.
 Người thắng nhận #% cả gà, làm tròn xuống.|El ganador recibe el #% del bote, redondeado hacia abajo.
+Chip/giây|Fichas/s
+Không tạo được mã riêng cho người này: không thuộc nhánh của bạn hoặc không đủ điều kiện nhận mã.|No se puede crear un código personal para esta persona: no está en tu rama o no cumple los requisitos para recibir códigos.
+Người này đang tự khóa đặt cược, không gán mã khuyến mãi riêng được.|Esta persona ha bloqueado sus apuestas, así que no se le puede asignar un código promocional personal.
+Kết quả trước không ảnh hưởng ván sau|Los resultados anteriores no afectan a la siguiente ronda
+Mỗi ván bốc ngẫu nhiên, không theo ván trước.|Cada ronda es aleatoria y no depende de la anterior.
+Dòng trúng cần từ # hình giống nhau, liền từ cột #.|Una línea ganadora necesita # o más símbolos iguales seguidos desde el rodillo #.
+Đủ # hình giống nhau ở ô bất kỳ là trúng.|# símbolos iguales en cualquier casilla dan premio.
+Hình trúng nổ, hình trên rơi xuống, hình mới bù vào.|Los símbolos ganadores estallan, los de arriba caen y entran otros nuevos.
+Trúng nối tiếp: hệ số x#, x#, x#, x#, rồi giữ x#.|Premios seguidos: multiplicador x#, x#, x#, x#, y luego se queda en x#.
+Hình giống nhau ở cột #, # và # là trúng.|Símbolos iguales en los rodillos #, # y # dan premio.
+Huy hiệu x# tính là # ô, x# tính là # ô.|La insignia x# cuenta como # casillas; la x#, como # casillas.
+Cục vàng không tính dòng; đủ # cục thì vào Giữ Vàng.|Las pepitas no pagan en líneas; con # empieza Retén el Oro.
+Rồng phủ kín cột và thay mọi hình trừ Ngọc rồng.|El dragón llena su rodillo y sustituye todo menos la perla del dragón.
+Kẹo sao không tính hình trúng, chỉ cộng vào hệ số.|Los caramelos estrella no son símbolos ganadores; solo suman al multiplicador.
+Khi có trúng, chip nhân với tổng số trên Kẹo sao.|Cuando hay premio, las fichas se multiplican por la suma de los números de los caramelos estrella.
+Cam kết ván này|Compromiso de esta ronda
+Đang lấy cam kết…|Obteniendo el compromiso…
+Chưa lấy được cam kết. Vẫn đặt được, biên lai sẽ ghi bạn chưa nhận cam kết.|No se pudo obtener el compromiso. Aún puedes apostar; el recibo indicará que no lo habías recibido.
+Máy chủ đã khóa hạt của ván bằng mã này trước khi bạn đặt.|El servidor fijó la semilla de esta ronda con este código antes de tu apuesta.
+Xem biên lai|Ver recibos
+Tài khoản này đã bị xóa.|Esta cuenta ha sido eliminada.
+Mỗi ván Liêng đặt tối đa # chip, mà tố là # lần mức, nên mức cao nhất là # chip.|En Lieng se apuestan como máximo # fichas por ronda y subir cuesta # veces la apuesta, así que la apuesta más alta es de # fichas.
+Liêng cần ít nhất # lần mức để còn theo được: # chip.|Lieng requiere al menos # veces la apuesta para poder igualar: # fichas.
+Chọn mức nhỏ hơn.|Elige una apuesta menor.
+Phải có ít nhất # lần mức mới chia bài, để còn theo được. Mức cao nhất # chip.|Necesitas al menos # veces la apuesta para repartir y poder igualar después. La apuesta más alta es de # fichas.
+Trò này cần # lần mức mới chơi tiếp được.|Este juego requiere # veces la apuesta para poder seguir jugando.
+Mở trang Ván của tôi ở sảnh (/toi) để đặt giới hạn cược, giới hạn thời gian chơi hoặc tự khóa đặt cược.|Abre la página Mis partidas en el lobby (/toi) para fijar límites de apuesta, límites de tiempo de juego o bloquear tus apuestas.
+Giới hạn chơi|Límites de juego
+Hôm nay bạn đã chơi # giờ.|Hoy has jugado # h.
+Hôm nay bạn đã chơi # giờ # phút.|Hoy has jugado # h # min.
 `);

@@ -1926,6 +1926,36 @@ Sáp|Brelan
 Bạn và ba máy mỗi bên ba lá. Đặt gà một mức, xem bài rồi chọn úp, theo (thêm # mức) hoặc tố (thêm # mức).|Vous et trois robots recevez trois cartes chacun. Misez une mise au pot, regardez vos cartes, puis couchez-vous, suivez (+# mise) ou relancez (+# mises).
 Sáp (ba lá cùng số) lớn nhất, rồi Liêng (ba lá liên tiếp, Q K A lớn nhất, A # # nhỏ nhất), rồi Ảnh (ba lá J, Q, K), cuối cùng tính điểm hàng đơn vị.|Le brelan est le plus fort, puis Lieng (trois cartes qui se suivent, Q K A la plus forte, A # # la plus faible), puis trois figures (J, Q, K), sinon le dernier chiffre du total.
 Bằng nhau thì so lá to nhất, rồi chất: cơ, rô, chuồn, bích.|En cas d'égalité, la plus haute carte puis la couleur : cœur, carreau, trèfle, pique.
-Máy theo thì góp bằng bạn, máy úp mất phần gà. Máy chỉ nhìn bài của nó.|Un robot qui suit mise autant que vous ; un robot couché perd sa mise. Les robots ne voient que leurs cartes.
+Máy theo thì góp bằng bạn, máy úp mất phần gà. Máy chỉ nhìn bài của nó và nước của bạn.|Un robot qui suit mise autant que vous ; un robot couché perd sa mise. Les robots ne voient que leurs cartes et votre action.
 Người thắng nhận #% cả gà, làm tròn xuống.|Le gagnant reçoit #% du pot, arrondi à l'inférieur.
+Chip/giây|Jetons/s
+Không tạo được mã riêng cho người này: không thuộc nhánh của bạn hoặc không đủ điều kiện nhận mã.|Impossible de créer un code personnel pour cette personne : elle n'est pas dans votre branche ou ne remplit pas les conditions pour recevoir un code.
+Người này đang tự khóa đặt cược, không gán mã khuyến mãi riêng được.|Cette personne a bloqué ses mises, impossible de lui attribuer un code promo personnel.
+Kết quả trước không ảnh hưởng ván sau|Les résultats passés n'influencent pas la manche suivante
+Mỗi ván bốc ngẫu nhiên, không theo ván trước.|Chaque manche est aléatoire et ne dépend pas de la précédente.
+Dòng trúng cần từ # hình giống nhau, liền từ cột #.|Une ligne gagnante demande # symboles identiques ou plus, à la suite depuis le rouleau #.
+Đủ # hình giống nhau ở ô bất kỳ là trúng.|# symboles identiques n'importe où font gagner.
+Hình trúng nổ, hình trên rơi xuống, hình mới bù vào.|Les symboles gagnants éclatent, ceux du dessus tombent, de nouveaux les remplacent.
+Trúng nối tiếp: hệ số x#, x#, x#, x#, rồi giữ x#.|Gains à la suite : multiplicateur x#, x#, x#, x#, puis il reste à x#.
+Hình giống nhau ở cột #, # và # là trúng.|Des symboles identiques sur les rouleaux #, # et # font gagner.
+Huy hiệu x# tính là # ô, x# tính là # ô.|Un badge x# compte pour # cases, un x# pour # cases.
+Cục vàng không tính dòng; đủ # cục thì vào Giữ Vàng.|Les pépites ne paient pas sur les lignes ; # pépites lancent Retenir l'Or.
+Rồng phủ kín cột và thay mọi hình trừ Ngọc rồng.|Le dragon remplit son rouleau et remplace tout sauf la perle du dragon.
+Kẹo sao không tính hình trúng, chỉ cộng vào hệ số.|Les bonbons étoiles ne sont pas des symboles gagnants ; ils s'ajoutent seulement au multiplicateur.
+Khi có trúng, chip nhân với tổng số trên Kẹo sao.|En cas de gain, les jetons sont multipliés par la somme des nombres des bonbons étoiles.
+Cam kết ván này|Engagement de cette manche
+Đang lấy cam kết…|Récupération de l'engagement…
+Chưa lấy được cam kết. Vẫn đặt được, biên lai sẽ ghi bạn chưa nhận cam kết.|Impossible d'obtenir l'engagement. Vous pouvez quand même miser ; le reçu indiquera que vous ne l'aviez pas reçu.
+Máy chủ đã khóa hạt của ván bằng mã này trước khi bạn đặt.|Le serveur a verrouillé la graine de cette manche avec ce code avant votre mise.
+Xem biên lai|Voir les reçus
+Tài khoản này đã bị xóa.|Ce compte a été supprimé.
+Mỗi ván Liêng đặt tối đa # chip, mà tố là # lần mức, nên mức cao nhất là # chip.|Au Lieng, on mise au plus # jetons par manche et relancer coûte # fois la mise, donc la mise la plus haute est de # jetons.
+Liêng cần ít nhất # lần mức để còn theo được: # chip.|Le Lieng demande au moins # fois la mise pour pouvoir suivre : # jetons.
+Chọn mức nhỏ hơn.|Choisissez une mise plus petite.
+Phải có ít nhất # lần mức mới chia bài, để còn theo được. Mức cao nhất # chip.|Il faut au moins # fois la mise pour distribuer, afin de pouvoir encore suivre. La mise la plus haute est de # jetons.
+Trò này cần # lần mức mới chơi tiếp được.|Ce jeu demande # fois la mise pour pouvoir continuer.
+Mở trang Ván của tôi ở sảnh (/toi) để đặt giới hạn cược, giới hạn thời gian chơi hoặc tự khóa đặt cược.|Ouvrez la page Mes parties dans le lobby (/toi) pour fixer des limites de mise, des limites de temps de jeu ou bloquer vos mises.
+Giới hạn chơi|Limites de jeu
+Hôm nay bạn đã chơi # giờ.|Vous avez joué # h aujourd'hui.
+Hôm nay bạn đã chơi # giờ # phút.|Vous avez joué # h # min aujourd'hui.
 `);

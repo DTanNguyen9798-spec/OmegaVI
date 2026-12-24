@@ -289,6 +289,10 @@ Chưa lấy được cam kết. Vẫn đặt được, biên lai sẽ ghi bạn 
 Máy chủ đã khóa hạt của ván bằng mã này trước khi bạn đặt.|The server locked this round's seed with this code before you bet.
 Xem biên lai|View receipts
 Tài khoản này đã bị xóa.|This account has been deleted.
+Mở trang Ván của tôi ở sảnh (/toi) để đặt giới hạn cược, giới hạn thời gian chơi hoặc tự khóa đặt cược.|Open My rounds in the lobby (/toi) to set betting limits, play time limits or lock your betting.
+Giới hạn chơi|Play limits
+Hôm nay bạn đã chơi # giờ.|You have played # h today.
+Hôm nay bạn đã chơi # giờ # phút.|You have played # h # min today.
 `;
 for (const l of VH_TU.trim().split('\n')) { const i = l.indexOf('|'); if (!enMap.has(l.slice(0, i))) enMap.set(l.slice(0, i), l.slice(i + 1)); } // tep g/ngu<ma>.js co the da nap truoc
 // g/en.js da dich trang truoc khi co cac dong tren: quet lai chu co san (tieng Anh; ngon ngu khac quet sau khi nap xong tep)

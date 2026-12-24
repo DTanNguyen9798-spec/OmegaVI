@@ -1926,6 +1926,36 @@ Sáp|Tiga sama
 Bạn và ba máy mỗi bên ba lá. Đặt gà một mức, xem bài rồi chọn úp, theo (thêm # mức) hoặc tố (thêm # mức).|Anda dan tiga bot masing-masing mendapat tiga kartu. Pasang satu taruhan ke pot, lihat kartu, lalu pilih lipat, ikut (tambah # taruhan) atau naikkan (tambah # taruhan).
 Sáp (ba lá cùng số) lớn nhất, rồi Liêng (ba lá liên tiếp, Q K A lớn nhất, A # # nhỏ nhất), rồi Ảnh (ba lá J, Q, K), cuối cùng tính điểm hàng đơn vị.|Tiga sama paling tinggi, lalu Lieng (tiga berurutan, Q K A tertinggi, A # # terendah), lalu tiga kartu gambar (J, Q, K), selain itu digit terakhir jumlah poin.
 Bằng nhau thì so lá to nhất, rồi chất: cơ, rô, chuồn, bích.|Jika seri, bandingkan kartu tertinggi lalu jenis: hati, wajik, keriting, sekop.
-Máy theo thì góp bằng bạn, máy úp mất phần gà. Máy chỉ nhìn bài của nó.|Bot yang ikut memasang sebesar Anda; bot yang melipat kehilangan taruhannya. Bot hanya melihat kartunya sendiri.
+Máy theo thì góp bằng bạn, máy úp mất phần gà. Máy chỉ nhìn bài của nó và nước của bạn.|Bot yang ikut memasang sebesar Anda; bot yang melipat kehilangan taruhannya. Bot hanya melihat kartunya sendiri dan langkah Anda.
 Người thắng nhận #% cả gà, làm tròn xuống.|Pemenang mendapat #% dari pot, dibulatkan ke bawah.
+Chip/giây|Chip/detik
+Không tạo được mã riêng cho người này: không thuộc nhánh của bạn hoặc không đủ điều kiện nhận mã.|Kode pribadi untuk orang ini tidak bisa dibuat: ia tidak ada di cabang Anda atau tidak memenuhi syarat menerima kode.
+Người này đang tự khóa đặt cược, không gán mã khuyến mãi riêng được.|Orang ini mengunci sendiri taruhannya, jadi kode promo pribadi tidak bisa diberikan.
+Kết quả trước không ảnh hưởng ván sau|Hasil sebelumnya tidak memengaruhi ronde berikutnya
+Mỗi ván bốc ngẫu nhiên, không theo ván trước.|Setiap ronde diacak dan tidak mengikuti ronde sebelumnya.
+Dòng trúng cần từ # hình giống nhau, liền từ cột #.|Garis menang butuh # atau lebih simbol sama, berurutan dari gulungan #.
+Đủ # hình giống nhau ở ô bất kỳ là trúng.|# simbol sama di petak mana pun menang.
+Hình trúng nổ, hình trên rơi xuống, hình mới bù vào.|Simbol yang menang meledak, yang di atas jatuh, simbol baru mengisi.
+Trúng nối tiếp: hệ số x#, x#, x#, x#, rồi giữ x#.|Menang beruntun: pengali x#, x#, x#, x#, lalu tetap x#.
+Hình giống nhau ở cột #, # và # là trúng.|Simbol sama di gulungan #, # dan # menang.
+Huy hiệu x# tính là # ô, x# tính là # ô.|Lencana x# dihitung # petak, x# dihitung # petak.
+Cục vàng không tính dòng; đủ # cục thì vào Giữ Vàng.|Bongkah emas tidak dihitung di garis; # bongkah memulai Tahan Emas.
+Rồng phủ kín cột và thay mọi hình trừ Ngọc rồng.|Naga memenuhi gulungannya dan menggantikan semua kecuali mutiara naga.
+Kẹo sao không tính hình trúng, chỉ cộng vào hệ số.|Permen bintang bukan simbol menang, hanya menambah pengali.
+Khi có trúng, chip nhân với tổng số trên Kẹo sao.|Saat menang, chip dikalikan jumlah angka pada permen bintang.
+Cam kết ván này|Komitmen ronde ini
+Đang lấy cam kết…|Mengambil komitmen…
+Chưa lấy được cam kết. Vẫn đặt được, biên lai sẽ ghi bạn chưa nhận cam kết.|Komitmen tidak bisa diambil. Kamu tetap bisa bertaruh; bukti akan mencatat bahwa kamu belum menerimanya.
+Máy chủ đã khóa hạt của ván bằng mã này trước khi bạn đặt.|Server sudah mengunci seed ronde ini dengan kode ini sebelum kamu bertaruh.
+Xem biên lai|Lihat bukti
+Tài khoản này đã bị xóa.|Akun ini sudah dihapus.
+Mỗi ván Liêng đặt tối đa # chip, mà tố là # lần mức, nên mức cao nhất là # chip.|Lieng dibatasi # chip per ronde dan naikkan berarti # kali taruhan, jadi taruhan tertinggi # chip.
+Liêng cần ít nhất # lần mức để còn theo được: # chip.|Lieng butuh minimal # kali taruhan agar masih bisa ikut: # chip.
+Chọn mức nhỏ hơn.|Pilih taruhan yang lebih kecil.
+Phải có ít nhất # lần mức mới chia bài, để còn theo được. Mức cao nhất # chip.|Anda perlu minimal # kali taruhan untuk membagi kartu, agar masih bisa ikut. Taruhan tertinggi # chip.
+Trò này cần # lần mức mới chơi tiếp được.|Game ini butuh # kali taruhan agar bisa terus dimainkan.
+Mở trang Ván của tôi ở sảnh (/toi) để đặt giới hạn cược, giới hạn thời gian chơi hoặc tự khóa đặt cược.|Buka halaman Rondeku di lobi (/toi) untuk mengatur batas taruhan, batas waktu bermain, atau mengunci taruhanmu.
+Giới hạn chơi|Batas bermain
+Hôm nay bạn đã chơi # giờ.|Hari ini kamu sudah bermain # jam.
+Hôm nay bạn đã chơi # giờ # phút.|Hari ini kamu sudah bermain # jam # menit.
 `);

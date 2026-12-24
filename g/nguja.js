@@ -1926,6 +1926,36 @@ Sáp|スリーカード
 Bạn và ba máy mỗi bên ba lá. Đặt gà một mức, xem bài rồi chọn úp, theo (thêm # mức) hoặc tố (thêm # mức).|あなたと３体のボットに３枚ずつ配ります。１口をポットに置き、手札を見てフォールド、コール（# 口追加）、レイズ（# 口追加）を選びます。
 Sáp (ba lá cùng số) lớn nhất, rồi Liêng (ba lá liên tiếp, Q K A lớn nhất, A # # nhỏ nhất), rồi Ảnh (ba lá J, Q, K), cuối cùng tính điểm hàng đơn vị.|スリーカードが最強、次にリエン（連続する３枚、Q K A が最高、A # # が最低）、次に絵札３枚（J、Q、K）、それ以外は合計点の一の位です。
 Bằng nhau thì so lá to nhất, rồi chất: cơ, rô, chuồn, bích.|同じ場合は一番高い札、次にスート：ハート、ダイヤ、クラブ、スペードの順。
-Máy theo thì góp bằng bạn, máy úp mất phần gà. Máy chỉ nhìn bài của nó.|コールしたボットはあなたと同額を出し、フォールドしたボットは参加料を失います。ボットは自分の札しか見ません。
+Máy theo thì góp bằng bạn, máy úp mất phần gà. Máy chỉ nhìn bài của nó và nước của bạn.|コールしたボットはあなたと同額を出し、フォールドしたボットは参加料を失います。ボットは自分の札とあなたの行動しか見ません。
 Người thắng nhận #% cả gà, làm tròn xuống.|勝者はポットの #% を受け取ります（切り捨て）。
+Chip/giây|チップ/秒
+Không tạo được mã riêng cho người này: không thuộc nhánh của bạn hoặc không đủ điều kiện nhận mã.|この人の専用コードは作成できません:あなたの系列にいないか、コードを受け取る条件を満たしていません。
+Người này đang tự khóa đặt cược, không gán mã khuyến mãi riêng được.|この人は賭けを自己ロック中のため、専用プロモコードを割り当てられません。
+Kết quả trước không ảnh hưởng ván sau|過去の結果は次の回に影響しません
+Mỗi ván bốc ngẫu nhiên, không theo ván trước.|毎回ランダムで、前の回には左右されません。
+Dòng trúng cần từ # hình giống nhau, liền từ cột #.|当たりラインには同じ絵柄が # 個以上、リール # から連続で必要です。
+Đủ # hình giống nhau ở ô bất kỳ là trúng.|場所を問わず同じ絵柄が # 個そろえば当たりです。
+Hình trúng nổ, hình trên rơi xuống, hình mới bù vào.|当たった絵柄がはじけ、上の絵柄が落ち、新しい絵柄が入ります。
+Trúng nối tiếp: hệ số x#, x#, x#, x#, rồi giữ x#.|連続当たり:倍率は x#、x#、x#、x#、その後は x# のままです。
+Hình giống nhau ở cột #, # và # là trúng.|リール #、#、# に同じ絵柄が出れば当たりです。
+Huy hiệu x# tính là # ô, x# tính là # ô.|x# バッジは # マス分、x# は # マス分として数えます。
+Cục vàng không tính dòng; đủ # cục thì vào Giữ Vàng.|金塊はラインの対象外です。# 個でホールド・ザ・ゴールドに入ります。
+Rồng phủ kín cột và thay mọi hình trừ Ngọc rồng.|龍はリール全体を埋め、龍の珠以外の代わりになります。
+Kẹo sao không tính hình trúng, chỉ cộng vào hệ số.|星キャンディは当たり絵柄ではなく、倍率に加算されるだけです。
+Khi có trúng, chip nhân với tổng số trên Kẹo sao.|当たると、チップは星キャンディの数字の合計倍になります。
+Cam kết ván này|この回のコミットメント
+Đang lấy cam kết…|コミットメントを取得中…
+Chưa lấy được cam kết. Vẫn đặt được, biên lai sẽ ghi bạn chưa nhận cam kết.|コミットメントを取得できませんでした。賭けはできますが、明細には未受信と記録されます。
+Máy chủ đã khóa hạt của ván bằng mã này trước khi bạn đặt.|あなたが賭ける前に、サーバーはこのコードでこの回のシードを固定しました。
+Xem biên lai|明細を見る
+Tài khoản này đã bị xóa.|このアカウントは削除されています。
+Mỗi ván Liêng đặt tối đa # chip, mà tố là # lần mức, nên mức cao nhất là # chip.|リエンの賭けは1回最大 # チップで、レイズは賭け額の # 倍なので、賭け額の上限は # チップです。
+Liêng cần ít nhất # lần mức để còn theo được: # chip.|リエンでコールするには賭け額の # 倍以上が必要です:# チップ。
+Chọn mức nhỏ hơn.|もっと小さい賭け額を選んでください。
+Phải có ít nhất # lần mức mới chia bài, để còn theo được. Mức cao nhất # chip.|コールできるよう、配るには賭け額の # 倍以上が必要です。賭け額の上限は # チップです。
+Trò này cần # lần mức mới chơi tiếp được.|このゲームを続けるには賭け額の # 倍が必要です。
+Mở trang Ván của tôi ở sảnh (/toi) để đặt giới hạn cược, giới hạn thời gian chơi hoặc tự khóa đặt cược.|ロビーの「自分の対局」ページ（/toi）で、賭けの上限やプレイ時間の上限を設定したり、賭けを自己ロックしたりできます。
+Giới hạn chơi|プレイ制限
+Hôm nay bạn đã chơi # giờ.|今日は # 時間プレイしました。
+Hôm nay bạn đã chơi # giờ # phút.|今日は # 時間 # 分プレイしました。
 `);

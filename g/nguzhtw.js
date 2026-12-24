@@ -1926,6 +1926,36 @@ Sáp|三條
 Bạn và ba máy mỗi bên ba lá. Đặt gà một mức, xem bài rồi chọn úp, theo (thêm # mức) hoặc tố (thêm # mức).|你和三個電腦各發三張牌。先下一注底注，看牌後選擇棄牌、跟注（再加 # 注）或加注（再加 # 注）。
 Sáp (ba lá cùng số) lớn nhất, rồi Liêng (ba lá liên tiếp, Q K A lớn nhất, A # # nhỏ nhất), rồi Ảnh (ba lá J, Q, K), cuối cùng tính điểm hàng đơn vị.|三條最大，其次是順子（三張連續，Q K A 最大，A # # 最小），再次是三公（三張 J、Q、K），最後比點數個位。
 Bằng nhau thì so lá to nhất, rồi chất: cơ, rô, chuồn, bích.|牌型相同則比最大的牌，再比花色：紅心、方塊、梅花、黑桃。
-Máy theo thì góp bằng bạn, máy úp mất phần gà. Máy chỉ nhìn bài của nó.|電腦跟注時投入與你相同，棄牌則失去底注。電腦只能看到自己的牌。
+Máy theo thì góp bằng bạn, máy úp mất phần gà. Máy chỉ nhìn bài của nó và nước của bạn.|電腦跟注時投入與你相同，棄牌則失去底注。電腦只能看到自己的牌和你的行動。
 Người thắng nhận #% cả gà, làm tròn xuống.|贏家獲得底池的 #%，向下取整。
+Chip/giây|籌碼/秒
+Không tạo được mã riêng cho người này: không thuộc nhánh của bạn hoặc không đủ điều kiện nhận mã.|無法為此人建立專屬兌換碼：不在你的分支內或不符合領取條件。
+Người này đang tự khóa đặt cược, không gán mã khuyến mãi riêng được.|此人已自行鎖定下注，無法指派專屬優惠碼。
+Kết quả trước không ảnh hưởng ván sau|過往結果不影響下一局
+Mỗi ván bốc ngẫu nhiên, không theo ván trước.|每局都隨機抽取，與上一局無關。
+Dòng trúng cần từ # hình giống nhau, liền từ cột #.|中獎線需有 # 個或以上相同圖案，從第 # 個轉軸起相連。
+Đủ # hình giống nhau ở ô bất kỳ là trúng.|任意位置湊齊 # 個相同圖案即中獎。
+Hình trúng nổ, hình trên rơi xuống, hình mới bù vào.|中獎圖案爆開，上方圖案落下，新圖案補入。
+Trúng nối tiếp: hệ số x#, x#, x#, x#, rồi giữ x#.|連續中獎：倍數 x#、x#、x#、x#，之後保持 x#。
+Hình giống nhau ở cột #, # và # là trúng.|第 #、#、# 個轉軸出現相同圖案即中獎。
+Huy hiệu x# tính là # ô, x# tính là # ô.|x# 徽章算作 # 格，x# 算作 # 格。
+Cục vàng không tính dòng; đủ # cục thì vào Giữ Vàng.|金塊不計入中獎線；集滿 # 個即進入「守金」。
+Rồng phủ kín cột và thay mọi hình trừ Ngọc rồng.|龍會鋪滿整個轉軸，可代替龍珠以外的任意圖案。
+Kẹo sao không tính hình trúng, chỉ cộng vào hệ số.|星星糖不算中獎圖案，只累加到倍數。
+Khi có trúng, chip nhân với tổng số trên Kẹo sao.|中獎時，籌碼乘以星星糖上數字之和。
+Cam kết ván này|本局承諾值
+Đang lấy cam kết…|正在取得承諾值…
+Chưa lấy được cam kết. Vẫn đặt được, biên lai sẽ ghi bạn chưa nhận cam kết.|未能取得承諾值。您仍可下注，憑證會註明您未收到承諾值。
+Máy chủ đã khóa hạt của ván bằng mã này trước khi bạn đặt.|伺服器在您下注前已用此代碼鎖定本局的種子。
+Xem biên lai|查看憑證
+Tài khoản này đã bị xóa.|此帳號已被刪除。
+Mỗi ván Liêng đặt tối đa # chip, mà tố là # lần mức, nên mức cao nhất là # chip.|越南三張每局最多下注 # 籌碼，而加注為注額的 # 倍，因此注額最高為 # 籌碼。
+Liêng cần ít nhất # lần mức để còn theo được: # chip.|越南三張至少需要注額的 # 倍才能跟注：# 籌碼。
+Chọn mức nhỏ hơn.|請選擇較小的注額。
+Phải có ít nhất # lần mức mới chia bài, để còn theo được. Mức cao nhất # chip.|至少要有注額 # 倍的籌碼才能發牌，以便之後還能跟注。最高注額 # 籌碼。
+Trò này cần # lần mức mới chơi tiếp được.|此遊戲需要注額的 # 倍才能繼續玩。
+Mở trang Ván của tôi ở sảnh (/toi) để đặt giới hạn cược, giới hạn thời gian chơi hoặc tự khóa đặt cược.|在大廳開啟「我的牌局」頁面（/toi），可設定下注上限、遊戲時間限制或自行鎖定下注。
+Giới hạn chơi|遊戲限制
+Hôm nay bạn đã chơi # giờ.|您今天已玩 # 小時。
+Hôm nay bạn đã chơi # giờ # phút.|您今天已玩 # 小時 # 分鐘。
 `);

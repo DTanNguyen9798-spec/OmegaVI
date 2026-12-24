@@ -1926,6 +1926,36 @@ Sáp|Drilling
 Bạn và ba máy mỗi bên ba lá. Đặt gà một mức, xem bài rồi chọn úp, theo (thêm # mức) hoặc tố (thêm # mức).|Du und drei Bots erhalten je drei Karten. Setze einen Einsatz in den Pot, sieh dir die Karten an und wähle passen, mitgehen (# Einsatz mehr) oder erhöhen (# Einsätze mehr).
 Sáp (ba lá cùng số) lớn nhất, rồi Liêng (ba lá liên tiếp, Q K A lớn nhất, A # # nhỏ nhất), rồi Ảnh (ba lá J, Q, K), cuối cùng tính điểm hàng đơn vị.|Der Drilling ist am höchsten, dann Lieng (drei in Folge, Q K A am höchsten, A # # am niedrigsten), dann drei Bildkarten (J, Q, K), sonst die letzte Ziffer der Punktesumme.
 Bằng nhau thì so lá to nhất, rồi chất: cơ, rô, chuồn, bích.|Bei Gleichstand zählt die höchste Karte, dann die Farbe: Herz, Karo, Kreuz, Pik.
-Máy theo thì góp bằng bạn, máy úp mất phần gà. Máy chỉ nhìn bài của nó.|Ein mitgehender Bot setzt so viel wie du; ein passender Bot verliert seinen Einsatz. Bots sehen nur ihre Karten.
+Máy theo thì góp bằng bạn, máy úp mất phần gà. Máy chỉ nhìn bài của nó và nước của bạn.|Ein mitgehender Bot setzt so viel wie du; ein passender Bot verliert seinen Einsatz. Bots sehen nur ihre Karten und deinen Zug.
 Người thắng nhận #% cả gà, làm tròn xuống.|Der Gewinner erhält #% des Pots, abgerundet.
+Chip/giây|Chips/s
+Không tạo được mã riêng cho người này: không thuộc nhánh của bạn hoặc không đủ điều kiện nhận mã.|Für diese Person lässt sich kein persönlicher Code erstellen: Sie ist nicht in deinem Zweig oder erfüllt die Bedingungen für Codes nicht.
+Người này đang tự khóa đặt cược, không gán mã khuyến mãi riêng được.|Diese Person hat ihre Einsätze selbst gesperrt, daher kann kein persönlicher Promo-Code zugewiesen werden.
+Kết quả trước không ảnh hưởng ván sau|Frühere Ergebnisse beeinflussen die nächste Runde nicht
+Mỗi ván bốc ngẫu nhiên, không theo ván trước.|Jede Runde ist zufällig und hängt nicht von der vorigen ab.
+Dòng trúng cần từ # hình giống nhau, liền từ cột #.|Eine Gewinnlinie braucht # oder mehr gleiche Symbole in Folge ab Walze #.
+Đủ # hình giống nhau ở ô bất kỳ là trúng.|# gleiche Symbole an beliebiger Stelle gewinnen.
+Hình trúng nổ, hình trên rơi xuống, hình mới bù vào.|Gewinnsymbole platzen, die darüber fallen herunter, neue füllen auf.
+Trúng nối tiếp: hệ số x#, x#, x#, x#, rồi giữ x#.|Gewinne in Folge: Multiplikator x#, x#, x#, x#, danach bleibt er bei x#.
+Hình giống nhau ở cột #, # và # là trúng.|Gleiche Symbole auf den Walzen #, # und # gewinnen.
+Huy hiệu x# tính là # ô, x# tính là # ô.|Ein x#-Abzeichen zählt als # Felder, x# als # Felder.
+Cục vàng không tính dòng; đủ # cục thì vào Giữ Vàng.|Nuggets zahlen nicht auf Linien; # davon starten Gold halten.
+Rồng phủ kín cột và thay mọi hình trừ Ngọc rồng.|Der Drache füllt seine Walze und ersetzt alles außer der Drachenperle.
+Kẹo sao không tính hình trúng, chỉ cộng vào hệ số.|Sternbonbons sind keine Gewinnsymbole; sie erhöhen nur den Multiplikator.
+Khi có trúng, chip nhân với tổng số trên Kẹo sao.|Bei einem Gewinn werden die Chips mit der Summe der Zahlen auf den Sternbonbons multipliziert.
+Cam kết ván này|Festlegung dieser Runde
+Đang lấy cam kết…|Festlegung wird geladen…
+Chưa lấy được cam kết. Vẫn đặt được, biên lai sẽ ghi bạn chưa nhận cam kết.|Die Festlegung konnte nicht geladen werden. Du kannst trotzdem setzen; im Beleg steht dann, dass du sie nicht erhalten hast.
+Máy chủ đã khóa hạt của ván bằng mã này trước khi bạn đặt.|Der Server hat den Seed dieser Runde mit diesem Code festgelegt, bevor du gesetzt hast.
+Xem biên lai|Belege ansehen
+Tài khoản này đã bị xóa.|Dieses Konto wurde gelöscht.
+Mỗi ván Liêng đặt tối đa # chip, mà tố là # lần mức, nên mức cao nhất là # chip.|Bei Lieng sind höchstens # Chips pro Runde erlaubt und Erhöhen kostet das #-Fache des Einsatzes, daher ist der höchste Einsatz # Chips.
+Liêng cần ít nhất # lần mức để còn theo được: # chip.|Lieng braucht mindestens das #-Fache des Einsatzes, damit du noch mitgehen kannst: # Chips.
+Chọn mức nhỏ hơn.|Wähle einen kleineren Einsatz.
+Phải có ít nhất # lần mức mới chia bài, để còn theo được. Mức cao nhất # chip.|Zum Austeilen brauchst du mindestens das #-Fache des Einsatzes, damit du noch mitgehen kannst. Der höchste Einsatz ist # Chips.
+Trò này cần # lần mức mới chơi tiếp được.|Dieses Spiel braucht das #-Fache des Einsatzes, damit du weiterspielen kannst.
+Mở trang Ván của tôi ở sảnh (/toi) để đặt giới hạn cược, giới hạn thời gian chơi hoặc tự khóa đặt cược.|Öffne in der Lobby die Seite Meine Runden (/toi), um Einsatzlimits oder Spielzeitlimits zu setzen oder deine Einsätze zu sperren.
+Giới hạn chơi|Spiellimits
+Hôm nay bạn đã chơi # giờ.|Du hast heute # Std. gespielt.
+Hôm nay bạn đã chơi # giờ # phút.|Du hast heute # Std. # Min. gespielt.
 `);

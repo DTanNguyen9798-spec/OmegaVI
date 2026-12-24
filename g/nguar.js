@@ -1003,7 +1003,7 @@ Mỗi cục mang #|قيمة كل كتلة #
 Đầy # ô|امتلأت الخانات الـ#
 Có # lượt, thêm cục mới thì đếm lại|# محاولات، وكتلة جديدة تعيد العدّ
 # cục|# كتل
-Rồng thay mọi hình trừ Ngọc rồng.|لؤلؤة التنين يحلّ محلها كل شيء عدا اللؤلؤة.
+Rồng thay mọi hình trừ Ngọc rồng.|يحل التنين محل أي رمز عدا لؤلؤة التنين.
 Ngọc được đếm trước khi rồng phủ cột.|تُعدّ اللآلئ قبل أن يغطي التنين البكرة.
 Có trúng thì tổng chip nhân với tổng các số trên Kẹo sao.|يُضرب الربح في مجموع الأرقام على حلوى النجمة.
 Không có sao thì nhân #.|بلا نجوم يكون المضاعف #.
@@ -1926,6 +1926,36 @@ Sáp|ثلاثية
 Bạn và ba máy mỗi bên ba lá. Đặt gà một mức, xem bài rồi chọn úp, theo (thêm # mức) hoặc tố (thêm # mức).|تحصل أنت وثلاثة روبوتات على ثلاث ورقات لكل منكم. ضع رهانًا واحدًا، وانظر أوراقك، ثم انسحب أو جارِ (أضف # رهانًا) أو ارفع (أضف # رهانات).
 Sáp (ba lá cùng số) lớn nhất, rồi Liêng (ba lá liên tiếp, Q K A lớn nhất, A # # nhỏ nhất), rồi Ảnh (ba lá J, Q, K), cuối cùng tính điểm hàng đơn vị.|الثلاثية هي الأعلى، ثم ليينغ (ثلاث ورقات متتالية، Q K A الأعلى، A # # الأدنى)، ثم ثلاث صور (J وQ وK)، وإلا فآحاد مجموع النقاط.
 Bằng nhau thì so lá to nhất, rồi chất: cơ, rô, chuồn, bích.|عند التعادل تُقارن أعلى ورقة ثم النقش: القلب، الديناري، السباتي، البستوني.
-Máy theo thì góp bằng bạn, máy úp mất phần gà. Máy chỉ nhìn bài của nó.|الروبوت المجاري يضع مثلك، والمنسحب يخسر رهانه. الروبوتات لا ترى إلا أوراقها.
+Máy theo thì góp bằng bạn, máy úp mất phần gà. Máy chỉ nhìn bài của nó và nước của bạn.|الروبوت المجاري يضع مثلك، والمنسحب يخسر رهانه. الروبوتات لا ترى إلا أوراقها وحركتك.
 Người thắng nhận #% cả gà, làm tròn xuống.|يحصل الفائز على #% من الرهان، مقرّبًا للأسفل.
+Chip/giây|رقاقة/ثانية
+Không tạo được mã riêng cho người này: không thuộc nhánh của bạn hoặc không đủ điều kiện nhận mã.|تعذّر إنشاء رمز خاص لهذا الشخص: ليس في فرعك أو لا يستوفي شروط الحصول على رمز.
+Người này đang tự khóa đặt cược, không gán mã khuyến mãi riêng được.|هذا الشخص قفل رهانه بنفسه، فلا يمكن تخصيص رمز ترويجي له.
+Kết quả trước không ảnh hưởng ván sau|النتائج السابقة لا تؤثر في الجولة التالية
+Mỗi ván bốc ngẫu nhiên, không theo ván trước.|كل جولة عشوائية ولا تتبع الجولة السابقة.
+Dòng trúng cần từ # hình giống nhau, liền từ cột #.|يحتاج الخط الفائز إلى # رموز متطابقة أو أكثر، متتالية بدءًا من البكرة #.
+Đủ # hình giống nhau ở ô bất kỳ là trúng.|ظهور # رموز متطابقة في أي مكان يفوز.
+Hình trúng nổ, hình trên rơi xuống, hình mới bù vào.|تنفجر الرموز الفائزة، ويسقط ما فوقها، وتملأ رموز جديدة الفراغ.
+Trúng nối tiếp: hệ số x#, x#, x#, x#, rồi giữ x#.|الأرباح المتتالية: المضاعف x# ثم x# ثم x# ثم x#، وبعدها يبقى x#.
+Hình giống nhau ở cột #, # và # là trúng.|الرموز المتطابقة على البكرات # و# و# تفوز.
+Huy hiệu x# tính là # ô, x# tính là # ô.|شارة x# تُحسب # خانات، وشارة x# تُحسب # خانات.
+Cục vàng không tính dòng; đủ # cục thì vào Giữ Vàng.|كتل الذهب لا تُحسب على الخطوط؛ وعند جمع # منها تبدأ جولة «احتفظ بالذهب».
+Rồng phủ kín cột và thay mọi hình trừ Ngọc rồng.|يملأ التنين بكرته ويحل محل أي رمز عدا لؤلؤة التنين.
+Kẹo sao không tính hình trúng, chỉ cộng vào hệ số.|حلوى النجمة ليست رمزًا فائزًا، بل تُضاف إلى المضاعف فقط.
+Khi có trúng, chip nhân với tổng số trên Kẹo sao.|عند الفوز تُضرب الرقاقات في مجموع الأرقام على حلوى النجمة.
+Cam kết ván này|التزام هذه الجولة
+Đang lấy cam kết…|جارٍ جلب الالتزام…
+Chưa lấy được cam kết. Vẫn đặt được, biên lai sẽ ghi bạn chưa nhận cam kết.|تعذّر جلب الالتزام. ما زال بإمكانك الرهان، وسيذكر الإيصال أنك لم تستلمه.
+Máy chủ đã khóa hạt của ván bằng mã này trước khi bạn đặt.|قفل الخادم بذرة هذه الجولة بهذا الرمز قبل أن تراهن.
+Xem biên lai|عرض الإيصالات
+Tài khoản này đã bị xóa.|حُذف هذا الحساب.
+Mỗi ván Liêng đặt tối đa # chip, mà tố là # lần mức, nên mức cao nhất là # chip.|أقصى رهان في جولة ليينغ # رقاقة، والرفع يساوي # أضعاف الرهان، لذا أعلى رهان هو # رقاقة.
+Liêng cần ít nhất # lần mức để còn theo được: # chip.|تحتاج ليينغ إلى # ضعف الرهان على الأقل لتتمكن من المجاراة: # رقاقة.
+Chọn mức nhỏ hơn.|اختر رهانًا أصغر.
+Phải có ít nhất # lần mức mới chia bài, để còn theo được. Mức cao nhất # chip.|يجب أن تملك # ضعف الرهان على الأقل لتوزيع الورق، كي تتمكن من المجاراة. أعلى رهان # رقاقة.
+Trò này cần # lần mức mới chơi tiếp được.|تحتاج هذه اللعبة إلى # ضعف الرهان لمواصلة اللعب.
+Mở trang Ván của tôi ở sảnh (/toi) để đặt giới hạn cược, giới hạn thời gian chơi hoặc tự khóa đặt cược.|افتح صفحة «جولاتي» في الردهة (/toi) لتحديد حد الرهان أو حد وقت اللعب أو قفل رهانك.
+Giới hạn chơi|حدود اللعب
+Hôm nay bạn đã chơi # giờ.|لعبت اليوم # ساعة.
+Hôm nay bạn đã chơi # giờ # phút.|لعبت اليوم # ساعة و# دقيقة.
 `);

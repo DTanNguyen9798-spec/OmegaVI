@@ -1647,8 +1647,28 @@ Sáp|Three of a kind
 Bạn và ba máy mỗi bên ba lá. Đặt gà một mức, xem bài rồi chọn úp, theo (thêm # mức) hoặc tố (thêm # mức).|You and three bots get three cards each. Ante one bet, look at your cards, then fold, call (add # bet) or raise (add # bets).
 Sáp (ba lá cùng số) lớn nhất, rồi Liêng (ba lá liên tiếp, Q K A lớn nhất, A # # nhỏ nhất), rồi Ảnh (ba lá J, Q, K), cuối cùng tính điểm hàng đơn vị.|Three of a kind is highest, then Lieng (three in a row, Q K A highest, A # # lowest), then three face cards (J, Q, K), otherwise the last digit of the total points.
 Bằng nhau thì so lá to nhất, rồi chất: cơ, rô, chuồn, bích.|Ties go to the highest card, then suit: hearts, diamonds, clubs, spades.
-Máy theo thì góp bằng bạn, máy úp mất phần gà. Máy chỉ nhìn bài của nó.|A bot that calls puts in as much as you; a bot that folds loses its ante. Bots only see their own cards.
+Máy theo thì góp bằng bạn, máy úp mất phần gà. Máy chỉ nhìn bài của nó và nước của bạn.|A bot that calls puts in as much as you; a bot that folds loses its ante. Bots only see their own cards and your move.
 Người thắng nhận #% cả gà, làm tròn xuống.|The winner gets #% of the pot, rounded down.
+Chip/giây|Chips/sec
+Không tạo được mã riêng cho người này: không thuộc nhánh của bạn hoặc không đủ điều kiện nhận mã.|Can't create a personal code for this person: they are not in your branch or not eligible for codes.
+Người này đang tự khóa đặt cược, không gán mã khuyến mãi riêng được.|This person has self-excluded from betting, so a personal promo code can't be assigned.
+Kết quả trước không ảnh hưởng ván sau|Past results do not affect the next round
+Mỗi ván bốc ngẫu nhiên, không theo ván trước.|Every round is random and does not follow the last one.
+Dòng trúng cần từ # hình giống nhau, liền từ cột #.|A winning line needs # or more matching symbols in a row from reel #.
+Đủ # hình giống nhau ở ô bất kỳ là trúng.|# matching symbols anywhere win.
+Hình trúng nổ, hình trên rơi xuống, hình mới bù vào.|Winning symbols burst, those above fall, new ones fill in.
+Trúng nối tiếp: hệ số x#, x#, x#, x#, rồi giữ x#.|Wins in a row: multiplier x#, x#, x#, x#, then stays at x#.
+Hình giống nhau ở cột #, # và # là trúng.|Matching symbols on reels #, # and # win.
+Huy hiệu x# tính là # ô, x# tính là # ô.|An x# badge counts as # cells, x# as # cells.
+Cục vàng không tính dòng; đủ # cục thì vào Giữ Vàng.|Nuggets do not pay on lines; # of them start Hold the Gold.
+Rồng phủ kín cột và thay mọi hình trừ Ngọc rồng.|The dragon fills its reel and stands in for anything but the pearl.
+Kẹo sao không tính hình trúng, chỉ cộng vào hệ số.|Star candies are not winning symbols; they only add to the multiplier.
+Khi có trúng, chip nhân với tổng số trên Kẹo sao.|On a win, chips are multiplied by the sum of the star candy numbers.
+Mỗi ván Liêng đặt tối đa # chip, mà tố là # lần mức, nên mức cao nhất là # chip.|Lieng allows at most # chips per round and a raise costs # times the bet, so the highest bet is # chips.
+Liêng cần ít nhất # lần mức để còn theo được: # chip.|Lieng needs at least # times the bet so you can still call: # chips.
+Chọn mức nhỏ hơn.|Choose a smaller bet.
+Phải có ít nhất # lần mức mới chia bài, để còn theo được. Mức cao nhất # chip.|You need at least # times the bet to deal, so you can still call. The highest bet is # chips.
+Trò này cần # lần mức mới chơi tiếp được.|This game needs # times the bet to play on.
 `;
 const NGU_DS = [['vi', 'Tiếng Việt'], ['en', 'English'], ['zhcn', '简体中文', 'zh-Hans'], ['zhtw', '繁體中文', 'zh-Hant'], ['hi', 'हिन्दी'], ['es', 'Español'], ['fr', 'Français'], ['ar', 'العربية'], ['bn', 'বাংলা'], ['pt', 'Português'],
   ['ru', 'Русский'], ['id', 'Bahasa Indonesia'], ['ja', '日本語'], ['de', 'Deutsch'], ['ko', '한국어'], ['th', 'ไทย'], ['nl', 'Nederlands'], ['pap', 'Papiamentu']];

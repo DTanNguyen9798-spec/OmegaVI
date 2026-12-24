@@ -1926,6 +1926,36 @@ Sáp|트리플
 Bạn và ba máy mỗi bên ba lá. Đặt gà một mức, xem bài rồi chọn úp, theo (thêm # mức) hoặc tố (thêm # mức).|나와 봇 셋이 세 장씩 받습니다. 한 배를 팟에 걸고 패를 본 뒤 폴드, 콜(# 배 추가), 레이즈(# 배 추가) 중에서 고릅니다.
 Sáp (ba lá cùng số) lớn nhất, rồi Liêng (ba lá liên tiếp, Q K A lớn nhất, A # # nhỏ nhất), rồi Ảnh (ba lá J, Q, K), cuối cùng tính điểm hàng đơn vị.|트리플이 가장 높고, 다음은 리엥(연속 세 장, Q K A가 최고, A # #가 최저), 다음은 그림 카드 세 장(J, Q, K), 그 밖에는 합계 점수의 끝자리입니다.
 Bằng nhau thì so lá to nhất, rồi chất: cơ, rô, chuồn, bích.|같으면 가장 높은 카드, 그다음 무늬: 하트, 다이아, 클럽, 스페이드.
-Máy theo thì góp bằng bạn, máy úp mất phần gà. Máy chỉ nhìn bài của nó.|콜한 봇은 나와 같은 금액을 내고, 폴드한 봇은 건 것을 잃습니다. 봇은 자기 패만 봅니다.
+Máy theo thì góp bằng bạn, máy úp mất phần gà. Máy chỉ nhìn bài của nó và nước của bạn.|콜한 봇은 나와 같은 금액을 내고, 폴드한 봇은 건 것을 잃습니다. 봇은 자기 패와 내 선택만 봅니다.
 Người thắng nhận #% cả gà, làm tròn xuống.|승자는 팟의 #%를 받으며 소수점은 버립니다.
+Chip/giây|칩/초
+Không tạo được mã riêng cho người này: không thuộc nhánh của bạn hoặc không đủ điều kiện nhận mã.|이 사람의 전용 코드를 만들 수 없습니다: 내 계열에 없거나 코드를 받을 조건이 되지 않습니다.
+Người này đang tự khóa đặt cược, không gán mã khuyến mãi riêng được.|이 사람은 베팅을 직접 잠근 상태라 전용 프로모션 코드를 지정할 수 없습니다.
+Kết quả trước không ảnh hưởng ván sau|이전 결과는 다음 판에 영향을 주지 않습니다
+Mỗi ván bốc ngẫu nhiên, không theo ván trước.|매 판은 무작위이며 이전 판을 따르지 않습니다.
+Dòng trúng cần từ # hình giống nhau, liền từ cột #.|당첨 라인에는 같은 그림이 # 개 이상, 릴 # 부터 이어져야 합니다.
+Đủ # hình giống nhau ở ô bất kỳ là trúng.|아무 칸이나 같은 그림이 # 개 나오면 당첨입니다.
+Hình trúng nổ, hình trên rơi xuống, hình mới bù vào.|당첨 그림이 터지고, 위 그림이 떨어지고, 새 그림이 채워집니다.
+Trúng nối tiếp: hệ số x#, x#, x#, x#, rồi giữ x#.|연속 당첨: 배수 x#, x#, x#, x#, 이후 x# 유지.
+Hình giống nhau ở cột #, # và # là trúng.|릴 #, #, # 에 같은 그림이 나오면 당첨입니다.
+Huy hiệu x# tính là # ô, x# tính là # ô.|x# 배지는 # 칸, x# 배지는 # 칸으로 칩니다.
+Cục vàng không tính dòng; đủ # cục thì vào Giữ Vàng.|금덩이는 라인에서 계산하지 않으며, # 개가 모이면 황금 지키기가 시작됩니다.
+Rồng phủ kín cột và thay mọi hình trừ Ngọc rồng.|용은 릴 전체를 채우고 용의 구슬을 제외한 모든 그림을 대신합니다.
+Kẹo sao không tính hình trúng, chỉ cộng vào hệ số.|별 사탕은 당첨 그림이 아니며 배수에만 더해집니다.
+Khi có trúng, chip nhân với tổng số trên Kẹo sao.|당첨되면 칩에 별 사탕 숫자의 합을 곱합니다.
+Cam kết ván này|이번 판의 커밋 값
+Đang lấy cam kết…|커밋 값을 가져오는 중…
+Chưa lấy được cam kết. Vẫn đặt được, biên lai sẽ ghi bạn chưa nhận cam kết.|커밋 값을 가져오지 못했습니다. 베팅은 가능하며, 영수증에 받지 못했다고 기록됩니다.
+Máy chủ đã khóa hạt của ván bằng mã này trước khi bạn đặt.|베팅하기 전에 서버가 이 코드로 이번 판의 시드를 고정했습니다.
+Xem biên lai|영수증 보기
+Tài khoản này đã bị xóa.|삭제된 계정입니다.
+Mỗi ván Liêng đặt tối đa # chip, mà tố là # lần mức, nên mức cao nhất là # chip.|리엥은 판당 최대 # 칩까지 걸 수 있고 레이즈는 베팅액의 # 배이므로, 최고 베팅액은 # 칩입니다.
+Liêng cần ít nhất # lần mức để còn theo được: # chip.|리엥에서 콜하려면 베팅액의 # 배 이상이 필요합니다: # 칩.
+Chọn mức nhỏ hơn.|더 작은 베팅액을 고르세요.
+Phải có ít nhất # lần mức mới chia bài, để còn theo được. Mức cao nhất # chip.|콜할 수 있도록 베팅액의 # 배 이상이 있어야 패를 돌립니다. 최고 베팅액은 # 칩입니다.
+Trò này cần # lần mức mới chơi tiếp được.|이 게임을 계속하려면 베팅액의 # 배가 필요합니다.
+Mở trang Ván của tôi ở sảnh (/toi) để đặt giới hạn cược, giới hạn thời gian chơi hoặc tự khóa đặt cược.|로비의 내 게임 페이지(/toi)에서 베팅 한도나 이용 시간 한도를 설정하거나 베팅을 직접 잠글 수 있습니다.
+Giới hạn chơi|이용 제한
+Hôm nay bạn đã chơi # giờ.|오늘 # 시간 플레이했습니다.
+Hôm nay bạn đã chơi # giờ # phút.|오늘 # 시간 # 분 플레이했습니다.
 `);

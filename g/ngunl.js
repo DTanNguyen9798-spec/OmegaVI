@@ -1926,6 +1926,36 @@ Sáp|Drie gelijke
 Bạn và ba máy mỗi bên ba lá. Đặt gà một mức, xem bài rồi chọn úp, theo (thêm # mức) hoặc tố (thêm # mức).|Jij en drie bots krijgen elk drie kaarten. Zet één inzet in de pot, bekijk je kaarten en kies passen, meegaan (# inzet extra) of verhogen (# inzetten extra).
 Sáp (ba lá cùng số) lớn nhất, rồi Liêng (ba lá liên tiếp, Q K A lớn nhất, A # # nhỏ nhất), rồi Ảnh (ba lá J, Q, K), cuối cùng tính điểm hàng đơn vị.|Drie gelijke is het hoogst, dan Lieng (drie opeenvolgende, Q K A het hoogst, A # # het laagst), dan drie plaatjes (J, Q, K), anders het laatste cijfer van het puntentotaal.
 Bằng nhau thì so lá to nhất, rồi chất: cơ, rô, chuồn, bích.|Bij gelijkspel telt de hoogste kaart, dan de kleur: harten, ruiten, klaveren, schoppen.
-Máy theo thì góp bằng bạn, máy úp mất phần gà. Máy chỉ nhìn bài của nó.|Een bot die meegaat legt evenveel in als jij; een bot die past verliest zijn inzet. Bots zien alleen hun eigen kaarten.
+Máy theo thì góp bằng bạn, máy úp mất phần gà. Máy chỉ nhìn bài của nó và nước của bạn.|Een bot die meegaat legt evenveel in als jij; een bot die past verliest zijn inzet. Bots zien alleen hun eigen kaarten en jouw zet.
 Người thắng nhận #% cả gà, làm tròn xuống.|De winnaar krijgt #% van de pot, naar beneden afgerond.
+Chip/giây|Chips/s
+Không tạo được mã riêng cho người này: không thuộc nhánh của bạn hoặc không đủ điều kiện nhận mã.|Kan geen persoonlijke code voor deze persoon maken: niet in jouw tak of voldoet niet aan de voorwaarden voor codes.
+Người này đang tự khóa đặt cược, không gán mã khuyến mãi riêng được.|Deze persoon heeft de eigen inzetten geblokkeerd, dus een persoonlijke promocode toewijzen kan niet.
+Kết quả trước không ảnh hưởng ván sau|Eerdere uitslagen hebben geen invloed op de volgende ronde
+Mỗi ván bốc ngẫu nhiên, không theo ván trước.|Elke ronde is willekeurig en hangt niet af van de vorige.
+Dòng trúng cần từ # hình giống nhau, liền từ cột #.|Een winnende lijn heeft # of meer gelijke symbolen op rij nodig vanaf rol #.
+Đủ # hình giống nhau ở ô bất kỳ là trúng.|# gelijke symbolen op willekeurige plekken winnen.
+Hình trúng nổ, hình trên rơi xuống, hình mới bù vào.|Winnende symbolen knappen, die erboven vallen omlaag, nieuwe vullen aan.
+Trúng nối tiếp: hệ số x#, x#, x#, x#, rồi giữ x#.|Winst op rij: vermenigvuldiger x#, x#, x#, x#, daarna blijft die op x#.
+Hình giống nhau ở cột #, # và # là trúng.|Gelijke symbolen op rol #, # en # winnen.
+Huy hiệu x# tính là # ô, x# tính là # ô.|Een x#-badge telt als # vakken, x# als # vakken.
+Cục vàng không tính dòng; đủ # cục thì vào Giữ Vàng.|Goudklompen betalen niet op lijnen; # ervan starten Houd het Goud.
+Rồng phủ kín cột và thay mọi hình trừ Ngọc rồng.|De draak vult zijn rol en vervangt alles behalve de drakenparel.
+Kẹo sao không tính hình trúng, chỉ cộng vào hệ số.|Stersnoepjes zijn geen winnende symbolen; ze tellen alleen op bij de vermenigvuldiger.
+Khi có trúng, chip nhân với tổng số trên Kẹo sao.|Bij winst worden de chips vermenigvuldigd met de som van de getallen op de stersnoepjes.
+Cam kết ván này|Vastlegging van deze ronde
+Đang lấy cam kết…|Vastlegging ophalen…
+Chưa lấy được cam kết. Vẫn đặt được, biên lai sẽ ghi bạn chưa nhận cam kết.|Kon de vastlegging niet ophalen. Je kunt nog steeds inzetten; op de bon staat dan dat je die niet had ontvangen.
+Máy chủ đã khóa hạt của ván bằng mã này trước khi bạn đặt.|De server heeft de seed van deze ronde met deze code vastgelegd voordat je inzette.
+Xem biên lai|Bonnen bekijken
+Tài khoản này đã bị xóa.|Dit account is verwijderd.
+Mỗi ván Liêng đặt tối đa # chip, mà tố là # lần mức, nên mức cao nhất là # chip.|Bij Lieng is de limiet # chips per ronde en verhogen kost # keer de inzet, dus de hoogste inzet is # chips.
+Liêng cần ít nhất # lần mức để còn theo được: # chip.|Lieng vraagt minstens # keer de inzet om nog te kunnen meegaan: # chips.
+Chọn mức nhỏ hơn.|Kies een lagere inzet.
+Phải có ít nhất # lần mức mới chia bài, để còn theo được. Mức cao nhất # chip.|Je hebt minstens # keer de inzet nodig om te delen, zodat je nog kunt meegaan. De hoogste inzet is # chips.
+Trò này cần # lần mức mới chơi tiếp được.|Voor dit spel heb je # keer de inzet nodig om verder te kunnen spelen.
+Mở trang Ván của tôi ở sảnh (/toi) để đặt giới hạn cược, giới hạn thời gian chơi hoặc tự khóa đặt cược.|Open de pagina Mijn rondes in de lobby (/toi) om inzetlimieten of speeltijdlimieten in te stellen of je inzetten te blokkeren.
+Giới hạn chơi|Speellimieten
+Hôm nay bạn đã chơi # giờ.|Je hebt vandaag # uur gespeeld.
+Hôm nay bạn đã chơi # giờ # phút.|Je hebt vandaag # uur # min gespeeld.
 `);
