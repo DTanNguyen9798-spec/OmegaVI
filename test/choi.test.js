@@ -475,7 +475,7 @@ test('lo 5: van sap san cua DEV chay o may chu', async t => {
 });
 
 test('ban DEV: danh sach tro may chu o trinh duyet khop choi.js (g/bay.js dua vao de ghi luat)', () => {
-  const s = fs.readFileSync(path.join(__dirname, '../dev/choi.js'), 'utf8').match(/window\.choiTro = (\[[^\]]*\])/)[1];
+  const s = fs.readFileSync(path.join(__dirname, '../g/choi.js'), 'utf8').match(/window\.choiTro = (\[[^\]]*\])/)[1];
   assert.deepEqual(JSON.parse(s.replace(/'/g, '"')).sort(), [...Object.keys(LUAT), ...Object.keys(require('../choi.js').NHIEU), ...CA_TRO].sort());
 });
 
@@ -636,7 +636,7 @@ test('ban ca: no hu rut mot lan luc keo luoi, tinh tren ca me', async t => {
   assert.ok(no > 0 && no < 40, String(no)); assert.equal(a.w().chip, 1e6 + app.q('SELECT SUM(tra - dat) s FROM choi_van').get().s);
 });
 
-// Trinh duyet that (g/net.js, g/luoi.js, dev/choi.js) noi vao may chu that; mang.hong: ham quyet dinh mat yeu cau hay mat cau tra loi
+// Trinh duyet that (g/net.js, g/luoi.js, g/choi.js) noi vao may chu that; mang.hong: ham quyet dinh mat yeu cau hay mat cau tra loi
 async function trinhDuyet(goi, a, mang, suaMa = s => s) {
   const L = require('../maychoi.js').nap(), ctx = L('globalThis'), doc = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8'), viec = []; let dangCho = 0; // so lenh da gui, trinh duyet chua nhan xong cau tra loi
   ctx.setTimeout = (fn, ms) => { const h = setTimeout(fn, Math.min(ms, 5)); h.unref?.(); return h; }; ctx.clearTimeout = clearTimeout;
@@ -649,7 +649,7 @@ async function trinhDuyet(goi, a, mang, suaMa = s => s) {
   };
   const nghe = {}; L('document').documentElement = { dataset: { api: '' } }; L('document').addEventListener = (k, f) => { nghe[k] = f; }; L('document').dispatchEvent = L('document').removeEventListener = () => {}; L('document').head = L('document').body;
   L("var views = {}, leave = () => { const f = onLeave; onLeave = null; f && f(); }, lobby = () => {}, applyCfg = c => { CFG = c; }, rand = (a, b) => a + Math.random() * (b - a); window.onSave = undefined");
-  L(doc('g/net.js')); L(suaMa(doc("dev/choi.js")));
+  L(doc('g/net.js')); L(suaMa(doc("g/choi.js")));
   // save() cua hop la rong; net.js chi can duoc goi khi luu
   await nghe.DOMContentLoaded(); await new Promise(r => setTimeout(r, 60));
   assert.ok(L('choiMayChu.co()')); L("var luThumb = () => '', luSize = () => {}; PLAY.luoi(); luRun(false); lu.loai = luLoai(); var con = id => ({ sp: lu.loai.find(f => f.id === id), x: 50, y: 50, dead: 0 }); lu.W = 800; lu.H = 500; lu.s = 1; var luCatch = (f, b, win) => { f.dead = 1; }; ");

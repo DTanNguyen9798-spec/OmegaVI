@@ -577,7 +577,7 @@ function kichBanMayChu(loai = 'dev') {
   them('dev_live', 'Vào trang Dev trên bản Live', async () => {
     const live = await mayTam('live'), lot = [];
     try {
-      for (const p of ['/dev', '/dev/', '/dev/trang.js', '/dev/sanh.js', '/dev/kichban.js', '/dev/angian.js', '/dev/choi.js', '/dev.js', '/soi.js', '/choi.js', '/api/dev/trang', '/api/dev/cho']) if ((await live.goi('GET', p)).status !== 404) lot.push(p);
+      for (const p of ['/dev', '/dev/', '/dev/trang.js', '/dev/sanh.js', '/dev/kichban.js', '/dev/angian.js', '/dev/choi.js', '/g/choi.js', '/dev.js', '/soi.js', '/choi.js', '/congbang.js', '/congbang-tinh.js', '/tinhlai.js', '/api/dev/trang', '/api/dev/cho']) if ((await live.goi('GET', p)).status !== 404) lot.push(p);
       for (const p of ['dev/seed', 'dev/chip', 'dev/login', 'dev/next', 'dev/lay', 'dev/angian']) if ((await live.goi('POST', '/api/' + p, { pid: 1, n: 1 })).status !== 404) lot.push('/api/' + p);
     } finally { await live.dong(); }
     return { kq: lot.length ? 'LOT' : 'CHAN', lech: null, cach: lot.length ? `Mở được: ${lot.join(', ')}` : 'Mở /dev, mọi tệp dev và /api/dev/ trên máy chủ Live: đều 404' };

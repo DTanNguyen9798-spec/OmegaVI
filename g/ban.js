@@ -81,7 +81,7 @@ function bnGhi(id, bets, code) {
   m.hist = [...m.hist, code].slice(-10); m.last = bets;
   m.cau = cau.length > BN_COT * 6 ? cau.slice(6) : cau; // bang cau day thi bo cot cu nhat
 }
-// Dien lai mot van da chot cua tung tro, do bnBind gan. Dung chung voi van do may chu rut (dev/choi.js)
+// Dien lai mot van da chot cua tung tro, do bnBind gan. Dung chung voi van do may chu rut (g/choi.js)
 const bnDien = {};
 
 const bnShort = v => v < 1000 ? v : `${String(Math.round(v / 100) / 10).replace('.', ',')}k`;

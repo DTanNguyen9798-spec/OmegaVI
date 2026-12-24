@@ -48,7 +48,7 @@ function ltNap() {
 const ltChamDoi = e => !!(e?.isTrusted && performance.now() - ltChon < 350);
 // Nut Vao thap nam dung cho nut Dung: cu bam tre ngay sau khi van ket thuc khong duoc thanh dat van moi
 const ltChan = e => !!(e?.isTrusted && performance.now() - ltXong < 600) || !!(w.live.leothap && !w.live.leothap.done);
-// Ba canh dien cua mot van da chot o w.live.leothap: dung chung voi van do may chu giu (dev/choi.js)
+// Ba canh dien cua mot van da chot o w.live.leothap: dung chung voi van do may chu giu (g/choi.js)
 function ltDienVao(tu) {
   ltChon = performance.now(); PLAY.leothap(); window.sfx?.('deal', .5);
   hdChip(tu, '.lt-chan', { n: 3, ms: 300, nay: false });

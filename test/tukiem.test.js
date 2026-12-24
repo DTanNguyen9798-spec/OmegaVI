@@ -1,6 +1,6 @@
-// Trang "Van cua toi" (dev/toi.js) va cam ket trinh duyet tu luu (dev/choi.js, localStorage 'ov_camket'): may chu doi hat sau van thi phai lo ra.
+// Trang "Van cua toi" (dev/toi.js) va cam ket trinh duyet tu luu (g/choi.js, localStorage 'ov_camket'): may chu doi hat sau van thi phai lo ra.
 const test = require('node:test'), assert = require('node:assert'), http = require('node:http'), fs = require('node:fs'), os = require('node:os'), path = require('node:path'), crypto = require('node:crypto'), vm = require('node:vm');
-const { taoDev } = require('../dev.js'), { taoBienLai } = require('../dev/bienlai.js'), { bam, soThu } = require('../dev/congbang.js'), T = require('../dev/congbang-tinh.js'), { GOI } = require('../dev/tinhlai.js'), { LUAT, NHIEU, hopLuat } = require('../choi.js');
+const { taoDev } = require('../dev.js'), { taoBienLai } = require('../dev/bienlai.js'), { bam, soThu } = require('../congbang.js'), T = require('../congbang-tinh.js'), { GOI } = require('../tinhlai.js'), { LUAT, NHIEU, hopLuat } = require('../choi.js');
 const doc = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
 
 async function mo(t) {
@@ -19,14 +19,14 @@ async function mo(t) {
 }
 const khoNho = () => { const m = new Map(); return { getItem: k => m.get(k) ?? null, setItem: (k, v) => { m.set(k, String(v)); }, removeItem: k => m.delete(k), doc: () => JSON.parse(m.get('ov_camket') ?? '{}') }; };
 
-// Sanh that: g/net.js va dev/choi.js, noi vao may chu that
+// Sanh that: g/net.js va g/choi.js, noi vao may chu that
 async function sanh(lay, kho) {
   const L = require('../maychoi.js').nap(), ctx = L('globalThis'), nghe = {}, d = L('document');
   ctx.localStorage = kho; ctx.fetch = lay; ctx.clearTimeout = clearTimeout; ctx.setTimeout = (fn, ms) => { const h = setTimeout(fn, Math.min(ms, 5)); h.unref?.(); return h; };
   ctx.CustomEvent = class { constructor(t, o) { Object.assign(this, { type: t }, o); } };
   d.documentElement = { dataset: { api: '' } }; d.addEventListener = (k, f) => { nghe[k] = f; }; d.dispatchEvent = d.removeEventListener = () => {}; d.head = d.body;
   L('var views = {}, leave = () => {}, lobby = () => {}, applyCfg = c => { CFG = c; }; window.onSave = undefined');
-  L(doc('g/net.js')); L(doc('dev/choi.js'));
+  L(doc('g/net.js')); L(doc('g/choi.js'));
   await nghe.DOMContentLoaded(); for (let i = 0; i < 200 && !L('choiMayChu.co()'); i++) await new Promise(r => setTimeout(r, 10));
   return { L, dat: async (tro, cuoc) => { ctx.cuocThu = cuoc; const r = await L(`choiMayChu.dat('${tro}', cuocThu)`); assert.ok(r.ok, `${tro}: ${r.error}`); return r; } };
 }
@@ -44,7 +44,7 @@ async function trangToi(lay, kho) {
     tim(chu) { return this.chu === chu ? this : this.con.reduce((a, c) => a || c.tim(chu), null); } }
   const id = {}, ctx = vm.createContext({ console, crypto: crypto.webcrypto, TextEncoder, setTimeout, clearTimeout, Worker: class { postMessage(b) { this.onmessage({ data: tinhLai(b) }); } terminate() {} }, localStorage: kho, fetch: lay, dispatchEvent() {}, CustomEvent: class {}, document: { getElementById: k => id[k] ??= new El(), createElement: () => new El() } });
   ctx.window = ctx;
-  vm.runInContext(doc('dev/congbang-tinh.js'), ctx); vm.runInContext(doc('dev/toi.js'), ctx);
+  vm.runInContext(doc('congbang-tinh.js'), ctx); vm.runInContext(doc('dev/toi.js'), ctx);
   const doi = async f => { for (let i = 0; i < 300; i++) { const x = f(); if (x) return x; await new Promise(r => setTimeout(r, 10)); } assert.fail('doi qua lau: ' + id.loi?.textContent); };
   await doi(() => id.ds?.con.length);
   return async i => { // mo bien lai thu i, bam kiem lai neu co
@@ -228,7 +228,7 @@ test('trang /toi: sua ket qua, tien tra hay no hu trong co so du lieu ma giu hat
 });
 
 test('Casino Live: tinh lai tung ban theo muc luc mo van; chip le lam tron ngoai day so thi noi ro khoang; sua thi lo', () => {
-  const V = require('../live.js'), { PHIEN } = require('../dev/tinhlai.js'); let le = 0;
+  const V = require('../live.js'), { PHIEN } = require('../tinhlai.js'); let le = 0;
   const cua = { longho: { d: 105, h: 11 }, baccarat: { p: 105, b: 33, t: 11 }, roulette: { red: 105, n5: 11 }, sicbo: { tai: 105, s1: 11 }, xocdia: { chan: 105, do3: 11 } };
   for (const ban of Object.keys(V.LUAT)) for (const tile of [undefined, 90]) for (const hu of [null, { n: 10, x: 2 }]) for (let i = 0; i < 12; i++) {
     const hat = `${ban}-${tile}-${!hu}-${i}`, rut = [], so = n => { const v = soThu(hat, 'h', rut.length, n); rut.push([n, v]); return v; }, dat = Object.values(cua[ban]).reduce((a, b) => a + b);

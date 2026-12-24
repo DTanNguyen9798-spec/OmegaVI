@@ -1745,6 +1745,7 @@ Nổ hũ: mỗi ván bạn có đặt có cơ hội #/# nhận thêm # lần s�
 Máy chủ rút sau kết quả, mỗi người một lượt.|The server draws after the result, one draw per player.
 Trong đó nổ hũ # chip|Including a jackpot of # chips
 Không tìm thấy|Not found
+Thiếu khóa chống gửi trùng.|Missing duplicate-protection key.
 Có bản mới, tải lại trang|New version available, reload the page
 Tải lại|Reload
 Bạn đã đủ # tuổi chưa?|Are you # or older?

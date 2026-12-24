@@ -60,7 +60,7 @@ PLAY.baicao = (msg = 'Chọn mức rồi chia bài') => {
     bc3Dien(me, cai, bet, back);
   };
 };
-// Dien lai mot van da chot: dung chung voi van do may chu rut (dev/choi.js)
+// Dien lai mot van da chot: dung chung voi van do may chu rut (g/choi.js)
 function bc3Dien(me, cai, bet, back) {
   const x = bcXet(me, cai), net = back - bet;
   bcCu = { ...x, me, cai, bet };

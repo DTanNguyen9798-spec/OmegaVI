@@ -146,7 +146,6 @@ Mức nâng sẽ chờ # giờ.|The increase will wait # hours.
 Đã lưu hạn mức.|Limits saved.
 Đã khóa mua.|Purchases locked.
 Cửa hàng mô phỏng không nhận thông tin thanh toán hay dữ liệu lạ.|The simulated shop accepts no payment details or unknown data.
-Thiếu khóa chống gửi trùng.|Missing duplicate-protection key.
 Khóa này đã dùng cho gói khác.|This key was already used for another pack.
 Hãy xác nhận bạn từ # tuổi trước khi mua.|Confirm you are # or older before buying.
 Gói này đang tạm ngừng.|This pack is currently unavailable.

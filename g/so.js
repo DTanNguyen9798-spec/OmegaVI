@@ -43,7 +43,7 @@ function sbPlay() {
   return { d, bet, back };
 }
 const sbGhi = d => { sbHist = [...sbHist, d[0] + d[1] + d[2]].slice(-10); };
-// Dien lai mot van da chot: dung chung voi van do may chu rut (dev/choi.js)
+// Dien lai mot van da chot: dung chung voi van do may chu rut (g/choi.js)
 function sbDien(r) {
   const s = r.d[0] + r.d[1] + r.d[2], net = r.back - r.bet;
   const kind = sbTriple(r.d) ? `bộ ba ${r.d[0]}` : `${s >= 11 ? 'Tài' : 'Xỉu'}, ${s % 2 ? 'Lẻ' : 'Chẵn'}`;
@@ -161,7 +161,7 @@ PLAY.keno = (msg = '') => {
     knDien(res);
   };
 };
-// Dien lai mot van da chot: dung chung voi van do may chu rut (dev/choi.js)
+// Dien lai mot van da chot: dung chung voi van do may chu rut (g/choi.js)
 function knDien(res) {
   PLAY.keno();
   $('dlg').scrollTop = 0;

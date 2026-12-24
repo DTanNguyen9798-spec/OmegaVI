@@ -1,6 +1,6 @@
 const test = require('node:test'), assert = require('node:assert'), http = require('node:http'), fs = require('node:fs'), os = require('node:os'), path = require('node:path'), crypto = require('node:crypto');
 const { create } = require('../server.js'), { taoDev } = require('../dev.js'), { LUAT, hopLuat, xepLaiShoe } = require('../choi.js');
-const { bam, soThu } = require('../dev/congbang.js'), T = require('../dev/congbang-tinh.js');
+const { bam, soThu } = require('../congbang.js'), T = require('../congbang-tinh.js');
 
 async function mo(t, tao = taoDev, them = {}) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'omegavi-cb-')), app = tao({ dir, limits: { register: 1000 }, ...them });
@@ -269,7 +269,7 @@ test('ban VIP: khong lay duoc cam ket thi bao, van dat duoc, khong nhan la da th
 });
 
 test('Casino Live: chi ghi da nhan cam ket khi MOI lenh dat cua van deu kem dung cam ket; rut het cuoc dat lai thi tinh lai', async t => {
-  const { app } = await mo(t), { taoCongBangLive } = require('../dev/congbang.js'), cb = taoCongBangLive({ store: app, Err: Error });
+  const { app } = await mo(t), { taoCongBangLive } = require('../congbang.js'), cb = taoCongBangLive({ store: app, Err: Error });
   for (const [van, ds, thay] of [[1, [1, 1], true], [2, [0, 1], false], [3, [1, 0], false], [4, [0], false], [5, [1, 0, 1], false]]) {
     cb.mo(van, 'thu'); const ck = cb.camKet(van, 'thu');
     for (const co of ds) cb.gop(van, 'thu', 1, co ? { camKet: ck, hatKhach: 'h' } : {});

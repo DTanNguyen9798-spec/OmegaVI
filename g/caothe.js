@@ -95,7 +95,7 @@ function ctPhu(g) {
 
 // Cu cham tre vao nut vua doi tu "Mo het" sang "Mua the", hoac con the chua mo: khong mua
 const ctChan = e => !!(e?.isTrusted && performance.now() - ctXong < 600) || ctCho(w.live.caothe);
-// Dien the vua mua (da nam o w.live.caothe): dung chung voi the do may chu rut (dev/choi.js)
+// Dien the vua mua (da nam o w.live.caothe): dung chung voi the do may chu rut (g/choi.js)
 function ctDienMua() { ctMuaLuc = performance.now(); PLAY.caothe(); window.sfx?.('deal', .5); }
 
 PLAY.caothe = (msg = '') => {

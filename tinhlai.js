@@ -1,12 +1,12 @@
 // Chi ban DEV: gom luat cua cac tro cho trang /toi tinh lai ket qua va tien tra ngay tren may nguoi choi (dev/tinhlai-tho.js).
 // Khong chep luat lan nao: ma tro la chinh tep cua sanh, theo dung danh sach va thu tu nap() cua maychoi.js; phan luat cua choi.js, live.js cat nguyen van tu tep.
 const fs = require('node:fs'), path = require('node:path'), vm = require('node:vm'), crypto = require('node:crypto');
-const doc = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
+const doc = f => fs.readFileSync(path.join(__dirname, f), 'utf8');
 
 function tepLuat() { // [ten, ma] cua moi tep nap() dua vao hop luat, tru cach choi cua may
   const ra = [], chay = vm.runInContext;
   vm.runInContext = (ma, ctx, o) => { if (o?.filename && o.filename !== 'cachchoi') ra.push([o.filename, ma]); return chay(ma, ctx, o); };
-  try { require('../maychoi.js').nap(); } finally { vm.runInContext = chay; }
+  try { require('./maychoi.js').nap(); } finally { vm.runInContext = chay; }
   return ra;
 }
 // Phan dau tep, tu dau toi truoc moc: chi co luat, khong co viec cua may chu

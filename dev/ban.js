@@ -1,6 +1,6 @@
 // Chi ban DEV: noi ban bai dang mo voi trang quan tri cua Dev (dev/ban-may-chu.js). Nap sau dev/sanh.js va dev/banbai.js.
 // Gui trang thai ban theo nhip, ap lenh ep bai dung luc chia hoac rut, va nhuong luot may cho quan tri "tu danh".
-// Da dang nhap thi van do may chu giu (dev/choi.js): bai, lenh ep, luot quan tri deu xu ly o may chu; o day chi gui nhip, ve nhan va bao di tiep.
+// Da dang nhap thi van do may chu giu (g/choi.js): bai, lenh ep, luot quan tri deu xu ly o may chu; o day chi gui nhip, ve nhan va bao di tiep.
 // Phan con lai cua tep la cho khach, van con o trinh duyet. Khong sua ma tro: chi boc cac ham toan cuc. Van bi ep danh dau g.devEp de phan hoc cua may bo qua.
 (() => {
   const B = DEV_BAN, goc = { tlNew, tlRun, pmDeal, pmDraw, pmTake, pmMyTake, pdRut, poker: null };

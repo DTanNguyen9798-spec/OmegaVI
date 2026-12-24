@@ -86,7 +86,7 @@
     mine: c => JSON.parse(c.player.w), putW: (ng, moi) => { ng.moi = JSON.stringify(moi); return ng.ver + 1; },
     skTien: (prog, promos, id) => skTien(prog, promos, id), countPlays() {},
     publicCfg: () => ({ off: CFG.off || [], promos: activePromos(), tile: CFG.tile, sanh: CFG.sanh, phao: CFG.phao }),
-    sap, tay, xong: (s, dat, tra) => { fetch('/api/dev/chot', { method: 'POST', body: JSON.stringify({ id: s.id, bet: dat, back: tra }) }).catch(() => {}); },
+    cuDev: { sap, tay, xong: (s, dat, tra) => { fetch('/api/dev/chot', { method: 'POST', body: JSON.stringify({ id: s.id, bet: dat, back: tra }) }).catch(() => {}); } },
   });
   const nguoi = () => ({ id: 1, created: 1, name: 'Khách', ver: 1, w: JSON.stringify(w) });
 
@@ -106,7 +106,7 @@
       return { ...r, ok: true, status: 200 };
     },
   };
-  // Hai duong GET cua may chu ma dev/choi.js goi. Goi tinh khong co cam ket bam
+  // Hai duong GET cua may chu ma g/choi.js goi. Goi tinh khong co cam ket bam
   const f0 = window.fetch;
   window.fetch = (u, o) => {
     const tra = d => Promise.resolve(new Response(JSON.stringify(d)));

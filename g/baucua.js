@@ -1,6 +1,6 @@
 // Ban Bau Cua: xuc xac nga kham phap lam, dia va bat son mai, ti le ghi trong o, nhan x1 x2 x3, Cuoc lai va Gap doi
 // (hinh: assets/generated/nguon/baucua_xx.py, baucua_xuat.py). Khong dung toi ket qua, so du hay muc tra: hai nut moi chi
-// xep lai cua dat truoc khi lac, chip van chi tru khi bam Lac. Nap sau games.js, truoc dev/choi.js.
+// xep lai cua dat truoc khi lac, chip van chi tru khi bam Lac. Nap sau games.js, truoc g/choi.js.
 {
   const ve = PLAY.baucua, HINH = 'assets/generated/baucua/lop/', tongCuoc = b => Object.values(b).reduce((a, x) => a + x, 0);
   let truoc = {}; // cua dat cua van vua lac

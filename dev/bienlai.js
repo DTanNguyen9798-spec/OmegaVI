@@ -1,7 +1,7 @@
 // Chi ban DEV (dev.js): bien lai tung van cua chinh nguoi choi. Tien lay tu so cai (socai.js, chi them), phan con lai cua van tu choi_van (choi.js, giu 30 ngay).
 // banThem: { ma ban: ma tro } cua ban rieng (live.js).
 // Trang thai cong bang: 'ep' van bi sap san (kich ban, ep bai, quan tri ngoi ghe may), 'kiem_duoc' da lo hat, 'dang_choi' chua lo, 'khong_co' van cu.
-const { GOI } = require('./tinhlai.js');
+const { GOI } = require('../tinhlai.js');
 const DONG = 200; // so buoc nhieu nhat liet ke trong mot bien lai
 function taoBienLai({ store: { db, q }, Err, player, lim = null, cbLive, banThem = {} }) {
   db.exec('CREATE INDEX IF NOT EXISTS so_cai_ma ON so_cai(pid, ma); DROP INDEX IF EXISTS choi_van_van; CREATE INDEX IF NOT EXISTS choi_van_vl ON choi_van(pid, van, luc, ver, dat, tra, hu, kb)');

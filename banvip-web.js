@@ -2,7 +2,7 @@
 const BAN = 'longho-vip', CUA = { d: 'Rồng', h: 'Hòa', t: 'Hổ' }, CHAT = ['♠', '♥', '♣', '♦'];
 let S = { pha: 'noi', van: 0, den: 0, kq: null, cau: [], toi: { chip: 0, cua: {}, dat: 0 } }, muc = 100, uid = 0, es = null;
 const la = c => c ? `<b class="${c[1] % 2 ? 'do' : ''}" data-goc>${{ 11: 'J', 12: 'Q', 13: 'K', 14: 'A' }[c[0]] ?? c[0]}${CHAT[c[1]]}</b>` : '<b>?</b>';
-// Cam ket bam cua van dang nhan cuoc (dev/congbang.js), nhu dev/choi.js lam cho ban chung: hien truoc, gui kem lenh dat cung hat cua may nay, moi van mot hat.
+// Cam ket bam cua van dang nhan cuoc (congbang.js), nhu g/choi.js lam cho ban chung: hien truoc, gui kem lenh dat cung hat cua may nay, moi van mot hat.
 // xong: da hoi xong (duoc hay khong) thi moi mo nut dat. mu: van nay da dat khi chua co cam ket, nen thoi khong lay nua de bien lai khong ghi sai la da thay
 let K = { van: 0 };
 async function layCamKet(van) {

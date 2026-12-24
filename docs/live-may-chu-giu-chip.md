@@ -18,11 +18,11 @@ Tôi chỉ đọc mã và chạy thử hàm `dangGiu`; chưa chạy test hay tr�
 ## Các bước (đúng thứ tự)
 1. **Sửa hoàn mẻ cá** (`vi.js`). Hoàn `air`; ghi `bet - air`, `back` vào `w.so` để `so_du` cân.
    - Test: mẻ thua, mẻ thắng, có đạn bay, có phí pháo, mở máy hai lần.
-2. **Chuyển tệp chung, không đổi hành vi.**
+2. **Chuyển tệp chung, không đổi hành vi.** (đã làm)
    - `dev/choi.js` → `g/choi.js`.
    - `dev/congbang.js`, `dev/congbang-tinh.js`, `dev/tinhlai.js` → gốc (congbang cần cả hai, `dev/congbang.js:6`). Giữ URL `/dev/congbang-tinh.js`.
    - Sửa nơi gọi: `dev.js:15,158,159,176`, `dev/bienlai.js`, `dev/angian.js:580`, `tools/dong-goi-tinh.js:68`, các test choi, noilai, tukiem, ngu, goi-tinh, congbang.
-3. **Gom `cuDev`** (`choi.js`, `dev.js`). Giữ mốc `function taoChoi(` vì tinhlai cắt theo đó.
+3. **Gom `cuDev`** (`choi.js`, `dev.js`, `dev/may-gia.js`). (đã làm) Giữ mốc `function taoChoi(` vì tinhlai cắt theo đó.
    - Test: không truyền thì `kb` luôn null; gửi thêm `kb`, `sap`, `bai` vô tác dụng.
 4. **Chuẩn bị trình duyệt** (`g/net.js`), phát trước khi bật cờ.
    - Có `khoaVi` mà thiếu `window.choiTro` thì buộc tải lại.

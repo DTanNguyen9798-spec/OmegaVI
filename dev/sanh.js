@@ -145,7 +145,7 @@
   napThu();
   if (window.MutationObserver) new MutationObserver(() => { napThu(); ve(); veBang(); }).observe($('dlg'), { attributes: true, attributeFilter: ['class'] });
 
-  // Van do may chu rut (dev/choi.js): kich ban da duoc lay o may chu, o day chi hien nhan va sap lai neu dang lap
+  // Van do may chu rut (g/choi.js): kich ban da duoc lay o may chu, o day chi hien nhan va sap lai neu dang lap
   document.addEventListener('devVan', ({ detail: { tro: id, kb } }) => {
     if (kb === 'epbai') kb = null; // quan tri ep bai: nhan rieng o dev/ban.js, khong phai kich ban
     hien = kb ? { tro: id, kb } : null;

@@ -6,7 +6,7 @@
   let dang = ''; // tro dang cho may chu: chan bam hai lan va doi cua giua chung
   const khoa = tro => { if (dang === tro) document.querySelectorAll('#body button').forEach(b => { b.disabled = true; }); };
   const cong = o => Object.values(o).reduce((a, b) => a + b, 0);
-  // Cam ket bam (dev/congbang.js): truoc khi mo van thi lay cam ket va gop hat ngau nhien cua may nay
+  // Cam ket bam (congbang.js): truoc khi mo van thi lay cam ket va gop hat ngau nhien cua may nay
   // Mang im lang (khong bao loi) thi thoi cho sau 4 giay, khong de nut ket
   const han = () => ({ signal: window.AbortSignal?.timeout?.(4000) });
   const datGoc = window.choiMayChu?.dat;

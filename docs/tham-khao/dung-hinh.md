@@ -36,7 +36,7 @@ Chưa đạt: hổ nhìn gần thì viền hàm dưới còn hơi giống ống,
 Commit `3b72dab` (đã có trên `origin/claude/dung-hinh-local`).
 
 - Xong: 6 mặt xúc xắc ngà (mặt đối cộng bằng 7), đĩa sơn mài viền đồng, bát úp mở mỗi ván, hai thẻ cửa (dọc: nằm dưới đĩa), số tổng to hơn, chip ở cửa đã đặt. Script `assets/generated/nguon/taixiu_ban.py`, phần ghép `g/taixiu.js`, `g/taixiu.css`.
-- Không sửa số dư, trả chip, tỉ lệ, luật (`games.js`, `choi.js`, `dev/choi.js` giữ nguyên). Chip đặt dùng lại hình `trong/lop/chip*.webp`.
+- Không sửa số dư, trả chip, tỉ lệ, luật (`games.js`, `choi.js`, `g/choi.js` giữ nguyên). Chip đặt dùng lại hình `trong/lop/chip*.webp`.
 - `node --test` trừ `live.test.js`: 224 đạt, 5 trượt, y hệt bản gốc `f3476ca`. `live.test.js`: 11 đạt, 1 trượt rồi treo, cũng trên bản gốc.
 - Còn thiếu: nặn bát (B), lịch sử ván (B), biển thắng lớn (C), cân cửa và hũ (C, chờ chủ dự án), bản MD5, ô sảnh Tài Xỉu vẫn dùng xúc xắc đỏ cũ, chưa thử trên điện thoại thật.
 

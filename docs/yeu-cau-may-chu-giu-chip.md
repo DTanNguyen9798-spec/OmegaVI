@@ -2,7 +2,7 @@
 
 Lời chủ dự án: chuyển mọi thứ liên quan đến tiền lên máy chủ hay database, giả lập cũng được; giờ chạy DEV, lúc ổn thì chỉ cần thêm IP máy chủ là xong.
 
-Làm theo 7 bước trong `docs/chong-an-gian.md` (nền: `choi.js`, `dev/choi.js`).
+Làm theo 7 bước trong `docs/chong-an-gian.md` (nền: `choi.js`, `g/choi.js`).
 
 ## Phạm vi
 - Mọi trò trong `config.js`: máy chủ rút kết quả, giữ ván dở, trừ và trả chip trong một giao dịch.

@@ -1,4 +1,4 @@
-// Phep tinh "tu kiem ket qua", dung chung cho may chu (dev/congbang.js) va trang cua nguoi choi (dev/toi.js).
+// Phep tinh "tu kiem ket qua", dung chung cho may chu (congbang.js) va trang cua nguoi choi (dev/toi.js).
 // So thu i cua van: HMAC-SHA256(khoa = hat may chu, thu "hatKhach:i:k"), lay 6 byte dau; roi vao phan du thi tang k cho khoi lech.
 (function (G) {
   const NHA = 2 ** 48;

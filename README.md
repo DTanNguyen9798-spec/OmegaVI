@@ -67,7 +67,7 @@ Năm bàn chung (Rồng Hổ, Baccarat, Roulette, Sicbo, Xóc Đĩa) ở đầu 
 - `tep-live.js` (danh sách tệp bản thật được phát), `dong-goi.js` (đóng gói).
 - `socai.js`, `vi.js`: sổ cái và ví khóa (đang dùng ở Dev).
 - `gioithieu*`, `daily*`, `dautu*`, `khuyenmai*`, `cuahang*`, `hotro*`, `naprut*`, `nganhang*`, `banvip*`, `vanhanh*`, `khoiphuc*`, `datk.js`, `phat-*`, `baocao-dev.js`: tính năng chỉ có ở Dev.
-- `dev.js`, `dev/`: công cụ Dev. `choi.js` (máy chủ rút ván), `dangky.js` (captcha đăng ký): hiện chỉ bản Dev dùng.
+- `dev.js`, `dev/`: công cụ Dev. `choi.js`, `g/choi.js` (máy chủ rút ván), `congbang.js`, `congbang-tinh.js`, `tinhlai.js` (cam kết băm, tính lại ván), `dangky.js` (captcha đăng ký): hiện chỉ bản Dev dùng.
 - `test/`: kiểm thử (`node --test`). `tai/`: đo tải. `node tai/do-soi.js` đo bộ soi gian lận bắt được bao nhiêu.
 
 ## Giới hạn hiện tại

@@ -1,4 +1,4 @@
-// Mat mang giua van khi da dang nhap (DEV): g/net.js va dev/choi.js that, noi vao may chu that. Cat o cac cho:
+// Mat mang giua van khi da dang nhap (DEV): g/net.js va g/choi.js that, noi vao may chu that. Cat o cac cho:
 //   'di': yeu cau chua toi may chu; 've': may chu da lam xong nhung mat cau tra loi; 'treo': im lang, khong bao loi; so: cong trung gian tra ma do
 const test = require('node:test'), assert = require('node:assert'), http = require('node:http'), fs = require('node:fs'), os = require('node:os'), path = require('node:path');
 const { taoDev } = require('../dev.js'), { create } = require('../server.js');
@@ -43,7 +43,7 @@ async function sanh(goi, ck, live, ban) {
   L('var views = { checkin() {} }, leave = () => {}, lobby = () => {}, applyCfg = c => { CFG = c; }; window.onSave = undefined');
   // Hop thoai doc duoc trang thai mo; save() cua maychoi.js la rong nen noi thang vao onSave nhu app.js
   L(doc('g/net.js').replace(/\$\('dlg'\)/g, 'hopThu').replace(/\bsave\(\)/g, 'window.onSave()'));
-  if (!live) L(doc('dev/choi.js'));
+  if (!live) L(doc('g/choi.js'));
   await nghe.DOMContentLoaded(); await doi(() => L('choiMayChu.co()'));
   const dat = (tro, cuoc) => { ctx.cuocThu = cuoc; return L(`choiMayChu.dat('${tro}', cuocThu)`); };
   const moTro = tro => { hop.open = true; hop.lop = 'g-' + tro; L(`PLAY['${tro}'] = m => veThu('${tro}', m)`); };
@@ -235,7 +235,7 @@ test('Cao The: mat cau tra loi thi ve lai the chua cao, khong noi truoc thang th
 });
 
 test('Casino Live: gui lai cung ma thi gui dung than lenh lan dau, /toi khong bao oan la khong khop', async t => {
-  const s = await mo(t), n = await s.sanh(), T = require('../dev/congbang-tinh.js'), kho = {}; n.L('globalThis').localStorage = { getItem: k => kho[k] ?? null, setItem: (k, v) => { kho[k] = v; } };
+  const s = await mo(t), n = await s.sanh(), T = require('../congbang-tinh.js'), kho = {}; n.L('globalThis').localStorage = { getItem: k => kho[k] ?? null, setItem: (k, v) => { kho[k] = v; } };
   const luu = () => JSON.parse(kho.ov_camket ?? '{}'), gui = (ma, van = 7) => n.L(`window.fetch('/api/live/dat', { method: 'POST', signal: AbortSignal.timeout(10000), body: JSON.stringify({ uid: 1, ban: 'longho', van: ${van}, ma: '${ma}', cua: { d: 100 } }) })`);
   let hoi = 0;
   n.mang.hong = p => p.includes('congbang/live') ? (hoi++, hoi === 1 ? 'treo' : null) : null;

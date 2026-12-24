@@ -75,7 +75,7 @@ PLAY.khongoc = (msg = 'Chọn mức rồi quay', v = null) => {
     ncDien(r, bet);
   };
 };
-// Dien lai mot van da chot: dung chung voi van do may chu rut (dev/choi.js)
+// Dien lai mot van da chot: dung chung voi van do may chu rut (g/choi.js)
 function ncDien(r, bet) {
     const net = r.total - bet;
     ncCu.grid = r.grid;

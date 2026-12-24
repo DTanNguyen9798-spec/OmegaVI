@@ -313,7 +313,7 @@ async function slSpin() {
   settle(id, bet, res.total);
   return slDienVan(id, res, bet, tok);
 }
-// Dien mot van da chot: dung chung voi van do may chu rut (dev/choi.js)
+// Dien mot van da chot: dung chung voi van do may chu rut (g/choi.js)
 async function slDienVan(id, res, bet, tok) {
   const net = res.total - bet;
   slTimers = []; tqDong($('slTq')); slCalc('');

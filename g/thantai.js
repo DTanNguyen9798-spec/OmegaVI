@@ -52,7 +52,7 @@ PLAY.thantai = (msg = 'Chọn mức rồi quay', duong = []) => {
     tnDien(v, bet);
   };
 };
-// Dien lai mot van da chot: dung chung voi van do may chu rut (dev/choi.js)
+// Dien lai mot van da chot: dung chung voi van do may chu rut (g/choi.js)
 function tnDien(v, bet) {
     const net = v.total - bet, trung = v.he.map((h, i) => h ? i : -1).filter(i => i >= 0);
     tnCu.grid = v.grid;

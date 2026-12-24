@@ -1,5 +1,5 @@
 // Ban Xoc Dia Mini: dia son mai, bat up lac roi truot mo, quan hai mat, sau cua, Cuoc lai va Gap doi (hinh: assets/generated/nguon/xocdia_ban.py).
-// Chi lo phan nhin: khong dung toi ket qua, so du hay muc tra. Nap sau mini.js, truoc dev/choi.js.
+// Chi lo phan nhin: khong dung toi ket qua, so du hay muc tra. Nap sau mini.js, truoc g/choi.js.
 {
   const ve = PLAY.xocdia, SO = { do3: 3, trang3: 1, do4: 4, trang4: 0 };
   const tong = c => Object.values(c).reduce((t, v) => t + v, 0);

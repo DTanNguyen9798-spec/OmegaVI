@@ -280,7 +280,7 @@ async function qySpin() {
   settle(id, bet, res.total);
   return qyDienVan(id, res, bet, tok);
 }
-// Dien mot van da chot: dung chung voi van do may chu rut (dev/choi.js)
+// Dien mot van da chot: dung chung voi van do may chu rut (g/choi.js)
 async function qyDienVan(id, res, bet, tok) {
   const g = QY[id], net = res.total - bet;
   qyLuot = false; qyTimers = []; qyBusy = true; tqDong($('qyTq')); qyCalc('');

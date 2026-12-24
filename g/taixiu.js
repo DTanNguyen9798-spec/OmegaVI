@@ -1,5 +1,5 @@
 // Ban Tai Xiu: xuc xac nga, dia son mai, bat up (hinh dung o assets/generated/nguon/taixiu_ban.py).
-// Chi lo phan nhin: khong dung toi ket qua, so du hay muc tra. Nap sau games.js, truoc dev/choi.js.
+// Chi lo phan nhin: khong dung toi ket qua, so du hay muc tra. Nap sau games.js, truoc g/choi.js.
 {
   const ve = PLAY.taixiu, mo = window.reveal, dung = window.stopReveal;
   const TX_SO = 17; // so van giu trong lich su

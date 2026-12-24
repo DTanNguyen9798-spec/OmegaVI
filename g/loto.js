@@ -91,7 +91,7 @@ PLAY.loto = (msg = 'Chọn mức rồi dò số') => {
   };
   onLeave = loStop;
 };
-// Dien lai mot van da chot: dung chung voi van do may chu rut (dev/choi.js). Nhip keu khong phu thuoc ket qua.
+// Dien lai mot van da chot: dung chung voi van do may chu rut (g/choi.js). Nhip keu khong phu thuoc ket qua.
 // che: chip da vao vi (tien tra va no hu), chua cho thay khi dang keu so
 function loDien(bi, to, bet, back, che = back) {
   loStop();

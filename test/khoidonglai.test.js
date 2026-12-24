@@ -24,7 +24,7 @@ if (process.env.KDL_DIR) {
 }
 
 const { test, describe } = require('node:test'), assert = require('node:assert'), { fork } = require('node:child_process'), { DatabaseSync } = require('node:sqlite');
-const { LUAT, NHIEU, hopLuat: L, xepLaiShoe } = require('../choi.js'), { LUAT: LIVE, xepLaiShoe: xepShoeLive } = require('../live.js'), { bam, soThu } = require('../dev/congbang.js');
+const { LUAT, NHIEU, hopLuat: L, xepLaiShoe } = require('../choi.js'), { LUAT: LIVE, xepLaiShoe: xepShoeLive } = require('../live.js'), { bam, soThu } = require('../congbang.js');
 const HAT = Number(process.env.KDL_HAT) || 20261224, cho = ms => new Promise(r => setTimeout(r, ms)), uid = () => crypto.randomUUID();
 const taoRd = hat => { let a = hat >>> 0; return n => { a = a + 0x6d2b79f5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return Math.floor(((t ^ t >>> 14) >>> 0) / 2 ** 32 * n); }; };
 

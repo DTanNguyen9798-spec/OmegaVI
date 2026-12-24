@@ -322,7 +322,7 @@ PLAY.duathu = (msg = 'Chạm vào con vật để đặt') => {
   onLeave = dtStop;
   if (!dtBan) dtChay();
 };
-// Dien lai mot van da chot: dung chung voi van do may chu rut (dev/choi.js). che: chip da vao vi (tien tra va no hu), chua cho thay khi dang dua
+// Dien lai mot van da chot: dung chung voi van do may chu rut (g/choi.js). che: chip da vao vi (tien tra va no hu), chua cho thay khi dang dua
 function dtDien(thu, cua, dat, tra, che = tra) {
   dtStop();
   const giay = dtGiay(thu, dtNhanh), net = tra - dat, tok = dtTok;

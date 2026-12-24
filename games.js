@@ -292,7 +292,7 @@ PLAY.baucua = (res = ['bau', 'cua', 'ca'], msg = 'Chạm vào con vật để đ
     bcDien(r, dat, total, back);
   };
 };
-// Dien lai mot van da chot: dung chung voi van do may chu rut (dev/choi.js)
+// Dien lai mot van da chot: dung chung voi van do may chu rut (g/choi.js)
 function bcDien(r, dat, total, back) {
   PLAY.baucua(r, `${r.map(k => BC[k][0]).join(', ')}. ${outcome(back - total)}`, r, dat);
   $('dlg').scrollTop = 0;
@@ -391,7 +391,7 @@ function xdCanh(bac) {
   canhVao('#body .hang.ban', `<svg class="canh xd-canh b${bac}" style="--n:${n}" viewBox="0 0 240 160" aria-hidden="true">${CANH_MAU}${bac > 1 ? canhTia(120, 80, bac === 3 ? 170 : 130, 18) : ''}<ellipse class="canh-hien" cx="120" cy="80" rx="118" ry="78" fill="url(#canhQ)"/>${xdQue(-1)}${xdQue(1)}</svg>
     ${bac > 1 ? `<svg class="canh xd-canh truoc b${bac}" style="--n:${n}" viewBox="0 0 240 160" aria-hidden="true">${bac === 3 ? `<g class="xd-mien"><path d="M88 16L82-18L102-2L120-28L138-2L158-18L152 16Q120 6 88 16Z" fill="url(#canhV)" stroke="#5a340a" stroke-width="1.5"/><path d="M88 16Q120 6 152 16L151 23Q120 13 89 23Z" fill="#a3142c" stroke="#ffe3a0"/><g fill="#fff6d8" stroke="#b8701a"><circle cx="82" cy="-20" r="4"/><circle cx="120" cy="-30" r="5"/><circle cx="158" cy="-20" r="4"/></g><path d="M120-8l5 7-5 8-5-8Z" fill="#ff4d6a" stroke="#fff"/></g>` : ''}${[[22, 34], [218, 30], [48, 6], [192, 4], [8, 82], [232, 84]].slice(0, bac * 2).map(([x, y], i) => canhSao(x, y, 11 - i % 3 * 2, i + 2)).join('')}</svg>` : ''}`);
 }
-// Cac ham dien cua Xi Dach: dung chung voi van do may chu giu (dev/choi.js)
+// Cac ham dien cua Xi Dach: dung chung voi van do may chu giu (g/choi.js)
 // Dien: chia xen ke hai ben, lat la up, roi nha cai rut tung la
 function xiBai({ me, b, lat }, net, bet) {
   if (still()) return reveal(0, 'bai', net, bet);
@@ -422,7 +422,7 @@ const ctMat = c => !c ? ctLung : typeof bnLa === 'function' ? bnLa(c) : cardSvg(
 const ctLa = (c, cls) => `<span class="la ${cls}"><span>${ctMat(c)}<i aria-hidden="true">${ctLung}</i></span></span>`;
 // He so mot buoc khi con n bac thang = 0.96 / xac suat trung
 const ctMul = n => n ? Math.max(1.01, (window.tile?.('caothap') ?? .96) * 13 / n) : 0;
-// Dien mot buoc da chot (van o w.live.caothap): dung chung voi van do may chu giu (dev/choi.js)
+// Dien mot buoc da chot (van o w.live.caothap): dung chung voi van do may chu giu (g/choi.js)
 function ctDien(kq, back) {
   const g = w.live.caothap;
   if (kq === 'mo') ctLich = [g.c]; else if (kq !== 'lay') ctLich.push(g.c);
