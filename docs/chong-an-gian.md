@@ -17,7 +17,7 @@ Test giữ các dòng trên: `test/vi.test.js`, `test/angian.test.js`.
 - Khách chưa đăng nhập vẫn chơi bằng ví trên máy họ và sửa được; ví đó không vào được tài khoản.
 - Công cụ Dev (cộng chip, ép bài, chọn kết quả) cố ý mở, nên DEV chỉ chạy trong máy.
 - Bắn cá: máy chủ rút bắt hay không, nhưng vị trí cá ở trình duyệt, nên người sửa mã có thể không bao giờ bắn trượt. Tỉ lệ trả mỗi viên vẫn do máy chủ giữ.
-- Máy chơi hộ người (bot): chưa chặn.
+- Máy chơi hộ người (bot): chưa chặn. DEV có trang Nhiều tài khoản báo cho Chủ người chơi liền quá lâu hoặc nhịp đều như máy (không soi trò có Tự quay, bắn cá, chơi tự động). Máy giả nhịp người thì không bắt được.
 - Nhiều tài khoản một người: DEV có trang dò dấu hiệu (`datk.js`), chỉ cảnh báo; quản trị vai Chủ tự khóa thưởng. LIVE chưa có.
 
 Phần dưới là kết quả ngày 23/12, trước khi khóa ví. Nó còn đúng cho LIVE.
