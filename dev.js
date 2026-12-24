@@ -160,10 +160,11 @@ const TEP = { '/dev': 'dev/index.html', '/dev/': 'dev/index.html', '/dev/dev.css
 // Phan chi co o DEV, moi tep co ham gan(). server.js chi biet dev.them, goi LIVE khong co tep nao trong so nay
 const THEM = ['./gioithieu.js', './dautu.js', './baocao-dev.js', './phat-dev.js', './khuyenmai.js', './vanhanh.js', './khoiphuc.js', './datk.js'];
 function gan(captcha, canSoi) { // canSoi: tu ngung nhan cuoc khi so chip lech
-  let dk, chanDat = () => {}, cbl;
+  let dk, chanDat = () => {}, nhaDat = () => {}, cbl;
   return {
     chan: (pid, them, van) => chanDat(pid, them, van), // Casino Live dung truoc khi routes() chay
     cbLive: store => (cbl = taoCongBangLive({ store, Err })), // cam ket bam cua Casino Live, server.js goi luc tao ban
+    nha: (pid, so, tu) => nhaDat(pid, so, tu),
     them: THEM.map(m => require(m)),
     kiemDangKy: c => dk.kiem(c), maCaptcha: id => dk._ma(id),
     hosts: LOOP, khoaVi: { cai: viMay.CAI, ve: viMay.VE }, // sanh chi gui len cac muc nay
@@ -175,6 +176,7 @@ function gan(captcha, canSoi) { // canSoi: tu ngung nhan cuoc khi so chip lech
       dk = taoDangKy({ store, lim, Err, pub, player, captcha });
       const gh = taoGioiHan({ store, Err, player, day }), cs = canSoi ? taoCanSoi({ store, Err, admin, bao, casino }) : null;
       chanDat = (...a) => { cs?.chan(); gh.chan(...a); }; // lech so thi ngung truoc, roi moi toi gioi han cua nguoi choi
+      nhaDat = gh.nha;
       const cc = congCu(store), trong = congCu({ ...store, tx: fn => fn() }); // trong: goi khi da o trong giao dich cua van
       // Van may chu dang giu, du ca bai up; van da xong thi bai nam trong vi. ep: van vua xong co bi ep khong
       const vanDo = (pid, tro) => {

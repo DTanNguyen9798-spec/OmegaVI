@@ -32,6 +32,11 @@ function taoGioiHan({ store: { db, q }, Err, player, day, nay = Date.now }) {
     q('INSERT OR REPLACE INTO gh_ngay VALUES(?, ?, ?, ?, ?)').run(pid, day(), n.dat + them, ms, t);
   }
 
+  // Rut cuoc da dat o Casino Live truoc khi khoa: khong tinh vao tong cuoc ngay nua. tu: luc mo van; van mo tu hom truoc thi khong tru vao hom nay
+  function nha(pid, so, tu) {
+    if (new Date(tu).toLocaleDateString('sv') === day()) q('UPDATE gh_ngay SET dat = MAX(0, dat - ?) WHERE pid = ? AND ngay = ?').run(so, pid, day());
+  }
+
   function dat(c) {
     const pid = c.player.id, h = doc(pid), t = nay(), yc = c.body.muc;
     if (c.body.uid !== pid) throw new Err(409, 'Bạn vừa đổi tài khoản ở tab khác.', { other: true });
@@ -54,6 +59,6 @@ function taoGioiHan({ store: { db, q }, Err, player, day, nay = Date.now }) {
     luu(pid, h);
     return ra(pid);
   }
-  return { chan, ra, routes: { 'GET /api/gioihan': player(0, c => ra(c.player.id)), 'POST /api/gioihan': player(1024, dat), 'POST /api/gioihan/khoa': player(1024, khoa) } };
+  return { chan, nha, ra, routes: { 'GET /api/gioihan': player(0, c => ra(c.player.id)), 'POST /api/gioihan': player(1024, dat), 'POST /api/gioihan/khoa': player(1024, khoa) } };
 }
 module.exports = { taoGioiHan, CHO, KHOA_NGAY };
