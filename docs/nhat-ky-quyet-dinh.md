@@ -1,0 +1,14 @@
+# Nhật ký quyết định
+
+24/12/2026: chủ dự án cho phép Claude tự quyết mọi việc của OmegaVI, kể cả phòng thủ và phần chip; ghi lại ở đây và báo cáo khi được hỏi. Mới nhất ở trên. Mỗi dòng: ngày, quyết định, lý do, đổi lại được không.
+
+**Vẫn hỏi chủ dự án trước:** tiêu hoặc thu tiền thật, mở trang ra công chúng, ký hay nộp giấy tờ, xóa dữ liệu hoặc việc không lấy lại được.
+
+| Ngày | Quyết định | Lý do | Đổi lại |
+|---|---|---|---|
+| 24/12 | Dùng nhánh `claude/may-chu-giu-chip` làm nền giữ chip, không viết lại | Phiên trên máy chủ dự án đã làm gần hết các trò | Được |
+| 24/12 | Trên DEV: giữ chip đang có khi khóa ví; khách không mang chip vào tài khoản mới, nhận quà chào | Dữ liệu thử, không cần đặt lại; chặn khách tự sửa ví rồi đăng ký | Được |
+| 24/12 | Không chặn IP Việt Nam trong code | Chủ dự án nói rõ; mở công khai thì xem lại | Được |
+| 24/12 | Công cụ ép bài, ghế máy, can thiệp đồ thị chỉ ở DEV | Chủ dự án chốt: lên LIVE bỏ hết phần gian lận | Không đưa lên LIVE |
+| 24/12 | "Doanh thu" trong báo cáo tính bằng chip | Chưa bán chip | Được |
+| 24/12 | Chưa gộp vào `main` cho tới khi các phần đang làm ghép xong và test đạt | Tránh đưa bản dở vào nhánh chính | Được |
