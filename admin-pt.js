@@ -1,0 +1,44 @@
+// Trang Bao ve: xac thuc hai lop, mat khau, vai tro quan tri, canh bao, nhat ky. Nap sau admin.js. May chu: phongthu.js
+const TRANG_VAI = { // muc nao vai tro nao mo duoc; chi de an nut, quyen that kiem o may chu
+  hotro: ['overview', 'players', 'nghi', 'baove'], ketoan: ['overview', 'players', 'nghi', 'baove', 'mon', 'qc', 'baocao', 'audit', 'tile', 'ca', 'sanh', 'phao', 'hu', 'may'],
+};
+window.vaoQuanTri = r => {
+  document.querySelectorAll('#side [data-page]').forEach(b => { b.hidden = !!TRANG_VAI[r.vai] && !TRANG_VAI[r.vai].includes(b.dataset.page); });
+  if (r.cai2) page = 'baove';
+};
+let ptTao = null, ptDu = null;
+pages.baove = async () => {
+  const r = await api('pt'), t = r.toi, mk = (n, nhan, ac) => `<label>${nhan}<input name="${n}" type="password" required maxlength="128" autocomplete="${ac}"></label>`, so = '<label>Mã 6 số<input name="ma" required inputmode="numeric" autocomplete="one-time-code" maxlength="12"></label>', cuoi = nut => `<p class="err" role="alert"></p><div class="acts"><button class="main">${nut}</button></div>`;
+  return `<div class="head"><h2>Bảo vệ</h2></div>
+    ${ptDu ? `<div class="card"><h3>Mã dự phòng của bạn</h3><p>Chép ra giấy ngay, trang chỉ hiện một lần. Mất điện thoại thì dùng một mã thay cho mã 6 số, mỗi mã một lần.</p><pre>${ptDu.map(esc).join('\n')}</pre></div>` : ''}
+    <div class="card"><h3>Xác thực hai lớp: ${t.hai ? '<span class="st live">Đang bật</span>' : '<span class="st">Chưa bật</span>'}</h3>
+      ${t.hai ? `<p>Mỗi lần đăng nhập cần thêm mã 6 số trên điện thoại.</p>${r.ep ? '' : `<details><summary>Tắt</summary><form data-pt="2lop/tat">${mk('pass', 'Mật khẩu', 'current-password')}${so}${cuoi('Tắt xác thực hai lớp')}</form></details>`}`
+      : ptTao ? `<p>1. Mở ứng dụng xác thực trên điện thoại (Google Authenticator, Aegis...), chọn nhập khóa bằng tay, loại theo thời gian.</p><p>Khóa: <b style="overflow-wrap:anywhere">${esc(ptTao.ma.match(/.{1,4}/g).join(' '))}</b></p><p>2. Gõ mã 6 số ứng dụng đang hiện.</p><form data-pt="2lop/bat">${so}${mk('pass', 'Mật khẩu của bạn', 'current-password')}${cuoi('Bật')}</form>`
+      : `<p>${r.ep ? '<b>Bắt buộc ở bản này.</b> ' : ''}Lộ mật khẩu thì người khác vẫn không vào được nếu thiếu điện thoại của bạn.</p><div class="acts"><button class="main" data-pt-tao>Cài đặt</button></div>`}</div>
+    ${r.canhBao ? `<h3>Cảnh báo</h3>${table(['Lúc', 'Việc', 'Lần', ''], r.canhBao.map(x => `<tr><td class="nw">${when(x.luc)}</td><td class="long">${x.nang ? '<b class="del">Nặng.</b> ' : ''}${esc(x.nd)}</td><td>${num(x.n)}</td><td>${x.xem ? `<small>${esc(x.xem)} đã xem</small>` : `<button data-pt-xem="${x.id}">Đã xem</button>`}</td></tr>`), 'Chưa có cảnh báo nào.')}` : ''}
+    ${r.nguoi ? `<h3>Quản trị</h3>${table(['Tên', 'Vai trò', 'Hai lớp', 'Đang đăng nhập', ''], r.nguoi.map(a => `<tr><td><b>${esc(a.ten)}</b></td><td><select data-pt-vai="${esc(a.ten)}" aria-label="Vai trò của ${esc(a.ten)}">${Object.entries(r.vai).map(([k, v]) => `<option value="${k}" ${k === a.vai ? 'selected' : ''}>${v}</option>`).join('')}</select></td><td>${a.hai ? 'Có' : '<b class="del">Chưa</b>'}</td><td>${num(a.phien)} máy</td><td><button data-pt-duoi="${esc(a.ten)}">Đăng xuất mọi máy</button></td></tr>`), '')}
+      <p class="hint">Chủ làm được mọi việc. Quản lý: người chơi, sự kiện, trò chơi, quảng cáo; cộng trừ tối đa ${num(r.hanMuc)} mỗi ngày. Kế toán: chỉ xem số liệu và ghi chi phí. Hỗ trợ: xem và khóa người chơi. Thêm người bằng lệnh trên máy chủ rồi chọn vai trò ở đây.</p>` : ''}
+    ${r.nhatKy ? `<p class="hint">Nhật ký: ${num(r.nhatKy.so)} dòng, ${r.nhatKy.hong === null ? `liền mạch, dấu cuối <b>${esc(r.nhatKy.cuoi)}</b>` : `<b class="del">bị đứt ở dòng #${num(r.nhatKy.hong)}</b>`}.</p>` : ''}
+    <details><summary>Đổi mật khẩu của tôi</summary><form data-pt="matkhau">${mk('cu', 'Mật khẩu hiện tại', 'current-password')}${mk('moi', 'Mật khẩu mới (từ 10 ký tự)', 'new-password')}${cuoi('Đổi mật khẩu')}</form></details>`;
+};
+document.addEventListener('submit', async e => {
+  const f = e.target, duong = f.dataset.pt; if (!duong) return;
+  e.preventDefault(); const b = f.querySelector('button.main'); if (b.disabled) return; b.disabled = true;
+  try {
+    const r = await api(duong, Object.fromEntries(new FormData(f)));
+    ptDu = r.du ?? null; if (duong !== 'matkhau') ptTao = null;
+    note({ matkhau: 'Đã đổi mật khẩu, các máy khác bị đăng xuất.', '2lop/bat': 'Đã bật. Chép mã dự phòng ngay.', '2lop/tat': 'Đã tắt xác thực hai lớp.' }[duong]); await render();
+  } catch (x) { if (f.isConnected) f.querySelector('.err').textContent = x.message; } finally { b.disabled = false; }
+});
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (d.page && d.page !== 'baove') ptDu = ptTao = null;
+  if ('ptTao' in d) act(b, async () => { ptTao = await api('2lop/tao', {}); });
+  else if (d.ptXem) act(b, () => api('pt/xem', { id: +d.ptXem }));
+  else if (d.ptDuoi) { const reason = prompt(`Đăng xuất ${d.ptDuoi} khỏi mọi máy. Lý do:`); if (reason) act(b, () => api('pt/duoi', { ten: d.ptDuoi, reason }), 'Đã đăng xuất.'); }
+});
+document.addEventListener('change', e => {
+  const ten = e.target.dataset?.ptVai; if (!ten) return;
+  const reason = prompt(`Đổi vai trò của ${ten}. Lý do:`); if (!reason) return render();
+  act(e.target, () => api('pt/vai', { ten, vai: e.target.value, reason }), 'Đã đổi vai trò.').then(render);
+});

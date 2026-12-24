@@ -13,6 +13,7 @@ const bad = msg => { throw new Err(400, msg); };
 const vi = n => n.toLocaleString('vi-VN');
 
 const { taoChoi, hopLuat } = require('./choi.js'), { taoDangKy } = require('./dangky.js'), { taoBan } = require('./dev/ban-may-chu.js'), viMay = require('./vi.js');
+openDb.soCai = require('./socai.js').moSoCai; // so cai cho moi lan mo co so du lieu Dev, ke ca lenh go tay
 const KICHBAN = JSON.parse(vm.runInNewContext(fs.readFileSync(path.join(__dirname, 'dev/kichban.js'), 'utf8') + ';JSON.stringify(DEV_KICHBAN)')); // chi con ten va mo ta
 // Ham tao() cua kich ban, cho van do may chu rut: nap vao cung hop voi luat tro, vi co kich ban doc cua dang dat (bets) hay giay bai
 hopLuat(fs.readFileSync(path.join(__dirname, 'dev/kichban.js'), 'utf8'));
@@ -30,6 +31,7 @@ function hangRao(env = process.env) {
   if (env.HOST && !['localhost', '127.0.0.1', '::1'].includes(env.HOST)) bad('Công cụ Dev chỉ chạy trên máy này: HOST phải là 127.0.0.1, ::1 hoặc localhost.');
   if (env.HTTPS && env.HTTPS !== '0') bad('Công cụ Dev không chạy khi có HTTPS (cấu hình của bản thật).');
   if (env.TEN_MIEN) bad('Công cụ Dev không chạy khi có TEN_MIEN (cấu hình của bản thật).');
+  if (env.PROXY && env.PROXY !== '0') bad('Công cụ Dev không chạy sau proxy (PROXY là cấu hình của bản thật).');
   if (env.NODE_ENV === 'production') bad('Công cụ Dev không chạy khi NODE_ENV=production.');
 }
 
@@ -153,9 +155,12 @@ function congCu(store) {
 
 // ---- Phan gan vao server.js ----
 const TEP = { '/dev': 'dev/index.html', '/dev/': 'dev/index.html', '/dev/dev.css': 'dev/dev.css', '/dev/trang.js': 'dev/trang.js', '/dev/sanh.js': 'dev/sanh.js', '/dev/kichban.js': 'dev/kichban.js', '/dev/choi.js': 'dev/choi.js', '/dev/banbai.js': 'dev/banbai.js', '/dev/ban.js': 'dev/ban.js', '/dev/ban-quantri.js': 'dev/ban-quantri.js', '/dev/ban-quantri.css': 'dev/ban-quantri.css' };
+// Phan chi co o DEV, moi tep co ham gan(). server.js chi biet dev.them, goi LIVE khong co tep nao trong so nay
+const THEM = ['./gioithieu.js', './dautu.js', './baocao-dev.js', './khuyenmai.js'];
 function gan(captcha) {
   let dk;
   return {
+    them: THEM.map(m => require(m)),
     kiemDangKy: c => dk.kiem(c), maCaptcha: id => dk._ma(id),
     hosts: LOOP, khoaVi: { cai: viMay.CAI, ve: viMay.VE }, // sanh chi gui len cac muc nay
     bu: (cu, moi) => [cu, moi].map(w => Number.isSafeInteger(w.devBu) ? w.devBu : 0).reduce((a, b) => b - a), // chip do cong cu Dev cong o sanh.js

@@ -316,6 +316,28 @@
       if (x.ok) hien(x); else { f.querySelector('.rule').textContent = x.error; b.disabled = false; }
     };
   }
+  // Doi mat khau (may khac bi dang xuat) va xoa tai khoan
+  function baoVe(d) {
+    const x = document.createElement('details'); x.className = 'tkf';
+    x.innerHTML = `<summary>Mật khẩu và tài khoản</summary>
+      <form data-d="matkhau"><label>Mật khẩu hiện tại<input name="cu" type="password" required maxlength="128" autocomplete="current-password"></label><label>Mật khẩu mới<input name="moi" type="password" required minlength="8" maxlength="128" autocomplete="new-password"></label><p class="rule" role="status">Đổi xong, các máy khác sẽ bị đăng xuất.</p><button class="go">Đổi mật khẩu</button></form>
+      <form data-d="xoataikhoan"><label>Gõ mật khẩu để xóa tài khoản<input name="pass" type="password" required maxlength="128" autocomplete="current-password"></label><p class="rule" role="status">Xóa là mất hết chip, điểm và tiến độ, không lấy lại được.</p><button class="go alt">Xóa tài khoản</button></form>`;
+    d.append(x);
+    x.addEventListener('submit', async e => {
+      e.preventDefault();
+      const f = e.target, xoa = f.dataset.d === 'xoataikhoan', b = f.querySelector('button'), p = f.querySelector('.rule');
+      if (b.disabled || !cur || (xoa && !confirm('Xóa hẳn tài khoản này? Không lấy lại được.'))) return;
+      b.disabled = true;
+      await queue(async () => {
+        await flush(); if (!cur) return;
+        const r = await api('POST', f.dataset.d, { uid: cur.id, ...Object.fromEntries(new FormData(f)) });
+        if (!r.ok) { if (r.status !== 401 && r.status !== 409) p.textContent = r.error; else if (!refused(r)) toast(r.error); return; }
+        f.reset();
+        if (xoa) { dirty = false; toGuest(); bc?.postMessage(null); toast('Đã xóa tài khoản.'); } else p.textContent = 'Đã đổi mật khẩu.';
+      });
+      b.disabled = false;
+    });
+  }
   const prevMenu = window.onMenu;
   window.onMenu = () => {
     prevMenu?.();
@@ -325,7 +347,7 @@
       : '<b>Tài khoản</b><p>Bạn đang chơi kiểu khách. Có tài khoản thì chơi tiếp được trên máy khác và nhập được mã quà.</p><div class="acts"><button class="go">Đăng nhập</button><button class="go alt">Đăng ký</button></div>';
     $('body').append(d);
     const [a, b] = d.querySelectorAll('button');
-    if (cur) { a.onclick = () => logout(a); soDt(d); } else { a.onclick = () => form(false); b.onclick = () => form(true); }
+    if (cur) { a.onclick = () => logout(a); baoVe(d); soDt(d); } else { a.onclick = () => form(false); b.onclick = () => form(true); }
   };
   document.addEventListener('DOMContentLoaded', () => queue(sync));
 })();

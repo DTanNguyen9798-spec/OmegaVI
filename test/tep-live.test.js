@@ -1,0 +1,39 @@
+// LIVE theo DANH SACH CHO PHEP: thua mot tep, mot duong API hay mot tep trong goi la bao loi
+const test = require('node:test'), assert = require('node:assert'), fs = require('node:fs'), os = require('node:os'), path = require('node:path'), net = require('node:net');
+const { spawn, spawnSync } = require('node:child_process'), { create } = require('../server.js'), { TRANG, G, MAYCHU } = require('../tep-live.js'), { dongGoi } = require('../dong-goi.js');
+const ROOT = path.join(__dirname, '..'), tam = t => { const d = fs.mkdtempSync(path.join(os.tmpdir(), 'tl-')); t.after(() => fs.rmSync(d, { recursive: true, force: true })); return d; };
+
+// Duong API da duyet cho LIVE. Them duong moi: hoi "nguoi choi that co can khong", roi them vao day
+const DUONG = `GET /api/state|GET /api/nohu|POST /api/register|POST /api/login|POST /api/logout|PUT /api/save|POST /api/claim|POST /api/code|POST /api/checkin|POST /api/matkhau|POST /api/xoataikhoan|POST /api/thoathet
+GET /api/live|GET /api/live/nghe|POST /api/live/dat|POST /api/live/xoa|POST /api/live/nap|POST /api/live/rut|GET /api/bxh|GET /api/doithuong|POST /api/doithuong|GET /api/qc/hinh|POST /api/qc/dem
+GET /api/admin/me|POST /api/admin/login|POST /api/admin/logout|GET /api/admin/config|POST /api/admin/promo|POST /api/admin/promo/order|POST /api/admin/promo/delete|POST /api/admin/game|POST /api/admin/feature|GET /api/admin/plays|GET /api/admin/players|GET /api/admin/player|POST /api/admin/player/lock|POST /api/admin/player/adjust|GET /api/admin/nghivan|GET /api/admin/audit|GET /api/admin/overview
+GET /api/admin/pt|POST /api/admin/pt/xem|POST /api/admin/pt/vai|POST /api/admin/pt/duoi|POST /api/admin/2lop/tao|POST /api/admin/2lop/bat|POST /api/admin/2lop/tat|POST /api/admin/matkhau
+GET /api/admin/qt/nguoi|GET /api/admin/qt/chitiet|POST /api/admin/qt/chinh|POST /api/admin/qt/chuyen|POST /api/admin/qt/lech|GET /api/admin/qt/tile|POST /api/admin/qt/tile/bang|POST /api/admin/qt/tile/xem|POST /api/admin/qt/tile|GET /api/admin/qt/them|POST /api/admin/qt/them|GET /api/admin/qt/may|POST /api/admin/qt/may/tao|POST /api/admin/qt/may/cai|POST /api/admin/qt/may/bat|POST /api/admin/qt/may/cap|GET /api/admin/qt/mon|POST /api/admin/qt/mon
+GET /api/admin/qt/sanh|POST /api/admin/qt/sanh|GET /api/admin/qt/phao|POST /api/admin/qt/phao|GET /api/admin/qt/qc|POST /api/admin/qt/qc/hinh|POST /api/admin/qt/qc|GET /api/admin/qt/sukien|GET /api/admin/qt/sukien/nhan|GET /api/admin/qt/bc|POST /api/admin/qt/phi|POST /api/admin/qt/phi/xoa|GET /api/admin/qt/baocao|GET /api/admin/qt/baocao/nguoi|GET /api/admin/qt/baocao/csv`.split(/[|\n]/);
+
+async function mo(t, dir = tam(t)) { const app = create({ dir }); await new Promise(r => app.server.listen(0, '127.0.0.1', r)); t.after(() => app.close()); const goc = `http://127.0.0.1:${app.server.address().port}`; return { app, lay: async p => { const r = await fetch(goc + p); return [r.status, await r.text()]; } }; }
+
+test('LIVE chỉ có đúng các đường API đã duyệt', async t => {
+  const { app } = await mo(t); assert.deepEqual(Object.keys(app.routes).filter(k => !DUONG.includes(k)), [], 'đường lạ trên LIVE'); assert.deepEqual(DUONG.filter(k => !app.routes[k]), [], 'đường đã duyệt nhưng không còn');
+});
+test('LIVE chỉ phục vụ tệp trong danh sách; tệp nào khác trong kho mã đều 404', async t => {
+  const { lay } = await mo(t), cho = new Set([...TRANG, ...G.map(f => 'g/' + f)]), la = path.join(ROOT, 'g', `thutep${process.pid}.js`);
+  for (const f of ['index.html', 'admin.html']) for (const [, u] of fs.readFileSync(path.join(ROOT, f), 'utf8').matchAll(/(?:src|href)="(?!http)([^"]+)"/g)) assert.ok(cho.has(u), `${f} gọi ${u} nhưng tep-live.js chưa khai`);
+  fs.writeFileSync(la, '1'); t.after(() => fs.rmSync(la, { force: true }));
+  const moi = [...fs.readdirSync(ROOT).filter(f => fs.statSync(path.join(ROOT, f)).isFile()), ...['g', 'dev', 'docs', 'test'].flatMap(d => fs.readdirSync(path.join(ROOT, d)).map(f => `${d}/${f}`))];
+  for (const f of moi) assert.equal((await lay('/' + f))[0], cho.has(f) ? 200 : 404, f);
+});
+test('gói LIVE: đúng danh sách, không có mã DEV, tự chạy được; không ghi đè thư mục lạ', async t => {
+  const ra = path.join(tam(t), 'goi'), { ds } = dongGoi(ra), co = fs.readdirSync(ra, { recursive: true }).map(f => f.replaceAll('\\', '/')).filter(f => fs.statSync(path.join(ra, f)).isFile());
+  assert.deepEqual(co.sort(), [...ds, 'kiem-tra.txt'].sort());
+  assert.deepEqual(co.filter(f => !f.endsWith('.webp') && ![...TRANG, ...G.map(x => 'g/' + x), ...MAYCHU, 'kiem-tra.txt'].includes(f)), []);
+  assert.deepEqual(co.filter(f => /dev|test|docs|dautu|gioithieu|khuyenmai|daily|angian|kichban|banbai|dangky/.test(f)), []);
+  for (const f of co.filter(f => f.endsWith('.js'))) assert.doesNotMatch(fs.readFileSync(path.join(ra, f), 'utf8'), /DEV_KICHBAN|KICHBAN|\/api\/dev\/|require\('\.\/(dev|dautu|gioithieu|baocao-dev|dangky)/, f);
+  const cong = await new Promise(r => { const s = net.createServer().listen(0, '127.0.0.1', () => { const { port } = s.address(); s.close(() => r(port)); }); });
+  const p = spawn(process.execPath, ['server.js'], { cwd: ra, env: { ...process.env, PORT: String(cong), HOST: '', OMEGAVI_DATA: tam(t) } }); let loi = ''; p.stderr.on('data', d => loi += d); t.after(() => p.kill());
+  let s; for (let i = 0; i < 100 && !s; i++) { await new Promise(r => setTimeout(r, 200)); s = await fetch(`http://127.0.0.1:${cong}/api/state`).then(r => r.json(), () => null); }
+  assert.equal(s?.moiTruong, 'LIVE', loi); for (const u of ['/', '/admin.html', '/g/net.js', '/api/live']) assert.equal((await fetch(`http://127.0.0.1:${cong}${u}`)).status, 200, u); for (const u of ['/dev', '/api/dev/trang', '/server.js', '/kiem-tra.txt']) assert.equal((await fetch(`http://127.0.0.1:${cong}${u}`)).status, 404, u);
+  dongGoi(ra); // ghi de goi cu thi duoc
+  const khac = tam(t); fs.writeFileSync(path.join(khac, 'quan-trong.txt'), 'x'); assert.throws(() => dongGoi(khac), /đang có thứ khác/); assert.ok(fs.existsSync(path.join(khac, 'quan-trong.txt')));
+  fs.mkdirSync(path.join(ra, 'data')); assert.equal(spawnSync(process.execPath, [path.join(ROOT, 'dong-goi.js'), ra]).status, 1, 'không xóa thư mục đang có dữ liệu');
+});
