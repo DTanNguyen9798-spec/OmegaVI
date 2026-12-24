@@ -54,8 +54,8 @@ function tongCua(c, ds) {
 const nhieuCua = (id, ds, rut, tra) => { const tap = new Set(ds); return { kiem: c => tongCua(c, tap), rut, tra: (c, kq, tile) => theoTile(id, tile, () => tra(c.cua, kq)) }; };
 const tong = a => a.reduce((s, x) => s + x, 0);
 const MUC_CU = 3600000;
-// Baccarat: moi cua la tong cac lan bam nen khong co tran; it nhat bang muc thap nhat va chia het cho uoc chung cua cac muc
-const ucln = (a, b) => b ? ucln(b, a % b) : a, dungCua = (ds, n) => n >= Math.min(...ds) && n % ds.reduce(ucln) === 0;
+// Baccarat: moi cua la tong cac lan bam nen khong co tran, chi can ghep duoc tu cac muc. Dung ghepMuc (config.js) trong hop luat nhu g/ban.js, soi.js; goi DEV tinh cung co hop nay
+const dungCua = (ds, n) => L('ghepMuc')(n, ds);
 // Tro mot muc dat: cuoc.muc; dung(cuoc) kiem phan lua chon con lai
 const motMuc = (id, rut, tra, dung = () => true) => ({ kiem: c => hopCuoc(c.muc) && dung(c) ? c.muc : 0, rut, tra: (c, kq, tile) => theoTile(id, tile, () => tra(c, kq)) });
 // Keno: 1 den 10 so khac nhau trong 1..40
