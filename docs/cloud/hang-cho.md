@@ -7,7 +7,7 @@ Phiên tự động đọc cả bản này (trên `main`) lẫn bản trên nhá
 ## Đang dở (ghi 10:10 ngày 24/12, giờ VN) — phiên mới đọc trước
 Chủ dự án cho tự quyết, ghi vào `docs/nhat-ky-quyet-dinh.md`. Yêu cầu ở `docs/yeu-cau-*.md`. Việc số một: khóa ví.
 Bảy agent đang làm, mỗi agent một nhánh cục bộ trong `.claude/worktrees/` (mất nếu máy bị thu hồi; nhánh nào chưa vào nhánh làm việc thì kiểm worktree, không còn thì làm lại):
-- `viec-may-chu`: gộp `origin/claude/may-chu-giu-chip`, sổ cái, nối ép bài, khóa `PUT /api/save` (DEV).
+- `viec-may-chu`: XONG trên DEV 24/12: sổ cái, ép bài với ván máy chủ, khóa `PUT /api/save`, một chỗ cấu hình máy chủ. Thêm trò: `docs/them-tro-may-chu.md`. Chưa đưa sang LIVE.
 - `viec-phong-thu`: bảo mật, `docs/phong-thu.md`, danh sách tệp cho phép ở LIVE, gói LIVE, đổi mật khẩu, xóa tài khoản, phân quyền.
 - `viec-gioi-thieu`: tổng hoa hồng theo người, trang đại lý, mã khuyến mãi theo cấp.
 - `viec-may-bai`: máy 5 cấp, tự học (Tiến Lên, Đếm Lá, Phỏm, Sâm).

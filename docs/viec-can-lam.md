@@ -47,7 +47,7 @@ Mục tiêu: khách vào nhanh, chơi không khựng, không mất chip. Làm th
 - [ ] **CDN** (như Cloudflare) phát ảnh thay máy chủ. Không lưu đệm `/api/`.
 - [ ] **Giảm dung lượng ảnh**: chỉ tải ảnh của trò đang mở, có cỡ nhỏ cho điện thoại.
 - [ ] **Đăng ký và đăng nhập dồn dập**: xếp hàng bước mã hóa mật khẩu, báo khách đang chờ, thử máy nhiều nhân hơn. Không hạ độ mạnh mã hóa.
-- [ ] **Máy chủ tính kết quả và giữ chip**: bắt buộc trước khi mở cho người lạ. Chủ dự án đã duyệt, làm trên DEV trước (`choi.js`, `dev/choi.js`).
+- [ ] **Máy chủ tính kết quả và giữ chip**: bắt buộc trước khi mở cho người lạ. Chủ dự án đã duyệt. DEV xong 24/12: mọi trò, vòng quay, đổi điểm, sổ cái, khóa ví (`choi.js`, `vi.js`, `socai.js`). Còn lại: chuyển sang LIVE.
   - Xong: Tài Xỉu, Bầu Cua, Xóc Đĩa, Rồng Hổ, Baccarat, Sicbo, Bánh Xe, Keno, Poker, Thả Bi, Rương, Phố Đèn Lồng, Đêm Trung Thu, Thị Trấn Bụi Đỏ, Mỏ Vàng, Rồng Biển, Xưởng Kẹo, khi đã đăng nhập (chỉ DEV). Gửi lại cùng mã ván thì không trừ hai lần.
   - Thêm: Cao Thấp, Xì Dách, Tài Xỉu Hai Nhịp, Thuyền, Kho Báu (lô 4, đã review), trên DEV.
   - Thêm: Bài Cào, Vòng Quay Lộc, Thần Tài, Kho Ngọc, Vườn Trái, Cào Thẻ, Poker Đổi Bài, Leo Tháp (lô 5, đã review), trên DEV. Còn 9 trò: Diều, Tiến Lên, Đếm Lá, Phỏm và 5 trò bắn cá.

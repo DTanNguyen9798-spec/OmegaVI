@@ -23,3 +23,5 @@
 | 24/12 | Bản DEV không có công tắc mở ra mạng | DEV không hỏi mật khẩu và ép được kết quả | Không nên |
 | 24/12 | Xóa tài khoản là bỏ tên, số điện thoại và chip, giữ dòng sổ cũ | Xóa hẳn thì sổ không còn khớp | Được |
 | 24/12 | Giữ trần cấu hình hoa hồng 5%, không hạ xuống 1% | Mức mặc định chi tối đa khoảng 0,95%, dưới phần nhà cái giữ ở Baccarat (1,06%); trên 1% quản trị đã cảnh báo đỏ. Hạ trần thì phải sửa nhiều bài thử | Được: xét lại trước khi lên LIVE |
+| 24/12 | DEV: khóa ví. Chip cũ giữ nguyên thành "số dư đầu"; tài khoản mới không nhận chip của khách; ván dở cũ ở trình duyệt được hoàn tiền đặt một lần | Theo mục "Tạm chọn trên DEV"; máy chủ không kiểm được ván dở cũ thắng hay thua nên hoàn vốn | Được, trước khi lên LIVE |
+| 24/12 | Địa chỉ máy chủ chỉ khai ở `may-chu.env`; trang web và máy chủ cùng một tên miền | Đổi máy chủ không phải sửa mã; không phải mở quyền gọi từ trang khác | Được |
