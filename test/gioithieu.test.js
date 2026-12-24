@@ -150,6 +150,20 @@ test('trò nhiều bước: tính theo cả ván, rút non không cày được 
   me('sap'); assert.equal(await doanhSo(), xong + 20, 'mẻ có viên sắp sẵn bị bỏ');
 });
 
+test('ván bàn bị ép bài (dev/ban-may-chu.js) không tính doanh số', async t => {
+  const m = await mo(t), a = await m.nguoi('ong_a'), b = await m.nguoi('ong_b', a.ma, { chip: 100000 }), q = await m.quan(), ban = 'may00001-xidach';
+  assert.equal((await b.post('dev/ban/nhip', { ban, tro: 'xidach', tt: {}, may: true, nguoi: 'ong_b' })).status, 200);
+  assert.equal((await q.post('admin/ban/vao', { ban })).status, 200);
+  assert.equal((await q.post('admin/ban/dat', { ban, ghe: { 0: { la: [[10, 0], [10, 1]] }, 1: { la: [[10, 2], [7, 0]] } } })).status, 200);
+  const choi = async cuoc => { const r = await b.post('choi', { uid: b.id, ver: b.ver(), ma: crypto.randomUUID(), tro: 'xidach', cuoc }); assert.equal(r.status, 200, r.chu); return r.j; };
+  let r = await choi({ viec: 'mo', muc: 100 });
+  r = await choi({ viec: 'dung', van: r.kq.live.van, buoc: r.kq.live.buoc });
+  assert.deepEqual([r.kb, r.tra], ['epbai', 200]);
+  await q.post('admin/gt/chot');
+  assert.equal(m.app.q('SELECT TOTAL(ds) n FROM gt_ds WHERE pid = ?').get(b.id).n, 0);
+  assert.equal(m.so(a.id), 0);
+});
+
 test('cấu hình vô lý bị từ chối; đường quản trị cần đăng nhập quản trị', async t => {
   const m = await mo(t), p = await m.nguoi('nguoi_thuong'), q = await m.quan();
   for (const x of [{ tyLe: [6] }, { tyLe: [3, 2, 1] }, { tyLe: [-1] }, { cap: [] }, { tran: { nguoiNgay: -1, heThongNgay: 0 } }, { mocDs: [{ ds: 1000, thuong: 1000 }] }]) assert.equal((await q.post('admin/gt/cau', { cau: { ...structuredClone(MAC_DINH), ...x } })).status, 400, JSON.stringify(x));
