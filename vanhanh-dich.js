@@ -154,7 +154,7 @@ Dữ liệu không hợp lệ|Invalid data
 Không có đơn này.|No such order.
 Ví đã quá lớn.|Your wallet is too large.
 `;
-for (const l of VH_TU.trim().split('\n')) { const i = l.indexOf('|'); enMap.set(l.slice(0, i), l.slice(i + 1)); }
+for (const l of VH_TU.trim().split('\n')) { const i = l.indexOf('|'); if (!enMap.has(l.slice(0, i))) enMap.set(l.slice(0, i), l.slice(i + 1)); } // tep g/ngu<ma>.js co the da nap truoc
 // g/en.js da dich trang truoc khi co cac dong tren: quet lai chu co san (tieng Anh; ngon ngu khac quet sau khi nap xong tep)
 if (NGU === 'en') {
   const d = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);

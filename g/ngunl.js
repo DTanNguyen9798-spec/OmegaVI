@@ -1427,4 +1427,311 @@ Tờ có # hàng, mỗi hàng # số.|Een kaart heeft # rijen van # nummers.
 Mỗi ván rút tối đa # bi trong # số, hàng nào đủ # số trước là Kinh.|Per ronde worden hoogstens # van # ballen getrokken; de eerste rij met alle # nummers wint.
 Kinh càng sớm hệ số càng cao; tờ nào cũng có cơ hội như nhau.|Hoe eerder de rij, hoe hoger de vermenigvuldiger; elke kaart heeft dezelfde kans.
 Các bi đã ra|Getrokken ballen
+Cửa hàng chip (mô phỏng)|Chipwinkel (simulatie)
+Cửa hàng chip|Chipwinkel
+Trợ giúp|Help
+Trung tâm hỗ trợ|Helpcentrum
+Trung tâm hỗ trợ.|Helpcentrum.
+Chúng tôi không bao giờ hỏi mật khẩu, mã OTP hay số thẻ.|We vragen nooit om je wachtwoord, OTP-code of kaartnummer.
+Đừng gửi những thứ đó.|Stuur die niet.
+MÔ PHỎNG, KHÔNG THU TIỀN.|SIMULATIE, ER WORDT GEEN GELD AFGESCHREVEN.
+Giá là USD giả lập, không hỏi số thẻ hay thông tin trả tiền.|Prijzen zijn gesimuleerde USD; er worden geen kaart- of betaalgegevens gevraagd.
+Chip chỉ dùng để chơi trong OmegaVI, không đổi ra tiền, quà hay hàng hóa, không chuyển hay bán lại được.|Chips zijn alleen om in OmegaVI te spelen. Ze zijn niet inwisselbaar voor geld, cadeaus of goederen en niet over te dragen of door te verkopen.
+Chỉ dành cho người từ # tuổi.|Alleen voor personen van # jaar en ouder.
+Câu hỏi thường gặp|Veelgestelde vragen
+Chip có đổi ra tiền được không?|Kun je chips inwisselen voor geld?
+Không.|Nee.
+Chip chỉ để chơi, không đổi ra tiền, quà hay hàng hóa, không chuyển hay bán lại được.|Chips zijn alleen om te spelen. Ze zijn niet inwisselbaar voor geld, cadeaus of goederen en niet over te dragen of door te verkopen.
+Cửa hàng chip có thu tiền thật không?|Rekent de chipwinkel echt geld?
+Cửa hàng là bản mô phỏng, không thu tiền và không hỏi số thẻ.|De winkel is een simulatie. Er wordt niets gerekend en nooit een kaartnummer gevraagd.
+Tôi quên mật khẩu thì làm sao?|Wat als ik mijn wachtwoord vergeet?
+Hiện chưa tự đặt lại được.|Zelf opnieuw instellen kan nog niet.
+Hãy liên hệ người quản lý game.|Neem contact op met de spelbeheerder.
+Ai được chơi?|Wie mag spelen?
+Chỉ người từ # tuổi.|Alleen personen van # jaar en ouder.
+Tôi muốn hạn chế hoặc dừng chơi?|Ik wil mijn spel beperken of stoppen
+Trong cửa hàng bạn có thể hạ hạn mức mua hoặc tự khóa mua.|In de winkel kun je je aankooplimiet verlagen of aankopen blokkeren.
+Bạn cũng có thể gửi yêu cầu để được hỗ trợ.|Je kunt ook een hulpverzoek sturen.
+Bao lâu thì được trả lời?|Hoe snel krijg ik antwoord?
+Mỗi yêu cầu có hạn trả lời hiện ngay sau khi gửi.|Elk verzoek toont na verzending de antwoordtermijn.
+Hãy đăng nhập ở sảnh (mục Tính năng) để gửi yêu cầu và xem trả lời.|Log in via de lobby (menu Functies) om verzoeken te sturen en antwoorden te lezen.
+Gửi yêu cầu|Verzoek sturen
+Loại yêu cầu|Soort verzoek
+Tiêu đề|Onderwerp
+Nội dung|Bericht
+Yêu cầu của bạn|Je verzoeken
+Hạn trả lời|Antwoord vóór
+Hỗ trợ trả lời|Antwoord van support
+Bạn viết|Jij schreef
+Trả lời thêm|Reactie toevoegen
+Gửi trả lời|Reactie sturen
+Bạn hài lòng mức nào?|Hoe tevreden ben je?
+Bạn đã đánh giá # sao|Je gaf # sterren
+Bạn chưa gửi yêu cầu nào.|Je hebt nog geen verzoek gestuurd.
+Đã nhận yêu cầu số #.|Verzoek nr. # ontvangen.
+Chúng tôi sẽ trả lời trước hạn ghi trong yêu cầu.|We antwoorden vóór de termijn in het verzoek.
+Đã gửi trả lời.|Reactie verzonden.
+Cảm ơn bạn đã đánh giá.|Bedankt voor je beoordeling.
+Hoàn đơn số #|Terugbetaling van bestelling nr. #
+Mua chip mô phỏng|Gesimuleerde chipaankoop
+Hoàn đơn mua|Terugbetaling aankoop
+Khiếu nại ván chơi|Bezwaar tegen een spelronde
+Lỗi trò chơi|Spelfout
+Tài khoản bị người khác dùng|Iemand anders gebruikt mijn account
+Người dưới 18 tuổi|Speler jonger dan 18
+Người dưới # tuổi|Speler jonger dan #
+Tôi muốn dừng hoặc hạn chế chơi|Ik wil stoppen of mijn spel beperken
+Dữ liệu cá nhân|Persoonsgegevens
+Không đồng ý với quyết định|Bezwaar tegen een besluit
+Câu hỏi khác|Andere vraag
+Đang xử lý|In behandeling
+Chờ khách|Wacht op jou
+Đã giải quyết|Opgelost
+Đã đóng|Gesloten
+Đừng gửi số thẻ hay thông tin trả tiền.|Stuur geen kaartnummers of betaalgegevens.
+Hãy xóa dãy số đó rồi gửi lại.|Verwijder die cijfers en stuur opnieuw.
+Tiêu đề từ # đến # ký tự.|Het onderwerp moet # tot # tekens zijn.
+Nội dung từ # đến # ký tự.|Het bericht moet # tot # tekens zijn.
+Chọn loại yêu cầu.|Kies een soort verzoek.
+Bạn đã gửi # yêu cầu trong # giờ qua.|Je hebt # verzoeken gestuurd in de laatste # uur.
+Bạn đang có # yêu cầu chưa xong.|Je hebt al # onopgeloste verzoeken.
+Hãy trả lời thêm trong yêu cầu đã gửi.|Reageer binnen een bestaand verzoek.
+Không có yêu cầu này.|Dat verzoek bestaat niet.
+Yêu cầu này đã đóng quá # ngày.|Dit verzoek is langer dan # dagen gesloten.
+Yêu cầu này đã quá dài.|Dit verzoek is te lang.
+Hãy gửi yêu cầu mới.|Stuur een nieuw verzoek.
+Chỉ đánh giá yêu cầu đã giải quyết.|Alleen opgeloste verzoeken kun je beoordelen.
+Chọn từ # đến # sao.|Kies # tot # sterren.
+Bạn đã đánh giá rồi.|Je hebt al beoordeeld.
+Xác nhận độ tuổi|Bevestig je leeftijd
+Tôi xác nhận mình đã đủ # tuổi trở lên.|Ik bevestig dat ik # jaar of ouder ben.
+Vào cửa hàng|Winkel binnengaan
+Cửa hàng chỉ dành cho người từ # tuổi.|De winkel is alleen voor personen van # jaar en ouder.
+Bạn luôn có chip miễn phí mỗi ngày, không mua vẫn chơi được.|Je krijgt elke dag gratis chips; je kunt spelen zonder te kopen.
+Kịch bản thanh toán giả lập (để thử)|Gesimuleerd betaalresultaat (om te testen)
+Thành công|Gelukt
+Đang chờ|In afwachting
+Khách hủy|Geannuleerd door koper
+Lỗi thanh toán|Betaling mislukt
+Gói Nhỏ|Klein pakket
+Gói Vừa|Middelgroot pakket
+Gói Lớn|Groot pakket
+Gói Rất lớn|Extra groot pakket
+Gói Lớn nhất|Grootste pakket
+# USD giả lập|# gesimuleerde USD
+USD giả lập|Gesimuleerde USD
+Mua (mô phỏng)|Kopen (simulatie)
+Hạn mức mua|Aankooplimieten
+Hôm nay đã dùng # / # USD giả lập|Vandaag gebruikt: # / # gesimuleerde USD
+Tháng này đã dùng # / # USD giả lập|Deze maand gebruikt: # / # gesimuleerde USD
+Hạn mức ngày (USD giả lập)|Daglimiet (gesimuleerde USD)
+Hạn mức tháng (USD giả lập)|Maandlimiet (gesimuleerde USD)
+Hạ mức có tác dụng ngay.|Verlagen gaat direct in.
+Nâng mức phải chờ # giờ rồi bấm lưu lại để xác nhận.|Verhogen vraagt # uur wachten, sla daarna opnieuw op.
+Xác nhận nâng mức từ|Verhoging bevestigen vanaf
+Lưu hạn mức|Limieten opslaan
+Tự khóa mua|Mijn aankopen blokkeren
+Đã khóa thì không mở sớm được.|Een blokkade kan niet eerder worden opgeheven.
+# giờ|# uur
+# ngày|# dagen
+Vĩnh viễn|Permanent
+Lịch sử đơn|Bestelgeschiedenis
+Đơn|Bestelling
+Lúc|Tijd
+Gói chip|Chippakket
+Chưa có đơn nào.|Nog geen bestellingen.
+Yêu cầu hoàn|Terugbetaling aanvragen
+Đã giao chip|Chips geleverd
+Đang chờ thanh toán|Betaling in afwachting
+Đã hủy|Geannuleerd
+Thanh toán lỗi|Betaling mislukt
+Đã hoàn|Terugbetaald
+(thu # chip)|(# chips teruggenomen)
+Tài khoản này đang bị khóa mua.|Aankopen zijn geblokkeerd voor dit account.
+Bạn đã tự khóa mua vĩnh viễn.|Je hebt je aankopen permanent geblokkeerd.
+Bạn đang tự khóa mua đến|Je aankopen zijn geblokkeerd tot
+Bạn đang tự khóa mua.|Je aankopen zijn geblokkeerd.
+Đây là lần mua thêm trong ngày.|Dit is nog een aankoop vandaag.
+Bạn vẫn muốn mua?|Wil je toch kopen?
+Mô phỏng, không thu tiền.|Simulatie, er wordt geen geld afgeschreven.
+Bạn nhận # chip.|Je krijgt # chips.
+Chip không đổi ra tiền.|Chips zijn niet inwisselbaar voor geld.
+Khóa mua và không thể mở sớm.|Aankopen worden geblokkeerd en kunnen niet eerder worden vrijgegeven.
+Bạn chắc chứ?|Weet je het zeker?
+Đã giao chip vào ví (mô phỏng, không thu tiền).|Chips aan je wallet toegevoegd (simulatie, niets gerekend).
+Đơn đang chờ thanh toán giả lập, chưa cộng chip.|De bestelling wacht op de gesimuleerde betaling; nog geen chips.
+Đã hủy, không cộng chip.|Geannuleerd; geen chips toegevoegd.
+Thanh toán giả lập bị lỗi, không cộng chip.|De gesimuleerde betaling mislukte; geen chips toegevoegd.
+Đơn này đã xử lý rồi.|Deze bestelling is al verwerkt.
+Mức nâng sẽ chờ # giờ.|De verhoging wacht # uur.
+Đã lưu hạn mức.|Limieten opgeslagen.
+Đã khóa mua.|Aankopen geblokkeerd.
+Cửa hàng mô phỏng không nhận thông tin thanh toán hay dữ liệu lạ.|De gesimuleerde winkel neemt geen betaalgegevens of onbekende gegevens aan.
+Thiếu khóa chống gửi trùng.|Sleutel tegen dubbel verzenden ontbreekt.
+Khóa này đã dùng cho gói khác.|Deze sleutel is al voor een ander pakket gebruikt.
+Hãy xác nhận bạn từ # tuổi trước khi mua.|Bevestig vóór aankoop dat je # of ouder bent.
+Gói này đang tạm ngừng.|Dit pakket is nu niet beschikbaar.
+Gói này vượt hạn mức mua trong ngày của bạn.|Dit pakket gaat over je dagelijkse aankooplimiet.
+Gói này vượt hạn mức mua trong tháng của bạn.|Dit pakket gaat over je maandelijkse aankooplimiet.
+Đây là lần mua thêm trong ngày, cần xác nhận lại.|Nog een aankoop vandaag moet bevestigd worden.
+Hạn mức không vượt # USD một ngày và # USD một tháng.|Limieten mogen niet boven # USD per dag en # USD per maand.
+Chọn thời gian khóa.|Kies een blokkadeduur.
+Dữ liệu không hợp lệ|Ongeldige gegevens
+Không có đơn này.|Die bestelling bestaat niet.
+Ví đã quá lớn.|Je wallet is te groot.
+Ván của tôi: biên lai, tự kiểm, giới hạn chơi|Mijn rondes: bonnen, zelfcontrole, speellimieten
+Máy #|Bot #
+Máy # +#|Bot # +#
+Mẻ Lưới Đầy dùng pháo lưới hải quân|Vol Net gebruikt het marine-netkanon
+bắn bọc lưới chì|schiet loodnetcapsules
+kỹ năng Sonar|vaardigheden: Sonar
+Lưới vét|Sleepnet
+Đèn dụ|Loklamp
+Long Cung dùng long pháo hoàng kim|Drakenpaleis gebruikt het gouden drakenkanon
+bắn long châu và đinh ba|schiet drakenparels en drietanden
+kỹ năng Trấn Hải|vaardigheden: Zeezegel
+Lôi Long|Donderdraak
+Long Châu|Drakenparel
+Biển Băng dùng pháo băng hàn|IJszee gebruikt het vorstkanon
+bắn lao băng|schiet ijssperen
+kỹ năng Bão tuyết|vaardigheden: Sneeuwstorm
+Mưa băng|IJsregen
+Hố băng|IJsgat
+Sông Nước Miền Tây dùng súng lao sông nước|Westelijke Rivieren gebruikt de rivierharpoen
+bắn lao móc có dây|schiet harpoenen met lijn
+kỹ năng Nước ròng|vaardigheden: Eb
+Quăng chài|Werpnet
+Rải cám|Aas strooien
+Vực Sâu dùng pháo plasma vực thẳm|De Afgrond gebruikt het diepzee-plasmakanon
+bắn tia plasma|schiet plasmastralen
+kỹ năng Xung EMP|vaardigheden: EMP-puls
+Tia diệt|Dodenstraal
+Hố xoáy|Draaikolk
+Pháo lưới hải quân|Marine-netkanon
+Long pháo hoàng kim|Gouden drakenkanon
+Pháo băng hàn|Vorstkanon
+Súng lao sông nước|Rivierharpoen
+Pháo plasma vực thẳm|Diepzee-plasmakanon
+bắn bọc lưới chì.|schiet loodnetcapsules.
+Mỗi viên chỉ tính một con, hiệu ứng lan rộng chỉ là hình.|Elk schot telt voor één vis; effecten over een gebied zijn alleen beeld.
+Chạm hoặc giữ để bắn; phím mũi tên xoay súng, phím cách để bắn|Tik of houd vast om te schieten; pijltjes draaien het kanon, spatie vuurt
+Kéo dải lưới tới luồng cá rồi thả tay|Sleep de netstrook naar een school en laat los
+Sét đánh các cá hệ số cao nhất đang hiện.|Bliksem treft de waardevolste vissen op het scherm.
+Chạm màn để giáng sét|Tik op het scherm om te bliksemen
+Kéo vùng mưa băng tới đàn cá rồi thả tay|Sleep de ijsregen naar een school en laat los
+Kéo miệng chài tới đàn cá rồi thả tay|Sleep de netopening naar een school en laat los
+Kéo để ngắm tia từ nòng súng rồi thả tay|Sleep om de straal vanaf de loop te richten en laat los
+Vùng đánh chưa có cá, không tốn chip|Geen vissen in dat gebied; geen chips gebruikt
+một dải lưới quét ngang cả màn.|een netstrook veegt over het hele scherm.
+sét đánh các con hệ số cao nhất đang hiện.|bliksem treft de waardevolste vissen op het scherm.
+mưa lao băng trong một vòng tròn.|een regen van ijssperen in een cirkel.
+quăng chài chụp một vòng rộng.|een werpnet dekt een wijde cirkel.
+tia plasma xuyên thẳng từ nòng súng.|een plasmastraal boort recht vanaf de loop.
+thả đèn gọi thêm đàn cá và dụ cá tụ quanh đèn|laat een lamp zakken die meer vissen roept en om zich heen verzamelt
+hút cá đang bơi về một chỗ (trừ con rồng dài)|trekt zwemmende vissen naar één plek (behalve de lange draak)
+phá hố băng cho đàn cá ùa lên|breekt een ijsgat open zodat vissen opkomen
+rải cám gọi thêm đàn cá|strooit aas om meer vissen te roepen
+Bấm nút|Druk op de knop
+kéo tới chỗ muốn rồi thả tay.|sleep naar de plek en laat los.
+Bấm nút rồi chạm màn.|Druk op de knop en tik dan op het scherm.
+Mỗi con trúng tính là một viên cùng mức đạn|Elke geraakte vis telt als één schot met dezelfde inzet
+tối đa # con; số chip trừ hiện trên màn trước khi thả.|tot # vissen; de chipkosten zie je voor het loslaten.
+Hồi # giây.|# seconden afkoeltijd.
+cá đứng yên # giây|vissen bevriezen # seconden
+cá bơi chậm lại # giây|vissen zwemmen # seconden trager
+hồi # giây.|# seconden afkoeltijd.
+Kỹ năng không đổi tỉ lệ bắt|Vaardigheden veranderen de vangkans niet
+mỗi viên trúng cá luôn trả về lý thuyết #%.|de theoretische uitbetaling per treffer is altijd #%.
+mỗi viên trúng cá luôn trả về lý thuyết từ #% đến #% tùy loài.|de theoretische uitbetaling per treffer is altijd #% tot #% per soort.
+Tỉ lệ bắt mỗi viên trúng của từng loài ghi dưới tên loài ở trên; bắt được thì nhận mức đạn nhân hệ số.|De vangkans per treffer van elke soort staat onder de naam hierboven; een vangst betaalt het schot maal de vermenigvuldiger.
+Trả về lý thuyết trên mỗi viên trúng cá từ #% đến #% tùy loài|Theoretische uitbetaling per treffer is #% tot #% per soort
+Trả về lý thuyết trên mỗi viên trúng cá #%|Theoretische uitbetaling per treffer is #%
+không phụ thuộc người chơi hay các viên trước.|ongeacht de speler of eerdere schoten.
+# viên|# schoten
+bắn #|verschoten #
+bắt #%|vangst #%
+Thắng|Winst
+Bánh xe # ô|Rad met # vakken
+Đặt nhịp #|Inzet tel #
+Kết quả|Resultaat
+Các bước của ván|Verloop van de ronde
+Mỗi ván|Per ronde
+Mỗi thẻ|Per kaart
+giữ tối ưu|bij optimaal vasthouden
+GIỮ|HOUD
+Hệ số theo từng lần nổ liên tiếp|Vermenigvuldiger per opeenvolgende cascade
+sau đó giữ x#.|daarna blijft het x#.
+Mức Dễ|Niveau Makkelijk
+Mức Vừa|Niveau Gemiddeld
+Mức Khó|Niveau Moeilijk
+Mức Cực khó|Niveau Extreem
+mỗi tầng # ô|# vakken per verdieping
+# ô bẫy.|# valvakken.
+MINH HỌA|ILLUSTRATIE
+Cảnh dựng sẵn|Geënsceneerd
+không phải kết quả thật|geen echt resultaat
+Chưa lưu được|Nog niet opgeslagen
+Mất kết nối.|Verbinding verbroken.
+Nếu ván đã được tính|Als de ronde is geteld
+số chip sẽ tự cập nhật khi có mạng lại.|worden je chips bijgewerkt zodra je weer online bent.
+Xóa hẳn tài khoản này?|Dit account definitief verwijderen?
+Không lấy lại được.|Het kan niet worden teruggehaald.
+Còn ván đang dở|Er loopt nog een ronde
+chơi nốt đã.|maak die eerst af.
+Cửa hoặc mức đặt không hợp lệ.|Ongeldig vak of inzet.
+Nước đi không hợp lệ.|Ongeldige zet.
+Tỉ lệ trả vừa đổi.|Het uitbetalingspercentage is net gewijzigd.
+Đóng trò rồi mở lại để xem mức mới.|Sluit het spel en open het opnieuw om de nieuwe waarden te zien.
+Số chip sai|Verkeerd aantal chips
+Nổ hũ vừa đổi.|De jackpotinstellingen zijn net gewijzigd.
+đóng trò rồi mở lại.|sluit het spel en open het opnieuw.
+Đóng trò rồi mở lại.|Sluit het spel en open het opnieuw.
+Loạt đạn không hợp lệ.|Ongeldige salvo.
+Giá pháo vừa đổi.|De kanonprijs is net gewijzigd.
+Thiếu mã ván.|Ronde-ID ontbreekt.
+Trò này chưa chạy ở máy chủ.|Dit spel draait nog niet op de server.
+Mã trong hình đã hết hạn.|De afbeeldingscode is verlopen.
+Nhập mã mới nhé.|Voer de nieuwe code in.
+Mã trong hình chưa đúng.|De afbeeldingscode is onjuist.
+Số điện thoại chưa đúng.|Het telefoonnummer is ongeldig.
+Nhập số di động Việt Nam|Voer een Vietnamees mobiel nummer in
+ví dụ # # #.|bijvoorbeeld # # #.
+Mỗi người giữ tối đa # hợp đồng # cùng lúc.|Ieder mag hoogstens # contracten # tegelijk hebben.
+Không có gói này.|Dat pakket bestaat niet.
+Không tự giới thiệu chính mình được.|Je kunt jezelf niet uitnodigen.
+Không có bộ mã này.|Die codeset bestaat niet.
+Hạn mã không hợp lệ hoặc dài hơn hạn của bộ.|De vervaldatum is ongeldig of later dan die van de set.
+Bộ này chỉ còn # mã.|Deze set heeft nog maar # codes.
+Ngày bắt đầu phải trước ngày kết thúc.|De begindatum moet vóór de einddatum liggen.
+Chọn khoảng tối đa # năm.|Kies hoogstens # jaar.
+Ngày không hợp lệ.|Ongeldige datum.
+Bạn không được tạo mã trong bộ này.|Je mag in deze set geen codes maken.
+Bạn còn tạo được # mã trong bộ này.|Je kunt in deze set nog # codes maken.
+Bạn không có mã này.|Die code is niet van jou.
+Quản trị đã khóa mã này.|Een beheerder heeft deze code geblokkeerd.
+Không có mã này.|Die code bestaat niet.
+Số mã là số nguyên từ # đến #.|Het aantal codes moet een geheel getal van # tot # zijn.
+Không có bàn này|Die tafel bestaat niet
+Bạn đang mở quá nhiều bàn Live.|Je hebt te veel Live-tafels open.
+Bàn Live đang đầy|De Live-tafel is vol
+thử lại sau.|probeer het later opnieuw.
+Bạn vừa đổi tài khoản ở tab khác.|Je bent in een ander tabblad van account gewisseld.
+Số chip không hợp lệ.|Ongeldig aantal chips.
+Thiếu mã lệnh.|Opdracht-ID ontbreekt.
+Đóng bàn rồi mở lại|Sluit de tafel en open hem opnieuw
+hoặc đợi ván sau.|of wacht op de volgende ronde.
+Cửa hoặc số chip không hợp lệ.|Ongeldig vak of aantal chips.
+Đặt quá nhiều lần trong một ván.|Te vaak ingezet in één ronde.
+Mỗi ván đặt tối đa # chip.|De maximale inzet per ronde is # chips.
+Ví chỉ còn # chip.|Je wallet heeft maar # chips.
+Ví ở bàn đã quá lớn.|De tafelwallet is te groot.
+Khuyến mãi này không còn nữa|Deze actie is niet meer beschikbaar
+Máy chủ đang bận|De server is druk
+đợi vài giây rồi thử lại.|wacht een paar seconden en probeer opnieuw.
+Thử quá nhiều lần.|Te veel pogingen.
+Đợi # phút rồi thử lại.|Wacht # minuten en probeer opnieuw.
+Không có người chơi này|Die speler bestaat niet
+Không có quyền|Niet toegestaan
+Đại lý|Agenten
+Súng và đạn|Wapens en munitie
 `);
