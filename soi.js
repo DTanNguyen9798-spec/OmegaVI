@@ -106,7 +106,7 @@ const TU = {
 };
 
 // chinh: cac tro dang hay vua doi muc tra (quantri.js), bang he so goc o tren khong con dung nen bo qua cac phep so theo he so
-function soi(cu, moi, { bu = 0, now = Date.now(), chinh = new Set() } = {}) {
+function soi(cu, moi, { bu = 0, now = Date.now(), chinh = new Set(), giaiMax } = {}) { // giaiMax: o vong quay cao nhat (DEV chinh duoc)
   const ra = [], bao = (ma, nd, chip = 0) => ra.push({ ma, nd, chip: Number.isSafeInteger(Math.round(chip)) ? Math.round(chip) : 0 });
   try {
     const van = moi.played - cu.played;
@@ -119,7 +119,7 @@ function soi(cu, moi, { bu = 0, now = Date.now(), chinh = new Set() } = {}) {
     for (let k = 0; k <= L.length; k++) {
       const cuoi = L.slice(k);
       if (cuoi.length !== Math.min(C.length, 20 - k) || !bang(cuoi, C.slice(0, cuoi.length))) continue;
-      const l = soiVan(cu, moi, L.slice(0, k), { bu, now, chinh, du: k < 20 || van <= 20, van });
+      const l = soiVan(cu, moi, L.slice(0, k), { bu, now, chinh, du: k < 20 || van <= 20, van, giaiMax });
       if (!nhat || l.length < nhat.length) nhat = l;
       if (!l.length) break;
     }
@@ -128,7 +128,7 @@ function soi(cu, moi, { bu = 0, now = Date.now(), chinh = new Set() } = {}) {
   } catch { bao('hinh_dang', 'Ván đang dở có hình dạng lạ, không đọc được', (moi.chip || 0) - (cu.chip || 0)); }
   return ra;
 }
-function soiVan(cu, moi, them, { bu, now, du, van, chinh }) {
+function soiVan(cu, moi, them, { bu, now, du, van, chinh, giaiMax = 100 }) {
   const ra = [], nho = them.filter(([g]) => laLuoi(moi.live[g])).length; // van dat duoi 10 chip khong tang so van: chi ban ca co
   if (van >= 0 && van <= 20 && (them.length < van || them.length - van > nho)) ra.push(['so_van', `Số ván tăng ${van} nhưng lịch sử thêm ${them.length} dòng`]);
 
@@ -138,10 +138,10 @@ function soiVan(cu, moi, them, { bu, now, du, van, chinh }) {
   const tieu = cu.free + cu.paid - moi.free - moi.paid; // diem da tieu, chua ke diem trung vong quay
   const lech = moi.chip - cu.chip - tong(them.map(l => l[1])) - doCu + doMoi - bu - 10 * tieu;
   if (!Number.isFinite(lech)) throw new Error('hinh dang la');
-  if (du && (luot ? lech < 0 || lech > 1000 * luot || lech % 100 : lech)) ra.push([lech > 0 ? 'chip_thua' : 'chip_thieu', `Chip ${lech > 0 ? 'nhiều' : 'ít'} hơn sổ ${vi(Math.abs(lech))}: ví ${vi(cu.chip)} → ${vi(moi.chip)}, ${them.length} ván mới`, lech]);
+  if (du && (luot ? lech < 0 || lech > 10 * giaiMax * luot || lech % 100 : lech)) ra.push([lech > 0 ? 'chip_thua' : 'chip_thieu', `Chip ${lech > 0 ? 'nhiều' : 'ít'} hơn sổ ${vi(Math.abs(lech))}: ví ${vi(cu.chip)} → ${vi(moi.chip)}, ${them.length} ván mới`, lech]);
 
   // Tung van: khong thang qua muc cao nhat cua tro, khong dat qua so chip dang co
-  let co = cu.chip + doCu + Math.max(0, bu) + 10 * Math.max(0, tieu) + 1000 * luot;
+  let co = cu.chip + doCu + Math.max(0, bu) + 10 * Math.max(0, tieu) + 10 * giaiMax * luot;
   for (const [g, net] of [...them].reverse()) {
     const [cao, tran = Infinity, he] = chinh.has(g) ? [Infinity, LUAT[g]?.[1]] : LUAT[g] || [Infinity], dat = Math.min(co, tran);
     if (-net > dat) ra.push(['dat_qua', `${g}: thua ${vi(-net)} trong khi chỉ đặt được tối đa ${vi(dat)}`, net]);
@@ -183,7 +183,7 @@ function soiVan(cu, moi, them, { bu, now, du, van, chinh }) {
 // Nguoi choi that chi tang diem luc luu bang vong quay (cao nhat 100 diem moi luot); qua va diem danh do may chu cong.
 // paid, locked chi may chu duoc tang. Lech thi keo ve muc cao nhat hop le, luong choi binh thuong khong bao gio cham toi.
 // thay: lan cuoi may chu gap nguoi nay, de may mat mang nhieu ngay van giu du diem moi ngay mot luot
-function giu(cu, moi, { now = Date.now(), thay = now } = {}) {
+function giu(cu, moi, { now = Date.now(), thay = now, giaiMax = 100 } = {}) {
   const ra = [], keo = (k, max, ten) => { if (moi[k] > max) { ra.push({ ma: 'diem', nd: `${ten} gửi lên ${vi(moi[k])}, cao nhất hợp lệ ${vi(max)}: máy chủ giữ mức hợp lệ`, chip: 0 }); moi[k] = max; } };
   let ngayMoi = 0;
   if (moi.spun !== cu.spun) {
@@ -193,7 +193,7 @@ function giu(cu, moi, { now = Date.now(), thay = now } = {}) {
     else if (moi.spun >= ngay(now - DAY)) ngayMoi = 1 + Math.max(0, Math.floor((now - thay) / DAY));
   }
   keo('spins', cu.spins, 'Lượt quay');
-  keo('free', cu.free + 100 * (ngayMoi + cu.spins - moi.spins), 'Điểm');
+  keo('free', cu.free + giaiMax * (ngayMoi + cu.spins - moi.spins), 'Điểm');
   keo('paid', cu.paid, 'Điểm mua');
   if (moi.locked !== cu.locked) { ra.push({ ma: 'diem', nd: `Điểm khóa đổi từ ${vi(cu.locked)} thành ${vi(moi.locked)}: máy chủ giữ số cũ`, chip: 0 }); moi.locked = cu.locked; }
   return ra;

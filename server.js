@@ -222,7 +222,8 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
   const het = p => { if (!p.suat) return false; if (Date.now() - hetSk.luc > 5000) hetSk = { luc: Date.now(), ds: {} }; return hetSk.ds[p.id] ??= q('SELECT COUNT(*) n FROM claims WHERE promo = ?').get(p.id).n >= p.suat; };
   const publicCfg = () => {
     const c = cfg();
-    return { off: c.off, feat: c.feat || [], promos: c.promos.filter(p => live(p) && p.type !== 'code').map(p => het(p) ? { ...p, het: true } : p), ...qt.cong() };
+    const ra = { off: c.off, feat: c.feat || [], promos: c.promos.filter(p => live(p) && p.type !== 'code').map(p => het(p) ? { ...p, het: true } : p), ...qt.cong() };
+    return qt.phat.cong ? qt.phat.cong(ra) : ra; // DEV: muc phat do quan tri dat (phat-dev.js)
   };
 
   // --- phien ---
@@ -301,6 +302,7 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
     const w = mine(c);
     if (m.goal && (w.prog[m.tien] || 0) < m.goal) throw new Err(400, 'Bạn chưa chơi đủ số ván');
     if (!skDuDk(promo, { tao: new Date(p.created).toLocaleDateString('sv'), day: w.day, streak: w.streak })) throw new Err(400, 'Bạn chưa đủ điều kiện nhận');
+    qt.phat.sk?.(p.id, promo, m); // DEV: muc va tran phat (phat-dev.js)
     q('INSERT INTO claims VALUES(?, ?, ?, ?)').run(p.id, promo.id, slot, day());
     w.claims[m.ma] = day(); give(w, m.reward, m.amount); qt.nhanQua(p.id, promo, slot, m);
     return { ver: putW(p, w), km: promo.id, nhan: promo.gioihan ? q('SELECT COUNT(*) n FROM claims WHERE pid = ? AND promo = ?').get(p.id, promo.id).n : undefined, id: m.ma, day: day(), reward: m.reward, amount: m.amount };
@@ -350,7 +352,7 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
       const old = mine(c), w = cleanW(c.body.w);
       // Nhung muc may chu tu giu: diem danh va qua da nhan
       w.day = old.day; w.streak = old.streak; w.claims = old.claims;
-      const now = Date.now(), nghi = [...giu(old, w, { now, thay: c.player.seen }), ...soi(old, w, { now, bu: dev ? dev.bu(old, w) : 0, chinh: qt.daChinh() })];
+      const now = Date.now(), giaiMax = qt.phat.giaiToiDa?.(), nghi = [...giu(old, w, { now, thay: c.player.seen, giaiMax }), ...soi(old, w, { now, giaiMax, bu: dev ? dev.bu(old, w) : 0, chinh: qt.daChinh() })];
       if (nghi.length) ghiNghi(store, c.player.id, nghi); // chi ghi nhan: van luu nhu thuong
       countPlays(old.played, w); qt.luu(c.player, old, w);
       return { ver: putW(c.player, w) };
@@ -370,8 +372,8 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
     'POST /api/checkin': player(4096, c => {
       if (JSON.parse(c.player.w).day === day()) throw new Err(400, 'Hôm nay bạn đã điểm danh rồi');
       const w = mine(c);
-      w.streak = w.day === day(1) ? w.streak + 1 : 1; w.day = day(); give(w, 'point', DIEM_NGAY); qt.nguon(c.player.id, 'diemdanh', 'diem', DIEM_NGAY);
-      return { ver: putW(c.player, w), day: w.day, streak: w.streak, reward: 'point', amount: DIEM_NGAY };
+      w.streak = w.day === day(1) ? w.streak + 1 : 1; w.day = day(); const so = qt.phat.diemDanh?.(c.player.id, w.streak) ?? DIEM_NGAY; give(w, 'point', so); qt.nguon(c.player.id, 'diemdanh', 'diem', so);
+      return { ver: putW(c.player, w), day: w.day, streak: w.streak, reward: 'point', amount: so };
     }),
 
     'GET /api/admin/me': pub(0, c => ({ admin: adminOf(c)?.name ?? null, moiTruong: MOI })),
@@ -466,7 +468,7 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
   Object.assign(routes, qt.routes);
   if (dev) { Object.assign(routes, dev.routes({ store, pub, player, playerOf, mine, putW, countPlays, publicCfg, startSession, phatNoHu, lim, skTien, chot: qt.luu })); qt.noiDev(); }
   // Phan them (gioi thieu, hoa hong; dau tu mo phong): CHI ban DEV. LIVE khong co duong API, trang hay o nao cua no. Tung tep tu lo duong, tep tinh va html cua minh
-  const them = dev ? ['./gioithieu.js', './dautu.js', './baocao-dev.js'].map(m => require(m).gan({ store, Err, mine, putW, player, pub, admin, getPlayer, reason, lim, qt })) : [];
+  const them = dev ? ['./gioithieu.js', './dautu.js', './baocao-dev.js', './phat-dev.js'].map(m => require(m).gan({ store, Err, mine, putW, player, pub, admin, getPlayer, reason, lim, qt, cfg })) : [];
   for (const x of them) Object.assign(routes, x.routes);
 
   // --- HTTP ---
