@@ -58,6 +58,10 @@ Viết ngày 24/12/2026 cho người không phải lập trình viên. **Không 
 | Đổi mật khẩu, đăng xuất mọi máy | Không có | Có |
 | Sửa hoặc xóa dòng nhật ký thẳng trong cơ sở dữ liệu | Không biết | Phát hiện, chỉ đúng dòng |
 | Tự gắn dấu "dev" vào ván dở để qua mặt bộ soi LIVE | **Lọt** | Bị ghi nghi vấn |
+| Mã của đại lý đã bị khóa tài khoản (DEV) | **Vẫn đổi được** | Bị từ chối |
+| Tài khoản ảo dùng hai địa chỉ IPv6 cùng /64 để né kiểm "cùng mạng" (chưa khai thác được: DEV chỉ nghe ở máy này) | **Lọt** | Bị đánh dấu nghi |
+
+Đợt thử phần mới ngày 24/12: gửi song song (phiếu hỗ trợ, tạo mã, đổi mã), xem hay sửa phiếu và mã của người khác, gọi đường DEV trên LIVE: đều bị chặn.
 
 Thử lại bất cứ lúc nào: `node --test test/phongthu.test.js` và `node --test test/tep-live.test.js`.
 
@@ -78,7 +82,7 @@ Thử lại bất cứ lúc nào: `node --test test/phongthu.test.js` và `node 
 **Giới thiệu, đại lý, khuyến mãi**
 1. Trần chi 5% tiền cược cao hơn phần nhà cái giữ ở vài trò (Baccarat khoảng 1,06%). Hoa hồng phải tính trên phần thua thực, hoặc trần theo từng trò, và bỏ qua cược hai cửa đối nhau.
 2. Trang đại lý đang lấy người từ phiên (`test/khuyenmai.test.js`). Giữ nguyên cách này khi thêm chức năng mới.
-3. Băm địa chỉ mạng cần thêm khóa bí mật, không thì dò ngược được. IPv6 nên gộp như `mang()` trong `phongthu.js`.
+3. Đã làm (24/12): băm địa chỉ mạng có khóa bí mật, IPv6 gộp theo /64.
 4. Kiểm "cùng mạng" chỉ đúng khi đã bật `PROXY=1` sau proxy.
 
 **Bộ thử ăn gian:** phép tính đối chiếu của Xóc Đĩa có lúc báo nhầm lệch 1 chip khi đặt nhiều cửa với mức lẻ (gặp 1 lần trong 4 lần chạy). Ví dụ mức 372: hai cửa trả 706,8 và 2.827,2, cùng được làm tròn lên nên lệch 1 chip, còn phép đối chiếu cộng lại thành số nguyên 3.534 và đòi khớp tuyệt đối. Trò làm tròn đúng luật; cần sửa phép đối chiếu ở `dev/angian.js`.
@@ -109,4 +113,5 @@ Khi nghi bị xâm nhập: đăng xuất mọi quản trị ở mục Bảo vệ
 - DDoS lớn nếu không có Cloudflare.
 - Người có quyền trên máy chủ, hoặc máy của quản trị bị nhiễm mã độc.
 - Lệnh lớn của Chủ không cần người thứ hai duyệt.
+- DEV: mức sảnh quản trị đặt cho bài (tiến lên, phỏm, poker...) chỉ áp ở giao diện; gọi thẳng `/api/choi` vẫn đặt được mức ngoài sảnh (trong khoảng 10 đến 10 triệu) và không bị ghi nghi vấn. Bắn cá thì máy chủ có chặn.
 - Cảnh báo ra điện thoại chỉ có khi tự khai webhook; máy chủ sập thì không báo. Sao lưu chưa tự chép sang máy khác.
