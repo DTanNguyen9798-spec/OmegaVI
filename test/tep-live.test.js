@@ -1,7 +1,9 @@
 // LIVE theo DANH SACH CHO PHEP: thua mot tep, mot duong API hay mot tep trong goi la bao loi
 const test = require('node:test'), assert = require('node:assert'), fs = require('node:fs'), os = require('node:os'), path = require('node:path'), net = require('node:net');
 const { spawn, spawnSync } = require('node:child_process'), { create } = require('../server.js'), { TRANG, G, MAYCHU } = require('../tep-live.js'), { dongGoi } = require('../dong-goi.js');
-const ROOT = path.join(__dirname, '..'), tam = t => { const d = fs.mkdtempSync(path.join(os.tmpdir(), 'tl-')); t.after(() => fs.rmSync(d, { recursive: true, force: true })); return d; };
+// Windows: tep co so du lieu vua dong co the con bi giu mot luc. Chi bo qua dung ba ma loi nay va chi o buoc don thu muc tam
+const donTam = d => { try { fs.rmSync(d, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 }); } catch (e) { if (!['EPERM', 'EBUSY', 'ENOTEMPTY'].includes(e.code)) throw e; } };
+const ROOT = path.join(__dirname, '..'), tam = t => { const d = fs.mkdtempSync(path.join(os.tmpdir(), 'tl-')); t.after(() => donTam(d)); return d; };
 
 // Duong API da duyet cho LIVE. Them duong moi: hoi "nguoi choi that co can khong", roi them vao day
 const DUONG = `GET /api/state|GET /api/nohu|POST /api/register|POST /api/login|POST /api/logout|PUT /api/save|POST /api/claim|POST /api/code|POST /api/checkin|POST /api/matkhau|POST /api/xoataikhoan|POST /api/thoathet
@@ -33,6 +35,7 @@ test('gói LIVE: đúng danh sách, không có mã DEV, tự chạy được; kh
   const p = spawn(process.execPath, ['server.js'], { cwd: ra, env: { ...process.env, PORT: String(cong), HOST: '', OMEGAVI_DATA: tam(t) } }); let loi = ''; p.stderr.on('data', d => loi += d); t.after(() => p.kill());
   let s; for (let i = 0; i < 100 && !s; i++) { await new Promise(r => setTimeout(r, 200)); s = await fetch(`http://127.0.0.1:${cong}/api/state`).then(r => r.json(), () => null); }
   assert.equal(s?.moiTruong, 'LIVE', loi); for (const u of ['/', '/admin.html', '/g/net.js', '/api/live']) assert.equal((await fetch(`http://127.0.0.1:${cong}${u}`)).status, 200, u); for (const u of ['/dev', '/api/dev/trang', '/server.js', '/kiem-tra.txt']) assert.equal((await fetch(`http://127.0.0.1:${cong}${u}`)).status, 404, u);
+  p.kill(); await new Promise(r => p.exitCode === null && p.signalCode === null ? p.once('exit', r) : r()); await new Promise(r => setTimeout(r, 300)); // Windows khong xoa duoc thu muc khi may chu con chay trong do
   dongGoi(ra); // ghi de goi cu thi duoc
   const khac = tam(t); fs.writeFileSync(path.join(khac, 'quan-trong.txt'), 'x'); assert.throws(() => dongGoi(khac), /đang có thứ khác/); assert.ok(fs.existsSync(path.join(khac, 'quan-trong.txt')));
   fs.mkdirSync(path.join(ra, 'data')); assert.equal(spawnSync(process.execPath, [path.join(ROOT, 'dong-goi.js'), ra]).status, 1, 'không xóa thư mục đang có dữ liệu');

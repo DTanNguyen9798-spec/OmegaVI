@@ -1,10 +1,12 @@
 // Ví khóa ở máy chủ (vi.js) và sổ cái (socai.js): chỉ ở DEV. Hai đường docs/danh-gia-he-thong.md đã thử được phải bị chặn.
 const test = require('node:test'), assert = require('node:assert'), fs = require('node:fs'), os = require('node:os'), path = require('node:path'), crypto = require('node:crypto'), { DatabaseSync } = require('node:sqlite'), { spawnSync } = require('node:child_process');
 const { create, setAdmin, blank } = require('../server.js'), { taoDev } = require('../dev.js'), VI = require('../vi.js'), ROOT = path.join(__dirname, '..'), doc = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
+// Windows: tep co so du lieu vua dong co the con bi giu mot luc. Chi bo qua dung ba ma loi nay va chi o buoc don thu muc tam
+const donTam = d => { try { fs.rmSync(d, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 }); } catch (e) { if (!['EPERM', 'EBUSY', 'ENOTEMPTY'].includes(e.code)) throw e; } };
 const MK = 'mat-khau-thu-1', ngay = () => new Date().toLocaleDateString('sv');
 async function mo(t, { dev = true, dir = fs.mkdtempSync(path.join(os.tmpdir(), 'vi-')) } = {}) {
   const app = (dev ? taoDev : create)({ dir, limits: { register: 1e5 } }); await new Promise(r => app.server.listen(0, '127.0.0.1', r)); let dong = false;
-  const tat = async () => { if (!dong) { dong = true; await app.close(); } }; t.after(async () => { await tat(); fs.rmSync(dir, { recursive: true, force: true }); });
+  const tat = async () => { if (!dong) { dong = true; await app.close(); } }; t.after(async () => { await tat(); donTam(dir); });
   const o = `http://127.0.0.1:${app.server.address().port}`;
   const khach = () => { let ck = ''; return async (m, p, b) => { const r = await fetch(`${o}/${p}`, { method: m, headers: { cookie: ck, origin: o, 'content-type': 'application/json' }, body: m === 'GET' ? undefined : JSON.stringify(b ?? {}) }); const s = r.headers.getSetCookie().map(x => x.split(';')[0]); if (s.length) ck = s.join('; '); const chu = await r.text(); let j; try { j = JSON.parse(chu); } catch {} return { status: r.status, j, chu }; }; };
   const vi = id => JSON.parse(app.q('SELECT w FROM players WHERE id = ?').get(id).w), ver = id => app.q('SELECT ver FROM players WHERE id = ?').get(id).ver;
