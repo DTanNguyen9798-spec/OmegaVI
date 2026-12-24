@@ -1785,4 +1785,129 @@ Sáu con đua, chọn con về nhất; đặt được nhiều con.|Seis animais
 Hệ số là số chip nhận lại khi con đó về nhất, gồm cả tiền đặt.|O multiplicador é o que você recebe se esse animal vencer, incluindo a aposta.
 Thứ hạng được chốt lúc bấm Đua, đường đua chỉ diễn lại.|A ordem é definida ao tocar Correr; a pista apenas a reproduz.
 Tổng trả về lý thuyết từ #% đến #% tùy con.|O retorno total teórico vai de #% a #% conforme o animal.
+Nạp, rút, VIP (giả lập)|Depósito, saque, VIP (simulado)
+Nạp, rút và VIP|Depósito, saque e VIP
+GIẢ LẬP, KHÔNG CÓ TIỀN THẬT.|SIMULADO, SEM DINHEIRO REAL.
+Đừng chuyển tiền thật, đừng nhập số tài khoản hay mã thẻ thật.|Não envie dinheiro real nem digite números de conta ou códigos de cartão reais.
+Rút cũng là giả lập: không có tiền nào được chuyển.|Os saques também são simulados: nenhum dinheiro é enviado.
+Tiếp tục|Continuar
+Nạp|Depositar
+Rút|Sacar
+Hạng VIP|Nível VIP
+Ngân hàng giả lập|Banco simulado
+Thẻ cào giả lập|Raspadinha de recarga simulada
+Chưa có hạng|Sem nível ainda
+Kim cương|Diamante
+Ngân hàng|Banco
+Số tài khoản giả|Número de conta falso
+Nội dung chuyển khoản|Descrição da transferência
+Chép|Copiar
+Đã chép.|Copiado.
+Đã bôi đen, hãy tự chép.|Selecionado; copie você mesmo.
+Ghi đúng nội dung, không thêm chữ nào khác.|Escreva exatamente esta descrição, sem mais nada.
+Bỏ dấu thì tên của bạn trùng với tên khác. Hãy chép đúng cả dấu. Nội dung không dấu sẽ được xem tay.|Sem acentos, seu nome fica igual a outro. Copie exatamente, com os acentos. Descrições sem acentos são conferidas à mão.
+Chưa có tài khoản nhận nào đang bật.|Nenhuma conta de recebimento está ativa.
+# USD|# USD
+Mỗi lần từ # đến # USD giả lập|Cada vez de # a # USD simulados
+Mở app ngân hàng giả lập|Abrir o banco simulado
+Mã thẻ cào giả lập|Código do cartão de recarga simulado
+Mã do quản trị bản DEV tạo, dùng một lần.|Os códigos são criados pelo administrador DEV e valem uma só vez.
+Đừng nhập mã thẻ thật.|Não digite códigos de cartão reais.
+Nạp thẻ giả lập|Resgatar cartão simulado
+Tính chung với cửa hàng chip.|Somado junto com a loja de fichas.
+Đặt hạn mức hoặc tự khóa mua|Definir limites ou bloquear compras
+Cần giúp về giao dịch|Ajuda com uma transação
+Giao dịch nạp|Depósitos
+Chưa có giao dịch nào.|Ainda não há transações.
+Tài khoản nhận giả|Conta de recebimento falsa
+Số chip muốn rút|Fichas a sacar
+Rút ít nhất # chip.|Saque pelo menos # fichas.
+Hôm nay đã rút # / # chip|Sacado hoje: # / # fichas
+Chip được giữ lại ngay khi gửi lệnh.|As fichas ficam retidas assim que o pedido é enviado.
+Bạn hủy được khi lệnh chưa duyệt.|Você pode cancelar antes da aprovação.
+Gửi lệnh rút giả lập|Enviar saque simulado
+Lệnh rút|Saques
+Chưa có lệnh rút nào.|Ainda não há saques.
+Hủy lệnh|Cancelar pedido
+Rút giả lập, không có tiền nào được chuyển.|Saque simulado, nenhum dinheiro é enviado.
+Giữ lại # chip.|# fichas serão retidas.
+Đã gửi lệnh rút, chip đang được giữ.|Saque enviado; as fichas estão retidas.
+Đã hủy, chip đã về ví.|Cancelado; as fichas voltaram à carteira.
+Tổng nạp giả lập|Total de depósitos simulados
+Bạn đã có nhân viên phụ trách riêng.|Você tem um gerente exclusivo.
+Vào bàn riêng Rồng Hổ|Entrar na mesa privada Dragão Tigre
+Từ # USD giả lập|A partir de # USD simulados
+Huy hiệu|Emblema
+Hỗ trợ ưu tiên|Suporte prioritário
+Bàn riêng|Mesa privada
+Nhân viên phụ trách|Gerente de conta
+Hạng không đổi tỉ lệ trả, không tặng chip và không nới hạn mức.|Os níveis não mudam os pagamentos, não dão fichas nem aumentam limites.
+Mọi hạng đều tự đặt được hạn mức nạp và tự khóa.|Todos os níveis podem definir limites de depósito e se autobloquear.
+Thẻ này bạn đã nạp rồi.|Você já resgatou este cartão.
+Đã cộng chip vào ví (giả lập).|Fichas adicionadas à carteira (simulado).
+Đã nhận thẻ, đang chờ cộng chip.|Cartão recebido; fichas pendentes.
+Chờ cộng chip|Aguardando fichas
+Cần xem tay|Precisa de revisão manual
+Đã cộng chip|Fichas adicionadas
+Từ chối|Recusado
+Chờ duyệt, đang giữ chip|Aguardando aprovação, fichas retidas
+Đã duyệt (giả lập)|Aprovado (simulado)
+Từ chối, đã trả chip|Recusado, fichas devolvidas
+Đã hủy, đã trả chip|Cancelado, fichas devolvidas
+Thiếu nội dung chuyển khoản.|Falta a descrição da transferência.
+Không có tài khoản nào khớp nội dung.|Nenhuma conta corresponde à descrição.
+Nội dung khớp nhiều tài khoản.|A descrição corresponde a várias contas.
+Tài khoản nhận đang tắt.|A conta de recebimento está desativada.
+Số tiền ngoài mức cho phép một lần.|O valor está fora da faixa permitida por depósito.
+Tài khoản người chơi đang bị khóa.|A conta do jogador está bloqueada.
+Người chơi chưa xác nhận từ # tuổi.|O jogador não confirmou ter # anos ou mais.
+Người chơi đang tự khóa mua.|O jogador bloqueou as próprias compras.
+Bạn đã tự khóa đặt cược tới #:#:# #/#/#.|Você bloqueou suas apostas até #:#:# de #/#/#.
+Vượt giới hạn mỗi ván bạn đã đặt: # chip.|Acima do seu limite por rodada: # fichas.
+Vượt giới hạn cược trong ngày bạn đã đặt: # chip, hôm nay đã cược #.|Acima do seu limite diário de apostas: # fichas; apostado hoje: #.
+Bạn đã chơi đủ # phút bạn đặt cho hôm nay.|Você já jogou os # minutos definidos para hoje.
+Số chip mua trong ngày đã lớn, đơn chờ nhân viên giao.|As fichas compradas hoje são muitas; a equipe precisa entregar este pedido.
+Số chip nạp trong ngày đã lớn, cần người xem tay.|As fichas recarregadas hoje são muitas; é preciso revisão manual.
+Người chơi đang tự khóa đặt cược.|O jogador bloqueou as próprias apostas.
+Bạn đang tự khóa đặt cược nên không mua được.|Você bloqueou suas apostas, por isso não pode comprar.
+Bạn đang tự khóa đặt cược nên không nạp được. Rút vẫn được.|Você bloqueou suas apostas, por isso não pode recarregar. Ainda pode sacar.
+Vượt hạn mức trong ngày của người chơi.|Acima do limite diário do jogador.
+Vượt hạn mức trong tháng của người chơi.|Acima do limite mensal do jogador.
+Trang này chỉ tạo giao dịch thử trong bản DEV, không nối với ngân hàng nào.|Esta página só cria transações de teste na versão DEV e não se conecta a nenhum banco.
+Tài khoản nhận|Conta de recebimento
+Số tiền (USD giả lập)|Valor (USD simulados)
+Chuyển|Enviar
+Sao kê giả lập|Extrato simulado
+Đã chuyển|Enviado
+Nhận từ lệnh rút|Recebido de um saque
+Đã chuyển (giả lập).|Enviado (simulado).
+Trang giả lập không nhận thông tin thanh toán hay dữ liệu lạ.|As páginas simuladas não aceitam dados de pagamento nem dados desconhecidos.
+Số tiền từ # đến # USD giả lập.|O valor deve ser de # a # USD simulados.
+Nội dung tối đa # ký tự.|A descrição tem no máximo # caracteres.
+Khóa này đã dùng cho lệnh khác, không áp dụng.|Esta chave já foi usada em outro pedido; nada foi aplicado.
+Chỉ nhận mã thẻ cào giả lập có tiền tố GIA-.|Só são aceitos códigos de cartão simulados que começam com GIA-.
+Mã thẻ giả lập không đúng hoặc đã dùng.|O código do cartão simulado está errado ou já foi usado.
+Chọn tài khoản nhận giả.|Escolha uma conta de recebimento falsa.
+Hãy xác nhận bạn từ # tuổi trước.|Confirme primeiro que você tem # anos ou mais.
+Không có lệnh rút này.|Este saque não existe.
+Không có giao dịch này.|Esta transação não existe.
+Không có tài khoản nhận này.|Esta conta de recebimento não existe.
+Lệnh rút này đã xử lý rồi.|Este saque já foi processado.
+Mỗi ngày rút tối đa # chip.|Você pode sacar no máximo # fichas por dia.
+Bàn riêng Rồng Hổ|Mesa privada Dragão Tigre
+Cùng luật, cùng tỉ lệ trả và cùng cách rút kết quả với bàn Rồng Hổ chung.|Mesmas regras, mesmos pagamentos e mesmo sorteio da mesa pública Dragão Tigre.
+Bàn riêng mở từ hạng Vàng.|A mesa privada abre a partir do nível Ouro.
+Bàn Rồng Hổ chung có cùng luật và tỉ lệ trả.|A mesa pública Dragão Tigre tem as mesmas regras e pagamentos.
+Mở kết quả|Revelando o resultado
+Xóa cược|Limpar apostas
+Số chip mang vào bàn|Fichas para levar à mesa
+Mang chip vào|Levar fichas
+Đã mang chip vào bàn.|Fichas na mesa.
+Đã mang chip về ví.|As fichas voltaram à carteira.
+‹ Nạp, rút và VIP|‹ Depósito, saque e VIP
+Khi rút, # chip đổi # USD giả lập.|No saque, # fichas equivalem a # USD simulados.
+(đã ẩn)|(oculto)
+Số tiền quá nhỏ, chưa đổi được chip nào.|Valor pequeno demais para obter uma única ficha.
+Nội dung có dãy số dài giống số tài khoản hay số điện thoại. Hãy xóa dãy số đó, chỉ ghi tên tài khoản.|A descrição tem um número longo que parece conta ou telefone. Apague-o e escreva só o nome da conta.
+Tài khoản còn lệnh rút giả lập đang chờ. Hủy lệnh đó trong trang Nạp, rút và VIP rồi xóa.|Esta conta ainda tem um saque simulado pendente. Cancele-o na página Depósito, saque e VIP e depois exclua.
 `);

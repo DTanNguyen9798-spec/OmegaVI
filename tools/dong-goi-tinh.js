@@ -63,7 +63,7 @@ function dongGoi(ra) {
   for (const f of [...dev, ...may, 'may-gia', 'choi', 'bc-gialap']) chep(`dev/${f}.js`);
   ghi('dev/luat-goi.js', luatGoi());
 
-  trang = sua(trang, '<script src=', anh + '<script src=');
+  trang = sua(trang, '<script src="g/en.js">', anh + '<script src="g/en.js">');
   trang = trang.replace(/<title>[^<]*<\/title>/, '<title>OmegaVI Dev</title>');
   trang = sua(trang, '</body>', [...dev.map(f => `dev/${f}.js`), 'dev/luat-goi.js', 'dev/may-gia.js', 'dev/choi.js', ...may.map(f => `dev/${f}.js`)].map(the).join('') + '</body>');
   ghi('index.html', trang);

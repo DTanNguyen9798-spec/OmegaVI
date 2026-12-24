@@ -65,6 +65,12 @@ test('đổi cả mạng lẫn trình duyệt: hai cửa đối nhau vẫn lộ,
   assert.equal(m.cua(await m.vu(q), x, y)?.muc, 'cao');
 });
 
+test('bàn VIP: hai cửa đối nhau cũng lộ như bàn Rồng Hổ thường', async t => {
+  const m = await mo(t), a = await m.nguoi('vip_a'), b = await m.nguoi('vip_b'), q = await m.quan();
+  for (let i = 0; i < 20; i++) m.van('longho-vip', [a, { d: 100 }], [b, { t: 100 }]);
+  assert.equal(m.cua(await m.vu(q), a, b)?.muc, 'cao');
+});
+
 test('cày quà: nhiều người được giới thiệu chỉ nhận quà mà không chơi', async t => {
   const m = await mo(t), a = await m.nguoi('dau_nau'), q = await m.quan(), ds = [];
   for (let i = 0; i < 3; i++) { const p = await m.nguoi('clone_' + i, a.ma); ds.push(p); m.app.q("INSERT INTO sk_nhan(at, pid, promo, slot, reward, amount) VALUES(?, ?, 'qua', '', 'chip', 100)").run(Date.now(), p.id); }

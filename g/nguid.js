@@ -1785,4 +1785,129 @@ Sáu con đua, chọn con về nhất; đặt được nhiều con.|Enam satwa b
 Hệ số là số chip nhận lại khi con đó về nhất, gồm cả tiền đặt.|Pengali adalah chip yang kembali bila satwa itu menang, termasuk taruhan.
 Thứ hạng được chốt lúc bấm Đua, đường đua chỉ diễn lại.|Urutan finis ditetapkan saat mengetuk Balap; lintasan hanya memutar ulang.
 Tổng trả về lý thuyết từ #% đến #% tùy con.|Total pengembalian teoretis #% sampai #% tergantung satwa.
+Nạp, rút, VIP (giả lập)|Setor, tarik, VIP (simulasi)
+Nạp, rút và VIP|Setor, tarik, dan VIP
+GIẢ LẬP, KHÔNG CÓ TIỀN THẬT.|SIMULASI, TANPA UANG ASLI.
+Đừng chuyển tiền thật, đừng nhập số tài khoản hay mã thẻ thật.|Jangan kirim uang asli atau memasukkan nomor rekening atau kode kartu asli.
+Rút cũng là giả lập: không có tiền nào được chuyển.|Penarikan juga simulasi: tidak ada uang yang dikirim.
+Tiếp tục|Lanjutkan
+Nạp|Setor
+Rút|Tarik
+Hạng VIP|Tingkat VIP
+Ngân hàng giả lập|Bank simulasi
+Thẻ cào giả lập|Kartu gosok simulasi
+Chưa có hạng|Belum ada tingkat
+Kim cương|Berlian
+Ngân hàng|Bank
+Số tài khoản giả|Nomor rekening palsu
+Nội dung chuyển khoản|Berita transfer
+Chép|Salin
+Đã chép.|Tersalin.
+Đã bôi đen, hãy tự chép.|Sudah disorot; salin sendiri.
+Ghi đúng nội dung, không thêm chữ nào khác.|Gunakan berita ini persis, tanpa tambahan apa pun.
+Bỏ dấu thì tên của bạn trùng với tên khác. Hãy chép đúng cả dấu. Nội dung không dấu sẽ được xem tay.|Tanpa tanda aksen, namamu sama dengan nama lain. Salin persis beserta aksennya. Berita tanpa aksen diperiksa manual.
+Chưa có tài khoản nhận nào đang bật.|Tidak ada rekening penerima yang aktif.
+# USD|# USD
+Mỗi lần từ # đến # USD giả lập|Sekali transaksi dari # sampai # USD simulasi
+Mở app ngân hàng giả lập|Buka aplikasi bank simulasi
+Mã thẻ cào giả lập|Kode kartu gosok simulasi
+Mã do quản trị bản DEV tạo, dùng một lần.|Kode dibuat admin versi DEV dan hanya sekali pakai.
+Đừng nhập mã thẻ thật.|Jangan masukkan kode kartu asli.
+Nạp thẻ giả lập|Tukarkan kartu simulasi
+Tính chung với cửa hàng chip.|Dihitung bersama toko chip.
+Đặt hạn mức hoặc tự khóa mua|Atur batas atau kunci pembelian
+Cần giúp về giao dịch|Bantuan soal transaksi
+Giao dịch nạp|Setoran
+Chưa có giao dịch nào.|Belum ada transaksi.
+Tài khoản nhận giả|Rekening penerima palsu
+Số chip muốn rút|Chip yang ditarik
+Rút ít nhất # chip.|Tarik minimal # chip.
+Hôm nay đã rút # / # chip|Ditarik hari ini: # / # chip
+Chip được giữ lại ngay khi gửi lệnh.|Chip langsung ditahan saat permintaan dikirim.
+Bạn hủy được khi lệnh chưa duyệt.|Bisa dibatalkan selama belum disetujui.
+Gửi lệnh rút giả lập|Kirim penarikan simulasi
+Lệnh rút|Permintaan tarik
+Chưa có lệnh rút nào.|Belum ada permintaan tarik.
+Hủy lệnh|Batalkan permintaan
+Rút giả lập, không có tiền nào được chuyển.|Penarikan simulasi, tidak ada uang yang dikirim.
+Giữ lại # chip.|# chip akan ditahan.
+Đã gửi lệnh rút, chip đang được giữ.|Permintaan tarik terkirim; chip sedang ditahan.
+Đã hủy, chip đã về ví.|Dibatalkan; chip sudah kembali ke dompet.
+Tổng nạp giả lập|Total setoran simulasi
+Bạn đã có nhân viên phụ trách riêng.|Kamu punya manajer akun pribadi.
+Vào bàn riêng Rồng Hổ|Masuk meja privat Naga Harimau
+Từ # USD giả lập|Mulai # USD simulasi
+Huy hiệu|Lencana
+Hỗ trợ ưu tiên|Dukungan prioritas
+Bàn riêng|Meja privat
+Nhân viên phụ trách|Manajer akun
+Hạng không đổi tỉ lệ trả, không tặng chip và không nới hạn mức.|Tingkat tidak mengubah rasio bayar, tidak memberi chip, dan tidak menaikkan batas.
+Mọi hạng đều tự đặt được hạn mức nạp và tự khóa.|Semua tingkat bisa mengatur batas setor dan mengunci diri.
+Thẻ này bạn đã nạp rồi.|Kartu ini sudah kamu tukarkan.
+Đã cộng chip vào ví (giả lập).|Chip masuk ke dompet (simulasi).
+Đã nhận thẻ, đang chờ cộng chip.|Kartu diterima; chip menunggu ditambahkan.
+Chờ cộng chip|Menunggu chip
+Cần xem tay|Perlu diperiksa manual
+Đã cộng chip|Chip ditambahkan
+Từ chối|Ditolak
+Chờ duyệt, đang giữ chip|Menunggu persetujuan, chip ditahan
+Đã duyệt (giả lập)|Disetujui (simulasi)
+Từ chối, đã trả chip|Ditolak, chip dikembalikan
+Đã hủy, đã trả chip|Dibatalkan, chip dikembalikan
+Thiếu nội dung chuyển khoản.|Berita transfer belum diisi.
+Không có tài khoản nào khớp nội dung.|Tidak ada akun yang cocok dengan berita.
+Nội dung khớp nhiều tài khoản.|Berita cocok dengan beberapa akun.
+Tài khoản nhận đang tắt.|Rekening penerima nonaktif.
+Số tiền ngoài mức cho phép một lần.|Jumlah di luar rentang yang diizinkan per setoran.
+Tài khoản người chơi đang bị khóa.|Akun pemain sedang dikunci.
+Người chơi chưa xác nhận từ # tuổi.|Pemain belum mengonfirmasi berusia # tahun ke atas.
+Người chơi đang tự khóa mua.|Pemain mengunci sendiri pembeliannya.
+Bạn đã tự khóa đặt cược tới #:#:# #/#/#.|Kamu mengunci sendiri taruhanmu sampai #:#:# #/#/#.
+Vượt giới hạn mỗi ván bạn đã đặt: # chip.|Melebihi batas per ronde yang kamu atur: # chip.
+Vượt giới hạn cược trong ngày bạn đã đặt: # chip, hôm nay đã cược #.|Melebihi batas taruhan harian yang kamu atur: # chip; sudah dipasang hari ini: #.
+Bạn đã chơi đủ # phút bạn đặt cho hôm nay.|Kamu sudah bermain # menit sesuai batasmu hari ini.
+Số chip mua trong ngày đã lớn, đơn chờ nhân viên giao.|Pembelian chip hari ini sudah besar; staf harus mengirim pesanan ini.
+Số chip nạp trong ngày đã lớn, cần người xem tay.|Setoran chip hari ini sudah besar; staf harus memeriksanya.
+Người chơi đang tự khóa đặt cược.|Pemain mengunci sendiri taruhannya.
+Bạn đang tự khóa đặt cược nên không mua được.|Taruhanmu sedang kamu kunci, jadi tidak bisa membeli.
+Bạn đang tự khóa đặt cược nên không nạp được. Rút vẫn được.|Taruhanmu sedang kamu kunci, jadi tidak bisa setor. Tarik tetap bisa.
+Vượt hạn mức trong ngày của người chơi.|Melebihi batas harian pemain.
+Vượt hạn mức trong tháng của người chơi.|Melebihi batas bulanan pemain.
+Trang này chỉ tạo giao dịch thử trong bản DEV, không nối với ngân hàng nào.|Halaman ini hanya membuat transaksi uji di versi DEV dan tidak terhubung ke bank mana pun.
+Tài khoản nhận|Rekening penerima
+Số tiền (USD giả lập)|Jumlah (USD simulasi)
+Chuyển|Kirim
+Sao kê giả lập|Mutasi rekening simulasi
+Đã chuyển|Terkirim
+Nhận từ lệnh rút|Diterima dari penarikan
+Đã chuyển (giả lập).|Terkirim (simulasi).
+Trang giả lập không nhận thông tin thanh toán hay dữ liệu lạ.|Halaman simulasi tidak menerima info pembayaran atau data asing.
+Số tiền từ # đến # USD giả lập.|Jumlah dari # sampai # USD simulasi.
+Nội dung tối đa # ký tự.|Berita maksimal # karakter.
+Khóa này đã dùng cho lệnh khác, không áp dụng.|Kunci ini sudah dipakai untuk permintaan lain; tidak ada yang diterapkan.
+Chỉ nhận mã thẻ cào giả lập có tiền tố GIA-.|Hanya kode kartu simulasi berawalan GIA- yang diterima.
+Mã thẻ giả lập không đúng hoặc đã dùng.|Kode kartu simulasi salah atau sudah dipakai.
+Chọn tài khoản nhận giả.|Pilih rekening penerima palsu.
+Hãy xác nhận bạn từ # tuổi trước.|Konfirmasi dulu bahwa usiamu # tahun ke atas.
+Không có lệnh rút này.|Permintaan tarik ini tidak ada.
+Không có giao dịch này.|Transaksi ini tidak ada.
+Không có tài khoản nhận này.|Rekening penerima ini tidak ada.
+Lệnh rút này đã xử lý rồi.|Permintaan tarik ini sudah diproses.
+Mỗi ngày rút tối đa # chip.|Penarikan maksimal # chip per hari.
+Bàn riêng Rồng Hổ|Meja privat Naga Harimau
+Cùng luật, cùng tỉ lệ trả và cùng cách rút kết quả với bàn Rồng Hổ chung.|Aturan, rasio bayar, dan cara undian sama dengan meja umum Naga Harimau.
+Bàn riêng mở từ hạng Vàng.|Meja privat terbuka mulai tingkat Emas.
+Bàn Rồng Hổ chung có cùng luật và tỉ lệ trả.|Meja umum Naga Harimau punya aturan dan rasio bayar yang sama.
+Mở kết quả|Membuka hasil
+Xóa cược|Hapus taruhan
+Số chip mang vào bàn|Chip yang dibawa ke meja
+Mang chip vào|Bawa chip
+Đã mang chip vào bàn.|Chip sudah di meja.
+Đã mang chip về ví.|Chip sudah kembali ke dompet.
+‹ Nạp, rút và VIP|‹ Setor, tarik, dan VIP
+Khi rút, # chip đổi # USD giả lập.|Saat menarik, # chip setara # USD simulasi.
+(đã ẩn)|(disembunyikan)
+Số tiền quá nhỏ, chưa đổi được chip nào.|Jumlah terlalu kecil, belum cukup untuk satu chip.
+Nội dung có dãy số dài giống số tài khoản hay số điện thoại. Hãy xóa dãy số đó, chỉ ghi tên tài khoản.|Teks berisi deretan angka panjang mirip nomor rekening atau telepon. Hapus dan tulis nama akun saja.
+Tài khoản còn lệnh rút giả lập đang chờ. Hủy lệnh đó trong trang Nạp, rút và VIP rồi xóa.|Akun ini masih punya penarikan simulasi tertunda. Batalkan di halaman Setor, tarik, dan VIP, lalu hapus.
 `);

@@ -2,7 +2,7 @@
 const $ = id => document.getElementById(id);
 const num = n => (n || 0).toLocaleString('vi-VN');
 const when = t => new Date(t).toLocaleString('vi-VN', { dateStyle: 'short', timeStyle: 'short' });
-const gameName = id => GAMES.find(g => g.id === id)?.name ?? id;
+const gameName = id => GAMES.find(g => g.id === id)?.name ?? window.TEN_BAN?.[id] ?? id;
 const status = p => !p.on ? 'Đang tắt' : p.end && p.end < day() ? 'Hết hạn' : p.start && p.start > day() ? 'Chưa tới ngày' : 'Đang chạy';
 // Co moi truong do may chu gan vao trang: LIVE la nguoi choi that, DEV la du lieu thu
 const MOI = document.documentElement.dataset.moi;

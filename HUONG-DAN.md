@@ -119,6 +119,18 @@ Chip đã phát và mức phát (chỉ DEV): trang quản trị, mục **Phát c
 ## Trợ giúp và cửa hàng chip mô phỏng (chỉ DEV)
 Chạy `node dev.js`. Ở sảnh có hai nút: http://localhost:8130/cuahang.html (không thu tiền, không hỏi số thẻ) và http://localhost:8130/hotro.html. Quản trị: **Hỗ trợ** và **Cửa hàng (mô phỏng)** ở thanh bên. Muốn tập xử lý, vào Hỗ trợ bấm **Nạp 20 phiếu mẫu**. Bản nháp marketing ở `docs/marketing/` (chưa đăng). Bản LIVE không có các mục này.
 
+## Nạp, rút giả lập và VIP (chỉ DEV)
+Không có tiền thật, không nối ngân hàng hay nhà mạng nào. Chạy `node dev.js`, đăng nhập một tài khoản thử, rồi:
+1. Mở http://localhost:8130/naprut.html, xác nhận 18+, chép số tài khoản giả và nội dung (là tên tài khoản).
+2. Mở http://localhost:8130/nganhang.html (cài được như app từ menu trình duyệt), gõ số tiền, dán nội dung, bấm **Chuyển**. Khớp đúng một tài khoản thì chip vào ngay; sai tên, vượt mức hay vượt trần thì vào hàng xem tay.
+3. Quản trị: http://localhost:8130/qt-naprut.html. Vai **Hỗ trợ** và **Quản lý** gán người, cộng tay, từ chối, duyệt rút. **Quản lý** sửa tài khoản nhận giả, giao nhân viên phụ trách VIP. Chỉ **Chủ** đổi mức chip, bật tắt tự cộng, đổi ngưỡng VIP, tạo thẻ cào giả. **Kế toán** chỉ xem.
+
+Tỉ giá rút (mặc định 12.500 chip cho 1 USD) tách khỏi tỉ giá nạp (10.000). Máy chủ từ chối tỉ giá hay giá gói nào làm mua rồi rút có lời, kể cả gói đang tắt. Hỗ trợ và Quản lý cũng đọc, trả lời được phiếu ở http://localhost:8130/qt-hotro.html. Còn lệnh rút chờ thì chưa xóa được tài khoản.
+
+Nạp giả lập tính chung vào trần mua của cửa hàng (20 USD một ngày, 100 USD một tháng, giả lập) và tuân theo tự khóa mua, kể cả khi nhân viên cộng tay. Tự khóa đặt cược ở trang Của tôi cũng chặn nạp (chuyển khoản, thẻ cào, cộng tay); rút vẫn được. Test: `node --test test/naprut.test.js`.
+
+Cộng tay, duyệt rút và tạo thẻ cào tính dồn trong ngày: từ 10.000.000 chip thì lệnh chưa áp dụng mà chờ **người thứ hai** duyệt ở quản trị, mục Bảo vệ.
+
 ## Đưa lên máy chủ thật
 Chỉ thêm IP là **chưa đủ**. Còn cần: tên miền, HTTPS, tường lửa, sao lưu, và phần khóa ví phải được chuyển sang LIVE (hiện mới có ở DEV; chưa chuyển thì ai cũng tự sửa được chip).
 

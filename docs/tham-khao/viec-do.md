@@ -100,7 +100,37 @@ Phạm vi: mọi số tiền là giả lập và ghi rõ như vậy trên màn h
 ## Gộp lần hai với cloud (24/12)
 - Nhánh hình đã gộp cloud ở `9fdf57e`, review Opus đạt, `node --test` 672/672. Cloud có thêm 16 commit sau mốc đó, chưa gộp.
 - Mức sảnh dùng cách của cloud (`kiemMuc`). Màn còn giữ mức cũ thì báo tại chỗ, không gửi, nên người chơi không bị ghi nghi oan (cả bắn cá). Baccarat chỉ nhận số ghép được từ chip.
-- Nên xem lại: khôi phục mật khẩu chọn "bị chiếm" bỏ qua 24 giờ chờ mà một Chủ tự làm được; đề xuất bắt người thứ hai duyệt.
+- Chủ dự án chốt 24/12: khôi phục mật khẩu chọn "bị chiếm" giữ như cũ (bỏ qua 24 giờ chờ, một Chủ tự làm được), không thêm người thứ hai duyệt.
 - Nhánh `claude/nap-rut-mo-phong` (`d8cf93a`) cũng đã gộp cloud ở `9fdf57e`, review Opus đạt, 688/688. Thêm: tự khóa chặn nạp và mua, lệnh từ 10 triệu chip/ngày cần người thứ hai, thẻ cào chốt chip lúc tạo, gói LIVE lọc câu chữ nạp, rút giả lập.
 - Hai nhánh máy chưa gộp với nhau; cả hai cùng thêm dòng vào `g/ngu*.js` nên khi gộp lấy cả hai phần, bỏ khóa trùng.
 - Giới hạn đã biết: ngưỡng 10 triệu tính theo từng người nhận, chia ra nhiều tài khoản thì không bị chặn.
+
+## Ô sảnh hiện hình nhanh hơn (24/12)
+- Cảnh động của ô chỉ thay ảnh tĩnh khi đủ hình; hình đang nhìn thấy tải trước rồng, phượng (`g/sanhsong.js`, `g/anh.js`).
+- Phông Google nạp bằng `phong.js`, không đặt `<link>` ngoài trong trang nữa: máy chủ phông chậm từng làm sảnh đứng hơn 20 giây. Trang html mới cũng dùng `phong.js` (có test giữ).
+- Đo trên Edge cỡ điện thoại, giả lập 4G chậm: nền các ô đủ sau khoảng 7 giây (trước 7,5 đến 10). Chưa đo trên điện thoại thật.
+- Còn làm được: nén hoặc tách hình rồng, phượng (1,7 MB); để phông ngay trên máy chủ của game.
+
+## BÀN GIAO CHO CLOUD (24/12 tối, chủ dự án tắt máy) - đọc mục này trước, mục trên là lịch sử
+Bản gộp chung: hình + nạp, rút mô phỏng, VIP + cloud tới `80fc7e2`. Hai nhánh `claude/dung-hinh-local` và `claude/nap-rut-mo-phong` nay cùng một nội dung; câu "chưa gộp với nhau" ở mục trên đã cũ. Agent Opus review bản gộp (`ec1fb1d`): đạt.
+
+Test bản cuối: 734/734 (chạy chia ba phần). Một lượt trước đó `test/choi.test.js` treo hơn 8 phút khi máy đang tải nặng, chạy lại ba lần đều đạt; chưa rõ nguyên nhân, gặp lại thì soi tệp này.
+
+Xong trong bản này:
+- Người thứ hai duyệt lệnh lớn: giữ phần chặt của cả hai bên (`phongthu.js`, `server.js`). Lệnh nạp, rút, thẻ cào đi chung đường duyệt với kiểm "không cộng nhiều hơn số đã xin".
+- `datk.js`: bộ dò thông đồng tính cả bàn VIP (`BAN` của `naprut.js`), có test. Dòng này sửa SAU review, chưa có agent khác xem.
+- `qt-datk.html` dùng `phong.js`. Trang html mới cũng phải vậy, có test giữ.
+
+Làm tiếp, theo thứ tự:
+1. Gộp `claude/dung-hinh-local` vào nhánh làm việc của cloud (cloud có 8 commit sau `80fc7e2`, chưa gộp ở máy). Chạy đủ `node --test`; agent Opus review chỗ đụng chip và quyền, kèm dòng `datk.js` ở trên.
+2. Lệnh chờ duyệt có từ trước khi có cột `n`: bị từ chối với câu "Số dư đã đổi", chưa đúng lý do. Vẫn an toàn, chỉ sửa câu báo.
+3. Nén hoặc tách hình rồng, phượng ở bảng quảng cáo (1,7 MB), không giảm chất lượng nhìn thấy.
+4. Việc hình còn yếu: `slcuoi` rối ở 64 px, `slbanh` và `slbuoi` viền gãy góc; mũ, cuốc ở ô Leo Tháp; chữ "Lộc" ở ô Vòng Quay tối.
+
+Chờ chủ dự án, đừng tự chọn:
+- Ngưỡng 10 triệu chip/ngày tính theo từng người nhận, chia nhiều tài khoản thì qua. `datk.js` chỉ cảnh báo khi chung trình duyệt. Muốn chặn cần thêm ngưỡng tổng cả ngày.
+- Nhịp bắn chung; nhân vật Bụi Đỏ, Mỏ Vàng, Xưởng Kẹo.
+- Người bản xứ soát bản dịch, nhất là Papiamento. Thử trên điện thoại thật.
+
+Đã chốt, đừng hỏi lại: chip quà vẫn rút được (giả lập); hạng VIP không trừ phần đã rút; khôi phục tài khoản "bị chiếm" giữ như cũ.
+Nạp, rút chỉ ở DEV và là giả lập; không đưa lên LIVE khi chủ dự án chưa xem xét.

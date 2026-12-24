@@ -1785,4 +1785,129 @@ Sáu con đua, chọn con về nhất; đặt được nhiều con.|ছয়ট
 Hệ số là số chip nhận lại khi con đó về nhất, gồm cả tiền đặt.|গুণক হলো সেই পশু জিতলে ফেরত পাওয়া চিপ, বাজিসহ।
 Thứ hạng được chốt lúc bấm Đua, đường đua chỉ diễn lại.|দৌড় চাপলেই ক্রম ঠিক হয়ে যায়; পথ কেবল তা দেখায়।
 Tổng trả về lý thuyết từ #% đến #% tùy con.|তাত্ত্বিক মোট ফেরত পশুভেদে #% থেকে #%।
+Nạp, rút, VIP (giả lập)|জমা, উত্তোলন, VIP (সিমুলেশন)
+Nạp, rút và VIP|জমা, উত্তোলন ও VIP
+GIẢ LẬP, KHÔNG CÓ TIỀN THẬT.|সিমুলেশন, কোনো আসল টাকা নেই।
+Đừng chuyển tiền thật, đừng nhập số tài khoản hay mã thẻ thật.|আসল টাকা পাঠাবেন না, আসল অ্যাকাউন্ট নম্বর বা কার্ড কোড দেবেন না।
+Rút cũng là giả lập: không có tiền nào được chuyển.|উত্তোলনও সিমুলেশন: কোনো টাকা পাঠানো হয় না।
+Tiếp tục|চালিয়ে যান
+Nạp|জমা
+Rút|উত্তোলন
+Hạng VIP|VIP স্তর
+Ngân hàng giả lập|সিমুলেটেড ব্যাংক
+Thẻ cào giả lập|সিমুলেটেড স্ক্র্যাচ কার্ড
+Chưa có hạng|এখনও কোনো স্তর নেই
+Kim cương|হীরা
+Ngân hàng|ব্যাংক
+Số tài khoản giả|নকল অ্যাকাউন্ট নম্বর
+Nội dung chuyển khoản|ট্রান্সফার নোট
+Chép|কপি
+Đã chép.|কপি হয়েছে।
+Đã bôi đen, hãy tự chép.|নির্বাচন করা হয়েছে, নিজে কপি করুন।
+Ghi đúng nội dung, không thêm chữ nào khác.|ঠিক এই নোটই লিখুন, আর কিছু যোগ করবেন না।
+Bỏ dấu thì tên của bạn trùng với tên khác. Hãy chép đúng cả dấu. Nội dung không dấu sẽ được xem tay.|স্বরচিহ্ন বাদ দিলে আপনার নাম অন্য একটি নামের মতো হয়। চিহ্নসহ হুবহু কপি করুন। চিহ্নহীন নোট হাতে যাচাই করা হবে।
+Chưa có tài khoản nhận nào đang bật.|কোনো গ্রহণকারী অ্যাকাউন্ট চালু নেই।
+# USD|# USD
+Mỗi lần từ # đến # USD giả lập|প্রতিবার # থেকে # সিমুলেটেড USD
+Mở app ngân hàng giả lập|সিমুলেটেড ব্যাংক অ্যাপ খুলুন
+Mã thẻ cào giả lập|সিমুলেটেড স্ক্র্যাচ কার্ড কোড
+Mã do quản trị bản DEV tạo, dùng một lần.|কোড DEV অ্যাডমিন তৈরি করেন, একবারই চলে।
+Đừng nhập mã thẻ thật.|আসল কার্ড কোড দেবেন না।
+Nạp thẻ giả lập|সিমুলেটেড কার্ড ব্যবহার করুন
+Tính chung với cửa hàng chip.|চিপের দোকানের সাথে একত্রে গণনা হয়।
+Đặt hạn mức hoặc tự khóa mua|সীমা ঠিক করুন বা কেনা লক করুন
+Cần giúp về giao dịch|লেনদেনে সাহায্য নিন
+Giao dịch nạp|জমার লেনদেন
+Chưa có giao dịch nào.|এখনও কোনো লেনদেন নেই।
+Tài khoản nhận giả|নকল গ্রহণকারী অ্যাকাউন্ট
+Số chip muốn rút|উত্তোলনের চিপ
+Rút ít nhất # chip.|কমপক্ষে # চিপ উত্তোলন করুন।
+Hôm nay đã rút # / # chip|আজ উত্তোলিত: # / # চিপ
+Chip được giữ lại ngay khi gửi lệnh.|অনুরোধ পাঠালেই চিপ আটকে রাখা হয়।
+Bạn hủy được khi lệnh chưa duyệt.|অনুমোদনের আগে বাতিল করতে পারবেন।
+Gửi lệnh rút giả lập|সিমুলেটেড উত্তোলন পাঠান
+Lệnh rút|উত্তোলনের অনুরোধ
+Chưa có lệnh rút nào.|এখনও কোনো উত্তোলনের অনুরোধ নেই।
+Hủy lệnh|অনুরোধ বাতিল
+Rút giả lập, không có tiền nào được chuyển.|সিমুলেটেড উত্তোলন, কোনো টাকা পাঠানো হয় না।
+Giữ lại # chip.|# চিপ আটকে রাখা হবে।
+Đã gửi lệnh rút, chip đang được giữ.|উত্তোলনের অনুরোধ পাঠানো হয়েছে, চিপ আটকে আছে।
+Đã hủy, chip đã về ví.|বাতিল হয়েছে, চিপ ওয়ালেটে ফিরেছে।
+Tổng nạp giả lập|মোট সিমুলেটেড জমা
+Bạn đã có nhân viên phụ trách riêng.|আপনার নিজস্ব অ্যাকাউন্ট ম্যানেজার আছেন।
+Vào bàn riêng Rồng Hổ|ব্যক্তিগত ড্রাগন টাইগার টেবিলে যান
+Từ # USD giả lập|# সিমুলেটেড USD থেকে
+Huy hiệu|ব্যাজ
+Hỗ trợ ưu tiên|অগ্রাধিকার সহায়তা
+Bàn riêng|ব্যক্তিগত টেবিল
+Nhân viên phụ trách|অ্যাকাউন্ট ম্যানেজার
+Hạng không đổi tỉ lệ trả, không tặng chip và không nới hạn mức.|স্তরে পেআউট হার বদলায় না, চিপ মেলে না, সীমা বাড়ে না।
+Mọi hạng đều tự đặt được hạn mức nạp và tự khóa.|সব স্তরেই জমার সীমা ঠিক ও নিজেকে লক করা যায়।
+Thẻ này bạn đã nạp rồi.|এই কার্ড আপনি আগেই ব্যবহার করেছেন।
+Đã cộng chip vào ví (giả lập).|ওয়ালেটে চিপ যোগ হয়েছে (সিমুলেশন)।
+Đã nhận thẻ, đang chờ cộng chip.|কার্ড পাওয়া গেছে, চিপ যোগ হওয়া বাকি।
+Chờ cộng chip|চিপ যোগের অপেক্ষায়
+Cần xem tay|হাতে যাচাই দরকার
+Đã cộng chip|চিপ যোগ হয়েছে
+Từ chối|প্রত্যাখ্যাত
+Chờ duyệt, đang giữ chip|অনুমোদনের অপেক্ষায়, চিপ আটকে
+Đã duyệt (giả lập)|অনুমোদিত (সিমুলেশন)
+Từ chối, đã trả chip|প্রত্যাখ্যাত, চিপ ফেরত
+Đã hủy, đã trả chip|বাতিল, চিপ ফেরত
+Thiếu nội dung chuyển khoản.|ট্রান্সফার নোট নেই।
+Không có tài khoản nào khớp nội dung.|নোটের সাথে কোনো অ্যাকাউন্ট মেলে না।
+Nội dung khớp nhiều tài khoản.|নোটটি একাধিক অ্যাকাউন্টের সাথে মেলে।
+Tài khoản nhận đang tắt.|গ্রহণকারী অ্যাকাউন্ট বন্ধ।
+Số tiền ngoài mức cho phép một lần.|পরিমাণ একবারের অনুমোদিত সীমার বাইরে।
+Tài khoản người chơi đang bị khóa.|খেলোয়াড়ের অ্যাকাউন্ট লক করা।
+Người chơi chưa xác nhận từ # tuổi.|খেলোয়াড় # বছর বা তার বেশি বয়স নিশ্চিত করেননি।
+Người chơi đang tự khóa mua.|খেলোয়াড় নিজের কেনা লক করেছেন।
+Bạn đã tự khóa đặt cược tới #:#:# #/#/#.|আপনি #:#:# #/#/# পর্যন্ত নিজের বাজি লক করেছেন।
+Vượt giới hạn mỗi ván bạn đã đặt: # chip.|প্রতি রাউন্ডে আপনার দেওয়া সীমা পেরিয়েছে: # চিপ।
+Vượt giới hạn cược trong ngày bạn đã đặt: # chip, hôm nay đã cược #.|আপনার দৈনিক বাজির সীমা পেরিয়েছে: # চিপ, আজ বাজি: #।
+Bạn đã chơi đủ # phút bạn đặt cho hôm nay.|আজকের জন্য ঠিক করা # মিনিট খেলা হয়ে গেছে।
+Số chip mua trong ngày đã lớn, đơn chờ nhân viên giao.|আজ কেনা চিপ অনেক; এই অর্ডার কর্মী দেবেন।
+Số chip nạp trong ngày đã lớn, cần người xem tay.|আজ জমার চিপ অনেক; হাতে যাচাই দরকার।
+Người chơi đang tự khóa đặt cược.|খেলোয়াড় নিজের বাজি লক করেছেন।
+Bạn đang tự khóa đặt cược nên không mua được.|আপনার বাজি লক করা, তাই কিনতে পারবেন না।
+Bạn đang tự khóa đặt cược nên không nạp được. Rút vẫn được.|আপনার বাজি লক করা, তাই জমা দিতে পারবেন না। উত্তোলন করা যাবে।
+Vượt hạn mức trong ngày của người chơi.|খেলোয়াড়ের দৈনিক সীমা পেরিয়েছে।
+Vượt hạn mức trong tháng của người chơi.|খেলোয়াড়ের মাসিক সীমা পেরিয়েছে।
+Trang này chỉ tạo giao dịch thử trong bản DEV, không nối với ngân hàng nào.|এই পাতা শুধু DEV সংস্করণে পরীক্ষামূলক লেনদেন তৈরি করে, কোনো ব্যাংকের সাথে যুক্ত নয়।
+Tài khoản nhận|গ্রহণকারী অ্যাকাউন্ট
+Số tiền (USD giả lập)|পরিমাণ (সিমুলেটেড USD)
+Chuyển|পাঠান
+Sao kê giả lập|সিমুলেটেড স্টেটমেন্ট
+Đã chuyển|পাঠানো হয়েছে
+Nhận từ lệnh rút|উত্তোলন থেকে প্রাপ্ত
+Đã chuyển (giả lập).|পাঠানো হয়েছে (সিমুলেশন)।
+Trang giả lập không nhận thông tin thanh toán hay dữ liệu lạ.|সিমুলেটেড পাতা পেমেন্ট তথ্য বা অচেনা তথ্য নেয় না।
+Số tiền từ # đến # USD giả lập.|পরিমাণ # থেকে # সিমুলেটেড USD হতে হবে।
+Nội dung tối đa # ký tự.|নোটে সর্বোচ্চ # অক্ষর।
+Khóa này đã dùng cho lệnh khác, không áp dụng.|এই কী অন্য অনুরোধে ব্যবহৃত; কিছু প্রয়োগ হয়নি।
+Chỉ nhận mã thẻ cào giả lập có tiền tố GIA-.|শুধু GIA- দিয়ে শুরু সিমুলেটেড কার্ড কোড গ্রহণযোগ্য।
+Mã thẻ giả lập không đúng hoặc đã dùng.|সিমুলেটেড কার্ড কোড ভুল বা আগেই ব্যবহৃত।
+Chọn tài khoản nhận giả.|নকল গ্রহণকারী অ্যাকাউন্ট বেছে নিন।
+Hãy xác nhận bạn từ # tuổi trước.|আগে নিশ্চিত করুন আপনার বয়স # বা তার বেশি।
+Không có lệnh rút này.|এমন কোনো উত্তোলনের অনুরোধ নেই।
+Không có giao dịch này.|এমন কোনো লেনদেন নেই।
+Không có tài khoản nhận này.|এমন কোনো গ্রহণকারী অ্যাকাউন্ট নেই।
+Lệnh rút này đã xử lý rồi.|এই উত্তোলন আগেই নিষ্পত্তি হয়েছে।
+Mỗi ngày rút tối đa # chip.|দিনে সর্বোচ্চ # চিপ উত্তোলন করা যায়।
+Bàn riêng Rồng Hổ|ব্যক্তিগত ড্রাগন টাইগার টেবিল
+Cùng luật, cùng tỉ lệ trả và cùng cách rút kết quả với bàn Rồng Hổ chung.|সাধারণ ড্রাগন টাইগার টেবিলের মতো একই নিয়ম, পেআউট ও ফল তোলার পদ্ধতি।
+Bàn riêng mở từ hạng Vàng.|ব্যক্তিগত টেবিল সোনা স্তর থেকে খোলে।
+Bàn Rồng Hổ chung có cùng luật và tỉ lệ trả.|সাধারণ ড্রাগন টাইগার টেবিলে একই নিয়ম ও পেআউট।
+Mở kết quả|ফল খোলা হচ্ছে
+Xóa cược|বাজি মুছুন
+Số chip mang vào bàn|টেবিলে আনার চিপ
+Mang chip vào|চিপ আনুন
+Đã mang chip vào bàn.|চিপ টেবিলে এসেছে।
+Đã mang chip về ví.|চিপ ওয়ালেটে ফিরেছে।
+‹ Nạp, rút và VIP|‹ জমা, উত্তোলন ও VIP
+Khi rút, # chip đổi # USD giả lập.|উত্তোলনে # চিপ = # সিমুলেটেড USD।
+(đã ẩn)|(লুকানো)
+Số tiền quá nhỏ, chưa đổi được chip nào.|পরিমাণ খুব কম, একটি চিপও হয় না।
+Nội dung có dãy số dài giống số tài khoản hay số điện thoại. Hãy xóa dãy số đó, chỉ ghi tên tài khoản.|নোটে অ্যাকাউন্ট বা ফোন নম্বরের মতো লম্বা সংখ্যা আছে। তা মুছে শুধু অ্যাকাউন্টের নাম লিখুন।
+Tài khoản còn lệnh rút giả lập đang chờ. Hủy lệnh đó trong trang Nạp, rút và VIP rồi xóa.|এই অ্যাকাউন্টে সিমুলেটেড উত্তোলন বাকি আছে। জমা, উত্তোলন ও VIP পাতায় তা বাতিল করে তারপর মুছুন।
 `);

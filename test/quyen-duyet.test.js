@@ -84,6 +84,7 @@ test('DEV: người xin mất quyền thì không duyệt được; hạn mức 
 
 test('DEV: giao chip đơn chờ của cửa hàng cũng cộng dồn và chờ người thứ hai', async t => {
   const m = await mo(t, taoDev, { canDuyet: 1000 }), p = await m.nguoi('khach_a'), a = await m.quan('sep'), b = await m.quan('nv_quanly', 'quanly'), dau = m.chip(p);
+  m.app.q('INSERT INTO ch_nguoi(pid, tuoi) VALUES(?, ?) ON CONFLICT DO UPDATE SET tuoi = excluded.tuoi').run(p.id, Date.now()); // don that chi co khi da xac nhan 18+
   const don = chip => Number(m.app.q("INSERT INTO ch_don(at, pid, key, goi, ten, chip, gia, dau) VALUES(?, ?, ?, 'thu', 'Thử', ?, 99, 'cho')").run(Date.now(), p.id, khoa(), chip).lastInsertRowid);
   const giao = (d, duyet = true) => a('POST', 'admin/ch/cho', { don: d, duyet, reason: 'thử giao' });
   assert.equal((await giao(don(600))).st, 200); assert.equal(m.chip(p), dau + 600);
@@ -105,6 +106,9 @@ test('DEV: "đặt đúng số" không cộng quá số đã xin; lệnh đã á
   assert.equal((await gui({ viec: 'cong', so: 600 })).st, 200); const k = khoa(), cu = (await gui({ viec: 'cong', so: 500 }, k)).j.choDuyet; assert.ok(cu);
   m.app.q('DELETE FROM pt_tu').run(); assert.equal((await gui({ viec: 'cong', so: 500 }, k)).st, 200);
   assert.equal((await duyet(cu)).st, 409); assert.equal(m.chip(p), 1100); assert.equal(m.app.q('SELECT tt FROM pt_duyet WHERE id = ?').get(cu).tt, 'cho');
+  // Lenh xin tu ban cu, chua co cot n: tu choi dung ly do, chua ap dung gi, van tu choi duoc
+  const xua = (await gui({ viec: 'cong', so: 5000 })).j.choDuyet; m.app.q('UPDATE pt_duyet SET n = NULL WHERE id = ?').run(xua);
+  const rx = await duyet(xua); assert.equal(rx.st, 409); assert.match(rx.j.error, /xin từ bản cũ/); assert.doesNotMatch(rx.j.error, /Số dư đã đổi/); assert.equal(m.chip(p), 1100); assert.equal((await duyet(xua, false)).st, 200);
   // Chia nho cho nhieu nguoi, gui cung luc: tong qua duoc luon duoi muc
   m.app.q('DELETE FROM pt_tu').run(); const ds = []; for (let i = 0; i < 4; i++) ds.push(await m.nguoi(`nhan_${i}`));
   const l = await Promise.all(Array.from({ length: 12 }, (_, i) => gui({ id: ds[i % 4].id, viec: 'cong', so: 300 })));
@@ -146,6 +150,7 @@ test('DEV: cửa sổ 24 giờ trượt và tính theo người nhận: chia qua
   // Moi duong cong cho cung mot nguoi deu dem chung: chuyen so du, duong cu, don cua hang
   assert.equal((await b('POST', 'admin/qt/chuyen', { tu: o.id, den: p.id, dv: 'chip', so: 400, reason: 'thử chuyển', key: khoa() })).st, 409);
   assert.equal((await b('POST', 'admin/player/adjust', { id: p.id, field: 'chip', amount: 400, reason: 'đường cũ' })).st, 409);
+  m.app.q('INSERT INTO ch_nguoi(pid, tuoi) VALUES(?, ?) ON CONFLICT DO UPDATE SET tuoi = excluded.tuoi').run(p.id, Date.now()); // don that chi co khi da xac nhan 18+
   const don = Number(m.app.q("INSERT INTO ch_don(at, pid, key, goi, ten, chip, gia, dau) VALUES(?, ?, 'don-24h', 'thu', 'Thử', 400, 99, 'cho')").run(Date.now(), p.id).lastInsertRowid);
   assert.equal((await b('POST', 'admin/ch/cho', { don, duyet: true, reason: 'thử giao' })).st, 409);
   // Truong thua khong do cho nguoi khac, khong lam sai mo ta cho nguoi duyet
