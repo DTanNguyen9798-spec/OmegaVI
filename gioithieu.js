@@ -51,9 +51,12 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, lim, qt
   db.exec(`CREATE TABLE IF NOT EXISTS gt_tv(pid INTEGER PRIMARY KEY, ma TEXT NOT NULL UNIQUE, cha INTEGER, khoa INTEGER NOT NULL DEFAULT 0, cap INTEGER NOT NULL DEFAULT 0, cap_luc INTEGER NOT NULL DEFAULT 0, ip TEXT, nghi INTEGER NOT NULL DEFAULT 0, luc INTEGER NOT NULL);
     CREATE INDEX IF NOT EXISTS gt_tv_cha ON gt_tv(cha);
     CREATE TABLE IF NOT EXISTS gt_ds(ngay TEXT NOT NULL, pid INTEGER NOT NULL, ds INTEGER NOT NULL, nhan INTEGER NOT NULL, PRIMARY KEY(ngay, pid)) WITHOUT ROWID;
+    CREATE INDEX IF NOT EXISTS gt_ds_pid ON gt_ds(pid, ngay, ds);
     CREATE TABLE IF NOT EXISTS gt_so(id INTEGER PRIMARY KEY AUTOINCREMENT, at INTEGER NOT NULL, ngay TEXT NOT NULL, pid INTEGER NOT NULL, loai TEXT NOT NULL, tu INTEGER NOT NULL, tang INTEGER NOT NULL, khoa TEXT NOT NULL, goc INTEGER NOT NULL, so INTEGER NOT NULL CHECK(so > 0));
     CREATE INDEX IF NOT EXISTS gt_so_pid ON gt_so(pid, id);
+    CREATE INDEX IF NOT EXISTS gt_so_pid_tu ON gt_so(pid, tu, tang, so);
     CREATE INDEX IF NOT EXISTS gt_so_ngay ON gt_so(ngay, loai, tu);
+    CREATE INDEX IF NOT EXISTS gt_so_ngay_pid ON gt_so(ngay, pid, loai, so);
     CREATE TABLE IF NOT EXISTS gt_nhan(id INTEGER PRIMARY KEY AUTOINCREMENT, at INTEGER NOT NULL, pid INTEGER NOT NULL, so INTEGER NOT NULL, den INTEGER NOT NULL);
     CREATE INDEX IF NOT EXISTS gt_nhan_pid ON gt_nhan(pid, id);
     CREATE TABLE IF NOT EXISTS gt_cau(id INTEGER PRIMARY KEY CHECK(id = 1), json TEXT NOT NULL);
@@ -149,10 +152,11 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, lim, qt
     gomNgay(d); xetCap(nay);
     let them = 0;
     const tong = (dk, ...a) => q(`SELECT TOTAL(so) n FROM gt_so WHERE ${dk}`).get(...a).n;
+    let caNgay = tong('ngay = ?', d); // da ghi ca he thong trong ngay: doc mot lan roi cong don, doc lai moi lan thi cham theo binh phuong
     // daCo: so da ghi cho cung mot nguon; chi bu phan thieu, roi cat theo tran nguoi va tran he thong cua ngay
     const ghi = (pid, loai, tu, tang, khoa, goc, muon, daCo) => {
-      const so = Math.floor(Math.min(muon - daCo, c.tran.nguoiNgay - tong('ngay = ? AND pid = ?', d, pid), c.tran.heThongNgay - tong('ngay = ?', d)));
-      if (so > 0) { q('INSERT INTO gt_so(at, ngay, pid, loai, tu, tang, khoa, goc, so) VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?)').run(nay, d, pid, loai, tu, tang, khoa, goc, so); them += so; }
+      const so = Math.floor(Math.min(muon - daCo, c.tran.nguoiNgay - tong('ngay = ? AND pid = ?', d, pid), c.tran.heThongNgay - caNgay));
+      if (so > 0) { q('INSERT INTO gt_so(at, ngay, pid, loai, tu, tang, khoa, goc, so) VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?)').run(nay, d, pid, loai, tu, tang, khoa, goc, so); them += so; caNgay += so; }
     };
     const nhanDuoc = pid => { const p = chuTk(pid), m = tv(pid); return duocNhan(p) && !m.khoa ? c.cap[Math.min(m.cap, c.cap.length - 1)] : null; };
     for (const x of q('SELECT g.pid, g.ds, g.nhan, t.nghi FROM gt_ds g JOIN gt_tv t ON t.pid = g.pid JOIN players p ON p.id = g.pid WHERE g.ngay = ? AND p.loai = \'nguoi\' AND t.cha IS NOT NULL ORDER BY g.pid').all(d)) {
