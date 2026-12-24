@@ -60,6 +60,7 @@ Viết ngày 24/12/2026 cho người không phải lập trình viên. **Không 
 | Tự gắn dấu "dev" vào ván dở để qua mặt bộ soi LIVE | **Lọt** | Bị ghi nghi vấn |
 | Mã của đại lý đã bị khóa tài khoản (DEV) | **Vẫn đổi được** | Bị từ chối |
 | Tài khoản ảo dùng hai địa chỉ IPv6 cùng /64 để né kiểm "cùng mạng" (chưa khai thác được: DEV chỉ nghe ở máy này) | **Lọt** | Bị đánh dấu nghi |
+| Gọi thẳng `/api/choi` đặt ngoài mức sảnh quản trị đã đặt (DEV) | **Vẫn đặt được**, không bị ghi | Bị từ chối và ghi nghi vấn |
 
 Đợt thử phần mới ngày 24/12: gửi song song (phiếu hỗ trợ, tạo mã, đổi mã), xem hay sửa phiếu và mã của người khác, gọi đường DEV trên LIVE: đều bị chặn.
 
@@ -113,5 +114,4 @@ Khi nghi bị xâm nhập: đăng xuất mọi quản trị ở mục Bảo vệ
 - DDoS lớn nếu không có Cloudflare.
 - Người có quyền trên máy chủ, hoặc máy của quản trị bị nhiễm mã độc.
 - Lệnh lớn của Chủ không cần người thứ hai duyệt.
-- DEV: mức sảnh quản trị đặt cho bài (tiến lên, phỏm, poker...) chỉ áp ở giao diện; gọi thẳng `/api/choi` vẫn đặt được mức ngoài sảnh (trong khoảng 10 đến 10 triệu) và không bị ghi nghi vấn. Bắn cá thì máy chủ có chặn.
 - Cảnh báo chưa gửi về điện thoại; sao lưu chưa tự chạy.

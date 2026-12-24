@@ -74,6 +74,10 @@ C. Các trò còn lại: đối chiếu đặc tả và dựng hình mới, mỗ
 - Vườn Trái Ngọt (`vuontrai`, mục 3 của `docs/tro-moi.md`): lưới 5×4, 10 dây, ăn từ 3 trái tính từ cột trái, ong vàng thay mọi trái (cột 2-4), nổ liên tiếp x1, x2, x4, x7, x10; tỉ lệ trả 95,13% (mô phỏng, không tính chính xác được); không lượt miễn phí; hình SVG phẳng tự vẽ. Chưa tra nhãn hiệu cho tên.
 - Poker Đổi Bài: soi.js tính lại ván theo bảng gốc. Ván bỏ dở quá 3 ngày qua lần quản trị đổi mức có thể bị ghi nhầm vào sổ nghi vấn (chỉ ghi, không trừ chip); chưa sửa.
 - Lô Tô: tờ 3 hàng 5 số, đổi tờ tùy ý; rút tối đa 60 bi trong 90; kinh trước bi 21 / 29 / 37 / 45 / 53 / 61 nhận x100 / 25 / 9 / 4 / 2 / 1; khoảng 33% ván có kinh. Bản dịch 16 ngôn ngữ là máy dịch, chưa soát.
+- Mức sảnh (DEV): máy chủ chỉ nhận đúng các mức quản trị đã đặt cho 9 trò bài (Đếm Lá tính theo giá một lá), sai thì từ chối, không trừ chip và ghi nghi vấn; bắn cá ngoài mức nay cũng ghi. Trò chưa đặt mức riêng vẫn cho tự nhập như cũ. Ván đang dở chơi nốt theo mức cũ.
+- Mức sảnh, Baccarat: mỗi cửa là tổng nhiều lần bấm nên không có trần; phải từ mức thấp nhất và chia hết cho ước chung của các mức (mức 200, 500 thì 300 vẫn được nhận dù bấm không ra).
+- Mức sảnh: mức cũ vừa đổi trong 1 giờ chỉ từ chối, không ghi nghi vấn, vì bàn đang mở có thể chưa kịp hiện mức mới.
+- Soát bản vá `8620f49` (gộp ở `44cf8ec`): chặn mã của đại lý bị khóa là đúng. Sửa hai chỗ: người giới thiệu có từ trước bản vá lưu địa chỉ kiểu băm cũ nên lọt kiểm cùng mạng (nay so cả hai kiểu); giới hạn dò mã giới thiệu nay cũng đếm theo /64.
 
 ## Đo máy bài (24/12, máy đối thủ đếm bài và chơi thử)
 Máy rút thử cách chia các lá còn ẩn rồi chơi tới hết ván (240 ván cho mỗi nước). Chỉ dùng bài của nó và thông tin công khai; `test/demla.test.js` đổi bài người khác thì nước đi không đổi. Không đụng chia bài, không đụng kết quả. Số là phần người chơi thu lại, ± là khoảng tin cậy 95%.

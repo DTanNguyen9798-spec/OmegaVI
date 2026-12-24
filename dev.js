@@ -183,7 +183,7 @@ function gan(captcha) {
       };
       const ban = taoBan({ audit: store.audit, Err, pub, playerOf, vanDo }), mayCap = taoMayCap({ store, pub, Err, audit: store.audit });
       const cb = taoCongBang({ store, Err });
-      const choi = taoChoi({ cb, chan: (...a) => chanDat(...a), tay: ban, epSo: (pid, so) => nguon(pid, 'epbai', 'chip', so), store, skTien, Err, player, mine, putW, countPlays, publicCfg, chot, lim,
+      const choi = taoChoi({ cb, ghiNghi, chan: (...a) => chanDat(...a), tay: ban, epSo: (pid, so) => nguon(pid, 'epbai', 'chip', so), store, skTien, Err, player, mine, putW, countPlays, publicCfg, chot, lim,
         sap: (tro, pid, cuoc, truoc) => { const e = ban.chia(pid, tro, truoc); if (e) return e; const s = trong.batDau(tro, pid); return s.kb ? { ...s, ...kbSo(tro, s.kb, cuoc) } : null; },
         onHu: (ten, tro, chip) => setImmediate(phatNoHu, { ten, tro, chip }),
         xong: (s, dat, tra) => { if (s.id === null) return; const { noHu } = trong.ketThuc(s.id, dat, tra); if (noHu) setImmediate(phatNoHu, noHu); } }); // phat sau khi giao dich xong

@@ -1,5 +1,5 @@
 const test = require('node:test'), assert = require('node:assert'), http = require('node:http'), fs = require('node:fs'), os = require('node:os'), path = require('node:path'), crypto = require('node:crypto');
-const { create } = require('../server.js'), { taoDev } = require('../dev.js'), { LUAT, hopLuat, CA_TRO, theoCa } = require('../choi.js');
+const { create } = require('../server.js'), { taoDev } = require('../dev.js'), { LUAT, NHIEU, hopLuat, CA_TRO, theoCa } = require('../choi.js');
 
 async function mo(t, tao = taoDev) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'omegavi-choi-')), app = tao({ dir, limits: { register: 1000 } });
@@ -815,4 +815,54 @@ test('lo to: may chu kiem to, rut bi, tra dung luat; to sai khong mat chip; gui 
   assert.equal(a.w().chip, 100000 + app.q('SELECT SUM(tra - dat) s FROM choi_van').get().s);
   assert.equal(app.q('SELECT COUNT(*) n FROM choi_van').get().n, 20);
   assert.equal(app.q('SELECT COUNT(*) n FROM nghi_van').get().n, 0);
+});
+
+// ---- Muc cuoc cua sanh do quan tri dat: may chu ap ca khi goi thang /api/choi ----
+const MUC_THU = { tienlen: [50, 200], demla: [50, 200], phom: [50, 200], xidach: [50, 200], caothap: [50, 200], pokerdoi: [50, 200], baicao: [50, 200], poker: [50, 200], baccarat: [50, 200] };
+const cuocThu = (tro, muc) => tro === 'baccarat' ? { cua: { p: muc } } : Object.hasOwn(NHIEU, tro) ? { viec: 'mo', muc } : { muc };
+const docNghi = app => app.q('SELECT pid, ma, n, nd FROM nghi_van').all();
+
+test('muc sanh: goi thang ngoai muc bi tu choi, khong mat chip, ghi nghi van; dung muc thi choi duoc', async t => {
+  const { app, nguoi } = await mo(t), CFG_SANH = hopLuat('SANH_NOI').filter(id => !CA_TRO.includes(id));
+  assert.deepEqual([...CFG_SANH].sort(), Object.keys(MUC_THU).sort(), 'moi tro bai chinh duoc muc deu duoc thu');
+  datCau(app, { sanh: Object.fromEntries(Object.entries(MUC_THU).map(([id, m]) => [id, { chinh: m }])) });
+  let i = 0;
+  for (const tro of CFG_SANH) {
+    const a = await nguoi('sanh_' + i++, 1e6), cua = docNghi(app).length;
+    for (const muc of [10, 49, 75, 10010, 1e5 + 1]) { const r = await a.dat({ tro, cuoc: cuocThu(tro, muc) }); assert.equal(r.status, 400, `${tro} ${muc}`); assert.match(r.json.error, /không còn trong sảnh/); }
+    assert.equal(a.w().chip, 1e6); assert.equal(app.q('SELECT COUNT(*) n FROM choi_van WHERE pid = ?').get(a.id).n, 0); assert.equal(app.q('SELECT COUNT(*) n FROM choi_do WHERE pid = ?').get(a.id).n, 0);
+    const l = docNghi(app); assert.equal(l.length, cua + 1); assert.deepEqual([l.at(-1).pid, l.at(-1).ma, l.at(-1).n], [a.id, 'dat_la', 5]); assert.match(l.at(-1).nd, new RegExp(`^${tro}: .*100\\.001`));
+    const r = await a.dat({ tro, cuoc: cuocThu(tro, 200) }); assert.equal(r.status, 200, tro + JSON.stringify(r.json)); assert.equal(docNghi(app).length, cua + 1, 'dung muc thi khong bi nghi');
+  }
+});
+
+test('muc sanh: tro khong dat muc rieng nhu cu; van do mo truoc khi doi muc van choi not; ban ca ngoai muc cung bi ghi', async t => {
+  const { app, nguoi } = await mo(t), a = await nguoi('sanh_a', 1e6);
+  let r = await choiBuoc(a, 'pokerdoi', { viec: 'mo', muc: 30 }); assert.equal(r.st, 200);
+  datCau(app, { sanh: { pokerdoi: { chinh: [500] }, baccarat: { chinh: [50, 200] } } });
+  r = await choiBuoc(a, 'pokerdoi', tiep(r.v, 'doi', { giu: [1, 1, 1, 1, 1] })); assert.equal(r.st, 200, 'van do choi not'); assert.ok(r.v.done);
+  for (const [tro, cuoc] of [['poker', { muc: 37 }], ['baccarat', { cua: { p: 250, t: 1050 } }]]) { const x = await a.dat({ tro, cuoc }); assert.equal(x.status, 200, tro); a.ver = x.json.ver; }
+  khongNghi(app);
+  assert.equal((await a.dat({ tro: 'baccarat', cuoc: { cua: { p: 200, t: 10 } } })).status, 400, 'mot cua duoi muc'); assert.equal(docNghi(app)[0].n, 1);
+  assert.equal((await banCa(app, a, 'luoi', 'ban', { dan: [[100, 'com', 0], [101, 'com', 0], ['<b>', 'com', 0]] })).st, 400);
+  assert.equal(docNghi(app)[0].n, 2); assert.match(docNghi(app)[0].nd, /^luoi: .*101, lạ không/); assert.doesNotMatch(docNghi(app)[0].nd, /</);
+});
+
+test('muc sanh: muc vua doi trong mot gio thi tu choi ma khong ghi oan; muc chua tung co van bi ghi', async t => {
+  const { app, nguoi } = await mo(t), a = await nguoi('sanh_b', 1e6), dat = muc => a.dat({ tro: 'poker', cuoc: { muc } });
+  const doi = (truoc, sau, at) => { app.q('INSERT INTO sanh_so(at, ai, tro, truoc, sau, lydo) VALUES(?, ?, ?, ?, ?, ?)').run(at, 'thu', 'poker', JSON.stringify(truoc), JSON.stringify(sau), 'thu'); datCau(app, { sanh: { poker: sau } }); };
+  doi({ chinh: [100] }, { chinh: [500] }, Date.now() - 2 * 3600000); assert.equal((await dat(100)).status, 400); assert.equal(docNghi(app)[0].n, 1, 'doi da lau');
+  doi({ chinh: [500] }, { chinh: [700] }, Date.now());
+  assert.equal((await dat(500)).status, 400); assert.equal(docNghi(app)[0].n, 1, 'ban mo tu truoc');
+  assert.equal((await dat(600)).status, 400); assert.equal(docNghi(app)[0].n, 2);
+  assert.equal(a.w().chip, 1e6);
+});
+
+test('muc sanh o trinh duyet: chip Baccarat dat tu muc cu thi bao tai cho, khong gui nen khong bi nghi oan', async t => {
+  const { app, goi, nguoi } = await mo(t), a = await nguoi('sanh_c', 1e6), sanh = { baccarat: { chinh: [200, 500] } };
+  datCau(app, { sanh }); const { L } = await trinhDuyet(goi, a, {});
+  L(`CFG.sanh = ${JSON.stringify(sanh)}; globalThis.loiBao = []; const veBc = PLAY.baccarat; PLAY.baccarat = x => { if (x?.msg) loiBao.push(x.msg); return veBc(x); };`);
+  const bam = async cua => { L(`bnBets.baccarat = ${JSON.stringify(cua)}; PLAY.baccarat(); $('bnGo').onclick()`); await new Promise(r => setTimeout(r, 300)); };
+  await bam({ p: 200, t: 10 }); assert.match(L('loiBao.join()'), /Mức sảnh vừa đổi/); assert.equal(app.q('SELECT COUNT(*) n FROM choi_van').get().n, 0); khongNghi(app);
+  await bam({ p: 700 }); assert.equal(app.q('SELECT COUNT(*) n FROM choi_van').get().n, 1); khongNghi(app);
 });
