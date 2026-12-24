@@ -1413,4 +1413,18 @@ Chưa có ván nào trong khoảng này.|この期間のゲームはありませ
 Bạn đã dùng hết lượt của bộ mã này.|このコードセットの利用回数を使い切りました。
 Tài khoản này chưa phải đại lý.|このアカウントは代理店ではありません。
 Người này không thuộc nhánh của bạn.|この人はあなたの系列にいません。
+Lô Tô|ロト
+Chọn mức rồi dò số|賭け額を選んで抽選
+Đổi tờ|カード交換
+Bi #/#|ボール #/#
+Dò nhanh|高速抽選
+Dò số|抽選
+Đang kêu số|番号を読み上げ中
+Kinh ở bi thứ #!|#球目でライン完成！
+Chưa kinh.|ラインなし。
+Kinh trước bi #|#球目より前にライン
+Tờ có # hàng, mỗi hàng # số.|カードは#行で、各行に#個の番号があります。
+Mỗi ván rút tối đa # bi trong # số, hàng nào đủ # số trước là Kinh.|各回最大#球を抽選し（番号は全#個）、#個すべてが最初にそろった行で当たりです。
+Kinh càng sớm hệ số càng cao; tờ nào cũng có cơ hội như nhau.|ラインが早いほど倍率が高く、どのカードも確率は同じです。
+Các bi đã ra|出たボール
 `);

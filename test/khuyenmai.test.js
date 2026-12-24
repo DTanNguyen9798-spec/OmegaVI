@@ -106,3 +106,13 @@ test('tự xóa tài khoản: nhật ký mã không còn giữ tên người đ�
   assert.doesNotMatch(JSON.stringify(m.app.q("SELECT ai, nd FROM km_nk WHERE vai <> 'qt'").all()), /con_a|dai_ly/, 'sổ chỉ giữ mã số');
   assert.doesNotMatch(JSON.stringify(await nk()), /con_a/);
 });
+
+test('đại lý bị khóa tài khoản thì mã đã phát không đổi được nữa; mở khóa thì đổi lại được', async t => {
+  const m = await mo(t), { a, con, q, bo } = await dung(m);
+  const [ma] = (await a.post('dl/tao', { bo, so: 1, luot: 1 })).j.ds, truoc = con.chip();
+  const khoa = locked => q.post('admin/player/lock', { id: a.id, locked, reason: 'nghi gian lận' });
+  assert.equal((await khoa(true)).status, 200);
+  assert.equal((await con.doi(ma)).status, 400); assert.equal(con.chip(), truoc);
+  assert.equal((await khoa(false)).status, 200);
+  assert.equal((await con.doi(ma)).status, 200); assert.equal(con.chip(), truoc + 100);
+});

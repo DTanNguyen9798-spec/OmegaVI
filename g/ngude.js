@@ -1413,4 +1413,18 @@ Chưa có ván nào trong khoảng này.|Keine Runden in diesem Zeitraum.
 Bạn đã dùng hết lượt của bộ mã này.|Deine Nutzungen für dieses Code-Set sind aufgebraucht.
 Tài khoản này chưa phải đại lý.|Dieses Konto ist kein Agent.
 Người này không thuộc nhánh của bạn.|Diese Person ist nicht in deinem Zweig.
+Lô Tô|Lotto-Bingo
+Chọn mức rồi dò số|Einsatz wählen und ziehen
+Đổi tờ|Neue Karte
+Bi #/#|Kugel #/#
+Dò nhanh|Schnell ziehen
+Dò số|Ziehen
+Đang kêu số|Zahlen werden gerufen
+Kinh ở bi thứ #!|Reihe voll mit Kugel #!
+Chưa kinh.|Keine Reihe.
+Kinh trước bi #|Reihe vor Kugel #
+Tờ có # hàng, mỗi hàng # số.|Eine Karte hat # Reihen mit je # Zahlen.
+Mỗi ván rút tối đa # bi trong # số, hàng nào đủ # số trước là Kinh.|Pro Runde werden höchstens # von # Kugeln gezogen; die erste Reihe mit allen # Zahlen gewinnt.
+Kinh càng sớm hệ số càng cao; tờ nào cũng có cơ hội như nhau.|Je früher die Reihe, desto höher der Faktor; jede Karte hat die gleiche Chance.
+Các bi đã ra|Gezogene Kugeln
 `);
