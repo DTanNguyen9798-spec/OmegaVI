@@ -196,6 +196,9 @@
   pmOut = pmGui('pmOut', () => 'danh', () => ({ la: pmSel }));
   pmMyTake = pmGui('pmMyTake', an => an ? 'an' : 'boc', () => ({}));
 
+  // Ghe quan tri ngoi (dev/ban.js) lam van dung lai o luot may: goi khi may chu bao di tiep duoc
+  window.choiMayTiep = tro => { const g = w.live[tro]; if (g?.may && !g.done && g.turn && !tlPhat && !pmPhat) return buoc(tro, 'may', {}, 0, dienBai(tro, tro === 'phom' ? pmNhan : tlNhan)); };
+
   // ----- Ban ca: vien trung ca xep hang, gom loat gui len; may chu tru chip va rut con nao bi bat -----
   // Vien dang bay hay dang cho gui CHUA tru o dau ca, chi giu cho (treo): dong trang, mat mang thi coi nhu chua ban, khong mat va khong nhan doi chip.
   // Loat da gui ma mat cau tra loi: net.js gui lai cung ma, qua so lan thi nap lai vi tu may chu
