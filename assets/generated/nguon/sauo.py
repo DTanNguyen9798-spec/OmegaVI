@@ -162,6 +162,8 @@ def xuyen(R_, r, m, loc=(0, 0, 0), rot=(PI / 2, 0, 0), cha=None):
 
 def chu(txt, size, m, loc, dun=.05, font='C:/Windows/Fonts/timesbd.ttf', cha=None):
     cu = bpy.data.curves.new('t', 'FONT'); cu.body = txt; cu.size = size; cu.align_x = 'CENTER'; cu.align_y = 'CENTER'; cu.extrude = dun; cu.bevel_depth = size * .016
+    if not os.path.exists(font):  # may Linux: Liberation cung be rong chu voi Arial, Times
+        font = '/usr/share/fonts/truetype/liberation/Liberation' + ('Sans' if 'arial' in font else 'Serif') + '-Bold.ttf'
     if os.path.exists(font):
         cu.font = bpy.data.fonts.load(font)
     o = bpy.data.objects.new('t', cu); C.objects.link(o); o.location = loc; o.rotation_euler = (PI / 2, 0, 0); cu.materials.append(m)
@@ -539,22 +541,29 @@ def v_thap():
     tam(co, .05, M((.45, .004, .012), 0, .45, Coat_Weight=.3), loc=(0, -.02, 0), vat=.01, cha=g)
     g.scale = (.98,) * 3; g.location.z = -.05
 
-def v_nguoi():  # do nghe nguoi leo: mu tho mo vang co den, cuoc, cuon day (thay nhan vat)
-    moi(mau=56); den_studio(1.1);
-    g = nhom(px(468, 412, -1.6), (math.radians(8), 0, math.radians(-18)), .82)
-    day = M((.33, .17, .05), 0, .75)
-    for i in range(4):
-        xuyen(.82 - i * .03, .085, day, (R(-.05, .05), .1 + .05 * i, -.62 + i * .11), (R(-.08, .08), R(-.08, .08), 0), cha=g)
-    mu = vang(.24, (.90, .50, .08))
-    them(tien([(0, .92), (.30, .89), (.55, .74), (.70, .48), (.75, .10), (.78, -.02), (.98, -.10), (1.0, -.16), (.93, -.18), (.70, -.12), (0, -.12)], 96), mu, (0, 0, -.02), cha=g)
-    ong([(0, -.74, .10), (0, -.56, .72), (0, 0, .95), (0, .56, .72), (0, .74, .10)], [.07] * 5, mu, cha=g)
-    xuyen(.76, .065, go((.14, .05, .015), .5), (0, 0, .09), (0, 0, 0), cha=g)
-    them(tien([(0, -.12), (.26, -.12), (.31, .02), (.31, .14), (.24, .14), (0, .10)], 48), vang(.15), (0, -.80, .36), (PI / 2, 0, 0), cha=g)
-    cau(.22, (0, -.90, .36), phat((1, .82, .45), 9), sc=(1, .45, 1), cha=g)
-    can = go((.28, .12, .035))
-    ong([(-1.25, .35, -.55), (.02, .5, .40), (1.0, .55, 1.15)], [.09, .08, .075], can, cha=g)
-    thep = M((.33, .35, .40), 1, .28)
-    ong([(.52, .55, 1.50), (.82, .55, 1.36), (1.02, .55, 1.14), (1.14, .55, .86), (1.14, .55, .54)], [.008, .07, .13, .07, .008], thep, cha=g)
+def v_nguoi():  # do nghe nguoi leo: mu tho mo son vang co den, cuoc cheo sau mu, ca hai mui cuoc lo ra tren nen troi
+    moi(mau=64); den_studio(1.0); area((-1.5, -7, 2), 170, 2.6, (1, .95, .86), px(478, 400))
+    g = nhom(px(482, 430, -1.6), (math.radians(14), 0, math.radians(-24)), .86)
+    vo_mu = son((.95, .42, .015), .2); vg = vang(.2, (1, .70, .24), False); nau = M((.10, .035, .012), 0, .5)
+    P = [(0, .90), (.28, .87), (.52, .75), (.68, .54), (.76, .28), (.79, .0)]
+    them(tien(P, 128), vo_mu, cha=g)
+    them(tien([(.74, .03), (.80, .05), (.96, -.03), (1.05, -.10), (1.06, -.14), (1.03, -.16), (.92, -.11), (.74, -.06)], 128), vo_mu, cha=g)
+    xuyen(1.045, .035, vg, (0, 0, -.13), (0, 0, 0), cha=g)
+    xuyen(.785, .05, nau, (0, 0, .09), (0, 0, 0), cha=g)
+    for x in (-.24, 0, .24):  # ba gan noi doc mu
+        ong([(x, -math.cos(t) * .80 * math.sqrt(1 - (x / .82) ** 2), .08 + math.sin(t) * .82 * math.sqrt(1 - (x / .82) ** 2)) for t in (PI * i / 12 for i in range(13))], [.05 if x else .075] * 13, vo_mu if x else vg, cha=g, doan=4)
+    them(tien([(0, -.16), (.29, -.16), (.36, -.02), (.37, .12), (.33, .17), (.27, .13), (.25, .06), (0, .04)], 64), vg, (0, -.84, .34), (PI / 2, 0, 0), cha=g)
+    cau(.25, (0, -.92, .34), phat((1, .84, .5), 7), sc=(1, .35, 1), cha=g)
+    # cuoc: khung rieng nam trong mat anh, can thang, dau thep cong hai mui nhon
+    c = nhom(px(486, 405, .1), (0, math.radians(43), 0), .92)
+    ong([(0, 0, -1.72), (0, 0, -.6), (0, 0, 1.30)], [.105, .085, .08], go((.50, .24, .075), .4), cha=c)
+    for z in (-1.62, -1.40): xuyen(.10, .03, vg, (0, 0, z), (0, 0, 0), cha=c)
+    thep = M((.62, .66, .74), 1, .3); n = 24; tren, duoi = [], []
+    for i in range(n + 1):
+        t = i / n * 2 - 1; a = t * .92; w = .15 * (1 - abs(t) ** 1.7) + .008; R0 = 1.12
+        for ds, r in ((tren, R0 + w), (duoi, R0 - w)): ds.append((r * math.sin(a), r * math.cos(a)))
+    tam(tren + duoi[::-1], .15, thep, loc=(0, 0, .02), vat=.035, cha=c)
+    hop((.30, .27, .40), (0, 0, 1.13), vg, b=.05, cha=c)
 
 def v_vong():  # banh xe: nhin thang vi quay trong o; o son mai, vanh dong, den vanh
     moi(mau=56); den_studio(.45); area((0, -7, 2.5), 60, 4, (1, .94, .86))
@@ -579,7 +588,7 @@ def v_vong():  # banh xe: nhin thang vi quay trong o; o son mai, vanh dong, den 
         dung = i in (0, n // 2); rc = 1.22 if i == 0 else 1.45 if dung else 1.40
         if dung: co = .52
         t = chu(nhan[i], co, chu_mau.get(nhan[i], trang), (rc * math.sin(am), -.12, rc * math.cos(am)), .02, font='C:/Windows/Fonts/arialbd.ttf', cha=g)
-        t.data.offset = co * .012
+        t.data.offset = co * .004; t.data.space_character = 1.06
         q = 0 if dung else am - PI / 2 if am < PI else am + PI / 2
         t.rotation_euler = (Euler((0, q, 0)).to_matrix() @ Euler((PI / 2, 0, 0)).to_matrix()).to_euler()
     xuyen(2.04, .055, vg, (0, -.10, 0), cha=g)
@@ -590,8 +599,11 @@ def v_vong():  # banh xe: nhin thang vi quay trong o; o son mai, vanh dong, den 
         cau(.085, (2.22 * math.sin(a), -.22, 2.22 * math.cos(a)), den, cha=g, seg=16)
         xuyen(.095, .022, vg, (2.22 * math.sin(a), -.21, 2.22 * math.cos(a)), cha=g)
     them(tien([(0, .0), (.74, .0), (.74, .14), (.66, .20), (.58, .16), (.52, .22), (0, .34)], 96), vg, (0, -.08, 0), (PI / 2, 0, 0), cha=g)
-    them(tien([(0, 0), (.54, 0), (.50, .08), (0, .11)], 96), M((.20, .002, .012), 0, .7, Specular_IOR_Level=.1), (0, -.36, 0), (PI / 2, 0, 0), cha=g)
-    l = chu('Lộc', .60, M((1, .86, .42), 0, .5, Emission_Color=(1, .80, .34, 1), Emission_Strength=1.5), (0, -.56, .02), .025, font='C:/Windows/Fonts/arialbd.ttf', cha=g)
+    them(tien([(0, 0), (.62, 0), (.59, .07), (0, .11)], 96), M((.62, .006, .02), 0, .5, Specular_IOR_Level=.2, Emission_Color=(.62, .006, .02, 1), Emission_Strength=.35), (0, -.36, 0), (PI / 2, 0, 0), cha=g)
+    xuyen(.625, .035, M((1, .72, .28), 1, .25, Emission_Color=(1, .55, .12, 1), Emission_Strength=.25), (0, -.36, 0), cha=g)
+    # chu to, mau nga sang tren nen do tuoi, co lop chan sam phia sau de tach net o co o sanh
+    for y, m, day in ((-.50, M((.09, .0, .004), 0, .8), .045), (-.56, M((1, .93, .72), 0, .5, Emission_Color=(1, .90, .62, 1), Emission_Strength=1.1), .004)):
+        l = chu('Lộc', .68, m, (0, y, .0), .02, font='C:/Windows/Fonts/arialbd.ttf', cha=g); l.data.bevel_depth = day
 
 def v_kim():
     moi(mau=56); den_studio(1.0)

@@ -1,4 +1,5 @@
 # python sauo_xuat.py <thu muc png cua sauo.py> [anh xem thu] : nen webp vao du an (giu ten, co anh), ghep ban cua hai o bai
+# python sauo_xuat.py <thu muc png> chi leothap/nguoi,vongquay/vong : chi xuat vai lop (khong gom nen cua hai o bai)
 import sys, os
 from PIL import Image, ImageDraw, ImageFilter
 D = sys.argv[1]; G = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
@@ -22,6 +23,15 @@ def luu(im, f, q=82):
     global tong
     p = os.path.join(G, f); im.save(p, quality=q, method=6); tong += os.path.getsize(p)
 
+def trong_suot(im):
+    im.putalpha(im.getchannel('A').point(lambda a: 0 if a < 3 else a)); return im
+
+if len(sys.argv) > 3 and sys.argv[2] == 'chi':
+    for t in sys.argv[3].split(','):
+        tro, n = t.split('/'); im = mo(f'{tro}-{n}')
+        luu(im.convert('RGB'), f'{tro}/lop/nen.webp', 80) if n == 'nen' else luu(trong_suot(im), f'{tro}/lop/{n}.webp', 76 if n == 'nguoi' else 82)
+    sys.exit()
+
 for tro, ds in LOP.items():
     o = Image.new('RGBA', (640, 640))
     for n in ds:
@@ -31,7 +41,7 @@ for tro, ds in LOP.items():
                 im = ban(im)
             luu(im.convert('RGB'), f'{tro}/lop/nen.webp', 80)
         else:
-            im.putalpha(im.getchannel('A').point(lambda a: 0 if a < 3 else a)); luu(im, f'{tro}/lop/{n}.webp')
+            luu(trong_suot(im), f'{tro}/lop/{n}.webp', 76 if n == 'nguoi' else 82)
         o.alpha_composite(im)
     xem.append(o)
 for k in ['man', 'chom', 'khe', 'mang', 'thanh', 'xoai', 'dua', 'ong']:

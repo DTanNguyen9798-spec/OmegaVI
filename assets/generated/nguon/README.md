@@ -46,8 +46,8 @@ Cảnh rồng đấu hổ ở bảng quảng cáo và ô Rồng Hổ (`rongho/`)
 
 Hình thêm 24/12/2026 (chạy trong thư mục này, `T` là thư mục tạm ngoài repo; bước nặng mất 10-15 phút):
 
-- `slhinh.py`: 17 hình `trong/lop/sl*.webp`. `python slhinh.py T het`, rồi `python slhinh.py T xuat` (cần đủ 17 PNG).
-- `sauo.py`: ô sảnh Vườn Trái, Cào Thẻ, Leo Tháp, Vòng Quay, Poker Đổi Bài, Bài Cào. `node sauo_la.js T/la`, `python sauo.py T/ra T/la het`, `python sauo_xuat.py T/ra T/xem.png`.
+- `slhinh.py`: 17 hình `trong/lop/sl*.webp`. `python slhinh.py T het`, rồi `python slhinh.py T xuat` (cần đủ 17 PNG); làm lại vài hình: `python slhinh.py T cuoi,banh`, `python slhinh.py T xuat cuoi,banh`.
+- `sauo.py`: ô sảnh Vườn Trái, Cào Thẻ, Leo Tháp, Vòng Quay, Poker Đổi Bài, Bài Cào. `node sauo_la.js T/la`, `python sauo.py T/ra T/la het`, `python sauo_xuat.py T/ra T/xem.png`; xuất vài lớp: `python sauo_xuat.py T/ra chi leothap/nguoi,vongquay/vong`.
 - `vatpham.py`: huy hiệu Phỏm, thuyền, ngọc trong `trong/lop`. `python vatpham.py T macu,makhi,ththuyen,kbngoc`.
 
 Ngoại lệ: hình người chia bài ở assets/generated/longhoban dùng lưới cơ thể MakeHuman (giấy phép CC0), xem README trong thư mục nguon của nó.

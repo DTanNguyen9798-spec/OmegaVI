@@ -1,6 +1,6 @@
 # 17 hinh cua Pho Den Long va Dem Trung Thu (trong/lop/sl*.webp): son mai, lua, ngoc, dong co.
 # python slhinh.py <thu muc ra png> [ten,...|het]      NHANH=1 dung thu nhanh
-# python slhinh.py <thu muc ra png> xuat               cat, can giua 288x288, vien toi, ghi ../trong/lop/sl*.webp
+# python slhinh.py <thu muc ra png> xuat [ten,...]     cat, can giua 288x288, vien toi, ghi ../trong/lop/sl*.webp
 import os, sys, math, random
 OUT = os.path.abspath(sys.argv[1]); TEN = sys.argv[2] if len(sys.argv) > 2 else 'het'
 G = os.path.dirname(os.path.abspath(__file__))
@@ -8,7 +8,7 @@ DS = 'xanh tim quat banh trong meo lan wild lixi buoi ca sao banhtt tho cuoi han
 
 def xuat():
     from PIL import Image, ImageFilter
-    for n in DS:
+    for n in (sys.argv[3].split(',') if len(sys.argv) > 3 else DS):
         a = Image.open(f'{OUT}/{n}.png').convert('RGBA')
         a = a.crop(a.getchannel('A').point(lambda v: 255 if v > 12 else 0).getbbox())
         k = 270 / max(a.size); a = a.resize((max(1, round(a.width * k)), max(1, round(a.height * k))), Image.LANCZOS)
@@ -37,7 +37,7 @@ R = random.uniform; TAU = math.pi * 2; rad = math.radians
 def canh():
     global S, C
     bpy.ops.wm.read_factory_settings(use_empty=True); S = bpy.context.scene; C = S.collection; _M.clear()
-    S.render.engine = 'CYCLES'; S.render.threads_mode = 'FIXED'; S.render.threads = 3
+    S.render.engine = 'CYCLES'; S.render.threads_mode = 'FIXED'; S.render.threads = int(os.environ.get('LUONG', '3'))
     c = S.cycles; c.samples = 24 if NHANH else 72; c.use_denoising = True; c.max_bounces = 7; c.sample_clamp_indirect = 6
     S.render.film_transparent = True; S.render.resolution_x = S.render.resolution_y = 320 if NHANH else 640
     S.view_settings.view_transform = 'Khronos PBR Neutral'; S.render.image_settings.color_mode = 'RGBA'
@@ -167,6 +167,11 @@ def lathe(prof, m, loc=(0, 0, 0), N=96, gan=None, sc=(1, 1, 1), rot=(0, 0, 0), p
             a = i * TAU / N; k = gan(a, z) if gan else 1; v.append((r * k * math.cos(a), r * k * math.sin(a), z))
     f = [(q * N + i, q * N + (i + 1) % N, (q + 1) * N + (i + 1) % N, (q + 1) * N + i) for q in range(len(prof) - 1) for i in range(N)]
     return add(mesh(v, f), m, loc, rot, sc, not phang)
+def muot(P, k=10):
+    """bien dang tien cong deu qua cac diem (Catmull-Rom): vien ngoai khong gay goc"""
+    f = lambda a, b, c, d, t: .5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (3 * b - a - 3 * c + d) * t ** 3)
+    Q = [P[0], *P, P[-1]]
+    return [(max(0, f(*(q[0] for q in Q[n:n + 4]), i / k)), f(*(q[1] for q in Q[n:n + 4]), i / k)) for n in range(len(P) - 1) for i in range(k)] + [P[-1]]
 def ball(c, r, m, sc=(1, 1, 1), rot=(0, 0, 0), seg=48):
     bm = bmesh.new(); bmesh.ops.create_uvsphere(bm, u_segments=seg, v_segments=seg // 2, radius=r); me = bpy.data.meshes.new('b'); bm.to_mesh(me); bm.free()
     return add(me, m, c, rot, sc)
@@ -356,10 +361,10 @@ def h_banh():   # dao tien bang ngoc hong, la ngoc bich, de dong
     s2 = nt.nodes.new('ShaderNodeMath'); s2.operation = 'ADD'; nt.links.new(mr.outputs[0], s2.inputs[0]); nt.links.new(ad.outputs[0], s2.inputs[1])
     col = ramp(nt, s2.outputs[0], [(.08, (.85, .74, .5)), (.45, (.88, .42, .3)), (.72, (.68, .04, .09)), (.98, (.3, .0, .035))])
     nt.links.new(col, b.inputs['Base Color']); nt.links.new(col, b.inputs['Emission Color']); b.inputs['Emission Strength'].default_value = .06
-    lathe(P, m, gan=gan, N=N, loc=(0, 0, .02))
+    lathe(muot(P), m, gan=gan, N=N, loc=(0, 0, .02))
     la_g = ngoc((.008, .13, .055), (.06, .34, .15), 3, .04, .16)
-    la_((-.06, -.52, -.47), (-1.0, -.1, .34), .27, la_g, vang())
-    la_((.06, -.52, -.47), (1.0, -.1, .3), .27, la_g, vang())
+    la_((-.05, -.72, -.5), (-1.02, .0, .32), .27, la_g, vang(), .16)
+    la_((.05, -.72, -.5), (1.02, .0, .28), .27, la_g, vang(), .16)
     la_((-.02, -.2, -.5), (-.55, -.3, -.1), .15, la_g, vang(), .08)
     lathe([(0, -.55), (.42, -.56), (.5, -.62), (.36, -.66), (.34, -.72), (.56, -.82), (.56, -.87), (0, -.87)], dong(), N=96)
     vong((0, 0, -.62), .5, .022, vang(), ngang=True); vong((0, 0, -.84), .565, .02, vang(), ngang=True)
@@ -549,13 +554,13 @@ def h_lixi():
     bang('MIỄN PHÍ', -.6, 1.82, .52, .345, -.55)
 
 def h_buoi():
-    m, b, nt = nen('buoi', Roughness=.16, Coat_Weight=1, Coat_Roughness=.04, Subsurface_Weight=.4, Subsurface_Scale=.1)
+    m, b, nt = nen('buoi', Roughness=.3, Coat_Weight=.7, Coat_Roughness=.1, Subsurface_Weight=.4, Subsurface_Scale=.1)
     col = ramp(nt, nhieu(nt, 2.6, 9, 1.6), [(.32, (.025, .17, .03)), (.5, (.2, .42, .06)), (.56, (.55, .66, .2)), (.7, (.08, .28, .045))])
     nt.links.new(col, b.inputs['Base Color']); nt.links.new(col, b.inputs['Emission Color']); b.inputs['Emission Strength'].default_value = .05
     v = nt.nodes.new('ShaderNodeTexVoronoi'); v.inputs['Scale'].default_value = 19; tc = nt.nodes.new('ShaderNodeTexCoord'); nt.links.new(tc.outputs['Object'], v.inputs[0])
-    bump(nt, b, ramp(nt, v.outputs['Distance'], [(.0, (0, 0, 0)), (.55, (1, 1, 1))]), .55, .05)
+    bump(nt, b, ramp(nt, v.outputs['Distance'], [(.0, (0, 0, 0)), (.55, (1, 1, 1))]), .28, .035)
     P = [(0, -.82), (.4, -.79), (.7, -.62), (.86, -.33), (.86, -.04), (.73, .22), (.5, .4), (.31, .55), (.23, .72), (.12, .82), (0, .84)]
-    lathe(P, m, N=128, gan=lambda a, z: 1 + .018 * math.sin(a * 5 + z * 2))
+    lathe(muot(P), m, N=128, gan=lambda a, z: 1 + .018 * math.sin(a * 5 + z * 2))
     tube([(0, 0, .8), (-.02, -.02, .98), (.08, -.04, 1.1)], .06, dong(), lambda t: 1 - .35 * t)
     vong((0, 0, .82), .1, .03, dong(), ngang=True)
     la_g = ngoc((.005, .1, .045), (.04, .27, .13), 3, .03, .14)
@@ -704,64 +709,66 @@ def h_tho():
     lathe([(0, -.83), (.98, -.83), (1.02, -.88), (.94, -.92), (.98, -.98), (0, -.98)], son((.02, .06, .045), vay=.05), N=96, sc=(1, .55, 1))
     vong((0, 0, -.85), 1.015, .022, g, 1, .55, True)
 
-def dauTuong(c, r, m):
+def dauTuong(c, r, m, may=.18, mieng=-.45, net=None):   # may, mieng: do cao dau trong long may va giua mieng (net mat hien); net: mau may, mat, mieng
+    net = net or m
     x, y, z = c
     lien([((x, y, z), (r, r * .9, r * 1.12)), ((x, y - r * .1, z - r * .55), (r * .6, r * .7, r * .55))], m, .008, 4)
     for s in (-1, 1):
-        tube([(x + s * r * .66, y - r * .88, z + r * .02), (x + s * r * .38, y - r * .98, z - r * .06), (x + s * r * .12, y - r * .95, z + r * .02)], r * .045, m)
-        tube([(x + s * r * .72, y - r * .84, z + r * .3), (x + s * r * .38, y - r * .97, z + r * .34), (x + s * r * .08, y - r * .95, z + r * .18)], r * .05, m)
+        tube([(x + s * r * .66, y - r * .88, z + r * .02), (x + s * r * .38, y - r * .98, z - r * .06), (x + s * r * .12, y - r * .95, z + r * .02)], r * .045, net)
+        tube([(x + s * r * .72, y - r * .84, z + r * .3), (x + s * r * .38, y - r * .97, z + r * .34), (x + s * r * .08, y - r * .95, z + r * may)], r * .05, net)
     tube([(x, y - r * .93, z + r * .2), (x, y - r * 1.12, z - r * .2)], r * .085, m, lambda t: .6 + .6 * t)
-    tube([(x - r * .2, y - r * .93, z - r * .48), (x, y - r * .98, z - r * .45), (x + r * .2, y - r * .93, z - r * .48)], r * .05, m)
+    tube([(x - r * .2, y - r * .93, z - r * .48), (x, y - r * .98, z + r * mieng), (x + r * .2, y - r * .93, z - r * .48)], r * .05, net)
 
-def h_cuoi():   # tuong dong gi xanh: chu Cuoi thoi sao duoi goc da
-    m, b, nt = nen('gix', Metallic=.85, Roughness=.34)
-    ao = nt.nodes.new('ShaderNodeAmbientOcclusion'); ao.inputs['Distance'].default_value = .14
-    f = ramp(nt, ao.outputs['AO'], [(.5, (1, 1, 1)), (.92, (0, 0, 0))])
-    dg = ramp(nt, nhieu(nt, 3.4, 9, .6), [(.34, (.5, .27, .09)), (.52, (.85, .52, .2)), (.7, (1.0, .7, .32))])
-    nt.links.new(tron_mau(nt, f, dg, (.035, .2, .15)), b.inputs['Base Color'])
-    g = vang()
-    # than cay va canh
-    than = go_((.24, .12, .06))
-    for p, r in ((((.62, .35, -.8), (.55, .35, -.3), (.68, .34, .1), (.45, .33, .52), (.1, .32, .72)), .15),
-                 (((.66, .4, -.8), (.8, .36, -.2), (.8, .35, .34), (.62, .34, .7)), .1),
-                 (((.55, .33, .3), (.15, .34, .42), (-.35, .34, .76), (-.66, .34, .7)), .075),
-                 (((.5, .3, -.75), (.32, .1, -.82), (.1, -.1, -.84)), .09)):
-        tube(p, r, kim((.5, .29, .11), (.02, .012, .006), .4, 'than'), lambda t: 1 - .45 * t)
-    la_g = [ngoc((.008, .12, .06), (.05, .32, .17), 4, .05, .18), ngoc((.02, .2, .06), (.16, .45, .14), 4, .05, .18)]
+def h_cuoi():   # phap lam: chu Cuoi ao son do thoi sao, khoi lon it chi tiet de con doc duoc o 64 px
+    g = vang(); da_ = nen('da', Base_Color=(.86, .44, .20, 1), Roughness=.3, Coat_Weight=.6, Coat_Roughness=.08, Emission_Color=(.86, .40, .17, 1), Emission_Strength=.09)[0]
+    ao = son((.62, .02, .02), rough=.2); quan = son((.02, .11, .36), rough=.22)
+    # cay da: mot goc, tan la la ba dam ngoc lon phu la nho cung tong
+    than = kim((.42, .22, .085), (.03, .015, .008), .42, 'than')
+    for p, r in ((((.74, .36, -.86), (.7, .36, -.35), (.78, .36, .1), (.6, .36, .55)), .19), (((.74, .36, .0), (.45, .36, .34), (.1, .36, .56)), .1), (((.62, .3, -.8), (.45, .12, -.86)), .1), (((.8, .3, -.76), (.86, .1, -.88)), .1)):
+        tube(p, r, than, lambda t: 1.15 - .4 * t)
+    la_m = [ngoc((.012, .17, .075), (.05, .33, .15), 3, .05, .2), ngoc((.02, .23, .08), (.09, .42, .17), 3, .05, .2)]
     random.seed(5)
-    cum = [(-.74, .7), (-.46, .9), (-.14, 1.02), (.2, 1.04), (.52, .92), (.78, .7), (.9, .42), (-.22, .78), (.34, .74), (.66, .5), (-.84, .46), (-.62, .82), (.04, .9), (.8, .56)]
-    for k, (x, z) in enumerate(cum):
-        for i in range(6):
-            a = i * TAU / 6 + k + R(-.4, .4); L = R(.17, .3)
-            la_((x + .04 * math.cos(a), .2 + R(-.12, .14), z + .04 * math.sin(a)), (L * math.cos(a), R(-.12, .0), L * math.sin(a)), .1, random.choice(la_g), g, .04)
-    # nguoi: tuong dong, ngoi co mot goi, ao va nep, doi non la
-    tube([(-.02, -.1, -.66), (-.3, -.3, -.7), (-.5, -.36, -.7)], .13, m, lambda t: 1 - .2 * t)          # dui trai xep
-    tube([(-.5, -.36, -.71), (-.26, -.52, -.74), (.04, -.54, -.75)], .1, m, lambda t: 1 - .3 * t)
-    ball((.09, -.56, -.75), .075, m, (1.5, .9, .7))
-    tube([(.0, -.1, -.64), (.2, -.34, -.42), (.3, -.44, -.27)], .13, m, lambda t: 1 - .2 * t)             # goi phai dung
-    tube([(.3, -.44, -.28), (.31, -.44, -.52), (.3, -.42, -.74)], .1, m, lambda t: 1 - .3 * t)
-    ball((.3, -.5, -.77), .075, m, (.9, 1.5, .65))
-    vong((.3, -.425, -.66), .085, .014, g, ngang=True)
-    lien([((-.08, -.1, -.42), (.24, .19, .3)), ((-.08, -.12, -.12), (.27, .17, .16)), ((-.3, -.12, -.09), (.12, .12, .11)), ((.14, -.12, -.09), (.12, .12, .11)), ((-.08, -.1, -.62), (.3, .22, .14))], m, .012, 4)
-    for s in (-1, 1):   # vat ao
-        tube([(-.08 + s * .1, -.24, .02), (-.08 + s * .03, -.3, -.12), (-.09, -.3, -.4)], .014, g)
-    vong((-.08, -.1, -.43), .245, .032, g, 1, .84, True)
-    tube([(-.36, -.13, -.1), (-.56, -.3, -.24), (-.44, -.44, -.14), (-.32, -.5, -.08)], .082, m, lambda t: 1 - .35 * t)
-    tube([(.2, -.13, -.1), (.42, -.32, -.18), (.34, -.46, -.06), (.24, -.5, .02)], .082, m, lambda t: 1 - .35 * t)
-    for x, z in ((-.32, -.085), (.24, .04)):   # ban tay om sao
-        for k in range(4): tube([(x + k * .036 - .05, -.5, z - .05 + k * .008), (x + k * .036 - .05, -.575, z + k * .008), (x + k * .036 - .05, -.53, z + .05 + k * .008)], .02, m)
-    dauTuong((-.08, -.2, .22), .185, m)
-    nl = kim((.95, .66, .3), (.12, .055, .015), .3, 'non')
-    for o in [lathe([(.0, .3), (.03, .285), (.2, .13), (.41, -.03), (.415, -.045), (.38, -.03), (.0, .1)], nl, (-.08, -.2, .36), 96, rot=(rad(-9), rad(-7), 0))]: pass
-    for t in (.25, .45, .65, .85, 1): 
-        q = vong((0, 0, .29 - .325 * t), .03 + .383 * t, .009 if t < 1 else .02, g, ngang=True); q.location = (-.08, -.2, .36); q.rotation_euler = (rad(-9), rad(-7), 0)
-    # sao truc
-    p0 = Vector((-.5, -.53, -.125)); p1 = Vector((.66, -.53, .125))
-    tube([tuple(p0), tuple(p1)], .042, g, smooth=False)
-    for t in (0, .12, .93, 1): q = p0.lerp(p1, t); ball(tuple(q), .056, dong(), (.6, 1, 1), (0, rad(-12.6), 0))
-    for t in (.56, .64, .72, .8): q = p0.lerp(p1, t); ball((q.x, q.y - .038, q.z + .008), .015, son((.02, .008, .004)))
-    lathe([(0, -.82), (.86, -.82), (.92, -.87), (.82, -.91), (.9, -1.0), (0, -1.0)], son((.02, .012, .01), vay=.05), N=96, sc=(1, .6, 1))
-    vong((0, 0, -.85), .91, .024, g, 1, .6, True)
+    for cx, cz, rx, rz in ((-.46, .66, .48, .26), (.74, .56, .42, .28), (.18, .82, .58, .31)):
+        ball((cx, .38, cz), 1, la_m[0], (rx * .9, .24, rz * .88))
+        ds = []
+        for h in range(5):          # la xep vay tu ngoai vao, dau la huong ra mep va xuong
+            q = 1 - h * .22; sl = max(1, round(15 * q))
+            for i in range(sl):
+                a = (i + .5 * (h % 2)) * TAU / sl; x, z = q * math.cos(a), q * math.sin(a)
+                ds.append((x, z, h))
+        for x, z, h in ds:
+            d = Vector((x * .8, 0, z * .8 - .35)).normalized() * .2
+            la_((cx + x * rx * .84, .16 - .055 * h, cz + z * rz * .8), (d.x, -.03, d.z), .085, la_m[h % 2], la_m[1], .03)
+    # nguoi: dung o co nho roi phong to quanh chan
+    dau = set(C.objects)
+    tube([(-.02, -.1, -.66), (-.3, -.3, -.7), (-.52, -.36, -.7)], .14, quan, lambda t: 1 - .15 * t)      # dui trai xep
+    tube([(-.52, -.36, -.71), (-.26, -.52, -.74), (.02, -.54, -.75)], .11, quan, lambda t: 1 - .25 * t)
+    ball((.1, -.56, -.76), .08, da_, (1.5, .9, .7))
+    tube([(.0, -.1, -.64), (.2, -.34, -.42), (.32, -.44, -.27)], .14, quan, lambda t: 1 - .15 * t)        # goi phai dung
+    tube([(.32, -.44, -.28), (.33, -.44, -.52), (.32, -.42, -.70)], .115, quan, lambda t: 1 - .2 * t)
+    ball((.33, -.5, -.77), .08, da_, (.95, 1.5, .7))
+    lien([((-.08, -.1, -.42), (.25, .19, .3)), ((-.08, -.12, -.12), (.28, .17, .16)), ((-.3, -.12, -.09), (.13, .13, .12)), ((.14, -.12, -.09), (.13, .13, .12)), ((-.08, -.1, -.60), (.31, .23, .14))], ao, .012, 5)
+    tube([(-.2, -.25, .03), (-.1, -.31, -.1), (-.07, -.31, -.38)], .022, g); tube([(.04, -.25, .03), (-.04, -.31, -.1), (-.07, -.31, -.2)], .022, g)
+    vong((-.08, -.1, -.43), .235, .04, g, 1, .8, True)
+    for p in (((-.36, -.13, -.1), (-.58, -.3, -.24), (-.46, -.44, -.14)), ((.2, -.13, -.1), (.43, -.32, -.2), (.36, -.46, -.06))):
+        tube(p, .098, ao, lambda t: 1 - .1 * t)
+    for p in (((-.47, -.43, -.15), (-.36, -.52, -.075)), ((.365, -.45, -.07), (.27, -.52, .04))):
+        tube(p, .062, da_); ball(p[1], .078, da_, (1.15, .9, .9)); q = Vector(p[0]); ball(tuple(q), .1, g, (.8, .8, .8), seg=24)
+    ball((-.08, -.14, .08), .085, da_, (1, 1, 1.3))
+    dauTuong((-.08, -.2, .235), .2, da_, .3, -.54, son((.10, .025, .012), rough=.3))
+    nl = kim((1.0, .74, .34), (.30, .13, .03), .3, 'non'); non = (-.08, -.2, .405); ng = (rad(-6), rad(-7), 0)
+    lathe(muot([(0, .33), (.03, .315), (.22, .15), (.45, -.03), (.455, -.05), (.41, -.03), (0, .1)], 4), nl, non, 96, rot=ng)
+    for t, r in ((.5, .009), (1, .026)):
+        q = vong((0, 0, .32 - .36 * t), .03 + .425 * t, r, g, ngang=True); q.location = non; q.rotation_euler = ng
+    p0 = Vector((-.56, -.56, -.15)); p1 = Vector((.70, -.56, .15))      # sao truc
+    truc = kim((1.0, .80, .40), (.28, .13, .04), .28, 'truc')
+    tube([tuple(p0), tuple(p1)], .05, truc, smooth=False)
+    for t in (0, .5, 1): ball(tuple(p0.lerp(p1, t)), .066, dong(), (.55, 1, 1), (0, rad(-13.4), 0))
+    for t in (.6, .67, .74): q = p0.lerp(p1, t); ball((q.x, q.y - .046, q.z + .009), .017, son((.02, .008, .004)))
+    e = bpy.data.objects.new('nguoi', None); C.objects.link(e); k = 1.2; e.scale = (k,) * 3; e.location = (-.17, -.02, .84 * (k - 1))
+    for o in set(C.objects) - dau - {e}: o.parent = e
+    lathe([(0, -.82), (1.0, -.82), (1.06, -.87), (.96, -.91), (1.04, -1.0), (0, -1.0)], son((.02, .012, .01)), N=128, sc=(1, .72, 1))
+    vong((0, 0, -.85), 1.05, .03, g, 1, .72, True); vong((0, 0, -.985), 1.03, .024, g, 1, .72, True)
 
 def h_hang():   # tuong ngoc trang: tien nu cung trang khuyet vang
     j = ngoc((.66, .82, .76), (.92, .97, .93), 2.4, .1, .09); j2 = ngoc((.16, .5, .4), (.48, .78, .64), 3, .08, .09); g = vang()
