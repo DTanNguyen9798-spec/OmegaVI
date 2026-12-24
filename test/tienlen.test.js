@@ -1,5 +1,5 @@
 const test = require('node:test'), assert = require('node:assert'), { load } = require('./load.js');
-const g = load('g/tienlen.js');
+const g = load('g/tienlen.js', 'g/phom.js');
 // La viet tat: "3s 10h 2c" (s bich, c chuon, d ro, h co)
 g.run(`const P = s => s.split(' ').map(x => tlCode([{ J: 11, Q: 12, K: 13, A: 14 }[x.slice(0, -1)] || +x.slice(0, -1), 'scdh'.indexOf(x.slice(-1))]));
   const T = s => tlType(P(s)), B = (a, b) => tlBeats(T(a), T(b));`);

@@ -213,8 +213,10 @@ const PM_MAT = {
     <path d="M31 43C25 25 33 10 52 10S76 24 69 43L67 33Q64 27 60 25 47 28 38 23 33 29 33 34Z" fill="#17100f"/><path d="M38 21Q46 13 57 15M45 23Q56 23 64 21" fill="none" stroke="#6b5648" stroke-width="1" opacity=".8"/>`],
 };
 const PM_MAU = PM_DEN('pmDaL', '#f8d9ba', '#e6b48f', '#b97a5a') + PM_DEN('pmDaN', '#e6b58c', '#c98f66', '#8f5a3c') + PM_DEN('pmDaT', '#efc299', '#d39a6e', '#935b3c') + PM_DEN('pmAoL', '#b8324c', '#7a1730', '#3a0815') + PM_DEN('pmAoN', '#5a4630', '#33241a', '#120a06') + PM_DEN('pmAoT', '#33405f', '#1a2238', '#080c18') + PM_DEN('pmTocN', '#c9c4bc', '#8b857e', '#3f3b39');
-// Khung dong dung chung voi huy hieu Tien Len (tlBadge)
-const pmChan = k => { const [a, b, ve] = PM_MAT[k]; return `<defs>${PM_MAU}<radialGradient id="pmNen-${k}" cx=".32" cy=".28" r=".85"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></radialGradient><clipPath id="pmO-${k}"><circle cx="50" cy="50" r="40"/></clipPath></defs><image href="assets/generated/tienlen/lop/vanh.webp" width="100" height="100"/><g clip-path="url(#pmO-${k})"><path d="M0 0H100V100H0Z" fill="url(#pmNen-${k})"/><g transform="translate(3 5.500) scale(.94)">${ve()}</g></g>`; };
+// Dung chung voi ba may ban Tien Len, Dem La: tlBadge (g/tienlen.js) dua vao bo mat va bo mau rieng
+// Moi hinh mot bo id rieng: trung id voi hinh trong cua so dang dong thi mat mau da
+let pmSoChan = 0;
+const pmChan = (k, mat = PM_MAT, mau = PM_MAU) => { const [a, b, ve] = mat[k], so = ++pmSoChan; return `<defs>${mau}<radialGradient id="pmNen-${k}" cx=".32" cy=".28" r=".85"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></radialGradient><clipPath id="pmO-${k}"><circle cx="50" cy="50" r="40"/></clipPath></defs><image href="assets/generated/tienlen/lop/vanh.webp" width="100" height="100"/><g clip-path="url(#pmO-${k})"><path d="M0 0H100V100H0Z" fill="url(#pmNen-${k})"/><g transform="translate(3 5.500) scale(.94)">${ve()}</g></g>`.replace(/id="|url\(#/g, `$&c${so}-`); };
 let pmDue = 0; // gio bot se di; ve lai (cham bai, xep bai) khong duoc hen lai tu dau
 let pmTimer, pmSel = null, pmSort = 0;
 // Van do may chu giu (dev/choi.js): dien lai tung buoc may chu da tinh, cung cach voi tlPhat (g/tienlen.js)
