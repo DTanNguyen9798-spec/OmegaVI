@@ -90,7 +90,8 @@ async function may(t, tao) {
 test('DEV: đường so kỳ đọc số thật, dữ liệu mẫu không ghi vào sổ, cần quyền quản trị', async t => {
   const { app, a, khach } = await may(t, o => taoDev(o)), p = khach();
   const r = await p('POST', 'api/register', { name: 'nguoi_mot', pass: 'mat-khau-thu-1', w: { ...blank(), chip: 1000 } });
-  if (r.status === 200) await p('PUT', 'api/save', { uid: r.j.user.id, ver: r.j.ver, w: { ...r.j.w, chip: r.j.w.chip - 40, so: { taixiu: [100, 60, 4] } } });
+  assert.equal(r.j.w?.chip ?? 0, 0, 'DEV: không mang chip khách vào tài khoản');
+  if (r.status === 200) { const id = r.j.user.id, hom = new Date().toLocaleDateString('sv'); app.q("INSERT INTO tro_nguoi VALUES(?, ?, 'taixiu', 100, 60, 4)").run(id, hom); app.q("INSERT INTO tro_ngay VALUES(?, 'nguoi', 'taixiu', 100, 60, 4)").run(hom); } // ví khóa: PUT /api/save không ghi được số cược
   else { const id = Number(app.q("INSERT INTO players(name, key, salt, hash, w, created, seen) VALUES('n1', 'n1', x'00', x'00', ?, ?, ?)").run(JSON.stringify(blank()), Date.now(), Date.now()).lastInsertRowid), hom = new Date().toLocaleDateString('sv'); app.q("INSERT INTO tro_nguoi VALUES(?, ?, 'taixiu', 100, 60, 4)").run(id, hom); app.q("INSERT INTO tro_ngay VALUES(?, 'nguoi', 'taixiu', 100, 60, 4)").run(hom); }
   const dem = () => ['tro_ngay', 'tro_nguoi', 'nguon_ngay', 'players'].map(b => app.q(`SELECT COUNT(*) n FROM ${b}`).get().n), truoc = dem();
   const x = (await a('GET', 'api/admin/qt/bc/kytinh')).j, dat = x.so.bang.find(y => y.c === 'dat');

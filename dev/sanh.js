@@ -119,7 +119,7 @@
     const d = e.target.closest('button')?.dataset, id = tro();
     if (!d || !id) return;
     if (d.dev === 'mo') mo = !mo;
-    else if (d.dev === 'chip') { w.chip += 1e6; w.devCong = (w.devCong || 0) + 1e6; w.devBu = (w.devBu || 0) + 1e6; goc.save(); }
+    else if (d.dev === 'chip') { if (window.choiMayChu?.co()) taiKhoan.chuyen('dev/nap', { kieu: 'cong' }); else { w.chip += 1e6; w.devCong = (w.devCong || 0) + 1e6; w.devBu = (w.devBu || 0) + 1e6; goc.save(); } }
     else if (d.dev === 'lap') { if (lap[id]) { delete lap[id]; if (cho[id]) goi('next', { tro: id, kb: cho[id], lap: false }); } else if (cho[id] || hien?.tro === id) { lap[id] = cho[id] || hien.kb; if (goi('next', { tro: id, kb: lap[id], lap: true })) cho[id] = lap[id]; } }
     else if (d.dev === 'huy') { delete lap[id]; goi('clear', { tro: id }); delete cho[id]; mo = false; }
     else if (d.kb && goi('next', { tro: id, kb: d.kb })) { cho[id] = d.kb; if (lap[id]) lap[id] = d.kb; mo = false; }
@@ -135,7 +135,9 @@
     if (s !== daVe) nhan.innerHTML = daVe = s;
   }
   // Ban DEV tu nap chip thu (chu du an yeu cau): con duoi 1 trieu thi bu len 5 trieu, khi mo trang va khi mo tro
+  let dangNap = false; // da dang nhap thi may chu cong, trinh duyet khong tu sua vi
   function napThu() {
+    if (window.choiMayChu?.co()) { if (w.chip < 1e6 && !dangNap) { dangNap = true; taiKhoan.chuyen('dev/nap', { kieu: 'bu' }).finally(() => { dangNap = false; }); } return; }
     const them = 5e6 - w.chip;
     if (!(w.chip < 1e6)) return;
     w.chip += them; w.devCong = (w.devCong || 0) + them; w.devBu = (w.devBu || 0) + them; goc.save();
@@ -155,6 +157,7 @@
   let ver;
   async function hoi() {
     if (document.hidden) return;
+    if (window.choiMayChu?.co()) napThu();
     try {
       const r = await fetch('/api/dev/cho');
       if (!r.ok) return;

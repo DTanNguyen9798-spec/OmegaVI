@@ -129,6 +129,7 @@ function gan({ store, laDev, Err, GAMES, blank, day, cfg, setCfg, lim, reason, g
   // ===== So chip =====
   function nguon(pid, ng, dv, so) {
     if (!so) return;
+    if (!['dau', 'lech', 'epbai', 'xoa'].includes(ng)) store.lyDo?.(pid, dv, so, ng); // so cai (socai.js): cac muc kia khong doi vi luc nay, hay noi goi tu bao ly do
     const { loai } = q('SELECT loai FROM so_du WHERE pid = ?').get(pid), v = Math.max(0, so), r = Math.max(0, -so);
     q('INSERT INTO nguon_nguoi VALUES(?, ?, ?, ?, ?, ?) ON CONFLICT DO UPDATE SET vao = vao + excluded.vao, ra = ra + excluded.ra').run(pid, day(), ng, dv, v, r);
     q('INSERT INTO nguon_ngay VALUES(?, ?, ?, ?, ?, ?) ON CONFLICT DO UPDATE SET vao = vao + excluded.vao, ra = ra + excluded.ra').run(day(), loai, ng, dv, v, r);
@@ -213,7 +214,7 @@ function gan({ store, laDev, Err, GAMES, blank, day, cfg, setCfg, lim, reason, g
       const tro = GAMES.filter(g => g.ready && !c.off.includes(g.id)).map(g => g.id); if (!tro.length) return 0;
       const kq = await luong.goi('choi', { tile: c.tile || {}, tro, n: k.van, ds: ds.map(p => [p.id, p.ver, p.w]) });
       if (dong) return 0;
-      tx(() => { for (const [id, ver, s] of kq) { const p = q('SELECT * FROM players WHERE id = ?').get(id); if (!p || p.ver !== ver || p.locked) continue; const w = JSON.parse(s); luu(p, JSON.parse(p.w), w); putW(p, w); q('UPDATE may SET lan = ? WHERE pid = ?').run(Date.now(), id); } });
+      tx(() => { for (const [id, ver, s] of kq) { const p = q('SELECT * FROM players WHERE id = ?').get(id); if (!p || p.ver !== ver || p.locked) continue; const w = JSON.parse(s), cu = JSON.parse(p.w); store.lyDo?.(id, 'chip', w.chip - cu.chip, 'van:may'); luu(p, cu, w); putW(p, w); q('UPDATE may SET lan = ? WHERE pid = ?').run(Date.now(), id); } });
       loiMay = ''; return kq.length;
     } catch (e) { if (!dong) { loiMay = 'Máy tự chơi gặp lỗi, xem cửa sổ máy chủ.'; console.error(e); } return 0; } finally { dangChoi = false; }
   }

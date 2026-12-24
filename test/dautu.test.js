@@ -11,6 +11,7 @@ async function mo(t, dev = true) {
   const khach = () => { let ck = ''; const g = async (m, p, b) => { const r = await fetch(`${o}/${p}`, { method: m, headers: { cookie: ck, origin: o, ...(m === 'GET' ? {} : { 'content-type': 'application/json' }) }, body: m === 'GET' ? undefined : JSON.stringify(b ?? {}) }); const s = r.headers.getSetCookie().map(x => x.split(';')[0]); if (s.length) ck = s.join('; '); const chu = await r.text(); let j = null; try { j = JSON.parse(chu); } catch {} return { status: r.status, j, chu }; }; return { raw: p => g('GET', p), get: p => g('GET', 'api/' + p), post: (p, b) => g('POST', 'api/' + p, b) }; };
   const nguoi = async (ten, chip) => {
     const c = khach(), r = await c.post('register', { name: ten, pass: MK, w: { ...blank(), chip } }); assert.equal(r.status, 200, r.chu);
+    if (dev) assert.equal((await c.post('dev/chip', { viec: 'set', pid: r.j.user.id, loai: 'chip', so: chip, key: khoa() })).status, 200); // Dev: đăng ký không mang chip khách
     const id = r.j.user.id, ver = () => app.q('SELECT ver FROM players WHERE id = ?').get(id).ver;
     return Object.assign(c, { id, chip: () => JSON.parse(app.q('SELECT w FROM players WHERE id = ?').get(id).w).chip, mua: (goi, key = khoa()) => c.post('dt/mua', { uid: id, ver: ver(), goi, key }), nhan: () => c.post('dt/nhan', { uid: id, ver: ver() }) });
   };

@@ -860,6 +860,9 @@ Phiên đã hết, hãy đăng nhập lại.|Sesimu berakhir, silakan masuk lagi
 Bạn đã nhận quà này rồi|Hadiah ini sudah kamu ambil
 Bạn chưa chơi đủ số ván|Ronde yang kamu mainkan belum cukup
 Hôm nay bạn đã điểm danh rồi|Kamu sudah check-in hari ini
+Chip chơi kiểu khách ở lại máy này, không chuyển sang tài khoản. Tài khoản mới có quà chào riêng.|Chip tamu tetap di perangkat ini dan tidak pindah ke akun. Akun baru punya hadiah sambutan sendiri.
+Hôm nay bạn đã hết lượt quay|Putaranmu hari ini sudah habis
+Cần ít nhất 10 điểm|Perlu minimal 10 poin
 Mèo Mun|Kucing Hitam
 Bác Cú|Paman Burung Hantu
 Khỉ Tếu|Monyet Ceria

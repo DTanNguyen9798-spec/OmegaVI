@@ -860,6 +860,9 @@ Phiên đã hết, hãy đăng nhập lại.|انتهت جلستك، سجّل ا
 Bạn đã nhận quà này rồi|لقد استلمت هذه الهدية من قبل
 Bạn chưa chơi đủ số ván|لم تلعب عدداً كافياً من الجولات
 Hôm nay bạn đã điểm danh rồi|لقد سجّلت حضورك اليوم
+Chip chơi kiểu khách ở lại máy này, không chuyển sang tài khoản. Tài khoản mới có quà chào riêng.|تبقى رقائق الضيف على هذا الجهاز ولا تنتقل إلى الحساب. للحسابات الجديدة هدية ترحيب خاصة بها.
+Hôm nay bạn đã hết lượt quay|لم تعد لديك دورات اليوم
+Cần ít nhất 10 điểm|تحتاج إلى 10 نقاط على الأقل
 Mèo Mun|القط الأسود
 Bác Cú|العم بومة
 Khỉ Tếu|القرد المرح

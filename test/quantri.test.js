@@ -10,7 +10,7 @@ async function mo(t, { dir = fs.mkdtempSync(path.join(os.tmpdir(), 'qt-')), dev,
   const tat = async () => { if (dong) return; dong = true; await app.close(); };
   t.after(async () => { await tat(); fs.rmSync(dir, { recursive: true, force: true }); });
   const khach = () => { let ck = ''; const g = async (m, p, b) => { const r = await fetch(`${o}/api/${p}`, { method: m, headers: { cookie: ck, origin: o, ...(m === 'GET' ? {} : { 'content-type': 'application/json' }) }, body: m === 'GET' ? undefined : JSON.stringify(b ?? {}) }); const s = r.headers.getSetCookie().map(x => x.split(';')[0]); if (s.length) ck = s.join('; '); const buf = Buffer.from(await r.arrayBuffer()); let j = null; try { j = JSON.parse(buf); } catch {} return { status: r.status, j, buf, headers: r.headers }; }; return { nghe: async b => { const h = new AbortController(), r = await fetch(`${o}/api/live/nghe?ban=${b}`, { headers: { cookie: ck }, signal: h.signal }); (async () => { try { for await (const _ of r.body); } catch {} })(); return () => h.abort(); }, get: p => g('GET', p), post: (p, b) => g('POST', p, b), put: (p, b) => g('PUT', p, b) }; };
-  const nguoi = async (ten, w) => { const c = khach(), r = await c.post('register', { name: ten, pass: MK, w: { ...blank(), ...w } }); assert.equal(r.status, 200, JSON.stringify(r.j)); return Object.assign(c, { id: r.j.user.id, ver: r.j.ver, w: r.j.w, luu: async w => { const s = await c.put('save', { uid: c.id, ver: c.ver, w }); if (s.status === 200) { c.ver = s.j.ver; c.w = w; } return s; } }); };
+  const nguoi = async (ten, w) => { const c = khach(), r = await c.post('register', { name: ten, pass: MK, w: { ...blank(), ...w } }); assert.equal(r.status, 200, JSON.stringify(r.j)); if (dev && w?.chip) { await c.post('dev/chip', { viec: 'set', pid: r.j.user.id, loai: 'chip', so: w.chip, key: khoa() }); Object.assign(r.j, (await c.get('state')).j); } return Object.assign(c, { id: r.j.user.id, ver: r.j.ver, w: r.j.w, luu: async w => { const s = await c.put('save', { uid: c.id, ver: c.ver, w }); if (s.status === 200) { c.ver = s.j.ver; c.w = w; } return s; } }); };
   const quan = async (ten = 'quan_ly') => { await setAdmin(app, ten, MK); const c = khach(); assert.equal((await c.post('admin/login', { name: ten, pass: MK })).status, 200); return c; };
   const vi = id => JSON.parse(app.q('SELECT w FROM players WHERE id = ?').get(id).w);
   return { app, dir, o, khach, nguoi, quan, vi, tat };
@@ -121,7 +121,8 @@ test('DEV: tài khoản thử, cộng trừ ở trang Dev, ván máy chủ rút 
   assert.equal((await dat(null)).status, 400, 'mức đang xem đã cũ thì không đặt'); let thang = 0;
   for (let i = 0; i < 40; i++) { const r = await dat(85); assert.equal(r.status, 200); p.ver = r.j.ver; if (r.j.tra) { thang++; assert.equal(r.j.tra, 175); } }
   assert.ok(thang > 5); const g = await khop(a); assert.deepEqual([g.nguoi.dat, g.nguoi.van], [4000, 40]);
-  p.w = m.vi(p.id); await p.luu({ ...p.w, chip: p.w.chip + 1e6, devCong: 1e6 }); await khop(a);
+  p.w = m.vi(p.id); await p.luu({ ...p.w, chip: p.w.chip + 1e6, devCong: 1e6 }); assert.equal(m.vi(p.id).chip, p.w.chip - 1e6, 'ví khóa: PUT /api/save không cộng được chip'); await khop(a);
+  const n = await p.post('dev/nap', { uid: p.id, ver: p.ver, kieu: 'cong' }); assert.equal(n.status, 200); assert.equal(m.vi(p.id).chip, p.w.chip); await khop(a);
 });
 
 test('Casino Live: chip ở bàn, cược treo, ván đã chốt đều vào sổ; trả theo mức lúc mở ván', async t => {

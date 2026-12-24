@@ -164,7 +164,7 @@ function gan({ store, Err, lim, LIM, pub, admin, day, playerOf, getPlayer, reaso
   function xoaTk(p) { // giu so sach (khong con ten), bo moi thu nhan ra nguoi
     if (coBang('lv_vi') && (q('SELECT chip FROM lv_vi WHERE pid = ?').get(p.id)?.chip || q('SELECT 1 FROM lv_cuoc WHERE pid = ? AND tra IS NULL').get(p.id))) bad('Bạn còn chip ở bàn Casino Live. Mang chip về ví rồi xóa.');
     const s = q('SELECT chip, diem, cho FROM so_du WHERE pid = ?').get(p.id); let ten = `da_xoa_${p.id}`; while (q('SELECT 1 FROM players WHERE key = ?').get(ten)) ten = `da_xoa_${crypto.randomBytes(5).toString('hex')}`;
-    qt.nguon(p.id, 'xoa', 'chip', -(s.chip + s.cho)); qt.nguon(p.id, 'xoa', 'diem', -s.diem);
+    qt.nguon(p.id, 'xoa', 'chip', -(s.chip + s.cho)); qt.nguon(p.id, 'xoa', 'diem', -s.diem); store.lyDo?.(p.id, 'chip', -s.chip, 'xoa'); store.lyDo?.(p.id, 'diem', -s.diem, 'xoa');
     q('UPDATE players SET name = ?, key = ?, salt = ?, hash = ?, locked = 1, w = ?, ver = ver + 1 WHERE id = ?').run(ten, ten, crypto.randomBytes(16), crypto.randomBytes(32), JSON.stringify(blank()), p.id);
     q('UPDATE so_du SET cho = 0 WHERE pid = ?').run(p.id); q("DELETE FROM sessions WHERE kind = 'p' AND uid = ?").run(p.id);
     if (coBang('sdt')) q('DELETE FROM sdt WHERE pid = ?').run(p.id); if (coBang('gt_tv')) q('UPDATE gt_tv SET ip = NULL WHERE pid = ?').run(p.id);

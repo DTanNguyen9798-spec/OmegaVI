@@ -10,7 +10,7 @@ test('cong cu an gian co du moi tro cua kich ban va moi tro dang mo', () => {
 });
 
 // Nhung cach nay phai bi chan. Cach con lot thi ghi o docs/chong-an-gian.md, khong canh o day de khi va xong khoi do bai
-const PHAI_CHAN = ['gui_lai', 'hai_tab', 'dong_tab', 'bamdup', 'qua_chip', 'dat_nan', 'dat_lon'];
+const PHAI_CHAN = ['dev_khoa', 'gui_lai', 'hai_tab', 'dong_tab', 'bamdup', 'qua_chip', 'dat_nan', 'dat_lon'];
 for (const tro of NHOM.slice(1)) test(`an gian ${tro}: cac cach da chan van chan, chip khop phep tinh rieng, khong bao nham`, async () => {
   const r = await thu(tro, { van: 40 });
   assert.deepEqual(r.ds.filter(x => x.kq === 'LOI'), []);
@@ -19,8 +19,13 @@ for (const tro of NHOM.slice(1)) test(`an gian ${tro}: cac cach da chan van chan
   const cong = r.ds.find(x => x.ma === 'cong'); if (cong.kq === 'LOT') assert.ok(cong.thay.includes('chip_thua'), 'tu cong chip phai bi ghi lai');
 });
 
-test('an gian may chu: chi con cac lo da biet', async () => {
+test('DEV: ví khóa ở máy chủ, không còn cách nào trong nhóm máy chủ lọt', async () => {
   const r = await thu('maychu');
+  assert.ok(r.ds.length > 60); assert.deepEqual(r.ds.filter(x => x.kq !== 'CHAN'), []);
+});
+
+test('an gian may chu LIVE (chua doi): chi con cac lo da biet', async () => {
+  const r = await thu('maychu', { loai: 'live' });
   assert.deepEqual(r.ds.filter(x => x.kq === 'LOI'), []);
   const biet = ['chip', 'quay_100', 'ngay_mai', 'nhiem_vu', 'dang_ky'];
   assert.deepEqual(r.ds.filter(x => x.kq === 'LOT' && !biet.includes(x.ma)), []);
@@ -61,7 +66,7 @@ test('mức tự nhập: số nguyên từ 10 không bị ghi nhầm; âm, lẻ,
 
 test('nghi van chi ghi nhan: vi van luu dung, khong khoa, gui don dap chi gop mot dong', async t => {
   let app; t.after(() => app.close()); // dong truoc khi xoa thu muc (hook chay theo thu tu dang ky), Windows khong xoa duoc tep dang mo
-  app = taoDev({ dir: tam(t) });
+  app = create({ dir: tam(t) }); // Live: vi con do trinh duyet gui
   const c = { player: null, body: {} }, r = app.q("INSERT INTO players(name, key, salt, hash, w, created, seen) VALUES('a_1', 'a_1', x'00', x'00', ?, 0, ?)").run(JSON.stringify(w()), Date.now()), id = Number(r.lastInsertRowid), hang = () => app.q('SELECT * FROM players WHERE id = ?').get(id);
   for (let i = 1; i <= 5; i++) { c.player = hang(); c.body = { uid: id, ver: hang().ver, w: w({ chip: 1000 + i * 1e6 }) }; app.routes['PUT /api/save'].fn(c); }
   assert.equal(JSON.parse(hang().w).chip, 1000 + 5e6); assert.equal(hang().locked, 0);

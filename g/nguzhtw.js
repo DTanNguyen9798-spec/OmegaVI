@@ -860,6 +860,9 @@ Phiên đã hết, hãy đăng nhập lại.|登入已過期,請重新登入。
 Bạn đã nhận quà này rồi|你已領取過這份禮物
 Bạn chưa chơi đủ số ván|你玩的局數還不夠
 Hôm nay bạn đã điểm danh rồi|你今天已經簽到過了
+Chip chơi kiểu khách ở lại máy này, không chuyển sang tài khoản. Tài khoản mới có quà chào riêng.|訪客籌碼留在本裝置，不會轉入帳號。新帳號有單獨的歡迎禮。
+Hôm nay bạn đã hết lượt quay|你今天的轉盤次數已用完
+Cần ít nhất 10 điểm|至少需要 10 點
 Mèo Mun|黑貓
 Bác Cú|貓頭鷹伯伯
 Khỉ Tếu|開心猴
