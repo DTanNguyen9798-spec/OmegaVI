@@ -1413,4 +1413,18 @@ Chưa có ván nào trong khoảng này.|No tin wega den e periodo aki.
 Bạn đã dùng hết lượt của bộ mã này.|Bo usonan di e set di kódigo aki a kaba.
 Tài khoản này chưa phải đại lý.|E kuenta aki no ta agente.
 Người này không thuộc nhánh của bạn.|E persona aki no ta den bo rama.
+Lô Tô|Loto
+Chọn mức rồi dò số|Skohe un apuesta i saka
+Đổi tờ|Kambia karchi
+Bi #/#|Bala #/#
+Dò nhanh|Saka lihé
+Dò số|Saka
+Đang kêu số|Ta yama number
+Kinh ở bi thứ #!|Liña kompleto na bala #!
+Chưa kinh.|No tin liña.
+Kinh trước bi #|Liña promé ku bala #
+Tờ có # hàng, mỗi hàng # số.|Un karchi tin # liña di # number kada un.
+Mỗi ván rút tối đa # bi trong # số, hàng nào đủ # số trước là Kinh.|Kada weganan ta saka máksimo # bala for di #; e promé liña ku tur # number ta gana.
+Kinh càng sớm hệ số càng cao; tờ nào cũng có cơ hội như nhau.|Mas trempan e liña, mas haltu e multiplikadó; tur karchi tin mesun chens.
+Các bi đã ra|Balanan sakí
 `);
