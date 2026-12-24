@@ -107,7 +107,7 @@ const TILE = (() => {
     phom: 'Bài đối kháng: thắng thua do lá bài và cách đánh. Người thắng nhận 95% tổng cược, ép tỉ lệ sẽ thành chia bài gian.',
   };
 
-  const KHOANG = [.85, .99], NEN = { xidach: .98, lieng: .95, tienlen: .95, demla: .98, phom: .95 }; // NEN: muc uoc tinh cua cac tro khong co ti le co dinh
+  const KHOANG = [.85, .99], NEN = { xidach: .963, lieng: .95, tienlen: .95, demla: .98, phom: .95 }; // NEN: muc uoc tinh cua cac tro khong co ti le co dinh
   // Chua do duoc duoi 100% voi nguoi choi gioi (docs/cloud/hang-cho.md) thi khong bat hu: hu chi lam ti le tang them
   const CAM_HU = ['tienlen', 'demla', 'lieng']; // lieng: ti le do khong tinh hu
   const tenTro = id => GAMES.find(g => g.id === id)?.name ?? id, phan = v => `${vi(v * 100)}%`;

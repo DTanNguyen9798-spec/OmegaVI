@@ -25,6 +25,10 @@
 #dlg.g-xidach .busy .xd-nhan{visibility:hidden}
 #dlg.g-xidach #body:not(.busy) .hang:has(.quac) .la{filter:saturate(.35) brightness(.72)}
 .g-xidach .xdban .hopbai{right:9%;top:24px;scale:.8}
+/* bang muc an ngay trong tro */
+.g-xidach .xd-an{display:flex;flex-wrap:wrap;justify-content:center;gap:5px 6px;max-width:520px;margin:10px auto 0;padding:0;list-style:none;font-size:13.5px;line-height:1.35}
+.g-xidach .xd-an li{padding:3px 10px;border-radius:12px;color:#dccbaa;background:#0a0504c4;box-shadow:0 0 0 1px #c99a4e80;white-space:nowrap}
+.g-xidach .xd-an b{color:#ffdf94}
 @keyframes xd-nhan{from{opacity:0;scale:.4}}
 @media(min-width:700px){
 .g-xidach .xdban{--la:clamp(62px,11.4dvh,100px);width:min(100%,860px,(100dvh - 300px)*2);height:clamp(360px,100dvh - 336px,520px);background-image:url(../assets/generated/xidach/lop/ban_ngang.webp)}

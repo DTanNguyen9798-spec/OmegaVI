@@ -48,7 +48,7 @@ const DEV_BAN = (() => {
     phom: { ten: 'Phỏm', may: [1, 2, 3], ghe: ['Người chơi', 'Tuyết Lan', 'Tám Nghĩa', 'Hai Thành'], la: [9, 9, 9, 9], rut: 'Lá bốc kế tiếp từ nọc', danh: true,
       mau: { u: ['Ù (ba phỏm sẵn)', phom(3)], ganu: ['Gần ù (hai phỏm và một đôi)', ganU] } },
     xidach: { ten: 'Xì Dách', may: [1], ghe: ['Người chơi', 'Nhà cái'], la: [2, 2], rut: 'Lá rút kế tiếp',
-      mau: { xidach: ['Xì dách (A và 10, J, Q, K)', theoBac([14], muoi)], xiban: ['Xì bàn: hai lá A (trò này chưa có luật xì bàn, tính 12 điểm)', theoBac([14], [14])], hai0: ['20 điểm', theoBac(muoi, muoi)] } },
+      mau: { xidach: ['Xì dách (A và 10, J, Q, K)', theoBac([14], muoi)], xiban: ['Xì bàng (hai lá A)', theoBac([14], [14])], hai0: ['20 điểm', theoBac(muoi, muoi)] } },
     baicao: { ten: 'Bài Cào', may: [1], ghe: ['Người chơi', 'Nhà cái'], la: [3, 3], mau: { batay: ['Ba tây', theoBac(tay, tay, tay)], chin: ['9 nút', chinNut] } },
     baccarat: { ten: 'Baccarat', may: [1], ghe: ['Con (Player)', 'Nhà cái (Banker)'], la: [2, 2], rut: 'Lá thứ ba của ván sau', mau: { cai9: ['Cái 9 tự nhiên', tuNhien(9)], cai8: ['Cái 8 tự nhiên', tuNhien(8)] } },
     longho: { ten: 'Rồng Hổ', may: [1], ghe: ['Rồng', 'Hổ (nhà cái)'], la: [1, 1], mau: { hok: ['Hổ ra K', theoBac([13])] } },

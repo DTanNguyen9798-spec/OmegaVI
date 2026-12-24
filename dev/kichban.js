@@ -72,10 +72,10 @@ const DEV_KICHBAN = (() => {
       suyt: kb('Suýt: hai con, thiếu một', 'Hai viên ra con bạn đặt nhiều nhất, viên cuối ra con bạn đặt ít nhất. Vẫn trả cho hai viên trúng', () => { const k = Object.keys(BC), a = k.indexOf(nhieuNhat(bets)); return { q: [a, a, k.indexOf(k.filter((x, i) => i !== a).sort((x, y) => (bets[x] || 0) - (bets[y] || 0))[0])] }; }),
     },
     xidach: {
-      xidach: kb('Xì dách', 'Hai lá đầu A và K: 21 điểm, ăn 3:2', () => ({ bai: bo([], [[14, 0], [13, 3], [9, 0], [7, 3]]) })),
-      xiban: kb('Xì bàn', 'Hai lá đầu là A A, rút thêm được 21. Luật hiện tại tính A A là 12 điểm, không thưởng riêng', () => ({ bai: bo([], [[14, 0], [14, 3], [13, 0], [6, 1], [9, 2], [13, 1]]) })),
-      ngulinh: kb('Ngũ linh', 'Rút ba lần được năm lá 20 điểm, rồi bấm Dừng. Luật hiện tại không thưởng riêng, thắng 1:1', () => ({ bai: bo([], [[2, 0], [3, 1], [10, 2], [7, 3], [4, 0], [5, 1], [6, 2]]) })),
-      nhacai: kb('Nhà cái xì dách', 'Bạn 19 điểm, nhà cái có A và K', () => ({ bai: bo([], [[10, 0], [9, 3], [14, 1], [13, 2]]) })),
+      xidach: kb('Xì dách', 'Hai lá đầu A và K: trả x2,5, kết thúc ngay', () => ({ bai: bo([], [[14, 0], [13, 3], [9, 0], [7, 3]]) })),
+      xiban: kb('Xì bàng', 'Hai lá đầu là A A: trả x4, kết thúc ngay', () => ({ bai: bo([], [[14, 0], [14, 3], [13, 0], [6, 1]]) })),
+      ngulinh: kb('Ngũ linh', 'Rút ba lần được năm lá 20 điểm: tự hết lượt, trả x3', () => ({ bai: bo([], [[2, 0], [3, 1], [10, 2], [7, 3], [4, 0], [5, 1], [6, 2]]) })),
+      nhacai: kb('Nhà cái xì dách', 'Bạn 19 điểm, nhà cái có A và K: thua ngay, chỉ mất tiền cược', () => ({ bai: bo([], [[10, 0], [9, 3], [14, 1], [13, 2]]) })),
       suyt: kb('Suýt: rút thành 22', 'Bạn 16 điểm, bấm Rút ra 6 thành 22', () => ({ bai: bo([], [[10, 0], [6, 3], [9, 1], [8, 2], [6, 0]]) })),
     },
     // Bai Cao rut xen ke: ban, cai, ban, cai, ban, cai

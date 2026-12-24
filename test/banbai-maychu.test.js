@@ -46,8 +46,8 @@ test('tro mot lenh: ep bai va la thu ba ap o may chu, van ep khong vao bao cao, 
 
 test('xi dach, cao thap, poker doi bai: la da chon ra dung thu tu; ep giua van cung bo ca van khoi so cuoc', async t => {
   const m = await mo(t);
-  await m.vao('xidach'); await m.qt('dat', 'xidach', { ghe: { 0: { la: [[2, 0], [3, 0]] }, 1: { la: [[10, 0], [6, 0]] } } });
-  let r = await m.choi('xidach', { viec: 'mo', muc: 100 }); assert.deepEqual(r.kq.live.me, [[2, 0], [3, 0]]); assert.equal(r.kq.live.b[1], null);
+  await m.vao('xidach'); await m.qt('dat', 'xidach', { ghe: { 0: { la: [[7, 0], [5, 0]] }, 1: { la: [[10, 0], [6, 0]] } } });
+  let r = await m.choi('xidach', { viec: 'mo', muc: 100 }); assert.deepEqual(r.kq.live.me, [[7, 0], [5, 0]]); assert.equal(r.kq.live.b[1], null);
   const x = await m.xem('xidach'); assert.deepEqual(x.tt.bai[1], [[10, 0], [6, 0]]); assert.equal(x.ep, true); assert.equal(x.tt.ke.length, 6);
   await m.qt('rut', 'xidach', { la: [[4, 0], [5, 3]] });
   r = await m.buoc('xidach', 'rut'); assert.deepEqual(r.kq.live.me.at(-1), [4, 0]);

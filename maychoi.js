@@ -35,7 +35,7 @@ const CACH = `const MAY = (() => {
     leothap: () => mo('leothap', () => { ltLv = chon(Object.keys(LT)); PLAY.leothap(); bam('ltGo'); }, g => { PLAY.leothap(); if (g.n >= 2) return bam('ltTake'); bam('ltO' + rnd(LT[g.lv][1])); }),
     caothe() { PLAY.caothe(); bam('ctMua'); bam('ctMoHet'); },
     thuyen: () => mo('thuyen', () => { tvLv = chon(Object.keys(TV)); PLAY.thuyen(); bam('sail'); }, g => { PLAY.thuyen(); bam(g.n >= 2 ? 'take' : 'next'); }),
-    xidach: () => mo('xidach', () => bam('deal'), g => { PLAY.xidach(); bam(score(g.me) < 16 ? 'hit' : 'stand'); }),
+    xidach: () => mo('xidach', () => bam('deal'), g => { PLAY.xidach(); bam(xdSo(g, g.me) < 16 ? 'hit' : 'stand'); }),
     dieu() { const t = Date.now(); if (!con('dieu')) dvStart(stake, chon([150, 200, 300, 500]), t); const g = w.live.dieu; dvEnd(g, dvResolve(g, g.t0 + 1e7)); },
     khobau: () => mo('khobau', () => kbStart(stake, chon(KB_TRAPS)), g => g.open.length >= 2 ? kbCash() : kbOpen(chon(Array.from({ length: 25 }, (_, i) => i).filter(i => !g.open.includes(i))))),
     roulette() { bnBets.roulette = { [chon(['n' + rnd(37), ...Object.keys(BN_OUT)])]: stake }; bnRound('roulette'); },

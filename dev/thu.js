@@ -99,7 +99,7 @@
   them('hainhip', 'thua', 'Thua theo cửa đã đặt', 'Hai viên sau ra bất lợi nhất', hainhip('thua'));
   them('caothap', 'thang', 'Đoán gì cũng đúng', 'Lá đầu 8, bấm Cao hơn hay Thấp hơn đều đúng; bấm Dừng lúc muốn lấy', caothap(true));
   them('caothap', 'thua', 'Đoán gì cũng sai', 'Lá đầu 8, lần đoán đầu ra lá bằng nhau', caothap(false));
-  them('xidach', 'thang', 'Thắng thường 20 điểm', 'Bạn 20, nhà cái 18: bấm Dừng, ăn 1:1', () => ({ bai: bai([[10, 0], [13, 1], [10, 2], [8, 3]]) }));
+  them('xidach', 'thang', 'Thắng thường 20 điểm', 'Bạn 20, nhà cái 18: bấm Dằn, trả x1,9', () => ({ bai: bai([[10, 0], [13, 1], [10, 2], [8, 3]]) }));
   them('baicao', 'thang', 'Thắng 9 nút', 'Bạn 9 nút, nhà cái 5 nút: x1,9', () => ({ bai: bai([[4, 0], [2, 1], [3, 2], [2, 3], [2, 0], [14, 1]]) }));
   them('baicao', 'thua', 'Nhà cái 9 nút', 'Bạn 5 nút, nhà cái 9 nút', () => ({ bai: bai([[2, 1], [4, 0], [2, 3], [3, 2], [14, 1], [2, 0]]) }));
   them('poker', 'thua', 'Không có bộ', 'Năm lá rời', () => ({ bai: dau([[2, 0], [5, 1], [7, 2], [9, 3], [13, 0]]) }));
@@ -128,7 +128,7 @@
   const ca = { thua: 'truot', nho: 'batca', lon: null, hu: 'batca' };
   const N = (thua, nho, lon, hu) => ({ thua, nho, lon, hu });
   const NHOM = {
-    taixiu: N('thua', 'thang', null, null), baucua: N('truot', 'nho', 'bacon', null), xidach: N('nhacai', 'thang', 'xidach', null),
+    taixiu: N('thua', 'thang', null, null), baucua: N('truot', 'nho', 'bacon', null), xidach: N('nhacai', 'thang', 'xiban', null),
     caothap: N('thua', 'thang', 'thang', 'leo'), xocdia: N('thua', 'nho', 'lon', 'bondo'), tienlen: N('suyt', 'toitrang', null, null), demla: N('suyt', 'toitrang', null, null),
     lieng: N('thua', 'thang', null, null), baicao: N('thua', 'thang', 'batay', null), vongquay: N('truot', 'nho', 'lon', null), caothe: N('truot', 'nho', 'lon', 'vuongmien'), pokerdoi: N('truot', 'haidoi', 'culu', 'sanhrong'), phom: N('mayu', 'u', null, null), poker: N('thua', 'nho', 'sanhnho', 'sanhrong'), denlong: N('thua', 'nho', 'lon', 'denthan'),
     caoboi: N('truot', 'nho', 'lon', 'canhtruong'), movang: N('thua', 'nho', 'lon', 'cuocbac'), rongbien: N('truot', 'nho', 'lon', 'barong'),
@@ -141,7 +141,7 @@
     sicbo: N('thua', 'nho', 'lon', 'boba'), keno: N('truothet', 'nho', 'trunghet', 'trunghet'),
   };
   const GHICHU = {
-    lieng: 'Trả cao nhất x3,8 nên không có nổ hũ.', baicao: 'Trả cao nhất x3 nên không có nổ hũ.', duathu: 'Mức trả theo con được đặt, không có kịch bản nổ hũ riêng.', vongquay: 'Trả cao nhất x8 nên không có nổ hũ.', taixiu: 'Chỉ trả 1:1 nên không có thắng lớn hay nổ hũ.', baucua: 'Trả cao nhất x4 nên không có nổ hũ.', xidach: 'Trả cao nhất x2,5 nên không có nổ hũ.',
+    lieng: 'Trả cao nhất x3,8 nên không có nổ hũ.', baicao: 'Trả cao nhất x3 nên không có nổ hũ.', duathu: 'Mức trả theo con được đặt, không có kịch bản nổ hũ riêng.', vongquay: 'Trả cao nhất x8 nên không có nổ hũ.', taixiu: 'Chỉ trả 1:1 nên không có thắng lớn hay nổ hũ.', baucua: 'Trả cao nhất x4 nên không có nổ hũ.', xidach: 'Trả cao nhất x4 nên không có nổ hũ.',
     tienlen: 'Chỉ có một mức thắng (x3,8).', demla: 'Tiền theo số lá còn lại, cao nhất khoảng x3,85 số chip giữ trước nên không có nổ hũ.', phom: 'Chỉ có một mức thắng (x3,8).', hainhip: 'Hệ số thấp nên không có nổ hũ. Thắng lớn (Lật kèo) cần đặt Xỉu cả hai nhịp.',
     luoi: 'Số chip thắng tùy con cá viên đạn trúng; cá lớn mới đủ mức nổ hũ.', thabi: 'Nổ hũ chỉ đủ 10 lần khi chọn mức Vừa hoặc Gắt.',
     keno: 'Cần chọn số trước khi quay.', caothap: 'Nổ hũ: luôn bấm Cao hơn đủ 12 lần rồi Dừng.', khobau: 'Lật từ ô cuối lên để an toàn.',

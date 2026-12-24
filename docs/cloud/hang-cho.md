@@ -18,7 +18,6 @@ Cập nhật 24/12, 22:35 giờ VN (ca-2412-1415). Mỗi việc một nhóm file
 - Mất mạng giữa ván (`g/net.js`): review lần đầu KHÔNG đạt (3 lỗi nặng), đang sửa, phải review lại rồi mới push.
 
 Còn lại:
-1. Xì Dách theo luật Việt (chủ dự án đã chốt đổi sau khi mô phỏng). Đã đo bằng `tai/do-xidach.js`. Định dùng bảng: nhà cái dằn từ 17, bằng điểm hoàn, thắng thường x1,9, ngũ linh x3, xì dách x2,5, xì bàng x4 (tính cả vốn); người đánh tối ưu thu 96,30%. Đụng chip. File: `games.js`, `choi.js`, `soi.js`, `g/tile.js`, `dev/choi.js`, `dev/angian.js`, `dev/kichban.js`, `dev/banbai.js`, test.
 2. Đăng ký dồn dập: xếp hàng bước mã hóa mật khẩu, báo khách đang chờ. Lần đo lúc máy đông: 300 người cùng lúc thì 224 bị từ chối vì hàng đợi giới hạn 64. File: `server.js`, `tai/nguoi300.js`.
 3. Giới hạn THUA mỗi ngày do người chơi tự đặt. Đụng luật chặn cược. File: `dev/gioihan.js`, `dev/toi-gioihan.js`, `choi.js`, `live.js`.
 4. Casino Live chưa rút nổ hũ ở máy chủ. Đụng chip. File: `live.js`.
@@ -106,6 +105,7 @@ Trả lời được câu nào thì trả lời; chưa trả lời thì việc k
 - 24/12 (cloud): Opus review Đua Thú: không thấy lỗi chip (máy chủ DEV rút thứ hạng, gửi song song và gửi lại không tính hai lần, tỉ lệ trả đếm lại từ luật máy chủ 95,2 đến 96%). Sửa một lỗi hiển thị khi quản trị bật hũ: số dư đã gồm tiền hũ, tin nổ hũ và biển thắng hiện khi còn đang đua; nay đợi đua xong (`g/duathu.js`, `dev/choi.js`, `g/tile.js`). Thêm test ở `test/duathu.test.js`, `test/choi.test.js`.
 
 ## Đã tự chọn
+- 24/12 tối, Xì Dách luật Việt (đụng chip): thắng thường x1,9, ngũ linh x3, xì dách x2,5, xì bàng x4 (tính cả vốn), bằng điểm hoàn, đủ 16 mới được dằn. Nhà cái dằn từ 17 chứ không phải 15 như đặc tả: dằn từ 15 và hoàn khi bằng điểm thì người đánh giỏi thu trên 100%. Người đánh tối ưu thu 96,3%, kiểm bằng mã thật của trò. Ván dở chơi nốt theo luật cũ. Lúc đưa lên LIVE: ai để trang mở từ trước sẽ chia thêm ván theo mã cũ và bị ghi nghi vấn (chỉ ghi, không trừ chip).
 - 24/12 tối: Liêng đòi có ít nhất 2 lần mức mới chia bài, mức cao nhất 2.500.000. Giữ chân tính là có chơi đúng ngày thứ 1, 7, 30, không tính tài khoản thử. Quảng cáo: khách chưa đăng nhập tối đa 10 lượt bấm mỗi giờ và 30 lượt hiện mỗi 30 phút cho mỗi mạng, nên quán đông người có thể bị đếm thiếu.
 - 24/12 tối: trang tỉ lệ công khai không hiện số đo khi dưới 1.000 ván, dưới 3 người chơi, hoặc một người chiếm quá nửa số ván hay tiền cược. Người đang tự khóa cược không thấy popup sự kiện và mã khuyến mãi đã gán; mã đã biết vẫn tự nhập được.
 - 24/12 tối: tên máy mới là Tuyết Lan, Tám Nghĩa, Hai Thành. Thẻ cào không tính vào tổng 24 giờ của người nhận (giữ như cũ).

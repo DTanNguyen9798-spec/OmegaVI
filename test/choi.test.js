@@ -294,11 +294,13 @@ const choiBuoc = async (a, tro, cuoc, ma) => {
 };
 const tiep = (v, viec, them) => ({ viec, van: v.van, buoc: v.buoc, ...them });
 const MO = { xidach: { muc: 100 }, caothap: { muc: 100 }, hainhip: { muc: 100, cua: 'tai' }, thuyen: { muc: 100, lv: 'vua' }, khobau: { muc: 100, n: 3 } };
+// Xi Dach du 16 diem moi duoc dan. A tinh 1, 10 hoac 11
+const duDan = h => { const t = h.reduce((s, [r]) => s + (r === 14 ? 1 : Math.min(r, 10)), 0); return t >= 16 || (h.some(c => c[0] === 14) && t >= 6 && t <= 12); };
 // Choi mot van toi khi xong
 async function hetVan(a, tro) {
   let r = await choiBuoc(a, tro, { viec: 'mo', ...MO[tro] }), k = 0;
   while (!r.v.done) {
-    const v = r.v, c = tro === 'xidach' ? tiep(v, k ? 'dung' : 'rut') : tro === 'caothap' ? tiep(v, v.n >= 2 ? 'lay' : v.c[0] <= 8 ? 'cao' : 'thap')
+    const v = r.v, c = tro === 'xidach' ? tiep(v, duDan(v.me) ? 'dung' : 'rut') : tro === 'caothap' ? tiep(v, v.n >= 2 ? 'lay' : v.c[0] <= 8 ? 'cao' : 'thap')
       : tro === 'hainhip' ? tiep(v, v.d[0] > 3 ? 'them' : 'xem', { muc: 50, cua: 'xiu' }) : tro === 'thuyen' ? tiep(v, v.n >= 3 ? 'ben' : 'song')
         : tiep(v, v.open.length >= 3 ? 'lay' : 'lat', { i: [0, 1, 2, 3, 4].find(i => !v.open.includes(i)) });
     k++; r = await choiBuoc(a, tro, c); assert.equal(r.st, 200, tro + JSON.stringify(r));
@@ -332,7 +334,7 @@ test('lo 4: chip, so van, lich su khop so sach; bi mat khong lo truoc khi van xo
 // Danh not van dang do (r la ket qua buoc mo)
 async function choiLai(a, tro, r) {
   for (let k = 0; !r.v.done; k++) {
-    const v = r.v, c = tro === 'xidach' ? tiep(v, k ? 'dung' : 'rut') : tro === 'caothap' ? tiep(v, v.n >= 2 ? 'lay' : v.c[0] <= 8 ? 'cao' : 'thap')
+    const v = r.v, c = tro === 'xidach' ? tiep(v, duDan(v.me) ? 'dung' : 'rut') : tro === 'caothap' ? tiep(v, v.n >= 2 ? 'lay' : v.c[0] <= 8 ? 'cao' : 'thap')
       : tro === 'hainhip' ? tiep(v, v.d[0] > 3 ? 'them' : 'xem', { muc: 50, cua: 'xiu' }) : tro === 'thuyen' ? tiep(v, v.n >= 3 ? 'ben' : 'song')
         : tiep(v, v.open.length >= 3 ? 'lay' : 'lat', { i: [0, 1, 2, 3, 4].find(i => !v.open.includes(i)) });
     r = await choiBuoc(a, tro, c); assert.equal(r.st, 200, tro + JSON.stringify(r));
@@ -366,7 +368,9 @@ test('lo 4: van sap san cua DEV chay o may chu, luat tra nhu ban choi', async t 
   const sap = async (tro, kb, them) => { assert.equal((await goi('POST', 'dev/next', { tro, kb })).status, 200, tro + kb); const r = await choiBuoc(a, tro, { viec: 'mo', ...MO[tro], ...them }); assert.equal(r.kb, kb, JSON.stringify(r).slice(0, 200)); return r; };
   const di = async (tro, r, viec, them) => choiBuoc(a, tro, tiep(r.v, viec, them));
   let r = await sap('xidach', 'xidach'); assert.ok(r.v.done); assert.equal(r.tra, 250);
-  r = await sap('xidach', 'nhacai'); r = await di('xidach', r, 'dung'); assert.equal(r.tra, 0);
+  r = await sap('xidach', 'xiban'); assert.ok(r.v.done); assert.equal(r.tra, 400); assert.equal(r.v.luat, 2);
+  r = await sap('xidach', 'ngulinh'); for (let i = 0; i < 3; i++) { assert.ok(!r.v.done); assert.equal((await di('xidach', r, 'dung')).st, 400, 'chua du 16 thi may chu khong cho dan'); r = await di('xidach', r, 'rut'); } assert.ok(r.v.done, 'du nam la tu het luot'); assert.equal(r.tra, 300);
+  r = await sap('xidach', 'nhacai'); assert.ok(r.v.done, 'nha cai xi dach thi xong ngay'); assert.equal(r.tra, 0); assert.equal(r.v.b.length, 2);
   r = await sap('xidach', 'suyt'); r = await di('xidach', r, 'rut'); assert.ok(r.v.done); assert.equal(r.tra, 0); assert.equal(r.v.me.length, 3);
   r = await sap('caothap', 'bang'); r = await di('caothap', r, 'cao'); assert.ok(r.v.done); assert.equal(r.tra, 0);
   r = await sap('caothap', 'leo'); let pot = 100;
@@ -702,6 +706,7 @@ const SANH_THU = { baccarat: { chinh: [200, 1000] }, baicao: { chinh: [200, 1000
 test('muc sanh doi giua van: van do choi not duoc, mo lai lay dung van; kich ban DEV van con nguyen', async t => {
   const { app, goi, nguoi } = await mo(t), a = await nguoi('sanh_2', 1e6);
   let r; do r = await choiBuoc(a, 'xidach', { viec: 'mo', muc: 50 }); while (r.v.done);
+  while (!r.v.done && !duDan(r.v.me)) { r = await choiBuoc(a, 'xidach', tiep(r.v, 'rut')); if (r.v.done) do r = await choiBuoc(a, 'xidach', { viec: 'mo', muc: 50 }); while (r.v.done); }
   // La dau 2 hay At khong doan duoc mot phia: bo van do roi mo lai (khong bo thi may chu tra dung van cu, lap mai)
   let c; for (;;) { c = await choiBuoc(a, 'caothap', { viec: 'mo', muc: 50 }); if (c.v.c[0] !== 2 && c.v.c[0] !== 14) break; app.q("DELETE FROM choi_do WHERE pid = ? AND tro = 'caothap'").run(a.id); }
   datCau(app, { sanh: SANH_THU });

@@ -110,7 +110,7 @@ Tỉ lệ hoàn trả "đang chạy" là tôi tính từ code hiện tại; `PLA
 | **Q4** | Xóc Đĩa đang trả x1,9 / x3,8 / x15 (hoàn 95% / 95% / 93,75%) | Giữ; nếu muốn đều thì đổi x15 thành x15,2 (95%) |
 | **Q5** | Cân cửa và hũ (Tài Xỉu, Xóc Đĩa, Mini Poker, bắn cá) | Chưa làm ở bản đầu |
 | **Q6** | Baccarat: thêm cửa Đôi, Tài, Xỉu? | Để sau. Cửa Đôi thiệt khoảng 10% cho người chơi (số tham khảo, cần mô phỏng) |
-| **Q7** | Xì Dách: repo đang theo kiểu blackjack (nhà cái rút tới 17, 21 ăn 3:2). Đổi sang luật Việt có xì bàng, ngũ linh? | Đổi sau khi mô phỏng mức ăn |
+| **Q7** | Xì Dách: repo đang theo kiểu blackjack (nhà cái rút tới 17, 21 ăn 3:2). Đổi sang luật Việt có xì bàng, ngũ linh? | Đổi sau khi mô phỏng mức ăn. ĐÃ ĐỔI 24/12: nhà cái dằn từ 17, người đánh tối ưu thu 96,3% (`tai/do-xidach.js`, `test/xidach.test.js`) |
 | **Q8** | Tiến Lên: repo đang "nhất ăn cả" trừ 5%. Đổi sang đếm lá, có cóng, thối heo, chặt? | Giữ bản hiện tại tới sau hạn |
 | **Q9** | Lô Đề: có làm không? | Không dùng tên "Lô Đề" và không lấy kết quả xổ số thật. Repo đã có Keno; nếu làm thì là "Quay Số" tự quay |
 | **Q10** | Các luật nhỏ khác đặc tả: Cao Thấp (repo A lớn nhất, đặc tả A nhỏ nhất), Hai Nhịp (repo tính cả bộ ba), Thả Bi (repo 8 hàng, đặc tả thêm 12 và 16), Sicbo (đôi, bão, x2) | Giữ luật đang chạy, chỉ nâng hình |

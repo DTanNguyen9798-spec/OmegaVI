@@ -203,7 +203,8 @@ const HIEN = luat({ con: 0, viet: false, a: '1-11', an: { thuong: 2, xd: 2.5 } }
 const pt = (x, k = 3) => (100 * x).toFixed(k) + '%';
 const giay = t => ((Date.now() - t) / 1000).toFixed(1) + ' s';
 
-if (process.argv[2] === 'quet') {
+if (require.main !== module) module.exports = { cachA, DE_XUAT, diemA, nhomHai, traA }; // test/xidach.test.js so voi ma that cua tro
+else if (process.argv[2] === 'quet') {
   const MUC = [[2, 2, 2, 2], [2, 3, 2, 2], [2, 2, 3, 2], [2, 2, 2, 3], [2, 3, 3, 4], [1.9, 3, 2.5, 4], [1.9, 3, 3, 4]];
   console.log('muc tra thuong/ngu linh/xi dach/xi bang:', MUC.map(m => m.join('/')).join('  '));
   for (const ngua of [true, false]) for (const a of ['1-10-11', '1-11', 'dangian']) for (const cai of [15, 16, 17]) {

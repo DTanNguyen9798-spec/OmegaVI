@@ -159,8 +159,8 @@ const dat = (k, ...l) => g => l.forEach(x => g.cham(`${k}:${x}`));
 const CHOI = {
   taixiu: { boba: [g => g.bam('tai'), 100, 0, /bộ ba/], tai17: [g => g.bam('tai'), 100, 200, /17 điểm/], xiu4: [g => g.bam('xiu'), 100, 200, /4 điểm/] },
   baucua: { bacon: [g => { dat('bc', 'cua', 'tom', 'tom')(g); g.bam('shake'); }, 300, 800, /Tôm, Tôm, Tôm/], truot: [g => { dat('bc', 'cua', 'tom')(g); g.bam('shake'); }, 200, 0] },
-  xidach: { xidach: [g => g.bam('deal'), 100, 250, /Bạn: 21/], xiban: [g => { g.bam('deal'); assert.match(g.chu(), /Bạn: 12/); g.bam('hit'); }, 100, 200, /Bạn: 21/],
-    ngulinh: [g => { g.bam('deal'); g.bam('hit'); g.bam('hit'); g.bam('hit'); assert.equal(g.json('w.live.xidach.me').length, 5); g.bam('stand'); }, 100, 200, /Bạn: 20/], nhacai: [g => { g.bam('deal'); g.bam('stand'); }, 100, 0, /Nhà cái: 21/] },
+  xidach: { xidach: [g => g.bam('deal'), 100, 250, /Bạn: 21/], xiban: [g => g.bam('deal'), 100, 400, /<b class="xd-nhan xi">Xì bàng<\/b>/],
+    ngulinh: [g => { g.bam('deal'); g.bam('hit'); g.bam('hit'); g.bam('hit'); assert.equal(g.json('w.live.xidach.me').length, 5); assert.equal(g.json('w.live.xidach.done'), true, 'du nam la tu het luot'); }, 100, 300, /Bạn: 20/], nhacai: [g => { g.bam('deal'); assert.equal(g.json('w.live.xidach.b').length, 2); }, 100, 0, /Nhà cái: 21/] },
   // Poker Doi Bai: chia roi doi ca nam la (khong giu la nao)
   pokerdoi: Object.fromEntries([['nho', 100, /Đôi J trở lên\./], ['haidoi', 200, /Hai đôi\./], ['culu', 700, /Cù lũ\./], ['sanhrong', 80000, /Sảnh rồng\./], ['truot', 0, /Không có bộ\./]].map(([k, tra, re]) => [k, [g => { g.bam('pdChia'); g.bam('pdDoi'); }, 100, tra, re]])),
   caothe: Object.fromEntries([['vuongmien', 10000, /Ba vương miện/], ['lon', 1000, /Ba chuông vàng/], ['nho', 200, /Ba cỏ bốn lá/], ['truot', 0, /Không trúng/]].map(([kb, tra, chu]) => [kb, [g => { g.bam('ctMua'); g.bam('ctMoHet'); }, 100, tra, chu]])),
@@ -275,7 +275,7 @@ test('kich ban luoi: vien ban truoc do khong an, vien hoan chip khong mat kich b
 
 test('chi van moi moi nhan kich ban; van do khong doi; tai lai trang van di tiep; sau do ngau nhien lai', t => {
   const g = sanh(t);
-  g.run("play('xidach')"); while (!g.json('w.live.xidach') || g.json('w.live.xidach.done')) g.bam('deal');
+  g.run("play('xidach')"); for (let x; !(x = g.json('w.live.xidach')) || x.done || g.run('xdDiem(w.live.xidach.me)') < 16;) g.bam(x && !x.done ? 'hit' : 'deal'); // du 16 moi dan duoc
   const do_ = g.json('w.live.xidach'), cu = g.run('w.played'); g.app.cc.dat('xidach', 'xidach'); g.bam('stand');
   assert.deepEqual(g.json('w.live.xidach.me'), do_.me); assert.equal(g.run('w.played'), cu + 1, 'van thuong van tinh'); assert.equal(g.app.cc.cho().length, 1);
   assert.ok(!g.nhan().includes('SẮP SẴN')); g.bam('deal'); assert.match(g.chu(), /Bạn: 21/); assert.equal(g.app.cc.cho().length, 0);

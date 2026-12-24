@@ -38,7 +38,7 @@ const song = n => g => { g.bam('sail'); for (let i = 0; i < n && !g.json('w.live
 const CHOI = {
   taixiu: g => { g.ctx.DEV_CUA = 'xiu'; g.bam('xiu'); },
   baucua: g => { dat('bc', 'cua', 'tom')(g); g.bam('shake'); },
-  xidach: (g, m) => { g.bam('deal'); if (m !== 'lon') g.bam('stand'); },
+  xidach: (g, m) => { g.bam('deal'); if (m === 'nho') g.bam('stand'); }, // nha cai xi dach, minh xi bang: xong ngay luc chia
   caothap: (g, m) => { g.bam('start'); g.ctx.DEV_CUA = 'hi'; const n = m === 'hu' ? 12 : m === 'lon' ? 6 : 1; for (let i = 0; i < n; i++) g.bam('hi'); if (m !== 'thua') g.bam('take'); },
   xocdia: (g, m) => { dat('xd', ...m === 'hu' ? ['do4'] : ['do4', 'chan'])(g); g.bam('shake'); },
   baicao: g => g.bam('deal'), vongquay: g => g.bam('vqQuay'), loto: g => g.bam('loDo'), duathu: g => { dat('dt', 'bao', 'ho')(g); g.bam('dtGo'); }, pokerdoi: g => { g.bam('pdChia'); g.bam('pdDoi'); }, tienlen: g => g.bam('tl-deal'), demla: g => g.bam('tl-deal'), phom: g => g.bam('pm-deal'), lieng: g => { g.bam('deal'); g.bam('lgTheo'); }, poker: g => g.bam('deal'),

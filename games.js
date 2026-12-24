@@ -318,39 +318,67 @@ const score = h => {
   while (t > 21 && a--) t -= 10;
   return t;
 };
+// Xi Dach luat Viet (tai/do-xidach.js, bang 2: danh toi uu thu 96,298%). choi.js dung chung cac ham nay de tinh o may chu.
+// g.luat = 2 ghi luc chia. Van do khong co dau nay la van chia truoc khi doi luat: choi not theo luat cu (score, dung luc nao cung duoc, 21 hai la an 3:2)
+const XD_LUAT = 2, XD_DAN = 16, XD_CAI = 17, XD_HE = [1.9, 3, 2.5, 4]; // tong tra gom von: thang thuong, ngu linh, xi dach, xi bang
+// A tinh 1, 10 hoac 11, lay cach cao nhat khong qua 21. Hai A cung tinh 10 thi chi hai la A A moi khong quac, ma A A la xi bang nen khong can xet
+const xdDiem = h => {
+  const t = h.reduce((s, [r]) => s + (r === 14 ? 1 : Math.min(r, 10)), 0);
+  return !h.some(c => c[0] === 14) || t > 12 ? t : t === 12 ? 21 : t + 10;
+};
+// 3 xi bang, 2 xi dach, 1 ngu linh, 0 diem thuong
+const xdBac = h => h.length === 2 && h.some(c => c[0] === 14) ? h[0][0] === h[1][0] ? 3 : xdDiem(h) === 21 ? 2 : 0 : h.length === 5 && xdDiem(h) <= 21 ? 1 : 0;
+const xdSo = (g, h) => g.luat ? xdDiem(h) : score(h); // diem theo luat cua van
+const xdDuDan = g => !g.luat || xdDiem(g.me) >= XD_DAN;
+// Van tu ket thuc, khong cho nguoi choi: hai la dau dac biet, du 21, quac, du nam la
+const xdHet = g => xdSo(g, g.me) >= 21 || !!g.luat && (g.me.length === 5 || xdBac(g.me) > 1 || xdBac(g.b) > 1);
+// Nha cai rut cho xong roi so bai, tra ve tong nhan. lam: ham lam tron chip le (choi.js dua ham lay so cua van)
+function xdKet(g, lam = tron) {
+  const me = xdSo(g, g.me);
+  if (!g.luat) {
+    const nat = h => h.length === 2 && score(h) === 21;
+    if (me <= 21 && !nat(g.me)) while (score(g.b) < 17) g.b.push(g.d.pop());
+    const b = score(g.b);
+    return me > 21 ? 0 : nat(g.me) ? (nat(g.b) ? g.bet : Math.floor(g.bet * 2.5)) : nat(g.b) ? 0 : b > 21 || me > b ? g.bet * 2 : me === b ? g.bet : 0;
+  }
+  if (me > 21) return 0;
+  if (xdBac(g.me) < 2 && xdBac(g.b) < 2) while (g.b.length < 5 && xdDiem(g.b) < XD_CAI) g.b.push(g.d.pop());
+  const b = xdDiem(g.b), x = xdBac(g.me), y = xdBac(g.b), hon = b > 21 ? 1 : x - y || (x ? 0 : me - b);
+  return hon > 0 ? lam(g.bet * XD_HE[x]) : hon ? 0 : g.bet;
+}
 // Van dang do luu trong w.live nen dong cua so hay tai lai trang van choi tiep
 // La bo moi (bnLa) va lung chung; khi test khong nap g/ thi la SVG cu
 const xdLung = '<b class="xd-lung"></b>';
 const xdLa = c => typeof bnLa !== 'function' ? laLat(c) : `<span class="la"><span>${c ? bnLa(c) : xdLung}<i aria-hidden="true">${xdLung}</i></span></span>`;
 // moi: { me, b } la vi tri la moi dau tien moi ben, lat: lat la up cua nha cai, kq: 1 thang, 0 hue, -1 thua
 PLAY.xidach = (msg = '', moi = {}) => {
-  const g = w.live.xidach, on = g && !g.done, { kq } = moi;
+  const g = w.live.xidach, on = g && !g.done, { kq } = moi, cu = on && !g.luat, khoa = on && !xdDuDan(g);
+  const so = l => xdSo(g, l), bac = l => g.luat ? xdBac(l) : l.length === 2 && score(l) === 21 ? 2 : 0, diem = l => bac(l) === 3 ? '' : `: ${so(l)}`; // xi bang khong tinh diem
   // Nhan tren bai: chi ghi dieu da ro (bai nha cai con up thi khong ghi). Luc dang dien thi g/xidach.css giau
-  const nhan = l => score(l) > 21 ? ['Quắc', 'quac'] : l.length === 2 && score(l) === 21 ? ['Xì dách', 'xi'] : !on && g && l === g.me ? ['Dừng', 'dung'] : null;
+  const nhan = l => so(l) > 21 ? ['Quắc', 'quac'] : bac(l) ? [['Ngũ linh', 'Xì dách', 'Xì bàng'][bac(l) - 1], 'xi'] : !on && g && l === g.me && xdDuDan(g) && bac(g.b) < 2 ? [g.luat ? 'Dằn' : 'Dừng', 'dung'] : null;
   const hang = (l, cls, up) => { const n = l.length && !up && nhan(l); return `<div class="hang ${cls}">${l.map((c, i) => xdLa(up && i ? null : c)).join('')}${n ? `<b class="xd-nhan ${n[1]}">${n[0]}</b>` : ''}</div>`; };
   const cho = (cls, chu, ten) => `<div class="xd-cho ${cls}"><span aria-hidden="true">${chu}</span><p class="diem">${ten}</p></div>`;
-  $('body').innerHTML = `<h2>Xì Dách</h2>${balance()}<div class="xdban ${g ? '' : 'trong'}">${hopBai}${cho('xd-nc', 'C', `Nhà cái${!g || on ? '' : `: ${score(g.b)}`}`)}${hang(g ? g.b : [], `cai ${kq < 0 ? 'an' : kq > 0 ? 'kem' : ''}`, on)}
-    <div class="xd-giua">${g && (on || kq !== undefined) ? `<span class="coc" ${kq > 0 ? 'data-coc' : ''}><img src="${chipAnh(g.bet)}" alt=""><b>${fmt(g.bet)}</b></span>` : ''}</div>${hang(g ? g.me : [], `ban ${kq > 0 ? 'an' : kq < 0 ? 'kem' : ''}`)}${cho('xd-toi', 'B', g ? `Bạn: ${score(g.me)}` : 'Bạn')}</div>
-    <p class="msg">${msg || (on ? `Đang đặt ${fmt(g.bet)}` : 'Chọn mức rồi chia bài')}</p>${on ? '<div class="acts"><button class="go" id="hit">Rút thêm</button><button class="go alt" id="stand">Dừng</button></div>' : chipsSanh('xidach') + '<button class="go" id="deal">Chia bài</button>'}
-    <p class="rule">Gần 21 hơn thì thắng, quá 21 là thua. Nhà cái rút tới 17. Hai lá đầu được 21 ăn 3:2.</p>`;
+  $('body').innerHTML = `<h2>Xì Dách</h2>${balance()}<div class="xdban ${g ? '' : 'trong'}">${hopBai}${cho('xd-nc', 'C', `Nhà cái${!g || on ? '' : diem(g.b)}`)}${hang(g ? g.b : [], `cai ${kq < 0 ? 'an' : kq > 0 ? 'kem' : ''}`, on)}
+    <div class="xd-giua">${g && (on || kq !== undefined) ? `<span class="coc" ${kq > 0 ? 'data-coc' : ''}><img src="${chipAnh(g.bet)}" alt=""><b>${fmt(g.bet)}</b></span>` : ''}</div>${hang(g ? g.me : [], `ban ${kq > 0 ? 'an' : kq < 0 ? 'kem' : ''}`)}${cho('xd-toi', 'B', g ? `Bạn${diem(g.me)}` : 'Bạn')}</div>
+    <p class="msg">${msg || (khoa ? 'Đủ 16 điểm mới được dằn' : on ? `Đang đặt ${fmt(g.bet)}` : 'Chọn mức rồi chia bài')}</p>${on ? `<div class="acts"><button class="go" id="hit">Rút thêm</button><button class="go alt" id="stand" ${khoa ? 'disabled title="Đủ 16 điểm mới được dằn"' : ''}>${cu ? 'Dừng' : 'Dằn'}</button></div>` : chipsSanh('xidach') + '<button class="go" id="deal">Chia bài</button>'}
+    ${cu ? '<p class="rule">Gần 21 hơn thì thắng, quá 21 là thua. Nhà cái rút tới 17. Hai lá đầu được 21 ăn 3:2.</p>' : `<ul class="xd-an">${[['Xì bàng', 3], ['Xì dách', 2], ['Ngũ linh', 1], ['Thắng thường', 0]].map(([t, i]) => `<li><span>${t}</span> <b>x${String(XD_HE[i]).replace('.', ',')}</b></li>`).join('')}</ul>
+    <p class="rule">Hệ số là số chip nhận lại, gồm cả tiền đặt. Cùng bậc hoặc bằng điểm thì hoàn chip.</p>
+    <p class="rule">Xì bàng là hai lá A, xì dách là A với 10, J, Q hoặc K, ngũ linh là 5 lá không quá 21. Xếp từ lớn xuống: xì bàng, xì dách, ngũ linh, rồi tới điểm.</p>
+    <p class="rule">Gần 21 hơn thì thắng, quá 21 là thua. A tính 1, 10 hoặc 11. Đủ 16 điểm mới được dằn, nhà cái dằn từ 17.</p>`}`;
   onStake(() => PLAY.xidach(msg));
   const finish = tu => {
-    const nat = h => h.length === 2 && score(h) === 21, me = score(g2().me);
-    const x = g2();
-    if (me <= 21 && !nat(x.me)) while (score(x.b) < 17) x.b.push(x.d.pop());
-    const b = score(x.b);
-    const back = me > 21 ? 0 : nat(x.me) ? (nat(x.b) ? x.bet : Math.floor(x.bet * 2.5)) : nat(x.b) ? 0 : b > 21 || me > b ? x.bet * 2 : me === b ? x.bet : 0;
-    x.done = true; settle('xidach', x.bet, back); xiXong(tu, back, x.bet);
+    const x = g2(), back = xdKet(x);
+    x.done = true; x.back = back; settle('xidach', x.bet, back); xiXong(tu, back, x.bet);
   };
   const g2 = () => w.live.xidach;
   if (on) {
-    $('hit').onclick = () => { const n = g.me.length; g.me.push(g.d.pop()); save(); if (score(g.me) >= 21) return finish(n); PLAY.xidach(); xiBai({ me: n }); };
-    $('stand').onclick = () => finish(g.me.length);
+    $('hit').onclick = () => { const n = g.me.length; g.me.push(g.d.pop()); save(); if (xdHet(g)) return finish(n); PLAY.xidach(); xiBai({ me: n }); };
+    $('stand').onclick = () => { if (xdDuDan(g)) finish(g.me.length); };
   } else $('deal').onclick = () => {
     if (!pay(stake)) return PLAY.xidach(need);
     const d = deck();
-    w.live.xidach = { bet: stake, d, me: [d.pop(), d.pop()], b: [d.pop(), d.pop()] }; save();
-    if (score(g2().me) === 21) return finish(0);
+    w.live.xidach = { bet: stake, d, me: [d.pop(), d.pop()], b: [d.pop(), d.pop()], luat: XD_LUAT }; save();
+    if (xdHet(g2())) return finish(0);
     const nut = document.querySelector('#body [data-stake][aria-pressed=true]').getBoundingClientRect();
     xiChia(nut);
   };

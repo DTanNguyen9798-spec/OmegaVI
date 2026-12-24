@@ -186,7 +186,7 @@ test('ván bàn bị ép bài (dev/ban-may-chu.js) không tính doanh số', asy
   const choi = async cuoc => { const r = await b.post('choi', { uid: b.id, ver: b.ver(), ma: crypto.randomUUID(), tro: 'xidach', cuoc }); assert.equal(r.status, 200, r.chu); return r.j; };
   let r = await choi({ viec: 'mo', muc: 100 });
   r = await choi({ viec: 'dung', van: r.kq.live.van, buoc: r.kq.live.buoc });
-  assert.deepEqual([r.kb, r.tra], ['epbai', 200]);
+  assert.deepEqual([r.kb, r.tra], ['epbai', 190]);
   await q.post('admin/gt/chot');
   assert.equal(m.app.q('SELECT TOTAL(ds) n FROM gt_ds WHERE pid = ?').get(b.id).n, 0);
   assert.equal(m.so(a.id), 0);

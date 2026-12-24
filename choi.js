@@ -111,7 +111,7 @@ const LUAT = {
 };
 
 // ===== Tro nhieu buoc: may chu giu van do trong bang choi_do, trinh duyet chi nhan phan nguoi choi duoc thay (xem) =====
-const { score, ctMul, hnDau, hnMul, TV, TV_MAX, tvMul, KB_TRAPS, kbMul } = L('({ score, ctMul, hnDau, hnMul, TV, TV_MAX, tvMul, KB_TRAPS, kbMul })');
+const { XD_LUAT, xdDuDan, xdHet, xdKet, ctMul, hnDau, hnMul, TV, TV_MAX, tvMul, KB_TRAPS, kbMul } = L('({ XD_LUAT, xdDuDan, xdHet, xdKet, ctMul, hnDau, hnMul, TV, TV_MAX, tvMul, KB_TRAPS, kbMul })');
 const { pkRank: bacBai, PD_HE, pdRut, LT, LT_TANG, ltRut, ltMul } = L('({ pkRank, PD_HE, pdRut, LT, LT_TANG, ltRut, ltMul })');
 const ltTra = g => tron(g.bet * ltMul(g.lv, g.n));
 const mucHop = c => hopCuoc(c.muc) ? c.muc : 0, tai = c => c.cua === 'tai' || c.cua === 'xiu';
@@ -120,12 +120,6 @@ const bocLa = r => [r(13) + 2, r(4)];
 // mo.loi(c, chip): cau bao vi sao khong mo duoc du chip du dat, '' la duoc; mo.itNhat(c): tong dat it nhat de choi tiep duoc, gioi han cua nguoi choi xet theo so nay (Lieng)
 // viec[ten](g, c, r): null la khong hop le, undefined la van con, so la van xong voi chip nhan. them: viec nay dat them chip
 // Moi phep tinh he so chay duoi muc tra ghi luc mo van (g.tile), nhu g/tile.js
-function xdXong(g) {
-  const nat = h => h.length === 2 && score(h) === 21, me = score(g.me);
-  if (me <= 21 && !nat(g.me)) while (score(g.b) < 17) g.b.push(g.d.pop());
-  const b = score(g.b);
-  return me > 21 ? 0 : nat(g.me) ? (nat(g.b) ? g.bet : Math.floor(g.bet * 2.5)) : nat(g.b) ? 0 : b > 21 || me > b ? g.bet * 2 : me === b ? g.bet : 0;
-}
 function doanCaoThap(g, cao, r) {
   const n = cao ? 14 - g.c[0] : g.c[0] - 2;
   if (!n) return null;
@@ -142,11 +136,12 @@ function moHaiNhip(g, r) {
 const capBen = g => Math.floor(g.bet * tvMul(g.lv, g.n) + 1e-6), layKho = g => Math.floor(g.bet * kbMul(g.n, g.open.length) / 100);
 const NHIEU = {
   xidach: {
-    mo: { dat: mucHop, lam: (c, r, bai) => { const d = bai ? [...bai] : xaoBai(r); return { bet: c.muc, d, me: [d.pop(), d.pop()], b: [d.pop(), d.pop()] }; } },
-    xong: g => score(g.me) === 21 ? xdXong(g) : undefined,
-    viec: { rut: g => { g.me.push(g.d.pop()); if (score(g.me) >= 21) return xdXong(g); }, dung: g => xdXong(g) },
+    mo: { dat: mucHop, lam: (c, r, bai) => { const d = bai ? [...bai] : xaoBai(r); return { bet: c.muc, d, me: [d.pop(), d.pop()], b: [d.pop(), d.pop()], luat: XD_LUAT }; } },
+    xong: g => xdHet(g) ? xdKet(g, tron) : undefined,
+    // Chua du 16 diem thi khong duoc dan (van chia theo luat cu khong co nguong nay)
+    viec: { rut: g => { g.me.push(g.d.pop()); if (xdHet(g)) return xdKet(g, tron); }, dung: g => xdDuDan(g) ? xdKet(g, tron) : null },
     // La up cua nha cai va bo bai khong roi may chu khi van chua xong
-    xem: g => ({ bet: g.bet, me: g.me, b: g.done ? g.b : [g.b[0], null] }),
+    xem: g => ({ bet: g.bet, me: g.me, b: g.done ? g.b : [g.b[0], null], ...(g.luat && { luat: g.luat }), ...(g.done && { back: g.back }) }),
   },
   caothap: {
     mo: { dat: mucHop, lam: (c, r) => ({ bet: c.muc, pot: c.muc, n: 0, c: bocLa(r) }) },

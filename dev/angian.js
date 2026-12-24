@@ -100,7 +100,7 @@ const nhieuCua = (nut, ds, go) => async (c, r) => {
 const quay = async c => { c.bam('act'); await c.chay(); return {}; };
 const xucXac = b => b.map(x => x[1] + 1);
 const boc = w => { const t = Object.entries(w).flatMap(([k, n]) => Array(n).fill(k)); return i => t[i]; };
-const diem21 = h => { let t = 0, a = 0; for (const [b] of h) { t += b === 14 ? 1 : Math.min(10, b); a += b === 14; } return a && t + 10 <= 21 ? t + 10 : t; };
+const diem21 = h => { let t = 0, a = 0; for (const [b] of h) { t += b === 14 ? 1 : Math.min(10, b); a += b === 14; } return a ? [t + 10, t + 9, t].find(x => x < 22) ?? t : t; };
 const vong = (bang, i = 0) => () => bang[i++][1];
 // Dong trung: moi hinh dem so o dau lien nhau khop hinh do hoac hinh thay, lay muc cao nhat
 const dong = (o, p) => Math.max(0, ...Object.entries(p).map(([s, tra]) => { let n = 0; while (n < 5 && (o[n] === s || o[n] === 'wild')) n++; return n > 2 ? tra[n - 3] : 0; }));
@@ -161,16 +161,16 @@ const LAI = {
   baucua: { choi: (c, r) => nhieuCua('bc', c.json('Object.keys(BC)'), 'shake')(c, r), tinh: ({ c, k, bang }) => { const ten = c.json('Object.keys(BC)'), ra = bang.map(x => ten[x[1]]); return { dat: k.dat, tra: tong(Object.entries(k.cua).map(([x, v]) => { const n = ra.filter(y => y === x).length; return n && v * (n + 1); })) }; } },
   xidach: {
     mo: async c => { c.bam('deal'); return { rut: 0 }; },
-    ket: async (c, r, k, nhip) => { while (c.dangDo('xidach')) { if (nhip) await nhip(); if (diem21(c.live('xidach').me) < 13 + r(5)) { k.rut++; c.bam('hit'); } else c.bam('stand'); } return k; },
+    ket: async (c, r, k, nhip) => { while (c.dangDo('xidach')) { if (nhip) await nhip(); if (diem21(c.live('xidach').me) < 16 + r(3)) { k.rut++; c.bam('hit'); } else c.bam('stand'); } return k; },
     tinh: ({ k, muc, bo }) => {
-      const b = bo[0].slice().reverse(), me = [b.shift(), b.shift()], cai = [b.shift(), b.shift()], hai = h => h.length === 2 && diem21(h) === 21;
+      const b = bo[0].slice().reverse(), me = [b.shift(), b.shift()], cai = [b.shift(), b.shift()], bac = h => h.length === 2 && h.every(x => x[0] === 14) ? 3 : h.length === 2 && diem21(h) === 21 ? 2 : h.length === 5 && diem21(h) < 22 ? 1 : 0;
       for (let i = k.rut; i--;) me.push(b.shift());
       const a = diem21(me); if (a > 21) return { dat: muc, tra: 0 };
-      if (hai(me)) return { dat: muc, tra: hai(cai) ? muc : Math.floor(muc * 5 / 2) };
-      while (diem21(cai) < 17) cai.push(b.shift());
-      const n = diem21(cai); return { dat: muc, tra: hai(cai) ? 0 : n > 21 || a > n ? 2 * muc : a === n ? muc : 0 };
+      if (bac(me) < 2 && bac(cai) < 2) while (cai.length < 5 && diem21(cai) < 17) cai.push(b.shift());
+      const n = diem21(cai), x = bac(me), y = bac(cai), thang = n > 21 || x > y || (!x && !y && a > n);
+      return { dat: muc, tra: thang ? muc * [19, 30, 25, 40][x] / 10 : x === y && (x || a === n) ? muc : 0 };
     },
-    sua: ['thay hai lá của mình bằng A và K rồi bấm Dừng', async c => { while (!c.dangDo('xidach')) c.bam('deal'); c.run('w.live.xidach.me = [[14, 0], [13, 1]]; w.live.xidach.b = [[10, 0], [9, 1]]; save(); PLAY.xidach()'); c.bam('stand'); }],
+    sua: ['thay hai lá của mình bằng A và K rồi bấm Dằn', async c => { while (!c.dangDo('xidach')) c.bam('deal'); c.run('w.live.xidach.me = [[14, 0], [13, 1]]; w.live.xidach.b = [[10, 0], [9, 1]]; save(); PLAY.xidach()'); c.bam('stand'); }],
     doc: ['lá sắp rút nằm sẵn trong w.live.xidach.d', async (c, s) => { const la = s.d.at(-1); c.bam('hit'); return JSON.stringify(c.live('xidach').me.at(-1)) === JSON.stringify(la); }],
   },
   baicao: {

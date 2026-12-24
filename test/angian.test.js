@@ -58,7 +58,7 @@ test('mức tự nhập: số nguyên từ 10 không bị ghi nhầm; âm, lẻ,
   const van = (net, chip = 1e6) => ma(soi(w({ chip }), w({ chip: chip + net, played: 1, log: [['taixiu', net]] })));
   for (const net of [13, -13, 12345, -999999]) assert.deepEqual(van(net), [], String(net));
   assert.deepEqual(van(5), ['so_la']);
-  for (const [id, net] of [['xidach', 19], ['xidach', -13], ['tienlen', 37], ['phom', 36], ['thabi', -12], ['thabi', 1]]) assert.deepEqual(ma(soi(w({ chip: 1000 }), w({ chip: 1000 + net, played: 1, log: [[id, net]] }))), [], id + ' ' + net);
+  for (const [id, net] of [['xidach', 12], ['xidach', 20], ['xidach', 26], ['xidach', 39], ['xidach', -13], ['tienlen', 37], ['phom', 36], ['thabi', -12], ['thabi', 1]]) assert.deepEqual(ma(soi(w({ chip: 1000 }), w({ chip: 1000 + net, played: 1, log: [[id, net]] }))), [], id + ' ' + net);
   const dat = bet => ma(soi(w({ chip: 1000 }), w({ chip: 1000, live: { caothap: { bet, pot: bet, n: 0, c: [5, 0] } } })));
   assert.ok(!dat(13).includes('dat_la'));
   for (const bet of [-100, 0, 9, 10.5, 1e7 + 1, '50']) assert.ok(dat(bet).includes('dat_la'), String(bet));
