@@ -604,7 +604,8 @@ async function hoiMatKhau() {
   return pass;
 }
 async function main([cmd, ...args]) {
-  const dir = process.env.OMEGAVI_DATA ? path.resolve(process.env.OMEGAVI_DATA) : path.join(ROOT, 'data');
+  let ch; try { ch = require('./cauhinh.js').cauHinh(); } catch (e) { throw new Err(400, e.message); } // dia chi, ten mien, thu muc du lieu: mot cho
+  const { dir, host, port, https, proxy, hosts } = ch; if (ch.tz) process.env.TZ = ch.tz;
   if (cmd === '--tao-admin') {
     if (args.length !== 1) throw new Err(400, 'Dùng: node server.js --tao-admin <tên>. Mật khẩu sẽ được hỏi sau, đừng ghi vào dòng lệnh.');
     cleanName(args[0]);
@@ -646,14 +647,13 @@ async function main([cmd, ...args]) {
     return console.log('Xong. Các phiên của người này đã bị đăng xuất.');
   }
   if (cmd) throw new Err(400, 'Lệnh không có. Dùng: node server.js [--tao-admin <tên> | --sao-luu | --thu-khoi-phuc <tệp> | --kiem-nhat-ky | --vai-tro <tên> <vai> | --tat-2lop <tên>]');
-  const host = process.env.HOST || '127.0.0.1', port = Number(process.env.PORT || 8123);
-  const app = create({ dir, https: process.env.HTTPS === '1', proxy: process.env.PROXY === '1', inRa: true, hosts: (process.env.TEN_MIEN || '').split(',').filter(Boolean) });
+  const app = create({ dir, https, proxy, inRa: true, hosts });
   app.server.on('error', e => { console.error(e.code === 'EADDRINUSE' ? `Cổng ${port} đang có chương trình khác dùng. Đổi cổng bằng biến PORT.` : e.message); process.exit(1); });
   app.server.listen(port, host, () => {
     console.log(`[LIVE] Bản LIVE, dữ liệu thật: ${path.join(dir, 'omegavi.db')}`);
     console.log(`Sảnh: http://localhost:${port}   Quản trị: http://localhost:${port}/admin.html`);
-    if (!PT.tuMayNay(app.server.address().address) && process.env.HTTPS !== '1') console.warn('CẢNH BÁO: máy chủ đang mở ra mạng mà không có HTTPS. Người cùng mạng đọc được mật khẩu. Xem docs/phong-thu.md, mục đưa lên mạng.');
-    if (process.env.HTTPS === '1' && !process.env.TEN_MIEN) console.warn('CẢNH BÁO: HTTPS=1 nhưng chưa khai TEN_MIEN, người vào bằng tên miền sẽ bị từ chối.');
+    if (!PT.tuMayNay(app.server.address().address) && !https) console.warn('CẢNH BÁO: máy chủ đang mở ra mạng mà không có HTTPS. Người cùng mạng đọc được mật khẩu. Xem docs/phong-thu.md, mục đưa lên mạng.');
+    if (https && !hosts.length) console.warn('CẢNH BÁO: HTTPS=1 nhưng chưa khai TEN_MIEN, người vào bằng tên miền sẽ bị từ chối.');
     try { app.pt.quet(); } catch (e) { console.error(e); }
     if (!app.q('SELECT 1 FROM admins').get()) console.log('Chưa có quản trị. Tạo bằng: node server.js --tao-admin <tên>');
   });
