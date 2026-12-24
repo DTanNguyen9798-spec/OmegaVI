@@ -111,7 +111,6 @@ Xác nhận nâng mức từ|Confirm the increase from
 Lưu hạn mức|Save limits
 Tự khóa mua|Lock my purchases
 Đã khóa thì không mở sớm được.|A lock cannot be lifted early.
-# giờ|# hours
 Vĩnh viễn|Permanent
 Lịch sử đơn|Order history
 Đơn|Order
@@ -254,7 +253,6 @@ Nhận từ lệnh rút|Received from a withdrawal
 Trang giả lập không nhận thông tin thanh toán hay dữ liệu lạ.|The simulated pages accept no payment details or unknown data.
 Số tiền từ # đến # USD giả lập.|The amount must be # to # simulated USD.
 Nội dung tối đa # ký tự.|The note can have at most # characters.
-Khóa này đã dùng cho lệnh khác, không áp dụng.|This key was already used for another request; nothing was applied.
 Chỉ nhận mã thẻ cào giả lập có tiền tố GIA-.|Only simulated card codes starting with GIA- are accepted.
 Mã thẻ giả lập không đúng hoặc đã dùng.|The simulated card code is wrong or already used.
 Chọn tài khoản nhận giả.|Choose a fake receiving account.

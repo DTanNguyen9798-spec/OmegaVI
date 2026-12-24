@@ -1748,6 +1748,8 @@ Trong đó nổ hũ # chip|Including a jackpot of # chips
 Không tìm thấy|Not found
 Thiếu khóa chống gửi trùng.|Missing duplicate-protection key.
 # ngày|# days
+Khóa này đã dùng cho lệnh khác, không áp dụng.|This key was already used for another request; nothing was applied.
+# giờ|# hours
 Có bản mới, tải lại trang|New version available, reload the page
 Tải lại|Reload
 Bạn đã đủ # tuổi chưa?|Are you # or older?
