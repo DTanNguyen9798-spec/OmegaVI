@@ -20,7 +20,7 @@
 
   // ----- require cho choi.js -----
   const soNgau = n => { const max = Math.floor(2 ** 32 / n) * n, a = new Uint32Array(1); do crypto.getRandomValues(a); while (a[0] >= max); return a[0] % n; };
-  const nap = ten => { const m = { exports: {} }; LUAT_GOI.cjs[ten](m, m.exports, can); return m.exports; };
+  const nap = ten => { const m = { exports: {} }; LUAT_GOI.cjs[ten](m, m.exports, can, f => setTimeout(f, 0)); return m.exports; }; // trinh duyet khong co setImmediate: truyen ham thay
   const can = ten => ten === 'node:crypto' ? { randomInt: soNgau, randomUUID: () => crypto.randomUUID() } : ten === './maychoi.js' ? { nap: () => L } : nap(ten.slice(2));
   const { taoChoi } = nap('choi.js');
 
