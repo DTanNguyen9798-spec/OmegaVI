@@ -53,6 +53,9 @@ function tongCua(c, ds) {
 }
 const nhieuCua = (id, ds, rut, tra) => { const tap = new Set(ds); return { kiem: c => tongCua(c, tap), rut, tra: (c, kq, tile) => theoTile(id, tile, () => tra(c.cua, kq)) }; };
 const tong = a => a.reduce((s, x) => s + x, 0);
+const MUC_CU = 3600000;
+// Baccarat: moi cua la tong cac lan bam nen khong co tran; it nhat bang muc thap nhat va chia het cho uoc chung cua cac muc
+const ucln = (a, b) => b ? ucln(b, a % b) : a, dungCua = (ds, n) => n >= Math.min(...ds) && n % ds.reduce(ucln) === 0;
 // Tro mot muc dat: cuoc.muc; dung(cuoc) kiem phan lua chon con lai
 const motMuc = (id, rut, tra, dung = () => true) => ({ kiem: c => hopCuoc(c.muc) && dung(c) ? c.muc : 0, rut, tra: (c, kq, tile) => theoTile(id, tile, () => tra(c, kq)) });
 // Keno: 1 den 10 so khac nhau trong 1..40
@@ -293,7 +296,7 @@ const xemVan = (luat, g) => ({ ...luat.xem(g), van: g.van, buoc: g.buoc, may: 1,
 // epSo(pid, so): lai lo cua van bi ep ket qua (kich ban, ep bai), ghi vao so rieng; van do khong vao w.so nen khong vao bao cao ti le tra
 // tay: cong cu ban bai cua DEV (dev/ban-may-chu.js): buoc(pid, tro, g, viec, cuoc) xep la sap ra truoc mot buoc, may(pid, tro, g) nuoc cua ghe quan tri, sau(pid, tro, kq, ep) bai vua ra
 // sap(tro, pid, cuoc, truoc): kich ban thu cua DEV, tra ve { q: [so hoac ham n => so], bai, kb, id } hoac null; xong(sap, dat, tra) goi khi van chot
-function taoChoi({ store, skTien, Err, player, mine, putW, countPlays, publicCfg, sap = () => null, xong: xong_ = () => {}, chot = () => {}, onHu = () => {}, epSo = () => {}, tay = null, lim = null, cb = null, chan = () => {}, rnd = n => crypto.randomInt(n) }) { // cb: dev/congbang.js; chan(pid, them, van): dev.js chan dat cuoc (gioi han, ngung khi lech so)
+function taoChoi({ store, skTien, Err, player, mine, putW, countPlays, publicCfg, sap = () => null, xong: xong_ = () => {}, chot = () => {}, onHu = () => {}, epSo = () => {}, tay = null, lim = null, cb = null, chan = () => {}, ghiNghi = () => {}, rnd = n => crypto.randomInt(n) }) { // cb: dev/congbang.js; chan(pid, them, van): dev.js chan dat cuoc (gioi han, ngung khi lech so)
   const { db, q } = store, loi = (st, m, them) => { throw new Err(st, m, them); };
   db.exec(`CREATE TABLE IF NOT EXISTS choi_van(pid INTEGER NOT NULL, ma TEXT NOT NULL, tro TEXT NOT NULL, luc INTEGER NOT NULL, cuoc TEXT NOT NULL, dat INTEGER NOT NULL, tra INTEGER NOT NULL, chip INTEGER NOT NULL, ver INTEGER NOT NULL, kq TEXT NOT NULL, kb TEXT, PRIMARY KEY(pid, ma)) WITHOUT ROWID;
     CREATE INDEX IF NOT EXISTS choi_van_luc ON choi_van(luc);
@@ -303,6 +306,21 @@ function taoChoi({ store, skTien, Err, player, mine, putW, countPlays, publicCfg
   // hu: phan thuong no hu nam trong cot tra
   if (!q('PRAGMA table_info(choi_van)').all().some(x => x.name === 'hu')) db.exec('ALTER TABLE choi_van ADD COLUMN hu INTEGER NOT NULL DEFAULT 0');
   // Dieu thu o x1.00 khong chiu rui ro nen khong rut. Van sap san cua DEV khong rut
+  // Muc cuoc cua tung sanh do quan tri dat (CFG.sanh, luat o config.js). Trinh duyet chi hien dung cac muc do; goi thang thi may chu tu choi va ghi nghi van.
+  // Giao dich cua van se huy nen ghi sau. Muc con chay trong MUC_CU truoc thi chi tu choi: ban dang mo chua kip thay muc moi
+  const mucChay = (tro, c) => c && !L('kiemSanh')(tro, c) ? Object.values(c).flat() : null;
+  function ngoaiSanh(pid, tro, la, trongDs, m) {
+    const cu = q('SELECT truoc FROM sanh_so WHERE tro = ? AND at > ?').all(tro, Date.now() - MUC_CU).map(x => mucChay(tro, JSON.parse(x.truoc)) ?? (CA_TRO.includes(tro) ? L('SANH')[tro].flatMap(s => s.muc) : null));
+    if (!cu.some(ds => !ds || la.every(n => trongDs(ds, n)))) setImmediate(() => { try { ghiNghi(store, pid, [{ ma: 'dat_la', nd: `${tro}: gửi thẳng mức đặt ${la.slice(0, 5).map(n => typeof n === 'number' ? n.toLocaleString('vi-VN') : 'lạ').join(', ')} không có trong sảnh, máy chủ đã từ chối`, chip: 0 }]); } catch (e) { console.error(e); } });
+    loi(400, m);
+  }
+  const dungMuc = (ds, n) => ds.includes(n);
+  function kiemMuc(pid, tro, cuoc, cfg) {
+    const ds = mucChay(tro, cfg.sanh?.[tro]);
+    if (!ds) return;
+    const cua = tro === 'baccarat', la = cua ? Object.values(cuoc.cua) : [cuoc.muc], dung = cua ? dungCua : dungMuc; // Dem La: cuoc.muc la gia mot la
+    if (!la.every(n => dung(ds, n))) ngoaiSanh(pid, tro, la, dung, 'Mức đặt này không còn trong sảnh. Đóng trò rồi mở lại.');
+  }
   const rutHu = (tro, h, dat, tra, r = rnd) => h && dat > 0 && !(tro === 'dieu' && tra === dat) && r(h.n) === 0 ? dat * h.x : 0;
   q('DELETE FROM choi_van WHERE luc < ?').run(Date.now() - GIU);
   const ra = (v, lap) => ({ tro: v.tro, kq: JSON.parse(v.kq), dat: v.dat, tra: v.tra - v.hu, ...(v.hu && { hu: v.hu }), chip: v.chip, ver: v.ver, kb: v.kb, ...(v.cb && { cb: JSON.parse(v.cb) }), lap }); // tra: tien cua tro, hu: tach rieng
@@ -337,6 +355,7 @@ function taoChoi({ store, skTien, Err, player, mine, putW, countPlays, publicCfg
       if (cuTrinhDuyet && !cuTrinhDuyet.done && !cuTrinhDuyet.may) loi(400, 'Còn ván đang dở, chơi nốt đã.');
       them = luat.mo.dat(cuoc);
       if (!them) loi(400, 'Cửa hoặc mức đặt không hợp lệ.');
+      kiemMuc(p.id, tro, cuoc, cfg);
     } else {
       if (typeof viec !== 'string' || !Object.hasOwn(luat.viec, viec)) loi(400, 'Nước đi không hợp lệ.');
       if (!g || cuoc.van !== g.van || cuoc.buoc !== g.buoc) return lai();
@@ -435,7 +454,7 @@ function taoChoi({ store, skTien, Err, player, mine, putW, countPlays, publicCfg
         } else {
           const { dan } = cuoc, loai = new Map(L('luLoai()').map(f => [f.id, f])), sanh = new Set(L('luSanhDs().flatMap(x => x.muc)')), gia = L('luGia'), roll = L('luRoll');
           if (!Array.isArray(dan) || !dan.length || dan.length > CA_LOAT || !dan.every(v => Array.isArray(v) && v.length === 3 && loai.has(v[1]) && (v[2] === 0 || v[2] === 1))) loi(400, 'Loạt đạn không hợp lệ.');
-          if (!dan.every(v => sanh.has(v[0]))) loi(400, 'Mức đạn này không còn trong sảnh. Đóng trò rồi mở lại.');
+          if (!dan.every(v => sanh.has(v[0]))) ngoaiSanh(p.id, tro, [...new Set(dan.map(v => v[0]))].filter(n => !sanh.has(n)), dungMuc, 'Mức đạn này không còn trong sảnh. Đóng trò rồi mở lại.');
           if (!g.phao && dan.some(v => v[2])) loi(400, 'Chưa đổi sang pháo.');
           // Phao da mua theo muc cu: quan tri doi gia hay ti le bat thi thoi dung muc cu
           const nay = L('luPhaoSo()');
@@ -485,6 +504,7 @@ function taoChoi({ store, skTien, Err, player, mine, putW, countPlays, publicCfg
     const dat = cuoc !== null && typeof cuoc === 'object' ? luat.kiem(cuoc) : 0;
     if (!dat) loi(400, 'Cửa hoặc mức đặt không hợp lệ.');
     const w = mine(c), truoc = w.played, vi0 = JSON.parse(p.w), tile = cfg.tile?.[tro];
+    kiemMuc(p.id, tro, cuoc, cfg);
     const muc = mucHu(tro, cfg, tile);
     if (('tile' in cuoc && cuoc.tile !== (tile ?? null)) || khacHu(cuoc, muc)) loi(400, 'Tỉ lệ trả vừa đổi. Đóng trò rồi mở lại để xem mức mới.');
     if (w.chip < dat) loi(400, 'Không đủ chip.', { thieu: true });

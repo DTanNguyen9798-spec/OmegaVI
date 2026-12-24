@@ -6,14 +6,15 @@ const ngayCua = t => new Date(t).toLocaleDateString('sv'); // theo gio may chu, 
 const moc = (d, them) => { const x = new Date(`${d}T00:00:00`); x.setDate(x.getDate() + them); return x.getTime(); };
 const mocSoCai = q => q('SELECT day FROM so_cai_moc').get().day;
 // Dong so cai gop theo ngay, nguoi, nguon (cung ten voi so nguon). Cuoc va thang (van:), ban Casino Live, hoan van do khong phai phat hay thu.
-// 'dau' cua tai khoan may la chip cap cho may. 'epbai:' gom thanh 'epbai', 'khong_ro' giu nguyen de lo ra. Tai khoan xoa han: loai lay tu so_cai_loai
+// 'dau' cua tai khoan may la chip cap cho may. 'khong_ro' giu nguyen de lo ra. Tai khoan xoa han: loai lay tu so_cai_loai.
+// 'epbai:' bo qua, docPhat lay tu so nguon: so cai ghi tung BUOC (dat, tra) va buoc truoc khi bi ep mang ten 'van:', nen khong ra lai lo tung van
 function dongSoCai(q, a, b, pid) {
   if (a >= b) return [];
   return q(`SELECT date(s.at / 1000, 'unixepoch', 'localtime') day, s.pid, p.loai, COALESCE(p.loai, x.loai, 'nguoi') loaiCu,
-      CASE WHEN s.lydo LIKE 'epbai:%' THEN 'epbai' WHEN s.lydo = 'dau' AND COALESCE(p.loai, x.loai) = 'may' THEN 'capmay' ELSE s.lydo END nguon,
+      CASE WHEN s.lydo = 'dau' AND COALESCE(p.loai, x.loai) = 'may' THEN 'capmay' ELSE s.lydo END nguon,
       s.dv, TOTAL(MAX(s.so, 0)) vao, TOTAL(MAX(-s.so, 0)) ra
     FROM so_cai s LEFT JOIN players p ON p.id = s.pid LEFT JOIN so_cai_loai x ON x.pid = s.pid
-    WHERE s.at >= ? AND s.at < ? ${pid === null ? '' : 'AND s.pid = ?'} AND s.lydo NOT LIKE 'van:%' AND s.lydo NOT IN ('live', 'hoanvan') AND s.so <> 0
+    WHERE s.at >= ? AND s.at < ? ${pid === null ? '' : 'AND s.pid = ?'} AND s.lydo NOT LIKE 'van:%' AND s.lydo NOT LIKE 'epbai:%' AND s.lydo NOT IN ('live', 'hoanvan') AND s.so <> 0
     GROUP BY 1, 2, 5, 6`).all(a, b, ...(pid === null ? [] : [pid]));
 }
 
@@ -24,7 +25,7 @@ function dongSoCai(q, a, b, pid) {
 function docPhat(q, { tu = '0000-00-00', den = '9999-99-99', pid = null, tran = false } = {}) {
   const loc = pid === null ? '' : 'AND g.pid = ?', ts = pid === null ? [] : [pid];
   const a = tu === '0000-00-00' ? 0 : moc(tu, 0), b = den === '9999-99-99' ? Number.MAX_SAFE_INTEGER : moc(den, 1);
-  const mo = tran ? '9999-99-99' : mocSoCai(q), denCu = den < mo ? den : mo; // ngay <= mo lay so nguon, sau do lay so cai
+  const mo = tran ? '9999-99-99' : mocSoCai(q); // ngay <= mo lay so nguon, sau do lay so cai (rieng 'epbai' luon lay so nguon)
   const moi = tran ? [] : dongSoCai(q, mo ? Math.max(a, moc(mo, 1)) : a, b, pid);
   const gop = new Map(); // tong theo ngay, loai tai khoan, nguon (ca tai khoan da xoa)
   if (pid === null) for (const x of moi) {
@@ -32,8 +33,8 @@ function docPhat(q, { tu = '0000-00-00', den = '9999-99-99', pid = null, tran = 
     o.vao += x.vao; o.ra += x.ra;
   }
   return {
-    ngay: pid === null ? [...q('SELECT day, loai, nguon, dv, vao, ra FROM nguon_ngay WHERE day BETWEEN ? AND ?').all(tu, denCu), ...gop.values()] : [],
-    nguoi: [...q(`SELECT g.day, g.pid, p.loai, g.nguon, g.dv, g.vao, g.ra FROM nguon_nguoi g LEFT JOIN players p ON p.id = g.pid WHERE g.day BETWEEN ? AND ? ${loc}`).all(tu, denCu, ...ts),
+    ngay: pid === null ? [...q('SELECT day, loai, nguon, dv, vao, ra FROM nguon_ngay WHERE day BETWEEN ? AND ? AND (day <= ? OR nguon = \'epbai\')').all(tu, den, mo), ...gop.values()] : [],
+    nguoi: [...q(`SELECT g.day, g.pid, p.loai, g.nguon, g.dv, g.vao, g.ra FROM nguon_nguoi g LEFT JOIN players p ON p.id = g.pid WHERE g.day BETWEEN ? AND ? AND (g.day <= ? OR g.nguon = 'epbai') ${loc}`).all(tu, den, mo, ...ts),
       ...moi.map(({ loaiCu, ...x }) => x)],
     sk: q(`SELECT g.id, g.at, g.pid, p.loai, g.promo, g.reward, g.amount FROM sk_nhan g LEFT JOIN players p ON p.id = g.pid WHERE g.at >= ? AND g.at < ? ${loc} ORDER BY g.id`).all(a, b, ...ts).map(({ at, ...x }) => ({ ...x, day: ngayCua(at) })),
   };

@@ -185,3 +185,14 @@ test('nghi tài khoản ảo: hai địa chỉ IPv6 cùng /64 tính là một m�
   assert.deepEqual([nghi(b), nghi(c)], [1, 0]);
   gt.dong();
 });
+
+test('nghi tài khoản ảo: người giới thiệu ghi địa chỉ kiểu cũ (trước khi băm có khóa) vẫn bị kiểm cùng mạng', async t => {
+  const m = await mo(t), app = m.app, khong = () => {};
+  const gt = require('../gioithieu.js').gan({ store: app, Err: Error, mine: khong, putW: khong, player: () => ({}), admin: () => ({}), getPlayer: khong, reason: khong, lim: { take: khong }, qt: app.qt });
+  const a = await m.nguoi('ong_a'), b = await m.nguoi('ong_b'), c = await m.nguoi('ong_c'), nghi = p => app.q('SELECT nghi FROM gt_tv WHERE pid = ?').get(p.id).nghi;
+  app.q('UPDATE gt_tv SET ip = ? WHERE pid = ?').run(crypto.createHash('sha256').update('gt|203.0.113.7').digest('hex').slice(0, 24), a.id);
+  gt.dangKy({ ip: '203.0.113.7', body: { gt: a.ma } }, b.id);
+  gt.dangKy({ ip: '203.0.113.8', body: { gt: a.ma } }, c.id);
+  assert.deepEqual([nghi(b), nghi(c)], [1, 0]);
+  gt.dong();
+});

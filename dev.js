@@ -183,7 +183,7 @@ function gan(captcha) {
       };
       const ban = taoBan({ audit: store.audit, Err, pub, playerOf, vanDo }), mayCap = taoMayCap({ store, pub, Err, audit: store.audit });
       const cb = taoCongBang({ store, Err });
-      const choi = taoChoi({ cb, chan: (...a) => chanDat(...a), tay: ban, epSo: (pid, so) => nguon(pid, 'epbai', 'chip', so), store, skTien, Err, player, mine, putW, countPlays, publicCfg, chot, lim,
+      const choi = taoChoi({ cb, ghiNghi, chan: (...a) => chanDat(...a), tay: ban, epSo: (pid, so) => nguon(pid, 'epbai', 'chip', so), store, skTien, Err, player, mine, putW, countPlays, publicCfg, chot, lim,
         sap: (tro, pid, cuoc, truoc) => { const e = ban.chia(pid, tro, truoc); if (e) return e; const s = trong.batDau(tro, pid); return s.kb ? { ...s, ...kbSo(tro, s.kb, cuoc) } : null; },
         onHu: (ten, tro, chip) => setImmediate(phatNoHu, { ten, tro, chip }),
         xong: (s, dat, tra) => { if (s.id === null) return; const { noHu } = trong.ketThuc(s.id, dat, tra); if (noHu) setImmediate(phatNoHu, noHu); } }); // phat sau khi giao dich xong
@@ -222,7 +222,7 @@ function gan(captcha) {
 }
 const thuMuc = () => process.env.DEV_DATA ? path.resolve(process.env.DEV_DATA) : path.join(__dirname, 'data', 'dev');
 // captcha: mo sanh bang dong lenh thi bat; goi tu test thi tat, tru khi yeu cau
-function taoDev({ dir = thuMuc(), captcha = false, ...o } = {}) { hangRao(); const dev = gan(captcha); return Object.assign(create({ ...o, dir, https: false, hosts: [], dev }), { maCaptcha: dev.maCaptcha }); }
+function taoDev({ dir = thuMuc(), captcha = false, ...o } = {}) { hangRao(); const dev = gan(captcha), app = create({ ...o, dir, https: false, hosts: [], dev }), dong = app.close; return Object.assign(app, { maCaptcha: dev.maCaptcha, close: async () => { await app.soCai.dong(); return dong(); } }); }
 
 // ---- Dong lenh ----
 const GIUP = `Công cụ Dev của OmegaVI, chỉ chạy trên máy này. Dữ liệu riêng ở data/dev/.
