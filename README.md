@@ -8,7 +8,7 @@ Sảnh game giải trí chạy trên trình duyệt. Điểm và chip chỉ dùn
 
 Sao lưu: `node server.js --sao-luu`. Kiểm thử: `node --test`. Cần Node 24 trở lên.
 
-Biến môi trường của `server.js`: `PORT` (mặc định 8123), `HOST` (mặc định 127.0.0.1), `OMEGAVI_DATA` (thư mục dữ liệu, mặc định `data/`), `TEN_MIEN` (tên miền được phép, cách nhau bằng dấu phẩy), `HTTPS=1` (khi đứng sau proxy HTTPS; máy chủ không tự chạy HTTPS), `CASINO_NGOAI` (xem `docs/cong-casino.md`).
+Biến môi trường của `server.js`: `PORT` (mặc định 8123), `HOST` (mặc định 127.0.0.1), `OMEGAVI_DATA` (thư mục dữ liệu, mặc định `data/`), `TEN_MIEN` (tên miền được phép, cách nhau bằng dấu phẩy), `HTTPS=1` (khi đứng sau proxy HTTPS; máy chủ không tự chạy HTTPS), `PROXY=1` (chỉ bật khi proxy chạy cùng máy và ghi `X-Forwarded-For`, để giới hạn đăng nhập tính đúng IP từng khách), `CASINO_NGOAI` (xem `docs/cong-casino.md`).
 
 Đừng chạy máy chủ tĩnh khác (như `python -m http.server`) ở thư mục này: nó phát luôn cơ sở dữ liệu trong `data/`.
 

@@ -263,6 +263,7 @@ Chip|Chips
 Một lượt vòng quay miễn phí mỗi ngày|One free wheel spin a day
 Chip chỉ để chơi, không quy đổi ra tiền|Chips are for play only and have no cash value
 Điểm và chip chỉ dùng trong game: không nạp, không rút, không đổi thưởng.|Points and chips are for play only: no deposits, no withdrawals, no prizes.
+Chỉ dành cho người từ 18 tuổi trở lên.|For players aged 18 and over only.
 Cấp #|Level #
 Ghé vịnh mỗi ngày|Visit the bay daily
 Điểm danh nhận # điểm|Check in for # points

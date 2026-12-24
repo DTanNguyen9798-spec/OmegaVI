@@ -1,0 +1,121 @@
+// Ma gioi thieu, cap bac, hoa hong (gioithieu.js). Chi ban DEV
+const test = require('node:test'), assert = require('node:assert'), fs = require('node:fs'), os = require('node:os'), path = require('node:path');
+const { create, setAdmin, blank } = require('../server.js'), { taoDev } = require('../dev.js'), { MAC_DINH } = require('../gioithieu.js');
+const MK = 'mat-khau-thu-1', HOM_NAY = new Date().toLocaleDateString('sv');
+
+async function mo(t, dev = true) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'gt-')), app = (dev ? taoDev : create)({ dir, limits: { register: 1e5 } });
+  await new Promise(r => app.server.listen(0, '127.0.0.1', r));
+  const o = `http://127.0.0.1:${app.server.address().port}`;
+  t.after(async () => { await app.close(); fs.rmSync(dir, { recursive: true, force: true }); });
+  const khach = () => { let ck = ''; const g = async (m, p, b) => { const r = await fetch(`${o}/${p}`, { method: m, headers: { cookie: ck, origin: o, ...(m === 'GET' ? {} : { 'content-type': 'application/json' }) }, body: m === 'GET' ? undefined : JSON.stringify(b ?? {}) }); const s = r.headers.getSetCookie().map(x => x.split(';')[0]); if (s.length) ck = s.join('; '); const chu = await r.text(); let j = null; try { j = JSON.parse(chu); } catch {} return { status: r.status, j, chu }; }; return { raw: p => g('GET', p), get: p => g('GET', 'api/' + p), post: (p, b) => g('POST', 'api/' + p, b) }; };
+  const nguoi = async (ten, gt, w) => {
+    const c = khach(), r = await c.post('register', { name: ten, pass: MK, ...(gt && { gt }), ...(w && { w: { ...blank(), ...w } }) });
+    assert.equal(r.status, 200, r.chu);
+    const id = r.j.user.id, ma = dev ? (await c.get('gt/toi')).j.ma : undefined;
+    return Object.assign(c, { id, ma, ver: () => app.q('SELECT ver FROM players WHERE id = ?').get(id).ver, chip: () => JSON.parse(app.q('SELECT w FROM players WHERE id = ?').get(id).w).chip, nhan: () => c.post('gt/nhan', { uid: id, ver: app.q('SELECT ver FROM players WHERE id = ?').get(id).ver }) });
+  };
+  // Mot van ban Live da chot, nhu live.js ghi
+  let n = 0;
+  const van = (p, dat, tra, kb = null) => app.q('INSERT INTO lv_cuoc(van, ban, pid, cua, dat, tra) VALUES(?, ?, ?, ?, ?, ?)').run(Date.now() - 1000 - ++n, 'baccarat', p.id, '{}', dat, tra);
+  const quan = async () => { await setAdmin(app, 'quan_ly', MK); const c = khach(); assert.equal((await c.post('admin/login', { name: 'quan_ly', pass: MK })).status, 200); return c; };
+  const so = (pid, loai) => app.q('SELECT TOTAL(so) n FROM gt_so WHERE pid = ?' + (loai ? ' AND loai = ?' : '')).get(...loai ? [pid, loai] : [pid]).n;
+  const cay = async () => { const a = await nguoi('ong_a'), b = await nguoi('ong_b', a.ma), c = await nguoi('ong_c', b.ma), d = await nguoi('ong_d', c.ma), e = await nguoi('ong_e', d.ma); return { a, b, c, d, e }; };
+  return { app, khach, nguoi, van, quan, so, cay };
+}
+const capDu = (them = {}) => ({ ...structuredClone(MAC_DINH), cap: [{ ten: 'Thanh vien', f1: 0, nhom: 0, heSo: 1, tang: 3, ql: 0 }], ...them });
+
+test('LIVE: không có đường, không có trang, không có ô mã; đăng ký bỏ qua mã', async t => {
+  const m = await mo(t, false), p = await m.nguoi('nguoi_live', 'BATKY12');
+  for (const u of ['gioithieu.html', 'qt-gioithieu.html', 'gioithieu-sanh.js', 'gioithieu-web.js', 'qt-gioithieu.js', 'gioithieu.css', 'gioithieu.js']) assert.equal((await p.raw(u)).status, 404, u);
+  assert.equal((await p.get('gt/toi')).status, 404); assert.equal((await p.post('gt/nhan')).status, 404);
+  assert.ok(!Object.keys(m.app.routes).some(k => /\/gt\b/.test(k)));
+  for (const u of ['index.html', 'admin.html']) assert.ok(!/gioithieu/.test((await p.raw(u)).chu), u);
+  assert.equal(m.app.q("SELECT COUNT(*) n FROM sqlite_master WHERE name LIKE 'gt%'").get().n, 0);
+});
+
+test('DEV: mã riêng mỗi người, mã sai bị từ chối, không tự giới thiệu, không vòng', async t => {
+  const m = await mo(t), { a, b, c } = await m.cay(), q = await m.quan();
+  assert.match(a.ma, /^[A-Z2-9]{7}$/); assert.notEqual(a.ma, b.ma);
+  assert.equal((await m.khach().post('register', { name: 'sai_ma', pass: MK, gt: 'KHONGCO' })).status, 400);
+  assert.equal(m.app.q("SELECT 1 FROM players WHERE key = 'sai_ma'").get(), undefined);
+  assert.equal((await b.get('gt/toi')).j.cha, 'ong_a');
+  assert.match((await a.raw('index.html')).chu, /gioithieu-sanh\.js/); assert.equal((await a.raw('gioithieu.html')).status, 200);
+  const gan = (id, cha) => q.post('admin/gt/gan', { id, cha, reason: 'thử gắn' });
+  assert.equal((await gan(a.id, 'ong_a')).status, 400, 'tự giới thiệu');
+  assert.equal((await gan(a.id, 'ong_c')).status, 400, 'vòng A -> C -> B -> A');
+  assert.equal((await gan(a.id, 'ong_b')).status, 400, 'vòng A <-> B');
+  assert.equal((await gan(c.id, 'ong_a')).status, 200);
+  assert.equal((await c.get('gt/toi')).j.cha, 'ong_a');
+});
+
+test('chip cộng đúng theo tầng; chốt lại và nhận lại không cộng hai lần', async t => {
+  const m = await mo(t), { a, b, c, d, e } = await m.cay(), q = await m.quan();
+  assert.equal((await q.post('admin/gt/cau', { cau: capDu() })).status, 200);
+  m.van(b, 100000, 0); m.van(c, 50000, 100000); m.van(d, 20000, 0); m.van(e, 1000000, 0);
+  await q.post('admin/gt/chot'); 
+  // a: 0,3% B + 0,1% C + 0,05% D; E o tang 4 khong tinh
+  assert.equal(m.so(a.id, 'cuoc'), 300 + 50 + 10);
+  assert.equal(m.so(b.id, 'cuoc'), 150 + 20 + 500);
+  for (let i = 0; i < 3; i++) assert.equal((await q.post('admin/gt/chot')).j.them, 0);
+  assert.equal(m.so(a.id, 'cuoc'), 360);
+  const tong = m.so(a.id), truoc = a.chip(), kq = await Promise.all([a.nhan(), a.nhan(), a.nhan()]);
+  assert.deepEqual(kq.map(r => r.status).sort(), [200, 400, 400]); assert.equal(a.chip(), truoc + tong);
+  assert.equal((await a.nhan()).status, 400);
+  // Choi them roi chot: chi them phan moi
+  m.van(b, 100000, 0); await q.post('admin/gt/chot'); assert.equal(m.so(a.id, 'cuoc'), 660);
+  // Doi nguoi gioi thieu khong lam cung mot doanh so duoc tra lai lan nua
+  const n = m.app.q('SELECT TOTAL(so) n FROM gt_so WHERE tu = ? AND loai = ? AND tang = 1').get(b.id, 'cuoc').n;
+  await q.post('admin/gt/gan', { id: b.id, cha: '', reason: 'gỡ ra' }); await q.post('admin/gt/gan', { id: b.id, cha: 'ong_e', reason: 'sang E' }); await q.post('admin/gt/chot');
+  assert.equal(m.app.q('SELECT TOTAL(so) n FROM gt_so WHERE tu = ? AND loai = ? AND tang = 1').get(b.id, 'cuoc').n, n);
+  assert.throws(() => m.app.q('DELETE FROM gt_so').run(), /chi them/);
+  const { tong: t2 } = (await q.get('admin/qt/baocao')).j; assert.deepEqual([t2.nguoi.lech, t2.nguoi.lechSo], [0, 0]);
+});
+
+test('cược hai cửa đối nhau và ván hòa gần như không tính; ván quản trị sắp sẵn bị bỏ', async t => {
+  const m = await mo(t), a = await m.nguoi('ong_a'), b = await m.nguoi('ong_b', a.ma), q = await m.quan();
+  m.van(b, 20000, 19500); // dat hai cua: chi lech 500
+  m.van(b, 10000, 10000); // hoa hoan tien
+  m.van(b, 100, 3600); // trung so: chi tinh toi da bang chip dat
+  m.app.q("INSERT INTO choi_van VALUES(?, 'ma-sap-san-0000001', 'taixiu', ?, '{}', 100000, 0, 0, 1, '[]', 'bao')").run(b.id, Date.now());
+  await q.post('admin/gt/chot');
+  assert.equal(m.app.q('SELECT ds FROM gt_ds WHERE pid = ? AND ngay = ?').get(b.id, HOM_NAY).ds, 600);
+});
+
+test('không vượt trần người, trần hệ thống; khóa hoa hồng thì không cộng và không nhận', async t => {
+  const m = await mo(t), { a, b, c } = await m.cay(), q = await m.quan();
+  await q.post('admin/gt/cau', { cau: capDu({ tran: { nguoiNgay: 100, heThongNgay: 130 } }) });
+  m.van(b, 1000000, 0); m.van(c, 1000000, 0);
+  await q.post('admin/gt/chot'); await q.post('admin/gt/chot');
+  assert.equal(m.so(a.id), 100); assert.equal(m.so(b.id), 30);
+  await q.post('admin/gt/cau', { cau: capDu({ tran: { nguoiNgay: 1e6, heThongNgay: 1e9 } }) });
+  assert.equal((await q.post('admin/gt/khoa', { id: a.id, khoa: true, reason: 'nghi cày' })).status, 200);
+  await q.post('admin/gt/chot'); assert.equal(m.so(a.id), 100);
+  assert.equal((await a.nhan()).status, 403);
+  await q.post('admin/gt/khoa', { id: a.id, khoa: false, reason: 'xong' }); await q.post('admin/gt/chot');
+  assert.equal(m.so(a.id), 3000 + 1000 + 1000); assert.equal((await a.nhan()).status, 200); // tang 1, tang 2, moc doanh so F1 500.000
+});
+
+test('cấp bậc, thưởng doanh số, thưởng quản lý, chip nhận từ sự kiện', async t => {
+  const m = await mo(t), a = await m.nguoi('ong_a'), b = await m.nguoi('ong_b', a.ma), c = await m.nguoi('ong_c', b.ma), q = await m.quan();
+  const cau = { ...structuredClone(MAC_DINH), cap: [{ ten: 'Thanh vien', f1: 0, nhom: 0, heSo: 1, tang: 1, ql: 0 }, { ten: 'Vang', f1: 1, nhom: 100000, heSo: 2, tang: 3, ql: 10 }] };
+  assert.equal((await q.post('admin/gt/cau', { cau })).status, 200);
+  m.van(b, 100000, 0); m.van(c, 10000, 0);
+  m.app.q("INSERT INTO sk_nhan(at, pid, promo, slot, reward, amount) VALUES(?, ?, 'x', '', 'chip', 1000)").run(Date.now(), b.id);
+  await q.post('admin/gt/chot');
+  assert.equal((await a.get('gt/toi')).j.cap, 1);
+  assert.equal(m.so(a.id, 'cuoc'), 600 + 20); // 0,3% x2 tren B, 0,1% x2 tren C
+  assert.equal(m.so(a.id, 'nhan'), 20); // 1% x2 tren 1000 chip qua
+  assert.equal(m.so(a.id, 'doanhso'), 200); // moc 100.000
+  assert.equal(m.so(b.id, 'cuoc'), 30); assert.equal(m.so(a.id, 'quanly'), 3); // 10% cua 30
+  await q.post('admin/gt/chot'); assert.equal(m.so(a.id), 620 + 20 + 200 + 3);
+});
+
+test('cấu hình vô lý bị từ chối; đường quản trị cần đăng nhập quản trị', async t => {
+  const m = await mo(t), p = await m.nguoi('nguoi_thuong'), q = await m.quan();
+  for (const x of [{ tyLe: [6] }, { tyLe: [3, 2, 1] }, { tyLe: [-1] }, { cap: [] }, { tran: { nguoiNgay: -1, heThongNgay: 0 } }, { mocDs: [{ ds: 1000, thuong: 1000 }] }]) assert.equal((await q.post('admin/gt/cau', { cau: { ...structuredClone(MAC_DINH), ...x } })).status, 400, JSON.stringify(x));
+  for (const [k, r] of Object.entries(m.app.routes).filter(([k]) => k.includes('/admin/gt'))) {
+    assert.equal(r.role, 'admin', k); const [g, d] = k.split(' ');
+    for (const c of [m.khach(), p]) assert.equal((await (g === 'GET' ? c.get(d.slice(5)) : c.post(d.slice(5)))).status, 401, k);
+  }
+});

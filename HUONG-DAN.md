@@ -60,6 +60,23 @@ Mở http://localhost:8130/dev. Ở đây tạo tài khoản thử, cộng trừ
 
 Các việc đó cũng làm được bằng dòng lệnh, xem `node dev.js --help`.
 
+### Bàn bài trên trang quản trị Dev
+Chỉ bản Dev có. Cách thử:
+1. Chạy `node dev.js`. Mỗi người quản trị một tài khoản: `node dev.js tao-admin <tên>`.
+2. Một cửa sổ mở sảnh (http://localhost:8130), mở một trò bài và để nguyên trò đó.
+3. Cửa sổ khác (cửa sổ ẩn danh hoặc trình duyệt khác cho mỗi quản trị) vào http://localhost:8130/admin.html, chọn **Bàn bài (DEV)**, bấm **Vào bàn**.
+
+Vào bàn là ngồi vào một ghế máy còn trống và xem được bài mọi ghế. Hết ghế thì báo "Các máy trong phòng đã đầy".
+- **Tự đánh / Máy tự chơi:** đổi lúc nào cũng được. Đang tự đánh mà 20 giây không bấm thì máy đánh hộ.
+- **Ép bài ván sau:** chọn mẫu (3 đôi thông, 3 heo, ù, ba tây...) hoặc bấm từng lá, rồi **Đặt cho ván sau**.
+- **Lá sắp ra:** chọn lá bốc, lá rút, lá lật kế tiếp (Phỏm, Xì Dách, Poker Đổi Bài, Cao Thấp, Baccarat).
+- Xì Dách, Bài Cào và các trò có nhà cái: nhà cái đánh theo luật cố định nên chỉ xem và chỉnh bài.
+
+Bàn bị ép hiện chữ **BÀN ĐANG ÉP BÀI**. Để cả hai cửa sổ hiện trên màn hình: trò bài chạy ở cửa sổ sảnh. Chưa có Sâm Lốc.
+
+### Giới thiệu, hoa hồng và đầu tư mô phỏng (chỉ DEV, bằng chip)
+Chạy `node dev.js`. Thành viên: http://localhost:8130/gioithieu.html và http://localhost:8130/dautu.html. Quản trị (đăng nhập ở admin.html trước): **Giới thiệu** và **Đầu tư mô phỏng** ở thanh bên. Cách tính và mức đang đặt: `docs/gioi-thieu-da-cap.md`. Bản LIVE không có hai mục này.
+
 ## 7. Hình 3D
 Mỗi trò có một thư mục ở `assets/generated/<tên trò>/lop`. Mỗi tệp `.webp` là một lớp chuyển động. Cách dựng lại hình: xem `assets/generated/nguon/README.md`.
 

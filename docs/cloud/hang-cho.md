@@ -4,6 +4,12 @@ Hạn: 03/01/2027 (`PLAN.md`). Luật chạy: `docs/cloud/LUAT.md`. Nhánh làm 
 
 Phiên tự động đọc cả bản này (trên `main`) lẫn bản trên nhánh làm việc; việc đã xong thì ghi ở bản trên nhánh, không làm lại.
 
+## Đang dở (ghi 06:42 ngày 24/12, giờ VN) — phiên mới đọc trước
+Chủ dự án bảo: "phần chờ t, m tự làm đi" (mục "Chờ bạn" của OmegaVI).
+- Xong và đã push: tăng điểm danh lên 1.000 điểm; chặn chuỗi điểm danh khai khống; `PROXY=1` cho giới hạn theo IP.
+- Đang làm: agent sửa máy chơi Tiến Lên, Đếm Lá, Sâm Lốc (nhánh `viec-may-bai`, worktree `.claude/worktrees/agent-a9d7ca04ab08e6e28`), tạm tắt hũ, Sâm Lốc chỉ gộp khi đo dưới 100%. Xong thì nó tự gộp và push nhánh làm việc. Chưa thấy commit đó trên nhánh thì kiểm worktree, không còn thì làm lại.
+- Còn lại, làm SAU khi phần trên đã vào nhánh: gộp nhánh làm việc vào `main` (đã được giao; xung đột duy nhất lúc 06:35 là `docs/cloud/hang-cho.md`), chạy `node --test` trước khi push.
+
 ## Việc dở từ máy chủ dự án (thêm 23/12/2026, làm TRƯỚC mục "Sẵn sàng")
 Đặc tả ở `docs/tham-khao/dac-ta/` (chỉ chữ); ghi chú ở `docs/tham-khao/dung-hinh.md` và `viec-do.md`. Đọc bản mới nhất, kể cả trên `origin/claude/dung-hinh-local` (có commit mới thì gộp trước).
 A. Rồng Hổ: dựng cỡ đầy đủ bằng `longho_dau.py`, `longho_bai.py` rồi ghép game theo `dung-hinh.md`.
@@ -21,12 +27,11 @@ C. Các trò còn lại: đối chiếu đặc tả và dựng hình mới, mỗ
 
 ## Chờ bạn
 - Gộp nhánh làm việc vào `main`.
-- Đăng ký nhận nguyên ví khách (chip, điểm, chuỗi điểm danh): khai chuỗi cao là đủ điều kiện quà theo chuỗi. Có chặn không?
-- Giới hạn thử đăng nhập/đăng ký tính theo IP: sau reverse proxy mọi người chung một IP, cần cấu hình khi đưa lên mạng.
 - Sâm Lốc nằm ở nhánh `claude/samloc-chua-dat`, CHƯA gộp: mô phỏng cho thấy người đếm bài giỏi thu về khoảng 120% (máy luôn chặn nên lộ bài). Chọn: dạy máy đếm bài rồi đo lại (đề xuất), hạ hệ số x3,0 / x3,75 (người chơi thường chỉ còn khoảng 76%), hoặc bỏ trò.
 - Tiến Lên và Đếm Lá (đang có sẵn) bị ăn quá 100%, đo trên code thật 24/12: người chơi giỏi (chương trình tính) 136% và 116%; Đếm Lá chỉ cần "luôn chặn khi chặn được" đã 102%. Máy không đếm bài. Đề xuất: dạy máy rút thử bài rồi mô phỏng (thử nhanh còn khoảng 99-112%, chưa chắc dưới 100%), tạm không bật hũ cho hai trò. Chưa sửa gì.
 
 ## Đã xong
+- 24/12: đăng ký chỉ tính tối đa 1 ngày chuỗi điểm danh khách tự khai; `PROXY=1` cho giới hạn theo IP khi đứng sau proxy cùng máy (chip, điểm khách khai vẫn nhận, chờ máy chủ giữ chip).
 - 23/12 tối: gộp `ban-giao/ca-ngay-2312-bo-cuc`; soi mọi trò ở 375x667, 740x360, 1280x720 (hàng chờ việc 1), sửa nút khuất, bảng Poker tràn, cửa sổ Poker/Thần Tài/Kho Ngọc lệch trái trên desktop. Không có lỗi console.
 
 - 23/12 tối: Tài Xỉu thêm nặn bát (bật bằng ô "Nặn bát"), lịch sử 17 ván, biển "Thắng lớn" khi lãi từ 20% số dư. Ô sảnh đã dùng xúc xắc mới (cảnh động).

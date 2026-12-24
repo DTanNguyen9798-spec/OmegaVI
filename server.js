@@ -209,7 +209,7 @@ function limiter() {
   };
 }
 
-function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limits = {}, dev = null, noHu = false, live: caiLive = {} } = {}) { // dev: chi dev.js truyen vao
+function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limits = {}, dev = null, noHu = false, live: caiLive = {}, proxy = false } = {}) { // dev: chi dev.js truyen vao
   const store = openDb(dir, !!dev), { q, tx, audit } = store, lim = limiter();
   const LIM = { register: 10, login: 5, loginIp: 30, loginName: 50, code: 10, codeIp: 40, ...limits };
   const MOI = dev ? 'DEV' : 'LIVE'; // co moi truong, hien o trang quan tri, trang Dev va API trang thai
@@ -326,18 +326,21 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
       lim.take(`r:${c.ip}`, LIM.register, 3600000);
       const key = name.toLowerCase(), taken = () => { if (q('SELECT 1 FROM players WHERE key = ?').get(key)) throw new Err(409, 'Tên này đã có người dùng.'); };
       taken();
+      them.forEach(x => x.kiemMa?.(c));
       if (dev?.kiemDangKy) try { dev.kiemDangKy(c); } catch (e) { lim.refund(`r:${c.ip}`); throw e; }
       const salt = crypto.randomBytes(16), hash = await hashPass(pass, salt);
       return tx(() => {
         taken();
         // Qua khach da nhan thi khong nhan lai lan nua sau khi dang ky
         const promos = cfg().promos, now = Date.now(); delete w.deo;
+        // Chuoi diem danh cua khach nam o trinh duyet, khai bao nhieu cung duoc: chi tinh toi da 1 ngay. Giu ngay da nhan de khong diem danh hai lan trong ngay
+        w.streak = w.day === day() || w.day === day(1) ? Math.min(w.streak, 1) : 0;
         w.claims = Object.fromEntries(Object.entries(w.claims).filter(([id]) => promos.some(p => p.type !== 'code' && skMoc(p).some(m => m.ma === id))));
         const id = Number(q('INSERT INTO players(name, key, salt, hash, w, created, seen) VALUES(?, ?, ?, ?, ?, ?, ?)').run(name, key, salt, hash, JSON.stringify(w), now, now).lastInsertRowid);
         for (const [pr, d] of Object.entries(w.claims)) q('INSERT INTO claims VALUES(?, ?, ?, ?)').run(id, ...(() => { const p = promos.find(x => skMoc(x).some(m => m.ma === pr)); return [p.id, p.type === 'daily' ? d : pr.slice(p.id.length)]; })(), d);
         // Vi cua khach nam o trinh duyet nen khong kiem duoc; mang theo nhieu thi ghi lai de quan tri xem
         if (w.chip >= 100000 || w.paid || w.locked) ghiNghi(store, id, [{ ma: 'dang_ky', nd: `Đăng ký mang theo ${w.chip.toLocaleString('vi-VN')} chip, ${w.paid + w.locked} điểm mua hoặc khóa, ${w.played} ván`, chip: w.chip }]);
-        countPlays(0, w); startSession(c, 'p', id); qt.moSo(id, w);
+        countPlays(0, w); startSession(c, 'p', id); qt.moSo(id, w); them.forEach(x => x.dangKy?.(c, id));
         return full(getPlayer(id));
       });
     }),
@@ -462,6 +465,9 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
   const qt = require('./quantri.js').gan({ store, laDev: q('PRAGMA application_id').get().application_id === DAU_DEV, Err, GAMES, blank, day, cfg, setCfg, lim, reason, getPlayer, mine, putW, full, player, pub, playerOf });
   Object.assign(routes, qt.routes);
   if (dev) { Object.assign(routes, dev.routes({ store, pub, player, playerOf, mine, putW, countPlays, publicCfg, startSession, phatNoHu, lim, skTien, chot: qt.luu })); qt.noiDev(); }
+  // Phan them (gioi thieu, hoa hong; dau tu mo phong): CHI ban DEV. LIVE khong co duong API, trang hay o nao cua no. Tung tep tu lo duong, tep tinh va html cua minh
+  const them = dev ? ['./gioithieu.js', './dautu.js'].map(m => require(m).gan({ store, Err, mine, putW, player, pub, admin, getPlayer, reason, lim, qt })) : [];
+  for (const x of them) Object.assign(routes, x.routes);
 
   // --- HTTP ---
   // Chan DNS rebinding: chi nhan localhost, dia chi IP, hoac ten mien khai trong TEN_MIEN
@@ -503,20 +509,23 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
     if (!hostOk(req.headers.host)) throw new Err(421, 'Sai tên máy chủ');
     const [p, qs = ''] = req.url.split('?', 2);
     if (!p.startsWith('/api/')) {
-      const f = dev?.file(p) || staticFile(p);
+      const f = dev?.file(p) || them.map(x => x.file(p)).find(Boolean) || staticFile(p);
       if (!f) throw new Err(404, 'Không tìm thấy');
       if (req.method !== 'GET' && req.method !== 'HEAD') throw new Err(405, 'Không hỗ trợ');
       // Dau hieu cho net.js va admin.js biet co API (may chu tinh thi khong co, khoi goi thu)
       const dung = d => f.endsWith('.html') ? d.toString().replace('<html', `<html data-api data-moi="${MOI}"`) : d;
       const mat = e => { throw e.code === 'ENOENT' ? new Err(404, 'Không tìm thấy') : e; };
       if (!dev) return await phatTep(req, res, f, dung).catch(mat);
-      const data = dev.html(f, dung(await fs.promises.readFile(path.join(ROOT, f)).catch(mat)));
+      const data = them.reduce((d, x) => x.html(f, d), dev.html(f, dung(await fs.promises.readFile(path.join(ROOT, f)).catch(mat))));
       res.writeHead(200, { 'Content-Type': MIME[path.extname(f)], 'Cache-Control': 'no-cache' });
       return res.end(req.method === 'HEAD' ? undefined : data);
     }
     const r = Object.hasOwn(routes, `${req.method} ${p}`) && routes[`${req.method} ${p}`];
     if (!r) throw new Err(404, 'Không tìm thấy');
-    const c = { req, res, query: new URLSearchParams(qs), ip: req.socket.remoteAddress.replace(/^::ffff:/, ''), body: {} };
+    // Sau reverse proxy cung may (bien PROXY=1): lay dia chi cuoi trong X-Forwarded-For, la dia chi do chinh proxy ghi. Cac muc truoc do khach tu khai duoc
+    let ip = req.socket.remoteAddress.replace(/^::ffff:/, '');
+    if (proxy && (ip === '127.0.0.1' || ip === '::1')) ip = String(req.headers['x-forwarded-for'] || '').split(',').pop().trim() || ip;
+    const c = { req, res, query: new URLSearchParams(qs), ip, body: {} };
     if (req.method !== 'GET') {
       const site = req.headers['sec-fetch-site'];
       if (req.headers.origin !== `http${https ? 's' : ''}://${req.headers.host}` || (site && site !== 'same-origin')) throw new Err(403, 'Yêu cầu không đến từ trang này');
@@ -545,7 +554,7 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
       send(res, e instanceof Err ? e.status : 500, { error: e instanceof Err ? e.message : 'Máy chủ gặp lỗi, thử lại sau', ...e.extra });
     });
   });
-  return { ...store, server, routes, phatNoHu, qt, casino, close: async () => { casino.dong(); await qt.dong(); return new Promise(r => { server.close(() => { store.db.close(); r(); }); server.closeAllConnections(); }); } };
+  return { ...store, server, routes, phatNoHu, qt, casino, close: async () => { casino.dong(); them.forEach(x => x.dong()); await qt.dong(); return new Promise(r => { server.close(() => { store.db.close(); r(); }); server.closeAllConnections(); }); } };
 }
 
 // ---- Dong lenh ----
@@ -579,7 +588,7 @@ async function main([cmd, ...args]) {
   }
   if (cmd) throw new Err(400, 'Lệnh không có. Dùng: node server.js [--tao-admin <tên> | --sao-luu]');
   const host = process.env.HOST || '127.0.0.1', port = Number(process.env.PORT || 8123);
-  const app = create({ dir, https: process.env.HTTPS === '1', hosts: (process.env.TEN_MIEN || '').split(',').filter(Boolean) });
+  const app = create({ dir, https: process.env.HTTPS === '1', proxy: process.env.PROXY === '1', hosts: (process.env.TEN_MIEN || '').split(',').filter(Boolean) });
   app.server.on('error', e => { console.error(e.code === 'EADDRINUSE' ? `Cổng ${port} đang có chương trình khác dùng. Đổi cổng bằng biến PORT.` : e.message); process.exit(1); });
   app.server.listen(port, host, () => {
     console.log(`[LIVE] Bản LIVE, dữ liệu thật: ${path.join(dir, 'omegavi.db')}`);
