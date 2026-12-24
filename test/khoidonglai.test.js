@@ -9,7 +9,8 @@ if (process.env.KDL_DIR) {
   let chet = null; // 'truoc' hay 'sau': tu giet ngay truoc hay ngay sau COMMIT ke tiep
   const tu = () => { process.kill(process.pid, 'SIGKILL'); for (;;); };
   DatabaseSync.prototype.exec = function (s) { if (s !== 'COMMIT' || !chet) return exec.call(this, s); if (chet === 'truoc') tu(); exec.call(this, s); tu(); };
-  if (E.KDL_HOAN) DatabaseSync.prototype.prepare = function (s) { if (/^UPDATE lv_cuoc SET .*hoan = 1/.test(s)) chet = E.KDL_HOAN; return prepare.call(this, s); }; // giet luc dang hoan cuoc Casino Live
+  let lay = 0; // KDL_HOAN: giet luc dang hoan cuoc Casino Live; KDL_LAY: giet ngay truoc lenh thu may lay lai so da tra vao bang gh_tra moi tao (nang cap)
+  DatabaseSync.prototype.prepare = function (s) { if (E.KDL_HOAN && /^UPDATE lv_cuoc SET .*hoan = 1/.test(s)) chet = E.KDL_HOAN; if (/^INSERT INTO gh_tra SELECT/.test(s) && ++lay === +E.KDL_LAY) tu(); return prepare.call(this, s); };
   process.on('disconnect', () => process.exit(0)); // bai kiem thu chet thi may chu khong duoc song sot
   const app = require('../dev.js').taoDev({ dir: E.KDL_DIR, canSoi: true, live: { nhip: { dat: +E.KDL_DAT || 5000, khoa: 40, xem: 100, dien: .01, gom: 10 } } });
   // Lenh co dau x-chet: gai trung dung COMMIT cua lenh. Duong nguoi choi: server.js mo giao dich o ngoai fn nen gai khi fn da xong; duong cong khai (dev/chip) tu mo giao dich trong fn nen gai truoc
@@ -76,6 +77,11 @@ function soat(q, moc) {
     // Tong chip cua nguoi choi, tinh tu so chip dau
     const cong = a => a.reduce((s, x) => s + x.tra - x.dat, 0), dev = q("SELECT truoc, sau FROM dev_so WHERE pid = ? AND viec = 'credit'", p.id).reduce((s, x) => s + x.sau - x.truoc, 0);
     assert.equal(w.chip + lv.chip + c.treo, CHIP0 + dev + cong(van) + c.tra - (c.dat - c.treo), `${noi}: tong chip`);
+    // Gioi han thua ngay (dev/gioihan.js): da dat, da tra phai bang so van, ke ca phan hoan; no hu khong tinh. Chua co bang la du lieu ban cu
+    if (q("SELECT 1 FROM sqlite_master WHERE name = 'gh_tra'").length) {
+      const hu = q('SELECT (SELECT TOTAL(hu) FROM choi_van WHERE pid = ?1) + (SELECT TOTAL(hu) FROM lv_cuoc WHERE pid = ?1) n', p.id)[0].n, tong = k => van.reduce((s, x) => s + x[k], 0) + c[k];
+      assert.equal(q('SELECT TOTAL(tra) n FROM gh_tra WHERE pid = ?', p.id)[0].n, tong('tra') - hu, `${noi}: gioi han thua, phan da tra`); assert.equal(q('SELECT TOTAL(dat) n FROM gh_ngay WHERE pid = ?', p.id)[0].n, tong('dat'), `${noi}: gioi han, phan da dat`);
+    }
     // Van do: man hinh trong vi va van may chu giu la cung mot buoc
     const giu = q('SELECT tro, g FROM choi_do WHERE pid = ?', p.id).map(x => [x.tro, JSON.parse(x.g)]).filter(([, g]) => !('nho' in g)).map(([tro, g]) => [tro, tro === 'luoi' ? g.me.shots : `${g.van}:${g.buoc}`]);
     assert.deepEqual(giu.sort(), Object.entries(w.live).filter(([, g]) => g.may && !g.done).map(([tro, g]) => [tro, g.van ? `${g.van}:${g.buoc}` : g.shots]).sort(), `${noi}: van do`);
@@ -332,6 +338,20 @@ bai('Casino Live dang nhan cuoc thi hoan du mot lan; chot van do dang thi hoan, 
   for (let i = 0; i < 300 && !doc(dir, q => q('SELECT 1 FROM lv_van WHERE van = ?', k.van).length); i++) await cho(20);
   for (const p of ds) kiemLive(await bienLai(p, 'sicbo', k.van), p, k);
   doc(dir, q => soat(q, 'cuoi bai')); await s.giet();
+});
+
+bai('nang cap tu ban chua co bang gh_tra, con cuoc Live bi ngat: chet o buoc nao thi phan da tra van tinh dung mot lan', async (t, dir, o) => {
+  let s = await mo(dir); const [p] = await taoNguoi(s, 1); await noi(s, [p]); assert.equal((await p.gui('live/nap', { so: 20000 })).status, 200);
+  for (const chet of [{ KDL_HOAN: 'truoc' }, { KDL_HOAN: 'sau' }, { KDL_LAY: 1 }, { KDL_LAY: 2 }]) {
+    o.luc = `nang cap, ${JSON.stringify(chet)}`; const truoc = vi(dir, p.id);
+    for (let i = 0; i < 3; i++) assert.equal((await p.choi('taixiu', { cua: 'tai', muc: 100 })).status, 200); const v = vi(dir, p.id).chip;
+    const k = await (await ngoi(p, 'sicbo')).van(); assert.equal((await cuocLive(p, 'sicbo', k, { tai: 300 })).status, 200); await s.giet();
+    const db = new DatabaseSync(path.join(dir, 'omegavi.db')); db.exec('DROP TABLE gh_tra'); db.close();
+    await tuChet(moCon(dir, chet)); doc(dir, q => soat(q, `${o.luc}, luc chet`), true);
+    s = await mo(dir); await noi(s, [p]); assert.deepEqual(vi(dir, p.id), { chip: v, live: truoc.live });
+    doc(dir, q => { assert.equal(q("SELECT 1 FROM sqlite_master WHERE name = 'gh_tra'").length, 1); soat(q, `${o.luc}, mo lai`); });
+  }
+  await s.giet();
 });
 
 describe('giet ngang roi mo lai', { concurrency: 2 }, () => BAI_THU.forEach(f => f()));

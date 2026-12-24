@@ -9,14 +9,18 @@ const CHO = 7 * 864e5, NGHI = 5 * 60000; // cach nhau qua 5 phut thi khoang do k
 const MUC = { moiVan: 1e12, moiNgay: 1e15, thuaNgay: 1e15, phutNgay: 1440 }; // gia tri lon nhat nhan vao
 const KHOA_NGAY = [1, 7, 30, 180, 365, 36500];
 
-function taoGioiHan({ store: { db, q }, Err, player, day, nay = Date.now }) {
+const coBang = (q, t) => !!q('SELECT 1 FROM sqlite_master WHERE name = ?').get(t), coTra = q => coBang(q, 'gh_tra');
+const ghiTra = (q, pid, so, luc) => { if (so) q('INSERT INTO gh_tra VALUES(?, ?, ?) ON CONFLICT DO UPDATE SET tra = tra + excluded.tra').run(pid, new Date(luc).toLocaleDateString('sv'), so); };
+
+function taoGioiHan({ store: { db, q, tx }, Err, player, day, nay = Date.now }) {
   db.exec(`CREATE TABLE IF NOT EXISTS gh(pid INTEGER PRIMARY KEY, muc TEXT NOT NULL, cho TEXT NOT NULL, khoa INTEGER NOT NULL);
     CREATE TABLE IF NOT EXISTS gh_ngay(pid INTEGER NOT NULL, ngay TEXT NOT NULL, dat INTEGER NOT NULL, ms INTEGER NOT NULL, cuoi INTEGER NOT NULL, PRIMARY KEY(pid, ngay)) WITHOUT ROWID;`);
-  const homNayTu = () => new Date(`${day()}T00:00:00`).getTime(), coBang = t => q('SELECT 1 FROM sqlite_master WHERE name = ?').get(t);
-  const moiCo = !coBang('gh_tra'); if (moiCo) { // lan dau: lay lai phan da tra hom nay tu so van, khong thi moi nguoi bi tinh la dang thua ca so da dat
+  const homNayTu = () => new Date(`${day()}T00:00:00`).getTime();
+  // Lan dau: lay lai phan da tra hom nay tu so van, khong thi moi nguoi bi tinh la dang thua ca so da dat. Tao bang va lay lai trong mot giao dich: chet giua chung thi lan mo sau lam lai tu dau
+  if (!coTra(q)) tx(() => {
     db.exec('CREATE TABLE gh_tra(pid INTEGER NOT NULL, ngay TEXT NOT NULL, tra INTEGER NOT NULL, PRIMARY KEY(pid, ngay)) WITHOUT ROWID');
-    for (const [bang, tra, luc] of [['choi_van', 'tra - hu', 'luc'], ['lv_cuoc', 'tra', 'van']]) if (coBang(bang)) q(`INSERT INTO gh_tra SELECT pid, ?, SUM(${tra}) FROM ${bang} WHERE ${luc} >= ? AND tra IS NOT NULL GROUP BY pid ON CONFLICT DO UPDATE SET tra = tra + excluded.tra`).run(day(), homNayTu());
-  }
+    for (const [bang, tra, luc] of [['choi_van', 'tra - hu', 'luc'], ['lv_cuoc', 'tra', 'van']]) if (coBang(q, bang)) q(`INSERT INTO gh_tra SELECT pid, ?, SUM(${tra}) FROM ${bang} WHERE ${luc} >= ? AND tra IS NOT NULL GROUP BY pid ON CONFLICT DO UPDATE SET tra = tra + excluded.tra`).run(day(), homNayTu());
+  });
   const bad = m => { throw new Err(400, m); }, chan_ = m => { throw new Err(403, m, { gioiHan: true }); }, vi = n => n.toLocaleString('vi-VN');
   // Muc dang ap: phan noi long da cho du thi ap luon luc doc
   function doc(pid) {
@@ -47,9 +51,7 @@ function taoGioiHan({ store: { db, q }, Err, player, day, nay = Date.now }) {
     if (new Date(tu).toLocaleDateString('sv') === day()) q('UPDATE gh_ngay SET dat = MAX(0, dat - ?) WHERE pid = ? AND ngay = ?').run(so, pid, day());
   }
 
-  function traVe(pid, so, luc) {
-    if (so) q('INSERT INTO gh_tra VALUES(?, ?, ?) ON CONFLICT DO UPDATE SET tra = tra + excluded.tra').run(pid, new Date(luc).toLocaleDateString('sv'), so);
-  }
+  const traVe = (...a) => ghiTra(q, ...a);
 
   function dat(c) {
     const pid = c.player.id, h = doc(pid), t = nay(), yc = c.body.muc;
@@ -73,8 +75,8 @@ function taoGioiHan({ store: { db, q }, Err, player, day, nay = Date.now }) {
     luu(pid, h);
     return ra(pid);
   }
-  return { chan, nha, traVe, ra, moiCo, routes: { 'GET /api/gioihan': player(0, c => ra(c.player.id)), 'POST /api/gioihan': player(1024, dat), 'POST /api/gioihan/khoa': player(1024, khoa) } };
+  return { chan, nha, traVe, ra, routes: { 'GET /api/gioihan': player(0, c => ra(c.player.id)), 'POST /api/gioihan': player(1024, dat), 'POST /api/gioihan/khoa': player(1024, khoa) } };
 }
 // Phan khac cua DEV hoi (naprut.js): dang tu khoa toi luc nao, 0 la khong
 const dangKhoa = (q, pid, t = Date.now()) => { const k = q('SELECT khoa FROM gh WHERE pid = ?').get(pid)?.khoa ?? 0; return k > t ? k : 0; };
-module.exports = { taoGioiHan, dangKhoa, CHO, KHOA_NGAY };
+module.exports = { taoGioiHan, coTra, ghiTra, dangKhoa, CHO, KHOA_NGAY };

@@ -12,7 +12,7 @@ const VIEC = { credit: 'Cộng', burn: 'Trừ', set: 'Đặt đúng' };
 const bad = msg => { throw new Err(400, msg); };
 const vi = n => n.toLocaleString('vi-VN');
 
-const { taoChoi, hopLuat, mucHu } = require('./choi.js'), { taoDangKy } = require('./dangky.js'), { taoBan } = require('./dev/ban-may-chu.js'), { taoMayCap } = require('./dev/maycap.js'), viMay = require('./vi.js'), { taoCongBang, taoCongBangLive } = require('./dev/congbang.js'), { taoBienLai } = require('./dev/bienlai.js'), { taoGioiHan } = require('./dev/gioihan.js'), { taoCanSoi } = require('./dev/cansoi.js');
+const { taoChoi, hopLuat, mucHu } = require('./choi.js'), { taoDangKy } = require('./dangky.js'), { taoBan } = require('./dev/ban-may-chu.js'), { taoMayCap } = require('./dev/maycap.js'), viMay = require('./vi.js'), { taoCongBang, taoCongBangLive } = require('./dev/congbang.js'), { taoBienLai } = require('./dev/bienlai.js'), { taoGioiHan, coTra, ghiTra } = require('./dev/gioihan.js'), { taoCanSoi } = require('./dev/cansoi.js');
 openDb.soCai = require('./socai.js').moSoCai; // so cai cho moi lan mo co so du lieu Dev, ke ca lenh go tay
 const KICHBAN = JSON.parse(vm.runInNewContext(fs.readFileSync(path.join(__dirname, 'dev/kichban.js'), 'utf8') + ';JSON.stringify(DEV_KICHBAN)')); // chi con ten va mo ta
 // Ham tao() cua kich ban, cho van do may chu rut: nap vao cung hop voi luat tro, vi co kich ban doc cua dang dat (bets) hay giay bai
@@ -161,10 +161,14 @@ const TEP = { '/dev': 'dev/index.html', '/dev/': 'dev/index.html', '/dev/dev.css
 // Phan chi co o DEV, moi tep co ham gan(). server.js chi biet dev.them, goi LIVE khong co tep nao trong so nay
 const THEM = ['./gioithieu.js', './dautu.js', './baocao-dev.js', './phat-dev.js', './khuyenmai.js', './vanhanh.js', './khoiphuc.js', './datk.js', './minhbach.js', './marketing.js', './dev/caudao.js'];
 function gan(captcha, canSoi) { // canSoi: tu ngung nhan cuoc khi so chip lech
-  let dk, chanDat = () => {}, nhaDat = () => {}, cbl; const traCho = []; let traDat = (...a) => traCho.push(a); // traCho: van Live bi ngat duoc hoan luc mo may, truoc khi co gioi han
+  let dk, chanDat = () => {}, nhaDat = () => {}, cbl, traDat = () => {};
   return {
     chan: (pid, them, van) => chanDat(pid, them, van), // Casino Live dung truoc khi routes() chay
-    cbLive: store => (cbl = taoCongBangLive({ store, Err })), // cam ket bam cua Casino Live, server.js goi luc tao ban
+    cbLive(store) { // cam ket bam cua Casino Live, server.js goi luc tao ban
+      // Van Live bi ngat duoc hoan ngay sau day, truoc khi co gioi han: ghi phan hoan trong chinh giao dich hoan. Chua co bang (nang cap) thi thoi, taoGioiHan lay lai tu so van, da gom phan hoan
+      traDat = (...a) => { if (coTra(store.q)) ghiTra(store.q, ...a); };
+      return cbl = taoCongBangLive({ store, Err });
+    },
     nha: (pid, so, tu) => nhaDat(pid, so, tu), traVe: (pid, so, luc) => traDat(pid, so, luc),
     hu: (cfg, id) => mucHu(id, cfg, cfg.tile?.[id]), // Casino Live no hu theo muc cua tro cung ma
     them: THEM.map(m => require(m)),
@@ -180,7 +184,6 @@ function gan(captcha, canSoi) { // canSoi: tu ngung nhan cuoc khi so chip lech
       const gh = taoGioiHan({ store, Err, player, day }), cs = canSoi ? taoCanSoi({ store, Err, admin, bao, casino }) : null;
       chanDat = (...a) => { cs?.chan(); gh.chan(...a); }; // lech so thi ngung truoc, roi moi toi gioi han cua nguoi choi
       nhaDat = gh.nha; traDat = gh.traVe;
-      const choTra = traCho.splice(0); if (choTra.length && !gh.moiCo) store.tx(() => choTra.forEach(a => traDat(...a))); // moiCo: bang vua lay lai tu so van, da gom phan hoan nay, cong nua la hai lan
       const cc = congCu(store), trong = congCu({ ...store, tx: fn => fn() }); // trong: goi khi da o trong giao dich cua van
       // Van may chu dang giu, du ca bai up; van da xong thi bai nam trong vi. ep: van vua xong co bi ep khong
       const vanDo = (pid, tro) => {
