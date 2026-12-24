@@ -82,6 +82,33 @@ test('sổ cái: mỗi lần đổi chip một dòng có lý do, chỉ ghi thêm
   assert.equal((await a('GET', `api/admin/socai/nguoi?id=${p.id}`)).j.dong[0].sau, p.vi().chip); assert.equal((await p.g('GET', 'api/admin/socai')).status, 401);
 });
 
+test('đối chiếu: ra đúng như cách đếm bằng SQL trên sổ bị phá; máy chủ đếm ở luồng phụ, không đứng', async t => {
+  const m = await mo(t), a = await m.quan(), { app } = m, { q, db } = app, ds = []; for (let i = 0; i < 5; i++) ds.push(await m.nguoi('nguoi_dc' + i, 1000 + i));
+  const them = db.prepare("INSERT INTO so_cai(at, pid, dv, so, lydo, ma, sau) VALUES(1, ?, 'chip', ?, ?, NULL, ?)"); db.exec('BEGIN');
+  const du = ds.map(p => p.vi().chip); for (let k = 0; k < 25000; k++) { const i = k % 5, n = k % 7 - 3; du[i] += n; them.run(ds[i].id, n, k % 9000 ? 'van:taixiu' : 'khong_ro', du[i]); }
+  ds.forEach((p, i) => q("UPDATE players SET w = json_set(w, '$.chip', ?) WHERE id = ?").run(du[i], p.id)); q('DELETE FROM so_cai_cho').run(); db.exec('COMMIT');
+  assert.deepEqual([app.soCai.doiChieu().lech, app.soCai.doiChieu().dut], [[], []]);
+  // Pha: sua mot dong o giua, xoa mot dong, doi vi, bo so du cua mot nguoi
+  db.exec('DROP TRIGGER so_cai_upd; DROP TRIGGER so_cai_del'); const giua = q('SELECT id FROM so_cai WHERE pid = ? AND dv = ? ORDER BY id LIMIT 1 OFFSET 2000');
+  q('UPDATE so_cai SET so = so + 5 WHERE id = ?').run(giua.get(ds[0].id, 'chip').id); q('DELETE FROM so_cai WHERE id = ?').run(giua.get(ds[1].id, 'chip').id + 5); q("DELETE FROM so_cai WHERE pid = ? AND dv = 'diem'").run(ds[2].id);
+  q("UPDATE players SET w = json_set(w, '$.chip', 9007199254740991) WHERE id = ?").run(ds[3].id); q("UPDATE players SET w = json_remove(json_set(w, '$.free', 7), '$.locked') WHERE id = ?").run(ds[4].id); q('DELETE FROM so_cai_cho').run();
+  const vi = { chip: "json_extract(p.w, '$.chip')", diem: "json_extract(p.w, '$.free') + json_extract(p.w, '$.paid') + COALESCE(json_extract(p.w, '$.locked'), 0)" }; // cach dem cu
+  const chuan = { dong: q('SELECT COUNT(*) n FROM so_cai').get().n, nguoi: 5,
+    lech: Object.entries(vi).flatMap(([dv, x]) => q(`SELECT p.id, p.name ten, '${dv}' dv, ${x} vi, COALESCE(s.so, 0) so FROM players p LEFT JOIN (SELECT pid, SUM(so) so FROM so_cai WHERE dv = '${dv}' GROUP BY pid) s ON s.pid = p.id WHERE s.so IS NULL OR s.so <> ${x} ORDER BY p.id LIMIT 100`).all()),
+    dut: q('SELECT id, pid, dv FROM (SELECT id, pid, dv, so, sau, LAG(sau, 1, 0) OVER (PARTITION BY pid, dv ORDER BY id) truoc FROM so_cai) WHERE truoc + so <> sau ORDER BY pid, dv, id LIMIT 100').all(),
+    khongRo: q("SELECT pid id, dv, COUNT(*) n, SUM(so) so FROM so_cai WHERE lydo = 'khong_ro' GROUP BY pid, dv ORDER BY MAX(id) DESC LIMIT 100").all(),
+    lyDo: q('SELECT dv, lydo, COUNT(*) n, TOTAL(MAX(so, 0)) vao, TOTAL(MAX(-so, 0)) ra FROM so_cai GROUP BY dv, lydo ORDER BY dv, lydo').all() };
+  const thuong = x => JSON.parse(JSON.stringify(x)); assert.deepEqual(thuong(app.soCai.doiChieu()), thuong(chuan));
+  assert.ok(chuan.dut.length >= 2 && chuan.khongRo.length && ['0chip', '1chip', '2diem', '3chip', '4diem'].every(k => chuan.lech.some(x => x.id === ds[k[0]].id && x.dv === k.slice(1))), JSON.stringify(chuan.lech));
+  // Duong quan tri: khong dem o luong chinh; hoi don dap thi chi them mot lan dem nua, ai cung nhan ket qua dung
+  await new Promise(r => setTimeout(r, 100)); // phan dem o tren chiem luong lau: de ket noi giu san da het han kip dong
+  const p0 = db.prepare; let quet = 0; db.prepare = s => { if (/FROM so_cai ORDER BY id$/.test(s)) quet++; return p0.call(db, s); };
+  const kq = await Promise.all(Array.from({ length: 6 }, () => a('GET', 'api/admin/socai').catch(e => { throw e.cause ?? e; }))); db.prepare = p0;
+  for (const r of kq) { assert.equal(r.status, 200); assert.deepEqual(r.j, thuong(chuan)); } assert.equal(quet, 0, 'máy chủ không quét cả sổ ở luồng chính');
+  // Vi vua bi sua thang, chua giao dich nao ghi so: lan hoi nay phai bao lech du no duoc ghi 'khong_ro' ngay sau do
+  q("UPDATE players SET w = json_set(w, '$.chip', ?) WHERE id = ?").run(du[2] + 55, ds[2].id); const r = (await a('GET', 'api/admin/socai')).j; assert.deepEqual(r.lech.filter(x => x.id === ds[2].id && x.dv === 'chip').map(x => x.vi - x.so), [55]);
+});
+
 test('mở lại dữ liệu DEV cũ: ví vào sổ bằng số dư đầu, ván dở của trình duyệt được trả chip một lần', async t => {
   let m = await mo(t); const p = await m.nguoi('nguoi_cu', 3000); m.app.qt; await m.tat();
   const db = new DatabaseSync(path.join(m.dir, 'omegavi.db')); // nhu ban truoc khi co so cai
