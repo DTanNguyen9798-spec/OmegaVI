@@ -57,6 +57,8 @@ C. Các trò còn lại: đối chiếu đặc tả và dựng hình mới, mỗ
 - 24/12 (cloud): việc 4: bốn trò quay mới khớp bảng trọng số, bảng trả và tỉ lệ trả của `docs/thiet-ke-slot.md` (96,63 / 95,97 / 95,03 / 95,19%, `test/quay.test.js` đạt), không sửa mã; còn lệch nhân vật (xem "Chờ bạn"). Việc 5: thêm Lô Tô (`loto`), máy chủ DEV rút bi và giữ chip, tỉ lệ 96,39%. CHƯA review bằng agent Opus (phiên làm không gọi được agent); chưa thử trên máy thật.
 
 ## Đã tự chọn
+- Nhiều tài khoản (DEV): lưu mã bằm của dải mạng và cookie ngẫu nhiên 30 ngày; chỉ cảnh báo, khóa thưởng bằng tay (vai Chủ), không tự trừ chip.
+- Ngưỡng nghi đặt hai cửa: có liên hệ 3 ván; người lạ 10 ván và từ 80% ván chung.
 - Diều: bỏ qua Thu 350ms sau khi thả và bỏ qua Thả 500ms sau khi ván kết thúc (hai nút cùng chỗ).
 - Vòng Quay Lộc: 24 ô bằng nhau, x8 x3 x2 x1,5 x1 x0,5 x0 theo số ô 1, 1, 3, 2, 2, 2, 13; không nổ hũ.
 - Baccarat: ván Hòa không làm tối Con, Cái (hai cửa được hoàn chip).
