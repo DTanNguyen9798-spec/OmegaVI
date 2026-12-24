@@ -2037,7 +2037,7 @@ Thắng hay hoàn thì chip về đây khi ván xong.|Les jetons gagnés ou remb
 Mất kết nối, đang thử lại…|Connexion perdue, nouvelle tentative…
 Đã có mạng lại.|Vous êtes de nouveau en ligne.
 Ván vừa rồi đã được tính.|Votre dernière manche a été comptée.
-Lệnh vừa rồi chưa được tính, chip không bị trừ.|Votre dernière action n'a pas été comptée et aucun jeton n'a été retiré.
+Máy chủ chưa nhận lệnh vừa rồi.|Le serveur n'a pas reçu votre dernière action.
 Ván đang dở vẫn còn, bạn chơi tiếp được.|Votre manche en cours est toujours là, vous pouvez continuer.
 Số chip đã khớp với máy chủ.|Vos jetons correspondent maintenant au serveur.
 Danh sách mã đang tạm ẩn trong thời gian bạn tự khóa đặt cược và sẽ hiện lại khi hết khóa. Mã không bị hủy, hạn dùng giữ nguyên.|Votre liste de codes est masquée tant que vos mises sont bloquées et réapparaîtra à la fin du blocage. Les codes ne sont pas annulés et leur date d'expiration ne change pas.

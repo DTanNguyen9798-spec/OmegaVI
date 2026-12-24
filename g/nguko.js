@@ -2037,7 +2037,7 @@ Thắng hay hoàn thì chip về đây khi ván xong.|당첨되거나 환불된 
 Mất kết nối, đang thử lại…|연결이 끊겨 다시 시도하는 중…
 Đã có mạng lại.|다시 연결되었습니다.
 Ván vừa rồi đã được tính.|방금 판이 반영되었습니다.
-Lệnh vừa rồi chưa được tính, chip không bị trừ.|방금 동작은 반영되지 않았고 칩도 차감되지 않았습니다.
+Máy chủ chưa nhận lệnh vừa rồi.|서버가 방금 동작을 받지 못했습니다.
 Ván đang dở vẫn còn, bạn chơi tiếp được.|끝나지 않은 판이 그대로 있으니 계속할 수 있습니다.
 Số chip đã khớp với máy chủ.|칩이 서버와 일치합니다.
 Danh sách mã đang tạm ẩn trong thời gian bạn tự khóa đặt cược và sẽ hiện lại khi hết khóa. Mã không bị hủy, hạn dùng giữ nguyên.|베팅을 직접 잠근 동안 코드 목록은 잠시 숨겨지며, 잠금이 끝나면 다시 표시됩니다. 코드는 취소되지 않고 유효 기간도 그대로입니다.

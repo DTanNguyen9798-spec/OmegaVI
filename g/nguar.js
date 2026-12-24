@@ -2037,7 +2037,7 @@ Thắng hay hoàn thì chip về đây khi ván xong.|تصل الرقاقات ا
 Mất kết nối, đang thử lại…|انقطع الاتصال، جارٍ إعادة المحاولة…
 Đã có mạng lại.|عاد الاتصال.
 Ván vừa rồi đã được tính.|احتُسبت جولتك الأخيرة.
-Lệnh vừa rồi chưa được tính, chip không bị trừ.|لم يُحتسب إجراؤك الأخير ولم تُخصم أي رقاقات.
+Máy chủ chưa nhận lệnh vừa rồi.|لم يستلم الخادم إجراءك الأخير.
 Ván đang dở vẫn còn, bạn chơi tiếp được.|جولتك غير المكتملة ما زالت موجودة، يمكنك متابعة اللعب.
 Số chip đã khớp với máy chủ.|رقاقاتك مطابقة الآن للخادم.
 Danh sách mã đang tạm ẩn trong thời gian bạn tự khóa đặt cược và sẽ hiện lại khi hết khóa. Mã không bị hủy, hạn dùng giữ nguyên.|قائمة رموزك مخفية مؤقتًا طوال قفلك لرهانك، وستظهر من جديد عند انتهاء القفل. لا تُلغى الرموز وتبقى مدة صلاحيتها كما هي.

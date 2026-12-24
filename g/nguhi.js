@@ -2037,7 +2037,7 @@ Thắng hay hoàn thì chip về đây khi ván xong.|जीत या वाप
 Mất kết nối, đang thử lại…|कनेक्शन टूट गया, फिर कोशिश हो रही है…
 Đã có mạng lại.|आप फिर से ऑनलाइन हैं।
 Ván vừa rồi đã được tính.|आपका पिछला दौर गिना गया।
-Lệnh vừa rồi chưa được tính, chip không bị trừ.|आपकी पिछली चाल नहीं गिनी गई और कोई चिप नहीं कटी।
+Máy chủ chưa nhận lệnh vừa rồi.|सर्वर को आपकी पिछली चाल नहीं मिली।
 Ván đang dở vẫn còn, bạn chơi tiếp được.|आपका अधूरा दौर अभी मौजूद है, आप खेलना जारी रख सकते हैं।
 Số chip đã khớp với máy chủ.|आपकी चिप अब सर्वर से मेल खाती हैं।
 Danh sách mã đang tạm ẩn trong thời gian bạn tự khóa đặt cược và sẽ hiện lại khi hết khóa. Mã không bị hủy, hạn dùng giữ nguyên.|जब तक आपने अपनी बाज़ी लॉक की है, कोड सूची छिपी रहेगी और लॉक खत्म होने पर फिर दिखेगी। कोड रद्द नहीं होते और उनकी समाप्ति तिथि वही रहती है।

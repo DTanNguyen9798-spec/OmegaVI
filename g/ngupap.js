@@ -2037,7 +2037,7 @@ Thắng hay hoàn thì chip về đây khi ván xong.|Chip ganá òf debolbé ta
 Mất kết nối, đang thử lại…|Konekshon pèrdí, ta purba atrobe…
 Đã có mạng lại.|Bo ta online atrobe.
 Ván vừa rồi đã được tính.|Bo último ronda a wòrdu kontá.
-Lệnh vừa rồi chưa được tính, chip không bị trừ.|Bo último akshon no a wòrdu kontá i no a kita ningun chip.
+Máy chủ chưa nhận lệnh vừa rồi.|E server no a risibí bo último akshon.
 Ván đang dở vẫn còn, bạn chơi tiếp được.|Bo ronda ku no a kaba ta ei ainda, bo por sigui hunga.
 Số chip đã khớp với máy chủ.|Bo chipnan ta kuadra ku e server awor.
 Danh sách mã đang tạm ẩn trong thời gian bạn tự khóa đặt cược và sẽ hiện lại khi hết khóa. Mã không bị hủy, hạn dùng giữ nguyên.|Bo lista di kódigo ta skondí tanten ku bo a blòkia bo apuestanan i lo aparesé atrobe ora e blòkeo kaba. E kódigonan no ta wòrdu kanselá i nan fecha di vensementu ta keda meskos.

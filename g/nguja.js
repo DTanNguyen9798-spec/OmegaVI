@@ -2037,7 +2037,7 @@ Thắng hay hoàn thì chip về đây khi ván xong.|当たりや返還のチ�
 Mất kết nối, đang thử lại…|接続が切れました。再試行中…
 Đã có mạng lại.|オンラインに戻りました。
 Ván vừa rồi đã được tính.|直前の回は記録されました。
-Lệnh vừa rồi chưa được tính, chip không bị trừ.|直前の操作は反映されず、チップは引かれていません。
+Máy chủ chưa nhận lệnh vừa rồi.|サーバーは直前の操作を受け取っていません。
 Ván đang dở vẫn còn, bạn chơi tiếp được.|途中の回は残っています。続けて遊べます。
 Số chip đã khớp với máy chủ.|チップ数がサーバーと一致しました。
 Danh sách mã đang tạm ẩn trong thời gian bạn tự khóa đặt cược và sẽ hiện lại khi hết khóa. Mã không bị hủy, hạn dùng giữ nguyên.|賭けを自己ロックしている間、コード一覧は一時的に非表示になり、ロックが終わると再び表示されます。コードは無効にならず、有効期限も変わりません。

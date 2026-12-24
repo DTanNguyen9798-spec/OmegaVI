@@ -2037,7 +2037,7 @@ Thắng hay hoàn thì chip về đây khi ván xong.|贏得或退還的籌碼�
 Mất kết nối, đang thử lại…|連線已中斷，正在重試…
 Đã có mạng lại.|網路已恢復。
 Ván vừa rồi đã được tính.|你的上一局已計入。
-Lệnh vừa rồi chưa được tính, chip không bị trừ.|剛才的操作未計入，籌碼沒有被扣除。
+Máy chủ chưa nhận lệnh vừa rồi.|伺服器沒有收到你剛才的操作。
 Ván đang dở vẫn còn, bạn chơi tiếp được.|未完成的一局仍保留，你可以繼續玩。
 Số chip đã khớp với máy chủ.|籌碼數已與伺服器一致。
 Danh sách mã đang tạm ẩn trong thời gian bạn tự khóa đặt cược và sẽ hiện lại khi hết khóa. Mã không bị hủy, hạn dùng giữ nguyên.|您自行鎖定下注期間，兌換碼清單暫時隱藏，鎖定結束後會重新顯示。兌換碼不會作廢，有效期限不變。

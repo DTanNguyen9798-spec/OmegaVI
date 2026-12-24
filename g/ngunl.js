@@ -2037,7 +2037,7 @@ Thắng hay hoàn thì chip về đây khi ván xong.|Gewonnen of terugbetaalde 
 Mất kết nối, đang thử lại…|Verbinding verbroken, opnieuw proberen…
 Đã có mạng lại.|Je bent weer online.
 Ván vừa rồi đã được tính.|Je laatste ronde is geteld.
-Lệnh vừa rồi chưa được tính, chip không bị trừ.|Je laatste actie is niet geteld en er zijn geen chips afgeschreven.
+Máy chủ chưa nhận lệnh vừa rồi.|De server heeft je laatste actie niet ontvangen.
 Ván đang dở vẫn còn, bạn chơi tiếp được.|Je onafgemaakte ronde is er nog, je kunt verder spelen.
 Số chip đã khớp với máy chủ.|Je chips komen nu overeen met de server.
 Danh sách mã đang tạm ẩn trong thời gian bạn tự khóa đặt cược và sẽ hiện lại khi hết khóa. Mã không bị hủy, hạn dùng giữ nguyên.|Je codelijst is verborgen zolang je je inzetten zelf hebt geblokkeerd en verschijnt weer als de blokkade afloopt. Codes worden niet geannuleerd en hun vervaldatum blijft gelijk.

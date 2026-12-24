@@ -1690,7 +1690,7 @@ Chọn # số|Pick # numbers
 Mất kết nối, đang thử lại…|Connection lost, retrying…
 Đã có mạng lại.|You are back online.
 Ván vừa rồi đã được tính.|Your last round was counted.
-Lệnh vừa rồi chưa được tính, chip không bị trừ.|Your last action was not counted and no chips were taken.
+Máy chủ chưa nhận lệnh vừa rồi.|The server did not receive your last action.
 Ván đang dở vẫn còn, bạn chơi tiếp được.|Your unfinished round is still there, you can keep playing.
 Số chip đã khớp với máy chủ.|Your chips now match the server.
 Danh sách mã đang tạm ẩn trong thời gian bạn tự khóa đặt cược và sẽ hiện lại khi hết khóa. Mã không bị hủy, hạn dùng giữ nguyên.|Your code list is hidden while you are self-excluded from betting and will reappear when the exclusion ends. Codes are not cancelled, and their expiry dates stay the same.

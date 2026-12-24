@@ -2037,7 +2037,7 @@ Thắng hay hoàn thì chip về đây khi ván xong.|Gewinne oder Rückzahlunge
 Mất kết nối, đang thử lại…|Verbindung verloren, neuer Versuch…
 Đã có mạng lại.|Du bist wieder online.
 Ván vừa rồi đã được tính.|Deine letzte Runde wurde gezählt.
-Lệnh vừa rồi chưa được tính, chip không bị trừ.|Deine letzte Aktion wurde nicht gezählt, es wurden keine Chips abgezogen.
+Máy chủ chưa nhận lệnh vừa rồi.|Der Server hat deine letzte Aktion nicht erhalten.
 Ván đang dở vẫn còn, bạn chơi tiếp được.|Deine offene Runde ist noch da, du kannst weiterspielen.
 Số chip đã khớp với máy chủ.|Deine Chips stimmen jetzt mit dem Server überein.
 Danh sách mã đang tạm ẩn trong thời gian bạn tự khóa đặt cược và sẽ hiện lại khi hết khóa. Mã không bị hủy, hạn dùng giữ nguyên.|Deine Codeliste ist ausgeblendet, solange du deine Einsätze selbst gesperrt hast, und erscheint nach Ende der Sperre wieder. Codes verfallen dadurch nicht, ihr Ablaufdatum bleibt gleich.

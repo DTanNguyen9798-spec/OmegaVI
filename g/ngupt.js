@@ -2037,7 +2037,7 @@ Thắng hay hoàn thì chip về đây khi ván xong.|As fichas ganhas ou devolv
 Mất kết nối, đang thử lại…|Conexão perdida, tentando de novo…
 Đã có mạng lại.|Você está online novamente.
 Ván vừa rồi đã được tính.|Sua última rodada foi contada.
-Lệnh vừa rồi chưa được tính, chip không bị trừ.|Sua última ação não foi contada e nenhuma ficha foi descontada.
+Máy chủ chưa nhận lệnh vừa rồi.|O servidor não recebeu sua última ação.
 Ván đang dở vẫn còn, bạn chơi tiếp được.|Sua rodada inacabada continua lá, você pode seguir jogando.
 Số chip đã khớp với máy chủ.|Suas fichas agora coincidem com o servidor.
 Danh sách mã đang tạm ẩn trong thời gian bạn tự khóa đặt cược và sẽ hiện lại khi hết khóa. Mã không bị hủy, hạn dùng giữ nguyên.|Sua lista de códigos fica oculta enquanto suas apostas estão bloqueadas e volta a aparecer quando o bloqueio terminar. Os códigos não são cancelados e a validade continua a mesma.

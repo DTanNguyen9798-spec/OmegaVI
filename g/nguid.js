@@ -2037,7 +2037,7 @@ Thắng hay hoàn thì chip về đây khi ván xong.|Chip kemenangan atau penge
 Mất kết nối, đang thử lại…|Koneksi terputus, mencoba lagi…
 Đã có mạng lại.|Kamu sudah online lagi.
 Ván vừa rồi đã được tính.|Ronde terakhirmu sudah dihitung.
-Lệnh vừa rồi chưa được tính, chip không bị trừ.|Tindakan terakhirmu belum dihitung dan chip tidak dipotong.
+Máy chủ chưa nhận lệnh vừa rồi.|Server tidak menerima tindakan terakhirmu.
 Ván đang dở vẫn còn, bạn chơi tiếp được.|Rondemu yang belum selesai masih ada, kamu bisa lanjut bermain.
 Số chip đã khớp với máy chủ.|Chip-mu sudah cocok dengan server.
 Danh sách mã đang tạm ẩn trong thời gian bạn tự khóa đặt cược và sẽ hiện lại khi hết khóa. Mã không bị hủy, hạn dùng giữ nguyên.|Daftar kodemu disembunyikan selama kamu mengunci taruhanmu dan akan muncul lagi saat kunci berakhir. Kode tidak dibatalkan dan masa berlakunya tetap sama.
