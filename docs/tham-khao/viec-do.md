@@ -29,6 +29,6 @@
 - Xong, đã push claude/dung-hinh-local: các đợt hình 1-3, bắn cá (nổ, sóng, sảnh, pháo), quản trị mức sảnh và pháo, slot, J Q K người, đầu hổ, nai.
 - Cloud đang giữ (đừng làm trùng): gộp claude/may-chu-giu-chip, sổ cái, khóa PUT /api/save, máy chơi Tiến Lên/Đếm Lá/Sâm Lốc, gộp main, hàng chờ trong docs/cloud/hang-cho.md. Đọc file đó và git fetch trước khi giao việc.
 - Việc chỉ cần dựng hình: dac-ta/tong-hop.md mục 3, nhóm A: H1 (17 hình trong/lop/sl*), H2 (ô sảnh 6 trò còn phẳng), D1, H3-H5.
-- Chờ chủ dự án: nhịp bắn chung (17-42 hay 3-8 viên/giây); nhân vật Bụi Đỏ, Mỏ Vàng, Xưởng Kẹo (thuê vẽ hay đổi thành đồ vật, đề xuất đồ vật); dọn D:\Code (khoảng 9 GB ở OTA, chưa xóa).
+- Chờ chủ dự án: nhịp bắn chung (17-42 hay 3-8 viên/giây); nhân vật Bụi Đỏ, Mỏ Vàng, Xưởng Kẹo (thuê vẽ hay đổi thành đồ vật, đề xuất đồ vật). Dọn D:\Code: chủ dự án quyết để nguyên, đừng hỏi lại.
 - Chụp còn thiếu: bảng cá 4 trò, Đổi Pháo, Mini Poker, bảng slot, bàn Live, lắc bát.
 - Phiên mới: báo chủ dự án trước khi giao đợt việc mới.
