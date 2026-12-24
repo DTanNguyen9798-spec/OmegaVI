@@ -10,18 +10,17 @@ const vqSo = x => String(+x.toFixed(2)).replace('.', ',');
 let vqGoc = 0, vqCu = null; // goc dung cua banh (chi de nhin), van vua xong
 
 const vqDiem = (r, g) => `${(r * Math.sin(g * Math.PI / 180)).toFixed(2)} ${(-r * Math.cos(g * Math.PI / 180)).toFixed(2)}`;
-function vqSvg(tu, den, v) {
-  const o = VQ_HE.map((he, i) => {
-    const [nen, chu] = VQ_MAU[VQ_GOC[i]];
-    return `<g class="${v && v.i === i ? 'vq-trung' : ''}"><path d="M0 0L${vqDiem(88, (i - .5) * VQ_O)}A88 88 0 0 1 ${vqDiem(88, (i + .5) * VQ_O)}Z" fill="${nen}" stroke="#f0c46a" stroke-width=".7"/><text transform="rotate(${i * VQ_O - 90}) translate(84 0)" y="3.4" text-anchor="end" font-size="${he ? 10.5 : 9}" font-weight="800" fill="${chu}">x${vqSo(he)}</text></g>`;
-  }).join('');
-  const den2 = Array.from({ length: 24 }, (_, i) => `<circle class="vq-bong" style="--i:${i % 2}" cx="${vqDiem(93.5, (i + .5) * VQ_O).split(' ')[0]}" cy="${vqDiem(93.5, (i + .5) * VQ_O).split(' ')[1]}" r="2.1" fill="#fff6b8"/>`).join('');
-  return `<svg class="vq-banh" viewBox="-100 -106 200 206" role="img" aria-label="${v ? `Kim chỉ ô x${vqSo(v.he)}` : 'Bánh xe 24 ô'}">
-    <circle r="98" fill="url(#gGold)"/><circle r="94.5" fill="#6e0f18"/>${den2}
-    <g class="vq-quay" style="--tu:${tu}deg;--den:${den}deg">${o}</g>
-    <circle r="24" fill="url(#gGold)" stroke="#8a4a00" stroke-width="1.5"/><circle r="19" fill="#7a1220"/>
-    ${v ? `<text class="vq-cho" y="9" font-size="24" font-weight="800" text-anchor="middle" fill="#ffe9a6">?</text><text class="vq-kq" y="6" font-size="${vqSo(v.he).length > 2 ? 14 : 18}" font-weight="800" text-anchor="middle" fill="#ffe9a6">x${vqSo(v.he)}</text>` : '<text y="8" font-size="22" font-weight="800" text-anchor="middle" fill="#ffe9a6">Lộc</text>'}
-    <path d="M-9-105.5H9L0-87Z" fill="#fff3c4" stroke="#8a2a00" stroke-width="2" stroke-linejoin="round"/></svg>`;
+// Hinh dung san (nguon/vongthat.py): mat banh quay, con anh sang, vanh, den, truc, kim dung yen. So tren o viet bang ma vi quan tri doi duoc he so
+const vqLop = (n, k = n) => `<img class="vq-${k}" src="assets/generated/vongquay/lop/${n}.webp" alt="" decoding="sync" draggable="false">`;
+const VQ_NEN = VQ_GOC.map((k, i) => `${VQ_MAU[k][0]} 0 ${(i + 1) * VQ_O}deg`).join(); // mau tung o, thay the khi hinh chua tai xong
+function vqBanh(tu, den, v) {
+  const o = VQ_HE.map((he, i) => `<g class="${v && v.i === i ? 'vq-trung' : ''}"><path d="M0 0L${vqDiem(84, (i - .5) * VQ_O)}A84 84 0 0 1 ${vqDiem(84, (i + .5) * VQ_O)}Z" fill="none"/><text class="${VQ_GOC[i] === 8 ? 'vq-toi' : ''}" transform="rotate(${i * VQ_O - 90}) translate(77.5 0)" y="${he ? 4 : 3.5}" text-anchor="end" font-size="${he ? 11.5 : 10}" fill="${VQ_MAU[VQ_GOC[i]][1]}">x${vqSo(he)}</text></g>`).join('');
+  const giua = (lop, y, co, chu) => `<text class="${lop}" y="${y}" font-size="${co}" text-anchor="middle" fill="#ffe9a6">${chu}</text>`;
+  const goc = `--tu:${tu}deg;--den:${den}deg`; // mat banh va so la hai lop quay cung goc: so nam tren lop anh sang nen luon ro
+  return `<div class="vq-banh" role="img" aria-label="${v ? `Kim chỉ ô x${vqSo(v.he)}` : 'Bánh xe 24 ô'}">
+    <div class="vq-quay vq-dia" style="${goc};--nen:${VQ_NEN}">${vqLop('mat')}</div>${vqLop('bong')}
+    <svg class="vq-quay" style="${goc}" viewBox="-100 -100 200 200">${o}</svg>${vqLop('vanh')}${vqLop('den')}${vqLop('den', 'den vq-le')}${vqLop('truc')}
+    <svg viewBox="-100 -100 200 200">${v ? giua('vq-cho', 8.5, 24, '?') + giua('vq-kq', vqSo(v.he).length > 2 ? 5 : 6, [18, 18, 18, 13, 11][vqSo(v.he).length] ?? 10, `x${vqSo(v.he)}`) : giua('', 6, 17, 'Lộc')}</svg>${vqLop('chi', 'kim')}</div>`;
 }
 // Bang he so kem so o: nguoi choi thay dung co hoi cua tung muc
 function vqBang() {
@@ -32,7 +31,7 @@ function vqBang() {
 
 PLAY.vongquay = (msg = 'Chọn mức rồi quay', tu = vqGoc) => {
   const p = typeof TILE === 'object' ? TILE.nay.vongquay : undefined;
-  $('body').innerHTML = `<h2>Vòng Quay Lộc</h2>${balance()}<div class="vq-khung" style="--ms:${VQ_MS}ms">${vqSvg(tu, vqGoc, vqCu)}</div>
+  $('body').innerHTML = `<h2>Vòng Quay Lộc</h2>${balance()}<div class="vq-khung" style="--ms:${VQ_MS}ms">${vqBanh(tu, vqGoc, vqCu)}</div>
     <p class="msg" role="status">${msg}</p>${chipsRow()}<button class="go" id="vqQuay">Quay</button>
     <div class="vq-bang">${vqBang()}</div>
     <p class="rule">Bánh xe có 24 ô bằng nhau, ô nào cũng có cơ hội 1 phần 24.</p>
@@ -46,7 +45,7 @@ PLAY.vongquay = (msg = 'Chọn mức rồi quay', tu = vqGoc) => {
     vqDien(i, bet, back);
   };
 };
-// Dien lai mot van da chot: dung chung voi van do may chu rut (dev/choi.js)
+// Dien lai mot van da chot: dung chung voi van do may chu rut (g/choi.js)
 function vqDien(i, bet, back) {
     const he = VQ_HE[i], net = back - bet;
     // Quay them du 5 vong roi dung giua o i
