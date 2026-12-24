@@ -2,7 +2,7 @@
 
 Viết ngày 24/12/2026 cho chủ dự án. Chỉ phân tích, không sửa code, **không phải ý kiến luật sư**.
 
-Tài liệu này so OmegaVI với **một nhà vận hành có giấy phép, thu tiền thật**. Phần bán chip không đổi thưởng, quảng cáo, hỗ trợ khách đã có ở `ke-hoach-van-hanh.md`; luật Curaçao và Google Play ở `ban-chip-curacao.md`; lỗ sửa chip ở `chong-an-gian.md`; hoa hồng ở `gioi-thieu-da-cap.md`; đánh giá chung ở `danh-gia-he-thong.md` (nhánh riêng, có thể chưa gộp). Ở đây chỉ dẫn sang, không chép lại.
+Tài liệu này so OmegaVI với **một nhà vận hành có giấy phép, thu tiền thật**. Phần bán chip không đổi thưởng, quảng cáo, hỗ trợ khách đã có ở `ke-hoach-van-hanh.md`; luật Curaçao và Google Play ở `ban-chip-curacao.md`; lỗ sửa chip ở `chong-an-gian.md`; hoa hồng ở `gioi-thieu-da-cap.md`; đánh giá chung ở `danh-gia-he-thong.md`. Ở đây chỉ dẫn sang, không chép lại.
 
 **Mức tin cậy của nguồn.** Mạng của phiên này chặn mở trang gốc của cơ quan quản lý, nên thông tin bên ngoài lấy từ đoạn trích của công cụ tìm kiếm.
 - **[G]** đoạn trích từ trang chính thức, chưa đọc cả văn bản.
