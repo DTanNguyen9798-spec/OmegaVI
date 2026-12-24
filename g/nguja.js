@@ -1427,4 +1427,311 @@ Tờ có # hàng, mỗi hàng # số.|カードは#行で、各行に#個の番�
 Mỗi ván rút tối đa # bi trong # số, hàng nào đủ # số trước là Kinh.|各回最大#球を抽選し（番号は全#個）、#個すべてが最初にそろった行で当たりです。
 Kinh càng sớm hệ số càng cao; tờ nào cũng có cơ hội như nhau.|ラインが早いほど倍率が高く、どのカードも確率は同じです。
 Các bi đã ra|出たボール
+Cửa hàng chip (mô phỏng)|チップショップ（シミュレーション）
+Cửa hàng chip|チップショップ
+Trợ giúp|ヘルプ
+Trung tâm hỗ trợ|サポートセンター
+Trung tâm hỗ trợ.|サポートセンター。
+Chúng tôi không bao giờ hỏi mật khẩu, mã OTP hay số thẻ.|パスワード、OTPコード、カード番号をお尋ねすることは一切ありません。
+Đừng gửi những thứ đó.|それらは送らないでください。
+MÔ PHỎNG, KHÔNG THU TIỀN.|シミュレーションです。料金は発生しません。
+Giá là USD giả lập, không hỏi số thẻ hay thông tin trả tiền.|価格は模擬の米ドルです。カード番号や支払い情報は聞きません。
+Chip chỉ dùng để chơi trong OmegaVI, không đổi ra tiền, quà hay hàng hóa, không chuyển hay bán lại được.|チップはOmegaVI内の遊戯専用です。現金、景品、商品との交換、譲渡、転売はできません。
+Chỉ dành cho người từ # tuổi.|#歳以上の方のみ。
+Câu hỏi thường gặp|よくある質問
+Chip có đổi ra tiền được không?|チップは現金に換えられますか？
+Không.|できません。
+Chip chỉ để chơi, không đổi ra tiền, quà hay hàng hóa, không chuyển hay bán lại được.|チップは遊戯専用です。現金、景品、商品との交換、譲渡、転売はできません。
+Cửa hàng chip có thu tiền thật không?|チップショップは実際にお金を取りますか？
+Cửa hàng là bản mô phỏng, không thu tiền và không hỏi số thẻ.|ショップはシミュレーションです。料金はかからず、カード番号も聞きません。
+Tôi quên mật khẩu thì làm sao?|パスワードを忘れたら？
+Hiện chưa tự đặt lại được.|現在、ご自身での再設定はできません。
+Hãy liên hệ người quản lý game.|ゲーム管理者にご連絡ください。
+Ai được chơi?|誰が遊べますか？
+Chỉ người từ # tuổi.|#歳以上の方のみです。
+Tôi muốn hạn chế hoặc dừng chơi?|プレイを制限またはやめたい
+Trong cửa hàng bạn có thể hạ hạn mức mua hoặc tự khóa mua.|ショップで購入上限を下げるか、購入をロックできます。
+Bạn cũng có thể gửi yêu cầu để được hỗ trợ.|サポートの依頼を送ることもできます。
+Bao lâu thì được trả lời?|返信はいつもらえますか？
+Mỗi yêu cầu có hạn trả lời hiện ngay sau khi gửi.|依頼を送るとすぐに返信期限が表示されます。
+Hãy đăng nhập ở sảnh (mục Tính năng) để gửi yêu cầu và xem trả lời.|ロビー（機能メニュー）でログインすると、依頼の送信と返信の確認ができます。
+Gửi yêu cầu|依頼を送る
+Loại yêu cầu|依頼の種類
+Tiêu đề|件名
+Nội dung|内容
+Yêu cầu của bạn|あなたの依頼
+Hạn trả lời|返信期限
+Hỗ trợ trả lời|サポートの返信
+Bạn viết|あなたの投稿
+Trả lời thêm|返信を追加
+Gửi trả lời|返信を送る
+Bạn hài lòng mức nào?|満足度はいかがですか？
+Bạn đã đánh giá # sao|#つ星で評価済み
+Bạn chưa gửi yêu cầu nào.|まだ依頼はありません。
+Đã nhận yêu cầu số #.|依頼番号#を受け付けました。
+Chúng tôi sẽ trả lời trước hạn ghi trong yêu cầu.|依頼に記載の期限までに返信します。
+Đã gửi trả lời.|返信を送りました。
+Cảm ơn bạn đã đánh giá.|評価ありがとうございます。
+Hoàn đơn số #|注文番号#の返金
+Mua chip mô phỏng|模擬チップ購入
+Hoàn đơn mua|購入の返金
+Khiếu nại ván chơi|ゲーム結果への異議
+Lỗi trò chơi|ゲームの不具合
+Tài khoản bị người khác dùng|アカウントが他人に使われている
+Người dưới 18 tuổi|18歳未満のプレイヤー
+Người dưới # tuổi|#歳未満のプレイヤー
+Tôi muốn dừng hoặc hạn chế chơi|プレイをやめたい、または制限したい
+Dữ liệu cá nhân|個人データ
+Không đồng ý với quyết định|判断への異議申し立て
+Câu hỏi khác|その他の質問
+Đang xử lý|対応中
+Chờ khách|お客様の返信待ち
+Đã giải quyết|解決済み
+Đã đóng|終了
+Đừng gửi số thẻ hay thông tin trả tiền.|カード番号や支払い情報は送らないでください。
+Hãy xóa dãy số đó rồi gửi lại.|その数字の並びを削除して再送してください。
+Tiêu đề từ # đến # ký tự.|件名は#～#文字で入力してください。
+Nội dung từ # đến # ký tự.|内容は#～#文字で入力してください。
+Chọn loại yêu cầu.|依頼の種類を選んでください。
+Bạn đã gửi # yêu cầu trong # giờ qua.|依頼を#件送信済みです（過去#時間）。
+Bạn đang có # yêu cầu chưa xong.|未完了の依頼がすでに#件あります。
+Hãy trả lời thêm trong yêu cầu đã gửi.|送信済みの依頼内で返信してください。
+Không có yêu cầu này.|その依頼はありません。
+Yêu cầu này đã đóng quá # ngày.|この依頼は終了から#日を超えています。
+Yêu cầu này đã quá dài.|この依頼は長くなりすぎました。
+Hãy gửi yêu cầu mới.|新しい依頼を送ってください。
+Chỉ đánh giá yêu cầu đã giải quyết.|解決済みの依頼のみ評価できます。
+Chọn từ # đến # sao.|#～#の星を選んでください。
+Bạn đã đánh giá rồi.|すでに評価済みです。
+Xác nhận độ tuổi|年齢確認
+Tôi xác nhận mình đã đủ # tuổi trở lên.|私は#歳以上であることを確認します。
+Vào cửa hàng|ショップに入る
+Cửa hàng chỉ dành cho người từ # tuổi.|ショップは#歳以上の方のみです。
+Bạn luôn có chip miễn phí mỗi ngày, không mua vẫn chơi được.|毎日無料チップがあるので、購入しなくても遊べます。
+Kịch bản thanh toán giả lập (để thử)|模擬支払いの結果（テスト用）
+Thành công|成功
+Đang chờ|保留中
+Khách hủy|購入者がキャンセル
+Lỗi thanh toán|支払い失敗
+Gói Nhỏ|小パック
+Gói Vừa|中パック
+Gói Lớn|大パック
+Gói Rất lớn|特大パック
+Gói Lớn nhất|最大パック
+# USD giả lập|模擬米ドル#
+USD giả lập|模擬米ドル
+Mua (mô phỏng)|購入（模擬）
+Hạn mức mua|購入上限
+Hôm nay đã dùng # / # USD giả lập|本日の利用: # / # 模擬米ドル
+Tháng này đã dùng # / # USD giả lập|今月の利用: # / # 模擬米ドル
+Hạn mức ngày (USD giả lập)|1日の上限（模擬米ドル）
+Hạn mức tháng (USD giả lập)|月の上限（模擬米ドル）
+Hạ mức có tác dụng ngay.|上限の引き下げはすぐに反映されます。
+Nâng mức phải chờ # giờ rồi bấm lưu lại để xác nhận.|引き上げは#時間待ってから、もう一度保存して確定します。
+Xác nhận nâng mức từ|引き上げを確定できる時刻
+Lưu hạn mức|上限を保存
+Tự khóa mua|購入を自分でロック
+Đã khóa thì không mở sớm được.|ロックは早期解除できません。
+# giờ|#時間
+# ngày|#日
+Vĩnh viễn|無期限
+Lịch sử đơn|注文履歴
+Đơn|注文
+Lúc|日時
+Gói chip|チップパック
+Chưa có đơn nào.|注文はまだありません。
+Yêu cầu hoàn|返金を依頼
+Đã giao chip|チップ付与済み
+Đang chờ thanh toán|支払い待ち
+Đã hủy|キャンセル済み
+Thanh toán lỗi|支払い失敗
+Đã hoàn|返金済み
+(thu # chip)|（#チップ回収）
+Tài khoản này đang bị khóa mua.|このアカウントは購入がロックされています。
+Bạn đã tự khóa mua vĩnh viễn.|購入を無期限でロックしています。
+Bạn đang tự khóa mua đến|購入ロックの期限
+Bạn đang tự khóa mua.|購入をロックしています。
+Đây là lần mua thêm trong ngày.|本日2回目以降の購入です。
+Bạn vẫn muốn mua?|それでも購入しますか？
+Mô phỏng, không thu tiền.|シミュレーションです。料金は発生しません。
+Bạn nhận # chip.|#チップを受け取ります。
+Chip không đổi ra tiền.|チップは現金に交換できません。
+Khóa mua và không thể mở sớm.|購入をロックすると早期解除できません。
+Bạn chắc chứ?|よろしいですか？
+Đã giao chip vào ví (mô phỏng, không thu tiền).|チップをウォレットに追加しました（模擬、請求なし）。
+Đơn đang chờ thanh toán giả lập, chưa cộng chip.|注文は模擬支払い待ちで、チップはまだ追加されていません。
+Đã hủy, không cộng chip.|キャンセルしました。チップは追加されません。
+Thanh toán giả lập bị lỗi, không cộng chip.|模擬支払いが失敗しました。チップは追加されません。
+Đơn này đã xử lý rồi.|この注文は処理済みです。
+Mức nâng sẽ chờ # giờ.|引き上げは#時間後になります。
+Đã lưu hạn mức.|上限を保存しました。
+Đã khóa mua.|購入をロックしました。
+Cửa hàng mô phỏng không nhận thông tin thanh toán hay dữ liệu lạ.|模擬ショップは支払い情報や不正なデータを受け付けません。
+Thiếu khóa chống gửi trùng.|重複送信防止キーがありません。
+Khóa này đã dùng cho gói khác.|このキーは別のパックで使用済みです。
+Hãy xác nhận bạn từ # tuổi trước khi mua.|購入前に#歳以上であることを確認してください。
+Gói này đang tạm ngừng.|このパックは現在販売停止中です。
+Gói này vượt hạn mức mua trong ngày của bạn.|このパックは1日の購入上限を超えます。
+Gói này vượt hạn mức mua trong tháng của bạn.|このパックは月の購入上限を超えます。
+Đây là lần mua thêm trong ngày, cần xác nhận lại.|本日2回目以降の購入のため、再確認が必要です。
+Hạn mức không vượt # USD một ngày và # USD một tháng.|上限は1日#米ドル、月#米ドルまでです。
+Chọn thời gian khóa.|ロック期間を選んでください。
+Dữ liệu không hợp lệ|データが無効です
+Không có đơn này.|その注文はありません。
+Ví đã quá lớn.|ウォレット残高が大きすぎます。
+Ván của tôi: biên lai, tự kiểm, giới hạn chơi|自分の対局：明細、自己検証、プレイ制限
+Máy #|CPU#
+Máy # +#|CPU# +#
+Mẻ Lưới Đầy dùng pháo lưới hải quân|大漁の網は海軍ネット砲を使用
+bắn bọc lưới chì|鉛ネット弾を発射
+kỹ năng Sonar|スキル：ソナー
+Lưới vét|引き網
+Đèn dụ|集魚灯
+Long Cung dùng long pháo hoàng kim|龍宮は黄金の龍砲を使用
+bắn long châu và đinh ba|龍珠と三叉槍を発射
+kỹ năng Trấn Hải|スキル：鎮海
+Lôi Long|雷龍
+Long Châu|龍珠
+Biển Băng dùng pháo băng hàn|氷海は氷結砲を使用
+bắn lao băng|氷の槍を発射
+kỹ năng Bão tuyết|スキル：吹雪
+Mưa băng|氷の雨
+Hố băng|氷穴
+Sông Nước Miền Tây dùng súng lao sông nước|西部の水郷は川の銛銃を使用
+bắn lao móc có dây|綱付きの銛を発射
+kỹ năng Nước ròng|スキル：引き潮
+Quăng chài|投網
+Rải cám|撒き餌
+Vực Sâu dùng pháo plasma vực thẳm|深淵は深海プラズマ砲を使用
+bắn tia plasma|プラズマビームを発射
+kỹ năng Xung EMP|スキル：EMPパルス
+Tia diệt|滅びの光線
+Hố xoáy|渦
+Pháo lưới hải quân|海軍ネット砲
+Long pháo hoàng kim|黄金の龍砲
+Pháo băng hàn|氷結砲
+Súng lao sông nước|川の銛銃
+Pháo plasma vực thẳm|深海プラズマ砲
+bắn bọc lưới chì.|鉛ネット弾を発射。
+Mỗi viên chỉ tính một con, hiệu ứng lan rộng chỉ là hình.|1発で数える魚は1匹だけです。広がる演出は見た目のみです。
+Chạm hoặc giữ để bắn; phím mũi tên xoay súng, phím cách để bắn|タップまたは長押しで射撃。矢印キーで砲を回し、スペースで発射
+Kéo dải lưới tới luồng cá rồi thả tay|網を魚群までドラッグして離す
+Sét đánh các cá hệ số cao nhất đang hiện.|画面で最も倍率の高い魚に雷が落ちます。
+Chạm màn để giáng sét|画面をタップして落雷
+Kéo vùng mưa băng tới đàn cá rồi thả tay|氷の雨を魚群までドラッグして離す
+Kéo miệng chài tới đàn cá rồi thả tay|網の口を魚群までドラッグして離す
+Kéo để ngắm tia từ nòng súng rồi thả tay|砲口からドラッグして狙い、離す
+Vùng đánh chưa có cá, không tốn chip|そのエリアに魚はいません。チップは消費されません
+một dải lưới quét ngang cả màn.|帯状の網が画面全体を横切る。
+sét đánh các con hệ số cao nhất đang hiện.|画面で最も倍率の高い魚に雷が落ちる。
+mưa lao băng trong một vòng tròn.|円の中に氷の槍の雨を降らせる。
+quăng chài chụp một vòng rộng.|投網が広い範囲を覆う。
+tia plasma xuyên thẳng từ nòng súng.|プラズマビームが砲口から一直線に貫く。
+thả đèn gọi thêm đàn cá và dụ cá tụ quanh đèn|灯りを下ろして魚を呼び、周りに集める
+hút cá đang bơi về một chỗ (trừ con rồng dài)|泳ぐ魚を一か所に吸い寄せる（長い龍を除く）
+phá hố băng cho đàn cá ùa lên|氷穴を開けて魚を湧き上がらせる
+rải cám gọi thêm đàn cá|餌を撒いて魚を呼び寄せる
+Bấm nút|ボタンを押す
+kéo tới chỗ muốn rồi thả tay.|目標までドラッグして離す。
+Bấm nút rồi chạm màn.|ボタンを押してから画面をタップ。
+Mỗi con trúng tính là một viên cùng mức đạn|当たった魚1匹ごとに同じ賭け額の1発として計算
+tối đa # con; số chip trừ hiện trên màn trước khi thả.|最大#匹。離す前に消費チップが画面に表示されます。
+Hồi # giây.|再使用まで#秒。
+cá đứng yên # giây|魚が#秒停止
+cá bơi chậm lại # giây|魚が#秒減速
+hồi # giây.|再使用まで#秒。
+Kỹ năng không đổi tỉ lệ bắt|スキルは捕獲率を変えません
+mỗi viên trúng cá luôn trả về lý thuyết #%.|命中1発あたりの理論還元率は常に#%です。
+mỗi viên trúng cá luôn trả về lý thuyết từ #% đến #% tùy loài.|命中1発あたりの理論還元率は魚種により常に#%～#%です。
+Tỉ lệ bắt mỗi viên trúng của từng loài ghi dưới tên loài ở trên; bắt được thì nhận mức đạn nhân hệ số.|魚種ごとの命中1発の捕獲率は上の名前の下に表示。捕獲すると賭け額×倍率を獲得します。
+Trả về lý thuyết trên mỗi viên trúng cá từ #% đến #% tùy loài|命中1発あたりの理論還元率は魚種により#%～#%
+Trả về lý thuyết trên mỗi viên trúng cá #%|命中1発あたりの理論還元率は#%
+không phụ thuộc người chơi hay các viên trước.|プレイヤーや以前の弾には左右されません。
+# viên|#発
+bắn #|使用#
+bắt #%|捕獲率#%
+Thắng|勝ち
+Bánh xe # ô|#マスのルーレット
+Đặt nhịp #|第#回のベット
+Kết quả|結果
+Các bước của ván|ゲームの流れ
+Mỗi ván|1回ごと
+Mỗi thẻ|1枚ごと
+giữ tối ưu|最適なホールドで
+GIỮ|ホールド
+Hệ số theo từng lần nổ liên tiếp|連鎖ごとの倍率
+sau đó giữ x#.|以降はx#のまま。
+Mức Dễ|かんたん
+Mức Vừa|ふつう
+Mức Khó|むずかしい
+Mức Cực khó|超難関
+mỗi tầng # ô|各階#マス
+# ô bẫy.|罠マス#個。
+MINH HỌA|イメージ
+Cảnh dựng sẵn|演出用の場面
+không phải kết quả thật|実際の結果ではありません
+Chưa lưu được|まだ保存されていません
+Mất kết nối.|接続が切れました。
+Nếu ván đã được tính|対局が記録されていれば
+số chip sẽ tự cập nhật khi có mạng lại.|接続が戻るとチップは自動で更新されます。
+Xóa hẳn tài khoản này?|このアカウントを完全に削除しますか？
+Không lấy lại được.|元に戻せません。
+Còn ván đang dở|進行中の対局があります
+chơi nốt đã.|先に終わらせてください。
+Cửa hoặc mức đặt không hợp lệ.|賭ける場所または額が無効です。
+Nước đi không hợp lệ.|その操作は無効です。
+Tỉ lệ trả vừa đổi.|配当率が変更されました。
+Đóng trò rồi mở lại để xem mức mới.|ゲームを閉じて開き直すと新しい値を確認できます。
+Số chip sai|チップ数が正しくありません
+Nổ hũ vừa đổi.|ジャックポット設定が変更されました。
+đóng trò rồi mở lại.|ゲームを閉じて開き直してください。
+Đóng trò rồi mở lại.|ゲームを閉じて開き直してください。
+Loạt đạn không hợp lệ.|この射撃データは無効です。
+Giá pháo vừa đổi.|砲弾の価格が変更されました。
+Thiếu mã ván.|対局IDがありません。
+Trò này chưa chạy ở máy chủ.|このゲームはまだサーバーで動きません。
+Mã trong hình đã hết hạn.|画像コードの期限が切れました。
+Nhập mã mới nhé.|新しいコードを入力してください。
+Mã trong hình chưa đúng.|画像コードが違います。
+Số điện thoại chưa đúng.|電話番号が正しくありません。
+Nhập số di động Việt Nam|ベトナムの携帯番号を入力してください
+ví dụ # # #.|例: # # #。
+Mỗi người giữ tối đa # hợp đồng # cùng lúc.|1人が同時に持てる契約は最大#件です#。
+Không có gói này.|そのプランはありません。
+Không tự giới thiệu chính mình được.|自分自身は紹介できません。
+Không có bộ mã này.|そのコードセットはありません。
+Hạn mã không hợp lệ hoặc dài hơn hạn của bộ.|コードの期限が無効か、セットの期限を超えています。
+Bộ này chỉ còn # mã.|このセットの残りコードは#個です。
+Ngày bắt đầu phải trước ngày kết thúc.|開始日は終了日より前にしてください。
+Chọn khoảng tối đa # năm.|期間は最大#年です。
+Ngày không hợp lệ.|日付が無効です。
+Bạn không được tạo mã trong bộ này.|このセットではコードを作成できません。
+Bạn còn tạo được # mã trong bộ này.|このセットではあと#個作成できます。
+Bạn không có mã này.|そのコードはあなたのものではありません。
+Quản trị đã khóa mã này.|管理者がこのコードをロックしました。
+Không có mã này.|そのコードはありません。
+Số mã là số nguyên từ # đến #.|コード数は#～#の整数です。
+Không có bàn này|そのテーブルはありません
+Bạn đang mở quá nhiều bàn Live.|開いているLiveテーブルが多すぎます。
+Bàn Live đang đầy|Liveテーブルは満員です
+thử lại sau.|後でもう一度お試しください。
+Bạn vừa đổi tài khoản ở tab khác.|別のタブでアカウントが切り替わりました。
+Số chip không hợp lệ.|チップ数が無効です。
+Thiếu mã lệnh.|コマンドIDがありません。
+Đóng bàn rồi mở lại|テーブルを閉じて開き直す
+hoặc đợi ván sau.|または次の回をお待ちください。
+Cửa hoặc số chip không hợp lệ.|賭ける場所またはチップ数が無効です。
+Đặt quá nhiều lần trong một ván.|1回の対局で賭けが多すぎます。
+Mỗi ván đặt tối đa # chip.|1回の賭けは最大#チップです。
+Ví chỉ còn # chip.|ウォレットの残りは#チップです。
+Ví ở bàn đã quá lớn.|テーブルのウォレット残高が大きすぎます。
+Khuyến mãi này không còn nữa|このキャンペーンは終了しました
+Máy chủ đang bận|サーバーが混み合っています
+đợi vài giây rồi thử lại.|数秒待ってからもう一度お試しください。
+Thử quá nhiều lần.|試行回数が多すぎます。
+Đợi # phút rồi thử lại.|#分待ってからもう一度お試しください。
+Không có người chơi này|そのプレイヤーはいません
+Không có quyền|権限がありません
+Đại lý|代理店
+Súng và đạn|砲と弾
 `);
