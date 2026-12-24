@@ -206,3 +206,12 @@ html:not([lang=vi]) #dlg.g-sicbo .sbfoot .acts .go{flex:1 0 auto;width:min-conte
 }
 /* Mini Poker tiếng Nhật: tên bộ dài không đẩy hệ số sang cột bên */
 @media(max-width:420px){html:lang(ja) #dlg.g-poker #body .pays span{letter-spacing:-.1em}}
+/* Đo bằng phông thật ở 17 ngôn ngữ, điện thoại 360px: tên trò, nút và nhãn dài tràn khung */
+html:lang(nl) #dlg#dlg:is(.g-xocdia,.g-poker) #body>h2{font-size:20px;letter-spacing:-.02em}
+html:not([lang=vi]) #dlg.g-poker .pk-nut .go{font-size:13px;letter-spacing:-.02em;padding-inline:4px}
+html:not([lang=vi]) #dlg.g-poker .pk-nut #deal{font-size:15px;letter-spacing:0}
+html:not([lang=vi]) #dlg .qy-btns .qy-spin{font-size:21px;padding-inline:2px}
+html:not([lang=vi]) #dlg #res .row .go{flex:none;white-space:nowrap}
+html:not([lang=vi]) .bn-dong{padding-inline:2px;font-size:11px;letter-spacing:-.03em;overflow-wrap:anywhere}
+html:lang(ja) #dlg.g-phom .pm-seat b{font-size:10px;letter-spacing:-.1em}
+html:lang(pap) header .me{font-size:13px;gap:5px}
