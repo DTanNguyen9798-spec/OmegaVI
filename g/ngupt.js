@@ -2044,4 +2044,13 @@ Danh sách mã đang tạm ẩn trong thời gian bạn tự khóa đặt cượ
 Không tính được: các ván trả y như nhau.|Não é possível calcular: todas as rodadas pagaram o mesmo.
 Dưới # ván, hoặc tiền cược dồn vào quá ít ván, thì ghi chưa đủ ván.|Abaixo de # rodadas, ou se as apostas se concentram em poucas rodadas, informamos que não há rodadas suficientes.
 Dưới # người chơi, hoặc một người chiếm quá nửa số ván hay tiền cược, thì ghi chưa đủ người chơi.|Abaixo de # jogadores, ou se um só jogador tem mais da metade das rodadas ou das apostas, informamos que não há jogadores suficientes.
+Nổ hũ: mỗi ván chơi xong có cơ hội #/# nhận thêm # lần số chip đã đặt trong ván đó.|Jackpot: cada rodada encerrada tem chance de #/# de receber mais # vezes as fichas apostadas nessa rodada.
+Nổ hũ: mỗi mẻ lưới chơi xong có cơ hội #/# nhận thêm # lần số chip đã đặt trong mẻ đó.|Jackpot: cada lance de rede encerrado tem chance de #/# de receber mais # vezes as fichas apostadas nesse lance.
+Máy rút ngẫu nhiên sau kết quả, như nhau cho mọi người.|O sorteio é aleatório, depois do resultado, igual para todos.
+Tính cả hũ, tỉ lệ trả về lý thuyết khoảng #%.|Com o jackpot, o retorno teórico é de cerca de #%.
+Tính cả hũ, tỉ lệ trả về lý thuyết từ #% đến #%.|Com o jackpot, o retorno teórico vai de #% a #%.
+Tính cả hũ, tỉ lệ trả về lý thuyết ước tính khoảng #%.|Com o jackpot, o retorno teórico estimado é de cerca de #%.
+Tính cả hũ, tỉ lệ trả về lý thuyết ước tính từ #% đến #%.|Com o jackpot, o retorno teórico estimado vai de #% a #%.
+Tỉ lệ trả về lý thuyết của trò này: khoảng #% (chưa tính hũ).|Retorno teórico deste jogo: cerca de #% (sem contar o jackpot).
+Tỉ lệ trả về lý thuyết của trò này: khoảng #% mỗi bước (chưa tính hũ).|Retorno teórico deste jogo: cerca de #% por etapa (sem contar o jackpot).
 `);

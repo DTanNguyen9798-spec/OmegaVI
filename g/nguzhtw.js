@@ -504,12 +504,12 @@ Ngọc trai thay được mọi hình.|珍珠可代替任意圖案。
 # đường trúng.|# 條中獎線。
 Êm|平穩
 Vừa|中等
-Gắt|百搭
+Gắt|狂野
 Chọn mức rồi thả bi|選擇下注額後放球
 Thả bi|放球
 Bi chạm chốt thì rẽ trái hoặc phải, cơ hội như nhau.|球碰到每根釘子時左右機率相等。
 Rơi ô nào nhận mức đặt nhân số trên ô.|落入的格子倍數乘以你的下注額。
-Mức Gắt có ô lớn hơn nhưng dễ thua hơn.|"百搭"模式格子倍數更大但輸得更多。
+Mức Gắt có ô lớn hơn nhưng dễ thua hơn.|"狂野"模式格子倍數更大但輸得更多。
 Bi đang rơi...|球正在下落...
 Ô x#.|落入 x# 格。
 Biển êm|風平浪靜
@@ -2044,4 +2044,13 @@ Danh sách mã đang tạm ẩn trong thời gian bạn tự khóa đặt cượ
 Không tính được: các ván trả y như nhau.|無法計算：每局返還都相同。
 Dưới # ván, hoặc tiền cược dồn vào quá ít ván, thì ghi chưa đủ ván.|不足 # 局，或下注集中在太少的牌局時，會註明局數不足。
 Dưới # người chơi, hoặc một người chiếm quá nửa số ván hay tiền cược, thì ghi chưa đủ người chơi.|不足 # 名玩家，或一名玩家占牌局數或下注額過半時，會註明玩家人數不足。
+Nổ hũ: mỗi ván chơi xong có cơ hội #/# nhận thêm # lần số chip đã đặt trong ván đó.|頭獎：每局結束後有 #/# 的機會額外獲得該局下注籌碼的 # 倍。
+Nổ hũ: mỗi mẻ lưới chơi xong có cơ hội #/# nhận thêm # lần số chip đã đặt trong mẻ đó.|頭獎：每網結束後有 #/# 的機會額外獲得該網下注籌碼的 # 倍。
+Máy rút ngẫu nhiên sau kết quả, như nhau cho mọi người.|系統在結果出來後隨機抽取，對所有人一視同仁。
+Tính cả hũ, tỉ lệ trả về lý thuyết khoảng #%.|計入頭獎，理論返還率約 #%。
+Tính cả hũ, tỉ lệ trả về lý thuyết từ #% đến #%.|計入頭獎，理論返還率為 #% 至 #%。
+Tính cả hũ, tỉ lệ trả về lý thuyết ước tính khoảng #%.|計入頭獎，理論返還率估計約 #%。
+Tính cả hũ, tỉ lệ trả về lý thuyết ước tính từ #% đến #%.|計入頭獎，理論返還率估計為 #% 至 #%。
+Tỉ lệ trả về lý thuyết của trò này: khoảng #% (chưa tính hũ).|本遊戲理論返還率:約 #%（未計頭獎）。
+Tỉ lệ trả về lý thuyết của trò này: khoảng #% mỗi bước (chưa tính hũ).|本遊戲理論返還率:每步約 #%（未計頭獎）。
 `);

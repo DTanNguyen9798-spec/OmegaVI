@@ -2044,4 +2044,13 @@ Danh sách mã đang tạm ẩn trong thời gian bạn tự khóa đặt cượ
 Không tính được: các ván trả y như nhau.|Calcul impossible : toutes les manches ont payé la même chose.
 Dưới # ván, hoặc tiền cược dồn vào quá ít ván, thì ghi chưa đủ ván.|En dessous de # manches, ou si les mises sont concentrées sur trop peu de manches, nous indiquons qu'il n'y a pas assez de manches.
 Dưới # người chơi, hoặc một người chiếm quá nửa số ván hay tiền cược, thì ghi chưa đủ người chơi.|En dessous de # joueurs, ou si un seul joueur représente plus de la moitié des manches ou des mises, nous indiquons qu'il n'y a pas assez de joueurs.
+Nổ hũ: mỗi ván chơi xong có cơ hội #/# nhận thêm # lần số chip đã đặt trong ván đó.|Jackpot : chaque manche terminée a #/# de chance de recevoir en plus # fois les jetons misés dans cette manche.
+Nổ hũ: mỗi mẻ lưới chơi xong có cơ hội #/# nhận thêm # lần số chip đã đặt trong mẻ đó.|Jackpot : chaque coup de filet terminé a #/# de chance de recevoir en plus # fois les jetons misés dans ce coup de filet.
+Máy rút ngẫu nhiên sau kết quả, như nhau cho mọi người.|Le tirage est aléatoire, après le résultat, identique pour tous.
+Tính cả hũ, tỉ lệ trả về lý thuyết khoảng #%.|Jackpot compris, le retour théorique est d'environ #%.
+Tính cả hũ, tỉ lệ trả về lý thuyết từ #% đến #%.|Jackpot compris, le retour théorique va de #% à #%.
+Tính cả hũ, tỉ lệ trả về lý thuyết ước tính khoảng #%.|Jackpot compris, le retour théorique estimé est d'environ #%.
+Tính cả hũ, tỉ lệ trả về lý thuyết ước tính từ #% đến #%.|Jackpot compris, le retour théorique estimé va de #% à #%.
+Tỉ lệ trả về lý thuyết của trò này: khoảng #% (chưa tính hũ).|Retour théorique de ce jeu : environ #% (hors jackpot).
+Tỉ lệ trả về lý thuyết của trò này: khoảng #% mỗi bước (chưa tính hũ).|Retour théorique de ce jeu : environ #% par étape (hors jackpot).
 `);

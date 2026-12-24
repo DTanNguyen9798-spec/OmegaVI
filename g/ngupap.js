@@ -2044,4 +2044,13 @@ Danh sách mã đang tạm ẩn trong thời gian bạn tự khóa đặt cượ
 Không tính được: các ván trả y như nhau.|No por kalkulá: tur ronda a paga meskos.
 Dưới # ván, hoặc tiền cược dồn vào quá ít ván, thì ghi chưa đủ ván.|Bou di # ronda, òf si e apuestanan ta konsentrá den muchu poko ronda, nos ta bisa ku no tin sufisiente ronda.
 Dưới # người chơi, hoặc một người chiếm quá nửa số ván hay tiền cược, thì ghi chưa đủ người chơi.|Bou di # hungadó, òf si un hungadó tin mas ku mitar di e rondanan òf apuestanan, nos ta bisa ku no tin sufisiente hungadó.
+Nổ hũ: mỗi ván chơi xong có cơ hội #/# nhận thêm # lần số chip đã đặt trong ván đó.|Jackpot: kada ronda kabá tin un chèns di #/# pa haña # biaha e chipnan apostá den e ronda ei èkstra.
+Nổ hũ: mỗi mẻ lưới chơi xong có cơ hội #/# nhận thêm # lần số chip đã đặt trong mẻ đó.|Jackpot: kada redu kabá tin un chèns di #/# pa haña # biaha e chipnan apostá den e redu ei èkstra.
+Máy rút ngẫu nhiên sau kết quả, như nhau cho mọi người.|Ta saka esaki na suerte despues di e resultado, meskos pa tur hende.
+Tính cả hũ, tỉ lệ trả về lý thuyết khoảng #%.|Ku e jackpot, e retorno teorétiko ta rònt di #%.
+Tính cả hũ, tỉ lệ trả về lý thuyết từ #% đến #%.|Ku e jackpot, e retorno teorétiko ta di #% te #%.
+Tính cả hũ, tỉ lệ trả về lý thuyết ước tính khoảng #%.|Ku e jackpot, e retorno teorétiko estimá ta rònt di #%.
+Tính cả hũ, tỉ lệ trả về lý thuyết ước tính từ #% đến #%.|Ku e jackpot, e retorno teorétiko estimá ta di #% te #%.
+Tỉ lệ trả về lý thuyết của trò này: khoảng #% (chưa tính hũ).|Retorno teorétiko di e wega aki: rònt di #% (sin konta jackpot).
+Tỉ lệ trả về lý thuyết của trò này: khoảng #% mỗi bước (chưa tính hũ).|Retorno teorétiko di e wega aki: rònt di #% pa stap (sin konta jackpot).
 `);

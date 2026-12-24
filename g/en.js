@@ -1694,6 +1694,15 @@ Lệnh vừa rồi chưa được tính, chip không bị trừ.|Your last actio
 Ván đang dở vẫn còn, bạn chơi tiếp được.|Your unfinished round is still there, you can keep playing.
 Số chip đã khớp với máy chủ.|Your chips now match the server.
 Danh sách mã đang tạm ẩn trong thời gian bạn tự khóa đặt cược và sẽ hiện lại khi hết khóa. Mã không bị hủy, hạn dùng giữ nguyên.|Your code list is hidden while you are self-excluded from betting and will reappear when the exclusion ends. Codes are not cancelled, and their expiry dates stay the same.
+Nổ hũ: mỗi ván chơi xong có cơ hội #/# nhận thêm # lần số chip đã đặt trong ván đó.|Jackpot: each finished round has a #/# chance to receive an extra # times the chips bet in that round.
+Nổ hũ: mỗi mẻ lưới chơi xong có cơ hội #/# nhận thêm # lần số chip đã đặt trong mẻ đó.|Jackpot: each finished net haul has a #/# chance to receive an extra # times the chips bet in that haul.
+Máy rút ngẫu nhiên sau kết quả, như nhau cho mọi người.|It is drawn at random after the result, the same for everyone.
+Tính cả hũ, tỉ lệ trả về lý thuyết khoảng #%.|With the jackpot, the theoretical return is about #%.
+Tính cả hũ, tỉ lệ trả về lý thuyết từ #% đến #%.|With the jackpot, the theoretical return is from #% to #%.
+Tính cả hũ, tỉ lệ trả về lý thuyết ước tính khoảng #%.|With the jackpot, the estimated theoretical return is about #%.
+Tính cả hũ, tỉ lệ trả về lý thuyết ước tính từ #% đến #%.|With the jackpot, the estimated theoretical return is from #% to #%.
+Tỉ lệ trả về lý thuyết của trò này: khoảng #% (chưa tính hũ).|Theoretical return for this game: about #% (jackpot not included).
+Tỉ lệ trả về lý thuyết của trò này: khoảng #% mỗi bước (chưa tính hũ).|Theoretical return for this game: about #% per step (jackpot not included).
 `;
 const NGU_DS = [['vi', 'Tiếng Việt'], ['en', 'English'], ['zhcn', '简体中文', 'zh-Hans'], ['zhtw', '繁體中文', 'zh-Hant'], ['hi', 'हिन्दी'], ['es', 'Español'], ['fr', 'Français'], ['ar', 'العربية'], ['bn', 'বাংলা'], ['pt', 'Português'],
   ['ru', 'Русский'], ['id', 'Bahasa Indonesia'], ['ja', '日本語'], ['de', 'Deutsch'], ['ko', '한국어'], ['th', 'ไทย'], ['nl', 'Nederlands'], ['pap', 'Papiamentu']];

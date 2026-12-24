@@ -2044,4 +2044,13 @@ Danh sách mã đang tạm ẩn trong thời gian bạn tự khóa đặt cượ
 Không tính được: các ván trả y như nhau.|Niet te berekenen: elke ronde betaalde hetzelfde.
 Dưới # ván, hoặc tiền cược dồn vào quá ít ván, thì ghi chưa đủ ván.|Onder # rondes, of als de inzetten in te weinig rondes zitten, melden we dat er te weinig rondes zijn.
 Dưới # người chơi, hoặc một người chiếm quá nửa số ván hay tiền cược, thì ghi chưa đủ người chơi.|Onder # spelers, of als één speler meer dan de helft van de rondes of inzetten heeft, melden we dat er te weinig spelers zijn.
+Nổ hũ: mỗi ván chơi xong có cơ hội #/# nhận thêm # lần số chip đã đặt trong ván đó.|Jackpot: elke afgeronde ronde heeft #/# kans om # keer de in die ronde ingezette chips extra te krijgen.
+Nổ hũ: mỗi mẻ lưới chơi xong có cơ hội #/# nhận thêm # lần số chip đã đặt trong mẻ đó.|Jackpot: elke afgeronde netvangst heeft #/# kans om # keer de bij die vangst ingezette chips extra te krijgen.
+Máy rút ngẫu nhiên sau kết quả, như nhau cho mọi người.|De trekking is willekeurig, na de uitslag en voor iedereen gelijk.
+Tính cả hũ, tỉ lệ trả về lý thuyết khoảng #%.|Met de jackpot is de theoretische uitkering ongeveer #%.
+Tính cả hũ, tỉ lệ trả về lý thuyết từ #% đến #%.|Met de jackpot is de theoretische uitkering #% tot #%.
+Tính cả hũ, tỉ lệ trả về lý thuyết ước tính khoảng #%.|Met de jackpot is de geschatte theoretische uitkering ongeveer #%.
+Tính cả hũ, tỉ lệ trả về lý thuyết ước tính từ #% đến #%.|Met de jackpot is de geschatte theoretische uitkering #% tot #%.
+Tỉ lệ trả về lý thuyết của trò này: khoảng #% (chưa tính hũ).|Theoretische uitkering van dit spel: ongeveer #% (zonder jackpot).
+Tỉ lệ trả về lý thuyết của trò này: khoảng #% mỗi bước (chưa tính hũ).|Theoretische uitkering van dit spel: ongeveer #% per stap (zonder jackpot).
 `);

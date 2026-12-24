@@ -2044,4 +2044,13 @@ Danh sách mã đang tạm ẩn trong thời gian bạn tự khóa đặt cượ
 Không tính được: các ván trả y như nhau.|계산할 수 없습니다: 모든 판의 지급이 같습니다.
 Dưới # ván, hoặc tiền cược dồn vào quá ít ván, thì ghi chưa đủ ván.|# 판 미만이거나 베팅이 너무 적은 판에 몰리면 판수 부족으로 표시합니다.
 Dưới # người chơi, hoặc một người chiếm quá nửa số ván hay tiền cược, thì ghi chưa đủ người chơi.|플레이어가 # 명 미만이거나 한 명이 판수나 베팅액의 절반을 넘게 차지하면 플레이어 부족으로 표시합니다.
+Nổ hũ: mỗi ván chơi xong có cơ hội #/# nhận thêm # lần số chip đã đặt trong ván đó.|잭팟: 끝난 판마다 #/# 확률로 그 판에 베팅한 칩의 # 배를 추가로 받습니다.
+Nổ hũ: mỗi mẻ lưới chơi xong có cơ hội #/# nhận thêm # lần số chip đã đặt trong mẻ đó.|잭팟: 끝난 그물마다 #/# 확률로 그 그물에 베팅한 칩의 # 배를 추가로 받습니다.
+Máy rút ngẫu nhiên sau kết quả, như nhau cho mọi người.|결과가 나온 뒤 무작위로 추첨하며 모두에게 똑같습니다.
+Tính cả hũ, tỉ lệ trả về lý thuyết khoảng #%.|잭팟을 포함한 이론 환급률은 약 #%입니다.
+Tính cả hũ, tỉ lệ trả về lý thuyết từ #% đến #%.|잭팟을 포함한 이론 환급률은 #%에서 #%입니다.
+Tính cả hũ, tỉ lệ trả về lý thuyết ước tính khoảng #%.|잭팟을 포함한 이론 환급률은 추정 약 #%입니다.
+Tính cả hũ, tỉ lệ trả về lý thuyết ước tính từ #% đến #%.|잭팟을 포함한 이론 환급률은 추정 #%에서 #%입니다.
+Tỉ lệ trả về lý thuyết của trò này: khoảng #% (chưa tính hũ).|이 게임의 이론 환급률: 약 #% (잭팟 제외).
+Tỉ lệ trả về lý thuyết của trò này: khoảng #% mỗi bước (chưa tính hũ).|이 게임의 이론 환급률: 단계당 약 #% (잭팟 제외).
 `);

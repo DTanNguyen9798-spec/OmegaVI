@@ -2044,4 +2044,13 @@ Danh sách mã đang tạm ẩn trong thời gian bạn tự khóa đặt cượ
 Không tính được: các ván trả y như nhau.|Tidak bisa dihitung: semua ronde membayar sama.
 Dưới # ván, hoặc tiền cược dồn vào quá ít ván, thì ghi chưa đủ ván.|Di bawah # ronde, atau jika taruhan terpusat di terlalu sedikit ronde, kami tulis ronde belum cukup.
 Dưới # người chơi, hoặc một người chiếm quá nửa số ván hay tiền cược, thì ghi chưa đủ người chơi.|Di bawah # pemain, atau jika satu pemain memegang lebih dari separuh ronde atau taruhan, kami tulis pemain belum cukup.
+Nổ hũ: mỗi ván chơi xong có cơ hội #/# nhận thêm # lần số chip đã đặt trong ván đó.|Jackpot: tiap ronde yang selesai berpeluang #/# mendapat tambahan # kali chip yang dipasang di ronde itu.
+Nổ hũ: mỗi mẻ lưới chơi xong có cơ hội #/# nhận thêm # lần số chip đã đặt trong mẻ đó.|Jackpot: tiap tarikan jaring yang selesai berpeluang #/# mendapat tambahan # kali chip yang dipasang di tarikan itu.
+Máy rút ngẫu nhiên sau kết quả, như nhau cho mọi người.|Diundi acak setelah hasil keluar, sama untuk semua orang.
+Tính cả hũ, tỉ lệ trả về lý thuyết khoảng #%.|Dengan jackpot, pengembalian teoretis sekitar #%.
+Tính cả hũ, tỉ lệ trả về lý thuyết từ #% đến #%.|Dengan jackpot, pengembalian teoretis dari #% sampai #%.
+Tính cả hũ, tỉ lệ trả về lý thuyết ước tính khoảng #%.|Dengan jackpot, perkiraan pengembalian teoretis sekitar #%.
+Tính cả hũ, tỉ lệ trả về lý thuyết ước tính từ #% đến #%.|Dengan jackpot, perkiraan pengembalian teoretis dari #% sampai #%.
+Tỉ lệ trả về lý thuyết của trò này: khoảng #% (chưa tính hũ).|Pengembalian teoretis permainan ini: sekitar #% (belum termasuk jackpot).
+Tỉ lệ trả về lý thuyết của trò này: khoảng #% mỗi bước (chưa tính hũ).|Pengembalian teoretis permainan ini: sekitar #% tiap langkah (belum termasuk jackpot).
 `);

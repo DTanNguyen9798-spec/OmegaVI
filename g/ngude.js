@@ -2044,4 +2044,13 @@ Danh sách mã đang tạm ẩn trong thời gian bạn tự khóa đặt cượ
 Không tính được: các ván trả y như nhau.|Nicht berechenbar: Alle Runden zahlten gleich viel.
 Dưới # ván, hoặc tiền cược dồn vào quá ít ván, thì ghi chưa đủ ván.|Unter # Runden, oder wenn sich die Einsätze auf zu wenige Runden verteilen, schreiben wir, dass es nicht genug Runden sind.
 Dưới # người chơi, hoặc một người chiếm quá nửa số ván hay tiền cược, thì ghi chưa đủ người chơi.|Unter # Spielern, oder wenn auf eine Person mehr als die Hälfte der Runden oder Einsätze entfällt, schreiben wir, dass es nicht genug Spieler sind.
+Nổ hũ: mỗi ván chơi xong có cơ hội #/# nhận thêm # lần số chip đã đặt trong ván đó.|Jackpot: Jede beendete Runde hat eine Chance von #/#, zusätzlich das #-Fache der in dieser Runde gesetzten Chips zu bringen.
+Nổ hũ: mỗi mẻ lưới chơi xong có cơ hội #/# nhận thêm # lần số chip đã đặt trong mẻ đó.|Jackpot: Jeder beendete Netzfang hat eine Chance von #/#, zusätzlich das #-Fache der bei diesem Fang gesetzten Chips zu bringen.
+Máy rút ngẫu nhiên sau kết quả, như nhau cho mọi người.|Gezogen wird zufällig nach dem Ergebnis, für alle gleich.
+Tính cả hũ, tỉ lệ trả về lý thuyết khoảng #%.|Mit Jackpot liegt die theoretische Rückzahlung bei etwa #%.
+Tính cả hũ, tỉ lệ trả về lý thuyết từ #% đến #%.|Mit Jackpot liegt die theoretische Rückzahlung zwischen #% und #%.
+Tính cả hũ, tỉ lệ trả về lý thuyết ước tính khoảng #%.|Mit Jackpot liegt die theoretische Rückzahlung geschätzt bei etwa #%.
+Tính cả hũ, tỉ lệ trả về lý thuyết ước tính từ #% đến #%.|Mit Jackpot liegt die theoretische Rückzahlung geschätzt zwischen #% und #%.
+Tỉ lệ trả về lý thuyết của trò này: khoảng #% (chưa tính hũ).|Theoretische Rückzahlung dieses Spiels: etwa #% (ohne Jackpot).
+Tỉ lệ trả về lý thuyết của trò này: khoảng #% mỗi bước (chưa tính hũ).|Theoretische Rückzahlung dieses Spiels: etwa #% je Schritt (ohne Jackpot).
 `);

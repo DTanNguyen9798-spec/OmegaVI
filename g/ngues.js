@@ -2044,4 +2044,13 @@ Danh sách mã đang tạm ẩn trong thời gian bạn tự khóa đặt cượ
 Không tính được: các ván trả y như nhau.|No se puede calcular: todas las rondas pagaron lo mismo.
 Dưới # ván, hoặc tiền cược dồn vào quá ít ván, thì ghi chưa đủ ván.|Con menos de # rondas, o si las apuestas se concentran en muy pocas rondas, indicamos que no hay suficientes rondas.
 Dưới # người chơi, hoặc một người chiếm quá nửa số ván hay tiền cược, thì ghi chưa đủ người chơi.|Con menos de # jugadores, o si uno solo suma más de la mitad de las rondas o de lo apostado, indicamos que no hay suficientes jugadores.
+Nổ hũ: mỗi ván chơi xong có cơ hội #/# nhận thêm # lần số chip đã đặt trong ván đó.|Bote: cada ronda terminada tiene una probabilidad de #/# de recibir # veces más las fichas apostadas en esa ronda.
+Nổ hũ: mỗi mẻ lưới chơi xong có cơ hội #/# nhận thêm # lần số chip đã đặt trong mẻ đó.|Bote: cada redada terminada tiene una probabilidad de #/# de recibir # veces más las fichas apostadas en esa redada.
+Máy rút ngẫu nhiên sau kết quả, như nhau cho mọi người.|Se sortea al azar después del resultado, igual para todos.
+Tính cả hũ, tỉ lệ trả về lý thuyết khoảng #%.|Con el bote, el retorno teórico es de cerca del #%.
+Tính cả hũ, tỉ lệ trả về lý thuyết từ #% đến #%.|Con el bote, el retorno teórico va del #% al #%.
+Tính cả hũ, tỉ lệ trả về lý thuyết ước tính khoảng #%.|Con el bote, el retorno teórico estimado es de cerca del #%.
+Tính cả hũ, tỉ lệ trả về lý thuyết ước tính từ #% đến #%.|Con el bote, el retorno teórico estimado va del #% al #%.
+Tỉ lệ trả về lý thuyết của trò này: khoảng #% (chưa tính hũ).|Retorno teórico de este juego: cerca del #% (sin contar el bote).
+Tỉ lệ trả về lý thuyết của trò này: khoảng #% mỗi bước (chưa tính hũ).|Retorno teórico de este juego: cerca del #% por paso (sin contar el bote).
 `);

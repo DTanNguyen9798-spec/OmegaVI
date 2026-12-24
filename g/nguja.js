@@ -2044,4 +2044,13 @@ Danh sách mã đang tạm ẩn trong thời gian bạn tự khóa đặt cượ
 Không tính được: các ván trả y như nhau.|計算できません：すべての回の払い戻しが同じです。
 Dưới # ván, hoặc tiền cược dồn vào quá ít ván, thì ghi chưa đủ ván.|# 回未満の場合、または賭けが少数の回に集中している場合は、回数不足と表示します。
 Dưới # người chơi, hoặc một người chiếm quá nửa số ván hay tiền cược, thì ghi chưa đủ người chơi.|# 人未満の場合、または1人が回数か賭け額の半分超を占める場合は、人数不足と表示します。
+Nổ hũ: mỗi ván chơi xong có cơ hội #/# nhận thêm # lần số chip đã đặt trong ván đó.|ジャックポット：終了した回ごとに #/# の確率で、その回に賭けたチップの # 倍を追加で獲得します。
+Nổ hũ: mỗi mẻ lưới chơi xong có cơ hội #/# nhận thêm # lần số chip đã đặt trong mẻ đó.|ジャックポット：終了した網ごとに #/# の確率で、その網で賭けたチップの # 倍を追加で獲得します。
+Máy rút ngẫu nhiên sau kết quả, như nhau cho mọi người.|結果のあとに無作為で抽選され、全員同じ条件です。
+Tính cả hũ, tỉ lệ trả về lý thuyết khoảng #%.|ジャックポット込みの理論還元率は約 #% です。
+Tính cả hũ, tỉ lệ trả về lý thuyết từ #% đến #%.|ジャックポット込みの理論還元率は #%～#% です。
+Tính cả hũ, tỉ lệ trả về lý thuyết ước tính khoảng #%.|ジャックポット込みの理論還元率は推定約 #% です。
+Tính cả hũ, tỉ lệ trả về lý thuyết ước tính từ #% đến #%.|ジャックポット込みの理論還元率は推定 #%～#% です。
+Tỉ lệ trả về lý thuyết của trò này: khoảng #% (chưa tính hũ).|このゲームの理論還元率:約 #%（ジャックポットを除く）。
+Tỉ lệ trả về lý thuyết của trò này: khoảng #% mỗi bước (chưa tính hũ).|このゲームの理論還元率:1ステップ約 #%（ジャックポットを除く）。
 `);
