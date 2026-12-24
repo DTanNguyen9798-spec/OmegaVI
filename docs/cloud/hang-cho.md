@@ -16,7 +16,7 @@ Cập nhật 24/12, 22:35 giờ VN (ca-2412-1415). Mỗi việc một nhóm file
 Đang làm trong ca này (phần dở nằm ở nhánh `claude/elegant-edison-4l7sor`):
 - 60 người dùng chung một mạng đăng nhập ĐÚNG cùng lúc thì 30 người bị báo "Đợi 15 phút" (cả LIVE, có từ trước). File: `server.js`.
 - Vá chỗ sót của `soi.js` (việc 6 bên dưới).
-- Soi giao diện 6 ngôn ngữ (de, fr, es, ar, hi, ja) ở cỡ điện thoại.
+- Soi nốt giao diện 5 ngôn ngữ còn lại (bn, zhcn, zhtw, pap, ko); trang `/toi` tính lại kết quả theo luật trò và có bản dịch.
 
 Còn lại:
 6. Vá chỗ sót của `soi.js` (đo 24/12 bằng `tai/do-soi.js`, xem `docs/chong-an-gian.md`; chỉ ghi nhận, không trừ chip). Năm chỗ, đã thử không báo nhầm trừ khi ghi chú: (a) bắn cá, mẻ đã xong thì lãi lỗ trong lịch sử phải bằng `b.back - b.bet`; (b) Cao Thấp chưa tính lại kết quả: lãi lỗ chỉ được là `-bet` hoặc `floor(pot) - bet`; (c) Bánh Xe, Baccarat, Rồng Hổ tính lại từ `last` và phần tử cuối của `hist`; (d) bắn cá, mẻ đang tiếp: chip bắn và thu thêm phải khớp số viên, số cá mới, chỉ áp khi đúng cùng một mẻ; (e) ngoại lệ `nho` miễn mọi dòng bắn cá, chỉ nên miễn mức dưới 10 chip (chưa thử).
