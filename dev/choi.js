@@ -2,7 +2,7 @@
 // Khach chua dang nhap khong co vi o may chu nen van choi nhu cu.
 (() => {
   // Cac tro may chu dang rut (test/choi.test.js doi chieu voi choi.js): g/bay.js dua vao de ghi luat
-  window.choiTro = ['taixiu', 'baucua', 'xocdia', 'longho', 'baccarat', 'sicbo', 'roulette', 'keno', 'poker', 'thabi', 'denlong', 'trungthu', 'caoboi', 'movang', 'rongbien', 'xuongkeo', 'ruong', 'baicao', 'vongquay', 'thantai', 'khongoc', 'vuontrai', 'caothe', 'xidach', 'caothap', 'hainhip', 'thuyen', 'khobau', 'pokerdoi', 'leothap', 'dieu'];
+  window.choiTro = ['taixiu', 'baucua', 'xocdia', 'longho', 'baccarat', 'sicbo', 'roulette', 'keno', 'poker', 'thabi', 'denlong', 'trungthu', 'caoboi', 'movang', 'rongbien', 'xuongkeo', 'ruong', 'baicao', 'vongquay', 'thantai', 'khongoc', 'vuontrai', 'caothe', 'xidach', 'caothap', 'hainhip', 'thuyen', 'khobau', 'pokerdoi', 'leothap', 'dieu', 'luoi', 'longcung', 'bangcuc', 'mientay', 'vucsau'];
   let dang = ''; // tro dang cho may chu: chan bam hai lan va doi cua giua chung
   const khoa = tro => { if (dang === tro) document.querySelectorAll('#body button').forEach(b => { b.disabled = true; }); };
   const cong = o => Object.values(o).reduce((a, b) => a + b, 0);
@@ -184,6 +184,88 @@
     if (r.bay && r.van === x.van) dvChinh(x, r.ms + (performance.now() - dvLuc) / 2);
     else if ($('dlg').open && $('dlg').classList.contains('g-dieu')) dvChot('xem');
   };
+
+  // ----- Ban ca: vien trung ca xep hang, gom loat gui len; may chu tru chip va rut con nao bi bat -----
+  // Vien dang bay hay dang cho gui CHUA tru o dau ca, chi giu cho (treo): dong trang, mat mang thi coi nhu chua ban, khong mat va khong nhan doi chip.
+  // Loat da gui ma mat cau tra loi: net.js gui lai cung ma, qua so lan thi nap lai vi tu may chu
+  const LOAT = 40, NHIP = 250, CHO_MAX = 60; // vien moi loat, ms giua hai loat, so vien cho nhieu nhat (day thi sung tam dung)
+  const goc = { luShoot, luHit, luRefund, luPhi, luHaul, luFire };
+  let treo = 0, bay = 0, cho = [], hen = 0, dangGui = false, phaoMo = false, dangPhi = false, lanPhao = null; // treo: tong chip giu cho; bay: phan cua vien dang bay
+  const nguoi = () => window.taiKhoan?.nguoi()?.id, meCu = () => { const L = luCur(); return !!L && !L.may; }; // meCu: me do trinh duyet giu tu truoc
+  const o = () => !!window.choiMayChu?.co() && !meCu();
+  const hienCa = () => ({ ti: luLoai().map(luChet), hu: hien(luVg).hu });
+  const xep = (x, ms = NHIP) => { cho.push({ tro: luVg, uid: nguoi(), ban: lu, ...x }); if (!ms) { clearTimeout(hen); hen = 0; } if (!dangGui && !hen) hen = setTimeout(guiHang, ms); };
+  const baoKv = (tro, kb) => document.dispatchEvent(new CustomEvent('devVan', { detail: { tro, kb } }));
+  async function guiHang() {
+    hen = 0; if (dangGui) return;
+    dangGui = true;
+    try {
+      while (cho.length) {
+        const x = cho[0];
+        if (x.lam) { cho.shift(); await x.lam(x); continue; }
+        let n = 1; while (n < LOAT && n < cho.length && !cho[n].lam && cho[n].ban === x.ban && cho[n].tro === x.tro && cho[n].uid === x.uid) n++;
+        await guiLoat(cho.splice(0, n));
+        if (cho.length < LOAT && cho.every(y => !y.lam && y.ban === x.ban)) break; // cho gom them roi moi gui
+      }
+    } catch (e) { console.error(e); } finally { dangGui = false; if (cho.length && !hen) hen = setTimeout(guiHang, NHIP); }
+  }
+  async function guiLoat(ds) {
+    const { tro, uid, ban, ti, hu } = ds[0]; let r;
+    try { r = await window.choiMayChu.dat(tro, { viec: 'ban', ti, hu, dan: ds.map(x => [x.muc, x.ca, x.phao]) }, uid); } finally { treo -= cong(ds.map(x => x.tra)); }
+    if (r.ok && r.kb) baoKv(tro, r.kb);
+    if (!lu || lu !== ban) return; // da roi ban: chip van dung, khong dien
+    if (!r.ok) { luNha(); luHud(); return luSay(r.thieu ? luThieu(ds[0].tra) : r.error); }
+    for (const [i, win] of r.kq.trung) {
+      const f = ds[i].con;
+      if (f && !f.dead && lu.fish.includes(f)) luCatch(f, { bet: ds[i].muc }, win); else if (f) luSoBay(luClamp(f.x, 40, lu.W - 40), luClamp(f.y, 40, lu.H - 40), win, 24); // con nay da bi vien khac bat hay vua boi khuat: van nhan du chip
+    }
+    luHud();
+  }
+  window.luChipMay = () => window.choiMayChu?.co() ? w.chip - treo : undefined;
+  luShoot = bet => { if (!o()) return goc.luShoot(bet); if (luChip() < bet) return false; treo += bet; bay += bet; return true; };
+  luRefund = (bet, n) => { if (!o()) return goc.luRefund(bet, n); treo -= bet; bay -= bet; };
+  luHit = (bet, f, r, con) => {
+    if (!o()) return goc.luHit(bet, f, r);
+    const tra = f.tra ?? bet; bay -= tra;
+    xep({ muc: bet, ca: f.id, phao: f.tra === undefined ? 0 : 1, tra, con, ...hienCa() });
+    return 0;
+  };
+  luFire = () => {
+    if (o() && cho.length >= CHO_MAX) return luSay('Đang chờ máy chủ, súng tạm dừng');
+    return goc.luFire();
+  };
+  luPhi = (phi, p, xong) => {
+    if (!o()) return goc.luPhi(phi);
+    if (dangPhi) return null;
+    if (luChip() < phi) return false;
+    dangPhi = true; treo += phi; lanPhao ??= crypto.randomUUID();
+    xep({ ...hienCa(), lam: async x => {
+      let r;
+      try { if (lu !== x.ban) return; r = await window.choiMayChu.dat(x.tro, { viec: 'phao', ti: x.ti, hu: x.hu, lan: lanPhao, phao: { gia: p.gia, bat: p.bat, phi } }, x.uid); } finally { dangPhi = false; treo -= phi; }
+      if (r.ok) { phaoMo = true; lanPhao = null; }
+      if (!lu || lu !== x.ban) return;
+      if (r.ok) xong(); else { luHud(); luSay(r.thieu ? 'Không đủ chip để đổi pháo.' : r.error); }
+    } }, 0);
+    return null;
+  };
+  luHaul = () => {
+    treo -= bay; bay = 0; // vien dang bay chua tru chip nen chi bo giu cho
+    if (!o()) return goc.luHaul();
+    const roi = !lu; if (roi) lanPhao = null;
+    if (!luCur() && !(roi && (phaoMo || dangPhi)) && !cho.some(x => x.tro === luVg && !x.lam) && !dangGui) return null;
+    xep({ lam: async x => {
+      if (!w.live[x.tro]?.may || w.live[x.tro].done) if (!roi) return;
+      const r = await window.choiMayChu.dat(x.tro, { viec: 'keo', ...(roi && { roi: 1 }) }, x.uid);
+      if (r.ok) { baoKv(x.tro, null); if (roi) phaoMo = false; }
+      if (!lu || lu !== x.ban) return;
+      luHud();
+      if (!r.ok) return luSay(r.error);
+      if (r.kq.thu !== undefined) { const L = w.live[x.tro]; luSay(luSummary(L)); celebrate(luLai(L), L.bet); }
+    } }, 0);
+    return null;
+  };
+  // Me do trinh duyet giu tu truoc (luc con la khach, ban cu): dong theo cach cu roi moi choi voi may chu
+  for (const id of Object.keys(LU_VUNG)) { const ve = PLAY[id]; PLAY[id] = (...a) => { if (window.choiMayChu?.co()) { luQuit(); luVg = id; if (meCu()) goc.luHaul(); } return ve(...a); }; }
 
   // Quay hinh: nut Quay va Tu quay deu goi slSpin / qySpin nen thay chinh hai ham do
   const quayHinh = (id, bet, k) => {

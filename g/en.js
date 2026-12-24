@@ -782,6 +782,10 @@ miễn phí|free
 phí #|fee #
 Đã về súng thường|Back to the standard gun
 Đang dùng pháo|Cannon on
+Đang chờ máy chủ, súng tạm dừng|Waiting for the server, the gun is paused
+Giá pháo vừa đổi. Bấm Đổi Pháo lại để xem giá mới.|The cannon price just changed. Tap Use Cannon again to see the new price.
+Mức đạn này không còn trong sảnh. Đóng trò rồi mở lại.|This bet is no longer in the hall. Close the game and open it again.
+Chưa đổi sang pháo.|You have not switched to the cannon.
 mỗi viên # chip|# chips per shot
 Đổi sang pháo?|Switch to the cannon?
 Phí # chip, không hoàn.|Fee: # chips, non-refundable.

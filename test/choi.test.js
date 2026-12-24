@@ -1,5 +1,5 @@
 const test = require('node:test'), assert = require('node:assert'), http = require('node:http'), fs = require('node:fs'), os = require('node:os'), path = require('node:path'), crypto = require('node:crypto');
-const { create } = require('../server.js'), { taoDev } = require('../dev.js'), { LUAT, hopLuat } = require('../choi.js');
+const { create } = require('../server.js'), { taoDev } = require('../dev.js'), { LUAT, hopLuat, CA_TRO, theoCa } = require('../choi.js');
 
 async function mo(t, tao = taoDev) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'omegavi-choi-')), app = tao({ dir, limits: { register: 1000 } });
@@ -472,7 +472,7 @@ test('lo 5: van sap san cua DEV chay o may chu', async t => {
 
 test('ban DEV: danh sach tro may chu o trinh duyet khop choi.js (g/bay.js dua vao de ghi luat)', () => {
   const s = fs.readFileSync(path.join(__dirname, '../dev/choi.js'), 'utf8').match(/window\.choiTro = (\[[^\]]*\])/)[1];
-  assert.deepEqual(JSON.parse(s.replace(/'/g, '"')).sort(), [...Object.keys(LUAT), ...Object.keys(require('../choi.js').NHIEU)].sort());
+  assert.deepEqual(JSON.parse(s.replace(/'/g, '"')).sort(), [...Object.keys(LUAT), ...Object.keys(require('../choi.js').NHIEU), ...CA_TRO].sort());
 });
 
 test('lo 6 dieu: diem dut khong lo khi con bay; may chu tinh theo gio cua no', async t => {
@@ -537,4 +537,165 @@ test('no hu: may chu rut theo muc quan tri, tach rieng khoi tien cua tro, chip k
   assert.ok(t2 >= 1, `${t2}`);
   assert.equal(a.w().chip, 100000 + app.q('SELECT SUM(tra - dat) s FROM choi_van').get().s);
   assert.equal(app.q('SELECT COUNT(*) n FROM choi_van WHERE hu > 0').get().n, trung + t2);
+});
+
+// ---- Ban ca: may chu tru gia tung vien trung ca, rut bat hay khong ----
+const cauHinh = app => JSON.parse(app.q('SELECT json FROM config').get().json), datCau = (app, o) => app.q('UPDATE config SET json = ?').run(JSON.stringify({ ...cauHinh(app), ...o }));
+const hienCa = (app, tro) => { const c = cauHinh(app); return JSON.parse(JSON.stringify(theoCa(tro, c, () => ({ ti: hopLuat('luLoai().map(luChet)'), hu: hopLuat(`(h => h ? { n: h.n, x: h.x } : null)(TILE.hu.${tro})`) })))); };
+const caDau = tro => theoCa(tro, {}, () => hopLuat('luLoai()').map(f => [f.id, f.m]));
+const lan = () => crypto.randomUUID();
+const banCa = async (app, a, tro, viec, them = {}, ngoai = {}) => { const r = await a.dat({ tro, cuoc: { viec, ...(viec !== 'keo' && hienCa(app, tro)), ...them }, ...ngoai }); if (r.status === 200 && !r.json.lap) a.ver = r.json.ver; return { st: r.status, ...r.json }; };
+const khongNghi = app => assert.equal(app.q('SELECT COUNT(*) n FROM nghi_van').get().n, 0, JSON.stringify(app.q('SELECT ma, nd FROM nghi_van').all()));
+
+test('ban ca: tru tung loat, tra dung he so, keo luoi ghi mot van; chip khop so sach; luu lai vi khong bi nghi', async t => {
+  const { app, goi, nguoi } = await mo(t), a = await nguoi('ca_1', 1e7);
+  for (const tro of CA_TRO) {
+    const ca = caDau(tro); let bet = 0, back = 0, vien = 0;
+    for (let i = 0; i < 6; i++) {
+      const dan = Array.from({ length: 1 + i * 7 }, (_, k) => [[100, 500, 1000, 5000][k % 4], ca[(k + i) % ca.length][0], 0]);
+      const r = await banCa(app, a, tro, 'ban', { dan }); assert.equal(r.st, 200, JSON.stringify(r));
+      assert.equal(r.dat, dan.reduce((x, v) => x + v[0], 0)); assert.equal(r.tra, r.kq.trung.reduce((x, v) => x + v[1], 0));
+      for (const [k, win] of r.kq.trung) assert.equal(win, dan[k][0] * ca.find(f => f[0] === dan[k][1])[1]);
+      bet += r.dat; back += r.tra; vien += dan.length; assert.deepEqual([r.kq.live.bet, r.kq.live.back, r.kq.live.shots, r.kq.live.air], [bet, back, vien, 0]);
+      await luu5(goi, a);
+    }
+    const chip = a.w().chip, r = await banCa(app, a, tro, 'keo'); assert.equal(r.kq.thu, back); assert.equal(r.kq.tong, bet); assert.equal(a.w().chip, chip);
+    const w = a.w(); assert.deepEqual(w.log[0], [tro, back - bet]); assert.deepEqual(w.so[tro], [bet, back, 1]); assert.equal(w.live[tro].done, true);
+    await luu5(goi, a);
+    assert.equal((await banCa(app, a, tro, 'keo')).kq.lai, 1, 'keo lan nua khong tinh'); assert.equal(a.w().played, CA_TRO.indexOf(tro) + 1);
+  }
+  assert.equal(a.w().chip, 1e7 + app.q('SELECT SUM(tra - dat) s FROM choi_van').get().s); khongNghi(app);
+  assert.equal(app.q('SELECT COUNT(*) n FROM choi_do').get().n, 0);
+});
+
+test('ban ca: gui lap khong tinh hai lan; loat sai, thieu chip, muc cu, muc hu cu thi khong mat chip', async t => {
+  const { app, goi, nguoi } = await mo(t), a = await nguoi('ca_2', 1000), ma = lan(), dan = [[100, 'com', 0], [500, 'rong', 0]];
+  const l = await Promise.all(Array.from({ length: 6 }, () => a.dat({ ma, tro: 'luoi', cuoc: { viec: 'ban', ...hienCa(app, 'luoi'), dan } })));
+  assert.ok(l.every(r => r.status === 200)); assert.equal(l.filter(r => !r.json.lap).length, 1); assert.equal(app.q('SELECT COUNT(*) n FROM choi_van').get().n, 1);
+  const r0 = l.find(r => !r.json.lap).json; a.ver = r0.ver; const chip = 400 + r0.tra; assert.equal(a.w().chip, chip);
+  for (const d of [undefined, null, [], {}, [[100, 'com']], [[100, 'koi', 0]], [[100, 'constructor', 0]], [[100, 'com', 2]], [[101, 'com', 0]], [[-100, 'com', 0]], [['100', 'com', 0]], Array(41).fill([100, 'com', 0]), [[100, 'com', 1]]]) assert.equal((await banCa(app, a, 'luoi', 'ban', { dan: d })).st, 400, JSON.stringify(d));
+  for (const viec of ['mo', 'constructor', undefined]) assert.equal((await banCa(app, a, 'luoi', viec, { dan })).st, 400);
+  assert.equal((await banCa(app, a, 'luoi', 'ban', { dan: Array(40).fill([5000, 'com', 0]) })).thieu, true);
+  assert.equal((await banCa(app, a, 'luoi', 'ban', { dan, ti: undefined })).st, 400); assert.equal((await banCa(app, a, 'luoi', 'ban', { dan, hu: { n: 10, x: 9 } })).st, 400);
+  const cu = hienCa(app, 'luoi'); datCau(app, { tile: { luoi: 90, 'ca:luoi:rong': 6000 } });
+  assert.equal((await banCa(app, a, 'luoi', 'ban', { dan, ...cu })).st, 400, 'ti le vua doi'); assert.equal(a.w().chip, chip);
+  datCau(app, { tile: {}, sanh: { luoi: { thuong: [200], lon: [2000] } } });
+  assert.equal((await banCa(app, a, 'luoi', 'ban', { dan: [[100, 'com', 0]] })).st, 400); const s = await banCa(app, a, 'luoi', 'ban', { dan: [[200, 'com', 0]] }); assert.equal(s.st, 200, JSON.stringify(s));
+  datCau(app, { off: ['luoi'] }); assert.equal((await banCa(app, a, 'luoi', 'ban', { dan: [[200, 'com', 0]] })).st, 403); assert.equal((await banCa(app, a, 'luoi', 'keo')).st, 200, 'tro tat van keo duoc me dang do');
+  assert.equal(a.w().chip, 1000 + app.q('SELECT SUM(tra - dat) s FROM choi_van').get().s);
+  assert.deepEqual(hopLuat('luSanhDs().flatMap(x => x.muc)').join(), '100,500,1000,5000', 'hop luat ve mac dinh');
+  // Me cu do trinh duyet giu: khong ghi de
+  app.q("UPDATE players SET w = json_set(w, '$.live.mientay', json(?)) WHERE id = ?").run(JSON.stringify({ done: false, bet: 500, back: 0, shots: 1, air: 0, airN: 0, got: {} }), a.id);
+  assert.equal((await banCa(app, a, 'mientay', 'ban', { dan: [[100, 'ech', 0]] })).st, 400); assert.equal(a.w().live.mientay.bet, 500);
+});
+
+test('ban ca: phao tru phi mot lan theo gia quan tri dat, vien phao tru gia x muc, thang theo muc dan', async t => {
+  const { app, goi, nguoi } = await mo(t), a = await nguoi('ca_3', 100000);
+  datCau(app, { phao: { luoi: { gia: 3, bat: 20, nhip: 2, phi: 700 } }, tile: { 'ca:luoi:com': 495000 } }); // 49,5% x 20: chac chan bat
+  const phao = { gia: 3, bat: 20, phi: 700 }, l1 = lan();
+  assert.equal((await banCa(app, a, 'luoi', 'phao', { lan: l1, phao: { ...phao, phi: 0 } })).st, 400); assert.equal((await banCa(app, a, 'luoi', 'phao', { phao })).st, 400); assert.equal(a.w().chip, 100000);
+  let r = await banCa(app, a, 'luoi', 'phao', { lan: l1, phao }); assert.equal(r.dat, 700); assert.equal(r.kq.live.phi, 700);
+  r = await banCa(app, a, 'luoi', 'phao', { lan: l1, phao }); assert.equal(r.dat, 0, 'bam lai cung ma lan doi: khong tru nua');
+  r = await banCa(app, a, 'luoi', 'ban', { dan: [[100, 'com', 1], [100, 'com', 1]] }); assert.equal(r.dat, 600); assert.equal(r.tra, 400); assert.equal(a.w().chip, 100000 - 700 - 600 + 400);
+  await luu5(goi, a);
+  r = await banCa(app, a, 'luoi', 'keo'); assert.equal(r.kq.tong, 1300); assert.deepEqual(a.w().log[0], ['luoi', -900]);
+  r = await banCa(app, a, 'luoi', 'ban', { dan: [[100, 'com', 1]] }); assert.equal(r.dat, 300, 'keo luoi xong van con phao');
+  await banCa(app, a, 'luoi', 'keo', { roi: 1 }); assert.equal((await banCa(app, a, 'luoi', 'ban', { dan: [[100, 'com', 1]] })).st, 400, 'roi ban thi het phao');
+  r = await banCa(app, a, 'luoi', 'phao', { lan: lan(), phao }); assert.equal(r.dat, 700); await luu5(goi, a); r = await banCa(app, a, 'luoi', 'keo'); assert.deepEqual(a.w().log[0], ['luoi', -700], 'chi co phi van ghi lich su');
+  khongNghi(app);
+});
+
+test('ban ca: may chu rut dung ti le tung loai', () => {
+  // Ti le chung va ti le rieng cua mot loai, dem bang so deu
+  for (const [cfg, id, m, mau, dung] of [[{}, 'com', 2, 2000, 955], [{ tile: { luoi: 90 } }, 'he', 3, 3000, 900], [{ tile: { luoi: 90, 'ca:luoi:he': 300000 } }, 'he', 3, 1e6, 300000]])
+    assert.equal(theoCa('luoi', cfg, () => { const roll = hopLuat('luRoll'); let n = 0; for (let i = 0; i < mau; i++) n += roll(m, k => { assert.equal(k, mau); return i; }, id, 1); return n; }), dung);
+});
+
+test('ban ca: kich ban DEV cho vien dau; ca me khong vao lich su', async t => {
+  const { app, goi, nguoi } = await mo(t), a = await nguoi('ca_4', 100000);
+  assert.equal((await goi('POST', 'dev/next', { tro: 'luoi', kb: 'batca' })).status, 200);
+  let r = await banCa(app, a, 'luoi', 'ban', { dan: [[100, 'rong', 0]] }); assert.equal(r.kb, 'batca'); assert.equal(r.tra, 15000); assert.equal(a.w().chip, 114900);
+  await luu5(goi, a);
+  await goi('POST', 'dev/next', { tro: 'luoi', kb: 'suyt' }); r = await banCa(app, a, 'luoi', 'ban', { dan: [[100, 'com', 0]] }); assert.equal(r.kb, 'suyt'); assert.equal(r.tra, 0);
+  r = await banCa(app, a, 'luoi', 'keo'); assert.equal(r.kb, 'suyt'); const w = a.w(); assert.equal(w.played, 0); assert.deepEqual(w.log, []); assert.equal(w.devBu, 14800);
+  await luu5(goi, a); khongNghi(app);
+  r = await banCa(app, a, 'luoi', 'ban', { dan: [[100, 'com', 0]] }); assert.equal(r.kb, null); assert.equal(r.kq.live.dev, undefined);
+});
+
+test('ban ca: no hu rut mot lan luc keo luoi, tinh tren ca me', async t => {
+  const { app, nguoi } = await mo(t), a = await nguoi('ca_5', 1e6), t0 = app.q('SELECT json FROM config').get().json;
+  datCau(app, { tile: { luoi: 85, 'hu:luoi': { n: 10, x: 1, bat: true } } }); let no = 0;
+  for (let i = 0; i < 80; i++) {
+    let r = await banCa(app, a, 'luoi', 'ban', { dan: [[100, 'rong', 0], [500, 'com', 0]] }); assert.equal(r.st, 200, JSON.stringify(r)); assert.ok(!r.hu);
+    r = await banCa(app, a, 'luoi', 'keo'); if (r.hu) { no++; assert.equal(r.hu, 600); } assert.equal(r.tra, 0);
+  }
+  assert.ok(no > 0 && no < 40, String(no)); assert.equal(a.w().chip, 1e6 + app.q('SELECT SUM(tra - dat) s FROM choi_van').get().s);
+});
+
+// Trinh duyet that (g/net.js, g/luoi.js, dev/choi.js) noi vao may chu that; mang.hong: ham quyet dinh mat yeu cau hay mat cau tra loi
+async function trinhDuyet(goi, a, mang) {
+  const L = require('../maychoi.js').nap(), ctx = L('globalThis'), doc = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8'), viec = [];
+  ctx.setTimeout = (fn, ms) => { const h = setTimeout(fn, Math.min(ms, 5)); h.unref?.(); return h; }; ctx.clearTimeout = clearTimeout;
+  ctx.CustomEvent = class { constructor(t, o) { Object.assign(this, { type: t }, o); } };
+  ctx.fetch = async (p, o = {}) => {
+    const b = o.body && JSON.parse(o.body), k = mang.hong?.(p, b); if (k === 'di') throw new Error('mat mang');
+    if (p.endsWith('/choi')) viec.push(b); if (p.endsWith('/save')) mang.luu = (mang.luu || 0) + 1;
+    const r = await goi(o.method || 'GET', p.replace(/^\/?api\//, ''), b, a.ck); if (k === 've') throw new Error('mat mang');
+    return { ok: r.status === 200, status: r.status, json: async () => r.json };
+  };
+  const nghe = {}; L('document').documentElement = { dataset: { api: '' } }; L('document').addEventListener = (k, f) => { nghe[k] = f; }; L('document').dispatchEvent = L('document').removeEventListener = () => {}; L('document').head = L('document').body;
+  L("var views = {}, leave = () => { const f = onLeave; onLeave = null; f && f(); }, lobby = () => {}, applyCfg = c => { CFG = c; }, rand = (a, b) => a + Math.random() * (b - a); window.onSave = undefined");
+  L(doc('g/net.js')); L(doc('dev/choi.js'));
+  // save() cua hop la rong; net.js chi can duoc goi khi luu
+  await nghe.DOMContentLoaded(); await new Promise(r => setTimeout(r, 60));
+  assert.ok(L('choiMayChu.co()')); L("var luThumb = () => '', luSize = () => {}; PLAY.luoi(); luRun(false); lu.loai = luLoai(); var con = id => ({ sp: lu.loai.find(f => f.id === id), x: 50, y: 50, dead: 0 }); lu.W = 800; lu.H = 500; lu.s = 1; var luCatch = (f, b, win) => { f.dead = 1; }; ");
+  const yen = async () => { for (let i = 0, k = -1; i < 400; i++) { await new Promise(r => setTimeout(r, 15)); if (viec.length === k && L('luChip() === w.chip')) return; k = viec.length; } assert.fail('con treo'); };
+  return { L, viec, yen };
+}
+
+test('ban ca o trinh duyet: gom loat, vien truot khong gui, chip hai ben khop; mat cau tra loi khong tinh hai lan', async t => {
+  const { app, goi, nguoi } = await mo(t), a = await nguoi('ca_6', 100000), mang = {}, { L, viec, yen } = await trinhDuyet(goi, a, mang);
+  L("for (let i = 0; i < 50; i++) { luShoot(100); if (i % 5 === 0) luRefund(100); else luHit(100, lu.loai[0], undefined, con('com')); }");
+  assert.equal(L('w.chip'), 100000, 'chua co tra loi thi chua tru'); assert.equal(L('luChip()'), 96000, 'nhung da giu cho 40 vien trung');
+  await yen(); assert.equal(viec.length, 1); assert.equal(viec[0].cuoc.dan.length, 40); assert.equal(L('w.chip'), a.w().chip); assert.equal(L('w.live.luoi.shots'), 40);
+  // Mat cau tra loi: gui lai cung ma
+  let n = 0; mang.hong = p => p.endsWith('/choi') && n++ < 2 ? 've' : null;
+  L("luShoot(500); luHit(500, lu.loai[0], undefined, con('com'))"); await yen(); mang.hong = null;
+  assert.equal(viec.length, 4); assert.equal(new Set(viec.slice(1).map(v => v.ma)).size, 1); assert.equal(a.w().live.luoi.shots, 41); assert.equal(L('w.chip'), a.w().chip);
+  // Mat han: nha giu cho, loat sau nap lai vi dung cua may chu
+  mang.hong = p => p.endsWith('/choi') ? 've' : null; L("luShoot(500); luHit(500, lu.loai[0], undefined, con('com'))"); await yen(); mang.hong = null; assert.equal(a.w().live.luoi.shots, 42);
+  L("luShoot(500); luHit(500, lu.loai[0], undefined, con('com'))"); await yen(); assert.equal(a.w().live.luoi.shots, 43); assert.equal(L('w.chip'), a.w().chip); assert.ok(L('!!lu'), 'khong dong tro');
+  mang.hong = p => p.endsWith('/choi') ? 'di' : null; const chip = a.w().chip; L("luShoot(500); luHit(500, lu.loai[0], undefined, con('com'))"); await yen(); mang.hong = null; assert.equal(a.w().chip, chip, 'khong toi may chu thi khong tru');
+  // Phao: tru phi xong moi doi; roi ban: gui not vien da trung, keo luoi, vien dang bay khong tru
+  L("luDoiPhao(); const p1 = luPhaoSo(); luPhi(p1.phi, p1, () => { lu.phao = p1; }); luPhi(p1.phi, p1, () => {})"); assert.equal(L('lu.phao'), null); await yen(); assert.ok(L('!!lu.phao')); assert.equal(a.w().live.luoi.phi, 5000);
+  L("luShoot(200); luHit(100, { ...lu.loai[0], tra: 200, bat: 2 }, undefined, con('com')); luShoot(100); luQuit()"); await yen();
+  const w = a.w(); assert.equal(w.live.luoi.done, true); assert.equal(w.live.luoi.shots, 44); assert.equal(w.played, 1); assert.equal(L('w.chip'), w.chip); assert.equal(L('JSON.stringify([w.log, w.so, w.live, w.played])'), JSON.stringify([w.log, w.so, w.live, w.played]));
+  assert.equal(w.chip, 100000 + app.q('SELECT SUM(tra - dat) s FROM choi_van').get().s); assert.equal(app.q('SELECT COUNT(*) n FROM choi_do').get().n, 0); khongNghi(app);
+});
+
+test('ban ca o trinh duyet: het chip giu cho thi khong ban duoc; me cu cua trinh duyet dong theo cach cu', async t => {
+  const { app, goi, nguoi } = await mo(t), a = await nguoi('ca_7', 1000);
+  app.q("UPDATE players SET w = json_set(w, '$.live.luoi', json(?)) WHERE id = ?").run(JSON.stringify({ done: false, bet: 500, back: 0, shots: 2, air: 300, airN: 1, got: {} }), a.id);
+  const { L } = await trinhDuyet(goi, a, {});
+  assert.equal(L('w.chip'), 1300); assert.equal(L('w.live.luoi.done'), true); assert.equal(L('w.log.length'), 1);
+  assert.equal(L('let k = 0; while (luShoot(500)) k++; k'), 2); assert.equal(L('luChip()'), 300); assert.equal(L('w.chip'), 1300);
+  L('luRefund(500); luRefund(500)'); assert.equal(L('luChip()'), 1300);
+});
+
+test('ban ca: doi hu hay gia phao giua me thi khong ban tiep theo muc cu, keo luoi van duoc', async t => {
+  const { app, nguoi } = await mo(t), a = await nguoi('lan_40', 100000);
+  const dan = [[100, 'com', 0]];
+  assert.equal((await banCa(app, a, 'luoi', 'ban', { dan })).st, 200);
+  datCau(app, { tile: { luoi: 90, 'hu:luoi': { bat: true, n: 100, x: 2 } } });
+  const chip = a.w().chip, r = await banCa(app, a, 'luoi', 'ban', { dan });
+  assert.equal(r.st, 400, JSON.stringify(r)); assert.equal(a.w().chip, chip);
+  assert.equal((await banCa(app, a, 'luoi', 'keo')).st, 200);
+  assert.equal((await banCa(app, a, 'luoi', 'ban', { dan })).st, 200);
+  datCau(app, { tile: {} }); await banCa(app, a, 'luoi', 'keo', { roi: 1 });
+  const phao = hopLuat('(({ gia, bat, phi }) => ({ gia, bat, phi }))(luPhaoSo())');
+  assert.equal((await banCa(app, a, 'luoi', 'phao', { lan: lan(), phao: JSON.parse(JSON.stringify(phao)) })).st, 200);
+  app.q("UPDATE choi_do SET g = json_set(g, '$.phao.bat', 3) WHERE pid = ?").run(a.id); // muc da mua khac muc dang ap
+  const truoc = a.w().chip;
+  assert.equal((await banCa(app, a, 'luoi', 'ban', { dan: [[100, 'com', 1]] })).st, 400); assert.equal(a.w().chip, truoc);
+  assert.equal((await banCa(app, a, 'luoi', 'ban', { dan })).st, 200, 'sung thuong van ban duoc');
 });

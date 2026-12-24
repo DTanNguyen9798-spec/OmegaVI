@@ -49,7 +49,7 @@ Nó **chỉ ghi nhận**, không trừ chip, không khóa ai. Người khai mộ
 
 ## Phương án: máy chủ rút kết quả và giữ chip
 
-Nền đã có trong `choi.js` và chạy ở DEV cho Tài Xỉu, Bầu Cua, Xóc Đĩa, Rồng Hổ, Baccarat, Sicbo, Bánh Xe, Keno, Poker, Thả Bi, Rương, Phố Đèn Lồng, Đêm Trung Thu, Thị Trấn Bụi Đỏ, Mỏ Vàng, Rồng Biển, Xưởng Kẹo: trình duyệt chỉ gửi cửa và mức đặt; máy chủ kiểm, rút, trừ và trả chip trong một giao dịch; mỗi ván có mã nên gửi lại không tính hai lần.
+Nền đã có trong `choi.js` và chạy ở DEV cho Tài Xỉu, Bầu Cua, Xóc Đĩa, Rồng Hổ, Baccarat, Sicbo, Bánh Xe, Keno, Poker, Thả Bi, Rương, Phố Đèn Lồng, Đêm Trung Thu, Thị Trấn Bụi Đỏ, Mỏ Vàng, Rồng Biển, Xưởng Kẹo: trình duyệt chỉ gửi cửa và mức đặt; máy chủ kiểm, rút, trừ và trả chip trong một giao dịch; mỗi ván có mã nên gửi lại không tính hai lần. Năm trò bắn cá: viên trúng cá gửi theo loạt (tối đa 40 viên, cách nhau ít nhất 250 ms), máy chủ trừ giá từng viên và rút bắt hay không; viên trượt hoặc chưa gửi thì chưa trừ.
 
 | Bước | Trò | Việc | Rủi ro |
 |---|---|---|---|
