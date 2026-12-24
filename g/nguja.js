@@ -784,6 +784,7 @@ phí #|料金 #
 Đang dùng pháo|大砲を使用中
 Đang chờ máy chủ, súng tạm dừng|サーバー応答待ち、射撃は一時停止中
 Giá pháo vừa đổi. Bấm Đổi Pháo lại để xem giá mới.|大砲の価格が変わりました。もう一度「大砲に切替」を押して新価格を確認してください。
+Mức của sảnh đã đổi, hãy chọn chip và đặt lại từ đầu|ホールのベット額が変わりました。チップを選んで最初から賭け直してください
 Mức đạn này không còn trong sảnh. Đóng trò rồi mở lại.|このベット額はホールにありません。ゲームを閉じて開き直してください。
 Chưa đổi sang pháo.|まだ大砲に切り替えていません。
 mỗi viên # chip|1発 #チップ
@@ -1737,5 +1738,31 @@ Bấm Quên mật khẩu ở sảnh.|ロビーで「パスワードを忘れた�
 Dùng mã khôi phục được cấp lúc tạo tài khoản, hoặc gửi yêu cầu để người quản lý duyệt.|アカウント作成時に発行された復旧コードを使うか、申請を送って管理者の承認を受けてください。
 Quên mật khẩu?|パスワードをお忘れですか？
 Có yêu cầu đặt lại mật khẩu tài khoản của bạn.|あなたのアカウントのパスワード再設定が申請されました。
+Chẵn #|丁 #
+Lẻ #|半 #
+# đỏ #|赤#つ #
+# trắng #|白#つ #
+# cột|# リール
+hệ số nhân #|倍率 #
+(làm tròn)|(端数処理)
+Lượt đầu|最初の回
+Tự quay|オートスピン
+Số lượt|回数
+Lỗ tối đa (chip)|損失上限(チップ)
+Không giới hạn|無制限
+Dừng khi vào vòng thưởng|ボーナスラウンドで停止
+Dừng khi thắng lớn (từ # lần mức đặt)|大当たりで停止(賭け金の # 倍以上)
+Bắt đầu tự quay|オートスピン開始
+Dừng tự quay: đã vào vòng thưởng.|オート停止:ボーナスラウンドに入りました。
+Tạm dừng tự quay: đang chờ lưu lên máy chủ.|オート一時停止:サーバーへの保存待ちです。
+Dừng tự quay: thắng lớn.|オート停止:大当たり。
+Dừng tự quay: chạm mức lỗ đã chọn.|オート停止:損失上限に達しました。
+Đàn cá xếp hình!|魚が隊列を組んだ!
+Số viên|発射数
+Dừng khi số dư còn|停止する残高
+Để # là không dừng theo số dư.|残高で停止しない場合は # のまま。
+Bắn|発射
+Số dư đã tới mức dừng, tự bắn đã tắt|残高が停止ラインに達したため、自動射撃をオフにしました
+: chọn số viên (mặc định #) và mức số dư để dừng, mỗi viên vẫn trừ chip như thường.|:発射数(初期値 #)と停止する残高を選びます。1発ごとに通常どおりチップがかかります。
 Xem ngay|今すぐ見る
 `);

@@ -1,7 +1,8 @@
 // Sao luu tu dong va canh bao ra ngoai. Chi dung thu muc tam va ham gui gia: khong gui gi ra mang
 const test = require('node:test'), assert = require('node:assert'), fs = require('node:fs'), os = require('node:os'), path = require('node:path');
 const { create, openDb } = require('../server.js'), { saoLuu, saoLuuPhu, kiemBanSao, denHan, lenLich } = require('../saoluu.js'), { taoGui } = require('../canhbao.js'), { cauHinh } = require('../cauhinh.js');
-const tam = t => { const d = fs.mkdtempSync(path.join(os.tmpdir(), 'sl-')); t.after(() => fs.rmSync(d, { recursive: true, force: true })); return d; };
+const rac = []; process.on('exit', () => rac.forEach(d => fs.rmSync(d, { recursive: true, force: true }))); // Windows khong xoa duoc tep dang mo: don sau khi moi kho da dong
+const tam = () => { const d = fs.mkdtempSync(path.join(os.tmpdir(), 'sl-')); rac.push(d); return d; };
 const mo = (t, dir) => { const s = openDb(dir); t.after(() => s.db.close()); return s; };
 const im = { log() {}, error() {} }, GIO = 36e5, T = Date.parse('2026-12-24T00:00:00Z');
 const ds = dir => fs.readdirSync(path.join(dir, 'sao-luu')).sort();

@@ -784,6 +784,7 @@ phí #|kosto #
 Đang dùng pháo|Kañon aktivo
 Đang chờ máy chủ, súng tạm dừng|Ta warda e server, arma ta na pousa
 Giá pháo vừa đổi. Bấm Đổi Pháo lại để xem giá mới.|E preis di kañon a kaba di kambia. Primi Usa kañon atrobe pa mira e preis nobo.
+Mức của sảnh đã đổi, hãy chọn chip và đặt lại từ đầu|E apuestanan di e sala a kambia. Skohe bo chipnan i apostá di nobo for di kuminsamentu
 Mức đạn này không còn trong sảnh. Đóng trò rồi mở lại.|E apuesta aki no ta den e sala mas. Sera e wega i habri'é atrobe.
 Chưa đổi sang pháo.|Bo no a kambia pa kañon ainda.
 mỗi viên # chip|# chip pa tiru
@@ -1735,6 +1736,32 @@ Không có quyền|No tin pèrmit
 Súng và đạn|Arma i munishon
 Bấm Quên mật khẩu ở sảnh.|Primi "Lubidá kontraseña" den e lobby.
 Dùng mã khôi phục được cấp lúc tạo tài khoản, hoặc gửi yêu cầu để người quản lý duyệt.|Usa e kódigo di rekuperashon ku bo a haña ora di krea e kuenta, òf manda un petishon pa un atministradó aprobá.
+Chẵn #|Par #
+Lẻ #|Impar #
+# đỏ #|# kòrá #
+# trắng #|# blanku #
+# cột|# rol
+hệ số nhân #|multiplikadó #
+(làm tròn)|(rondá)
+Lượt đầu|Promé ronda
+Tự quay|Bira outomátiko
+Số lượt|Kantidat di bira
+Lỗ tối đa (chip)|Pèrdida máksimo (chip)
+Không giới hạn|Sin límite
+Dừng khi vào vòng thưởng|Stòp na ronda di bònùs
+Dừng khi thắng lớn (từ # lần mức đặt)|Stòp ora gana grandi (# biaha e apuesta òf mas)
+Bắt đầu tự quay|Kuminsá bira outomátiko
+Dừng tự quay: đã vào vòng thưởng.|Bira outomátiko a stòp: ronda di bònùs.
+Tạm dừng tự quay: đang chờ lưu lên máy chủ.|Bira outomátiko na pousa: ta warda pa warda riba server.
+Dừng tự quay: thắng lớn.|Bira outomátiko a stòp: gananshi grandi.
+Dừng tự quay: chạm mức lỗ đã chọn.|Bira outomátiko a stòp: límite di pèrdida alkansá.
+Đàn cá xếp hình!|Piskánan ta forma figura!
+Số viên|Kantidat di tiru
+Dừng khi số dư còn|Stòp ora saldo ta
+Để # là không dừng theo số dư.|Laga # pa no stòp segun saldo.
+Bắn|Tira
+Số dư đã tới mức dừng, tự bắn đã tắt|Saldo a yega bo límite, tiramentu outomátiko ta pagá
+: chọn số viên (mặc định #) và mức số dư để dừng, mỗi viên vẫn trừ chip như thường.|: skohe kantidat di tiru (standard #) i saldo pa stòp; kada tiru ta kosta chip manera semper.
 Quên mật khẩu?|Bo a lubidá bo kontraseña?
 Có yêu cầu đặt lại mật khẩu tài khoản của bạn.|Tin un petishon pa reset e kontraseña di bo kuenta.
 Xem ngay|Wak awor

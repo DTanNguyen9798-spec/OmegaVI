@@ -784,6 +784,7 @@ phí #|kosten #
 Đang dùng pháo|Kanon actief
 Đang chờ máy chủ, súng tạm dừng|Wachten op de server, wapen gepauzeerd
 Giá pháo vừa đổi. Bấm Đổi Pháo lại để xem giá mới.|De kanonprijs is net veranderd. Tik opnieuw op Kanon gebruiken voor de nieuwe prijs.
+Mức của sảnh đã đổi, hãy chọn chip và đặt lại từ đầu|De inzetten van de hal zijn gewijzigd. Kies je chips en zet opnieuw in vanaf het begin
 Mức đạn này không còn trong sảnh. Đóng trò rồi mở lại.|Deze inzet is niet meer beschikbaar in de hal. Sluit het spel en open het opnieuw.
 Chưa đổi sang pháo.|Je bent nog niet overgestapt op het kanon.
 mỗi viên # chip|# chips per schot
@@ -1735,6 +1736,32 @@ Không có quyền|Niet toegestaan
 Súng và đạn|Wapens en munitie
 Bấm Quên mật khẩu ở sảnh.|Tik op "Wachtwoord vergeten" in de lobby.
 Dùng mã khôi phục được cấp lúc tạo tài khoản, hoặc gửi yêu cầu để người quản lý duyệt.|Gebruik de herstelcode die je kreeg bij het aanmaken van het account, of stuur een verzoek dat een beheerder goedkeurt.
+Chẵn #|Even #
+Lẻ #|Oneven #
+# đỏ #|# rood #
+# trắng #|# wit #
+# cột|# rollen
+hệ số nhân #|vermenigvuldiger #
+(làm tròn)|(afgerond)
+Lượt đầu|Eerste ronde
+Tự quay|Autodraaien
+Số lượt|Aantal draaien
+Lỗ tối đa (chip)|Max. verlies (chips)
+Không giới hạn|Geen limiet
+Dừng khi vào vòng thưởng|Stoppen bij een bonusronde
+Dừng khi thắng lớn (từ # lần mức đặt)|Stoppen bij grote winst (# keer de inzet of meer)
+Bắt đầu tự quay|Autodraaien starten
+Dừng tự quay: đã vào vòng thưởng.|Autodraaien gestopt: bonusronde.
+Tạm dừng tự quay: đang chờ lưu lên máy chủ.|Autodraaien gepauzeerd: wachten op opslaan op de server.
+Dừng tự quay: thắng lớn.|Autodraaien gestopt: grote winst.
+Dừng tự quay: chạm mức lỗ đã chọn.|Autodraaien gestopt: verlieslimiet bereikt.
+Đàn cá xếp hình!|Visformatie!
+Số viên|Aantal schoten
+Dừng khi số dư còn|Stoppen als het saldo is
+Để # là không dừng theo số dư.|Laat # staan om niet op saldo te stoppen.
+Bắn|Vuren
+Số dư đã tới mức dừng, tự bắn đã tắt|Saldo heeft je stopgrens bereikt, automatisch schieten is uit
+: chọn số viên (mặc định #) và mức số dư để dừng, mỗi viên vẫn trừ chip như thường.|: kies het aantal schoten (standaard #) en het stopsaldo; elk schot kost nog steeds chips.
 Quên mật khẩu?|Wachtwoord vergeten?
 Có yêu cầu đặt lại mật khẩu tài khoản của bạn.|Er is een verzoek om het wachtwoord van je account opnieuw in te stellen.
 Xem ngay|Nu bekijken
