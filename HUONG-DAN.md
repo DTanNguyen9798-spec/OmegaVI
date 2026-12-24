@@ -179,10 +179,10 @@ Node không nằm ở `/usr/bin/node` (gõ `command -v node` để xem) thì s�
 
 - Xem đang chạy không: `systemctl status omegavi`. Xem chữ máy chủ in ra: `journalctl -u omegavi -n 50`.
 - Lệnh tay (tạo quản trị, sao lưu) chạy bằng đúng tài khoản đó: `cd /srv/omegavi/live && sudo -u omegavi env OMEGAVI_DATA=/srv/omegavi/data node server.js --tao-admin <tên>`.
-- Cập nhật: chép gói mới, chạy lại hai lệnh `chown`, `chmod`, rồi `sudo systemctl restart omegavi`. Ai đang mở trang thì thấy báo **Có bản mới, tải lại trang** trong khoảng một phút, chỉ khi không có ván dở.
+- Cập nhật: `sudo systemctl stop omegavi`, chép gói mới, chạy lại hai lệnh `chown`, `chmod`, rồi `sudo systemctl start omegavi`. Tắt trước khi chép để không ai nhận trang nửa cũ nửa mới. Ai đang mở trang thì thấy báo **Có bản mới, tải lại trang** trong khoảng một phút, chỉ khi không có ván dở.
 
 ### Kiểm sức khỏe
-`https://ten-mien-cua-ban.com/api/suckhoe` đọc thử cơ sở dữ liệu: ổn thì trả mã 200 và `{"trangThai":"on"}`, hỏng thì mã 503 và `{"trangThai":"hong"}`. Khai địa chỉ này cho dịch vụ gọi thử trang (loại miễn phí là đủ), mỗi phút một lần, báo khi khác 200. Mỗi mạng gọi được 30 lần mỗi phút.
+`https://ten-mien-cua-ban.com/api/suckhoe` đọc thử cơ sở dữ liệu: ổn thì trả mã 200 và `{"trangThai":"on"}`, hỏng thì mã 503 và `{"trangThai":"hong"}`. Khai địa chỉ này cho dịch vụ gọi thử trang (loại miễn phí là đủ), mỗi phút một lần, chọn kiểu gọi GET (HEAD sẽ nhận 404), báo khi khác 200. Mỗi mạng gọi được 30 lần mỗi phút.
 
 Đổi máy chủ: dừng máy cũ, chép thư mục dữ liệu và `may-chu.env` sang máy mới, trỏ tên miền về IP mới. Danh sách kiểm và chi phí: `docs/phong-thu.md`.
 

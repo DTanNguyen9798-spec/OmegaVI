@@ -22,17 +22,36 @@ const VE = {
   caothe: (cu, v) => cu && v.mo === true ? { ...cu, mo: true } : cu,
   pokerdoi: (cu, v) => cu && !cu.done && Array.isArray(v.giu) && v.giu.length === 5 ? { ...cu, giu: v.giu.map(x => x ? 1 : 0) } : cu,
 };
+// Me ca do (g/luoi.js): ban la tru vi ngay, trung la cong vi ngay, nen chi vien con bay (air, nam trong bet) la chua xong.
+// So do trinh duyet gui: air sai (am, le, lon hon phan dan da tra) thi khong hoan; bet hay back sai thi bo ca me, khong hoan, khong vao thong ke
+const nat = v => Number.isSafeInteger(v) && v >= 0;
+function caDo({ bet = 0, back = 0, air = 0, phi = 0 }) {
+  if (!nat(bet) || !nat(back)) return { hoan: 0, dat: 0, tra: 0 };
+  const hoan = nat(air) && air <= bet - (nat(phi) ? phi : 0) ? air : 0;
+  return { hoan, dat: bet - hoan, tra: back };
+}
 const TIEN = ['chip', 'free', 'paid', 'locked', 'spins', 'spun', 'doi', 'played', 'devCong', 'devBu'];
 
 function gan({ store, Err, player, admin, getPlayer, mine, putW, chot, ghiNghi, day, phat }) {
   const { q, tx } = store, bad = (m = 'Dữ liệu không hợp lệ') => { throw new Err(400, m); };
-  // Van do cu do trinh duyet giu (tu truoc khi khoa): khong ai choi not duoc nua nen tra lai chip dang dat, mot lan luc mo may chu
+  // Van do cu do trinh duyet giu (tu truoc khi khoa): khong ai choi not duoc nua nen dong lai, mot lan luc mo may chu. Tro thuong tra lai chip dang dat;
+  // me ca chi hoan vien con bay, phan da ban ghi vao so dat/tra nhu luc keo luoi. Dong ca khi khong hoan duoc: de lai thi van ket mai, lan mo nao cung vuong
   tx(() => {
     for (const p of q("SELECT * FROM players WHERE w LIKE '%\"live\":{\"%'").all()) {
       const cu = JSON.parse(p.w), do_ = Object.entries(cu.live || {}).filter(([, g]) => isObj(g) && !g.done && !g.may); if (!do_.length) continue;
-      const w = structuredClone(cu); for (const [tro] of do_) delete w.live[tro];
-      const n = Math.max(0, dangGiu(cu.live) - dangGiu(w.live)); w.chip += n; if (!Number.isSafeInteger(w.chip)) continue;
-      store.lyDo(p.id, 'chip', n, 'hoanvan'); chot(p, cu, w); putW(p, w);
+      const w = structuredClone(cu); let hoan = 0;
+      for (const [tro, g] of do_) {
+        delete w.live[tro];
+        const me = 'airN' in g && !Array.isArray(g.bets) ? caDo(g) : null, n = me ? me.hoan : Math.max(0, dangGiu({ [tro]: g }));
+        if (me && (me.dat || me.tra)) {
+          const so = w.so?.[tro] || [0, 0, 0]; w.so = { ...w.so, [tro]: [so[0] + me.dat, so[1] + me.tra, so[2] + 1] };
+          w.played = (w.played || 0) + 1; w.log = [[tro, me.tra - me.dat], ...(Array.isArray(w.log) ? w.log : [])].slice(0, 20);
+        }
+        // Chi so bia moi lon toi muc nay: khong cong (vi vuot so an toan thi so sai), de lai dau vet cho quan tri. Phan nay hien thanh "lech" o so du
+        if (n && !Number.isSafeInteger(w.chip + n)) { ghiNghi(store, p.id, [{ ma: 'van_ket', nd: `Ván dở ${tro.slice(0, 40)} ghi ${n} chip, cộng vào thì ví quá lớn: đã đóng ván, không hoàn`, chip: n }]); continue; }
+        w.chip += n; hoan += n;
+      }
+      store.lyDo(p.id, 'chip', hoan, 'hoanvan'); chot(p, cu, w); putW(p, w);
     }
   });
   const doiVi = (c, sua) => { const cu = mine(c), w = structuredClone(cu), ra = sua(w, cu); chot(c.player, cu, w); return { ver: putW(c.player, w), ...ra, vi: Object.fromEntries(['chip', 'free', 'paid', 'spun', 'spins', 'doi'].map(k => [k, w[k]])) }; };

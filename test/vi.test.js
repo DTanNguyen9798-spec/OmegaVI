@@ -136,6 +136,60 @@ test('mở lại dữ liệu DEV cũ: ví vào sổ bằng số dư đầu, ván
   const r = spawnSync(process.execPath, [path.join(ROOT, 'dev.js'), 'doichieu'], { encoding: 'utf8', env: { ...process.env, DEV_DATA: cu } }); assert.match(r.stdout, /tổng sổ khớp ví/);
 });
 
+// Me ca do trinh duyet giu (g/luoi.js: ban la tru ngay, trung la cong ngay): luc mo may chi vien con bay duoc hoan
+const caDo = x => ({ done: false, bet: 0, back: 0, shots: 0, air: 0, airN: 0, got: {}, ...x });
+async function moVanDo(t, chip, live, sua = {}) {
+  let m = await mo(t); const p = await m.nguoi('nguoi_ca', 10000); await m.tat();
+  const { dangGiu } = require('../quantri.js'), db = new DatabaseSync(path.join(m.dir, 'omegavi.db')), cho = dangGiu(live);
+  for (const x of ['so_cai_moi', 'so_cai_doi', 'so_cai_xoa']) db.exec(`DROP TRIGGER ${x}`); db.exec('DROP TABLE so_cai; DROP TABLE so_cai_cho'); // ban truoc khi khoa vi
+  db.prepare('UPDATE players SET w = ? WHERE id = ?').run(JSON.stringify({ ...JSON.parse(db.prepare('SELECT w FROM players WHERE id = ?').get(p.id).w), chip, live, ...sua }), p.id);
+  db.prepare('UPDATE so_du SET cho = ?, so_chip = ? WHERE pid = ?').run(cho, chip + cho, p.id); db.close(); // so_du can luc trinh duyet con giu van
+  const moLai = async () => { await m.tat(); m = await mo(t, { dir: m.dir }); };
+  await moLai();
+  return { id: p.id, moLai, vi: () => m.vi(p.id), so: () => lyDo(m.app, p.id).filter(x => x[1] === 'chip').map(x => [x[0], x[2]]),
+    tro: () => m.app.q('SELECT tro, dat, tra, van FROM tro_nguoi WHERE pid = ? ORDER BY tro').all(p.id).map(x => Object.values(x)), nghi: () => m.app.q("SELECT nd, chip FROM nghi_van WHERE pid = ? AND ma = 'van_ket'").all(p.id),
+    lech: () => { khop(m.app); const s = m.app.q('SELECT chip, cho, live, so_chip FROM so_du WHERE pid = ?').get(p.id); return [s.chip + s.cho + s.live - s.so_chip, s.cho]; } };
+}
+test('mở máy: mẻ cá dở chỉ hoàn đạn còn bay, phần đã bắn vào thống kê đặt, trả; sổ cân, mở lần hai không đổi', async t => {
+  // [ten, vi, me, hoan, thong ke]: vi la so chip SAU khi da tru va cong tung vien
+  for (const [ten, chip, me, hoan, dat, tra] of [
+    ['thua', 7000, { bet: 3000, shots: 30 }, 0, 3000, 0],
+    ['thắng', 14000, { bet: 1000, back: 5000, shots: 10, got: { buom: 10 } }, 0, 1000, 5000],
+    ['có đạn bay', 8200, { bet: 2000, back: 200, shots: 20, air: 300, airN: 3, got: { com: 1 } }, 300, 1700, 200],
+    ['có phí pháo', 4600, { bet: 5400, shots: 2, air: 200, airN: 1, phi: 5000 }, 200, 5200, 0],
+    ['chỉ có phí pháo', 5000, { bet: 5000, phi: 5000 }, 0, 5000, 0],
+    ['mọi viên còn bay', 9800, { bet: 200, shots: 2, air: 200, airN: 2 }, 200, 0, 0],
+  ]) await t.test(ten, async t => {
+    const k = await moVanDo(t, chip, { luoi: caDo(me) }), xem = () => {
+      const w = k.vi(); assert.equal(w.chip, chip + hoan); assert.equal(w.live.luoi, undefined);
+      assert.deepEqual(k.so(), [['dau', chip], ...(hoan ? [['hoanvan', hoan]] : [])]); assert.deepEqual(k.tro(), dat || tra ? [['luoi', dat, tra, 1]] : []);
+      assert.deepEqual([w.so?.luoi, w.played, w.log], dat || tra ? [[dat, tra, 1], 1, [['luoi', tra - dat]]] : [undefined, 0, []]); assert.deepEqual(k.lech(), [0, 0]);
+    };
+    xem(); await k.moLai(); xem();
+  });
+});
+test('mở máy: số đạn bay bịa (âm, lẻ, chữ, lớn hơn phần đạn) thì không hoàn, cả mẻ tính là đã bắn', async t => {
+  for (const air of [-500, 0.5, 1001, 9e15, 1e300, '300', null, [300], { n: 1 }]) await t.test(JSON.stringify(air), async t => {
+    const k = await moVanDo(t, 9000, { luoi: caDo({ bet: 1000, shots: 10, air, airN: 1 }) });
+    assert.equal(k.vi().chip, 9000); assert.deepEqual(k.tro(), [['luoi', 1000, 0, 1]]); assert.deepEqual(k.lech(), [0, 0]);
+  });
+  await t.test('phí pháo không phải đạn bay', async t => { const k = await moVanDo(t, 4000, { luoi: caDo({ bet: 6000, phi: 5000, shots: 1, air: 6000, airN: 1 }) }); assert.equal(k.vi().chip, 4000); assert.deepEqual(k.lech(), [0, 0]); });
+  for (const [ten, me] of [['đặt âm', { bet: -1000, air: -1000 }], ['đặt lẻ', { bet: 10.5, air: 10.5 }], ['thu âm', { bet: 1000, back: -5000, air: 1000 }]]) await t.test(ten, async t => {
+    const k = await moVanDo(t, 9000, { luoi: caDo({ shots: 1, airN: 1, ...me }) }); assert.equal(k.vi().chip, 9000); assert.deepEqual(k.vi().live, {}); assert.deepEqual(k.tro(), []);
+  });
+});
+test('mở máy: nhiều ván dở lẫn trò thường, mẻ thắng không ăn vào phần hoàn của trò khác, ván máy chủ giữ thì để yên', async t => {
+  const may = { may: 1, bet: 400, done: false }, k = await moVanDo(t, 9000, { luoi: caDo({ bet: 1000, back: 6000, shots: 10, air: 100, airN: 1, got: { map: 1 } }), vucsau: caDo({ bet: 700, shots: 7, air: 0 }), xidach: { bet: 200, me: [], b: [], d: [] }, sicbo: { bets: [{ n: 100 }, { n: 50 }] }, taixiu: { done: true }, leothap: may });
+  const xem = () => { const w = k.vi(); assert.equal(w.chip, 9000 + 100 + 200 + 150); assert.deepEqual(w.live, { taixiu: { done: true }, leothap: may }); assert.deepEqual(k.so(), [['dau', 9000], ['hoanvan', 450]]);
+    assert.deepEqual(k.tro(), [['luoi', 900, 6000, 1], ['vucsau', 700, 0, 1]]); assert.equal(w.played, 2); assert.deepEqual(k.lech(), [0, 400]); };
+  xem(); await k.moLai(); xem();
+});
+test('mở máy: ván dở có số quá lớn thì đóng ván, không cộng, báo quản trị; ván khác vẫn hoàn, không kẹt mãi', async t => {
+  const to = Number.MAX_SAFE_INTEGER, k = await moVanDo(t, 5000, { xidach: { bet: to }, leothap: { bet: 300 } });
+  const xem = () => { assert.equal(k.vi().chip, 5300); assert.deepEqual(k.vi().live, {}); assert.deepEqual(k.so(), [['dau', 5000], ['hoanvan', 300]]); const n = k.nghi(); assert.equal(n.length, 1); assert.match(n[0].nd, /xidach/); assert.equal(n[0].chip, to); };
+  xem(); await k.moLai(); xem();
+});
+
 test('Bầu Cua, Xóc Đĩa: nặn bát và lịch sử lưu được khi ví khóa; giá trị lạ, ván dở và chip thì không', async t => {
   const { hopLuat } = require('../choi.js'), m = await mo(t), p = await m.nguoi('nguoi_nan', 1000), chip = p.vi().chip;
   for (const k of ['bau', 'cua', 'tom', 'ca', 'ga', 'nai']) assert.ok(hopLuat('Object.keys(BC)').includes(k)); assert.equal(hopLuat('Object.keys(BC).length'), 6);

@@ -100,8 +100,14 @@ function gan({ store, Err, player, admin, getPlayer, reason, cfg, them, qt, bao,
   const vi = n => n.toLocaleString('vi-VN'), DV = { chip: 'chip', point: 'điểm', spin: 'lượt quay' }, lenhKm = mota => ({ dem: (c, r) => r.them, lenh: { so: (c, r) => r.them, nhan: () => 'sk', mota, xin: c => { const x = c.body.bo; if (x?.id != null) x.cu ??= dauBo(dongBo(x.id)); } } }); // 'sk': cong chung mot muc voi moi su kien
   // Moi lan mo may: bo dang bat ma phan con co the phat chua tung duoc tinh (bo co tu truoc cot tinh) toi muc can nguoi thu hai thi tam tat. Bat lai phai qua duyet.
   // Xet ca tong: nhieu bo nho cong lai vuot muc thi tat tu bo lon nhat cho toi khi duoi muc. Bo het han khong phat duoc nua nen khong tinh; keo dai han thi luc sua se tinh
+  // Luot chua ai tinh, va con phat duoc that: ma qua han khong dung duoc nua (han khong sua duoc), ma bi khoa van dem vi mo lai duoc
+  const conLuot = b => {
+    const dung = q('SELECT COUNT(*) n FROM km_dung WHERE bo = ?').get(b.id).n, chua = sucChua(b);
+    const qua = q("SELECT TOTAL(MAX(0, m.luot - (SELECT COUNT(*) FROM km_dung d WHERE d.ma = m.ma))) n FROM km_ma m WHERE m.bo = ? AND m.han != '' AND m.han < ?").get(b.id, ngayCua(Date.now())).n;
+    return Math.max(0, Math.min(chua - Math.max(b.tinh, dung), chua - qua - dung));
+  };
   store.tx(() => {
-    const cu = q("SELECT * FROM km_bo WHERE bat = 1 AND (den = '' OR den >= ?)").all(ngayCua(Date.now())).map(b => ({ b, n: Math.max(0, sucChua(b) - Math.max(b.tinh, q('SELECT COUNT(*) n FROM km_dung WHERE bo = ?').get(b.id).n)) * giaLuot(b) })).sort((x, y) => y.n - x.n);
+    const cu = q("SELECT * FROM km_bo WHERE bat = 1 AND (den = '' OR den >= ?)").all(ngayCua(Date.now())).map(b => ({ b, n: conLuot(b) * giaLuot(b) })).sort((x, y) => y.n - x.n);
     let tong = cu.reduce((s, x) => s + x.n, 0);
     for (const { b, n } of cu) {
       if (tong < canDuyet) break;
