@@ -17,7 +17,7 @@ const hoatDong = p => !p ? 'sukien' : p.id.startsWith('km-') ? 'khuyenmai' : p.i
 const TOI_DA = 1e6, TRAN_MAX = 1e12;
 // Nguon la phep doi hay chuyen: chi phan chenh moi la phat hay thu, khong dem hai lan khi doi diem sang chip
 const DOI = new Set(['doidiem', 'doithuong', 'chuyen', 'dautu']);
-const NHOM = { dau: 'mang', dev: 'dev', lech: 'lech', khong_ro: 'lech', epbai: 'ep', cuahang: 'mua', napgia: 'mua', rutgia: 'mua' }; // cuahang, napgia, rutgia: chip mua, nap, rut mo phong, khong phai phat mien phi. // khong tinh la phat mien phi: so mang vao, cong cu Dev, lech da xac nhan, van thu bi ep
+const NHOM = { dau: 'mang', dev: 'dev', lech: 'lech', khong_ro: 'lech', epbai: 'ep', cuahang: 'mua', napgia: 'mua', rutgia: 'mua' }; // cuahang, napgia, rutgia: chip mua, nap, rut mo phong, cung khong tinh la phat mien phi, nhu so mang vao, cong cu Dev, lech da xac nhan, van thu bi ep
 const SK_DV = { chip: 'chip', point: 'diem', spin: 'luot' };
 
 // Mo phong tran tren cac lan phat da co: ds [{day, pid, n}] (chip quy doi). Tra ve tong duoc phat
@@ -148,6 +148,8 @@ function gan({ store, Err, admin, qt, cfg, reason }) {
     const gop = dong => {
       const m = new Map();
       for (const x of dong) { const k = x.nguon + '|' + x.loai; let o = m.get(k); if (!o) m.set(k, o = { nguon: x.nguon, loai: x.loai, chip: 0, diem: 0, raChip: 0, raDiem: 0 }); if (x.dv === 'chip') { o.chip += x.vao; o.raChip += x.ra; } else { o.diem += x.vao; o.raDiem += x.ra; } }
+      // Lenh rut huy hay bi tu choi co ca dong ra lan dong vao trong so cai (chi them): chi hien phan chenh, khong thi tuong la chip phat
+      for (const o of m.values()) if (o.nguon === 'rutgia') { const n = o.chip - o.raChip; o.chip = Math.max(0, n); o.raChip = Math.max(0, -n); }
       return [...m.values()].map(o => {
         const vao = o.chip + quyChip('diem', o.diem), ra = o.raChip + quyChip('diem', o.raDiem), loaiNguon = DOI.has(o.nguon) ? 'doi' : NHOM[o.nguon] ?? 'phat';
         return { ...o, nhom: loaiNguon, phat: loaiNguon === 'phat' ? vao : loaiNguon === 'doi' ? Math.max(0, vao - ra) : 0, thu: loaiNguon === 'phat' ? ra : loaiNguon === 'doi' ? Math.max(0, ra - vao) : 0, mang: loaiNguon === 'phat' || loaiNguon === 'doi' ? 0 : vao - ra };
@@ -156,7 +158,7 @@ function gan({ store, Err, admin, qt, cfg, reason }) {
     // Nguoi nhan khac nhau va so lan theo khoa
     const nguoiNhan = (ds, khoa) => { const m = new Map(); for (const x of ds) { const k = khoa(x); if (k === null) continue; let o = m.get(k); if (!o) m.set(k, o = { ai: new Set(), lan: 0, chip: 0, diem: 0, luot: 0, quy: 0 }); o.ai.add(x.pid); o.lan++; const dv = x.dv ?? SK_DV[x.reward], n = x.vao ?? x.amount; o[dv] += n; o.quy += quyChip(dv, n); } return m; };
     const nhan = nguoiNhan(so.nguoi.filter(x => x.vao), x => x.nguon + '|' + x.loai);
-    const nguon = gop(so.ngay).map(x => { const n = nhan.get(x.nguon + '|' + x.loai)?.ai.size || 0; return { ...x, ten: NGUON[x.nguon] ?? (x.nguon === 'khong_ro' ? 'Đổi ví không rõ nguồn' : x.nguon), nguoi: n, tb: n ? Math.round((x.chip + quyChip('diem', x.diem)) / n) : null }; }).sort((a, b) => b.phat - a.phat);
+    const nguon = gop(so.ngay).map(x => { const n = x.nguon === 'rutgia' ? 0 : nhan.get(x.nguon + '|' + x.loai)?.ai.size || 0; return { ...x, ten: NGUON[x.nguon] ?? (x.nguon === 'khong_ro' ? 'Đổi ví không rõ nguồn' : x.nguon), nguoi: n, tb: n ? Math.round((x.chip + quyChip('diem', x.diem)) / n) : null }; }).sort((a, b) => b.phat - a.phat);
     const hang = m => [...m].map(([k, o]) => ({ k, chip: o.chip, diem: o.diem, luot: o.luot, quy: o.quy, lan: o.lan, nguoi: o.ai.size, tb: Math.round(o.quy / o.ai.size) })).sort((a, b) => b.quy - a.quy);
     const theoLoai = (l, khoa) => nguoiNhan(l, x => x.loai === null ? null : `${khoa(x)}|${x.loai}`);
     const khac = so.nguoi.filter(x => x.vao && ['diemdanh', 'vongquay', 'gioithieu', 'khuyenmai'].includes(x.nguon));

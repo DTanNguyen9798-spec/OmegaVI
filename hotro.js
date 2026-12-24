@@ -36,8 +36,8 @@ const MAU = [
 // 20 phieu mau de tap xu ly (ke hoach muc 5.10): [loai, so phieu]
 const PHIEU_MAU = [['muaHang', 3], ['hoanTien', 3], ['khieuNai', 4], ['duoi18', 2], ['kiemSoat', 2], ['duLieu', 2], ['khac', 2], ['biChiem', 1], ['taiKhoan', 1]];
 
-// Duong co cham dat ten vai: Ho tro va Quan ly doc, tra loi phieu; con lai (sua phieu, mau, bao cao, phieu mau) chi Chu. Khong duong nao cong chip hay hoan tien
-const VAI_HT = ['hotro', 'quanly'], nhanVien = q => q("SELECT name FROM admins WHERE vai IN ('chu', 'hotro', 'quanly') ORDER BY name").all().map(a => a.name); // nguoi mo duoc trang ho tro
+// Quyen tung duong khai o phongthu.js (QUYEN)
+const nhanVien = q => q("SELECT name FROM admins WHERE vai IN ('chu', 'hotro', 'quanly') ORDER BY name").all().map(a => a.name); // nguoi mo duoc trang ho tro
 
 function gan({ store, Err, player, pub, admin, lim, coSoThe, vip = () => null }) { // vip(pid): hang VIP gia lap (naprut.js): phieu thuong len muc cao, giao san nhan vien phu trach
   const { db, q, audit } = store, loi = (s, m) => { throw new Err(s, m); };
@@ -80,7 +80,6 @@ function gan({ store, Err, player, pub, admin, lim, coSoThe, vip = () => null })
   const congKhai = p => ({ id: p.id, loai: LOAI[p.loai][0], tt: p.tt, ttTen: TT[p.tt], tieude: p.tieude, luc: p.luc, han1: p.tra1 ? null : p.han1, sao: p.sao, traLoiDuoc: moLaiDuoc(p),
     tin: q("SELECT at, vai, nd FROM ht_tin WHERE phieu = ? AND vai <> 'noibo' ORDER BY id").all(p.id) }); // khong gui ghi chu noi bo, ten nhan vien
 
-  const traLoi = fn => ({ ...admin(fn), vai: VAI_HT });
   const routes = {
     'GET /api/ht/faq': pub(0, () => ({ faq: FAQ, loai: Object.entries(LOAI).map(([id, [ten]]) => [id, ten]) })),
     'GET /api/ht/toi': player(0, c => { donDep(); return { ds: q('SELECT * FROM ht_phieu WHERE pid = ? ORDER BY id DESC LIMIT 30').all(c.player.id).map(congKhai) }; }),
@@ -114,7 +113,7 @@ function gan({ store, Err, player, pub, admin, lim, coSoThe, vip = () => null })
       return {};
     }),
 
-    'GET /api/admin/ht': traLoi(c => {
+    'GET /api/admin/ht': admin(c => {
       donDep();
       const f = k => c.query.get(k) || '', nay = Date.now(), s = f('q').normalize('NFKC').trim().toLowerCase();
       let ds = q('SELECT p.*, n.name ten FROM ht_phieu p LEFT JOIN players n ON n.id = p.pid ORDER BY p.id DESC').all().map(p => ({ ...p, ten: p.ten ?? (p.mau ? 'Khách mẫu' : `#${p.pid}`), tre: tre(p, nay), vip: p.pid ? vip(p.pid)?.ten : undefined }));
@@ -126,13 +125,13 @@ function gan({ store, Err, player, pub, admin, lim, coSoThe, vip = () => null })
       // Dang mo len truoc, gap nhat len dau
       const dong = p => +(p.tt === 'xong' || p.tt === 'dong');
       ds.sort((a, b) => dong(a) - dong(b) || (dong(a) ? b.id - a.id : a.hanx - b.hanx));
-      return { dem, tong: ds.length, ds: ds.slice(0, 200), loai: LOAI, muc: MUC, tt: TT, admin: c.admin.vai === 'hotro' ? [] : nhanVien(q), toi: c.admin.name, chu: c.admin.vai === 'chu' };
+      return { dem, tong: ds.length, ds: ds.slice(0, 200), loai: LOAI, muc: MUC, tt: TT, admin: c.admin.vai === 'hotro' ? [] : nhanVien(q), toi: c.admin.name, suaMau: c.admin.vai !== 'hotro' };
     }),
-    'GET /api/admin/ht/phieu': traLoi(c => {
+    'GET /api/admin/ht/phieu': admin(c => {
       const p = phieu(Number(c.query.get('id'))), khach = p.pid && q('SELECT id, name, locked, created FROM players WHERE id = ?').get(p.pid);
       return { phieu: { ...p, tre: tre(p) }, khach: khach || null, tin: q('SELECT at, vai, ai, nd FROM ht_tin WHERE phieu = ? ORDER BY id').all(p.id), log: q('SELECT at, ai, viec FROM ht_log WHERE phieu = ? ORDER BY id').all(p.id) };
     }),
-    'POST /api/admin/ht/traloi': traLoi(c => {
+    'POST /api/admin/ht/traloi': admin(c => {
       const p = phieu(c.body.id), nd = chu(c.body.noidung, 2, 2000, 'Nội dung'), { noibo, tt } = c.body, nay = Date.now();
       if (typeof noibo !== 'boolean' || (tt !== undefined && !Object.hasOwn(TT, tt))) loi(400, 'Dữ liệu không hợp lệ');
       tin(p.id, noibo ? 'noibo' : 'nv', c.admin.name, nd); log(p.id, c.admin.name, noibo ? 'Ghi chú nội bộ' : 'Trả lời khách');
@@ -158,7 +157,7 @@ function gan({ store, Err, player, pub, admin, lim, coSoThe, vip = () => null })
       log(p.id, c.admin.name, doi.join('; ')); audit(c.admin.name, 'Sửa yêu cầu hỗ trợ', `#${p.id}: ${doi.join('; ')}`);
       return {};
     }),
-    'GET /api/admin/ht/mau': traLoi(() => ({ ds: q('SELECT * FROM ht_mau ORDER BY id').all() })),
+    'GET /api/admin/ht/mau': admin(() => ({ ds: q('SELECT * FROM ht_mau ORDER BY id').all() })),
     'POST /api/admin/ht/mau': admin(c => {
       const { id, xoa } = c.body, cu = id === undefined ? null : q('SELECT * FROM ht_mau WHERE id = ?').get(Number.isSafeInteger(id) ? id : -1) || loi(404, 'Không có mẫu này.');
       if (xoa) { if (!cu) loi(400, 'Dữ liệu không hợp lệ'); q('DELETE FROM ht_mau WHERE id = ?').run(cu.id); audit(c.admin.name, 'Xóa mẫu trả lời', cu.ten); return {}; }

@@ -230,6 +230,12 @@ Số tiền ngoài mức cho phép một lần.|The amount is outside the allowe
 Tài khoản người chơi đang bị khóa.|The player account is locked.
 Người chơi chưa xác nhận từ # tuổi.|The player has not confirmed being # or older.
 Người chơi đang tự khóa mua.|The player has locked their own purchases.
+Bạn đã tự khóa đặt cược tới #:#:# #/#/#.|You have locked your own betting until #:#:# #/#/#.
+Vượt giới hạn mỗi ván bạn đã đặt: # chip.|Over the per-round limit you set: # chips.
+Vượt giới hạn cược trong ngày bạn đã đặt: # chip, hôm nay đã cược #.|Over the daily betting limit you set: # chips; bet today: #.
+Bạn đã chơi đủ # phút bạn đặt cho hôm nay.|You have played the # minutes you set for today.
+Người chơi đang tự khóa đặt cược.|The player has locked their own betting.
+Bạn đang tự khóa đặt cược nên không nạp được. Rút vẫn được.|You have locked your own betting, so you cannot top up. You can still withdraw.
 Vượt hạn mức trong ngày của người chơi.|Over the player's daily limit.
 Vượt hạn mức trong tháng của người chơi.|Over the player's monthly limit.
 Trang này chỉ tạo giao dịch thử trong bản DEV, không nối với ngân hàng nào.|This page only creates test transactions in the DEV build and is not connected to any bank.

@@ -56,4 +56,6 @@ function taoGioiHan({ store: { db, q }, Err, player, day, nay = Date.now }) {
   }
   return { chan, ra, routes: { 'GET /api/gioihan': player(0, c => ra(c.player.id)), 'POST /api/gioihan': player(1024, dat), 'POST /api/gioihan/khoa': player(1024, khoa) } };
 }
-module.exports = { taoGioiHan, CHO, KHOA_NGAY };
+// Phan khac cua DEV hoi (naprut.js): dang tu khoa toi luc nao, 0 la khong
+const dangKhoa = (q, pid, t = Date.now()) => { const k = q('SELECT khoa FROM gh WHERE pid = ?').get(pid)?.khoa ?? 0; return k > t ? k : 0; };
+module.exports = { taoGioiHan, dangKhoa, CHO, KHOA_NGAY };
