@@ -89,6 +89,9 @@ function bnHist(id, look) {
     <div class="bn-stat"><div class="bn-meter">${kinds.map(([, c, n]) => n ? `<s style="flex:${n};background:${c}"></s>` : '').join('')}</div><small>${kinds.map(([name, , n]) => `${name} ${n}`).join(' · ')}</small></div></div>`;
 }
 const bnDock = (id, verb, total) => `<div class="bn-dock">${chipsSanh(id)}<div class="acts"><button class="go" id="bnGo" ${total ? '' : 'disabled'}>${verb} (${fmt(total)})</button><button class="go alt" id="bnClear" ${total ? '' : 'disabled'}>Xóa đặt</button><button class="go alt" id="bnAgain" ${bnMem(id).last ? '' : 'disabled'}>Đặt lại</button></div></div>`;
+// Quan tri dat muc sanh thi moi cua phai ghep duoc tu cac muc do: "van truoc" va chip dang nam tren cua co the con tu muc cu
+const bnDungSanh = (id, b) => { const ds = mucSanh(id)?.flatMap(s => s.muc); return !ds || Object.values(b).every(v => ghepMuc(v, ds)); };
+const BN_LECH = 'Mức của sảnh đã đổi, hãy chọn chip và đặt lại từ đầu';
 // Gan su kien chung. ms(ket qua): thoi gian dien; text(ket qua): cau bao
 function bnBind(id, view, render, ms, kind, text) {
   const bets = bnBets[id], idle = { res: view.res, look: view.look };
@@ -103,10 +106,12 @@ function bnBind(id, view, render, ms, kind, text) {
   $('bnAgain').onclick = () => {
     const last = bnMem(id).last;
     if (!last) return;
+    if (!bnDungSanh(id, last)) return render({ ...idle, msg: BN_LECH });
     if (bnTotal(last) > w.chip) return render({ ...idle, msg: need });
     bnBets[id] = { ...last }; render({ ...idle, msg: 'Đã đặt lại như ván trước' });
   };
   $('bnGo').onclick = () => {
+    if (!bnDungSanh(id, bnBets[id])) { bnBets[id] = {}; return render({ ...idle, msg: BN_LECH }); } // chua tru chip nen chi can bo cua
     const r = bnRound(id);
     if (!r) return render({ ...idle, msg: need });
     render({ res: r.res, shown: r.bets, msg: `${text(r.res)}. ${outcome(r.net)}`, look: Math.floor(Math.random() * 360) });

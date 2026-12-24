@@ -85,6 +85,45 @@ test('soi: ván mới phải đúng mức sảnh, ván dở từ trước không
   assert.deepEqual(ma(v(), luoi(9000), sanh), []); assert.deepEqual(ma(v(), luoi(9000), {}), ['van_do']); assert.deepEqual(ma(v(), luoi(9001), sanh), ['van_do']);
 });
 
+test('ghepMuc: số chip một cửa phải ghép được từ các mức, khớp cách tính vét cạn', () => {
+  const g = load(), ghep = (n, ds) => { g.ctx.n = n; g.ctx.ds = ds; return g.run('ghepMuc(n, ds)'); };
+  for (const ds of [[200, 1000], [200, 500], [60, 100, 150], [70, 110], [10], [500, 200]]) {
+    const co = new Set([0]); for (let i = 1; i <= 1500; i++) if (ds.some(m => co.has(i - m))) co.add(i);
+    for (let i = 0; i <= 1500; i++) assert.equal(ghep(i, ds), i > 0 && co.has(i), `${i} từ ${ds}`);
+  }
+  for (const x of [-200, 200.5, '200', null, NaN, Infinity]) assert.equal(ghep(x, [200]), false, String(x));
+  const t = Date.now(); ghep(9e15 + 1, [9999991, 9999992, 9999993, 9999997, 1e7]); assert.ok(Date.now() - t < 500, 'mức lạ không làm máy chủ treo');
+});
+
+test('baccarat: Đặt lại và chip còn trên cửa không vượt khỏi mức sảnh; roulette, rồng hổ giữ như cũ', () => {
+  const g = load('g/ban.js'), nut = {}, goc = g.ctx.document.getElementById;
+  g.ctx.nut = nut; g.ctx.loi = []; g.run("for (const k of ['bnClear', 'bnAgain', 'bnGo']) nut[k] = {}");
+  g.ctx.document.getElementById = k => nut[k] || goc(k);
+  // $ trong load.js giu ham cu, nen goi bnBind voi $ rieng
+  g.run("var bam = (id, k) => { const f = new Function('$', 'onStake', 'mucSanh', 'ghepMuc', 'bnBets', 'bnMem', 'bnTotal', 'bnRound', 'bnDungSanh', 'BN_LECH', 'need', 'w', 'document', 'fmt', 'outcome', 'reveal', 'bnMoBai', 'return ' + bnBind)(document.getElementById, () => {}, mucSanh, ghepMuc, bnBets, bnMem, bnTotal, bnRound, bnDungSanh, BN_LECH, need, w, document, fmt, outcome, reveal, () => {}); let ra; f(id, {}, v => ra = v, () => 1, '', () => ''); nut[k].onclick(); return ra?.msg; }");
+  const bam = (id, k) => g.run(`bam('${id}', '${k}')`), LECH = g.run('BN_LECH'), cua = id => js(g.run(`bnBets.${id}`)), truoc = (id, l) => g.run(`w.live.${id} = { done: true, hist: [], last: ${JSON.stringify(l)} }; bnBets.${id} = {}`);
+  truoc('baccarat', { p: 50 }); bam('baccarat', 'bnAgain'); assert.deepEqual(cua('baccarat'), { p: 50 }, 'chưa đặt mức riêng thì như cũ');
+  g.run("CFG.sanh = { baccarat: { chinh: [200, 1000] } }");
+  assert.equal(bam('baccarat', 'bnGo'), LECH, 'chip đặt từ trước khi đổi mức'); assert.deepEqual(cua('baccarat'), {}); assert.deepEqual(js(g.run('[w.chip, w.log, w.played]')), [100000, [], 0], 'không trừ chip');
+  for (const l of [{ p: 50 }, { p: 200, t: 10 }, { b: 300 }]) { truoc('baccarat', l); assert.equal(bam('baccarat', 'bnAgain'), LECH); assert.deepEqual(cua('baccarat'), {}); }
+  truoc('baccarat', { p: 1400, t: 200 }); assert.notEqual(bam('baccarat', 'bnAgain'), LECH); assert.deepEqual(cua('baccarat'), { p: 1400, t: 200 });
+  bam('baccarat', 'bnGo'); assert.equal(g.run('w.played'), 1);
+  g.run("CFG.sanh.roulette = { chinh: [200] }; CFG.sanh.longho = { chinh: [200] }"); // chua noi: muc rieng bi bo qua
+  for (const [id, l] of [['roulette', { n7: 10 }], ['longho', { d: 10 }]]) { truoc(id, l); assert.notEqual(bam(id, 'bnAgain'), LECH); assert.deepEqual(cua(id), l); }
+});
+
+test('soi baccarat: ván mới ngoài mức sảnh bị ghi, ván trước cũ nằm yên thì không', () => {
+  const b = (last, hist = ['p']) => ({ done: true, hist, cau: hist, last }), v = x => ({ ...blank(), chip: 1e5, ...x }), sanh = { baccarat: [200, 1000] };
+  const ma = (cu, moi, s = sanh) => soi(cu, moi, { sanh: s }).map(x => x.ma), van = (last, dat, cu = {}) => v({ chip: 1e5 - dat, played: 1, log: [['baccarat', -dat]], live: { ...cu, baccarat: b(last, ['p', 'b']) } });
+  assert.deepEqual(ma(v(), van({ p: 1400 }, 1400)), []); assert.deepEqual(ma(v(), van({ p: 200, t: 1000 }, 1200)), []);
+  assert.deepEqual(ma(v(), van({ p: 50 }, 50)), ['dat_la']); assert.deepEqual(ma(v(), van({ p: 200, t: 10 }, 210)), ['dat_la']); assert.deepEqual(ma(v(), van({ p: 50 }, 50), {}), [], 'không giới hạn');
+  const cu = v({ live: { baccarat: b({ p: 50 }) } });
+  assert.deepEqual(ma(cu, van({ p: 50 }, 50)), ['dat_la'], 'Đặt lại mức cũ là ván mới');
+  assert.deepEqual(ma(cu, v({ live: { baccarat: b({ p: 50 }) } })), []); assert.deepEqual(ma(cu, v({ live: { baccarat: { ...b({ p: 50 }), xem: 1 } } })), [], 'không có ván mới');
+  assert.deepEqual(ma(cu, v({ chip: 1e5 - 100, played: 1, log: [['taixiu', -100]], live: { baccarat: { ...b({ p: 50 }), xem: 1 } } })), [], 'ván mới của trò khác');
+  assert.deepEqual(ma(v(), van({ p: 50 }, 50), { baccarat: [50, 200, 1000] }), [], 'mức cũ còn trong 3 ngày (mucHop)');
+});
+
 test('pháo: mặc định, giá trị riêng, tỉ lệ trả = súng × bắt / giá', () => {
   const g = load(); assert.deepEqual(js(g.run("phaoCa('luoi')")), { gia: 2, bat: 2, nhip: 3, phi: 5000 }); assert.equal(g.run("phaoCa('poker')"), undefined);
   g.run("CFG.phao = { luoi: { gia: 4, bat: 3, nhip: 1, phi: 0 }, mientay: { gia: -1 } }"); assert.deepEqual(js(g.run("window.phaoCa('luoi')")), { gia: 4, bat: 3, nhip: 1, phi: 0 }); assert.equal(g.run("phaoCa('mientay').gia"), 2);
