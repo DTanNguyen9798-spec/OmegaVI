@@ -784,6 +784,7 @@ phí #|biaya #
 Đang dùng pháo|Meriam aktif
 Đang chờ máy chủ, súng tạm dừng|Menunggu server, senjata dijeda
 Giá pháo vừa đổi. Bấm Đổi Pháo lại để xem giá mới.|Harga meriam baru saja berubah. Ketuk Pakai meriam lagi untuk melihat harga baru.
+Mức của sảnh đã đổi, hãy chọn chip và đặt lại từ đầu|Taruhan aula ini sudah berubah. Pilih chip dan pasang lagi dari awal
 Mức đạn này không còn trong sảnh. Đóng trò rồi mở lại.|Taruhan ini sudah tidak ada di aula. Tutup permainan lalu buka lagi.
 Chưa đổi sang pháo.|Anda belum beralih ke meriam.
 mỗi viên # chip|# chip per tembakan

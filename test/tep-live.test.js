@@ -5,6 +5,12 @@ const { spawn, spawnSync } = require('node:child_process'), { create } = require
 const donTam = d => { try { fs.rmSync(d, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 }); } catch (e) { if (!['EPERM', 'EBUSY', 'ENOTEMPTY'].includes(e.code)) throw e; } };
 const ROOT = path.join(__dirname, '..'), tam = t => { const d = fs.mkdtempSync(path.join(os.tmpdir(), 'tl-')); t.after(() => donTam(d)); return d; };
 
+// Tep thu dat trong g/ that nen phai luon don: xong hay loi thi t.after, thoat ngang thi 'exit', bi giet han thi lan chay sau don (chi tep cua tien trinh da chet)
+const xoaThu = f => fs.rmSync(f, { force: true, maxRetries: 5, retryDelay: 100 });
+const conSong = pid => { try { process.kill(pid, 0); return true; } catch (e) { return e.code === 'EPERM'; } };
+const donCu = () => { for (const f of fs.readdirSync(path.join(ROOT, 'g'))) { const m = /^thutep(\d+)\.js$/.exec(f); if (m && !conSong(+m[1])) xoaThu(path.join(ROOT, 'g', f)); } };
+function tepThu(t) { donCu(); const f = path.join(ROOT, 'g', `thutep${process.pid}.js`), don = () => xoaThu(f); process.once('exit', don); t.after(() => { don(); process.off('exit', don); }); fs.writeFileSync(f, '1'); }
+
 // Duong API da duyet cho LIVE. Them duong moi: hoi "nguoi choi that co can khong", roi them vao day
 const DUONG = `GET /api/state|GET /api/nohu|POST /api/register|POST /api/login|POST /api/logout|PUT /api/save|POST /api/claim|POST /api/code|POST /api/checkin|POST /api/matkhau|POST /api/xoataikhoan|POST /api/thoathet
 GET /api/live|GET /api/live/nghe|POST /api/live/dat|POST /api/live/xoa|POST /api/live/nap|POST /api/live/rut|GET /api/bxh|GET /api/doithuong|POST /api/doithuong|GET /api/qc/hinh|POST /api/qc/dem
@@ -19,11 +25,21 @@ test('LIVE chỉ có đúng các đường API đã duyệt', async t => {
   const { app } = await mo(t); assert.deepEqual(Object.keys(app.routes).filter(k => !DUONG.includes(k)), [], 'đường lạ trên LIVE'); assert.deepEqual(DUONG.filter(k => !app.routes[k]), [], 'đường đã duyệt nhưng không còn');
 });
 test('LIVE chỉ phục vụ tệp trong danh sách; tệp nào khác trong kho mã đều 404', async t => {
-  const { lay } = await mo(t), cho = new Set([...TRANG, ...G.map(f => 'g/' + f)]), la = path.join(ROOT, 'g', `thutep${process.pid}.js`);
+  const { lay } = await mo(t), cho = new Set([...TRANG, ...G.map(f => 'g/' + f)]);
   for (const f of ['index.html', 'admin.html']) for (const [, u] of fs.readFileSync(path.join(ROOT, f), 'utf8').matchAll(/(?:src|href)="(?!http)([^"]+)"/g)) assert.ok(cho.has(u), `${f} gọi ${u} nhưng tep-live.js chưa khai`);
-  fs.writeFileSync(la, '1'); t.after(() => fs.rmSync(la, { force: true }));
+  tepThu(t);
+  if (process.env.THU_LOI === 'nem') throw new Error('thu'); if (process.env.THU_LOI === 'thoat') process.exit(3); if (process.env.THU_LOI === 'giet') process.kill(process.pid, 'SIGKILL');
   const moi = [...fs.readdirSync(ROOT).filter(f => fs.statSync(path.join(ROOT, f)).isFile()), ...['g', 'dev', 'docs', 'test'].flatMap(d => fs.readdirSync(path.join(ROOT, d)).map(f => `${d}/${f}`))];
   for (const f of moi) assert.equal((await lay('/' + f))[0], cho.has(f) ? 200 : 404, f);
+});
+test('tệp thử của bài trên luôn được dọn, kể cả khi lỗi hay thoát giữa chừng', async t => {
+  const con = () => fs.readdirSync(path.join(ROOT, 'g')).filter(f => /^thutep/.test(f)); assert.deepEqual(con(), [], 'tệp rác trong g/');
+  const { NODE_TEST_CONTEXT: _, ...env } = process.env, rieng = tam(t);
+  for (const loi of ['nem', 'thoat', 'giet']) {
+    const r = spawnSync(process.execPath, ['--test-name-pattern', 'LIVE chỉ phục vụ tệp', __filename], { env: { ...env, THU_LOI: loi, TEMP: rieng, TMP: rieng, TMPDIR: rieng }, encoding: 'utf8' }); assert.notEqual(r.status, 0, loi + r.stdout);
+    if (loi === 'giet') { assert.equal(con().length, 1, 'bị giết hẳn thì chưa kịp dọn'); donCu(); }
+    assert.deepEqual(con(), [], loi);
+  }
 });
 test('gói LIVE: đúng danh sách, không có mã DEV, tự chạy được; không ghi đè thư mục lạ', async t => {
   const ra = path.join(tam(t), 'goi'), { ds } = dongGoi(ra), co = fs.readdirSync(ra, { recursive: true }).map(f => f.replaceAll('\\', '/')).filter(f => fs.statSync(path.join(ra, f)).isFile());

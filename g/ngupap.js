@@ -784,6 +784,7 @@ phí #|kosto #
 Đang dùng pháo|Kañon aktivo
 Đang chờ máy chủ, súng tạm dừng|Ta warda e server, arma ta na pousa
 Giá pháo vừa đổi. Bấm Đổi Pháo lại để xem giá mới.|E preis di kañon a kaba di kambia. Primi Usa kañon atrobe pa mira e preis nobo.
+Mức của sảnh đã đổi, hãy chọn chip và đặt lại từ đầu|E apuestanan di e sala a kambia. Skohe bo chipnan i apostá di nobo for di kuminsamentu
 Mức đạn này không còn trong sảnh. Đóng trò rồi mở lại.|E apuesta aki no ta den e sala mas. Sera e wega i habri'é atrobe.
 Chưa đổi sang pháo.|Bo no a kambia pa kañon ainda.
 mỗi viên # chip|# chip pa tiru

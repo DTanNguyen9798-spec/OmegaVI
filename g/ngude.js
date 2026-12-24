@@ -784,6 +784,7 @@ phí #|Gebühr #
 Đang dùng pháo|Kanone aktiv
 Đang chờ máy chủ, súng tạm dừng|Warten auf den Server, Waffe pausiert
 Giá pháo vừa đổi. Bấm Đổi Pháo lại để xem giá mới.|Der Kanonenpreis hat sich gerade geändert. Tippe erneut auf Kanone nutzen, um den neuen Preis zu sehen.
+Mức của sảnh đã đổi, hãy chọn chip và đặt lại từ đầu|Die Einsätze der Halle haben sich geändert. Wähle deine Chips und setze noch einmal von vorn
 Mức đạn này không còn trong sảnh. Đóng trò rồi mở lại.|Diesen Einsatz gibt es in der Halle nicht mehr. Schließe das Spiel und öffne es neu.
 Chưa đổi sang pháo.|Du hast noch nicht zur Kanone gewechselt.
 mỗi viên # chip|# Chips pro Schuss

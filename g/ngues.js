@@ -784,6 +784,7 @@ phí #|cuota #
 Đang dùng pháo|Cañón activado
 Đang chờ máy chủ, súng tạm dừng|Esperando al servidor, arma en pausa
 Giá pháo vừa đổi. Bấm Đổi Pháo lại để xem giá mới.|El precio del cañón acaba de cambiar. Pulsa Usar cañón de nuevo para ver el nuevo precio.
+Mức của sảnh đã đổi, hãy chọn chip và đặt lại từ đầu|Las apuestas de la sala han cambiado. Elige tus fichas y vuelve a apostar desde el principio
 Mức đạn này không còn trong sảnh. Đóng trò rồi mở lại.|Esta apuesta ya no está en la sala. Cierra el juego y vuelve a abrirlo.
 Chưa đổi sang pháo.|Aún no has cambiado al cañón.
 mỗi viên # chip|# fichas por disparo

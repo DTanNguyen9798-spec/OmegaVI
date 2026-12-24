@@ -719,8 +719,8 @@ function luAim(x, y) {
 function luFire() {
   if (lu.cool > 0 || lu.shots.length >= LU_AIR) return;
   const p = lu.phao, tra = luGia(luBet, p), nhip = p ? p.nhip : 1;
-  // tu ban co muc dung: khong ban vien lam so du xuong duoi muc da dat (ban tay thi khong xet)
-  if (lu.tu && !lu.hold && !lu.key && lu.dung > 0 && w.chip - tra < lu.dung) { luTat(); return luSay('Số dư đã tới mức dừng, tự bắn đã tắt'); }
+  // tu ban co muc dung: khong ban vien lam so du xuong duoi muc da dat (ban tay thi khong xet). luChip(): may chu giu vi thi w.chip chua tru vien dang bay, dang cho gui
+  if (lu.tu && !lu.hold && !lu.key && lu.dung > 0 && luChip() - tra < lu.dung) { luTat(); return luSay('Số dư đã tới mức dừng, tự bắn đã tắt'); }
   if (!luShoot(tra)) { lu.hold = lu.key = false; luTat(); return luSay(luThieu(tra)); }
   const muc = luMuc(); if (muc) luAim(muc.x, muc.y);
   lu.cool = Math.max(lu.cool || 0, -.05) + LU_BAN.gap * nhip / 1000; lu.kick = lu.loe = 1; luSfx('pluck');

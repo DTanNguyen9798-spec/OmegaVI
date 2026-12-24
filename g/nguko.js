@@ -784,6 +784,7 @@ phí #|요금 #
 Đang dùng pháo|대포 사용 중
 Đang chờ máy chủ, súng tạm dừng|서버 응답 대기 중, 발사 일시 중지
 Giá pháo vừa đổi. Bấm Đổi Pháo lại để xem giá mới.|대포 가격이 방금 바뀌었습니다. 대포 사용을 다시 눌러 새 가격을 확인하세요.
+Mức của sảnh đã đổi, hãy chọn chip và đặt lại từ đầu|홀의 베팅 금액이 변경되었습니다. 칩을 고르고 처음부터 다시 베팅하세요
 Mức đạn này không còn trong sảnh. Đóng trò rồi mở lại.|이 베팅액은 홀에 더 이상 없습니다. 게임을 닫았다가 다시 여세요.
 Chưa đổi sang pháo.|아직 대포로 바꾸지 않았습니다.
 mỗi viên # chip|한 발 #칩

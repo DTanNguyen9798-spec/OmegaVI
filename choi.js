@@ -51,8 +51,17 @@ function tongCua(c, ds) {
   for (const [k, v] of Object.entries(o)) { if (!ds.has(k) || !Number.isSafeInteger(v) || v < 10) return 0; s += v; }
   return s;
 }
-const nhieuCua = (id, ds, rut, tra) => { const tap = new Set(ds); return { kiem: c => tongCua(c, tap), rut, tra: (c, kq, tile) => theoTile(id, tile, () => tra(c.cua, kq)) }; };
+const nhieuCua = (id, ds, rut, tra) => { const tap = new Set(ds); return { kiem: c => tongCua(c, tap), theoCua: true, rut, tra: (c, kq, tile) => theoTile(id, tile, () => tra(c.cua, kq)) }; };
 const tong = a => a.reduce((s, x) => s + x, 0);
+// Muc sanh quan tri dat (CFG.sanh), kiem bang chinh mucSanh, ghepMuc cua trinh duyet (config.js): tro mot muc thi muc phai co trong sanh, tro nhieu cua thi tung cua phai ghep duoc.
+// Kieu kiem theo luat cua tro, khong theo hinh cuoc trinh duyet gui. Khong dat muc hay cau hinh hong thi khong gioi han. Ban ca tu kiem rieng (banCa)
+const LECH_SANH = 'Mức của sảnh đã đổi, hãy chọn chip và đặt lại từ đầu'; // nhu BN_LECH (g/ban.js)
+function dungSanh(tro, cfg, c, theoCua) {
+  if (!cfg.sanh?.[tro]) return true;
+  L(`CFG.sanh = ${JSON.stringify({ [tro]: cfg.sanh[tro] })}`);
+  let ds; try { ds = L(`mucSanh(${JSON.stringify(tro)})?.flatMap(s => s.muc)`); } finally { L('CFG.sanh = {}'); }
+  return !ds || (theoCua ? Object.values(c.cua).every(v => L('ghepMuc')(v, ds)) : ds.includes(c.muc));
+}
 // Tro mot muc dat: cuoc.muc; dung(cuoc) kiem phan lua chon con lai
 const motMuc = (id, rut, tra, dung = () => true) => ({ kiem: c => hopCuoc(c.muc) && dung(c) ? c.muc : 0, rut, tra: (c, kq, tile) => theoTile(id, tile, () => tra(c, kq)) });
 // Keno: 1 den 10 so khac nhau trong 1..40
@@ -342,6 +351,7 @@ function taoChoi({ store, skTien, Err, player, mine, putW, countPlays, publicCfg
       if (!g || cuoc.van !== g.van || cuoc.buoc !== g.buoc) return lai();
       if (luat.them?.[viec]) { them = luat.them[viec](cuoc); if (!them) loi(400, 'Cửa hoặc mức đặt không hợp lệ.'); }
     }
+    if (them > 0 && !dungSanh(tro, cfg, cuoc)) loi(400, LECH_SANH, { lech: true }); // chi luc dat chip moi (mo van, dat them): van do van choi not duoc
     const tile = viec === 'mo' ? cfg.tile?.[tro] : g.tile;
     const muc = viec === 'mo' ? mucHu(tro, cfg, tile) : g.hu;
     if (viec === 'mo' && (('tile' in cuoc && cuoc.tile !== (tile ?? null)) || khacHu(cuoc, muc))) loi(400, 'Tỉ lệ trả vừa đổi. Đóng trò rồi mở lại để xem mức mới.');
@@ -484,6 +494,7 @@ function taoChoi({ store, skTien, Err, player, mine, putW, countPlays, publicCfg
     const cfg = publicCfg(); if (cfg.off.includes(tro)) loi(403, 'Trò này đang tạm đóng.');
     const dat = cuoc !== null && typeof cuoc === 'object' ? luat.kiem(cuoc) : 0;
     if (!dat) loi(400, 'Cửa hoặc mức đặt không hợp lệ.');
+    if (!dungSanh(tro, cfg, cuoc, luat.theoCua)) loi(400, LECH_SANH, { lech: true });
     const w = mine(c), truoc = w.played, vi0 = JSON.parse(p.w), tile = cfg.tile?.[tro];
     const muc = mucHu(tro, cfg, tile);
     if (('tile' in cuoc && cuoc.tile !== (tile ?? null)) || khacHu(cuoc, muc)) loi(400, 'Tỉ lệ trả vừa đổi. Đóng trò rồi mở lại để xem mức mới.');

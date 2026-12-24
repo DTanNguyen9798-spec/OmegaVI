@@ -97,6 +97,30 @@ test('mở lại dữ liệu DEV cũ: ví vào sổ bằng số dư đầu, ván
   const r = spawnSync(process.execPath, [path.join(ROOT, 'dev.js'), 'doichieu'], { encoding: 'utf8', env: { ...process.env, DEV_DATA: cu } }); assert.match(r.stdout, /tổng sổ khớp ví/);
 });
 
+test('Bầu Cua, Xóc Đĩa: nặn bát và lịch sử lưu được khi ví khóa; giá trị lạ, ván dở và chip thì không', async t => {
+  const { hopLuat } = require('../choi.js'), m = await mo(t), p = await m.nguoi('nguoi_nan', 1000), chip = p.vi().chip;
+  for (const k of ['bau', 'cua', 'tom', 'ca', 'ga', 'nai']) assert.ok(hopLuat('Object.keys(BC)').includes(k)); assert.equal(hopLuat('Object.keys(BC).length'), 6);
+  const bc = { done: true, ls: [['bau', 'cua', 'ca'], ['nai', 'nai', 'nai']] }, xd = { done: true, ls: [0, 1, 2, 3, 4] }, luu = live => p.luu({ live });
+  assert.equal((await p.luu({ xdNan: true, bcNan: true, live: { baucua: bc, xocdia: xd } })).status, 200);
+  assert.deepEqual([p.vi().xdNan, p.vi().bcNan, p.vi().live.baucua, p.vi().live.xocdia], [true, true, bc, xd]);
+  for (const x of [{ xdNan: 1 }, { bcNan: 'true' }, { bcNan: null }]) assert.equal((await p.luu(x)).status, 400, JSON.stringify(x));
+  const n = (k, v) => Array(k).fill(v), van = ['bau', 'cua', 'ca'];
+  for (const v of [{ done: false, ls: [1] }, { done: 1, ls: [1] }, { ls: [1] }, { done: true }, { done: true, ls: 'x' }, { done: true, ls: { 0: 1 } }, { done: true, ls: n(21, 1) }, { done: true, ls: [5] }, { done: true, ls: [-1] }, { done: true, ls: [1.5] }, { done: true, ls: ['1'] }, { done: true, ls: [null] }, { done: true, ls: [[1]] }, { done: true, ls: [1], bet: 5e6 }, { done: false, bet: 1e6, ls: [] }, { done: true, ls: [1], may: 1 }]) { assert.equal((await luu({ xocdia: v })).status, 200); assert.deepEqual(p.vi().live.xocdia, xd, JSON.stringify(v)); }
+  for (const v of [{ done: false, ls: [van] }, { done: true, ls: n(21, van) }, { done: true, ls: ['bau'] }, { done: true, ls: [['bau', 'cua']] }, { done: true, ls: [[...van, 'ga']] }, { done: true, ls: [['bau', 'cua', 'voi']] }, { done: true, ls: [['bau', 'cua', 'constructor']] }, { done: true, ls: [['bau', 'cua', ['ca']]] }, { done: true, ls: [['bau', 'cua', 1]] }, { done: true, ls: [van], back: 1e6 }]) { assert.equal((await luu({ baucua: v })).status, 200); assert.deepEqual(p.vi().live.baucua, bc, JSON.stringify(v)); }
+  await luu({ baucua: { done: true, ls: n(20, van) }, xocdia: { done: true, ls: n(20, 4) } }); assert.deepEqual([p.vi().live.baucua.ls.length, p.vi().live.xocdia.ls.length], [20, 20]);
+  assert.equal(p.vi().chip, chip); assert.equal(p.vi().played, 0); khop(m.app);
+});
+
+test('sảnh thật ở DEV: chơi Bầu Cua, Xóc Đĩa rồi mở lại trang thì còn lịch sử và ô Nặn bát', async () => {
+  const { mayTam, moSanh } = require('../dev/angian.js'), may = await mayTam('dev');
+  try {
+    const ng = await may.moi({ chip: 1e5 }), c = await moSanh(may, ng); c.run('w.xdNan = w.bcNan = true; save()');
+    for (let i = 0; i < 3; i++) for (const [tro, dat] of [['xocdia', "xdBets = { chan: 100 }"], ['baucua', "bets = { bau: 100 }"]]) { c.run(`${dat}; PLAY.${tro}()`); c.run("$('dlg').classList.contains = () => true; $('dlg').open = true"); c.bam('shake'); await c.yen(); await c.chay(9000); await c.yen(); }
+    await c.luu(); const w = ng.vi(); assert.equal(w.chip, 1e5, 'lưu lịch sử không kèm chip'); assert.deepEqual([w.live.xocdia, w.live.baucua], [c.live('xocdia'), c.live('baucua')]); assert.deepEqual([w.live.xocdia.ls.length, w.live.baucua.ls.length], [3, 3]);
+    const d = await moSanh(may, ng); assert.deepEqual([d.run('w.xdNan'), d.run('w.bcNan'), d.live('xocdia'), d.live('baucua')], [true, true, w.live.xocdia, w.live.baucua]); assert.equal(d.run('w.chip'), w.chip); assert.deepEqual([...c.loi, ...d.loi], []);
+  } finally { await may.dong(); }
+});
+
 test('sảnh thật ở DEV: nút Quay, Đổi điểm và lưu cài đặt chạy qua máy chủ; form đăng ký không hỏi chuyển chip', async () => {
   const { mayTam, moSanh } = require('../dev/angian.js'), may = await mayTam('dev');
   try {
