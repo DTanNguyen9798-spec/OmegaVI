@@ -972,3 +972,45 @@ test('lo to: quan tri doi muc tra thi chip le lam tron dung trung binh, bang tra
   hopLuat('TILE.ap({ loto: 90 })'); const he = hopLuat('LO_BAC[5][1]'); hopLuat('TILE.ap({})');
   assert.ok(Math.abs(s / n - 10 * he) < .02, `${s / n} ${he}`); assert.equal(LUAT.loto.tra({ muc: 10, to }, { bi }), 10);
 });
+
+// ---- Dua Thu: nhieu cua; may chu rut thu hang va giu chip ----
+test('dua thu: may chu rut thu hang, tra dung cua ve nhat; cuoc sai khong mat chip; gui lai cung ma khong tru hai lan', async t => {
+  const { app, nguoi } = await mo(t), a = await nguoi('lan_82', 100000), cua = { bao: 100, bo: 50 };
+  for (const cuoc of [{ muc: 100 }, { cua: {} }, { cua: { meo: 100 } }, { cua: { bao: 9 } }, { cua: { bao: -100 } }, { cua: { bao: 10.5 } }]) assert.equal((await a.dat({ tro: 'duathu', cuoc })).status, 400, JSON.stringify(cuoc));
+  for (let i = 0; i < 20; i++) {
+    const ma = crypto.randomUUID(), r = await a.dat({ tro: 'duathu', ma, cuoc: { cua } });
+    assert.equal(r.status, 200, JSON.stringify(r.json)); a.ver = r.json.ver;
+    assert.equal(new Set(r.json.kq.thu).size, 6);
+    assert.equal(r.json.dat, 150);
+    assert.equal(r.json.tra, r.json.kq.thu[0] === 'bao' ? 320 : r.json.kq.thu[0] === 'bo' ? 960 : 0);
+    const lai = await a.dat({ tro: 'duathu', ma, cuoc: { cua: { ho: 500 } } }); assert.equal(lai.json.tra, r.json.tra); assert.equal(lai.json.dat, 150);
+  }
+  assert.equal(a.w().chip, 100000 + app.q('SELECT SUM(tra - dat) s FROM choi_van').get().s);
+  assert.equal(app.q('SELECT COUNT(*) n FROM choi_van').get().n, 20);
+  assert.equal(app.q('SELECT COUNT(*) n FROM nghi_van').get().n, 0);
+  const ngheo = await nguoi('lan_83', 100);
+  assert.equal((await ngheo.dat({ tro: 'duathu', cuoc: { cua } })).json.thieu, true); assert.equal(ngheo.w().chip, 100);
+});
+test('dua thu: dem het lan rut dau o luat may chu, moi cua tra dung muc va duoi 100% o moi muc quan tri', () => {
+  const L = LUAT.duathu, p = { bao: 30, ngua: 24, soi: 18, huou: 14, ho: 9, bo: 5 }, goc = { bao: 96, ngua: 96, soi: 95.4, huou: 95.2, ho: 95.4, bo: 96 }, muc = 10000;
+  for (const tile of [undefined, 85, 90.5, 99]) for (const k in p) {
+    let tra = 0, thang = 0;
+    for (let v = 0; v < 100; v++) { let dau = true; const x = L.tra({ cua: { [k]: muc } }, L.rut(n => { if (!dau) return 0; dau = false; assert.equal(n, 100); return v; }), tile); tra += x; thang += x > 0; }
+    assert.equal(thang, p[k]); const rtp = tra / muc;
+    if (tile === undefined) assert.ok(Math.abs(rtp - goc[k]) < 1e-9, `${k} ${rtp}`); else assert.ok(rtp <= tile + 1e-9 && rtp > tile - .31, `${k} ${tile} ${rtp}`);
+  }
+});
+test('dua thu: gui song song cung ma chi mot van; khac ma cung phien ban chi mot van duoc nhan; no hu tach rieng, chip khop', async t => {
+  const { app, nguoi } = await mo(t), a = await nguoi('lan_84', 100000), cuoc = { cua: { bao: 100, bo: 50 } }, ma = crypto.randomUUID();
+  const r = await Promise.all(Array.from({ length: 10 }, () => a.dat({ tro: 'duathu', ma, cuoc })));
+  assert.ok(r.every(x => x.status === 200)); assert.equal(new Set(r.map(x => JSON.stringify([x.json.kq, x.json.dat, x.json.tra, x.json.chip]))).size, 1);
+  assert.equal(r.filter(x => !x.json.lap).length, 1); a.ver = r[0].json.ver;
+  const s = await Promise.all(Array.from({ length: 10 }, () => a.dat({ tro: 'duathu', cuoc })));
+  assert.equal(s.filter(x => x.status === 200).length, 1); assert.ok(s.every(x => x.status === 200 || x.status === 409)); a.ver = s.find(x => x.status === 200).json.ver;
+  assert.equal(app.q('SELECT COUNT(*) n FROM choi_van').get().n, 2);
+  const cfg = JSON.parse(app.q('SELECT json FROM config').get().json); let hu = 0;
+  app.q('UPDATE config SET json = ?').run(JSON.stringify({ ...cfg, tile: { duathu: 85, 'hu:duathu': { bat: true, n: 10, x: 1 } } }));
+  for (let i = 0; i < 80; i++) { const x = (await a.dat({ tro: 'duathu', cuoc: { cua: { bao: 100 } } })).json; a.ver = x.ver; assert.equal(x.tra, x.kq.thu[0] === 'bao' ? 283 : 0); if (x.hu) { hu++; assert.equal(x.hu, 100); } }
+  assert.ok(hu > 0 && hu < 40, String(hu));
+  assert.equal(a.w().chip, 100000 + app.q('SELECT SUM(tra - dat) s FROM choi_van').get().s);
+});

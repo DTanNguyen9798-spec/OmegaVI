@@ -53,7 +53,7 @@
   const goiDev = (duong, body) => { try { const x = new XMLHttpRequest(); x.open('POST', '/api/dev/' + duong, false); x.setRequestHeader('Content-Type', 'application/json'); x.send(JSON.stringify(body)); return JSON.parse(x.responseText); } catch { return null; } };
   // Ham tao() cua kich ban doc cua dang dat, muc dat, van dang choi: chep sang khung luat truoc khi goi
   function datBien(tro, cuoc, live) {
-    const bien = { baucua: ['bets', cuoc.cua], xocdia: ['xdBets', cuoc.cua], sicbo: ['sbBets', cuoc.cua], roulette: ['bnBets.roulette', cuoc.cua], baccarat: ['bnBets.baccarat', cuoc.cua], longho: ['bnBets.longho', cuoc.cua], keno: ['knPicks', cuoc.so], khobau: ['kbN', cuoc.n], leothap: ['ltLv', cuoc.lv], thabi: ['tbLv', cuoc.lv], loto: ['loTo', cuoc.to] }[tro];
+    const bien = { baucua: ['bets', cuoc.cua], duathu: ['dtBets', cuoc.cua], xocdia: ['xdBets', cuoc.cua], sicbo: ['sbBets', cuoc.cua], roulette: ['bnBets.roulette', cuoc.cua], baccarat: ['bnBets.baccarat', cuoc.cua], longho: ['bnBets.longho', cuoc.cua], keno: ['knPicks', cuoc.so], khobau: ['kbN', cuoc.n], leothap: ['ltLv', cuoc.lv], thabi: ['tbLv', cuoc.lv], loto: ['loTo', cuoc.to] }[tro];
     if (bien && bien[1] !== undefined) L(`${bien[0]} = ${JSON.stringify(bien[1])}`);
     if (cuoc.muc !== undefined) L(`stake = ${JSON.stringify(cuoc.muc)}`);
     L(`w.live = ${JSON.stringify(live ?? {})}`);
