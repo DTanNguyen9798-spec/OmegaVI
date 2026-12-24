@@ -76,3 +76,52 @@ test('me moi sau khi keo luoi bat dau tu 0', () => {
   g.run('w.chip = 100; luShoot(5); luHit(5, LU_FISH[0], () => 1e9); luHaul(); luShoot(5)');
   assert.deepEqual(plain(g.run('[w.live.luoi.bet, w.live.luoi.shots, w.live.luoi.done]')), [5, 1, false]);
 });
+
+// ===== Sanh va phao =====
+const BAN = `const ca = () => ({ sp: LU_FISH[0], u: .5, t: 0, hit: 0, dead: 0, waves: 0, amp: 0, ph: 0, L: 1e4, rate: 0, p: [.5, .4, .5, .4, .5, .4, .5, .4], x: 400, y: 200, a: 0 });
+  window.rand = (a, b) => a + Math.random() * (b - a); lu = { gx: .5, may: [], dan: [], khoa: false, tu: 0, muc: null, chon: new Set(), hoi: { bang: 0, bom: 0, moi: 0 }, bang: 0, fx: [], hut: null, ngam: null, nho: {}, loai: luLoai(), no: [], phao: null, vong: [], kinh: null, loe: 0, nhan: 0, rung: 0, nang: 0, fish: [], shots: [], nets: [], texts: [], coins: [], W: 800, H: 500, d: 1, s: 1, cap: 0, ang: -1.57, cool: 0, kick: 0, T: 0, bossIn: 1e9, said: '' };
+  luBet = 100; const chay = n => { for (let i = 0; i < n; i++) luStep(.02); };`;
+const ban = than => { const g = fresh(); return plain(g.run(`(() => { ${BAN} ${than} })()`)); };
+
+test('phao: tru muc x gia, bat nhan doi, thang van theo muc dan; tra ve ly thuyet khong doi', () => {
+  const g = fresh(), dem = (m, bat) => g.run(`(() => { let n = 0; for (let i = 0; i < ${1000 * m}; i++) n += luRoll(${m}, () => i, undefined, ${bat}); return n; })()`);
+  for (const m of [2, 8, 150]) { assert.equal(dem(m, 1), 955); assert.equal(dem(m, 2), 1910); assert.equal(dem(m, 2) / (1000 * m) * m / 2, .955); }
+  assert.equal(dem(2, 5), 2000, 'chan tren 100%');
+  const r = ban(`w.chip = 1e6; lu.phao = luPhaoSo(); luFire(); const b = lu.shots[0], sau = w.chip, L = { ...w.live.luoi }; lu.fish = [ca()]; luPlace(lu.fish[0]); Object.assign(b, { x: lu.fish[0].x, y: lu.fish[0].y });
+    const g0 = luHit; let goi; luHit = (bet, f) => { goi = [bet, f.m, f.tra, f.bat]; return g0(bet, f, () => 0); }; luStep(.001); return { tra: b.tra, sau, L, goi, chip: w.chip, me: w.live.luoi };`);
+  assert.equal(r.tra, 200); assert.equal(r.sau, 1e6 - 200); assert.deepEqual([r.L.bet, r.L.air, r.L.airN], [200, 200, 1]);
+  assert.deepEqual(r.goi, [100, 2, 200, 2]); assert.equal(r.chip, 1e6 - 200 + 200); assert.deepEqual([r.me.bet, r.me.back, r.me.air, r.me.airN], [200, 200, 0, 0]);
+});
+test('phao: vien truot hoan dung so da tru; vien dang bay giu gia va ti le luc ban', () => {
+  const r = ban(`w.chip = 1e6; lu.phao = luPhaoSo(); luFire(); lu.phao = null; lu.cool = 0; luFire(); lu.cool = 0; luDoiSanh('lon'); luFire();
+    const giu = lu.shots.map(b => [b.bet, b.tra, b.bat]), chip = w.chip; chay(500); return { giu, chip, het: lu.shots.length, sau: w.chip, L: w.live.luoi };`);
+  assert.deepEqual(r.giu, [[100, 200, 2], [100, 100, 1], [1000, 1000, 1]]); assert.equal(r.chip, 1e6 - 1300);
+  assert.equal(r.het, 0); assert.equal(r.sau, 1e6); assert.deepEqual([r.L.bet, r.L.air, r.L.airN, r.L.shots], [0, 0, 0, 0]);
+  assert.equal(ban(`w.chip = 1000; lu.phao = luPhaoSo(); luFire(); lu.cool = 0; luFire(); luHaul(); return w.chip;`), 1000, 'keo luoi hoan vien phao dang bay');
+  assert.deepEqual(ban(`w.chip = 150; lu.phao = luPhaoSo(); luFire(); return [w.chip, lu.shots.length];`), [150, 0], 'du muc dan nhung khong du gia phao thi khong ban');
+});
+test('phao: phi tru dung mot lan, ghi vao me va lich su, thieu chip thi khong doi, ve sung thuong khong hoan', () => {
+  assert.deepEqual(ban(`w.chip = 6000; const a = luPhi(5000), b = luPhi(5000); const L = { ...w.live.luoi }, lai = luLai(L); luHaul(); return [a, b, w.chip, L.bet, L.phi, L.shots, lai, w.log];`), [true, false, 1000, 5000, 5000, 0, -5000, [['luoi', -5000]]], 'chi co phi thi keo luoi van ghi lich su');
+  assert.deepEqual(ban(`window.phaoCa = () => ({ phi: 0, gia: 3, bat: 2.5, nhip: 4 }); w.chip = 10; luDoiPhao(); const p = { ...lu.phao }; luDoiPhao(); return [p, lu.phao, w.chip, w.log];`), [{ gia: 3, bat: 2.5, nhip: 4, phi: 0 }, null, 10, []], 'phi 0 thi doi ngay');
+  assert.deepEqual(ban(`w.chip = 4999; luDoiPhao(); return [lu.phao, w.chip, w.log];`), [null, 4999, []]);
+  assert.deepEqual(ban(`w.chip = 9000; luDoiPhao(); return [lu.phao, w.chip];`), [null, 9000], 'chua xac nhan thi chua tru');
+  assert.deepEqual(ban(`window.phaoCa = () => ({ phi: -5, gia: 0, bat: 'x', nhip: NaN }); return luPhaoSo();`), { gia: 2, bat: 2, nhip: 3, phi: 5000 }, 'so hong thi dung mac dinh');
+  const { soi } = require('../soi.js'), { blank } = require('../server.js');
+  const r = ban(`w.chip = 1e5; luPhi(5000); luShoot(200); luHit(100, { ...LU_FISH[0], tra: 200, bat: 2 }, () => 1e9); return { chip: w.chip, log: w.log, live: w.live };`), cu = { ...blank(), chip: 1e5 };
+  assert.deepEqual(soi(cu, { ...cu, ...r }), [], 'so sach may chu khop');
+  const c = ban(`w.chip = 1e5; luPhi(5000); luShoot(10000); luHit(5000, { ...LU_FISH[0], tra: 10000, bat: 2 }, () => 0); luShoot(200); return { chip: w.chip, log: w.log, live: w.live };`);
+  assert.equal(c.chip, 1e5 - 5000 - 10000 + 10000 - 200); assert.deepEqual(soi(cu, { ...cu, ...c }, { giaPhao: { luoi: 2 } }), [], 'phao muc cao nhat khong bi ghi nghi van');
+  const h = ban(`w.chip = 1e5; luPhi(5000); luShoot(200); luHaul(); return { chip: w.chip, log: w.log, live: w.live, played: w.played };`);
+  assert.equal(h.chip, 95000); assert.deepEqual(soi(cu, { ...cu, ...h }), [], 'dong me hoan vien, giu phi');
+});
+test('moi muc dan cung nhip, phao cham gap nhip; ky nang danh khong doi gia', () => {
+  const g = b => ban(`w.chip = 1e7; luBet = ${b}; luFire(); return [lu.cool, Math.round(Math.hypot(lu.shots[0].vx, lu.shots[0].vy))];`);
+  for (const b of [500, 1000, 5000]) assert.deepEqual(g(b), g(100));
+  assert.equal(ban(`w.chip = 1e7; lu.phao = luPhaoSo(); luFire(); return Math.round(lu.cool * 1000);`), 72);
+  assert.deepEqual(ban(`w.chip = 1e6; lu.phao = luPhaoSo(); const x = []; luHit = (b, f) => { x.push([b, f.tra]); return 0; }; lu.fish = [ca()]; luPlace(lu.fish[0]); const n = luBom(lu.fish[0].x, lu.fish[0].y); return [n, w.chip, x.map(v => v[0])];`), [1, 1e6 - 100, [100]]);
+});
+test('sanh: lay tu mucSanh, hong thi mac dinh; muc dan nam trong sanh dang chon', () => {
+  assert.deepEqual(ban(`return luSanhDs().map(x => x.muc);`), [[100, 500], [1000, 5000]]);
+  assert.deepEqual(ban(`let hoi; window.mucSanh = id => (hoi = id, [{ id: 'a', ten: 'A', muc: [200, 50] }, { id: 'b', ten: 'B', muc: [2500] }, { id: 'c', ten: 'C', muc: [] }]); luVg = 'vucsau'; const ds = luSanhDs(); w.chip = 1e6; luDoiSanh('b'); luFire(); return [hoi, ds.map(x => x.muc), luBet, lu.shots[0].tra];`), ['vucsau', [[50, 200], [2500]], 2500, 2500]);
+  assert.deepEqual(ban(`w.chip = 500; luDoiSanh('lon'); luFire(); return [luBet, w.chip, lu.shots.length];`), [1000, 500, 0]);
+});

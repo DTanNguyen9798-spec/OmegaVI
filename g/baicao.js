@@ -44,7 +44,7 @@ PLAY.baicao = (msg = 'Chọn mức rồi chia bài') => {
   const p = typeof TILE === 'object' ? TILE.nay.baicao : undefined;
   $('body').innerHTML = `<h2>Bài Cào</h2>${balance()}<div class="bc-ban">${hopBai}${bcHang('nc', 'Nhà cái', v?.cai, v?.b, kq < 0 ? 'an' : kq > 0 ? 'kem' : '')}
     <p class="bc-giua">${v ? `<span class="coc" ${kq > 0 ? 'data-coc' : ''}><img src="${chipAnh(v.bet)}" alt=""><b>${fmt(v.bet)}</b></span>` : 'Ba lá so nút'}</p>${bcHang('toi', 'Bạn', v?.me, v?.a, kq > 0 ? 'an' : kq < 0 ? 'kem' : '')}</div>
-    <p class="msg" role="status">${msg}</p>${chipsRow()}<button class="go" id="deal">Chia bài</button>
+    <p class="msg" role="status">${msg}</p>${chipsSanh('baicao')}<button class="go" id="deal">Chia bài</button>
     <div class="bc-bang"><span>Thắng<b>x${bcSo(BC3_HE.thang)}</b></span><span>Thắng bằng Ba Tây<b>x${bcSo(BC3_HE.batay)}</b></span><span>Bằng điểm<b>Hoàn chip</b></span></div>
     <p class="rule">Bạn và nhà cái mỗi bên ba lá. Điểm là hàng đơn vị của tổng ba lá: A tính 1, 2 đến 9 theo số, 10 J Q K tính 0.</p>
     <p class="rule">Ba lá đều là J, Q, K là Ba Tây, lớn nhất. Sau đó 9 nút xuống 1 nút, thấp nhất là Bù (0 nút). Không so chất.</p>

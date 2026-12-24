@@ -289,7 +289,7 @@ function pkRank(h) {
 const pkBo = (h, k) => h.map(c => k >= 0 && (![2, 6, 7, 8].includes(k) || h.filter(x => x[0] === c[0]).length > 1));
 PLAY.poker = (h = null, msg = 'Chọn mức rồi chia bài', hit = -1) => {
   const bo = h && pkBo(h, hit);
-  $('body').innerHTML = `<h2>Poker Năm Lá</h2>${balance()}<div class="table hand">${(h || Array(5).fill(null)).map((c, i) => `<span class="pk-la ${bo?.[i] ? 'len' : ''}">${cardSvg(c)}</span>`).join('')}</div><p class="msg">${msg}</p>${chipsRow()}
+  $('body').innerHTML = `<h2>Poker Năm Lá</h2>${balance()}<div class="table hand">${(h || Array(5).fill(null)).map((c, i) => `<span class="pk-la ${bo?.[i] ? 'len' : ''}">${cardSvg(c)}</span>`).join('')}</div><p class="msg">${msg}</p>${chipsSanh('poker')}
     <button class="go" id="deal">Chia bài</button><div class="pays">${PK.map(([n, m], i) => `<span class="${i === hit ? 'got' : ''}">${n}<b>x${m}</b></span>`).join('')}</div>`;
   onStake(() => PLAY.poker(h, msg, hit));
   $('deal').onclick = () => {

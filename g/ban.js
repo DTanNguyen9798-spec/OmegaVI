@@ -88,7 +88,7 @@ function bnHist(id, look) {
   return `<div class="bn-hist" aria-label="Lịch sử 10 ván, mới nhất bên phải"><div class="bn-beads">${h.map(x => `<i style="--k:${look.kinds.find(k => k[0] === look.kind(x))[2]}">${look.label(x)}</i>`).join('')}</div>
     <div class="bn-stat"><div class="bn-meter">${kinds.map(([, c, n]) => n ? `<s style="flex:${n};background:${c}"></s>` : '').join('')}</div><small>${kinds.map(([name, , n]) => `${name} ${n}`).join(' · ')}</small></div></div>`;
 }
-const bnDock = (id, verb, total) => `<div class="bn-dock">${chipsRow()}<div class="acts"><button class="go" id="bnGo" ${total ? '' : 'disabled'}>${verb} (${fmt(total)})</button><button class="go alt" id="bnClear" ${total ? '' : 'disabled'}>Xóa đặt</button><button class="go alt" id="bnAgain" ${bnMem(id).last ? '' : 'disabled'}>Đặt lại</button></div></div>`;
+const bnDock = (id, verb, total) => `<div class="bn-dock">${chipsSanh(id)}<div class="acts"><button class="go" id="bnGo" ${total ? '' : 'disabled'}>${verb} (${fmt(total)})</button><button class="go alt" id="bnClear" ${total ? '' : 'disabled'}>Xóa đặt</button><button class="go alt" id="bnAgain" ${bnMem(id).last ? '' : 'disabled'}>Đặt lại</button></div></div>`;
 // Gan su kien chung. ms(ket qua): thoi gian dien; text(ket qua): cau bao
 function bnBind(id, view, render, ms, kind, text) {
   const bets = bnBets[id], idle = { res: view.res, look: view.look };

@@ -105,8 +105,9 @@ const TU = {
   caothe: g => { const n = CT_HE.map((_, i) => g.o.filter(x => x === i).length); return g.o.length !== 9 || tong(n) !== 9 || n.some(x => x > 3) || n.filter(x => x === 3).length > 1 ? 'thẻ xếp sai luật' : ''; },
 };
 
+// sanh: { tro: [muc duoc phep] } cua cac tro quan tri da dat muc rieng (quantri.js mucHop). giaPhao: { tro: gia vien phao / muc dan }
 // chinh: cac tro dang hay vua doi muc tra (quantri.js), bang he so goc o tren khong con dung nen bo qua cac phep so theo he so
-function soi(cu, moi, { bu = 0, now = Date.now(), chinh = new Set() } = {}) {
+function soi(cu, moi, { bu = 0, now = Date.now(), chinh = new Set(), sanh = {}, giaPhao = {} } = {}) {
   const ra = [], bao = (ma, nd, chip = 0) => ra.push({ ma, nd, chip: Number.isSafeInteger(Math.round(chip)) ? Math.round(chip) : 0 });
   try {
     const van = moi.played - cu.played;
@@ -119,7 +120,7 @@ function soi(cu, moi, { bu = 0, now = Date.now(), chinh = new Set() } = {}) {
     for (let k = 0; k <= L.length; k++) {
       const cuoi = L.slice(k);
       if (cuoi.length !== Math.min(C.length, 20 - k) || !bang(cuoi, C.slice(0, cuoi.length))) continue;
-      const l = soiVan(cu, moi, L.slice(0, k), { bu, now, chinh, du: k < 20 || van <= 20, van });
+      const l = soiVan(cu, moi, L.slice(0, k), { bu, now, chinh, sanh, giaPhao, du: k < 20 || van <= 20, van });
       if (!nhat || l.length < nhat.length) nhat = l;
       if (!l.length) break;
     }
@@ -128,7 +129,7 @@ function soi(cu, moi, { bu = 0, now = Date.now(), chinh = new Set() } = {}) {
   } catch { bao('hinh_dang', 'Ván đang dở có hình dạng lạ, không đọc được', (moi.chip || 0) - (cu.chip || 0)); }
   return ra;
 }
-function soiVan(cu, moi, them, { bu, now, du, van, chinh }) {
+function soiVan(cu, moi, them, { bu, now, du, van, chinh, sanh, giaPhao }) {
   const ra = [], nho = them.filter(([g]) => laLuoi(moi.live[g])).length; // van dat duoi 10 chip khong tang so van: chi ban ca co
   if (van >= 0 && van <= 20 && (them.length < van || them.length - van > nho)) ra.push(['so_van', `Số ván tăng ${van} nhưng lịch sử thêm ${them.length} dòng`]);
 
@@ -147,6 +148,7 @@ function soiVan(cu, moi, them, { bu, now, du, van, chinh }) {
     if (-net > dat) ra.push(['dat_qua', `${g}: thua ${vi(-net)} trong khi chỉ đặt được tối đa ${vi(dat)}`, net]);
     else if (net > dat * (cao - 1) + .999) ra.push(['thang_qua', `${g}: thắng ${vi(net)}, cao nhất theo luật là ${vi(Math.floor(dat * (cao - 1)))}`, net]);
     else if (he && !he.some(h => khopHe(net, h, dat))) ra.push(['so_la', `${g}: lãi lỗ ${vi(net)} không khớp mức đặt và hệ số nào`, net]);
+    else if (he && sanh[g] && ![...sanh[g], cu.live[g]?.bet].some(m => he.some(h => Math.abs(m * h - m - net) < 1))) ra.push(['so_la', `${g}: lãi lỗ ${vi(net)} không khớp mức nào của sảnh`, net]);
     co += net;
   }
 
@@ -167,12 +169,17 @@ function soiVan(cu, moi, them, { bu, now, du, van, chinh }) {
   for (const [id, b] of Object.entries(moi.live)) {
     if (!isObj(b) || b.dev || bang(b, cu.live[id])) continue;
     if (laLuoi(b)) {
-      const ca = tong(Object.values(b.got));
-      if (![b.bet, b.back, b.shots, b.air, b.airN].every(nat) || b.air > b.bet || b.bet > b.shots * 5000 || ca > b.shots || b.back > ca * 5000 * 150) ra.push(['van_do', `${id}: số viên, số chip bắn và số chip thu không khớp nhau`, b.back - b.bet]);
+      const ca = tong(Object.values(b.got)), vien = Math.max(...sanh[id] || [5000]), phi = b.phi ?? 0; // phi: phi doi sang phao, nam trong b.bet
+      const gia = Math.ceil(vien * (giaPhao[id] || 1)); // gia x1,5 voi muc le: trinh duyet lam tron len (luGia)
+      // Me do tu truoc khi quan tri ha muc: phan da ghi so giu nguyen, chi vien moi theo muc moi
+      const a = cu.live[id], tiep = mo(a) && laLuoi(a) && !them.some(l => l[0] === id && !b.done), cuCa = tiep ? tong(Object.values(a.got)) : 0;
+      const maxBan = Math.max(b.shots * gia, tiep ? a.bet - (a.phi ?? 0) + Math.max(0, b.shots - a.shots + a.airN) * gia : 0), maxThu = Math.max(ca * vien * 150, tiep ? a.back + Math.max(0, ca - cuCa) * vien * 150 : 0);
+      if (![b.bet, b.back, b.shots, b.air, b.airN, phi].every(nat) || b.air > b.bet || b.bet - phi > maxBan || ca > b.shots || b.back > maxThu) ra.push(['van_do', `${id}: số viên, số chip bắn và số chip thu không khớp nhau`, b.back - b.bet]);
       continue;
     }
     const loi = chinh.has(id) && id === 'hainhip' ? '' : TU[id]?.(b); if (loi) ra.push(['van_do', `${id}: ${loi}`]);
     if (mo(b) && !(Array.isArray(b.bets) ? b.bets.every(x => hopCuoc(x.n)) : hopCuoc(b.bet))) ra.push(['dat_la', `${id}: mức đặt ${vi(giam(b))} không có trên bàn`]);
+    else if (sanh[id] && cu.live[id]?.bet !== b.bet && !sanh[id].includes(id === 'demla' ? b.gia : b.bet)) ra.push(['dat_la', `${id}: mức đặt ${vi(+b.bet || 0)} không có trong sảnh`]);
     if (id === 'dieu' && b.done && b.out && Math.log(b.out / 100) / 8e-5 > now - b.t0 + 60000) ra.push(['dong_ho', `dieu: thu ở ${b.out / 100}x sớm hơn thời gian bay cần có`]);
     const moiNhat = them.find(l => l[0] === id);
     if (b.done && moiNhat && TINH[id] && !chinh.has(id) && TINH[id](b) !== moiNhat[1]) ra.push(['sai_ket_qua', `${id}: ván ra ${vi(TINH[id](b))} nhưng lịch sử ghi ${vi(moiNhat[1])}`, moiNhat[1] - TINH[id](b)]);

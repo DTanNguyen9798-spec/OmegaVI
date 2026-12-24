@@ -327,7 +327,7 @@ PLAY.xidach = (msg = '', moi = {}) => {
   const cho = (cls, chu, ten) => `<div class="xd-cho ${cls}"><span aria-hidden="true">${chu}</span><p class="diem">${ten}</p></div>`;
   $('body').innerHTML = `<h2>Xì Dách</h2>${balance()}<div class="xdban ${g ? '' : 'trong'}">${hopBai}${cho('xd-nc', 'C', `Nhà cái${!g || on ? '' : `: ${score(g.b)}`}`)}${hang(g ? g.b : [], `cai ${kq < 0 ? 'an' : kq > 0 ? 'kem' : ''}`, on)}
     <div class="xd-giua">${g && (on || kq !== undefined) ? `<span class="coc" ${kq > 0 ? 'data-coc' : ''}><img src="${chipAnh(g.bet)}" alt=""><b>${fmt(g.bet)}</b></span>` : ''}</div>${hang(g ? g.me : [], `ban ${kq > 0 ? 'an' : kq < 0 ? 'kem' : ''}`)}${cho('xd-toi', 'B', g ? `Bạn: ${score(g.me)}` : 'Bạn')}</div>
-    <p class="msg">${msg || (on ? `Đang đặt ${fmt(g.bet)}` : 'Chọn mức rồi chia bài')}</p>${on ? '<div class="acts"><button class="go" id="hit">Rút thêm</button><button class="go alt" id="stand">Dừng</button></div>' : chipsRow() + '<button class="go" id="deal">Chia bài</button>'}
+    <p class="msg">${msg || (on ? `Đang đặt ${fmt(g.bet)}` : 'Chọn mức rồi chia bài')}</p>${on ? '<div class="acts"><button class="go" id="hit">Rút thêm</button><button class="go alt" id="stand">Dừng</button></div>' : chipsSanh('xidach') + '<button class="go" id="deal">Chia bài</button>'}
     <p class="rule">Gần 21 hơn thì thắng, quá 21 là thua. Nhà cái rút tới 17. Hai lá đầu được 21 ăn 3:2.</p>`;
   onStake(() => PLAY.xidach(msg));
   // Dien: chia xen ke hai ben, lat la up, roi nha cai rut tung la. Tra ve so ms
@@ -383,7 +383,7 @@ PLAY.caothap = (msg = '', kq = '') => {
   $('body').innerHTML = `<h2>Cao Thấp</h2>${balance()}<div class="ct-lich" role="img" aria-label="Các lá đã ra trong lượt">${lich.slice(-12).map(c => `<span>${ctMat(c)}</span>`).join('')}</div>
     <div class="ct-khu">${nut('lo', 'Thấp', 'thấp', down)}<div class="ctsan ct ${kq}">${g && ctCu ? ctLa(ctCu, 'cu') : ''}${ctLa(g ? g.c : null, 'moi')}${hopBai}${kq === 'dung' ? '<b class="ct-dau">✓ Đúng</b>' : kq === 'sai' ? '<b class="ct-dau">✕ Chưa đúng</b>' : ''}${on || kq === 'lay' ? `<span class="coc chong" data-coc>${`<img src="${chipAnh(g.bet)}" alt="">`.repeat(Math.min(9, g.n + 1))}<b>${fmt(Math.floor(g.pot))}</b></span>` : ''}</div>${nut('hi', 'Cao', 'cao', up)}</div>
     <p class="msg">${msg || (on ? `Đang giữ ${fmt(Math.floor(g.pot))} chip` : 'Chọn mức rồi lật lá đầu')}</p>
-    ${on ? `<button class="ct-dung" id="take" ${g.n ? '' : 'disabled'}>Dừng, lấy <u>${fmt(Math.floor(g.pot))}</u></button>` : chipsRow() + '<button class="ct-batdau" id="start">Lật bài</button>'}
+    ${on ? `<button class="ct-dung" id="take" ${g.n ? '' : 'disabled'}>Dừng, lấy <u>${fmt(Math.floor(g.pot))}</u></button>` : chipsSanh('caothap') + '<button class="ct-batdau" id="start">Lật bài</button>'}
     <p class="rule">Đoán lá sau cao hay thấp hơn. Bằng nhau tính là thua. A lớn nhất, 2 nhỏ nhất.</p>`;
   onStake(() => PLAY.caothap(msg));
   const lat = (ms, net, bet) => { if (!still()) { stopReveal(); chiaBai(document.querySelector('#body .la.moi'), 0, { cham: 420 }); } reveal(ms, 'bai', net, bet); };
