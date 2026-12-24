@@ -31,6 +31,7 @@ Tắt game: bấm `Ctrl + C` trong cửa sổ đó.
 Vài trò mới ở sảnh:
 - **Vòng Quay Lộc:** chọn mức, bấm **Quay**.
 - **Lô Tô:** chọn tờ và mức, bấm mua rồi xem rút bi.
+- **Đua Thú:** chọn mức, chạm con thú muốn đặt (đặt được nhiều con), bấm **Đua**. Chạm đường đua để bỏ qua.
 - **Poker Đổi Bài:** bấm **Chia bài**, chạm lá muốn giữ, rồi bấm **Đổi**.
 - **Leo Tháp:** chọn độ khó, bấm **Vào tháp**, chọn ô từng tầng. Bấm **Dừng, lấy** để nhận thưởng.
 - **Cào Thẻ:** bấm **Mua thẻ**, rồi cào hoặc bấm **Mở hết**.
@@ -48,14 +49,14 @@ Vài trò mới ở sảnh:
 - **Bảo vệ:** xác thực hai lớp, đổi mật khẩu, vai trò từng quản trị, cảnh báo.
 
 ## 5. Sao lưu
-Khi máy chủ đang chạy (`node server.js`), game **tự sao lưu mỗi 24 giờ** và giữ 14 bản gần nhất, tên `tu-dong-...db` trong `data\sao-luu`. Mỗi bản được mở thử xong mới tính là đạt; hỏng thì báo ở mục **Bảo vệ** và giữ nguyên các bản cũ. Muốn đổi, thêm vào tệp `may-chu.env` (tạo cạnh `server.js`) rồi chạy lại máy chủ:
+Sao lưu tự động **đang tắt sẵn**. Muốn bật, thêm vào tệp `may-chu.env` (tạo cạnh `server.js`) rồi chạy lại máy chủ:
 ```
-# số giờ giữa hai lần, 0 là tắt
+# số giờ giữa hai lần, bỏ trống hay 0 là tắt
 SAO_LUU_GIO=24
 # số bản tự động được giữ
 SAO_LUU_GIU=14
 ```
-Máy tắt thì không sao lưu; bật lại, quá hạn là chép ngay. Bản Dev không tự sao lưu.
+Bản sao tên `tu-dong-...db` nằm trong `data\sao-luu`, mỗi bản được mở thử xong mới tính là đạt. Khi quá số bản, máy xóa bản `tu-dong-` cũ nhất; bản chép tay không bị đụng. Bản mới hỏng, ổ đĩa sắp đầy, hoặc bản cũ có nhiều dữ liệu hơn bản mới thì không xóa và báo ở mục **Bảo vệ**. Máy tắt thì không sao lưu; bật lại, quá hạn là chép ngay. Bản Dev không tự sao lưu.
 
 ```
 node server.js --sao-luu
@@ -148,7 +149,7 @@ Các bước:
 4. Cài phần lo HTTPS ở phía trước, chuyển tới `http://127.0.0.1:8123` và giữ nguyên tên miền (header `Host`).
 5. Cho `node server.js` tự chạy lại khi máy khởi động (systemd hoặc pm2), chạy bằng tài khoản thường, không dùng root.
 6. Tường lửa: chỉ mở cổng HTTPS (Cloudflare Tunnel thì không cần mở cổng nào). Không mở 8123.
-7. Máy chủ tự sao lưu mỗi ngày (mục 5). Đặt việc chép `sao-luu` sang máy khác. Mỗi tháng thử `--thu-khoi-phuc`.
+7. Bật sao lưu tự động (`SAO_LUU_GIO=24`, mục 5). Đặt việc chép `sao-luu` sang máy khác. Mỗi tháng thử `--thu-khoi-phuc`.
 
 Đổi máy chủ: dừng máy cũ, chép thư mục dữ liệu và `may-chu.env` sang máy mới, trỏ tên miền về IP mới. Danh sách kiểm và chi phí: `docs/phong-thu.md`.
 

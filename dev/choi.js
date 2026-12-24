@@ -86,7 +86,7 @@
   });
   gan('duathu', ['dtGo'], () => {
     const cua = { ...dtBets };
-    return { cuoc: { cua }, tong: cong(cua), bao: loi => PLAY.duathu(loi), ghi: () => { dtBets = {}; }, dien: r => dtDien(r.kq.thu, cua, r.dat, r.tra), chan: () => dtBan };
+    return { cuoc: { cua }, tong: cong(cua), bao: loi => PLAY.duathu(loi), ghi: () => { dtBets = {}; }, dien: r => dtDien(r.kq.thu, cua, r.dat, r.tra, r.tra + (r.hu || 0)), chan: () => dtBan };
   });
   gan('sicbo', ['sbshake'], a => {
     const cua = { ...sbBets };

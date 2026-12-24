@@ -64,3 +64,26 @@ test('soi.js nhận đúng các mức trả của trò', () => {
   for (const [, , , he] of J('DT')) assert.deepEqual(thu(Math.round(100 * he)), [], String(he));
   assert.ok(thu(30000).length);
 });
+test('nổ hũ khi đang đua: số dư chưa cộng, bàn báo đang diễn, tin và biển thắng đợi đua xong', () => {
+  const r = JSON.parse(nap()(`JSON.stringify((() => {
+    w = { chip: 1e6, live: {}, log: [], prog: {}, played: 0, calm: true }; stake = 100;
+    const hen = [], tin = [], mung = [], rutCu = dtRut, dienCu = dtDien, henCu = setTimeout, rndCu = rnd, timCu = document.querySelector;
+    window.noHu = x => tin.push(x.chip); window.celebrate = (...a) => mung.push(a); setTimeout = (f, ms = 0, ...a) => { hen.push([f, a]); return hen.length; };
+    document.querySelector = s => s.includes('aria-busy=true') && $('body').innerHTML.includes('aria-busy="true"') ? {} : null;
+    const chayHen = () => hen.splice(0).forEach(([f, a]) => f(...a));
+    $('body').inert = false; dtRut = () => ['bao', 'ho', 'huou', 'soi', 'ngua', 'bo']; rnd = () => 0;
+    try {
+      TILE.ap({ duathu: 85, 'hu:duathu': { n: 10, x: 1, bat: true } });
+      dtDien = eval('(' + dienCu.toString().replace('still()', 'false') + ')');
+      dtBets = { ho: 100 }; PLAY.duathu(); $('dtGo').onclick();
+      const ngay = tin.length; chayHen(); chayHen();
+      const giua = { html: $('body').innerHTML, chip: w.chip, ngay, mung: mung.length };
+      dtXong(); chayHen(); chayHen();
+      return { giua, html: $('body').innerHTML, tin, mung };
+    } finally { TILE.ap({}); dtRut = rutCu; dtDien = dienCu; setTimeout = henCu; rnd = rndCu; document.querySelector = timCu; delete window.noHu; dtStop(); dtBets = {}; }
+  })())`));
+  assert.equal(r.giua.chip, 1e6); assert.equal(r.giua.ngay, 0); assert.equal(r.giua.mung, 0);
+  assert.match(r.giua.html, /Chip: <b>999\D?900</); assert.match(r.giua.html, /aria-busy="true"/);
+  assert.match(r.html, /Chip: <b>1\D?000\D?000</); assert.match(r.html, /aria-busy="false"/);
+  assert.deepEqual(r.tin, [100]); assert.ok(r.mung.some(x => x[0] === 100));
+});
