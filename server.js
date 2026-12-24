@@ -464,7 +464,7 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
   Object.assign(routes, casino.routes({ pub, player }));
   const qt = require('./quantri.js').gan({ store, laDev: q('PRAGMA application_id').get().application_id === DAU_DEV, Err, GAMES, blank, day, cfg, setCfg, lim, reason, getPlayer, mine, putW, full, player, pub, playerOf });
   Object.assign(routes, qt.routes);
-  if (dev) { Object.assign(routes, dev.routes({ store, pub, player, playerOf, mine, putW, countPlays, publicCfg, startSession, phatNoHu, lim, skTien, chot: qt.luu })); qt.noiDev(); }
+  if (dev) { Object.assign(routes, dev.routes({ store, pub, player, playerOf, mine, putW, countPlays, publicCfg, startSession, phatNoHu, lim, skTien, chot: qt.luu, nguon: qt.nguon })); qt.noiDev(); }
   // Phan them (gioi thieu, hoa hong; dau tu mo phong): CHI ban DEV. LIVE khong co duong API, trang hay o nao cua no. Tung tep tu lo duong, tep tinh va html cua minh
   const them = dev ? ['./gioithieu.js', './dautu.js', './baocao-dev.js'].map(m => require(m).gan({ store, Err, mine, putW, player, pub, admin, getPlayer, reason, lim, qt })) : [];
   for (const x of them) Object.assign(routes, x.routes);
