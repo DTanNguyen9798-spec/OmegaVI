@@ -57,3 +57,17 @@ Cách dựng (cần bpy), chạy trong `assets/generated/nguon`, <tam> là thư 
 - H4/H5: `python vatpham.py <tam> macu,makhi,ththuyen,kbngoc`.
 
 Gộp: nhánh claude/omegavi-ban-local-kiayj2 xung đột với nhánh này ở mini.js, g/slot.js, g/sanhsong.js (chưa gộp ở máy chủ dự án).
+
+## Việc mới (chủ dự án giao 24/12): nạp chip mô phỏng và VIP, CHỈ DEV
+
+Chưa làm. Dựng trên cửa hàng mô phỏng (`cuahang.js`, `qt-cuahang.html`) và sổ cái có sẵn ở nhánh cloud `claude/omegavi-ban-local-kiayj2`, nên làm sau khi gộp hai nhánh. Đụng chip: agent Opus review.
+
+Phạm vi: mọi số tiền là giả lập và ghi rõ như vậy trên màn hình. Không nối ngân hàng, ví, nhà mạng thật; không nhận số tài khoản hay mã thẻ thật. Chip không rút, không đổi ra tiền (`PLAN.md`). Mã không được nằm trong gói LIVE, có test chặn.
+
+1. **Nạp giả lập, người chơi:** chọn "Ngân hàng giả lập" hoặc "Thẻ cào giả lập", xem tài khoản nhận giả, nội dung chuyển khoản là tên tài khoản, có nút chép. Trạng thái: chờ, đã cộng, cần xem tay, từ chối.
+2. **App ngân hàng giả lập:** trang riêng, cài được như app (PWA), để gõ số tiền và nội dung rồi bấm "Chuyển". Giao dịch giả tới máy chủ DEV ngay. Chỉ nhận nguồn từ trang này, không có cổng nhận từ ngoài.
+3. **Khớp giao dịch:** bỏ dấu, hoa thường, khoảng trắng thừa; khớp đúng một tài khoản thì tự cộng. Sai tên, thiếu nội dung, khớp nhiều người, vượt mức thì vào hàng chờ xem tay. Mỗi mã giao dịch chỉ cộng một lần.
+4. **Quản trị:** thêm, sửa, tắt, xóa tài khoản nhận giả; bật tắt tự cộng; đặt mức chip và mức tối đa.
+5. **Chăm sóc khách hàng:** danh sách giao dịch theo thời gian thực, lọc, gán người chơi, cộng tay hoặc từ chối kèm lý do. Phân quyền; ghi ai làm, lúc nào; mọi lần cộng đi qua sổ cái.
+6. **VIP:** hạng theo tổng nạp giả lập, ngưỡng chỉnh được ở quản trị. Quyền lợi: huy hiệu, khung, bàn riêng, hỗ trợ ưu tiên, nhân viên phụ trách. Không đổi tỉ lệ trả theo hạng, không thưởng để gỡ thua. Mọi hạng đều tự đặt được giới hạn nạp và tạm nghỉ.
+7. **Test:** giao dịch trùng, hai yêu cầu cùng lúc, tên gần giống, cộng tay trùng cộng tự động, người không có quyền, tổng sổ khớp ví, gói LIVE không chứa mã này.
