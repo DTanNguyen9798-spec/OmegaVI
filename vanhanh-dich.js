@@ -117,7 +117,7 @@ Vĩnh viễn|Permanent
 Lịch sử đơn|Order history
 Đơn|Order
 Lúc|Time
-Gói|Pack
+Gói chip|Chip pack
 Trạng thái|Status
 Chưa có đơn nào.|No orders yet.
 Yêu cầu hoàn|Request a refund
