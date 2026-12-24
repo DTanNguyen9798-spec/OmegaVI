@@ -63,6 +63,7 @@ C. Các trò còn lại: đối chiếu đặc tả và dựng hình mới, mỗ
 - 24/12 (cloud): Opus review commit `9c304c1` (cộng dồn hoa hồng ngày, chỉ mục): không thấy lỗi chip, không sửa mã. Tổng ngày đọc lại từ sổ ở đầu mỗi lượt chốt, trong cùng giao dịch, nên hoàn tác, gửi song song và qua ngày không làm lệch. Thêm test cho hoàn tác giữa lượt, song song, qua ngày, hạ và nâng trần, kho cũ chưa có chỉ mục (`test/gioithieu.test.js`).
 
 ## Đã tự chọn
+- Món đổi thưởng cho chip (DEV, đụng chip, 24/12): mỗi món có tổng chip được phát, hết thì tự ẩn; phần có thể phát thêm tính vào hạn mức ngày (2 triệu, trừ Chủ) và mức 10 triệu cần người thứ hai duyệt. Làm món rẻ hơn thì tính lại toàn bộ phần còn lại; tính cả món đang tắt. Món cũ chưa có mức thì tạm ẩn tới khi đặt. LIVE không đổi. Chưa có agent khác review.
 - Nhiều tài khoản (DEV): lưu mã bằm của dải mạng và cookie ngẫu nhiên 30 ngày; chỉ cảnh báo, khóa thưởng bằng tay (vai Chủ), không tự trừ chip.
 - Ngưỡng nghi đặt hai cửa: có liên hệ 3 ván; người lạ 10 ván và từ 80% ván chung.
 - Sao lưu tự động (chỉ LIVE) mặc định 24 giờ, giữ 14 bản `tu-dong-*`; bản chép tay không bị xóa. Cảnh báo ra ngoài tắt sẵn, chỉ gửi loại cảnh báo, tối đa 20 tin mỗi giờ.
