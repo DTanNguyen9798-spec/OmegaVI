@@ -296,6 +296,7 @@ function taoChoi({ store, skTien, Err, player, mine, putW, countPlays, publicCfg
   let soGhi = 0; // ban ca ghi nhieu dong: don dong qua han ca trong luc chay
   const ghiVan = (p, ma, tro, cuoc, dat, tra, w, kq, kb, hu = 0) => {
     if (++soGhi % 1000 === 0) q('DELETE FROM choi_van WHERE luc < ?').run(Date.now() - GIU);
+    store.lyDo?.(p.id, 'chip', tra + hu - dat, (kb ? 'epbai:' : 'van:') + tro, ma);
     const v = { tro, kq: JSON.stringify(kq), dat, tra: tra + hu, hu, chip: w.chip, ver: putW(p, w), kb };
     q('INSERT INTO choi_van(pid, ma, tro, luc, cuoc, dat, tra, chip, ver, kq, kb, hu) VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)').run(p.id, ma, tro, Date.now(), JSON.stringify(cuoc), dat, v.tra, v.chip, v.ver, v.kq, v.kb, hu);
     if (hu) onHu(p.name, tro, hu); // sau khi ghi van: loi truoc do thi giao dich huy va khong phat tin

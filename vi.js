@@ -1,0 +1,62 @@
+// Khoa vi (buoc 7, dang chay o DEV): vi chi doi o may chu. PUT /api/save chi nhan cai dat; vong quay, doi diem lay chip nam o day.
+// Chuyen sang LIVE: goi gan() nay tu server.js thay vi tu dev.js, cung luc voi choi.js.
+const crypto = require('node:crypto'), { dangGiu } = require('./quantri.js');
+const PRIZES = [10, 20, 30, 50, 80, 100]; // nhu app.js (test so hai bang)
+const isObj = v => v !== null && typeof v === 'object' && !Array.isArray(v), dung = v => typeof v === 'boolean';
+// Cai dat trinh duyet duoc luu. Khong muc nao dinh toi chip, diem, ket qua hay thong ke
+const CAI = {
+  sound: dung, calm: dung, calmTay: dung, music: dung, txNan: dung,
+  vol: v => typeof v === 'number' && v >= 0 && v <= 1,
+  fav: v => Array.isArray(v) && v.length <= 100 && v.every(x => typeof x === 'string' && /^[\w-]{1,40}$/.test(x)),
+  deo: v => isObj(v) && Object.values(v).every(x => typeof x === 'string' && x.length <= 40), // quantri.js luu() bo mon chua co
+  dvHist: v => Array.isArray(v) && v.length <= 10 && v.every(x => Array.isArray(x) && x.length === 2 && x.every(n => Number.isSafeInteger(n) && n >= 0)),
+};
+// Phan chi de ve nam trong w.live: bang cau va cua cu cua ban cuoc, the cao da lat, la danh dau giu
+const VE = {
+  ...Object.fromEntries(['roulette', 'baccarat', 'longho'].map(tro => [tro, (cu, v) => v.done === true && !dangGiu({ x: cu }) && JSON.stringify(v).length < 3000 ? { done: true, hist: Array.isArray(v.hist) ? v.hist : [], last: isObj(v.last) ? v.last : null } : cu])),
+  caothe: (cu, v) => cu && v.mo === true ? { ...cu, mo: true } : cu,
+  pokerdoi: (cu, v) => cu && !cu.done && Array.isArray(v.giu) && v.giu.length === 5 ? { ...cu, giu: v.giu.map(x => x ? 1 : 0) } : cu,
+};
+const TIEN = ['chip', 'free', 'paid', 'locked', 'spins', 'spun', 'doi', 'played', 'devCong', 'devBu'];
+
+function gan({ store, Err, player, admin, getPlayer, mine, putW, chot, ghiNghi, day }) {
+  const { q, tx } = store, bad = (m = 'Dữ liệu không hợp lệ') => { throw new Err(400, m); };
+  // Van do cu do trinh duyet giu (tu truoc khi khoa): khong ai choi not duoc nua nen tra lai chip dang dat, mot lan luc mo may chu
+  tx(() => {
+    for (const p of q("SELECT * FROM players WHERE w LIKE '%\"live\":{\"%'").all()) {
+      const cu = JSON.parse(p.w), do_ = Object.entries(cu.live || {}).filter(([, g]) => isObj(g) && !g.done && !g.may); if (!do_.length) continue;
+      const w = structuredClone(cu); for (const [tro] of do_) delete w.live[tro];
+      const n = Math.max(0, dangGiu(cu.live) - dangGiu(w.live)); w.chip += n; if (!Number.isSafeInteger(w.chip)) continue;
+      store.lyDo(p.id, 'chip', n, 'hoanvan'); chot(p, cu, w); putW(p, w);
+    }
+  });
+  const doiVi = (c, sua) => { const cu = mine(c), w = structuredClone(cu), ra = sua(w, cu); chot(c.player, cu, w); return { ver: putW(c.player, w), ...ra, vi: Object.fromEntries(['chip', 'free', 'paid', 'spun', 'spins', 'doi'].map(k => [k, w[k]])) }; };
+  const routes = {
+    'PUT /api/save': player(65536, c => {
+      const cu = mine(c), x = c.body.w, w = structuredClone(cu); if (!isObj(x)) bad('Bản lưu sai');
+      for (const [k, ok] of Object.entries(CAI)) if (Object.hasOwn(x, k)) { if (!ok(x[k])) bad(`Bản lưu sai ở mục ${k}`); w[k] = x[k]; }
+      if (isObj(x.live)) for (const [tro, ve] of Object.entries(VE)) if (isObj(x.live[tro])) { const g = ve(cu.live?.[tro], x.live[tro]); if (g) w.live = { ...w.live, [tro]: g }; }
+      // Sanh chi gui cai dat: goi co kem so tien khac vi la ban sua tay (hay tab mo tu ban cu). Khong nhan, chi ghi lai
+      const la = TIEN.filter(k => Object.hasOwn(x, k) && x[k] !== cu[k] && !(x[k] === 0 && cu[k] === undefined));
+      if (la.length) ghiNghi(store, c.player.id, [{ ma: 'ghi_vi', nd: `Tự gửi ${la.map(k => `${k} = ${String(JSON.stringify(x[k])).slice(0, 30)} (ví ${JSON.stringify(cu[k]) ?? 'trống'})`).join(', ')}: máy chủ không nhận`, chip: 0 }]);
+      chot(c.player, cu, w);
+      return { ver: putW(c.player, w) };
+    }),
+    'POST /api/quay': player(1024, c => doiVi(c, w => {
+      if (w.spun !== day()) w.spun = day(); else if (w.spins > 0) w.spins--; else bad('Hôm nay bạn đã hết lượt quay');
+      const i = crypto.randomInt(PRIZES.length); w.free += PRIZES[i];
+      return { i, diem: PRIZES[i] };
+    })),
+    // Nhu sanh: 10 diem = 100 chip, tieu diem thuong truoc, diem khoa khong dung duoc
+    'POST /api/doidiem': player(1024, c => doiVi(c, w => {
+      if (w.free + w.paid < 10) bad('Cần ít nhất 10 điểm');
+      if (!Number.isSafeInteger(w.chip + 100)) bad('Ví đã quá lớn.');
+      const f = Math.min(10, w.free); w.free -= f; w.paid -= 10 - f; w.chip += 100; w.doi = (w.doi || 0) + 10;
+      return {};
+    })),
+    'GET /api/admin/socai': admin(() => store.soCai.doiChieu()),
+    'GET /api/admin/socai/nguoi': admin(c => { const p = getPlayer(+c.query.get('id')); return { id: p.id, ten: p.name, dong: store.soCai.cua(p.id, 50, +c.query.get('truoc') || undefined) }; }),
+  };
+  return { routes };
+}
+module.exports = { gan, CAI: Object.keys(CAI), VE: Object.keys(VE), PRIZES };

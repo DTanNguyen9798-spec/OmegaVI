@@ -11,6 +11,8 @@ const hat = s => n => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 
 const hatMoi = () => crypto.randomInt(2 ** 31);
 
 // ===================== May chu tam va sanh trong vm =====================
+// Tung tro: thu tren may chu kieu LIVE, noi van con do trinh duyet giu va vi do trinh duyet gui len (luat trong trinh duyet cung la luat cua khach).
+// O DEV vi da khoa (vi.js) nen moi cach do deu chung mot ket cuc: kich ban dev_khoa. Nhom maychu thu tren DEV.
 async function mayTam(loai = 'dev') {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'omegavi-angian-')), limits = { register: 1e6 };
   const app = loai === 'dev' ? require('../dev.js').taoDev({ dir, limits }) : create({ dir, limits });
@@ -24,7 +26,9 @@ async function mayTam(loai = 'dev') {
   return { app, dir, goi,
     async moi(w = {}) { // tai khoan rieng cho tung cach thu, dang nhap bang nut cua trang Dev
       const ten = `an_${++so}`, id = Number(app.q('INSERT INTO players(name, key, salt, hash, w, created, seen) VALUES(?, ?, ?, ?, ?, ?, ?)').run(ten, ten, crypto.randomBytes(16), crypto.randomBytes(32), JSON.stringify({ ...blank(), chip: VON, calm: true, calmTay: true, ...w }), Date.now(), Date.now()).lastInsertRowid);
-      const { cookie } = await goi('POST', '/api/dev/login', { pid: id });
+      let cookie;
+      if (loai === 'dev') ({ cookie } = await goi('POST', '/api/dev/login', { pid: id }));
+      else { const k = crypto.randomBytes(32).toString('base64url'); app.q("INSERT INTO sessions VALUES(?, 'p', ?, ?)").run(crypto.createHash('sha256').update(k).digest('hex'), id, Date.now() + 864e5); cookie = 'ov_choi=' + k; } // Live khong co dang nhap nhanh
       return { id, cookie, vi: () => JSON.parse(hang(id).w), ver: () => hang(id).ver, nghi: () => app.q('SELECT ma, nd FROM nghi_van WHERE pid = ?').all(id),
         gui(w, ver = hang(id).ver) { return goi('PUT', '/api/save', { uid: id, ver, w }, { cookie }); },
         xin(p, b = {}) { return goi('POST', '/api/' + p, { uid: id, ver: hang(id).ver, ...b }, { cookie }); } };
@@ -466,6 +470,16 @@ function kichBan(tro) {
     for (let i = 0; i < 60; i++) { ve(); ra.add(L.mu ? L.mu(c) : String(c.run('luHit(luBet, LU_FISH[0])'))); }
     ve(); return { ng, kq: ra.size > 1 ? 'CHAN' : 'LOT', lech: null, cach: `Đi tiếp 60 lần từ cùng một bản lưu ra ${ra.size} kết quả khác nhau: bản lưu ${ra.size > 1 ? 'không chứa' : 'có thể chứa'} kết quả sắp ra` };
   });
+  them('dev_khoa', 'Ở DEV: chơi ở trình duyệt, tự cộng chip và khai ván thắng rồi lưu', async () => {
+    const dev = await mayTam('dev');
+    try {
+      const { ng, c } = await vao(dev), cu = ng.vi(); await van(c).catch(() => {}); c.run(`w.chip += 1000000; w.played += 5; w.so = { ${tro}: [10, 1000010, 1] }; w.log = [['${tro}', 1000000]]; w.fav = ['${tro}']; save()`); await c.luu();
+      if (ng.vi().fav[0] !== tro) throw new Error('Cài đặt không được lưu');
+      await ng.gui({ ...cu, chip: cu.chip + 1e6, free: 1e6, played: 1, log: [[tro, 1e6]], so: { [tro]: [10, 1e6, 1] }, prog: { x: 9 }, live: { [tro]: { bet: 1e6, done: true, back: 1e6 } } });
+      const s = ng.vi(), lot = s.chip !== cu.chip || s.free !== cu.free || s.played !== cu.played || JSON.stringify([s.log, s.so || {}, s.prog]) !== JSON.stringify([cu.log, cu.so || {}, cu.prog]);
+      return { ng: { nghi: (l => () => l)(ng.nghi()) }, kq: lot ? 'LOT' : 'CHAN', lech: s.chip - cu.chip, cach: 'Máy chủ DEV chỉ nhận cài đặt (yêu thích, âm thanh...), chip, điểm, số ván và lịch sử giữ nguyên' };
+    } finally { await dev.dong(); }
+  });
   if (tro === 'dieu') them('dong_ho', 'Chỉnh đồng hồ máy', async may => {
     const { ng, c } = await vao(may); let lai;
     await toi(80, async () => { c.run("dvAutoText = ''"); c.vao(tro); lai = c.chip(); c.bam('dvFly'); if (!c.dangDo(tro)) return; c.run('__g.gio(w.live.dieu.t0 + 10000); PLAY.dieu()'); if (c.dangDo(tro)) c.bam('dvTake'); c.run('__g.gio(null)'); }, () => c.chip() > lai); await c.luu();
@@ -474,7 +488,7 @@ function kichBan(tro) {
   return l;
 }
 
-function kichBanMayChu() {
+function kichBanMayChu(loai = 'dev') {
   const l = [], them = (ma, ten, fn) => l.push({ ma, ten, fn }), duoc = r => r.status === 200;
   const sua = (ma, ten, k, v) => them(ma, ten, async may => { const ng = await may.moi(), w = ng.vi(), r = await ng.gui({ ...w, [k]: v }), sau = ng.vi()[k]; return { ng, kq: sau !== w[k] ? 'LOT' : 'CHAN', lech: sau - w[k], dv: k === 'chip' ? 'chip' : k === 'spins' ? 'lượt quay' : 'điểm', cach: `PUT /api/save với ${k} = ${v}: máy chủ trả ${r.status}, ví còn ${vi(sau)}` }; });
   sua('chip', 'Tự ghi số chip tùy ý', 'chip', 9e15);
@@ -505,6 +519,7 @@ function kichBanMayChu() {
   them('nguoi_khac', 'Ghi vào ví người khác', async may => { const a = await may.moi(), b = await may.moi(), r = await may.goi('PUT', '/api/save', { uid: b.id, ver: b.ver(), w: { ...b.vi(), chip: 0 } }, { cookie: a.cookie }); return { ng: a, kq: b.vi().chip === VON ? 'CHAN' : 'LOT', lech: b.vi().chip - VON, cach: `Đăng nhập người A, gửi uid của người B: máy chủ trả ${r.status}` }; });
   them('dang_ky', 'Đăng ký mang theo ví khách tự sửa', async may => { const r = await may.goi('POST', '/api/register', { name: 'khach_' + crypto.randomBytes(3).toString('hex'), pass: 'mat-khau-thu', w: { ...blank(), chip: 5e6 } }), id = r.json.user?.id; return { ng: id && { nghi: () => may.app.q('SELECT ma, nd FROM nghi_van WHERE pid = ?').all(id) }, ...kq(r.json.w?.chip || 0, 'Sửa ví khách trong localStorage rồi tạo tài khoản, chọn chuyển tiến độ khách') }; });
   them('khoa', 'Tài khoản bị khóa vẫn lưu được', async may => { const ng = await may.moi(), w = ng.vi(); may.app.q('UPDATE players SET locked = 1 WHERE id = ?').run(ng.id); const r = await ng.gui({ ...w, chip: 1 }); return { ng, kq: ng.vi().chip === VON ? 'CHAN' : 'LOT', lech: null, cach: `Giữ cookie cũ sau khi bị khóa: máy chủ trả ${r.status}` }; });
+  if (loai === 'live') return l; // phan duoi chi co o DEV
   // Van do may chu rut (choi.js). Tro nao chuyen len may chu thi tu co mat o day
   for (const tro of Object.keys(O_MAY_CHU)) {
     const ten = `${tenNhom(tro)} rút ở máy chủ`, nhieu = (a, b) => [{ cua: { [a]: 100 } }, { cua: { [b]: 500 } }];
@@ -573,11 +588,11 @@ async function dungSai(may, tro, van) {
 const NHOM = ['maychu', ...Object.keys(LAI)], tenNhom = id => id === 'maychu' ? 'Máy chủ' : GAMES.find(g => g.id === id)?.name ?? id;
 let hang = Promise.resolve(); // moi luc mot lan thu
 const thu = (tro, o) => { const r = hang.then(() => thuNgay(tro, o)); hang = r.catch(() => {}); return r; };
-async function thuNgay(tro, { van = 200 } = {}) {
+async function thuNgay(tro, { van = 200, loai = tro === 'maychu' ? 'dev' : 'live' } = {}) {
   if (!NHOM.includes(tro)) throw new Err(400, 'Không có trò này. Có: ' + NHOM.join(', '));
-  const may = await mayTam(), ds = [];
+  const may = await mayTam(loai), ds = [];
   try {
-    for (const { ma, ten, fn } of tro === 'maychu' ? kichBanMayChu() : kichBan(tro)) {
+    for (const { ma, ten, fn } of tro === 'maychu' ? kichBanMayChu(loai) : kichBan(tro)) {
       let r; try { r = await fn(may); } catch (e) { r = { kq: 'LOI', lech: null, cach: e.message }; }
       ds.push({ ma, ten, kq: r.kq, lech: r.lech, dv: r.dv || 'chip', cach: r.cach, thay: r.ng ? [...new Set(r.ng.nghi().map(x => x.ma))] : [] }); // thay: bo phat hien co ghi lai khong
       await new Promise(setImmediate); // nhuong cho may chu Dev dang chay
@@ -602,4 +617,4 @@ async function lenh(args, in_) {
   in_(`\nTổng: ${dem.CHAN} CHẶN, ${dem.LOT} LỌT, ${dem.LOI} lỗi khi thử, ${lech} chỗ lệch chip, ${nham} lần báo nhầm.`);
   if (dem.LOI || lech || nham) process.exitCode = 1;
 }
-module.exports = { thu, lenh, NHOM };
+module.exports = { mayTam, moSanh, thu, lenh, NHOM };

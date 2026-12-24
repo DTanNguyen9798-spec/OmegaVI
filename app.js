@@ -112,9 +112,14 @@ const views = {
       <p id="out">${done ? 'Mai quay tiếp nhé' : `Còn ${spinsLeft()} lượt`}</p><button class="go" id="act" ${done ? 'disabled' : ''}>Quay</button>`;
     $('act').onclick = () => {
       if (!spinsLeft()) return;
-      const i = rnd(6), prize = PRIZES[i], out = $('out');
+      const may = window.quayMayChu?.(); // vi khoa o may chu: may chu rut va cong diem (g/net.js)
+      if (may) { $('act').disabled = true; may.then(i => i >= 0 && $('wheel') ? dien(i) : i >= 0 || views.spin()); return; }
+      const i = rnd(6);
       if (w.spun !== day()) w.spun = day(); else w.spins--;
-      w.free += prize; save(); lobby();
+      w.free += PRIZES[i]; save(); lobby(); dien(i);
+    };
+    const dien = i => {
+      const prize = PRIZES[i], out = $('out');
       $('act').disabled = true;
       $('wheel').style.transform = `rotate(${2160 - (i * 60 + 30) + rnd(41) - 20}deg)`;
       setTimeout(() => { out.textContent = `Trúng ${prize} điểm!`; if (out.isConnected) celebrate(prize, prize / 5); if (spinsLeft() && out.isConnected) { const a = $('act'); a.disabled = false; a.textContent = 'Quay tiếp'; a.onclick = () => views.spin(); } }, 3000);

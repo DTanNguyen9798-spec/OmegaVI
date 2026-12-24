@@ -173,7 +173,8 @@ function openDb(dir, laDev = false) {
     const promos = DEFAULT_CFG.promos.map(p => p.type === 'code' ? { ...p, code: crypto.randomBytes(4).toString('hex').toUpperCase() } : p);
     q('INSERT OR IGNORE INTO config VALUES(1, ?)').run(JSON.stringify({ off: [], promos }));
   }
-  return { db, q, tx, audit: (admin, action, detail) => q('INSERT INTO audit(at, admin, action, detail) VALUES(?, ?, ?, ?)').run(Date.now(), admin, action, detail) };
+  const so = laDev ? require('./socai.js').moSoCai({ db, q, tx }) : { tx }; // so cai: moi o ban Dev, Live chua doi
+  return { db, q, ...so, audit: (admin, action, detail) => q('INSERT INTO audit(at, admin, action, detail) VALUES(?, ?, ?, ?)').run(Date.now(), admin, action, detail) };
 }
 // Danh sach nghi van: moi nguoi, moi loai, moi ngay mot dong va dem so lan, nen gui don dap cung khong lam day o dia
 function ghiNghi({ q }, pid, ds) {
@@ -312,7 +313,7 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
   // Vai tro ghi ngay tung duong; ham dieu phoi ben duoi kiem truoc khi goi fn
   const routes = {
     'GET /api/state': pub(0, c => {
-      const p = playerOf(c), out = { moiTruong: MOI, cfg: publicCfg(), user: null };
+      const p = playerOf(c), out = { moiTruong: MOI, ...(dev && { khoaVi: dev.khoaVi }), cfg: publicCfg(), user: null };
       if (!p) return out;
       return { ...out, ...full(p), ...(c.query.get('ver') === String(p.ver) ? { w: undefined } : {}) };
     }),
@@ -322,7 +323,7 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
       return { moc: mocTin, ds: tin.filter(x => x.id > tu && x.id > han) };
     }),
     'POST /api/register': pub(65536, async c => {
-      const name = cleanName(c.body.name), pass = cleanPass(c.body.pass), w = c.body.w == null ? blank() : cleanW(c.body.w);
+      const name = cleanName(c.body.name), pass = cleanPass(c.body.pass), w = c.body.w == null || dev ? blank() : cleanW(c.body.w); // Dev: khach choi vi rieng, khong mang chip vao tai khoan
       lim.take(`r:${c.ip}`, LIM.register, 3600000);
       const key = name.toLowerCase(), taken = () => { if (q('SELECT 1 FROM players WHERE key = ?').get(key)) throw new Err(409, 'Tên này đã có người dùng.'); };
       taken();
@@ -464,7 +465,7 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
   Object.assign(routes, casino.routes({ pub, player }));
   const qt = require('./quantri.js').gan({ store, laDev: q('PRAGMA application_id').get().application_id === DAU_DEV, Err, GAMES, blank, day, cfg, setCfg, lim, reason, getPlayer, mine, putW, full, player, pub, playerOf });
   Object.assign(routes, qt.routes);
-  if (dev) { Object.assign(routes, dev.routes({ store, pub, player, playerOf, mine, putW, countPlays, publicCfg, startSession, phatNoHu, lim, skTien, chot: qt.luu, nguon: qt.nguon })); qt.noiDev(); }
+  if (dev) { Object.assign(routes, dev.routes({ store, pub, player, playerOf, mine, putW, countPlays, publicCfg, startSession, phatNoHu, lim, skTien, chot: qt.luu, nguon: qt.nguon, admin, getPlayer, ghiNghi, day })); qt.noiDev(); }
   // Phan them (gioi thieu, hoa hong; dau tu mo phong): CHI ban DEV. LIVE khong co duong API, trang hay o nao cua no. Tung tep tu lo duong, tep tinh va html cua minh
   const them = dev ? ['./gioithieu.js', './dautu.js', './baocao-dev.js'].map(m => require(m).gan({ store, Err, mine, putW, player, pub, admin, getPlayer, reason, lim, qt })) : [];
   if (dev) them.push(require('./khuyenmai.js').gan({ store, Err, player, admin, getPlayer, reason, cfg, them })); // ma khuyen mai theo cap dai ly, dung cap bac cua gioithieu.js

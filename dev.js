@@ -12,7 +12,7 @@ const VIEC = { credit: 'Cộng', burn: 'Trừ', set: 'Đặt đúng' };
 const bad = msg => { throw new Err(400, msg); };
 const vi = n => n.toLocaleString('vi-VN');
 
-const { taoChoi, hopLuat } = require('./choi.js'), { taoDangKy } = require('./dangky.js'), { taoBan } = require('./dev/ban-may-chu.js');
+const { taoChoi, hopLuat } = require('./choi.js'), { taoDangKy } = require('./dangky.js'), { taoBan } = require('./dev/ban-may-chu.js'), viMay = require('./vi.js');
 const KICHBAN = JSON.parse(vm.runInNewContext(fs.readFileSync(path.join(__dirname, 'dev/kichban.js'), 'utf8') + ';JSON.stringify(DEV_KICHBAN)')); // chi con ten va mo ta
 // Ham tao() cua kich ban, cho van do may chu rut: nap vao cung hop voi luat tro, vi co kich ban doc cua dang dat (bets) hay giay bai
 hopLuat(fs.readFileSync(path.join(__dirname, 'dev/kichban.js'), 'utf8'));
@@ -54,7 +54,7 @@ function congCu(store) {
 
   return {
     lay,
-    nghi: () => docNghi(store),
+    nghi: () => docNghi(store), doiChieu: () => store.soCai.doiChieu(),
     tim(ten) {
       const p = typeof ten === 'string' && q('SELECT id FROM players WHERE key = ?').get(ten.normalize('NFKC').trim().toLowerCase());
       if (!p) throw new Err(404, `Không có tài khoản ${ten}.`);
@@ -105,7 +105,7 @@ function congCu(store) {
       const p = lay(pid), w = JSON.parse(p.w), k = LOAI[loai][0], truoc = w[k], sau = viec === 'set' ? so : viec === 'credit' ? truoc + so : truoc - so;
       if (sau < 0) bad(`Chỉ còn ${vi(truoc)} ${LOAI[loai][1]}, không trừ được ${vi(so)}.`);
       if (sau > MAX) bad('Số dư sau khi cộng quá lớn.');
-      w[k] = sau; luu(p, w);
+      w[k] = sau; store.lyDo(p.id, loai, sau - truoc, 'dev'); luu(p, w);
       ghi(viec, nd, { key, pid, truoc, sau });
       return { trung: false, truoc, sau };
     }),
@@ -157,12 +157,12 @@ function gan(captcha) {
   let dk;
   return {
     kiemDangKy: c => dk.kiem(c), maCaptcha: id => dk._ma(id),
-    hosts: LOOP,
+    hosts: LOOP, khoaVi: { cai: viMay.CAI, ve: viMay.VE }, // sanh chi gui len cac muc nay
     bu: (cu, moi) => [cu, moi].map(w => Number.isSafeInteger(w.devBu) ? w.devBu : 0).reduce((a, b) => b - a), // chip do cong cu Dev cong o sanh.js
     file: p => Object.hasOwn(TEP, p) ? TEP[p] : null,
     html: (f, data) => f === 'index.html' ? data.replace('</body>', '<script src="/dev/kichban.js"></script><script src="/dev/sanh.js"></script><script src="/dev/choi.js"></script><script src="/dev/banbai.js"></script><script src="/dev/ban.js"></script></body>')
       : f === 'admin.html' ? data.replace('</head>', '<link rel="stylesheet" href="/dev/ban-quantri.css"></head>').replace('</body>', '<script src="/dev/banbai.js"></script><script src="/dev/ban-quantri.js"></script></body>') : data,
-    routes({ store, pub, player, playerOf, mine, putW, countPlays, publicCfg, startSession, phatNoHu, lim, chot, skTien, nguon }) {
+    routes({ store, pub, player, playerOf, mine, putW, countPlays, publicCfg, startSession, phatNoHu, lim, chot, skTien, nguon, admin, getPlayer, ghiNghi, day }) {
       dk = taoDangKy({ store, lim, Err, pub, player, captcha });
       const cc = congCu(store), trong = congCu({ ...store, tx: fn => fn() }); // trong: goi khi da o trong giao dich cua van
       // Van may chu dang giu, du ca bai up; van da xong thi bai nam trong vi. ep: van vua xong co bi ep khong
@@ -176,7 +176,16 @@ function gan(captcha) {
         sap: (tro, pid, cuoc, truoc) => { const e = ban.chia(pid, tro, truoc); if (e) return e; const s = trong.batDau(tro, pid); return s.kb ? { ...s, ...kbSo(tro, s.kb, cuoc) } : null; },
         onHu: (ten, tro, chip) => setImmediate(phatNoHu, { ten, tro, chip }),
         xong: (s, dat, tra) => { if (s.id === null) return; const { noHu } = trong.ketThuc(s.id, dat, tra); if (noHu) setImmediate(phatNoHu, noHu); } }); // phat sau khi giao dich xong
+      // Nut cong chip thu va tu nap cua sanh Dev. bu: con duoi 1 trieu thi bu len 5 trieu
+      const nap = player(1024, c => {
+        const cu = mine(c), w = structuredClone(cu), so = c.body.kieu === 'cong' ? 1e6 : c.body.kieu === 'bu' ? Math.max(0, w.chip < 1e6 ? 5e6 - w.chip : 0) : bad('Lệnh không hợp lệ.');
+        if (!so) return { ver: c.player.ver, chip: 0 };
+        if (!Number.isSafeInteger(w.chip + so)) bad('Số dư sau khi cộng quá lớn.');
+        w.chip += so; w.devCong = (w.devCong || 0) + so; w.devBu = (w.devBu || 0) + so; chot(c.player, cu, w);
+        return { ver: putW(c.player, w), chip: so };
+      });
       return {
+        ...viMay.gan({ store, Err, player, admin, getPlayer, mine, putW, chot, ghiNghi, day }).routes, 'POST /api/dev/nap': nap,
         ...choi.routes, ...dk.routes, ...ban.routes,
         'GET /api/dev/trang': pub(0, c => ({ moiTruong: 'DEV', nghi: docNghi(store), gian: Object.fromEntries(require('./dev/angian.js').NHOM.slice(1).map(id => [id, tenTro(id)])), toi: playerOf(c)?.id ?? null, ds: cc.list(), cho: cc.cho(), so: cc.so(), kichban: KICHBAN, tro: Object.fromEntries(Object.keys(KICHBAN).map(id => [id, tenTro(id)])) })),
         'GET /api/dev/cho': pub(0, c => { const p = playerOf(c); return { cho: Object.fromEntries(cc.cho().map(x => [x.tro, x.kb])), ver: p ? `${p.id}:${p.ver}` : '' }; }),
@@ -232,7 +241,10 @@ Sắp ván kế
 Thử ăn gian (trên máy chủ tạm, không đụng dữ liệu nào)
   angian [trò|maychu] [--van <số>]           Thử mọi cách ăn gian, báo CHẶN hay LỌT, rồi đối chiếu chip qua nhiều ván
                                              ngẫu nhiên (mặc định 200). Bỏ trống thì thử hết
-  nghivan                                    Xem danh sách nghi vấn trong dữ liệu Dev`;
+  nghivan                                    Xem danh sách nghi vấn trong dữ liệu Dev
+
+Sổ cái
+  doichieu                                   So tổng sổ cái với ví của mọi tài khoản, báo chỗ lệch và chip không rõ nguồn`;
 
 function lenh(args, cc, in_) {
   const [nhom, viec, ...a] = args, can = (n, cach) => { if (a.length !== n) bad(`Dùng: node dev.js ${cach}`); };
@@ -270,6 +282,12 @@ function lenh(args, cc, in_) {
     if (viec === 'status') { can(0, 'next status'); const l = cc.cho(); return in_(l.length ? l.map(x => `${tenTro(x.tro)}: ${KICHBAN[x.tro][x.kb].ten}`).join('\n') : 'Không có ván nào đang chờ.'); }
     if (viec === 'clear') { if (a.length > 1) can(1, 'next clear [trò]'); const { n } = cc.huy(a[0]); return in_(n ? `Đã hủy ${n} ván đang chờ.` : 'Không có ván nào đang chờ.'); }
     if (viec) { can(1, 'next <trò> <kịch bản>'); const r = cc.dat(viec, a[0]); return in_(`Ván mới kế tiếp của ${tenTro(r.tro)}: ${r.ten}. ${r.mota}.`); }
+  }
+  if (nhom === 'doichieu') {
+    if (viec) bad('Dùng: node dev.js doichieu');
+    const r = cc.doiChieu(); in_(`${vi(r.nguoi)} tài khoản, ${vi(r.dong)} dòng sổ cái: ${r.lech.length || r.dut.length ? 'KHÔNG KHỚP' : 'tổng sổ khớp ví'}.`);
+    r.lech.forEach(x => in_(`  Lệch: ${x.ten} (#${x.id}) ví ${vi(x.vi)}, sổ ${vi(x.so)} ${x.dv}`)); r.dut.forEach(x => in_(`  Đứt sổ: dòng ${x.id}, tài khoản #${x.pid}`)); r.khongRo.forEach(x => in_(`  Không rõ nguồn: #${x.id} ${x.n} lần, tổng ${vi(x.so)} ${x.dv}`));
+    return;
   }
   if (nhom === 'nghivan') { if (viec) bad('Dùng: node dev.js nghivan'); const l = cc.nghi(); return in_(l.map(v => `${new Date(v.cuoi).toLocaleString('vi-VN')}  ${v.ten}  x${v.n}  ${v.nd}`).join('\n') || 'Chưa có dấu hiệu nào.'); }
   bad('Không có lệnh này. Xem: node dev.js --help');
