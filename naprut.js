@@ -42,6 +42,13 @@ function dangCho(q, pid) {
   return nap ? 'Tài khoản còn giao dịch nạp giả lập đang chờ. Cộng hoặc từ chối giao dịch đó rồi xóa.' : null;
 }
 const coLichSu = (q, pid) => coBangNr(q) && !!q('SELECT 1 FROM nr_gd WHERE gui = ?1 OR pid = ?1 UNION ALL SELECT 1 FROM nr_gan WHERE pid = ?1 UNION ALL SELECT 1 FROM nr_xl WHERE pid = ?1 UNION ALL SELECT 1 FROM nr_rut WHERE pid = ?1').get(pid);
+// Ten tai khoan da xoa: chi giu bam cua ten da chuan hoa, khoa nam o tep rieng ngoai co so du lieu (phongthu.js), de che noi dung chua gan ma ai do da go ten nay
+const bamTen = (khoa, chuanTen) => crypto.createHmac('sha256', khoa).update('nr_ten:' + chuanTen).digest('hex');
+const BANG_AN = 'CREATE TABLE IF NOT EXISTS nr_an(bam TEXT PRIMARY KEY, luc INTEGER NOT NULL) WITHOUT ROWID';
+function nhoTenXoa({ db, q, khoa }, ten) {
+  if (!coBangNr(q)) return;
+  db.exec(BANG_AN); q('INSERT INTO nr_an VALUES(?, ?) ON CONFLICT(bam) DO UPDATE SET luc = excluded.luc').run(bamTen(khoa, chuan(ten)), Date.now());
+}
 const NGAYCUA = t => new Date(t).toLocaleDateString('sv');
 
 function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, lim, coSoThe, cuaHang }) {
@@ -62,6 +69,7 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, lim
     CREATE TABLE IF NOT EXISTS nr_vip(pid INTEGER PRIMARY KEY, nv TEXT NOT NULL);
     CREATE TABLE IF NOT EXISTS nr_cau(id INTEGER PRIMARY KEY CHECK(id = 1), json TEXT NOT NULL);
     ${['nr_gd', 'nr_gan', 'nr_xl', 'nr_the', 'nr_rut', 'nr_rut_xl'].map(chiThem).join('\n')}`);
+  db.exec(BANG_AN);
   if (!coTk) q('INSERT INTO nr_tk(ten, so) VALUES(?, ?)').run(...TK_GOC);
 
   const goiHon = (goi, r) => goi.find(g => g.chip * 100 > r * g.gia); // goi cho nhieu chip hon ti gia rut: mua roi rut la loi
@@ -78,9 +86,19 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, lim
 
   // ===== Giao dich den =====
   // Trang thai hien tai: ket qua cuoi > da gan tay (cho cong) > luc nhan. Nguoi choi: lan gan sau cung, chua gan thi ten khop luc nhan
-  const gdDs = (dk = '', ...a) => q(`SELECT g.*, n.name nguoi, n.locked nkhoa, s.name nguoiGui, s.locked skhoa, x.kq, x.at xlLuc, x.ai, x.lydo, x.pid xpid, y.pid gpid, y.ai gan FROM nr_gd g LEFT JOIN nr_xl x ON x.gd = g.id
+  // Noi dung la ten mot tai khoan da xoa. Ten do nay co nguoi moi dung thi chi che giao dich truoc luc xoa; noi dung dung ten chu giao dich thi khong che
+  function cheTen() {
+    const an = new Map(q('SELECT bam, luc FROM nr_an').all().map(x => [x.bam, x.luc])); if (!an.size) return () => false;
+    const nho = new Map(), song = new Set(q("SELECT name FROM players WHERE loai = 'nguoi'").all().map(p => chuan(p.name)));
+    return g => {
+      const s = chuan(g.nd); if (!s || (g.nguoi && chuan(g.nguoi) === s)) return false;
+      if (!nho.has(s)) nho.set(s, an.get(bamTen(store.khoa, s))); const luc = nho.get(s);
+      return luc !== undefined && (g.at <= luc || !song.has(s));
+    };
+  }
+  const gdDs = (dk = '', ...a) => { const che = cheTen(); return q(`SELECT g.*, n.name nguoi, n.locked nkhoa, s.name nguoiGui, s.locked skhoa, x.kq, x.at xlLuc, x.ai, x.lydo, x.pid xpid, y.pid gpid, y.ai gan FROM nr_gd g LEFT JOIN nr_xl x ON x.gd = g.id
       LEFT JOIN nr_gan y ON y.id = (SELECT MAX(id) FROM nr_gan WHERE gd = g.id) LEFT JOIN players n ON n.id = COALESCE(x.pid, y.pid, g.pid) LEFT JOIN players s ON s.id = g.gui ${dk} ORDER BY g.id DESC`).all(...a)
-    .map(({ key, kq, xpid, gpid, dau, vi, nkhoa, skhoa, ...g }) => ({ ...g, nd: daXoa(g.gui, g.nguoiGui, skhoa) || daXoa(xpid ?? gpid ?? g.pid, g.nguoi, nkhoa) ? DA_AN : g.nd, pid: xpid ?? gpid ?? g.pid, tt: kq ?? (gpid ? 'cho' : dau), vi: !kq && !gpid ? vi : null }));
+    .map(({ key, kq, xpid, gpid, dau, vi, nkhoa, skhoa, ...g }) => ({ ...g, nd: daXoa(g.gui, g.nguoiGui, skhoa) || daXoa(xpid ?? gpid ?? g.pid, g.nguoi, nkhoa) || che(g) ? DA_AN : g.nd, pid: xpid ?? gpid ?? g.pid, tt: kq ?? (gpid ? 'cho' : dau), vi: !kq && !gpid ? vi : null })); };
   const motGd = id => (Number.isSafeInteger(id) && gdDs('WHERE g.id = ?', id)[0]) || loi(404, 'Không có giao dịch này.');
   // Vi sao khong cong duoc cho nguoi nay luc nay; null la duoc. Tran, khoa, 18+ dung chung ham voi cua hang
   function vuong(p, g) {
@@ -100,7 +118,9 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, lim
   const mucSai = (k, tien) => tien < k.toiThieu || tien > k.toiDa;
   function khop(nd) {
     const s = chuan(nd); if (!s) return { vi: 'thieu' };
-    const tat = q("SELECT id, name FROM players WHERE loai = 'nguoi'").all(), dung = tat.filter(p => p.name === nd), ds = dung.length === 1 ? dung : tat.filter(p => chuan(p.name) === s); // nguyen van truoc, roi moi bo dau
+    const tat = q("SELECT id, name FROM players WHERE loai = 'nguoi'").all(), ds0 = tat.filter(p => chuan(p.name) === s);
+    // Nhieu ten giong nhau khi bo dau: chi noi dung CO DAU moi chi ro duoc mot nguoi. Khong dau (ke ca viet hoa) la cach go thuong gap cua nguoi co dau, nen xem tay
+    const dung = nd.toLowerCase() !== s ? ds0.filter(p => p.name === nd) : [], ds = dung.length === 1 ? dung : ds0;
     return ds.length === 1 ? { p: getPlayer(ds[0].id) } : { vi: ds.length ? 'nhieu' : 'ten' };
   }
   const themGd = o => {
@@ -331,7 +351,8 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, lim
   };
   cuaHang.tinhThem((pid, tu) => q("SELECT at, tien gia FROM nr_xl WHERE pid = ? AND at > ? AND kq = 'cong'").all(pid, tu));
   cuaHang.khiDoiGoi(goi => kiemRut(cau().tiGiaRut, cau().tiGia, goi));
+  cuaHang.khiHoan(pid => { if (rutCho(q, pid)) loi(400, 'Người chơi còn lệnh rút giả lập đang chờ. Duyệt hoặc từ chối lệnh rút đó trước rồi mới hoàn đơn.'); });
   Object.assign(qt.tenTro, TEN_BAN);
-  return { routes, vip, chanXoa: pid => { if (rutCho(q, pid)) loi(400, CHO_RUT); }, vaoBan: (id, pid) => Object.hasOwn(BAN, id) && !!vip(pid)?.ban };
+  return { routes, vip, chanXoa: pid => { if (rutCho(q, pid)) loi(400, CHO_RUT); nhoTenXoa(store, getPlayer(pid).name); }, vaoBan: (id, pid) => Object.hasOwn(BAN, id) && !!vip(pid)?.ban };
 }
-module.exports = { gan, dangCho, coLichSu, BAN, CAU, HANG, TU, VI, TT, TTR, chuan, tenThat };
+module.exports = { gan, dangCho, coLichSu, nhoTenXoa, BAN, CAU, HANG, TU, VI, TT, TTR, chuan, tenThat };

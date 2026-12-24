@@ -224,7 +224,7 @@ test('V2: rút không lời hơn nạp hay gói tốt nhất; đổi mức hoặ
 test('V2: hoàn đơn thu thiếu chip thì trần mua chỉ trả lại theo phần chip thu được', async t => {
   const m = await mo(t), p = await m.nguoi('hoan_thieu'), d = await m.nguoi('hoan_du'), q = await m.quan(), ver = x => m.app.q('SELECT ver FROM players WHERE id = ?').get(x.id).ver;
   const mua = (x, goi, lan2) => x.post('ch/mua', { uid: x.id, ver: ver(x), goi, key: khoa(), ...(lan2 && { lan2 }) }), hoan = don => q.post('admin/ch/hoan', { don, ly: 'mot_phan', reason: 'khách yêu cầu' });
-  const a = (await mua(p, 'lonnhat')).j.don, b = (await mua(d, 'lonnhat')).j.don; await p.rut(180000);
+  const a = (await mua(p, 'lonnhat')).j.don, b = (await mua(d, 'lonnhat')).j.don; await q.lam('rut', { id: (await p.rut(180000)).j.id, duyet: true });
   assert.deepEqual((await hoan(a)).j, { thu: 60000, thieu: 180000 }); await hoan(b);
   assert.equal((await p.toi()).daMua.ngay, 1500, 'thu 1/4 chip thì chỉ trả lại 1/4 trần'); assert.equal((await p.get('ch')).j.daMua.thang, 1500); assert.equal((await d.toi()).daMua.ngay, 0);
   await p.chuyen('hoan_thieu', 501); assert.equal((await q.xem()).gd[0].vi, 'ngay'); assert.equal((await mua(p, 'ratlon', true)).status, 400); assert.equal((await mua(p, 'lon')).status, 200, 'đơn đã hoàn không tính là lần mua trong ngày'); assert.equal((await mua(d, 'lonnhat')).status, 200); await m.khop(q);
@@ -265,11 +265,37 @@ test('N1: che nội dung chuyển khoản của tài khoản đã xóa, tìm cũ
   m.app.q("INSERT INTO tro_ngay(day, loai, tro, dat, tra, van) VALUES(?, 'nguoi', 'longho-vip', 100, 0, 1)").run(new Date().toLocaleDateString('sv')); assert.match((await q.get('admin/qt/baocao/csv?bang=tro')).chu, /Rồng Hổ bàn VIP/); assert.match((await b.raw('admin.html')).chu, /banvip-ten\.js"><\/script><script src="admin\.js"/);
 });
 
-test('N3: đúng nguyên văn thì vào thẳng tài khoản đó, dù có tên khác dấu; N5: nội dung có dãy số dài bị từ chối và không lưu', async t => {
+test('N3: nội dung có dấu đúng nguyên văn thì vào thẳng tài khoản đó, dù có tên khác dấu; N5: nội dung có dãy số dài bị từ chối và không lưu', async t => {
   const m = await mo(t), a = await m.nguoi('lan_anh'), b = await m.nguoi('Lân_Anh'), so = await m.nguoi('so_12345678'), n = () => m.app.q('SELECT COUNT(*) n FROM nr_gd').get().n;
-  await a.chuyen(' Lân_Anh '); assert.deepEqual([a.chip(), b.chip()], [0, 10000]); await b.chuyen('lan_anh'); assert.deepEqual([a.chip(), b.chip()], [10000, 10000]); await a.chuyen('LAN_ANH'); assert.deepEqual([a.chip(), b.chip()], [10000, 10000]);
+  await a.chuyen(' Lân_Anh '); assert.deepEqual([a.chip(), b.chip()], [0, 10000]); for (const nd of ['lan_anh', 'LAN_ANH', 'Lan_Anh', 'LÂN_ANH']) { await b.chuyen(nd); assert.deepEqual([a.chip(), b.chip()], [0, 10000], nd); }
   const cu = n(); for (const nd of ['0912345678', 'lan_anh 12345678', '1234 5678', '1234.56-78', '１２３４５６７８', '1234\u200b5678', 'SO_12345678', 'so_12345678 nap']) { const r = await a.chuyen(nd); assert.equal(r.status, 400, nd); assert.match(r.chu, /dãy số/); }
   assert.equal(n(), cu); assert.equal((await a.chuyen('nap 1234567')).status, 200); assert.equal((await a.chuyen('so_12345678')).status, 200); assert.equal(so.chip(), 10000);
+});
+
+test('M1: lập tên không dấu không hứng được chip của người có dấu; tên chỉ khác hoa thường không đăng ký được', async t => {
+  const m = await mo(t), v = await m.nguoi('Nguyễn_Hoa'), k = await m.nguoi('Nguyen_Hoa'), q = await m.quan(), chip = () => [v.chip(), k.chip()];
+  for (const nd of ['nguyen_hoa', 'Nguyen_Hoa', 'NGUYEN_HOA', ' nguyen_hoa ']) { await v.chuyen(nd); assert.equal((await q.xem()).gd[0].vi, 'nhieu', nd); assert.deepEqual(chip(), [0, 0], nd); }
+  await v.chuyen('Nguyễn_Hoa'); assert.deepEqual(chip(), [10000, 0]);
+  const c = m.khach(); assert.equal((await c.post('register', { name: 'NGUYEN_HOA', pass: MK, w: blank() })).status, 409);
+  const mot = await m.nguoi('Tran_Binh'); await mot.chuyen('tran_binh'); assert.equal(mot.chip(), 10000, 'chỉ một người thì không dấu vẫn tự cộng'); await m.khop(q);
+});
+
+test('M2: còn lệnh rút chờ thì không hoàn được đơn, nên không giữ được cả chip lẫn trần', async t => {
+  const m = await mo(t), p = await m.nguoi('giu_ca_hai'), q = await m.quan(), mua = await p.post('ch/mua', { uid: p.id, ver: m.app.q('SELECT ver FROM players WHERE id = ?').get(p.id).ver, goi: 'lonnhat', key: khoa() });
+  const hoan = () => q.post('admin/ch/hoan', { don: mua.j.don, ly: 'nham', reason: 'thử hoàn' }), id = (await p.rut(240000)).j.id; assert.equal(p.chip(), 0);
+  const r = await hoan(); assert.equal(r.status, 400); assert.match(r.chu, /còn lệnh rút giả lập đang chờ/); assert.equal((await p.toi()).daMua.ngay, 1999); assert.equal(m.app.q('SELECT COUNT(*) n FROM ch_hoan').get().n, 0);
+  assert.equal((await p.huy(id)).status, 200); assert.deepEqual((await hoan()).j, { thu: 240000, thieu: 0 }); assert.equal(p.chip(), 0); assert.equal((await p.toi()).daMua.ngay, 0); await m.khop(q);
+});
+
+test('M3: nội dung chưa gán mà là tên tài khoản đã xóa cũng bị che; không lưu tên; người mới dùng lại tên thì giao dịch mới của họ vẫn hiện', async t => {
+  const m = await mo(t), v = await m.nguoi('Phạm_Hồng'), k = await m.nguoi('pham_hong'), b = await m.nguoi('ban_gui'), q = await m.quan(), nd = async () => (await q.xem()).gd.map(g => g.nd);
+  await b.chuyen('PHAM_HONG'); await b.chuyen('pham_hongg'); assert.deepEqual(await nd(), ['pham_hongg', 'PHAM_HONG']);
+  assert.equal((await v.post('xoataikhoan', { uid: v.id, pass: MK })).status, 200); assert.deepEqual(await nd(), ['pham_hongg', '(đã ẩn)']); assert.equal((await q.xem('?q=pham_hong')).gd.length, 1); assert.deepEqual((await b.get('nr/nganhang')).j.ds.map(g => g.nd), ['pham_hongg', '(đã ẩn)']);
+  const an = m.app.q('SELECT * FROM nr_an').all(); assert.equal(an.length, 1); assert.match(an[0].bam, /^[0-9a-f]{64}$/); assert.notEqual(an[0].bam, crypto.createHash('sha256').update('pham_hong').digest('hex'));
+  // Nguoi con lai van dung ten do: giao dich cua chinh ho khong bi che
+  await new Promise(r => setTimeout(r, 5)); await k.chuyen('pham_hong'); assert.equal(k.chip(), 10000); assert.equal((await nd())[0], 'pham_hong');
+  // Xoa o trang Dev cung nho, va khi khong con ai mang ten do thi giao dich gui sau cung che
+  assert.equal((await k.post('dev/delete', { pid: k.id })).status, 200); await new Promise(r => setTimeout(r, 5)); await b.chuyen('Pham_Hong'); assert.deepEqual(await nd(), ['(đã ẩn)', '(đã ẩn)', 'pham_hongg', '(đã ẩn)']); await m.khop(q);
 });
 
 test('tiếng Anh: mọi câu người chơi gặp đều dịch được', () => {

@@ -16,7 +16,7 @@ const gan = (chon, fn) => document.querySelectorAll(chon).forEach(fn);
 function noiLichSu() { gan('[data-huy]', b => { b.onclick = () => lam(() => api('nr/rut/huy', { uid: D.uid, id: +b.dataset.huy }), 'Đã hủy, chip đã về ví.'); }); }
 function khungNap() {
   const m = D.muc, chan = D.khoaQt ? '<p class="canh">Tài khoản này đang bị khóa mua.</p>' : D.tuKhoa ? '<p class="canh">Bạn đang tự khóa mua.</p>' : '';
-  const phan = kieu === 'nganhang' ? `<div class="card">${D.trungTen ? '<p class="loi">Tên của bạn gần trùng tên khác. Hãy chép đúng từng chữ, sai dấu thì chip có thể vào tài khoản khác.</p>' : ''}
+  const phan = kieu === 'nganhang' ? `<div class="card">${D.trungTen ? '<p class="loi">Bỏ dấu thì tên của bạn trùng với tên khác. Hãy chép đúng cả dấu. Nội dung không dấu sẽ được xem tay.</p>' : ''}
       ${D.tk.map(t => chep('Ngân hàng', t.ten) + chep('Số tài khoản giả', t.so)).join('') || '<p class="mo">Chưa có tài khoản nhận nào đang bật.</p>'}${chep('Nội dung chuyển khoản', D.ten)}
       <p class="mo">Ghi đúng nội dung, không thêm chữ nào khác.</p><div class="muc">${m.ds.map(x => `<span class="tt">${usd(x)} USD · ${fmt(Math.floor(x * m.tiGia / 100))} chip</span>`).join('')}</div>
       <p class="mo">Mỗi lần từ ${usd(m.toiThieu)} đến ${usd(m.toiDa)} USD giả lập</p><div class="hang"><a href="nganhang.html" target="_blank" rel="noopener">Mở app ngân hàng giả lập</a></div></div>`

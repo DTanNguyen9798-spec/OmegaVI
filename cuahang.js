@@ -35,7 +35,7 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt }) {
     return { ngay: t(d => d.n === nay), thang: t(d => d.n.slice(0, 7) === nay.slice(0, 7)), lanNay: l.filter(d => d.n === nay && d.tt !== 'hoan').length };
   }
   // Nap gia lap (naprut.js) tinh chung vao tran: nguonThem(pid, tu) tra [{ at, gia }]. chanMua: ly do khong cho mua hay nap, null la duoc
-  let nguonThem = () => [], kiemGoi = () => {}; // kiemGoi(goi moi): naprut.js tu choi goi lam rut loi hon mua
+  let nguonThem = () => [], kiemGoi = () => {}, chanHoan = () => {}; // chanHoan(pid): naprut.js bao loi khi con lenh rut cho.  kiemGoi(goi moi): naprut.js tu choi goi lam rut loi hon mua
   function chanMua(pid, gia) {
     const n = nguoi(pid), da = daMua(pid);
     return !n.tuoi ? 'tuoi' : n.khoa_qt ? 'khoaQt' : n.khoa_den > Date.now() ? 'tuKhoa' : da.ngay + gia > n.ngay ? 'ngay' : da.thang + gia > n.thang ? 'thang' : null;
@@ -134,6 +134,7 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt }) {
       if (!Object.hasOwn(LY, ly)) loi(400, 'Chọn trường hợp hoàn.');
       if (d.tt === 'hoan') loi(400, 'Đơn này đã hoàn rồi.');
       if (d.tt !== 'ok') loi(400, 'Chỉ hoàn đơn đã giao chip.');
+      chanHoan(d.pid); // chip dang giu o lenh rut khong thu duoc, huy lenh sau khi hoan la giu ca hai
       const p = getPlayer(d.pid), w = JSON.parse(p.w), thu = Math.max(0, Math.min(w.chip, d.chip)), thieu = d.chip - thu;
       w.chip -= thu; qt.nguon(p.id, 'cuahang', 'chip', -thu); putW(p, w);
       q('INSERT INTO ch_hoan VALUES(?, ?, ?, ?, ?, ?, ?)').run(d.id, Date.now(), c.admin.name, ly, r, thu, thieu);
@@ -162,6 +163,6 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt }) {
       return { goi: moi };
     }),
   };
-  return { routes, chanMua, daMua, nguoi, goiDs, tinhThem: fn => { nguonThem = fn; }, khiDoiGoi: fn => { kiemGoi = fn; } };
+  return { routes, chanMua, daMua, nguoi, goiDs, tinhThem: fn => { nguonThem = fn; }, khiDoiGoi: fn => { kiemGoi = fn; }, khiHoan: fn => { chanHoan = fn; } };
 }
 module.exports = { gan, GOI, TRAN };

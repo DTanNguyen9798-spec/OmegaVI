@@ -173,7 +173,7 @@ Chép|Copy
 Đã chép.|Copied.
 Đã bôi đen, hãy tự chép.|Selected; please copy it yourself.
 Ghi đúng nội dung, không thêm chữ nào khác.|Use exactly this note and add nothing else.
-Tên của bạn gần trùng tên khác. Hãy chép đúng từng chữ, sai dấu thì chip có thể vào tài khoản khác.|Your name is close to another name. Copy it exactly: with a wrong accent the chips may go to another account.
+Bỏ dấu thì tên của bạn trùng với tên khác. Hãy chép đúng cả dấu. Nội dung không dấu sẽ được xem tay.|Without accents your name is the same as another name. Copy it exactly, accents included. Notes without accents are checked by hand.
 Chưa có tài khoản nhận nào đang bật.|No receiving account is active.
 # USD|# USD
 Mỗi lần từ # đến # USD giả lập|Each time from # to # simulated USD
