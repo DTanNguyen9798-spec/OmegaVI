@@ -4,18 +4,6 @@ Hạn: 03/01/2027 (`PLAN.md`). Luật chạy: `docs/cloud/LUAT.md`. Nhánh làm 
 
 Phiên tự động đọc cả bản này (trên `main`) lẫn bản trên nhánh làm việc; việc đã xong thì ghi ở bản trên nhánh, không làm lại.
 
-## Đang dở (ghi 10:10 ngày 24/12, giờ VN) — phiên mới đọc trước
-Chủ dự án cho tự quyết, ghi vào `docs/nhat-ky-quyet-dinh.md`. Yêu cầu ở `docs/yeu-cau-*.md`. Việc số một: khóa ví.
-Bảy agent đang làm, mỗi agent một nhánh cục bộ trong `.claude/worktrees/` (mất nếu máy bị thu hồi; nhánh nào chưa vào nhánh làm việc thì kiểm worktree, không còn thì làm lại):
-- `viec-may-chu`: XONG trên DEV 24/12: sổ cái, ép bài với ván máy chủ, khóa `PUT /api/save`, một chỗ cấu hình máy chủ. Thêm trò: `docs/them-tro-may-chu.md`. Chưa đưa sang LIVE.
-- `viec-phong-thu`: bảo mật, `docs/phong-thu.md`, danh sách tệp cho phép ở LIVE, gói LIVE, đổi mật khẩu, xóa tài khoản, phân quyền.
-- `viec-gioi-thieu`: tổng hoa hồng theo người, trang đại lý, mã khuyến mãi theo cấp.
-- `viec-may-bai`: XONG trên DEV 24/12 phần A: máy 5 cấp, tự học cho Tiến Lên, Đếm Lá, Phỏm (Sâm chưa gộp nên chưa có). Số đo ở mục "Máy 5 cấp".
-- `viec-ngon-ngu`: thêm các ngôn ngữ và Papiamentu, DEV mặc định tiếng Việt.
-- `viec-van-hanh`: hỗ trợ khách, cửa hàng chip mô phỏng, nháp marketing.
-- `viec-bao-cao`: thống kê chip đã phát, chỉnh mức phát.
-Sau khi ghép hết và test đạt: gộp vào `main`.
-
 ## Việc dở từ máy chủ dự án (thêm 23/12/2026, làm TRƯỚC mục "Sẵn sàng")
 Đặc tả ở `docs/tham-khao/dac-ta/` (chỉ chữ); ghi chú ở `docs/tham-khao/dung-hinh.md` và `viec-do.md`. Đọc bản mới nhất, kể cả trên `origin/claude/dung-hinh-local` (có commit mới thì gộp trước).
 A. Rồng Hổ: dựng cỡ đầy đủ bằng `longho_dau.py`, `longho_bai.py` rồi ghép game theo `dung-hinh.md`.
@@ -32,7 +20,6 @@ C. Các trò còn lại: đối chiếu đặc tả và dựng hình mới, mỗ
 7. Cập nhật `HUONG-DAN.md` và `README.md` cho khớp code.
 
 ## Chờ bạn
-- Gộp nhánh làm việc vào `main`.
 - Sâm Lốc vẫn ở nhánh `claude/samloc-chua-dat`, CHƯA gộp. Đã thử dạy máy mô phỏng cho Sâm: người đánh đơn giản còn khoảng 88-91%, nhưng người giỏi đo được 97,7% ±5,2 và 99,5% ±5,2 (mỗi số 4.000 ván), chưa chứng minh được dưới 100% nên dừng. Bản thử ở commit WIP nhánh `viec-may-sam` (chỉ có trên máy phiên cloud, chưa push). Chọn: hạ hệ số trả, dạy máy tiếp rồi đo mẫu lớn hơn, hoặc bỏ trò.
 - Tiến Lên và Đếm Lá: máy mới đã gộp, ăn lại giảm mạnh nhưng CHƯA chứng minh được dưới 100% với người chơi giỏi nhất (xem số đo ở mục "Đo máy bài"). Hũ của hai trò tạm khóa trong code (`CAM_HU` ở `g/tile.js`).
 
