@@ -1581,6 +1581,21 @@ Dữ liệu không hợp lệ|Ungültige Daten
 Không có đơn này.|Diese Bestellung gibt es nicht.
 Ví đã quá lớn.|Dein Wallet ist zu groß.
 Ván của tôi: biên lai, tự kiểm, giới hạn chơi|Meine Runden: Belege, Selbstprüfung, Spiellimits
+Ảnh đại diện|Avatar
+Đổi ảnh đại diện|Avatar ändern
+Chọn là đổi ngay. Người khác thấy ảnh này ở bảng xếp hạng.|Die Wahl gilt sofort. Andere sehen dieses Bild in der Rangliste.
+Trâu|Büffel
+Mèo|Katze
+Chó|Hund
+Thỏ|Hase
+Heo|Schwein
+Gà trống|Hahn
+Vịt đội nón|Ente mit Hut
+Ếch|Frosch
+Voi|Elefant
+Khỉ|Affe
+Cú mèo|Eule
+Rùa|Schildkröte
 Máy|Bot
 Máy #|Bot #
 Máy # +#|Bot # +#

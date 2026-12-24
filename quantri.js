@@ -6,6 +6,8 @@ const { SANH, SANH_NOI, kiemSanh, PHAO_GOC, coPhao, kiemPhao, tiLePhao, phaoLo, 
 const KHONG_CHINH = ['xidach', 'lieng', 'tienlen', 'demla', 'phom'], MUC = { min: 85, max: 99, buoc: .5 };
 const NGUON = { dau: 'Số dư lúc mở sổ', qua: 'Quà sự kiện', ma: 'Mã quà', diemdanh: 'Điểm danh', vongquay: 'Vòng quay', doidiem: 'Đổi điểm lấy chip', quantri: 'Quản trị cộng trừ', chuyen: 'Chuyển giữa tài khoản', doithuong: 'Đổi thưởng', capmay: 'Cấp cho máy', lech: 'Lệch đã xác nhận', dev: 'Công cụ Dev', xoa: 'Xóa tài khoản chưa chơi', gioithieu: 'Hoa hồng giới thiệu', khuyenmai: 'Mã khuyến mãi theo cấp', dautu: 'Đầu tư mô phỏng', epbai: 'Ván thử bị ép kết quả (DEV)', cuahang: 'Cửa hàng chip (mô phỏng)' };
 const KHUNG = { vang: 'Khung vàng', ngoc: 'Khung ngọc', lua: 'Khung lửa', bang: 'Khung băng', sen: 'Khung sen', saobang: 'Khung sao băng' };
+// Anh dai dien co san (assets/generated/avatar/lop, ten hien o g/sanhqt.js); nguoi choi khong tai anh len duoc
+const ANH_DD = ['ho', 'trau', 'meo', 'cho', 'tho', 'heo', 'ga', 'vit', 'ech', 'voi', 'khi', 'cu', 'rua', 'sen', 'den'];
 const VI_TRI = { dau: 'Đầu sảnh', giua: 'Giữa sảnh', khuyenmai: 'Trong khuyến mãi' };
 const CACH = { thang: 'Theo tháng', nghin: 'Theo 1.000 lượt hiện', bam: 'Theo lượt bấm' };
 // Mon doi thuong chi la do trong tro. Chan ten goi toi tien va qua co gia tri that
@@ -172,6 +174,7 @@ function gan({ store, laDev, Err, GAMES, blank, day, cfg, setCfg, lim, reason, g
     // Do da doi do may chu giu; chi duoc deo thu da co
     if (cu.tui) w.tui = cu.tui; else delete w.tui;
     const deo = {}; for (const k of ['khung', 'danhhieu']) if (w.tui?.[k]?.includes(w.deo?.[k])) deo[k] = w.deo[k];
+    if (ANH_DD.includes(w.deo?.anh)) deo.anh = w.deo.anh; // anh dai dien: ai cung chon duoc, chi nhan ma trong bo co san
     w.deo = deo;
   }
 
@@ -626,4 +629,4 @@ function gan({ store, laDev, Err, GAMES, blank, day, cfg, setCfg, lim, reason, g
     dong: async () => { if (dong) return; dong = true; clearInterval(hen); clearInterval(henQc); try { tx(qcDon); } catch (e) { console.error(e); } await luong.dong(); },
   };
 }
-module.exports = { gan, dangGiu, docHinh, KHONG_CHINH, NGUON };
+module.exports = { gan, dangGiu, docHinh, KHONG_CHINH, NGUON, ANH_DD };

@@ -1581,6 +1581,21 @@ Dữ liệu không hợp lệ|データが無効です
 Không có đơn này.|その注文はありません。
 Ví đã quá lớn.|ウォレット残高が大きすぎます。
 Ván của tôi: biên lai, tự kiểm, giới hạn chơi|自分の対局：明細、自己検証、プレイ制限
+Ảnh đại diện|アバター
+Đổi ảnh đại diện|アバターを変更
+Chọn là đổi ngay. Người khác thấy ảnh này ở bảng xếp hạng.|選ぶとすぐに変わります。ほかの人はランキングでこの画像を見ます。
+Trâu|水牛
+Mèo|ネコ
+Chó|イヌ
+Thỏ|ウサギ
+Heo|ブタ
+Gà trống|オンドリ
+Vịt đội nón|笠をかぶったアヒル
+Ếch|カエル
+Voi|ゾウ
+Khỉ|サル
+Cú mèo|フクロウ
+Rùa|カメ
 Máy|CPU
 Máy #|CPU#
 Máy # +#|CPU# +#

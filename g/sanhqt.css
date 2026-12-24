@@ -8,6 +8,28 @@
 .bxh b{font-variant-numeric:tabular-nums;white-space:nowrap}
 .doi .cell .ava{margin:0;flex:none;width:48px;height:48px}
 .me .ava,.doi .ava,.bxh .ava{position:relative}
+/* Anh dai dien: kin = anh phu kin vong tron, cat tron; ho giu cach cu (hinh nen trong, vuot vien) */
+.ava.kin img{display:block;border-radius:50%;object-fit:cover;transform:none}
+.dd{flex:none;overflow:visible;box-sizing:border-box}
+.dd img{display:block;min-width:0;min-height:0}
+.bxh .dd{flex:none;width:38px;height:38px;border-width:2px;box-shadow:none}
+.bxh .dd[data-khung]{outline-width:2px;outline-offset:1px;box-shadow:0 0 8px 1px var(--k2)}
+.ddMo{display:flex;align-items:center;gap:12px;width:100%;margin:0 0 10px;padding:8px 12px}
+.ddTo{display:flex;flex-direction:column;align-items:center;gap:8px;margin:6px 0 14px}
+.ddTo .dd{width:104px;height:104px}
+.ddTo b{font-size:18px;color:var(--gold)}
+.ddBo{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
+.ddBo label{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px 8px;border:2px solid #0000;border-radius:14px;background:#1a074599;font-size:13px;font-weight:700;line-height:1.2;text-align:center;cursor:pointer}
+.ddBo input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.ddBo .dd{width:60px;height:60px}
+.ddBo label:has(:checked){border-color:var(--gold);background:#7a4a0a99}
+.ddBo label:has(:checked):after{content:'✓';content:'✓'/'';position:absolute;top:4px;right:6px;width:20px;height:20px;border-radius:50%;background:var(--gold);color:#3a1a00;font-size:13px;line-height:20px}
+.ddBo label:has(:focus-visible){outline:3px solid #fff;outline-offset:2px}
+/* Ghe cua nguoi choi trong ba ban bai */
+:is(.lg-toi,.pm-info,.tl-felt) .dd{display:inline-grid;width:26px;height:26px;margin:-4px 5px -4px 0;border-width:1.5px;box-shadow:none;vertical-align:middle}
+.g-tienlen .tl-felt>.dd{position:absolute;z-index:2;right:22px;bottom:14px;width:34px;height:34px;margin:0;box-shadow:0 3px 6px #000c}
+@media(min-width:600px){.g-tienlen .tl-felt>.dd{right:auto;left:27%;bottom:30px}}@media(min-width:600px) and (max-height:500px){.g-tienlen .tl-felt>.dd{bottom:12px}} /* ban bau duc: goc phai nam ngoai mat ni */
+@media(max-height:500px) and (orientation:landscape){.ddTo{flex-direction:row;justify-content:center;margin:0 0 8px}.ddTo .dd{width:60px;height:60px}}
 .ava[data-khung]{outline:3px solid var(--k1);outline-offset:2px;box-shadow:0 0 16px 3px var(--k2)}
 [data-khung=vang]{--k1:#ffe27a;--k2:#ffb400}[data-khung=ngoc]{--k1:#4ff0b8;--k2:#0c9a70}[data-khung=lua]{--k1:#ff7a2e;--k2:#e02a10}
 [data-khung=bang]{--k1:#bff1ff;--k2:#2f9be8}[data-khung=sen]{--k1:#ffb0d8;--k2:#d8408c}[data-khung=saobang]{--k1:#d9c8ff;--k2:#8a4bff}

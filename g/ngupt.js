@@ -1581,6 +1581,21 @@ Dữ liệu không hợp lệ|Dados inválidos
 Không có đơn này.|Esse pedido não existe.
 Ví đã quá lớn.|Sua carteira está grande demais.
 Ván của tôi: biên lai, tự kiểm, giới hạn chơi|Minhas partidas: recibos, autoverificação, limites de jogo
+Ảnh đại diện|Avatar
+Đổi ảnh đại diện|Trocar avatar
+Chọn là đổi ngay. Người khác thấy ảnh này ở bảng xếp hạng.|A escolha vale na hora. Os outros veem esta imagem no ranking.
+Trâu|Búfalo
+Mèo|Gato
+Chó|Cachorro
+Thỏ|Coelho
+Heo|Porco
+Gà trống|Galo
+Vịt đội nón|Pato de chapéu
+Ếch|Sapo
+Voi|Elefante
+Khỉ|Macaco
+Cú mèo|Coruja
+Rùa|Tartaruga
 Máy|Bot
 Máy #|Bot #
 Máy # +#|Bot # +#

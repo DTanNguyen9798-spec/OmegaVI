@@ -1581,6 +1581,21 @@ Dữ liệu không hợp lệ|Ongeldige gegevens
 Không có đơn này.|Die bestelling bestaat niet.
 Ví đã quá lớn.|Je wallet is te groot.
 Ván của tôi: biên lai, tự kiểm, giới hạn chơi|Mijn rondes: bonnen, zelfcontrole, speellimieten
+Ảnh đại diện|Avatar
+Đổi ảnh đại diện|Avatar wijzigen
+Chọn là đổi ngay. Người khác thấy ảnh này ở bảng xếp hạng.|Je keuze geldt meteen. Anderen zien deze afbeelding op de ranglijst.
+Trâu|Buffel
+Mèo|Kat
+Chó|Hond
+Thỏ|Konijn
+Heo|Varken
+Gà trống|Haan
+Vịt đội nón|Eend met hoed
+Ếch|Kikker
+Voi|Olifant
+Khỉ|Aap
+Cú mèo|Uil
+Rùa|Schildpad
 Máy|Bot
 Máy #|Bot #
 Máy # +#|Bot # +#

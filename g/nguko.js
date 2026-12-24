@@ -1581,6 +1581,21 @@ Dữ liệu không hợp lệ|잘못된 데이터
 Không có đơn này.|해당 주문이 없습니다.
 Ví đã quá lớn.|지갑 잔액이 너무 큽니다.
 Ván của tôi: biên lai, tự kiểm, giới hạn chơi|내 게임: 영수증, 직접 검증, 이용 제한
+Ảnh đại diện|아바타
+Đổi ảnh đại diện|아바타 바꾸기
+Chọn là đổi ngay. Người khác thấy ảnh này ở bảng xếp hạng.|고르면 바로 바뀝니다. 다른 사람은 순위표에서 이 그림을 봅니다.
+Trâu|물소
+Mèo|고양이
+Chó|개
+Thỏ|토끼
+Heo|돼지
+Gà trống|수탉
+Vịt đội nón|삿갓 쓴 오리
+Ếch|개구리
+Voi|코끼리
+Khỉ|원숭이
+Cú mèo|부엉이
+Rùa|거북이
 Máy|봇
 Máy #|봇 #
 Máy # +#|봇 # +#

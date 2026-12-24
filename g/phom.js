@@ -284,7 +284,7 @@ function pmDraw(fx, msg) {
   $('body').innerHTML = `<h2>Phỏm</h2>${balance(pmPhat?.chip)}<div class="pm-felt"><div class="pm-foes">${[3, 2, 1].map(p => pmSeat(g, p)).join('')}</div>
     ${center}${g ? `<div class="pm-me ${mine ? 'on' : ''}">${pmPile(g, 0)}${pmMeldHtml(g, 0)}${g.done && g.hands[0].length ? `<div class="pm-left">${view.order.map(c => pmMini(c)).join('')}</div>` : ''}</div>` : ''}</div>
     <p class="msg" aria-live="polite">${msg || (g ? pmMessage(g, fx) : '')}</p>
-    ${g && !g.done ? `<div class="pm-hand">${hand}</div><p class="pm-info">Điểm lẻ của bạn: <b>${view.pts}</b> · Đang đặt ${fmt(g.bet)} · Lượt ${Math.min(4, g.turns[0] + 1)}/4</p>` : ''}
+    ${g && !g.done ? `<div class="pm-hand">${hand}</div><p class="pm-info">${window.anhToi?.() ?? ''}Điểm lẻ của bạn: <b>${view.pts}</b> · Đang đặt ${fmt(g.bet)} · Lượt ${Math.min(4, g.turns[0] + 1)}/4</p>` : ''}
     ${g && !g.done ? `<div class="acts pm-acts"><button class="go" id="pm-draw" ${mine && g.phase === 'take' ? '' : 'disabled'}>Bốc</button><button class="go alt" id="pm-eat" ${eatable ? '' : 'disabled'}>Ăn</button><button class="go" id="pm-out" ${can && legal.has(pmSel) ? '' : 'disabled'}>Đánh</button><button class="go alt" id="pm-sort">Xếp bài</button></div>`
       : `${chipsSanh('phom')}<button class="go" id="pm-deal">${g ? 'Ván mới' : 'Chia bài'} (${fmt(stake)})</button><p class="rule">Nhất bàn nhận ${fmt(pmPrize(stake))} chip</p>`}${PM_RULE}`;
 

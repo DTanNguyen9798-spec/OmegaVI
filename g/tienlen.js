@@ -439,7 +439,7 @@ function tlRender(msg) {
     <div class="tl-acts"><button class="go" id="tl-play">Đánh</button><button class="go alt" id="tl-pass">Bỏ lượt</button><button class="go alt" id="tl-sort" aria-pressed="${tlSorted}">${tlSorted ? 'Xếp số' : 'Xếp bộ'}</button><button class="go alt" id="tl-hint">Gợi ý</button></div>`
     : `${chipsSanh(tlKieu.khoa)}<button class="go" id="tl-deal">${g ? 'Ván mới' : 'Chia bài'}</button><p class="rule">${tlKieu.cuoc()}</p>`;
   $('body').innerHTML = `<h2>${tlKieu.ten}</h2>${balance(tlPhat?.chip)}<div class="tl-felt"><span class="tl-den" aria-hidden="true"></span><span class="tl-in" aria-hidden="true">TIẾN LÊN<small>♠ ♣ ♦ ♥</small></span>${[1, 2, 3].map(p => tlSeat(g, p)).join('')}<div class="tl-mid">${center}</div>
-    ${g ? `<span class="tl-pot">${tlKieu.hu(g)}</span><span class="tl-me">${on && g.passed[0] ? 'Bạn đã bỏ lượt' : ''}</span>` : ''}${g?.done ? tlKet(g) : ''}</div>
+    ${g ? `<span class="tl-pot">${tlKieu.hu(g)}</span>${window.anhToi?.() ?? ''}<span class="tl-me">${on && g.passed[0] ? 'Bạn đã bỏ lượt' : ''}</span>` : ''}${g?.done ? tlKet(g) : ''}</div>
     <p class="msg${on && g.turn === 0 ? ' tl-luot' : ''}" id="tl-msg" aria-live="polite">${msg || (on ? tlSay(g) : g ? tlEnd(g) : 'Chọn mức rồi chia bài')}</p>${mine}
     <details class="tl-rules"><summary>Luật chơi</summary><ul>
       <li>3 nhỏ nhất, 2 (heo) lớn nhất. Chất: ♠ &lt; ♣ &lt; ♦ &lt; ♥.</li>

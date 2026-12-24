@@ -57,3 +57,4 @@ Ngoại lệ: hình người chia bài ở assets/generated/longhoban dùng lư�
 - `vongthat.py`: hình trong trò Vòng Quay Lộc. `python vongthat.py T het` rồi `python vongthat.py T xuat`; `python vongthat.py . kiem` so màu ô với luật.
 - `nenthat.py`: nền và lớp ô sảnh của Bụi Đỏ, Mỏ Vàng, Xưởng Kẹo. `python nenthat.py T het` rồi `python nenthat.py T xuat`, cần sẵn PNG của `quaythat.py` trong T; có cảnh dựng trên 10 phút.
 - `chipbai.py`: năm chip, bốn chất, mặt nỉ, lưng bài trong `trong/lop` và ô Đếm Lá. Cách chạy ghi ở đầu tệp.
+- `avatar.py`: 14 ảnh đại diện trong `avatar/lop`. Cách chạy ghi ở đầu tệp.

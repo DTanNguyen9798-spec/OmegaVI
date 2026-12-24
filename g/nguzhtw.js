@@ -1581,6 +1581,21 @@ Dữ liệu không hợp lệ|資料無效
 Không có đơn này.|沒有此訂單。
 Ví đã quá lớn.|錢包餘額過大。
 Ván của tôi: biên lai, tự kiểm, giới hạn chơi|我的牌局：憑證、自行核驗、遊戲限制
+Ảnh đại diện|頭像
+Đổi ảnh đại diện|更換頭像
+Chọn là đổi ngay. Người khác thấy ảnh này ở bảng xếp hạng.|選擇後立即生效。其他人會在排行榜看到此頭像。
+Trâu|水牛
+Mèo|貓
+Chó|狗
+Thỏ|兔子
+Heo|豬
+Gà trống|公雞
+Vịt đội nón|戴斗笠的鴨子
+Ếch|青蛙
+Voi|大象
+Khỉ|猴子
+Cú mèo|貓頭鷹
+Rùa|烏龜
 Máy|電腦
 Máy #|電腦#
 Máy # +#|電腦# +#

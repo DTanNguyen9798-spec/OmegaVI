@@ -1476,6 +1476,21 @@ Hệ số là số chip nhận lại khi con đó về nhất, gồm cả tiền
 Thứ hạng được chốt lúc bấm Đua, đường đua chỉ diễn lại.|The finishing order is fixed when you tap Race; the track only replays it.
 Tổng trả về lý thuyết từ #% đến #% tùy con.|Theoretical total return ranges from #% to #% depending on the beast.
 Ván của tôi: biên lai, tự kiểm, giới hạn chơi|My rounds: receipts, self-check, play limits
+Ảnh đại diện|Avatar
+Đổi ảnh đại diện|Change avatar
+Chọn là đổi ngay. Người khác thấy ảnh này ở bảng xếp hạng.|Your pick applies right away. Others see this picture on the leaderboard.
+Trâu|Buffalo
+Mèo|Cat
+Chó|Dog
+Thỏ|Rabbit
+Heo|Pig
+Gà trống|Rooster
+Vịt đội nón|Duck in a hat
+Ếch|Frog
+Voi|Elephant
+Khỉ|Monkey
+Cú mèo|Owl
+Rùa|Turtle
 Máy|Bot
 Máy #|Bot #
 Máy # +#|Bot # +#

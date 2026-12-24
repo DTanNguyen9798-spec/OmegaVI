@@ -63,7 +63,7 @@ PLAY.lieng = msg => {
   const vao = g?.done ? g.theo.filter(Boolean).length : 0, ga = !g ? 0 : g.done && g.nuoc !== 'up' ? g.bet * (1 + vao) + g.muc * (3 - vao) : g.muc * 4;
   $('body').innerHTML = `<h2>Liêng</h2>${balance()}<div class="lg-ban">${hopBai}<div class="lg-hang-may">${[0, 1, 2].map(may).join('')}</div>
     <p class="lg-giua">${g ? `<img src="${chipAnh(g.muc)}" alt=""><b>Gà ${fmt(ga)}</b>` : 'Ba lá đấu ba máy'}</p>
-    <div class="lg-toi${g?.done && g.win === 0 ? ' an' : ''}">${lgHang(g?.me, 'toi')}<p class="diem">Bạn${g ? `: ${lgXet(g.me).ten}` : ''}</p></div></div>
+    <div class="lg-toi${g?.done && g.win === 0 ? ' an' : ''}">${lgHang(g?.me, 'toi')}<p class="diem">${window.anhToi?.() ?? ''}Bạn${g ? `: ${lgXet(g.me).ten}` : ''}</p></div></div>
     <p class="msg" role="status">${msg || (on ? 'Đến lượt bạn: úp, theo hay tố' : 'Chọn mức rồi chia bài')}</p>
     ${on ? `<div class="lg-nut"><button class="go alt" id="lgUp">Úp</button><button class="go" id="lgTheo">Theo gà ${fmt(g.muc)}</button><button class="go" id="lgTo">Tố ${fmt(3 * g.muc)}</button></div>` : `${chipsSanh('lieng')}<button class="go" id="deal">Chia bài</button>`}
     <p class="rule">Bạn và ba máy mỗi bên ba lá. Đặt gà một mức, xem bài rồi chọn úp, theo (thêm 1 mức) hoặc tố (thêm 3 mức).</p>

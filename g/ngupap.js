@@ -1581,6 +1581,21 @@ Dữ liệu không hợp lệ|Dato no ta válido
 Không có đơn này.|E òrdu ei no ta eksistí.
 Ví đã quá lớn.|Bo wallet ta muchu grandi.
 Ván của tôi: biên lai, tự kiểm, giới hạn chơi|Mi rondanan: resibu, kontrol propio, límite di wega
+Ảnh đại diện|Avatar
+Đổi ảnh đại diện|Kambia avatar
+Chọn là đổi ngay. Người khác thấy ảnh này ở bảng xếp hạng.|Bo eskoho ta konta mesora. Otronan ta mira e imágen akí riba e ranking.
+Trâu|Bùfalo
+Mèo|Pushi
+Chó|Kachó
+Thỏ|Konènchi
+Heo|Porko
+Gà trống|Gai
+Vịt đội nón|Pato ku sombré
+Ếch|Dori
+Voi|Olifante
+Khỉ|Makaku
+Cú mèo|Palabrua
+Rùa|Turtuga
 Máy|Bot
 Máy #|Bot #
 Máy # +#|Bot # +#

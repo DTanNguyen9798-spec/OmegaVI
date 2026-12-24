@@ -1581,6 +1581,21 @@ Dữ liệu không hợp lệ|Data tidak valid
 Không có đơn này.|Pesanan itu tidak ada.
 Ví đã quá lớn.|Dompetmu terlalu besar.
 Ván của tôi: biên lai, tự kiểm, giới hạn chơi|Rondeku: bukti, periksa sendiri, batas bermain
+Ảnh đại diện|Avatar
+Đổi ảnh đại diện|Ganti avatar
+Chọn là đổi ngay. Người khác thấy ảnh này ở bảng xếp hạng.|Pilihan langsung berlaku. Pemain lain melihat gambar ini di papan peringkat.
+Trâu|Kerbau
+Mèo|Kucing
+Chó|Anjing
+Thỏ|Kelinci
+Heo|Babi
+Gà trống|Ayam jago
+Vịt đội nón|Bebek bertopi
+Ếch|Katak
+Voi|Gajah
+Khỉ|Monyet
+Cú mèo|Burung hantu
+Rùa|Kura-kura
 Máy|Bot
 Máy #|Bot #
 Máy # +#|Bot # +#
