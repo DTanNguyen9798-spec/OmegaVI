@@ -2,7 +2,7 @@
 // Khach chua dang nhap khong co vi o may chu nen van choi nhu cu.
 (() => {
   // Cac tro may chu dang rut (test/choi.test.js doi chieu voi choi.js): g/tile.js khong hua no hu cho cac tro nay
-  window.choiTro = ['taixiu', 'baucua', 'xocdia', 'longho', 'baccarat', 'sicbo', 'roulette', 'keno', 'poker', 'thabi', 'denlong', 'trungthu', 'caoboi', 'movang', 'rongbien', 'xuongkeo', 'ruong', 'baicao', 'vongquay', 'thantai', 'khongoc', 'vuontrai', 'caothe', 'xidach', 'caothap', 'hainhip', 'thuyen', 'khobau', 'pokerdoi', 'leothap'];
+  window.choiTro = ['taixiu', 'baucua', 'xocdia', 'longho', 'baccarat', 'sicbo', 'roulette', 'keno', 'poker', 'thabi', 'denlong', 'trungthu', 'caoboi', 'movang', 'rongbien', 'xuongkeo', 'ruong', 'baicao', 'vongquay', 'thantai', 'khongoc', 'vuontrai', 'caothe', 'xidach', 'caothap', 'hainhip', 'thuyen', 'khobau', 'pokerdoi', 'leothap', 'dieu'];
   let dang = ''; // tro dang cho may chu: chan bam hai lan va doi cua giua chung
   const khoa = tro => { if (dang === tro) document.querySelectorAll('#body button').forEach(b => { b.disabled = true; }); };
   const cong = o => Object.values(o).reduce((a, b) => a + b, 0);
@@ -85,7 +85,7 @@
 
   // ----- Tro nhieu buoc: may chu giu van, trinh duyet chi ve phan duoc thay -----
   // chip: so phai co de bam; dien(g, r, truoc): g la van moi, truoc la van truoc buoc nay
-  async function buoc(tro, viec, them, chip, dien) {
+  async function buoc(tro, viec, them, chip, dien, ghi) {
     if (dang) return;
     if (w.chip < chip) return PLAY[tro](need);
     const truoc = w.live[tro], cu = truoc && !truoc.done ? { van: truoc.van, buoc: truoc.buoc } : {};
@@ -93,6 +93,7 @@
     let r;
     try { r = await window.choiMayChu.dat(tro, { viec, ...(viec === 'mo' ? { tile: TILE.nay[tro] ?? null } : cu), ...them }); } finally { dang = ''; }
     if (r.ok) { document.dispatchEvent(new CustomEvent('devVan', { detail: { tro, kb: r.kb } })); save(); }
+    if (r.ok && !r.kq.lai && w.live[tro]?.done) ghi?.(w.live[tro]);
     if (!$('dlg').open || !$('dlg').classList.contains('g-' + tro)) return; // da roi tro: chip van dung, khong dien lai
     if (!r.ok) return PLAY[tro](r.thieu ? need : r.error);
     if (r.kq.lai) return PLAY[tro](); // van da doi o noi khac: ve lai theo may chu
@@ -151,6 +152,36 @@
     ['[data-lto]', (b, g, e) => { if (ltChamDoi(e)) return; const tu = hdO('.lt-nguoi'); return buoc('leothap', 'chon', { o: +b.dataset.lto }, 0, g2 => ltDienChon(g2, g2.fell ? 'bay' : g2.done ? 'dinh' : 'qua', tu)); }],
     ['#ltTake', () => buoc('leothap', 'lay', {}, 0, g2 => ltDienLay(g2))],
   ]);
+
+  // Dieu: diem dut nam o may chu nen dang bay thi hoi may chu, het bay moi gui lenh chot
+  const dvChot = viec => buoc('dieu', viec, {}, 0, g => g.done ? dvXong(g) : PLAY.dieu(), dvGhi);
+  ganNhieu('dieu', [
+    ['#dvFly', (b, g, e) => {
+      if (e?.isTrusted && performance.now() - dvEndAt < 500) return;
+      const auto = dvParseAuto(dvAutoText);
+      if (auto < 0) return PLAY.dieu(`Ô tự thu cần số từ ${dvFmt(DV_MIN)} trở lên, hoặc để trống`);
+      const tu = hdO(hdChon());
+      return buoc('dieu', 'mo', { muc: stake, auto }, muc(), g2 => {
+        if (g2.done) return dvXong(g2);
+        dvFlyAt = performance.now(); dvMoc = null; dvMocI = 0; dvHat = [];
+        window.sfx?.('launch'); PLAY.dieu();
+        hdChip(tu, '#dvTake', { n: 3, ms: 300 }); const o = $('dvSky'); dvNo(o.clientWidth * .1 + 20, o.clientHeight - 30, 26, HD_BUI, 150);
+      }, dvGhi);
+    }],
+    ['#dvTake', (b, g, e) => e?.isTrusted && performance.now() - dvFlyAt < 350 ? undefined : dvChot('lay')],
+  ]);
+  let dvLuc = 0, dvCho = false;
+  window.dvHoi = async g => {
+    if (dvCho || dang || !window.choiMayChu?.co() || performance.now() - dvLuc < 300) return;
+    dvCho = true; dvLuc = performance.now();
+    let r = null;
+    try { r = await (await fetch('api/choi/dieu')).json(); } catch { } finally { dvCho = false; }
+    const x = w.live.dieu;
+    if (typeof r?.bay !== 'boolean') dvLuc = performance.now() + 3000; // mat mang hay het phien: hoi thua lai
+    if (typeof r?.bay !== 'boolean' || !x || x.done || x.van !== g.van) return;
+    if (r.bay && r.van === x.van) dvChinh(x, r.ms + (performance.now() - dvLuc) / 2);
+    else if ($('dlg').open && $('dlg').classList.contains('g-dieu')) dvChot('xem');
+  };
 
   // Quay hinh: nut Quay va Tu quay deu goi slSpin / qySpin nen thay chinh hai ham do
   const quayHinh = (id, bet, k) => {

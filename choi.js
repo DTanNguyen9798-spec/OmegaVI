@@ -190,6 +190,22 @@ const NHIEU = {
     xem: g => ({ bet: g.bet, lv: g.lv, n: g.n, h: g.h, ...(g.fell && { fell: true }), ...(g.done && { back: g.back }) }),
   },
 };
+// Dieu bay theo gio may chu: diem dut c rut luc tha, khong roi may chu khi dieu con bay
+const { dvPoint, dvMul, dvResolve, DV_N, DV_MIN, DV_MAX } = L('({ dvPoint, dvMul, dvResolve, DV_N, DV_MIN, DV_MAX })');
+const dvKetVan = (g, res) => { g.out = res.win ? res.m : 0; return res.win ? Math.floor(g.bet * res.m / 100) : 0; };
+NHIEU.dieu = {
+  mo: { dat: c => c.auto === 0 || (Number.isInteger(c.auto) && c.auto >= DV_MIN && c.auto <= DV_MAX) ? mucHop(c) : 0, lam: (c, r) => ({ bet: c.muc, auto: c.auto, c: dvPoint(r(DV_N) + 1), t0: Date.now() }) },
+  xong: g => g.c < DV_MIN ? dvKetVan(g, { win: false }) : undefined,
+  viec: {
+    xem: g => { const res = dvResolve(g, Date.now()); if (res) return dvKetVan(g, res); },
+    lay: g => {
+      const now = Date.now(); let res = dvResolve(g, now);
+      if (!res) { const m = dvMul(now - g.t0); if (m < DV_MIN) return null; res = { win: true, m }; }
+      return dvKetVan(g, res);
+    },
+  },
+  xem: g => ({ bet: g.bet, auto: g.auto, ms: Date.now() - g.t0, ...(g.done && { c: g.c, t0: g.t0, out: g.out, back: g.back }) }),
+};
 const tongDat = (luat, g) => luat.tong ? luat.tong(g) : g.bet;
 const xemVan = (luat, g) => ({ ...luat.xem(g), van: g.van, buoc: g.buoc, may: 1, ...(g.done && { done: true }), ...(g.tile !== undefined && { tile: g.tile }) });
 
@@ -300,6 +316,13 @@ function taoChoi({ store, skTien, Err, player, mine, putW, countPlays, publicCfg
     if (s) xong_(s, dat, tra);
     return ra(v, false);
   }
-  return { routes: { 'POST /api/choi': player(4096, choi) } };
+  // Trinh duyet hoi dieu con bay khong: chi doc, khong ghi gi. Het bay thi trinh duyet gui viec 'xem' de chot
+  function dieuHoi(c) {
+    const p = c.player, hang = q('SELECT g FROM choi_do WHERE pid = ? AND tro = ? AND tao = ?').get(p.id, 'dieu', p.created);
+    if (!hang) return { bay: false };
+    const g = JSON.parse(hang.g), now = Date.now();
+    return dvResolve(g, now) ? { bay: false } : { bay: true, van: g.van, ms: now - g.t0 };
+  }
+  return { routes: { 'POST /api/choi': player(4096, choi), 'GET /api/choi/dieu': player(0, dieuHoi) } };
 }
 module.exports = { taoChoi, LUAT, NHIEU, heTaiXiu, tron, hopLuat: L };

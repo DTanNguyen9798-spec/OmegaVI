@@ -146,6 +146,11 @@
         r = await api('POST', 'choi', goi);
         if (r.status && r.status < 500) break;
       }
+      // Thu dieu / chot dieu dang bay: lech phien ban (tab khac, vua mat mang) thi nap ban moi tai cho, khong dong tro, gui lai mot lan
+      if (r.status === 409 && r.w && tro === 'dieu' && cuoc.viec !== 'mo' && r.user?.id === cur.id) {
+        cur = r.user; ver = r.ver; w = { ...blank(), ...r.w }; sent = JSON.stringify(w); dirty = false;
+        r = await api('POST', 'choi', { ...goi, ver, ma: crypto.randomUUID() });
+      }
       busy = '';
       if (!r.ok) {
         if (!refused(r) && !r.status) { r.error = 'Mất kết nối. Nếu ván đã được tính, số chip sẽ tự cập nhật khi có mạng lại.'; ver = -1; queue(sync); } // -1: lan toi buoc phai lay ban moi

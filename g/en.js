@@ -638,6 +638,7 @@ Thu được từ #x.|You can reel in from #x.
 Cơ hội dây còn tới mốc x là # / x; có ván đứt ngay ở #x.|The chance to reach x is # / x; some rounds snap at once at #x.
 Trần #x.|Cap #x.
 Đóng cửa sổ diều vẫn bay.|The kite keeps flying if you close the window.
+Hệ số nhận tính lúc máy chủ nhận được lệnh thu.|The multiplier is the one when the server receives your request.
 Ô tự thu cần số từ # trở lên, hoặc để trống|Auto reel needs a number from # up, or leave it empty
 Hàng # cột #: ô chưa lật|Row # column #: hidden
 Hàng # cột #: bẫy|Row # column #: trap

@@ -474,3 +474,34 @@ test('ban DEV: danh sach tro may chu o trinh duyet khop choi.js (g/tile.js dua v
   const s = fs.readFileSync(path.join(__dirname, '../dev/choi.js'), 'utf8').match(/window\.choiTro = (\[[^\]]*\])/)[1];
   assert.deepEqual(JSON.parse(s.replace(/'/g, '"')).sort(), [...Object.keys(LUAT), ...Object.keys(require('../choi.js').NHIEU)].sort());
 });
+
+test('lo 6 dieu: diem dut khong lo khi con bay; may chu tinh theo gio cua no', async t => {
+  const { app, goi, nguoi } = await mo(t), a = await nguoi('lan_20', 100000);
+  const sua = f => { const g = JSON.parse(app.q("SELECT g FROM choi_do WHERE pid = ? AND tro = 'dieu'").get(a.id).g); f(g); app.q("UPDATE choi_do SET g = ? WHERE pid = ? AND tro = 'dieu'").run(JSON.stringify(g), a.id); };
+  const hoi = () => goi('GET', 'choi/dieu', undefined, a.ck).then(r => r.json);
+  const moVan = async (auto = 0) => { for (let i = 0; i < 50; i++) { const r = await choiBuoc(a, 'dieu', { viec: 'mo', muc: 100, auto }); assert.equal(r.st, 200, JSON.stringify(r)); if (!r.v.done) return r; } assert.fail('khong mo duoc van'); };
+  // con bay: khong lo c, t0; hoi khong ghi gi
+  let r = await moVan(); assert.equal(r.v.c, undefined); assert.equal(r.v.t0, undefined);
+  sua(g => { g.c = 100000; g.t0 = Date.now() - 1; });
+  const dong = app.q('SELECT COUNT(*) n FROM choi_van').get().n, h = await hoi();
+  assert.equal(h.bay, true); assert.equal(h.c, undefined); assert.equal(app.q('SELECT COUNT(*) n FROM choi_van').get().n, dong);
+  // chua toi 1.01x thi khong thu duoc; xem khi con bay khong chot
+  assert.equal((await choiBuoc(a, 'dieu', tiep(r.v, 'lay'))).st, 400);
+  r = await choiBuoc(a, 'dieu', tiep(r.v, 'xem')); assert.ok(!r.v.done);
+  // thu: he so theo gio may chu, trinh duyet gui he so cung vo dung
+  sua(g => { g.t0 = Date.now() - 10000; });
+  let chip = a.w().chip; r = await choiBuoc(a, 'dieu', tiep(r.v, 'lay', { m: 99999 }));
+  assert.ok(r.v.done); assert.ok(r.v.out >= 222 && r.v.out < 240, `${r.v.out}`); assert.equal(a.w().chip, chip + r.v.out); assert.equal(r.v.c, 100000);
+  // dut roi thi thu khong duoc
+  r = await moVan(); sua(g => { g.c = 150; g.t0 = Date.now() - 20000; }); assert.equal((await hoi()).bay, false);
+  chip = a.w().chip; r = await choiBuoc(a, 'dieu', tiep(r.v, 'lay')); assert.ok(r.v.done); assert.equal(r.v.out, 0); assert.equal(r.tra, 0); assert.equal(a.w().chip, chip);
+  // tu thu: chot dung moc du hoi muon
+  r = await moVan(200); sua(g => { g.c = 500; g.t0 = Date.now() - 60000; });
+  chip = a.w().chip; r = await choiBuoc(a, 'dieu', tiep(r.v, 'xem')); assert.equal(r.v.out, 200); assert.equal(a.w().chip, chip + 200);
+  // ban luu cua trinh duyet sau van khong lam bo phat hien keu
+  const x = await goi('PUT', 'save', { uid: a.id, ver: a.ver, w: a.w() }, a.ck); assert.equal(x.status, 200);
+  assert.equal(app.q('SELECT COUNT(*) n FROM nghi_van WHERE pid = ?').get(a.id).n, 0);
+  a.ver = x.json.ver;
+  for (const c of [{ muc: 100 }, { muc: 100, auto: 100 }, { muc: 100, auto: 1.5 }, { muc: 100, auto: '200' }, { muc: 9, auto: 0 }]) assert.equal((await choiBuoc(a, 'dieu', { viec: 'mo', ...c })).st, 400, JSON.stringify(c));
+  assert.equal(a.w().chip, 100000 + app.q('SELECT SUM(tra - dat) s FROM choi_van').get().s);
+});

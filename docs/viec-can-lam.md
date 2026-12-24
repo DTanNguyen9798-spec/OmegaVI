@@ -50,6 +50,7 @@ Mục tiêu: khách vào nhanh, chơi không khựng, không mất chip. Làm th
   - Xong: Tài Xỉu, Bầu Cua, Xóc Đĩa, Rồng Hổ, Baccarat, Sicbo, Bánh Xe, Keno, Poker, Thả Bi, Rương, Phố Đèn Lồng, Đêm Trung Thu, Thị Trấn Bụi Đỏ, Mỏ Vàng, Rồng Biển, Xưởng Kẹo, khi đã đăng nhập (chỉ DEV). Gửi lại cùng mã ván thì không trừ hai lần.
   - Thêm: Cao Thấp, Xì Dách, Tài Xỉu Hai Nhịp, Thuyền, Kho Báu (lô 4, đã review), trên DEV.
   - Thêm: Bài Cào, Vòng Quay Lộc, Thần Tài, Kho Ngọc, Vườn Trái, Cào Thẻ, Poker Đổi Bài, Leo Tháp (lô 5, đã review), trên DEV. Còn 9 trò: Diều, Tiến Lên, Đếm Lá, Phỏm và 5 trò bắn cá.
+  - Thêm: Diều (lô 6, đã review), trên DEV. Còn 8 trò: Tiến Lên, Đếm Lá, Phỏm và 5 trò bắn cá (chờ chế độ pháo commit xong).
   - Chưa làm: máy chủ chưa rút nổ hũ cho trò đã chuyển (màn chơi đã bỏ dòng hứa hũ). Phải làm trước khi bật hũ.
   - Còn lại: các trò khác. Chuyển hết rồi mới khóa `PUT /api/save` không cho đổi chip; trước lúc đó người chơi vẫn sửa được chip.
   - Khi có chỉnh tỉ lệ (`g/tile.js`), `choi.js` phải đọc cùng mức tỉ lệ. Khách chưa đăng nhập vẫn tính ở trình duyệt.
