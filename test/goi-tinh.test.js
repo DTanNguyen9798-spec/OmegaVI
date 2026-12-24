@@ -30,6 +30,7 @@ test('máy chủ giả chạy choi.js cho mọi trò; ví khớp, ván dở còn
   const ra = path.join(tam(t), 'goi'); dongGoi(ra);
   const kho = new Map(), g = trang(ra, kho), mot = { muc: 100 };
   const C = { taixiu: { cua: 'tai', muc: 100 }, baucua: { cua: { bau: 100 } }, xocdia: { cua: { chan: 100 } }, longho: { cua: { d: 100 } }, baccarat: { cua: { p: 100 } }, sicbo: { cua: { tai: 100 } }, roulette: { cua: { red: 100 } }, keno: { muc: 100, so: [1, 2, 3] }, thabi: { muc: 100, lv: g.L('Object.keys(TB)[0]') } };
+  C.loto = { muc: 100, to: JSON.parse(g.L('JSON.stringify(loTaoTo())')) };
   for (const id of ['poker', 'ruong', 'baicao', 'vongquay', 'thantai', 'khongoc', 'caothe', 'vuontrai', 'denlong', 'trungthu', 'caoboi', 'movang', 'rongbien', 'xuongkeo']) C[id] = mot;
   const M = { xidach: mot, caothap: mot, hainhip: { muc: 100, cua: 'tai' }, thuyen: { muc: 100, lv: g.L('Object.keys(TV)[0]') }, khobau: { muc: 100, n: g.L('KB_TRAPS[0]') }, pokerdoi: mot, leothap: { muc: 100, lv: g.L('Object.keys(LT)[0]') }, dieu: { muc: 100, auto: 0 }, tienlen: mot, demla: mot, phom: mot };
   for (const [tro, c] of Object.entries(C)) {
@@ -49,6 +50,13 @@ test('máy chủ giả chạy choi.js cho mọi trò; ví khớp, ván dở còn
   // Tai lai trang: van do van o may chu gia
   const g2 = trang(ra, kho); Object.assign(g2.w, JSON.parse(JSON.stringify(g.w)));
   const lai = await g2.dat('caothap', { viec: 'mo', muc: 100 }); assert.equal(lai.kq.lai, 1); assert.equal(g2.w.chip, g.w.chip);
+});
+
+test('kịch bản đọc cửa đang đặt: tờ Lô Tô của người chơi', async t => {
+  const ra = path.join(tam(t), 'goi'); dongGoi(ra);
+  const g = trang(ra, new Map(), { loto: 'truot' }), to = JSON.parse(g.L('JSON.stringify(loTaoTo())'));
+  const r = await g.dat('loto', { muc: 100, to }); assert.ok(r.ok, r.error); assert.equal(r.kb, 'truot'); assert.equal(r.tra, 0);
+  assert.ok(!r.kq.bi.some(n => to.flat().includes(n)));
 });
 
 test('Cao Thấp "đoán gì cũng đúng" vẫn đúng ở các bước sau', async t => {
