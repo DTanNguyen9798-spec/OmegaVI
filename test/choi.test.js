@@ -702,7 +702,8 @@ const SANH_THU = { baccarat: { chinh: [200, 1000] }, baicao: { chinh: [200, 1000
 test('muc sanh doi giua van: van do choi not duoc, mo lai lay dung van; kich ban DEV van con nguyen', async t => {
   const { app, goi, nguoi } = await mo(t), a = await nguoi('sanh_2', 1e6);
   let r; do r = await choiBuoc(a, 'xidach', { viec: 'mo', muc: 50 }); while (r.v.done);
-  let c; do c = await choiBuoc(a, 'caothap', { viec: 'mo', muc: 50 }); while (c.v.c[0] === 2 || c.v.c[0] === 14);
+  // La dau 2 hay At khong doan duoc mot phia: bo van do roi mo lai (khong bo thi may chu tra dung van cu, lap mai)
+  let c; for (;;) { c = await choiBuoc(a, 'caothap', { viec: 'mo', muc: 50 }); if (c.v.c[0] !== 2 && c.v.c[0] !== 14) break; app.q("DELETE FROM choi_do WHERE pid = ? AND tro = 'caothap'").run(a.id); }
   datCau(app, { sanh: SANH_THU });
   const l = await choiBuoc(a, 'xidach', { viec: 'mo', muc: 50 }); assert.equal(l.kq.lai, 1, 'van do lay lai duoc');
   r = await choiBuoc(a, 'xidach', tiep(l.v, 'dung')); assert.equal(r.st, 200, JSON.stringify(r)); assert.equal(r.v.done, true); assert.equal(r.v.bet, 50);

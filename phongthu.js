@@ -148,6 +148,7 @@ function gan({ store, Err, lim, LIM, pub, admin, day, playerOf, getPlayer, reaso
   const DEM = { // so chip, diem mot lenh vua dong toi
     'POST /api/admin/player/adjust': c => Math.abs(c.body.amount), 'POST /api/admin/qt/chinh': (c, r) => Math.abs(r.sau - r.truoc), 'POST /api/admin/qt/chuyen': c => c.body.so,
     'POST /api/admin/qt/lech': (c, r) => Math.abs(r.chip) + Math.abs(r.diem), 'POST /api/admin/qt/may/cap': (c, r) => c.body.chip * r.n, 'POST /api/admin/qt/may/tao': (c, r) => c.body.chip * r.n,
+    ...(duyet && { 'POST /api/admin/qt/mon': (c, r) => r.them }), // chip mon doi thuong duoc phep phat them; LIVE khong co
   };
   function sau(c, duong, r) { // nam trong cung giao dich voi lenh: qua han muc thi ca lenh bi huy
     if (r?.trung) return;
@@ -166,9 +167,10 @@ function gan({ store, Err, lim, LIM, pub, admin, day, playerOf, getPlayer, reaso
   const CONG = {
     'POST /api/admin/player/adjust': c => c.body.amount, 'POST /api/admin/qt/chinh': (c, r) => r.sau - r.truoc, 'POST /api/admin/qt/chuyen': c => c.body.so,
     'POST /api/admin/qt/may/cap': DEM['POST /api/admin/qt/may/cap'], 'POST /api/admin/qt/may/tao': DEM['POST /api/admin/qt/may/tao'],
+    'POST /api/admin/qt/mon': (c, r) => r.them,
     'POST /api/admin/ch/cho': c => c.body.duyet ? q('SELECT chip FROM ch_don WHERE id = ?').get(c.body.don).chip : 0,
   };
-  const HAN_DUYET = 864e5, TEN_LENH = { adjust: 'Cộng số dư', chinh: 'Cộng số dư', chuyen: 'Chuyển số dư', cap: 'Cấp chip cho máy', tao: 'Tạo tài khoản máy', cho: 'Giao chip đơn chờ (mô phỏng)' };
+  const HAN_DUYET = 864e5, TEN_LENH = { adjust: 'Cộng số dư', chinh: 'Cộng số dư', chuyen: 'Chuyển số dư', cap: 'Cấp chip cho máy', tao: 'Tạo tài khoản máy', cho: 'Giao chip đơn chờ (mô phỏng)', mon: 'Món đổi thưởng, tổng có thể phát thêm' };
   function canNguoiHai(c, duong, r) {
     if (!Object.hasOwn(CONG, duong)) return;
     const n = CONG[duong](c, r); if (!(n > 0)) return;
@@ -184,7 +186,7 @@ function gan({ store, Err, lim, LIM, pub, admin, day, playerOf, getPlayer, reaso
     if (!id) {
       if (q("SELECT COUNT(*) n FROM pt_duyet WHERE aid = ? AND tt = 'cho' AND luc > ?").get(a.id, Date.now() - HAN_DUYET).n >= 20) bad('Bạn đang có quá nhiều lệnh chờ duyệt.');
       const b = c.body, ai = ten(b.den ?? b.id), tu = ten(b.tu);
-      const mota = `${TEN_LENH[duong.split('/').pop()]}: ${vi(n)}${b.dv === 'diem' || b.field === 'point' ? ' điểm' : ' chip'}${tu ? ` từ ${tu}` : ''}${ai ? ` cho ${ai}` : ''}${b.don ? `, đơn #${b.don}` : ''}. Lý do: ${b.reason ?? 'không ghi'}`.slice(0, 300);
+      const mota = `${TEN_LENH[duong.split('/').pop()]}: ${vi(n)}${b.dv === 'diem' || b.field === 'point' ? ' điểm' : ' chip'}${tu ? ` từ ${tu}` : ''}${ai ? ` cho ${ai}` : ''}${b.don ? `, đơn #${b.don}` : ''}${b.mon ? `, ${b.mon.id != null ? `sửa món #${b.mon.id}` : 'món mới'} "${b.mon.ten.trim()}": ${vi(b.mon.gia)} điểm đổi ${vi(+b.mon.giatri)} chip` : ''}. Lý do: ${b.reason ?? 'không ghi'}`.slice(0, 300);
       id = Number(q('INSERT INTO pt_duyet(luc, aid, ai, duong, body, mota, n) VALUES(?, ?, ?, ?, ?, ?, ?)').run(Date.now(), a.id, a.name, duong, body, mota, n).lastInsertRowid);
       audit(a.name, 'Xin duyệt lệnh lớn', `#${id}. ${mota}`); bao(`cho_duyet:${id}`, false, `${a.name} chờ người thứ hai duyệt lệnh #${id}. ${mota}`);
     }
@@ -219,7 +221,9 @@ function gan({ store, Err, lim, LIM, pub, admin, day, playerOf, getPlayer, reaso
 
   // ---- Duong goi ----
   const layAdmin = ten => (typeof ten === 'string' && q('SELECT * FROM admins WHERE key = ?').get(ten.normalize('NFKC').trim().toLowerCase())) || bad('Không có quản trị này.', 404);
-  const dungMk = async (bang, id, pass, khoaLim) => { lim.take(khoaLim, LIM.login, 15 * 60000); const r = q(`SELECT * FROM ${bang} WHERE id = ?`).get(id); if (typeof pass !== 'string' || pass.length > 128 || !await checkPass(pass, r)) bad('Mật khẩu hiện tại không đúng.'); lim.refund(khoaLim); const n = q(`SELECT * FROM ${bang} WHERE id = ?`).get(id); if (!n || Buffer.compare(n.hash, r.hash)) bad('Tài khoản vừa thay đổi, thử lại.', 409); return n; };
+  // DEV: Chu vua duyet "bi chiem" trong luc dang bam mat khau thi lenh cua ke giu phien cu khong duoc di tiep
+  const kiemChiem = pid => { if (coBang('kp_khoa') && q('SELECT 1 FROM kp_khoa WHERE pid = ?').get(pid)) bad('Tài khoản vừa thay đổi, thử lại.', 409); };
+  const dungMk = async (bang, id, pass, khoaLim) => { lim.take(khoaLim, LIM.login, 15 * 60000); const r = q(`SELECT * FROM ${bang} WHERE id = ?`).get(id); if (typeof pass !== 'string' || pass.length > 128 || !await checkPass(pass, r)) bad('Mật khẩu hiện tại không đúng.'); lim.refund(khoaLim); const n = q(`SELECT * FROM ${bang} WHERE id = ?`).get(id); if (!n || Buffer.compare(n.hash, r.hash)) bad('Tài khoản vừa thay đổi, thử lại.', 409); if (bang === 'players') kiemChiem(id); return n; };
   async function doiMk(c, kind, bang, r, min) {
     const cu = await dungMk(bang, r.id, c.body.cu, `mk${kind}:${r.id}`);
     const moi = cleanPass(c.body.moi, min); if (moi === c.body.cu) bad('Mật khẩu mới phải khác mật khẩu cũ.'); if (matKhauYeu(moi, r.name)) bad('Mật khẩu này quá dễ đoán. Chọn câu dài hơn.');
@@ -227,6 +231,7 @@ function gan({ store, Err, lim, LIM, pub, admin, day, playerOf, getPlayer, reaso
     tx(() => {
       // Trong luc bam, mat khau co the vua duoc dat lai (khoiphuc.js) hay doi o may khac: khong de len
       if (Buffer.compare(q(`SELECT hash FROM ${bang} WHERE id = ?`).get(r.id)?.hash ?? Buffer.alloc(0), cu.hash)) bad('Tài khoản vừa thay đổi, thử lại.', 409);
+      if (kind === 'p') kiemChiem(r.id);
       if (kind === 'p' && coBang('kp_yc')) q("UPDATE kp_yc SET tt = 'huy' WHERE pid = ? AND tt IN ('cho', 'duyet')").run(r.id); // DEV: con nho mat khau thi yeu cau dat lai het hieu luc
       q(`UPDATE ${bang} SET salt = ?, hash = ? WHERE id = ?`).run(salt, hash, r.id); q('DELETE FROM sessions WHERE kind = ? AND uid = ?').run(kind, r.id); startSession(c, kind, r.id); if (kind === 'a') audit(r.name, 'Đổi mật khẩu', 'Đã đăng xuất các máy khác');
     });
@@ -241,7 +246,7 @@ function gan({ store, Err, lim, LIM, pub, admin, day, playerOf, getPlayer, reaso
     q('UPDATE players SET name = ?, key = ?, salt = ?, hash = ?, locked = 1, w = ?, ver = ver + 1 WHERE id = ?').run(ten, ten, crypto.randomBytes(16), crypto.randomBytes(32), JSON.stringify(blank()), p.id);
     q('UPDATE so_du SET cho = 0 WHERE pid = ?').run(p.id); q("DELETE FROM sessions WHERE kind = 'p' AND uid = ?").run(p.id);
     if (coBang('sdt')) q('DELETE FROM sdt WHERE pid = ?').run(p.id); if (coBang('gt_tv')) q('UPDATE gt_tv SET ip = NULL WHERE pid = ?').run(p.id); if (coBang('dtk_dau')) q('DELETE FROM dtk_dau WHERE pid = ?').run(p.id);
-    if (coBang('kp_yc')) for (const b of ['kp_yc', 'kp_ma']) q(`DELETE FROM ${b} WHERE pid = ?`).run(p.id); // mo ta trong yeu cau la chu cua nguoi choi
+    if (coBang('kp_yc')) for (const b of ['kp_yc', 'kp_ma', 'kp_khoa']) q(`DELETE FROM ${b} WHERE pid = ?`).run(p.id); // mo ta trong yeu cau la chu cua nguoi choi
     audit('(người chơi)', 'Tự xóa tài khoản', `#${p.id}`);
   }
   const routes = {

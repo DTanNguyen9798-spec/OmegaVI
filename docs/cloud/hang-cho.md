@@ -71,6 +71,7 @@ C. Các trò còn lại: đối chiếu đặc tả và dựng hình mới, mỗ
 ## Đã tự chọn
 - Sao lưu tự động (chỉ LIVE) tắt sẵn; bật thì giữ 14 bản `tu-dong-*`, bản chép tay không bị xóa. Cảnh báo ra ngoài tắt sẵn, chỉ gửi loại cảnh báo, tối đa 20 tin mỗi giờ (tin thường nhiều nhất 10).
 - Review sao lưu và cảnh báo (24/12, agent Opus), đã sửa kèm test: dữ liệu đang chạy bị mất thì bản sao rỗng dần đẩy hết bản tốt ra; đĩa đầy làm lệnh ghi cảnh báo ném lỗi và sập máy chủ; không kiểm chỗ trống trước khi chép; chép chặn máy chủ (nay chạy luồng phụ); tắt ngang để lại tệp dở mãi mãi; tin thường chiếm hết lượt của tin gấp. `CANH_BAO_URL` chỉ đọc từ biến môi trường hay `may-chu.env`, không theo chuyển hướng, không đường nào từ web đổi được: không thấy lỗ SSRF. Đổi hai chỗ test mặc định 24 thành 0 vì đổi mặc định.
+- Món đổi thưởng cho chip (DEV, đụng chip, 24/12): mỗi món có tổng chip được phát, hết thì tự ẩn; phần có thể phát thêm tính vào hạn mức ngày (2 triệu, trừ Chủ) và mức 10 triệu cần người thứ hai duyệt. Làm món rẻ hơn thì tính lại toàn bộ phần còn lại; tính cả món đang tắt. Món cũ chưa có mức thì tạm ẩn tới khi đặt. LIVE không đổi. Chưa có agent khác review.
 - Công bằng: mỗi (người, trò) một hạt cam kết; bắn cá một hạt cho cả mẻ. Trang người chơi tính lại số ngẫu nhiên và bộ bài xáo, chưa chạy lại toàn bộ luật trả. Máy chủ DEV xếp lại giày Baccarat/Rồng Hổ như mới mỗi ván để kết quả chỉ phụ thuộc hạt.
 - Giới hạn: nới hoặc bỏ chờ 7 ngày; khóa 24 giờ, 7, 30, 180, 365 ngày hoặc vĩnh viễn; thời gian chơi tính theo các lần cược cách nhau không quá 5 phút. Đếm Lá tính theo số chip giữ trước (26 lá).
 - Cân sổ: bật khi chạy `node dev.js`, tắt trong `taoDev()` của test (test ghi thẳng chip vào ví để dựng cảnh).
@@ -102,8 +103,10 @@ C. Các trò còn lại: đối chiếu đặc tả và dựng hình mới, mỗ
 - Soát bản vá `8620f49` (gộp ở `44cf8ec`): chặn mã của đại lý bị khóa là đúng. Sửa hai chỗ: người giới thiệu có từ trước bản vá lưu địa chỉ kiểu băm cũ nên lọt kiểm cùng mạng (nay so cả hai kiểu); giới hạn dò mã giới thiệu nay cũng đếm theo /64.
 - Review lấy lại mật khẩu (DEV): sửa 4 lỗi. Phiếu đã duyệt vẫn dùng được sau khi chủ tài khoản đổi mật khẩu, cấp mã mới hoặc chỉ chơi Casino Live; kẻ giữ phiên cũ đổi mật khẩu cùng lúc thì đè được mật khẩu vừa đặt lại (sửa ở `phongthu.js`, dùng chung với LIVE, chỉ khác khi hai lệnh đổi mật khẩu chạy cùng lúc); xóa tài khoản còn sót mô tả trong yêu cầu; ô đăng ký DEV nói tên đã có trước khi kiểm captcha. Có test tấn công cho từng lỗi. Thêm bản dịch còn thiếu ở 16 ngôn ngữ (máy dịch, chưa soát).
 - Ô đăng ký DEV: mỗi mạng nghe "Tên này đã có người dùng" tối đa 5 lần một giờ, 15 lần một ngày (`trung`, `trungNgay` ở `server.js`).
-- Còn mở, cần quyết: duyệt "bị chiếm" không khóa đăng nhập, kẻ biết mật khẩu vào lại được và hủy phiếu.
-- Còn mở (thấy khi review, chưa sửa): `gioithieu-sanh.js` chờ ô `carry` mới thêm ô mã giới thiệu, mà form đăng ký DEV không còn ô đó khi ví khóa, nên có thể không hiện ô nhập mã.
+- Duyệt "bị chiếm" (DEV): khóa mật khẩu cũ và mã khôi phục, không hủy phiếu được, tới khi đặt mật khẩu mới bằng phiếu; phiếu hết hạn không tự mở. Chưa có agent khác review.
+- Chống báo giả "bị chiếm" (DEV): khóa ngay nhưng phiếu vẫn chờ 24 giờ, trừ khi khách khai đúng số điện thoại đã lưu từ 7 ngày trước; chỉ Chủ mở lại mật khẩu cũ, có ghi nhật ký, và phiếu bị thu hồi theo.
+- Ô mã giới thiệu ở form đăng ký DEV: đúng là không hiện (thử bằng trình duyệt), đã sửa `gioithieu-sanh.js` nhận form qua ô mật khẩu mới. Câu mã khôi phục ở form và hộp mã sau khi đăng ký hiện đúng.
+- Còn mở (LIVE, chưa sửa): `g/so.css` gọi `g/dien.css` nhưng tệp này không có trong `tep-live.js`, nên LIVE báo 404 và thiếu hoạt cảnh xúc xắc, lá bài, chip bay.
 
 ## Đo máy bài (24/12, máy đối thủ đếm bài và chơi thử)
 Máy rút thử cách chia các lá còn ẩn rồi chơi tới hết ván (240 ván cho mỗi nước). Chỉ dùng bài của nó và thông tin công khai; `test/demla.test.js` đổi bài người khác thì nước đi không đổi. Không đụng chia bài, không đụng kết quả. Số là phần người chơi thu lại, ± là khoảng tin cậy 95%.
