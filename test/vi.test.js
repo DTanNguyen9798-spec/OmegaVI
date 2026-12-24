@@ -111,6 +111,18 @@ test('đối chiếu: ra đúng như cách đếm bằng SQL trên sổ bị ph�
   q("UPDATE players SET w = json_set(w, '$.chip', ?) WHERE id = ?").run(du[2] + 55, ds[2].id); const r = (await a('GET', 'api/admin/socai')).j; assert.deepEqual(r.lech.filter(x => x.id === ds[2].id && x.dv === 'chip').map(x => x.vi - x.so), [55]);
 });
 
+test('đối chiếu: sổ có dòng số lẻ từ bản cũ thì báo đúng dòng đó, không ném lỗi, không sửa sổ', async t => {
+  const m = await mo(t), a = await m.quan(), p = await m.nguoi('nguoi_le', 1000), q2 = await m.nguoi('nguoi_nguyen', 500), { q, soCai } = m.app, goc = p.vi().chip;
+  const them = (so, lydo, sau) => q("INSERT INTO so_cai(at, pid, dv, so, lydo, ma, sau) VALUES(1, ?, 'chip', ?, ?, NULL, ?) RETURNING id").get(p.id, so, lydo, sau).id;
+  const le = [them(18517.5, 'napgia', goc + 18517.5), them(-0.5, 'khong_ro', goc + 18517)], sau = them(100, 'van:taixiu', goc + 18617); q("UPDATE players SET w = json_set(w, '$.chip', ?) WHERE id = ?").run(goc + 18617, p.id); q('DELETE FROM so_cai_cho').run();
+  const so = () => JSON.stringify(q('SELECT *, typeof(so) k FROM so_cai ORDER BY id').all()), truoc = so();
+  const xem = r => { assert.deepEqual(r.dut, [{ id: le[0], pid: p.id, dv: 'chip', le: 18517.5 }, { id: le[1], pid: p.id, dv: 'chip', le: -0.5 }]); assert.ok(!r.dut.some(x => x.id === sau)); assert.deepEqual(r.lech, []); assert.deepEqual(r.lyDo.find(x => x.lydo === 'napgia'), { dv: 'chip', lydo: 'napgia', n: 1, vao: 18517, ra: 0 }); };
+  xem(soCai.doiChieu()); xem(await soCai.doiChieuNen()); const r = await a('GET', 'api/admin/socai'); assert.equal(r.status, 200, r.chu); xem(r.j);
+  // Gia tri hong han (chu, vo cuc) cung chi bao dong, khong lam hong ca lan dem
+  const hong = [them('abc', 'x', 0), them(Infinity, 'x', 0)]; assert.deepEqual(soCai.doiChieu().dut.map(x => x.id).filter(x => hong.includes(x)), hong);
+  assert.ok(so().startsWith(truoc.slice(0, -1)), 'dòng sổ giữ nguyên'); assert.ok(!soCai.doiChieu().dut.some(x => x.pid === q2.id));
+});
+
 test('mở lại dữ liệu DEV cũ: ví vào sổ bằng số dư đầu, ván dở của trình duyệt được trả chip một lần', async t => {
   let m = await mo(t); const p = await m.nguoi('nguoi_cu', 3000); m.app.qt; await m.tat();
   const db = new DatabaseSync(path.join(m.dir, 'omegavi.db')); // nhu ban truoc khi co so cai

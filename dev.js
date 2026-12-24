@@ -299,7 +299,7 @@ function lenh(args, cc, in_) {
   if (nhom === 'doichieu') {
     if (viec) bad('Dùng: node dev.js doichieu');
     const r = cc.doiChieu(); in_(`${vi(r.nguoi)} tài khoản, ${vi(r.dong)} dòng sổ cái: ${r.lech.length || r.dut.length ? 'KHÔNG KHỚP' : 'tổng sổ khớp ví'}.`);
-    r.lech.forEach(x => in_(`  Lệch: ${x.ten} (#${x.id}) ví ${vi(x.vi)}, sổ ${vi(x.so)} ${x.dv}`)); r.dut.forEach(x => in_(`  Đứt sổ: dòng ${x.id}, tài khoản #${x.pid}`)); r.khongRo.forEach(x => in_(`  Không rõ nguồn: #${x.id} ${x.n} lần, tổng ${vi(x.so)} ${x.dv}`));
+    r.lech.forEach(x => in_(`  Lệch: ${x.ten} (#${x.id}) ví ${vi(x.vi)}, sổ ${vi(x.so)} ${x.dv}`)); r.dut.forEach(x => in_(`  Đứt sổ: dòng ${x.id}, tài khoản #${x.pid}${x.le === undefined ? '' : `, không phải số nguyên: ${x.le}`}`)); r.khongRo.forEach(x => in_(`  Không rõ nguồn: #${x.id} ${x.n} lần, tổng ${vi(x.so)} ${x.dv}`));
     return;
   }
   if (nhom === 'nghivan') { if (viec) bad('Dùng: node dev.js nghivan'); const l = cc.nghi(); return in_(l.map(v => `${new Date(v.cuoi).toLocaleString('vi-VN')}  ${v.ten}  x${v.n}  ${v.nd}`).join('\n') || 'Chưa có dấu hiệu nào.'); }
