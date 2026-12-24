@@ -37,7 +37,7 @@ test('LIVE khong co duong cam ket', async t => {
 
 test('cam ket cong bo truoc, hat lo sau va tinh lai ra dung ket qua cua moi tro mot buoc', async t => {
   const { nguoi } = await mo(t), a = await nguoi('cb_1');
-  const cua = { baucua: { bau: 100 }, xocdia: { chan: 100 }, longho: { d: 100 }, baccarat: { p: 100 }, sicbo: { tai: 100 }, roulette: { n5: 100 } };
+  const cua = { baucua: { bau: 100 }, xocdia: { chan: 100 }, longho: { d: 100 }, baccarat: { p: 100 }, sicbo: { tai: 100 }, roulette: { n5: 100 }, duathu: { bao: 100 } };
   const tile = {};
   for (const tro of Object.keys(LUAT)) {
     const cuoc = cua[tro] ? { cua: cua[tro] } : { muc: 100, ...(tro === 'taixiu' && { cua: 'tai' }), ...(tro === 'keno' && { so: [1, 2, 3] }), ...(tro === 'thabi' && { lv: Object.keys(hopLuat('TB'))[0] }), ...(tro === 'loto' && { to: [[1, 12, 23, 34, 45], [2, 13, 24, 35, 46], [3, 14, 25, 36, 47]] }) };

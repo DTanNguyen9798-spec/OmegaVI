@@ -193,8 +193,8 @@ function tlNhanh(s, q, rd) {
     if (best.top >= 48 && gap > 5 && hand.length > 6 && on.top >> 2 < 10 && rd() < .8) return null;
     return best;
   }
-  // Khong co bo nguyen: co khi be doi, ba, sanh ra chan
-  if (on.t > 1 || rd() > (gap <= 3 ? .9 : .35)) return null;
+  // Khong co bo nguyen: be doi, ba, sanh ra chan (do 24/12: gia dinh nguoi khac chiu be bai de chan thi may manh hon ro)
+  if (on.t > 1) return null;
   const k = on.t + 1;
   for (let i = k - 1; i < hand.length; i++) {
     const top = hand[i];
