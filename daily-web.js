@@ -33,7 +33,7 @@ function baoCao(d) {
 async function tai() {
   try {
     const d = await api('dl?' + new URLSearchParams(Object.entries(loc).filter(([, v]) => v)));
-    const toi = `<h2>Mã dành cho bạn</h2>${bang(['Mã', 'Bộ', 'Thưởng', 'Hạn'], d.cuaToi.map(m => [`<b data-goc>${m.ma}</b>`, `<div class="dai">${goc(m.ten)}</div>`, `${fmt(m.amount)} ${DV[m.reward]}`, m.han || '—']), 'Chưa có mã nào.')}<p class="mo">Đổi mã ở sảnh, mục Sự kiện, ô nhập mã.</p>`;
+    const toi = `<h2>Mã dành cho bạn</h2>${d.anMa ? '<p class="mo">Danh sách mã đang tạm ẩn trong thời gian bạn tự khóa đặt cược và sẽ hiện lại khi hết khóa. Mã không bị hủy, hạn dùng giữ nguyên.</p>' : bang(['Mã', 'Bộ', 'Thưởng', 'Hạn'], d.cuaToi.map(m => [`<b data-goc>${m.ma}</b>`, `<div class="dai">${goc(m.ten)}</div>`, `${fmt(m.amount)} ${DV[m.reward]}`, m.han || '—']), 'Chưa có mã nào.') + '<p class="mo">Đổi mã ở sảnh, mục Sự kiện, ô nhập mã.</p>'}`;
     if (!d.daiLy) { $('trang').innerHTML = `<p class="card">Tài khoản này chưa phải đại lý. Lên cấp giới thiệu hoặc được quản trị chỉ định thì mục đại lý sẽ mở.</p>${toi}`; return; }
     $('trang').innerHTML = `<div class="card so"><div><span>Cấp của bạn</span><b>${esc(d.cap)}</b></div></div>${d.khoa ? '<p class="loi">Quản trị đang khóa quyền tạo mã của bạn.</p>' : ''}${toi}
       <h2>Bộ mã được dùng</h2>${d.bo.length ? '' : '<p class="mo">Chưa có bộ nào dành cho bạn.</p>'}

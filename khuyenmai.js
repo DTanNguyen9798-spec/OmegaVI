@@ -159,8 +159,9 @@ function gan({ store, Err, player, admin, getPlayer, reason, cfg, them }) {
 
   const routes = {
     'GET /api/dl': player(0, c => {
-      const pid = c.player.id, cua = dsMa('WHERE m.nhan = ? AND m.khoa = 0 AND b.bat = 1', [pid], 50).filter(m => m.daDung < m.luot);
-      const out = { daiLy: laDaiLy(pid), khoa: !!tinhTrang(pid).khoa, cuaToi: cua.map(({ ma, ten, reward, amount, han }) => ({ ma, ten, reward, amount, han })) };
+      const pid = c.player.id, anMa = dangKhoa(q, pid) > 0, cua = anMa ? [] : dsMa('WHERE m.nhan = ? AND m.khoa = 0 AND b.bat = 1', [pid], 50).filter(m => m.daDung < m.luot);
+      // Dang tu khoa cuoc: khong bay ma ra moi. Chi an, khong huy; tu nhap ma da biet van doi duoc (nhu qua su kien) de khong mat quyen loi khi ma het han trong luc khoa
+      const out = { daiLy: laDaiLy(pid), anMa, khoa: !!tinhTrang(pid).khoa, cuaToi: cua.map(({ ma, ten, reward, amount, han }) => ({ ma, ten, reward, amount, han })) };
       if (!out.daiLy) return out;
       const [tu, den] = khoang(c);
       // Xem sau mot nhanh con: chi trong nhanh cua chinh minh

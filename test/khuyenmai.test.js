@@ -145,3 +145,14 @@ test('người đang tự khóa cược: không gán được mã riêng, câu t
   assert.equal((await tao('con_a')).status, 200);
   assert.equal((await q.post('admin/km/tao', { bo, so: 1, luot: 1, nhan: 'con_a' })).status, 200);
 });
+
+test('mã gán từ trước: đang tự khóa cược thì ẩn khỏi trang Đại lý, không hủy; tự nhập vẫn đổi được, hết khóa hiện lại', async t => {
+  const m = await mo(t), { a, con, q, bo } = await dung(m), rieng = async nhan => (await q.post('admin/km/tao', { bo, so: 1, luot: 1, nhan })).j.ds[0];
+  const cua = async x => { const { cuaToi, anMa } = (await x.get('dl')).j; return [cuaToi.map(y => y.ma), anMa]; };
+  const ma = await rieng('con_a'), maA = await rieng('dai_ly'); assert.deepEqual(await cua(con), [[ma], false]);
+  for (const x of [con, a]) { assert.equal((await x.post('gioihan/khoa', { uid: x.id, ngay: 1, dongY: true })).status, 200); assert.deepEqual(await cua(x), [[], true]); }
+  assert.ok((await a.get('dl')).j.baoCao, 'đại lý đang khóa vẫn xem được báo cáo');
+  const truoc = con.chip(); assert.equal((await con.doi(ma)).status, 200, 'mã đã biết không mất quyền lợi'); assert.equal(con.chip(), truoc + 100);
+  m.app.q('UPDATE gh SET khoa = ?').run(Date.now() - 1);
+  assert.deepEqual(await cua(a), [[maA], false]); assert.equal((await a.doi(maA)).status, 200);
+});
