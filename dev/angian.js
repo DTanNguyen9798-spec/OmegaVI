@@ -190,6 +190,13 @@ const LAI = {
       return { dat: muc, tra: muc * (kinh <= 20 ? 100 : kinh <= 28 ? 25 : kinh <= 36 ? 9 : kinh <= 44 ? 4 : kinh <= 52 ? 2 : kinh <= 60 ? 1 : 0) };
     },
   },
+  duathu: {
+    choi: (c, r) => nhieuCua('dt', c.json('DT.map(x => x[0])'), 'dtGo')(c, r),
+    tinh: ({ k, bang }) => { // lan rut dau tien chon con ve nhat theo trong so 30, 24, 18, 14, 9, 5
+      const i = [30, 54, 72, 86, 95, 100].findIndex(x => bang[0][1] < x), ten = ['bao', 'ngua', 'soi', 'huou', 'ho', 'bo'][i];
+      return { dat: k.dat, tra: (k.cua[ten] || 0) * [32, 40, 53, 68, 106, 192][i] / 10 };
+    },
+  },
   vongquay: {
     choi: async c => { c.bam('vqQuay'); return {}; },
     tinh: ({ muc, bang }) => ({ dat: muc, tra: muc * [8, 0, .5, 0, 2, 0, 1.5, 0, 1, 0, 2, 0, 0, 3, 0, .5, 0, 2, 0, 1.5, 0, 1, 0, 0][bang[0][1]] }),
@@ -532,7 +539,7 @@ function kichBanMayChu(loai = 'dev') {
   // Van do may chu rut (choi.js). Tro nao chuyen len may chu thi tu co mat o day
   for (const tro of Object.keys(O_MAY_CHU)) {
     const ten = `${tenNhom(tro)} rút ở máy chủ`, nhieu = (a, b) => [{ cua: { [a]: 100 } }, { cua: { [b]: 500 } }];
-    const CUOC = { taixiu: [{ cua: 'tai', muc: 100 }, { cua: 'xiu', muc: 500 }], baucua: nhieu('bau', 'cua'), xocdia: nhieu('chan', 'le'), longho: nhieu('d', 't'), baccarat: nhieu('p', 'b'), sicbo: nhieu('tai', 'xiu'), roulette: nhieu('red', 'black'), poker: [{ muc: 100 }, { muc: 500 }], ruong: [{ muc: 100 }, { muc: 500 }], thabi: [{ muc: 100, lv: 'em' }, { muc: 500, lv: 'gat' }], keno: [{ muc: 100, so: [1, 2, 3] }, { muc: 500, so: [4] }], loto: [1, 2].map(i => ({ muc: i === 1 ? 100 : 500, to: [0, 1, 2].map(h => [0, 1, 2, 3, 4].map(c => h * 30 + c * 6 + i)) })), ...Object.fromEntries(['denlong', 'trungthu', 'caoboi', 'movang', 'rongbien', 'xuongkeo', 'baicao', 'vongquay', 'thantai', 'khongoc', 'vuontrai', 'caothe'].map(id => [id, [{ muc: 100 }, { muc: 500 }]])) }[tro];
+    const CUOC = { taixiu: [{ cua: 'tai', muc: 100 }, { cua: 'xiu', muc: 500 }], baucua: nhieu('bau', 'cua'), xocdia: nhieu('chan', 'le'), longho: nhieu('d', 't'), baccarat: nhieu('p', 'b'), sicbo: nhieu('tai', 'xiu'), roulette: nhieu('red', 'black'), duathu: nhieu('bao', 'ho'), poker: [{ muc: 100 }, { muc: 500 }], ruong: [{ muc: 100 }, { muc: 500 }], thabi: [{ muc: 100, lv: 'em' }, { muc: 500, lv: 'gat' }], keno: [{ muc: 100, so: [1, 2, 3] }, { muc: 500, so: [4] }], loto: [1, 2].map(i => ({ muc: i === 1 ? 100 : 500, to: [0, 1, 2].map(h => [0, 1, 2, 3, 4].map(c => h * 30 + c * 6 + i)) })), ...Object.fromEntries(['denlong', 'trungthu', 'caoboi', 'movang', 'rongbien', 'xuongkeo', 'baicao', 'vongquay', 'thantai', 'khongoc', 'vuontrai', 'caothe'].map(id => [id, [{ muc: 100 }, { muc: 500 }]])) }[tro];
     const goi = (ng, x) => ng.xin('choi', { ma: crypto.randomUUID(), tro, cuoc: CUOC?.[0], ...x }), so = may => ng => tong(may.app.q('SELECT tra - dat n FROM choi_van WHERE pid = ?').all(ng.id).map(x => x.n));
     const thu = (ma, viec, fn) => them(`choi_${tro}_${ma}`, `${ten}: ${viec}`, async may => { if (!CUOC) throw new Error('Trò mới lên máy chủ, thêm cược mẫu vào dev/angian.js'); const ng = await may.moi(), cach = await fn(ng, may), lech = ng.vi().chip - VON - so(may)(ng); return { ng, kq: lech || cach.lot ? 'LOT' : 'CHAN', lech, cach: cach.cach }; });
     thu('lap', 'gửi lặp mã ván', async (ng, may) => { const ma = crypto.randomUUID(), v = ng.ver(), r = await Promise.all(lap(10).map(() => goi(ng, { ma, ver: v }))), n = may.app.q('SELECT COUNT(*) n FROM choi_van WHERE pid = ?').get(ng.id).n; return { lot: n !== 1, cach: `Gửi 10 lần cùng mã, cùng lúc: tính ${n} ván, ${r.filter(x => x.json.lap).length} lần chỉ trả lại kết quả cũ` }; });

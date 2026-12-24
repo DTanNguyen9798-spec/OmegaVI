@@ -17,6 +17,7 @@ const GAMES = [
   { id: 'poker', name: 'Poker Năm Lá', cat: 'card', sec: 0, ready: 1, fresh: 1, bg: '#a24dff,#3b0f8f' },
   { id: 'pokerdoi', name: 'Poker Đổi Bài', cat: 'card', sec: 0, ready: 1, fresh: 1, bg: '#1d6fb8,#061a33' },
   { id: 'loto', name: 'Lô Tô', cat: 'table', sec: 0, ready: 1, fresh: 1, bg: '#b4442a,#2a0a05' },
+  { id: 'duathu', name: 'Đua Thú', cat: 'table', sec: 0, ready: 1, fresh: 1, bg: '#8a5229,#140a20' },
   { id: 'vongquay', name: 'Vòng Quay Lộc', cat: 'table', sec: 0, ready: 1, fresh: 1, bg: '#d8342c,#3a0610' },
   { id: 'denlong', name: 'Phố Đèn Lồng', cat: 'reel', sec: 1, ready: 1, fresh: 1, bg: '#4a5cff,#1a1160' },
   { id: 'caoboi', name: 'Thị Trấn Bụi Đỏ', cat: 'reel', sec: 0, ready: 1, fresh: 1, bg: '#ff8a2e,#7a1a10' },
