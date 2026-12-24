@@ -1,11 +1,13 @@
 // Chi ban DEV: tro da chuyen len may chu (choi.js) thi nut dat gui len may chu, khong rut o trinh duyet. Nap sau dev/sanh.js.
 // Khach chua dang nhap khong co vi o may chu nen van choi nhu cu.
 (() => {
-  // Cac tro may chu dang rut (test/choi.test.js doi chieu voi choi.js): g/tile.js khong hua no hu cho cac tro nay
+  // Cac tro may chu dang rut (test/choi.test.js doi chieu voi choi.js): g/bay.js dua vao de ghi luat
   window.choiTro = ['taixiu', 'baucua', 'xocdia', 'longho', 'baccarat', 'sicbo', 'roulette', 'keno', 'poker', 'thabi', 'denlong', 'trungthu', 'caoboi', 'movang', 'rongbien', 'xuongkeo', 'ruong', 'baicao', 'vongquay', 'thantai', 'khongoc', 'vuontrai', 'caothe', 'xidach', 'caothap', 'hainhip', 'thuyen', 'khobau', 'pokerdoi', 'leothap', 'dieu'];
   let dang = ''; // tro dang cho may chu: chan bam hai lan va doi cua giua chung
   const khoa = tro => { if (dang === tro) document.querySelectorAll('#body button').forEach(b => { b.disabled = true; }); };
   const cong = o => Object.values(o).reduce((a, b) => a + b, 0);
+  // Muc tra va muc hu man choi dang hien: may chu tu choi neu quan tri vua doi
+  const hien = tro => ({ tile: TILE.nay[tro] ?? null, hu: TILE.hu[tro] ? { n: TILE.hu[tro].n, x: TILE.hu[tro].x } : null });
 
   // van(): { cuoc, tong, bao(loi), ghi(r): cap nhat trang thai tro, dien(r) }
   async function gui(tro, nut, van) {
@@ -13,7 +15,7 @@
     if (w.chip < van.tong) return van.bao(need);
     dang = tro; if (!van.tuKhoa) khoa(tro); // tuKhoa: tro tu khoa nut cua no (quay hinh khong ve lai man)
     let r;
-    try { r = await window.choiMayChu.dat(tro, { ...van.cuoc, tile: TILE.nay[tro] ?? null }); } finally { dang = ''; }
+    try { r = await window.choiMayChu.dat(tro, { ...van.cuoc, ...hien(tro) }); } finally { dang = ''; }
     if (r.ok) { document.dispatchEvent(new CustomEvent('devVan', { detail: { tro, kb: r.kb } })); van.ghi?.(r); save(); }
     if (!$('dlg').open || !$('dlg').classList.contains('g-' + tro) || !$(nut)) return; // da roi tro: chip van dung, khong dien lai
     if (!r.ok) return van.bao(r.thieu ? need : r.error);
@@ -91,7 +93,7 @@
     const truoc = w.live[tro], cu = truoc && !truoc.done ? { van: truoc.van, buoc: truoc.buoc } : {};
     dang = tro; khoa(tro);
     let r;
-    try { r = await window.choiMayChu.dat(tro, { viec, ...(viec === 'mo' ? { tile: TILE.nay[tro] ?? null } : cu), ...them }); } finally { dang = ''; }
+    try { r = await window.choiMayChu.dat(tro, { viec, ...(viec === 'mo' ? hien(tro) : cu), ...them }); } finally { dang = ''; }
     if (r.ok) { document.dispatchEvent(new CustomEvent('devVan', { detail: { tro, kb: r.kb } })); save(); }
     if (r.ok && !r.kq.lai && w.live[tro]?.done) ghi?.(w.live[tro]);
     if (!$('dlg').open || !$('dlg').classList.contains('g-' + tro)) return; // da roi tro: chip van dung, khong dien lai

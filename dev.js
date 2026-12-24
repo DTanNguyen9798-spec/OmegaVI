@@ -166,6 +166,7 @@ function gan(captcha) {
       const cc = congCu(store), trong = congCu({ ...store, tx: fn => fn() }); // trong: goi khi da o trong giao dich cua van
       const choi = taoChoi({ store, skTien, Err, player, mine, putW, countPlays, publicCfg, chot,
         sap: (tro, pid, cuoc) => { const s = trong.batDau(tro, pid); return s.kb ? { ...s, ...kbSo(tro, s.kb, cuoc) } : null; },
+        onHu: (ten, tro, chip) => setImmediate(phatNoHu, { ten, tro, chip }),
         xong: (s, dat, tra) => { const { noHu } = trong.ketThuc(s.id, dat, tra); if (noHu) setImmediate(phatNoHu, noHu); } }); // phat sau khi giao dich xong
       return {
         ...choi.routes, ...dk.routes,

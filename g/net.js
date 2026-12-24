@@ -157,20 +157,21 @@
         return r;
       }
       // Cong chenh lech, khong ghi de: trong luc cho co the vua doi muc khac cua ban luu
-      const net = r.tra - r.dat;
+      const hu = r.hu || 0, net = r.tra + hu - r.dat; // hu: thuong no hu may chu rut
       ver = r.ver; w.chip += net;
       // Tro nhieu buoc (kq.nhieu): van do la phan may chu cho thay; so van, lich su chi ghi khi van xong (tong: ca van da dat)
       const n = r.kq?.nhieu ? r.kq : null, xong = !n || !!n.live?.done && !n.lai, tong = n ? n.tong : r.dat;
       if (n) { if (n.live) w.live = { ...w.live, [tro]: n.live }; else if (w.live[tro]?.may) delete w.live[tro]; }
       else if (r.kq?.live) w.live = { ...w.live, [tro]: r.kq.live }; // tro mot buoc co de lai van (the cao)
-      if (xong) { const so = w.so?.[tro] || [0, 0, 0]; w.so = { ...w.so, [tro]: [so[0] + tong, so[1] + r.tra, so[2] + 1] }; } // may chu da cong y nhu vay
+      if (xong) { const so = w.so?.[tro] || [0, 0, 0]; w.so = { ...w.so, [tro]: [so[0] + tong, so[1] + r.tra + hu, so[2] + 1] }; } // may chu da cong y nhu vay
       if (r.kb) w.devBu = (w.devBu || 0) + net;
       else if (xong) {
-        w.played++; w.log = [[tro, r.tra - tong], ...w.log].slice(0, 20);
+        w.played++; w.log = [[tro, r.tra + hu - tong], ...w.log].slice(0, 20);
         skTien(w.prog, activePromos(), tro);
       }
       if (!dirty) sent = JSON.stringify(w); // ban luu da khop voi may chu, khoi gui lai
       save();
+      if (hu) setTimeout(() => TILE.anHu(hu, tong)); // sau khi tro bat dau dien ket qua
       return r;
     }),
   };
