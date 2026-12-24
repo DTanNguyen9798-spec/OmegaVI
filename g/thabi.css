@@ -25,7 +25,7 @@
 .g-thabi .busy .tb-lich{opacity:.6}
 #dlg.g-thabi .lv button{min-width:88px;background:linear-gradient(#1a2c4a,#0b1426);border:2px solid #3f618f;color:#d8e6ff}
 #dlg.g-thabi .lv [aria-pressed=true]{background:linear-gradient(#2f86c9,#12497c);border-color:#bfe6ff;color:#fff;box-shadow:0 0 14px #3fb6ff88}
-#dlg.g-thabi #act{min-width:230px;min-height:52px;border:0;border-radius:12px;background:url(../assets/generated/caothap/lop/nut_vang.webp) 50%/100% 100% no-repeat;color:#2a1503;font-size:20px;text-shadow:none;box-shadow:none;filter:drop-shadow(0 6px 7px #000b)}
+#dlg.g-thabi #act{min-width:min(230px,56vw);min-height:52px;border:0;border-radius:12px;background:url(../assets/generated/caothap/lop/nut_vang.webp) 50%/100% 100% no-repeat;color:#2a1503;font-size:20px;text-shadow:none;box-shadow:none;filter:drop-shadow(0 6px 7px #000b)}
 #dlg.g-thabi #act:disabled{filter:grayscale(.7) brightness(.7)}
 #dlg.g-thabi .msg{color:#ffe3a3}
 #dlg.g-thabi .rule{color:#b9c6de}
@@ -48,6 +48,21 @@
 #dlg.g-thabi .chips{flex-wrap:nowrap;gap:6px;margin:6px 0}#dlg.g-thabi .chips button{width:44px;height:44px;font-size:13px}
 #dlg.g-thabi .lv{margin:4px 0}#dlg.g-thabi .msg{margin:4px 0}#dlg.g-thabi #act{min-height:44px}
 }
+
+/* Loat tu dong (loat trong mini.js, dung chung voi Mini Poker): thanh Dung nam day man, de len hang nut dang khoa */
+#loat{position:fixed;z-index:7;left:0;right:0;bottom:max(8px,env(safe-area-inset-bottom));margin:0 auto;width:min(94vw,400px);display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 8px 7px 14px;border:2px solid #e9b04a;border-radius:16px;background:#1c0409f2;color:#ffe9b0;box-shadow:0 4px 18px #000c;text-align:left}
+#loat[hidden]{display:none}
+#loat p{margin:0;display:flex;flex-direction:column;font-weight:800;font-size:15px;line-height:1.35;font-variant-numeric:tabular-nums;min-width:0;overflow-wrap:anywhere}
+#loat .lai{color:#7dffb8}#loat .lo{color:#ff9aa8}
+#loat .go{flex:none;min-height:44px;margin:0;padding:6px 18px;font-size:17px;color:#fff;background:linear-gradient(#ff6d8d,#c3103f);border:2px solid #ffe27a;box-shadow:none;text-shadow:0 1px 2px #5a0018}
+#loat .go:disabled{filter:grayscale(.7) brightness(.7)}
+.loat-kq{display:block;font-size:14px;line-height:1.35}
+.tb-nut,.pk-nut{align-items:center;flex-wrap:nowrap;gap:8px;margin-top:4px}
+#dlg .tb-nut .go.alt,#dlg .pk-nut .go.alt{min-width:0;min-height:44px;margin:0;padding:4px 10px;font-size:15px;line-height:1.15}
+.tb-nut .tq,.pk-nut .tq{color:#fff;text-shadow:none}
+@media(max-height:500px) and (orientation:landscape) and (min-width:600px){#loat{left:50%;width:auto;right:10px;margin:0;bottom:6px;padding-block:4px}}
+/* man rong: bang tha bi ben phai, thanh Dung nam o cot dieu khien ben trai de khong che o */
+@media(min-aspect-ratio:1/1) and (min-width:760px) and (min-height:501px){#dlg.g-thabi #loat{left:16px;right:auto;margin:0;width:330px}}
 
 /* Canh thang (tbCanh trong thabi.js): chom sao theo duong bi, sao bang, qua cau pha le co vanh dai */
 .tb-canh .tb-chom{fill:none;stroke:#ffe29a;stroke-width:2;stroke-linejoin:round;stroke-dasharray:1;animation:tb-chom .7s ease-out both}

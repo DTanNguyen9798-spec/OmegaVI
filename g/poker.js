@@ -23,11 +23,11 @@
   window.pkCuon = cu => {
     if (hdTat()) return;
     const la = document.querySelectorAll('#body .pk-la');
-    hdChip(hdChon(), '.table.hand', { n: 3, ms: 280, nay: false });
+    hdChip(hdChon(), '.table.hand', { n: 3, ms: 280, nay: false }); const nhip = pkNhanh ? .4 : 1;
     window.sfx?.('deal', .6);
     // Nhip dung co dinh cho moi van: trai sang phai, cach 150 ms, khong keo dai cot cuoi
     la.forEach((e, i) => {
-      const n = 7 + i * 2, khung = document.createElement('span'), ms = 760 + i * 150;
+      const n = 7 + i * 2, khung = document.createElement('span'), ms = (760 + i * 150) * nhip;
       khung.className = 'pk-cuon';
       khung.innerHTML = `<span>${[laNgau(), null, ...Array.from({ length: n }, laNgau), 0].map((c, j) => j === 1 ? `<u>${mat(tay?.[i])}</u>` : `<u class="nhoe">${mat(c === 0 ? cu?.[i] : c)}</u>`).join('')}</span>`;
       e.classList.add('quay'); e.append(khung);

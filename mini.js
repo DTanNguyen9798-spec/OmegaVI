@@ -273,7 +273,7 @@ PLAY.hainhip = (msg = '') => {
   if (on) $('open2').onclick = finish;
 };
 
-// Cac ham dien cua Hai Nhip: dung chung voi van do may chu giu (dev/choi.js). tu: cho chip bay di
+// Cac ham dien cua Hai Nhip: dung chung voi van do may chu giu (g/choi.js). tu: cho chip bay di
 // Xuc xac cham ban: bui va ban rung
 function hnDap(i, cho) { if (!hdTat()) hdSau(cho, () => { const x = hdO(`.g-hainhip .cube:nth-child(${i})`); if (x) hdNo(hdDiem(x.x + x.width / 2, x.y + x.height), { mau: HD_BUI, n: 9, luc: 46, to: 7, vong: false }); hdRung('.g-hainhip .table', 5, 200); }); }
 function hnNhip1(tu, tai) {
@@ -324,7 +324,7 @@ PLAY.xocdia = (res = [1, 0, 1, 0], msg = 'Chạm vào cửa để đặt', xong 
     xdDien(r, cuoc, total, back);
   };
 };
-// Dien lai mot van da chot: dung chung voi van do may chu rut (dev/choi.js)
+// Dien lai mot van da chot: dung chung voi van do may chu rut (g/choi.js)
 function xdDien(r, cuoc, total, back) {
   const n = r.reduce((a, b) => a + b, 0), ve = Object.keys(XD).filter(k => XD[k][2](n));
   PLAY.xocdia(r, `${n} đỏ ${4 - n} trắng, ${n % 2 ? 'Lẻ' : 'Chẵn'}. ${outcome(back - total)}`, { cuoc, ve });
@@ -335,6 +335,108 @@ function xdDien(r, cuoc, total, back) {
     document.querySelectorAll('[data-xd] small').forEach(e => { e.textContent = ''; });
   });
 }
+
+// ===== Loat van tu dong (Tha Bi, Mini Poker), cung cach voi Tu quay o g/slot.js =====
+// Chi bam ho nut dat cua tro: moi van di dung duong tru, tra cua van bam tay (o trinh duyet, hay may chu qua g/choi.js), van truoc dien xong moi bam van sau.
+// pha: 'gui' da bam, chua biet ket qua; 'dien' da chot, dang dien; 'cho' giua hai van. Bi tu choi thi tro ve lai kem cau bao ma khong dien: loat dung.
+// Khong luu o dau: roi tro hay dung roi thi chi chay lai khi nguoi choi bam Bat dau
+const LOAT_VAN = [10, 25, 50], LOAT_LO = [0, 10, 30, 100]; // LOAT_LO: so lan muc dat, 0 la khong gioi han
+const loatChon = { n: 10, lo: 0, lon: false };
+let loat = null, loatEl = null;
+const loatNut = (id, chu, tat) => `<button class="go alt" id="${id}" ${tat ? 'disabled' : ''}>${chu}</button><div class="tq" id="loatBang" popover="manual" role="group" aria-label="${chu}" hidden></div>`;
+// Vi sao khong duoc bam van ke; '' la duoc
+const loatChan = l => document.hidden ? 'trang đang ẩn' : window.chuaLuu?.() || window.choiMayChu?.co?.() && window.navigator?.onLine === false ? 'mất kết nối máy chủ'
+  : stake !== l.muc ? 'mức đặt vừa đổi' : w.chip < l.muc ? 'không đủ chip' : l.lo && l.muc - l.lai > l.lo * l.muc ? 'chạm mức lỗ đã chọn' : '';
+// Goi sau khi gan nut cho tro (id: nut dat, tu: nut tu dong): bang chon, roi khoa nut neu loat dang chay
+function loatGan(tro, id, tu, donVi) {
+  const b = $(tu), el = $('loatBang');
+  if (!b || !el) return;
+  const nut = (k, v, chu, on) => `<button type="button" data-loat="${k}" data-v="${v}" aria-pressed="${on}">${chu}</button>`;
+  const ve = () => {
+    el.innerHTML = `<p>${donVi}</p><div>${LOAT_VAN.map(n => nut('n', n, n, loatChon.n === n)).join('')}</div>
+      <p>Lỗ tối đa (chip)</p><div>${LOAT_LO.map(n => nut('lo', n, n ? fmt(n * stake) : 'Không giới hạn', loatChon.lo === n)).join('')}</div>
+      <div>${nut('lon', '', 'Dừng khi thắng lớn (từ 8 lần mức đặt)', loatChon.lon)}</div>
+      <div>${nut('dong', '', 'Đóng', false)}<button type="button" class="tq-go" data-loat="go">Bắt đầu</button></div>`;
+  };
+  const dong = () => { el.hidden = true; el.hidePopover?.(); };
+  b.onclick = () => { if (!el.hidden) return dong(); ve(); el.hidden = false; el.showPopover?.(); };
+  el.onclick = e => {
+    const x = e.target.closest('[data-loat]'), k = x?.dataset.loat;
+    if (!k) return;
+    if (k === 'go' || k === 'dong') { dong(); if (k === 'go') loatBatDau(tro, id); return; }
+    loatChon[k] = k === 'lon' ? !loatChon.lon : +x.dataset.v; ve();
+  };
+  if (loat?.tro === tro) loatKhoa();
+}
+function loatBatDau(tro, nut) {
+  if (loat || $('body').inert || !$('dlg').open) return;
+  if (w.chip < stake) { document.querySelector('#body .msg').innerHTML = need; return; }
+  loat = { tro, nut, n: loatChon.n, con: loatChon.n, lo: loatChon.lo, lon: loatChon.lon, muc: stake, lai: 0, net: 0, pha: 'cho', dung: '', hen: 0 };
+  loatKhoa(); loatThanh(); loatEl?.querySelector('button').focus?.({ preventScroll: true });
+  loatGui();
+}
+// Dang chay loat thi moi nut trong ban deu khoa; aria-busy: nut Xem thu, nhac gio (DEV) biet la dang choi
+function loatKhoa() {
+  document.querySelectorAll('#body button:not(:disabled)').forEach(b => { b.disabled = true; b.dataset.loatKhoa = ''; });
+  document.querySelector('#body .acts')?.setAttribute('aria-busy', 'true');
+}
+function loatMo() {
+  document.querySelectorAll('[data-loat-khoa]').forEach(b => { b.disabled = false; delete b.dataset.loatKhoa; });
+  document.querySelector('#body .acts')?.removeAttribute('aria-busy');
+}
+// Thanh Dung nam ngoai #body: luc dien #body bi khoa (inert) va ve lai, nut Dung van phai bam duoc
+function loatThanh() {
+  if (!loatEl) {
+    loatEl = document.createElement('div'); loatEl.id = 'loat'; loatEl.setAttribute('role', 'group');
+    loatEl.innerHTML = '<p><span id="loatCon"></span><span>Loạt này: <b id="loatLai"></b></span></p><button type="button" class="go" id="loatDung">Dừng loạt</button>';
+    for (const k of ['click', 'pointerdown', 'pointerup']) loatEl.addEventListener(k, e => e.stopPropagation()); // cham vao thanh khong tinh la cham de bo qua
+    loatEl.querySelector('button').onclick = () => loatDung('bạn bấm Dừng');
+    $('dlg').append(loatEl);
+  }
+  loatEl.hidden = !loat;
+  if (!loat) return;
+  $('loatCon').textContent = `Còn ${loat.con}/${loat.n} ván`;
+  $('loatLai').textContent = (loat.lai > 0 ? '+' : '') + fmt(loat.lai); $('loatLai').className = loat.lai > 0 ? 'lai' : loat.lai < 0 ? 'lo' : '';
+  $('loatDung').disabled = !!loat.dung;
+}
+async function loatGui() {
+  const l = loat;
+  if (!l) return;
+  if (!$('dlg').open || !$('dlg').classList.contains('g-' + l.tro)) return loatBo();
+  const ly = l.dung || loatChan(l);
+  if (ly) return loatHet(ly);
+  const con = l.con;
+  l.pha = 'gui'; l.chip = w.chip;
+  try { await $(l.nut).onclick(); } catch (e) { console.error(e); }
+  if (loat === l && l.con === con) loatHet(l.dung || 'ván không đặt được');
+}
+// Ham dien cua tro goi luc van da chot (chip da tru va tra, ke ca no hu)
+function loatNhan(tro) {
+  if (loat?.tro !== tro || loat.pha !== 'gui') return;
+  loat.pha = 'dien'; loat.con--; loat.net = w.chip - loat.chip; loatThanh();
+}
+// Dien xong. nghi: ms cho toi van sau
+function loatXong(tro, nghi) {
+  const l = loat;
+  if (l?.tro !== tro || l.pha !== 'dien') return;
+  l.pha = 'cho'; l.lai += l.net; loatThanh();
+  const ly = l.dung || (!l.con ? 'đủ số ván' : l.lon && l.net >= l.muc * 8 ? 'thắng lớn' : loatChan(l));
+  if (ly) return loatHet(ly);
+  // Con canh thang (canhDien) thi doi het, neu khong ve van moi se cat mat canh va loi chuc mung
+  const cho = () => { if (loat !== l) return; if (canhDang?.bac > 1) l.hen = setTimeout(cho, 200); else loatGui(); };
+  l.hen = setTimeout(cho, nghi);
+}
+// Van dang gui hay dang dien thi de no xong roi moi dung, chip van dung
+function loatDung(ly) { const l = loat; if (!l || l.dung) return; l.dung = ly; if (l.pha === 'cho') loatHet(ly); else loatThanh(); }
+function loatBo() { if (loat) clearTimeout(loat.hen); loat = null; loatEl && (loatEl.hidden = true); }
+function loatHet(ly) {
+  const l = loat;
+  loatBo(); loatMo();
+  document.querySelector('#body .msg')?.insertAdjacentHTML('beforeend', ` <span class="loat-kq"><span>Đã dừng: ${ly}.</span> <span>Đã chơi ${l.n - l.con}/${l.n} ván.</span> <span>${outcome(l.lai)}.</span></span>`);
+}
+if (typeof leave === 'function') { const roi = leave; window.leave = () => { loatBo(); roi(); }; }
+document.addEventListener('visibilitychange', () => { if (document.hidden) loatDung('trang đang ẩn'); });
+window.addEventListener?.('offline', () => loatDung('mất mạng'));
 
 // ===== Poker Nam La: chia nam la, tra theo bang
 const PK = [['Sảnh rồng', 1000], ['Thùng phá sảnh', 400], ['Tứ quý', 150], ['Cù lũ', 45], ['Thùng', 25], ['Sảnh', 15], ['Ba lá', 9], ['Hai đôi', 6], ['Đôi J trở lên', 2]];
@@ -354,11 +456,14 @@ function pkRank(h) {
 }
 // La nao lam nen bo: doi, ba, tu quy chi nhac dung la do
 const pkBo = (h, k) => h.map(c => k >= 0 && (![2, 6, 7, 8].includes(k) || h.filter(x => x[0] === c[0]).length > 1));
+let pkNhanh = false; // Choi nhanh: chi rut ngan phan dien
+const pkLs = []; // [muc trong PK, lai lo] cac van gan day, moi nhat o dau; .busy giau van dang dien (g/poker.css)
 PLAY.poker = (h = null, msg = 'Chọn mức rồi chia bài', hit = -1) => {
   const bo = h && pkBo(h, hit);
-  $('body').innerHTML = `<h2>Poker Năm Lá</h2>${balance()}<div class="table hand">${(h || Array(5).fill(null)).map((c, i) => `<span class="pk-la ${bo?.[i] ? 'len' : ''}">${cardSvg(c)}</span>`).join('')}</div><p class="msg">${msg}</p>${chipsSanh('poker')}
-    <button class="go" id="deal">Chia bài</button><div class="pays">${PK.map(([n, m], i) => `<span class="${i === hit ? 'got' : ''}">${n}<b>x${m}</b></span>`).join('')}</div>`;
+  $('body').innerHTML = `<h2>Poker Năm Lá</h2>${balance()}<div class="table hand">${(h || Array(5).fill(null)).map((c, i) => `<span class="pk-la ${bo?.[i] ? 'len' : ''}">${cardSvg(c)}</span>`).join('')}</div><p class="msg">${msg}</p><div class="pk-ls" role="group" aria-label="Các ván gần đây">${pkLs.map(([k, net]) => `<i class="${net > 0 ? 'lai' : ''}"><span>${k < 0 ? 'Không có bộ' : PK[k][0]}</span> <b>${net > 0 ? '+' : ''}${fmt(net)}</b></i>`).join('')}</div>${chipsSanh('poker')}
+    <div class="acts pk-nut"><button class="go alt" id="pkNhanh" aria-pressed="${pkNhanh}">Chơi nhanh</button><button class="go" id="deal">Chia bài</button>${loatNut('pkTu', 'Tự chia')}</div><div class="pays">${PK.map(([n, m], i) => `<span class="${i === hit ? 'got' : ''}">${n}<b>x${m}</b></span>`).join('')}</div>`;
   onStake(() => PLAY.poker(h, msg, hit));
+  $('pkNhanh').onclick = () => { pkNhanh = !pkNhanh; $('pkNhanh').setAttribute('aria-pressed', pkNhanh); };
   $('deal').onclick = () => {
     if (!pay(stake)) return PLAY.poker(h, need);
     const c = deck().slice(0, 5), k = pkRank(c), back = k < 0 ? 0 : tron(stake * PK[k][1]);
@@ -366,12 +471,15 @@ PLAY.poker = (h = null, msg = 'Chọn mức rồi chia bài', hit = -1) => {
     settle('poker', stake, back);
     pkDien(h, c, bet, back);
   };
+  loatGan('poker', 'deal', 'pkTu', 'Số ván');
 };
-// Dien lai mot van da chot: dung chung voi van do may chu rut (dev/choi.js). h: bai van truoc dang tren man
+// Dien lai mot van da chot: dung chung voi van do may chu rut (g/choi.js). h: bai van truoc dang tren man
 function pkDien(h, c, bet, back) {
   const k = pkRank(c);
+  loatNhan('poker'); pkLs.unshift([k, back - bet]); pkLs.length = Math.min(pkLs.length, 10);
   PLAY.poker(c, `${k < 0 ? 'Không có bộ' : PK[k][0]}. ${outcome(back - bet)}`, k);
-  hdDien(1420, 'hd-pk', back - bet, bet, () => { if (back > bet) { document.querySelectorAll('.pk-la.len').forEach((e, i) => { hdNo(e, { n: 7, luc: 60, cho: i * 60, vong: false }); hdKim(e, i * 90); }); hdChip('.table.hand', HD_VI, { n: 8 }); window.pkMung?.(k, c); } });
+  hdDien(pkNhanh ? 600 : 1420, 'hd-pk', back - bet, bet, () => { if (back > bet) { document.querySelectorAll('.pk-la.len').forEach((e, i) => { hdNo(e, { n: 7, luc: 60, cho: i * 60, vong: false }); hdKim(e, i * 90); }); hdChip('.table.hand', HD_VI, { n: 8 }); window.pkMung?.(k, c); }
+    loatXong('poker', k === 0 || k === 1 ? 3800 : (still() ? 900 : back >= bet * 9 ? 2600 : back > bet ? 1500 : 650) * (pkNhanh ? .4 : 1)); });
   // Cuon 5 cot roi dung lan luot (g/poker.js); ket qua da chot o tren
   window.pkCuon?.(h);
 }
@@ -395,7 +503,7 @@ PLAY.ruong = (grid = ['song', 'oc', 'sanho', 'sao', 'trai', 'sao', 'sanho', 'oc'
     ruongDien(g, stake, back);
   };
 };
-// Dien lai mot van da chot: dung chung voi van do may chu rut (dev/choi.js)
+// Dien lai mot van da chot: dung chung voi van do may chu rut (g/choi.js)
 function ruongDien(g, bet, back) {
     const hit = RV_LINES.map(l => rvLine(l.map(i => g[i])));
     PLAY.ruong(g, `${hit.filter(Boolean).length} đường trúng. ${outcome(back - bet)}`, RV_LINES.filter((l, i) => hit[i]).flat(), back > bet);
@@ -442,8 +550,8 @@ PLAY.thabi = (at = -1, msg = 'Chọn mức rồi thả bi', path = null) => {
     ${pay9.map((m, k) => `<g data-o="${k}" ${k === at && !path ? 'class="hit"' : ''}><rect x="${x(8, k) - 14}" y="198" width="28" height="22" rx="6" fill="${m >= 2 ? 'url(#gRuby)' : m >= 1 ? 'url(#gGold)' : 'url(#gSea)'}" stroke="#fff" stroke-opacity=".5"/><text x="${x(8, k)}" y="213" font-size="12" font-weight="800" text-anchor="middle" fill="${m >= 2 ? '#fff' : '#2a0a4a'}">${m}</text></g>`).join('')}
     <g id="tbBi" class="${path || at >= 0 ? '' : 'tb-cho'}" transform="translate(${(pts ? [140, 0] : at >= 0 ? [x(8, at), 185] : [140, 9]).join(' ')})"><g><circle r="17" fill="url(#gFire)"/><image href="assets/generated/trong/lop/tbbi.webp" x="-11" y="-11" width="22" height="22"/></g></g></svg>
     <p class="msg">${msg}</p><div class="lv">${Object.entries(TB).map(([k, [n]]) => `<button data-lv="${k}" aria-pressed="${k === tbLv}" ${path ? 'disabled' : ''}>${n}</button>`).join('')}</div>${chipsRow()}
-    <button class="go" id="act" ${path ? 'disabled' : ''}>Thả bi</button><p class="rule">Bi chạm chốt thì rẽ trái hoặc phải, cơ hội như nhau. Rơi ô nào nhận mức đặt nhân số trên ô. Mức Gắt có ô lớn hơn nhưng dễ thua hơn.</p>`;
-  if (path) { document.querySelectorAll('[data-stake]').forEach(b => b.disabled = true); return; }
+    <div class="acts tb-nut"><button class="go" id="act" ${path ? 'disabled' : ''}>Thả bi</button>${loatNut('tbTu', 'Tự thả', path)}</div><p class="rule">Bi chạm chốt thì rẽ trái hoặc phải, cơ hội như nhau. Rơi ô nào nhận mức đặt nhân số trên ô. Mức Gắt có ô lớn hơn nhưng dễ thua hơn.</p>`;
+  if (path) { document.querySelectorAll('[data-stake]').forEach(b => b.disabled = true); if (loat) loatKhoa(); return; }
   onStake(() => PLAY.thabi(at, msg));
   document.querySelectorAll('[data-lv]').forEach(b => b.onclick = () => { tbLv = b.dataset.lv; PLAY.thabi(); });
   $('act').onclick = () => {
@@ -454,10 +562,12 @@ PLAY.thabi = (at = -1, msg = 'Chọn mức rồi thả bi', path = null) => {
     settle('thabi', bet, back);
     tbDien(p, bet, back);
   };
+  loatGan('thabi', 'act', 'tbTu', 'Số bi');
 };
-// Dien lai mot van da chot: dung chung voi van do may chu rut (dev/choi.js)
+// Dien lai mot van da chot: dung chung voi van do may chu rut (g/choi.js)
 function tbDien(p, bet, back) {
   const pay9 = TB[tbLv][1];
+  loatNhan('thabi');
   PLAY.thabi(p[8], 'Bi đang rơi...', p);
   const net = back - bet, xong = () => {
     onLeave?.(); onLeave = null;
@@ -466,6 +576,7 @@ function tbDien(p, bet, back) {
     const o = document.querySelector(`[data-o="${p[8]}"]`);
     hdRung('#pegs', 3, 160);
     if (net > 0) canhSau(() => { hdNo(o, { n: 20 }); hdChip(o, HD_VI, { n: 7 }); });
+    loatXong('thabi', still() ? 900 : net >= bet * 8 ? 2600 : net > 0 ? 1300 : 550);
   };
   if (still()) return xong();
   tbRoi(p.map((k, row) => [140 + (k - row / 2) * 30, 9 + row * 22]), p, xong);
@@ -532,7 +643,7 @@ PLAY.thuyen = (msg = '', dien = '') => {
     w.live.thuyen = { bet: stake, lv: tvLv, n: 0, ...window.tileMoi?.('thuyen') }; save(); tvDien('mo', 0, tu);
   };
 };
-// Dien mot buoc da chot (van o w.live.thuyen): dung chung voi van do may chu giu (dev/choi.js). tu: cho chip bay di
+// Dien mot buoc da chot (van o w.live.thuyen): dung chung voi van do may chu giu (g/choi.js). tu: cho chip bay di
 function tvDien(kq, back, tu) {
   const g = w.live.thuyen;
   if (kq === 'ben') {
