@@ -56,7 +56,7 @@ async function moSanh(may, ng) {
   const c = { mang: true, loi: [], goi: [], dup: false };
   const ctx = vm.createContext({ AbortController, console: { ...console, error: (...a) => c.loi.push(a.join(' ')) }, crypto: crypto.webcrypto, structuredClone, performance, Path2D: class { arc() {} }, Event: class {}, Element: class {}, innerWidth: 800, innerHeight: 600, devicePixelRatio: 1,
     setTimeout: (f, ms = 0) => (hen.set(++so, { f, at: luc + ms }), so), clearTimeout: k => hen.delete(k), setInterval: () => 0, clearInterval() {}, requestAnimationFrame: () => 0, cancelAnimationFrame() {}, addEventListener: gan,
-    localStorage: { getItem: () => null, setItem() {}, removeItem() {} }, sessionStorage: { getItem: () => null, setItem() {} },
+    localStorage: { getItem: k => k === 'omegavi_tuoi' ? 'du' : null, setItem() {}, removeItem() {} }, sessionStorage: { getItem: () => null, setItem() {} },
     fetch: async (u, o = {}) => {
       if (u.startsWith('/api/nohu')) return { ok: true, status: 200, json: async () => ({ tat: true }) }; // thong bao khong lien quan
       if (!c.mang) throw new Error('mat mang');

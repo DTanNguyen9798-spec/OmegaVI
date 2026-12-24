@@ -42,7 +42,8 @@ Cách kiểm: đọc code, chạy `node --test` (441 bài, đạt hết), chạy
 |---|---|---|
 | Các ngôn ngữ phổ biến và tiếng Curaçao (Papiamentu) | **[Xong]** | Việt, Anh và 16 tệp `g/ngu*.js`. Là máy dịch, chưa có người bản ngữ soát |
 | DEV mặc định tiếng Việt | Có | Chưa chọn thì là tiếng Việt, kể cả trên LIVE |
-| Logo 18+ | Có | Ở đầu và chân sảnh. **Chỉ là nhãn**: không hỏi tuổi, không chặn ai |
+| Logo 18+ | Có | Ở đầu và chân sảnh. Chỉ là nhãn |
+| Hỏi đủ 18 tuổi trước khi vào sảnh | Có | Chưa trả lời, hoặc trả lời chưa đủ, thì không mở được trò và quà ở sảnh. **Là tự khai, không phải kiểm tuổi**: khai sai vẫn vào được. Chỉ nhớ ở máy người chơi, không lưu ngày sinh, không gửi máy chủ. `app.js`, `test/tuoi.test.js` |
 | Bỏ người chia bài ở ô sảnh | Có một phần chưa kiểm | Mã vẽ đã gỡ ở ô Tiến Lên, Phỏm, Xì Dách, Baccarat; chưa mở trình duyệt xem lại từng ô |
 
 ### Curaçao và bán chip (`ban-chip-curacao.md`)
@@ -105,7 +106,7 @@ Thiếu một mục trong phần A hoặc B thì chưa mở. Dấu [x] là đã 
 - [ ] `node dev.js angian` không còn dòng LỌT nào về chip (phần `maychu` đã hết; thử từng trò theo kiểu chơi ở trình duyệt thì còn, ví dụ Liêng 10 dòng LỌT)
 - [ ] Tiến Lên, Đếm Lá đo lại dưới 100% với người chơi giỏi
 - [ ] Mọi máy ghi "Máy"; tỉ lệ trả công bố, áp chung mọi người
-- [ ] Hỏi xác nhận đủ 18 tuổi trước khi vào chơi (mới hỏi ở cửa hàng và nạp giả lập trên DEV)
+- [x] Hỏi xác nhận đủ 18 tuổi trước khi vào sảnh (tự khai, không phải kiểm tuổi; trang mở riêng ngoài sảnh như bàn VIP trên DEV chưa hỏi)
 - [x] Đổi mật khẩu, xóa tài khoản
 - [ ] Điều khoản, chính sách riêng tư, kênh khiếu nại (DEV có trang hỗ trợ)
 - [x] Phân quyền quản trị và xác thực hai bước (bắt buộc khi `HTTPS=1`)
@@ -142,5 +143,5 @@ Thiếu một mục trong phần A hoặc B thì chưa mở. Dấu [x] là đã 
 ## 8. Rủi ro nói thẳng
 - **Người chơi Việt Nam.** Bạn đã quyết không chặn, và code hiện không chặn. Tài liệu nghiên cứu ghi Nghị định 147/2024 không cấp phép cho game mô phỏng casino hoặc dùng hình lá bài, và nhà cung cấp nước ngoài phục vụ người Việt cũng có nghĩa vụ. Quy định nhắm vào bên cung cấp, nên "không trả tiền, không gian lận" chưa chắc đủ. Nguồn là thứ cấp; phải hỏi luật sư Việt Nam.
 - **Giấy phép Curaçao.** Theo nghiên cứu, bán chip không đổi thưởng có vẻ không cần giấy phép; nếu cần thì nhiều nguồn nói giấy phép đó lại không cho nhận người Curaçao. Cả hai chưa được xác nhận. Đừng quảng cáo là "có giấy phép" hay "hợp pháp" khi chưa có.
-- **Logo 18+ không phải là kiểm tuổi.** Nó không ngăn được ai.
+- **Logo 18+ và hộp hỏi tuổi không phải là kiểm tuổi.** Hộp chỉ chặn người trả lời là chưa đủ 18; ai khai sai vẫn vào được, và máy chủ không biết câu trả lời.
 - **Công cụ ép bài và xem bài là bằng chứng bất lợi nếu nằm trên máy chủ thật**, kể cả khi không dùng. Vì vậy phải gỡ mã, không chỉ ẩn nút.

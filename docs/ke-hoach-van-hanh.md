@@ -34,7 +34,7 @@ Viết ngày 24/12/2026 cho chủ dự án. Đây là bản kế hoạch, **khô
 | Người chơi tự sửa chip | **Còn sửa được** qua `PUT /api/save` (`docs/chong-an-gian.md`) |
 | Đầu tư mô phỏng, giới thiệu nhiều tầng, ép bài, ghế máy | Có trên DEV; có test chứng minh LIVE không có đường gọi |
 | Trang hoa hồng cho người chơi, mã khuyến mãi theo đại lý, báo cáo dự báo, nhiều ngôn ngữ | Đang làm ở các nhánh khác |
-| Nhãn 18+ | Có ở đầu và chân sảnh. Chỉ là nhãn, chưa hỏi tuổi |
+| Nhãn 18+ và hỏi tuổi | Nhãn ở đầu và chân sảnh. Lần đầu vào sảnh phải tự khai đủ 18 tuổi mới chơi được. Là tự khai, không phải kiểm tuổi |
 | Cửa hàng chip, ứng dụng Android, Play Billing | Chưa có |
 | Đổi mật khẩu, xóa tài khoản, điều khoản, chính sách riêng tư, hộp thư hỗ trợ | Chưa có |
 | HTTPS, tên miền, sao lưu tự động, báo động khi hỏng | Chưa có |
@@ -57,7 +57,8 @@ Thiếu một dòng là chưa bán.
 - [ ] Xác định pháp nhân đứng bán và nước đó được nhận tiền từ Google Play ([bảng nước](https://support.google.com/googleplay/android-developer/answer/9306917)) [?].
 
 **C. Vận hành**
-- [ ] Hỏi xác nhận 18+; hạn mức chi; tự khóa; xem lịch sử mua.
+- [x] Hỏi xác nhận 18+ trước khi vào sảnh (tự khai, không phải kiểm tuổi).
+- [ ] Hạn mức chi; tự khóa; xem lịch sử mua.
 - [ ] Hoàn tiền chạy thử đủ các tình huống trên DEV.
 - [ ] Xóa tài khoản được trong ứng dụng và qua một trang web. Google Play bắt buộc cả hai ([Google](https://support.google.com/googleplay/android-developer/answer/13327111?hl=en)) [G].
 - [ ] Hộp thư hỗ trợ có người trực; có người thay khi vắng.
@@ -123,7 +124,7 @@ Cột LIVE là đề xuất cho bản **bán chip**. Bạn duyệt lại khi ch�
 | Cộng, trừ, chuyển chip | Quản trị, có nhật ký | Hai người bấm cùng lúc; hoàn tác | **Sửa** | Giữ cộng trừ có lý do. Bỏ chuyển chip giữa người chơi |
 | Đổi điểm lấy chip, khung ảnh, danh hiệu | Đang có | Không đổi hai lần | **Giữ** | Không đổi điểm hay chip lấy quà thật, thẻ nạp |
 | Nhiều ngôn ngữ, có Papiamentu | Mặc định tiếng Việt trên DEV. Đang làm, bản dịch máy | Người bản xứ đọc luật chơi, giá, hoàn tiền | **Giữ, sửa** | Chỉ bật ngôn ngữ đã có người đọc lại, nhất là phần tiền |
-| Nhãn 18+ | Đã có | Thêm màn hỏi tuổi, thử người khai dưới 18 | **Sửa** | Nhãn không ngăn được ai |
+| Nhãn 18+, hỏi tuổi | Đã có, đã thử người khai dưới 18 | Kiểm tuổi thật nếu luật sư nói cần | **Giữ** | Tự khai không ngăn được người khai sai |
 | Người chơi ở Việt Nam | DEV không chặn; có công tắc giả lập nước | Thử từng nước: cho chơi, cho mua, cho quảng cáo | **Chặn mua**; phần chơi miễn phí chờ luật sư | Mục 4.2 |
 
 ### 2.3. Cách bảo đảm "bỏ" là bỏ thật

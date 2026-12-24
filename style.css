@@ -239,3 +239,11 @@ body:has(dialog[class^="g-"][open]) .wallet{visibility:hidden}
 .cuoc-hop .cuoc-loi{color:#ff8a80;margin:6px 0 0;min-height:1.2em}
 /* Casino Live dien thoai: them chip tu dat nen thu chip nho lai cho du cho nut Dat lai, Xoa */
 @media(max-width:520px){#dlg .lv-dock{gap:4px}#dlg .lv-chip{gap:3px}#dlg .lv-chip button{width:32px;height:32px;font-size:11px}#dlg .lv-nut{gap:3px}#dlg .lv-nut button{padding:0 6px;font-size:12.5px}}
+
+/* Hop tu khai du 18 tuoi (app.js): nen kin, chua tra loi thi khong thay sanh. Hai nut cung kieu, khong moi goi ben nao */
+#tuoi{text-align:center}#tuoi::backdrop{background:linear-gradient(#12063c,#4a1486 45%,#1a0a52)}
+#tuoi>.tuoi18{width:56px;height:56px;border-width:5px;font-size:21px}
+#tuoi h2{margin:6px 0;outline:0}#tuoi .acts{margin:14px 0}#tuoi .go{flex:1 1 200px;min-height:48px}
+#tuoi :is(.go,select):focus-visible{outline:3px solid #fff;outline-offset:3px}
+#tuoi .row{justify-content:center;border:0;padding-bottom:0}#tuoiNgu{min-height:44px}
+@media(max-height:420px){#tuoi{width:min(94vw,640px);padding:12px 18px}#tuoi>.tuoi18{width:40px;height:40px;border-width:4px;font-size:15px}#tuoi h2{font-size:24px;margin:2px 0}#tuoi .acts{margin:10px 0}}
