@@ -15,7 +15,7 @@ const FAQ = [
   ['Cửa hàng chip có thu tiền thật không?', 'Không. Cửa hàng là bản mô phỏng, không thu tiền và không hỏi số thẻ.'],
   ['Tôi quên mật khẩu thì làm sao?', 'Bấm Quên mật khẩu ở sảnh. Dùng mã khôi phục được cấp lúc tạo tài khoản, hoặc gửi yêu cầu để người quản lý duyệt.'],
   ['Ai được chơi?', 'Chỉ người từ 18 tuổi.'],
-  ['Tôi muốn hạn chế hoặc dừng chơi?', 'Trong cửa hàng bạn có thể hạ hạn mức mua hoặc tự khóa mua. Bạn cũng có thể gửi yêu cầu để được hỗ trợ.'],
+  ['Tôi muốn hạn chế hoặc dừng chơi?', 'Mở trang Ván của tôi ở sảnh (/toi) để đặt giới hạn cược, giới hạn thời gian chơi hoặc tự khóa đặt cược. Trong cửa hàng bạn có thể hạ hạn mức mua hoặc tự khóa mua. Bạn cũng có thể gửi yêu cầu để được hỗ trợ.'],
   ['Bao lâu thì được trả lời?', 'Mỗi yêu cầu có hạn trả lời hiện ngay sau khi gửi.'],
 ];
 // Mau tra loi ban dau (ke hoach muc 5.9). Quan tri sua duoc; phan trong ngoac vuong thay truoc khi gui
