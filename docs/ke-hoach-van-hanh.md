@@ -45,7 +45,7 @@ Thiếu một dòng là chưa bán.
 **A. Sản phẩm**
 - [ ] Máy chủ rút mọi kết quả, giữ ví; `PUT /api/save` không đổi được chip.
 - [ ] `node dev.js angian` không còn dòng LỌT nào liên quan tới chip.
-- [ ] Đã quyết số chip cũ. Đề xuất đặt lại từ đầu, vì không phân biệt được chip thật với chip tự sửa.
+- [ ] Đã quyết số chip cũ cho LIVE. DEV tạm giữ nguyên; LIVE đề xuất đặt lại từ đầu, vì không phân biệt được chip thật với chip tự sửa.
 - [ ] Tiến Lên và Đếm Lá: đo lại, người chơi giỏi không ăn quá 100%.
 - [ ] Bản phát hành không chứa mã của tính năng phải bỏ (mục 2.3), kiểm bằng danh sách cho phép.
 - [ ] Mọi tài khoản máy ghi "Máy". Tỉ lệ trả được công bố và áp dụng chung.
@@ -107,6 +107,7 @@ Cột LIVE là đề xuất cho bản **bán chip**. Bạn duyệt lại khi ch�
 | Sắp kết quả ván kế | Trang Dev. Đã có | Ra đúng kết quả đã chọn, có dấu | **Bỏ** | Chỉ là công cụ thử |
 | Chỉnh tỉ lệ trò, tỉ lệ cá, hũ | Quản trị chỉnh | Luật hiện đúng số; máy tính thử khớp | **Giữ, sửa** | Áp chung, báo trước khi đổi, có nhật ký. Không chỉnh riêng từng người |
 | Casino Live, trò máy chủ rút | Đã có | Tải 300 người, tắt giữa ván thì hoàn chip | **Giữ** | |
+| Máy chủ giữ mọi chip, một sổ cái chỉ ghi thêm (`yeu-cau-may-chu-giu-chip.md`) | Mọi trò, quà, mã, hoa hồng, đầu tư, cửa hàng mô phỏng đều ghi vào sổ. Đã duyệt, đang chuyển | Tổng sổ khớp từng ví; tỉ lệ trả như cũ; thử sửa chip đều bị chặn | **Giữ** | Điều kiện để chip có giá trị mà bán |
 | Bộ soi gian lận, danh sách nghi vấn | Đã có | Số ca bắt đúng, bắt nhầm, bỏ sót | **Giữ** | Người duyệt trước khi khóa tài khoản |
 
 **Bán hàng, marketing, hỗ trợ, nền chung**
@@ -637,8 +638,8 @@ Tuần 1 là tuần bạn duyệt kế hoạch này. Các mốc là **giả đ�
 | # | Câu hỏi | Đề xuất | Cần trước |
 |---|---|---|---|
 | 1 | Bảng 2.2 có thiếu yêu cầu nào của DEV không? | Xem và bổ sung | Tuần 1 |
-| 2 | Gộp nhánh máy chủ giữ chip và khóa đường ghi chip? | Có, làm trước cửa hàng | Tuần 1 |
-| 3 | Số chip đang có khi khóa: giữ hay đặt lại? | Đặt lại | Tuần 2 |
+| 2 | Chuyển mọi chip lên máy chủ và khóa đường ghi chip? | **Đã duyệt ngày 24/12**, làm trước cửa hàng | Xong |
+| 3 | Số chip khi mở LIVE: giữ hay đặt lại? (DEV tạm giữ nguyên thành "số dư đầu") | LIVE bắt đầu lại, cộng quà chào | Tuần 5 |
 | 4 | Người vận hành, pháp nhân và tài khoản nhận tiền ở nước nào? | Trả lời riêng với luật sư, đừng ghi vào kho mã | Tuần 1 |
 | 5 | Chi bao nhiêu cho luật sư ở vòng đầu? | Hỏi 3 báo giá; Việt Nam và Curaçao trước | Tuần 1 |
 | 6 | LIVE miễn phí có mở cho người ở Việt Nam không? | Chưa, tới khi có ý kiến bằng văn bản. Bán và quảng cáo: không | Tuần 5 |
