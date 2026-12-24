@@ -152,7 +152,7 @@ const views = {
   },
   menu() {
     $('body').innerHTML = `${dau('rang', 'Tính năng')}<div class="grid2"><button class="cell" data-open="checkin">${hinh('lich')}Điểm danh</button><button class="cell" data-open="spin">${hinh('banh')}Vòng quay</button><button class="cell" data-open="shop">${hinh('chip')}Đổi chip</button><button class="cell" data-open="log">${hinh('so')}Lịch sử ván</button></div>
-      <label class="row">Ngôn ngữ<select id="ngu" data-goc><option value="vi">Tiếng Việt</option><option value="en" ${NGU === 'en' ? 'selected' : ''}>English</option></select></label><label class="row">Âm thanh<input type="checkbox" id="snd" ${w.sound ? 'checked' : ''}></label><label class="row">Giảm chuyển động<input type="checkbox" id="calm" ${w.calm ? 'checked' : ''}></label>`;
+      <label class="row">Ngôn ngữ<select id="ngu" data-goc>${NGU_DS.map(([v, ten]) => `<option value="${v}" ${NGU === v ? 'selected' : ''}>${ten}</option>`).join('')}</select></label><label class="row">Âm thanh<input type="checkbox" id="snd" ${w.sound ? 'checked' : ''}></label><label class="row">Giảm chuyển động<input type="checkbox" id="calm" ${w.calm ? 'checked' : ''}></label>`;
     $('snd').onchange = e => { w.sound = e.target.checked; save(); beep(660); };
     $('calm').onchange = e => { w.calm = e.target.checked; w.calmTay = true; save(); };
     $('ngu').onchange = e => doiNgu(e.target.value);

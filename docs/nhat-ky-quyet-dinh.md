@@ -22,3 +22,4 @@
 | 24/12 | Bốn vai trò quản trị; tài khoản có sẵn là Chủ; người khác cộng trừ tối đa 2 triệu chip mỗi ngày | Giảm thiệt hại khi một tài khoản bị chiếm hoặc lạm quyền | Được |
 | 24/12 | Bản DEV không có công tắc mở ra mạng | DEV không hỏi mật khẩu và ép được kết quả | Không nên |
 | 24/12 | Xóa tài khoản là bỏ tên, số điện thoại và chip, giữ dòng sổ cũ | Xóa hẳn thì sổ không còn khớp | Được |
+| 24/12 | Giữ trần cấu hình hoa hồng 5%, không hạ xuống 1% | Mức mặc định chi tối đa khoảng 0,95%, dưới phần nhà cái giữ ở Baccarat (1,06%); trên 1% quản trị đã cảnh báo đỏ. Hạ trần thì phải sửa nhiều bài thử | Được: xét lại trước khi lên LIVE |
