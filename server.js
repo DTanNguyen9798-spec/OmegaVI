@@ -729,7 +729,8 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
     res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
     res.end(JSON.stringify(obj));
   }
-  const server = http.createServer({ requestTimeout: 15000, headersTimeout: 10000 }, (req, res) => {
+  // keepAliveTimeout: lau hon 60 giay cua proxy thuong dung. Mac dinh 5 giay thi proxy hay trinh duyet dung lai dung ket noi vua bi dong, thanh loi 502 lac dac
+  const server = http.createServer({ requestTimeout: 15000, headersTimeout: 10000, keepAliveTimeout: 65000 }, (req, res) => {
     handle(req, res).catch(e => {
       if (!(e instanceof Err)) { if (e.code === 'ECONNRESET' || req.destroyed && !req.complete) return res.destroy(); console.error(e); }
       if (res.headersSent) return res.destroy();
