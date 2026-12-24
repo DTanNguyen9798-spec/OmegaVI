@@ -123,3 +123,39 @@ test('ham chon so: khong lech, nam trong khoang', () => {
   assert.equal(T.chon([255, 255, 255, 255, 255, 255], 6), null);
   assert.equal(T.chon([0, 0, 0, 0, 0, 13], 6), 1);
 });
+
+test('bien lai: tien lay tu so cai, khop voi van, chi cua minh', async t => {
+  const { goi, nguoi } = await mo(t), a = await nguoi('bl_1'), b = await nguoi('bl_2');
+  const r = await a.choi('taixiu', { cua: 'tai', muc: 100 });
+  let n = await a.choi('khobau', { viec: 'mo', muc: 200, n: 3 });
+  const van = n.json.kq.live.van;
+  let ds = (await a.goi('GET', 'bienlai')).json.ds;
+  assert.equal(ds.find(x => x.van === van).trangThai, 'dang_choi');
+  assert.equal((await a.goi('GET', 'bienlai/mot?van=' + van)).json.congBang.hat, undefined);
+  for (let i = 0; !n.json.kq.live.done; i++) n = await a.choi('khobau', { viec: 'lat', i, van, buoc: n.json.kq.live.buoc });
+  ds = (await a.goi('GET', 'bienlai')).json.ds;
+  assert.equal(ds.length, 2); assert.ok(ds.every(x => x.khop && x.trangThai === 'kiem_duoc'));
+  const x = (await a.goi('GET', 'bienlai/mot?van=' + van)).json;
+  assert.equal(x.dat, 200); assert.equal(x.lai, x.tra - 200); assert.equal(x.soSau, n.json.chip); tinhLai(x.congBang);
+  assert.ok(x.dong.every(d => d.lydo === 'van:khobau'));
+  const mot = ds.find(v => v.tro === 'taixiu');
+  assert.equal(mot.lai, r.json.tra - 100);
+  assert.equal((await b.goi('GET', 'bienlai/mot?van=' + van)).status, 404);
+  assert.deepEqual((await b.goi('GET', 'bienlai')).json.ds, []);
+  assert.equal((await goi('GET', 'bienlai')).status, 401);
+});
+
+test('bien lai van bi ep ghi ro, khong dua ra bang chung', async t => {
+  const { goi, nguoi } = await mo(t), a = await nguoi('bl_3');
+  await goi('POST', 'dev/next', { tro: 'taixiu', kb: 'tai17' });
+  await a.choi('taixiu', { cua: 'tai', muc: 100 });
+  const [v] = (await a.goi('GET', 'bienlai')).json.ds;
+  assert.equal(v.trangThai, 'ep');
+  assert.deepEqual((await a.goi('GET', 'bienlai/mot?van=' + v.van)).json.congBang, { trangThai: 'ep' });
+});
+
+test('trang Van cua toi: co o DEV, khong co o LIVE', async t => {
+  const dev = await mo(t), live = await mo(t, create);
+  const lay = (app, p) => fetch(`http://127.0.0.1:${app.server.address().port}${p}`).then(r => r.status);
+  for (const p of ['/toi', '/dev/toi.js', '/dev/congbang-tinh.js', '/dev/toi.css', '/dev/toi-sanh.js']) { assert.equal(await lay(dev.app, p), 200, p); assert.equal(await lay(live.app, p), 404, p); }
+});
