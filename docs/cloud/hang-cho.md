@@ -11,19 +11,27 @@ B. Tài Xỉu còn thiếu: nặn bát, lịch sử ván, biển thắng lớn, 
 C. Các trò còn lại: đối chiếu đặc tả và dựng hình mới, mỗi lần một trò. Hình tự làm, không chép của trang tham khảo.
 
 ## Sẵn sàng (làm từ trên xuống)
-1. Chạy `node --test`, soi mọi trò ở 375px dọc, điện thoại ngang và desktop; sửa lỗi vỡ bố cục, lỗi console.
-2. Bắn cá: làm đủ năm vùng nước theo `docs/phan-tich-ban-ca.md` (chung engine, hệ số, tỉ lệ bắt).
-3. Bắn cá: bảng thắng lớn, nút, khung, chữ số theo mục 17 và 18 của tài liệu đó.
-4. Bốn trò quay mới: đối chiếu với `docs/thiet-ke-slot.md`, kiểm tỉ lệ trả 94-97% bằng test, làm nốt phần thiếu.
-5. Trò mới trong mục "15 trò làm trước" của `docs/tro-moi.md`, theo thứ tự, mức Dễ trước; trò đã có trong `config.js` thì bỏ qua.
-6. Rà bảo mật `server.js` và trang quản trị; thêm test chỗ thiếu.
-7. Cập nhật `HUONG-DAN.md` và `README.md` cho khớp code.
+Nạp lại 24/12 sau khi đối chiếu PLAN.md, docs/viec-can-lam.md, docs/yeu-cau-*.md với code.
+1. Hạn mức chip mỗi ngày của vai không phải Chủ chưa tính lệnh `POST /api/admin/promo` (`phongthu.js`, `DEM`): Quản lý tạo sự kiện phát chip thì không bị chặn. Tái hiện bằng test rồi tính tổng tối đa sự kiện có thể phát vào hạn mức (không có trần người nhận thì chỉ Chủ được tạo). Người khác review.
+2. Cửa hàng chip mô phỏng: duyệt đơn (`POST /api/admin/ch/cho`, `cuahang.js`) vẫn cộng được chip vào tài khoản người chơi đã tự xóa (`da_xoa_`). Từ chối, thêm test. (Chưa sửa vì lúc rà có agent khác đang làm mảng an toàn người chơi.)
+3. Review độc lập mã gộp ngày 24/12 chưa nằm trong lượt rà: `dev/gioihan.js`, `dev/congbang*.js`, `dev/bienlai.js`, commit `6721c22` (chip, quyền, dữ liệu cá nhân).
+4. Casino Live chưa rút nổ hũ (`live.js`; ván một người ở `choi.js` đã rút): rút ở máy chủ cùng điều kiện, ghi sổ cái, báo cho cả bàn, có test.
+5. Soi 375px, ngang, desktop phần chưa soi: bản LIVE (`server.js`), `dev/toi.html`, `gioithieu.html`, `dautu.html`, các trang quản trị.
+6. Sao lưu tự chạy theo lịch trong máy chủ (bật bằng biến môi trường, giữ N bản gần nhất), có test và ghi vào HUONG-DAN.md. Chép sang máy khác vẫn chờ chủ dự án.
+7. Mất mạng giữa ván (mục "Tối ưu khi lên online"): thử cắt mạng ở trò một lệnh và trò nhiều bước trên DEV, bảo đảm vào lại đúng ván, không trừ hai lần; chỗ thiếu thì sửa kèm test.
+8. Bốn trò quay mới: đối chiếu `docs/thiet-ke-slot.md`, kiểm tỉ lệ trả 94-97% bằng test, làm nốt phần thiếu.
+9. Trò mới trong mục "15 trò làm trước" của `docs/tro-moi.md`, theo thứ tự, mức Dễ trước; trò đã có trong `config.js` thì bỏ qua.
+10. Cập nhật `HUONG-DAN.md`, `README.md` (biên lai, giới hạn tự đặt, cam kết kết quả) và đánh dấu mục đã xong trong `docs/viec-can-lam.md`.
 
 ## Chờ bạn
 - Sâm Lốc vẫn ở nhánh `claude/samloc-chua-dat`, CHƯA gộp. Đã thử dạy máy mô phỏng cho Sâm: người đánh đơn giản còn khoảng 88-91%, nhưng người giỏi đo được 97,7% ±5,2 và 99,5% ±5,2 (mỗi số 4.000 ván), chưa chứng minh được dưới 100% nên dừng. Bản thử ở commit WIP nhánh `viec-may-sam` (chỉ có trên máy phiên cloud, chưa push). Chọn: hạ hệ số trả, dạy máy tiếp rồi đo mẫu lớn hơn, hoặc bỏ trò.
 - Tiến Lên và Đếm Lá: máy mới đã gộp, ăn lại giảm mạnh nhưng CHƯA chứng minh được dưới 100% với người chơi giỏi nhất (xem số đo ở mục "Đo máy bài"). Hũ của hai trò tạm khóa trong code (`CAM_HU` ở `g/tile.js`).
+- Mã khuyến mãi của đại lý đã bị khóa hoặc đã xóa tài khoản vẫn dùng được (`khuyenmai.js`, `timMa` chỉ xét khóa đại lý). Chọn: tắt theo tài khoản, hay giữ.
+- Vai "Hỗ trợ" không mở được trung tâm trợ giúp (`/api/admin/ht*`), chỉ Chủ mở được. Muốn mở cho vai này thì cần bạn đồng ý (nới quyền).
+- Dữ liệu DEV cũ còn tên người đã xóa tài khoản (dòng nhật ký ghi trước bản sửa; nội dung tự gõ trong phiếu hỗ trợ; nhật ký quản trị). Nhật ký chỉ ghi thêm nên chưa đụng. Chọn: giữ, hay cho phép xóa tên.
 
 ## Đã xong
+- 24/12 (cloud): rà mã ví, sổ cái, phát chip, phân quyền, bắn cá: không thấy lỗi chip chắc chắn; sửa lỗi xóa tài khoản còn sót tên trong nhật ký mã đại lý và hỗ trợ (kèm test). Soi mọi trò bản DEV ở 375x667, 740x360, 1280x720: không lỗi console; sửa Bầu Cua, Poker, Bánh Xe ở điện thoại ngang, cuộn ngang và tiêu đề bị che ở màn hẹp. Chưa soi bản LIVE, chưa thử máy thật, chưa nghe âm thanh, chưa có người khác review.
 - 24/12: đăng ký chỉ tính tối đa 1 ngày chuỗi điểm danh khách tự khai; `PROXY=1` cho giới hạn theo IP khi đứng sau proxy cùng máy (chip, điểm khách khai vẫn nhận, chờ máy chủ giữ chip).
 - 23/12 tối: gộp `ban-giao/ca-ngay-2312-bo-cuc`; soi mọi trò ở 375x667, 740x360, 1280x720 (hàng chờ việc 1), sửa nút khuất, bảng Poker tràn, cửa sổ Poker/Thần Tài/Kho Ngọc lệch trái trên desktop. Không có lỗi console.
 
@@ -53,6 +61,8 @@ C. Các trò còn lại: đối chiếu đặc tả và dựng hình mới, mỗ
 - 24/12 (cloud): hàng chờ việc 2 và 3 (bắn cá). Đối chiếu thì năm vùng nước, bảng thắng lớn, nút và khung đã có từ trước; chụp lại cả năm ở 375x667, 740x360, 1280x720, không lỗi console. Làm nốt: số trên thanh chip và cẩm nang chuyển màu vàng viền tối (mục 18); chữ "Vị trí của bạn" hết chui dưới ô chọn sảnh ở màn ngang thấp. Chỉ đổi hiển thị. Chưa thử máy thật.
 
 ## Đã tự chọn
+- Nhật ký do người chơi tạo ra (mã đại lý, hỗ trợ) lưu `#<mã số>` thay cho tên; trang quản trị đổi ra tên hiện tại khi xem.
+- Màn ngang rất thấp (cao dưới 400px): Bầu Cua ẩn dòng hệ số trong ô (luật vẫn ghi dưới bàn).
 - Diều: bỏ qua Thu 350ms sau khi thả và bỏ qua Thả 500ms sau khi ván kết thúc (hai nút cùng chỗ).
 - Vòng Quay Lộc: 24 ô bằng nhau, x8 x3 x2 x1,5 x1 x0,5 x0 theo số ô 1, 1, 3, 2, 2, 2, 13; không nổ hũ.
 - Baccarat: ván Hòa không làm tối Con, Cái (hai cửa được hoàn chip).
