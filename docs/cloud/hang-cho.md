@@ -11,29 +11,25 @@ B. Tài Xỉu còn thiếu: nặn bát, lịch sử ván, biển thắng lớn, 
 C. Các trò còn lại: đối chiếu đặc tả và dựng hình mới, mỗi lần một trò. Hình tự làm, không chép của trang tham khảo.
 
 ## Sẵn sàng (làm từ trên xuống)
-Nạp lại 24/12 tối. Mỗi việc một nhóm file riêng nên giao song song được. Cần thêm chữ mới vào `g/en.js`, `g/ngu*.js` thì phiên điều phối gộp một lần ở cuối. Trước khi giao, kiểm nhánh agent đang làm dở: việc đụng `server.js`, `dev/` phải đợi nhánh đó gộp xong.
-1. (Đã xong 24/12, xem "Đã tự chọn") Bản LIVE thiếu `g/dien.css`.
-2. Cửa hàng chip mô phỏng: duyệt đơn chờ có thể cộng chip vào tài khoản đã tự xóa. Tái hiện bằng test rồi từ chối. File: `cuahang.js`, `test/vanhanh.test.js`.
-3. Poker Đổi Bài: ván bỏ dở quá 3 ngày, qua lần đổi mức trả, bị ghi nhầm vào sổ nghi vấn. File: `soi.js`, `test/pokerdoi.test.js`.
-4. Mất mạng giữa ván: thử cắt mạng ở trò một lệnh và trò nhiều bước trên DEV; vào lại đúng ván, không trừ hai lần; chỗ thiếu thì sửa. File: `g/net.js`, `test/noilai.test.js` (mới).
-5. Vườn Trái Ngọt: thử "Tự quay", âm thanh và bố cục trên trình duyệt, sửa lỗi. File: `g/vuontrai.js`, `g/vuontrai.css`, `test/vuontrai.test.js`.
-6. Đăng ký dồn dập: xếp hàng bước mã hóa mật khẩu, báo khách đang chờ, không hạ độ mạnh mã hóa. File: `server.js`, `tai/nguoi300.js`.
-7. Soi trang Giới thiệu và Đầu tư ở 375px, điện thoại ngang, máy tính; sửa bố cục, lỗi console. File: `gioithieu.html`, `gioithieu.css`, `dautu.html`.
-8. Soi trang Trợ giúp và Cửa hàng mô phỏng như trên. File: `hotro.html`, `hotro-web.js`, `cuahang.html`, `cuahang-web.js`.
-9. Bỏ tên trẻ con "Khỉ Tí", "Mèo Mun", "Khỉ Tếu", "Bác Cú" (chủ dự án muốn phong cách người lớn). File: `dev/kichban.js`, `dev/banbai.js`; sửa cả khóa dịch đi kèm.
-10. Đo tải Casino Live bằng `tai/live.js`, ghi số vào `docs/hieu-nang.md`. File: `docs/hieu-nang.md`, `tai/live.js`.
-11. Thêm test cho quảng cáo đối tác (chưa có test riêng). File: `test/quangcao.test.js` (mới), `g/quangcao.js` nếu test lộ lỗi.
-12. Sửa tài liệu cũ: `docs/viec-can-lam.md` (mục "Đang chạy" của 23/12, mục "Đang làm dở") và `docs/lich-chay-va-theo-doi.md` (còn ghi 45/60 phút, nay là 25 phút).
-- Lô Tô: cùng lỗi hiển thị vừa sửa ở Đua Thú, nếu bật hũ thì số dư và biển thắng hũ hiện khi còn đang kêu số. Thêm `aria-busy` cho bàn và trừ cả phần hũ khỏi số dư lúc diễn. File: `g/loto.js`, `dev/choi.js`, `test/loto.test.js`.
-- Review độc lập chưa làm: `dev/gioihan.js`, `dev/congbang*.js`, `dev/bienlai.js`, `dev/cansoi.js`, commit `6721c22`: chip, quyền, dữ liệu cá nhân.
-- Review độc lập phần gộp nạp, rút (24/12): chỗ đụng chip và quyền ở `phongthu.js`, `naprut.js`, `cuahang.js`, `live.js`, `dev/bienlai.js`.
-- Bàn VIP: `banvip-web.js` chưa gửi cam kết và hạt của người chơi như bàn chung, nên biên lai ghi người chơi chưa thấy cam kết trước khi đặt.
-- Hình rồng, phượng ở bảng quảng cáo (1,7 MB): đã thử nén lại `phuong.webp`, muốn nhẹ hơn rõ thì nhìn xấu đi (nhẹ 3% đã còn PSNR 31), nên giữ nguyên. Cách còn lại: xuất lại từ `assets/generated/nguon/linhthu*.py`, hoặc thêm bản nhỏ cho điện thoại.
-- Hình còn yếu: `slcuoi` rối ở 64 px, `slbanh` và `slbuoi` viền gãy góc; mũ, cuốc ở ô Leo Tháp; chữ "Lộc" ở ô Vòng Quay tối.
+Cập nhật 24/12, 22:35 giờ VN (ca-2412-1415). Mỗi việc một nhóm file riêng nên giao song song được. Việc đụng chip, quyền: một agent sửa mỗi lúc, agent khác review trước khi push. Chữ mới gộp vào `g/en.js`, `g/ngu*.js` một lần ở cuối.
 
-Làm sau, sau khi các nhánh đang dở đã gộp (đụng cùng file):
-- Hạn mức chip mỗi ngày chưa tính lệnh tạo sự kiện phát chip (`phongthu.js`, `POST /api/admin/promo`).
-- Casino Live chưa rút nổ hũ ở máy chủ (`live.js`).
+Đang làm trong ca này (nếu ca đứt: phần dở nằm ở nhánh `claude/elegant-edison-4l7sor`):
+- Chip đợt 2: cân sổ mở lại được khi có dòng đứt cũ, ví sát trần, cờ "đã nhận cam kết", hũ Lô Tô hiện sớm, người tự khóa vẫn mua được gói đầu tư, mức phát (điểm danh, quà chào) phải có người thứ hai duyệt.
+- Mất mạng giữa ván (`g/net.js`): review lần đầu KHÔNG đạt (3 lỗi nặng), đang sửa, phải review lại rồi mới push.
+
+Còn lại:
+1. Xì Dách theo luật Việt (chủ dự án đã chốt đổi sau khi mô phỏng). Đã đo bằng `tai/do-xidach.js`. Định dùng bảng: nhà cái dằn từ 17, bằng điểm hoàn, thắng thường x1,9, ngũ linh x3, xì dách x2,5, xì bàng x4 (tính cả vốn); người đánh tối ưu thu 96,30%. Đụng chip. File: `games.js`, `choi.js`, `soi.js`, `g/tile.js`, `dev/choi.js`, `dev/angian.js`, `dev/kichban.js`, `dev/banbai.js`, test.
+2. Đăng ký dồn dập: xếp hàng bước mã hóa mật khẩu, báo khách đang chờ. Lần đo lúc máy đông: 300 người cùng lúc thì 224 bị từ chối vì hàng đợi giới hạn 64. File: `server.js`, `tai/nguoi300.js`.
+3. Giới hạn THUA mỗi ngày do người chơi tự đặt. Đụng luật chặn cược. File: `dev/gioihan.js`, `dev/toi-gioihan.js`, `choi.js`, `live.js`.
+4. Casino Live chưa rút nổ hũ ở máy chủ. Đụng chip. File: `live.js`.
+5. Đo tải Casino Live 300 người bằng `tai/live.js` lúc máy rảnh, ghi số vào `docs/hieu-nang.md`.
+6. Đo bộ soi gian lận: ép N ván thì bắt được bao nhiêu, bỏ sót bao nhiêu. File: `tai/do-soi.js` (mới), `docs/chong-an-gian.md`.
+7. Cầu dao từng trò: tỉ lệ trả đo được lệch xa mức đặt thì cảnh báo quản trị (bản đầu chỉ cảnh báo, không tự dừng). File: `dev/caudao.js` (mới), `dev.js`.
+8. Trang `/toi` chưa tính lại kết quả theo luật từng trò, chỉ kiểm hạt và dãy số.
+9. Hình `ART` còn linh thú ở hộp "Trò đang tạm đóng": Tài Xỉu, Xì Dách, Cao Thấp, Xóc Đĩa, Poker, Rương, Thả Bi, Hai Nhịp, Bánh Xe, Baccarat, Mẻ Lưới.
+10. Hình còn yếu: `slcuoi` rối ở 64 px, `slbanh` và `slbuoi` viền gãy góc; mũ, cuốc ở ô Leo Tháp; chữ "Lộc" ở ô Vòng Quay tối.
+11. Marketing mô phỏng (DEV): chiến dịch, kênh, ngân sách, chi phí mỗi người mới. Không giúp người chơi trực tiếp nên xếp cuối.
+- Hình rồng, phượng ở bảng quảng cáo (1,7 MB): nén lại thì xấu đi rõ, giữ nguyên. Muốn nhẹ hơn thì xuất lại từ `assets/generated/nguon/linhthu*.py`.
 
 ## Chờ bạn
 Trả lời được câu nào thì trả lời; chưa trả lời thì việc khác vẫn chạy.
@@ -51,6 +47,8 @@ Trả lời được câu nào thì trả lời; chưa trả lời thì việc k
 11. **Sao lưu tự động ở bản thật** đang tắt, vì có xóa bản cũ mà bạn chưa thử. Bật không? Bật bằng dòng `SAO_LUU_GIO=24` trong `may-chu.env`; nên thử trước với một bản chép dữ liệu. Chưa bật thì tự chạy `node server.js --sao-luu`.
 - **Tên người đã xóa tài khoản trong dữ liệu cũ (DEV):** nhật ký ghi trước bản sửa, nội dung tự gõ trong phiếu hỗ trợ và nhật ký quản trị vẫn còn tên. Giữ, hay cho phép xóa tên?
 - **Ngưỡng 10 triệu chip (DEV):** tính theo từng người nhận và từng quản trị, nên chia nhỏ ra nhiều tài khoản và nhiều quản trị vẫn qua. Có thêm ngưỡng tổng cả hệ thống mỗi 24 giờ không?
+- **Điểm trong ngưỡng 10 triệu (DEV):** điểm đang được đếm ngang chip, nhưng 10 điểm đổi được 100 chip, nên 10 triệu điểm thật ra là 100 triệu chip. Đếm điểm gấp 10 không? Đề xuất: có.
+- **Mã khuyến mãi hết hạn trong lúc người chơi tự khóa:** có bù hạn không? Đề xuất: không, vì khóa ngắn có thể bị dùng để làm sống lại mã cũ.
 
 ## Ghi chú kỹ thuật (không cần trả lời)
 - Công bằng và giới hạn chưa phủ: Casino Live (người chơi chỉ kiểm được hạt của mình nằm trong hạt chung của bàn, không kiểm được hạt người khác là thật, nên chưa loại được việc máy chủ tự thêm hạt để chọn kết quả; muốn loại phải dùng nguồn ngẫu nhiên công khai bên ngoài), ván khách chưa đăng nhập (rút ở trình duyệt, không bị chặn). Hạt bí mật nằm trong cơ sở dữ liệu nên ai mở được tệp đó thì đọc được; muốn giấu cả với quản trị phải tách dịch vụ rút số.
@@ -60,13 +58,14 @@ Trả lời được câu nào thì trả lời; chưa trả lời thì việc k
 - "15 trò làm trước" còn thiếu: Mậu Binh (Khó, máy chơi cùng phải đo như Sâm Lốc), Sâm Lốc. Săn Thủy Quái thuộc phần bắn cá.
 
 ## Đã xong
-- 24/12 (cloud): thêm Liêng (`lieng`, `g/lieng.js`), máy chủ DEV chia và giữ chip, máy 5 cấp ở "Cấp máy (DEV)". Đo `node test/lieng-do.js` (1.000 mẫu mỗi tay, đủ 22.100 tay, cả 35 tổ hợp cấp ba ghế): người chơi biết ngưỡng máy và chọn nước lãi nhất thu về 91,8% (cấp 3-4-5) đến 99,25% (cả ba cấp 1); cấp đang chạy (3) 93,8%. Đây là đo mô phỏng có hạt cố định, không phải vét cạn bài ba máy. CHƯA có agent khác review, chưa thử máy thật, bản dịch là máy dịch. Chưa có ép bài và ngồi ghế máy cho Liêng.
+- 24/12 tối (ca-2412-1415), đã push: tên và chân dung máy người lớn ở Phỏm; trang Giới thiệu, Đầu tư, Trợ giúp, Cửa hàng, Nạp rút, Đại lý, quản trị hết tràn ngang và câu báo rõ; bố cục 42 trò ở 5 cỡ màn; bàn VIP hiện cam kết; biên lai không còn làm nghẽn máy chủ; báo cáo nặng chạy luồng phụ; báo cáo giữ chân; nhắc giờ chơi; câu dạy luật ở trò quay; cảnh trúng cửa hiếm; chip mỗi giây ở bắn cá; test và chống thổi số quảng cáo; soi bản LIVE từ gói đóng (42 trò mở và chơi được); biểu tượng trang.
+- 24/12 tối, đụng chip và quyền, đã push sau review độc lập: ngưỡng 10 triệu tính chung chip tự vào ví và chip quản trị cộng; sự kiện phát chip tính vào hạn mức (phải khai tổng số suất); đơn của tài khoản đã xóa bị từ chối; phiếu khôi phục không bị người khác làm hỏng; Poker Đổi Bài và Liêng hết bị ghi nghi oan.
+- 24/12 (cloud): thêm Liêng (`lieng`, `g/lieng.js`), máy chủ DEV chia và giữ chip, máy 5 cấp ở "Cấp máy (DEV)". Đo `node test/lieng-do.js` (1.000 mẫu mỗi tay, đủ 22.100 tay, cả 35 tổ hợp cấp ba ghế): người chơi biết ngưỡng máy và chọn nước lãi nhất thu về khoảng 90 đến 99,2%; cấp đang chạy (3) khoảng 93,7% (hai phép đo độc lập). Đây là đo mô phỏng có hạt cố định, không phải vét cạn bài ba máy. Đã review độc lập 24/12: chia, so, trừ, trả chip không lỗi; đã sửa 4 lỗi ghi nghi oan và thiếu chip. Chưa thử máy thật, bản dịch là máy dịch. Chưa có ép bài và ngồi ghế máy cho Liêng.
 - 24/12 (cloud, đụng chip và quyền): gộp `claude/dung-hinh-local` (hình, phông `phong.js`, nạp, rút GIẢ LẬP và hạng VIP). Nạp, rút chỉ có ở DEV, không gọi cổng thanh toán, gói LIVE không chứa. Lúc gộp giữ phần chặt hơn: cộng tay, duyệt rút, tạo thẻ và nạp tự cộng đều đếm theo 24 giờ gần nhất, tính cả theo người nhận, chung với lệnh cộng của mọi quản trị. Sửa thêm: biên lai Casino Live lỗi khi có ván bàn VIP; người ngoài hỏi được cam kết của bàn VIP; lệnh chờ từ bản cũ bị từ chối sai lý do; trang quản trị ẩn nhầm liên kết nạp, rút với vai được xem. Dòng `datk.js` (thông đồng ở bàn VIP) đã xem lại, đúng. CHƯA có agent khác review phần gộp.
 - 24/12 (cloud): rà mã ví, sổ cái, phát chip, phân quyền, bắn cá: không thấy lỗi chip chắc chắn; sửa lỗi xóa tài khoản còn sót tên trong nhật ký mã đại lý và hỗ trợ (kèm test). Soi mọi trò bản DEV ở 375x667, 740x360, 1280x720: không lỗi console; sửa Bầu Cua, Poker, Bánh Xe ở điện thoại ngang, cuộn ngang và tiêu đề bị che ở màn hẹp. Chưa soi bản LIVE, chưa thử máy thật, chưa nghe âm thanh, chưa có người khác review.
 - 24/12 (cloud): DEV Casino Live có cam kết băm, hạt khách, mở hạt sau ván và biên lai ở `/toi` (`dev/congbang.js`, `dev/bienlai.js`; `live.js` chỉ thêm móc `cb`, LIVE không truyền). Luật trả giữ nguyên. Test trong `test/congbang.test.js`, thử Roulette trên trình duyệt 390px. CHƯA có agent khác review.
 - 24/12 (cloud): DEV công bằng và bảo vệ người chơi, trang `/toi`: cam kết băm trước ván và mở hạt sau ván (`dev/congbang.js`), biên lai từ sổ cái (`dev/bienlai.js`), giới hạn cược/thời gian và tự khóa (`dev/gioihan.js`), tự ngừng nhận cược khi sổ chip lệch (`dev/cansoi.js`). Test `congbang`, `gioihan`, `cansoi`. Opus đã review 24/12, xem bên dưới.
 - 24/12 (cloud): Opus review phần đụng chip của công bằng (trừ cam kết băm Casino Live, thêm sau), giới hạn, cân sổ (`choi.js`, `live.js`, `dev/cansoi.js`, `dev/gioihan.js`). Sửa ba lỗi, có test: giới hạn mỗi ván không tính cả mẻ bắn cá nên chia nhỏ loạt đạn là lách được; xóa cược Casino Live trước khi khóa vẫn bị tính vào tổng cược ngày; một lần soi sổ bị lỗi thoáng qua là việc soi theo nhịp tắt luôn. Không thấy lỗi: cùng hạt thì 31 trò ra cùng kết quả, số trả, dù chơi trò khác xen giữa (ba trò đánh bài với máy: chỉ bộ bài do hạt, nước máy nghĩ dùng số riêng); biên lai chỉ của mình; người chơi không tự làm ngừng cược được qua các đường đã thử. Dò báo nhầm: bật cân sổ cho mọi test DEV và chạy đủ `angian --van 150`, không lần nào báo nhầm.
-- 24/12: DEV lấy lại mật khẩu không cần email/SMS (mã khôi phục, hoặc yêu cầu hỗ trợ do Chủ duyệt), `test/khoiphuc.test.js`. CHƯA có agent khác review.
 - 24/12: DEV lấy lại mật khẩu không cần email/SMS (mã khôi phục, hoặc yêu cầu hỗ trợ do Chủ duyệt), `test/khoiphuc.test.js`. Đã review (24/12, agent Opus), xem "Đã tự chọn".
 - 24/12: đăng ký chỉ tính tối đa 1 ngày chuỗi điểm danh khách tự khai; `PROXY=1` cho giới hạn theo IP khi đứng sau proxy cùng máy (chip, điểm khách khai vẫn nhận, chờ máy chủ giữ chip).
 - 23/12 tối: gộp `ban-giao/ca-ngay-2312-bo-cuc`; soi mọi trò ở 375x667, 740x360, 1280x720 (hàng chờ việc 1), sửa nút khuất, bảng Poker tràn, cửa sổ Poker/Thần Tài/Kho Ngọc lệch trái trên desktop. Không có lỗi console.
@@ -109,6 +108,9 @@ Trả lời được câu nào thì trả lời; chưa trả lời thì việc k
 - 24/12 (cloud): Opus review Đua Thú: không thấy lỗi chip (máy chủ DEV rút thứ hạng, gửi song song và gửi lại không tính hai lần, tỉ lệ trả đếm lại từ luật máy chủ 95,2 đến 96%). Sửa một lỗi hiển thị khi quản trị bật hũ: số dư đã gồm tiền hũ, tin nổ hũ và biển thắng hiện khi còn đang đua; nay đợi đua xong (`g/duathu.js`, `dev/choi.js`, `g/tile.js`). Thêm test ở `test/duathu.test.js`, `test/choi.test.js`.
 
 ## Đã tự chọn
+- 24/12 tối: Liêng đòi có ít nhất 2 lần mức mới chia bài, mức cao nhất 2.500.000. Giữ chân tính là có chơi đúng ngày thứ 1, 7, 30, không tính tài khoản thử. Quảng cáo: khách chưa đăng nhập tối đa 10 lượt bấm mỗi giờ và 30 lượt hiện mỗi 30 phút cho mỗi mạng, nên quán đông người có thể bị đếm thiếu.
+- 24/12 tối: trang tỉ lệ công khai không hiện số đo khi dưới 1.000 ván, dưới 3 người chơi, hoặc một người chiếm quá nửa số ván hay tiền cược. Người đang tự khóa cược không thấy popup sự kiện và mã khuyến mãi đã gán; mã đã biết vẫn tự nhập được.
+- 24/12 tối: tên máy mới là Tuyết Lan, Tám Nghĩa, Hai Thành. Thẻ cào không tính vào tổng 24 giờ của người nhận (giữ như cũ).
 - Liêng (24/12, đụng chip): bản một vòng để đo được chặt: đặt gà một mức, người chơi úp / theo (thêm 1 mức) / tố (thêm 3 mức) trước, ba máy quyết sau chỉ từ bài của mình và nước của người chơi; thắng nhận 95% cả gà, làm tròn xuống. Không tố qua tố lại như sòng thật. So lá to rồi chất cơ > rô > chuồn > bích; A 2 3 là Liêng nhỏ nhất. Cấp máy không tự học (học sẽ làm mất số đo). Hũ khóa (`CAM_HU`), tỉ lệ không chỉnh được. Mức lớn nhất 2,5 triệu.
 - Nạp tự cộng và mua gói ở cửa hàng (DEV, đụng chip, 24/12): mức cần người xem tay tính theo 24 giờ gần nhất thay cho ngày lịch, cho khớp với luật duyệt hai người. Duyệt lệnh rút cũng tính vào tổng của người nhận.
 - Nhật ký do người chơi tạo ra (mã đại lý, hỗ trợ) lưu `#<mã số>` thay cho tên; trang quản trị đổi ra tên hiện tại khi xem.
