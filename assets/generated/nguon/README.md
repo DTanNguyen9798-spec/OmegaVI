@@ -52,3 +52,4 @@ Hình thêm 24/12/2026 (chạy trong thư mục này, `T` là thư mục tạm n
 
 Ngoại lệ: hình người chia bài ở assets/generated/longhoban dùng lưới cơ thể MakeHuman (giấy phép CC0), xem README trong thư mục nguon của nó.
 - `catleo.py`: hình trong trò Cào Thẻ và Leo Tháp. `python catleo.py T het` rồi `python catleo.py T xuat` (T là thư mục tạm).
+- `taingoc.py`: hình trong trò, khung, nền và ô sảnh Thần Tài 3x3, Kho Ngọc Cổ. `python taingoc.py T het` rồi `python taingoc.py T xuat`.
