@@ -145,12 +145,6 @@ function ssBay(c, ten, tu, den, h, v, lat, rot = 0, sang = 0) {
   const e = 1 - (1 - v) ** 3;
   ssVeLa(c, ten, ssLon(tu[0], den[0], e), ssLon(tu[1], den[1], e) - Math.sin(v * Math.PI) * h * .5, h * ssLon(.6, 1, e), rot + (1 - e) * 4, lat, sang);
 }
-function ssNha(s) { // nguoi chia bai dung sau ban: tho nhe, nghieng theo tay chia
-  const i = ssImg('dealer/nguoi');
-  if (!i) return;
-  const h = s.rong ? s.H * 1.3 : s.u * .66, w = h * i.width / i.height, x = s.rong ? s.W - w * .56 : s.cx, y = s.rong ? s.H - h * .84 : s.H * .01;
-  s.c.save(); s.c.translate(x, y + h); s.c.rotate(Math.sin(s.t * 3.4) * .016); s.c.scale(1, 1 + Math.sin(s.t * 2.2) * .008); s.c.drawImage(i, -w / 2, -h, w, h); s.c.restore();
-}
 function ssChipBay(s, tu, den, chu, lech = 0, n = 4) {
   const chip = ['chipdo', 'chipxanh', 'chipluc', 'chiptim'];
   for (let i = 0; i < n; i++) {
@@ -188,7 +182,7 @@ function ssTienLen(s) {
   });
 }
 function ssPhom(s) {
-  ssBan(s, '#0f5f66', '#031c25'); ssNha(s);
+  ssBan(s, '#0f5f66', '#031c25');
   const c = s.c, { h, bo, w, x } = ssCho(s), T = 3.6, v = s.t % T, vong = Math.floor(s.t / T);
   const tay = ['5h', '6h', '7h', '9s', '9c', '9d', 'Ks'], moi = ['8h', '10h', '4h'][vong % 3], boc = [x + w * .02, s.H * (s.rong ? .34 : .42)];
   for (let i = 4; i >= 0; i--) ssVeLa(c, 'lung', boc[0] - i * h * .015, boc[1] - i * h * .02, h * .85, 0, 0);
@@ -243,7 +237,7 @@ function ssXiDach(s) {
   if (v > 2.7) ssNo(c, x, s.H * .66, h, (v - 2.7) / .9, 5);
 }
 function ssBaccarat(s) {
-  ssBan(s, '#12407a', '#04102a'); ssNha(s);
+  ssBan(s, '#12407a', '#04102a');
   const c = s.c, { h, bo, w, x } = ssCho(s), T = 4, v = s.t % T, thu = ssEm(ssTron(v, T - .45, .45)), thang = Math.floor(s.t / T) % 2;
   [['9h', -1, 0], ['Ks', 1, 0], ['Qd', -1, 1], ['8c', 1, 1]].forEach(([la, ben, j], i) => {
     const den = [x + ben * h * (s.rong ? 1.05 : .72) + (j - .5) * h * .5, s.H * .53 + j * h * .06];

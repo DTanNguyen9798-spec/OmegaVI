@@ -2,7 +2,7 @@
 // Chay trong luong phu nen khong lam cham may chu. Moi van deu di qua chinh ma tro nguoi choi dung: cung luat, cung bang tra, cung rnd that.
 const vm = require('node:vm'), fs = require('node:fs'), path = require('node:path'), { webcrypto } = require('node:crypto');
 const { Worker, isMainThread, parentPort } = require('node:worker_threads');
-const TEP = ['config.js', '', 'art.js', 'sym.js', 'games.js', 'mini.js', 'g/tienlen.js', 'g/phom.js', 'g/slot.js', 'g/vuontrai.js', 'g/quay.js', 'g/luoi.js', 'g/bay.js', 'g/ban.js', 'g/so.js', 'g/tile.js', 'g/thantai.js', 'g/khongoc.js', 'g/demla.js', 'g/baicao.js', 'g/vongquay.js', 'g/pokerdoi.js', 'g/leothap.js', 'g/caothe.js'];
+const TEP = ['config.js', '', 'art.js', 'sym.js', 'games.js', 'mini.js', 'g/tienlen.js', 'g/phom.js', 'g/slot.js', 'g/vuontrai.js', 'g/quay.js', 'g/luoi.js', 'g/bay.js', 'g/ban.js', 'g/so.js', 'g/tile.js', 'g/thantai.js', 'g/khongoc.js', 'g/demla.js', 'g/baicao.js', 'g/vongquay.js', 'g/loto.js', 'g/pokerdoi.js', 'g/leothap.js', 'g/caothe.js'];
 
 function nap() {
   const nut = new Map();
@@ -21,13 +21,14 @@ function nap() {
 
 // Cach choi cua may: chon cua nhu nguoi choi binh thuong. Moi ham choi dung mot van voi muc stake; tra false la khong choi duoc
 const CACH = `const MAY = (() => {
+  const MAY_MAU = 24; // ba ghe may o ban bai: cung ma nhu nguoi choi gap, it van choi thu hon cho do nang luong phu
   const chon = a => a[rnd(a.length)], bam = id => $(id).onclick(), con = id => w.live[id] && !w.live[id].done;
   const mo = (id, bat, buoc) => { if (!con(id)) { PLAY[id](); bat(); } for (let i = 0; con(id) && i < 200; i++) buoc(w.live[id]); return true; };
   const CHOI = {
     taixiu() { PLAY.taixiu(); bam(chon(['tai', 'xiu'])); },
     baucua() { bets = { [chon(Object.keys(BC))]: stake }; PLAY.baucua(); bam('shake'); bets = {}; },
     xocdia() { xdBets = { [chon(Object.keys(XD))]: stake }; PLAY.xocdia(); bam('shake'); xdBets = {}; },
-    poker() { PLAY.poker(); bam('deal'); }, thantai() { PLAY.thantai(); bam('act'); }, khongoc() { PLAY.khongoc(); bam('act'); }, ruong() { PLAY.ruong(); bam('act'); }, baicao() { PLAY.baicao(); bam('deal'); }, vongquay() { PLAY.vongquay(); bam('vqQuay'); },
+    poker() { PLAY.poker(); bam('deal'); }, loto() { PLAY.loto(); bam('loDo'); }, thantai() { PLAY.thantai(); bam('act'); }, khongoc() { PLAY.khongoc(); bam('act'); }, ruong() { PLAY.ruong(); bam('act'); }, baicao() { PLAY.baicao(); bam('deal'); }, vongquay() { PLAY.vongquay(); bam('vqQuay'); },
     pokerdoi: () => mo('pokerdoi', () => bam('pdChia'), g => { PLAY.pokerdoi(); pdGiu(g.c).forEach((x, i) => x && bam('pdLa' + i)); bam('pdDoi'); }), thabi() { tbLv = chon(Object.keys(TB)); PLAY.thabi(); bam('act'); onLeave = null; },
     caothap: () => mo('caothap', () => bam('start'), g => { PLAY.caothap(); if (g.n) return bam('take'); bam(g.c[0] <= 8 ? 'hi' : 'lo'); }),
     hainhip: () => mo('hainhip', () => bam('tai'), () => { PLAY.hainhip(); bam('open2'); }),
@@ -41,8 +42,8 @@ const CACH = `const MAY = (() => {
     baccarat() { bnBets.baccarat = { [chon(['p', 'b', 't'])]: stake }; bnRound('baccarat'); }, longho() { bnBets.longho = { [chon(['d', 't', 'h'])]: stake }; bnRound('longho'); },
     sicbo() { sbBets = { [chon(Object.keys(SB))]: stake }; sbPlay(); sbBets = {}; }, keno() { knPicks = knDraw(rnd(10) + 1); knPlay(); },
     ...Object.fromEntries(GAMES.filter(g => LU_VUNG[g.id]).map(g => [g.id, () => ban(g.id)])),
-    demla() { tlKieu = TL_DEMLA; if (!con('demla')) { const coc = tlKieu.coc(); if (!coc || !pay(coc)) return; tlKieu.van(w.live.demla = tlNew(coc, null, deck().map(tlCode))); } const g = w.live.demla; for (let i = 0; !g.done && i < 1000; i++) tlApply(g, g.turn, tlBot(tlView(g, g.turn))); tlSettle(g); },
-    tienlen() { tlKieu = TL_THUONG; if (!con('tienlen')) { if (!pay(stake)) return; w.live.tienlen = tlNew(stake, null, deck().map(tlCode)); } const g = w.live.tienlen; for (let i = 0; !g.done && i < 1000; i++) tlApply(g, g.turn, tlBot(tlView(g, g.turn))); tlSettle(g); },
+    demla() { tlKieu = TL_DEMLA; if (!con('demla')) { const coc = tlKieu.coc(); if (!coc || !pay(coc)) return; tlKieu.van(w.live.demla = tlNew(coc, null, deck().map(tlCode))); } const g = w.live.demla; for (let i = 0; !g.done && i < 1000; i++) tlApply(g, g.turn, g.turn ? tlMayDi(g, g.turn, MAY_MAU) : tlBot(tlView(g, g.turn))); tlSettle(g); },
+    tienlen() { tlKieu = TL_THUONG; if (!con('tienlen')) { if (!pay(stake)) return; w.live.tienlen = tlNew(stake, null, deck().map(tlCode)); } const g = w.live.tienlen; for (let i = 0; !g.done && i < 1000; i++) tlApply(g, g.turn, g.turn ? tlMayDi(g, g.turn, MAY_MAU) : tlBot(tlView(g, g.turn))); tlSettle(g); },
     phom() { if (!con('phom')) { if (!pay(stake)) return; w.live.phom = pmDeal(stake); } const g = w.live.phom; for (let i = 0; !g.done && i < 1000; i++) pmBotStep(g); if (g.done && !g.paid) { g.paid = true; settle('phom', g.bet, g.winner === 0 ? pmPrize(g.bet) : 0); } },
   };
   // Cach giu don gian (gan toi uu) cho may choi Poker Doi Bai

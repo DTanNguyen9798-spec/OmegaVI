@@ -2,12 +2,15 @@
 // Khi dang nhap: ban luu that nam o may chu; localStorage luon giu ban cua KHACH, khong ghi du lieu tai khoan xuong may.
 (() => {
   if (!('api' in (document.documentElement?.dataset || {}))) return;
+  let khoa = null; // vi khoa o may chu: { cai, ve } la cac muc duoc luu, con lai chi may chu doi (vi.js)
   let cur = null, ver = 0, guest = '', sent = '', dirty = false, timer = 0, busy = '', line = Promise.resolve(), cfgText = '', loi = false, daLuu = 0;
   // Tu quay tam dung khi ban luu chua len duoc may chu: qua 20 van mot lan luu thi soi.js ghi nghi van (mat mang that)
   // Khong con gi cho gui (may chu tu choi 400, da gui luc pagehide) thi khong cho, keo ket mai
   window.chuaLuu = () => !!cur && (dirty || busy === 'save') && (loi || w.played - daLuu >= 10);
   // Cai dat cua may (tieng, chuyen dong) thi giu, con lai ve 0
   const blank = () => ({ ...('music' in w && { music: w.music }), ...('vol' in w && { vol: w.vol }), free: 0, paid: 0, locked: 0, chip: 0, day: '', spun: '', streak: 0, fav: [], sound: w.sound, calm: w.calm, played: 0, log: [], live: {}, spins: 0, claims: {}, prog: {} });
+  const banLuu = () => { if (!khoa) return w; const lay = (o, ks) => Object.fromEntries(ks.filter(k => o?.[k] !== undefined).map(k => [k, o[k]])); return { ...lay(w, khoa.cai), live: lay(w.live, khoa.ve) }; };
+  const chup = () => JSON.stringify(banLuu());
   const bc = window.BroadcastChannel ? new BroadcastChannel('omegavi') : null;
 
   const css = document.createElement('style');
@@ -55,7 +58,7 @@
   function adopt(r) {
     const moi = cur?.id !== r.user.id; // vua dang nhap, hay mo lai sanh khi da dang nhap
     if (!cur) guest = JSON.stringify(w);
-    cur = r.user; ver = r.ver; w = { ...blank(), ...r.w }; dirty = false; sent = JSON.stringify(w); loi = false; daLuu = w.played; stopTimer();
+    cur = r.user; ver = r.ver; w = { ...blank(), ...r.w }; dirty = false; sent = chup(); loi = false; daLuu = w.played; stopTimer();
     show(cur.name);
     if (moi) window.skVao?.();
   }
@@ -78,12 +81,12 @@
     prevSave?.();
     if (!cur) return;
     try { localStorage.setItem('omegavi', guest); } catch {} // app.js vua ghi du lieu tai khoan, tra lai ban khach
-    if (JSON.stringify(w) === sent) return;
+    if (chup() === sent) return;
     dirty = true;
     // Dem tu lan doi dau tien, khong dat lai: tro goi save() lien tuc (ban ca) van duoc luu deu
     if (!timer) later(1500);
   };
-  const payload = v => { dirty = false; sent = JSON.stringify(w); return { uid: cur.id, ver: v, w }; };
+  const payload = v => { dirty = false; sent = chup(); return { uid: cur.id, ver: v, w: banLuu() }; };
   async function flush(all = true) { // all: gui toi khi khong con gi moi; hen gio thi chi gui mot lan
     stopTimer();
     while (cur && dirty) {
@@ -107,6 +110,7 @@
   async function sync() {
     const r = await api('GET', 'state?ver=' + (cur ? ver : ''));
     if (!r.ok) return;
+    khoa = r.khoaVi || null;
     const t = JSON.stringify(r.cfg);
     if (t !== cfgText) { cfgText = t; applyCfg(r.cfg); }
     if (!r.user) { if (cur) { toGuest(); toast('Bạn đã đăng xuất.'); } return; }
@@ -138,9 +142,10 @@
   // Van do may chu rut ket qua (choi.js). Mat mang thi gui lai cung ma, may chu khong tinh hai lan
   window.choiMayChu = {
     co: () => !!cur,
-    dat: (tro, cuoc) => queue(async () => {
+    // uid: ban ca gui sau luc bam nen kem nguoi da ban, khong tinh sang tai khoan vua dang nhap o tab khac
+    dat: (tro, cuoc, uid) => queue(async () => {
       await flush();
-      if (!cur) return { ok: false, error: 'Hãy đăng nhập lại' };
+      if (!cur || (uid && cur.id !== uid)) return { ok: false, error: 'Hãy đăng nhập lại' };
       if (dirty) return { ok: false, error: 'Không nối được máy chủ' };
       const goi = { uid: cur.id, ver, ma: crypto.randomUUID(), tro, cuoc };
       let r;
@@ -150,22 +155,32 @@
         r = await api('POST', 'choi', goi);
         if (r.status && r.status < 500) break;
       }
+      // Thu dieu / chot dieu dang bay, ban ca: lech phien ban (tab khac, vua mat mang) thi nap ban moi tai cho, khong dong tro, gui lai mot lan
+      if (r.status === 409 && r.w && (uid || (tro === 'dieu' && cuoc.viec !== 'mo')) && r.user?.id === cur.id) {
+        cur = r.user; ver = r.ver; w = { ...blank(), ...r.w }; sent = chup(); dirty = false; loi = false; daLuu = w.played;
+        r = await api('POST', 'choi', { ...goi, ver, ma: crypto.randomUUID() });
+      }
       busy = '';
       if (!r.ok) {
         if (!refused(r) && !r.status) { r.error = 'Mất kết nối. Nếu ván đã được tính, số chip sẽ tự cập nhật khi có mạng lại.'; ver = -1; queue(sync); } // -1: lan toi buoc phai lay ban moi
         return r;
       }
       // Cong chenh lech, khong ghi de: trong luc cho co the vua doi muc khac cua ban luu
-      const net = r.tra - r.dat;
+      const hu = r.hu || 0, net = r.tra + hu - r.dat; // hu: thuong no hu may chu rut
       ver = r.ver; w.chip += net;
-      const so = w.so?.[tro] || [0, 0, 0]; w.so = { ...w.so, [tro]: [so[0] + r.dat, so[1] + r.tra, so[2] + 1] }; // may chu da cong y nhu vay
-      if (r.kb) w.devBu = (w.devBu || 0) + net;
-      else {
-        w.played++; w.log = [[tro, net], ...w.log].slice(0, 20);
+      // Tro nhieu buoc (kq.nhieu): van do la phan may chu cho thay; so van, lich su chi ghi khi van xong (tong: ca van da dat)
+      const n = r.kq?.nhieu ? r.kq : null, xong = !n || !!n.live?.done && !n.lai, tong = n ? n.tong : r.dat, thu = n?.thu ?? r.tra; // thu: me ca da nhan chip tung loat truoc khi keo luoi
+      if (n) { if (n.live) w.live = { ...w.live, [tro]: n.live }; else if (w.live[tro]?.may) delete w.live[tro]; }
+      else if (r.kq?.live) w.live = { ...w.live, [tro]: r.kq.live }; // tro mot buoc co de lai van (the cao)
+      if (xong && !r.kb) { const so = w.so?.[tro] || [0, 0, 0]; w.so = { ...w.so, [tro]: [so[0] + tong, so[1] + thu + hu, so[2] + 1] }; } // may chu da cong y nhu vay; van thu bi ep (kb) khong vao bang nay
+      if (r.kb) w.devBu = (w.devBu || 0) + (n?.bu ?? net);
+      else if (xong) {
+        w.played++; w.log = [[tro, thu + hu - tong], ...w.log].slice(0, 20);
         skTien(w.prog, activePromos(), tro);
       }
-      if (!dirty) sent = JSON.stringify(w); // ban luu da khop voi may chu, khoi gui lai
+      if (!dirty) { sent = chup(); daLuu = w.played; } // ban luu da khop voi may chu, khoi gui lai
       save();
+      if (hu) setTimeout(() => TILE.anHu(hu, tong)); // sau khi tro bat dau dien ket qua
       return r;
     }),
   };
@@ -181,7 +196,7 @@
       for (const cho of [0, 700, 1500]) { if (cho) await new Promise(ok => setTimeout(ok, cho)); r = await api('POST', 'doithuong', goi); if (r.status && r.status < 500) break; }
       busy = '';
       if (!r.ok) { if (!refused(r) && !r.status) { ver = -1; queue(sync); } return r; }
-      ver = r.ver; w = { ...blank(), ...r.w }; sent = JSON.stringify(w); save(); lobby();
+      ver = r.ver; w = { ...blank(), ...r.w }; sent = chup(); save(); lobby();
       return r;
     }),
   };
@@ -195,11 +210,30 @@
       busy = 'claim';
       const r = await api('POST', path, { uid: cur.id, ver, ...body });
       busy = '';
-      if (r.ok) { ver = r.ver; w.chip += r.chip; sent = JSON.stringify(w); save(); return r; }
+      if (r.ok) { ver = r.ver; w.chip += r.chip; sent = chup(); save(); return r; }
       // Khong tu gui lai: co the lenh truoc da xong ma mat cau tra loi
-      if (r.status === 409 && r.w) { ver = r.ver; w = { ...blank(), ...r.w }; sent = JSON.stringify(w); save(); return { ok: false, error: 'Ví vừa thay đổi ở nơi khác, đã nạp số mới. Xem lại rồi bấm lần nữa nếu cần.' }; }
+      if (r.status === 409 && r.w) { ver = r.ver; w = { ...blank(), ...r.w }; sent = chup(); save(); return { ok: false, error: 'Ví vừa thay đổi ở nơi khác, đã nạp số mới. Xem lại rồi bấm lần nữa nếu cần.' }; }
       refused(r); return r;
     }),
+  };
+  // Vi khoa: vong quay, doi diem do may chu lam; r.vi la so moi cua cac muc da doi. Tra ve undefined khi khong khoa (LIVE, khach) de sanh tu lam nhu cu
+  const doiVi = path => cur && khoa ? queue(async () => {
+    await flush();
+    if (!cur) return { error: 'Hãy đăng nhập lại' };
+    if (dirty) return { error: 'Không nối được máy chủ' };
+    busy = 'claim';
+    const r = await api('POST', path, { uid: cur.id, ver });
+    busy = '';
+    if (r.ok) { ver = r.ver; Object.assign(w, r.vi); save(); lobby(); }
+    else if (!refused(r)) { if (!r.status) { ver = -1; queue(sync); } toast(r.error); }
+    return r;
+  }) : undefined;
+  window.quayMayChu = () => doiVi('quay')?.then(r => r.ok ? r.i : -1);
+  const shop0 = views.shop;
+  views.shop = () => {
+    shop0();
+    const b = $('act'), cu = b.onclick;
+    b.onclick = () => { const may = doiVi('doidiem'); if (!may) return cu(); b.disabled = true; may.then(r => { if (r.ok) beep(660); if (b.isConnected && $('dlg').open) views.shop(); }); };
   };
   const run = async (btn, path, body, then) => {
     if (btn.disabled) return;
@@ -230,7 +264,7 @@
       <label>Tên<input name="name" required minlength="3" maxlength="20" autocomplete="username" autocapitalize="none" spellcheck="false" value="${esc(name)}"></label>
       <label>Mật khẩu<input name="pass" type="password" required minlength="8" maxlength="128" autocomplete="${reg ? 'new-password' : 'current-password'}"></label>
       ${reg ? '<div class="cap" hidden><img alt="Mã gồm 5 chữ số" width="210" height="72"><button type="button" class="go alt">Đổi hình</button><label>Mã trong hình<input name="ma" inputmode="numeric" maxlength="5" autocomplete="off"></label></div>' : ''}
-      ${reg ? '<p class="rule">Tên từ 3 ký tự, mật khẩu từ 8 ký tự. Hãy nhớ mật khẩu: chưa có cách lấy lại.</p><label class="ck"><input name="carry" type="checkbox" checked>Chuyển tiến độ khách sang tài khoản này</label>' : '<p class="rule">Tiến độ khách vẫn giữ trên máy này, đăng xuất là thấy lại.</p>'}
+      ${reg ? '<p class="rule">Tên từ 3 ký tự, mật khẩu từ 8 ký tự. Hãy nhớ mật khẩu: chưa có cách lấy lại.</p>' + (khoa ? '<p class="rule">Chip chơi kiểu khách ở lại máy này, không chuyển sang tài khoản. Tài khoản mới có quà chào riêng.</p>' : '<label class="ck"><input name="carry" type="checkbox" checked>Chuyển tiến độ khách sang tài khoản này</label>') : '<p class="rule">Tiến độ khách vẫn giữ trên máy này, đăng xuất là thấy lại.</p>'}
       <div class="acts"><button class="go">${reg ? 'Tạo tài khoản' : 'Đăng nhập'}</button><button type="button" class="go alt">${reg ? 'Đã có tài khoản' : 'Đăng ký mới'}</button></div></form>`;
     const f = $('body').querySelector('form'), [ok, other] = f.querySelectorAll('.acts button'), cap = f.querySelector('.cap');
     let capId;
@@ -246,9 +280,9 @@
       e.preventDefault();
       if (ok.disabled) return;
       ok.disabled = true;
-      const { name: n, pass, carry } = f.elements, moved = reg && carry.checked;
+      const { name: n, pass, carry } = f.elements, moved = reg && !!carry?.checked;
       await queue(async () => {
-        const r = await api('POST', reg ? 'register' : 'login', { name: n.value, pass: pass.value, ...(capId ? { captcha: capId, ma: f.elements.ma.value } : {}), ...(moved ? { w } : {}) });
+        const r = await api('POST', reg ? 'register' : 'login', { name: n.value, pass: pass.value, ...(capId ? { captcha: capId, ma: f.elements.ma.value } : {}), ...(f.elements.ma_gt?.value ? { gt: f.elements.ma_gt.value } : {}), ...(moved ? { w } : {}) });
         if (!r.ok) { if (f.isConnected) form(reg, r.error, n.value); return; }
         adopt(r);
         // Tien do da chuyen di thi khach bat dau lai, de nguoi sau tren may nay khong mang theo lan nua
@@ -286,6 +320,28 @@
       if (x.ok) hien(x); else { f.querySelector('.rule').textContent = x.error; b.disabled = false; }
     };
   }
+  // Doi mat khau (may khac bi dang xuat) va xoa tai khoan
+  function baoVe(d) {
+    const x = document.createElement('details'); x.className = 'tkf';
+    x.innerHTML = `<summary>Mật khẩu và tài khoản</summary>
+      <form data-d="matkhau"><label>Mật khẩu hiện tại<input name="cu" type="password" required maxlength="128" autocomplete="current-password"></label><label>Mật khẩu mới<input name="moi" type="password" required minlength="8" maxlength="128" autocomplete="new-password"></label><p class="rule" role="status">Đổi xong, các máy khác sẽ bị đăng xuất.</p><button class="go">Đổi mật khẩu</button></form>
+      <form data-d="xoataikhoan"><label>Gõ mật khẩu để xóa tài khoản<input name="pass" type="password" required maxlength="128" autocomplete="current-password"></label><p class="rule" role="status">Xóa là mất hết chip, điểm và tiến độ, không lấy lại được.</p><button class="go alt">Xóa tài khoản</button></form>`;
+    d.append(x);
+    x.addEventListener('submit', async e => {
+      e.preventDefault();
+      const f = e.target, xoa = f.dataset.d === 'xoataikhoan', b = f.querySelector('button'), p = f.querySelector('.rule');
+      if (b.disabled || !cur || (xoa && !confirm('Xóa hẳn tài khoản này? Không lấy lại được.'))) return;
+      b.disabled = true;
+      await queue(async () => {
+        await flush(); if (!cur) return;
+        const r = await api('POST', f.dataset.d, { uid: cur.id, ...Object.fromEntries(new FormData(f)) });
+        if (!r.ok) { if (r.status !== 401 && r.status !== 409) p.textContent = r.error; else if (!refused(r)) toast(r.error); return; }
+        f.reset();
+        if (xoa) { dirty = false; toGuest(); bc?.postMessage(null); toast('Đã xóa tài khoản.'); } else p.textContent = 'Đã đổi mật khẩu.';
+      });
+      b.disabled = false;
+    });
+  }
   const prevMenu = window.onMenu;
   window.onMenu = () => {
     prevMenu?.();
@@ -295,7 +351,7 @@
       : '<b>Tài khoản</b><p>Bạn đang chơi kiểu khách. Có tài khoản thì chơi tiếp được trên máy khác và nhập được mã quà.</p><div class="acts"><button class="go">Đăng nhập</button><button class="go alt">Đăng ký</button></div>';
     $('body').append(d);
     const [a, b] = d.querySelectorAll('button');
-    if (cur) { a.onclick = () => logout(a); soDt(d); } else { a.onclick = () => form(false); b.onclick = () => form(true); }
+    if (cur) { a.onclick = () => logout(a); baoVe(d); soDt(d); } else { a.onclick = () => form(false); b.onclick = () => form(true); }
   };
   document.addEventListener('DOMContentLoaded', () => queue(sync));
 })();

@@ -3,28 +3,473 @@
 //   ma: ma van do trinh duyet dat, giu nguyen khi gui lai. Da co ma do thi tra lai ket qua cu, khong tinh lan nua.
 // CHUA DU de chan sua chip: PUT /api/save van nhan nguyen vi vi cac tro khac con tinh o trinh duyet. Chuyen het roi moi khoa duong do.
 const crypto = require('node:crypto');
+const { nap } = require('./maychoi.js');
 const { hopCuoc } = require('./soi.js'), GIU = 30 * 864e5;
 
 // He so theo muc quan tri dat (CFG.tile), cung cong thuc voi g/tile.js; khong dat thi x2
 const heTaiXiu = p => p === undefined ? 2 : Math.round(p / 100 / (105 / 216) * 100) / 100;
 // Chip le lam tron len voi co hoi dung bang phan le, nhu tron() o games.js
-const tron = x => { const n = Math.round(x); return Math.abs(x - n) < 1e-6 ? n : Math.floor(x) + (crypto.randomInt(2 ** 32) / 2 ** 32 < x - Math.floor(x)); };
-// Moi tro: kiem(cuoc) tra ve tong dat, 0 la khong hop le; rut(r): r(n) la so deu trong [0, n); tra(cuoc, kq, tile): tong nhan lai
+let nguon = n => crypto.randomInt(n); // voiNguon() doi tam sang so cua van (cam ket bam, DEV)
+const tron = x => { const n = Math.round(x); return Math.abs(x - n) < 1e-6 ? n : Math.floor(x) + (nguon(2 ** 32) / 2 ** 32 < x - Math.floor(x)); };
+// Dung lai dung luat va bang tra cua ban choi o trinh duyet: nap ca bo tro nhu sanh (maychoi.js), nhu live.js
+const L = nap();
+const { BC, XD, SB, bnShoe, bnBacPlay, bnBacBack, bnLhWin, bnLhBack, sbBack } = L('({ BC, XD, SB, bnShoe, bnBacPlay, bnBacBack, bnLhWin, bnLhBack, sbBack })');
+const { BN_WHEEL, BN_OUT, PK, pkRank, RV_BAG, RV_LINES, rvLine, TB, knMul } = L('({ BN_WHEEL, BN_OUT, PK, pkRank, RV_BAG, RV_LINES, rvLine, TB, knMul })');
+// Bo 416 la cua Baccarat, Rong Ho giu thu tu tu van truoc: xep lai nhu moi de ket qua chi phu thuoc so cua van
+const SHOE_MOI = L('BN_SHOE.slice()');
+const xepLaiShoe = () => L('BN_SHOE').splice(0, SHOE_MOI.length, ...SHOE_MOI);
+// Chay fn() voi so lay tu r. caHop: ca phan lam tron chip trong hop luat (tron cua games.js) cung lay tu r; ban bai thi khong, vi may nghi nuoc bang so rieng
+function voiNguon(r, fn, caHop) {
+  const cu = nguon, hop = caHop && L('window'), cr = hop && hop.crypto;
+  nguon = r;
+  xepLaiShoe();
+  if (hop) hop.crypto = { getRandomValues: a => { for (let i = 0; i < a.length; i++) a[i] = r(2 ** 32); return a; } };
+  try { return fn(); } finally { nguon = cu; if (hop) hop.crypto = cr; }
+}
+// Quan tri doi muc tra thi tinh bang chinh g/tile.js roi tra bang ve mac dinh ngay
+function theoTile(id, tile, tinh) {
+  if (tile === undefined) return tinh();
+  const i = JSON.stringify(id);
+  L(`TILE.ap(${JSON.stringify({ [id]: tile })}, ${i})`);
+  try { return tinh(); } finally { L(`TILE.ap({}, ${i})`); }
+}
+// No hu: rut rieng sau ket qua, khong nhin nguoi choi, cung dieu kien voi g/tile.js (muc sai hay vuot khoang thi khong rut)
+function mucHu(tro, cfg, tile) {
+  const h = cfg.tile?.[`hu:${tro}`];
+  if (!h) return null;
+  const i = JSON.stringify(tro);
+  L(`TILE.ap(${JSON.stringify({ ...(tile !== undefined && { [tro]: tile }), [`hu:${tro}`]: h })}, ${i})`);
+  try { const x = L(`TILE.hu[${i}]`); return x ? { n: x.n, x: x.x } : null; } finally { L(`TILE.ap({}, ${i})`); }
+}
+// Trinh duyet gui muc hu dang hien cho nguoi choi: khac voi muc dang ap thi khong nhan cuoc
+const khacHu = (c, h) => 'hu' in c && (c.hu?.n !== h?.n || c.hu?.x !== h?.x);
+// Tro dat nhieu cua: cuoc.cua = { cua: chip }. Moi cua la tong cac lan bam (moi lan 10..10 trieu, games.js) nen chi chan duoi, nhu ban choi. Tra ve tong dat
+function tongCua(c, ds) {
+  const o = c.cua;
+  if (o === null || typeof o !== 'object' || Array.isArray(o)) return 0;
+  let s = 0;
+  for (const [k, v] of Object.entries(o)) { if (!ds.has(k) || !Number.isSafeInteger(v) || v < 10) return 0; s += v; }
+  return s;
+}
+const nhieuCua = (id, ds, rut, tra) => { const tap = new Set(ds); return { kiem: c => tongCua(c, tap), rut, tra: (c, kq, tile) => theoTile(id, tile, () => tra(c.cua, kq)) }; };
+const tong = a => a.reduce((s, x) => s + x, 0);
+// Tro mot muc dat: cuoc.muc; dung(cuoc) kiem phan lua chon con lai
+const motMuc = (id, rut, tra, dung = () => true) => ({ kiem: c => hopCuoc(c.muc) && dung(c) ? c.muc : 0, rut, tra: (c, kq, tile) => theoTile(id, tile, () => tra(c, kq)) });
+// Keno: 1 den 10 so khac nhau trong 1..40
+const soKeno = c => Array.isArray(c.so) && c.so.length >= 1 && c.so.length <= 10 && new Set(c.so).size === c.so.length && c.so.every(n => Number.isInteger(n) && n >= 1 && n <= 40);
+// Tro quay hinh: ca van (chuoi no, luot mien phi) rut mot lan bang chinh ham round cua ban choi, duoi muc tra dang dat
+const quayHinh = (id, ten) => motMuc(id, (r, bai, c, tile) => theoTile(id, tile, () => L(ten).round(c.muc, r)), (c, kq) => kq.total);
+// Xao 52 la nhu deck() o games.js
+function xaoBai(r) {
+  const d = [];
+  for (let v = 2; v < 15; v++) for (let s = 0; s < 4; s++) d.push([v, s]);
+  for (let i = 51; i; i--) { const j = r(i + 1); [d[i], d[j]] = [d[j], d[i]]; }
+  return d;
+}
+const BC_CON = Object.keys(BC);
+// Moi tro: kiem(cuoc) tra ve tong dat, 0 la khong hop le; rut(r, bai, cuoc, tile): r(n) la so deu trong [0, n), bai la bo bai sap san cua DEV; tra(cuoc, kq, tile): tong nhan lai
 const LUAT = {
   taixiu: {
     kiem: c => (c.cua === 'tai' || c.cua === 'xiu') && hopCuoc(c.muc) ? c.muc : 0,
     rut: r => [r(6) + 1, r(6) + 1, r(6) + 1],
     tra: (c, d, tile) => { const s = d[0] + d[1] + d[2], ba = d[0] === d[1] && d[1] === d[2]; return !ba && (s >= 11) === (c.cua === 'tai') ? tron(c.muc * heTaiXiu(tile)) : 0; },
   },
+  baucua: nhieuCua('baucua', BC_CON, r => [1, 2, 3].map(() => BC_CON[r(6)]),
+    (b, kq) => Object.entries(b).reduce((s, [k, v]) => { const n = kq.filter(x => x === k).length; return s + (n ? tron(v * (L('window.tile')('baucua')?.[n] ?? n + 1)) : 0); }, 0)),
+  xocdia: nhieuCua('xocdia', Object.keys(XD), r => [1, 2, 3, 4].map(() => r(2)),
+    (b, kq) => Object.entries(b).reduce((s, [k, v]) => s + (XD[k][2](tong(kq)) ? tron(v * XD[k][1]) : 0), 0)),
+  longho: nhieuCua('longho', ['d', 't', 'h'], (r, bai) => { const [d, t] = bai ?? bnShoe(2, r); return { d, t, win: bnLhWin(d, t) }; }, (b, kq) => bnLhBack(b, kq.win)),
+  baccarat: nhieuCua('baccarat', ['p', 'b', 't'], (r, bai) => { const l = bai ?? bnShoe(6, r); let i = 0; return bnBacPlay(() => l[i++]); }, (b, kq) => bnBacBack(b, kq.win)),
+  sicbo: nhieuCua('sicbo', Object.keys(SB), r => [r(6) + 1, r(6) + 1, r(6) + 1], (b, kq) => sbBack(b, kq)),
+  // r(37) la vi tri o tren banh xe, khong phai so (kich ban DEV cung tinh theo vi tri)
+  roulette: nhieuCua('roulette', [...Array.from({ length: 37 }, (_, i) => 'n' + i), ...Object.keys(BN_OUT)], r => ({ n: BN_WHEEL[r(37)] }), (b, kq) => L('TILE.ban')('roulette', b, kq)),
+  keno: motMuc('keno', r => { const a = Array.from({ length: 40 }, (_, i) => i + 1); for (let i = 0; i < 10; i++) { const j = i + r(40 - i); [a[i], a[j]] = [a[j], a[i]]; } return a.slice(0, 10); },
+    (c, kq) => tron(c.muc * knMul(c.so.length, kq.filter(n => c.so.includes(n)).length)), soKeno),
+  poker: motMuc('poker', (r, bai) => (bai ?? xaoBai(r)).slice(0, 5), (c, kq) => { const k = pkRank(kq); return k < 0 ? 0 : tron(c.muc * PK[k][1]); }),
+  loto: motMuc('loto', r => ({ bi: L('loRut')(r) }), (c, kq) => tron(c.muc * L('loXet')(c.to, kq.bi).he), c => L('loHopTo')(c.to)),
+  thabi: motMuc('thabi', r => { const p = [0]; for (let i = 0; i < 8; i++) p.push(p[i] + r(2)); return p; },
+    (c, kq) => tron(c.muc * TB[c.lv][1][kq[8]]), c => typeof c.lv === 'string' && Object.hasOwn(TB, c.lv)),
+  ...Object.fromEntries(['denlong', 'trungthu'].map(id => [id, quayHinh(id, `SL_GAME.${id}`)])),
+  ...Object.fromEntries(['caoboi', 'movang', 'rongbien', 'xuongkeo'].map(id => [id, quayHinh(id, `QY.${id}`)])),
+  ruong: motMuc('ruong', r => Array.from({ length: 9 }, () => RV_BAG[r(RV_BAG.length)]),
+    (c, kq) => tron(tong(RV_LINES.map(l => rvLine(l.map(i => kq[i])))) * c.muc / 5)),
+  // Lo 5: tro mot buoc
+  baicao: motMuc('baicao', (r, bai) => { const d = bai ? [...bai] : xaoBai(r), me = [], cai = []; for (let i = 0; i < 3; i++) { me.push(d.pop()); cai.push(d.pop()); } return { me, cai }; },
+    (c, kq) => { const he = L('bcXet')(kq.me, kq.cai).he; return he === 1 ? c.muc : tron(c.muc * he); }),
+  vongquay: motMuc('vongquay', r => ({ i: r(L('VQ_HE').length) }), (c, kq) => tron(c.muc * L('VQ_HE')[kq.i])),
+  ...Object.fromEntries([['thantai', 'tnVan'], ['khongoc', 'ncVan']].map(([id, van]) => [id, motMuc(id, (r, bai, c, tile) => theoTile(id, tile, () => L(van)(c.muc, r)), (c, kq) => kq.total)])),
+  vuontrai: quayHinh('vuontrai', 'VT'),
+  // The cao: may chu ghi luon tam the (song) de lan luu sau cua trinh duyet khong khac gi
+  caothe: {
+    ...motMuc('caothe', (r, bai, c, tile) => theoTile('caothe', tile, () => { const k = L('ctHang')(r); return { o: L('ctXep')(k, r), he: k < 0 ? 0 : L('CT_HE')[k] }; }), (c, kq) => tron(c.muc * kq.he)),
+    song: (c, kq, tra) => ({ bet: c.muc, o: kq.o, he: kq.he, back: tra, done: true, mo: false }),
+  },
 };
 
-// sap(tro, pid): kich ban thu cua DEV, tra ve { q: [so], kb, id } hoac null; xong(sap, dat, tra) goi khi van chot
-function taoChoi({ store, skTien, Err, player, mine, putW, countPlays, publicCfg, sap = () => null, xong = () => {}, chot = () => {}, rnd = n => crypto.randomInt(n) }) {
+// ===== Tro nhieu buoc: may chu giu van do trong bang choi_do, trinh duyet chi nhan phan nguoi choi duoc thay (xem) =====
+const { score, ctMul, hnDau, hnMul, TV, TV_MAX, tvMul, KB_TRAPS, kbMul } = L('({ score, ctMul, hnDau, hnMul, TV, TV_MAX, tvMul, KB_TRAPS, kbMul })');
+const { pkRank: bacBai, PD_HE, pdRut, LT, LT_TANG, ltRut, ltMul } = L('({ pkRank, PD_HE, pdRut, LT, LT_TANG, ltRut, ltMul })');
+const ltTra = g => tron(g.bet * ltMul(g.lv, g.n));
+const mucHop = c => hopCuoc(c.muc) ? c.muc : 0, tai = c => c.cua === 'tai' || c.cua === 'xiu';
+const bocLa = r => [r(13) + 2, r(4)];
+// mo.dat(c): chip phai dat, 0 la cuoc sai; mo.lam(c, r, bai) tra ve van moi. xong(g): van vua mo da ngã ngu (tra ve chip nhan)
+// viec[ten](g, c, r): null la khong hop le, undefined la van con, so la van xong voi chip nhan. them: viec nay dat them chip
+// Moi phep tinh he so chay duoi muc tra ghi luc mo van (g.tile), nhu g/tile.js
+function xdXong(g) {
+  const nat = h => h.length === 2 && score(h) === 21, me = score(g.me);
+  if (me <= 21 && !nat(g.me)) while (score(g.b) < 17) g.b.push(g.d.pop());
+  const b = score(g.b);
+  return me > 21 ? 0 : nat(g.me) ? (nat(g.b) ? g.bet : Math.floor(g.bet * 2.5)) : nat(g.b) ? 0 : b > 21 || me > b ? g.bet * 2 : me === b ? g.bet : 0;
+}
+function doanCaoThap(g, cao, r) {
+  const n = cao ? 14 - g.c[0] : g.c[0] - 2;
+  if (!n) return null;
+  const m = ctMul(n), c = bocLa(r), dung = cao ? c[0] > g.c[0] : c[0] < g.c[0];
+  g.c = c;
+  if (!dung) return 0;
+  g.pot *= m; g.n++;
+}
+function moHaiNhip(g, r) {
+  g.d.push(r(6) + 1, r(6) + 1);
+  const t = tong(g.d) >= 11;
+  return tong(g.bets.map(b => b.tai === t ? Math.floor(b.n * b.m + 1e-6) : 0));
+}
+const capBen = g => Math.floor(g.bet * tvMul(g.lv, g.n) + 1e-6), layKho = g => Math.floor(g.bet * kbMul(g.n, g.open.length) / 100);
+const NHIEU = {
+  xidach: {
+    mo: { dat: mucHop, lam: (c, r, bai) => { const d = bai ? [...bai] : xaoBai(r); return { bet: c.muc, d, me: [d.pop(), d.pop()], b: [d.pop(), d.pop()] }; } },
+    xong: g => score(g.me) === 21 ? xdXong(g) : undefined,
+    viec: { rut: g => { g.me.push(g.d.pop()); if (score(g.me) >= 21) return xdXong(g); }, dung: g => xdXong(g) },
+    // La up cua nha cai va bo bai khong roi may chu khi van chua xong
+    xem: g => ({ bet: g.bet, me: g.me, b: g.done ? g.b : [g.b[0], null] }),
+  },
+  caothap: {
+    mo: { dat: mucHop, lam: (c, r) => ({ bet: c.muc, pot: c.muc, n: 0, c: bocLa(r) }) },
+    viec: { cao: (g, c, r) => doanCaoThap(g, true, r), thap: (g, c, r) => doanCaoThap(g, false, r), lay: g => g.n ? Math.floor(g.pot) : null },
+    xem: g => ({ bet: g.bet, pot: g.pot, n: g.n, c: g.c }),
+  },
+  hainhip: {
+    mo: { dat: c => tai(c) ? mucHop(c) : 0, lam: (c, r) => { const m = hnDau(); return { d: [r(6) + 1], bets: [{ tai: c.cua === 'tai', n: c.muc, m }] }; } },
+    viec: {
+      them: (g, c, r) => { const t = c.cua === 'tai'; g.bets.push({ tai: t, n: c.muc, m: hnMul(g.d[0], t) }); return moHaiNhip(g, r); },
+      xem: (g, c, r) => moHaiNhip(g, r),
+    },
+    them: { them: c => tai(c) ? mucHop(c) : 0 },
+    tong: g => tong(g.bets.map(b => b.n)),
+    xem: g => ({ d: g.d, bets: g.bets }),
+  },
+  thuyen: {
+    mo: { dat: c => typeof c.lv === 'string' && Object.hasOwn(TV, c.lv) ? mucHop(c) : 0, lam: c => ({ bet: c.muc, lv: c.lv, n: 0 }) },
+    viec: {
+      song: (g, c, r) => { if (r(100) >= Math.round(TV[g.lv][1] * 100)) { g.sunk = true; return 0; } if (++g.n === TV_MAX) return capBen(g); },
+      ben: g => g.n ? capBen(g) : null,
+    },
+    xem: g => ({ bet: g.bet, lv: g.lv, n: g.n, ...(g.sunk && { sunk: true }) }),
+  },
+  khobau: {
+    mo: { dat: c => KB_TRAPS.includes(c.n) ? mucHop(c) : 0, lam: (c, r) => {
+      const all = Array.from({ length: 25 }, (_, i) => i);
+      for (let i = 0; i < c.n; i++) { const j = i + r(25 - i); [all[i], all[j]] = [all[j], all[i]]; }
+      return { bet: c.muc, n: c.n, traps: all.slice(0, c.n), open: [] };
+    } },
+    viec: {
+      lat: (g, c) => {
+        const i = c.i;
+        if (!Number.isInteger(i) || i < 0 || i > 24 || g.open.includes(i)) return null;
+        if (g.traps.includes(i)) { g.hit = i; return 0; }
+        g.open.push(i);
+        if (g.open.length === 25 - g.n) return layKho(g);
+      },
+      lay: g => g.open.length ? layKho(g) : null,
+    },
+    // Vi tri bay chi gui khi van da xong
+    xem: g => ({ bet: g.bet, n: g.n, open: g.open, traps: g.done ? g.traps : [], ...(g.hit >= 0 && { hit: g.hit }), ...(g.done && { back: g.back }) }),
+  },
+  // La thay chi rut luc Doi (nhu ban choi): trong van dang do khong co ket qua nao de doc truoc
+  pokerdoi: {
+    mo: { dat: mucHop, lam: (c, r, bai) => ({ bet: c.muc, c: (bai ? [...bai] : xaoBai(r)).slice(0, 5), giu: [0, 0, 0, 0, 0], he: [...PD_HE], done: false }) },
+    viec: { doi: (g, c, r) => {
+      if (!Array.isArray(c.giu) || c.giu.length !== 5 || !c.giu.every(x => x === 0 || x === 1)) return null;
+      g.giu = [...c.giu]; g.c = pdRut(g.c, g.giu, r);
+      const k = bacBai(g.c);
+      return k < 0 ? 0 : tron(g.bet * g.he[k]);
+    } },
+    xem: g => ({ bet: g.bet, c: g.c, giu: g.giu, he: g.he, done: !!g.done, ...(g.done && { back: g.back }) }),
+  },
+  // Bay cua mot tang chi rut luc chon o
+  leothap: {
+    mo: { dat: c => typeof c.lv === 'string' && Object.hasOwn(LT, c.lv) ? mucHop(c) : 0, lam: c => ({ bet: c.muc, lv: c.lv, n: 0, h: [] }) },
+    viec: {
+      chon: (g, c, r) => {
+        const o = c.o;
+        if (!Number.isInteger(o) || o < 0 || o >= LT[g.lv][1]) return null;
+        const b = ltRut(g.lv, o, r);
+        g.h.push({ c: o, b });
+        if (b.includes(o)) { g.fell = true; return 0; }
+        if (++g.n === LT_TANG) return ltTra(g);
+      },
+      lay: g => g.n ? ltTra(g) : null,
+    },
+    xem: g => ({ bet: g.bet, lv: g.lv, n: g.n, h: g.h, ...(g.fell && { fell: true }), ...(g.done && { back: g.back }) }),
+  },
+};
+// Dieu bay theo gio may chu: diem dut c rut luc tha, khong roi may chu khi dieu con bay
+const { dvPoint, dvMul, dvResolve, DV_N, DV_MIN, DV_MAX } = L('({ dvPoint, dvMul, dvResolve, DV_N, DV_MIN, DV_MAX })');
+const dvKetVan = (g, res) => { g.out = res.win ? res.m : 0; return res.win ? Math.floor(g.bet * res.m / 100) : 0; };
+NHIEU.dieu = {
+  mo: { dat: c => c.auto === 0 || (Number.isInteger(c.auto) && c.auto >= DV_MIN && c.auto <= DV_MAX) ? mucHop(c) : 0, lam: (c, r) => ({ bet: c.muc, auto: c.auto, c: dvPoint(r(DV_N) + 1), t0: Date.now() }) },
+  xong: g => g.c < DV_MIN ? dvKetVan(g, { win: false }) : undefined,
+  viec: {
+    xem: g => { const res = dvResolve(g, Date.now()); if (res) return dvKetVan(g, res); },
+    lay: g => {
+      const now = Date.now(); let res = dvResolve(g, now);
+      if (!res) { const m = dvMul(now - g.t0); if (m < DV_MIN) return null; res = { win: true, m }; }
+      return dvKetVan(g, res);
+    },
+  },
+  xem: g => ({ bet: g.bet, auto: g.auto, ms: Date.now() - g.t0, ...(g.done && { c: g.c, t0: g.t0, out: g.out, back: g.back }) }),
+};
+// Ban ca: trinh duyet gui tung loat vien DA TRUNG ca (vien truot khong gui, khong tru); may chu tru gia tung vien va rut bat hay khong.
+// Vi tri ca van o trinh duyet: khai trung con nao cung vay, vi moi loai deu co ti le tra rieng cua no va moi vien deu tra tien
+const CA_TRO = L('Object.keys(LU_VUNG)').map(String), CA_LOAT = 40; // so vien nhieu nhat mot loat
+const caMe = () => ({ done: false, bet: 0, back: 0, shots: 0, air: 0, airN: 0, got: {}, may: 1 }); // cung hinh voi luFresh (g/luoi.js); air luon 0: vien dang bay chua tru chip
+// Chay tinh() duoi dung cau hinh dang ap cua tro (muc tra, tung loai ca, hu, sanh, phao) roi tra hop ve mac dinh
+function theoCa(tro, cfg, tinh) {
+  const i = JSON.stringify(tro), muc = Object.fromEntries(Object.entries(cfg.tile || {}).filter(([k]) => k === tro || k.split(':')[1] === tro));
+  L(`CFG.sanh = ${JSON.stringify(cfg.sanh || {})}; CFG.phao = ${JSON.stringify(cfg.phao || {})}; luVg = ${i}; TILE.ap(${JSON.stringify(muc)}, ${i})`);
+  try { return tinh(); } finally { L(`TILE.ap({}, ${i}); luVg = 'luoi'; CFG.sanh = {}; CFG.phao = {}`); }
+}
+// Bai doi khang: may chu chia, giu bai ba may va noc, danh luon cac nuoc cua may sau moi nuoc cua nguoi choi.
+// g.di: [[nuoc, ban nguoi choi thay sau nuoc do], ...] gui kem cau tra loi de trinh duyet dien lai, khong luu. nho(g): ghe di truoc van sau
+const { tlNew, tlDanh, tlMayDi, tlCode, tlPrize, DL_TOIDA, dlTra } = L('({ tlNew, tlDanh, tlMayDi, tlCode, tlPrize, DL_TOIDA, dlTra })');
+const { pmDeal, pmTake, pmDiscard, pmBotStep, pmKey, pmPrize } = L('({ pmDeal, pmTake, pmDiscard, pmBotStep, pmKey, pmPrize })');
+const up = l => l.map(() => null), cheTay = g => g.hands.map((h, p) => p && !g.done ? up(h) : h); // bai cua may chi con so la khi van chua xong
+// nguoi(g): ban DEV co quan tri ngoi ghe may thi tra ve nuoc quan tri chon { viec, la }, hoac 'cho' de dung van lai doi (dev/ban-may-chu.js); null thi may tu di
+function doiKhang({ mo, viec, may, thay, tra, xem, nho }) {
+  const ghi = (g, nuoc) => { if (!nuoc) throw new Error('Máy đi nước sai'); (g.di ||= []).push([nuoc, JSON.parse(JSON.stringify(xem(g)))]); };
+  const toi = (g, nguoi) => {
+    for (let i = 0; !g.done && g.turn; i++) {
+      if (i > 300) throw new Error('Ván không dừng');
+      const l = nguoi?.(g); if (l === 'cho') break;
+      ghi(g, (l && thay(g, l)) || may(g));
+    }
+    return g.done ? tra(g) : undefined;
+  };
+  return {
+    mo: { dat: mo.dat, lam: (c, r, bai, truoc, nguoi, cap) => { const g = mo.lam(c, bai ? [...bai] : xaoBai(r), truoc); if (cap) g.cap = cap; ghi(g, { deal: 1 }); toi(g, nguoi); return g; } },
+    xong: g => g.done ? tra(g) : undefined,
+    viec: {
+      ...Object.fromEntries(Object.entries(viec).map(([k, f]) => [k, (g, c, r, nguoi) => { const nuoc = g.turn ? null : f(g, c); if (!nuoc) return null; ghi(g, nuoc); return toi(g, nguoi); }])),
+      may: (g, c, r, nguoi) => { if (!g.turn) return null; const back = toi(g, nguoi); return g.di ? back : null; }, // van dang dung cho ghe quan tri: di tiep
+    },
+    thay, xem, nho,
+  };
+}
+// Cach danh cua ba ghe may, goi khi toi luot may: nhan ca van, tu danh mot nuoc cho ghe g.turn roi tra ve nuoc do. Doi cach nghi cua may thi doi o day
+const MAY_BAI = { tienlen: g => tlDanh(g, g.turn, tlMayDi(g, g.turn)), demla: g => tlDanh(g, g.turn, tlMayDi(g, g.turn)), phom: pmBotStep };
+const tienLen = (id, dat, lam, tra) => doiKhang({
+  mo: { dat, lam: (c, bai, truoc) => lam(c, bai.map(tlCode), truoc ?? null) }, tra, nho: g => g.win,
+  may: g => MAY_BAI[id](g), thay: (g, l) => tlDanh(g, g.turn, l.viec === 'bo' ? null : l.la.map(tlCode)),
+  viec: { danh: (g, c) => Array.isArray(c.la) && c.la.length <= 13 && c.la.every(Number.isInteger) ? tlDanh(g, 0, [...c.la]) : null, bo: g => tlDanh(g, 0, null) },
+  xem: g => ({ bet: g.bet, ...(g.gia && { gia: g.gia }), hands: cheTay(g), turn: g.turn, must: g.must, table: g.table, by: g.by, prev: g.prev, passed: g.passed, say: g.say, done: g.done, ...(g.done && { win: g.win, white: g.white }) }),
+});
+NHIEU.tienlen = tienLen('tienlen', mucHop, (c, bai, truoc) => tlNew(c.muc, truoc, bai), g => g.win === 0 ? tlPrize(g.bet) : 0);
+// Dem La: muc la gia mot la, giu truoc 26 la la so thua nhieu nhat nen vi khong bao gio am; bo ngang thi chip giu truoc van nam trong van do
+NHIEU.demla = tienLen('demla', c => mucHop(c) && DL_TOIDA * c.muc <= 1e7 ? DL_TOIDA * c.muc : 0, (c, bai, truoc) => Object.assign(tlNew(DL_TOIDA * c.muc, truoc, bai), { gia: c.muc }), dlTra);
+// Mot nuoc Phom cua ghe g.turn. got chi gui cho chinh nguoi choi (ghe 0), la may boc thi khong lo
+function phomDi(g, viec, la) {
+  const p = g.turn, c = viec === 'boc' ? g.stock.at(-1) : viec === 'an' ? g.last?.c : null;
+  if (viec === 'danh') { const i = g.hands[p].findIndex(x => pmKey(x) === la), x = g.hands[p][i]; return i >= 0 && pmDiscard(g, i) && { p, type: 'out', c: x, lay: g.turns[p] === 4 }; }
+  return pmTake(g, viec === 'an') && (p ? { p, type: viec === 'an' ? 'eat' : 'draw', c: viec === 'an' ? c : null } : { p, type: viec === 'an' ? 'eat' : 'draw', got: pmKey(c) });
+}
+NHIEU.phom = doiKhang({
+  mo: { dat: mucHop, lam: (c, bai, truoc) => pmDeal(c.muc, truoc ?? 0, bai) }, may: g => MAY_BAI.phom(g), thay: (g, l) => phomDi(g, l.viec, l.la && pmKey(l.la[0])), tra: g => g.winner === 0 ? pmPrize(g.bet) : 0, nho: g => g.winner,
+  viec: { boc: g => phomDi(g, 'boc'), an: g => phomDi(g, 'an'), danh: (g, c) => phomDi(g, 'danh', c.la) },
+  xem: g => ({ bet: g.bet, first: g.first, turn: g.turn, phase: g.phase, stock: up(g.stock), hands: cheTay(g), eaten: g.eaten, discards: g.discards, melds: g.melds, sent: g.sent, order: g.order, turns: g.turns, last: g.last, done: g.done, ...(g.done && { winner: g.winner, ...(g.u !== undefined && { u: g.u }) }) }),
+});
+const tongDat = (luat, g) => luat.tong ? luat.tong(g) : g.bet;
+const xemVan = (luat, g) => ({ ...luat.xem(g), van: g.van, buoc: g.buoc, may: 1, ...(g.done && { done: true, ...(g.sap?.kb === 'epbai' && { ep: 1 }) }), ...(g.tile !== undefined && { tile: g.tile }) });
+
+// epSo(pid, so): lai lo cua van bi ep ket qua (kich ban, ep bai), ghi vao so rieng; van do khong vao w.so nen khong vao bao cao ti le tra
+// tay: cong cu ban bai cua DEV (dev/ban-may-chu.js): buoc(pid, tro, g, viec, cuoc) xep la sap ra truoc mot buoc, may(pid, tro, g) nuoc cua ghe quan tri, sau(pid, tro, kq, ep) bai vua ra
+// sap(tro, pid, cuoc, truoc): kich ban thu cua DEV, tra ve { q: [so hoac ham n => so], bai, kb, id } hoac null; xong(sap, dat, tra) goi khi van chot
+function taoChoi({ store, skTien, Err, player, mine, putW, countPlays, publicCfg, sap = () => null, xong: xong_ = () => {}, chot = () => {}, onHu = () => {}, epSo = () => {}, tay = null, lim = null, cb = null, chan = () => {}, rnd = n => crypto.randomInt(n) }) { // cb: dev/congbang.js; chan(pid, them, van): dev.js chan dat cuoc (gioi han, ngung khi lech so)
   const { db, q } = store, loi = (st, m, them) => { throw new Err(st, m, them); };
   db.exec(`CREATE TABLE IF NOT EXISTS choi_van(pid INTEGER NOT NULL, ma TEXT NOT NULL, tro TEXT NOT NULL, luc INTEGER NOT NULL, cuoc TEXT NOT NULL, dat INTEGER NOT NULL, tra INTEGER NOT NULL, chip INTEGER NOT NULL, ver INTEGER NOT NULL, kq TEXT NOT NULL, kb TEXT, PRIMARY KEY(pid, ma)) WITHOUT ROWID;
-    CREATE INDEX IF NOT EXISTS choi_van_luc ON choi_van(luc);`);
+    CREATE INDEX IF NOT EXISTS choi_van_luc ON choi_van(luc);
+    CREATE TABLE IF NOT EXISTS choi_do(pid INTEGER NOT NULL, tro TEXT NOT NULL, tao INTEGER NOT NULL, g TEXT NOT NULL, PRIMARY KEY(pid, tro)) WITHOUT ROWID;`); // tao: ngay tao tai khoan, de pid dung lai khong thua van cua nguoi truoc
+  // cb: cam ket va hat da lo (JSON); van: ma van (van nhieu buoc va me ca gom nhieu dong) cho bien lai
+  for (const cot of ['cb', 'van']) if (!q('PRAGMA table_info(choi_van)').all().some(x => x.name === cot)) db.exec(`ALTER TABLE choi_van ADD COLUMN ${cot} TEXT`);
+  // hu: phan thuong no hu nam trong cot tra
+  if (!q('PRAGMA table_info(choi_van)').all().some(x => x.name === 'hu')) db.exec('ALTER TABLE choi_van ADD COLUMN hu INTEGER NOT NULL DEFAULT 0');
+  // Dieu thu o x1.00 khong chiu rui ro nen khong rut. Van sap san cua DEV khong rut
+  const rutHu = (tro, h, dat, tra, r = rnd) => h && dat > 0 && !(tro === 'dieu' && tra === dat) && r(h.n) === 0 ? dat * h.x : 0;
   q('DELETE FROM choi_van WHERE luc < ?').run(Date.now() - GIU);
-  const ra = (v, lap) => ({ tro: v.tro, kq: JSON.parse(v.kq), dat: v.dat, tra: v.tra, chip: v.chip, ver: v.ver, kb: v.kb, lap });
+  const ra = (v, lap) => ({ tro: v.tro, kq: JSON.parse(v.kq), dat: v.dat, tra: v.tra - v.hu, ...(v.hu && { hu: v.hu }), chip: v.chip, ver: v.ver, kb: v.kb, ...(v.cb && { cb: JSON.parse(v.cb) }), lap }); // tra: tien cua tro, hu: tach rieng
+
+  const bocSo = (hang, goc = rnd) => n => { let v = hang.shift(); if (typeof v === 'function') v = v(n); return Number.isInteger(v) && v >= 0 && v < n ? v : goc(n); };
+  const soCua = st => st ? n => cb.so(st, n) : rnd;
+  let soGhi = 0; // ban ca ghi nhieu dong: don dong qua han ca trong luc chay
+  const ghiVan = (p, ma, tro, cuoc, dat, tra, w, kq, kb, hu = 0, { cbv = null, van = null } = {}) => {
+    if (++soGhi % 1000 === 0) q('DELETE FROM choi_van WHERE luc < ?').run(Date.now() - GIU);
+    store.lyDo?.(p.id, 'chip', tra + hu - dat, (kb ? 'epbai:' : 'van:') + tro, ma);
+    const v = { tro, kq: JSON.stringify(kq), dat, tra: tra + hu, hu, chip: w.chip, ver: putW(p, w), kb, cb: cbv && JSON.stringify(cbv) };
+    q('INSERT INTO choi_van(pid, ma, tro, luc, cuoc, dat, tra, chip, ver, kq, kb, hu, cb, van) VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)').run(p.id, ma, tro, Date.now(), JSON.stringify(cuoc), dat, v.tra, v.chip, v.ver, v.kq, v.kb, hu, v.cb, van);
+    if (hu) onHu(p.name, tro, hu); // sau khi ghi van: loi truoc do thi giao dich huy va khong phat tin
+    return ra(v, false);
+  };
+
+  // Mot buoc cua van nhieu buoc. Buoc gui lai cua van da khac (tab khac, mat mang) chi nhan lai man hinh hien tai, khong tinh
+  function nhieuBuoc(c, p, ma, tro, cuoc) {
+    const luat = NHIEU[tro], cfg = publicCfg(), viec = cuoc?.viec, w = mine(c), truoc = w.played, vi0 = JSON.parse(p.w);
+    const hang = q('SELECT g FROM choi_do WHERE pid = ? AND tro = ? AND tao = ?').get(p.id, tro, p.created);
+    let g = hang ? JSON.parse(hang.g) : null, them = 0, back, truoc1;
+    if (g && 'nho' in g) { truoc1 = g.nho; g = null; } // khong co van do, chi nho ai di truoc
+    const lai = () => { // khong tinh gi, chi dua man hinh ve dung van may chu dang giu
+      const live = g ? xemVan(luat, g) : null;
+      if (live) w.live = { ...w.live, [tro]: live }; else if (w.live[tro]?.may) delete w.live[tro];
+      return ghiVan(p, ma, tro, cuoc, 0, 0, w, { nhieu: 1, lai: 1, live, tong: 0 }, null);
+    };
+    if (viec === 'mo') {
+      if (g) return lai(); // truoc kiem tra tat tro: van do van phai lay lai duoc de choi not
+      if (cfg.off.includes(tro)) loi(403, 'Trò này đang tạm đóng.');
+      const cuTrinhDuyet = w.live[tro]; // van do cu do trinh duyet giu: ghi de la mat chip dang cuoc
+      if (cuTrinhDuyet && !cuTrinhDuyet.done && !cuTrinhDuyet.may) loi(400, 'Còn ván đang dở, chơi nốt đã.');
+      them = luat.mo.dat(cuoc);
+      if (!them) loi(400, 'Cửa hoặc mức đặt không hợp lệ.');
+    } else {
+      if (typeof viec !== 'string' || !Object.hasOwn(luat.viec, viec)) loi(400, 'Nước đi không hợp lệ.');
+      if (!g || cuoc.van !== g.van || cuoc.buoc !== g.buoc) return lai();
+      if (luat.them?.[viec]) { them = luat.them[viec](cuoc); if (!them) loi(400, 'Cửa hoặc mức đặt không hợp lệ.'); }
+    }
+    const tile = viec === 'mo' ? cfg.tile?.[tro] : g.tile;
+    const muc = viec === 'mo' ? mucHu(tro, cfg, tile) : g.hu;
+    if (viec === 'mo' && (('tile' in cuoc && cuoc.tile !== (tile ?? null)) || khacHu(cuoc, muc))) loi(400, 'Tỉ lệ trả vừa đổi. Đóng trò rồi mở lại để xem mức mới.');
+    if (w.chip < them) loi(400, 'Không đủ chip.', { thieu: true });
+    if (them > 0) chan(p.id, them, (g ? tongDat(luat, g) : 0) + them);
+    let s;
+    if (viec === 'mo') { const x = sap(tro, p.id, cuoc, truoc1); s = x && { id: x.id, kb: x.kb, q: [...x.q], bai: x.bai, truoc: x.truoc, cap: x.cap }; } else s = g.sap;
+    // Quan tri DEV chon la sap ra: tu buoc nay van la van ep, cac buoc truoc cua van cung bo khoi so cuoc
+    const chon = viec === 'mo' ? null : tay?.buoc(p.id, tro, g, viec, cuoc);
+    if (chon) { if (!s) { s = g.sap = { id: null, kb: 'epbai', q: [] }; w.devBu = (w.devBu || 0) - tongDat(luat, g); q("UPDATE choi_van SET kb = 'epbai' WHERE pid = ? AND tro = ? AND kb IS NULL AND json_extract(kq, '$.live.van') = ?").run(p.id, tro, g.van); } s.q.unshift(...chon.q); }
+    // Hat cam ket luc mo van, giu trong g (chi may chu thay) toi khi van xong
+    const st = viec === 'mo' ? cb?.lay(p.id, tro, cuoc) : g.cb, goc = soCua(st);
+    let canThiep = !!g?.canThiep; // quan tri ngoi ghe may danh thay: van bi ep, du bai chia ngau nhien
+    const r = bocSo(s ? s.q : [], goc), nguoi = tay && (x => { const l = tay.may(p.id, tro, x); if (l && l !== 'cho') canThiep = true; return l; });
+    voiNguon(goc, () => theoTile(tro, tile, () => {
+      if (viec === 'mo') {
+        g = { ...luat.mo.lam(cuoc, r, s?.bai, s?.truoc ?? truoc1, nguoi, s?.cap), van: crypto.randomUUID(), buoc: 0, ...(muc && { hu: muc }), ...(tile !== undefined && { tile }), ...(s && { sap: s }) };
+        back = luat.xong?.(g);
+      } else {
+        back = luat.viec[viec](g, cuoc, r, nguoi);
+        if (back === null) loi(400, 'Nước đi không hợp lệ.');
+        g.buoc++;
+      }
+    }));
+    if (st) g.cb = st;
+    if (canThiep) g.canThiep = true;
+    const di = g.di; delete g.di; if (di) di.at(-1).length = 1; // ban sau nuoc cuoi la live
+    const xong = back !== undefined, tong = tongDat(luat, g);
+    if (xong) { g.done = true; g.back = back; }
+    const tra = back ?? 0, hu = xong && !s ? rutHu(tro, g.hu, tong, tra, goc) : 0;
+    const ep = !!s || canThiep, cbv = st && (xong ? cb.mo(p.id, tro, st, ep) : cb.dong(st, ep));
+    w.chip += tra + hu - them;
+    if (!Number.isSafeInteger(w.chip) || w.chip < 0) throw new Error(`Số chip sai: ${w.chip}`);
+    const live = xemVan(luat, g);
+    w.live = { ...w.live, [tro]: live };
+    if (s) w.devBu = (w.devBu || 0) + tra - them; // van sap san: khong vao lich su, so van, nhiem vu
+    if (xong) {
+      if (!s) { w.played++; w.log = [[tro, tra + hu - tong], ...w.log].slice(0, 20); skTien(w.prog, cfg.promos, tro); countPlays(truoc, w); }
+      if (s) epSo(p.id, tra - tong); else { const so = w.so?.[tro] || [0, 0, 0]; w.so = { ...w.so, [tro]: [so[0] + tong, so[1] + tra + hu, so[2] + 1] }; }
+      if (luat.nho) q('INSERT OR REPLACE INTO choi_do VALUES(?, ?, ?, ?)').run(p.id, tro, p.created, JSON.stringify({ nho: luat.nho(g) })); else q('DELETE FROM choi_do WHERE pid = ? AND tro = ?').run(p.id, tro);
+    } else q('INSERT OR REPLACE INTO choi_do VALUES(?, ?, ?, ?)').run(p.id, tro, p.created, JSON.stringify(g));
+    chot(p, vi0, w);
+    const kq = ghiVan(p, ma, tro, cuoc, them, tra, w, { nhieu: 1, live, tong }, s?.kb ?? null, hu, { cbv, van: g.van });
+    if (di) kq.kq.di = di; // gui lap thi khong co: trinh duyet ve thang ban cuoi
+    if (xong && s) xong_(s, tong, tra);
+    return kq;
+  }
+
+  // Ban ca. Bang choi_do giu { me, phao }: me la me luoi dang do, phao la gia va ti le bat luc nguoi choi tra phi doi phao
+  //   ban: { dan: [[muc, ca, phao 0|1], ...] } mot loat vien trung ca; phao: tra phi; keo: dong me, ghi lich su, rut hu (roi: 1 la roi ban, bo phao)
+  function banCa(c, p, ma, tro, cuoc) {
+    const viec = cuoc?.viec;
+    if (!['ban', 'phao', 'keo'].includes(viec)) loi(400, 'Nước đi không hợp lệ.');
+    lim?.take(`ban:${p.id}`, 600, 60000); // ca keo luoi: moi lan goi ghi mot dong choi_van
+    const cfg = publicCfg(), w = mine(c), truoc = w.played, vi0 = JSON.parse(p.w), cu = w.live[tro];
+    const hang = q('SELECT g FROM choi_do WHERE pid = ? AND tro = ? AND tao = ?').get(p.id, tro, p.created), g = hang ? JSON.parse(hang.g) : {};
+    let dat = 0, tra = 0, hu = 0, s = null, vien1, cbv = null, van = null, kq = { nhieu: 1, tong: 0 }; // vien1: [dat, tra] cua vien sap san; moi me mot hat cam ket (g.cb)
+    const luuDo = () => { if (g.me || g.phao) q('INSERT OR REPLACE INTO choi_do VALUES(?, ?, ?, ?)').run(p.id, tro, p.created, JSON.stringify(g)); else q('DELETE FROM choi_do WHERE pid = ? AND tro = ?').run(p.id, tro); };
+    if (viec === 'keo') {
+      const me = g.me, st = g.cb; g.me = null; delete g.cb; if (cuoc.roi) g.phao = null;
+      van = g.van ?? null; delete g.van;
+      luuDo();
+      if (!me) { if (cu?.may && !cu.done) delete w.live[tro]; return ghiVan(p, ma, tro, { viec }, 0, 0, w, { ...kq, lai: 1, live: null }, null); }
+      const { hu: muc, ...live } = me; live.done = true;
+      hu = me.dev ? 0 : rutHu(tro, muc, me.bet, me.back, soCua(st));
+      cbv = st && cb.mo(p.id, tro, st, !!me.dev);
+      w.chip += hu; w.live = { ...w.live, [tro]: live };
+      if (me.dev) w.devBu = (w.devBu || 0) + me.back - me.bet; // me co vien sap san: khong vao lich su, so van, nhiem vu
+      else { w.played++; w.log = [[tro, me.back + hu - me.bet], ...w.log].slice(0, 20); skTien(w.prog, cfg.promos, tro); countPlays(truoc, w); }
+      if (me.dev) epSo(p.id, me.back - me.bet); else { const so = w.so?.[tro] || [0, 0, 0]; w.so = { ...w.so, [tro]: [so[0] + me.bet, so[1] + me.back + hu, so[2] + 1] }; }
+      kq = { ...kq, live, tong: me.bet, thu: me.back, bu: me.back - me.bet }; // thu: tong nhan cua me, chip da cong tung loat
+    } else {
+      if (cfg.off.includes(tro)) loi(403, 'Trò này đang tạm đóng.');
+      if (cu && !cu.done && !cu.may) loi(400, 'Còn ván đang dở, chơi nốt đã.'); // me cu do trinh duyet giu
+      theoCa(tro, cfg, () => {
+        const muc = L(`(h => h ? { n: h.n, x: h.x } : null)(TILE.hu[${JSON.stringify(tro)}])`);
+        if (JSON.stringify([cuoc.ti, cuoc.hu]) !== JSON.stringify([L('luLoai().map(luChet)'), muc])) loi(400, 'Tỉ lệ trả vừa đổi. Đóng trò rồi mở lại để xem mức mới.');
+        // Hu rut tren tong dat cua ca me: muc hu doi giua me thi phai keo luoi truoc, khong cho van cu huong muc moi
+        if (g.me && JSON.stringify(g.me.hu ?? null) !== JSON.stringify(muc)) loi(400, 'Nổ hũ vừa đổi. Kéo lưới, đóng trò rồi mở lại.');
+        const me = g.me || caMe();
+        if (!g.me) { g.van = crypto.randomUUID(); if (cb) g.cb = cb.lay(p.id, tro, cuoc); }
+        const goc = soCua(g.cb);
+        if (viec === 'phao') {
+          const { gia, bat, phi } = L('luPhaoSo()'), x = cuoc.phao, lan = cuoc.lan;
+          if (typeof lan !== 'string' || !/^[\w-]{16,40}$/.test(lan)) loi(400, 'Nước đi không hợp lệ.');
+          if (x?.gia !== gia || x.bat !== bat || x.phi !== phi) loi(400, 'Giá pháo vừa đổi. Bấm Đổi Pháo lại để xem giá mới.');
+          // lan: ma cua lan doi nay. Phi da tru ma mat cau tra loi thi bam lai khong tru nua
+          if (g.phao?.lan !== lan || g.phao.gia !== gia || g.phao.bat !== bat) dat = phi;
+          g.phao = { gia, bat, lan };
+          if (dat) { me.bet += dat; me.phi = (me.phi || 0) + dat; }
+        } else {
+          const { dan } = cuoc, loai = new Map(L('luLoai()').map(f => [f.id, f])), sanh = new Set(L('luSanhDs().flatMap(x => x.muc)')), gia = L('luGia'), roll = L('luRoll');
+          if (!Array.isArray(dan) || !dan.length || dan.length > CA_LOAT || !dan.every(v => Array.isArray(v) && v.length === 3 && loai.has(v[1]) && (v[2] === 0 || v[2] === 1))) loi(400, 'Loạt đạn không hợp lệ.');
+          if (!dan.every(v => sanh.has(v[0]))) loi(400, 'Mức đạn này không còn trong sảnh. Đóng trò rồi mở lại.');
+          if (!g.phao && dan.some(v => v[2])) loi(400, 'Chưa đổi sang pháo.');
+          // Phao da mua theo muc cu: quan tri doi gia hay ti le bat thi thoi dung muc cu
+          const nay = L('luPhaoSo()');
+          if (dan.some(v => v[2]) && (nay.gia !== g.phao.gia || nay.bat !== g.phao.bat)) loi(400, 'Giá pháo vừa đổi. Đóng trò rồi mở lại.');
+          for (const [m, , ph] of dan) dat += ph ? gia(m, g.phao) : m;
+          if (w.chip < dat) loi(400, 'Không đủ chip.', { thieu: true });
+          s = sap(tro, p.id, cuoc); const r1 = bocSo(s ? [...s.q] : [], goc); // kich ban DEV chi cho vien dau cua loat
+          kq.trung = [];
+          dan.forEach(([m, ca, ph], i) => {
+            const f = loai.get(ca);
+            if (!roll(f.m, i ? goc : r1, ca, ph ? g.phao.bat : 1)) return;
+            tra += m * f.m; me.got[ca] = (me.got[ca] || 0) + 1; kq.trung.push([i, m * f.m]);
+          });
+          me.bet += dat; me.back += tra; me.shots += dan.length;
+          if (s) { me.dev = { id: s.id, kb: s.kb }; const [m, , ph] = dan[0]; vien1 = [ph ? gia(m, g.phao) : m, kq.trung[0]?.[0] === 0 ? kq.trung[0][1] : 0]; }
+        }
+        // Muc dang ap da khop voi muc nguoi choi thay nen me theo muc moi nhat
+        delete me.tile; if (cfg.tile?.[tro] !== undefined) me.tile = cfg.tile[tro];
+        me.hu = muc;
+        if (me.shots || me.phi) g.me = me;
+      });
+      if (w.chip < dat) loi(400, 'Không đủ chip.', { thieu: true });
+      if (dat > 0) chan(p.id, dat);
+      w.chip += tra - dat; luuDo();
+      van = g.me ? g.van : null; cbv = g.me && g.cb ? cb.dong(g.cb, !!g.me.dev) : null;
+      if (g.me) { const { hu: _, ...live } = g.me; w.live = { ...w.live, [tro]: live }; }
+      kq = { ...kq, live: g.me ? w.live[tro] : null, bu: 0 }; // bu: van sap san cong vao devBu mot lan luc keo luoi
+    }
+    if (!Number.isSafeInteger(w.chip) || w.chip < 0) throw new Error(`Số chip sai: ${w.chip}`);
+    chot(p, vi0, w);
+    const { ti: _, ...ghi } = cuoc, ra1 = ghiVan(p, ma, tro, ghi, dat, tra, w, kq, viec === 'keo' ? kq.live.dev?.kb ?? null : s?.kb ?? null, hu, { cbv, van });
+    if (s) xong_(s, ...vien1);
+    return ra1;
+  }
 
   function choi(c) {
     const { ma, tro, cuoc } = c.body, p = c.player;
@@ -33,29 +478,50 @@ function taoChoi({ store, skTien, Err, player, mine, putW, countPlays, publicCfg
     // Xem ma truoc khi xem ver: van da tinh ma mat tra loi thi ver da tang
     const cu = q('SELECT * FROM choi_van WHERE pid = ? AND ma = ?').get(p.id, ma);
     if (cu) return ra(cu, true);
-    const L = typeof tro === 'string' && Object.hasOwn(LUAT, tro) ? LUAT[tro] : loi(404, 'Trò này chưa chạy ở máy chủ.');
+    if (typeof tro === 'string' && Object.hasOwn(NHIEU, tro)) return nhieuBuoc(c, p, ma, tro, cuoc);
+    if (CA_TRO.includes(tro)) return banCa(c, p, ma, tro, cuoc);
+    const luat = typeof tro === 'string' && Object.hasOwn(LUAT, tro) ? LUAT[tro] : loi(404, 'Trò này chưa chạy ở máy chủ.');
     const cfg = publicCfg(); if (cfg.off.includes(tro)) loi(403, 'Trò này đang tạm đóng.');
-    const dat = cuoc !== null && typeof cuoc === 'object' ? L.kiem(cuoc) : 0;
+    const dat = cuoc !== null && typeof cuoc === 'object' ? luat.kiem(cuoc) : 0;
     if (!dat) loi(400, 'Cửa hoặc mức đặt không hợp lệ.');
     const w = mine(c), truoc = w.played, vi0 = JSON.parse(p.w), tile = cfg.tile?.[tro];
-    if ('tile' in cuoc && cuoc.tile !== (tile ?? null)) loi(400, 'Tỉ lệ trả vừa đổi. Đóng trò rồi mở lại để xem mức mới.');
+    const muc = mucHu(tro, cfg, tile);
+    if (('tile' in cuoc && cuoc.tile !== (tile ?? null)) || khacHu(cuoc, muc)) loi(400, 'Tỉ lệ trả vừa đổi. Đóng trò rồi mở lại để xem mức mới.');
     if (w.chip < dat) loi(400, 'Không đủ chip.', { thieu: true });
-    const s = sap(tro, p.id), hang = s ? [...s.q] : [];
-    const kq = L.rut(n => { const v = hang.shift(); return Number.isInteger(v) && v >= 0 && v < n ? v : rnd(n); }), tra = L.tra(cuoc, kq, tile);
-    w.chip += tra - dat;
+    chan(p.id, dat);
+    const s = sap(tro, p.id, cuoc), st = cb?.lay(p.id, tro, cuoc), goc = soCua(st);
+    const [kq, tra] = voiNguon(goc, () => { const kq = luat.rut(bocSo(s ? [...s.q] : [], goc), s?.bai, cuoc, tile); return [kq, luat.tra(cuoc, kq, tile)]; }, true);
+    const hu = s ? 0 : rutHu(tro, muc, dat, tra, goc);
+    w.chip += tra + hu - dat;
     if (!Number.isSafeInteger(w.chip) || w.chip < 0) throw new Error(`Số chip sai: ${w.chip}`);
     if (s) w.devBu = (w.devBu || 0) + tra - dat; // van sap san: khong vao lich su, so van, nhiem vu
     else {
-      w.played++; w.log = [[tro, tra - dat], ...w.log].slice(0, 20);
+      w.played++; w.log = [[tro, tra + hu - dat], ...w.log].slice(0, 20);
       skTien(w.prog, cfg.promos, tro);
       countPlays(truoc, w);
     }
-    const so = w.so?.[tro] || [0, 0, 0]; w.so = { ...w.so, [tro]: [so[0] + dat, so[1] + tra, so[2] + 1] }; chot(p, vi0, w); // so chip theo tro (quantri.js)
-    const v = { tro, kq: JSON.stringify(kq), dat, tra, chip: w.chip, ver: putW(p, w), kb: s?.kb ?? null };
-    q('INSERT INTO choi_van VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)').run(p.id, ma, tro, Date.now(), JSON.stringify(cuoc), dat, tra, v.chip, v.ver, v.kq, v.kb);
-    if (s) xong(s, dat, tra);
-    return ra(v, false);
+    if (s) epSo(p.id, tra - dat); else { const so = w.so?.[tro] || [0, 0, 0]; w.so = { ...w.so, [tro]: [so[0] + dat, so[1] + tra + hu, so[2] + 1] }; }
+    tay?.sau(p.id, tro, kq, s?.kb === 'epbai');
+    const song = luat.song?.(cuoc, kq, tra);
+    if (song) { w.live = { ...w.live, [tro]: song }; kq.live = song; }
+    chot(p, vi0, w); // so chip theo tro (quantri.js)
+    const kqGhi = ghiVan(p, ma, tro, cuoc, dat, tra, w, kq, s?.kb ?? null, hu, { cbv: st && cb.mo(p.id, tro, st, !!s), van: ma });
+    if (s) xong_(s, dat, tra);
+    return kqGhi;
   }
-  return { routes: { 'POST /api/choi': player(1024, choi) } };
+  // Trinh duyet hoi dieu con bay khong: chi doc, khong ghi gi. Het bay thi trinh duyet gui viec 'xem' de chot
+  function dieuHoi(c) {
+    const p = c.player, hang = q('SELECT g FROM choi_do WHERE pid = ? AND tro = ? AND tao = ?').get(p.id, 'dieu', p.created);
+    if (!hang) return { bay: false };
+    const g = JSON.parse(hang.g), now = Date.now();
+    return dvResolve(g, now) ? { bay: false } : { bay: true, van: g.van, ms: now - g.t0 };
+  }
+  // Cam ket cua van ke: trinh duyet hoi truoc khi dat
+  const hoiCamKet = c => {
+    const tro = c.query.get('tro');
+    if (!Object.hasOwn(LUAT, tro) && !Object.hasOwn(NHIEU, tro) && !CA_TRO.includes(tro)) loi(404, 'Trò này chưa chạy ở máy chủ.');
+    return { camKet: cb.camKet(c.player.id, tro) };
+  };
+  return { routes: { 'POST /api/choi': player(4096, choi), 'GET /api/choi/dieu': player(0, dieuHoi), ...(cb && { 'GET /api/congbang/camket': player(0, hoiCamKet) }) } };
 }
-module.exports = { taoChoi, LUAT, heTaiXiu, tron };
+module.exports = { taoChoi, LUAT, NHIEU, MAY_BAI, CA_TRO, theoCa, heTaiXiu, tron, xepLaiShoe, hopLuat: L };

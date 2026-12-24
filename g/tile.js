@@ -107,6 +107,8 @@ const TILE = (() => {
   };
 
   const KHOANG = [.85, .99], NEN = { xidach: .98, tienlen: .95, demla: .98, phom: .95 }; // NEN: muc uoc tinh cua cac tro khong co ti le co dinh
+  // Chua do duoc duoi 100% voi nguoi choi gioi (docs/cloud/hang-cho.md) thi khong bat hu: hu chi lam ti le tang them
+  const CAM_HU = ['tienlen', 'demla'];
   const tenTro = id => GAMES.find(g => g.id === id)?.name ?? id, phan = v => `${vi(v * 100)}%`;
   const moiTro = () => [...Object.keys(TRO), ...Object.keys(KHONG)];
   const laCa = id => typeof luLoai === 'function' && Object.hasOwn(LU_VUNG, id) && Object.hasOwn(TRO, id);
@@ -134,7 +136,7 @@ const TILE = (() => {
       if (laCa(id)) for (const f of luLoai(id)) { const v = cfg?.[`ca:${id}:${f.id}`]; if (hopChet(f.m, v)) c[f.id] = v; }
       if (Object.keys(c).length) ca[id] = c; else delete ca[id];
       const h = cfg?.[`hu:${id}`];
-      if (hopHu(h) && h.bat && traGoc(id).every(v => trong(v + h.x / h.n))) hu[id] = h; else delete hu[id];
+      if (hopHu(h) && h.bat && !CAM_HU.includes(id) && traGoc(id).every(v => trong(v + h.x / h.n))) hu[id] = h; else delete hu[id];
     }
   }
   // Thu mot cau hinh roi tra lai muc dang ap
@@ -151,6 +153,7 @@ const TILE = (() => {
       } else if (loai === 'hu') {
         if (!moiTro().includes(id)) return 'Không có trò này.';
         if (!hopHu(v)) return `${tenTro(id)}: hũ cần 1/N với N từ 10 đến 10.000.000, thưởng từ 1 đến 100.000 lần mức đặt, đều là số nguyên.`;
+        if (v.bat && CAM_HU.includes(id)) return `${tenTro(id)}: tạm không bật hũ, vì chưa đo được người chơi giỏi thu về dưới 100%.`;
         if (v.bat && !hu[id]) { const [a, b] = traGoc(id).map(x => x + v.x / v.n); return `${tenTro(id)}: tính cả hũ thì tỉ lệ trả là ${a === b ? phan(a) : `${phan(a)} đến ${phan(b)}`}, phải nằm trong ${phan(KHOANG[0])} đến ${phan(KHOANG[1])}.`; }
       }
     }
@@ -184,10 +187,10 @@ const TILE = (() => {
     x.textContent = `Tỉ lệ trả về lý thuyết của trò này: khoảng ${vi(p)}%${TRO[id].buoc && !LU_VUNG[id] ? ' mỗi bước' : ''}${hu[id] ? ' (chưa tính hũ)' : ''}. Áp dụng như nhau cho mọi người chơi.${TRO[id].buoc ? '' : ' ' + LE}`;
     e.after(x);
   }
-  // Dong luat cua hu. Tai Xiu khi dang nhap o DEV do may chu rut, chua co hu nen khong ghi
+  // Dong luat cua hu
   function vietHu(id) {
     const h = hu[id], body = $('body');
-    if (!h || !body?.querySelectorAll || body.querySelector('.hu-chu') || (id === 'taixiu' && window.choiMayChu?.co())) return;
+    if (!h || !body?.querySelectorAll || body.querySelector('.hu-chu')) return;
     const [a, b] = traGoc(id).map(v => v + h.x / h.n), x = document.createElement('p'), so = n => n.toLocaleString('vi-VN');
     x.className = 'rule hu-chu';
     x.textContent = `Nổ hũ: mỗi ${laCa(id) ? 'mẻ lưới' : 'ván'} chơi xong có cơ hội 1/${so(h.n)} nhận thêm ${so(h.x)} lần số chip đã đặt trong ${laCa(id) ? 'mẻ' : 'ván'} đó. Máy rút ngẫu nhiên sau kết quả, như nhau cho mọi người. Tính cả hũ, tỉ lệ trả về lý thuyết ${TRO[id] ? '' : 'ước tính '}${a === b ? `khoảng ${phan(a)}` : `từ ${phan(a)} đến ${phan(b)}`}.`;
@@ -202,10 +205,14 @@ const TILE = (() => {
   });
 
   // No hu: hien tin va hieu ung sau khi tro dien xong ket qua
+  function anHu(chip, bet) {
+    const phat = () => $('body')?.inert || (typeof tlPhat !== 'undefined' && tlPhat) || (typeof pmPhat !== 'undefined' && pmPhat); // phat: may chu da tinh, man choi con dang dien lai
+    const dien = lan => phat() && lan < 40 ? setTimeout(dien, 500, lan + 1) : setTimeout(() => window.celebrate?.(chip, bet), 1600);
+    dien(0);
+  }
   function baoHu(id, chip, bet) {
     window.noHu?.({ id: `hu${Date.now()}-${rnd(1e6)}`, ten: 'Bạn', tro: id, chip });
-    const dien = lan => $('body')?.inert && lan < 40 ? setTimeout(dien, 500, lan + 1) : setTimeout(() => window.celebrate?.(chip, bet), 1600);
-    dien(0);
+    anHu(chip, bet);
   }
 
   // ----- Dem chip dat, tra theo tro: may chu dung de lap bao cao. so: { tro: [dat, tra, van] }, chi tang -----
@@ -233,5 +240,5 @@ const TILE = (() => {
   const luatLive = (id, s) => { if (nay[id] === undefined) return s; const h = x => 'x' + String(x).replace('.', ','), cua = { longho: () => `Rồng, Hổ nhận lại ${h(lh.d)}, Hòa ${h(lh.h)}.`, baccarat: () => `Con nhận lại ${h(bac.p)}, Cái ${h(bac.b)}, Hòa ${h(bac.t)}.`, roulette: () => `Số đơn nhận lại ${h(so36)}. Đỏ/Đen, Chẵn/Lẻ, 1-18/19-36 nhận lại ${h(BN_OUT.red[1])}. Tá và Cột nhận lại ${h(BN_OUT.d1[1])}.` }[id];
     return `${cua ? s.replace(/(Rồng, Hổ ăn|Con ăn|Số đơn ăn).*?(12:1|9:1|ăn 2:1)\./, cua) : s} Tỉ lệ trả về lý thuyết của trò này: khoảng ${vi(nay[id])}%. ${LE}`; };
 
-  return { ban, heLive, luatLive, TRO, KHONG, ap, hop, nay, hu, thu, kiem, bangThem, bang: () => Object.fromEntries(Object.keys(TRO).map(id => [id, TRO[id].cua()])) };
+  return { anHu, ban, heLive, luatLive, TRO, KHONG, ap, hop, nay, hu, thu, kiem, bangThem, bang: () => Object.fromEntries(Object.keys(TRO).map(id => [id, TRO[id].cua()])) };
 })();

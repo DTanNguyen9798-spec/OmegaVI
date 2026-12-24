@@ -7,7 +7,7 @@
   let daGhi = null; // van da ghi vao lich su
 
   // Nan bat: thay cho hdDien. Lop busy giau so du va cau bao, khong chuc mung, khong bay chip cho toi khi mo.
-  window.xdDien = (ms, kind, net, bet, cuoi) => {
+  window.xdNan = (ms, kind, net, bet, cuoi) => {
     if (!w.xdNan || still()) return hdDien(ms, kind, net, bet, cuoi);
     onLeave ||= hdDon;
     reveal(ms, kind, net, bet);

@@ -185,7 +185,7 @@ const QT = (() => {
     await tai();
     const [lo, hi] = tm.khoang;
     return `<div class="head"><h2>Nổ hũ</h2></div><p class="luu-y">Mỗi ván chơi xong, máy rút ngẫu nhiên với cơ hội 1/N; trúng thì nhận thêm số lần mức đặt. Trò bắn cá tính theo mỗi mẻ lưới. Tổng tỉ lệ trả (trò gốc cộng hũ) phải nằm trong ${pt(lo, 0)} đến ${pt(hi, 0)}; muốn hũ to hơn thì hạ mức trả của trò trước. Áp chung cho mọi người chơi. Mặc định tắt. Luật trong trò tự ghi đúng cơ hội và mức thưởng.</p>
-      <p class="luu-y">Chưa áp hũ: bàn Casino Live và Tài Xỉu khi đăng nhập ở bản DEV (kết quả do máy chủ rút). Xì Dách, Tiến Lên, Phỏm không có tỉ lệ cố định nên mức trò gốc là ước tính.</p>
+      <p class="luu-y">Chưa áp hũ: bàn Casino Live và Tài Xỉu khi đăng nhập ở bản DEV (kết quả do máy chủ rút). Xì Dách, Tiến Lên, Phỏm không có tỉ lệ cố định nên mức trò gốc là ước tính. Tiến Lên và Đếm Lá tạm không bật được hũ (chưa đo được dưới 100%).</p>
       ${table(['Trò', 'Bật', 'Cơ hội 1/N ván', 'Thưởng (lần cược)', 'Tổng tỉ lệ trả', ''], Object.keys(tm.hu).map(id => { const h = huCua(id); return `<tr data-hu="${id}"><td><b>${esc(gameName(id))}</b></td><td><input type="checkbox" class="hubat" aria-label="Bật hũ ${esc(gameName(id))}" ${h?.bat ? 'checked' : ''}></td>
         <td><div class="muc"><input type="number" class="hun" aria-label="N của ${esc(gameName(id))}" min="10" max="10000000" step="1" value="${h?.n ?? ''}" placeholder="10000"></div></td><td><div class="muc"><input type="number" class="hux" aria-label="Thưởng của ${esc(gameName(id))}" min="1" max="100000" step="1" value="${h?.x ?? ''}" placeholder="100"></div></td><td class="tra">${oTong(id)}</td><td><button data-qt="humd" data-id="${id}">Mặc định</button></td></tr>`; }), '')}
       ${thanhLuu}${lichSu('hu:')}`;

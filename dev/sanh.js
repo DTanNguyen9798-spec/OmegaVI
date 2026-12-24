@@ -48,7 +48,7 @@
     q.length = 0; console.error('Kịch bản không khớp với trò', id); return goc.rnd(n);
   };
   deck = () => { const b = van?.bai; if (!b) return goc.deck(); van.bai = null; return b; };
-  tlNew = (bet, lead, cards) => goc.tlNew(bet, van ? van.truoc ?? lead : lead, cards);
+  tlNew = (bet, lead, cards) => { const g = goc.tlNew(bet, van ? van.truoc ?? lead : lead, cards); if (van?.cap) g.cap = van.cap; return g; };
   pmDeal = (bet, first, d) => goc.pmDeal(bet, van?.truoc ?? first, d);
   // Van nhieu buoc: ghi phan con lai cua kich ban vao van dang do, tai lai trang van dung
   save = () => {
@@ -119,7 +119,7 @@
     const d = e.target.closest('button')?.dataset, id = tro();
     if (!d || !id) return;
     if (d.dev === 'mo') mo = !mo;
-    else if (d.dev === 'chip') { w.chip += 1e6; w.devCong = (w.devCong || 0) + 1e6; w.devBu = (w.devBu || 0) + 1e6; goc.save(); }
+    else if (d.dev === 'chip') { if (window.choiMayChu?.co()) taiKhoan.chuyen('dev/nap', { kieu: 'cong' }); else { w.chip += 1e6; w.devCong = (w.devCong || 0) + 1e6; w.devBu = (w.devBu || 0) + 1e6; goc.save(); } }
     else if (d.dev === 'lap') { if (lap[id]) { delete lap[id]; if (cho[id]) goi('next', { tro: id, kb: cho[id], lap: false }); } else if (cho[id] || hien?.tro === id) { lap[id] = cho[id] || hien.kb; if (goi('next', { tro: id, kb: lap[id], lap: true })) cho[id] = lap[id]; } }
     else if (d.dev === 'huy') { delete lap[id]; goi('clear', { tro: id }); delete cho[id]; mo = false; }
     else if (d.kb && goi('next', { tro: id, kb: d.kb })) { cho[id] = d.kb; if (lap[id]) lap[id] = d.kb; mo = false; }
@@ -135,7 +135,9 @@
     if (s !== daVe) nhan.innerHTML = daVe = s;
   }
   // Ban DEV tu nap chip thu (chu du an yeu cau): con duoi 1 trieu thi bu len 5 trieu, khi mo trang va khi mo tro
+  let dangNap = false; // da dang nhap thi may chu cong, trinh duyet khong tu sua vi
   function napThu() {
+    if (window.choiMayChu?.co()) { if (w.chip < 1e6 && !dangNap) { dangNap = true; taiKhoan.chuyen('dev/nap', { kieu: 'bu' }).finally(() => { dangNap = false; }); } return; }
     const them = 5e6 - w.chip;
     if (!(w.chip < 1e6)) return;
     w.chip += them; w.devCong = (w.devCong || 0) + them; w.devBu = (w.devBu || 0) + them; goc.save();
@@ -145,6 +147,7 @@
 
   // Van do may chu rut (dev/choi.js): kich ban da duoc lay o may chu, o day chi hien nhan va sap lai neu dang lap
   document.addEventListener('devVan', ({ detail: { tro: id, kb } }) => {
+    if (kb === 'epbai') kb = null; // quan tri ep bai: nhan rieng o dev/ban.js, khong phai kich ban
     hien = kb ? { tro: id, kb } : null;
     if (kb) { delete cho[id]; if (lap[id] && goi('next', { tro: id, kb: lap[id] })) cho[id] = lap[id]; }
     ve();
@@ -154,6 +157,7 @@
   let ver;
   async function hoi() {
     if (document.hidden) return;
+    if (window.choiMayChu?.co()) napThu();
     try {
       const r = await fetch('/api/dev/cho');
       if (!r.ok) return;

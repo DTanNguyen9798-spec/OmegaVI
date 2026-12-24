@@ -87,6 +87,7 @@ const luKhoang = () => { const a = luLoai().map(f => Math.round(f.m * luChet(f) 
 const luRoll = (m, r = rnd, id, bat = 1) => { const c = id === undefined ? undefined : luRieng(id), k = x => bat === 1 ? x : Math.round(x * bat); return c === undefined ? r(1000 * m) < k(luTile()) : r(1e6) < k(c); };
 const luFresh = () => ({ done: false, bet: 0, back: 0, shots: 0, air: 0, airN: 0, got: {}, ...window.tileMoi?.(luVg) });
 const luCur = () => w.live[luVg] && !w.live[luVg].done ? w.live[luVg] : null;
+const luChip = () => window.luChipMay?.() ?? w.chip; // chip con ban duoc: may chu giu chip thi bo ra cac vien dang bay, dang cho rut (dev/choi.js)
 // Ban mot vien: tru chip ngay, ghi vao me dang do
 function luShoot(bet) {
   if (w.chip < bet) return false;
@@ -446,7 +447,7 @@ let luBet = 100, luSanhId = null, lu = null;
 const luSanh = () => { const ds = luSanhDs(); return ds.find(x => x.id === luSanhId) || ds.find(x => x.muc.includes(luBet)) || ds[0]; };
 // Khong du chip cho mot vien: noi ro gia vien, so con lai va cach choi tiep
 const luMin = () => Math.min(...luSanhDs().map(x => x.muc[0]));
-const luThieu = can => `Không đủ chip: cần ${fmt(can)}, bạn còn ${fmt(w.chip)}. ${w.chip >= luSanh().muc[0] ? 'Chọn mức đạn nhỏ hơn hoặc ' : w.chip >= luMin() ? 'Chọn sảnh có mức đạn nhỏ hơn hoặc ' : `Mức nhỏ nhất là ${fmt(luMin())} chip. `}<button class="go alt" data-open="shop">Đổi chip</button>`;
+const luThieu = can => `Không đủ chip: cần ${fmt(can)}, bạn còn ${fmt(luChip())}. ${luChip() >= luSanh().muc[0] ? 'Chọn mức đạn nhỏ hơn hoặc ' : luChip() >= luMin() ? 'Chọn sảnh có mức đạn nhỏ hơn hoặc ' : `Mức nhỏ nhất là ${fmt(luMin())} chip. `}<button class="go alt" data-open="shop">Đổi chip</button>`;
 const luClamp = (v, a, b) => Math.max(a, Math.min(b, v));
 function luBez(p, u) {
   const v = 1 - u, a = v * v * v, b = 3 * v * v * u, c = 3 * v * u * u, d = u * u * u;
@@ -659,10 +660,10 @@ function luBom(x, y) {
   if (lu.hoi.bom > 0) return 0;
   const ds = luBomCa(x, y);
   if (!ds.length) { luSay('Vùng đánh chưa có cá, không tốn chip'); return 0; }
-  if (w.chip < ds.length * luBet) { luSay(luThieu(ds.length * luBet)); return 0; }
+  if (luChip() < ds.length * luBet) { luSay(luThieu(ds.length * luBet)); return 0; }
   lu.hoi.bom = k.hoi; luSay('');
   lu.fx.push({ k: k.kieu, t: 0, song: k.kieu === 'dai' ? 1.3 : 1.1, x, y, r: (k.r || 0) * lu.s, mau: k.mau, p: ds.map(f => [f.x, f.y]) }); if (!still()) lu.rung = .4;
-  for (const f of ds) { luShoot(luBet); const win = luHit(luBet, f.sp); f.hit = .35; lu.nets.push({ x: f.x, y: f.y, t: -.12, r: 40 * lu.s, got: win > 0, bet: luBet }); if (win) luCatch(f, { bet: luBet }, win); }
+  for (const f of ds) { luShoot(luBet); const win = luHit(luBet, f.sp, undefined, f); f.hit = .35; lu.nets.push({ x: f.x, y: f.y, t: -.12, r: 40 * lu.s, got: win > 0, bet: luBet }); if (win) luCatch(f, { bet: luBet }, win); }
   luSfx('push'); luHud(); luNut(); return ds.length;
 }
 // ----- May choi cung: chi de vui mat. Khong goi luShoot, luHit nen khong dung toi chip, me hay lich su cua nguoi choi -----
@@ -702,8 +703,9 @@ function luDoiPhao() {
   luNha();
   if (lu.phao) { lu.phao = null; lu.nang = 1; luNut(); return luSay('Đã về súng thường'); }
   const p = luPhaoSo(), x = v => 'x' + luPt(v);
-  if (w.chip < p.phi) return luSay(`Không đủ chip để đổi pháo: phí ${fmt(p.phi)}, bạn còn ${fmt(w.chip)}. <button class="go alt" data-open="shop">Đổi chip</button>`);
-  const bat = () => { if (!lu || lu.phao) return; if (!luPhi(p.phi)) return luSay('Không đủ chip để đổi pháo.'); lu.phao = p; lu.nang = 1; lu.cool = 0; luNut(); luHud(); luSay(`Đang dùng pháo: mỗi viên ${fmt(luGia(luBet, p))} chip`); };
+  if (luChip() < p.phi) return luSay(`Không đủ chip để đổi pháo: phí ${fmt(p.phi)}, bạn còn ${fmt(luChip())}. <button class="go alt" data-open="shop">Đổi chip</button>`);
+  const bat = () => { if (!lu || lu.phao) return; const r = luPhi(p.phi, p, xong); if (r === false) return luSay('Không đủ chip để đổi pháo.'); if (r) xong(); }; // null: may chu dang tru phi, tru xong moi goi xong
+  const xong = () => { lu.phao = p; lu.nang = 1; lu.cool = 0; luNut(); luHud(); luSay(`Đang dùng pháo: mỗi viên ${fmt(luGia(luBet, p))} chip`); };
   if (!p.phi) return bat();
   lu.said = null; luSay(`<div style="max-width:min(440px,calc(100vw - 190px))"><b>Đổi sang pháo?</b><small>Phí ${fmt(p.phi)} chip, không hoàn. Mỗi viên trừ ${x(p.gia)} mức đạn, tỉ lệ bắt ${x(p.bat)}, bắn chậm hơn ${luPt(p.nhip)} lần.</small><button type="button" class="go" id="lu-phao-co">Đổi, trừ ${fmt(p.phi)} chip</button> <button type="button" class="go alt" id="lu-phao-thoi">Thôi</button></div>`);
   $('lu-phao-co').onclick = bat; $('lu-phao-thoi').onclick = () => luSay('');
@@ -828,7 +830,7 @@ function luStep(dt0) {
       for (let j = lu.fish.length - 1; j >= 0; j--) {
         const f = lu.fish[j];
         if (f.dead || b.muc && b.muc !== f || !luTouch(f, b.x, b.y)) continue;
-        const win = luHit(b.bet, b.phao ? { ...f.sp, tra: b.tra, bat: b.bat } : f.sp);
+        const win = luHit(b.bet, b.phao ? { ...f.sp, tra: b.tra, bat: b.bat } : f.sp, undefined, f); // f: may chu rut thi sau moi biet con nay co bi bat khong
         lu.nets.push({ x: b.x, y: b.y, t: 0, r: (26 + 6 * Math.log2(b.bet + 1)) * s * (b.phao ? 1.7 : 1), got: win > 0 });
         f.hit = .35;
         if (win) luCatch(f, b, win); else luSfx('wave');
@@ -1510,7 +1512,8 @@ function luViTri(c, tren) {
     c.globalCompositeOperation = 'lighter'; const a = c.globalAlpha; luDom(c, 0, 0, 170 * lu.s, '#ffc040');
     for (let i = 0; i < 2; i++) { const v = em ? .35 + i * .4 : (t * .7 + i * .5) % 1; c.globalAlpha = a * (1 - v) * .9; c.strokeStyle = '#ffe9a0'; c.lineWidth = 3.5 * s; c.beginPath(); c.arc(0, 0, (78 + 62 * v) * lu.s, 0, 7); c.stroke(); }
   } else {
-    const y = -100 * lu.s - 6 + Math.sin(t * 5) * 7 * s, k = s;
+    // man thap: ha mui ten va chu xuong de khong chui duoi o chon sanh (cao toi 48px)
+    const k = s, y = Math.max(-100 * lu.s - 6, 66 + 60 * k - g.y) + Math.sin(t * 5) * 7 * s;
     const p = new Path2D(`M0 ${y}L${-20 * k} ${y - 22 * k}H${-9 * k}V${y - 42 * k}H${9 * k}V${y - 22 * k}H${20 * k}Z`), m = c.createLinearGradient(0, y - 42 * k, 0, y);
     m.addColorStop(0, '#fff6c8'); m.addColorStop(.5, '#ffc030'); m.addColorStop(1, '#ff6a10'); c.lineJoin = 'round'; c.strokeStyle = '#3a1400'; c.lineWidth = 6 * k; c.stroke(p); c.fillStyle = m; c.fill(p);
     luSo(c, 'Vị trí của bạn', 0, y - 60 * k, 24 * k);
@@ -1719,7 +1722,7 @@ function luDoiSanh(id) {
 let luCoMay = true;
 function luHud() {
   const L = luCur(), net = L ? luLai(L) : 0;
-  $('lu-chip').textContent = fmt(w.chip);
+  $('lu-chip').textContent = fmt(luChip());
   $('lu-net').textContent = `${net > 0 ? '+' : ''}${fmt(net)}`;
   $('lu-shots').textContent = fmt(L ? L.shots : 0);
   $('lu-haul').disabled = !(L && (L.shots || L.phi));

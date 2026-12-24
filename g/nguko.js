@@ -1,0 +1,1456 @@
+// Korean: ban dich may, chua co nguoi ban ngu soat. Khoa la tieng Viet nhu EN_TU trong g/en.js; # va @ giu dung thu tu.
+nguNap(`
+Tiến Lên Đếm Lá|티엔렌 장수 계산
+Đếm lá|장수 계산
+Mỗi lá #|장당 #
+Mỗi lá giá # chip.|카드 한 장은 # 칩입니다.
+Giữ trước # (# lá), chơi xong trả lại phần dư.|#(# 장)를 미리 맡기고, 판이 끝나면 남은 만큼 돌려받습니다.
+Về nhất thì ba nhà còn lại trả theo số lá còn trên tay, mỗi lá bằng mức đặt.|나머지 세 명은 남은 카드 한 장마다 내 베팅액만큼 1등에게 지불합니다.
+Cóng (chưa đánh được lá nào) tính # lá.|한 장도 못 내면 # 장으로 계산합니다.
+Mỗi con # còn trên tay tính thêm # lá.|손에 남은 # 한 장마다 # 장이 추가됩니다.
+Một nhà trả nhiều nhất # lá.|한 사람은 최대 # 장까지 지불합니다.
+Tới trắng: mỗi nhà trả # lá.|즉시 승리: 각자 # 장을 지불합니다.
+Người về nhất nhận số chip thu được, trừ #% phế (làm tròn xuống).|승자는 수수료 #%를 뺀 칩을 받습니다(내림).
+Thần Tài #x#|재물신 #x#
+Kho Ngọc Cổ|고대 옥 보물고
+Bài Cào|세 장 까오
+Ba lá so nút|카드 세 장으로 9에 가깝게
+Ba Tây|삼면패
+# nút|# 점
+Bù|영점
+Nhà cái hơn điểm|딜러 점수가 더 높음
+Bạn hơn điểm|내 점수가 더 높음
+Bằng điểm|동점
+Thắng bằng Ba Tây|삼면패로 승리
+Bạn và nhà cái mỗi bên ba lá.|나와 딜러가 세 장씩 받습니다.
+Điểm là hàng đơn vị của tổng ba lá: A tính #, # đến # theo số, # J Q K tính #.|점수는 세 장 합의 끝자리입니다: A는 #, #부터 #까지는 숫자대로, # J Q K는 #입니다.
+Ba lá đều là J, Q, K là Ba Tây, lớn nhất.|세 장이 모두 J, Q, K이면 가장 높은 삼면패입니다.
+Sau đó # nút xuống # nút, thấp nhất là Bù (# nút).|그다음 # 점부터 # 점 순이며, 가장 낮은 것은 영점(# 점)입니다.
+Không so chất.|무늬는 따지지 않습니다.
+Hệ số là số chip nhận lại, gồm cả tiền đặt.|배수는 베팅액을 포함한 총 환급액입니다.
+Chip lẻ làm tròn ngẫu nhiên, trung bình đúng hệ số.|칩의 소수 부분은 무작위로 올림·내림하며 평균은 정확합니다.
+Bộ # lá xáo mới mỗi ván.|매 판 새 # 장 덱을 섞습니다.
+Vòng Quay Lộc|행운의 룰렛
+Ô x#|칸 x#
+Bánh xe có # ô bằng nhau, ô nào cũng có cơ hội # phần #.|휠에는 같은 크기의 칸 # 개가 있고, 각 칸의 확률은 #/#입니다.
+Lộc|행운
+Leo Tháp|탑 오르기
+Dễ|쉬움
+Khó|어려움
+Cực khó|매우 어려움
+Chân tháp|탑 아래
+Chọn độ khó, chọn mức rồi vào tháp|난이도와 베팅액을 고르고 탑에 들어가세요
+Vào tháp|탑 들어가기
+Chọn một ô ở tầng #|# 층의 칸을 고르세요
+Tầng #: đang giữ # chip|# 층: # 칩 보유 중
+Qua một tầng mới được dừng|한 층을 통과해야 멈출 수 있습니다
+Xuống tháp ở tầng #.|# 층에서 탑을 내려왔습니다.
+Sập bẫy!|함정!
+Mức dễ: mỗi tầng # ô, # ô bẫy.|쉬움: 층마다 # 칸, 그중 함정 # 칸.
+Mức vừa: mỗi tầng # ô, # ô bẫy.|보통: 층마다 # 칸, 그중 함정 # 칸.
+Mức khó: mỗi tầng # ô, # ô bẫy.|어려움: 층마다 # 칸, 그중 함정 # 칸.
+Mức cực khó: mỗi tầng # ô, # ô bẫy.|매우 어려움: 층마다 # 칸, 그중 함정 # 칸.
+Bẫy rút ngẫu nhiên lúc bạn chọn ô.|함정은 칸을 고르는 순간 무작위로 정해집니다.
+Trúng bẫy mất mức đặt; qua đủ # tầng thì tự lấy thưởng.|함정에 걸리면 베팅액을 잃고, # 층을 모두 통과하면 자동으로 받습니다.
+Tổng trả về lý thuyết khoảng #%, dừng ở tầng nào và độ khó nào cũng vậy.|이론 환급률은 약 #%이며, 어느 층에서 멈추든 난이도와 관계없이 같습니다.
+Tầng #, ô #|# 층, # 번 칸
+Tầng #, ô #: bẫy|# 층, # 번 칸: 함정
+Tầng #, ô #: an toàn|# 층, # 번 칸: 안전
+Cào Thẻ|복권 긁기
+Mua thẻ|카드 구매
+Mở hết|모두 열기
+Cào ở đây|여기를 긁으세요
+Lớp phủ để cào|긁는 덮개
+Chọn mức rồi mua thẻ|베팅액을 고르고 카드를 구매하세요
+Chip đã chốt lúc mua. Cào hoặc bấm Mở hết|칩은 구매 시 정산되었습니다. 긁거나 '모두 열기'를 누르세요
+Không trúng.|꽝.
+Không trúng|꽝
+Ba hình giống nhau|같은 것 셋
+Nhận lại|환급
+Vương miện|왕관
+Viên ngọc|보석
+Chuông vàng|금종
+Đèn lồng|등불
+Ngôi sao|별
+Cỏ bốn lá|네잎클로버
+Đồng xu|동전
+Ba vương miện, x#.|왕관 셋, x#.
+Ba viên ngọc, x#.|보석 셋, x#.
+Ba chuông vàng, x#.|금종 셋, x#.
+Ba đèn lồng, x#.|등불 셋, x#.
+Ba ngôi sao, x#.|별 셋, x#.
+Ba cỏ bốn lá, x#.|네잎클로버 셋, x#.
+Ba đồng xu, x#.|동전 셋, x#.
+Hạng giải rút ngẫu nhiên lúc mua theo bảng trên, chip chốt ngay.|당첨 등급은 구매 시 위 표에서 뽑히며 칩이 바로 정산됩니다.
+Cào chỉ để xem.|긁는 것은 확인일 뿐입니다.
+Thẻ không trúng: xáo # hình, mỗi loại đúng # hình, rồi lấy # hình.|꽝 카드: # 개 그림(종류마다 정확히 # 개)을 섞어 # 개를 뽑습니다.
+Thẻ trúng: # hình trúng, # ô còn lại lấy từ các loại khác (mỗi loại nhiều nhất #), rồi xáo vị trí.|당첨 카드: 당첨 그림 # 개, 나머지 # 칸은 다른 종류에서(종류당 최대 # 개) 채운 뒤 위치를 섞습니다.
+Hai hình giống nhau không được gì.|같은 것 둘은 보상이 없습니다.
+Loại nào cũng xếp như nhau, không cố làm cho giống sắp trúng.|모든 종류를 똑같이 배치하며, 아깝게 빗나간 것처럼 꾸미지 않습니다.
+Hệ số là số chip nhận lại, gồm cả giá thẻ.|배수는 카드값을 포함한 환급 칩입니다.
+Poker Đổi Bài|드로우 포커
+Giữ|홀드
+Chạm lá muốn giữ|남길 카드를 누르세요
+Đang có|현재
+Chưa có bộ|아직 족보 없음
+Giữ cả năm lá|다섯 장 모두 홀드
+Đổi # lá|# 장 교환
+Đã đặt|베팅
+Chia năm lá.|카드 다섯 장을 나눕니다.
+Chạm để giữ, rồi đổi các lá còn lại một lần.|눌러서 남기고 나머지를 한 번 교환합니다.
+Trả theo năm lá sau khi đổi.|교환 후 다섯 장으로 지급합니다.
+Tổng trả về lý thuyết khoảng #% khi giữ bài theo cách tối ưu, giữ cách khác thì thấp hơn.|최적으로 남기면 이론 환급률은 약 #%이며, 다른 선택은 더 낮습니다.
+Thỏi vàng|금괴
+Cóc ngậm tiền|돈 두꺼비
+Hồ lô ngọc|옥 조롱박
+Tiền cổ|옛 동전
+Quạt trầm|백단 부채
+Thần Tài|재물신
+# đường trúng|당첨 라인 # 개
+Chưa trúng|꽝
+# Thần Tài|재물신 # 개
+# Thỏi vàng|금괴 # 개
+# Cóc ngậm tiền|돈 두꺼비 # 개
+# Hồ lô ngọc|옥 조롱박 # 개
+# Tiền cổ|옛 동전 # 개
+# Quạt trầm|백단 부채 # 개
+Tượng Thần Tài thay được mọi hình, đường có Thần Tài thay hình được nhân đôi.|재물신은 모든 그림을 대신하며, 재물신이 완성한 라인은 2배를 지급합니다.
+# cách trúng|#가지 당첨 방식
+Ngọc bích|옥 원반
+Trống đồng|청동 북
+Đỉnh đồng|청동 단지
+Cổ kiếm|옛 검
+Hồng ngọc|루비
+Lam ngọc|사파이어
+Lục ngọc|에메랄드
+Mặt nạ ngọc|옥 가면
+La bàn cổ|옛 나침반
+# cột ×|릴 # ×
+# La bàn|나침반 # 개
+Chip nhận cho một cách trúng ở mức đặt #, với # · # · # cột liền nhau|베팅 # 일 때 당첨 방식당 칩 (# · # · # 릴 연속)
+Hình giống nhau ở các cột liền nhau tính từ trái là trúng, ở hàng nào cũng được.|왼쪽부터 이웃한 릴에 같은 그림이 있으면 당첨이며 줄은 상관없습니다.
+Số cách bằng số ô khớp của từng cột nhân với nhau, các hình cộng dồn.|방식 수는 각 릴의 일치 칸 수를 곱한 값이며, 모든 그림을 합산합니다.
+Mặt nạ ngọc chỉ ra ở ba cột giữa và thay mọi hình trừ La bàn.|옥 가면은 가운데 세 릴에 나오며 나침반을 제외한 모든 그림을 대신합니다.
+La bàn tính ở ô bất kỳ, # · # · # cái trở lên.|나침반은 어디에 있어도 셉니다: # · # · # 개 이상.
+Bảng xếp hạng|순위표
+Xem sự kiện|이벤트 보기
+Danh sách sự kiện|이벤트 목록
+Có thưởng chưa nhận|받을 보상 있음
+Hôm nay không hiện nữa|오늘 다시 보지 않기
+Số ván|판수
+Thưởng|보상
+Chưa đủ ván|계속하기
+Chưa đủ điều kiện|아직 조건 미달
+Hết suất|모두 받음
+Tham gia|참여
+Bắt đầu #/#/#|#/#/# 시작
+Bắt đầu #/#/# #:#|#/#/# #:# 시작
+Kết thúc #/#/#|#/#/# 종료
+Kết thúc #/#/# #:#|#/#/# #:# 종료
+Mỗi ngày một lần|하루 한 번
+Tài khoản tạo trong # ngày gần đây|최근 # 일 이내 만든 계정
+Điểm danh # ngày liên tiếp|# 일 연속 출석
+Mỗi người tối đa # lần nhận|1인당 최대 # 회 받기
+Tổng # suất|보상 총 # 개
+Bạn đã nhận đủ số lần của sự kiện này|이 이벤트를 받을 수 있는 횟수를 모두 사용했습니다
+Sự kiện này đã hết suất|이 이벤트의 보상이 모두 소진되었습니다
+Bạn chưa đủ điều kiện nhận|아직 조건을 충족하지 못했습니다
+Đường ra vịnh lớn|큰 만으로 출항
+Chơi càng nhiều ván|많이 플레이할수록
+mở thêm mức thưởng|더 많은 보상이 열립니다
+Sổ nhiệm vụ|임무 수첩
+Thử mỗi trò vài ván để nhận chip|게임마다 몇 판씩 해 보고 칩을 받으세요
+Lì xì tân thủ|신규 세뱃돈
+Quà cho tài khoản mới tạo|새 계정을 위한 선물
+Bảy ngày thắp đèn|7일 등불
+Điểm danh đủ chuỗi để nhận thưởng|연속 출석을 마치면 받을 수 있습니다
+Đi điểm danh|출석하러 가기
+Đang tải…|불러오는 중…
+# tài khoản nhiều chip nhất.|칩 상위 # 계정.
+Chip chỉ để chơi, không có giá trị tiền.|칩은 놀이용이며 현금 가치가 없습니다.
+Đổi điểm|포인트 교환
+Đăng nhập ở mục Tính năng để đổi điểm.|메뉴에서 로그인해 포인트를 교환하세요.
+Khung ảnh|아바타 테두리
+Danh hiệu|칭호
+Nhận # chip|# 칩 받기
+Đã có|보유 중
+Đổi|교환
+Không dùng|없음
+Chưa có món nào.|아직 아이템이 없습니다.
+Đã đổi xong|교환 완료
+Chỉ đổi được đồ dùng trong trò, không đổi ra tiền hay quà.|게임 내 아이템만 제공하며 현금이나 선물은 없습니다.
+Tỉ lệ trả về lý thuyết của trò này: khoảng #%.|이 게임의 이론 환급률: 약 #%.
+Tỉ lệ trả về lý thuyết của trò này: khoảng #% mỗi bước.|이 게임의 이론 환급률: 단계당 약 #%.
+Thắng nhận lại x# mức đặt.|당첨되면 베팅액의 x#를 돌려받습니다.
+# con thì nhận lại x#|# 개 일치 시 x#
+x# tiền đặt.|베팅액의 x#.
+Số đơn nhận lại x#.|숫자 하나는 x#.
+#-#/#-# nhận lại x#.|#-#/#-# 는 x#.
+Đỏ/Đen|빨강/검정
+Chẵn/Lẻ|짝/홀
+Tá và Cột nhận lại x#.|더즌과 컬럼은 x#.
+nhận x#|x# 지급
+Rồng, Hổ nhận lại x#|용과 호랑이는 x#
+Hòa x#|무승부 x#
+Con nhận lại x#|플레이어는 x#
+Cái x#|뱅커 x#
+Đỏ/Đen, Chẵn/Lẻ, #-#/#-# nhận lại x#.|빨강/검정, 짝/홀, #-#/#-# 는 x#.
+Áp dụng như nhau cho mọi người chơi.|모든 플레이어에게 동일합니다.
+Chip lẻ được làm tròn lên hoặc xuống ngẫu nhiên, cơ hội đúng bằng phần lẻ.|칩의 소수 부분은 그 크기와 같은 확률로 올림 또는 내림합니다.
+Trò chơi|게임
+Hôm nay|오늘
+Tìm kiếm|검색
+Thể loại|분류
+★ Yêu thích|★ 즐겨찾기
+Casino Live|라이브 카지노
+Bàn chung, mọi người cùng xem một kết quả. Người chia là hình minh họa.|공용 테이블로 모두 같은 결과를 봅니다. 딜러는 삽화입니다.
+Cần máy chủ|서버 필요
+Đang nối…|연결 중…
+Bàn trống, mời vào|빈 테이블입니다. 앉으세요
+# người đang ngồi|# 명 착석
+Mang về ví|지갑으로 돌아가기
+Bạn còn|보유
+chip ở bàn Live|라이브 테이블의 칩
+Bàn chung|공용 테이블
+Hình minh họa|삽화
+Luật|규칙
+Khóa cược|베팅 마감
+Mở|열림
+Đang nối|연결하는 중
+Mời đặt cược|베팅하세요
+Đã khóa cược|베팅 마감
+Đã khóa cược, chờ mở|베팅 마감, 곧 시작합니다
+Đã khóa cược, đợi ván sau|베팅 마감, 다음 판을 기다리세요
+Đã khóa cược, đợi ván sau.|베팅 마감, 다음 판을 기다리세요.
+Đang mở ván mới|새 판을 시작합니다
+Bàn đang tạm đóng|이 테이블은 지금 닫혀 있습니다
+Bàn này đang tạm đóng.|이 테이블은 지금 닫혀 있습니다.
+Đang nối bàn…|테이블에 입장 중…
+Đang nối lại…|다시 연결 중…
+Mất kết nối, đang nối lại… Cược đã nhận vẫn được giữ.|연결이 끊겨 다시 연결 중… 접수된 베팅은 유지됩니다.
+Bi đang chạy…|공이 굴러갑니다…
+Đang mở…|공개 중…
+Không đủ chip ở bàn|테이블 칩이 부족합니다
+Không đủ chip ở bàn. Mang thêm chip vào.|테이블 칩이 부족합니다. 더 가져오세요.
+Chip ở bàn|테이블 칩
+Ở bàn:|테이블:
+Ví:|지갑:
+Số chip mang vào|가져올 칩
+Mang vào bàn|테이블로 가져오기
+Mang hết về ví|모두 지갑으로 돌리기
+Chỉ xem|구경만 하기
+Ví đang hết chip.|지갑이 비었습니다.
+Rời bàn thì chip còn lại tự về ví. Chip chỉ để chơi, không đổi ra tiền hay quà.|테이블을 떠나면 남은 칩은 지갑으로 돌아갑니다. 칩은 놀이용이며 현금이나 선물로 바꿀 수 없습니다.
+Đã mang # chip vào bàn|# 칩을 테이블로 가져왔습니다
+Đã mang # chip về ví|# 칩을 지갑으로 돌렸습니다
+Ván trước bị ngắt, đã hoàn # chip|지난 판이 중단되어 # 칩을 환불했습니다
+Ván này bị ngắt, chip đặt đã được hoàn.|이 판이 중단되어 베팅을 환불했습니다.
+Cần đăng nhập để ngồi bàn Live|라이브 테이블에 앉으려면 로그인하세요
+Chip ở bàn chung do máy chủ giữ, nên cần có tài khoản.|테이블 칩은 서버가 보관하므로 계정이 필요합니다.
+Bàn Live do máy chủ OmegaVI chia bài và giữ chip. Trang xem thử này không có máy chủ nên chưa vào được.|라이브 테이블은 OmegaVI 서버가 나누고 관리합니다. 이 미리보기 페이지에는 서버가 없어 참여할 수 없습니다.
+Ví vừa thay đổi ở nơi khác, đã nạp số mới. Xem lại rồi bấm lần nữa nếu cần.|지갑이 다른 곳에서 변경되어 다시 불러왔습니다. 확인하고 필요하면 다시 시도하세요.
+Yêu thích|즐겨찾기
+Sự kiện|이벤트
+Vòng quay|행운의 룰렛
+Đổi chip|칩 받기
+Tính năng|메뉴
+Điểm|포인트
+Khách|손님
+Chip|칩
+Đóng|닫기
+Điểm danh mỗi ngày nhận # điểm|매일 출석하면 # 포인트
+Một lượt vòng quay miễn phí mỗi ngày|하루 한 번 무료 룰렛
+Chip chỉ để chơi, không quy đổi ra tiền|칩은 놀이용이며 현금 가치가 없습니다
+Điểm và chip chỉ dùng trong game: không nạp, không rút, không đổi thưởng.|포인트와 칩은 놀이용입니다: 충전, 출금, 경품이 없습니다.
+Chỉ dành cho người từ # tuổi trở lên.|#세 이상만 이용할 수 있습니다.
+Cấp #|레벨 #
+Ghé vịnh mỗi ngày|매일 만에 들르세요
+Điểm danh nhận # điểm|출석하고 # 포인트
+Quay một vòng|돌려 보세요
+Mỗi ngày một lượt miễn phí|매일 한 번 무료
+Bầu cua tôm cá|호리병·게·새우·물고기
+Đặt chip, lắc ba viên, vui là chính|칩을 걸고 주사위 셋을 흔들며 즐기세요
+Mới|신규
+Tạm đóng|종료
+Sắp mở|곧 출시
+Điểm danh|출석
+Đã nhận hôm nay|오늘 받음
+Đang chờ nhận # điểm|# 포인트 받기 대기
+Còn # lượt|# 회 남음
+Còn # lá|카드 # 장 남음
+Lịch sử ván|게임 기록
+# ván gần nhất|최근 # 판
+# điểm = # chip|# 포인트 = # 칩
+Chưa có trò nào ở đây.|아직 게임이 없습니다.
+Bấm ★ trên ô game để thêm vào yêu thích.|게임의 ★을 눌러 즐겨찾기에 추가하세요.
+Đề xuất|추천
+Khám phá|둘러보기
+Trò bất kỳ|아무 게임
+#/# ván|#/# 판
+Không giới hạn ngày|종료일 없음
+Đã nhận|받음
+Nhận|받기
+Chưa có sự kiện nào.|아직 이벤트가 없습니다.
+Nhập mã quà|선물 코드 입력
+Mã quà|선물 코드
+Nhập mã|교환
++# chip|+# 칩
++# điểm|+# 포인트
++# lượt quay|+# 회
+Đã nhận +# chip|+# 칩 받음
+Đã nhận +# điểm|+# 포인트 받음
+Đã nhận +# lượt quay|+# 회 받음
+Sự kiện này không còn nhận được|이 이벤트는 더 받을 수 없습니다
+Mã không đúng hoặc đã hết hạn|코드가 틀렸거나 만료되었습니다
+Bạn đã dùng mã này|이미 사용한 코드입니다
+Điểm danh # ngày|# 일 출석
+Chuỗi hiện tại: # ngày|현재 연속: # 일
+Nhận # điểm|# 포인트 받기
+Vòng quay miễn phí|무료 행운 룰렛
+Mai quay tiếp nhé|내일 다시 돌리세요
+Trúng # điểm!|# 포인트를 땄습니다!
+Quay tiếp|다시 돌리기
+Điểm dùng được: #|사용 가능 포인트: #
+Điểm khóa: #|잠긴 포인트: #
+Đang có # chip|보유 칩: #
+Đổi # điểm|# 포인트 교환
+Chip chỉ để chơi, không đổi ngược ra điểm, tiền hay quà.|칩은 놀이용이며 포인트, 현금, 선물로 되돌릴 수 없습니다.
+Tên trò chơi|게임 이름
+Chơi|플레이
+Xem|보기
+Không thấy trò nào.|게임을 찾을 수 없습니다.
+# trò|게임 # 개
+Chưa chơi ván nào.|아직 플레이한 판이 없습니다.
+Âm thanh|효과음
+Nhạc nền|음악
+Âm lượng|음량
+Giảm chuyển động|움직임 줄이기
+Đồ hoạ|그래픽
+Tự động|자동
+Tự động (Cao)|자동 (높음)
+Tự động (Vừa)|자동 (중간)
+Tự động (Nhẹ)|자동 (낮음)
+Cao|높음
+Nhẹ|낮음
+Ngôn ngữ|언어
+Trò này đang tạm đóng.|이 게임은 지금 닫혀 있습니다.
+Trò này đang được làm, sẽ mở sau.|이 게임은 아직 제작 중입니다.
+Vào ngay|지금 플레이
+Chơi ngay|지금 플레이
+Trò được đề xuất|추천 게임
+Tất cả|전체
+Xúc xắc|주사위
+Bài lá|카드
+Quay hình|릴
+Bàn chơi|테이블
+Giải trí|아케이드
+Tài Xỉu|대소
+Bầu Cua|호리병 게
+Xì Dách|블랙잭
+Cao Thấp|하이 로우
+Xóc Đĩa|동전 흔들기
+Tiến Lên|티엔렌
+TIẾN LÊN|티엔렌
+Miền Nam|남부 규칙
+Phỏm|폼 러미
+Poker Năm Lá|5카드 포커
+Phố Đèn Lồng|등불 거리
+Thị Trấn Bụi Đỏ|붉은 먼지 마을
+Mỏ Vàng Chuột Chũi|두더지 금광
+Rồng Biển Mây|운해의 용
+Xưởng Kẹo Trái Cây|과일 사탕 공방
+Rương Vịnh Biếc|에메랄드 상자
+Mẻ Lưới Đầy|가득 찬 그물
+Long Cung|용궁
+Biển Băng|얼어붙은 바다
+Sông Nước Miền Tây|서쪽 강
+Vực Sâu|심연
+Diều Gặp Gió|연날리기
+Thả Bi|공 떨어뜨리기
+Tài Xỉu Hai Nhịp|두 박자 대소
+Thuyền Vượt Sóng|파도타기
+Đêm Trung Thu|달 축제
+Đảo Kho Báu|보물섬
+Bánh Xe Vịnh|만 룰렛
+Rồng Hổ|용호
+Quà chào vịnh|환영 선물
+Tặng người mới ghé lần đầu|처음 방문한 분께
+Thắp đèn mỗi ngày|매일 등불 켜기
+Mỗi ngày thêm một lượt quay|매일 한 번 추가
+Tay lắc bầu cua|호리병 게 주사위
+Chơi đủ # ván Bầu Cua|호리병 게 # 판 플레이
+Mã vịnh đêm|만의 밤 코드
+Mã tặng trên kênh cộng đồng|커뮤니티 채널 코드
+Không đủ chip.|칩이 부족합니다.
+Thắng # chip|# 칩 획득
+Thua # chip|# 칩 잃음
+Hòa, hoàn chip|무승부, 칩 반환
+Huề vốn|본전
+Đặt cược|베팅하기
+Mở bài|열기
+Đang mở bài|여는 중
+chạm để xem ngay|눌러서 건너뛰기
+Hoàn chip|칩 반환됨
+Chọn Tài hoặc Xỉu|대 또는 소를 고르세요
+Tài|대
+Xỉu|소
+Tài #-#|대 #-#
+Xỉu #-#|소 #-#
+Tài x#|대 x#
+Xỉu x#|소 x#
+Chẵn|짝
+Lẻ|홀
+Chẵn x#|짝 x#
+Lẻ x#|홀 x#
+# điểm|# 점
+bộ ba|트리플
+bộ ba #|트리플 #
+hệ số #|# 지급
+đang đặt #|# 베팅
+Đang đặt #|베팅 #
+# đang đặt #|#, # 베팅
+Thắng ăn #:#.|당첨은 #:# 지급.
+Ba viên giống nhau thì cả hai cửa đều thua.|트리플이면 양쪽 모두 집니다.
+Chạm vào con vật để đặt|동물을 눌러 베팅
+Lắc|흔들기
+Lắc (#)|흔들기 (#)
+Cược lại|같은 베팅
+Gấp đôi|두 배
+Hoàn trả trung bình khoảng #%|평균 환급률 약 #%
+Xóc (#)|흔들기 (#)
+Xóa đặt|베팅 지우기
+Xóa|지우기
+Ra #, #, # con thì ăn #, #, # lần tiền đặt.|#, #, # 개 일치 시 베팅액의 #, #, # 배 지급.
+Đặt thêm hoặc bấm Lắc|베팅을 추가하거나 '흔들기'를 누르세요
+Đặt thêm hoặc bấm Xóc|베팅을 추가하거나 '흔들기'를 누르세요
+Bầu|호리병
+Cua|게
+Tôm|새우
+Cá|물고기
+Gà|닭
+Nai|사슴
+Bài úp|뒤집힌 카드
+Nhà cái|딜러
+Nhà cái: #|딜러: #
+Bạn|나
+Bạn: #|나: #
+Chọn mức rồi chia bài|베팅액을 고르고 카드를 돌리세요
+Rút thêm|히트
+Dừng|스탠드
+Dừng (#)|그만 (#)
+Chia bài|돌리기
+Chia bài (#)|돌리기 (#)
+Chia (#)|돌리기 (#)
+Gần # hơn thì thắng, quá # là thua.|#에 가까우면 승리, #을 넘으면 패배.
+Nhà cái rút tới #.|딜러는 #까지 받습니다.
+Hai lá đầu được # ăn #:#.|두 장으로 #이면 #:# 지급.
+Đang giữ # chip|# 칩 보유 중
+đang giữ # chip|# 칩 보유 중
+Đang giữ # chip (x#)|# 칩 보유 중 (x#)
+Chọn mức rồi lật lá đầu|베팅액을 고르고 첫 카드를 뒤집으세요
+Cao hơn x#|하이 x#
+Không có lá cao hơn|더 높은 카드 없음
+Không có lá thấp hơn|더 낮은 카드 없음
+Thấp hơn x#|로우 x#
+Dừng, lấy #|멈추고 # 받기
+Lật bài|뒤집기
+Đoán lá sau cao hay thấp hơn.|다음 카드가 높을지 낮을지 맞혀 보세요.
+Bằng nhau tính là thua.|같은 숫자는 패배입니다.
+A lớn nhất, # nhỏ nhất.|A가 가장 높고 #이 가장 낮습니다.
+Đúng!|정답!
+Viên đầu ra #.|첫 주사위는 #입니다.
+Đặt thêm hoặc mở luôn|베팅을 추가하거나 바로 여세요
+Nhịp #: chọn Tài hoặc Xỉu|# 박자: 대 또는 소 선택
+Nhịp #: Tài # x#|# 박자: 대 # x#
+Nhịp #: Xỉu # x#|# 박자: 소 # x#
+Mở luôn|바로 열기
+Tổng #-# là Tài, #-# là Xỉu, tính cả bộ ba.|합 #-#은 대, #-#은 소이며 트리플도 포함합니다.
+Mở viên đầu xong hệ số đổi theo, bạn được đặt thêm một lần ở cửa bất kỳ.|첫 주사위가 열리면 배당이 바뀌고 어느 쪽이든 한 번 더 베팅할 수 있습니다.
+# đỏ|빨강 #
+# trắng|하양 #
+# đỏ x#|빨강 # x#
+# trắng x#|하양 # x#
+# đỏ # trắng|빨강 # 하양 #
+# trắng # đỏ|하양 # 빨강 #
+# đỏ # trắng x#|빨강 # 하양 # x#
+# trắng # đỏ x#|하양 # 빨강 # x#
+Chạm vào cửa để đặt|칸을 눌러 베팅
+Đỏ|빨강
+Trắng|하양
+Đen|검정
+đỏ|빨강
+đen|검정
+xanh|초록
+Bốn đồng, mỗi đồng ra đỏ hoặc trắng.|동전 네 개가 각각 빨강 또는 하양으로 떨어집니다.
+Chẵn hay Lẻ tính theo số mặt đỏ, # đỏ là Chẵn.|짝·홀은 빨간 면 수로 정합니다. 빨강 #개는 짝입니다.
+Sảnh rồng|로열 플러시
+Sảnh rồng!|용의 스트레이트!
+Thùng phá sảnh|스트레이트 플러시
+Tứ quý|포카드
+Cù lũ|풀하우스
+Thùng|플러시
+Sảnh|스트레이트
+Ba lá|같은 것 셋
+Hai đôi|투 페어
+Đôi J trở lên|J 페어 이상
+Không có bộ|족보 없음
+Chọn mức rồi quay|베팅액을 고르고 돌리세요
+Quay|돌리기
+Quay (#)|돌리기 (#)
+Quay nhanh|빠른 스핀
+Năm đường: ba hàng ngang và hai đường chéo.|5개 라인: 가로 세 줄과 대각선 두 줄.
+Mức đặt chia đều cho năm đường.|베팅액은 5개 라인에 똑같이 나뉩니다.
+Ngọc trai thay được mọi hình.|진주는 모든 그림을 대신합니다.
+# đường trúng.|당첨 라인 # 개.
+Êm|잔잔함
+Vừa|보통
+Gắt|와일드
+Chọn mức rồi thả bi|베팅액을 고르고 공을 떨어뜨리세요
+Thả bi|공 떨어뜨리기
+Bi chạm chốt thì rẽ trái hoặc phải, cơ hội như nhau.|핀마다 공이 같은 확률로 왼쪽이나 오른쪽으로 갑니다.
+Rơi ô nào nhận mức đặt nhân số trên ô.|공이 들어간 칸의 배수가 베팅액에 곱해집니다.
+Mức Gắt có ô lớn hơn nhưng dễ thua hơn.|와일드는 칸의 배수가 크지만 더 자주 잃습니다.
+Bi đang rơi...|공이 떨어지는 중...
+Ô x#.|x# 칸입니다.
+Biển êm|잔잔한 바다
+Gợn sóng|잔물결
+Biển động|거친 바다
+Giông bão|폭풍
+Đã qua # con sóng|파도 # 개 통과
+Đã qua # sóng|파도 # 개 통과
+Bến|항구
+Thuyền đã rời bến, vượt con sóng đầu|배가 떠났습니다. 첫 파도를 타세요
+Chọn biển, chọn mức rồi ra khơi|바다와 베팅액을 고르고 출항하세요
+Vượt sóng|파도타기
+Cập bến, lấy #|정박하고 # 받기
+Ra khơi|출항
+Mỗi con sóng ở biển êm có #% qua được.|잔잔한 바다의 파도는 #% 확률로 통과합니다.
+Mỗi con sóng ở gợn sóng có #% qua được.|잔물결의 파도는 #% 확률로 통과합니다.
+Mỗi con sóng ở biển động có #% qua được.|거친 바다의 파도는 #% 확률로 통과합니다.
+Mỗi con sóng ở giông bão có #% qua được.|폭풍의 파도는 #% 확률로 통과합니다.
+Lật thuyền thì mất mức đặt.|배가 뒤집히면 베팅액을 잃습니다.
+Qua đủ # sóng tự cập bến.|파도 # 개 후 자동으로 정박합니다.
+Cập bến sau # sóng.|파도 # 개 후 정박했습니다.
+Sóng đánh lật thuyền.|파도에 배가 뒤집혔습니다.
+Thắng lớn|대박
+Xem thử|미리보기
+Minh họa|데모
+Chạm để tắt|눌러서 닫기
+Thắng Lớn|빅 윈
+Đại Thắng|휴지 윈
+Siêu Thắng|슈퍼 윈
+Chạm để tiếp tục|눌러서 계속
+Ngọc trai|진주
+Sao biển|불가사리
+San hô|산호
+Vỏ ốc|조개
+Sóng|파도
+# Ngọc trai|진주 # 개
+# Sao biển|불가사리 # 개
+# San hô|산호 # 개
+# Vỏ ốc|조개 # 개
+# Sóng|파도 # 개
+Tá #-#|더즌 #-#
+Tá #-# đang đặt #|더즌 #-#, # 베팅
+Cột #|컬럼 #
+Cột # đang đặt #|컬럼 #, # 베팅
+#-# đang đặt #|#-#, # 베팅
+Chưa có ván nào|아직 기록 없음
+Lịch sử # ván, mới nhất bên phải|최근 # 판, 오른쪽이 최신
+Đặt lại|같은 베팅
+Đặt lại (#)|같은 베팅 (#)
+Đặt thêm cửa khác hoặc bắt đầu|베팅을 더하거나 시작하세요
+Đã đặt lại như ván trước|지난 판과 같은 베팅
+Bánh xe|휠
+Bi ở ô # đỏ|공이 # 빨강
+Bi ở ô # đen|공이 # 검정
+Bi ở ô # xanh|공이 # 초록
+Số #|숫자 #
+Số # đỏ|숫자 # 빨강
+Số # đen|숫자 # 검정
+Số # xanh|숫자 # 초록
+Ra # đỏ|# 빨강에 들어감
+Ra # đen|# 검정에 들어감
+Ra # xanh|# 초록에 들어감
+Ra # xanh.|# 초록에 들어감.
+Chọn chip rồi chạm vào ô để đặt|칩을 고르고 칸을 눌러 베팅
+Chọn chip rồi chạm vào cửa để đặt|칩을 고르고 쪽을 눌러 베팅
+Bánh xe một số #, # ô.|# 하나짜리 휠, 칸 # 개.
+Số đơn ăn #:#.|단일 숫자는 #:# 지급.
+Đỏ/Đen, Chẵn/Lẻ, #-#/#-# ăn #:#.|빨강/검정, 짝/홀, #-#/#-# 는 #:# 지급.
+Tá và Cột ăn #:#.|더즌과 컬럼은 #:# 지급.
+Ra số # thì mọi cửa ngoài đều thua.|#이 나오면 바깥 베팅은 모두 집니다.
+Cửa nào cũng trả về trung bình #%.|모든 베팅은 평균 #%를 돌려줍니다.
+Con|플레이어
+Cái|뱅커
+Hòa|타이
+ăn #:#|#:# 지급
+Hòa #|타이 #
+Con #|플레이어 #
+Cái #|뱅커 #
+Rồng #|용 #
+Hổ #|호랑이 #
+Giày # bộ, trộn lại mỗi ván.|# 덱 슈, 매 판 섞습니다.
+A tính #, #-J-Q-K tính #, lấy hàng đơn vị.|A는 #, #-J-Q-K는 #이며 끝자리만 씁니다.
+Rút lá thứ ba theo luật chuẩn.|세 번째 카드는 표준 규칙을 따릅니다.
+Hòa thì cửa Con, Cái được hoàn chip.|타이면 플레이어와 뱅커 베팅을 돌려줍니다.
+Trả về trung bình: Con #%|평균 환급률: 플레이어 #%
+Cái #%|뱅커 #%
+Hòa #%.|타이 #%.
+Tiền thắng cửa Cái làm tròn xuống: đặt # ăn # (còn #%), đặt bội số của # thì đủ.|뱅커 당첨금은 내림합니다: # 베팅에 # 획득(환급률 #%). # 배수는 전액 지급합니다.
+Con thắng.|플레이어 승.
+Cái thắng.|뱅커 승.
+Hòa.|타이.
+Rồng|용
+Hổ|호랑이
+Rồng thắng.|용 승.
+Hổ thắng.|호랑이 승.
+Hòa: cửa Rồng, Hổ được hoàn một nửa|타이: 용과 호랑이 베팅은 절반 반환
+Mỗi bên một lá từ giày # bộ, trộn lại mỗi ván.|# 덱 슈에서 각각 한 장, 매 판 섞습니다.
+A nhỏ nhất, K lớn nhất, không tính chất.|A가 가장 낮고 K가 가장 높으며 무늬는 따지지 않습니다.
+Hòa thì cửa Rồng, Hổ được hoàn một nửa (làm tròn xuống).|타이면 용과 호랑이에 절반을 반환합니다(내림).
+Trả về trung bình: Rồng, Hổ #%|평균 환급률: 용, 호랑이 #%
+Đỏ #|빨강 #
+Đen #|검정 #
+Xanh #|초록 #
+Đứt dây!|줄이 끊어졌습니다!
+Đứt dây|끊김
+Đã thu dây|회수 완료
+Diều đang lên.|연이 올라갑니다.
+Thu dây trước khi đứt!|줄이 끊어지기 전에 감으세요!
+Chọn mức rồi thả diều|베팅액을 고르고 연을 날리세요
+Thu ở #x.|#x에서 회수.
+Dây đứt ở #x|#x에서 줄 끊김
+Dây đứt ở #x.|#x에서 줄이 끊어졌습니다.
+# điểm đứt gần nhất|최근 # 끊김 지점
+Diều bay trên trời|하늘의 연
+Sẵn sàng thả|비행 준비
+Đang bay|비행 중
+Tự thu ở #x|#x에서 자동 회수
+Thu dây|감기
+Thu dây · #|감기 · #
+Tự thu ở x|자동 회수 배수 x
+tắt|끔
+Thả diều|연 날리기
+Hệ số bắt đầu #x và tăng dần.|배수는 #x에서 시작해 올라갑니다.
+Thu dây kịp thì nhận mức đặt nhân hệ số (làm tròn xuống), dây đứt thì mất.|제때 감으면 베팅액 × 배수(내림)를 받고, 줄이 끊어지면 잃습니다.
+Thu được từ #x.|#x부터 감을 수 있습니다.
+Cơ hội dây còn tới mốc x là # / x; có ván đứt ngay ở #x.|x에 도달할 확률은 # / x이며, 일부 판은 #x에서 바로 끊어집니다.
+Trần #x.|상한 #x.
+Đóng cửa sổ diều vẫn bay.|창을 닫아도 연은 계속 납니다.
+Hệ số nhận tính lúc máy chủ nhận được lệnh thu.|배수는 서버가 회수 요청을 받은 시점 기준입니다.
+Ô tự thu cần số từ # trở lên, hoặc để trống|자동 회수는 # 이상의 숫자를 넣거나 비워 두세요
+Hàng # cột #: ô chưa lật|# 행 # 열: 덮임
+Hàng # cột #: bẫy|# 행 # 열: 함정
+Hàng # cột #: ngọc|# 행 # 열: 진주
+Lật một ô trên đảo|섬의 칸을 뒤집으세요
+Chọn số bẫy, chọn mức rồi lên đảo|함정 수와 베팅액을 고르고 상륙하세요
+Trúng bẫy!|함정에 걸렸습니다!
+Mang về # viên ngọc.|진주 # 개를 가져왔습니다.
+Bẫy|함정
+Số bẫy|함정
+# bẫy|함정 # 개
+Ô kế tiếp|다음 칸
+Ô đầu tiên|첫 칸
+Lấy # chip|# 칩 받기
+Lật ít nhất một ô|먼저 칸을 뒤집으세요
+Lên đảo|상륙
+Đảo có # ô, trong đó # ô là bẫy (cua dữ hoặc sóng xoáy), chọn ngẫu nhiên lúc bắt đầu.|섬에는 # 칸이 있고, # 칸은 함정(화난 게 또는 소용돌이)이며 시작할 때 무작위로 배치됩니다.
+Mỗi ô ngọc làm hệ số tăng: # chia cho cơ hội sống sót tới đó, làm tròn xuống.|진주마다 배수가 오릅니다: #을 그만큼 갈 확률로 나누고 내림합니다.
+Dừng lúc nào cũng được; trúng bẫy mất mức đặt.|언제든 멈출 수 있고, 함정은 베팅액을 가져갑니다.
+Lật hết ô ngọc thì tự lấy thưởng.|진주를 모두 뒤집으면 자동으로 받습니다.
+Cá cơm|멸치
+Cá hề|흰동가리
+Cá bướm|나비고기
+Cá nóc|복어
+Cá đuối|가오리
+Rùa biển|바다거북
+Mực ống|오징어
+Cá kiếm|황새치
+Cá mập|상어
+Rồng biển|해룡
+Rồng biển xuất hiện!|해룡이 나타났다!
+Cá neon|네온피시
+Cá đuôi vàng|방어
+Cá vàng|금붕어
+Cá chép hoa|비단잉어
+Cá tiên|에인절피시
+Hải mã ngọc|옥 해마
+Cua giáp|갑옷 게
+Ốc anh vũ|앵무조개
+Bạch tuộc đỏ|붉은 문어
+Cá rồng vàng|황금 아로와나
+Nghê biển|바다 수호수
+Rùa rồng|용거북
+Rùa rồng thức giấc!|용거북이 깨어났다!
+Cá tuyết con|새끼 대구
+Tôm hồng|분홍 크릴
+Cá cờ băng|얼음 돛새치
+Chim cánh cụt|펭귄
+Hải cẩu đốm|점박이물범
+Cua tuyết|대게
+Kỳ lân biển|일각고래
+Cá voi trắng|흰고래
+Cá voi sát thủ|범고래
+Cá voi lưng gù|혹등고래
+Cá voi lưng gù ngoi lên!|혹등고래가 떠오른다!
+Ốc bươu|우렁이
+Ếch đồng|들개구리
+Tôm càng xanh|민물새우
+Cua đồng|논게
+Cá lóc|가물치
+Rái cá|수달
+Trâu nước|물소
+Rắn hổ mây|킹코브라
+Ba ba núi|산거북
+Cá sấu chúa|악어왕
+Cá sấu chúa nổi lên!|악어왕이 나타났다!
+Cá đèn lồng|초롱아귀
+Cá dải lụa|산갈치
+Cá mâm lửa|불 디스커스
+Sứa đèn|등불 해파리
+Cá cần câu|아귀
+Rùa pha lê|수정 거북
+Mực lửa|불 오징어
+Cá kiếm vàng|황금 황새치
+Tàu ngầm vàng|황금 잠수함
+Thủy quái|바다 괴물
+Thủy quái vực sâu trỗi dậy!|심해 괴물이 솟아오른다!
+Sân Long Cung.|용궁 뜰.
+Đáy biển băng.|얼음 바다 바닥.
+Khúc sông miền Tây.|서쪽 강 굽이.
+Hội đèn dưới vực.|심해의 등불 잔치.
+Khóa|조준
+Tự bắn|자동
+Băng|얼리기
+Bom|폭탄
+Mồi|미끼
+Cẩm nang|안내
+Trùm|보스
+Cá lớn|큰 물고기
+Cá vừa|중간 물고기
+Cá nhỏ|작은 물고기
+Nút và kỹ năng|버튼과 기술
+Tắt máy chơi cùng|봇 숨기기
+Bật máy chơi cùng|봇 보이기
+Đang bắn # chip mỗi viên.|발당 # 칩으로 발사 중.
+Bấm vào con muốn ưu tiên khi khóa mục tiêu.|조준이 우선할 물고기를 누르세요.
+Tỉ lệ bắt #%|포획 확률 #%
+Bắt được nhận #|포획 시 # 지급
+Chạm vào cá để khóa|물고기를 눌러 조준
+Tự bắn đã hết lượt, bấm lại để bắn tiếp|자동 발사가 끝났습니다. 다시 누르면 계속
+Vòng nổ chưa có cá, không tốn chip|폭발 범위에 물고기가 없어 칩을 쓰지 않았습니다
+Kéo vòng nổ tới đàn cá rồi thả tay|폭발 고리를 물고기 위로 끌어다 놓으세요
+: đạn đuổi theo đúng con đã chọn, bỏ qua con khác.|: 선택한 물고기를 쫓고 다른 물고기는 지나칩니다.
+Chạm vào cá để đổi con.|다른 물고기를 누르면 바뀝니다.
+: bắn liên tục tối đa # viên rồi tắt, mỗi viên vẫn trừ chip như thường.|: 최대 # 발 쏘고 멈추며, 발마다 칩이 듭니다.
+Tắt khi đổi súng, hết chip hoặc rời trò.|포를 바꾸거나 칩이 떨어지거나 나가면 멈춥니다.
+: cá đứng yên # giây, miễn phí, hồi # giây.|: 물고기가 # 초 멈춤, 무료, 대기 # 초.
+: kéo vòng tròn tới chỗ muốn rồi thả tay.|: 고리를 원하는 곳에 끌어다 놓으세요.
+Mỗi con trong vòng tính là một viên, tối đa # con; số chip trừ hiện trên vòng trước khi thả.|안의 물고기 한 마리가 한 발이며 최대 # 마리입니다. 비용은 놓기 전에 고리에 표시됩니다.
+: gọi thêm một đàn cá, miễn phí, hồi # giây.|: 물고기를 더 부릅니다. 무료, 대기 # 초.
+Kỹ năng không đổi tỉ lệ bắt: mỗi viên trúng cá luôn trả về lý thuyết #%.|기술은 확률을 바꾸지 않습니다: 명중마다 이론 환급률은 #%입니다.
+Ba súng còn lại do máy điều khiển, không phải người thật.|나머지 세 포는 실제 사람이 아닌 봇입니다.
+Điểm của máy chỉ để xem, không lấy và không cộng chip của bạn.|봇 점수는 보여주기용이며 내 칩을 가져가거나 더하지 않습니다.
+Con nào ai bắt được thì người đó nhận; viên của bạn vẫn đúng tỉ lệ như khi chơi một mình.|물고기는 잡은 사람의 것이며, 내 발의 확률은 혼자 할 때와 같습니다.
+Kỹ năng, khóa mục tiêu và súng máy không đổi tỉ lệ này.|기술, 조준, 봇 포는 이를 바꾸지 않습니다.
+Khóa mục tiêu và kỹ năng|조준과 기술
+Cẩm nang: danh sách cá, hệ số và kỹ năng|안내: 물고기 목록, 배수, 기술
+Hoàn|환불
+Kéo lưới|그물 걷기
+Kéo lưới: # viên, bắn #|걷음: # 발, # 사용
+Viên|발사 수
+Lãi lỗ|그물
+Chip mỗi viên|발당 칩
+Luật và hệ số|규칙과 확률
+Vịnh cá.|물고기 만.
+Chạm hoặc giữ để bắn lưới; phím mũi tên xoay súng, phím cách để bắn|누르거나 길게 눌러 그물을 쏩니다. 화살표 키로 조준, 스페이스로 발사
+Chạm vào đâu súng bắn về đó, giữ tay để bắn liên tục.|눌러서 그곳으로 쏘고, 길게 누르면 연사합니다.
+Mỗi viên tốn đúng mức đã chọn.|발마다 고른 금액이 듭니다.
+Viên trúng cá có tỉ lệ bắt bằng #% chia cho hệ số của cá; bắt được thì nhận mức đạn nhân hệ số.|명중 시 포획 확률은 #%를 물고기 배수로 나눈 값이며, 잡으면 발 금액 × 배수를 지급합니다.
+Trả về lý thuyết #% trên mỗi viên trúng cá, không phụ thuộc người chơi hay các viên trước.|이론 환급률은 명중당 #%이며, 누가 하든 이전에 무슨 일이 있었든 같습니다.
+Mỗi viên chỉ tính một con, lưới bung chỉ là hình.|한 발은 물고기 한 마리만 셉니다. 그물이 퍼지는 것은 그림일 뿐입니다.
+Đạn nảy tường, không trúng con nào thì được hoàn chip.|탄은 벽에 튕기며, 아무것도 맞히지 못하면 환불됩니다.
+Bấm Kéo lưới hoặc đóng trò để ghi mẻ vào lịch sử.|'그물 걷기'를 누르거나 게임을 닫으면 어획이 기록됩니다.
+Mẻ dở vẫn còn, bắn tiếp hoặc bấm Kéo lưới|어획이 아직 열려 있습니다: 계속 쏘거나 '그물 걷기'를 누르세요
+Chạm vào cá để bắn|물고기를 눌러 쏘기
+Vị trí của bạn|내 위치
+Chọn sảnh|홀 선택
+Đổi Pháo|대포 사용
+Súng thường|일반 총
+miễn phí|무료
+phí #|요금 #
+Đã về súng thường|일반 총으로 돌아왔습니다
+Đang dùng pháo|대포 사용 중
+Đang chờ máy chủ, súng tạm dừng|서버 응답 대기 중, 발사 일시 중지
+Giá pháo vừa đổi. Bấm Đổi Pháo lại để xem giá mới.|대포 가격이 방금 바뀌었습니다. 대포 사용을 다시 눌러 새 가격을 확인하세요.
+Mức đạn này không còn trong sảnh. Đóng trò rồi mở lại.|이 베팅액은 홀에 더 이상 없습니다. 게임을 닫았다가 다시 여세요.
+Chưa đổi sang pháo.|아직 대포로 바꾸지 않았습니다.
+mỗi viên # chip|한 발 #칩
+Đổi sang pháo?|대포로 바꿀까요?
+Phí # chip, không hoàn.|요금 #칩, 환불되지 않습니다.
+Mỗi viên trừ x# mức đạn, tỉ lệ bắt x#, bắn chậm hơn # lần.|한 발에 베팅의 x#, 포획 확률 x#, #배 느리게 발사합니다.
+Đổi, trừ # chip|#칩 내고 변경
+Thôi|취소
+Không đủ chip để đổi pháo: phí #, bạn còn #.|대포로 바꿀 칩이 부족합니다. 요금 #, 보유 #.
+Không đủ chip để đổi pháo.|대포로 바꿀 칩이 부족합니다.
+Chọn sảnh có mức đạn nhỏ hơn hoặc|발당 금액이 더 작은 홀을 고르거나
+Phí đổi pháo # chip.|대포 요금 #칩.
+Mọi mức đạn bắn cùng một nhịp.|모든 베팅액이 같은 속도로 발사됩니다.
+Tỉ lệ bắt #% · Pháo #%|포획 #% · 대포 #%
+Pháo #%|대포 #%
+Pháo|대포
+Phí mỗi lần đổi sang pháo: # chip.|대포로 바꿀 때마다 요금 #칩.
+Phí không hoàn khi về súng thường hoặc rời bàn.|일반 총으로 돌아가거나 자리를 떠나도 요금은 환불되지 않습니다.
+Mỗi viên pháo trừ x# mức đạn.|대포는 한 발마다 베팅의 x#를 차감합니다.
+Tỉ lệ bắt nhân x#, cao nhất #%.|포획 확률에 #를 곱하며 최대 #%입니다.
+Pháo bắn chậm hơn # lần.|대포는 #배 느리게 발사합니다.
+Tiền thắng vẫn là mức đạn nhân hệ số của cá.|당첨금은 그대로 베팅 × 물고기 배수입니다.
+Viên trượt được hoàn đúng số chip đã trừ.|빗나간 탄은 차감된 만큼 그대로 환급됩니다.
+Trả về lý thuyết mỗi viên pháo trúng cá, chưa tính phí đổi: #%.|대포 명중당 이론 환급률(변경 요금 제외): #%.
+Trả về lý thuyết mỗi viên pháo trúng cá, chưa tính phí đổi: từ #% đến #% tùy loài.|대포 명중당 이론 환급률(변경 요금 제외): 어종에 따라 #%~#%.
+Mỗi viên súng thường tốn đúng mức đã chọn, viên pháo tốn theo giá ghi trong cẩm nang.|일반 탄은 선택한 금액, 대포 탄은 안내서의 가격이 듭니다.
+Sảnh Thường|일반 홀
+Sảnh Lớn|큰 홀
+đạn # chip|한 발 #칩
+đạn #|발당 #
+Các sảnh chỉ khác nhau ở mức đạn, hệ số và tỉ lệ bắt như nhau.|홀은 발당 금액만 다르고 배수와 포획 확률은 같습니다.
+Không nối được máy chủ|서버에 연결할 수 없습니다
+Tiến độ vừa được cập nhật ở nơi khác.|진행 상황이 다른 곳에서 업데이트되었습니다.
+Đã nạp bản mới nhất.|최신 버전을 불러왔습니다.
+Mất kết nối máy chủ.|서버 연결이 끊겼습니다.
+Sẽ tự lưu lại, bạn đừng đóng trang.|자동으로 다시 저장됩니다. 페이지를 열어 두세요.
+Bạn đã đăng xuất.|로그아웃 상태입니다.
+Đã đăng xuất.|로그아웃했습니다.
+Hãy đăng nhập lại|다시 로그인하세요
+Đăng nhập ở mục Tính năng để nhập mã quà|코드를 사용하려면 메뉴에서 로그인하세요
+Đăng ký|가입
+Đăng ký mới|가입
+Đăng nhập|로그인
+Đăng xuất|로그아웃
+Tên|이름
+Mật khẩu|비밀번호
+Mật khẩu và tài khoản|비밀번호와 계정
+Mật khẩu hiện tại|현재 비밀번호
+Mật khẩu mới|새 비밀번호
+Đổi mật khẩu|비밀번호 변경
+Đổi xong, các máy khác sẽ bị đăng xuất.|다른 기기에서는 로그아웃됩니다.
+Đã đổi mật khẩu.|비밀번호를 변경했습니다.
+Gõ mật khẩu để xóa tài khoản|계정을 삭제하려면 비밀번호를 입력하세요
+Xóa là mất hết chip, điểm và tiến độ, không lấy lại được.|모든 칩, 포인트, 진행 상황이 사라지며 되돌릴 수 없습니다.
+Xóa tài khoản|계정 삭제
+Đã xóa tài khoản.|계정을 삭제했습니다.
+Tên từ # ký tự, mật khẩu từ # ký tự.|이름은 # 자 이상, 비밀번호는 # 자 이상.
+Hãy nhớ mật khẩu: chưa có cách lấy lại.|비밀번호를 기억하세요. 아직 복구할 수 없습니다.
+Chuyển tiến độ khách sang tài khoản này|손님 진행 상황을 이 계정으로 옮기기
+Tiến độ khách vẫn giữ trên máy này, đăng xuất là thấy lại.|손님 진행 상황은 이 기기에 남으며, 로그아웃하면 다시 볼 수 있습니다.
+Tạo tài khoản|계정 만들기
+Đã có tài khoản|계정이 있습니다
+Chưa lưu được tiến độ mới nhất.|최신 진행 상황이 아직 저장되지 않았습니다.
+Vẫn đăng xuất?|그래도 로그아웃할까요?
+Tiến độ được lưu trên máy chủ.|진행 상황은 서버에 저장됩니다.
+Tài khoản|계정
+Bạn đang chơi kiểu khách.|손님으로 플레이 중입니다.
+Có tài khoản thì chơi tiếp được trên máy khác và nhập được mã quà.|계정이 있으면 다른 기기에서도 플레이하고 코드를 쓸 수 있습니다.
+Sai tên hoặc mật khẩu.|이름 또는 비밀번호가 틀렸습니다.
+Tên này đã có người dùng.|이미 사용 중인 이름입니다.
+Tên gồm # đến # chữ cái, số hoặc dấu gạch dưới.|이름은 # 자에서 # 자의 영문, 숫자, 밑줄을 씁니다.
+Tài khoản này đang bị khóa.|이 계정은 잠겼습니다.
+Phiên đã hết, hãy đăng nhập lại.|세션이 끝났습니다. 다시 로그인하세요.
+Bạn đã nhận quà này rồi|이미 받은 선물입니다
+Bạn chưa chơi đủ số ván|플레이한 판이 부족합니다
+Hôm nay bạn đã điểm danh rồi|오늘은 이미 출석했습니다
+Chip chơi kiểu khách ở lại máy này, không chuyển sang tài khoản. Tài khoản mới có quà chào riêng.|게스트 칩은 이 기기에 남으며 계정으로 옮겨지지 않습니다. 새 계정에는 별도의 환영 선물이 있습니다.
+Hôm nay bạn đã hết lượt quay|오늘은 남은 회전이 없습니다
+Cần ít nhất 10 điểm|최소 10포인트가 필요합니다
+Mèo Mun|검은 고양이
+Bác Cú|부엉이 아저씨
+Khỉ Tếu|명랑한 원숭이
+Khỉ Tí|아기 원숭이
+Cáo Lém|꾀돌이 여우
+Ù!|모두 완성!
+Thua ù|풀 멜드에 패배
+Móm|조합 없음
+đã hạ|내려놓음
+# lá|# 장
+Đến lượt bạn: bốc nọc|내 차례: 뽑기
+Đến lượt bạn: ăn được đấy!|내 차례: 이 카드를 가져올 수 있습니다!
+Lượt cuối: đánh # lá, phỏm tự hạ và gửi|마지막 차례: # 장 버리기, 조합은 자동으로 공개됩니다
+Chọn # lá rồi bấm Đánh|# 장을 고르고 '내기'를 누르세요
+Luật chơi|게임 방법
+Người đi đầu # lá, còn lại # lá.|선은 # 장, 나머지는 # 장을 받습니다.
+Đến lượt: bốc nọc, hoặc ăn lá người trước vừa đánh nếu ghép được phỏm, rồi đánh # lá.|차례가 되면 뽑거나, 조합이 되면 마지막 버린 카드를 가져온 뒤 # 장을 버립니다.
+Phỏm là # hoặc # lá cùng bậc, hoặc dây cùng chất từ # lá (A là #, nhỏ nhất).|조합은 같은 숫자 # 장 또는 # 장, 혹은 같은 무늬 # 장 이상의 연속입니다(A는 #로 가장 낮음).
+Lá đã ăn phải nằm trong phỏm, không được đánh ra.|가져온 카드는 조합에 남아야 합니다.
+Mỗi người đánh # lượt; lượt cuối tự hạ phỏm và gửi lá vào phỏm đã hạ.|모두 # 번씩 하며, 마지막 차례에 조합을 내려놓고 카드를 붙입니다.
+Ít điểm lá lẻ nhất thắng, bằng điểm thì ai hạ trước thắng.|남는 점수가 가장 적으면 승리, 같으면 먼저 내려놓은 사람이 승리합니다.
+Không có phỏm là móm (cả bốn cùng móm thì so điểm).|조합이 없으면 꼴찌입니다(아무도 없으면 점수로 결정).
+Ù khi không còn lá lẻ, thắng ngay.|남는 카드 없이 모두 조합하면 즉시 승리합니다.
+Tiền bàn giản lược: mỗi người góp mức cược, người nhất nhận # phần trừ #% phế (làm tròn xuống).|단순 판돈: 모두 베팅하고 승자가 # 몫에서 수수료 #%를 뺀 금액을 받습니다(내림).
+Không tính ăn chốt, không đền.|추가 지불이나 벌칙은 없습니다.
+Bàn đã sẵn, chọn mức rồi chia bài|테이블 준비 완료: 베팅액을 고르고 돌리세요
+Nọc #|더미 #
+Chưa có lá|카드 없음
+Điểm lẻ của bạn: #|내 남은 점수: #
+Điểm lẻ của bạn:|내 남은 점수:
+Lượt #/#|차례 #/#
+Bốc|뽑기
+Ăn|가져오기
+Đánh|플레이
+Xếp bài|정렬
+Ván mới|새 판
+Ván mới (#)|새 판 (#)
+Nhất bàn nhận # chip|승자가 # 칩을 가져갑니다
+Lá đã ăn phải giữ lại trong phỏm|가져온 카드는 조합에 남아야 합니다
+Đánh lá này sẽ phá phỏm có lá đã ăn|가져온 카드가 든 조합이 깨집니다
+Bạn ù!|모두 완성했습니다!
+Đèn xanh|파란 등불
+Đèn tím|보라 등불
+Quạt giấy|종이 부채
+Bánh đào|복숭아 떡
+Trống hội|축제 북
+Mèo tài lộc|행운 고양이
+Đầu lân|사자 머리
+Đèn thần|마법 등불
+Lì xì|복 봉투
+Lì xì (ô bất kỳ)|복 봉투 (어디든)
+PHÚC|복
+THAY|와일드
+MIỄN PHÍ|무료
+Bưởi|포멜로
+Đèn cá chép|잉어 등불
+Đèn ông sao|별 등불
+Bánh trung thu|월병
+Thỏ ngọc|옥토끼
+Chú Cuội|월하노인
+Chị Hằng|달의 여신
+Mặt trăng|달
+Đủ # hình giống nhau là trúng|같은 그림 # 개면 당첨
+Chip nhận cho một dòng ở mức đặt #, với #|베팅 # 일 때 한 라인의 칩 (# 개)
+# hình liền nhau từ trái sang.|왼쪽부터 연속 # 개.
+Đèn thần thay mọi hình trừ Lì xì.|마법 등불은 복 봉투를 제외한 모든 것을 대신합니다.
+Mỗi dòng trả một lần, lấy mức cao nhất; các dòng cộng dồn.|각 라인은 가장 큰 당첨 한 번만 지급하며, 라인은 합산합니다.
+# lì xì trở lên được #|복 봉투 # 개 이상이면 #
+# lượt miễn phí, tiền thắng trong đó nhân #.|무료 스핀 # 회, 당첨 # 배.
+Lượt miễn phí tự chạy, không cộng thêm lượt.|무료 스핀은 자동 진행되며 더 추가되지 않습니다.
+# dòng cố định, mức đặt chia đều cho # dòng:|고정 # 라인, 베팅액은 # 라인에 똑같이 나뉩니다:
+# dòng|# 라인
+Tổng trả về lý thuyết #%.|이론 환급률 #%.
+Tổng trả về lý thuyết khoảng #%.|이론 환급률 약 #%.
+Mỗi ô bốc ngẫu nhiên độc lập.|각 칸은 독립적으로 무작위 추첨됩니다.
+Chip nhận ở mức đặt # khi có #-#|베팅 # 일 때 칩 (#-# 개)
+từ # hình giống nhau ở ô bất kỳ, chưa nhân hệ số.|어디든 같은 그림 # 개 이상(배수 적용 전).
+Hình trúng nổ tung, hình phía trên rơi xuống và hình mới lấp chỗ trống.|당첨 그림이 터지고 위의 그림이 내려오며 새 그림이 채웁니다.
+Hệ số theo từng lần trúng liên tiếp: x#, x#, x#, x#, x#, sau đó giữ x#.|연속 당첨 배수: x#, x#, x#, x#, x#, 이후 x# 유지.
+# cách|# 가지 방식
+Hệ số x#|배수 x#
+Quân A gỗ|나무 A
+Quân K gỗ|나무 K
+Quân Q gỗ|나무 Q
+Ủng da|가죽 부츠
+Nồi đậu|콩 냄비
+Ngựa gỗ|흔들 목마
+Cảnh trưởng Gấu Mèo|너구리 보안관
+Huy hiệu x#|x# 배지
+Tem thư|우표 편지
+Tem thư (ô bất kỳ)|우표 편지 (어디든)
+Đá quặng|광석
+Đèn dầu|기름 등잔
+Cuốc|곡괭이
+Xe goòng|광차
+Mũ đèn|전등 헬멧
+Chuột chũi|두더지
+Cuốc bạc|은 곡괭이
+Cục vàng|금덩이
+Quạt lụa|비단 부채
+Đồng tiền cổ|옛 주화
+Hoa sen|연꽃
+Cá chép|잉어
+Hổ đá|돌 호랑이
+Phượng|봉황
+Ngọc rồng|용의 구슬
+Ngọc rồng (ô bất kỳ)|용의 구슬 (어디든)
+Kẹo chanh|레몬 사탕
+Kẹo nho|포도 사탕
+Kẹo dâu|딸기 사탕
+Kẹo cam|오렌지 사탕
+Kẹo dứa|파인애플 사탕
+Táo bọc đường|사과 사탕
+Tim thạch|하트 젤리
+Kẹo sao|별 사탕
+Thay hình, tính # ô|와일드, # 칸으로 계산
+Phủ kín cột, thay hình|릴 전체를 채우는 와일드
+Từ # cục|금덩이 # 개 이상
+Vào Giữ Vàng|황금 지키기 시작
+Cộng vào hệ số|배수에 더함
+Chip nhận cho mỗi cách ở mức đặt #, với #|베팅 # 일 때 방식당 칩 (# 개)
+# cột liền nhau từ trái sang.|왼쪽부터 릴 # 개 연속.
+Hình giống nhau ở các cột liền nhau, hàng nào cũng được.|이웃한 릴의 그림을 맞춥니다. 줄은 상관없습니다.
+Số cách bằng tích số ô khớp của từng cột.|방식 수는 각 릴의 일치 칸 수를 곱한 값입니다.
+Huy hiệu thay mọi hình trừ Tem thư.|배지는 편지를 제외한 모든 것을 대신합니다.
+# tem trở lên được #|편지 # 개 이상이면 #
+# ngọc trở lên được #|용의 구슬 # 개 이상이면 #
+Cuốc bạc thay mọi hình trừ Cục vàng.|은 곡괭이는 금덩이를 제외한 모든 것을 대신합니다.
+Giữ Vàng|황금 지키기
+Giữ Vàng: cục vàng đứng yên, được # lượt.|황금 지키기: 금덩이는 남고 # 번의 기회를 얻습니다.
+Mỗi ô trống ở mỗi lượt ra vàng với xác suất #%; có cục mới thì đếm lại # lượt.|빈칸마다 기회당 #% 확률로 금이 나오며, 새 금덩이가 나오면 기회가 # 번으로 돌아갑니다.
+Hết lượt thì cộng giá trị mọi cục.|기회가 끝나면 모든 금덩이 값을 더합니다.
+Mỗi cục mang #|금덩이 하나의 값은 #
+# chip, số nhỏ ra nhiều hơn.|# 칩이며, 작은 값이 더 자주 나옵니다.
+Đầy # ô: thưởng thêm # chip, khoảng # trong # ván.|# 칸을 모두 채우면: 추가 # 칩, 확률 약 #/# 판.
+Đầy # ô|# 칸 모두 채움
+Có # lượt, thêm cục mới thì đếm lại|# 번의 기회, 새 금덩이가 나오면 다시 셉니다
+# cục|금덩이 # 개
+Rồng thay mọi hình trừ Ngọc rồng.|용은 용의 구슬을 제외한 모든 것을 대신합니다.
+Ngọc được đếm trước khi rồng phủ cột.|용이 릴을 덮기 전에 구슬을 먼저 셉니다.
+Có trúng thì tổng chip nhân với tổng các số trên Kẹo sao.|당첨금에 별 사탕 숫자의 합을 곱합니다.
+Không có sao thì nhân #.|별이 없으면 # 배입니다.
+Số trên sao: x# ra # phần, x# ra # phần, x# ra # phần, x# ra # phần.|별 숫자: x#는 # 몫, x#는 # 몫, x#는 # 몫, x#는 # 몫.
+# lượt miễn phí|무료 스핀 # 회
+Tiền thắng nhân #|당첨 # 배
+Miễn phí #/#|무료 #/#
+Xong # lượt miễn phí|무료 스핀 # 회 완료
+Tự quay #|자동 스핀 #
+Thắng:|획득:
+Bảng trả thưởng và luật|배당과 규칙
+Chưa trúng.|꽝.
+Nhận #.|# 획득.
+Đã chạy # lượt miễn phí x#|무료 스핀 # 회 진행 x#
+Tổng|합계
+Tổng #|합계 #
+Mặt #|눈 #
+Đôi #|페어 #
+Bộ ba #|트리플 #
+Bộ ba #:|트리플 #:
+Bộ ba bất kỳ|아무 트리플
+Ba bất kỳ|아무 트리플
+Cặp #-#|페어 #-#
+Cặp #-#:|페어 #-#:
+tổng chẵn|합이 짝수
+tổng lẻ|합이 홀수
+Chính|메인
+Ra bộ ba thì Tài, Xỉu, Chẵn, Lẻ đều thua.|트리플이면 대, 소, 짝, 홀 모두 집니다.
+Tổng ba viên đúng bằng số đã chọn, tính cả bộ ba.|주사위 셋의 합이 고른 숫자이며 트리플도 포함합니다.
+Một mặt|한 면
+Mặt ra # viên x#, # viên x#, # viên x#.|그 면이 주사위 # 개면 x#, # 개면 x#, # 개면 x#.
+Cặp|페어
+Cả hai số cùng xuất hiện: x#.|두 숫자가 모두 나옴: x#.
+Đôi, ba|페어, 트리플
+Đôi: ít nhất hai viên.|페어: 주사위 두 개 이상.
+Bộ ba: đủ ba viên.|트리플: 주사위 세 개 모두.
+Chọn cửa, chạm để đặt chip|칸을 골라 눌러서 베팅
+Tổng các ván gần đây|최근 합계
+Số x là tổng chip nhận lại cho mỗi chip đặt ở cửa đó, đã gồm chip đặt.|x 숫자는 그곳에 건 칩 하나당 돌려받는 칩이며 베팅액 포함입니다.
+Được đặt nhiều cửa cùng lúc.|여러 곳에 동시에 베팅할 수 있습니다.
+Trúng #/# số|#/# 개 적중
+Trúng #/# số.|#/# 개 적중.
+Bóng đã ra|뽑힌 공
+Đã chọn # số|# 개 선택함
+Chọn từ # đến # số|# 개에서 # 개 숫자 선택
+# số, trúng:|# 개 숫자, 적중:
+Chưa chọn số|선택한 숫자 없음
+Bớt số lượng chọn nhanh|빠른 선택 줄이기
+Chọn nhanh #|빠른 선택 #
+Thêm số lượng chọn nhanh|빠른 선택 늘리기
+Quay bóng|공 뽑기
+Bỏ qua hoạt cảnh|연출 건너뛰기
+Nặn bát|그릇 살짝 열기
+Kéo bát để mở|그릇을 끌어서 열기
+Các ván gần đây|최근 판
+Luật và bảng trả đầy đủ|규칙과 전체 배당
+Chọn # đến # số trong #.|#~# 개의 숫자를 고릅니다(전체 # 개).
+Máy quay # bóng, không trùng nhau.|기계가 서로 다른 공 # 개를 뽑습니다.
+Chip nhận lại bằng mức đặt nhân hệ số theo số trúng, đã gồm chip đặt.|적중 수에 해당하는 배수 × 베팅액을 받으며 베팅액 포함입니다.
+Mức không ghi thì thua.|표에 없는 적중 수는 패배입니다.
+Chọn #:|# 개 선택:
+Chọn #|# 개 선택
+trúng # x#|# 개 적중 x#
+Chỉ được chọn tối đa # số|최대 # 개까지 고를 수 있습니다
+Bóng đang quay...|공 뽑는 중...
+Đang trúng #|지금까지 # 개 적중
+Bảy Phong|바이 퐁
+Út Diễm|웃 지엠
+Năm Khôi|남 코이
+Tứ quý heo|2 네 장
+Tứ quý heo!|2 네 장!
+Sáu đôi|여섯 쌍
+Sáu đôi!|여섯 쌍!
+CHẶT CHỒNG!|더블 컷!
+CHẶT HEO!|2를 잘랐다!
+Bạn về nhất.|당신이 1등입니다.
+Nhất!|1등!
+Bỏ lượt|패스
+Đang nghĩ…|생각 중…
+Sắp hết!|거의 다 냈습니다!
+Các lá này không thành bộ|이 카드는 조합이 안 됩니다
+Nước đầu phải có #♠|첫 수에는 #♠가 있어야 합니다
+Bạn giữ #♠, hãy đánh trước|#♠를 가지고 있어 먼저 시작합니다
+Tới bạn chặn|이길 차례입니다
+Bạn được đánh tự do|원하는 대로 내세요
+Vòng mới|새 바닥
+Xếp số|숫자순 정렬
+Xếp bộ|조합순 정렬
+Gợi ý|힌트
+Bốn nhà cùng góp #, về nhất nhận # chip.|네 명이 # 씩 걸고, 1등이 # 칩을 받습니다.
+Hũ #|판돈 #
+Bạn đã bỏ lượt|패스했습니다
+# nhỏ nhất, # (heo) lớn nhất.|#이 가장 낮고 #가 가장 높습니다.
+Chất: ♠ < ♣ < ♦ < ♥.|무늬: ♠ < ♣ < ♦ < ♥.
+Bộ: rác, đôi, ba, tứ quý, sảnh từ # lá, đôi thông từ # đôi.|조합: 싱글, 페어, 트리플, 포카드, # 장 이상 스트레이트, # 쌍 이상 연속 페어.
+Sảnh và đôi thông không chứa #.|스트레이트와 연속 페어에는 #를 넣을 수 없습니다.
+Ván đầu ai giữ #♠ đi trước và phải đánh lá đó.|첫 판은 #♠를 가진 사람이 시작하며 반드시 내야 합니다.
+Ván sau người về nhất đi trước.|이후에는 지난 승자가 시작합니다.
+Đã bỏ lượt thì chờ hết vòng.|패스하면 다음 바닥까지 기다립니다.
+# đôi thông chặt # heo.|연속 페어 # 쌍은 # 한 장을 자릅니다.
+Tứ quý chặt # heo hoặc đôi heo.|포카드는 # 한 장 또는 2 페어를 자릅니다.
+# đôi thông chặt heo, đôi heo và tứ quý.|연속 페어 # 쌍은 2, 2 페어, 포카드를 자릅니다.
+Bộ cùng loại lớn hơn chặt bộ nhỏ.|같은 종류는 더 높은 조합이 이깁니다.
+Tới trắng, thắng ngay: tứ quý heo, sảnh rồng # đến A, sáu đôi.|즉시 승리: 2 네 장, #부터 A까지 스트레이트, 여섯 쌍.
+Mỗi nhà góp mức cược.|모두 베팅합니다.
+Về nhất nhận cả bốn phần, trừ #% phế (làm tròn xuống).|1등이 네 몫에서 수수료 #%를 뺀 금액을 가져갑니다(내림).
+Chỉ tính nhất, không phạt thối heo.|1등만 인정하며 남은 2에 벌칙은 없습니다.
+Máy đếm bài đã ra, giả định nhiều cách chia các lá còn ẩn rồi chơi thử để chọn nước. Máy không nhìn bài của bạn, không can thiệp chia bài hay kết quả.|컴퓨터는 나온 카드를 세고, 숨은 카드가 나뉘었을 여러 경우를 가정해 시험해 본 뒤 수를 고릅니다. 당신의 패를 보지 않으며 카드 분배나 결과에 개입하지 않습니다.
+Không chặn được, hãy bỏ lượt|이길 수 없으니 패스하세요
+Chặn được, nhưng nên giữ bài|이길 수 있지만 아껴 두는 게 좋습니다
+Khác|직접 입력
+Tự đặt số chip|베팅 금액 직접 입력
+Số chip muốn đặt|걸 칩
+Từ # đến #, đang có|#부터 #까지, 보유
+Tất tay|올인
+Đặt mức này|이 금액 사용
+Nhập số nguyên từ # đến #|#부터 #까지의 정수를 입력하세요
+Mỗi cửa đặt số nguyên từ # chip.|각 칸에는 # 칩 이상의 정수를 겁니다.
+Các lá đã ra trong lượt|이번 연속에서 나온 카드
+Cao hơn|하이
+Thấp hơn|로우
+trúng #/# bậc|#/# 숫자에서 승리
+✓ Đúng|✓ 정답
+✕ Chưa đúng|✕ 빗나감
+Dừng, lấy|멈추고 받기
+lấy|받기
+# lì xì|복 봉투: #
+# dòng trúng|당첨 라인: #
+Xác suất|배당
+Kết quả gần nhất của bạn|내 최근 결과
+Đang trúng #/# số|지금까지 #/# 개 적중
+Vườn Trái Ngọt|달콤한 과수원
+Mận đỏ|왁스애플
+Chôm chôm|람부탄
+Khế vàng|스타프루트
+Măng cụt|망고스틴
+Thanh long|용과
+Xoài chín|익은 망고
+Dưa hấu|수박
+Ong vàng|황금 벌
+thay mọi trái|모든 과일을 대신
+Hệ số theo lần nổ|터짐마다 배수
+Đủ # trái trên một dây là nổ|과일 # 개가 한 줄에서 터짐
+Lần nổ #|터짐 #
+# dây|# 라인
+Nổ # lần, nhận #.|# 번 터짐, # 획득.
+Chip nhận cho một dây ở mức đặt #, với # · # · # trái liền nhau, chưa nhân hệ số.|베팅 # 일 때 라인당 칩 (과일 # · # · # 개 연속, 배수 적용 전).
+# dây cố định, tính từ cột ngoài cùng bên trái.|고정 # 라인, 가장 왼쪽 열부터 셉니다.
+Mỗi dây trả một lần, các dây cộng dồn.|각 라인은 한 번 지급하며 라인은 합산합니다.
+Ong vàng chỉ ra ở cột #, #, #.|황금 벌은 #, #, # 열에만 나옵니다.
+Trái trúng nổ, trái phía trên rơi xuống và trái mới lấp chỗ trống.|당첨 과일이 터지고 위의 과일이 내려오며 새 과일이 채웁니다.
+Hết dây trúng thì xong ván.|당첨 라인이 없으면 판이 끝납니다.
+Hệ số theo từng lần nổ liên tiếp: x#, x#, x#, x#, x#, sau đó giữ x#.|연속 터짐 배수: x#, x#, x#, x#, x#, 이후 x# 유지.
+Chào @|안녕하세요, @
+Tới lượt @|@ 차례
+Yêu thích @|즐겨찾기 @
+Không chặn được @|@을(를) 이길 수 없습니다
+Đánh @|@ 내기
+Bạn đánh @|당신이 @ 냄
+Bạn đánh @ và hạ bài|당신이 @ 내고 조합 공개
+@ đánh @|@ 님이 @ 냄
+@ đánh @ và hạ bài|@ 님이 @ 내고 조합 공개
+Bạn bỏ lượt|당신이 패스
+@ bỏ lượt|@ 패스
+Bạn bốc nọc|당신이 뽑기
+@ bốc nọc|@ 뽑기
+Bạn đang tính|당신이 생각 중
+@ đang tính|@ 생각 중
+Bạn về nhất|당신이 1등
+@ về nhất|@ 1등
+Bạn ù|당신이 모두 완성
+@ ù|@ 모두 완성
+Bạn đánh|당신 차례
+@ đánh|@ 내는 중
+Bạn ăn @|당신이 @ 가져옴
+@ ăn @|@ 님이 @ 가져옴
+đôi @|@ 페어
+ba con @|@ 트리플
+tứ quý @|@ 포카드
+sảnh @|스트레이트 @
+đôi thông @|연속 페어 @
+# đôi thông|연속 페어 # 쌍
+vừa nổ hũ ở|님 잭팟 당첨:
+, nhận|, 획득
+NỔ HŨ|잭팟
+Quảng cáo|광고
+chip|칩
+Chỉ dành cho người từ # tuổi|#세 이상만 이용 가능
+‹ Về sảnh|‹ 로비로 돌아가기
+Giới thiệu bạn bè|친구 초대
+Đầu tư cùng chúng tôi (trò mô phỏng bằng chip)|함께 투자하기(칩 시뮬레이션 게임)
+Đầu tư cùng chúng tôi|함께 투자하기
+OmegaVI · Giới thiệu bạn bè|OmegaVI · 친구 초대
+OmegaVI · Đầu tư cùng chúng tôi|OmegaVI · 함께 투자하기
+Mã giới thiệu (nếu có)|초대 코드(선택)
+Số điện thoại|전화번호
+Thêm số để xác minh tài khoản sau này.|나중에 계정을 인증하려면 번호를 추가하세요.
+Lưu số|번호 저장
+Nhập số mới để đổi|변경하려면 새 번호를 입력하세요
+đã xác minh|인증됨
+chưa xác minh.|인증 안 됨.
+Gửi mã xác minh sẽ có sau.|인증 코드 발송은 추후 제공됩니다.
+Hoa hồng là chip trong trò chơi|수수료는 게임 칩입니다
+không bán|판매 불가
+không đổi ra tiền|현금 교환 불가
+không đổi quà.|선물 교환 불가.
+không đổi ra tiền.|현금 교환 불가.
+Mã của bạn|내 코드
+Đường dẫn mời|초대 링크
+Chép đường dẫn|링크 복사
+Đã chép|복사됨
+Người giới thiệu bạn|나를 초대한 사람
+Chương trình đang tạm dừng.|프로그램이 일시 중지되었습니다.
+Hoa hồng của bạn đang bị khóa.|수수료가 잠겨 있습니다.
+Chờ nhận|대기 중
+Cấp|등급
+Thành viên|회원
+Đồng|브론즈
+Bạc|실버
+Vàng|골드
+Kim Cương|다이아몬드
+Lên Đồng|브론즈까지
+Lên Bạc|실버까지
+Lên Vàng|골드까지
+Lên Kim Cương|다이아몬드까지
+Đội của bạn (# ngày)|내 팀(#일)
+Tầng # (F#)|#단계(F#)
+F# hoạt động|활동 F#
+Doanh số nhóm|그룹 실적
+cần # F# hoạt động (còn thiếu #) và doanh số nhóm # (còn thiếu #).|활동 F# #명(#명 부족)과 그룹 실적 #(# 부족)이 필요합니다.
+F# hoạt động là F# cược hợp lệ từ # chip.|활동 F#란 유효 베팅이 #칩 이상인 F#입니다.
+Bạn đang ở cấp cao nhất.|최고 등급입니다.
+Cược hợp lệ # ngày|#일간 유효 베팅
+Chưa có ai nhập mã của bạn.|아직 내 코드를 사용한 사람이 없습니다.
+Các cấp và mức hưởng|등급과 혜택
+Hệ số|배수
+Nhận tới|수령 단계
+Quản lý|관리
+Trên cược hợp lệ|유효 베팅 기준
+Trên chip nhận từ sự kiện|이벤트로 받은 칩 기준
+không có|없음
+Thưởng doanh số F# trong tháng|월간 F# 실적 보너스
+Tối đa # chip mỗi ngày.|하루 최대 #칩.
+Chỉ tính bàn do máy chủ rút kết quả (Casino Live).|서버가 결과를 추첨하는 테이블만 인정됩니다(라이브 카지노).
+Sổ hoa hồng|수수료 내역
+Ngày|날짜
+Khoản|항목
+Từ|대상
+Tính trên|계산 기준
+Cược|베팅
+Chip nhận|받은 칩
+Thưởng quản lý|관리 보너스
+Thưởng doanh số|실적 보너스
+Chưa có khoản nào.|아직 내역이 없습니다.
+Đã nhận # chip vào ví.|#칩이 지갑에 추가되었습니다.
+Hãy đăng nhập ở sảnh (mục Tính năng) rồi mở lại trang này.|로비(기능 메뉴)에서 로그인한 뒤 이 페이지를 다시 여세요.
+Trò mô phỏng bằng chip|칩으로 하는 시뮬레이션 게임
+không phải đầu tư thật|실제 투자가 아닙니다
+Đồ thị mô phỏng # phút|#분 모의 차트
+hiện tại #|현재 #
+Chỉ số mô phỏng (để xem|모의 지수(참고용
+không ảnh hưởng mức trả của gói):|상품 지급액에는 영향이 없습니다):
+Các gói|상품
+Đang tạm dừng bán.|판매 일시 중지.
+Gói Mầm|새싹 상품
+Gói Chồi|새순 상품
+Gói Cây|나무 상품
+Giá # chip|가격 #칩
+# kỳ|#회
+mỗi kỳ # ngày|회당 #일
+mỗi kỳ # giờ|회당 #시간
+mỗi kỳ # phút|회당 #분
+Trả # mỗi kỳ|매회 # 지급
+thêm # kỳ cuối|마지막 회에 # 추가
+Tổng nhận #|총 수령 #
+Chưa có gói nào đang mở.|판매 중인 상품이 없습니다.
+Hợp đồng của bạn|내 계약
+Nhận # chip đến hạn|만기된 #칩 받기
+Gói|상품
+Đã nộp|납입
+Kỳ đã nhận|받은 회차
+Đã nhận / tổng|받음 / 합계
+Kỳ tới|다음 회차
+chờ nhận|수령 가능
+xong|완료
+Bạn chưa đăng ký gói nào.|아직 가입한 상품이 없습니다.
+Không hủy giữa chừng được.|도중에 취소할 수 없습니다.
+Đăng ký @ giá @ chip?|@ 상품을 @칩에 가입할까요?
+Đã đăng ký @.|@ 가입 완료.
+Gói này đang tạm dừng.|이 상품은 일시 중지되었습니다.
+Gói đã hết suất, hãy quay lại sau.|상품이 마감되었습니다. 나중에 다시 오세요.
+Chưa tới hạn trả.|아직 지급일이 아닙니다.
+Chưa có hoa hồng để nhận.|받을 수수료가 없습니다.
+Hoa hồng của tài khoản này đang bị khóa.|이 계정의 수수료는 잠겨 있습니다.
+Mã giới thiệu không đúng.|초대 코드가 잘못되었습니다.
+Kiểm tra lại, hoặc để trống ô này.|확인하거나 이 칸을 비워 두세요.
+Mỗi người giữ tối đa # hợp đồng @ cùng lúc.|한 사람당 @ 계약은 동시에 최대 #개입니다.
+Mã giới thiệu và hoa hồng|초대 코드와 수수료
+Mã giới thiệu không đúng. Kiểm tra lại, hoặc để trống ô này.|유효하지 않은 초대 코드입니다. 확인하거나 비워 두세요.
+Hoa hồng là chip trong trò chơi: không bán, không đổi ra tiền, không đổi quà.|수수료는 게임 칩입니다. 판매하지 않으며 현금이나 상품으로 바꿀 수 없습니다.
+Mã giới thiệu của bạn|내 초대 코드
+Sao chép mã|코드 복사
+Sao chép đường dẫn mời|초대 링크 복사
+Đã sao chép|복사됨
+Không sao chép được, hãy bôi đen để chép|복사할 수 없습니다. 글자를 선택하세요
+Tổng hoa hồng|총 수수료
+Cấp của bạn|내 등급
+Người bạn giới thiệu|내가 초대한 사람
+Trạng thái|상태
+Hoa hồng bạn nhận|내 수수료
+Chưa được tính vì cùng địa chỉ mạng|제외: 같은 네트워크 주소
+Hoạt động|활동 중
+Chưa hoạt động|아직 비활동
+Hoa hồng theo nguồn|출처별 수수료
+Nguồn|출처
+Từ F#|F#에서
+Tổng cộng|총합
+Đội của bạn trong # ngày|내 팀, 최근 #일
+Tầng #|레벨 #
+Các cấp bậc|전체 등급
+Bạn đang ở cấp này|현재 내 등급
+Bạn đã qua cấp này|이미 지난 등급
+Còn thiếu # F# hoạt động|활동 F# #명 더 필요
+Còn thiếu # doanh số nhóm|팀 실적 # 더 필요
+Đã đủ điều kiện|조건 충족
+Điều kiện|조건
+Từ # F# hoạt động|활동 F# #명 이상
+Doanh số nhóm từ #|팀 실적 # 이상
+Không cần điều kiện|조건 없음
+Quyền lợi|혜택
+Hoa hồng trên cược|베팅 수수료
+Hoa hồng trên chip quà|증정 칩 수수료
+Không có hoa hồng trên cược|베팅 수수료 없음
+Thưởng quản lý #% hoa hồng của F#|관리 보너스: F# 수수료의 #%
+F# hoạt động là F# cược hợp lệ từ # chip trong # ngày.|활동 F#란 F# 중 유효 베팅이 #칩 이상(#일 기준)인 사람입니다.
+Lên cấp ngay khi đủ. Không còn đủ thì được giữ # ngày rồi xuống một bậc.|조건을 채우면 바로 승급합니다. 조건이 깨지면 #일 유지 후 한 단계 내려갑니다.
+Thưởng doanh số F# trong tháng, cấp nào cũng được|월간 F# 판매 보너스, 모든 등급
+Đạt # thưởng # chip|# 달성 시 #칩
+Chưa có mốc thưởng.|아직 보너스 단계가 없습니다.
+Doanh số F# tháng này|이번 달 F# 실적
+Còn # nữa đến mốc kế tiếp|다음 단계까지 #
+Chỉ lấy mốc cao nhất đạt được, không cộng dồn.|도달한 최고 단계만 적용되며 합산하지 않습니다.
+Tối đa # chip mỗi ngày cho mỗi người.|1인당 하루 최대 #칩.
+Cả hệ thống tối đa # chip mỗi ngày.|전체 시스템 하루 최대 #칩.
+Vượt trần thì phần dư có thể không được trả.|한도를 넘는 금액은 지급되지 않을 수 있습니다.
+Mỗi khoản làm tròn xuống đến chip nguyên.|각 항목은 칩 단위로 내림합니다.
+Chỉ tính cược ở bàn do máy chủ rút kết quả và chip quà sự kiện.|서버 추첨 테이블의 베팅과 이벤트 증정 칩만 인정됩니다.
+Chip quà|증정 칩
+Hãy đăng nhập ở sảnh, mục Tính năng, rồi mở lại trang này.|로비 메뉴에서 로그인한 뒤 이 페이지를 다시 여세요.
+Trò mô phỏng bằng chip, không phải đầu tư thật, không đổi ra tiền.|칩으로 하는 시뮬레이션이며 실제 투자가 아니고 현금으로 바꿀 수 없습니다.
+Chỉ số mô phỏng (để xem, không ảnh hưởng mức trả của gói)|모의 지수(참고용, 지급액에 영향 없음)
+# kỳ, mỗi kỳ # ngày|#회, 회당 #일
+# kỳ, mỗi kỳ # giờ|#회, 회당 #시간
+# kỳ, mỗi kỳ # phút|#회, 회당 #분
+Trả # mỗi kỳ, thêm # kỳ cuối|매회 # 지급, 마지막 회에 # 추가
+Đại lý và mã khuyến mãi|에이전트와 프로모션 코드
+Đại lý và mã khuyến mãi ›|에이전트와 프로모션 코드 ›
+‹ Giới thiệu bạn bè|‹ 친구 초대
+Mọi con số là chip trong trò chơi: không bán, không đổi ra tiền.|모든 숫자는 게임 칩입니다. 판매하지 않으며 현금으로 바꿀 수 없습니다.
+Mã dành cho bạn|나를 위한 코드
+Mã|코드
+Bộ|세트
+Hạn|만료
+Chưa có mã nào.|아직 코드가 없습니다.
+Đổi mã ở sảnh, mục Sự kiện, ô nhập mã.|로비의 이벤트 메뉴 코드 칸에서 사용하세요.
+Tài khoản này chưa phải đại lý. Lên cấp giới thiệu hoặc được quản trị chỉ định thì mục đại lý sẽ mở.|아직 에이전트 계정이 아닙니다. 승급하거나 관리자가 지정하면 열립니다.
+Quản trị đang khóa quyền tạo mã của bạn.|관리자가 코드 생성 권한을 잠갔습니다.
+Bộ mã được dùng|사용할 수 있는 코드 세트
+Chưa có bộ nào dành cho bạn.|아직 사용할 세트가 없습니다.
+Mỗi lượt đổi được # chip|사용할 때마다 #칩
+Mỗi lượt đổi được # điểm|사용할 때마다 #포인트
+Mỗi lượt đổi được # lượt quay|사용할 때마다 #회전
+Bạn đã tạo # trên # mã. Còn tạo được # mã.|#/#개의 코드를 만들었습니다. #개 더 만들 수 있습니다.
+Chỉ người trong nhánh của bạn đổi được.|내 계열 사람만 사용할 수 있습니다.
+Số mã|코드
+Lượt mỗi mã|코드당 사용 횟수
+Riêng cho (tên)|지정 대상(이름)
+Tạo mã|코드 만들기
+Đã tạo # mã.|코드 #개를 만들었습니다.
+Mã bạn đã tạo|내 코드
+Đã đổi|사용됨
+Riêng cho|지정 대상
+Quản trị đã khóa|관리자 잠금
+Chưa tạo mã nào.|만든 코드가 없습니다.
+Đã lưu.|저장했습니다.
+Doanh thu nhánh|계열 실적
+Đến|종료
+Đang xem nhánh của|보고 있는 계열:
+Về nhánh của tôi|내 계열로 돌아가기
+Người trong nhánh|계열 인원
+Chip đã dùng|사용 칩
+Chip thu về|보유 칩
+Hoa hồng trong kỳ|기간 수수료
+Chip phát qua mã|코드로 지급한 칩
+Chip đã dùng là tổng chip đặt cược. Chip thu về là chip đã dùng trừ chip trả thưởng, có thể âm.|사용 칩은 총 베팅액입니다. 보유 칩은 사용 칩에서 지급 칩을 뺀 값이며 음수일 수 있습니다.
+Ván chơi một mình do trình duyệt báo lên, chỉ để tham khảo.|1인 게임은 브라우저 보고값이라 참고용입니다.
+Tầng|단계
+Số người|인원
+Người được giới thiệu trực tiếp|직접 초대한 사람
+Đại lý cấp con|하위 에이전트
+Theo thời gian|기간별 추이
+Thời gian|기간
+Chip đã dùng trong kỳ|기간 사용 칩
+Chip đã dùng từ trước tới nay|누적 사용 칩
+Cả nhánh trong kỳ|기간 전체 계열
+Xem nhánh|계열 보기
+Chưa có ai.|아직 없습니다.
+Chưa có ván nào trong khoảng này.|이 기간에는 게임이 없습니다.
+Bạn đã dùng hết lượt của bộ mã này.|이 코드 세트의 사용 횟수를 모두 썼습니다.
+Tài khoản này chưa phải đại lý.|에이전트 계정이 아닙니다.
+Người này không thuộc nhánh của bạn.|내 계열에 없는 사람입니다.
+Lô Tô|로또 빙고
+Chọn mức rồi dò số|베팅을 고르고 추첨하세요
+Đổi tờ|카드 바꾸기
+Bi #/#|공 #/#
+Dò nhanh|빠른 추첨
+Dò số|추첨
+Đang kêu số|번호를 부르는 중
+Kinh ở bi thứ #!|#번째 공에서 한 줄 완성!
+Chưa kinh.|완성된 줄 없음.
+Kinh trước bi #|#번째 공 전에 완성
+Tờ có # hàng, mỗi hàng # số.|카드는 #줄이며 줄마다 숫자 #개가 있습니다.
+Mỗi ván rút tối đa # bi trong # số, hàng nào đủ # số trước là Kinh.|매 판 최대 #개의 공을 뽑고(번호 총 #개), #개 숫자가 먼저 다 나온 줄이 당첨됩니다.
+Kinh càng sớm hệ số càng cao; tờ nào cũng có cơ hội như nhau.|줄이 빨리 완성될수록 배당이 높으며 모든 카드의 확률은 같습니다.
+Các bi đã ra|나온 공
+Chẵn #|짝 #
+Lẻ #|홀 #
+# đỏ #|빨강 #개 #
+# trắng #|하양 #개 #
+# cột|릴 #
+hệ số nhân #|배수 #
+(làm tròn)|(반올림)
+Lượt đầu|첫 판
+Tự quay|자동 돌리기
+Số lượt|횟수
+Lỗ tối đa (chip)|최대 손실 (칩)
+Không giới hạn|제한 없음
+Dừng khi vào vòng thưởng|보너스 라운드에서 멈춤
+Dừng khi thắng lớn (từ # lần mức đặt)|대박 시 멈춤 (베팅의 # 배 이상)
+Bắt đầu tự quay|자동 돌리기 시작
+Dừng tự quay: đã vào vòng thưởng.|자동 돌리기 정지: 보너스 라운드.
+Tạm dừng tự quay: đang chờ lưu lên máy chủ.|자동 돌리기 일시정지: 서버 저장 대기 중.
+Dừng tự quay: thắng lớn.|자동 돌리기 정지: 대박.
+Dừng tự quay: chạm mức lỗ đã chọn.|자동 돌리기 정지: 손실 한도 도달.
+Đàn cá xếp hình!|물고기 대형 출현!
+Số viên|발사 수
+Dừng khi số dư còn|잔액이 이만큼 남으면 멈춤
+Để # là không dừng theo số dư.|잔액으로 멈추지 않으려면 # 으로 두세요.
+Bắn|발사
+Số dư đã tới mức dừng, tự bắn đã tắt|잔액이 정지 기준에 도달해 자동 발사가 꺼졌습니다
+: chọn số viên (mặc định #) và mức số dư để dừng, mỗi viên vẫn trừ chip như thường.|: 발사 수(기본 #)와 멈출 잔액을 고르세요. 발마다 평소처럼 칩이 듭니다.
+`);

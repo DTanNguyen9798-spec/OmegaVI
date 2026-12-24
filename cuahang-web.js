@@ -1,0 +1,45 @@
+// Cua hang chip MO PHONG. Khong co o nhap the hay thong tin tra tien. May chu giu so don, han muc va 18+ (cuahang.js)
+const KB = [['ok', 'Thành công'], ['cho', 'Đang chờ'], ['huy', 'Khách hủy'], ['loi', 'Lỗi thanh toán']];
+let kichban = 'ok';
+async function lam(fn, xong) {
+  document.querySelectorAll('button').forEach(b => { b.disabled = true; });
+  try { const r = await fn(); await tai(); bao(typeof xong === 'function' ? xong(r) : xong); } catch (e) { await tai(); bao(e.message, true); }
+}
+// Moi lan bam co mot khoa rieng: gui lai cung khoa khong cong chip hai lan
+async function mua(g) {
+  const s = await api('state'), body = { uid: s.user.id, ver: s.ver, goi: g.id, key: crypto.randomUUID(), kichban };
+  try { return await api('ch/mua', body); } catch (e) {
+    if (e.xacNhan && confirm(dich('Đây là lần mua thêm trong ngày. Bạn vẫn muốn mua?'))) return api('ch/mua', { ...body, lan2: true });
+    throw e;
+  }
+}
+const ketQua = r => ({ ok: 'Đã giao chip vào ví (mô phỏng, không thu tiền).', cho: 'Đơn đang chờ thanh toán giả lập, chưa cộng chip.', huy: 'Đã hủy, không cộng chip.', loi: 'Thanh toán giả lập bị lỗi, không cộng chip.' })[r.tt] ?? 'Đơn này đã xử lý rồi.';
+async function tai() {
+  try {
+    const d = await api('ch');
+    if (!d.tuoi) {
+      $('trang').innerHTML = `<form id="tuoi" class="card"><h2>Xác nhận độ tuổi</h2><label><input type="checkbox" name="du18">Tôi xác nhận mình đã đủ 18 tuổi trở lên.</label><div class="hang"><button class="main">Vào cửa hàng</button></div></form>`;
+      $('tuoi').onsubmit = e => { e.preventDefault(); if (!e.target.elements.du18.checked) return bao('Cửa hàng chỉ dành cho người từ 18 tuổi.', true); lam(() => api('ch/tuoi', { du18: true }), ''); };
+      return;
+    }
+    const khoa = d.khoaQt ? '<p class="canh">Tài khoản này đang bị khóa mua.</p>' : d.khoaDen ? (d.khoaLuon ? '<p class="canh">Bạn đã tự khóa mua vĩnh viễn.</p>' : `<p class="canh"><span>Bạn đang tự khóa mua đến</span> ${gio(d.khoaDen)}</p>`) : '';
+    $('trang').innerHTML = `${khoa}<p class="mo">Bạn luôn có chip miễn phí mỗi ngày, không mua vẫn chơi được.</p>
+      <label>Kịch bản thanh toán giả lập (để thử)<select id="kb">${KB.map(([v, t]) => `<option value="${v}" ${v === kichban ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
+      <div class="so">${d.goi.map(g => `<div class="card"><b style="font-size:19px">${esc(g.ten)}</b><span>${fmt(g.chip)} chip</span><p class="gia">${usd(g.gia)} USD giả lập</p><button class="main" data-mua="${g.id}" ${khoa ? 'disabled' : ''}>Mua (mô phỏng)</button></div>`).join('')}</div>
+      <h2>Hạn mức mua</h2><form id="han" class="card"><p>Hôm nay đã dùng ${usd(d.daMua.ngay)} / ${usd(d.han.ngay)} USD giả lập</p><p>Tháng này đã dùng ${usd(d.daMua.thang)} / ${usd(d.han.thang)} USD giả lập</p>
+        <label>Hạn mức ngày (USD giả lập)<input name="ngay" type="number" min="0" max="${d.tran.ngay / 100}" step="0.01" value="${d.han.ngay / 100}" required></label>
+        <label>Hạn mức tháng (USD giả lập)<input name="thang" type="number" min="0" max="${d.tran.thang / 100}" step="0.01" value="${d.han.thang / 100}" required></label>
+        <p class="mo">Hạ mức có tác dụng ngay. Nâng mức phải chờ 24 giờ rồi bấm lưu lại để xác nhận.</p>${d.cho ? `<p class="mo"><span>Xác nhận nâng mức từ</span> ${gio(d.cho.luc)}</p>` : ''}<div class="hang"><button>Lưu hạn mức</button></div></form>
+      <h2>Tự khóa mua</h2><div class="card"><p class="mo">Đã khóa thì không mở sớm được.</p><div class="hang">${[['24h', '24 giờ'], ['7d', '7 ngày'], ['30d', '30 ngày'], ['mai', 'Vĩnh viễn']].map(([v, t]) => `<button data-khoa="${v}">${t}</button>`).join('')}</div></div>
+      <h2>Lịch sử đơn</h2>${bang(['Đơn', 'Lúc', 'Gói chip', 'Chip', 'USD giả lập', 'Trạng thái', ''], d.don.map(x => [`#${x.id}`, gio(x.at), esc(x.ten), fmt(x.chip), usd(x.gia), x.tt === 'hoan' ? `<span>${esc(x.ttTen)}</span> <span>(thu ${fmt(x.thu)} chip)</span>` : esc(x.ttTen), x.tt === 'ok' ? `<a href="hotro.html?loai=hoanTien&amp;don=${x.id}">Yêu cầu hoàn</a>` : '']), 'Chưa có đơn nào.')}
+      <p><a href="hotro.html">Trung tâm hỗ trợ</a></p>`;
+    $('kb').onchange = e => { kichban = e.target.value; };
+    document.querySelectorAll('[data-mua]').forEach(b => b.onclick = () => {
+      const g = d.goi.find(x => x.id === b.dataset.mua);
+      if (confirm(dich(`Mô phỏng, không thu tiền.\nBạn nhận ${fmt(g.chip)} chip.\nChip không đổi ra tiền.`))) lam(() => mua(g), ketQua);
+    });
+    $('han').onsubmit = e => { e.preventDefault(); const f = e.target.elements; lam(() => api('ch/han', { ngay: Math.round(f.ngay.value * 100), thang: Math.round(f.thang.value * 100) }), r => r.cho ? 'Mức nâng sẽ chờ 24 giờ.' : 'Đã lưu hạn mức.'); };
+    document.querySelectorAll('[data-khoa]').forEach(b => b.onclick = () => { if (confirm(dich('Khóa mua và không thể mở sớm. Bạn chắc chứ?'))) lam(() => api('ch/khoa', { thoi: b.dataset.khoa }), 'Đã khóa mua.'); });
+  } catch (e) { loiTrang(e); }
+}
+tai();

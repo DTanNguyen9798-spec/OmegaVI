@@ -40,7 +40,7 @@ const BANG = `
   CREATE TABLE IF NOT EXISTS lv_ngoai(ma TEXT PRIMARY KEY, pid INTEGER NOT NULL, dat INTEGER NOT NULL, tra INTEGER, huy INTEGER NOT NULL DEFAULT 0, luc INTEGER NOT NULL) WITHOUT ROWID;`;
 
 // nhip: { dat, khoa, xem } mili giay, dien la he so hoat canh; rnd: chi bai kiem thu moi doi. Mac dinh la crypto.randomInt
-function taoLive({ store, Err, playerOf, mine, putW, tat = () => false, tile = () => undefined, nhip = {}, rnd = n => crypto.randomInt(n), env = process.env }) {
+function taoLive({ store, Err, playerOf, mine, putW, tat = () => false, tile = () => undefined, nhip = {}, rnd = n => crypto.randomInt(n), env = process.env, chan = () => {} }) { // chan(pid, them, van): chi ban DEV truyen vao
   const { db, q, tx } = store, N = { dat: 15000, khoa: 1200, xem: 4000, dien: 1, gom: 400, ...nhip };
   const loi = (st, m, them) => { throw new Err(st, m, them); };
   db.exec(BANG);
@@ -191,6 +191,7 @@ function taoLive({ store, Err, playerOf, mine, putW, tat = () => false, tile = (
     const cu = b.cuoc.get(pid), them = tong(cua), moi = { ...cu?.cua }, dat = (cu?.dat ?? 0) + them;
     if (dat > TOI_DA) loi(400, 'Mỗi ván đặt tối đa 1.000.000.000 chip.');
     for (const [k, v] of l) moi[k] = (moi[k] ?? 0) + v;
+    chan(pid, them, dat);
     tru(pid, them);
     q('INSERT INTO lv_lenh VALUES(?, ?, ?)').run(pid, ma, Date.now());
     q('INSERT INTO lv_cuoc(van, ban, pid, cua, dat) VALUES(?, ?, ?, ?, ?) ON CONFLICT DO UPDATE SET cua = excluded.cua, dat = excluded.dat').run(b.van, b.id, pid, JSON.stringify(moi), dat);
@@ -208,13 +209,13 @@ function taoLive({ store, Err, playerOf, mine, putW, tat = () => false, tile = (
     const w = mine(c), n = so(c.body.so), pid = c.player.id;
     if (n > w.chip) loi(400, `Ví chỉ còn ${w.chip.toLocaleString('vi-VN')} chip.`);
     if (vi(pid) + n > MAX / 1000) loi(400, 'Ví ở bàn đã quá lớn.');
-    w.chip -= n;
+    w.chip -= n; store.lyDo?.(pid, 'chip', -n, 'live');
     q('INSERT INTO lv_vi(pid, chip, nap) VALUES(?, ?, ?) ON CONFLICT(pid) DO UPDATE SET chip = chip + excluded.chip, nap = nap + excluded.nap').run(pid, n, n);
     baoVi(pid); return { ver: putW(c.player, w), chip: -n, live: vi(pid), treo: treo(pid) };
   }
   function rut(c) {
     const w = mine(c), pid = c.player.id, n = Math.min(vi(pid), MAX - w.chip);
-    if (n > 0) { w.chip += n; q('UPDATE lv_vi SET chip = chip - ?, rut = rut + ? WHERE pid = ?').run(n, n, pid); baoVi(pid); }
+    if (n > 0) { w.chip += n; store.lyDo?.(pid, 'chip', n, 'live'); q('UPDATE lv_vi SET chip = chip - ?, rut = rut + ? WHERE pid = ?').run(n, n, pid); baoVi(pid); }
     return { ver: n > 0 ? putW(c.player, w) : c.player.ver, chip: n, live: vi(pid), treo: treo(pid) };
   }
   const sanh = c => {
@@ -227,7 +228,7 @@ function taoLive({ store, Err, playerOf, mine, putW, tat = () => false, tile = (
       'GET /api/live': pub(0, sanh), 'GET /api/live/nghe': player(0, nghe),
       'POST /api/live/dat': player(4096, dat), 'POST /api/live/xoa': player(1024, xoa), 'POST /api/live/nap': player(1024, nap), 'POST /api/live/rut': player(1024, rut),
     }),
-    ban, daHoan, cong: congNgoai({ store, vi, tru, cong, hoanTra, loi, env }),
+    ban, daHoan, cong: congNgoai({ store, vi, tru, cong, hoanTra, loi, env, chan }),
     // Doi chieu so sach: tra ve danh sach sai lech, rong la khop
     kiem: () => [
       ...q('SELECT pid, chip, nap - rut - dat + tra AS phai FROM lv_vi WHERE chip <> nap - rut - dat + tra').all(),
@@ -242,7 +243,7 @@ function taoLive({ store, Err, playerOf, mine, putW, tat = () => false, tile = (
 // Bat bang bien moi truong CASINO_NGOAI=<ten bo noi>. Ban noi bo o tren khong di qua lop nay.
 const NHA_CUNG_CAP = {}; // ten -> env => bo noi
 const HAM_CONG = ['dsBan', 'vaoBan'];
-function congNgoai({ store: { q, tx }, vi, tru, cong, hoanTra, loi, env }) {
+function congNgoai({ store: { q, tx }, vi, tru, cong, hoanTra, loi, env, chan }) {
   const ten = env.CASINO_NGOAI;
   if (!ten) return null;
   if (!Object.hasOwn(NHA_CUNG_CAP, ten)) throw new Error(`CASINO_NGOAI=${ten}: chưa có bộ nối này. Xem docs/cong-casino.md`);
@@ -257,7 +258,7 @@ function congNgoai({ store: { q, tx }, vi, tru, cong, hoanTra, loi, env }) {
     dat: ({ pid, ma, so }) => tx(() => {
       const k = khoa(ma), r = lay(ma);
       if (r) { if (r.pid !== pid || r.huy || r.dat !== so) loi(409, 'Mã giao dịch đã dùng hoặc đã hủy.'); return { chip: vi(pid), lap: true }; }
-      tru(pid, duong(so)); q('INSERT INTO lv_ngoai(ma, pid, dat, luc) VALUES(?, ?, ?, ?)').run(k, pid, so, Date.now());
+      chan(pid, duong(so), so); tru(pid, so); q('INSERT INTO lv_ngoai(ma, pid, dat, luc) VALUES(?, ?, ?, ?)').run(k, pid, so, Date.now());
       return { chip: vi(pid) };
     }),
     tra: ({ ma, so }) => tx(() => {

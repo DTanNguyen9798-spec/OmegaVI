@@ -43,12 +43,15 @@ Vài trò mới ở sảnh:
 - **Tỉ lệ trả thưởng, Cá bắn, Nổ hũ:** chỉnh mức trả.
 - **Tài khoản máy, Đổi thưởng, Quảng cáo:** quản lý máy chơi tự động, món đổi và quảng cáo.
 - **Báo cáo, Nghi vấn, Nhật ký:** đối chiếu sổ, dấu hiệu lạ, thao tác quản trị.
+- **Bảo vệ:** xác thực hai lớp, đổi mật khẩu, vai trò từng quản trị, cảnh báo.
 
 ## 5. Sao lưu
 ```
 node server.js --sao-luu
 ```
 Bản sao nằm trong `data\sao-luu`. Chép nó sang ổ khác hoặc USB. Thư mục `data` không lên GitHub, nên mất máy là mất dữ liệu nếu chưa chép.
+
+Thử xem bản sao có dùng được không: `node server.js --thu-khoi-phuc <tệp>`. Cất riêng tệp `data\khoa-bi-mat`: thiếu nó thì phải cài lại xác thực hai lớp.
 
 ## 6. Công cụ Dev (để thử trò)
 ```
@@ -59,6 +62,75 @@ Muốn vào trang quản trị của bản Dev (http://localhost:8130/admin.html
 Mở http://localhost:8130/dev. Ở đây tạo tài khoản thử, cộng trừ chip, chọn sẵn kết quả ván kế. Dữ liệu thử nằm riêng, không đụng người chơi thật.
 
 Các việc đó cũng làm được bằng dòng lệnh, xem `node dev.js --help`.
+
+### Bàn bài trên trang quản trị Dev
+Chỉ bản Dev có. Cách thử:
+1. Chạy `node dev.js`. Mỗi người quản trị một tài khoản: `node dev.js tao-admin <tên>`.
+2. Một cửa sổ mở sảnh (http://localhost:8130), mở một trò bài và để nguyên trò đó.
+3. Cửa sổ khác (cửa sổ ẩn danh hoặc trình duyệt khác cho mỗi quản trị) vào http://localhost:8130/admin.html, chọn **Bàn bài (DEV)**, bấm **Vào bàn**.
+
+Vào bàn là ngồi vào một ghế máy còn trống và xem được bài mọi ghế. Hết ghế thì báo "Các máy trong phòng đã đầy".
+- **Tự đánh / Máy tự chơi:** đổi lúc nào cũng được. Đang tự đánh mà 20 giây không bấm thì máy đánh hộ.
+- **Ép bài ván sau:** chọn mẫu (3 đôi thông, 3 heo, ù, ba tây...) hoặc bấm từng lá, rồi **Đặt cho ván sau**.
+- **Lá sắp ra:** chọn lá bốc, lá rút, lá lật kế tiếp (Phỏm, Xì Dách, Poker Đổi Bài, Cao Thấp, Baccarat).
+- Xì Dách, Bài Cào và các trò có nhà cái: nhà cái đánh theo luật cố định nên chỉ xem và chỉnh bài.
+
+Bàn bị ép hiện chữ **BÀN ĐANG ÉP BÀI**. Để cả hai cửa sổ hiện trên màn hình: trò bài chạy ở cửa sổ sảnh. Chưa có Sâm Lốc.
+
+### Giới thiệu, hoa hồng và đầu tư mô phỏng (chỉ DEV, bằng chip)
+Chạy `node dev.js`. Thành viên: http://localhost:8130/gioithieu.html và http://localhost:8130/dautu.html. Quản trị (đăng nhập ở admin.html trước): **Giới thiệu** và **Đầu tư mô phỏng** ở thanh bên. Cách tính và mức đang đặt: `docs/gioi-thieu-da-cap.md`. Bản LIVE không có hai mục này.
+
+### Mã khuyến mãi theo đại lý (chỉ DEV)
+
+- Trang quản trị, mục **Mã khuyến mãi đại lý**: tạo **bộ mã** (thưởng, lượt mỗi mã, số mã mỗi đại lý, tổng số mã, hạn), chọn cấp đại lý hoặc nêu tên đại lý được dùng; giao mã xuống cho đại lý hay người chơi; khóa mã, khóa quyền đại lý; xem báo cáo và nhật ký.
+- Đại lý là tài khoản đạt cấp từ bậc thứ hai trở lên, hoặc được quản trị chỉ định. Trang của đại lý: từ trang giới thiệu, mục **Đại lý và mã khuyến mãi** (tạo mã, xem chip đã dùng và doanh thu nhánh mình).
+- Người chơi đổi mã ở đúng ô nhập mã của mục Sự kiện.
+
+Báo cáo so kỳ và dự báo (chỉ DEV): trang quản trị, **Báo cáo**, thẻ **So kỳ và dự báo**. Muốn xem thử biểu đồ khi chưa có số thì bấm **Tạo dữ liệu mẫu**; số mẫu không ghi vào cơ sở dữ liệu.
+
+Chip đã phát và mức phát (chỉ DEV): trang quản trị, mục **Phát chip**. Thẻ **Mức phát** để bật/tắt, đặt mức, trần và hẹn giờ; thẻ **Thống kê và báo cáo** để xem và xuất CSV. Mức mặc định giữ như trước.
+
+## Trợ giúp và cửa hàng chip mô phỏng (chỉ DEV)
+Chạy `node dev.js`. Ở sảnh có hai nút: http://localhost:8130/cuahang.html (không thu tiền, không hỏi số thẻ) và http://localhost:8130/hotro.html. Quản trị: **Hỗ trợ** và **Cửa hàng (mô phỏng)** ở thanh bên. Muốn tập xử lý, vào Hỗ trợ bấm **Nạp 20 phiếu mẫu**. Bản nháp marketing ở `docs/marketing/` (chưa đăng). Bản LIVE không có các mục này.
+
+## Đưa lên máy chủ thật
+Chỉ thêm IP là **chưa đủ**. Còn cần: tên miền, HTTPS, tường lửa, sao lưu, và phần khóa ví phải được chuyển sang LIVE (hiện mới có ở DEV; chưa chuyển thì ai cũng tự sửa được chip).
+
+Trong mã không phải sửa địa chỉ ở đâu cả: trang web tự gọi về đúng máy chủ đã mở nó. Mọi thiết lập nằm ở **một tệp** `may-chu.env`, đặt cạnh `server.js`:
+```
+# Tên miền trỏ về IP của máy chủ. Nhiều tên thì cách nhau bằng dấu phẩy
+TEN_MIEN=ten-mien-cua-ban.com
+HTTPS=1
+PROXY=1
+TZ=Asia/Ho_Chi_Minh
+OMEGAVI_DATA=/srv/omegavi/data
+```
+
+| Mục | Nghĩa |
+|---|---|
+| `TEN_MIEN` | Tên miền được nhận. Vào bằng tên khác thì máy chủ từ chối |
+| `HTTPS=1` | Khách vào bằng https. Cookie chỉ gửi qua https, quản trị bắt buộc có xác thực hai lớp |
+| `PROXY=1` | Có phần mềm đứng trước lo HTTPS (Cloudflare Tunnel, Caddy, Nginx) **trên cùng máy**. Không có thì đừng bật |
+| `HOST` | Bỏ trống: chỉ phần mềm trên cùng máy gọi được. Đây là cách nên dùng khi có proxy. `0.0.0.0` là mở thẳng ra mạng, không có HTTPS |
+| `PORT` | Cổng, mặc định 8123 |
+| `OMEGAVI_DATA` | Thư mục dữ liệu. Để ngoài thư mục mã, cập nhật mã không đụng dữ liệu |
+| `TZ` | Múi giờ, để ngày mới bắt đầu đúng 0 giờ |
+
+Các bước:
+1. Thuê máy chủ, cài Node 24. Trỏ tên miền về IP của nó.
+2. Ở máy nhà: `node dong-goi.js`, chép thư mục `dist/live` lên máy chủ. Gói này không có công cụ Dev.
+3. Tạo `may-chu.env` như trên, rồi `node server.js --tao-admin <tên>`.
+4. Cài phần lo HTTPS ở phía trước, chuyển tới `http://127.0.0.1:8123` và giữ nguyên tên miền (header `Host`).
+5. Cho `node server.js` tự chạy lại khi máy khởi động (systemd hoặc pm2), chạy bằng tài khoản thường, không dùng root.
+6. Tường lửa: chỉ mở cổng HTTPS (Cloudflare Tunnel thì không cần mở cổng nào). Không mở 8123.
+7. Mỗi đêm chạy `node server.js --sao-luu` rồi chép bản sao sang máy khác. Mỗi tháng thử `--thu-khoi-phuc`.
+
+Đổi máy chủ: dừng máy cũ, chép thư mục dữ liệu và `may-chu.env` sang máy mới, trỏ tên miền về IP mới. Danh sách kiểm và chi phí: `docs/phong-thu.md`.
+
+Bản Dev không đưa lên mạng được: nó tự từ chối `HOST` ngoài máy, `HTTPS`, `TEN_MIEN`, `PROXY` và không đọc `may-chu.env`.
+
+## Ví khóa và sổ cái (đang ở DEV)
+Ở `node dev.js`, chip và điểm chỉ máy chủ đổi được; trình duyệt chỉ lưu cài đặt. Khách chơi ví riêng trên máy, đăng ký thì bắt đầu từ 0 và có quà chào. Mỗi lần ví đổi là một dòng trong sổ cái. So sổ với ví của mọi tài khoản: `node dev.js doichieu`.
 
 ## 7. Hình 3D
 Mỗi trò có một thư mục ở `assets/generated/<tên trò>/lop`. Mỗi tệp `.webp` là một lớp chuyển động. Cách dựng lại hình: xem `assets/generated/nguon/README.md`.

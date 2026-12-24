@@ -1,0 +1,21 @@
+// MOT cho cau hinh dia chi may chu va moi truong cua ban LIVE. Uu tien: bien moi truong, roi tep may-chu.env canh tep nay, roi mac dinh (chi may nay, cong 8123).
+// Trinh duyet khong can biet dia chi: moi trang goi /api/... cung noi da mo trang. Ban DEV (dev.js) khong doc tep nay va tu choi HOST ngoai, HTTPS, TEN_MIEN.
+const fs = require('node:fs'), path = require('node:path');
+const MUC = ['HOST', 'PORT', 'TEN_MIEN', 'HTTPS', 'PROXY', 'OMEGAVI_DATA', 'TZ'];
+function docTep(tep) {
+  let s; try { s = fs.readFileSync(tep, 'utf8'); } catch (e) { if (e.code === 'ENOENT') return {}; throw e; }
+  const o = {};
+  s.replace(/^\ufeff/, '').split(/\r?\n/).forEach((l, i) => {
+    if (!(l = l.trim()) || l[0] === '#') return;
+    const m = /^([A-Z_]+)\s*=\s*(.*)$/.exec(l), loi = t => { throw new Error(`${path.basename(tep)}, dòng ${i + 1}: ${t}`); };
+    if (!m) loi('cần dạng TÊN=giá trị'); if (!MUC.includes(m[1])) loi(`không có mục ${m[1]}. Có: ${MUC.join(', ')}`);
+    o[m[1]] = m[2].replace(/^(["'])(.*)\1$/, '$2').trim();
+  });
+  return o;
+}
+function cauHinh(env = process.env, tep = path.join(__dirname, 'may-chu.env')) {
+  const t = docTep(tep), l = k => env[k] || t[k] || '', port = Number(l('PORT') || 8123);
+  if (!Number.isInteger(port) || port < 0 || port > 65535) throw new Error('PORT phải là số từ 0 đến 65535.');
+  return { dir: l('OMEGAVI_DATA') ? path.resolve(l('OMEGAVI_DATA')) : path.join(__dirname, 'data'), host: l('HOST') || '127.0.0.1', port, https: l('HTTPS') === '1', proxy: l('PROXY') === '1', hosts: l('TEN_MIEN').split(',').map(x => x.trim()).filter(Boolean), tz: l('TZ') };
+}
+module.exports = { cauHinh, MUC };

@@ -17,7 +17,7 @@ const TL_DEMLA = {
   cuoc: () => `Mỗi lá giá ${fmt(stake)} chip. Giữ trước ${fmt(DL_TOIDA * stake)} (${DL_TOIDA} lá), chơi xong trả lại phần dư.`,
   luat: '<li>Về nhất thì ba nhà còn lại trả theo số lá còn trên tay, mỗi lá bằng mức đặt.</li><li>Cóng (chưa đánh được lá nào) tính 26 lá. Mỗi con 2 còn trên tay tính thêm 2 lá. Một nhà trả nhiều nhất 26 lá.</li><li>Tới trắng: mỗi nhà trả 13 lá.</li><li>Người về nhất nhận số chip thu được, trừ 5% phế (làm tròn xuống).</li>',
 };
-PLAY.demla = () => { tlStop(); tlKieu = TL_DEMLA; $('dlg').classList.add('g-tienlen'); tlRender(''); tlRun(); };
+PLAY.demla = msg => { tlStop(); if (msg) tlSel.clear(); tlKieu = TL_DEMLA; $('dlg').classList.add('g-tienlen'); tlRender(msg || ''); tlRun(); };
 
 ART.demla = () => halo(80, 62, 82) + pcard('3', '♠', 40, 74, -26, 1.15) + pcard('2', '♣', 64, 62, -9, 1.15) + pcard('2', '♦', 94, 60, 9, 1.15) + pcard('2', '♥', 120, 72, 26, 1.15)
   + '<circle cx="80" cy="106" r="22" fill="#12060c" stroke="url(#gGold)" stroke-width="4"/><text x="80" y="115" font-size="24" font-weight="800" text-anchor="middle" fill="#ffe9a6">13</text>' + spark(24, 26, 9) + spark(140, 24, 8);

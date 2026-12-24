@@ -139,7 +139,7 @@ test('ban luu: phien ban, dung nguoi, dung hinh dang', async t => {
   const l = await Promise.all([1, 2, 3, 4].map(() => a.put('save', { uid: a.uid, ver: a.ver, w })));
   assert.deepEqual(l.map(r => r.status).sort(), [200, 409, 409, 409]);
   const no = l.find(r => r.status === 409).json; assert.equal(no.ver, 2); assert.equal(no.w.chip, 900);
-  assert.deepEqual([no.w.day, no.w.streak, no.w.claims], [today, 3, { chao: today }], 'may chu giu diem danh va qua');
+  assert.deepEqual([no.w.day, no.w.streak, no.w.claims], [today, 1, { chao: today }], 'may chu giu diem danh va qua; chuoi khach tu khai chi tinh 1 ngay');
   assert.deepEqual(app.q('SELECT * FROM plays ORDER BY game').all().map(x => [x.game, x.n]), [['baucua', 2], ['taixiu', 1]]);
   const o = await b.put('save', { uid: a.uid, ver: 1, w }); assert.equal(o.status, 409); assert.ok(o.json.other && !o.json.w);
   const deep = '['.repeat(20000) + ']'.repeat(20000);

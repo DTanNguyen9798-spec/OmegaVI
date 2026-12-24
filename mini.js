@@ -207,27 +207,36 @@ PLAY.hainhip = (msg = '') => {
     g.d.push(rnd(6) + 1, rnd(6) + 1);
     const sum = g.d[0] + g.d[1] + g.d[2], tai = sum >= 11;
     const bet = g.bets.reduce((s, b) => s + b.n, 0), back = g.bets.reduce((s, b) => s + (b.tai === tai ? Math.floor(b.n * b.m + 1e-6) : 0), 0);
-    g.done = true; settle('hainhip', bet, back); PLAY.hainhip(`${sum} điểm, ${name(tai)}. ${outcome(back - bet)}`);
-    hdDien(1650, 'roll two', back - bet, bet, () => {
-      hdChu(sum, '.g-hainhip .table', 'to');
-      const cua = $(tai ? 'tai' : 'xiu'); hdNay(cua, 1.15);
-      if (back > bet) { hdNo(cua, { n: 18 }); hdChip(cua, HD_VI, { n: 7 }); }
-    });
-    hnDap(2, 1392); hnDap(3, 1434);
+    g.done = true; settle('hainhip', bet, back); hnMoBai(back, bet);
   };
-  // Xuc xac cham ban: bui va ban rung
-  const hnDap = (i, cho) => { if (!hdTat()) hdSau(cho, () => { const x = hdO(`.g-hainhip .cube:nth-child(${i})`); if (x) hdNo(hdDiem(x.x + x.width / 2, x.y + x.height), { mau: HD_BUI, n: 9, luc: 46, to: 7, vong: false }); hdRung('.g-hainhip .table', 5, 200); }); };
   const pick = tai => {
     const tu = hdO(hdChon());
     const mul = on ? hnMul(g.d[0], tai) : hnDau();
     if (!pay(stake)) return PLAY.hainhip(need);
     if (on) { g.bets.push({ tai, n: stake, m: mul }); finish(); return hdChip(tu, $(tai ? 'tai' : 'xiu'), { n: 3, ms: 300 }); }
-    w.live.hainhip = { d: [rnd(6) + 1], bets: [{ tai, n: stake, m: mul }], ...window.tileMoi?.('hainhip') }; save(); PLAY.hainhip(); hdDien(1200, 'roll', undefined, undefined, () => hdNay('.g-hainhip .cube', 1.18));
-    hdChip(tu, $(tai ? 'tai' : 'xiu'), { n: 3, ms: 300 }); hnDap(1, 900);
+    w.live.hainhip = { d: [rnd(6) + 1], bets: [{ tai, n: stake, m: mul }], ...window.tileMoi?.('hainhip') }; save(); hnNhip1(tu, tai);
   };
   $('tai').onclick = () => pick(true); $('xiu').onclick = () => pick(false);
   if (on) $('open2').onclick = finish;
 };
+
+// Cac ham dien cua Hai Nhip: dung chung voi van do may chu giu (dev/choi.js). tu: cho chip bay di
+// Xuc xac cham ban: bui va ban rung
+function hnDap(i, cho) { if (!hdTat()) hdSau(cho, () => { const x = hdO(`.g-hainhip .cube:nth-child(${i})`); if (x) hdNo(hdDiem(x.x + x.width / 2, x.y + x.height), { mau: HD_BUI, n: 9, luc: 46, to: 7, vong: false }); hdRung('.g-hainhip .table', 5, 200); }); }
+function hnNhip1(tu, tai) {
+  PLAY.hainhip(); hdDien(1200, 'roll', undefined, undefined, () => hdNay('.g-hainhip .cube', 1.18));
+  hdChip(tu, $(tai ? 'tai' : 'xiu'), { n: 3, ms: 300 }); hnDap(1, 900);
+}
+function hnMoBai(back, bet) {
+  const g = w.live.hainhip, sum = g.d[0] + g.d[1] + g.d[2], tai = sum >= 11;
+  PLAY.hainhip(`${sum} điểm, ${tai ? 'Tài' : 'Xỉu'}. ${outcome(back - bet)}`);
+  hdDien(1650, 'roll two', back - bet, bet, () => {
+    hdChu(sum, '.g-hainhip .table', 'to');
+    const cua = $(tai ? 'tai' : 'xiu'); hdNay(cua, 1.15);
+    if (back > bet) { hdNo(cua, { n: 18 }); hdChip(cua, HD_VI, { n: 7 }); }
+  });
+  hnDap(2, 1392); hnDap(3, 1434);
+}
 
 // ===== Xoc Dia: bon dong hai mat, dat nhieu cua. ok nhan so mat do
 const XD = {
@@ -257,17 +266,22 @@ PLAY.xocdia = (res = [1, 0, 1, 0], msg = 'Chạm vào cửa để đặt', xong 
     if (!pay(total)) return PLAY.xocdia(res, need);
     const r = [1, 2, 3, 4].map(() => rnd(2)), n = r.reduce((a, b) => a + b, 0);
     const back = Object.entries(xdBets).reduce((s, [k, v]) => s + (XD[k][2](n) ? tron(v * XD[k][1]) : 0), 0);
-    const cuoc = xdBets, ve = Object.keys(XD).filter(k => XD[k][2](n));
+    const cuoc = xdBets;
     xdBets = {}; settle('xocdia', total, back);
-    PLAY.xocdia(r, `${n} đỏ ${4 - n} trắng, ${n % 2 ? 'Lẻ' : 'Chẵn'}. ${outcome(back - total)}`, { cuoc, ve });
-    (window.xdDien || hdDien)(1700, 'shake', back - total, total, () => {
-      // Dong xu nhay len, cua thua ve nha cai, cua trung ve vi
-      document.querySelectorAll('.plate i').forEach((e, i) => { if (!hdTat()) hdDien2(e, [{ translate: '0px 0px' }, { translate: '0px -26px', scale: 1.2, offset: .4 }, { translate: '0px 0px' }], { duration: 340, delay: i * 70 }); });
-      for (const k in cuoc) { const o = document.querySelector(`[data-xd="${k}"]`); if (ve.includes(k)) { if (back > total) hdNo(o, { n: 12 }); hdChip(o, HD_VI, { n: 5 }); } else hdChip(o, '.plate', { n: 2, nay: false }); }
-      document.querySelectorAll('[data-xd] small').forEach(e => { e.textContent = ''; });
-    });
+    xdDien(r, cuoc, total, back);
   };
 };
+// Dien lai mot van da chot: dung chung voi van do may chu rut (dev/choi.js)
+function xdDien(r, cuoc, total, back) {
+  const n = r.reduce((a, b) => a + b, 0), ve = Object.keys(XD).filter(k => XD[k][2](n));
+  PLAY.xocdia(r, `${n} đỏ ${4 - n} trắng, ${n % 2 ? 'Lẻ' : 'Chẵn'}. ${outcome(back - total)}`, { cuoc, ve });
+  (window.xdNan || hdDien)(1700, 'shake', back - total, total, () => { // xdNan: nan bat (g/xocdia.js)
+    // Dong xu nhay len, cua thua ve nha cai, cua trung ve vi
+    document.querySelectorAll('.plate i').forEach((e, i) => { if (!hdTat()) hdDien2(e, [{ translate: '0px 0px' }, { translate: '0px -26px', scale: 1.2, offset: .4 }, { translate: '0px 0px' }], { duration: 340, delay: i * 70 }); });
+    for (const k in cuoc) { const o = document.querySelector(`[data-xd="${k}"]`); if (ve.includes(k)) { if (back > total) hdNo(o, { n: 12 }); hdChip(o, HD_VI, { n: 5 }); } else hdChip(o, '.plate', { n: 2, nay: false }); }
+    document.querySelectorAll('[data-xd] small').forEach(e => { e.textContent = ''; });
+  });
+}
 
 // ===== Poker Nam La: chia nam la, tra theo bang
 const PK = [['Sảnh rồng', 1000], ['Thùng phá sảnh', 400], ['Tứ quý', 150], ['Cù lũ', 45], ['Thùng', 25], ['Sảnh', 15], ['Ba lá', 9], ['Hai đôi', 6], ['Đôi J trở lên', 2]];
@@ -296,12 +310,18 @@ PLAY.poker = (h = null, msg = 'Chọn mức rồi chia bài', hit = -1) => {
     if (!pay(stake)) return PLAY.poker(h, need);
     const c = deck().slice(0, 5), k = pkRank(c), back = k < 0 ? 0 : tron(stake * PK[k][1]);
     const bet = stake;
-    settle('poker', stake, back); PLAY.poker(c, `${k < 0 ? 'Không có bộ' : PK[k][0]}. ${outcome(back - stake)}`, k);
-    hdDien(1420, 'hd-pk', back - bet, bet, () => { if (back > bet) { document.querySelectorAll('.pk-la.len').forEach((e, i) => { hdNo(e, { n: 7, luc: 60, cho: i * 60, vong: false }); hdKim(e, i * 90); }); hdChip('.table.hand', HD_VI, { n: 8 }); window.pkMung?.(k, c); } });
-    // Cuon 5 cot roi dung lan luot (g/poker.js); ket qua da chot o tren
-    window.pkCuon?.(h);
+    settle('poker', stake, back);
+    pkDien(h, c, bet, back);
   };
 };
+// Dien lai mot van da chot: dung chung voi van do may chu rut (dev/choi.js). h: bai van truoc dang tren man
+function pkDien(h, c, bet, back) {
+  const k = pkRank(c);
+  PLAY.poker(c, `${k < 0 ? 'Không có bộ' : PK[k][0]}. ${outcome(back - bet)}`, k);
+  hdDien(1420, 'hd-pk', back - bet, bet, () => { if (back > bet) { document.querySelectorAll('.pk-la.len').forEach((e, i) => { hdNo(e, { n: 7, luc: 60, cho: i * 60, vong: false }); hdKim(e, i * 90); }); hdChip('.table.hand', HD_VI, { n: 8 }); window.pkMung?.(k, c); } });
+  // Cuon 5 cot roi dung lan luot (g/poker.js); ket qua da chot o tren
+  window.pkCuon?.(h);
+}
 
 // ===== Ruong Vinh Biec: 3x3, nam duong, ngoc trai thay moi hinh
 const RV_BAG = Object.entries(RV).flatMap(([k, v]) => Array(v[1]).fill(k));
@@ -318,8 +338,13 @@ PLAY.ruong = (grid = ['song', 'oc', 'sanho', 'sao', 'trai', 'sao', 'sanho', 'oc'
     const g = Array.from({ length: 9 }, () => RV_BAG[rnd(RV_BAG.length)]);
     const hit = RV_LINES.map(l => rvLine(l.map(i => g[i]))), back = tron(hit.reduce((a, b) => a + b, 0) * stake / 5);
     settle('ruong', stake, back);
-    PLAY.ruong(g, `${hit.filter(Boolean).length} đường trúng. ${outcome(back - stake)}`, RV_LINES.filter((l, i) => hit[i]).flat(), back > stake);
-    const bet = stake;
+    ruongDien(g, stake, back);
+  };
+};
+// Dien lai mot van da chot: dung chung voi van do may chu rut (dev/choi.js)
+function ruongDien(g, bet, back) {
+    const hit = RV_LINES.map(l => rvLine(l.map(i => g[i])));
+    PLAY.ruong(g, `${hit.filter(Boolean).length} đường trúng. ${outcome(back - bet)}`, RV_LINES.filter((l, i) => hit[i]).flat(), back > bet);
     hdChip(hdChon(), '.reel', { n: 3, ms: 280, nay: false });
     hdDien(1600, 'spin', back - bet, bet, () => {
       // Ve tung duong trung; chi ban hat khi nhan nhieu hon dat
@@ -332,8 +357,7 @@ PLAY.ruong = (grid = ['song', 'oc', 'sanho', 'sao', 'trai', 'sao', 'sanho', 'oc'
       hdRung('.reel', 4, 180);
       document.querySelectorAll(`.reel span:nth-child(3n+${c + 1})>svg`).forEach(e => hdDien2(e, [{ translate: '0 -38%' }, { translate: '0 12%', offset: .5 }, { translate: '0 -5%', offset: .75 }, { translate: '0 0' }], { duration: 300, easing: 'ease-out' }));
     }));
-  };
-};
+}
 
 // ===== Tha Bi: tam hang chot, chin o, ba muc
 const TB = {
@@ -359,18 +383,23 @@ PLAY.thabi = (at = -1, msg = 'Chọn mức rồi thả bi', path = null) => {
     const bet = stake, back = tron(bet * pay9[p[8]]);
     // Chot chip ngay, dong cua so giua chung khong mat ket qua
     settle('thabi', bet, back);
-    PLAY.thabi(p[8], 'Bi đang rơi...', p);
-    const net = back - bet, xong = () => {
-      onLeave?.(); onLeave = null;
-      PLAY.thabi(p[8], `Ô x${pay9[p[8]]}. ${outcome(net)}`); celebrate(net, bet);
-      const o = document.querySelector(`[data-o="${p[8]}"]`);
-      hdRung('#pegs', 3, 160);
-      if (net > 0) { hdNo(o, { n: 20 }); hdChip(o, HD_VI, { n: 7 }); }
-    };
-    if (still()) return xong();
-    tbRoi(p.map((k, row) => [140 + (k - row / 2) * 30, 9 + row * 22]), p, xong);
+    tbDien(p, bet, back);
   };
 };
+// Dien lai mot van da chot: dung chung voi van do may chu rut (dev/choi.js)
+function tbDien(p, bet, back) {
+  const pay9 = TB[tbLv][1];
+  PLAY.thabi(p[8], 'Bi đang rơi...', p);
+  const net = back - bet, xong = () => {
+    onLeave?.(); onLeave = null;
+    PLAY.thabi(p[8], `Ô x${pay9[p[8]]}. ${outcome(net)}`); celebrate(net, bet);
+    const o = document.querySelector(`[data-o="${p[8]}"]`);
+    hdRung('#pegs', 3, 160);
+    if (net > 0) { hdNo(o, { n: 20 }); hdChip(o, HD_VI, { n: 7 }); }
+  };
+  if (still()) return xong();
+  tbRoi(p.map((k, row) => [140 + (k - row / 2) * 30, 9 + row * 22]), p, xong);
+}
 // Bi nay qua tung chot, moi chot cham vao thi loe sang. Nhip deu nhau o moi chot
 const TB_NHIP = 165;
 function tbRoi(pts, p, xong) {
@@ -418,21 +447,32 @@ PLAY.thuyen = (msg = '', dien = '') => {
   document.querySelectorAll('[data-lv]').forEach(b => b.onclick = () => { tvLv = b.dataset.lv; PLAY.thuyen(); });
   const take = () => {
     const back = Math.floor(g.bet * tvMul(g.lv, g.n) + 1e-6);
-    g.done = true; tvLv = g.lv; settle('thuyen', g.bet, back); PLAY.thuyen(`Cập bến sau ${g.n} sóng. ${outcome(back - g.bet)}`); celebrate(back - g.bet, g.bet);
-    if (back > g.bet) { hdNo('.boat', { n: 20, luc: 110 }); hdChip('.boat', HD_VI, { n: 9 }); }
+    g.done = true; settle('thuyen', g.bet, back); tvDien('ben', back);
   };
   if (on) {
     $('next').onclick = () => {
-      if (rnd(100) < Math.round(TV[g.lv][1] * 100)) { g.n++; save(); if (g.n === TV_MAX) return take(); PLAY.thuyen('', 'qua'); hdDien(600, 'sail', undefined, undefined, () => hdNay(document.querySelector('#take'), 1.1)); tvToe(430); return; }
-      g.done = g.sunk = true; tvLv = g.lv; settle('thuyen', g.bet, 0); PLAY.thuyen(`Sóng đánh lật thuyền. ${outcome(-g.bet)}`); hdDien(900, 'sink', -g.bet, g.bet); tvToe(330, 26, 120); hdRung('.sea', 9, 420, 260);
+      if (rnd(100) < Math.round(TV[g.lv][1] * 100)) { g.n++; save(); if (g.n === TV_MAX) return take(); return tvDien('qua'); }
+      g.done = g.sunk = true; settle('thuyen', g.bet, 0); tvDien('lat');
     };
     $('take').onclick = take;
   } else $('sail').onclick = () => {
     if (!pay(stake)) return PLAY.thuyen(need);
     const tu = hdO(hdChon());
-    w.live.thuyen = { bet: stake, lv: tvLv, n: 0, ...window.tileMoi?.('thuyen') }; save(); PLAY.thuyen();
-    window.sfx?.('wave', .6); hdChip(tu, '.boat', { n: 4, nay: false }); hdDen(document.querySelector('.boat'), hdDiem(hdTam(hdO('.boat'))[0] - 60, hdTam(hdO('.boat'))[1], hdO('.boat').width), { ms: 520, xoay: -10, cong: 8 }); tvToe(420, 10, 50);
+    w.live.thuyen = { bet: stake, lv: tvLv, n: 0, ...window.tileMoi?.('thuyen') }; save(); tvDien('mo', 0, tu);
   };
 };
+// Dien mot buoc da chot (van o w.live.thuyen): dung chung voi van do may chu giu (dev/choi.js). tu: cho chip bay di
+function tvDien(kq, back, tu) {
+  const g = w.live.thuyen;
+  if (kq === 'ben') {
+    tvLv = g.lv; PLAY.thuyen(`Cập bến sau ${g.n} sóng. ${outcome(back - g.bet)}`); celebrate(back - g.bet, g.bet);
+    if (back > g.bet) { hdNo('.boat', { n: 20, luc: 110 }); hdChip('.boat', HD_VI, { n: 9 }); }
+  } else if (kq === 'qua') { PLAY.thuyen('', 'qua'); hdDien(600, 'sail', undefined, undefined, () => hdNay(document.querySelector('#take'), 1.1)); tvToe(430); }
+  else if (kq === 'lat') { tvLv = g.lv; PLAY.thuyen(`Sóng đánh lật thuyền. ${outcome(-g.bet)}`); hdDien(900, 'sink', -g.bet, g.bet); tvToe(330, 26, 120); hdRung('.sea', 9, 420, 260); }
+  else {
+    PLAY.thuyen();
+    window.sfx?.('wave', .6); hdChip(tu, '.boat', { n: 4, nay: false }); hdDen(document.querySelector('.boat'), hdDiem(hdTam(hdO('.boat'))[0] - 60, hdTam(hdO('.boat'))[1], hdO('.boat').width), { ms: 520, xoay: -10, cong: 8 }); tvToe(420, 10, 50);
+  }
+}
 // Nuoc ban tung quanh mui thuyen
 function tvToe(cho, n = 16, luc = 74) { if (!hdTat()) hdSau(cho, () => { const b = hdO('.boat'); if (b) hdNo(hdDiem(b.x + b.width / 2, b.y + b.height * .85), { mau: HD_NUOC, n, luc, vong: false }); }); }

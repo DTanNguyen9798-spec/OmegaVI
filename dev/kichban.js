@@ -32,7 +32,17 @@ const DEV_KICHBAN = (() => {
   const kb = (ten, mota, tao) => ({ ten, mota, tao });
   // noHu: true la kich ban no hu. Van ra va tra tu 10 lan muc dat thi moi nguoi dang mo sanh Dev thay thong bao
   const hu = (...a) => ({ ...kb(...a), noHu: true });
+  // Lo To: thu tu bi muon ra, di theo cach xao cua loRut; to dang cam la loTo
+  const biLoto = muon => { const a = Array.from({ length: 90 }, (_, i) => i + 1); return { q: muon.map((t, i) => { const j = a.indexOf(t); [a[i], a[j]] = [a[j], a[i]]; return j - i; }) }; };
+  const ngoaiTo = () => Array.from({ length: 90 }, (_, i) => i + 1).filter(n => !loTo.flat().includes(n)).map(n => [rnd(1e6), n]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
   return {
+    loto: {
+      kinhsom: hu('Kinh ở bi thứ 5', 'Hàng đầu đủ ngay 5 bi đầu', () => biLoto([...loTo[0], ...ngoaiTo()].slice(0, 60))),
+      nho: kb('Kinh ở bi thứ 50: x2', 'Hàng đầu đủ ở bi thứ 50', () => { const k = ngoaiTo(); return biLoto([...loTo[0].slice(0, 4), ...k.slice(0, 45), loTo[0][4], ...k.slice(45, 55)]); }),
+      hoanvon: kb('Kinh muộn: hoàn vốn', 'Hàng đầu đủ ở bi thứ 55', () => { const k = ngoaiTo(); return biLoto([...loTo[0].slice(0, 4), ...k.slice(0, 50), loTo[0][4], ...k.slice(50, 55)]); }),
+      truot: kb('Không kinh', 'Không số nào trên tờ ra', () => biLoto(ngoaiTo().slice(0, 60))),
+      suyt: kb('Suýt: hàng nào cũng thiếu một', 'Ba hàng đều được 4 số', () => biLoto([...loTo.flatMap(h => h.slice(0, 4)), ...ngoaiTo()].slice(0, 60))),
+    },
     taixiu: {
       boba: kb('Bộ ba 6', 'Ra 6-6-6: cả Tài lẫn Xỉu đều thua', () => xx(6, 6, 6)),
       tai17: kb('Tài 17 điểm', 'Ra 6-6-5: đặt Tài ăn 1:1', () => xx(6, 6, 5)),
@@ -94,7 +104,7 @@ const DEV_KICHBAN = (() => {
     tienlen: {
       toitrang: kb('Tới trắng sảnh rồng', 'Bạn có đủ 3 tới A, thắng ngay', () => ({ bai: bo([3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 2].map((r, i) => [r, i % 4])), truoc: 0 })),
       tuquyheo: kb('Tới trắng tứ quý heo', 'Bạn có bốn con 2, thắng ngay', () => ({ bai: bo([0, 1, 2, 3].map(s => [2, s])) })),
-      chatheo: kb('Chặt heo', 'Máy đánh heo ngay trước lượt đầu của bạn, bạn có tứ quý để chặt', () => ({ bai: DEV_CHATHEO.map(tlPair), truoc: 1 })),
+      chatheo: kb('Chặt heo', 'Máy đánh heo ngay trước lượt đầu của bạn, bạn có tứ quý để chặt', () => ({ bai: DEV_CHATHEO.map(tlPair), truoc: 1, cap: 1 })),
       suyt: kb('Suýt: tới trắng thiếu lá A', 'Bạn có đủ từ 3 tới K, thiếu A mới thành sảnh rồng. Bảy Phong có bốn con 2 và tới trắng', () => ({ bai: bo([...[3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13].map((r, i) => [r, i % 4]), [3, 1], [4, 2], ...[0, 1, 2, 3].map(s => [2, s])]) })),
     },
     demla: {

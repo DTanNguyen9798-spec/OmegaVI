@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ván của tôi (DEV)</title>
+<link rel="stylesheet" href="/dev/toi.css">
+</head>
+<body>
+<header><a href="/">← Về sảnh</a><h1>Ván của tôi</h1></header>
+<main>
+  <p id="loi" role="alert"></p>
+  <section id="gioiHan"></section>
+  <section>
+    <h2>Biên lai từng ván</h2>
+    <p class="mo">Tiền lấy từ sổ cái. Giữ 30 ngày. Cách tự kiểm: trước ván máy chủ công bố <b>cam kết</b> (SHA-256 của hạt bí mật), trình duyệt góp thêm hạt của bạn, xong ván mới mở hạt. Nút "Kiểm lại" tính ngay trên máy bạn. Nó chứng minh các số ngẫu nhiên không bị đổi sau khi cam kết; không chứng minh tỉ lệ trả tốt hay thay được kiểm định.</p>
+    <ul id="ds"></ul>
+    <button id="them" hidden>Xem thêm</button>
+  </section>
+</main>
+<script src="/dev/congbang-tinh.js"></script>
+<script src="/dev/toi-gioihan.js"></script>
+<script src="/dev/toi.js"></script>
+</body>
+</html>

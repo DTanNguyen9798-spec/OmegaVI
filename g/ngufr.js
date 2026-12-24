@@ -1,0 +1,1456 @@
+// French: ban dich may, chua co nguoi ban ngu soat. Khoa la tieng Viet nhu EN_TU trong g/en.js; # va @ giu dung thu tu.
+nguNap(`
+Tiến Lên Đếm Lá|Tien Len au nombre de cartes
+Đếm lá|Compte des cartes
+Mỗi lá #|# par carte
+Mỗi lá giá # chip.|Chaque carte coûte # jetons.
+Giữ trước # (# lá), chơi xong trả lại phần dư.|# (# cartes) sont réservés d'avance ; le reste est rendu après la donne.
+Về nhất thì ba nhà còn lại trả theo số lá còn trên tay, mỗi lá bằng mức đặt.|Les trois autres paient le vainqueur pour chaque carte restante, à votre mise par carte.
+Cóng (chưa đánh được lá nào) tính # lá.|Ne pas avoir joué une seule carte compte # cartes.
+Mỗi con # còn trên tay tính thêm # lá.|Chaque # restant en main ajoute # cartes.
+Một nhà trả nhiều nhất # lá.|Un joueur paie au maximum # cartes.
+Tới trắng: mỗi nhà trả # lá.|Victoire immédiate : chaque joueur paie # cartes.
+Người về nhất nhận số chip thu được, trừ #% phế (làm tròn xuống).|Le vainqueur ramasse les jetons moins une commission de #% (arrondie à l'inférieur).
+Thần Tài #x#|Dieu de la Richesse #x#
+Kho Ngọc Cổ|Trésor de jade ancien
+Bài Cào|Trois Cartes Cao
+Ba lá so nút|Trois cartes, au plus près de neuf
+Ba Tây|Trois Figures
+# nút|# pts
+Bù|Zéro
+Nhà cái hơn điểm|La banque a plus de points
+Bạn hơn điểm|Vous avez plus de points
+Bằng điểm|Égalité de points
+Thắng bằng Ba Tây|Gagner avec Trois Figures
+Bạn và nhà cái mỗi bên ba lá.|Vous et la banque recevez trois cartes chacun.
+Điểm là hàng đơn vị của tổng ba lá: A tính #, # đến # theo số, # J Q K tính #.|Votre score est le dernier chiffre du total des trois cartes : A vaut #, de # à # leur valeur, # J Q K valent #.
+Ba lá đều là J, Q, K là Ba Tây, lớn nhất.|Trois cartes J, Q ou K forment Trois Figures, la meilleure main.
+Sau đó # nút xuống # nút, thấp nhất là Bù (# nút).|Puis de # points jusqu'à # points ; la plus faible est Zéro (# points).
+Không so chất.|Les couleurs ne comptent pas.
+Hệ số là số chip nhận lại, gồm cả tiền đặt.|Les multiplicateurs indiquent le total rendu, mise comprise.
+Chip lẻ làm tròn ngẫu nhiên, trung bình đúng hệ số.|Les fractions de jeton sont arrondies au hasard, exactes en moyenne.
+Bộ # lá xáo mới mỗi ván.|Un nouveau jeu de # cartes est mélangé à chaque tour.
+Vòng Quay Lộc|Roue de la Fortune
+Ô x#|Case x#
+Bánh xe có # ô bằng nhau, ô nào cũng có cơ hội # phần #.|La roue a # cases égales, chacune avec # chance sur #.
+Lộc|Chance
+Leo Tháp|Ascension de la tour
+Dễ|Facile
+Khó|Difficile
+Cực khó|Extrême
+Chân tháp|Pied de la tour
+Chọn độ khó, chọn mức rồi vào tháp|Choisissez difficulté et mise, puis entrez dans la tour
+Vào tháp|Entrer dans la tour
+Chọn một ô ở tầng #|Choisissez une case à l'étage #
+Tầng #: đang giữ # chip|Étage # : vous tenez # jetons
+Qua một tầng mới được dừng|Franchissez un étage pour pouvoir encaisser
+Xuống tháp ở tầng #.|Sorti de la tour à l'étage #.
+Sập bẫy!|Piégé !
+Mức dễ: mỗi tầng # ô, # ô bẫy.|Facile : # cases par étage, dont # piégées.
+Mức vừa: mỗi tầng # ô, # ô bẫy.|Moyen : # cases par étage, dont # piégées.
+Mức khó: mỗi tầng # ô, # ô bẫy.|Difficile : # cases par étage, dont # piégées.
+Mức cực khó: mỗi tầng # ô, # ô bẫy.|Extrême : # cases par étage, dont # piégées.
+Bẫy rút ngẫu nhiên lúc bạn chọn ô.|Les pièges sont tirés au moment où vous choisissez.
+Trúng bẫy mất mức đặt; qua đủ # tầng thì tự lấy thưởng.|Un piège perd la mise ; franchir les # étages encaisse automatiquement.
+Tổng trả về lý thuyết khoảng #%, dừng ở tầng nào và độ khó nào cũng vậy.|Le retour théorique est d'environ #%, quel que soit l'étage d'arrêt et la difficulté.
+Tầng #, ô #|Étage #, case #
+Tầng #, ô #: bẫy|Étage #, case # : piège
+Tầng #, ô #: an toàn|Étage #, case # : sûre
+Cào Thẻ|Carte à gratter
+Mua thẻ|Acheter une carte
+Mở hết|Tout révéler
+Cào ở đây|Grattez ici
+Lớp phủ để cào|Couche à gratter
+Chọn mức rồi mua thẻ|Choisissez une mise et achetez une carte
+Chip đã chốt lúc mua. Cào hoặc bấm Mở hết|Les jetons sont réglés à l'achat. Grattez ou touchez Tout révéler
+Không trúng.|Perdu.
+Không trúng|Perdu
+Ba hình giống nhau|Trois identiques
+Nhận lại|Rend
+Vương miện|Couronne
+Viên ngọc|Gemme
+Chuông vàng|Cloche d'or
+Đèn lồng|Lanterne
+Ngôi sao|Étoile
+Cỏ bốn lá|Trèfle à quatre feuilles
+Đồng xu|Pièce
+Ba vương miện, x#.|Trois couronnes, x#.
+Ba viên ngọc, x#.|Trois gemmes, x#.
+Ba chuông vàng, x#.|Trois cloches d'or, x#.
+Ba đèn lồng, x#.|Trois lanternes, x#.
+Ba ngôi sao, x#.|Trois étoiles, x#.
+Ba cỏ bốn lá, x#.|Trois trèfles, x#.
+Ba đồng xu, x#.|Trois pièces, x#.
+Hạng giải rút ngẫu nhiên lúc mua theo bảng trên, chip chốt ngay.|Le lot est tiré du tableau ci-dessus à l'achat et les jetons sont réglés aussitôt.
+Cào chỉ để xem.|Le grattage ne fait que le montrer.
+Thẻ không trúng: xáo # hình, mỗi loại đúng # hình, rồi lấy # hình.|Carte perdante : # symboles, exactement # de chaque sorte, sont mélangés et # sont pris.
+Thẻ trúng: # hình trúng, # ô còn lại lấy từ các loại khác (mỗi loại nhiều nhất #), rồi xáo vị trí.|Carte gagnante : # symboles gagnants, les # autres cases viennent d'autres sortes (au plus # de chacune), puis tout est mélangé.
+Hai hình giống nhau không được gì.|Deux identiques ne rapportent rien.
+Loại nào cũng xếp như nhau, không cố làm cho giống sắp trúng.|Chaque sorte est placée de la même façon ; aucune carte n'est arrangée pour donner l'impression d'avoir presque gagné.
+Hệ số là số chip nhận lại, gồm cả giá thẻ.|Le multiplicateur indique les jetons rendus, prix de la carte compris.
+Poker Đổi Bài|Poker fermé
+Giữ|Garder
+Chạm lá muốn giữ|Touchez les cartes à garder
+Đang có|Actuel
+Chưa có bộ|Pas encore de combinaison
+Giữ cả năm lá|Garder les cinq
+Đổi # lá|Changer # cartes
+Đã đặt|Miser
+Chia năm lá.|Cinq cartes sont distribuées.
+Chạm để giữ, rồi đổi các lá còn lại một lần.|Touchez pour garder, puis changez le reste une fois.
+Trả theo năm lá sau khi đổi.|Payé selon les cinq cartes après le change.
+Tổng trả về lý thuyết khoảng #% khi giữ bài theo cách tối ưu, giữ cách khác thì thấp hơn.|Le retour théorique est d'environ #% en gardant au mieux ; les autres choix rendent moins.
+Thỏi vàng|Lingot d'or
+Cóc ngậm tiền|Crapaud à monnaie
+Hồ lô ngọc|Gourde de jade
+Tiền cổ|Pièce ancienne
+Quạt trầm|Éventail de santal
+Thần Tài|Dieu de la Richesse
+# đường trúng|# lignes gagnantes
+Chưa trúng|Perdu
+# Thần Tài|# Dieux de la Richesse
+# Thỏi vàng|# Lingots d'or
+# Cóc ngậm tiền|# Crapauds à monnaie
+# Hồ lô ngọc|# Gourdes de jade
+# Tiền cổ|# Pièces anciennes
+# Quạt trầm|# Éventails de santal
+Tượng Thần Tài thay được mọi hình, đường có Thần Tài thay hình được nhân đôi.|Le Dieu de la Richesse remplace tout symbole, et la ligne qu'il complète paie double.
+# cách trúng|# façons de gagner
+Ngọc bích|Disque de jade
+Trống đồng|Tambour de bronze
+Đỉnh đồng|Urne de bronze
+Cổ kiếm|Épée ancienne
+Hồng ngọc|Rubis
+Lam ngọc|Saphir
+Lục ngọc|Émeraude
+Mặt nạ ngọc|Masque de jade
+La bàn cổ|Boussole ancienne
+# cột ×|# rouleaux ×
+# La bàn|# boussoles
+Chip nhận cho một cách trúng ở mức đặt #, với # · # · # cột liền nhau|Jetons par façon gagnante pour une mise de #, pour # · # · # rouleaux d'affilée
+Hình giống nhau ở các cột liền nhau tính từ trái là trúng, ở hàng nào cũng được.|Les symboles identiques sur des rouleaux voisins depuis la gauche gagnent, sur n'importe quelle rangée.
+Số cách bằng số ô khớp của từng cột nhân với nhau, các hình cộng dồn.|Les façons sont les cases concordantes de chaque rouleau multipliées entre elles ; tous les symboles s'additionnent.
+Mặt nạ ngọc chỉ ra ở ba cột giữa và thay mọi hình trừ La bàn.|Le masque de jade tombe sur les trois rouleaux du milieu et remplace tout symbole sauf la boussole.
+La bàn tính ở ô bất kỳ, # · # · # cái trở lên.|Les boussoles comptent partout : # · # · # ou plus.
+Bảng xếp hạng|Classement
+Xem sự kiện|Voir l'événement
+Danh sách sự kiện|Liste des événements
+Có thưởng chưa nhận|Récompense à réclamer
+Hôm nay không hiện nữa|Ne plus afficher aujourd'hui
+Số ván|Tours
+Thưởng|Récompense
+Chưa đủ ván|Continuer à jouer
+Chưa đủ điều kiện|Conditions pas encore remplies
+Hết suất|Tout réclamé
+Tham gia|Participer
+Bắt đầu #/#/#|Commence le #/#/#
+Bắt đầu #/#/# #:#|Commence le #/#/# #:#
+Kết thúc #/#/#|Se termine le #/#/#
+Kết thúc #/#/# #:#|Se termine le #/#/# #:#
+Mỗi ngày một lần|Une fois par jour
+Tài khoản tạo trong # ngày gần đây|Comptes créés dans les # derniers jours
+Điểm danh # ngày liên tiếp|Pointer # jours de suite
+Mỗi người tối đa # lần nhận|Jusqu'à # réclamations par personne
+Tổng # suất|# récompenses au total
+Bạn đã nhận đủ số lần của sự kiện này|Vous avez réclamé cet événement le nombre maximal de fois
+Sự kiện này đã hết suất|Toutes les récompenses de cet événement ont été réclamées
+Bạn chưa đủ điều kiện nhận|Vous ne remplissez pas encore les conditions
+Đường ra vịnh lớn|Cap sur la grande baie
+Chơi càng nhiều ván|Plus vous jouez de tours
+mở thêm mức thưởng|plus vous débloquez de récompenses
+Sổ nhiệm vụ|Carnet de missions
+Thử mỗi trò vài ván để nhận chip|Jouez quelques tours de chaque jeu pour des jetons
+Lì xì tân thủ|Enveloppe rouge de bienvenue
+Quà cho tài khoản mới tạo|Un cadeau pour les nouveaux comptes
+Bảy ngày thắp đèn|Sept jours de lanternes
+Điểm danh đủ chuỗi để nhận thưởng|Terminez la série de pointages pour réclamer
+Đi điểm danh|Aller pointer
+Đang tải…|Chargement…
+# tài khoản nhiều chip nhất.|Les # comptes avec le plus de jetons.
+Chip chỉ để chơi, không có giá trị tiền.|Les jetons servent uniquement à jouer et n'ont aucune valeur en argent.
+Đổi điểm|Échanger des points
+Đăng nhập ở mục Tính năng để đổi điểm.|Connectez-vous depuis le Menu pour échanger des points.
+Khung ảnh|Cadre d'avatar
+Danh hiệu|Titre
+Nhận # chip|Obtenir # jetons
+Đã có|Possédé
+Đổi|Échanger
+Không dùng|Aucun
+Chưa có món nào.|Aucun objet pour l'instant.
+Đã đổi xong|Échangé
+Chỉ đổi được đồ dùng trong trò, không đổi ra tiền hay quà.|Objets de jeu uniquement, jamais d'argent ni de cadeaux.
+Tỉ lệ trả về lý thuyết của trò này: khoảng #%.|Retour théorique de ce jeu : environ #%.
+Tỉ lệ trả về lý thuyết của trò này: khoảng #% mỗi bước.|Retour théorique de ce jeu : environ #% par étape.
+Thắng nhận lại x# mức đặt.|Un gain rend x# votre mise.
+# con thì nhận lại x#|# concordances rendent x#
+x# tiền đặt.|x# votre mise.
+Số đơn nhận lại x#.|Un numéro seul rend x#.
+#-#/#-# nhận lại x#.|#-#/#-# rend x#.
+Đỏ/Đen|Rouge/Noir
+Chẵn/Lẻ|Pair/Impair
+Tá và Cột nhận lại x#.|Les douzaines et colonnes rendent x#.
+nhận x#|paie x#
+Rồng, Hổ nhận lại x#|Dragon et Tigre rendent x#
+Hòa x#|Égalité x#
+Con nhận lại x#|Joueur rend x#
+Cái x#|Banque x#
+Đỏ/Đen, Chẵn/Lẻ, #-#/#-# nhận lại x#.|Rouge/Noir, Pair/Impair, #-#/#-# rendent x#.
+Áp dụng như nhau cho mọi người chơi.|Identique pour tous les joueurs.
+Chip lẻ được làm tròn lên hoặc xuống ngẫu nhiên, cơ hội đúng bằng phần lẻ.|Les fractions de jeton sont arrondies au hasard, avec une probabilité égale à la fraction.
+Trò chơi|Jeux
+Hôm nay|Aujourd'hui
+Tìm kiếm|Recherche
+Thể loại|Catégories
+★ Yêu thích|★ Favoris
+Casino Live|Casino en direct
+Bàn chung, mọi người cùng xem một kết quả. Người chia là hình minh họa.|Tables partagées, tout le monde voit le même résultat. Le croupier est une illustration.
+Cần máy chủ|Serveur requis
+Đang nối…|Connexion…
+Bàn trống, mời vào|Table vide, prenez place
+# người đang ngồi|# assis
+Mang về ví|Revenir au portefeuille
+Bạn còn|Vous avez
+chip ở bàn Live|jetons aux tables en direct
+Bàn chung|Table partagée
+Hình minh họa|Illustration
+Luật|Règles
+Khóa cược|Mises fermées
+Mở|Ouverte
+Đang nối|Connexion en cours
+Mời đặt cược|Faites vos jeux
+Đã khóa cược|Les mises sont fermées
+Đã khóa cược, chờ mở|Les mises sont fermées, ouverture imminente
+Đã khóa cược, đợi ván sau|Les mises sont fermées, attendez le tour suivant
+Đã khóa cược, đợi ván sau.|Les mises sont fermées, attendez le tour suivant.
+Đang mở ván mới|Début d'un nouveau tour
+Bàn đang tạm đóng|Cette table est fermée pour le moment
+Bàn này đang tạm đóng.|Cette table est fermée pour le moment.
+Đang nối bàn…|Vous rejoignez la table…
+Đang nối lại…|Reconnexion…
+Mất kết nối, đang nối lại… Cược đã nhận vẫn được giữ.|Connexion perdue, reconnexion… Les mises acceptées sont conservées.
+Bi đang chạy…|La bille roule…
+Đang mở…|Révélation…
+Không đủ chip ở bàn|Pas assez de jetons à la table
+Không đủ chip ở bàn. Mang thêm chip vào.|Pas assez de jetons à la table. Apportez-en plus.
+Chip ở bàn|Jetons à la table
+Ở bàn:|À la table :
+Ví:|Portefeuille :
+Số chip mang vào|Jetons à apporter
+Mang vào bàn|Apporter à la table
+Mang hết về ví|Tout remettre au portefeuille
+Chỉ xem|Regarder seulement
+Ví đang hết chip.|Votre portefeuille est vide.
+Rời bàn thì chip còn lại tự về ví. Chip chỉ để chơi, không đổi ra tiền hay quà.|En quittant la table, les jetons restants retournent au portefeuille. Les jetons servent uniquement à jouer, jamais contre de l'argent ou des cadeaux.
+Đã mang # chip vào bàn|# jetons apportés à la table
+Đã mang # chip về ví|# jetons remis au portefeuille
+Ván trước bị ngắt, đã hoàn # chip|Le dernier tour a été interrompu, # jetons remboursés
+Ván này bị ngắt, chip đặt đã được hoàn.|Ce tour a été interrompu, les mises ont été remboursées.
+Cần đăng nhập để ngồi bàn Live|Connectez-vous pour vous asseoir à une table en direct
+Chip ở bàn chung do máy chủ giữ, nên cần có tài khoản.|Les jetons de table sont gardés par le serveur, un compte est donc nécessaire.
+Bàn Live do máy chủ OmegaVI chia bài và giữ chip. Trang xem thử này không có máy chủ nên chưa vào được.|Les tables en direct sont distribuées et tenues par le serveur OmegaVI. Cette page d'aperçu n'a pas de serveur, vous ne pouvez pas rejoindre.
+Ví vừa thay đổi ở nơi khác, đã nạp số mới. Xem lại rồi bấm lần nữa nếu cần.|Votre portefeuille a changé ailleurs et a été rechargé. Vérifiez-le et réessayez si besoin.
+Yêu thích|Favoris
+Sự kiện|Événements
+Vòng quay|Roue de la chance
+Đổi chip|Obtenir des jetons
+Tính năng|Menu
+Điểm|Points
+Khách|Invité
+Chip|Jetons
+Đóng|Fermer
+Điểm danh mỗi ngày nhận # điểm|Pointez chaque jour pour # points
+Một lượt vòng quay miễn phí mỗi ngày|Un tour de roue gratuit par jour
+Chip chỉ để chơi, không quy đổi ra tiền|Les jetons servent uniquement à jouer et n'ont aucune valeur en argent
+Điểm và chip chỉ dùng trong game: không nạp, không rút, không đổi thưởng.|Les points et jetons servent uniquement à jouer : aucun dépôt, aucun retrait, aucun prix.
+Chỉ dành cho người từ # tuổi trở lên.|Réservé aux personnes de # ans et plus.
+Cấp #|Niveau #
+Ghé vịnh mỗi ngày|Visitez la baie chaque jour
+Điểm danh nhận # điểm|Pointez pour # points
+Quay một vòng|Tentez un tour
+Mỗi ngày một lượt miễn phí|Un tour gratuit chaque jour
+Bầu cua tôm cá|Gourde, crabe, crevette, poisson
+Đặt chip, lắc ba viên, vui là chính|Posez vos jetons, secouez trois dés, amusez-vous
+Mới|Nouveau
+Tạm đóng|Fermé
+Sắp mở|Bientôt
+Điểm danh|Pointer
+Đã nhận hôm nay|Réclamé aujourd'hui
+Đang chờ nhận # điểm|# points en attente
+Còn # lượt|# tours restants
+Còn # lá|# cartes restantes
+Lịch sử ván|Historique
+# ván gần nhất|# derniers tours
+# điểm = # chip|# points = # jetons
+Chưa có trò nào ở đây.|Aucun jeu ici pour l'instant.
+Bấm ★ trên ô game để thêm vào yêu thích.|Touchez ★ sur un jeu pour l'ajouter aux favoris.
+Đề xuất|À la une
+Khám phá|Découvrir
+Trò bất kỳ|N'importe quel jeu
+#/# ván|#/# tours
+Không giới hạn ngày|Sans date de fin
+Đã nhận|Réclamé
+Nhận|Réclamer
+Chưa có sự kiện nào.|Aucun événement pour l'instant.
+Nhập mã quà|Saisir un code cadeau
+Mã quà|Code cadeau
+Nhập mã|Échanger
++# chip|+# jetons
++# điểm|+# points
++# lượt quay|+# tours
+Đã nhận +# chip|+# jetons réclamés
+Đã nhận +# điểm|+# points réclamés
+Đã nhận +# lượt quay|+# tours réclamés
+Sự kiện này không còn nhận được|Cet événement ne peut plus être réclamé
+Mã không đúng hoặc đã hết hạn|Code erroné ou expiré
+Bạn đã dùng mã này|Vous avez déjà utilisé ce code
+Điểm danh # ngày|Pointage de # jours
+Chuỗi hiện tại: # ngày|Série actuelle : # jours
+Nhận # điểm|Réclamer # points
+Vòng quay miễn phí|Roue gratuite
+Mai quay tiếp nhé|Revenez demain pour un autre tour
+Trúng # điểm!|Vous avez gagné # points !
+Quay tiếp|Tourner encore
+Điểm dùng được: #|Points utilisables : #
+Điểm khóa: #|Points bloqués : #
+Đang có # chip|Vous avez # jetons
+Đổi # điểm|Échanger # points
+Chip chỉ để chơi, không đổi ngược ra điểm, tiền hay quà.|Les jetons servent uniquement à jouer et ne peuvent pas redevenir des points, de l'argent ou des cadeaux.
+Tên trò chơi|Nom du jeu
+Chơi|Jouer
+Xem|Voir
+Không thấy trò nào.|Aucun jeu trouvé.
+# trò|# jeux
+Chưa chơi ván nào.|Aucun tour joué pour l'instant.
+Âm thanh|Son
+Nhạc nền|Musique
+Âm lượng|Volume
+Giảm chuyển động|Réduire les animations
+Đồ hoạ|Graphismes
+Tự động|Automatique
+Tự động (Cao)|Automatique (Élevé)
+Tự động (Vừa)|Automatique (Moyen)
+Tự động (Nhẹ)|Automatique (Faible)
+Cao|Élevé
+Nhẹ|Faible
+Ngôn ngữ|Langue
+Trò này đang tạm đóng.|Ce jeu est fermé pour le moment.
+Trò này đang được làm, sẽ mở sau.|Ce jeu est encore en préparation.
+Vào ngay|Jouer maintenant
+Chơi ngay|Jouer maintenant
+Trò được đề xuất|Jeu à la une
+Tất cả|Tous
+Xúc xắc|Dés
+Bài lá|Cartes
+Quay hình|Rouleaux
+Bàn chơi|Table
+Giải trí|Arcade
+Tài Xỉu|Grand Petit
+Bầu Cua|Gourde Crabe
+Xì Dách|Blackjack
+Cao Thấp|Plus ou moins
+Xóc Đĩa|Secoue-pièces
+Tiến Lên|Tien Len
+TIẾN LÊN|TIEN LEN
+Miền Nam|Règles du Sud
+Phỏm|Rami Phom
+Poker Năm Lá|Poker à cinq cartes
+Phố Đèn Lồng|Rue des lanternes
+Thị Trấn Bụi Đỏ|Ville de la poussière rouge
+Mỏ Vàng Chuột Chũi|Mine d'or de la taupe
+Rồng Biển Mây|Dragon de la mer de nuages
+Xưởng Kẹo Trái Cây|Fabrique de bonbons
+Rương Vịnh Biếc|Coffre d'émeraude
+Mẻ Lưới Đầy|Filet plein
+Long Cung|Palais du dragon
+Biển Băng|Mer gelée
+Sông Nước Miền Tây|Rivières de l'Ouest
+Vực Sâu|L'abîme
+Diều Gặp Gió|Cavalier du cerf-volant
+Thả Bi|Chute de billes
+Tài Xỉu Hai Nhịp|Grand Petit en deux temps
+Thuyền Vượt Sóng|Surfeur de vagues
+Đêm Trung Thu|Fête de la Lune
+Đảo Kho Báu|Île au trésor
+Bánh Xe Vịnh|Roulette de la baie
+Rồng Hổ|Dragon Tigre
+Quà chào vịnh|Cadeau de bienvenue
+Tặng người mới ghé lần đầu|Pour les nouveaux visiteurs
+Thắp đèn mỗi ngày|Allumez une lanterne chaque jour
+Mỗi ngày thêm một lượt quay|Un tour de plus chaque jour
+Tay lắc bầu cua|Dés Gourde Crabe
+Chơi đủ # ván Bầu Cua|Jouez # tours de Gourde Crabe
+Mã vịnh đêm|Code de la nuit dans la baie
+Mã tặng trên kênh cộng đồng|Code de notre canal communautaire
+Không đủ chip.|Pas assez de jetons.
+Thắng # chip|Gagné # jetons
+Thua # chip|Perdu # jetons
+Hòa, hoàn chip|Égalité, jetons rendus
+Huề vốn|Ni gain ni perte
+Đặt cược|Faites vos mises
+Mở bài|Découvrir le bol
+Đang mở bài|Ouverture
+chạm để xem ngay|touchez pour passer
+Hoàn chip|Jetons rendus
+Chọn Tài hoặc Xỉu|Choisissez Grand ou Petit
+Tài|Grand
+Xỉu|Petit
+Tài #-#|Grand #-#
+Xỉu #-#|Petit #-#
+Tài x#|Grand x#
+Xỉu x#|Petit x#
+Chẵn|Pair
+Lẻ|Impair
+Chẵn x#|Pair x#
+Lẻ x#|Impair x#
+# điểm|# points
+bộ ba|brelan
+bộ ba #|brelan #
+hệ số #|paie #
+đang đặt #|# mise
+Đang đặt #|Mise #
+# đang đặt #|#, # mise
+Thắng ăn #:#.|Les gains paient #:#.
+Ba viên giống nhau thì cả hai cửa đều thua.|Le brelan perd des deux côtés.
+Chạm vào con vật để đặt|Touchez un animal pour miser
+Lắc|Secouer
+Lắc (#)|Secouer (#)
+Cược lại|Même mise
+Gấp đôi|Doubler
+Hoàn trả trung bình khoảng #%|Retour moyen d'environ #%
+Xóc (#)|Secouer (#)
+Xóa đặt|Effacer les mises
+Xóa|Effacer
+Ra #, #, # con thì ăn #, #, # lần tiền đặt.|#, # ou # concordances paient #, # ou # fois la mise.
+Đặt thêm hoặc bấm Lắc|Ajoutez une mise ou touchez Secouer
+Đặt thêm hoặc bấm Xóc|Ajoutez une mise ou touchez Secouer
+Bầu|Gourde
+Cua|Crabe
+Tôm|Crevette
+Cá|Poisson
+Gà|Coq
+Nai|Cerf
+Bài úp|Carte cachée
+Nhà cái|Banque
+Nhà cái: #|Banque : #
+Bạn|Vous
+Bạn: #|Vous : #
+Chọn mức rồi chia bài|Choisissez une mise, puis distribuez
+Rút thêm|Carte
+Dừng|Rester
+Dừng (#)|Arrêter (#)
+Chia bài|Distribuer
+Chia bài (#)|Distribuer (#)
+Chia (#)|Distribuer (#)
+Gần # hơn thì thắng, quá # là thua.|Le plus proche de # gagne, au-delà de # c'est perdu.
+Nhà cái rút tới #.|La banque tire jusqu'à #.
+Hai lá đầu được # ăn #:#.|Un # en deux cartes paie #:#.
+Đang giữ # chip|Vous tenez # jetons
+đang giữ # chip|vous tenez # jetons
+Đang giữ # chip (x#)|Vous tenez # jetons (x#)
+Chọn mức rồi lật lá đầu|Choisissez une mise, puis retournez la première carte
+Cao hơn x#|Plus haut x#
+Không có lá cao hơn|Pas de carte plus haute
+Không có lá thấp hơn|Pas de carte plus basse
+Thấp hơn x#|Plus bas x#
+Dừng, lấy #|Arrêter, prendre #
+Lật bài|Retourner
+Đoán lá sau cao hay thấp hơn.|Devinez si la carte suivante est plus haute ou plus basse.
+Bằng nhau tính là thua.|Les cartes égales perdent.
+A lớn nhất, # nhỏ nhất.|A est la plus haute, # la plus basse.
+Đúng!|Exact !
+Viên đầu ra #.|Le premier dé montre #.
+Đặt thêm hoặc mở luôn|Ajoutez une mise ou ouvrez maintenant
+Nhịp #: chọn Tài hoặc Xỉu|Temps # : choisissez Grand ou Petit
+Nhịp #: Tài # x#|Temps # : Grand # x#
+Nhịp #: Xỉu # x#|Temps # : Petit # x#
+Mở luôn|Ouvrir maintenant
+Tổng #-# là Tài, #-# là Xỉu, tính cả bộ ba.|Les totaux #-# sont Grand et #-# sont Petit, brelans compris.
+Mở viên đầu xong hệ số đổi theo, bạn được đặt thêm một lần ở cửa bất kỳ.|Après le premier dé, les cotes changent et vous pouvez miser encore une fois d'un côté ou de l'autre.
+# đỏ|# rouges
+# trắng|# blanches
+# đỏ x#|# rouges x#
+# trắng x#|# blanches x#
+# đỏ # trắng|# rouges # blanches
+# trắng # đỏ|# blanches # rouges
+# đỏ # trắng x#|# rouges # blanches x#
+# trắng # đỏ x#|# blanches # rouges x#
+Chạm vào cửa để đặt|Touchez une case pour miser
+Đỏ|Rouge
+Trắng|Blanc
+Đen|Noir
+đỏ|rouge
+đen|noir
+xanh|vert
+Bốn đồng, mỗi đồng ra đỏ hoặc trắng.|Quatre pièces, chacune tombe rouge ou blanche.
+Chẵn hay Lẻ tính theo số mặt đỏ, # đỏ là Chẵn.|Pair ou Impair compte les faces rouges ; # rouges est Pair.
+Sảnh rồng|Quinte flush royale
+Sảnh rồng!|Suite du dragon !
+Thùng phá sảnh|Quinte flush
+Tứ quý|Carré
+Cù lũ|Full
+Thùng|Couleur
+Sảnh|Suite
+Ba lá|Trois identiques
+Hai đôi|Deux paires
+Đôi J trở lên|Valets ou mieux
+Không có bộ|Aucune main
+Chọn mức rồi quay|Choisissez une mise, puis tournez
+Quay|Tourner
+Quay (#)|Tourner (#)
+Quay nhanh|Tour rapide
+Năm đường: ba hàng ngang và hai đường chéo.|Cinq lignes : trois rangées et deux diagonales.
+Mức đặt chia đều cho năm đường.|La mise est répartie également sur cinq lignes.
+Ngọc trai thay được mọi hình.|La perle remplace tout symbole.
+# đường trúng.|# lignes gagnantes.
+Êm|Calme
+Vừa|Moyen
+Gắt|Sauvage
+Chọn mức rồi thả bi|Choisissez une mise, puis lâchez la bille
+Thả bi|Lâcher la bille
+Bi chạm chốt thì rẽ trái hoặc phải, cơ hội như nhau.|À chaque clou, la bille va à gauche ou à droite avec la même probabilité.
+Rơi ô nào nhận mức đặt nhân số trên ô.|La case où elle tombe multiplie votre mise.
+Mức Gắt có ô lớn hơn nhưng dễ thua hơn.|Sauvage a de plus grosses cases mais perd plus souvent.
+Bi đang rơi...|La bille tombe...
+Ô x#.|Case x#.
+Biển êm|Mer calme
+Gợn sóng|Vaguelettes
+Biển động|Mer agitée
+Giông bão|Tempête
+Đã qua # con sóng|# vagues franchies
+Đã qua # sóng|# vagues franchies
+Bến|Port
+Thuyền đã rời bến, vượt con sóng đầu|Le bateau est parti ; surfez la première vague
+Chọn biển, chọn mức rồi ra khơi|Choisissez une mer et une mise, puis larguez les amarres
+Vượt sóng|Surfer la vague
+Cập bến, lấy #|Accoster, prendre #
+Ra khơi|Larguer les amarres
+Mỗi con sóng ở biển êm có #% qua được.|Chaque vague par mer calme a #% de chance de passer.
+Mỗi con sóng ở gợn sóng có #% qua được.|Chaque vaguelette a #% de chance de passer.
+Mỗi con sóng ở biển động có #% qua được.|Chaque vague de mer agitée a #% de chance de passer.
+Mỗi con sóng ở giông bão có #% qua được.|Chaque vague de tempête a #% de chance de passer.
+Lật thuyền thì mất mức đặt.|Si le bateau chavire, vous perdez la mise.
+Qua đủ # sóng tự cập bến.|Après # vagues, il accoste tout seul.
+Cập bến sau # sóng.|Accosté après # vagues.
+Sóng đánh lật thuyền.|Une vague a fait chavirer le bateau.
+Thắng lớn|Gros gain
+Xem thử|Aperçu
+Minh họa|Démo
+Chạm để tắt|Touchez pour fermer
+Thắng Lớn|Gros Gain
+Đại Thắng|Énorme Gain
+Siêu Thắng|Super Gain
+Chạm để tiếp tục|Touchez pour continuer
+Ngọc trai|Perle
+Sao biển|Étoile de mer
+San hô|Corail
+Vỏ ốc|Coquillage
+Sóng|Vague
+# Ngọc trai|# Perles
+# Sao biển|# Étoiles de mer
+# San hô|# Coraux
+# Vỏ ốc|# Coquillages
+# Sóng|# Vagues
+Tá #-#|Douzaine #-#
+Tá #-# đang đặt #|Douzaine #-#, # mise
+Cột #|Colonne #
+Cột # đang đặt #|Colonne #, # mise
+#-# đang đặt #|#-#, # mise
+Chưa có ván nào|Aucun tour pour l'instant
+Lịch sử # ván, mới nhất bên phải|# derniers tours, le plus récent à droite
+Đặt lại|Même mise
+Đặt lại (#)|Même mise (#)
+Đặt thêm cửa khác hoặc bắt đầu|Ajoutez une mise ou lancez
+Đã đặt lại như ván trước|Mêmes mises que le tour précédent
+Bánh xe|Roue
+Bi ở ô # đỏ|Bille sur # rouge
+Bi ở ô # đen|Bille sur # noir
+Bi ở ô # xanh|Bille sur # vert
+Số #|Numéro #
+Số # đỏ|Numéro # rouge
+Số # đen|Numéro # noir
+Số # xanh|Numéro # vert
+Ra # đỏ|Tombée sur # rouge
+Ra # đen|Tombée sur # noir
+Ra # xanh|Tombée sur # vert
+Ra # xanh.|Tombée sur # vert.
+Chọn chip rồi chạm vào ô để đặt|Choisissez un jeton, puis touchez une case pour miser
+Chọn chip rồi chạm vào cửa để đặt|Choisissez un jeton, puis touchez un côté pour miser
+Bánh xe một số #, # ô.|Roulette à # seul avec # cases.
+Số đơn ăn #:#.|Les numéros seuls paient #:#.
+Đỏ/Đen, Chẵn/Lẻ, #-#/#-# ăn #:#.|Rouge/Noir, Pair/Impair et #-#/#-# paient #:#.
+Tá và Cột ăn #:#.|Les douzaines et colonnes paient #:#.
+Ra số # thì mọi cửa ngoài đều thua.|Sur le #, toutes les mises extérieures perdent.
+Cửa nào cũng trả về trung bình #%.|Chaque mise rend #% en moyenne.
+Con|Joueur
+Cái|Banque
+Hòa|Égalité
+ăn #:#|paie #:#
+Hòa #|Égalité #
+Con #|Joueur #
+Cái #|Banque #
+Rồng #|Dragon #
+Hổ #|Tigre #
+Giày # bộ, trộn lại mỗi ván.|Sabot de # jeux, mélangé à chaque tour.
+A tính #, #-J-Q-K tính #, lấy hàng đơn vị.|A vaut #, #-J-Q-K valent # ; seul le dernier chiffre compte.
+Rút lá thứ ba theo luật chuẩn.|La troisième carte suit les règles standard.
+Hòa thì cửa Con, Cái được hoàn chip.|En cas d'égalité, les mises Joueur et Banque sont rendues.
+Trả về trung bình: Con #%|Retour moyen : Joueur #%
+Cái #%|Banque #%
+Hòa #%.|Égalité #%.
+Tiền thắng cửa Cái làm tròn xuống: đặt # ăn # (còn #%), đặt bội số của # thì đủ.|Les gains Banque sont arrondis à l'inférieur : miser # gagne # (retour #%) ; les multiples de # sont payés en entier.
+Con thắng.|Joueur gagne.
+Cái thắng.|Banque gagne.
+Hòa.|Égalité.
+Rồng|Dragon
+Hổ|Tigre
+Rồng thắng.|Dragon gagne.
+Hổ thắng.|Tigre gagne.
+Hòa: cửa Rồng, Hổ được hoàn một nửa|Égalité : les mises Dragon et Tigre récupèrent la moitié
+Mỗi bên một lá từ giày # bộ, trộn lại mỗi ván.|Une carte chacun d'un sabot de # jeux, mélangé à chaque tour.
+A nhỏ nhất, K lớn nhất, không tính chất.|A est la plus basse, K la plus haute ; les couleurs ne comptent pas.
+Hòa thì cửa Rồng, Hổ được hoàn một nửa (làm tròn xuống).|En cas d'égalité, Dragon et Tigre récupèrent la moitié, arrondie à l'inférieur.
+Trả về trung bình: Rồng, Hổ #%|Retour moyen : Dragon, Tigre #%
+Đỏ #|Rouge #
+Đen #|Noir #
+Xanh #|Vert #
+Đứt dây!|Le fil a cassé !
+Đứt dây|Cassé
+Đã thu dây|Ramené
+Diều đang lên.|Le cerf-volant monte.
+Thu dây trước khi đứt!|Ramenez avant que le fil ne casse !
+Chọn mức rồi thả diều|Choisissez une mise, puis lancez le cerf-volant
+Thu ở #x.|Ramené à #x.
+Dây đứt ở #x|Fil cassé à #x
+Dây đứt ở #x.|Fil cassé à #x.
+# điểm đứt gần nhất|# derniers points de rupture
+Diều bay trên trời|Cerf-volant dans le ciel
+Sẵn sàng thả|Prêt à voler
+Đang bay|En vol
+Tự thu ở #x|Retour auto à #x
+Thu dây|Ramener
+Thu dây · #|Ramener · #
+Tự thu ở x|Retour auto à x
+tắt|non
+Thả diều|Lancer
+Hệ số bắt đầu #x và tăng dần.|Le multiplicateur part de #x et grimpe.
+Thu dây kịp thì nhận mức đặt nhân hệ số (làm tròn xuống), dây đứt thì mất.|Ramenez à temps pour recevoir votre mise fois le multiplicateur, arrondi à l'inférieur ; si le fil casse, vous la perdez.
+Thu được từ #x.|Vous pouvez ramener à partir de #x.
+Cơ hội dây còn tới mốc x là # / x; có ván đứt ngay ở #x.|La chance d'atteindre x est # / x ; certains tours cassent aussitôt à #x.
+Trần #x.|Plafond #x.
+Đóng cửa sổ diều vẫn bay.|Le cerf-volant continue de voler même si vous fermez la fenêtre.
+Hệ số nhận tính lúc máy chủ nhận được lệnh thu.|Le coefficient est celui au moment où le serveur reçoit votre ordre.
+Ô tự thu cần số từ # trở lên, hoặc để trống|Le retour auto exige un nombre à partir de #, ou laissez vide
+Hàng # cột #: ô chưa lật|Rangée # colonne # : cachée
+Hàng # cột #: bẫy|Rangée # colonne # : piège
+Hàng # cột #: ngọc|Rangée # colonne # : perle
+Lật một ô trên đảo|Retournez une case sur l'île
+Chọn số bẫy, chọn mức rồi lên đảo|Choisissez pièges et mise, puis débarquez
+Trúng bẫy!|Vous êtes tombé dans un piège !
+Mang về # viên ngọc.|# perles rapportées.
+Bẫy|Pièges
+Số bẫy|Pièges
+# bẫy|# pièges
+Ô kế tiếp|Case suivante
+Ô đầu tiên|Première case
+Lấy # chip|Prendre # jetons
+Lật ít nhất một ô|Retournez d'abord une case
+Lên đảo|Débarquer
+Đảo có # ô, trong đó # ô là bẫy (cua dữ hoặc sóng xoáy), chọn ngẫu nhiên lúc bắt đầu.|L'île a # cases ; # sont des pièges (crabes furieux ou tourbillons), placés au hasard au début.
+Mỗi ô ngọc làm hệ số tăng: # chia cho cơ hội sống sót tới đó, làm tròn xuống.|Chaque perle augmente le multiplicateur : # divisé par la chance d'aller aussi loin, arrondi à l'inférieur.
+Dừng lúc nào cũng được; trúng bẫy mất mức đặt.|Arrêtez quand vous voulez ; un piège perd la mise.
+Lật hết ô ngọc thì tự lấy thưởng.|Retournez toutes les perles et le gain est encaissé automatiquement.
+Cá cơm|Anchois
+Cá hề|Poisson-clown
+Cá bướm|Poisson-papillon
+Cá nóc|Poisson-globe
+Cá đuối|Raie
+Rùa biển|Tortue de mer
+Mực ống|Calmar
+Cá kiếm|Espadon
+Cá mập|Requin
+Rồng biển|Dragon des mers
+Rồng biển xuất hiện!|Le dragon des mers est là !
+Cá neon|Poisson néon
+Cá đuôi vàng|Sériole
+Cá vàng|Poisson rouge
+Cá chép hoa|Carpe koï
+Cá tiên|Poisson-ange
+Hải mã ngọc|Hippocampe de jade
+Cua giáp|Crabe cuirassé
+Ốc anh vũ|Nautile
+Bạch tuộc đỏ|Pieuvre rouge
+Cá rồng vàng|Arowana doré
+Nghê biển|Gardien des mers
+Rùa rồng|Tortue-dragon
+Rùa rồng thức giấc!|La tortue-dragon se réveille !
+Cá tuyết con|Bébé cabillaud
+Tôm hồng|Krill rose
+Cá cờ băng|Voilier des glaces
+Chim cánh cụt|Manchot
+Hải cẩu đốm|Phoque tacheté
+Cua tuyết|Crabe des neiges
+Kỳ lân biển|Narval
+Cá voi trắng|Béluga
+Cá voi sát thủ|Orque
+Cá voi lưng gù|Baleine à bosse
+Cá voi lưng gù ngoi lên!|La baleine à bosse remonte !
+Ốc bươu|Escargot d'étang
+Ếch đồng|Grenouille des champs
+Tôm càng xanh|Crevette de rivière
+Cua đồng|Crabe des rizières
+Cá lóc|Poisson-serpent
+Rái cá|Loutre
+Trâu nước|Buffle d'eau
+Rắn hổ mây|Cobra royal
+Ba ba núi|Tortue des montagnes
+Cá sấu chúa|Roi crocodile
+Cá sấu chúa nổi lên!|Le roi crocodile fait surface !
+Cá đèn lồng|Poisson-lanterne
+Cá dải lụa|Poisson-ruban
+Cá mâm lửa|Discus de feu
+Sứa đèn|Méduse-lampe
+Cá cần câu|Baudroie
+Rùa pha lê|Tortue de cristal
+Mực lửa|Calmar de feu
+Cá kiếm vàng|Espadon doré
+Tàu ngầm vàng|Sous-marin doré
+Thủy quái|Monstre marin
+Thủy quái vực sâu trỗi dậy!|Le monstre des profondeurs surgit !
+Sân Long Cung.|Cour du palais du dragon.
+Đáy biển băng.|Fond de la mer gelée.
+Khúc sông miền Tây.|Coude de la rivière de l'Ouest.
+Hội đèn dưới vực.|Fête des lanternes au fond des eaux.
+Khóa|Verrouiller
+Tự bắn|Auto
+Băng|Geler
+Bom|Bombe
+Mồi|Appât
+Cẩm nang|Guide
+Trùm|Boss
+Cá lớn|Gros poisson
+Cá vừa|Poisson moyen
+Cá nhỏ|Petit poisson
+Nút và kỹ năng|Boutons et pouvoirs
+Tắt máy chơi cùng|Masquer les bots
+Bật máy chơi cùng|Afficher les bots
+Đang bắn # chip mỗi viên.|Tir à # jetons par coup.
+Bấm vào con muốn ưu tiên khi khóa mục tiêu.|Touchez le poisson que le verrouillage doit viser.
+Tỉ lệ bắt #%|Chance de capture #%
+Bắt được nhận #|La capture paie #
+Chạm vào cá để khóa|Touchez un poisson pour le verrouiller
+Tự bắn đã hết lượt, bấm lại để bắn tiếp|Tir auto terminé, touchez encore pour continuer
+Vòng nổ chưa có cá, không tốn chip|Aucun poisson dans l'explosion, aucun jeton dépensé
+Kéo vòng nổ tới đàn cá rồi thả tay|Glissez le cercle d'explosion sur les poissons, puis lâchez
+: đạn đuổi theo đúng con đã chọn, bỏ qua con khác.| : les tirs poursuivent le poisson choisi et traversent les autres.
+Chạm vào cá để đổi con.|Touchez un autre poisson pour changer.
+: bắn liên tục tối đa # viên rồi tắt, mỗi viên vẫn trừ chip như thường.| : tire jusqu'à # coups puis s'arrête ; chaque coup coûte des jetons.
+Tắt khi đổi súng, hết chip hoặc rời trò.|S'arrête si vous changez de canon, manquez de jetons ou partez.
+: cá đứng yên # giây, miễn phí, hồi # giây.| : les poissons se figent # secondes, gratuit, # secondes de recharge.
+: kéo vòng tròn tới chỗ muốn rồi thả tay.| : glissez le cercle où vous voulez, puis lâchez.
+Mỗi con trong vòng tính là một viên, tối đa # con; số chip trừ hiện trên vòng trước khi thả.|Chaque poisson à l'intérieur compte pour un coup, jusqu'à # poissons ; le coût s'affiche sur le cercle avant de lâcher.
+: gọi thêm một đàn cá, miễn phí, hồi # giây.| : attire plus de poissons, gratuit, # secondes de recharge.
+Kỹ năng không đổi tỉ lệ bắt: mỗi viên trúng cá luôn trả về lý thuyết #%.|Les pouvoirs ne changent pas les chances : chaque impact rend en théorie #%.
+Ba súng còn lại do máy điều khiển, không phải người thật.|Les trois autres canons sont des bots, pas de vraies personnes.
+Điểm của máy chỉ để xem, không lấy và không cộng chip của bạn.|Les points des bots sont décoratifs ; ils ne retirent ni n'ajoutent vos jetons.
+Con nào ai bắt được thì người đó nhận; viên của bạn vẫn đúng tỉ lệ như khi chơi một mình.|Celui qui attrape le poisson le garde ; vos tirs ont les mêmes chances qu'en jouant seul.
+Kỹ năng, khóa mục tiêu và súng máy không đổi tỉ lệ này.|Les pouvoirs, le verrouillage et les canons bots n'y changent rien.
+Khóa mục tiêu và kỹ năng|Verrouillage et pouvoirs
+Cẩm nang: danh sách cá, hệ số và kỹ năng|Guide : liste des poissons, multiplicateurs et pouvoirs
+Hoàn|Remboursement
+Kéo lưới|Remonter le filet
+Kéo lưới: # viên, bắn #|Remonté : # tirs, # dépensés
+Viên|Tirs
+Lãi lỗ|Filet
+Chip mỗi viên|Jetons par tir
+Luật và hệ số|Règles et chances
+Vịnh cá.|Baie aux poissons.
+Chạm hoặc giữ để bắn lưới; phím mũi tên xoay súng, phím cách để bắn|Touchez ou maintenez pour lancer des filets ; les flèches visent, espace tire
+Chạm vào đâu súng bắn về đó, giữ tay để bắn liên tục.|Touchez pour tirer là, maintenez pour continuer.
+Mỗi viên tốn đúng mức đã chọn.|Chaque tir coûte le montant choisi.
+Viên trúng cá có tỉ lệ bắt bằng #% chia cho hệ số của cá; bắt được thì nhận mức đạn nhân hệ số.|Un impact capture avec une chance de #% divisée par le multiplicateur du poisson ; la capture paie le tir fois ce multiplicateur.
+Trả về lý thuyết #% trên mỗi viên trúng cá, không phụ thuộc người chơi hay các viên trước.|Le retour théorique est de #% par impact, quel que soit le joueur et ce qui a précédé.
+Mỗi viên chỉ tính một con, lưới bung chỉ là hình.|Chaque tir ne compte qu'un poisson ; l'éclatement du filet n'est qu'une image.
+Đạn nảy tường, không trúng con nào thì được hoàn chip.|Les tirs rebondissent sur les parois ; un tir qui ne touche rien est remboursé.
+Bấm Kéo lưới hoặc đóng trò để ghi mẻ vào lịch sử.|Touchez Remonter le filet ou fermez le jeu pour enregistrer la prise.
+Mẻ dở vẫn còn, bắn tiếp hoặc bấm Kéo lưới|Votre prise est encore ouverte : continuez à tirer ou touchez Remonter le filet
+Chạm vào cá để bắn|Touchez un poisson pour tirer
+Vị trí của bạn|Votre position
+Chọn sảnh|Choisir la salle
+Đổi Pháo|Passer au canon
+Súng thường|Arme normale
+miễn phí|gratuit
+phí #|frais #
+Đã về súng thường|Retour à l'arme normale
+Đang dùng pháo|Canon activé
+Đang chờ máy chủ, súng tạm dừng|En attente du serveur, tir en pause
+Giá pháo vừa đổi. Bấm Đổi Pháo lại để xem giá mới.|Le prix du canon vient de changer. Touchez à nouveau Passer au canon pour voir le nouveau prix.
+Mức đạn này không còn trong sảnh. Đóng trò rồi mở lại.|Cette mise n'est plus proposée dans la salle. Fermez le jeu puis rouvrez-le.
+Chưa đổi sang pháo.|Vous n'êtes pas encore passé au canon.
+mỗi viên # chip|# jetons par tir
+Đổi sang pháo?|Passer au canon ?
+Phí # chip, không hoàn.|Frais : # jetons, non remboursables.
+Mỗi viên trừ x# mức đạn, tỉ lệ bắt x#, bắn chậm hơn # lần.|Chaque tir coûte x# la mise, chance de capture x#, # fois plus lent.
+Đổi, trừ # chip|Changer pour # jetons
+Thôi|Annuler
+Không đủ chip để đổi pháo: phí #, bạn còn #.|Pas assez de jetons pour le canon : les frais sont de #, vous avez #.
+Không đủ chip để đổi pháo.|Pas assez de jetons pour le canon.
+Chọn sảnh có mức đạn nhỏ hơn hoặc|Choisissez une salle aux tirs moins chers ou
+Phí đổi pháo # chip.|Frais de canon : # jetons.
+Mọi mức đạn bắn cùng một nhịp.|Toutes les mises tirent à la même cadence.
+Tỉ lệ bắt #% · Pháo #%|Capture #% · Canon #%
+Pháo #%|Canon #%
+Pháo|Canon
+Phí mỗi lần đổi sang pháo: # chip.|Frais à chaque passage au canon : # jetons.
+Phí không hoàn khi về súng thường hoặc rời bàn.|Les frais ne sont pas remboursés si vous revenez à l'arme normale ou quittez la table.
+Mỗi viên pháo trừ x# mức đạn.|Chaque tir de canon coûte x# la mise.
+Tỉ lệ bắt nhân x#, cao nhất #%.|La chance de capture est multipliée par #, jusqu'à #%.
+Pháo bắn chậm hơn # lần.|Le canon tire # fois plus lentement.
+Tiền thắng vẫn là mức đạn nhân hệ số của cá.|Le gain reste la mise multipliée par le coefficient du poisson.
+Viên trượt được hoàn đúng số chip đã trừ.|Un tir manqué rembourse exactement son coût.
+Trả về lý thuyết mỗi viên pháo trúng cá, chưa tính phí đổi: #%.|Retour théorique par touche au canon, hors frais de passage : #%.
+Trả về lý thuyết mỗi viên pháo trúng cá, chưa tính phí đổi: từ #% đến #% tùy loài.|Retour théorique par touche au canon, hors frais de passage : de #% à #% selon l'espèce.
+Mỗi viên súng thường tốn đúng mức đã chọn, viên pháo tốn theo giá ghi trong cẩm nang.|Le tir normal coûte la mise choisie ; le tir au canon coûte le prix indiqué dans le guide.
+Sảnh Thường|Salle normale
+Sảnh Lớn|Grande salle
+đạn # chip|# jetons par tir
+đạn #|# par tir
+Các sảnh chỉ khác nhau ở mức đạn, hệ số và tỉ lệ bắt như nhau.|Les salles ne diffèrent que par la mise par tir ; coefficients et captures sont identiques.
+Không nối được máy chủ|Impossible de joindre le serveur
+Tiến độ vừa được cập nhật ở nơi khác.|Votre progression vient d'être mise à jour ailleurs.
+Đã nạp bản mới nhất.|La dernière version est chargée.
+Mất kết nối máy chủ.|Connexion au serveur perdue.
+Sẽ tự lưu lại, bạn đừng đóng trang.|La sauvegarde reprendra seule ; gardez la page ouverte.
+Bạn đã đăng xuất.|Vous êtes déconnecté.
+Đã đăng xuất.|Déconnecté.
+Hãy đăng nhập lại|Veuillez vous reconnecter
+Đăng nhập ở mục Tính năng để nhập mã quà|Connectez-vous depuis le Menu pour utiliser un code
+Đăng ký|S'inscrire
+Đăng ký mới|S'inscrire
+Đăng nhập|Se connecter
+Đăng xuất|Se déconnecter
+Tên|Nom
+Mật khẩu|Mot de passe
+Mật khẩu và tài khoản|Mot de passe et compte
+Mật khẩu hiện tại|Mot de passe actuel
+Mật khẩu mới|Nouveau mot de passe
+Đổi mật khẩu|Changer le mot de passe
+Đổi xong, các máy khác sẽ bị đăng xuất.|Les autres appareils seront déconnectés.
+Đã đổi mật khẩu.|Mot de passe modifié.
+Gõ mật khẩu để xóa tài khoản|Saisissez votre mot de passe pour supprimer le compte
+Xóa là mất hết chip, điểm và tiến độ, không lấy lại được.|Tous les jetons, points et progrès seront perdus. Action irréversible.
+Xóa tài khoản|Supprimer le compte
+Đã xóa tài khoản.|Compte supprimé.
+Tên từ # ký tự, mật khẩu từ # ký tự.|Nom : # caractères ou plus. Mot de passe : # ou plus.
+Hãy nhớ mật khẩu: chưa có cách lấy lại.|Retenez votre mot de passe : il ne peut pas encore être récupéré.
+Chuyển tiến độ khách sang tài khoản này|Transférer la progression d'invité vers ce compte
+Tiến độ khách vẫn giữ trên máy này, đăng xuất là thấy lại.|La progression d'invité reste sur cet appareil ; déconnectez-vous pour la revoir.
+Tạo tài khoản|Créer un compte
+Đã có tài khoản|J'ai un compte
+Chưa lưu được tiến độ mới nhất.|Votre dernière progression n'est pas encore enregistrée.
+Vẫn đăng xuất?|Se déconnecter quand même ?
+Tiến độ được lưu trên máy chủ.|Votre progression est enregistrée sur le serveur.
+Tài khoản|Compte
+Bạn đang chơi kiểu khách.|Vous jouez en tant qu'invité.
+Có tài khoản thì chơi tiếp được trên máy khác và nhập được mã quà.|Avec un compte, jouez sur d'autres appareils et utilisez des codes.
+Sai tên hoặc mật khẩu.|Nom ou mot de passe incorrect.
+Tên này đã có người dùng.|Ce nom est déjà pris.
+Tên gồm # đến # chữ cái, số hoặc dấu gạch dưới.|Les noms comportent de # à # lettres, chiffres ou tirets bas.
+Tài khoản này đang bị khóa.|Ce compte est bloqué.
+Phiên đã hết, hãy đăng nhập lại.|Votre session a expiré, reconnectez-vous.
+Bạn đã nhận quà này rồi|Vous avez déjà réclamé ce cadeau
+Bạn chưa chơi đủ số ván|Vous n'avez pas joué assez de tours
+Hôm nay bạn đã điểm danh rồi|Vous avez déjà pointé aujourd'hui
+Chip chơi kiểu khách ở lại máy này, không chuyển sang tài khoản. Tài khoản mới có quà chào riêng.|Les jetons d'invité restent sur cet appareil et ne passent pas sur le compte. Les nouveaux comptes ont leur propre cadeau de bienvenue.
+Hôm nay bạn đã hết lượt quay|Vous n'avez plus de tours aujourd'hui
+Cần ít nhất 10 điểm|Il faut au moins 10 points
+Mèo Mun|Chat Noir
+Bác Cú|Oncle Hibou
+Khỉ Tếu|Singe Joyeux
+Khỉ Tí|Petit Singe
+Cáo Lém|Renard Rusé
+Ù!|Main complète !
+Thua ù|Perdu contre une main complète
+Móm|Sans combinaison
+đã hạ|posé
+# lá|# cartes
+Đến lượt bạn: bốc nọc|À vous : piochez
+Đến lượt bạn: ăn được đấy!|À vous : vous pouvez la prendre !
+Lượt cuối: đánh # lá, phỏm tự hạ và gửi|Dernier tour : défaussez # carte ; les combinaisons se posent seules
+Chọn # lá rồi bấm Đánh|Choisissez # carte puis touchez Jouer
+Luật chơi|Comment jouer
+Người đi đầu # lá, còn lại # lá.|Le premier reçoit # cartes, les autres #.
+Đến lượt: bốc nọc, hoặc ăn lá người trước vừa đánh nếu ghép được phỏm, rồi đánh # lá.|À votre tour, piochez, ou prenez la dernière défausse si elle forme une combinaison, puis défaussez # carte.
+Phỏm là # hoặc # lá cùng bậc, hoặc dây cùng chất từ # lá (A là #, nhỏ nhất).|Une combinaison compte # ou # cartes de même rang, ou une suite de même couleur de # ou plus (A vaut #, la plus basse).
+Lá đã ăn phải nằm trong phỏm, không được đánh ra.|Une carte prise doit rester dans une combinaison.
+Mỗi người đánh # lượt; lượt cuối tự hạ phỏm và gửi lá vào phỏm đã hạ.|Chacun joue # tours ; au dernier, on pose les combinaisons et on y ajoute des cartes.
+Ít điểm lá lẻ nhất thắng, bằng điểm thì ai hạ trước thắng.|Le moins de points isolés gagne ; à égalité, le premier à avoir posé.
+Không có phỏm là móm (cả bốn cùng móm thì so điểm).|Sans combinaison, on finit dernier (si personne n'en a, les points décident).
+Ù khi không còn lá lẻ, thắng ngay.|Tout combiner sans carte isolée gagne aussitôt.
+Tiền bàn giản lược: mỗi người góp mức cược, người nhất nhận # phần trừ #% phế (làm tròn xuống).|Pot simple : chacun met la mise et le vainqueur prend # parts moins #% de commission, arrondi à l'inférieur.
+Không tính ăn chốt, không đền.|Aucun paiement ni pénalité en plus.
+Bàn đã sẵn, chọn mức rồi chia bài|La table est prête : choisissez une mise et distribuez
+Nọc #|Pioche #
+Chưa có lá|Plus de cartes
+Điểm lẻ của bạn: #|Vos points isolés : #
+Điểm lẻ của bạn:|Vos points isolés :
+Lượt #/#|Tour #/#
+Bốc|Piocher
+Ăn|Prendre
+Đánh|Jouer
+Xếp bài|Trier
+Ván mới|Nouvelle manche
+Ván mới (#)|Nouvelle manche (#)
+Nhất bàn nhận # chip|Le vainqueur prend # jetons
+Lá đã ăn phải giữ lại trong phỏm|Une carte prise doit rester dans sa combinaison
+Đánh lá này sẽ phá phỏm có lá đã ăn|Cela casserait une combinaison contenant une carte prise
+Bạn ù!|Vous avez tout combiné !
+Đèn xanh|Lanterne bleue
+Đèn tím|Lanterne violette
+Quạt giấy|Éventail en papier
+Bánh đào|Gâteau pêche
+Trống hội|Tambour de fête
+Mèo tài lộc|Chat porte-bonheur
+Đầu lân|Tête de lion
+Đèn thần|Lampe magique
+Lì xì|Enveloppe porte-bonheur
+Lì xì (ô bất kỳ)|Enveloppe porte-bonheur (n'importe où)
+PHÚC|CHANCE
+THAY|JOKER
+MIỄN PHÍ|GRATUIT
+Bưởi|Pomélo
+Đèn cá chép|Lanterne carpe
+Đèn ông sao|Lanterne étoile
+Bánh trung thu|Gâteau de lune
+Thỏ ngọc|Lapin de jade
+Chú Cuội|Vieillard de la lune
+Chị Hằng|Dame de la lune
+Mặt trăng|Lune
+Đủ # hình giống nhau là trúng|# symboles identiques gagnent
+Chip nhận cho một dòng ở mức đặt #, với #|Jetons pour une ligne avec une mise de #, avec #
+# hình liền nhau từ trái sang.|# d'affilée depuis la gauche.
+Đèn thần thay mọi hình trừ Lì xì.|La lampe magique remplace tout sauf l'enveloppe.
+Mỗi dòng trả một lần, lấy mức cao nhất; các dòng cộng dồn.|Chaque ligne paie une fois, son meilleur gain ; les lignes s'additionnent.
+# lì xì trở lên được #|# enveloppes ou plus donnent #
+# lượt miễn phí, tiền thắng trong đó nhân #.|# tours gratuits avec gains multipliés par #.
+Lượt miễn phí tự chạy, không cộng thêm lượt.|Les tours gratuits se jouent seuls et ne peuvent pas en ajouter.
+# dòng cố định, mức đặt chia đều cho # dòng:|# lignes fixes, la mise répartie également sur # lignes :
+# dòng|# lignes
+Tổng trả về lý thuyết #%.|Retour théorique #%.
+Tổng trả về lý thuyết khoảng #%.|Retour théorique d'environ #%.
+Mỗi ô bốc ngẫu nhiên độc lập.|Chaque case est tirée indépendamment.
+Chip nhận ở mức đặt # khi có #-#|Jetons pour une mise de # pour #-#
+từ # hình giống nhau ở ô bất kỳ, chưa nhân hệ số.|# symboles identiques ou plus n'importe où, avant le multiplicateur.
+Hình trúng nổ tung, hình phía trên rơi xuống và hình mới lấp chỗ trống.|Les symboles gagnants éclatent, ceux du dessus tombent et d'autres comblent les vides.
+Hệ số theo từng lần trúng liên tiếp: x#, x#, x#, x#, x#, sau đó giữ x#.|Multiplicateur pour les gains d'affilée : x#, x#, x#, x#, x#, puis reste à x#.
+# cách|# façons
+Hệ số x#|Multiplicateur x#
+Quân A gỗ|A en bois
+Quân K gỗ|K en bois
+Quân Q gỗ|Q en bois
+Ủng da|Botte en cuir
+Nồi đậu|Pot de haricots
+Ngựa gỗ|Cheval à bascule
+Cảnh trưởng Gấu Mèo|Shérif Raton
+Huy hiệu x#|Insigne x#
+Tem thư|Lettre timbrée
+Tem thư (ô bất kỳ)|Lettre timbrée (n'importe où)
+Đá quặng|Minerai
+Đèn dầu|Lampe à huile
+Cuốc|Pioche
+Xe goòng|Wagonnet
+Mũ đèn|Casque à lampe
+Chuột chũi|Taupe
+Cuốc bạc|Pioches d'argent
+Cục vàng|Pépite d'or
+Quạt lụa|Éventail de soie
+Đồng tiền cổ|Vieilles pièces
+Hoa sen|Lotus
+Cá chép|Carpe
+Hổ đá|Tigre de pierre
+Phượng|Phénix
+Ngọc rồng|Perle du dragon
+Ngọc rồng (ô bất kỳ)|Perle du dragon (n'importe où)
+Kẹo chanh|Bonbon citron
+Kẹo nho|Bonbon raisin
+Kẹo dâu|Bonbon fraise
+Kẹo cam|Bonbon orange
+Kẹo dứa|Bonbon ananas
+Táo bọc đường|Pomme d'amour
+Tim thạch|Cœur en gelée
+Kẹo sao|Bonbon étoile
+Thay hình, tính # ô|Joker, compte pour # cases
+Phủ kín cột, thay hình|Remplit son rouleau, joker
+Từ # cục|# pépites ou plus
+Vào Giữ Vàng|Lance Retenir l'Or
+Cộng vào hệ số|S'ajoute au multiplicateur
+Chip nhận cho mỗi cách ở mức đặt #, với #|Jetons par façon avec une mise de #, avec #
+# cột liền nhau từ trái sang.|# rouleaux d'affilée depuis la gauche.
+Hình giống nhau ở các cột liền nhau, hàng nào cũng được.|Alignez des symboles sur des rouleaux voisins, sur n'importe quelle rangée.
+Số cách bằng tích số ô khớp của từng cột.|Le nombre de façons est le produit des cases concordantes de chaque rouleau.
+Huy hiệu thay mọi hình trừ Tem thư.|Les insignes remplacent tout sauf la lettre.
+# tem trở lên được #|# lettres ou plus donnent #
+# ngọc trở lên được #|# perles ou plus donnent #
+Cuốc bạc thay mọi hình trừ Cục vàng.|Les pioches d'argent remplacent tout sauf la pépite.
+Giữ Vàng|Retenir l'Or
+Giữ Vàng: cục vàng đứng yên, được # lượt.|Retenir l'Or : les pépites restent et vous avez # essais.
+Mỗi ô trống ở mỗi lượt ra vàng với xác suất #%; có cục mới thì đếm lại # lượt.|Chaque case vide a #% de chance d'or à chaque essai ; une nouvelle pépite remet le compte à # essais.
+Hết lượt thì cộng giá trị mọi cục.|Quand les essais sont épuisés, toutes les valeurs des pépites sont additionnées.
+Mỗi cục mang #|Chaque pépite vaut #
+# chip, số nhỏ ra nhiều hơn.|# jetons ; les petites valeurs sont plus fréquentes.
+Đầy # ô: thưởng thêm # chip, khoảng # trong # ván.|Les # cases remplies : # jetons en plus, environ # tour sur #.
+Đầy # ô|Les # cases remplies
+Có # lượt, thêm cục mới thì đếm lại|# essais, et une nouvelle pépite remet le compte
+# cục|# pépites
+Rồng thay mọi hình trừ Ngọc rồng.|Le dragon remplace tout sauf la perle.
+Ngọc được đếm trước khi rồng phủ cột.|Les perles sont comptées avant que le dragon couvre le rouleau.
+Có trúng thì tổng chip nhân với tổng các số trên Kẹo sao.|Le gain est multiplié par la somme des nombres des bonbons étoiles.
+Không có sao thì nhân #.|Sans étoile, c'est fois #.
+Số trên sao: x# ra # phần, x# ra # phần, x# ra # phần, x# ra # phần.|Nombres des étoiles : x# a # parts, x# a # parts, x# a # parts, x# a # parts.
+# lượt miễn phí|# tours gratuits
+Tiền thắng nhân #|Gains fois #
+Miễn phí #/#|Gratuit #/#
+Xong # lượt miễn phí|# tours gratuits terminés
+Tự quay #|Tour auto #
+Thắng:|Gagné :
+Bảng trả thưởng và luật|Gains et règles
+Chưa trúng.|Perdu.
+Nhận #.|Gagné #.
+Đã chạy # lượt miễn phí x#|# tours gratuits joués x#
+Tổng|Total
+Tổng #|Total #
+Mặt #|Face #
+Đôi #|Paire de #
+Bộ ba #|Triple #
+Bộ ba #:|Triple # :
+Bộ ba bất kỳ|N'importe quel triple
+Ba bất kỳ|N'importe quel triple
+Cặp #-#|Paire #-#
+Cặp #-#:|Paire #-# :
+tổng chẵn|total pair
+tổng lẻ|total impair
+Chính|Principal
+Ra bộ ba thì Tài, Xỉu, Chẵn, Lẻ đều thua.|Sur un triple, Grand, Petit, Pair et Impair perdent.
+Tổng ba viên đúng bằng số đã chọn, tính cả bộ ba.|La somme des trois dés fait votre nombre, triples compris.
+Một mặt|Une face
+Mặt ra # viên x#, # viên x#, # viên x#.|La face sur # dé x#, # dés x#, # dés x#.
+Cặp|Paire
+Cả hai số cùng xuất hiện: x#.|Les deux numéros sortent : x#.
+Đôi, ba|Doubles, triples
+Đôi: ít nhất hai viên.|Double : au moins deux dés.
+Bộ ba: đủ ba viên.|Triple : les trois dés.
+Chọn cửa, chạm để đặt chip|Choisissez une case et touchez pour miser
+Tổng các ván gần đây|Totaux récents
+Số x là tổng chip nhận lại cho mỗi chip đặt ở cửa đó, đã gồm chip đặt.|Le nombre x est le total de jetons rendus par jeton misé là, mise comprise.
+Được đặt nhiều cửa cùng lúc.|Vous pouvez miser sur plusieurs cases à la fois.
+Trúng #/# số|#/# numéros trouvés
+Trúng #/# số.|#/# numéros trouvés.
+Bóng đã ra|Boules tirées
+Đã chọn # số|# numéros choisis
+Chọn từ # đến # số|Choisissez de # à # numéros
+# số, trúng:|# numéros, trouvés :
+Chưa chọn số|Aucun numéro choisi
+Bớt số lượng chọn nhanh|Moins de choix rapides
+Chọn nhanh #|Choix rapide #
+Thêm số lượng chọn nhanh|Plus de choix rapides
+Quay bóng|Tirer les boules
+Bỏ qua hoạt cảnh|Passer l'animation
+Nặn bát|Soulever le bol
+Kéo bát để mở|Glissez le bol pour ouvrir
+Các ván gần đây|Tours récents
+Luật và bảng trả đầy đủ|Règles et tous les gains
+Chọn # đến # số trong #.|Choisissez de # à # numéros sur #.
+Máy quay # bóng, không trùng nhau.|La machine tire # boules différentes.
+Chip nhận lại bằng mức đặt nhân hệ số theo số trúng, đã gồm chip đặt.|Vous recevez votre mise fois le multiplicateur de vos numéros trouvés, mise comprise.
+Mức không ghi thì thua.|Les résultats non listés perdent.
+Chọn #:|Choisissez # :
+Chọn #|Choisissez #
+trúng # x#|trouver # x#
+Chỉ được chọn tối đa # số|Vous pouvez choisir jusqu'à # numéros
+Bóng đang quay...|Tirage en cours...
+Đang trúng #|# trouvés pour l'instant
+Bảy Phong|Bay Phong
+Út Diễm|Ut Diem
+Năm Khôi|Nam Khoi
+Tứ quý heo|Quatre deux
+Tứ quý heo!|Quatre deux !
+Sáu đôi|Six paires
+Sáu đôi!|Six paires !
+CHẶT CHỒNG!|DOUBLE COUPE !
+CHẶT HEO!|DEUX COUPÉ !
+Bạn về nhất.|Vous avez fini premier.
+Nhất!|Premier !
+Bỏ lượt|Passer
+Đang nghĩ…|Réflexion…
+Sắp hết!|Presque fini !
+Các lá này không thành bộ|Ces cartes ne forment pas une combinaison
+Nước đầu phải có #♠|Le premier coup doit contenir le #♠
+Bạn giữ #♠, hãy đánh trước|Vous avez le #♠, vous commencez
+Tới bạn chặn|À vous de surenchérir
+Bạn được đánh tự do|Jouez ce que vous voulez
+Vòng mới|Nouveau pli
+Xếp số|Trier par valeur
+Xếp bộ|Trier par combinaison
+Gợi ý|Indice
+Bốn nhà cùng góp #, về nhất nhận # chip.|Quatre joueurs misent # chacun ; le premier prend # jetons.
+Hũ #|Pot #
+Bạn đã bỏ lượt|Vous avez passé
+# nhỏ nhất, # (heo) lớn nhất.|# est la plus basse, # la plus haute.
+Chất: ♠ < ♣ < ♦ < ♥.|Couleurs : ♠ < ♣ < ♦ < ♥.
+Bộ: rác, đôi, ba, tứ quý, sảnh từ # lá, đôi thông từ # đôi.|Combinaisons : carte seule, paire, brelan, carré, suite de # ou plus, # paires consécutives ou plus.
+Sảnh và đôi thông không chứa #.|Les suites et paires consécutives ne peuvent pas contenir de #.
+Ván đầu ai giữ #♠ đi trước và phải đánh lá đó.|Au premier tour, le détenteur du #♠ commence et doit le jouer.
+Ván sau người về nhất đi trước.|Ensuite, le dernier vainqueur commence.
+Đã bỏ lượt thì chờ hết vòng.|Après avoir passé, attendez le pli suivant.
+# đôi thông chặt # heo.|# paires consécutives coupent un #.
+Tứ quý chặt # heo hoặc đôi heo.|Un carré coupe un # ou une paire de deux.
+# đôi thông chặt heo, đôi heo và tứ quý.|# paires consécutives coupent un deux, une paire de deux et un carré.
+Bộ cùng loại lớn hơn chặt bộ nhỏ.|Une combinaison plus forte du même type bat la plus faible.
+Tới trắng, thắng ngay: tứ quý heo, sảnh rồng # đến A, sáu đôi.|Victoires immédiates : quatre deux, suite de # à l'As, six paires.
+Mỗi nhà góp mức cược.|Chacun met la mise.
+Về nhất nhận cả bốn phần, trừ #% phế (làm tròn xuống).|Le premier prend les quatre parts moins #% de commission, arrondi à l'inférieur.
+Chỉ tính nhất, không phạt thối heo.|Seul le premier compte ; aucune pénalité pour les deux restants.
+Máy đếm bài đã ra, giả định nhiều cách chia các lá còn ẩn rồi chơi thử để chọn nước. Máy không nhìn bài của bạn, không can thiệp chia bài hay kết quả.|Les ordinateurs comptent les cartes jouées, imaginent de nombreuses répartitions des cartes cachées et les simulent pour choisir leur coup. Ils ne voient pas votre main et ne touchent ni à la donne ni au résultat.
+Không chặn được, hãy bỏ lượt|Vous ne pouvez pas battre, passez
+Chặn được, nhưng nên giữ bài|Vous pourriez battre, mais mieux vaut garder
+Khác|Personnalisée
+Tự đặt số chip|Montant de mise personnalisé
+Số chip muốn đặt|Jetons à miser
+Từ # đến #, đang có|De # à #, vous avez
+Tất tay|Tapis
+Đặt mức này|Utiliser ce montant
+Nhập số nguyên từ # đến #|Saisissez un entier de # à #
+Mỗi cửa đặt số nguyên từ # chip.|Chaque case prend un nombre entier de # jetons ou plus.
+Các lá đã ra trong lượt|Cartes vues dans cette série
+Cao hơn|Plus haut
+Thấp hơn|Plus bas
+trúng #/# bậc|gagne sur #/# rangs
+✓ Đúng|✓ Exact
+✕ Chưa đúng|✕ Raté
+Dừng, lấy|Arrêter et prendre
+lấy|prendre
+# lì xì|Enveloppes : #
+# dòng trúng|Lignes gagnantes : #
+Xác suất|Cotes
+Kết quả gần nhất của bạn|Vos résultats récents
+Đang trúng #/# số|#/# numéros trouvés pour l'instant
+Vườn Trái Ngọt|Jardin des fruits sucrés
+Mận đỏ|Pomme d'eau
+Chôm chôm|Ramboutan
+Khế vàng|Carambole
+Măng cụt|Mangoustan
+Thanh long|Fruit du dragon
+Xoài chín|Mangue mûre
+Dưa hấu|Pastèque
+Ong vàng|Abeille dorée
+thay mọi trái|remplace tout fruit
+Hệ số theo lần nổ|Multiplicateur par explosion
+Đủ # trái trên một dây là nổ|# fruits sur une ligne explosent
+Lần nổ #|Explosion #
+# dây|# lignes
+Nổ # lần, nhận #.|# explosions, reçu #.
+Chip nhận cho một dây ở mức đặt #, với # · # · # trái liền nhau, chưa nhân hệ số.|Jetons payés par ligne avec une mise de #, pour # · # · # fruits d'affilée, avant le multiplicateur.
+# dây cố định, tính từ cột ngoài cùng bên trái.|# lignes fixes, comptées depuis la colonne de gauche.
+Mỗi dây trả một lần, các dây cộng dồn.|Chaque ligne paie une fois ; les lignes s'additionnent.
+Ong vàng chỉ ra ở cột #, #, #.|L'abeille dorée n'apparaît que dans les colonnes #, #, #.
+Trái trúng nổ, trái phía trên rơi xuống và trái mới lấp chỗ trống.|Les fruits gagnants éclatent, ceux du dessus tombent et d'autres comblent les vides.
+Hết dây trúng thì xong ván.|Le tour finit quand aucune ligne ne gagne.
+Hệ số theo từng lần nổ liên tiếp: x#, x#, x#, x#, x#, sau đó giữ x#.|Multiplicateur pour chaque explosion d'affilée : x#, x#, x#, x#, x#, puis reste à x#.
+Chào @|Bonjour @
+Tới lượt @|Au tour de @
+Yêu thích @|Favori @
+Không chặn được @|Cela ne bat pas @
+Đánh @|Jouer @
+Bạn đánh @|Vous jouez @
+Bạn đánh @ và hạ bài|Vous jouez @ et posez
+@ đánh @|@ joue @
+@ đánh @ và hạ bài|@ joue @ et pose
+Bạn bỏ lượt|Vous passez
+@ bỏ lượt|@ passe
+Bạn bốc nọc|Vous piochez
+@ bốc nọc|@ pioche
+Bạn đang tính|Vous réfléchissez
+@ đang tính|@ réfléchit
+Bạn về nhất|Vous finissez premier
+@ về nhất|@ finit premier
+Bạn ù|Vous avez tout combiné
+@ ù|@ a tout combiné
+Bạn đánh|Vous jouez
+@ đánh|@ joue
+Bạn ăn @|Vous prenez @
+@ ăn @|@ prend @
+đôi @|paire de @
+ba con @|brelan de @
+tứ quý @|carré de @
+sảnh @|suite @
+đôi thông @|paires consécutives @
+# đôi thông|suite de # paires
+vừa nổ hũ ở|a décroché le jackpot sur
+, nhận|, avec
+NỔ HŨ|JACKPOT
+Quảng cáo|Publicité
+chip|jetons
+Chỉ dành cho người từ # tuổi|Réservé aux # ans et plus
+‹ Về sảnh|‹ Retour au hall
+Giới thiệu bạn bè|Parrainer un ami
+Đầu tư cùng chúng tôi (trò mô phỏng bằng chip)|Investissez avec nous (jeu de simulation en jetons)
+Đầu tư cùng chúng tôi|Investissez avec nous
+OmegaVI · Giới thiệu bạn bè|OmegaVI · Parrainer un ami
+OmegaVI · Đầu tư cùng chúng tôi|OmegaVI · Investissez avec nous
+Mã giới thiệu (nếu có)|Code de parrainage (facultatif)
+Số điện thoại|Numéro de téléphone
+Thêm số để xác minh tài khoản sau này.|Ajoutez un numéro pour vérifier votre compte plus tard.
+Lưu số|Enregistrer le numéro
+Nhập số mới để đổi|Saisissez un nouveau numéro pour le changer
+đã xác minh|vérifié
+chưa xác minh.|non vérifié.
+Gửi mã xác minh sẽ có sau.|L'envoi de codes de vérification viendra plus tard.
+Hoa hồng là chip trong trò chơi|La commission est en jetons du jeu
+không bán|non vendus
+không đổi ra tiền|non échangeables contre de l'argent
+không đổi quà.|non échangeables contre des cadeaux.
+không đổi ra tiền.|non échangeables contre de l'argent.
+Mã của bạn|Votre code
+Đường dẫn mời|Lien d'invitation
+Chép đường dẫn|Copier le lien
+Đã chép|Copié
+Người giới thiệu bạn|Vous avez été parrainé par
+Chương trình đang tạm dừng.|Le programme est en pause.
+Hoa hồng của bạn đang bị khóa.|Votre commission est bloquée.
+Chờ nhận|En attente
+Cấp|Rang
+Thành viên|Membre
+Đồng|Bronze
+Bạc|Argent
+Vàng|Or
+Kim Cương|Diamant
+Lên Đồng|Pour atteindre Bronze
+Lên Bạc|Pour atteindre Argent
+Lên Vàng|Pour atteindre Or
+Lên Kim Cương|Pour atteindre Diamant
+Đội của bạn (# ngày)|Votre équipe (# jours)
+Tầng # (F#)|Niveau # (F#)
+F# hoạt động|F# actifs
+Doanh số nhóm|Volume du groupe
+cần # F# hoạt động (còn thiếu #) và doanh số nhóm # (còn thiếu #).|il vous faut # F# actifs (encore #) et un volume de groupe de # (encore #).
+F# hoạt động là F# cược hợp lệ từ # chip.|Un F# actif est un F# avec des mises valides d'au moins # jetons.
+Bạn đang ở cấp cao nhất.|Vous êtes au rang le plus élevé.
+Cược hợp lệ # ngày|Mises valides, # jours
+Chưa có ai nhập mã của bạn.|Personne n'a encore utilisé votre code.
+Các cấp và mức hưởng|Rangs et récompenses
+Hệ số|Coefficient
+Nhận tới|Touche jusqu'à
+Quản lý|Gestion
+Trên cược hợp lệ|Sur les mises valides
+Trên chip nhận từ sự kiện|Sur les jetons reçus des événements
+không có|aucun
+Thưởng doanh số F# trong tháng|Prime mensuelle de volume F#
+Tối đa # chip mỗi ngày.|Jusqu'à # jetons par jour.
+Chỉ tính bàn do máy chủ rút kết quả (Casino Live).|Seules comptent les tables dont le serveur tire le résultat (Casino en direct).
+Sổ hoa hồng|Registre des commissions
+Ngày|Date
+Khoản|Poste
+Từ|De
+Tính trên|Calculé sur
+Cược|Miser
+Chip nhận|Jetons reçus
+Thưởng quản lý|Prime de gestion
+Thưởng doanh số|Prime de volume
+Chưa có khoản nào.|Rien pour l'instant.
+Đã nhận # chip vào ví.|# jetons ajoutés à votre portefeuille.
+Hãy đăng nhập ở sảnh (mục Tính năng) rồi mở lại trang này.|Connectez-vous depuis le hall (rubrique Fonctions), puis rouvrez cette page.
+Trò mô phỏng bằng chip|Jeu de simulation joué en jetons
+không phải đầu tư thật|ce n'est pas un vrai investissement
+Đồ thị mô phỏng # phút|Graphique simulé sur # minutes
+hiện tại #|actuellement #
+Chỉ số mô phỏng (để xem|Indice simulé (pour information
+không ảnh hưởng mức trả của gói):|sans effet sur les gains des formules) :
+Các gói|Formules
+Đang tạm dừng bán.|Vente en pause.
+Gói Mầm|Formule Germe
+Gói Chồi|Formule Pousse
+Gói Cây|Formule Arbre
+Giá # chip|Prix # jetons
+# kỳ|# périodes
+mỗi kỳ # ngày|# jour(s) par période
+mỗi kỳ # giờ|# heure(s) par période
+mỗi kỳ # phút|# minute(s) par période
+Trả # mỗi kỳ|Verse # par période
+thêm # kỳ cuối|plus # à la dernière période
+Tổng nhận #|Total reçu #
+Chưa có gói nào đang mở.|Aucune formule ouverte.
+Hợp đồng của bạn|Vos contrats
+Nhận # chip đến hạn|Encaisser # jetons échus
+Gói|Formule
+Đã nộp|Versé
+Kỳ đã nhận|Périodes reçues
+Đã nhận / tổng|Reçu / total
+Kỳ tới|Prochaine période
+chờ nhận|à encaisser
+xong|terminé
+Bạn chưa đăng ký gói nào.|Vous n'avez souscrit aucune formule.
+Không hủy giữa chừng được.|Annulation impossible en cours de route.
+Đăng ký @ giá @ chip?|Souscrire à @ pour @ jetons ?
+Đã đăng ký @.|Souscription à @ effectuée.
+Gói này đang tạm dừng.|Cette formule est en pause.
+Gói đã hết suất, hãy quay lại sau.|Formule épuisée, revenez plus tard.
+Chưa tới hạn trả.|Aucun versement n'est encore dû.
+Chưa có hoa hồng để nhận.|Aucune commission à encaisser.
+Hoa hồng của tài khoản này đang bị khóa.|La commission de ce compte est bloquée.
+Mã giới thiệu không đúng.|Code de parrainage incorrect.
+Kiểm tra lại, hoặc để trống ô này.|Vérifiez-le ou laissez ce champ vide.
+Mỗi người giữ tối đa # hợp đồng @ cùng lúc.|Chaque joueur peut détenir au plus # contrats @ à la fois.
+Mã giới thiệu và hoa hồng|Code de parrainage et commission
+Mã giới thiệu không đúng. Kiểm tra lại, hoặc để trống ô này.|Ce code de parrainage n'est pas valide. Vérifiez-le ou laissez la case vide.
+Hoa hồng là chip trong trò chơi: không bán, không đổi ra tiền, không đổi quà.|La commission est en jetons du jeu : ni vendus, ni échangeables contre de l'argent ou des prix.
+Mã giới thiệu của bạn|Votre code de parrainage
+Sao chép mã|Copier le code
+Sao chép đường dẫn mời|Copier le lien d'invitation
+Đã sao chép|Copié
+Không sao chép được, hãy bôi đen để chép|Copie impossible, sélectionnez le texte
+Tổng hoa hồng|Commission totale
+Cấp của bạn|Votre rang
+Người bạn giới thiệu|Personnes que vous avez invitées
+Trạng thái|Statut
+Hoa hồng bạn nhận|Votre commission
+Chưa được tính vì cùng địa chỉ mạng|Non compté : même adresse réseau
+Hoạt động|Actif
+Chưa hoạt động|Pas encore actif
+Hoa hồng theo nguồn|Commission par source
+Nguồn|Source
+Từ F#|De F#
+Tổng cộng|Total général
+Đội của bạn trong # ngày|Votre équipe, # derniers jours
+Tầng #|Niveau #
+Các cấp bậc|Tous les rangs
+Bạn đang ở cấp này|Voici votre rang
+Bạn đã qua cấp này|Vous avez dépassé ce rang
+Còn thiếu # F# hoạt động|Il manque # F# actifs
+Còn thiếu # doanh số nhóm|Il manque # de volume d'équipe
+Đã đủ điều kiện|Conditions remplies
+Điều kiện|Conditions
+Từ # F# hoạt động|Au moins # F# actifs
+Doanh số nhóm từ #|Volume d'équipe d'au moins #
+Không cần điều kiện|Aucune condition
+Quyền lợi|Avantages
+Hoa hồng trên cược|Commission sur les mises
+Hoa hồng trên chip quà|Commission sur les jetons offerts
+Không có hoa hồng trên cược|Pas de commission sur les mises
+Thưởng quản lý #% hoa hồng của F#|Prime de gestion : #% de votre commission F#
+F# hoạt động là F# cược hợp lệ từ # chip trong # ngày.|Un F# actif est un F# avec au moins # jetons de mises valides en # jours.
+Lên cấp ngay khi đủ. Không còn đủ thì được giữ # ngày rồi xuống một bậc.|Vous montez de rang dès que vous remplissez les conditions. Sinon vous le gardez # jours puis descendez d'un cran.
+Thưởng doanh số F# trong tháng, cấp nào cũng được|Prime mensuelle de ventes F#, pour tous les rangs
+Đạt # thưởng # chip|Atteignez # pour # jetons
+Chưa có mốc thưởng.|Aucun palier de prime pour l'instant.
+Doanh số F# tháng này|Volume F# ce mois-ci
+Còn # nữa đến mốc kế tiếp|Encore # pour le palier suivant
+Chỉ lấy mốc cao nhất đạt được, không cộng dồn.|Seul le plus haut palier atteint compte ; les paliers ne s'additionnent pas.
+Tối đa # chip mỗi ngày cho mỗi người.|Au plus # jetons par personne et par jour.
+Cả hệ thống tối đa # chip mỗi ngày.|Au plus # jetons par jour pour tout le système.
+Vượt trần thì phần dư có thể không được trả.|Au-delà d'un plafond, rien n'est garanti.
+Mỗi khoản làm tròn xuống đến chip nguyên.|Chaque ligne est arrondie au jeton entier inférieur.
+Chỉ tính cược ở bàn do máy chủ rút kết quả và chip quà sự kiện.|Seules comptent les mises aux tables tirées par le serveur et les jetons offerts d'événements.
+Chip quà|Jetons offerts
+Hãy đăng nhập ở sảnh, mục Tính năng, rồi mở lại trang này.|Connectez-vous depuis le menu du hall, puis rouvrez cette page.
+Trò mô phỏng bằng chip, không phải đầu tư thật, không đổi ra tiền.|Une simulation en jetons, pas un vrai investissement, jamais échangeable contre de l'argent.
+Chỉ số mô phỏng (để xem, không ảnh hưởng mức trả của gói)|Indice simulé (pour information, sans effet sur les versements)
+# kỳ, mỗi kỳ # ngày|# périodes de # jours chacune
+# kỳ, mỗi kỳ # giờ|# périodes de # heures chacune
+# kỳ, mỗi kỳ # phút|# périodes de # minutes chacune
+Trả # mỗi kỳ, thêm # kỳ cuối|Verse # par période, plus # à la dernière
+Đại lý và mã khuyến mãi|Agents et codes promo
+Đại lý và mã khuyến mãi ›|Agents et codes promo ›
+‹ Giới thiệu bạn bè|‹ Parrainer des amis
+Mọi con số là chip trong trò chơi: không bán, không đổi ra tiền.|Tous les chiffres sont des jetons du jeu : ni vendus, ni échangeables contre de l'argent.
+Mã dành cho bạn|Codes pour vous
+Mã|Code
+Bộ|Lot
+Hạn|Expire
+Chưa có mã nào.|Aucun code pour l'instant.
+Đổi mã ở sảnh, mục Sự kiện, ô nhập mã.|Utilisez les codes dans le hall, rubrique Événements, dans la case code.
+Tài khoản này chưa phải đại lý. Lên cấp giới thiệu hoặc được quản trị chỉ định thì mục đại lý sẽ mở.|Ce compte n'est pas encore agent. La rubrique s'ouvre en montant de rang ou sur nomination d'un administrateur.
+Quản trị đang khóa quyền tạo mã của bạn.|Un administrateur a bloqué votre droit de créer des codes.
+Bộ mã được dùng|Lots de codes utilisables
+Chưa có bộ nào dành cho bạn.|Aucun lot pour vous pour l'instant.
+Mỗi lượt đổi được # chip|Chaque utilisation donne # jetons
+Mỗi lượt đổi được # điểm|Chaque utilisation donne # points
+Mỗi lượt đổi được # lượt quay|Chaque utilisation donne # tours
+Bạn đã tạo # trên # mã. Còn tạo được # mã.|Vous avez créé # codes sur #. Il vous en reste # à créer.
+Chỉ người trong nhánh của bạn đổi được.|Seules les personnes de votre branche peuvent les utiliser.
+Số mã|Codes
+Lượt mỗi mã|Utilisations par code
+Riêng cho (tên)|Réservé à (nom)
+Tạo mã|Créer des codes
+Đã tạo # mã.|# codes créés.
+Mã bạn đã tạo|Vos codes
+Đã đổi|Utilisés
+Riêng cho|Réservé à
+Quản trị đã khóa|Bloqué par l'administrateur
+Chưa tạo mã nào.|Vous n'avez créé aucun code.
+Đã lưu.|Enregistré.
+Doanh thu nhánh|Ventes de la branche
+Đến|Au
+Đang xem nhánh của|Branche consultée :
+Về nhánh của tôi|Retour à ma branche
+Người trong nhánh|Personnes dans la branche
+Chip đã dùng|Jetons misés
+Chip thu về|Jetons conservés
+Hoa hồng trong kỳ|Commission sur la période
+Chip phát qua mã|Jetons donnés par codes
+Chip đã dùng là tổng chip đặt cược. Chip thu về là chip đã dùng trừ chip trả thưởng, có thể âm.|Les jetons misés sont le total des mises. Les jetons conservés sont les mises moins les gains versés, parfois négatifs.
+Ván chơi một mình do trình duyệt báo lên, chỉ để tham khảo.|Les parties en solo sont déclarées par le navigateur, à titre indicatif.
+Tầng|Niveau
+Số người|Personnes
+Người được giới thiệu trực tiếp|Personnes invitées directement
+Đại lý cấp con|Sous-agents
+Theo thời gian|Dans le temps
+Thời gian|Période
+Chip đã dùng trong kỳ|Jetons misés sur la période
+Chip đã dùng từ trước tới nay|Jetons misés au total
+Cả nhánh trong kỳ|Toute la branche sur la période
+Xem nhánh|Voir la branche
+Chưa có ai.|Personne pour l'instant.
+Chưa có ván nào trong khoảng này.|Aucune manche sur cette période.
+Bạn đã dùng hết lượt của bộ mã này.|Vous avez épuisé vos utilisations de ce lot.
+Tài khoản này chưa phải đại lý.|Ce compte n'est pas agent.
+Người này không thuộc nhánh của bạn.|Cette personne n'est pas dans votre branche.
+Lô Tô|Loto
+Chọn mức rồi dò số|Choisissez une mise puis tirez
+Đổi tờ|Changer de carton
+Bi #/#|Boule #/#
+Dò nhanh|Tirage rapide
+Dò số|Tirer
+Đang kêu số|Annonce des numéros
+Kinh ở bi thứ #!|Ligne à la boule # !
+Chưa kinh.|Pas de ligne.
+Kinh trước bi #|Ligne avant la boule #
+Tờ có # hàng, mỗi hàng # số.|Un carton a # rangées de # numéros.
+Mỗi ván rút tối đa # bi trong # số, hàng nào đủ # số trước là Kinh.|Chaque tour tire au plus # boules sur # ; la première rangée aux # numéros complets gagne.
+Kinh càng sớm hệ số càng cao; tờ nào cũng có cơ hội như nhau.|Plus la ligne arrive tôt, plus le multiplicateur est élevé ; chaque carton a la même chance.
+Các bi đã ra|Boules tirées
+Chẵn #|Pair #
+Lẻ #|Impair #
+# đỏ #|# rouges #
+# trắng #|# blanches #
+# cột|# rouleaux
+hệ số nhân #|multiplicateur #
+(làm tròn)|(arrondi)
+Lượt đầu|Premier tour
+Tự quay|Tours auto
+Số lượt|Nombre de tours
+Lỗ tối đa (chip)|Perte maximale (jetons)
+Không giới hạn|Sans limite
+Dừng khi vào vòng thưởng|Arrêter au tour bonus
+Dừng khi thắng lớn (từ # lần mức đặt)|Arrêter sur un gros gain (# fois la mise ou plus)
+Bắt đầu tự quay|Lancer les tours auto
+Dừng tự quay: đã vào vòng thưởng.|Tours auto arrêtés : tour bonus.
+Tạm dừng tự quay: đang chờ lưu lên máy chủ.|Tours auto en pause : sauvegarde sur le serveur en attente.
+Dừng tự quay: thắng lớn.|Tours auto arrêtés : gros gain.
+Dừng tự quay: chạm mức lỗ đã chọn.|Tours auto arrêtés : limite de perte atteinte.
+Đàn cá xếp hình!|Formation de poissons !
+Số viên|Nombre de coups
+Dừng khi số dư còn|Arrêter quand le solde est à
+Để # là không dừng theo số dư.|Laissez # pour ne pas arrêter selon le solde.
+Bắn|Tirer
+Số dư đã tới mức dừng, tự bắn đã tắt|Le solde a atteint votre seuil, tir auto désactivé
+: chọn số viên (mặc định #) và mức số dư để dừng, mỗi viên vẫn trừ chip như thường.| : choisissez le nombre de coups (# par défaut) et le solde d'arrêt ; chaque coup coûte toujours des jetons.
+`);

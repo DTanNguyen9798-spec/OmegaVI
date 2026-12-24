@@ -1,6 +1,6 @@
 // Moi tro o trang chu va moi bang quang cao co canh song, hinh canh dung deu co tep that
 const test = require('node:test'), assert = require('node:assert'), fs = require('fs'), path = require('path');
-const R = path.join(__dirname, '..'), doc = f => fs.readFileSync(path.join(R, f), 'utf8');
+const R = path.join(__dirname, '..'), doc = f => fs.readFileSync(path.join(R, f), 'utf8').replace(/\r\n/g, '\n'); // Windows co the lay ma ve voi CRLF
 const js = doc('g/sanhsong.js'), co = p => assert.ok(fs.existsSync(path.join(R, 'assets/generated', p.replace('/', '/lop/') + '.webp')), p);
 const IDS = [...doc('config.js').matchAll(/{ id: '(\w+)', name: '[^']+', cat:/g)].map(m => m[1]);
 test('moi tro va bang diem danh, vong quay co canh song', () => {

@@ -23,3 +23,14 @@ test('nhiều ván máy đánh trọn: chip vào ra khớp, không lỗ quá s�
   run('w.log = []; for (let i = 0; i < 20; i++) MAY.CHOI.tienlen()');
   assert.equal(run('JSON.stringify(w.log.every(x => x[1] === 280 || x[1] === -100))'), 'true');
 });
+
+test('máy chỉ dùng thông tin công khai: đổi bài người khác không đổi nước đi', () => {
+  g.run('var xao = () => { const c = [...Array(52).keys()]; for (let i = 51; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [c[i], c[j]] = [c[j], c[i]]; } return c; }');
+  const kq = J(`(() => { let sai = 0, n = 0;
+    for (let t = 0; t < 12; t++) { const a = tlNew(100, null, xao()); if (t % 2) a.gia = 1;
+      while (!a.done) { const p = a.turn, b = structuredClone(a), an = [0, 1, 2, 3].filter(q => q !== p).flatMap(q => b.hands[q]).reverse();
+        for (const q of [0, 1, 2, 3]) if (q !== p) b.hands[q] = an.splice(0, b.hands[q].length);
+        const x = tlMayDi(a, p, 16), y = tlMayDi(b, p, 16); n++; if (String(x) !== String(y)) sai++; if (!tlApply(a, p, x)) return 'nuoc loi'; } }
+    return [sai, n > 200]; })()`);
+  assert.deepEqual(kq, [0, true]);
+});

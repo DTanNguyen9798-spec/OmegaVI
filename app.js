@@ -112,9 +112,14 @@ const views = {
       <p id="out">${done ? 'Mai quay tiếp nhé' : `Còn ${spinsLeft()} lượt`}</p><button class="go" id="act" ${done ? 'disabled' : ''}>Quay</button>`;
     $('act').onclick = () => {
       if (!spinsLeft()) return;
-      const i = rnd(6), prize = PRIZES[i], out = $('out');
+      const may = window.quayMayChu?.(); // vi khoa o may chu: may chu rut va cong diem (g/net.js)
+      if (may) { $('act').disabled = true; may.then(i => i >= 0 && $('wheel') ? dien(i) : i >= 0 || views.spin()); return; }
+      const i = rnd(6);
       if (w.spun !== day()) w.spun = day(); else w.spins--;
-      w.free += prize; save(); lobby();
+      w.free += PRIZES[i]; save(); lobby(); dien(i);
+    };
+    const dien = i => {
+      const prize = PRIZES[i], out = $('out');
       $('act').disabled = true;
       $('wheel').style.transform = `rotate(${2160 - (i * 60 + 30) + rnd(41) - 20}deg)`;
       setTimeout(() => { out.textContent = `Trúng ${prize} điểm!`; if (out.isConnected) celebrate(prize, prize / 5); if (spinsLeft() && out.isConnected) { const a = $('act'); a.disabled = false; a.textContent = 'Quay tiếp'; a.onclick = () => views.spin(); } }, 3000);
@@ -147,7 +152,7 @@ const views = {
   },
   menu() {
     $('body').innerHTML = `${dau('rang', 'Tính năng')}<div class="grid2"><button class="cell" data-open="checkin">${hinh('lich')}Điểm danh</button><button class="cell" data-open="spin">${hinh('banh')}Vòng quay</button><button class="cell" data-open="shop">${hinh('chip')}Đổi chip</button><button class="cell" data-open="log">${hinh('so')}Lịch sử ván</button></div>
-      <label class="row">Ngôn ngữ<select id="ngu" data-goc><option value="vi">Tiếng Việt</option><option value="en" ${NGU === 'en' ? 'selected' : ''}>English</option></select></label><label class="row">Âm thanh<input type="checkbox" id="snd" ${w.sound ? 'checked' : ''}></label><label class="row">Giảm chuyển động<input type="checkbox" id="calm" ${w.calm ? 'checked' : ''}></label>`;
+      <label class="row">Ngôn ngữ<select id="ngu" data-goc>${NGU_DS.map(([v, ten]) => `<option value="${v}" ${NGU === v ? 'selected' : ''}>${ten}</option>`).join('')}</select></label><label class="row">Âm thanh<input type="checkbox" id="snd" ${w.sound ? 'checked' : ''}></label><label class="row">Giảm chuyển động<input type="checkbox" id="calm" ${w.calm ? 'checked' : ''}></label>`;
     $('snd').onchange = e => { w.sound = e.target.checked; save(); beep(660); };
     $('calm').onchange = e => { w.calm = e.target.checked; w.calmTay = true; save(); };
     $('ngu').onchange = e => doiNgu(e.target.value);

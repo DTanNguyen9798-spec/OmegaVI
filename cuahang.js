@@ -1,0 +1,162 @@
+// Cua hang chip MO PHONG (docs/ke-hoach-van-hanh.md muc 3). Chi ban DEV. KHONG thu tien, KHONG noi cong thanh toan,
+// KHONG nhan so the hay thong tin tra tien: duong mua chi nhan dung cac truong trong MUA_TRUONG. Gia la "USD gia lap", luu bang xu (cent).
+const NGAY = 864e5;
+// Goi theo ke hoach muc 3.2
+const GOI = [{ id: 'nho', ten: 'Gói Nhỏ', gia: 99, chip: 10000 }, { id: 'vua', ten: 'Gói Vừa', gia: 199, chip: 21000 }, { id: 'lon', ten: 'Gói Lớn', gia: 499, chip: 55000 },
+  { id: 'ratlon', ten: 'Gói Rất lớn', gia: 999, chip: 115000 }, { id: 'lonnhat', ten: 'Gói Lớn nhất', gia: 1999, chip: 240000 }].map(g => ({ ...g, bat: true }));
+const TRAN = { ngay: 2000, thang: 10000 }; // tran chung moi tai khoan, muc 3.6
+const KHOA = { '24h': NGAY, '7d': 7 * NGAY, '30d': 30 * NGAY, mai: 1000 * 365 * NGAY };
+const KICHBAN = { ok: 'ok', cho: 'cho', huy: 'huy', loi: 'loi' }; // "Google gia lap" tra loi gi
+const LY = { thieuChip: 'Trả tiền mà không nhận chip', trung: 'Bị trừ hai lần', nham: 'Mua nhầm, chưa dùng', mot_phan: 'Mua nhầm, đã dùng một phần', duoi18: 'Người dưới 18 mua', nguoikhac: 'Người khác dùng máy để mua', nganhang: 'Đòi tiền qua ngân hàng', khac: 'Lý do khác' };
+const MUA_TRUONG = ['uid', 'ver', 'goi', 'key', 'kichban', 'lan2'];
+const TT = { ok: 'Đã giao chip', cho: 'Đang chờ thanh toán', huy: 'Đã hủy', loi: 'Thanh toán lỗi', hoan: 'Đã hoàn' };
+
+function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt }) {
+  const { db, q, audit } = store, loi = (s, m, them) => { throw new Err(s, m, them); }, vi = n => n.toLocaleString('vi-VN');
+  const chiThem = b => `CREATE TRIGGER IF NOT EXISTS ${b}_upd BEFORE UPDATE ON ${b} BEGIN SELECT RAISE(ABORT, 'so chi them'); END; CREATE TRIGGER IF NOT EXISTS ${b}_del BEFORE DELETE ON ${b} BEGIN SELECT RAISE(ABORT, 'so chi them'); END;`;
+  db.exec(`CREATE TABLE IF NOT EXISTS ch_don(id INTEGER PRIMARY KEY AUTOINCREMENT, at INTEGER NOT NULL, pid INTEGER NOT NULL, key TEXT NOT NULL, goi TEXT NOT NULL, ten TEXT NOT NULL, chip INTEGER NOT NULL, gia INTEGER NOT NULL, dau TEXT NOT NULL, UNIQUE(pid, key));
+    CREATE INDEX IF NOT EXISTS ch_don_pid ON ch_don(pid, id);
+    CREATE TABLE IF NOT EXISTS ch_xl(don INTEGER PRIMARY KEY, at INTEGER NOT NULL, ai TEXT NOT NULL, kq TEXT NOT NULL, lydo TEXT NOT NULL);
+    CREATE TABLE IF NOT EXISTS ch_hoan(don INTEGER PRIMARY KEY, at INTEGER NOT NULL, ai TEXT NOT NULL, ly TEXT NOT NULL, lydo TEXT NOT NULL, thu INTEGER NOT NULL, thieu INTEGER NOT NULL);
+    CREATE TABLE IF NOT EXISTS ch_nguoi(pid INTEGER PRIMARY KEY, tuoi INTEGER, ngay INTEGER NOT NULL DEFAULT ${TRAN.ngay}, thang INTEGER NOT NULL DEFAULT ${TRAN.thang}, cho_ngay INTEGER, cho_thang INTEGER, cho_luc INTEGER, khoa_den INTEGER NOT NULL DEFAULT 0, khoa_qt INTEGER NOT NULL DEFAULT 0);
+    CREATE TABLE IF NOT EXISTS ch_cau(id INTEGER PRIMARY KEY CHECK(id = 1), json TEXT NOT NULL);
+    ${['ch_don', 'ch_xl', 'ch_hoan'].map(chiThem).join('\n')}`);
+
+  const goiDs = () => { const r = q('SELECT json FROM ch_cau').get(); return r ? JSON.parse(r.json) : structuredClone(GOI); };
+  const nguoi = pid => q('SELECT * FROM ch_nguoi WHERE pid = ?').get(pid) ?? (q('INSERT INTO ch_nguoi(pid) VALUES(?)').run(pid), q('SELECT * FROM ch_nguoi WHERE pid = ?').get(pid));
+  // Trang thai hien tai cua don: hoan > ket qua xu ly don cho > ket qua luc mua
+  const donDs = (dk = '', ...a) => q(`SELECT d.*, p.name nguoi, x.kq, h.at hoanLuc, h.ly, h.lydo, h.thu, h.thieu FROM ch_don d LEFT JOIN players p ON p.id = d.pid LEFT JOIN ch_xl x ON x.don = d.id LEFT JOIN ch_hoan h ON h.don = d.id ${dk} ORDER BY d.id DESC`).all(...a)
+    .map(({ key, kq, ...d }) => ({ ...d, tt: d.hoanLuc ? 'hoan' : d.dau === 'cho' && kq ? kq : d.dau }));
+  const giao = d => d.tt === 'ok' || d.tt === 'hoan';
+  // Da tieu trong ngay va thang (xu): don da giao va don dang cho deu tinh, don da hoan thi khong
+  function daMua(pid) {
+    const nay = new Date().toLocaleDateString('sv'), l = donDs('WHERE d.pid = ? AND d.at > ?', pid, Date.now() - 32 * NGAY).filter(d => d.tt === 'ok' || d.tt === 'cho').map(d => ({ ...d, n: new Date(d.at).toLocaleDateString('sv') }));
+    const t = f => l.filter(f).reduce((s, d) => s + d.gia, 0);
+    return { ngay: t(d => d.n === nay), thang: t(d => d.n.slice(0, 7) === nay.slice(0, 7)), lanNay: l.filter(d => d.n === nay).length };
+  }
+  const dung = c => { if (c.body.uid !== c.player.id) mine(c); };
+  // Cong chip vao vi va ghi vao so nguon de bao cao khop
+  function congChip(p, so) {
+    const w = JSON.parse(p.w); if (w.chip + so > Number.MAX_SAFE_INTEGER) loi(400, 'Ví đã quá lớn.');
+    w.chip += so; qt.nguon(p.id, 'cuahang', 'chip', so);
+    return { ver: putW(p, w), chip: w.chip };
+  }
+  const motDon = id => (Number.isSafeInteger(id) && donDs('WHERE d.id = ?', id)[0]) || loi(404, 'Không có đơn này.');
+
+  const routes = {
+    'GET /api/ch': player(0, c => {
+      const pid = c.player.id, n = nguoi(pid);
+      return {
+        goi: goiDs().filter(g => g.bat), tuoi: !!n.tuoi, han: { ngay: n.ngay, thang: n.thang }, cho: n.cho_luc ? { ngay: n.cho_ngay, thang: n.cho_thang, luc: n.cho_luc } : null, tran: TRAN,
+        daMua: daMua(pid), khoaDen: n.khoa_den > Date.now() ? n.khoa_den : 0, khoaLuon: n.khoa_den > Date.now() + 100 * 365 * NGAY, khoaQt: !!n.khoa_qt,
+        don: donDs('WHERE d.pid = ?', pid).slice(0, 50).map(({ id, at, ten, chip, gia, tt, thu }) => ({ id, at, ten, chip, gia, tt, ttTen: TT[tt], thu })),
+      };
+    }),
+    'POST /api/ch/tuoi': player(256, c => {
+      if (c.body.du18 !== true) loi(403, 'Cửa hàng chỉ dành cho người từ 18 tuổi.');
+      nguoi(c.player.id); q('UPDATE ch_nguoi SET tuoi = COALESCE(tuoi, ?) WHERE pid = ?').run(Date.now(), c.player.id);
+      return {};
+    }),
+    'POST /api/ch/mua': player(512, c => {
+      if (Object.keys(c.body).some(k => !MUA_TRUONG.includes(k))) loi(400, 'Cửa hàng mô phỏng không nhận thông tin thanh toán hay dữ liệu lạ.');
+      dung(c);
+      const { key, goi, kichban = 'ok', lan2 } = c.body, pid = c.player.id;
+      if (typeof key !== 'string' || !/^[\w-]{8,64}$/.test(key)) loi(400, 'Thiếu khóa chống gửi trùng.');
+      if (!Object.hasOwn(KICHBAN, kichban)) loi(400, 'Dữ liệu không hợp lệ');
+      // Cung mot khoa: tra lai don cu, khong cong chip lan nua
+      const cu = q('SELECT id, goi FROM ch_don WHERE pid = ? AND key = ?').get(pid, key);
+      if (cu) { if (cu.goi !== goi) loi(409, 'Khóa này đã dùng cho gói khác.'); const d = motDon(cu.id); return { trung: true, don: d.id, tt: d.tt, ver: c.player.ver, chip: JSON.parse(c.player.w).chip }; }
+      const n = nguoi(pid);
+      if (!n.tuoi) loi(403, 'Hãy xác nhận bạn từ 18 tuổi trước khi mua.');
+      if (n.khoa_qt) loi(403, 'Tài khoản này đang bị khóa mua.');
+      if (n.khoa_den > Date.now()) loi(403, 'Bạn đang tự khóa mua.');
+      const g = goiDs().find(x => x.id === goi && x.bat); if (!g) loi(400, 'Gói này đang tạm ngừng.');
+      const da = daMua(pid);
+      if (da.ngay + g.gia > n.ngay) loi(400, 'Gói này vượt hạn mức mua trong ngày của bạn.');
+      if (da.thang + g.gia > n.thang) loi(400, 'Gói này vượt hạn mức mua trong tháng của bạn.');
+      if (da.lanNay >= 1 && lan2 !== true) loi(409, 'Đây là lần mua thêm trong ngày, cần xác nhận lại.', { xacNhan: true });
+      mine(c);
+      const id = Number(q('INSERT INTO ch_don(at, pid, key, goi, ten, chip, gia, dau) VALUES(?, ?, ?, ?, ?, ?, ?, ?)').run(Date.now(), pid, key, g.id, g.ten, g.chip, g.gia, kichban).lastInsertRowid);
+      const sau = kichban === 'ok' ? congChip(c.player, g.chip) : { ver: c.player.ver, chip: JSON.parse(c.player.w).chip };
+      return { trung: false, don: id, tt: kichban, ...sau };
+    }),
+    // Ha han muc: co tac dung ngay. Nang: cho 24 gio roi gui lai de xac nhan, khong qua tran chung
+    'POST /api/ch/han': player(256, c => {
+      const { ngay, thang } = c.body, pid = c.player.id, n = nguoi(pid), nay = Date.now();
+      const ok = (v, max) => Number.isSafeInteger(v) && v >= 0 && v <= max;
+      if (!ok(ngay, TRAN.ngay) || !ok(thang, TRAN.thang)) loi(400, 'Hạn mức không vượt 20 USD một ngày và 100 USD một tháng.');
+      const nang = ngay > n.ngay || thang > n.thang, chin = n.cho_luc && nay >= n.cho_luc && n.cho_ngay === ngay && n.cho_thang === thang;
+      if (!nang || chin) { q('UPDATE ch_nguoi SET ngay = ?, thang = ?, cho_ngay = NULL, cho_thang = NULL, cho_luc = NULL WHERE pid = ?').run(ngay, thang, pid); return { ngay }; }
+      // Phan ha co tac dung ngay, phan nang cho
+      const luc = n.cho_luc && n.cho_ngay === ngay && n.cho_thang === thang ? n.cho_luc : nay + NGAY;
+      q('UPDATE ch_nguoi SET ngay = MIN(ngay, ?), thang = MIN(thang, ?), cho_ngay = ?, cho_thang = ?, cho_luc = ? WHERE pid = ?').run(ngay, thang, ngay, thang, luc, pid);
+      return { cho: luc };
+    }),
+    'POST /api/ch/khoa': player(256, c => {
+      const { thoi } = c.body; if (!Object.hasOwn(KHOA, thoi)) loi(400, 'Chọn thời gian khóa.');
+      nguoi(c.player.id); q('UPDATE ch_nguoi SET khoa_den = MAX(khoa_den, ?) WHERE pid = ?').run(Date.now() + KHOA[thoi], c.player.id); // khong rut ngan, khong mo som
+      return {};
+    }),
+
+    'GET /api/admin/ch': admin(c => {
+      const f = k => c.query.get(k) || '', s = f('q').normalize('NFKC').trim().toLowerCase();
+      for (const k of ['tu', 'den']) if (f(k) && !/^\d{4}-\d\d-\d\d$/.test(f(k))) loi(400, 'Ngày không hợp lệ.');
+      const tat = donDs().map(d => ({ ...d, n: new Date(d.at).toLocaleDateString('sv') }));
+      const trong = tat.filter(d => (!f('tu') || d.n >= f('tu')) && (!f('den') || d.n <= f('den')));
+      const tong = l => ({ don: l.length, giao: l.filter(giao).length, cho: l.filter(d => d.tt === 'cho').length, hoan: l.filter(d => d.tt === 'hoan').length, gop: l.filter(giao).reduce((x, d) => x + d.gia, 0), hoanTien: l.filter(d => d.tt === 'hoan').reduce((x, d) => x + d.gia, 0),
+        chip: l.filter(giao).reduce((x, d) => x + d.chip, 0), thu: l.reduce((x, d) => x + (d.thu || 0), 0), thieu: l.reduce((x, d) => x + (d.thieu || 0), 0), nguoi: new Set(l.filter(d => d.tt === 'ok').map(d => d.pid)).size });
+      const theo = k => Object.entries(Object.groupBy(trong, k)).map(([ten, l]) => ({ ten, ...tong(l) }));
+      // Doi soat: chip cac don da giao tru chip thu hoi phai bang so nguon "cuahang"
+      const t = tong(tat), so = q("SELECT TOTAL(vao) - TOTAL(ra) n FROM nguon_nguoi WHERE nguon = 'cuahang' AND dv = 'chip'").get().n;
+      return {
+        tong: tong(trong), theoGoi: theo(d => d.ten), theoNgay: theo(d => d.n).sort((a, b) => a.ten < b.ten ? 1 : -1), doiSoat: { don: t.chip - t.thu, so, lech: t.chip - t.thu - so },
+        don: trong.filter(d => (!f('tt') || d.tt === f('tt')) && (!s || (d.nguoi || '').toLowerCase().includes(s) || String(d.id) === s)).slice(0, 200), goi: goiDs(), ly: LY, ttTen: TT,
+        khoa: q('SELECT n.pid id, p.name ten, n.khoa_den khoaDen, n.khoa_qt khoaQt FROM ch_nguoi n JOIN players p ON p.id = n.pid WHERE n.khoa_qt = 1 OR n.khoa_den > ?').all(Date.now()),
+      };
+    }),
+    // Don dang cho: gia lap Google tra ket qua cuoi. Cong chip dung mot lan (khoa chinh ch_xl)
+    'POST /api/admin/ch/cho': admin(c => {
+      const d = motDon(c.body.don), r = reason(c); if (typeof c.body.duyet !== 'boolean') loi(400, 'Dữ liệu không hợp lệ');
+      if (d.tt !== 'cho') loi(400, 'Đơn này không còn chờ.');
+      q('INSERT INTO ch_xl VALUES(?, ?, ?, ?, ?)').run(d.id, Date.now(), c.admin.name, c.body.duyet ? 'ok' : 'huy', r);
+      if (c.body.duyet) congChip(getPlayer(d.pid), d.chip);
+      audit(c.admin.name, c.body.duyet ? 'Duyệt đơn chờ (mô phỏng)' : 'Hủy đơn chờ (mô phỏng)', `Đơn #${d.id} của ${d.nguoi}. Lý do: ${r}`);
+      return {};
+    }),
+    // Hoan don: thu lai chip cua don, khong de so du am; phan thieu ghi vao ho so. Moi don hoan mot lan
+    'POST /api/admin/ch/hoan': admin(c => {
+      const d = motDon(c.body.don), r = reason(c), { ly } = c.body;
+      if (!Object.hasOwn(LY, ly)) loi(400, 'Chọn trường hợp hoàn.');
+      if (d.tt === 'hoan') loi(400, 'Đơn này đã hoàn rồi.');
+      if (d.tt !== 'ok') loi(400, 'Chỉ hoàn đơn đã giao chip.');
+      const p = getPlayer(d.pid), w = JSON.parse(p.w), thu = Math.max(0, Math.min(w.chip, d.chip)), thieu = d.chip - thu;
+      w.chip -= thu; qt.nguon(p.id, 'cuahang', 'chip', -thu); putW(p, w);
+      q('INSERT INTO ch_hoan VALUES(?, ?, ?, ?, ?, ?, ?)').run(d.id, Date.now(), c.admin.name, ly, r, thu, thieu);
+      if (ly === 'duoi18') { nguoi(p.id); q('UPDATE ch_nguoi SET khoa_qt = 1, tuoi = NULL WHERE pid = ?').run(p.id); }
+      audit(c.admin.name, 'Hoàn đơn (mô phỏng)', `Đơn #${d.id} của ${p.name}: ${LY[ly]}; thu ${vi(thu)} chip, thiếu ${vi(thieu)}. Lý do: ${r}`);
+      return { thu, thieu };
+    }),
+    'POST /api/admin/ch/khoa': admin(c => {
+      const p = getPlayer(c.body.id), r = reason(c); if (typeof c.body.khoa !== 'boolean') loi(400, 'Dữ liệu không hợp lệ');
+      if (!c.body.khoa && c.admin.vai === 'hotro') loi(403, 'Vai trò Hỗ trợ chỉ khóa mua được, mở khóa phải nhờ Quản lý hoặc Chủ.');
+      nguoi(p.id); q('UPDATE ch_nguoi SET khoa_qt = ? WHERE pid = ?').run(+c.body.khoa, p.id);
+      audit(c.admin.name, c.body.khoa ? 'Khóa mua' : 'Mở khóa mua', `${p.name} (#${p.id}). Lý do: ${r}`);
+      return {};
+    }),
+    'POST /api/admin/ch/goi': admin(c => {
+      const ds = c.body.goi, nguyen = (v, max) => Number.isSafeInteger(v) && v >= 1 && v <= max;
+      if (!Array.isArray(ds) || !ds.length || ds.length > 10) loi(400, 'Cần từ 1 đến 10 gói.');
+      const moi = ds.map(g => {
+        if (!/^[a-z0-9]{1,12}$/.test(g?.id) || typeof g.ten !== 'string' || !g.ten.trim() || g.ten.length > 30 || typeof g.bat !== 'boolean' || !nguyen(g.gia, TRAN.ngay) || !nguyen(g.chip, 1e7)) loi(400, 'Gói không hợp lệ: giá tối đa 20 USD, chip tối đa 10.000.000.');
+        return { id: g.id, ten: g.ten.trim(), gia: g.gia, chip: g.chip, bat: g.bat };
+      });
+      if (new Set(moi.map(g => g.id)).size !== moi.length) loi(400, 'Mã gói bị trùng.');
+      const cu = goiDs();
+      q('INSERT INTO ch_cau VALUES(1, ?) ON CONFLICT(id) DO UPDATE SET json = excluded.json').run(JSON.stringify(moi));
+      audit(c.admin.name, 'Đổi gói chip (mô phỏng)', `${JSON.stringify(cu)} → ${JSON.stringify(moi)}`);
+      return { goi: moi };
+    }),
+  };
+  return { routes };
+}
+module.exports = { gan, GOI, TRAN };

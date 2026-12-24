@@ -4,7 +4,7 @@
 const crypto = require('node:crypto'), { moLuong } = require('./maychoi.js'), BC = require('./baocao-tinh.js');
 const { SANH, SANH_NOI, kiemSanh, PHAO_GOC, coPhao, kiemPhao, tiLePhao, phaoLo, phaoVuot, PHAO_VUOT } = require('node:vm').runInNewContext(require('node:fs').readFileSync(require('node:path').join(__dirname, 'config.js'), 'utf8') + ';({ SANH, SANH_NOI, kiemSanh, PHAO_GOC, coPhao, kiemPhao, tiLePhao, phaoLo, phaoVuot, PHAO_VUOT })', { structuredClone, localStorage: { getItem: () => null } });
 const KHONG_CHINH = ['xidach', 'tienlen', 'demla', 'phom'], MUC = { min: 85, max: 99, buoc: .5 };
-const NGUON = { dau: 'Số dư lúc mở sổ', qua: 'Quà sự kiện', ma: 'Mã quà', diemdanh: 'Điểm danh', vongquay: 'Vòng quay', doidiem: 'Đổi điểm lấy chip', quantri: 'Quản trị cộng trừ', chuyen: 'Chuyển giữa tài khoản', doithuong: 'Đổi thưởng', capmay: 'Cấp cho máy', lech: 'Lệch đã xác nhận', dev: 'Công cụ Dev', xoa: 'Xóa tài khoản chưa chơi' };
+const NGUON = { dau: 'Số dư lúc mở sổ', qua: 'Quà sự kiện', ma: 'Mã quà', diemdanh: 'Điểm danh', vongquay: 'Vòng quay', doidiem: 'Đổi điểm lấy chip', quantri: 'Quản trị cộng trừ', chuyen: 'Chuyển giữa tài khoản', doithuong: 'Đổi thưởng', capmay: 'Cấp cho máy', lech: 'Lệch đã xác nhận', dev: 'Công cụ Dev', xoa: 'Xóa tài khoản chưa chơi', gioithieu: 'Hoa hồng giới thiệu', khuyenmai: 'Mã khuyến mãi theo cấp', dautu: 'Đầu tư mô phỏng', epbai: 'Ván thử bị ép kết quả (DEV)', cuahang: 'Cửa hàng chip (mô phỏng)' };
 const KHUNG = { vang: 'Khung vàng', ngoc: 'Khung ngọc', lua: 'Khung lửa', bang: 'Khung băng', sen: 'Khung sen', saobang: 'Khung sao băng' };
 const VI_TRI = { dau: 'Đầu sảnh', giua: 'Giữa sảnh', khuyenmai: 'Trong khuyến mãi' };
 const CACH = { thang: 'Theo tháng', nghin: 'Theo 1.000 lượt hiện', bam: 'Theo lượt bấm' };
@@ -124,9 +124,12 @@ function gan({ store, laDev, Err, GAMES, blank, day, cfg, setCfg, lim, reason, g
       ${ghiSql('NEW.pid', '(SELECT loai FROM so_du WHERE pid = NEW.pid)', "'dev'", 'diem', "CASE json_extract(NEW.nd, '$[2]') WHEN 'chip' THEN 0 ELSE NEW.sau - NEW.truoc END")} END`);
   }
 
+  const phat = {}; // phat-dev.js (chi DEV) gan ham kiem muc va tran vao day; LIVE de trong
+
   // ===== So chip =====
   function nguon(pid, ng, dv, so) {
     if (!so) return;
+    if (!['dau', 'lech', 'epbai', 'xoa'].includes(ng)) store.lyDo?.(pid, dv, so, ng); // so cai (socai.js): cac muc kia khong doi vi luc nay, hay noi goi tu bao ly do
     const { loai } = q('SELECT loai FROM so_du WHERE pid = ?').get(pid), v = Math.max(0, so), r = Math.max(0, -so);
     q('INSERT INTO nguon_nguoi VALUES(?, ?, ?, ?, ?, ?) ON CONFLICT DO UPDATE SET vao = vao + excluded.vao, ra = ra + excluded.ra').run(pid, day(), ng, dv, v, r);
     q('INSERT INTO nguon_ngay VALUES(?, ?, ?, ?, ?, ?) ON CONFLICT DO UPDATE SET vao = vao + excluded.vao, ra = ra + excluded.ra').run(day(), loai, ng, dv, v, r);
@@ -159,7 +162,7 @@ function gan({ store, laDev, Err, GAMES, blank, day, cfg, setCfg, lim, reason, g
     const doi0 = Number.isSafeInteger(cu.doi) ? cu.doi : 0, doi = Number.isSafeInteger(w.doi) && w.doi > doi0 ? w.doi : doi0, d = doi - doi0; w.doi = doi; // diem da doi lay chip o sanh
     const them = w.free + w.paid + w.locked - cu.free - cu.paid - cu.locked + d, luot = (w.spun !== cu.spun) + Math.max(0, cu.spins - w.spins);
     if (d) { nguon(p.id, 'doidiem', 'chip', d * 10); nguon(p.id, 'doidiem', 'diem', -d); }
-    if (them > 0 && them <= luot * 100) nguon(p.id, 'vongquay', 'diem', them);
+    if (them > 0 && them <= luot * (phat.giaiToiDa?.() ?? 100)) nguon(p.id, 'vongquay', 'diem', them);
     if (laDev && w.devCong > (cu.devCong || 0)) nguon(p.id, 'dev', 'chip', w.devCong - (cu.devCong || 0)); // nut cong chip thu ngay trong tro
     const cho = dangGiu(w.live) - dangGiu(cu.live);
     if (lai || cho) q('UPDATE so_du SET so_chip = so_chip + ?, cho = cho + ? WHERE pid = ?').run(lai, cho, p.id);
@@ -211,7 +214,7 @@ function gan({ store, laDev, Err, GAMES, blank, day, cfg, setCfg, lim, reason, g
       const tro = GAMES.filter(g => g.ready && !c.off.includes(g.id)).map(g => g.id); if (!tro.length) return 0;
       const kq = await luong.goi('choi', { tile: c.tile || {}, tro, n: k.van, ds: ds.map(p => [p.id, p.ver, p.w]) });
       if (dong) return 0;
-      tx(() => { for (const [id, ver, s] of kq) { const p = q('SELECT * FROM players WHERE id = ?').get(id); if (!p || p.ver !== ver || p.locked) continue; const w = JSON.parse(s); luu(p, JSON.parse(p.w), w); putW(p, w); q('UPDATE may SET lan = ? WHERE pid = ?').run(Date.now(), id); } });
+      tx(() => { for (const [id, ver, s] of kq) { const p = q('SELECT * FROM players WHERE id = ?').get(id); if (!p || p.ver !== ver || p.locked) continue; const w = JSON.parse(s), cu = JSON.parse(p.w); store.lyDo?.(id, 'chip', w.chip - cu.chip, 'van:may'); luu(p, cu, w); putW(p, w); q('UPDATE may SET lan = ? WHERE pid = ?').run(Date.now(), id); } });
       loiMay = ''; return kq.length;
     } catch (e) { if (!dong) { loiMay = 'Máy tự chơi gặp lỗi, xem cửa sổ máy chủ.'; console.error(e); } return 0; } finally { dangChoi = false; }
   }
@@ -237,7 +240,8 @@ function gan({ store, laDev, Err, GAMES, blank, day, cfg, setCfg, lim, reason, g
   // Su kien: may chu da ghi claims va cong thuong trong cung giao dich; o day ghi so va danh sach nguoi nhan
   function nhanQua(pid, promo, slot, m) {
     q('INSERT INTO sk_nhan(at, pid, promo, slot, reward, amount) VALUES(?, ?, ?, ?, ?, ?)').run(Date.now(), pid, promo.id, slot, m.reward, m.amount);
-    if (m.reward !== 'spin') nguon(pid, promo.type === 'code' ? 'ma' : 'qua', m.reward === 'chip' ? 'chip' : 'diem', m.amount);
+    if (m.reward !== 'spin') nguon(pid, promo.id.startsWith('km-') ? 'khuyenmai' : promo.type === 'code' ? 'ma' : 'qua', // km-: ma cua dai ly (khuyenmai.js)
+      m.reward === 'chip' ? 'chip' : 'diem', m.amount);
   }
 
   // ===== Quang cao =====
@@ -597,9 +601,9 @@ function gan({ store, laDev, Err, GAMES, blank, day, cfg, setCfg, lim, reason, g
   function kiemMuc(m) { if (m !== null && !(typeof m === 'number' && m >= MUC.min && m <= MUC.max && Number.isInteger(m / MUC.buoc))) bad(`Mức trả từ ${MUC.min}% đến ${MUC.max}%, bước ${String(MUC.buoc).replace('.', ',')}.`); }
 
   return {
-    routes, nhanQua, daChinh, mucHop, noiDev, luu, moSo, nguon, nhipMay, qcDon, tenHien,
+    phat, routes, nhanQua, daChinh, mucHop, noiDev, luu, moSo, nguon, nhipMay, qcDon, tenHien,
     cong: () => ({ dev: laDev, tile: cfg().tile || {}, sanh: cfg().sanh || {}, phao: cfg().phao || {}, qc: qcMo().map(({ id, ten, hinh, link, vitri }) => ({ id, ten, hinh, link, vitri })) }),
     dong: async () => { if (dong) return; dong = true; clearInterval(hen); clearInterval(henQc); try { tx(qcDon); } catch (e) { console.error(e); } await luong.dong(); },
   };
 }
-module.exports = { gan, dangGiu, docHinh, KHONG_CHINH };
+module.exports = { gan, dangGiu, docHinh, KHONG_CHINH, NGUON };

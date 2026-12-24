@@ -1,0 +1,46 @@
+const test = require('node:test'), assert = require('node:assert'), fs = require('fs'), path = require('path'), vm = require('vm');
+const doc = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
+const nap = ngu => {
+  const c = { localStorage: { getItem: () => ngu }, window: {} };
+  vm.createContext(c); vm.runInContext(doc('g/en.js') + ';this.enDich=enDich;this.enTu=EN_TU;this.ds=NGU_DS;this.ngu=NGU', c);
+  return c;
+};
+const goc = nap('vi');
+const khoa = goc.enTu.trim().split('\n').map(l => l.slice(0, l.indexOf('|')));
+const ma = goc.ds.map(x => x[0]).filter(x => x !== 'vi' && x !== 'en');
+const dem = (s, k) => s.split(k).length;
+
+test('bộ chọn có đủ ngôn ngữ, mỗi ngôn ngữ một tệp', () => {
+  assert.deepEqual([...ma].sort(), 'zhcn zhtw hi es fr ar bn pt ru id ja de ko th nl pap'.split(' ').sort());
+  assert.deepEqual(fs.readdirSync(path.join(__dirname, '..', 'g')).filter(f => /^ngu.+\.js$/.test(f)).sort(), ma.map(m => `ngu${m}.js`).sort());
+});
+for (const m of ma) test(`g/ngu${m}.js: đủ khóa, đúng số ô # và @`, () => {
+  let bang;
+  vm.runInNewContext(doc(`g/ngu${m}.js`), { nguNap: s => { bang = s; } });
+  const thay = new Map();
+  for (const l of bang.trim().split('\n')) {
+    const [vi, dich, du] = l.split('|');
+    assert.ok(vi && dich && dich.trim() && du === undefined, l);
+    assert.ok(!thay.has(vi), 'trùng: ' + vi);
+    thay.set(vi, dich);
+    assert.equal(dem(dich, '#'), dem(vi, '#'), l);
+    assert.equal(dem(dich, '@'), dem(vi, '@'), l);
+  }
+  assert.deepEqual(khoa.filter(k => !thay.has(k)), [], 'thiếu khóa');
+  assert.deepEqual([...thay.keys()].filter(k => !khoa.includes(k)), [], 'khóa thừa');
+});
+test('nạp bảng rồi dịch được câu ghép, giữ đúng số', () => {
+  for (const m of ma) {
+    const c = nap(m);
+    assert.equal(c.ngu, m);
+    vm.runInContext(doc(`g/ngu${m}.js`), c);
+    const s = c.enDich('Thắng 1250 chip');
+    assert.match(s, /1.?250/, m);
+    assert.doesNotMatch(s, /Thắng|#/, m);
+    assert.doesNotMatch(c.enDich('Khỉ Tếu đánh 9♠'), /đánh|[#@]/, m);
+  }
+});
+test('LIVE phục vụ và đóng gói đủ tệp ngôn ngữ', () => {
+  const { G } = require('../tep-live.js');
+  for (const m of ma) assert.ok(G.includes(`ngu${m}.js`), m);
+});

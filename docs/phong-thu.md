@@ -1,0 +1,132 @@
+# Phòng thủ OmegaVI
+
+Viết ngày 24/12/2026 cho người không phải lập trình viên. **Không có trang nào an toàn tuyệt đối.** Mục tiêu là làm cho việc phá tốn công hơn cái được, phát hiện sớm và khôi phục được. Mọi phép thử dưới đây chạy trên máy chủ tạm ở chính máy này, không bắn vào trang nào ngoài.
+
+## Nói thẳng trước
+1. **Lỗ nặng nhất vẫn mở trên LIVE: người chơi tự sửa được chip.** Trình duyệt tự báo số chip, máy chủ LIVE tin. Thử thật: một tài khoản thường ghi 9.000.000.000 chip và được nhận; đăng ký mang theo 5.000.000 chip cũng được nhận. Phần máy chủ giữ chip đang được làm ở việc khác. **Chưa xong thì không mở cho người lạ.**
+2. Ai có quyền vào thẳng máy chủ thì làm được mọi thứ, kể cả đọc khóa bí mật. Xác thực hai lớp không chặn được người đó.
+3. Chưa có ai độc lập kiểm thử. Người viết phần phòng thủ cũng là người tự thử, nên sẽ có chỗ không nhìn ra.
+
+## Ai có thể tấn công
+| Ai | Muốn gì | Có trong tay |
+|---|---|---|
+| Người chơi ăn gian | Thêm chip, biết trước kết quả | Trình duyệt sửa được tùy ý |
+| Người cày thưởng | Hoa hồng, quà chào, mã quà | Nhiều tài khoản, nhiều mạng |
+| Kẻ dò mật khẩu | Chiếm tài khoản người khác, nhất là quản trị | Danh sách mật khẩu lộ từ trang khác |
+| Người trong nhà | Cộng chip cho mình, xem dữ liệu | Tài khoản quản trị thật |
+| Kẻ phá | Làm sập trang, tống tiền | Mạng máy bị chiếm |
+
+## Từng đường tấn công
+"Gấp": **Đỏ** là phải xong trước khi mở cho người lạ, **Vàng** là nên xong trước khi mở, **Xanh** là tạm ổn.
+
+| Đường | Hậu quả | Đang chặn bằng gì | Còn hở | Gấp |
+|---|---|---|---|---|
+| Sửa chip | Chip vô hạn, bảng xếp hạng và hoa hồng thành vô nghĩa | Bộ soi (`soi.js`) ghi dấu hiệu lạ, không chặn. Cảnh báo khi thắng quá 10 triệu một ngày | Lệnh lưu ví và ví khách lúc đăng ký vẫn được tin. Chip giả nạp được sang bàn Live | Đỏ |
+| Gửi lại lệnh cũ | Nhận thưởng hai lần | Mỗi lần lưu có số thứ tự, lệnh cũ bị từ chối. Cược Live và lệnh cộng trừ của quản trị có mã riêng | Không thấy | Xanh |
+| Tài khoản ảo, cày giới thiệu và khuyến mãi | Phát chip cho một người nhiều lần | Tối đa 10 lần đăng ký mỗi địa chỉ mạng trong một giờ, cảnh báo khi quá 8. Captcha 5 số (chỉ bản DEV) | Đổi mạng là qua. Captcha số chỉ chặn bot đơn giản, LIVE chưa có. Số điện thoại chưa xác minh | Vàng |
+| Thông đồng | Hai nick đặt hai cửa đối nhau, lấy hoa hồng gần như không mất gì | Chưa có gì chặn hẳn | Xem "Yêu cầu cho phần khác" | Đỏ trước khi đưa hoa hồng lên LIVE |
+| Dò mật khẩu | Chiếm tài khoản | Sai 5 lần thì khóa 15 phút, giới hạn theo mạng và theo tên. Từ chối mật khẩu quá dễ đoán. Mật khẩu lưu dạng băm | Chưa so với danh sách mật khẩu đã lộ. Người chơi chưa có hai lớp và chưa tự lấy lại được mật khẩu | Vàng |
+| Chiếm phiên đăng nhập | Dùng tài khoản không cần mật khẩu | Cookie trang web không đọc được, chỉ gửi trong trang mình, chỉ qua HTTPS khi `HTTPS=1`. Đổi mật khẩu thì các máy khác bị đăng xuất. Quản trị bỏ quên 60 phút thì hết phiên | Máy người dùng nhiễm mã độc thì không chặn được | Xanh |
+| XSS (chèn mã vào trang) | Điều khiển trình duyệt người khác | Tên chỉ nhận chữ, số, gạch dưới. Chữ của người dùng được khử trước khi hiện. CSP chỉ cho chạy mã của trang | Hơn 200 chỗ dựng giao diện bằng chuỗi, mới rà bằng mắt chứ chưa có công cụ. Kiểu chữ viết thẳng trong trang vẫn được phép | Vàng |
+| CSRF (trang lạ bấm hộ) | Đổi dữ liệu khi bạn đang đăng nhập | Lệnh từ trang khác hoặc không rõ nguồn đều bị từ chối | Không thấy | Xanh |
+| Tiêm SQL | Đọc, xóa cơ sở dữ liệu | Dữ liệu người dùng luôn truyền tách khỏi câu lệnh | Không thấy | Xanh |
+| Xem dữ liệu người khác (IDOR) | Lộ số dư, lịch sử, nhánh đại lý | Máy chủ lấy người chơi từ phiên, không tin số gửi lên | Trang đại lý (chỉ DEV) lấy người từ phiên và có bài thử chỉ thấy nhánh mình; cần rà lại khi đưa lên LIVE | Xanh |
+| Chiếm tài khoản quản trị | Mất toàn bộ quyền điều khiển | Hai lớp, bắt buộc khi `HTTPS=1`. Báo khi vào từ địa chỉ lạ và khi có người dò | Kẻ xấu cố tình đăng nhập sai nhiều lần có thể khóa cửa quản trị 15 phút | Xanh sau khi bật hai lớp |
+| Người trong nhà lạm quyền | Cộng chip, chỉnh tỉ lệ cho người quen | Bốn vai trò. Người không phải Chủ chỉ cộng trừ tối đa 2.000.000 chip mỗi ngày. Nhật ký nối chuỗi. Cảnh báo lệnh từ 10 triệu | LIVE: Chủ vẫn một mình cộng được 1 tỷ (chỉ có cảnh báo). DEV: lệnh cộng lớn phải có người thứ hai duyệt | Vàng |
+| DDoS (dội cho sập) | Trang ngừng | Giới hạn 900 lệnh mỗi phút một người, 6.000 mỗi phút một mạng; hàng đợi băm mật khẩu có trần | Tấn công lớn làm nghẽn đường truyền trước khi tới máy chủ. Cần Cloudflare | Đỏ khi lên mạng |
+| Lộ bí mật | Giả phiên, giải mã khóa hai lớp | Không có mật khẩu hay khóa trong kho mã. Tệp `khoa-bi-mat` chỉ chủ máy đọc được và không được phát ra web | Trên Windows, quyền tệp theo tài khoản Windows | Xanh |
+| Thư viện ngoài | Mã độc lẫn vào gói cài | Không dùng gói ngoài nào | Node.js phải tự cập nhật. Phông chữ tải từ Google | Xanh |
+| Mất dữ liệu | Mất hết tài khoản | `--sao-luu` và `--thu-khoi-phuc` | Chưa tự chạy theo lịch, chưa tự chép sang máy khác | Đỏ khi lên mạng |
+| Máy chủ DEV hay công cụ ép bài lọt ra mạng | Ai cũng chọn được kết quả, cộng chip, không cần mật khẩu | DEV chỉ nghe trên máy này, từ chối lệnh đi qua đường hầm hay proxy. LIVE chỉ phát tệp có tên trong danh sách. Gói LIVE không chứa tệp DEV | Một đường hầm xóa sạch mọi dấu vết proxy thì DEV không nhận ra. Đừng bao giờ mở đường hầm vào cổng 8130 | Xanh nếu làm đúng |
+
+## Kết quả thử thật
+| Phép thử | Trước | Sau |
+|---|---|---|
+| Đăng ký mang theo 5 triệu chip | **Lọt** | **Vẫn lọt** (việc máy chủ giữ chip) |
+| Tự ghi 9 tỷ chip | **Lọt** | **Vẫn lọt** (việc máy chủ giữ chip) |
+| Gửi lại lệnh lưu cũ; ghi vào ví người khác | Bị chặn | Bị chặn |
+| Người chơi gọi đường quản trị | Bị chặn | Bị chặn |
+| Tiêm SQL ở ô đăng nhập (2 mẫu); tên có `<script>` | Bị chặn | Bị chặn |
+| Lệnh từ trang lạ, thiếu nguồn, tên miền lạ | Bị chặn | Bị chặn |
+| Dò mật khẩu người chơi | Khóa sau 5 lần | Khóa sau 5 lần |
+| Vào bản DEV qua đường hầm, không mật khẩu | **Lọt** | Bị chặn |
+| Cho DEV nghe ra ngoài máy | **Được** | Bị từ chối |
+| Tệp lạ thêm vào thư mục `g/` mở được trên LIVE | **Lọt** | Bị chặn |
+| Vào quản trị bản HTTPS chỉ bằng mật khẩu | **Được** | Chưa cài hai lớp thì chỉ mở được mục Bảo vệ |
+| Đăng ký tên giả nhân viên; mật khẩu `12345678` | **Được** | Bị từ chối |
+| 7.500 lệnh liên tục từ một người | Không bị chặn | 1.530 lệnh bị chặn |
+| Đổi mật khẩu, đăng xuất mọi máy | Không có | Có |
+| Sửa hoặc xóa dòng nhật ký thẳng trong cơ sở dữ liệu | Không biết | Phát hiện, chỉ đúng dòng |
+| Tự gắn dấu "dev" vào ván dở để qua mặt bộ soi LIVE | **Lọt** | Bị ghi nghi vấn |
+| Mã của đại lý đã bị khóa tài khoản (DEV) | **Vẫn đổi được** | Bị từ chối |
+| Tài khoản ảo dùng hai địa chỉ IPv6 cùng /64 để né kiểm "cùng mạng" (chưa khai thác được: DEV chỉ nghe ở máy này) | **Lọt** | Bị đánh dấu nghi |
+
+Đợt thử phần mới ngày 24/12: gửi song song (phiếu hỗ trợ, tạo mã, đổi mã), xem hay sửa phiếu và mã của người khác, gọi đường DEV trên LIVE: đều bị chặn.
+
+Thử lại bất cứ lúc nào: `node --test test/phongthu.test.js` và `node --test test/tep-live.test.js`.
+
+## Cách dùng phần mới
+- **Hai lớp:** trang quản trị, mục **Bảo vệ**, bấm **Cài đặt**. Nhập khóa vào Google Authenticator hoặc Aegis, gõ mã 6 số. **Chép 8 mã dự phòng ra giấy.** Mất cả điện thoại lẫn mã dự phòng thì chạy trên máy chủ: `node server.js --tat-2lop <tên>`.
+- **Vai trò:** Chủ, Quản lý, Kế toán, Hỗ trợ. Tài khoản có sẵn đều là Chủ. Đổi ở mục Bảo vệ hoặc `node server.js --vai-tro <tên> <chu|quanly|ketoan|hotro>`. Chức năng mới mà quên khai quyền thì chỉ Chủ dùng được.
+- **Hỗ trợ, cửa hàng mô phỏng, phát chip (chỉ DEV):**
+
+  | Việc | Hỗ trợ | Kế toán | Quản lý | Chủ |
+  |---|---|---|---|---|
+  | Xem, trả lời, sửa phiếu hỗ trợ; xem báo cáo hỗ trợ | có | không | có | có |
+  | Sửa mẫu trả lời, nạp phiếu mẫu | không | không | có | có |
+  | Xem sổ đơn cửa hàng mô phỏng | có | có | có | có |
+  | Khóa mua | có | không | có | có |
+  | Mở khóa mua | không | không | có | có |
+  | Duyệt, hủy đơn chờ; hoàn đơn | không | không | có | có |
+  | Đổi gói chip | không | không | không | có |
+  | Xem mức phát chip và báo cáo, ước tính | không | có | có | có |
+  | Đổi, hủy hẹn mức phát chip | không | không | có | có |
+
+- **Người thứ hai duyệt (chỉ DEV):** một quản trị cộng từ 10.000.000 chip hay điểm trong một ngày (một lệnh hoặc cộng dồn) thì lệnh làm tổng chạm mức đó không được áp dụng mà nằm chờ ở mục **Bảo vệ**. Người khác (Chủ hoặc Quản lý có quyền làm chính lệnh đó) bấm Duyệt thì mới áp dụng; người xin chỉ rút lại được. Chờ quá 24 giờ thì hết hạn. Tính cả: cộng, chuyển số dư, cấp chip cho máy, tạo tài khoản máy, giao chip đơn chờ. Chưa tính: mức phát tự động, mã khuyến mãi, gói chip, công cụ Dev. Chỉ có một quản trị thì lệnh lớn không ai duyệt được: tạo thêm tài khoản.
+- **Nhật ký:** `node server.js --kiem-nhat-ky` in ra "dấu cuối". Chép dấu này ra ngoài mỗi tuần: nếu ai cắt mất đoạn cuối nhật ký thì dấu sẽ khác, còn máy không tự biết được. Người lấy được cả tệp `khoa-bi-mat` thì làm giả được nhật ký.
+- **Cảnh báo** hiện ở mục Bảo vệ và cửa sổ máy chủ. Chưa gửi về điện thoại.
+- **Người chơi** đổi mật khẩu và xóa tài khoản trong menu. Xóa là bỏ tên, số điện thoại, chip; dòng sổ và nhật ký cũ vẫn giữ để đối chiếu, trong đó còn tên cũ.
+
+## Yêu cầu cho phần khác
+**Máy chủ giữ chip** (Đỏ)
+1. `PUT /api/save` không được đổi chip, điểm, số ván, lịch sử, tiến độ, ván dở, lượt quay miễn phí. Chỉ nhận cài đặt giao diện.
+2. Không nhận ví khách khi đăng ký. Nhiệm vụ và vòng quay do máy chủ tính.
+3. Sổ cái chỉ thêm. Khóa xóa của SQLite không nổ với `INSERT OR REPLACE` khi chưa bật `recursive_triggers`; nên nối chuỗi như nhật ký.
+4. Khi `choi.js` lên LIVE: thêm vào `MAYCHU` trong `tep-live.js` và khai đường mới trong `test/tep-live.test.js`. Ép bài vẫn chỉ gắn từ `dev.js`.
+
+**Giới thiệu, đại lý, khuyến mãi**
+1. Trần chi 5% tiền cược cao hơn phần nhà cái giữ ở vài trò (Baccarat khoảng 1,06%). Hoa hồng phải tính trên phần thua thực, hoặc trần theo từng trò, và bỏ qua cược hai cửa đối nhau.
+2. Trang đại lý đang lấy người từ phiên (`test/khuyenmai.test.js`). Giữ nguyên cách này khi thêm chức năng mới.
+3. Đã làm (24/12): băm địa chỉ mạng có khóa bí mật, IPv6 gộp theo /64.
+4. Kiểm "cùng mạng" chỉ đúng khi đã bật `PROXY=1` sau proxy.
+
+**Bộ thử ăn gian:** phép tính đối chiếu của Xóc Đĩa có lúc báo nhầm lệch 1 chip khi đặt nhiều cửa với mức lẻ (gặp 1 lần trong 4 lần chạy). Ví dụ mức 372: hai cửa trả 706,8 và 2.827,2, cùng được làm tròn lên nên lệch 1 chip, còn phép đối chiếu cộng lại thành số nguyên 3.534 và đòi khớp tuyệt đối. Trò làm tròn đúng luật; cần sửa phép đối chiếu ở `dev/angian.js`.
+
+## Việc phải làm khi đưa lên mạng
+Phương án rẻ nhất, theo thứ tự. Giá là ước lượng, xem lại trước khi mua.
+
+| Việc | Cách rẻ nhất | Chi phí |
+|---|---|---|
+| 1. Khóa ví | Xong phần "Máy chủ giữ chip" ở trên | 0 |
+| 2. Gói LIVE | `node dong-goi.js`, chỉ chép thư mục `dist/live` lên máy chủ, rồi `sha256sum -c kiem-tra.txt` | 0 |
+| 3. Tên miền | Mua một tên miền | Khoảng 10 đến 15 USD một năm |
+| 4. HTTPS và chống DDoS | Cloudflare gói miễn phí kèm Cloudflare Tunnel: không phải mở cổng nào, giấu địa chỉ máy chủ | 0 |
+| 5. Máy chủ | VPS nhỏ. Chạy bằng tài khoản thường, không dùng root | Khoảng 5 đến 10 USD một tháng |
+| 6. Chạy | `HTTPS=1 PROXY=1 TEN_MIEN=<tên miền> TZ=Asia/Ho_Chi_Minh node server.js`, giữ `HOST` mặc định | 0 |
+| 7. Tường lửa | Chặn mọi cổng vào; SSH chỉ bằng khóa, tắt mật khẩu | 0 |
+| 8. Tài khoản bên ngoài | Bật hai lớp cho Cloudflare, nhà bán tên miền, VPS, GitHub, email. Mất một trong số này là mất trang | 0 |
+| 9. Sao lưu | Mỗi đêm `--sao-luu`, chép sang máy khác. Mỗi tháng `--thu-khoi-phuc <tệp>`. Cất `khoa-bi-mat` **riêng** với bản sao | 0 nếu chép về máy nhà |
+| 10. Cập nhật | Hệ điều hành tự vá; Node.js bản LTS, xem mỗi tháng | 0 |
+| 11. Giám sát | Dịch vụ gọi thử trang miễn phí, báo qua email khi trang ngừng. Xem mục Bảo vệ mỗi ngày | 0 |
+| 12. Kiểm thử độc lập | Rẻ nhất: nhờ một lập trình viên khác thử theo bảng trên. Trước khi có tiền thật: thuê đơn vị chuyên nghiệp | Từ 0; thuê thật thường vài nghìn USD |
+
+Khi nghi bị xâm nhập: đăng xuất mọi quản trị ở mục Bảo vệ, tắt đường hầm, sao lưu nguyên trạng, chạy `--kiem-nhat-ky`, rồi mới sửa.
+
+## Chưa chặn được
+- Tự sửa chip trên LIVE, cho tới khi khóa ví.
+- Một người nhiều tài khoản trên nhiều mạng; hai người thông đồng.
+- DDoS lớn nếu không có Cloudflare.
+- Người có quyền trên máy chủ, hoặc máy của quản trị bị nhiễm mã độc.
+- LIVE: lệnh lớn của Chủ không cần người thứ hai duyệt (bản DEV đã cần).
+- DEV: mức sảnh quản trị đặt cho bài (tiến lên, phỏm, poker...) chỉ áp ở giao diện; gọi thẳng `/api/choi` vẫn đặt được mức ngoài sảnh (trong khoảng 10 đến 10 triệu) và không bị ghi nghi vấn. Bắn cá thì máy chủ có chặn.
+- Cảnh báo chưa gửi về điện thoại; sao lưu chưa tự chạy.

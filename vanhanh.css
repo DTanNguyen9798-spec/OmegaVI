@@ -1,0 +1,13 @@
+/* Trang ho tro va cua hang mo phong (chi DEV). Nen chung lay tu gioithieu.css */
+select,textarea,input{font:inherit;color:inherit;background:#0006;border:1px solid #6d52b8;border-radius:10px;padding:6px 10px;max-width:100%}
+select option{background:#1a0f3a}
+textarea{width:100%;min-height:110px}
+label{display:block;margin-top:10px}
+label>input:not([type=checkbox]),label>select{display:block;width:100%}
+label input[type=checkbox]{margin-right:8px}
+body.qt main{max-width:1200px}
+body.qt label{display:inline-block;margin:0 8px 0 0}
+.tin{border-left:4px solid #6d52b8;padding:6px 10px;margin-top:8px;white-space:pre-wrap;overflow-wrap:anywhere}
+.tin.nv{border-color:#ffd23e}
+.tin.noibo{border-color:#ff9aab;background:#3a0a1a66}
+.gia{font-size:22px;color:#ffd23e;font-weight:800}

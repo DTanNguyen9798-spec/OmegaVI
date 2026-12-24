@@ -20,13 +20,13 @@ C. Các trò còn lại: đối chiếu đặc tả và dựng hình mới, mỗ
 7. Cập nhật `HUONG-DAN.md` và `README.md` cho khớp code.
 
 ## Chờ bạn
-- Gộp nhánh làm việc vào `main`.
-- Đăng ký nhận nguyên ví khách (chip, điểm, chuỗi điểm danh): khai chuỗi cao là đủ điều kiện quà theo chuỗi. Có chặn không?
-- Giới hạn thử đăng nhập/đăng ký tính theo IP: sau reverse proxy mọi người chung một IP, cần cấu hình khi đưa lên mạng.
-- Sâm Lốc nằm ở nhánh `claude/samloc-chua-dat`, CHƯA gộp: mô phỏng cho thấy người đếm bài giỏi thu về khoảng 120% (máy luôn chặn nên lộ bài). Chọn: dạy máy đếm bài rồi đo lại (đề xuất), hạ hệ số x3,0 / x3,75 (người chơi thường chỉ còn khoảng 76%), hoặc bỏ trò.
-- Tiến Lên và Đếm Lá (đang có sẵn) bị ăn quá 100%, đo trên code thật 24/12: người chơi giỏi (chương trình tính) 136% và 116%; Đếm Lá chỉ cần "luôn chặn khi chặn được" đã 102%. Máy không đếm bài. Đề xuất: dạy máy rút thử bài rồi mô phỏng (thử nhanh còn khoảng 99-112%, chưa chắc dưới 100%), tạm không bật hũ cho hai trò. Chưa sửa gì.
+- Sâm Lốc vẫn ở nhánh `claude/samloc-chua-dat`, CHƯA gộp. Đã thử dạy máy mô phỏng cho Sâm: người đánh đơn giản còn khoảng 88-91%, nhưng người giỏi đo được 97,7% ±5,2 và 99,5% ±5,2 (mỗi số 4.000 ván), chưa chứng minh được dưới 100% nên dừng. Bản thử ở commit WIP nhánh `viec-may-sam` (chỉ có trên máy phiên cloud, chưa push). Chọn: hạ hệ số trả, dạy máy tiếp rồi đo mẫu lớn hơn, hoặc bỏ trò.
+- Tiến Lên và Đếm Lá: máy mới đã gộp, ăn lại giảm mạnh nhưng CHƯA chứng minh được dưới 100% với người chơi giỏi nhất (xem số đo ở mục "Đo máy bài"). Hũ của hai trò tạm khóa trong code (`CAM_HU` ở `g/tile.js`).
+- Ba trò Thị Trấn Bụi Đỏ, Mỏ Vàng, Xưởng Kẹo đang dùng con rồng làm nhân vật đứng cạnh khung (từ commit `edc4e11`), lệch `docs/thiet-ke-slot.md` (gấu mèo, chuột chũi, thợ ong). Hình cũ còn đó nhưng là kiểu mắt to, trái yêu cầu phong cách người lớn, nên CHƯA trả lại. Chọn: dựng nhân vật mới, trả hình cũ, hay giữ rồng.
+- "15 trò làm trước" còn thiếu: Đua Thú ảo (Vừa), Mậu Binh và Liêng (Khó, máy chơi cùng phải chứng minh được dưới 100% như Sâm Lốc), Sâm Lốc (đang chờ ở trên). Săn Thủy Quái thuộc phần bắn cá.
 
 ## Đã xong
+- 24/12: đăng ký chỉ tính tối đa 1 ngày chuỗi điểm danh khách tự khai; `PROXY=1` cho giới hạn theo IP khi đứng sau proxy cùng máy (chip, điểm khách khai vẫn nhận, chờ máy chủ giữ chip).
 - 23/12 tối: gộp `ban-giao/ca-ngay-2312-bo-cuc`; soi mọi trò ở 375x667, 740x360, 1280x720 (hàng chờ việc 1), sửa nút khuất, bảng Poker tràn, cửa sổ Poker/Thần Tài/Kho Ngọc lệch trái trên desktop. Không có lỗi console.
 
 - 23/12 tối: Tài Xỉu thêm nặn bát (bật bằng ô "Nặn bát"), lịch sử 17 ván, biển "Thắng lớn" khi lãi từ 20% số dư. Ô sảnh đã dùng xúc xắc mới (cảnh động).
@@ -40,19 +40,26 @@ C. Các trò còn lại: đối chiếu đặc tả và dựng hình mới, mỗ
 
 - 23/12 ca tối (cloud): thêm trò Vòng Quay Lộc (việc 5, tỉ lệ 95,83%); Baccarat lá thứ ba nằm ngang, điểm hiện theo nhịp lật, cửa thua tối đi; Mini Poker: quạt bài mừng lấy đúng bài của ván vừa chốt. Opus review không thấy lỗi chip.
 
-- 23/12 đêm: thêm trò Poker Đổi Bài (mục 12, `pokerdoi`); tỉ lệ trả khi giữ tối ưu 96,147%, vét cạn trong `test/pokerdoi.test.js`. Chưa có review Opus.
+- 23/12 đêm: thêm trò Poker Đổi Bài (mục 12, `pokerdoi`); tỉ lệ trả khi giữ tối ưu 96,147%, vét cạn trong `test/pokerdoi.test.js`. Opus đã review 24/12.
 
 - 23/12 ca tối (cloud): Diều Gặp Gió thêm bảng trạng thái, vạch mốc tự thu, dải kết quả rõ hơn, hết tràn ở điện thoại (chỉ hiển thị); Opus review, sửa lỗi bấm trễ lúc dây đứt thành đặt ván mới.
 
 - 23/12 đêm: thêm trò Leo Tháp (mục 13, `leothap`); tỉ lệ trả 96% ở mọi độ khó, mọi điểm dừng, test tính chính xác trong `test/leothap.test.js`; Opus review không thấy lỗi chip. Tiến Lên: bộ trên bàn to hơn, bảng kết ván (chỉ hiển thị).
 
-- 23/12 đêm: thêm trò Cào Thẻ (mục 14, `caothe`), tỉ lệ trả 96% tính chính xác trong `test/caothe.test.js`; `soi.js` tính lại được ván Cào Thẻ và Leo Tháp. Chưa có review Opus.
+- 23/12 đêm: thêm trò Cào Thẻ (mục 14, `caothe`), tỉ lệ trả 96% tính chính xác trong `test/caothe.test.js`; `soi.js` tính lại được ván Cào Thẻ và Leo Tháp. Opus đã review 24/12.
 
 - 24/12 rạng sáng (cloud): thêm Cào Thẻ (96%), nâng hình trò quay rơi nối tiếp, soi.js tính lại Cào Thẻ và Leo Tháp (Opus review); cập nhật README, HUONG-DAN.
 
 - 24/12 sáng (cloud): thêm Vườn Trái Ngọt (mục 3, Opus review không thấy lỗi chip); review Poker Đổi Bài (không lỗi chip), sửa bảng hệ số tô sáng nhầm sau khi đổi mức, soi.js tính lại được ván. Vườn Trái Ngọt chưa nghe thử âm thanh, chưa thử "Tự quay 10" và máy thật.
 
+- 24/12 (cloud): hàng chờ việc 2 và 3 (bắn cá). Đối chiếu thì năm vùng nước, bảng thắng lớn, nút và khung đã có từ trước; chụp lại cả năm ở 375x667, 740x360, 1280x720, không lỗi console. Làm nốt: số trên thanh chip và cẩm nang chuyển màu vàng viền tối (mục 18); chữ "Vị trí của bạn" hết chui dưới ô chọn sảnh ở màn ngang thấp. Chỉ đổi hiển thị. Chưa thử máy thật.
+
+- 24/12 (cloud): việc 4: bốn trò quay mới khớp bảng trọng số, bảng trả và tỉ lệ trả của `docs/thiet-ke-slot.md` (96,63 / 95,97 / 95,03 / 95,19%, `test/quay.test.js` đạt), không sửa mã; còn lệch nhân vật (xem "Chờ bạn"). Việc 5: thêm Lô Tô (`loto`), máy chủ DEV rút bi và giữ chip, tỉ lệ 96,39%. Opus đã review 24/12 (xem dòng dưới); chưa thử trên máy thật.
+
+- 24/12 (cloud): Opus review phần chip của Lô Tô, Cào Thẻ và Poker Đổi Bài: không thấy lỗi chip, không sửa mã trò. Đã xem: máy chủ DEV rút kết quả, gửi song song, gửi lại, hai tab, ván dở, thiếu chip, làm tròn, tỉ lệ trả. Thêm test cho các chỗ còn thiếu (`test/loto.test.js`, `test/choi.test.js`). Khi quản trị đổi mức trả từ 85 đến 99%, Lô Tô lệch nhiều nhất 0,08 điểm phần trăm do hệ số làm tròn hai số lẻ.
+
 ## Đã tự chọn
+- Thống kê phát, thu đọc từ sổ cái (DEV): ngày mở sổ cái và trước đó vẫn lấy sổ nguồn cũ; trần phát vẫn đọc sổ nguồn vì sổ cái ghi ở cuối giao dịch. Chưa có review Opus. Chi tiết và đề xuất dọn sổ: `docs/so-cai-thong-ke.md`.
 - Diều: bỏ qua Thu 350ms sau khi thả và bỏ qua Thả 500ms sau khi ván kết thúc (hai nút cùng chỗ).
 - Vòng Quay Lộc: 24 ô bằng nhau, x8 x3 x2 x1,5 x1 x0,5 x0 theo số ô 1, 1, 3, 2, 2, 2, 13; không nổ hũ.
 - Baccarat: ván Hòa không làm tối Con, Cái (hai cửa được hoàn chip).
@@ -69,3 +76,46 @@ C. Các trò còn lại: đối chiếu đặc tả và dựng hình mới, mỗ
 - Cào Thẻ: cào được khoảng 60% thì mở hết; thẻ còn che thì số dư chưa cộng thưởng và không mua thẻ mới; phần đã cào không lưu (mở lại thì che kín, kết quả giữ nguyên).
 - Vườn Trái Ngọt (`vuontrai`, mục 3 của `docs/tro-moi.md`): lưới 5×4, 10 dây, ăn từ 3 trái tính từ cột trái, ong vàng thay mọi trái (cột 2-4), nổ liên tiếp x1, x2, x4, x7, x10; tỉ lệ trả 95,13% (mô phỏng, không tính chính xác được); không lượt miễn phí; hình SVG phẳng tự vẽ. Chưa tra nhãn hiệu cho tên.
 - Poker Đổi Bài: soi.js tính lại ván theo bảng gốc. Ván bỏ dở quá 3 ngày qua lần quản trị đổi mức có thể bị ghi nhầm vào sổ nghi vấn (chỉ ghi, không trừ chip); chưa sửa.
+- Lô Tô: tờ 3 hàng 5 số, đổi tờ tùy ý; rút tối đa 60 bi trong 90; kinh trước bi 21 / 29 / 37 / 45 / 53 / 61 nhận x100 / 25 / 9 / 4 / 2 / 1; khoảng 33% ván có kinh. Bản dịch 16 ngôn ngữ là máy dịch, chưa soát.
+
+## Đo máy bài (24/12, máy đối thủ đếm bài và chơi thử)
+Máy rút thử cách chia các lá còn ẩn rồi chơi tới hết ván (240 ván cho mỗi nước). Chỉ dùng bài của nó và thông tin công khai; `test/demla.test.js` đổi bài người khác thì nước đi không đổi. Không đụng chia bài, không đụng kết quả. Số là phần người chơi thu lại, ± là khoảng tin cậy 95%.
+
+| Người chơi | Tiến Lên: máy cũ | Tiến Lên: máy mới | Đếm Lá: máy cũ | Đếm Lá: máy mới |
+|---|---|---|---|---|
+| Đánh như máy cũ | 93,7% ±1,6 | 90,1% ±7,1 | 98,6% ±0,5 | 97,3% ±2,1 |
+| Luôn chặn (bộ nhỏ nhất) | 85,0% ±1,6 | 82,3% ±6,9 | 102,4% ±0,5 | 96,9% ±2,0 |
+| Luôn chặn (bộ to nhất) | chưa đo | 56,1% ±5,9 | chưa đo | 90,6% ±1,8 |
+| Giữ bài | chưa đo | 82,7% ±6,9 | chưa đo | 79,7% ±2,2 |
+| Đếm bài (luật đơn giản) | 68,8% ±1,4 | 58,9% ±6,0 | 98,8% ±0,4 | 94,9% ±1,8 |
+| Mô phỏng (cùng cách máy mới) | 105,2% ±2,6 | chưa đo xong | 102,7% ±0,8 | 99,8% ±0,7 |
+| Mô phỏng, biết đúng cách máy cũ đánh | 117,8% ±12 | không áp dụng | 114,1% ±4,1 | không áp dụng |
+
+- Cỡ mẫu: máy cũ 40.000 ván (mô phỏng 16.000, biết đúng cách máy 800); máy mới các cách đơn giản 2.000 ván, mô phỏng Đếm Lá 20.000 ván; Tiến Lên mô phỏng với máy mới phải dừng giữa chừng nên chưa có số.
+- Chưa đo: người mô phỏng biết đúng cách máy MỚI đánh (quá chậm để chạy). Người như vậy có thể ăn cao hơn dòng "Mô phỏng", nên chưa kết luận là dưới 100%.
+- Thời gian máy nghĩ (Node trên máy chủ cloud, một nước): trung bình khoảng 15ms, 95% dưới 50-60ms, chậm nhất khoảng 230ms. Điện thoại ước chậm hơn 3-5 lần; chưa đo trên điện thoại thật.
+- Máy chơi hộ tài khoản máy (`maychoi.js`) dùng cùng mã nhưng chỉ thử 24 ván mỗi nước cho nhẹ. Nút Gợi ý vẫn dùng cách đánh đơn giản.
+- Bàn bài do máy chủ DEV giữ (`choi.js`) cũng dùng máy mới. Kịch bản DEV "Chặt heo" đặt `cap: 1` (máy đánh cách đơn giản) để máy còn đánh đúng bài đã sắp.
+
+## Máy 5 cấp (24/12, chỉ DEV)
+
+Trang quản trị DEV, mục "Cấp máy": chọn cấp cho từng trò và từng ghế máy, cho máy tự đấu, xem số ván đã học, đặt lại. Mã ở `dev/maycap*.js`, test `test/maycap.test.js`. Cấp gốc (Tiến Lên, Đếm Lá: 5; Phỏm: 3) và chưa học gì thì máy đánh y như bản chơi. Máy chỉ dùng bài của nó và thông tin công khai.
+
+Cách đánh: Tiến Lên và Đếm Lá: 1 đánh bừa, 2 ra lá nhỏ và chặn được là chặn, 3 máy đơn giản cũ, 4 đếm bài và chơi thử 60 ván mỗi nước, 5 chơi thử 240 ván. Phỏm: 1 ăn và thả bừa, 2 thả lá lẻ to nhất, 3 máy cũ, 4 và 5 rút thử các lá còn ẩn rồi chơi tới hết ván (4 ít, 5 nhiều).
+
+Người chơi thu lại khi cả ba ghế cùng cấp (người đánh giống máy đơn giản cũ), ± là khoảng tin cậy 95%, chưa tự học:
+
+| Cấp | Tiến Lên | Đếm Lá | Phỏm |
+|---|---|---|---|
+| 1 | 316% ±3 (8.000 ván) | 168% ±1 (8.000) | 280% ±5 (4.000) |
+| 2 | 123% ±4 (8.000) | 99,6% ±0,9 (8.000) | 109% ±5 (4.000) |
+| 3 | 96% ±4 (8.000) | 98,8% ±1,2 (8.000) | 95% ±5 (4.000) |
+| 4 | 98% ±6 (3.000) | 97,6% ±1,7 (3.000) | 102% ±6 (3.000) |
+| 5 | 90% ±7 | 97,3% ±2,1 | 92% ±12 (700) |
+
+Nói thẳng: cấp 1 và 2 khác rõ. Từ cấp 3 đến 5, với người đánh đơn giản, số đo gần nhau và phần lớn nằm trong sai số, nhất là Phỏm (chưa chứng minh được cấp 4, 5 mạnh hơn cấp 3). Ở Tiến Lên và Đếm Lá, cấp 5 hơn cấp 3 khi người chơi đếm bài hoặc luôn chặn (bảng "Đo máy bài"). Với người chơi rất giỏi thì chưa cấp nào được chứng minh giữ dưới 100%.
+
+Tự học đo thử (cấp 3, tự đấu 20.000 ván, rồi đo lại 20.000 ván): Đếm Lá 98,8% còn 94,4% ±0,6 (máy học ra là nên luôn chặn); Tiến Lên 96% còn 92% ±2; Phỏm 95% thành 98% ±2, tức không khá hơn. Tự học chỉ chỉnh ba tham số mỗi cấp, không làm máy giỏi lên nhiều. Ván với người thật chỉ tính ván máy chủ giữ (tài khoản đăng nhập), không tính ván khách trên trình duyệt, ván ép bài và kịch bản thử; chúng góp tỉ lệ người thật chặn để tự đấu bắt chước.
+
+Thời gian nghĩ trên máy phiên cloud (Node): cấp 1 đến 3 dưới 1 ms mỗi nước, Tiến Lên cấp 4 khoảng 10 ms, Phỏm cấp 4 khoảng 15 ms và cấp 5 khoảng 50 ms (trung bình). Chưa đo trên điện thoại.
+- Quản trị DEV: Hỗ trợ dùng trang hỗ trợ, xem đơn, khóa mua (không mở); Kế toán xem đơn và phát chip; Quản lý thêm duyệt, hoàn đơn, đổi mức phát; đổi gói chip chỉ Chủ (bảng ở `docs/phong-thu.md`). Cộng từ 10 triệu chip hay điểm một ngày cần người thứ hai (Chủ hoặc Quản lý) duyệt; LIVE không đổi.

@@ -1,0 +1,1 @@
+- Phiên chạy trên cloud: đọc `docs/cloud/LUAT.md` trước khi làm và kiểm cờ tạm dừng trước mỗi việc.
