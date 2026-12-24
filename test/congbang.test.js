@@ -31,8 +31,9 @@ function tinhLai(cbv) {
 test('LIVE khong co duong cam ket', async t => {
   const { app, goi } = await mo(t, create);
   assert.equal((await goi('GET', 'congbang/camket?tro=taixiu')).status, 404);
+  assert.equal((await goi('GET', 'congbang/live?ban=roulette')).status, 404);
   assert.ok(!Object.keys(app.routes).some(k => k.includes('congbang')));
-  assert.equal(app.q("SELECT COUNT(*) n FROM sqlite_master WHERE name IN ('cb_cam', 'choi_van')").get().n, 0);
+  assert.equal(app.q("SELECT COUNT(*) n FROM sqlite_master WHERE name IN ('cb_cam', 'choi_van', 'cb_live', 'cb_live_hat')").get().n, 0);
 });
 
 test('cam ket cong bo truoc, hat lo sau va tinh lai ra dung ket qua cua moi tro mot buoc', async t => {
@@ -158,4 +159,45 @@ test('trang Van cua toi: co o DEV, khong co o LIVE', async t => {
   const dev = await mo(t), live = await mo(t, create);
   const lay = (app, p) => fetch(`http://127.0.0.1:${app.server.address().port}${p}`).then(r => r.status);
   for (const p of ['/toi', '/dev/toi.js', '/dev/congbang-tinh.js', '/dev/toi.css', '/dev/toi-sanh.js']) { assert.equal(await lay(dev.app, p), 200, p); assert.equal(await lay(live.app, p), 404, p); }
+});
+
+test('Casino Live: cam ket truoc khi dat, mo hat sau van, hat khach cua ca ban, bien lai tung van', async t => {
+  const { app, goi, nguoi } = await mo(t, taoDev, { live: { nhip: { dat: 1500, khoa: 40, xem: 60, dien: .01, gom: 10 } } }), a = await nguoi('cbl_1'), b = await nguoi('cbl_2');
+  const port = app.server.address().port, tabs = [];
+  t.after(() => tabs.forEach(r => r.destroy()));
+  const ngoi = (ai, ban) => new Promise((ok, no) => { const r = http.get({ host: '127.0.0.1', port, path: '/api/live/nghe?ban=' + ban, agent: false, headers: { cookie: ai.ck } }, s => { s.on('data', () => ok()); s.on('error', () => {}); }); r.on('error', no); tabs.push(r); });
+  const doi = async (loc, buoc = 20) => { for (let i = 0; i < 400; i++) { const x = await loc(); if (x) return x; await new Promise(r => setTimeout(r, buoc)); } assert.fail('doi qua lau'); };
+  for (const ai of [a, b]) { const r = await ai.goi('POST', 'live/nap', { uid: ai.id, ver: ai.ver, so: 10000 }); assert.equal(r.status, 200, r.json.error); }
+  for (const [ban, cua] of [['baccarat', 'p'], ['roulette', 'red']]) {
+    await ngoi(a, ban);
+    const sanh = app.casino.ban[ban];
+    let truocDo;
+    for (let lan = 0; lan < 2; lan++) {
+      await doi(() => sanh.pha === 'dat' && sanh.van !== truocDo && sanh.den - Date.now() > 800);
+      const k = (await a.goi('GET', 'congbang/live?ban=' + ban)).json, van = k.van, ma = `live:${ban}:${van}`;
+      truocDo = van; assert.match(k.camKet, /^[0-9a-f]{64}$/);
+      const dat = (ai, them) => ai.goi('POST', 'live/dat', { uid: ai.id, ban, van, cua: { [cua]: 100 }, ma: crypto.randomUUID(), ...them });
+      assert.equal((await dat(a, { camKet: 'a'.repeat(64) })).status, 400);
+      assert.equal(app.q('SELECT chip FROM lv_vi WHERE pid = ?').get(a.id).chip >= 100 && app.q('SELECT COUNT(*) n FROM lv_cuoc WHERE van = ?').get(van).n, 0, 'sai cam ket thi khong tru chip');
+      for (const r of [await dat(a, { camKet: k.camKet, hatKhach: 'toi-' + lan }), await dat(b, { hatKhach: 'ban-' + lan })]) assert.equal(r.status, 200, r.json.error);
+      const cho = (await a.goi('GET', 'bienlai/mot?van=' + ma)).json;
+      assert.equal(cho.congBang.trangThai, 'dang_choi'); assert.equal(cho.congBang.camKet, k.camKet); assert.equal(cho.congBang.hat, undefined); assert.equal(cho.congBang.rut, undefined);
+      const x = await doi(async () => { const r = (await a.goi('GET', 'bienlai/mot?van=' + ma)).json; return r.congBang.hat && r; });
+      const v = x.congBang; assert.equal(x.live, true); assert.equal(x.khop, true); assert.equal(v.trangThai, 'kiem_duoc'); assert.equal(v.camKet, k.camKet); assert.equal(v.thay, true); tinhLai(v);
+      assert.deepEqual(v.hatKhach.split('.'), ['toi-' + lan, 'ban-' + lan]); assert.equal(v.hatCuaBan, 'toi-' + lan);
+      // Chay lai dung luat cua ban voi chinh chuoi so do: ra dung ket qua va tien tra
+      let i = 0;
+      const L = require('../live.js'), g = require('./load.js').load('g/ban.js', 'g/so.js'); // giay bai moi
+      const kq = ban === 'roulette' ? L.LUAT.roulette.rut(n => { assert.equal(v.rut[i][0], n); return v.rut[i++][1]; })
+        : JSON.parse(g.run(`var s = ${JSON.stringify(v.rut)}, i = 0; const l = bnShoe(6, n => s[i++][1]); let j = 0; JSON.stringify(bnBacPlay(() => l[j++]))`));
+      assert.deepEqual(x.kq, JSON.parse(JSON.stringify(kq))); assert.equal(x.tra, L.LUAT[ban].tra({ [cua]: 100 }, x.kq)); assert.equal(x.lai, x.tra - 100);
+      const y = (await b.goi('GET', 'bienlai/mot?van=' + ma)).json.congBang; assert.equal(y.hatCuaBan, 'ban-' + lan); assert.equal(y.thay, false); assert.equal(y.hat, v.hat);
+      assert.ok((await a.goi('GET', 'bienlai')).json.ds.some(d => d.van === ma && d.live && d.trangThai === 'kiem_duoc'));
+    }
+    tabs.splice(0).forEach(r => r.destroy());
+  }
+  assert.equal((await goi('GET', 'bienlai/mot?van=live:roulette:1', undefined, a.ck)).status, 404);
+  assert.equal((await goi('GET', 'congbang/live?ban=roulette')).status, 401);
+  assert.equal((await a.goi('GET', 'congbang/live?ban=khongco')).status, 404);
+  assert.deepEqual(app.casino.kiem(), []);
 });

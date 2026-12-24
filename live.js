@@ -18,6 +18,9 @@ const { bnShoe, bnLhWin, bnLhBack, bnBacPlay, bnBacBack, bnRouMul, BN_OUT, SB, s
 // Quan tri doi muc tra thi tinh bang chinh g/tile.js roi tra bang ve mac dinh ngay
 const traTheo = (id, tile, b, kq) => { const i = JSON.stringify(id); return Number(L(`TILE.ap(${JSON.stringify({ [id]: tile })}, ${i}); { const x = TILE.ban(${i}, ${JSON.stringify(b)}, ${JSON.stringify(kq)}); TILE.ap({}, ${i}); x; }`)); };
 const tong = o => Object.values(o).reduce((a, b) => a + b, 0);
+// Giay Baccarat, Rong Ho giu thu tu tu van truoc. Chi khi co cam ket (DEV) moi xep lai nhu moi, de ket qua chi phu thuoc so cua van
+const SHOE_MOI = L('BN_SHOE.slice()');
+const xepLaiShoe = () => L('BN_SHOE').splice(0, SHOE_MOI.length, ...SHOE_MOI);
 
 // cua: cac cua hop le; rut(r): r(n) la so deu trong [0, n); ma: ghi vao bang cau; tra: tong nhan lai (gom chip dat); dien: mili giay hoat canh
 const LUAT = {
@@ -40,7 +43,7 @@ const BANG = `
   CREATE TABLE IF NOT EXISTS lv_ngoai(ma TEXT PRIMARY KEY, pid INTEGER NOT NULL, dat INTEGER NOT NULL, tra INTEGER, huy INTEGER NOT NULL DEFAULT 0, luc INTEGER NOT NULL) WITHOUT ROWID;`;
 
 // nhip: { dat, khoa, xem } mili giay, dien la he so hoat canh; rnd: chi bai kiem thu moi doi. Mac dinh la crypto.randomInt
-function taoLive({ store, Err, playerOf, mine, putW, tat = () => false, tile = () => undefined, nhip = {}, rnd = n => crypto.randomInt(n), env = process.env, chan = () => {} }) { // chan(pid, them, van): chi ban DEV truyen vao
+function taoLive({ store, Err, playerOf, mine, putW, tat = () => false, tile = () => undefined, nhip = {}, rnd = n => crypto.randomInt(n), env = process.env, chan = () => {}, cb = null }) { // chan(pid, them, van), cb (cam ket bam, dev/congbang.js): chi ban DEV truyen vao
   const { db, q, tx } = store, N = { dat: 15000, khoa: 1200, xem: 4000, dien: 1, gom: 400, ...nhip };
   const loi = (st, m, them) => { throw new Err(st, m, them); };
   db.exec(BANG);
@@ -59,7 +62,7 @@ function taoLive({ store, Err, playerOf, mine, putW, tat = () => false, tile = (
       return l.length;
     });
   }
-  const don = () => { const m = Date.now() - GIU; q('DELETE FROM lv_cuoc WHERE van < ? AND tra IS NOT NULL').run(m); q('DELETE FROM lv_van WHERE van < ?').run(m); q('DELETE FROM lv_lenh WHERE luc < ?').run(Date.now() - 600000); };
+  const don = () => { const m = Date.now() - GIU; q('DELETE FROM lv_cuoc WHERE van < ? AND tra IS NOT NULL').run(m); q('DELETE FROM lv_van WHERE van < ?').run(m); q('DELETE FROM lv_lenh WHERE luc < ?').run(Date.now() - 600000); cb?.don(m); };
   const daHoan = hoan();
   if (daHoan) console.log(`Casino Live: đã hoàn chip cho ${daHoan} cược của ván bị ngắt.`);
   tx(don);
@@ -109,6 +112,7 @@ function taoLive({ store, Err, playerOf, mine, putW, tat = () => false, tile = (
     if (tam || !b.ngoi.size) { vaoPha(b, 'nghi', 0); phat(b, goi('nghi', { tam, roi })); if (b.ngoi.size) hen(b, 5000, moVan); return; }
     b.van = vanCuoi = Math.max(vanCuoi + 1, Date.now());
     b.tile = tile(b.id); // van nay tra theo muc luc mo van
+    cb?.mo(b.van, b.id); // cam ket truoc khi nhan cuoc dau tien
     vaoPha(b, 'dat', N.dat); hen(b, N.dat, khoa);
     phat(b, goi('van', { van: b.van, con: N.dat, lau: N.dat, n: b.ngoi.size, roi }), pid => goi('toi', toi(b, pid)));
   }
@@ -118,7 +122,9 @@ function taoLive({ store, Err, playerOf, mine, putW, tat = () => false, tile = (
   }
   // Da khoa cuoc roi moi rut. Rut, tra chip va ghi van nam trong mot giao dich
   function mo(b) {
-    const kq = b.luat.rut(rnd);
+    const st = cb?.lay(b.van, b.id);
+    if (st) xepLaiShoe();
+    const kq = b.luat.rut(st ? st.so : rnd);
     const ds = tx(() => {
       const l = q('SELECT pid, cua, dat FROM lv_cuoc WHERE van = ? AND ban = ? AND tra IS NULL').all(b.van, b.id);
       for (const c of l) {
@@ -131,6 +137,7 @@ function taoLive({ store, Err, playerOf, mine, putW, tat = () => false, tile = (
         q('INSERT INTO lv_van VALUES(?, ?, ?, ?, ?, ?)').run(b.van, b.id, JSON.stringify(kq), l.length, l.reduce((s, c) => s + c.dat, 0), l.reduce((s, c) => s + c.tra, 0));
         q('INSERT INTO plays VALUES(?, ?) ON CONFLICT(game) DO UPDATE SET n = n + excluded.n').run(b.id, l.length);
       }
+      st?.luu(l.length);
       return l;
     });
     b.kq = kq; b.cau = [...b.cau, b.luat.ma(kq)].slice(-72); b.dien = Math.round(b.luat.dien(kq) * N.dien);
@@ -191,6 +198,7 @@ function taoLive({ store, Err, playerOf, mine, putW, tat = () => false, tile = (
     const cu = b.cuoc.get(pid), them = tong(cua), moi = { ...cu?.cua }, dat = (cu?.dat ?? 0) + them;
     if (dat > TOI_DA) loi(400, 'Mỗi ván đặt tối đa 1.000.000.000 chip.');
     for (const [k, v] of l) moi[k] = (moi[k] ?? 0) + v;
+    cb?.gop(b.van, b.id, pid, c.body); // sai cam ket thi ca lenh huy
     chan(pid, them, dat);
     tru(pid, them);
     q('INSERT INTO lv_lenh VALUES(?, ?, ?)').run(pid, ma, Date.now());
@@ -201,7 +209,7 @@ function taoLive({ store, Err, playerOf, mine, putW, tat = () => false, tile = (
   function xoa(c) {
     dungNguoi(c);
     const b = layBan(c.body.ban), pid = c.player.id, r = b.cuoc.get(pid); moCuoc(b, c.body.van);
-    if (r) { hoanTra(pid, r.dat); q('DELETE FROM lv_cuoc WHERE van = ? AND ban = ? AND pid = ?').run(b.van, b.id, pid); b.cuoc.delete(pid); sauDo(b, pid); }
+    if (r) { cb?.bo(b.van, b.id, pid); hoanTra(pid, r.dat); q('DELETE FROM lv_cuoc WHERE van = ? AND ban = ? AND pid = ?').run(b.van, b.id, pid); b.cuoc.delete(pid); sauDo(b, pid); }
     return toi(b, pid);
   }
   const baoVi = pid => setImmediate(() => { if (!dung) for (const b of Object.values(ban)) gui1(b, pid); });
@@ -223,8 +231,12 @@ function taoLive({ store, Err, playerOf, mine, putW, tat = () => false, tile = (
     return { ban: Object.values(ban).map(b => ({ id: b.id, pha: tat(b.id) ? 'dong' : b.pha, n: b.ngoi.size, cau: b.pha === 'mo' ? b.cau.slice(0, -1).slice(-8) : b.cau.slice(-8) })), toi: p ? { chip: vi(p.id), treo: treo(p.id) } : null };
   };
 
+  // Cam ket cua van dang nhan cuoc: trinh duyet DEV hoi truoc khi dat
+  const hoiCamKet = c => { const b = layBan(c.query.get('ban')); return b.pha === 'nghi' ? {} : { van: b.van, camKet: cb.camKet(b.van, b.id) }; };
+
   return {
     routes: ({ pub, player }) => ({
+      ...(cb && { 'GET /api/congbang/live': player(0, hoiCamKet) }),
       'GET /api/live': pub(0, sanh), 'GET /api/live/nghe': player(0, nghe),
       'POST /api/live/dat': player(4096, dat), 'POST /api/live/xoa': player(1024, xoa), 'POST /api/live/nap': player(1024, nap), 'POST /api/live/rut': player(1024, rut),
     }),
