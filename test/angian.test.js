@@ -99,3 +99,12 @@ test('soi: trò đã đổi mức trả thì không báo nhầm theo hệ số g
   assert.deepEqual(ma(soi(cu, moi)), ['so_la']); assert.deepEqual(ma(soi(cu, moi, { chinh: new Set(['taixiu']) })), []);
   assert.deepEqual(ma(soi(cu, w({ chip: 5000, played: 1, log: [['taixiu', 84]] }), { chinh: new Set(['taixiu']) })), ['chip_thua']);
 });
+
+test('doi chieu chip le: nhieu cua lam tron rieng tung cua, khong noi them ngoai khoang do', () => {
+  const { khopTra } = require('../dev/angian.js'), hai = { tra: 57, phan: [28.5, 28.5] }; // hai cua 15 chip, ti le 1,9
+  for (const that of [56, 57, 58]) assert.equal(khopTra(hai, that), that, `${that}`);
+  for (const that of [55, 59, 57.5]) assert.equal(khopTra(hai, that), 57, `${that}`);
+  assert.equal(khopTra({ tra: 190, phan: [190, 0] }, 191), 190, 'so nguyen phai khop tuyet doi');
+  assert.equal(khopTra({ tra: 28.5 }, 29), 29); assert.equal(khopTra({ tra: 28.5 }, 30), 28.5);
+  assert.equal(khopTra({ tra: 19.000000001 }, 20), 19);
+});
