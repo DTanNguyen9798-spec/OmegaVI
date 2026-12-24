@@ -114,7 +114,7 @@ test('hai tab: cung thay cuoc cua nhau, dem mot nguoi; ban luu cu khong xoa hay 
   assert.equal((await a.put('save', cu)).status, 409, 'ban luu 1000 chip truoc khi chuyen khong ghi de duoc'); assert.equal(tongChip(), 1000);
   const t1 = await a.nghe('xocdia'), t2 = await a.nghe('xocdia'), { van } = await vanMoi(t2);
   await a.dat('xocdia', van, { chan: 100 }); assert.deepEqual((await t2.cho('toi', g => g.dat === 100, 0)).cua, { chan: 100 }); await a.dat('xocdia', van, { le: 50 });
-  assert.equal((await t1.cho('toi', g => g.dat === 150, 0)).chip, 250); assert.equal((await a.get('live')).ban.find(b => b.id === 'xocdia').n, 1);
+  assert.equal((await t1.cho('toi', g => g.dat === 150, 0)).chip, 250); { const b = (await a.get('live')).ban.find(b => b.id === 'xocdia'); assert.equal(b.n, 1); assert.ok(b.con >= 0, 'sảnh có giây còn lại của pha'); }
   // Choi don va luu binh thuong trong luc cuoc dang cho: khong dung toi chip o ban, khong bi 409
   const s = await a.put('save', { uid: a.uid, ver: a.ver, w: { ...a.w, chip: 555 } }); assert.equal(s.status, 200); a.ver = s.ver; a.w.chip = 555;
   const m = await t1.cho('mo', g => g.van === van, 0), con = 250 + (m.ra[0]?.[2] ?? 0); assert.equal(chipO(a.uid), con);

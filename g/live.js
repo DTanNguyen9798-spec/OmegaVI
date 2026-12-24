@@ -23,43 +23,95 @@
   }
 
   // ===== Khu Casino Live o sanh =====
-  let tin = null, hoiLuc = 0;
+  // loi: cau bao khi lan hoi gan nhat khong duoc; loc: vien loc dang chon, giu khi vao ban roi quay lai
+  let tin = null, hoiLuc = 0, lanHoi = 0, loi = '', loc = 'all';
+  const DATL = [10, 1e9]; // IT_NHAT moi cua va TOI_DA moi van trong live.js o goc; test/live-sanh.test.js canh hai so nay
+  const LOCL = { all: 'Tất cả', bai: 'Bài lá', xuc: 'Xúc xắc, xóc đĩa', banh: 'Bánh xe', yeu: '★ Yêu thích', gan: 'Chơi gần đây' };
+  const LOAIL = { longho: 'bai', baccarat: 'bai', roulette: 'banh', sicbo: 'xuc', xocdia: 'xuc' };
+  const RONGL = { yeu: 'Chưa có bàn nào. Bấm ★ trên ô bàn để thêm vào yêu thích.', gan: 'Bạn chưa vào bàn nào trên máy này.' };
+  // Ban yeu thich, ban vua vao: chi nho o may nay, rieng tung tai khoan. Kho bi chan hay day thi nho tam trong trang
+  const KHOL = 'omegavi_live'; let khoTam = null;
+  const docKho = () => { if (khoTam) return khoTam; try { const o = JSON.parse(localStorage.getItem(KHOL)); return o && typeof o === 'object' && !Array.isArray(o) ? o : {}; } catch { return {}; } };
+  const nho = k => { const l = docKho()[nguoi()?.id ?? 0]?.[k]; return Array.isArray(l) ? [...new Set(l)].filter(id => Object.hasOwn(BANL, id)) : []; };
+  const ghiNho = (k, l) => { const o = docKho(), i = nguoi()?.id ?? 0; o[i] = { yeu: nho('yeu'), gan: nho('gan'), [k]: l }; try { localStorage.setItem(KHOL, JSON.stringify(o)); khoTam = null; } catch { khoTam = o; } };
+
+  const tinBan = id => tin?.ban.find(x => x.id === id), dongCua = id => !!tin && (tinBan(id)?.pha ?? 'dong') === 'dong';
   const trangThai = id => {
     if (!COMAY) return 'Cần máy chủ';
-    const b = tin?.ban.find(x => x.id === id);
-    return !b ? 'Đang nối…' : b.pha === 'dong' ? 'Tạm đóng' : b.n ? `${b.n} người đang ngồi` : 'Bàn trống, mời vào';
+    const b = tinBan(id);
+    return loi ? 'Mất kết nối' : !tin ? 'Đang nối…' : dongCua(id) ? 'Tạm đóng' : b.n ? `${b.n} người đang ngồi` : 'Bàn trống, mời vào';
   };
+  // Giay con nhan cuoc: can may chu gui con (mili giay con lai cua pha) trong GET /api/live. Khong co thi de trong, khong doan
+  const gioSanh = id => {
+    const b = tinBan(id), con = loi || !b || dongCua(id) || !b.n ? NaN : b.den - performance.now();
+    return Number.isNaN(con) ? '' : b.pha === 'dat' && con > 0 ? Math.ceil(con / 1000) + 's' : b.pha === 'mo' && con <= 0 ? '' : 'Đang mở';
+  };
+  const lopO = id => loi || !COMAY ? 'xam' : dongCua(id) ? 'xam khoa' : '';
   // May chu gui toi da 8 van, da bo van dang dien. Xep nguoc de van moi nhat nam ben phai, o hep thi van cu bi che
-  const cauSanh = id => veCau(id, tin?.ban.find(x => x.id === id)?.cau ?? [], true);
-  const cong1 = ([id, b]) => `<button class="lvc" data-live="${id}"><img class="lvc-nen" src="${ANHL}longhoban/lop/phongdoc.webp" alt="" loading="lazy"><img class="lvc-ng" src="${ANHL}dealer/lop/nguoi.webp" alt="" loading="lazy"><img class="lvc-vat v-${id}" src="${ANHL}${b.vat}.webp" alt="" loading="lazy"><span class="lvc-cau" data-lvk="${id}" aria-hidden="true">${cauSanh(id)}</span><b>${b.ten}</b><small data-lvt="${id}">${trangThai(id)}</small></button>`;
+  const cauSanh = id => veCau(id, tinBan(id)?.cau ?? [], true);
+  const cong1 = id => { const b = BANL[id]; return `<div class="lvc-o ${lopO(id)}" data-lvo="${id}"><button class="lvc" data-live="${id}"><img class="lvc-nen" src="${ANHL}longhoban/lop/phongdoc.webp" alt="" loading="lazy"><img class="lvc-ng" src="${ANHL}dealer/lop/nguoi.webp" alt="" loading="lazy"><img class="lvc-vat v-${id}" src="${ANHL}${b.vat}.webp" alt="" loading="lazy"><span class="lvc-cau" data-lvk="${id}" aria-hidden="true">${cauSanh(id)}</span><span class="lvc-gio" data-lvg="${id}" aria-hidden="true">${gioSanh(id)}</span><b>${b.ten}</b><span class="lvc-muc">${gon(DATL[0])} - ${gon(DATL[1])} chip</span><small data-lvt="${id}">${trangThai(id)}</small></button><button class="lvc-sao" data-lvsao="${id}" aria-label="Yêu thích ${b.ten}" aria-pressed="${nho('yeu').includes(id)}">★</button></div>`; };
+  const dsBan = () => loc === 'yeu' || loc === 'gan' ? nho(loc) : Object.keys(BANL).filter(id => loc === 'all' || LOAIL[id] === loc);
+  const dayBan = () => dsBan().map(cong1).join('') || `<p class="lvc-rong">${RONGL[loc]}</p>`;
+  const vienLoc = () => Object.entries(LOCL).map(([k, t]) => `<button data-lvloc="${k}" aria-pressed="${k === loc}">${t}</button>`).join('');
+  const baoLoi = () => loi ? `<span>${loi}</span><button class="go" data-lvthu>Thử lại</button>` : '';
   const giu = () => tin?.toi?.chip && nguoi() ? `<div class="lv-giu"><span>Bạn còn <b>${fmt(tin.toi.chip)}</b> chip ở bàn Live</span><button class="go" id="lvVe">Mang về ví</button></div>` : '';
   const sanh0 = lobby;
   lobby = () => {
+    const cuon = ['.lvc-loc', '.lvc-day'].map(x => [x, document.querySelector(x)?.scrollLeft]);
     sanh0();
     if (tab !== 'game' || cat !== 'all' || onlyFav) return;
-    $('lobby').insertAdjacentHTML('afterbegin', `<section class="lvs"><h2 class="sec"><span>Casino Live</span></h2><p class="lv-chu">Bàn chung, mọi người cùng xem một kết quả. Người chia là hình minh họa.</p><div class="lvc-day">${Object.entries(BANL).map(cong1).join('')}</div>${COMAY ? '<p class="lv-nhac">Kết quả trước không ảnh hưởng ván sau</p>' : ''}<div id="lvGiu">${giu()}</div></section>`);
+    $('lobby').insertAdjacentHTML('afterbegin', `<section class="lvs"><h2 class="sec"><span>Casino Live</span></h2><p class="lv-chu">Bàn chung, mọi người cùng xem một kết quả. Người chia là hình minh họa.</p><div class="lvc-loc" role="group" aria-label="Lọc bàn">${vienLoc()}</div><div class="lvs-loi" id="lvLoi" role="status">${baoLoi()}</div><div class="lvc-day">${dayBan()}</div>${COMAY ? '<p class="lv-nhac">Kết quả trước không ảnh hưởng ván sau</p>' : ''}<div id="lvGiu">${giu()}</div></section>`);
+    for (const [x, v] of cuon) if (v) document.querySelector(x).scrollLeft = v;
     noiVe(); hoi();
   };
   const noiVe = () => { const b = $('lvVe'); if (b) b.onclick = async () => { b.disabled = true; const r = await taiKhoan.chuyen('live/rut', {}); hoiLuc = 0; if (r.ok) hoi(); else { b.disabled = false; $('lvGiu').firstChild.firstChild.textContent = r.error; } }; };
-  async function hoi() {
-    if (!COMAY || Date.now() - hoiLuc < 4000) return;
-    hoiLuc = Date.now();
-    const r = await goi('');
-    if (!r.ok) return;
-    tin = r;
-    document.querySelectorAll('[data-lvt]').forEach(e => { e.textContent = trangThai(e.dataset.lvt); });
+  const ghiChu = (e, t) => { if (e.textContent !== t) e.textContent = t; };
+  const veGioSanh = () => document.querySelectorAll('[data-lvg]').forEach(e => { const t = gioSanh(e.dataset.lvg); ghiChu(e, t); e.classList.toggle('gap', /^[1-5]s$/.test(t)); });
+  function veSanh() {
+    document.querySelectorAll('[data-lvo]').forEach(e => { e.className = 'lvc-o ' + lopO(e.dataset.lvo); });
+    document.querySelectorAll('[data-lvt]').forEach(e => ghiChu(e, trangThai(e.dataset.lvt)));
     document.querySelectorAll('[data-lvk]').forEach(e => { const m = cauSanh(e.dataset.lvk); if (e.dataset.cu !== m) { e.dataset.cu = m; e.innerHTML = m; } });
+    veGioSanh(); if ($('lvLoi')) $('lvLoi').innerHTML = baoLoi();
     if ($('lvGiu')) { $('lvGiu').innerHTML = giu(); noiVe(); }
   }
+  async function hoi(ep) {
+    if (!COMAY || (!ep && Date.now() - hoiLuc < 4000)) return;
+    hoiLuc = Date.now();
+    const lan = ++lanHoi, r = await goi('');
+    if (lan !== lanHoi) return; // da co lan hoi sau, cau tra loi nay cu
+    loi = r.ok ? '' : r.error || 'Không nối được máy chủ';
+    if (r.ok) { tin = r; for (const b of r.ban) b.den = performance.now() + b.con; }
+    veSanh();
+  }
   setInterval(() => { if (!document.hidden && !$('dlg').open && document.querySelector('.lvs')) hoi(); }, 12000);
-  document.addEventListener('click', e => {
-    const b = e.target.closest?.('[data-live]'); if (!b) return;
-    const id = b.dataset.live;
+  setInterval(() => { if (!document.hidden && !$('dlg').open) veGioSanh(); }, 500);
+  addEventListener('online', () => { if (!$('dlg').open && document.querySelector('.lvs')) hoi(true); });
+  function moBan(id) {
     leave(); $('dlg').style.removeProperty('--g');
-    if (COMAY && nguoi() && trangThai(id) !== 'Tạm đóng') { $('dlg').className = 'g-live'; vao(id); }
+    if (COMAY && nguoi() && !dongCua(id)) { ghiNho('gan', [id, ...nho('gan').filter(x => x !== id)]); $('dlg').className = 'g-live'; vao(id); }
     else $('body').innerHTML = `<h2>${BANL[id].ten} Live</h2>${!COMAY ? '<p class="msg">Cần máy chủ</p><p>Bàn Live do máy chủ OmegaVI chia bài và giữ chip. Trang xem thử này không có máy chủ nên chưa vào được.</p>'
-      : nguoi() ? '<p class="msg">Bàn này đang tạm đóng.</p>' : '<p class="msg">Cần đăng nhập để ngồi bàn Live</p><p>Chip ở bàn chung do máy chủ giữ, nên cần có tài khoản.</p><p><button class="go" data-open="menu">Đăng nhập</button></p>'}`;
+      : nguoi() ? `<p class="msg">Bàn này đang tạm đóng.</p><p><button class="go" data-lvthu="${id}">Thử lại</button></p>` : '<p class="msg">Cần đăng nhập để ngồi bàn Live</p><p>Chip ở bàn chung do máy chủ giữ, nên cần có tài khoản.</p><p><button class="go" data-open="menu">Đăng nhập</button></p>'}`;
     if (!$('dlg').open) $('dlg').showModal();
+  }
+  async function thuLai(b) {
+    b.disabled = true; await hoi(true);
+    if (!b.isConnected) return; // da dong cua so, hoac dong bao loi da ve lai
+    b.disabled = false; const id = b.dataset.lvthu;
+    if (id && !loi && !dongCua(id)) moBan(id); else if (id) b.closest('#body').querySelector('.msg').textContent = loi || 'Bàn này đang tạm đóng.';
+  }
+  const veDay = () => { document.querySelector('.lvc-day').innerHTML = dayBan(); veGioSanh(); };
+  document.addEventListener('click', e => {
+    const b = e.target.closest?.('[data-live],[data-lvsao],[data-lvloc],[data-lvthu]'); if (!b) return;
+    const { live, lvsao, lvloc, lvthu } = b.dataset;
+    if (live) moBan(live);
+    else if (lvthu !== undefined) thuLai(b);
+    else if (lvloc) {
+      loc = lvloc; document.querySelectorAll('[data-lvloc]').forEach(x => x.setAttribute('aria-pressed', x === b));
+      veDay(); document.querySelector('.lvc-day').scrollLeft = 0;
+    } else {
+      const l = nho('yeu'), bo = l.includes(lvsao); ghiNho('yeu', bo ? l.filter(x => x !== lvsao) : [...l, lvsao]); b.setAttribute('aria-pressed', !bo);
+      if (loc === 'yeu') { veDay(); document.querySelector('[data-lvloc=yeu]').focus({ preventScroll: true }); }
+    }
   });
 
   // ===== O cuoc tung ban =====

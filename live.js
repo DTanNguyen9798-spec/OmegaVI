@@ -237,7 +237,7 @@ function taoLive({ store, Err, playerOf, mine, putW, tat = () => false, tile = (
   }
   const sanh = c => {
     const p = playerOf(c);
-    return { ban: Object.values(ban).filter(b => b.id === b.goc).map(b => ({ id: b.id, pha: tat(b.id) ? 'dong' : b.pha, n: b.ngoi.size, cau: b.pha === 'mo' ? b.cau.slice(0, -1).slice(-8) : b.cau.slice(-8) })), toi: p ? { chip: vi(p.id), treo: treo(p.id) } : null };
+    return { ban: Object.values(ban).filter(b => b.id === b.goc).map(b => ({ id: b.id, pha: tat(b.id) ? 'dong' : b.pha, con: con(b), n: b.ngoi.size, cau: b.pha === 'mo' ? b.cau.slice(0, -1).slice(-8) : b.cau.slice(-8) })), toi: p ? { chip: vi(p.id), treo: treo(p.id) } : null };
   };
 
   // Cam ket cua van dang nhan cuoc: trinh duyet DEV hoi truoc khi dat
