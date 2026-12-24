@@ -97,3 +97,38 @@ test('nguoi choi khong tu lam ngung cuoc duoc: gui vi gia, dang ky kem chip, xoa
   assert.deepEqual(await taoCanSoi({ store: app, Err: Error, admin: x => x, casino: app.casino }).soi(), []);
   assert.equal((await b.tx()).status, 200);
 });
+
+test('dong so dut cu: Chu xac nhan thi mo lai duoc va nhip sau khong ngung nua; dong dut moi van ngung, ke ca khi da co hon 100 dong cu; vi khac tong so thi khong mo', async t => {
+  const { app, nguoi, quanTri } = await mo(t), a = await nguoi('cs_10'), b = await nguoi('cs_11'), qt = await quanTri(), { taoCanSoi } = require('../dev/cansoi.js');
+  const cs = taoCanSoi({ store: app, Err: Error, admin: x => x, casino: app.casino }), them = (p, so, sau) => app.q("INSERT INTO so_cai(at, pid, dv, so, lydo, ma, sau) VALUES(1, ?, 'chip', ?, 'cu', NULL, ?)").run(p.id, so, sau);
+  const c = JSON.parse(app.q('SELECT w FROM players WHERE id = ?').get(a.id).w).chip, le = () => { them(a, .5, c + .5); them(a, -.5, c); }, moLai = () => qt('POST', 'admin/dungcuoc/mo', { reason: 'Dòng lẻ từ bản cũ' }), cua = id => app.q('SELECT MAX(id) m FROM so_cai').get().m;
+  for (let i = 0; i < 60; i++) le();
+  assert.match((await cs.soi()).join(), /Sổ cái đứt/); assert.equal((await a.tx()).status, 403);
+  const r = await moLai(); assert.equal(r.status, 200, r.json.error);
+  assert.match(app.q("SELECT detail FROM audit WHERE action = 'Mở lại nhận cược'").get().detail, /Dòng lẻ từ bản cũ.*dòng sổ đứt/);
+  assert.deepEqual(await cs.soi(), []); assert.equal((await a.tx()).status, 200); assert.equal((await b.tx()).status, 200);
+  // Dong dut moi, cua nguoi xep sau 100 dong cu
+  const cb = JSON.parse(app.q('SELECT w FROM players WHERE id = ?').get(b.id).w).chip; them(b, .5, cb + .5); const moi = cua(); them(b, -.5, cb);
+  assert.match((await cs.soi()).join(), new RegExp(`Sổ cái đứt ở dòng ${moi} `)); assert.equal((await a.tx()).status, 403);
+  assert.equal((await moLai()).status, 200);
+  // Tong so khac vi: xac nhan cung khong mo
+  them(b, 777, cb + 777); assert.match((await cs.soi()).join(), /sổ cái ghi/); const d = await moLai(); assert.equal(d.status, 409); assert.match(d.json.error, /vẫn còn lệch/); assert.equal((await a.tx()).status, 403);
+});
+
+test('vi sat tran: qua, cong so du, diem danh bi tu choi ro rang, khong mat qua, khong sinh khong_ro, khong ngung cuoc cua nguoi khac', async t => {
+  const { app, nguoi, quanTri } = await mo(t), a = await nguoi('cs_12'), b = await nguoi('cs_13'), qt = await quanTri(), MAX = Number.MAX_SAFE_INTEGER;
+  const vi = () => JSON.parse(app.q('SELECT w FROM players WHERE id = ?').get(a.id).w), ver = () => app.q('SELECT ver FROM players WHERE id = ?').get(a.id).ver, goi = (p, x = {}) => a.goi('POST', p, { uid: a.id, ver: ver(), ...x });
+  const dat = (loai, so) => app.tx(() => { const k = { chip: 'chip', diem: 'free' }[loai], w = vi(); app.lyDo(a.id, loai, so - w[k], 'dev'); app.q('UPDATE players SET w = json_set(w, ?, ?), ver = ver + 1 WHERE id = ?').run('$.' + k, so, a.id); });
+  const kr = () => app.q("SELECT COUNT(*) n FROM so_cai WHERE lydo = 'khong_ro'").get().n;
+  dat('chip', MAX - 10); assert.equal(kr(), 0);
+  let r = await goi('claim', { id: 'chao' }); assert.equal(r.status, 400); assert.match(r.json.error, /quá lớn/);
+  assert.equal(app.q('SELECT COUNT(*) n FROM claims WHERE pid = ?').get(a.id).n, 0); assert.equal(vi().claims.chao, undefined); assert.equal(app.q('SELECT COUNT(*) n FROM sk_nhan WHERE pid = ?').get(a.id).n, 0);
+  r = await qt('POST', 'admin/player/adjust', { id: a.id, field: 'chip', amount: 11, reason: 'thử trần' }); assert.equal(r.status, 400); assert.match(r.json.error, /quá lớn/);
+  assert.equal((await qt('POST', 'admin/player/adjust', { id: a.id, field: 'chip', amount: 10, reason: 'vừa đủ' })).status, 200); assert.equal(vi().chip, MAX);
+  assert.equal((await qt('POST', 'admin/player/adjust', { id: a.id, field: 'chip', amount: -1000, reason: 'trừ bớt' })).status, 200);
+  assert.equal((await goi('claim', { id: 'chao' })).status, 200, 'ví có chỗ thì nhận được'); assert.equal(vi().chip, MAX - 500);
+  // Diem: tong diem thuong, da mua va bi khoa cung nam trong mot dong so
+  dat('diem', MAX - 10); r = await goi('checkin'); assert.equal(r.status, 400); assert.match(r.json.error, /quá lớn/); assert.equal(vi().day, '');
+  assert.equal((await qt('POST', 'admin/player/adjust', { id: a.id, field: 'point', amount: 11, reason: 'thử trần' })).status, 400);
+  assert.equal(kr(), 0); assert.equal((await b.tx()).status, 200);
+});

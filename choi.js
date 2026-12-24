@@ -379,13 +379,16 @@ function taoChoi({ store, skTien, Err, player, mine, putW, countPlays, publicCfg
     if (viec === 'mo' && (('tile' in cuoc && cuoc.tile !== (tile ?? null)) || khacHu(cuoc, muc))) loi(400, 'Tỉ lệ trả vừa đổi. Đóng trò rồi mở lại để xem mức mới.');
     if (w.chip < them) loi(400, 'Không đủ chip.', { thieu: true });
     const khongMo = viec === 'mo' && luat.mo.loi?.(cuoc, w.chip); if (khongMo) loi(400, khongMo);
-    if (them > 0) chan(p.id, them, (g ? tongDat(luat, g) : 0) + them);
-    // Gioi han phai con cho cho buoc sau. Chi xet roi tra lai: so da cuoc trong ngay chi ghi phan that su dat
+    // Gioi han phai con cho cho buoc sau. Chi xet roi tra lai: so da cuoc trong ngay chi ghi phan that su dat. Xet truoc khi ghi muc dat that de cau bao ghi dung so da cuoc
     const itNhat = viec === 'mo' ? luat.mo.itNhat?.(cuoc) ?? 0 : 0;
     if (itNhat > them) {
       db.exec('SAVEPOINT xet');
-      try { chan(p.id, itNhat - them, itNhat); } catch (e) { e.message += ' Trò này cần 2 lần mức mới chơi tiếp được.'; throw e; } finally { db.exec('ROLLBACK TO xet; RELEASE xet'); }
+      try {
+        chan(p.id, them, them); db.exec('ROLLBACK TO xet'); // rieng muc dat da vuot thi bao nhu moi tro
+        try { chan(p.id, itNhat, itNhat); } catch (e) { e.message += ' Trò này cần 2 lần mức mới chơi tiếp được.'; throw e; }
+      } finally { db.exec('ROLLBACK TO xet; RELEASE xet'); }
     }
+    if (them > 0) chan(p.id, them, (g ? tongDat(luat, g) : 0) + them);
     let s;
     if (viec === 'mo') { const x = sap(tro, p.id, cuoc, truoc1); s = x && { id: x.id, kb: x.kb, q: [...x.q], bai: x.bai, truoc: x.truoc, cap: x.cap }; } else s = g.sap;
     // Quan tri DEV chon la sap ra: tu buoc nay van la van ep, cac buoc truoc cua van cung bo khoi so cuoc

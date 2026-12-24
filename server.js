@@ -315,7 +315,8 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
     const n = Math.min(Math.max(0, w.played - was), w.log.length);
     for (const [g] of w.log.slice(0, n)) if (GAMES.some(x => x.id === g)) q('INSERT INTO plays VALUES(?, 1) ON CONFLICT(game) DO UPDATE SET n = n + 1').run(g);
   }
-  function give(w, reward, amount) { const k = { chip: 'chip', point: 'free', spin: 'spins' }[reward]; w[k] = Math.min(MAX, w[k] + amount); }
+  // Qua tran thi tu choi ca lenh (giao dich huy, qua van con de nhan sau): cat bot thi mat qua ma so cai van ghi du. Diem: tong ba loai nam chung mot dong so
+  function give(w, reward, amount) { const k = { chip: 'chip', point: 'free', spin: 'spins' }[reward]; if (!nat((reward === 'point' ? w.free + w.paid + w.locked : w[k]) + amount)) bad('Ví đã quá lớn.'); w[k] += amount; }
   // Phat thuong: chay trong mot giao dich, moi (nguoi, qua, ngay hay muc) chi co mot dong trong claims nen gui song song khong nhan hai lan
   function claim(c, promo, moc) {
     const p = c.player, ds = skMoc(promo), m = ds.length > 1 || promo.moc?.length ? ds.find(x => x.ma === moc) : ds[0]; if (!m) bad();
@@ -412,12 +413,12 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
       const k = cfg(), p = cleanPromo(c.body.promo, k.promos); if (p.hinh && !q('SELECT 1 FROM qc_hinh WHERE ma = ?').get(p.hinh)) bad('Hình chưa được tải lên.');
       const old = k.promos.find(x => x.id === p.id);
       if (dev && old && c.body.promo.cu != null && c.body.promo.cu !== PT.dauSk(old)) throw new Err(409, 'Sự kiện này vừa được người khác sửa. Tải lại trang rồi làm lại.');
-      const them = dev ? PT.phatThem(p, old, q('SELECT COUNT(*) n FROM claims WHERE promo = ?').get(p.id).n, Math.max(100, qt.phat.giaiToiDa?.() ?? 0)) : null; if (Number.isNaN(them)) bad('Nhập Tổng số suất (từ 1 trở lên) để máy chủ tính được sự kiện phát tối đa bao nhiêu.');
+      const con = cu => PT.phatThem(p, cu, q('SELECT COUNT(*) n FROM claims WHERE promo = ?').get(p.id).n, qt.phat.quayToiDa?.() ?? 100, qt.phat.apCao), them = dev ? con(old) : null; if (Number.isNaN(them)) bad('Nhập Tổng số suất (từ 1 trở lên) để máy chủ tính được sự kiện phát tối đa bao nhiêu.');
       k.promos = old ? k.promos.map(x => x.id === p.id ? p : x) : [p, ...k.promos];
       setCfg(k);
       const diff = old && Object.keys(p).filter(i => p[i] !== old[i]).map(i => `${i}: ${JSON.stringify(old[i])} → ${JSON.stringify(p[i])}`).join('; ');
       audit(c.admin.name, old ? 'Sửa khuyến mãi' : 'Tạo khuyến mãi', `${p.title}: ${old ? diff || 'không đổi gì' : JSON.stringify(p)}`);
-      return dev ? { ...voiDau(k), them } : k; // them: phongthu.js dem vao han muc va muc can nguoi thu hai duyet
+      return dev ? { ...voiDau(k), them, tong: p.suat ? con(null) : undefined } : k; // them, tong: phongthu.js dem vao han muc va muc can nguoi thu hai duyet
     }),
     'POST /api/admin/promo/order': admin(c => {
       const k = cfg(), i = k.promos.findIndex(x => x.id === c.body.id); if (i < 0 || ![1, -1].includes(c.body.huong)) bad();

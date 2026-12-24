@@ -1006,6 +1006,11 @@ test('lieng: muc qua 2.500.000, con duoi 2 lan muc, gioi han nguoi choi duoi 2 l
   const gh = (p, muc) => app.q('INSERT OR REPLACE INTO gh VALUES(?, ?, ?, 0)').run(p.id, JSON.stringify(muc), '{}'), ngay = p => app.q('SELECT TOTAL(dat) n FROM gh_ngay WHERE pid = ?').get(p.id).n;
   for (const [i, k] of ['moiVan', 'moiNgay'].entries()) {
     const p = await nguoi('lan_97' + i, 1000); gh(p, { [k]: 199 }); r = await mo1(p, 100); assert.equal(r.status, 403, JSON.stringify(r.json)); assert.match(r.json.error, /Vượt giới hạn.*2 lần mức/); assert.equal(p.w().chip, 1000); assert.equal(ngay(p), 0);
+    if (k === 'moiNgay') { // cau bao ghi dung so da cuoc truoc van nay, khong gop ca muc dang xin
+      const p2 = await nguoi('lan_98', 1000); assert.equal((await p2.dat({ tro: 'taixiu', cuoc: { cua: 'tai', muc: 100 } })).status, 200); p2.ver = app.q('SELECT ver FROM players WHERE id = ?').get(p2.id).ver;
+      gh(p2, { moiNgay: 250 }); r = await mo1(p2, 100); assert.equal(r.status, 403); assert.match(r.json.error, /hôm nay đã cược 100\. Trò này cần 2 lần mức/); assert.equal(ngay(p2), 100);
+      gh(p2, { moiNgay: 150 }); r = await mo1(p2, 100); assert.match(r.json.error, /hôm nay đã cược 100\.$/);
+    }
     gh(p, { [k]: 200 }); r = await mo1(p, 100); assert.equal(r.status, 200, JSON.stringify(r.json)); assert.equal(ngay(p), 100);
     r = await p.dat({ tro: 'lieng', cuoc: tiep(r.json.kq.live, 'theo', { muc: 100 }) }); assert.equal(r.status, 200, JSON.stringify(r.json)); assert.equal(ngay(p), 200);
   }

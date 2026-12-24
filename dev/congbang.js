@@ -47,11 +47,11 @@ function taoCongBangLive({ store: { db, q }, Err }) {
   return {
     camKet, bo,
     mo(van, ban) { q('INSERT INTO cb_live(van, ban, hat) VALUES(?, ?, ?)').run(van, ban, crypto.randomBytes(32).toString('hex')); },
-    // Goi trong giao dich cua lenh dat
+    // Goi trong giao dich cua lenh dat. thay: MOI lenh dat cua van deu kem dung cam ket; mot lenh thieu la ca van chua thay
     gop(van, ban, pid, cuoc) {
       const ck = camKet(van, ban), k = cuoc.hatKhach;
       if (cuoc.camKet !== undefined && cuoc.camKet !== ck) throw new Err(400, 'Cam kết vừa đổi. Đặt lại.');
-      q(`INSERT INTO cb_live_hat VALUES(?, ?, ?, ?, ?) ON CONFLICT DO UPDATE SET thay = MAX(thay, excluded.thay), hat = CASE WHEN excluded.hat = '' THEN hat ELSE excluded.hat END`)
+      q(`INSERT INTO cb_live_hat VALUES(?, ?, ?, ?, ?) ON CONFLICT DO UPDATE SET thay = MIN(thay, excluded.thay), hat = CASE WHEN excluded.hat = '' THEN hat ELSE excluded.hat END`)
         .run(van, ban, pid, typeof k === 'string' && /^[\w-]{1,64}$/.test(k) ? k : '', cuoc.camKet === ck ? 1 : 0);
     },
     // Khoa cuoc xong: so cua van lay tu day. luu(n) chay trong giao dich chot van; van khong ai dat thi bo

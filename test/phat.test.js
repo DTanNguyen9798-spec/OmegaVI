@@ -16,7 +16,9 @@ async function may(t, tao) {
     return { id, goi, vi: () => JSON.parse(app.q('SELECT w FROM players WHERE id = ?').get(id).w) };
   };
   const dat = (khoa, muc, them = {}) => a('POST', 'api/admin/phat', { khoa, muc: { bat: true, muc: null, capNguoi: null, capMay: null, ...muc }, reason: 'thử mức', ...them });
-  return { app, a, khach, nguoi, dat };
+  // Nang muc cua nguon khong co tran: phai co nguoi thu hai duyet
+  const datDuyet = async (...x) => { const r = await dat(...x); assert.equal(r.status, 409, r.chu); const b = khach(); await setAdmin(app, 'nguoi_hai', 'mat-khau-thu-1'); await b('POST', 'api/admin/login', { name: 'nguoi_hai', pass: 'mat-khau-thu-1' }); return b('POST', 'api/admin/pt/duyet', { id: r.j.choDuyet, ok: true }); };
+  return { app, a, khach, nguoi, dat, datDuyet };
 }
 const taoTest = o => create(o), taoD = o => taoDev(o);
 const hom = () => new Date().toLocaleDateString('sv');
@@ -55,9 +57,9 @@ test('sự kiện: mức riêng, trần mỗi người mỗi ngày, trần máy 
 });
 
 test('đổi mức: cần lý do, có nhật ký từ mấy lên mấy, hẹn giờ và hủy hẹn, chặn dữ liệu sai', async t => {
-  const m = await may(t, taoD), { app, a, dat } = m;
+  const m = await may(t, taoD), { app, a, dat, datDuyet } = m;
   const mai = Date.now() + 864e5, muc7 = n => Array(7).fill(n);
-  assert.equal((await dat('hd:diemdanh', { muc: muc7(5000) }, { tu: mai })).status, 200);
+  assert.equal((await datDuyet('hd:diemdanh', { muc: muc7(5000) }, { tu: mai })).status, 200);
   assert.equal((await a('GET', 'api/state')).j.cfg.phat.diemdanh.muc[0], 1000, 'chưa tới giờ thì giữ mức cũ');
   const cho = (await a('GET', 'api/admin/phat')).j.lichSu[0];
   assert.equal((await a('POST', 'api/admin/phat/huy', { id: cho.id })).status, 200); assert.equal((await a('POST', 'api/admin/phat/huy', { id: cho.id })).status, 400);
@@ -69,14 +71,14 @@ test('đổi mức: cần lý do, có nhật ký từ mấy lên mấy, hẹn gi
 });
 
 test('vòng quay ở máy chủ: ô theo mức đặt, trần máy chủ khi song song, tắt thì không quay', async t => {
-  const m = await may(t, taoD), { app, dat } = m, muc = [500, 500, 500, 500, 500, 500];
+  const m = await may(t, taoD), { app, dat, datDuyet } = m, muc = [500, 500, 500, 500, 500, 500];
   assert.equal((await dat('hd:vongquay', { muc, capMay: 10000 })).status, 200);
   const l = Array.from({ length: 8 }, m.nguoi), kq = await Promise.all(l.map(p => p.goi('POST', 'quay')));
   assert.equal(kq.filter(r => r.status === 200).length, 2, JSON.stringify(kq[0].j)); assert.ok(kq.filter(r => r.status !== 200).every(r => /hết mức/.test(r.j.error)));
   assert.equal(app.q("SELECT TOTAL(vao) n FROM nguon_ngay WHERE nguon = 'vongquay'").get().n, 1000);
   assert.ok(l.filter(p => !p.vi().free).every(p => !p.vi().spun), 'bị từ chối thì không mất lượt');
   // Tran kiem theo o cao nhat: con it hon o cao nhat thi khong quay
-  await dat('hd:vongquay', { muc: [10, 10, 10, 10, 10, 500], capNguoi: 4999 }); assert.match((await m.nguoi().goi('POST', 'quay')).j.error, /đủ mức/);
+  assert.equal((await datDuyet('hd:vongquay', { muc: [10, 10, 10, 10, 10, 500], capNguoi: 4999 })).status, 200); assert.match((await m.nguoi().goi('POST', 'quay')).j.error, /đủ mức/);
   await dat('hd:vongquay', { bat: false, muc }); assert.match((await m.nguoi().goi('POST', 'quay')).j.error, /tạm dừng/);
 });
 

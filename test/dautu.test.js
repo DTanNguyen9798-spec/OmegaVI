@@ -77,3 +77,16 @@ test('đường quản trị đầu tư cần đăng nhập quản trị; không
     for (const c of [m.khach(), p]) assert.equal((await (g === 'GET' ? c.get(d.slice(5)) : c.post(d.slice(5)))).status, 401, k);
   }
 });
+
+test('tự khóa cược: không mua gói mới, gói đang có vẫn chạy và nhận được; ví sát trần thì chưa trả, không mất kỳ nào', async t => {
+  const m = await mo(t), p = await m.nguoi('nha_dau_tu', 10000), k = khoa();
+  assert.equal((await p.mua('mam', k)).status, 200);
+  assert.equal((await p.post('gioihan/khoa', { uid: p.id, ngay: 1, dongY: true })).status, 200);
+  const r = await p.mua('mam'); assert.equal(r.status, 403, r.chu); assert.match(r.j.error, /tự khóa/); assert.equal(p.chip(), 9000);
+  assert.equal((await p.mua('mam', k)).j.trung, true, 'gửi lại lệnh đã mua trước lúc khóa vẫn nhận câu trả lời cũ');
+  m.troi(NGAY + 1000); assert.equal((await p.get('dt')).j.hd.length, 1); assert.equal((await p.nhan()).j.so, 340); assert.equal(p.chip(), 9340);
+  const dat = so => m.app.tx(() => { m.app.lyDo(p.id, 'chip', so - p.chip(), 'dev'); m.app.q("UPDATE players SET w = json_set(w, '$.chip', ?), ver = ver + 1 WHERE id = ?").run(so, p.id); });
+  m.troi(NGAY); dat(Number.MAX_SAFE_INTEGER - 5); const day = await p.nhan(); assert.equal(day.status, 400, day.chu); assert.match(day.j.error, /quá lớn/); assert.equal(p.chip(), Number.MAX_SAFE_INTEGER - 5);
+  dat(100); assert.equal((await p.nhan()).j.so, 340); assert.equal(p.chip(), 440);
+  dat(5000); m.app.q('UPDATE gh SET khoa = 1').run(); assert.equal((await p.mua('mam')).status, 200, 'hết hạn khóa thì mua lại được');
+});

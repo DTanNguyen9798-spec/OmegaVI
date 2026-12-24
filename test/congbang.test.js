@@ -267,3 +267,29 @@ test('ban VIP: khong lay duoc cam ket thi bao, van dat duoc, khong nhan la da th
   const n = Object.keys(p.nho()); assert.equal(n.length, 300); assert.equal(n[0], 'cu-1'); assert.equal(n.at(-1), 'live:longho-vip:2');
   p.kho.set('ov_camket', '{hong'); p.nut.d.onclick(); await p.cho(); assert.equal(dat.length, 4); assert.equal(p.kho.get('ov_camket'), '{hong');
 });
+
+test('Casino Live: chi ghi da nhan cam ket khi MOI lenh dat cua van deu kem dung cam ket; rut het cuoc dat lai thi tinh lai', async t => {
+  const { app } = await mo(t), { taoCongBangLive } = require('../dev/congbang.js'), cb = taoCongBangLive({ store: app, Err: Error });
+  for (const [van, ds, thay] of [[1, [1, 1], true], [2, [0, 1], false], [3, [1, 0], false], [4, [0], false], [5, [1, 0, 1], false]]) {
+    cb.mo(van, 'thu'); const ck = cb.camKet(van, 'thu');
+    for (const co of ds) cb.gop(van, 'thu', 1, co ? { camKet: ck, hatKhach: 'h' } : {});
+    assert.equal(cb.bienLai(van, 'thu', 1).thay, thay, JSON.stringify(ds));
+  }
+  cb.bo(5, 'thu', 1); cb.gop(5, 'thu', 1, { camKet: cb.camKet(5, 'thu') }); assert.equal(cb.bienLai(5, 'thu', 1).thay, true);
+});
+
+test('ban VIP: mat hang giua chung hay mo trang khi da mat hang thi noi ro va cho mang chip ve vi; con hang thi noi lai', async () => {
+  let ban = true, chip = 700, treo = 100, rut = 0;
+  const p = trangVip(async (d, b) => {
+    if (d === 'nr/vip') return { status: 200, json: { vip: { ban } } }; if (d === 'live') return { status: 200, json: { ban: [], toi: { chip, treo } } };
+    if (d === 'state') return { status: 200, json: { user: { id: 1 }, ver: 3 } }; if (d === 'live/rut') { rut++; const n = chip; chip = 0; return { status: 200, json: { ver: 4, chip: n, live: 0 } }; } return { status: 200, json: {} };
+  });
+  await p.cho(); p.sk('chup', CHUP); p.sk('toi', { uid: 1, chip: 700, cua: {}, dat: 0 }); await p.cho();
+  p.sk('het', {}); await p.cho(); assert.doesNotMatch(p.$('trang').innerHTML, /không còn/, 'còn hạng: chỉ nối lại');
+  ban = false; p.sk('het', {}); await p.cho();
+  assert.match(p.$('trang').innerHTML, /không còn vào được bàn riêng.*Mang hết về ví/s); assert.equal(p.$('chipCon').textContent, '700'); assert.match(p.$('choKq').textContent, /đang chờ kết quả/);
+  treo = 0; chip = 895; await p.cho(100); assert.equal(p.$('chipCon').textContent, '895', 'ván xong thì tự cập nhật'); assert.equal(p.$('choKq').textContent, '');
+  await p.$('veVi').onclick(); await p.cho(); assert.equal(rut, 1); assert.equal(p.$('chipCon').textContent, '0'); assert.equal(p.bao.at(-1), 'Đã mang chip về ví.');
+  const q = trangVip(async d => ({ status: 200, json: d === 'nr/vip' ? { vip: { ban: false } } : { ban: [], toi: { chip: 50, treo: 0 } } })); await q.cho(-1).catch(() => {});
+  assert.match(q.$('trang').innerHTML, /Bàn riêng mở từ hạng Vàng/); assert.equal(q.$('chipCon').textContent, '50');
+});

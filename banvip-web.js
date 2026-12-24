@@ -60,7 +60,20 @@ function noi() {
   nghe('van', g => { pha('dat', g); S.kq = null; layCamKet(S.van); });
   nghe('khoa', g => pha('khoa', g)); nghe('mo', g => { pha('mo', g); S.kq = g.kq; S.cau = g.cau; });
   nghe('nghi', g => pha('nghi', g)); nghe('ngat', () => bao('Ván này bị ngắt, chip đặt đã được hoàn.'));
-  nghe('het', () => { es.close(); pha('noi', {}); });
+  es.addEventListener('het', () => { es.close(); S.pha = 'noi'; ve(); api('nr/vip').then(r => r.vip?.ban ? setTimeout(noi, 3000) : hetHang(true)).catch(loiTrang); }); // may chu dong ban: mat hang, hay phien da het
   es.onerror = () => { S.pha = 'noi'; if ($('ban')) ve(); };
 }
-api('nr/vip').then(r => { if (!r.vip?.ban) { $('trang').innerHTML = '<p class="card">Bàn riêng mở từ hạng Vàng. Bàn Rồng Hổ chung có cùng luật và tỉ lệ trả.</p>'; return; } ve(); noi(); setInterval(() => { if ($('gio')) $('gio').textContent = S.den > Date.now() ? Math.ceil((S.den - Date.now()) / 1000) + 's' : ''; }, 250); }).catch(loiTrang);
+// Khong vao duoc ban rieng: noi ro, va van cho mang chip con o ban ve vi (chip o ban chung mot so voi moi ban Casino Live). mat: vua mat hang luc dang ngoi
+async function hetHang(mat) {
+  $('trang').innerHTML = `<div class="card">${mat ? '<p>Hạng của bạn đã đổi nên bạn không còn vào được bàn riêng.</p>' : ''}<p>Bàn riêng mở từ hạng Vàng. Bàn Rồng Hổ chung có cùng luật và tỉ lệ trả.</p></div>
+    <div class="card" id="conChip" hidden><p><span>Chip ở bàn</span>: <b id="chipCon" data-goc></b></p><p>Chip này vẫn là của bạn. Bấm nút dưới đây để lấy về, hoặc dùng ở các bàn Casino Live chung.</p><p id="choKq" role="status"></p><button id="veVi">Mang hết về ví</button></div>`;
+  $('veVi').onclick = async () => { try { const s = await api('state'); await api('live/rut', { uid: s.user.id, ver: s.ver }); bao('Đã mang chip về ví.'); await xem(); } catch (e) { bao(e.message, true); } };
+  const xem = async () => {
+    const t = (await api('live')).toi ?? { chip: 0, treo: 0 };
+    $('conChip').hidden = !t.chip && !t.treo; $('chipCon').textContent = fmt(t.chip); $('veVi').disabled = !t.chip;
+    $('choKq').textContent = t.treo ? 'Bạn còn cược đang chờ kết quả. Thắng hay hoàn thì chip về đây khi ván xong.' : '';
+    if (t.treo) setTimeout(() => xem().catch(() => {}), 3000);
+  };
+  await xem();
+}
+api('nr/vip').then(r => { if (!r.vip?.ban) return hetHang(); ve(); noi(); setInterval(() => { if ($('gio')) $('gio').textContent = S.den > Date.now() ? Math.ceil((S.den - Date.now()) / 1000) + 's' : ''; }, 250); }).catch(loiTrang);

@@ -62,3 +62,28 @@ test('soi.js: úp, theo, tố đúng luật thì im, kể cả mức sảnh riê
   // Van dang do ma tong cuoc da khac mot muc
   const a = J('lgMoi(100, deck())'); assert.ok(soi(w({ chip: 900, live: { lieng: a } }), w({ chip: 800, live: { lieng: { ...a, bet: 200 } } })).map(x => x.ma).includes('van_do'));
 });
+
+test('soi.js: tính lại người thắng và máy theo hay úp từ bốn tay bài; khai thắng sai thì ghi, ván thật và ván thiếu trường thì im', () => {
+  const { soi, lgSo } = require('../soi.js'), w = x => ({ chip: 0, free: 0, paid: 0, locked: 0, spins: 0, spun: '', played: 0, log: [], prog: {}, live: {}, ...x }), DAU = 1e5, muc = 100;
+  // Ca 22.100 tay bai: thu tu va suc manh giong het luat cua tro
+  const kho = J(`(() => { const la = [], ra = []; for (let r = 2; r < 15; r++) for (let s = 0; s < 4; s++) la.push([r, s]); for (let i = 0; i < 52; i++) for (let j = i + 1; j < 52; j++) for (let k = j + 1; k < 52; k++) { const h = [la[i], la[j], la[k]]; ra.push([h, lgXet(h).v, [1, 2, 3, 4, 5].flatMap(c => ['theo', 'to'].map(n => +lgMayTheo(h, c, n))).join('')]); } return ra; })()`);
+  assert.equal(kho.length, 22100); for (const [h, v, theo] of kho) { assert.equal(lgSo.diem(h), v); assert.equal([1, 2, 3, 4, 5].flatMap(c => ['theo', 'to'].map(n => +lgSo.theo(h, c, n))).join(''), theo); }
+  const thu = (nuoc, sua = () => {}, { cap = [3, 3, 3], giua = true, truoc = () => {} } = {}) => {
+    const a = J(`(globalThis.x = lgMoi(${muc}, deck(), ${JSON.stringify(cap)}))`), b = JSON.parse(g.run(`lgDi(x, '${nuoc}'); JSON.stringify(x)`)), goc = structuredClone(b); truoc(a); if (sua(b) === false) return null;
+    return { ma: soi(w(giua ? { chip: DAU - muc, live: { lieng: a } } : { chip: DAU }), w({ chip: DAU + b.back - b.bet, played: 1, log: [['lieng', b.back - b.bet]], live: { lieng: b } })).map(x => x.ma), goc };
+  };
+  for (let i = 0; i < 600; i++) { const cap = [1 + i % 5, 1 + (i >> 2) % 5, 1 + (i >> 4) % 5], r = thu(['up', 'theo', 'to'][i % 3], undefined, { cap, giua: i % 2 > 0 }); assert.deepEqual(r.ma, [], JSON.stringify(r.goc)); }
+  // Ban cu: van thieu cap may (khong tinh lai duoc may theo hay up), van da xong thieu bai may
+  for (let i = 0; i < 60; i++) for (const bo of [['capMay'], ['capMay', 'tay'], ['tay']]) { const xoa = x => { for (const k of bo) delete x[k]; }; assert.deepEqual(thu(['up', 'theo', 'to'][i % 3], xoa, { truoc: xoa }).ma, []); }
+  const lai = b => { b.back = b.win === 0 ? Math.floor((b.bet * (1 + b.theo.filter(Boolean).length) + b.muc * (3 - b.theo.filter(Boolean).length)) * 19 / 20) : 0; };
+  let n = 0;
+  for (let i = 0; i < 200; i++) for (const giua of [true, false]) {
+    for (const f of [b => { if (b.win <= 0) return false; b.win = 0; lai(b); }, b => { const k = b.theo.indexOf(true); if (k < 0 || b.win !== k + 1) return false; b.theo[k] = false; b.win = 0; lai(b); }, b => { const k = b.theo.indexOf(false); if (k < 0 || b.win !== 0) return false; b.theo[k] = true; lai(b); }]) {
+      const r = thu(i % 2 ? 'to' : 'theo', f, { giua }); if (!r) continue; n++; assert.ok(r.ma.includes('sai_ket_qua') || r.ma.includes('van_do'), JSON.stringify(r));
+    }
+    const r = thu('up', b => { b.win = 0; lai(b); }, { giua }); assert.ok(r.ma.length, 'úp mà khai thắng');
+  }
+  assert.ok(n > 200);
+  assert.ok(thu('theo', b => { delete b.tay; b.win = 0; lai(b); }).ma.includes('van_do'), 'xóa bài máy của ván đang dở'); assert.ok(thu('theo', b => { b.capMay = [null, 1, 1, 1]; }).ma.includes('van_do'), 'đổi cấp máy giữa ván');
+  assert.ok(thu('theo', b => { b.me = b.tay[0]; }, { giua: false }).ma.includes('van_do'), 'hai người cầm cùng lá');
+});

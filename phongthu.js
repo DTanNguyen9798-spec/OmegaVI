@@ -97,10 +97,10 @@ const phan = p => p.moc?.length ? p.moc : [p], giaSk = (p, quay) => Math.max(...
 const dieuKien = p => [p.type, p.game || '', p.moc ? 0 : p.goal, phan(p).map(m => [m.reward, m.game || '', m.goal]), p.dk || '', p.dkn || 0, p.gioihan || 0];
 const dauSk = p => crypto.createHash('sha256').update(JSON.stringify(p)).digest('hex');
 // So chip, diem lenh luu nay cho phep phat THEM (nhu mon doi thuong, quantri.js tranMon). Doi dieu kien nhan thi tinh lai ca phan con lai. Dem ca khi dang tat nen bat lai khong tinh.
-// NaN: khong co tran tong nen khong tinh duoc. Su kien khong tran co tu truoc chi duoc doi phan chu, hinh, hoac tat
-function phatThem(p, cu, daNhan, quay) {
+// ap: thay muc rieng dat o trang Phat chip (phat-dev.js) vao su kien. NaN: khong co tran tong nen khong tinh duoc. Su kien khong tran co tu truoc chi duoc doi phan chu, hinh, hoac tat
+function phatThem(p, cu, daNhan, quay, ap = x => x) {
   if (!p.suat) { const y = x => JSON.stringify([dieuKien(x), phan(x).map(m => m.amount), x.code || '', x.start, x.end, x.gioTu || '', x.gioDen || '']); return cu && !cu.suat && (cu.on || !p.on) && y(p) === y(cu) ? 0 : NaN; }
-  const con = x => Math.max(0, (x.suat || 0) - daNhan) * giaSk(x, quay);
+  const con = x => Math.max(0, (x.suat || 0) - daNhan) * giaSk(ap(x), quay);
   return !cu || JSON.stringify(dieuKien(p)) !== JSON.stringify(dieuKien(cu)) ? con(p) : Math.max(0, con(p) - con(cu));
 }
 
@@ -113,7 +113,7 @@ function gan({ store, Err, lim, LIM, pub, admin, day, playerOf, getPlayer, reaso
       CREATE TABLE IF NOT EXISTS canh_bao(id INTEGER PRIMARY KEY AUTOINCREMENT, khoa TEXT NOT NULL UNIQUE, luc INTEGER NOT NULL, nang INTEGER NOT NULL, nd TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 1, xem TEXT);`);
     if (duyet) moSo24(); // DEV
     if (duyet) db.exec(`CREATE TABLE IF NOT EXISTS pt_duyet(id INTEGER PRIMARY KEY AUTOINCREMENT, luc INTEGER NOT NULL, aid INTEGER NOT NULL, ai TEXT NOT NULL, duong TEXT NOT NULL, body TEXT NOT NULL, mota TEXT NOT NULL, tt TEXT NOT NULL DEFAULT 'cho', ai2 TEXT, luc2 INTEGER, n INTEGER);`);
-    if (duyet && !q("SELECT 1 FROM pragma_table_info('pt_duyet') WHERE name = 'n'").get()) db.exec('ALTER TABLE pt_duyet ADD COLUMN n INTEGER');
+    if (duyet) for (const k of ['n', 'tong']) if (!q("SELECT 1 FROM pragma_table_info('pt_duyet') WHERE name = ?").get(k)) db.exec(`ALTER TABLE pt_duyet ADD COLUMN ${k} INTEGER`); // tong: su kien con co the phat tong cong bao nhieu theo lenh da xin
   });
 
   // DEV: moi lenh mot dong, cong theo cua so 24 gio truot nen chia qua nua dem khong lach duoc. so: chip, diem cong them ma chua qua nguoi thu hai; dong: phan tinh vao han muc cua nguoi lam.
@@ -177,7 +177,7 @@ function gan({ store, Err, lim, LIM, pub, admin, day, playerOf, getPlayer, reaso
   const DEM = { // so chip, diem mot lenh vua dong toi
     'POST /api/admin/player/adjust': c => Math.abs(c.body.amount), 'POST /api/admin/qt/chinh': (c, r) => Math.abs(r.sau - r.truoc), 'POST /api/admin/qt/chuyen': c => c.body.so,
     'POST /api/admin/qt/lech': (c, r) => Math.abs(r.chip) + Math.abs(r.diem), 'POST /api/admin/qt/may/cap': (c, r) => c.body.chip * r.n, 'POST /api/admin/qt/may/tao': (c, r) => c.body.chip * r.n,
-    ...(duyet && { 'POST /api/admin/qt/mon': (c, r) => r.them, 'POST /api/admin/promo': (c, r) => r.them }), // chip mon doi thuong, chip va diem su kien duoc phep phat them; LIVE khong co
+    ...(duyet && { 'POST /api/admin/qt/mon': (c, r) => r.them, 'POST /api/admin/promo': (c, r) => r.them, 'POST /api/admin/phat': (c, r) => r.them }), // chip mon doi thuong, chip va diem su kien duoc phep phat them (doi muc phat cung lam su kien phat them); LIVE khong co
   };
   function sau(c, duong, r, { dem, lenh } = {}) { // nam trong cung giao dich voi lenh: qua han muc thi ca lenh bi huy
     if (r?.trung) return;
@@ -197,40 +197,41 @@ function gan({ store, Err, lim, LIM, pub, admin, day, playerOf, getPlayer, reaso
   const CONG = {
     'POST /api/admin/player/adjust': c => c.body.amount, 'POST /api/admin/qt/chinh': (c, r) => r.sau - r.truoc, 'POST /api/admin/qt/chuyen': c => c.body.so,
     'POST /api/admin/qt/may/cap': DEM['POST /api/admin/qt/may/cap'], 'POST /api/admin/qt/may/tao': DEM['POST /api/admin/qt/may/tao'],
-    'POST /api/admin/qt/mon': (c, r) => r.them, 'POST /api/admin/promo': (c, r) => r.them,
+    'POST /api/admin/qt/mon': (c, r) => r.them, 'POST /api/admin/promo': (c, r) => r.them, 'POST /api/admin/phat': (c, r) => r.them,
     'POST /api/admin/ch/cho': c => c.body.duyet ? q('SELECT chip FROM ch_don WHERE id = ?').get(c.body.don).chip : 0,
   };
-  const HAN_DUYET = 864e5, TEN_LENH = { adjust: 'Cộng số dư', chinh: 'Cộng số dư', chuyen: 'Chuyển số dư', cap: 'Cấp chip cho máy', tao: 'Tạo tài khoản máy', cho: 'Giao chip đơn chờ (mô phỏng)', mon: 'Món đổi thưởng, tổng có thể phát thêm', promo: 'Sự kiện, tổng có thể phát thêm' };
+  const HAN_DUYET = 864e5, TEN_LENH = { adjust: 'Cộng số dư', chinh: 'Cộng số dư', chuyen: 'Chuyển số dư', cap: 'Cấp chip cho máy', tao: 'Tạo tài khoản máy', cho: 'Giao chip đơn chờ (mô phỏng)', mon: 'Món đổi thưởng, tổng có thể phát thêm', promo: 'Sự kiện, tổng có thể phát thêm', phat: 'Đổi mức phát, sự kiện có thể phát thêm' };
   // Chi doc dung truong ma tung lenh dung. Body co the kem truong thua (vd. 'den' trong lenh cong so du) de do cho nguoi khac va lua nguoi duyet
   function nhanCua({ body: b }, duong) {
     const d = duong.replace('/api/admin/', '');
-    if (d === 'POST qt/mon') return 'mon'; if (d === 'POST promo') return 'sk'; if (d.startsWith('POST qt/may/')) return 'may';
+    if (d === 'POST qt/mon') return 'mon'; if (d === 'POST promo' || d === 'POST phat') return 'sk'; if (d.startsWith('POST qt/may/')) return 'may';
     return `p:${d === 'POST ch/cho' ? q('SELECT pid FROM ch_don WHERE id = ?').get(b.don).pid : d === 'POST qt/chuyen' ? b.den : b.id}`;
   }
-  function moTa(c, duong, n, viec, don) {
+  function moTa(c, duong, n, viec, don, ct) { // ct: cau ta su kien hay muc phat, dung tu ban may chu da lam sach chu khong tu body
     const b = c.body, lydo = `Lý do: ${typeof b.reason === 'string' ? b.reason : 'không ghi'}`;
     if (viec) return `${viec}: ${vi(n)} chip. ${don}. ${lydo}`.slice(0, 600); // viec: cau do chinh duong do ghi, da co ten
     const d = duong.split('/').pop(), nhan = nhanCua(c, duong), ten = id => q('SELECT name FROM players WHERE id = ?').get(id)?.name ?? `#${id}`;
     const diem = d === 'adjust' ? b.field === 'point' : (d === 'chinh' || d === 'chuyen') && b.dv === 'diem';
-    return `${TEN_LENH[d]}: ${vi(n)} ${d === 'promo' ? 'chip hay điểm' : diem ? 'điểm' : 'chip'}${d === 'chuyen' ? ` từ ${ten(b.tu)}` : ''}${nhan.startsWith('p:') ? ` cho ${ten(+nhan.slice(2))}` : ''}${d === 'cho' ? `, đơn #${b.don}` : ''}${
-      d === 'mon' ? `, ${b.mon.id != null ? `sửa món #${b.mon.id}` : 'món mới'} "${b.mon.ten.trim()}": ${vi(b.mon.gia)} điểm đổi ${vi(+b.mon.giatri)} chip${b.mon.tran != null ? `, tổng phát tối đa ${vi(b.mon.tran)}` : ''}` : ''}${d === 'promo' ? moTaSk(b.promo) : ''}. ${don}. ${lydo}`.slice(0, 600);
+    return `${TEN_LENH[d]}: ${!n && d === 'phat' ? 'không tính được tổng' : `${vi(n)} ${d === 'promo' || d === 'phat' ? 'chip hay điểm' : diem ? 'điểm' : 'chip'}`}${d === 'chuyen' ? ` từ ${ten(b.tu)}` : ''}${nhan.startsWith('p:') ? ` cho ${ten(+nhan.slice(2))}` : ''}${d === 'cho' ? `, đơn #${b.don}` : ''}${
+      d === 'mon' ? `, ${b.mon.id != null ? `sửa món #${b.mon.id}` : 'món mới'} "${b.mon.ten.trim()}": ${vi(b.mon.gia)} điểm đổi ${vi(+b.mon.giatri)} chip${b.mon.tran != null ? `, tổng phát tối đa ${vi(b.mon.tran)}` : ''}` : ''}${ct ?? ''}. ${don}. ${lydo}`.slice(0, 600);
   }
-  const moTaSk = p => `, ${p.id ? 'sửa sự kiện' : 'sự kiện mới'} "${p.title.trim()}": mỗi lượt tối đa ${phan(p).map(m => `${vi(m.amount)} ${{ chip: 'chip', point: 'điểm', spin: 'lượt quay' }[m.reward]}`).filter((x, i, l) => l.indexOf(x) === i).join(' hoặc ')}, ${vi(p.suat)} suất`;
+  const moTaSk = (p, sua) => `, ${sua ? 'sửa sự kiện' : 'sự kiện mới'} "${p.title}": mỗi lượt tối đa ${phan(p).map(m => `${vi(m.amount)} ${{ chip: 'chip', point: 'điểm', spin: 'lượt quay' }[m.reward]}`).filter((x, i, l) => l.indexOf(x) === i).join(' hoặc ')}, ${vi(p.suat)} suất`;
   // lenh: { so, mota, nhan, tenNhan } do chinh duong do khai (phan them cua DEV); nhan cung kieu voi nhanCua
   const tinhCong = (duong, lenh) => Object.hasOwn(CONG, duong) ? CONG[duong] : lenh?.so;
   function canNguoiHai(c, duong, r, dong, lenh) {
-    const tinh = c.daDuyet ? null : tinhCong(duong, lenh), n = tinh ? Math.max(0, tinh(c, r)) : 0, ai = c.admin.name, nhan = !n ? null : lenh ? lenh.nhan(c) : nhanCua(c, duong);
+    const tinh = c.daDuyet ? null : tinhCong(duong, lenh), n = tinh ? Math.max(0, tinh(c, r)) : 0, batBuoc = !!tinh && r?.khongTran === true, ai = c.admin.name, nhan = !n && !batBuoc ? null : lenh ? lenh.nhan(c) : nhanCua(c, duong);
     if (n || dong) q('INSERT INTO pt_tu(luc, ai, nhan, so, dong) VALUES(?, ?, ?, ?, ?)').run(Date.now(), ai, nhan, n, dong);
-    if (!n) return;
+    if (!nhan) return; // batBuoc: nguon khong co tran nen khong tinh duoc tong, lan nang nao cung can nguoi thu hai (phat-dev.js)
     const t = tong24('so', 'ai', ai), pid = /^[pr]:/.test(nhan) ? +nhan.slice(2) : null, cung = pid === null ? [nhan, nhan] : [`p:${pid}`, `r:${pid}`];
     // Rut lai chip vua tu nap thi khong dem hai lan: cong + rut (nhu cu) va cong + tu vao vi la hai tong rieng, lay tong lon hon
-    const goc = pid === null ? tong24('so', 'nhan', nhan) : daCong(pid) + tong24('so', 'nhan', `r:${pid}`), tu = nhan.startsWith('p:') ? tuVao(pid) : 0, ca = tu ? daCong(pid) + tu : 0, t2 = Math.max(goc, ca); if (t < LIM.canDuyet && t2 < LIM.canDuyet) return;
+    const goc = pid === null ? tong24('so', 'nhan', nhan) : daCong(pid) + tong24('so', 'nhan', `r:${pid}`), tu = nhan.startsWith('p:') ? tuVao(pid) : 0, ca = tu ? daCong(pid) + tu : 0, t2 = Math.max(goc, ca); if (!batBuoc && t < LIM.canDuyet && t2 < LIM.canDuyet) return;
     const kia = q("SELECT DISTINCT ai FROM pt_tu WHERE nhan IN (?, ?) AND luc > ? AND ai <> ? AND so > 0").all(...cung, Date.now() - 864e5, ai).map(x => x.ai);
-    const e = new Err(409, ''); e.canDuyet = { duong, n, viec: lenh?.mota(c), don: `Chưa qua duyệt trong 24 giờ, kể cả lệnh này: người xin ${vi(t)}, ${{ mon: 'mọi món đổi thưởng', sk: 'mọi sự kiện', may: 'các máy' }[nhan] ?? lenh?.tenNhan ?? 'người nhận'} ${vi(t2)}${ca > goc ? ` (có ${vi(tu)} tự vào ví)` : ''}${kia.length ? ` (có phần của ${kia.slice(0, 3).join(', ')})` : ''}` }; throw e; // ca giao dich cua lenh bi huy, server.js goi xinDuyet sau do
+    const e = new Err(409, ''); e.canDuyet = { duong, n, tong: r?.tong, viec: lenh?.mota(c), ct: r?.promos ? moTaSk(suKienCua(c, r), !!c.body.promo.id) : r?.mota, don: `Chưa qua duyệt trong 24 giờ, kể cả lệnh này: người xin ${vi(t)}, ${{ mon: 'mọi món đổi thưởng', sk: 'mọi sự kiện', may: 'các máy' }[nhan] ?? lenh?.tenNhan ?? 'người nhận'} ${vi(t2)}${ca > goc ? ` (có ${vi(tu)} tự vào ví)` : ''}${kia.length ? ` (có phần của ${kia.slice(0, 3).join(', ')})` : ''}` }; throw e; // ca giao dich cua lenh bi huy, server.js goi xinDuyet sau do
   }
+  const suKienCua = (c, r) => { const p = c.body.promo.id ? r.promos.find(x => x.id === c.body.promo.id) : r.promos[0]; return qt.phat.apCao?.(p) ?? p; }; // su kien moi nam dau danh sach
   // Bao nhieu nguoi khac duyet duoc lenh nay
   const nguoiDuyet = (aid, duong) => q('SELECT id, vai FROM admins WHERE id <> ?').all(aid).filter(a => duocLam(a.vai, 'POST pt/duyet') && duocDuong(a.vai, duong)).length;
-  function xinDuyet(c, { duong, n, viec, don }) {
+  function xinDuyet(c, { duong, n, tong, viec, don, ct }) {
     // Sua mon: nho mon dang ra sao luc xin. Tu do toi luc duyet ma ai sua hay tat mon thi lenh cu khong duoc de len
     if (duong.endsWith('/qt/mon') && c.body.mon.id != null) c.body.mon.cu ??= qt.dauMon(c.body.mon.id);
     if (duong === 'POST /api/admin/promo' && c.body.promo.id) c.body.promo.cu ??= dauSk(JSON.parse(q('SELECT json FROM config').get().json).promos.find(p => p.id === c.body.promo.id));
@@ -238,8 +239,8 @@ function gan({ store, Err, lim, LIM, pub, admin, day, playerOf, getPlayer, reaso
     let id = q("SELECT id FROM pt_duyet WHERE aid = ? AND duong = ? AND body = ? AND tt = 'cho' AND luc > ?").get(a.id, duong, body, Date.now() - HAN_DUYET)?.id;
     if (!id) {
       if (q("SELECT COUNT(*) n FROM pt_duyet WHERE aid = ? AND tt = 'cho' AND luc > ?").get(a.id, Date.now() - HAN_DUYET).n >= 20) bad('Bạn đang có quá nhiều lệnh chờ duyệt.');
-      const mota = moTa(c, duong, n, viec, don);
-      id = Number(q('INSERT INTO pt_duyet(luc, aid, ai, duong, body, mota, n) VALUES(?, ?, ?, ?, ?, ?, ?)').run(Date.now(), a.id, a.name, duong, body, mota, n).lastInsertRowid);
+      const mota = moTa(c, duong, n, viec, don, ct);
+      id = Number(q('INSERT INTO pt_duyet(luc, aid, ai, duong, body, mota, n, tong) VALUES(?, ?, ?, ?, ?, ?, ?, ?)').run(Date.now(), a.id, a.name, duong, body, mota, n, tong ?? null).lastInsertRowid);
       audit(a.name, 'Xin duyệt lệnh lớn', `#${id}. ${mota}`); bao(`cho_duyet:${id}`, false, `${a.name} chờ người thứ hai duyệt lệnh #${id}. ${mota}`);
     }
     return { id, coNguoi: nguoiDuyet(a.id, duong) > 0 };
@@ -258,7 +259,8 @@ function gan({ store, Err, lim, LIM, pub, admin, day, playerOf, getPlayer, reaso
       const d = layDuong(x.duong), r = d.fn(goc), tinh = tinhCong(x.duong, d.lenh);
       if (r?.trung) bad('Lệnh này đã được áp dụng trước đó rồi, không áp dụng lại. Hãy từ chối lệnh chờ này.', 409);
       // "Dat dung so" hay "cap cho may het chip" tinh theo luc chay: nguoi duyet chi dong y voi so da ghi
-      if (!tinh || tinh(goc, r) > x.n) bad('Số dư đã đổi từ lúc xin nên lệnh này sẽ cộng nhiều hơn số đã ghi. Hãy từ chối và nhờ người xin gửi lại.', 409);
+      // Su kien giam thuong, tang suat: co nguoi nhan sau luc xin thi phan THEM tang nhung tong con co the phat lai giam, nen tong khong qua so da xin thi van duyet
+      if (!tinh || (tinh(goc, r) > x.n && !(x.tong !== null && r.tong <= x.tong))) bad('Số dư đã đổi từ lúc xin nên lệnh này sẽ cộng nhiều hơn số đã ghi. Hãy từ chối và nhờ người xin gửi lại.', 409);
       sau(goc, x.duong, r, d); soiNguoiDuyet(c.admin, x);
     }
     q('UPDATE pt_duyet SET tt = ?, ai2 = ?, luc2 = ? WHERE id = ?').run(ok ? 'duyet' : 'huy', c.admin.name, Date.now(), x.id);

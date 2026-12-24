@@ -7,11 +7,13 @@
   const khoa = tro => { if (dang === tro) document.querySelectorAll('#body button').forEach(b => { b.disabled = true; }); };
   const cong = o => Object.values(o).reduce((a, b) => a + b, 0);
   // Cam ket bam (dev/congbang.js): truoc khi mo van thi lay cam ket va gop hat ngau nhien cua may nay
+  // Mang im lang (khong bao loi) thi thoi cho sau 4 giay, khong de nut ket
+  const han = () => ({ signal: window.AbortSignal?.timeout?.(4000) });
   const datGoc = window.choiMayChu?.dat;
   if (datGoc) window.choiMayChu.dat = async (tro, cuoc, uid) => {
     if (!cuoc.viec || ['mo', 'ban', 'phao'].includes(cuoc.viec)) {
       try {
-        const r = await (await fetch(`api/congbang/camket?tro=${tro}`)).json();
+        const r = await (await fetch(`api/congbang/camket?tro=${tro}`, han())).json();
         if (r.camKet) cuoc = { ...cuoc, camKet: r.camKet, hatKhach: Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, '0')).join('') };
       } catch { } // mat mang: may chu van cam ket, chi la may nay khong gop hat
     }
@@ -37,11 +39,11 @@
     let ma, cu;
     try {
       const b = JSON.parse(o.body);
-      if (live[b.ban]?.van !== b.van) live[b.ban] = { ...await (await layGoc(`/api/congbang/live?ban=${b.ban}`, { signal: o.signal })).json(), hat: Array.from(crypto.getRandomValues(new Uint8Array(16)), x => x.toString(16).padStart(2, '0')).join('') };
+      if (live[b.ban]?.van !== b.van) live[b.ban] = { ...await (await layGoc(`/api/congbang/live?ban=${b.ban}`, han())).json(), hat: Array.from(crypto.getRandomValues(new Uint8Array(16)), x => x.toString(16).padStart(2, '0')).join('') };
       const k = live[b.ban];
       if (k.van === b.van) o = { ...o, body: JSON.stringify({ ...b, camKet: k.camKet, hatKhach: k.hat }) };
       if (k.van === b.van && k.camKet) cu = luuCamKet(ma = `live:${b.ban}:${b.van}`, { c: k.camKet, h: k.hat });
-    } catch { } // mat mang: may chu van cam ket, chi la may nay khong gop hat
+    } catch { } // mat mang hay het 4 giay (lenh dat tu het gio sau 6 giay): may chu van cam ket, chi la may nay khong gop hat
     const r = await layGoc(url, o);
     if (cu && r.status >= 400 && r.status < 500) luuCamKet(ma, cu); // lenh them bi tu choi: may chu con giu hat cua lenh truoc
     return r;
@@ -126,7 +128,7 @@
   });
   motMuc('baicao', 'deal', () => ({}), (a, loi) => PLAY.baicao(loi), r => bc3Dien(r.kq.me, r.kq.cai, r.dat, r.tra));
   motMuc('vongquay', 'vqQuay', () => ({}), (a, loi) => PLAY.vongquay(loi), r => vqDien(r.kq.i, r.dat, r.tra));
-  motMuc('loto', 'loDo', () => ({ to: loTo }), (a, loi) => PLAY.loto(loi), (r, a, c) => loDien(r.kq.bi, c.to, r.dat, r.tra), undefined, () => loBan);
+  motMuc('loto', 'loDo', () => ({ to: loTo }), (a, loi) => PLAY.loto(loi), (r, a, c) => loDien(r.kq.bi, c.to, r.dat, r.tra, r.tra + (r.hu || 0)), undefined, () => loBan);
   motMuc('thantai', 'act', () => ({}), (a, loi) => PLAY.thantai(loi), r => tnDien(r.kq, r.dat));
   motMuc('khongoc', 'act', () => ({}), (a, loi) => PLAY.khongoc(loi), r => ncDien(r.kq, r.dat));
   motMuc('caothe', 'ctMua', () => ({}), (a, loi) => PLAY.caothe(loi), () => ctDienMua(), undefined, e => ctChan(e));
@@ -231,7 +233,7 @@
     if (dvCho || dang || !window.choiMayChu?.co() || performance.now() - dvLuc < 300) return;
     dvCho = true; dvLuc = performance.now();
     let r = null;
-    try { r = await (await fetch('api/choi/dieu')).json(); } catch { } finally { dvCho = false; }
+    try { r = await (await fetch('api/choi/dieu', han())).json(); } catch { } finally { dvCho = false; }
     const x = w.live.dieu;
     if (typeof r?.bay !== 'boolean') dvLuc = performance.now() + 3000; // mat mang hay het phien: hoi thua lai
     if (typeof r?.bay !== 'boolean' || !x || x.done || x.van !== g.van) return;

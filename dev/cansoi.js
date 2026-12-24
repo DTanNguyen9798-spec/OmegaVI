@@ -1,7 +1,7 @@
 // Chi ban DEV (dev.js): so chip bi lech thi tu ngung nhan cuoc va bao quan tri. Van dang do van choi not va nhan tra duoc.
 // Lech la: vi khac tong so cai, so dut dong, chip doi ma khong duong nao nhan ('khong_ro'), hoac so Casino Live khong khop.
 // Kiem nhanh ngay truoc moi lan dat (dong so moi, vi bi sua ngoai may chu dang cho ghi), kiem het ca so theo nhip.
-// Da ngung thi chi quan tri mo lai duoc, kem ly do. Mo lai chap nhan cac dong 'khong_ro' cu; vi van khac so thi khong mo duoc.
+// Da ngung thi chi quan tri mo lai duoc, kem ly do. Mo lai chap nhan cac dong 'khong_ro' va dong dut cu (toi moc ack); vi van khac tong so thi khong mo duoc.
 function taoCanSoi({ store, Err, admin, bao = () => {}, casino, nhip = 60000 }) {
   const { db, q, tx, audit } = store;
   db.exec('CREATE TABLE IF NOT EXISTS dung_cuoc(id INTEGER PRIMARY KEY CHECK(id = 1), ack INTEGER NOT NULL, co TEXT, luc INTEGER); INSERT OR IGNORE INTO dung_cuoc VALUES(1, 0, NULL, NULL)');
@@ -9,12 +9,18 @@ function taoCanSoi({ store, Err, admin, bao = () => {}, casino, nhip = 60000 }) 
   const vi = n => n.toLocaleString('vi-VN');
   let daXem = 0; // dong so da soi, khoi quet lai
 
-  // Ca so: tra ve cac cho lech, rong la khop. khong_ro tinh tu sau lan quan tri xac nhan
+  // Dong dut chua xac nhan. doiChieu chi tra 100 dong dau (xep theo nguoi): day thi tim thang trong phan so moi, de dong cu khong che dong moi
+  function dutMoi(dut, ack) {
+    const l = dut.filter(x => x.dv === 'chip' && x.id > ack); if (l.length || dut.length < 100) return l;
+    return q(`SELECT x.id, x.pid FROM so_cai x WHERE x.id > ? AND x.dv = 'chip' AND (typeof(x.so) <> 'integer' OR typeof(x.sau) <> 'integer'
+      OR x.sau <> x.so + COALESCE((SELECT CAST(y.sau AS INTEGER) FROM so_cai y WHERE y.pid = x.pid AND y.dv = 'chip' AND y.id < x.id ORDER BY y.id DESC LIMIT 1), 0)) ORDER BY x.id LIMIT 5`).all(ack);
+  }
+  // Ca so: tra ve cac cho lech, rong la khop. khong_ro va dong dut tinh tu sau lan quan tri xac nhan
   async function kiemHet() {
     tx(() => {}); // ghi not cac vi vua bi sua vao so
     const r = await store.soCai.doiChieuNen(), ra = []; // luong phu: so lon khong chan may chu
     for (const x of r.lech.filter(x => x.dv === 'chip')) ra.push(`Ví #${x.id} có ${vi(x.vi)} chip, sổ cái ghi ${vi(x.so ?? 0)}`);
-    for (const x of r.dut.filter(x => x.dv === 'chip')) ra.push(`Sổ cái đứt ở dòng ${x.id} (tài khoản #${x.pid})`);
+    for (const x of dutMoi(r.dut, trang().ack)) ra.push(`Sổ cái đứt ở dòng ${x.id} (tài khoản #${x.pid})`);
     for (const x of q("SELECT pid, SUM(so) so FROM so_cai WHERE id > ? AND dv = 'chip' AND lydo = 'khong_ro' GROUP BY pid LIMIT 5").all(trang().ack)) ra.push(`Chip không rõ nguồn: #${x.pid}, ${vi(x.so)}`);
     const l = casino?.kiem() ?? []; if (l.length) ra.push(`Casino Live lệch ${l.length} chỗ`);
     return ra;
@@ -57,13 +63,14 @@ function taoCanSoi({ store, Err, admin, bao = () => {}, casino, nhip = 60000 }) 
       'POST /api/admin/dungcuoc/mo': admin(c => {
         const lyDo = typeof c.body.reason === 'string' ? c.body.reason.trim() : '';
         if (lyDo.length < 3 || lyDo.length > 200) throw new Err(400, 'Nhập lý do, ít nhất 3 ký tự.');
-        if (trang().co === null) throw new Err(400, 'Đang nhận cược bình thường.');
+        const { co, ack } = trang(); if (co === null) throw new Err(400, 'Đang nhận cược bình thường.');
         // admin chay trong mot giao dich: dat ack truoc roi soi lai, con lech thi ca lenh huy
         q('UPDATE dung_cuoc SET ack = COALESCE((SELECT MAX(id) FROM so_cai), 0)').run();
         const r = store.soCai.doiChieu(), live = casino?.kiem() ?? [];
-        if (r.lech.some(x => x.dv === 'chip') || r.dut.some(x => x.dv === 'chip') || live.length) throw new Err(409, 'Ví và sổ vẫn còn lệch, chưa mở được.');
+        if (r.lech.some(x => x.dv === 'chip') || live.length) throw new Err(409, 'Ví và sổ vẫn còn lệch, chưa mở được.');
         q('UPDATE dung_cuoc SET co = NULL, luc = NULL').run();
-        audit(c.admin.name, 'Mở lại nhận cược', lyDo);
+        const dut = dutMoi(r.dut, ack).map(x => x.id); // ghi ro dong nao duoc chap nhan
+        audit(c.admin.name, 'Mở lại nhận cược', dut.length ? `${lyDo}. Đã chấp nhận dòng sổ đứt: ${dut.slice(0, 20).join(', ')}${dut.length > 20 ? ', ...' : ''}` : lyDo);
         return { dung: null };
       }),
     },
