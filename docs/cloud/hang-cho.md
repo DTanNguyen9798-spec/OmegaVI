@@ -27,8 +27,8 @@ C. Các trò còn lại: đối chiếu đặc tả và dựng hình mới, mỗ
 
 ## Chờ bạn
 - Gộp nhánh làm việc vào `main`.
-- Sâm Lốc nằm ở nhánh `claude/samloc-chua-dat`, CHƯA gộp: mô phỏng cho thấy người đếm bài giỏi thu về khoảng 120% (máy luôn chặn nên lộ bài). Chọn: dạy máy đếm bài rồi đo lại (đề xuất), hạ hệ số x3,0 / x3,75 (người chơi thường chỉ còn khoảng 76%), hoặc bỏ trò.
-- Tiến Lên và Đếm Lá (đang có sẵn) bị ăn quá 100%, đo trên code thật 24/12: người chơi giỏi (chương trình tính) 136% và 116%; Đếm Lá chỉ cần "luôn chặn khi chặn được" đã 102%. Máy không đếm bài. Đề xuất: dạy máy rút thử bài rồi mô phỏng (thử nhanh còn khoảng 99-112%, chưa chắc dưới 100%), tạm không bật hũ cho hai trò. Chưa sửa gì.
+- Sâm Lốc vẫn ở nhánh `claude/samloc-chua-dat`, CHƯA gộp. Đã thử dạy máy mô phỏng cho Sâm: người đánh đơn giản còn khoảng 88-91%, nhưng người giỏi đo được 97,7% ±5,2 và 99,5% ±5,2 (mỗi số 4.000 ván), chưa chứng minh được dưới 100% nên dừng. Bản thử ở commit WIP nhánh `viec-may-sam` (chỉ có trên máy phiên cloud, chưa push). Chọn: hạ hệ số trả, dạy máy tiếp rồi đo mẫu lớn hơn, hoặc bỏ trò.
+- Tiến Lên và Đếm Lá: máy mới đã gộp, ăn lại giảm mạnh nhưng CHƯA chứng minh được dưới 100% với người chơi giỏi nhất (xem số đo ở mục "Đo máy bài"). Hũ của hai trò tạm khóa trong code (`CAM_HU` ở `g/tile.js`).
 
 ## Đã xong
 - 24/12: đăng ký chỉ tính tối đa 1 ngày chuỗi điểm danh khách tự khai; `PROXY=1` cho giới hạn theo IP khi đứng sau proxy cùng máy (chip, điểm khách khai vẫn nhận, chờ máy chủ giữ chip).
@@ -74,3 +74,21 @@ C. Các trò còn lại: đối chiếu đặc tả và dựng hình mới, mỗ
 - Cào Thẻ: cào được khoảng 60% thì mở hết; thẻ còn che thì số dư chưa cộng thưởng và không mua thẻ mới; phần đã cào không lưu (mở lại thì che kín, kết quả giữ nguyên).
 - Vườn Trái Ngọt (`vuontrai`, mục 3 của `docs/tro-moi.md`): lưới 5×4, 10 dây, ăn từ 3 trái tính từ cột trái, ong vàng thay mọi trái (cột 2-4), nổ liên tiếp x1, x2, x4, x7, x10; tỉ lệ trả 95,13% (mô phỏng, không tính chính xác được); không lượt miễn phí; hình SVG phẳng tự vẽ. Chưa tra nhãn hiệu cho tên.
 - Poker Đổi Bài: soi.js tính lại ván theo bảng gốc. Ván bỏ dở quá 3 ngày qua lần quản trị đổi mức có thể bị ghi nhầm vào sổ nghi vấn (chỉ ghi, không trừ chip); chưa sửa.
+
+## Đo máy bài (24/12, máy đối thủ đếm bài và chơi thử)
+Máy rút thử cách chia các lá còn ẩn rồi chơi tới hết ván (240 ván cho mỗi nước). Chỉ dùng bài của nó và thông tin công khai; `test/demla.test.js` đổi bài người khác thì nước đi không đổi. Không đụng chia bài, không đụng kết quả. Số là phần người chơi thu lại, ± là khoảng tin cậy 95%.
+
+| Người chơi | Tiến Lên: máy cũ | Tiến Lên: máy mới | Đếm Lá: máy cũ | Đếm Lá: máy mới |
+|---|---|---|---|---|
+| Đánh như máy cũ | 93,7% ±1,6 | 90,1% ±7,1 | 98,6% ±0,5 | 97,3% ±2,1 |
+| Luôn chặn (bộ nhỏ nhất) | 85,0% ±1,6 | 82,3% ±6,9 | 102,4% ±0,5 | 96,9% ±2,0 |
+| Luôn chặn (bộ to nhất) | chưa đo | 56,1% ±5,9 | chưa đo | 90,6% ±1,8 |
+| Giữ bài | chưa đo | 82,7% ±6,9 | chưa đo | 79,7% ±2,2 |
+| Đếm bài (luật đơn giản) | 68,8% ±1,4 | 58,9% ±6,0 | 98,8% ±0,4 | 94,9% ±1,8 |
+| Mô phỏng (cùng cách máy mới) | 105,2% ±2,6 | đang đo | 102,7% ±0,8 | 99,8% ±0,7 |
+| Mô phỏng, biết đúng cách máy cũ đánh | 117,8% ±12 | không áp dụng | 114,1% ±4,1 | không áp dụng |
+
+- Cỡ mẫu: máy cũ 40.000 ván (mô phỏng 16.000, biết đúng cách máy 800); máy mới các cách đơn giản 2.000 ván, mô phỏng Đếm Lá 20.000 ván; Tiến Lên mô phỏng đang chạy.
+- Chưa đo: người mô phỏng biết đúng cách máy MỚI đánh (quá chậm để chạy). Người như vậy có thể ăn cao hơn dòng "Mô phỏng", nên chưa kết luận là dưới 100%.
+- Thời gian máy nghĩ (Node trên máy chủ cloud, một nước): trung bình khoảng 15ms, 95% dưới 50-60ms, chậm nhất khoảng 230ms. Điện thoại ước chậm hơn 3-5 lần; chưa đo trên điện thoại thật.
+- Máy chơi hộ tài khoản máy (`maychoi.js`) dùng cùng mã nhưng chỉ thử 24 ván mỗi nước cho nhẹ. Nút Gợi ý vẫn dùng cách đánh đơn giản.
