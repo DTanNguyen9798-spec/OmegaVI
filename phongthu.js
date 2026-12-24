@@ -316,6 +316,7 @@ function gan({ store, Err, lim, LIM, pub, admin, day, playerOf, getPlayer, reaso
     q('UPDATE players SET name = ?, key = ?, salt = ?, hash = ?, locked = 1, w = ?, ver = ver + 1 WHERE id = ?').run(ten, ten, crypto.randomBytes(16), crypto.randomBytes(32), JSON.stringify(blank()), p.id);
     q('UPDATE so_du SET cho = 0 WHERE pid = ?').run(p.id); q("DELETE FROM sessions WHERE kind = 'p' AND uid = ?").run(p.id);
     if (coBang('sdt')) q('DELETE FROM sdt WHERE pid = ?').run(p.id); if (coBang('gt_tv')) q('UPDATE gt_tv SET ip = NULL WHERE pid = ?').run(p.id); if (coBang('dtk_dau')) q('DELETE FROM dtk_dau WHERE pid = ?').run(p.id);
+    for (const b of ['choi_do', 'cb_cam']) if (coBang(b)) q(`DELETE FROM ${b} WHERE pid = ?`).run(p.id); // van do may chu giu (choi.js): chip cua no da tru vao 'xoa' o tren
     if (coBang('kp_yc')) for (const b of ['kp_yc', 'kp_ma', 'kp_khoa']) q(`DELETE FROM ${b} WHERE pid = ?`).run(p.id); // mo ta trong yeu cau la chu cua nguoi choi
     audit('(người chơi)', 'Tự xóa tài khoản', `#${p.id}`);
   }

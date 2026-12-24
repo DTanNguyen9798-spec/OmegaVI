@@ -56,7 +56,7 @@ Mục tiêu: khách vào nhanh, chơi không khựng, không mất chip. Làm th
 - [x] **Số điện thoại**: lưu ở bảng `sdt`, chỉ trả về số đã che, luôn là "chưa xác minh".
 - [ ] **Gửi OTP xác minh số**: cần chọn nhà gửi tin. Khi có OTP thì mới chặn một số dùng cho nhiều tài khoản.
 - [x] **Popup sự kiện và bảng quảng cáo khi đăng nhập** (`g/sukien.js`, trang quản trị mục Sự kiện). Dữ liệu nằm chung danh sách khuyến mãi. Sự kiện mẫu chỉ có ở DEV. Giờ bắt đầu, kết thúc theo giờ của máy chủ: khi lên online phải chạy với `TZ=Asia/Ho_Chi_Minh`.
-- [ ] **Cài đặt tài khoản**: ảnh đại diện, lịch sử. Đã có đổi mật khẩu, đăng xuất máy khác, xóa tài khoản.
+- [ ] **Cài đặt tài khoản**: lịch sử. Đã có ảnh đại diện (15 hình có sẵn), đổi mật khẩu, đăng xuất máy khác, xóa tài khoản.
 - [ ] **Bảo mật còn lại** (`docs/phong-thu.md`). Xong trên DEV: người thứ hai duyệt lệnh lớn, lấy lại mật khẩu. Có mã nhưng đang tắt: gửi cảnh báo ra ngoài (`CANH_BAO_URL`), sao lưu tự động. Còn: đưa phần DEV sang LIVE.
 - [x] **Gộp Casino Live và chống ăn gian** (`live.js`, `soi.js`, `docs/chong-an-gian.md`). Báo cáo quản trị đã cộng chip ở bàn, cược treo và ván đã chốt của Casino Live.
 

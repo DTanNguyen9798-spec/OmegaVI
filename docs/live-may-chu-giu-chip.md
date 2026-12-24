@@ -1,6 +1,6 @@
 # Kế hoạch: LIVE máy chủ giữ chip, mặc định TẮT
 
-**Trạng thái (24/12/2026): bước 1 đến 9 đã xong, có test. Cờ mặc định TẮT và chưa bật ở đâu ngoài test. Còn bước 10 (diễn tập, đo tải).**
+**Trạng thái (24/12/2026): bước 1 đến 9 đã xong, có test. Cờ mặc định TẮT và chưa bật ở đâu ngoài test. Bước 10 đã diễn tập và đo tải trên dữ liệu giả; còn diễn tập trên bản chép dữ liệu thật.**
 
 **Chip cũ được giữ nguyên.** Chủ dự án chưa chọn giữ hay đặt lại, nên lúc bật, ví đang có được ghi thành số dư đầu của sổ cái. Chip người chơi tự sửa từ trước vẫn nằm trong ví và không phân biệt được. Muốn đặt lại thì phải làm **trước hoặc trong** lần bật đầu, vì sau đó người chơi đã thắng thua trên số chip này.
 
@@ -54,9 +54,11 @@
    - Trạng thái nằm ở bảng `giu_chip` một dòng, chỉ có từ lần bật đầu. `create` thấy trạng thái khác cờ thì từ chối chạy.
    - Có chương trình khác đang mở dữ liệu (máy chủ cũ chưa tắt) thì không chuyển.
    - Sao lưu thành `sao-luu/omegavi-*.db`, thử khôi phục, rồi mới chuyển. Bản này không bị lịch tự động xóa.
+   - Máy thứ hai mở đúng lúc đang chuyển thì lần kiểm trên không thấy. Vì vậy mọi giao dịch của máy LIVE đọc lại dòng `giu_chip`; khác lúc mở (kể cả bật rồi tắt trọn vòng) thì trả 503, ví không đổi, và ghi cảnh báo nặng `che_do` cho quản trị. Tốn thêm khoảng 0,8 micro giây mỗi giao dịch khi chưa từng bật, 3 micro giây khi đã từng bật.
+   - Tự xóa tài khoản thì bỏ luôn ván dở ở máy chủ (`choi_do`, `cb_cam`); tắt cờ bỏ qua tài khoản đã xóa.
    - Các lệnh không đụng tới ví (`--tao-admin`, `--sao-luu`, `--kiem-nhat-ky`, `--thu-khoi-phuc`) chạy được ở cả hai chế độ.
 9. **Gói LIVE.** (đã làm) Tệp mới khai trong `MAYCHU` của `tep-live.js`; `g/choi.js` khai riêng ở `GIU_CHIP` để cờ tắt thì vẫn trả 404.
-10. **Diễn tập** trên bản chép dữ liệu, đo tải, cập nhật `HUONG-DAN.md`. Không bật.
+10. **Diễn tập** trên bản chép dữ liệu, đo tải, cập nhật `HUONG-DAN.md`. Không bật. (đã làm với dữ liệu giả, xem "Số đo"; chưa làm với bản chép dữ liệu thật)
 
 ## Chuyển tài khoản cũ
 **Bật (tắt → bật):**
@@ -72,6 +74,28 @@
 - Sau đó ví lại do trình duyệt khai, **chip sửa được như cũ**; bật lại không gột được chip giả.
 - Muốn lùi về mã cũ thì phải tắt cờ bằng mã mới trước.
 
+## Số đo (24/12/2026, dữ liệu giả, máy 4 nhân đang chạy việc khác)
+**Diễn tập 5.000 tài khoản có ván dở.** Sau mỗi lần chuyển, chip khớp từng người, sổ không có `lech`, `dut` hay `khong_ro`.
+
+| Lần chuyển | Ván dở đóng | Chip hoàn | Sao lưu | Chuyển | Dữ liệu |
+|---|---|---|---|---|---|
+| Bật lần đầu | 6.000 | 1.450.000 | 0,1 giây | 1,1 giây | 5,0 → 6,3 MB |
+| Tắt | 4.941 | 155.370 | 0,2 giây | 1,8 giây | 19,8 MB |
+| Bật lại | 0 | 0 | 0,2 giây | 0,5 giây | 19,8 MB |
+
+**Bắn cá, mọi người chung một mạng, 58 giây.** Mỗi người gửi một loạt 2 viên, nhận xong 250 ms sau gửi loạt kế. Máy gửi và máy chủ cùng một máy, chưa có HTTPS, proxy hay đường mạng thật.
+
+| Số người | Trần mạng | Loạt nhận | Bị 429 | p50 / p95 / p99 (ms) | CPU một nhân | Dữ liệu tăng |
+|---|---|---|---|---|---|---|
+| 12 | 6.000 | 2.740 | 0 | 2,7 / 8,5 / 14,1 | 10% | 1,8 MB/phút |
+| 30 | 6.000 | 6.000 | 867, từ giây 51 | 2,0 / 9,0 / 16,2 | 16% | 4,0 MB/phút |
+| 60 | 6.000 | 6.000 | 7.739, từ giây 25 | 2,1 / 12,0 / 19,3 | 17% | 4,1 MB/phút |
+| 60 | bỏ trần, 25 giây | 5.874 | 0 | 2,3 / 16,2 / 33,4 | 30% | 9,4 MB/phút |
+
+- Trần 6.000 lệnh/phút của một mạng chặn trước khi máy chủ mệt: đủ cho khoảng 25 người bắn liên tục. Quán hay nhà mạng dùng chung địa chỉ sẽ chạm. Bị chặn thì loạt đó không trừ chip. Cần quyết có nâng trần khi bật cờ hay không.
+- Mỗi loạt chiếm khoảng 700 byte (`choi_van`, `so_cai`). 60 người bắn liên tục là khoảng 560 MB mỗi giờ; `choi_van` giữ 30 ngày, `so_cai` không xóa.
+- **Tiến Lên và Đếm Lá nặng nhất:** mở một ván tốn khoảng 150 ms và 123 ms trên luồng chính vì máy tính nước đi (các trò nhiều bước khác 0,6 đến 2,8 ms). Trong lúc đó máy chủ không trả lời ai. Khoảng 7 ván mở mỗi giây là kín. Phải xử lý trước khi bật.
+
 ## Test cần có
 Đã có ở `test/live-giuchip.test.js` và `test/chuyenvi.test.js`, trừ hai mục: bộ choi, vi, noilai chưa chạy trọn trên LIVE bật cờ; Chromium thật chạy bằng tay, chưa nằm trong bộ test.
 
@@ -84,7 +108,8 @@
 
 ## Rủi ro
 - **Cao:** bước 7 và 8 đụng ví thật; chỉ bật sau diễn tập.
-- **Vừa:** tải bắn cá. Sau bước 4, mỗi 250 ms còn một lệnh, tối đa khoảng 240 lệnh/phút/người (tính từ mã, chưa đo). Trần mỗi người là 900 lệnh/phút, riêng bắn cá 600; trần một mạng 6.000 (`LIM` trong `server.js`) đủ khoảng 25 người bắn cá liên tục chung mạng. Cần đo ở bước 10.
+- **Vừa:** tải bắn cá. Sau bước 4, mỗi 250 ms còn một lệnh, khoảng 240 lệnh/phút/người (đã đo). Trần mỗi người là 900 lệnh/phút, riêng bắn cá 600; trần một mạng 6.000 (`LIM` trong `server.js`) đủ khoảng 25 người bắn cá liên tục chung mạng, xem "Số đo".
+- **Cao:** Tiến Lên, Đếm Lá chặn luồng chính hơn 100 ms mỗi lần mở ván, xem "Số đo".
 - **Vừa:** `choi_van` và `so_cai` làm dữ liệu lớn nhanh, cần theo dõi ổ đĩa và sao lưu.
 - **Thấp:** đổi mã luật làm đổi phiên bản luật trên biên lai DEV.
 

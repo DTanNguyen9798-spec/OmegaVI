@@ -117,3 +117,30 @@ test('không sao lưu được, hay máy chủ cũ còn chạy thì không chuy�
   fs.rmSync(path.join(dir, 'sao-luu'), { recursive: true, force: true }); fs.writeFileSync(path.join(dir, 'sao-luu'), 'x'); await assert.rejects(chuyen(dir, true)); assert.equal(doc(), cu); fs.rmSync(path.join(dir, 'sao-luu'));
   assert.deepEqual(await chuyen(dir, true).then(x => [x.van, x.chip, x.ket]), [2, 200, 1]); m = await mo(t, dir, true); assert.equal(m.w(id).chip, 1000); assert.deepEqual(m.w(id).live, {}); assert.match(m.app.q("SELECT nd FROM nghi_van WHERE ma = 'van_ket'").get().nd, /xidach/);
 });
+
+test('máy chủ thứ hai khác cờ mở đúng lúc đang chuyển: mọi lệnh đụng ví của nó bị 503, ví không đổi, quản trị được báo', async t => {
+  for (const bat of [true, false]) await t.test(bat ? 'bật' : 'tắt', async t => {
+    const dir = tam(t); let m = await mo(t, dir, false); const r = await m.goi('', 'POST', 'register', { name: 'nguoi_hai', pass: 'mat-khau-thu-1', w: { ...SV.blank(), chip: 5000 } }), p = { id: r.j.user.id, ck: r.ck }; await m.tat();
+    if (!bat) { await chuyen(dir, true); const d = new DatabaseSync(path.join(dir, 'omegavi.db')); assert.equal(d.prepare("SELECT COUNT(*) n FROM canh_bao WHERE khoa LIKE '%|che_do'").get().n, 0, 'chính lần chuyển không tự báo động'); d.close(); }
+    let cu; await chuyen(dir, bat, { saoLuu: x => { const k = SL.saoLuu(x); cu = mo(t, dir, !bat); return k; } }); cu = await cu; m = await mo(t, dir, bat);
+    const truoc = m.hang(p.id), st = (await cu.goi(p.ck, 'GET', 'state')).j; assert.equal(st.w.chip, 5000);
+    for (const [k, d, b] of [['PUT', 'save', { w: { ...st.w, chip: 9e12 } }], ['PUT', 'save', { w: { sound: false } }], ['POST', 'live/nap', { so: 1000 }], ['POST', 'claim', { id: 'chao' }], ['POST', 'checkin', {}], ...(bat ? [] : [['POST', 'quay', {}], ['POST', 'choi', { ma: khoa(), tro: 'taixiu', cuoc: { cua: 'tai', muc: 100 } }]])]) assert.equal((await cu.xin(p, d, b, k)).st, 503, d);
+    assert.equal((await cu.goi('', 'POST', 'register', { name: 'nguoi_moi', pass: 'mat-khau-thu-1' })).st, 503); assert.deepEqual(m.hang(p.id), truoc); assert.equal(m.app.q('SELECT COUNT(*) n FROM players').get().n, 1);
+    assert.match(m.app.q("SELECT nd FROM canh_bao WHERE khoa LIKE '%|che_do'").get()?.nd ?? '', /máy chủ khác/);
+    assert.equal((await m.xin(p, 'claim', { id: 'chao' })).st, 200, 'máy đúng cờ vẫn chạy'); sach(m.app, bat);
+  });
+});
+test('dữ liệu bật rồi tắt trọn một vòng trong lúc máy cũ còn mở: máy cũ vẫn bị từ chối dù cùng cờ', async t => {
+  const dir = tam(t); let m = await mo(t, dir, false); const r = await m.goi('', 'POST', 'register', { name: 'nguoi_vong', pass: 'mat-khau-thu-1', w: { ...SV.blank(), chip: 5000 } }), p = { id: r.j.user.id, ck: r.ck }; await m.tat();
+  await chuyen(dir, true); await chuyen(dir, false); m = await mo(t, dir, false); assert.equal((await m.xin(p, 'checkin', {})).st, 200);
+  const s = new DatabaseSync(path.join(dir, 'omegavi.db')); s.exec('UPDATE giu_chip SET luc = luc + 1'); s.close(); assert.equal((await m.xin(p, 'claim', { id: 'chao' })).st, 503);
+});
+test('xóa tài khoản khi còn ván dở ở máy chủ: bỏ luôn ván, tắt cờ không hoàn chip vào tài khoản đã xóa', async t => {
+  const dir = tam(t); let m = await mo(t, dir, false); const ds = [];
+  for (const ten of ['nguoi_xoa', 'nguoi_xoa_cu', 'nguoi_khoa']) { const r = await m.goi('', 'POST', 'register', { name: ten, pass: 'mat-khau-thu-1', w: { ...SV.blank(), chip: 1e6 } }); ds.push({ id: r.j.user.id, ck: r.ck }); }
+  await m.tat(); await chuyen(dir, true); m = await mo(t, dir, true); const con = p => m.app.q('SELECT (SELECT COUNT(*) FROM choi_do WHERE pid = ?1) + (SELECT COUNT(*) FROM cb_cam WHERE pid = ?1) n').get(p.id).n;
+  for (const p of ds) { let r; do r = await m.xin(p, 'choi', { ma: khoa(), tro: 'leothap', cuoc: { viec: 'mo', muc: 5000, lv: 'de' } }); while (r.j.kq.live.done); await m.goi(p.ck, 'GET', 'congbang/camket?tro=taixiu'); assert.ok(con(p) >= 2); }
+  const cu = m.app.q('SELECT * FROM choi_do WHERE pid = ?').get(ds[1].id); for (const p of ds.slice(0, 2)) { assert.equal((await m.goi(p.ck, 'POST', 'xoataikhoan', { uid: p.id, pass: 'mat-khau-thu-1' })).st, 200); assert.equal(con(p), 0); }
+  m.app.q('INSERT INTO choi_do VALUES(?, ?, ?, ?)').run(...Object.values(cu)); m.app.q('UPDATE players SET locked = 1 WHERE id = ?').run(ds[2].id); // dong sot lai do ban truoc khong don; nguoi bi khoa thi van duoc hoan
+  sach(m.app); await m.tat(); const r = await chuyen(dir, false); assert.deepEqual([r.van, r.chip], [1, 5000]); m = await mo(t, dir, false); assert.deepEqual(ds.map(p => m.w(p.id).chip).slice(0, 2), [0, 0]); assert.ok(m.w(ds[2].id).chip > 0); sach(m.app, false);
+});

@@ -36,6 +36,7 @@ function batLen(app, ghiNghi) {
 function tatDi(app, ghiNghi) {
   const { db, q } = app, luu = putW(q), kq = { van: 0, chip: 0, ket: 0 };
   for (const p of q("SELECT * FROM players WHERE w LIKE '%\"live\":{\"%' OR id IN (SELECT pid FROM choi_do)").all()) {
+    if (p.locked && /^da_xoa_/.test(p.name)) continue; // da tu xoa tai khoan (phongthu.js xoaTk): dong choi_do sot lai khong con cua ai
     const cu = JSON.parse(p.w), w = structuredClone(cu); w.live = Object.fromEntries(Object.entries(w.live || {}).filter(([, g]) => !g?.may));
     const ghi = (tro, dat, tra) => { const s = w.so?.[tro] || [0, 0, 0]; w.so = { ...w.so, [tro]: [s[0] + dat, s[1] + tra, s[2] + 1] }; w.played = (w.played || 0) + 1; w.log = [[tro, tra - dat], ...(w.log || [])].slice(0, 20); };
     for (const x of q('SELECT tro, g FROM choi_do WHERE pid = ? AND tao = ?').all(p.id, p.created)) {
@@ -68,6 +69,7 @@ async function chuyen({ dir, bat, create, openDb, Err, ghiNghi, saoLuu }) {
       app.audit('(dòng lệnh)', bat ? 'Bật máy chủ giữ chip' : 'Tắt máy chủ giữ chip', `Đóng ${r.van} ván dở, hoàn ${vi(r.chip)} chip${r.ket ? `, ${r.ket} ván không hoàn được` : ''}. Bản sao trước khi chuyển: ${path.basename(giu)}`);
       return r;
     });
+    app.cheDo.nhan();
     return { ...kq, tep: giu };
   } finally { await app.close(); }
 }

@@ -226,10 +226,23 @@ function openDb(dir, tuy = false) {
   // So tong co the vuot 2^53 (vi do nguoi choi khai): doc kieu BigInt roi doi ve Number (lam tron) thay vi nem loi lam sap trang quan tri
   const doi = r => { if (r) for (const k in r) if (typeof r[k] === 'bigint') r[k] = Number(r[k]); return r; };
   const q = sql => { let s = cache.get(sql); if (!s) { const g = db.prepare(sql); g.setReadBigInts(true); cache.set(sql, s = { get: (...a) => doi(g.get(...a)), all: (...a) => g.all(...a).map(doi), run: (...a) => doi(g.run(...a)) }); } return s; };
-  const tx = fn => { db.exec('BEGIN IMMEDIATE'); try { const r = fn(); db.exec('COMMIT'); return r; } catch (e) { db.exec('ROLLBACK'); throw e; } };
+  // Hai may chu khac co tren cung du lieu (may kia mo dung luc dang chuyen, chuyenvi.js): moi giao dich cua LIVE doc lai dong giu_chip, khac luc mo thi tu choi. luc: bat roi tat tron mot vong cung lo ra.
+  // Chua co bang thi chi doc so hieu cau truc (schema_version), doi moi tim bang
+  let hieu = null, dong = '', luc; const cheDo = { khiLech: null, bao: 0 };
+  const docCheDo = () => {
+    if (!dong) { const h = q('PRAGMA schema_version').get().schema_version; if (h === hieu) return ''; hieu = h; if (giuChipLuc(q) === null) return ''; }
+    const x = q('SELECT bat, luc FROM giu_chip').get(); return dong = `${x?.bat}|${x?.luc}`;
+  };
+  const tx = fn => {
+    let lech = false; db.exec('BEGIN IMMEDIATE');
+    try { if (luc !== undefined && docCheDo() !== luc) { lech = true; throw new Err(503, 'Máy chủ gặp lỗi, thử lại sau'); } const r = fn(); db.exec('COMMIT'); return r; }
+    catch (e) { db.exec('ROLLBACK'); if (lech && Date.now() - cheDo.bao > 60000) { cheDo.bao = Date.now(); try { cheDo.khiLech?.(); } catch (x) { console.error(x); } } throw e; }
+  };
   if (giuChip !== undefined && !!giuChipLuc(q) !== giuChip) {
     db.close(); throw new Err(409, `Dữ liệu đang ở chế độ ${giuChip ? 'trình duyệt giữ chip nhưng MAY_CHU_GIU_CHIP đang bật' : 'máy chủ giữ chip nhưng MAY_CHU_GIU_CHIP đang tắt'}. Chạy node server.js (không kèm lệnh) để chuyển, hoặc đặt lại cờ như cũ.`);
   }
+  cheDo.nhan = () => { luc = docCheDo(); }; // chuyenvi.js goi sau khi chinh no vua doi
+  if (giuChip !== undefined) cheDo.nhan();
   if (!q('SELECT 1 FROM config').get()) {
     // Ma trong config.js ai cung doc duoc, nen may chu tu sinh ma khac; xem ma trong trang quan tri
     const promos = DEFAULT_CFG.promos.map(p => p.type === 'code' ? { ...p, code: crypto.randomBytes(4).toString('hex').toUpperCase() } : p);
@@ -239,7 +252,7 @@ function openDb(dir, tuy = false) {
   const cot = new Set(q("SELECT name FROM pragma_table_info('sessions')").all().map(x => x.name));
   for (const [k, kieu] of [['seen', 'INTEGER'], ['ip', 'TEXT']]) if (!cot.has(k)) db.exec(`ALTER TABLE sessions ADD COLUMN ${k} ${kieu}`);
   const so = soCai ? soCai({ db, q, tx, noiLai }) : { tx };
-  return { db, q, ...so, ...PT.noiNhatKy({ db, q, tx: so.tx, dir }) };
+  return { db, q, cheDo, ...so, ...PT.noiNhatKy({ db, q, tx: so.tx, dir }) };
 }
 // Danh sach nghi van: moi nguoi, moi loai, moi ngay mot dong va dem so lan, nen gui don dap cung khong lam day o dia
 function ghiNghi({ q }, pid, ds) {
@@ -633,6 +646,7 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
   Object.assign(routes, qt.routes);
   const pt = PT.gan({ store, Err, lim, LIM, pub, admin, day, playerOf, getPlayer, reason, checkPass, cleanPass, hashPass, xepBam, startSession, endSession, can2Lop: !dev && !!bat2Lop, inRa, guiNgoai: dev ? null : guiNgoai, blank, qt, duyet: !!dev, layDuong: duong => routes[duong], chanXoa: pid => them.forEach(x => x.chanXoa?.(pid)) });
   Object.assign(routes, pt.routes);
+  store.cheDo.khiLech = () => pt.bao('che_do', true, 'Có máy chủ khác đã đổi chế độ giữ chip trên cùng dữ liệu. Máy chủ cũ còn chạy đang từ chối mọi lệnh: hãy tắt nó, chỉ để một máy chủ.');
   Object.assign(routes, require('./nhatloi.js').gan({ store, Err, lim, LIM, pub, admin, playerOf, ban: () => BAN }).routes);
   if (dev) { Object.assign(routes, dev.routes({ store, pub, player, playerOf, mine, putW, countPlays, publicCfg, startSession, phatNoHu, lim, skTien, chot: qt.luu, nguon: qt.nguon, admin, getPlayer, ghiNghi, day, phat: qt.phat, bao: pt.bao, casino })); qt.noiDev(); }
   // LIVE may chu giu chip: rut ket qua, vi, so cai o may chu. Khong cuDev (khong ep duoc van), khong chan va traVe (gioi han nguoi choi: LIVE khong co bang gh_ngay)
