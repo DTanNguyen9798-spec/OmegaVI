@@ -12,3 +12,6 @@
 | 24/12 | Công cụ ép bài, ghế máy, can thiệp đồ thị chỉ ở DEV | Chủ dự án chốt: lên LIVE bỏ hết phần gian lận | Không đưa lên LIVE |
 | 24/12 | "Doanh thu" trong báo cáo tính bằng chip | Chưa bán chip | Được |
 | 24/12 | Chưa gộp vào `main` cho tới khi các phần đang làm ghép xong và test đạt | Tránh đưa bản dở vào nhánh chính | Được |
+| 24/12 | Khóa ví làm trước, không mở thêm tính năng mới cho tới khi xong | Đánh giá cho thấy tài khoản thường tự ghi được 9 tỷ chip trên máy chủ LIVE tạm | Được |
+| 24/12 | LIVE chỉ phục vụ tệp trong danh sách cho phép, có gói LIVE không chứa mã DEV | Bảo đảm công cụ gian lận không lọt sang LIVE | Không nên |
+| 24/12 | Đầu tư và hoa hồng tầng chưa đưa lên LIVE | Ba gói mặc định đều chắc chắn lời, chip lời do máy chủ tự sinh | Chủ dự án quyết lúc review |
