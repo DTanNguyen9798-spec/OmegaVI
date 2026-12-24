@@ -208,14 +208,14 @@ Cần máy chủ|Serveur requis
 Đang nối…|Connexion…
 Bàn trống, mời vào|Table vide, prenez place
 # người đang ngồi|# assis
-Mang về ví|Revenir au portefeuille
+Mang về ví|Remettre au portefeuille
 Bạn còn|Vous avez
 chip ở bàn Live|jetons aux tables en direct
 Bàn chung|Table partagée
 Hình minh họa|Illustration
 Luật|Règles
 Khóa cược|Mises fermées
-Mở|Ouverte
+Mở|Ouvrir
 Đang nối|Connexion en cours
 Mời đặt cược|Faites vos jeux
 Đã khóa cược|Les mises sont fermées
@@ -1958,5 +1958,5 @@ Mở trang Ván của tôi ở sảnh (/toi) để đặt giới hạn cược, 
 Giới hạn chơi|Limites de jeu
 Hôm nay bạn đã chơi # giờ.|Vous avez joué # h aujourd'hui.
 Hôm nay bạn đã chơi # giờ # phút.|Vous avez joué # h # min aujourd'hui.
-Còn cược chưa mở thì chip ở lại bàn, lấy về bằng nút Mang về ví ở sảnh.|S'il reste une mise non résolue, vos jetons restent à la table. Récupérez-les avec le bouton « Revenir au portefeuille » dans le lobby.
+Còn cược chưa mở thì chip ở lại bàn, lấy về bằng nút Mang về ví ở sảnh.|S'il reste une mise non résolue, vos jetons restent à la table. Récupérez-les avec le bouton « Remettre au portefeuille » dans le lobby.
 `);

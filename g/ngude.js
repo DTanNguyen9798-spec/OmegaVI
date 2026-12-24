@@ -208,14 +208,14 @@ Cần máy chủ|Server erforderlich
 Đang nối…|Verbinden…
 Bàn trống, mời vào|Leerer Tisch, nimm Platz
 # người đang ngồi|# am Tisch
-Mang về ví|Zurück zur Geldbörse
+Mang về ví|Chips in die Geldbörse
 Bạn còn|Du hast
 chip ở bàn Live|Chips an den Live-Tischen
 Bàn chung|Gemeinsamer Tisch
 Hình minh họa|Illustration
 Luật|Regeln
 Khóa cược|Einsätze geschlossen
-Mở|Offen
+Mở|Öffnen
 Đang nối|Verbindung wird aufgebaut
 Mời đặt cược|Bitte setzen
 Đã khóa cược|Nichts geht mehr
@@ -1958,5 +1958,5 @@ Mở trang Ván của tôi ở sảnh (/toi) để đặt giới hạn cược, 
 Giới hạn chơi|Spiellimits
 Hôm nay bạn đã chơi # giờ.|Du hast heute # Std. gespielt.
 Hôm nay bạn đã chơi # giờ # phút.|Du hast heute # Std. # Min. gespielt.
-Còn cược chưa mở thì chip ở lại bàn, lấy về bằng nút Mang về ví ở sảnh.|Ist ein Einsatz noch offen, bleiben deine Chips am Tisch. Hol sie dir in der Lobby mit dem Knopf „Zurück zur Geldbörse“ zurück.
+Còn cược chưa mở thì chip ở lại bàn, lấy về bằng nút Mang về ví ở sảnh.|Ist ein Einsatz noch offen, bleiben deine Chips am Tisch. Hol sie dir in der Lobby mit dem Knopf „Chips in die Geldbörse“ zurück.
 `);

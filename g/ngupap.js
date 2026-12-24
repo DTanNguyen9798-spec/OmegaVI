@@ -208,14 +208,14 @@ Cần máy chủ|Mester di server
 Đang nối…|Ta konektá…
 Bàn trống, mời vào|Mesa bashí, tuma asiento
 # người đang ngồi|# sintá
-Mang về ví|Bèk na portamoni
+Mang về ví|Manda bèk na portamoni
 Bạn còn|Bo tin
 chip ở bàn Live|chip na e mesanan na bibo
 Bàn chung|Mesa kompartí
 Hình minh họa|Ilustrashon
 Luật|Reglanan
 Khóa cược|Apuesta será
-Mở|Habrí
+Mở|Habri
 Đang nối|Ta konektando
 Mời đặt cược|Hinka boso apuesta
 Đã khóa cược|Apuesta a sera
@@ -1958,5 +1958,5 @@ Mở trang Ván của tôi ở sảnh (/toi) để đặt giới hạn cược, 
 Giới hạn chơi|Límite di wega
 Hôm nay bạn đã chơi # giờ.|Awe bo a hunga # ora.
 Hôm nay bạn đã chơi # giờ # phút.|Awe bo a hunga # ora # minüt.
-Còn cược chưa mở thì chip ở lại bàn, lấy về bằng nút Mang về ví ở sảnh.|Si tin un apuesta ku no a habri ainda, bo chipnan ta keda na mesa. Tuma nan bèk ku e boton "Bèk na portamoni" den e lobi.
+Còn cược chưa mở thì chip ở lại bàn, lấy về bằng nút Mang về ví ở sảnh.|Si tin un apuesta ku no a habri ainda, bo chipnan ta keda na mesa. Tuma nan bèk ku e boton "Manda bèk na portamoni" den e lobi.
 `);

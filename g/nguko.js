@@ -208,14 +208,14 @@ Cần máy chủ|서버 필요
 Đang nối…|연결 중…
 Bàn trống, mời vào|빈 테이블입니다. 앉으세요
 # người đang ngồi|# 명 착석
-Mang về ví|지갑으로 돌아가기
+Mang về ví|지갑으로 옮기기
 Bạn còn|보유
 chip ở bàn Live|라이브 테이블의 칩
 Bàn chung|공용 테이블
 Hình minh họa|삽화
 Luật|규칙
 Khóa cược|베팅 마감
-Mở|열림
+Mở|열기
 Đang nối|연결하는 중
 Mời đặt cược|베팅하세요
 Đã khóa cược|베팅 마감
@@ -1958,5 +1958,5 @@ Mở trang Ván của tôi ở sảnh (/toi) để đặt giới hạn cược, 
 Giới hạn chơi|이용 제한
 Hôm nay bạn đã chơi # giờ.|오늘 # 시간 플레이했습니다.
 Hôm nay bạn đã chơi # giờ # phút.|오늘 # 시간 # 분 플레이했습니다.
-Còn cược chưa mở thì chip ở lại bàn, lấy về bằng nút Mang về ví ở sảnh.|아직 결과가 나오지 않은 베팅이 있으면 칩은 테이블에 남습니다. 로비의 '지갑으로 돌아가기' 버튼으로 되찾으세요.
+Còn cược chưa mở thì chip ở lại bàn, lấy về bằng nút Mang về ví ở sảnh.|아직 결과가 나오지 않은 베팅이 있으면 칩은 테이블에 남습니다. 로비의 '지갑으로 옮기기' 버튼으로 되찾으세요.
 `);

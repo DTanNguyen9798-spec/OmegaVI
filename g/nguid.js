@@ -208,7 +208,7 @@ Cần máy chủ|Perlu server
 Đang nối…|Menghubungkan…
 Bàn trống, mời vào|Meja kosong, silakan duduk
 # người đang ngồi|# duduk
-Mang về ví|Kembali ke dompet
+Mang về ví|Kembalikan ke dompet
 Bạn còn|Kamu punya
 chip ở bàn Live|chip di meja langsung
 Bàn chung|Meja bersama
@@ -1958,5 +1958,5 @@ Mở trang Ván của tôi ở sảnh (/toi) để đặt giới hạn cược, 
 Giới hạn chơi|Batas bermain
 Hôm nay bạn đã chơi # giờ.|Hari ini kamu sudah bermain # jam.
 Hôm nay bạn đã chơi # giờ # phút.|Hari ini kamu sudah bermain # jam # menit.
-Còn cược chưa mở thì chip ở lại bàn, lấy về bằng nút Mang về ví ở sảnh.|Jika masih ada taruhan yang belum dibuka, chip tetap di meja. Ambil kembali dengan tombol "Kembali ke dompet" di lobi.
+Còn cược chưa mở thì chip ở lại bàn, lấy về bằng nút Mang về ví ở sảnh.|Jika masih ada taruhan yang belum dibuka, chip tetap di meja. Ambil kembali dengan tombol "Kembalikan ke dompet" di lobi.
 `);

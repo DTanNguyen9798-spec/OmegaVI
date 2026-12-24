@@ -208,14 +208,14 @@ Cần máy chủ|需要服务器
 Đang nối…|连接中…
 Bàn trống, mời vào|空桌,请入座
 # người đang ngồi|# 人在座
-Mang về ví|返回钱包
+Mang về ví|筹码退回钱包
 Bạn còn|你有
 chip ở bàn Live|筹码在真人桌上
 Bàn chung|公共桌
 Hình minh họa|插画示意
 Luật|规则
 Khóa cược|停止下注
-Mở|开放中
+Mở|打开
 Đang nối|正在连接
 Mời đặt cược|请下注
 Đã khóa cược|下注已截止
@@ -898,7 +898,7 @@ Chưa có lá|没有牌了
 Lượt #/#|第 #/# 轮
 Bốc|摸牌
 Ăn|吃牌
-Đánh|开始玩
+Đánh|出牌
 Xếp bài|理牌
 Ván mới|新一局
 Ván mới (#)|新一局(#)
@@ -1958,5 +1958,5 @@ Mở trang Ván của tôi ở sảnh (/toi) để đặt giới hạn cược, 
 Giới hạn chơi|游戏限制
 Hôm nay bạn đã chơi # giờ.|您今天已玩 # 小时。
 Hôm nay bạn đã chơi # giờ # phút.|您今天已玩 # 小时 # 分钟。
-Còn cược chưa mở thì chip ở lại bàn, lấy về bằng nút Mang về ví ở sảnh.|若还有未开的下注，筹码会留在桌上。请在大厅点“返回钱包”取回。
+Còn cược chưa mở thì chip ở lại bàn, lấy về bằng nút Mang về ví ở sảnh.|若还有未开的下注，筹码会留在桌上。请在大厅点“筹码退回钱包”取回。
 `);

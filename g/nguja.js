@@ -208,14 +208,14 @@ Cần máy chủ|サーバーが必要
 Đang nối…|接続中…
 Bàn trống, mời vào|空席のテーブルです。着席してください
 # người đang ngồi|# 人着席中
-Mang về ví|財布に戻る
+Mang về ví|財布に戻す
 Bạn còn|所持中
 chip ở bàn Live|チップ(ライブテーブル)
 Bàn chung|共有テーブル
 Hình minh họa|イメージイラスト
 Luật|ルール
 Khóa cược|ベット締切
-Mở|受付中
+Mở|開く
 Đang nối|接続しています
 Mời đặt cược|ベットしてください
 Đã khóa cược|ベット締め切り
@@ -898,7 +898,7 @@ Chưa có lá|札がありません
 Lượt #/#|手番 #/#
 Bốc|引く
 Ăn|取る
-Đánh|遊ぶ
+Đánh|出す
 Xếp bài|並べ替え
 Ván mới|新しい勝負
 Ván mới (#)|新しい勝負(#)
@@ -1958,5 +1958,5 @@ Mở trang Ván của tôi ở sảnh (/toi) để đặt giới hạn cược, 
 Giới hạn chơi|プレイ制限
 Hôm nay bạn đã chơi # giờ.|今日は # 時間プレイしました。
 Hôm nay bạn đã chơi # giờ # phút.|今日は # 時間 # 分プレイしました。
-Còn cược chưa mở thì chip ở lại bàn, lấy về bằng nút Mang về ví ở sảnh.|結果の出ていない賭けがあると、チップはテーブルに残ります。ロビーの「財布に戻る」ボタンで取り戻せます。
+Còn cược chưa mở thì chip ở lại bàn, lấy về bằng nút Mang về ví ở sảnh.|結果の出ていない賭けがあると、チップはテーブルに残ります。ロビーの「財布に戻す」ボタンで取り戻せます。
 `);

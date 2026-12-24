@@ -208,14 +208,14 @@ Cần máy chủ|Server nodig
 Đang nối…|Verbinden…
 Bàn trống, mời vào|Lege tafel, neem plaats
 # người đang ngồi|# aan tafel
-Mang về ví|Terug naar portemonnee
+Mang về ví|Chips naar portemonnee
 Bạn còn|Je hebt
 chip ở bàn Live|chips aan de livetafels
 Bàn chung|Gedeelde tafel
 Hình minh họa|Illustratie
 Luật|Regels
 Khóa cược|Inzetten gesloten
-Mở|Open
+Mở|Openen
 Đang nối|Bezig met verbinden
 Mời đặt cược|Zet in
 Đã khóa cược|Inzetten is gesloten
@@ -1958,5 +1958,5 @@ Mở trang Ván của tôi ở sảnh (/toi) để đặt giới hạn cược, 
 Giới hạn chơi|Speellimieten
 Hôm nay bạn đã chơi # giờ.|Je hebt vandaag # uur gespeeld.
 Hôm nay bạn đã chơi # giờ # phút.|Je hebt vandaag # uur # min gespeeld.
-Còn cược chưa mở thì chip ở lại bàn, lấy về bằng nút Mang về ví ở sảnh.|Staat er nog een inzet open, dan blijven je chips aan tafel. Haal ze terug met de knop "Terug naar portemonnee" in de lobby.
+Còn cược chưa mở thì chip ở lại bàn, lấy về bằng nút Mang về ví ở sảnh.|Staat er nog een inzet open, dan blijven je chips aan tafel. Haal ze terug met de knop "Chips naar portemonnee" in de lobby.
 `);
