@@ -399,8 +399,8 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
       return { ver: putW(c.player, w), day: w.day, streak: w.streak, reward: 'point', amount: so };
     }),
 
-    'GET /api/admin/me': pub(0, c => { const a = adminOf(c); return { admin: a?.name ?? null, moiTruong: MOI, ...(a && { vai: a.vai, cai2: pt.thieu2(a) || undefined }) }; }),
-    'POST /api/admin/login': pub(4096, async c => { const a = await login(c, 'a'); audit(a.name, 'Đăng nhập', `Từ ${c.ip}`); return { admin: a.name, vai: a.vai, cai2: pt.thieu2(a) || undefined }; }),
+    'GET /api/admin/me': pub(0, c => { const a = adminOf(c); return { admin: a?.name ?? null, moiTruong: MOI, ...(a && { vai: a.vai, quyen: PT.quyenCua(a.vai), cai2: pt.thieu2(a) || undefined }) }; }),
+    'POST /api/admin/login': pub(4096, async c => { const a = await login(c, 'a'); audit(a.name, 'Đăng nhập', `Từ ${c.ip}`); return { admin: a.name, vai: a.vai, quyen: PT.quyenCua(a.vai), cai2: pt.thieu2(a) || undefined }; }),
     'POST /api/admin/logout': admin(c => { endSession(c, 'a'); audit(c.admin.name, 'Đăng xuất', ''); return {}; }),
     'GET /api/admin/config': admin(() => cfg()),
     'POST /api/admin/promo': admin(c => {

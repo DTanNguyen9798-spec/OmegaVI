@@ -1,5 +1,5 @@
 // Quan tri ho tro. Moi quyen o may chu (hotro.js)
-let loc = { tt: 'mo' }, mo = 0, tab = 'hop';
+let loc = { tt: 'mo' }, mo = 0, tab = 'hop', laHoTro = false; // Ho tro khong sua mau tra loi, khong nap phieu mau (phongthu.js)
 const api2 = (p, b) => api('admin/ht' + p, b);
 async function lam(fn, xong) { try { await fn(); await tai(); bao(xong); } catch (e) { bao(e.message, true); } }
 const chon = (ten, o, v, trong) => `<select name="${ten}">${trong === undefined ? '' : `<option value="">${trong}</option>`}${o.map(([k, t]) => `<option value="${esc(k)}" ${k === v ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select>`;
@@ -34,6 +34,7 @@ async function hop() {
     tl.elements.mau.onchange = e => { const m = mau.find(x => String(x.id) === e.target.value); if (m) tl.elements.noidung.value = m.nd; };
     tl.onsubmit = e => { e.preventDefault(); const noibo = e.submitter?.value === 'noibo'; lam(() => api2('/traloi', { id: mo, noidung: tl.elements.noidung.value, noibo, ...(noibo ? {} : { tt: tl.elements.sau.value }) }), noibo ? 'Đã ghi chú.' : 'Đã gửi.'); };
   }
+  if (laHoTro) { $('mauPhieu').hidden = true; $('mauMoi').hidden = $('mauMoi').previousElementSibling.hidden = true; }
   const mm = $('mauMoi');
   mm.elements.id.onchange = e => { const m = mau.find(x => String(x.id) === e.target.value); mm.elements.ten.value = m?.ten ?? ''; mm.elements.noidung.value = m?.nd ?? ''; };
   mm.onsubmit = e => { e.preventDefault(); const f = mm.elements; lam(() => api2('/mau', { ...(f.id.value ? { id: +f.id.value } : {}), ten: f.ten.value, noidung: f.noidung.value }), 'Đã lưu mẫu.'); };
@@ -58,4 +59,4 @@ async function tai() {
     await (tab === 'bc' ? baoCao() : hop());
   } catch (e) { loiTrang(e, true); }
 }
-tai();
+api('admin/me').then(r => { laHoTro = r.vai === 'hotro'; }, () => {}).then(tai);

@@ -2,9 +2,28 @@
 const TRANG_VAI = { // muc nao vai tro nao mo duoc; chi de an nut, quyen that kiem o may chu
   hotro: ['overview', 'players', 'nghi', 'baove'], ketoan: ['overview', 'players', 'nghi', 'baove', 'mon', 'qc', 'baocao', 'audit', 'tile', 'ca', 'sanh', 'phao', 'hu', 'may', 'phat'],
 };
+const CHI_CHU = ['ban', 'maycap'], LIEN_KET_VAI = { 'qt-hotro.html': ['quanly', 'hotro'], 'qt-cuahang.html': ['quanly', 'ketoan', 'hotro'] };
+// Nut, bieu mau ghi va duong may chu no goi: vai khong co duong do thi an bang CSS (dung ca voi phan ve sau)
+const NUT_GHI = [
+  ['[data-new], [data-edit], [data-toggle], [data-qt="sksua"], [data-qt="skban"]', 'POST promo'], ['[data-qt="sklen"], [data-qt="skxuong"]', 'POST promo/order'], ['[data-del]', 'POST promo/delete'],
+  ['[data-feat]', 'POST feature'], ['[data-game]', 'POST game'],
+  ['#qchinh', 'POST qt/chinh'], ['details:has(> #qchuyen)', 'POST qt/chuyen'], ['details:has(> #qlech)', 'POST qt/lech'], ['details:has(> #qkhoa)', 'POST player/lock'],
+  ['[data-moitro], [data-qt^="tl"], #tlLuu', 'POST qt/tile'], ['[data-qt="camd"], [data-qt="cave"], [data-qt="humd"], #tmLuu', 'POST qt/them'], ['[data-qt^="sanh"]', 'POST qt/sanh'], ['[data-qt^="phao"]', 'POST qt/phao'],
+  ['#mTao', 'POST qt/may/tao'], ['#mCai .acts', 'POST qt/may/cai'], ['#mCap', 'POST qt/may/cap'], ['[data-qt="mbat"]', 'POST qt/may/bat'],
+  ['[data-qt="mon"], [data-qt="monbat"]', 'POST qt/mon'], ['[data-qt="qc"], [data-qt="qcbat"]', 'POST qt/qc'], ['[data-phi]', 'POST qt/phi'], ['[data-bc="xoaphi"]', 'POST qt/phi/xoa'],
+  ['[data-ph="sua"]', 'POST phat'], ['[data-ph="huy"]', 'POST phat/huy'],
+];
+// O nhap cua trang chi xem: van doc duoc so dang chay nhung khong go vao
+const O_NHAP = [['[data-muc]', 'POST qt/tile'], ['input[data-ca], tr[data-hu] input', 'POST qt/them'], ['[data-sanh]', 'POST qt/sanh'], ['[data-phao]', 'POST qt/phao'], ['#mCai label', 'POST qt/may/cai']];
+const cssQuyen = document.head.appendChild(document.createElement('style'));
 window.vaoQuanTri = r => {
-  document.querySelectorAll('#side [data-page]').forEach(b => { b.hidden = !!TRANG_VAI[r.vai] && !TRANG_VAI[r.vai].includes(b.dataset.page); });
-  document.querySelectorAll('a[href="qt-hotro.html"]').forEach(x => { x.hidden = r.vai === 'ketoan'; }); // chi ban DEV co lien ket nay
+  const chu = r.vai === 'chu';
+  const thieu = d => !chu && !r.quyen?.includes(d);
+  cssQuyen.textContent = NUT_GHI.filter(([, d]) => thieu(d)).map(([s]) => `:is(${s}) { display: none !important; }`).join('')
+    + O_NHAP.filter(([, d]) => thieu(d)).map(([s]) => `:is(${s}) { pointer-events: none; opacity: .65; }`).join('');
+  document.querySelectorAll('#side [data-page]').forEach(b => { const p = b.dataset.page; b.hidden = !chu && (CHI_CHU.includes(p) || !!TRANG_VAI[r.vai] && !TRANG_VAI[r.vai].includes(p)); });
+  // Lien ket qt-*.html chi ban DEV co. Trang khong khai o day thi chi Chu mo duoc, giong QUYEN o phongthu.js
+  document.querySelectorAll('#side a[href^="qt-"]').forEach(a => { const ai = LIEN_KET_VAI[a.getAttribute('href')]; a.hidden = !chu && !ai?.includes(r.vai); });
   if (r.cai2) page = 'baove';
 };
 let ptTao = null, ptDu = null;

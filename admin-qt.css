@@ -124,3 +124,7 @@ td a{color:var(--gold)}
 .chontro{justify-content:flex-start;flex-wrap:wrap}
 .chontro [aria-pressed=true]{background:#ffd23e;color:#2a0a4a}
 input.hubat{width:26px;height:26px}
+/* Dien thoai: lien ket cuoi thanh ben xuong dong chu khong bop thanh cot chu; nhan bang hai dong khong de len dong duoi; huy hieu moi truong khong che ten */
+@media(max-width:760px){.who{flex-wrap:wrap;column-gap:14px;overflow-wrap:normal}.who span{flex:1 0 100%}.who a{white-space:nowrap}
+  #moi{left:auto;right:8px;transform:none}
+  [data-l]{display:flow-root}tr[data-tro] td[data-l]:last-child{white-space:normal}[data-l]:before{position:static;float:left;width:114px;margin-left:-120px}[data-l=""]:before{content:none}}
