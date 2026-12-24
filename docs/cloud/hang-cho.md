@@ -26,6 +26,7 @@ C. Các trò còn lại: đối chiếu đặc tả và dựng hình mới, mỗ
 - "15 trò làm trước" còn thiếu: Đua Thú ảo (Vừa), Mậu Binh và Liêng (Khó, máy chơi cùng phải chứng minh được dưới 100% như Sâm Lốc), Sâm Lốc (đang chờ ở trên). Săn Thủy Quái thuộc phần bắn cá.
 
 ## Đã xong
+- 24/12: DEV lấy lại mật khẩu không cần email/SMS (mã khôi phục, hoặc yêu cầu hỗ trợ do Chủ duyệt), `test/khoiphuc.test.js`. CHƯA có agent khác review.
 - 24/12: đăng ký chỉ tính tối đa 1 ngày chuỗi điểm danh khách tự khai; `PROXY=1` cho giới hạn theo IP khi đứng sau proxy cùng máy (chip, điểm khách khai vẫn nhận, chờ máy chủ giữ chip).
 - 23/12 tối: gộp `ban-giao/ca-ngay-2312-bo-cuc`; soi mọi trò ở 375x667, 740x360, 1280x720 (hàng chờ việc 1), sửa nút khuất, bảng Poker tràn, cửa sổ Poker/Thần Tài/Kho Ngọc lệch trái trên desktop. Không có lỗi console.
 
@@ -61,8 +62,10 @@ C. Các trò còn lại: đối chiếu đặc tả và dựng hình mới, mỗ
 ## Đã tự chọn
 - Nhiều tài khoản (DEV): lưu mã bằm của dải mạng và cookie ngẫu nhiên 30 ngày; chỉ cảnh báo, khóa thưởng bằng tay (vai Chủ), không tự trừ chip.
 - Ngưỡng nghi đặt hai cửa: có liên hệ 3 ván; người lạ 10 ván và từ 80% ván chung.
+- Sao lưu tự động (chỉ LIVE) mặc định 24 giờ, giữ 14 bản `tu-dong-*`; bản chép tay không bị xóa. Cảnh báo ra ngoài tắt sẵn, chỉ gửi loại cảnh báo, tối đa 20 tin mỗi giờ.
 - Chốt hoa hồng (24/12, đụng chip): cộng dồn tổng ngày thay vì cộng lại từng dòng, thêm chỉ mục; đã so sổ cũ/mới giống nhau, CHƯA có agent Opus review.
-- Thống kê phát, thu đọc từ sổ cái (DEV): ngày mở sổ cái và trước đó vẫn lấy sổ nguồn cũ; trần phát vẫn đọc sổ nguồn vì sổ cái ghi ở cuối giao dịch. Chưa có review Opus. Chi tiết và đề xuất dọn sổ: `docs/so-cai-thong-ke.md`.
+- Thống kê phát, thu đọc từ sổ cái (DEV): ngày mở sổ cái và trước đó vẫn lấy sổ nguồn cũ; trần phát vẫn đọc sổ nguồn vì sổ cái ghi ở cuối giao dịch. Đã review (24/12, agent Opus), xem dòng dưới. Chi tiết và đề xuất dọn sổ: `docs/so-cai-thong-ke.md`.
+- Review thống kê sổ cái (DEV): sửa một lỗi, lãi lỗ ván bị ép ở trò nhiều bước bị cộng riêng bước đặt và bước trả; nay lấy từ sổ nguồn. Không thấy đường nào lách trần phát. Đối chiếu sổ cái chạy ở luồng phụ, vẫn kiểm cả sổ (không dùng mốc, để dòng cũ bị sửa vẫn lộ): 1 triệu dòng giả, máy chủ đứng lâu nhất 43 mili giây thay vì cả lần đếm. Còn nhỏ, chưa sửa: giao dịch chạy vắt qua nửa đêm đúng ngày mở sổ cái có thể bị tính ở cả hai sổ.
 - Diều: bỏ qua Thu 350ms sau khi thả và bỏ qua Thả 500ms sau khi ván kết thúc (hai nút cùng chỗ).
 - Vòng Quay Lộc: 24 ô bằng nhau, x8 x3 x2 x1,5 x1 x0,5 x0 theo số ô 1, 1, 3, 2, 2, 2, 13; không nổ hũ.
 - Baccarat: ván Hòa không làm tối Con, Cái (hai cửa được hoàn chip).
@@ -80,6 +83,10 @@ C. Các trò còn lại: đối chiếu đặc tả và dựng hình mới, mỗ
 - Vườn Trái Ngọt (`vuontrai`, mục 3 của `docs/tro-moi.md`): lưới 5×4, 10 dây, ăn từ 3 trái tính từ cột trái, ong vàng thay mọi trái (cột 2-4), nổ liên tiếp x1, x2, x4, x7, x10; tỉ lệ trả 95,13% (mô phỏng, không tính chính xác được); không lượt miễn phí; hình SVG phẳng tự vẽ. Chưa tra nhãn hiệu cho tên.
 - Poker Đổi Bài: soi.js tính lại ván theo bảng gốc. Ván bỏ dở quá 3 ngày qua lần quản trị đổi mức có thể bị ghi nhầm vào sổ nghi vấn (chỉ ghi, không trừ chip); chưa sửa.
 - Lô Tô: tờ 3 hàng 5 số, đổi tờ tùy ý; rút tối đa 60 bi trong 90; kinh trước bi 21 / 29 / 37 / 45 / 53 / 61 nhận x100 / 25 / 9 / 4 / 2 / 1; khoảng 33% ván có kinh. Bản dịch 16 ngôn ngữ là máy dịch, chưa soát.
+- Mức sảnh (DEV): máy chủ chỉ nhận đúng các mức quản trị đã đặt cho 9 trò bài (Đếm Lá tính theo giá một lá), sai thì từ chối, không trừ chip và ghi nghi vấn; bắn cá ngoài mức nay cũng ghi. Trò chưa đặt mức riêng vẫn cho tự nhập như cũ. Ván đang dở chơi nốt theo mức cũ.
+- Mức sảnh, Baccarat: mỗi cửa là tổng nhiều lần bấm nên không có trần; phải từ mức thấp nhất và chia hết cho ước chung của các mức (mức 200, 500 thì 300 vẫn được nhận dù bấm không ra).
+- Mức sảnh: mức cũ vừa đổi trong 1 giờ chỉ từ chối, không ghi nghi vấn, vì bàn đang mở có thể chưa kịp hiện mức mới.
+- Soát bản vá `8620f49` (gộp ở `44cf8ec`): chặn mã của đại lý bị khóa là đúng. Sửa hai chỗ: người giới thiệu có từ trước bản vá lưu địa chỉ kiểu băm cũ nên lọt kiểm cùng mạng (nay so cả hai kiểu); giới hạn dò mã giới thiệu nay cũng đếm theo /64.
 
 ## Đo máy bài (24/12, máy đối thủ đếm bài và chơi thử)
 Máy rút thử cách chia các lá còn ẩn rồi chơi tới hết ván (240 ván cho mỗi nước). Chỉ dùng bài của nó và thông tin công khai; `test/demla.test.js` đổi bài người khác thì nước đi không đổi. Không đụng chia bài, không đụng kết quả. Số là phần người chơi thu lại, ± là khoảng tin cậy 95%.

@@ -1427,4 +1427,311 @@ Tờ có # hàng, mỗi hàng # số.|Kartu berisi # baris, tiap baris # nomor.
 Mỗi ván rút tối đa # bi trong # số, hàng nào đủ # số trước là Kinh.|Tiap ronde diundi paling banyak # bola dari #; baris pertama yang # nomornya lengkap menang.
 Kinh càng sớm hệ số càng cao; tờ nào cũng có cơ hội như nhau.|Makin cepat baris lengkap, makin besar pengali; semua kartu berpeluang sama.
 Các bi đã ra|Bola yang keluar
+Cửa hàng chip (mô phỏng)|Toko chip (simulasi)
+Cửa hàng chip|Toko chip
+Trợ giúp|Bantuan
+Trung tâm hỗ trợ|Pusat bantuan
+Trung tâm hỗ trợ.|Pusat bantuan.
+Chúng tôi không bao giờ hỏi mật khẩu, mã OTP hay số thẻ.|Kami tidak pernah meminta kata sandi, kode OTP, atau nomor kartu.
+Đừng gửi những thứ đó.|Jangan kirimkan itu.
+MÔ PHỎNG, KHÔNG THU TIỀN.|SIMULASI, TIDAK MENARIK UANG.
+Giá là USD giả lập, không hỏi số thẻ hay thông tin trả tiền.|Harga dalam USD simulasi; tidak meminta nomor kartu atau info pembayaran.
+Chip chỉ dùng để chơi trong OmegaVI, không đổi ra tiền, quà hay hàng hóa, không chuyển hay bán lại được.|Chip hanya untuk bermain di OmegaVI, tidak bisa ditukar uang, hadiah, atau barang, tidak bisa dipindahkan atau dijual lagi.
+Chỉ dành cho người từ # tuổi.|Hanya untuk usia # tahun ke atas.
+Câu hỏi thường gặp|Pertanyaan umum
+Chip có đổi ra tiền được không?|Bisakah chip ditukar uang?
+Không.|Tidak.
+Chip chỉ để chơi, không đổi ra tiền, quà hay hàng hóa, không chuyển hay bán lại được.|Chip hanya untuk bermain, tidak bisa ditukar uang, hadiah, atau barang, tidak bisa dipindahkan atau dijual lagi.
+Cửa hàng chip có thu tiền thật không?|Apakah toko chip menarik uang asli?
+Cửa hàng là bản mô phỏng, không thu tiền và không hỏi số thẻ.|Toko hanya simulasi, tidak menarik biaya dan tidak meminta nomor kartu.
+Tôi quên mật khẩu thì làm sao?|Bagaimana jika lupa kata sandi?
+Hiện chưa tự đặt lại được.|Belum bisa mengatur ulang sendiri.
+Hãy liên hệ người quản lý game.|Hubungi pengelola game.
+Ai được chơi?|Siapa boleh bermain?
+Chỉ người từ # tuổi.|Hanya usia # tahun ke atas.
+Tôi muốn hạn chế hoặc dừng chơi?|Saya ingin membatasi atau berhenti bermain
+Trong cửa hàng bạn có thể hạ hạn mức mua hoặc tự khóa mua.|Di toko kamu bisa menurunkan batas beli atau mengunci pembelian.
+Bạn cũng có thể gửi yêu cầu để được hỗ trợ.|Kamu juga bisa mengirim permintaan bantuan.
+Bao lâu thì được trả lời?|Berapa lama dijawab?
+Mỗi yêu cầu có hạn trả lời hiện ngay sau khi gửi.|Tiap permintaan menampilkan batas waktu jawaban setelah dikirim.
+Hãy đăng nhập ở sảnh (mục Tính năng) để gửi yêu cầu và xem trả lời.|Masuk lewat lobi (menu Fitur) untuk mengirim permintaan dan membaca jawaban.
+Gửi yêu cầu|Kirim permintaan
+Loại yêu cầu|Jenis permintaan
+Tiêu đề|Judul
+Nội dung|Isi
+Yêu cầu của bạn|Permintaanmu
+Hạn trả lời|Batas jawaban
+Hỗ trợ trả lời|Jawaban dukungan
+Bạn viết|Kamu menulis
+Trả lời thêm|Tambah balasan
+Gửi trả lời|Kirim balasan
+Bạn hài lòng mức nào?|Seberapa puas kamu?
+Bạn đã đánh giá # sao|Kamu memberi # bintang
+Bạn chưa gửi yêu cầu nào.|Belum ada permintaan yang dikirim.
+Đã nhận yêu cầu số #.|Permintaan nomor # diterima.
+Chúng tôi sẽ trả lời trước hạn ghi trong yêu cầu.|Kami akan menjawab sebelum batas waktu di permintaan.
+Đã gửi trả lời.|Balasan terkirim.
+Cảm ơn bạn đã đánh giá.|Terima kasih atas penilaianmu.
+Hoàn đơn số #|Pengembalian pesanan nomor #
+Mua chip mô phỏng|Beli chip simulasi
+Hoàn đơn mua|Pengembalian pembelian
+Khiếu nại ván chơi|Keberatan atas ronde permainan
+Lỗi trò chơi|Gangguan game
+Tài khoản bị người khác dùng|Orang lain memakai akun saya
+Người dưới 18 tuổi|Pemain di bawah 18 tahun
+Người dưới # tuổi|Pemain di bawah # tahun
+Tôi muốn dừng hoặc hạn chế chơi|Saya ingin berhenti atau membatasi bermain
+Dữ liệu cá nhân|Data pribadi
+Không đồng ý với quyết định|Banding atas keputusan
+Câu hỏi khác|Pertanyaan lain
+Đang xử lý|Sedang diproses
+Chờ khách|Menunggu kamu
+Đã giải quyết|Selesai
+Đã đóng|Ditutup
+Đừng gửi số thẻ hay thông tin trả tiền.|Jangan kirim nomor kartu atau info pembayaran.
+Hãy xóa dãy số đó rồi gửi lại.|Hapus deretan angka itu lalu kirim lagi.
+Tiêu đề từ # đến # ký tự.|Judul harus # sampai # karakter.
+Nội dung từ # đến # ký tự.|Isi harus # sampai # karakter.
+Chọn loại yêu cầu.|Pilih jenis permintaan.
+Bạn đã gửi # yêu cầu trong # giờ qua.|Kamu sudah mengirim # permintaan dalam # jam terakhir.
+Bạn đang có # yêu cầu chưa xong.|Masih ada # permintaan yang belum selesai.
+Hãy trả lời thêm trong yêu cầu đã gửi.|Balaslah di permintaan yang sudah dikirim.
+Không có yêu cầu này.|Permintaan itu tidak ada.
+Yêu cầu này đã đóng quá # ngày.|Permintaan ini sudah ditutup lebih dari # hari.
+Yêu cầu này đã quá dài.|Permintaan ini terlalu panjang.
+Hãy gửi yêu cầu mới.|Kirim permintaan baru.
+Chỉ đánh giá yêu cầu đã giải quyết.|Hanya permintaan yang selesai bisa dinilai.
+Chọn từ # đến # sao.|Pilih # sampai # bintang.
+Bạn đã đánh giá rồi.|Kamu sudah menilai.
+Xác nhận độ tuổi|Konfirmasi usia
+Tôi xác nhận mình đã đủ # tuổi trở lên.|Saya menyatakan sudah berusia # tahun atau lebih.
+Vào cửa hàng|Masuk toko
+Cửa hàng chỉ dành cho người từ # tuổi.|Toko hanya untuk usia # tahun ke atas.
+Bạn luôn có chip miễn phí mỗi ngày, không mua vẫn chơi được.|Chip gratis selalu ada setiap hari; tanpa beli tetap bisa bermain.
+Kịch bản thanh toán giả lập (để thử)|Hasil pembayaran simulasi (untuk uji)
+Thành công|Berhasil
+Đang chờ|Menunggu
+Khách hủy|Dibatalkan pembeli
+Lỗi thanh toán|Pembayaran gagal
+Gói Nhỏ|Paket kecil
+Gói Vừa|Paket sedang
+Gói Lớn|Paket besar
+Gói Rất lớn|Paket sangat besar
+Gói Lớn nhất|Paket terbesar
+# USD giả lập|# USD simulasi
+USD giả lập|USD simulasi
+Mua (mô phỏng)|Beli (simulasi)
+Hạn mức mua|Batas pembelian
+Hôm nay đã dùng # / # USD giả lập|Terpakai hari ini: # / # USD simulasi
+Tháng này đã dùng # / # USD giả lập|Terpakai bulan ini: # / # USD simulasi
+Hạn mức ngày (USD giả lập)|Batas harian (USD simulasi)
+Hạn mức tháng (USD giả lập)|Batas bulanan (USD simulasi)
+Hạ mức có tác dụng ngay.|Penurunan batas berlaku segera.
+Nâng mức phải chờ # giờ rồi bấm lưu lại để xác nhận.|Menaikkan batas harus menunggu # jam, lalu simpan lagi.
+Xác nhận nâng mức từ|Konfirmasi kenaikan mulai
+Lưu hạn mức|Simpan batas
+Tự khóa mua|Kunci pembelian saya
+Đã khóa thì không mở sớm được.|Kunci tidak bisa dibuka lebih awal.
+# giờ|# jam
+# ngày|# hari
+Vĩnh viễn|Permanen
+Lịch sử đơn|Riwayat pesanan
+Đơn|Pesanan
+Lúc|Waktu
+Gói chip|Paket chip
+Chưa có đơn nào.|Belum ada pesanan.
+Yêu cầu hoàn|Minta pengembalian
+Đã giao chip|Chip sudah dikirim
+Đang chờ thanh toán|Menunggu pembayaran
+Đã hủy|Dibatalkan
+Thanh toán lỗi|Pembayaran gagal
+Đã hoàn|Dikembalikan
+(thu # chip)|(# chip ditarik)
+Tài khoản này đang bị khóa mua.|Pembelian di akun ini dikunci.
+Bạn đã tự khóa mua vĩnh viễn.|Kamu sudah mengunci pembelian selamanya.
+Bạn đang tự khóa mua đến|Pembelianmu dikunci sampai
+Bạn đang tự khóa mua.|Pembelianmu dikunci.
+Đây là lần mua thêm trong ngày.|Ini pembelian tambahan hari ini.
+Bạn vẫn muốn mua?|Masih mau beli?
+Mô phỏng, không thu tiền.|Simulasi, tidak menarik uang.
+Bạn nhận # chip.|Kamu menerima # chip.
+Chip không đổi ra tiền.|Chip tidak bisa ditukar uang.
+Khóa mua và không thể mở sớm.|Pembelian akan dikunci dan tidak bisa dibuka lebih awal.
+Bạn chắc chứ?|Yakin?
+Đã giao chip vào ví (mô phỏng, không thu tiền).|Chip masuk dompet (simulasi, tanpa biaya).
+Đơn đang chờ thanh toán giả lập, chưa cộng chip.|Pesanan menunggu pembayaran simulasi; chip belum masuk.
+Đã hủy, không cộng chip.|Dibatalkan; chip tidak ditambah.
+Thanh toán giả lập bị lỗi, không cộng chip.|Pembayaran simulasi gagal; chip tidak ditambah.
+Đơn này đã xử lý rồi.|Pesanan ini sudah diproses.
+Mức nâng sẽ chờ # giờ.|Kenaikan menunggu # jam.
+Đã lưu hạn mức.|Batas disimpan.
+Đã khóa mua.|Pembelian dikunci.
+Cửa hàng mô phỏng không nhận thông tin thanh toán hay dữ liệu lạ.|Toko simulasi tidak menerima info pembayaran atau data asing.
+Thiếu khóa chống gửi trùng.|Kunci anti kirim ganda hilang.
+Khóa này đã dùng cho gói khác.|Kunci ini sudah dipakai untuk paket lain.
+Hãy xác nhận bạn từ # tuổi trước khi mua.|Konfirmasi usia # tahun atau lebih sebelum membeli.
+Gói này đang tạm ngừng.|Paket ini sedang tidak tersedia.
+Gói này vượt hạn mức mua trong ngày của bạn.|Paket ini melebihi batas beli harianmu.
+Gói này vượt hạn mức mua trong tháng của bạn.|Paket ini melebihi batas beli bulananmu.
+Đây là lần mua thêm trong ngày, cần xác nhận lại.|Pembelian tambahan hari ini perlu konfirmasi.
+Hạn mức không vượt # USD một ngày và # USD một tháng.|Batas tidak boleh melebihi # USD per hari dan # USD per bulan.
+Chọn thời gian khóa.|Pilih lama penguncian.
+Dữ liệu không hợp lệ|Data tidak valid
+Không có đơn này.|Pesanan itu tidak ada.
+Ví đã quá lớn.|Dompetmu terlalu besar.
+Ván của tôi: biên lai, tự kiểm, giới hạn chơi|Rondeku: bukti, periksa sendiri, batas bermain
+Máy #|Bot #
+Máy # +#|Bot # +#
+Mẻ Lưới Đầy dùng pháo lưới hải quân|Jala Penuh memakai meriam jaring angkatan laut
+bắn bọc lưới chì|menembakkan kapsul jaring timah
+kỹ năng Sonar|jurus: Sonar
+Lưới vét|Pukat tarik
+Đèn dụ|Lampu pemikat
+Long Cung dùng long pháo hoàng kim|Istana Naga memakai meriam naga emas
+bắn long châu và đinh ba|menembakkan mutiara naga dan trisula
+kỹ năng Trấn Hải|jurus: Segel Laut
+Lôi Long|Naga Petir
+Long Châu|Mutiara Naga
+Biển Băng dùng pháo băng hàn|Laut Beku memakai meriam es
+bắn lao băng|menembakkan tombak es
+kỹ năng Bão tuyết|jurus: Badai salju
+Mưa băng|Hujan es
+Hố băng|Lubang es
+Sông Nước Miền Tây dùng súng lao sông nước|Sungai Barat memakai senapan tombak sungai
+bắn lao móc có dây|menembakkan tombak bertali
+kỹ năng Nước ròng|jurus: Air surut
+Quăng chài|Jala lempar
+Rải cám|Tebar umpan
+Vực Sâu dùng pháo plasma vực thẳm|Jurang Laut memakai meriam plasma laut dalam
+bắn tia plasma|menembakkan sinar plasma
+kỹ năng Xung EMP|jurus: Denyut EMP
+Tia diệt|Sinar maut
+Hố xoáy|Pusaran
+Pháo lưới hải quân|Meriam jaring angkatan laut
+Long pháo hoàng kim|Meriam naga emas
+Pháo băng hàn|Meriam es
+Súng lao sông nước|Senapan tombak sungai
+Pháo plasma vực thẳm|Meriam plasma laut dalam
+bắn bọc lưới chì.|menembakkan kapsul jaring timah.
+Mỗi viên chỉ tính một con, hiệu ứng lan rộng chỉ là hình.|Tiap tembakan hanya untuk satu ikan; efek area cuma tampilan.
+Chạm hoặc giữ để bắn; phím mũi tên xoay súng, phím cách để bắn|Ketuk atau tahan untuk menembak; tombol panah memutar meriam, spasi menembak
+Kéo dải lưới tới luồng cá rồi thả tay|Seret jaring ke kawanan ikan lalu lepas
+Sét đánh các cá hệ số cao nhất đang hiện.|Petir menyambar ikan bernilai tertinggi di layar.
+Chạm màn để giáng sét|Ketuk layar untuk menyambar
+Kéo vùng mưa băng tới đàn cá rồi thả tay|Seret hujan es ke kawanan ikan lalu lepas
+Kéo miệng chài tới đàn cá rồi thả tay|Seret mulut jaring ke kawanan ikan lalu lepas
+Kéo để ngắm tia từ nòng súng rồi thả tay|Seret untuk membidik sinar dari moncong lalu lepas
+Vùng đánh chưa có cá, không tốn chip|Tak ada ikan di area itu; chip tidak terpakai
+một dải lưới quét ngang cả màn.|pita jaring menyapu seluruh layar.
+sét đánh các con hệ số cao nhất đang hiện.|petir menyambar ikan bernilai tertinggi di layar.
+mưa lao băng trong một vòng tròn.|hujan tombak es di dalam lingkaran.
+quăng chài chụp một vòng rộng.|jala lempar menutup lingkaran luas.
+tia plasma xuyên thẳng từ nòng súng.|sinar plasma menembus lurus dari moncong.
+thả đèn gọi thêm đàn cá và dụ cá tụ quanh đèn|menurunkan lampu yang memanggil lebih banyak ikan ke sekitarnya
+hút cá đang bơi về một chỗ (trừ con rồng dài)|menyedot ikan ke satu titik (kecuali naga panjang)
+phá hố băng cho đàn cá ùa lên|memecah es agar ikan bermunculan
+rải cám gọi thêm đàn cá|menebar umpan untuk memanggil ikan
+Bấm nút|Tekan tombol
+kéo tới chỗ muốn rồi thả tay.|seret ke tempat tujuan lalu lepas.
+Bấm nút rồi chạm màn.|Tekan tombol lalu ketuk layar.
+Mỗi con trúng tính là một viên cùng mức đạn|Tiap ikan yang kena dihitung satu tembakan dengan taruhan sama
+tối đa # con; số chip trừ hiện trên màn trước khi thả.|maksimal # ekor; biaya chip tampil sebelum dilepas.
+Hồi # giây.|Jeda # detik.
+cá đứng yên # giây|ikan diam # detik
+cá bơi chậm lại # giây|ikan melambat # detik
+hồi # giây.|jeda # detik.
+Kỹ năng không đổi tỉ lệ bắt|Jurus tidak mengubah peluang tangkap
+mỗi viên trúng cá luôn trả về lý thuyết #%.|pengembalian teoretis per tembakan kena selalu #%.
+mỗi viên trúng cá luôn trả về lý thuyết từ #% đến #% tùy loài.|pengembalian teoretis per tembakan kena selalu #% sampai #% tergantung jenis.
+Tỉ lệ bắt mỗi viên trúng của từng loài ghi dưới tên loài ở trên; bắt được thì nhận mức đạn nhân hệ số.|Peluang tangkap tiap jenis per tembakan kena tertulis di bawah namanya; tangkapan membayar taruhan kali pengali.
+Trả về lý thuyết trên mỗi viên trúng cá từ #% đến #% tùy loài|Pengembalian teoretis per tembakan kena #% sampai #% tergantung jenis
+Trả về lý thuyết trên mỗi viên trúng cá #%|Pengembalian teoretis per tembakan kena #%
+không phụ thuộc người chơi hay các viên trước.|tidak tergantung pemain atau tembakan sebelumnya.
+# viên|# peluru
+bắn #|ditembak #
+bắt #%|tangkap #%
+Thắng|Menang
+Bánh xe # ô|Roda # petak
+Đặt nhịp #|Pasang tahap #
+Kết quả|Hasil
+Các bước của ván|Langkah ronde
+Mỗi ván|Per ronde
+Mỗi thẻ|Per kartu
+giữ tối ưu|dengan tahan optimal
+GIỮ|TAHAN
+Hệ số theo từng lần nổ liên tiếp|Pengali tiap ledakan beruntun
+sau đó giữ x#.|lalu tetap x#.
+Mức Dễ|Tingkat Mudah
+Mức Vừa|Tingkat Sedang
+Mức Khó|Tingkat Sulit
+Mức Cực khó|Tingkat Ekstrem
+mỗi tầng # ô|# petak per lantai
+# ô bẫy.|# petak jebakan.
+MINH HỌA|ILUSTRASI
+Cảnh dựng sẵn|Adegan rekaan
+không phải kết quả thật|bukan hasil asli
+Chưa lưu được|Belum tersimpan
+Mất kết nối.|Koneksi terputus.
+Nếu ván đã được tính|Jika ronde sudah dihitung
+số chip sẽ tự cập nhật khi có mạng lại.|chip akan diperbarui saat koneksi kembali.
+Xóa hẳn tài khoản này?|Hapus akun ini selamanya?
+Không lấy lại được.|Tidak bisa dikembalikan.
+Còn ván đang dở|Masih ada ronde berjalan
+chơi nốt đã.|selesaikan dulu.
+Cửa hoặc mức đặt không hợp lệ.|Petak atau taruhan tidak valid.
+Nước đi không hợp lệ.|Langkah tidak valid.
+Tỉ lệ trả vừa đổi.|Tingkat bayaran baru saja berubah.
+Đóng trò rồi mở lại để xem mức mới.|Tutup lalu buka lagi game untuk melihat nilai baru.
+Số chip sai|Jumlah chip salah
+Nổ hũ vừa đổi.|Pengaturan jackpot baru saja berubah.
+đóng trò rồi mở lại.|tutup lalu buka lagi game.
+Đóng trò rồi mở lại.|Tutup lalu buka lagi game.
+Loạt đạn không hợp lệ.|Rentetan tembakan tidak valid.
+Giá pháo vừa đổi.|Harga meriam baru saja berubah.
+Thiếu mã ván.|ID ronde hilang.
+Trò này chưa chạy ở máy chủ.|Game ini belum berjalan di server.
+Mã trong hình đã hết hạn.|Kode gambar sudah kedaluwarsa.
+Nhập mã mới nhé.|Masukkan kode baru.
+Mã trong hình chưa đúng.|Kode gambar salah.
+Số điện thoại chưa đúng.|Nomor telepon tidak valid.
+Nhập số di động Việt Nam|Masukkan nomor ponsel Vietnam
+ví dụ # # #.|contoh # # #.
+Mỗi người giữ tối đa # hợp đồng # cùng lúc.|Tiap orang maksimal memegang # kontrak # sekaligus.
+Không có gói này.|Paket itu tidak ada.
+Không tự giới thiệu chính mình được.|Tidak bisa mereferensikan diri sendiri.
+Không có bộ mã này.|Set kode itu tidak ada.
+Hạn mã không hợp lệ hoặc dài hơn hạn của bộ.|Masa berlaku tidak valid atau melebihi masa set.
+Bộ này chỉ còn # mã.|Set ini tinggal # kode.
+Ngày bắt đầu phải trước ngày kết thúc.|Tanggal mulai harus sebelum tanggal akhir.
+Chọn khoảng tối đa # năm.|Pilih rentang maksimal # tahun.
+Ngày không hợp lệ.|Tanggal tidak valid.
+Bạn không được tạo mã trong bộ này.|Kamu tidak boleh membuat kode di set ini.
+Bạn còn tạo được # mã trong bộ này.|Kamu masih bisa membuat # kode di set ini.
+Bạn không có mã này.|Kode itu bukan milikmu.
+Quản trị đã khóa mã này.|Admin telah mengunci kode ini.
+Không có mã này.|Kode itu tidak ada.
+Số mã là số nguyên từ # đến #.|Jumlah kode harus bilangan bulat # sampai #.
+Không có bàn này|Meja itu tidak ada
+Bạn đang mở quá nhiều bàn Live.|Terlalu banyak meja Live terbuka.
+Bàn Live đang đầy|Meja Live penuh
+thử lại sau.|coba lagi nanti.
+Bạn vừa đổi tài khoản ở tab khác.|Kamu ganti akun di tab lain.
+Số chip không hợp lệ.|Jumlah chip tidak valid.
+Thiếu mã lệnh.|ID perintah hilang.
+Đóng bàn rồi mở lại|Tutup lalu buka lagi meja
+hoặc đợi ván sau.|atau tunggu ronde berikutnya.
+Cửa hoặc số chip không hợp lệ.|Petak atau jumlah chip tidak valid.
+Đặt quá nhiều lần trong một ván.|Terlalu banyak taruhan dalam satu ronde.
+Mỗi ván đặt tối đa # chip.|Taruhan maksimal per ronde # chip.
+Ví chỉ còn # chip.|Dompetmu hanya berisi # chip.
+Ví ở bàn đã quá lớn.|Dompet meja terlalu besar.
+Khuyến mãi này không còn nữa|Promo ini sudah tidak tersedia
+Máy chủ đang bận|Server sedang sibuk
+đợi vài giây rồi thử lại.|tunggu beberapa detik lalu coba lagi.
+Thử quá nhiều lần.|Terlalu banyak percobaan.
+Đợi # phút rồi thử lại.|Tunggu # menit lalu coba lagi.
+Không có người chơi này|Pemain itu tidak ada
+Không có quyền|Tidak diizinkan
+Đại lý|Agen
+Súng và đạn|Senjata dan peluru
 `);
