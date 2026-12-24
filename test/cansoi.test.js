@@ -71,3 +71,29 @@ test('kiem ca so theo nhip cung tu ngung', async t => {
   assert.match((await cs.soi()).join(), /không rõ nguồn/);
   assert.notEqual(app.q('SELECT co FROM dung_cuoc').get().co, null);
 });
+
+test('mot lan soi hong khong tat viec canh so: nhip sau van soi va ngung cuoc khi lech', async t => {
+  const { app, nguoi } = await mo(t, taoDev, { canSoi: true }), a = await nguoi('cs_6'), { taoCanSoi } = require('../dev/cansoi.js');
+  let n = 0; const that = app.soCai.doiChieuNen, loi = console.error; console.error = () => {}; t.after(() => { console.error = loi; });
+  taoCanSoi({ store: { ...app, soCai: { ...app.soCai, doiChieuNen: () => ++n === 1 ? Promise.reject(new Error('luong phu loi')) : that() } }, Err: Error, admin: x => x, casino: app.casino, nhip: 50 });
+  app.q("UPDATE players SET w = json_set(w, '$.chip', 1) WHERE id = ?").run(a.id);
+  for (let i = 0; i < 100 && app.q('SELECT co FROM dung_cuoc').get().co === null; i++) await new Promise(r => setTimeout(r, 50));
+  assert.ok(n >= 2); assert.match(app.q('SELECT co FROM dung_cuoc').get().co, /không rõ nguồn/);
+});
+
+test('nguoi choi khong tu lam ngung cuoc duoc: gui vi gia, dang ky kem chip, xoa tai khoan, chuyen chip Live, gui song song', async t => {
+  const { app, nguoi } = await mo(t), a = await nguoi('cs_7'), b = await nguoi('cs_8'), ver = p => app.q('SELECT ver FROM players WHERE id = ?').get(p.id).ver;
+  const w = JSON.parse(app.q('SELECT w FROM players WHERE id = ?').get(a.id).w);
+  for (const chip of [9e9, -5, 1.5, 'x', null]) await a.goi('PUT', 'save', { uid: a.id, ver: ver(a), w: { ...w, chip, devCong: 1e6, devBu: 1e6, doi: 1e6, live: { khobau: { bet: 1e6, done: false } } } });
+  await Promise.all(Array.from({ length: 8 }, () => a.goi('POST', 'live/nap', { uid: a.id, ver: ver(a), so: 500 })));
+  await Promise.all(Array.from({ length: 8 }, () => a.goi('POST', 'live/rut', { uid: a.id, ver: ver(a) })));
+  const v = app.q('SELECT chip, nap, rut FROM lv_vi WHERE pid = ?').get(a.id); assert.deepEqual([v.chip, v.nap, v.rut], [0, 500, 500]); // moi dot chi mot lenh an
+  a.ver = ver(a); await Promise.all(Array.from({ length: 8 }, () => a.tx()));
+  assert.equal(app.q('SELECT COUNT(*) n FROM choi_van WHERE pid = ?').get(a.id).n, 1);
+  await a.goi('POST', 'checkin', { uid: a.id, ver: ver(a) }); await a.goi('POST', 'quay', { uid: a.id, ver: ver(a) }); await a.goi('POST', 'doidiem', { uid: a.id, ver: ver(a) });
+  assert.equal((await a.goi('POST', 'xoataikhoan', { uid: a.id, pass: 'mat-khau-thu-1' })).status, 200);
+  assert.equal((await a.goi('POST', 'register', { name: 'cs_9', pass: 'mat-khau-thu-1', w: { ...w, chip: 5e6 } })).status, 200);
+  const { taoCanSoi } = require('../dev/cansoi.js');
+  assert.deepEqual(await taoCanSoi({ store: app, Err: Error, admin: x => x, casino: app.casino }).soi(), []);
+  assert.equal((await b.tx()).status, 200);
+});

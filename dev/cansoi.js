@@ -47,7 +47,8 @@ function taoCanSoi({ store, Err, admin, bao = () => {}, casino, nhip = 60000 }) 
     throw new Err(403, 'Tạm ngừng nhận cược để đối chiếu sổ chip. Ván đang dở vẫn chơi nốt được.', { dungCuoc: true });
   }
   const soi = async () => { const l = await kiemHet(); if (l.length) phat(l.join('; ')); return l; };
-  const hen = setInterval(() => soi().catch(e => { clearInterval(hen); if (db.isOpen !== false) console.error(e); }), nhip);
+  // Mot lan soi hong (luong phu loi, o dia ban) thi nhip sau soi lai: khong duoc tu tat viec canh so
+  const hen = setInterval(() => soi().catch(e => { if (db.isOpen === false) clearInterval(hen); else console.error(e); }), nhip);
   hen.unref();
   return {
     chan, soi,

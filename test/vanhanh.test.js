@@ -181,3 +181,14 @@ test('tiếng Anh: mọi chuỗi của người chơi ở hai trang đều dịc
     ...[...doc('cuahang.js').split("'GET /api/admin/ch'")[0].matchAll(/loi\(\d+, '([^']+)'/g)].map(x => x[1]), ...[...doc('hotro.js').split("'GET /api/admin/ht'")[0].matchAll(/loi\(\d+, '([^']+)'/g)].map(x => x[1])];
   for (const s of thu) assert.doesNotMatch(c.enDich(s), /[ăâđêôơưạ-ỹ]/i, s);
 });
+
+test('tự xóa tài khoản: tin và nhật ký hỗ trợ không còn giữ tên khách', async t => {
+  const m = await mo(t), p = await m.nguoi('khach_xoa'), q = await m.quan();
+  const id = (await p.post('ht/gui', { loai: 'khac', tieude: 'Câu hỏi thử', noidung: 'Nội dung câu hỏi thử.' })).j.id;
+  const xem = async () => (await q.get('admin/ht/phieu?id=' + id)).j;
+  assert.equal((await xem()).tin[0].ai, 'khach_xoa');
+  assert.equal((await p.post('xoataikhoan', { uid: p.id, pass: MK })).status, 200);
+  assert.doesNotMatch(JSON.stringify(m.app.q('SELECT ai FROM ht_tin UNION ALL SELECT ai FROM ht_log').all()), /khach_xoa/);
+  const r = await xem();
+  assert.doesNotMatch(JSON.stringify([r.tin, r.log, r.khach]), /khach_xoa/);
+});

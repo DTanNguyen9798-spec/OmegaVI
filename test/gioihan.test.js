@@ -100,3 +100,36 @@ test('Casino Live: dat cuoc bi chan boi gioi han', async t => {
   assert.equal((await dat(30)).status, 403); // cong don trong van
   assert.equal((await dat(20)).status, 200);
 });
+
+test('ban ca: gioi han moi van tinh ca me luoi, chia nho loat dan khong lach duoc', async t => {
+  const { nguoi } = await mo(t), a = await nguoi('gh_6'), L = hopLuat;
+  const ca = L('luLoai()[0].id'), muc = L('luSanhDs()[0].muc[0]'), ban = n => a.choi('luoi', { viec: 'ban', ti: L('luLoai().map(luChet)'), hu: null, dan: Array(n).fill([muc, ca, 0]) });
+  await a.dat({ moiVan: muc * 3 });
+  assert.equal((await ban(2)).status, 200);
+  const chip = a.w().chip, r = await ban(2);
+  assert.equal(r.status, 403); assert.equal(r.json.gioiHan, true); assert.equal(a.w().chip, chip);
+  assert.equal((await ban(1)).status, 200);
+  assert.equal((await ban(1)).status, 403);
+  assert.equal((await a.choi('luoi', { viec: 'keo' })).status, 200); // keo luoi van duoc, me moi tinh lai tu dau
+  assert.equal((await ban(3)).status, 200);
+});
+
+test('Casino Live: xoa cuoc truoc khi khoa thi khong tinh vao tong cuoc ngay; van mo tu hom truoc thi khong tru', async t => {
+  const { nguoi, app } = await mo(t, taoDev, { live: { nhip: { dat: 60000 } } }), a = await nguoi('gh_7');
+  await a.goi('POST', 'live/nap', { uid: a.id, ver: a.ver, so: 1000 });
+  await a.dat({ moiNgay: 100 });
+  const c = new AbortController(); t.after(() => c.abort());
+  await fetch(`http://127.0.0.1:${app.server.address().port}/api/live/nghe?ban=sicbo`, { headers: { cookie: a.ck }, signal: c.signal });
+  const b = app.casino.ban.sicbo;
+  for (let i = 0; i < 100 && b.pha !== 'dat'; i++) await new Promise(r => setTimeout(r, 20));
+  const dat = v => a.goi('POST', 'live/dat', { uid: a.id, ban: 'sicbo', ma: crypto.randomUUID(), van: b.van, cua: { tai: v } }), xoa = () => a.goi('POST', 'live/xoa', { uid: a.id, ban: 'sicbo', van: b.van });
+  const homNay = async () => (await a.goi('GET', 'gioihan')).json.homNay.dat;
+  assert.equal((await dat(80)).status, 200); assert.equal((await dat(30)).status, 403);
+  // Gui song song: chi mot lenh xoa duoc tru
+  const l = await Promise.all([xoa(), xoa(), xoa()]); assert.ok(l.every(r => r.status === 200)); assert.equal(await homNay(), 0);
+  // Song song nhieu lenh dat: khong lenh nao vuot tong ngay
+  const d = await Promise.all(Array.from({ length: 6 }, () => dat(40)));
+  assert.equal(d.filter(r => r.status === 200).length, 2); assert.equal(await homNay(), 80);
+  b.van -= 2 * 864e5; app.q('UPDATE lv_cuoc SET van = ? WHERE pid = ?').run(b.van, a.id);
+  assert.equal((await xoa()).status, 200); assert.equal(await homNay(), 80);
+});

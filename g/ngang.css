@@ -52,11 +52,14 @@
 #dlg.g-poker #body>.table{width:100%;margin:44px 0 0;gap:4px;padding-inline:6px}
 #dlg.g-poker .pk-la{min-width:0;flex:0 1 64px;height:auto;aspect-ratio:80/113}
 #dlg.g-poker .pays{margin-top:6px;gap:2px 6px;font-size:12px}
+/* bang he so xuong duoi nam la o cot trai (con trong), chip va nut Chia bai khong con de nhau. :is(#body,...) de thang luat chung o tren */
+#dlg.g-poker #body>:is(.table,#_){grid-row:1/4}
+#dlg.g-poker #body>:is(.pays,#_){grid-column:1;grid-row:4/11;align-self:start;grid-template-columns:1fr;line-height:1.15}
 #dlg.g-phom #body>.pm-felt{width:100%;margin:44px 0 0}
 }
 
 /* bánh xe: vòng quay bên trái, bàn đặt và chip bên phải (bàn 14 cột cần rộng từ 760px) */
-@media (max-height:500px) and (orientation:landscape) and (min-width:760px){
+@media (max-height:500px) and (orientation:landscape) and (min-width:720px){
 #dlg.g-roulette{width:96vw;max-width:none;padding:8px 12px}
 #dlg.g-roulette #body{display:grid;grid-template-columns:200px minmax(0,1fr);grid-template-rows:repeat(5,auto) 1fr;column-gap:12px;align-content:start}
 #dlg.g-roulette #body>*{grid-column:1;min-width:0}
