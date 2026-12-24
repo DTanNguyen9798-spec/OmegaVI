@@ -123,3 +123,14 @@ test('2000 van bon may: chay het, dung mot nguoi nhat, du 52 la', () => {
   console.log('thong ke 2000 van:', JSON.stringify({ u: r.u, mom: r.mom, an: r.eat, gui: r.sent }));
   assert.ok(r.eat > 0 && r.sent > 0);
 });
+
+test('bo bai moi: la, lung va lung luc lat deu khong con la SVG cu', () => {
+  const b = load('g/ban.js', 'g/phom.js');
+  const [k, bay, lung, du] = JSON.parse(b.run(`JSON.stringify([pmLa([13, 3]), pmLa([7, 0]), pmLa(null), deck().every(c => pmLa(c).includes('class="bn-la pc"') && pmLa(c).includes('aria-label="' + pmName(c) + '"'))])`));
+  assert.match(k, /kdo\.webp/);
+  assert.doesNotMatch(bay, /<image/, 'la so khong tai anh, ve lai nhe');
+  assert.match(lung, /class="pc".*lung\.webp/);
+  assert.ok(du);
+  // hdLat (mini.js) dat lung cu; pmLat phai thay bang lung moi
+  assert.ok(b.run(`(() => { const l = { innerHTML: cardSvg(null) }; pmLat({ querySelector: s => s === '.hd-lung' ? l : null }); return l.innerHTML === pmLa(null); })()`));
+});

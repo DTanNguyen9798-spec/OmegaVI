@@ -223,6 +223,9 @@ let pmTimer, pmSel = null, pmSort = 0;
 let pmPhat = null;
 const pmState = () => pmPhat ? pmPhat.g : w.live.phom;
 const pmAva = p => `<span class="pm-ava">${PM_WHO[p][1] ? `<svg viewBox="0 0 100 100" aria-hidden="true">${pmChan(PM_WHO[p][1])}</svg>` : bcIcon('cua')}</span>`;
+// Bo bai moi chung (bnLa, g/ban.js) va lung trong dong; khi test khong nap g/ban.js thi la SVG cu
+const pmLa = c => typeof bnLa !== 'function' ? cardSvg(c) : c ? bnLa(c).replace('class="bn-la"', 'class="bn-la pc"')
+  : '<svg class="pc" viewBox="0 0 63 88" role="img" aria-label="Bài úp"><image href="assets/generated/longho/lop/lung.webp" width="63" height="88" preserveAspectRatio="none"/></svg>';
 const pmMini = (c, cls = '') => `<span class="pm-mini ${c[1] > 1 ? 'red' : ''} ${cls}" role="img" aria-label="${pmName(c)}">${face(c[0])}<i>${'♠♣♦♥'[c[1]]}</i></span>`;
 const pmByRank = (a, b) => pmV(a) - pmV(b) || a[1] - b[1];
 const pmBySuit = (a, b) => a[1] - b[1] || pmV(a) - pmV(b);
@@ -272,11 +275,11 @@ function pmDraw(fx, msg) {
   const hand = view?.order.map(c => {
     const k = pmKey(c), m = view.group.get(k);
     const cls = [m === undefined ? '' : `meld m${m}`, pmSel === k ? 'sel' : '', eaten.has(k) ? 'ate' : '', can && !legal.has(k) ? 'lock' : ''].join(' ');
-    return `<button class="pm-card ${cls}" data-pm="${k}" aria-pressed="${pmSel === k}" aria-label="${pmName(c)}">${cardSvg(c)}</button>`;
+    return `<button class="pm-card ${cls}" data-pm="${k}" aria-pressed="${pmSel === k}" aria-label="${pmName(c)}">${pmLa(c)}</button>`;
   }).join('') ?? '';
   const center = !g ? `<p class="pm-hello">Bàn đã sẵn, chọn mức rồi chia bài</p>` : g.done ? `<ol class="pm-res">${pmRank(g).map(r => `<li class="${r.p === g.winner ? 'first' : ''}"><span>${PM_WHO[r.p][0]}</span><b>${pmScoreText(g, r)}</b></li>`).join('')}</ol>`
-    : `<div class="pm-mid"><span class="pm-stock">${cardSvg(null)}<small>Nọc ${g.stock.length}</small></span>
-      <span class="pm-last ${eatable ? 'hot' : ''}">${g.last ? cardSvg(g.last.c) : '<i></i>'}<small>${g.last ? PM_WHO[g.last.p][0] + ' đánh' : 'Chưa có lá'}</small></span></div>`;
+    : `<div class="pm-mid"><span class="pm-stock">${pmLa(null)}<small>Nọc ${g.stock.length}</small></span>
+      <span class="pm-last ${eatable ? 'hot' : ''}">${g.last ? pmLa(g.last.c) : '<i></i>'}<small>${g.last ? PM_WHO[g.last.p][0] + ' đánh' : 'Chưa có lá'}</small></span></div>`;
 
   $('body').innerHTML = `<h2>Phỏm</h2>${balance(pmPhat?.chip)}<div class="pm-felt"><div class="pm-foes">${[3, 2, 1].map(p => pmSeat(g, p)).join('')}</div>
     ${center}${g ? `<div class="pm-me ${mine ? 'on' : ''}">${pmPile(g, 0)}${pmMeldHtml(g, 0)}${g.done && g.hands[0].length ? `<div class="pm-left">${view.order.map(c => pmMini(c)).join('')}</div>` : ''}</div>` : ''}</div>
@@ -339,15 +342,17 @@ function pmMyTake(eat) {
 // ===== Dien: do cho cu truoc khi ve lai roi cho bai bay sang cho moi =====
 const pmGhe = p => hdO(p ? `[data-ghe="${p}"] .pm-ava` : '.pm-me');
 const pmDo = () => ({ tay: new Map([...document.querySelectorAll('[data-pm]')].map(b => [+b.dataset.pm, hdO(b)])), noc: hdO('.pm-stock .pc'), la: hdO('.pm-last .pc') });
+// Lat bai voi lung bo moi (hdLat trong mini.js dung lung cu)
+const pmLat = (b, ...o) => { hdLat(b, ...o); const l = b.querySelector('.hd-lung'); if (l) l.innerHTML = pmLa(null); };
 const pmGop = (g, den) => [0, 1, 2, 3].forEach(p => hdChip(p ? pmGhe(p) : hdO(HD_VI), den, { n: 2, gia: g.bet, ms: 340, nay: false }));
 function pmBay(g, fx, cu) {
   if (hdTat()) return;
-  const p = fx.p, lung = cardSvg(null), felt = document.querySelector('.pm-felt'), tay = [...document.querySelectorAll('[data-pm]')];
+  const p = fx.p, lung = pmLa(null), felt = document.querySelector('.pm-felt'), tay = [...document.querySelectorAll('[data-pm]')];
   if (fx.deal) {
     const noc = hdO('.pm-stock .pc') || hdDiem(...hdTam(hdO(felt)), 52);
     pmGop(g, '.pm-stock');
     for (let i = 0; i < 6; i++) for (let q = 1; q < 4; q++) hdBay(lung, noc, hdDiem(...hdTam(pmGhe(q)), 34), { ms: 240, cho: 140 + i * 105 + q * 28, xoay: 220, cong: 10, mo: true, an: true });
-    tay.forEach((b, i) => { const cho = 140 + i * 70; hdDen(b, noc, { ms: 280, cho, xoay: -170, cong: 0, an: true }); hdLat(b, cho + 200, 220); });
+    tay.forEach((b, i) => { const cho = 140 + i * 70; hdDen(b, noc, { ms: 280, cho, xoay: -170, cong: 0, an: true }); pmLat(b, cho + 200, 220); });
     hdSau(130, () => window.sfx?.('deal', .7)); hdSau(850, () => window.sfx?.('flip'));
     return;
   }
@@ -356,10 +361,10 @@ function pmBay(g, fx, cu) {
   if (fx.type === 'draw') {
     hdNay('.pm-stock .pc', .9);
     if (p) hdBay(lung, cu.noc, hdDiem(...hdTam(pmGhe(p)), 34), { ms: 330, xoay: 160, mo: true, xong: () => hdNay(`[data-ghe="${p}"] .pm-ava`, 1.12) });
-    else if (moi) { hdDen(moi, cu.noc, { ms: 320, xoay: 170, cong: 30 }); hdLat(moi, 200, 240); }
+    else if (moi) { hdDen(moi, cu.noc, { ms: 320, xoay: 170, cong: 30 }); pmLat(moi, 200, 240); }
   } else if (fx.type === 'eat') {
     const den = p ? hdDiem(...hdTam(pmGhe(p)), 40) : moi;
-    if (p) hdBay(cardSvg(fx.c), cu.la, den, { ms: 380, xoay: -200, mo: true }); else hdDen(moi, cu.la, { ms: 360, xoay: -200 });
+    if (p) hdBay(pmLa(fx.c), cu.la, den, { ms: 380, xoay: -200, mo: true }); else hdDen(moi, cu.la, { ms: 360, xoay: -200 });
     hdSau(375, () => { hdNo(den, { n: 14, luc: 70 }); hdChu('Ăn', p ? pmGhe(p) : den); if (p) hdRung(`[data-ghe="${p}"]`, 5); });
   } else if (fx.type === 'out') {
     hdDen(document.querySelector('.pm-last .pc'), p ? pmGhe(p) : cu.tay.get(pmKey(fx.c)), { ms: 300, xoay: p ? 200 : -30, cong: 40 });
