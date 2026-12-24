@@ -25,7 +25,7 @@ Viết ngày 24/12/2026 cho người không phải lập trình viên. **Không 
 | Gửi lại lệnh cũ | Nhận thưởng hai lần | Mỗi lần lưu có số thứ tự, lệnh cũ bị từ chối. Cược Live và lệnh cộng trừ của quản trị có mã riêng | Không thấy | Xanh |
 | Tài khoản ảo, cày giới thiệu và khuyến mãi | Phát chip cho một người nhiều lần | Tối đa 10 lần đăng ký mỗi địa chỉ mạng trong một giờ, cảnh báo khi quá 8. Captcha 5 số (chỉ bản DEV) | Đổi mạng là qua. Captcha số chỉ chặn bot đơn giản, LIVE chưa có. Số điện thoại chưa xác minh | Vàng |
 | Thông đồng | Hai nick đặt hai cửa đối nhau, lấy hoa hồng gần như không mất gì | Chưa có gì chặn hẳn | Xem "Yêu cầu cho phần khác" | Đỏ trước khi đưa hoa hồng lên LIVE |
-| Dò mật khẩu | Chiếm tài khoản | Sai 5 lần thì khóa 15 phút, giới hạn theo mạng và theo tên. Từ chối mật khẩu quá dễ đoán. Mật khẩu lưu dạng băm | Chưa so với danh sách mật khẩu đã lộ. Người chơi chưa có hai lớp và chưa tự lấy lại được mật khẩu | Vàng |
+| Dò mật khẩu | Chiếm tài khoản | Sai 5 lần thì khóa 15 phút, giới hạn theo mạng và theo tên. Từ chối mật khẩu quá dễ đoán. Mật khẩu lưu dạng băm | Chưa so với danh sách mật khẩu đã lộ. Người chơi chưa có hai lớp. Lấy lại mật khẩu mới có trên DEV | Vàng |
 | Chiếm phiên đăng nhập | Dùng tài khoản không cần mật khẩu | Cookie trang web không đọc được, chỉ gửi trong trang mình, chỉ qua HTTPS khi `HTTPS=1`. Đổi mật khẩu thì các máy khác bị đăng xuất. Quản trị bỏ quên 60 phút thì hết phiên | Máy người dùng nhiễm mã độc thì không chặn được | Xanh |
 | XSS (chèn mã vào trang) | Điều khiển trình duyệt người khác | Tên chỉ nhận chữ, số, gạch dưới. Chữ của người dùng được khử trước khi hiện. CSP chỉ cho chạy mã của trang | Hơn 200 chỗ dựng giao diện bằng chuỗi, mới rà bằng mắt chứ chưa có công cụ. Kiểu chữ viết thẳng trong trang vẫn được phép | Vàng |
 | CSRF (trang lạ bấm hộ) | Đổi dữ liệu khi bạn đang đăng nhập | Lệnh từ trang khác hoặc không rõ nguồn đều bị từ chối | Không thấy | Xanh |
@@ -67,6 +67,13 @@ Thử lại bất cứ lúc nào: `node --test test/phongthu.test.js` và `node 
 - **Nhật ký:** `node server.js --kiem-nhat-ky` in ra "dấu cuối". Chép dấu này ra ngoài mỗi tuần: nếu ai cắt mất đoạn cuối nhật ký thì dấu sẽ khác, còn máy không tự biết được. Người lấy được cả tệp `khoa-bi-mat` thì làm giả được nhật ký.
 - **Cảnh báo** hiện ở mục Bảo vệ và cửa sổ máy chủ. Chưa gửi về điện thoại.
 - **Người chơi** đổi mật khẩu và xóa tài khoản trong menu. Xóa là bỏ tên, số điện thoại, chip; dòng sổ và nhật ký cũ vẫn giữ để đối chiếu, trong đó còn tên cũ.
+
+## Lấy lại mật khẩu (chỉ DEV)
+Không cần email hay SMS. LIVE chưa có.
+- **Mã khôi phục** 20 ký tự, hiện một lần lúc đăng ký, máy chủ chỉ giữ dạng băm, dùng xong đổi mã khác. Đổi mật khẩu thì mã cũ hết hiệu lực; cấp lại ở trang **Quên mật khẩu** (phải gõ mật khẩu).
+- **Mất mã:** khách gửi yêu cầu và giữ mã phiếu. Chỉ **Chủ** duyệt (trang quản trị, **Khôi phục mật khẩu**). Phải chờ 24 giờ; chủ tài khoản thấy báo, hủy được, còn đăng nhập hay chơi thì phiếu không dùng được. "Bị chiếm" thì không chờ và đăng xuất mọi máy.
+- Trang khôi phục trả lời giống nhau dù tên có hay không. **Ô đăng ký vẫn báo "Tên này đã có người dùng"** nên vẫn dò được tên nào đã có.
+- Hở: Chủ duyệt nhầm là mất tài khoản; khách không đăng nhập trong 24 giờ thì không biết có người gửi yêu cầu giả.
 
 ## Yêu cầu cho phần khác
 **Máy chủ giữ chip** (Đỏ)

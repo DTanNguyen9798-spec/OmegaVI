@@ -19,7 +19,11 @@ Chip chỉ để chơi, không đổi ra tiền, quà hay hàng hóa, không chu
 Cửa hàng chip có thu tiền thật không?|Does the chip shop charge real money?
 Cửa hàng là bản mô phỏng, không thu tiền và không hỏi số thẻ.|The shop is a simulation. It charges nothing and never asks for a card number.
 Tôi quên mật khẩu thì làm sao?|What if I forget my password?
-Hiện chưa tự đặt lại được.|Self-service reset is not available yet.
+Bấm Quên mật khẩu ở sảnh.|Tap "Forgot password" in the lobby.
+Dùng mã khôi phục được cấp lúc tạo tài khoản, hoặc gửi yêu cầu để người quản lý duyệt.|Use the recovery code issued when the account was created, or send a request for an administrator to approve.
+Quên mật khẩu?|Forgot password?
+Có yêu cầu đặt lại mật khẩu tài khoản của bạn.|Someone asked to reset the password of your account.
+Xem ngay|Check now
 Hãy liên hệ người quản lý game.|Please contact the game operator.
 Ai được chơi?|Who may play?
 Chỉ người từ # tuổi.|Only people aged # and over.
