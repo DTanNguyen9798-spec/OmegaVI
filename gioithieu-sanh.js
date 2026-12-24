@@ -3,6 +3,7 @@
   const goc = new URLSearchParams(location.search).get('gt') || '';
   let ma = goc.slice(0, 20);
   const body = document.getElementById('body');
+  document.getElementById('lobby').insertAdjacentHTML('beforebegin', '<p style="margin:10px 0"><a class="go" href="gioithieu.html" style="display:block;text-align:center;text-decoration:none">Mã giới thiệu và hoa hồng</a></p>');
   new MutationObserver(() => {
     const f = body.querySelector('form.tkf');
     if (f?.elements.carry && !f.elements.ma_gt) {

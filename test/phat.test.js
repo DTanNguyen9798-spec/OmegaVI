@@ -97,6 +97,18 @@ test('thống kê: theo nguồn, hoạt động, sự kiện; đổi điểm san
   assert.deepEqual([v.ngay, v.nay, v.moi], [1, 10000, 20000]);
 });
 
+test('mã đại lý: bị chặn bởi mức của mã khuyến mãi theo cấp, ghi riêng nguồn khuyến mãi', async t => {
+  const m = await may(t, taoD), { app, a, dat } = m;
+  const bo = await a('POST', 'api/admin/km/bo', { bo: { ten: 'Bộ thử', reward: 'chip', amount: 300, luot: 5, moiDaiLy: 10, tong: 10, moiNguoi: 1, tu: '', den: '', han: 30, chiNhanh: false, bat: true, caps: [], dl: [] }, reason: 'thử trần' });
+  assert.equal(bo.status, 200, bo.chu); const tao = await a('POST', 'api/admin/km/tao', { bo: bo.j.id, so: 1, luot: 5, han: '', reason: 'thử trần' }); assert.equal(tao.status, 200, tao.chu);
+  const ma = app.q('SELECT ma FROM km_ma').get().ma, p = m.nguoi();
+  await dat('hd:khuyenmai', { capMay: 200 }); assert.match((await p.goi('POST', 'code', { code: ma })).j.error, /hết mức/);
+  await dat('hd:khuyenmai', { capMay: 300 }); assert.equal((await p.goi('POST', 'code', { code: ma })).status, 200);
+  assert.equal((await m.nguoi().goi('POST', 'code', { code: ma })).status, 400);
+  const x = (await a('GET', 'api/admin/phat/bc')).j;
+  assert.deepEqual(x.nguon.map(y => [y.nguon, y.phat]), [['khuyenmai', 300]]); assert.deepEqual(x.hoatDong.map(y => [y.id, y.quy]), [['khuyenmai', 300]]);
+});
+
 test('LIVE: không có đường, tệp hay cấu hình phát; điểm danh giữ 1.000', async t => {
   const m = await may(t, taoTest), { a } = m;
   assert.equal((await a('GET', 'api/admin/phat')).status, 404); assert.equal((await a('GET', 'phat-sanh.js')).status, 404); assert.equal((await a('GET', 'phat-them.js')).status, 404);

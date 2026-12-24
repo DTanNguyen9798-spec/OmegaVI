@@ -239,7 +239,8 @@ function gan({ store, laDev, Err, GAMES, blank, day, cfg, setCfg, lim, reason, g
   // Su kien: may chu da ghi claims va cong thuong trong cung giao dich; o day ghi so va danh sach nguoi nhan
   function nhanQua(pid, promo, slot, m) {
     q('INSERT INTO sk_nhan(at, pid, promo, slot, reward, amount) VALUES(?, ?, ?, ?, ?, ?)').run(Date.now(), pid, promo.id, slot, m.reward, m.amount);
-    if (m.reward !== 'spin') nguon(pid, promo.type === 'code' ? 'ma' : 'qua', m.reward === 'chip' ? 'chip' : 'diem', m.amount);
+    if (m.reward !== 'spin') nguon(pid, promo.id.startsWith('km-') ? 'khuyenmai' : promo.type === 'code' ? 'ma' : 'qua', // km-: ma cua dai ly (khuyenmai.js)
+      m.reward === 'chip' ? 'chip' : 'diem', m.amount);
   }
 
   // ===== Quang cao =====

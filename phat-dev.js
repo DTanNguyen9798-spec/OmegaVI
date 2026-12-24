@@ -13,7 +13,7 @@ const HD = {
   quachao: { ten: 'Quà chào', tran: true }, maqua: { ten: 'Mã quà', tran: true }, nhiemvu: { ten: 'Nhiệm vụ', tran: true }, sukien: { ten: 'Sự kiện khác', tran: true },
   gioithieu: { ten: 'Hoa hồng giới thiệu', tran: true, dv: 'chip', ghi: 'tỉ lệ đặt ở trang Giới thiệu' }, khuyenmai: { ten: 'Mã khuyến mãi theo cấp', tran: true, dv: 'chip', ghi: 'mức theo từng mã' },
 };
-const hoatDong = p => !p ? 'sukien' : p.id === 'chao' ? 'quachao' : p.type === 'code' ? 'maqua' : p.type === 'mission' ? 'nhiemvu' : 'sukien';
+const hoatDong = p => !p ? 'sukien' : p.id.startsWith('km-') ? 'khuyenmai' : p.id === 'chao' ? 'quachao' : p.type === 'code' ? 'maqua' : p.type === 'mission' ? 'nhiemvu' : 'sukien';
 const TOI_DA = 1e6, TRAN_MAX = 1e12;
 // Nguon la phep doi hay chuyen: chi phan chenh moi la phat hay thu, khong dem hai lan khi doi diem sang chip
 const DOI = new Set(['doidiem', 'doithuong', 'chuyen', 'dautu']);
@@ -49,7 +49,7 @@ function gan({ store, Err, admin, qt, cfg, reason }) {
   function lanPhat(so, khoa, promos) {
     const [loai, id] = khoa.split(':'), sk = l => l.map(x => ({ day: x.day, pid: x.pid, n: quyChip(SK_DV[x.reward], x.amount) }));
     if (loai === 'sk') return sk(so.sk.filter(x => x.promo === id));
-    if (['quachao', 'maqua', 'nhiemvu', 'sukien'].includes(id)) return sk(so.sk.filter(x => hoatDong(promos.find(p => p.id === x.promo) ?? { id: x.promo }) === id));
+    if (['quachao', 'maqua', 'nhiemvu', 'sukien', 'khuyenmai'].includes(id)) return sk(so.sk.filter(x => hoatDong(promos.find(p => p.id === x.promo) ?? { id: x.promo }) === id));
     return so.nguoi.filter(x => x.nguon === id && x.vao).map(x => ({ day: x.day, pid: x.pid, n: quyChip(x.dv, x.vao) }));
   }
   function kiem(pid, khoa, them, m = muc(khoa)) {
