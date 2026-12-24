@@ -3,7 +3,7 @@
 // So du nguoi that do trinh duyet gui len (PUT /api/save), nen so nay chi dang tin toi muc do; phan khong giai thich duoc hien thanh "lech".
 const crypto = require('node:crypto'), { moLuong } = require('./maychoi.js'), BC = require('./baocao-tinh.js');
 const KHONG_CHINH = ['xidach', 'tienlen', 'demla', 'phom'], MUC = { min: 85, max: 99, buoc: .5 };
-const NGUON = { dau: 'Số dư lúc mở sổ', qua: 'Quà sự kiện', ma: 'Mã quà', diemdanh: 'Điểm danh', vongquay: 'Vòng quay', doidiem: 'Đổi điểm lấy chip', quantri: 'Quản trị cộng trừ', chuyen: 'Chuyển giữa tài khoản', doithuong: 'Đổi thưởng', capmay: 'Cấp cho máy', lech: 'Lệch đã xác nhận', dev: 'Công cụ Dev', xoa: 'Xóa tài khoản chưa chơi' };
+const NGUON = { dau: 'Số dư lúc mở sổ', qua: 'Quà sự kiện', ma: 'Mã quà', diemdanh: 'Điểm danh', vongquay: 'Vòng quay', doidiem: 'Đổi điểm lấy chip', quantri: 'Quản trị cộng trừ', chuyen: 'Chuyển giữa tài khoản', doithuong: 'Đổi thưởng', capmay: 'Cấp cho máy', lech: 'Lệch đã xác nhận', dev: 'Công cụ Dev', xoa: 'Xóa tài khoản chưa chơi', gioithieu: 'Hoa hồng giới thiệu' };
 const KHUNG = { vang: 'Khung vàng', ngoc: 'Khung ngọc', lua: 'Khung lửa', bang: 'Khung băng', sen: 'Khung sen', saobang: 'Khung sao băng' };
 const VI_TRI = { dau: 'Đầu sảnh', giua: 'Giữa sảnh', khuyenmai: 'Trong khuyến mãi' };
 const CACH = { thang: 'Theo tháng', nghin: 'Theo 1.000 lượt hiện', bam: 'Theo lượt bấm' };

@@ -1,0 +1,25 @@
+/* Trang thanh vien cua phan gioi thieu va dau tu mo phong (chi DEV) */
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:500 16px/1.5 'Baloo 2',system-ui,sans-serif;color:#fff;background:linear-gradient(#0d0a1c,#231244 60%,#0d0a1c) fixed;min-height:100vh;padding:16px}
+main{max-width:760px;margin:auto}
+h1{font:400 28px/1.3 'Paytone One',sans-serif;color:#ffd23e;margin:6px 0 10px}
+h2{font-size:19px;color:#ffd23e;margin:22px 0 8px}
+a{color:#ffd23e}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;min-height:42px;padding:4px 18px;border-radius:12px;border:2px solid #7a4fd0;background:#1a0745;font-weight:700}
+button.main{background:linear-gradient(#fff6b8,#ffc62e 45%,#e08a0c);border-color:#fff3b0;color:#2a0a4a}
+button:disabled{opacity:.45;cursor:default}
+.card{background:#1a0f3acc;border:1px solid #6d52b8;border-radius:16px;padding:14px 16px;margin-top:12px}
+.so{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.so span{display:block;color:#c9b8f0;font-size:14px}
+.so b{font-size:24px;color:#ffd23e}
+.ma{font:700 28px/1.4 monospace;letter-spacing:3px;color:#ffd23e}
+.wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid #6d52b855}
+th{color:#c9b8f0;font-weight:700}
+.mo{color:#c9b8f0;font-size:14px}
+.canh{border:2px solid #ffc62e;background:#3a2a05;border-radius:12px;padding:8px 14px;margin:10px 0;font-weight:700}
+.loi{color:#ff9aab;font-weight:700}
+.hang{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+svg{width:100%;height:auto;display:block}

@@ -326,6 +326,7 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
       lim.take(`r:${c.ip}`, LIM.register, 3600000);
       const key = name.toLowerCase(), taken = () => { if (q('SELECT 1 FROM players WHERE key = ?').get(key)) throw new Err(409, 'Tên này đã có người dùng.'); };
       taken();
+      them.forEach(x => x.kiemMa?.(c));
       if (dev?.kiemDangKy) try { dev.kiemDangKy(c); } catch (e) { lim.refund(`r:${c.ip}`); throw e; }
       const salt = crypto.randomBytes(16), hash = await hashPass(pass, salt);
       return tx(() => {
@@ -339,7 +340,7 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
         for (const [pr, d] of Object.entries(w.claims)) q('INSERT INTO claims VALUES(?, ?, ?, ?)').run(id, ...(() => { const p = promos.find(x => skMoc(x).some(m => m.ma === pr)); return [p.id, p.type === 'daily' ? d : pr.slice(p.id.length)]; })(), d);
         // Vi cua khach nam o trinh duyet nen khong kiem duoc; mang theo nhieu thi ghi lai de quan tri xem
         if (w.chip >= 100000 || w.paid || w.locked) ghiNghi(store, id, [{ ma: 'dang_ky', nd: `Đăng ký mang theo ${w.chip.toLocaleString('vi-VN')} chip, ${w.paid + w.locked} điểm mua hoặc khóa, ${w.played} ván`, chip: w.chip }]);
-        countPlays(0, w); startSession(c, 'p', id); qt.moSo(id, w);
+        countPlays(0, w); startSession(c, 'p', id); qt.moSo(id, w); them.forEach(x => x.dangKy?.(c, id));
         return full(getPlayer(id));
       });
     }),
@@ -464,6 +465,9 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
   const qt = require('./quantri.js').gan({ store, laDev: q('PRAGMA application_id').get().application_id === DAU_DEV, Err, GAMES, blank, day, cfg, setCfg, lim, reason, getPlayer, mine, putW, full, player, pub, playerOf });
   Object.assign(routes, qt.routes);
   if (dev) { Object.assign(routes, dev.routes({ store, pub, player, playerOf, mine, putW, countPlays, publicCfg, startSession, phatNoHu, lim, skTien, chot: qt.luu })); qt.noiDev(); }
+  // Phan them (gioi thieu, hoa hong): CHI ban DEV. LIVE khong co duong API, trang hay o nao cua no. Tung tep tu lo duong, tep tinh va html cua minh
+  const them = dev ? ['./gioithieu.js'].map(m => require(m).gan({ store, Err, mine, putW, player, pub, admin, getPlayer, reason, lim, qt })) : [];
+  for (const x of them) Object.assign(routes, x.routes);
 
   // --- HTTP ---
   // Chan DNS rebinding: chi nhan localhost, dia chi IP, hoac ten mien khai trong TEN_MIEN
@@ -505,14 +509,14 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
     if (!hostOk(req.headers.host)) throw new Err(421, 'Sai tên máy chủ');
     const [p, qs = ''] = req.url.split('?', 2);
     if (!p.startsWith('/api/')) {
-      const f = dev?.file(p) || staticFile(p);
+      const f = dev?.file(p) || them.map(x => x.file(p)).find(Boolean) || staticFile(p);
       if (!f) throw new Err(404, 'Không tìm thấy');
       if (req.method !== 'GET' && req.method !== 'HEAD') throw new Err(405, 'Không hỗ trợ');
       // Dau hieu cho net.js va admin.js biet co API (may chu tinh thi khong co, khoi goi thu)
       const dung = d => f.endsWith('.html') ? d.toString().replace('<html', `<html data-api data-moi="${MOI}"`) : d;
       const mat = e => { throw e.code === 'ENOENT' ? new Err(404, 'Không tìm thấy') : e; };
       if (!dev) return await phatTep(req, res, f, dung).catch(mat);
-      const data = dev.html(f, dung(await fs.promises.readFile(path.join(ROOT, f)).catch(mat)));
+      const data = them.reduce((d, x) => x.html(f, d), dev.html(f, dung(await fs.promises.readFile(path.join(ROOT, f)).catch(mat))));
       res.writeHead(200, { 'Content-Type': MIME[path.extname(f)], 'Cache-Control': 'no-cache' });
       return res.end(req.method === 'HEAD' ? undefined : data);
     }
@@ -550,7 +554,7 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
       send(res, e instanceof Err ? e.status : 500, { error: e instanceof Err ? e.message : 'Máy chủ gặp lỗi, thử lại sau', ...e.extra });
     });
   });
-  return { ...store, server, routes, phatNoHu, qt, casino, close: async () => { casino.dong(); await qt.dong(); return new Promise(r => { server.close(() => { store.db.close(); r(); }); server.closeAllConnections(); }); } };
+  return { ...store, server, routes, phatNoHu, qt, casino, close: async () => { casino.dong(); them.forEach(x => x.dong()); await qt.dong(); return new Promise(r => { server.close(() => { store.db.close(); r(); }); server.closeAllConnections(); }); } };
 }
 
 // ---- Dong lenh ----
