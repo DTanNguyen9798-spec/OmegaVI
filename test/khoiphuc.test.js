@@ -224,6 +224,35 @@ test('báo giả để khóa người khác: gửi yêu cầu không khóa, phi�
   assert.equal((await dat(phieu)).status, 200);
 });
 
+test('bị chiếm: số điện thoại kẻ chiếm để lại không được dùng để lấy lại tài khoản ngay, kể cả nhiều ngày sau', async t => {
+  const { app, khach, tk, chu } = await mo(t, taoDev, { limits: { kpCho: 0 } }), a = await tk(), qt = await chu(), q = app.q, so = '0912345678', NGAY = 864e5;
+  assert.equal((await a.k.post('sdt', { so })).status, 200); q('UPDATE sdt SET at = ?').run(Date.now() - 30 * NGAY); // ke chiem da luu so cua no tu lau
+  const y = await baoChiem(app, khach, qt), dat = (phieu, moi) => khach().post('kp/dat-phieu', { name: 'nan_nhan', phieu, moi });
+  assert.equal((await dat(y.phieu, MOI)).status, 200);
+  await khach().post('kp/yeucau', { name: 'nan_nhan', noidung: 'Kẻ chiếm báo ngược lại', sdt: so });
+  const tin = async () => (await qt.get('admin/kp')).json.ds[0];
+  q('UPDATE kp_yc SET luc = ? WHERE id = (SELECT MAX(id) FROM kp_yc)').run(Date.now() + 5 * NGAY * 2); // muoi ngay sau
+  let r = await tin(); assert.equal(r.sdt, 1); assert.equal(r.sdtTin, false);
+  // Chu tai khoan tu luu lai so thi sau 7 ngay tinh nhu thuong
+  const k = khach(); assert.equal(await vao(k, 'nan_nhan', MOI), 200); assert.equal((await k.post('sdt', { so })).status, 200);
+  r = await tin(); assert.equal(r.sdtTin, true);
+});
+
+test('phá: dò sai từ nhiều mạng không chặn được chủ thật dùng mã khôi phục; yêu cầu tên không có không làm đầy hàng chờ', async t => {
+  const { app, goc, khach, tk } = await mo(t), { ma } = await tk(), http = require('node:http');
+  const tu = (ip, than) => new Promise((ok, loi) => { const r = http.request(`${goc}/api/kp/dat`, { method: 'POST', localAddress: ip, headers: { origin: goc, 'content-type': 'application/json' } }, x => { x.resume(); x.on('end', () => ok(x.statusCode)); }); r.on('error', loi); r.end(JSON.stringify(than)); });
+  for (let i = 2; i < 14; i++) assert.deepEqual(await Promise.all(Array.from({ length: 5 }, () => tu(`127.0.0.${i}`, { name: 'nan_nhan', ma: 'A'.repeat(20), moi: MOI }))), [400, 400, 400, 400, 400]);
+  assert.equal(await tu('127.0.0.2', { name: 'nan_nhan', ma, moi: MOI }), 429); // moi mang van bi gioi han
+  assert.equal((await khach().post('kp/dat', { name: 'nan_nhan', ma, moi: MOI })).status, 200);
+  for (let i = 0; i < 600; i++) app.q("INSERT INTO kp_yc(pid, bam, nd, tt, luc) VALUES(NULL, 'x', 'tên không có thật', 'cho', ?)").run(Date.now());
+  assert.equal((await khach().post('kp/yeucau', { name: 'nan_nhan', noidung: 'Tôi mất mật khẩu, giúp tôi với' })).status, 200);
+  assert.equal(app.q('SELECT COUNT(*) n FROM kp_yc WHERE pid IS NULL').get().n, 500);
+  // Tran cho yeu cau that van con
+  const pid = app.q('SELECT id FROM players').get().id;
+  for (let i = 0; i < 499; i++) app.q("INSERT INTO kp_yc(pid, bam, nd, tt, luc) VALUES(?, 'x', 'yêu cầu thật', 'cho', ?)").run(pid, Date.now());
+  assert.equal((await khach().post('kp/yeucau', { name: 'khong_co_ai', noidung: 'Tôi mất mật khẩu, giúp tôi với' })).status, 503);
+});
+
 test('LIVE không có khôi phục mật khẩu', async t => {
   const { goc, khach } = await mo(t, create), k = khach(), r = await k.post('register', { name: 'nguoi_1', pass: PASS });
   assert.equal(r.status, 200); assert.ok(!('maKhoiPhuc' in r.json));
