@@ -1,11 +1,11 @@
 // Mat mang giua van khi da dang nhap (DEV): g/net.js va dev/choi.js that, noi vao may chu that. Cat o cac cho:
 //   'di': yeu cau chua toi may chu; 've': may chu da lam xong nhung mat cau tra loi; 'treo': im lang, khong bao loi; so: cong trung gian tra ma do
 const test = require('node:test'), assert = require('node:assert'), http = require('node:http'), fs = require('node:fs'), os = require('node:os'), path = require('node:path');
-const { taoDev } = require('../dev.js');
+const { taoDev } = require('../dev.js'), { create } = require('../server.js');
 const doc = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8'), nghi = ms => new Promise(r => setTimeout(r, ms));
 
-async function mo(t) {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'omegavi-nl-')), app = taoDev({ dir, limits: { register: 1000 } });
+async function mo(t, live) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'omegavi-nl-')), app = live ? create({ dir, limits: { register: 1000 } }) : taoDev({ dir, limits: { register: 1000 } });
   await new Promise(r => app.server.listen(0, '127.0.0.1', r));
   const port = app.server.address().port, origin = `http://127.0.0.1:${port}`;
   t.after(async () => { await app.close(); fs.rmSync(dir, { recursive: true, force: true }); });
@@ -16,22 +16,22 @@ async function mo(t) {
   const r = await goi('POST', 'register', { name: 'noi_lai', pass: 'mat-khau-thu-1' }), id = r.json.user.id;
   app.q("UPDATE players SET w = json_set(w, '$.chip', 100000) WHERE id = ?").run(id);
   const vi = () => JSON.parse(app.q('SELECT w FROM players WHERE id = ?').get(id).w), van = () => app.q('SELECT COUNT(*) n FROM choi_van WHERE pid = ? AND dat > 0').get(id).n;
-  return { app, id, ck: r.ck, vi, van, goi: (m, p, b) => goi(m, p, b, r.ck), sanh: () => sanh(goi, r.ck) };
+  return { app, id, ck: r.ck, vi, van, goi: (m, p, b) => goi(m, p, b, r.ck), goiThang: goi, sanh: () => sanh(goi, r.ck, live) };
 }
 
 // mang.hong(p, body): cat kieu nao; mang.gui: cac lenh da toi may chu; bao: cac cau bao hien ra; ve: cac lan ve lai tro
-async function sanh(goi, ck) {
-  const L = require('../maychoi.js').nap(), ctx = L('globalThis'), d = L('document'), nghe = {}, ngheW = {}, mang = { hong: null, gui: [] }, bao = [], ve = [];
+async function sanh(goi, ck, live) {
+  const L = require('../maychoi.js').nap(), ctx = L('globalThis'), d = L('document'), nghe = {}, ngheW = {}, mang = { hong: null, gui: [], ck }, bao = [], ve = [];
   // Hen gio nhanh gap 100 lan
   ctx.setTimeout = (fn, ms) => { const h = setTimeout(fn, ms / 100); h.unref?.(); return h; }; ctx.clearTimeout = clearTimeout;
   ctx.AbortSignal = { timeout: ms => { const h = new AbortController(); setTimeout(() => h.abort(), ms / 50); return h.signal; } }; ctx.addEventListener = (k, f) => { ngheW[k] = f; };
   ctx.CustomEvent = class { constructor(t, o) { Object.assign(this, { type: t }, o); } };
   ctx.fetch = async (p, o = {}) => {
     const b = o.body && JSON.parse(o.body), k = mang.hong?.(p, b);
-    if (k === 'di') throw new Error('mat mang');
-    if (k === 'treo') return new Promise((_, no) => o.signal.addEventListener('abort', () => no(new Error('het gio'))));
+    if (k === 'di' || o.signal?.aborted) throw new Error('mat mang');
+    if (k === 'treo') return new Promise((_, no) => o.signal?.addEventListener('abort', () => no(new Error('het gio'))));
     if (b) mang.gui.push([p, b]);
-    const r = await goi(o.method || 'GET', p.replace(/^\/?api\//, ''), b, ck);
+    const r = await goi(o.method || 'GET', p.replace(/^\/?api\//, ''), b, mang.ck);
     if (k === 've') throw new Error('mat mang');
     if (typeof k === 'number') return { ok: false, status: k, json: async () => { throw new Error('trang loi HTML'); } };
     return { ok: r.status === 200, status: r.status, json: async () => r.json };
@@ -40,10 +40,10 @@ async function sanh(goi, ck) {
   const hop = { open: false, lop: '', classList: { contains: x => hop.lop === x, add() {}, remove() {}, toggle() {} }, querySelectorAll: () => [], append() {}, close() { hop.open = false; hop.dong = (hop.dong || 0) + 1; } };
   d.createElement = () => ({ style: {}, setAttribute() {}, append() {}, set textContent(x) { bao.push(x); } });
   ctx.hopThu = hop; ctx.veThu = (tro, chu) => ve.push([tro, chu]);
-  L('var views = {}, leave = () => {}, lobby = () => {}, applyCfg = c => { CFG = c; }; window.onSave = undefined');
+  L('var views = { checkin() {} }, leave = () => {}, lobby = () => {}, applyCfg = c => { CFG = c; }; window.onSave = undefined');
   // Hop thoai doc duoc trang thai mo; save() cua maychoi.js la rong nen noi thang vao onSave nhu app.js
   L(doc('g/net.js').replace(/\$\('dlg'\)/g, 'hopThu').replace(/\bsave\(\)/g, 'window.onSave()'));
-  L(doc('dev/choi.js'));
+  if (!live) L(doc('dev/choi.js'));
   await nghe.DOMContentLoaded(); await doi(() => L('choiMayChu.co()'));
   const dat = (tro, cuoc) => { ctx.cuocThu = cuoc; return L(`choiMayChu.dat('${tro}', cuocThu)`); };
   const moTro = tro => { hop.open = true; hop.lop = 'g-' + tro; L(`PLAY['${tro}'] = m => veThu('${tro}', m)`); };
@@ -63,7 +63,7 @@ test('tro mot lenh: mat mang han roi co lai, chip khop, bao dung ket qua van da 
     assert.equal((await n.dat(tro, cuoc)).ok, false); assert.equal(s.van(), van, 'chua co mang ma da dat van moi');
     n.bao.length = 0; n.coMang(); await doi(() => n.bao.some(x => NOI.test(x)), ten);
     assert.equal(n.chip(), s.vi().chip, ten); assert.equal(s.van(), van, ten);
-    assert.equal(n.bao.at(-1), tinh ? `Đã có mạng lại. Ván vừa rồi đã được tính. ${n.L(`outcome(${s.vi().chip - truoc})`)}.` : 'Đã có mạng lại. Lệnh vừa rồi chưa được tính, chip không bị trừ.', ten);
+    assert.equal(n.bao.at(-1), tinh ? `Đã có mạng lại. Ván vừa rồi đã được tính. ${n.L(`outcome(${s.vi().chip - truoc})`)}.` : 'Đã có mạng lại. Máy chủ chưa nhận lệnh vừa rồi.', ten);
     assert.equal(n.hop.dong, undefined, 'khong dong tro dang mo');
     const r3 = await n.dat(tro, cuoc); assert.equal(r3.ok, true, `${ten}: ${r3.error}`); van++; assert.equal(s.van(), van); assert.equal(n.chip(), s.vi().chip);
   }
@@ -144,4 +144,84 @@ test('lan luu mat cau tra loi: khong coi la noi khac sua, khong dong tro; noi kh
   const k = hong(); n.mang.hong = p => p.endsWith('/save') ? 'di' : null; n.L('w.fav = []; window.onSave()'); await doi(() => hong() > k);
   s.app.q("UPDATE players SET ver = ver + 1, w = json_set(w, '$.chip', 777) WHERE id = ?").run(s.id); n.mang.hong = null;
   await doi(() => n.bao.some(x => x.includes('nơi khác'))); assert.equal(n.chip(), 777);
+});
+
+test('lay cam ket hay hoi dieu ma mang im lang: het gio thi van di tiep, nut khong ket, dieu khong chot sai', async t => {
+  const s = await mo(t), n = await s.sanh(), co = (ten, p) => Promise.race([p, nghi(3000).then(() => assert.fail(`${ten}: ket`))]);
+  n.mang.hong = p => p.includes('congbang/camket') ? 'treo' : null;
+  const r = await co('camket', n.dat('taixiu', MOT.taixiu)); assert.equal(r.ok, true, r.error); assert.equal(s.van(), 1); assert.equal(n.mang.gui.at(-1)[1].cuoc.camKet, undefined);
+  // Dieu dang bay: het gio thi tha cho, khong gui lenh nao, lan sau hoi lai duoc
+  const m = await n.dat('dieu', { viec: 'mo', muc: 100, auto: 0 }); assert.equal(m.ok, true, m.error); n.moTro('dieu'); const gui = n.mang.gui.length, chip = s.vi().chip; let hoi = 0;
+  n.L("w.live.dieu = { may: true, van: 'van-thu', bet: 100 }; var dhThu = 1e6; performance = { now: () => dhThu }");
+  n.mang.hong = p => p === 'api/choi/dieu' ? (hoi++, 'treo') : null; await co('dvHoi', n.L('dvHoi(w.live.dieu)')); assert.equal(hoi, 1); assert.equal(n.mang.gui.length, gui, 'khong chot khi chua biet'); assert.equal(s.vi().chip, chip);
+  n.L('dhThu += 5000'); await co('dvHoi', n.L('dvHoi(w.live.dieu)')); assert.equal(hoi, 2, 'tu hoi lai duoc'); assert.equal(n.mang.gui.length, gui);
+  // Casino Live: cam ket im lang thi lenh dat van toi may chu, truoc khi chinh lenh dat het gio
+  const g0 = n.mang.gui.length; n.mang.hong = p => p.includes('congbang/live') ? 'treo' : null;
+  await co('live', n.L("window.fetch('/api/live/dat', { method: 'POST', signal: AbortSignal.timeout(10000), body: JSON.stringify({ uid: 1, ban: 'longho', van: 1, ma: 'lenh-thu-0009', cua: { d: 100 } }) })"));
+  assert.deepEqual(n.mang.gui.slice(g0).map(([p, b]) => [p, b.camKet]), [['/api/live/dat', undefined]]);
+});
+
+// Tai khoan B dang nhap o tab khac cua cung trinh duyet (chung cookie). lech: so phien ban cua B hon A bao nhieu
+async function them(s, lech) {
+  const r = await s.goiThang('POST', 'register', { name: 'nguoi_b', pass: 'mat-khau-thu-2' }), b = r.json.user.id;
+  s.app.q("UPDATE players SET ver = (SELECT ver FROM players WHERE id = ?) + ?, w = json_set(w, '$.chip', 5000, '$.free', 500) WHERE id = ?").run(s.id, lech, b);
+  const vi = () => { const p = s.app.q('SELECT w, ver FROM players WHERE id = ?').get(b), w = JSON.parse(p.w); return [w.chip, w.free, w.day, p.ver, s.app.q('SELECT COUNT(*) n FROM choi_van WHERE pid = ?').get(b).n]; };
+  return { ck: r.ck, id: b, vi };
+}
+const tatHoi = n => n.L('var hen0 = setTimeout; setTimeout = (f, ms) => /queue\\(sync\\)/.test(f) ? 0 : hen0(f, ms)');
+const het = (ten, p) => Promise.race([p, nghi(3000).then(() => assert.fail(`${ten}: treo mai`))]);
+
+test('doi tai khoan o tab khac luc dang treo: lenh bam bang nguoi cu khong tinh vao vi nguoi moi, ke ca khi trung so phien ban', async t => {
+  const LENH = { dat: n => n.dat('taixiu', MOT.taixiu), nap: n => n.L("taiKhoan.chuyen('live/nap', { so: 100 })"), quay: n => n.L('quayMayChu()'), doi: n => n.L("doiThuong.doi('x')"),
+    diemdanh: async n => { n.L('var nutThu = document.getElementById("act"); nutThu.disabled = false; views.checkin()'); await n.L('nutThu.onclick()'); } };
+  for (const lech of [0, 3]) {
+    const s = await mo(t), b = await them(s, lech);
+    for (const [ten, lam] of Object.entries(LENH)) {
+      const n = await s.sanh(); tatHoi(n); n.moTro('taixiu');
+      n.mang.hong = mat('di'); await n.dat('taixiu', MOT.taixiu); n.mang.hong = null; n.mang.ck = b.ck; n.bao.length = 0;
+      const truoc = b.vi(), r = await het(ten, lam(n)); assert.deepEqual(b.vi(), truoc, `${ten}, lech ${lech}: vi nguoi B bi dung toi`);
+      assert.ok([r?.error, ...n.bao].includes('Bạn vừa đổi tài khoản ở tab khác.') || r === -1, `${ten}: ${JSON.stringify([r, n.bao])}`);
+      assert.equal(n.L('taiKhoan.nguoi().id'), b.id); assert.equal(n.chip(), 5000);
+    }
+  }
+});
+
+test('trung so phien ban khi doi tai khoan, khong co lenh treo: dong bo xong, hang doi khong tu cho chinh no', async t => {
+  const s = await mo(t), b = await them(s, 0), n = await s.sanh(); n.mang.ck = b.ck; n.coMang();
+  const r = await het('dat', n.dat('taixiu', MOT.taixiu)); assert.equal(r.ok, false); assert.equal(n.L('taiKhoan.nguoi().id'), b.id); assert.equal(b.vi()[4], 0);
+  assert.equal((await het('dat lai', n.dat('taixiu', MOT.taixiu))).ok, true); assert.equal(b.vi()[4], 1);
+});
+
+test('LIVE: choi tiep luc mat mang roi vi bi doi thi dong tro va noi ro, khong thay vi duoi tro dang mo', async t => {
+  const s = await mo(t, true), n = await s.sanh(), nap = () => n.L("taiKhoan.chuyen('live/nap', { so: 100 })"); assert.equal(n.L('quayMayChu()'), undefined, 'LIVE khong khoa vi');
+  // Con van do trinh duyet tinh
+  n.mang.hong = mat('ve', '/nap'); await nap(); n.moTro('xidach'); n.L('w.live.xidach = { bet: 100, done: false }; w.chip -= 100; window.onSave()');
+  n.bao.length = 0; n.coMang(); await doi(() => n.hop.dong); assert.ok(n.bao.includes('Tiến độ vừa được cập nhật ở nơi khác. Đã nạp bản mới nhất.')); assert.equal(n.ve.length, 0); assert.equal(n.chip(), s.vi().chip); assert.equal(n.chip(), 99900);
+  // Khong choi gi them thi van nap tai cho
+  n.hop.dong = undefined; n.mang.hong = mat('ve', '/nap'); await nap(); n.hop.open = true; n.hop.lop = 'g-live'; n.coMang(); await doi(() => n.chip() === 99800); assert.equal(n.hop.dong, undefined);
+});
+
+test('hoi lai ma van ma bi 429 hay bi tu choi kieu khac: khong noi "chua nhan", hoi toi khi biet ket qua', async t => {
+  const s = await mo(t), n = await s.sanh(), KQ = /^Đã có mạng lại\. Ván vừa rồi đã được tính\. /; n.moTro('taixiu');
+  n.mang.hong = mat('ve'); await n.dat('taixiu', MOT.taixiu); n.bao.length = 0; let k = 0; n.mang.hong = p => p.endsWith('/choi') && ++k < 4 ? 429 : null;
+  await doi(() => n.bao.some(x => NOI.test(x))); assert.equal(k, 4); assert.deepEqual(n.bao.filter(x => NOI.test(x)).map(x => KQ.test(x)), [true]); assert.equal(n.chip(), s.vi().chip);
+  // 429 ngay o lan thu lai cua lenh dat
+  k = 0; n.mang.hong = p => p.endsWith('/choi') ? k++ ? 429 : 've' : null; const r = await n.dat('taixiu', MOT.taixiu); assert.equal(r.ok, false); assert.match(r.error, /^Mất kết nối\. /); assert.equal(s.van(), 2);
+  n.bao.length = 0; n.coMang(); await doi(() => n.bao.some(x => NOI.test(x))); assert.match(n.bao.at(-1), KQ); assert.equal(n.chip(), s.vi().chip); assert.equal(n.hop.dong, undefined);
+  // Bi tu choi mai (tro vua tam dong): khong khoa nguoi choi lai, nap vi dung, khong doan
+  n.mang.hong = mat('ve'); await n.dat('taixiu', MOT.taixiu); n.bao.length = 0; n.mang.hong = p => p.endsWith('/choi') ? 403 : null;
+  await doi(() => n.bao.some(x => NOI.test(x))); assert.equal(n.bao.at(-1), 'Đã có mạng lại. Số chip đã khớp với máy chủ.'); assert.equal(n.chip(), s.vi().chip); n.mang.hong = null; assert.equal((await n.dat('taixiu', MOT.taixiu)).ok, true);
+});
+
+test('hai tab: lenh cua tab nay chua toi nhung tab kia da di tiep thi ve lai ban moi', async t => {
+  const s = await mo(t), n = await s.sanh(), k = await s.sanh(); n.moTro('leothap'); let v;
+  do v = (await n.dat('leothap', { viec: 'mo', muc: 100, lv: 'de' })).kq.live; while (v.done);
+  const di = { viec: 'chon', van: v.van, buoc: v.buoc, o: 0 }; n.mang.hong = mat('di'); await n.dat('leothap', di);
+  k.coMang(); await doi(() => k.L('w.live.leothap?.van') === v.van); assert.equal((await k.dat('leothap', di)).ok, true);
+  n.ve.length = 0; n.coMang(); await doi(() => n.ve.length, 'khong ve lai'); assert.deepEqual(n.ve, [['leothap', 'Đã có mạng lại. Máy chủ chưa nhận lệnh vừa rồi.']]); assert.equal(n.L('w.live.leothap.buoc'), v.buoc + 1);
+});
+
+test('Cao The: mat cau tra loi thi ve lai the chua cao, khong noi truoc thang thua', async t => {
+  const s = await mo(t), n = await s.sanh(); n.moTro('caothe'); n.mang.hong = mat('ve'); assert.equal((await n.dat('caothe', { muc: 100 })).ok, false); assert.equal(s.van(), 1);
+  n.bao.length = 0; n.coMang(); await doi(() => n.ve.length, 'khong ve lai the'); assert.deepEqual(n.ve, [['caothe', 'Đã có mạng lại. Ván đang dở vẫn còn, bạn chơi tiếp được.']]); assert.equal(n.L('w.live.caothe.mo'), false); assert.ok(!n.bao.some(x => /Thắng|Thua|Huề/.test(x)));
 });

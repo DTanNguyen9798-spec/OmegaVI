@@ -10,14 +10,14 @@
   // Mang im lang (khong bao loi) thi thoi cho sau 4 giay, khong de nut ket
   const han = () => ({ signal: window.AbortSignal?.timeout?.(4000) });
   const datGoc = window.choiMayChu?.dat;
-  if (datGoc) window.choiMayChu.dat = async (tro, cuoc, uid) => {
+  if (datGoc) window.choiMayChu.dat = async (tro, cuoc, uid) => { const ai = window.taiKhoan?.nguoi?.()?.id; // nguoi dang dang nhap luc bam: cho cam ket xong ma doi tai khoan thi net.js tu choi
     if (!cuoc.viec || ['mo', 'ban', 'phao'].includes(cuoc.viec)) {
       try {
         const r = await (await fetch(`api/congbang/camket?tro=${tro}`, han())).json();
         if (r.camKet) cuoc = { ...cuoc, camKet: r.camKet, hatKhach: Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, '0')).join('') };
       } catch { } // mat mang: may chu van cam ket, chi la may nay khong gop hat
     }
-    return datGoc(tro, cuoc, uid);
+    return datGoc(tro, cuoc, uid, ai);
   };
   // Casino Live (g/live.js dung chung voi LIVE nen khong sua o do): lenh dat kem cam ket cua van va hat cua may nay, moi van mot hat
   // Ghi cam ket va hat da gui vao may nay de trang /toi doi chieu voi bien lai: may chu doi hat sau van thi lo ra. Khoa: ma van (tro nhieu buoc: ma cua lenh mo van); banvip-web.js ghi cung kho
