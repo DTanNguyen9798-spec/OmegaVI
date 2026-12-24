@@ -1447,7 +1447,8 @@ function luViTri(c, tren) {
     c.globalCompositeOperation = 'lighter'; const a = c.globalAlpha; luDom(c, 0, 0, 170 * lu.s, '#ffc040');
     for (let i = 0; i < 2; i++) { const v = em ? .35 + i * .4 : (t * .7 + i * .5) % 1; c.globalAlpha = a * (1 - v) * .9; c.strokeStyle = '#ffe9a0'; c.lineWidth = 3.5 * s; c.beginPath(); c.arc(0, 0, (78 + 62 * v) * lu.s, 0, 7); c.stroke(); }
   } else {
-    const y = -100 * lu.s - 6 + Math.sin(t * 5) * 7 * s, k = s;
+    // man thap: ha mui ten va chu xuong de khong chui duoi o chon sanh (cao toi 48px)
+    const k = s, y = Math.max(-100 * lu.s - 6, 66 + 60 * k - g.y) + Math.sin(t * 5) * 7 * s;
     const p = new Path2D(`M0 ${y}L${-20 * k} ${y - 22 * k}H${-9 * k}V${y - 42 * k}H${9 * k}V${y - 22 * k}H${20 * k}Z`), m = c.createLinearGradient(0, y - 42 * k, 0, y);
     m.addColorStop(0, '#fff6c8'); m.addColorStop(.5, '#ffc030'); m.addColorStop(1, '#ff6a10'); c.lineJoin = 'round'; c.strokeStyle = '#3a1400'; c.lineWidth = 6 * k; c.stroke(p); c.fillStyle = m; c.fill(p);
     luSo(c, 'Vị trí của bạn', 0, y - 60 * k, 24 * k);
