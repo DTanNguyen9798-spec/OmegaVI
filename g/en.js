@@ -1235,7 +1235,7 @@ function nguNap(bang) {
   for (const l of bang.trim().split('\n')) { const i = l.indexOf('|'); enMap.set(l.slice(0, i), l.slice(i + 1)); }
   mauDs = undefined;
 }
-if (NGU !== 'vi') {
+if (NGU !== 'vi' && typeof document !== 'undefined') {
   const de = document.documentElement;
   de.lang = NGU_DS.find(x => x[0] === NGU)[2] ?? NGU;
   if (NGU === 'en') nguBat();
