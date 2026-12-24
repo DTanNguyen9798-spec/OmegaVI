@@ -90,6 +90,9 @@ Báo cáo so kỳ và dự báo (chỉ DEV): trang quản trị, **Báo cáo**, 
 
 Chip đã phát và mức phát (chỉ DEV): trang quản trị, mục **Phát chip**. Thẻ **Mức phát** để bật/tắt, đặt mức, trần và hẹn giờ; thẻ **Thống kê và báo cáo** để xem và xuất CSV. Mức mặc định giữ như trước.
 
+## Trợ giúp và cửa hàng chip mô phỏng (chỉ DEV)
+Chạy `node dev.js`. Ở sảnh có hai nút: http://localhost:8130/cuahang.html (không thu tiền, không hỏi số thẻ) và http://localhost:8130/hotro.html. Quản trị: **Hỗ trợ** và **Cửa hàng (mô phỏng)** ở thanh bên. Muốn tập xử lý, vào Hỗ trợ bấm **Nạp 20 phiếu mẫu**. Bản nháp marketing ở `docs/marketing/` (chưa đăng). Bản LIVE không có các mục này.
+
 ## 7. Hình 3D
 Mỗi trò có một thư mục ở `assets/generated/<tên trò>/lop`. Mỗi tệp `.webp` là một lớp chuyển động. Cách dựng lại hình: xem `assets/generated/nguon/README.md`.
 

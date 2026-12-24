@@ -1,0 +1,2 @@
+// Loi vao "Tro giup" va "Cua hang chip (mo phong)" o sanh ban DEV (LIVE khong nap tep nay)
+document.getElementById('lobby').insertAdjacentHTML('beforebegin', '<p style="display:flex;flex-wrap:wrap;gap:8px;margin:10px 0"><a class="go" href="cuahang.html" style="flex:1;text-align:center;text-decoration:none">Cửa hàng chip (mô phỏng)</a><a class="go" href="hotro.html" style="flex:1;text-align:center;text-decoration:none">Trợ giúp</a></p>');

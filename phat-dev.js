@@ -17,7 +17,7 @@ const hoatDong = p => !p ? 'sukien' : p.id.startsWith('km-') ? 'khuyenmai' : p.i
 const TOI_DA = 1e6, TRAN_MAX = 1e12;
 // Nguon la phep doi hay chuyen: chi phan chenh moi la phat hay thu, khong dem hai lan khi doi diem sang chip
 const DOI = new Set(['doidiem', 'doithuong', 'chuyen', 'dautu']);
-const NHOM = { dau: 'mang', dev: 'dev', lech: 'lech', epbai: 'ep' }; // khong tinh la phat mien phi: so mang vao, cong cu Dev, lech da xac nhan, van thu bi ep
+const NHOM = { dau: 'mang', dev: 'dev', lech: 'lech', epbai: 'ep', cuahang: 'mua' }; // cuahang: chip mua mo phong, khong phai phat mien phi. // khong tinh la phat mien phi: so mang vao, cong cu Dev, lech da xac nhan, van thu bi ep
 const SK_DV = { chip: 'chip', point: 'diem', spin: 'luot' };
 
 // Mo phong tran tren cac lan phat da co: ds [{day, pid, n}] (chip quy doi). Tra ve tong duoc phat
@@ -164,7 +164,7 @@ function gan({ store, Err, admin, qt, cfg, reason }) {
       const l = gop(so.ngay).filter(x => x.loai === loai), tatCa = gop(ca.ngay).filter(x => x.loai === loai), t = (ds, k) => ds.reduce((s, x) => s + x[k], 0);
       const cu = cuoc.filter(x => x.loai === loai), e = l.filter(x => x.nhom === 'ep'), sd = q('SELECT TOTAL(chip + cho + live) chip, TOTAL(diem) diem, COUNT(*) n FROM so_du WHERE loai = ?').get(loai);
       const dat = t(cu, 'dat'), tra = t(cu, 'tra'), phat = t(l, 'phat'), thu = t(l, 'thu');
-      return { phatTatCa: t(tatCa, 'phat'), thuTatCa: t(tatCa, 'thu'), phat, thu, dat, thang: tra, epThang: t(e, 'chip') + quyChip('diem', t(e, 'diem')), epThua: t(e, 'raChip') + quyChip('diem', t(e, 'raDiem')), mang: t(l.filter(x => x.nhom === 'mang'), 'mang'), dev: t(l.filter(x => x.nhom === 'dev'), 'mang'), phinh: phat - thu + tra - dat, luuHanhChip: sd.chip, luuHanhDiem: sd.diem, taiKhoan: sd.n };
+      return { phatTatCa: t(tatCa, 'phat'), thuTatCa: t(tatCa, 'thu'), phat, thu, dat, thang: tra, epThang: t(e, 'chip') + quyChip('diem', t(e, 'diem')), epThua: t(e, 'raChip') + quyChip('diem', t(e, 'raDiem')), mang: t(l.filter(x => x.nhom === 'mang'), 'mang'), mua: t(l.filter(x => x.nhom === 'mua'), 'mang'), dev: t(l.filter(x => x.nhom === 'dev'), 'mang'), phinh: phat - thu + tra - dat, luuHanhChip: sd.chip, luuHanhDiem: sd.diem, taiKhoan: sd.n };
     };
     // Theo ngay, tuan, thang
     const cot = [];
