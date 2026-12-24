@@ -48,7 +48,11 @@ Mục tiêu: khách vào nhanh, chơi không khựng, không mất chip. Làm th
 - [ ] **Giảm dung lượng ảnh**: chỉ tải ảnh của trò đang mở, có cỡ nhỏ cho điện thoại.
 - [ ] **Đăng ký và đăng nhập dồn dập**: xếp hàng bước mã hóa mật khẩu, báo khách đang chờ, thử máy nhiều nhân hơn. Không hạ độ mạnh mã hóa.
 - [ ] **Máy chủ tính kết quả và giữ chip**: bắt buộc trước khi mở cho người lạ. Chủ dự án đã duyệt, làm trên DEV trước (`choi.js`, `dev/choi.js`).
-  - Xong: Tài Xỉu, khi đã đăng nhập. Gửi lại cùng mã ván thì không trừ hai lần.
+  - Xong: Tài Xỉu, Bầu Cua, Xóc Đĩa, Rồng Hổ, Baccarat, Sicbo, Bánh Xe, Keno, Poker, Thả Bi, Rương, Phố Đèn Lồng, Đêm Trung Thu, Thị Trấn Bụi Đỏ, Mỏ Vàng, Rồng Biển, Xưởng Kẹo, khi đã đăng nhập (chỉ DEV). Gửi lại cùng mã ván thì không trừ hai lần.
+  - Thêm: Cao Thấp, Xì Dách, Tài Xỉu Hai Nhịp, Thuyền, Kho Báu (lô 4, đã review), trên DEV.
+  - Thêm: Bài Cào, Vòng Quay Lộc, Thần Tài, Kho Ngọc, Vườn Trái, Cào Thẻ, Poker Đổi Bài, Leo Tháp (lô 5, đã review), trên DEV. Còn 9 trò: Diều, Tiến Lên, Đếm Lá, Phỏm và 5 trò bắn cá.
+  - Thêm: Diều (lô 6, đã review), trên DEV. Sau đó đã chuyển thêm 5 trò bắn cá (kể cả chế độ pháo, đã review). Thêm nữa: Tiến Lên, Đếm Lá, Phỏm (chờ review). Mọi trò đã chuyển, trên DEV.
+  - Máy chủ rút nổ hũ cho các trò đã chuyển (ván sắp sẵn của DEV không rút). Đã review.
   - Còn lại: các trò khác. Chuyển hết rồi mới khóa `PUT /api/save` không cho đổi chip; trước lúc đó người chơi vẫn sửa được chip.
   - Khi có chỉnh tỉ lệ (`g/tile.js`), `choi.js` phải đọc cùng mức tỉ lệ. Khách chưa đăng nhập vẫn tính ở trình duyệt.
 - [ ] **Mất mạng giữa ván**: tự nối lại, trở về đúng ván, không trừ cược hai lần.

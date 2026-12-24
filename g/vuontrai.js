@@ -173,8 +173,15 @@ async function vtSpin() {
   const bet = stake;
   vtSkip = false;
   if (!pay(bet)) { vtAuto = 0; vtControls(); return vtMsg(need); }
-  const res = VT.round(bet), net = res.total - bet, tok = ++vtTok, no = res.steps.length - 1;
+  const res = VT.round(bet), tok = ++vtTok;
   settle('vuontrai', bet, res.total);
+  return vtDien(res, bet, tok);
+}
+
+// Dien mot van da chot: dung chung voi van do may chu rut (dev/choi.js)
+async function vtDien(res, bet, tok) {
+  const net = res.total - bet, no = res.steps.length - 1;
+  vtSkip = false;
   vtTimers = [];
   vtLast = res.steps.at(-1).grid;
   vtBusy = true;

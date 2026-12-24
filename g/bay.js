@@ -22,6 +22,21 @@ function dvParseAuto(s) {
 }
 let dvAutoText = '', dvTimer = 0, dvRaf = 0, dvEndAt = -1e9, dvFlyAt = -1e9;
 function dvStop() { clearInterval(dvTimer); window.DH?.thoi(dvRaf); dvTimer = dvRaf = 0; }
+// Van may chu giu (ban DEV, g.may) khong co diem dut va gio tha cua may nguoi choi: dong ho dem theo so ms may chu bao
+let dvGoc = 0, dvVan = '';
+function dvChinh(g, ms) { dvVan = g.van; dvGoc = Date.now() - ms; }
+function dvNay(g) {
+  if (!g.may) return dvMul(Date.now() - g.t0);
+  if (dvVan !== g.van) dvChinh(g, g.ms || 0);
+  return Math.min(dvMul(Date.now() - dvGoc), g.auto || DV_MAX);
+}
+// May chu da chot van: chi ghi lich su va dien, chip da duoc cong
+function dvGhi(g) { w.dvHist = [[g.c, g.out], ...(w.dvHist || [])].slice(0, 10); save(); }
+function dvXong(g) {
+  dvEndAt = performance.now();
+  if (!g.out) window.sfx?.('snap');
+  PLAY.dieu(); dvKet(g); celebrate(g.back - g.bet, g.bet);
+}
 function dvEnd(g, res) {
   if (g.done) return false;
   const back = res.win ? Math.floor(g.bet * res.m / 100) : 0;
@@ -159,7 +174,7 @@ function dvDraw() {
   c.setTransform(d, 0, 0, d, 0, 0);
   const nay = performance.now(), dt = Math.min(.05, (nay - dvPrev) / 1000); dvPrev = nay;
   const g = w.live.dieu, on = g && !g.done, won = g && g.done && g.out, lost = g && g.done && !g.out;
-  const m = !g ? 100 : on ? Math.min(dvMul(Date.now() - g.t0), DV_MAX) : g.out || g.c;
+  const m = !g ? 100 : on ? dvNay(g) : g.out || g.c;
   const t = still() ? 0 : performance.now(), h = Math.log(m / 100), [top, bot] = dvSkyAt(h);
   const sky = c.createLinearGradient(0, 0, 0, H); sky.addColorStop(0, top); sky.addColorStop(1, bot); c.fillStyle = sky; c.fillRect(0, 0, W, H);
   // sao va trang hien dan khi len cao
@@ -290,7 +305,7 @@ PLAY.dieu = (msg = '') => {
   dvStop();
   let g = w.live.dieu;
   // Van do: tinh theo gio bat dau da luu truoc khi ve
-  if (g && !g.done) {
+  if (g && !g.done && !g.may) {
     const res = dvResolve(g, Date.now());
     if (res) { dvEnd(g, res); queueEnd(); }
   }
@@ -303,7 +318,7 @@ PLAY.dieu = (msg = '') => {
     <label class="dv-auto">Tự thu ở x <input ${on ? `disabled value="${g.auto ? g.auto / 100 : ''}"` : `id="dvAuto" value="${esc(dvAutoText)}"`} type="text" inputmode="decimal" autocomplete="off" maxlength="8" placeholder="tắt"></label>
     ${on ? chipsRow().replace(/<button /g, '<button disabled ') : chipsRow()}
     ${on ? '<button class="go alt dv-btn" id="dvTake" disabled>Thu dây</button>' : '<button class="go dv-btn" id="dvFly">Thả diều</button>'}
-    <p class="rule">Hệ số bắt đầu 1.00x và tăng dần. Thu dây kịp thì nhận mức đặt nhân hệ số (làm tròn xuống), dây đứt thì mất. Thu được từ ${dvFmt(DV_MIN)}. Cơ hội dây còn tới mốc x là 0,96 / x; có ván đứt ngay ở 1.00x. Trần ${DV_MAX / 100}x. Đóng cửa sổ diều vẫn bay.</p>`;
+    <p class="rule">Hệ số bắt đầu 1.00x và tăng dần. Thu dây kịp thì nhận mức đặt nhân hệ số (làm tròn xuống), dây đứt thì mất. Thu được từ ${dvFmt(DV_MIN)}. Cơ hội dây còn tới mốc x là 0,96 / x; có ván đứt ngay ở 1.00x. Trần ${DV_MAX / 100}x. Đóng cửa sổ diều vẫn bay.${window.choiMayChu?.co() && window.choiTro?.includes('dieu') ? ' Hệ số nhận tính lúc máy chủ nhận được lệnh thu.' : ''}</p>`;
   // Nut Tha va Thu nam cung cho: bo qua cu cham thu hai cua mot lan bam dup (chi chan bam that)
   if (on) $('dvTake').onclick = e => {
     if ((e?.isTrusted && performance.now() - dvFlyAt < 350) || !dvCash()) return;
@@ -328,9 +343,10 @@ PLAY.dieu = (msg = '') => {
   const tick = () => {
     const x = w.live.dieu;
     if (x && !x.done) {
-      const res = dvResolve(x, Date.now());
+      const res = !x.may && dvResolve(x, Date.now());
+      if (x.may) window.dvHoi?.(x);
       if (res) { dvEnd(x, res); if (!res.win) window.sfx?.('snap'); PLAY.dieu(); dvKet(x); return celebrate(x.back - x.bet, x.bet); }
-      const m = dvMul(Date.now() - x.t0), b = $('dvTake');
+      const m = dvNay(x), b = $('dvTake');
       while (m >= DV_MOC[dvMocI]) { const v = DV_MOC[dvMocI++]; if (m < v * 1.1) { dvMoc = { m: v, t: performance.now() }; dvNo(...dvO, 22, HD_VANG, 190); window.sfx?.('gem', dvMocI * 2); hdNay(b, 1.1); } }
       if (b) { b.disabled = m < DV_MIN; b.textContent = `Thu dây · ${fmt(Math.floor(x.bet * m / 100))}`; }
     }
@@ -421,30 +437,40 @@ PLAY.khobau = (msg = '', fresh = -1) => {
     : `<div class="lv" aria-label="Số bẫy">${KB_TRAPS.map(t => `<button data-lv="${t}" aria-pressed="${t === kbN}">${t} bẫy</button>`).join('')}</div>${chipsRow()}<button class="go kb-btn" id="kbGo">Lên đảo</button>`}
     <p class="rule">Đảo có 25 ô, trong đó ${n} ô là bẫy (cua dữ hoặc sóng xoáy), chọn ngẫu nhiên lúc bắt đầu. Mỗi ô ngọc làm hệ số tăng: 0,96 chia cho cơ hội sống sót tới đó, làm tròn xuống. Dừng lúc nào cũng được; trúng bẫy mất mức đặt. Lật hết ô ngọc thì tự lấy thưởng.</p>`;
   if (on) {
-    $('kbTake').onclick = () => { if (!kbCash()) return; hdDon(); PLAY.khobau(); kbVe(g); celebrate(g.back - g.bet, g.bet); };
+    $('kbTake').onclick = () => { if (kbCash()) kbLay(); };
     document.querySelectorAll('[data-kb]').forEach(b => b.onclick = () => {
       const i = +b.dataset.kb, r = kbOpen(i);
-      if (!r) return;
-      if (g.done) hdDon();
-      PLAY.khobau('', i); kbDien(i, r, g);
-      if (r === 'all') hdSau(420, () => kbVe(g));
-      if (r === 'trap') { window.sfx?.('trap'); celebrate(-g.bet, g.bet); }
-      else if (r === 'all') celebrate(g.back - g.bet, g.bet);
-      else window.sfx?.('gem', g.open.length);
+      if (r) kbLat(i, r);
     });
   } else {
     onStake(() => PLAY.khobau(msg));
     document.querySelectorAll('[data-lv]').forEach(b => b.onclick = () => { kbN = +b.dataset.lv; PLAY.khobau(); });
     $('kbGo').onclick = () => {
       if (!kbStart(stake, kbN)) return PLAY.khobau(need);
-      const tu = hdO(hdChon());
-      hdDon(); PLAY.khobau(); window.sfx?.('deal', .6);
-      hdChip(tu, '.kb-board', { n: 4, ms: 320, nay: false });
-      // Cat trai ra: tung o roi xuong theo duong cheo
-      if (!hdTat()) document.querySelectorAll('.kb-tile').forEach((e, i) => hdDien2(e, [{ translate: '0px -60px', scale: .3, rotate: '-20deg', opacity: 0 }, { translate: '0px 4px', scale: 1.08, rotate: '3deg', opacity: 1, offset: .7 }, { translate: '0px 0px', scale: 1, rotate: '0deg', opacity: 1 }], { duration: 300, delay: (i % 5 + Math.floor(i / 5)) * 45, easing: 'ease-out' }));
+      kbChia(hdO(hdChon()));
     };
   }
 };
+// Cac ham dien cua Kho Bau (van o w.live.khobau): dung chung voi van do may chu giu (dev/choi.js). tu: cho chip bay di
+function kbChia(tu) {
+  hdDon(); PLAY.khobau(); window.sfx?.('deal', .6);
+  hdChip(tu, '.kb-board', { n: 4, ms: 320, nay: false });
+  // Cat trai ra: tung o roi xuong theo duong cheo
+  if (!hdTat()) document.querySelectorAll('.kb-tile').forEach((e, i) => hdDien2(e, [{ translate: '0px -60px', scale: .3, rotate: '-20deg', opacity: 0 }, { translate: '0px 4px', scale: 1.08, rotate: '3deg', opacity: 1, offset: .7 }, { translate: '0px 0px', scale: 1, rotate: '0deg', opacity: 1 }], { duration: 300, delay: (i % 5 + Math.floor(i / 5)) * 45, easing: 'ease-out' }));
+}
+function kbLat(i, r) {
+  const g = w.live.khobau;
+  if (g.done) hdDon();
+  PLAY.khobau('', i); kbDien(i, r, g);
+  if (r === 'all') hdSau(420, () => kbVe(g));
+  if (r === 'trap') { window.sfx?.('trap'); celebrate(-g.bet, g.bet); }
+  else if (r === 'all') celebrate(g.back - g.bet, g.bet);
+  else window.sfx?.('gem', g.open.length);
+}
+function kbLay() {
+  const g = w.live.khobau;
+  hdDon(); PLAY.khobau(); kbVe(g); celebrate(g.back - g.bet, g.bet);
+}
 
 // ===================== O game o sanh (160x160, ten tro che y > 122) =====================
 ART.dieu = () => halo(92, 56, 74) +

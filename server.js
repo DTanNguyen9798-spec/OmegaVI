@@ -352,7 +352,7 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
       const old = mine(c), w = cleanW(c.body.w);
       // Nhung muc may chu tu giu: diem danh va qua da nhan
       w.day = old.day; w.streak = old.streak; w.claims = old.claims;
-      const now = Date.now(), giaiMax = qt.phat.giaiToiDa?.(), nghi = [...giu(old, w, { now, thay: c.player.seen, giaiMax }), ...soi(old, w, { now, giaiMax, bu: dev ? dev.bu(old, w) : 0, chinh: qt.daChinh() })];
+      const now = Date.now(), giaiMax = qt.phat.giaiToiDa?.(), nghi = [...giu(old, w, { now, thay: c.player.seen, giaiMax }), ...soi(old, w, { now, bu: dev ? dev.bu(old, w) : 0, chinh: qt.daChinh(), giaiMax, ...qt.mucHop() })];
       if (nghi.length) ghiNghi(store, c.player.id, nghi); // chi ghi nhan: van luu nhu thuong
       countPlays(old.played, w); qt.luu(c.player, old, w);
       return { ver: putW(c.player, w) };
