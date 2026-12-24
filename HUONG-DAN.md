@@ -46,12 +46,24 @@ Vài trò mới ở sảnh:
 - **Bảo vệ:** xác thực hai lớp, đổi mật khẩu, vai trò từng quản trị, cảnh báo.
 
 ## 5. Sao lưu
+Khi máy chủ đang chạy (`node server.js`), game **tự sao lưu mỗi 24 giờ** và giữ 14 bản gần nhất, tên `tu-dong-...db` trong `data\sao-luu`. Mỗi bản được mở thử xong mới tính là đạt; hỏng thì báo ở mục **Bảo vệ** và giữ nguyên các bản cũ. Muốn đổi, thêm vào tệp `may-chu.env` (tạo cạnh `server.js`) rồi chạy lại máy chủ:
+```
+# số giờ giữa hai lần, 0 là tắt
+SAO_LUU_GIO=24
+# số bản tự động được giữ
+SAO_LUU_GIU=14
+```
+Máy tắt thì không sao lưu; bật lại, quá hạn là chép ngay. Bản Dev không tự sao lưu.
+
 ```
 node server.js --sao-luu
 ```
 Bản sao nằm trong `data\sao-luu`. Chép nó sang ổ khác hoặc USB. Thư mục `data` không lên GitHub, nên mất máy là mất dữ liệu nếu chưa chép.
 
 Thử xem bản sao có dùng được không: `node server.js --thu-khoi-phuc <tệp>`. Cất riêng tệp `data\khoa-bi-mat`: thiếu nó thì phải cài lại xác thực hai lớp.
+
+### Gửi cảnh báo ra ngoài (tắt sẵn)
+Mặc định cảnh báo chỉ hiện ở mục **Bảo vệ**. Muốn nhận cả trên điện thoại: tự tạo một webhook ở ứng dụng bạn dùng (Discord, Slack...), thêm `CANH_BAO_URL=https://...` vào `may-chu.env`, chạy `node server.js --thu-canh-bao` để gửi một tin thử, rồi chạy lại máy chủ. Tin gửi đi chỉ có loại cảnh báo, không có tên người, địa chỉ mạng hay số chip. Địa chỉ webhook coi như mật khẩu, đừng đưa lên GitHub. Máy chủ tắt hay sập thì không gửi được gì.
 
 ## 6. Công cụ Dev (để thử trò)
 ```
@@ -135,7 +147,7 @@ Các bước:
 4. Cài phần lo HTTPS ở phía trước, chuyển tới `http://127.0.0.1:8123` và giữ nguyên tên miền (header `Host`).
 5. Cho `node server.js` tự chạy lại khi máy khởi động (systemd hoặc pm2), chạy bằng tài khoản thường, không dùng root.
 6. Tường lửa: chỉ mở cổng HTTPS (Cloudflare Tunnel thì không cần mở cổng nào). Không mở 8123.
-7. Mỗi đêm chạy `node server.js --sao-luu` rồi chép bản sao sang máy khác. Mỗi tháng thử `--thu-khoi-phuc`.
+7. Máy chủ tự sao lưu mỗi ngày (mục 5). Đặt việc chép `sao-luu` sang máy khác. Mỗi tháng thử `--thu-khoi-phuc`.
 
 Đổi máy chủ: dừng máy cũ, chép thư mục dữ liệu và `may-chu.env` sang máy mới, trỏ tên miền về IP mới. Danh sách kiểm và chi phí: `docs/phong-thu.md`.
 

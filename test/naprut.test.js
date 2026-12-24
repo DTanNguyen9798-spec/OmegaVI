@@ -38,7 +38,7 @@ test('LIVE: không đường API, không trang, không bảng, không bàn riên
   const ra = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'nr-goi-')), 'goi'); t.after(() => fs.rmSync(path.dirname(ra), { recursive: true, force: true }));
   dongGoi(ra);
   const ds = fs.readdirSync(ra, { recursive: true }).map(String); assert.deepEqual(ds.filter(f => /naprut|nganhang|banvip|cuahang|vanhanh/.test(f)), []);
-  for (const f of ds.filter(f => /\.(js|html|css)$/.test(f))) assert.doesNotMatch(fs.readFileSync(path.join(ra, f), 'utf8'), /naprut|nr_gd|nr_rut|napgia|rutgia|GIA-|longho-vip|api\/nr/, f);
+  for (const f of ds.filter(f => /\.(js|html|css)$/.test(f))) assert.doesNotMatch(fs.readFileSync(path.join(ra, f), 'utf8'), /^g[\\/]ngu/.test(f) ? /naprut|nr_gd|nr_rut|napgia|rutgia|longho-vip|api\/nr/ : /naprut|nr_gd|nr_rut|napgia|rutgia|GIA-|longho-vip|api\/nr/, f); // tu dien g/ngu*.js dung chung, chi co cau chu
 });
 
 test('DEV: đúng danh sách đường, trang ghi rõ giả lập, không gọi ra ngoài, app cài được', async t => {
@@ -383,7 +383,7 @@ test('dữ liệu cũ: thẻ chưa có số chip được chốt một lần the
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'nr-cu-')); m.app.db.exec(`VACUUM INTO '${path.join(dir, 'x.db').replace(/'/g, "''")}'`);
   const { DatabaseSync } = require('node:sqlite'), db = new DatabaseSync(path.join(dir, 'x.db')); t.after(() => { db.close(); fs.rmSync(dir, { recursive: true, force: true }); });
   db.exec('ALTER TABLE nr_the RENAME TO cu; CREATE TABLE nr_the(seri INTEGER PRIMARY KEY AUTOINCREMENT, ma TEXT NOT NULL UNIQUE, tien INTEGER NOT NULL, at INTEGER NOT NULL, ai TEXT NOT NULL); INSERT INTO nr_the SELECT seri, ma, tien, at, ai FROM cu; DROP TABLE cu');
-  const qq = s => db.prepare(s), nr = () => NR.gan({ store: { db, q: qq, audit() {}, tx: fn => fn() }, admin: fn => ({ fn }), player: (max, fn) => ({ fn }), qt: { tenTro: {} }, cuaHang: { goiDs: () => [], tinhThem() {}, khiDoiGoi() {}, khiHoan() {} } });
+  const qq = s => db.prepare(s), nr = () => NR.gan({ store: { db, q: qq, audit() {}, tx: fn => fn() }, admin: fn => ({ fn }), player: (max, fn) => ({ fn }), qt: { tenTro: {} }, cuaHang: { goiDs: () => [], tinhThem() {}, tinhTuCong() {}, khiDoiGoi() {}, khiHoan() {} } });
   const the = () => qq('SELECT chip, typeof(chip) k FROM nr_the ORDER BY seri').all().map(x => [x.chip, x.k]), khoaBang = () => assert.throws(() => db.exec('UPDATE nr_the SET chip = 1'), /chi them/), DUNG = [[15000, 'integer'], [18517, 'integer'], [18517, 'integer']];
   nr(); nr(); assert.deepEqual(the(), DUNG, 'tỉ giá lẻ vẫn ra chip nguyên, làm tròn xuống'); khoaBang();
   // Ban truoc da chot so le: the chua dung tu chua, the da dung giu nguyen
@@ -416,6 +416,34 @@ test('tự cộng không né được người thứ hai: dồn trong ngày theo
   // Muc mac dinh: nap toi da mot ngay o ti gia cao nhat van duoi 10 trieu; ti gia luu tu truoc bi ha xuong tran
   const z = await mo(t), n = await z.nguoi('toi_da'), c = await z.quan(); assert.equal((await c.cau({ tiGia: 500000, tiGiaRut: 500000 })).status, 400); assert.equal((await c.cau({ tiGia: 499999, tiGiaRut: 500000, rutMin: 5000 })).status, 200);
   z.app.q("UPDATE nr_cau SET json = json_set(json, '$.tiGia', 1000000)").run(); assert.equal((await n.toi()).muc.tiGia, 499999); await n.chuyen('toi_da', 2000); assert.equal(n.chip(), 9999980); await z.khop(c);
+});
+
+test('cửa hàng: mua gói đếm chung với nạp tự cộng, tới ngưỡng thì thành đơn chờ, giao tay phải có người thứ hai', async t => {
+  const { GOI } = require('../cuahang.js'), m = await mo(t), p = await m.nguoi('mua_to'), q = await m.quan(), b = await m.quan('chu_hai'), mua = (x, goi, k = khoa()) => x.post('ch/mua', { uid: x.id, ver: m.app.q('SELECT ver FROM players WHERE id = ?').get(x.id).ver, goi, key: k, lan2: true });
+  const dat = chip => q.post('admin/ch/goi', { goi: GOI.map((g, i) => i ? g : { ...g, chip }) }), nho = GOI[0].id, giao = (ai, don, duyet = true) => ai.post('admin/ch/cho', { don, duyet, reason: 'thử nghiệm' });
+  assert.equal((await q.cau({ tiGiaRut: 1e9, rutMin: 1e7, rutNgay: 1e9 })).status, 200); assert.equal((await dat(1e7)).status, 200);
+  const k = khoa(), r = (await mua(p, nho, k)).j; assert.deepEqual([r.tt, r.lon, p.chip()], ['cho', true, 0]); assert.deepEqual([(await mua(p, nho, k)).j.don, (await mua(p, nho)).j.tt, p.chip()], [r.don, 'cho', 0]); assert.equal((await p.get('ch')).j.daMua.ngay, 2 * GOI[0].gia, 'đơn chờ vẫn tính trần');
+  const x = await giao(q, r.don); assert.equal(x.status, 409); assert.equal(p.chip(), 0); assert.equal((await q.post('admin/pt/duyet', { id: x.j.choDuyet, ok: true })).status, 403); assert.equal((await b.post('admin/pt/duyet', { id: x.j.choDuyet, ok: true })).status, 200); assert.equal(p.chip(), 1e7);
+  // Chia nho, va dem chung hai chieu voi nap
+  await dat(4e6); const c = await m.nguoi('chia_nho'); for (let i = 0; i < 2; i++) assert.equal((await mua(c, nho)).j.tt, 'ok'); assert.deepEqual([(await mua(c, nho)).j.tt, c.chip()], ['cho', 8e6]);
+  await q.cau({ tiGia: 200000, tiGiaRut: 1e9, rutMin: 1e7, rutNgay: 1e9 }); await c.chuyen('chia_nho', 1000); assert.equal((await q.xem()).gd[0].vi, 'lon', 'nạp thấy phần đã mua'); assert.equal(c.chip(), 8e6);
+  const n = await m.nguoi('nap_truoc'); for (const tien of [1000, 1000]) await n.chuyen('nap_truoc', tien); assert.equal(n.chip(), 4e6); const n2 = await m.nguoi('nap_roi_mua'); await q.cau({ tiGia: 450000, tiGiaRut: 1e9, rutMin: 1e7, rutNgay: 1e9 }); await n2.chuyen('nap_roi_mua', 1500); assert.equal(n2.chip(), 6750000); assert.deepEqual([(await mua(n2, nho)).j.tt, n2.chip()], ['cho', 6750000], 'cửa hàng thấy phần đã nạp'); await m.khop(q);
+});
+
+test('giao dịch chờ có chip lẻ từ thẻ cũ: cộng tay làm tròn xuống ở cả sổ xử lý lẫn ví', async t => {
+  const m = await mo(t), p = await m.nguoi('the_le'), q = await m.quan(); await q.cau({ tuDong: false, tiGia: 12345 }); await p.chuyen('the_le', 150);
+  m.app.q('DROP TRIGGER nr_gd_upd').run(); m.app.q('UPDATE nr_gd SET chip = 18517.5').run(); const g = (await q.xem()).gd[0]; assert.equal(g.chip, 18517);
+  const r = await q.lam('cong', { gd: g.id, pid: p.id }); assert.deepEqual([r.status, r.j.chip, p.chip()], [200, 18517, 18517]); assert.deepEqual({ ...m.app.q('SELECT chip, typeof(chip) k FROM nr_xl').get() }, { chip: 18517, k: 'integer' }); await m.khop(q);
+});
+
+test('khớp với phần mới: DEV không gửi cảnh báo ra ngoài, Hỗ trợ và Quản lý không duyệt đặt lại mật khẩu, đối chiếu nền khớp, gói tĩnh không có nạp rút', async t => {
+  const gui = [], m = await mo(t, true, { guiNgoai: (...a) => gui.push(a), limits: { register: 1e5, canDuyet: 15000 } }), p = await m.nguoi('khach_moi'), q = await m.quan(), ht = await m.quan('nv_hotro', 'hotro'), ql = await m.quan('nv_quanly', 'quanly');
+  await p.chuyen(); await p.chuyen(); const g = (await q.xem()).gd[0]; assert.equal(g.vi, 'lon'); await ql.lam('cong', { gd: g.id, pid: p.id }); const r = await ql.lam('the', { tiGia: 10000, tien: 100, n: 2 }); assert.equal(r.status, 403); assert.ok((await q.lam('the', { tiGia: 10000, tien: 100, n: 2 })).j.choDuyet);
+  await new Promise(x => setTimeout(x, 20)); assert.ok(m.app.q("SELECT 1 FROM canh_bao WHERE khoa LIKE '%cho_duyet%'").get(), 'vẫn báo trong máy'); assert.deepEqual(gui, []);
+  for (const ai of [ht, ql]) assert.equal((await ai.post('admin/kp/xu', { id: 1, duyet: true, reason: 'thử nghiệm' })).status, 403);
+  const id = (await p.rut(10000)).j.id; await p.huy(id); const s = (await q.get('admin/socai')).j; assert.deepEqual([s.lech, s.dut, s.khongRo], [[], [], []]); assert.ok(s.lyDo.some(x => x.lydo === 'rutgia') && s.lyDo.some(x => x.lydo === 'napgia')); await m.khop(q);
+  const ra = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'nr-tinh-')), 'goi'); t.after(() => fs.rmSync(path.dirname(ra), { recursive: true, force: true })); const { ds } = require('../tools/dong-goi-tinh.js').dongGoi(ra); assert.deepEqual(ds.filter(f => /naprut|nganhang|banvip|cuahang/.test(f)), []);
+  for (const f of ds.filter(f => /\.(js|html)$/.test(f) && !/goi-anh|^g\/ngu/.test(f))) assert.doesNotMatch(fs.readFileSync(path.join(ra, f), 'utf8'), /naprut|api\/nr|napgia|longho-vip/, f);
 });
 
 test('tiếng Anh: mọi câu người chơi gặp đều dịch được', () => {

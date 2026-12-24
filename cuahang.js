@@ -17,7 +17,7 @@ const LY = { thieuChip: 'Trả tiền mà không nhận chip', trung: 'Bị tr�
 const MUA_TRUONG = ['uid', 'ver', 'goi', 'key', 'kichban', 'lan2'];
 const TT = { ok: 'Đã giao chip', cho: 'Đang chờ thanh toán', huy: 'Đã hủy', loi: 'Thanh toán lỗi', hoan: 'Đã hoàn' };
 
-function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt }) {
+function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, canDuyet = Infinity }) {
   const { db, q, audit } = store, loi = (s, m, them) => { throw new Err(s, m, them); }, vi = n => n.toLocaleString('vi-VN');
   const chiThem = b => `CREATE TRIGGER IF NOT EXISTS ${b}_upd BEFORE UPDATE ON ${b} BEGIN SELECT RAISE(ABORT, 'so chi them'); END; CREATE TRIGGER IF NOT EXISTS ${b}_del BEFORE DELETE ON ${b} BEGIN SELECT RAISE(ABORT, 'so chi them'); END;`;
   db.exec(`CREATE TABLE IF NOT EXISTS ch_don(id INTEGER PRIMARY KEY AUTOINCREMENT, at INTEGER NOT NULL, pid INTEGER NOT NULL, key TEXT NOT NULL, goi TEXT NOT NULL, ten TEXT NOT NULL, chip INTEGER NOT NULL, gia INTEGER NOT NULL, dau TEXT NOT NULL, UNIQUE(pid, key));
@@ -45,6 +45,12 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt }) {
   function chanMua(pid, gia) {
     const n = nguoi(pid), da = daMua(pid);
     return !n.tuoi ? 'tuoi' : n.khoa_qt ? 'khoaQt' : n.khoa_den > Date.now() ? 'tuKhoa' : dangKhoa(q, pid) ? 'tuKhoaCuoc' : da.ngay + gia > n.ngay ? 'ngay' : da.thang + gia > n.thang ? 'thang' : null;
+  }
+  // Chip tu vao vi khong ai duyet (mua giao ngay, nap tu cong) cong don trong ngay theo nguoi nhan. Toi nguong lenh lon thi phai qua tay nhan vien, noi co luat nguoi thu hai (phongthu.js)
+  let tuThem = () => 0;
+  function quaLon(pid, chip) {
+    const dau = new Date().setHours(0, 0, 0, 0);
+    return chip + q("SELECT TOTAL(chip) n FROM ch_don WHERE pid = ? AND at >= ? AND dau = 'ok'").get(pid, dau).n + tuThem(pid, dau) >= canDuyet;
   }
   const dung = c => { if (c.body.uid !== c.player.id) mine(c); };
   // Cong chip vao vi va ghi vao so nguon de bao cao khop
@@ -88,9 +94,10 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt }) {
       if (v === 'thang') loi(400, 'Gói này vượt hạn mức mua trong tháng của bạn.');
       if (daMua(pid).lanNay >= 1 && lan2 !== true) loi(409, 'Đây là lần mua thêm trong ngày, cần xác nhận lại.', { xacNhan: true });
       mine(c);
-      const id = Number(q('INSERT INTO ch_don(at, pid, key, goi, ten, chip, gia, dau) VALUES(?, ?, ?, ?, ?, ?, ?, ?)').run(Date.now(), pid, key, g.id, g.ten, g.chip, g.gia, kichban).lastInsertRowid);
-      const sau = kichban === 'ok' ? congChip(c.player, g.chip) : { ver: c.player.ver, chip: JSON.parse(c.player.w).chip };
-      return { trung: false, don: id, tt: kichban, ...sau };
+      const lon = kichban === 'ok' && quaLon(pid, g.chip), dau = lon ? 'cho' : kichban;
+      const id = Number(q('INSERT INTO ch_don(at, pid, key, goi, ten, chip, gia, dau) VALUES(?, ?, ?, ?, ?, ?, ?, ?)').run(Date.now(), pid, key, g.id, g.ten, g.chip, g.gia, dau).lastInsertRowid);
+      const sau = dau === 'ok' ? congChip(c.player, g.chip) : { ver: c.player.ver, chip: JSON.parse(c.player.w).chip };
+      return { trung: false, don: id, tt: dau, lon, ...sau };
     }),
     // Ha han muc: co tac dung ngay. Nang: cho 24 gio roi gui lai de xac nhan, khong qua tran chung
     'POST /api/ch/han': player(256, c => {
@@ -172,6 +179,6 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt }) {
       return { goi: moi };
     }),
   };
-  return { routes, chanMua, daMua, nguoi, goiDs, tinhThem: fn => { nguonThem = fn; }, khiDoiGoi: fn => { kiemGoi = fn; }, khiHoan: fn => { chanHoan = fn; } };
+  return { routes, chanMua, daMua, nguoi, goiDs, quaLon, tinhThem: fn => { nguonThem = fn; }, tinhTuCong: fn => { tuThem = fn; }, khiDoiGoi: fn => { kiemGoi = fn; }, khiHoan: fn => { chanHoan = fn; } };
 }
 module.exports = { gan, GOI, TRAN, CHAN };

@@ -1427,4 +1427,440 @@ Tờ có # hàng, mỗi hàng # số.|Un carton a # rangées de # numéros.
 Mỗi ván rút tối đa # bi trong # số, hàng nào đủ # số trước là Kinh.|Chaque tour tire au plus # boules sur # ; la première rangée aux # numéros complets gagne.
 Kinh càng sớm hệ số càng cao; tờ nào cũng có cơ hội như nhau.|Plus la ligne arrive tôt, plus le multiplicateur est élevé ; chaque carton a la même chance.
 Các bi đã ra|Boules tirées
+Cửa hàng chip (mô phỏng)|Boutique de jetons (simulation)
+Cửa hàng chip|Boutique de jetons
+Trợ giúp|Aide
+Trung tâm hỗ trợ|Centre d'aide
+Trung tâm hỗ trợ.|Centre d'aide.
+Chúng tôi không bao giờ hỏi mật khẩu, mã OTP hay số thẻ.|Nous ne demandons jamais votre mot de passe, code OTP ni numéro de carte.
+Đừng gửi những thứ đó.|Ne les envoyez pas.
+MÔ PHỎNG, KHÔNG THU TIỀN.|SIMULATION, AUCUN ARGENT N'EST PRÉLEVÉ.
+Giá là USD giả lập, không hỏi số thẻ hay thông tin trả tiền.|Les prix sont en USD simulés ; aucune carte ni information de paiement n'est demandée.
+Chip chỉ dùng để chơi trong OmegaVI, không đổi ra tiền, quà hay hàng hóa, không chuyển hay bán lại được.|Les jetons servent uniquement à jouer dans OmegaVI. Ils ne s'échangent ni contre argent, cadeaux ou biens, et ne se transfèrent ni ne se revendent.
+Chỉ dành cho người từ # tuổi.|Réservé aux # ans et plus.
+Câu hỏi thường gặp|Questions fréquentes
+Chip có đổi ra tiền được không?|Peut-on convertir les jetons en argent ?
+Không.|Non.
+Chip chỉ để chơi, không đổi ra tiền, quà hay hàng hóa, không chuyển hay bán lại được.|Les jetons servent uniquement à jouer. Ils ne s'échangent ni contre argent, cadeaux ou biens, et ne se transfèrent ni ne se revendent.
+Cửa hàng chip có thu tiền thật không?|La boutique de jetons prélève-t-elle de l'argent réel ?
+Cửa hàng là bản mô phỏng, không thu tiền và không hỏi số thẻ.|La boutique est une simulation. Elle ne facture rien et ne demande aucun numéro de carte.
+Tôi quên mật khẩu thì làm sao?|Et si j'oublie mon mot de passe ?
+Hãy liên hệ người quản lý game.|Contactez le responsable du jeu.
+Ai được chơi?|Qui peut jouer ?
+Chỉ người từ # tuổi.|Uniquement les # ans et plus.
+Tôi muốn hạn chế hoặc dừng chơi?|Je veux limiter ou arrêter le jeu
+Trong cửa hàng bạn có thể hạ hạn mức mua hoặc tự khóa mua.|Dans la boutique, vous pouvez baisser votre limite d'achat ou bloquer les achats.
+Bạn cũng có thể gửi yêu cầu để được hỗ trợ.|Vous pouvez aussi envoyer une demande d'aide.
+Bao lâu thì được trả lời?|Quand aurai-je une réponse ?
+Mỗi yêu cầu có hạn trả lời hiện ngay sau khi gửi.|Chaque demande affiche son délai de réponse dès l'envoi.
+Hãy đăng nhập ở sảnh (mục Tính năng) để gửi yêu cầu và xem trả lời.|Connectez-vous depuis le hall (menu Fonctions) pour envoyer des demandes et lire les réponses.
+Gửi yêu cầu|Envoyer une demande
+Loại yêu cầu|Type de demande
+Tiêu đề|Objet
+Nội dung|Message
+Yêu cầu của bạn|Vos demandes
+Hạn trả lời|Réponse avant le
+Hỗ trợ trả lời|Réponse du support
+Bạn viết|Vous avez écrit
+Trả lời thêm|Ajouter une réponse
+Gửi trả lời|Envoyer la réponse
+Bạn hài lòng mức nào?|Êtes-vous satisfait ?
+Bạn đã đánh giá # sao|Vous avez noté # étoiles
+Bạn chưa gửi yêu cầu nào.|Vous n'avez envoyé aucune demande.
+Đã nhận yêu cầu số #.|Demande n° # reçue.
+Chúng tôi sẽ trả lời trước hạn ghi trong yêu cầu.|Nous répondrons avant le délai indiqué sur la demande.
+Đã gửi trả lời.|Réponse envoyée.
+Cảm ơn bạn đã đánh giá.|Merci pour votre évaluation.
+Hoàn đơn số #|Remboursement de la commande n° #
+Mua chip mô phỏng|Achat de jetons simulé
+Hoàn đơn mua|Remboursement d'achat
+Khiếu nại ván chơi|Contestation d'une partie
+Lỗi trò chơi|Bug du jeu
+Tài khoản bị người khác dùng|Quelqu'un utilise mon compte
+Người dưới 18 tuổi|Joueur de moins de 18 ans
+Người dưới # tuổi|Joueur de moins de # ans
+Tôi muốn dừng hoặc hạn chế chơi|Je veux arrêter ou limiter mon jeu
+Dữ liệu cá nhân|Données personnelles
+Không đồng ý với quyết định|Contester une décision
+Câu hỏi khác|Autre question
+Đang xử lý|En cours
+Chờ khách|En attente de votre réponse
+Đã giải quyết|Résolue
+Đã đóng|Fermée
+Đừng gửi số thẻ hay thông tin trả tiền.|N'envoyez ni numéro de carte ni informations de paiement.
+Hãy xóa dãy số đó rồi gửi lại.|Supprimez ces chiffres et renvoyez.
+Tiêu đề từ # đến # ký tự.|L'objet doit faire de # à # caractères.
+Nội dung từ # đến # ký tự.|Le message doit faire de # à # caractères.
+Chọn loại yêu cầu.|Choisissez un type de demande.
+Bạn đã gửi # yêu cầu trong # giờ qua.|Vous avez envoyé # demandes au cours des # dernières heures.
+Bạn đang có # yêu cầu chưa xong.|Vous avez déjà # demandes non résolues.
+Hãy trả lời thêm trong yêu cầu đã gửi.|Répondez dans une demande existante.
+Không có yêu cầu này.|Cette demande n'existe pas.
+Yêu cầu này đã đóng quá # ngày.|Cette demande est fermée depuis plus de # jours.
+Yêu cầu này đã quá dài.|Cette demande est trop longue.
+Hãy gửi yêu cầu mới.|Envoyez une nouvelle demande.
+Chỉ đánh giá yêu cầu đã giải quyết.|Seule une demande résolue peut être notée.
+Chọn từ # đến # sao.|Choisissez de # à # étoiles.
+Bạn đã đánh giá rồi.|Vous avez déjà noté.
+Xác nhận độ tuổi|Confirmez votre âge
+Tôi xác nhận mình đã đủ # tuổi trở lên.|Je confirme avoir # ans ou plus.
+Vào cửa hàng|Entrer dans la boutique
+Cửa hàng chỉ dành cho người từ # tuổi.|La boutique est réservée aux # ans et plus.
+Bạn luôn có chip miễn phí mỗi ngày, không mua vẫn chơi được.|Vous avez des jetons gratuits chaque jour ; inutile d'acheter pour jouer.
+Kịch bản thanh toán giả lập (để thử)|Résultat de paiement simulé (pour tester)
+Thành công|Réussi
+Đang chờ|En attente
+Khách hủy|Annulé par l'acheteur
+Lỗi thanh toán|Paiement échoué
+Gói Nhỏ|Petit pack
+Gói Vừa|Pack moyen
+Gói Lớn|Grand pack
+Gói Rất lớn|Très grand pack
+Gói Lớn nhất|Pack maximal
+# USD giả lập|# USD simulés
+USD giả lập|USD simulés
+Mua (mô phỏng)|Acheter (simulation)
+Hạn mức mua|Limites d'achat
+Hôm nay đã dùng # / # USD giả lập|Utilisé aujourd'hui : # / # USD simulés
+Tháng này đã dùng # / # USD giả lập|Utilisé ce mois : # / # USD simulés
+Hạn mức ngày (USD giả lập)|Limite quotidienne (USD simulés)
+Hạn mức tháng (USD giả lập)|Limite mensuelle (USD simulés)
+Hạ mức có tác dụng ngay.|La baisse prend effet immédiatement.
+Nâng mức phải chờ # giờ rồi bấm lưu lại để xác nhận.|Une hausse demande # heures d'attente, puis un nouvel enregistrement.
+Xác nhận nâng mức từ|Confirmer la hausse à partir de
+Lưu hạn mức|Enregistrer les limites
+Tự khóa mua|Bloquer mes achats
+Đã khóa thì không mở sớm được.|Un blocage ne peut pas être levé avant terme.
+# giờ|# heures
+# ngày|# jours
+Vĩnh viễn|Définitif
+Lịch sử đơn|Historique des commandes
+Đơn|Commande
+Lúc|Heure
+Gói chip|Pack de jetons
+Chưa có đơn nào.|Aucune commande.
+Yêu cầu hoàn|Demander un remboursement
+Đã giao chip|Jetons livrés
+Đang chờ thanh toán|Paiement en attente
+Đã hủy|Annulée
+Thanh toán lỗi|Paiement échoué
+Đã hoàn|Remboursée
+(thu # chip)|(# jetons repris)
+Tài khoản này đang bị khóa mua.|Les achats sont bloqués sur ce compte.
+Bạn đã tự khóa mua vĩnh viễn.|Vous avez bloqué vos achats définitivement.
+Bạn đang tự khóa mua đến|Vos achats sont bloqués jusqu'au
+Bạn đang tự khóa mua.|Vos achats sont bloqués.
+Đây là lần mua thêm trong ngày.|C'est un nouvel achat aujourd'hui.
+Bạn vẫn muốn mua?|Voulez-vous quand même acheter ?
+Mô phỏng, không thu tiền.|Simulation, aucun argent n'est prélevé.
+Bạn nhận # chip.|Vous recevez # jetons.
+Chip không đổi ra tiền.|Les jetons ne s'échangent pas contre de l'argent.
+Khóa mua và không thể mở sớm.|Les achats seront bloqués sans déblocage anticipé possible.
+Bạn chắc chứ?|Êtes-vous sûr ?
+Đã giao chip vào ví (mô phỏng, không thu tiền).|Jetons ajoutés au portefeuille (simulation, sans débit).
+Đơn đang chờ thanh toán giả lập, chưa cộng chip.|La commande attend le paiement simulé ; pas encore de jetons.
+Đã hủy, không cộng chip.|Annulée ; aucun jeton ajouté.
+Thanh toán giả lập bị lỗi, không cộng chip.|Le paiement simulé a échoué ; aucun jeton ajouté.
+Đơn này đã xử lý rồi.|Cette commande a déjà été traitée.
+Mức nâng sẽ chờ # giờ.|La hausse attendra # heures.
+Đã lưu hạn mức.|Limites enregistrées.
+Đã khóa mua.|Achats bloqués.
+Cửa hàng mô phỏng không nhận thông tin thanh toán hay dữ liệu lạ.|La boutique simulée n'accepte ni données de paiement ni données inconnues.
+Thiếu khóa chống gửi trùng.|Clé anti-doublon manquante.
+Khóa này đã dùng cho gói khác.|Cette clé a déjà servi pour un autre pack.
+Hãy xác nhận bạn từ # tuổi trước khi mua.|Confirmez avoir # ans ou plus avant d'acheter.
+Gói này đang tạm ngừng.|Ce pack est momentanément indisponible.
+Gói này vượt hạn mức mua trong ngày của bạn.|Ce pack dépasse votre limite d'achat quotidienne.
+Gói này vượt hạn mức mua trong tháng của bạn.|Ce pack dépasse votre limite d'achat mensuelle.
+Đây là lần mua thêm trong ngày, cần xác nhận lại.|C'est un nouvel achat aujourd'hui, à confirmer.
+Hạn mức không vượt # USD một ngày và # USD một tháng.|Les limites ne peuvent dépasser # USD par jour et # USD par mois.
+Chọn thời gian khóa.|Choisissez une durée de blocage.
+Dữ liệu không hợp lệ|Données non valides
+Không có đơn này.|Cette commande n'existe pas.
+Ví đã quá lớn.|Votre portefeuille est trop grand.
+Ván của tôi: biên lai, tự kiểm, giới hạn chơi|Mes parties : reçus, auto-vérification, limites de jeu
+Máy #|Bot #
+Máy # +#|Bot # +#
+Mẻ Lưới Đầy dùng pháo lưới hải quân|Filet Plein utilise le canon à filets naval
+bắn bọc lưới chì|tire des capsules de filet plombé
+kỹ năng Sonar|compétences : Sonar
+Lưới vét|Chalut
+Đèn dụ|Lampe leurre
+Long Cung dùng long pháo hoàng kim|Palais du Dragon utilise le canon dragon doré
+bắn long châu và đinh ba|tire des perles de dragon et des tridents
+kỹ năng Trấn Hải|compétences : Sceau des Mers
+Lôi Long|Dragon du Tonnerre
+Long Châu|Perle du Dragon
+Biển Băng dùng pháo băng hàn|Mer Gelée utilise le canon de givre
+bắn lao băng|tire des lances de glace
+kỹ năng Bão tuyết|compétences : Blizzard
+Mưa băng|Pluie de glace
+Hố băng|Trou de glace
+Sông Nước Miền Tây dùng súng lao sông nước|Rivières de l'Ouest utilise le fusil-harpon de rivière
+bắn lao móc có dây|tire des harpons à corde
+kỹ năng Nước ròng|compétences : Marée basse
+Quăng chài|Épervier
+Rải cám|Amorcer
+Vực Sâu dùng pháo plasma vực thẳm|L'Abysse utilise le canon à plasma abyssal
+bắn tia plasma|tire des rayons de plasma
+kỹ năng Xung EMP|compétences : Impulsion EMP
+Tia diệt|Rayon mortel
+Hố xoáy|Vortex
+Pháo lưới hải quân|Canon à filets naval
+Long pháo hoàng kim|Canon dragon doré
+Pháo băng hàn|Canon de givre
+Súng lao sông nước|Fusil-harpon de rivière
+Pháo plasma vực thẳm|Canon à plasma abyssal
+bắn bọc lưới chì.|tire des capsules de filet plombé.
+Mỗi viên chỉ tính một con, hiệu ứng lan rộng chỉ là hình.|Chaque tir ne compte que pour un poisson ; les effets de zone sont visuels.
+Chạm hoặc giữ để bắn; phím mũi tên xoay súng, phím cách để bắn|Touchez ou maintenez pour tirer ; les flèches tournent le canon, espace tire
+Kéo dải lưới tới luồng cá rồi thả tay|Glissez le filet vers un banc puis relâchez
+Sét đánh các cá hệ số cao nhất đang hiện.|La foudre frappe les poissons les plus précieux à l'écran.
+Chạm màn để giáng sét|Touchez l'écran pour lancer la foudre
+Kéo vùng mưa băng tới đàn cá rồi thả tay|Glissez la pluie de glace vers un banc puis relâchez
+Kéo miệng chài tới đàn cá rồi thả tay|Glissez l'ouverture du filet vers un banc puis relâchez
+Kéo để ngắm tia từ nòng súng rồi thả tay|Glissez pour viser le rayon depuis le canon puis relâchez
+Vùng đánh chưa có cá, không tốn chip|Aucun poisson dans la zone ; aucun jeton dépensé
+một dải lưới quét ngang cả màn.|une bande de filet balaie tout l'écran.
+sét đánh các con hệ số cao nhất đang hiện.|la foudre frappe les poissons les plus précieux à l'écran.
+mưa lao băng trong một vòng tròn.|une pluie de lances de glace dans un cercle.
+quăng chài chụp một vòng rộng.|un épervier couvre un large cercle.
+tia plasma xuyên thẳng từ nòng súng.|un rayon de plasma transperce tout droit depuis le canon.
+thả đèn gọi thêm đàn cá và dụ cá tụ quanh đèn|descend une lampe qui attire d'autres poissons autour d'elle
+hút cá đang bơi về một chỗ (trừ con rồng dài)|rassemble les poissons en un point (sauf le long dragon)
+phá hố băng cho đàn cá ùa lên|perce la glace pour faire remonter les poissons
+rải cám gọi thêm đàn cá|jette des appâts pour attirer plus de poissons
+Bấm nút|Appuyez sur le bouton
+kéo tới chỗ muốn rồi thả tay.|glissez à l'endroit voulu puis relâchez.
+Bấm nút rồi chạm màn.|Appuyez sur le bouton puis touchez l'écran.
+Mỗi con trúng tính là một viên cùng mức đạn|Chaque poisson touché compte comme un tir à la même mise
+tối đa # con; số chip trừ hiện trên màn trước khi thả.|jusqu'à # poissons ; le coût en jetons s'affiche avant de relâcher.
+Hồi # giây.|Recharge de # secondes.
+cá đứng yên # giây|les poissons se figent # secondes
+cá bơi chậm lại # giây|les poissons ralentissent # secondes
+hồi # giây.|recharge de # secondes.
+Kỹ năng không đổi tỉ lệ bắt|Les compétences ne changent pas la chance de capture
+mỗi viên trúng cá luôn trả về lý thuyết #%.|le retour théorique par tir réussi est toujours de #%.
+mỗi viên trúng cá luôn trả về lý thuyết từ #% đến #% tùy loài.|le retour théorique par tir réussi est toujours de #% à #% selon l'espèce.
+Tỉ lệ bắt mỗi viên trúng của từng loài ghi dưới tên loài ở trên; bắt được thì nhận mức đạn nhân hệ số.|La chance de capture par tir de chaque espèce est indiquée sous son nom ; une prise paie le tir multiplié par son coefficient.
+Trả về lý thuyết trên mỗi viên trúng cá từ #% đến #% tùy loài|Le retour théorique par tir réussi va de #% à #% selon l'espèce
+Trả về lý thuyết trên mỗi viên trúng cá #%|Le retour théorique par tir réussi est de #%
+không phụ thuộc người chơi hay các viên trước.|quel que soit le joueur ou les tirs précédents.
+# viên|# tirs
+bắn #|tiré #
+bắt #%|capture #%
+Thắng|Gagné
+Bánh xe # ô|Roue à # cases
+Đặt nhịp #|Mise, temps #
+Kết quả|Résultat
+Các bước của ván|Étapes de la manche
+Mỗi ván|Par manche
+Mỗi thẻ|Par carte
+giữ tối ưu|avec la conservation optimale
+GIỮ|GARDER
+Hệ số theo từng lần nổ liên tiếp|Multiplicateur à chaque cascade d'affilée
+sau đó giữ x#.|puis reste à x#.
+Mức Dễ|Niveau facile
+Mức Vừa|Niveau moyen
+Mức Khó|Niveau difficile
+Mức Cực khó|Niveau extrême
+mỗi tầng # ô|# cases par étage
+# ô bẫy.|# cases pièges.
+MINH HỌA|ILLUSTRATION
+Cảnh dựng sẵn|Scène mise en scène
+không phải kết quả thật|pas un vrai résultat
+Chưa lưu được|Pas encore enregistré
+Mất kết nối.|Connexion perdue.
+Nếu ván đã được tính|Si la manche a été comptée
+số chip sẽ tự cập nhật khi có mạng lại.|vos jetons se mettront à jour au retour du réseau.
+Xóa hẳn tài khoản này?|Supprimer définitivement ce compte ?
+Không lấy lại được.|Il ne pourra pas être récupéré.
+Còn ván đang dở|Une manche est encore en cours
+chơi nốt đã.|terminez-la d'abord.
+Cửa hoặc mức đặt không hợp lệ.|Case ou mise non valide.
+Nước đi không hợp lệ.|Coup non valide.
+Tỉ lệ trả vừa đổi.|Le taux de gain vient de changer.
+Đóng trò rồi mở lại để xem mức mới.|Fermez puis rouvrez le jeu pour voir les nouvelles valeurs.
+Số chip sai|Nombre de jetons incorrect
+Nổ hũ vừa đổi.|Les réglages du jackpot viennent de changer.
+đóng trò rồi mở lại.|fermez puis rouvrez le jeu.
+Đóng trò rồi mở lại.|Fermez puis rouvrez le jeu.
+Loạt đạn không hợp lệ.|Salve non valide.
+Giá pháo vừa đổi.|Le prix du canon vient de changer.
+Thiếu mã ván.|Identifiant de manche manquant.
+Trò này chưa chạy ở máy chủ.|Ce jeu ne fonctionne pas encore sur le serveur.
+Mã trong hình đã hết hạn.|Le code image a expiré.
+Nhập mã mới nhé.|Saisissez le nouveau code.
+Mã trong hình chưa đúng.|Le code image est faux.
+Số điện thoại chưa đúng.|Le numéro de téléphone n'est pas valide.
+Nhập số di động Việt Nam|Saisissez un numéro mobile vietnamien
+ví dụ # # #.|par exemple # # #.
+Mỗi người giữ tối đa # hợp đồng # cùng lúc.|Chacun peut détenir au plus # contrats # à la fois.
+Không có gói này.|Cette formule n'existe pas.
+Không tự giới thiệu chính mình được.|Vous ne pouvez pas vous parrainer.
+Không có bộ mã này.|Ce lot de codes n'existe pas.
+Hạn mã không hợp lệ hoặc dài hơn hạn của bộ.|L'expiration est non valide ou dépasse celle du lot.
+Bộ này chỉ còn # mã.|Il ne reste que # codes dans ce lot.
+Ngày bắt đầu phải trước ngày kết thúc.|La date de début doit précéder la date de fin.
+Chọn khoảng tối đa # năm.|Choisissez une période de # ans au maximum.
+Ngày không hợp lệ.|Date non valide.
+Bạn không được tạo mã trong bộ này.|Vous ne pouvez pas créer de codes dans ce lot.
+Bạn còn tạo được # mã trong bộ này.|Vous pouvez encore créer # codes dans ce lot.
+Bạn không có mã này.|Ce code n'est pas à vous.
+Quản trị đã khóa mã này.|L'administrateur a bloqué ce code.
+Không có mã này.|Ce code n'existe pas.
+Số mã là số nguyên từ # đến #.|Le nombre de codes doit être un entier de # à #.
+Không có bàn này|Cette table n'existe pas
+Bạn đang mở quá nhiều bàn Live.|Vous avez trop de tables Live ouvertes.
+Bàn Live đang đầy|La table Live est complète
+thử lại sau.|réessayez plus tard.
+Bạn vừa đổi tài khoản ở tab khác.|Vous avez changé de compte dans un autre onglet.
+Số chip không hợp lệ.|Nombre de jetons non valide.
+Thiếu mã lệnh.|Identifiant d'ordre manquant.
+Đóng bàn rồi mở lại|Fermez puis rouvrez la table
+hoặc đợi ván sau.|ou attendez la prochaine manche.
+Cửa hoặc số chip không hợp lệ.|Case ou nombre de jetons non valide.
+Đặt quá nhiều lần trong một ván.|Trop de mises dans une manche.
+Mỗi ván đặt tối đa # chip.|La mise maximale par manche est de # jetons.
+Ví chỉ còn # chip.|Votre portefeuille n'a que # jetons.
+Ví ở bàn đã quá lớn.|Le portefeuille de table est trop grand.
+Khuyến mãi này không còn nữa|Cette promotion n'est plus disponible
+Máy chủ đang bận|Le serveur est occupé
+đợi vài giây rồi thử lại.|attendez quelques secondes et réessayez.
+Thử quá nhiều lần.|Trop de tentatives.
+Đợi # phút rồi thử lại.|Attendez # minutes et réessayez.
+Không có người chơi này|Ce joueur n'existe pas
+Không có quyền|Non autorisé
+Đại lý|Agents
+Súng và đạn|Armes et munitions
+Nạp, rút, VIP (giả lập)|Dépôt, retrait, VIP (simulé)
+Nạp, rút và VIP|Dépôt, retrait et VIP
+GIẢ LẬP, KHÔNG CÓ TIỀN THẬT.|SIMULATION, AUCUN ARGENT RÉEL.
+Đừng chuyển tiền thật, đừng nhập số tài khoản hay mã thẻ thật.|N'envoyez pas d'argent réel et ne saisissez aucun numéro de compte ou code de carte réel.
+Rút cũng là giả lập: không có tiền nào được chuyển.|Les retraits sont aussi simulés : aucun argent n'est envoyé.
+Tiếp tục|Continuer
+Nạp|Déposer
+Rút|Retirer
+Hạng VIP|Niveau VIP
+Ngân hàng giả lập|Banque simulée
+Thẻ cào giả lập|Carte à gratter simulée
+Chưa có hạng|Pas encore de niveau
+Kim cương|Diamant
+Ngân hàng|Banque
+Số tài khoản giả|Faux numéro de compte
+Nội dung chuyển khoản|Libellé du virement
+Chép|Copier
+Đã chép.|Copié.
+Đã bôi đen, hãy tự chép.|Texte sélectionné, copiez-le vous-même.
+Ghi đúng nội dung, không thêm chữ nào khác.|Saisissez exactement ce libellé, sans rien ajouter.
+Bỏ dấu thì tên của bạn trùng với tên khác. Hãy chép đúng cả dấu. Nội dung không dấu sẽ được xem tay.|Sans accents, votre nom est identique à un autre. Copiez-le exactement, accents compris. Les libellés sans accents sont vérifiés à la main.
+Chưa có tài khoản nhận nào đang bật.|Aucun compte destinataire n'est actif.
+# USD|# USD
+Mỗi lần từ # đến # USD giả lập|Chaque fois de # à # USD simulés
+Mở app ngân hàng giả lập|Ouvrir la banque simulée
+Mã thẻ cào giả lập|Code de carte à gratter simulée
+Mã do quản trị bản DEV tạo, dùng một lần.|Les codes sont créés par l'administrateur DEV et ne servent qu'une fois.
+Đừng nhập mã thẻ thật.|Ne saisissez pas de vrai code de carte.
+Nạp thẻ giả lập|Utiliser la carte simulée
+Tính chung với cửa hàng chip.|Compté avec la boutique de jetons.
+Đặt hạn mức hoặc tự khóa mua|Fixer des limites ou bloquer les achats
+Cần giúp về giao dịch|Aide pour une transaction
+Giao dịch nạp|Dépôts
+Chưa có giao dịch nào.|Aucune transaction pour l'instant.
+Tài khoản nhận giả|Faux compte destinataire
+Số chip muốn rút|Jetons à retirer
+Rút ít nhất # chip.|Retirez au moins # jetons.
+Hôm nay đã rút # / # chip|Retiré aujourd'hui : # / # jetons
+Chip được giữ lại ngay khi gửi lệnh.|Les jetons sont bloqués dès l'envoi de la demande.
+Bạn hủy được khi lệnh chưa duyệt.|Annulation possible tant qu'elle n'est pas approuvée.
+Gửi lệnh rút giả lập|Envoyer le retrait simulé
+Lệnh rút|Retraits
+Chưa có lệnh rút nào.|Aucun retrait pour l'instant.
+Hủy lệnh|Annuler la demande
+Rút giả lập, không có tiền nào được chuyển.|Retrait simulé, aucun argent n'est envoyé.
+Giữ lại # chip.|# jetons seront bloqués.
+Đã gửi lệnh rút, chip đang được giữ.|Retrait envoyé, les jetons sont bloqués.
+Đã hủy, chip đã về ví.|Annulé, les jetons sont revenus au portefeuille.
+Tổng nạp giả lập|Total des dépôts simulés
+Bạn đã có nhân viên phụ trách riêng.|Vous avez un conseiller personnel.
+Vào bàn riêng Rồng Hổ|Entrer à la table privée Dragon Tigre
+Từ # USD giả lập|À partir de # USD simulés
+Huy hiệu|Badge
+Hỗ trợ ưu tiên|Assistance prioritaire
+Bàn riêng|Table privée
+Nhân viên phụ trách|Conseiller personnel
+Hạng không đổi tỉ lệ trả, không tặng chip và không nới hạn mức.|Les niveaux ne changent pas les gains, n'offrent pas de jetons et n'augmentent pas les limites.
+Mọi hạng đều tự đặt được hạn mức nạp và tự khóa.|Tous les niveaux peuvent fixer des limites de dépôt et s'auto-bloquer.
+Thẻ này bạn đã nạp rồi.|Vous avez déjà utilisé cette carte.
+Đã cộng chip vào ví (giả lập).|Jetons ajoutés à votre portefeuille (simulé).
+Đã nhận thẻ, đang chờ cộng chip.|Carte reçue, jetons en attente.
+Chờ cộng chip|En attente des jetons
+Cần xem tay|Vérification manuelle requise
+Đã cộng chip|Jetons ajoutés
+Từ chối|Refusé
+Chờ duyệt, đang giữ chip|En attente d'approbation, jetons bloqués
+Đã duyệt (giả lập)|Approuvé (simulé)
+Từ chối, đã trả chip|Refusé, jetons rendus
+Đã hủy, đã trả chip|Annulé, jetons rendus
+Thiếu nội dung chuyển khoản.|Le libellé du virement manque.
+Không có tài khoản nào khớp nội dung.|Aucun compte ne correspond au libellé.
+Nội dung khớp nhiều tài khoản.|Le libellé correspond à plusieurs comptes.
+Tài khoản nhận đang tắt.|Le compte destinataire est désactivé.
+Số tiền ngoài mức cho phép một lần.|Le montant est hors de la plage autorisée par dépôt.
+Tài khoản người chơi đang bị khóa.|Le compte du joueur est bloqué.
+Người chơi chưa xác nhận từ # tuổi.|Le joueur n'a pas confirmé avoir # ans ou plus.
+Người chơi đang tự khóa mua.|Le joueur a bloqué ses propres achats.
+Bạn đã tự khóa đặt cược tới #:#:# #/#/#.|Vous avez bloqué vos mises jusqu'à #:#:# le #/#/#.
+Vượt giới hạn mỗi ván bạn đã đặt: # chip.|Dépasse votre limite par tour : # jetons.
+Vượt giới hạn cược trong ngày bạn đã đặt: # chip, hôm nay đã cược #.|Dépasse votre limite de mise du jour : # jetons ; misé aujourd'hui : #.
+Bạn đã chơi đủ # phút bạn đặt cho hôm nay.|Vous avez joué les # minutes fixées pour aujourd'hui.
+Số chip mua trong ngày đã lớn, đơn chờ nhân viên giao.|Les jetons achetés aujourd'hui sont nombreux ; le personnel doit livrer cette commande.
+Số chip nạp trong ngày đã lớn, cần người xem tay.|Les jetons rechargés aujourd'hui sont nombreux ; vérification manuelle requise.
+Người chơi đang tự khóa đặt cược.|Le joueur a bloqué ses propres mises.
+Bạn đang tự khóa đặt cược nên không mua được.|Vous avez bloqué vos mises, l'achat est donc impossible.
+Bạn đang tự khóa đặt cược nên không nạp được. Rút vẫn được.|Vous avez bloqué vos mises, la recharge est donc impossible. Le retrait reste possible.
+Vượt hạn mức trong ngày của người chơi.|Dépasse la limite journalière du joueur.
+Vượt hạn mức trong tháng của người chơi.|Dépasse la limite mensuelle du joueur.
+Trang này chỉ tạo giao dịch thử trong bản DEV, không nối với ngân hàng nào.|Cette page crée seulement des transactions d'essai dans la version DEV et n'est reliée à aucune banque.
+Tài khoản nhận|Compte destinataire
+Số tiền (USD giả lập)|Montant (USD simulés)
+Chuyển|Envoyer
+Sao kê giả lập|Relevé simulé
+Đã chuyển|Envoyé
+Nhận từ lệnh rút|Reçu d'un retrait
+Đã chuyển (giả lập).|Envoyé (simulé).
+Trang giả lập không nhận thông tin thanh toán hay dữ liệu lạ.|Les pages simulées n'acceptent ni données de paiement ni données inconnues.
+Số tiền từ # đến # USD giả lập.|Le montant doit être de # à # USD simulés.
+Nội dung tối đa # ký tự.|Le libellé compte au maximum # caractères.
+Khóa này đã dùng cho lệnh khác, không áp dụng.|Cette clé a déjà servi pour une autre demande ; rien n'a été appliqué.
+Chỉ nhận mã thẻ cào giả lập có tiền tố GIA-.|Seuls les codes de carte simulés commençant par GIA- sont acceptés.
+Mã thẻ giả lập không đúng hoặc đã dùng.|Le code de carte simulée est faux ou déjà utilisé.
+Chọn tài khoản nhận giả.|Choisissez un faux compte destinataire.
+Hãy xác nhận bạn từ # tuổi trước.|Confirmez d'abord avoir # ans ou plus.
+Không có lệnh rút này.|Ce retrait n'existe pas.
+Không có giao dịch này.|Cette transaction n'existe pas.
+Không có tài khoản nhận này.|Ce compte destinataire n'existe pas.
+Lệnh rút này đã xử lý rồi.|Ce retrait a déjà été traité.
+Mỗi ngày rút tối đa # chip.|Retrait maximum : # jetons par jour.
+Bàn riêng Rồng Hổ|Table privée Dragon Tigre
+Cùng luật, cùng tỉ lệ trả và cùng cách rút kết quả với bàn Rồng Hổ chung.|Mêmes règles, mêmes gains et même tirage que la table publique Dragon Tigre.
+Bàn riêng mở từ hạng Vàng.|La table privée ouvre à partir du niveau Or.
+Bàn Rồng Hổ chung có cùng luật và tỉ lệ trả.|La table publique Dragon Tigre a les mêmes règles et gains.
+Mở kết quả|Révélation du résultat
+Xóa cược|Effacer les mises
+Số chip mang vào bàn|Jetons à apporter à la table
+Mang chip vào|Apporter les jetons
+Đã mang chip vào bàn.|Jetons à la table.
+Đã mang chip về ví.|Les jetons sont revenus au portefeuille.
+‹ Nạp, rút và VIP|‹ Dépôt, retrait et VIP
+Khi rút, # chip đổi # USD giả lập.|Au retrait, # jetons valent # USD simulés.
+(đã ẩn)|(masqué)
+Số tiền quá nhỏ, chưa đổi được chip nào.|Montant trop faible pour obtenir un seul jeton.
+Nội dung có dãy số dài giống số tài khoản hay số điện thoại. Hãy xóa dãy số đó, chỉ ghi tên tài khoản.|Le libellé contient un long numéro qui ressemble à un compte ou un téléphone. Supprimez-le et n'écrivez que le nom du compte.
+Tài khoản còn lệnh rút giả lập đang chờ. Hủy lệnh đó trong trang Nạp, rút và VIP rồi xóa.|Ce compte a encore un retrait simulé en attente. Annulez-le sur la page Dépôt, retrait et VIP, puis supprimez.
+Bấm Quên mật khẩu ở sảnh.|Appuie sur « Mot de passe oublié » dans le hall.
+Dùng mã khôi phục được cấp lúc tạo tài khoản, hoặc gửi yêu cầu để người quản lý duyệt.|Utilise le code de récupération reçu à la création du compte, ou envoie une demande à faire approuver par le gestionnaire.
+Quên mật khẩu?|Mot de passe oublié ?
+Có yêu cầu đặt lại mật khẩu tài khoản của bạn.|Une demande de réinitialisation du mot de passe de ton compte est en cours.
+Xem ngay|Voir maintenant
 `);

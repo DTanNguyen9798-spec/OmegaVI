@@ -19,7 +19,11 @@ Chip chỉ để chơi, không đổi ra tiền, quà hay hàng hóa, không chu
 Cửa hàng chip có thu tiền thật không?|Does the chip shop charge real money?
 Cửa hàng là bản mô phỏng, không thu tiền và không hỏi số thẻ.|The shop is a simulation. It charges nothing and never asks for a card number.
 Tôi quên mật khẩu thì làm sao?|What if I forget my password?
-Hiện chưa tự đặt lại được.|Self-service reset is not available yet.
+Bấm Quên mật khẩu ở sảnh.|Tap "Forgot password" in the lobby.
+Dùng mã khôi phục được cấp lúc tạo tài khoản, hoặc gửi yêu cầu để người quản lý duyệt.|Use the recovery code issued when the account was created, or send a request for an administrator to approve.
+Quên mật khẩu?|Forgot password?
+Có yêu cầu đặt lại mật khẩu tài khoản của bạn.|Someone asked to reset the password of your account.
+Xem ngay|Check now
 Hãy liên hệ người quản lý game.|Please contact the game operator.
 Ai được chơi?|Who may play?
 Chỉ người từ # tuổi.|Only people aged # and over.
@@ -234,6 +238,7 @@ Bạn đã tự khóa đặt cược tới #:#:# #/#/#.|You have locked your own
 Vượt giới hạn mỗi ván bạn đã đặt: # chip.|Over the per-round limit you set: # chips.
 Vượt giới hạn cược trong ngày bạn đã đặt: # chip, hôm nay đã cược #.|Over the daily betting limit you set: # chips; bet today: #.
 Bạn đã chơi đủ # phút bạn đặt cho hôm nay.|You have played the # minutes you set for today.
+Số chip mua trong ngày đã lớn, đơn chờ nhân viên giao.|Today's purchased chips are already large; staff must deliver this order.
 Số chip nạp trong ngày đã lớn, cần người xem tay.|Today's top-up chips are already large; staff must review this one.
 Người chơi đang tự khóa đặt cược.|The player has locked their own betting.
 Bạn đang tự khóa đặt cược nên không mua được.|You have locked your own betting, so you cannot buy.
@@ -279,7 +284,7 @@ Số tiền quá nhỏ, chưa đổi được chip nào.|The amount is too small
 Nội dung có dãy số dài giống số tài khoản hay số điện thoại. Hãy xóa dãy số đó, chỉ ghi tên tài khoản.|The note has a long number that looks like an account or phone number. Remove it and write only the account name.
 Tài khoản còn lệnh rút giả lập đang chờ. Hủy lệnh đó trong trang Nạp, rút và VIP rồi xóa.|This account still has a pending simulated withdrawal. Cancel it on the Deposit, withdraw and VIP page, then delete.
 `;
-for (const l of VH_TU.trim().split('\n')) { const i = l.indexOf('|'); enMap.set(l.slice(0, i), l.slice(i + 1)); }
+for (const l of VH_TU.trim().split('\n')) { const i = l.indexOf('|'); if (!enMap.has(l.slice(0, i))) enMap.set(l.slice(0, i), l.slice(i + 1)); } // tep g/ngu<ma>.js co the da nap truoc
 // g/en.js da dich trang truoc khi co cac dong tren: quet lai chu co san (tieng Anh; ngon ngu khac quet sau khi nap xong tep)
 if (NGU === 'en') {
   const d = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);

@@ -51,7 +51,7 @@ function nhoTenXoa({ db, q, khoa }, ten) {
 }
 const NGAYCUA = t => new Date(t).toLocaleDateString('sv');
 
-function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, lim, coSoThe, cuaHang, canDuyet = Infinity }) {
+function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, lim, coSoThe, cuaHang }) {
   const { db, q, audit } = store, loi = (s, m, them) => { throw new Err(s, m, them); }, so = n => n.toLocaleString('vi-VN'), usd = xu => (xu / 100).toLocaleString('vi-VN', { minimumFractionDigits: 2 });
   const chiThem = b => `CREATE TRIGGER IF NOT EXISTS ${b}_upd BEFORE UPDATE ON ${b} BEGIN SELECT RAISE(ABORT, 'so chi them'); END; CREATE TRIGGER IF NOT EXISTS ${b}_del BEFORE DELETE ON ${b} BEGIN SELECT RAISE(ABORT, 'so chi them'); END;`;
   const coTk = !!q("SELECT 1 FROM sqlite_master WHERE name = 'nr_tk'").get();
@@ -108,9 +108,9 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, lim
       return luc !== undefined && (g.at <= luc || !song.has(s));
     };
   }
-  const gdDs = (dk = '', ...a) => { const che = cheTen(); return q(`SELECT g.*, n.name nguoi, n.locked nkhoa, s.name nguoiGui, s.locked skhoa, x.kq, x.at xlLuc, x.ai, x.lydo, x.pid xpid, y.pid gpid, y.ai gan FROM nr_gd g LEFT JOIN nr_xl x ON x.gd = g.id
+  const gdDs = (dk = '', ...a) => { const che = cheTen(); return q(`SELECT g.*, n.name nguoi, n.locked nkhoa, s.name nguoiGui, s.locked skhoa, x.kq, x.at xlLuc, x.ai, x.lydo, x.chip xchip, x.pid xpid, y.pid gpid, y.ai gan FROM nr_gd g LEFT JOIN nr_xl x ON x.gd = g.id
       LEFT JOIN nr_gan y ON y.id = (SELECT MAX(id) FROM nr_gan WHERE gd = g.id) LEFT JOIN players n ON n.id = COALESCE(x.pid, y.pid, g.pid) LEFT JOIN players s ON s.id = g.gui ${dk} ORDER BY g.id DESC`).all(...a)
-    .map(({ key, kq, xpid, gpid, dau, vi, nkhoa, skhoa, ...g }) => ({ ...g, nd: daXoa(g.gui, g.nguoiGui, skhoa) || daXoa(xpid ?? gpid ?? g.pid, g.nguoi, nkhoa) || che(g) ? DA_AN : g.nd, pid: xpid ?? gpid ?? g.pid, tt: kq ?? (gpid ? 'cho' : dau), vi: !kq && !gpid ? vi : null })); };
+    .map(({ key, kq, xchip, xpid, gpid, dau, vi, nkhoa, skhoa, ...g }) => ({ ...g, chip: kq === 'cong' ? xchip : Math.floor(g.chip), nd: daXoa(g.gui, g.nguoiGui, skhoa) || daXoa(xpid ?? gpid ?? g.pid, g.nguoi, nkhoa) || che(g) ? DA_AN : g.nd, pid: xpid ?? gpid ?? g.pid, tt: kq ?? (gpid ? 'cho' : dau), vi: !kq && !gpid ? vi : null })); };
   const motGd = id => (Number.isSafeInteger(id) && gdDs('WHERE g.id = ?', id)[0]) || loi(404, 'Không có giao dịch này.');
   // Vi sao khong cong duoc cho nguoi nay luc nay; null la duoc. Tran, khoa, 18+ dung chung ham voi cua hang
   function vuong(p, g) {
@@ -124,11 +124,12 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, lim
   }
   // Noi duy nhat cong chip nap. Khoa chinh nr_xl giu moi giao dich chi cong mot lan
   function congGd(g, p, ai, lydo) {
-    q("INSERT INTO nr_xl VALUES(?, ?, ?, 'cong', ?, ?, ?, ?)").run(g.id, Date.now(), ai, p.id, g.tien, g.chip, lydo);
-    return congChip(p, g.chip, 'napgia');
+    const chip = Math.floor(g.chip); // giao dich cu tu the le (truoc 751c97f) con phan le: vi va so chi nhan so nguyen
+    q("INSERT INTO nr_xl VALUES(?, ?, ?, 'cong', ?, ?, ?, ?)").run(g.id, Date.now(), ai, p.id, g.tien, chip, lydo);
+    return congChip(p, chip, 'napgia');
   }
-  // Tu cong khong co nguoi duyet: cong don trong ngay theo nguoi nhan ma toi nguong lenh lon thi vao hang xem tay. The cao da qua luat nay luc tao
-  const qua = (pid, chip) => chip + q("SELECT TOTAL(x.chip) n FROM nr_xl x JOIN nr_gd g ON g.id = x.gd WHERE x.pid = ? AND x.at >= ? AND x.kq = 'cong' AND x.ai = '(tự động)' AND g.nguon <> 'the'").get(pid, new Date().setHours(0, 0, 0, 0)).n >= canDuyet;
+  // Tu cong dem chung voi mua giao ngay (cuaHang.quaLon): toi nguong lenh lon thi vao hang xem tay. The cao da qua luat nay luc tao
+  cuaHang.tinhTuCong((pid, dau) => q("SELECT TOTAL(x.chip) n FROM nr_xl x JOIN nr_gd g ON g.id = x.gd WHERE x.pid = ? AND x.at >= ? AND x.kq = 'cong' AND x.ai = '(tự động)' AND g.nguon <> 'the'").get(pid, dau).n);
   const mucSai = (k, tien) => tien < k.toiThieu || tien > k.toiDa;
   function khop(nd) {
     const s = chuan(nd); if (!s) return { vi: 'thieu' };
@@ -230,7 +231,7 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, lim
       if (coDaySo(nd) && !q("SELECT 1 FROM players WHERE name = ? AND loai = 'nguoi'").get(nd)) loi(400, 'Nội dung có dãy số dài giống số tài khoản hay số điện thoại. Hãy xóa dãy số đó, chỉ ghi tên tài khoản.');
       const tk = motTk(c.body.tk); lim.take(`nrc:${c.player.id}`, 60, 60000);
       const x = khop(nd), g = { ma: 'GL' + crypto.randomBytes(6).toString('hex').toUpperCase(), nguon: 'nganhang', gui: c.player.id, key, tk: tk.id, den: `${tk.ten} ${tk.so}`, tien, chip: doiChip(k, tien), nd, pid: x.p?.id };
-      g.vi = x.vi ?? (!tk.bat ? 'tkTat' : mucSai(k, tien) ? 'muc' : vuong(x.p, g) ?? (k.tuDong && qua(x.p.id, g.chip) ? 'lon' : null));
+      g.vi = x.vi ?? (!tk.bat ? 'tkTat' : mucSai(k, tien) ? 'muc' : vuong(x.p, g) ?? (k.tuDong && cuaHang.quaLon(x.p.id, g.chip) ? 'lon' : null));
       const da = themGd(g);
       if (!g.vi && k.tuDong) congGd(da, x.p, '(tự động)', 'Khớp đúng một tài khoản');
       return { ma: g.ma, trung: false }; // nhu ngan hang: chi bao da chuyen, khong noi noi dung khop ai

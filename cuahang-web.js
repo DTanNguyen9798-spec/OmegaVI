@@ -13,7 +13,7 @@ async function mua(g) {
     throw e;
   }
 }
-const ketQua = r => ({ ok: 'Đã giao chip vào ví (mô phỏng, không thu tiền).', cho: 'Đơn đang chờ thanh toán giả lập, chưa cộng chip.', huy: 'Đã hủy, không cộng chip.', loi: 'Thanh toán giả lập bị lỗi, không cộng chip.' })[r.tt] ?? 'Đơn này đã xử lý rồi.';
+const ketQua = r => r.lon ? 'Số chip mua trong ngày đã lớn, đơn chờ nhân viên giao.' : ({ ok: 'Đã giao chip vào ví (mô phỏng, không thu tiền).', cho: 'Đơn đang chờ thanh toán giả lập, chưa cộng chip.', huy: 'Đã hủy, không cộng chip.', loi: 'Thanh toán giả lập bị lỗi, không cộng chip.' })[r.tt] ?? 'Đơn này đã xử lý rồi.';
 async function tai() {
   try {
     const d = await api('ch');

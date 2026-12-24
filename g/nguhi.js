@@ -1427,4 +1427,440 @@ Tờ có # hàng, mỗi hàng # số.|कार्ड में # पंक्�
 Mỗi ván rút tối đa # bi trong # số, hàng nào đủ # số trước là Kinh.|हर दौर में अधिकतम # गेंदें निकलती हैं (कुल # नंबर); जिस पंक्ति के # नंबर पहले पूरे हों वही जीतती है।
 Kinh càng sớm hệ số càng cao; tờ nào cũng có cơ hội như nhau.|पंक्ति जितनी जल्दी, गुणक उतना बड़ा; हर कार्ड का मौका बराबर है।
 Các bi đã ra|निकली गेंदें
+Cửa hàng chip (mô phỏng)|चिप दुकान (सिमुलेशन)
+Cửa hàng chip|चिप दुकान
+Trợ giúp|मदद
+Trung tâm hỗ trợ|सहायता केंद्र
+Trung tâm hỗ trợ.|सहायता केंद्र।
+Chúng tôi không bao giờ hỏi mật khẩu, mã OTP hay số thẻ.|हम कभी पासवर्ड, OTP कोड या कार्ड नंबर नहीं पूछते।
+Đừng gửi những thứ đó.|ये न भेजें।
+MÔ PHỎNG, KHÔNG THU TIỀN.|सिमुलेशन है, कोई पैसा नहीं लिया जाता।
+Giá là USD giả lập, không hỏi số thẻ hay thông tin trả tiền.|कीमतें नकली USD में हैं; कार्ड नंबर या भुगतान जानकारी नहीं पूछी जाती।
+Chip chỉ dùng để chơi trong OmegaVI, không đổi ra tiền, quà hay hàng hóa, không chuyển hay bán lại được.|चिप केवल OmegaVI में खेलने के लिए हैं। इन्हें पैसे, उपहार या सामान में नहीं बदला जा सकता, न किसी को दिया या बेचा जा सकता है।
+Chỉ dành cho người từ # tuổi.|केवल # वर्ष या अधिक के लोगों के लिए।
+Câu hỏi thường gặp|अक्सर पूछे जाने वाले प्रश्न
+Chip có đổi ra tiền được không?|क्या चिप को पैसे में बदल सकते हैं?
+Không.|नहीं।
+Chip chỉ để chơi, không đổi ra tiền, quà hay hàng hóa, không chuyển hay bán lại được.|चिप केवल खेलने के लिए हैं। इन्हें पैसे, उपहार या सामान में नहीं बदला जा सकता, न दिया या बेचा जा सकता है।
+Cửa hàng chip có thu tiền thật không?|क्या चिप दुकान असली पैसा लेती है?
+Cửa hàng là bản mô phỏng, không thu tiền và không hỏi số thẻ.|दुकान एक सिमुलेशन है। यह कुछ नहीं लेती और कार्ड नंबर नहीं पूछती।
+Tôi quên mật khẩu thì làm sao?|पासवर्ड भूल जाऊँ तो?
+Hãy liên hệ người quản lý game.|खेल के प्रबंधक से संपर्क करें।
+Ai được chơi?|कौन खेल सकता है?
+Chỉ người từ # tuổi.|केवल # वर्ष या अधिक के लोग।
+Tôi muốn hạn chế hoặc dừng chơi?|मैं खेल सीमित करना या रोकना चाहता/चाहती हूँ
+Trong cửa hàng bạn có thể hạ hạn mức mua hoặc tự khóa mua.|दुकान में आप खरीद सीमा घटा सकते हैं या खरीद लॉक कर सकते हैं।
+Bạn cũng có thể gửi yêu cầu để được hỗ trợ.|आप मदद के लिए अनुरोध भी भेज सकते हैं।
+Bao lâu thì được trả lời?|जवाब कब मिलेगा?
+Mỗi yêu cầu có hạn trả lời hiện ngay sau khi gửi.|हर अनुरोध भेजते ही जवाब की समय-सीमा दिखती है।
+Hãy đăng nhập ở sảnh (mục Tính năng) để gửi yêu cầu và xem trả lời.|अनुरोध भेजने और जवाब देखने के लिए लॉबी (सुविधाएँ मेन्यू) से लॉग इन करें।
+Gửi yêu cầu|अनुरोध भेजें
+Loại yêu cầu|अनुरोध का प्रकार
+Tiêu đề|विषय
+Nội dung|संदेश
+Yêu cầu của bạn|आपके अनुरोध
+Hạn trả lời|जवाब की समय-सीमा
+Hỗ trợ trả lời|सहायता का जवाब
+Bạn viết|आपने लिखा
+Trả lời thêm|जवाब जोड़ें
+Gửi trả lời|जवाब भेजें
+Bạn hài lòng mức nào?|आप कितने संतुष्ट हैं?
+Bạn đã đánh giá # sao|आपने # सितारे दिए
+Bạn chưa gửi yêu cầu nào.|आपने अभी कोई अनुरोध नहीं भेजा।
+Đã nhận yêu cầu số #.|अनुरोध संख्या # मिला।
+Chúng tôi sẽ trả lời trước hạn ghi trong yêu cầu.|हम अनुरोध में लिखी समय-सीमा से पहले जवाब देंगे।
+Đã gửi trả lời.|जवाब भेज दिया गया।
+Cảm ơn bạn đã đánh giá.|रेटिंग के लिए धन्यवाद।
+Hoàn đơn số #|ऑर्डर संख्या # की वापसी
+Mua chip mô phỏng|नकली चिप खरीद
+Hoàn đơn mua|खरीद की वापसी
+Khiếu nại ván chơi|खेल के दौर पर आपत्ति
+Lỗi trò chơi|खेल की गड़बड़ी
+Tài khoản bị người khác dùng|कोई और मेरा खाता इस्तेमाल कर रहा है
+Người dưới 18 tuổi|18 वर्ष से कम का खिलाड़ी
+Người dưới # tuổi|# वर्ष से कम का खिलाड़ी
+Tôi muốn dừng hoặc hạn chế chơi|मैं खेल रोकना या सीमित करना चाहता/चाहती हूँ
+Dữ liệu cá nhân|निजी डेटा
+Không đồng ý với quyết định|किसी निर्णय पर अपील
+Câu hỏi khác|अन्य प्रश्न
+Đang xử lý|कार्रवाई जारी
+Chờ khách|आपके जवाब का इंतज़ार
+Đã giải quyết|सुलझ गया
+Đã đóng|बंद
+Đừng gửi số thẻ hay thông tin trả tiền.|कार्ड नंबर या भुगतान जानकारी न भेजें।
+Hãy xóa dãy số đó rồi gửi lại.|वे अंक हटाकर दोबारा भेजें।
+Tiêu đề từ # đến # ký tự.|विषय # से # अक्षरों का होना चाहिए।
+Nội dung từ # đến # ký tự.|संदेश # से # अक्षरों का होना चाहिए।
+Chọn loại yêu cầu.|अनुरोध का प्रकार चुनें।
+Bạn đã gửi # yêu cầu trong # giờ qua.|आपने # अनुरोध पिछले # घंटों में भेजे हैं।
+Bạn đang có # yêu cầu chưa xong.|आपके पहले से # अनुरोध अधूरे हैं।
+Hãy trả lời thêm trong yêu cầu đã gửi.|भेजे गए अनुरोध के अंदर ही जवाब दें।
+Không có yêu cầu này.|ऐसा कोई अनुरोध नहीं है।
+Yêu cầu này đã đóng quá # ngày.|यह अनुरोध # से अधिक दिन पहले बंद हो चुका है।
+Yêu cầu này đã quá dài.|यह अनुरोध बहुत लंबा हो गया है।
+Hãy gửi yêu cầu mới.|नया अनुरोध भेजें।
+Chỉ đánh giá yêu cầu đã giải quyết.|केवल सुलझे अनुरोध को रेट कर सकते हैं।
+Chọn từ # đến # sao.|# से # सितारे चुनें।
+Bạn đã đánh giá rồi.|आप पहले ही रेट कर चुके हैं।
+Xác nhận độ tuổi|उम्र की पुष्टि करें
+Tôi xác nhận mình đã đủ # tuổi trở lên.|मैं पुष्टि करता/करती हूँ कि मेरी उम्र # या अधिक है।
+Vào cửa hàng|दुकान में जाएँ
+Cửa hàng chỉ dành cho người từ # tuổi.|दुकान केवल # वर्ष या अधिक के लोगों के लिए है।
+Bạn luôn có chip miễn phí mỗi ngày, không mua vẫn chơi được.|हर दिन मुफ़्त चिप मिलती है; बिना खरीदे भी खेल सकते हैं।
+Kịch bản thanh toán giả lập (để thử)|नकली भुगतान का नतीजा (जाँच के लिए)
+Thành công|सफल
+Đang chờ|लंबित
+Khách hủy|खरीदार ने रद्द किया
+Lỗi thanh toán|भुगतान विफल
+Gói Nhỏ|छोटा पैक
+Gói Vừa|मध्यम पैक
+Gói Lớn|बड़ा पैक
+Gói Rất lớn|बहुत बड़ा पैक
+Gói Lớn nhất|सबसे बड़ा पैक
+# USD giả lập|# नकली USD
+USD giả lập|नकली USD
+Mua (mô phỏng)|खरीदें (सिमुलेशन)
+Hạn mức mua|खरीद सीमाएँ
+Hôm nay đã dùng # / # USD giả lập|आज इस्तेमाल: # / # नकली USD
+Tháng này đã dùng # / # USD giả lập|इस महीने इस्तेमाल: # / # नकली USD
+Hạn mức ngày (USD giả lập)|दैनिक सीमा (नकली USD)
+Hạn mức tháng (USD giả lập)|मासिक सीमा (नकली USD)
+Hạ mức có tác dụng ngay.|सीमा घटाना तुरंत लागू होता है।
+Nâng mức phải chờ # giờ rồi bấm lưu lại để xác nhận.|बढ़ाने के लिए # घंटे रुकें, फिर पुष्टि के लिए दोबारा सहेजें।
+Xác nhận nâng mức từ|बढ़ोतरी की पुष्टि इस समय से
+Lưu hạn mức|सीमाएँ सहेजें
+Tự khóa mua|मेरी खरीद लॉक करें
+Đã khóa thì không mở sớm được.|लॉक को पहले नहीं खोला जा सकता।
+# giờ|# घंटे
+# ngày|# दिन
+Vĩnh viễn|स्थायी
+Lịch sử đơn|ऑर्डर इतिहास
+Đơn|ऑर्डर
+Lúc|समय
+Gói chip|चिप पैक
+Chưa có đơn nào.|अभी कोई ऑर्डर नहीं।
+Yêu cầu hoàn|वापसी का अनुरोध
+Đã giao chip|चिप दे दी गईं
+Đang chờ thanh toán|भुगतान लंबित
+Đã hủy|रद्द
+Thanh toán lỗi|भुगतान विफल
+Đã hoàn|वापस किया गया
+(thu # chip)|(# चिप वापस ली गईं)
+Tài khoản này đang bị khóa mua.|इस खाते पर खरीद लॉक है।
+Bạn đã tự khóa mua vĩnh viễn.|आपने खरीद हमेशा के लिए लॉक की है।
+Bạn đang tự khóa mua đến|आपकी खरीद इस तारीख तक लॉक है
+Bạn đang tự khóa mua.|आपकी खरीद लॉक है।
+Đây là lần mua thêm trong ngày.|यह आज की एक और खरीद है।
+Bạn vẫn muốn mua?|फिर भी खरीदना है?
+Mô phỏng, không thu tiền.|सिमुलेशन है, कोई पैसा नहीं लिया जाता।
+Bạn nhận # chip.|आपको # चिप मिलेंगी।
+Chip không đổi ra tiền.|चिप को पैसे में नहीं बदला जा सकता।
+Khóa mua và không thể mở sớm.|खरीद लॉक होगी और पहले नहीं खुलेगी।
+Bạn chắc chứ?|क्या आप पक्के हैं?
+Đã giao chip vào ví (mô phỏng, không thu tiền).|चिप वॉलेट में जोड़ दी गईं (सिमुलेशन, कोई शुल्क नहीं)।
+Đơn đang chờ thanh toán giả lập, chưa cộng chip.|ऑर्डर नकली भुगतान के इंतज़ार में है; चिप अभी नहीं जुड़ीं।
+Đã hủy, không cộng chip.|रद्द; चिप नहीं जुड़ीं।
+Thanh toán giả lập bị lỗi, không cộng chip.|नकली भुगतान विफल; चिप नहीं जुड़ीं।
+Đơn này đã xử lý rồi.|यह ऑर्डर पहले ही निपट चुका है।
+Mức nâng sẽ chờ # giờ.|बढ़ोतरी # घंटे रुकेगी।
+Đã lưu hạn mức.|सीमाएँ सहेजी गईं।
+Đã khóa mua.|खरीद लॉक हो गई।
+Cửa hàng mô phỏng không nhận thông tin thanh toán hay dữ liệu lạ.|नकली दुकान भुगतान जानकारी या अनजान डेटा नहीं लेती।
+Thiếu khóa chống gửi trùng.|दोहरा भेजने से बचाने वाली कुंजी नहीं है।
+Khóa này đã dùng cho gói khác.|यह कुंजी किसी और पैक में लग चुकी है।
+Hãy xác nhận bạn từ # tuổi trước khi mua.|खरीदने से पहले पुष्टि करें कि आप # या अधिक के हैं।
+Gói này đang tạm ngừng.|यह पैक अभी उपलब्ध नहीं है।
+Gói này vượt hạn mức mua trong ngày của bạn.|यह पैक आपकी दैनिक सीमा से अधिक है।
+Gói này vượt hạn mức mua trong tháng của bạn.|यह पैक आपकी मासिक सीमा से अधिक है।
+Đây là lần mua thêm trong ngày, cần xác nhận lại.|आज की एक और खरीद की पुष्टि ज़रूरी है।
+Hạn mức không vượt # USD một ngày và # USD một tháng.|सीमाएँ प्रतिदिन # USD और प्रतिमाह # USD से अधिक नहीं हो सकतीं।
+Chọn thời gian khóa.|लॉक की अवधि चुनें।
+Dữ liệu không hợp lệ|अमान्य डेटा
+Không có đơn này.|ऐसा कोई ऑर्डर नहीं है।
+Ví đã quá lớn.|आपका वॉलेट बहुत बड़ा है।
+Ván của tôi: biên lai, tự kiểm, giới hạn chơi|मेरे दौर: रसीदें, खुद जाँच, खेल सीमाएँ
+Máy #|बॉट #
+Máy # +#|बॉट # +#
+Mẻ Lưới Đầy dùng pháo lưới hải quân|भरा जाल नौसेना जाल तोप इस्तेमाल करता है
+bắn bọc lưới chì|सीसे के जाल कैप्सूल दागता है
+kỹ năng Sonar|कौशल: सोनार
+Lưới vét|घसीट जाल
+Đèn dụ|लुभावन दीप
+Long Cung dùng long pháo hoàng kim|ड्रैगन महल सुनहरी ड्रैगन तोप इस्तेमाल करता है
+bắn long châu và đinh ba|ड्रैगन मोती और त्रिशूल दागता है
+kỹ năng Trấn Hải|कौशल: सागर मुहर
+Lôi Long|गर्जन ड्रैगन
+Long Châu|ड्रैगन मोती
+Biển Băng dùng pháo băng hàn|बर्फ़ीला सागर पाला तोप इस्तेमाल करता है
+bắn lao băng|बर्फ़ के भाले दागता है
+kỹ năng Bão tuyết|कौशल: बर्फ़ीला तूफ़ान
+Mưa băng|बर्फ़ की बारिश
+Hố băng|बर्फ़ का छेद
+Sông Nước Miền Tây dùng súng lao sông nước|पश्चिमी नदियाँ नदी हार्पून बंदूक इस्तेमाल करती हैं
+bắn lao móc có dây|रस्सी वाले हार्पून दागता है
+kỹ năng Nước ròng|कौशल: भाटा
+Quăng chài|फेंक जाल
+Rải cám|चारा बिखेरें
+Vực Sâu dùng pháo plasma vực thẳm|अतल गहराई गहरे प्लाज़्मा तोप इस्तेमाल करती है
+bắn tia plasma|प्लाज़्मा किरणें दागता है
+kỹ năng Xung EMP|कौशल: EMP तरंग
+Tia diệt|विनाश किरण
+Hố xoáy|भँवर
+Pháo lưới hải quân|नौसेना जाल तोप
+Long pháo hoàng kim|सुनहरी ड्रैगन तोप
+Pháo băng hàn|पाला तोप
+Súng lao sông nước|नदी हार्पून बंदूक
+Pháo plasma vực thẳm|गहरे प्लाज़्मा तोप
+bắn bọc lưới chì.|सीसे के जाल कैप्सूल दागता है।
+Mỗi viên chỉ tính một con, hiệu ứng lan rộng chỉ là hình.|हर गोली केवल एक मछली पर गिनी जाती है; फैलते प्रभाव सिर्फ़ दृश्य हैं।
+Chạm hoặc giữ để bắn; phím mũi tên xoay súng, phím cách để bắn|दागने के लिए टैप करें या दबाए रखें; तीर कुंजियाँ तोप घुमाती हैं, स्पेस से गोली
+Kéo dải lưới tới luồng cá rồi thả tay|जाल पट्टी को झुंड तक खींचकर छोड़ें
+Sét đánh các cá hệ số cao nhất đang hiện.|बिजली स्क्रीन की सबसे कीमती मछलियों पर गिरती है।
+Chạm màn để giáng sét|बिजली गिराने के लिए स्क्रीन छुएँ
+Kéo vùng mưa băng tới đàn cá rồi thả tay|बर्फ़ बारिश को झुंड तक खींचकर छोड़ें
+Kéo miệng chài tới đàn cá rồi thả tay|जाल का मुँह झुंड तक खींचकर छोड़ें
+Kéo để ngắm tia từ nòng súng rồi thả tay|नली से किरण साधने के लिए खींचें और छोड़ें
+Vùng đánh chưa có cá, không tốn chip|उस जगह कोई मछली नहीं; चिप खर्च नहीं हुई
+một dải lưới quét ngang cả màn.|एक जाल पट्टी पूरी स्क्रीन पर झाड़ू लगाती है।
+sét đánh các con hệ số cao nhất đang hiện.|बिजली स्क्रीन की सबसे कीमती मछलियों पर गिरती है।
+mưa lao băng trong một vòng tròn.|एक घेरे में बर्फ़ भालों की बारिश।
+quăng chài chụp một vòng rộng.|फेंक जाल बड़े घेरे को ढकता है।
+tia plasma xuyên thẳng từ nòng súng.|प्लाज़्मा किरण नली से सीधी चीरती है।
+thả đèn gọi thêm đàn cá và dụ cá tụ quanh đèn|दीप उतारता है जो और मछलियाँ बुलाकर पास जमा करता है
+hút cá đang bơi về một chỗ (trừ con rồng dài)|तैरती मछलियों को एक जगह खींचता है (लंबे ड्रैगन को छोड़कर)
+phá hố băng cho đàn cá ùa lên|बर्फ़ में छेद करता है ताकि मछलियाँ ऊपर आएँ
+rải cám gọi thêm đàn cá|चारा बिखेरकर और मछलियाँ बुलाता है
+Bấm nút|बटन दबाएँ
+kéo tới chỗ muốn rồi thả tay.|जगह तक खींचकर छोड़ें।
+Bấm nút rồi chạm màn.|बटन दबाएँ, फिर स्क्रीन छुएँ।
+Mỗi con trúng tính là một viên cùng mức đạn|हर लगी मछली उसी दाँव की एक गोली गिनी जाती है
+tối đa # con; số chip trừ hiện trên màn trước khi thả.|अधिकतम # मछली; छोड़ने से पहले चिप खर्च दिखता है।
+Hồi # giây.|# सेकंड का कूलडाउन।
+cá đứng yên # giây|मछलियाँ # सेकंड रुक जाती हैं
+cá bơi chậm lại # giây|मछलियाँ # सेकंड धीमी तैरती हैं
+hồi # giây.|# सेकंड का कूलडाउन।
+Kỹ năng không đổi tỉ lệ bắt|कौशल पकड़ने की संभावना नहीं बदलते
+mỗi viên trúng cá luôn trả về lý thuyết #%.|हर लगी गोली पर सैद्धांतिक वापसी हमेशा #% है।
+mỗi viên trúng cá luôn trả về lý thuyết từ #% đến #% tùy loài.|हर लगी गोली पर सैद्धांतिक वापसी प्रजाति के अनुसार हमेशा #% से #% है।
+Tỉ lệ bắt mỗi viên trúng của từng loài ghi dưới tên loài ở trên; bắt được thì nhận mức đạn nhân hệ số.|हर प्रजाति की प्रति गोली पकड़ संभावना ऊपर नाम के नीचे है; पकड़ने पर दाँव गुणा गुणक मिलता है।
+Trả về lý thuyết trên mỗi viên trúng cá từ #% đến #% tùy loài|हर लगी गोली पर सैद्धांतिक वापसी प्रजाति के अनुसार #% से #%
+Trả về lý thuyết trên mỗi viên trúng cá #%|हर लगी गोली पर सैद्धांतिक वापसी #%
+không phụ thuộc người chơi hay các viên trước.|खिलाड़ी या पिछली गोलियों पर निर्भर नहीं।
+# viên|# गोलियाँ
+bắn #|दागीं #
+bắt #%|पकड़ #%
+Thắng|जीत
+Bánh xe # ô|# खानों वाला पहिया
+Đặt nhịp #|दाँव चरण #
+Kết quả|नतीजा
+Các bước của ván|दौर के चरण
+Mỗi ván|प्रति दौर
+Mỗi thẻ|प्रति कार्ड
+giữ tối ưu|सबसे अच्छा रखने पर
+GIỮ|रखें
+Hệ số theo từng lần nổ liên tiếp|लगातार हर धमाके का गुणक
+sau đó giữ x#.|उसके बाद x# रहता है।
+Mức Dễ|आसान स्तर
+Mức Vừa|मध्यम स्तर
+Mức Khó|कठिन स्तर
+Mức Cực khó|अति कठिन स्तर
+mỗi tầng # ô|हर मंज़िल पर # खाने
+# ô bẫy.|# जाल वाले खाने।
+MINH HỌA|चित्रण
+Cảnh dựng sẵn|सजाया हुआ दृश्य
+không phải kết quả thật|असली नतीजा नहीं
+Chưa lưu được|अभी सहेजा नहीं गया
+Mất kết nối.|कनेक्शन टूट गया।
+Nếu ván đã được tính|अगर दौर गिना जा चुका है
+số chip sẽ tự cập nhật khi có mạng lại.|कनेक्शन लौटने पर चिप अपने-आप अपडेट होंगी।
+Xóa hẳn tài khoản này?|यह खाता हमेशा के लिए हटाएँ?
+Không lấy lại được.|वापस नहीं मिलेगा।
+Còn ván đang dở|एक दौर अभी जारी है
+chơi nốt đã.|पहले उसे पूरा करें।
+Cửa hoặc mức đặt không hợp lệ.|दाँव की जगह या रकम अमान्य है।
+Nước đi không hợp lệ.|अमान्य चाल।
+Tỉ lệ trả vừa đổi.|भुगतान दर अभी बदली है।
+Đóng trò rồi mở lại để xem mức mới.|नए मान देखने के लिए खेल बंद करके दोबारा खोलें।
+Số chip sai|चिप संख्या गलत है
+Nổ hũ vừa đổi.|जैकपॉट सेटिंग अभी बदली है।
+đóng trò rồi mở lại.|खेल बंद करके दोबारा खोलें।
+Đóng trò rồi mở lại.|खेल बंद करके दोबारा खोलें।
+Loạt đạn không hợp lệ.|अमान्य गोलीबारी।
+Giá pháo vừa đổi.|तोप की कीमत अभी बदली है।
+Thiếu mã ván.|दौर ID नहीं है।
+Trò này chưa chạy ở máy chủ.|यह खेल अभी सर्वर पर नहीं चलता।
+Mã trong hình đã hết hạn.|चित्र कोड की समय-सीमा खत्म हो गई।
+Nhập mã mới nhé.|नया कोड डालें।
+Mã trong hình chưa đúng.|चित्र कोड गलत है।
+Số điện thoại chưa đúng.|फ़ोन नंबर गलत है।
+Nhập số di động Việt Nam|वियतनाम का मोबाइल नंबर डालें
+ví dụ # # #.|उदाहरण # # #।
+Mỗi người giữ tối đa # hợp đồng # cùng lúc.|हर व्यक्ति एक साथ अधिकतम # अनुबंध # रख सकता है।
+Không có gói này.|ऐसा कोई पैकेज नहीं है।
+Không tự giới thiệu chính mình được.|आप खुद को रेफ़र नहीं कर सकते।
+Không có bộ mã này.|ऐसा कोई कोड सेट नहीं है।
+Hạn mã không hợp lệ hoặc dài hơn hạn của bộ.|कोड की अवधि अमान्य है या सेट से लंबी है।
+Bộ này chỉ còn # mã.|इस सेट में केवल # कोड बचे हैं।
+Ngày bắt đầu phải trước ngày kết thúc.|शुरू की तारीख अंत से पहले होनी चाहिए।
+Chọn khoảng tối đa # năm.|अधिकतम # वर्ष चुनें।
+Ngày không hợp lệ.|अमान्य तारीख।
+Bạn không được tạo mã trong bộ này.|आप इस सेट में कोड नहीं बना सकते।
+Bạn còn tạo được # mã trong bộ này.|आप इस सेट में अभी # कोड बना सकते हैं।
+Bạn không có mã này.|यह कोड आपका नहीं है।
+Quản trị đã khóa mã này.|प्रबंधक ने यह कोड लॉक किया है।
+Không có mã này.|ऐसा कोई कोड नहीं है।
+Số mã là số nguyên từ # đến #.|कोड संख्या # से # के बीच पूर्ण संख्या हो।
+Không có bàn này|ऐसी कोई मेज़ नहीं है
+Bạn đang mở quá nhiều bàn Live.|आपने बहुत सारी Live मेज़ें खोली हैं।
+Bàn Live đang đầy|Live मेज़ भर गई है
+thử lại sau.|बाद में कोशिश करें।
+Bạn vừa đổi tài khoản ở tab khác.|आपने दूसरे टैब में खाता बदल लिया है।
+Số chip không hợp lệ.|अमान्य चिप संख्या।
+Thiếu mã lệnh.|कमांड ID नहीं है।
+Đóng bàn rồi mở lại|मेज़ बंद करके दोबारा खोलें
+hoặc đợi ván sau.|या अगले दौर का इंतज़ार करें।
+Cửa hoặc số chip không hợp lệ.|दाँव की जगह या चिप संख्या अमान्य।
+Đặt quá nhiều lần trong một ván.|एक दौर में बहुत ज़्यादा दाँव।
+Mỗi ván đặt tối đa # chip.|प्रति दौर अधिकतम दाँव # चिप है।
+Ví chỉ còn # chip.|वॉलेट में केवल # चिप हैं।
+Ví ở bàn đã quá lớn.|मेज़ का वॉलेट बहुत बड़ा है।
+Khuyến mãi này không còn nữa|यह ऑफ़र अब उपलब्ध नहीं
+Máy chủ đang bận|सर्वर व्यस्त है
+đợi vài giây rồi thử lại.|कुछ सेकंड रुककर फिर कोशिश करें।
+Thử quá nhiều lần.|बहुत ज़्यादा प्रयास।
+Đợi # phút rồi thử lại.|# मिनट रुककर फिर कोशिश करें।
+Không có người chơi này|ऐसा कोई खिलाड़ी नहीं है
+Không có quyền|अनुमति नहीं
+Đại lý|एजेंट
+Súng và đạn|तोपें और गोलियाँ
+Nạp, rút, VIP (giả lập)|जमा, निकासी, VIP (सिमुलेशन)
+Nạp, rút và VIP|जमा, निकासी और VIP
+GIẢ LẬP, KHÔNG CÓ TIỀN THẬT.|सिमुलेशन है, कोई असली पैसा नहीं।
+Đừng chuyển tiền thật, đừng nhập số tài khoản hay mã thẻ thật.|असली पैसा न भेजें, असली खाता संख्या या कार्ड कोड न डालें।
+Rút cũng là giả lập: không có tiền nào được chuyển.|निकासी भी सिमुलेशन है: कोई पैसा नहीं भेजा जाता।
+Tiếp tục|जारी रखें
+Nạp|जमा
+Rút|निकासी
+Hạng VIP|VIP स्तर
+Ngân hàng giả lập|सिमुलेटेड बैंक
+Thẻ cào giả lập|सिमुलेटेड स्क्रैच कार्ड
+Chưa có hạng|अभी कोई स्तर नहीं
+Kim cương|हीरा
+Ngân hàng|बैंक
+Số tài khoản giả|नकली खाता संख्या
+Nội dung chuyển khoản|ट्रांसफ़र नोट
+Chép|कॉपी
+Đã chép.|कॉपी हो गया।
+Đã bôi đen, hãy tự chép.|चुन लिया गया, कृपया खुद कॉपी करें।
+Ghi đúng nội dung, không thêm chữ nào khác.|यही नोट लिखें, कुछ और न जोड़ें।
+Bỏ dấu thì tên của bạn trùng với tên khác. Hãy chép đúng cả dấu. Nội dung không dấu sẽ được xem tay.|मात्राचिह्न हटाने पर आपका नाम किसी और नाम जैसा हो जाता है। चिह्नों सहित ठीक-ठीक कॉपी करें। बिना चिह्न वाले नोट हाथ से जाँचे जाएँगे।
+Chưa có tài khoản nhận nào đang bật.|कोई प्राप्ति खाता चालू नहीं है।
+# USD|# USD
+Mỗi lần từ # đến # USD giả lập|हर बार # से # सिमुलेटेड USD तक
+Mở app ngân hàng giả lập|सिमुलेटेड बैंक ऐप खोलें
+Mã thẻ cào giả lập|सिमुलेटेड स्क्रैच कार्ड कोड
+Mã do quản trị bản DEV tạo, dùng một lần.|कोड DEV एडमिन बनाता है, एक बार ही चलता है।
+Đừng nhập mã thẻ thật.|असली कार्ड कोड न डालें।
+Nạp thẻ giả lập|सिमुलेटेड कार्ड भुनाएँ
+Tính chung với cửa hàng chip.|चिप दुकान के साथ जोड़कर गिना जाता है।
+Đặt hạn mức hoặc tự khóa mua|सीमा तय करें या खरीद लॉक करें
+Cần giúp về giao dịch|लेन-देन में मदद लें
+Giao dịch nạp|जमा लेन-देन
+Chưa có giao dịch nào.|अभी कोई लेन-देन नहीं।
+Tài khoản nhận giả|नकली प्राप्ति खाता
+Số chip muốn rút|निकालने के लिए चिप
+Rút ít nhất # chip.|कम से कम # चिप निकालें।
+Hôm nay đã rút # / # chip|आज निकाले गए: # / # चिप
+Chip được giữ lại ngay khi gửi lệnh.|अनुरोध भेजते ही चिप रोक लिए जाते हैं।
+Bạn hủy được khi lệnh chưa duyệt.|मंज़ूरी से पहले आप रद्द कर सकते हैं।
+Gửi lệnh rút giả lập|सिमुलेटेड निकासी भेजें
+Lệnh rút|निकासी अनुरोध
+Chưa có lệnh rút nào.|अभी कोई निकासी अनुरोध नहीं।
+Hủy lệnh|अनुरोध रद्द करें
+Rút giả lập, không có tiền nào được chuyển.|सिमुलेटेड निकासी, कोई पैसा नहीं भेजा जाता।
+Giữ lại # chip.|# चिप रोके जाएँगे।
+Đã gửi lệnh rút, chip đang được giữ.|निकासी अनुरोध भेजा गया, चिप रोके गए हैं।
+Đã hủy, chip đã về ví.|रद्द किया गया, चिप बटुए में लौट आए।
+Tổng nạp giả lập|कुल सिमुलेटेड जमा
+Bạn đã có nhân viên phụ trách riêng.|आपके लिए अलग खाता प्रबंधक है।
+Vào bàn riêng Rồng Hổ|निजी ड्रैगन टाइगर मेज़ पर जाएँ
+Từ # USD giả lập|# सिमुलेटेड USD से
+Huy hiệu|बैज
+Hỗ trợ ưu tiên|प्राथमिकता सहायता
+Bàn riêng|निजी मेज़
+Nhân viên phụ trách|खाता प्रबंधक
+Hạng không đổi tỉ lệ trả, không tặng chip và không nới hạn mức.|स्तर से भुगतान दर नहीं बदलती, चिप नहीं मिलते और सीमा नहीं बढ़ती।
+Mọi hạng đều tự đặt được hạn mức nạp và tự khóa.|हर स्तर पर जमा सीमा तय और खुद को लॉक कर सकते हैं।
+Thẻ này bạn đã nạp rồi.|आप यह कार्ड पहले ही भुना चुके हैं।
+Đã cộng chip vào ví (giả lập).|चिप बटुए में जुड़ गए (सिमुलेशन)।
+Đã nhận thẻ, đang chờ cộng chip.|कार्ड मिल गया, चिप जुड़ना बाकी है।
+Chờ cộng chip|चिप जुड़ना बाकी
+Cần xem tay|हाथ से जाँच ज़रूरी
+Đã cộng chip|चिप जुड़ गए
+Từ chối|अस्वीकृत
+Chờ duyệt, đang giữ chip|मंज़ूरी बाकी, चिप रोके हुए
+Đã duyệt (giả lập)|मंज़ूर (सिमुलेशन)
+Từ chối, đã trả chip|अस्वीकृत, चिप लौटाए गए
+Đã hủy, đã trả chip|रद्द, चिप लौटाए गए
+Thiếu nội dung chuyển khoản.|ट्रांसफ़र नोट नहीं है।
+Không có tài khoản nào khớp nội dung.|नोट से कोई खाता मेल नहीं खाता।
+Nội dung khớp nhiều tài khoản.|नोट कई खातों से मेल खाता है।
+Tài khoản nhận đang tắt.|प्राप्ति खाता बंद है।
+Số tiền ngoài mức cho phép một lần.|राशि एक बार की अनुमत सीमा से बाहर है।
+Tài khoản người chơi đang bị khóa.|खिलाड़ी का खाता लॉक है।
+Người chơi chưa xác nhận từ # tuổi.|खिलाड़ी ने # वर्ष या अधिक होने की पुष्टि नहीं की।
+Người chơi đang tự khóa mua.|खिलाड़ी ने अपनी खरीद लॉक की है।
+Bạn đã tự khóa đặt cược tới #:#:# #/#/#.|आपने #:#:# #/#/# तक अपनी बाज़ी लॉक की है।
+Vượt giới hạn mỗi ván bạn đã đặt: # chip.|आपकी तय प्रति राउंड सीमा पार: # चिप।
+Vượt giới hạn cược trong ngày bạn đã đặt: # chip, hôm nay đã cược #.|आपकी तय दैनिक दाँव सीमा पार: # चिप, आज के दाँव: #।
+Bạn đã chơi đủ # phút bạn đặt cho hôm nay.|आज के लिए तय # मिनट आप खेल चुके हैं।
+Số chip mua trong ngày đã lớn, đơn chờ nhân viên giao.|आज खरीदे चिप बहुत हैं; यह ऑर्डर स्टाफ़ देगा।
+Số chip nạp trong ngày đã lớn, cần người xem tay.|आज जमा चिप बहुत हैं; हाथ से जाँच ज़रूरी।
+Người chơi đang tự khóa đặt cược.|खिलाड़ी ने अपनी बाज़ी लॉक की है।
+Bạn đang tự khóa đặt cược nên không mua được.|आपने अपनी बाज़ी लॉक की है, इसलिए खरीद नहीं सकते।
+Bạn đang tự khóa đặt cược nên không nạp được. Rút vẫn được.|आपने अपनी बाज़ी लॉक की है, इसलिए जमा नहीं कर सकते। निकासी हो सकती है।
+Vượt hạn mức trong ngày của người chơi.|खिलाड़ी की दैनिक सीमा पार।
+Vượt hạn mức trong tháng của người chơi.|खिलाड़ी की मासिक सीमा पार।
+Trang này chỉ tạo giao dịch thử trong bản DEV, không nối với ngân hàng nào.|यह पेज केवल DEV संस्करण में परीक्षण लेन-देन बनाता है, किसी बैंक से जुड़ा नहीं।
+Tài khoản nhận|प्राप्ति खाता
+Số tiền (USD giả lập)|राशि (सिमुलेटेड USD)
+Chuyển|भेजें
+Sao kê giả lập|सिमुलेटेड स्टेटमेंट
+Đã chuyển|भेजा गया
+Nhận từ lệnh rút|निकासी से प्राप्त
+Đã chuyển (giả lập).|भेजा गया (सिमुलेशन)।
+Trang giả lập không nhận thông tin thanh toán hay dữ liệu lạ.|सिमुलेटेड पेज भुगतान जानकारी या अनजान डेटा नहीं लेते।
+Số tiền từ # đến # USD giả lập.|राशि # से # सिमुलेटेड USD हो।
+Nội dung tối đa # ký tự.|नोट अधिकतम # अक्षर का हो।
+Khóa này đã dùng cho lệnh khác, không áp dụng.|यह कुंजी दूसरे अनुरोध में लग चुकी है; कुछ लागू नहीं हुआ।
+Chỉ nhận mã thẻ cào giả lập có tiền tố GIA-.|केवल GIA- से शुरू होने वाले सिमुलेटेड कार्ड कोड मान्य हैं।
+Mã thẻ giả lập không đúng hoặc đã dùng.|सिमुलेटेड कार्ड कोड गलत है या इस्तेमाल हो चुका।
+Chọn tài khoản nhận giả.|नकली प्राप्ति खाता चुनें।
+Hãy xác nhận bạn từ # tuổi trước.|पहले पुष्टि करें कि आप # वर्ष या अधिक के हैं।
+Không có lệnh rút này.|ऐसा कोई निकासी अनुरोध नहीं।
+Không có giao dịch này.|ऐसा कोई लेन-देन नहीं।
+Không có tài khoản nhận này.|ऐसा कोई प्राप्ति खाता नहीं।
+Lệnh rút này đã xử lý rồi.|यह निकासी पहले ही निपटाई जा चुकी है।
+Mỗi ngày rút tối đa # chip.|आप दिन में अधिकतम # चिप निकाल सकते हैं।
+Bàn riêng Rồng Hổ|निजी ड्रैगन टाइगर मेज़
+Cùng luật, cùng tỉ lệ trả và cùng cách rút kết quả với bàn Rồng Hổ chung.|सार्वजनिक ड्रैगन टाइगर मेज़ जैसे ही नियम, भुगतान और नतीजा निकालने का तरीका।
+Bàn riêng mở từ hạng Vàng.|निजी मेज़ स्वर्ण स्तर से खुलती है।
+Bàn Rồng Hổ chung có cùng luật và tỉ lệ trả.|सार्वजनिक ड्रैगन टाइगर मेज़ पर वही नियम और भुगतान हैं।
+Mở kết quả|नतीजा खुल रहा है
+Xóa cược|दाँव हटाएँ
+Số chip mang vào bàn|मेज़ पर लाने के लिए चिप
+Mang chip vào|चिप लाएँ
+Đã mang chip vào bàn.|चिप मेज़ पर आ गए।
+Đã mang chip về ví.|चिप बटुए में लौट आए।
+‹ Nạp, rút và VIP|‹ जमा, निकासी और VIP
+Khi rút, # chip đổi # USD giả lập.|निकासी पर # चिप = # सिमुलेटेड USD।
+(đã ẩn)|(छिपा हुआ)
+Số tiền quá nhỏ, chưa đổi được chip nào.|राशि बहुत कम है, एक चिप भी नहीं बनता।
+Nội dung có dãy số dài giống số tài khoản hay số điện thoại. Hãy xóa dãy số đó, chỉ ghi tên tài khoản.|नोट में खाता या फ़ोन नंबर जैसा लंबा अंक-क्रम है। उसे हटाएँ और केवल खाते का नाम लिखें।
+Tài khoản còn lệnh rút giả lập đang chờ. Hủy lệnh đó trong trang Nạp, rút và VIP rồi xóa.|इस खाते में सिमुलेटेड निकासी लंबित है। जमा, निकासी और VIP पेज पर उसे रद्द करें, फिर हटाएँ।
+Bấm Quên mật khẩu ở sảnh.|लॉबी में "पासवर्ड भूल गए" दबाएँ।
+Dùng mã khôi phục được cấp lúc tạo tài khoản, hoặc gửi yêu cầu để người quản lý duyệt.|खाता बनाते समय मिला रिकवरी कोड इस्तेमाल करें, या प्रबंधक की मंज़ूरी के लिए अनुरोध भेजें।
+Quên mật khẩu?|पासवर्ड भूल गए?
+Có yêu cầu đặt lại mật khẩu tài khoản của bạn.|आपके खाते का पासवर्ड रीसेट करने का अनुरोध आया है।
+Xem ngay|अभी देखें
 `);

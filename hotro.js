@@ -13,7 +13,7 @@ const han = (muc, loai) => (muc === 'thuong' && HAN_LOAI[loai]) || HAN_MUC[muc];
 const FAQ = [
   ['Chip có đổi ra tiền được không?', 'Không. Chip chỉ để chơi, không đổi ra tiền, quà hay hàng hóa, không chuyển hay bán lại được.'],
   ['Cửa hàng chip có thu tiền thật không?', 'Không. Cửa hàng là bản mô phỏng, không thu tiền và không hỏi số thẻ.'],
-  ['Tôi quên mật khẩu thì làm sao?', 'Hiện chưa tự đặt lại được. Hãy liên hệ người quản lý game.'],
+  ['Tôi quên mật khẩu thì làm sao?', 'Bấm Quên mật khẩu ở sảnh. Dùng mã khôi phục được cấp lúc tạo tài khoản, hoặc gửi yêu cầu để người quản lý duyệt.'],
   ['Ai được chơi?', 'Chỉ người từ 18 tuổi.'],
   ['Tôi muốn hạn chế hoặc dừng chơi?', 'Trong cửa hàng bạn có thể hạ hạn mức mua hoặc tự khóa mua. Bạn cũng có thể gửi yêu cầu để được hỗ trợ.'],
   ['Bao lâu thì được trả lời?', 'Mỗi yêu cầu có hạn trả lời hiện ngay sau khi gửi.'],
