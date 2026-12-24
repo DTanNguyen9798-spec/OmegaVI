@@ -1765,4 +1765,5 @@ Số dư đã tới mức dừng, tự bắn đã tắt|Saldo heeft je stopgrens
 Quên mật khẩu?|Wachtwoord vergeten?
 Có yêu cầu đặt lại mật khẩu tài khoản của bạn.|Er is een verzoek om het wachtwoord van je account opnieuw in te stellen.
 Xem ngay|Nu bekijken
+Tạo xong sẽ hiện mã khôi phục một lần: chép lại để dùng khi quên mật khẩu.|Daarna zie je één keer een herstelcode: schrijf die op voor als je je wachtwoord vergeet.
 `);

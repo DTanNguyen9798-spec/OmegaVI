@@ -1765,4 +1765,5 @@ Số dư đã tới mức dừng, tự bắn đã tắt|Saldo a yega bo límite,
 Quên mật khẩu?|Bo a lubidá bo kontraseña?
 Có yêu cầu đặt lại mật khẩu tài khoản của bạn.|Tin un petishon pa reset e kontraseña di bo kuenta.
 Xem ngay|Wak awor
+Tạo xong sẽ hiện mã khôi phục một lần: chép lại để dùng khi quên mật khẩu.|Despues lo mira un kódigo di rekuperashon un biaha so: skirbié pa ora bo lubidá bo kontraseña.
 `);

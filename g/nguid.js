@@ -1765,4 +1765,5 @@ Bắn|Tembak
 Số dư đã tới mức dừng, tự bắn đã tắt|Saldo mencapai batas berhenti, tembak otomatis mati
 : chọn số viên (mặc định #) và mức số dư để dừng, mỗi viên vẫn trừ chip như thường.|: pilih jumlah tembakan (bawaan #) dan saldo untuk berhenti; tiap tembakan tetap memakai chip.
 Xem ngay|Lihat sekarang
+Tạo xong sẽ hiện mã khôi phục một lần: chép lại để dùng khi quên mật khẩu.|Setelah akun dibuat, kode pemulihan tampil satu kali: catat untuk dipakai jika lupa kata sandi.
 `);

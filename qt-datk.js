@@ -11,7 +11,7 @@ const nut = (id, khoa) => `<button data-id="${id}" data-k="${khoa ? '' : 1}">${k
 async function tai() {
   try {
     const d = await api('datk');
-    $('trang').innerHTML = `<p class="mo">Đây là dấu hiệu, chưa phải kết luận: cùng nhà, cùng quán cũng cùng mạng. Trang không tự trừ chip. Khóa thưởng chặn quà, mã, điểm danh, vòng quay và nhận hoa hồng.</p>
+    $('trang').innerHTML = `<p class="mo">Đây là dấu hiệu, chưa phải kết luận: cùng nhà, cùng quán cũng cùng mạng. Trang không tự trừ chip. Khóa thưởng chặn quà, mã, điểm danh, vòng quay và nhận hoa hồng. Hoa hồng vẫn cộng dồn trong lúc khóa; chuỗi điểm danh và quà hết hạn trong lúc khóa thì mất, nên chỉ khóa khi đã xem kỹ.</p>
       <h2>Vụ nghi (30 ngày)</h2>${d.vu.map(v => `<div class="card"><b class="${v.muc === 'cao' ? 'loi' : ''}">Mức ${MUC[v.muc]}</b><p>${v.lyDo.map(esc).join(' · ')}</p>${v.hoaHong ? `<p>Hoa hồng đã ghi giữa những người này: ${v.hoaHong.toLocaleString('vi-VN')} chip</p>` : ''}${v.nguoi.map(n => `<div class="hang"><span>${esc(n.ten)} (#${n.id})</span>${nut(n.id, n.khoa)}</div>`).join('')}</div>`).join('') || '<p class="mo">Chưa thấy vụ nào.</p>'}
       <h2>Đang khóa thưởng</h2>${d.khoa.map(k => `<div class="hang"><span>${esc(k.ten)} (#${k.id}) · ${esc(k.ai)}: ${esc(k.lydo)}</span>${nut(k.id, true)}</div>`).join('') || '<p class="mo">Không có ai.</p>'}`;
     for (const x of document.querySelectorAll('[data-id]')) x.onclick = async () => {
@@ -20,7 +20,7 @@ async function tai() {
     };
   } catch (e) {
     if (e.status === 401) $('trang').innerHTML = '<p class="card">Hãy đăng nhập ở trang quản trị rồi mở lại trang này.</p>';
-    else bao(e.message, true);
+    else { $('trang').textContent = ''; bao(e.message, true); }
   }
 }
 tai();

@@ -64,7 +64,7 @@
     for (const v of ds) {
       const li = tao('li'), o = tao('div'), nut = tao('button', 'Xem biên lai');
       nut.onclick = () => chiTiet(v.van, o).catch(loi);
-      li.append(tao('div', `${v.tro} · ${gio(v.luc)} · đặt ${vi(v.dat)}, ${v.lai >= 0 ? 'lãi +' : 'lỗ '}${vi(v.lai)}`), nhan(v.trangThai), nut, o);
+      li.append(tao('div', `${v.tro} · ${gio(v.luc)} · đặt ${vi(v.dat)}${v.trangThai === 'dang_choi' ? '' : `, ${v.lai >= 0 ? 'lãi +' : 'lỗ '}${vi(v.lai)}`}`), nhan(v.trangThai), nut, o);
       $('ds').append(li);
       moc = v.luc;
     }

@@ -1765,4 +1765,5 @@ Số dư đã tới mức dừng, tự bắn đã tắt|O saldo chegou ao seu li
 Quên mật khẩu?|Esqueceu a senha?
 Có yêu cầu đặt lại mật khẩu tài khoản của bạn.|Há um pedido para redefinir a senha da sua conta.
 Xem ngay|Ver agora
+Tạo xong sẽ hiện mã khôi phục một lần: chép lại để dùng khi quên mật khẩu.|Ao terminar, um código de recuperação aparece uma única vez: anote-o para usar se esquecer a senha.
 `);

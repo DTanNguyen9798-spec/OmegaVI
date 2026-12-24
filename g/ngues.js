@@ -1765,4 +1765,5 @@ Số dư đã tới mức dừng, tự bắn đã tắt|El saldo llegó a tu lí
 Quên mật khẩu?|¿Olvidaste tu contraseña?
 Có yêu cầu đặt lại mật khẩu tài khoản của bạn.|Hay una solicitud para restablecer la contraseña de tu cuenta.
 Xem ngay|Ver ahora
+Tạo xong sẽ hiện mã khôi phục một lần: chép lại để dùng khi quên mật khẩu.|Al terminar verás un código de recuperación una sola vez: anótalo por si olvidas la contraseña.
 `);
