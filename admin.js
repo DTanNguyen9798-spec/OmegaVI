@@ -14,7 +14,7 @@ async function api(path, body) {
   try {
     r = await fetch('/api/admin/' + path, body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {});
     d = await r.json();
-  } catch { throw new Error('Không nối được máy chủ. Kiểm tra node server.js còn chạy không.'); }
+  } catch { throw new Error(`Không nối được máy chủ. Kiểm tra node ${MOI === 'DEV' ? 'dev.js' : 'server.js'} còn chạy không.`); }
   if (r.ok) return d;
   if (r.status === 401 && path !== 'login') gate(d.error);
   if (d.cai2) { page = 'baove'; render(); }
@@ -79,8 +79,10 @@ const pages = {
     return `<div class="head"><h2>Nhật ký</h2></div>${table(['Lúc', 'Ai', 'Việc', 'Chi tiết'], r.list.map(a => `<tr><td class="nw">${when(a.at)}</td><td>${esc(a.admin)}</td><td>${esc(a.action)}</td><td class="long">${esc(a.detail)}</td></tr>`), 'Chưa có thao tác nào.')}${pager(auditFrom.length, r.more, 'Mới hơn', 'Cũ hơn')}`;
   },
 };
+let daVe = ''; // trang dang hien trong #page
 async function render() {
   const t = ++turn;
+  if (page !== daVe) { daVe = page; $('page').innerHTML = '<p class="empty">Đang tải…</p>'; } // dung de noi dung trang cu nam duoi ten trang moi
   document.querySelectorAll('[data-page]').forEach(b => b.dataset.page === page ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
   try { const h = await pages[page](); if (t === turn) $('page').innerHTML = h; } // trang cu ve cham thi bo
   catch (e) { if (t === turn) $('page').innerHTML = `<p class="empty">${esc(e.message)}</p>`; }

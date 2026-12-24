@@ -17,11 +17,13 @@ nav button{text-align:left;background:none;border-color:transparent}
 nav [aria-current=page]{background:var(--metal);color:var(--ink)}
 .who{display:flex;flex-direction:column;gap:8px;margin-top:auto;overflow-wrap:anywhere}
 .who span{color:var(--soft)}
-.who a{color:var(--gold);padding:6px 0}
+.who a{color:var(--gold);padding:8px 0;min-height:40px}
 main{padding:22px;min-width:0;max-width:1120px}
 .out main{margin:auto}
 .card{background:linear-gradient(#5a22b8cc,#2a0f70cc);border:2px solid #9a6cf0;border-radius:18px;padding:14px 16px}
 .card+.card{margin-top:14px}
+.stats .card{margin-top:0}
+.stats+.luu-y{margin-top:14px}
 .gate{max-width:400px;margin:8vh auto 0;padding:24px;border-color:#ffc62e}
 .gate .main{width:100%;margin-top:6px}
 .gate p{margin:8px 0}
@@ -56,7 +58,7 @@ label{display:block;margin-top:10px;font-size:15px;font-weight:700}
 input:not([type=checkbox]),select,textarea{display:block;width:100%;min-width:0;min-height:42px;font-weight:500;padding:8px 12px;border:2px solid var(--line);border-radius:12px;background:#12063c;color-scheme:dark}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end}
 .two>*{min-width:0}
-.check{display:flex;gap:8px;align-items:center}
+.check{display:flex;gap:8px;align-items:center;min-height:40px}
 input[type=checkbox]{width:22px;height:22px;accent-color:var(--gold)}
 .err{color:var(--red);min-height:1.5em;margin-top:8px;font-weight:700}
 .acts{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}

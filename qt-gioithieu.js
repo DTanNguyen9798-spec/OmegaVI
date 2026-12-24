@@ -5,10 +5,14 @@ const LOAI = { cuoc: 'Cược', nhan: 'Chip nhận', quanly: 'Quản lý', doanh
 const bang = (dau, dong, trong) => dong.length ? `<div class="wrap"><table><thead><tr>${dau.map(x => `<th>${x}</th>`).join('')}</tr></thead><tbody>${dong.map(d => `<tr>${d.map(x => `<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : `<p class="mo">${trong}</p>`;
 let xem = '';
 async function api(path, body) {
-  const r = await fetch('/api/admin/' + path, body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {});
-  const d = await r.json(); if (!r.ok) throw Object.assign(new Error(d.error), { status: r.status }); return d;
+  let r, d;
+  try {
+    r = await fetch('/api/admin/' + path, body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {});
+    d = await r.json();
+  } catch { throw new Error('Không nối được máy chủ. Kiểm tra node dev.js còn chạy không.'); }
+  if (!r.ok) throw Object.assign(new Error(d.error), { status: r.status }); return d;
 }
-const bao = (t, loi) => { $('bao').textContent = t; $('bao').className = loi ? 'loi' : 'canh'; };
+const bao = (t, loi) => { $('bao').textContent = t; $('bao').className = loi ? 'loi' : 'canh'; if (t) $('bao').scrollIntoView({ block: 'nearest' }); };
 const o = (name, v, w = 90) => `<input name="${name}" value="${esc(v)}" style="width:${w}px;background:#0006;border:1px solid #6d52b8;border-radius:8px;padding:4px 8px">`;
 const so = v => Number(String(v).trim().replace(/\./g, '').replace(',', '.'));
 const phanTram = v => Number(String(v).trim().replace(',', '.'));
@@ -18,7 +22,7 @@ async function tai() {
     $('trang').innerHTML = `
       <div class="card so"><div><span>Có người giới thiệu</span><b>${fmt(t.coCha)}/${fmt(t.thanhVien)}</b></div><div><span>Doanh số hợp lệ 30 ngày</span><b>${fmt(t.doanhSo30)}</b></div><div><span>Vào sổ hôm nay</span><b>${fmt(t.homNay)}</b></div><div><span>Vào sổ 30 ngày</span><b>${fmt(t.ba_muoi)}</b></div><div><span>Đã nhận (mọi lúc)</span><b>${fmt(t.daNhan)}</b></div><div><span>Chờ nhận</span><b>${fmt(t.tatCa - t.daNhan)}</b></div><div><span>Nghi tài khoản ảo</span><b>${fmt(t.nghi)}</b></div></div>
       <div class="hang"><button class="main" id="chot">Chốt hoa hồng ngay</button></div>
-      <h2>Cấu hình</h2><p class="${d.toiDa > 1 ? 'canh' : 'mo'}">Cấu hình đang lưu chi tối đa ${d.toiDa.toFixed(2)}% doanh số. Trên 1% có thể làm chip phình (nhà cái giữ ít nhất khoảng 1,06%).</p>
+      <h2>Cấu hình</h2><p class="${d.toiDa > 1 ? 'canh' : 'mo'}">Cấu hình đang lưu chi tối đa ${d.toiDa.toFixed(2).replace('.', ',')}% doanh số. Trên 1% có thể làm chip phình (nhà cái giữ ít nhất khoảng 1,06%).</p>
       <form id="cau" class="card">
         <label class="hang"><input type="checkbox" name="bat" ${c.bat ? 'checked' : ''}> Bật chương trình</label>
         <label class="hang"><input type="checkbox" name="chanCungMang" ${c.chanCungMang ? 'checked' : ''}> Không trả cho tài khoản đăng ký cùng địa chỉ mạng với người giới thiệu</label>

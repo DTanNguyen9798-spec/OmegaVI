@@ -11,7 +11,7 @@ const NUT_GHI = [
   ['[data-moitro], [data-qt^="tl"], #tlLuu', 'POST qt/tile'], ['[data-qt="camd"], [data-qt="cave"], [data-qt="humd"], #tmLuu', 'POST qt/them'], ['[data-qt^="sanh"]', 'POST qt/sanh'], ['[data-qt^="phao"]', 'POST qt/phao'],
   ['#mTao', 'POST qt/may/tao'], ['#mCai .acts', 'POST qt/may/cai'], ['#mCap', 'POST qt/may/cap'], ['[data-qt="mbat"]', 'POST qt/may/bat'],
   ['[data-qt="mon"], [data-qt="monbat"]', 'POST qt/mon'], ['[data-qt="qc"], [data-qt="qcbat"]', 'POST qt/qc'], ['[data-phi]', 'POST qt/phi'], ['[data-bc="xoaphi"]', 'POST qt/phi/xoa'],
-  ['[data-ph="sua"]', 'POST phat'], ['[data-ph="huy"]', 'POST phat/huy'],
+  ['[data-bkt="the"][data-v="ky"]', 'GET qt/bc/kytinh'], ['[data-ph="sua"]', 'POST phat'], ['[data-ph="huy"]', 'POST phat/huy'],
 ];
 // O nhap cua trang chi xem: van doc duoc so dang chay nhung khong go vao
 const O_NHAP = [['[data-muc]', 'POST qt/tile'], ['input[data-ca], tr[data-hu] input', 'POST qt/them'], ['[data-sanh]', 'POST qt/sanh'], ['[data-phao]', 'POST qt/phao'], ['#mCai label', 'POST qt/may/cai']];

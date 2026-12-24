@@ -3,10 +3,14 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const MUC = { cao: 'Cao', vua: 'Vừa', thap: 'Thấp' };
 async function api(path, body) {
-  const r = await fetch('/api/admin/' + path, body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {});
-  const d = await r.json(); if (!r.ok) throw Object.assign(new Error(d.error), { status: r.status }); return d;
+  let r, d;
+  try {
+    r = await fetch('/api/admin/' + path, body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {});
+    d = await r.json();
+  } catch { throw new Error('Không nối được máy chủ. Kiểm tra node dev.js còn chạy không.'); }
+  if (!r.ok) throw Object.assign(new Error(d.error), { status: r.status }); return d;
 }
-const bao = (t, loi) => { $('bao').textContent = t; $('bao').className = loi ? 'loi' : 'canh'; };
+const bao = (t, loi) => { $('bao').textContent = t; $('bao').className = loi ? 'loi' : 'canh'; if (t) $('bao').scrollIntoView({ block: 'nearest' }); };
 const nut = (id, khoa) => `<button data-id="${id}" data-k="${khoa ? '' : 1}">${khoa ? 'Mở thưởng' : 'Khóa thưởng'}</button>`;
 async function tai() {
   try {
