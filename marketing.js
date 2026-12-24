@@ -9,6 +9,7 @@ const LY_META = 'nằm trong danh sách nước kênh quảng cáo không cho ch
 const CAM = { VN: ['Việt Nam', 'loại game này không được cấp phép, không bán và không quảng cáo'], US: ['Mỹ', 'rủi ro kiện tụng, đã quyết không chạy'],
   ...Object.fromEntries(Object.entries({ AZ: 'Azerbaijan', BD: 'Bangladesh', KH: 'Campuchia', EG: 'Ai Cập', HK: 'Hong Kong', IN: 'Ấn Độ', ID: 'Indonesia', KR: 'Hàn Quốc', KG: 'Kyrgyzstan', MY: 'Malaysia', MN: 'Mông Cổ', MM: 'Myanmar', PK: 'Pakistan', PH: 'Philippines', SA: 'Ả Rập Xê Út', SG: 'Singapore', TW: 'Đài Loan', TH: 'Thái Lan' }).map(([k, v]) => [k, [v, LY_META]])) };
 const CAU = '18+. Chỉ chơi bằng chip ảo. Chip không đổi ra tiền hay quà. Chơi thắng ở đây không nói lên gì về đánh bạc tiền thật.'; // luon kem theo mau
+const CAU_CHUAN = [CAU, '18+. Virtual chips only. Chips cannot be cashed out or swapped for prizes. Winning here says nothing about real-money gambling.']; // da duyet, khong loc
 const LOAI_TRU = 'Người dưới 18, người đang tự khóa, người đang khiếu nại hoặc có dấu hiệu mất kiểm soát';
 const PHI = 15, MOC = KT.giuChan({ moi: [], nguoi: [] }, '', '', '').moc; // phi kho ung dung, phan tram (muc 3.4); moc quay lai 1, 7, 30 ngay
 const TOI_DA = { cd: 50, ngay: 92, sau: 180, moi: 500, tien: 1e7 }; // sau: con ghi tiep duoc tien thu bao nhieu ngay sau khi het chay
@@ -16,27 +17,45 @@ const TOI_DA = { cd: 50, ngay: 92, sau: 180, moi: 500, tien: 1e7 }; // sau: con 
 const KB = { xau: { ten: 'Xấu', cpi: 900, ve: [.15, .03, .005], mua: .02, arppu: 500 }, vua: { ten: 'Trung bình', cpi: 500, ve: [.22, .04, .007], mua: .0495, arppu: 1140 }, tot: { ten: 'Tốt', cpi: 200, ve: [.4, .12, .04], mua: .0495, arppu: 1140 } };
 
 // ---- Noi dung: khong nham nguoi duoi 18, nguoi tu khoa; khong hua tien (docs/marketing/thong-diep.md) ----
-const CAM_CHU = [
-  ['không được nhắm người dưới 18 tuổi', ['trẻ em', 'trẻ con', 'trẻ nhỏ', 'thiếu nhi', 'thiếu niên', 'vị thành niên', 'học sinh', 'học trò', 'tuổi teen', 'dưới 18', 'kids', 'children', 'teen', 'teens', 'teenager', 'teenagers', 'under 18', 'minors']],
-  ['không được nhắm người đang tự khóa', ['tự khóa', 'tự khoá', 'đã khóa chơi', 'mở khóa tài khoản', 'self-excluded', 'self excluded', 'self-exclusion']],
-  ['không được hứa hay gợi ý kiếm tiền', ['ăn thật', 'chơi là có tiền', 'kiếm tiền', 'kiếm thu nhập', 'rút tiền', 'đổi thưởng', 'làm giàu', 'đổi đời', 'tiền thật', 'real money', 'cash out', 'earn money']],
+// Bo loc chi bat cau thuong gap, khong thay nguoi duyet mau. Mau la regex: ' ' khop ca dau noi (kiếm-tiền) va viet lien, {n} la chen toi da n chu
+const DUOI18 = 'không được nhắm người dưới 18 tuổi', CAM_CHU = [
+  [DUOI18, ['trẻ em', 'trẻ con', 'trẻ nhỏ', 'trẻ thơ', 'cho bé', 'em bé', 'các bé', 'bé yêu', 'bé trai', 'bé gái', 'nhi đồng', 'thiếu nhi', 'thiếu niên', 'vị thành niên', 'học sinh', 'học trò', 'tuổi teen', 'dưới 18', 'chưa (?:đủ|đến|tới|tròn) 18', 'kids?', 'child', 'children', 'teens?', 'teenagers?', 'under 18', 'minors']],
+  ['không được nhắm người đang tự khóa', ['tự kh(?:óa|oá)', 'đã khóa chơi', 'mở khóa tài khoản', 'self excluded', 'self exclusion']],
+  ['không được hứa hay gợi ý kiếm tiền', ['ăn thật', 'chơi là có tiền', '(?:kiếm|rút|đổi){3} tiền(?! l[eê]n)', '(?:rút|đổi){2} (?:ra|lấy|thành|sang) (?:quà|vàng|thẻ cào|usdt?)', 'kiếm thu nhập', 'đổi thưởng', 'làm giàu', 'đổi đời', 'tiền thật', 'tiền mặt', 'real money', 'cash(?:ed)? out', 'earn money']],
 ];
-const boDau = s => s.normalize('NFD').replace(/\p{M}/gu, '').replace(/đ/g, 'd');
+const boDau = s => s.normalize('NFD').replace(/\p{M}/gu, '').replace(/đ/g, 'd'), TRON = c => `(?<![\\p{L}\\d])(?:${c})(?![\\p{L}\\d])`;
+const NOI = '(?:[^\\p{L}\\d.,;:!?]|[.,;:!?](?=\\S))+', KHONG = '(?:không|khong|chẳng|chang|chưa|chua|hết|het|mất|mat|miễn|mien)(?![\\p{L}\\d])'; // chu chen giua khong duoc la tu phu dinh: "đổi bàn không mất tiền"
+const doiMau = c => c.replace(/ /g, () => NOI.slice(0, -1) + '*').replace(/\{(\d)\}/g, (_, n) => `(?:${NOI}(?!${KHONG})[\\p{L}\\d]+){0,${n}}`);
+// Tim ca khi go khong dau. Khong bo dau chu nguoi viet: "từ khóa" se thanh "tự khóa"
+const LOC = CAM_CHU.map(([ly, ds]) => [ly, new RegExp(TRON([...new Set(ds.flatMap(c => [c, boDau(c)]))].map(doiMau).join('|')), 'gu')]);
+// Tuoi duoi 18 viet bang chu so hay bang chu. So chu: khong lay duoi cua so lon hon ("hai mươi sáu tuổi")
+const SO = 'một|hai|ba|bốn|năm|sáu|bảy|bẩy|tám|chín', LE = 'một|hai|ba|bốn|lăm|nhăm|sáu|bảy|bẩy', EN = 'one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen';
+const tuoiChu = [`(?<!(?:${SO}|mươi|mười) )(?:mười(?: (?:${LE}))?|${SO}) tuổi`].flatMap(c => [c, boDau(c)]).concat(`(?:${EN})[ -]years?[ -]old`);
+const LOC_TUOI = new RegExp(TRON(tuoiChu.join('|')), 'gu');
+const LOC_SO = [/(?<![\d.,])(\d{1,3})(?:\s*(?:-|–|đến|den|to)\s*\d{1,3})?[\s-]*(?:tuổi|tuoi|years?[ -]old|trở lên|tro len|and (?:up|over))/gu,
+  /(?<![\d.,])(\d{1,2}) ?\+(?!\s*(?:\d|(?:trò|tro|games?|ván|bàn|phòng|kiểu|chủ đề|ngôn ngữ|người chơi)(?![\p{L}\d])))/gu]; // "12+" la tuoi, "10+ trò" thi khong
+// Cau phu dinh duoc phep: "không dành cho người dưới 18", "chip không rút tiền được". Giua tu phu dinh va chu cam chi duoc co chu noi trong danh sach, nen "không khó kiếm tiền" van bi chan. Cau hoi thi khong tinh la phu dinh
+const CHU_NOI = 'được|thể|có|phải(?: để)?|dành|cho|nhắm|tới|đến|nhận|mời|phục vụ|hỗ trợ|các|bạn|người|đang|chơi|đánh bạc|bằng|dùng|cần|cược|nạp|mất|liên quan|giá trị|quy|hay|hoặc|trẻ em|học sinh|dưới 18|tuổi|rút|đổi|tiền|thưởng|for|to|the|any|be|people|players|or';
+const PHU_DINH = new RegExp(`(?<![\\p{L}\\d])(?<!(?:sao|thể|không|khong|chẳng|why) )(?:không|khong|cấm|cam|no|not|never|cannot)(?: (?:${CHU_NOI}|${boDau(CHU_NOI)}))* $`, 'u');
+const phuDinh = (t, m) => PHU_DINH.test(t.slice(0, m.index)) && !/^[^.!\n?]*\?/.test(t.slice(m.index + m[0].length));
 function loiNoiDung(s) {
-  const t = s.normalize('NFKC').toLowerCase().replace(/\p{Cf}/gu, '').replace(/\s+/g, ' '), co = c => new RegExp(`(?<![\\p{L}\\d])${c}(?![\\p{L}\\d])`, 'u').test(t);
-  // Tim ca khi go khong dau. Khong bo dau chu nguoi viet: "từ khóa" se thanh "tự khóa"
-  for (const [ly, ds] of CAM_CHU) for (const c of ds) if (co(c) || co(boDau(c))) return `Nội dung có "${c}": ${ly}.`;
-  for (const m of t.matchAll(/(\d{1,3})(?:\s*(?:-|–|đến|den|to)\s*\d{1,3})?\s*(?:tuổi|tuoi|years? old)/g)) if (+m[1] < 18) return `Nội dung có "${m[0]}": không được nhắm người dưới 18 tuổi.`;
+  for (const c of CAU_CHUAN) s = s.replaceAll(c, '\n');
+  const t = s.normalize('NFKC').toLowerCase().replace(/\p{Cf}/gu, '').normalize('NFC').replace(/[^\S\n]+/g, ' ')
+    .replace(/(?<![\p{L}\d])\p{L}(?:[^\p{L}\d]\p{L}){2,}(?![\p{L}\d])/gu, x => x.replace(/[^\p{L}]/gu, '')); // "k.i.ế.m" thanh "kiếm"
+  const bao = (m, ly) => `Nội dung có "${m[0].trim()}": ${ly}.`;
+  for (const [ly, re] of LOC) for (const m of t.matchAll(re)) if (!phuDinh(t, m)) return bao(m, ly);
+  for (const re of LOC_SO) for (const m of t.matchAll(re)) if (+m[1] < 18 && !phuDinh(t, m)) return bao(m, DUOI18);
+  for (const m of t.matchAll(LOC_TUOI)) if (!phuDinh(t, m)) return bao(m, DUOI18);
   return '';
 }
 
 // ---- Phep tinh. dong: [{ day, chi, moi, ve: [d1, d7, d30] (null: chua nhap), thu, ns }] xep theo ngay ----
-// Moi nguoi moi thanh mot ma gia de dung dung ham giu chan cua bao cao. Tung moc chi lay ngay da nhap so cho moc do: chua nhap khong bi tinh la 0
+// Cong thang theo ngay, ra dung nhu ham giu chan cua bao cao. Tung moc chi lay ngay da qua moc va da nhap so cho moc do: chua nhap khong bi tinh la 0
 function giu(dong, homNay) {
   return MOC.map((m, i) => {
-    const moi = [], nguoi = []; let pid = 0;
-    for (const d of dong) if (d.ve[i] !== null) for (let k = 0; k < d.moi; k++) { moi.push({ day: d.day, pid: ++pid }); if (k < d.ve[i]) nguoi.push({ day: cong(d.day, m), pid }); }
-    return { ...KT.giuChan({ moi, nguoi }, '0', '9', homNay).chung[i], thieu: dong.filter(d => d.moi && d.ve[i] === null && cong(d.day, m) < homNay).length };
+    const han = cong(homNay, -m); let nguoi = 0, ve = null, thieu = 0;
+    for (const d of dong) if (d.moi && d.day < han) if (d.ve[i] === null) thieu++; else { nguoi += d.moi; ve += d.ve[i]; }
+    return { nguoi, ve, thieu };
   });
 }
 // Hoan von: ngay thu may ke tu ngay chay dau thi tien thu sau phi du bu chi phi va giu du toi nay. Chua du: uoc theo tien thu 7 ngay cuoi, coi nhu ngung chi
@@ -64,32 +83,52 @@ function canhBao(dong, tu, homNay) {
   }
   return ra;
 }
-// Co dinh theo ngay va kich ban: bam lai ra dung so cu
-function soMau(cd, kb, homNay) {
+// Co dinh theo ngay, kich ban va ngan sach cua ngay do: bam lai ra dung so cu
+function soMau(cd, kb, homNay, muc = () => cd.nsNgay) {
   const k = KB[kb], ra = [], doan = [], duVe = MOC.map(() => 0); let du = 0; // du, duVe: phan le don sang ngay sau, khong thi lam tron mat het nhom quay lai 30 ngay
   for (let day = cd.tu; day <= homNay && day <= cong(cd.den, TOI_DA.sau); day = cong(day, 1)) {
-    const r = (Math.imul(Date.parse(day) / 864e5 + 7, 2654435761) >>> 0) / 4294967296, chay = day <= cd.den;
-    const chi = chay ? Math.min(TOI_DA.tien, Math.round(cd.nsNgay * (.7 + r * .4))) : 0, moi = Math.min(TOI_DA.moi, Math.floor(chi / k.cpi));
+    const r = (Math.imul(Date.parse(day) / 864e5 + 7, 2654435761) >>> 0) / 4294967296, chay = day <= cd.den, ns = muc(day);
+    const chi = chay ? Math.min(TOI_DA.tien, Math.round(ns * (.7 + r * .4))) : 0, moi = Math.min(TOI_DA.moi, Math.floor(chi / k.cpi));
     doan.push(moi); du += doan.slice(-90).reduce((s, n) => s + n, 0) * k.mua * k.arppu / 90;
     const thu = Math.floor(du); du -= thu;
     const ve = MOC.map((m, i) => { if (cong(day, m) >= homNay) return null; const n = Math.floor(duVe[i] += moi * k.ve[i]); duVe[i] -= n; return n; });
-    ra.push({ day, chi, moi, ve, thu });
+    ra.push({ day, chi, moi, ve, thu, ns });
   }
   return ra;
 }
 
 function gan({ store, Err, admin, reason }) {
-  const { db, q, audit } = store, bad = m => { throw new Err(400, m); }, laChu = c => c.admin.vai === 'chu', hom = () => new Date().toLocaleDateString('sv');
+  const { db, q, tx, audit } = store, bad = m => { throw new Err(400, m); }, laChu = c => c.admin.vai === 'chu', hom = () => new Date().toLocaleDateString('sv');
+  const datNs = (id, day, ns) => q('INSERT INTO mk_ns VALUES(?, ?, ?) ON CONFLICT DO UPDATE SET ns = excluded.ns').run(id, day, ns), tuNay = tu => tu > hom() ? tu : hom();
+  const mucNs = x => { const l = q('SELECT day, ns FROM mk_ns WHERE cd = ? ORDER BY day').all(x.id); return day => (l.findLast(o => o.day <= day) ?? l[0])?.ns ?? x.nsNgay; }; // muc cua dung ngay do
   db.exec(`CREATE TABLE IF NOT EXISTS mk_cd(id INTEGER PRIMARY KEY AUTOINCREMENT, ten TEXT NOT NULL, kenh TEXT NOT NULL, nuoc TEXT NOT NULL, tuoi INTEGER NOT NULL CHECK(tuoi >= 18), nsNgay INTEGER NOT NULL, tu TEXT NOT NULL, den TEXT NOT NULL, mau TEXT NOT NULL, bat INTEGER NOT NULL DEFAULT 0, batLuc INTEGER);
     CREATE TABLE IF NOT EXISTS mk_ngay(cd INTEGER NOT NULL, day TEXT NOT NULL, chi INTEGER NOT NULL, moi INTEGER NOT NULL, ve TEXT NOT NULL, thu INTEGER NOT NULL, ns INTEGER NOT NULL, nguon TEXT NOT NULL, PRIMARY KEY(cd, day)) WITHOUT ROWID;
-    CREATE TABLE IF NOT EXISTS mk_nuoc(ma TEXT PRIMARY KEY, luat INTEGER NOT NULL, moBan INTEGER NOT NULL, kenh TEXT NOT NULL, ly TEXT NOT NULL, ai TEXT NOT NULL, at INTEGER NOT NULL)`);
+    CREATE TABLE IF NOT EXISTS mk_nuoc(ma TEXT PRIMARY KEY, luat INTEGER NOT NULL, moBan INTEGER NOT NULL, kenh TEXT NOT NULL, ly TEXT NOT NULL, ai TEXT NOT NULL, at INTEGER NOT NULL);
+    CREATE TABLE IF NOT EXISTS mk_ns(cd INTEGER NOT NULL, day TEXT NOT NULL, ns INTEGER NOT NULL, PRIMARY KEY(cd, day)) WITHOUT ROWID`); // mk_ns: ngan sach moi ngay, tinh tu ngay day tro di
+  tx(nangCap);
+  function nangCap() {
+    // Nguoi bo duyet tach khoi nguoi duyet. Dong cu chi co mot ten: khong con dieu nao duoc duyet, hoac ten do khong phai Chu, thi do la nguoi bo duyet
+    if (!q("SELECT 1 FROM pragma_table_info('mk_nuoc') WHERE name = 'boAi'").get()) {
+      db.exec("ALTER TABLE mk_nuoc ADD COLUMN boLy TEXT NOT NULL DEFAULT ''; ALTER TABLE mk_nuoc ADD COLUMN boAi TEXT NOT NULL DEFAULT ''; ALTER TABLE mk_nuoc ADD COLUMN boAt INTEGER");
+      db.exec("UPDATE mk_nuoc SET boLy = ly, boAi = ai, boAt = at, ly = '', ai = '', at = 0 WHERE luat = 0 AND moBan = 0 AND kenh = '[]' OR ai IN (SELECT name FROM admins WHERE vai <> 'chu')");
+    }
+    // Chua co lich su ngan sach: dung lai tu muc da ghi o tung ngay; truoc ngay ghi dau dung muc dau. Muc dang dat khac muc cuoi thi tinh tu hom nay
+    for (const x of q('SELECT id, tu, nsNgay FROM mk_cd').all()) {
+      let cuoi = q('SELECT ns FROM mk_ns WHERE cd = ? ORDER BY day DESC LIMIT 1').get(x.id)?.ns;
+      if (cuoi === undefined) {
+        for (const d of q('SELECT day, ns FROM mk_ngay WHERE cd = ? ORDER BY day').all(x.id)) if (d.ns !== cuoi) { datNs(x.id, cuoi === undefined ? x.tu : d.day, d.ns); cuoi = d.ns; }
+        if (cuoi === undefined) { datNs(x.id, x.tu, x.nsNgay); continue; }
+      }
+      if (cuoi !== x.nsNgay) datNs(x.id, tuNay(x.tu), x.nsNgay);
+    }
+  }
   const so = (v, min, max, ten) => Number.isSafeInteger(v) && v >= min && v <= max ? v : bad(`${ten} không hợp lệ (từ ${min.toLocaleString('vi-VN')} đến ${max.toLocaleString('vi-VN')}).`);
   const tien = (v, min, ten) => Number.isSafeInteger(v) && v >= min && v <= TOI_DA.tien ? v : bad(`${ten} từ ${usd(min)} đến ${usd(TOI_DA.tien)}.`);
   const ngay = v => typeof v === 'string' && /^20\d\d-\d\d-\d\d$/.test(v) && !isNaN(Date.parse(v)) && new Date(v).toISOString().slice(0, 10) === v ? v : bad('Ngày không hợp lệ.');
   const chu = (v, min, max, ten) => { const s = typeof v === 'string' ? v.normalize('NFC').trim() : ''; return s.length >= min && s.length <= max ? s : bad(`${ten} từ ${min} đến ${max} ký tự.`); };
   const lay = id => (Number.isSafeInteger(id) && q('SELECT * FROM mk_cd WHERE id = ?').get(id)) || bad('Không có chiến dịch này.');
   const dongCua = id => q('SELECT day, chi, moi, ve, thu, ns, nguon FROM mk_ngay WHERE cd = ? ORDER BY day').all(id).map(x => ({ ...x, ve: JSON.parse(x.ve) }));
-  const duyet = ma => { const x = q('SELECT * FROM mk_nuoc WHERE ma = ?').get(ma); return x ? { ...x, luat: !!x.luat, moBan: !!x.moBan, kenh: JSON.parse(x.kenh) } : { ma, luat: false, moBan: false, kenh: [], ly: '', ai: '', at: null }; };
+  const duyet = ma => { const x = q('SELECT * FROM mk_nuoc WHERE ma = ?').get(ma); return x ? { ...x, at: x.at || null, luat: !!x.luat, moBan: !!x.moBan, kenh: JSON.parse(x.kenh) } : { ma, luat: false, moBan: false, kenh: [], ly: '', ai: '', at: null, boLy: '', boAi: '', boAt: null }; };
   // Muc 4.1: thieu mot trong ba dieu thi khong chay. '' la duoc
   function chanNuoc(ma, kenh) {
     if (Object.hasOwn(CAM, ma)) return `Không chạy ở ${CAM[ma][0]}: ${CAM[ma][1]}.`;
@@ -98,8 +137,9 @@ function gan({ store, Err, admin, reason }) {
   }
   const chanBat = x => chanNuoc(x.nuoc, x.kenh) || loiNoiDung(`${x.ten}\n${x.mau}`) || (x.den < hom() ? 'Chiến dịch đã hết ngày chạy.' : '');
   const viec = (vai, fn) => ({ ...admin(fn), vai }), XEM = ['quanly', 'ketoan'], SUA = ['quanly']; // Chu luon lam duoc (phongthu.js)
-  const ghiNgay = (cd, d, nguon) => q('INSERT INTO mk_ngay VALUES(?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT DO UPDATE SET chi = excluded.chi, moi = excluded.moi, ve = excluded.ve, thu = excluded.thu, nguon = excluded.nguon') // ns giu muc luc ghi dau: doi ngan sach sau khong che duoc ngay da vuot
-    .run(cd.id, d.day, d.chi, d.moi, JSON.stringify(d.ve), d.thu, cd.nsNgay, nguon);
+  // So nhap tay giu ns luc ghi dau: doi ngan sach sau khong che duoc ngay da vuot. So mau de len so mau thi chi va ns cung di theo muc cua ngay do
+  const ghiNgay = (cd, d, nguon) => q(`INSERT INTO mk_ngay VALUES(?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT DO UPDATE SET chi = excluded.chi, moi = excluded.moi, ve = excluded.ve, thu = excluded.thu,
+    ns = CASE WHEN mk_ngay.nguon = 'mau' AND excluded.nguon = 'mau' THEN excluded.ns ELSE mk_ngay.ns END, nguon = excluded.nguon`).run(cd.id, d.day, d.chi, d.moi, JSON.stringify(d.ve), d.thu, d.ns, nguon);
 
   const routes = {
     'GET /api/admin/mk': viec(XEM, c => {
@@ -125,6 +165,7 @@ function gan({ store, Err, admin, reason }) {
       if (!cu && q('SELECT COUNT(*) n FROM mk_cd').get().n >= TOI_DA.cd) bad(`Tối đa ${TOI_DA.cd} chiến dịch.`);
       const v = [x.ten, x.kenh, x.nuoc, x.tuoi, x.nsNgay, x.tu, x.den, x.mau];
       const id = cu ? (q('UPDATE mk_cd SET ten = ?, kenh = ?, nuoc = ?, tuoi = ?, nsNgay = ?, tu = ?, den = ?, mau = ? WHERE id = ?').run(...v, cu.id), cu.id) : Number(q('INSERT INTO mk_cd(ten, kenh, nuoc, tuoi, nsNgay, tu, den, mau) VALUES(?, ?, ?, ?, ?, ?, ?, ?)').run(...v).lastInsertRowid);
+      if (!cu?.batLuc) { q('DELETE FROM mk_ns WHERE cd = ?').run(id); datNs(id, x.tu, x.nsNgay); } else if (x.nsNgay !== cu.nsNgay) datNs(id, tuNay(x.tu), x.nsNgay); // da chay thi muc moi tinh tu hom nay
       audit(c.admin.name, cu ? 'Sửa chiến dịch mô phỏng' : 'Tạo chiến dịch mô phỏng', `#${id} ${JSON.stringify(x)}`); return { id };
     }),
     'POST /api/admin/mk/bat': viec(SUA, c => {
@@ -135,7 +176,7 @@ function gan({ store, Err, admin, reason }) {
     }),
     'POST /api/admin/mk/xoa': viec(SUA, c => {
       const x = lay(c.body.id); if (x.batLuc) bad('Chỉ xóa được bản nháp chưa từng bật.');
-      q('DELETE FROM mk_cd WHERE id = ?').run(x.id); audit(c.admin.name, 'Xóa chiến dịch mô phỏng', `#${x.id} ${x.ten}`); return {};
+      q('DELETE FROM mk_cd WHERE id = ?').run(x.id); q('DELETE FROM mk_ns WHERE cd = ?').run(x.id); audit(c.admin.name, 'Xóa chiến dịch mô phỏng', `#${x.id} ${x.ten}`); return {};
     }),
     'POST /api/admin/mk/ngay': viec(SUA, c => {
       const b = c.body, x = lay(b.id), homNay = hom(), day = ngay(b.day); if (!x.batLuc) bad('Chiến dịch chưa từng bật nên chưa có số.');
@@ -144,12 +185,12 @@ function gan({ store, Err, admin, reason }) {
       if (day > x.den && (chi || moi)) bad('Sau ngày kết thúc chỉ ghi được tiền thu.');
       if (!Array.isArray(b.ve) || b.ve.length !== MOC.length) bad('Dữ liệu không hợp lệ');
       const ve = b.ve.map((v, i) => v === null ? null : cong(day, MOC[i]) < homNay ? so(v, 0, moi, `Số người quay lại sau ${MOC[i]} ngày`) : bad(`Chưa qua ${MOC[i]} ngày kể từ ${ngayVn(day)}: để trống ô quay lại này.`));
-      ghiNgay(x, { day, chi, moi, ve, thu }, 'tay'); audit(c.admin.name, 'Nhập số marketing mô phỏng', `#${x.id} ${day}: chi ${usd(chi)}, ${moi} người mới, quay lại ${ve.map(v => v ?? '-').join('/')}, thu ${usd(thu)}`); return {};
+      ghiNgay(x, { day, chi, moi, ve, thu, ns: mucNs(x)(day) }, 'tay'); audit(c.admin.name, 'Nhập số marketing mô phỏng', `#${x.id} ${day}: chi ${usd(chi)}, ${moi} người mới, quay lại ${ve.map(v => v ?? '-').join('/')}, thu ${usd(thu)}`); return {};
     }),
     'POST /api/admin/mk/mau': viec(SUA, c => {
       const x = lay(c.body.id), kb = c.body.kb; if (!x.batLuc) bad('Chiến dịch chưa từng bật nên chưa có số.');
       if (typeof kb !== 'string' || !Object.hasOwn(KB, kb)) bad('Chọn kịch bản.');
-      const tay = new Set(dongCua(x.id).filter(d => d.nguon === 'tay').map(d => d.day)), ds = soMau(x, kb, hom()).filter(d => !tay.has(d.day)); // so nhap tay khong bi de
+      const tay = new Set(dongCua(x.id).filter(d => d.nguon === 'tay').map(d => d.day)), ds = soMau(x, kb, hom(), mucNs(x)).filter(d => !tay.has(d.day)); // so nhap tay khong bi de
       if (!ds.length) bad('Chưa tới ngày chạy, hoặc mọi ngày đã nhập tay.');
       ds.forEach(d => ghiNgay(x, d, 'mau')); audit(c.admin.name, 'Điền số mẫu marketing mô phỏng', `#${x.id} kịch bản ${KB[kb].ten}, ${ds.length} ngày`); return { n: ds.length };
     }),
@@ -159,8 +200,11 @@ function gan({ store, Err, admin, reason }) {
       if (typeof ma === 'string' && Object.hasOwn(CAM, ma)) bad(chanNuoc(ma));
       if (typeof ma !== 'string' || !Object.hasOwn(NUOC, ma)) bad('Nước này không có trong danh sách cho phép.');
       if (typeof luat !== 'boolean' || typeof moBan !== 'boolean' || !Array.isArray(kenh) || kenh.some(k => typeof k !== 'string' || !Object.hasOwn(KENH, k))) bad('Dữ liệu không hợp lệ');
-      const cu = duyet(ma); if (!laChu(c) && (luat && !cu.luat || moBan && !cu.moBan || kenh.some(k => !cu.kenh.includes(k)))) throw new Err(403, 'Chỉ Chủ được duyệt nước. Quản lý chỉ bỏ duyệt được.');
-      q('INSERT INTO mk_nuoc VALUES(?, ?, ?, ?, ?, ?, ?) ON CONFLICT DO UPDATE SET luat = excluded.luat, moBan = excluded.moBan, kenh = excluded.kenh, ly = excluded.ly, ai = excluded.ai, at = excluded.at').run(ma, +luat, +moBan, JSON.stringify([...new Set(kenh)]), ly, c.admin.name, Date.now());
+      const cu = duyet(ma), them = luat && !cu.luat || moBan && !cu.moBan || kenh.some(k => !cu.kenh.includes(k)), bo = !luat && cu.luat || !moBan && cu.moBan || cu.kenh.some(k => !kenh.includes(k));
+      if (them && !laChu(c)) throw new Err(403, 'Chỉ Chủ được duyệt nước. Quản lý chỉ bỏ duyệt được.');
+      if (!them && !bo) bad('Không có gì thay đổi.');
+      const ai = [ly, c.admin.name, Date.now()], duyetBoi = them ? ai : [cu.ly, cu.ai, cu.at ?? 0], boBoi = bo ? ai : [cu.boLy, cu.boAi, cu.boAt]; // bo duyet khong che ten nguoi da duyet
+      q('INSERT OR REPLACE INTO mk_nuoc(ma, luat, moBan, kenh, ly, ai, at, boLy, boAi, boAt) VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?)').run(ma, +luat, +moBan, JSON.stringify([...new Set(kenh)]), ...duyetBoi, ...boBoi);
       const dung = q('SELECT id, kenh FROM mk_cd WHERE nuoc = ? AND bat = 1').all(ma).filter(x => chanNuoc(ma, x.kenh)); dung.forEach(x => q('UPDATE mk_cd SET bat = 0 WHERE id = ?').run(x.id));
       audit(c.admin.name, 'Duyệt nước marketing (mô phỏng)', `${NUOC[ma]}: luật sư ${luat ? 'có' : 'không'}, mở bán ${moBan ? 'có' : 'không'}, kênh ${kenh.map(k => KENH[k]).join(', ') || 'không'}. Lý do: ${ly}${dung.length ? `. Đã dừng chiến dịch ${dung.map(x => '#' + x.id).join(', ')}` : ''}`);
       return { dung: dung.map(x => x.id) };

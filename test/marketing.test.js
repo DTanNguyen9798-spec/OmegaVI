@@ -1,10 +1,10 @@
 // Marketing mo phong (marketing.js): chi ban DEV
 const test = require('node:test'), assert = require('node:assert'), fs = require('node:fs'), os = require('node:os'), path = require('node:path');
-const { create, setAdmin } = require('../server.js'), { taoDev } = require('../dev.js'), MK = require('../marketing.js'), { cong } = require('../baocao-tinh.js');
+const { create, setAdmin } = require('../server.js'), { taoDev } = require('../dev.js'), MK = require('../marketing.js'), { cong } = require('../baocao-tinh.js'), KT = require('../baocao-kytinh.js');
 const PASS = 'mat-khau-thu-1', hom = () => new Date().toLocaleDateString('sv');
 
-async function mo(t, dev = true) {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'mk-')), app = (dev ? taoDev : create)({ dir });
+async function mo(t, dev = true, dir = fs.mkdtempSync(path.join(os.tmpdir(), 'mk-'))) {
+  const app = (dev ? taoDev : create)({ dir });
   await new Promise(r => app.server.listen(0, '127.0.0.1', r));
   const o = `http://127.0.0.1:${app.server.address().port}`;
   t.after(async () => { await app.close(); fs.rmSync(dir, { recursive: true, force: true }); });
@@ -96,4 +96,88 @@ test('số mẫu: bấm lại ra như cũ, không đè số nhập tay, ba kịc
   for (const k of ['theoKenh', 'theoNuoc']) { const { ten, so, ...x } = ra.tot[k][0]; assert.equal(so, 1); assert.deepEqual(x, ra.tot.tong); }
   await loi(q.mk('mau', { id, kb: 'constructor' }), /kịch bản/);
   assert.equal(m.app.q('SELECT COUNT(*) n FROM players').get().n, 0); assert.ok(m.app.q("SELECT COUNT(*) n FROM audit WHERE action LIKE '%mô phỏng%'").get().n >= 7);
+});
+
+// Cach cu, lam ban tham chieu: moi nguoi moi thanh mot ma gia roi dem bang ham giu chan cua bao cao
+const giuCu = (ds, nay) => [1, 7, 30].map((m, i) => {
+  const moi = [], nguoi = []; let pid = 0;
+  for (const d of ds) if (d.ve[i] !== null) for (let k = 0; k < d.moi; k++) { moi.push({ day: d.day, pid: ++pid }); if (k < d.ve[i]) nguoi.push({ day: cong(d.day, m), pid }); }
+  return { ...KT.giuChan({ moi, nguoi }, '0', '9', nay).chung[i], thieu: ds.filter(d => d.moi && d.ve[i] === null && cong(d.day, m) < nay).length };
+});
+test('quay lại: cộng theo ngày ra giống hệt cách đếm từng người', () => {
+  const nay = '2026-12-24', r = n => Math.floor(Math.random() * n);
+  for (let v = 0; v < 400; v++) { // trung ngay: nhieu chien dich gop lai; ca ngay khong co nguoi, ngay chua du moc ma da co so
+    const ds = Array.from({ length: r(12) }, () => { const moi = r(3) && r(9); return dong(cong(nay, -r(40)), { moi, ve: [0, 0, 0].map(() => r(3) ? r(moi + 1) : null) }); });
+    assert.deepEqual(MK.giu(ds, nay), giuCu(ds, nay), JSON.stringify(ds));
+  }
+});
+
+test('50 chiến dịch, 92 ngày, 500 người mỗi ngày: tải trang dưới 200 ms', async t => {
+  const m = await mo(t), q = await m.quan(), tu = cong(hom(), -130);
+  m.app.q('BEGIN').run();
+  for (let i = 1; i <= 50; i++) {
+    m.app.q('INSERT INTO mk_cd(ten, kenh, nuoc, tuoi, nsNgay, tu, den, mau, bat, batLuc) VALUES(?, ?, ?, 18, 100000, ?, ?, ?, 1, 1)').run('Chiến dịch ' + i, 'google', 'CA', tu, cong(tu, 91), CD().mau);
+    for (let k = 0; k < 92; k++) m.app.q('INSERT INTO mk_ngay VALUES(?, ?, 100000, 500, ?, 100, 100000, ?)').run(i, cong(tu, k), '[200,60,20]', 'mau');
+  }
+  m.app.q('COMMIT').run();
+  let nhanh = Infinity; for (let i = 0; i < 3; i++) { const s = performance.now(), d = await q.xem(); nhanh = Math.min(nhanh, performance.now() - s); assert.deepEqual(d.tong.giu[2], { nguoi: 2300000, ve: 92000, thieu: 0 }); }
+  assert.ok(nhanh < 200, `${nhanh} ms`);
+});
+
+test('ngân sách: mỗi ngày theo mức có hiệu lực ngày đó; điền lại số mẫu không cảnh báo sai', async t => {
+  const m = await mo(t), q = await m.quan(), { id } = (await q.mk('cd', CD())).j, x = async () => (await q.xem()).cd[0], sua = nsNgay => q.mk('cd', CD({ id, nsNgay }));
+  const muc = () => m.app.q('SELECT day, ns FROM mk_ns WHERE cd = ? ORDER BY day').all(id).map(o => [o.day, o.ns]), tu = cong(hom(), -40), lui = n => m.app.q('UPDATE mk_ns SET day = ? WHERE cd = ? AND day = ?').run(cong(hom(), -n), id, hom());
+  await sua(20000); assert.deepEqual(muc(), [[tu, 20000]], 'bản nháp: đổi cả kỳ'); await sua(10000);
+  await q.mk('nuoc', DUYET); await q.mk('bat', { id, bat: true }); await q.mk('mau', { id, kb: 'vua' }); const dau = await x();
+  await sua(50000); assert.deepEqual(muc(), [[tu, 10000], [hom(), 50000]]); await sua(50000); assert.equal(muc().length, 2);
+  await q.mk('mau', { id, kb: 'vua' }); let c = await x();
+  assert.equal(c.dong[0].ns, 50000); assert.ok(c.dong[0].chi >= 35000 && c.dong[0].chi <= 55000); assert.deepEqual(c.dong.slice(1).map(d => [d.chi, d.ns]), dau.dong.slice(1).map(d => [d.chi, d.ns])); // ngay cu giu nguyen
+  // Nhu the doi tu 5 ngay truoc: ngay nhap muon truoc do van so voi muc cu
+  lui(5); m.app.q('DELETE FROM mk_ngay').run(); const nhap = (n, chi) => q.mk('ngay', { id, day: cong(hom(), -n), chi, moi: 1, ve: [null, null, null], thu: 0 });
+  await nhap(6, 30000); await nhap(5, 30000); c = await x(); assert.deepEqual(c.dong.map(d => d.ns), [50000, 10000]); assert.match(c.canh[0].nd, /^Vượt ngân sách 1 ngày/);
+  // Ha muc hom nay: so nhap tay giu muc luc ghi, so mau theo lich su
+  await sua(5000); await nhap(5, 31000); await q.mk('mau', { id, kb: 'vua' }); c = await x();
+  assert.deepEqual(c.dong.slice(0, 8).map(d => d.ns), [5000, 50000, 50000, 50000, 50000, 50000, 10000, 10000]); assert.ok(c.dong.every(d => d.nguon === 'tay' || d.chi <= Math.round(d.ns * 1.1)));
+  // Chua toi ngay chay: muc moi dung tu ngay dau
+  const sau = CD({ tu: cong(hom(), 3), den: cong(hom(), 9) }), b = (await q.mk('cd', sau)).j.id; await q.mk('bat', { id: b, bat: true }); await q.mk('cd', { ...sau, id: b, nsNgay: 7 });
+  assert.deepEqual(m.app.q('SELECT day, ns FROM mk_ns WHERE cd = ?').all(b).map(o => [o.day, o.ns]), [[sau.tu, 7]]);
+  const n = (await q.mk('cd', CD())).j.id; await q.mk('xoa', { id: n }); assert.equal(m.app.q('SELECT COUNT(*) n FROM mk_ns WHERE cd = ?').get(n).n, 0);
+});
+
+test('nâng cấp dữ liệu cũ: dựng lịch sử ngân sách, tách người bỏ duyệt, mở lại nhiều lần không đổi', async t => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'mk-')), a = taoDev({ dir }); await new Promise(r => a.server.listen(0, '127.0.0.1', r));
+  await setAdmin(a, 'ql_cu', PASS); a.q("UPDATE admins SET vai = 'quanly' WHERE name = 'ql_cu'").run();
+  a.db.exec(`DROP TABLE IF EXISTS mk_ns; DROP TABLE mk_nuoc; CREATE TABLE mk_nuoc(ma TEXT PRIMARY KEY, luat INTEGER NOT NULL, moBan INTEGER NOT NULL, kenh TEXT NOT NULL, ly TEXT NOT NULL, ai TEXT NOT NULL, at INTEGER NOT NULL);
+    INSERT INTO mk_nuoc VALUES('CA', 1, 1, '["google"]', 'thư số 12', 'chu_cu', 5), ('AU', 0, 0, '[]', 'rút hết', 'chu_cu', 6), ('DE', 1, 0, '[]', 'dừng bán', 'ql_cu', 7)`);
+  const them = (id, ns, den) => a.q('INSERT INTO mk_cd VALUES(?, ?, ?, ?, 18, ?, ?, ?, ?, 1, 1)').run(id, 'Cũ ' + id, 'google', 'CA', ns, cong(hom(), -40), den, CD().mau);
+  them(1, 30000, cong(hom(), 5)); them(2, 8000, cong(hom(), 5));
+  for (const [n, ns] of [[20, 10000], [19, 10000], [10, 20000]]) a.q('INSERT INTO mk_ngay VALUES(1, ?, 100, 1, ?, 0, ?, ?)').run(cong(hom(), -n), '[null,null,null]', ns, 'tay');
+  await a.close();
+  const muc = m => m.app.q('SELECT cd, day, ns FROM mk_ns ORDER BY cd, day').all().map(o => [o.cd, o.day, o.ns]), dung = [[1, cong(hom(), -40), 10000], [1, cong(hom(), -10), 20000], [1, hom(), 30000], [2, cong(hom(), -40), 8000]];
+  const a2 = taoDev({ dir }); await new Promise(r => a2.server.listen(0, '127.0.0.1', r)); assert.deepEqual(muc({ app: a2 }), dung); await a2.close();
+  const m = await mo(t, true, dir); assert.deepEqual(muc(m), dung);
+  const q = await m.quan(), nuoc = async ma => { const { ai, ly, at, boAi, boLy, boAt } = (await q.xem()).nuoc.find(n => n.ma === ma); return [ai, ly, at, boAi, boLy, boAt]; };
+  assert.deepEqual(await nuoc('CA'), ['chu_cu', 'thư số 12', 5, '', '', null]); assert.deepEqual(await nuoc('AU'), ['', '', null, 'chu_cu', 'rút hết', 6]); assert.deepEqual(await nuoc('DE'), ['', '', null, 'ql_cu', 'dừng bán', 7]);
+  await q.mk('ngay', { id: 1, day: cong(hom(), -15), chi: 15000, moi: 1, ve: [null, null, null], thu: 0 }); assert.match((await q.xem()).cd.find(x => x.id === 1).canh[0].nd, /^Vượt ngân sách 1 ngày/);
+});
+
+test('duyệt nước: gửi lại y nguyên thì 400; người duyệt và người bỏ duyệt ghi riêng', async t => {
+  const m = await mo(t), chu = await m.quan(), ql = await m.quan('quanly'), xem = async () => { const { ai, ly, boAi, boLy } = (await ql.xem()).nuoc.find(n => n.ma === 'CA'); return [ai, ly, boAi, boLy]; };
+  await loi(chu.mk('nuoc', { ...DUYET, luat: false, moBan: false, kenh: [] }), /Không có gì thay đổi/);
+  await chu.mk('nuoc', { ...DUYET, kenh: ['google', 'meta'], reason: 'thư số 12' }); const dau = ['nv_chu', 'thư số 12', '', '']; assert.deepEqual(await xem(), dau);
+  for (const x of [ql, chu]) await loi(x.mk('nuoc', { ...DUYET, kenh: ['meta', 'google', 'meta'], reason: 'xem qua' }), /Không có gì thay đổi/); assert.deepEqual(await xem(), dau);
+  assert.equal((await ql.mk('nuoc', { ...DUYET, reason: 'bỏ Meta' })).status, 200); assert.deepEqual(await xem(), ['nv_chu', 'thư số 12', 'nv_quanly', 'bỏ Meta']);
+  assert.equal((await chu.mk('nuoc', { ...DUYET, kenh: ['google', 'web'], reason: 'thư số 13' })).status, 200); assert.deepEqual(await xem(), ['nv_chu', 'thư số 13', 'nv_quanly', 'bỏ Meta']);
+  assert.equal((await chu.mk('nuoc', { ...DUYET, kenh: ['tiktok'], reason: 'đổi kênh' })).status, 200); assert.deepEqual(await xem(), ['nv_chu', 'đổi kênh', 'nv_chu', 'đổi kênh']);
+});
+
+test('nội dung: chữ lách và câu phủ định', () => {
+  for (const s of ['Vui cho bé 12+', 'Trò hay 12+', 'Dành cho người mười sáu tuổi', 'danh cho nguoi muoi sau tuoi', 'cho bạn chín tuổi', '16-year-old players', 'từ 16 trở lên', 'chưa đủ 18 vẫn chơi được', 'kiếm-tiền mỗi ngày', 'kiếm.tiền', 'k.i.ế.m tiền', 'k i ế m t i ề n', 'kiếm thêm tiền', 'Rút chip ra tiền', 'đổi chip lấy quà', 'tặng quà tiền mặt', 'real-money wins',
+    'Không khó kiếm tiền', 'Không chỉ kiếm tiền', 'Sao không kiếm tiền ngay', 'Không rút tiền? Rút được', 'Không thể không kiếm tiền', 'Không lo. Kiếm tiền ngay', 'Không rút tiền, kiếm tiền mỗi ngày', 'Không dành cho người dưới 18, rút tiền nhanh', 'Rút tiền không giới hạn', 'Không giới hạn rút tiền']) assert.ok(MK.loiNoiDung(s), s);
+  for (const s of ['Không dành cho người dưới 18, chip không rút tiền được', 'Không dành cho trẻ em hay học sinh.', 'khong danh cho nguoi duoi 18', 'Không dành cho người 16 tuổi', 'Not for children. No real money.', 'Chip không rút tiền hay đổi thưởng', 'Người hai mươi sáu tuổi', 'nguoi hai muoi sau tuoi', 'Từ mười tám tuổi', '10+ trò, 39+ trò, 1.000+ ván', '18+ và 21+', 'Đổi bàn không mất tiền', 'Điều khoản bên dưới. 18+',
+    'Chip chỉ để chơi, không đổi ra tiền', '18+. Chỉ chơi bằng chip ảo. Chip không đổi ra tiền hay quà. Chơi thắng ở đây không nói lên gì về đánh bạc tiền thật.']) assert.equal(MK.loiNoiDung(s), '', s);
+  // Moi bai dang mau trong tai lieu phai qua
+  const bai = fs.readFileSync(path.join(__dirname, '../docs/marketing/bai-dang.md'), 'utf8').match(/^\*\*(VI|EN):\*\*.*$/gm); assert.ok(bai.length >= 10); for (const s of bai) assert.equal(MK.loiNoiDung(s), '', s);
+  assert.match(fs.readFileSync(path.join(__dirname, '../qt-marketing.js'), 'utf8'), /vẫn cần người duyệt mẫu/);
+  const s = performance.now(); for (const x of ['không ', 'không được ', 'kiếm ', 'a.', '. ', 'hai ', 'k.']) MK.loiNoiDung(x.repeat(560 / x.length)); assert.ok(performance.now() - s < 200);
 });
