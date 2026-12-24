@@ -198,7 +198,11 @@ async function vtSpin() {
   vtBusy = false;
   if (vtAuto && w.chip < stake) { vtAuto = 0; vtMsg(need); }
   vtControls();
-  if (vtAuto) { await vtWait(still() ? 900 : net > 0 ? 1500 : 650); if (tok === vtTok && vtAuto && !vtBusy) vtSpin(); }
+  if (vtAuto) {
+    await vtWait(still() ? 900 : net > 0 ? 1500 : 650);
+    await tqCho(() => tok === vtTok && vtAuto && !vtBusy, vtWait, vtMsg);
+    if (tok === vtTok && vtAuto && !vtBusy) vtSpin();
+  }
 }
 
 async function vtShow(res, tok) {

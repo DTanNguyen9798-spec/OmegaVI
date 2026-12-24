@@ -1149,6 +1149,7 @@ Dừng khi vào vòng thưởng|Stop on a bonus round
 Dừng khi thắng lớn (từ # lần mức đặt)|Stop on a big win (# times the bet or more)
 Bắt đầu tự quay|Start auto spin
 Dừng tự quay: đã vào vòng thưởng.|Auto spin stopped: bonus round.
+Tạm dừng tự quay: đang chờ lưu lên máy chủ.|Auto spin paused: waiting to save to the server.
 Dừng tự quay: thắng lớn.|Auto spin stopped: big win.
 Dừng tự quay: chạm mức lỗ đã chọn.|Auto spin stopped: loss limit reached.
 Trái trúng nổ, trái phía trên rơi xuống và trái mới lấp chỗ trống.|Winning fruit bursts, fruit above falls and new fruit fills the gaps.

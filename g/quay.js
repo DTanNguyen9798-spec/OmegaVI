@@ -295,7 +295,11 @@ async function qySpin() {
   const ly = qyAuto ? tqDung({ bet, net, bonus: res.free > 0 || res.steps.some(s => s.kind), chip: w.chip, dau: qyDau }) : '';
   if (ly) { qyAuto = 0; $('qyMsg').insertAdjacentHTML('beforeend', ` <span>${ly}</span>`); }
   qyControls();
-  if (qyAuto) { await qyWait(still() ? 900 : net > 0 ? 1500 : 650); if (tok === qyTok && qyAuto && !qyBusy) qySpin(); }
+  if (qyAuto) {
+    await qyWait(still() ? 900 : net > 0 ? 1500 : 650);
+    await tqCho(() => tok === qyTok && qyAuto && !qyBusy, qyWait, qyMsg);
+    if (tok === qyTok && qyAuto && !qyBusy) qySpin();
+  }
 }
 const qyThu = () => { if (typeof thuChay === 'function') thuChay(); }; // g/thu.js: rong dong
 const qyVui = on => $('qyNv').classList.toggle('vui', on);

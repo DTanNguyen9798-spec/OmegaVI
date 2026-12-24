@@ -22,3 +22,4 @@
 
 - 24/12 (đợt 2): hình mới Diều, Baccarat, Tiến Lên, Xì Dách; cá sặc sỡ; nổ cá chết, sóng nước, chọn sảnh, đổi pháo; quản trị chỉnh mức sảnh và pháo (Opus review). Chủ dự án chốt: kỹ năng khi cầm pháo giữ tính như súng thường. Còn chờ: nhịp bắn chung. Chưa thử điện thoại thật.
 - 24/12 (đợt 3): ô sảnh còn lại, lịch sử và nặn Bầu Cua, Xóc Đĩa, slot (chạm bỏ qua, Tự quay, phép tính), đàn cá xếp hình, chọn số viên Tự bắn, Baccarat không đặt ngoài mức sảnh (Opus review). Còn chờ chủ dự án: tạm dừng Tự quay khi mất mạng; nhịp bắn chung.
+- 24/12: Tự quay tạm dừng khi chưa lưu được lên máy chủ (đã review).

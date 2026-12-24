@@ -134,6 +134,13 @@ function tqVe(el, coThuong) {
     <div>${nut('lon', '', 'Dừng khi thắng lớn (từ 8 lần mức đặt)', tq.lon)}</div>
     <div>${nut('dong', '', 'Đóng', false)}<button type="button" class="tq-go" data-tq="go">Bắt đầu tự quay</button></div>`;
 }
+// Cho toi khi may chu nhan ban luu. con() = nguoi choi chua bam Dung, chua roi tro
+async function tqCho(con, cho, bao) {
+  if (!window.chuaLuu?.()) return;
+  bao('Tạm dừng tự quay: đang chờ lưu lên máy chủ.');
+  while (con() && window.chuaLuu()) await cho(1000);
+  if (con()) bao('&nbsp;');
+}
 const tqDong = el => { el.hidden = true; el.hidePopover?.(); };
 // Mo / dong bang chon; bam Bat dau thi goi chay()
 function tqMo(el, coThuong, chay) {
@@ -315,7 +322,11 @@ async function slSpin() {
   const ly = slAuto ? tqDung({ bet, net, bonus: res.free > 0, chip: w.chip, dau: slDau }) : '';
   if (ly) { slAuto = 0; $('slMsg').insertAdjacentHTML('beforeend', ` <span>${ly}</span>`); }
   slControls();
-  if (slAuto) { await slWait(still() ? 900 : net > 0 ? 1500 : 650); if (tok === slTok && slAuto && !slBusy) slSpin(); }
+  if (slAuto) {
+    await slWait(still() ? 900 : net > 0 ? 1500 : 650);
+    await tqCho(() => tok === slTok && slAuto && !slBusy, slWait, slMsg);
+    if (tok === slTok && slAuto && !slBusy) slSpin();
+  }
 }
 
 function slShowStill(res) {
