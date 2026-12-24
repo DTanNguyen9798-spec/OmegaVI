@@ -87,8 +87,9 @@ function congCu(store) {
       return { ten: moi };
     }),
     xoa: pid => tx(() => {
-      const p = lay(pid), w = JSON.parse(p.w);
-      const lichSu = w.played > 0 || w.log.length > 0 || Object.keys(w.live).length > 0 || w.day !== '' || w.spun !== '' || q('SELECT 1 FROM claims WHERE pid = ?').get(pid) || q('SELECT 1 FROM dev_so WHERE pid = ?').get(pid) || q("SELECT 1 FROM audit WHERE detail LIKE ?").get(`%(#${pid})%`);
+      const p = lay(pid), w = JSON.parse(p.w), NR = require('./naprut.js'), cho = NR.dangCho(q, pid); if (cho) bad(cho);
+      NR.nhoTenXoa(store, p.name);
+      const lichSu = w.played > 0 || w.log.length > 0 || Object.keys(w.live).length > 0 || w.day !== '' || w.spun !== '' || q('SELECT 1 FROM claims WHERE pid = ?').get(pid) || q('SELECT 1 FROM dev_so WHERE pid = ?').get(pid) || require('./naprut.js').coLichSu(q, pid) || q("SELECT 1 FROM audit WHERE detail LIKE ?").get(`%(#${pid})%`);
       q("DELETE FROM sessions WHERE kind = 'p' AND uid = ?").run(pid); q('DELETE FROM dev_tk WHERE pid = ?').run(pid);
       if (!lichSu) { q('DELETE FROM players WHERE id = ?').run(pid); ghi('delete', `Xóa hẳn tài khoản #${pid}, chưa có lịch sử`); return { han: true }; }
       let ten = `da_xoa_${pid}`; while (q('SELECT 1 FROM players WHERE key = ?').get(ten)) ten = `da_xoa_${crypto.randomBytes(5).toString('hex')}`;
@@ -167,6 +168,7 @@ function gan(captcha) {
     kiemDangKy: c => dk.kiem(c), maCaptcha: id => dk._ma(id),
     hosts: LOOP, khoaVi: { cai: viMay.CAI, ve: viMay.VE }, // sanh chi gui len cac muc nay
     bu: (cu, moi) => [cu, moi].map(w => Number.isSafeInteger(w.devBu) ? w.devBu : 0).reduce((a, b) => b - a), // chip do cong cu Dev cong o sanh.js
+    banThem: require('./naprut.js').BAN, csp: "; manifest-src 'self'", // ban VIP cung luat ban chung; app ngan hang gia lap cai duoc
     file: p => Object.hasOwn(TEP, p) ? TEP[p] : null,
     html: (f, data) => f === 'index.html' ? data.replace('</body>', '<script src="/dev/kichban.js"></script><script src="/dev/sanh.js"></script><script src="/dev/choi.js"></script><script src="/dev/banbai.js"></script><script src="/dev/ban.js"></script><script src="/dev/maycap-luat.js"></script><script src="/dev/maycap-web.js"></script><script src="/dev/toi-sanh.js"></script></body>')
       : f === 'admin.html' ? data.replace('</head>', '<link rel="stylesheet" href="/dev/ban-quantri.css"></head>').replace('</body>', '<script src="/dev/banbai.js"></script><script src="/dev/ban-quantri.js"></script><script src="/dev/maycap-quantri.js"></script></body>') : data,
@@ -297,7 +299,7 @@ function lenh(args, cc, in_) {
   if (nhom === 'doichieu') {
     if (viec) bad('Dùng: node dev.js doichieu');
     const r = cc.doiChieu(); in_(`${vi(r.nguoi)} tài khoản, ${vi(r.dong)} dòng sổ cái: ${r.lech.length || r.dut.length ? 'KHÔNG KHỚP' : 'tổng sổ khớp ví'}.`);
-    r.lech.forEach(x => in_(`  Lệch: ${x.ten} (#${x.id}) ví ${vi(x.vi)}, sổ ${vi(x.so)} ${x.dv}`)); r.dut.forEach(x => in_(`  Đứt sổ: dòng ${x.id}, tài khoản #${x.pid}`)); r.khongRo.forEach(x => in_(`  Không rõ nguồn: #${x.id} ${x.n} lần, tổng ${vi(x.so)} ${x.dv}`));
+    r.lech.forEach(x => in_(`  Lệch: ${x.ten} (#${x.id}) ví ${vi(x.vi)}, sổ ${vi(x.so)} ${x.dv}`)); r.dut.forEach(x => in_(`  Đứt sổ: dòng ${x.id}, tài khoản #${x.pid}${x.le === undefined ? '' : `, không phải số nguyên: ${x.le}`}`)); r.khongRo.forEach(x => in_(`  Không rõ nguồn: #${x.id} ${x.n} lần, tổng ${vi(x.so)} ${x.dv}`));
     return;
   }
   if (nhom === 'nghivan') { if (viec) bad('Dùng: node dev.js nghivan'); const l = cc.nghi(); return in_(l.map(v => `${new Date(v.cuoi).toLocaleString('vi-VN')}  ${v.ten}  x${v.n}  ${v.nd}`).join('\n') || 'Chưa có dấu hiệu nào.'); }

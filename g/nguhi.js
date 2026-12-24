@@ -1762,6 +1762,131 @@ Dừng khi số dư còn|बैलेंस इतना रहने पर र
 Bắn|दागें
 Số dư đã tới mức dừng, tự bắn đã tắt|बैलेंस रोक सीमा पर पहुँचा, ऑटो फ़ायर बंद
 : chọn số viên (mặc định #) và mức số dư để dừng, mỗi viên vẫn trừ chip như thường.|: गोलियों की संख्या (डिफ़ॉल्ट #) और रुकने का बैलेंस चुनें; हर गोली पर पहले जैसी चिप लगती है।
+Nạp, rút, VIP (giả lập)|जमा, निकासी, VIP (सिमुलेशन)
+Nạp, rút và VIP|जमा, निकासी और VIP
+GIẢ LẬP, KHÔNG CÓ TIỀN THẬT.|सिमुलेशन है, कोई असली पैसा नहीं।
+Đừng chuyển tiền thật, đừng nhập số tài khoản hay mã thẻ thật.|असली पैसा न भेजें, असली खाता संख्या या कार्ड कोड न डालें।
+Rút cũng là giả lập: không có tiền nào được chuyển.|निकासी भी सिमुलेशन है: कोई पैसा नहीं भेजा जाता।
+Tiếp tục|जारी रखें
+Nạp|जमा
+Rút|निकासी
+Hạng VIP|VIP स्तर
+Ngân hàng giả lập|सिमुलेटेड बैंक
+Thẻ cào giả lập|सिमुलेटेड स्क्रैच कार्ड
+Chưa có hạng|अभी कोई स्तर नहीं
+Kim cương|हीरा
+Ngân hàng|बैंक
+Số tài khoản giả|नकली खाता संख्या
+Nội dung chuyển khoản|ट्रांसफ़र नोट
+Chép|कॉपी
+Đã chép.|कॉपी हो गया।
+Đã bôi đen, hãy tự chép.|चुन लिया गया, कृपया खुद कॉपी करें।
+Ghi đúng nội dung, không thêm chữ nào khác.|यही नोट लिखें, कुछ और न जोड़ें।
+Bỏ dấu thì tên của bạn trùng với tên khác. Hãy chép đúng cả dấu. Nội dung không dấu sẽ được xem tay.|मात्राचिह्न हटाने पर आपका नाम किसी और नाम जैसा हो जाता है। चिह्नों सहित ठीक-ठीक कॉपी करें। बिना चिह्न वाले नोट हाथ से जाँचे जाएँगे।
+Chưa có tài khoản nhận nào đang bật.|कोई प्राप्ति खाता चालू नहीं है।
+# USD|# USD
+Mỗi lần từ # đến # USD giả lập|हर बार # से # सिमुलेटेड USD तक
+Mở app ngân hàng giả lập|सिमुलेटेड बैंक ऐप खोलें
+Mã thẻ cào giả lập|सिमुलेटेड स्क्रैच कार्ड कोड
+Mã do quản trị bản DEV tạo, dùng một lần.|कोड DEV एडमिन बनाता है, एक बार ही चलता है।
+Đừng nhập mã thẻ thật.|असली कार्ड कोड न डालें।
+Nạp thẻ giả lập|सिमुलेटेड कार्ड भुनाएँ
+Tính chung với cửa hàng chip.|चिप दुकान के साथ जोड़कर गिना जाता है।
+Đặt hạn mức hoặc tự khóa mua|सीमा तय करें या खरीद लॉक करें
+Cần giúp về giao dịch|लेन-देन में मदद लें
+Giao dịch nạp|जमा लेन-देन
+Chưa có giao dịch nào.|अभी कोई लेन-देन नहीं।
+Tài khoản nhận giả|नकली प्राप्ति खाता
+Số chip muốn rút|निकालने के लिए चिप
+Rút ít nhất # chip.|कम से कम # चिप निकालें।
+Hôm nay đã rút # / # chip|आज निकाले गए: # / # चिप
+Chip được giữ lại ngay khi gửi lệnh.|अनुरोध भेजते ही चिप रोक लिए जाते हैं।
+Bạn hủy được khi lệnh chưa duyệt.|मंज़ूरी से पहले आप रद्द कर सकते हैं।
+Gửi lệnh rút giả lập|सिमुलेटेड निकासी भेजें
+Lệnh rút|निकासी अनुरोध
+Chưa có lệnh rút nào.|अभी कोई निकासी अनुरोध नहीं।
+Hủy lệnh|अनुरोध रद्द करें
+Rút giả lập, không có tiền nào được chuyển.|सिमुलेटेड निकासी, कोई पैसा नहीं भेजा जाता।
+Giữ lại # chip.|# चिप रोके जाएँगे।
+Đã gửi lệnh rút, chip đang được giữ.|निकासी अनुरोध भेजा गया, चिप रोके गए हैं।
+Đã hủy, chip đã về ví.|रद्द किया गया, चिप बटुए में लौट आए।
+Tổng nạp giả lập|कुल सिमुलेटेड जमा
+Bạn đã có nhân viên phụ trách riêng.|आपके लिए अलग खाता प्रबंधक है।
+Vào bàn riêng Rồng Hổ|निजी ड्रैगन टाइगर मेज़ पर जाएँ
+Từ # USD giả lập|# सिमुलेटेड USD से
+Huy hiệu|बैज
+Hỗ trợ ưu tiên|प्राथमिकता सहायता
+Bàn riêng|निजी मेज़
+Nhân viên phụ trách|खाता प्रबंधक
+Hạng không đổi tỉ lệ trả, không tặng chip và không nới hạn mức.|स्तर से भुगतान दर नहीं बदलती, चिप नहीं मिलते और सीमा नहीं बढ़ती।
+Mọi hạng đều tự đặt được hạn mức nạp và tự khóa.|हर स्तर पर जमा सीमा तय और खुद को लॉक कर सकते हैं।
+Thẻ này bạn đã nạp rồi.|आप यह कार्ड पहले ही भुना चुके हैं।
+Đã cộng chip vào ví (giả lập).|चिप बटुए में जुड़ गए (सिमुलेशन)।
+Đã nhận thẻ, đang chờ cộng chip.|कार्ड मिल गया, चिप जुड़ना बाकी है।
+Chờ cộng chip|चिप जुड़ना बाकी
+Cần xem tay|हाथ से जाँच ज़रूरी
+Đã cộng chip|चिप जुड़ गए
+Từ chối|अस्वीकृत
+Chờ duyệt, đang giữ chip|मंज़ूरी बाकी, चिप रोके हुए
+Đã duyệt (giả lập)|मंज़ूर (सिमुलेशन)
+Từ chối, đã trả chip|अस्वीकृत, चिप लौटाए गए
+Đã hủy, đã trả chip|रद्द, चिप लौटाए गए
+Thiếu nội dung chuyển khoản.|ट्रांसफ़र नोट नहीं है।
+Không có tài khoản nào khớp nội dung.|नोट से कोई खाता मेल नहीं खाता।
+Nội dung khớp nhiều tài khoản.|नोट कई खातों से मेल खाता है।
+Tài khoản nhận đang tắt.|प्राप्ति खाता बंद है।
+Số tiền ngoài mức cho phép một lần.|राशि एक बार की अनुमत सीमा से बाहर है।
+Tài khoản người chơi đang bị khóa.|खिलाड़ी का खाता लॉक है।
+Người chơi chưa xác nhận từ # tuổi.|खिलाड़ी ने # वर्ष या अधिक होने की पुष्टि नहीं की।
+Người chơi đang tự khóa mua.|खिलाड़ी ने अपनी खरीद लॉक की है।
+Bạn đã tự khóa đặt cược tới #:#:# #/#/#.|आपने #:#:# #/#/# तक अपनी बाज़ी लॉक की है।
+Vượt giới hạn mỗi ván bạn đã đặt: # chip.|आपकी तय प्रति राउंड सीमा पार: # चिप।
+Vượt giới hạn cược trong ngày bạn đã đặt: # chip, hôm nay đã cược #.|आपकी तय दैनिक दाँव सीमा पार: # चिप, आज के दाँव: #।
+Bạn đã chơi đủ # phút bạn đặt cho hôm nay.|आज के लिए तय # मिनट आप खेल चुके हैं।
+Số chip mua trong ngày đã lớn, đơn chờ nhân viên giao.|आज खरीदे चिप बहुत हैं; यह ऑर्डर स्टाफ़ देगा।
+Số chip nạp trong ngày đã lớn, cần người xem tay.|आज जमा चिप बहुत हैं; हाथ से जाँच ज़रूरी।
+Người chơi đang tự khóa đặt cược.|खिलाड़ी ने अपनी बाज़ी लॉक की है।
+Bạn đang tự khóa đặt cược nên không mua được.|आपने अपनी बाज़ी लॉक की है, इसलिए खरीद नहीं सकते।
+Bạn đang tự khóa đặt cược nên không nạp được. Rút vẫn được.|आपने अपनी बाज़ी लॉक की है, इसलिए जमा नहीं कर सकते। निकासी हो सकती है।
+Vượt hạn mức trong ngày của người chơi.|खिलाड़ी की दैनिक सीमा पार।
+Vượt hạn mức trong tháng của người chơi.|खिलाड़ी की मासिक सीमा पार।
+Trang này chỉ tạo giao dịch thử trong bản DEV, không nối với ngân hàng nào.|यह पेज केवल DEV संस्करण में परीक्षण लेन-देन बनाता है, किसी बैंक से जुड़ा नहीं।
+Tài khoản nhận|प्राप्ति खाता
+Số tiền (USD giả lập)|राशि (सिमुलेटेड USD)
+Chuyển|भेजें
+Sao kê giả lập|सिमुलेटेड स्टेटमेंट
+Đã chuyển|भेजा गया
+Nhận từ lệnh rút|निकासी से प्राप्त
+Đã chuyển (giả lập).|भेजा गया (सिमुलेशन)।
+Trang giả lập không nhận thông tin thanh toán hay dữ liệu lạ.|सिमुलेटेड पेज भुगतान जानकारी या अनजान डेटा नहीं लेते।
+Số tiền từ # đến # USD giả lập.|राशि # से # सिमुलेटेड USD हो।
+Nội dung tối đa # ký tự.|नोट अधिकतम # अक्षर का हो।
+Khóa này đã dùng cho lệnh khác, không áp dụng.|यह कुंजी दूसरे अनुरोध में लग चुकी है; कुछ लागू नहीं हुआ।
+Chỉ nhận mã thẻ cào giả lập có tiền tố GIA-.|केवल GIA- से शुरू होने वाले सिमुलेटेड कार्ड कोड मान्य हैं।
+Mã thẻ giả lập không đúng hoặc đã dùng.|सिमुलेटेड कार्ड कोड गलत है या इस्तेमाल हो चुका।
+Chọn tài khoản nhận giả.|नकली प्राप्ति खाता चुनें।
+Hãy xác nhận bạn từ # tuổi trước.|पहले पुष्टि करें कि आप # वर्ष या अधिक के हैं।
+Không có lệnh rút này.|ऐसा कोई निकासी अनुरोध नहीं।
+Không có giao dịch này.|ऐसा कोई लेन-देन नहीं।
+Không có tài khoản nhận này.|ऐसा कोई प्राप्ति खाता नहीं।
+Lệnh rút này đã xử lý rồi.|यह निकासी पहले ही निपटाई जा चुकी है।
+Mỗi ngày rút tối đa # chip.|आप दिन में अधिकतम # चिप निकाल सकते हैं।
+Bàn riêng Rồng Hổ|निजी ड्रैगन टाइगर मेज़
+Cùng luật, cùng tỉ lệ trả và cùng cách rút kết quả với bàn Rồng Hổ chung.|सार्वजनिक ड्रैगन टाइगर मेज़ जैसे ही नियम, भुगतान और नतीजा निकालने का तरीका।
+Bàn riêng mở từ hạng Vàng.|निजी मेज़ स्वर्ण स्तर से खुलती है।
+Bàn Rồng Hổ chung có cùng luật và tỉ lệ trả.|सार्वजनिक ड्रैगन टाइगर मेज़ पर वही नियम और भुगतान हैं।
+Mở kết quả|नतीजा खुल रहा है
+Xóa cược|दाँव हटाएँ
+Số chip mang vào bàn|मेज़ पर लाने के लिए चिप
+Mang chip vào|चिप लाएँ
+Đã mang chip vào bàn.|चिप मेज़ पर आ गए।
+Đã mang chip về ví.|चिप बटुए में लौट आए।
+‹ Nạp, rút và VIP|‹ जमा, निकासी और VIP
+Khi rút, # chip đổi # USD giả lập.|निकासी पर # चिप = # सिमुलेटेड USD।
+(đã ẩn)|(छिपा हुआ)
+Số tiền quá nhỏ, chưa đổi được chip nào.|राशि बहुत कम है, एक चिप भी नहीं बनता।
+Nội dung có dãy số dài giống số tài khoản hay số điện thoại. Hãy xóa dãy số đó, chỉ ghi tên tài khoản.|नोट में खाता या फ़ोन नंबर जैसा लंबा अंक-क्रम है। उसे हटाएँ और केवल खाते का नाम लिखें।
+Tài khoản còn lệnh rút giả lập đang chờ. Hủy lệnh đó trong trang Nạp, rút và VIP rồi xóa.|इस खाते में सिमुलेटेड निकासी लंबित है। जमा, निकासी और VIP पेज पर उसे रद्द करें, फिर हटाएँ।
 Bấm Quên mật khẩu ở sảnh.|लॉबी में "पासवर्ड भूल गए" दबाएँ।
 Dùng mã khôi phục được cấp lúc tạo tài khoản, hoặc gửi yêu cầu để người quản lý duyệt.|खाता बनाते समय मिला रिकवरी कोड इस्तेमाल करें, या प्रबंधक की मंज़ूरी के लिए अनुरोध भेजें।
 Quên mật khẩu?|पासवर्ड भूल गए?

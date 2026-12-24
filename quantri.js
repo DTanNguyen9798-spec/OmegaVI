@@ -601,7 +601,7 @@ function gan({ store, laDev, Err, GAMES, blank, day, cfg, setCfg, lim, reason, g
   function kiemMuc(m) { if (m !== null && !(typeof m === 'number' && m >= MUC.min && m <= MUC.max && Number.isInteger(m / MUC.buoc))) bad(`Mức trả từ ${MUC.min}% đến ${MUC.max}%, bước ${String(MUC.buoc).replace('.', ',')}.`); }
 
   return {
-    phat, routes, nhanQua, daChinh, mucHop, noiDev, luu, moSo, nguon, nhipMay, qcDon, tenHien,
+    phat, routes, nhanQua, daChinh, mucHop, noiDev, luu, moSo, nguon, nhipMay, qcDon, tenHien, tenTro: ten,
     cong: () => ({ dev: laDev, tile: cfg().tile || {}, sanh: cfg().sanh || {}, phao: cfg().phao || {}, qc: qcMo().map(({ id, ten, hinh, link, vitri }) => ({ id, ten, hinh, link, vitri })) }),
     dong: async () => { if (dong) return; dong = true; clearInterval(hen); clearInterval(henQc); try { tx(qcDon); } catch (e) { console.error(e); } await luong.dong(); },
   };

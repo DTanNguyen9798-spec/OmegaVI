@@ -1768,4 +1768,129 @@ Số dư đã tới mức dừng, tự bắn đã tắt|Le solde a atteint votre
 : chọn số viên (mặc định #) và mức số dư để dừng, mỗi viên vẫn trừ chip như thường.| : choisissez le nombre de coups (# par défaut) et le solde d'arrêt ; chaque coup coûte toujours des jetons.
 Xem ngay|Voir maintenant
 Tạo xong sẽ hiện mã khôi phục một lần: chép lại để dùng khi quên mật khẩu.|Un code de récupération s’affichera une seule fois : notez-le en cas d’oubli du mot de passe.
+Nạp, rút, VIP (giả lập)|Dépôt, retrait, VIP (simulé)
+Nạp, rút và VIP|Dépôt, retrait et VIP
+GIẢ LẬP, KHÔNG CÓ TIỀN THẬT.|SIMULATION, AUCUN ARGENT RÉEL.
+Đừng chuyển tiền thật, đừng nhập số tài khoản hay mã thẻ thật.|N'envoyez pas d'argent réel et ne saisissez aucun numéro de compte ou code de carte réel.
+Rút cũng là giả lập: không có tiền nào được chuyển.|Les retraits sont aussi simulés : aucun argent n'est envoyé.
+Tiếp tục|Continuer
+Nạp|Déposer
+Rút|Retirer
+Hạng VIP|Niveau VIP
+Ngân hàng giả lập|Banque simulée
+Thẻ cào giả lập|Carte à gratter simulée
+Chưa có hạng|Pas encore de niveau
+Kim cương|Diamant
+Ngân hàng|Banque
+Số tài khoản giả|Faux numéro de compte
+Nội dung chuyển khoản|Libellé du virement
+Chép|Copier
+Đã chép.|Copié.
+Đã bôi đen, hãy tự chép.|Texte sélectionné, copiez-le vous-même.
+Ghi đúng nội dung, không thêm chữ nào khác.|Saisissez exactement ce libellé, sans rien ajouter.
+Bỏ dấu thì tên của bạn trùng với tên khác. Hãy chép đúng cả dấu. Nội dung không dấu sẽ được xem tay.|Sans accents, votre nom est identique à un autre. Copiez-le exactement, accents compris. Les libellés sans accents sont vérifiés à la main.
+Chưa có tài khoản nhận nào đang bật.|Aucun compte destinataire n'est actif.
+# USD|# USD
+Mỗi lần từ # đến # USD giả lập|Chaque fois de # à # USD simulés
+Mở app ngân hàng giả lập|Ouvrir la banque simulée
+Mã thẻ cào giả lập|Code de carte à gratter simulée
+Mã do quản trị bản DEV tạo, dùng một lần.|Les codes sont créés par l'administrateur DEV et ne servent qu'une fois.
+Đừng nhập mã thẻ thật.|Ne saisissez pas de vrai code de carte.
+Nạp thẻ giả lập|Utiliser la carte simulée
+Tính chung với cửa hàng chip.|Compté avec la boutique de jetons.
+Đặt hạn mức hoặc tự khóa mua|Fixer des limites ou bloquer les achats
+Cần giúp về giao dịch|Aide pour une transaction
+Giao dịch nạp|Dépôts
+Chưa có giao dịch nào.|Aucune transaction pour l'instant.
+Tài khoản nhận giả|Faux compte destinataire
+Số chip muốn rút|Jetons à retirer
+Rút ít nhất # chip.|Retirez au moins # jetons.
+Hôm nay đã rút # / # chip|Retiré aujourd'hui : # / # jetons
+Chip được giữ lại ngay khi gửi lệnh.|Les jetons sont bloqués dès l'envoi de la demande.
+Bạn hủy được khi lệnh chưa duyệt.|Annulation possible tant qu'elle n'est pas approuvée.
+Gửi lệnh rút giả lập|Envoyer le retrait simulé
+Lệnh rút|Retraits
+Chưa có lệnh rút nào.|Aucun retrait pour l'instant.
+Hủy lệnh|Annuler la demande
+Rút giả lập, không có tiền nào được chuyển.|Retrait simulé, aucun argent n'est envoyé.
+Giữ lại # chip.|# jetons seront bloqués.
+Đã gửi lệnh rút, chip đang được giữ.|Retrait envoyé, les jetons sont bloqués.
+Đã hủy, chip đã về ví.|Annulé, les jetons sont revenus au portefeuille.
+Tổng nạp giả lập|Total des dépôts simulés
+Bạn đã có nhân viên phụ trách riêng.|Vous avez un conseiller personnel.
+Vào bàn riêng Rồng Hổ|Entrer à la table privée Dragon Tigre
+Từ # USD giả lập|À partir de # USD simulés
+Huy hiệu|Badge
+Hỗ trợ ưu tiên|Assistance prioritaire
+Bàn riêng|Table privée
+Nhân viên phụ trách|Conseiller personnel
+Hạng không đổi tỉ lệ trả, không tặng chip và không nới hạn mức.|Les niveaux ne changent pas les gains, n'offrent pas de jetons et n'augmentent pas les limites.
+Mọi hạng đều tự đặt được hạn mức nạp và tự khóa.|Tous les niveaux peuvent fixer des limites de dépôt et s'auto-bloquer.
+Thẻ này bạn đã nạp rồi.|Vous avez déjà utilisé cette carte.
+Đã cộng chip vào ví (giả lập).|Jetons ajoutés à votre portefeuille (simulé).
+Đã nhận thẻ, đang chờ cộng chip.|Carte reçue, jetons en attente.
+Chờ cộng chip|En attente des jetons
+Cần xem tay|Vérification manuelle requise
+Đã cộng chip|Jetons ajoutés
+Từ chối|Refusé
+Chờ duyệt, đang giữ chip|En attente d'approbation, jetons bloqués
+Đã duyệt (giả lập)|Approuvé (simulé)
+Từ chối, đã trả chip|Refusé, jetons rendus
+Đã hủy, đã trả chip|Annulé, jetons rendus
+Thiếu nội dung chuyển khoản.|Le libellé du virement manque.
+Không có tài khoản nào khớp nội dung.|Aucun compte ne correspond au libellé.
+Nội dung khớp nhiều tài khoản.|Le libellé correspond à plusieurs comptes.
+Tài khoản nhận đang tắt.|Le compte destinataire est désactivé.
+Số tiền ngoài mức cho phép một lần.|Le montant est hors de la plage autorisée par dépôt.
+Tài khoản người chơi đang bị khóa.|Le compte du joueur est bloqué.
+Người chơi chưa xác nhận từ # tuổi.|Le joueur n'a pas confirmé avoir # ans ou plus.
+Người chơi đang tự khóa mua.|Le joueur a bloqué ses propres achats.
+Bạn đã tự khóa đặt cược tới #:#:# #/#/#.|Vous avez bloqué vos mises jusqu'à #:#:# le #/#/#.
+Vượt giới hạn mỗi ván bạn đã đặt: # chip.|Dépasse votre limite par tour : # jetons.
+Vượt giới hạn cược trong ngày bạn đã đặt: # chip, hôm nay đã cược #.|Dépasse votre limite de mise du jour : # jetons ; misé aujourd'hui : #.
+Bạn đã chơi đủ # phút bạn đặt cho hôm nay.|Vous avez joué les # minutes fixées pour aujourd'hui.
+Số chip mua trong ngày đã lớn, đơn chờ nhân viên giao.|Les jetons achetés aujourd'hui sont nombreux ; le personnel doit livrer cette commande.
+Số chip nạp trong ngày đã lớn, cần người xem tay.|Les jetons rechargés aujourd'hui sont nombreux ; vérification manuelle requise.
+Người chơi đang tự khóa đặt cược.|Le joueur a bloqué ses propres mises.
+Bạn đang tự khóa đặt cược nên không mua được.|Vous avez bloqué vos mises, l'achat est donc impossible.
+Bạn đang tự khóa đặt cược nên không nạp được. Rút vẫn được.|Vous avez bloqué vos mises, la recharge est donc impossible. Le retrait reste possible.
+Vượt hạn mức trong ngày của người chơi.|Dépasse la limite journalière du joueur.
+Vượt hạn mức trong tháng của người chơi.|Dépasse la limite mensuelle du joueur.
+Trang này chỉ tạo giao dịch thử trong bản DEV, không nối với ngân hàng nào.|Cette page crée seulement des transactions d'essai dans la version DEV et n'est reliée à aucune banque.
+Tài khoản nhận|Compte destinataire
+Số tiền (USD giả lập)|Montant (USD simulés)
+Chuyển|Envoyer
+Sao kê giả lập|Relevé simulé
+Đã chuyển|Envoyé
+Nhận từ lệnh rút|Reçu d'un retrait
+Đã chuyển (giả lập).|Envoyé (simulé).
+Trang giả lập không nhận thông tin thanh toán hay dữ liệu lạ.|Les pages simulées n'acceptent ni données de paiement ni données inconnues.
+Số tiền từ # đến # USD giả lập.|Le montant doit être de # à # USD simulés.
+Nội dung tối đa # ký tự.|Le libellé compte au maximum # caractères.
+Khóa này đã dùng cho lệnh khác, không áp dụng.|Cette clé a déjà servi pour une autre demande ; rien n'a été appliqué.
+Chỉ nhận mã thẻ cào giả lập có tiền tố GIA-.|Seuls les codes de carte simulés commençant par GIA- sont acceptés.
+Mã thẻ giả lập không đúng hoặc đã dùng.|Le code de carte simulée est faux ou déjà utilisé.
+Chọn tài khoản nhận giả.|Choisissez un faux compte destinataire.
+Hãy xác nhận bạn từ # tuổi trước.|Confirmez d'abord avoir # ans ou plus.
+Không có lệnh rút này.|Ce retrait n'existe pas.
+Không có giao dịch này.|Cette transaction n'existe pas.
+Không có tài khoản nhận này.|Ce compte destinataire n'existe pas.
+Lệnh rút này đã xử lý rồi.|Ce retrait a déjà été traité.
+Mỗi ngày rút tối đa # chip.|Retrait maximum : # jetons par jour.
+Bàn riêng Rồng Hổ|Table privée Dragon Tigre
+Cùng luật, cùng tỉ lệ trả và cùng cách rút kết quả với bàn Rồng Hổ chung.|Mêmes règles, mêmes gains et même tirage que la table publique Dragon Tigre.
+Bàn riêng mở từ hạng Vàng.|La table privée ouvre à partir du niveau Or.
+Bàn Rồng Hổ chung có cùng luật và tỉ lệ trả.|La table publique Dragon Tigre a les mêmes règles et gains.
+Mở kết quả|Révélation du résultat
+Xóa cược|Effacer les mises
+Số chip mang vào bàn|Jetons à apporter à la table
+Mang chip vào|Apporter les jetons
+Đã mang chip vào bàn.|Jetons à la table.
+Đã mang chip về ví.|Les jetons sont revenus au portefeuille.
+‹ Nạp, rút và VIP|‹ Dépôt, retrait et VIP
+Khi rút, # chip đổi # USD giả lập.|Au retrait, # jetons valent # USD simulés.
+(đã ẩn)|(masqué)
+Số tiền quá nhỏ, chưa đổi được chip nào.|Montant trop faible pour obtenir un seul jeton.
+Nội dung có dãy số dài giống số tài khoản hay số điện thoại. Hãy xóa dãy số đó, chỉ ghi tên tài khoản.|Le libellé contient un long numéro qui ressemble à un compte ou un téléphone. Supprimez-le et n'écrivez que le nom du compte.
+Tài khoản còn lệnh rút giả lập đang chờ. Hủy lệnh đó trong trang Nạp, rút và VIP rồi xóa.|Ce compte a encore un retrait simulé en attente. Annulez-le sur la page Dépôt, retrait et VIP, puis supprimez.
 `);

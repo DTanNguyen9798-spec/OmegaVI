@@ -1763,6 +1763,131 @@ Dừng khi số dư còn|หยุดเมื่อยอดเหลือ
 Bắn|ยิง
 Số dư đã tới mức dừng, tự bắn đã tắt|ยอดถึงจุดหยุดแล้ว ปิดยิงอัตโนมัติ
 : chọn số viên (mặc định #) và mức số dư để dừng, mỗi viên vẫn trừ chip như thường.|: เลือกจำนวนนัด (ค่าเริ่มต้น #) และยอดที่ให้หยุด ทุกนัดยังเสียชิปตามปกติ
+Nạp, rút, VIP (giả lập)|ฝาก ถอน VIP (จำลอง)
+Nạp, rút và VIP|ฝาก ถอน และ VIP
+GIẢ LẬP, KHÔNG CÓ TIỀN THẬT.|จำลองเท่านั้น ไม่มีเงินจริง
+Đừng chuyển tiền thật, đừng nhập số tài khoản hay mã thẻ thật.|อย่าโอนเงินจริง อย่ากรอกเลขบัญชีหรือรหัสบัตรจริง
+Rút cũng là giả lập: không có tiền nào được chuyển.|การถอนก็จำลอง ไม่มีการโอนเงินใดๆ
+Tiếp tục|ดำเนินการต่อ
+Nạp|ฝาก
+Rút|ถอน
+Hạng VIP|ระดับ VIP
+Ngân hàng giả lập|ธนาคารจำลอง
+Thẻ cào giả lập|บัตรขูดจำลอง
+Chưa có hạng|ยังไม่มีระดับ
+Kim cương|เพชร
+Ngân hàng|ธนาคาร
+Số tài khoản giả|เลขบัญชีปลอม
+Nội dung chuyển khoản|ข้อความโอน
+Chép|คัดลอก
+Đã chép.|คัดลอกแล้ว
+Đã bôi đen, hãy tự chép.|เลือกข้อความแล้ว โปรดคัดลอกเอง
+Ghi đúng nội dung, không thêm chữ nào khác.|ใส่ข้อความนี้ให้ตรง ห้ามเพิ่มอย่างอื่น
+Bỏ dấu thì tên của bạn trùng với tên khác. Hãy chép đúng cả dấu. Nội dung không dấu sẽ được xem tay.|ถ้าตัดเครื่องหมายเสียงออก ชื่อคุณจะซ้ำกับชื่ออื่น โปรดคัดลอกให้ตรงรวมเครื่องหมาย ข้อความที่ไม่มีเครื่องหมายจะตรวจด้วยคน
+Chưa có tài khoản nhận nào đang bật.|ไม่มีบัญชีรับที่เปิดใช้
+# USD|# USD
+Mỗi lần từ # đến # USD giả lập|ครั้งละ # ถึง # USD จำลอง
+Mở app ngân hàng giả lập|เปิดแอปธนาคารจำลอง
+Mã thẻ cào giả lập|รหัสบัตรขูดจำลอง
+Mã do quản trị bản DEV tạo, dùng một lần.|ผู้ดูแล DEV สร้างรหัส ใช้ได้ครั้งเดียว
+Đừng nhập mã thẻ thật.|อย่ากรอกรหัสบัตรจริง
+Nạp thẻ giả lập|เติมบัตรจำลอง
+Tính chung với cửa hàng chip.|นับรวมกับร้านชิป
+Đặt hạn mức hoặc tự khóa mua|ตั้งวงเงินหรือล็อกการซื้อ
+Cần giúp về giao dịch|ขอความช่วยเหลือเรื่องรายการ
+Giao dịch nạp|รายการฝาก
+Chưa có giao dịch nào.|ยังไม่มีรายการ
+Tài khoản nhận giả|บัญชีรับปลอม
+Số chip muốn rút|จำนวนชิปที่จะถอน
+Rút ít nhất # chip.|ถอนอย่างน้อย # ชิป
+Hôm nay đã rút # / # chip|วันนี้ถอนแล้ว # / # ชิป
+Chip được giữ lại ngay khi gửi lệnh.|ชิปจะถูกกันไว้ทันทีที่ส่งคำขอ
+Bạn hủy được khi lệnh chưa duyệt.|ยกเลิกได้ก่อนอนุมัติ
+Gửi lệnh rút giả lập|ส่งคำขอถอนจำลอง
+Lệnh rút|คำขอถอน
+Chưa có lệnh rút nào.|ยังไม่มีคำขอถอน
+Hủy lệnh|ยกเลิกคำขอ
+Rút giả lập, không có tiền nào được chuyển.|การถอนจำลอง ไม่มีการโอนเงิน
+Giữ lại # chip.|จะกันไว้ # ชิป
+Đã gửi lệnh rút, chip đang được giữ.|ส่งคำขอถอนแล้ว ชิปถูกกันไว้
+Đã hủy, chip đã về ví.|ยกเลิกแล้ว ชิปกลับเข้ากระเป๋า
+Tổng nạp giả lập|ยอดฝากจำลองรวม
+Bạn đã có nhân viên phụ trách riêng.|คุณมีผู้ดูแลบัญชีส่วนตัว
+Vào bàn riêng Rồng Hổ|เข้าโต๊ะมังกรเสือส่วนตัว
+Từ # USD giả lập|ตั้งแต่ # USD จำลอง
+Huy hiệu|เหรียญตรา
+Hỗ trợ ưu tiên|ช่วยเหลือแบบเร่งด่วน
+Bàn riêng|โต๊ะส่วนตัว
+Nhân viên phụ trách|ผู้ดูแลบัญชี
+Hạng không đổi tỉ lệ trả, không tặng chip và không nới hạn mức.|ระดับไม่เปลี่ยนอัตราจ่าย ไม่แจกชิป และไม่เพิ่มวงเงิน
+Mọi hạng đều tự đặt được hạn mức nạp và tự khóa.|ทุกระดับตั้งวงเงินฝากและล็อกตัวเองได้
+Thẻ này bạn đã nạp rồi.|คุณเติมบัตรนี้ไปแล้ว
+Đã cộng chip vào ví (giả lập).|เพิ่มชิปเข้ากระเป๋าแล้ว (จำลอง)
+Đã nhận thẻ, đang chờ cộng chip.|รับบัตรแล้ว รอเพิ่มชิป
+Chờ cộng chip|รอเพิ่มชิป
+Cần xem tay|ต้องตรวจด้วยคน
+Đã cộng chip|เพิ่มชิปแล้ว
+Từ chối|ปฏิเสธ
+Chờ duyệt, đang giữ chip|รออนุมัติ กันชิปไว้
+Đã duyệt (giả lập)|อนุมัติแล้ว (จำลอง)
+Từ chối, đã trả chip|ปฏิเสธ คืนชิปแล้ว
+Đã hủy, đã trả chip|ยกเลิก คืนชิปแล้ว
+Thiếu nội dung chuyển khoản.|ไม่มีข้อความโอน
+Không có tài khoản nào khớp nội dung.|ไม่มีบัญชีที่ตรงกับข้อความ
+Nội dung khớp nhiều tài khoản.|ข้อความตรงกับหลายบัญชี
+Tài khoản nhận đang tắt.|บัญชีรับปิดอยู่
+Số tiền ngoài mức cho phép một lần.|จำนวนเงินเกินช่วงที่อนุญาตต่อครั้ง
+Tài khoản người chơi đang bị khóa.|บัญชีผู้เล่นถูกล็อก
+Người chơi chưa xác nhận từ # tuổi.|ผู้เล่นยังไม่ยืนยันว่าอายุ # ปีขึ้นไป
+Người chơi đang tự khóa mua.|ผู้เล่นล็อกการซื้อของตนเอง
+Bạn đã tự khóa đặt cược tới #:#:# #/#/#.|คุณล็อกการเดิมพันไว้ถึง #:#:# #/#/#
+Vượt giới hạn mỗi ván bạn đã đặt: # chip.|เกินวงเงินต่อรอบที่คุณตั้ง: # ชิป
+Vượt giới hạn cược trong ngày bạn đã đặt: # chip, hôm nay đã cược #.|เกินวงเงินเดิมพันรายวันที่คุณตั้ง: # ชิป วันนี้เดิมพันแล้ว #
+Bạn đã chơi đủ # phút bạn đặt cho hôm nay.|คุณเล่นครบ # นาทีที่ตั้งไว้สำหรับวันนี้แล้ว
+Số chip mua trong ngày đã lớn, đơn chờ nhân viên giao.|วันนี้ซื้อชิปมากแล้ว คำสั่งซื้อนี้รอพนักงานส่งมอบ
+Số chip nạp trong ngày đã lớn, cần người xem tay.|วันนี้ฝากชิปมากแล้ว ต้องตรวจด้วยคน
+Người chơi đang tự khóa đặt cược.|ผู้เล่นล็อกการเดิมพันของตนเอง
+Bạn đang tự khóa đặt cược nên không mua được.|คุณล็อกการเดิมพันอยู่ จึงซื้อไม่ได้
+Bạn đang tự khóa đặt cược nên không nạp được. Rút vẫn được.|คุณล็อกการเดิมพันอยู่ จึงฝากไม่ได้ แต่ยังถอนได้
+Vượt hạn mức trong ngày của người chơi.|เกินวงเงินรายวันของผู้เล่น
+Vượt hạn mức trong tháng của người chơi.|เกินวงเงินรายเดือนของผู้เล่น
+Trang này chỉ tạo giao dịch thử trong bản DEV, không nối với ngân hàng nào.|หน้านี้สร้างรายการทดสอบในรุ่น DEV เท่านั้น ไม่เชื่อมกับธนาคารใด
+Tài khoản nhận|บัญชีรับ
+Số tiền (USD giả lập)|จำนวนเงิน (USD จำลอง)
+Chuyển|โอน
+Sao kê giả lập|รายการเดินบัญชีจำลอง
+Đã chuyển|โอนแล้ว
+Nhận từ lệnh rút|รับจากคำขอถอน
+Đã chuyển (giả lập).|โอนแล้ว (จำลอง)
+Trang giả lập không nhận thông tin thanh toán hay dữ liệu lạ.|หน้าจำลองไม่รับข้อมูลชำระเงินหรือข้อมูลแปลกปลอม
+Số tiền từ # đến # USD giả lập.|จำนวนเงินต้องอยู่ที่ # ถึง # USD จำลอง
+Nội dung tối đa # ký tự.|ข้อความยาวได้ไม่เกิน # ตัวอักษร
+Khóa này đã dùng cho lệnh khác, không áp dụng.|คีย์นี้ใช้กับคำขออื่นแล้ว ไม่มีการดำเนินการ
+Chỉ nhận mã thẻ cào giả lập có tiền tố GIA-.|รับเฉพาะรหัสบัตรจำลองที่ขึ้นต้นด้วย GIA-
+Mã thẻ giả lập không đúng hoặc đã dùng.|รหัสบัตรจำลองไม่ถูกต้องหรือใช้แล้ว
+Chọn tài khoản nhận giả.|เลือกบัญชีรับปลอม
+Hãy xác nhận bạn từ # tuổi trước.|โปรดยืนยันก่อนว่าคุณอายุ # ปีขึ้นไป
+Không có lệnh rút này.|ไม่มีคำขอถอนนี้
+Không có giao dịch này.|ไม่มีรายการนี้
+Không có tài khoản nhận này.|ไม่มีบัญชีรับนี้
+Lệnh rút này đã xử lý rồi.|คำขอถอนนี้ดำเนินการไปแล้ว
+Mỗi ngày rút tối đa # chip.|ถอนได้สูงสุดวันละ # ชิป
+Bàn riêng Rồng Hổ|โต๊ะมังกรเสือส่วนตัว
+Cùng luật, cùng tỉ lệ trả và cùng cách rút kết quả với bàn Rồng Hổ chung.|กติกา อัตราจ่าย และวิธีออกผลเหมือนโต๊ะมังกรเสือทั่วไป
+Bàn riêng mở từ hạng Vàng.|โต๊ะส่วนตัวเปิดตั้งแต่ระดับทอง
+Bàn Rồng Hổ chung có cùng luật và tỉ lệ trả.|โต๊ะมังกรเสือทั่วไปมีกติกาและอัตราจ่ายเดียวกัน
+Mở kết quả|กำลังเปิดผล
+Xóa cược|ล้างเดิมพัน
+Số chip mang vào bàn|จำนวนชิปที่นำเข้าโต๊ะ
+Mang chip vào|นำชิปเข้า
+Đã mang chip vào bàn.|นำชิปเข้าโต๊ะแล้ว
+Đã mang chip về ví.|ชิปกลับเข้ากระเป๋าแล้ว
+‹ Nạp, rút và VIP|‹ ฝาก ถอน และ VIP
+Khi rút, # chip đổi # USD giả lập.|เมื่อถอน # ชิป เท่ากับ # USD จำลอง
+(đã ẩn)|(ซ่อนแล้ว)
+Số tiền quá nhỏ, chưa đổi được chip nào.|จำนวนเงินน้อยเกินไป ยังแลกชิปไม่ได้เลย
+Nội dung có dãy số dài giống số tài khoản hay số điện thoại. Hãy xóa dãy số đó, chỉ ghi tên tài khoản.|ข้อความมีตัวเลขยาวคล้ายเลขบัญชีหรือเบอร์โทร โปรดลบออกและใส่เฉพาะชื่อบัญชี
+Tài khoản còn lệnh rút giả lập đang chờ. Hủy lệnh đó trong trang Nạp, rút và VIP rồi xóa.|บัญชีนี้ยังมีคำขอถอนจำลองค้างอยู่ ยกเลิกในหน้าฝาก ถอน และ VIP แล้วจึงลบ
 Dùng mã khôi phục được cấp lúc tạo tài khoản, hoặc gửi yêu cầu để người quản lý duyệt.|ใช้รหัสกู้คืนที่ได้รับตอนสร้างบัญชี หรือส่งคำขอให้ผู้ดูแลอนุมัติ
 Quên mật khẩu?|ลืมรหัสผ่าน?
 Có yêu cầu đặt lại mật khẩu tài khoản của bạn.|มีคำขอรีเซ็ตรหัสผ่านบัญชีของคุณ

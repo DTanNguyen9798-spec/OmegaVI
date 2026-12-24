@@ -1768,4 +1768,129 @@ Số dư đã tới mức dừng, tự bắn đã tắt|餘額已到停止線,�
 : chọn số viên (mặc định #) và mức số dư để dừng, mỗi viên vẫn trừ chip như thường.|:選擇發數(預設 #)和停止餘額;每發仍照常扣籌碼。
 Xem ngay|立即查看
 Tạo xong sẽ hiện mã khôi phục một lần: chép lại để dùng khi quên mật khẩu.|註冊完成後復原碼只顯示一次:請抄下來,忘記密碼時使用。
+Nạp, rút, VIP (giả lập)|儲值、提領、VIP（模擬）
+Nạp, rút và VIP|儲值、提領與VIP
+GIẢ LẬP, KHÔNG CÓ TIỀN THẬT.|模擬環境，不涉及真錢。
+Đừng chuyển tiền thật, đừng nhập số tài khoản hay mã thẻ thật.|請勿匯出真錢，請勿輸入真實帳號或卡密。
+Rút cũng là giả lập: không có tiền nào được chuyển.|提領同樣是模擬的：不會匯出任何款項。
+Tiếp tục|繼續
+Nạp|儲值
+Rút|提領
+Hạng VIP|VIP等級
+Ngân hàng giả lập|模擬銀行
+Thẻ cào giả lập|模擬儲值卡
+Chưa có hạng|尚無等級
+Kim cương|鑽石
+Ngân hàng|銀行
+Số tài khoản giả|假帳號
+Nội dung chuyển khoản|轉帳附言
+Chép|複製
+Đã chép.|已複製。
+Đã bôi đen, hãy tự chép.|已選取，請自行複製。
+Ghi đúng nội dung, không thêm chữ nào khác.|請準確填寫附言，不要加入其他文字。
+Bỏ dấu thì tên của bạn trùng với tên khác. Hãy chép đúng cả dấu. Nội dung không dấu sẽ được xem tay.|去掉聲調後，您的名稱與他人重複。請連同聲調準確複製。不含聲調的附言將由人工核對。
+Chưa có tài khoản nhận nào đang bật.|目前沒有啟用的收款帳戶。
+# USD|# USD
+Mỗi lần từ # đến # USD giả lập|每次模擬儲值 # 至 # USD
+Mở app ngân hàng giả lập|開啟模擬銀行應用程式
+Mã thẻ cào giả lập|模擬儲值卡密
+Mã do quản trị bản DEV tạo, dùng một lần.|卡密由DEV版管理員產生，僅能使用一次。
+Đừng nhập mã thẻ thật.|請勿輸入真實卡密。
+Nạp thẻ giả lập|兌換模擬卡
+Tính chung với cửa hàng chip.|與籌碼商店合併計算。
+Đặt hạn mức hoặc tự khóa mua|設定上限或鎖定購買
+Cần giúp về giao dịch|交易協助
+Giao dịch nạp|儲值紀錄
+Chưa có giao dịch nào.|尚無交易。
+Tài khoản nhận giả|假收款帳戶
+Số chip muốn rút|提領籌碼數
+Rút ít nhất # chip.|最少提領 # 籌碼。
+Hôm nay đã rút # / # chip|今日已提領 # / # 籌碼
+Chip được giữ lại ngay khi gửi lệnh.|送出申請後籌碼立即凍結。
+Bạn hủy được khi lệnh chưa duyệt.|審核通過前可以取消。
+Gửi lệnh rút giả lập|送出模擬提領
+Lệnh rút|提領申請
+Chưa có lệnh rút nào.|尚無提領申請。
+Hủy lệnh|取消申請
+Rút giả lập, không có tiền nào được chuyển.|模擬提領，不會匯出任何款項。
+Giữ lại # chip.|將凍結 # 籌碼。
+Đã gửi lệnh rút, chip đang được giữ.|提領申請已送出，籌碼凍結中。
+Đã hủy, chip đã về ví.|已取消，籌碼已退回錢包。
+Tổng nạp giả lập|模擬儲值總額
+Bạn đã có nhân viên phụ trách riêng.|您已有專屬客戶經理。
+Vào bàn riêng Rồng Hổ|進入龍虎私人牌桌
+Từ # USD giả lập|模擬 # USD 起
+Huy hiệu|徽章
+Hỗ trợ ưu tiên|優先客服
+Bàn riêng|私人牌桌
+Nhân viên phụ trách|客戶經理
+Hạng không đổi tỉ lệ trả, không tặng chip và không nới hạn mức.|等級不改變賠付比例、不贈送籌碼、不放寬上限。
+Mọi hạng đều tự đặt được hạn mức nạp và tự khóa.|所有等級皆可自行設定儲值上限與自我鎖定。
+Thẻ này bạn đã nạp rồi.|此卡您已兌換過。
+Đã cộng chip vào ví (giả lập).|籌碼已加入錢包（模擬）。
+Đã nhận thẻ, đang chờ cộng chip.|已收到卡密，等待發放籌碼。
+Chờ cộng chip|等待發放籌碼
+Cần xem tay|需人工核對
+Đã cộng chip|籌碼已入帳
+Từ chối|已拒絕
+Chờ duyệt, đang giữ chip|待審核，籌碼凍結中
+Đã duyệt (giả lập)|已通過（模擬）
+Từ chối, đã trả chip|已拒絕，籌碼已退回
+Đã hủy, đã trả chip|已取消，籌碼已退回
+Thiếu nội dung chuyển khoản.|缺少轉帳附言。
+Không có tài khoản nào khớp nội dung.|沒有帳戶與附言相符。
+Nội dung khớp nhiều tài khoản.|附言符合多個帳戶。
+Tài khoản nhận đang tắt.|收款帳戶已停用。
+Số tiền ngoài mức cho phép một lần.|金額超出單筆允許範圍。
+Tài khoản người chơi đang bị khóa.|玩家帳戶已被鎖定。
+Người chơi chưa xác nhận từ # tuổi.|玩家尚未確認已滿 # 歲。
+Người chơi đang tự khóa mua.|玩家已自行鎖定購買。
+Bạn đã tự khóa đặt cược tới #:#:# #/#/#.|您已自行鎖定下注至 #:#:# #/#/#。
+Vượt giới hạn mỗi ván bạn đã đặt: # chip.|超過您設定的單局上限：# 籌碼。
+Vượt giới hạn cược trong ngày bạn đã đặt: # chip, hôm nay đã cược #.|超過您設定的每日下注上限：# 籌碼，今日已下注 #。
+Bạn đã chơi đủ # phút bạn đặt cho hôm nay.|您今天已玩滿自己設定的 # 分鐘。
+Số chip mua trong ngày đã lớn, đơn chờ nhân viên giao.|當日購買籌碼數量龐大，訂單須由工作人員發放。
+Số chip nạp trong ngày đã lớn, cần người xem tay.|當日儲值籌碼數量龐大，需人工核對。
+Người chơi đang tự khóa đặt cược.|玩家已自行鎖定下注。
+Bạn đang tự khóa đặt cược nên không mua được.|您已自行鎖定下注，無法購買。
+Bạn đang tự khóa đặt cược nên không nạp được. Rút vẫn được.|您已自行鎖定下注，無法儲值。仍可提領。
+Vượt hạn mức trong ngày của người chơi.|超過該玩家的每日上限。
+Vượt hạn mức trong tháng của người chơi.|超過該玩家的每月上限。
+Trang này chỉ tạo giao dịch thử trong bản DEV, không nối với ngân hàng nào.|此頁面僅在DEV版中建立測試交易，未連接任何銀行。
+Tài khoản nhận|收款帳戶
+Số tiền (USD giả lập)|金額（模擬USD）
+Chuyển|轉帳
+Sao kê giả lập|模擬對帳單
+Đã chuyển|已轉帳
+Nhận từ lệnh rút|來自提領的收款
+Đã chuyển (giả lập).|已轉帳（模擬）。
+Trang giả lập không nhận thông tin thanh toán hay dữ liệu lạ.|模擬頁面不接收付款資料或異常資料。
+Số tiền từ # đến # USD giả lập.|金額須為 # 至 # 模擬USD。
+Nội dung tối đa # ký tự.|附言最多 # 個字元。
+Khóa này đã dùng cho lệnh khác, không áp dụng.|此金鑰已用於其他請求，未執行任何操作。
+Chỉ nhận mã thẻ cào giả lập có tiền tố GIA-.|僅接受以 GIA- 開頭的模擬儲值卡密。
+Mã thẻ giả lập không đúng hoặc đã dùng.|模擬卡密錯誤或已使用。
+Chọn tài khoản nhận giả.|請選擇假收款帳戶。
+Hãy xác nhận bạn từ # tuổi trước.|請先確認您已滿 # 歲。
+Không có lệnh rút này.|沒有此提領申請。
+Không có giao dịch này.|沒有此交易。
+Không có tài khoản nhận này.|沒有此收款帳戶。
+Lệnh rút này đã xử lý rồi.|此提領申請已處理。
+Mỗi ngày rút tối đa # chip.|每天最多提領 # 籌碼。
+Bàn riêng Rồng Hổ|龍虎私人牌桌
+Cùng luật, cùng tỉ lệ trả và cùng cách rút kết quả với bàn Rồng Hổ chung.|規則、賠付比例與開獎方式與公共龍虎牌桌相同。
+Bàn riêng mở từ hạng Vàng.|私人牌桌自黃金等級開放。
+Bàn Rồng Hổ chung có cùng luật và tỉ lệ trả.|公共龍虎牌桌的規則與賠付比例相同。
+Mở kết quả|開獎中
+Xóa cược|清除下注
+Số chip mang vào bàn|帶入牌桌的籌碼數
+Mang chip vào|帶入籌碼
+Đã mang chip vào bàn.|籌碼已帶入牌桌。
+Đã mang chip về ví.|籌碼已帶回錢包。
+‹ Nạp, rút và VIP|‹ 儲值、提領與VIP
+Khi rút, # chip đổi # USD giả lập.|提領時，# 籌碼兌換 # 模擬USD。
+(đã ẩn)|（已隱藏）
+Số tiền quá nhỏ, chưa đổi được chip nào.|金額過小，無法兌換任何籌碼。
+Nội dung có dãy số dài giống số tài khoản hay số điện thoại. Hãy xóa dãy số đó, chỉ ghi tên tài khoản.|附言中含有類似帳號或電話號碼的長串數字。請刪除，只填寫帳戶名稱。
+Tài khoản còn lệnh rút giả lập đang chờ. Hủy lệnh đó trong trang Nạp, rút và VIP rồi xóa.|此帳戶仍有待處理的模擬提領。請先在「儲值、提領與VIP」頁面取消，再刪除帳戶。
 `);

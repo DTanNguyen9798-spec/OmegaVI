@@ -1768,4 +1768,129 @@ Số dư đã tới mức dừng, tự bắn đã tắt|잔액이 정지 기준�
 : chọn số viên (mặc định #) và mức số dư để dừng, mỗi viên vẫn trừ chip như thường.|: 발사 수(기본 #)와 멈출 잔액을 고르세요. 발마다 평소처럼 칩이 듭니다.
 Xem ngay|지금 보기
 Tạo xong sẽ hiện mã khôi phục một lần: chép lại để dùng khi quên mật khẩu.|가입 후 복구 코드가 한 번만 표시됩니다. 비밀번호를 잊었을 때 쓰도록 적어 두세요.
+Nạp, rút, VIP (giả lập)|입금, 출금, VIP(모의)
+Nạp, rút và VIP|입금, 출금 및 VIP
+GIẢ LẬP, KHÔNG CÓ TIỀN THẬT.|모의 환경이며 실제 돈은 없습니다.
+Đừng chuyển tiền thật, đừng nhập số tài khoản hay mã thẻ thật.|실제 돈을 보내거나 실제 계좌번호, 카드 코드를 입력하지 마세요.
+Rút cũng là giả lập: không có tiền nào được chuyển.|출금도 모의이며 어떤 돈도 송금되지 않습니다.
+Tiếp tục|계속
+Nạp|입금
+Rút|출금
+Hạng VIP|VIP 등급
+Ngân hàng giả lập|모의 은행
+Thẻ cào giả lập|모의 스크래치 카드
+Chưa có hạng|등급 없음
+Kim cương|다이아몬드
+Ngân hàng|은행
+Số tài khoản giả|가짜 계좌번호
+Nội dung chuyển khoản|이체 메모
+Chép|복사
+Đã chép.|복사했습니다.
+Đã bôi đen, hãy tự chép.|선택했습니다. 직접 복사하세요.
+Ghi đúng nội dung, không thêm chữ nào khác.|이 메모를 정확히 입력하고 다른 글자는 넣지 마세요.
+Bỏ dấu thì tên của bạn trùng với tên khác. Hãy chép đúng cả dấu. Nội dung không dấu sẽ được xem tay.|성조 부호를 빼면 이름이 다른 사람과 겹칩니다. 부호까지 정확히 복사하세요. 부호 없는 메모는 직접 확인합니다.
+Chưa có tài khoản nhận nào đang bật.|사용 중인 수취 계좌가 없습니다.
+# USD|# USD
+Mỗi lần từ # đến # USD giả lập|1회당 모의 # ~ # USD
+Mở app ngân hàng giả lập|모의 은행 앱 열기
+Mã thẻ cào giả lập|모의 스크래치 카드 코드
+Mã do quản trị bản DEV tạo, dùng một lần.|코드는 DEV판 관리자가 만들며 한 번만 쓸 수 있습니다.
+Đừng nhập mã thẻ thật.|실제 카드 코드를 입력하지 마세요.
+Nạp thẻ giả lập|모의 카드 충전
+Tính chung với cửa hàng chip.|칩 상점과 합산됩니다.
+Đặt hạn mức hoặc tự khóa mua|한도 설정 또는 구매 잠금
+Cần giúp về giao dịch|거래 도움받기
+Giao dịch nạp|입금 내역
+Chưa có giao dịch nào.|아직 거래가 없습니다.
+Tài khoản nhận giả|가짜 수취 계좌
+Số chip muốn rút|출금할 칩 수
+Rút ít nhất # chip.|최소 # 칩부터 출금할 수 있습니다.
+Hôm nay đã rút # / # chip|오늘 출금 # / # 칩
+Chip được giữ lại ngay khi gửi lệnh.|요청을 보내면 칩이 바로 보류됩니다.
+Bạn hủy được khi lệnh chưa duyệt.|승인 전에는 취소할 수 있습니다.
+Gửi lệnh rút giả lập|모의 출금 요청
+Lệnh rút|출금 요청
+Chưa có lệnh rút nào.|아직 출금 요청이 없습니다.
+Hủy lệnh|요청 취소
+Rút giả lập, không có tiền nào được chuyển.|모의 출금이며 돈은 송금되지 않습니다.
+Giữ lại # chip.|# 칩이 보류됩니다.
+Đã gửi lệnh rút, chip đang được giữ.|출금 요청을 보냈습니다. 칩은 보류 중입니다.
+Đã hủy, chip đã về ví.|취소했습니다. 칩이 지갑으로 돌아왔습니다.
+Tổng nạp giả lập|모의 입금 총액
+Bạn đã có nhân viên phụ trách riêng.|전담 매니저가 배정되었습니다.
+Vào bàn riêng Rồng Hổ|용호 전용 테이블 입장
+Từ # USD giả lập|모의 # USD부터
+Huy hiệu|배지
+Hỗ trợ ưu tiên|우선 지원
+Bàn riêng|전용 테이블
+Nhân viên phụ trách|전담 매니저
+Hạng không đổi tỉ lệ trả, không tặng chip và không nới hạn mức.|등급은 배당률을 바꾸거나 칩을 주거나 한도를 늘리지 않습니다.
+Mọi hạng đều tự đặt được hạn mức nạp và tự khóa.|모든 등급에서 입금 한도 설정과 자체 잠금이 가능합니다.
+Thẻ này bạn đã nạp rồi.|이미 충전한 카드입니다.
+Đã cộng chip vào ví (giả lập).|지갑에 칩을 넣었습니다(모의).
+Đã nhận thẻ, đang chờ cộng chip.|카드를 접수했습니다. 칩 지급 대기 중입니다.
+Chờ cộng chip|칩 지급 대기
+Cần xem tay|직접 확인 필요
+Đã cộng chip|칩 지급 완료
+Từ chối|거절됨
+Chờ duyệt, đang giữ chip|승인 대기, 칩 보류 중
+Đã duyệt (giả lập)|승인됨(모의)
+Từ chối, đã trả chip|거절됨, 칩 반환
+Đã hủy, đã trả chip|취소됨, 칩 반환
+Thiếu nội dung chuyển khoản.|이체 메모가 없습니다.
+Không có tài khoản nào khớp nội dung.|메모와 일치하는 계정이 없습니다.
+Nội dung khớp nhiều tài khoản.|메모가 여러 계정과 일치합니다.
+Tài khoản nhận đang tắt.|수취 계좌가 꺼져 있습니다.
+Số tiền ngoài mức cho phép một lần.|1회 허용 범위를 벗어난 금액입니다.
+Tài khoản người chơi đang bị khóa.|플레이어 계정이 잠겨 있습니다.
+Người chơi chưa xác nhận từ # tuổi.|플레이어가 #세 이상임을 확인하지 않았습니다.
+Người chơi đang tự khóa mua.|플레이어가 구매를 직접 잠갔습니다.
+Bạn đã tự khóa đặt cược tới #:#:# #/#/#.|#:#:# #/#/#까지 베팅을 직접 잠갔습니다.
+Vượt giới hạn mỗi ván bạn đã đặt: # chip.|설정한 판당 한도를 넘습니다: # 칩.
+Vượt giới hạn cược trong ngày bạn đã đặt: # chip, hôm nay đã cược #.|설정한 일일 베팅 한도를 넘습니다: # 칩, 오늘 베팅 #.
+Bạn đã chơi đủ # phút bạn đặt cho hôm nay.|오늘 설정한 # 분을 모두 플레이했습니다.
+Số chip mua trong ngày đã lớn, đơn chờ nhân viên giao.|오늘 구매한 칩이 많아 직원이 지급해야 합니다.
+Số chip nạp trong ngày đã lớn, cần người xem tay.|오늘 입금한 칩이 많아 직접 확인이 필요합니다.
+Người chơi đang tự khóa đặt cược.|플레이어가 베팅을 직접 잠갔습니다.
+Bạn đang tự khóa đặt cược nên không mua được.|베팅을 직접 잠근 상태라 구매할 수 없습니다.
+Bạn đang tự khóa đặt cược nên không nạp được. Rút vẫn được.|베팅을 직접 잠근 상태라 입금할 수 없습니다. 출금은 가능합니다.
+Vượt hạn mức trong ngày của người chơi.|플레이어의 일일 한도를 넘습니다.
+Vượt hạn mức trong tháng của người chơi.|플레이어의 월간 한도를 넘습니다.
+Trang này chỉ tạo giao dịch thử trong bản DEV, không nối với ngân hàng nào.|이 페이지는 DEV판에서 테스트 거래만 만들며 어떤 은행과도 연결되지 않습니다.
+Tài khoản nhận|수취 계좌
+Số tiền (USD giả lập)|금액(모의 USD)
+Chuyển|이체
+Sao kê giả lập|모의 거래 명세서
+Đã chuyển|이체됨
+Nhận từ lệnh rút|출금 요청에서 받음
+Đã chuyển (giả lập).|이체했습니다(모의).
+Trang giả lập không nhận thông tin thanh toán hay dữ liệu lạ.|모의 페이지는 결제 정보나 이상한 데이터를 받지 않습니다.
+Số tiền từ # đến # USD giả lập.|금액은 모의 # ~ # USD여야 합니다.
+Nội dung tối đa # ký tự.|메모는 최대 # 자입니다.
+Khóa này đã dùng cho lệnh khác, không áp dụng.|이 키는 다른 요청에 이미 사용되어 적용되지 않습니다.
+Chỉ nhận mã thẻ cào giả lập có tiền tố GIA-.|GIA-로 시작하는 모의 카드 코드만 받습니다.
+Mã thẻ giả lập không đúng hoặc đã dùng.|모의 카드 코드가 틀렸거나 이미 사용되었습니다.
+Chọn tài khoản nhận giả.|가짜 수취 계좌를 선택하세요.
+Hãy xác nhận bạn từ # tuổi trước.|먼저 #세 이상임을 확인하세요.
+Không có lệnh rút này.|해당 출금 요청이 없습니다.
+Không có giao dịch này.|해당 거래가 없습니다.
+Không có tài khoản nhận này.|해당 수취 계좌가 없습니다.
+Lệnh rút này đã xử lý rồi.|이미 처리된 출금 요청입니다.
+Mỗi ngày rút tối đa # chip.|하루 최대 # 칩까지 출금할 수 있습니다.
+Bàn riêng Rồng Hổ|용호 전용 테이블
+Cùng luật, cùng tỉ lệ trả và cùng cách rút kết quả với bàn Rồng Hổ chung.|규칙, 배당률, 결과 추첨 방식이 공용 용호 테이블과 같습니다.
+Bàn riêng mở từ hạng Vàng.|전용 테이블은 골드 등급부터 이용할 수 있습니다.
+Bàn Rồng Hổ chung có cùng luật và tỉ lệ trả.|공용 용호 테이블도 규칙과 배당률이 같습니다.
+Mở kết quả|결과 공개 중
+Xóa cược|베팅 지우기
+Số chip mang vào bàn|테이블에 가져갈 칩 수
+Mang chip vào|칩 가져가기
+Đã mang chip vào bàn.|칩을 테이블에 가져왔습니다.
+Đã mang chip về ví.|칩을 지갑으로 옮겼습니다.
+‹ Nạp, rút và VIP|‹ 입금, 출금 및 VIP
+Khi rút, # chip đổi # USD giả lập.|출금 시 # 칩은 모의 # USD입니다.
+(đã ẩn)|(숨김)
+Số tiền quá nhỏ, chưa đổi được chip nào.|금액이 너무 적어 칩 1개도 바꿀 수 없습니다.
+Nội dung có dãy số dài giống số tài khoản hay số điện thoại. Hãy xóa dãy số đó, chỉ ghi tên tài khoản.|메모에 계좌번호나 전화번호처럼 보이는 긴 숫자가 있습니다. 지우고 계정 이름만 적으세요.
+Tài khoản còn lệnh rút giả lập đang chờ. Hủy lệnh đó trong trang Nạp, rút và VIP rồi xóa.|이 계정에는 대기 중인 모의 출금이 있습니다. 입금, 출금 및 VIP 페이지에서 취소한 뒤 삭제하세요.
 `);

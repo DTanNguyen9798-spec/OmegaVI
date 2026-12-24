@@ -2,6 +2,7 @@
 // Moi dong: tieng Viet|English. So trong cau viet la #, giu dung thu tu. Cau ghep thi dich tung ve. @ la ten hoac la bai.
 // Ngon ngu khac: moi thu tieng mot tep g/ngu<ma>.js cung khoa voi bang nay, chi tai khi nguoi choi chon. Them dong o day thi them vao moi tep do.
 const EN_TU = `
+Dữ liệu không hợp lệ|Invalid data
 Tiến Lên Đếm Lá|Tien Len Card Count
 Đếm lá|Card count
 Mỗi lá #|# per card

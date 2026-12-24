@@ -84,6 +84,7 @@ test('DEV: người xin mất quyền thì không duyệt được; hạn mức 
 
 test('DEV: giao chip đơn chờ của cửa hàng cũng cộng dồn và chờ người thứ hai', async t => {
   const m = await mo(t, taoDev, { canDuyet: 1000 }), p = await m.nguoi('khach_a'), a = await m.quan('sep'), b = await m.quan('nv_quanly', 'quanly'), dau = m.chip(p);
+  m.app.q('INSERT INTO ch_nguoi(pid, tuoi) VALUES(?, ?) ON CONFLICT DO UPDATE SET tuoi = excluded.tuoi').run(p.id, Date.now()); // don that chi co khi da xac nhan 18+
   const don = chip => Number(m.app.q("INSERT INTO ch_don(at, pid, key, goi, ten, chip, gia, dau) VALUES(?, ?, ?, 'thu', 'Thử', ?, 99, 'cho')").run(Date.now(), p.id, khoa(), chip).lastInsertRowid);
   const giao = (d, duyet = true) => a('POST', 'admin/ch/cho', { don: d, duyet, reason: 'thử giao' });
   assert.equal((await giao(don(600))).st, 200); assert.equal(m.chip(p), dau + 600);
