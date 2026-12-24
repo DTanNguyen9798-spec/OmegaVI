@@ -325,7 +325,7 @@ const TL_THUONG = {
   luat: '<li>Mỗi nhà góp mức cược. Về nhất nhận cả bốn phần, trừ 5% phế (làm tròn xuống).</li><li>Chỉ tính nhất, không phạt thối heo.</li>',
 };
 let tlKieu = TL_THUONG;
-// Van do may chu giu (dev/choi.js): may chu da danh het cac nuoc cua may, o day dien lai tung nuoc.
+// Van do may chu giu (g/choi.js): may chu da danh het cac nuoc cua may, o day dien lai tung nuoc.
 // di: [[nuoc, ban sau nuoc do], ...], nuoc cuoi khong kem ban vi la chinh w.live; g: ban dang dien; chip: so chip truoc khi van chot. Roi tro hay tai lai thi thay ngay w.live
 let tlPhat = null;
 const tlState = () => tlPhat ? tlPhat.g : w.live[tlKieu.khoa];
@@ -397,7 +397,7 @@ const tlBadge = p => `<svg viewBox="0 0 100 100" aria-hidden="true">${pmChan(TL_
 function tlSeat(g, p) {
   const on = g && !g.done, n = g ? g.hands[p].length : 13;
   return `<div class="tl-seat tl-s${p}${on && g.turn === p ? ' tl-on' : ''}${on && g.passed[p] ? ' tl-out' : ''}${g?.done && g.win === p ? ' tl-won' : ''}">
-    <span class="tl-face">${tlBadge(p)}<i aria-label="Còn ${n} lá">${n}</i></span><span class="tl-info"><b>${TL_BOTS[p][0]}</b><em>${g?.done && g.win === p ? 'Nhất!' : on && g.passed[p] ? 'Bỏ lượt' : on && g.turn === p ? 'Đang nghĩ…' : n === 1 && on ? 'Báo 1' : n === 2 && on ? 'Sắp hết!' : ''}</em></span>
+    <span class="tl-face">${tlBadge(p)}<i aria-label="Còn ${n} lá">${n}</i><span class="nhan-may">Máy</span></span><span class="tl-info"><b>${TL_BOTS[p][0]}</b><em>${g?.done && g.win === p ? 'Nhất!' : on && g.passed[p] ? 'Bỏ lượt' : on && g.turn === p ? 'Đang nghĩ…' : n === 1 && on ? 'Báo 1' : n === 2 && on ? 'Sắp hết!' : ''}</em></span>
     <span class="tl-fan" aria-hidden="true">${Array.from({ length: n }, (_, i) => `<i style="--i:${i - (n - 1) / 2}"></i>`).join('')}</span></div>`;
 }
 function tlPile(cards, cls = '') {
@@ -408,7 +408,7 @@ function tlPile(cards, cls = '') {
 function tlKet(g) {
   const dong = p => {
     const nhat = p === g.win, la = !nhat || g.white ? g.hands[p] : g.table || [];
-    return `<li${nhat ? ' class="tl-nhat"' : ''}><b>${tlWho(p)}</b><span class="tl-con" style="--n:${Math.max(1, la.length - 1)}">${la.map(c => `<span>${tlCard(c)}</span>`).join('')}</span><em>${nhat ? 'Nhất!' : `${g.hands[p].length} lá`}</em></li>`;
+    return `<li${nhat ? ' class="tl-nhat"' : ''}><b>${tlWho(p)}${p ? '<span class="nhan-may">Máy</span>' : ''}</b><span class="tl-con" style="--n:${Math.max(1, la.length - 1)}">${la.map(c => `<span>${tlCard(c)}</span>`).join('')}</span><em>${nhat ? 'Nhất!' : `${g.hands[p].length} lá`}</em></li>`;
   };
   return `<div class="tl-ket">${g.white ? `<h3>${g.white}</h3>` : ''}<ol>${[g.win, ...[0, 1, 2, 3].filter(p => p !== g.win)].map(dong).join('')}</ol></div>`;
 }

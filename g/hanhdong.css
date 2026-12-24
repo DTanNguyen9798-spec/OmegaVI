@@ -81,3 +81,23 @@ dialog .win{z-index:7;animation-name:hd-thang;font-variant-numeric:tabular-nums}
 @keyframes tv-nuot{35%{transform:scaleY(2.1)}}
 @keyframes tv-mua{to{transform:translate(-45px,130px)}}
 @keyframes tv-chop{0%,91%,100%{opacity:0}92%,94%{opacity:.45}93%{opacity:.1}}
+
+/* Nhan "May" o ghe may cua Tien Len, Dem La, Phom, Lieng. La chu that de trinh doc man hinh doc duoc, thay cho chu ::after cua g/sanhqt.css */
+:is(.g-tienlen,.g-phom,.g-lieng) .nhan-may{display:inline-block;margin-left:4px;padding:0 5px;border-radius:7px;background:#1757ac;box-shadow:0 0 0 1px #cfe3ff;color:#fff;font-size:11px;font-weight:800;line-height:15px;white-space:nowrap;vertical-align:1px;text-shadow:none}
+#dlg:is(.g-tienlen,.g-phom) :is(.tl-seat,.pm-seat) b::after{content:none}
+/* Ban DEV: co quan tri ngoi vao ghe (#devBan i, dev/ban.js) thi khong ghi "May" nua */
+#dlg:is(.g-tienlen,.g-phom,.g-lieng):has(#devBan i) .nhan-may{display:none}
+/* Tien Len: ghe hep nen nhan nam o goc trai chan dung, ngay tren ten; bo luot thi chi lam mo chan dung */
+.g-tienlen .tl-face .nhan-may{position:absolute;left:-2px;bottom:-3px;z-index:1;margin:0}
+#dlg.g-tienlen .tl-out .tl-face{filter:none}
+.g-tienlen .tl-out .tl-face :is(svg,i){filter:grayscale(.9) brightness(.55)}
+.g-tienlen .tl-ket .nhan-may{display:block;width:fit-content;margin:1px 0 0;font-size:10px;line-height:13px}
+/* Lieng: may up thi lam mo bai, ten va nhan van ro */
+#dlg.g-lieng .lg-may.kem{opacity:1}
+.g-lieng .lg-may.kem>:not(.diem){opacity:.55}
+@media(orientation:landscape) and (max-height:500px){
+  .g-tienlen .tl-face .nhan-may{left:-10px}
+  #dlg.g-lieng .hopbai{right:-4px;top:calc(50% - 20px)}
+  .g-lieng .lg-may .diem{padding-inline:6px;font-size:12px;line-height:14px}
+  .g-lieng .lg-may .nhan-may{display:block;width:fit-content;margin:0 auto 2px;font-size:10px;line-height:12px}
+}

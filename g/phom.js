@@ -219,7 +219,7 @@ let pmSoChan = 0;
 const pmChan = (k, mat = PM_MAT, mau = PM_MAU) => { const [a, b, ve] = mat[k], so = ++pmSoChan; return `<defs>${mau}<radialGradient id="pmNen-${k}" cx=".32" cy=".28" r=".85"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></radialGradient><clipPath id="pmO-${k}"><circle cx="50" cy="50" r="40"/></clipPath></defs><image href="assets/generated/tienlen/lop/vanh.webp" width="100" height="100"/><g clip-path="url(#pmO-${k})"><path d="M0 0H100V100H0Z" fill="url(#pmNen-${k})"/><g transform="translate(3 5.500) scale(.94)">${ve()}</g></g>`.replace(/id="|url\(#/g, `$&c${so}-`); };
 let pmDue = 0; // gio bot se di; ve lai (cham bai, xep bai) khong duoc hen lai tu dau
 let pmTimer, pmSel = null, pmSort = 0;
-// Van do may chu giu (dev/choi.js): dien lai tung buoc may chu da tinh, cung cach voi tlPhat (g/tienlen.js)
+// Van do may chu giu (g/choi.js): dien lai tung buoc may chu da tinh, cung cach voi tlPhat (g/tienlen.js)
 let pmPhat = null;
 const pmState = () => pmPhat ? pmPhat.g : w.live.phom;
 const pmAva = p => `<span class="pm-ava">${PM_WHO[p][1] ? `<svg viewBox="0 0 100 100" aria-hidden="true">${pmChan(PM_WHO[p][1])}</svg>` : bcIcon('cua')}</span>`;
@@ -234,9 +234,9 @@ const pmPile = (g, p) => `<div class="pm-pile">${g.discards[p].map(c => pmMini(c
 const pmScoreText = (g, r) => r.p === g.u ? 'Ù!' : g.u !== undefined ? 'Thua ù' : r.mom ? 'Móm' : `${r.pts} điểm`;
 
 function pmSeat(g, p) {
-  if (!g) return `<div class="pm-seat" data-ghe="${p}">${pmAva(p)}<b>${PM_WHO[p][0]}</b></div>`;
+  if (!g) return `<div class="pm-seat" data-ghe="${p}">${pmAva(p)}<b>${PM_WHO[p][0]}<span class="nhan-may">Máy</span></b></div>`;
   const on = !g.done && g.turn === p, r = g.done && pmRank(g).find(x => x.p === p);
-  return `<div class="pm-seat ${on ? 'on' : ''} ${g.done && g.winner === p ? 'win1' : ''}" data-ghe="${p}">${pmAva(p)}<b>${PM_WHO[p][0]}</b>
+  return `<div class="pm-seat ${on ? 'on' : ''} ${g.done && g.winner === p ? 'win1' : ''}" data-ghe="${p}">${pmAva(p)}<b>${PM_WHO[p][0]}<span class="nhan-may">Máy</span></b>
     <small>${g.done ? pmScoreText(g, r) : `${g.hands[p].length} lá${g.turns[p] === 4 ? ' · đã hạ' : ''}`}</small>
     ${g.done && g.hands[p].length ? `<div class="pm-left">${[...g.hands[p]].sort(pmBySuit).map(c => pmMini(c)).join('')}</div>` : ''}${pmMeldHtml(g, p)}${pmPile(g, p)}</div>`;
 }

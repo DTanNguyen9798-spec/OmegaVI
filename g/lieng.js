@@ -58,7 +58,7 @@ PLAY.lieng = msg => {
   const g = w.live.lieng, on = g && !g.done;
   const may = i => {
     const h = g?.done ? g.tay[i] : null, ben = g?.done && g.nuoc !== 'up' ? g.theo[i] ? 'Theo gà' : 'Úp' : '';
-    return `<div class="lg-may${g?.done && g.win === i + 1 ? ' an' : ''}${ben === 'Úp' ? ' kem' : ''}"><p class="diem">${LG_TEN[i]}</p>${lgHang(h)}<p class="lg-tt">${h ? `<span>${lgXet(h).ten}</span>` : ''}${ben ? `<b>${ben}</b>` : ''}</p></div>`;
+    return `<div class="lg-may${g?.done && g.win === i + 1 ? ' an' : ''}${ben === 'Úp' ? ' kem' : ''}"><p class="diem">${LG_TEN[i]}<span class="nhan-may">Máy</span></p>${lgHang(h)}<p class="lg-tt">${h ? `<span>${lgXet(h).ten}</span>` : ''}${ben ? `<b>${ben}</b>` : ''}</p></div>`;
   };
   const vao = g?.done ? g.theo.filter(Boolean).length : 0, ga = !g ? 0 : g.done && g.nuoc !== 'up' ? g.bet * (1 + vao) + g.muc * (3 - vao) : g.muc * 4;
   $('body').innerHTML = `<h2>Liêng</h2>${balance()}<div class="lg-ban">${hopBai}<div class="lg-hang-may">${[0, 1, 2].map(may).join('')}</div>
@@ -95,7 +95,7 @@ function lgChia() {
   trongBody('.hang.toi .la').forEach((e, i) => chiaBai(e, i * 260));
   trongBody('.lg-may .la').forEach((e, i) => chiaBai(e, i % 3 * 260 + 80 + (i / 3 | 0) * 50, { lat: false }));
 }
-// Dien van da chot: dung chung voi van do may chu chia (dev/choi.js)
+// Dien van da chot: dung chung voi van do may chu chia (g/choi.js)
 function lgDien(g) {
   const net = g.back - g.bet;
   PLAY.lieng(`${g.nuoc === 'up' ? 'Bạn úp bài' : g.win ? 'Máy thắng ván' : 'Bạn thắng ván'}. ${outcome(net)}`);
