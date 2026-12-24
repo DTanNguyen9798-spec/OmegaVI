@@ -366,7 +366,7 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
         return Object.assign(full(getPlayer(id)), ...kem);
       });
     }),
-    'POST /api/login': pub(4096, async c => { const p = await login(c, 'p'); q('UPDATE players SET seen = ? WHERE id = ?').run(Date.now(), p.id); return full(p); }),
+    'POST /api/login': pub(4096, async c => { const p = await login(c, 'p'); q('UPDATE players SET seen = ? WHERE id = ?').run(Date.now(), p.id); them.forEach(x => x.thay?.(c, p.id)); return full(p); }),
     'POST /api/logout': pub(1024, c => { endSession(c, 'p'); return {}; }),
     'PUT /api/save': player(65536, c => {
       const old = mine(c), w = cleanW(c.body.w);
@@ -380,14 +380,14 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
     'POST /api/claim': player(4096, c => {
       const p = cfg().promos.find(x => x.id === c.body.id && x.type !== 'code' && live(x));
       if (!p) throw new Err(400, 'Sự kiện này không còn nhận được');
-      return claim(c, p, c.body.moc);
+      const r = claim(c, p, c.body.moc); them.forEach(x => x.thay?.(c, c.player.id)); return r;
     }),
     'POST /api/code': player(4096, c => {
       const code = typeof c.body.code === 'string' ? c.body.code.trim().toUpperCase() : '';
       lim.take(`c:${c.player.id}`, LIM.code, 600000); lim.take(`ci:${PT.mang(c.ip)}`, LIM.codeIp, 600000);
       const p = code && (cfg().promos.find(x => x.type === 'code' && x.code === code && live(x)) || them.map(x => x.timMa?.(code, c)).find(Boolean)); // them: ma cua dai ly, chi DEV
       if (!p) throw new Err(400, 'Mã không đúng hoặc đã hết hạn');
-      const r = claim(c, p); them.forEach(x => x.daDung?.(p, c)); return r;
+      const r = claim(c, p); them.forEach(x => { x.daDung?.(p, c); x.thay?.(c, c.player.id); }); return r;
     }),
     'POST /api/checkin': player(4096, c => {
       if (JSON.parse(c.player.w).day === day()) throw new Err(400, 'Hôm nay bạn đã điểm danh rồi');
@@ -491,7 +491,7 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
   if (dev) { Object.assign(routes, dev.routes({ store, pub, player, playerOf, mine, putW, countPlays, publicCfg, startSession, phatNoHu, lim, skTien, chot: qt.luu, nguon: qt.nguon, admin, getPlayer, ghiNghi, day, phat: qt.phat, bao: pt.bao, casino })); qt.noiDev(); }
   // Phan them chi co o ban DEV: danh sach nam o dev.js (THEM), nen goi LIVE khong nhac toi tep nao cua no. Tung tep tu lo duong, tep tinh va html cua minh
   const them = [];
-  if (dev) for (const m of dev.them) them.push(m.gan({ store, Err, mine, putW, player, pub, admin, getPlayer, reason, lim, qt, cfg, them, playerOf, checkPass, cleanPass, hashPass, LIM })); // khuyenmai.js doc cac phan truoc no qua them
+  if (dev) for (const m of dev.them) them.push(m.gan({ store, Err, mine, putW, player, pub, admin, getPlayer, reason, lim, qt, cfg, them, playerOf, checkPass, cleanPass, hashPass, LIM, bao: pt.bao })); // khuyenmai.js doc cac phan truoc no qua them
   for (const x of them) Object.assign(routes, x.routes);
 
   // --- HTTP ---
