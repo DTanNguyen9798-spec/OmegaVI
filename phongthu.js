@@ -88,7 +88,7 @@ const DAU_PROXY = ['forwarded', 'x-forwarded-for', 'x-forwarded-host', 'x-forwar
 const tuMayNay = ip => /^(::ffff:)?127\./.test(ip || '') || ip === '::1';
 const devBiMo = req => !tuMayNay(req.socket.remoteAddress) || DAU_PROXY.some(k => k in req.headers);
 
-function gan({ store, Err, lim, LIM, pub, admin, day, playerOf, getPlayer, reason, checkPass, cleanPass, hashPass, startSession, endSession, can2Lop, inRa = false, blank, qt }) {
+function gan({ store, Err, lim, LIM, pub, admin, day, playerOf, getPlayer, reason, checkPass, cleanPass, hashPass, startSession, endSession, can2Lop, inRa = false, blank, qt, chanXoa = () => {} }) {
   const { db, q, tx, audit, khoa } = store, bad = (m, st = 400, x) => { throw new Err(st, m, x); }, vi = n => n.toLocaleString('vi-VN'), cho = new Map();
   tx(() => {
     if (!q("SELECT 1 FROM pragma_table_info('admins') WHERE name = 'vai'").get()) db.exec("ALTER TABLE admins ADD COLUMN vai TEXT NOT NULL DEFAULT 'chu'");
@@ -163,6 +163,7 @@ function gan({ store, Err, lim, LIM, pub, admin, day, playerOf, getPlayer, reaso
   const coBang = t => !!q('SELECT 1 FROM sqlite_master WHERE name = ?').get(t);
   function xoaTk(p) { // giu so sach (khong con ten), bo moi thu nhan ra nguoi
     if (coBang('lv_vi') && (q('SELECT chip FROM lv_vi WHERE pid = ?').get(p.id)?.chip || q('SELECT 1 FROM lv_cuoc WHERE pid = ? AND tra IS NULL').get(p.id))) bad('Bạn còn chip ở bàn Casino Live. Mang chip về ví rồi xóa.');
+    chanXoa(p.id); // phan them cua DEV con viec dang cho thi tu bao loi
     const s = q('SELECT chip, diem, cho FROM so_du WHERE pid = ?').get(p.id); let ten = `da_xoa_${p.id}`; while (q('SELECT 1 FROM players WHERE key = ?').get(ten)) ten = `da_xoa_${crypto.randomBytes(5).toString('hex')}`;
     qt.nguon(p.id, 'xoa', 'chip', -(s.chip + s.cho)); qt.nguon(p.id, 'xoa', 'diem', -s.diem); store.lyDo?.(p.id, 'chip', -s.chip, 'xoa'); store.lyDo?.(p.id, 'diem', -s.diem, 'xoa');
     q('UPDATE players SET name = ?, key = ?, salt = ?, hash = ?, locked = 1, w = ?, ver = ver + 1 WHERE id = ?').run(ten, ten, crypto.randomBytes(16), crypto.randomBytes(32), JSON.stringify(blank()), p.id);

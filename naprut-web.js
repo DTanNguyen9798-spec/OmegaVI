@@ -16,7 +16,7 @@ const gan = (chon, fn) => document.querySelectorAll(chon).forEach(fn);
 function noiLichSu() { gan('[data-huy]', b => { b.onclick = () => lam(() => api('nr/rut/huy', { uid: D.uid, id: +b.dataset.huy }), 'Đã hủy, chip đã về ví.'); }); }
 function khungNap() {
   const m = D.muc, chan = D.khoaQt ? '<p class="canh">Tài khoản này đang bị khóa mua.</p>' : D.tuKhoa ? '<p class="canh">Bạn đang tự khóa mua.</p>' : '';
-  const phan = kieu === 'nganhang' ? `<div class="card">${D.trungTen ? '<p class="loi">Tên của bạn gần trùng tên khác nên giao dịch sẽ được xem tay.</p>' : ''}
+  const phan = kieu === 'nganhang' ? `<div class="card">${D.trungTen ? '<p class="loi">Tên của bạn gần trùng tên khác. Hãy chép đúng từng chữ, sai dấu thì chip có thể vào tài khoản khác.</p>' : ''}
       ${D.tk.map(t => chep('Ngân hàng', t.ten) + chep('Số tài khoản giả', t.so)).join('') || '<p class="mo">Chưa có tài khoản nhận nào đang bật.</p>'}${chep('Nội dung chuyển khoản', D.ten)}
       <p class="mo">Ghi đúng nội dung, không thêm chữ nào khác.</p><div class="muc">${m.ds.map(x => `<span class="tt">${usd(x)} USD · ${fmt(Math.floor(x * m.tiGia / 100))} chip</span>`).join('')}</div>
       <p class="mo">Mỗi lần từ ${usd(m.toiThieu)} đến ${usd(m.toiDa)} USD giả lập</p><div class="hang"><a href="nganhang.html" target="_blank" rel="noopener">Mở app ngân hàng giả lập</a></div></div>`
@@ -26,7 +26,7 @@ function khungNap() {
     <h2>Giao dịch nạp</h2><div class="card" id="ds"></div>`;
 }
 const khungRut = () => `<form id="rut" class="card"><label>Tài khoản nhận giả<select name="nh">${D.nhan.map(n => `<option value="${n.id}">${esc(n.ten)} ${esc(n.so)}</option>`).join('')}</select></label>
-    <label>Số chip muốn rút<input name="chip" type="number" inputmode="numeric" min="${D.muc.rutMin}" step="1" required></label><p class="mo">Rút ít nhất ${fmt(D.muc.rutMin)} chip.</p><p class="mo">Hôm nay đã rút ${fmt(D.muc.rutDa)} / ${fmt(D.muc.rutNgay)} chip</p>
+    <label>Số chip muốn rút<input name="chip" type="number" inputmode="numeric" min="${D.muc.rutMin}" step="1" required></label><p class="mo">Rút ít nhất ${fmt(D.muc.rutMin)} chip.</p><p class="mo">Khi rút, ${fmt(D.muc.tiGiaRut)} chip đổi 1 USD giả lập.</p><p class="mo">Hôm nay đã rút ${fmt(D.muc.rutDa)} / ${fmt(D.muc.rutNgay)} chip</p>
     <p class="mo">Chip được giữ lại ngay khi gửi lệnh. Bạn hủy được khi lệnh chưa duyệt.</p><div class="hang"><button class="main">Gửi lệnh rút giả lập</button></div></form><h2>Lệnh rút</h2><div class="card" id="ds"></div>`;
 const khungVip = () => `<div class="card"><p>Tổng nạp giả lập: ${usd(D.tong)} USD</p>${D.vip?.nv ? '<p>Bạn đã có nhân viên phụ trách riêng.</p>' : ''}<div class="hang">${D.vip?.ban ? '<a href="banvip.html">Vào bàn riêng Rồng Hổ</a>' : ''}<a href="hotro.html">Trung tâm hỗ trợ</a></div></div>
     ${D.hang.map(h => `<div class="card"><div class="dong"><span class="huy" data-vip="${h.ma}">${esc(h.ten)}</span><span class="mo">Từ ${usd(h.tu)} USD giả lập</span></div><p>${h.quyen.map(x => `<span>${esc(x)}</span>`).join(' · ')}</p></div>`).join('')}

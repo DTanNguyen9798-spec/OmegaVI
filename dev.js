@@ -87,8 +87,8 @@ function congCu(store) {
       return { ten: moi };
     }),
     xoa: pid => tx(() => {
-      const p = lay(pid), w = JSON.parse(p.w);
-      const lichSu = w.played > 0 || w.log.length > 0 || Object.keys(w.live).length > 0 || w.day !== '' || w.spun !== '' || q('SELECT 1 FROM claims WHERE pid = ?').get(pid) || q('SELECT 1 FROM dev_so WHERE pid = ?').get(pid) || ['nr_xl', 'nr_rut'].some(b => q('SELECT 1 FROM sqlite_master WHERE name = ?').get(b) && q(`SELECT 1 FROM ${b} WHERE pid = ?`).get(pid)) || q("SELECT 1 FROM audit WHERE detail LIKE ?").get(`%(#${pid})%`);
+      const p = lay(pid), w = JSON.parse(p.w), cho = require('./naprut.js').dangCho(q, pid); if (cho) bad(cho);
+      const lichSu = w.played > 0 || w.log.length > 0 || Object.keys(w.live).length > 0 || w.day !== '' || w.spun !== '' || q('SELECT 1 FROM claims WHERE pid = ?').get(pid) || q('SELECT 1 FROM dev_so WHERE pid = ?').get(pid) || require('./naprut.js').coLichSu(q, pid) || q("SELECT 1 FROM audit WHERE detail LIKE ?").get(`%(#${pid})%`);
       q("DELETE FROM sessions WHERE kind = 'p' AND uid = ?").run(pid); q('DELETE FROM dev_tk WHERE pid = ?').run(pid);
       if (!lichSu) { q('DELETE FROM players WHERE id = ?').run(pid); ghi('delete', `Xóa hẳn tài khoản #${pid}, chưa có lịch sử`); return { han: true }; }
       let ten = `da_xoa_${pid}`; while (q('SELECT 1 FROM players WHERE key = ?').get(ten)) ten = `da_xoa_${crypto.randomBytes(5).toString('hex')}`;

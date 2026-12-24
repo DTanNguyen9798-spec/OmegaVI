@@ -99,6 +99,8 @@ Không có tiền thật, không nối ngân hàng hay nhà mạng nào. Chạy 
 2. Mở http://localhost:8130/nganhang.html (cài được như app từ menu trình duyệt), gõ số tiền, dán nội dung, bấm **Chuyển**. Khớp đúng một tài khoản thì chip vào ngay; sai tên, vượt mức hay vượt trần thì vào hàng xem tay.
 3. Quản trị: http://localhost:8130/qt-naprut.html. Vai **Hỗ trợ** và **Quản lý** gán người, cộng tay, từ chối, duyệt rút. **Quản lý** sửa tài khoản nhận giả, giao nhân viên phụ trách VIP. Chỉ **Chủ** đổi mức chip, bật tắt tự cộng, đổi ngưỡng VIP, tạo thẻ cào giả. **Kế toán** chỉ xem.
 
+Tỉ giá rút (mặc định 12.500 chip cho 1 USD) tách khỏi tỉ giá nạp (10.000). Máy chủ từ chối tỉ giá hay giá gói nào làm mua rồi rút có lời, kể cả gói đang tắt. Hỗ trợ và Quản lý cũng đọc, trả lời được phiếu ở http://localhost:8130/qt-hotro.html. Còn lệnh rút chờ thì chưa xóa được tài khoản.
+
 Nạp giả lập tính chung vào trần mua của cửa hàng (20 USD một ngày, 100 USD một tháng, giả lập) và tuân theo tự khóa mua, kể cả khi nhân viên cộng tay. Test: `node --test test/naprut.test.js`.
 
 ## Đưa lên máy chủ thật

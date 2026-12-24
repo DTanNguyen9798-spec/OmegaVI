@@ -28,14 +28,14 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt }) {
   const donDs = (dk = '', ...a) => q(`SELECT d.*, p.name nguoi, x.kq, h.at hoanLuc, h.ly, h.lydo, h.thu, h.thieu FROM ch_don d LEFT JOIN players p ON p.id = d.pid LEFT JOIN ch_xl x ON x.don = d.id LEFT JOIN ch_hoan h ON h.don = d.id ${dk} ORDER BY d.id DESC`).all(...a)
     .map(({ key, kq, ...d }) => ({ ...d, tt: d.hoanLuc ? 'hoan' : d.dau === 'cho' && kq ? kq : d.dau }));
   const giao = d => d.tt === 'ok' || d.tt === 'hoan';
-  // Da tieu trong ngay va thang (xu): don da giao va don dang cho deu tinh, don da hoan thi khong
+  // Da tieu trong ngay va thang (xu): don da giao va don dang cho deu tinh. Don da hoan chi tra lai phan ung voi chip thu duoc: chip khong thu duoc van tinh vao tran
   function daMua(pid) {
-    const nay = new Date().toLocaleDateString('sv'), l = [...donDs('WHERE d.pid = ? AND d.at > ?', pid, Date.now() - 32 * NGAY).filter(d => d.tt === 'ok' || d.tt === 'cho'), ...nguonThem(pid, Date.now() - 32 * NGAY)].map(d => ({ ...d, n: new Date(d.at).toLocaleDateString('sv') }));
+    const nay = new Date().toLocaleDateString('sv'), l = [...donDs('WHERE d.pid = ? AND d.at > ?', pid, Date.now() - 32 * NGAY).filter(d => d.tt === 'ok' || d.tt === 'cho' || (d.tt === 'hoan' && d.thieu > 0)).map(d => d.tt === 'hoan' ? { ...d, gia: Math.ceil(d.gia * d.thieu / d.chip) } : d), ...nguonThem(pid, Date.now() - 32 * NGAY)].map(d => ({ ...d, n: new Date(d.at).toLocaleDateString('sv') }));
     const t = f => l.filter(f).reduce((s, d) => s + d.gia, 0);
-    return { ngay: t(d => d.n === nay), thang: t(d => d.n.slice(0, 7) === nay.slice(0, 7)), lanNay: l.filter(d => d.n === nay).length };
+    return { ngay: t(d => d.n === nay), thang: t(d => d.n.slice(0, 7) === nay.slice(0, 7)), lanNay: l.filter(d => d.n === nay && d.tt !== 'hoan').length };
   }
   // Nap gia lap (naprut.js) tinh chung vao tran: nguonThem(pid, tu) tra [{ at, gia }]. chanMua: ly do khong cho mua hay nap, null la duoc
-  let nguonThem = () => [];
+  let nguonThem = () => [], kiemGoi = () => {}; // kiemGoi(goi moi): naprut.js tu choi goi lam rut loi hon mua
   function chanMua(pid, gia) {
     const n = nguoi(pid), da = daMua(pid);
     return !n.tuoi ? 'tuoi' : n.khoa_qt ? 'khoaQt' : n.khoa_den > Date.now() ? 'tuKhoa' : da.ngay + gia > n.ngay ? 'ngay' : da.thang + gia > n.thang ? 'thang' : null;
@@ -155,12 +155,13 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt }) {
         return { id: g.id, ten: g.ten.trim(), gia: g.gia, chip: g.chip, bat: g.bat };
       });
       if (new Set(moi.map(g => g.id)).size !== moi.length) loi(400, 'Mã gói bị trùng.');
+      kiemGoi(moi);
       const cu = goiDs();
       q('INSERT INTO ch_cau VALUES(1, ?) ON CONFLICT(id) DO UPDATE SET json = excluded.json').run(JSON.stringify(moi));
       audit(c.admin.name, 'Đổi gói chip (mô phỏng)', `${JSON.stringify(cu)} → ${JSON.stringify(moi)}`);
       return { goi: moi };
     }),
   };
-  return { routes, chanMua, daMua, nguoi, tinhThem: fn => { nguonThem = fn; } };
+  return { routes, chanMua, daMua, nguoi, goiDs, tinhThem: fn => { nguonThem = fn; }, khiDoiGoi: fn => { kiemGoi = fn; } };
 }
 module.exports = { gan, GOI, TRAN };

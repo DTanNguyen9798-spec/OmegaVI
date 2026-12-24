@@ -173,7 +173,7 @@ Chép|Copy
 Đã chép.|Copied.
 Đã bôi đen, hãy tự chép.|Selected; please copy it yourself.
 Ghi đúng nội dung, không thêm chữ nào khác.|Use exactly this note and add nothing else.
-Tên của bạn gần trùng tên khác nên giao dịch sẽ được xem tay.|Your name is close to another name, so transfers will be checked by hand.
+Tên của bạn gần trùng tên khác. Hãy chép đúng từng chữ, sai dấu thì chip có thể vào tài khoản khác.|Your name is close to another name. Copy it exactly: with a wrong accent the chips may go to another account.
 Chưa có tài khoản nhận nào đang bật.|No receiving account is active.
 # USD|# USD
 Mỗi lần từ # đến # USD giả lập|Each time from # to # simulated USD
@@ -265,6 +265,11 @@ Mang chip vào|Bring chips in
 Đã mang chip vào bàn.|Chips are at the table.
 Đã mang chip về ví.|Chips are back in your wallet.
 ‹ Nạp, rút và VIP|‹ Deposit, withdraw and VIP
+Khi rút, # chip đổi # USD giả lập.|When you withdraw, # chips equal # simulated USD.
+(đã ẩn)|(hidden)
+Số tiền quá nhỏ, chưa đổi được chip nào.|The amount is too small for even one chip.
+Nội dung có dãy số dài giống số tài khoản hay số điện thoại. Hãy xóa dãy số đó, chỉ ghi tên tài khoản.|The note has a long number that looks like an account or phone number. Remove it and write only the account name.
+Tài khoản còn lệnh rút giả lập đang chờ. Hủy lệnh đó trong trang Nạp, rút và VIP rồi xóa.|This account still has a pending simulated withdrawal. Cancel it on the Deposit, withdraw and VIP page, then delete.
 `;
 for (const l of VH_TU.trim().split('\n')) { const i = l.indexOf('|'); enMap.set(l.slice(0, i), l.slice(i + 1)); }
 // g/en.js da dich trang truoc khi co cac dong tren: quet lai chu co san (tieng Anh; ngon ngu khac quet sau khi nap xong tep)
