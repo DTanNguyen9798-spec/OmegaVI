@@ -170,6 +170,19 @@ function tqPhep(ve, mul, win) {
 // Ca van nhieu buoc: tong tung phan, vd "Luot dau 40 + 8 luot mien phi 720 = 760"
 const tqCong = phan => !phan.length ? '' : `${phan.map(([chu, v]) => `${tqChu(chu)} ${tqSo(v)}`).join(' + ')} = ${tqSo(phan.reduce((s, x) => s + x[1], 0))}`;
 
+// ===================== Cau day luat luc cho (g/quay.js dung chung) =====================
+// Doi cau moi 5 giay khi khong quay; Giam chuyen dong thi dung yen o cau dang hien. Cac cau xep chong mot cho nen doi cau khong day bo cuc
+const TQ_CAU_CHUNG = 'Mỗi ván bốc ngẫu nhiên, không theo ván trước.';
+let tqCauHen = 0;
+const tqCauVe = cau => `<p class="tq-cau">${cau.map((c, i) => `<span class="${i ? '' : 'on'}">${c}</span>`).join('')}</p>`;
+const tqCauDung = () => { clearInterval(tqCauHen); tqCauHen = 0; };
+function tqCauDoi() {
+  const l = still() ? [] : Array.from(document.querySelectorAll('.tq-cau span')), i = l.findIndex(e => e.classList.contains('on'));
+  if (l.length < 2) return;
+  l[i]?.classList.remove('on'); l[(i + 1) % l.length].classList.add('on');
+}
+const tqCauChay = cho => { if (!cho) tqCauDung(); else tqCauHen ||= setInterval(tqCauDoi, 5000); };
+
 // Phep tinh cua mot man Pho Den Long (co lines) hoac mot lan trung Dem Trung Thu (co hits)
 function slTinh(s) {
   const mul = s.mul ?? s.mult ?? 1, ten = (n, k) => tqChu(`${n} ${SL_SYM[k][0]}`);
@@ -189,8 +202,10 @@ const slCalc = t => { $('slTinh').innerHTML = t; };
 
 // ===================== Engine dien =====================
 const SL_GAME = {
-  denlong: { name: 'Phố Đèn Lồng', cols: 5, rows: 3, w: SL_DL.w, round: slDlRound, start: 'Chọn mức rồi quay', hero: 'lan' },
-  trungthu: { name: 'Đêm Trung Thu', cols: 6, rows: 5, w: SL_TT.w, round: slTtRound, start: 'Đủ 8 hình giống nhau là trúng', hero: 'hang' },
+  denlong: { name: 'Phố Đèn Lồng', cols: 5, rows: 3, w: SL_DL.w, round: slDlRound, start: 'Chọn mức rồi quay', hero: 'lan',
+    cau: ['Dòng trúng cần từ 3 hình giống nhau, liền từ cột 1.', 'Đèn thần thay mọi hình trừ Lì xì.', `3 · 4 · 5 lì xì trở lên được ${[3, 4, 5].map(n => SL_DL.free[n]).join(' · ')} lượt miễn phí.`, TQ_CAU_CHUNG] },
+  trungthu: { name: 'Đêm Trung Thu', cols: 6, rows: 5, w: SL_TT.w, round: slTtRound, start: 'Đủ 8 hình giống nhau là trúng', hero: 'hang',
+    cau: ['Đủ 8 hình giống nhau ở ô bất kỳ là trúng.', 'Hình trúng nổ, hình trên rơi xuống, hình mới bù vào.', `Trúng nối tiếp: hệ số ${SL_TT.mul.slice(0, -1).map(m => 'x' + m).join(', ')}, rồi giữ x${SL_TT.mul.at(-1)}.`, TQ_CAU_CHUNG] },
 };
 let slLuot = false; // nguoi choi da cham de bo qua phan dien
 let slId = 'denlong', slTok = 0, slBusy = false, slFast = false, slAuto = 0, slDau = 0, slTimers = [], slCountT;
@@ -248,10 +263,11 @@ function slControls() {
   $('slFast').setAttribute('aria-pressed', slFast);
   $('slAuto').textContent = slAuto ? `Dừng (${slAuto})` : 'Tự quay';
   $('slAuto').setAttribute('aria-pressed', slAuto > 0);
+  tqCauChay(!slBusy && !slAuto);
 }
 
 function slStopAll() {
-  slTok++; slBusy = false; slAuto = 0; slLuot = false; slCho.clear(); hdDon();
+  slTok++; slBusy = false; slAuto = 0; slLuot = false; slCho.clear(); hdDon(); tqCauDung();
   slTimers.forEach(t => { clearTimeout(t); clearInterval(t); }); slTimers = [];
   clearInterval(slCountT);
   slEls('.sl-big,.sl-banner').forEach(e => e.remove());
@@ -268,7 +284,7 @@ function slOpen(id) {
       ${reel ? '<svg class="sl-lines" id="slLines" viewBox="0 0 500 300" preserveAspectRatio="none" aria-hidden="true"></svg>' : ''}</div></div>
     <p class="msg" id="slMsg">${g.start}</p>${chipsRow()}
     <div class="sl-btns"><button class="go alt" id="slFast">Quay nhanh</button><button class="go sl-spin" id="act">Quay</button><button class="go alt" id="slAuto">Tự quay</button></div>
-    <div class="tq" id="slTq" popover="manual" role="group" aria-label="Tự quay" hidden></div><p class="tq-tinh" id="slTinh"></p>
+    <div class="tq" id="slTq" popover="manual" role="group" aria-label="Tự quay" hidden></div><p class="tq-tinh" id="slTinh"></p>${tqCauVe(g.cau)}
     <details class="sl-help"><summary>Bảng trả thưởng và luật</summary><div id="slPay"></div></details>`;
   slPaint(slLast[id]);
   $('slPay').innerHTML = slPaytable();
@@ -504,7 +520,7 @@ function slBigWin(total, bet, tok) {
     slTimers.push(tick);
     const close = () => { clearInterval(tick); e.remove(); ok(); };
     e.onclick = () => done ? close() : finish();
-    slSfx('bigwin'); rain(130);
+    slSfx('bigwin'); rain(130); if (typeof rung === 'function') rung(); // may choi va test khong nap fx.js
     slTimers.push(setTimeout(() => e.isConnected && close(), ms + 2600));
   });
 }
