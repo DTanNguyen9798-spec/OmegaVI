@@ -80,7 +80,7 @@ Phạm vi: mọi số tiền là giả lập và ghi rõ như vậy trên màn h
 
 ## Hình nhóm A đã xong hết (H1-H5, D1), 24/12 chiều
 - Đã xem trong game bản DEV ở 1024x768 và 375x812: Đêm Trung Thu, ô sảnh, Kho Báu (ngọc nổi rõ trên nền). Ở 1024x768: Thuyền Vượt Sóng, Phỏm. Không lỗi console. Phố Đèn Lồng mới thấy lúc đang chuyển cảnh. Chưa thử điện thoại thật.
-- Còn sửa: Thuyền Vượt Sóng, thuyền ở "Bến" bị cắt mép trái (`mini.js`, ảnh rộng 84 đặt giữa cột 56); lỗi có từ ảnh cũ. Sửa sau khi gộp với cloud.
+- Đã sửa 24/12: thuyền ở "Bến" không còn bị cắt mép (`mini.js`); bánh xe ô sảnh Vòng Quay ghi đúng hệ số thật (x0,5 đến x8 và ô 0).
 - Phiên trên máy đang làm nạp, rút mô phỏng và VIP ở nhánh riêng `claude/nap-rut-mo-phong` (đã xong, xem mục dưới). Cloud đừng làm trùng.
 
 ## Nạp, rút mô phỏng và VIP: XONG mã, review Opus đạt (24/12 chiều)

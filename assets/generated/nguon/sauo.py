@@ -560,20 +560,28 @@ def v_vong():  # banh xe: nhin thang vi quay trong o; o son mai, vanh dong, den 
     moi(mau=56); den_studio(.45); area((0, -7, 2.5), 60, 4, (1, .94, .86))
     g = nhom(px(320, 333))
     vg = vang(.2)
-    cac = [M(c, 0, .5, Specular_IOR_Level=.15, Emission_Color=(*c, 1), Emission_Strength=.28) for c in
-           ((.55, .006, .03), (.012, .008, .012), (.85, .28, .002), (.012, .008, .012), (.002, .22, .09), (.012, .008, .012), (.14, .008, .42), (.012, .008, .012))]
-    so = ['100', '10', '50', '20', '80', '10', '30', '20']
-    n = 8 + 4
-    mau_o = [0, 1, 2, 3, 4, 5, 6, 7, 0, 1, 4, 3]; nhan = ['100', '10', '50', '20', '80', '10', '30', '20', '50', '10', '80', '30']
+    # 12 o theo chieu kim dong ho tu duoi kim: he so va mau theo VQ_GOC / VQ_MAU trong g/vongquay.js, mot nua la o 0
+    nhan = ['x8', '0', 'x2', '0', 'x1,5', '0', 'x3', '0', 'x1', '0', 'x0,5', '0']; n = len(nhan)
+    lin = lambda h: tuple((int(h[k:k + 2], 16) / 255) ** 2.2 for k in (0, 2, 4))
+    mau = {'x8': 'ffc51c', 'x3': 'e8701a', 'x2': 'c4221e', 'x1,5': '6b30b8', 'x1': '117a4c', 'x0,5': '17608f', '0': '2e0d18'}
+    cac = {k: M(lin(c), 0, .5, Specular_IOR_Level=.15, Emission_Color=(*lin(c), 1), Emission_Strength=.28) for k, c in mau.items()}
+    trang = M((1, .93, .80), 0, .4, Emission_Color=(1, .91, .74, 1), Emission_Strength=.9)
+    chu_mau = {'x8': M(lin('3a0c00'), 0, .5), '0': M(lin('c9a0a8'), 0, .5, Emission_Color=(*lin('c9a0a8'), 1), Emission_Strength=.5)}
     r = 2.02
     them(tien([(0, -.30), (2.20, -.30), (2.20, -.02), (0, -.02)], 96), son((.10, .004, .012)), (0, .02, 0), (PI / 2, 0, 0), cha=g)
     for i in range(n):
-        a0, a1 = 2 * PI * i / n, 2 * PI * (i + 1) / n; am = (a0 + a1) / 2
+        am = 2 * PI * i / n; a0, a1 = am - PI / n, am + PI / n  # o x8 nam ngay duoi kim
         P = [(0, 0)] + [(r * math.sin(a0 + (a1 - a0) * j / 10), r * math.cos(a0 + (a1 - a0) * j / 10)) for j in range(11)]
-        tam(P, .14, cac[mau_o[i]], loc=(0, -.02, 0), vat=.012, cha=g)
+        tam(P, .14, cac[nhan[i]], loc=(0, -.02, 0), vat=.012, cha=g)
         ong([(0, -.11, 0), (r * math.sin(a0), -.11, r * math.cos(a0))], [.026, .026], vg, cha=g, doan=2)
-        t = chu(nhan[i], .34, M((1, .80, .36), .2, .35, Emission_Color=(1, .72, .28, 1), Emission_Strength=.8), (1.52 * math.sin(am), -.12, 1.52 * math.cos(am)), .02, cha=g)
-        t.rotation_euler = (Euler((0, am, 0)).to_matrix() @ Euler((PI / 2, 0, 0)).to_matrix()).to_euler()
+        # chu chay doc ban kinh cho to (nua trai lat lai); o duoi kim va o day viet thang, x8 ha thap tranh kim
+        cuoi = len(nhan[i]); co = .46 if cuoi == 1 else .60 if cuoi == 2 else .52
+        dung = i in (0, n // 2); rc = 1.22 if i == 0 else 1.45 if dung else 1.40
+        if dung: co = .52
+        t = chu(nhan[i], co, chu_mau.get(nhan[i], trang), (rc * math.sin(am), -.12, rc * math.cos(am)), .02, font='C:/Windows/Fonts/arialbd.ttf', cha=g)
+        t.data.offset = co * .012
+        q = 0 if dung else am - PI / 2 if am < PI else am + PI / 2
+        t.rotation_euler = (Euler((0, q, 0)).to_matrix() @ Euler((PI / 2, 0, 0)).to_matrix()).to_euler()
     xuyen(2.04, .055, vg, (0, -.10, 0), cha=g)
     them(tien([(2.06, -.06), (2.10, .14), (2.20, .20), (2.33, .16), (2.40, .02), (2.40, -.20), (2.06, -.20)], 128), vg, (0, 0, 0), (PI / 2, 0, 0), cha=g)
     den = phat((1, .80, .42), 6)
@@ -582,8 +590,8 @@ def v_vong():  # banh xe: nhin thang vi quay trong o; o son mai, vanh dong, den 
         cau(.085, (2.22 * math.sin(a), -.22, 2.22 * math.cos(a)), den, cha=g, seg=16)
         xuyen(.095, .022, vg, (2.22 * math.sin(a), -.21, 2.22 * math.cos(a)), cha=g)
     them(tien([(0, .0), (.74, .0), (.74, .14), (.66, .20), (.58, .16), (.52, .22), (0, .34)], 96), vg, (0, -.08, 0), (PI / 2, 0, 0), cha=g)
-    them(tien([(0, 0), (.50, 0), (.46, .10), (0, .16)], 96), son((.34, .004, .02)), (0, -.36, 0), (PI / 2, 0, 0), cha=g)
-    chu('Lộc', .46, M((1, .74, .28), 1, .22), (0, -.56, .0), .025, cha=g)
+    them(tien([(0, 0), (.54, 0), (.50, .08), (0, .11)], 96), M((.20, .002, .012), 0, .7, Specular_IOR_Level=.1), (0, -.36, 0), (PI / 2, 0, 0), cha=g)
+    l = chu('Lộc', .60, M((1, .86, .42), 0, .5, Emission_Color=(1, .80, .34, 1), Emission_Strength=1.5), (0, -.56, .02), .025, font='C:/Windows/Fonts/arialbd.ttf', cha=g)
 
 def v_kim():
     moi(mau=56); den_studio(1.0)
