@@ -1,6 +1,8 @@
 // Chi ban DEV: tro da chuyen len may chu (choi.js) thi nut dat gui len may chu, khong rut o trinh duyet. Nap sau dev/sanh.js.
 // Khach chua dang nhap khong co vi o may chu nen van choi nhu cu.
 (() => {
+  // Cac tro may chu dang rut (test/choi.test.js doi chieu voi choi.js): g/tile.js khong hua no hu cho cac tro nay
+  window.choiTro = ['taixiu', 'baucua', 'xocdia', 'longho', 'baccarat', 'sicbo', 'roulette', 'keno', 'poker', 'thabi', 'denlong', 'trungthu', 'caoboi', 'movang', 'rongbien', 'xuongkeo', 'ruong', 'baicao', 'vongquay', 'thantai', 'khongoc', 'vuontrai', 'caothe', 'xidach', 'caothap', 'hainhip', 'thuyen', 'khobau', 'pokerdoi', 'leothap'];
   let dang = ''; // tro dang cho may chu: chan bam hai lan va doi cua giua chung
   const khoa = tro => { if (dang === tro) document.querySelectorAll('#body button').forEach(b => { b.disabled = true; }); };
   const cong = o => Object.values(o).reduce((a, b) => a + b, 0);
@@ -139,10 +141,10 @@
     ['#kbTake', () => buoc('khobau', 'lay', {}, 0, () => kbLay())],
   ]);
 
-  const pdMoi = (b, g, e) => (g && !g.done) || pdChamDoi(e) ? undefined : buoc('pokerdoi', 'mo', { muc: stake }, muc(), () => pdDienChia());
+  const pdMoi = (b, g, e) => (g && !g.done) || pdChamDoi(e) ? undefined : buoc('pokerdoi', 'mo', { muc: stake }, muc(), () => { pdLuc = performance.now(); pdDienChia(); }); // may chu tra loi cham: cu bam thu hai tinh tu luc bai hien ra
   ganNhieu('pokerdoi', [
     ['#pdChia', pdMoi],
-    ['#pdDoi', (b, g, e) => pdChamDoi(e) ? undefined : buoc('pokerdoi', 'doi', { giu: [...g.giu] }, 0, g2 => pdDienDoi(g2, [0, 1, 2, 3, 4].filter(i => !g2.giu[i])))],
+    ['#pdDoi', (b, g, e) => pdChamDoi(e) ? undefined : buoc('pokerdoi', 'doi', { giu: [...g.giu] }, 0, g2 => { pdLuc = performance.now(); pdDienDoi(g2, [0, 1, 2, 3, 4].filter(i => !g2.giu[i])); })],
   ]);
   ganNhieu('leothap', [
     ['#ltGo', (b, g, e) => { if (ltChan(e)) return; const tu = hdO(hdChon()); return buoc('leothap', 'mo', { muc: stake, lv: ltLv }, muc(), () => ltDienVao(tu)); }],

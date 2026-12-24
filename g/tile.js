@@ -184,10 +184,10 @@ const TILE = (() => {
     x.textContent = `Tỉ lệ trả về lý thuyết của trò này: khoảng ${vi(p)}%${TRO[id].buoc && !LU_VUNG[id] ? ' mỗi bước' : ''}${hu[id] ? ' (chưa tính hũ)' : ''}. Áp dụng như nhau cho mọi người chơi.${TRO[id].buoc ? '' : ' ' + LE}`;
     e.after(x);
   }
-  // Dong luat cua hu. Tai Xiu khi dang nhap o DEV do may chu rut, chua co hu nen khong ghi
+  // Dong luat cua hu. Tro dang do may chu rut (DEV, da dang nhap) chua co hu nen khong ghi
   function vietHu(id) {
     const h = hu[id], body = $('body');
-    if (!h || !body?.querySelectorAll || body.querySelector('.hu-chu') || (id === 'taixiu' && window.choiMayChu?.co())) return;
+    if (!h || !body?.querySelectorAll || body.querySelector('.hu-chu') || (window.choiTro?.includes(id) && window.choiMayChu?.co())) return;
     const [a, b] = traGoc(id).map(v => v + h.x / h.n), x = document.createElement('p'), so = n => n.toLocaleString('vi-VN');
     x.className = 'rule hu-chu';
     x.textContent = `Nổ hũ: mỗi ${laCa(id) ? 'mẻ lưới' : 'ván'} chơi xong có cơ hội 1/${so(h.n)} nhận thêm ${so(h.x)} lần số chip đã đặt trong ${laCa(id) ? 'mẻ' : 'ván'} đó. Máy rút ngẫu nhiên sau kết quả, như nhau cho mọi người. Tính cả hũ, tỉ lệ trả về lý thuyết ${TRO[id] ? '' : 'ước tính '}${a === b ? `khoảng ${phan(a)}` : `từ ${phan(a)} đến ${phan(b)}`}.`;

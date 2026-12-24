@@ -469,3 +469,8 @@ test('lo 5: van sap san cua DEV chay o may chu', async t => {
     assert.ok(r.v.done && !r.v.fell, lv); assert.equal(r.v.n, 8);
   }
 });
+
+test('ban DEV: danh sach tro may chu o trinh duyet khop choi.js (g/tile.js dua vao de khong hua no hu)', () => {
+  const s = fs.readFileSync(path.join(__dirname, '../dev/choi.js'), 'utf8').match(/window\.choiTro = (\[[^\]]*\])/)[1];
+  assert.deepEqual(JSON.parse(s.replace(/'/g, '"')).sort(), [...Object.keys(LUAT), ...Object.keys(require('../choi.js').NHIEU)].sort());
+});
