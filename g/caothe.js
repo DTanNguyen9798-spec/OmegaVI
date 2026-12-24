@@ -10,18 +10,18 @@ const CT_TEN = ['Vương miện', 'Viên ngọc', 'Chuông vàng', 'Đèn lồng
 const ctRtp = () => CT_HE.reduce((s, x, i) => s + x * CT_W[i], 0) / 1e4;
 const ctSo = (x, le = 4) => String(+x.toFixed(le)).replace('.', ',');
 
-function ctHang() {
-  let r = rnd(1e4);
+function ctHang(boc = rnd) {
+  let r = boc(1e4);
   for (let k = 0; k < CT_W.length; k++) if ((r -= CT_W[k]) < 0) return k;
   return -1;
 }
-function ctXep(k) {
+function ctXep(k, boc = rnd) {
   const bo = CT_W.flatMap((_, i) => i === k ? [] : [i, i]), n = k < 0 ? 9 : 6;
-  for (let i = 0; i < n; i++) { const j = i + rnd(bo.length - i); [bo[i], bo[j]] = [bo[j], bo[i]]; }
+  for (let i = 0; i < n; i++) { const j = i + boc(bo.length - i); [bo[i], bo[j]] = [bo[j], bo[i]]; }
   const o = bo.slice(0, n);
   if (k < 0) return o;
   o.push(k, k, k);
-  for (let i = 8; i; i--) { const j = rnd(i + 1); [o[i], o[j]] = [o[j], o[i]]; }
+  for (let i = 8; i; i--) { const j = boc(i + 1); [o[i], o[j]] = [o[j], o[i]]; }
   return o;
 }
 // Hang trung doc tu 9 o: hinh co du 3 cai; -1 neu khong
@@ -83,6 +83,11 @@ function ctPhu(g) {
   requestAnimationFrame(ve); // cho cua so mo xong moi do duoc co
 }
 
+// Cu cham tre vao nut vua doi tu "Mo het" sang "Mua the", hoac con the chua mo: khong mua
+const ctChan = e => !!(e?.isTrusted && performance.now() - ctXong < 600) || ctCho(w.live.caothe);
+// Dien the vua mua (da nam o w.live.caothe): dung chung voi the do may chu rut (dev/choi.js)
+function ctDienMua() { ctMuaLuc = performance.now(); PLAY.caothe(); window.sfx?.('deal', .5); }
+
 PLAY.caothe = (msg = '') => {
   const g = w.live.caothe, cho = ctCho(g), k = g ? ctDoc(g.o) : -1, p = typeof TILE === 'object' ? TILE.nay.caothe : undefined;
   const o = Array.from({ length: 9 }, (_, i) => g ? `<span class="${!cho && g.o[i] === k ? 'trung' : ''}"${cho ? '' : ` role="img" aria-label="${CT_TEN[g.o[i]]}"`}>${ctSvg(g.o[i])}</span>` : '<span class="trong">?</span>').join('');
@@ -112,13 +117,12 @@ PLAY.caothe = (msg = '') => {
   }
   onStake(() => PLAY.caothe());
   $('ctMua').onclick = e => {
-    if (e?.isTrusted && performance.now() - ctXong < 600) return;
-    if (ctCho(w.live.caothe)) return;
+    if (ctChan(e)) return;
     if (!pay(stake)) return PLAY.caothe(need);
     const bet = stake, hang = ctHang(), he = hang < 0 ? 0 : CT_HE[hang], back = tron(bet * he);
     w.live.caothe = { bet, o: ctXep(hang), he, back, done: true, mo: false };
     settle('caothe', bet, back); // settle luu luon ca the
-    ctMuaLuc = performance.now(); PLAY.caothe(); window.sfx?.('deal', .5);
+    ctDienMua();
   };
 };
 

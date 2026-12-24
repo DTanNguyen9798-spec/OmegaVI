@@ -19,3 +19,5 @@
 ## 24/12/2026
 - Xong: gộp công việc cloud; ô sảnh mới cho Rồng Hổ, Xóc Đĩa, Mini Poker, Cao Thấp, Thả Bi; hết phải cuộn mới thấy nút chơi ở các màn thấp đã đo; cua đồng riêng cho Sông Nước Miền Tây. node --test 418/418.
 - Còn: thử điện thoại thật; băng quảng cáo Rồng Hổ vẫn cảnh cũ; chụp bảng cá, bảng slot, bàn Live.
+
+- 24/12 (đợt 2): hình mới Diều, Baccarat, Tiến Lên, Xì Dách; cá sặc sỡ; nổ cá chết, sóng nước, chọn sảnh, đổi pháo; quản trị chỉnh mức sảnh và pháo (Opus review). Chủ dự án chốt: kỹ năng khi cầm pháo giữ tính như súng thường. Còn chờ: nhịp bắn chung. Chưa thử điện thoại thật.

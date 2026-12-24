@@ -44,7 +44,7 @@ PLAY.baicao = (msg = 'Chọn mức rồi chia bài') => {
   const p = typeof TILE === 'object' ? TILE.nay.baicao : undefined;
   $('body').innerHTML = `<h2>Bài Cào</h2>${balance()}<div class="bc-ban">${hopBai}${bcHang('nc', 'Nhà cái', v?.cai, v?.b, kq < 0 ? 'an' : kq > 0 ? 'kem' : '')}
     <p class="bc-giua">${v ? `<span class="coc" ${kq > 0 ? 'data-coc' : ''}><img src="${chipAnh(v.bet)}" alt=""><b>${fmt(v.bet)}</b></span>` : 'Ba lá so nút'}</p>${bcHang('toi', 'Bạn', v?.me, v?.a, kq > 0 ? 'an' : kq < 0 ? 'kem' : '')}</div>
-    <p class="msg" role="status">${msg}</p>${chipsRow()}<button class="go" id="deal">Chia bài</button>
+    <p class="msg" role="status">${msg}</p>${chipsSanh('baicao')}<button class="go" id="deal">Chia bài</button>
     <div class="bc-bang"><span>Thắng<b>x${bcSo(BC3_HE.thang)}</b></span><span>Thắng bằng Ba Tây<b>x${bcSo(BC3_HE.batay)}</b></span><span>Bằng điểm<b>Hoàn chip</b></span></div>
     <p class="rule">Bạn và nhà cái mỗi bên ba lá. Điểm là hàng đơn vị của tổng ba lá: A tính 1, 2 đến 9 theo số, 10 J Q K tính 0.</p>
     <p class="rule">Ba lá đều là J, Q, K là Ba Tây, lớn nhất. Sau đó 9 nút xuống 1 nút, thấp nhất là Bù (0 nút). Không so chất.</p>
@@ -57,8 +57,14 @@ PLAY.baicao = (msg = 'Chọn mức rồi chia bài') => {
     for (let i = 0; i < 3; i++) { me.push(d.pop()); cai.push(d.pop()); }
     const x = bcXet(me, cai), bet = stake, back = x.he === 1 ? bet : tron(bet * x.he), net = back - bet;
     settle('baicao', bet, back);
-    bcCu = { ...x, me, cai, bet };
-    PLAY.baicao(`${x.kq ? (x.kq > 0 ? 'Bạn hơn điểm' : 'Nhà cái hơn điểm') : 'Bằng điểm'}. ${outcome(net)}`);
+    bc3Dien(me, cai, bet, back);
+  };
+};
+// Dien lai mot van da chot: dung chung voi van do may chu rut (dev/choi.js)
+function bc3Dien(me, cai, bet, back) {
+  const x = bcXet(me, cai), net = back - bet;
+  bcCu = { ...x, me, cai, bet };
+  PLAY.baicao(`${x.kq ? (x.kq > 0 ? 'Bạn hơn điểm' : 'Nhà cái hơn điểm') : 'Bằng điểm'}. ${outcome(net)}`);
     if (still()) return reveal(0, 'bai', net, bet);
     stopReveal();
     const M = trongBody('.hang.toi .la'), C = trongBody('.hang.nc .la');
@@ -67,8 +73,7 @@ PLAY.baicao = (msg = 'Chọn mức rồi chia bài') => {
     C.forEach(e => e.classList.add('up'));
     C.forEach((e, i) => { chiaBai(e, 1250 + i * 90, { bay: false }); sau(1250 + i * 90, () => e.classList.remove('up')); });
     reveal(1900, 'bai', net, bet);
-  };
-};
+}
 
 // Hinh o sanh: ba la J Q K xoe tren dia son mai
 ART.baicao = () => halo(80, 60, 80) + '<ellipse cx="80" cy="94" rx="66" ry="22" fill="#3a0a10" stroke="url(#gGold)" stroke-width="3"/>'

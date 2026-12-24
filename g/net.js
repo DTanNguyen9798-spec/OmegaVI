@@ -134,9 +134,10 @@
   // Van do may chu rut ket qua (choi.js). Mat mang thi gui lai cung ma, may chu khong tinh hai lan
   window.choiMayChu = {
     co: () => !!cur,
-    dat: (tro, cuoc) => queue(async () => {
+    // uid: ban ca gui sau luc bam nen kem nguoi da ban, khong tinh sang tai khoan vua dang nhap o tab khac
+    dat: (tro, cuoc, uid) => queue(async () => {
       await flush();
-      if (!cur) return { ok: false, error: 'Hãy đăng nhập lại' };
+      if (!cur || (uid && cur.id !== uid)) return { ok: false, error: 'Hãy đăng nhập lại' };
       if (dirty) return { ok: false, error: 'Không nối được máy chủ' };
       const goi = { uid: cur.id, ver, ma: crypto.randomUUID(), tro, cuoc };
       let r;
@@ -146,22 +147,32 @@
         r = await api('POST', 'choi', goi);
         if (r.status && r.status < 500) break;
       }
+      // Thu dieu / chot dieu dang bay, ban ca: lech phien ban (tab khac, vua mat mang) thi nap ban moi tai cho, khong dong tro, gui lai mot lan
+      if (r.status === 409 && r.w && (uid || (tro === 'dieu' && cuoc.viec !== 'mo')) && r.user?.id === cur.id) {
+        cur = r.user; ver = r.ver; w = { ...blank(), ...r.w }; sent = JSON.stringify(w); dirty = false;
+        r = await api('POST', 'choi', { ...goi, ver, ma: crypto.randomUUID() });
+      }
       busy = '';
       if (!r.ok) {
         if (!refused(r) && !r.status) { r.error = 'Mất kết nối. Nếu ván đã được tính, số chip sẽ tự cập nhật khi có mạng lại.'; ver = -1; queue(sync); } // -1: lan toi buoc phai lay ban moi
         return r;
       }
       // Cong chenh lech, khong ghi de: trong luc cho co the vua doi muc khac cua ban luu
-      const net = r.tra - r.dat;
+      const hu = r.hu || 0, net = r.tra + hu - r.dat; // hu: thuong no hu may chu rut
       ver = r.ver; w.chip += net;
-      const so = w.so?.[tro] || [0, 0, 0]; w.so = { ...w.so, [tro]: [so[0] + r.dat, so[1] + r.tra, so[2] + 1] }; // may chu da cong y nhu vay
-      if (r.kb) w.devBu = (w.devBu || 0) + net;
-      else {
-        w.played++; w.log = [[tro, net], ...w.log].slice(0, 20);
+      // Tro nhieu buoc (kq.nhieu): van do la phan may chu cho thay; so van, lich su chi ghi khi van xong (tong: ca van da dat)
+      const n = r.kq?.nhieu ? r.kq : null, xong = !n || !!n.live?.done && !n.lai, tong = n ? n.tong : r.dat, thu = n?.thu ?? r.tra; // thu: me ca da nhan chip tung loat truoc khi keo luoi
+      if (n) { if (n.live) w.live = { ...w.live, [tro]: n.live }; else if (w.live[tro]?.may) delete w.live[tro]; }
+      else if (r.kq?.live) w.live = { ...w.live, [tro]: r.kq.live }; // tro mot buoc co de lai van (the cao)
+      if (xong) { const so = w.so?.[tro] || [0, 0, 0]; w.so = { ...w.so, [tro]: [so[0] + tong, so[1] + thu + hu, so[2] + 1] }; } // may chu da cong y nhu vay
+      if (r.kb) w.devBu = (w.devBu || 0) + (n?.bu ?? net);
+      else if (xong) {
+        w.played++; w.log = [[tro, thu + hu - tong], ...w.log].slice(0, 20);
         skTien(w.prog, activePromos(), tro);
       }
       if (!dirty) sent = JSON.stringify(w); // ban luu da khop voi may chu, khoi gui lai
       save();
+      if (hu) setTimeout(() => TILE.anHu(hu, tong)); // sau khi tro bat dau dien ket qua
       return r;
     }),
   };
