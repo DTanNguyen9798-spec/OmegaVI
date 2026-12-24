@@ -11,7 +11,7 @@ async function may(t, tao) {
   let so = 0;
   const nguoi = () => {
     const n = 'thu' + ++so, id = Number(app.q('INSERT INTO players(name, key, salt, hash, w, created, seen) VALUES(?, ?, ?, ?, ?, ?, ?)').run(n, n, Buffer.alloc(16), Buffer.alloc(32), JSON.stringify(blank()), Date.now(), Date.now()).lastInsertRowid), tk = crypto.randomBytes(32).toString('base64url');
-    app.q('INSERT INTO sessions VALUES(?, ?, ?, ?)').run(crypto.createHash('sha256').update(tk).digest('hex'), 'p', id, Date.now() + 1e7);
+    app.q('INSERT INTO sessions(token, kind, uid, expires) VALUES(?, ?, ?, ?)').run(crypto.createHash('sha256').update(tk).digest('hex'), 'p', id, Date.now() + 1e7);
     const cookie = `ov_choi${tao === taoTest ? '' : '_dev'}=${tk}`, goi = async (m, p, b = {}) => { const r = await fetch(`${o}/api/${p}`, { method: m, headers: { cookie, origin: o, 'content-type': 'application/json' }, body: m === 'GET' ? undefined : JSON.stringify({ uid: id, ver: app.q('SELECT ver FROM players WHERE id = ?').get(id).ver, ...b }) }); return { status: r.status, j: await r.json() }; };
     return { id, goi, vi: () => JSON.parse(app.q('SELECT w FROM players WHERE id = ?').get(id).w) };
   };

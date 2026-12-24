@@ -107,7 +107,7 @@ const TU = {
 
 // sanh: { tro: [muc duoc phep] } cua cac tro quan tri da dat muc rieng (quantri.js mucHop). giaPhao: { tro: gia vien phao / muc dan }
 // chinh: cac tro dang hay vua doi muc tra (quantri.js), bang he so goc o tren khong con dung nen bo qua cac phep so theo he so
-function soi(cu, moi, { bu = 0, now = Date.now(), chinh = new Set(), sanh = {}, giaPhao = {}, giaiMax } = {}) { // giaiMax: o vong quay cao nhat (DEV chinh duoc)
+function soi(cu, moi, { bu = 0, now = Date.now(), chinh = new Set(), sanh = {}, giaPhao = {}, dev = false, giaiMax } = {}) { // giaiMax: o vong quay cao nhat (DEV chinh duoc)
   const ra = [], bao = (ma, nd, chip = 0) => ra.push({ ma, nd, chip: Number.isSafeInteger(Math.round(chip)) ? Math.round(chip) : 0 });
   try {
     const van = moi.played - cu.played;
@@ -120,7 +120,7 @@ function soi(cu, moi, { bu = 0, now = Date.now(), chinh = new Set(), sanh = {}, 
     for (let k = 0; k <= L.length; k++) {
       const cuoi = L.slice(k);
       if (cuoi.length !== Math.min(C.length, 20 - k) || !bang(cuoi, C.slice(0, cuoi.length))) continue;
-      const l = soiVan(cu, moi, L.slice(0, k), { bu, now, chinh, sanh, giaPhao, du: k < 20 || van <= 20, van, giaiMax });
+      const l = soiVan(cu, moi, L.slice(0, k), { bu, now, chinh, sanh, giaPhao, dev, du: k < 20 || van <= 20, van, giaiMax });
       if (!nhat || l.length < nhat.length) nhat = l;
       if (!l.length) break;
     }
@@ -129,7 +129,7 @@ function soi(cu, moi, { bu = 0, now = Date.now(), chinh = new Set(), sanh = {}, 
   } catch { bao('hinh_dang', 'Ván đang dở có hình dạng lạ, không đọc được', (moi.chip || 0) - (cu.chip || 0)); }
   return ra;
 }
-function soiVan(cu, moi, them, { bu, now, du, van, chinh, sanh, giaPhao, giaiMax = 100 }) {
+function soiVan(cu, moi, them, { bu, now, du, van, chinh, sanh, giaPhao, dev, giaiMax = 100 }) {
   const ra = [], nho = them.filter(([g]) => laLuoi(moi.live[g])).length; // van dat duoi 10 chip khong tang so van: chi ban ca co
   if (van >= 0 && van <= 20 && (them.length < van || them.length - van > nho)) ra.push(['so_van', `Số ván tăng ${van} nhưng lịch sử thêm ${them.length} dòng`]);
 
@@ -154,7 +154,7 @@ function soiVan(cu, moi, them, { bu, now, du, van, chinh, sanh, giaPhao, giaiMax
 
   for (const [id, a] of Object.entries(cu.live)) {
     const b = moi.live[id];
-    if (!mo(a) || a.dev || b?.dev) continue; // dev: van sap san o ban Dev, khong ghi lich su
+    if (!mo(a) || (dev && (a.dev || b?.dev))) continue; // chi tin dau nay o ban DEV, o LIVE nguoi choi tu gan duoc. dev: van sap san o ban Dev, khong ghi lich su
     if (bang(a, b)) continue; // khong doi gi (van do may chu giu thi trinh duyet chi co phan duoc thay, khong tinh lai duoc)
     const xong = them.filter(l => l[0] === id).length, sua = nd => ra.push(['van_do', `${id}: ${nd}`]);
     if (!isObj(b)) { sua('ván đang dở biến mất'); continue; }
@@ -168,7 +168,7 @@ function soiVan(cu, moi, them, { bu, now, du, van, chinh, sanh, giaPhao, giaiMax
     const loi = chinh.has(id) && ['caothap'].includes(id) ? '' : DO[id]?.(a, b); if (loi) sua(loi);
   }
   for (const [id, b] of Object.entries(moi.live)) {
-    if (!isObj(b) || b.dev || bang(b, cu.live[id])) continue;
+    if (!isObj(b) || (dev && b.dev) || bang(b, cu.live[id])) continue;
     if (laLuoi(b)) {
       const ca = tong(Object.values(b.got)), vien = Math.max(...sanh[id] || [5000]), phi = b.phi ?? 0; // phi: phi doi sang phao, nam trong b.bet
       const gia = Math.ceil(vien * (giaPhao[id] || 1)); // gia x1,5 voi muc le: trinh duyet lam tron len (luGia)
