@@ -441,20 +441,39 @@ def v_the():
     ng = ngoc_m((.60, .004, .02))
     for x in (-1.0, 0, 1.0):
         vuong_mien((x, -.20, .60), .40, vg, ng).parent = g
-    # lop phu cao bac, da cao mot duong lo vang
-    bac = mat('bac', (.55, .56, .60), 1, .38)
-    m, b, nt = bac
-    n = nhieu(nt, 22, 4); go_noi(nt, b, n, .5, .03)
-    nt.links.new(dai(nt, nhieu(nt, 2.5, 8), [(.35, (.30, .30, .34)), (.65, (.72, .72, .78))]), b.inputs['Base Color'])
-    random.seed(3)
-    tren = [(-1.45 + 2.9 * i / 18, -.18 + .30 * math.sin(i * .55) + R(-.14, .14)) for i in range(19)]
-    tam(tren + [(1.45, -1.52), (-1.45, -1.52)], .07, m, loc=(0, -.16, 0), vat=.015, cha=g)
-    ong([(x, -.21, z + .01) for x, z in tren], [.028] * 19, M((.9, .9, .95), 1, .15), cha=g, doan=4)
-    for x0, z0, x1, z1 in ((-1.1, -1.05, .1, -.62), (.0, -1.30, 1.15, -.88)):
-        ong([(x0, -.205, z0), ((x0 + x1) / 2, -.22, (z0 + z1) / 2), (x1, -.205, z1)], [.015, .09, .015], vang(.3), cha=g)
-    for i in range(70):
-        x, z = R(-1.3, 1.3), R(-1.95, -1.05) if i % 2 else R(-.7, -.3)
-        cau(R(.012, .035), (x, -.24, z), M((.8, .8, .85), 1, .3), cha=g, seg=8)
+    # o cao: khung vang, ruot kem vang co da quy, phu bac in chu CAO, mot vet cao zic zac va dong xu dang cao
+    zg = -1.02
+    tam(bo(1.46, .72, .12), .06, M((1, .70, .20), .7, .3, Emission_Color=(1, .62, .12, 1), Emission_Strength=.45), loc=(0, -.13, zg), vat=.015, cha=g)
+    do_ = ngoc_m((.75, .004, .03))
+    for i in range(5):
+        cau(.20, (-1.04 + i * .52, -.17, zg - (.20 if i % 2 else -.10)), do_, sc=(.85, .35, 1.15), cha=g, seg=6)
+    m, b, nt = mat('bac', (.6, .62, .68), 1, .36)
+    go_noi(nt, b, nhieu(nt, 22, 4), .35, .02)
+    nt.links.new(dai(nt, nhieu(nt, 2.0, 8), [(.35, (.48, .49, .55)), (.65, (.86, .87, .92))]), b.inputs['Base Color'])
+    vet = [(1.20, .50), (-.05, .24), (1.10, .02), (.02, -.30), (.78, -.40)]   # (x, z so voi tam o)
+    def cach(x, z):
+        d = 9
+        for (x0, z0), (x1, z1) in zip(vet, vet[1:]):
+            vx, vz = x1 - x0, z1 - z0; t = max(0, min(1, ((x - x0) * vx + (z - z0) * vz) / (vx * vx + vz * vz)))
+            d = min(d, math.hypot(x - x0 - t * vx, z - z0 - t * vz))
+        return d
+    nx, nz, w, h = 220, 108, 2.84, 1.36
+    v = [(-w / 2 + w * i / nx, 0, -h / 2 + h * j / nz) for j in range(nz + 1) for i in range(nx + 1)]
+    f = []
+    for j in range(nz):
+        for i in range(nx):
+            x, z = -w / 2 + w * (i + .5) / nx, -h / 2 + h * (j + .5) / nz
+            if cach(x, z) > .185 + .07 * mnoise.noise(Vector((x * 9, z * 9, 0))):
+                k = j * (nx + 1) + i; f.append((k, k + 1, k + nx + 2, k + nx + 1))
+    o = them(luoi_me(v, f), m, (0, -.235, zg), cha=g); so = o.modifiers.new('s', 'SOLIDIFY'); so.thickness = .045; so.offset = 0
+    chu('CÀO', .62, son((.06, .004, .09), .25), (-.78, -.27, zg), .012, font='C:/Windows/Fonts/arialbd.ttf', cha=g)
+    P = [(x, -.20, z + zg) for x, z in bo(1.46, .72, .12)]; ong(P + P[:1], [.055] * (len(P) + 1), vg, cha=g, doan=2)
+    bot = M((.9, .92, .98), .6, .3, Emission_Color=(.75, .78, .85, 1), Emission_Strength=.25); random.seed(3)
+    for i in range(110):
+        x0, z0 = vet[-1]
+        x, z = x0 + R(-.8, .4), z0 + R(-.3, .1) + zg
+        cau(R(.014, .048), (x, -.30 - R(0, .12), z), bot, sc=(1.4, .5, .7), cha=g, seg=6, rot=(0, R(0, PI), 0))
+    dong_xu((vet[-1][0] - .02, -.62, zg + vet[-1][1] - .16), .50, (math.radians(62), math.radians(12), math.radians(-24)), vang(.2, (.95, .66, .18))).parent = g
 
 def v_xu():
     moi(mau=48); den_studio(1.0); vg = vang(.18)

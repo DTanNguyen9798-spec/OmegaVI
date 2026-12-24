@@ -43,7 +43,7 @@ Xong:
 - H3: 5 hình rv*. H4: mameo.
 
 Dở (dùng được nhưng chưa phải bản cuối):
-- H2: 23 lớp ô sảnh đã thay nhưng render nửa độ phân giải. Chỉnh bánh xe Vòng Quay nhạt, chữ "GIỮ" và "9" tối, lá J/K bị che, ong và chữ "OMEGA" nhỏ đã nằm trong `nguon/sauo.py`, chỉ cần render lại. Ô Cào Thẻ xem thử còn khó hiểu (lớp bạc), nên xem lại.
+- H2: ĐÃ XONG 23 lớp đủ cỡ, dựng lại ô Cào Thẻ (24/12, chưa xem trong game). Còn yếu: mũ và cuốc ở Leo Tháp như dán thêm; chữ "Lộc" ở Vòng Quay tối; số trên bánh xe (10-100) không khớp hệ số thật của trò (x0,5-x8).
 - H4 macu, makhi, H5 ththuyen: ĐÃ XONG đủ cỡ (24/12, chưa xem trong game).
 
 Chưa làm:
