@@ -283,6 +283,12 @@ Khi rút, # chip đổi # USD giả lập.|When you withdraw, # chips equal # si
 Số tiền quá nhỏ, chưa đổi được chip nào.|The amount is too small for even one chip.
 Nội dung có dãy số dài giống số tài khoản hay số điện thoại. Hãy xóa dãy số đó, chỉ ghi tên tài khoản.|The note has a long number that looks like an account or phone number. Remove it and write only the account name.
 Tài khoản còn lệnh rút giả lập đang chờ. Hủy lệnh đó trong trang Nạp, rút và VIP rồi xóa.|This account still has a pending simulated withdrawal. Cancel it on the Deposit, withdraw and VIP page, then delete.
+Cam kết ván này|This round's commitment
+Đang lấy cam kết…|Getting the commitment…
+Chưa lấy được cam kết. Vẫn đặt được, biên lai sẽ ghi bạn chưa nhận cam kết.|Could not get the commitment. You can still bet; the receipt will say you had not received it.
+Máy chủ đã khóa hạt của ván bằng mã này trước khi bạn đặt.|The server locked this round's seed with this code before you bet.
+Xem biên lai|View receipts
+Tài khoản này đã bị xóa.|This account has been deleted.
 `;
 for (const l of VH_TU.trim().split('\n')) { const i = l.indexOf('|'); if (!enMap.has(l.slice(0, i))) enMap.set(l.slice(0, i), l.slice(i + 1)); } // tep g/ngu<ma>.js co the da nap truoc
 // g/en.js da dich trang truoc khi co cac dong tren: quet lai chu co san (tieng Anh; ngon ngu khac quet sau khi nap xong tep)

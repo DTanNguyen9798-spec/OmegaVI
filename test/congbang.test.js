@@ -201,3 +201,69 @@ test('Casino Live: cam ket truoc khi dat, mo hat sau van, hat khach cua ca ban, 
   assert.equal((await a.goi('GET', 'congbang/live?ban=khongco')).status, 404);
   assert.deepEqual(app.casino.kiem(), []);
 });
+
+// Trang ban VIP chay that trong vm: goi(duong, than) la may chu, sk(ten, du lieu) la goi SSE
+function trangVip(goi) {
+  const o = new Map(), kho = new Map(), sk = {}, nut = { d: {}, h: {}, t: {} };
+  const the = () => ({ textContent: '', innerHTML: '', classList: { toggle() {} }, thuoc: {}, toggleAttribute(k, v) { this.thuoc[k] = v; } });
+  for (const [k, b] of Object.entries(nut)) { const s = the(); Object.assign(b, the(), { dataset: { cua: k }, querySelector: () => s }); }
+  const $ = id => { if (id === 'ban' && !o.has('trang')) return null; if (!o.has(id)) o.set(id, the()); return o.get(id); };
+  const bao = [];
+  const api = async (p, b) => { const r = await goi(p, b); if (r.status !== 200) throw Object.assign(new Error(r.json.error), { status: r.status }); return r.json; };
+  const c = { $, api, fmt: String, bao: t => bao.push(t), loiTrang: e => { throw e; }, crypto: crypto.webcrypto, AbortSignal, setInterval() {}, setTimeout: (f, n) => setTimeout(f, n / 100), clearTimeout,
+    fetch: async u => ({ json: async () => (await goi(u.replace('/api/', ''))).json }), document: { querySelectorAll: s => s === '[data-cua]' ? Object.values(nut) : [] },
+    localStorage: { getItem: k => kho.get(k) ?? null, setItem: (k, v) => kho.set(k, v) }, EventSource: class { addEventListener(t, f) { sk[t] = f; } close() {} } };
+  require('node:vm').runInNewContext(fs.readFileSync(path.join(__dirname, '..', 'banvip-web.js'), 'utf8'), c);
+  return { $, nut, bao, kho, nho: () => JSON.parse(kho.get('ov_camket') ?? '{}'), sk: (t, d) => sk[t]({ data: JSON.stringify(d) }), cho: (ms = 30) => new Promise(r => setTimeout(r, ms)) };
+}
+const CHUP = { pha: 'dat', van: 1, con: 9000, kq: null, cau: [] };
+
+test('ban VIP: trang gui kem cam ket dang hien va hat, bien lai ghi da nhan cam ket, may nho dung ma van', async t => {
+  const { app, goi, nguoi } = await mo(t, taoDev, { live: { nhip: { dat: 1500, khoa: 40, xem: 60, dien: .01, gom: 10 } } }), a = await nguoi('cbv_1'), NR = require('../naprut.js');
+  await require('../server.js').setAdmin(app, 'quan_ly', 'mat-khau-thu-1');
+  const q = await goi('POST', 'admin/login', { name: 'quan_ly', pass: 'mat-khau-thu-1' });
+  const cau = await goi('POST', 'admin/nr/cau', { reason: 'thử nghiệm', ...structuredClone(NR.CAU), vip: { dong: 100, bac: 200, vang: 300, kimcuong: 400 } }, q.ck); assert.equal(cau.status, 200, cau.json.error);
+  await a.goi('POST', 'ch/tuoi', { du18: true });
+  await a.goi('POST', 'nr/chuyen', { uid: a.id, key: crypto.randomUUID(), tk: 1, tien: 500, nd: 'cbv_1' });
+  const nap = await a.goi('POST', 'live/nap', { uid: a.id, ver: app.q('SELECT ver FROM players WHERE id = ?').get(a.id).ver, so: 5000 }); assert.equal(nap.status, 200, nap.json.error);
+  const port = app.server.address().port, sse = http.get({ host: '127.0.0.1', port, path: '/api/live/nghe?ban=longho-vip', agent: false, headers: { cookie: a.ck } }, s => { s.resume(); s.on('error', () => {}); }); sse.on('error', () => {}); t.after(() => sse.destroy());
+  const b = app.casino.ban['longho-vip']; for (let i = 0; i < 200 && b.pha !== 'dat'; i++) await new Promise(r => setTimeout(r, 10));
+  const p = trangVip((d, than) => a.goi(than ? 'POST' : 'GET', d, than)); await p.cho();
+  p.sk('chup', { ...CHUP, van: b.van }); p.sk('toi', { uid: a.id, chip: 5000, cua: {}, dat: 0 });
+  for (let i = 0; i < 50 && p.nut.d.disabled; i++) await p.cho(10);
+  const ck = p.$('ck').textContent, ma = `live:longho-vip:${b.van}`; assert.match(ck, /^[0-9a-f]{64}$/); assert.ok(p.$('ckNgan').textContent.startsWith(ck.slice(0, 12)));
+  p.nut.d.onclick(); for (let i = 0; i < 50 && !p.nho()[ma]; i++) await p.cho(10);
+  let v; for (let i = 0; i < 300 && !(v = (await a.goi('GET', 'bienlai/mot?van=' + ma)).json.congBang)?.hat; i++) await p.cho(10);
+  assert.equal(v.thay, true); assert.equal(v.camKet, ck); assert.equal(v.trangThai, 'kiem_duoc'); assert.match(v.hatCuaBan, /^[0-9a-f]{32}$/); tinhLai(v);
+  assert.deepEqual(p.nho(), { [ma]: { c: ck, h: v.hatCuaBan } });
+});
+
+test('ban VIP: qua van moi khi dang lay cam ket hay dang gui, khong dung cam ket va ket qua cua van cu', async () => {
+  const hoi = [], dat = [];
+  const p = trangVip((d, b) => d === 'nr/vip' ? { status: 200, json: { vip: { ban: true } } } : new Promise(r => (b ? dat : hoi).push({ b, tra: (json, status = 200) => r({ status, json }) })));
+  await p.cho(); p.sk('chup', CHUP);
+  assert.equal(p.nut.d.disabled, true); p.nut.d.onclick(); assert.equal(dat.length, 0, 'chua hien cam ket thi chua gui');
+  p.sk('van', { van: 2, con: 9000 }); await p.cho(5); hoi[0].tra({ van: 1, camKet: 'a'.repeat(64) }); await p.cho();
+  assert.equal(p.nut.d.disabled, true); assert.equal(p.$('ck').textContent, '');
+  hoi[1].tra({ van: 2, camKet: 'b'.repeat(64) }); await p.cho(); assert.equal(p.nut.d.disabled, false);
+  p.nut.d.onclick(); p.nut.h.onclick(); assert.deepEqual(dat.map(x => [x.b.van, x.b.camKet]), [[2, 'b'.repeat(64)], [2, 'b'.repeat(64)]]); assert.equal(dat[0].b.hatKhach, dat[1].b.hatKhach, 'moi van mot hat');
+  // Lenh cua van 2 tra loi khi trang da o van 3
+  p.sk('van', { van: 3, con: 9000 }); p.sk('toi', { van: 3, chip: 50, cua: {}, dat: 0 }); dat[0].tra({ van: 2, chip: 7, cua: { d: 100 }, dat: 100 }); dat[1].tra({ error: 'Đã khóa cược, đợi ván sau.' }, 409); await p.cho();
+  assert.equal(p.$('chip').textContent, '50'); assert.equal(p.nut.d.querySelector().textContent, ''); assert.equal(p.bao.at(-1), 'Đã khóa cược, đợi ván sau.');
+  assert.deepEqual(p.nho(), { 'live:longho-vip:2': { c: 'b'.repeat(64), h: dat[0].b.hatKhach } });
+  hoi[2].tra({ van: 3, camKet: 'c'.repeat(64) }); await p.cho(); p.nut.t.onclick(); assert.equal(dat[2].b.camKet, 'c'.repeat(64)); assert.notEqual(dat[2].b.hatKhach, dat[0].b.hatKhach);
+});
+
+test('ban VIP: khong lay duoc cam ket thi bao, van dat duoc, khong nhan la da thay; tu thu lai; bo nho giu 300 van', async () => {
+  let ck = {}; const dat = [];
+  const p = trangVip(async (d, b) => { if (d === 'nr/vip') return { status: 200, json: { vip: { ban: true } } }; if (b) { dat.push(b); return { status: 200, json: { van: b.van, chip: 1, cua: {}, dat: 100 } }; } if (!ck) throw new Error('mat mang'); return { status: 200, json: ck }; });
+  ck = null; await p.cho(); p.sk('chup', CHUP); await p.cho();
+  assert.equal(p.nut.d.disabled, false); assert.match(p.$('ckNgan').textContent, /^Chưa lấy được cam kết/);
+  p.nut.d.onclick(); await p.cho(); assert.equal('camKet' in dat[0], false); assert.equal('hatKhach' in dat[0], false); assert.deepEqual(p.nho(), {});
+  ck = { van: 1, camKet: 'a'.repeat(64) }; p.sk('chup', CHUP); await p.cho(60); p.nut.d.onclick(); assert.equal('camKet' in dat[1], false, 'da dat khi chua thay thi ca van la chua thay');
+  ck = null; p.sk('van', { van: 2, con: 9000 }); await p.cho(5); ck = { van: 2, camKet: 'b'.repeat(64) }; await p.cho(80);
+  p.kho.set('ov_camket', JSON.stringify(Object.fromEntries(Array.from({ length: 300 }, (_, i) => ['cu-' + i, { c: '', h: '' }]))));
+  p.nut.d.onclick(); await p.cho(); assert.equal(dat[2].camKet, 'b'.repeat(64));
+  const n = Object.keys(p.nho()); assert.equal(n.length, 300); assert.equal(n[0], 'cu-1'); assert.equal(n.at(-1), 'live:longho-vip:2');
+  p.kho.set('ov_camket', '{hong'); p.nut.d.onclick(); await p.cho(); assert.equal(dat.length, 4); assert.equal(p.kho.get('ov_camket'), '{hong');
+});
