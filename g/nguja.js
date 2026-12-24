@@ -785,6 +785,8 @@ phí #|料金 #
 Đang chờ máy chủ, súng tạm dừng|サーバー応答待ち、射撃は一時停止中
 Giá pháo vừa đổi. Bấm Đổi Pháo lại để xem giá mới.|大砲の価格が変わりました。もう一度「大砲に切替」を押して新価格を確認してください。
 Mức của sảnh đã đổi, hãy chọn chip và đặt lại từ đầu|ホールのベット額が変わりました。チップを選んで最初から賭け直してください
+Mức sảnh vừa đổi. Bấm Xóa đặt rồi đặt lại.|ホールのベット額が変わりました。「ベット取消」を押して賭け直してください。
+Mức đặt này không còn trong sảnh. Đóng trò rồi mở lại.|このベット額はホールにありません。ゲームを閉じて開き直してください。
 Mức đạn này không còn trong sảnh. Đóng trò rồi mở lại.|このベット額はホールにありません。ゲームを閉じて開き直してください。
 Chưa đổi sang pháo.|まだ大砲に切り替えていません。
 mỗi viên # chip|1発 #チップ

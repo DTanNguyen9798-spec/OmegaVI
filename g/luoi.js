@@ -657,7 +657,7 @@ function luBomCa(x, y) {
 }
 function luBom(x, y) {
   const k = luKn().bom; lu.ngam = null; luNut();
-  if (lu.hoi.bom > 0) return 0;
+  if (lu.hoi.bom > 0 || luLechMuc()) return 0;
   const ds = luBomCa(x, y);
   if (!ds.length) { luSay('Vùng đánh chưa có cá, không tốn chip'); return 0; }
   if (luChip() < ds.length * luBet) { luSay(luThieu(ds.length * luBet)); return 0; }
@@ -716,8 +716,17 @@ function luAim(x, y) {
   if (a > 0) a = x < g.x ? -Math.PI : 0;
   lu.ang = luClamp(a, -Math.PI + .12, -.12);
 }
+// May chu giu vi (window.luChipMay): quan tri doi muc sanh ma man con muc dan cu thi khong ban vien do (may chu tu choi va ghi nghi van).
+// Chuyen sang muc gan nhat cua sanh moi (bang nhau thi lay muc nho), tat Tu ban va nha co: nguoi choi thay muc moi roi moi bam ban lai
+function luLechMuc() {
+  if (window.luChipMay?.() === undefined) return false;
+  const ds = luSanhDs(); if (ds.some(x => x.muc.includes(luBet))) return false;
+  luBet = ds.flatMap(x => x.muc).sort((a, b) => Math.abs(a - luBet) - Math.abs(b - luBet) || a - b)[0];
+  luDoiSanh(ds.find(x => x.muc.includes(luBet)).id); luSay(BN_LECH);
+  return true;
+}
 function luFire() {
-  if (lu.cool > 0 || lu.shots.length >= LU_AIR) return;
+  if (lu.cool > 0 || lu.shots.length >= LU_AIR || luLechMuc()) return;
   const p = lu.phao, tra = luGia(luBet, p), nhip = p ? p.nhip : 1;
   // tu ban co muc dung: khong ban vien lam so du xuong duoi muc da dat (ban tay thi khong xet). luChip(): may chu giu vi thi w.chip chua tru vien dang bay, dang cho gui
   if (lu.tu && !lu.hold && !lu.key && lu.dung > 0 && luChip() - tra < lu.dung) { luTat(); return luSay('Số dư đã tới mức dừng, tự bắn đã tắt'); }

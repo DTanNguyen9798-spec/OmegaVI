@@ -785,6 +785,8 @@ phí #|frais #
 Đang chờ máy chủ, súng tạm dừng|En attente du serveur, tir en pause
 Giá pháo vừa đổi. Bấm Đổi Pháo lại để xem giá mới.|Le prix du canon vient de changer. Touchez à nouveau Passer au canon pour voir le nouveau prix.
 Mức của sảnh đã đổi, hãy chọn chip và đặt lại từ đầu|Les mises de la salle ont changé. Choisissez vos jetons et misez à nouveau depuis le début
+Mức sảnh vừa đổi. Bấm Xóa đặt rồi đặt lại.|Les mises de la salle viennent de changer. Appuyez sur Effacer les mises, puis misez à nouveau.
+Mức đặt này không còn trong sảnh. Đóng trò rồi mở lại.|Cette mise n'est plus proposée dans la salle. Fermez le jeu puis rouvrez-le.
 Mức đạn này không còn trong sảnh. Đóng trò rồi mở lại.|Cette mise n'est plus proposée dans la salle. Fermez le jeu puis rouvrez-le.
 Chưa đổi sang pháo.|Vous n'êtes pas encore passé au canon.
 mỗi viên # chip|# jetons par tir

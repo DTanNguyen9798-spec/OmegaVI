@@ -58,6 +58,9 @@ test('mức đặt ngoài sảnh quản trị đặt: máy chủ giả từ ch�
   g.ctx.CFG.sanh = { poker: JSON.parse(g.L(`JSON.stringify(Object.fromEntries(SANH.poker.map(s => [s.id, s.muc])))`)) };
   const chip = g.w.chip, r = await g.dat('poker', { muc: 1234567 });
   assert.equal(r.status, 400); assert.match(r.error, /không còn trong sảnh/); assert.equal(g.w.chip, chip);
+  // Baccarat dung ghepMuc trong khung luat (trinh duyet khong co node:vm)
+  g.ctx.CFG.sanh = { baccarat: { chinh: [200, 500] } }; const b = await g.dat('baccarat', { cua: { p: 300 } }); assert.equal(b.status, 400); assert.match(b.error, /không còn trong sảnh/); assert.equal(g.w.chip, chip);
+  assert.ok((await g.dat('baccarat', { cua: { p: 700 } })).ok);
 });
 
 test('kịch bản đọc cửa đang đặt: tờ Lô Tô của người chơi', async t => {

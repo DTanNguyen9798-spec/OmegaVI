@@ -785,6 +785,8 @@ phí #|kosten #
 Đang chờ máy chủ, súng tạm dừng|Wachten op de server, wapen gepauzeerd
 Giá pháo vừa đổi. Bấm Đổi Pháo lại để xem giá mới.|De kanonprijs is net veranderd. Tik opnieuw op Kanon gebruiken voor de nieuwe prijs.
 Mức của sảnh đã đổi, hãy chọn chip và đặt lại từ đầu|De inzetten van de hal zijn gewijzigd. Kies je chips en zet opnieuw in vanaf het begin
+Mức sảnh vừa đổi. Bấm Xóa đặt rồi đặt lại.|De inzetten van de hal zijn net gewijzigd. Tik op Inzetten wissen en zet opnieuw in.
+Mức đặt này không còn trong sảnh. Đóng trò rồi mở lại.|Deze inzet is niet meer beschikbaar in de hal. Sluit het spel en open het opnieuw.
 Mức đạn này không còn trong sảnh. Đóng trò rồi mở lại.|Deze inzet is niet meer beschikbaar in de hal. Sluit het spel en open het opnieuw.
 Chưa đổi sang pháo.|Je bent nog niet overgestapt op het kanon.
 mỗi viên # chip|# chips per schot
