@@ -352,6 +352,7 @@ const xdLung = '<b class="xd-lung"></b>';
 const xdLa = c => typeof bnLa !== 'function' ? laLat(c) : `<span class="la"><span>${c ? bnLa(c) : xdLung}<i aria-hidden="true">${xdLung}</i></span></span>`;
 // moi: { me, b } la vi tri la moi dau tien moi ben, lat: lat la up cua nha cai, kq: 1 thang, 0 hue, -1 thua
 PLAY.xidach = (msg = '', moi = {}) => {
+  canhDon();
   const g = w.live.xidach, on = g && !g.done, { kq } = moi, cu = on && !g.luat, khoa = on && !xdDuDan(g);
   const so = l => xdSo(g, l), bac = l => g.luat ? xdBac(l) : l.length === 2 && score(l) === 21 ? 2 : 0, diem = l => bac(l) === 3 ? '' : `: ${so(l)}`; // xi bang khong tinh diem
   // Nhan tren bai: chi ghi dieu da ro (bai nha cai con up thi khong ghi). Luc dang dien thi g/xidach.css giau
@@ -383,6 +384,13 @@ PLAY.xidach = (msg = '', moi = {}) => {
     xiChia(nut);
   };
 };
+// Canh thang: canh nguyet que om lay bai cua ban; lai tu 1,5 lan (xi dach, ngu linh) them tia sang va sao; lai tu 3 lan (xi bang) them mu mien, hai la xoe ra
+const xdQue = d => canhTron(8, i => { const a = 1.25 - i * .27, x = 120 + d * 96 * Math.cos(a), y = 74 + 62 * Math.sin(a), g = d * (90 - a * 57.3); return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${g.toFixed(0)})"><path class="xd-que" style="--i:${i}" d="M0 0Q${d * 9} -7 ${d * 3} -20Q${d * -7} -9 0 0Z" fill="url(#canhV)" stroke="#5a340a" stroke-width=".6"/></g>`; });
+function xdCanh(bac) {
+  const n = trongBody('.ban .la').length;
+  canhVao('#body .hang.ban', `<svg class="canh xd-canh b${bac}" style="--n:${n}" viewBox="0 0 240 160" aria-hidden="true">${CANH_MAU}${bac > 1 ? canhTia(120, 80, bac === 3 ? 170 : 130, 18) : ''}<ellipse class="canh-hien" cx="120" cy="80" rx="118" ry="78" fill="url(#canhQ)"/>${xdQue(-1)}${xdQue(1)}</svg>
+    ${bac > 1 ? `<svg class="canh xd-canh truoc b${bac}" style="--n:${n}" viewBox="0 0 240 160" aria-hidden="true">${bac === 3 ? `<g class="xd-mien"><path d="M88 16L82-18L102-2L120-28L138-2L158-18L152 16Q120 6 88 16Z" fill="url(#canhV)" stroke="#5a340a" stroke-width="1.5"/><path d="M88 16Q120 6 152 16L151 23Q120 13 89 23Z" fill="#a3142c" stroke="#ffe3a0"/><g fill="#fff6d8" stroke="#b8701a"><circle cx="82" cy="-20" r="4"/><circle cx="120" cy="-30" r="5"/><circle cx="158" cy="-20" r="4"/></g><path d="M120-8l5 7-5 8-5-8Z" fill="#ff4d6a" stroke="#fff"/></g>` : ''}${[[22, 34], [218, 30], [48, 6], [192, 4], [8, 82], [232, 84]].slice(0, bac * 2).map(([x, y], i) => canhSao(x, y, 11 - i % 3 * 2, i + 2)).join('')}</svg>` : ''}`);
+}
 // Cac ham dien cua Xi Dach: dung chung voi van do may chu giu (dev/choi.js)
 // Dien: chia xen ke hai ben, lat la up, roi nha cai rut tung la
 function xiBai({ me, b, lat }, net, bet) {
@@ -398,6 +406,7 @@ function xiBai({ me, b, lat }, net, bet) {
   reveal(t + 400, 'bai', net, bet);
 }
 function xiXong(tu, back, bet) {
+  canhDat('xidach', back - bet, bet, xdCanh, [1.5, 3]); // mini.js
   PLAY.xidach(outcome(back - bet), { kq: Math.sign(back - bet) });
   xiBai({ me: tu, b: 2, lat: true }, back - bet, bet);
 }

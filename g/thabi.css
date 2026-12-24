@@ -48,3 +48,13 @@
 #dlg.g-thabi .chips{flex-wrap:nowrap;gap:6px;margin:6px 0}#dlg.g-thabi .chips button{width:44px;height:44px;font-size:13px}
 #dlg.g-thabi .lv{margin:4px 0}#dlg.g-thabi .msg{margin:4px 0}#dlg.g-thabi #act{min-height:44px}
 }
+
+/* Canh thang (tbCanh trong thabi.js): chom sao theo duong bi, sao bang, qua cau pha le co vanh dai */
+.tb-canh .tb-chom{fill:none;stroke:#ffe29a;stroke-width:2;stroke-linejoin:round;stroke-dasharray:1;animation:tb-chom .7s ease-out both}
+.tb-canh.b3 .tb-chom{stroke-opacity:.5}
+.tb-canh .tb-bang2{animation:tb-bang2 .8s calc(.15s + var(--i)*.2s) ease-in both}
+.tb-canh .tb-cau{animation:tb-moc .7s .15s cubic-bezier(.2,.8,.3,1.1) both}
+.tb-canh .tb-vanh{fill:none;stroke:url(#canhV);stroke-width:5;stroke-linecap:round}
+@keyframes tb-chom{from{stroke-dashoffset:1}}
+@keyframes tb-bang2{0%{opacity:0;transform:translate(26px,-14px)}30%{opacity:1}100%{opacity:0;transform:translate(-90px,50px)}}
+@keyframes tb-moc{from{opacity:0;transform:translate(var(--x),108px) scale(.15)}}

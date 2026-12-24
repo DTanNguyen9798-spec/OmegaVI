@@ -128,7 +128,7 @@ const knSay = r => `Trúng ${r.hits}/${r.k} số${knMul(r.k, r.hits) ? `, x${knM
 function knStop() { if (knRun) { knRun.timers.forEach(clearTimeout); knRun = null; } }
 
 PLAY.keno = (msg = '') => {
-  knStop();
+  knStop(); canhDon();
   const k = knPicks.length, r = knLast, shown = k || knQuick;
   $('body').innerHTML = `<h2>Keno</h2><p>Chip: <b id="knchip">${fmt(w.chip)}</b></p>
     <div class="knstage">${knGlobe()}<div class="kntray" aria-label="Bóng đã ra">${knTray(r)}</div></div>
@@ -221,15 +221,34 @@ function knAnimate(res) {
   };
   const finish = () => {
     if (knRun !== run) return;
+    const lai = res.back > res.bet;
+    canhDat('keno', res.back - res.bet, res.bet, bac => knCanh(bac, res));
     PLAY.keno();
+    if (lai) $('knchip').textContent = fmt(w.chip - res.back); // so du dem len cung luc voi loi chuc mung
     celebrate(res.back - res.bet, res.bet);
-    if (res.back > res.bet) demLen($('knchip'), w.chip - res.back, w.chip);
-    if (res.back > res.bet) chipBay(document.querySelector('.g-keno .knpays .got'), $('knchip'), 7, 250);
+    if (lai) canhSau(() => { demLen($('knchip'), w.chip - res.back, w.chip); chipBay(document.querySelector('.g-keno .knpays .got'), $('knchip'), 7, 250); });
   };
   res.balls.forEach((_, i) => run.timers.push(setTimeout(() => show(i), 380 + i * 290)));
   run.timers.push(setTimeout(finish, 380 + KN_DRAW * 290 + 330));
   $('knskip').onclick = finish;
   onLeave = knStop;
+}
+
+// Canh thang: bong trung nay len trong khay; lai vua thi bong trung bay thanh vong quanh he so; lai lon them tia sang va den chay
+function knCanh(bac, res) {
+  const trung = res.balls.map((n, i) => [n, i]).filter(([n]) => knPicks.includes(n)), san = document.querySelector('.g-keno .knstage');
+  if (!san) return;
+  if (bac === 1) return trung.forEach(([, i], j) => canhVao($('knS' + i), `<u class="canh kn-song" style="--i:${j}"></u>`));
+  const o = hdO(san), n = trung.length;
+  // Chia deu theo do dai vong bau duc (khay det thi chia theo goc se don bong ve hai dau)
+  const diem = Array.from({ length: 121 }, (_, i) => { const a = (i / 120 - .25) * 6.283; return [50 + Math.cos(a) * 41, 50 + Math.sin(a) * 34]; }), dai = [0];
+  for (let i = 1; i < 121; i++) dai.push(dai[i - 1] + Math.hypot((diem[i][0] - diem[i - 1][0]) * o.width, (diem[i][1] - diem[i - 1][1]) * o.height));
+  const vong = (i, n) => diem[dai.findIndex(d => d >= dai[120] * i / n)];
+  const so = 'x' + fmt(knMul(res.k, res.hits));
+  canhVao(san, `<div class="canh kn-canh b${bac}" aria-hidden="true">${bac === 3 ? '<i class="kn-tia"></i>' : ''}<i class="kn-quang"></i>${canhTron(24, i => { const [x, y] = vong(i, 24); return `<s style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%;--i:${i}"></s>`; })}${trung.map(([b, i], j) => {
+    const [x, y] = vong(j, n), t = hdO($('knS' + i));
+    return `<b style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%;--i:${j};--dx:${(t.x + t.width / 2 - o.x - o.width * x / 100).toFixed(0)}px;--dy:${(t.y + t.height / 2 - o.y - o.height * y / 100).toFixed(0)}px">${knBall(b, 'got')}</b>`;
+  }).join('')}<em style="--n:${so.length}">${so}</em></div>`);
 }
 
 // ===== O game o sanh: gau truc lac bat (Sicbo), chim canh cut quay long bong (Keno) =====

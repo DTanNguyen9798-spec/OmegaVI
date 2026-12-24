@@ -95,3 +95,59 @@ dialog.g-sicbo,dialog.g-keno{width:min(94vw,540px)}
 @keyframes kn-nha{40%{transform:translateY(5px) scale(1.06,.95);box-shadow:0 0 26px #ffd23e}}
 @keyframes kn-fly{0%{transform:translate(var(--dx),var(--dy)) scale(.6) rotate(-540deg)}45%{transform:translate(calc(var(--dx)*.4),calc(var(--dy)*.4 - 34px)) scale(1.35) rotate(-200deg)}72%{transform:none}84%{transform:translateY(-9px) scale(1.06,.96)}100%{transform:none}}
 @keyframes kn-pop{40%{transform:scale(1.45) rotate(-8deg);z-index:2}}
+
+/* ===== Canh thang rieng (canhDien trong mini.js): khung chung, Keno, Ruong Vinh Biec, Thuyen Vuot Song. Tha Bi va Xi Dach o tep rieng =====
+   Chi doi transform va opacity de moi khung ve nhe */
+.canh{pointer-events:none}
+.canh :is(path,g,circle,ellipse,text,image){transform-box:fill-box;transform-origin:center}
+.canh .canh-tia{transform-box:view-box;animation:canh-xoay 14s linear infinite,canh-mo .5s ease-out both}
+.canh-man{opacity:.86;animation:canh-mo .3s ease-out both}
+.canh-hien{animation:canh-hien .5s .1s ease-out both}
+.canh .canh-sao{animation:canh-sao .9s calc(.1s + var(--i)*.09s) ease-in-out 2 both}
+.canh-chu{font-family:'Paytone One','Baloo 2',sans-serif;paint-order:stroke;stroke:#2a0c02;stroke-width:5px;stroke-linejoin:round;animation:canh-chu .5s .55s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes canh-mo{from{opacity:0}}
+@keyframes canh-xoay{to{transform:rotate(1turn)}}
+@keyframes canh-hien{from{opacity:0;transform:scale(.4)}}
+@keyframes canh-sao{0%,100%{opacity:0;transform:scale(.2) rotate(-40deg)}50%{opacity:1;transform:none}}
+@keyframes canh-chu{from{opacity:0;transform:scale(.3)}}
+
+/* Keno: bong trung bay tu khay ra vong den quanh he so */
+.g-keno .knstage{position:relative}
+.g-keno .kntray i:has(.kn-song){position:relative;z-index:1}
+.g-keno .kntray i:has(.kn-song) .knball{animation:kn-nhun .5s calc(var(--i,0)*.12s) ease-out 2}
+.kn-song{position:absolute;inset:-3px;border-radius:50%;border:3px solid #ffe27a;animation:kn-song .8s calc(var(--i)*.12s) ease-out 2 both}
+.kn-canh{position:absolute;inset:0;z-index:2;overflow:hidden;border-radius:inherit;container-type:size;background:radial-gradient(ellipse 75% 80% at 50% 50%,#3a0d16f5,#0a0306f2);animation:canh-mo .25s both}
+.kn-canh>*{position:absolute}
+.kn-canh .kn-quang{inset:0;background:radial-gradient(closest-side,#ffcf5a99,#ff9d1f33 55%,#0000);animation:canh-hien .5s .2s both}
+.kn-canh .kn-tia{left:50%;top:50%;width:150cqmax;height:150cqmax;margin:-75cqmax;background:repeating-conic-gradient(#ffd98a66 0 5deg,#0000 9deg 18deg,#ffb84a44 21deg,#0000 26deg 36deg);animation:canh-xoay 16s linear infinite}
+.kn-canh s{width:5px;height:5px;margin:-2.5px;border-radius:50%;background:#ffe9a6;box-shadow:0 0 6px 1px #ffb43a;animation:kn-den .6s calc(var(--i)*-.1s) linear infinite}
+.kn-canh b{--b:clamp(26px,min(24cqh,13cqw),58px);width:var(--b);height:var(--b);margin:calc(var(--b)/-2);animation:kn-ra .6s calc(var(--i)*.05s) cubic-bezier(.3,.7,.3,1.15) both}
+.kn-canh em{inset:0;display:grid;place-items:center;font:400 clamp(24px,min(38cqh,72cqw/var(--n)),110px)/1 'Paytone One','Baloo 2',sans-serif;color:#ffe08a;text-shadow:0 2px 0 #7a3a06,0 0 14px #ff8a1f;animation:canh-chu .45s .5s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes kn-nhun{40%{transform:translateY(-7px) scale(1.1)}}
+@keyframes kn-song{from{opacity:1}to{opacity:0;transform:scale(1.7)}}
+@keyframes kn-den{0%,100%{opacity:1}50%{opacity:.25}}
+@keyframes kn-ra{0%{transform:translate(var(--dx),var(--dy)) scale(.8)}50%{transform:translate(calc(var(--dx)*.4),calc(var(--dy)*.4)) scale(1.3)}100%{transform:none}}
+
+/* Ruong Vinh Biec */
+.reel:has(.rv-canh.b3) span .gem{animation:none!important} /* man toi da che, khoi ve lai moi khung */
+.g-ruong .reel>.rv-canh{position:absolute;inset:0;z-index:2;width:100%;height:100%;overflow:hidden;border-radius:12px;animation:none}
+.rv-canh .rv-bong{animation:rv-noi 1.25s calc(var(--i)*.06s) ease-out both}
+.rv-canh .rv-hom{transform-origin:50% 80%;animation:rv-hom .55s .15s cubic-bezier(.2,1.3,.4,1) both}
+.rv-canh .rv-da{animation:rv-phun 1.15s calc(.45s + var(--i)*.04s) linear both}
+@keyframes rv-noi{0%{opacity:0;transform:translateY(20px) scale(.3)}25%{opacity:1}100%{opacity:0;transform:translateY(-90px)}}
+@keyframes rv-hom{from{opacity:0;transform:translateY(90px) scale(.5)}}
+@keyframes rv-phun{0%{opacity:0;transform:scale(.3);animation-timing-function:cubic-bezier(.1,.7,.4,1)}12%{opacity:1}55%{opacity:1;transform:translate(var(--x),var(--y)) rotate(120deg);animation-timing-function:cubic-bezier(.6,0,.9,.6)}100%{opacity:0;transform:translate(calc(var(--x)*1.4),30px) rotate(300deg)}}
+
+/* Thuyen Vuot Song */
+.sea:has(.tv-canh) :is(.tv-mua,.tv-chop){display:none}
+.tv-canh .tv-den{animation:tv-len 1.7s calc(var(--i)*.07s) ease-out both}
+.tv-canh .tv-moc{transform-box:view-box;animation:tv-moc .9s cubic-bezier(.2,.7,.3,1) both}
+.tv-canh .tv-au{animation:tv-au 2.1s linear both}
+.tv-canh .tv-phao{animation:tv-phao .85s calc(.35s + var(--i)*.17s) ease-out both}
+.tv-canh .canh-man{opacity:1}
+.tv-loang{animation:kn-den .7s linear infinite}
+@keyframes tv-len{0%{opacity:0;transform:translateY(24px) scale(.6)}20%{opacity:1}80%{opacity:1}100%{opacity:0;transform:translate(var(--x),-62px)}}
+@keyframes tv-moc{from{opacity:.3;transform:translateY(60px)}}
+@keyframes tv-au{from{transform:translate(-14px,6px)}to{transform:translate(12px,-6px)}}
+@keyframes tv-phao{0%{opacity:0;transform:scale(.1)}30%{opacity:1}65%{opacity:1;transform:none}100%{opacity:0;transform:scale(1.1) translateY(5px)}}
+@media (prefers-reduced-motion:reduce){.canh{display:none!important}}
