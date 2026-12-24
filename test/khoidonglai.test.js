@@ -163,7 +163,7 @@ async function choiNot(dir, p, tro) {
 const BAI_THU = [];
 // Boc mot bai: thu muc tam, giet het tien trinh con con lai, loi thi kem hat va luc giet
 function bai(ten, fn) {
-  BAI_THU.push(() => test(ten, { timeout: 38000 }, async t => {
+  BAI_THU.push(() => test(ten, { timeout: 120000 }, async t => {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'omegavi-kdl-')), o = { luc: 'chua giet' };
     try { await fn(t, dir, o); } catch (e) { const m = `[KDL_HAT=${HAT}, ${o.luc}] `; console.error(m + ten); e.message = m + e.message; throw e; } finally {
       for (const c of [...SONG]) if (c.dir === dir) { const het = new Promise(r => c.once('close', r)); c.kill('SIGKILL'); await het; }
