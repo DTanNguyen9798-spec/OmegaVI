@@ -1,12 +1,13 @@
 /* Vuon Trai Ngot: quay no day (g/vuontrai.js) */
-dialog.g-vuontrai{width:min(94vw,560px)}
+dialog.g-vuontrai{width:min(94vw,560px);margin-inline:auto}
+@media(max-width:560px){dialog.g-vuontrai{width:100vw}}
 .g-vuontrai #body{user-select:none}
 .g-vuontrai .vt-bal{display:flex;justify-content:center;align-items:center;gap:8px 20px;flex-wrap:wrap;margin:4px 0;font-weight:700}
 .g-vuontrai .vt-bal b{color:var(--gold);font-size:18px}
 .g-vuontrai .vt-tong{padding:0 14px;border-radius:20px;border:2px solid var(--line);background:#1a0745}
 .g-vuontrai .vt-tong b{display:inline-block;min-width:2ch;font-variant-numeric:tabular-nums}
 
-.g-vuontrai .vt-board{width:100%;max-width:max(280px,calc((100dvh - 330px)*1.2));margin:4px auto}
+.g-vuontrai .vt-board{width:100%;max-width:max(280px,calc((100dvh - var(--db,0px) - 330px)*1.2));margin:4px auto}
 .g-vuontrai .vt-mults{display:flex;justify-content:center;gap:8px;width:max-content;max-width:100%;margin:0 auto 6px;padding:2px 12px;border-radius:20px;background:#0f3a1c;border:2px solid #7ad84a}
 .g-vuontrai .vt-mults i{font-style:normal;font-weight:800;font-size:14px;min-width:34px;text-align:center;border-radius:14px;color:#9ac8a0}
 .g-vuontrai .vt-mults i.qua{color:#d8ff9a}
@@ -53,7 +54,7 @@ dialog.g-vuontrai{width:min(94vw,560px)}
 
 /* Ngang: vuon ben trai, dieu khien ben phai */
 @media(orientation:landscape) and (min-width:600px){
-  dialog.g-vuontrai{width:min(96vw,820px);margin-inline:auto}
+  dialog.g-vuontrai{width:min(96vw,820px)}
   #dlg.g-vuontrai{padding:8px 14px}
   #dlg.g-vuontrai #body{max-width:none;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);grid-template-rows:repeat(5,auto) 1fr;column-gap:16px;align-content:start}
   #dlg.g-vuontrai #body>*{grid-column:2;min-width:0}
