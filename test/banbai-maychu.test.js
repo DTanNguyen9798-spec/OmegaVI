@@ -67,7 +67,7 @@ test('tien len: ghe quan tri tu danh thi van dung lai cho, het gio may danh ho, 
   const m = await mo(t); let r, x;
   await m.vao('tienlen');
   do { // hiem khi chia ra toi trang
-    await m.qt('dat', 'tienlen', { ghe: { 0: { la: [[9, 0]] }, 1: { la: [[3, 0], [2, 0], [2, 1]] } } }); await m.nhip('tienlen');
+    m.app.q('DELETE FROM choi_do').run(); await m.qt('dat', 'tienlen', { ghe: { 0: { la: [[9, 0]] }, 1: { la: [[3, 0], [2, 0], [2, 1]] } } }); await m.nhip('tienlen');
     r = await m.choi('tienlen', { viec: 'mo', muc: 100 });
   } while (r.kq.live.done);
   assert.equal(r.kb, 'epbai'); assert.equal(r.kq.live.turn, 1, 'dung o ghe quan tri'); assert.equal(r.kq.live.table, null); assert.ok(r.kq.live.hands[1].every(c => c === null)); assert.equal(r.kq.live.sap, undefined);
