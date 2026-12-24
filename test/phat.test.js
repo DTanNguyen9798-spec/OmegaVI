@@ -143,6 +143,17 @@ test('hai nguồn: sổ cái khớp sổ nguồn cũ và khớp ví; ngày mở 
   x = await bc(); assert.equal(x.tong.nguoi.phat, y.tong.nguoi.phat + 5000); assert.equal(x.mocSoCai, hq);
 });
 
+test('ván ép nhiều bước: báo cáo tính lãi lỗ ròng cả ván, không cộng riêng bước đặt và bước trả', async t => {
+  const m = await may(t, taoD), { app, a } = m, p = m.nguoi(), ok = async r => { const x = await r; assert.equal(x.status, 200, JSON.stringify(x.j)); return x.j; };
+  await ok(p.goi('POST', 'dev/nap', { kieu: 'cong' })); const v0 = p.vi().chip;
+  await ok(p.goi('POST', 'dev/next', { tro: 'xidach', kb: 'ngulinh' })); let g = (await ok(p.goi('POST', 'choi', { ma: crypto.randomUUID(), tro: 'xidach', cuoc: { viec: 'mo', muc: 100 } }))).kq.live;
+  for (const viec of ['rut', 'rut', 'rut', 'dung']) if (!g.done) g = (await ok(p.goi('POST', 'choi', { ma: crypto.randomUUID(), tro: 'xidach', cuoc: { viec, van: g.van, buoc: g.buoc } }))).kq.live;
+  assert.ok(g.done); const lai = p.vi().chip - v0; assert.equal(lai, 100);
+  const ep = async () => { const x = (await a('GET', 'api/admin/phat/bc')).j.tong.nguoi; return [x.epThang, x.epThua]; };
+  assert.deepEqual(await ep(), [lai, 0]); app.q("UPDATE so_cai_moc SET day = ''").run(); assert.deepEqual(await ep(), [lai, 0], 'đọc từ sổ cái vẫn ra lãi ròng');
+  assert.deepEqual(docPhat(app.q, { pid: p.id }).nguoi.filter(x => x.nguon === 'epbai').map(x => [x.vao, x.ra]), [[lai, 0]]);
+});
+
 test('LIVE: không có đường, tệp hay cấu hình phát; điểm danh giữ 1.000', async t => {
   const m = await may(t, taoTest), { a } = m;
   assert.equal((await a('GET', 'api/admin/phat')).status, 404); assert.equal((await a('GET', 'phat-sanh.js')).status, 404); assert.equal((await a('GET', 'phat-them.js')).status, 404);

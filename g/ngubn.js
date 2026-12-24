@@ -1427,4 +1427,311 @@ Tờ có # hàng, mỗi hàng # số.|কার্ডে #টি সারি, �
 Mỗi ván rút tối đa # bi trong # số, hàng nào đủ # số trước là Kinh.|প্রতি রাউন্ডে সর্বোচ্চ #টি বল ওঠে (মোট #টি নম্বর); যে সারির #টি নম্বর আগে পূর্ণ হয় সেটি জেতে।
 Kinh càng sớm hệ số càng cao; tờ nào cũng có cơ hội như nhau.|সারি যত আগে, গুণক তত বেশি; সব কার্ডের সম্ভাবনা সমান।
 Các bi đã ra|ওঠা বল
+Cửa hàng chip (mô phỏng)|চিপের দোকান (সিমুলেশন)
+Cửa hàng chip|চিপের দোকান
+Trợ giúp|সাহায্য
+Trung tâm hỗ trợ|সহায়তা কেন্দ্র
+Trung tâm hỗ trợ.|সহায়তা কেন্দ্র।
+Chúng tôi không bao giờ hỏi mật khẩu, mã OTP hay số thẻ.|আমরা কখনও পাসওয়ার্ড, OTP কোড বা কার্ড নম্বর চাই না।
+Đừng gửi những thứ đó.|এগুলো পাঠাবেন না।
+MÔ PHỎNG, KHÔNG THU TIỀN.|সিমুলেশন, কোনও টাকা নেওয়া হয় না।
+Giá là USD giả lập, không hỏi số thẻ hay thông tin trả tiền.|দাম নকল USD-তে; কার্ড নম্বর বা পেমেন্ট তথ্য চাওয়া হয় না।
+Chip chỉ dùng để chơi trong OmegaVI, không đổi ra tiền, quà hay hàng hóa, không chuyển hay bán lại được.|চিপ শুধু OmegaVI-তে খেলার জন্য। টাকা, উপহার বা পণ্যে বদলানো যায় না, হস্তান্তর বা বিক্রি করা যায় না।
+Chỉ dành cho người từ # tuổi.|শুধু # বছর বা তার বেশি বয়সীদের জন্য।
+Câu hỏi thường gặp|সাধারণ প্রশ্ন
+Chip có đổi ra tiền được không?|চিপ কি টাকায় বদলানো যায়?
+Không.|না।
+Chip chỉ để chơi, không đổi ra tiền, quà hay hàng hóa, không chuyển hay bán lại được.|চিপ শুধু খেলার জন্য। টাকা, উপহার বা পণ্যে বদলানো যায় না, হস্তান্তর বা বিক্রি করা যায় না।
+Cửa hàng chip có thu tiền thật không?|চিপের দোকান কি আসল টাকা নেয়?
+Cửa hàng là bản mô phỏng, không thu tiền và không hỏi số thẻ.|দোকানটি সিমুলেশন। কিছু নেয় না এবং কার্ড নম্বর চায় না।
+Tôi quên mật khẩu thì làm sao?|পাসওয়ার্ড ভুলে গেলে কী করব?
+Hiện chưa tự đặt lại được.|এখনও নিজে রিসেট করা যায় না।
+Hãy liên hệ người quản lý game.|গেম পরিচালকের সাথে যোগাযোগ করুন।
+Ai được chơi?|কে খেলতে পারে?
+Chỉ người từ # tuổi.|শুধু # বছর বা তার বেশি বয়সীরা।
+Tôi muốn hạn chế hoặc dừng chơi?|আমি খেলা সীমিত বা বন্ধ করতে চাই
+Trong cửa hàng bạn có thể hạ hạn mức mua hoặc tự khóa mua.|দোকানে কেনার সীমা কমাতে বা কেনা লক করতে পারেন।
+Bạn cũng có thể gửi yêu cầu để được hỗ trợ.|সাহায্যের জন্য অনুরোধও পাঠাতে পারেন।
+Bao lâu thì được trả lời?|কত দিনে উত্তর পাব?
+Mỗi yêu cầu có hạn trả lời hiện ngay sau khi gửi.|অনুরোধ পাঠানোর সাথে সাথে উত্তরের সময়সীমা দেখা যায়।
+Hãy đăng nhập ở sảnh (mục Tính năng) để gửi yêu cầu và xem trả lời.|অনুরোধ পাঠাতে ও উত্তর দেখতে লবি (ফিচার মেনু) থেকে লগ ইন করুন।
+Gửi yêu cầu|অনুরোধ পাঠান
+Loại yêu cầu|অনুরোধের ধরন
+Tiêu đề|শিরোনাম
+Nội dung|বার্তা
+Yêu cầu của bạn|আপনার অনুরোধ
+Hạn trả lời|উত্তরের সময়সীমা
+Hỗ trợ trả lời|সহায়তার উত্তর
+Bạn viết|আপনি লিখেছেন
+Trả lời thêm|উত্তর যোগ করুন
+Gửi trả lời|উত্তর পাঠান
+Bạn hài lòng mức nào?|আপনি কতটা সন্তুষ্ট?
+Bạn đã đánh giá # sao|আপনি # তারা দিয়েছেন
+Bạn chưa gửi yêu cầu nào.|আপনি এখনও কোনও অনুরোধ পাঠাননি।
+Đã nhận yêu cầu số #.|অনুরোধ নম্বর # পাওয়া গেছে।
+Chúng tôi sẽ trả lời trước hạn ghi trong yêu cầu.|অনুরোধে লেখা সময়সীমার আগে আমরা উত্তর দেব।
+Đã gửi trả lời.|উত্তর পাঠানো হয়েছে।
+Cảm ơn bạn đã đánh giá.|মূল্যায়নের জন্য ধন্যবাদ।
+Hoàn đơn số #|অর্ডার নম্বর # ফেরত
+Mua chip mô phỏng|নকল চিপ কেনা
+Hoàn đơn mua|কেনার অর্থ ফেরত
+Khiếu nại ván chơi|খেলার রাউন্ড নিয়ে আপত্তি
+Lỗi trò chơi|গেমের ত্রুটি
+Tài khoản bị người khác dùng|অন্য কেউ আমার অ্যাকাউন্ট ব্যবহার করছে
+Người dưới 18 tuổi|18 বছরের কম বয়সী খেলোয়াড়
+Người dưới # tuổi|# বছরের কম বয়সী খেলোয়াড়
+Tôi muốn dừng hoặc hạn chế chơi|আমি খেলা বন্ধ বা সীমিত করতে চাই
+Dữ liệu cá nhân|ব্যক্তিগত তথ্য
+Không đồng ý với quyết định|সিদ্ধান্তের বিরুদ্ধে আপিল
+Câu hỏi khác|অন্য প্রশ্ন
+Đang xử lý|প্রক্রিয়াধীন
+Chờ khách|আপনার অপেক্ষায়
+Đã giải quyết|সমাধান হয়েছে
+Đã đóng|বন্ধ
+Đừng gửi số thẻ hay thông tin trả tiền.|কার্ড নম্বর বা পেমেন্ট তথ্য পাঠাবেন না।
+Hãy xóa dãy số đó rồi gửi lại.|ওই সংখ্যাগুলো মুছে আবার পাঠান।
+Tiêu đề từ # đến # ký tự.|শিরোনাম # থেকে # অক্ষরের হতে হবে।
+Nội dung từ # đến # ký tự.|বার্তা # থেকে # অক্ষরের হতে হবে।
+Chọn loại yêu cầu.|অনুরোধের ধরন বেছে নিন।
+Bạn đã gửi # yêu cầu trong # giờ qua.|আপনি # টি অনুরোধ গত # ঘণ্টায় পাঠিয়েছেন।
+Bạn đang có # yêu cầu chưa xong.|আপনার আগেই # টি অমীমাংসিত অনুরোধ আছে।
+Hãy trả lời thêm trong yêu cầu đã gửi.|পাঠানো অনুরোধের ভেতরেই উত্তর দিন।
+Không có yêu cầu này.|এমন কোনও অনুরোধ নেই।
+Yêu cầu này đã đóng quá # ngày.|এই অনুরোধ # দিনের বেশি আগে বন্ধ হয়েছে।
+Yêu cầu này đã quá dài.|এই অনুরোধ খুব লম্বা হয়ে গেছে।
+Hãy gửi yêu cầu mới.|নতুন অনুরোধ পাঠান।
+Chỉ đánh giá yêu cầu đã giải quyết.|শুধু সমাধান হওয়া অনুরোধ মূল্যায়ন করা যায়।
+Chọn từ # đến # sao.|# থেকে # তারা বেছে নিন।
+Bạn đã đánh giá rồi.|আপনি আগেই মূল্যায়ন করেছেন।
+Xác nhận độ tuổi|বয়স নিশ্চিত করুন
+Tôi xác nhận mình đã đủ # tuổi trở lên.|আমি নিশ্চিত করছি আমার বয়স # বা তার বেশি।
+Vào cửa hàng|দোকানে ঢুকুন
+Cửa hàng chỉ dành cho người từ # tuổi.|দোকান শুধু # বছর বা তার বেশি বয়সীদের জন্য।
+Bạn luôn có chip miễn phí mỗi ngày, không mua vẫn chơi được.|প্রতিদিন বিনামূল্যে চিপ পান; না কিনেও খেলা যায়।
+Kịch bản thanh toán giả lập (để thử)|নকল পেমেন্টের ফল (পরীক্ষার জন্য)
+Thành công|সফল
+Đang chờ|অপেক্ষমাণ
+Khách hủy|ক্রেতা বাতিল করেছেন
+Lỗi thanh toán|পেমেন্ট ব্যর্থ
+Gói Nhỏ|ছোট প্যাক
+Gói Vừa|মাঝারি প্যাক
+Gói Lớn|বড় প্যাক
+Gói Rất lớn|অনেক বড় প্যাক
+Gói Lớn nhất|সবচেয়ে বড় প্যাক
+# USD giả lập|# নকল USD
+USD giả lập|নকল USD
+Mua (mô phỏng)|কিনুন (সিমুলেশন)
+Hạn mức mua|কেনার সীমা
+Hôm nay đã dùng # / # USD giả lập|আজ ব্যবহৃত: # / # নকল USD
+Tháng này đã dùng # / # USD giả lập|এই মাসে ব্যবহৃত: # / # নকল USD
+Hạn mức ngày (USD giả lập)|দৈনিক সীমা (নকল USD)
+Hạn mức tháng (USD giả lập)|মাসিক সীমা (নকল USD)
+Hạ mức có tác dụng ngay.|সীমা কমালে সঙ্গে সঙ্গে কার্যকর হয়।
+Nâng mức phải chờ # giờ rồi bấm lưu lại để xác nhận.|বাড়াতে # ঘণ্টা অপেক্ষা করে নিশ্চিত করতে আবার সংরক্ষণ করুন।
+Xác nhận nâng mức từ|বাড়ানো নিশ্চিত করা যাবে
+Lưu hạn mức|সীমা সংরক্ষণ
+Tự khóa mua|আমার কেনা লক করুন
+Đã khóa thì không mở sớm được.|লক আগে খোলা যায় না।
+# giờ|# ঘণ্টা
+# ngày|# দিন
+Vĩnh viễn|স্থায়ী
+Lịch sử đơn|অর্ডারের ইতিহাস
+Đơn|অর্ডার
+Lúc|সময়
+Gói chip|চিপ প্যাক
+Chưa có đơn nào.|এখনও কোনও অর্ডার নেই।
+Yêu cầu hoàn|ফেরত চান
+Đã giao chip|চিপ দেওয়া হয়েছে
+Đang chờ thanh toán|পেমেন্ট বাকি
+Đã hủy|বাতিল
+Thanh toán lỗi|পেমেন্ট ব্যর্থ
+Đã hoàn|ফেরত দেওয়া হয়েছে
+(thu # chip)|(# চিপ ফেরত নেওয়া)
+Tài khoản này đang bị khóa mua.|এই অ্যাকাউন্টে কেনা লক করা।
+Bạn đã tự khóa mua vĩnh viễn.|আপনি স্থায়ীভাবে কেনা লক করেছেন।
+Bạn đang tự khóa mua đến|আপনার কেনা লক থাকবে
+Bạn đang tự khóa mua.|আপনার কেনা লক করা।
+Đây là lần mua thêm trong ngày.|আজ এটি আরেকটি কেনা।
+Bạn vẫn muốn mua?|তবুও কিনবেন?
+Mô phỏng, không thu tiền.|সিমুলেশন, কোনও টাকা নেওয়া হয় না।
+Bạn nhận # chip.|আপনি # চিপ পাবেন।
+Chip không đổi ra tiền.|চিপ টাকায় বদলানো যায় না।
+Khóa mua và không thể mở sớm.|কেনা লক হবে এবং আগে খোলা যাবে না।
+Bạn chắc chứ?|আপনি কি নিশ্চিত?
+Đã giao chip vào ví (mô phỏng, không thu tiền).|চিপ ওয়ালেটে যোগ হয়েছে (সিমুলেশন, কোনও চার্জ নেই)।
+Đơn đang chờ thanh toán giả lập, chưa cộng chip.|অর্ডার নকল পেমেন্টের অপেক্ষায়; এখনও চিপ যোগ হয়নি।
+Đã hủy, không cộng chip.|বাতিল; চিপ যোগ হয়নি।
+Thanh toán giả lập bị lỗi, không cộng chip.|নকল পেমেন্ট ব্যর্থ; চিপ যোগ হয়নি।
+Đơn này đã xử lý rồi.|এই অর্ডার আগেই সম্পন্ন হয়েছে।
+Mức nâng sẽ chờ # giờ.|বাড়ানো # ঘণ্টা অপেক্ষা করবে।
+Đã lưu hạn mức.|সীমা সংরক্ষিত।
+Đã khóa mua.|কেনা লক হয়েছে।
+Cửa hàng mô phỏng không nhận thông tin thanh toán hay dữ liệu lạ.|নকল দোকান পেমেন্ট তথ্য বা অচেনা তথ্য নেয় না।
+Thiếu khóa chống gửi trùng.|দুবার পাঠানো ঠেকানোর কী নেই।
+Khóa này đã dùng cho gói khác.|এই কী অন্য প্যাকে ব্যবহৃত হয়েছে।
+Hãy xác nhận bạn từ # tuổi trước khi mua.|কেনার আগে নিশ্চিত করুন আপনি # বা বেশি।
+Gói này đang tạm ngừng.|এই প্যাক এখন পাওয়া যাচ্ছে না।
+Gói này vượt hạn mức mua trong ngày của bạn.|এই প্যাক আপনার দৈনিক সীমা ছাড়ায়।
+Gói này vượt hạn mức mua trong tháng của bạn.|এই প্যাক আপনার মাসিক সীমা ছাড়ায়।
+Đây là lần mua thêm trong ngày, cần xác nhận lại.|আজকের আরেকটি কেনা নিশ্চিত করতে হবে।
+Hạn mức không vượt # USD một ngày và # USD một tháng.|সীমা দিনে # USD এবং মাসে # USD-এর বেশি নয়।
+Chọn thời gian khóa.|লকের মেয়াদ বেছে নিন।
+Dữ liệu không hợp lệ|অবৈধ তথ্য
+Không có đơn này.|এমন অর্ডার নেই।
+Ví đã quá lớn.|আপনার ওয়ালেট খুব বড়।
+Ván của tôi: biên lai, tự kiểm, giới hạn chơi|আমার রাউন্ড: রসিদ, নিজে যাচাই, খেলার সীমা
+Máy #|বট #
+Máy # +#|বট # +#
+Mẻ Lưới Đầy dùng pháo lưới hải quân|ভরা জাল নৌ জাল কামান ব্যবহার করে
+bắn bọc lưới chì|সিসার জাল ক্যাপসুল ছোড়ে
+kỹ năng Sonar|দক্ষতা: সোনার
+Lưới vét|টানা জাল
+Đèn dụ|টোপ বাতি
+Long Cung dùng long pháo hoàng kim|ড্রাগন প্রাসাদ সোনালি ড্রাগন কামান ব্যবহার করে
+bắn long châu và đinh ba|ড্রাগন মুক্তা ও ত্রিশূল ছোড়ে
+kỹ năng Trấn Hải|দক্ষতা: সাগর সিল
+Lôi Long|বজ্র ড্রাগন
+Long Châu|ড্রাগন মুক্তা
+Biển Băng dùng pháo băng hàn|বরফ সাগর তুষার কামান ব্যবহার করে
+bắn lao băng|বরফের বর্শা ছোড়ে
+kỹ năng Bão tuyết|দক্ষতা: তুষারঝড়
+Mưa băng|বরফ বৃষ্টি
+Hố băng|বরফের গর্ত
+Sông Nước Miền Tây dùng súng lao sông nước|পশ্চিমের নদী নদীর হারপুন বন্দুক ব্যবহার করে
+bắn lao móc có dây|দড়ি বাঁধা হারপুন ছোড়ে
+kỹ năng Nước ròng|দক্ষতা: ভাটা
+Quăng chài|ছোড়া জাল
+Rải cám|চারা ছড়ান
+Vực Sâu dùng pháo plasma vực thẳm|অতল গহ্বর গভীর প্লাজমা কামান ব্যবহার করে
+bắn tia plasma|প্লাজমা রশ্মি ছোড়ে
+kỹ năng Xung EMP|দক্ষতা: EMP তরঙ্গ
+Tia diệt|মৃত্যু রশ্মি
+Hố xoáy|ঘূর্ণি
+Pháo lưới hải quân|নৌ জাল কামান
+Long pháo hoàng kim|সোনালি ড্রাগন কামান
+Pháo băng hàn|তুষার কামান
+Súng lao sông nước|নদীর হারপুন বন্দুক
+Pháo plasma vực thẳm|গভীর প্লাজমা কামান
+bắn bọc lưới chì.|সিসার জাল ক্যাপসুল ছোড়ে।
+Mỗi viên chỉ tính một con, hiệu ứng lan rộng chỉ là hình.|প্রতিটি গুলি শুধু একটি মাছে গোনা হয়; ছড়ানো প্রভাব শুধু দৃশ্য।
+Chạm hoặc giữ để bắn; phím mũi tên xoay súng, phím cách để bắn|ছুড়তে ট্যাপ বা চেপে ধরুন; তীর কী কামান ঘোরায়, স্পেসে গুলি
+Kéo dải lưới tới luồng cá rồi thả tay|জাল মাছের ঝাঁকে টেনে ছেড়ে দিন
+Sét đánh các cá hệ số cao nhất đang hiện.|বজ্র পর্দার সবচেয়ে দামি মাছে পড়ে।
+Chạm màn để giáng sét|বজ্র ফেলতে পর্দা ছুঁন
+Kéo vùng mưa băng tới đàn cá rồi thả tay|বরফ বৃষ্টি ঝাঁকে টেনে ছেড়ে দিন
+Kéo miệng chài tới đàn cá rồi thả tay|জালের মুখ ঝাঁকে টেনে ছেড়ে দিন
+Kéo để ngắm tia từ nòng súng rồi thả tay|নল থেকে রশ্মি তাক করতে টেনে ছেড়ে দিন
+Vùng đánh chưa có cá, không tốn chip|ওই জায়গায় মাছ নেই; চিপ খরচ হয়নি
+một dải lưới quét ngang cả màn.|একটি জালের ফালি পুরো পর্দা ঝেঁটিয়ে যায়।
+sét đánh các con hệ số cao nhất đang hiện.|বজ্র পর্দার সবচেয়ে দামি মাছে পড়ে।
+mưa lao băng trong một vòng tròn.|বৃত্তের ভেতরে বরফ বর্শার বৃষ্টি।
+quăng chài chụp một vòng rộng.|ছোড়া জাল বড় বৃত্ত ঢাকে।
+tia plasma xuyên thẳng từ nòng súng.|প্লাজমা রশ্মি নল থেকে সোজা ভেদ করে।
+thả đèn gọi thêm đàn cá và dụ cá tụ quanh đèn|বাতি নামায় যা আরও মাছ ডেকে চারপাশে জড়ো করে
+hút cá đang bơi về một chỗ (trừ con rồng dài)|সাঁতরানো মাছ এক জায়গায় টানে (লম্বা ড্রাগন ছাড়া)
+phá hố băng cho đàn cá ùa lên|বরফে গর্ত করে যাতে মাছ উঠে আসে
+rải cám gọi thêm đàn cá|চারা ছড়িয়ে আরও মাছ ডাকে
+Bấm nút|বোতাম চাপুন
+kéo tới chỗ muốn rồi thả tay.|জায়গায় টেনে ছেড়ে দিন।
+Bấm nút rồi chạm màn.|বোতাম চেপে পর্দা ছুঁন।
+Mỗi con trúng tính là một viên cùng mức đạn|প্রতিটি লাগা মাছ একই বাজির একটি গুলি হিসেবে গোনা
+tối đa # con; số chip trừ hiện trên màn trước khi thả.|সর্বোচ্চ # মাছ; ছাড়ার আগে চিপ খরচ দেখা যায়।
+Hồi # giây.|# সেকেন্ড কুলডাউন।
+cá đứng yên # giây|মাছ # সেকেন্ড থেমে থাকে
+cá bơi chậm lại # giây|মাছ # সেকেন্ড ধীরে সাঁতরায়
+hồi # giây.|# সেকেন্ড কুলডাউন।
+Kỹ năng không đổi tỉ lệ bắt|দক্ষতা ধরার সম্ভাবনা বদলায় না
+mỗi viên trúng cá luôn trả về lý thuyết #%.|লাগা প্রতি গুলির তাত্ত্বিক ফেরত সবসময় #%।
+mỗi viên trúng cá luôn trả về lý thuyết từ #% đến #% tùy loài.|লাগা প্রতি গুলির তাত্ত্বিক ফেরত প্রজাতি ভেদে সবসময় #% থেকে #%।
+Tỉ lệ bắt mỗi viên trúng của từng loài ghi dưới tên loài ở trên; bắt được thì nhận mức đạn nhân hệ số.|প্রতিটি প্রজাতির গুলি প্রতি ধরার সম্ভাবনা ওপরে নামের নিচে; ধরলে বাজি গুণ গুণক মেলে।
+Trả về lý thuyết trên mỗi viên trúng cá từ #% đến #% tùy loài|লাগা প্রতি গুলির তাত্ত্বিক ফেরত প্রজাতি ভেদে #% থেকে #%
+Trả về lý thuyết trên mỗi viên trúng cá #%|লাগা প্রতি গুলির তাত্ত্বিক ফেরত #%
+không phụ thuộc người chơi hay các viên trước.|খেলোয়াড় বা আগের গুলির ওপর নির্ভর করে না।
+# viên|# গুলি
+bắn #|ছোড়া #
+bắt #%|ধরা #%
+Thắng|জয়
+Bánh xe # ô|# ঘরের চাকা
+Đặt nhịp #|বাজি ধাপ #
+Kết quả|ফলাফল
+Các bước của ván|রাউন্ডের ধাপ
+Mỗi ván|প্রতি রাউন্ড
+Mỗi thẻ|প্রতি কার্ড
+giữ tối ưu|সেরাভাবে রাখলে
+GIỮ|রাখুন
+Hệ số theo từng lần nổ liên tiếp|টানা প্রতিটি ধসের গুণক
+sau đó giữ x#.|এরপর x# থাকে।
+Mức Dễ|সহজ স্তর
+Mức Vừa|মাঝারি স্তর
+Mức Khó|কঠিন স্তর
+Mức Cực khó|চরম স্তর
+mỗi tầng # ô|প্রতি তলায় # ঘর
+# ô bẫy.|# ফাঁদ ঘর।
+MINH HỌA|চিত্রায়ন
+Cảnh dựng sẵn|সাজানো দৃশ্য
+không phải kết quả thật|আসল ফল নয়
+Chưa lưu được|এখনও সংরক্ষিত হয়নি
+Mất kết nối.|সংযোগ বিচ্ছিন্ন।
+Nếu ván đã được tính|রাউন্ডটি গোনা হয়ে থাকলে
+số chip sẽ tự cập nhật khi có mạng lại.|সংযোগ ফিরলে চিপ নিজে থেকে আপডেট হবে।
+Xóa hẳn tài khoản này?|এই অ্যাকাউন্ট চিরতরে মুছবেন?
+Không lấy lại được.|আর ফেরানো যাবে না।
+Còn ván đang dở|একটি রাউন্ড এখনও চলছে
+chơi nốt đã.|আগে শেষ করুন।
+Cửa hoặc mức đặt không hợp lệ.|বাজির ঘর বা পরিমাণ অবৈধ।
+Nước đi không hợp lệ.|অবৈধ চাল।
+Tỉ lệ trả vừa đổi.|পেআউট হার এইমাত্র বদলেছে।
+Đóng trò rồi mở lại để xem mức mới.|নতুন মান দেখতে গেম বন্ধ করে আবার খুলুন।
+Số chip sai|চিপের সংখ্যা ভুল
+Nổ hũ vừa đổi.|জ্যাকপট সেটিং এইমাত্র বদলেছে।
+đóng trò rồi mở lại.|গেম বন্ধ করে আবার খুলুন।
+Đóng trò rồi mở lại.|গেম বন্ধ করে আবার খুলুন।
+Loạt đạn không hợp lệ.|অবৈধ গুলিবর্ষণ।
+Giá pháo vừa đổi.|কামানের দাম এইমাত্র বদলেছে।
+Thiếu mã ván.|রাউন্ড ID নেই।
+Trò này chưa chạy ở máy chủ.|এই গেম এখনও সার্ভারে চলে না।
+Mã trong hình đã hết hạn.|ছবির কোডের মেয়াদ শেষ।
+Nhập mã mới nhé.|নতুন কোড লিখুন।
+Mã trong hình chưa đúng.|ছবির কোড ভুল।
+Số điện thoại chưa đúng.|ফোন নম্বর সঠিক নয়।
+Nhập số di động Việt Nam|ভিয়েতনামের মোবাইল নম্বর লিখুন
+ví dụ # # #.|যেমন # # #।
+Mỗi người giữ tối đa # hợp đồng # cùng lúc.|প্রত্যেকে একসাথে সর্বোচ্চ # চুক্তি # রাখতে পারেন।
+Không có gói này.|এমন প্যাকেজ নেই।
+Không tự giới thiệu chính mình được.|নিজেকে রেফার করা যায় না।
+Không có bộ mã này.|এমন কোড সেট নেই।
+Hạn mã không hợp lệ hoặc dài hơn hạn của bộ.|কোডের মেয়াদ অবৈধ বা সেটের চেয়ে বেশি।
+Bộ này chỉ còn # mã.|এই সেটে আর # টি কোড আছে।
+Ngày bắt đầu phải trước ngày kết thúc.|শুরুর তারিখ শেষের আগে হতে হবে।
+Chọn khoảng tối đa # năm.|সর্বোচ্চ # বছর বেছে নিন।
+Ngày không hợp lệ.|অবৈধ তারিখ।
+Bạn không được tạo mã trong bộ này.|এই সেটে আপনি কোড বানাতে পারবেন না।
+Bạn còn tạo được # mã trong bộ này.|এই সেটে আরও # টি কোড বানাতে পারবেন।
+Bạn không có mã này.|এই কোড আপনার নয়।
+Quản trị đã khóa mã này.|পরিচালক এই কোড লক করেছেন।
+Không có mã này.|এমন কোড নেই।
+Số mã là số nguyên từ # đến #.|কোডের সংখ্যা # থেকে # পূর্ণসংখ্যা হতে হবে।
+Không có bàn này|এমন টেবিল নেই
+Bạn đang mở quá nhiều bàn Live.|আপনি অনেক Live টেবিল খুলেছেন।
+Bàn Live đang đầy|Live টেবিল ভর্তি
+thử lại sau.|পরে আবার চেষ্টা করুন।
+Bạn vừa đổi tài khoản ở tab khác.|অন্য ট্যাবে আপনি অ্যাকাউন্ট বদলেছেন।
+Số chip không hợp lệ.|অবৈধ চিপ সংখ্যা।
+Thiếu mã lệnh.|কমান্ড ID নেই।
+Đóng bàn rồi mở lại|টেবিল বন্ধ করে আবার খুলুন
+hoặc đợi ván sau.|অথবা পরের রাউন্ডের অপেক্ষা করুন।
+Cửa hoặc số chip không hợp lệ.|বাজির ঘর বা চিপ সংখ্যা অবৈধ।
+Đặt quá nhiều lần trong một ván.|এক রাউন্ডে অনেক বেশি বাজি।
+Mỗi ván đặt tối đa # chip.|প্রতি রাউন্ডে সর্বোচ্চ বাজি # চিপ।
+Ví chỉ còn # chip.|ওয়ালেটে মাত্র # চিপ আছে।
+Ví ở bàn đã quá lớn.|টেবিলের ওয়ালেট খুব বড়।
+Khuyến mãi này không còn nữa|এই অফার আর নেই
+Máy chủ đang bận|সার্ভার ব্যস্ত
+đợi vài giây rồi thử lại.|কয়েক সেকেন্ড পরে আবার চেষ্টা করুন।
+Thử quá nhiều lần.|অনেক বেশি চেষ্টা।
+Đợi # phút rồi thử lại.|# মিনিট পরে আবার চেষ্টা করুন।
+Không có người chơi này|এমন খেলোয়াড় নেই
+Không có quyền|অনুমতি নেই
+Đại lý|এজেন্ট
+Súng và đạn|কামান ও গুলি
 `);
