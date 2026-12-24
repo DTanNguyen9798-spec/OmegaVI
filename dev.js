@@ -12,7 +12,7 @@ const VIEC = { credit: 'Cộng', burn: 'Trừ', set: 'Đặt đúng' };
 const bad = msg => { throw new Err(400, msg); };
 const vi = n => n.toLocaleString('vi-VN');
 
-const { taoChoi, hopLuat } = require('./choi.js'), { taoDangKy } = require('./dangky.js'), { taoBan } = require('./dev/ban-may-chu.js'), { taoMayCap } = require('./dev/maycap.js'), viMay = require('./vi.js'), { taoCongBang } = require('./dev/congbang.js'), { taoBienLai } = require('./dev/bienlai.js'), { taoGioiHan } = require('./dev/gioihan.js');
+const { taoChoi, hopLuat } = require('./choi.js'), { taoDangKy } = require('./dangky.js'), { taoBan } = require('./dev/ban-may-chu.js'), { taoMayCap } = require('./dev/maycap.js'), viMay = require('./vi.js'), { taoCongBang } = require('./dev/congbang.js'), { taoBienLai } = require('./dev/bienlai.js'), { taoGioiHan } = require('./dev/gioihan.js'), { taoCanSoi } = require('./dev/cansoi.js');
 openDb.soCai = require('./socai.js').moSoCai; // so cai cho moi lan mo co so du lieu Dev, ke ca lenh go tay
 const KICHBAN = JSON.parse(vm.runInNewContext(fs.readFileSync(path.join(__dirname, 'dev/kichban.js'), 'utf8') + ';JSON.stringify(DEV_KICHBAN)')); // chi con ten va mo ta
 // Ham tao() cua kich ban, cho van do may chu rut: nap vao cung hop voi luat tro, vi co kich ban doc cua dang dat (bets) hay giay bai
@@ -156,10 +156,10 @@ function congCu(store) {
 // ---- Phan gan vao server.js ----
 const TEP = { '/dev': 'dev/index.html', '/dev/': 'dev/index.html', '/dev/dev.css': 'dev/dev.css', '/dev/trang.js': 'dev/trang.js', '/dev/sanh.js': 'dev/sanh.js', '/dev/toi-sanh.js': 'dev/toi-sanh.js', '/dev/kichban.js': 'dev/kichban.js', '/dev/choi.js': 'dev/choi.js', '/dev/banbai.js': 'dev/banbai.js', '/dev/ban.js': 'dev/ban.js', '/dev/ban-quantri.js': 'dev/ban-quantri.js', '/dev/ban-quantri.css': 'dev/ban-quantri.css',
   '/toi': 'dev/toi.html', '/dev/toi.css': 'dev/toi.css', '/dev/toi.js': 'dev/toi.js', '/dev/toi-gioihan.js': 'dev/toi-gioihan.js', '/dev/congbang-tinh.js': 'dev/congbang-tinh.js',
-  '/dev/maycap-luat.js': 'dev/maycap-luat.js', '/dev/maycap-web.js': 'dev/maycap-web.js', '/dev/maycap-quantri.js': 'dev/maycap-quantri.js' };
+  '/dev/cansoi-quantri.js': 'dev/cansoi-quantri.js', '/dev/maycap-luat.js': 'dev/maycap-luat.js', '/dev/maycap-web.js': 'dev/maycap-web.js', '/dev/maycap-quantri.js': 'dev/maycap-quantri.js' };
 // Phan chi co o DEV, moi tep co ham gan(). server.js chi biet dev.them, goi LIVE khong co tep nao trong so nay
 const THEM = ['./gioithieu.js', './dautu.js', './baocao-dev.js', './phat-dev.js', './khuyenmai.js', './vanhanh.js'];
-function gan(captcha) {
+function gan(captcha, canSoi) { // canSoi: tu ngung nhan cuoc khi so chip lech
   let dk, chanDat = () => {};
   return {
     chan: (pid, them, van) => chanDat(pid, them, van), // Casino Live dung truoc khi routes() chay
@@ -169,11 +169,11 @@ function gan(captcha) {
     bu: (cu, moi) => [cu, moi].map(w => Number.isSafeInteger(w.devBu) ? w.devBu : 0).reduce((a, b) => b - a), // chip do cong cu Dev cong o sanh.js
     file: p => Object.hasOwn(TEP, p) ? TEP[p] : null,
     html: (f, data) => f === 'index.html' ? data.replace('</body>', '<script src="/dev/kichban.js"></script><script src="/dev/sanh.js"></script><script src="/dev/choi.js"></script><script src="/dev/banbai.js"></script><script src="/dev/ban.js"></script><script src="/dev/maycap-luat.js"></script><script src="/dev/maycap-web.js"></script><script src="/dev/toi-sanh.js"></script></body>')
-      : f === 'admin.html' ? data.replace('</head>', '<link rel="stylesheet" href="/dev/ban-quantri.css"></head>').replace('</body>', '<script src="/dev/banbai.js"></script><script src="/dev/ban-quantri.js"></script><script src="/dev/maycap-quantri.js"></script></body>') : data,
+      : f === 'admin.html' ? data.replace('</head>', '<link rel="stylesheet" href="/dev/ban-quantri.css"></head>').replace('</body>', '<script src="/dev/banbai.js"></script><script src="/dev/ban-quantri.js"></script><script src="/dev/maycap-quantri.js"></script><script src="/dev/cansoi-quantri.js"></script></body>') : data,
     routes({ store, pub, player, playerOf, mine, putW, countPlays, publicCfg, startSession, phatNoHu, lim, chot, skTien, nguon, admin, getPlayer, ghiNghi, day, phat, bao, casino }) {
       dk = taoDangKy({ store, lim, Err, pub, player, captcha });
-      const gh = taoGioiHan({ store, Err, player, day });
-      chanDat = gh.chan;
+      const gh = taoGioiHan({ store, Err, player, day }), cs = canSoi ? taoCanSoi({ store, Err, admin, bao, casino }) : null;
+      chanDat = (...a) => { cs?.chan(); gh.chan(...a); }; // lech so thi ngung truoc, roi moi toi gioi han cua nguoi choi
       const cc = congCu(store), trong = congCu({ ...store, tx: fn => fn() }); // trong: goi khi da o trong giao dich cua van
       // Van may chu dang giu, du ca bai up; van da xong thi bai nam trong vi. ep: van vua xong co bi ep khong
       const vanDo = (pid, tro) => {
@@ -197,7 +197,7 @@ function gan(captcha) {
       });
       return {
         ...viMay.gan({ store, Err, player, admin, getPlayer, mine, putW, chot, ghiNghi, day, phat }).routes, 'POST /api/dev/nap': nap,
-        ...choi.routes, ...taoBienLai({ store, Err, player }).routes, ...gh.routes, ...dk.routes, ...ban.routes, ...mayCap.routes,
+        ...choi.routes, ...taoBienLai({ store, Err, player }).routes, ...gh.routes, ...cs?.routes, ...dk.routes, ...ban.routes, ...mayCap.routes,
         'GET /api/dev/trang': pub(0, c => ({ moiTruong: 'DEV', nghi: docNghi(store), gian: Object.fromEntries(require('./dev/angian.js').NHOM.slice(1).map(id => [id, tenTro(id)])), toi: playerOf(c)?.id ?? null, ds: cc.list(), cho: cc.cho(), so: cc.so(), kichban: KICHBAN, tro: Object.fromEntries(Object.keys(KICHBAN).map(id => [id, tenTro(id)])) })),
         'GET /api/dev/cho': pub(0, c => { const p = playerOf(c); return { cho: Object.fromEntries(cc.cho().map(x => [x.tro, x.kb])), ver: p ? `${p.id}:${p.ver}` : '' }; }),
         'POST /api/dev/seed': pub(1024, c => cc.seed(c.body.n)),
@@ -221,8 +221,8 @@ function gan(captcha) {
   };
 }
 const thuMuc = () => process.env.DEV_DATA ? path.resolve(process.env.DEV_DATA) : path.join(__dirname, 'data', 'dev');
-// captcha: mo sanh bang dong lenh thi bat; goi tu test thi tat, tru khi yeu cau
-function taoDev({ dir = thuMuc(), captcha = false, ...o } = {}) { hangRao(); const dev = gan(captcha); return Object.assign(create({ ...o, dir, https: false, hosts: [], dev }), { maCaptcha: dev.maCaptcha }); }
+// captcha, canSoi: mo sanh bang dong lenh thi bat; goi tu test thi tat, tru khi yeu cau (test ghi thang chip vao vi de dung canh)
+function taoDev({ dir = thuMuc(), captcha = false, canSoi = false, ...o } = {}) { hangRao(); const dev = gan(captcha, canSoi); return Object.assign(create({ ...o, dir, https: false, hosts: [], dev }), { maCaptcha: dev.maCaptcha }); }
 
 // ---- Dong lenh ----
 const GIUP = `Công cụ Dev của OmegaVI, chỉ chạy trên máy này. Dữ liệu riêng ở data/dev/.
@@ -319,7 +319,7 @@ async function main(args) {
     try { lenh(args, congCu(s), t => console.log(t)); } finally { s.db.close(); }
     return;
   }
-  const host = process.env.HOST || '127.0.0.1', port = Number(process.env.PORT || 8130), app = taoDev({ captcha: true });
+  const host = process.env.HOST || '127.0.0.1', port = Number(process.env.PORT || 8130), app = taoDev({ captcha: true, canSoi: true });
   app.server.on('error', e => { console.error(e.code === 'EADDRINUSE' ? `Cổng ${port} đang có chương trình khác dùng. Đổi cổng bằng biến PORT.` : e.message); process.exit(1); });
   app.server.listen(port, host, () => console.log(`[DEV] Bản DEV, chỉ trên máy này, dữ liệu thử: ${path.join(thuMuc(), 'omegavi.db')}\nTrang Dev: http://localhost:${port}/dev   Sảnh: http://localhost:${port}`));
   for (const s of ['SIGINT', 'SIGTERM']) process.once(s, () => app.close().then(() => process.exit(0)));
