@@ -6,6 +6,7 @@
 
 | Ngày | Quyết định | Lý do | Đổi lại |
 |---|---|---|---|
+| 24/12 | DEV: duyệt "tài khoản bị chiếm" thì khóa mật khẩu cũ và mã khôi phục tới khi đặt lại bằng phiếu; phiếu vẫn chờ 24 giờ, trừ khi khai đúng số điện thoại đã lưu từ 7 ngày trước | Kẻ biết mật khẩu không vào lại được; chống báo giả | Được |
 | 24/12 | Lịch cloud kiểm 30 phút một lần (OmegaVI: phút 15 và 45 mỗi giờ). Phiên đang làm ghi trạng thái ít nhất 10 phút một lần; im quá 25 phút thì ca khác vào thay | Chủ dự án yêu cầu: không để trống quá 20-30 phút | Được |
 | 24/12 | Số agent phụ: đến hết 03/01/2027 càng nhiều càng tốt (từ 12 trở lên khi đủ việc không đụng cùng file); từ 04/01 tối đa 4 | Chủ dự án chốt: chạy kịp hạn 03/01 | Được |
 | 24/12 | DEV: món đổi thưởng ra chip có tổng mức được phát, hết thì tự ẩn; tính vào hạn mức ngày 2 triệu và mức 10 triệu cần người thứ hai duyệt | Trước đó Quản lý tạo được món 1 điểm đổi rất nhiều chip | Được |
