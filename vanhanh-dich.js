@@ -234,6 +234,7 @@ Bạn đã tự khóa đặt cược tới #:#:# #/#/#.|You have locked your own
 Vượt giới hạn mỗi ván bạn đã đặt: # chip.|Over the per-round limit you set: # chips.
 Vượt giới hạn cược trong ngày bạn đã đặt: # chip, hôm nay đã cược #.|Over the daily betting limit you set: # chips; bet today: #.
 Bạn đã chơi đủ # phút bạn đặt cho hôm nay.|You have played the # minutes you set for today.
+Số chip nạp trong ngày đã lớn, cần người xem tay.|Today's top-up chips are already large; staff must review this one.
 Người chơi đang tự khóa đặt cược.|The player has locked their own betting.
 Bạn đang tự khóa đặt cược nên không mua được.|You have locked your own betting, so you cannot buy.
 Bạn đang tự khóa đặt cược nên không nạp được. Rút vẫn được.|You have locked your own betting, so you cannot top up. You can still withdraw.

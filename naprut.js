@@ -9,12 +9,13 @@ const BAN = { 'longho-vip': 'longho' }, TEN_BAN = { 'longho-vip': 'Rồng Hổ b
 const HANG = [{ ma: 'dong', ten: 'Đồng' }, { ma: 'bac', ten: 'Bạc' }, { ma: 'vang', ten: 'Vàng' }, { ma: 'kimcuong', ten: 'Kim cương' }];
 const TU = { uuTien: 1, ban: 2, nv: 3 }; // quyen loi co tu hang thu may: ho tro uu tien tu Bac, ban rieng tu Vang, nhan vien phu trach tu Kim cuong. Huy hieu va khung: moi hang
 const CAU = { tuDong: true, tiGia: 10000, tiGiaRut: 12500, toiThieu: 100, toiDa: 2000, muc: [100, 200, 500, 1000, 2000], rutMin: 10000, rutNgay: 500000, vip: { dong: 1000, bac: 5000, vang: 15000, kimcuong: 40000 } }; // tiGia: chip nhan khi nap 1 USD gia lap. tiGiaRut: chip phai tra de rut 1 USD, khong duoi tiGia va goi cua hang loi nhat (240.000 chip = 19,99 USD)
+const TI_GIA_MAX = 499999; // 20 USD (tran ngay) o muc nay la 9.999.980 chip, duoi nguong nguoi thu hai mac dinh 10 trieu (server.js, LIM.canDuyet)
 const TK_GOC = ['Ngân hàng Sao Biển (giả lập)', 'GIA-000001'], NHAN = ['Ngân hàng Sao Biển (giả lập)', 'Ngân hàng Trăng Vịnh (giả lập)', 'Ví Đom Đóm (giả lập)'];
 const TT = { cho: 'Chờ cộng chip', xem: 'Cần xem tay', cong: 'Đã cộng chip', tuchoi: 'Từ chối' };
 const TTR = { cho: 'Chờ duyệt, đang giữ chip', duyet: 'Đã duyệt (giả lập)', tuchoi: 'Từ chối, đã trả chip', huy: 'Đã hủy, đã trả chip' };
 const VI = {
   thieu: 'Thiếu nội dung chuyển khoản.', ten: 'Không có tài khoản nào khớp nội dung.', nhieu: 'Nội dung khớp nhiều tài khoản.', tkTat: 'Tài khoản nhận đang tắt.', muc: 'Số tiền ngoài mức cho phép một lần.',
-  khoa: 'Tài khoản người chơi đang bị khóa.', ...CHAN, vi: 'Ví đã quá lớn.',
+  khoa: 'Tài khoản người chơi đang bị khóa.', ...CHAN, vi: 'Ví đã quá lớn.', lon: 'Số chip nạp trong ngày đã lớn, cần người xem tay.',
 };
 // Ten ngan hang, vi, nha mang, thuong hieu the co that: khong cho dat, ke ca khi co chu "gia lap"
 const THAT_DAI = 'vietcombank vietinbank bidv agribank techcombank mbbank vpbank tpbank sacombank hdbank eximbank seabank lpbank lienviet namabank bacabank pvcombank abbank kienlong vietabank baoviet saigonbank ncbbank oceanbank gpbank coopbank dongabank vrbank shinhan hsbc citibank standardchartered publicbank woori hongleong timo momo zalopay vnpay shopeepay viettel vinaphone mobifone vietnamobile gmobile wintel paypal stripe mastercard americanexpress revolut transferwise payoneer westernunion maduro digicel scotiabank banconacional wellsfargo jpmorgan barclays santander deutschebank bankofamerica'.split(' ');
@@ -50,7 +51,7 @@ function nhoTenXoa({ db, q, khoa }, ten) {
 }
 const NGAYCUA = t => new Date(t).toLocaleDateString('sv');
 
-function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, lim, coSoThe, cuaHang }) {
+function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, lim, coSoThe, cuaHang, canDuyet = Infinity }) {
   const { db, q, audit } = store, loi = (s, m, them) => { throw new Err(s, m, them); }, so = n => n.toLocaleString('vi-VN'), usd = xu => (xu / 100).toLocaleString('vi-VN', { minimumFractionDigits: 2 });
   const chiThem = b => `CREATE TRIGGER IF NOT EXISTS ${b}_upd BEFORE UPDATE ON ${b} BEGIN SELECT RAISE(ABORT, 'so chi them'); END; CREATE TRIGGER IF NOT EXISTS ${b}_del BEFORE DELETE ON ${b} BEGIN SELECT RAISE(ABORT, 'so chi them'); END;`;
   const coTk = !!q("SELECT 1 FROM sqlite_master WHERE name = 'nr_tk'").get();
@@ -62,7 +63,7 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, lim
     CREATE INDEX IF NOT EXISTS nr_gan_gd ON nr_gan(gd, id);
     CREATE TABLE IF NOT EXISTS nr_xl(gd INTEGER PRIMARY KEY, at INTEGER NOT NULL, ai TEXT NOT NULL, kq TEXT NOT NULL CHECK(kq IN ('cong', 'tuchoi')), pid INTEGER, tien INTEGER NOT NULL, chip INTEGER NOT NULL, lydo TEXT NOT NULL);
     CREATE INDEX IF NOT EXISTS nr_xl_pid ON nr_xl(pid, at);
-    CREATE TABLE IF NOT EXISTS nr_the(seri INTEGER PRIMARY KEY AUTOINCREMENT, ma TEXT NOT NULL UNIQUE, tien INTEGER NOT NULL CHECK(tien > 0), at INTEGER NOT NULL, ai TEXT NOT NULL, chip INTEGER NOT NULL CHECK(chip > 0));
+    CREATE TABLE IF NOT EXISTS nr_the(seri INTEGER PRIMARY KEY AUTOINCREMENT, ma TEXT NOT NULL UNIQUE, tien INTEGER NOT NULL CHECK(tien > 0), at INTEGER NOT NULL, ai TEXT NOT NULL, chip INTEGER NOT NULL CHECK(typeof(chip) = 'integer' AND chip > 0));
     CREATE TABLE IF NOT EXISTS nr_rut(id INTEGER PRIMARY KEY AUTOINCREMENT, at INTEGER NOT NULL, pid INTEGER NOT NULL, key TEXT NOT NULL, chip INTEGER NOT NULL CHECK(chip > 0), tien INTEGER NOT NULL, nh INTEGER NOT NULL, den TEXT NOT NULL, UNIQUE(pid, key));
     CREATE TABLE IF NOT EXISTS nr_rut_xl(rut INTEGER PRIMARY KEY, at INTEGER NOT NULL, ai TEXT NOT NULL, kq TEXT NOT NULL CHECK(kq IN ('duyet', 'tuchoi', 'huy')), lydo TEXT NOT NULL);
     CREATE TABLE IF NOT EXISTS nr_vip(pid INTEGER PRIMARY KEY, nv TEXT NOT NULL);
@@ -75,15 +76,21 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, lim
   // Chua luu ti gia rut (du lieu cu): lay muc an toan nhat theo goi dang co
   const cau = () => {
     const r = q('SELECT json FROM nr_cau').get(), k = { ...structuredClone(CAU), tiGiaRut: undefined, ...(r && JSON.parse(r.json)) };
+    k.tiGia = Math.min(k.tiGia, TI_GIA_MAX); // muc luu tu truoc khi co tran
     k.tiGiaRut ??= Math.max(CAU.tiGiaRut, k.tiGia, ...cuaHang.goiDs().map(g => Math.ceil(g.chip * 100 / g.gia)));
     return k;
   };
   // The tao truoc khi co cot chip: chot theo so da nap, chua nap thi theo ti gia dang dung
-  if (!q("SELECT 1 FROM pragma_table_info('nr_the') WHERE name = 'chip'").get()) store.tx(() => {
-    db.exec('DROP TRIGGER nr_the_upd; ALTER TABLE nr_the ADD COLUMN chip INTEGER');
-    q("UPDATE nr_the SET chip = COALESCE((SELECT g.chip FROM nr_gd g WHERE g.ma = 'THE-' || nr_the.seri), MAX(1, tien * ? / 100))").run(cau().tiGia);
-    db.exec(chiThem('nr_the'));
+  // node:sqlite dua so JS vao SQL la so thuc nen phep chia phai CAST, khong thi chip le
+  const suaThe = fn => store.tx(() => { db.exec('DROP TRIGGER nr_the_upd'); fn(); db.exec(chiThem('nr_the')); });
+  const CHUA_DUNG = "NOT EXISTS (SELECT 1 FROM nr_gd g WHERE g.ma = 'THE-' || nr_the.seri)";
+  if (!q("SELECT 1 FROM pragma_table_info('nr_the') WHERE name = 'chip'").get()) suaThe(() => {
+    db.exec('ALTER TABLE nr_the ADD COLUMN chip INTEGER');
+    q("UPDATE nr_the SET chip = COALESCE((SELECT g.chip FROM nr_gd g WHERE g.ma = 'THE-' || nr_the.seri), MAX(1, CAST(tien * ? / 100 AS INTEGER)))").run(cau().tiGia);
   });
+  // Ban truoc da chot chip le cho the cu: the chua dung thi bo phan le
+  const LE = `typeof(chip) = 'real' AND ${CHUA_DUNG}`;
+  if (q(`SELECT 1 FROM nr_the WHERE ${LE}`).get()) suaThe(() => q(`UPDATE nr_the SET chip = MAX(1, CAST(chip AS INTEGER)) WHERE ${LE}`).run());
   const nguyen = (v, min, max) => Number.isSafeInteger(v) && v >= min && v <= max;
   const dung = c => { if (c.body.uid !== c.player.id) mine(c); };
   const truong = (c, ds) => { if (Object.keys(c.body).some(k => !ds.includes(k))) loi(400, 'Trang giả lập không nhận thông tin thanh toán hay dữ liệu lạ.'); };
@@ -120,6 +127,8 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, lim
     q("INSERT INTO nr_xl VALUES(?, ?, ?, 'cong', ?, ?, ?, ?)").run(g.id, Date.now(), ai, p.id, g.tien, g.chip, lydo);
     return congChip(p, g.chip, 'napgia');
   }
+  // Tu cong khong co nguoi duyet: cong don trong ngay theo nguoi nhan ma toi nguong lenh lon thi vao hang xem tay. The cao da qua luat nay luc tao
+  const qua = (pid, chip) => chip + q("SELECT TOTAL(x.chip) n FROM nr_xl x JOIN nr_gd g ON g.id = x.gd WHERE x.pid = ? AND x.at >= ? AND x.kq = 'cong' AND x.ai = '(tự động)' AND g.nguon <> 'the'").get(pid, new Date().setHours(0, 0, 0, 0)).n >= canDuyet;
   const mucSai = (k, tien) => tien < k.toiThieu || tien > k.toiDa;
   function khop(nd) {
     const s = chuan(nd); if (!s) return { vi: 'thieu' };
@@ -221,7 +230,7 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, lim
       if (coDaySo(nd) && !q("SELECT 1 FROM players WHERE name = ? AND loai = 'nguoi'").get(nd)) loi(400, 'Nội dung có dãy số dài giống số tài khoản hay số điện thoại. Hãy xóa dãy số đó, chỉ ghi tên tài khoản.');
       const tk = motTk(c.body.tk); lim.take(`nrc:${c.player.id}`, 60, 60000);
       const x = khop(nd), g = { ma: 'GL' + crypto.randomBytes(6).toString('hex').toUpperCase(), nguon: 'nganhang', gui: c.player.id, key, tk: tk.id, den: `${tk.ten} ${tk.so}`, tien, chip: doiChip(k, tien), nd, pid: x.p?.id };
-      g.vi = x.vi ?? (!tk.bat ? 'tkTat' : mucSai(k, tien) ? 'muc' : vuong(x.p, g));
+      g.vi = x.vi ?? (!tk.bat ? 'tkTat' : mucSai(k, tien) ? 'muc' : vuong(x.p, g) ?? (k.tuDong && qua(x.p.id, g.chip) ? 'lon' : null));
       const da = themGd(g);
       if (!g.vi && k.tuDong) congGd(da, x.p, '(tự động)', 'Khớp đúng một tài khoản');
       return { ma: g.ma, trung: false }; // nhu ngan hang: chi bao da chuyen, khong noi noi dung khop ai
@@ -333,11 +342,16 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, lim
     'POST /api/admin/nr/cau': viec(CHU, c => {
       const x = c.body, v = x.vip ?? {}, nguong = HANG.map(h => v[h.ma]);
       if (typeof x.tuDong !== 'boolean') loi(400, 'Dữ liệu không hợp lệ');
-      if (!nguyen(x.tiGia, 1, 1e6)) loi(400, 'Mức chip từ 1 đến 1.000.000 cho 1 USD giả lập.');
+      if (!nguyen(x.tiGia, 1, TI_GIA_MAX)) loi(400, `Mức chip từ 1 đến ${so(TI_GIA_MAX)} cho 1 USD giả lập.`);
       if (!nguyen(x.tiGiaRut, 1, 1e9)) loi(400, 'Tỉ giá rút là số chip nguyên cho 1 USD giả lập.');
       kiemRut(x.tiGiaRut, x.tiGia, cuaHang.goiDs());
-      const the = q("SELECT t.seri, t.chip * 100.0 / t.tien gia FROM nr_the t WHERE NOT EXISTS (SELECT 1 FROM nr_gd g WHERE g.ma = 'THE-' || t.seri) ORDER BY gia DESC LIMIT 1").get(); // chip cua the da chot luc tao
-      if (the && the.gia > x.tiGiaRut) loi(400, `Thẻ seri ${the.seri} chưa dùng đã chốt ${so(Math.ceil(the.gia))} chip cho 1 USD: nạp thẻ rồi rút sẽ lời. Tỉ giá rút không được thấp hơn mức đó.`);
+      // Ha ti gia rut: the chua dung va giao dich nap chua xu ly da chot chip theo ti gia cu
+      if (x.tiGiaRut < cau().tiGiaRut) {
+        const the = q(`SELECT seri, chip * 100.0 / tien gia FROM nr_the WHERE ${CHUA_DUNG} ORDER BY gia DESC LIMIT 1`).get();
+        if (the && the.gia > x.tiGiaRut) loi(400, `Thẻ seri ${the.seri} chưa dùng đã chốt ${so(Math.ceil(the.gia))} chip cho 1 USD: nạp thẻ rồi rút sẽ lời. Tỉ giá rút không được thấp hơn mức đó.`);
+        const gd = q('SELECT g.ma, g.chip * 100.0 / g.tien gia FROM nr_gd g WHERE NOT EXISTS (SELECT 1 FROM nr_xl x WHERE x.gd = g.id) ORDER BY gia DESC LIMIT 1').get();
+        if (gd && gd.gia > x.tiGiaRut) loi(400, `Giao dịch ${gd.ma} chưa xử lý đã chốt ${so(Math.ceil(gd.gia))} chip cho 1 USD: cộng rồi rút sẽ lời. Cộng hoặc từ chối giao dịch đó trước, hoặc giữ tỉ giá rút từ mức đó.`);
+      }
       if (!nguyen(x.toiDa, 1, TRAN.ngay) || !nguyen(x.toiThieu, 1, x.toiDa)) loi(400, 'Mức nạp một lần phải trong khoảng 0,01 đến 20 USD giả lập, tối thiểu không quá tối đa.');
       if (x.toiThieu * x.tiGia < 100) loi(400, 'Mức nạp ít nhất phải đổi được ít nhất 1 chip.');
       if (!Array.isArray(x.muc) || !x.muc.length || x.muc.length > 8 || !x.muc.every((n, i) => nguyen(n, x.toiThieu, x.toiDa) && (!i || n > x.muc[i - 1]))) loi(400, 'Cần từ 1 đến 8 mức gợi ý, tăng dần, nằm trong mức một lần.');
