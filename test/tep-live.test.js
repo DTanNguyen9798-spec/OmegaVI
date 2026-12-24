@@ -1,7 +1,15 @@
 // LIVE theo DANH SACH CHO PHEP: thua mot tep, mot duong API hay mot tep trong goi la bao loi
 const test = require('node:test'), assert = require('node:assert'), fs = require('node:fs'), os = require('node:os'), path = require('node:path'), net = require('node:net');
 const { spawn, spawnSync } = require('node:child_process'), { create } = require('../server.js'), { TRANG, G, MAYCHU } = require('../tep-live.js'), { dongGoi } = require('../dong-goi.js');
-const ROOT = path.join(__dirname, '..'), tam = t => { const d = fs.mkdtempSync(path.join(os.tmpdir(), 'tl-')); t.after(() => fs.rmSync(d, { recursive: true, force: true })); return d; };
+// Windows: tep co so du lieu vua dong co the con bi giu mot luc. Chi bo qua dung ba ma loi nay va chi o buoc don thu muc tam
+const donTam = d => { try { fs.rmSync(d, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 }); } catch (e) { if (!['EPERM', 'EBUSY', 'ENOTEMPTY'].includes(e.code)) throw e; } };
+const ROOT = path.join(__dirname, '..'), tam = t => { const d = fs.mkdtempSync(path.join(os.tmpdir(), 'tl-')); t.after(() => donTam(d)); return d; };
+
+// Tep thu dat trong g/ that nen phai luon don: xong hay loi thi t.after, thoat ngang thi 'exit', bi giet han thi lan chay sau don (chi tep cua tien trinh da chet)
+const xoaThu = f => fs.rmSync(f, { force: true, maxRetries: 5, retryDelay: 100 });
+const conSong = pid => { try { process.kill(pid, 0); return true; } catch (e) { return e.code === 'EPERM'; } };
+const donCu = () => { for (const f of fs.readdirSync(path.join(ROOT, 'g'))) { const m = /^thutep(\d+)\.js$/.exec(f); if (m && !conSong(+m[1])) xoaThu(path.join(ROOT, 'g', f)); } };
+function tepThu(t) { donCu(); const f = path.join(ROOT, 'g', `thutep${process.pid}.js`), don = () => xoaThu(f); process.once('exit', don); t.after(() => { don(); process.off('exit', don); }); fs.writeFileSync(f, '1'); }
 
 // Duong API da duyet cho LIVE. Them duong moi: hoi "nguoi choi that co can khong", roi them vao day
 const DUONG = `GET /api/state|GET /api/nohu|POST /api/register|POST /api/login|POST /api/logout|PUT /api/save|POST /api/claim|POST /api/code|POST /api/checkin|POST /api/matkhau|POST /api/xoataikhoan|POST /api/thoathet
@@ -17,11 +25,21 @@ test('LIVE chỉ có đúng các đường API đã duyệt', async t => {
   const { app } = await mo(t); assert.deepEqual(Object.keys(app.routes).filter(k => !DUONG.includes(k)), [], 'đường lạ trên LIVE'); assert.deepEqual(DUONG.filter(k => !app.routes[k]), [], 'đường đã duyệt nhưng không còn');
 });
 test('LIVE chỉ phục vụ tệp trong danh sách; tệp nào khác trong kho mã đều 404', async t => {
-  const { lay } = await mo(t), cho = new Set([...TRANG, ...G.map(f => 'g/' + f)]), la = path.join(ROOT, 'g', `thutep${process.pid}.js`);
+  const { lay } = await mo(t), cho = new Set([...TRANG, ...G.map(f => 'g/' + f)]);
   for (const f of ['index.html', 'admin.html']) for (const [, u] of fs.readFileSync(path.join(ROOT, f), 'utf8').matchAll(/(?:src|href)="(?!http)([^"]+)"/g)) assert.ok(cho.has(u), `${f} gọi ${u} nhưng tep-live.js chưa khai`);
-  fs.writeFileSync(la, '1'); t.after(() => fs.rmSync(la, { force: true }));
+  tepThu(t);
+  if (process.env.THU_LOI === 'nem') throw new Error('thu'); if (process.env.THU_LOI === 'thoat') process.exit(3); if (process.env.THU_LOI === 'giet') process.kill(process.pid, 'SIGKILL');
   const moi = [...fs.readdirSync(ROOT).filter(f => fs.statSync(path.join(ROOT, f)).isFile()), ...['g', 'dev', 'docs', 'test'].flatMap(d => fs.readdirSync(path.join(ROOT, d)).map(f => `${d}/${f}`))];
   for (const f of moi) assert.equal((await lay('/' + f))[0], cho.has(f) ? 200 : 404, f);
+});
+test('tệp thử của bài trên luôn được dọn, kể cả khi lỗi hay thoát giữa chừng', async t => {
+  const con = () => fs.readdirSync(path.join(ROOT, 'g')).filter(f => /^thutep/.test(f)); assert.deepEqual(con(), [], 'tệp rác trong g/');
+  const { NODE_TEST_CONTEXT: _, ...env } = process.env, rieng = tam(t);
+  for (const loi of ['nem', 'thoat', 'giet']) {
+    const r = spawnSync(process.execPath, ['--test-name-pattern', 'LIVE chỉ phục vụ tệp', __filename], { env: { ...env, THU_LOI: loi, TEMP: rieng, TMP: rieng, TMPDIR: rieng }, encoding: 'utf8' }); assert.notEqual(r.status, 0, loi + r.stdout);
+    if (loi === 'giet') { assert.equal(con().length, 1, 'bị giết hẳn thì chưa kịp dọn'); donCu(); }
+    assert.deepEqual(con(), [], loi);
+  }
 });
 test('gói LIVE: đúng danh sách, không có mã DEV, tự chạy được; không ghi đè thư mục lạ', async t => {
   const ra = path.join(tam(t), 'goi'), { ds } = dongGoi(ra), co = fs.readdirSync(ra, { recursive: true }).map(f => f.replaceAll('\\', '/')).filter(f => fs.statSync(path.join(ra, f)).isFile());
@@ -33,6 +51,7 @@ test('gói LIVE: đúng danh sách, không có mã DEV, tự chạy được; kh
   const p = spawn(process.execPath, ['server.js'], { cwd: ra, env: { ...process.env, PORT: String(cong), HOST: '', OMEGAVI_DATA: tam(t) } }); let loi = ''; p.stderr.on('data', d => loi += d); t.after(() => p.kill());
   let s; for (let i = 0; i < 100 && !s; i++) { await new Promise(r => setTimeout(r, 200)); s = await fetch(`http://127.0.0.1:${cong}/api/state`).then(r => r.json(), () => null); }
   assert.equal(s?.moiTruong, 'LIVE', loi); for (const u of ['/', '/admin.html', '/g/net.js', '/api/live']) assert.equal((await fetch(`http://127.0.0.1:${cong}${u}`)).status, 200, u); for (const u of ['/dev', '/api/dev/trang', '/server.js', '/kiem-tra.txt']) assert.equal((await fetch(`http://127.0.0.1:${cong}${u}`)).status, 404, u);
+  p.kill(); await new Promise(r => p.exitCode === null && p.signalCode === null ? p.once('exit', r) : r()); await new Promise(r => setTimeout(r, 300)); // Windows khong xoa duoc thu muc khi may chu con chay trong do
   dongGoi(ra); // ghi de goi cu thi duoc
   const khac = tam(t); fs.writeFileSync(path.join(khac, 'quan-trong.txt'), 'x'); assert.throws(() => dongGoi(khac), /đang có thứ khác/); assert.ok(fs.existsSync(path.join(khac, 'quan-trong.txt')));
   fs.mkdirSync(path.join(ra, 'data')); assert.equal(spawnSync(process.execPath, [path.join(ROOT, 'dong-goi.js'), ra]).status, 1, 'không xóa thư mục đang có dữ liệu');

@@ -69,6 +69,8 @@ C. Các trò còn lại: đối chiếu đặc tả và dựng hình mới, mỗ
 - Giới hạn: nới hoặc bỏ chờ 7 ngày; khóa 24 giờ, 7, 30, 180, 365 ngày hoặc vĩnh viễn; thời gian chơi tính theo các lần cược cách nhau không quá 5 phút. Đếm Lá tính theo số chip giữ trước (26 lá).
 - Cân sổ: bật khi chạy `node dev.js`, tắt trong `taoDev()` của test (test ghi thẳng chip vào ví để dựng cảnh).
 - Chốt hoa hồng (24/12, đụng chip): cộng dồn tổng ngày thay vì cộng lại từng dòng, thêm chỉ mục; đã so sổ cũ/mới giống nhau, CHƯA có agent Opus review.
+- Nhiều tài khoản (DEV): lưu mã bằm của dải mạng và cookie ngẫu nhiên 30 ngày; chỉ cảnh báo, khóa thưởng bằng tay (vai Chủ), không tự trừ chip.
+- Ngưỡng nghi đặt hai cửa: có liên hệ 3 ván; người lạ 10 ván và từ 80% ván chung.
 - Sao lưu tự động (chỉ LIVE) mặc định 24 giờ, giữ 14 bản `tu-dong-*`; bản chép tay không bị xóa. Cảnh báo ra ngoài tắt sẵn, chỉ gửi loại cảnh báo, tối đa 20 tin mỗi giờ.
 - Chốt hoa hồng (24/12, đụng chip): cộng dồn tổng ngày thay vì cộng lại từng dòng, thêm chỉ mục; đã so sổ cũ/mới giống nhau. Opus đã review 24/12, xem "Đã xong".
 - Thống kê phát, thu đọc từ sổ cái (DEV): ngày mở sổ cái và trước đó vẫn lấy sổ nguồn cũ; trần phát vẫn đọc sổ nguồn vì sổ cái ghi ở cuối giao dịch. Đã review (24/12, agent Opus), xem dòng dưới. Chi tiết và đề xuất dọn sổ: `docs/so-cai-thong-ke.md`.

@@ -784,6 +784,7 @@ phí #|biaya #
 Đang dùng pháo|Meriam aktif
 Đang chờ máy chủ, súng tạm dừng|Menunggu server, senjata dijeda
 Giá pháo vừa đổi. Bấm Đổi Pháo lại để xem giá mới.|Harga meriam baru saja berubah. Ketuk Pakai meriam lagi untuk melihat harga baru.
+Mức của sảnh đã đổi, hãy chọn chip và đặt lại từ đầu|Taruhan aula ini sudah berubah. Pilih chip dan pasang lagi dari awal
 Mức đạn này không còn trong sảnh. Đóng trò rồi mở lại.|Taruhan ini sudah tidak ada di aula. Tutup permainan lalu buka lagi.
 Chưa đổi sang pháo.|Anda belum beralih ke meriam.
 mỗi viên # chip|# chip per tembakan
@@ -1737,5 +1738,31 @@ Bấm Quên mật khẩu ở sảnh.|Ketuk "Lupa kata sandi" di lobi.
 Dùng mã khôi phục được cấp lúc tạo tài khoản, hoặc gửi yêu cầu để người quản lý duyệt.|Gunakan kode pemulihan yang diberikan saat akun dibuat, atau kirim permintaan untuk disetujui pengelola.
 Quên mật khẩu?|Lupa kata sandi?
 Có yêu cầu đặt lại mật khẩu tài khoản của bạn.|Ada permintaan untuk mengatur ulang kata sandi akun Anda.
+Chẵn #|Genap #
+Lẻ #|Ganjil #
+# đỏ #|# merah #
+# trắng #|# putih #
+# cột|# gulungan
+hệ số nhân #|pengali #
+(làm tròn)|(dibulatkan)
+Lượt đầu|Putaran pertama
+Tự quay|Putar otomatis
+Số lượt|Jumlah putaran
+Lỗ tối đa (chip)|Kalah maksimal (chip)
+Không giới hạn|Tanpa batas
+Dừng khi vào vòng thưởng|Berhenti saat ronde bonus
+Dừng khi thắng lớn (từ # lần mức đặt)|Berhenti saat menang besar (# kali taruhan atau lebih)
+Bắt đầu tự quay|Mulai putar otomatis
+Dừng tự quay: đã vào vòng thưởng.|Putar otomatis berhenti: masuk ronde bonus.
+Tạm dừng tự quay: đang chờ lưu lên máy chủ.|Putar otomatis dijeda: menunggu disimpan ke server.
+Dừng tự quay: thắng lớn.|Putar otomatis berhenti: menang besar.
+Dừng tự quay: chạm mức lỗ đã chọn.|Putar otomatis berhenti: batas kalah tercapai.
+Đàn cá xếp hình!|Ikan membentuk formasi!
+Số viên|Jumlah tembakan
+Dừng khi số dư còn|Berhenti saat saldo tinggal
+Để # là không dừng theo số dư.|Biarkan # agar tidak berhenti karena saldo.
+Bắn|Tembak
+Số dư đã tới mức dừng, tự bắn đã tắt|Saldo mencapai batas berhenti, tembak otomatis mati
+: chọn số viên (mặc định #) và mức số dư để dừng, mỗi viên vẫn trừ chip như thường.|: pilih jumlah tembakan (bawaan #) dan saldo untuk berhenti; tiap tembakan tetap memakai chip.
 Xem ngay|Lihat sekarang
 `);

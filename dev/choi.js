@@ -321,6 +321,6 @@
     if (!window.choiMayChu?.co()) return gocQy();
     if (dang) { qyAuto = 0; return qyControls(); }
     const id = qyId, bet = stake;
-    return quayHinh(id, bet, { moi: () => ++qyTok, tok: () => qyTok, ban: x => { qyBusy = x; }, thoiTuQuay: () => { qyAuto = 0; }, ve: qyControls, bao: qyMsg, dien: (res, tok) => qyDienVan(id, res, bet, tok) });
+    return quayHinh(id, bet, { moi: () => ++qyTok, tok: () => qyTok, ban: x => { qyBusy = x; }, thoiTuQuay: () => { qyAuto = 0; }, ve: qyControls, bao: qyMsg, dien: (res, tok) => { qyLuot = false; qyDienVan(id, res, bet, tok); } });
   };
 })();
