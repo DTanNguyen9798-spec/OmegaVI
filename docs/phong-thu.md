@@ -105,7 +105,7 @@ Khi nghi bị xâm nhập: đăng xuất mọi quản trị ở mục Bảo vệ
 
 ## Chưa chặn được
 - Tự sửa chip trên LIVE, cho tới khi khóa ví.
-- Một người nhiều tài khoản trên nhiều mạng; hai người thông đồng.
+- Một người nhiều tài khoản: bản DEV nay **cảnh báo** (trang quản trị, mục Nhiều tài khoản) khi chung trình duyệt, chung mạng kèm dấu hiệu khác, đặt hai cửa đối nhau, hoặc nhiều người được giới thiệu chỉ nhận quà. Quản trị (vai Chủ) khóa thưởng bằng tay, trang không tự trừ chip. **Vẫn lọt:** người đổi cả mạng lẫn trình duyệt, không dùng mã giới thiệu, chỉ đổi mã quà; hoặc chơi vài ván cho có.
 - DDoS lớn nếu không có Cloudflare.
 - Người có quyền trên máy chủ, hoặc máy của quản trị bị nhiễm mã độc.
 - Lệnh lớn của Chủ không cần người thứ hai duyệt.
