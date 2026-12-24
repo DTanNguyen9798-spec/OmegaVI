@@ -1,0 +1,1135 @@
+// Dutch: ban dich may, chua co nguoi ban ngu soat. Khoa la tieng Viet nhu EN_TU trong g/en.js; # va @ giu dung thu tu.
+nguNap(`
+Tiến Lên Đếm Lá|Tien Len kaarten tellen
+Đếm lá|Kaarten tellen
+Mỗi lá #|# per kaart
+Mỗi lá giá # chip.|Elke kaart kost # chips.
+Giữ trước # (# lá), chơi xong trả lại phần dư.|# (# kaarten) wordt vooraf ingehouden; de rest krijg je na het spel terug.
+Về nhất thì ba nhà còn lại trả theo số lá còn trên tay, mỗi lá bằng mức đặt.|De andere drie betalen de winnaar voor elke overgebleven kaart, tegen jouw inzet per kaart.
+Cóng (chưa đánh được lá nào) tính # lá.|Geen enkele kaart gespeeld telt als # kaarten.
+Mỗi con # còn trên tay tính thêm # lá.|Elke # die je overhoudt telt # kaarten extra.
+Một nhà trả nhiều nhất # lá.|Een speler betaalt hoogstens # kaarten.
+Tới trắng: mỗi nhà trả # lá.|Directe winst: elke speler betaalt # kaarten.
+Người về nhất nhận số chip thu được, trừ #% phế (làm tròn xuống).|De winnaar krijgt de chips min #% commissie (naar beneden afgerond).
+Thần Tài #x#|God van de Rijkdom #x#
+Kho Ngọc Cổ|Oude jadeschatkamer
+Bài Cào|Drie Kaarten Cao
+Ba lá so nút|Drie kaarten, het dichtst bij negen
+Ba Tây|Drie Plaatjes
+# nút|# ptn
+Bù|Nul
+Nhà cái hơn điểm|De bank heeft meer punten
+Bạn hơn điểm|Jij hebt meer punten
+Bằng điểm|Gelijke punten
+Thắng bằng Ba Tây|Win met Drie Plaatjes
+Bạn và nhà cái mỗi bên ba lá.|Jij en de bank krijgen elk drie kaarten.
+Điểm là hàng đơn vị của tổng ba lá: A tính #, # đến # theo số, # J Q K tính #.|Je score is het laatste cijfer van het totaal van drie kaarten: A telt #, # tot # tellen als getal, # J Q K tellen #.
+Ba lá đều là J, Q, K là Ba Tây, lớn nhất.|Drie kaarten J, Q of K vormen Drie Plaatjes, de hoogste hand.
+Sau đó # nút xuống # nút, thấp nhất là Bù (# nút).|Daarna # punten tot # punten; de laagste is Nul (# punten).
+Không so chất.|Kleuren tellen niet.
+Hệ số là số chip nhận lại, gồm cả tiền đặt.|Vermenigvuldigers zijn het totaal dat je terugkrijgt, inzet inbegrepen.
+Chip lẻ làm tròn ngẫu nhiên, trung bình đúng hệ số.|Delen van chips worden willekeurig afgerond, gemiddeld exact.
+Bộ # lá xáo mới mỗi ván.|Elke ronde wordt een vers spel van # kaarten geschud.
+Vòng Quay Lộc|Geluksrad
+Ô x#|Vak x#
+Bánh xe có # ô bằng nhau, ô nào cũng có cơ hội # phần #.|Het rad heeft # gelijke vakken, elk met een kans van # op #.
+Lộc|Geluk
+Leo Tháp|Torenklim
+Dễ|Makkelijk
+Khó|Moeilijk
+Cực khó|Extreem
+Chân tháp|Voet van de toren
+Chọn độ khó, chọn mức rồi vào tháp|Kies niveau en inzet en ga de toren in
+Vào tháp|Toren in
+Chọn một ô ở tầng #|Kies een vak op verdieping #
+Tầng #: đang giữ # chip|Verdieping #: je hebt # chips
+Qua một tầng mới được dừng|Haal eerst een verdieping voor je kunt stoppen
+Xuống tháp ở tầng #.|Toren verlaten op verdieping #.
+Sập bẫy!|In de val!
+Mức dễ: mỗi tầng # ô, # ô bẫy.|Makkelijk: # vakken per verdieping, # met een val.
+Mức vừa: mỗi tầng # ô, # ô bẫy.|Gemiddeld: # vakken per verdieping, # met een val.
+Mức khó: mỗi tầng # ô, # ô bẫy.|Moeilijk: # vakken per verdieping, # met een val.
+Mức cực khó: mỗi tầng # ô, # ô bẫy.|Extreem: # vakken per verdieping, # met een val.
+Bẫy rút ngẫu nhiên lúc bạn chọn ô.|Vallen worden geloot op het moment dat je kiest.
+Trúng bẫy mất mức đặt; qua đủ # tầng thì tự lấy thưởng.|Een val kost de inzet; haal je alle # verdiepingen, dan wordt automatisch uitbetaald.
+Tổng trả về lý thuyết khoảng #%, dừng ở tầng nào và độ khó nào cũng vậy.|De theoretische uitkering is ongeveer #%, waar je ook stopt en welk niveau ook.
+Tầng #, ô #|Verdieping #, vak #
+Tầng #, ô #: bẫy|Verdieping #, vak #: val
+Tầng #, ô #: an toàn|Verdieping #, vak #: veilig
+Cào Thẻ|Kraslot
+Mua thẻ|Lot kopen
+Mở hết|Alles onthullen
+Cào ở đây|Kras hier
+Lớp phủ để cào|Kraslaag
+Chọn mức rồi mua thẻ|Kies een inzet en koop een lot
+Chip đã chốt lúc mua. Cào hoặc bấm Mở hết|De chips zijn bij aankoop verrekend. Kras of tik op Alles onthullen
+Không trúng.|Geen prijs.
+Không trúng|Geen prijs
+Ba hình giống nhau|Drie dezelfde
+Nhận lại|Uitkering
+Vương miện|Kroon
+Viên ngọc|Edelsteen
+Chuông vàng|Gouden bel
+Đèn lồng|Lantaarn
+Ngôi sao|Ster
+Cỏ bốn lá|Klavertjevier
+Đồng xu|Munt
+Ba vương miện, x#.|Drie kronen, x#.
+Ba viên ngọc, x#.|Drie edelstenen, x#.
+Ba chuông vàng, x#.|Drie gouden bellen, x#.
+Ba đèn lồng, x#.|Drie lantaarns, x#.
+Ba ngôi sao, x#.|Drie sterren, x#.
+Ba cỏ bốn lá, x#.|Drie klavertjes, x#.
+Ba đồng xu, x#.|Drie munten, x#.
+Hạng giải rút ngẫu nhiên lúc mua theo bảng trên, chip chốt ngay.|De prijsklasse wordt bij aankoop uit de tabel hierboven geloot en de chips worden meteen verrekend.
+Cào chỉ để xem.|Krassen laat het alleen zien.
+Thẻ không trúng: xáo # hình, mỗi loại đúng # hình, rồi lấy # hình.|Niet-winnend lot: # symbolen, precies # van elke soort, worden geschud en er worden er # genomen.
+Thẻ trúng: # hình trúng, # ô còn lại lấy từ các loại khác (mỗi loại nhiều nhất #), rồi xáo vị trí.|Winnend lot: # winnende symbolen, de andere # vakken komen uit andere soorten (hoogstens # per soort), daarna wordt geschud.
+Hai hình giống nhau không được gì.|Twee dezelfde levert niets op.
+Loại nào cũng xếp như nhau, không cố làm cho giống sắp trúng.|Elke soort wordt op dezelfde manier geplaatst; geen lot wordt zo gemaakt dat het bijna winnend lijkt.
+Hệ số là số chip nhận lại, gồm cả giá thẻ.|De vermenigvuldiger is het aantal chips dat je terugkrijgt, lotprijs inbegrepen.
+Poker Đổi Bài|Ruilpoker
+Giữ|Vasthouden
+Chạm lá muốn giữ|Tik op de kaarten die je houdt
+Đang có|Nu
+Chưa có bộ|Nog geen combinatie
+Giữ cả năm lá|Alle vijf houden
+Đổi # lá|# kaarten ruilen
+Đã đặt|Inzetten
+Chia năm lá.|Er worden vijf kaarten gedeeld.
+Chạm để giữ, rồi đổi các lá còn lại một lần.|Tik om te houden en ruil de rest één keer.
+Trả theo năm lá sau khi đổi.|Uitbetaald op de vijf kaarten na het ruilen.
+Tổng trả về lý thuyết khoảng #% khi giữ bài theo cách tối ưu, giữ cách khác thì thấp hơn.|De theoretische uitkering is ongeveer #% bij de beste keuze; andere keuzes geven minder.
+Thỏi vàng|Goudstaaf
+Cóc ngậm tiền|Geldpad
+Hồ lô ngọc|Jadekalebas
+Tiền cổ|Oude munt
+Quạt trầm|Sandelhouten waaier
+Thần Tài|God van de Rijkdom
+# đường trúng|# winlijnen
+Chưa trúng|Geen prijs
+# Thần Tài|# Goden van de Rijkdom
+# Thỏi vàng|# Goudstaven
+# Cóc ngậm tiền|# Geldpadden
+# Hồ lô ngọc|# Jadekalebassen
+# Tiền cổ|# Oude munten
+# Quạt trầm|# Sandelhouten waaiers
+Tượng Thần Tài thay được mọi hình, đường có Thần Tài thay hình được nhân đôi.|De God van de Rijkdom vervangt elk symbool, en een lijn die hij afmaakt betaalt dubbel.
+243 cách trúng|243 manieren om te winnen
+Ngọc bích|Jadeschijf
+Trống đồng|Bronzen trom
+Đỉnh đồng|Bronzen urn
+Cổ kiếm|Oud zwaard
+Hồng ngọc|Robijn
+Lam ngọc|Saffier
+Lục ngọc|Smaragd
+Mặt nạ ngọc|Jademasker
+La bàn cổ|Oud kompas
+# cột ×|# rollen ×
+# La bàn|# kompassen
+Chip nhận cho một cách trúng ở mức đặt #, với # · # · # cột liền nhau|Chips per winmanier bij inzet #, voor # · # · # rollen op rij
+Hình giống nhau ở các cột liền nhau tính từ trái là trúng, ở hàng nào cũng được.|Gelijke symbolen op aangrenzende rollen vanaf links winnen, op elke rij.
+Số cách bằng số ô khớp của từng cột nhân với nhau, các hình cộng dồn.|Het aantal manieren is het product van de passende vakken per rol; alle symbolen tellen op.
+Mặt nạ ngọc chỉ ra ở ba cột giữa và thay mọi hình trừ La bàn.|Het jademasker valt op de drie middelste rollen en vervangt elk symbool behalve het kompas.
+La bàn tính ở ô bất kỳ, # · # · # cái trở lên.|Kompassen tellen overal: # · # · # of meer.
+Bảng xếp hạng|Ranglijst
+Xem sự kiện|Actie bekijken
+Danh sách sự kiện|Actielijst
+Có thưởng chưa nhận|Beloning klaar
+Hôm nay không hiện nữa|Vandaag niet meer tonen
+Số ván|Rondes
+Thưởng|Beloning
+Chưa đủ ván|Verder spelen
+Chưa đủ điều kiện|Nog niet aan de voorwaarden voldaan
+Hết suất|Alles opgehaald
+Tham gia|Meedoen
+Bắt đầu #/#/#|Begint op #/#/#
+Bắt đầu #/#/# #:#|Begint op #/#/# #:#
+Kết thúc #/#/#|Eindigt op #/#/#
+Kết thúc #/#/# #:#|Eindigt op #/#/# #:#
+Mỗi ngày một lần|Eens per dag
+Tài khoản tạo trong # ngày gần đây|Accounts van de afgelopen # dagen
+Điểm danh # ngày liên tiếp|Check # dagen op rij in
+Mỗi người tối đa # lần nhận|Hoogstens # keer per persoon
+Tổng # suất|# beloningen in totaal
+Bạn đã nhận đủ số lần của sự kiện này|Je hebt deze actie het maximale aantal keren opgehaald
+Sự kiện này đã hết suất|Alle beloningen van deze actie zijn op
+Bạn chưa đủ điều kiện nhận|Je voldoet nog niet aan de voorwaarden
+Đường ra vịnh lớn|Op naar de grote baai
+Chơi càng nhiều ván|Hoe meer rondes je speelt,
+mở thêm mức thưởng|hoe meer beloningen vrijkomen
+Sổ nhiệm vụ|Missieboek
+Thử mỗi trò vài ván để nhận chip|Speel een paar rondes van elk spel voor chips
+Lì xì tân thủ|Rode welkomstenvelop
+Quà cho tài khoản mới tạo|Een cadeau voor nieuwe accounts
+Bảy ngày thắp đèn|Zeven dagen lantaarns
+Điểm danh đủ chuỗi để nhận thưởng|Maak de check-inreeks af om op te halen
+Đi điểm danh|Ga inchecken
+Đang tải…|Laden…
+# tài khoản nhiều chip nhất.|De # accounts met de meeste chips.
+Chip chỉ để chơi, không có giá trị tiền.|Chips zijn alleen om te spelen en hebben geen geldwaarde.
+Đổi điểm|Punten inwisselen
+Đăng nhập ở mục Tính năng để đổi điểm.|Log in via het Menu om punten in te wisselen.
+Khung ảnh|Avatarlijst
+Danh hiệu|Titel
+Nhận # chip|# chips krijgen
+Đã có|In bezit
+Đổi|Inwisselen
+Không dùng|Geen
+Chưa có món nào.|Nog geen items.
+Đã đổi xong|Ingewisseld
+Chỉ đổi được đồ dùng trong trò, không đổi ra tiền hay quà.|Alleen spelitems, nooit geld of cadeaus.
+Tỉ lệ trả về lý thuyết của trò này: khoảng #%.|Theoretische uitkering van dit spel: ongeveer #%.
+Tỉ lệ trả về lý thuyết của trò này: khoảng #% mỗi bước.|Theoretische uitkering van dit spel: ongeveer #% per stap.
+Thắng nhận lại x# mức đặt.|Winst geeft x# je inzet terug.
+# con thì nhận lại x#|# treffers geven x#
+x# tiền đặt.|x# je inzet.
+Số đơn nhận lại x#.|Een enkel nummer geeft x#.
+#-#/#-# nhận lại x#.|#-#/#-# geeft x#.
+Đỏ/Đen|Rood/Zwart
+Chẵn/Lẻ|Even/Oneven
+Tá và Cột nhận lại x#.|Dozijnen en kolommen geven x#.
+nhận x#|betaalt x#
+Rồng, Hổ nhận lại x#|Draak en Tijger geven x#
+Hòa x#|Gelijkspel x#
+Con nhận lại x#|Speler geeft x#
+Cái x#|Bank x#
+Đỏ/Đen, Chẵn/Lẻ, #-#/#-# nhận lại x#.|Rood/Zwart, Even/Oneven, #-#/#-# geven x#.
+Áp dụng như nhau cho mọi người chơi.|Voor alle spelers gelijk.
+Chip lẻ được làm tròn lên hoặc xuống ngẫu nhiên, cơ hội đúng bằng phần lẻ.|Delen van chips worden willekeurig naar boven of beneden afgerond, met een kans gelijk aan het deel.
+Trò chơi|Spellen
+Hôm nay|Vandaag
+Tìm kiếm|Zoeken
+Thể loại|Categorieën
+★ Yêu thích|★ Favorieten
+Casino Live|Live casino
+Bàn chung, mọi người cùng xem một kết quả. Người chia là hình minh họa.|Gedeelde tafels, iedereen ziet hetzelfde resultaat. De croupier is een illustratie.
+Cần máy chủ|Server nodig
+Đang nối…|Verbinden…
+Bàn trống, mời vào|Lege tafel, neem plaats
+# người đang ngồi|# aan tafel
+Mang về ví|Terug naar portemonnee
+Bạn còn|Je hebt
+chip ở bàn Live|chips aan de livetafels
+Bàn chung|Gedeelde tafel
+Hình minh họa|Illustratie
+Luật|Regels
+Khóa cược|Inzetten gesloten
+Mở|Open
+Đang nối|Bezig met verbinden
+Mời đặt cược|Zet in
+Đã khóa cược|Inzetten is gesloten
+Đã khóa cược, chờ mở|Inzetten gesloten, gaat zo open
+Đã khóa cược, đợi ván sau|Inzetten gesloten, wacht op de volgende ronde
+Đã khóa cược, đợi ván sau.|Inzetten gesloten, wacht op de volgende ronde.
+Đang mở ván mới|Nieuwe ronde begint
+Bàn đang tạm đóng|Deze tafel is voorlopig dicht
+Bàn này đang tạm đóng.|Deze tafel is voorlopig dicht.
+Đang nối bàn…|Aanschuiven…
+Đang nối lại…|Opnieuw verbinden…
+Mất kết nối, đang nối lại… Cược đã nhận vẫn được giữ.|Verbinding verbroken, opnieuw verbinden… Aangenomen inzetten blijven staan.
+Bi đang chạy…|De bal rolt…
+Đang mở…|Onthullen…
+Không đủ chip ở bàn|Niet genoeg chips aan tafel
+Không đủ chip ở bàn. Mang thêm chip vào.|Niet genoeg chips aan tafel. Breng er meer mee.
+Chip ở bàn|Chips aan tafel
+Ở bàn:|Aan tafel:
+Ví:|Portemonnee:
+Số chip mang vào|Chips om mee te nemen
+Mang vào bàn|Naar tafel brengen
+Mang hết về ví|Alles terug naar portemonnee
+Chỉ xem|Alleen kijken
+Ví đang hết chip.|Je portemonnee is leeg.
+Rời bàn thì chip còn lại tự về ví. Chip chỉ để chơi, không đổi ra tiền hay quà.|Als je de tafel verlaat gaan de resterende chips terug naar de portemonnee. Chips zijn alleen om te spelen, nooit voor geld of cadeaus.
+Đã mang # chip vào bàn|# chips naar tafel gebracht
+Đã mang # chip về ví|# chips terug in de portemonnee
+Ván trước bị ngắt, đã hoàn # chip|De vorige ronde is onderbroken, # chips terugbetaald
+Ván này bị ngắt, chip đặt đã được hoàn.|Deze ronde is onderbroken, de inzetten zijn terugbetaald.
+Cần đăng nhập để ngồi bàn Live|Log in om aan een livetafel te zitten
+Chip ở bàn chung do máy chủ giữ, nên cần có tài khoản.|De tafelchips staan op de server, dus je hebt een account nodig.
+Bàn Live do máy chủ OmegaVI chia bài và giữ chip. Trang xem thử này không có máy chủ nên chưa vào được.|Livetafels worden door de OmegaVI-server gedeeld en bewaard. Deze voorbeeldpagina heeft geen server, je kunt niet meedoen.
+Ví vừa thay đổi ở nơi khác, đã nạp số mới. Xem lại rồi bấm lần nữa nếu cần.|Je portemonnee is elders gewijzigd en opnieuw geladen. Controleer en probeer zo nodig opnieuw.
+Yêu thích|Favorieten
+Sự kiện|Acties
+Vòng quay|Geluksrad
+Đổi chip|Chips halen
+Tính năng|Menu
+Điểm|Punten
+Khách|Gast
+Chip|Chips
+Đóng|Sluiten
+Điểm danh mỗi ngày nhận # điểm|Check dagelijks in voor # punten
+Một lượt vòng quay miễn phí mỗi ngày|Eén gratis draai per dag
+Chip chỉ để chơi, không quy đổi ra tiền|Chips zijn alleen om te spelen en hebben geen geldwaarde
+Điểm và chip chỉ dùng trong game: không nạp, không rút, không đổi thưởng.|Punten en chips zijn alleen om te spelen: niet storten, niet opnemen, geen prijzen.
+Cấp #|Niveau #
+Ghé vịnh mỗi ngày|Bezoek elke dag de baai
+Điểm danh nhận # điểm|Check in voor # punten
+Quay một vòng|Draai eens
+Mỗi ngày một lượt miễn phí|Elke dag een gratis draai
+Bầu cua tôm cá|Kalebas, krab, garnaal, vis
+Đặt chip, lắc ba viên, vui là chính|Zet chips in, schud drie dobbelstenen, veel plezier
+Mới|Nieuw
+Tạm đóng|Gesloten
+Sắp mở|Binnenkort
+Điểm danh|Inchecken
+Đã nhận hôm nay|Vandaag opgehaald
+Đang chờ nhận # điểm|# punten klaar
+Còn # lượt|# draaien over
+Còn # lá|# kaarten over
+Lịch sử ván|Spelgeschiedenis
+# ván gần nhất|Laatste # rondes
+# điểm = # chip|# punten = # chips
+Chưa có trò nào ở đây.|Hier zijn nog geen spellen.
+Bấm ★ trên ô game để thêm vào yêu thích.|Tik op ★ bij een spel om het aan favorieten toe te voegen.
+Đề xuất|Uitgelicht
+Khám phá|Ontdekken
+Trò bất kỳ|Elk spel
+#/# ván|#/# rondes
+Không giới hạn ngày|Zonder einddatum
+Đã nhận|Opgehaald
+Nhận|Ophalen
+Chưa có sự kiện nào.|Nog geen acties.
+Nhập mã quà|Voer cadeaucode in
+Mã quà|Cadeaucode
+Nhập mã|Inwisselen
++# chip|+# chips
++# điểm|+# punten
++# lượt quay|+# draaien
+Đã nhận +# chip|+# chips opgehaald
+Đã nhận +# điểm|+# punten opgehaald
+Đã nhận +# lượt quay|+# draaien opgehaald
+Sự kiện này không còn nhận được|Deze actie kan niet meer worden opgehaald
+Mã không đúng hoặc đã hết hạn|Code onjuist of verlopen
+Bạn đã dùng mã này|Je hebt deze code al gebruikt
+Điểm danh # ngày|Check-in van # dagen
+Chuỗi hiện tại: # ngày|Huidige reeks: # dagen
+Nhận # điểm|# punten ophalen
+Vòng quay miễn phí|Gratis geluksrad
+Mai quay tiếp nhé|Kom morgen terug voor een draai
+Trúng # điểm!|Je hebt # punten gewonnen!
+Quay tiếp|Nog eens draaien
+Điểm dùng được: #|Bruikbare punten: #
+Điểm khóa: #|Geblokkeerde punten: #
+Đang có # chip|Je hebt # chips
+Đổi # điểm|# punten inwisselen
+Chip chỉ để chơi, không đổi ngược ra điểm, tiền hay quà.|Chips zijn alleen om te spelen en kunnen niet terug naar punten, geld of cadeaus.
+Tên trò chơi|Spelnaam
+Chơi|Spelen
+Xem|Bekijken
+Không thấy trò nào.|Geen spellen gevonden.
+# trò|# spellen
+Chưa chơi ván nào.|Nog geen ronde gespeeld.
+Âm thanh|Geluid
+Nhạc nền|Muziek
+Âm lượng|Volume
+Giảm chuyển động|Minder beweging
+Đồ hoạ|Beeld
+Tự động|Automatisch
+Tự động (Cao)|Automatisch (Hoog)
+Tự động (Vừa)|Automatisch (Midden)
+Tự động (Nhẹ)|Automatisch (Laag)
+Cao|Hoog
+Nhẹ|Laag
+Ngôn ngữ|Taal
+Trò này đang tạm đóng.|Dit spel is voorlopig dicht.
+Trò này đang được làm, sẽ mở sau.|Dit spel wordt nog gemaakt.
+Vào ngay|Nu spelen
+Chơi ngay|Nu spelen
+Trò được đề xuất|Uitgelicht spel
+Tất cả|Alles
+Xúc xắc|Dobbelen
+Bài lá|Kaarten
+Quay hình|Rollen
+Bàn chơi|Tafel
+Giải trí|Arcade
+Tài Xỉu|Groot Klein
+Bầu Cua|Kalebas Krab
+Xì Dách|Blackjack
+Cao Thấp|Hoger Lager
+Xóc Đĩa|Muntenschudden
+Tiến Lên|Tien Len
+TIẾN LÊN|TIEN LEN
+Miền Nam|Zuidelijke regels
+Phỏm|Phom Rummy
+Poker Năm Lá|Vijfkaartenpoker
+Phố Đèn Lồng|Lantaarnstraat
+Thị Trấn Bụi Đỏ|Rodestofstad
+Mỏ Vàng Chuột Chũi|Goudmijn van de mol
+Rồng Biển Mây|Wolkenzeedraak
+Xưởng Kẹo Trái Cây|Snoepfabriek
+Rương Vịnh Biếc|Smaragden kist
+Mẻ Lưới Đầy|Vol net
+Long Cung|Drakenpaleis
+Biển Băng|Bevroren zee
+Sông Nước Miền Tây|Westelijke rivieren
+Vực Sâu|De afgrond
+Diều Gặp Gió|Vliegeraar
+Thả Bi|Ballenval
+Tài Xỉu Hai Nhịp|Groot Klein in twee tellen
+Thuyền Vượt Sóng|Golfrijder
+Đêm Trung Thu|Maanfeest
+Đảo Kho Báu|Schateiland
+Bánh Xe Vịnh|Baairoulette
+Rồng Hổ|Draak Tijger
+Quà chào vịnh|Welkomstcadeau
+Tặng người mới ghé lần đầu|Voor nieuwe bezoekers
+Thắp đèn mỗi ngày|Steek elke dag een lantaarn aan
+Mỗi ngày thêm một lượt quay|Elke dag een extra draai
+Tay lắc bầu cua|Kalebas-Krab dobbelen
+Chơi đủ # ván Bầu Cua|Speel # rondes Kalebas Krab
+Mã vịnh đêm|Code van de baainacht
+Mã tặng trên kênh cộng đồng|Code van ons communitykanaal
+Không đủ chip.|Niet genoeg chips.
+Thắng # chip|# chips gewonnen
+Thua # chip|# chips verloren
+Hòa, hoàn chip|Gelijkspel, chips terug
+Huề vốn|Quitte
+Đặt cược|Zet in
+Mở bài|Openen
+Đang mở bài|Bezig met openen
+chạm để xem ngay|tik om over te slaan
+Hoàn chip|Chips terug
+Chọn Tài hoặc Xỉu|Kies Groot of Klein
+Tài|Groot
+Xỉu|Klein
+Tài #-#|Groot #-#
+Xỉu #-#|Klein #-#
+Tài x#|Groot x#
+Xỉu x#|Klein x#
+Chẵn|Even
+Lẻ|Oneven
+Chẵn x#|Even x#
+Lẻ x#|Oneven x#
+# điểm|# punten
+bộ ba|trio
+bộ ba #|trio #
+hệ số #|betaalt #
+đang đặt #|# inzet
+Đang đặt #|Inzet #
+# đang đặt #|#, # inzet
+Thắng ăn #:#.|Winst betaalt #:#.
+Ba viên giống nhau thì cả hai cửa đều thua.|Bij een trio verliezen beide kanten.
+Chạm vào con vật để đặt|Tik op een dier om in te zetten
+Lắc|Schudden
+Lắc (#)|Schudden (#)
+Cược lại|Zelfde inzet
+Gấp đôi|Verdubbelen
+Hoàn trả trung bình khoảng #%|Gemiddelde uitkering ongeveer #%
+Xóc (#)|Schudden (#)
+Xóa đặt|Inzetten wissen
+Xóa|Wissen
+Ra #, #, # con thì ăn #, #, # lần tiền đặt.|#, # of # treffers betalen #, # of # keer de inzet.
+Đặt thêm hoặc bấm Lắc|Voeg een inzet toe of tik op Schudden
+Đặt thêm hoặc bấm Xóc|Voeg een inzet toe of tik op Schudden
+Bầu|Kalebas
+Cua|Krab
+Tôm|Garnaal
+Cá|Vis
+Gà|Haan
+Nai|Hert
+Bài úp|Dichte kaart
+Nhà cái|Bank
+Nhà cái: #|Bank: #
+Bạn|Jij
+Bạn: #|Jij: #
+Chọn mức rồi chia bài|Kies een inzet en deel
+Rút thêm|Kaart
+Dừng|Passen
+Dừng (#)|Stop (#)
+Chia bài|Delen
+Chia bài (#)|Delen (#)
+Chia (#)|Delen (#)
+Gần # hơn thì thắng, quá # là thua.|Het dichtst bij # wint, boven # verlies je.
+Nhà cái rút tới #.|De bank trekt tot #.
+Hai lá đầu được # ăn #:#.|# met twee kaarten betaalt #:#.
+Đang giữ # chip|Je hebt # chips
+đang giữ # chip|je hebt # chips
+Đang giữ # chip (x#)|Je hebt # chips (x#)
+Chọn mức rồi lật lá đầu|Kies een inzet en draai de eerste kaart
+Cao hơn x#|Hoger x#
+Không có lá cao hơn|Geen hogere kaart
+Không có lá thấp hơn|Geen lagere kaart
+Thấp hơn x#|Lager x#
+Dừng, lấy #|Stoppen, # nemen
+Lật bài|Draaien
+Đoán lá sau cao hay thấp hơn.|Raad of de volgende kaart hoger of lager is.
+Bằng nhau tính là thua.|Gelijke kaarten verliezen.
+A lớn nhất, # nhỏ nhất.|A is het hoogst, # het laagst.
+Đúng!|Goed!
+Viên đầu ra #.|De eerste dobbelsteen toont #.
+Đặt thêm hoặc mở luôn|Voeg een inzet toe of open nu
+Nhịp #: chọn Tài hoặc Xỉu|Tel #: kies Groot of Klein
+Nhịp #: Tài # x#|Tel #: Groot # x#
+Nhịp #: Xỉu # x#|Tel #: Klein # x#
+Mở luôn|Nu openen
+Tổng #-# là Tài, #-# là Xỉu, tính cả bộ ba.|Totalen #-# zijn Groot en #-# zijn Klein, trio's inbegrepen.
+Mở viên đầu xong hệ số đổi theo, bạn được đặt thêm một lần ở cửa bất kỳ.|Na de eerste dobbelsteen veranderen de kansen en mag je nog eens op een van beide kanten inzetten.
+# đỏ|# rood
+# trắng|# wit
+# đỏ x#|# rood x#
+# trắng x#|# wit x#
+# đỏ # trắng|# rood # wit
+# trắng # đỏ|# wit # rood
+# đỏ # trắng x#|# rood # wit x#
+# trắng # đỏ x#|# wit # rood x#
+Chạm vào cửa để đặt|Tik op een vak om in te zetten
+Đỏ|Rood
+Trắng|Wit
+Đen|Zwart
+đỏ|rood
+đen|zwart
+xanh|groen
+Bốn đồng, mỗi đồng ra đỏ hoặc trắng.|Vier munten, elk valt rood of wit.
+Chẵn hay Lẻ tính theo số mặt đỏ, # đỏ là Chẵn.|Even of Oneven telt de rode kanten; # rood is Even.
+Sảnh rồng|Royal flush
+Sảnh rồng!|Drakenstraat!
+Thùng phá sảnh|Straight flush
+Tứ quý|Vier gelijke
+Cù lũ|Full house
+Thùng|Flush
+Sảnh|Straat
+Ba lá|Drie dezelfde
+Hai đôi|Twee paar
+Đôi J trở lên|Boeren of beter
+Không có bộ|Geen combinatie
+Chọn mức rồi quay|Kies een inzet en draai
+Quay|Draaien
+Quay (#)|Draaien (#)
+Quay nhanh|Snel draaien
+Năm đường: ba hàng ngang và hai đường chéo.|Vijf lijnen: drie rijen en twee diagonalen.
+Mức đặt chia đều cho năm đường.|De inzet wordt gelijk over vijf lijnen verdeeld.
+Ngọc trai thay được mọi hình.|De parel vervangt elk symbool.
+# đường trúng.|# winlijnen.
+Êm|Rustig
+Vừa|Midden
+Gắt|Wild
+Chọn mức rồi thả bi|Kies een inzet en laat de bal vallen
+Thả bi|Bal laten vallen
+Bi chạm chốt thì rẽ trái hoặc phải, cơ hội như nhau.|Bij elke pin gaat de bal met gelijke kans naar links of rechts.
+Rơi ô nào nhận mức đặt nhân số trên ô.|Het vak waarin hij valt vermenigvuldigt je inzet.
+Mức Gắt có ô lớn hơn nhưng dễ thua hơn.|Wild heeft grotere vakken maar verliest vaker.
+Bi đang rơi...|Bal valt...
+Ô x#.|Vak x#.
+Biển êm|Kalme zee
+Gợn sóng|Rimpelingen
+Biển động|Ruwe zee
+Giông bão|Storm
+Đã qua # con sóng|# golven gehaald
+Đã qua # sóng|# golven gehaald
+Bến|Haven
+Thuyền đã rời bến, vượt con sóng đầu|De boot is vertrokken; neem de eerste golf
+Chọn biển, chọn mức rồi ra khơi|Kies een zee en inzet en vaar uit
+Vượt sóng|Golf nemen
+Cập bến, lấy #|Aanmeren, # nemen
+Ra khơi|Uitvaren
+Mỗi con sóng ở biển êm có #% qua được.|Elke golf op kalme zee heeft #% kans om gehaald te worden.
+Mỗi con sóng ở gợn sóng có #% qua được.|Elke rimpeling heeft #% kans om gehaald te worden.
+Mỗi con sóng ở biển động có #% qua được.|Elke golf op ruwe zee heeft #% kans om gehaald te worden.
+Mỗi con sóng ở giông bão có #% qua được.|Elke stormgolf heeft #% kans om gehaald te worden.
+Lật thuyền thì mất mức đặt.|Als de boot kapseist verlies je de inzet.
+Qua đủ # sóng tự cập bến.|Na # golven meert hij vanzelf aan.
+Cập bến sau # sóng.|Aangemeerd na # golven.
+Sóng đánh lật thuyền.|Een golf deed de boot kapseizen.
+Thắng lớn|Grote winst
+Xem thử|Voorbeeld
+Minh họa|Demo
+Chạm để tắt|Tik om te sluiten
+Thắng Lớn|Grote Winst
+Đại Thắng|Enorme Winst
+Siêu Thắng|Superwinst
+Chạm để tiếp tục|Tik om door te gaan
+Ngọc trai|Parel
+Sao biển|Zeester
+San hô|Koraal
+Vỏ ốc|Schelp
+Sóng|Golf
+# Ngọc trai|# Parels
+# Sao biển|# Zeesterren
+# San hô|# Koralen
+# Vỏ ốc|# Schelpen
+# Sóng|# Golven
+Tá #-#|Dozijn #-#
+Tá #-# đang đặt #|Dozijn #-#, # inzet
+Cột #|Kolom #
+Cột # đang đặt #|Kolom #, # inzet
+#-# đang đặt #|#-#, # inzet
+Chưa có ván nào|Nog geen rondes
+Lịch sử # ván, mới nhất bên phải|Laatste # rondes, de nieuwste rechts
+Đặt lại|Zelfde inzet
+Đặt lại (#)|Zelfde inzet (#)
+Đặt thêm cửa khác hoặc bắt đầu|Voeg nog een inzet toe of start
+Đã đặt lại như ván trước|Zelfde inzetten als vorige ronde
+Bánh xe|Rad
+Bi ở ô # đỏ|Bal op # rood
+Bi ở ô # đen|Bal op # zwart
+Bi ở ô # xanh|Bal op # groen
+Số #|Nummer #
+Số # đỏ|Nummer # rood
+Số # đen|Nummer # zwart
+Số # xanh|Nummer # groen
+Ra # đỏ|Gevallen op # rood
+Ra # đen|Gevallen op # zwart
+Ra # xanh|Gevallen op # groen
+Ra # xanh.|Gevallen op # groen.
+Chọn chip rồi chạm vào ô để đặt|Kies een chip en tik op een vak om in te zetten
+Chọn chip rồi chạm vào cửa để đặt|Kies een chip en tik op een kant om in te zetten
+Bánh xe một số #, # ô.|Roulette met één # en # vakken.
+Số đơn ăn #:#.|Enkele nummers betalen #:#.
+Đỏ/Đen, Chẵn/Lẻ, #-#/#-# ăn #:#.|Rood/Zwart, Even/Oneven en #-#/#-# betalen #:#.
+Tá và Cột ăn #:#.|Dozijnen en kolommen betalen #:#.
+Ra số # thì mọi cửa ngoài đều thua.|Bij # verliezen alle buiteninzetten.
+Cửa nào cũng trả về trung bình #%.|Elke inzet geeft gemiddeld #% terug.
+Con|Speler
+Cái|Bank
+Hòa|Gelijkspel
+ăn #:#|betaalt #:#
+Hòa #|Gelijkspel #
+Con #|Speler #
+Cái #|Bank #
+Rồng #|Draak #
+Hổ #|Tijger #
+Giày # bộ, trộn lại mỗi ván.|Slof van # spellen, elke ronde geschud.
+A tính #, #-J-Q-K tính #, lấy hàng đơn vị.|A telt #, #-J-Q-K tellen #; alleen het laatste cijfer telt.
+Rút lá thứ ba theo luật chuẩn.|De derde kaart volgt de standaardregels.
+Hòa thì cửa Con, Cái được hoàn chip.|Bij gelijkspel worden inzetten op Speler en Bank teruggegeven.
+Trả về trung bình: Con #%|Gemiddelde uitkering: Speler #%
+Cái #%|Bank #%
+Hòa #%.|Gelijkspel #%.
+Tiền thắng cửa Cái làm tròn xuống: đặt # ăn # (còn #%), đặt bội số của # thì đủ.|Bankwinst wordt naar beneden afgerond: inzet # wint # (#% uitkering); veelvouden van # worden volledig betaald.
+Con thắng.|Speler wint.
+Cái thắng.|Bank wint.
+Hòa.|Gelijkspel.
+Rồng|Draak
+Hổ|Tijger
+Rồng thắng.|Draak wint.
+Hổ thắng.|Tijger wint.
+Hòa: cửa Rồng, Hổ được hoàn một nửa|Gelijkspel: inzetten op Draak en Tijger krijgen de helft terug
+Mỗi bên một lá từ giày # bộ, trộn lại mỗi ván.|Elk één kaart uit een slof van # spellen, elke ronde geschud.
+A nhỏ nhất, K lớn nhất, không tính chất.|A is het laagst, K het hoogst; kleuren tellen niet.
+Hòa thì cửa Rồng, Hổ được hoàn một nửa (làm tròn xuống).|Bij gelijkspel krijgen Draak en Tijger de helft terug, naar beneden afgerond.
+Trả về trung bình: Rồng, Hổ #%|Gemiddelde uitkering: Draak, Tijger #%
+Đỏ #|Rood #
+Đen #|Zwart #
+Xanh #|Groen #
+Đứt dây!|Touw gebroken!
+Đứt dây|Gebroken
+Đã thu dây|Binnengehaald
+Diều đang lên.|De vlieger stijgt.
+Thu dây trước khi đứt!|Haal binnen voor het touw breekt!
+Chọn mức rồi thả diều|Kies een inzet en laat de vlieger op
+Thu ở #x.|Binnengehaald op #x.
+Dây đứt ở #x|Touw brak op #x
+Dây đứt ở #x.|Touw brak op #x.
+# điểm đứt gần nhất|Laatste # breekpunten
+Diều bay trên trời|Vlieger in de lucht
+Sẵn sàng thả|Klaar om te vliegen
+Đang bay|In de vlucht
+Tự thu ở #x|Automatisch binnenhalen op #x
+Thu dây|Binnenhalen
+Thu dây · #|Binnenhalen · #
+Tự thu ở x|Automatisch binnenhalen op x
+tắt|uit
+Thả diều|Oplaten
+Hệ số bắt đầu #x và tăng dần.|De vermenigvuldiger begint op #x en klimt.
+Thu dây kịp thì nhận mức đặt nhân hệ số (làm tròn xuống), dây đứt thì mất.|Haal op tijd binnen voor je inzet keer de vermenigvuldiger, naar beneden afgerond; breekt het touw, dan verlies je.
+Thu được từ #x.|Je kunt binnenhalen vanaf #x.
+Cơ hội dây còn tới mốc x là # / x; có ván đứt ngay ở #x.|De kans om x te halen is # / x; sommige rondes breken meteen op #x.
+Trần #x.|Maximum #x.
+Đóng cửa sổ diều vẫn bay.|De vlieger blijft vliegen als je het venster sluit.
+Ô tự thu cần số từ # trở lên, hoặc để trống|Automatisch binnenhalen vraagt een getal vanaf #, of laat leeg
+Hàng # cột #: ô chưa lật|Rij # kolom #: dicht
+Hàng # cột #: bẫy|Rij # kolom #: val
+Hàng # cột #: ngọc|Rij # kolom #: parel
+Lật một ô trên đảo|Draai een vak op het eiland om
+Chọn số bẫy, chọn mức rồi lên đảo|Kies vallen en inzet en ga aan land
+Trúng bẫy!|Je liep in een val!
+Mang về # viên ngọc.|# parels meegebracht.
+Bẫy|Vallen
+Số bẫy|Vallen
+# bẫy|# vallen
+Ô kế tiếp|Volgende vak
+Ô đầu tiên|Eerste vak
+Lấy # chip|# chips nemen
+Lật ít nhất một ô|Draai eerst een vak om
+Lên đảo|Aan land gaan
+Đảo có # ô, trong đó # ô là bẫy (cua dữ hoặc sóng xoáy), chọn ngẫu nhiên lúc bắt đầu.|Het eiland heeft # vakken; # zijn vallen (boze krabben of draaikolken), bij de start willekeurig geplaatst.
+Mỗi ô ngọc làm hệ số tăng: # chia cho cơ hội sống sót tới đó, làm tròn xuống.|Elke parel verhoogt de vermenigvuldiger: # gedeeld door de kans zo ver te komen, naar beneden afgerond.
+Dừng lúc nào cũng được; trúng bẫy mất mức đặt.|Stop wanneer je wilt; een val kost de inzet.
+Lật hết ô ngọc thì tự lấy thưởng.|Draai alle parels om en de winst wordt voor je genomen.
+Cá cơm|Ansjovis
+Cá hề|Clownvis
+Cá bướm|Koraalvlinder
+Cá nóc|Kogelvis
+Cá đuối|Rog
+Rùa biển|Zeeschildpad
+Mực ống|Inktvis
+Cá kiếm|Zwaardvis
+Cá mập|Haai
+Rồng biển|Zeedraak
+Rồng biển xuất hiện!|De zeedraak is er!
+Cá neon|Neonvis
+Cá đuôi vàng|Geelstaart
+Cá vàng|Goudvis
+Cá chép hoa|Koikarper
+Cá tiên|Engelvis
+Hải mã ngọc|Jaden zeepaardje
+Cua giáp|Pantserkrab
+Ốc anh vũ|Nautilus
+Bạch tuộc đỏ|Rode octopus
+Cá rồng vàng|Gouden arowana
+Nghê biển|Zeewachter
+Rùa rồng|Drakenschildpad
+Rùa rồng thức giấc!|De drakenschildpad ontwaakt!
+Cá tuyết con|Babykabeljauw
+Tôm hồng|Roze krill
+Cá cờ băng|IJszeilvis
+Chim cánh cụt|Pinguïn
+Hải cẩu đốm|Gevlekte zeehond
+Cua tuyết|Sneeuwkrab
+Kỳ lân biển|Narwal
+Cá voi trắng|Beloega
+Cá voi sát thủ|Orka
+Cá voi lưng gù|Bultrug
+Cá voi lưng gù ngoi lên!|De bultrug komt boven!
+Ốc bươu|Poelslak
+Ếch đồng|Veldkikker
+Tôm càng xanh|Riviergarnaal
+Cua đồng|Rijstkrab
+Cá lóc|Slangenkopvis
+Rái cá|Otter
+Trâu nước|Waterbuffel
+Rắn hổ mây|Koningscobra
+Ba ba núi|Bergschildpad
+Cá sấu chúa|Krokodillenkoning
+Cá sấu chúa nổi lên!|De krokodillenkoning duikt op!
+Cá đèn lồng|Lantaarnvis
+Cá dải lụa|Lintvis
+Cá mâm lửa|Vuurdiscus
+Sứa đèn|Lampkwal
+Cá cần câu|Zeeduivel
+Rùa pha lê|Kristalschildpad
+Mực lửa|Vuurinktvis
+Cá kiếm vàng|Gouden zwaardvis
+Tàu ngầm vàng|Gouden onderzeeër
+Thủy quái|Zeemonster
+Thủy quái vực sâu trỗi dậy!|Het diepzeemonster rijst op!
+Sân Long Cung.|Hof van het drakenpaleis.
+Đáy biển băng.|Bodem van de ijszee.
+Khúc sông miền Tây.|Westelijke rivierbocht.
+Hội đèn dưới vực.|Lantaarnfeest in de diepte.
+Khóa|Vergrendelen
+Tự bắn|Auto
+Băng|Bevriezen
+Bom|Bom
+Mồi|Aas
+Cẩm nang|Uitleg
+Trùm|Baas
+Cá lớn|Grote vis
+Cá vừa|Middelgrote vis
+Cá nhỏ|Kleine vis
+Nút và kỹ năng|Knoppen en krachten
+Tắt máy chơi cùng|Bots verbergen
+Bật máy chơi cùng|Bots tonen
+Đang bắn # chip mỗi viên.|Schieten met # chips per schot.
+Bấm vào con muốn ưu tiên khi khóa mục tiêu.|Tik op de vis die het vizier moet kiezen.
+Tỉ lệ bắt #%|Vangkans #%
+Bắt được nhận #|Vangst betaalt #
+Chạm vào cá để khóa|Tik op een vis om te richten
+Tự bắn đã hết lượt, bấm lại để bắn tiếp|Automatisch schieten klaar, tik opnieuw om door te gaan
+Vòng nổ chưa có cá, không tốn chip|Geen vis in de ontploffing, geen chips gebruikt
+Kéo vòng nổ tới đàn cá rồi thả tay|Sleep de bomring op de vissen en laat los
+: đạn đuổi theo đúng con đã chọn, bỏ qua con khác.|: schoten jagen op de gekozen vis en gaan langs de andere.
+Chạm vào cá để đổi con.|Tik op een andere vis om te wisselen.
+: bắn liên tục tối đa # viên rồi tắt, mỗi viên vẫn trừ chip như thường.|: vuurt tot # schoten en stopt; elk schot kost nog steeds chips.
+Tắt khi đổi súng, hết chip hoặc rời trò.|Stopt bij wisselen van kanon, geen chips meer of vertrek.
+: cá đứng yên # giây, miễn phí, hồi # giây.|: vissen staan # seconden stil, gratis, # seconden afkoeltijd.
+: kéo vòng tròn tới chỗ muốn rồi thả tay.|: sleep de ring waar je wilt en laat los.
+Mỗi con trong vòng tính là một viên, tối đa # con; số chip trừ hiện trên vòng trước khi thả.|Elke vis erin telt als één schot, tot # vissen; de kosten staan op de ring voor je loslaat.
+: gọi thêm một đàn cá, miễn phí, hồi # giây.|: lokt meer vissen, gratis, # seconden afkoeltijd.
+Kỹ năng không đổi tỉ lệ bắt: mỗi viên trúng cá luôn trả về lý thuyết #%.|Krachten veranderen de kansen niet: elke treffer geeft theoretisch #% terug.
+Ba súng còn lại do máy điều khiển, không phải người thật.|De andere drie kanonnen zijn bots, geen echte mensen.
+Điểm của máy chỉ để xem, không lấy và không cộng chip của bạn.|Botpunten zijn alleen voor de show; ze nemen of geven nooit jouw chips.
+Con nào ai bắt được thì người đó nhận; viên của bạn vẫn đúng tỉ lệ như khi chơi một mình.|Wie de vis vangt houdt hem; je schoten hebben dezelfde kansen als alleen spelen.
+Kỹ năng, khóa mục tiêu và súng máy không đổi tỉ lệ này.|Krachten, vizier en botkanonnen veranderen dat niet.
+Khóa mục tiêu và kỹ năng|Vizier en krachten
+Cẩm nang: danh sách cá, hệ số và kỹ năng|Uitleg: vissenlijst, vermenigvuldigers en krachten
+Hoàn|Terugbetaling
+Kéo lưới|Net ophalen
+Kéo lưới: # viên, bắn #|Opgehaald: # schoten, # uitgegeven
+Viên|Schoten
+Lãi lỗ|Net
+Chip mỗi viên|Chips per schot
+Luật và hệ số|Regels en kansen
+Vịnh cá.|Visbaai.
+Chạm hoặc giữ để bắn lưới; phím mũi tên xoay súng, phím cách để bắn|Tik of houd vast om netten te schieten; pijltjes richten, spatie schiet
+Chạm vào đâu súng bắn về đó, giữ tay để bắn liên tục.|Tik om daarheen te schieten, houd vast om door te schieten.
+Mỗi viên tốn đúng mức đã chọn.|Elk schot kost het gekozen bedrag.
+Viên trúng cá có tỉ lệ bắt bằng #% chia cho hệ số của cá; bắt được thì nhận mức đạn nhân hệ số.|Een treffer vangt met een kans van #% gedeeld door de vermenigvuldiger van de vis; een vangst betaalt het schot keer die vermenigvuldiger.
+Trả về lý thuyết #% trên mỗi viên trúng cá, không phụ thuộc người chơi hay các viên trước.|De theoretische uitkering is #% per treffer, wie er ook speelt en wat er ook vooraf ging.
+Mỗi viên chỉ tính một con, lưới bung chỉ là hình.|Elk schot telt één vis; het openspringen van het net is alleen beeld.
+Đạn nảy tường, không trúng con nào thì được hoàn chip.|Schoten kaatsen van de wanden; een schot dat niets raakt wordt terugbetaald.
+Bấm Kéo lưới hoặc đóng trò để ghi mẻ vào lịch sử.|Tik op Net ophalen of sluit het spel om de vangst vast te leggen.
+Mẻ dở vẫn còn, bắn tiếp hoặc bấm Kéo lưới|Je vangst is nog open: blijf schieten of tik op Net ophalen
+Chạm vào cá để bắn|Tik op een vis om te schieten
+Không nối được máy chủ|Server niet bereikbaar
+Tiến độ vừa được cập nhật ở nơi khác.|Je voortgang is net elders bijgewerkt.
+Đã nạp bản mới nhất.|De nieuwste versie is geladen.
+Mất kết nối máy chủ.|Verbinding met de server verbroken.
+Sẽ tự lưu lại, bạn đừng đóng trang.|Het wordt vanzelf weer opgeslagen; houd de pagina open.
+Bạn đã đăng xuất.|Je bent uitgelogd.
+Đã đăng xuất.|Uitgelogd.
+Hãy đăng nhập lại|Log opnieuw in
+Đăng nhập ở mục Tính năng để nhập mã quà|Log in via het Menu om codes in te wisselen
+Đăng ký|Registreren
+Đăng ký mới|Registreren
+Đăng nhập|Inloggen
+Đăng xuất|Uitloggen
+Tên|Naam
+Mật khẩu|Wachtwoord
+Tên từ # ký tự, mật khẩu từ # ký tự.|Naam: # tekens of meer. Wachtwoord: # of meer.
+Hãy nhớ mật khẩu: chưa có cách lấy lại.|Onthoud je wachtwoord: het kan nog niet hersteld worden.
+Chuyển tiến độ khách sang tài khoản này|Gastvoortgang naar dit account overzetten
+Tiến độ khách vẫn giữ trên máy này, đăng xuất là thấy lại.|De gastvoortgang blijft op dit apparaat; log uit om die weer te zien.
+Tạo tài khoản|Account maken
+Đã có tài khoản|Ik heb een account
+Chưa lưu được tiến độ mới nhất.|Je nieuwste voortgang is nog niet opgeslagen.
+Vẫn đăng xuất?|Toch uitloggen?
+Tiến độ được lưu trên máy chủ.|Je voortgang staat op de server.
+Tài khoản|Account
+Bạn đang chơi kiểu khách.|Je speelt als gast.
+Có tài khoản thì chơi tiếp được trên máy khác và nhập được mã quà.|Met een account speel je op andere apparaten en wissel je codes in.
+Sai tên hoặc mật khẩu.|Naam of wachtwoord onjuist.
+Tên này đã có người dùng.|Die naam is al bezet.
+Tên gồm # đến # chữ cái, số hoặc dấu gạch dưới.|Namen hebben # tot # letters, cijfers of liggende streepjes.
+Tài khoản này đang bị khóa.|Dit account is geblokkeerd.
+Phiên đã hết, hãy đăng nhập lại.|Je sessie is verlopen, log opnieuw in.
+Bạn đã nhận quà này rồi|Je hebt dit cadeau al opgehaald
+Bạn chưa chơi đủ số ván|Je hebt niet genoeg rondes gespeeld
+Hôm nay bạn đã điểm danh rồi|Je bent vandaag al ingecheckt
+Mèo Mun|Zwarte Kat
+Bác Cú|Oom Uil
+Khỉ Tếu|Vrolijke Aap
+Khỉ Tí|Aapje
+Cáo Lém|Slimme Vos
+Ù!|Alles uitgelegd!
+Thua ù|Verloren van een volle hand
+Móm|Geen combinatie
+đã hạ|uitgelegd
+# lá|# kaarten
+Đến lượt bạn: bốc nọc|Jouw beurt: trek
+Đến lượt bạn: ăn được đấy!|Jouw beurt: deze kun je pakken!
+Lượt cuối: đánh # lá, phỏm tự hạ và gửi|Laatste beurt: gooi # kaart weg; combinaties worden vanzelf uitgelegd
+Chọn # lá rồi bấm Đánh|Kies # kaart en tik op Spelen
+Luật chơi|Speluitleg
+Người đi đầu # lá, còn lại # lá.|De eerste krijgt # kaarten, de anderen #.
+Đến lượt: bốc nọc, hoặc ăn lá người trước vừa đánh nếu ghép được phỏm, rồi đánh # lá.|In je beurt trek je, of pak je de laatste afgooi als die een combinatie vormt, en gooi je # kaart weg.
+Phỏm là # hoặc # lá cùng bậc, hoặc dây cùng chất từ # lá (A là #, nhỏ nhất).|Een combinatie is # of # kaarten van dezelfde waarde, of een reeks in één kleur van # of meer (A is #, de laagste).
+Lá đã ăn phải nằm trong phỏm, không được đánh ra.|Een gepakte kaart moet in een combinatie blijven.
+Mỗi người đánh # lượt; lượt cuối tự hạ phỏm và gửi lá vào phỏm đã hạ.|Iedereen speelt # beurten; in de laatste worden combinaties uitgelegd en kaarten aangelegd.
+Ít điểm lá lẻ nhất thắng, bằng điểm thì ai hạ trước thắng.|De minste losse punten wint; bij gelijkspel wie het eerst uitlegde.
+Không có phỏm là móm (cả bốn cùng móm thì so điểm).|Zonder combinatie eindig je laatst (heeft niemand er een, dan beslissen de punten).
+Ù khi không còn lá lẻ, thắng ngay.|Alles combineren zonder losse kaarten wint meteen.
+Tiền bàn giản lược: mỗi người góp mức cược, người nhất nhận # phần trừ #% phế (làm tròn xuống).|Eenvoudige pot: iedereen zet in en de winnaar krijgt # delen min #% commissie, naar beneden afgerond.
+Không tính ăn chốt, không đền.|Geen extra betalingen of straffen.
+Bàn đã sẵn, chọn mức rồi chia bài|De tafel is klaar: kies een inzet en deel
+Nọc #|Stapel #
+Chưa có lá|Geen kaarten
+Điểm lẻ của bạn: #|Jouw losse punten: #
+Điểm lẻ của bạn:|Jouw losse punten:
+Lượt #/#|Beurt #/#
+Bốc|Trekken
+Ăn|Pakken
+Đánh|Spelen
+Xếp bài|Sorteren
+Ván mới|Nieuwe ronde
+Ván mới (#)|Nieuwe ronde (#)
+Nhất bàn nhận # chip|De winnaar krijgt # chips
+Lá đã ăn phải giữ lại trong phỏm|Een gepakte kaart moet in haar combinatie blijven
+Đánh lá này sẽ phá phỏm có lá đã ăn|Dat zou een combinatie met een gepakte kaart breken
+Bạn ù!|Je hebt alles gecombineerd!
+Đèn xanh|Blauwe lantaarn
+Đèn tím|Paarse lantaarn
+Quạt giấy|Papieren waaier
+Bánh đào|Perzikkoek
+Trống hội|Feesttrom
+Mèo tài lộc|Gelukskat
+Đầu lân|Leeuwenkop
+Đèn thần|Toverlantaarn
+Lì xì|Geluksenvelop
+Lì xì (ô bất kỳ)|Geluksenvelop (overal)
+PHÚC|GELUK
+THAY|JOKER
+MIỄN PHÍ|GRATIS
+Bưởi|Pomelo
+Đèn cá chép|Karperlantaarn
+Đèn ông sao|Sterlantaarn
+Bánh trung thu|Maankoek
+Thỏ ngọc|Jadekonijn
+Chú Cuội|Maanman
+Chị Hằng|Maanvrouw
+Mặt trăng|Maan
+Đủ # hình giống nhau là trúng|# gelijke symbolen winnen
+Chip nhận cho một dòng ở mức đặt #, với #|Chips voor één lijn bij inzet #, met #
+# hình liền nhau từ trái sang.|# op rij vanaf links.
+Đèn thần thay mọi hình trừ Lì xì.|De toverlantaarn vervangt alles behalve de envelop.
+Mỗi dòng trả một lần, lấy mức cao nhất; các dòng cộng dồn.|Elke lijn betaalt één keer, de beste winst; lijnen tellen op.
+# lì xì trở lên được #|# of meer enveloppen geven #
+# lượt miễn phí, tiền thắng trong đó nhân #.|# gratis draaien met winst keer #.
+Lượt miễn phí tự chạy, không cộng thêm lượt.|Gratis draaien lopen vanzelf en leveren er geen extra op.
+# dòng cố định, mức đặt chia đều cho # dòng:|# vaste lijnen, de inzet gelijk verdeeld over # lijnen:
+# dòng|# lijnen
+Tổng trả về lý thuyết #%.|Theoretische uitkering #%.
+Tổng trả về lý thuyết khoảng #%.|Theoretische uitkering ongeveer #%.
+Mỗi ô bốc ngẫu nhiên độc lập.|Elk vak wordt onafhankelijk geloot.
+Chip nhận ở mức đặt # khi có #-#|Chips bij inzet # voor #-#
+từ # hình giống nhau ở ô bất kỳ, chưa nhân hệ số.|# of meer gelijke symbolen waar dan ook, vóór de vermenigvuldiger.
+Hình trúng nổ tung, hình phía trên rơi xuống và hình mới lấp chỗ trống.|Winnende symbolen barsten, die erboven vallen en nieuwe vullen de gaten.
+Hệ số theo từng lần trúng liên tiếp: x#, x#, x#, x#, x#, sau đó giữ x#.|Vermenigvuldiger voor winsten op rij: x#, x#, x#, x#, x#, daarna blijft x#.
+# cách|# manieren
+Hệ số x#|Vermenigvuldiger x#
+Quân A gỗ|Houten A
+Quân K gỗ|Houten K
+Quân Q gỗ|Houten Q
+Ủng da|Leren laars
+Nồi đậu|Bonenpot
+Ngựa gỗ|Hobbelpaard
+Cảnh trưởng Gấu Mèo|Sheriff Wasbeer
+Huy hiệu x#|Penning x#
+Tem thư|Gefrankeerde brief
+Tem thư (ô bất kỳ)|Gefrankeerde brief (overal)
+Đá quặng|Erts
+Đèn dầu|Olielamp
+Cuốc|Houweel
+Xe goòng|Mijnkar
+Mũ đèn|Lamphelm
+Chuột chũi|Mol
+Cuốc bạc|Zilveren houwelen
+Cục vàng|Goudklomp
+Quạt lụa|Zijden waaier
+Đồng tiền cổ|Oude munten
+Hoa sen|Lotus
+Cá chép|Karper
+Hổ đá|Stenen tijger
+Phượng|Feniks
+Ngọc rồng|Drakenparel
+Ngọc rồng (ô bất kỳ)|Drakenparel (overal)
+Kẹo chanh|Citroensnoep
+Kẹo nho|Druivensnoep
+Kẹo dâu|Aardbeiensnoep
+Kẹo cam|Sinaasappelsnoep
+Kẹo dứa|Ananassnoep
+Táo bọc đường|Kermisappel
+Tim thạch|Geleihart
+Kẹo sao|Stersnoep
+Thay hình, tính # ô|Joker, telt als # vakken
+Phủ kín cột, thay hình|Vult zijn rol, joker
+Từ # cục|# klompen of meer
+Vào Giữ Vàng|Start Houd het Goud
+Cộng vào hệ số|Telt bij de vermenigvuldiger
+Chip nhận cho mỗi cách ở mức đặt #, với #|Chips per manier bij inzet #, met #
+# cột liền nhau từ trái sang.|# rollen op rij vanaf links.
+Hình giống nhau ở các cột liền nhau, hàng nào cũng được.|Combineer symbolen op aangrenzende rollen, op elke rij.
+Số cách bằng tích số ô khớp của từng cột.|Het aantal manieren is het product van de passende vakken per rol.
+Huy hiệu thay mọi hình trừ Tem thư.|Penningen vervangen alles behalve de brief.
+# tem trở lên được #|# of meer brieven geven #
+# ngọc trở lên được #|# of meer parels geven #
+Cuốc bạc thay mọi hình trừ Cục vàng.|Zilveren houwelen vervangen alles behalve de klomp.
+Giữ Vàng|Houd het Goud
+Giữ Vàng: cục vàng đứng yên, được # lượt.|Houd het Goud: klompen blijven liggen en je krijgt # beurten.
+Mỗi ô trống ở mỗi lượt ra vàng với xác suất #%; có cục mới thì đếm lại # lượt.|Elk leeg vak heeft elke beurt #% kans op goud; een nieuwe klomp zet de teller terug op # beurten.
+Hết lượt thì cộng giá trị mọi cục.|Als de beurten op zijn worden alle klompwaarden opgeteld.
+Mỗi cục mang #|Elke klomp is # waard
+# chip, số nhỏ ra nhiều hơn.|# chips; kleine waarden komen vaker voor.
+Đầy # ô: thưởng thêm # chip, khoảng # trong # ván.|Alle # vakken vol: # extra chips, ongeveer # op # rondes.
+Đầy # ô|Alle # vakken vol
+Có # lượt, thêm cục mới thì đếm lại|# beurten, en een nieuwe klomp zet de teller terug
+# cục|# klompen
+Rồng thay mọi hình trừ Ngọc rồng.|De draak vervangt alles behalve de parel.
+Ngọc được đếm trước khi rồng phủ cột.|Parels worden geteld voordat de draak de rol bedekt.
+Có trúng thì tổng chip nhân với tổng các số trên Kẹo sao.|De winst wordt vermenigvuldigd met de som van de getallen op de stersnoepjes.
+Không có sao thì nhân #.|Zonder sterren is het keer #.
+Số trên sao: x# ra # phần, x# ra # phần, x# ra # phần, x# ra # phần.|Stergetallen: x# heeft # delen, x# heeft # delen, x# heeft # delen, x# heeft # delen.
+# lượt miễn phí|# gratis draaien
+Tiền thắng nhân #|Winst keer #
+Miễn phí #/#|Gratis #/#
+Xong # lượt miễn phí|# gratis draaien klaar
+Tự quay #|Automatische draai #
+Thắng:|Gewonnen:
+Bảng trả thưởng và luật|Uitbetalingen en regels
+Chưa trúng.|Geen prijs.
+Nhận #.|# gewonnen.
+Đã chạy # lượt miễn phí x#|# gratis draaien gespeeld x#
+Tổng|Totaal
+Tổng #|Totaal #
+Mặt #|Ogen #
+Đôi #|Paar #
+Bộ ba #|Trio #
+Bộ ba #:|Trio #:
+Bộ ba bất kỳ|Elk trio
+Ba bất kỳ|Elk trio
+Cặp #-#|Paar #-#
+Cặp #-#:|Paar #-#:
+tổng chẵn|even totaal
+tổng lẻ|oneven totaal
+Chính|Hoofdveld
+Ra bộ ba thì Tài, Xỉu, Chẵn, Lẻ đều thua.|Bij een trio verliezen Groot, Klein, Even en Oneven.
+Tổng ba viên đúng bằng số đã chọn, tính cả bộ ba.|De drie dobbelstenen samen geven jouw getal, trio's inbegrepen.
+Một mặt|Eén zijde
+Mặt ra # viên x#, # viên x#, # viên x#.|Zijde op # steen x#, # stenen x#, # stenen x#.
+Cặp|Paar
+Cả hai số cùng xuất hiện: x#.|Beide getallen vallen: x#.
+Đôi, ba|Dubbels, trio's
+Đôi: ít nhất hai viên.|Dubbel: minstens twee stenen.
+Bộ ba: đủ ba viên.|Trio: alle drie stenen.
+Chọn cửa, chạm để đặt chip|Kies een vak en tik om in te zetten
+Tổng các ván gần đây|Recente totalen
+Số x là tổng chip nhận lại cho mỗi chip đặt ở cửa đó, đã gồm chip đặt.|Het x-getal is het aantal chips terug per daar ingezette chip, inzet inbegrepen.
+Được đặt nhiều cửa cùng lúc.|Je kunt op meerdere vakken tegelijk inzetten.
+Trúng #/# số|#/# nummers goed
+Trúng #/# số.|#/# nummers goed.
+Bóng đã ra|Getrokken ballen
+Đã chọn # số|# nummers gekozen
+Chọn từ # đến # số|Kies # tot # nummers
+# số, trúng:|# nummers, goed:
+Chưa chọn số|Geen nummers gekozen
+Bớt số lượng chọn nhanh|Minder snelkeuze
+Chọn nhanh #|Snelkeuze #
+Thêm số lượng chọn nhanh|Meer snelkeuze
+Quay bóng|Ballen trekken
+Bỏ qua hoạt cảnh|Animatie overslaan
+Nặn bát|Kom oplichten
+Kéo bát để mở|Sleep de kom om te openen
+Các ván gần đây|Recente rondes
+Luật và bảng trả đầy đủ|Regels en alle uitbetalingen
+Chọn # đến # số trong #.|Kies # tot # nummers uit #.
+Máy quay # bóng, không trùng nhau.|De machine trekt # verschillende ballen.
+Chip nhận lại bằng mức đặt nhân hệ số theo số trúng, đã gồm chip đặt.|Je krijgt je inzet keer de vermenigvuldiger voor je treffers, inzet inbegrepen.
+Mức không ghi thì thua.|Niet vermelde aantallen verliezen.
+Chọn #:|Kies #:
+Chọn #|Kies #
+trúng # x#|raak # x#
+Chỉ được chọn tối đa # số|Je kunt tot # nummers kiezen
+Bóng đang quay...|Ballen trekken...
+Đang trúng #|# goed tot nu toe
+Bảy Phong|Bay Phong
+Út Diễm|Ut Diem
+Năm Khôi|Nam Khoi
+Tứ quý heo|Vier tweeën
+Tứ quý heo!|Vier tweeën!
+Sáu đôi|Zes paren
+Sáu đôi!|Zes paren!
+CHẶT CHỒNG!|DUBBELE KAP!
+CHẶT HEO!|TWEE GEKAPT!
+Bạn về nhất.|Jij bent eerste.
+Nhất!|Eerste!
+Bỏ lượt|Passen
+Đang nghĩ…|Denkt na…
+Sắp hết!|Bijna uit!
+Các lá này không thành bộ|Deze kaarten vormen geen combinatie
+Nước đầu phải có #♠|De eerste zet moet de #♠ bevatten
+Bạn giữ #♠, hãy đánh trước|Jij hebt de #♠, dus jij begint
+Tới bạn chặn|Jouw beurt om te overtroeven
+Bạn được đánh tự do|Speel wat je wilt
+Vòng mới|Nieuwe slag
+Xếp số|Sorteren op waarde
+Xếp bộ|Sorteren op combinatie
+Gợi ý|Tip
+Bốn nhà cùng góp #, về nhất nhận # chip.|Vier spelers zetten elk # in; de eerste krijgt # chips.
+Hũ #|Pot #
+Bạn đã bỏ lượt|Je hebt gepast
+# nhỏ nhất, # (heo) lớn nhất.|# is het laagst, # het hoogst.
+Chất: ♠ < ♣ < ♦ < ♥.|Kleuren: ♠ < ♣ < ♦ < ♥.
+Bộ: rác, đôi, ba, tứ quý, sảnh từ # lá, đôi thông từ # đôi.|Combinaties: enkele kaart, paar, trio, vier gelijke, straat van # of meer, # of meer paren op rij.
+Sảnh và đôi thông không chứa #.|Straten en paren op rij mogen geen # bevatten.
+Ván đầu ai giữ #♠ đi trước và phải đánh lá đó.|In de eerste ronde begint wie de #♠ heeft en moet die spelen.
+Ván sau người về nhất đi trước.|Daarna begint de laatste winnaar.
+Đã bỏ lượt thì chờ hết vòng.|Na passen wacht je op de volgende slag.
+# đôi thông chặt # heo.|# paren op rij kappen één #.
+Tứ quý chặt # heo hoặc đôi heo.|Vier gelijke kappen één # of een paar tweeën.
+# đôi thông chặt heo, đôi heo và tứ quý.|# paren op rij kappen een twee, een paar tweeën en vier gelijke.
+Bộ cùng loại lớn hơn chặt bộ nhỏ.|Een hogere combinatie van dezelfde soort wint van de lagere.
+Tới trắng, thắng ngay: tứ quý heo, sảnh rồng # đến A, sáu đôi.|Directe winst: vier tweeën, straat van # tot A, zes paren.
+Mỗi nhà góp mức cược.|Iedereen zet in.
+Về nhất nhận cả bốn phần, trừ #% phế (làm tròn xuống).|De eerste krijgt alle vier delen min #% commissie, naar beneden afgerond.
+Chỉ tính nhất, không phạt thối heo.|Alleen de eerste plaats telt; geen boete voor overgebleven tweeën.
+Không chặn được, hãy bỏ lượt|Je kunt niet overtroeven, dus pas
+Chặn được, nhưng nên giữ bài|Je kunt overtroeven, maar beter bewaren
+Khác|Eigen
+Tự đặt số chip|Eigen inzetbedrag
+Số chip muốn đặt|Chips om in te zetten
+Từ # đến #, đang có|Van # tot #, je hebt
+Tất tay|All-in
+Đặt mức này|Dit bedrag gebruiken
+Nhập số nguyên từ # đến #|Voer een heel getal in van # tot #
+Mỗi cửa đặt số nguyên từ # chip.|Elk vak neemt een heel getal van # chips of meer.
+Các lá đã ra trong lượt|Geziene kaarten deze reeks
+Cao hơn|Hoger
+Thấp hơn|Lager
+trúng #/# bậc|wint bij #/# waarden
+✓ Đúng|✓ Goed
+✕ Chưa đúng|✕ Mis
+Dừng, lấy|Stoppen en nemen
+lấy|nemen
+# lì xì|Enveloppen: #
+# dòng trúng|Winlijnen: #
+Xác suất|Noteringen
+Kết quả gần nhất của bạn|Je recente uitslagen
+Đang trúng #/# số|#/# nummers goed tot nu toe
+Vườn Trái Ngọt|Zoete fruittuin
+Mận đỏ|Rozenappel
+Chôm chôm|Ramboetan
+Khế vàng|Stervrucht
+Măng cụt|Mangistan
+Thanh long|Drakenfruit
+Xoài chín|Rijpe mango
+Dưa hấu|Watermeloen
+Ong vàng|Gouden bij
+thay mọi trái|vervangt elke vrucht
+Hệ số theo lần nổ|Vermenigvuldiger per barst
+Đủ # trái trên một dây là nổ|# vruchten op één lijn barsten
+Lần nổ #|Barst #
+# dây|# lijnen
+Nổ # lần, nhận #.|# keer gebarsten, # ontvangen.
+Chip nhận cho một dây ở mức đặt #, với # · # · # trái liền nhau, chưa nhân hệ số.|Chips per lijn bij inzet #, voor # · # · # vruchten op rij, vóór de vermenigvuldiger.
+# dây cố định, tính từ cột ngoài cùng bên trái.|# vaste lijnen, geteld vanaf de linkerkolom.
+Mỗi dây trả một lần, các dây cộng dồn.|Elke lijn betaalt één keer; lijnen tellen op.
+Ong vàng chỉ ra ở cột #, #, #.|De gouden bij verschijnt alleen in kolommen #, #, #.
+Trái trúng nổ, trái phía trên rơi xuống và trái mới lấp chỗ trống.|Winnend fruit barst, fruit erboven valt en nieuw fruit vult de gaten.
+Hết dây trúng thì xong ván.|De ronde eindigt als geen lijn wint.
+Hệ số theo từng lần nổ liên tiếp: x#, x#, x#, x#, x#, sau đó giữ x#.|Vermenigvuldiger per barst op rij: x#, x#, x#, x#, x#, daarna blijft x#.
+Chào @|Hallo @
+Tới lượt @|Beurt van @
+Yêu thích @|Favoriet @
+Không chặn được @|Dit verslaat @ niet
+Đánh @|@ spelen
+Bạn đánh @|Je speelt @
+Bạn đánh @ và hạ bài|Je speelt @ en legt uit
+@ đánh @|@ speelt @
+@ đánh @ và hạ bài|@ speelt @ en legt uit
+Bạn bỏ lượt|Je past
+@ bỏ lượt|@ past
+Bạn bốc nọc|Je trekt
+@ bốc nọc|@ trekt
+Bạn đang tính|Je denkt na
+@ đang tính|@ denkt na
+Bạn về nhất|Je wordt eerste
+@ về nhất|@ wordt eerste
+Bạn ù|Je hebt alles gecombineerd
+@ ù|@ heeft alles gecombineerd
+Bạn đánh|Je speelt
+@ đánh|@ speelt
+Bạn ăn @|Je pakt @
+@ ăn @|@ pakt @
+đôi @|paar @
+ba con @|trio @
+tứ quý @|vier @
+sảnh @|straat @
+đôi thông @|paren op rij @
+# đôi thông|# paren op rij
+vừa nổ hũ ở|won de jackpot bij
+, nhận|, goed voor
+NỔ HŨ|JACKPOT
+Quảng cáo|Advertentie
+chip|chips
+`);

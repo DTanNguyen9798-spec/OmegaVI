@@ -1,0 +1,1135 @@
+// Papiamentu: ban dich may, chua co nguoi ban ngu soat. Khoa la tieng Viet nhu EN_TU trong g/en.js; # va @ giu dung thu tu.
+nguNap(`
+Tiến Lên Đếm Lá|Tien Len konta karta
+Đếm lá|Konta karta
+Mỗi lá #|# pa karta
+Mỗi lá giá # chip.|Kada karta ta kosta # chip.
+Giữ trước # (# lá), chơi xong trả lại phần dư.|# (# karta) ta wòrdu retené adelantá; e sobrá ta bolbe despues di e wega.
+Về nhất thì ba nhà còn lại trả theo số lá còn trên tay, mỗi lá bằng mức đặt.|E otro tres ta paga e ganadó pa kada karta ku keda, segun bo apuesta pa karta.
+Cóng (chưa đánh được lá nào) tính # lá.|Ken no a hunga niun karta ta konta komo # karta.
+Mỗi con # còn trên tay tính thêm # lá.|Kada # ku keda den man ta agregá # karta.
+Một nhà trả nhiều nhất # lá.|Un hungadó ta paga máksimo # karta.
+Tới trắng: mỗi nhà trả # lá.|Victoria direkto: kada hungadó ta paga # karta.
+Người về nhất nhận số chip thu được, trừ #% phế (làm tròn xuống).|E ganadó ta haña e chipnan menos #% komishon (rondó abou).
+Thần Tài #x#|Dios di Rikesa #x#
+Kho Ngọc Cổ|Bóveda di jade antiguo
+Bài Cào|Tres Karta Cao
+Ba lá so nút|Tres karta, mas serka di nuebe
+Ba Tây|Tres Figura
+# nút|# pto
+Bù|Zero
+Nhà cái hơn điểm|E banka tin mas punto
+Bạn hơn điểm|Abo tin mas punto
+Bằng điểm|Punto pareu
+Thắng bằng Ba Tây|Gana ku Tres Figura
+Bạn và nhà cái mỗi bên ba lá.|Abo i e banka ta haña tres karta kada un.
+Điểm là hàng đơn vị của tổng ba lá: A tính #, # đến # theo số, # J Q K tính #.|Bo puntuashon ta e último sifra di e suma di tres karta: A ta #, # te # segun e number, # J Q K ta #.
+Ba lá đều là J, Q, K là Ba Tây, lớn nhất.|Tres karta J, Q òf K ta Tres Figura, e man mas haltu.
+Sau đó # nút xuống # nút, thấp nhất là Bù (# nút).|Despues # punto te # punto; esun mas abou ta Zero (# punto).
+Không so chất.|E tipo di karta no ta konta.
+Hệ số là số chip nhận lại, gồm cả tiền đặt.|E multiplikadornan ta e total ku ta bolbe, inkluso apuesta.
+Chip lẻ làm tròn ngẫu nhiên, trung bình đúng hệ số.|Pida chip ta wòrdu rondá na suerte, eksakto den promedio.
+Bộ # lá xáo mới mỗi ván.|Kada ronda ta baraha un pak nobo di # karta.
+Vòng Quay Lộc|Rueda di Suerte
+Ô x#|Vaki x#
+Bánh xe có # ô bằng nhau, ô nào cũng có cơ hội # phần #.|E rueda tin # vaki igual, kada un ku chèns di # riba #.
+Lộc|Suerte
+Leo Tháp|Subi e toren
+Dễ|Fásil
+Khó|Difísil
+Cực khó|Ekstremo
+Chân tháp|Pia di toren
+Chọn độ khó, chọn mức rồi vào tháp|Skohe nivel i apuesta i drenta e toren
+Vào tháp|Drenta e toren
+Chọn một ô ở tầng #|Skohe un vaki na piso #
+Tầng #: đang giữ # chip|Piso #: bo tin # chip
+Qua một tầng mới được dừng|Pasa un piso promé bo por stòp
+Xuống tháp ở tầng #.|A sali for di e toren na piso #.
+Sập bẫy!|Trampa!
+Mức dễ: mỗi tầng # ô, # ô bẫy.|Fásil: # vaki pa piso, # ku trampa.
+Mức vừa: mỗi tầng # ô, # ô bẫy.|Medio: # vaki pa piso, # ku trampa.
+Mức khó: mỗi tầng # ô, # ô bẫy.|Difísil: # vaki pa piso, # ku trampa.
+Mức cực khó: mỗi tầng # ô, # ô bẫy.|Ekstremo: # vaki pa piso, # ku trampa.
+Bẫy rút ngẫu nhiên lúc bạn chọn ô.|E trampanan ta wòrdu lotá na e momento ku bo skohe.
+Trúng bẫy mất mức đặt; qua đủ # tầng thì tự lấy thưởng.|Un trampa ta pèrdè e apuesta; pasa tur # piso i e premio ta bai pa bo outomátikamente.
+Tổng trả về lý thuyết khoảng #%, dừng ở tầng nào và độ khó nào cũng vậy.|E retorno teorétiko ta rònt di #%, no ta importá na kua piso bo stòp ni kua nivel.
+Tầng #, ô #|Piso #, vaki #
+Tầng #, ô #: bẫy|Piso #, vaki #: trampa
+Tầng #, ô #: an toàn|Piso #, vaki #: sigur
+Cào Thẻ|Karta di raspa
+Mua thẻ|Kumpra karta
+Mở hết|Habri tur
+Cào ở đây|Raspa akinan
+Lớp phủ để cào|Kapa pa raspa
+Chọn mức rồi mua thẻ|Skohe un apuesta i kumpra un karta
+Chip đã chốt lúc mua. Cào hoặc bấm Mở hết|E chipnan a wòrdu kalkulá ora di kumpra. Raspa òf primi Habri tur
+Không trúng.|No a gana.
+Không trúng|No a gana
+Ba hình giống nhau|Tres meskos
+Nhận lại|Ta duna bèk
+Vương miện|Korona
+Viên ngọc|Piedra presioso
+Chuông vàng|Klòk di oro
+Đèn lồng|Lampion
+Ngôi sao|Strea
+Cỏ bốn lá|Klaver di kuater blachi
+Đồng xu|Moneda
+Ba vương miện, x#.|Tres korona, x#.
+Ba viên ngọc, x#.|Tres piedra presioso, x#.
+Ba chuông vàng, x#.|Tres klòk di oro, x#.
+Ba đèn lồng, x#.|Tres lampion, x#.
+Ba ngôi sao, x#.|Tres strea, x#.
+Ba cỏ bốn lá, x#.|Tres klaver, x#.
+Ba đồng xu, x#.|Tres moneda, x#.
+Hạng giải rút ngẫu nhiên lúc mua theo bảng trên, chip chốt ngay.|E nivel di premio ta wòrdu lotá for di e tabel ariba ora di kumpra i e chipnan ta bai mes ora.
+Cào chỉ để xem.|Raspamentu ta mustr'é so.
+Thẻ không trúng: xáo # hình, mỗi loại đúng # hình, rồi lấy # hình.|Karta sin premio: # símbolo, eksaktamente # di kada tipo, ta wòrdu barahá i ta tuma #.
+Thẻ trúng: # hình trúng, # ô còn lại lấy từ các loại khác (mỗi loại nhiều nhất #), rồi xáo vị trí.|Karta ganador: # símbolo ganador, e otro # vakinan ta bin di otro tiponan (máksimo # di kada un), despues ta baraha.
+Hai hình giống nhau không được gì.|Dos meskos no ta duna nada.
+Loại nào cũng xếp như nhau, không cố làm cho giống sắp trúng.|Tur tipo ta wòrdu poní meskos; niun karta no ta wòrdu trahá pa parse kasi ganá.
+Hệ số là số chip nhận lại, gồm cả giá thẻ.|E multiplikador ta e chipnan ku ta bolbe, inkluso preis di karta.
+Poker Đổi Bài|Poker di kambio
+Giữ|Wanta
+Chạm lá muốn giữ|Primi riba e kartanan ku bo ke wanta
+Đang có|Aktual
+Chưa có bộ|Ainda no tin kombinashon
+Giữ cả năm lá|Wanta tur sinku
+Đổi # lá|Kambia # karta
+Đã đặt|Apostá
+Chia năm lá.|Ta parti sinku karta.
+Chạm để giữ, rồi đổi các lá còn lại một lần.|Primi pa wanta, despues kambia e restu un biaha.
+Trả theo năm lá sau khi đổi.|Ta paga segun e sinku kartanan despues di kambio.
+Tổng trả về lý thuyết khoảng #% khi giữ bài theo cách tối ưu, giữ cách khác thì thấp hơn.|E retorno teorétiko ta rònt di #% ku e mihó skoho; otro skoho ta duna ménos.
+Thỏi vàng|Staf di oro
+Cóc ngậm tiền|Sapo di plaka
+Hồ lô ngọc|Kalbas di jade
+Tiền cổ|Moneda bieu
+Quạt trầm|Wairu di sándalo
+Thần Tài|Dios di Rikesa
+# đường trúng|# liña ganador
+Chưa trúng|No a gana
+# Thần Tài|# Dios di Rikesa
+# Thỏi vàng|# Staf di oro
+# Cóc ngậm tiền|# Sapo di plaka
+# Hồ lô ngọc|# Kalbas di jade
+# Tiền cổ|# Moneda bieu
+# Quạt trầm|# Wairu di sándalo
+Tượng Thần Tài thay được mọi hình, đường có Thần Tài thay hình được nhân đôi.|Dios di Rikesa ta remplasá kualke símbolo, i e liña ku e kompletá ta paga dòbel.
+243 cách trúng|243 manera di gana
+Ngọc bích|Disko di jade
+Trống đồng|Tambú di brons
+Đỉnh đồng|Pòchi di brons
+Cổ kiếm|Spada bieu
+Hồng ngọc|Rubí
+Lam ngọc|Safiro
+Lục ngọc|Esmeralda
+Mặt nạ ngọc|Máskara di jade
+La bàn cổ|Kòmpas bieu
+# cột ×|# rol ×
+# La bàn|# kòmpas
+Chip nhận cho một cách trúng ở mức đặt #, với # · # · # cột liền nhau|Chip pa kada manera ganador na apuesta #, pa # · # · # rol siguí
+Hình giống nhau ở các cột liền nhau tính từ trái là trúng, ở hàng nào cũng được.|Símbolonan meskos riba rolnan pegá for di robes ta gana, riba kualke liña.
+Số cách bằng số ô khớp của từng cột nhân với nhau, các hình cộng dồn.|E manéranan ta e vakinan ku ta pas na kada rol multipliká ku otro; tur símbolo ta suma.
+Mặt nạ ngọc chỉ ra ở ba cột giữa và thay mọi hình trừ La bàn.|E máskara di jade ta kai riba e tres rolnan mei mei i ta remplasá tur símbolo ménos kòmpas.
+La bàn tính ở ô bất kỳ, # · # · # cái trở lên.|Kòmpas ta konta unda ku ta: # · # · # òf mas.
+Bảng xếp hạng|Ranking
+Xem sự kiện|Mira evento
+Danh sách sự kiện|Lista di evento
+Có thưởng chưa nhận|Premio ta warda
+Hôm nay không hiện nữa|No mustra mas awe
+Số ván|Rondanan
+Thưởng|Premio
+Chưa đủ ván|Sigui hunga
+Chưa đủ điều kiện|Ainda bo no ta kualifiká
+Hết suất|Tur a wòrdu tumá
+Tham gia|Partisipá
+Bắt đầu #/#/#|Ta kuminsá #/#/#
+Bắt đầu #/#/# #:#|Ta kuminsá #/#/# #:#
+Kết thúc #/#/#|Ta terminá #/#/#
+Kết thúc #/#/# #:#|Ta terminá #/#/# #:#
+Mỗi ngày một lần|Un biaha pa dia
+Tài khoản tạo trong # ngày gần đây|Kuentanan krea den e último # dianan
+Điểm danh # ngày liên tiếp|Check-in # dia siguí
+Mỗi người tối đa # lần nhận|Te # biaha pa persona
+Tổng # suất|# premio en total
+Bạn đã nhận đủ số lần của sự kiện này|Bo a tuma e evento aki e máksimo kantidat di biaha
+Sự kiện này đã hết suất|Tur premio di e evento aki a wòrdu tumá
+Bạn chưa đủ điều kiện nhận|Ainda bo no ta kualifiká
+Đường ra vịnh lớn|Bai na e baai grandi
+Chơi càng nhiều ván|Mas ronda bo hunga
+mở thêm mức thưởng|mas premio ta habri
+Sổ nhiệm vụ|Buki di mishon
+Thử mỗi trò vài ván để nhận chip|Hunga algun ronda di kada wega pa haña chip
+Lì xì tân thủ|Envelòp kòrá di bon biní
+Quà cho tài khoản mới tạo|Un regalo pa kuentanan nobo
+Bảy ngày thắp đèn|Shete dia di lampion
+Điểm danh đủ chuỗi để nhận thưởng|Kompletá e siguimentu di check-in pa tum'é
+Đi điểm danh|Bai check-in
+Đang tải…|Ta karga…
+# tài khoản nhiều chip nhất.|E # kuentanan ku mas chip.
+Chip chỉ để chơi, không có giá trị tiền.|Chip ta pa hunga so i no tin balor di plaka.
+Đổi điểm|Kambia punto
+Đăng nhập ở mục Tính năng để đổi điểm.|Drenta for di Menú pa kambia punto.
+Khung ảnh|Marko di avatar
+Danh hiệu|Título
+Nhận # chip|Haña # chip
+Đã có|Bo tin kaba
+Đổi|Kambia
+Không dùng|Niun
+Chưa có món nào.|Ainda no tin artíkulo.
+Đã đổi xong|Kambiá
+Chỉ đổi được đồ dùng trong trò, không đổi ra tiền hay quà.|Artíkulonan di wega so, nunka plaka ni regalo.
+Tỉ lệ trả về lý thuyết của trò này: khoảng #%.|Retorno teorétiko di e wega aki: rònt di #%.
+Tỉ lệ trả về lý thuyết của trò này: khoảng #% mỗi bước.|Retorno teorétiko di e wega aki: rònt di #% pa stap.
+Thắng nhận lại x# mức đặt.|Un gananshi ta duna x# bo apuesta bèk.
+# con thì nhận lại x#|# pas ta duna x#
+x# tiền đặt.|x# bo apuesta.
+Số đơn nhận lại x#.|Un number so ta duna x#.
+#-#/#-# nhận lại x#.|#-#/#-# ta duna x#.
+Đỏ/Đen|Kòrá/Pretu
+Chẵn/Lẻ|Par/Impar
+Tá và Cột nhận lại x#.|Dozijn i kolom ta duna x#.
+nhận x#|ta paga x#
+Rồng, Hổ nhận lại x#|Draak i Tiger ta duna x#
+Hòa x#|Empate x#
+Con nhận lại x#|Hungadó ta duna x#
+Cái x#|Banka x#
+Đỏ/Đen, Chẵn/Lẻ, #-#/#-# nhận lại x#.|Kòrá/Pretu, Par/Impar, #-#/#-# ta duna x#.
+Áp dụng như nhau cho mọi người chơi.|Meskos pa tur hungadó.
+Chip lẻ được làm tròn lên hoặc xuống ngẫu nhiên, cơ hội đúng bằng phần lẻ.|Pida chip ta wòrdu rondá ariba òf abou na suerte, ku chèns igual na e pida.
+Trò chơi|Weganan
+Hôm nay|Awe
+Tìm kiếm|Buska
+Thể loại|Kategorianan
+★ Yêu thích|★ Favoritonan
+Casino Live|Casino na bibo
+Bàn chung, mọi người cùng xem một kết quả. Người chia là hình minh họa.|Mesanan kompartí, tur hende ta mira e mesun resultado. E dealer ta un ilustrashon.
+Cần máy chủ|Mester di server
+Đang nối…|Ta konektá…
+Bàn trống, mời vào|Mesa bashí, tuma asiento
+# người đang ngồi|# sintá
+Mang về ví|Bèk na portamoni
+Bạn còn|Bo tin
+chip ở bàn Live|chip na e mesanan na bibo
+Bàn chung|Mesa kompartí
+Hình minh họa|Ilustrashon
+Luật|Reglanan
+Khóa cược|Apuesta será
+Mở|Habrí
+Đang nối|Ta konektando
+Mời đặt cược|Hinka boso apuesta
+Đã khóa cược|Apuesta a sera
+Đã khóa cược, chờ mở|Apuesta será, ta habri pronto
+Đã khóa cược, đợi ván sau|Apuesta será, warda e siguiente ronda
+Đã khóa cược, đợi ván sau.|Apuesta será, warda e siguiente ronda.
+Đang mở ván mới|Ta kuminsá un ronda nobo
+Bàn đang tạm đóng|E mesa aki ta será pa awor
+Bàn này đang tạm đóng.|E mesa aki ta será pa awor.
+Đang nối bàn…|Ta drenta e mesa…
+Đang nối lại…|Ta konektá atrobe…
+Mất kết nối, đang nối lại… Cược đã nhận vẫn được giữ.|Konekshon pèrdí, ta konektá atrobe… E apuestanan aseptá ta keda.
+Bi đang chạy…|E bala ta lòr…
+Đang mở…|Ta habri…
+Không đủ chip ở bàn|No tin sufisiente chip na mesa
+Không đủ chip ở bàn. Mang thêm chip vào.|No tin sufisiente chip na mesa. Trese mas.
+Chip ở bàn|Chip na mesa
+Ở bàn:|Na mesa:
+Ví:|Portamoni:
+Số chip mang vào|Chip pa trese
+Mang vào bàn|Trese na mesa
+Mang hết về ví|Manda tur bèk na portamoni
+Chỉ xem|Wak so
+Ví đang hết chip.|Bo portamoni ta bashí.
+Rời bàn thì chip còn lại tự về ví. Chip chỉ để chơi, không đổi ra tiền hay quà.|Ora bo laga e mesa, e chipnan ku keda ta bai bèk den portamoni. Chip ta pa hunga so, nunka pa plaka òf regalo.
+Đã mang # chip vào bàn|A trese # chip na mesa
+Đã mang # chip về ví|A manda # chip bèk den portamoni
+Ván trước bị ngắt, đã hoàn # chip|E último ronda a wòrdu interumpí, # chip a bolbe
+Ván này bị ngắt, chip đặt đã được hoàn.|E ronda aki a wòrdu interumpí, e apuestanan a bolbe.
+Cần đăng nhập để ngồi bàn Live|Drenta pa sinta na un mesa na bibo
+Chip ở bàn chung do máy chủ giữ, nên cần có tài khoản.|E chipnan di mesa ta wòrdu wardá na server, p'esei mester di un kuenta.
+Bàn Live do máy chủ OmegaVI chia bài và giữ chip. Trang xem thử này không có máy chủ nên chưa vào được.|E mesanan na bibo ta wòrdu partí i wardá pa e server di OmegaVI. E página di muestra aki no tin server, bo no por partisipá.
+Ví vừa thay đổi ở nơi khác, đã nạp số mới. Xem lại rồi bấm lần nữa nếu cần.|Bo portamoni a kambia na otro lugá i a wòrdu kargá atrobe. Kontrol'é i purba atrobe si ta nesesario.
+Yêu thích|Favoritonan
+Sự kiện|Eventonan
+Vòng quay|Rueda di suerte
+Đổi chip|Haña chip
+Tính năng|Menú
+Điểm|Punto
+Khách|Bishitante
+Chip|Chip
+Đóng|Sera
+Điểm danh mỗi ngày nhận # điểm|Check-in tur dia pa # punto
+Một lượt vòng quay miễn phí mỗi ngày|Un bira grátis di rueda pa dia
+Chip chỉ để chơi, không quy đổi ra tiền|Chip ta pa hunga so i no tin balor di plaka
+Điểm và chip chỉ dùng trong game: không nạp, không rút, không đổi thưởng.|Punto i chip ta pa hunga so: no por depositá, no por saka, no tin premio.
+Cấp #|Nivel #
+Ghé vịnh mỗi ngày|Bishitá e baai tur dia
+Điểm danh nhận # điểm|Check-in pa # punto
+Quay một vòng|Purba un bira
+Mỗi ngày một lượt miễn phí|Un bira grátis tur dia
+Bầu cua tôm cá|Kalbas, kangreu, kabaron, piská
+Đặt chip, lắc ba viên, vui là chính|Pone chip, sakudi tres dobbel, goza
+Mới|Nobo
+Tạm đóng|Será
+Sắp mở|Pronto
+Điểm danh|Check-in
+Đã nhận hôm nay|Tumá awe
+Đang chờ nhận # điểm|# punto ta warda
+Còn # lượt|# bira ta keda
+Còn # lá|# karta ta keda
+Lịch sử ván|Historia di wega
+# ván gần nhất|Último # ronda
+# điểm = # chip|# punto = # chip
+Chưa có trò nào ở đây.|Ainda no tin wega akinan.
+Bấm ★ trên ô game để thêm vào yêu thích.|Primi ★ riba un wega pa pone na favorito.
+Đề xuất|Destaká
+Khám phá|Deskubrí
+Trò bất kỳ|Kualke wega
+#/# ván|#/# ronda
+Không giới hạn ngày|Sin fecha di fin
+Đã nhận|Tumá
+Nhận|Tuma
+Chưa có sự kiện nào.|Ainda no tin evento.
+Nhập mã quà|Pone kódigo di regalo
+Mã quà|Kódigo di regalo
+Nhập mã|Kambia
++# chip|+# chip
++# điểm|+# punto
++# lượt quay|+# bira
+Đã nhận +# chip|A haña +# chip
+Đã nhận +# điểm|A haña +# punto
+Đã nhận +# lượt quay|A haña +# bira
+Sự kiện này không còn nhận được|No por tuma e evento aki mas
+Mã không đúng hoặc đã hết hạn|Kódigo robes òf vensí
+Bạn đã dùng mã này|Bo a usa e kódigo aki kaba
+Điểm danh # ngày|Check-in di # dia
+Chuỗi hiện tại: # ngày|Siguimentu aktual: # dia
+Nhận # điểm|Tuma # punto
+Vòng quay miễn phí|Rueda di suerte grátis
+Mai quay tiếp nhé|Bin bèk mañan pa bira atrobe
+Trúng # điểm!|Bo a gana # punto!
+Quay tiếp|Bira atrobe
+Điểm dùng được: #|Punto usabel: #
+Điểm khóa: #|Punto blòkiá: #
+Đang có # chip|Bo tin # chip
+Đổi # điểm|Kambia # punto
+Chip chỉ để chơi, không đổi ngược ra điểm, tiền hay quà.|Chip ta pa hunga so i no por bira punto, plaka òf regalo atrobe.
+Tên trò chơi|Nòmber di wega
+Chơi|Hunga
+Xem|Mira
+Không thấy trò nào.|No a haña wega.
+# trò|# wega
+Chưa chơi ván nào.|Ainda bo no a hunga niun ronda.
+Âm thanh|Zonido
+Nhạc nền|Músika
+Âm lượng|Volúmen
+Giảm chuyển động|Ménos movimentu
+Đồ hoạ|Gráfiko
+Tự động|Outomátiko
+Tự động (Cao)|Outomátiko (Haltu)
+Tự động (Vừa)|Outomátiko (Medio)
+Tự động (Nhẹ)|Outomátiko (Abou)
+Cao|Haltu
+Nhẹ|Abou
+Ngôn ngữ|Idioma
+Trò này đang tạm đóng.|E wega aki ta será pa awor.
+Trò này đang được làm, sẽ mở sau.|E wega aki ta den trahamentu ainda.
+Vào ngay|Hunga awor
+Chơi ngay|Hunga awor
+Trò được đề xuất|Wega destaká
+Tất cả|Tur
+Xúc xắc|Dobbel
+Bài lá|Karta
+Quay hình|Rol
+Bàn chơi|Mesa
+Giải trí|Arcade
+Tài Xỉu|Grandi Chikí
+Bầu Cua|Kalbas Kangreu
+Xì Dách|Blackjack
+Cao Thấp|Haltu Abou
+Xóc Đĩa|Sakudi moneda
+Tiến Lên|Tien Len
+TIẾN LÊN|TIEN LEN
+Miền Nam|Regla di sùit
+Phỏm|Rummy Phom
+Poker Năm Lá|Poker di sinku karta
+Phố Đèn Lồng|Kaya di Lampion
+Thị Trấn Bụi Đỏ|Pueblo di Stòf Kòrá
+Mỏ Vàng Chuột Chũi|Mina di Oro di Mòl
+Rồng Biển Mây|Draak di Laman di Nubia
+Xưởng Kẹo Trái Cây|Fábrika di Mangel
+Rương Vịnh Biếc|Kashi di Esmeralda
+Mẻ Lưới Đầy|Reda Yen
+Long Cung|Palasio di Draak
+Biển Băng|Laman Frisá
+Sông Nước Miền Tây|Riunan di Wèst
+Vực Sâu|E Abismo
+Diều Gặp Gió|Bulador di flieger
+Thả Bi|Kaida di bala
+Tài Xỉu Hai Nhịp|Grandi Chikí den dos tèmpu
+Thuyền Vượt Sóng|Surfista di ola
+Đêm Trung Thu|Fiesta di Luna
+Đảo Kho Báu|Isla di Tesoro
+Bánh Xe Vịnh|Ruleta di baai
+Rồng Hổ|Draak Tiger
+Quà chào vịnh|Regalo di bon biní
+Tặng người mới ghé lần đầu|Pa bishitantenan nobo
+Thắp đèn mỗi ngày|Sende un lampion tur dia
+Mỗi ngày thêm một lượt quay|Un bira èkstra tur dia
+Tay lắc bầu cua|Dobbel Kalbas Kangreu
+Chơi đủ # ván Bầu Cua|Hunga # ronda di Kalbas Kangreu
+Mã vịnh đêm|Kódigo di anochi na baai
+Mã tặng trên kênh cộng đồng|Kódigo for di nos kanal di komunidat
+Không đủ chip.|No tin sufisiente chip.
+Thắng # chip|A gana # chip
+Thua # chip|A pèrdè # chip
+Hòa, hoàn chip|Empate, chip a bolbe
+Huề vốn|Ni gana ni pèrdè
+Đặt cược|Hinka apuesta
+Mở bài|Habri
+Đang mở bài|Ta habri
+chạm để xem ngay|primi pa salta
+Hoàn chip|Chip a bolbe
+Chọn Tài hoặc Xỉu|Skohe Grandi òf Chikí
+Tài|Grandi
+Xỉu|Chikí
+Tài #-#|Grandi #-#
+Xỉu #-#|Chikí #-#
+Tài x#|Grandi x#
+Xỉu x#|Chikí x#
+Chẵn|Par
+Lẻ|Impar
+Chẵn x#|Par x#
+Lẻ x#|Impar x#
+# điểm|# punto
+bộ ba|trio
+bộ ba #|trio #
+hệ số #|ta paga #
+đang đặt #|# apuesta
+Đang đặt #|Apuesta #
+# đang đặt #|#, # apuesta
+Thắng ăn #:#.|Gananshi ta paga #:#.
+Ba viên giống nhau thì cả hai cửa đều thua.|Ku trio tur dos banda ta pèrdè.
+Chạm vào con vật để đặt|Primi un bestia pa apostá
+Lắc|Sakudi
+Lắc (#)|Sakudi (#)
+Cược lại|Mesun apuesta
+Gấp đôi|Dòbel
+Hoàn trả trung bình khoảng #%|Retorno promedio rònt di #%
+Xóc (#)|Sakudi (#)
+Xóa đặt|Kita apuestanan
+Xóa|Kita
+Ra #, #, # con thì ăn #, #, # lần tiền đặt.|#, # òf # pas ta paga #, # òf # biaha e apuesta.
+Đặt thêm hoặc bấm Lắc|Agregá un apuesta òf primi Sakudi
+Đặt thêm hoặc bấm Xóc|Agregá un apuesta òf primi Sakudi
+Bầu|Kalbas
+Cua|Kangreu
+Tôm|Kabaron
+Cá|Piská
+Gà|Gai
+Nai|Biná
+Bài úp|Karta será
+Nhà cái|Banka
+Nhà cái: #|Banka: #
+Bạn|Abo
+Bạn: #|Abo: #
+Chọn mức rồi chia bài|Skohe un apuesta i parti
+Rút thêm|Karta
+Dừng|Keda
+Dừng (#)|Stòp (#)
+Chia bài|Parti
+Chia bài (#)|Parti (#)
+Chia (#)|Parti (#)
+Gần # hơn thì thắng, quá # là thua.|Esun mas serka di # ta gana, mas ku # ta pèrdè.
+Nhà cái rút tới #.|E banka ta tuma karta te #.
+Hai lá đầu được # ăn #:#.|Un # ku dos karta ta paga #:#.
+Đang giữ # chip|Bo tin # chip
+đang giữ # chip|bo tin # chip
+Đang giữ # chip (x#)|Bo tin # chip (x#)
+Chọn mức rồi lật lá đầu|Skohe un apuesta i bira e promé karta
+Cao hơn x#|Mas haltu x#
+Không có lá cao hơn|No tin karta mas haltu
+Không có lá thấp hơn|No tin karta mas abou
+Thấp hơn x#|Mas abou x#
+Dừng, lấy #|Stòp, tuma #
+Lật bài|Bira
+Đoán lá sau cao hay thấp hơn.|Rai si e siguiente karta ta mas haltu òf mas abou.
+Bằng nhau tính là thua.|Karta igual ta pèrdè.
+A lớn nhất, # nhỏ nhất.|A ta mas haltu, # mas abou.
+Đúng!|Korekto!
+Viên đầu ra #.|E promé dobbel ta mustra #.
+Đặt thêm hoặc mở luôn|Agregá un apuesta òf habri awor
+Nhịp #: chọn Tài hoặc Xỉu|Tèmpu #: skohe Grandi òf Chikí
+Nhịp #: Tài # x#|Tèmpu #: Grandi # x#
+Nhịp #: Xỉu # x#|Tèmpu #: Chikí # x#
+Mở luôn|Habri awor
+Tổng #-# là Tài, #-# là Xỉu, tính cả bộ ba.|Total #-# ta Grandi i #-# ta Chikí, trio inkluí.
+Mở viên đầu xong hệ số đổi theo, bạn được đặt thêm một lần ở cửa bất kỳ.|Despues di e promé dobbel e chèns ta kambia i bo por apostá un biaha mas riba kualke banda.
+# đỏ|# kòrá
+# trắng|# blanku
+# đỏ x#|# kòrá x#
+# trắng x#|# blanku x#
+# đỏ # trắng|# kòrá # blanku
+# trắng # đỏ|# blanku # kòrá
+# đỏ # trắng x#|# kòrá # blanku x#
+# trắng # đỏ x#|# blanku # kòrá x#
+Chạm vào cửa để đặt|Primi un vaki pa apostá
+Đỏ|Kòrá
+Trắng|Blanku
+Đen|Pretu
+đỏ|kòrá
+đen|pretu
+xanh|bèrdè
+Bốn đồng, mỗi đồng ra đỏ hoặc trắng.|Kuater moneda, kada un ta kai kòrá òf blanku.
+Chẵn hay Lẻ tính theo số mặt đỏ, # đỏ là Chẵn.|Par òf Impar ta konta e banda kòrá; # kòrá ta Par.
+Sảnh rồng|Royal flush
+Sảnh rồng!|Skalera di draak!
+Thùng phá sảnh|Straight flush
+Tứ quý|Kuater meskos
+Cù lũ|Full house
+Thùng|Flush
+Sảnh|Skalera
+Ba lá|Tres meskos
+Hai đôi|Dos par
+Đôi J trở lên|J òf mihó
+Không có bộ|No tin kombinashon
+Chọn mức rồi quay|Skohe un apuesta i bira
+Quay|Bira
+Quay (#)|Bira (#)
+Quay nhanh|Bira lihé
+Năm đường: ba hàng ngang và hai đường chéo.|Sinku liña: tres fila i dos diagonal.
+Mức đặt chia đều cho năm đường.|E apuesta ta wòrdu partí igual riba sinku liña.
+Ngọc trai thay được mọi hình.|E pèrla ta remplasá kualke símbolo.
+# đường trúng.|# liña ganador.
+Êm|Kalmu
+Vừa|Medio
+Gắt|Salbahe
+Chọn mức rồi thả bi|Skohe un apuesta i laga e bala kai
+Thả bi|Laga bala kai
+Bi chạm chốt thì rẽ trái hoặc phải, cơ hội như nhau.|Na kada pin e bala ta bai robes òf drechi ku mesun chèns.
+Rơi ô nào nhận mức đặt nhân số trên ô.|E buraku kaminda e kai ta multipliká bo apuesta.
+Mức Gắt có ô lớn hơn nhưng dễ thua hơn.|Salbahe tin buraku mas grandi pero ta pèrdè mas tantu.
+Bi đang rơi...|Bala ta kai...
+Ô x#.|Buraku x#.
+Biển êm|Laman trankil
+Gợn sóng|Ola chikí
+Biển động|Laman brutu
+Giông bão|Tormenta
+Đã qua # con sóng|A pasa # ola
+Đã qua # sóng|A pasa # ola
+Bến|Haf
+Thuyền đã rời bến, vượt con sóng đầu|E boto a sali; kohe e promé ola
+Chọn biển, chọn mức rồi ra khơi|Skohe un laman i apuesta i sali
+Vượt sóng|Kohe ola
+Cập bến, lấy #|Mara, tuma #
+Ra khơi|Sali
+Mỗi con sóng ở biển êm có #% qua được.|Kada ola di laman trankil tin #% chèns di pasa.
+Mỗi con sóng ở gợn sóng có #% qua được.|Kada ola chikí tin #% chèns di pasa.
+Mỗi con sóng ở biển động có #% qua được.|Kada ola di laman brutu tin #% chèns di pasa.
+Mỗi con sóng ở giông bão có #% qua được.|Kada ola di tormenta tin #% chèns di pasa.
+Lật thuyền thì mất mức đặt.|Si e boto bòltu bo ta pèrdè e apuesta.
+Qua đủ # sóng tự cập bến.|Despues di # ola e ta mara su mes.
+Cập bến sau # sóng.|A mara despues di # ola.
+Sóng đánh lật thuyền.|Un ola a bòltu e boto.
+Thắng lớn|Gananshi grandi
+Xem thử|Muestra
+Minh họa|Demo
+Chạm để tắt|Primi pa sera
+Thắng Lớn|Gananshi Grandi
+Đại Thắng|Gananshi Enorme
+Siêu Thắng|Super Gananshi
+Chạm để tiếp tục|Primi pa sigui
+Ngọc trai|Pèrla
+Sao biển|Strea di laman
+San hô|Koral
+Vỏ ốc|Kokolishi
+Sóng|Ola
+# Ngọc trai|# Pèrla
+# Sao biển|# Strea di laman
+# San hô|# Koral
+# Vỏ ốc|# Kokolishi
+# Sóng|# Ola
+Tá #-#|Dozijn #-#
+Tá #-# đang đặt #|Dozijn #-#, # apuesta
+Cột #|Kolom #
+Cột # đang đặt #|Kolom #, # apuesta
+#-# đang đặt #|#-#, # apuesta
+Chưa có ván nào|Ainda no tin ronda
+Lịch sử # ván, mới nhất bên phải|Último # ronda, esun mas nobo na banda drechi
+Đặt lại|Mesun apuesta
+Đặt lại (#)|Mesun apuesta (#)
+Đặt thêm cửa khác hoặc bắt đầu|Agregá un apuesta mas òf kuminsá
+Đã đặt lại như ván trước|Mesun apuesta ku e ronda anterior
+Bánh xe|Rueda
+Bi ở ô # đỏ|Bala riba # kòrá
+Bi ở ô # đen|Bala riba # pretu
+Bi ở ô # xanh|Bala riba # bèrdè
+Số #|Number #
+Số # đỏ|Number # kòrá
+Số # đen|Number # pretu
+Số # xanh|Number # bèrdè
+Ra # đỏ|A kai riba # kòrá
+Ra # đen|A kai riba # pretu
+Ra # xanh|A kai riba # bèrdè
+Ra # xanh.|A kai riba # bèrdè.
+Chọn chip rồi chạm vào ô để đặt|Skohe un chip i primi un vaki pa apostá
+Chọn chip rồi chạm vào cửa để đặt|Skohe un chip i primi un banda pa apostá
+Bánh xe một số #, # ô.|Ruleta ku un solo # i # buraku.
+Số đơn ăn #:#.|Number so ta paga #:#.
+Đỏ/Đen, Chẵn/Lẻ, #-#/#-# ăn #:#.|Kòrá/Pretu, Par/Impar i #-#/#-# ta paga #:#.
+Tá và Cột ăn #:#.|Dozijn i kolom ta paga #:#.
+Ra số # thì mọi cửa ngoài đều thua.|Riba # tur apuesta di pafó ta pèrdè.
+Cửa nào cũng trả về trung bình #%.|Kada apuesta ta duna #% bèk den promedio.
+Con|Hungadó
+Cái|Banka
+Hòa|Empate
+ăn #:#|ta paga #:#
+Hòa #|Empate #
+Con #|Hungadó #
+Cái #|Banka #
+Rồng #|Draak #
+Hổ #|Tiger #
+Giày # bộ, trộn lại mỗi ván.|Kaha di # pak, barahá kada ronda.
+A tính #, #-J-Q-K tính #, lấy hàng đơn vị.|A ta #, #-J-Q-K ta #; e último sifra so ta konta.
+Rút lá thứ ba theo luật chuẩn.|E di tres karta ta sigui e reglanan normal.
+Hòa thì cửa Con, Cái được hoàn chip.|Ku empate, apuesta riba Hungadó i Banka ta bolbe.
+Trả về trung bình: Con #%|Retorno promedio: Hungadó #%
+Cái #%|Banka #%
+Hòa #%.|Empate #%.
+Tiền thắng cửa Cái làm tròn xuống: đặt # ăn # (còn #%), đặt bội số của # thì đủ.|Gananshi di Banka ta wòrdu rondá abou: apuesta di # ta gana # (retorno #%); múltiplo di # ta wòrdu pagá kompleto.
+Con thắng.|Hungadó ta gana.
+Cái thắng.|Banka ta gana.
+Hòa.|Empate.
+Rồng|Draak
+Hổ|Tiger
+Rồng thắng.|Draak ta gana.
+Hổ thắng.|Tiger ta gana.
+Hòa: cửa Rồng, Hổ được hoàn một nửa|Empate: apuesta riba Draak i Tiger ta haña mitar bèk
+Mỗi bên một lá từ giày # bộ, trộn lại mỗi ván.|Un karta pa kada un for di kaha di # pak, barahá kada ronda.
+A nhỏ nhất, K lớn nhất, không tính chất.|A ta mas abou, K mas haltu; tipo no ta konta.
+Hòa thì cửa Rồng, Hổ được hoàn một nửa (làm tròn xuống).|Ku empate, Draak i Tiger ta haña mitar bèk, rondá abou.
+Trả về trung bình: Rồng, Hổ #%|Retorno promedio: Draak, Tiger #%
+Đỏ #|Kòrá #
+Đen #|Pretu #
+Xanh #|Bèrdè #
+Đứt dây!|Liña a kibra!
+Đứt dây|Kibrá
+Đã thu dây|Hisá aden
+Diều đang lên.|E flieger ta subi.
+Thu dây trước khi đứt!|Hisa aden promé e liña kibra!
+Chọn mức rồi thả diều|Skohe un apuesta i laga e flieger bula
+Thu ở #x.|Hisá aden na #x.
+Dây đứt ở #x|Liña a kibra na #x
+Dây đứt ở #x.|Liña a kibra na #x.
+# điểm đứt gần nhất|Último # punto di kibramentu
+Diều bay trên trời|Flieger den shelu
+Sẵn sàng thả|Kla pa bula
+Đang bay|Ta bulando
+Tự thu ở #x|Hisa outomátiko na #x
+Thu dây|Hisa aden
+Thu dây · #|Hisa aden · #
+Tự thu ở x|Hisa outomátiko na x
+tắt|paga
+Thả diều|Laga bula
+Hệ số bắt đầu #x và tăng dần.|E multiplikador ta kuminsá na #x i ta subi.
+Thu dây kịp thì nhận mức đặt nhân hệ số (làm tròn xuống), dây đứt thì mất.|Hisa aden na tempu pa haña bo apuesta biaha e multiplikador, rondá abou; si e liña kibra bo ta pèrdè.
+Thu được từ #x.|Bo por hisa aden for di #x.
+Cơ hội dây còn tới mốc x là # / x; có ván đứt ngay ở #x.|E chèns di yega x ta # / x; algun ronda ta kibra mes ora na #x.
+Trần #x.|Máksimo #x.
+Đóng cửa sổ diều vẫn bay.|E flieger ta sigui bula asta si bo sera e bentana.
+Ô tự thu cần số từ # trở lên, hoặc để trống|Hisa outomátiko mester di un number for di #, òf laga bashí
+Hàng # cột #: ô chưa lật|Fila # kolom #: skondí
+Hàng # cột #: bẫy|Fila # kolom #: trampa
+Hàng # cột #: ngọc|Fila # kolom #: pèrla
+Lật một ô trên đảo|Bira un vaki riba e isla
+Chọn số bẫy, chọn mức rồi lên đảo|Skohe trampa i apuesta i baha na tera
+Trúng bẫy!|Bo a kai den un trampa!
+Mang về # viên ngọc.|A trese # pèrla.
+Bẫy|Trampanan
+Số bẫy|Trampanan
+# bẫy|# trampa
+Ô kế tiếp|Siguiente vaki
+Ô đầu tiên|Promé vaki
+Lấy # chip|Tuma # chip
+Lật ít nhất một ô|Bira un vaki promé
+Lên đảo|Baha na tera
+Đảo có # ô, trong đó # ô là bẫy (cua dữ hoặc sóng xoáy), chọn ngẫu nhiên lúc bắt đầu.|E isla tin # vaki; # ta trampa (kangreu rabiá òf remolino), poní na suerte na kuminsamentu.
+Mỗi ô ngọc làm hệ số tăng: # chia cho cơ hội sống sót tới đó, làm tròn xuống.|Kada pèrla ta subi e multiplikador: # dividí pa e chèns di yega asina leu, rondá abou.
+Dừng lúc nào cũng được; trúng bẫy mất mức đặt.|Stòp ora ku bo ke; un trampa ta pèrdè e apuesta.
+Lật hết ô ngọc thì tự lấy thưởng.|Bira tur pèrla i e gananshi ta wòrdu tumá pa bo.
+Cá cơm|Anchovi
+Cá hề|Piská payaso
+Cá bướm|Piská barbulètè
+Cá nóc|Piská balon
+Cá đuối|Chuchu di laman
+Rùa biển|Turtuga di laman
+Mực ống|Pulpo di ink
+Cá kiếm|Piská spada
+Cá mập|Tribon
+Rồng biển|Draak di laman
+Rồng biển xuất hiện!|E draak di laman a yega!
+Cá neon|Piská neon
+Cá đuôi vàng|Piská rabu hel
+Cá vàng|Piská di oro
+Cá chép hoa|Koi
+Cá tiên|Piská angel
+Hải mã ngọc|Kabai di laman di jade
+Cua giáp|Kangreu blindá
+Ốc anh vũ|Nautilus
+Bạch tuộc đỏ|Pulpo kòrá
+Cá rồng vàng|Arowana di oro
+Nghê biển|Wardadó di laman
+Rùa rồng|Turtuga draak
+Rùa rồng thức giấc!|E turtuga draak a lanta!
+Cá tuyết con|Bakiou chikí
+Tôm hồng|Krill ros
+Cá cờ băng|Piská bela di eis
+Chim cánh cụt|Pinguin
+Hải cẩu đốm|Kachó di laman ku plèki
+Cua tuyết|Kangreu di sneu
+Kỳ lân biển|Narval
+Cá voi trắng|Beluga
+Cá voi sát thủ|Orka
+Cá voi lưng gù|Bayena koma
+Cá voi lưng gù ngoi lên!|E bayena koma a sali ariba!
+Ốc bươu|Kokolishi di awa dushi
+Ếch đồng|Sapo di kunuku
+Tôm càng xanh|Kabaron di riu
+Cua đồng|Kangreu di kunuku
+Cá lóc|Piská kabes di kolebra
+Rái cá|Nutria
+Trâu nước|Buffel di awa
+Rắn hổ mây|Kobra rei
+Ba ba núi|Turtuga di seru
+Cá sấu chúa|Rei kaiman
+Cá sấu chúa nổi lên!|E rei kaiman a sali ariba!
+Cá đèn lồng|Piská lampion
+Cá dải lụa|Piská sinta
+Cá mâm lửa|Disko di kandela
+Sứa đèn|Kwal di lampi
+Cá cần câu|Piská piskadó
+Rùa pha lê|Turtuga di kristal
+Mực lửa|Pulpo di kandela
+Cá kiếm vàng|Piská spada di oro
+Tàu ngầm vàng|Submarino di oro
+Thủy quái|Monster di laman
+Thủy quái vực sâu trỗi dậy!|E monster di laman hundu ta lanta!
+Sân Long Cung.|Kurá di Palasio di Draak.
+Đáy biển băng.|Fondo di laman frisá.
+Khúc sông miền Tây.|Bòkt di riu di wèst.
+Hội đèn dưới vực.|Fiesta di lampion den hundura.
+Khóa|Lòk
+Tự bắn|Outo
+Băng|Frisa
+Bom|Bòm
+Mồi|Azina
+Cẩm nang|Guia
+Trùm|Boss
+Cá lớn|Piská grandi
+Cá vừa|Piská mediano
+Cá nhỏ|Piská chikí
+Nút và kỹ năng|Boton i abilidat
+Tắt máy chơi cùng|Skonde bot
+Bật máy chơi cùng|Mustra bot
+Đang bắn # chip mỗi viên.|Ta tira # chip pa tiru.
+Bấm vào con muốn ưu tiên khi khóa mục tiêu.|Primi e piská ku bo ke e mira skohe promé.
+Tỉ lệ bắt #%|Chèns di kohe #%
+Bắt được nhận #|Kohementu ta paga #
+Chạm vào cá để khóa|Primi un piská pa fiha
+Tự bắn đã hết lượt, bấm lại để bắn tiếp|Tiramentu outomátiko a kaba, primi atrobe pa sigui
+Vòng nổ chưa có cá, không tốn chip|No tin piská den e eksploshon, no a gasta chip
+Kéo vòng nổ tới đàn cá rồi thả tay|Lastra e renchi di bòm riba e piskánan i lòs
+: đạn đuổi theo đúng con đã chọn, bỏ qua con khác.|: tirunan ta persiguí e piská skohí i ta pasa e otronan.
+Chạm vào cá để đổi con.|Primi un otro piská pa kambia.
+: bắn liên tục tối đa # viên rồi tắt, mỗi viên vẫn trừ chip như thường.|: ta tira te # biaha i stòp; kada tiru ta kosta chip toch.
+Tắt khi đổi súng, hết chip hoặc rời trò.|Ta stòp ora bo kambia kañon, chip kaba òf bo sali.
+: cá đứng yên # giây, miễn phí, hồi # giây.|: piská ta keda ketu # sekònde, grátis, # sekònde di warda.
+: kéo vòng tròn tới chỗ muốn rồi thả tay.|: lastra e renchi kaminda bo ke i lòs.
+Mỗi con trong vòng tính là một viên, tối đa # con; số chip trừ hiện trên vòng trước khi thả.|Kada piská aden ta konta komo un tiru, te # piská; e kosto ta mustra riba e renchi promé bo lòs.
+: gọi thêm một đàn cá, miễn phí, hồi # giây.|: ta yama mas piská, grátis, # sekònde di warda.
+Kỹ năng không đổi tỉ lệ bắt: mỗi viên trúng cá luôn trả về lý thuyết #%.|Abilidat no ta kambia chèns: kada toke ta duna teoréticamente #% bèk.
+Ba súng còn lại do máy điều khiển, không phải người thật.|E otro tres kañonnan ta bot, no hende real.
+Điểm của máy chỉ để xem, không lấy và không cộng chip của bạn.|Punto di bot ta pa bista so; nan no ta kita ni agregá bo chipnan.
+Con nào ai bắt được thì người đó nhận; viên của bạn vẫn đúng tỉ lệ như khi chơi một mình.|Ken koh'é, ta di dje; bo tirunan tin mesun chèns ku hunga bo so.
+Kỹ năng, khóa mục tiêu và súng máy không đổi tỉ lệ này.|Abilidat, mira i kañon di bot no ta kambia esaki.
+Khóa mục tiêu và kỹ năng|Mira i abilidat
+Cẩm nang: danh sách cá, hệ số và kỹ năng|Guia: lista di piská, multiplikador i abilidat
+Hoàn|Debolushon
+Kéo lưới|Hisa reda
+Kéo lưới: # viên, bắn #|Hisá: # tiru, # gastá
+Viên|Tiru
+Lãi lỗ|Reda
+Chip mỗi viên|Chip pa tiru
+Luật và hệ số|Regla i chèns
+Vịnh cá.|Baai di piská.
+Chạm hoặc giữ để bắn lưới; phím mũi tên xoay súng, phím cách để bắn|Primi òf wanta pa tira reda; flècha ta apuntá, espasio ta tira
+Chạm vào đâu súng bắn về đó, giữ tay để bắn liên tục.|Primi pa tira einan, wanta pa sigui tira.
+Mỗi viên tốn đúng mức đã chọn.|Kada tiru ta kosta e suma ku bo a skohe.
+Viên trúng cá có tỉ lệ bắt bằng #% chia cho hệ số của cá; bắt được thì nhận mức đạn nhân hệ số.|Un toke ta kohe ku chèns di #% dividí pa e multiplikador di e piská; kohementu ta paga e tiru biaha e multiplikador.
+Trả về lý thuyết #% trên mỗi viên trúng cá, không phụ thuộc người chơi hay các viên trước.|E retorno teorétiko ta #% pa toke, ken ku hunga i kiko ku a pasa promé.
+Mỗi viên chỉ tính một con, lưới bung chỉ là hình.|Kada tiru ta konta un piská so; e habrimentu di reda ta pintura so.
+Đạn nảy tường, không trúng con nào thì được hoàn chip.|Tirunan ta bòns for di muraya; un tiru ku no dal nada ta bolbe.
+Bấm Kéo lưới hoặc đóng trò để ghi mẻ vào lịch sử.|Primi Hisa reda òf sera e wega pa registrá e piská.
+Mẻ dở vẫn còn, bắn tiếp hoặc bấm Kéo lưới|Bo piská ta habrí ainda: sigui tira òf primi Hisa reda
+Chạm vào cá để bắn|Primi un piská pa tira
+Không nối được máy chủ|No por yega na server
+Tiến độ vừa được cập nhật ở nơi khác.|Bo progreso a wòrdu aktualisá djis awor na otro lugá.
+Đã nạp bản mới nhất.|E último vershon a wòrdu kargá.
+Mất kết nối máy chủ.|Konekshon ku server pèrdí.
+Sẽ tự lưu lại, bạn đừng đóng trang.|E lo warda su mes atrobe; laga e página habrí.
+Bạn đã đăng xuất.|Bo a sali.
+Đã đăng xuất.|A sali.
+Hãy đăng nhập lại|Drenta atrobe
+Đăng nhập ở mục Tính năng để nhập mã quà|Drenta for di Menú pa usa kódigo
+Đăng ký|Registrá
+Đăng ký mới|Registrá
+Đăng nhập|Drenta
+Đăng xuất|Sali
+Tên|Nòmber
+Mật khẩu|Kontraseña
+Tên từ # ký tự, mật khẩu từ # ký tự.|Nòmber: # lèter òf mas. Kontraseña: # òf mas.
+Hãy nhớ mật khẩu: chưa có cách lấy lại.|Kòrda bo kontraseña: ainda no por rekuper'é.
+Chuyển tiến độ khách sang tài khoản này|Pasa progreso di bishitante na e kuenta aki
+Tiến độ khách vẫn giữ trên máy này, đăng xuất là thấy lại.|Progreso di bishitante ta keda riba e aparato aki; sali pa mir'é atrobe.
+Tạo tài khoản|Krea kuenta
+Đã có tài khoản|Mi tin un kuenta
+Chưa lưu được tiến độ mới nhất.|Bo último progreso no a wòrdu wardá ainda.
+Vẫn đăng xuất?|Sali toch?
+Tiến độ được lưu trên máy chủ.|Bo progreso ta wardá riba server.
+Tài khoản|Kuenta
+Bạn đang chơi kiểu khách.|Bo ta hungando komo bishitante.
+Có tài khoản thì chơi tiếp được trên máy khác và nhập được mã quà.|Ku un kuenta bo por hunga riba otro aparato i usa kódigo.
+Sai tên hoặc mật khẩu.|Nòmber òf kontraseña robes.
+Tên này đã có người dùng.|E nòmber ei ta okupá.
+Tên gồm # đến # chữ cái, số hoặc dấu gạch dưới.|Nòmber ta usa # te # lèter, sifra òf liña abou.
+Tài khoản này đang bị khóa.|E kuenta aki ta blòkiá.
+Phiên đã hết, hãy đăng nhập lại.|Bo seshon a kaba, drenta atrobe.
+Bạn đã nhận quà này rồi|Bo a tuma e regalo aki kaba
+Bạn chưa chơi đủ số ván|Bo no a hunga sufisiente ronda
+Hôm nay bạn đã điểm danh rồi|Bo a check-in kaba awe
+Mèo Mun|Pushi Pretu
+Bác Cú|Tio Palabrua
+Khỉ Tếu|Makaku Alegre
+Khỉ Tí|Makaku Chikí
+Cáo Lém|Zorro Astuto
+Ù!|Tur karta kombiná!
+Thua ù|A pèrdè kontra man kompleto
+Móm|Sin kombinashon
+đã hạ|bahá
+# lá|# karta
+Đến lượt bạn: bốc nọc|Bo turno: tuma karta
+Đến lượt bạn: ăn được đấy!|Bo turno: bo por tuma esaki!
+Lượt cuối: đánh # lá, phỏm tự hạ và gửi|Último turno: tira # karta; kombinashonnan ta baha nan mes
+Chọn # lá rồi bấm Đánh|Skohe # karta i primi Hunga
+Luật chơi|Kon pa hunga
+Người đi đầu # lá, còn lại # lá.|E promé ta haña # karta, e otronan #.
+Đến lượt: bốc nọc, hoặc ăn lá người trước vừa đánh nếu ghép được phỏm, rồi đánh # lá.|Den bo turno tuma karta, òf tuma e último karta tirá si e ta forma kombinashon, despues tira # karta.
+Phỏm là # hoặc # lá cùng bậc, hoặc dây cùng chất từ # lá (A là #, nhỏ nhất).|Un kombinashon ta # òf # karta di mesun balor, òf un skalera di mesun tipo di # òf mas (A ta #, e mas abou).
+Lá đã ăn phải nằm trong phỏm, không được đánh ra.|Un karta tumá mester keda den un kombinashon.
+Mỗi người đánh # lượt; lượt cuối tự hạ phỏm và gửi lá vào phỏm đã hạ.|Tur hende ta hunga # turno; den e último ta baha kombinashon i agregá karta.
+Ít điểm lá lẻ nhất thắng, bằng điểm thì ai hạ trước thắng.|Ménos punto lòs ta gana; ku empate, esun ku a baha promé.
+Không có phỏm là móm (cả bốn cùng móm thì so điểm).|Sin kombinashon ta keda último (si ningun hende tin, punto ta disidí).
+Ù khi không còn lá lẻ, thắng ngay.|Kombiná tur sin karta lòs ta gana mes ora.
+Tiền bàn giản lược: mỗi người góp mức cược, người nhất nhận # phần trừ #% phế (làm tròn xuống).|Pòt simpel: tur hende ta pone apuesta i e ganadó ta tuma # parti menos #% komishon, rondá abou.
+Không tính ăn chốt, không đền.|No tin pago òf but èkstra.
+Bàn đã sẵn, chọn mức rồi chia bài|E mesa ta kla: skohe apuesta i parti
+Nọc #|Stapel #
+Chưa có lá|No tin karta
+Điểm lẻ của bạn: #|Bo punto lòs: #
+Điểm lẻ của bạn:|Bo punto lòs:
+Lượt #/#|Turno #/#
+Bốc|Tuma karta
+Ăn|Tuma
+Đánh|Hunga
+Xếp bài|Ordená
+Ván mới|Ronda nobo
+Ván mới (#)|Ronda nobo (#)
+Nhất bàn nhận # chip|E ganadó ta haña # chip
+Lá đã ăn phải giữ lại trong phỏm|Un karta tumá mester keda den su kombinashon
+Đánh lá này sẽ phá phỏm có lá đã ăn|Esei lo kibra un kombinashon ku un karta tumá
+Bạn ù!|Bo a kombiná tur!
+Đèn xanh|Lampion blou
+Đèn tím|Lampion lila
+Quạt giấy|Wairu di papel
+Bánh đào|Bolo di perzik
+Trống hội|Tambú di fiesta
+Mèo tài lộc|Pushi di suerte
+Đầu lân|Kabes di leon
+Đèn thần|Lampi mágiko
+Lì xì|Envelòp di suerte
+Lì xì (ô bất kỳ)|Envelòp di suerte (unda ku ta)
+PHÚC|SUERTE
+THAY|JOKER
+MIỄN PHÍ|GRÁTIS
+Bưởi|Pomelo
+Đèn cá chép|Lampion karpa
+Đèn ông sao|Lampion strea
+Bánh trung thu|Bolo di luna
+Thỏ ngọc|Konènchi di jade
+Chú Cuội|Bieu di luna
+Chị Hằng|Dama di luna
+Mặt trăng|Luna
+Đủ # hình giống nhau là trúng|# símbolo meskos ta gana
+Chip nhận cho một dòng ở mức đặt #, với #|Chip pa un liña na apuesta #, ku #
+# hình liền nhau từ trái sang.|# siguí for di robes.
+Đèn thần thay mọi hình trừ Lì xì.|E lampi mágiko ta remplasá tur kos ménos e envelòp.
+Mỗi dòng trả một lần, lấy mức cao nhất; các dòng cộng dồn.|Kada liña ta paga un biaha, su mihó gananshi; liñanan ta suma.
+# lì xì trở lên được #|# òf mas envelòp ta duna #
+# lượt miễn phí, tiền thắng trong đó nhân #.|# bira grátis ku gananshi biaha #.
+Lượt miễn phí tự chạy, không cộng thêm lượt.|Bira grátis ta kana nan so i no por agregá mas.
+# dòng cố định, mức đặt chia đều cho # dòng:|# liña fiho, e apuesta partí igual riba # liña:
+# dòng|# liña
+Tổng trả về lý thuyết #%.|Retorno teorétiko #%.
+Tổng trả về lý thuyết khoảng #%.|Retorno teorétiko rònt di #%.
+Mỗi ô bốc ngẫu nhiên độc lập.|Kada vaki ta wòrdu lotá independientemente.
+Chip nhận ở mức đặt # khi có #-#|Chip na apuesta # pa #-#
+từ # hình giống nhau ở ô bất kỳ, chưa nhân hệ số.|# òf mas símbolo meskos unda ku ta, promé ku multiplikador.
+Hình trúng nổ tung, hình phía trên rơi xuống và hình mới lấp chỗ trống.|Símbolo ganador ta bòm, esnan ariba ta kai i nobonan ta yena e habrínan.
+Hệ số theo từng lần trúng liên tiếp: x#, x#, x#, x#, x#, sau đó giữ x#.|Multiplikador pa gananshi siguí: x#, x#, x#, x#, x#, despues ta keda x#.
+# cách|# manera
+Hệ số x#|Multiplikador x#
+Quân A gỗ|A di palu
+Quân K gỗ|K di palu
+Quân Q gỗ|Q di palu
+Ủng da|Bota di kueru
+Nồi đậu|Wea di bonchi
+Ngựa gỗ|Kabai di zoya
+Cảnh trưởng Gấu Mèo|Sheriff Mapache
+Huy hiệu x#|Plachi x#
+Tem thư|Karta ku stèmpel
+Tem thư (ô bất kỳ)|Karta ku stèmpel (unda ku ta)
+Đá quặng|Mineral
+Đèn dầu|Lampi di zeta
+Cuốc|Piki
+Xe goòng|Garoshi di mina
+Mũ đèn|Hèlm ku lus
+Chuột chũi|Mòl
+Cuốc bạc|Piki di plata
+Cục vàng|Pida oro
+Quạt lụa|Wairu di seda
+Đồng tiền cổ|Moneda bieu
+Hoa sen|Lotus
+Cá chép|Karpa
+Hổ đá|Tiger di piedra
+Phượng|Feniks
+Ngọc rồng|Pèrla di draak
+Ngọc rồng (ô bất kỳ)|Pèrla di draak (unda ku ta)
+Kẹo chanh|Mangel di lamunchi
+Kẹo nho|Mangel di druif
+Kẹo dâu|Mangel di ebridor
+Kẹo cam|Mangel di apelsina
+Kẹo dứa|Mangel di anasa
+Táo bọc đường|Apel ku karamel
+Tim thạch|Kurason di gelèi
+Kẹo sao|Mangel strea
+Thay hình, tính # ô|Joker, ta konta komo # vaki
+Phủ kín cột, thay hình|Ta yena su rol, joker
+Từ # cục|# pida òf mas
+Vào Giữ Vàng|Ta kuminsá Wanta e Oro
+Cộng vào hệ số|Ta agregá na multiplikador
+Chip nhận cho mỗi cách ở mức đặt #, với #|Chip pa kada manera na apuesta #, ku #
+# cột liền nhau từ trái sang.|# rol siguí for di robes.
+Hình giống nhau ở các cột liền nhau, hàng nào cũng được.|Pas símbolo riba rolnan pegá, riba kualke liña.
+Số cách bằng tích số ô khớp của từng cột.|E kantidat di manera ta e vakinan ku ta pas na kada rol multipliká.
+Huy hiệu thay mọi hình trừ Tem thư.|Plachinan ta remplasá tur kos ménos e karta.
+# tem trở lên được #|# òf mas karta ta duna #
+# ngọc trở lên được #|# òf mas pèrla ta duna #
+Cuốc bạc thay mọi hình trừ Cục vàng.|Piki di plata ta remplasá tur kos ménos e pida oro.
+Giữ Vàng|Wanta e Oro
+Giữ Vàng: cục vàng đứng yên, được # lượt.|Wanta e Oro: e pidanan ta keda i bo ta haña # turno.
+Mỗi ô trống ở mỗi lượt ra vàng với xác suất #%; có cục mới thì đếm lại # lượt.|Kada vaki bashí tin #% chèns di oro kada turno; un pida nobo ta pone e konteo bèk na # turno.
+Hết lượt thì cộng giá trị mọi cục.|Ora turnonan kaba, tur balor di pida oro ta wòrdu sumá.
+Mỗi cục mang #|Kada pida ta bal #
+# chip, số nhỏ ra nhiều hơn.|# chip; balor chikí ta mas komun.
+Đầy # ô: thưởng thêm # chip, khoảng # trong # ván.|Tur # vaki yen: # chip èkstra, rònt di # den # ronda.
+Đầy # ô|Tur # vaki yen
+Có # lượt, thêm cục mới thì đếm lại|# turno, i un pida nobo ta kuminsá konta di nobo
+# cục|# pida
+Rồng thay mọi hình trừ Ngọc rồng.|E draak ta remplasá tur kos ménos e pèrla.
+Ngọc được đếm trước khi rồng phủ cột.|Pèrlanan ta wòrdu kontá promé e draak tapa e rol.
+Có trúng thì tổng chip nhân với tổng các số trên Kẹo sao.|E gananshi ta wòrdu multipliká pa e suma di number riba e mangelnan strea.
+Không có sao thì nhân #.|Sin strea ta biaha #.
+Số trên sao: x# ra # phần, x# ra # phần, x# ra # phần, x# ra # phần.|Number di strea: x# tin # parti, x# tin # parti, x# tin # parti, x# tin # parti.
+# lượt miễn phí|# bira grátis
+Tiền thắng nhân #|Gananshi biaha #
+Miễn phí #/#|Grátis #/#
+Xong # lượt miễn phí|# bira grátis kla
+Tự quay #|Bira outomátiko #
+Thắng:|A gana:
+Bảng trả thưởng và luật|Pago i regla
+Chưa trúng.|No a gana.
+Nhận #.|A gana #.
+Đã chạy # lượt miễn phí x#|A hunga # bira grátis x#
+Tổng|Total
+Tổng #|Total #
+Mặt #|Kara #
+Đôi #|Par di #
+Bộ ba #|Trio #
+Bộ ba #:|Trio #:
+Bộ ba bất kỳ|Kualke trio
+Ba bất kỳ|Kualke trio
+Cặp #-#|Par #-#
+Cặp #-#:|Par #-#:
+tổng chẵn|total par
+tổng lẻ|total impar
+Chính|Prinsipal
+Ra bộ ba thì Tài, Xỉu, Chẵn, Lẻ đều thua.|Ku trio, Grandi, Chikí, Par i Impar ta pèrdè.
+Tổng ba viên đúng bằng số đã chọn, tính cả bộ ba.|E tres dobbelnan huntu ta duna bo number, trio inkluí.
+Một mặt|Un kara
+Mặt ra # viên x#, # viên x#, # viên x#.|Kara riba # dobbel x#, # dobbel x#, # dobbel x#.
+Cặp|Par
+Cả hai số cùng xuất hiện: x#.|Tur dos number ta sali: x#.
+Đôi, ba|Dòbel, trio
+Đôi: ít nhất hai viên.|Dòbel: por lo menos dos dobbel.
+Bộ ba: đủ ba viên.|Trio: tur tres dobbel.
+Chọn cửa, chạm để đặt chip|Skohe un vaki i primi pa apostá
+Tổng các ván gần đây|Total resien
+Số x là tổng chip nhận lại cho mỗi chip đặt ở cửa đó, đã gồm chip đặt.|E number x ta e chipnan bèk pa kada chip apostá einan, inkluso apuesta.
+Được đặt nhiều cửa cùng lúc.|Bo por apostá riba varios vaki mesora.
+Trúng #/# số|A rai #/# number
+Trúng #/# số.|A rai #/# number.
+Bóng đã ra|Bala sakí
+Đã chọn # số|# number skohí
+Chọn từ # đến # số|Skohe # te # number
+# số, trúng:|# number, korekto:
+Chưa chọn số|No a skohe number
+Bớt số lượng chọn nhanh|Ménos skoho lihé
+Chọn nhanh #|Skoho lihé #
+Thêm số lượng chọn nhanh|Mas skoho lihé
+Quay bóng|Saka bala
+Bỏ qua hoạt cảnh|Salta animashon
+Nặn bát|Hisa e komchi
+Kéo bát để mở|Lastra e komchi pa habri
+Các ván gần đây|Ronda resien
+Luật và bảng trả đầy đủ|Regla i tur pago
+Chọn # đến # số trong #.|Skohe # te # number for di #.
+Máy quay # bóng, không trùng nhau.|E mashin ta saka # bala diferente.
+Chip nhận lại bằng mức đặt nhân hệ số theo số trúng, đã gồm chip đặt.|Bo ta haña bo apuesta biaha e multiplikador pa bo pasnan, inkluso apuesta.
+Mức không ghi thì thua.|Kantidat di pas ku no ta riba lista ta pèrdè.
+Chọn #:|Skohe #:
+Chọn #|Skohe #
+trúng # x#|pega # x#
+Chỉ được chọn tối đa # số|Bo por skohe te # number
+Bóng đang quay...|Ta sakando bala...
+Đang trúng #|# korekto te awor
+Bảy Phong|Bay Phong
+Út Diễm|Ut Diem
+Năm Khôi|Nam Khoi
+Tứ quý heo|Kuater dos
+Tứ quý heo!|Kuater dos!
+Sáu đôi|Seis par
+Sáu đôi!|Seis par!
+CHẶT CHỒNG!|KÒRTA DÒBEL!
+CHẶT HEO!|DOS A WÒRDU KÒRTÁ!
+Bạn về nhất.|Bo a sali promé.
+Nhất!|Promé!
+Bỏ lượt|Pasa
+Đang nghĩ…|Ta pensa…
+Sắp hết!|Kasi kla!
+Các lá này không thành bộ|E kartanan aki no ta forma kombinashon
+Nước đầu phải có #♠|E promé hugada mester inkluí #♠
+Bạn giữ #♠, hãy đánh trước|Bo tin #♠, p'esei bo ta kuminsá
+Tới bạn chặn|Bo turno pa bati
+Bạn được đánh tự do|Hunga loke bo ke
+Vòng mới|Ronda di karta nobo
+Xếp số|Ordená pa balor
+Xếp bộ|Ordená pa kombinashon
+Gợi ý|Konseho
+Bốn nhà cùng góp #, về nhất nhận # chip.|Kuater hungadó ta pone # kada un; e promé ta haña # chip.
+Hũ #|Pòt #
+Bạn đã bỏ lượt|Bo a pasa
+# nhỏ nhất, # (heo) lớn nhất.|# ta mas abou, # mas haltu.
+Chất: ♠ < ♣ < ♦ < ♥.|Tipo: ♠ < ♣ < ♦ < ♥.
+Bộ: rác, đôi, ba, tứ quý, sảnh từ # lá, đôi thông từ # đôi.|Kombinashon: un karta, par, trio, kuater meskos, skalera di # òf mas, # òf mas par siguí.
+Sảnh và đôi thông không chứa #.|Skalera i par siguí no por tin #.
+Ván đầu ai giữ #♠ đi trước và phải đánh lá đó.|Den e promé ronda esun ku tin #♠ ta kuminsá i mester hung'é.
+Ván sau người về nhất đi trước.|Despues, e último ganadó ta kuminsá.
+Đã bỏ lượt thì chờ hết vòng.|Si bo pasa, warda e siguiente ronda di karta.
+# đôi thông chặt # heo.|# par siguí ta kòrta un #.
+Tứ quý chặt # heo hoặc đôi heo.|Kuater meskos ta kòrta un # òf un par di dos.
+# đôi thông chặt heo, đôi heo và tứ quý.|# par siguí ta kòrta un dos, un par di dos i kuater meskos.
+Bộ cùng loại lớn hơn chặt bộ nhỏ.|Un kombinashon mas haltu di mesun tipo ta bati esun mas abou.
+Tới trắng, thắng ngay: tứ quý heo, sảnh rồng # đến A, sáu đôi.|Victoria direkto: kuater dos, skalera di # te A, seis par.
+Mỗi nhà góp mức cược.|Tur hende ta pone apuesta.
+Về nhất nhận cả bốn phần, trừ #% phế (làm tròn xuống).|E promé ta tuma tur kuater parti menos #% komishon, rondá abou.
+Chỉ tính nhất, không phạt thối heo.|Promé lugá so ta konta; no tin but pa dos ku keda.
+Không chặn được, hãy bỏ lượt|Bo no por bati esaki, p'esei pasa
+Chặn được, nhưng nên giữ bài|Bo por bati esaki, pero mihó want'é
+Khác|Personal
+Tự đặt số chip|Suma di apuesta personal
+Số chip muốn đặt|Chip pa apostá
+Từ # đến #, đang có|Di # te #, bo tin
+Tất tay|Tur aden
+Đặt mức này|Usa e suma aki
+Nhập số nguyên từ # đến #|Pone un number kompleto di # te #
+Mỗi cửa đặt số nguyên từ # chip.|Kada vaki ta tuma un number kompleto di # chip òf mas.
+Các lá đã ra trong lượt|Karta mirá den e seri aki
+Cao hơn|Mas haltu
+Thấp hơn|Mas abou
+trúng #/# bậc|ta gana ku #/# balor
+✓ Đúng|✓ Korekto
+✕ Chưa đúng|✕ Robes
+Dừng, lấy|Stòp i tuma
+lấy|tuma
+# lì xì|Envelòp: #
+# dòng trúng|Liña ganador: #
+Xác suất|Chèns di pago
+Kết quả gần nhất của bạn|Bo resultadonan resien
+Đang trúng #/# số|#/# number korekto te awor
+Vườn Trái Ngọt|Kunuku di Fruta Dushi
+Mận đỏ|Kashupete di awa
+Chôm chôm|Rambutan
+Khế vàng|Karambola
+Măng cụt|Mangostan
+Thanh long|Fruta di draak
+Xoài chín|Manggo hechu
+Dưa hấu|Patia
+Ong vàng|Abeha di oro
+thay mọi trái|ta remplasá kualke fruta
+Hệ số theo lần nổ|Multiplikador pa eksploshon
+Đủ # trái trên một dây là nổ|# fruta riba un liña ta bòm
+Lần nổ #|Eksploshon #
+# dây|# liña
+Nổ # lần, nhận #.|# eksploshon, a risibí #.
+Chip nhận cho một dây ở mức đặt #, với # · # · # trái liền nhau, chưa nhân hệ số.|Chip pa liña na apuesta #, pa # · # · # fruta siguí, promé ku multiplikador.
+# dây cố định, tính từ cột ngoài cùng bên trái.|# liña fiho, kontá for di e kolom mas robes.
+Mỗi dây trả một lần, các dây cộng dồn.|Kada liña ta paga un biaha; liñanan ta suma.
+Ong vàng chỉ ra ở cột #, #, #.|E abeha di oro ta sali den kolom #, #, # so.
+Trái trúng nổ, trái phía trên rơi xuống và trái mới lấp chỗ trống.|Fruta ganador ta bòm, fruta ariba ta kai i fruta nobo ta yena e habrínan.
+Hết dây trúng thì xong ván.|E ronda ta kaba ora niun liña no gana.
+Hệ số theo từng lần nổ liên tiếp: x#, x#, x#, x#, x#, sau đó giữ x#.|Multiplikador pa kada eksploshon siguí: x#, x#, x#, x#, x#, despues ta keda x#.
+Chào @|Bon dia @
+Tới lượt @|Turno di @
+Yêu thích @|Favorito @
+Không chặn được @|Esaki no ta bati @
+Đánh @|Hunga @
+Bạn đánh @|Bo ta hunga @
+Bạn đánh @ và hạ bài|Bo ta hunga @ i baha
+@ đánh @|@ ta hunga @
+@ đánh @ và hạ bài|@ ta hunga @ i baha
+Bạn bỏ lượt|Bo ta pasa
+@ bỏ lượt|@ ta pasa
+Bạn bốc nọc|Bo ta tuma karta
+@ bốc nọc|@ ta tuma karta
+Bạn đang tính|Bo ta pensando
+@ đang tính|@ ta pensando
+Bạn về nhất|Bo ta sali promé
+@ về nhất|@ ta sali promé
+Bạn ù|Bo a kombiná tur
+@ ù|@ a kombiná tur
+Bạn đánh|Bo ta hunga
+@ đánh|@ ta hunga
+Bạn ăn @|Bo ta tuma @
+@ ăn @|@ ta tuma @
+đôi @|par di @
+ba con @|trio di @
+tứ quý @|kuater @
+sảnh @|skalera @
+đôi thông @|par siguí @
+# đôi thông|# par siguí
+vừa nổ hũ ở|a gana e jackpot na
+, nhận|, ganando
+NỔ HŨ|JACKPOT
+Quảng cáo|Propaganda
+chip|chip
+`);
