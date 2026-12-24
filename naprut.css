@@ -1,5 +1,4 @@
 /* Nap, rut gia lap, VIP, app ngan hang gia lap (chi DEV). Nap sau gioithieu.css, vanhanh.css */
-#bao:empty{display:none}
 .tab{display:flex;gap:6px;margin:14px 0;flex-wrap:wrap}.tab button{flex:1 1 auto}
 .tab button[aria-pressed=true]{background:#ffd23e;color:#2a0a4a;border-color:#fff3b0}
 .dong{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid #6d52b855}

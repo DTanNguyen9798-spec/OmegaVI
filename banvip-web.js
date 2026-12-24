@@ -35,7 +35,7 @@ function ve() {
     $('trang').innerHTML = `<div class="card" id="ban"><p><b id="pha"></b> <span id="gio" data-goc></span></p><div class="la"><div><span>Rồng</span><span id="laD"></span></div><div><span>Hổ</span><span id="laT"></span></div></div><div class="cau" id="cau" data-goc></div>
       <div class="ban3">${Object.entries(CUA).map(([k, t]) => `<button data-cua="${k}"><span>${t}</span><small data-goc></small></button>`).join('')}</div>
       <div class="hang">${[10, 100, 1000, 10000].map(n => `<button data-muc="${n}" data-goc>${fmt(n)}</button>`).join('')}<button id="xoa">Xóa cược</button></div>
-      <details><summary><span>Cam kết ván này</span>: <span id="ckNgan"></span></summary><p class="dong"><b id="ck" data-goc></b></p><p class="mo">Máy chủ đã khóa hạt của ván bằng mã này trước khi bạn đặt.</p><a href="toi">Xem biên lai</a></details></div>
+      <details><summary><span>Cam kết ván này</span>: <span id="ckNgan"></span></summary><p class="dong"><b id="ck" data-goc></b></p><p class="mo">Máy chủ đã khóa hạt của ván bằng mã này trước khi bạn đặt.</p><a href="toi" style="display:inline-flex;align-items:center;min-height:40px">Xem biên lai</a></details></div>
       <div class="card"><p><span>Chip ở bàn</span>: <b id="chip" data-goc></b></p><form id="nap" class="hang"><input name="so" type="number" min="10" step="1" required aria-label="Số chip mang vào bàn"><button>Mang chip vào</button><button type="button" id="ve">Mang hết về ví</button></form></div>`;
     document.querySelectorAll('[data-cua]').forEach(b => { b.onclick = () => dat(b.dataset.cua); });
     document.querySelectorAll('[data-muc]').forEach(b => { b.onclick = () => { muc = +b.dataset.muc; ve(); }; });

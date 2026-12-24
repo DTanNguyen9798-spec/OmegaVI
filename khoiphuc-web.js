@@ -19,8 +19,8 @@ async function toi() {
     <form class="card" id="cap"><p>${t.maLuc ? `Mã khôi phục cấp lúc ${gio(t.maLuc)}. Đổi mật khẩu thì mã hết hiệu lực, hãy cấp mã mới.` : 'Bạn chưa có mã khôi phục.'}</p><label>Gõ mật khẩu để cấp mã mới<input name="pass" type="password" required maxlength="128" autocomplete="current-password"></label><div class="hang"><button>Cấp mã mới</button></div></form>`;
   if ($('huy')) $('huy').onclick = async () => { try { await api('kp/huy', {}); bao('Đã hủy.'); toi(); } catch (e) { bao(e.message, true); } };
   $('cap').onsubmit = async e => {
-    e.preventDefault();
-    try { const r = await api('kp/cap', { uid: t.uid, pass: e.target.elements.pass.value }); await toi(); hienMa('Mã khôi phục', r.ma, 'Chỉ hiện một lần: hãy chép lại và cất nơi an toàn.'); } catch (x) { bao(x.message, true); }
+    e.preventDefault(); const b = e.target.querySelector('button'); b.disabled = true;
+    try { const r = await api('kp/cap', { uid: t.uid, pass: e.target.elements.pass.value }); await toi(); hienMa('Mã khôi phục', r.ma, 'Chỉ hiện một lần: hãy chép lại và cất nơi an toàn.'); } catch (x) { b.disabled = false; bao(x.message, true); }
   };
 }
 toi();

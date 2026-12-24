@@ -2,8 +2,8 @@
 let tab = 'nap', kieu = 'nganhang', D = null, cuoi = '', khoaRut = null;
 const TAB = [['nap', 'Nạp'], ['rut', 'Rút'], ['vip', 'Hạng VIP']];
 async function lam(fn, xong) {
-  document.querySelectorAll('#trang button').forEach(b => { b.disabled = true; });
-  try { const r = await fn(); await tai(true); bao(typeof xong === 'function' ? xong(r) : xong); } catch (e) { await tai(true); bao(e.message, true); }
+  const nut = document.querySelectorAll('#trang button'); nut.forEach(b => { b.disabled = true; });
+  try { const r = await fn(); await tai(true); bao(typeof xong === 'function' ? xong(r) : xong); } catch (e) { await tai(); nut.forEach(b => { b.disabled = false; }); bao(e.message, true); } // loi: chi thay so du va lich su, giu chu dang go
 }
 const chep = (ten, v) => `<div class="chep"><div><small>${ten}</small><b data-goc>${esc(v)}</b></div><button type="button" data-chep="${esc(v)}">Chép</button></div>`;
 const huy = v => v ? `<span class="huy" data-vip="${v.ma}">${esc(v.ten)}</span>` : '<span class="mo">Chưa có hạng</span>';
@@ -57,6 +57,6 @@ async function tai(het) {
     const cu = D; D = d; cuoi = s;
     // Tu cap nhat: chi thay so du va lich su, khong dung toi o dang go
     if (!het && cu?.tuoi && $('ds')) { $('dau').innerHTML = dauTrang(); $('ds').innerHTML = lichSu(); noiLichSu(); } else ve();
-  } catch (e) { if (het || e.status === 401) loiTrang(e); }
+  } catch (e) { if (het || e.status === 401) { cuoi = ''; loiTrang(e); } } // xoa cuoi de lan tu cap nhat sau ve lai trang
 }
 tai(true); setInterval(() => { if (!document.hidden && D) tai(); }, 3000);
