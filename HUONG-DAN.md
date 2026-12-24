@@ -74,6 +74,9 @@ Vào bàn là ngồi vào một ghế máy còn trống và xem được bài m�
 
 Bàn bị ép hiện chữ **BÀN ĐANG ÉP BÀI**. Để cả hai cửa sổ hiện trên màn hình: trò bài chạy ở cửa sổ sảnh. Chưa có Sâm Lốc.
 
+### Giới thiệu, hoa hồng và đầu tư mô phỏng (chỉ DEV, bằng chip)
+Chạy `node dev.js`. Thành viên: http://localhost:8130/gioithieu.html và http://localhost:8130/dautu.html. Quản trị (đăng nhập ở admin.html trước): **Giới thiệu** và **Đầu tư mô phỏng** ở thanh bên. Cách tính và mức đang đặt: `docs/gioi-thieu-da-cap.md`. Bản LIVE không có hai mục này.
+
 ## 7. Hình 3D
 Mỗi trò có một thư mục ở `assets/generated/<tên trò>/lop`. Mỗi tệp `.webp` là một lớp chuyển động. Cách dựng lại hình: xem `assets/generated/nguon/README.md`.
 
