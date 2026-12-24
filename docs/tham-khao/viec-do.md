@@ -87,6 +87,6 @@ Phạm vi: mọi số tiền là giả lập và ghi rõ như vậy trên màn h
 - Nhánh `claude/nap-rut-mo-phong` (5 commit, cuối `11379ab`), tách từ nhánh cloud ở `10824c8`. Đã push 24/12 (chủ dự án đồng ý), CHƯA gộp; thư mục trên máy `D:\Code\OMEGAVI-naprut`. `node --test` 625/625 trên Windows. Cách thử: `HUONG-DAN.md`, mục "Nạp, rút giả lập và VIP".
 - Kèm sửa ba tệp test hỏng trên Windows (`3e00ca1`): phongthu, tep-live, vi.test.js.
 - Tự chọn: nạp 10.000 chip/USD giả lập, rút 12.500; rút tối đa 500.000 chip/ngày; VIP 10/50/150/400 USD theo tổng nạp.
-- Chủ dự án chốt 24/12: chip quà VẪN được rút (giả lập, DEV), giữ nguyên mã. Còn chờ: hạng VIP có trừ phần đã rút không (đang không trừ).
+- Chủ dự án chốt 24/12: chip quà VẪN được rút (giả lập, DEV), giữ nguyên mã. Hạng VIP tính theo tổng nạp, KHÔNG trừ phần đã rút, giữ nguyên mã.
 - Điểm nhẹ còn lại: mất tệp khóa băm thì tên đã xóa hiện lại ở giao dịch chưa gán, nên sao lưu tệp khóa. Gõ tên có dấu mà không còn ai dùng thì chip vào người trùng tên không dấu.
 - Chưa bấm thử trên trình duyệt: nút gửi lệnh rút ở bản cuối (có hộp xác nhận), điện thoại thật.
