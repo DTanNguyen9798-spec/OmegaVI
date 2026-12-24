@@ -161,3 +161,9 @@ Không có đơn này.|No such order.
 Ví đã quá lớn.|Your wallet is too large.
 `;
 for (const l of VH_TU.trim().split('\n')) { const i = l.indexOf('|'); enMap.set(l.slice(0, i), l.slice(i + 1)); }
+// g/en.js da dich trang truoc khi co cac dong tren: quet lai chu co san (tieng Anh; ngon ngu khac quet sau khi nap xong tep)
+if (NGU === 'en') {
+  const d = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  while (d.nextNode()) { const n = d.currentNode, v = n.parentElement.closest('[data-goc], script, style') ? n.data : enDich(n.data); if (v !== n.data) n.data = v; }
+  window.enThieu = new Set();
+}
