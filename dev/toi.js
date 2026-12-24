@@ -25,7 +25,8 @@
       for (let k = 0; x === null; k++) x = T.chon(new Uint8Array(await crypto.subtle.sign('HMAC', khoa, ma(T.thu(v.hatKhach, i, k)))), n);
       if (x !== so) sai++;
     }
-    return { camKetKhop, sai };
+    const thieu = !!v.hatCuaBan && !v.hatKhach.split('.').includes(v.hatCuaBan); // Casino Live: hat cua minh phai nam trong hat cua ban
+    return { camKetKhop, sai, thieu };
   }
   // Bo bai xao (xi dach, Poker, Tien Len...) dung lai tu 51 so dau, cung cach voi may chu
   const CHAT = ['♠', '♣', '♦', '♥'], LA = v => ({ 11: 'J', 12: 'Q', 13: 'K', 14: 'A' })[v] ?? v;
@@ -36,15 +37,15 @@
     return d;
   }
 
-  const NHAN = { kiem_duoc: ['Đã mở hạt: kiểm được', 'ok'], ep: ['VÁN BỊ ÉP: kết quả do quản trị sắp, không phải ngẫu nhiên', 'ep'], dang_choi: ['Đang chơi: hạt chưa mở', 'mo'], khong_co: ['Ván cũ, không có cam kết', 'mo'] };
+  const NHAN = { kiem_duoc: ['Đã mở hạt: kiểm được', 'ok'], ep: ['VÁN BỊ ÉP: kết quả do quản trị sắp, không phải ngẫu nhiên', 'ep'], dang_choi: ['Đang chơi: hạt chưa mở', 'mo'], khong_co: ['Ván cũ, không có cam kết', 'mo'], hoan: ['Ván bị ngắt: đã hoàn chip, không rút kết quả', 'mo'] };
   const nhan = t => tao('div', ...NHAN[t]);
   async function chiTiet(van, o) {
     const b = await api('GET', 'bienlai/mot?van=' + encodeURIComponent(van)), c = b.congBang;
     o.textContent = '';
-    o.append(tao('div', `Mã ván: ${b.van}`, 'mo'), tao('div', `Đặt ${vi(b.dat)}, nhận ${vi(b.tra)}${b.hu ? ` (trong đó nổ hũ ${vi(b.hu)})` : ''}. Sổ cái: ${b.lai >= 0 ? '+' : ''}${vi(b.lai)}${b.soSau === null ? '' : `, số dư sau ${vi(b.soSau)}`}.`),
-      tao('div', b.khop ? 'Sổ cái khớp với ván.' : 'SỔ CÁI KHÔNG KHỚP VỚI VÁN.', b.khop ? 'ok' : 'ep'),
-      tao('pre', b.dong.map(d => `#${d.id}  ${gio(d.at)}  ${d.so >= 0 ? '+' : ''}${vi(d.so)}  ${d.lydo}  → ${vi(d.sau)}`).join('\n') || 'Không có dòng sổ: ván hoà vốn, số dư không đổi.'));
-    if (c.camKet) o.append(tao('pre', `Cam kết: ${c.camKet}\nHạt máy chủ: ${c.hat ?? '(chưa mở)'}\nHạt của bạn: ${c.hatKhach || '(không góp)'}\nBạn nhận cam kết trước khi đặt: ${c.thay ? 'có' : 'không'}`));
+    o.append(tao('div', `Mã ván: ${b.van}`, 'mo'), tao('div', `Đặt ${vi(b.dat)}, nhận ${vi(b.tra)}${b.hu ? ` (trong đó nổ hũ ${vi(b.hu)})` : ''}. ${b.live ? 'Lãi lỗ ở ví bàn Live' : 'Sổ cái'}: ${b.lai >= 0 ? '+' : ''}${vi(b.lai)}${b.soSau === null ? '' : `, số dư sau ${vi(b.soSau)}`}.`),
+      tao('div', b.live ? (b.khop ? 'Sổ bàn Live khớp với ván.' : 'SỔ BÀN LIVE KHÔNG KHỚP VỚI VÁN.') : b.khop ? 'Sổ cái khớp với ván.' : 'SỔ CÁI KHÔNG KHỚP VỚI VÁN.', b.khop ? 'ok' : 'ep'),
+      tao('pre', b.live ? 'Casino Live giữ chip ở ví bàn, không ghi từng ván vào sổ cái.' : b.dong.map(d => `#${d.id}  ${gio(d.at)}  ${d.so >= 0 ? '+' : ''}${vi(d.so)}  ${d.lydo}  → ${vi(d.sau)}`).join('\n') || 'Không có dòng sổ: ván hoà vốn, số dư không đổi.'));
+    if (c.camKet) o.append(tao('pre', `Cam kết: ${c.camKet}\nHạt máy chủ: ${c.hat ?? '(chưa mở)'}\n${b.live ? `Hạt của bạn: ${c.hatCuaBan || '(không góp)'}\nHạt của cả bàn: ${c.hatKhach ?? '(chưa mở)'}` : `Hạt của bạn: ${c.hatKhach || '(không góp)'}`}\nBạn nhận cam kết trước khi đặt: ${c.thay ? 'có' : 'không'}`));
     o.append(tao('pre', `Cược: ${b.buoc.map(x => JSON.stringify(x.cuoc)).join('\n      ')}\nKết quả: ${JSON.stringify(b.kq)}`));
     if (c.trangThai !== 'kiem_duoc') return;
     const nut = tao('button', 'Kiểm lại trên máy này'), ra = tao('div');
@@ -53,6 +54,7 @@
       ra.append(tao('div', r.camKetKhop ? 'Hạt đúng với cam kết.' : 'HẠT KHÔNG ĐÚNG VỚI CAM KẾT.', r.camKetKhop ? 'ok' : 'ep'),
         tao('div', r.sai ? `${r.sai} số KHÔNG khớp.` : `${c.rut.length} số ngẫu nhiên tính lại đều khớp${c.cat ? ' (mẻ dài: chỉ ghi phần đầu)' : ''}.`, r.sai ? 'ep' : 'ok'),
         tao('pre', 'Các số theo thứ tự rút (số trong khoảng 0 tới n−1):\n' + c.rut.map(([n, so]) => `${so}/${n}`).join('  ')));
+      if (c.hatCuaBan) ra.append(tao('div', r.thieu ? 'HẠT CỦA BẠN KHÔNG CÓ TRONG HẠT CỦA VÁN.' : 'Hạt của bạn có trong hạt của ván. Hạt của người khác bạn không kiểm được.', r.thieu ? 'ep' : 'ok'));
       const d = boBai(c.rut);
       if (d) ra.append(tao('pre', 'Bộ bài sau khi xáo (máy chủ chia từ bộ này):\n' + d.join(' ')));
     }).catch(loi);
@@ -64,7 +66,7 @@
     for (const v of ds) {
       const li = tao('li'), o = tao('div'), nut = tao('button', 'Xem biên lai');
       nut.onclick = () => chiTiet(v.van, o).catch(loi);
-      li.append(tao('div', `${v.tro} · ${gio(v.luc)} · đặt ${vi(v.dat)}${v.trangThai === 'dang_choi' ? '' : `, ${v.lai >= 0 ? 'lãi +' : 'lỗ '}${vi(v.lai)}`}`), nhan(v.trangThai), nut, o);
+      li.append(tao('div', `${v.live ? 'Casino Live · ' : ''}${v.tro} · ${gio(v.luc)} · đặt ${vi(v.dat)}${v.trangThai === 'dang_choi' ? '' : `, ${v.lai >= 0 ? 'lãi +' : 'lỗ '}${vi(v.lai)}`}`), nhan(v.trangThai), nut, o);
       $('ds').append(li);
       moc = v.luc;
     }
