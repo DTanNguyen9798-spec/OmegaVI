@@ -12,7 +12,7 @@ const VIEC = { credit: 'Cộng', burn: 'Trừ', set: 'Đặt đúng' };
 const bad = msg => { throw new Err(400, msg); };
 const vi = n => n.toLocaleString('vi-VN');
 
-const { taoChoi, hopLuat } = require('./choi.js'), { taoDangKy } = require('./dangky.js'), { taoBan } = require('./dev/ban-may-chu.js'), { taoMayCap } = require('./dev/maycap.js'), viMay = require('./vi.js'), { taoCongBang } = require('./dev/congbang.js'), { taoBienLai } = require('./dev/bienlai.js'), { taoGioiHan } = require('./dev/gioihan.js'), { taoCanSoi } = require('./dev/cansoi.js');
+const { taoChoi, hopLuat } = require('./choi.js'), { taoDangKy } = require('./dangky.js'), { taoBan } = require('./dev/ban-may-chu.js'), { taoMayCap } = require('./dev/maycap.js'), viMay = require('./vi.js'), { taoCongBang, taoCongBangLive } = require('./dev/congbang.js'), { taoBienLai } = require('./dev/bienlai.js'), { taoGioiHan } = require('./dev/gioihan.js'), { taoCanSoi } = require('./dev/cansoi.js');
 openDb.soCai = require('./socai.js').moSoCai; // so cai cho moi lan mo co so du lieu Dev, ke ca lenh go tay
 const KICHBAN = JSON.parse(vm.runInNewContext(fs.readFileSync(path.join(__dirname, 'dev/kichban.js'), 'utf8') + ';JSON.stringify(DEV_KICHBAN)')); // chi con ten va mo ta
 // Ham tao() cua kich ban, cho van do may chu rut: nap vao cung hop voi luat tro, vi co kich ban doc cua dang dat (bets) hay giay bai
@@ -160,9 +160,10 @@ const TEP = { '/dev': 'dev/index.html', '/dev/': 'dev/index.html', '/dev/dev.css
 // Phan chi co o DEV, moi tep co ham gan(). server.js chi biet dev.them, goi LIVE khong co tep nao trong so nay
 const THEM = ['./gioithieu.js', './dautu.js', './baocao-dev.js', './phat-dev.js', './khuyenmai.js', './vanhanh.js', './khoiphuc.js', './datk.js'];
 function gan(captcha, canSoi) { // canSoi: tu ngung nhan cuoc khi so chip lech
-  let dk, chanDat = () => {};
+  let dk, chanDat = () => {}, cbl;
   return {
     chan: (pid, them, van) => chanDat(pid, them, van), // Casino Live dung truoc khi routes() chay
+    cbLive: store => (cbl = taoCongBangLive({ store, Err })), // cam ket bam cua Casino Live, server.js goi luc tao ban
     them: THEM.map(m => require(m)),
     kiemDangKy: c => dk.kiem(c), maCaptcha: id => dk._ma(id),
     hosts: LOOP, khoaVi: { cai: viMay.CAI, ve: viMay.VE }, // sanh chi gui len cac muc nay
@@ -197,7 +198,7 @@ function gan(captcha, canSoi) { // canSoi: tu ngung nhan cuoc khi so chip lech
       });
       return {
         ...viMay.gan({ store, Err, player, admin, getPlayer, mine, putW, chot, ghiNghi, day, phat }).routes, 'POST /api/dev/nap': nap,
-        ...choi.routes, ...taoBienLai({ store, Err, player }).routes, ...gh.routes, ...cs?.routes, ...dk.routes, ...ban.routes, ...mayCap.routes,
+        ...choi.routes, ...taoBienLai({ store, Err, player, cbLive: cbl }).routes, ...gh.routes, ...cs?.routes, ...dk.routes, ...ban.routes, ...mayCap.routes,
         'GET /api/dev/trang': pub(0, c => ({ moiTruong: 'DEV', nghi: docNghi(store), gian: Object.fromEntries(require('./dev/angian.js').NHOM.slice(1).map(id => [id, tenTro(id)])), toi: playerOf(c)?.id ?? null, ds: cc.list(), cho: cc.cho(), so: cc.so(), kichban: KICHBAN, tro: Object.fromEntries(Object.keys(KICHBAN).map(id => [id, tenTro(id)])) })),
         'GET /api/dev/cho': pub(0, c => { const p = playerOf(c); return { cho: Object.fromEntries(cc.cho().map(x => [x.tro, x.kb])), ver: p ? `${p.id}:${p.ver}` : '' }; }),
         'POST /api/dev/seed': pub(1024, c => cc.seed(c.body.n)),

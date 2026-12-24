@@ -17,6 +17,18 @@
     }
     return datGoc(tro, cuoc, uid);
   };
+  // Casino Live (g/live.js dung chung voi LIVE nen khong sua o do): lenh dat kem cam ket cua van va hat cua may nay, moi van mot hat
+  const layGoc = window.fetch?.bind(window), live = {};
+  if (layGoc) window.fetch = async (url, o) => {
+    if (url !== '/api/live/dat') return layGoc(url, o);
+    try {
+      const b = JSON.parse(o.body);
+      if (live[b.ban]?.van !== b.van) live[b.ban] = { ...await (await layGoc(`/api/congbang/live?ban=${b.ban}`, { signal: o.signal })).json(), hat: Array.from(crypto.getRandomValues(new Uint8Array(16)), x => x.toString(16).padStart(2, '0')).join('') };
+      const k = live[b.ban];
+      if (k.van === b.van) o = { ...o, body: JSON.stringify({ ...b, camKet: k.camKet, hatKhach: k.hat }) };
+    } catch { } // mat mang: may chu van cam ket, chi la may nay khong gop hat
+    return layGoc(url, o);
+  };
   // Muc tra va muc hu man choi dang hien: may chu tu choi neu quan tri vua doi
   const hien = tro => ({ tile: TILE.nay[tro] ?? null, hu: TILE.hu[tro] ? { n: TILE.hu[tro].n, x: TILE.hu[tro].x } : null });
 
@@ -74,7 +86,7 @@
   });
   gan('duathu', ['dtGo'], () => {
     const cua = { ...dtBets };
-    return { cuoc: { cua }, tong: cong(cua), bao: loi => PLAY.duathu(loi), ghi: () => { dtBets = {}; }, dien: r => dtDien(r.kq.thu, cua, r.dat, r.tra), chan: () => dtBan };
+    return { cuoc: { cua }, tong: cong(cua), bao: loi => PLAY.duathu(loi), ghi: () => { dtBets = {}; }, dien: r => dtDien(r.kq.thu, cua, r.dat, r.tra, r.tra + (r.hu || 0)), chan: () => dtBan };
   });
   gan('sicbo', ['sbshake'], a => {
     const cua = { ...sbBets };

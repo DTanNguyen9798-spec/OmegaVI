@@ -35,4 +35,41 @@ function taoCongBang({ store: { db, q }, Err }) {
     mo: (pid, tro, st, ep) => ({ camKet: st.camKet, hat: st.hat, hatKhach: st.hatKhach, thay: st.thay, rut: st.rut, ...(st.i > st.rut.length && { cat: true }), ...(ep && { ep: true }), camKetSau: camKet(pid, tro) }),
   };
 }
-module.exports = { taoCongBang, bam, soThu };
+// Casino Live: mot van chung cho ca ban nen moi (van, ban) mot hat, cam ket luc mo van. Nguoi dat gop hat cua may minh;
+// hat khach cua van la cac hat do noi bang dau cham. Gioi han: nguoi choi chi kiem duoc hat CUA MINH co trong chuoi, khong kiem duoc
+// hat cua nguoi khac la that; may chu biet hat bi mat nen ve ly thuyet co the them hat de chon ket qua.
+function taoCongBangLive({ store: { db, q }, Err }) {
+  db.exec(`CREATE TABLE IF NOT EXISTS cb_live(van INTEGER NOT NULL, ban TEXT NOT NULL, hat TEXT NOT NULL, hatKhach TEXT, rut TEXT, PRIMARY KEY(van, ban)) WITHOUT ROWID;
+    CREATE TABLE IF NOT EXISTS cb_live_hat(van INTEGER NOT NULL, ban TEXT NOT NULL, pid INTEGER NOT NULL, hat TEXT NOT NULL, thay INTEGER NOT NULL, PRIMARY KEY(van, ban, pid)) WITHOUT ROWID`);
+  const dong = (van, ban) => q('SELECT * FROM cb_live WHERE van = ? AND ban = ?').get(van, ban);
+  const camKet = (van, ban) => { const d = dong(van, ban); return d && bam(d.hat); };
+  const bo = (van, ban, pid) => q('DELETE FROM cb_live_hat WHERE van = ? AND ban = ? AND pid = ?').run(van, ban, pid);
+  return {
+    camKet, bo,
+    mo(van, ban) { q('INSERT INTO cb_live(van, ban, hat) VALUES(?, ?, ?)').run(van, ban, crypto.randomBytes(32).toString('hex')); },
+    // Goi trong giao dich cua lenh dat
+    gop(van, ban, pid, cuoc) {
+      const ck = camKet(van, ban), k = cuoc.hatKhach;
+      if (cuoc.camKet !== undefined && cuoc.camKet !== ck) throw new Err(400, 'Cam kết vừa đổi. Đặt lại.');
+      q(`INSERT INTO cb_live_hat VALUES(?, ?, ?, ?, ?) ON CONFLICT DO UPDATE SET thay = MAX(thay, excluded.thay), hat = CASE WHEN excluded.hat = '' THEN hat ELSE excluded.hat END`)
+        .run(van, ban, pid, typeof k === 'string' && /^[\w-]{1,64}$/.test(k) ? k : '', cuoc.camKet === ck ? 1 : 0);
+    },
+    // Khoa cuoc xong: so cua van lay tu day. luu(n) chay trong giao dich chot van; van khong ai dat thi bo
+    lay(van, ban) {
+      const d = dong(van, ban); if (!d) return null;
+      const hatKhach = q("SELECT hat FROM cb_live_hat WHERE van = ? AND ban = ? AND hat <> '' ORDER BY pid").all(van, ban).map(x => x.hat).join('.'), rut = [];
+      return {
+        so: n => { const v = soThu(d.hat, hatKhach, rut.length, n); rut.push([n, v]); return v; },
+        luu: nguoi => nguoi ? q('UPDATE cb_live SET hatKhach = ?, rut = ? WHERE van = ? AND ban = ?').run(hatKhach, JSON.stringify(rut), van, ban) : q('DELETE FROM cb_live WHERE van = ? AND ban = ?').run(van, ban),
+      };
+    },
+    // Phan cong bang cua bien lai: chua rut (dang cho hay van bi ngat) thi khong lo hat
+    bienLai(van, ban, pid) {
+      const d = dong(van, ban), toi = q('SELECT hat, thay FROM cb_live_hat WHERE van = ? AND ban = ? AND pid = ?').get(van, ban, pid);
+      if (!d || !toi) return null;
+      return { camKet: bam(d.hat), hatCuaBan: toi.hat, thay: !!toi.thay, ...(d.rut && { hat: d.hat, hatKhach: d.hatKhach, rut: JSON.parse(d.rut) }) };
+    },
+    don(truoc) { q('DELETE FROM cb_live WHERE van < ?').run(truoc); q('DELETE FROM cb_live_hat WHERE van < ?').run(truoc); },
+  };
+}
+module.exports = { taoCongBang, taoCongBangLive, bam, soThu };
