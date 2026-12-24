@@ -44,11 +44,11 @@ Xong:
 
 Dở (dùng được nhưng chưa phải bản cuối):
 - H2: 23 lớp ô sảnh đã thay nhưng render nửa độ phân giải. Chỉnh bánh xe Vòng Quay nhạt, chữ "GIỮ" và "9" tối, lá J/K bị che, ong và chữ "OMEGA" nhỏ đã nằm trong `nguon/sauo.py`, chỉ cần render lại. Ô Cào Thẻ xem thử còn khó hiểu (lớp bạc), nên xem lại.
-- H4 macu, makhi, H5 ththuyen: bản nháp nửa cỡ.
+- H4 macu, makhi, H5 ththuyen: ĐÃ XONG đủ cỡ (24/12, chưa xem trong game).
 
 Chưa làm:
 - H1 còn 7 hình gốc: slca, slsao, slbanhtt, sltho, slcuoi, slhang, sltrang (trungthu đang lẫn cũ mới). Chữ "PHÚC" trên lì xì còn mờ.
-- H5 kbngoc (vẫn ảnh cũ; mã sửa vấu đã có trong script).
+- H5 kbngoc: ĐÃ XONG (24/12, chưa xem trong game).
 - Thêm sauo.py, slhinh.py, vatpham.py vào `nguon/README.md`.
 
 Cách dựng (cần bpy), chạy trong `assets/generated/nguon`, <tam> là thư mục ngoài repo:
@@ -72,3 +72,8 @@ Phạm vi: mọi số tiền là giả lập và ghi rõ như vậy trên màn h
 6. **VIP:** hạng theo tổng nạp giả lập, ngưỡng chỉnh được ở quản trị. Quyền lợi: huy hiệu, khung, bàn riêng, hỗ trợ ưu tiên, nhân viên phụ trách. Không đổi tỉ lệ trả theo hạng, không thưởng để gỡ thua. Mọi hạng đều tự đặt được giới hạn nạp và tạm nghỉ.
 7. **Rút giả lập:** người chơi chọn tài khoản nhận giả và số chip; chip bị giữ lại ngay khi gửi lệnh. Quản trị hoặc chăm sóc khách hàng duyệt hay từ chối kèm lý do; từ chối thì trả chip đúng một lần. Duyệt thì app ngân hàng giả lập hiện giao dịch đi. Có mức tối thiểu, tối đa mỗi ngày, người chơi hủy được khi chưa duyệt.
 8. **Test:** rút quá số dư, duyệt hai lần, hủy cùng lúc với duyệt, giao dịch trùng, hai yêu cầu cùng lúc, tên gần giống, cộng tay trùng cộng tự động, người không có quyền, tổng sổ khớp ví, gói LIVE không chứa mã này.
+
+## Nơi triển khai và nạp, rút (chủ dự án chốt 24/12/2026)
+- OmegaVI không triển khai ở Việt Nam. Chỉ ngôn ngữ là tiếng Việt; thị trường, người dùng, pháp lý đều tính theo Curaçao.
+- Mọi yêu cầu về nạp, rút làm ở bản DEV. Đưa lên LIVE thì chủ dự án và Claude cùng xem xét trước, không tự đưa lên.
+- Nạp, rút trên DEV là giả lập: không nối ngân hàng thật, không nhận thẻ cào thật (giới hạn do Claude nêu).

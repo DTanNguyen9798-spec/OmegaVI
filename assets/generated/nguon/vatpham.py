@@ -514,7 +514,16 @@ def ththuyen():
     def than(a, b):
         u = a * 2 - 1; au = np.abs(u); w = .62 * (1 - au ** 2.6) ** .7 + .02; h = .95 + .75 * au ** 2.6; q = b * math.pi
         return 2.15 * u * (1 + .1 * (h - .9)), w * np.cos(q), h - (h + .1) * np.abs(np.sin(q)) ** .8 * (1 - .25 * au ** 3)
-    truoc = [luoi_tham_so(than, 70, 36, go_)]
+    def van(u, v):  # van go: tam dam nhat xen ke, mach ghep den
+        t = v * 18; tam = np.floor(t); ke = np.clip((np.abs(t - np.round(t)) - .04) * 12, 0, 1)
+        d = .78 + .36 * ((tam * 7) % 5) / 4 + .14 * np.sin(u * 61 + tam * 5) * np.sin(u * 23 + v * 140)
+        noi = np.abs(((u * 7 + tam * .37) % 1) - .5) > .488  # cho noi tam
+        return np.array((.25, .068, .014)) * (d * (.18 + .82 * ke) * np.where(noi, .35, 1))[..., None]
+    luoi_tham_so(than, 281, 289, mau_dinh(mat('govan', (1, 1, 1), .15, .26, Coat_Weight=.8, nham=.45, scale=5)), van)
+    for b, t, m in ((.69, .034, g), (.56, .05, go2)):  # dai dong va song day noi tren man truoc
+        a = np.linspace(.04, .96, 90); ong(np.stack(than(a, np.full(90, b)), -1) - (0, .02, 0), [t * .5, t, t, t * .5], m)
+    for a in np.linspace(.14, .86, 9):  # dinh tan tren dai dong
+        cau(tuple(np.array(than(np.float64(a), np.float64(.69))) - (0, .06, 0)), .04, og, seg=12)
     def X(u): return 2.15 * u * (1 + .1 * (H0(u) - .9))
     U = np.linspace(-1, 1, 120)
     for s in (-1, 1): ong([(X(u), s * W_(u), H0(u) + .03) for u in U], .075, g)
@@ -565,8 +574,8 @@ def ththuyen():
 
 # ------------------------------------------------------------------ vien ngoc Kho Bau
 def kbngoc():
-    ng = mat('ngoc', (.02, .7, .62), 0, .0, Transmission_Weight=1, IOR=2.1, Emission_Color=(0, .5, .45, 1), Emission_Strength=.1)
-    lop = mat('lop', (.015, .5, .47), .85, .06)
+    ng = mat('ngoc', (.04, .85, .76), 0, .0, Transmission_Weight=1, IOR=2.1, Emission_Color=(0, .5, .45, 1), Emission_Strength=.22)
+    lop = mat('lop', (.03, .66, .62), .85, .06)
     def da(n, r, z, y, lech=0): return [(r * math.cos(TAU * (i + lech) / n + math.pi / 2), y, r * z * math.sin(TAU * (i + lech) / n + math.pi / 2)) for i in range(n)]
     # truc y: dung; mat ban o tren
     pts = da(8, .66, .72, .98) + da(8, 1.08, .72, .8, .5) + da(16, 1.34, .72, .46) + da(16, 1.34, .72, .34) + da(8, .8, .72, -.5, .5) + [(0, -1.22, 0)]
@@ -595,13 +604,16 @@ def kbngoc():
         if len(ns) == 2 and ns[0].angle(ns[1]) > .12: ong([M @ me.vertices[a].co, M @ me.vertices[b].co], .0085, canh_, N=6)
     # vau vang kep vao dung dinh vanh ngoc
     vanh = [M @ v.co for v in me.vertices if abs(v.co.y - .46) < .02]; tam = sum(vanh, Vector()) / len(vanh)
-    for q in (20, 160, 215, 325):
+    day_ = M @ Vector((0, -1.22, 0))
+    for q in (8, 172, 232, 308):  # chau: moi vau chay tu de len, om qua vanh ngoc
         a = math.radians(q); p = max(vanh, key=lambda v: (v.x - tam.x) * math.cos(a) + (v.y - tam.y) * math.sin(a) / .7)
         ra_ = Vector((p.x - tam.x, p.y - tam.y, 0)).normalized()
-        P = [p + ra_ * .02 - Vector((0, .2, .12)), p + ra_ * .1 + Vector((0, 0, .04)), p + Vector((0, 0, .13)), p - ra_ * .14 + Vector((0, 0, .1))]
-        ong(bezier(P, 24), [.06, .085, .055, .018], g)
-    day_ = M @ Vector((0, -1.22, 0))
-    ong([day_ + Vector((0, -.12, 0)), day_ + Vector((0, .16, .06))], [.11, .06], g); cau(tuple(day_ - Vector((0, .14, 0))), .1, g)
+        P = [day_ - Vector((0, .1, 0)), day_.lerp(p, .34) + ra_ * .09, day_.lerp(p, .7) + ra_ * .1, p + ra_ * .07, p + Vector((0, 0, .11)) - ra_ * .03]
+        ong(bezier(P, 40), [.06, .034, .032, .052, .016], g)
+        cau(tuple(p + ra_ * .09), .05, g, seg=14)
+    for k, r_, t in ((.1, .2, .045), (.3, .46, .026)):  # hai vong de
+        c = day_.lerp(tam, k); w = np.linspace(0, TAU, 80); ong(np.c_[c.x + r_ * np.cos(w), c.y + r_ * .35 * np.sin(w), c.z + r_ * .9 * np.sin(w)], t, g, kin=False)
+    cau(tuple(day_ - Vector((0, .16, 0))), .11, g)
 
 def loe_sang(im, diem):  # tia lap lanh 4 canh
     W = im.width; lop = Image.new('RGBA', im.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lop)
