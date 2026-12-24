@@ -1,6 +1,6 @@
 // Sao luu tu dong va canh bao ra ngoai. Chi dung thu muc tam va ham gui gia: khong gui gi ra mang
 const test = require('node:test'), assert = require('node:assert'), fs = require('node:fs'), os = require('node:os'), path = require('node:path');
-const { create, openDb } = require('../server.js'), { saoLuu, kiemBanSao, denHan, lenLich } = require('../saoluu.js'), { taoGui } = require('../canhbao.js'), { cauHinh } = require('../cauhinh.js');
+const { create, openDb } = require('../server.js'), { saoLuu, saoLuuPhu, kiemBanSao, denHan, lenLich } = require('../saoluu.js'), { taoGui } = require('../canhbao.js'), { cauHinh } = require('../cauhinh.js');
 const tam = t => { const d = fs.mkdtempSync(path.join(os.tmpdir(), 'sl-')); t.after(() => fs.rmSync(d, { recursive: true, force: true })); return d; };
 const mo = (t, dir) => { const s = openDb(dir); t.after(() => s.db.close()); return s; };
 const im = { log() {}, error() {} }, GIO = 36e5, T = Date.parse('2026-12-24T00:00:00Z');
@@ -65,8 +65,50 @@ test('cảnh báo ra ngoài: nối vào cảnh báo của máy chủ, mỗi lo�
   assert.equal(goi.length, 1);
 });
 
-test('cấu hình sao lưu: mặc định mỗi 24 giờ giữ 14 bản, số sai thì báo lỗi', () => {
-  const c = cauHinh({}, '/khong/co'); assert.deepEqual([c.saoLuuGio, c.saoLuuGiu], [24, 14]);
-  assert.equal(cauHinh({ SAO_LUU_GIO: '0' }, '/khong/co').saoLuuGio, 0);
+test('cấu hình sao lưu: tắt mặc định (chủ dự án chưa duyệt cho LIVE), giữ 14 bản, số sai thì báo lỗi', () => {
+  const c = cauHinh({}, '/khong/co'); assert.deepEqual([c.saoLuuGio, c.saoLuuGiu], [0, 14]);
+  assert.equal(cauHinh({ SAO_LUU_GIO: '0' }, '/khong/co').saoLuuGio, 0); assert.equal(cauHinh({ SAO_LUU_GIO: '24' }, '/khong/co').saoLuuGio, 24);
   for (const env of [{ SAO_LUU_GIU: '0' }, { SAO_LUU_GIO: 'x' }, { CANH_BAO_URL: 'abc' }]) assert.throws(() => cauHinh(env, '/khong/co'));
+});
+
+const nguoi = (s, ten) => s.q('INSERT INTO players(name, key, salt, hash, w, created, seen) VALUES(?, ?, ?, ?, ?, ?, ?)').run(ten, ten, Buffer.alloc(16), Buffer.alloc(32), '{}', T, T);
+
+test('sao lưu: dữ liệu đang chạy bị mất thì bản mới "lành" nhưng rỗng không đẩy bản tốt ra', t => {
+  const dir = tam(t), cu = openDb(dir); nguoi(cu, 'an'); const tot = path.basename(saoLuu({ store: cu, openDb, dir, giu: 1, now: T }).tep); cu.db.close();
+  for (const x of fs.readdirSync(dir).filter(x => x.startsWith('omegavi.db'))) fs.rmSync(path.join(dir, x));
+  const store = mo(t, dir); let r; for (let i = 1; i < 4; i++) r = saoLuu({ store, openDb, dir, giu: 1, now: T + i * GIO });
+  assert.equal(r.nk.hong, null); assert.equal(r.nguoi, 0); assert.deepEqual(r.giuLai, [tot]); assert.deepEqual(ds(dir), [tot, path.basename(r.tep)]);
+  const bao = []; lenLich({ store, openDb, dir, gio: 1, giu: 1, bao: (...a) => bao.push(a), log: im, lam: () => r })();
+  assert.match(bao[0]?.[2] ?? '', /Giữ lại 1 bản/);
+});
+
+test('sao lưu: đĩa sắp đầy thì không chép, không xóa bản cũ; báo lỗi cũng hỏng thì máy chủ không sập', t => {
+  const dir = tam(t), store = mo(t, dir); saoLuu({ store, openDb, dir, giu: 1, now: T }); const cu = ds(dir);
+  assert.throws(() => saoLuu({ store, openDb, dir, giu: 1, now: T + GIO, trong: () => 50 * 2 ** 20 }), /Ổ đĩa sắp đầy/); assert.deepEqual(ds(dir), cu);
+  const loi = []; let lan = 0;
+  assert.doesNotThrow(() => lenLich({ store, openDb, dir, gio: 1, giu: 1, bao: () => { throw new Error('database or disk is full'); }, log: { log() {}, error: e => loi.push(e.message) }, lam: () => { lan++; throw new Error('đầy'); } })());
+  assert.equal(lan, 1); assert.deepEqual(loi, ['đầy', 'database or disk is full']);
+});
+
+test('sao lưu: chỉ dọn đồ dở của chính nó đã quá một giờ, tệp lạ tên gần giống thì để yên', t => {
+  const dir = tam(t), store = mo(t, dir), ra = path.join(dir, 'sao-luu'), xua = new Date(Date.now() - 2 * GIO); fs.mkdirSync(ra);
+  const tep = (d, x, cu) => { const f = path.join(d, x); fs.writeFileSync(f, 'x'); if (cu) fs.utimesSync(f, xua, xua); return f; };
+  const bo = [tep(ra, 'tu-dong-2026-01-01T00-00-00-000Z.db.tam', true)], giuNguyen = [tep(ra, 'tu-dong-2026-01-02T00-00-00-000Z.db.tam', false), tep(ra, 'cua-toi.tam', true), tep(ra, 'tu-dong-2026-01-01.db', true), tep(ra, 'tu-dong-2026-01-01T00-00-00-000Z.db.zip', true)];
+  const d = path.join(dir, 'tam-tu-dong-abc123'); fs.mkdirSync(d); fs.utimesSync(d, xua, xua); bo.push(d);
+  saoLuu({ store, openDb, dir, giu: 1, now: T });
+  for (const f of bo) assert.equal(fs.existsSync(f), false, f); for (const f of giuNguyen) assert.equal(fs.existsSync(f), true, f);
+});
+
+test('sao lưu: chạy ở luồng phụ, vòng lặp máy chủ vẫn quay và vẫn ghi được; lỗi thì báo về', async t => {
+  const dir = tam(t), store = mo(t, dir); nguoi(store, 'an'); store.audit('sep', 'Thử', '');
+  let nhip = 0; const h = setInterval(() => { nhip++; store.q('UPDATE players SET ver = ver + 1').run(); }, 5); t.after(() => clearInterval(h));
+  const r = await saoLuuPhu({ dir, giu: 2 }); clearInterval(h);
+  assert.ok(nhip > 0); assert.deepEqual([r.ok, r.nguoi, r.nk.hong, r.nk.so], ['ok', 1, null, 1]); assert.deepEqual(ds(dir), [path.basename(r.tep)]);
+  await assert.rejects(saoLuuPhu({ dir: path.join(dir, 'khong-co'), giu: 2 }));
+});
+
+test('cảnh báo ra ngoài: tin thường dồn dập không chiếm hết chỗ của tin gấp', async () => {
+  const gui = taoGui('https://vi-du.invalid/x', { goi: async () => ({ ok: true }), toiDa: 4, gio: () => T }), kq = [];
+  for (const nang of [false, false, false, true, true, true]) kq.push(await gui('dang_ky:x', nang));
+  assert.deepEqual(kq, [true, true, false, true, true, false]);
 });

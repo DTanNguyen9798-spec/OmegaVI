@@ -1,7 +1,7 @@
 // May chu OmegaVI: trang tinh + API, chi dung thu vien co san cua Node.
 //   node server.js                    chay tai http://localhost:8123 (doi cong bang bien PORT)
 //   node server.js --tao-admin <ten>  tao hoac dat lai mat khau quan tri (hoi mat khau qua stdin)
-//   node server.js --sao-luu          chep co so du lieu vao data/sao-luu/ (khi chay may chu thi tu sao luu theo lich, xem saoluu.js)
+//   node server.js --sao-luu          chep co so du lieu vao data/sao-luu/ (tu chay theo lich khi dat SAO_LUU_GIO, xem saoluu.js)
 //   node server.js --thu-khoi-phuc <tep>, --kiem-nhat-ky, --vai-tro <ten> <vai>, --tat-2lop <ten>   xem docs/phong-thu.md
 // GIOI HAN: ket qua van choi tinh o trinh duyet, may chu chi luu lai. No kiem hinh dang du lieu, giu cho
 // hai thiet bi khong ghi de nhau va khong phat trung qua, nhung KHONG chung thuc duoc so chip: ai sua
@@ -666,8 +666,8 @@ async function main([cmd, ...args]) {
     if (!PT.tuMayNay(app.server.address().address) && !https) console.warn('CẢNH BÁO: máy chủ đang mở ra mạng mà không có HTTPS. Người cùng mạng đọc được mật khẩu. Xem docs/phong-thu.md, mục đưa lên mạng.');
     if (https && !hosts.length) console.warn('CẢNH BÁO: HTTPS=1 nhưng chưa khai TEN_MIEN, người vào bằng tên miền sẽ bị từ chối.');
     try { app.pt.quet(); } catch (e) { console.error(e); }
-    console.log(ch.saoLuuGio ? `Sao lưu tự động mỗi ${ch.saoLuuGio} giờ, giữ ${ch.saoLuuGiu} bản trong ${path.join(dir, 'sao-luu')}.` : 'Sao lưu tự động đang tắt (SAO_LUU_GIO=0).');
-    dungLich = SL.lenLich({ store: app, openDb, dir, gio: ch.saoLuuGio, giu: ch.saoLuuGiu, bao: app.pt.bao });
+    console.log(ch.saoLuuGio ? `Sao lưu tự động mỗi ${ch.saoLuuGio} giờ, giữ ${ch.saoLuuGiu} bản trong ${path.join(dir, 'sao-luu')}.` : 'Sao lưu tự động đang tắt. Bật: thêm SAO_LUU_GIO=24 vào may-chu.env. Chép tay: node server.js --sao-luu');
+    dungLich = SL.lenLich({ store: app, openDb, dir, gio: ch.saoLuuGio, giu: ch.saoLuuGiu, bao: app.pt.bao, lam: SL.saoLuuPhu });
     if (!app.q('SELECT 1 FROM admins').get()) console.log('Chưa có quản trị. Tạo bằng: node server.js --tao-admin <tên>');
   });
   for (const s of ['SIGINT', 'SIGTERM']) process.once(s, () => { dungLich(); app.close().then(() => process.exit(0)); });
