@@ -15,3 +15,5 @@
 | 24/12 | Khóa ví làm trước, không mở thêm tính năng mới cho tới khi xong | Đánh giá cho thấy tài khoản thường tự ghi được 9 tỷ chip trên máy chủ LIVE tạm | Được |
 | 24/12 | LIVE chỉ phục vụ tệp trong danh sách cho phép, có gói LIVE không chứa mã DEV | Bảo đảm công cụ gian lận không lọt sang LIVE | Không nên |
 | 24/12 | Đầu tư và hoa hồng tầng chưa đưa lên LIVE | Ba gói mặc định đều chắc chắn lời, chip lời do máy chủ tự sinh | Chủ dự án quyết lúc review |
+| 24/12 | Sau khi khóa ví, làm tiếp theo thứ tự: người chơi tự kiểm kết quả, biên lai từng ván, giới hạn và tự loại trừ, cầu dao tự ngừng nhận cược khi sổ lệch | `docs/thieu-gi-de-van-hanh.md`: đáng làm nhất, dùng được cả khi chip miễn phí | Được |
+| 24/12 | Chưa làm thanh toán thật, KYC, xin giấy phép | Cần luật sư trả lời trước: giấy phép Curaçao có thể không cho nhận người ở Curaçao | Chủ dự án quyết |
