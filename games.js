@@ -36,10 +36,21 @@ function hoiCuoc(dau, co, xong) {
 }
 const balance = (chip = w.chip) => `<p>Chip: <b>${fmt(chip)}</b></p>`;
 const need = 'Không đủ chip. <button class="go alt" data-open="shop">Đổi chip</button>';
-function pay(n) { if (!Number.isSafeInteger(stake) || stake <= 0 || !Number.isSafeInteger(n) || n <= 0 || w.chip < n) return false; w.chip -= n; save(); return true; }
+// Chong bam dup: vua dat hay vua chot mot van xong ma nguoi bam nut dat lan nua trong CHO_DUP ms thi khong tinh (Giam chuyen dong khong co hoat canh khoa nut).
+// Chi xet cu bam that vao cac nut dat duoi day; loat tu dong, tu quay goi thang ham nen khong bi cham. Chip, cua dat, nut Thu / Dung, ban ca khong nam trong danh sach.
+const CHO_DUP = 350, NUT_DAT = ['tai', 'xiu', 'shake', 'deal', 'start', 'sail', 'act', 'loDo', 'dtGo', 'vqQuay', 'pdChia', 'ltGo', 'ctMua', 'bnGo', 'sbshake', 'knspin', 'dvFly', 'kbGo', 'pm-deal', 'tl-deal'];
+let datLuc = -1e9;
+const vuaDat = () => { datLuc = performance.now(); };
+const nutDat = e => { const b = e.isTrusted && e.target?.closest?.('#body button'); return b && NUT_DAT.includes(b.id); };
+const chanBam = e => { e.preventDefault(); e.stopImmediatePropagation(); };
+document.addEventListener('devVan', vuaDat); // may chu vua nhan lenh (g/choi.js)
+document.addEventListener('click', e => { if (nutDat(e) && e.timeStamp - datLuc < CHO_DUP) chanBam(e); }, true); // timeStamp: luc ngon tay bam, khong phai luc ham duoc chay
+document.addEventListener('keydown', e => { if (e.repeat && e.key === 'Enter' && nutDat(e)) chanBam(e); }, true); // giu Enter chi tinh mot lan
+function pay(n) { if (!Number.isSafeInteger(stake) || stake <= 0 || !Number.isSafeInteger(n) || n <= 0 || w.chip < n) return false; w.chip -= n; vuaDat(); save(); return true; }
 // bet: tong da dat, back: tong tra lai
 const chime = win => win ? beep(520, 660, 880) : beep(300, 220);
 function settle(id, bet, back) {
+  vuaDat();
   w.chip += back; if (bet >= 10) w.played++;
   if (bet >= 10) skTien(w.prog, activePromos(), id);
   w.log = [[id, back - bet], ...w.log].slice(0, 20);
