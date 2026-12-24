@@ -95,3 +95,14 @@ test('mã quản trị đưa xuống đúng người thấy và đổi được;
   assert.equal((await a.post('admin/km/bo', { bo: BO })).status, 401);
   assert.equal((await q.post('admin/km/bo', { bo: { ...BO, id: bo, amount: 999999 } })).status, 400);
 });
+
+test('tự xóa tài khoản: nhật ký mã không còn giữ tên người đó', async t => {
+  const m = await mo(t), { a, con, q, bo } = await dung(m);
+  const [ma] = (await a.post('dl/tao', { bo, so: 1, luot: 1, nhan: 'con_a' })).j.ds;
+  assert.equal((await con.doi(ma)).status, 200);
+  const nk = async () => (await q.get('admin/km/nk')).j.list.filter(d => d.vai !== 'qt');
+  assert.ok((await nk()).some(d => d.ai === 'dai_ly' && d.nd.includes('cho con_a')), 'trước khi xóa vẫn thấy tên');
+  assert.equal((await con.post('xoataikhoan', { uid: con.id, pass: MK })).status, 200);
+  assert.doesNotMatch(JSON.stringify(m.app.q("SELECT ai, nd FROM km_nk WHERE vai <> 'qt'").all()), /con_a|dai_ly/, 'sổ chỉ giữ mã số');
+  assert.doesNotMatch(JSON.stringify(await nk()), /con_a/);
+});

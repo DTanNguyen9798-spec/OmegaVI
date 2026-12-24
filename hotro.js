@@ -58,6 +58,8 @@ function gan({ store, Err, player, pub, admin, lim, coSoThe }) {
     if (coSoThe(s)) loi(400, 'Đừng gửi số thẻ hay thông tin trả tiền. Hãy xóa dãy số đó rồi gửi lại.');
     return s;
   };
+  // Tin va nhat ky cua khach chi giu ma so (#id), ten tra luc doc: xoa tai khoan thi ten khong con sot trong so chi them
+  const hienTen = d => /^#\d+$/.test(d.ai) ? { ...d, ai: q('SELECT name FROM players WHERE id = ?').get(Number(d.ai.slice(1)))?.name ?? d.ai } : d;
   const phieu = id => (Number.isSafeInteger(id) && q('SELECT * FROM ht_phieu WHERE id = ?').get(id)) || loi(404, 'Không có yêu cầu này.');
   const tre = (p, nay = Date.now()) => p.tt !== 'dong' && ((p.tra1 ?? nay) > p.han1 || (p.xong ?? (p.tt === 'cho' ? 0 : nay)) > p.hanx);
   // Cho khach qua 7 ngay khong tra loi thi dong (ke hoach muc 5.2)
@@ -86,7 +88,7 @@ function gan({ store, Err, player, pub, admin, lim, coSoThe }) {
       // Gioi han luu trong co so du lieu nen khoi dong lai may chu khong xoa duoc
       if (q('SELECT COUNT(*) n FROM ht_phieu WHERE pid = ? AND luc > ?').get(pid, Date.now() - NGAY).n >= 5) loi(429, 'Bạn đã gửi 5 yêu cầu trong 24 giờ qua. Hãy trả lời thêm trong yêu cầu đã gửi.');
       if (q("SELECT COUNT(*) n FROM ht_phieu WHERE pid = ? AND tt NOT IN ('xong', 'dong')").get(pid).n >= 5) loi(429, 'Bạn đang có 5 yêu cầu chưa xong. Hãy trả lời thêm trong yêu cầu đã gửi.');
-      const p = taoPhieu(pid, loai, tieude, noidung, c.player.name);
+      const p = taoPhieu(pid, loai, tieude, noidung, `#${pid}`);
       return { id: p.id, han1: p.han1 };
     }),
     'POST /api/ht/them': player(8192, c => {
@@ -94,10 +96,10 @@ function gan({ store, Err, player, pub, admin, lim, coSoThe }) {
       if (!moLaiDuoc(p)) loi(400, 'Yêu cầu này đã đóng quá 30 ngày. Hãy gửi yêu cầu mới.');
       lim.take(`ht:${c.player.id}`, 10, GIO);
       if (q("SELECT COUNT(*) n FROM ht_tin WHERE phieu = ? AND vai = 'khach'").get(p.id).n >= 30) loi(429, 'Yêu cầu này đã quá dài. Hãy gửi yêu cầu mới.');
-      tin(p.id, 'khach', c.player.name, nd);
+      tin(p.id, 'khach', `#${c.player.id}`, nd);
       const xong = p.tt === 'xong' || p.tt === 'dong';
       q('UPDATE ht_phieu SET tt = ?, xong = NULL, cho_tu = NULL, capnhat = ?, molai = molai + ?, sao = NULL WHERE id = ?').run(p.tra1 ? 'dang' : 'moi', Date.now(), +xong, p.id);
-      log(p.id, c.player.name, xong ? 'Khách mở lại' : 'Khách trả lời');
+      log(p.id, `#${c.player.id}`, xong ? 'Khách mở lại' : 'Khách trả lời');
       return {};
     }),
     'POST /api/ht/danhgia': player(256, c => {
@@ -105,7 +107,7 @@ function gan({ store, Err, player, pub, admin, lim, coSoThe }) {
       if (p.tt !== 'xong' && p.tt !== 'dong') loi(400, 'Chỉ đánh giá yêu cầu đã giải quyết.');
       if (!Number.isInteger(sao) || sao < 1 || sao > 5) loi(400, 'Chọn từ 1 đến 5 sao.');
       if (p.sao) loi(400, 'Bạn đã đánh giá rồi.');
-      q('UPDATE ht_phieu SET sao = ? WHERE id = ?').run(sao, p.id); log(p.id, c.player.name, `Đánh giá ${sao} sao`);
+      q('UPDATE ht_phieu SET sao = ? WHERE id = ?').run(sao, p.id); log(p.id, `#${c.player.id}`, `Đánh giá ${sao} sao`);
       return {};
     }),
 
@@ -125,7 +127,7 @@ function gan({ store, Err, player, pub, admin, lim, coSoThe }) {
     }),
     'GET /api/admin/ht/phieu': admin(c => {
       const p = phieu(Number(c.query.get('id'))), khach = p.pid && q('SELECT id, name, locked, created FROM players WHERE id = ?').get(p.pid);
-      return { phieu: { ...p, tre: tre(p) }, khach: khach || null, tin: q('SELECT at, vai, ai, nd FROM ht_tin WHERE phieu = ? ORDER BY id').all(p.id), log: q('SELECT at, ai, viec FROM ht_log WHERE phieu = ? ORDER BY id').all(p.id) };
+      return { phieu: { ...p, tre: tre(p) }, khach: khach || null, tin: q('SELECT at, vai, ai, nd FROM ht_tin WHERE phieu = ? ORDER BY id').all(p.id).map(hienTen), log: q('SELECT at, ai, viec FROM ht_log WHERE phieu = ? ORDER BY id').all(p.id).map(hienTen) };
     }),
     'POST /api/admin/ht/traloi': admin(c => {
       const p = phieu(c.body.id), nd = chu(c.body.noidung, 2, 2000, 'Nội dung'), { noibo, tt } = c.body, nay = Date.now();
