@@ -73,7 +73,8 @@ PLAY.lieng = msg => {
     <p class="rule">Phải có ít nhất 2 lần mức mới chia bài, để còn theo được. Mức cao nhất ${LG_TRAN.toLocaleString('vi-VN')} chip.</p>
     <p class="rule">Người thắng nhận ${LG_HE[0] * 100 / LG_HE[1]}% cả gà, làm tròn xuống.</p>`;
   if (on) {
-    for (const [id, nuoc] of [['lgUp', 'up'], ['lgTheo', 'theo'], ['lgTo', 'to']]) $(id).onclick = () => {
+    for (const [id, nuoc] of [['lgUp', 'up'], ['lgTheo', 'theo'], ['lgTo', 'to']]) $(id).onclick = e => {
+      if (lgChamDoi(e) || vanHet('lieng', g)) return;
       const them = LG_THEM[nuoc] * g.muc;
       if (them && !pay(them)) return PLAY.lieng(need);
       settle('lieng', g.bet + them, lgDi(g, nuoc));
@@ -83,13 +84,18 @@ PLAY.lieng = msg => {
   }
   onStake(() => PLAY.lieng(msg));
   $('deal').onclick = () => {
+    if (vanDang('lieng')) return;
     const loi = w.chip >= stake || stake > LG_TRAN ? lgLoi(stake, w.chip) : ''; if (loi) return PLAY.lieng(loi);
     if (!pay(stake)) return PLAY.lieng(need);
     w.live.lieng = lgMoi(stake, deck()); save();
     lgChia();
   };
 };
+// Cham dup vao Chia bai: cu thu hai roi dung nut Theo ga vua hien ra, khong duoc tru them chip
+let lgLuc = -1e9;
+const lgChamDoi = e => !!(e?.isTrusted && performance.now() - lgLuc < 350);
 function lgChia() {
+  lgLuc = performance.now();
   PLAY.lieng();
   if (still()) return;
   trongBody('.hang.toi .la').forEach((e, i) => chiaBai(e, i * 260));

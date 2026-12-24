@@ -314,13 +314,15 @@ function pmDraw(fx, msg) {
 const pmTieng = fx => window.sfx?.(fx.type === 'out' ? fx.lay ? 'meld' : 'place' : fx.type, fx.p);
 function pmMo() {
   const g = w.live.phom;
+  if (g && !g.done) return; // con van do
   if (!pay(stake)) return void (document.querySelector('.g-phom .msg').innerHTML = need);
   pmSel = null;
   w.live.phom = pmDeal(stake, g ? g.winner : 0);
   pmAfter({ p: w.live.phom.turn, deal: true });
 }
 function pmOut() {
-  const g = w.live.phom, i = g.hands[0].findIndex(c => pmKey(c) === pmSel), c = g.hands[0][i];
+  const g = w.live.phom; if (!g) return;
+  const i = g.hands[0].findIndex(c => pmKey(c) === pmSel), c = g.hands[0][i];
   if (i >= 0 && pmDiscard(g, i)) { const fx = { p: 0, type: 'out', c, lay: g.turns[0] === 4 }; pmSel = null; pmTieng(fx); pmAfter(fx); }
 }
 // Nhan cac buoc may chu vua tinh roi dien tung buoc
@@ -333,7 +335,8 @@ function pmDuyet() {
   pmAfter(fx);
 }
 function pmMyTake(eat) {
-  const g = w.live.phom, c = eat ? g.last?.c : g.stock.at(-1);
+  const g = w.live.phom; if (!g) return;
+  const c = eat ? g.last?.c : g.stock.at(-1);
   if (g.turn !== 0 || !pmTake(g, eat)) return;
   window.sfx?.(eat ? 'eat' : 'draw');
   pmSel = null;

@@ -1,0 +1,148 @@
+// Goi lai ham chot, bam dup, bam ham cu cua van truoc, goi khi chua co van: vi chi doi dung mot lan moi van. Chay ma that cua moi tro trong hop cua maychoi.js.
+// Pham vi: chi bam nham va goi thang. Nguoi sua ma hay sua w trong trinh duyet thi khong chot nao o day ngan duoc.
+const test = require('node:test'), assert = require('node:assert'), { nap } = require('../maychoi.js');
+
+// So cai: cong moi lan pay va settle that. Moi nut: ghi lai ham da goi (GOI); DUP thi moi cu bam goi ham do hai lan lien
+const SO = `var SO, GOI = [], DUP = false, NUT = new Set();
+  { const p = pay, s = settle;
+    pay = n => { const ok = p(n); if (ok) { SO.dat += n; SO.nPay++; } return ok; };
+    settle = (id, bet, back) => { SO.bet += bet; SO.tra += back; SO.nChot++; return s(id, bet, back); }; }
+  var moiVi = () => { w = { chip: 1e9, live: {}, log: [], prog: {}, played: 0, calm: true }; stake = 100; SO = { dat: 0, bet: 0, tra: 0, nPay: 0, nChot: 0 }; GOI = []; DUP = false; };
+  var gan = id => { if (NUT.has(id)) return; NUT.add(id); let f; Object.defineProperty($(id), 'onclick', { configurable: true, get: () => f, set: g => { f = typeof g !== 'function' ? g : (...a) => { GOI.push(g); if (DUP) g(...a); return g(...a); }; } }); };
+  var xem = () => JSON.stringify([w.chip, SO.nPay, SO.nChot, w.played, w.log.length]);
+  var dong = () => { const f = onLeave; onLeave = null; f?.(); };
+  var dangDo = id => !!w.live[id] && !w.live[id].done;
+  var khop = () => ({ dat: SO.dat, bet: SO.bet, chip: w.chip, dung: 1e9 - SO.dat + SO.tra });`;
+const NUT = ['tai', 'xiu', 'shake', 'deal', 'hit', 'stand', 'start', 'hi', 'lo', 'take', 'open2', 'sail', 'next', 'act', 'loDo', 'dtGo', 'vqQuay', 'lgUp', 'lgTheo', 'lgTo', 'pdChia', 'pdDoi', 'pdLa0', 'pdLa1', 'pdLa2', 'pdLa3', 'pdLa4', 'ltGo', 'ltTake', 'ltO0', 'ltO1', 'ltO2', 'ltO3', 'ltO4', 'ctMua', 'ctMoHet', 'bnGo', 'sbshake', 'knspin'];
+const run = nap(); run(SO); run(`${JSON.stringify(NUT)}.forEach(gan)`);
+const J = c => JSON.parse(run(`JSON.stringify(${c})`));
+const TRO = J('GAMES.filter(g => g.ready).map(g => g.id)'), CA = J('Object.keys(LU_VUNG)');
+const soKhop = (id, luc) => { const k = J('khop()'); assert.equal(k.dat, k.bet, `${id}, ${luc}: tổng đặt phải bằng tổng đã chốt`); assert.equal(k.chip, k.dung, `${id}, ${luc}: chip lệch sổ`); };
+
+// Tro choi bang nut: BUOC co van do (w.live), MOT chot ngay trong mot lenh
+const BUOC = ['xidach', 'caothap', 'hainhip', 'thuyen', 'lieng', 'pokerdoi', 'leothap'];
+const MOT = ['taixiu', 'baucua', 'xocdia', 'poker', 'loto', 'duathu', 'thantai', 'khongoc', 'ruong', 'baicao', 'vongquay', 'thabi', 'caothe'];
+const NUT_QUAY = { denlong: 'slBusy', trungthu: 'slBusy', caoboi: 'qyBusy', movang: 'qyBusy', rongbien: 'qyBusy', xuongkeo: 'qyBusy', vuontrai: 'vtBusy' };
+const BAN = { roulette: "bnBets.roulette = { n5: 100 }", baccarat: 'bnBets.baccarat = { p: 100 }', longho: 'bnBets.longho = { d: 100 }', sicbo: 'sbBets = { [Object.keys(SB)[0]]: 100 }', keno: 'knPicks = [1, 2, 3]' };
+// Ham chot goi thang: choi toi het van bang CHOI, roi goi lai tung ham; g la van da xong
+const THANG = {
+  dieu: ['dvCash()', "dvEnd(g, { win: true, m: 500 })"],
+  khobau: ['kbCash()', 'kbEnd(g, 1e6)', 'for (let i = 0; i < 25; i++) kbOpen(i)'],
+  leothap: ['ltDung(g)', 'for (let i = 0; i < 5; i++) ltMo(g, i)'],
+  tienlen: ['tlSettle(g)', 'tlAct(0, null)', 'tlAct(g.turn, g.hands[g.turn].slice(0, 1))'],
+  demla: ['tlSettle(g)', 'tlAct(0, null)', 'tlAct(g.turn, g.hands[g.turn].slice(0, 1))'],
+  phom: ['pmAfter({ p: 0, type: "out" })', 'pmOut()', 'pmMyTake(false)', 'pmMyTake(true)'],
+};
+
+test('phủ đủ mọi trò đang mở', () => {
+  assert.deepEqual([...new Set([...BUOC, ...MOT, ...Object.keys(NUT_QUAY), ...Object.keys(BAN), ...Object.keys(THANG), ...CA])].sort(), [...TRO].sort());
+});
+
+for (const id of BUOC) test(`${id}: gọi lại nút kết thúc ván thì ví không đổi thêm`, () => {
+  let thang = 0, thua = 0;
+  for (let i = 0; i < 400 && (i < 40 || !thang || !thua); i++) {
+    run('moiVi()'); run(`MAY.CHOI.${id}()`);
+    assert.equal(run(`dangDo('${id}')`), false); soKhop(id, 'hết ván');
+    run('SO.tra') ? thang++ : thua++;
+    const truoc = run('xem()');
+    // ham cu cua moi nut da bam, tru nut mo van dau tien (goi lai la mo van moi that). Nua so van thi dong cua so truoc
+    if (i % 2) run('dong()');
+    run('{ const cu = GOI.slice(1); for (const f of cu) { f(); f(); } }');
+    assert.equal(run('xem()'), truoc, 'hàm cũ của ván đã xong vẫn đổi được ví');
+    // van moi dang do: ham cu cua van truoc khong duoc dong vao, nut mo cu khong duoc de len
+    run('var cu = GOI.slice(1), mo = GOI[0]; mo()');
+    if (!run(`dangDo('${id}')`)) continue; // chia xong la het van (xi dach)
+    const g = run(`JSON.stringify(w.live.${id})`), v = run('xem()');
+    run('for (const f of cu) f(); mo()');
+    assert.equal(run('xem()'), v, 'hàm của ván trước đổi được ví khi ván mới đang dở'); assert.equal(run(`JSON.stringify(w.live.${id})`), g, 'ván dở bị đổi');
+    run(`MAY.CHOI.${id}()`); soKhop(id, 'ván thứ hai');
+  }
+  assert.ok(thang && thua, `cần gặp cả ván có trả lẫn ván mất trắng: ${thang}/${thua}`);
+});
+
+test('bấm đúp nhanh: mỗi cú bấm gọi hàm hai lần, mỗi lần trừ chip ứng đúng một lần chốt', () => {
+  for (const id of [...BUOC, ...MOT]) {
+    run('moiVi(); DUP = true');
+    for (let i = 0; i < 40; i++) run(`MAY.CHOI.${id}()`);
+    run('DUP = false'); run(`if (dangDo('${id}')) MAY.CHOI.${id}()`);
+    soKhop(id, 'bấm đúp');
+    if (MOT.includes(id)) { const [, p, c] = J('JSON.parse(xem())'); assert.equal(p, c, id); }
+  }
+});
+
+test('Bầu Cua, Xóc Đĩa: hàm cũ của nút Lắc không trừ theo số cũ, cũng không lắc khi chưa đặt', () => {
+  for (const [id, b, k] of [['baucua', 'bets', 'bau'], ['xocdia', 'xdBets', 'chan']]) {
+    run(`moiVi(); ${b} = { ${k}: 10 }; PLAY.${id}(); var cu = $('shake').onclick; ${b} = { ${k}: 5000 }; cu()`);
+    assert.equal(run('SO.dat'), 5000, `${id}: đặt 5.000 thì phải trừ 5.000`); soKhop(id, 'đặt thêm');
+    const v = run('xem()'); run('cu(); cu()'); assert.equal(run('xem()'), v, `${id}: đã hết cửa đặt`);
+  }
+});
+
+test('Cao Thấp: hàm cũ của nút đoán tính hệ số theo lá đang nằm, chưa đoán thì không lấy lại chip', () => {
+  run("moiVi(); w.live.caothap = { bet: 100, pot: 100, n: 0, c: [13, 0] }; PLAY.caothap(); var cu = $('hi').onclick, lay = $('take').onclick; w.live.caothap.c = [2, 0]");
+  let v = run('xem()'); run('lay()'); assert.equal(run('xem()'), v); assert.equal(run("dangDo('caothap')"), true);
+  run('cu()'); assert.ok(run('w.live.caothap.pot') < 110, 'không được nhân hệ số của lá cũ');
+  run("moiVi(); w.live.thuyen = { bet: 100, lv: 'vua', n: 0 }; PLAY.thuyen(); $('take').onclick()");
+  assert.equal(run("dangDo('thuyen')"), true, 'thuyền chưa qua sóng nào thì chưa cập bến được');
+});
+
+test('Liêng: chạm đúp Chia bài thì cú thứ hai không thành Theo gà', () => {
+  run("moiVi(); PLAY.lieng(); $('deal').onclick(); var v0 = xem(); $('lgTheo').onclick({ isTrusted: true })");
+  assert.equal(run('xem()'), run('v0')); assert.equal(run("dangDo('lieng')"), true);
+  run("lgLuc -= 400; $('lgTheo').onclick({ isTrusted: true })"); assert.equal(run("dangDo('lieng')"), false); soKhop('lieng', 'theo');
+});
+
+for (const [id, ham] of Object.entries(THANG)) test(`${id}: gọi thẳng hàm chốt lần nữa thì ví không đổi thêm`, () => {
+  let thang = 0;
+  for (let i = 0; i < 300 && (i < 12 || !thang); i++) {
+    // Phom: het van qua dung pmAfter nhu khi choi that
+    run('moiVi()'); run(id === 'phom' ? "PLAY.phom(); pay(stake); w.live.phom = pmDeal(stake); { const g = w.live.phom; for (let i = 0; !g.done && i < 1000; i++) pmBotStep(g); } pmAfter({ p: 0, type: 'out', c: [3, 0] })" : `MAY.CHOI.${id}()`);
+    assert.equal(run(`w.live.${id}.done`), true); assert.equal(run('SO.nChot'), 1); soKhop(id, 'hết ván');
+    if (run('SO.tra')) thang++;
+    const v = run('xem()'); if (i % 2) run('dong()');
+    for (const h of ham) { run(`{ const g = w.live.${id}; ${h}; ${h}; }`); assert.equal(run('xem()'), v, h); }
+  }
+  assert.ok(thang, 'cần ít nhất một ván có trả');
+});
+
+test('mở ván mới khi ván cũ còn dở: không trừ chip, không đè ván', () => {
+  for (const [id, mo] of [['phom', 'pmMo()'], ['tienlen', 'tlKieu = TL_THUONG; tlDeal()'], ['demla', 'tlKieu = TL_DEMLA; tlDeal()'], ['dieu', 'dvStart(100, 0)'], ['khobau', 'kbStart(100, 3)']]) {
+    let g; for (let i = 0; i < 20 && !g; i++) { run(`moiVi(); ${mo}`); if (run(`dangDo('${id}')`)) g = run(`JSON.stringify(w.live.${id})`); } // Dem La co the toi trang ngay luc chia
+    assert.ok(g, id); const v = run('xem()'); run(`${mo}; ${mo}`);
+    assert.equal(run('xem()'), v, id); assert.equal(run(`JSON.stringify(w.live.${id})`), g, id);
+  }
+});
+
+test('gọi khi chưa có ván: ví không đổi', () => {
+  run('moiVi()'); const v = run('xem()');
+  for (const h of ['dvCash()', 'kbCash()', 'kbOpen(0)', 'ltDung(w.live.leothap)', 'ltMo(w.live.leothap, 0)', 'tlKieu = TL_THUONG; tlAct(0, null)', 'pmOut()', 'pmMyTake(false)', 'pmMyTake(true)', 'luHaul()', 'luHit(100, LU_FISH[0], () => 0)', 'luRefund(100)', 'bnBets.roulette = {}; bnRound("roulette")', 'sbBets = {}; sbPlay()', 'knPicks = []; knPlay()']) { run(h); assert.equal(run('xem()'), v, h); }
+});
+
+test('slot và nút quay: đang diễn mà bấm nữa thì không trừ chip, mỗi lần trừ đúng một lần chốt', () => {
+  for (const [id, ban] of Object.entries(NUT_QUAY)) {
+    run(`moiVi(); ${ban} = false; PLAY.${id}()`); run("$('act').onclick()");
+    assert.deepEqual(J('[SO.nPay, SO.nChot]'), [1, 1], id); soKhop(id, 'quay');
+    const v = run('xem()'); run(`${ban} = true; $('act').onclick(); $('act').onclick()`); assert.equal(run('xem()'), v, id);
+    run(`${ban} = false; dong()`);
+  }
+});
+
+test('bàn đặt cửa và Keno: chốt xong thì cửa đã xóa, gọi lại không chốt thêm', () => {
+  for (const [id, dat] of Object.entries(BAN)) for (let i = 0; i < 30; i++) {
+    const ham = id === 'sicbo' ? 'sbPlay()' : id === 'keno' ? 'knPlay()' : `bnRound('${id}')`;
+    run(`moiVi(); ${dat}; ${ham}`); assert.equal(run('SO.nChot'), 1, id); soKhop(id, 'chốt');
+    const v = run('xem()'); run(ham);
+    if (id === 'keno') { assert.deepEqual(J('[SO.nPay, SO.nChot]'), [2, 2]); soKhop(id, 'ván mới'); } // Keno giu so da chon: goi lai la van moi, tru chip that
+    else assert.equal(run('xem()'), v, id);
+  }
+});
+
+for (const id of CA) test(`${id}: kéo lưới hai lần, viên đã xong không tính lần nữa`, () => {
+  run(`moiVi(); luVg = '${id}'; var ca = luLoai()[0]; luShoot(100); luHit(100, ca, () => 0)`);
+  const v = run('w.chip'); assert.equal(v, 1e9 - 100 + run('100 * ca.m'));
+  run('luHit(100, ca, () => 0); luRefund(100)'); assert.equal(run('w.chip'), v, 'không còn viên nào đang bay');
+  run('luShoot(100); luHit(5000, ca, () => 0)'); assert.equal(run('w.chip'), v - 100, 'viên 100 không tính thành viên 5.000');
+  run('luHaul()'); const x = run('xem()'); assert.equal(run('w.chip'), v, 'viên đang bay được hoàn');
+  run('luHaul(); luRefund(100); luHit(100, ca, () => 0); dong()'); assert.equal(run('xem()'), x); assert.equal(run('w.log.length'), 1);
+  run("luVg = 'luoi'");
+});

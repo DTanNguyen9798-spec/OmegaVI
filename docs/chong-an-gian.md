@@ -54,7 +54,7 @@ Riêng các trò nhiều bước:
 | Mở ván, thua thì tải lại đi lại | Mọi trò nhiều bước, trừ Diều | Diều |
 | Đổi mức đặt sau khi mở | Mọi trò nhiều bước, trừ Cao Thấp | Cao Thấp và các trò một bước |
 | Sửa dữ liệu ván (`w.live`) | Mọi trò nhiều bước, và nút Đặt lại của Bánh Xe, Baccarat, Rồng Hổ | |
-| Chốt một ván hai lần (chỉ làm được bằng bảng điều khiển) | Xì Dách, Cao Thấp, Tài Xỉu Hai Nhịp, Thuyền | Các trò còn lại |
+| Chốt một ván hai lần bằng cách gọi lại hàm của nút (chỉ làm được bằng bảng điều khiển) | Không trò nào, từ 24/12 (trước đó: Xì Dách, Cao Thấp, Tài Xỉu Hai Nhịp, Thuyền, Liêng, hàm chốt của Kho Báu) | Mọi trò |
 | Chỉnh đồng hồ máy | Diều (chỉ bớt chờ; có lợi khi đã đọc trước điểm đứt) | |
 
 Máy chủ:
@@ -197,7 +197,13 @@ Chỉ tới bước 7 mới thật sự hết sửa chip. Làm xong bước 1 đ
 ## Sửa nhỏ nên làm ở mã trò
 
 - **Đã sửa.** `games.js`, hàm `pay(n)`: từ chối `n` không phải số nguyên dương. Hết đặt số âm và số lẻ qua giao diện; ở LIVE, người sửa thẳng `w.chip` thì vẫn lọt.
-- **Chưa sửa.** Xì Dách, Cao Thấp, Tài Xỉu Hai Nhịp, Thuyền: hàm kết thúc ván nên thoát ngay nếu ván đã `done`.
+- **Đã sửa (24/12/2026).** Gọi lại hàm chốt ván, bấm nút của ván cũ, mở ván mới khi ván trước còn dở: ví chỉ đổi một lần mỗi ván. `test/goilai.test.js` chạy cả 42 trò.
+  - Xì Dách, Cao Thấp, Tài Xỉu Hai Nhịp, Thuyền, Liêng, Đảo Kho Báu: hàm chốt thoát ngay nếu ván đã `done` hoặc nút thuộc ván khác. Phỏm và năm trò trên (trừ Kho Báu, đã có sẵn) không chia ván mới đè lên ván dở.
+  - Cao Thấp: hệ số tính theo lá đang nằm lúc bấm. Cao Thấp và Thuyền: chưa qua bước nào thì gọi thẳng nút lấy chip cũng không được.
+  - Bầu Cua, Xóc Đĩa: trừ đúng số chip đang đặt lúc bấm, không theo số lúc vẽ nút.
+  - Năm trò bắn cá: chỉ tính trúng hoặc hoàn chip khi còn viên đang bay với đủ giá đó.
+  - Liêng: chạm đúp Chia bài thì cú thứ hai không thành Theo gà.
+- **Các chốt này chỉ ngăn bấm nhầm và gọi thẳng hàm của trò. Chúng không ngăn người sửa mã trong trình duyệt.** Ở bản trình duyệt giữ chip, người đó vẫn xóa được `done`, tự gọi `settle` hoặc gõ thẳng `w.chip`. Chỉ máy chủ giữ chip mới chặn được.
 
 ## Thông báo nổ hũ
 

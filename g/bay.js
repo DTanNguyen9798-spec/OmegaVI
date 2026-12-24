@@ -377,6 +377,7 @@ function kbStart(bet, n) {
   return true;
 }
 function kbEnd(g, back) {
+  if (g.done) return;
   g.done = true; g.back = back; settle('khobau', g.bet, back);
 }
 function kbCash() {

@@ -257,12 +257,14 @@ PLAY.hainhip = (msg = '') => {
     <p class="rule">Tổng 11-18 là Tài, 3-10 là Xỉu, tính cả bộ ba. Mở viên đầu xong hệ số đổi theo, bạn được đặt thêm một lần ở cửa bất kỳ.</p>`;
   onStake(() => PLAY.hainhip(msg));
   const finish = () => {
+    if (vanHet('hainhip', g)) return;
     g.d.push(rnd(6) + 1, rnd(6) + 1);
     const sum = g.d[0] + g.d[1] + g.d[2], tai = sum >= 11;
     const bet = g.bets.reduce((s, b) => s + b.n, 0), back = g.bets.reduce((s, b) => s + (b.tai === tai ? Math.floor(b.n * b.m + 1e-6) : 0), 0);
     g.done = true; settle('hainhip', bet, back); hnMoBai(back, bet);
   };
   const pick = tai => {
+    if (on ? vanHet('hainhip', g) : vanDang('hainhip')) return;
     const tu = hdO(hdChon());
     const mul = on ? hnMul(g.d[0], tai) : hnDau();
     if (!pay(stake)) return PLAY.hainhip(need);
@@ -316,6 +318,8 @@ PLAY.xocdia = (res = [1, 0, 1, 0], msg = 'Chạm vào cửa để đặt', xong 
   });
   $('clear').onclick = () => { xdBets = {}; PLAY.xocdia(res); };
   $('shake').onclick = () => {
+    const total = Object.values(xdBets).reduce((a, b) => a + b, 0); // cong lai luc bam: ham cu khong duoc tru theo so cu
+    if (!total) return;
     if (!pay(total)) return PLAY.xocdia(res, need);
     const r = [1, 2, 3, 4].map(() => rnd(2)), n = r.reduce((a, b) => a + b, 0);
     const back = Object.entries(xdBets).reduce((s, [k, v]) => s + (XD[k][2](n) ? tron(v * XD[k][1]) : 0), 0);
@@ -628,16 +632,19 @@ PLAY.thuyen = (msg = '', dien = '') => {
   onStake(() => PLAY.thuyen(msg));
   document.querySelectorAll('[data-lv]').forEach(b => b.onclick = () => { tvLv = b.dataset.lv; PLAY.thuyen(); });
   const take = () => {
+    if (vanHet('thuyen', g) || !g.n) return;
     const back = Math.floor(g.bet * tvMul(g.lv, g.n) + 1e-6);
     g.done = true; settle('thuyen', g.bet, back); tvDien('ben', back);
   };
   if (on) {
     $('next').onclick = () => {
+      if (vanHet('thuyen', g)) return;
       if (rnd(100) < Math.round(TV[g.lv][1] * 100)) { g.n++; save(); if (g.n === TV_MAX) return take(); return tvDien('qua'); }
       g.done = g.sunk = true; settle('thuyen', g.bet, 0); tvDien('lat');
     };
     $('take').onclick = take;
   } else $('sail').onclick = () => {
+    if (vanDang('thuyen')) return;
     if (!pay(stake)) return PLAY.thuyen(need);
     const tu = hdO(hdChon());
     w.live.thuyen = { bet: stake, lv: tvLv, n: 0, ...window.tileMoi?.('thuyen') }; save(); tvDien('mo', 0, tu);

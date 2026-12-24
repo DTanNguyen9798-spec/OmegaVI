@@ -203,7 +203,7 @@
     ['#kbTake', () => buoc('khobau', 'lay', {}, 0, () => kbLay())],
   ]);
 
-  const lg = nuoc => () => { const g = w.live.lieng, them = { up: 0, theo: 1, to: 3 }[nuoc] * g.muc; return buoc('lieng', nuoc, nuoc === 'up' ? {} : { muc: g.muc }, them, g2 => lgDien(g2)); };
+  const lg = nuoc => (b, _, e) => { if (lgChamDoi(e)) return; const g = w.live.lieng, them = { up: 0, theo: 1, to: 3 }[nuoc] * g.muc; return buoc('lieng', nuoc, nuoc === 'up' ? {} : { muc: g.muc }, them, g2 => lgDien(g2)); };
   ganNhieu('lieng', [['#deal', () => buoc('lieng', 'mo', { muc: stake }, muc(), () => lgChia())], ['#lgUp', lg('up')], ['#lgTheo', lg('theo')], ['#lgTo', lg('to')]]);
   const pdMoi = (b, g, e) => (g && !g.done) || pdChamDoi(e) ? undefined : buoc('pokerdoi', 'mo', { muc: stake }, muc(), () => { pdLuc = performance.now(); pdDienChia(); }); // may chu tra loi cham: cu bam thu hai tinh tu luc bai hien ra
   ganNhieu('pokerdoi', [

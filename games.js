@@ -47,6 +47,10 @@ function settle(id, bet, back) {
 }
 // Chip le chi co khi quan tri doi ti le (g/tile.js): lam tron len voi co hoi dung bang phan le, nen ti le tra khong lech
 const tron = x => { const n = Math.round(x); return Math.abs(x - n) < 1e-6 ? n : Math.floor(x) + (crypto.getRandomValues(new Uint32Array(1))[0] / 2 ** 32 < x - Math.floor(x)); };
+// Chot cho tro nhieu buoc: ham cua nut giu van g luc ve. Goi lai (goi thang, su kien toi tre) thi khong duoc dong vao chip lan nua.
+// Chi ngan bam nham va goi thang, khong ngan nguoi sua ma hay sua w trong trinh duyet.
+const vanHet = (id, g) => g.done || (w.live[id] !== g && (PLAY[id](), true)); // van da chot, hoac man dang ve van cu: ve lai theo van that
+const vanDang = id => !!w.live[id] && !w.live[id].done && (PLAY[id](), true); // con van do thi khong mo van moi de len (mat tien dat cu)
 const outcome = net => net > 0 ? `Thắng ${fmt(net)} chip` : net < 0 ? `Thua ${fmt(-net)} chip` : 'Huề vốn';
 // Tro tra theo phan cua muc dat (muc le ra so le): lam tron tong mot lan bang tron(), chia lai cho tung buoc de cong khop
 function tronBuoc(buoc) {
@@ -285,6 +289,8 @@ PLAY.baucua = (res = ['bau', 'cua', 'ca'], msg = 'Chạm vào con vật để đ
   });
   $('clear').onclick = () => { bets = {}; PLAY.baucua(res); };
   $('shake').onclick = () => {
+    const total = Object.values(bets).reduce((a, b) => a + b, 0); // cong lai luc bam: ham cu khong duoc tru theo so cu
+    if (!total) return;
     if (!pay(total)) return PLAY.baucua(res, need);
     const keys = Object.keys(BC), r = [1, 2, 3].map(() => keys[rnd(6)]), dat = bets;
     const back = Object.entries(bets).reduce((s, [k, v]) => { const n = r.filter(x => x === k).length; return s + (n ? tron(v * bcHe(n)) : 0); }, 0);
@@ -368,14 +374,17 @@ PLAY.xidach = (msg = '', moi = {}) => {
     <p class="rule">Gần 21 hơn thì thắng, quá 21 là thua. A tính 1, 10 hoặc 11. Đủ 16 điểm mới được dằn, nhà cái dằn từ 17.</p>`}`;
   onStake(() => PLAY.xidach(msg));
   const finish = tu => {
-    const x = g2(), back = xdKet(x);
+    const x = g2();
+    if (!x || x.done) return;
+    const back = xdKet(x);
     x.done = true; x.back = back; settle('xidach', x.bet, back); xiXong(tu, back, x.bet);
   };
   const g2 = () => w.live.xidach;
   if (on) {
-    $('hit').onclick = () => { const n = g.me.length; g.me.push(g.d.pop()); save(); if (xdHet(g)) return finish(n); PLAY.xidach(); xiBai({ me: n }); };
-    $('stand').onclick = () => { if (xdDuDan(g)) finish(g.me.length); };
+    $('hit').onclick = () => { if (vanHet('xidach', g)) return; const n = g.me.length; g.me.push(g.d.pop()); save(); if (xdHet(g)) return finish(n); PLAY.xidach(); xiBai({ me: n }); };
+    $('stand').onclick = () => { if (!vanHet('xidach', g) && xdDuDan(g)) finish(g.me.length); };
   } else $('deal').onclick = () => {
+    if (vanDang('xidach')) return;
     if (!pay(stake)) return PLAY.xidach(need);
     const d = deck();
     w.live.xidach = { bet: stake, d, me: [d.pop(), d.pop()], b: [d.pop(), d.pop()], luat: XD_LUAT }; save();
@@ -447,15 +456,19 @@ PLAY.caothap = (msg = '', kq = '') => {
     <p class="rule">Đoán lá sau cao hay thấp hơn. Bằng nhau tính là thua. A lớn nhất, 2 nhỏ nhất.</p>`;
   onStake(() => PLAY.caothap(msg));
   if (on) {
-    const guess = (hi, m) => {
+    const guess = hi => {
+      if (vanHet('caothap', g)) return;
+      const m = mul(hi ? 14 - g.c[0] : g.c[0] - 2); // tinh theo la dang nam tren ban, khong theo la luc ve nut
+      if (!m) return;
       const c = draw(), ok = hi ? c[0] > g.c[0] : c[0] < g.c[0];
       ctCu = g.c; g.c = c;
       if (ok) { g.pot *= m; g.n++; save(); ctDien('dung'); }
       else { g.done = true; settle('caothap', g.bet, 0); ctDien('sai'); }
     };
-    $('hi').onclick = () => guess(true, mul(up)); $('lo').onclick = () => guess(false, mul(down));
-    $('take').onclick = () => { const back = Math.floor(g.pot); g.done = true; settle('caothap', g.bet, back); ctDien('lay', back); };
+    $('hi').onclick = () => guess(true); $('lo').onclick = () => guess(false);
+    $('take').onclick = () => { if (vanHet('caothap', g) || !g.n) return; const back = Math.floor(g.pot); g.done = true; settle('caothap', g.bet, back); ctDien('lay', back); };
   } else $('start').onclick = () => {
+    if (vanDang('caothap')) return;
     if (!pay(stake)) return PLAY.caothap(need);
     w.live.caothap = { bet: stake, pot: stake, n: 0, c: draw(), ...window.tileMoi?.('caothap') }; ctCu = null; save(); ctDien('mo');
   };

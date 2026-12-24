@@ -96,11 +96,13 @@ function luShoot(bet) {
   L.bet += bet; L.shots++; L.air += bet; L.airN++;
   return pay(bet);
 }
+// Con vien dang bay de tinh khong: vien da trung, da hoan hay da keo luoi thi goi lai khong duoc cong chip lan nua
+const luBay = (L, tra, n = 1) => L.airN >= n && L.air >= tra;
 // Vien trung ca: tra ve so chip thang (0 la truot). Vien phao: f.tra la so chip da tru, f.bat la he so nhan xac suat; thang van la muc dan nhan he so
 // (de trong f chu khong them tham so, vi dev/sanh.js boc ham nay voi dung ba tham so)
 function luHit(bet, f, r = rnd) {
   const L = luCur();
-  if (!L) return 0;
+  if (!L || !luBay(L, f.tra ?? bet)) return 0;
   L.air -= f.tra ?? bet; L.airN--;
   let win = 0;
   if (luRoll(f.m, r, f.id, f.bat)) { win = bet * f.m; w.chip += win; L.back += win; L.got[f.id] = (L.got[f.id] || 0) + 1; }
@@ -110,7 +112,7 @@ function luHit(bet, f, r = rnd) {
 // Vien khong trung ca nao: hoan chip, coi nhu chua ban
 function luRefund(bet, n = 1) {
   const L = luCur();
-  if (!L || !n) return;
+  if (!L || !n || !luBay(L, bet, n)) return;
   w.chip += bet; L.bet -= bet; L.shots -= n; L.air -= bet; L.airN -= n;
   save();
 }
