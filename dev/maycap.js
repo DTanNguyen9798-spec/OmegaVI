@@ -34,6 +34,14 @@ function ganMay() {
   const { MAY_BAI, NHIEU, hopLuat } = require('../choi.js');
   hopLuat(`${LUAT}\n;null`);
   const G = hopLuat('({ capTl, capPm, tlDanh, tlLegal, CAP_GOC, CAP_TH })');
+  // Lieng: cap chi la nguong theo cua ba ghe, ghi vao van luc chia; van that chi dem so ban may thang
+  const lgGoc = MAY_BAI.lieng;
+  MAY_BAI.lieng = () => kho ? kho.cap('lieng') : lgGoc();
+  for (const [viec, f] of Object.entries(NHIEU.lieng.viec)) NHIEU.lieng.viec[viec] = (g, ...a) => {
+    const xong = g.done, ra = f(g, ...a);
+    if (ra !== null && !xong && g.done && !g.sap && !g.ep) kho?.vanThat('lieng', g);
+    return ra;
+  };
   for (const tro of ['tienlen', 'demla', 'phom']) {
     const goc = MAY_BAI[tro];
     MAY_BAI[tro] = g => {
@@ -71,7 +79,7 @@ function taoMayCap({ store, pub, Err, audit }) {
   const co = (tro, c) => q('INSERT OR IGNORE INTO dev_mayhoc(tro, cap) VALUES(?, ?)').run(tro, c);
   const chan = tro => { const h = q('SELECT co, chan FROM dev_maychan WHERE tro = ?').get(tro); return h && h.co >= 50 ? h.chan / h.co : null; };
   function vanThat(tro, g) {
-    const thang = tro === 'phom' ? g.winner : g.win;
+    const thang = tro === 'phom' ? g.winner : g.win; // lieng: g.win la ghe thang, -1 la nguoi up
     for (const i of [1, 2, 3]) { const c = g.capMay?.[i] ?? CAP_GOC[tro]; co(tro, c); q('UPDATE dev_mayhoc SET that = that + 1, maythang = maythang + ? WHERE tro = ? AND cap = ?').run(+(thang === i), tro, c); }
     if (g.hoc) q('INSERT INTO dev_maychan VALUES(?, ?, ?) ON CONFLICT(tro) DO UPDATE SET co = co + excluded.co, chan = chan + excluded.chan').run(tro, g.hoc[0], g.hoc[1]);
   }
@@ -91,6 +99,7 @@ function taoMayCap({ store, pub, Err, audit }) {
   // Tu dau chay o luong phu, moi (tro, cap) mot luot. Cap 1 danh bua nen khong co gi de hoc
   function hoc(c) {
     const tro = hopTro(c.body.tro), cp = hopCap(c.body.cap), van = c.body.van, k = `${tro}|${cp}`;
+    if (tro === 'lieng') loi('Liêng giữ nguyên ngưỡng đã đo, không tự đấu.');
     if (cp === 1) loi('Cấp Tập sự đánh bừa, không học.');
     const toiDa = cp >= 4 ? 2000 : 20000;
     if (!Number.isInteger(van) || van < 20 || van > toiDa) loi(`Số ván tự đấu từ 20 đến ${toiDa}.`);

@@ -1768,4 +1768,23 @@ Số dư đã tới mức dừng, tự bắn đã tắt|余额已到停止线,�
 : chọn số viên (mặc định #) và mức số dư để dừng, mỗi viên vẫn trừ chip như thường.|:选择发数(默认 #)和停止余额;每发仍照常扣筹码。
 Xem ngay|立即查看
 Tạo xong sẽ hiện mã khôi phục một lần: chép lại để dùng khi quên mật khẩu.|注册完成后恢复码只显示一次:请抄下来,忘记密码时使用。
+Liêng|越南三张
+Úp|弃牌
+Theo gà|跟注
+Tố|加注
+Theo gà #|跟注 #
+Tố #|加注 #
+Gà #|底池 #
+Ba lá đấu ba máy|三张牌对三个电脑
+Đến lượt bạn: úp, theo hay tố|轮到你：弃牌、跟注或加注
+Bạn úp bài|你弃牌
+Máy thắng ván|电脑赢了本局
+Bạn thắng ván|你赢了本局
+Sáp|三条
+Ảnh|三公
+Bạn và ba máy mỗi bên ba lá. Đặt gà một mức, xem bài rồi chọn úp, theo (thêm # mức) hoặc tố (thêm # mức).|你和三个电脑各发三张牌。先下一注底注，看牌后选择弃牌、跟注（再加 # 注）或加注（再加 # 注）。
+Sáp (ba lá cùng số) lớn nhất, rồi Liêng (ba lá liên tiếp, Q K A lớn nhất, A # # nhỏ nhất), rồi Ảnh (ba lá J, Q, K), cuối cùng tính điểm hàng đơn vị.|三条最大，其次是顺子（三张连续，Q K A 最大，A # # 最小），再次是三公（三张 J、Q、K），最后比点数个位。
+Bằng nhau thì so lá to nhất, rồi chất: cơ, rô, chuồn, bích.|牌型相同则比最大的牌，再比花色：红桃、方块、梅花、黑桃。
+Máy theo thì góp bằng bạn, máy úp mất phần gà. Máy chỉ nhìn bài của nó.|电脑跟注时投入与你相同，弃牌则失去底注。电脑只能看到自己的牌。
+Người thắng nhận #% cả gà, làm tròn xuống.|赢家获得底池的 #%，向下取整。
 `);

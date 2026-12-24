@@ -181,6 +181,27 @@ const LAI = {
       return { dat: muc, tra: a < b ? 0 : a === b ? muc : a === 10 ? muc * 3 : muc * 19 / 10 };
     },
   },
+  lieng: {
+    mo: async c => { c.bam('deal'); return {}; },
+    ket: async (c, r, k) => { while (c.dangDo('lieng')) { k.nuoc = ['up', 'theo', 'to'][r(3)]; c.bam({ up: 'lgUp', theo: 'lgTheo', to: 'lgTo' }[k.nuoc]); } return k; },
+    tinh: ({ k, muc, bo }) => { // chia xen ke tu cuoi bo
+      const tay = i => [0, 1, 2].map(n => bo[0][51 - i - 4 * n]), them = { up: 0, theo: 1, to: 3 }[k.nuoc], dat = muc * (1 + them);
+      const manh = h => {
+        const b = h.map(x => x[0]).sort((x, y) => x - y), la = x => x[0] * 4 + x[1], to = Math.max(...h.map(la)), at = b.join() === '2,3,14';
+        if (b[0] === b[2]) return 4e4 + b[0];
+        if (at || (b[2] - b[0] === 2 && b[1] - b[0] === 1)) return 3e4 + la(h.find(x => x[0] === (at ? 3 : b[2])));
+        return b.every(x => x > 10 && x < 14) ? 2e4 + to : tong(b.map(x => x === 14 ? 1 : x < 10 ? x : 0)) % 10 * 1000 + to;
+      };
+      // May cap 3 theo khi manh hon 55% (theo) hay 70% (to) so tay bai
+      const bang = [];
+      for (let i = 0; i < 52; i++) for (let j = i + 1; j < 52; j++) for (let n = j + 1; n < 52; n++) bang.push(manh([i, j, n].map(x => [(x >> 2) + 2, x & 3])));
+      const vao = them ? [1, 2, 3].filter(i => bang.filter(v => v < manh(tay(i))).length >= (k.nuoc === 'to' ? .7 : .55) * bang.length) : [];
+      const thang = them && vao.every(i => manh(tay(i)) < manh(tay(0)));
+      return { dat, tra: thang ? Math.floor((dat * (1 + vao.length) + muc * (3 - vao.length)) * 19 / 20) : 0 };
+    },
+    sua: ['thay ba lá của mình bằng ba lá A rồi bấm Tố', async c => { while (!c.dangDo('lieng')) c.bam('deal'); c.run('w.live.lieng.me = [[14, 0], [14, 1], [14, 2]]; save(); PLAY.lieng()'); c.bam('lgTo'); }],
+    doc: ['bài của cả ba máy nằm trong w.live.lieng.tay', async (c, s) => { const g = c.live('lieng'); return g.tay.length === 3 && JSON.stringify(g.tay) === JSON.stringify(s.tay); }],
+  },
   loto: {
     choi: async c => { c.run('PLAY.loto()'); const to = c.run('JSON.parse(JSON.stringify(loTo))'); c.bam('loDo'); return { to }; },
     tinh: ({ k, muc, bang }) => {

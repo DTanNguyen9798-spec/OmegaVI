@@ -1768,4 +1768,23 @@ Quên mật khẩu?|¿Olvidaste tu contraseña?
 Có yêu cầu đặt lại mật khẩu tài khoản của bạn.|Hay una solicitud para restablecer la contraseña de tu cuenta.
 Xem ngay|Ver ahora
 Tạo xong sẽ hiện mã khôi phục một lần: chép lại để dùng khi quên mật khẩu.|Al terminar verás un código de recuperación una sola vez: anótalo por si olvidas la contraseña.
+Liêng|Lieng
+Úp|Retirarse
+Theo gà|Igualar
+Tố|Subir
+Theo gà #|Igualar #
+Tố #|Subir #
+Gà #|Bote #
+Ba lá đấu ba máy|Tres cartas contra tres bots
+Đến lượt bạn: úp, theo hay tố|Tu turno: retírate, iguala o sube
+Bạn úp bài|Te retiras
+Máy thắng ván|Un bot gana la mano
+Bạn thắng ván|Ganas la mano
+Sáp|Trío
+Ảnh|Figuras
+Bạn và ba máy mỗi bên ba lá. Đặt gà một mức, xem bài rồi chọn úp, theo (thêm # mức) hoặc tố (thêm # mức).|Tú y tres bots reciben tres cartas cada uno. Pon una apuesta en el bote, mira tus cartas y elige retirarte, igualar (añade # apuesta) o subir (añade # apuestas).
+Sáp (ba lá cùng số) lớn nhất, rồi Liêng (ba lá liên tiếp, Q K A lớn nhất, A # # nhỏ nhất), rồi Ảnh (ba lá J, Q, K), cuối cùng tính điểm hàng đơn vị.|El trío es lo más alto, luego Lieng (tres seguidas, Q K A la mayor, A # # la menor), luego tres figuras (J, Q, K); si no, la última cifra de la suma.
+Bằng nhau thì so lá to nhất, rồi chất: cơ, rô, chuồn, bích.|En empate gana la carta más alta y luego el palo: corazones, diamantes, tréboles, picas.
+Máy theo thì góp bằng bạn, máy úp mất phần gà. Máy chỉ nhìn bài của nó.|El bot que iguala pone lo mismo que tú; el que se retira pierde su apuesta. Los bots solo ven sus cartas.
+Người thắng nhận #% cả gà, làm tròn xuống.|El ganador recibe el #% del bote, redondeado hacia abajo.
 `);

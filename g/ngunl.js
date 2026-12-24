@@ -1768,4 +1768,23 @@ Quên mật khẩu?|Wachtwoord vergeten?
 Có yêu cầu đặt lại mật khẩu tài khoản của bạn.|Er is een verzoek om het wachtwoord van je account opnieuw in te stellen.
 Xem ngay|Nu bekijken
 Tạo xong sẽ hiện mã khôi phục một lần: chép lại để dùng khi quên mật khẩu.|Daarna zie je één keer een herstelcode: schrijf die op voor als je je wachtwoord vergeet.
+Liêng|Lieng
+Úp|Passen
+Theo gà|Meegaan
+Tố|Verhogen
+Theo gà #|Meegaan #
+Tố #|Verhogen #
+Gà #|Pot #
+Ba lá đấu ba máy|Drie kaarten tegen drie bots
+Đến lượt bạn: úp, theo hay tố|Jouw beurt: passen, meegaan of verhogen
+Bạn úp bài|Je past
+Máy thắng ván|Een bot wint de ronde
+Bạn thắng ván|Jij wint de ronde
+Sáp|Drie gelijke
+Ảnh|Plaatjes
+Bạn và ba máy mỗi bên ba lá. Đặt gà một mức, xem bài rồi chọn úp, theo (thêm # mức) hoặc tố (thêm # mức).|Jij en drie bots krijgen elk drie kaarten. Zet één inzet in de pot, bekijk je kaarten en kies passen, meegaan (# inzet extra) of verhogen (# inzetten extra).
+Sáp (ba lá cùng số) lớn nhất, rồi Liêng (ba lá liên tiếp, Q K A lớn nhất, A # # nhỏ nhất), rồi Ảnh (ba lá J, Q, K), cuối cùng tính điểm hàng đơn vị.|Drie gelijke is het hoogst, dan Lieng (drie opeenvolgende, Q K A het hoogst, A # # het laagst), dan drie plaatjes (J, Q, K), anders het laatste cijfer van het puntentotaal.
+Bằng nhau thì so lá to nhất, rồi chất: cơ, rô, chuồn, bích.|Bij gelijkspel telt de hoogste kaart, dan de kleur: harten, ruiten, klaveren, schoppen.
+Máy theo thì góp bằng bạn, máy úp mất phần gà. Máy chỉ nhìn bài của nó.|Een bot die meegaat legt evenveel in als jij; een bot die past verliest zijn inzet. Bots zien alleen hun eigen kaarten.
+Người thắng nhận #% cả gà, làm tròn xuống.|De winnaar krijgt #% van de pot, naar beneden afgerond.
 `);

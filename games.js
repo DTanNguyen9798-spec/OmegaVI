@@ -68,7 +68,7 @@ const onStake = redraw => document.querySelectorAll('[data-stake]').forEach(b =>
 // ===== Hoat canh ban choi (CSS: g/dien.css) =====
 // Van da chot chip va ve san ket qua; phan nay chi dien lai. Dong ban, bo qua hay Giam chuyen dong deu khong doi ket qua.
 const dien = { hen: [], hinh: [], xx: null, ket: null };
-const TRO_DIEN = /g-(taixiu|baucua|hainhip|xidach|caothap|sicbo|baicao|vongquay|pokerdoi)\b/;
+const TRO_DIEN = /g-(taixiu|baucua|hainhip|xidach|caothap|sicbo|baicao|lieng|vongquay|pokerdoi)\b/;
 const trongBody = s => [...document.querySelectorAll('#body ' + s)];
 const sau = (ms, fn) => dien.hen.push(setTimeout(fn, ms));
 const ve = (el, khung, o) => { const a = el.animate(khung, { fill: 'backwards', ...o }); dien.hinh.push(a); return a; };

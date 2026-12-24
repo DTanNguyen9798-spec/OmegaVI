@@ -45,7 +45,7 @@ function pdBac(h) {
 // Tien tra le lam tron len hoac xuong: nhan so trong van neu lech duoi 1 chip so voi muc x he so
 const lech1 = (back, dung) => Math.abs(back - dung) < 1 ? back : Math.floor(dung);
 const LUAT = {
-  taixiu: [2, TRAN, [0, 2]], baucua: [4], xidach: [2.5, TRAN, [0, 1, 2, 2.5]], caothap: [MAT, TRAN], baicao: [3, TRAN, [0, 1, 1.9, 3]], vongquay: [8, TRAN, [0, .5, 1, 1.5, 2, 3, 8]], loto: [100, TRAN, [0, 1, 2, 4, 9, 25, 100]], pokerdoi: [800, TRAN, [0, 1, 2, 3, 4, 5, 7, 25, 50, 800]], xocdia: [15], leothap: [6298.56, TRAN, LT_HE], caothe: [100, TRAN, [0, ...CT_HE]],
+  taixiu: [2, TRAN, [0, 2]], baucua: [4], xidach: [2.5, TRAN, [0, 1, 2, 2.5]], caothap: [MAT, TRAN], baicao: [3, TRAN, [0, 1, 1.9, 3]], lieng: [3.8, TRAN], vongquay: [8, TRAN, [0, .5, 1, 1.5, 2, 3, 8]], loto: [100, TRAN, [0, 1, 2, 4, 9, 25, 100]], pokerdoi: [800, TRAN, [0, 1, 2, 3, 4, 5, 7, 25, 50, 800]], xocdia: [15], leothap: [6298.56, TRAN, LT_HE], caothe: [100, TRAN, [0, ...CT_HE]],
   demla: [3.85, TRAN], tienlen: [3.8, TRAN, [0, 3.8]], phom: [3.8, TRAN, [0, 3.8]], poker: [1000, TRAN, [0, 2, 6, 9, 15, 25, 45, 150, 400, 1000]],
   denlong: [48050, TRAN], caoboi: [MAT * 10, TRAN], movang: [1975, TRAN], rongbien: [9300, TRAN], xuongkeo: [8400, TRAN], trungthu: [MAT, TRAN], vuontrai: [MAT, TRAN],
   thantai: [500, TRAN], khongoc: [2500, TRAN], ruong: [100, TRAN], luoi: [150], longcung: [150], bangcuc: [150], mientay: [150], vucsau: [150], dieu: [1000, TRAN],
@@ -74,6 +74,7 @@ const TINH = {
   tienlen: g => g.win === 0 ? g.bet * 4 - Math.floor(g.bet / 5) - g.bet : -g.bet,
   demla(g) { const la = p => p === g.win ? 0 : g.white ? 13 : g.hands[p].length === 13 ? 26 : Math.min(26, g.hands[p].length + 2 * g.hands[p].filter(c => c >= 48).length); const thu = (la(0) + la(1) + la(2) + la(3)) * g.gia; return g.win === 0 ? thu - Math.floor(thu / 20) : -la(0) * g.gia; },
   phom: g => g.winner === 0 ? Math.floor(g.bet * 3.8) - g.bet : -g.bet,
+  lieng: g => g.win === 0 ? Math.floor((g.bet * (1 + g.theo.filter(Boolean).length) + g.muc * (3 - g.theo.filter(Boolean).length)) * 19 / 20) - g.bet : -g.bet,
   pokerdoi: g => lech1(g.back, g.bet * (PD_HE[pdBac(g.c)] || 0)) - g.bet,
   leothap(g) { if (g.fell) return -g.bet; const r = { de: 4 / 3, vua: 3 / 2, kho: 2, ac: 3 }[g.lv]; return lech1(g.back, g.bet * (Math.round(9600 * r ** g.n) / 1e4)) - g.bet; },
   caothe(g) { const k = CT_HE.findIndex((_, i) => g.o.filter(x => x === i).length === 3); return lech1(g.back, g.bet * (CT_HE[k] || 0)) - g.bet; },
@@ -81,6 +82,7 @@ const TINH = {
 // Van do luc truoc (a) va chinh van do luc sau (b): nhung gi luat khong cho doi. Tra ve cau mo ta, '' la on
 const dau = (a, b) => bang(b.slice(0, a.length), a);
 const DO = {
+  lieng: (a, b) => a.muc !== b.muc || !bang(a.me, b.me) || !bang(a.tay, b.tay) ? 'bài đã chia bị đổi' : '',
   xidach(a, b) { const r = a.d.slice(b.d.length).reverse(), them = [...b.me.slice(a.me.length), ...b.b.slice(a.b.length)]; return !dau(a.me, b.me) || !dau(a.b, b.b) || !dau(b.d, a.d) || !bang(r, them) ? 'lá bài đã chia bị đổi' : ''; },
   caothap: (a, b) => b.n < a.n || (b.n === a.n && !b.done && (b.pot !== a.pot || !bang(a.c, b.c))) ? 'lá đang mở hoặc số bước bị đổi' : b.pot > a.pot * 12.48 ** (b.n - a.n) * 1.000001 ? 'số chip đang giữ tăng quá luật' : '',
   hainhip: (a, b) => a.d[0] !== b.d[0] || !bang(a.bets[0], b.bets[0]) ? 'viên đầu hoặc cửa đặt đầu bị đổi' : '',

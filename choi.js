@@ -290,6 +290,17 @@ NHIEU.phom = doiKhang({
   viec: { boc: g => phomDi(g, 'boc'), an: g => phomDi(g, 'an'), danh: (g, c) => phomDi(g, 'danh', c.la) },
   xem: g => ({ bet: g.bet, first: g.first, turn: g.turn, phase: g.phase, stock: up(g.stock), hands: cheTay(g), eaten: g.eaten, discards: g.discards, melds: g.melds, sent: g.sent, order: g.order, turns: g.turns, last: g.last, done: g.done, ...(g.done && { winner: g.winner, ...(g.u !== undefined && { u: g.u }) }) }),
 });
+// Lieng: ba may chi quyet sau nuoc cua nguoi choi nen khong can dienBai. MAY_BAI.lieng: cap cua ba ghe, ghi vao van luc chia (dev/maycap.js doi)
+const { lgMoi, lgDi } = L('({ lgMoi, lgDi })');
+MAY_BAI.lieng = () => [3, 3, 3];
+const lgNuoc = nuoc => (g, c) => nuoc === 'up' || c.muc === g.muc ? lgDi(g, nuoc) : null;
+NHIEU.lieng = {
+  mo: { dat: c => hopCuoc(c.muc) && c.muc <= 2500000 ? c.muc : 0, lam: (c, r, bai) => lgMoi(c.muc, bai ? [...bai] : xaoBai(r), MAY_BAI.lieng()) },
+  viec: { up: lgNuoc('up'), theo: lgNuoc('theo'), to: lgNuoc('to') },
+  them: { theo: c => hopCuoc(c.muc) ? c.muc : 0, to: c => hopCuoc(c.muc) && c.muc <= 2500000 ? 3 * c.muc : 0 },
+  // Bai cua may chi con so la khi van chua xong
+  xem: g => ({ bet: g.bet, muc: g.muc, me: g.me, tay: g.done ? g.tay : g.tay.map(h => h.map(() => null)), ...(g.done && { nuoc: g.nuoc, theo: g.theo, win: g.win, back: g.back }) }),
+};
 const tongDat = (luat, g) => luat.tong ? luat.tong(g) : g.bet;
 const xemVan = (luat, g) => ({ ...luat.xem(g), van: g.van, buoc: g.buoc, may: 1, ...(g.done && { done: true, ...(g.sap?.kb === 'epbai' && { ep: 1 }) }), ...(g.tile !== undefined && { tile: g.tile }) });
 

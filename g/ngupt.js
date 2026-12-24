@@ -1768,4 +1768,23 @@ Quên mật khẩu?|Esqueceu a senha?
 Có yêu cầu đặt lại mật khẩu tài khoản của bạn.|Há um pedido para redefinir a senha da sua conta.
 Xem ngay|Ver agora
 Tạo xong sẽ hiện mã khôi phục một lần: chép lại để dùng khi quên mật khẩu.|Ao terminar, um código de recuperação aparece uma única vez: anote-o para usar se esquecer a senha.
+Liêng|Lieng
+Úp|Desistir
+Theo gà|Pagar
+Tố|Aumentar
+Theo gà #|Pagar #
+Tố #|Aumentar #
+Gà #|Pote #
+Ba lá đấu ba máy|Três cartas contra três robôs
+Đến lượt bạn: úp, theo hay tố|Sua vez: desistir, pagar ou aumentar
+Bạn úp bài|Você desiste
+Máy thắng ván|Um robô ganha a mão
+Bạn thắng ván|Você ganha a mão
+Sáp|Trinca
+Ảnh|Figuras
+Bạn và ba máy mỗi bên ba lá. Đặt gà một mức, xem bài rồi chọn úp, theo (thêm # mức) hoặc tố (thêm # mức).|Você e três robôs recebem três cartas cada. Coloque uma aposta no pote, veja suas cartas e escolha desistir, pagar (mais # aposta) ou aumentar (mais # apostas).
+Sáp (ba lá cùng số) lớn nhất, rồi Liêng (ba lá liên tiếp, Q K A lớn nhất, A # # nhỏ nhất), rồi Ảnh (ba lá J, Q, K), cuối cùng tính điểm hàng đơn vị.|A trinca é a maior, depois Lieng (três em sequência, Q K A a maior, A # # a menor), depois três figuras (J, Q, K), senão o último dígito da soma.
+Bằng nhau thì so lá to nhất, rồi chất: cơ, rô, chuồn, bích.|No empate vale a carta mais alta e depois o naipe: copas, ouros, paus, espadas.
+Máy theo thì góp bằng bạn, máy úp mất phần gà. Máy chỉ nhìn bài của nó.|O robô que paga coloca o mesmo que você; o que desiste perde sua aposta. Os robôs só veem as próprias cartas.
+Người thắng nhận #% cả gà, làm tròn xuống.|O vencedor recebe #% do pote, arredondado para baixo.
 `);

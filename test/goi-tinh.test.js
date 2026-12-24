@@ -32,7 +32,7 @@ test('máy chủ giả chạy choi.js cho mọi trò; ví khớp, ván dở còn
   const C = { taixiu: { cua: 'tai', muc: 100 }, baucua: { cua: { bau: 100 } }, xocdia: { cua: { chan: 100 } }, longho: { cua: { d: 100 } }, baccarat: { cua: { p: 100 } }, sicbo: { cua: { tai: 100 } }, roulette: { cua: { red: 100 } }, keno: { muc: 100, so: [1, 2, 3] }, thabi: { muc: 100, lv: g.L('Object.keys(TB)[0]') } };
   C.loto = { muc: 100, to: JSON.parse(g.L('JSON.stringify(loTaoTo())')) };
   for (const id of ['poker', 'ruong', 'baicao', 'vongquay', 'thantai', 'khongoc', 'caothe', 'vuontrai', 'denlong', 'trungthu', 'caoboi', 'movang', 'rongbien', 'xuongkeo']) C[id] = mot;
-  const M = { xidach: mot, caothap: mot, hainhip: { muc: 100, cua: 'tai' }, thuyen: { muc: 100, lv: g.L('Object.keys(TV)[0]') }, khobau: { muc: 100, n: g.L('KB_TRAPS[0]') }, pokerdoi: mot, leothap: { muc: 100, lv: g.L('Object.keys(LT)[0]') }, dieu: { muc: 100, auto: 0 }, tienlen: mot, demla: mot, phom: mot };
+  const M = { xidach: mot, caothap: mot, hainhip: { muc: 100, cua: 'tai' }, thuyen: { muc: 100, lv: g.L('Object.keys(TV)[0]') }, khobau: { muc: 100, n: g.L('KB_TRAPS[0]') }, pokerdoi: mot, leothap: { muc: 100, lv: g.L('Object.keys(LT)[0]') }, dieu: { muc: 100, auto: 0 }, tienlen: mot, demla: mot, phom: mot, lieng: mot };
   for (const [tro, c] of Object.entries(C)) {
     const truoc = g.w.chip, r = await g.dat(tro, c);
     assert.ok(r.ok, `${tro}: ${r.error}`); assert.equal(g.w.chip, truoc - r.dat + r.tra + (r.hu || 0), tro);
@@ -43,7 +43,7 @@ test('máy chủ giả chạy choi.js cho mọi trò; ví khớp, ván dở còn
     const r = await g.dat(tro, { viec: 'ban', ti, hu, dan: [[muc, ca, 0]] }); assert.ok(r.ok, `${tro}: ${r.error}`);
     assert.ok((await g.dat(tro, { viec: 'keo' })).ok, tro);
   }
-  // Tat du 39 tro cua choiTro trong dev/choi.js deu da thu
+  // Tat du 40 tro cua choiTro trong dev/choi.js deu da thu
   const choiTro = [...fs.readFileSync(path.join(ra, 'dev/choi.js'), 'utf8').match(/window\.choiTro = \[([^\]]+)\]/)[1].matchAll(/'(\w+)'/g)].map(m => m[1]);
   assert.deepEqual([...Object.keys(C), ...Object.keys(M), 'luoi', 'mientay', 'vucsau', 'longcung', 'bangcuc'].sort(), choiTro.sort());
   const sai = await g.dat('taixiu', { cua: 'tai', muc: 1 }), chip = g.w.chip; assert.equal(sai.ok, false); assert.equal(g.w.chip, chip);

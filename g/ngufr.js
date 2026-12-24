@@ -1768,4 +1768,23 @@ Số dư đã tới mức dừng, tự bắn đã tắt|Le solde a atteint votre
 : chọn số viên (mặc định #) và mức số dư để dừng, mỗi viên vẫn trừ chip như thường.| : choisissez le nombre de coups (# par défaut) et le solde d'arrêt ; chaque coup coûte toujours des jetons.
 Xem ngay|Voir maintenant
 Tạo xong sẽ hiện mã khôi phục một lần: chép lại để dùng khi quên mật khẩu.|Un code de récupération s’affichera une seule fois : notez-le en cas d’oubli du mot de passe.
+Liêng|Lieng
+Úp|Se coucher
+Theo gà|Suivre
+Tố|Relancer
+Theo gà #|Suivre #
+Tố #|Relancer #
+Gà #|Pot #
+Ba lá đấu ba máy|Trois cartes contre trois robots
+Đến lượt bạn: úp, theo hay tố|À vous : se coucher, suivre ou relancer
+Bạn úp bài|Vous vous couchez
+Máy thắng ván|Un robot gagne la main
+Bạn thắng ván|Vous gagnez la main
+Sáp|Brelan
+Ảnh|Figures
+Bạn và ba máy mỗi bên ba lá. Đặt gà một mức, xem bài rồi chọn úp, theo (thêm # mức) hoặc tố (thêm # mức).|Vous et trois robots recevez trois cartes chacun. Misez une mise au pot, regardez vos cartes, puis couchez-vous, suivez (+# mise) ou relancez (+# mises).
+Sáp (ba lá cùng số) lớn nhất, rồi Liêng (ba lá liên tiếp, Q K A lớn nhất, A # # nhỏ nhất), rồi Ảnh (ba lá J, Q, K), cuối cùng tính điểm hàng đơn vị.|Le brelan est le plus fort, puis Lieng (trois cartes qui se suivent, Q K A la plus forte, A # # la plus faible), puis trois figures (J, Q, K), sinon le dernier chiffre du total.
+Bằng nhau thì so lá to nhất, rồi chất: cơ, rô, chuồn, bích.|En cas d'égalité, la plus haute carte puis la couleur : cœur, carreau, trèfle, pique.
+Máy theo thì góp bằng bạn, máy úp mất phần gà. Máy chỉ nhìn bài của nó.|Un robot qui suit mise autant que vous ; un robot couché perd sa mise. Les robots ne voient que leurs cartes.
+Người thắng nhận #% cả gà, làm tròn xuống.|Le gagnant reçoit #% du pot, arrondi à l'inférieur.
 `);

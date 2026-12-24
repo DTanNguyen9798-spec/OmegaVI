@@ -1768,4 +1768,23 @@ Quên mật khẩu?|Bo a lubidá bo kontraseña?
 Có yêu cầu đặt lại mật khẩu tài khoản của bạn.|Tin un petishon pa reset e kontraseña di bo kuenta.
 Xem ngay|Wak awor
 Tạo xong sẽ hiện mã khôi phục một lần: chép lại để dùng khi quên mật khẩu.|Despues lo mira un kódigo di rekuperashon un biaha so: skirbié pa ora bo lubidá bo kontraseña.
+Liêng|Lieng
+Úp|Pasa
+Theo gà|Sigui
+Tố|Subi
+Theo gà #|Sigui #
+Tố #|Subi #
+Gà #|Pòt #
+Ba lá đấu ba máy|Tres karta kontra tres bot
+Đến lượt bạn: úp, theo hay tố|Bo turno: pasa, sigui òf subi
+Bạn úp bài|Bo ta pasa
+Máy thắng ván|Un bot a gana e wega
+Bạn thắng ván|Bo a gana e wega
+Sáp|Tres igual
+Ảnh|Kartanan ku figura
+Bạn và ba máy mỗi bên ba lá. Đặt gà một mức, xem bài rồi chọn úp, theo (thêm # mức) hoặc tố (thêm # mức).|Abo i tres bot ta haña tres karta kada un. Pone un apuesta den e pòt, wak bo kartanan i skohe pasa, sigui (# apuesta mas) òf subi (# apuesta mas).
+Sáp (ba lá cùng số) lớn nhất, rồi Liêng (ba lá liên tiếp, Q K A lớn nhất, A # # nhỏ nhất), rồi Ảnh (ba lá J, Q, K), cuối cùng tính điểm hàng đơn vị.|Tres igual ta mas haltu, despues Lieng (tres tras di otro, Q K A mas haltu, A # # mas abou), despues tres figura (J, Q, K), sino e último sifra di e suma.
+Bằng nhau thì so lá to nhất, rồi chất: cơ, rô, chuồn, bích.|Si nan ta igual, e karta mas haltu ta konta, despues e tipo: kurason, diamanti, klaver, skòp.
+Máy theo thì góp bằng bạn, máy úp mất phần gà. Máy chỉ nhìn bài của nó.|Un bot ku sigui ta pone meskos ku bo; un bot ku pasa ta pèrdè su apuesta. Bot ta wak su mes kartanan so.
+Người thắng nhận #% cả gà, làm tròn xuống.|E ganadó ta haña #% di e pòt, rondá pabou.
 `);

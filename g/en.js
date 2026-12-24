@@ -1613,6 +1613,25 @@ Không có người chơi này|No such player
 Không có quyền|Not allowed
 Đại lý|Agents
 Súng và đạn|Guns and ammo
+Liêng|Lieng
+Úp|Fold
+Theo gà|Call
+Tố|Raise
+Theo gà #|Call #
+Tố #|Raise #
+Gà #|Pot #
+Ba lá đấu ba máy|Three cards against three bots
+Đến lượt bạn: úp, theo hay tố|Your turn: fold, call or raise
+Bạn úp bài|You fold
+Máy thắng ván|A bot wins the hand
+Bạn thắng ván|You win the hand
+Sáp|Three of a kind
+Ảnh|Face cards
+Bạn và ba máy mỗi bên ba lá. Đặt gà một mức, xem bài rồi chọn úp, theo (thêm # mức) hoặc tố (thêm # mức).|You and three bots get three cards each. Ante one bet, look at your cards, then fold, call (add # bet) or raise (add # bets).
+Sáp (ba lá cùng số) lớn nhất, rồi Liêng (ba lá liên tiếp, Q K A lớn nhất, A # # nhỏ nhất), rồi Ảnh (ba lá J, Q, K), cuối cùng tính điểm hàng đơn vị.|Three of a kind is highest, then Lieng (three in a row, Q K A highest, A # # lowest), then three face cards (J, Q, K), otherwise the last digit of the total points.
+Bằng nhau thì so lá to nhất, rồi chất: cơ, rô, chuồn, bích.|Ties go to the highest card, then suit: hearts, diamonds, clubs, spades.
+Máy theo thì góp bằng bạn, máy úp mất phần gà. Máy chỉ nhìn bài của nó.|A bot that calls puts in as much as you; a bot that folds loses its ante. Bots only see their own cards.
+Người thắng nhận #% cả gà, làm tròn xuống.|The winner gets #% of the pot, rounded down.
 `;
 const NGU_DS = [['vi', 'Tiếng Việt'], ['en', 'English'], ['zhcn', '简体中文', 'zh-Hans'], ['zhtw', '繁體中文', 'zh-Hant'], ['hi', 'हिन्दी'], ['es', 'Español'], ['fr', 'Français'], ['ar', 'العربية'], ['bn', 'বাংলা'], ['pt', 'Português'],
   ['ru', 'Русский'], ['id', 'Bahasa Indonesia'], ['ja', '日本語'], ['de', 'Deutsch'], ['ko', '한국어'], ['th', 'ไทย'], ['nl', 'Nederlands'], ['pap', 'Papiamentu']];

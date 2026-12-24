@@ -1768,4 +1768,23 @@ Số dư đã tới mức dừng, tự bắn đã tắt|잔액이 정지 기준�
 : chọn số viên (mặc định #) và mức số dư để dừng, mỗi viên vẫn trừ chip như thường.|: 발사 수(기본 #)와 멈출 잔액을 고르세요. 발마다 평소처럼 칩이 듭니다.
 Xem ngay|지금 보기
 Tạo xong sẽ hiện mã khôi phục một lần: chép lại để dùng khi quên mật khẩu.|가입 후 복구 코드가 한 번만 표시됩니다. 비밀번호를 잊었을 때 쓰도록 적어 두세요.
+Liêng|리엥
+Úp|폴드
+Theo gà|콜
+Tố|레이즈
+Theo gà #|콜 #
+Tố #|레이즈 #
+Gà #|팟 #
+Ba lá đấu ba máy|세 장으로 봇 셋과 대결
+Đến lượt bạn: úp, theo hay tố|내 차례: 폴드, 콜, 레이즈
+Bạn úp bài|폴드했습니다
+Máy thắng ván|봇이 이번 판을 이겼습니다
+Bạn thắng ván|이번 판을 이겼습니다
+Sáp|트리플
+Ảnh|그림 카드
+Bạn và ba máy mỗi bên ba lá. Đặt gà một mức, xem bài rồi chọn úp, theo (thêm # mức) hoặc tố (thêm # mức).|나와 봇 셋이 세 장씩 받습니다. 한 배를 팟에 걸고 패를 본 뒤 폴드, 콜(# 배 추가), 레이즈(# 배 추가) 중에서 고릅니다.
+Sáp (ba lá cùng số) lớn nhất, rồi Liêng (ba lá liên tiếp, Q K A lớn nhất, A # # nhỏ nhất), rồi Ảnh (ba lá J, Q, K), cuối cùng tính điểm hàng đơn vị.|트리플이 가장 높고, 다음은 리엥(연속 세 장, Q K A가 최고, A # #가 최저), 다음은 그림 카드 세 장(J, Q, K), 그 밖에는 합계 점수의 끝자리입니다.
+Bằng nhau thì so lá to nhất, rồi chất: cơ, rô, chuồn, bích.|같으면 가장 높은 카드, 그다음 무늬: 하트, 다이아, 클럽, 스페이드.
+Máy theo thì góp bằng bạn, máy úp mất phần gà. Máy chỉ nhìn bài của nó.|콜한 봇은 나와 같은 금액을 내고, 폴드한 봇은 건 것을 잃습니다. 봇은 자기 패만 봅니다.
+Người thắng nhận #% cả gà, làm tròn xuống.|승자는 팟의 #%를 받으며 소수점은 버립니다.
 `);

@@ -1768,4 +1768,23 @@ Quên mật khẩu?|Passwort vergessen?
 Có yêu cầu đặt lại mật khẩu tài khoản của bạn.|Es gibt eine Anfrage, das Passwort deines Kontos zurückzusetzen.
 Xem ngay|Jetzt ansehen
 Tạo xong sẽ hiện mã khôi phục một lần: chép lại để dùng khi quên mật khẩu.|Danach wird einmalig ein Wiederherstellungscode angezeigt: Notiere ihn, falls du dein Passwort vergisst.
+Liêng|Lieng
+Úp|Passen
+Theo gà|Mitgehen
+Tố|Erhöhen
+Theo gà #|Mitgehen #
+Tố #|Erhöhen #
+Gà #|Pot #
+Ba lá đấu ba máy|Drei Karten gegen drei Bots
+Đến lượt bạn: úp, theo hay tố|Du bist dran: passen, mitgehen oder erhöhen
+Bạn úp bài|Du passt
+Máy thắng ván|Ein Bot gewinnt die Runde
+Bạn thắng ván|Du gewinnst die Runde
+Sáp|Drilling
+Ảnh|Bildkarten
+Bạn và ba máy mỗi bên ba lá. Đặt gà một mức, xem bài rồi chọn úp, theo (thêm # mức) hoặc tố (thêm # mức).|Du und drei Bots erhalten je drei Karten. Setze einen Einsatz in den Pot, sieh dir die Karten an und wähle passen, mitgehen (# Einsatz mehr) oder erhöhen (# Einsätze mehr).
+Sáp (ba lá cùng số) lớn nhất, rồi Liêng (ba lá liên tiếp, Q K A lớn nhất, A # # nhỏ nhất), rồi Ảnh (ba lá J, Q, K), cuối cùng tính điểm hàng đơn vị.|Der Drilling ist am höchsten, dann Lieng (drei in Folge, Q K A am höchsten, A # # am niedrigsten), dann drei Bildkarten (J, Q, K), sonst die letzte Ziffer der Punktesumme.
+Bằng nhau thì so lá to nhất, rồi chất: cơ, rô, chuồn, bích.|Bei Gleichstand zählt die höchste Karte, dann die Farbe: Herz, Karo, Kreuz, Pik.
+Máy theo thì góp bằng bạn, máy úp mất phần gà. Máy chỉ nhìn bài của nó.|Ein mitgehender Bot setzt so viel wie du; ein passender Bot verliert seinen Einsatz. Bots sehen nur ihre Karten.
+Người thắng nhận #% cả gà, làm tròn xuống.|Der Gewinner erhält #% des Pots, abgerundet.
 `);

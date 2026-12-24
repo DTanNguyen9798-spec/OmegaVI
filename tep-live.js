@@ -3,7 +3,7 @@
 // test/tep-live.test.js bao loi khi index.html, admin.html goi tep chua khai, hay khi LIVE co duong API chua duyet.
 const TRANG = ['index.html', 'admin.html', 'style.css', 'admin.css', 'config.js', 'art.js', 'sym.js', 'app.js', 'fx.js', 'games.js', 'mini.js', 'admin.js', 'admin-qt.js', 'admin-qt.css', 'baocao-tinh.js', 'admin-bc.js', 'admin-pt.js'];
 const G = [
-  'anh.css', 'anh.js', 'audio.js', 'baicao.css', 'baicao.js', 'ban.css', 'ban.js', 'baucua.css', 'baucua.js', 'bay.css', 'bay.js', 'caothap.css',
+  'anh.css', 'anh.js', 'audio.js', 'baicao.css', 'baicao.js', 'lieng.css', 'lieng.js', 'ban.css', 'ban.js', 'baucua.css', 'baucua.js', 'bay.css', 'bay.js', 'caothap.css',
   'caothe.css', 'caothe.js', 'demla.js', 'dohoa.css', 'dohoa.js', 'en.js', 'giaodien.css', 'hanhdong.css', 'khongoc.css', 'khongoc.js', 'leothap.css',
   'leothap.js', 'live.css', 'live.js', 'longho.css', 'luoi.css', 'luoi.js', 'net.js', 'ngang.css', 'nohu.css', 'nohu.js', 'phom.css', 'phom.js',
   'phu.js', 'poker.css', 'poker.js', 'pokerdoi.css', 'pokerdoi.js', 'quangcao.css', 'quangcao.js', 'quay.css', 'quay.js', 'loto.css', 'loto.js', 'sanhqt.css', 'sanhqt.js',

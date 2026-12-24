@@ -1768,4 +1768,23 @@ Số dư đã tới mức dừng, tự bắn đã tắt|残高が停止ライン
 : chọn số viên (mặc định #) và mức số dư để dừng, mỗi viên vẫn trừ chip như thường.|:発射数(初期値 #)と停止する残高を選びます。1発ごとに通常どおりチップがかかります。
 Xem ngay|今すぐ見る
 Tạo xong sẽ hiện mã khôi phục một lần: chép lại để dùng khi quên mật khẩu.|登録後に復旧コードが一度だけ表示されます。パスワードを忘れたときのために書き留めてください。
+Liêng|リエン
+Úp|フォールド
+Theo gà|コール
+Tố|レイズ
+Theo gà #|コール #
+Tố #|レイズ #
+Gà #|ポット #
+Ba lá đấu ba máy|３枚で３体のボットと勝負
+Đến lượt bạn: úp, theo hay tố|あなたの番：フォールド、コール、レイズ
+Bạn úp bài|フォールドしました
+Máy thắng ván|ボットの勝ち
+Bạn thắng ván|あなたの勝ち
+Sáp|スリーカード
+Ảnh|絵札
+Bạn và ba máy mỗi bên ba lá. Đặt gà một mức, xem bài rồi chọn úp, theo (thêm # mức) hoặc tố (thêm # mức).|あなたと３体のボットに３枚ずつ配ります。１口をポットに置き、手札を見てフォールド、コール（# 口追加）、レイズ（# 口追加）を選びます。
+Sáp (ba lá cùng số) lớn nhất, rồi Liêng (ba lá liên tiếp, Q K A lớn nhất, A # # nhỏ nhất), rồi Ảnh (ba lá J, Q, K), cuối cùng tính điểm hàng đơn vị.|スリーカードが最強、次にリエン（連続する３枚、Q K A が最高、A # # が最低）、次に絵札３枚（J、Q、K）、それ以外は合計点の一の位です。
+Bằng nhau thì so lá to nhất, rồi chất: cơ, rô, chuồn, bích.|同じ場合は一番高い札、次にスート：ハート、ダイヤ、クラブ、スペードの順。
+Máy theo thì góp bằng bạn, máy úp mất phần gà. Máy chỉ nhìn bài của nó.|コールしたボットはあなたと同額を出し、フォールドしたボットは参加料を失います。ボットは自分の札しか見ません。
+Người thắng nhận #% cả gà, làm tròn xuống.|勝者はポットの #% を受け取ります（切り捨て）。
 `);

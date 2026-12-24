@@ -1768,4 +1768,23 @@ Số dư đã tới mức dừng, tự bắn đã tắt|Saldo mencapai batas ber
 : chọn số viên (mặc định #) và mức số dư để dừng, mỗi viên vẫn trừ chip như thường.|: pilih jumlah tembakan (bawaan #) dan saldo untuk berhenti; tiap tembakan tetap memakai chip.
 Xem ngay|Lihat sekarang
 Tạo xong sẽ hiện mã khôi phục một lần: chép lại để dùng khi quên mật khẩu.|Setelah akun dibuat, kode pemulihan tampil satu kali: catat untuk dipakai jika lupa kata sandi.
+Liêng|Lieng
+Úp|Lipat
+Theo gà|Ikut
+Tố|Naikkan
+Theo gà #|Ikut #
+Tố #|Naikkan #
+Gà #|Pot #
+Ba lá đấu ba máy|Tiga kartu lawan tiga bot
+Đến lượt bạn: úp, theo hay tố|Giliran Anda: lipat, ikut, atau naikkan
+Bạn úp bài|Anda melipat
+Máy thắng ván|Bot memenangkan ronde
+Bạn thắng ván|Anda memenangkan ronde
+Sáp|Tiga sama
+Ảnh|Kartu gambar
+Bạn và ba máy mỗi bên ba lá. Đặt gà một mức, xem bài rồi chọn úp, theo (thêm # mức) hoặc tố (thêm # mức).|Anda dan tiga bot masing-masing mendapat tiga kartu. Pasang satu taruhan ke pot, lihat kartu, lalu pilih lipat, ikut (tambah # taruhan) atau naikkan (tambah # taruhan).
+Sáp (ba lá cùng số) lớn nhất, rồi Liêng (ba lá liên tiếp, Q K A lớn nhất, A # # nhỏ nhất), rồi Ảnh (ba lá J, Q, K), cuối cùng tính điểm hàng đơn vị.|Tiga sama paling tinggi, lalu Lieng (tiga berurutan, Q K A tertinggi, A # # terendah), lalu tiga kartu gambar (J, Q, K), selain itu digit terakhir jumlah poin.
+Bằng nhau thì so lá to nhất, rồi chất: cơ, rô, chuồn, bích.|Jika seri, bandingkan kartu tertinggi lalu jenis: hati, wajik, keriting, sekop.
+Máy theo thì góp bằng bạn, máy úp mất phần gà. Máy chỉ nhìn bài của nó.|Bot yang ikut memasang sebesar Anda; bot yang melipat kehilangan taruhannya. Bot hanya melihat kartunya sendiri.
+Người thắng nhận #% cả gà, làm tròn xuống.|Pemenang mendapat #% dari pot, dibulatkan ke bawah.
 `);
