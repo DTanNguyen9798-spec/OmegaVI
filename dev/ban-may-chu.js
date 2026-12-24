@@ -87,6 +87,8 @@ function taoBan({ audit, Err, pub, nay = Date.now, playerOf = () => null, vanDo 
     if (l === 'cho') { if (b.han?.ghe !== g.turn) b.han = { ghe: g.turn, den: nay() + CHO }; } else b.han = b.nuoc = null;
     return l;
   }
+  // Chup phan chia(), buoc(), may() se lay di; ham tra ve dat lai nhu cu (lenh bi tu choi, giao dich huy)
+  function chup(pid, tro) { const b = cuaNguoi(pid, tro); if (!b) return null; const { dat, loi, nuoc, han } = b, rut = [...b.rut]; return () => Object.assign(b, { dat, loi, nuoc, han, rut }); }
   const sau = (pid, tro, kq, ep) => { const b = cuaNguoi(pid, tro); if (b) b.cuoi = { kq, ep }; };
   // Trang thai ban doc tu van may chu giu; tt: phan trinh duyet gui, chi dung khi van do trinh duyet giu
   function docVan(b) {
@@ -204,7 +206,7 @@ function taoBan({ audit, Err, pub, nay = Date.now, playerOf = () => null, vanDo 
   }
 
   return {
-    chia, buoc, may, sau,
+    chia, buoc, may, sau, chup,
     routes: {
       'POST /api/dev/ban/nhip': pub(65536, nhip),
       'POST /api/dev/ban/lay': pub(1024, layLenh),

@@ -147,7 +147,7 @@ function gan({ store, Err, admin, qt, cfg, reason }) {
   // Tong moi su kien co suat con co the phat. Su kien khong co tran tong (co tu truoc) thi khong tinh duoc nen bo qua
   function conPhat() {
     const quay = quayToiDa();
-    return cfg().promos.filter(p => p.suat).map(p => phatThem(p, null, q('SELECT COUNT(*) n FROM claims WHERE promo = ?').get(p.id).n, quay, apCao));
+    return [(qt.phat.luotKm?.() ?? 0) * quay, ...cfg().promos.filter(p => p.suat).map(p => phatThem(p, null, q('SELECT COUNT(*) n FROM claims WHERE promo = ?').get(p.id).n, quay, apCao))]; // luotKm: luot quay con trong cac bo ma khuyen mai (khuyenmai.js)
   }
   Object.assign(qt.phat, { duyet, diemDanh, vongQuay, sk, cong, giaiToiDa, quayToiDa, apCao });
 
@@ -172,7 +172,8 @@ function gan({ store, Err, admin, qt, cfg, reason }) {
     return o;
   }
   // Nguon khong co tong suat (diem danh, vong quay moi ngay, su kien chua khai suat): khong tinh duoc tong phat nen moi lan NANG deu can nguoi thu hai, tru khi co tran
-  // may chu moi ngay (khi do tinh bang chinh tran). Nang: muc nao cao hon, hay tran noi hon, lan dang BAT gan nhat va cao hon muc goc. Tat thi khong phai nang; bat lai thi so nhu tren
+  // may chu moi ngay (khi do tinh bang tran x NGAY_TRAN). Nang: muc nao cao hon, hay tran noi hon, lan dang BAT gan nhat va cao hon muc goc. Tat thi khong phai nang; bat lai thi so nhu tren
+  const NGAY_TRAN = 30; // tran lap lai moi ngay va dung mai, khong phai phat mot lan: tinh nhu phat het tran trong 30 ngay
   function nang(k, moi, tu) {
     if (!moi.bat || !(k.promo ? !k.promo.suat : ['diemdanh', 'vongquay'].includes(k.id))) return false;
     const that = m => m.muc ?? skMoc(k.promo).map(x => x.amount), noi = (a, b) => b !== null && (a === null || a > b);
@@ -227,7 +228,7 @@ function gan({ store, Err, admin, qt, cfg, reason }) {
       audit(c.admin.name, 'Đổi mức phát chip', `${k.ten} (${k.khoa}): ${chuMuc(cu)} → ${chuMuc(moi)}. Áp từ ${new Date(tu).toLocaleString('vi-VN')}. Lý do: ${lydo}`);
       const muc_ = m => m.muc ?? (k.promo ? skMoc(k.promo).map(x => x.amount) : null), so = m => `${muc_(m)?.map(vi).join('/') ?? 'theo sự kiện'} (${m.capMay === null ? 'không có trần ngày' : `trần ngày ${vi(m.capMay)}`})`;
       return { tu, khongTran: len && moi.capMay === null, mota: `, ${k.ten}: ${so(cu)} → ${so(moi)}, áp từ ${new Date(tu).toLocaleString('vi-VN')}`,
-        them: conPhat().reduce((s, n, i) => s + Math.max(0, n - truoc[i]), 0) + (len ? moi.capMay ?? 0 : 0) }; // them: phongthu.js dem vao han muc va muc can nguoi thu hai duyet, chung voi lenh sua su kien
+        them: conPhat().reduce((s, n, i) => s + Math.max(0, n - truoc[i]), 0) + (len ? (moi.capMay ?? 0) * NGAY_TRAN : 0) }; // them: phongthu.js dem vao han muc va muc can nguoi thu hai duyet, chung voi lenh sua su kien
     }),
     'POST /api/admin/phat/huy': admin(c => {
       const x = Number.isSafeInteger(c.body.id) && q('SELECT * FROM phat_doi WHERE id = ? AND tu > ? AND id NOT IN (SELECT doi FROM phat_huy)').get(c.body.id, Date.now());

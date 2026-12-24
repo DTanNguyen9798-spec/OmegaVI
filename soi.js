@@ -156,7 +156,8 @@ const LG_LAN = { __proto__: null, up: 1, theo: 2, to: 4 }; // tong cuoc theo nuo
 const TU = {
   lieng(g, a) {
     if (g.bet !== g.muc * (g.done ? LG_LAN[g.nuoc] : 1)) return `tổng cược ${g.bet} không khớp mức ${g.muc} và nước đã đi`;
-    const cu = mo(a) ? a : null; if (!cu && (!lgSo.du(g) || !lgSo.capDu(g)) || cu && g.done && lgSo.du(cu) && !lgSo.du(g)) return 'thiếu bài hoặc cấp của máy';
+    // Ban cu co van thieu truong: chi mien khi ban truoc la CHINH van nay va von da thieu dung truong do
+    const cu = mo(a) && a.muc === g.muc && bang(a.me, g.me) && bang(a.tay, g.tay) ? a : null, thieu = k => !lgSo[k](g) && !(cu && !lgSo[k](cu)); if (thieu('du') || thieu('capDu')) return 'thiếu bài hoặc cấp của máy';
     if (!lgSo.du(g)) return '';
     const la = [g.me, ...g.tay].flat(); if (new Set(la.map(String)).size !== 12 || !la.every(([b, c]) => Number.isInteger(b) && b >= 2 && b <= 14 && Number.isInteger(c) && c >= 0 && c <= 3)) return 'mười hai lá không hợp lệ';
     if (!g.done) return '';

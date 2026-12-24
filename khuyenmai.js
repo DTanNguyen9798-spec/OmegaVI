@@ -10,7 +10,7 @@ const lui = (d, n) => { const a = new Date(`${d}T12:00:00`); a.setDate(a.getDate
 const moc = (d, cong = 0) => { const a = new Date(`${d}T00:00:00`); a.setDate(a.getDate() + cong); return a.getTime(); };
 const laNgay = v => typeof v === 'string' && /^\d{4}-\d\d-\d\d$/.test(v) && !isNaN(Date.parse(v));
 
-function gan({ store, Err, player, admin, getPlayer, reason, cfg, them }) {
+function gan({ store, Err, player, admin, getPlayer, reason, cfg, them, qt }) {
   const { db, q, audit } = store, loi = (s, m) => { throw new Err(s, m); }, gt = them.find(x => x.cau);
   const chiThem = b => `CREATE TRIGGER IF NOT EXISTS ${b}_upd BEFORE UPDATE ON ${b} BEGIN SELECT RAISE(ABORT, 'so chi them'); END; CREATE TRIGGER IF NOT EXISTS ${b}_del BEFORE DELETE ON ${b} BEGIN SELECT RAISE(ABORT, 'so chi them'); END;`;
   db.exec(`CREATE TABLE IF NOT EXISTS km_bo(id INTEGER PRIMARY KEY AUTOINCREMENT, ten TEXT NOT NULL, reward TEXT NOT NULL, amount INTEGER NOT NULL, luot INTEGER NOT NULL, moiDaiLy INTEGER NOT NULL, tong INTEGER NOT NULL, moiNguoi INTEGER NOT NULL, tu TEXT NOT NULL, den TEXT NOT NULL, chiNhanh INTEGER NOT NULL, bat INTEGER NOT NULL, caps TEXT NOT NULL, dl TEXT NOT NULL, at INTEGER NOT NULL);
@@ -22,6 +22,8 @@ function gan({ store, Err, player, admin, getPlayer, reason, cfg, them }) {
     CREATE INDEX IF NOT EXISTS km_dung_pid ON km_dung(pid, bo);
     CREATE TABLE IF NOT EXISTS km_nk(id INTEGER PRIMARY KEY AUTOINCREMENT, at INTEGER NOT NULL, vai TEXT NOT NULL, ai TEXT NOT NULL, viec TEXT NOT NULL, bo INTEGER, ma TEXT, nd TEXT NOT NULL);
     ${['km_dung', 'km_nk'].map(chiThem).join('\n')}`);
+  // tinh: so luot nhan cua bo da tinh vao han muc va muc can nguoi thu hai duyet. Bo co truoc cot nay la 0
+  if (!q("SELECT 1 FROM pragma_table_info('km_bo') WHERE name = 'tinh'").get()) db.exec('ALTER TABLE km_bo ADD COLUMN tinh INTEGER NOT NULL DEFAULT 0');
   const nk = (vai, ai, viec, bo, ma, nd = '') => q('INSERT INTO km_nk(at, vai, ai, viec, bo, ma, nd) VALUES(?, ?, ?, ?, ?, ?, ?)').run(Date.now(), vai, ai, viec, bo, ma, nd);
   const ten = pid => pid == null ? null : q('SELECT name FROM players WHERE id = ?').get(pid)?.name ?? `#${pid}`;
   const tim = v => { const p = typeof v === 'string' && q("SELECT id FROM players WHERE key = ? AND loai = 'nguoi'").get(v.normalize('NFKC').trim().toLowerCase()); if (!p) loi(404, `Không thấy người chơi ${String(v).slice(0, 30)}.`); return p.id; };
@@ -87,6 +89,15 @@ function gan({ store, Err, player, admin, getPlayer, reason, cfg, them }) {
     }
     return ds;
   }
+  // Suc chua: ma da tao giu so luot cua no, cac ma con duoc tao tinh theo so luot toi da cua bo. Dai ly tao ma trong bo khong lam so nay tang nen khong phai xin
+  const luotMa = id => q('SELECT TOTAL(luot) n FROM km_ma WHERE bo = ?').get(id).n, sucChua = b => luotMa(b.id) + Math.max(0, b.tong - demMa(b.id)) * b.luot;
+  // Gia mot luot nhan: chip hay diem, luot quay tinh theo o cao nhat (nhu su kien, phongthu.js)
+  const giaLuot = b => b.amount * (b.reward === 'spin' ? qt.phat.quayToiDa?.() ?? 100 : 1);
+  // Luot quay con co the phat tu moi bo: phat-dev.js tinh them khi nang o cao nhat
+  qt.phat.luotKm = () => q("SELECT * FROM km_bo WHERE reward = 'spin'").all().reduce((s, b) => s + b.amount * Math.max(0, sucChua(b) - q('SELECT COUNT(*) n FROM km_dung WHERE bo = ?').get(b.id).n), 0);
+  // Dau cua bo: lenh cho duyet khong de len bo vua bi nguoi khac sua hay tat
+  const dauBo = b => crypto.createHash('sha256').update(JSON.stringify(COT.map(k => b[k]))).digest('hex'), dongBo = id => q('SELECT * FROM km_bo WHERE id = ?').get(id);
+  const vi = n => n.toLocaleString('vi-VN'), DV = { chip: 'chip', point: 'điểm', spin: 'lượt quay' }, lenhKm = mota => ({ dem: (c, r) => r.them, lenh: { so: (c, r) => r.them, nhan: () => 'sk', mota, xin: c => { const x = c.body.bo; if (x?.id != null) x.cu ??= dauBo(dongBo(x.id)); } } }); // 'sk': cong chung mot muc voi moi su kien
   const dsMa = (dk, ts, gioiHan = 200, bo_ = 0) => q(`SELECT m.ma, m.bo, b.ten, b.reward, b.amount, m.chu, m.nhan, m.luot, m.han, m.khoa, m.at, (SELECT COUNT(*) FROM km_dung d WHERE d.ma = m.ma) daDung FROM km_ma m JOIN km_bo b ON b.id = m.bo ${dk} ORDER BY m.at DESC, m.ma LIMIT ? OFFSET ?`).all(...ts, gioiHan, bo_).map(x => ({ ...x, chu: ten(x.chu), nhan: ten(x.nhan) }));
 
   // ---- Khoang ngay ----
@@ -203,22 +214,26 @@ function gan({ store, Err, player, admin, getPlayer, reason, cfg, them }) {
         baoCao: tomTat(tu, den), truoc: tomTat(lui(tu, Math.round(dai)), lui(tu, 1)),
       };
     }),
-    'POST /api/admin/km/bo': admin(c => {
+    'POST /api/admin/km/bo': { ...admin(c => {
       const x = c.body.bo, cu = x?.id != null ? bo(x.id) : null, o = docBo(x, cu);
+      if (cu && x.cu != null && x.cu !== dauBo(dongBo(cu.id))) loi(409, 'Bộ mã này vừa được người khác sửa. Tải lại trang rồi làm lại.');
       let id = cu?.id;
       if (cu) q(`UPDATE km_bo SET ${COT.map(k => k + ' = ?').join(', ')} WHERE id = ?`).run(...COT.map(k => o[k]), id);
       else id = Number(q(`INSERT INTO km_bo(${COT.join(', ')}, at) VALUES(${COT.map(() => '?').join(', ')}, ?)`).run(...COT.map(k => o[k]), Date.now()).lastInsertRowid);
       nk('qt', c.admin.name, cu ? 'Sửa bộ mã' : 'Tạo bộ mã', id, null, JSON.stringify(o)); audit(c.admin.name, cu ? 'Sửa bộ mã khuyến mãi' : 'Tạo bộ mã khuyến mãi', `#${id} ${o.ten}: ${JSON.stringify(o)}`);
-      return { id };
-    }),
-    'POST /api/admin/km/tao': admin(c => {
+      // Dang tat thi chua ai tao hay doi duoc: tinh luc bat. Ha roi nang lai trong muc da tinh thi khong tinh them
+      const b = dongBo(id), chua = sucChua(b), them = b.bat ? Math.max(0, chua - b.tinh) * giaLuot(b) : 0; if (b.bat && chua > b.tinh) q('UPDATE km_bo SET tinh = ? WHERE id = ?').run(chua, id);
+      return { id, them };
+    }), ...lenhKm(c => { const b = c.body.bo; return `${b.id != null ? 'Sửa' : 'Tạo'} bộ mã khuyến mãi "${b.ten.trim()}": ${vi(b.amount)} ${DV[b.reward]} × ${vi(b.luot)} lượt × ${vi(b.tong)} mã, phần tăng thêm`; }) },
+    'POST /api/admin/km/tao': { ...admin(c => {
       const b = bo(c.body.bo), { so, luot, han = '', chu = '', nhan = '' } = c.body;
       const dl = chu === '' ? null : tim(chu), ai = nhan === '' ? null : tim(nhan);
       if (ai != null && dangKhoa(q, ai)) loi(403, 'Người này đang tự khóa đặt cược, không gán mã khuyến mãi riêng được.');
-      const ds = taoMa(b, { so, luot, han, chu: dl, nhan: ai });
+      const truoc = Math.max(b.tinh, luotMa(b.id)), ds = taoMa(b, { so, luot, han, chu: dl, nhan: ai }), them = Math.max(0, luotMa(b.id) - truoc) * giaLuot(b); // chi bo chua tinh (co tu truoc, hay dang tat) moi con phan them
+      if (them) q('UPDATE km_bo SET tinh = ? WHERE id = ?').run(luotMa(b.id), b.id);
       nk('qt', c.admin.name, 'Tạo mã', b.id, null, `${ds.length} mã${dl == null ? '' : `, giao đại lý #${dl}`}${ai == null ? '' : `, cho #${ai}`}: ${ds.join(' ')}`); audit(c.admin.name, 'Tạo mã khuyến mãi', `${b.ten}: ${ds.length} mã`);
-      return { ds };
-    }),
+      return { ds, them };
+    }), ...lenhKm(c => { const b = bo(c.body.bo); return `Tạo ${vi(c.body.so)} mã trong bộ "${b.ten}", mỗi mã ${vi(c.body.luot)} lượt × ${vi(b.amount)} ${DV[b.reward]}`; }) },
     'GET /api/admin/km/ma': admin(c => {
       const dk = [], ts = [], v = (c.query.get('q') || '').trim(), t = Math.max(0, Math.min(1e6, parseInt(c.query.get('trang')) || 0));
       if (c.query.get('bo')) { dk.push('m.bo = ?'); ts.push(parseInt(c.query.get('bo')) || 0); }

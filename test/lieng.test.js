@@ -84,6 +84,12 @@ test('soi.js: tính lại người thắng và máy theo hay úp từ bốn tay 
     const r = thu('up', b => { b.win = 0; lai(b); }, { giua }); assert.ok(r.ma.length, 'úp mà khai thắng');
   }
   assert.ok(n > 200);
+  // Chi mien cho chinh van do cu von thieu truong: van khac chia sau do ma thieu cap may, hay bo cap may cua van dang co, deu bi ghi
+  for (let i = 0; i < 20; i++) {
+    const a = J(`lgMoi(${muc}, deck())`), b = JSON.parse(g.run(`(() => { const x = lgMoi(${muc}, deck()); lgDi(x, 'to'); delete x.capMay; return JSON.stringify(x); })()`)), a2 = structuredClone(a); delete a2.capMay;
+    for (const cu of [a, a2]) assert.ok(soi(w({ chip: DAU - muc, live: { lieng: cu } }), w({ chip: DAU - muc + b.back - b.bet, played: 2, log: [['lieng', b.back - b.bet], ['lieng', -muc]], live: { lieng: b } })).some(x => x.ma === 'van_do' && /thiếu bài/.test(x.nd)), 'ván hai thiếu cấp máy');
+  }
+  assert.ok(thu('theo', b => { delete b.capMay; }).ma.includes('van_do'));
   assert.ok(thu('theo', b => { delete b.tay; b.win = 0; lai(b); }).ma.includes('van_do'), 'xóa bài máy của ván đang dở'); assert.ok(thu('theo', b => { b.capMay = [null, 1, 1, 1]; }).ma.includes('van_do'), 'đổi cấp máy giữa ván');
   assert.ok(thu('theo', b => { b.me = b.tay[0]; }, { giua: false }).ma.includes('van_do'), 'hai người cầm cùng lá');
 });

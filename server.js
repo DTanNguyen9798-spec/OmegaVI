@@ -120,15 +120,45 @@ function cleanPromo(x, promos) {
 }
 
 // ---- Mat khau, ten ----
-// Bam mat khau ton 32 MB va chiem luong phu moi lan: chan hang doi dai de do mat khau don dap khong lam nghen ca trang
-let dangBam = 0;
-async function hashPass(pass, salt) {
-  if (dangBam >= 64) throw new Err(503, 'Máy chủ đang bận, đợi vài giây rồi thử lại.');
-  dangBam++; try { return await scrypt(pass.normalize('NFKC'), salt, 32, { N: 32768, r: 8, p: 1, maxmem: 128 * 1024 * 1024 }); } finally { dangBam--; }
+// Bam mat khau ton 32 MB va chiem luong phu moi lan: chi chay vai viec cung luc, con lai xep hang, de do mat khau don dap khong lam nghen ca trang.
+// Ba lan: 'qt' quan tri, 'dn' dang nhap va doi mat khau, 'dk' dang ky. Dang ky chi duoc 1 trong 5 luot khi hai lan kia con nguoi, nen dang ky ao don dap khong chan nguoi dang nhap.
+// Trong mot lan moi mang mot luot (mang nao dong thi chi cham mang do), cung mang thi ai truoc duoc truoc. Uoc phai cho qua choToiDa thi tu choi ngay kem so giay nen thu lai
+const LUOT_BAM = [['qt', 'dn', 'dk'], ['dn', 'qt', 'dk'], ['qt', 'dn', 'dk'], ['dn', 'qt', 'dk'], ['dk', 'dn', 'qt']];
+function taoHang(chay, { dongThoi, choToiDa = 25000 }) {
+  const lan = { qt: new Map(), dn: new Map(), dk: new Map() }, so = { qt: 0, dn: 0, dk: 0 }; let dang = 0, nhip = 0, tb = 100; // tb: mot lan bam mat bao nhieu ms, do theo may dang chay
+  const uoc = l => (dang + so.qt + so.dn + (l === 'dk' ? so.dk : 0)) * tb / dongThoi;
+  function xem(l, mang = '', toiDa = Infinity) { // goi truoc khi tru luot thu, captcha...: bi tu choi vi dong thi khong mat gi
+    const u = uoc(l); if (u <= choToiDa && (lan[l].get(mang)?.length ?? 0) < toiDa) return;
+    throw new Err(503, 'Đang có nhiều người cùng vào. Đợi vài giây rồi thử lại.', { cho: Math.min(15, Math.max(2, Math.ceil(u / 2000))) });
+  }
+  function lay() {
+    const l = LUOT_BAM[nhip++ % 5].find(x => so[x]); if (!l) return null;
+    const [mang, ds] = lan[l].entries().next().value, v = ds.shift(); so[l]--; lan[l].delete(mang); if (ds.length) lan[l].set(mang, ds); // xep mang nay xuong cuoi
+    return v;
+  }
+  function tiep() {
+    for (let v; dang < dongThoi && (v = lay());) {
+      v.res?.off('close', v.bo); dang++; const t = performance.now();
+      chay(...v.a).then(v.ok, v.no).finally(() => { dang--; tb += (performance.now() - t - tb) / 10; tiep(); });
+    }
+  }
+  return {
+    xem,
+    them(l, mang, a, { toiDa, res } = {}) { // res: khach dong trang trong luc cho thi bo khoi hang, khong bam uong
+      xem(l, mang, toiDa);
+      return new Promise((ok, no) => {
+        const v = { a: [].concat(a), ok, no, res, bo: () => { const ds = lan[l].get(mang), i = ds?.indexOf(v) ?? -1; if (i < 0) return; ds.splice(i, 1); so[l]--; if (!ds.length) lan[l].delete(mang); no(new Err(499, 'Khách đã đóng kết nối.')); } };
+        if (!lan[l].has(mang)) lan[l].set(mang, []); lan[l].get(mang).push(v); so[l]++; res?.once('close', v.bo); tiep();
+      });
+    },
+  };
 }
+// Chua lai it nhat mot luong phu (libuv co 4) cho doc tep va nen, va mot nhan cho vong lap chinh
+const BAM = taoHang((pass, salt) => scrypt(pass, salt, 32, { N: 32768, r: 8, p: 1, maxmem: 128 * 1024 * 1024 }), { dongThoi: Math.min(3, Math.max(2, require('node:os').availableParallelism() - 1)) });
+const hashPass = async (pass, salt, { lan = 'dn', mang = '', ...o } = {}) => BAM.them(lan, mang, [pass.normalize('NFKC'), salt], o);
 const DUMMY = crypto.randomBytes(16);
-async function checkPass(pass, row) { // ten khong ton tai van bam mot lan de thoi gian tra loi nhu nhau
-  const h = await hashPass(pass, row?.salt ?? DUMMY);
+async function checkPass(pass, row, o) { // ten khong ton tai van bam mot lan de thoi gian tra loi nhu nhau
+  const h = await hashPass(pass, row?.salt ?? DUMMY, o);
   return !!row && crypto.timingSafeEqual(h, row.hash);
 }
 function cleanName(v) {
@@ -223,7 +253,7 @@ function limiter() {
 
 function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limits = {}, dev = null, noHu = false, live: caiLive = {}, proxy = false, bat2Lop = https, inRa = false, guiNgoai = null } = {}) { // dev: chi dev.js truyen vao
   const store = openDb(dir, !!dev), { q, tx, audit } = store, lim = limiter();
-  const LIM = { register: 10, login: 5, loginIp: 30, loginName: 50, code: 10, codeIp: 40, hai: 8, ip: dev ? Infinity : 6000, nguoi: dev ? Infinity : 900, phienChoi: 10, nghiQt: 60, hanMuc: 2e6, canDuyet: 1e7, baoChinh: 1e7, baoThang: 1e7, baoSai: 200, baoDangKy: 8, trung: 5, trungNgay: 15, ...limits }; // ip, nguoi: so lenh API moi phut; nghiQt: phut
+  const LIM = { register: 10, login: 5, loginIp: 30, loginName: 50, code: 10, codeIp: 40, hai: 8, ip: dev ? Infinity : 6000, nguoi: dev ? Infinity : 900, bamMang: dev ? Infinity : 30, phienChoi: 10, nghiQt: 60, hanMuc: 2e6, canDuyet: 1e7, baoChinh: 1e7, baoThang: 1e7, baoSai: 200, baoDangKy: 8, trung: 5, trungNgay: 15, ...limits }; // ip, nguoi: so lenh API moi phut; nghiQt: phut; bamMang: so lan bam mat khau cung cho cua mot mang
   const MOI = dev ? 'DEV' : 'LIVE'; // co moi truong, hien o trang quan tri, trang Dev va API trang thai
   // Trinh duyet dung chung cookie cho moi cong cua localhost: ban Dev dat ten rieng de khong da phien cua ban Live
   const DUOI = dev ? '_dev' : '', COOKIE = { p: ['ov_choi' + DUOI, '/api', 30 * DAY], a: ['ov_quantri' + DUOI, '/api/admin', DAY / 2] };
@@ -266,10 +296,11 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
     const { name, pass } = c.body;
     if (typeof name !== 'string' || typeof pass !== 'string' || name.length > 60 || pass.length > 128) bad('Sai tên hoặc mật khẩu.');
     const key = name.normalize('NFKC').trim().toLowerCase();
+    const lan = kind === 'a' ? 'qt' : 'dn', mang = PT.mang(c.ip); BAM.xem(lan, mang, LIM.bamMang); // dong qua thi bao thu lai truoc khi tru luot
     const keys = [[`${kind}ip:${PT.mang(c.ip)}`, LIM.loginIp], [`${kind}ni:${PT.mang(c.ip)}:${key}`, LIM.login], [`${kind}n:${key}`, LIM.loginName]];
     keys.forEach(([k, n]) => lim.take(k, n, 15 * 60000));
     const table = kind === 'p' ? 'players' : 'admins', row = q(`SELECT * FROM ${table} WHERE key = ?`).get(key);
-    if (!await checkPass(pass, row)) {
+    if (!await checkPass(pass, row, { lan, mang, toiDa: LIM.bamMang, res: c.res })) {
       pt.nguoiSai(); if (kind === 'a' && row) { audit(row.name, 'Đăng nhập sai', `Từ ${c.ip}`); pt.saiQuanTri(c, row.name); }
       throw new Err(401, 'Sai tên hoặc mật khẩu.');
     }
@@ -351,6 +382,7 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
     'POST /api/register': pub(65536, async c => {
       const name = cleanName(c.body.name), pass = cleanPass(c.body.pass), w = c.body.w == null || dev ? blank() : cleanW(c.body.w); // Dev: khach choi vi rieng, khong mang chip vao tai khoan
       if (PT.tenGia(name)) bad('Tên này dễ nhầm với nhân viên của trang. Chọn tên khác.'); if (PT.matKhauYeu(pass, name)) bad('Mật khẩu này quá dễ đoán. Chọn câu dài hơn.');
+      const mang = PT.mang(c.ip); BAM.xem('dk', mang, LIM.bamMang); // dong qua thi bao thu lai truoc khi tru luot va truoc khi dung mat captcha
       lim.take(`r:${PT.mang(c.ip)}`, LIM.register, 3600000);
       const key = name.toLowerCase(), taken = () => { if (q('SELECT 1 FROM players WHERE key = ?').get(key)) throw new Err(409, 'Tên này đã có người dùng.'); };
       // DEV: kiem captcha TRUOC khi noi ten con hay het (neu sau thi ten con trong duoc hoan luot, do ten khong ton gi).
@@ -359,7 +391,7 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
       const dem = dev ? [[`rt:${PT.mang(c.ip)}`, LIM.trung, 3600000], [`rtn:${PT.mang(c.ip)}`, LIM.trungNgay, DAY]] : [];
       dem.forEach(a => lim.take(...a)); taken(); dem.forEach(([k]) => lim.refund(k));
       them.forEach(x => x.kiemMa?.(c));
-      const salt = crypto.randomBytes(16), hash = await hashPass(pass, salt);
+      const salt = crypto.randomBytes(16), hash = await hashPass(pass, salt, { lan: 'dk', mang, toiDa: LIM.bamMang, res: c.res });
       return tx(() => {
         taken();
         // Qua khach da nhan thi khong nhan lai lan nua sau khi dang ky
@@ -685,5 +717,5 @@ async function main([cmd, ...args]) {
   });
   for (const s of ['SIGINT', 'SIGTERM']) process.once(s, () => { dungLich(); app.close().then(() => process.exit(0)); });
 }
-module.exports = { create, setAdmin, hoiMatKhau, openDb, docNghi, blank, cleanName, Err, GAMES };
+module.exports = { create, taoHang, setAdmin, hoiMatKhau, openDb, docNghi, blank, cleanName, Err, GAMES };
 if (require.main === module) main(process.argv.slice(2)).catch(e => { console.error(e instanceof Err ? e.message : e); process.exit(1); });

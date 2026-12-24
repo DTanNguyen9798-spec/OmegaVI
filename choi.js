@@ -560,6 +560,8 @@ function taoChoi({ store, skTien, Err, player, mine, putW, countPlays, publicCfg
     if (!Object.hasOwn(LUAT, tro) && !Object.hasOwn(NHIEU, tro) && !CA_TRO.includes(tro)) loi(404, 'Trò này chưa chạy ở máy chủ.');
     return { camKet: cb.camKet(c.player.id, tro) };
   };
-  return { routes: { 'POST /api/choi': player(4096, choi), 'GET /api/choi/dieu': player(0, dieuHoi), ...(cb && { 'GET /api/congbang/camket': player(0, hoiCamKet) }) } };
+  // Bai quan tri xep va la da chon nam trong bo nho (dev/ban-may-chu.js), khong theo giao dich: lenh bi tu choi thi tra lai nhu truoc
+  const choiGiuBai = c => { const tra = tay?.chup?.(c.player.id, c.body.tro); try { return choi(c); } catch (e) { tra?.(); throw e; } };
+  return { routes: { 'POST /api/choi': player(4096, choiGiuBai), 'GET /api/choi/dieu': player(0, dieuHoi), ...(cb && { 'GET /api/congbang/camket': player(0, hoiCamKet) }) } };
 }
 module.exports = { taoChoi, LUAT, NHIEU, MAY_BAI, CA_TRO, theoCa, heTaiXiu, tron, xepLaiShoe, hopLuat: L };

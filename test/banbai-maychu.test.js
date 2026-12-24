@@ -120,3 +120,17 @@ test('nguoi khac khong lay duoc lenh ep; khach khong gan duoc ban vao van may ch
   assert.notEqual(r.json.kb, 'epbai'); assert.equal((await m.nhip('baicao')).ep, true, 'lenh van con cho dung nguoi');
   assert.deepEqual((await m.goi('POST', 'dev/ban/lay', { ban: 'may00001-baicao', loai: 'chia' })).json, {});
 });
+
+test('lenh cua nguoi choi bi tu choi thi la quan tri da chon va bo bai da xep con nguyen, lan sau van ra dung', async t => {
+  const m = await mo(t), sai = async r => { const x = await r; assert.equal(x.status, 400, JSON.stringify(x)); };
+  await m.vao('xidach'); await m.qt('dat', 'xidach', { ghe: { 0: { la: [[7, 0], [5, 0]] }, 1: { la: [[10, 0], [6, 0]] } } });
+  await sai(m.choi('xidach', { viec: 'mo', muc: 100, camKet: 'a'.repeat(64) })); // cam ket sai: van khong mo, bo da xep con do
+  let r = await m.choi('xidach', { viec: 'mo', muc: 100 }); assert.deepEqual(r.kq.live.me, [[7, 0], [5, 0]]);
+  await m.qt('rut', 'xidach', { la: [[4, 0]] }); await sai(m.buoc('xidach', 'dung')); // 12 diem, chua duoc dan
+  r = await m.buoc('xidach', 'rut'); assert.deepEqual(r.kq.live.me.at(-1), [4, 0]);
+  await m.vao('caothap'); await m.qt('rut', 'caothap', { la: [[2, 0]] }); await m.choi('caothap', { viec: 'mo', muc: 100 });
+  await m.qt('rut', 'caothap', { la: [[9, 3]] }); await sai(m.buoc('caothap', 'thap')); r = await m.buoc('caothap', 'cao'); assert.deepEqual(r.kq.live.c, [9, 3]);
+  await m.vao('pokerdoi'); r = await m.choi('pokerdoi', { viec: 'mo', muc: 100 }); const co = new Set(r.kq.live.c.map(String)), la = [[2, 0], [3, 1], [4, 2], [5, 3], [6, 0], [7, 1]].find(c => !co.has(String(c)));
+  await m.qt('rut', 'pokerdoi', { la: [la] }); await sai(m.buoc('pokerdoi', 'doi', { giu: [0, 2, 1, 1, 1] })); r = await m.buoc('pokerdoi', 'doi', { giu: [0, 1, 1, 1, 1] }); assert.deepEqual(r.kq.live.c[0], la);
+  await m.vao('baicao'); await m.qt('dat', 'baicao', { ghe: { 1: { mau: 'batay' } } }); await sai(m.choi('baicao', { muc: 100, camKet: 'a'.repeat(64) })); r = await m.choi('baicao', { muc: 100 }); assert.equal(r.kb, 'epbai');
+});

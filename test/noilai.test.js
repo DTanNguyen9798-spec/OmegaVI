@@ -233,3 +233,16 @@ test('Cao The: mat cau tra loi thi ve lai the chua cao, khong noi truoc thang th
   const s = await mo(t), n = await s.sanh(); n.moTro('caothe'); n.mang.hong = mat('ve'); assert.equal((await n.dat('caothe', { muc: 100 })).ok, false); assert.equal(s.van(), 1);
   n.bao.length = 0; n.coMang(); await doi(() => n.ve.length, 'khong ve lai the'); assert.deepEqual(n.ve, [['caothe', 'Đã có mạng lại. Ván đang dở vẫn còn, bạn chơi tiếp được.']]); assert.equal(n.L('w.live.caothe.mo'), false); assert.ok(!n.bao.some(x => /Thắng|Thua|Huề/.test(x)));
 });
+
+test('Casino Live: gui lai cung ma thi gui dung than lenh lan dau, /toi khong bao oan la khong khop', async t => {
+  const s = await mo(t), n = await s.sanh(), T = require('../dev/congbang-tinh.js'), kho = {}; n.L('globalThis').localStorage = { getItem: k => kho[k] ?? null, setItem: (k, v) => { kho[k] = v; } };
+  const luu = () => JSON.parse(kho.ov_camket ?? '{}'), gui = (ma, van = 7) => n.L(`window.fetch('/api/live/dat', { method: 'POST', signal: AbortSignal.timeout(10000), body: JSON.stringify({ uid: 1, ban: 'longho', van: ${van}, ma: '${ma}', cua: { d: 100 } }) })`);
+  let hoi = 0;
+  n.mang.hong = p => p.includes('congbang/live') ? (hoi++, hoi === 1 ? 'treo' : null) : null;
+  // Lan 1: hoi cam ket treo, lenh toi noi khong kem cam ket. Lan 2 cung ma: than phai y het, khong ghi cam ket vao may
+  const than = () => n.mang.gui.filter(([p]) => p === '/api/live/dat').map(([, b]) => JSON.stringify(b));
+  await gui('lenh-lai-0001').catch(() => {}); await gui('lenh-lai-0001').catch(() => {});
+  assert.equal(than().length, 2); assert.equal(than()[0], than()[1]); assert.deepEqual(luu(), {}); assert.equal(hoi, 1, 'gui lai thi khong hoi cam ket nua');
+  assert.equal(T.doiChieu(luu()['live:longho:7'], { live: true, congBang: { trangThai: 'kiem_duoc', camKet: 'x', hatCuaBan: '' } }), 'khong_luu');
+  await gui('lenh-moi-0002').catch(() => {}); assert.equal(hoi, 2, 'lenh khac van hoi cam ket');
+});

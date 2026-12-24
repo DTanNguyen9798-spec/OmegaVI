@@ -226,7 +226,7 @@ function gan({ store, Err, lim, LIM, pub, admin, day, playerOf, getPlayer, reaso
     // Rut lai chip vua tu nap thi khong dem hai lan: cong + rut (nhu cu) va cong + tu vao vi la hai tong rieng, lay tong lon hon
     const goc = pid === null ? tong24('so', 'nhan', nhan) : daCong(pid) + tong24('so', 'nhan', `r:${pid}`), tu = nhan.startsWith('p:') ? tuVao(pid) : 0, ca = tu ? daCong(pid) + tu : 0, t2 = Math.max(goc, ca); if (!batBuoc && t < LIM.canDuyet && t2 < LIM.canDuyet) return;
     const kia = q("SELECT DISTINCT ai FROM pt_tu WHERE nhan IN (?, ?) AND luc > ? AND ai <> ? AND so > 0").all(...cung, Date.now() - 864e5, ai).map(x => x.ai);
-    const e = new Err(409, ''); e.canDuyet = { duong, n, tong: r?.tong, viec: lenh?.mota(c), ct: r?.promos ? moTaSk(suKienCua(c, r), !!c.body.promo.id) : r?.mota, don: `Chưa qua duyệt trong 24 giờ, kể cả lệnh này: người xin ${vi(t)}, ${{ mon: 'mọi món đổi thưởng', sk: 'mọi sự kiện', may: 'các máy' }[nhan] ?? lenh?.tenNhan ?? 'người nhận'} ${vi(t2)}${ca > goc ? ` (có ${vi(tu)} tự vào ví)` : ''}${kia.length ? ` (có phần của ${kia.slice(0, 3).join(', ')})` : ''}` }; throw e; // ca giao dich cua lenh bi huy, server.js goi xinDuyet sau do
+    const e = new Err(409, ''); e.canDuyet = { duong, n, tong: r?.tong, viec: lenh?.mota(c), ct: r?.promos ? moTaSk(suKienCua(c, r), !!c.body.promo.id) : r?.mota, don: `Chưa qua duyệt trong 24 giờ, kể cả lệnh này: người xin ${vi(t)}, ${{ mon: 'mọi món đổi thưởng', sk: 'mọi sự kiện, mã khuyến mãi', may: 'các máy' }[nhan] ?? lenh?.tenNhan ?? 'người nhận'} ${vi(t2)}${ca > goc ? ` (có ${vi(tu)} tự vào ví)` : ''}${kia.length ? ` (có phần của ${kia.slice(0, 3).join(', ')})` : ''}` }; throw e; // ca giao dich cua lenh bi huy, server.js goi xinDuyet sau do
   }
   const suKienCua = (c, r) => { const p = c.body.promo.id ? r.promos.find(x => x.id === c.body.promo.id) : r.promos[0]; return qt.phat.apCao?.(p) ?? p; }; // su kien moi nam dau danh sach
   // Bao nhieu nguoi khac duyet duoc lenh nay
@@ -235,6 +235,7 @@ function gan({ store, Err, lim, LIM, pub, admin, day, playerOf, getPlayer, reaso
     // Sua mon: nho mon dang ra sao luc xin. Tu do toi luc duyet ma ai sua hay tat mon thi lenh cu khong duoc de len
     if (duong.endsWith('/qt/mon') && c.body.mon.id != null) c.body.mon.cu ??= qt.dauMon(c.body.mon.id);
     if (duong === 'POST /api/admin/promo' && c.body.promo.id) c.body.promo.cu ??= dauSk(JSON.parse(q('SELECT json FROM config').get().json).promos.find(p => p.id === c.body.promo.id));
+    layDuong(duong).lenh?.xin?.(c); // ghi vao body ban dang co luc xin, de lenh cho cu khong de len thu vua bi nguoi khac sua
     const a = c.admin, body = JSON.stringify(c.body);
     let id = q("SELECT id FROM pt_duyet WHERE aid = ? AND duong = ? AND body = ? AND tt = 'cho' AND luc > ?").get(a.id, duong, body, Date.now() - HAN_DUYET)?.id;
     if (!id) {

@@ -295,33 +295,33 @@ test('DEV: sự kiện phát thưởng phải có tổng số suất, tính vào
 });
 
 test('DEV: đổi mức phát làm sự kiện đang chạy phát được nhiều hơn thì tính phần thêm vào hạn mức và người thứ hai duyệt', async t => {
-  const m = await mo(t, taoDev, { canDuyet: 10000, hanMuc: 50000 }), p = await m.nguoi('khach_a'), ql = await m.quan('nv_quanly', 'quanly'), sep = await m.quan('sep');
+  const m = await mo(t, taoDev, { canDuyet: 13000, hanMuc: 50000 }), p = await m.nguoi('khach_a'), ql = await m.quan('nv_quanly', 'quanly'), sep = await m.quan('sep');
   const ngayMoi = () => ['pt_tu', 'pt_chip'].forEach(b => m.app.q(`DELETE FROM ${b}`).run()), tong = () => m.app.q('SELECT TOTAL(so) n FROM pt_tu').get().n, duyet = id => sep('POST', 'admin/pt/duyet', { id, ok: true }), ds = () => JSON.parse(m.app.q('SELECT json FROM config').get().json).promos;
   const tao = async x => { const r = await ql('POST', 'admin/promo', { promo: { on: true, type: 'gift', title: 'Thử', desc: '', reward: 'spin', amount: 1, start: '', end: '', goal: 1, suat: 20, ...x } }); assert.equal(r.st, 200, JSON.stringify(r.j)); return ds()[0].id; };
-  const phat = (khoaP, muc, c = ql, them = {}) => c('POST', 'admin/phat', { khoa: khoaP, muc: { bat: true, muc: null, capNguoi: null, capMay: null, ...muc }, reason: 'thử mức', ...them }), vq = (n, ...a) => phat('hd:vongquay', { muc: [10, 20, 30, 50, 80, n], capMay: 100 }, ...a); // có trần ngày 100 nên mỗi lần nâng tính thêm 100
+  const phat = (khoaP, muc, c = ql, them = {}) => c('POST', 'admin/phat', { khoa: khoaP, muc: { bat: true, muc: null, capNguoi: null, capMay: null, ...muc }, reason: 'thử mức', ...them }), vq = (n, ...a) => phat('hd:vongquay', { muc: [10, 20, 30, 50, 80, n], capMay: 100 }, ...a); // có trần ngày 100: mỗi lần nâng tính thêm 30 ngày, 3.000
   const nay = khoaP => { const x = m.app.q('SELECT sau FROM phat_doi WHERE khoa = ? ORDER BY id DESC LIMIT 1').get(khoaP); return x && JSON.parse(x.sau).muc; };
   const spin = await tao({}); assert.equal(tong(), 2000); assert.equal((await p('POST', 'claim', { uid: p.id, ver: m.app.q('SELECT ver FROM players WHERE id = ?').get(p.id).ver, id: spin })).st, 200); // con 19 suat
-  // Ha muc thi khong tinh. O cao nhat 100 len 500: 19 x 400 = 7.600, cong tran ngay 100
+  // Ha muc thi khong tinh. O cao nhat 100 len 500: 19 x 400 = 7.600, cong tran 100 x 30 ngay
   ngayMoi(); assert.equal((await phat('hd:diemdanh', { muc: Array(7).fill(900) })).st, 200); assert.equal((await phat('hd:vongquay', { muc: [10, 10, 10, 10, 10, 100] })).st, 200); assert.equal(tong(), 0);
-  let r = await vq(500); assert.equal(r.st, 200, JSON.stringify(r.j)); assert.equal(r.j.them, 7700); assert.equal(tong(), 7700);
+  let r = await vq(500); assert.equal(r.st, 200, JSON.stringify(r.j)); assert.equal(r.j.them, 10600); assert.equal(tong(), 10600);
   // Them nua la cham muc duyet, quan tri khac cung vay; chua duyet thi muc giu nguyen
   r = await vq(700); assert.equal(r.st, 409, JSON.stringify(r.j)); const don = r.j.choDuyet; assert.ok(don); assert.equal((await vq(800, sep)).st, 409); assert.equal(nay('hd:vongquay').at(-1), 500);
-  assert.match((await sep('GET', 'admin/pt')).j.cho.find(x => x.id === don).mota, /3\.900 chip hay điểm.*Vòng quay.*500.*→.*700/);
-  assert.equal((await duyet(don)).st, 200); assert.equal(nay('hd:vongquay').at(-1), 700); assert.equal(tong(), 7700, 'đã duyệt thì không cộng vào mức');
+  assert.match((await sep('GET', 'admin/pt')).j.cho.find(x => x.id === don).mota, /6\.800 chip hay điểm.*Vòng quay.*500.*→.*700/);
+  assert.equal((await duyet(don)).st, 200); assert.equal(nay('hd:vongquay').at(-1), 700); assert.equal(tong(), 10600, 'đã duyệt thì không cộng vào mức');
   // Ha muc khong tinh; vuot han muc 24 gio cua Quan ly thi Chu lam
   ngayMoi(); assert.equal((await vq(300)).j.them, 0); assert.equal((await vq(5000)).st, 403); assert.equal(tong(), 0);
   // Hen gio: tinh ngay luc hen, va su kien tao sau do tinh theo muc da hen
-  ngayMoi(); r = await vq(400, ql, { tu: Date.now() + 864e5 }); assert.equal(r.j.them, 2000); ngayMoi(); await tao({ suat: 10 }); assert.equal(tong(), 4000);
+  ngayMoi(); r = await vq(400, ql, { tu: Date.now() + 864e5 }); assert.equal(r.j.them, 4900); ngayMoi(); await tao({ suat: 10 }); assert.equal(tong(), 4000);
   // Tat vong quay khong lam su kien moi bi tinh thieu
   assert.equal((await phat('hd:vongquay', { bat: false, muc: [10, 10, 10, 10, 10, 500] })).j.them, 2900); ngayMoi(); await tao({ suat: 10 }); assert.equal(tong(), 5000);
   // Muc rieng cua tung su kien: tang thi tinh; roi tang suat thi tinh theo muc rieng
   ngayMoi(); const chip = await tao({ reward: 'chip', amount: 10, suat: 20 }); assert.equal(tong(), 200); r = await phat('sk:' + chip, { muc: [110] }); assert.equal(r.j.them, 2000);
-  assert.equal((await phat('sk:' + chip, { muc: [1000] })).st, 409); ngayMoi();
+  assert.equal((await phat('sk:' + chip, { muc: [1100] })).st, 409); ngayMoi();
   assert.equal((await ql('POST', 'admin/promo', { promo: { ...ds().find(x => x.id === chip), suat: 40 } })).j.them, 2200); assert.equal((await phat('sk:' + chip, {})).j.them, 0, 'bỏ mức riêng là hạ');
 });
 
 test('DEV: nguồn không có trần (điểm danh, vòng quay, sự kiện không suất): nâng mức luôn cần người thứ hai, có trần ngày thì tính theo trần; hạ, tắt thì không', async t => {
-  const m = await mo(t, taoDev, { canDuyet: 100000, hanMuc: 50000 }), ql = await m.quan('nv_quanly', 'quanly'), sep = await m.quan('sep'), ngayMoi = () => ['pt_tu', 'pt_chip'].forEach(b => m.app.q(`DELETE FROM ${b}`).run());
+  const m = await mo(t, taoDev, { canDuyet: 3000000, hanMuc: 1500000 }), ql = await m.quan('nv_quanly', 'quanly'), sep = await m.quan('sep'), ngayMoi = () => ['pt_tu', 'pt_chip'].forEach(b => m.app.q(`DELETE FROM ${b}`).run());
   const phat = (khoaP, muc, c = ql, them = {}) => c('POST', 'admin/phat', { khoa: khoaP, muc: { bat: true, muc: null, capNguoi: null, capMay: null, ...muc }, reason: 'thử mức', ...them }), duyet = id => sep('POST', 'admin/pt/duyet', { id, ok: true }), so = () => m.app.q('SELECT COUNT(*) n FROM phat_doi').get().n;
   const bay = n => Array(7).fill(n), sau = n => [10, 20, 30, 50, 80, n];
   for (const [k, muc] of [['sk:chao', [501]], ['hd:diemdanh', [...bay(1000).slice(1), 1001]], ['hd:vongquay', sau(110)]]) for (const c of [ql, sep]) for (const x of [{}, { capNguoi: 5 }]) { const r = await phat(k, { muc, ...x }, c); assert.equal(r.st, 409, k + JSON.stringify(r.j)); assert.ok(r.j.choDuyet); }
@@ -331,7 +331,7 @@ test('DEV: nguồn không có trần (điểm danh, vòng quay, sự kiện khô
   assert.equal((await phat('sk:chao', { muc: [400] })).st, 200); assert.equal((await phat('sk:chao', { bat: false })).st, 200); assert.equal((await phat('sk:chao', { bat: false, muc: [1e6] })).st, 200); assert.equal((await phat('sk:chao', { muc: [1e6] })).st, 409);
   assert.equal((await phat('sk:chao', {})).st, 200, 'về đúng mức gốc'); assert.equal((await phat('hd:diemdanh', { muc: bay(500) })).st, 200);
   // Co tran ngay: tinh theo tran do; noi hay bo tran la nang
-  ngayMoi(); let r = await phat('hd:diemdanh', { muc: bay(5000), capMay: 30000 }); assert.equal(r.st, 200, JSON.stringify(r.j)); assert.equal(r.j.them, 30000);
+  ngayMoi(); let r = await phat('hd:diemdanh', { muc: bay(5000), capMay: 30000 }); assert.equal(r.st, 200, JSON.stringify(r.j)); assert.equal(r.j.them, 900000, 'trần 30.000 × 30 ngày');
   assert.equal((await phat('hd:diemdanh', { muc: bay(5000), capMay: 60000 })).st, 403, 'quá hạn mức 24 giờ của Quản lý'); assert.equal((await phat('hd:diemdanh', { muc: bay(5000), capMay: 80000 }, sep)).st, 409);
   assert.equal((await phat('hd:diemdanh', { muc: bay(5000), capMay: 20000 })).j.them, 0); r = await phat('hd:diemdanh', { muc: bay(5000) }); assert.equal(r.st, 409);
   const n = so(); assert.equal((await ql('POST', 'admin/pt/duyet', { id: r.j.choDuyet, ok: true })).st, 403); assert.equal((await duyet(r.j.choDuyet)).st, 200); assert.equal(so(), n + 1);
@@ -351,6 +351,29 @@ test('DEV: lệnh sự kiện chờ duyệt: mô tả đúng phần thưởng th
   assert.equal((await duyet(r.j.choDuyet)).st, 200); assert.deepEqual([ds()[0].amount, ds()[0].suat], [900, 20000]);
   // Tong lon hon luc xin (muc rieng vua duoc nang o trang Phat chip) thi van khong duyet duoc
   ngayMoi(); r = await gui({ ...ds()[0], suat: 30000 }); assert.equal(r.st, 409); const don = r.j.choDuyet; const n = await a('POST', 'admin/phat', { khoa: 'sk:' + id, muc: { bat: true, muc: [901], capNguoi: null, capMay: null }, reason: 'thử mức' }); assert.equal(n.st, 200, JSON.stringify(n.j)); assert.equal((await duyet(don)).st, 409); assert.equal(ds()[0].suat, 20000);
+});
+
+test('DEV: bộ mã khuyến mãi: sức chứa tính vào hạn mức và mức cần duyệt lúc tạo, nâng; đại lý tạo mã trong bộ đã duyệt không phải xin; bộ có từ trước tính lúc quản trị tạo mã', async t => {
+  const m = await mo(t, taoDev, { canDuyet: 100000, code: 1e5, codeIp: 1e5 }), a = await m.quan('sep'), b = await m.quan('pho'), dl = await m.nguoi('dai_ly'), ngayMoi = () => ['pt_tu', 'pt_chip'].forEach(x => m.app.q(`DELETE FROM ${x}`).run());
+  const BO = { ten: 'Bộ thử', reward: 'chip', amount: 100, luot: 10, moiDaiLy: 100, tong: 50, moiNguoi: 1, tu: '', den: '', chiNhanh: false, bat: true, caps: [], dl: ['dai_ly'] }, bo = (x, c = a) => c('POST', 'admin/km/bo', { bo: { ...BO, ...x } }), tao = (id, so, luot = 10) => a('POST', 'admin/km/tao', { bo: id, so, luot }), duyet = id => b('POST', 'admin/pt/duyet', { id, ok: true }), so = () => m.app.q('SELECT COUNT(*) n FROM km_bo').get().n;
+  assert.equal((await a('POST', 'admin/km/daily', { id: dl.id, chon: true, reason: 'thử đại lý' })).st, 200);
+  let r = await bo({}); assert.equal(r.st, 200, JSON.stringify(r.j)); assert.equal(r.j.them, 50000); const id = r.j.id;
+  assert.equal((await tao(id, 10)).j.them, 0, 'mã trong bộ đã tính rồi'); assert.equal((await dl('POST', 'dl/tao', { bo: id, so: 5, luot: 10 })).st, 200);
+  r = await bo({ tong: 100 }); assert.equal(r.st, 409); assert.equal(so(), 1); assert.match((await b('GET', 'admin/pt')).j.cho[0].mota, /Tạo bộ mã khuyến mãi "Bộ thử".*100 chip.*10 lượt.*100 mã.*100\.000 chip/s);
+  assert.equal((await duyet(r.j.choDuyet)).st, 200); assert.equal(so(), 2); const lon = m.app.q('SELECT MAX(id) i FROM km_bo').get().i;
+  assert.equal((await dl('POST', 'dl/tao', { bo: lon, so: 100, luot: 10 })).st, 200, 'đại lý dùng hết bộ đã duyệt, không phải xin');
+  // Doi ten, tat, bat, ha roi nang lai trong muc da tinh: khong tinh. Nang qua thi tinh phan them; cong chung voi su kien
+  ngayMoi(); for (const x of [{ ten: 'Tên khác' }, { bat: false }, { bat: true }, { tong: 20 }, { tong: 50 }]) { r = await bo({ id, ...x }); assert.equal(r.st, 200, JSON.stringify(r.j)); assert.equal(r.j.them, 0, JSON.stringify(x)); }
+  assert.equal((await bo({ id, tong: 60 })).j.them, 10000); r = await bo({ id, tong: 160 }); assert.equal(r.st, 409); assert.equal((await a('POST', 'admin/promo', { promo: { on: true, type: 'gift', title: 'Quà', desc: '', reward: 'chip', amount: 90, start: '', end: '', goal: 1, suat: 1000 } })).st, 409);
+  // Lenh cho cu khong de len bo vua bi tat
+  assert.equal((await bo({ id, tong: 60, bat: false }, b)).st, 200); assert.equal((await duyet(r.j.choDuyet)).st, 409); assert.equal(m.app.q('SELECT bat FROM km_bo WHERE id = ?').get(id).bat, 0);
+  // Ma da phat voi nhieu luot roi ha luot, nang so ma: tinh ca luot cua ma da phat
+  ngayMoi(); r = await bo({ luot: 100, tong: 5 }); const c = r.j.id; assert.equal(r.j.them, 50000); assert.equal((await tao(c, 5, 100)).st, 200); assert.equal((await bo({ id: c, luot: 1, tong: 405 })).j.them, 40000);
+  // Luot quay tinh theo o cao nhat; nang o cao nhat thi tinh them phan luot quay con trong bo
+  ngayMoi(); r = await bo({ reward: 'spin', amount: 1, luot: 1, tong: 100 }); assert.equal(r.j.them, 10000); r = await a('POST', 'admin/phat', { khoa: 'hd:vongquay', muc: { bat: true, muc: [10, 20, 30, 50, 80, 200], capNguoi: null, capMay: 0 }, reason: 'thử mức' }); assert.equal(r.j.them, 10000, JSON.stringify(r.j));
+  // Bo co tu truoc ban nay (chua tinh): quan tri tao ma thi tinh phan ma do; tat, doi ten khi tat thi khong
+  ngayMoi(); m.app.q('INSERT INTO km_bo(ten, reward, amount, luot, moiDaiLy, tong, moiNguoi, tu, den, chiNhanh, bat, caps, dl, at) SELECT ten, reward, amount, 1000, moiDaiLy, 1000, moiNguoi, tu, den, chiNhanh, 1, caps, dl, at FROM km_bo WHERE id = ?').run(id); const cu = m.app.q('SELECT MAX(id) i FROM km_bo').get().i;
+  assert.equal((await tao(cu, 1, 500)).j.them, 50000); assert.equal((await tao(cu, 1, 500)).st, 409); assert.equal((await dl('POST', 'dl/tao', { bo: cu, so: 1, luot: 1 })).st, 200); assert.equal((await bo({ id: cu, luot: 1000, tong: 1000, bat: false })).j.them, 0); assert.equal((await bo({ id: cu, luot: 1000, tong: 1000 })).st, 409, 'bật lại bộ chưa tính');
 });
 
 test('DEV: hai quản trị cùng sửa một sự kiện: trang cũ không đè lên bản vừa đổi; trang quản trị gửi lại dấu', async t => {
