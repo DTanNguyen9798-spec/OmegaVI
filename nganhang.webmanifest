@@ -1,0 +1,2 @@
+{ "name": "Ngân hàng giả lập (OmegaVI DEV)", "short_name": "NH giả lập", "lang": "vi", "id": "/nganhang.html", "start_url": "/nganhang.html", "scope": "/nganhang.html", "display": "standalone", "background_color": "#06302d", "theme_color": "#0b5c56",
+  "icons": [{ "src": "/nganhang.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }] }
