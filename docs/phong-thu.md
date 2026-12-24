@@ -36,7 +36,7 @@ Viết ngày 24/12/2026 cho người không phải lập trình viên. **Không 
 | DDoS (dội cho sập) | Trang ngừng | Giới hạn 900 lệnh mỗi phút một người, 6.000 mỗi phút một mạng; hàng đợi băm mật khẩu có trần | Tấn công lớn làm nghẽn đường truyền trước khi tới máy chủ. Cần Cloudflare | Đỏ khi lên mạng |
 | Lộ bí mật | Giả phiên, giải mã khóa hai lớp | Không có mật khẩu hay khóa trong kho mã. Tệp `khoa-bi-mat` chỉ chủ máy đọc được và không được phát ra web | Trên Windows, quyền tệp theo tài khoản Windows | Xanh |
 | Thư viện ngoài | Mã độc lẫn vào gói cài | Không dùng gói ngoài nào | Node.js phải tự cập nhật. Phông chữ tải từ Google | Xanh |
-| Mất dữ liệu | Mất hết tài khoản | Máy chủ tự sao lưu mỗi 24 giờ, mở thử từng bản, giữ 14 bản; `--sao-luu` và `--thu-khoi-phuc` | Chưa tự chép sang máy khác | Đỏ khi lên mạng |
+| Mất dữ liệu | Mất hết tài khoản | Sao lưu tự động (tắt sẵn, bật bằng `SAO_LUU_GIO=24`), mở thử từng bản, giữ 14 bản; `--sao-luu` và `--thu-khoi-phuc` | Chưa tự chép sang máy khác | Đỏ khi lên mạng |
 | Máy chủ DEV hay công cụ ép bài lọt ra mạng | Ai cũng chọn được kết quả, cộng chip, không cần mật khẩu | DEV chỉ nghe trên máy này, từ chối lệnh đi qua đường hầm hay proxy. LIVE chỉ phát tệp có tên trong danh sách. Gói LIVE không chứa tệp DEV | Một đường hầm xóa sạch mọi dấu vết proxy thì DEV không nhận ra. Đừng bao giờ mở đường hầm vào cổng 8130 | Xanh nếu làm đúng |
 
 ## Kết quả thử thật
@@ -98,9 +98,9 @@ Không cần email hay SMS. LIVE chưa có.
 - **Mã khôi phục** 20 ký tự, hiện một lần lúc đăng ký, máy chủ chỉ giữ dạng băm, dùng xong đổi mã khác. Đổi mật khẩu thì mã cũ hết hiệu lực; cấp lại ở trang **Quên mật khẩu** (phải gõ mật khẩu).
 - **Mất mã:** khách gửi yêu cầu và giữ mã phiếu. Chỉ **Chủ** duyệt (trang quản trị, **Khôi phục mật khẩu**). Phải chờ 24 giờ; chủ tài khoản thấy báo, hủy được, còn đăng nhập, chơi (kể cả Casino Live), đổi mật khẩu hay cấp mã mới thì phiếu không dùng được. 
 - **Bị chiếm:** Chủ duyệt thì mọi máy bị đăng xuất, mật khẩu cũ và mã khôi phục không dùng được, không ai hủy phiếu được, cho tới khi khách đặt mật khẩu mới bằng mã phiếu. Phiếu hết hạn vẫn khóa: khách gửi yêu cầu mới.
-- **Chống báo giả để khóa người khác:** gửi yêu cầu thôi thì không khóa gì. Phiếu chỉ khỏi chờ 24 giờ khi khách khai đúng số điện thoại đã lưu từ 7 ngày trước. Ai gõ đúng mật khẩu cũ được báo là đang khóa và cách lên tiếng. Báo giả thì Chủ bấm **Báo giả: mở lại mật khẩu cũ**; phiếu của người báo bị thu hồi. Bấm **Thu hồi** ở phiếu thì không mở khóa.
+- **Chống báo giả để khóa người khác:** gửi yêu cầu thôi thì không khóa gì. Phiếu chỉ khỏi chờ 24 giờ khi khách khai đúng số điện thoại đã lưu từ 7 ngày trước. Ai gõ đúng mật khẩu cũ được báo là đang khóa và cách lên tiếng. Sau khi khách lấy lại tài khoản bằng phiếu không khớp số điện thoại, số đang lưu không còn được tin (có thể của kẻ chiếm) cho tới khi khách lưu lại số và qua 7 ngày. Báo giả thì Chủ bấm **Báo giả: mở lại mật khẩu cũ**; phiếu của người báo bị thu hồi. Bấm **Thu hồi** ở phiếu thì không mở khóa.
 - Trang khôi phục trả lời giống nhau dù tên có hay không. Ô đăng ký vẫn báo "Tên này đã có người dùng", nhưng trên DEV phải đúng captcha trước và mỗi mạng chỉ được nghe câu đó 5 lần một giờ, 15 lần một ngày; hết lượt thì tên nào cũng bị từ chối như nhau. Đổi nhiều mạng thì vẫn dò được. LIVE chưa có phần này.
-- Hở: Chủ duyệt nhầm là mất tài khoản; khách không đăng nhập trong 24 giờ thì không biết có người gửi yêu cầu giả. Chủ bị lừa duyệt "bị chiếm" thì chủ thật không vào được cho tới khi Chủ mở lại; số điện thoại chưa xác minh nên khớp số chỉ là dấu hiệu. Chủ bị lừa bấm mở lại thì kẻ chiếm vào lại được.
+- Hở: Chủ duyệt nhầm là mất tài khoản; chủ thật gửi yêu cầu mới thì phiếu báo giả đã duyệt **không tự dừng**, Chủ phải bấm **Báo giả** trước khi hết 24 giờ; khách không đăng nhập trong 24 giờ thì không biết có người gửi yêu cầu giả. Chủ bị lừa duyệt "bị chiếm" thì chủ thật không vào được cho tới khi Chủ mở lại; số điện thoại chưa xác minh nên khớp số chỉ là dấu hiệu. Chủ bị lừa bấm mở lại thì kẻ chiếm vào lại được.
 
 ## Yêu cầu cho phần khác
 **Máy chủ giữ chip** (Đỏ)
@@ -130,7 +130,7 @@ Phương án rẻ nhất, theo thứ tự. Giá là ước lượng, xem lại t
 | 6. Chạy | `HTTPS=1 PROXY=1 TEN_MIEN=<tên miền> TZ=Asia/Ho_Chi_Minh node server.js`, giữ `HOST` mặc định | 0 |
 | 7. Tường lửa | Chặn mọi cổng vào; SSH chỉ bằng khóa, tắt mật khẩu | 0 |
 | 8. Tài khoản bên ngoài | Bật hai lớp cho Cloudflare, nhà bán tên miền, VPS, GitHub, email. Mất một trong số này là mất trang | 0 |
-| 9. Sao lưu | Máy chủ tự sao lưu mỗi ngày; chép sang máy khác. Mỗi tháng `--thu-khoi-phuc <tệp>`. Cất `khoa-bi-mat` **riêng** với bản sao | 0 nếu chép về máy nhà |
+| 9. Sao lưu | Bật `SAO_LUU_GIO=24`; chép sang máy khác. Mỗi tháng `--thu-khoi-phuc <tệp>`. Cất `khoa-bi-mat` **riêng** với bản sao | 0 nếu chép về máy nhà |
 | 10. Cập nhật | Hệ điều hành tự vá; Node.js bản LTS, xem mỗi tháng | 0 |
 | 11. Giám sát | Dịch vụ gọi thử trang miễn phí, báo qua email khi trang ngừng. Xem mục Bảo vệ mỗi ngày | 0 |
 | 12. Kiểm thử độc lập | Rẻ nhất: nhờ một lập trình viên khác thử theo bảng trên. Trước khi có tiền thật: thuê đơn vị chuyên nghiệp | Từ 0; thuê thật thường vài nghìn USD |
