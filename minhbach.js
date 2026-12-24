@@ -81,7 +81,9 @@ function tinh(q, run, { banThem = {}, luc = Date.now() } = {}) {
   for (const { id } of tro) { su[id]?.sort((a, b) => b.at - a.at); moc[id] = Math.max(dau, ...(su[id] || []).slice(0, 1).map(x => x.at)); }
   const so = doVan(q, moc, banThem);
 
-  return { luc, khoa: khoaCua(cfg), nguong: VAN_IT, ngay: CUA_SO, tro: tro.map(({ id, ten }) => {
+  // tho: tong gop chua lam tron va luc doi ti le gan nhat, chi cho dev/caudao.js o may chu; gui() bo di truoc khi tra ra trang
+  const tho = Object.fromEntries(tro.map(({ id }) => { const { n = 0, d = 0, t = 0, dd = 0, tt = 0, dt = 0 } = so[id] || {}; return [id, { n, d, t, dd, tt, dt, doi: su[id]?.[0].at ?? 0 }]; }));
+  return { luc, tho, khoa: khoaCua(cfg), nguong: VAN_IT, ngay: CUA_SO, tro: tro.map(({ id, ten }) => {
     const c = nay[id], o = { id, ten, chinh: !!c, do: gonDo(so[id], moc[id]), suN: su[id]?.length || 0, su: (su[id] || []).slice(0, DONG_SU).map(({ at: _, ...x }) => x) };
     if (c) Object.assign(o, { muc: hep(c), macDinh: hep(goc[id]), cua: c.map(([t, v]) => [t, phanTram(v)]) });
     if (hu[id]) o.hu = { ...hu[id], them: phanTram(hu[id].x / hu[id].n) };
@@ -103,19 +105,19 @@ function gan({ store, Err, pub, cfg }, { giu = GIU, han = HAN } = {}) {
     const hen = setTimeout(() => xong(loi, new Error('Trang minh bạch tính quá giờ')), han);
     w.on('message', m => m.loi ? xong(loi, new Error(m.loi)) : xong(ok, m.kq)); w.once('error', e => xong(loi, e)); w.once('exit', () => xong(loi, new Error('Luồng trang minh bạch dừng giữa chừng')));
   }).then(kq => { nho = kq; loiLuc = 0; return kq; }, e => { loiLuc = Date.now(); if (!dong) console.error(e); throw ban(); }).finally(() => { dang = luong = null; });
-  const gui = ({ khoa: _, ...x }) => x;
-  async function xem() {
+  const gui = ({ khoa: _, tho: __, ...x }) => x, xem = async () => gui(await soDo());
+  async function soDo() {
     if (dong) throw ban();
     const now = Date.now(), cu = nho?.khoa === khoaCua(cfg()) && now - nho.luc < CU_NHAT ? nho : null; // vua doi ti le thi khong dua so cu
-    if (cu && now - cu.luc < giu) return gui(cu);
-    if (!dang && now - loiLuc < NGHI_LOI) { if (cu) return gui(cu); throw ban(); }
-    if (cu) { chay().catch(() => {}); return gui(cu); } // qua han mot chut: dua so cu ngay, tinh lai phia sau
+    if (cu && now - cu.luc < giu) return cu;
+    if (!dang && now - loiLuc < NGHI_LOI) { if (cu) return cu; throw ban(); }
+    if (cu) { chay().catch(() => {}); return cu; } // qua han mot chut: dua so cu ngay, tinh lai phia sau
     // Ti le doi trong luc dang tinh thi anh chup do da cu: tinh lai, nhieu nhat hai lan
-    for (let i = 0; i < 3 && !dong; i++) { const kq = await chay(); if (!dong && kq.khoa === khoaCua(cfg())) return gui(kq); }
+    for (let i = 0; i < 3 && !dong; i++) { const kq = await chay(); if (!dong && kq.khoa === khoaCua(cfg())) return kq; }
     throw ban();
   }
   return {
-    routes: { 'GET /api/minhbach': pub(0, xem) },
+    soDo, routes: { 'GET /api/minhbach': pub(0, xem) },
     file: p => Object.hasOwn(TEP, p) ? TEP[p] : null,
     html: (f, d) => f === 'index.html' ? d.replace('<section id="lobby">', '<p style="margin:10px 0"><a class="go" href="minhbach.html" style="display:block;text-align:center;text-decoration:none">Tỉ lệ trả công khai</a></p><section id="lobby">') : d,
     dong: () => { dong = true; luong?.terminate(); },

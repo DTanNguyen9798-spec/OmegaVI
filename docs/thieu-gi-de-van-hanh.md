@@ -287,9 +287,28 @@ Quy tắc chung: tính năng thưởng phải có trần chi, do máy chủ tín
 | Ý tưởng | Lợi ích | Chi phí | Rủi ro và cách giữ |
 |---|---|---|---|
 | **13. Phòng thử gian lận.** Lấy công cụ ép bài trên DEV tạo ván gian mẫu, đo bộ soi bắt được bao nhiêu phần trăm | Biến công cụ rủi ro thành công cụ bảo vệ | Vừa | Chỉ trên DEV, dữ liệu giả, không đóng gói vào LIVE |
-| **14. [Một phần, DEV] Cầu dao tự động** (đã có khi sổ không khớp; chưa có khi tỉ lệ trả lệch)**.** Trò trả lệch xa mức công bố hoặc sổ không khớp thì tự ngừng nhận cược mới và báo người trực | Chặn mất tiền lúc không ai canh | Nhỏ | Có thể dừng nhầm. Ván đang chơi vẫn trả đủ. Không được dùng để dừng khi khách đang thắng hợp lệ |
+| **14. [Một phần, DEV] Cầu dao tự động** (sổ không khớp: tự ngừng nhận cược, `dev/cansoi.js`; tỉ lệ trả lệch: mới chỉ cảnh báo, không dừng trò, `dev/caudao.js`, số liệu ở dưới bảng)**.** Trò trả lệch xa mức công bố hoặc sổ không khớp thì tự ngừng nhận cược mới và báo người trực | Chặn mất tiền lúc không ai canh | Nhỏ | Có thể dừng nhầm. Ván đang chơi vẫn trả đủ. Không được dùng để dừng khi khách đang thắng hợp lệ |
 | **15. Trợ lý AI cho hỗ trợ.** Soạn nháp trả lời, tra sổ ván, tóm tắt ca nghi vấn | Một người làm được việc nhiều người | Vừa, trả theo lượt dùng | Người thật quyết khóa tài khoản, tiền, tự loại trừ. Che dữ liệu cá nhân |
 | **16. Thưởng cho người tìm lỗi.** Mở DEV sạch cho người tin cậy, thưởng khi tìm ra lỗ | Rẻ hơn thuê thử xâm nhập nhiều lần | Nhỏ | Có luật rõ, không đụng dữ liệu thật |
+
+**Cảnh báo tỉ lệ trả lệch (ý 14, `dev/caudao.js`, chỉ DEV, 24/12).**
+- **Đo:** dùng số của trang minh bạch (`minhbach.js`): ván thật của người thật trong 28 ngày, tính từ lần đổi tỉ lệ gần nhất. Đo 2 phút sau khi mở máy rồi 3 giờ một lần.
+- **Báo khi:** có từ 2.000 ván quy đổi theo mức cược, lệch quá 5 lần sai số chuẩn và quá 1 điểm phần trăm. Hiện ở mục Cảnh báo của trang quản trị, gồm tên trò, số đo, số ván. Một đợt báo một lần; lệch còn dưới 3 lần sai số chuẩn (hoặc dưới 0,5 điểm) thì hết đợt.
+- **Báo cả hai chiều:** 26 trò. **Chỉ báo khi trả cao hơn mức cao nhất:** Poker Đổi Bài, Cao Thấp, Leo Tháp, Thuyền Vượt Sóng, Diều Gặp Gió, Đảo Kho Báu (người chơi tự quyết) và năm trò bắn cá (phí đổi pháo làm tỉ lệ đo thấp xuống). **Không xét:** Liêng, Xì Dách, Tiến Lên, Đếm Lá, Phỏm, vì không có mức công bố.
+- **Báo nhầm (mô phỏng):** 0 lần trong khoảng 5.600 năm-trò. Thử 13 kiểu chơi hay gặp giải lớn, 720 và 7.200 ván mỗi ngày, mức cược từ 10 đến 5.000. Suy ra cả sảnh báo nhầm dưới khoảng 0,02 lần mỗi năm (mức tin 95%). Chỉ dùng sai số của mẫu như bản nháp đầu thì riêng Mỏ Vàng báo nhầm hơn một lần mỗi năm, vì giải lớn chưa ra làm mẫu trông êm hơn thật.
+- **Bắt một trò trả lệch 3 điểm:** mô phỏng cược đều tay, đo từ lúc bắt đầu lệch.
+
+| Trò | Số ván, trường hợp giữa | 9 trong 10 lần bắt được trước |
+|---|---|---|
+| Tài Xỉu | 25.000 đến 30.000 | 51.000 |
+| Thả Bi | 98.000 đến 115.000 | 190.000 |
+| Poker Năm Lá | 210.000 đến 300.000 | 500.000 |
+| Thị Trấn Bụi Đỏ | 520.000 | 1.010.000 |
+| Sicbo, Keno | 670.000 đến 770.000 | 1.340.000 |
+| Mỏ Vàng | 4 đến 6 triệu | 9 triệu |
+
+- **Giới hạn:** cược to nhỏ lẫn lộn thì cần thêm khoảng 4 đến 7 lần số ván. Trước đó đã có 100.000 ván bình thường thì Tài Xỉu cần khoảng 69.000 ván thay vì 25.000. Số ván phải nằm trong 28 ngày, nên trò dao động mạnh mà ít người chơi thì không bắt được mức lệch 3 điểm, chỉ bắt được lỗi lớn (trò không bao giờ trả: Tài Xỉu 2.000 ván, Mỏ Vàng khoảng 6.000 ván). Trò có nhiều cửa so với mức thấp nhất và cao nhất, nên một cửa lệch nhẹ có thể lọt. Sửa xong lỗi mà không đổi tỉ lệ thì ván cũ còn trong 28 ngày, đợt báo hết chậm.
+- **Chưa làm:** tự ngừng nhận cược khi tỉ lệ lệch.
 
 **Năm việc đáng làm nhất:** 1, 2, 4, 5 và 14. Ba việc đầu dùng chung nền máy chủ và sổ cái đang làm.
 
