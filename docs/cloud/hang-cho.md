@@ -10,6 +10,15 @@ A. Rồng Hổ: dựng cỡ đầy đủ bằng `longho_dau.py`, `longho_bai.py`
 B. Tài Xỉu còn thiếu: nặn bát, lịch sử ván, biển thắng lớn, ô sảnh dùng xúc xắc mới. "Cân cửa" và "hũ" chờ chủ dự án.
 C. Các trò còn lại: đối chiếu đặc tả và dựng hình mới, mỗi lần một trò. Hình tự làm, không chép của trang tham khảo.
 
+## Bàn giao (25/12, khoảng 06:50 giờ VN) — phiên điều phối cũ đóng theo yêu cầu chủ dự án
+
+- Luật chạy và số agent: `docs/cloud/LUAT.md` (đến hết 03/01/2027 càng nhiều agent càng tốt, từ 04/01 tối đa 4). Đã chạm hạn mức 5 giờ một lần đêm 24/12, 5 agent bị ngắt.
+- Lịch cloud đang bật: OmegaVI phút 15 và 45, OTA phút 45 và 15 mỗi giờ; "Gom hình OmegaVI mỗi giờ".
+- Lúc bàn giao, ca `ca-2412-1915` đang chạy; việc của ca đó xem mục "Sẵn sàng".
+- Hai việc mới giao, CHƯA có kết quả, bị dừng khi đóng phiên. Ai rảnh thì làm lại (xem `git log` trước, có thể một phần đã push):
+  1. Đối chiếu phần chưa đẩy của ba agent bị ngắt (hạn mức duyệt, soát cam kết Casino Live, dịch trang Ván của tôi) với nhánh làm việc.
+  2. Đo bố cục và sửa tràn chữ ở các ngôn ngữ ngoài tiếng Việt.
+
 ## Sẵn sàng (làm từ trên xuống)
 Cập nhật 25/12, 04:00 giờ VN (ca-2412-1915). Mỗi việc một nhóm file riêng nên giao song song được. Việc đụng chip, quyền: một agent sửa mỗi lúc, agent khác review trước khi push. Chữ mới gộp vào `g/en.js`, `g/ngu*.js` một lần ở cuối.
 
