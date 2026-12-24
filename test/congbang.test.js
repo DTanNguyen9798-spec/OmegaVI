@@ -158,7 +158,7 @@ test('bien lai van bi ep ghi ro, khong dua ra bang chung', async t => {
 test('trang Van cua toi: co o DEV, khong co o LIVE', async t => {
   const dev = await mo(t), live = await mo(t, create);
   const lay = (app, p) => fetch(`http://127.0.0.1:${app.server.address().port}${p}`).then(r => r.status);
-  for (const p of ['/toi', '/dev/toi.js', '/dev/congbang-tinh.js', '/dev/toi.css', '/dev/toi-sanh.js']) { assert.equal(await lay(dev.app, p), 200, p); assert.equal(await lay(live.app, p), 404, p); }
+  for (const p of ['/toi', '/dev/toi.js', '/dev/congbang-tinh.js', '/dev/tinhlai-tho.js', '/dev/toi.css', '/dev/toi-sanh.js']) { assert.equal(await lay(dev.app, p), 200, p); assert.equal(await lay(live.app, p), 404, p); }
 });
 
 test('Casino Live: cam ket truoc khi dat, mo hat sau van, hat khach cua ca ban, bien lai tung van', async t => {
@@ -310,7 +310,7 @@ test('Casino Live no hu (DEV): moi nguoi moi van mot luot, rut tu hat da cam ket
   for (let i = 0; i < 60 && trung < 3; i++) {
     const v = await van(), rut = rutCua(v), dong = app.q('SELECT * FROM lv_cuoc WHERE van = ? ORDER BY pid').all(v), kq = JSON.parse(app.q('SELECT kq FROM lv_van WHERE van = ?').get(v).kq); assert.equal(dong.length, 3); assert.deepEqual(rut.slice(-3).map(x => x[0]), [10, 10, 10]); assert.notEqual(rut.at(-4)[0], 10);
     for (const [k, d] of dong.entries()) {
-      const hu = rut.at(k - 3)[1] === 0 ? d.dat : 0, x = ds.find(y => y.id === d.pid), bl = await mot(x, v); assert.equal(d.hu, hu); assert.equal(d.huThu, rut.length - 2 + k); assert.equal(bl.khop, true); assert.equal(bl.hu, hu); assert.equal(bl.tra, d.tra); assert.equal(bl.congBang.huThu, d.huThu); assert.equal(bl.lai, d.tra - d.dat); tinhLai(bl.congBang);
+      const hu = rut.at(k - 3)[1] === 0 ? d.dat : 0, x = ds.find(y => y.id === d.pid), bl = await mot(x, v); assert.equal(d.hu, hu); assert.equal(d.huThu, rut.length - 2 + k); assert.equal(bl.khop, true); assert.equal(bl.hu, hu); assert.equal(bl.tra, d.tra); assert.equal(bl.congBang.huThu, d.huThu); assert.equal(bl.congBang.ap.tile, 85); assert.deepEqual(bl.congBang.ap.hu, { n: 10, x: 1 }); assert.equal(bl.lai, d.tra - d.dat); tinhLai(bl.congBang);
       assert.equal(d.tra - hu, LV.traTheo('longho', 85, JSON.parse(d.cua), kq)); trung += hu > 0;
     }
   }

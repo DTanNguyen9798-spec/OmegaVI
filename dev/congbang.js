@@ -3,9 +3,11 @@
 //   Van sap san (kich ban, ep bai) hay quan tri ngoi ghe may danh thi danh dau ep: KHONG duoc goi la da kiem chung.
 // Gioi han: hat nam trong co so du lieu, ai mo duoc tep do thi doc duoc. Cach nay chi chung minh so khong bi doi sau khi cam ket.
 const crypto = require('node:crypto');
-const T = require('./congbang-tinh.js');
+const T = require('./congbang-tinh.js'), { PHIEN } = require('./tinhlai.js');
 const GIU_SO = 5000; // so lan rut nhieu nhat ghi lai (me ca dai)
 
+// ap: { tile, hu } muc tra va muc hu ap luc mo van, ghi vao bien lai de trang /toi tinh lai tien tra. luat: phien ban ma tro luc do
+const dongAp = ap => ap && { ...ap, luat: PHIEN };
 const bam = hat => crypto.createHash('sha256').update(hat).digest('hex');
 function soThu(hat, hatKhach, i, n) {
   for (let k = 0; ; k++) { const v = T.chon(crypto.createHmac('sha256', hat).update(T.thu(hatKhach, i, k)).digest(), n); if (v !== null) return v; }
@@ -23,16 +25,16 @@ function taoCongBang({ store: { db, q }, Err }) {
   return {
     camKet,
     // Mo van: dung hat da cam ket va bo no khoi hang cho (moi hat mot van). Chay trong giao dich cua van nen van hong thi hat con nguyen
-    lay(pid, tro, cuoc) {
+    lay(pid, tro, cuoc, ap) {
       const hat = hatCho(pid, tro), ck = bam(hat), k = cuoc?.hatKhach;
       if (cuoc?.camKet !== undefined && cuoc.camKet !== ck) throw new Err(400, 'Cam kết vừa đổi. Đặt lại.');
       q('DELETE FROM cb_cam WHERE pid = ? AND tro = ?').run(pid, tro);
-      return { hat, camKet: ck, hatKhach: typeof k === 'string' && /^[\w-]{1,64}$/.test(k) ? k : '', thay: cuoc?.camKet === ck, i: 0, rut: [] };
+      return { hat, camKet: ck, hatKhach: typeof k === 'string' && /^[\w-]{1,64}$/.test(k) ? k : '', thay: cuoc?.camKet === ck, i: 0, rut: [], ap: dongAp(ap) };
     },
     so(st, n) { const v = soThu(st.hat, st.hatKhach, st.i++, n); if (st.rut.length < GIU_SO) st.rut.push([n, v]); return v; },
     // Van con do: chi cam ket, khong lo hat
-    dong: (st, ep) => ({ camKet: st.camKet, hatKhach: st.hatKhach, thay: st.thay, ...(ep && { ep: true }) }),
-    mo: (pid, tro, st, ep) => ({ camKet: st.camKet, hat: st.hat, hatKhach: st.hatKhach, thay: st.thay, rut: st.rut, ...(st.i > st.rut.length && { cat: true }), ...(ep && { ep: true }), camKetSau: camKet(pid, tro) }),
+    dong: (st, ep) => ({ camKet: st.camKet, hatKhach: st.hatKhach, thay: st.thay, ...(st.ap && { ap: st.ap }), ...(ep && { ep: true }) }),
+    mo: (pid, tro, st, ep) => ({ camKet: st.camKet, hat: st.hat, hatKhach: st.hatKhach, thay: st.thay, ...(st.ap && { ap: st.ap }), rut: st.rut, ...(st.i > st.rut.length && { cat: true }), ...(ep && { ep: true }), camKetSau: camKet(pid, tro) }),
   };
 }
 // Casino Live: mot van chung cho ca ban nen moi (van, ban) mot hat, cam ket luc mo van. Nguoi dat gop hat cua may minh;
@@ -41,12 +43,13 @@ function taoCongBang({ store: { db, q }, Err }) {
 function taoCongBangLive({ store: { db, q }, Err }) {
   db.exec(`CREATE TABLE IF NOT EXISTS cb_live(van INTEGER NOT NULL, ban TEXT NOT NULL, hat TEXT NOT NULL, hatKhach TEXT, rut TEXT, PRIMARY KEY(van, ban)) WITHOUT ROWID;
     CREATE TABLE IF NOT EXISTS cb_live_hat(van INTEGER NOT NULL, ban TEXT NOT NULL, pid INTEGER NOT NULL, hat TEXT NOT NULL, thay INTEGER NOT NULL, PRIMARY KEY(van, ban, pid)) WITHOUT ROWID`);
+  if (!q("SELECT 1 FROM pragma_table_info('cb_live') WHERE name = 'ap'").get()) db.exec('ALTER TABLE cb_live ADD COLUMN ap TEXT');
   const dong = (van, ban) => q('SELECT * FROM cb_live WHERE van = ? AND ban = ?').get(van, ban);
   const camKet = (van, ban) => { const d = dong(van, ban); return d && bam(d.hat); };
   const bo = (van, ban, pid) => q('DELETE FROM cb_live_hat WHERE van = ? AND ban = ? AND pid = ?').run(van, ban, pid);
   return {
     camKet, bo,
-    mo(van, ban) { q('INSERT INTO cb_live(van, ban, hat) VALUES(?, ?, ?)').run(van, ban, crypto.randomBytes(32).toString('hex')); },
+    mo(van, ban, ap) { q('INSERT INTO cb_live(van, ban, hat, ap) VALUES(?, ?, ?, ?)').run(van, ban, crypto.randomBytes(32).toString('hex'), ap ? JSON.stringify(dongAp(ap)) : null); },
     // Goi trong giao dich cua lenh dat. thay: MOI lenh dat cua van deu kem dung cam ket; mot lenh thieu la ca van chua thay
     gop(van, ban, pid, cuoc) {
       const ck = camKet(van, ban), k = cuoc.hatKhach;
@@ -67,7 +70,7 @@ function taoCongBangLive({ store: { db, q }, Err }) {
     bienLai(van, ban, pid) {
       const d = dong(van, ban), toi = q('SELECT hat, thay FROM cb_live_hat WHERE van = ? AND ban = ? AND pid = ?').get(van, ban, pid);
       if (!d || !toi) return null;
-      return { camKet: bam(d.hat), hatCuaBan: toi.hat, thay: !!toi.thay, ...(d.rut && { hat: d.hat, hatKhach: d.hatKhach, rut: JSON.parse(d.rut) }) };
+      return { camKet: bam(d.hat), hatCuaBan: toi.hat, thay: !!toi.thay, ...(d.ap && { ap: JSON.parse(d.ap) }), ...(d.rut && { hat: d.hat, hatKhach: d.hatKhach, rut: JSON.parse(d.rut) }) };
     },
     don(truoc) { q('DELETE FROM cb_live WHERE van < ?').run(truoc); q('DELETE FROM cb_live_hat WHERE van < ?').run(truoc); },
   };

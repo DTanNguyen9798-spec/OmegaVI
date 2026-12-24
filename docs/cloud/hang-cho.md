@@ -14,7 +14,7 @@ C. Các trò còn lại: đối chiếu đặc tả và dựng hình mới, mỗ
 Cập nhật 24/12, 22:35 giờ VN (ca-2412-1415). Mỗi việc một nhóm file riêng nên giao song song được. Việc đụng chip, quyền: một agent sửa mỗi lúc, agent khác review trước khi push. Chữ mới gộp vào `g/en.js`, `g/ngu*.js` một lần ở cuối.
 
 Đang làm trong ca này (phần dở nằm ở nhánh `claude/elegant-edison-4l7sor`):
-- Soi nốt giao diện 5 ngôn ngữ còn lại (bn, zhcn, zhtw, pap, ko); trang `/toi` tính lại kết quả theo luật trò và có bản dịch.
+- Soi nốt giao diện 5 ngôn ngữ còn lại (bn, zhcn, zhtw, pap, ko).
 
 Còn lại (nạp lại 24/12, 24:20 giờ VN, đối chiếu tài liệu với code ở `d648e19`):
 1. Dựng sẵn đường "LIVE máy chủ giữ chip", mặc định TẮT, không phát hành. Tách phần dùng chung khỏi `dev/`, LIVE không có đường ép bài hay sắp bài, test gói có cờ. Đụng chip, lớn, làm một mình, có review. File: `server.js`, `choi.js`, `vi.js`, `socai.js`, `dev.js`, `dev/choi.js`, `g/net.js`, `tep-live.js`, `dong-goi.js`.

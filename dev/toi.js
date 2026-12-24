@@ -43,35 +43,89 @@
     khac: ['KHÔNG KHỚP VỚI BẢN MÁY NÀY LƯU LÚC ĐẶT: cam kết hoặc hạt trong biên lai đã khác lúc bạn đặt. Đừng tin kết quả kiểm lại của ván này.', 'ep'],
     khong_luu: ['Không đối chiếu được: máy này không có bản lưu cam kết của ván (đặt ở máy khác, ván đã cũ, hoặc đã xóa dữ liệu trang). Nếu máy chủ đổi hạt sau ván thì trang này không phát hiện được.', 'mo'],
   };
+  // Chu tho (ma, so, JSON): bo dich g/en.js khong dung toi. Chu can dich dat o the rieng, moi cau mot the
+  const tho = (ten, chu, lop) => { const e = tao(ten, chu, lop); e.dataset.goc = ''; return e; };
+  const ma2 = (ten, chu) => { const d = tao('div'); d.append(tao('span', `${ten}:`, 'mo'), tho('pre', chu)); return d; };
+
+  // ----- Tinh lai ket qua va tien tra bang chinh luat cua tro, o luong phu (dev/tinhlai-tho.js) -----
+  const tinhLai = b => new Promise(ok => {
+    let l; const xong = r => { clearTimeout(hen); l?.terminate(); ok(r); }, hen = setTimeout(() => xong({ tt: 'hong' }), 30000);
+    try { l = new Worker('/dev/tinhlai-tho.js'); l.onmessage = e => xong(e.data); l.onerror = () => xong({ tt: 'hong' }); l.postMessage(b); } catch { xong({ tt: 'hong' }); }
+  });
+  const LECH = {
+    kq: () => 'Kết quả tính lại khác kết quả ghi trong biên lai.',
+    tra: x => `Tiền trả: tính lại ra ${vi(x.may)}, biên lai ghi ${vi(x.bl)}.`,
+    hu: x => `Nổ hũ: tính lại ra ${vi(x.may)}, biên lai ghi ${vi(x.bl)}.`,
+    dat: x => `Tiền đặt: tính lại ra ${vi(x.may)}, biên lai ghi ${vi(x.bl)}.`,
+    muc: () => 'Mức trả ghi trong biên lai khác mức màn chơi gửi lúc đặt, hoặc không hợp lệ.',
+    day: () => 'Dãy số không đúng thứ tự hoặc số lượng mà luật trò cần.',
+    lenh: () => 'Lệnh hoặc kết quả trong biên lai không chạy được theo luật trò.',
+  };
+  function veTinhLai(ra, r, hatSai) {
+    const them = (chu, lop) => ra.append(tao('div', chu, lop));
+    if (r.tt === 'chua') return them('Chưa tính lại được trò này: kết quả và tiền trả chưa được kiểm.', 'mo');
+    if (r.tt === 'thieu') return them(r.vi === 'cat' ? 'Không đủ dữ liệu để tính lại: biên lai chỉ ghi phần đầu của ván dài.' : 'Không đủ dữ liệu để tính lại: biên lai của ván này không ghi mức trả lúc mở ván.', 'mo');
+    if (r.tt === 'hong') return them('Không chạy được phần tính lại trên máy này: kết quả và tiền trả chưa được kiểm.', 'ep');
+    if (r.tt === 'lech') {
+      them('KHÔNG KHỚP: tính lại theo luật trò thì khác biên lai.', 'ep');
+      for (const x of r.lech) { them(LECH[x.k](x), 'ep'); if (x.k === 'kq') ra.append(ma2('Kết quả tính lại', JSON.stringify(x.may))); }
+      if (r.luatDoi) them('Mã trò trên máy chủ đã đổi từ lúc mở ván này, nên chỗ khác có thể do luật đổi.', 'mo');
+    } else if (hatSai) them('Hạt hoặc dãy số sai nên phần tính lại theo luật trò không có giá trị.', 'ep');
+    else {
+      them(r.kieu === 'live' ? 'Tính lại theo luật trò: kết quả và nổ hũ khớp, tiền trả nằm trong khoảng cho phép.' : 'Tính lại theo luật trò: kết quả, tiền trả và nổ hũ đều khớp với biên lai.', 'ok');
+      if (r.kieu === 'live') them(`Bàn Live làm tròn chip lẻ ngoài dãy số: tiền trả đúng từ ${vi(r.tra)} đến ${vi(r.traMax)}.`, 'mo');
+      if (r.kieu === 'dieu') them('Lúc thu dây tính theo đồng hồ máy chủ, trang này không kiểm được.', 'mo');
+      them('Phần tính lại dùng cược ghi trong biên lai: hãy xem đó có đúng là cược bạn đã đặt.', 'mo');
+    }
+    if (r.bang?.length) {
+      them('Bảng trả áp cho ván này (tỉ lệ trả trung bình):', 'mo');
+      for (const [ten, t] of r.bang) { const d = tao('div', undefined, 'mo'); d.append(tao('span', ten), tho('span', ` ${(t * 100).toLocaleString('vi-VN', { maximumFractionDigits: 2 })}%`)); ra.append(d); }
+    }
+  }
+
   const nhan = t => tao('div', ...NHAN[t]);
   async function chiTiet(van, o) {
-    const b = await api('GET', 'bienlai/mot?van=' + encodeURIComponent(van)), c = b.congBang;
+    const b = await api('GET', 'bienlai/mot?van=' + encodeURIComponent(van)), c = b.congBang, them = (chu, lop) => o.append(tao('div', chu, lop)), dau = n => (n >= 0 ? '+' : '') + vi(n);
     o.textContent = '';
-    o.append(tao('div', `Mã ván: ${b.van}`, 'mo'), tao('div', `Đặt ${vi(b.dat)}, nhận ${vi(b.tra)}${b.hu ? ` (trong đó nổ hũ ${vi(b.hu)})` : ''}. ${b.live ? 'Lãi lỗ ở ví bàn Live' : 'Sổ cái'}: ${b.lai >= 0 ? '+' : ''}${vi(b.lai)}${b.soSau === null ? '' : `, số dư sau ${vi(b.soSau)}`}.`),
-      tao('div', b.live ? (b.khop ? 'Sổ bàn Live khớp với ván.' : 'SỔ BÀN LIVE KHÔNG KHỚP VỚI VÁN.') : b.khop ? 'Sổ cái khớp với ván.' : 'SỔ CÁI KHÔNG KHỚP VỚI VÁN.', b.khop ? 'ok' : 'ep'),
-      tao('pre', b.live ? 'Casino Live giữ chip ở ví bàn, không ghi từng ván vào sổ cái.' : b.dong.map(d => `#${d.id}  ${gio(d.at)}  ${d.so >= 0 ? '+' : ''}${vi(d.so)}  ${d.lydo}  → ${vi(d.sau)}`).join('\n') || 'Không có dòng sổ: ván hoà vốn, số dư không đổi.'));
-    if (b.cat) o.append(tao('div', `Ván dài ${vi(b.soBuoc)} lượt: phần sổ cái và phần cược chỉ liệt kê ${b.buoc.length} lượt đầu. Tổng tiền ở trên tính đủ cả ván.`, 'mo'));
+    o.append(ma2('Mã ván', b.van));
+    them(b.hu ? `Đặt ${vi(b.dat)}, nhận ${vi(b.tra)}, trong đó nổ hũ ${vi(b.hu)}.` : `Đặt ${vi(b.dat)}, nhận ${vi(b.tra)}.`);
+    them(b.live ? `Lãi lỗ ở ví bàn Live: ${dau(b.lai)}.` : b.soSau === null ? `Sổ cái: ${dau(b.lai)}.` : `Sổ cái: ${dau(b.lai)}, số dư sau ${vi(b.soSau)}.`);
+    them(b.live ? (b.khop ? 'Sổ bàn Live khớp với ván.' : 'SỔ BÀN LIVE KHÔNG KHỚP VỚI VÁN.') : b.khop ? 'Sổ cái khớp với ván.' : 'SỔ CÁI KHÔNG KHỚP VỚI VÁN.', b.khop ? 'ok' : 'ep');
+    if (b.live) them('Casino Live giữ chip ở ví bàn, không ghi từng ván vào sổ cái.', 'mo');
+    else if (b.dong.length) o.append(tho('pre', b.dong.map(d => `#${d.id}  ${gio(d.at)}  ${dau(d.so)}  ${d.lydo}  → ${vi(d.sau)}`).join('\n')));
+    else them('Không có dòng sổ: ván hoà vốn, số dư không đổi.', 'mo');
+    if (b.cat) them(`Ván dài ${vi(b.soBuoc)} lượt: phần sổ cái và phần cược chỉ liệt kê ${b.buoc.length} lượt đầu. Tổng tiền ở trên tính đủ cả ván.`, 'mo');
     // Tro nhieu buoc luu theo ma cua lenh mo van, la buoc dau
     let kho; try { kho = JSON.parse(localStorage.getItem('ov_camket')); } catch { }
     const luu = kho?.[b.van] ?? kho?.[b.buoc[0]?.ma], dc = T.doiChieu(luu, b);
     if (dc) o.append(tao('div', ...DOI[dc]));
-    if (dc === 'khac') o.append(tao('pre', `Máy này đã lưu lúc đặt:\nCam kết: ${luu.c}\nHạt của bạn: ${luu.h}`));
-    if (c.camKet) o.append(tao('pre', `Cam kết: ${c.camKet}\nHạt máy chủ: ${c.hat ?? '(chưa mở)'}\n${b.live ? `Hạt của bạn: ${c.hatCuaBan || '(không góp)'}\nHạt của cả bàn: ${c.hatKhach ?? '(chưa mở)'}` : `Hạt của bạn: ${c.hatKhach || '(không góp)'}`}\nBạn nhận cam kết trước khi đặt: ${c.thay ? 'có' : 'không'}`));
-    if (c.huThu && c.rut?.[c.huThu - 1]) o.append(tao('div', `Lượt rút nổ hũ của bạn: số thứ ${c.huThu} trong dãy, ra ${c.rut[c.huThu - 1][1]} trong ${vi(c.rut[c.huThu - 1][0])} số tính từ 0. Ra 0 là trúng.`, 'mo'));
-    o.append(tao('pre', `Cược: ${b.buoc.map(x => JSON.stringify(x.cuoc)).join('\n      ')}\nKết quả: ${JSON.stringify(b.kq)}`));
+    if (dc === 'khac') o.append(ma2('Cam kết máy này đã lưu lúc đặt', luu.c), ma2('Hạt máy này đã lưu lúc đặt', luu.h));
+    if (c.camKet) {
+      const hat = (ten, h, trong) => h ? o.append(ma2(ten, h)) : them(trong, 'mo');
+      hat('Cam kết', c.camKet); hat('Hạt máy chủ', c.hat, 'Hạt máy chủ: chưa mở.');
+      hat('Hạt của bạn', b.live ? c.hatCuaBan : c.hatKhach, 'Hạt của bạn: không góp.');
+      if (b.live) hat('Hạt của cả bàn', c.hatKhach, c.hat ? 'Hạt của cả bàn: không ai góp.' : 'Hạt của cả bàn: chưa mở.');
+      them(c.thay ? 'Bạn nhận cam kết trước khi đặt: có.' : 'Bạn nhận cam kết trước khi đặt: không.', 'mo');
+    }
+    if (c.ap) {
+      them(c.ap.tile === null ? 'Mức trả lúc mở ván: mặc định của trò.' : `Mức trả lúc mở ván: quản trị đặt ${vi(c.ap.tile)}%.`, 'mo');
+      them(c.ap.hu ? `Nổ hũ lúc mở ván: cơ hội 1/${vi(c.ap.hu.n)}, thưởng ${vi(c.ap.hu.x)} lần tiền đặt.` : 'Nổ hũ lúc mở ván: tắt.', 'mo');
+    }
+    if (c.huThu && c.rut?.[c.huThu - 1]) them(`Lượt rút nổ hũ của bạn là số thứ ${c.huThu} trong dãy, ra ${c.rut[c.huThu - 1][1]} trong ${vi(c.rut[c.huThu - 1][0])} số tính từ 0. Ra 0 là trúng.`, 'mo');
+    o.append(ma2('Cược', b.buoc.map(x => JSON.stringify(x.cuoc)).join('\n')), ma2('Kết quả', JSON.stringify(b.kq)));
     if (c.trangThai !== 'kiem_duoc') return;
     const nut = tao('button', 'Kiểm lại trên máy này'), ra = tao('div');
-    nut.onclick = () => kiem(c).then(r => {
+    nut.onclick = () => { nut.disabled = true; return Promise.all([kiem(c), tinhLai(b)]).then(([r, tl]) => {
       ra.textContent = '';
       ra.append(tao('div', r.camKetKhop ? 'Hạt đúng với cam kết ghi trong biên lai.' : 'HẠT KHÔNG ĐÚNG VỚI CAM KẾT GHI TRONG BIÊN LAI.', r.camKetKhop ? 'ok' : 'ep'),
-        tao('div', r.sai ? `${r.sai} số KHÔNG khớp.` : `${c.rut.length} số ngẫu nhiên tính lại đều khớp${c.cat ? ' (mẻ dài: chỉ ghi phần đầu)' : ''}.`, r.sai ? 'ep' : 'ok'),
-        tao('pre', 'Các số theo thứ tự rút (số trong khoảng 0 tới n−1):\n' + c.rut.map(([n, so]) => `${so}/${n}`).join('  ')),
-        tao('div', 'Trang này chỉ kiểm hạt và dãy số. Trang chưa tính lại kết quả và tiền trả theo luật trò từ dãy số đó.', 'mo'));
-      if (dc === 'khac') ra.append(tao('div', ...DOI.khac));
+        tao('div', r.sai ? `${r.sai} số KHÔNG khớp.` : c.cat ? `${c.rut.length} số ngẫu nhiên tính lại đều khớp (mẻ dài, chỉ ghi phần đầu).` : `${c.rut.length} số ngẫu nhiên tính lại đều khớp.`, r.sai ? 'ep' : 'ok'));
       if (c.hatCuaBan) ra.append(tao('div', r.thieu ? 'HẠT CỦA BẠN KHÔNG CÓ TRONG HẠT CỦA VÁN.' : 'Hạt của bạn có trong hạt của ván. Hạt của người khác bạn không kiểm được.', r.thieu ? 'ep' : 'ok'));
+      veTinhLai(ra, tl, !r.camKetKhop || r.sai > 0 || r.thieu);
+      if (dc === 'khac') ra.append(tao('div', ...DOI.khac));
+      ra.append(ma2('Các số theo thứ tự rút (số trong khoảng 0 tới n−1)', c.rut.map(([n, so]) => `${so}/${n}`).join('  ')));
       const d = boBai(c.rut);
-      if (d) ra.append(tao('pre', 'Bộ bài sau khi xáo (máy chủ chia từ bộ này):\n' + d.join(' ')));
-    }).catch(loi);
+      if (d) ra.append(ma2('Bộ bài sau khi xáo (máy chủ chia từ bộ này)', d.join(' ')));
+    }).catch(loi).finally(() => { nut.disabled = false; }); };
     o.append(nut, ra);
   }
   let moc = 0;
@@ -80,7 +134,7 @@
     for (const v of ds) {
       const li = tao('li'), o = tao('div'), nut = tao('button', 'Xem biên lai');
       nut.onclick = () => chiTiet(v.van, o).catch(loi);
-      li.append(tao('div', `${v.live ? 'Casino Live · ' : ''}${v.tro} · ${gio(v.luc)} · đặt ${vi(v.dat)}${v.trangThai === 'dang_choi' ? '' : `, ${v.lai >= 0 ? 'lãi +' : 'lỗ '}${vi(v.lai)}`}`), nhan(v.trangThai), nut, o);
+      li.append(tho('div', `${v.live ? 'Casino Live · ' : ''}${v.tro} · ${gio(v.luc)}`), tao('div', v.trangThai === 'dang_choi' ? `Đặt ${vi(v.dat)}.` : v.lai >= 0 ? `Đặt ${vi(v.dat)}, lãi ${vi(v.lai)}.` : `Đặt ${vi(v.dat)}, lỗ ${vi(-v.lai)}.`), nhan(v.trangThai), nut, o);
       $('ds').append(li);
       moc = v.luc;
     }

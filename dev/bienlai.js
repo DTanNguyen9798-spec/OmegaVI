@@ -1,6 +1,7 @@
 // Chi ban DEV (dev.js): bien lai tung van cua chinh nguoi choi. Tien lay tu so cai (socai.js, chi them), phan con lai cua van tu choi_van (choi.js, giu 30 ngay).
 // banThem: { ma ban: ma tro } cua ban rieng (live.js).
 // Trang thai cong bang: 'ep' van bi sap san (kich ban, ep bai, quan tri ngoi ghe may), 'kiem_duoc' da lo hat, 'dang_choi' chua lo, 'khong_co' van cu.
+const { GOI } = require('./tinhlai.js');
 const DONG = 200; // so buoc nhieu nhat liet ke trong mot bien lai
 function taoBienLai({ store: { db, q }, Err, player, lim = null, cbLive, banThem = {} }) {
   db.exec('CREATE INDEX IF NOT EXISTS so_cai_ma ON so_cai(pid, ma); DROP INDEX IF EXISTS choi_van_van; CREATE INDEX IF NOT EXISTS choi_van_vl ON choi_van(pid, van, luc, ver, dat, tra, hu, kb)');
@@ -44,6 +45,11 @@ function taoBienLai({ store: { db, q }, Err, player, lim = null, cbLive, banThem
   return {
     mot,
     routes: {
+      // Phan luat sinh tu maychoi.js, choi.js, live.js cho luong tinh lai cua trang /toi (dev/tinhlai-tho.js); cac tep luat khac no lay thang tu sanh
+      'GET /api/tinhlai': player(0, c => {
+        const tep = c.query.get('tep'); if (!Object.hasOwn(GOI, tep)) throw new Err(404, 'Không tìm thấy');
+        c.res.writeHead(200, { 'Content-Type': 'text/javascript; charset=utf-8', 'Cache-Control': 'no-cache' }); c.res.end(GOI[tep]);
+      }),
       'GET /api/bienlai': player(0, c => {
         const pid = c.player.id, truoc = Number(c.query.get('truoc')) || Number.MAX_SAFE_INTEGER;
         lim?.take(`bl:${pid}`, 30, 60000);

@@ -1,6 +1,6 @@
 // Trang "Van cua toi" (dev/toi.js) va cam ket trinh duyet tu luu (dev/choi.js, localStorage 'ov_camket'): may chu doi hat sau van thi phai lo ra.
 const test = require('node:test'), assert = require('node:assert'), http = require('node:http'), fs = require('node:fs'), os = require('node:os'), path = require('node:path'), crypto = require('node:crypto'), vm = require('node:vm');
-const { taoDev } = require('../dev.js'), { taoBienLai } = require('../dev/bienlai.js'), { bam, soThu } = require('../dev/congbang.js'), T = require('../dev/congbang-tinh.js');
+const { taoDev } = require('../dev.js'), { taoBienLai } = require('../dev/bienlai.js'), { bam, soThu } = require('../dev/congbang.js'), T = require('../dev/congbang-tinh.js'), { GOI } = require('../dev/tinhlai.js'), { LUAT, NHIEU, hopLuat } = require('../choi.js');
 const doc = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
 
 async function mo(t) {
@@ -30,11 +30,19 @@ async function sanh(lay, kho) {
   await nghe.DOMContentLoaded(); for (let i = 0; i < 200 && !L('choiMayChu.co()'); i++) await new Promise(r => setTimeout(r, 10));
   return { L, dat: async (tro, cuoc) => { ctx.cuocThu = cuoc; const r = await L(`choiMayChu.dat('${tro}', cuocThu)`); assert.ok(r.ok, `${tro}: ${r.error}`); return r; } };
 }
+// Luong phu that cua trang /toi (dev/tinhlai-tho.js) trong mot hop vm; importScripts doc tep luat nhu may chu DEV dua ra
+function luongTinh(gui) {
+  const ctx = vm.createContext({ console, crypto: crypto.webcrypto, performance, structuredClone }); ctx.self = ctx;
+  const phien = {}; ctx.importScripts = (...ds) => ds.forEach(u => vm.runInContext(u.startsWith('/api/tinhlai?tep=') ? GOI[u.slice(17)] : doc(u), ctx, { filename: u }));
+  ctx.postMessage = x => gui(JSON.parse(JSON.stringify(x))); vm.runInContext(doc('dev/tinhlai-tho.js'), ctx, { filename: 'tinhlai-tho' });
+  return b => ctx.onmessage({ data: JSON.parse(JSON.stringify(b)) });
+}
+let luongChung, raChung; const tinhLai = b => { luongChung ??= luongTinh(x => { raChung = x; }); luongChung(b); return raChung; };
 // Trang /toi that, voi DOM vua du
 async function trangToi(lay, kho) {
-  class El { constructor() { this.con = []; this.chu = ''; } append(...x) { this.con.push(...x); } get children() { return this.con; } set textContent(v) { this.chu = v; this.con = []; } get textContent() { return this.chu + this.con.map(c => c.textContent).join('\n'); }
+  class El { constructor() { this.con = []; this.chu = ''; this.dataset = {}; } append(...x) { this.con.push(...x); } get children() { return this.con; } set textContent(v) { this.chu = v; this.con = []; } get textContent() { return this.chu + this.con.map(c => c.textContent).join('\n'); }
     tim(chu) { return this.chu === chu ? this : this.con.reduce((a, c) => a || c.tim(chu), null); } }
-  const id = {}, ctx = vm.createContext({ console, crypto: crypto.webcrypto, TextEncoder, localStorage: kho, fetch: lay, dispatchEvent() {}, CustomEvent: class {}, document: { getElementById: k => id[k] ??= new El(), createElement: () => new El() } });
+  const id = {}, ctx = vm.createContext({ console, crypto: crypto.webcrypto, TextEncoder, setTimeout, clearTimeout, Worker: class { postMessage(b) { this.onmessage({ data: tinhLai(b) }); } terminate() {} }, localStorage: kho, fetch: lay, dispatchEvent() {}, CustomEvent: class {}, document: { getElementById: k => id[k] ??= new El(), createElement: () => new El() } });
   ctx.window = ctx;
   vm.runInContext(doc('dev/congbang-tinh.js'), ctx); vm.runInContext(doc('dev/toi.js'), ctx);
   const doi = async f => { for (let i = 0; i < 300; i++) { const x = f(); if (x) return x; await new Promise(r => setTimeout(r, 10)); } assert.fail('doi qua lau: ' + id.loi?.textContent); };
@@ -53,12 +61,12 @@ test('may chu doi hat va cam ket sau van: tu kiem trong bien lai van dung, nhung
   const x = app.q('SELECT ma, cb FROM choi_van WHERE pid = ?').get(id), cb = JSON.parse(x.cb);
   assert.deepEqual(kho.doc(), { [x.ma]: { c: cb.camKet, h: cb.hatKhach } });
   let chu = await (await trangToi(lay, kho))(0);
-  assert.ok(chu.includes(KHOP)); assert.ok(!chu.includes(KHAC)); assert.match(chu, /chưa tính lại kết quả và tiền trả theo luật trò/);
+  assert.ok(chu.includes(KHOP)); assert.ok(!chu.includes(KHAC)); assert.match(chu, /Tính lại theo luật trò: kết quả, tiền trả và nổ hũ đều khớp/);
   chu = await (await trangToi(lay, khoNho()))(0); assert.ok(chu.includes(KHONG)); assert.ok(!chu.includes(KHOP));
   const hat = 'hat-gian', gian = { ...cb, hat, camKet: bam(hat), rut: cb.rut.map(([n], i) => [n, soThu(hat, cb.hatKhach, i, n)]) };
   app.q('UPDATE choi_van SET cb = ? WHERE ma = ?').run(JSON.stringify(gian), x.ma);
   chu = await (await trangToi(lay, kho))(0);
-  assert.match(chu, /số ngẫu nhiên tính lại đều khớp/, 'rieng bien lai thi khong thay gi la'); assert.ok(chu.includes(KHAC)); assert.ok(!chu.includes(KHOP)); assert.ok(chu.includes(cb.camKet));
+  assert.match(chu, /số ngẫu nhiên tính lại đều khớp/, 'rieng hat va day so thi khong thay gi la'); assert.ok(chu.includes(KHAC)); assert.ok(!chu.includes(KHOP)); assert.ok(chu.includes(cb.camKet));
   app.q('UPDATE choi_van SET cb = NULL WHERE ma = ?').run(x.ma); // giau luon cam ket
   assert.ok((await (await trangToi(lay, kho))(0)).includes(KHAC));
 });
@@ -133,4 +141,111 @@ test('hai duong bien lai gioi han so lan goi theo tung nguoi', async t => {
   assert.throws(() => goi('bienlai', 1), /429/); goi('bienlai', 2);
   for (let i = 0; i < 60; i++) assert.throws(() => goi('bienlai/mot', 1, 'van=x'), e => !/429/.test(e.message));
   assert.throws(() => goi('bienlai/mot', 1, 'van=x'), /429/); assert.throws(() => goi('bienlai/mot', 1, 'van=live:sicbo:1'), e => !/429/.test(e.message));
+});
+
+// ----- Tinh lai ket qua va tien tra theo luat -----
+const MOT = { taixiu: i => ({ cua: i % 2 ? 'tai' : 'xiu', muc: 105 }), baucua: () => ({ cua: { bau: 105, ga: 33 } }), xocdia: () => ({ cua: { chan: 105, do3: 11 } }), longho: () => ({ cua: { d: 105, h: 11 } }), baccarat: () => ({ cua: { p: 105, b: 33, t: 11 } }), sicbo: () => ({ cua: { tai: 105, s1: 11 } }),
+  roulette: () => ({ cua: { red: 105, n5: 11, d1: 33 } }), duathu: () => ({ cua: { bao: 105 } }), keno: i => ({ muc: 105, so: [1, 2, 3, 4, 5].slice(0, 1 + i % 5) }), thabi: i => ({ muc: 105, lv: Object.keys(hopLuat('TB'))[i % 3] }), loto: () => ({ muc: 105, to: [[1, 12, 23, 34, 45], [2, 13, 24, 35, 46], [3, 14, 25, 36, 47]] }) };
+const NHIEU_MO = { hainhip: { cua: 'tai' }, thuyen: { lv: Object.keys(hopLuat('TV'))[0] }, khobau: { n: 3 }, leothap: { lv: 'vua' }, dieu: { auto: 0 } };
+const BUOC = { xidach: (g, i, L) => g.me.length < 3 && i % 2 ? { viec: 'rut' } : L('xdDuDan')(g) ? { viec: 'dung' } : { viec: 'rut' }, caothap: (g, i) => g.n >= 2 && i % 2 ? { viec: 'lay' } : { viec: g.c[0] < 8 ? 'cao' : 'thap' }, hainhip: (g, i) => i % 2 ? { viec: 'xem' } : { viec: 'them', cua: 'xiu', muc: 55 },
+  thuyen: (g, i) => g.n >= 2 && i % 2 ? { viec: 'ben' } : { viec: 'song' }, khobau: (g, i) => g.open.length >= 3 && i % 2 ? { viec: 'lay' } : { viec: 'lat', i: g.open.length }, pokerdoi: () => ({ viec: 'doi', giu: [1, 0, 1, 0, 0] }), leothap: (g, i) => g.n >= 2 && i % 2 ? { viec: 'lay' } : { viec: 'chon', o: 0 } };
+async function banDo(t) {
+  const m = await mo(t), { app, id } = m, goc = JSON.parse(app.q('SELECT json FROM config').get().json), { mot } = taoBienLai({ store: app, Err: Error, player: (_, f) => f });
+  app.q("UPDATE players SET w = json_set(w, '$.chip', 1000000000) WHERE id = ?").run(id);
+  const choi = async (tro, cuoc) => { const r = await m.goi('POST', 'choi', { uid: id, ver: app.q('SELECT ver FROM players WHERE id = ?').get(id).ver, ma: crypto.randomUUID(), tro, cuoc }); assert.equal(r.status, 200, `${tro}: ${r.json.error}`); return r.json; };
+  return { ...m, choi, bl: van => JSON.parse(JSON.stringify(mot(id, van))), cuoi: () => app.q('SELECT van FROM choi_van WHERE pid = ? AND van IS NOT NULL ORDER BY ver DESC LIMIT 1').get(id).van, muc: tile => app.q('UPDATE config SET json = ?').run(JSON.stringify({ ...goc, tile })) };
+}
+const tachLech = r => r.lech.map(x => x.k);
+// Sua bien lai tung cho mot: cho nao cung phai lo
+function thuSua(b, tro) {
+  const sua = f => { const x = structuredClone(b); f(x); return tinhLai(x); };
+  for (const [ten, f] of Object.entries({
+    tra: x => { x.tra += 1; }, mat: x => { x.tra = b.tra ? 0 : 50; }, hu: x => { x.hu += 100; x.tra += 100; }, dat: x => { x.dat += 1; },
+    kq: x => { if (x.kq.nhieu) x.kq.tong += 1; else if (Array.isArray(x.kq)) x.kq.push(0); else x.kq.la = 1; }, so: x => { x.congBang.rut.push([6, 0]); }, thieuSo: x => { x.congBang.rut.pop(); },
+  })) assert.equal(sua(f).tt, 'lech', `${tro}: sửa ${ten}`);
+}
+
+test('tro mot lenh: moi van that tinh lai dung ket qua, tien tra, no hu o muc mac dinh va muc quan tri dat; sua bien lai thi lo', async t => {
+  const { choi, bl, cuoi, muc, app } = await banDo(t); let hu = 0;
+  for (const tile of [undefined, 90]) {
+    muc(tile ? Object.fromEntries(Object.keys(LUAT).flatMap(k => [[k, tile], [`hu:${k}`, { bat: true, n: 20, x: 1 }]])) : {});
+    for (const tro of Object.keys(LUAT)) for (let i = 0; i < 12; i++) {
+      const r = await choi(tro, MOT[tro]?.(i) ?? { muc: 105 }), b = bl(cuoi()), k = tinhLai(b); hu += r.hu > 0;
+      assert.equal(k.tt, 'khop', `${tro} ${tile}: ${JSON.stringify(k)}`); assert.deepEqual([k.dat, k.tra, k.hu, k.luatDoi], [r.dat, r.tra, r.hu ?? 0, false]);
+      assert.equal(b.congBang.ap.tile, tile && hopLuat('TILE.TRO')[tro] ? tile : tile ?? null); if (tile && hopLuat('TILE.TRO')[tro]) assert.deepEqual(b.congBang.ap.hu, { n: 20, x: 1 });
+      if (!i) thuSua(b, tro);
+    }
+  }
+  assert.ok(hu > 3);
+  assert.equal(app.q("SELECT COUNT(*) n FROM choi_van WHERE json_extract(cb, '$.ap.luat') IS NULL").get().n, 0);
+});
+
+test('tro nhieu buoc: moi van that tinh lai dung; sua thi lo; van do khong lo gi ngoai muc tra', async t => {
+  const { choi, bl, muc } = await banDo(t), ds = Object.keys(BUOC); let thang = 0;
+  for (const tile of [undefined, 90]) {
+    muc(tile ? Object.fromEntries(ds.flatMap(k => [[k, tile], [`hu:${k}`, { bat: true, n: 10, x: 1 }]])) : {});
+    for (const tro of ds) for (let i = 0; i < 12; i++) {
+      let r = await choi(tro, { viec: 'mo', muc: 105, ...NHIEU_MO[tro] }), dat = r.dat; const van = r.kq.live.van;
+      if (!r.kq.live.done) { const c = bl(van).congBang; assert.deepEqual(Object.keys(c).sort(), ['ap', 'camKet', 'hatKhach', 'thay', 'trangThai']); assert.deepEqual(Object.keys(c.ap).sort(), ['hu', 'luat', 'tile']); }
+      while (!r.kq.live.done) { const g = r.kq.live; r = await choi(tro, { van, buoc: g.buoc, ...BUOC[tro](g, i, hopLuat) }); dat += r.dat; }
+      const b = bl(van), k = tinhLai(b); assert.equal(k.tt, 'khop', `${tro} ${tile}: ${JSON.stringify(k)} ${JSON.stringify(b)}`); assert.deepEqual([k.dat, k.tra, k.hu], [dat, r.tra, r.hu ?? 0]); thang += r.tra > 0;
+      if (!i) { thuSua(b, tro); const x = structuredClone(b); x.buoc.splice(1, 1); if (b.buoc.length > 1) assert.equal(tinhLai(x).tt, 'lech', 'bớt một lệnh'); }
+    }
+  }
+  assert.ok(thang > 10);
+});
+
+test('Dieu: diem dut tinh lai tu hat; thu day, tu thu, dut deu khop; doi diem dut hay tien thi lo', async t => {
+  const { choi, bl, app, id } = await banDo(t), { dvPoint, DV_N } = hopLuat('({ dvPoint, DV_N })'), diem = h => dvPoint(soThu(h, '', 0, DV_N) + 1);
+  const hat = (a, z) => { for (let i = 0; ; i++) if (diem('h' + i) >= a && diem('h' + i) <= z) return 'h' + i; };
+  for (const [kieu, a, z, auto] of [['thu', 300, 1e5, 0], ['tu', 300, 1e5, 103], ['dut', 102, 103, 0], ['dut', 102, 103, 500], ['dut', 100, 100, 0]]) {
+    app.q("INSERT OR REPLACE INTO cb_cam VALUES(?, 'dieu', ?)").run(id, hat(a, z));
+    let r = await choi('dieu', { viec: 'mo', muc: 105, auto }); const van = r.kq.live.van;
+    for (let j = 0; !r.kq.live.done; j++) { await new Promise(x => setTimeout(x, j ? 600 : 5)); r = await choi('dieu', { viec: kieu === 'thu' && j ? 'lay' : 'xem', van, buoc: r.kq.live.buoc }); }
+    const b = bl(van), k = tinhLai(b), g = r.kq.live; assert.equal(k.tt, 'khop', JSON.stringify([k, b])); assert.equal(k.kieu, 'dieu'); assert.equal(g.out > 0, kieu !== 'dut'); assert.equal(k.tra, r.tra);
+    for (const f of [x => { x.kq.live.c += 5; }, x => { x.tra += 1; }, x => { x.kq.live.out = 900000; x.kq.live.back = x.tra = 945000; }]) { const x = structuredClone(b); f(x); assert.equal(tinhLai(x).tt, 'lech'); }
+  }
+});
+
+test('trang /toi: sua ket qua, tien tra hay no hu trong co so du lieu ma giu hat thi bao KHONG KHOP; van cu va tro chua phu thi khong bao khop', async t => {
+  const { app, choi, bl, cuoi, lay } = await banDo(t), KHOPL = /Tính lại theo luật trò: kết quả, tiền trả và nổ hũ đều khớp/, xem = async () => (await trangToi(lay, khoNho()))(0);
+  await choi('taixiu', { cua: 'tai', muc: 100 }); const ma = cuoi(), goc = app.q('SELECT * FROM choi_van WHERE ma = ?').get(ma), dat = (cot, v) => app.q(`UPDATE choi_van SET ${cot} = ? WHERE ma = ?`).run(v, ma);
+  assert.match(await xem(), KHOPL);
+  const thu = async (cot, v, cau) => { dat(cot, v); const chu = await xem(); dat(cot, goc[cot]); assert.match(chu, /KHÔNG KHỚP: tính lại theo luật trò thì khác biên lai/); assert.match(chu, cau); assert.doesNotMatch(chu, KHOPL); assert.match(chu, /số ngẫu nhiên tính lại đều khớp/); };
+  await thu('kq', '[1,1,2]', /Kết quả tính lại khác/); await thu('tra', goc.tra + 95, new RegExp(`Tiền trả: tính lại ra ${goc.tra}, biên lai ghi ${goc.tra + 95}\\.`));
+  await thu('cuoc', JSON.stringify({ cua: 'tai', muc: 100, tile: 85, hu: null }), /khác mức màn chơi gửi/); await thu('cuoc', '{"cua":"tai"}', /không chạy được theo luật/);
+  const cb = JSON.parse(goc.cb), { ap: _, ...cu } = cb;
+  dat('cb', JSON.stringify({ ...cb, ap: { ...cb.ap, luat: 'cu' } })); assert.match(await xem(), KHOPL); dat('tra', goc.tra + 1); assert.match(await xem(), /KHÔNG KHỚP: [\s\S]*Mã trò trên máy chủ đã đổi/); dat('tra', goc.tra);
+  dat('cb', JSON.stringify(cu)); let chu = await xem(); assert.match(chu, /không ghi mức trả lúc mở ván/); assert.doesNotMatch(chu, KHOPL);
+  // Doi mot so trong day: luat chay theo day gia nhung khong duoc bao khop
+  const rut = structuredClone(cb.rut); rut[0][1] = (rut[0][1] + 1) % 6; const kq = rut.map(x => x[1] + 1), s = kq[0] + kq[1] + kq[2], tra = s >= 11 && new Set(kq).size > 1 ? 200 : 0;
+  dat('cb', JSON.stringify({ ...cb, rut })); dat('kq', JSON.stringify(kq)); dat('tra', tra); chu = await xem(); assert.match(chu, /1 số KHÔNG khớp/); assert.match(chu, /không có giá trị/); assert.doesNotMatch(chu, KHOPL);
+  app.q('DELETE FROM choi_van').run();
+  let r = await choi('lieng', { viec: 'mo', muc: 100 }); r = await choi('lieng', { viec: 'up', van: r.kq.live.van, buoc: r.kq.live.buoc }); assert.ok(r.kq.live.done);
+  chu = await xem(); assert.match(chu, /Chưa tính lại được trò này/); assert.doesNotMatch(chu, KHOPL);
+  for (const tro of ['tienlen', 'demla', 'phom', 'lieng', 'luoi', 'mientay', 'khong-co', 'toString']) assert.equal(tinhLai({ ...bl(r.kq.live.van), tro }).tt, 'chua');
+  assert.deepEqual([...Object.keys(BUOC), 'dieu', 'tienlen', 'demla', 'phom', 'lieng'].sort(), Object.keys(NHIEU).sort(), 'tro moi thi them vao bai thu');
+});
+
+test('Casino Live: tinh lai tung ban theo muc luc mo van; chip le lam tron ngoai day so thi noi ro khoang; sua thi lo', () => {
+  const V = require('../live.js'), { PHIEN } = require('../dev/tinhlai.js'); let le = 0;
+  const cua = { longho: { d: 105, h: 11 }, baccarat: { p: 105, b: 33, t: 11 }, roulette: { red: 105, n5: 11 }, sicbo: { tai: 105, s1: 11 }, xocdia: { chan: 105, do3: 11 } };
+  for (const ban of Object.keys(V.LUAT)) for (const tile of [undefined, 90]) for (const hu of [null, { n: 10, x: 2 }]) for (let i = 0; i < 12; i++) {
+    const hat = `${ban}-${tile}-${!hu}-${i}`, rut = [], so = n => { const v = soThu(hat, 'h', rut.length, n); rut.push([n, v]); return v; }, dat = Object.values(cua[ban]).reduce((a, b) => a + b);
+    V.xepLaiShoe(); const kq = V.LUAT[ban].rut(so), tra = tile ? V.traTheo(ban, tile, cua[ban], kq) : V.LUAT[ban].tra(cua[ban], kq);
+    let h = 0, huThu; if (hu) { so(10); h = so(10) === 0 ? dat * hu.x : 0; huThu = rut.length; so(10); }
+    const b = JSON.parse(JSON.stringify({ van: `live:${ban}:1`, tro: ban, live: true, dat, tra: tra + h, hu: h, kq, buoc: [{ cuoc: { cua: cua[ban] } }], congBang: { rut, ap: { tile: tile ?? null, hu, luat: PHIEN }, ...(hu && { huThu }) } })), k = tinhLai(b);
+    assert.equal(k.tt, 'khop', `${ban} ${tile}: ${JSON.stringify([k, b])}`); le += k.kieu === 'live'; assert.ok(k.traMax - k.tra <= Object.keys(cua[ban]).length);
+    for (const f of [x => { x.tra += 5; }, x => { x.tra -= 5; }, x => { x.hu += 10; x.tra += 10; }, x => { x.kq.la = 1; }, x => { x.congBang.rut.shift(); }, ...(hu ? [x => { delete x.congBang.huThu; }, x => { x.congBang.ap.hu = null; }] : [])]) { const x = structuredClone(b); f(x); assert.equal(tinhLai(x).tt, 'lech', `${ban}: ${f}`); }
+  }
+  assert.ok(le > 0);
+});
+
+test('may chu dua du tep cho luong tinh lai; phan luat gui di khong co viec cua may chu', async t => {
+  const { app, goi } = await mo(t), dau = `http://127.0.0.1:${app.server.address().port}`, tep = JSON.parse(/tep: (\[.*?\])/.exec(GOI.goi)[1]);
+  for (const u of ['/dev/tinhlai-tho.js', '/g/en.js', '/vanhanh-dich.js', ...tep.filter(u => !u.startsWith('/api/'))]) { const r = await fetch(dau + u); assert.equal(r.status, 200, u); assert.match(r.headers.get('content-type'), /javascript/); }
+  assert.equal((await fetch(dau + '/api/tinhlai?tep=goi')).status, 401); assert.equal((await goi('GET', 'tinhlai?tep=khac')).status, 404); assert.equal((await goi('GET', 'tinhlai?tep=toString')).status, 404);
+  const ck = (await fetch(dau + '/api/dev/login', { method: 'POST', headers: { origin: dau, 'content-type': 'application/json' }, body: JSON.stringify({ pid: app.q('SELECT id FROM players').get().id }) })).headers.getSetCookie().at(-1).split(';')[0];
+  for (const k of ['goi', 'nen']) assert.equal(await (await fetch(`${dau}/api/tinhlai?tep=${k}`, { headers: { cookie: ck } })).text(), GOI[k]);
+  assert.doesNotMatch(GOI.goi, /function taoChoi|function taoLive|INSERT INTO|SELECT /);
 });

@@ -35,6 +35,7 @@
     get: (a, b, c) => {
       if (sql.startsWith('SELECT g FROM choi_do')) { const h = van[b]; return h && h[0] === c ? { g: h[1] } : undefined; }
       if (sql.startsWith('SELECT * FROM choi_van')) return lichSu.get(b);
+      if (sql.startsWith('SELECT luc FROM choi_van')) return { luc: Date.now() }; // ngay mo van, chi de tinh gioi han thua: goi tinh khong co
       return la(sql);
     },
     run: (...a) => {

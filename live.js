@@ -116,7 +116,7 @@ function taoLive({ store, Err, playerOf, mine, putW, tat = () => false, tile = (
     if (tam || !b.ngoi.size) { vaoPha(b, 'nghi', 0); phat(b, goi('nghi', { tam, roi })); if (b.ngoi.size) hen(b, 5000, moVan); return; }
     b.van = vanCuoi = Math.max(vanCuoi + 1, Date.now());
     b.hu = hu(b.goc); b.tile = tile(b.goc); // van nay tra theo muc luc mo van
-    cb?.mo(b.van, b.id); // cam ket truoc khi nhan cuoc dau tien
+    cb?.mo(b.van, b.id, { tile: b.tile ?? null, hu: b.hu }); // cam ket truoc khi nhan cuoc dau tien
     vaoPha(b, 'dat', N.dat); hen(b, N.dat, khoa);
     phat(b, goi('van', { van: b.van, con: N.dat, lau: N.dat, n: b.ngoi.size, roi, ...(coHu && { hu: b.hu }) }), pid => goi('toi', toi(b, pid)));
   }
@@ -299,4 +299,4 @@ function congNgoai({ store: { q, tx }, vi, tru, cong, hoanTra, loi, env, chan, n
     }),
   };
 }
-module.exports = { traTheo, taoLive, LUAT, NHA_CUNG_CAP };
+module.exports = { traTheo, taoLive, LUAT, xepLaiShoe, NHA_CUNG_CAP };

@@ -79,4 +79,6 @@ test('Cao Thấp "đoán gì cũng đúng" vẫn đúng ở các bước sau', a
     const v = g.w.live.caothap, r = await g.dat('caothap', { viec: i % 2 ? 'thap' : 'cao', van: v.van, buoc: v.buoc });
     assert.ok(r.ok, r.error); assert.equal(g.w.live.caothap.n, i + 1); assert.ok(!g.w.live.caothap.done);
   }
+  const v = g.w.live.caothap, chip = g.w.chip, r = await g.dat('caothap', { viec: 'lay', van: v.van, buoc: v.buoc }); // tra chip o lenh sau lenh mo
+  assert.ok(r.ok, r.error); assert.ok(r.tra > 0); assert.equal(g.w.chip, chip + r.tra);
 });

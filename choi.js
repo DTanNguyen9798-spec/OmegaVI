@@ -301,6 +301,10 @@ NHIEU.lieng = {
 const tongDat = (luat, g) => luat.tong ? luat.tong(g) : g.bet;
 const xemVan = (luat, g) => ({ ...luat.xem(g), van: g.van, buoc: g.buoc, may: 1, ...(g.done && { done: true, ...(g.sap?.kb === 'epbai' && { ep: 1 }) }), ...(g.tile !== undefined && { tile: g.tile }) });
 
+// No hu cua mot van, r la day so cua van. Dieu thu o x1.00 khong chiu rui ro nen khong rut. Van sap san cua DEV khong rut
+const rutHu = (tro, h, dat, tra, r) => h && dat > 0 && !(tro === 'dieu' && tra === dat) && r(h.n) === 0 ? dat * h.x : 0;
+
+// Phan tren ham taoChoi la luat: dev/tinhlai.js gui nguyen van cho trang /toi tinh lai van. Dung de bi mat hay viec cua may chu o tren do
 // epSo(pid, so): lai lo cua van bi ep ket qua (kich ban, ep bai), ghi vao so rieng; van do khong vao w.so nen khong vao bao cao ti le tra
 // tay: cong cu ban bai cua DEV (dev/ban-may-chu.js): buoc(pid, tro, g, viec, cuoc) xep la sap ra truoc mot buoc, may(pid, tro, g) nuoc cua ghe quan tri, sau(pid, tro, kq, ep) bai vua ra
 // sap(tro, pid, cuoc, truoc): kich ban thu cua DEV, tra ve { q: [so hoac ham n => so], bai, kb, id } hoac null; xong(sap, dat, tra) goi khi van chot
@@ -313,7 +317,6 @@ function taoChoi({ store, skTien, Err, player, mine, putW, countPlays, publicCfg
   for (const cot of ['cb', 'van']) if (!q('PRAGMA table_info(choi_van)').all().some(x => x.name === cot)) db.exec(`ALTER TABLE choi_van ADD COLUMN ${cot} TEXT`);
   // hu: phan thuong no hu nam trong cot tra
   if (!q('PRAGMA table_info(choi_van)').all().some(x => x.name === 'hu')) db.exec('ALTER TABLE choi_van ADD COLUMN hu INTEGER NOT NULL DEFAULT 0');
-  // Dieu thu o x1.00 khong chiu rui ro nen khong rut. Van sap san cua DEV khong rut
   // Muc cuoc cua tung sanh do quan tri dat (CFG.sanh, luat o config.js). Trinh duyet chi hien dung cac muc do; goi thang thi may chu tu choi va ghi nghi van.
   // Giao dich cua van se huy nen ghi sau. Muc con chay trong MUC_CU truoc thi chi tu choi: ban dang mo chua kip thay muc moi
   const mucChay = (tro, c) => c && !L('kiemSanh')(tro, c) ? Object.values(c).flat() : null;
@@ -329,7 +332,6 @@ function taoChoi({ store, skTien, Err, player, mine, putW, countPlays, publicCfg
     const cua = tro === 'baccarat', la = cua ? Object.values(cuoc.cua) : [cuoc.muc], dung = cua ? dungCua : dungMuc; // Dem La: cuoc.muc la gia mot la
     if (!la.every(n => dung(ds, n))) ngoaiSanh(pid, tro, la, dung, 'Mức đặt này không còn trong sảnh. Đóng trò rồi mở lại.');
   }
-  const rutHu = (tro, h, dat, tra, r = rnd) => h && dat > 0 && !(tro === 'dieu' && tra === dat) && r(h.n) === 0 ? dat * h.x : 0;
   q('DELETE FROM choi_van WHERE luc < ?').run(Date.now() - GIU);
   const ra = (v, lap) => ({ tro: v.tro, kq: JSON.parse(v.kq), dat: v.dat, tra: v.tra - v.hu, ...(v.hu && { hu: v.hu }), chip: v.chip, ver: v.ver, kb: v.kb, ...(v.cb && { cb: JSON.parse(v.cb) }), lap }); // tra: tien cua tro, hu: tach rieng
 
@@ -392,7 +394,7 @@ function taoChoi({ store, skTien, Err, player, mine, putW, countPlays, publicCfg
     const chon = viec === 'mo' ? null : tay?.buoc(p.id, tro, g, viec, cuoc);
     if (chon) { if (!s) { s = g.sap = { id: null, kb: 'epbai', q: [] }; w.devBu = (w.devBu || 0) - tongDat(luat, g); q("UPDATE choi_van SET kb = 'epbai' WHERE pid = ? AND tro = ? AND kb IS NULL AND json_extract(kq, '$.live.van') = ?").run(p.id, tro, g.van); } s.q.unshift(...chon.q); }
     // Hat cam ket luc mo van, giu trong g (chi may chu thay) toi khi van xong
-    const st = viec === 'mo' ? cb?.lay(p.id, tro, cuoc) : g.cb, goc = soCua(st);
+    const st = viec === 'mo' ? cb?.lay(p.id, tro, cuoc, { tile: tile ?? null, hu: muc ?? null }) : g.cb, goc = soCua(st);
     let canThiep = !!g?.canThiep; // quan tri ngoi ghe may danh thay: van bi ep, du bai chia ngau nhien
     const r = bocSo(s ? s.q : [], goc), nguoi = tay && (x => { const l = tay.may(p.id, tro, x); if (l && l !== 'cho') canThiep = true; return l; });
     voiNguon(goc, () => theoTile(tro, tile, () => {
@@ -529,7 +531,7 @@ function taoChoi({ store, skTien, Err, player, mine, putW, countPlays, publicCfg
     if (('tile' in cuoc && cuoc.tile !== (tile ?? null)) || khacHu(cuoc, muc)) loi(400, 'Tỉ lệ trả vừa đổi. Đóng trò rồi mở lại để xem mức mới.');
     if (w.chip < dat) loi(400, 'Không đủ chip.', { thieu: true });
     chan(p.id, dat);
-    const s = sap(tro, p.id, cuoc), st = cb?.lay(p.id, tro, cuoc), goc = soCua(st);
+    const s = sap(tro, p.id, cuoc), st = cb?.lay(p.id, tro, cuoc, { tile: tile ?? null, hu: muc }), goc = soCua(st);
     const [kq, tra] = voiNguon(goc, () => { const kq = luat.rut(bocSo(s ? [...s.q] : [], goc), s?.bai, cuoc, tile); return [kq, luat.tra(cuoc, kq, tile)]; }, true);
     const hu = s ? 0 : rutHu(tro, muc, dat, tra, goc);
     w.chip += tra + hu - dat;
