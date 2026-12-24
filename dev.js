@@ -171,7 +171,7 @@ function gan(captcha, canSoi) { // canSoi: tu ngung nhan cuoc khi so chip lech
     },
     nha: (pid, so, tu) => nhaDat(pid, so, tu), traVe: (pid, so, luc) => traDat(pid, so, luc),
     hu: (cfg, id) => mucHu(id, cfg, cfg.tile?.[id]), // Casino Live no hu theo muc cua tro cung ma
-    them: THEM.map(m => require(m)),
+    them: THEM.map(m => require(m)), mayNghi: { phu: path.join(__dirname, 'dev/maycap-phu.js') }, // may chia cap trong luong phu
     kiemDangKy: c => dk.kiem(c), maCaptcha: id => dk._ma(id),
     hosts: LOOP, khoaVi: { cai: viMay.CAI, ve: viMay.VE }, // sanh chi gui len cac muc nay
     bu: (cu, moi) => [cu, moi].map(w => Number.isSafeInteger(w.devBu) ? w.devBu : 0).reduce((a, b) => b - a), // chip do cong cu Dev cong o sanh.js
@@ -179,7 +179,7 @@ function gan(captcha, canSoi) { // canSoi: tu ngung nhan cuoc khi so chip lech
     file: p => Object.hasOwn(TEP, p) ? TEP[p] : null,
     html: (f, data) => f === 'index.html' ? data.replace('</body>', '<script src="/dev/kichban.js"></script><script src="/dev/sanh.js"></script><script src="/dev/choi.js"></script><script src="/dev/banbai.js"></script><script src="/dev/ban.js"></script><script src="/dev/maycap-luat.js"></script><script src="/dev/maycap-web.js"></script><script src="/dev/toi-sanh.js"></script><script src="/dev/nhac-gio.js"></script></body>')
       : f === 'admin.html' ? data.replace('</head>', '<link rel="stylesheet" href="/dev/ban-quantri.css"></head>').replace('</body>', '<script src="/dev/banbai.js"></script><script src="/dev/ban-quantri.js"></script><script src="/dev/maycap-quantri.js"></script><script src="/dev/cansoi-quantri.js"></script></body>') : data,
-    routes({ store, pub, player, playerOf, mine, putW, countPlays, publicCfg, startSession, phatNoHu, lim, chot, skTien, nguon, admin, getPlayer, ghiNghi, day, phat, bao, casino }) {
+    routes({ store, pub, player, playerOf, mine, putW, countPlays, publicCfg, startSession, phatNoHu, lim, chot, skTien, nguon, admin, getPlayer, ghiNghi, day, phat, bao, casino, nghi }) {
       dk = taoDangKy({ store, lim, Err, pub, player, captcha });
       const gh = taoGioiHan({ store, Err, player, day }), cs = canSoi ? taoCanSoi({ store, Err, admin, bao, casino }) : null;
       chanDat = (...a) => { cs?.chan(); gh.chan(...a); }; // lech so thi ngung truoc, roi moi toi gioi han cua nguoi choi
@@ -193,7 +193,11 @@ function gan(captcha, canSoi) { // canSoi: tu ngung nhan cuoc khi so chip lech
       };
       const ban = taoBan({ audit: store.audit, Err, pub, playerOf, vanDo }), mayCap = taoMayCap({ store, pub, Err, audit: store.audit });
       const cb = taoCongBang({ store, Err });
-      const choi = taoChoi({ cb, ghiNghi, chan: (...a) => chanDat(...a), traVe: (...a) => traDat(...a), store, skTien, Err, player, mine, putW, countPlays, publicCfg, chot, lim,
+      // Cap may va tham so hoc (dev/maycap.js) gui kem moi viec. Phom chi nghi lau tu cap 4 (choi thu)
+      const capPhom = () => JSON.parse(store.q("SELECT ghe FROM dev_maycap WHERE tro = 'phom'").get()?.ghe ?? '[]');
+      const nghiDev = nghi && { ...nghi, cap: () => ({ ghe: store.q('SELECT tro, ghe FROM dev_maycap').all(), hoc: store.q('SELECT tro, cap, th FROM dev_mayhoc WHERE th IS NOT NULL').all() }),
+        can: (tro, g) => nghi.can(tro, g) || (tro === 'phom' && !g?.cap && (g?.capMay ?? capPhom()).some(c => c >= 4)) };
+      const choi = taoChoi({ nghi: nghiDev, cb, ghiNghi, chan: (...a) => chanDat(...a), traVe: (...a) => traDat(...a), store, skTien, Err, player, mine, putW, countPlays, publicCfg, chot, lim,
         onHu: (ten, tro, chip) => setImmediate(phatNoHu, { ten, tro, chip }),
         cuDev: { // cong cu ep bai, chi co o DEV
           tay: ban, epSo: (pid, so) => nguon(pid, 'epbai', 'chip', so),

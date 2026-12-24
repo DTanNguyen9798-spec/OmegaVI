@@ -1596,6 +1596,10 @@ Voi|大象
 Khỉ|猴子
 Cú mèo|貓頭鷹
 Rùa|烏龜
+Máy nghĩ nước bị gián đoạn. Ván vẫn giữ nguyên, thử lại sau vài giây.|電腦思考被中斷。本局仍保留，請幾秒後重試。
+Đang có quá nhiều ván cùng lúc. Đợi vài giây rồi thử lại.|同時進行的牌局過多，請等幾秒再試。
+Máy đang nghĩ nước, đợi một chút.|電腦正在思考，請稍候。
+Máy chủ đang tắt.|伺服器正在關閉。
 Máy|電腦
 Máy #|電腦#
 Máy # +#|電腦# +#

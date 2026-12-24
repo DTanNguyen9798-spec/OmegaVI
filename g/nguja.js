@@ -1596,6 +1596,10 @@ Voi|ゾウ
 Khỉ|サル
 Cú mèo|フクロウ
 Rùa|カメ
+Máy nghĩ nước bị gián đoạn. Ván vẫn giữ nguyên, thử lại sau vài giây.|CPUの思考が中断されました。ゲームはそのままです。数秒後にもう一度お試しください。
+Đang có quá nhiều ván cùng lúc. Đợi vài giây rồi thử lại.|同時に行われているゲームが多すぎます。数秒待ってからお試しください。
+Máy đang nghĩ nước, đợi một chút.|CPUが考え中です。少しお待ちください。
+Máy chủ đang tắt.|サーバーを停止しています。
 Máy|CPU
 Máy #|CPU#
 Máy # +#|CPU# +#
