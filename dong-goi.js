@@ -3,7 +3,7 @@
 const fs = require('node:fs'), path = require('node:path'), crypto = require('node:crypto');
 const { TRANG, G, MAYCHU } = require('./tep-live.js');
 const ROOT = __dirname, KIEM = 'kiem-tra.txt';
-const CAM = /(^|\/)(dev|test|docs|data)(\/|$)|(^|\/)dev\.js$|dautu|gioithieu|baocao-dev|dangky|\.db|khoa-bi-mat|\.env/; // nho khai nham vao danh sach thi dung lai
+const CAM = /(^|\/)(dev|test|docs|data)(\/|$)|(^|\/)dev\.js$|dautu|gioithieu|baocao-dev|khuyenmai|daily|dangky|\.db|khoa-bi-mat|\.env/; // nho khai nham vao danh sach thi dung lai
 
 function hinh() {
   const goc = path.join(ROOT, 'assets/generated');

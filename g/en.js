@@ -1152,6 +1152,174 @@ Ong vàng chỉ ra ở cột #, #, #.|The golden bee appears only in columns #, 
 Trái trúng nổ, trái phía trên rơi xuống và trái mới lấp chỗ trống.|Winning fruit bursts, fruit above falls and new fruit fills the gaps.
 Hết dây trúng thì xong ván.|The round ends when no line wins.
 Hệ số theo từng lần nổ liên tiếp: x#, x#, x#, x#, x#, sau đó giữ x#.|Multiplier for each burst in a row: x#, x#, x#, x#, x#, then stays at x#.
+Mã giới thiệu và hoa hồng|Referral code and commission
+Giới thiệu bạn bè|Invite friends
+Mã giới thiệu (nếu có)|Referral code (optional)
+Mã giới thiệu không đúng. Kiểm tra lại, hoặc để trống ô này.|That referral code is not valid. Check it, or leave the box empty.
+‹ Về sảnh|‹ Back to lobby
+Hoa hồng là chip trong trò chơi: không bán, không đổi ra tiền, không đổi quà.|Commission is in-game chips: not for sale, not exchangeable for money or prizes.
+Chương trình đang tạm dừng.|The program is paused.
+Hoa hồng của bạn đang bị khóa.|Your commission is locked.
+Mã giới thiệu của bạn|Your referral code
+Sao chép mã|Copy code
+Đường dẫn mời|Invite link
+Sao chép đường dẫn mời|Copy invite link
+Đã sao chép|Copied
+Không sao chép được, hãy bôi đen để chép|Could not copy, select the text instead
+Người giới thiệu bạn|You were invited by
+Tổng hoa hồng|Total commission
+Chờ nhận|Waiting
+Cấp của bạn|Your rank
+Người bạn giới thiệu|People you invited
+Cược hợp lệ 30 ngày|Valid bets, 30 days
+Trạng thái|Status
+Hoa hồng bạn nhận|Your commission
+Chưa được tính vì cùng địa chỉ mạng|Not counted: same network address
+Hoạt động|Active
+Chưa hoạt động|Not active yet
+Chưa có ai nhập mã của bạn.|Nobody has used your code yet.
+Hoa hồng theo nguồn|Commission by source
+Nguồn|Source
+Từ F#|From F#
+Thưởng quản lý|Manager bonus
+Thưởng doanh số|Sales bonus
+Tổng cộng|Grand total
+Đội của bạn trong 30 ngày|Your team, last 30 days
+Tầng #|Level #
+F1 hoạt động|Active F1
+Doanh số nhóm|Team volume
+Các cấp bậc|All ranks
+Thành viên|Member
+Đồng|Bronze
+Bạc|Silver
+Vàng|Gold
+Kim Cương|Diamond
+Bạn đang ở cấp này|This is your rank
+Bạn đã qua cấp này|You have passed this rank
+Còn thiếu # F1 hoạt động|# more active F1 needed
+Còn thiếu # doanh số nhóm|# more team volume needed
+Đã đủ điều kiện|Requirements met
+Điều kiện|Requirements
+Từ # F1 hoạt động|At least # active F1
+Doanh số nhóm từ #|Team volume of at least #
+Không cần điều kiện|No requirements
+Quyền lợi|Benefits
+Hoa hồng trên cược|Commission on bets
+Hoa hồng trên chip quà|Commission on gift chips
+Không có hoa hồng trên cược|No commission on bets
+Thưởng quản lý #% hoa hồng của F1|Manager bonus: #% of your F1 commission
+F1 hoạt động là F1 cược hợp lệ từ # chip trong # ngày.|An active F1 has at least # chips of valid bets in # days.
+Lên cấp ngay khi đủ. Không còn đủ thì được giữ # ngày rồi xuống một bậc.|You rank up as soon as you qualify. If you stop qualifying you keep the rank for # days, then drop one step.
+Thưởng doanh số F1 trong tháng, cấp nào cũng được|Monthly F1 sales bonus, for every rank
+Đạt # thưởng # chip|Reach # for # chips
+Chưa có mốc thưởng.|No bonus steps yet.
+Doanh số F1 tháng này|F1 volume this month
+Còn # nữa đến mốc kế tiếp|# more to the next step
+Chỉ lấy mốc cao nhất đạt được, không cộng dồn.|Only the highest step reached counts; steps do not add up.
+Tối đa # chip mỗi ngày cho mỗi người.|At most # chips per person per day.
+Cả hệ thống tối đa # chip mỗi ngày.|At most # chips per day across the whole system.
+Vượt trần thì phần dư có thể không được trả.|Anything above a cap may not be paid.
+Mỗi khoản làm tròn xuống đến chip nguyên.|Each item is rounded down to whole chips.
+Chỉ tính cược ở bàn do máy chủ rút kết quả và chip quà sự kiện.|Only bets at server-drawn tables and event gift chips count.
+Sổ hoa hồng|Commission history
+Ngày|Date
+Khoản|Type
+Từ|From
+Tính trên|Based on
+Cược|Bets
+Chip quà|Gift chips
+Chưa có khoản nào.|Nothing yet.
+Đã nhận # chip vào ví.|# chips added to your wallet.
+Hãy đăng nhập ở sảnh, mục Tính năng, rồi mở lại trang này.|Sign in from the lobby menu, then open this page again.
+Hãy đăng nhập ở sảnh (mục Tính năng) rồi mở lại trang này.|Sign in from the lobby menu (Features), then open this page again.
+Chưa có hoa hồng để nhận.|No commission to claim yet.
+Hoa hồng của tài khoản này đang bị khóa.|Commission is locked for this account.
+Đầu tư cùng chúng tôi (trò mô phỏng bằng chip)|Invest with us (a chip simulation game)
+Đầu tư cùng chúng tôi|Invest with us
+Trò mô phỏng bằng chip, không phải đầu tư thật, không đổi ra tiền.|A simulation with chips, not a real investment, never exchangeable for money.
+Chỉ số mô phỏng (để xem, không ảnh hưởng mức trả của gói)|Simulated index (for display only, does not change plan payouts)
+Các gói|Plans
+Đang tạm dừng bán.|Sales are paused.
+Gói Mầm|Seed plan
+Gói Chồi|Sprout plan
+Gói Cây|Tree plan
+Giá # chip|Price # chips
+# kỳ, mỗi kỳ # ngày|# periods of # days each
+# kỳ, mỗi kỳ # giờ|# periods of # hours each
+# kỳ, mỗi kỳ # phút|# periods of # minutes each
+Trả # mỗi kỳ|Pays # per period
+Trả # mỗi kỳ, thêm # kỳ cuối|Pays # per period, plus # in the last one
+Tổng nhận #|Total received #
+Chưa có gói nào đang mở.|No plans are open.
+Hợp đồng của bạn|Your contracts
+Nhận # chip đến hạn|Claim # chips due
+Gói|Plan
+Đã nộp|Paid in
+Kỳ đã nhận|Periods claimed
+Đã nhận / tổng|Claimed / total
+Kỳ tới|Next payment
+chờ nhận|ready to claim
+xong|done
+Bạn chưa đăng ký gói nào.|You have no plan yet.
+Chưa tới hạn trả.|Nothing is due yet.
+Gói này đang tạm dừng.|This plan is paused.
+Gói đã hết suất, hãy quay lại sau.|This plan is full, come back later.
+Đại lý và mã khuyến mãi|Agents and promo codes
+Đại lý và mã khuyến mãi ›|Agents and promo codes ›
+‹ Giới thiệu bạn bè|‹ Invite friends
+Mọi con số là chip trong trò chơi: không bán, không đổi ra tiền.|All numbers are in-game chips: not for sale, not exchangeable for money.
+Mã dành cho bạn|Codes for you
+Mã|Code
+Bộ|Set
+Hạn|Expires
+Chưa có mã nào.|No codes yet.
+Đổi mã ở sảnh, mục Sự kiện, ô nhập mã.|Redeem codes in the lobby, under Events, in the code box.
+Tài khoản này chưa phải đại lý. Lên cấp giới thiệu hoặc được quản trị chỉ định thì mục đại lý sẽ mở.|This account is not an agent yet. The agent section opens when you rank up or an admin appoints you.
+Quản trị đang khóa quyền tạo mã của bạn.|An admin has locked your right to create codes.
+Bộ mã được dùng|Code sets you can use
+Chưa có bộ nào dành cho bạn.|No sets for you yet.
+Mỗi lượt đổi được # chip|Each use gives # chips
+Mỗi lượt đổi được # điểm|Each use gives # points
+Mỗi lượt đổi được # lượt quay|Each use gives # spins
+Bạn đã tạo # trên # mã. Còn tạo được # mã.|You created # of # codes. You can create # more.
+Chỉ người trong nhánh của bạn đổi được.|Only people in your branch can redeem these.
+Số mã|Codes
+Lượt mỗi mã|Uses per code
+Riêng cho (tên)|Only for (name)
+Tạo mã|Create codes
+Đã tạo # mã.|# codes created.
+Mã bạn đã tạo|Your codes
+Đã đổi|Used
+Riêng cho|Only for
+Quản trị đã khóa|Locked by admin
+Chưa tạo mã nào.|You have not created any codes.
+Đã lưu.|Saved.
+Doanh thu nhánh|Branch revenue
+Đến|To
+Đang xem nhánh của|Viewing the branch of
+Về nhánh của tôi|Back to my branch
+Người trong nhánh|People in branch
+Chip đã dùng|Chips used
+Chip thu về|Chips kept
+Hoa hồng trong kỳ|Commission in period
+Chip phát qua mã|Chips given by codes
+Chip đã dùng là tổng chip đặt cược. Chip thu về là chip đã dùng trừ chip trả thưởng, có thể âm.|Chips used is the total wagered. Chips kept is chips used minus chips paid out, and can be negative.
+Ván chơi một mình do trình duyệt báo lên, chỉ để tham khảo.|Solo rounds are reported by the browser and are for reference only.
+Tầng|Level
+Số người|People
+Người được giới thiệu trực tiếp|People you invited directly
+Đại lý cấp con|Sub-agents
+Theo thời gian|Over time
+Thời gian|Period
+Chip đã dùng trong kỳ|Chips used in period
+Chip đã dùng từ trước tới nay|Chips used all time
+Cả nhánh trong kỳ|Whole branch in period
+Xem nhánh|View branch
+Chưa có ai.|Nobody yet.
+Chưa có ván nào trong khoảng này.|No rounds in this period.
+Bạn đã dùng hết lượt của bộ mã này.|You have used up your uses for this code set.
+Tài khoản này chưa phải đại lý.|This account is not an agent.
+Người này không thuộc nhánh của bạn.|This person is not in your branch.
 `;
 const NGU = (() => { try { return localStorage.getItem('omegavi_lang') === 'en' ? 'en' : 'vi'; } catch { return 'vi'; } })();
 const DAU = /[À-ÖØ-öø-ÿĂăĐđĨĩŨũƠơƯưẠ-ỹ]/, SO = /\d+(?:[.,]\d+)*/g;

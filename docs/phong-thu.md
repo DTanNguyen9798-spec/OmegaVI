@@ -30,7 +30,7 @@ Viết ngày 24/12/2026 cho người không phải lập trình viên. **Không 
 | XSS (chèn mã vào trang) | Điều khiển trình duyệt người khác | Tên chỉ nhận chữ, số, gạch dưới. Chữ của người dùng được khử trước khi hiện. CSP chỉ cho chạy mã của trang | Hơn 200 chỗ dựng giao diện bằng chuỗi, mới rà bằng mắt chứ chưa có công cụ. Kiểu chữ viết thẳng trong trang vẫn được phép | Vàng |
 | CSRF (trang lạ bấm hộ) | Đổi dữ liệu khi bạn đang đăng nhập | Lệnh từ trang khác hoặc không rõ nguồn đều bị từ chối | Không thấy | Xanh |
 | Tiêm SQL | Đọc, xóa cơ sở dữ liệu | Dữ liệu người dùng luôn truyền tách khỏi câu lệnh | Không thấy | Xanh |
-| Xem dữ liệu người khác (IDOR) | Lộ số dư, lịch sử, nhánh đại lý | Máy chủ lấy người chơi từ phiên, không tin số gửi lên | Trang đại lý đang làm ở việc khác: chưa kiểm | Vàng |
+| Xem dữ liệu người khác (IDOR) | Lộ số dư, lịch sử, nhánh đại lý | Máy chủ lấy người chơi từ phiên, không tin số gửi lên | Trang đại lý (chỉ DEV) lấy người từ phiên và có bài thử chỉ thấy nhánh mình; cần rà lại khi đưa lên LIVE | Xanh |
 | Chiếm tài khoản quản trị | Mất toàn bộ quyền điều khiển | Hai lớp, bắt buộc khi `HTTPS=1`. Báo khi vào từ địa chỉ lạ và khi có người dò | Kẻ xấu cố tình đăng nhập sai nhiều lần có thể khóa cửa quản trị 15 phút | Xanh sau khi bật hai lớp |
 | Người trong nhà lạm quyền | Cộng chip, chỉnh tỉ lệ cho người quen | Bốn vai trò. Người không phải Chủ chỉ cộng trừ tối đa 2.000.000 chip mỗi ngày. Nhật ký nối chuỗi. Cảnh báo lệnh từ 10 triệu | Chủ vẫn một mình cộng được 1 tỷ (chỉ có cảnh báo). Chưa có người thứ hai duyệt lệnh lớn | Vàng |
 | DDoS (dội cho sập) | Trang ngừng | Giới hạn 900 lệnh mỗi phút một người, 6.000 mỗi phút một mạng; hàng đợi băm mật khẩu có trần | Tấn công lớn làm nghẽn đường truyền trước khi tới máy chủ. Cần Cloudflare | Đỏ khi lên mạng |
@@ -77,11 +77,11 @@ Thử lại bất cứ lúc nào: `node --test test/phongthu.test.js` và `node 
 
 **Giới thiệu, đại lý, khuyến mãi**
 1. Trần chi 5% tiền cược cao hơn phần nhà cái giữ ở vài trò (Baccarat khoảng 1,06%). Hoa hồng phải tính trên phần thua thực, hoặc trần theo từng trò, và bỏ qua cược hai cửa đối nhau.
-2. Trang đại lý phải lấy người từ phiên; xem nhánh khác phải bị từ chối, có bài thử.
+2. Trang đại lý đang lấy người từ phiên (`test/khuyenmai.test.js`). Giữ nguyên cách này khi thêm chức năng mới.
 3. Băm địa chỉ mạng cần thêm khóa bí mật, không thì dò ngược được. IPv6 nên gộp như `mang()` trong `phongthu.js`.
 4. Kiểm "cùng mạng" chỉ đúng khi đã bật `PROXY=1` sau proxy.
 
-**Bộ thử ăn gian:** phép tính đối chiếu của Xóc Đĩa có lúc báo nhầm lệch 1 chip khi đặt nhiều cửa với mức lẻ (gặp 1 lần trong 4 lần chạy). Hai cửa cùng tròn số riêng nhưng tổng lại là số nguyên. Trò trả đúng, phép đối chiếu cần sửa ở `dev/angian.js`.
+**Bộ thử ăn gian:** phép tính đối chiếu của Xóc Đĩa có lúc báo nhầm lệch 1 chip khi đặt nhiều cửa với mức lẻ (gặp 1 lần trong 4 lần chạy). Ví dụ mức 372: hai cửa trả 706,8 và 2.827,2, cùng được làm tròn lên nên lệch 1 chip, còn phép đối chiếu cộng lại thành số nguyên 3.534 và đòi khớp tuyệt đối. Trò làm tròn đúng luật; cần sửa phép đối chiếu ở `dev/angian.js`.
 
 ## Việc phải làm khi đưa lên mạng
 Phương án rẻ nhất, theo thứ tự. Giá là ước lượng, xem lại trước khi mua.

@@ -23,3 +23,5 @@ th{color:#c9b8f0;font-weight:700}
 .loi{color:#ff9aab;font-weight:700}
 .hang{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
 svg{width:100%;height:auto;display:block}
+.luoi{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}.luoi b{color:#ffd23e}
+input:not([type=checkbox]),select{background:#0006;color:#fff;border:1px solid #6d52b8;border-radius:8px;padding:4px 8px;font:inherit;color-scheme:dark}option{background:#1a1036}

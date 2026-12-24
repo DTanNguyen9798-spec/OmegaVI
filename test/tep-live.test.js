@@ -27,7 +27,7 @@ test('gói LIVE: đúng danh sách, không có mã DEV, tự chạy được; kh
   const ra = path.join(tam(t), 'goi'), { ds } = dongGoi(ra), co = fs.readdirSync(ra, { recursive: true }).map(f => f.replaceAll('\\', '/')).filter(f => fs.statSync(path.join(ra, f)).isFile());
   assert.deepEqual(co.sort(), [...ds, 'kiem-tra.txt'].sort());
   assert.deepEqual(co.filter(f => !f.endsWith('.webp') && ![...TRANG, ...G.map(x => 'g/' + x), ...MAYCHU, 'kiem-tra.txt'].includes(f)), []);
-  assert.deepEqual(co.filter(f => /dev|test|docs|dautu|gioithieu|angian|kichban|banbai|dangky/.test(f)), []);
+  assert.deepEqual(co.filter(f => /dev|test|docs|dautu|gioithieu|khuyenmai|daily|angian|kichban|banbai|dangky/.test(f)), []);
   for (const f of co.filter(f => f.endsWith('.js'))) assert.doesNotMatch(fs.readFileSync(path.join(ra, f), 'utf8'), /DEV_KICHBAN|KICHBAN|\/api\/dev\/|require\('\.\/(dev|dautu|gioithieu|baocao-dev|dangky)/, f);
   const cong = await new Promise(r => { const s = net.createServer().listen(0, '127.0.0.1', () => { const { port } = s.address(); s.close(() => r(port)); }); });
   const p = spawn(process.execPath, ['server.js'], { cwd: ra, env: { ...process.env, PORT: String(cong), HOST: '', OMEGAVI_DATA: tam(t) } }); let loi = ''; p.stderr.on('data', d => loi += d); t.after(() => p.kill());
