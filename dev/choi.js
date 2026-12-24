@@ -6,6 +6,17 @@
   let dang = ''; // tro dang cho may chu: chan bam hai lan va doi cua giua chung
   const khoa = tro => { if (dang === tro) document.querySelectorAll('#body button').forEach(b => { b.disabled = true; }); };
   const cong = o => Object.values(o).reduce((a, b) => a + b, 0);
+  // Cam ket bam (dev/congbang.js): truoc khi mo van thi lay cam ket va gop hat ngau nhien cua may nay
+  const datGoc = window.choiMayChu?.dat;
+  if (datGoc) window.choiMayChu.dat = async (tro, cuoc, uid) => {
+    if (!cuoc.viec || ['mo', 'ban', 'phao'].includes(cuoc.viec)) {
+      try {
+        const r = await (await fetch(`api/congbang/camket?tro=${tro}`)).json();
+        if (r.camKet) cuoc = { ...cuoc, camKet: r.camKet, hatKhach: Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, '0')).join('') };
+      } catch { } // mat mang: may chu van cam ket, chi la may nay khong gop hat
+    }
+    return datGoc(tro, cuoc, uid);
+  };
   // Muc tra va muc hu man choi dang hien: may chu tu choi neu quan tri vua doi
   const hien = tro => ({ tile: TILE.nay[tro] ?? null, hu: TILE.hu[tro] ? { n: TILE.hu[tro].n, x: TILE.hu[tro].x } : null });
 
