@@ -11,21 +11,17 @@ B. Tài Xỉu còn thiếu: nặn bát, lịch sử ván, biển thắng lớn, 
 C. Các trò còn lại: đối chiếu đặc tả và dựng hình mới, mỗi lần một trò. Hình tự làm, không chép của trang tham khảo.
 
 ## Sẵn sàng (làm từ trên xuống)
-Cập nhật 24/12, 22:35 giờ VN (ca-2412-1415). Mỗi việc một nhóm file riêng nên giao song song được. Việc đụng chip, quyền: một agent sửa mỗi lúc, agent khác review trước khi push. Chữ mới gộp vào `g/en.js`, `g/ngu*.js` một lần ở cuối.
+Cập nhật 25/12, 04:00 giờ VN (ca-2412-1915). Mỗi việc một nhóm file riêng nên giao song song được. Việc đụng chip, quyền: một agent sửa mỗi lúc, agent khác review trước khi push. Chữ mới gộp vào `g/en.js`, `g/ngu*.js` một lần ở cuối.
 
-Đang làm trong ca này (phần dở nằm ở nhánh `claude/elegant-edison-4l7sor`): việc 3, 4, 6, 7, 8, 9, 10 bên dưới.
-- Khi phông tự phục vụ xong: đo lại bố cục cả 42 trò và các trang bằng phông Baloo 2 thật, tiếng Việt trước rồi các ngôn ngữ khác. Các lần đo trước ở máy cloud hiện bằng phông dự phòng vì không tải được phông Google.
+Đang làm trong ca này (phần dở nằm ở nhánh `claude/elegant-edison-c1wcy9`):
+- Đo lại bố cục mọi trò bằng phông thật, tiếng Việt.
+- Nền và ô sảnh của Xưởng Kẹo, Bụi Đỏ, Mỏ Vàng cho khớp hình mới (nhân vật chờ chủ dự án).
+- Review phần ví quá lớn (`treo` trong `choi.js`) và khóa chống trùng của quản trị.
+- "LIVE máy chủ giữ chip", mặc định TẮT: kế hoạch 10 bước ở `docs/live-may-chu-giu-chip.md`. Bước 1 xong, đang làm bước 2, 3.
 
-Còn lại (nạp lại 24/12, 24:20 giờ VN, đối chiếu tài liệu với code ở `d648e19`):
-1. Dựng sẵn đường "LIVE máy chủ giữ chip", mặc định TẮT, không phát hành. Tách phần dùng chung khỏi `dev/`, LIVE không có đường ép bài hay sắp bài, test gói có cờ. Đụng chip, lớn, làm một mình, có review. File: `server.js`, `choi.js`, `vi.js`, `socai.js`, `dev.js`, `dev/choi.js`, `g/net.js`, `tep-live.js`, `dong-goi.js`.
-3. Hỏi tự xác nhận đủ 18 tuổi trước khi vào sảnh. File: `app.js`, `index.html`, `style.css`.
-4. Phông chữ phát từ máy chủ mình thay vì Google. File: `phong.js`, `server.js`, `tep-live.js`, `dong-goi.js`.
-6. Ghi lỗi JavaScript của người chơi về máy chủ, không kèm tên hay ví. File: `g/loi.js` (mới), `server.js`, trang quản trị.
-7. Test tắt ngang máy chủ giữa ván (DEV) rồi mở lại. File: `test/khoidonglai.test.js` (mới).
-8. Test trộn ngẫu nhiên mọi đường chip có hạt cố định. File: `test/trontien.test.js` (mới).
-9. Cảnh thắng riêng: Keno, Thả Bi, Rương, Thuyền, Xì Dách. File: `mini.js`, `g/so.js`, `games.js`.
-10. Hình phẳng trong Thần Tài, Kho Ngọc Cổ, Cào Thẻ, Leo Tháp: dựng lại.
-11. Hình trong ô của Xưởng Kẹo, Bụi Đỏ, Mỏ Vàng còn kiểu đồ chơi (trừ nhân vật, chờ chủ dự án chọn).
+Còn lại:
+1. Bước 4 đến 10 của kế hoạch trên, làm lần lượt, một mình, có review.
+2. Đo bố cục bằng phông thật ở 17 ngôn ngữ còn lại.
 - Hình rồng, phượng ở bảng quảng cáo (1,7 MB): nén lại thì xấu đi rõ, giữ nguyên. Muốn nhẹ hơn thì xuất lại từ `assets/generated/nguon/linhthu*.py`.
 
 ## Chờ bạn
@@ -104,7 +100,16 @@ Trả lời được câu nào thì trả lời; chưa trả lời thì việc k
 
 - 24/12 (cloud): Opus review Đua Thú: không thấy lỗi chip (máy chủ DEV rút thứ hạng, gửi song song và gửi lại không tính hai lần, tỉ lệ trả đếm lại từ luật máy chủ 95,2 đến 96%). Sửa một lỗi hiển thị khi quản trị bật hũ: số dư đã gồm tiền hũ, tin nổ hũ và biển thắng hiện khi còn đang đua; nay đợi đua xong (`g/duathu.js`, `dev/choi.js`, `g/tile.js`). Thêm test ở `test/duathu.test.js`, `test/choi.test.js`.
 
+- 25/12 rạng sáng (ca-2412-1915), đã push: hộp hỏi đủ 18 tuổi (tự khai, 18 thứ tiếng); phông chữ phát từ máy chủ mình; ghi lỗi trang của người chơi cho Chủ xem; hình mới trong Cào Thẻ, Leo Tháp, Thần Tài, Kho Ngọc, Xưởng Kẹo, Bụi Đỏ, Mỏ Vàng; cảnh thắng riêng cho Keno, Thả Bi, Rương, Thuyền, Xì Dách. Cả bộ 1.008 test đạt. Chưa thử điện thoại thật; bản dịch là máy dịch.
+- 25/12 rạng sáng, review độc lập phần đăng nhập, bộ soi, trang `/toi`, gói tĩnh, marketing: không có lỗi nặng ở đăng nhập, bộ soi (hơn 370.000 lần soi, 0 báo nhầm), `/toi`; trang marketing (DEV) từng làm đứng máy chủ, đã sửa.
+- 25/12 rạng sáng, test mới: tắt ngang máy chủ giữa ván (`khoidonglai`), trộn ngẫu nhiên mọi đường chip (`trontien`, đã chạy hơn 82.000 lệnh không lệch).
+
 ## Đã tự chọn
+- 25/12: hộp 18+ nhớ câu trả lời ở máy người chơi, không gửi lên máy chủ; chọn "chưa đủ" thì không vào được sảnh nhưng cho trả lời lại nếu bấm nhầm. Trang riêng như bàn VIP (DEV) chưa hỏi.
+- 25/12: lỗi trang giữ tối đa 500 dòng, 30 ngày, chỉ Chủ xem, không kèm tên, ví, địa chỉ mạng.
+- 25/12, đụng chip (DEV): mẻ bắn cá cũ còn dở từ trước khi khóa ví chỉ được hoàn đạn đang bay; trước đó máy hoàn cả phần đã thua. Chip đã hoàn dư trước đây không thu lại.
+- 25/12, đụng chip (DEV): cược Live bị ngắt được hoàn thì trừ luôn khỏi số thua trong ngày.
+- 25/12 (DEV): lúc mở máy, mã khuyến mãi đã quá hạn không tính vào tổng còn có thể phát, nên không tắt nhầm bộ đang chạy.
 - 24/12 khuya: thanh "Có bản mới, tải lại trang" chỉ nhắc, không tự tải lại, và ẩn khi còn ván dở. `/api/suckhoe` tối đa 30 lần mỗi phút mỗi mạng. LIVE cảnh báo khi máy không chạy giờ Việt Nam. Mẫu tự chạy lại `docs/omegavi.service` chưa chạy thật trên máy chủ nào.
 - 24/12 tối, đăng nhập (cả LIVE): nhiều người chung một mạng đăng nhập đúng cùng lúc thì xếp hàng chờ, không còn báo "Đợi 15 phút". Mạng đã gõ sai từ 15 lần trở lên thì hết lượt vẫn phải đợi như cũ.
 - 24/12 tối, giới hạn thua mỗi ngày (DEV): tính đặt trừ trả trong ngày, chip trong ván dở tính như đã thua; đang lời thì được thua cả phần lời cộng mức đã đặt; nổ hũ, quà, mã không tính là thắng.
