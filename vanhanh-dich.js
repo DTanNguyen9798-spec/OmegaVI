@@ -29,9 +29,6 @@ Bạn cũng có thể gửi yêu cầu để được hỗ trợ.|You can also s
 Bao lâu thì được trả lời?|How soon will I get a reply?
 Mỗi yêu cầu có hạn trả lời hiện ngay sau khi gửi.|Each request shows its reply deadline as soon as you send it.
 Hãy đăng nhập ở sảnh (mục Tính năng) để gửi yêu cầu và xem trả lời.|Log in from the lobby (Features menu) to send requests and read replies.
-Hãy đăng nhập ở sảnh (mục Tính năng) rồi mở lại trang này.|Sign in from the lobby menu (Features), then open this page again.
-‹ Về sảnh|‹ Back to lobby
-Đang tải…|Loading…
 Gửi yêu cầu|Send a request
 Loại yêu cầu|Request type
 Tiêu đề|Subject
@@ -54,7 +51,6 @@ Mua chip mô phỏng|Simulated chip purchase
 Hoàn đơn mua|Order refund
 Khiếu nại ván chơi|Dispute a game round
 Lỗi trò chơi|Game bug
-Tài khoản|Account
 Tài khoản bị người khác dùng|Someone else is using my account
 Người dưới 18 tuổi|Player under 18
 Người dưới # tuổi|Player under #
@@ -62,7 +58,6 @@ Tôi muốn dừng hoặc hạn chế chơi|I want to stop or limit my play
 Dữ liệu cá nhân|Personal data
 Không đồng ý với quyết định|Appeal a decision
 Câu hỏi khác|Other question
-Mới|New
 Đang xử lý|In progress
 Chờ khách|Waiting for you
 Đã giải quyết|Resolved
@@ -118,7 +113,6 @@ Lịch sử đơn|Order history
 Đơn|Order
 Lúc|Time
 Gói chip|Chip pack
-Trạng thái|Status
 Chưa có đơn nào.|No orders yet.
 Yêu cầu hoàn|Request a refund
 Đã giao chip|Chips delivered
