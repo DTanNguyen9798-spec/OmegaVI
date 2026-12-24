@@ -34,3 +34,22 @@ test('Tien Len, Xi Dach dung ban va bo bai moi; o sanh ca ve tu dai ca trong tro
     assert.match(canh, /ssBanMoi\(s/); assert.match(canh, /'\*As'/); assert.doesNotMatch(canh, /'(10|[2-9JQKA])[shdc]'/);
   }
 });
+test('o sanh: canh song chi thay anh tinh khi du hinh, cho hinh tinh dang nhin thay tai truoc', () => {
+  assert.match(js, /if \(!s\.hien && !ssThieu\) \{ s\.hien = 1;/);
+  assert.match(js, /ssThieu = 0;\n\s*ssVe\(s,/);
+  assert.match(js, /if \(!i\.complete\) ssThieu\+\+/); // hinh hong (complete, khong co be ngang) khong duoc giu canh mai
+  assert.match(js, /if \(!ssNhe\) return;/);
+  assert.match(doc('g/anh.css'), /\.anh:not\(\.co-song\)>\.song[^{]*\{visibility:hidden\}/); // canh ve do khong che nen cho
+});
+test('o sanh: nen luu san con thieu hinh thi khung sau van tinh la thieu; hinh hong thi khong cho mai', () => {
+  const can = () => ({ getContext: () => ({ scale() {} }) }), anh = [];
+  const ma = js.slice(js.indexOf('const SS_GOC'), js.indexOf('const ssK =')) + js.match(/function ssNen[\s\S]*?\n}\n/)[0];
+  const t = new Function('Image', 'document', ma + ';return { ve: s => { ssThieu = 0; ssNen(s, "a", () => ssImg("a/b")); return ssThieu; } }')(function () { anh.push(this); this.complete = false; }, { createElement: can });
+  const s = { cv: { width: 9, height: 9 }, W: 9, H: 9, c: { drawImage() {} } };
+  assert.equal(t.ve(s), 1); assert.equal(t.ve(s), 1); // khung hai lay nen luu san
+  anh[0].complete = true; anh[0].onerror(); assert.equal(t.ve(s), 0); assert.equal(t.ve(s), 0);
+});
+test('khong trang nao cho phong chu tu may chu khac', () => {
+  for (const f of fs.readdirSync(R).filter(f => f.endsWith('.html'))) assert.doesNotMatch(doc(f), /<link[^>]*https?:/, f);
+  assert.match(doc('index.html'), /<script src="phong\.js" async><\/script>/); assert.ok(require('../tep-live.js').TRANG.includes('phong.js'));
+});

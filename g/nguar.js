@@ -1785,6 +1785,131 @@ Sáu con đua, chọn con về nhất; đặt được nhiều con.|ستة حي�
 Hệ số là số chip nhận lại khi con đó về nhất, gồm cả tiền đặt.|المضاعف هو الرقائق المستردة عند فوز ذلك الحيوان، شاملة الرهان.
 Thứ hạng được chốt lúc bấm Đua, đường đua chỉ diễn lại.|يُحدَّد الترتيب عند الضغط على سباق، والمضمار يعيد عرضه فقط.
 Tổng trả về lý thuyết từ #% đến #% tùy con.|إجمالي العائد النظري من #% إلى #% حسب الحيوان.
+Nạp, rút, VIP (giả lập)|إيداع وسحب وVIP (محاكاة)
+Nạp, rút và VIP|الإيداع والسحب وVIP
+GIẢ LẬP, KHÔNG CÓ TIỀN THẬT.|محاكاة، لا مال حقيقي.
+Đừng chuyển tiền thật, đừng nhập số tài khoản hay mã thẻ thật.|لا ترسل مالًا حقيقيًا ولا تُدخل أرقام حسابات أو رموز بطاقات حقيقية.
+Rút cũng là giả lập: không có tiền nào được chuyển.|السحب محاكاة أيضًا: لا يُرسل أي مال.
+Tiếp tục|متابعة
+Nạp|إيداع
+Rút|سحب
+Hạng VIP|مستوى VIP
+Ngân hàng giả lập|مصرف وهمي
+Thẻ cào giả lập|بطاقة كشط وهمية
+Chưa có hạng|لا مستوى بعد
+Kim cương|ماسي
+Ngân hàng|المصرف
+Số tài khoản giả|رقم حساب وهمي
+Nội dung chuyển khoản|ملاحظة التحويل
+Chép|نسخ
+Đã chép.|تم النسخ.
+Đã bôi đen, hãy tự chép.|تم التحديد، انسخه بنفسك.
+Ghi đúng nội dung, không thêm chữ nào khác.|اكتب هذه الملاحظة تمامًا دون أي إضافة.
+Bỏ dấu thì tên của bạn trùng với tên khác. Hãy chép đúng cả dấu. Nội dung không dấu sẽ được xem tay.|دون علامات التشكيل يطابق اسمك اسمًا آخر. انسخه تمامًا مع العلامات. الملاحظات دون علامات تُراجع يدويًا.
+Chưa có tài khoản nhận nào đang bật.|لا يوجد حساب استلام مفعّل.
+# USD|# USD
+Mỗi lần từ # đến # USD giả lập|في كل مرة من # إلى # USD (محاكاة)
+Mở app ngân hàng giả lập|افتح تطبيق المصرف الوهمي
+Mã thẻ cào giả lập|رمز بطاقة الكشط الوهمية
+Mã do quản trị bản DEV tạo, dùng một lần.|ينشئ مشرف DEV الرموز، وتُستخدم مرة واحدة.
+Đừng nhập mã thẻ thật.|لا تُدخل رمز بطاقة حقيقية.
+Nạp thẻ giả lập|استخدام البطاقة الوهمية
+Tính chung với cửa hàng chip.|يُحتسب مع متجر الرقائق.
+Đặt hạn mức hoặc tự khóa mua|ضع حدودًا أو اقفل المشتريات
+Cần giúp về giao dịch|مساعدة في معاملة
+Giao dịch nạp|معاملات الإيداع
+Chưa có giao dịch nào.|لا معاملات بعد.
+Tài khoản nhận giả|حساب استلام وهمي
+Số chip muốn rút|الرقائق المراد سحبها
+Rút ít nhất # chip.|اسحب # رقاقة على الأقل.
+Hôm nay đã rút # / # chip|المسحوب اليوم: # / # رقاقة
+Chip được giữ lại ngay khi gửi lệnh.|تُحجز الرقائق فور إرسال الطلب.
+Bạn hủy được khi lệnh chưa duyệt.|يمكنك الإلغاء قبل الموافقة.
+Gửi lệnh rút giả lập|إرسال سحب وهمي
+Lệnh rút|طلبات السحب
+Chưa có lệnh rút nào.|لا طلبات سحب بعد.
+Hủy lệnh|إلغاء الطلب
+Rút giả lập, không có tiền nào được chuyển.|سحب وهمي، لا يُرسل أي مال.
+Giữ lại # chip.|ستُحجز # رقاقة.
+Đã gửi lệnh rút, chip đang được giữ.|أُرسل طلب السحب، والرقائق محجوزة.
+Đã hủy, chip đã về ví.|أُلغي الطلب وعادت الرقائق إلى محفظتك.
+Tổng nạp giả lập|إجمالي الإيداع الوهمي
+Bạn đã có nhân viên phụ trách riêng.|لديك مدير حساب خاص.
+Vào bàn riêng Rồng Hổ|ادخل طاولة تنين ونمر الخاصة
+Từ # USD giả lập|من # USD (محاكاة)
+Huy hiệu|شارة
+Hỗ trợ ưu tiên|دعم ذو أولوية
+Bàn riêng|طاولة خاصة
+Nhân viên phụ trách|مدير الحساب
+Hạng không đổi tỉ lệ trả, không tặng chip và không nới hạn mức.|المستوى لا يغيّر نسب الدفع ولا يمنح رقائق ولا يرفع الحدود.
+Mọi hạng đều tự đặt được hạn mức nạp và tự khóa.|كل المستويات تتيح تحديد حد الإيداع والقفل الذاتي.
+Thẻ này bạn đã nạp rồi.|سبق أن استخدمت هذه البطاقة.
+Đã cộng chip vào ví (giả lập).|أضيفت الرقائق إلى محفظتك (محاكاة).
+Đã nhận thẻ, đang chờ cộng chip.|استُلمت البطاقة، والرقائق قيد الإضافة.
+Chờ cộng chip|بانتظار إضافة الرقائق
+Cần xem tay|تحتاج مراجعة يدوية
+Đã cộng chip|أضيفت الرقائق
+Từ chối|مرفوض
+Chờ duyệt, đang giữ chip|بانتظار الموافقة، الرقائق محجوزة
+Đã duyệt (giả lập)|تمت الموافقة (محاكاة)
+Từ chối, đã trả chip|مرفوض، أعيدت الرقائق
+Đã hủy, đã trả chip|ملغى، أعيدت الرقائق
+Thiếu nội dung chuyển khoản.|ملاحظة التحويل مفقودة.
+Không có tài khoản nào khớp nội dung.|لا حساب يطابق الملاحظة.
+Nội dung khớp nhiều tài khoản.|الملاحظة تطابق عدة حسابات.
+Tài khoản nhận đang tắt.|حساب الاستلام متوقف.
+Số tiền ngoài mức cho phép một lần.|المبلغ خارج الحد المسموح للمرة الواحدة.
+Tài khoản người chơi đang bị khóa.|حساب اللاعب مقفل.
+Người chơi chưa xác nhận từ # tuổi.|لم يؤكد اللاعب أنه بلغ # عامًا أو أكثر.
+Người chơi đang tự khóa mua.|اللاعب قفل مشترياته بنفسه.
+Bạn đã tự khóa đặt cược tới #:#:# #/#/#.|لقد قفلت رهانك حتى #:#:# #/#/#.
+Vượt giới hạn mỗi ván bạn đã đặt: # chip.|تجاوزت حدك لكل جولة: # رقاقة.
+Vượt giới hạn cược trong ngày bạn đã đặt: # chip, hôm nay đã cược #.|تجاوزت حدك اليومي للرهان: # رقاقة، راهنت اليوم بـ #.
+Bạn đã chơi đủ # phút bạn đặt cho hôm nay.|لعبت الـ # دقيقة التي حددتها لليوم.
+Số chip mua trong ngày đã lớn, đơn chờ nhân viên giao.|رقائق الشراء اليوم كثيرة؛ سيسلّم الموظف هذا الطلب.
+Số chip nạp trong ngày đã lớn, cần người xem tay.|رقائق الإيداع اليوم كثيرة؛ تحتاج مراجعة يدوية.
+Người chơi đang tự khóa đặt cược.|اللاعب قفل رهانه بنفسه.
+Bạn đang tự khóa đặt cược nên không mua được.|رهانك مقفل ذاتيًا، فلا يمكنك الشراء.
+Bạn đang tự khóa đặt cược nên không nạp được. Rút vẫn được.|رهانك مقفل ذاتيًا، فلا يمكنك الإيداع. السحب متاح.
+Vượt hạn mức trong ngày của người chơi.|تجاوز الحد اليومي للاعب.
+Vượt hạn mức trong tháng của người chơi.|تجاوز الحد الشهري للاعب.
+Trang này chỉ tạo giao dịch thử trong bản DEV, không nối với ngân hàng nào.|تنشئ هذه الصفحة معاملات تجريبية في نسخة DEV فقط، ولا تتصل بأي مصرف.
+Tài khoản nhận|حساب الاستلام
+Số tiền (USD giả lập)|المبلغ (USD محاكاة)
+Chuyển|إرسال
+Sao kê giả lập|كشف حساب وهمي
+Đã chuyển|أُرسل
+Nhận từ lệnh rút|مستلم من طلب سحب
+Đã chuyển (giả lập).|تم الإرسال (محاكاة).
+Trang giả lập không nhận thông tin thanh toán hay dữ liệu lạ.|صفحات المحاكاة لا تقبل بيانات دفع أو بيانات غريبة.
+Số tiền từ # đến # USD giả lập.|المبلغ من # إلى # USD (محاكاة).
+Nội dung tối đa # ký tự.|الملاحظة # حرفًا كحد أقصى.
+Khóa này đã dùng cho lệnh khác, không áp dụng.|هذا المفتاح استُخدم لطلب آخر؛ لم يُطبّق شيء.
+Chỉ nhận mã thẻ cào giả lập có tiền tố GIA-.|تُقبل فقط رموز البطاقات الوهمية التي تبدأ بـ GIA-.
+Mã thẻ giả lập không đúng hoặc đã dùng.|رمز البطاقة الوهمية خاطئ أو مستخدم.
+Chọn tài khoản nhận giả.|اختر حساب استلام وهميًا.
+Hãy xác nhận bạn từ # tuổi trước.|أكّد أولًا أنك بلغت # عامًا أو أكثر.
+Không có lệnh rút này.|لا يوجد طلب سحب كهذا.
+Không có giao dịch này.|لا توجد معاملة كهذه.
+Không có tài khoản nhận này.|لا يوجد حساب استلام كهذا.
+Lệnh rút này đã xử lý rồi.|سبق أن عولج طلب السحب هذا.
+Mỗi ngày rút tối đa # chip.|يمكنك سحب # رقاقة كحد أقصى يوميًا.
+Bàn riêng Rồng Hổ|طاولة تنين ونمر الخاصة
+Cùng luật, cùng tỉ lệ trả và cùng cách rút kết quả với bàn Rồng Hổ chung.|نفس القواعد ونسب الدفع وطريقة سحب النتائج كطاولة تنين ونمر العامة.
+Bàn riêng mở từ hạng Vàng.|تُفتح الطاولة الخاصة من المستوى الذهبي.
+Bàn Rồng Hổ chung có cùng luật và tỉ lệ trả.|طاولة تنين ونمر العامة لها نفس القواعد ونسب الدفع.
+Mở kết quả|كشف النتيجة
+Xóa cược|مسح الرهانات
+Số chip mang vào bàn|الرقائق التي تأخذها إلى الطاولة
+Mang chip vào|أدخل الرقائق
+Đã mang chip vào bàn.|الرقائق على الطاولة.
+Đã mang chip về ví.|عادت الرقائق إلى محفظتك.
+‹ Nạp, rút và VIP|‹ الإيداع والسحب وVIP
+Khi rút, # chip đổi # USD giả lập.|عند السحب، # رقاقة تساوي # USD (محاكاة).
+(đã ẩn)|(مخفي)
+Số tiền quá nhỏ, chưa đổi được chip nào.|المبلغ صغير جدًا ولا يكفي لرقاقة واحدة.
+Nội dung có dãy số dài giống số tài khoản hay số điện thoại. Hãy xóa dãy số đó, chỉ ghi tên tài khoản.|في الملاحظة رقم طويل يشبه رقم حساب أو هاتف. احذفه واكتب اسم الحساب فقط.
+Tài khoản còn lệnh rút giả lập đang chờ. Hủy lệnh đó trong trang Nạp, rút và VIP rồi xóa.|للحساب طلب سحب وهمي معلّق. ألغه في صفحة الإيداع والسحب وVIP ثم احذف.
 Liêng|ليينغ
 Úp|انسحاب
 Theo gà|مجاراة

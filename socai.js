@@ -16,6 +16,8 @@ function lechCua(db, loc, tong) {
 }
 // Doi chieu ca so: tong cac dong phai bang vi, dong sau phai noi dung dong truoc. khongRo: chip doi ma khong duong nao nhan.
 // Doc so mot luot theo id: nhanh hon nhieu lan gom bang SQL, vi khoi tra tung dong qua chi muc. Goi thang o lenh go tay; may chu goi doiChieuNen
+// Dong khong phai so nguyen (ban cu tung cong chip le) thi bao vao dut kem so goc o 'le', phan con lai dem theo phan nguyen; so khong bi sua
+const nguyen = v => typeof v === 'bigint' ? v : Number.isFinite(v) ? BigInt(Math.trunc(v)) : 0n;
 function doiChieu(db) {
   const s = db.prepare('SELECT id, pid, dv, so, lydo, sau FROM so_cai ORDER BY id'); s.setReadBigInts(true);
   const nguoi = new Map(), kr = new Map(), ld = new Map(), dut = []; let dong = 0;
@@ -23,7 +25,8 @@ function doiChieu(db) {
     dong++;
     let l = nguoi.get(x.pid); if (!l) nguoi.set(x.pid, l = []);
     let o = l.find(y => y.dv === x.dv); if (!o) l.push(o = { dv: x.dv, so: 0n, sau: 0n });
-    if (o.sau + x.so !== x.sau) dut.push({ id: Number(x.id), pid: Number(x.pid), dv: x.dv });
+    const le = typeof x.so !== 'bigint' ? x.so : typeof x.sau !== 'bigint' ? x.sau : null; if (le !== null) { x.so = nguyen(x.so); x.sau = nguyen(x.sau); }
+    if (le !== null || o.sau + x.so !== x.sau) dut.push({ id: Number(x.id), pid: Number(x.pid), dv: x.dv, ...(le !== null && { le: typeof le === 'number' && Number.isFinite(le) ? le : String(le) }) });
     o.so += x.so; o.sau = x.sau;
     let m = ld.get(x.dv); if (!m) ld.set(x.dv, m = new Map());
     let g = m.get(x.lydo); if (!g) m.set(x.lydo, g = { n: 0, vao: 0n, ra: 0n });

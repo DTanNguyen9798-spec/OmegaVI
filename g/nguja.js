@@ -1785,6 +1785,131 @@ Sáu con đua, chọn con về nhất; đặt được nhiều con.|6頭が競�
 Hệ số là số chip nhận lại khi con đó về nhất, gồm cả tiền đặt.|倍率はその動物が勝った時に戻るチップ数（賭け金込み）です。
 Thứ hạng được chốt lúc bấm Đua, đường đua chỉ diễn lại.|着順はレースを押した時に決まり、コースは再現するだけです。
 Tổng trả về lý thuyết từ #% đến #% tùy con.|理論上の払戻率は動物により #% から #% です。
+Nạp, rút, VIP (giả lập)|入金・出金・VIP（模擬）
+Nạp, rút và VIP|入金・出金とVIP
+GIẢ LẬP, KHÔNG CÓ TIỀN THẬT.|これは模擬です。実際のお金はありません。
+Đừng chuyển tiền thật, đừng nhập số tài khoản hay mã thẻ thật.|実際の送金や、本物の口座番号・カードコードの入力はしないでください。
+Rút cũng là giả lập: không có tiền nào được chuyển.|出金も模擬です。お金は一切送金されません。
+Tiếp tục|続ける
+Nạp|入金
+Rút|出金
+Hạng VIP|VIPランク
+Ngân hàng giả lập|模擬銀行
+Thẻ cào giả lập|模擬スクラッチカード
+Chưa có hạng|ランクなし
+Kim cương|ダイヤモンド
+Ngân hàng|銀行
+Số tài khoản giả|架空の口座番号
+Nội dung chuyển khoản|振込メモ
+Chép|コピー
+Đã chép.|コピーしました。
+Đã bôi đen, hãy tự chép.|選択しました。手動でコピーしてください。
+Ghi đúng nội dung, không thêm chữ nào khác.|このメモを正確に入力し、他の文字は加えないでください。
+Bỏ dấu thì tên của bạn trùng với tên khác. Hãy chép đúng cả dấu. Nội dung không dấu sẽ được xem tay.|声調記号を除くと、お名前が他の人と重複します。記号を含めて正確にコピーしてください。記号なしのメモは手動で確認します。
+Chưa có tài khoản nhận nào đang bật.|有効な受取口座がありません。
+# USD|# USD
+Mỗi lần từ # đến # USD giả lập|1回につき模擬 # ～ # USD
+Mở app ngân hàng giả lập|模擬銀行アプリを開く
+Mã thẻ cào giả lập|模擬スクラッチカードのコード
+Mã do quản trị bản DEV tạo, dùng một lần.|コードはDEV版の管理者が作成し、1回のみ使えます。
+Đừng nhập mã thẻ thật.|本物のカードコードは入力しないでください。
+Nạp thẻ giả lập|模擬カードを使う
+Tính chung với cửa hàng chip.|チップショップと合算されます。
+Đặt hạn mức hoặc tự khóa mua|上限の設定・購入ロック
+Cần giúp về giao dịch|取引のサポート
+Giao dịch nạp|入金履歴
+Chưa có giao dịch nào.|取引はまだありません。
+Tài khoản nhận giả|架空の受取口座
+Số chip muốn rút|出金するチップ数
+Rút ít nhất # chip.|出金は # チップからです。
+Hôm nay đã rút # / # chip|本日の出金 # / # チップ
+Chip được giữ lại ngay khi gửi lệnh.|申請するとチップはすぐ保留されます。
+Bạn hủy được khi lệnh chưa duyệt.|承認前ならキャンセルできます。
+Gửi lệnh rút giả lập|模擬出金を申請
+Lệnh rút|出金申請
+Chưa có lệnh rút nào.|出金申請はまだありません。
+Hủy lệnh|申請を取消
+Rút giả lập, không có tiền nào được chuyển.|模擬出金です。お金は送金されません。
+Giữ lại # chip.|# チップを保留します。
+Đã gửi lệnh rút, chip đang được giữ.|出金を申請しました。チップは保留中です。
+Đã hủy, chip đã về ví.|キャンセルしました。チップはウォレットに戻りました。
+Tổng nạp giả lập|模擬入金の合計
+Bạn đã có nhân viên phụ trách riêng.|専任の担当者がつきました。
+Vào bàn riêng Rồng Hổ|ドラゴンタイガー専用テーブルに入る
+Từ # USD giả lập|模擬 # USD から
+Huy hiệu|バッジ
+Hỗ trợ ưu tiên|優先サポート
+Bàn riêng|専用テーブル
+Nhân viên phụ trách|担当者
+Hạng không đổi tỉ lệ trả, không tặng chip và không nới hạn mức.|ランクによって配当率は変わらず、チップの付与や上限の緩和もありません。
+Mọi hạng đều tự đặt được hạn mức nạp và tự khóa.|どのランクでも入金上限の設定と自己ロックができます。
+Thẻ này bạn đã nạp rồi.|このカードはすでに使用済みです。
+Đã cộng chip vào ví (giả lập).|チップをウォレットに追加しました（模擬）。
+Đã nhận thẻ, đang chờ cộng chip.|カードを受け付けました。チップは反映待ちです。
+Chờ cộng chip|チップ反映待ち
+Cần xem tay|手動確認が必要
+Đã cộng chip|チップ反映済み
+Từ chối|却下
+Chờ duyệt, đang giữ chip|承認待ち、チップ保留中
+Đã duyệt (giả lập)|承認済み（模擬）
+Từ chối, đã trả chip|却下、チップ返却済み
+Đã hủy, đã trả chip|取消、チップ返却済み
+Thiếu nội dung chuyển khoản.|振込メモがありません。
+Không có tài khoản nào khớp nội dung.|メモに一致するアカウントがありません。
+Nội dung khớp nhiều tài khoản.|メモが複数のアカウントに一致します。
+Tài khoản nhận đang tắt.|受取口座は停止中です。
+Số tiền ngoài mức cho phép một lần.|金額が1回の許容範囲外です。
+Tài khoản người chơi đang bị khóa.|プレイヤーのアカウントはロックされています。
+Người chơi chưa xác nhận từ # tuổi.|プレイヤーは#歳以上であることを未確認です。
+Người chơi đang tự khóa mua.|プレイヤーは購入を自己ロックしています。
+Bạn đã tự khóa đặt cược tới #:#:# #/#/#.|#:#:# #/#/# まで賭けを自己ロックしています。
+Vượt giới hạn mỗi ván bạn đã đặt: # chip.|設定した1回の上限を超えています：# チップ。
+Vượt giới hạn cược trong ngày bạn đã đặt: # chip, hôm nay đã cược #.|設定した1日の賭け上限を超えています：# チップ、本日の賭け #。
+Bạn đã chơi đủ # phút bạn đặt cho hôm nay.|本日は設定した # 分をプレイしました。
+Số chip mua trong ngày đã lớn, đơn chờ nhân viên giao.|本日の購入チップが多いため、この注文はスタッフの受け渡し待ちです。
+Số chip nạp trong ngày đã lớn, cần người xem tay.|本日の入金チップが多いため、手動確認が必要です。
+Người chơi đang tự khóa đặt cược.|プレイヤーは賭けを自己ロックしています。
+Bạn đang tự khóa đặt cược nên không mua được.|賭けを自己ロック中のため、購入できません。
+Bạn đang tự khóa đặt cược nên không nạp được. Rút vẫn được.|賭けを自己ロック中のため、入金できません。出金はできます。
+Vượt hạn mức trong ngày của người chơi.|プレイヤーの1日の上限を超えています。
+Vượt hạn mức trong tháng của người chơi.|プレイヤーの月間上限を超えています。
+Trang này chỉ tạo giao dịch thử trong bản DEV, không nối với ngân hàng nào.|このページはDEV版でテスト取引を作るだけで、どの銀行にも接続していません。
+Tài khoản nhận|受取口座
+Số tiền (USD giả lập)|金額（模擬USD）
+Chuyển|送金
+Sao kê giả lập|模擬取引明細
+Đã chuyển|送金済み
+Nhận từ lệnh rút|出金申請からの受取
+Đã chuyển (giả lập).|送金しました（模擬）。
+Trang giả lập không nhận thông tin thanh toán hay dữ liệu lạ.|模擬ページは支払い情報や不正なデータを受け付けません。
+Số tiền từ # đến # USD giả lập.|金額は模擬 # ～ # USD です。
+Nội dung tối đa # ký tự.|メモは最大 # 文字です。
+Khóa này đã dùng cho lệnh khác, không áp dụng.|このキーは別の申請で使用済みのため、適用されません。
+Chỉ nhận mã thẻ cào giả lập có tiền tố GIA-.|GIA- で始まる模擬カードコードのみ受け付けます。
+Mã thẻ giả lập không đúng hoặc đã dùng.|模擬カードコードが違うか、使用済みです。
+Chọn tài khoản nhận giả.|架空の受取口座を選んでください。
+Hãy xác nhận bạn từ # tuổi trước.|先に#歳以上であることを確認してください。
+Không có lệnh rút này.|その出金申請はありません。
+Không có giao dịch này.|その取引はありません。
+Không có tài khoản nhận này.|その受取口座はありません。
+Lệnh rút này đã xử lý rồi.|この出金申請は処理済みです。
+Mỗi ngày rút tối đa # chip.|出金は1日最大 # チップです。
+Bàn riêng Rồng Hổ|ドラゴンタイガー専用テーブル
+Cùng luật, cùng tỉ lệ trả và cùng cách rút kết quả với bàn Rồng Hổ chung.|ルール、配当率、結果の抽選方法は共通のドラゴンタイガーと同じです。
+Bàn riêng mở từ hạng Vàng.|専用テーブルはゴールドランクから利用できます。
+Bàn Rồng Hổ chung có cùng luật và tỉ lệ trả.|共通のドラゴンタイガーテーブルもルールと配当率は同じです。
+Mở kết quả|結果を公開中
+Xóa cược|賭けをクリア
+Số chip mang vào bàn|テーブルに持ち込むチップ数
+Mang chip vào|チップを持ち込む
+Đã mang chip vào bàn.|チップをテーブルに持ち込みました。
+Đã mang chip về ví.|チップをウォレットに戻しました。
+‹ Nạp, rút và VIP|‹ 入金・出金とVIP
+Khi rút, # chip đổi # USD giả lập.|出金時、# チップは模擬 # USD になります。
+(đã ẩn)|（非表示）
+Số tiền quá nhỏ, chưa đổi được chip nào.|金額が少なすぎて、1チップにもなりません。
+Nội dung có dãy số dài giống số tài khoản hay số điện thoại. Hãy xóa dãy số đó, chỉ ghi tên tài khoản.|メモに口座番号や電話番号のような長い数字があります。削除して、アカウント名だけを書いてください。
+Tài khoản còn lệnh rút giả lập đang chờ. Hủy lệnh đó trong trang Nạp, rút và VIP rồi xóa.|このアカウントには保留中の模擬出金があります。「入金・出金とVIP」ページで取り消してから削除してください。
 Liêng|リエン
 Úp|フォールド
 Theo gà|コール

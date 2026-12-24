@@ -1,5 +1,5 @@
 // LIVE theo DANH SACH CHO PHEP: thua mot tep, mot duong API hay mot tep trong goi la bao loi
-const test = require('node:test'), assert = require('node:assert'), fs = require('node:fs'), os = require('node:os'), path = require('node:path'), net = require('node:net');
+const test = require('node:test'), assert = require('node:assert'), fs = require('node:fs'), os = require('node:os'), path = require('node:path'), net = require('node:net'), vm = require('node:vm'), crypto = require('node:crypto');
 const { spawn, spawnSync } = require('node:child_process'), { create } = require('../server.js'), { TRANG, G, MAYCHU } = require('../tep-live.js'), { dongGoi } = require('../dong-goi.js');
 // Windows: tep co so du lieu vua dong co the con bi giu mot luc. Chi bo qua dung ba ma loi nay va chi o buoc don thu muc tam
 const donTam = d => { try { fs.rmSync(d, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 }); } catch (e) { if (!['EPERM', 'EBUSY', 'ENOTEMPTY'].includes(e.code)) throw e; } };
@@ -69,4 +69,22 @@ test('gói LIVE: đúng danh sách, không có mã DEV, tự chạy được; kh
   dongGoi(ra); // ghi de goi cu thi duoc
   const khac = tam(t); fs.writeFileSync(path.join(khac, 'quan-trong.txt'), 'x'); assert.throws(() => dongGoi(khac), /đang có thứ khác/); assert.ok(fs.existsSync(path.join(khac, 'quan-trong.txt')));
   fs.mkdirSync(path.join(ra, 'data')); assert.equal(spawnSync(process.execPath, [path.join(ROOT, 'dong-goi.js'), ra]).status, 1, 'không xóa thư mục đang có dữ liệu');
+});
+test('gói LIVE: từ điển bỏ câu chỉ có ở trang DEV, giữ đủ câu LIVE dùng ở 16 ngôn ngữ, mã băm đúng tệp đã lọc', t => {
+  const doc = f => fs.readFileSync(f, 'utf8'), dong = s => s.trim().split(/\r?\n/), khoa = l => l.slice(0, l.indexOf('|')), bam = b => crypto.createHash('sha256').update(b).digest('hex');
+  const tu = (f, n) => dong(doc(path.join(ROOT, f)).match(new RegExp(`const ${n} = \`([^\`]*)\``))[1]).map(khoa), en = new Set(tu('g/en.js', 'EN_TU')), rieng = tu('vanhanh-dich.js', 'VH_TU').filter(k => !en.has(k)); assert.ok(rieng.length > 100);
+  const ngu = G.filter(f => /^ngu\w+\.js$/.test(f)), nguon = () => ngu.map(f => bam(fs.readFileSync(path.join(ROOT, 'g', f)))), truoc = nguon(), ra = path.join(tam(t), 'goi'); dongGoi(ra); assert.equal(ngu.length, 16); assert.deepEqual(nguon(), truoc, 'tệp nguồn giữ nguyên');
+  for (const l of dong(doc(path.join(ra, 'kiem-tra.txt')))) { const [ma, f] = l.split('  '); assert.equal(bam(fs.readFileSync(path.join(ra, f))), ma, f); }
+  // Moi chuoi va chu trong trang nguoi choi, cung cau bao cua may chu, phai dich y nhu voi tep nguon. Trang quan tri khong nap tu dien
+  const chuoi = new Set(); for (const f of [...TRANG, ...G.filter(f => !/^(en|ngu\w+)\.js$/.test(f)).map(f => 'g/' + f), ...MAYCHU].filter(f => /\.(js|html)$/.test(f) && !/^(admin|quantri|phongthu)/.test(f))) {
+    let s = doc(path.join(ROOT, f)); for (let i = 0; i < 2; i++) s = s.replace(/\$\{[^{}`]*\}/g, '5');
+    for (const re of [/'([^'\n]{2,300})'/g, /"([^"\n]{2,300})"/g, /`([^`]{2,300})`/g, />([^<>`]{2,300})[<`]/g, /([^<>`'"\n]{2,300})</g]) for (const [, x] of s.matchAll(re)) chuoi.add(x.trim());
+  }
+  assert.ok(chuoi.has('Dữ liệu không hợp lệ') && chuoi.size > 2000);
+  const mo = (goc, f) => { const c = { localStorage: { getItem: () => f.slice(3, -3) }, window: {} }; vm.createContext(c); vm.runInContext(doc(path.join(goc, 'g/en.js')) + ';this.d = enDich; this.m = enMap;', c); c.nap = 0; vm.runInContext(`{ const g = nguNap; nguNap = b => { this.nap = b; g(b); }; }` + doc(path.join(goc, 'g', f)), c); return c; };
+  for (const f of ngu) {
+    const a = mo(ROOT, f), b = mo(ra, f), co = new Set(dong(b.nap).map(khoa));
+    assert.deepEqual([...en].filter(k => !co.has(k)), [], f + ' thiếu câu LIVE'); assert.deepEqual(rieng.filter(k => co.has(k)), [], f + ' còn câu DEV');
+    for (const k of en) assert.equal(b.m.get(k), a.m.get(k), f); for (const x of chuoi) assert.equal(b.d(x), a.d(x), f);
+  }
 });

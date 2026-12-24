@@ -1785,6 +1785,131 @@ Sáu con đua, chọn con về nhất; đặt được nhiều con.|Sechs Tiere 
 Hệ số là số chip nhận lại khi con đó về nhất, gồm cả tiền đặt.|Der Faktor ist die Chipauszahlung, wenn das Tier siegt, inklusive Einsatz.
 Thứ hạng được chốt lúc bấm Đua, đường đua chỉ diễn lại.|Die Reihenfolge steht beim Tippen auf Rennen fest; die Bahn zeigt sie nur.
 Tổng trả về lý thuyết từ #% đến #% tùy con.|Theoretische Gesamtauszahlung je nach Tier #% bis #%.
+Nạp, rút, VIP (giả lập)|Einzahlen, Auszahlen, VIP (simuliert)
+Nạp, rút và VIP|Einzahlen, Auszahlen und VIP
+GIẢ LẬP, KHÔNG CÓ TIỀN THẬT.|SIMULATION, KEIN ECHTES GELD.
+Đừng chuyển tiền thật, đừng nhập số tài khoản hay mã thẻ thật.|Überweise kein echtes Geld und gib keine echten Kontonummern oder Kartencodes ein.
+Rút cũng là giả lập: không có tiền nào được chuyển.|Auch Auszahlungen sind simuliert: Es wird kein Geld überwiesen.
+Tiếp tục|Weiter
+Nạp|Einzahlen
+Rút|Auszahlen
+Hạng VIP|VIP-Stufe
+Ngân hàng giả lập|Simulierte Bank
+Thẻ cào giả lập|Simulierte Rubbelkarte
+Chưa có hạng|Noch keine Stufe
+Kim cương|Diamant
+Ngân hàng|Bank
+Số tài khoản giả|Falsche Kontonummer
+Nội dung chuyển khoản|Verwendungszweck
+Chép|Kopieren
+Đã chép.|Kopiert.
+Đã bôi đen, hãy tự chép.|Markiert; bitte selbst kopieren.
+Ghi đúng nội dung, không thêm chữ nào khác.|Verwende genau diesen Verwendungszweck ohne Zusätze.
+Bỏ dấu thì tên của bạn trùng với tên khác. Hãy chép đúng cả dấu. Nội dung không dấu sẽ được xem tay.|Ohne Akzente gleicht dein Name einem anderen. Kopiere ihn genau mit Akzenten. Angaben ohne Akzente werden manuell geprüft.
+Chưa có tài khoản nhận nào đang bật.|Kein Empfangskonto ist aktiv.
+# USD|# USD
+Mỗi lần từ # đến # USD giả lập|Je Vorgang # bis # simulierte USD
+Mở app ngân hàng giả lập|Simulierte Bank-App öffnen
+Mã thẻ cào giả lập|Code der simulierten Rubbelkarte
+Mã do quản trị bản DEV tạo, dùng một lần.|Codes erstellt der DEV-Admin; sie gelten einmal.
+Đừng nhập mã thẻ thật.|Gib keinen echten Kartencode ein.
+Nạp thẻ giả lập|Simulierte Karte einlösen
+Tính chung với cửa hàng chip.|Zählt zusammen mit dem Chip-Shop.
+Đặt hạn mức hoặc tự khóa mua|Limits setzen oder Käufe sperren
+Cần giúp về giao dịch|Hilfe zu einer Transaktion
+Giao dịch nạp|Einzahlungen
+Chưa có giao dịch nào.|Noch keine Transaktionen.
+Tài khoản nhận giả|Falsches Empfangskonto
+Số chip muốn rút|Auszuzahlende Chips
+Rút ít nhất # chip.|Mindestens # Chips auszahlen.
+Hôm nay đã rút # / # chip|Heute ausgezahlt: # / # Chips
+Chip được giữ lại ngay khi gửi lệnh.|Die Chips werden beim Senden sofort zurückgehalten.
+Bạn hủy được khi lệnh chưa duyệt.|Stornieren geht, bis der Auftrag genehmigt ist.
+Gửi lệnh rút giả lập|Simulierte Auszahlung senden
+Lệnh rút|Auszahlungsaufträge
+Chưa có lệnh rút nào.|Noch keine Auszahlungsaufträge.
+Hủy lệnh|Auftrag stornieren
+Rút giả lập, không có tiền nào được chuyển.|Simulierte Auszahlung, es wird kein Geld überwiesen.
+Giữ lại # chip.|# Chips werden zurückgehalten.
+Đã gửi lệnh rút, chip đang được giữ.|Auszahlung gesendet; die Chips werden zurückgehalten.
+Đã hủy, chip đã về ví.|Storniert; die Chips sind wieder in deiner Geldbörse.
+Tổng nạp giả lập|Simulierte Einzahlungen gesamt
+Bạn đã có nhân viên phụ trách riêng.|Du hast einen persönlichen Betreuer.
+Vào bàn riêng Rồng Hổ|Zum privaten Drache-Tiger-Tisch
+Từ # USD giả lập|Ab # simulierten USD
+Huy hiệu|Abzeichen
+Hỗ trợ ưu tiên|Bevorzugter Support
+Bàn riêng|Privater Tisch
+Nhân viên phụ trách|Persönlicher Betreuer
+Hạng không đổi tỉ lệ trả, không tặng chip và không nới hạn mức.|Stufen ändern keine Auszahlungsquoten, schenken keine Chips und erhöhen keine Limits.
+Mọi hạng đều tự đặt được hạn mức nạp và tự khóa.|Jede Stufe kann Einzahlungslimits setzen und sich selbst sperren.
+Thẻ này bạn đã nạp rồi.|Diese Karte hast du bereits eingelöst.
+Đã cộng chip vào ví (giả lập).|Chips deiner Geldbörse gutgeschrieben (simuliert).
+Đã nhận thẻ, đang chờ cộng chip.|Karte erhalten; die Chips werden noch gutgeschrieben.
+Chờ cộng chip|Chips ausstehend
+Cần xem tay|Manuelle Prüfung nötig
+Đã cộng chip|Chips gutgeschrieben
+Từ chối|Abgelehnt
+Chờ duyệt, đang giữ chip|Wartet auf Genehmigung, Chips zurückgehalten
+Đã duyệt (giả lập)|Genehmigt (simuliert)
+Từ chối, đã trả chip|Abgelehnt, Chips zurückgegeben
+Đã hủy, đã trả chip|Storniert, Chips zurückgegeben
+Thiếu nội dung chuyển khoản.|Der Verwendungszweck fehlt.
+Không có tài khoản nào khớp nội dung.|Kein Konto passt zum Verwendungszweck.
+Nội dung khớp nhiều tài khoản.|Der Verwendungszweck passt zu mehreren Konten.
+Tài khoản nhận đang tắt.|Das Empfangskonto ist deaktiviert.
+Số tiền ngoài mức cho phép một lần.|Der Betrag liegt außerhalb des erlaubten Rahmens je Einzahlung.
+Tài khoản người chơi đang bị khóa.|Das Spielerkonto ist gesperrt.
+Người chơi chưa xác nhận từ # tuổi.|Die Person hat nicht bestätigt, # Jahre oder älter zu sein.
+Người chơi đang tự khóa mua.|Die Person hat ihre Käufe selbst gesperrt.
+Bạn đã tự khóa đặt cược tới #:#:# #/#/#.|Du hast deine Einsätze bis #:#:# #/#/# selbst gesperrt.
+Vượt giới hạn mỗi ván bạn đã đặt: # chip.|Über deinem Limit pro Runde: # Chips.
+Vượt giới hạn cược trong ngày bạn đã đặt: # chip, hôm nay đã cược #.|Über deinem täglichen Einsatzlimit: # Chips; heute gesetzt: #.
+Bạn đã chơi đủ # phút bạn đặt cho hôm nay.|Du hast die für heute gesetzten # Minuten gespielt.
+Số chip mua trong ngày đã lớn, đơn chờ nhân viên giao.|Heute gekaufte Chips sind schon sehr viele; das Personal muss die Bestellung liefern.
+Số chip nạp trong ngày đã lớn, cần người xem tay.|Heute eingezahlte Chips sind schon sehr viele; das Personal muss dies prüfen.
+Người chơi đang tự khóa đặt cược.|Die Person hat ihre Einsätze selbst gesperrt.
+Bạn đang tự khóa đặt cược nên không mua được.|Du hast deine Einsätze selbst gesperrt und kannst daher nicht kaufen.
+Bạn đang tự khóa đặt cược nên không nạp được. Rút vẫn được.|Du hast deine Einsätze selbst gesperrt und kannst daher nicht einzahlen. Auszahlen geht weiterhin.
+Vượt hạn mức trong ngày của người chơi.|Über dem Tageslimit der Person.
+Vượt hạn mức trong tháng của người chơi.|Über dem Monatslimit der Person.
+Trang này chỉ tạo giao dịch thử trong bản DEV, không nối với ngân hàng nào.|Diese Seite erstellt nur Testtransaktionen im DEV-Build und ist mit keiner Bank verbunden.
+Tài khoản nhận|Empfangskonto
+Số tiền (USD giả lập)|Betrag (simulierte USD)
+Chuyển|Überweisen
+Sao kê giả lập|Simulierter Kontoauszug
+Đã chuyển|Überwiesen
+Nhận từ lệnh rút|Aus Auszahlung erhalten
+Đã chuyển (giả lập).|Überwiesen (simuliert).
+Trang giả lập không nhận thông tin thanh toán hay dữ liệu lạ.|Die simulierten Seiten nehmen keine Zahlungsdaten oder unbekannten Daten an.
+Số tiền từ # đến # USD giả lập.|Betrag von # bis # simulierten USD.
+Nội dung tối đa # ký tự.|Höchstens # Zeichen im Verwendungszweck.
+Khóa này đã dùng cho lệnh khác, không áp dụng.|Dieser Schlüssel wurde schon für einen anderen Auftrag verwendet; nichts wurde angewendet.
+Chỉ nhận mã thẻ cào giả lập có tiền tố GIA-.|Nur simulierte Kartencodes mit Präfix GIA- werden angenommen.
+Mã thẻ giả lập không đúng hoặc đã dùng.|Der simulierte Kartencode ist falsch oder schon verwendet.
+Chọn tài khoản nhận giả.|Wähle ein falsches Empfangskonto.
+Hãy xác nhận bạn từ # tuổi trước.|Bestätige zuerst, dass du # Jahre oder älter bist.
+Không có lệnh rút này.|Diesen Auszahlungsauftrag gibt es nicht.
+Không có giao dịch này.|Diese Transaktion gibt es nicht.
+Không có tài khoản nhận này.|Dieses Empfangskonto gibt es nicht.
+Lệnh rút này đã xử lý rồi.|Dieser Auszahlungsauftrag wurde bereits bearbeitet.
+Mỗi ngày rút tối đa # chip.|Höchstens # Chips pro Tag auszahlbar.
+Bàn riêng Rồng Hổ|Privater Drache-Tiger-Tisch
+Cùng luật, cùng tỉ lệ trả và cùng cách rút kết quả với bàn Rồng Hổ chung.|Gleiche Regeln, Quoten und Ergebnisziehung wie am öffentlichen Drache-Tiger-Tisch.
+Bàn riêng mở từ hạng Vàng.|Der private Tisch öffnet ab Stufe Gold.
+Bàn Rồng Hổ chung có cùng luật và tỉ lệ trả.|Der öffentliche Drache-Tiger-Tisch hat gleiche Regeln und Quoten.
+Mở kết quả|Ergebnis wird aufgedeckt
+Xóa cược|Einsätze löschen
+Số chip mang vào bàn|Chips für den Tisch
+Mang chip vào|Chips mitbringen
+Đã mang chip vào bàn.|Chips sind am Tisch.
+Đã mang chip về ví.|Chips sind wieder in deiner Geldbörse.
+‹ Nạp, rút và VIP|‹ Einzahlen, Auszahlen und VIP
+Khi rút, # chip đổi # USD giả lập.|Beim Auszahlen entsprechen # Chips # simulierten USD.
+(đã ẩn)|(ausgeblendet)
+Số tiền quá nhỏ, chưa đổi được chip nào.|Der Betrag ist zu klein für auch nur einen Chip.
+Nội dung có dãy số dài giống số tài khoản hay số điện thoại. Hãy xóa dãy số đó, chỉ ghi tên tài khoản.|Der Text enthält eine lange Zahl wie eine Konto- oder Telefonnummer. Entferne sie und gib nur den Kontonamen an.
+Tài khoản còn lệnh rút giả lập đang chờ. Hủy lệnh đó trong trang Nạp, rút và VIP rồi xóa.|Für dieses Konto ist noch eine simulierte Auszahlung offen. Storniere sie auf der Seite Einzahlen, Auszahlen und VIP und lösche dann.
 Liêng|Lieng
 Úp|Passen
 Theo gà|Mitgehen

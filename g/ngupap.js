@@ -1785,6 +1785,131 @@ Sáu con đua, chọn con về nhất; đặt được nhiều con.|Seis bestia 
 Hệ số là số chip nhận lại khi con đó về nhất, gồm cả tiền đặt.|E múltiplo ta e chip ku bo ta haña bèk si e bestia ei gana, inkluyendo bo apuesta.
 Thứ hạng được chốt lúc bấm Đua, đường đua chỉ diễn lại.|E òrdu ta keda fiho ora bo primi Kore; e pista ta mustr'é so.
 Tổng trả về lý thuyết từ #% đến #% tùy con.|Retorno total teóriko di #% te #% segun e bestia.
+Nạp, rút, VIP (giả lập)|Depósito, retiro, VIP (simulá)
+Nạp, rút và VIP|Depósito, retiro i VIP
+GIẢ LẬP, KHÔNG CÓ TIỀN THẬT.|SIMULÁ, NO TIN PLAKA REAL.
+Đừng chuyển tiền thật, đừng nhập số tài khoản hay mã thẻ thật.|No manda plaka real i no yena number di kuenta òf kódigo di karchi real.
+Rút cũng là giả lập: không có tiền nào được chuyển.|Retiro tambe ta simulá: no ta manda niun plaka.
+Tiếp tục|Sigui
+Nạp|Depositá
+Rút|Retirá
+Hạng VIP|Nivel VIP
+Ngân hàng giả lập|Banko simulá
+Thẻ cào giả lập|Karchi di krap simulá
+Chưa có hạng|Ainda sin nivel
+Kim cương|Diamante
+Ngân hàng|Banko
+Số tài khoản giả|Number di kuenta falsu
+Nội dung chuyển khoản|Deskripshon di transferensia
+Chép|Kopia
+Đã chép.|Kopiá.
+Đã bôi đen, hãy tự chép.|Marká; kopia abo mes.
+Ghi đúng nội dung, không thêm chữ nào khác.|Skirbi e deskripshon aki eksaktamente, sin nada mas.
+Bỏ dấu thì tên của bạn trùng với tên khác. Hãy chép đúng cả dấu. Nội dung không dấu sẽ được xem tay.|Sin aksènt bo nòmber ta meskos ku un otro. Kopia eksakto, ku aksènt. Deskripshon sin aksènt ta wòrdu kontrolá na man.
+Chưa có tài khoản nhận nào đang bật.|No tin niun kuenta di risibimentu aktivo.
+# USD|# USD
+Mỗi lần từ # đến # USD giả lập|Kada biaha di # te # USD simulá
+Mở app ngân hàng giả lập|Habri e app di banko simulá
+Mã thẻ cào giả lập|Kódigo di karchi di krap simulá
+Mã do quản trị bản DEV tạo, dùng một lần.|Atministradó DEV ta krea e kódigonan; nan ta sirbi un biaha.
+Đừng nhập mã thẻ thật.|No yena kódigo di karchi real.
+Nạp thẻ giả lập|Usa karchi simulá
+Tính chung với cửa hàng chip.|Ta konta huntu ku tienda di chip.
+Đặt hạn mức hoặc tự khóa mua|Pone límite òf blòkia kompra
+Cần giúp về giao dịch|Yudansa ku un transakshon
+Giao dịch nạp|Depósitonan
+Chưa có giao dịch nào.|No tin transakshon ainda.
+Tài khoản nhận giả|Kuenta di risibimentu falsu
+Số chip muốn rút|Chip pa retirá
+Rút ít nhất # chip.|Retirá por lo ménos # chip.
+Hôm nay đã rút # / # chip|Retirá awe: # / # chip
+Chip được giữ lại ngay khi gửi lệnh.|Chip ta keda retené mesora ku bo manda e petishon.
+Bạn hủy được khi lệnh chưa duyệt.|Bo por kanselá promé ku aprobashon.
+Gửi lệnh rút giả lập|Manda retiro simulá
+Lệnh rút|Retironan
+Chưa có lệnh rút nào.|No tin retiro ainda.
+Hủy lệnh|Kanselá petishon
+Rút giả lập, không có tiền nào được chuyển.|Retiro simulá, no ta manda plaka.
+Giữ lại # chip.|# chip lo keda retené.
+Đã gửi lệnh rút, chip đang được giữ.|Retiro mandá; e chipnan ta retené.
+Đã hủy, chip đã về ví.|Kanselá; e chipnan a bai bèk den bo wallet.
+Tổng nạp giả lập|Total di depósito simulá
+Bạn đã có nhân viên phụ trách riêng.|Bo tin un enkargado personal.
+Vào bàn riêng Rồng Hổ|Drenta e mesa privá di Draak Tiger
+Từ # USD giả lập|For di # USD simulá
+Huy hiệu|Insignia
+Hỗ trợ ưu tiên|Yudansa ku prioridat
+Bàn riêng|Mesa privá
+Nhân viên phụ trách|Enkargado personal
+Hạng không đổi tỉ lệ trả, không tặng chip và không nới hạn mức.|Nivelnan no ta kambia pago, no ta duna chip ni hisa límite.
+Mọi hạng đều tự đặt được hạn mức nạp và tự khóa.|Tur nivel por pone límite di depósito i blòkia nan mes.
+Thẻ này bạn đã nạp rồi.|Bo a usa e karchi aki kaba.
+Đã cộng chip vào ví (giả lập).|Chip a drenta bo wallet (simulá).
+Đã nhận thẻ, đang chờ cộng chip.|Karchi risibí; chip ta pendiente.
+Chờ cộng chip|Ta warda chip
+Cần xem tay|Mester kontrol na man
+Đã cộng chip|Chip agregá
+Từ chối|Rechasá
+Chờ duyệt, đang giữ chip|Ta warda aprobashon, chip retené
+Đã duyệt (giả lập)|Aprobá (simulá)
+Từ chối, đã trả chip|Rechasá, chip debolví
+Đã hủy, đã trả chip|Kanselá, chip debolví
+Thiếu nội dung chuyển khoản.|Ta falta e deskripshon di transferensia.
+Không có tài khoản nào khớp nội dung.|Niun kuenta no ta kuadra ku e deskripshon.
+Nội dung khớp nhiều tài khoản.|E deskripshon ta kuadra ku vários kuenta.
+Tài khoản nhận đang tắt.|E kuenta di risibimentu ta pagá.
+Số tiền ngoài mức cho phép một lần.|E montante ta pafó di loke ta permití pa depósito.
+Tài khoản người chơi đang bị khóa.|Kuenta di e hungadó ta blòkiá.
+Người chơi chưa xác nhận từ # tuổi.|E hungadó no a konfirmá ku e tin # aña òf mas.
+Người chơi đang tự khóa mua.|E hungadó a blòkia su mes kompranan.
+Bạn đã tự khóa đặt cược tới #:#:# #/#/#.|Bo a blòkia bo apuestanan te #:#:# dia #/#/#.
+Vượt giới hạn mỗi ván bạn đã đặt: # chip.|Ta pasa bo límite pa ronda: # chip.
+Vượt giới hạn cược trong ngày bạn đã đặt: # chip, hôm nay đã cược #.|Ta pasa bo límite di apuesta pa dia: # chip; awe a apostá #.
+Bạn đã chơi đủ # phút bạn đặt cho hôm nay.|Bo a hunga e # minüt ku bo a pone pa awe.
+Số chip mua trong ngày đã lớn, đơn chờ nhân viên giao.|Chip kumprá awe ta hopi; personal mester entregá e òrdu aki.
+Số chip nạp trong ngày đã lớn, cần người xem tay.|Chip rekargá awe ta hopi; un hende mester kontrolá esaki.
+Người chơi đang tự khóa đặt cược.|E hungadó a blòkia su mes apuestanan.
+Bạn đang tự khóa đặt cược nên không mua được.|Bo a blòkia bo apuestanan, p'esei bo no por kumpra.
+Bạn đang tự khóa đặt cược nên không nạp được. Rút vẫn được.|Bo a blòkia bo apuestanan, p'esei bo no por rekargá. Retirá si por.
+Vượt hạn mức trong ngày của người chơi.|Ta pasa límite di dia di e hungadó.
+Vượt hạn mức trong tháng của người chơi.|Ta pasa límite di luna di e hungadó.
+Trang này chỉ tạo giao dịch thử trong bản DEV, không nối với ngân hàng nào.|E página aki ta krea solamente transakshon di tèst den DEV i no ta konektá ku niun banko.
+Tài khoản nhận|Kuenta di risibimentu
+Số tiền (USD giả lập)|Montante (USD simulá)
+Chuyển|Manda
+Sao kê giả lập|Estado di kuenta simulá
+Đã chuyển|Mandá
+Nhận từ lệnh rút|Risibí for di un retiro
+Đã chuyển (giả lập).|Mandá (simulá).
+Trang giả lập không nhận thông tin thanh toán hay dữ liệu lạ.|Páginanan simulá no ta asèptá dato di pago ni dato straño.
+Số tiền từ # đến # USD giả lập.|E montante mester ta di # te # USD simulá.
+Nội dung tối đa # ký tự.|E deskripshon por tin máksimo # karakter.
+Khóa này đã dùng cho lệnh khác, không áp dụng.|E yabi aki a ser usá kaba pa un otro petishon; no a apliká nada.
+Chỉ nhận mã thẻ cào giả lập có tiền tố GIA-.|Ta asèptá solamente kódigo di karchi simulá ku ta kuminsá ku GIA-.
+Mã thẻ giả lập không đúng hoặc đã dùng.|E kódigo di karchi simulá ta robes òf usá kaba.
+Chọn tài khoản nhận giả.|Skohe un kuenta di risibimentu falsu.
+Hãy xác nhận bạn từ # tuổi trước.|Konfirmá promé ku bo tin # aña òf mas.
+Không có lệnh rút này.|E retiro ei no ta eksistí.
+Không có giao dịch này.|E transakshon ei no ta eksistí.
+Không có tài khoản nhận này.|E kuenta di risibimentu ei no ta eksistí.
+Lệnh rút này đã xử lý rồi.|E retiro aki a wòrdu trata kaba.
+Mỗi ngày rút tối đa # chip.|Pa dia bo por retirá máksimo # chip.
+Bàn riêng Rồng Hổ|Mesa privá di Draak Tiger
+Cùng luật, cùng tỉ lệ trả và cùng cách rút kết quả với bàn Rồng Hổ chung.|Mesun regla, mesun pago i mesun manera di saka resultado ku e mesa públiko di Draak Tiger.
+Bàn riêng mở từ hạng Vàng.|E mesa privá ta habri for di nivel Oro.
+Bàn Rồng Hổ chung có cùng luật và tỉ lệ trả.|E mesa públiko di Draak Tiger tin mesun regla i pago.
+Mở kết quả|Ta mustra resultado
+Xóa cược|Kita apuestanan
+Số chip mang vào bàn|Chip pa hiba na mesa
+Mang chip vào|Hiba chip
+Đã mang chip vào bàn.|Chip ta na mesa.
+Đã mang chip về ví.|Chip a bai bèk den bo wallet.
+‹ Nạp, rút và VIP|‹ Depósito, retiro i VIP
+Khi rút, # chip đổi # USD giả lập.|Ora di retirá, # chip ta igual na # USD simulá.
+(đã ẩn)|(skondí)
+Số tiền quá nhỏ, chưa đổi được chip nào.|E montante ta muchu chikitu pa haña asta un chip.
+Nội dung có dãy số dài giống số tài khoản hay số điện thoại. Hãy xóa dãy số đó, chỉ ghi tên tài khoản.|E deskripshon tin un number largu ku ta parse number di kuenta òf telefòn. Kit'é i skirbi nòmber di kuenta so.
+Tài khoản còn lệnh rút giả lập đang chờ. Hủy lệnh đó trong trang Nạp, rút và VIP rồi xóa.|E kuenta aki tin un retiro simulá pendiente ainda. Kansel'é riba e página Depósito, retiro i VIP, despues kita e kuenta.
 Liêng|Lieng
 Úp|Pasa
 Theo gà|Sigui

@@ -26,6 +26,10 @@ Nạp lại 24/12 tối. Mỗi việc một nhóm file riêng nên giao song son
 12. Sửa tài liệu cũ: `docs/viec-can-lam.md` (mục "Đang chạy" của 23/12, mục "Đang làm dở") và `docs/lich-chay-va-theo-doi.md` (còn ghi 45/60 phút, nay là 25 phút).
 - Lô Tô: cùng lỗi hiển thị vừa sửa ở Đua Thú, nếu bật hũ thì số dư và biển thắng hũ hiện khi còn đang kêu số. Thêm `aria-busy` cho bàn và trừ cả phần hũ khỏi số dư lúc diễn. File: `g/loto.js`, `dev/choi.js`, `test/loto.test.js`.
 - Review độc lập chưa làm: `dev/gioihan.js`, `dev/congbang*.js`, `dev/bienlai.js`, `dev/cansoi.js`, commit `6721c22`: chip, quyền, dữ liệu cá nhân.
+- Review độc lập phần gộp nạp, rút (24/12): chỗ đụng chip và quyền ở `phongthu.js`, `naprut.js`, `cuahang.js`, `live.js`, `dev/bienlai.js`.
+- Bàn VIP: `banvip-web.js` chưa gửi cam kết và hạt của người chơi như bàn chung, nên biên lai ghi người chơi chưa thấy cam kết trước khi đặt.
+- Hình rồng, phượng ở bảng quảng cáo (1,7 MB): đã thử nén lại `phuong.webp`, muốn nhẹ hơn rõ thì nhìn xấu đi (nhẹ 3% đã còn PSNR 31), nên giữ nguyên. Cách còn lại: xuất lại từ `assets/generated/nguon/linhthu*.py`, hoặc thêm bản nhỏ cho điện thoại.
+- Hình còn yếu: `slcuoi` rối ở 64 px, `slbanh` và `slbuoi` viền gãy góc; mũ, cuốc ở ô Leo Tháp; chữ "Lộc" ở ô Vòng Quay tối.
 
 Làm sau, sau khi các nhánh đang dở đã gộp (đụng cùng file):
 - Hạn mức chip mỗi ngày chưa tính lệnh tạo sự kiện phát chip (`phongthu.js`, `POST /api/admin/promo`).
@@ -46,6 +50,7 @@ Trả lời được câu nào thì trả lời; chưa trả lời thì việc k
 10. **Báo giả "bị chiếm" (bản DEV):** chủ thật gửi yêu cầu mới thì phiếu của người báo giả vẫn chạy hết 24 giờ, bạn phải tự bấm "Báo giả". Có muốn máy tự dừng phiếu đó không? Đề xuất: không, vì kẻ phá cũng dùng cách đó chặn được chủ thật mãi.
 11. **Sao lưu tự động ở bản thật** đang tắt, vì có xóa bản cũ mà bạn chưa thử. Bật không? Bật bằng dòng `SAO_LUU_GIO=24` trong `may-chu.env`; nên thử trước với một bản chép dữ liệu. Chưa bật thì tự chạy `node server.js --sao-luu`.
 - **Tên người đã xóa tài khoản trong dữ liệu cũ (DEV):** nhật ký ghi trước bản sửa, nội dung tự gõ trong phiếu hỗ trợ và nhật ký quản trị vẫn còn tên. Giữ, hay cho phép xóa tên?
+- **Ngưỡng 10 triệu chip (DEV):** tính theo từng người nhận và từng quản trị, nên chia nhỏ ra nhiều tài khoản và nhiều quản trị vẫn qua. Có thêm ngưỡng tổng cả hệ thống mỗi 24 giờ không?
 
 ## Ghi chú kỹ thuật (không cần trả lời)
 - Công bằng và giới hạn chưa phủ: Casino Live (người chơi chỉ kiểm được hạt của mình nằm trong hạt chung của bàn, không kiểm được hạt người khác là thật, nên chưa loại được việc máy chủ tự thêm hạt để chọn kết quả; muốn loại phải dùng nguồn ngẫu nhiên công khai bên ngoài), ván khách chưa đăng nhập (rút ở trình duyệt, không bị chặn). Hạt bí mật nằm trong cơ sở dữ liệu nên ai mở được tệp đó thì đọc được; muốn giấu cả với quản trị phải tách dịch vụ rút số.
@@ -56,6 +61,7 @@ Trả lời được câu nào thì trả lời; chưa trả lời thì việc k
 
 ## Đã xong
 - 24/12 (cloud): thêm Liêng (`lieng`, `g/lieng.js`), máy chủ DEV chia và giữ chip, máy 5 cấp ở "Cấp máy (DEV)". Đo `node test/lieng-do.js` (1.000 mẫu mỗi tay, đủ 22.100 tay, cả 35 tổ hợp cấp ba ghế): người chơi biết ngưỡng máy và chọn nước lãi nhất thu về 91,8% (cấp 3-4-5) đến 99,25% (cả ba cấp 1); cấp đang chạy (3) 93,8%. Đây là đo mô phỏng có hạt cố định, không phải vét cạn bài ba máy. CHƯA có agent khác review, chưa thử máy thật, bản dịch là máy dịch. Chưa có ép bài và ngồi ghế máy cho Liêng.
+- 24/12 (cloud, đụng chip và quyền): gộp `claude/dung-hinh-local` (hình, phông `phong.js`, nạp, rút GIẢ LẬP và hạng VIP). Nạp, rút chỉ có ở DEV, không gọi cổng thanh toán, gói LIVE không chứa. Lúc gộp giữ phần chặt hơn: cộng tay, duyệt rút, tạo thẻ và nạp tự cộng đều đếm theo 24 giờ gần nhất, tính cả theo người nhận, chung với lệnh cộng của mọi quản trị. Sửa thêm: biên lai Casino Live lỗi khi có ván bàn VIP; người ngoài hỏi được cam kết của bàn VIP; lệnh chờ từ bản cũ bị từ chối sai lý do; trang quản trị ẩn nhầm liên kết nạp, rút với vai được xem. Dòng `datk.js` (thông đồng ở bàn VIP) đã xem lại, đúng. CHƯA có agent khác review phần gộp.
 - 24/12 (cloud): rà mã ví, sổ cái, phát chip, phân quyền, bắn cá: không thấy lỗi chip chắc chắn; sửa lỗi xóa tài khoản còn sót tên trong nhật ký mã đại lý và hỗ trợ (kèm test). Soi mọi trò bản DEV ở 375x667, 740x360, 1280x720: không lỗi console; sửa Bầu Cua, Poker, Bánh Xe ở điện thoại ngang, cuộn ngang và tiêu đề bị che ở màn hẹp. Chưa soi bản LIVE, chưa thử máy thật, chưa nghe âm thanh, chưa có người khác review.
 - 24/12 (cloud): DEV Casino Live có cam kết băm, hạt khách, mở hạt sau ván và biên lai ở `/toi` (`dev/congbang.js`, `dev/bienlai.js`; `live.js` chỉ thêm móc `cb`, LIVE không truyền). Luật trả giữ nguyên. Test trong `test/congbang.test.js`, thử Roulette trên trình duyệt 390px. CHƯA có agent khác review.
 - 24/12 (cloud): DEV công bằng và bảo vệ người chơi, trang `/toi`: cam kết băm trước ván và mở hạt sau ván (`dev/congbang.js`), biên lai từ sổ cái (`dev/bienlai.js`), giới hạn cược/thời gian và tự khóa (`dev/gioihan.js`), tự ngừng nhận cược khi sổ chip lệch (`dev/cansoi.js`). Test `congbang`, `gioihan`, `cansoi`. Opus đã review 24/12, xem bên dưới.
@@ -104,6 +110,7 @@ Trả lời được câu nào thì trả lời; chưa trả lời thì việc k
 
 ## Đã tự chọn
 - Liêng (24/12, đụng chip): bản một vòng để đo được chặt: đặt gà một mức, người chơi úp / theo (thêm 1 mức) / tố (thêm 3 mức) trước, ba máy quyết sau chỉ từ bài của mình và nước của người chơi; thắng nhận 95% cả gà, làm tròn xuống. Không tố qua tố lại như sòng thật. So lá to rồi chất cơ > rô > chuồn > bích; A 2 3 là Liêng nhỏ nhất. Cấp máy không tự học (học sẽ làm mất số đo). Hũ khóa (`CAM_HU`), tỉ lệ không chỉnh được. Mức lớn nhất 2,5 triệu.
+- Nạp tự cộng và mua gói ở cửa hàng (DEV, đụng chip, 24/12): mức cần người xem tay tính theo 24 giờ gần nhất thay cho ngày lịch, cho khớp với luật duyệt hai người. Duyệt lệnh rút cũng tính vào tổng của người nhận.
 - Nhật ký do người chơi tạo ra (mã đại lý, hỗ trợ) lưu `#<mã số>` thay cho tên; trang quản trị đổi ra tên hiện tại khi xem.
 - Màn ngang rất thấp (cao dưới 400px): Bầu Cua ẩn dòng hệ số trong ô (luật vẫn ghi dưới bàn).
 - Casino Live cam kết (DEV): mỗi (ván, bàn) một hạt, hạt khách là hạt của người đặt nối lại; `dev/choi.js` bọc `fetch` của lệnh đặt để không sửa `g/live.js` dùng chung với LIVE. Làm tròn chip lẻ Xóc Đĩa vẫn rút ngoài cam kết (không đụng luật trả). Ván bị ngắt chỉ ghi "đã hoàn chip", không mở hạt.

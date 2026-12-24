@@ -1785,6 +1785,131 @@ Sáu con đua, chọn con về nhất; đặt được nhiều con.|Zes dieren r
 Hệ số là số chip nhận lại khi con đó về nhất, gồm cả tiền đặt.|De factor is wat je terugkrijgt als dat dier wint, inclusief inzet.
 Thứ hạng được chốt lúc bấm Đua, đường đua chỉ diễn lại.|De volgorde ligt vast zodra je op Race tikt; de baan toont die alleen.
 Tổng trả về lý thuyết từ #% đến #% tùy con.|Theoretische totale uitkering van #% tot #% per dier.
+Nạp, rút, VIP (giả lập)|Storten, opnemen, VIP (gesimuleerd)
+Nạp, rút và VIP|Storten, opnemen en VIP
+GIẢ LẬP, KHÔNG CÓ TIỀN THẬT.|SIMULATIE, GEEN ECHT GELD.
+Đừng chuyển tiền thật, đừng nhập số tài khoản hay mã thẻ thật.|Maak geen echt geld over en voer geen echte rekeningnummers of kaartcodes in.
+Rút cũng là giả lập: không có tiền nào được chuyển.|Opnames zijn ook gesimuleerd: er wordt geen geld overgemaakt.
+Tiếp tục|Doorgaan
+Nạp|Storten
+Rút|Opnemen
+Hạng VIP|VIP-niveau
+Ngân hàng giả lập|Gesimuleerde bank
+Thẻ cào giả lập|Gesimuleerde kraskaart
+Chưa có hạng|Nog geen niveau
+Kim cương|Diamant
+Ngân hàng|Bank
+Số tài khoản giả|Nep-rekeningnummer
+Nội dung chuyển khoản|Omschrijving
+Chép|Kopiëren
+Đã chép.|Gekopieerd.
+Đã bôi đen, hãy tự chép.|Geselecteerd; kopieer het zelf.
+Ghi đúng nội dung, không thêm chữ nào khác.|Gebruik precies deze omschrijving en voeg niets toe.
+Bỏ dấu thì tên của bạn trùng với tên khác. Hãy chép đúng cả dấu. Nội dung không dấu sẽ được xem tay.|Zonder accenten is je naam gelijk aan een andere. Kopieer hem exact, met accenten. Omschrijvingen zonder accenten worden handmatig gecontroleerd.
+Chưa có tài khoản nhận nào đang bật.|Er is geen ontvangstrekening actief.
+# USD|# USD
+Mỗi lần từ # đến # USD giả lập|Per keer van # tot # gesimuleerde USD
+Mở app ngân hàng giả lập|Gesimuleerde bank-app openen
+Mã thẻ cào giả lập|Code van gesimuleerde kraskaart
+Mã do quản trị bản DEV tạo, dùng một lần.|Codes worden door de DEV-beheerder gemaakt en werken één keer.
+Đừng nhập mã thẻ thật.|Voer geen echte kaartcode in.
+Nạp thẻ giả lập|Gesimuleerde kaart inwisselen
+Tính chung với cửa hàng chip.|Telt samen met de chipwinkel.
+Đặt hạn mức hoặc tự khóa mua|Limieten instellen of aankopen blokkeren
+Cần giúp về giao dịch|Hulp bij een transactie
+Giao dịch nạp|Stortingen
+Chưa có giao dịch nào.|Nog geen transacties.
+Tài khoản nhận giả|Nep-ontvangstrekening
+Số chip muốn rút|Op te nemen chips
+Rút ít nhất # chip.|Neem minstens # chips op.
+Hôm nay đã rút # / # chip|Vandaag opgenomen: # / # chips
+Chip được giữ lại ngay khi gửi lệnh.|Chips worden vastgehouden zodra je de aanvraag verstuurt.
+Bạn hủy được khi lệnh chưa duyệt.|Je kunt annuleren tot de aanvraag is goedgekeurd.
+Gửi lệnh rút giả lập|Gesimuleerde opname versturen
+Lệnh rút|Opnameaanvragen
+Chưa có lệnh rút nào.|Nog geen opnameaanvragen.
+Hủy lệnh|Aanvraag annuleren
+Rút giả lập, không có tiền nào được chuyển.|Gesimuleerde opname, er wordt geen geld overgemaakt.
+Giữ lại # chip.|# chips worden vastgehouden.
+Đã gửi lệnh rút, chip đang được giữ.|Opname verstuurd; de chips worden vastgehouden.
+Đã hủy, chip đã về ví.|Geannuleerd; de chips zijn terug in je portemonnee.
+Tổng nạp giả lập|Totaal gesimuleerd gestort
+Bạn đã có nhân viên phụ trách riêng.|Je hebt een eigen accountmanager.
+Vào bàn riêng Rồng Hổ|Naar de privétafel Draak Tijger
+Từ # USD giả lập|Vanaf # gesimuleerde USD
+Huy hiệu|Badge
+Hỗ trợ ưu tiên|Voorrang bij support
+Bàn riêng|Privétafel
+Nhân viên phụ trách|Accountmanager
+Hạng không đổi tỉ lệ trả, không tặng chip và không nới hạn mức.|Niveaus veranderen geen uitbetalingen, geven geen chips en verhogen geen limieten.
+Mọi hạng đều tự đặt được hạn mức nạp và tự khóa.|Elk niveau kan stortingslimieten instellen en zichzelf blokkeren.
+Thẻ này bạn đã nạp rồi.|Je hebt deze kaart al ingewisseld.
+Đã cộng chip vào ví (giả lập).|Chips aan je portemonnee toegevoegd (gesimuleerd).
+Đã nhận thẻ, đang chờ cộng chip.|Kaart ontvangen; chips volgen nog.
+Chờ cộng chip|Wacht op chips
+Cần xem tay|Handmatige controle nodig
+Đã cộng chip|Chips toegevoegd
+Từ chối|Afgewezen
+Chờ duyệt, đang giữ chip|Wacht op goedkeuring, chips vastgehouden
+Đã duyệt (giả lập)|Goedgekeurd (gesimuleerd)
+Từ chối, đã trả chip|Afgewezen, chips teruggegeven
+Đã hủy, đã trả chip|Geannuleerd, chips teruggegeven
+Thiếu nội dung chuyển khoản.|De omschrijving ontbreekt.
+Không có tài khoản nào khớp nội dung.|Geen account past bij de omschrijving.
+Nội dung khớp nhiều tài khoản.|De omschrijving past bij meerdere accounts.
+Tài khoản nhận đang tắt.|De ontvangstrekening staat uit.
+Số tiền ngoài mức cho phép một lần.|Het bedrag valt buiten het toegestane bereik per storting.
+Tài khoản người chơi đang bị khóa.|Het spelersaccount is geblokkeerd.
+Người chơi chưa xác nhận từ # tuổi.|De speler heeft niet bevestigd # jaar of ouder te zijn.
+Người chơi đang tự khóa mua.|De speler heeft de eigen aankopen geblokkeerd.
+Bạn đã tự khóa đặt cược tới #:#:# #/#/#.|Je hebt je inzetten zelf geblokkeerd tot #:#:# #/#/#.
+Vượt giới hạn mỗi ván bạn đã đặt: # chip.|Boven je limiet per ronde: # chips.
+Vượt giới hạn cược trong ngày bạn đã đặt: # chip, hôm nay đã cược #.|Boven je dagelijkse inzetlimiet: # chips; vandaag ingezet: #.
+Bạn đã chơi đủ # phút bạn đặt cho hôm nay.|Je hebt de # minuten voor vandaag gespeeld.
+Số chip mua trong ngày đã lớn, đơn chờ nhân viên giao.|Er zijn vandaag al veel chips gekocht; het personeel moet deze bestelling leveren.
+Số chip nạp trong ngày đã lớn, cần người xem tay.|Er zijn vandaag al veel chips gestort; het personeel moet dit controleren.
+Người chơi đang tự khóa đặt cược.|De speler heeft de eigen inzetten geblokkeerd.
+Bạn đang tự khóa đặt cược nên không mua được.|Je hebt je inzetten geblokkeerd, dus kun je niet kopen.
+Bạn đang tự khóa đặt cược nên không nạp được. Rút vẫn được.|Je hebt je inzetten geblokkeerd, dus kun je niet storten. Opnemen kan nog.
+Vượt hạn mức trong ngày của người chơi.|Boven de daglimiet van de speler.
+Vượt hạn mức trong tháng của người chơi.|Boven de maandlimiet van de speler.
+Trang này chỉ tạo giao dịch thử trong bản DEV, không nối với ngân hàng nào.|Deze pagina maakt alleen testtransacties in de DEV-build en is met geen enkele bank verbonden.
+Tài khoản nhận|Ontvangstrekening
+Số tiền (USD giả lập)|Bedrag (gesimuleerde USD)
+Chuyển|Overmaken
+Sao kê giả lập|Gesimuleerd afschrift
+Đã chuyển|Overgemaakt
+Nhận từ lệnh rút|Ontvangen uit een opname
+Đã chuyển (giả lập).|Overgemaakt (gesimuleerd).
+Trang giả lập không nhận thông tin thanh toán hay dữ liệu lạ.|De gesimuleerde pagina's nemen geen betaalgegevens of onbekende gegevens aan.
+Số tiền từ # đến # USD giả lập.|Bedrag van # tot # gesimuleerde USD.
+Nội dung tối đa # ký tự.|De omschrijving mag maximaal # tekens hebben.
+Khóa này đã dùng cho lệnh khác, không áp dụng.|Deze sleutel is al voor een andere aanvraag gebruikt; er is niets toegepast.
+Chỉ nhận mã thẻ cào giả lập có tiền tố GIA-.|Alleen gesimuleerde kaartcodes die met GIA- beginnen worden geaccepteerd.
+Mã thẻ giả lập không đúng hoặc đã dùng.|De gesimuleerde kaartcode is onjuist of al gebruikt.
+Chọn tài khoản nhận giả.|Kies een nep-ontvangstrekening.
+Hãy xác nhận bạn từ # tuổi trước.|Bevestig eerst dat je # jaar of ouder bent.
+Không có lệnh rút này.|Deze opnameaanvraag bestaat niet.
+Không có giao dịch này.|Deze transactie bestaat niet.
+Không có tài khoản nhận này.|Deze ontvangstrekening bestaat niet.
+Lệnh rút này đã xử lý rồi.|Deze opnameaanvraag is al verwerkt.
+Mỗi ngày rút tối đa # chip.|Je kunt maximaal # chips per dag opnemen.
+Bàn riêng Rồng Hổ|Privétafel Draak Tijger
+Cùng luật, cùng tỉ lệ trả và cùng cách rút kết quả với bàn Rồng Hổ chung.|Zelfde regels, uitbetalingen en resultaattrekking als de openbare tafel Draak Tijger.
+Bàn riêng mở từ hạng Vàng.|De privétafel opent vanaf niveau Goud.
+Bàn Rồng Hổ chung có cùng luật và tỉ lệ trả.|De openbare tafel Draak Tijger heeft dezelfde regels en uitbetalingen.
+Mở kết quả|Resultaat wordt onthuld
+Xóa cược|Inzetten wissen
+Số chip mang vào bàn|Chips voor aan tafel
+Mang chip vào|Chips meenemen
+Đã mang chip vào bàn.|De chips liggen aan tafel.
+Đã mang chip về ví.|De chips zijn terug in je portemonnee.
+‹ Nạp, rút và VIP|‹ Storten, opnemen en VIP
+Khi rút, # chip đổi # USD giả lập.|Bij opname zijn # chips gelijk aan # gesimuleerde USD.
+(đã ẩn)|(verborgen)
+Số tiền quá nhỏ, chưa đổi được chip nào.|Het bedrag is te klein voor zelfs één chip.
+Nội dung có dãy số dài giống số tài khoản hay số điện thoại. Hãy xóa dãy số đó, chỉ ghi tên tài khoản.|De tekst bevat een lang nummer dat op een rekening- of telefoonnummer lijkt. Verwijder het en vermeld alleen de accountnaam.
+Tài khoản còn lệnh rút giả lập đang chờ. Hủy lệnh đó trong trang Nạp, rút và VIP rồi xóa.|Dit account heeft nog een openstaande gesimuleerde opname. Annuleer die op de pagina Storten, opnemen en VIP en verwijder daarna.
 Liêng|Lieng
 Úp|Passen
 Theo gà|Meegaan

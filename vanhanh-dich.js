@@ -155,9 +155,134 @@ Gói này vượt hạn mức mua trong tháng của bạn.|This pack is over yo
 Đây là lần mua thêm trong ngày, cần xác nhận lại.|This is another purchase today and needs confirmation.
 Hạn mức không vượt # USD một ngày và # USD một tháng.|Limits cannot exceed # USD a day and # USD a month.
 Chọn thời gian khóa.|Choose a lock period.
-Dữ liệu không hợp lệ|Invalid data
 Không có đơn này.|No such order.
 Ví đã quá lớn.|Your wallet is too large.
+Nạp, rút, VIP (giả lập)|Deposit, withdraw, VIP (simulated)
+Nạp, rút và VIP|Deposit, withdraw and VIP
+GIẢ LẬP, KHÔNG CÓ TIỀN THẬT.|SIMULATED, NO REAL MONEY.
+Đừng chuyển tiền thật, đừng nhập số tài khoản hay mã thẻ thật.|Do not send real money or enter real account numbers or card codes.
+Rút cũng là giả lập: không có tiền nào được chuyển.|Withdrawals are simulated too: no money is ever sent.
+Tiếp tục|Continue
+Nạp|Deposit
+Rút|Withdraw
+Hạng VIP|VIP tier
+Ngân hàng giả lập|Simulated bank
+Thẻ cào giả lập|Simulated scratch card
+Chưa có hạng|No tier yet
+Kim cương|Diamond
+Ngân hàng|Bank
+Số tài khoản giả|Fake account number
+Nội dung chuyển khoản|Transfer note
+Chép|Copy
+Đã chép.|Copied.
+Đã bôi đen, hãy tự chép.|Selected; please copy it yourself.
+Ghi đúng nội dung, không thêm chữ nào khác.|Use exactly this note and add nothing else.
+Bỏ dấu thì tên của bạn trùng với tên khác. Hãy chép đúng cả dấu. Nội dung không dấu sẽ được xem tay.|Without accents your name is the same as another name. Copy it exactly, accents included. Notes without accents are checked by hand.
+Chưa có tài khoản nhận nào đang bật.|No receiving account is active.
+# USD|# USD
+Mỗi lần từ # đến # USD giả lập|Each time from # to # simulated USD
+Mở app ngân hàng giả lập|Open the simulated bank app
+Mã thẻ cào giả lập|Simulated scratch card code
+Mã do quản trị bản DEV tạo, dùng một lần.|Codes are created by the DEV admin and work once.
+Đừng nhập mã thẻ thật.|Do not enter a real card code.
+Nạp thẻ giả lập|Redeem simulated card
+Tính chung với cửa hàng chip.|Counted together with the chip shop.
+Đặt hạn mức hoặc tự khóa mua|Set limits or lock purchases
+Cần giúp về giao dịch|Get help with a transaction
+Giao dịch nạp|Deposits
+Chưa có giao dịch nào.|No transactions yet.
+Tài khoản nhận giả|Fake receiving account
+Số chip muốn rút|Chips to withdraw
+Rút ít nhất # chip.|Withdraw at least # chips.
+Hôm nay đã rút # / # chip|Withdrawn today: # / # chips
+Chip được giữ lại ngay khi gửi lệnh.|Chips are held as soon as you send the request.
+Bạn hủy được khi lệnh chưa duyệt.|You can cancel until it is approved.
+Gửi lệnh rút giả lập|Send simulated withdrawal
+Lệnh rút|Withdrawals
+Chưa có lệnh rút nào.|No withdrawals yet.
+Hủy lệnh|Cancel request
+Rút giả lập, không có tiền nào được chuyển.|Simulated withdrawal, no money is sent.
+Giữ lại # chip.|# chips will be held.
+Đã gửi lệnh rút, chip đang được giữ.|Withdrawal sent; the chips are on hold.
+Đã hủy, chip đã về ví.|Cancelled; the chips are back in your wallet.
+Tổng nạp giả lập|Total simulated deposits
+Bạn đã có nhân viên phụ trách riêng.|You have your own account manager.
+Vào bàn riêng Rồng Hổ|Enter the private Dragon Tiger table
+Từ # USD giả lập|From # simulated USD
+Huy hiệu|Badge
+Hỗ trợ ưu tiên|Priority support
+Bàn riêng|Private table
+Nhân viên phụ trách|Account manager
+Hạng không đổi tỉ lệ trả, không tặng chip và không nới hạn mức.|Tiers do not change payout rates, give chips or raise limits.
+Mọi hạng đều tự đặt được hạn mức nạp và tự khóa.|Every tier can set deposit limits and self-lock.
+Thẻ này bạn đã nạp rồi.|You already redeemed this card.
+Đã cộng chip vào ví (giả lập).|Chips added to your wallet (simulated).
+Đã nhận thẻ, đang chờ cộng chip.|Card received; chips are pending.
+Chờ cộng chip|Waiting for chips
+Cần xem tay|Needs manual review
+Đã cộng chip|Chips added
+Từ chối|Rejected
+Chờ duyệt, đang giữ chip|Awaiting approval, chips on hold
+Đã duyệt (giả lập)|Approved (simulated)
+Từ chối, đã trả chip|Rejected, chips returned
+Đã hủy, đã trả chip|Cancelled, chips returned
+Thiếu nội dung chuyển khoản.|The transfer note is missing.
+Không có tài khoản nào khớp nội dung.|No account matches the note.
+Nội dung khớp nhiều tài khoản.|The note matches several accounts.
+Tài khoản nhận đang tắt.|The receiving account is off.
+Số tiền ngoài mức cho phép một lần.|The amount is outside the allowed range per deposit.
+Tài khoản người chơi đang bị khóa.|The player account is locked.
+Người chơi chưa xác nhận từ # tuổi.|The player has not confirmed being # or older.
+Người chơi đang tự khóa mua.|The player has locked their own purchases.
+Bạn đã tự khóa đặt cược tới #:#:# #/#/#.|You have locked your own betting until #:#:# #/#/#.
+Vượt giới hạn mỗi ván bạn đã đặt: # chip.|Over the per-round limit you set: # chips.
+Vượt giới hạn cược trong ngày bạn đã đặt: # chip, hôm nay đã cược #.|Over the daily betting limit you set: # chips; bet today: #.
+Bạn đã chơi đủ # phút bạn đặt cho hôm nay.|You have played the # minutes you set for today.
+Số chip mua trong ngày đã lớn, đơn chờ nhân viên giao.|Today's purchased chips are already large; staff must deliver this order.
+Số chip nạp trong ngày đã lớn, cần người xem tay.|Today's top-up chips are already large; staff must review this one.
+Người chơi đang tự khóa đặt cược.|The player has locked their own betting.
+Bạn đang tự khóa đặt cược nên không mua được.|You have locked your own betting, so you cannot buy.
+Bạn đang tự khóa đặt cược nên không nạp được. Rút vẫn được.|You have locked your own betting, so you cannot top up. You can still withdraw.
+Vượt hạn mức trong ngày của người chơi.|Over the player's daily limit.
+Vượt hạn mức trong tháng của người chơi.|Over the player's monthly limit.
+Trang này chỉ tạo giao dịch thử trong bản DEV, không nối với ngân hàng nào.|This page only creates test transactions in the DEV build and is not connected to any bank.
+Tài khoản nhận|Receiving account
+Số tiền (USD giả lập)|Amount (simulated USD)
+Chuyển|Send
+Sao kê giả lập|Simulated statement
+Đã chuyển|Sent
+Nhận từ lệnh rút|Received from a withdrawal
+Đã chuyển (giả lập).|Sent (simulated).
+Trang giả lập không nhận thông tin thanh toán hay dữ liệu lạ.|The simulated pages accept no payment details or unknown data.
+Số tiền từ # đến # USD giả lập.|The amount must be # to # simulated USD.
+Nội dung tối đa # ký tự.|The note can have at most # characters.
+Khóa này đã dùng cho lệnh khác, không áp dụng.|This key was already used for another request; nothing was applied.
+Chỉ nhận mã thẻ cào giả lập có tiền tố GIA-.|Only simulated card codes starting with GIA- are accepted.
+Mã thẻ giả lập không đúng hoặc đã dùng.|The simulated card code is wrong or already used.
+Chọn tài khoản nhận giả.|Choose a fake receiving account.
+Hãy xác nhận bạn từ # tuổi trước.|Confirm you are # or older first.
+Không có lệnh rút này.|No such withdrawal.
+Không có giao dịch này.|No such transaction.
+Không có tài khoản nhận này.|No such receiving account.
+Lệnh rút này đã xử lý rồi.|This withdrawal was already processed.
+Mỗi ngày rút tối đa # chip.|You can withdraw at most # chips a day.
+Ví chỉ còn # chip.|Your wallet only has # chips.
+Bàn riêng Rồng Hổ|Private Dragon Tiger table
+Cùng luật, cùng tỉ lệ trả và cùng cách rút kết quả với bàn Rồng Hổ chung.|Same rules, same payouts and same way of drawing results as the public Dragon Tiger table.
+Bàn riêng mở từ hạng Vàng.|The private table opens from the Gold tier.
+Bàn Rồng Hổ chung có cùng luật và tỉ lệ trả.|The public Dragon Tiger table has the same rules and payouts.
+Mở kết quả|Revealing the result
+Xóa cược|Clear bets
+Số chip mang vào bàn|Chips to bring to the table
+Mang chip vào|Bring chips in
+Đã mang chip vào bàn.|Chips are at the table.
+Đã mang chip về ví.|Chips are back in your wallet.
+‹ Nạp, rút và VIP|‹ Deposit, withdraw and VIP
+Khi rút, # chip đổi # USD giả lập.|When you withdraw, # chips equal # simulated USD.
+(đã ẩn)|(hidden)
+Số tiền quá nhỏ, chưa đổi được chip nào.|The amount is too small for even one chip.
+Nội dung có dãy số dài giống số tài khoản hay số điện thoại. Hãy xóa dãy số đó, chỉ ghi tên tài khoản.|The note has a long number that looks like an account or phone number. Remove it and write only the account name.
+Tài khoản còn lệnh rút giả lập đang chờ. Hủy lệnh đó trong trang Nạp, rút và VIP rồi xóa.|This account still has a pending simulated withdrawal. Cancel it on the Deposit, withdraw and VIP page, then delete.
 `;
 for (const l of VH_TU.trim().split('\n')) { const i = l.indexOf('|'); if (!enMap.has(l.slice(0, i))) enMap.set(l.slice(0, i), l.slice(i + 1)); } // tep g/ngu<ma>.js co the da nap truoc
 // g/en.js da dich trang truoc khi co cac dong tren: quet lai chu co san (tieng Anh; ngon ngu khac quet sau khi nap xong tep)
