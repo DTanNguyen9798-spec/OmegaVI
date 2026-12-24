@@ -2300,4 +2300,45 @@ Tuần bắt đầu thứ Hai, tháng tính theo lịch, theo giờ máy chủ.|
 Số thua là chip đã đặt trừ chip các ván trả lại, tính vào ngày mở ván.|Pèrdida ta loke bo a apostá ménos loke e rondanan a debolbé, kontá riba e dia ku e ronda a kuminsá.
 Cam kết vừa đổi. Đặt lại.|E kompromiso a kaba di kambia. Apostá atrobe.
 Mất kết nối|Konekshon pèrdí
+Dữ liệu gửi lên quá lớn|E datonan mandá ta muchu grandi
+Sai tên máy chủ|Nòmber di sèrver robes
+Không hỗ trợ|No ta sostené
+Yêu cầu không đến từ trang này|E petishon no a bini for di e página aki
+Cần gửi JSON|Mester manda JSON
+Mật khẩu từ # đến # ký tự.|Kontraseña tin di # te # karakter.
+Tên này dễ nhầm với nhân viên của trang.|E nòmber aki por wòrdu konfundí ku personal di e página.
+Chọn tên khác.|Skohe un otro nòmber.
+Mật khẩu này quá dễ đoán.|E kontraseña aki ta muchu fásil pa rei.
+Chọn câu dài hơn.|Skohe un frase mas largu.
+Mật khẩu hiện tại không đúng.|E kontraseña aktual no ta korekto.
+Mật khẩu mới phải khác mật khẩu cũ.|E kontraseña nobo mester ta diferente for di e bieu.
+Tài khoản vừa thay đổi, thử lại.|E kuenta a kaba di kambia, purba atrobe.
+Bản lưu sai|Datonan wardá no ta bálido
+Bản lưu sai ở mục @|Datonan wardá no ta bálido den e kampo @
+Cần ít nhất # điểm|Mester di por lo ménos # punto
+Không có món này|E artíkulo aki no ta eksistí
+Khóa này đã dùng cho món khác.|E yabi di petishon aki ta usá kaba pa un otro artíkulo.
+Món này đang tạm dừng.|E artíkulo aki ta pará temporalmente.
+Bạn đã có món này rồi.|Bo tin e artíkulo aki kaba.
+Món này đã phát hết mức.|E artíkulo aki a kaba.
+Bạn còn chip ở bàn Casino Live.|Bo tin chip ainda na un mesa di Casino Live.
+Mang chip về ví rồi xóa.|Hiba e chipnan bek na bo portamoneda i despues kita.
+Mật khẩu không đúng.|Kontraseña robes.
+Nhập tên tài khoản.|Yena e nòmber di kuenta.
+Tạm ngừng nhận cược để đối chiếu sổ chip.|Apuesta ta pará pa kontrolá e buki di chip.
+Ván đang dở vẫn chơi nốt được.|Bo por kaba e rònde ku ta andando.
+Phần thưởng của tài khoản này đang bị khóa.|E premionan di e kuenta aki ta blokeá.
+Liên hệ hỗ trợ.|Tuma kontakto ku sosten.
+Phần thưởng này đang tạm dừng.|E premio aki ta pará temporalmente.
+Hôm nay bạn đã nhận đủ mức của phần thưởng này.|Bo a yega na e máksimo di awe pa e premio aki.
+Hôm nay phần thưởng này đã phát hết mức, mai quay lại nhé.|E premio a kaba pa awe, bin bek mañan.
+Giới hạn là số nguyên từ # trở lên, hoặc để trống.|Límite ta un number kompleto di # òf mas, òf laga bashí.
+Chọn thời gian khóa và xác nhận.|Skohe e periodo di blokeo i konfirmá.
+Không thấy người chơi @.|No a haña e hungadó @.
+Vì vậy Casino Live chỉ kiểm được một phần.|Pesei por verifiká Casino Live solamente parsialmente.
+Máy chủ biết trước hạt bí mật, nên có thể tự thêm hạt trước khi khóa cược, hoặc ngắt ván rồi hoàn chip, để chọn kết quả.|E server konosé e simia sekreto di antemano, pues e por agregá su mes simianan promé ku apuesta sera, òf kòrta e ronde i debolbé e chipnan, pa skohe e resultado.
+Phần kiểm lại không loại trừ được việc đó.|E kontrol no por eksluí esei.
+Đã mở hạt: kiểm được một phần|Simia revelá: por verifiká parsialmente
+Quá nhiều hạt trong một ván.|Demasiado simia den un ronde.
+Đợi ván sau.|Warda e siguiente ronde.
 `);

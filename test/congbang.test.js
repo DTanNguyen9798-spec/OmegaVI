@@ -278,6 +278,17 @@ test('Casino Live: chi ghi da nhan cam ket khi MOI lenh dat cua van deu kem dung
   cb.bo(5, 'thu', 1); cb.gop(5, 'thu', 1, { camKet: cb.camKet(5, 'thu') }); assert.equal(cb.bienLai(5, 'thu', 1).thay, true);
 });
 
+test('Casino Live: hai may cung tai khoan dat mot van thi giu ca hai hat, may nao cung doi chieu khop; qua nhieu hat thi tu choi', async t => {
+  const { app } = await mo(t), { taoCongBangLive } = require('../congbang.js'), T = require('../congbang-tinh.js'), cb = taoCongBangLive({ store: app, Err: class extends Error { constructor(st, m) { super(m); } } });
+  cb.mo(9, 'thu'); const ck = cb.camKet(9, 'thu'), dat = (pid, h) => cb.gop(9, 'thu', pid, { camKet: ck, hatKhach: h });
+  dat(1, 'may-a'); dat(1, 'may-b'); dat(1, 'may-a'); dat(2, 'khac'); dat(1, 'co.cham'); // hat sai dang khong duoc gop
+  const l = cb.lay(9, 'thu'); l.so(37); l.luu(true); const b = { live: true, congBang: { trangThai: 'kiem_duoc', ...cb.bienLai(9, 'thu', 1) } };
+  assert.equal(b.congBang.hatCuaBan, 'may-a.may-b'); assert.equal(b.congBang.hatKhach, 'may-a.may-b.khac');
+  for (const h of ['may-a', 'may-b']) assert.equal(T.doiChieu({ c: ck, h }, b), 'khop', h);
+  for (const h of ['khac', 'may', 'may-a.may-b', undefined]) assert.equal(T.doiChieu({ c: ck, h }, b), 'khac', String(h));
+  for (let i = 0; i < 6; i++) dat(1, 'h' + i); assert.throws(() => dat(1, 'h6'), /Quá nhiều hạt/); dat(1, 'may-a'); assert.equal(cb.bienLai(9, 'thu', 1).hatCuaBan.split('.').length, 8);
+});
+
 test('ban VIP: mat hang giua chung hay mo trang khi da mat hang thi noi ro va cho mang chip ve vi; con hang thi noi lai', async () => {
   let ban = true, chip = 700, treo = 100, rut = 0;
   const p = trangVip(async (d, b) => {

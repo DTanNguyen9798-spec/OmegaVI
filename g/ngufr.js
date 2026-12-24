@@ -2300,4 +2300,45 @@ Tuần bắt đầu thứ Hai, tháng tính theo lịch, theo giờ máy chủ.|
 Số thua là chip đã đặt trừ chip các ván trả lại, tính vào ngày mở ván.|La perte est le total misé moins ce que les manches ont rendu, comptée le jour où la manche a été ouverte.
 Cam kết vừa đổi. Đặt lại.|L'engagement vient de changer. Misez à nouveau.
 Mất kết nối|Connexion perdue
+Dữ liệu gửi lên quá lớn|Les données envoyées sont trop volumineuses
+Sai tên máy chủ|Nom de serveur incorrect
+Không hỗ trợ|Non pris en charge
+Yêu cầu không đến từ trang này|La demande ne vient pas de cette page
+Cần gửi JSON|L’envoi doit être en JSON
+Mật khẩu từ # đến # ký tự.|Le mot de passe compte de # à # caractères.
+Tên này dễ nhầm với nhân viên của trang.|Ce nom peut être confondu avec l’équipe du site.
+Chọn tên khác.|Choisissez un autre nom.
+Mật khẩu này quá dễ đoán.|Ce mot de passe est trop facile à deviner.
+Chọn câu dài hơn.|Choisissez une phrase plus longue.
+Mật khẩu hiện tại không đúng.|Le mot de passe actuel est incorrect.
+Mật khẩu mới phải khác mật khẩu cũ.|Le nouveau mot de passe doit différer de l’ancien.
+Tài khoản vừa thay đổi, thử lại.|Le compte vient de changer, réessayez.
+Bản lưu sai|Sauvegarde non valide
+Bản lưu sai ở mục @|Sauvegarde non valide dans le champ @
+Cần ít nhất # điểm|Il faut au moins # points
+Không có món này|Cet article n’existe pas
+Khóa này đã dùng cho món khác.|Cette clé de demande a déjà servi pour un autre article.
+Món này đang tạm dừng.|Cet article est suspendu.
+Bạn đã có món này rồi.|Vous possédez déjà cet article.
+Món này đã phát hết mức.|Cet article est épuisé.
+Bạn còn chip ở bàn Casino Live.|Il vous reste des jetons à une table Casino Live.
+Mang chip về ví rồi xóa.|Rapatriez les jetons dans votre portefeuille, puis supprimez.
+Mật khẩu không đúng.|Mot de passe incorrect.
+Nhập tên tài khoản.|Saisissez le nom du compte.
+Tạm ngừng nhận cược để đối chiếu sổ chip.|Les mises sont suspendues pour vérifier le registre des jetons.
+Ván đang dở vẫn chơi nốt được.|La partie en cours peut être terminée.
+Phần thưởng của tài khoản này đang bị khóa.|Les récompenses de ce compte sont bloquées.
+Liên hệ hỗ trợ.|Contactez l’assistance.
+Phần thưởng này đang tạm dừng.|Cette récompense est suspendue.
+Hôm nay bạn đã nhận đủ mức của phần thưởng này.|Vous avez atteint le maximum du jour pour cette récompense.
+Hôm nay phần thưởng này đã phát hết mức, mai quay lại nhé.|Cette récompense est épuisée pour aujourd’hui, revenez demain.
+Giới hạn là số nguyên từ # trở lên, hoặc để trống.|La limite est un entier à partir de #, ou laissez vide.
+Chọn thời gian khóa và xác nhận.|Choisissez la durée du blocage et confirmez.
+Không thấy người chơi @.|Joueur @ introuvable.
+Vì vậy Casino Live chỉ kiểm được một phần.|Casino Live n’est donc vérifiable qu’en partie.
+Máy chủ biết trước hạt bí mật, nên có thể tự thêm hạt trước khi khóa cược, hoặc ngắt ván rồi hoàn chip, để chọn kết quả.|Le serveur connaît la graine secrète à l’avance : il pourrait donc ajouter ses propres graines avant la clôture des mises, ou interrompre la manche et rembourser les jetons, pour choisir le résultat.
+Phần kiểm lại không loại trừ được việc đó.|La vérification ne peut pas l’exclure.
+Đã mở hạt: kiểm được một phần|Graine révélée : vérifiable en partie
+Quá nhiều hạt trong một ván.|Trop de graines dans une manche.
+Đợi ván sau.|Attendez la manche suivante.
 `);

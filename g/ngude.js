@@ -2300,4 +2300,45 @@ Tuần bắt đầu thứ Hai, tháng tính theo lịch, theo giờ máy chủ.|
 Số thua là chip đã đặt trừ chip các ván trả lại, tính vào ngày mở ván.|Verlust sind die gesetzten Chips minus die zurückgezahlten Chips, gezählt an dem Tag, an dem die Runde begann.
 Cam kết vừa đổi. Đặt lại.|Die Festlegung hat sich gerade geändert. Setze noch einmal.
 Mất kết nối|Offline
+Dữ liệu gửi lên quá lớn|Die gesendeten Daten sind zu groß
+Sai tên máy chủ|Falscher Servername
+Không hỗ trợ|Nicht unterstützt
+Yêu cầu không đến từ trang này|Die Anfrage kam nicht von dieser Seite
+Cần gửi JSON|JSON ist erforderlich
+Mật khẩu từ # đến # ký tự.|Passwörter haben # bis # Zeichen.
+Tên này dễ nhầm với nhân viên của trang.|Dieser Name könnte mit dem Team der Seite verwechselt werden.
+Chọn tên khác.|Wähle einen anderen Namen.
+Mật khẩu này quá dễ đoán.|Dieses Passwort ist zu leicht zu erraten.
+Chọn câu dài hơn.|Wähle eine längere Phrase.
+Mật khẩu hiện tại không đúng.|Das aktuelle Passwort ist falsch.
+Mật khẩu mới phải khác mật khẩu cũ.|Das neue Passwort muss sich vom alten unterscheiden.
+Tài khoản vừa thay đổi, thử lại.|Das Konto wurde gerade geändert, versuche es erneut.
+Bản lưu sai|Ungültiger Speicherstand
+Bản lưu sai ở mục @|Ungültiger Speicherstand im Feld @
+Cần ít nhất # điểm|Mindestens # Punkte nötig
+Không có món này|Diesen Gegenstand gibt es nicht
+Khóa này đã dùng cho món khác.|Dieser Anfrageschlüssel wurde schon für einen anderen Gegenstand benutzt.
+Món này đang tạm dừng.|Dieser Gegenstand ist pausiert.
+Bạn đã có món này rồi.|Du besitzt diesen Gegenstand bereits.
+Món này đã phát hết mức.|Dieser Gegenstand ist vergriffen.
+Bạn còn chip ở bàn Casino Live.|Du hast noch Chips an einem Casino-Live-Tisch.
+Mang chip về ví rồi xóa.|Bring die Chips in deine Geldbörse zurück und lösche dann.
+Mật khẩu không đúng.|Falsches Passwort.
+Nhập tên tài khoản.|Gib den Kontonamen ein.
+Tạm ngừng nhận cược để đối chiếu sổ chip.|Einsätze pausieren, um das Chip-Buch abzugleichen.
+Ván đang dở vẫn chơi nốt được.|Eine laufende Runde kann beendet werden.
+Phần thưởng của tài khoản này đang bị khóa.|Die Belohnungen dieses Kontos sind gesperrt.
+Liên hệ hỗ trợ.|Wende dich an den Support.
+Phần thưởng này đang tạm dừng.|Diese Belohnung ist pausiert.
+Hôm nay bạn đã nhận đủ mức của phần thưởng này.|Du hast das heutige Limit dieser Belohnung erreicht.
+Hôm nay phần thưởng này đã phát hết mức, mai quay lại nhé.|Für heute ist diese Belohnung aufgebraucht, komm morgen wieder.
+Giới hạn là số nguyên từ # trở lên, hoặc để trống.|Ein Limit ist eine ganze Zahl ab # oder bleibt leer.
+Chọn thời gian khóa và xác nhận.|Sperrdauer wählen und bestätigen.
+Không thấy người chơi @.|Spieler @ nicht gefunden.
+Vì vậy Casino Live chỉ kiểm được một phần.|Casino Live lässt sich daher nur teilweise prüfen.
+Máy chủ biết trước hạt bí mật, nên có thể tự thêm hạt trước khi khóa cược, hoặc ngắt ván rồi hoàn chip, để chọn kết quả.|Der Server kennt den geheimen Seed im Voraus. Er könnte also vor Einsatzschluss eigene Seeds hinzufügen oder eine Runde abbrechen und die Chips erstatten, um das Ergebnis zu wählen.
+Phần kiểm lại không loại trừ được việc đó.|Die Prüfung kann das nicht ausschließen.
+Đã mở hạt: kiểm được một phần|Seed offengelegt: teilweise prüfbar
+Quá nhiều hạt trong một ván.|Zu viele Seeds in einer Runde.
+Đợi ván sau.|Warte auf die nächste Runde.
 `);

@@ -2300,4 +2300,45 @@ Tuần bắt đầu thứ Hai, tháng tính theo lịch, theo giờ máy chủ.|
 Số thua là chip đã đặt trừ chip các ván trả lại, tính vào ngày mở ván.|損失は、賭けたチップから各回で戻ったチップを引いたもので、その回が始まった日に数えます。
 Cam kết vừa đổi. Đặt lại.|コミットメントが変わりました。もう一度賭けてください。
 Mất kết nối|接続が切れました
+Dữ liệu gửi lên quá lớn|送信データが大きすぎます
+Sai tên máy chủ|サーバー名が正しくありません
+Không hỗ trợ|対応していません
+Yêu cầu không đến từ trang này|このページからのリクエストではありません
+Cần gửi JSON|JSON を送信してください
+Mật khẩu từ # đến # ký tự.|パスワードは#〜#文字です。
+Tên này dễ nhầm với nhân viên của trang.|この名前は運営スタッフと紛らわしいです。
+Chọn tên khác.|別の名前を選んでください。
+Mật khẩu này quá dễ đoán.|このパスワードは推測されやすすぎます。
+Chọn câu dài hơn.|もっと長いフレーズにしてください。
+Mật khẩu hiện tại không đúng.|現在のパスワードが違います。
+Mật khẩu mới phải khác mật khẩu cũ.|新しいパスワードは前と違うものにしてください。
+Tài khoản vừa thay đổi, thử lại.|アカウントが変更されたばかりです。もう一度お試しください。
+Bản lưu sai|セーブデータが正しくありません
+Bản lưu sai ở mục @|セーブデータの項目 @ が正しくありません
+Cần ít nhất # điểm|#ポイント以上必要です
+Không có món này|そのアイテムはありません
+Khóa này đã dùng cho món khác.|このリクエストキーは別のアイテムで使用済みです。
+Món này đang tạm dừng.|このアイテムは一時停止中です。
+Bạn đã có món này rồi.|このアイテムはすでに持っています。
+Món này đã phát hết mức.|このアイテムは配布上限に達しました。
+Bạn còn chip ở bàn Casino Live.|Casino Live のテーブルにチップが残っています。
+Mang chip về ví rồi xóa.|チップをウォレットに戻してから削除してください。
+Mật khẩu không đúng.|パスワードが違います。
+Nhập tên tài khoản.|アカウント名を入力してください。
+Tạm ngừng nhận cược để đối chiếu sổ chip.|チップ台帳の照合のためベットを一時停止中です。
+Ván đang dở vẫn chơi nốt được.|進行中のゲームは最後まで遊べます。
+Phần thưởng của tài khoản này đang bị khóa.|このアカウントの報酬はロックされています。
+Liên hệ hỗ trợ.|サポートにお問い合わせください。
+Phần thưởng này đang tạm dừng.|この報酬は一時停止中です。
+Hôm nay bạn đã nhận đủ mức của phần thưởng này.|この報酬は本日の受取上限に達しました。
+Hôm nay phần thưởng này đã phát hết mức, mai quay lại nhé.|本日分は終了しました。明日またお越しください。
+Giới hạn là số nguyên từ # trở lên, hoặc để trống.|制限は#以上の整数か、空欄にしてください。
+Chọn thời gian khóa và xác nhận.|ロック期間を選んで確認してください。
+Không thấy người chơi @.|プレイヤー @ が見つかりません。
+Vì vậy Casino Live chỉ kiểm được một phần.|そのため Casino Live は一部しか検証できません。
+Máy chủ biết trước hạt bí mật, nên có thể tự thêm hạt trước khi khóa cược, hoặc ngắt ván rồi hoàn chip, để chọn kết quả.|サーバーは秘密シードを事前に知っているため、ベット締切前に自らシードを加えたり、ゲームを中断してチップを返したりして、結果を選ぶことが可能です。
+Phần kiểm lại không loại trừ được việc đó.|再検証ではその可能性を排除できません。
+Đã mở hạt: kiểm được một phần|シード公開済み：一部検証できます
+Quá nhiều hạt trong một ván.|1ゲームのシードが多すぎます。
+Đợi ván sau.|次のゲームをお待ちください。
 `);
