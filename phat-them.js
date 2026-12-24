@@ -17,7 +17,7 @@
   // ===== Muc phat =====
   async function khoiMuc() {
     c = await api('phat');
-    const hang = (x, ten) => `<tr><td>${ten}</td>${o(trangThai(x))}${o(x.soMuc || x.muc ? mucChu(x) : '<small>mức ghi ở từng sự kiện</small>')}${o(x.dv ? DV[x.dv] : 'theo sự kiện')}${o(x.tran ? tran(x.capNguoi) : '—')}${o(x.tran ? tran(x.capMay) : '—')}${o(`<button data-ph="sua" data-v="${esc(x.khoa)}">Chỉnh</button>`)}</tr>`;
+    const hang = (x, ten) => `<tr><td>${ten}</td>${o(trangThai(x))}${o(x.soMuc || x.muc ? mucChu(x) : `<small>${x.ghi || 'mức ghi ở từng sự kiện'}</small>`)}${o(x.dv ? DV[x.dv] : 'theo sự kiện')}${o(x.tran ? tran(x.capNguoi) : '—')}${o(x.tran ? tran(x.capMay) : '—')}${o(`<button data-ph="sua" data-v="${esc(x.khoa)}">Chỉnh</button>`)}</tr>`;
     const dau = ['Trạng thái', 'Mức', 'Đơn vị', 'Trần mỗi người/ngày', 'Trần máy chủ/ngày', ''];
     const tenKhoa = k => [...c.hoatDong, ...c.suKien].find(x => x.khoa === k)?.ten ?? k;
     const chu = m => `${m.bat ? 'bật' : 'tắt'}; ${m.muc ? m.muc.map(n).join('/') : 'theo sự kiện'}; người ${tran(m.capNguoi)}; máy chủ ${tran(m.capMay)}`;
@@ -59,6 +59,7 @@
   // ===== Thong ke =====
   function cot(ds) {
     const cao = Math.max(1, ...ds.map(x => x.v)), W = 640, H = 170, L = 60, b = (W - L) / ds.length, cach = Math.ceil(ds.length / 10), y = v => 8 + (1 - v / cao) * (H - 30);
+    if (!ds.some(x => x.v)) return '<p class="empty">Chưa có chip nào được phát miễn phí trong khoảng này.</p>';
     return `<figure class="bc-bd"><figcaption><b>Chip phát miễn phí theo ${GOP[d.nhom].toLowerCase()} (${LOAI[loai]})</b></figcaption><div style="overflow-x:auto"><svg viewBox="0 0 ${W} ${H}" style="width:100%;min-width:520px;max-width:900px;fill:#d9c8ff;font-size:11px" role="img" aria-label="Chip phát miễn phí theo kỳ">
       ${[0, cao / 2, cao].map(v => `<path d="M${L} ${y(v)}H${W}" stroke="#ffffff22"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${n(v)}</text>`).join('')}${ds.map((x, i) => `<g><title>${esc(x.ten)}: ${n(x.v)}</title><rect x="${L + b * i + 1}" y="${y(x.v)}" width="${Math.max(1, b - 2)}" height="${y(0) - y(x.v)}" rx="2" fill="#3987e5"/>${i % cach ? '' : `<text x="${L + b * (i + .5)}" y="${H - 6}" text-anchor="middle">${x.nhan}</text>`}</g>`).join('')}</svg></div></figure>`;
   }

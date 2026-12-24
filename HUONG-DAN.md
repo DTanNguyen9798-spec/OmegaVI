@@ -79,6 +79,8 @@ Chạy `node dev.js`. Thành viên: http://localhost:8130/gioithieu.html và htt
 
 Báo cáo so kỳ và dự báo (chỉ DEV): trang quản trị, **Báo cáo**, thẻ **So kỳ và dự báo**. Muốn xem thử biểu đồ khi chưa có số thì bấm **Tạo dữ liệu mẫu**; số mẫu không ghi vào cơ sở dữ liệu.
 
+Chip đã phát và mức phát (chỉ DEV): trang quản trị, mục **Phát chip**. Thẻ **Mức phát** để bật/tắt, đặt mức, trần và hẹn giờ; thẻ **Thống kê và báo cáo** để xem và xuất CSV. Mức mặc định giữ như trước.
+
 ## 7. Hình 3D
 Mỗi trò có một thư mục ở `assets/generated/<tên trò>/lop`. Mỗi tệp `.webp` là một lớp chuyển động. Cách dựng lại hình: xem `assets/generated/nguon/README.md`.
 

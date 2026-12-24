@@ -11,7 +11,7 @@ const HD = {
   diemdanh: { ten: 'Điểm danh (ngày 1 đến 7 của chuỗi)', dv: 'diem', muc: Array(7).fill(DIEM_NGAY), tran: true },
   vongquay: { ten: 'Vòng quay mỗi ngày (6 ô)', dv: 'diem', muc: [10, 20, 30, 50, 80, 100], tran: false },
   quachao: { ten: 'Quà chào', tran: true }, maqua: { ten: 'Mã quà', tran: true }, nhiemvu: { ten: 'Nhiệm vụ', tran: true }, sukien: { ten: 'Sự kiện khác', tran: true },
-  gioithieu: { ten: 'Hoa hồng giới thiệu', tran: true }, khuyenmai: { ten: 'Mã khuyến mãi theo cấp', tran: true },
+  gioithieu: { ten: 'Hoa hồng giới thiệu', tran: true, dv: 'chip', ghi: 'tỉ lệ đặt ở trang Giới thiệu' }, khuyenmai: { ten: 'Mã khuyến mãi theo cấp', tran: true, dv: 'chip', ghi: 'mức theo từng mã' },
 };
 const hoatDong = p => !p ? 'sukien' : p.id === 'chao' ? 'quachao' : p.type === 'code' ? 'maqua' : p.type === 'mission' ? 'nhiemvu' : 'sukien';
 const TOI_DA = 1e6, TRAN_MAX = 1e12;
@@ -127,7 +127,7 @@ function gan({ store, Err, admin, qt, cfg, reason }) {
     const promos = cfg().promos, xem = khoa => { const m = muc(khoa); return { khoa, ...m }; };
     return {
       bayGio: Date.now(),
-      hoatDong: Object.entries(HD).map(([id, h]) => ({ ...xem('hd:' + id), ten: h.ten, dv: h.dv ?? null, soMuc: h.muc?.length ?? 0, tran: h.tran })),
+      hoatDong: Object.entries(HD).map(([id, h]) => ({ ...xem('hd:' + id), ten: h.ten, dv: h.dv ?? null, ghi: h.ghi, soMuc: h.muc?.length ?? 0, tran: h.tran })),
       suKien: promos.map(p => ({ ...xem('sk:' + p.id), ten: p.title, dv: SK_DV[p.reward], hd: hoatDong(p), goc: skMoc(p).map(x => x.amount), soMuc: skMoc(p).length, tran: true, dangBat: p.on })),
       lichSu: q('SELECT d.*, h.at huy, h.ai aiHuy FROM phat_doi d LEFT JOIN phat_huy h ON h.doi = d.id ORDER BY d.id DESC LIMIT 100').all().map(x => ({ ...x, truoc: JSON.parse(x.truoc), sau: JSON.parse(x.sau) })),
     };
