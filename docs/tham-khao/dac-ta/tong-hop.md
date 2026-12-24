@@ -54,7 +54,7 @@ Lập 24/12/2026 bằng cách xem toàn bộ tệp hình trong `assets/generated
 
 ### 3.1 Chỉ thay tệp ảnh, không sửa mã
 
-Đã xong: H1-H5 (theo `viec-do.md`), H6, H7, H9. Còn H8, H10.
+Đã xong: H1-H5 (theo `viec-do.md`), H6 đến H10.
 
 Giữ nguyên tên tệp, cỡ ảnh, vị trí hình trong khung.
 

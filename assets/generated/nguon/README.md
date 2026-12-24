@@ -56,3 +56,4 @@ Ngoại lệ: hình người chia bài ở assets/generated/longhoban dùng lư�
 - `quaythat.py`: 24 hình trong ô của Xưởng Kẹo, Bụi Đỏ, Mỏ Vàng (`s*.webp`, trừ `schon`, `schui`). Chạy lại `caoboi.py`, `movang.py`, `xuongkeo.py` rồi `quayxuat.py` sẽ đè các hình này bằng bản cũ.
 - `vongthat.py`: hình trong trò Vòng Quay Lộc. `python vongthat.py T het` rồi `python vongthat.py T xuat`; `python vongthat.py . kiem` so màu ô với luật.
 - `nenthat.py`: nền và lớp ô sảnh của Bụi Đỏ, Mỏ Vàng, Xưởng Kẹo. `python nenthat.py T het` rồi `python nenthat.py T xuat`, cần sẵn PNG của `quaythat.py` trong T; có cảnh dựng trên 10 phút.
+- `chipbai.py`: năm chip, bốn chất, mặt nỉ, lưng bài trong `trong/lop` và ô Đếm Lá. Cách chạy ghi ở đầu tệp.
