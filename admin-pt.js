@@ -2,7 +2,7 @@
 const TRANG_VAI = { // muc nao vai tro nao mo duoc; chi de an nut, quyen that kiem o may chu
   hotro: ['overview', 'players', 'nghi', 'baove'], ketoan: ['overview', 'players', 'nghi', 'baove', 'mon', 'qc', 'baocao', 'audit', 'tile', 'ca', 'sanh', 'phao', 'hu', 'may', 'phat'],
 };
-const CHI_CHU = ['ban', 'maycap'], LIEN_KET_VAI = { 'qt-hotro.html': ['quanly', 'hotro'], 'qt-cuahang.html': ['quanly', 'ketoan', 'hotro'] };
+const CHI_CHU = ['ban', 'maycap', 'loi'], LIEN_KET_VAI = { 'qt-hotro.html': ['quanly', 'hotro'], 'qt-cuahang.html': ['quanly', 'ketoan', 'hotro'] };
 // Nut, bieu mau ghi va duong may chu no goi: vai khong co duong do thi an bang CSS (dung ca voi phan ve sau)
 const NUT_GHI = [
   ['[data-new], [data-edit], [data-toggle], [data-qt="sksua"], [data-qt="skban"]', 'POST promo'], ['[data-qt="sklen"], [data-qt="skxuong"]', 'POST promo/order'], ['[data-del]', 'POST promo/delete'],
@@ -25,6 +25,13 @@ window.vaoQuanTri = r => {
   // Lien ket qt-*.html chi ban DEV co. Trang khong khai o day thi chi Chu mo duoc, giong QUYEN o phongthu.js
   document.querySelectorAll('#side a[href^="qt-"]').forEach(a => { const ai = LIEN_KET_VAI[a.getAttribute('href')] ?? a.dataset.vai?.split(' '); a.hidden = !chu && !ai?.includes(r.vai); });
   if (r.cai2) page = 'baove';
+};
+// Loi JavaScript o may nguoi choi (g/loi.js gui, nhatloi.js giu). Goi tinh khong co may chu thi khong co muc nay
+if (!document.querySelector('script[src="dev/quantri-tinh.js"]')) document.querySelector('#side [data-page="audit"]')?.insertAdjacentHTML('afterend', '<button data-page="loi">Lỗi trang</button>');
+pages.loi = async () => {
+  const r = await api('loi');
+  return `<div class="head"><h2>Lỗi trang</h2></div><p class="hint">Lỗi JavaScript trên máy người chơi, lỗi giống nhau gộp một dòng. Không ghi tên, ví hay địa chỉ mạng. Tự xóa sau 30 ngày không gặp lại, giữ tối đa ${num(r.toiDa)} dòng.</p>
+    ${table(['Lần cuối', 'Lỗi', 'Ở đâu', 'Số lần'], r.list.map(x => `<tr><td class="nw">${when(x.cuoi)}<small>từ ${when(x.luc)}</small></td><td class="long"><b style="overflow-wrap:anywhere">${esc(x.nd)}</b>${x.vet ? `<details><summary>Vị trí trong mã</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(x.vet)}</pre></details>` : ''}</td><td>${esc(x.tro ? gameName(x.tro) : 'Sảnh')}<small>${esc(x.may)}${x.ban && x.ban !== r.ban ? ' · bản cũ' : ''}</small></td><td>${num(x.n)}</td></tr>`), 'Chưa có lỗi nào.')}`;
 };
 let ptTao = null, ptDu = null;
 pages.baove = async () => {

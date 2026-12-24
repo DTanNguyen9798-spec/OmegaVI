@@ -22,7 +22,7 @@ const { promoLive: live, skMoc, skTien, skDuDk, SK_NOI, SK_KIEU, SK_DK } = vm.ru
 // LIVE chi phuc vu tep co ten trong tep-live.js; so khop nguyen van, khong giai ma duong dan. DEV them moi tep trong g/ de thu nhanh
 const HOP_LE = new Set([...TRANG, ...G.map(f => 'g/' + f)]);
 const staticFile = (p, laDev) => { const f = p === '/' ? 'index.html' : p.slice(1); return HOP_LE.has(f) || (laDev && /^g\/[a-z0-9]+\.(js|css)$/.test(f)) || /^assets\/generated\/[a-z0-9]+\/lop\/[a-z0-9_]+\.webp$/.test(f) ? f : null; };
-const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json' };
+const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.webp': 'image/webp', '.woff2': 'font/woff2', '.txt': 'text/plain; charset=utf-8', '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json' };
 // ---- Nen va bo nho dem cho tep tinh (ban Live) ----
 // Ma ban: bam noi dung moi tep chu ma trang goi duoc, tinh mot lan luc mo may. Trang giu ma nay tu luc tai (data-ban), /api/state tra ma hien tai; khac nhau la co ban moi (g/net.js)
 const banDaTinh = new Map();
@@ -41,8 +41,9 @@ function kieuNen(h = '') {
   return co.br ? 'br' : co.gzip ? 'gzip' : '';
 }
 const khop = (h, tag) => !!h && (h.trim() === '*' || h.split(',').some(x => x.trim().replace(/^W\//, '') === tag.slice(2)));
+const PHONG_CACHE = 'public, max-age=31536000, immutable'; // so ban nam trong ten tep phong (assets/phong), doi phong la doi ten
 const HEADERS = {
-  'Content-Security-Policy': "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'",
+  'Content-Security-Policy': "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'",
   'X-Content-Type-Options': 'nosniff', 'X-Frame-Options': 'DENY', 'Referrer-Policy': 'same-origin',
   'Cross-Origin-Resource-Policy': 'same-origin', 'Cross-Origin-Opener-Policy': 'same-origin', 'X-Permitted-Cross-Domain-Policies': 'none',
   'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), payment=(), usb=(), serial=(), bluetooth=(), midi=()',
@@ -269,7 +270,7 @@ function limiter() {
 
 function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limits = {}, dev = null, noHu = false, live: caiLive = {}, proxy = false, bat2Lop = https, inRa = false, guiNgoai = null } = {}) { // dev: chi dev.js truyen vao
   const store = openDb(dir, !!dev), { q, tx, audit } = store, lim = limiter();
-  const LIM = { register: 10, login: 5, loginIp: 30, loginName: 50, code: 10, codeIp: 40, hai: 8, ip: dev ? Infinity : 6000, nguoi: dev ? Infinity : 900, bamMang: dev ? Infinity : 30, phienChoi: 10, nghiQt: 60, hanMuc: 2e6, canDuyet: 1e7, sucKhoe: 30, baoChinh: 1e7, baoThang: 1e7, baoSai: 200, baoDangKy: 8, trung: 5, trungNgay: 15, ...limits }; // ip, nguoi: so lenh API moi phut; nghiQt: phut; sucKhoe: so lan goi /api/suckhoe moi phut cua mot mang; bamMang: so lan bam mat khau cung cho cua mot mang khi co mang khac cung cho (taoHang)
+  const LIM = { register: 10, login: 5, loginIp: 30, loginName: 50, code: 10, codeIp: 40, hai: 8, ip: dev ? Infinity : 6000, nguoi: dev ? Infinity : 900, bamMang: dev ? Infinity : 30, phienChoi: 10, nghiQt: 60, hanMuc: 2e6, canDuyet: 1e7, sucKhoe: 30, baoChinh: 1e7, baoThang: 1e7, baoSai: 200, baoDangKy: 8, trung: 5, trungNgay: 15, loi: 20, loiChung: 300, loiDong: 500, ...limits }; // loi, loiChung: so loi trang nhan moi phut cua mot mang, cua ca may chu; loiDong: tran so dong (nhatloi.js); ip, nguoi: so lenh API moi phut; nghiQt: phut; sucKhoe: so lan goi /api/suckhoe moi phut cua mot mang; bamMang: so lan bam mat khau cung cho cua mot mang khi co mang khac cung cho (taoHang)
   const MOI = dev ? 'DEV' : 'LIVE'; // co moi truong, hien o trang quan tri, trang Dev va API trang thai
   // Trinh duyet dung chung cookie cho moi cong cua localhost: ban Dev dat ten rieng de khong da phien cua ban Live
   const DUOI = dev ? '_dev' : '', COOKIE = { p: ['ov_choi' + DUOI, '/api', 30 * DAY], a: ['ov_quantri' + DUOI, '/api/admin', DAY / 2] };
@@ -567,6 +568,7 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
   Object.assign(routes, qt.routes);
   const pt = PT.gan({ store, Err, lim, LIM, pub, admin, day, playerOf, getPlayer, reason, checkPass, cleanPass, hashPass, xepBam, startSession, endSession, can2Lop: !dev && !!bat2Lop, inRa, guiNgoai: dev ? null : guiNgoai, blank, qt, duyet: !!dev, layDuong: duong => routes[duong], chanXoa: pid => them.forEach(x => x.chanXoa?.(pid)) });
   Object.assign(routes, pt.routes);
+  Object.assign(routes, require('./nhatloi.js').gan({ store, Err, lim, LIM, pub, admin, playerOf, ban: () => BAN }).routes);
   if (dev) { Object.assign(routes, dev.routes({ store, pub, player, playerOf, mine, putW, countPlays, publicCfg, startSession, phatNoHu, lim, skTien, chot: qt.luu, nguon: qt.nguon, admin, getPlayer, ghiNghi, day, phat: qt.phat, bao: pt.bao, casino })); qt.noiDev(); }
   // Phan them chi co o ban DEV: danh sach nam o dev.js (THEM), nen goi LIVE khong nhac toi tep nao cua no. Tung tep tu lo duong, tep tinh va html cua minh
   const them = [];
@@ -591,7 +593,7 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
   // Chu (html, js, css) giu san trong bo nho, moi kieu nen chi nen mot lan; tep doi thi doc lai. Anh da nen san, chi doc khi can gui
   const kho = new Map();
   async function phatTep(req, res, f, dung) {
-    const file = path.join(ROOT, f), st = await fs.promises.stat(file), dau = `${st.mtimeMs}-${st.size}`, anh = f.endsWith('.webp');
+    const file = path.join(ROOT, f), st = await fs.promises.stat(file), dau = `${st.mtimeMs}-${st.size}`, phong = f.endsWith('.woff2'), anh = phong || f.endsWith('.webp');
     let m = anh ? null : kho.get(f);
     if (!anh && m?.dau !== dau) {
       const data = Buffer.from(dung(await fs.promises.readFile(file)));
@@ -600,7 +602,7 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
     }
     const tag = anh ? `W/"${dau}"` : m.tag;
     // Anh dung lai 1 gio khong can hoi; chu thi luon hoi lai (304 neu chua doi) de ban cap nhat hien ngay
-    const h = { 'Content-Type': MIME[path.extname(f)], 'Cache-Control': anh ? 'public, max-age=3600' : 'no-cache', ETag: tag, ...(anh ? {} : { Vary: 'Accept-Encoding' }) };
+    const h = { 'Content-Type': MIME[path.extname(f)], 'Cache-Control': phong ? PHONG_CACHE : anh ? 'public, max-age=3600' : 'no-cache', ETag: tag, ...(anh ? {} : { Vary: 'Accept-Encoding' }) };
     if (khop(req.headers['if-none-match'], tag)) { delete h['Content-Type']; res.writeHead(304, h); return res.end(); }
     let data;
     if (anh) data = req.method === 'HEAD' ? null : await fs.promises.readFile(file);
@@ -629,7 +631,7 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
       const mat = e => { throw e.code === 'ENOENT' ? new Err(404, 'Không tìm thấy') : e; };
       if (!dev) return await phatTep(req, res, f, dung).catch(mat);
       const data = chen(f, dung(await fs.promises.readFile(path.join(ROOT, f)).catch(mat)));
-      res.writeHead(200, { 'Content-Type': MIME[path.extname(f)], 'Cache-Control': 'no-cache' });
+      res.writeHead(200, { 'Content-Type': MIME[path.extname(f)], 'Cache-Control': f.endsWith('.woff2') ? PHONG_CACHE : 'no-cache' });
       return res.end(req.method === 'HEAD' ? undefined : data);
     }
     const r = Object.hasOwn(routes, `${req.method} ${p}`) && routes[`${req.method} ${p}`];

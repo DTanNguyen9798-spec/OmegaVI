@@ -141,7 +141,7 @@ function sanh(t) {
     return [...($('body').innerHTML + '').matchAll(new RegExp(`data-${m[1]}="([^"]*)"`, 'g'))].map(x => nut[`${m[1]}:${x[1]}`] = gia({ dataset: { [m[1]]: x[1] } })); };
   let hoi;
   const loi = [], ctx = vm.createContext({ console: { ...console, error: (...a) => loi.push(a.join(' ')) }, crypto: webcrypto, structuredClone, performance, Path2D: class { arc() {} }, Event: class {}, innerWidth: 800, innerHeight: 600, devicePixelRatio: 1,
-    setTimeout: () => 0, clearTimeout() {}, setInterval: (f, ms) => { if (ms === 2000) hoi = f; return 0; }, clearInterval() {}, requestAnimationFrame: () => 0, cancelAnimationFrame() {}, addEventListener() {}, localStorage: { getItem: () => null, setItem() {}, removeItem() {} },
+    setTimeout: () => 0, clearTimeout() {}, setInterval: (f, ms) => { if (ms === 2000) hoi = f; return 0; }, clearInterval() {}, requestAnimationFrame: () => 0, cancelAnimationFrame() {}, addEventListener() {}, localStorage: { getItem: k => k === 'omegavi_tuoi' ? 'du' : null, setItem() {}, removeItem() {} },
     XMLHttpRequest: class { open(m, p, bat) { assert.equal(bat, false); this.p = p; } setRequestHeader() {} send(b) { this.status = 200; this.responseText = JSON.stringify(routes[this.p](JSON.parse(b))); } },
     fetch: async (p, o) => { const d = routes[p](o && JSON.parse(o.body)); return { ok: true, json: async () => d }; },
     document: { getElementById: $, querySelector: () => gia(), querySelectorAll: tim, addEventListener() {}, removeEventListener() {}, dispatchEvent() {}, createElement: () => gia(), head: gia(), body: gia(), hidden: false } });
