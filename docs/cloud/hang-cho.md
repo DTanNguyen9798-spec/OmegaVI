@@ -94,8 +94,10 @@ C. Các trò còn lại: đối chiếu đặc tả và dựng hình mới, mỗ
 - Soát bản vá `8620f49` (gộp ở `44cf8ec`): chặn mã của đại lý bị khóa là đúng. Sửa hai chỗ: người giới thiệu có từ trước bản vá lưu địa chỉ kiểu băm cũ nên lọt kiểm cùng mạng (nay so cả hai kiểu); giới hạn dò mã giới thiệu nay cũng đếm theo /64.
 - Review lấy lại mật khẩu (DEV): sửa 4 lỗi. Phiếu đã duyệt vẫn dùng được sau khi chủ tài khoản đổi mật khẩu, cấp mã mới hoặc chỉ chơi Casino Live; kẻ giữ phiên cũ đổi mật khẩu cùng lúc thì đè được mật khẩu vừa đặt lại (sửa ở `phongthu.js`, dùng chung với LIVE, chỉ khác khi hai lệnh đổi mật khẩu chạy cùng lúc); xóa tài khoản còn sót mô tả trong yêu cầu; ô đăng ký DEV nói tên đã có trước khi kiểm captcha. Có test tấn công cho từng lỗi. Thêm bản dịch còn thiếu ở 16 ngôn ngữ (máy dịch, chưa soát).
 - Ô đăng ký DEV: mỗi mạng nghe "Tên này đã có người dùng" tối đa 5 lần một giờ, 15 lần một ngày (`trung`, `trungNgay` ở `server.js`).
-- Còn mở, cần quyết: duyệt "bị chiếm" không khóa đăng nhập, kẻ biết mật khẩu vào lại được và hủy phiếu.
-- Còn mở (thấy khi review, chưa sửa): `gioithieu-sanh.js` chờ ô `carry` mới thêm ô mã giới thiệu, mà form đăng ký DEV không còn ô đó khi ví khóa, nên có thể không hiện ô nhập mã.
+- Duyệt "bị chiếm" (DEV): khóa mật khẩu cũ và mã khôi phục, không hủy phiếu được, tới khi đặt mật khẩu mới bằng phiếu; phiếu hết hạn không tự mở. Chưa có agent khác review.
+- Chống báo giả "bị chiếm" (DEV): khóa ngay nhưng phiếu vẫn chờ 24 giờ, trừ khi khách khai đúng số điện thoại đã lưu từ 7 ngày trước; chỉ Chủ mở lại mật khẩu cũ, có ghi nhật ký, và phiếu bị thu hồi theo.
+- Ô mã giới thiệu ở form đăng ký DEV: đúng là không hiện (thử bằng trình duyệt), đã sửa `gioithieu-sanh.js` nhận form qua ô mật khẩu mới. Câu mã khôi phục ở form và hộp mã sau khi đăng ký hiện đúng.
+- Còn mở (LIVE, chưa sửa): `g/so.css` gọi `g/dien.css` nhưng tệp này không có trong `tep-live.js`, nên LIVE báo 404 và thiếu hoạt cảnh xúc xắc, lá bài, chip bay.
 
 ## Đo máy bài (24/12, máy đối thủ đếm bài và chơi thử)
 Máy rút thử cách chia các lá còn ẩn rồi chơi tới hết ván (240 ván cho mỗi nước). Chỉ dùng bài của nó và thông tin công khai; `test/demla.test.js` đổi bài người khác thì nước đi không đổi. Không đụng chia bài, không đụng kết quả. Số là phần người chơi thu lại, ± là khoảng tin cậy 95%.
