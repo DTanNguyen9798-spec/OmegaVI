@@ -83,4 +83,5 @@ Xong: tỉ lệ chết từng con ở 5 trò bắn cá và hũ cho từng trò (
 ## Hai trang thử riêng (chỉ chủ dự án xem)
 LIVE: https://claude.ai/artifact/TvcRmg8DvufUmx6BWTaSUY
 DEV: https://claude.ai/artifact/NHCVdFJWrZ6zjuLNbQDY8h
-Đóng gói bằng `dang-do/donggoi.sh` (chép cùng goi.py, thugoi.js, thudev.js vào thư mục tạm, sửa đường dẫn trong goi.py cho đúng).
+Đóng gói DEV: `node tools/dong-goi-tinh.js [thư-mục]` (mặc định `dist/tinh-dev`, chỉ đóng, không đăng). Chip trong gói do đúng `choi.js` tính, qua máy chủ giả `dev/may-gia.js`: vẫn nằm ở trình duyệt, sửa được, chỉ để thử.
+Gói LIVE tĩnh chưa có công cụ: `dang-do/donggoi.sh` cần `goisach.py` không có trong kho.

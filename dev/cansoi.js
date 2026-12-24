@@ -10,9 +10,9 @@ function taoCanSoi({ store, Err, admin, bao = () => {}, casino, nhip = 60000 }) 
   let daXem = 0; // dong so da soi, khoi quet lai
 
   // Ca so: tra ve cac cho lech, rong la khop. khong_ro tinh tu sau lan quan tri xac nhan
-  function kiemHet() {
+  async function kiemHet() {
     tx(() => {}); // ghi not cac vi vua bi sua vao so
-    const r = store.soCai.doiChieu(), ra = [];
+    const r = await store.soCai.doiChieuNen(), ra = []; // luong phu: so lon khong chan may chu
     for (const x of r.lech.filter(x => x.dv === 'chip')) ra.push(`Ví #${x.id} có ${vi(x.vi)} chip, sổ cái ghi ${vi(x.so ?? 0)}`);
     for (const x of r.dut.filter(x => x.dv === 'chip')) ra.push(`Sổ cái đứt ở dòng ${x.id} (tài khoản #${x.pid})`);
     for (const x of q("SELECT pid, SUM(so) so FROM so_cai WHERE id > ? AND dv = 'chip' AND lydo = 'khong_ro' GROUP BY pid LIMIT 5").all(trang().ack)) ra.push(`Chip không rõ nguồn: #${x.pid}, ${vi(x.so)}`);
@@ -46,8 +46,8 @@ function taoCanSoi({ store, Err, admin, bao = () => {}, casino, nhip = 60000 }) 
     }
     throw new Err(403, 'Tạm ngừng nhận cược để đối chiếu sổ chip. Ván đang dở vẫn chơi nốt được.', { dungCuoc: true });
   }
-  const soi = () => { const l = kiemHet(); if (l.length) phat(l.join('; ')); return l; };
-  const hen = setInterval(() => { try { soi(); } catch (e) { clearInterval(hen); if (db.isOpen !== false) console.error(e); } }, nhip);
+  const soi = async () => { const l = await kiemHet(); if (l.length) phat(l.join('; ')); return l; };
+  const hen = setInterval(() => soi().catch(e => { clearInterval(hen); if (db.isOpen !== false) console.error(e); }), nhip);
   hen.unref();
   return {
     chan, soi,

@@ -6,7 +6,8 @@ const nap = ngu => {
   return c;
 };
 const goc = nap('vi');
-const khoa = goc.enTu.trim().split('\n').map(l => l.slice(0, l.indexOf('|')));
+// Trang ho tro, cua hang mo phong (vanhanh-dich.js, chi DEV) cung can du 16 ngon ngu
+const khoa = [...new Set((goc.enTu.trim() + '\n' + /VH_TU = `([^`]*)`/.exec(doc('vanhanh-dich.js'))[1].trim()).split('\n').map(l => l.slice(0, l.indexOf('|'))))];
 const ma = goc.ds.map(x => x[0]).filter(x => x !== 'vi' && x !== 'en');
 const dem = (s, k) => s.split(k).length;
 

@@ -63,3 +63,11 @@ test('LIVE khong co phan can so', async t => {
   assert.ok(!Object.keys(app.routes).some(k => k.includes('dungcuoc')));
   assert.equal(app.q("SELECT COUNT(*) n FROM sqlite_master WHERE name = 'dung_cuoc'").get().n, 0);
 });
+
+test('kiem ca so theo nhip cung tu ngung', async t => {
+  const { app, nguoi } = await mo(t, taoDev, { canSoi: true }), a = await nguoi('cs_5');
+  app.q("UPDATE players SET w = json_set(w, '$.chip', 1) WHERE id = ?").run(a.id);
+  const { taoCanSoi } = require('../dev/cansoi.js'), cs = taoCanSoi({ store: app, Err: Error, admin: x => x, casino: app.casino });
+  assert.match((await cs.soi()).join(), /không rõ nguồn/);
+  assert.notEqual(app.q('SELECT co FROM dung_cuoc').get().co, null);
+});
