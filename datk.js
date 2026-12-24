@@ -17,7 +17,16 @@ function gan({ store, Err, admin, getPlayer, reason, qt, bao }) {
     CREATE TABLE IF NOT EXISTS dtk_khoa(pid INTEGER PRIMARY KEY, at INTEGER NOT NULL, ai TEXT NOT NULL, lydo TEXT NOT NULL);`);
   const co = t => !!q('SELECT 1 FROM sqlite_master WHERE name = ?').get(t);
   const bam = (loai, v) => crypto.createHmac('sha256', khoaMat).update(`dtk|${loai}|${v}`).digest('hex').slice(0, 24);
-  const don = () => q('DELETE FROM dtk_dau WHERE ngay < ?').run(ngayCua(Date.now() - GIU * NGAY));
+  // Xoa dau qua 30 ngay, dau cua tai khoan da xoa, va canh bao "dung chung thiet bi" cu (no cung noi hai tai khoan voi nhau).
+  // Chay luc mo may va moi gio: khong ai dang nhap hay mo trang thi van het han
+  const don = () => {
+    const moc = Date.now() - GIU * NGAY;
+    q('DELETE FROM dtk_dau WHERE ngay <= ?').run(ngayCua(moc));
+    q("DELETE FROM dtk_dau WHERE pid NOT IN (SELECT id FROM players WHERE name NOT LIKE 'da\\_xoa\\_%' ESCAPE '\\')").run();
+    if (co('canh_bao')) q("DELETE FROM canh_bao WHERE khoa LIKE '%|datk:%' AND luc < ?").run(moc);
+  };
+  don();
+  const hen = setInterval(() => { try { don(); } catch (e) { console.error(e); } }, 36e5); hen.unref();
 
   // ---- Ghi dau: luc dang ky, dang nhap, nhan qua ----
   function thay(c, pid) {
@@ -62,26 +71,29 @@ function gan({ store, Err, admin, getPlayer, reason, qt, bao }) {
     for (const [k, ds] of nhom) {
       if (ds.length < 2) continue;
       ds.forEach(a => ds.forEach(b => a < b && chungDau.add(`${a},${b}`)));
-      const lyDo = [], dem = new Map(); for (const p of ds) for (const m of qua.get(p) ?? []) dem.set(m, (dem.get(m) ?? 0) + 1);
-      if (ds.some(a => ds.some(b => a !== b && dayChuyen(a, b)))) lyDo.push('Người giới thiệu và người được giới thiệu nằm trong cùng nhóm');
-      const chung = [...dem].filter(([, n]) => n > 1); if (chung.length) lyDo.push(`Cùng nhận một quà hay mã: ${chung.length} loại`);
-      if (k[0] === 't') them(ds, 'cao', ['Cùng một thiết bị (trình duyệt)', ...lyDo]);
-      // Cung mang thoi thi co the la mot nha, mot quan: can them dau hieu khac, hoac rat dong
-      else if (lyDo.length) them(ds, 'vua', ['Cùng mạng', ...lyDo]);
-      else if (ds.length >= 5) them(ds, 'thap', [`${ds.length} tài khoản cùng mạng`]);
+      const dem = new Map(); for (const p of ds) for (const m of qua.get(p) ?? []) dem.set(m, (dem.get(m) ?? 0) + 1);
+      const day = ds.filter(a => ds.some(b => a !== b && dayChuyen(a, b))), chung = [...dem].filter(([, n]) => n > 1).map(([m]) => m), cungQua = ds.filter(p => chung.some(m => qua.get(p)?.has(m)));
+      const lyDay = 'Người giới thiệu và người được giới thiệu nằm trong cùng nhóm', lyQua = `Cùng nhận một quà hay mã: ${chung.length} loại`;
+      if (k[0] === 't') { them(ds, 'cao', ['Cùng một thiết bị (trình duyệt)', ...day.length ? [lyDay] : [], ...chung.length ? [lyQua] : []]); continue; }
+      // Cung mang thoi thi co the la mot nha, mot quan: can them dau hieu khac, hoac rat dong. Chi neu ten nguoi co dau hieu, khong keo ca quan vao
+      if (day.length) them(day, 'vua', ['Cùng mạng', lyDay]);
+      if (chung.length) them(cungQua, 'vua', ['Cùng mạng', lyQua]);
+      if (ds.length >= 5) them(ds, 'thap', [`${ds.length} tài khoản cùng mạng`]);
     }
     if (co('lv_cuoc')) {
       const cap = new Map();
-      for (const x of q('SELECT a.ban, a.pid x, b.pid y, a.cua ca, b.cua cb FROM lv_cuoc a JOIN lv_cuoc b ON b.van = a.van AND b.ban = a.ban AND b.pid > a.pid WHERE a.van >= ? AND a.tra IS NOT NULL AND b.tra IS NOT NULL AND a.hoan = 0 AND b.hoan = 0').all(Date.now() - GIU * NGAY)) {
+      for (const x of q('SELECT a.ban, a.pid x, b.pid y, a.cua ca, b.cua cb, MIN(a.dat, b.dat) dat FROM lv_cuoc a JOIN lv_cuoc b ON b.van = a.van AND b.ban = a.ban AND b.pid > a.pid WHERE a.van >= ? AND a.tra IS NOT NULL AND b.tra IS NOT NULL AND a.hoan = 0 AND b.hoan = 0').all(Date.now() - GIU * NGAY)) {
         if (!nguoi.has(x.x) || !nguoi.has(x.y)) continue;
-        const k = `${x.x},${x.y}`, o = cap.get(k) ?? cap.set(k, { ids: [x.x, x.y], chung: 0, doi: 0 }).get(k), a = JSON.parse(x.ca), b = JSON.parse(x.cb);
-        o.chung++;
+        const k = `${x.x},${x.y}`, o = cap.get(k) ?? cap.set(k, { ids: [x.x, x.y], chung: 0, doi: 0, chip: 0, chipDoi: 0 }).get(k), a = JSON.parse(x.ca), b = JSON.parse(x.cb);
+        o.chung++; o.chip += x.dat;
         // So phan LECH giua hai cua: dat them vai chip o cua ben kia khong che duoc
-        if ((DOI[x.ban] ?? []).some(([s, t]) => ((a[s] || 0) - (a[t] || 0)) * ((b[s] || 0) - (b[t] || 0)) < 0)) o.doi++;
+        const n = (DOI[x.ban] ?? []).reduce((n, [s, t]) => { const p = (a[s] || 0) - (a[t] || 0), r = (b[s] || 0) - (b[t] || 0); return p * r < 0 ? n + Math.min(Math.abs(p), Math.abs(r)) : n; }, 0);
+        if (n) { o.doi++; o.chipDoi += n; }
       }
       for (const [k, o] of cap) {
         const quen = chungDau.has(k) || dayChuyen(...o.ids);
-        if (quen ? o.doi >= 3 : o.doi >= 10 && o.doi >= o.chung * 0.8) them(o.ids, 'cao', [`Đặt hai cửa đối nhau ${o.doi} trên ${o.chung} ván chung`]);
+        // Nguoi quen ngoi cung ban, dat tu do thi khoang nua so chip nam doi nhau: phai tu 70% moi la co y. Tinh theo chip, chen van nho cung cua khong che duoc
+        if (quen ? o.doi >= 3 && o.chipDoi >= o.chip * 0.7 : o.doi >= 10 && o.doi >= o.chung * 0.8) them(o.ids, 'cao', [`Đặt hai cửa đối nhau ${o.doi} trên ${o.chung} ván chung`]);
       }
     }
     // Cay qua: doi mang, xoa cookie van lo o cho nhieu nguoi duoc gioi thieu chi nhan qua ma khong choi
@@ -112,7 +124,7 @@ function gan({ store, Err, admin, getPlayer, reason, qt, bao }) {
     routes, thay, dangKy: thay, timVu,
     file: p => Object.hasOwn(TEP, p) ? TEP[p] : null,
     html: (f, d) => f === 'admin.html' ? d.replace('<a href="index.html">', '<a href="qt-datk.html">Nhiều tài khoản</a><a href="index.html">') : d,
-    dong() {},
+    dong: () => clearInterval(hen),
   };
 }
 module.exports = { gan };
