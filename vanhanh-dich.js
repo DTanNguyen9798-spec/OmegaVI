@@ -154,7 +154,6 @@ Gói này vượt hạn mức mua trong tháng của bạn.|This pack is over yo
 Đây là lần mua thêm trong ngày, cần xác nhận lại.|This is another purchase today and needs confirmation.
 Hạn mức không vượt # USD một ngày và # USD một tháng.|Limits cannot exceed # USD a day and # USD a month.
 Chọn thời gian khóa.|Choose a lock period.
-Dữ liệu không hợp lệ|Invalid data
 Không có đơn này.|No such order.
 Ví đã quá lớn.|Your wallet is too large.
 Nạp, rút, VIP (giả lập)|Deposit, withdraw, VIP (simulated)

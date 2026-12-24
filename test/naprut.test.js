@@ -38,7 +38,9 @@ test('LIVE: không đường API, không trang, không bảng, không bàn riên
   const ra = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'nr-goi-')), 'goi'); t.after(() => fs.rmSync(path.dirname(ra), { recursive: true, force: true }));
   dongGoi(ra);
   const ds = fs.readdirSync(ra, { recursive: true }).map(String); assert.deepEqual(ds.filter(f => /naprut|nganhang|banvip|cuahang|vanhanh/.test(f)), []);
-  for (const f of ds.filter(f => /\.(js|html|css)$/.test(f))) assert.doesNotMatch(fs.readFileSync(path.join(ra, f), 'utf8'), /^g[\\/]ngu/.test(f) ? /naprut|nr_gd|nr_rut|napgia|rutgia|longho-vip|api\/nr/ : /naprut|nr_gd|nr_rut|napgia|rutgia|GIA-|longho-vip|api\/nr/, f); // tu dien g/ngu*.js dung chung, chi co cau chu
+  for (const f of ds.filter(f => /\.(js|html|css)$/.test(f))) assert.doesNotMatch(fs.readFileSync(path.join(ra, f), 'utf8'), /naprut|nr_gd|nr_rut|napgia|rutgia|GIA-|longho-vip|api\/nr/, f);
+  // admin-bc.js: nhan 'giả lập' cua bao cao mau DEV, co truoc tinh nang nay va chi hien khi may chu bao la DEV
+  for (const f of ds.filter(f => /\.(js|html|css)$/.test(f) && f !== 'admin-bc.js')) assert.doesNotMatch(fs.readFileSync(path.join(ra, f), 'utf8'), /giả lập/i, f);
 });
 
 test('DEV: đúng danh sách đường, trang ghi rõ giả lập, không gọi ra ngoài, app cài được', async t => {
