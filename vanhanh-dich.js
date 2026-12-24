@@ -1,0 +1,161 @@
+// Tieng Anh cho trang ho tro va cua hang mo phong (chi DEV). Cung dinh dang va co che voi g/en.js: "tieng Viet|English", so viet la #.
+// Nap sau g/en.js. Tep ngon ngu khac (g/ngu<ma>.js) nap sau se de len; khoa chua co thi hien tieng Anh.
+const VH_TU = `
+Cửa hàng chip (mô phỏng)|Chip shop (simulation)
+Cửa hàng chip|Chip shop
+Trợ giúp|Help
+Trung tâm hỗ trợ|Support center
+Trung tâm hỗ trợ.|Support center.
+Chúng tôi không bao giờ hỏi mật khẩu, mã OTP hay số thẻ.|We never ask for your password, OTP code or card number.
+Đừng gửi những thứ đó.|Do not send them.
+MÔ PHỎNG, KHÔNG THU TIỀN.|SIMULATION, NO MONEY IS CHARGED.
+Giá là USD giả lập, không hỏi số thẻ hay thông tin trả tiền.|Prices are simulated USD; no card number or payment details are asked for.
+Chip chỉ dùng để chơi trong OmegaVI, không đổi ra tiền, quà hay hàng hóa, không chuyển hay bán lại được.|Chips are only for playing in OmegaVI. They cannot be exchanged for money, gifts or goods, transferred or resold.
+Chỉ dành cho người từ # tuổi.|For people aged # and over only.
+Câu hỏi thường gặp|Frequently asked questions
+Chip có đổi ra tiền được không?|Can chips be turned into money?
+Không.|No.
+Chip chỉ để chơi, không đổi ra tiền, quà hay hàng hóa, không chuyển hay bán lại được.|Chips are only for playing. They cannot be exchanged for money, gifts or goods, transferred or resold.
+Cửa hàng chip có thu tiền thật không?|Does the chip shop charge real money?
+Cửa hàng là bản mô phỏng, không thu tiền và không hỏi số thẻ.|The shop is a simulation. It charges nothing and never asks for a card number.
+Tôi quên mật khẩu thì làm sao?|What if I forget my password?
+Hiện chưa tự đặt lại được.|Self-service reset is not available yet.
+Hãy liên hệ người quản lý game.|Please contact the game operator.
+Ai được chơi?|Who may play?
+Chỉ người từ # tuổi.|Only people aged # and over.
+Tôi muốn hạn chế hoặc dừng chơi?|I want to limit or stop playing
+Trong cửa hàng bạn có thể hạ hạn mức mua hoặc tự khóa mua.|In the shop you can lower your purchase limit or lock purchases.
+Bạn cũng có thể gửi yêu cầu để được hỗ trợ.|You can also send a request for help.
+Bao lâu thì được trả lời?|How soon will I get a reply?
+Mỗi yêu cầu có hạn trả lời hiện ngay sau khi gửi.|Each request shows its reply deadline as soon as you send it.
+Hãy đăng nhập ở sảnh (mục Tính năng) để gửi yêu cầu và xem trả lời.|Log in from the lobby (Features menu) to send requests and read replies.
+Hãy đăng nhập ở sảnh (mục Tính năng) rồi mở lại trang này.|Sign in from the lobby menu (Features), then open this page again.
+‹ Về sảnh|‹ Back to lobby
+Đang tải…|Loading…
+Gửi yêu cầu|Send a request
+Loại yêu cầu|Request type
+Tiêu đề|Subject
+Nội dung|Message
+Yêu cầu của bạn|Your requests
+Hạn trả lời|Reply due by
+Hỗ trợ trả lời|Support replied
+Bạn viết|You wrote
+Trả lời thêm|Add a reply
+Gửi trả lời|Send reply
+Bạn hài lòng mức nào?|How satisfied are you?
+Bạn đã đánh giá # sao|You rated # stars
+Bạn chưa gửi yêu cầu nào.|You have not sent any request.
+Đã nhận yêu cầu số #.|Request no. # received.
+Chúng tôi sẽ trả lời trước hạn ghi trong yêu cầu.|We will reply before the deadline shown on the request.
+Đã gửi trả lời.|Reply sent.
+Cảm ơn bạn đã đánh giá.|Thank you for your rating.
+Hoàn đơn số #|Refund for order no. #
+Mua chip mô phỏng|Simulated chip purchase
+Hoàn đơn mua|Order refund
+Khiếu nại ván chơi|Dispute a game round
+Lỗi trò chơi|Game bug
+Tài khoản|Account
+Tài khoản bị người khác dùng|Someone else is using my account
+Người dưới 18 tuổi|Player under 18
+Người dưới # tuổi|Player under #
+Tôi muốn dừng hoặc hạn chế chơi|I want to stop or limit my play
+Dữ liệu cá nhân|Personal data
+Không đồng ý với quyết định|Appeal a decision
+Câu hỏi khác|Other question
+Mới|New
+Đang xử lý|In progress
+Chờ khách|Waiting for you
+Đã giải quyết|Resolved
+Đã đóng|Closed
+Đừng gửi số thẻ hay thông tin trả tiền.|Do not send card numbers or payment details.
+Hãy xóa dãy số đó rồi gửi lại.|Remove those digits and send again.
+Tiêu đề từ # đến # ký tự.|The subject must be # to # characters.
+Nội dung từ # đến # ký tự.|The message must be # to # characters.
+Chọn loại yêu cầu.|Choose a request type.
+Bạn đã gửi # yêu cầu trong # giờ qua.|You have sent # requests in the last # hours.
+Bạn đang có # yêu cầu chưa xong.|You already have # unresolved requests.
+Hãy trả lời thêm trong yêu cầu đã gửi.|Please reply inside an existing request.
+Không có yêu cầu này.|No such request.
+Yêu cầu này đã đóng quá # ngày.|This request was closed more than # days ago.
+Yêu cầu này đã quá dài.|This request is too long.
+Hãy gửi yêu cầu mới.|Please send a new request.
+Chỉ đánh giá yêu cầu đã giải quyết.|You can only rate a resolved request.
+Chọn từ # đến # sao.|Choose # to # stars.
+Bạn đã đánh giá rồi.|You have already rated it.
+Xác nhận độ tuổi|Confirm your age
+Tôi xác nhận mình đã đủ # tuổi trở lên.|I confirm that I am # or older.
+Vào cửa hàng|Enter the shop
+Cửa hàng chỉ dành cho người từ # tuổi.|The shop is for people aged # and over only.
+Bạn luôn có chip miễn phí mỗi ngày, không mua vẫn chơi được.|You always get free chips every day; you can play without buying.
+Kịch bản thanh toán giả lập (để thử)|Simulated payment outcome (for testing)
+Thành công|Success
+Đang chờ|Pending
+Khách hủy|Cancelled by buyer
+Lỗi thanh toán|Payment failed
+Gói Nhỏ|Small pack
+Gói Vừa|Medium pack
+Gói Lớn|Large pack
+Gói Rất lớn|Extra large pack
+Gói Lớn nhất|Largest pack
+# USD giả lập|# simulated USD
+USD giả lập|Simulated USD
+Mua (mô phỏng)|Buy (simulation)
+Hạn mức mua|Purchase limits
+Hôm nay đã dùng # / # USD giả lập|Used today: # / # simulated USD
+Tháng này đã dùng # / # USD giả lập|Used this month: # / # simulated USD
+Hạn mức ngày (USD giả lập)|Daily limit (simulated USD)
+Hạn mức tháng (USD giả lập)|Monthly limit (simulated USD)
+Hạ mức có tác dụng ngay.|Lowering takes effect immediately.
+Nâng mức phải chờ # giờ rồi bấm lưu lại để xác nhận.|Raising needs a # hour wait, then save again to confirm.
+Xác nhận nâng mức từ|Confirm the increase from
+Lưu hạn mức|Save limits
+Tự khóa mua|Lock my purchases
+Đã khóa thì không mở sớm được.|A lock cannot be lifted early.
+# giờ|# hours
+# ngày|# days
+Vĩnh viễn|Permanent
+Lịch sử đơn|Order history
+Đơn|Order
+Lúc|Time
+Gói|Pack
+Trạng thái|Status
+Chưa có đơn nào.|No orders yet.
+Yêu cầu hoàn|Request a refund
+Đã giao chip|Chips delivered
+Đang chờ thanh toán|Payment pending
+Đã hủy|Cancelled
+Thanh toán lỗi|Payment failed
+Đã hoàn|Refunded
+(thu # chip)|(# chips taken back)
+Tài khoản này đang bị khóa mua.|Purchases are locked for this account.
+Bạn đã tự khóa mua vĩnh viễn.|You have locked your purchases permanently.
+Bạn đang tự khóa mua đến|Your purchases are locked until
+Bạn đang tự khóa mua.|Your purchases are locked.
+Đây là lần mua thêm trong ngày.|This is another purchase today.
+Bạn vẫn muốn mua?|Do you still want to buy?
+Mô phỏng, không thu tiền.|Simulation, no money is charged.
+Bạn nhận # chip.|You receive # chips.
+Chip không đổi ra tiền.|Chips cannot be exchanged for money.
+Khóa mua và không thể mở sớm.|Purchases will be locked and cannot be unlocked early.
+Bạn chắc chứ?|Are you sure?
+Đã giao chip vào ví (mô phỏng, không thu tiền).|Chips added to your wallet (simulation, no money charged).
+Đơn đang chờ thanh toán giả lập, chưa cộng chip.|The order is waiting for the simulated payment; no chips yet.
+Đã hủy, không cộng chip.|Cancelled; no chips added.
+Thanh toán giả lập bị lỗi, không cộng chip.|The simulated payment failed; no chips added.
+Đơn này đã xử lý rồi.|This order was already processed.
+Mức nâng sẽ chờ # giờ.|The increase will wait # hours.
+Đã lưu hạn mức.|Limits saved.
+Đã khóa mua.|Purchases locked.
+Cửa hàng mô phỏng không nhận thông tin thanh toán hay dữ liệu lạ.|The simulated shop accepts no payment details or unknown data.
+Thiếu khóa chống gửi trùng.|Missing duplicate-protection key.
+Khóa này đã dùng cho gói khác.|This key was already used for another pack.
+Hãy xác nhận bạn từ # tuổi trước khi mua.|Confirm you are # or older before buying.
+Gói này đang tạm ngừng.|This pack is currently unavailable.
+Gói này vượt hạn mức mua trong ngày của bạn.|This pack is over your daily purchase limit.
+Gói này vượt hạn mức mua trong tháng của bạn.|This pack is over your monthly purchase limit.
+Đây là lần mua thêm trong ngày, cần xác nhận lại.|This is another purchase today and needs confirmation.
+Hạn mức không vượt # USD một ngày và # USD một tháng.|Limits cannot exceed # USD a day and # USD a month.
+Chọn thời gian khóa.|Choose a lock period.
+Ví đã quá lớn.|Your wallet is too large.
+`;
+for (const l of VH_TU.trim().split('\n')) { const i = l.indexOf('|'); enMap.set(l.slice(0, i), l.slice(i + 1)); }

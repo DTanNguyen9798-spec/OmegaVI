@@ -1,0 +1,183 @@
+// Trung tam ho tro va cua hang chip mo phong (vanhanh.js, hotro.js, cuahang.js). Chi ban DEV
+const test = require('node:test'), assert = require('node:assert'), fs = require('node:fs'), os = require('node:os'), path = require('node:path'), vm = require('node:vm'), crypto = require('node:crypto');
+const { create, setAdmin, blank } = require('../server.js'), { taoDev } = require('../dev.js'), { coSoThe } = require('../vanhanh.js'), { LOAI, FAQ } = require('../hotro.js');
+const MK = 'mat-khau-thu-1', khoa = () => crypto.randomUUID(), NGAY = 864e5;
+const TEP = ['hotro.html', 'hotro-web.js', 'qt-hotro.html', 'qt-hotro.js', 'cuahang.html', 'cuahang-web.js', 'qt-cuahang.html', 'qt-cuahang.js', 'vanhanh.css', 'vanhanh-chung.js', 'vanhanh-dich.js', 'vanhanh-sanh.js'];
+const doc = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
+
+async function mo(t, dev = true) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'vh-')), app = (dev ? taoDev : create)({ dir, limits: { register: 1e5 } });
+  await new Promise(r => app.server.listen(0, '127.0.0.1', r));
+  const o = `http://127.0.0.1:${app.server.address().port}`;
+  t.after(async () => { await app.close(); fs.rmSync(dir, { recursive: true, force: true }); });
+  const khach = () => { let ck = ''; const g = async (m, p, b) => { const r = await fetch(`${o}/${p}`, { method: m, headers: { cookie: ck, origin: o, ...(m === 'GET' ? {} : { 'content-type': 'application/json' }) }, body: m === 'GET' ? undefined : JSON.stringify(b ?? {}) }); const s = r.headers.getSetCookie().map(x => x.split(';')[0]); if (s.length) ck = s.join('; '); const chu = await r.text(); let j = null; try { j = JSON.parse(chu); } catch {} return { status: r.status, j, chu }; }; return { raw: p => g('GET', p), get: p => g('GET', 'api/' + p), post: (p, b) => g('POST', 'api/' + p, b) }; };
+  const nguoi = async (ten, chip = 0) => {
+    const c = khach(), r = await c.post('register', { name: ten, pass: MK, w: { ...blank(), chip } }); assert.equal(r.status, 200, r.chu);
+    const id = r.j.user.id, ver = () => app.q('SELECT ver FROM players WHERE id = ?').get(id).ver;
+    const vi = () => JSON.parse(app.q('SELECT w FROM players WHERE id = ?').get(id).w).chip;
+    return Object.assign(c, { id, chip: vi, mua: (goi = 'nho', them = {}) => c.post('ch/mua', { uid: id, ver: ver(), goi, key: khoa(), ...them }),
+      datChip: n => app.q("UPDATE players SET w = json_set(w, '$.chip', ?), ver = ver + 1 WHERE id = ?").run(n, id) });
+  };
+  const quan = async () => { await setAdmin(app, 'quan_ly', MK); const c = khach(); assert.equal((await c.post('admin/login', { name: 'quan_ly', pass: MK })).status, 200); return c; };
+  return { app, khach, nguoi, quan };
+}
+const nguon = m => m.app.q("SELECT TOTAL(vao) - TOTAL(ra) n FROM nguon_nguoi WHERE nguon = 'cuahang'").get().n;
+
+test('LIVE: không có đường, không có trang, không có bảng, sảnh và quản trị không đổi', async t => {
+  const m = await mo(t, false), p = await m.nguoi('nguoi_live', 5000);
+  for (const u of [...TEP, 'vanhanh.js', 'hotro.js', 'cuahang.js']) assert.equal((await p.raw(u)).status, 404, u);
+  for (const u of ['ht/faq', 'ht/toi', 'ch', 'admin/ht', 'admin/ch']) assert.equal((await p.get(u)).status, 404, u);
+  for (const u of ['ht/gui', 'ch/tuoi', 'ch/mua', 'admin/ch/hoan']) assert.equal((await p.post(u)).status, 404, u);
+  assert.ok(!Object.keys(m.app.routes).some(k => /\/(ht|ch)(\/|$)/.test(k)));
+  for (const u of ['index.html', 'admin.html']) assert.ok(!/vanhanh|hotro|cuahang|Cửa hàng chip|Trợ giúp/.test((await p.raw(u)).chu), u);
+  assert.equal(m.app.q("SELECT COUNT(*) n FROM sqlite_master WHERE name LIKE 'ht!_%' ESCAPE '!' OR name LIKE 'ch!_%' ESCAPE '!'").get().n, 0);
+});
+
+test('DEV: trang mở được, có chữ mô phỏng, không có ô nhập thẻ; khách và người thường không vào quản trị', async t => {
+  const m = await mo(t), p = await m.nguoi('nguoi_dev'), k = m.khach();
+  for (const u of TEP) assert.equal((await p.raw(u)).status, 200, u);
+  assert.match((await p.raw('index.html')).chu, /vanhanh-sanh\.js/);
+  assert.match((await p.raw('admin.html')).chu, /qt-hotro\.html[\s\S]*qt-cuahang\.html/);
+  assert.match((await p.raw('cuahang.html')).chu, /MÔ PHỎNG, KHÔNG THU TIỀN/);
+  assert.doesNotMatch(doc('cuahang-web.js') + doc('cuahang.html'), /autocomplete="cc|name="(card|so_the|sothe)|cvv|iban|stripe|paypal/i);
+  for (const u of ['admin/ht', 'admin/ch', 'admin/ht/baocao']) assert.equal((await p.get(u)).status, 401, u);
+  assert.equal((await k.get('ch')).status, 401); assert.equal((await k.get('ht/toi')).status, 401);
+  assert.equal((await k.get('ht/faq')).status, 200);
+});
+
+test('cửa hàng: phải xác nhận 18+, không nhận thông tin trả tiền, khóa gửi trùng, kịch bản giả lập', async t => {
+  const m = await mo(t), p = await m.nguoi('nguoi_mua'), q = await m.quan();
+  assert.equal((await p.mua()).status, 403, 'chưa xác nhận tuổi');
+  assert.equal((await p.post('ch/tuoi', { du18: false })).status, 403);
+  assert.equal((await p.post('ch/tuoi', { du18: true })).status, 200);
+  for (const la of [{ the: '4111111111111111' }, { cvv: '123' }, { gia: 1 }, { chip: 999999 }]) assert.equal((await p.mua('nho', la)).status, 400, JSON.stringify(la));
+  assert.equal(p.chip(), 0); assert.equal(m.app.q('SELECT COUNT(*) n FROM ch_don').get().n, 0);
+  const key = khoa(), kq = await Promise.all([1, 2, 3].map(() => p.mua('nho', { key })));
+  assert.ok(kq.some(r => r.status === 200)); assert.equal(p.chip(), 10000);
+  assert.equal((await p.mua('nho', { key })).j.trung, true); assert.equal(p.chip(), 10000);
+  assert.equal((await p.mua('vua', { key })).status, 409);
+  const lan2 = await p.mua(); assert.equal(lan2.status, 409); assert.equal(lan2.j.xacNhan, true);
+  for (const kichban of ['huy', 'loi']) assert.equal((await p.mua('nho', { kichban, lan2: true })).status, 200);
+  assert.equal(p.chip(), 10000);
+  const cho = (await p.mua('nho', { kichban: 'cho', lan2: true })).j; assert.equal(p.chip(), 10000, 'đang chờ chưa cộng');
+  const duyet = () => q.post('admin/ch/cho', { don: cho.don, duyet: true, reason: 'giả lập đã trả' });
+  assert.equal((await duyet()).status, 200); assert.equal((await duyet()).status, 400); assert.equal(p.chip(), 20000);
+  assert.throws(() => m.app.q('DELETE FROM ch_don').run(), /chi them/);
+  assert.equal(nguon(m), 20000);
+  const d = (await q.get('admin/ch')).j; assert.equal(d.doiSoat.lech, 0); assert.equal(d.tong.gop, 198);
+  const { tong } = (await q.get('admin/qt/baocao')).j; assert.deepEqual([tong.nguoi.lech, tong.nguoi.lechSo], [0, 0]);
+});
+
+test('cửa hàng: hạn mức ngày, hạ ngay, nâng phải chờ 24 giờ, tự khóa không mở sớm', async t => {
+  const m = await mo(t), p = await m.nguoi('han_muc');
+  await p.post('ch/tuoi', { du18: true });
+  assert.equal((await p.post('ch/han', { ngay: 2001, thang: 10000 })).status, 400, 'quá trần chung');
+  assert.equal((await p.mua('lonnhat')).status, 200);
+  assert.equal((await p.mua('nho', { lan2: true })).status, 400, 'quá 20 USD một ngày');
+  assert.equal((await p.post('ch/han', { ngay: 100, thang: 500 })).status, 200);
+  assert.deepEqual((await p.get('ch')).j.han, { ngay: 100, thang: 500 });
+  assert.ok((await p.post('ch/han', { ngay: 2000, thang: 10000 })).j.cho);
+  assert.ok((await p.post('ch/han', { ngay: 2000, thang: 10000 })).j.cho, 'gửi lại sớm vẫn chờ');
+  assert.equal((await p.get('ch')).j.han.ngay, 100);
+  m.app.q('UPDATE ch_nguoi SET cho_luc = ? WHERE pid = ?').run(Date.now() - 1, p.id);
+  await p.post('ch/han', { ngay: 2000, thang: 10000 });
+  assert.equal((await p.get('ch')).j.han.ngay, 2000);
+  assert.equal((await p.post('ch/khoa', { thoi: '30d' })).status, 200);
+  await p.post('ch/khoa', { thoi: '24h' });
+  assert.ok((await p.get('ch')).j.khoaDen > Date.now() + 29 * NGAY, 'không rút ngắn');
+  assert.equal((await p.mua('nho', { lan2: true })).status, 403);
+});
+
+test('hoàn đơn: thu đúng chip, không âm, không hoàn hai lần, dưới 18 thì khóa mua', async t => {
+  const m = await mo(t), p = await m.nguoi('hoan_don'), q = await m.quan();
+  await p.post('ch/tuoi', { du18: true });
+  const a = (await p.mua()).j.don, b = (await p.mua('nho', { lan2: true })).j.don;
+  const hoan = (don, ly = 'nham') => q.post('admin/ch/hoan', { don, ly, reason: 'khách yêu cầu' });
+  const r = await Promise.all([hoan(a), hoan(a)]);
+  assert.deepEqual(r.map(x => x.status).sort(), [200, 400]); assert.equal(p.chip(), 10000);
+  // Da choi mat mot phan: chi thu phan con lai, ghi phan thieu. Chip mat di do choi khong nam trong so cua hang
+  p.datChip(3000);
+  assert.deepEqual((await hoan(b, 'duoi18')).j, { thu: 3000, thieu: 7000 });
+  assert.equal(p.chip(), 0); assert.equal(nguon(m), 7000);
+  assert.equal((await p.mua('nho', { lan2: true })).status, 403);
+  const d = (await q.get('admin/ch')).j;
+  assert.equal(d.doiSoat.lech, 0); assert.equal(d.tong.thieu, 7000); assert.equal(d.tong.hoan, 2);
+  assert.match(JSON.stringify(m.app.q('SELECT * FROM audit').all()), /Hoàn đơn \(mô phỏng\)/);
+});
+
+test('quản trị đổi giá gói: kiểm dữ liệu, ghi nhật ký, đơn cũ giữ giá cũ', async t => {
+  const m = await mo(t), p = await m.nguoi('mua_gia_cu'), q = await m.quan();
+  await p.post('ch/tuoi', { du18: true }); await p.mua();
+  assert.equal((await q.post('admin/ch/goi', { goi: [{ id: 'nho', ten: 'Gói Nhỏ', gia: 2001, chip: 1, bat: true }] })).status, 400);
+  assert.equal((await q.post('admin/ch/goi', { goi: [{ id: 'nho', ten: 'Gói Nhỏ', gia: 149, chip: 12000, bat: true }] })).status, 200);
+  assert.equal((await p.get('ch')).j.don[0].gia, 99);
+  assert.ok(m.app.q("SELECT 1 FROM audit WHERE action = 'Đổi gói chip (mô phỏng)'").get());
+});
+
+test('số thẻ bị từ chối, số thường thì không', () => {
+  for (const s of ['4111 1111 1111 1111', 'thẻ 5500-0000-0000-0004 nhé', '378282246310005']) assert.ok(coSoThe(s), s);
+  for (const s of ['đơn số 12', 'mua 240000 chip lúc 24/12/2026', '1234567890123']) assert.ok(!coSoThe(s), s);
+});
+
+test('hỗ trợ: gửi, chỉ xem được của mình, ghi chú nội bộ không lộ, trạng thái, mở lại, đánh giá, nhật ký', async t => {
+  const m = await mo(t), a = await m.nguoi('khach_a'), b = await m.nguoi('khach_b'), q = await m.quan();
+  const gui = (p, them = {}) => p.post('ht/gui', { loai: 'loi', tieude: 'Trò bị đứng', noidung: 'Vòng quay đứng giữa chừng.', ...them });
+  assert.equal((await gui(a, { noidung: 'thẻ của tôi 4111111111111111' })).status, 400);
+  assert.equal((await gui(a, { loai: 'constructor' })).status, 400);
+  const id = (await gui(a)).j.id;
+  assert.equal((await b.get('ht/toi')).j.ds.length, 0);
+  assert.equal((await b.post('ht/them', { id, noidung: 'chen vào' })).status, 404);
+  assert.equal((await b.post('ht/danhgia', { id, sao: 1 })).status, 404);
+  const tl = (noidung, noibo, tt) => q.post('admin/ht/traloi', { id, noidung, noibo, ...(tt && { tt }) });
+  assert.equal((await tl('Khách này hay phàn nàn', true)).status, 200);
+  assert.equal((await tl('Trò [tên] có lỗi.', false)).status, 400, 'còn chỗ trống của mẫu');
+  assert.equal((await tl('Đã sửa rồi bạn nhé.', false, 'xong')).status, 200);
+  let p = (await a.get('ht/toi')).j.ds[0];
+  assert.equal(p.tt, 'xong'); assert.equal(p.tin.length, 2); assert.doesNotMatch(JSON.stringify(p), /phàn nàn|quan_ly/);
+  assert.equal((await a.post('ht/danhgia', { id, sao: 5 })).status, 200);
+  assert.equal((await a.post('ht/danhgia', { id, sao: 1 })).status, 400);
+  assert.equal((await a.post('ht/them', { id, noidung: 'Vẫn còn bị.' })).status, 200);
+  p = (await a.get('ht/toi')).j.ds[0]; assert.equal(p.tt, 'dang');
+  assert.equal((await q.post('admin/ht/sua', { id, nguoi: 'khong_co' })).status, 400);
+  assert.equal((await q.post('admin/ht/sua', { id, nguoi: 'quan_ly', muc: 'khan' })).status, 200);
+  const x = (await q.get('admin/ht/phieu?id=' + id)).j;
+  assert.equal(x.phieu.hanx - x.phieu.luc, NGAY); assert.equal(x.phieu.molai, 1); assert.ok(x.log.length >= 6);
+  assert.throws(() => m.app.q('DELETE FROM ht_log').run(), /chi them/);
+  assert.throws(() => m.app.q("UPDATE ht_tin SET nd = ''").run(), /chi them/);
+  const bc = (await q.get('admin/ht/baocao')).j; assert.equal(bc.so, 1); assert.equal(bc.traDungHan, 100); assert.equal(bc.moLai, 100);
+});
+
+test('hỗ trợ: giới hạn gửi, hạn xử lý và quá hạn, tự đóng khi chờ quá 7 ngày, 20 phiếu mẫu', async t => {
+  const m = await mo(t), a = await m.nguoi('khach_a'), q = await m.quan();
+  const gui = () => a.post('ht/gui', { loai: 'muaHang', tieude: 'Chưa thấy chip', noidung: 'Tôi mua mà chưa thấy chip.' });
+  for (let i = 0; i < 5; i++) assert.equal((await gui()).status, 200);
+  assert.equal((await gui()).status, 429);
+  const [p] = (await q.get('admin/ht?tt=mo')).j.ds;
+  assert.equal(p.muc, 'cao'); assert.equal(p.han1 - p.luc, 4 * 36e5); assert.equal(p.tre, false);
+  m.app.q('UPDATE ht_phieu SET han1 = ? WHERE id = ?').run(Date.now() - 1, p.id);
+  assert.equal((await q.get('admin/ht?tre=1')).j.ds.length, 1);
+  await q.post('admin/ht/traloi', { id: p.id, noidung: 'Bạn gửi giúp mã đơn.', noibo: false });
+  m.app.q('UPDATE ht_phieu SET cho_tu = ? WHERE id = ?').run(Date.now() - 8 * NGAY, p.id);
+  assert.equal((await q.get('admin/ht/phieu?id=' + p.id)).j.phieu.tt, 'cho');
+  await q.get('admin/ht');
+  assert.equal((await q.get('admin/ht/phieu?id=' + p.id)).j.phieu.tt, 'dong');
+  assert.equal((await q.post('admin/ht/phieumau')).j.so, 20);
+  assert.equal((await q.post('admin/ht/phieumau')).status, 400);
+  assert.equal((await q.get('admin/ht?muc=khan')).j.ds.length, 5, '2 dưới 18, 2 kiểm soát, 1 bị chiếm');
+  assert.equal((await q.get('admin/ht/mau')).j.ds.length, 12);
+});
+
+test('tiếng Anh: mọi chuỗi của người chơi ở hai trang đều dịch được, không đè nghĩa của g/en.js', () => {
+  const c = { localStorage: { getItem: () => 'vi' }, window: {} };
+  vm.createContext(c);
+  vm.runInContext(doc('g/en.js') + ';this.goc = new Map(enMap);', c);
+  vm.runInContext(doc('vanhanh-dich.js') + ';this.enDich = enDich; this.tu = VH_TU;', c);
+  const dong = c.tu.trim().split('\n');
+  for (const l of dong) { const [vi, en, du] = l.split('|'); assert.ok(vi && en && du === undefined, l); assert.equal(vi.split('#').length, en.split('#').length, l); assert.ok(!c.goc.has(vi) || c.goc.get(vi) === en, 'đè: ' + vi); }
+  assert.equal(new Set(dong.map(l => l.split('|')[0])).size, dong.length, 'khóa trùng');
+  const thu = [...FAQ.flat(), ...Object.values(LOAI).map(x => x[0]), 'Hôm nay đã dùng 0,99 / 20,00 USD giả lập', 'Đã nhận yêu cầu số 12. Chúng tôi sẽ trả lời trước hạn ghi trong yêu cầu.', 'Đừng gửi số thẻ hay thông tin trả tiền. Hãy xóa dãy số đó rồi gửi lại.',
+    ...['hotro.html', 'cuahang.html'].flatMap(f => [...doc(f).split('<main>')[1].matchAll(/>([^<>]+)</g)].map(x => x[1])),
+    // Moi thong bao loi nguoi choi co the gap, lay thang tu ma may chu
+    ...[...doc('cuahang.js').split("'GET /api/admin/ch'")[0].matchAll(/loi\(\d+, '([^']+)'/g)].map(x => x[1]), ...[...doc('hotro.js').split("'GET /api/admin/ht'")[0].matchAll(/loi\(\d+, '([^']+)'/g)].map(x => x[1])];
+  for (const s of thu) assert.doesNotMatch(c.enDich(s), /[ăâđêôơưạ-ỹ]/i, s);
+});

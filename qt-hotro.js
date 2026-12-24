@@ -1,0 +1,61 @@
+// Quan tri ho tro. Moi quyen o may chu (hotro.js)
+let loc = { tt: 'mo' }, mo = 0, tab = 'hop';
+const api2 = (p, b) => api('admin/ht' + p, b);
+async function lam(fn, xong) { try { await fn(); await tai(); bao(xong); } catch (e) { bao(e.message, true); } }
+const chon = (ten, o, v, trong) => `<select name="${ten}">${trong === undefined ? '' : `<option value="">${trong}</option>`}${o.map(([k, t]) => `<option value="${esc(k)}" ${k === v ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select>`;
+const so = v => v === null ? 'chưa đủ số liệu' : v.toLocaleString('vi-VN', { maximumFractionDigits: 1 });
+const pt = v => v === null ? 'chưa đủ số liệu' : so(v) + '%';
+async function hop() {
+  const d = await api2('?' + new URLSearchParams(loc)), mau = (await api2('/mau')).ds;
+  const loai = Object.entries(d.loai).map(([k, v]) => [k, v[0]]), muc = Object.entries(d.muc), tt = Object.entries(d.tt), nguoi = d.admin.map(a => [a, a]);
+  let ct = '';
+  if (mo) {
+    const x = await api2('/phieu?id=' + mo), p = x.phieu;
+    ct = `<div class="card"><p><b>#${p.id} ${esc(p.tieude)}</b>${p.tre ? ' <span class="loi">QUÁ HẠN</span>' : ''}</p>
+      <p class="mo">${x.khach ? `${esc(x.khach.name)} (#${x.khach.id})${x.khach.locked ? ', đang bị khóa' : ''}` : p.mau ? 'Khách mẫu' : 'Tài khoản đã xóa'} · tạo ${gio(p.luc)} · hạn trả lời ${gio(p.han1)}${p.tra1 ? ' (đã trả ' + gio(p.tra1) + ')' : ''} · hạn xử lý ${gio(p.hanx)}${p.sao ? ` · khách chấm ${p.sao} sao` : ''}</p>
+      <form id="sua" class="hang">${chon('tt', tt, p.tt)}${chon('muc', muc, p.muc)}${chon('loai', loai, p.loai)}${chon('nguoi', nguoi, p.nguoi, '(chưa giao)')}<button>Lưu</button><button type="button" id="nhan">Tôi nhận</button></form>
+      ${x.tin.map(m => `<div class="tin ${m.vai === 'khach' ? '' : m.vai}"><p class="mo">${m.vai === 'noibo' ? 'Ghi chú nội bộ · ' : ''}${esc(m.ai)} · ${gio(m.at)}</p>${esc(m.nd)}</div>`).join('')}
+      <form id="tl"><label>Mẫu trả lời ${chon('mau', mau.map(m => [String(m.id), m.ten]), '', '(chọn mẫu)')}</label><textarea name="noidung" required minlength="2" maxlength="2000"></textarea>
+        <div class="hang"><label>Sau khi trả lời ${chon('sau', tt.filter(([k]) => k !== 'moi'), 'cho')}</label><button class="main" name="gui" value="khach">Gửi cho khách</button><button name="gui" value="noibo">Lưu ghi chú nội bộ</button></div></form>
+      <details><summary>Nhật ký phiếu</summary>${bang(['Lúc', 'Ai', 'Việc'], x.log.map(l => [gio(l.at), esc(l.ai), esc(l.viec)]), '')}</details></div>`;
+  }
+  $('noi').innerHTML = `<div class="card so"><div><span>Đang mở</span><b>${fmt(d.dem.mo)}</b></div><div><span>Quá hạn</span><b>${fmt(d.dem.tre)}</b></div><div><span>Chưa ai nhận</span><b>${fmt(d.dem.chuaNhan)}</b></div></div>
+    <form id="loc" class="hang">${chon('tt', [['mo', 'Đang mở'], ...tt], loc.tt, 'Mọi trạng thái')}${chon('muc', muc, loc.muc, 'Mọi mức')}${chon('loai', loai, loc.loai, 'Mọi loại')}${chon('nguoi', nguoi, loc.nguoi, 'Mọi người nhận')}<label><input type="checkbox" name="tre" value="1" ${loc.tre ? 'checked' : ''}> Quá hạn</label><input name="q" placeholder="Tìm tên, tiêu đề, số" value="${esc(loc.q ?? '')}"><button>Lọc</button><button type="button" id="mauPhieu">Nạp 20 phiếu mẫu</button></form>
+    ${ct}
+    ${bang(['Số', 'Khách', 'Loại', 'Tiêu đề', 'Mức', 'Trạng thái', 'Người nhận', 'Hạn xử lý', ''], d.ds.map(p => [`#${p.id}`, esc(p.ten), esc(d.loai[p.loai][0]), esc(p.tieude), esc(d.muc[p.muc]), esc(d.tt[p.tt]), esc(p.nguoi || '-'), `${gio(p.hanx)}${p.tre ? ' <span class="loi">trễ</span>' : ''}`, `<button data-mo="${p.id}">Mở</button>`]), 'Không có yêu cầu nào.')}${d.tong > d.ds.length ? `<p class="mo">Đang hiện ${d.ds.length}/${d.tong}, hãy lọc thêm.</p>` : ''}
+    <h2>Mẫu trả lời</h2><form id="mauMoi" class="card">${chon('id', mau.map(m => [String(m.id), m.ten]), '', '(mẫu mới)')}<input name="ten" placeholder="Tên mẫu" required maxlength="60"><textarea name="noidung" required maxlength="2000"></textarea><div class="hang"><button class="main">Lưu mẫu</button><button type="button" id="xoaMau">Xóa mẫu đang chọn</button></div></form>`;
+  $('loc').onsubmit = e => { e.preventDefault(); loc = Object.fromEntries([...new FormData(e.target)].filter(([, v]) => v)); tai(); };
+  $('mauPhieu').onclick = () => lam(() => api2('/phieumau', {}), 'Đã nạp 20 phiếu mẫu.');
+  document.querySelectorAll('[data-mo]').forEach(b => b.onclick = () => { mo = +b.dataset.mo; tai(); });
+  if (mo) {
+    $('sua').onsubmit = e => { e.preventDefault(); const f = e.target.elements; lam(() => api2('/sua', { id: mo, tt: f.tt.value, muc: f.muc.value, loai: f.loai.value, nguoi: f.nguoi.value }), 'Đã lưu.'); };
+    $('nhan').onclick = () => lam(() => api2('/sua', { id: mo, nguoi: d.toi }), 'Đã nhận phiếu.');
+    const tl = $('tl');
+    tl.elements.mau.onchange = e => { const m = mau.find(x => String(x.id) === e.target.value); if (m) tl.elements.noidung.value = m.nd; };
+    tl.onsubmit = e => { e.preventDefault(); const noibo = e.submitter?.value === 'noibo'; lam(() => api2('/traloi', { id: mo, noidung: tl.elements.noidung.value, noibo, ...(noibo ? {} : { tt: tl.elements.sau.value }) }), noibo ? 'Đã ghi chú.' : 'Đã gửi.'); };
+  }
+  const mm = $('mauMoi');
+  mm.elements.id.onchange = e => { const m = mau.find(x => String(x.id) === e.target.value); mm.elements.ten.value = m?.ten ?? ''; mm.elements.noidung.value = m?.nd ?? ''; };
+  mm.onsubmit = e => { e.preventDefault(); const f = mm.elements; lam(() => api2('/mau', { ...(f.id.value ? { id: +f.id.value } : {}), ten: f.ten.value, noidung: f.noidung.value }), 'Đã lưu mẫu.'); };
+  $('xoaMau').onclick = () => { if (mm.elements.id.value && confirm('Xóa mẫu này?')) lam(() => api2('/mau', { id: +mm.elements.id.value, xoa: true }), 'Đã xóa mẫu.'); };
+}
+let khoang = {};
+async function baoCao() {
+  const d = await api2('/baocao?' + new URLSearchParams(khoang));
+  const theo = (ten, ds) => `<h2>${ten}</h2>${bang(['Nhóm', 'Số phiếu', 'Đang mở', 'Quá hạn'], ds.map(x => [esc(x.ten), fmt(x.so), fmt(x.mo), fmt(x.tre)]), 'Chưa có.')}`;
+  $('noi').innerHTML = `<form id="ky" class="hang"><label>Từ <input type="date" name="tu" value="${esc(khoang.tu ?? '')}"></label><label>Đến <input type="date" name="den" value="${esc(khoang.den ?? '')}"></label><button>Xem</button><span class="mo">Bỏ trống là 30 ngày qua.</span></form>
+    ${d.mau ? `<p class="canh">Có ${d.mau} phiếu mẫu trong số liệu.</p>` : ''}
+    <div class="card so">${[['Số phiếu', fmt(d.so)], ['Đã xong', fmt(d.xong)], ['Quá hạn', fmt(d.tre)], ['Trả lời đầu đúng hạn (muốn từ 95%)', pt(d.traDungHan)], ['Phiếu tiền xong trong 1 ngày (muốn từ 90%)', pt(d.tienTrong1Ngay)], ['Phải mở lại (muốn dưới 10%)', pt(d.moLai)], ['Giờ tới trả lời đầu', so(d.gioTraDau)], ['Giờ tới khi xong', so(d.gioXong)], [`Hài lòng trên 5 (${d.soDanhGia} đánh giá)`, so(d.sao)]].map(([a, b]) => `<div><span>${a}</span><b>${b}</b></div>`).join('')}</div>
+    ${theo('Theo loại', d.theoLoai)}${theo('Theo mức', d.theoMuc)}${theo('Theo người nhận', d.theoNguoi)}<h2>Theo ngày</h2>${bang(['Ngày', 'Số phiếu'], d.theoNgay.map(x => [esc(x.ngay), fmt(x.so)]), 'Chưa có.')}`;
+  $('ky').onsubmit = e => { e.preventDefault(); khoang = Object.fromEntries([...new FormData(e.target)].filter(([, v]) => v)); tai(); };
+}
+async function tai() {
+  try {
+    if (!$('noi')) {
+      $('trang').innerHTML = '<div class="hang"><button data-tab="hop">Hộp xử lý</button><button data-tab="bc">Báo cáo</button></div><div id="noi"></div>';
+      document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; bao(''); tai(); });
+    }
+    await (tab === 'bc' ? baoCao() : hop());
+  } catch (e) { loiTrang(e, true); }
+}
+tai();
