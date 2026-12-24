@@ -164,7 +164,7 @@
       const n = r.kq?.nhieu ? r.kq : null, xong = !n || !!n.live?.done && !n.lai, tong = n ? n.tong : r.dat, thu = n?.thu ?? r.tra; // thu: me ca da nhan chip tung loat truoc khi keo luoi
       if (n) { if (n.live) w.live = { ...w.live, [tro]: n.live }; else if (w.live[tro]?.may) delete w.live[tro]; }
       else if (r.kq?.live) w.live = { ...w.live, [tro]: r.kq.live }; // tro mot buoc co de lai van (the cao)
-      if (xong) { const so = w.so?.[tro] || [0, 0, 0]; w.so = { ...w.so, [tro]: [so[0] + tong, so[1] + thu + hu, so[2] + 1] }; } // may chu da cong y nhu vay
+      if (xong && !r.kb) { const so = w.so?.[tro] || [0, 0, 0]; w.so = { ...w.so, [tro]: [so[0] + tong, so[1] + thu + hu, so[2] + 1] }; } // may chu da cong y nhu vay; van thu bi ep (kb) khong vao bang nay
       if (r.kb) w.devBu = (w.devBu || 0) + (n?.bu ?? net);
       else if (xong) {
         w.played++; w.log = [[tro, thu + hu - tong], ...w.log].slice(0, 20);

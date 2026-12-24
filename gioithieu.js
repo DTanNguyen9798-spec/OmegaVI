@@ -101,11 +101,16 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, lim, qt
   }
 
   // ---- So lieu ----
-  // Doanh so hop le mot ngay cua tung nguoi: moi van lay so nho hon giua chip dat va chip that su thang/thua
+  // Doanh so hop le mot ngay cua tung nguoi: moi van lay so nho hon giua chip dat va chip that su thang/thua.
+  // Tro nhieu buoc (va ban ca) ghi moi buoc mot dong, dat va tra nam khac dong: chi tinh o dong chot van (kq.live.done),
+  // lay tong dat ca van (kq.tong) doi voi tong nhan (ban ca: kq.thu). Van chua chot thi chua tinh; van xong tinh vao ngay chot
   function gomNgay(d) {
     const [a, b] = khoangNgay(d), o = new Map(), mot = pid => { let x = o.get(pid); if (!x) o.set(pid, x = { ds: 0, nhan: 0 }); return x; };
     if (coBang('lv_cuoc')) for (const x of q('SELECT pid, SUM(MIN(dat, ABS(tra - dat))) n FROM lv_cuoc WHERE tra IS NOT NULL AND hoan = 0 AND van >= ? AND van < ? GROUP BY pid').all(a, b)) mot(x.pid).ds += x.n;
-    if (coBang('choi_van')) for (const x of q('SELECT pid, SUM(MIN(dat, ABS(tra - dat))) n FROM choi_van WHERE kb IS NULL AND luc >= ? AND luc < ? GROUP BY pid').all(a, b)) mot(x.pid).ds += x.n;
+    if (coBang('choi_van')) for (const x of q(`SELECT pid, TOTAL(CASE
+        WHEN json_extract(kq, '$.nhieu') IS NULL THEN MIN(dat, ABS(tra - dat))
+        WHEN json_extract(kq, '$.live.done') AND json_extract(kq, '$.lai') IS NULL THEN MIN(json_extract(kq, '$.tong'), ABS(COALESCE(json_extract(kq, '$.thu'), tra - hu) - json_extract(kq, '$.tong')))
+        END) n FROM choi_van WHERE kb IS NULL AND luc >= ? AND luc < ? GROUP BY pid`).all(a, b)) mot(x.pid).ds += x.n;
     if (coBang('sk_nhan')) for (const x of q("SELECT pid, SUM(amount) n FROM sk_nhan WHERE reward = 'chip' AND at >= ? AND at < ? GROUP BY pid").all(a, b)) mot(x.pid).nhan += x.n;
     // Bang van cu bi don sau 30 ngay: chi tang, khong ghi de bang so nho hon
     for (const [pid, x] of o) q('INSERT INTO gt_ds VALUES(?, ?, ?, ?) ON CONFLICT DO UPDATE SET ds = MAX(ds, excluded.ds), nhan = MAX(nhan, excluded.nhan)').run(d, pid, x.ds, x.nhan);
