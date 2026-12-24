@@ -45,7 +45,36 @@ const ANH = {
   thantai: [['nen', 'nen'], ['tuong', 'lac', '50% 56%'], ['vang', 'roi', '22% 70%'], ['coc', 'roi', '80% 70%'], ['xu', 'noi']],
   khongoc: [['nen', 'nen'], ['mat', 'lac', '50% 30%'], ['do', 'roi', '20% 65%'], ['lam', 'roi', '80% 65%'], ['hat', 'noi']],
 };
-const anh3d = id => ANH[id] && `<span class="anh" aria-hidden="true">${ANH[id].map(([f, k, o = '50% 50%', a = 0], i) => `<img class="k-${k}" style="transform-origin:${o};--a:${a}deg;--i:${i}" src="assets/generated/${id}/lop/${f}.webp" alt="" loading="lazy"${k === 'nen' ? '' : ' fetchpriority="low"'} decoding="async" draggable="false">`).join('')}<i class="loe"></i><i class="vien"></i></span>`;
+const anhLop = id => ANH[id].map(([f, k, o = '50% 50%', a = 0], i) => `<img class="k-${k}" style="transform-origin:${o};--a:${a}deg;--i:${i}" src="assets/generated/${id}/lop/${f}.webp" alt="" loading="lazy"${k === 'nen' ? '' : ' fetchpriority="low"'} decoding="async" draggable="false">`).join('');
+const anh3d = id => ANH[id] && `<span class="anh" data-anh="${id}" aria-hidden="true"><i class="loe"></i><i class="vien"></i></span>`;
+// Hinh gan vao sau, dung luc can, de sanh khong tai hinh chua ai thay:
+// o tro choi: mot tam ghep san (sanh/lop/o_<tro>.webp, assets/generated/nguon/sanhnho.py) khi o sap vao man hinh; canh song (g/sanhsong.js) thay ngay sau do
+// bang quang cao: du lop, chi bang dang hien va bang ke tiep; cho khac (man xem thu, tro tam dong): du lop ngay
+const anhCo = new Set(); // o da tung hien: sanh ve lai thi gan hinh ngay cho khoi nhay
+function anhGan(a, sau) { // sau: chua toi man hinh, nhuong mang cho hinh dang thay
+  const id = a.dataset.anh, o = a.closest('.tile'); delete a.dataset.anh;
+  if (o) anhCo.add(id);
+  a.insertAdjacentHTML('afterbegin', o ? `<img src="assets/generated/sanh/lop/o_${id}.webp" alt=""${sau ? ' fetchpriority="low"' : ''} decoding="async" draggable="false">` : anhLop(id));
+}
+const anhTai = 'IntersectionObserver' in window && new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { anhTai.unobserve(e.target); if (e.target.dataset.anh) anhGan(e.target, e.boundingClientRect.top > innerHeight); } }), { rootMargin: '50% 0px' });
+let anhHen = 0;
+function anhBang() {
+  if (document.getElementById('dlg').open) return; // dang mo tro: danh mang cho tro
+  const l = [...document.querySelectorAll('.banner .sl')], k = l.findIndex(b => b.classList.contains('on')), gan = b => { const a = b?.querySelector('.anh[data-anh]'); if (a) anhGan(a); };
+  gan(l[k]); clearTimeout(anhHen); if (k >= 0) anhHen = setTimeout(() => { if (!document.getElementById('dlg').open) gan(l[(k + 1) % l.length]); }, 2500); // bang doi moi 5 giay
+}
+function anhXep() {
+  document.querySelectorAll('.anh[data-anh]:not([data-cho])').forEach(a => {
+    a.dataset.cho = '';
+    if (a.closest('.banner')) return;
+    if (a.closest('.tile') && anhTai && !anhCo.has(a.dataset.anh) && a.getBoundingClientRect().top > innerHeight) anhTai.observe(a); else anhGan(a);
+  });
+}
 // O ngoai man hinh thi dung chuyen dong, do hao pin
 const nhinO = 'IntersectionObserver' in window && new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('ngu', !e.isIntersecting)), { rootMargin: '40px' });
 if (nhinO) new MutationObserver(() => document.querySelectorAll('.tile:has(.anh):not([data-nhin])').forEach(t => { t.dataset.nhin = 1; nhinO.observe(t); })).observe(document.body, { childList: true, subtree: true });
+if ('MutationObserver' in window) {
+  new MutationObserver(anhXep).observe(document.body, { childList: true, subtree: true });
+  const b = document.getElementById('banner'), m = new MutationObserver(anhBang);
+  if (b) { m.observe(b, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] }); m.observe(document.getElementById('dlg'), { attributes: true, attributeFilter: ['open'] }); }
+}

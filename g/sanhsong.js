@@ -2,13 +2,22 @@
 // Moi canh la ham cua thoi gian (khong giu trang thai), chi ve o dang nhin thay, dung khi mo hop thoai hay Giam chuyen dong.
 // Canh ve ca vao anh span .anh (g/anh.js); anh tinh van con do de dung khi chua tai xong.
 const SS_GOC = 'assets/generated/', SS_IMG = {};
+// Hinh co ban nho sanh/lop/<thumuc>_<ten>.webp cho dien thoai doc (assets/generated/nguon/sanhnho.py). Moi nhom: thu muc roi cac ten
+const SS_NHO = new Set('baicao j k nen q; bangcuc haicau nendoc nenngang; baucua nen; ca kiem map nendoc nenngang sung3 xu; caoboi nen nv1 nv2 sa schon sk sngua snoi sung sw2 sw3; caothap nen nut_cao nut_thap; caothe nen the xu; demla l1 l2 l3 l4 nen; denlong nen; dieu dv_lang dv_may0 dv_may1 dv_may2; hainhip nen; keno nen; khobau nen; khongoc do lam mat nen; leothap nen nguoi thap; lieng b4 b6 nen; linhthu phuong; longcung nendoc nenngang; longho dauho daurong jden jdo kden nen qden qdo; loto bi to; mientay caloc cuadong nendoc nenngang tomcang; movang nen nv1 nv2 schui scuoc sda sden smu svang sxe; poker go khay; pokerdoi moi nen; rongbien nen; roulette nen; ruong nen ruong; sicbo nen; taixiu bat dia nen; thabi bang nen; thantai coc nen tuong vang; thuyen nen thuyen; tienlen ban_doc ban_ngang den nen; trong bcbau bcca bccua bcga bcnai bctom dongdo rvoc rvsanho rvsao rvsong rvtrai slbanh slbanhtt slbuoi slca slcuoi slhang sllixi slquat slsao sltim sltrang slxanh; trungthu nen; vongquay nen vong; vucsau canden nendoc nenngang suaden; vuontrai cay nen ong trai; xidach ban_doc ban_ngang nen; xocdia nen quando quantrang; xuongkeo nen nv1 nv2 scam schanh sdau sdua snho ssao stim'.split('; ').flatMap(n => { const [d, ...ten] = n.split(' '); return ten.map(x => d + '/' + x); }));
+let ssNho = false; // man hep: ve bang ban nho (ssVe dat)
 let ssMoi = 0; // tang moi khi co hinh tai xong
 let ssThieu = 0; // so hinh khung dang ve con cho tai; hinh hong thi khong cho
+const ssTen = p => 'sanh/' + p.replace('/', '_');
 function ssImg(p) {
-  let i = SS_IMG[p];
-  if (!i) { i = SS_IMG[p] = new Image(); i.onload = i.onerror = () => { ssMoi++; }; i.fetchPriority = 'high'; i.src = `${SS_GOC}${p.replace('/', '/lop/')}.webp`; }
+  const nho = ssNho && SS_NHO.has(p), k = nho ? ssTen(p) : p;
+  let i = SS_IMG[k];
+  if (!i) { i = SS_IMG[k] = new Image(); i.onload = i.onerror = () => { ssMoi++; }; i.fetchPriority = 'high'; i.src = `${SS_GOC}${k.replace('/', '/lop/')}.webp`; }
+  if (i.naturalWidth) return i;
+  if (nho && i.complete) { SS_NHO.delete(p); return ssImg(p); } // ban nho hong: dung hinh goc
+  const tam = !nho && SS_IMG[ssTen(p)]; // vua xoay ngang: ve tam ban nho trong luc cho hinh goc
+  if (tam && tam.naturalWidth) return tam;
   if (!i.complete) ssThieu++;
-  return i.naturalWidth ? i : null;
+  return null;
 }
 const ssK = (v, a = 0, b = 1) => v < a ? a : v > b ? b : v, ssTron = (v, a, d) => ssK((v - a) / d), ssEm = v => v * v * (3 - 2 * v), ssLon = (a, b, v) => a + (b - a) * v;
 const ssNgau = n => { const v = Math.sin(n * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); };
@@ -28,10 +37,10 @@ function ssGocTron(c, x, y, w, h, r) {
   r = Math.min(r, w / 2, h / 2);
   c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath();
 }
-// Dong xu quay: dai 16 khung cua tro ban ca
+// Dong xu quay: dai 16 khung cua tro ban ca (khung vuong, 16 cot)
 function ssXu(c, x, y, d, khung) {
   const i = ssImg('ca/xu');
-  if (i) c.drawImage(i, (Math.floor(khung) % 16 + 16) % 16 * 72, 0, 72, 72, x - d / 2, y - d / 2, d, d);
+  if (i) { const k = i.naturalWidth / 16; c.drawImage(i, (Math.floor(khung) % 16 + 16) % 16 * k, 0, k, k, x - d / 2, y - d / 2, d, d); }
 }
 // Chum xu no tu (x, y); p: 0..1
 function ssNo(c, x, y, r, p, hat = 1, n = 9) {
@@ -500,8 +509,14 @@ function ssRuongMo(s, x, y, h) { // ruong rung roi phun ngoc va xu
 // Dai khung nguyen con (g/thu.js); (x, y) tam, w be ngang
 let ssNhe = false; // hinh tinh dang nhin thay da tai xong: moi bat dau tai va ve canh song
 // Anh tinh dang trong man hinh da tai (hoac hong) het chua; anh ngoai man hinh thi khong cho
-const ssTinhDu = ds => [...ds].every(i => { if (i.complete) return true; const b = i.getBoundingClientRect(); return !b.width || b.bottom < 0 || b.top > innerHeight || b.right < 0 || b.left > innerWidth; });
-function ssThu(...a) { if (!thuVe(...a) && !THU_ANH[a[1]].complete) ssThieu++; }
+const ssTinhDu = ds => ds.length > 0 && [...ds].every(i => { if (i.complete) return true; const b = i.getBoundingClientRect(); return !b.width || b.bottom < 0 || b.top > innerHeight || b.right < 0 || b.left > innerWidth; });
+function ssThu(c, ten, ...a) {
+  const p = { rong: 'ca/rong', phuong: 'linhthu/phuong' }[ten], n = ten + 'nho';
+  if (SS_NHO.has(p)) THU[n] ??= { ...THU[ten], anh: `${SS_GOC}${ssTen(p).replace('/', '/lop/')}.webp` };
+  const k = ssNho && THU[n] && !(THU_ANH[n]?.complete && !THU_ANH[n].naturalWidth) ? n : ten; // ban nho hong: dung hinh goc
+  if (thuVe(c, k, ...a) || k === ten && THU_ANH[n]?.naturalWidth && thuVe(c, n, ...a)) return;
+  if (!THU_ANH[k].complete) ssThieu++;
+}
 function ssRong(s, x, y, w, lat) { ssSang(s.c, x, y, w * .42, '#ff8a20', .22); ssThu(s.c, 'rong', s.t, x, y, w, 0, lat); }
 function ssPhuong(s, x, y, w, lat) {
   ssSang(s.c, x, y, w * .55, '#ff7a20', .42); ssThu(s.c, 'phuong', s.t + .7, x, y, w, 0, lat);
@@ -564,8 +579,9 @@ function ssBanCa(s, id) {
   const trung = {};
   for (let j = 0; j < 3; j++) { const k = dan - j, tuoi = s.t - k * P - .26; if (tuoi >= 0 && tuoi < .22) trung[dich(k)[0]] = 1 - tuoi / .22; }
   for (let i = n - 1; i >= 0; i--) {
+    if (coTrum(i)) continue; // xet truoc ssImg de khong tai hinh khong ve
     const sp = ten[i % 5 === 0 ? 0 : 1 + i % 4], im = ssImg(`${thu}/${sp}`), m = LU_ANH[sp];
-    if (!im || coTrum(i)) continue;
+    if (!im) continue;
     const [x, y, dai, dir, nghieng] = ssCaVi(s, i, s.t), g = luDang(sp), k = dai / 100, pha = s.t * (g.nhip || 1) * 1.25 + i * .37;
     const vay = g.dung ? 0 : m[5] * (g.uon === 0 ? 0 : g.tren ? .06 : .11), bong = ssImg(`${thu}/${sp}b`);
     const ve = (hinh, dx, dy) => { c.save(); c.translate(x + dx, y + dy); c.scale(dir, 1); c.rotate(nghieng); luKhung(c, hinh, m, pha, k, 0, .7, vay); c.restore(); };
@@ -824,6 +840,7 @@ const SS_CANHS = {
 // Ve mot khung: W, H theo px man hinh; rong: bang quang cao (chu ben trai, hanh dong ben phai)
 function ssVe(s, t) {
   const { c, W, H, rong } = s;
+  ssNho = innerWidth <= 450; // sanhnho.py do co ve o man rong den 450px
   s.t = t; s.B = rong ? { x: W * .34, y: 0, w: W * .66, h: H } : { x: 0, y: 0, w: W, h: H * .84 };
   s.u = rong ? H * 1.05 : Math.min(W, H); s.cx = s.B.x + s.B.w / 2;
   c.setTransform(s.cv.width / W, 0, 0, s.cv.height / H, 0, 0); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over';
@@ -856,7 +873,7 @@ if (typeof document !== 'undefined' && 'IntersectionObserver' in window) {
     khung++;
     if (document.hidden || $('dlg').open) return;
     const dung = still();
-    if (!ssNhe && khung % 5 === 0) { const ds = document.querySelectorAll('.anh img'); ssNhe = ds.length > 0 && ssTinhDu(ds); }
+    if (!ssNhe && khung % 5 === 0) { const ds = document.querySelectorAll('.anh img'); ssNhe = ssTinhDu(ds); }
     if (dung && khung % 20) return;
     if (!ssNhe) return; // mang danh cho hinh tinh truoc
     const dpr = DH.dpr(), ds = [...san.values()].filter(s => s.thay && (!s.sl || s.sl.classList.contains('on')));

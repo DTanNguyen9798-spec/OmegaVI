@@ -32,3 +32,40 @@ test('hinh ben trong tro co tep that', () => {
   for (const t of ['rong', 'ho']) for (const m of ['idle', 'joy', 'tear']) co('lh' + t + m);
   for (const [, n] of doc('g/trong.css').matchAll(/trong\/lop\/(\w+)\.webp/g)) co(n);
 });
+// ---- Hinh nho cho sanh: assets/generated/nguon/sanhnho.py dung, g/anh.js va g/sanhsong.js goi ----
+const NHO = 'assets/generated/sanh/lop/', dsNho = () => [...new Function(doc('g/sanhsong.js').match(/const SS_NHO = .*;/)[0] + ';return SS_NHO')()];
+test('hinh nho: moi tro co mot tam ghep san duoi 40 KB, moi hinh SS_NHO co ban nho nhe hon hinh goc, khong thua tep', () => {
+  const can = ['dealer_nguoi'];
+  for (const id of IDS) { assert.ok(webp(`${NHO}o_${id}.webp`) < 40e3, id); can.push('o_' + id); }
+  for (const p of dsNho()) { const n = p.replace('/', '_'); can.push(n); assert.ok(webp(`${NHO}${n}.webp`) < webp(`assets/generated/${p.replace('/', '/lop/')}.webp`), p); }
+  assert.deepEqual(fs.readdirSync(path.join(R, NHO)).map(f => f.replace('.webp', '')).sort(), can.sort());
+});
+test('hinh nho khop hinh goc: hinh goc doi thi phai chay lai python3 assets/generated/nguon/sanhnho.py', () => {
+  const bam = JSON.parse(doc('assets/generated/nguon/sanhnho.json')), cu = [];
+  for (const p of [...dsNho(), ...IDS.flatMap(id => ANH[id].map(([f]) => `${id}/${f}`))]) {
+    const b = fs.readFileSync(path.join(R, 'assets/generated', p.replace('/', '/lop/') + '.webp'));
+    if (require('crypto').createHash('sha256').update(b).digest('hex').slice(0, 12) !== bam[p]) cu.push(p);
+  }
+  assert.deepEqual(cu, [], 'chay lai sanhnho.py');
+});
+test('hinh nho: may chu LIVE cho phep va goi LIVE chep', () => {
+  assert.match('sanh', /^[a-z0-9]+$/); for (const f of fs.readdirSync(path.join(R, NHO))) assert.match('/' + NHO + f, /^\/assets\/generated\/[a-z0-9]+\/lop\/[a-z0-9_]+\.webp$/);
+});
+// Chay that g/anh.js voi DOM gia: cho nao tai hinh gi, luc nao
+test('sanh chi tai hinh dung luc: o ngoai man hinh chua tai, bang quang cao chi tai bang dang hien roi bang ke, dang mo tro thi thoi', () => {
+  const quan = [], hen = [], nhin = [], dlg = { open: false };
+  const the = (id, cho, top = 900) => ({ getBoundingClientRect: () => ({ top }), dataset: { anh: id }, html: '', closest: s => s === cho, insertAdjacentHTML(_, h) { this.html += h; } });
+  const o1 = the('taixiu', '.tile'), o2 = the('keno', '.tile'), o3 = the('ruong', '.tile', 100), xem = the('ruong', ''), b = ['vinhkb', 'taixiu', 'luoi'].map(id => the(id, '.banner'));
+  const sl = b.map((a, i) => ({ on: !i, classList: { contains: () => sl[i].on }, querySelector: () => a.dataset.anh ? a : null }));
+  const document = { body: {}, getElementById: id => id === 'dlg' ? dlg : {}, querySelectorAll: s => s === '.banner .sl' ? sl : s.startsWith('.anh') ? [o1, o2, o3, xem, ...b].filter(a => a.dataset.anh && !('cho' in a.dataset)) : [] };
+  class IO { constructor(f) { this.f = f; nhin.push(this); this.ds = []; } observe(a) { this.ds.push(a); } unobserve() {} }
+  class MO { constructor(f) { this.f = f; } observe() { if (!quan.includes(this.f)) quan.push(this.f); } }
+  new Function('window', 'document', 'IntersectionObserver', 'MutationObserver', 'setTimeout', 'clearTimeout', 'innerHeight', doc('g/anh.js'))({ IntersectionObserver: IO, MutationObserver: MO }, document, IO, MO, f => hen.push(f), () => {}, 667);
+  quan.forEach(f => f([]));
+  assert.equal(o1.html + o2.html, ''); assert.match(o3.html, /o_ruong\.webp" alt="" decoding/); // o dang thay tai ngay assert.equal((xem.html.match(/<img/g) || []).length, ANH.ruong.length);
+  assert.ok(b[0].html); assert.equal(b[1].html + b[2].html, '');
+  nhin[0].f([{ target: o1, isIntersecting: true, boundingClientRect: { top: 900 } }, { target: o2, isIntersecting: false }]);
+  assert.match(o1.html, /^<img src="assets\/generated\/sanh\/lop\/o_taixiu\.webp"[^>]*fetchpriority="low"[^>]*>$/); assert.equal(o2.html, '');
+  dlg.open = true; hen.at(-1)(); assert.equal(b[1].html, '');
+  dlg.open = false; hen.at(-1)(); assert.ok(b[1].html); assert.equal(b[2].html, '');
+});

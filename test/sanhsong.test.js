@@ -49,6 +49,22 @@ test('o sanh: nen luu san con thieu hinh thi khung sau van tinh la thieu; hinh h
   assert.equal(t.ve(s), 1); assert.equal(t.ve(s), 1); // khung hai lay nen luu san
   anh[0].complete = true; anh[0].onerror(); assert.equal(t.ve(s), 0); assert.equal(t.ve(s), 0);
 });
+test('man hep dung ban nho; xoay ngang ve tam ban nho toi khi hinh goc xong; ban nho hong thi dung hinh goc', () => {
+  const anh = [];
+  const ma = js.slice(js.indexOf('const SS_GOC'), js.indexOf('const ssK ='));
+  const t = new Function('Image', ma + ';return { lay: (p, nho) => { ssNho = nho; ssThieu = 0; return [ssImg(p), ssThieu]; } }')(function () { anh.push(this); this.complete = false; });
+  const xong = (i, w) => { i.complete = true; i.naturalWidth = w; };
+  t.lay('ca/map', true); assert.equal(anh[0].src, 'assets/generated/sanh/lop/ca_map.webp'); xong(anh[0], 9);
+  assert.deepEqual(t.lay('ca/map', false), [anh[0], 0]); assert.equal(anh[1].src, 'assets/generated/ca/lop/map.webp'); // dang cho hinh goc
+  xong(anh[1], 20); assert.equal(t.lay('ca/map', false)[0], anh[1]); assert.equal(t.lay('ca/map', true)[0], anh[0]);
+  t.lay('ca/kiem', true); xong(anh[2], 0); t.lay('ca/kiem', true); assert.equal(anh[3].src, 'assets/generated/ca/lop/kiem.webp');
+  t.lay('ca/he', true); assert.equal(anh[4].src, 'assets/generated/ca/lop/he.webp'); // khong co ban nho
+});
+test('dai xu cat dung khung o ca hai co: 16 cot, 2 hang', () => {
+  const doc4 = f => { const b = fs.readFileSync(path.join(R, 'assets/generated', f)), i = b.indexOf('VP8X'); return [b.readUIntLE(i + 12, 3) + 1, b.readUIntLE(i + 15, 3) + 1]; };
+  for (const f of ['ca/lop/xu.webp', 'sanh/lop/ca_xu.webp']) { const [w, h] = doc4(f); assert.equal(w % 16, 0, f); assert.equal(w / 16, h / 2, f); }
+  assert.match(js.split('function ssXu(')[1].split('\n}')[0], /naturalWidth \/ 16/);
+});
 test('khong trang nao cho phong chu tu may chu khac', () => {
   for (const f of fs.readdirSync(R).filter(f => f.endsWith('.html'))) assert.doesNotMatch(doc(f), /<link[^>]*https?:/, f);
   assert.match(doc('index.html'), /<script src="phong\.js" async><\/script>/); assert.ok(require('../tep-live.js').TRANG.includes('phong.js'));

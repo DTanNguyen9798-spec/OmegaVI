@@ -18,6 +18,10 @@ test('phong.css: đủ chữ Việt, La tinh mở rộng, Hindi; không chặn c
   for (const f of ['OFL-baloo2.txt', 'OFL-paytone.txt']) assert.match(doc(P + f), /SIL OPEN FONT LICENSE Version 1\.1/);
   assert.deepEqual(TRANG.filter(f => f.startsWith(P)).sort(), thu.map(f => P + f).sort(), 'tep-live.js phải khai đủ');
 });
+test('chữ Việt không kéo thêm bộ latin-ext: vùng trùng thì khối đứng sau trong css được chọn', () => {
+  const chu = new Set((doc('index.html') + doc('app.js') + 'ăâđêôơưĂÂĐÊÔƠƯạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịĩọỏốồổỗộớờởỡợụủũứừửữựỳỵỷỹ₫').match(/[\u00c0-\u01ff\u1ea0-\u1ef9\u20ab]/g));
+  for (const ten of ['Baloo 2', 'Paytone One']) for (const ch of chu) assert.doesNotMatch(mat.filter(m => m.ten === ten && co(m, ch)).at(-1).tep, /latin-ext/, `${ten} ${ch}`);
+});
 test('LIVE và DEV phát phông đúng kiểu, giữ một năm; css luôn hỏi lại; CSP không cho ra ngoài', async t => {
   for (const tao of [create, taoDev]) {
     const lay = await mo(t, tao);
