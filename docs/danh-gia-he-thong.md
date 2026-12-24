@@ -1,10 +1,10 @@
 # Đánh giá hệ thống OmegaVI
 
-Viết ngày 24/12/2026, trên nhánh `claude/omegavi-ban-local-kiayj2` (commit 5067023). Dành cho chủ dự án đọc để quyết. Không phải ý kiến luật sư.
+Viết ngày 24/12/2026, trên nhánh `claude/omegavi-ban-local-kiayj2` (tới commit 62f1740). Dành cho chủ dự án đọc để quyết. Không phải ý kiến luật sư. Phần bán chip, marketing, hỗ trợ và bảng giữ hay bỏ từng tính năng nằm ở `ke-hoach-van-hanh.md`.
 
 ## 1. Kết luận
 1. **DEV dùng để nghiên cứu được.** Phần lớn yêu cầu đã có hoặc đang làm.
-2. **LIVE chưa mở cho người lạ được.** Tôi thử trên máy chủ LIVE tạm: đăng ký một tài khoản rồi tự ghi 9 tỷ chip vào ví, máy chủ nhận và tài khoản đó đứng đầu bảng xếp hạng.
+2. **LIVE chưa mở cho người lạ được.** Tôi thử trên máy chủ LIVE tạm: đăng ký một tài khoản rồi tự ghi 9 tỷ chip vào ví, máy chủ nhận và số đó hiện lên bảng xếp hạng.
 3. **Chưa thấy tính năng gian lận nào của DEV mở được từ máy chủ LIVE.** Nhưng mã DEV vẫn nằm chung thư mục, và các test chỉ chặn theo tên đã biết, nên tính năng mới có thể lọt mà không test nào báo.
 4. **Đầu tư và hoa hồng nhiều tầng không được đi cùng chip bán bằng tiền.** Ghi rõ luật chơi không làm nó hết là mô hình Ponzi: tiền trả lãi vẫn không có nguồn nào ngoài người mua sau.
 
@@ -67,9 +67,11 @@ Cách kiểm: đọc code, chạy `node --test` (441 bài, đạt hết), chạy
 Lần này **không sửa code**: các lỗ nặng cần chuyển chip về máy chủ hoặc cần bạn quyết, không vá nhỏ được.
 
 ### Việc lớn đã làm nhưng chưa gộp
-Nhánh `claude/may-chu-giu-chip` đi trước 20 commit: máy chủ DEV đã rút kết quả cho gần hết các trò. Còn **Tiến Lên, Đếm Lá, Phỏm**. Nhánh đó **vẫn chưa khóa** đường ghi chip, nên gộp xong vẫn hở cho tới khi khóa.
+Bạn đã duyệt chuyển chip lên máy chủ (`yeu-cau-may-chu-giu-chip.md`). Nhánh `claude/may-chu-giu-chip` đi trước 21 commit và ghi là máy chủ DEV đã rút kết quả cho mọi trò. Tôi thấy mã của các trò ở đó nhưng chưa chạy test của nhánh. Còn ba việc:
 
-Thử gộp thì chỉ đụng nhau ở `dev.js`. Nhưng công cụ ép bài hiện can thiệp ở trình duyệt. Sau khi gộp, với người đã đăng nhập, ép bài sẽ **không còn tác dụng** ở các trò máy chủ rút (Xì Dách, Bài Cào, Baccarat, Rồng Hổ, Poker, Poker Đổi Bài, Cao Thấp). Đây là suy ra từ code, chưa chạy bản gộp. Cần chuyển phần ép bài của DEV sang máy chủ cùng lúc.
+1. **Chưa khóa** đường ghi chip, nên gộp xong vẫn hở cho tới khi khóa.
+2. **Công cụ ép bài sẽ mất tác dụng nếu chỉ gộp.** Nó đang can thiệp ở trình duyệt, còn kết quả lúc đó do máy chủ rút (với người đã đăng nhập). Đây là suy ra từ code, chưa chạy bản gộp. Phải chuyển phần ép bài của DEV sang máy chủ cùng lúc. Gộp thử thì hai nhánh chỉ đụng nhau ở `dev.js`.
+3. **Phần này mới gắn vào DEV.** Lên LIVE phải nối vào `server.js` mà không kéo theo phần sắp kết quả của DEV.
 
 ## 4. Chỗ tính năng DEV có thể lọt sang LIVE
 LIVE chạy `server.js`, DEV chạy `dev.js`. Trên LIVE tạm, `/dev`, các tệp ép bài, tệp giới thiệu đều trả "không tìm thấy". Còn năm chỗ hở:
@@ -77,7 +79,7 @@ LIVE chạy `server.js`, DEV chạy `dev.js`. Trên LIVE tạm, `/dev`, các t�
 1. **Test chặn theo tên đã biết.** Tính năng mới tên khác thì không test nào báo. Nên có test ngược lại: LIVE chỉ được có đúng danh sách đường gọi và tệp đã duyệt, thừa một cái là báo lỗi.
 2. **Mọi tệp `.js`, `.css` đặt trong thư mục `g/` tự động mở ra trên LIVE.** Đừng để mã DEV ở đó. Câu dịch của tính năng DEV nằm trong tệp ngôn ngữ ở `g/` cũng sẽ lộ tên tính năng.
 3. **`server.js` có nhánh nạp giới thiệu và đầu tư**, chỉ mở khi là DEV. Tôi thử trên LIVE tạm: không có đường gọi nào, và có test. Vẫn nên gỡ hẳn khi đóng gói.
-4. **Chưa có bước đóng gói máy chủ LIVE.** Chép nguyên thư mục lên thì mã ép bài nằm trên máy thật, ai vào được máy đó là chạy được. Cần một lệnh đóng gói bỏ `dev.js`, `dev/`, `choi.js` nếu chưa dùng, `gioithieu*`, `dautu*`, `docs/`, `test/`.
+4. **Chưa có bước đóng gói máy chủ LIVE.** Chép nguyên thư mục lên thì mã ép bài nằm trên máy thật, ai vào được máy đó là chạy được. Cần một lệnh đóng gói bỏ `dev.js`, `dev/`, `gioithieu*`, `dautu*`, `docs/`, `test/`.
 5. **Trang DEV không hỏi mật khẩu**, chỉ an toàn vì máy chủ DEV chỉ nghe trên chính máy đó. Đừng đưa DEV lên mạng hay mở đường hầm cho người khác vào.
 
 DEV còn giấu nhãn "Máy" trên tên tài khoản máy. LIVE tự hiện lại nhãn, có test.
@@ -124,10 +126,10 @@ Thiếu một mục trong phần A hoặc B thì chưa mở.
 |---|---|---|---|
 | 1 | **Chip miễn phí hay bán chip?** | Miễn phí cho lần mở đầu. Riêng Curaçao quá nhỏ: ước tính thô cao nhất khoảng 65.000 USD mỗi năm | Không chốt được phần A, C |
 | 2 | **Đầu tư, hoa hồng nhiều tầng có lên LIVE không?** | Đầu tư: không. Hoa hồng: chip miễn phí thì tối đa một tầng; bán chip thì chỉ thưởng cố định một lần | Giữ ở DEV |
-| 3 | **Gộp `may-chu-giu-chip` và khóa chip trước khi mở?** | Có, làm ngay, trước mọi tính năng mới | LIVE không mở được |
-| 4 | **Hỏi luật sư?** Cần một người ở Curaçao, một người ở Việt Nam | Có, trước khi chi tiền cho giấy phép | Rủi ro ở mục 8 |
-| 5 | Lúc khóa chip, giữ số chip cũ hay đặt lại? | Đặt lại, vì không phân biệt được thật giả | Chưa khóa được |
-| 6 | Khách có mang chip vào tài khoản mới không? | Không, thay bằng quà chào | Như trên |
+| 3 | **Hỏi luật sư?** Cần một người ở Curaçao, một người ở Việt Nam | Có, trước khi chi tiền cho giấy phép | Rủi ro ở mục 8 |
+| 4 | **Ưu tiên gì trước?** Khóa chip, hay thêm tính năng mới (đại lý, mã khuyến mãi, cửa hàng thử)? | Khóa chip trước. Báo cáo và hoa hồng dựng trên chip sửa được thì không đánh giá được gì | Hai việc giẫm chân nhau, phải làm lại |
+| 5 | Lúc mở LIVE, giữ số chip cũ hay đặt lại? | Đặt lại, vì không phân biệt được thật giả. DEV tạm giữ nguyên | Đặt lại |
+| 6 | Khách có mang chip vào tài khoản mới không? | Không, thay bằng quà chào (DEV đang tạm chọn vậy) | Theo đề xuất |
 | 7 | Người Curaçao có chơi Tiến Lên, Phỏm không? Hay nhắm người Việt? | Chọn một nhóm chính rồi mới dịch và quảng bá | Dịch 18 thứ tiếng tốn công mà chưa biết cho ai |
 | 8 | Ai được làm quản trị, ai được cộng chip? | Một chủ, còn lại chỉ xem | Ai có mật khẩu cũng làm được mọi thứ |
 
