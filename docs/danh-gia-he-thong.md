@@ -1,6 +1,6 @@
 # Đánh giá hệ thống OmegaVI
 
-Viết ngày 24/12/2026, trên nhánh `claude/omegavi-ban-local-kiayj2` (commit 50e1ca9). Dành cho chủ dự án đọc để quyết. Không phải ý kiến luật sư.
+Viết ngày 24/12/2026, trên nhánh `claude/omegavi-ban-local-kiayj2` (commit 5067023). Dành cho chủ dự án đọc để quyết. Không phải ý kiến luật sư.
 
 ## 1. Kết luận
 1. **DEV dùng để nghiên cứu được.** Phần lớn yêu cầu đã có hoặc đang làm.
@@ -8,7 +8,7 @@ Viết ngày 24/12/2026, trên nhánh `claude/omegavi-ban-local-kiayj2` (commit 
 3. **Chưa thấy tính năng gian lận nào của DEV mở được từ máy chủ LIVE.** Nhưng mã DEV vẫn nằm chung thư mục, và các test chỉ chặn theo tên đã biết, nên tính năng mới có thể lọt mà không test nào báo.
 4. **Đầu tư và hoa hồng nhiều tầng không được đi cùng chip bán bằng tiền.** Ghi rõ luật chơi không làm nó hết là mô hình Ponzi: tiền trả lãi vẫn không có nguồn nào ngoài người mua sau.
 
-Cách kiểm: đọc code, chạy `node --test` (430 bài, đạt hết), chạy `node dev.js angian maychu`, và tự gọi thử máy chủ LIVE tạm. Chưa mở trình duyệt, chưa thử điện thoại thật, chưa thử với nhiều người qua mạng thật.
+Cách kiểm: đọc code, chạy `node --test` (441 bài, đạt hết), chạy `node dev.js angian maychu`, và tự gọi thử máy chủ LIVE tạm. Chưa mở trình duyệt, chưa thử điện thoại thật, chưa thử với nhiều người qua mạng thật.
 
 ## 2. Từng yêu cầu
 **Có**: đã ở nhánh chính. **Đang làm**: agent khác giữ, chưa vào nhánh chính lúc viết. **Thiếu**: chưa có và chưa thấy ai làm.
@@ -28,9 +28,10 @@ Cách kiểm: đọc code, chạy `node --test` (430 bài, đạt hết), chạy
 ### Giới thiệu và đầu tư (`yeu-cau-gioi-thieu.md`, `yeu-cau-dau-tu.md`)
 | Yêu cầu | Tình trạng | Bằng chứng, ghi chú |
 |---|---|---|
-| Mã giới thiệu, cây, cấp bậc, hoa hồng, thưởng doanh số và quản lý, trang quản trị | Đang làm, gần xong | Nhánh `viec-gioi-thieu`; tôi chạy test của nhánh này, đạt |
-| Trang hoa hồng và cấp bậc cho người chơi | Đang làm | Yêu cầu mới thêm 24/12, chưa kiểm |
-| "Đầu tư": gói, trả theo kỳ, không trả hai lần, báo cáo, đẩy đồ thị, tạm dừng | Đang làm, gần xong | Cùng nhánh; test đạt. Đồ thị chỉ để xem, không đổi số chip trả |
+| Mã giới thiệu, cây, cấp bậc, hoa hồng, thưởng doanh số và quản lý, trang quản trị | Có | `gioithieu.js`, `test/gioithieu.test.js`. Mới vào nhánh chính trong lúc viết |
+| Trang hoa hồng và cấp bậc cho người chơi | Có một phần | Đã có cấp, điều kiện, còn thiếu bao nhiêu, sổ từng khoản. Chưa có tổng hoa hồng theo từng người mình giới thiệu |
+| Trang đại lý, mã khuyến mãi theo cấp đại lý, báo cáo toàn trang | Thiếu | Yêu cầu mới ghi 24/12, chưa thấy mã |
+| "Đầu tư": gói, trả theo kỳ, không trả hai lần, báo cáo, đẩy đồ thị, tạm dừng | Có | `dautu.js`, `test/dautu.test.js`. Đồ thị chỉ để xem, không đổi số chip trả |
 | Đầu tư "theo hướng minh bạch hơn" | Chưa có thiết kế | Cả ba gói mặc định đều chắc chắn lời (2%, 4%, 7%), chip lời do máy chủ tự sinh. Xem câu hỏi 2 |
 
 ### Ngôn ngữ, 18+, sảnh
@@ -75,7 +76,7 @@ LIVE chạy `server.js`, DEV chạy `dev.js`. Trên LIVE tạm, `/dev`, các t�
 
 1. **Test chặn theo tên đã biết.** Tính năng mới tên khác thì không test nào báo. Nên có test ngược lại: LIVE chỉ được có đúng danh sách đường gọi và tệp đã duyệt, thừa một cái là báo lỗi.
 2. **Mọi tệp `.js`, `.css` đặt trong thư mục `g/` tự động mở ra trên LIVE.** Đừng để mã DEV ở đó. Câu dịch của tính năng DEV nằm trong tệp ngôn ngữ ở `g/` cũng sẽ lộ tên tính năng.
-3. **`server.js` có nhánh nạp giới thiệu và đầu tư** (nhánh `viec-gioi-thieu`), chỉ mở khi là DEV. Tôi thử LIVE của nhánh này: không có đường gọi nào. Vẫn nên gỡ hẳn khi đóng gói.
+3. **`server.js` có nhánh nạp giới thiệu và đầu tư**, chỉ mở khi là DEV. Tôi thử trên LIVE tạm: không có đường gọi nào, và có test. Vẫn nên gỡ hẳn khi đóng gói.
 4. **Chưa có bước đóng gói máy chủ LIVE.** Chép nguyên thư mục lên thì mã ép bài nằm trên máy thật, ai vào được máy đó là chạy được. Cần một lệnh đóng gói bỏ `dev.js`, `dev/`, `choi.js` nếu chưa dùng, `gioithieu*`, `dautu*`, `docs/`, `test/`.
 5. **Trang DEV không hỏi mật khẩu**, chỉ an toàn vì máy chủ DEV chỉ nghe trên chính máy đó. Đừng đưa DEV lên mạng hay mở đường hầm cho người khác vào.
 
