@@ -363,9 +363,9 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
     'POST /api/code': player(4096, c => {
       const code = typeof c.body.code === 'string' ? c.body.code.trim().toUpperCase() : '';
       lim.take(`c:${c.player.id}`, LIM.code, 600000); lim.take(`ci:${c.ip}`, LIM.codeIp, 600000);
-      const p = code && cfg().promos.find(x => x.type === 'code' && x.code === code && live(x));
+      const p = code && (cfg().promos.find(x => x.type === 'code' && x.code === code && live(x)) || them.map(x => x.timMa?.(code, c)).find(Boolean)); // them: ma cua dai ly, chi DEV
       if (!p) throw new Err(400, 'Mã không đúng hoặc đã hết hạn');
-      return claim(c, p);
+      const r = claim(c, p); them.forEach(x => x.daDung?.(p, c)); return r;
     }),
     'POST /api/checkin': player(4096, c => {
       if (JSON.parse(c.player.w).day === day()) throw new Err(400, 'Hôm nay bạn đã điểm danh rồi');
@@ -467,6 +467,7 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
   if (dev) { Object.assign(routes, dev.routes({ store, pub, player, playerOf, mine, putW, countPlays, publicCfg, startSession, phatNoHu, lim, skTien, chot: qt.luu, nguon: qt.nguon })); qt.noiDev(); }
   // Phan them (gioi thieu, hoa hong; dau tu mo phong): CHI ban DEV. LIVE khong co duong API, trang hay o nao cua no. Tung tep tu lo duong, tep tinh va html cua minh
   const them = dev ? ['./gioithieu.js', './dautu.js', './baocao-dev.js'].map(m => require(m).gan({ store, Err, mine, putW, player, pub, admin, getPlayer, reason, lim, qt })) : [];
+  if (dev) them.push(require('./khuyenmai.js').gan({ store, Err, player, admin, getPlayer, reason, cfg, them })); // ma khuyen mai theo cap dai ly, dung cap bac cua gioithieu.js
   for (const x of them) Object.assign(routes, x.routes);
 
   // --- HTTP ---
