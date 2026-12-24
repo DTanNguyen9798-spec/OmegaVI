@@ -14,13 +14,12 @@ C. Các trò còn lại: đối chiếu đặc tả và dựng hình mới, mỗ
 Nạp lại 24/12 sau khi đối chiếu PLAN.md, docs/viec-can-lam.md, docs/yeu-cau-*.md với code.
 1. Hạn mức chip mỗi ngày của vai không phải Chủ chưa tính lệnh `POST /api/admin/promo` (`phongthu.js`, `DEM`): Quản lý tạo sự kiện phát chip thì không bị chặn. Tái hiện bằng test rồi tính tổng tối đa sự kiện có thể phát vào hạn mức (không có trần người nhận thì chỉ Chủ được tạo). Người khác review.
 2. Cửa hàng chip mô phỏng: duyệt đơn (`POST /api/admin/ch/cho`, `cuahang.js`) vẫn cộng được chip vào tài khoản người chơi đã tự xóa (`da_xoa_`). Từ chối, thêm test. (Chưa sửa vì lúc rà có agent khác đang làm mảng an toàn người chơi.)
-3. Review độc lập mã gộp ngày 24/12 chưa nằm trong lượt rà: `dev/gioihan.js`, `dev/congbang*.js`, `dev/bienlai.js`, commit `6721c22`, `79f5c78` (quyền, duyệt hai người), `9c304c1` (chốt hoa hồng), `41d12b0` (thống kê sổ cái): chip, quyền, dữ liệu cá nhân.
+3. Review độc lập mã gộp ngày 24/12 chưa nằm trong lượt rà: `dev/gioihan.js`, `dev/congbang*.js`, `dev/bienlai.js`, commit `6721c22`, `79f5c78` (quyền, duyệt hai người), `9c304c1` (chốt hoa hồng), `41d12b0` (thống kê sổ cái), `4f1bae4` (lấy lại mật khẩu), `9de1c8f` (sao lưu, webhook cảnh báo): chip, quyền, dữ liệu cá nhân.
 4. Casino Live chưa rút nổ hũ (`live.js`; ván một người ở `choi.js` đã rút): rút ở máy chủ cùng điều kiện, ghi sổ cái, báo cho cả bàn, có test.
 5. Soi 375px, ngang, desktop phần chưa soi: bản LIVE (`server.js`), `dev/toi.html`, `gioithieu.html`, `dautu.html`, các trang quản trị.
-6. Sao lưu tự chạy theo lịch trong máy chủ (bật bằng biến môi trường, giữ N bản gần nhất), có test và ghi vào HUONG-DAN.md. Chép sang máy khác vẫn chờ chủ dự án.
-7. Mất mạng giữa ván (mục "Tối ưu khi lên online"): thử cắt mạng ở trò một lệnh và trò nhiều bước trên DEV, bảo đảm vào lại đúng ván, không trừ hai lần; chỗ thiếu thì sửa kèm test.
-8. Trò mới còn thiếu trong "15 trò làm trước" của `docs/tro-moi.md`: Đua Thú ảo (mức Vừa). Mậu Binh, Liêng làm sau vì phải đo máy bài.
-9. Cập nhật `HUONG-DAN.md`, `README.md` (biên lai, giới hạn tự đặt, cam kết kết quả, Lô Tô, duyệt hai người) và đánh dấu mục đã xong trong `docs/viec-can-lam.md`.
+6. Mất mạng giữa ván (mục "Tối ưu khi lên online"): thử cắt mạng ở trò một lệnh và trò nhiều bước trên DEV, bảo đảm vào lại đúng ván, không trừ hai lần; chỗ thiếu thì sửa kèm test.
+7. Trò mới còn thiếu trong "15 trò làm trước" của `docs/tro-moi.md`: Đua Thú ảo (mức Vừa). Mậu Binh, Liêng làm sau vì phải đo máy bài.
+8. Cập nhật `HUONG-DAN.md`, `README.md` (biên lai, giới hạn tự đặt, cam kết kết quả, Lô Tô, duyệt hai người) và đánh dấu mục đã xong trong `docs/viec-can-lam.md`.
 
 ## Chờ bạn
 - Sâm Lốc vẫn ở nhánh `claude/samloc-chua-dat`, CHƯA gộp. Đã thử dạy máy mô phỏng cho Sâm: người đánh đơn giản còn khoảng 88-91%, nhưng người giỏi đo được 97,7% ±5,2 và 99,5% ±5,2 (mỗi số 4.000 ván), chưa chứng minh được dưới 100% nên dừng. Bản thử ở commit WIP nhánh `viec-may-sam` (chỉ có trên máy phiên cloud, chưa push). Chọn: hạ hệ số trả, dạy máy tiếp rồi đo mẫu lớn hơn, hoặc bỏ trò.
