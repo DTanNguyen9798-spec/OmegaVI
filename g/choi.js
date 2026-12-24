@@ -1,4 +1,4 @@
-// Chi ban DEV: tro da chuyen len may chu (choi.js) thi nut dat gui len may chu, khong rut o trinh duyet. Nap sau dev/sanh.js.
+// Tro da chuyen len may chu (choi.js) thi nut dat gui len may chu, khong rut o trinh duyet. Chi co o DEV (nap sau dev/sanh.js) va LIVE khi bat MAY_CHU_GIU_CHIP.
 // Khach chua dang nhap khong co vi o may chu nen van choi nhu cu.
 (() => {
   // Cac tro may chu dang rut (test/choi.test.js doi chieu voi choi.js): g/bay.js dua vao de ghi luat
@@ -37,7 +37,7 @@
       const { ma, tro, cuoc } = JSON.parse(o.body), me = w.live[tro];
       if (cuoc.camKet && !(['ban', 'phao'].includes(cuoc.viec) && me?.may && !me.done)) luuCamKet(ma, { c: cuoc.camKet, h: cuoc.hatKhach }); // me ca dang do dung hat cua lenh mo me, khong phai cam ket vua lay
     } catch { }
-    if (url !== '/api/live/dat') return layGoc(url, o);
+    if (url !== '/api/live/dat' || document.documentElement?.dataset?.moi === 'LIVE') return layGoc(url, o); // LIVE chua co cam ket cho Casino Live
     let ma, cu, lenh;
     try {
       const b = JSON.parse(o.body), truoc = daGui.get(lenh = b.ma);

@@ -13,12 +13,11 @@ test('địa chỉ chỉ nằm ở cauhinh.js: trang web gọi cùng nơi, dev.j
   for (const f of [...fs.readdirSync(ROOT).filter(f => f.endsWith('.js')), ...fs.readdirSync(path.join(ROOT, 'g')).filter(f => f.endsWith('.js')).map(f => 'g/' + f)]) assert.doesNotMatch(doc(f), /(fetch|EventSource)\(\s*['"`]https?:/, f);
   assert.doesNotMatch(doc('server.js'), /process\.env\.(HOST|PORT|HTTPS|PROXY|TEN_MIEN|OMEGAVI_DATA)/); assert.doesNotMatch(doc('dev.js'), /cauhinh/);
 });
-test('MAY_CHU_GIU_CHIP: mặc định tắt, chỉ nhận 0 hoặc 1, giá trị lạ thì báo lỗi rõ; chưa nối vào máy chủ', t => {
+test('MAY_CHU_GIU_CHIP: mặc định tắt, chỉ nhận 0 hoặc 1, giá trị lạ thì báo lỗi rõ', t => {
   const d = fs.mkdtempSync(path.join(os.tmpdir(), 'ch-')), f = path.join(d, 'may-chu.env'), ten = 'MAY_CHU_GIU_CHIP'; t.after(() => fs.rmSync(d, { recursive: true, force: true }));
   const voi = (env, tep = '') => { fs.writeFileSync(f, tep); return cauHinh(env, f).giuChip; };
   assert.deepEqual([voi({}), voi({ [ten]: '' }), voi({ [ten]: '0' }), voi({ [ten]: '1' })], [false, false, false, true]);
   assert.deepEqual([voi({}, `${ten}=1`), voi({}, `${ten} = "0"`), voi({}, `${ten}=`), voi({ [ten]: '0' }, `${ten}=1`), voi({ [ten]: '1' }, `${ten}=0`)], [true, false, false, false, true], 'biến môi trường thắng tệp');
   for (const x of ['true', 'on', 'co', '2', '01', '-1', '1 0', ' 1']) assert.throws(() => voi({ [ten]: x }), e => e.message === `MAY_CHU_GIU_CHIP chỉ nhận 1 (bật) hoặc 0 (tắt), đang ghi: ${x}`, x);
   assert.throws(() => voi({}, `${ten}=bat`), /MAY_CHU_GIU_CHIP.*đang ghi: bat/);
-  assert.doesNotMatch(fs.readFileSync(path.join(ROOT, 'server.js'), 'utf8'), /giuChip|MAY_CHU_GIU_CHIP/); // bo dong nay o buoc 7, khi noi co
 });

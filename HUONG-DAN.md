@@ -194,6 +194,9 @@ Bản Dev không đưa lên mạng được: nó tự từ chối `HOST` ngoài 
 ## Ví khóa và sổ cái (đang ở DEV)
 Ở `node dev.js`, chip và điểm chỉ máy chủ đổi được; trình duyệt chỉ lưu cài đặt. Khách chơi ví riêng trên máy, đăng ký thì bắt đầu từ 0 và có quà chào. Mỗi lần ví đổi là một dòng trong sổ cái. So sổ với ví của mọi tài khoản: `node dev.js doichieu`.
 
+### Máy chủ giữ chip ở bản thật (đang thử, chưa nên bật)
+`MAY_CHU_GIU_CHIP=1` trong `may-chu.env` cho bản thật chạy như trên. Mặc định tắt. Chưa diễn tập trên bản chép dữ liệu thật và chưa đo tải, nên **chưa bật lúc này**. Đổi giá trị thì lần mở máy kế tiếp tự sao lưu rồi chuyển dữ liệu. Chi tiết: `docs/live-may-chu-giu-chip.md`.
+
 ## 7. Hình 3D
 Mỗi trò có một thư mục ở `assets/generated/<tên trò>/lop`. Mỗi tệp `.webp` là một lớp chuyển động. Cách dựng lại hình: xem `assets/generated/nguon/README.md`.
 

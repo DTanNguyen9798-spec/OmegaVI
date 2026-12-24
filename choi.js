@@ -1,4 +1,4 @@
-// Van do MAY CHU rut ket qua va giu chip. Hien chi ban DEV gan vao (dev.js); LIVE khong co duong nay.
+// Van do MAY CHU rut ket qua va giu chip. DEV gan vao (dev.js); LIVE chi khi bat MAY_CHU_GIU_CHIP (server.js), mac dinh khong co duong nay.
 // Trinh duyet chi gui cua va muc dat. May chu kiem, rut bang crypto, tru va tra chip, ghi van trong MOT giao dich roi moi tra loi.
 //   ma: ma van do trinh duyet dat, giu nguyen khi gui lai. Da co ma do thi tra lai ket qua cu, khong tinh lan nua.
 // CHUA DU de chan sua chip: PUT /api/save van nhan nguyen vi vi cac tro khac con tinh o trinh duyet. Chuyen het roi moi khoa duong do.
@@ -591,4 +591,4 @@ function taoChoi({ store, skTien, Err, player, mine, putW, countPlays, publicCfg
   const choiGiuBai = c => { const tra = tay?.chup?.(c.player.id, c.body.tro); try { return choi(c); } catch (e) { if (!e.chot) tra?.(); throw e; } };
   return { routes: { 'POST /api/choi': player(4096, choiGiuBai), 'GET /api/choi/dieu': player(0, dieuHoi), ...(cb && { 'GET /api/congbang/camket': player(0, hoiCamKet) }) } };
 }
-module.exports = { taoChoi, LUAT, NHIEU, MAY_BAI, CA_TRO, theoCa, heTaiXiu, tron, xepLaiShoe, hopLuat: L, mucHu };
+module.exports = { taoChoi, LUAT, NHIEU, tongDat, MAY_BAI, CA_TRO, theoCa, heTaiXiu, tron, xepLaiShoe, hopLuat: L, mucHu };

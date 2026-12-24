@@ -90,7 +90,9 @@ test('co moi truong va dau rieng cua hai co so du lieu', async t => {
 });
 
 test('Live khong nap va khong phuc vu ma dev', () => {
-  for (const f of ['server.js', 'soi.js']) assert.ok(!/require\(['"][^'"]*(dev|angian|kichban|choi)[^'"]*['"]\)|DEV_KICHBAN|api\/dev/.test(doc(f)), f);
+  // Cho duy nhat server.js duoc goi choi.js: trong nhanh if (giuChip), co MAY_CHU_GIU_CHIP, mac dinh tat (test/live-giuchip.test.js: co tat thi khong nap)
+  const CHO = "require('./choi.js')", sv = doc('server.js'), nhanh = sv.slice(sv.indexOf('  if (giuChip) {\n')); assert.equal(sv.split(CHO).length, 2); assert.ok(nhanh.slice(0, nhanh.indexOf('\n  }\n')).includes(CHO));
+  for (const f of ['server.js', 'soi.js']) assert.ok(!/require\(['"][^'"]*(dev|angian|kichban|choi)[^'"]*['"]\)|DEV_KICHBAN|api\/dev/.test(doc(f).replace(f === 'server.js' ? CHO : '', '')), f);
   for (const f of ['admin.html', 'admin.js', ...[...doc('index.html').matchAll(/src="([^"]+\.js)"/g)].map(m => m[1])]) assert.ok(!/angian|DEV_KICHBAN|DEV_TINH|api\/dev/.test(doc(f)), f);
 });
 

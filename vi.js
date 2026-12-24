@@ -1,5 +1,5 @@
-// Khoa vi (buoc 7, dang chay o DEV): vi chi doi o may chu. PUT /api/save chi nhan cai dat; vong quay, doi diem lay chip nam o day.
-// Chuyen sang LIVE: goi gan() nay tu server.js thay vi tu dev.js, cung luc voi choi.js.
+// Khoa vi: vi chi doi o may chu. Chay o DEV, va o LIVE khi bat MAY_CHU_GIU_CHIP (mac dinh tat). PUT /api/save chi nhan cai dat; vong quay, doi diem lay chip nam o day.
+// dev.js, server.js goi gan() cung luc voi choi.js.
 const crypto = require('node:crypto'), { dangGiu } = require('./quantri.js');
 const PRIZES = [10, 20, 30, 50, 80, 100]; // nhu app.js (test so hai bang)
 const isObj = v => v !== null && typeof v === 'object' && !Array.isArray(v), dung = v => typeof v === 'boolean';
@@ -32,28 +32,33 @@ function caDo({ bet = 0, back = 0, air = 0, phi = 0 }) {
 }
 const TIEN = ['chip', 'free', 'paid', 'locked', 'spins', 'spun', 'doi', 'played', 'devCong', 'devBu'];
 
-function gan({ store, Err, player, admin, getPlayer, mine, putW, chot, ghiNghi, day, phat }) {
-  const { q, tx } = store, bad = (m = 'Dữ liệu không hợp lệ') => { throw new Err(400, m); };
-  // Van do cu do trinh duyet giu (tu truoc khi khoa): khong ai choi not duoc nua nen dong lai, mot lan luc mo may chu. Tro thuong tra lai chip dang dat;
-  // me ca chi hoan vien con bay, phan da ban ghi vao so dat/tra nhu luc keo luoi. Dong ca khi khong hoan duoc: de lai thi van ket mai, lan mo nao cung vuong
-  tx(() => {
-    for (const p of q("SELECT * FROM players WHERE w LIKE '%\"live\":{\"%'").all()) {
-      const cu = JSON.parse(p.w), do_ = Object.entries(cu.live || {}).filter(([, g]) => isObj(g) && !g.done && !g.may); if (!do_.length) continue;
-      const w = structuredClone(cu); let hoan = 0;
-      for (const [tro, g] of do_) {
-        delete w.live[tro];
-        const me = 'airN' in g && !Array.isArray(g.bets) ? caDo(g) : null, n = me ? me.hoan : Math.max(0, dangGiu({ [tro]: g }));
-        if (me && (me.dat || me.tra)) {
-          const so = w.so?.[tro] || [0, 0, 0]; w.so = { ...w.so, [tro]: [so[0] + me.dat, so[1] + me.tra, so[2] + 1] };
-          w.played = (w.played || 0) + 1; w.log = [[tro, me.tra - me.dat], ...(Array.isArray(w.log) ? w.log : [])].slice(0, 20);
-        }
-        // Chi so bia moi lon toi muc nay: khong cong (vi vuot so an toan thi so sai), de lai dau vet cho quan tri. Phan nay hien thanh "lech" o so du
-        if (n && !Number.isSafeInteger(w.chip + n)) { ghiNghi(store, p.id, [{ ma: 'van_ket', nd: `Ván dở ${tro.slice(0, 40)} ghi ${n} chip, cộng vào thì ví quá lớn: đã đóng ván, không hoàn`, chip: n }]); continue; }
-        w.chip += n; hoan += n;
+// Van do cu do trinh duyet giu (tu truoc khi khoa): khong ai choi not duoc nua nen dong lai, chay trong giao dich cua noi goi (gan() luc mo may, chuyenvi.js luc bat). Tro thuong tra lai chip dang dat;
+// me ca chi hoan vien con bay, phan da ban ghi vao so dat/tra nhu luc keo luoi. Dong ca khi khong hoan duoc: de lai thi van ket mai, lan mo nao cung vuong
+function dongVanDo({ store, chot, putW, ghiNghi }) {
+  const { q } = store, kq = { van: 0, chip: 0, ket: 0 };
+  for (const p of q("SELECT * FROM players WHERE w LIKE '%\"live\":{\"%'").all()) {
+    const cu = JSON.parse(p.w), do_ = Object.entries(cu.live || {}).filter(([, g]) => isObj(g) && !g.done && !g.may); if (!do_.length) continue;
+    const w = structuredClone(cu); let hoan = 0;
+    for (const [tro, g] of do_) {
+      delete w.live[tro]; kq.van++;
+      const me = 'airN' in g && !Array.isArray(g.bets) ? caDo(g) : null, n = me ? me.hoan : Math.max(0, dangGiu({ [tro]: g }));
+      if (me && (me.dat || me.tra)) {
+        const so = w.so?.[tro] || [0, 0, 0]; w.so = { ...w.so, [tro]: [so[0] + me.dat, so[1] + me.tra, so[2] + 1] };
+        w.played = (w.played || 0) + 1; w.log = [[tro, me.tra - me.dat], ...(Array.isArray(w.log) ? w.log : [])].slice(0, 20);
       }
-      store.lyDo(p.id, 'chip', hoan, 'hoanvan'); chot(p, cu, w); putW(p, w);
+      // Chi so bia moi lon toi muc nay: khong cong (vi vuot so an toan thi so sai), de lai dau vet cho quan tri. Phan nay hien thanh "lech" o so du
+      if (n && !Number.isSafeInteger(w.chip + n)) { ghiNghi(store, p.id, [{ ma: 'van_ket', nd: `Ván dở ${tro.slice(0, 40)} ghi ${n} chip, cộng vào thì ví quá lớn: đã đóng ván, không hoàn`, chip: n }]); kq.ket++; continue; }
+      w.chip += n; hoan += n;
     }
-  });
+    store.lyDo(p.id, 'chip', hoan, 'hoanvan'); chot(p, cu, w); putW(p, w); kq.chip += hoan;
+  }
+  return kq;
+}
+
+// tuChoi (chi LIVE): ham tra ve vi that. Ban luu co kem so tien khac vi thi 409 kem vi that, de tab mo tu truoc khi bat biet ma nap lai; DEV khong truyen, van nhan phan cai dat
+function gan({ store, Err, player, admin, getPlayer, mine, putW, chot, ghiNghi, day, phat, tuChoi = null }) {
+  const { q, tx } = store, bad = (m = 'Dữ liệu không hợp lệ') => { throw new Err(400, m); };
+  tx(() => dongVanDo({ store, chot, putW, ghiNghi })); // mot lan luc mo may chu
   const doiVi = (c, sua) => { const cu = mine(c), w = structuredClone(cu), ra = sua(w, cu); chot(c.player, cu, w); return { ver: putW(c.player, w), ...ra, vi: Object.fromEntries(['chip', 'free', 'paid', 'spun', 'spins', 'doi'].map(k => [k, w[k]])) }; };
   const routes = {
     'PUT /api/save': player(65536, c => {
@@ -62,7 +67,9 @@ function gan({ store, Err, player, admin, getPlayer, mine, putW, chot, ghiNghi, 
       if (isObj(x.live)) for (const [tro, ve] of Object.entries(VE)) if (isObj(x.live[tro])) { const g = ve(cu.live?.[tro], x.live[tro]); if (g) w.live = { ...w.live, [tro]: g }; }
       // Sanh chi gui cai dat: goi co kem so tien khac vi la ban sua tay (hay tab mo tu ban cu). Khong nhan, chi ghi lai
       const la = TIEN.filter(k => Object.hasOwn(x, k) && x[k] !== cu[k] && !(x[k] === 0 && cu[k] === undefined));
-      if (la.length) ghiNghi(store, c.player.id, [{ ma: 'ghi_vi', nd: `Tự gửi ${la.map(k => `${k} = ${String(JSON.stringify(x[k])).slice(0, 30)} (ví ${JSON.stringify(cu[k]) ?? 'trống'})`).join(', ')}: máy chủ không nhận`, chip: 0 }]);
+      const ghi = () => ghiNghi(store, c.player.id, [{ ma: 'ghi_vi', nd: `Tự gửi ${la.map(k => `${k} = ${String(JSON.stringify(x[k])).slice(0, 30)} (ví ${JSON.stringify(cu[k]) ?? 'trống'})`).join(', ')}: máy chủ không nhận`, chip: 0 }]);
+      if (la.length && tuChoi) throw Object.assign(new Err(409, 'Tiến độ vừa được cập nhật ở nơi khác.', tuChoi(c.player)), { sau: ghi }); // giao dich nay bi huy nen ghi sau
+      if (la.length) ghi();
       chot(c.player, cu, w);
       return { ver: putW(c.player, w) };
     }),
@@ -85,4 +92,4 @@ function gan({ store, Err, player, admin, getPlayer, mine, putW, chot, ghiNghi, 
   };
   return { routes };
 }
-module.exports = { gan, CAI: Object.keys(CAI), VE: Object.keys(VE), PRIZES };
+module.exports = { gan, dongVanDo, CAI: Object.keys(CAI), VE: Object.keys(VE), PRIZES };

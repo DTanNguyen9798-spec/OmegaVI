@@ -17,7 +17,7 @@ function cauHinh(env = process.env, tep = path.join(__dirname, 'may-chu.env')) {
   const t = docTep(tep), l = k => env[k] || t[k] || '', port = Number(l('PORT') || 8123);
   if (!Number.isInteger(port) || port < 0 || port > 65535) throw new Error('PORT phải là số từ 0 đến 65535.');
   const so = (k, macDinh, min) => { const n = Number(l(k) || macDinh); if (!Number.isInteger(n) || n < min || n > 8760) throw new Error(`${k} phải là số nguyên từ ${min} đến 8760.`); return n; };
-  // Ban LIVE de may chu giu chip (docs/live-may-chu-giu-chip.md). CHUA noi vao dau: server.js chua doc giuChip, dat 1 cung chua doi gi
+  // Ban LIVE de may chu giu chip (docs/live-may-chu-giu-chip.md). Dang thu, mac dinh tat. Doi gia tri thi lan mo may ke tiep tu chuyen du lieu (chuyenvi.js)
   const giu = l('MAY_CHU_GIU_CHIP') || '0'; if (giu !== '0' && giu !== '1') throw new Error(`MAY_CHU_GIU_CHIP chỉ nhận 1 (bật) hoặc 0 (tắt), đang ghi: ${giu}`);
   return { giuChip: giu === '1', saoLuuGio: so('SAO_LUU_GIO', 0, 0), saoLuuGiu: so('SAO_LUU_GIU', 14, 1), canhBaoUrl: kiemUrl(l('CANH_BAO_URL')), dir: l('OMEGAVI_DATA') ? path.resolve(l('OMEGAVI_DATA')) : path.join(__dirname, 'data'), host: l('HOST') || '127.0.0.1', port, https: l('HTTPS') === '1', proxy: l('PROXY') === '1', hosts: l('TEN_MIEN').split(',').map(x => x.trim()).filter(Boolean), tz: l('TZ') };
 }

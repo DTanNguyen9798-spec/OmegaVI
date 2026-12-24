@@ -1,19 +1,22 @@
 # Kế hoạch: LIVE máy chủ giữ chip, mặc định TẮT
 
-**Trạng thái (24/12/2026): bước 1 đến 6 đã xong, có test. Bước 7 trở đi chưa làm; LIVE chưa bật gì và chạy như cũ.** Phần mô tả mã ở mục phát hiện và bước 4 đến 7 đã đối chiếu lại với mã sau bước 6.
+**Trạng thái (24/12/2026): bước 1 đến 9 đã xong, có test. Cờ mặc định TẮT và chưa bật ở đâu ngoài test. Còn bước 10 (diễn tập, đo tải).**
+
+**Chip cũ được giữ nguyên.** Chủ dự án chưa chọn giữ hay đặt lại, nên lúc bật, ví đang có được ghi thành số dư đầu của sổ cái. Chip người chơi tự sửa từ trước vẫn nằm trong ví và không phân biệt được. Muốn đặt lại thì phải làm **trước hoặc trong** lần bật đầu, vì sau đó người chơi đã thắng thua trên số chip này.
 
 ## Phát hiện phải xử lý trước
 1. **Lỗi nhân chip khi hoàn mẻ cá.** Đã sửa ở bước 1 (`caDo` trong `vi.js`): chỉ hoàn viên còn bay.
-2. **Tắt cờ làm kẹt chip.** Vẫn đúng. Chip của ván `may:1` đã trừ, bí mật nằm ở bảng `choi_do` (`choi.js`), trình duyệt không chơi nốt được. Xử lý ở bước 8.
-3. **Bật lại sẽ ghi `khong_ro`.** Sổ cái ghi ngay khi mở. Đã có chế độ `noiLai` (bước 6); bước 8 quyết định lúc nào dùng.
-4. **`--vai-tro` và `--tat-2lop` tự gọi `create({ dir })`** (`main` trong `server.js`). Việc chuyển đổi không được nằm ngầm trong `create`.
-5. **Mã bản nhớ theo `MOI`** (`maBan` và `BAN` trong `server.js`), và LIVE chỉ gắn thuộc tính vào thẻ `<html>`, không chèn mã. Bật cờ phải đổi cả hai.
+2. **Tắt cờ làm kẹt chip.** Vẫn đúng. Chip của ván `may:1` đã trừ, bí mật nằm ở bảng `choi_do` (`choi.js`), trình duyệt không chơi nốt được. Đã xử lý ở bước 8: tắt cờ thì hoàn.
+3. **Bật lại sẽ ghi `khong_ro`.** Đã xử lý: `chuyenvi.js` mở sổ với `noiLai` khi dữ liệu từng bật rồi tắt.
+4. **`--vai-tro` và `--tat-2lop` tự gọi `create({ dir })`** (`main` trong `server.js`). Đã xử lý: chúng truyền cờ từ cấu hình; cờ khác trạng thái trong dữ liệu thì `create` từ chối, không tự chuyển.
+5. **Mã bản nhớ theo `MOI`** (`maBan` và `BAN` trong `server.js`), và LIVE chỉ gắn thuộc tính vào thẻ `<html>`, không chèn mã. Đã xử lý ở bước 7.
 6. **Form đăng ký sai chữ.** Đã sửa ở bước 4.
 7. **Bảng `gh_ngay` không có ở LIVE.** `choi.js` (`nhieuBuoc`, ván treo có cược thêm) ghi thẳng `INSERT INTO gh_ngay` khi `chan` ném lỗi có `extra.gioiHan` hoặc `extra.dungCuoc`. Chỉ `dev/gioihan.js` tạo bảng này.
    - LIVE không truyền `chan` thì chỗ đó không bao giờ chạy, nên bước 7 **không được truyền `chan`**.
    - Muốn có giới hạn hay tự ngừng cược ở LIVE thì phải chuyển câu ghi này thành hàm do nơi gọi truyền vào trước. Nếu không, ván treo sẽ báo lỗi thiếu bảng và người chơi không nhận được chip.
-8. **`g/choi.js` hỏi cam kết Casino Live** (`api/congbang/live`) mỗi lần đặt. LIVE không có đường đó nên mỗi lệnh đặt thêm một lượt 404. Bước 7 cần cho nó bỏ qua khi không phải DEV.
-9. **Nhãn `luc_tat`.** `phat-so.js` và `phat-dev.js` chưa biết lý do này, sẽ tính nhầm là chip phát ra. Hai tệp chỉ chạy ở DEV; phải thêm nhãn nếu mang báo cáo phát chip sang LIVE.
+8. **`g/choi.js` hỏi cam kết Casino Live** (`api/congbang/live`) mỗi lần đặt. LIVE không có đường đó nên mỗi lệnh đặt thêm một lượt 404. Đã xử lý: trang LIVE bỏ qua lượt hỏi này.
+9. **Nhãn `luc_tat`.** `phat-so.js` không tính là chip phát ra. `phat-dev.js` chưa có tên hiển thị cho nhãn này; chỉ cần khi mang trang báo cáo phát chip sang LIVE.
+10. **Tắt cờ có thể làm ví về 0.** Tab mở từ lúc bật chỉ gửi cài đặt, không gửi chip; máy chủ LIVE thường coi mục thiếu là 0. Đã chặn: dữ liệu từng bật rồi tắt thì bản lưu thiếu `chip` bị trả 409 kèm ví thật, và tab đó tự tải lại.
 
 ## Thiết kế
 - Cờ `MAY_CHU_GIU_CHIP=1`, thành `create({ giuChip })`. Chỉ `require` choi, vi, socai khi bật. `giuChip` đi cùng `dev` thì ném lỗi.
@@ -41,31 +44,37 @@
    - Chỉ truyền `noiLai` khi trạng thái đã lưu là **tắt**. Dùng sau một lần chạy có sổ thì chip không rõ nguồn sẽ bị giấu thành `luc_tat`.
    - `close` của `create` tự gọi `soCai.dong()`; `dev.js` không gọi riêng nữa.
    - Tắt cờ thì trigger của sổ còn trong dữ liệu và chỉ đánh dấu vào `so_cai_cho`, không ghi sổ.
-7. **Nối đường khi bật** (`server.js`, trong `create`), sau khi có `qt`.
-   - Gắn `taoChoi` (kèm cam kết) và `vi.gan`, đè `PUT /api/save`; gửi `khoaVi` ở `GET /api/state`. Không truyền `cuDev`, `chan`, `traVe`.
+7. **Nối đường khi bật** (`server.js`, trong `create`). (đã làm)
+   - `create({ giuChip: true })` gắn `taoChoi` (kèm cam kết) và `vi.gan`, đè `PUT /api/save`. Không truyền `cuDev`, `chan`, `traVe`. Đi cùng `dev` thì ném lỗi. Tắt thì không nạp tệp nào của chế độ này.
    - Đăng ký dùng `blank()` như DEV. Người mới vẫn có quà 500 chip (sự kiện `chao` trong `config.js`).
-   - Chèn `g/choi.js` cuối trang; mã bản tính theo cờ.
-   - Ở LIVE, bản lưu kèm số tiền khác thì trả 409 kèm ví thật. Hiện `PUT /api/save` trong `vi.js` trả thành công và ghi nghi vấn `ghi_vi`, tab cũ không biết.
-   - Mở sổ bằng `openDb(dir, { soCai: moSoCai, noiLai })`; `create` hiện chỉ truyền `laDev`.
-8. **Chuyển bật/tắt** (tệp mới `chuyenvi.js`), chỉ nhánh mở máy của `main()` gọi. Bảng một dòng ghi trạng thái, chỉ tạo khi bật lần đầu. `create` thấy trạng thái khác cờ thì từ chối chạy; `--vai-tro` truyền cờ từ cấu hình.
-9. **Gói LIVE.** `tep-live.js`: `G` thêm `choi.js`; `MAYCHU` thêm `choi.js`, `vi.js`, `socai.js`, `congbang.js`, `congbang-tinh.js`, `tinhlai.js`, `chuyenvi.js`. `dong-goi.js` không cần sửa.
+   - Chèn `g/choi.js` cuối `index.html`; mã bản tính riêng theo cờ.
+   - Bản lưu có số tiền khác ví thì trả 409 kèm ví thật và ghi nghi vấn `ghi_vi` (0 chip). Ngay sau khi bật, người chơi thật còn tab cũ cũng có thể bị ghi một dòng này.
+   - Mọi câu trả lời kèm ví (đăng nhập, đăng ký, 409, `/api/state`) đều nói ví có khóa hay không, nên tab mở từ trước tải lại ngay lần lưu đầu, cả khi bật lẫn khi tắt.
+8. **Chuyển bật/tắt** (`chuyenvi.js`), chỉ nhánh mở máy của `main()` gọi. (đã làm)
+   - Trạng thái nằm ở bảng `giu_chip` một dòng, chỉ có từ lần bật đầu. `create` thấy trạng thái khác cờ thì từ chối chạy.
+   - Có chương trình khác đang mở dữ liệu (máy chủ cũ chưa tắt) thì không chuyển.
+   - Sao lưu thành `sao-luu/omegavi-*.db`, thử khôi phục, rồi mới chuyển. Bản này không bị lịch tự động xóa.
+   - Các lệnh không đụng tới ví (`--tao-admin`, `--sao-luu`, `--kiem-nhat-ky`, `--thu-khoi-phuc`) chạy được ở cả hai chế độ.
+9. **Gói LIVE.** (đã làm) Tệp mới khai trong `MAYCHU` của `tep-live.js`; `g/choi.js` khai riêng ở `GIU_CHIP` để cờ tắt thì vẫn trả 404.
 10. **Diễn tập** trên bản chép dữ liệu, đo tải, cập nhật `HUONG-DAN.md`. Không bật.
 
 ## Chuyển tài khoản cũ
 **Bật (tắt → bật):**
 - Sao lưu trước; hỏng thì không mở máy.
-- Trong một giao dịch: ghi ví hiện có thành `dau`, hoàn ván trình duyệt giữ (`hoanvan`), xóa ván đó, tăng `ver` **mọi** người, ghi trạng thái.
+- Trong một giao dịch: ghi ví hiện có thành `dau` (lần bật sau: phần chênh thành `luc_tat`), hoàn ván trình duyệt giữ (`hoanvan`), xóa ván đó, tăng `ver` **mọi** người, ghi trạng thái.
 - Tab cũ gửi ví cũ sẽ gặp 409. Sập giữa chừng thì hủy hết; chạy lại không hoàn hai lần.
-- Hoàn xong mà ví vượt số an toàn thì dừng và báo. Hiện `vi.js` đóng ván, không hoàn và ghi nghi vấn `van_ket`.
+- Hoàn xong mà ví vượt số an toàn thì đóng ván, không hoàn và ghi nghi vấn `van_ket`. Không dừng cả lần chuyển như kế hoạch đầu, vì số cược do trình duyệt khai: một người khai bừa sẽ chặn được cả trang.
 - `lv_vi` không đụng tới: Casino Live tự hoàn cược treo (`hoan` trong `live.js`).
 
 **Tắt (bật → tắt):**
-- Trong một giao dịch: hoàn tiền cược của ván trong `choi_do` theo `tongDat`, bỏ qua dòng chỉ có `nho`. Mẻ cá không hoàn vì chip đã chốt từng loạt, chỉ đóng mẻ và ghi sổ.
-- Xóa dòng `choi_do` và `w.live`, tăng `ver`. Giữ `choi_van` và `so_cai`.
+- Cũng sao lưu trước. Trong một giao dịch: hoàn tiền cược của ván trong `choi_do` theo `tongDat`, bỏ qua dòng chỉ có `nho`. Ván đã chốt kết quả mà ví chưa chứa nổi (`treo`) thì trả đúng kết quả đó. Mẻ cá không hoàn vì chip đã chốt từng loạt, chỉ đóng mẻ và ghi thống kê, không rút nổ hũ của mẻ. Dây diều đang bay được hoàn cược dù có thể đã đứt.
+- Xóa dòng `choi_do` và các ván máy chủ giữ trong `w.live`, tăng `ver`. Giữ `choi_van` và `so_cai`.
 - Sau đó ví lại do trình duyệt khai, **chip sửa được như cũ**; bật lại không gột được chip giả.
 - Muốn lùi về mã cũ thì phải tắt cờ bằng mã mới trước.
 
 ## Test cần có
+Đã có ở `test/live-giuchip.test.js` và `test/chuyenvi.test.js`, trừ hai mục: bộ choi, vi, noilai chưa chạy trọn trên LIVE bật cờ; Chromium thật chạy bằng tay, chưa nằm trong bộ test.
+
 - **Cờ tắt:** giữ nguyên các bài LIVE trong `vi.test.js` ("LIVE chưa đổi"), `choi.test.js` ("ban LIVE khong co duong nay"), `congbang.test.js` ("LIVE khong co duong cam ket") và `DUONG` trong `tep-live.test.js`; không bảng, không đường mới.
 - **Cờ bật:** danh sách riêng = `DUONG` + `POST choi`, `GET choi/dieu`, `GET congbang/camket`, `POST quay`, `POST doidiem`, `GET admin/socai`, `GET admin/socai/nguoi`. `/dev` và `/api/dev/*` trả 404.
 - **Gói thật, cờ bật:** tự chạy, chơi được; không có `DEV_KICHBAN`, không `require` từ `dev/`.

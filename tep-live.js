@@ -16,7 +16,9 @@ const G = [
   // Ban dich, chi nap khi nguoi choi chon ngon ngu do
   ...'zhcn zhtw hi es fr ar bn pt ru id ja de ko th nl pap'.split(' ').map(m => `ngu${m}.js`),
 ];
-// CHUA thuoc LIVE nen co y khong khai: g/choi.js, choi.js, vi.js, socai.js, congbang.js, congbang-tinh.js, tinhlai.js (docs/live-may-chu-giu-chip.md, buoc 9)
-// Ma chay o may chu, khong bao gio phat ra trinh duyet
-const MAYCHU = ['server.js', 'cauhinh.js', 'tep-live.js', 'phongthu.js', 'quantri.js', 'live.js', 'soi.js', 'maychoi.js', 'saoluu.js', 'canhbao.js', 'nhatloi.js'];
-module.exports = { TRANG, G, MAYCHU };
+// Chi phuc vu va chen vao index.html khi bat MAY_CHU_GIU_CHIP (docs/live-may-chu-giu-chip.md). Co tat thi 404, du tep nam trong goi
+const GIU_CHIP = ['g/choi.js'];
+// Ma chay o may chu, khong bao gio phat ra trinh duyet. Dong hai: chi nap khi may chu giu chip
+const MAYCHU = ['server.js', 'cauhinh.js', 'tep-live.js', 'phongthu.js', 'quantri.js', 'live.js', 'soi.js', 'maychoi.js', 'saoluu.js', 'canhbao.js', 'nhatloi.js',
+  'chuyenvi.js', 'vi.js', 'choi.js', 'socai.js', 'congbang.js', 'congbang-tinh.js', 'tinhlai.js', ...GIU_CHIP]; // GIU_CHIP: de o day cho dong-goi.js chep theo
+module.exports = { TRANG, G, MAYCHU, GIU_CHIP };

@@ -3,6 +3,7 @@
 (() => {
   if (!('api' in (document.documentElement?.dataset || {}))) return;
   const DEV = document.documentElement.dataset.moi === 'DEV'; // captcha, so dien thoai va ma khoi phuc chi may chu DEV co
+  const LIVE = document.documentElement.dataset.moi === 'LIVE';
   let khoa = null; // vi khoa o may chu: { cai, ve } la cac muc duoc luu, con lai chi may chu doi (vi.js)
   let cur = null, ver = 0, guest = '', sent = '', dirty = false, timer = 0, busy = '', line = Promise.resolve(), cfgText = '', loi = false, daLuu = 0;
   // Tu quay tam dung khi ban luu chua len duoc may chu: qua 20 van mot lan luu thi soi.js ghi nghi van (mat mang that)
@@ -62,7 +63,9 @@
     save(); lobby();
   }
   function napVi(r) { cur = r.user; ver = r.ver; w = { ...blank(), ...r.w }; dirty = false; sent = chup(); loi = false; daLuu = w.played; }
+  // LIVE: cau tra loi nao kem ban luu cung noi vi co khoa khong (khoaVi). Quan trong khi chu trang vua bat hay tat: tab mo tu truoc phai tai lai, khong cho lan hoi trang thai ke tiep
   function adopt(r) {
+    if (LIVE) { khoa = r.khoaVi || null; if (buocTai(r.ban || '')) return; }
     const moi = cur?.id !== r.user.id; // vua dang nhap, hay mo lai sanh khi da dang nhap
     if (!cur) guest = JSON.stringify(w);
     napVi(r); boTreo(); stopTimer();
@@ -180,10 +183,11 @@
   let banMoi = null;
   const ranh = () => !$('dlg').open && !Object.values(w.live).some(v => v && (!v.done || v.mo === false));
   // Vi khoa ma trang khong co g/choi.js (tab mo tu truoc khi may chu giu chip, hay tep do tai hong): van choi o day khong vao vi that.
+  // Nguoc lai o LIVE: co g/choi.js ma vi khong con khoa (chu trang vua tat): lenh dat se 404.
   // Buoc tai lai, moi ma ban mot lan. Tai roi van thieu, hay khong nho duoc la da tai, thi thoi: chi bao o sanh de nguoi choi tu bam
-  const TAI = 'ov_tailai', thieu = () => !!khoa && !window.choiTro;
+  const TAI = 'ov_tailai', thieu = () => khoa ? !window.choiTro : LIVE && !!window.choiTro;
   function buocTai(ban) {
-    if (!khoa) return false;
+    if (!khoa && !thieu()) return false;
     try {
       if (!thieu()) sessionStorage.removeItem(TAI);
       else if (sessionStorage.getItem(TAI) !== ban) { sessionStorage.setItem(TAI, ban); if (sessionStorage.getItem(TAI) === ban) { location.reload(); return true; } }

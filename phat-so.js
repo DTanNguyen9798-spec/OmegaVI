@@ -5,7 +5,7 @@ const ngayCua = t => new Date(t).toLocaleDateString('sv'); // theo gio may chu, 
 
 const moc = (d, them) => { const x = new Date(`${d}T00:00:00`); x.setDate(x.getDate() + them); return x.getTime(); };
 const mocSoCai = q => q('SELECT day FROM so_cai_moc').get().day;
-// Dong so cai gop theo ngay, nguoi, nguon (cung ten voi so nguon). Cuoc va thang (van:), ban Casino Live, hoan van do khong phai phat hay thu.
+// Dong so cai gop theo ngay, nguoi, nguon (cung ten voi so nguon). Cuoc va thang (van:), ban Casino Live, hoan van do, vi doi trong luc LIVE tat so cai (luc_tat: gom ca thang thua) khong phai phat hay thu.
 // 'dau' cua tai khoan may la chip cap cho may. 'khong_ro' giu nguyen de lo ra. Tai khoan xoa han: loai lay tu so_cai_loai.
 // 'epbai:' bo qua, docPhat lay tu so nguon: so cai ghi tung BUOC (dat, tra) va buoc truoc khi bi ep mang ten 'van:', nen khong ra lai lo tung van
 function dongSoCai(q, a, b, pid) {
@@ -14,7 +14,7 @@ function dongSoCai(q, a, b, pid) {
       CASE WHEN s.lydo = 'dau' AND COALESCE(p.loai, x.loai) = 'may' THEN 'capmay' ELSE s.lydo END nguon,
       s.dv, TOTAL(MAX(s.so, 0)) vao, TOTAL(MAX(-s.so, 0)) ra
     FROM so_cai s LEFT JOIN players p ON p.id = s.pid LEFT JOIN so_cai_loai x ON x.pid = s.pid
-    WHERE s.at >= ? AND s.at < ? ${pid === null ? '' : 'AND s.pid = ?'} AND s.lydo NOT LIKE 'van:%' AND s.lydo NOT LIKE 'epbai:%' AND s.lydo NOT IN ('live', 'hoanvan') AND s.so <> 0
+    WHERE s.at >= ? AND s.at < ? ${pid === null ? '' : 'AND s.pid = ?'} AND s.lydo NOT LIKE 'van:%' AND s.lydo NOT LIKE 'epbai:%' AND s.lydo NOT IN ('live', 'hoanvan', 'luc_tat') AND s.so <> 0
     GROUP BY 1, 2, 5, 6`).all(a, b, ...(pid === null ? [] : [pid]));
 }
 
