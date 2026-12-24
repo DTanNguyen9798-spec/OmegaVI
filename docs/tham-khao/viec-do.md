@@ -110,3 +110,27 @@ Phạm vi: mọi số tiền là giả lập và ghi rõ như vậy trên màn h
 - Phông Google nạp bằng `phong.js`, không đặt `<link>` ngoài trong trang nữa: máy chủ phông chậm từng làm sảnh đứng hơn 20 giây. Trang html mới cũng dùng `phong.js` (có test giữ).
 - Đo trên Edge cỡ điện thoại, giả lập 4G chậm: nền các ô đủ sau khoảng 7 giây (trước 7,5 đến 10). Chưa đo trên điện thoại thật.
 - Còn làm được: nén hoặc tách hình rồng, phượng (1,7 MB); để phông ngay trên máy chủ của game.
+
+## BÀN GIAO CHO CLOUD (24/12 tối, chủ dự án tắt máy) - đọc mục này trước, mục trên là lịch sử
+Bản gộp chung: hình + nạp, rút mô phỏng, VIP + cloud tới `80fc7e2`. Hai nhánh `claude/dung-hinh-local` và `claude/nap-rut-mo-phong` nay cùng một nội dung; câu "chưa gộp với nhau" ở mục trên đã cũ. Agent Opus review bản gộp (`ec1fb1d`): đạt.
+
+Test bản cuối: 734/734 (chạy chia ba phần). Một lượt trước đó `test/choi.test.js` treo hơn 8 phút khi máy đang tải nặng, chạy lại ba lần đều đạt; chưa rõ nguyên nhân, gặp lại thì soi tệp này.
+
+Xong trong bản này:
+- Người thứ hai duyệt lệnh lớn: giữ phần chặt của cả hai bên (`phongthu.js`, `server.js`). Lệnh nạp, rút, thẻ cào đi chung đường duyệt với kiểm "không cộng nhiều hơn số đã xin".
+- `datk.js`: bộ dò thông đồng tính cả bàn VIP (`BAN` của `naprut.js`), có test. Dòng này sửa SAU review, chưa có agent khác xem.
+- `qt-datk.html` dùng `phong.js`. Trang html mới cũng phải vậy, có test giữ.
+
+Làm tiếp, theo thứ tự:
+1. Gộp `claude/dung-hinh-local` vào nhánh làm việc của cloud (cloud có 8 commit sau `80fc7e2`, chưa gộp ở máy). Chạy đủ `node --test`; agent Opus review chỗ đụng chip và quyền, kèm dòng `datk.js` ở trên.
+2. Lệnh chờ duyệt có từ trước khi có cột `n`: bị từ chối với câu "Số dư đã đổi", chưa đúng lý do. Vẫn an toàn, chỉ sửa câu báo.
+3. Nén hoặc tách hình rồng, phượng ở bảng quảng cáo (1,7 MB), không giảm chất lượng nhìn thấy.
+4. Việc hình còn yếu: `slcuoi` rối ở 64 px, `slbanh` và `slbuoi` viền gãy góc; mũ, cuốc ở ô Leo Tháp; chữ "Lộc" ở ô Vòng Quay tối.
+
+Chờ chủ dự án, đừng tự chọn:
+- Ngưỡng 10 triệu chip/ngày tính theo từng người nhận, chia nhiều tài khoản thì qua. `datk.js` chỉ cảnh báo khi chung trình duyệt. Muốn chặn cần thêm ngưỡng tổng cả ngày.
+- Nhịp bắn chung; nhân vật Bụi Đỏ, Mỏ Vàng, Xưởng Kẹo.
+- Người bản xứ soát bản dịch, nhất là Papiamento. Thử trên điện thoại thật.
+
+Đã chốt, đừng hỏi lại: chip quà vẫn rút được (giả lập); hạng VIP không trừ phần đã rút; khôi phục tài khoản "bị chiếm" giữ như cũ.
+Nạp, rút chỉ ở DEV và là giả lập; không đưa lên LIVE khi chủ dự án chưa xem xét.

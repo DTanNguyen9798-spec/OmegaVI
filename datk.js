@@ -1,7 +1,7 @@
 // Nhieu tai khoan mot nguoi va thong dong an hoa hong, ma, qua. CHI ban DEV (dev.js THEM).
 // Luu TOI THIEU: ma bam co khoa bi mat cua dai mang (PT.mang) va cua mot so ngau nhien trong cookie, kem NGAY, giu 30 ngay.
 // Khong luu dia chi mang, trinh duyet hay gio. Chi canh bao va khoa thuong khi quan tri bam; khong tu tru chip, khong tu khoa.
-const crypto = require('node:crypto'), PT = require('./phongthu.js');
+const crypto = require('node:crypto'), PT = require('./phongthu.js'), { BAN } = require('./naprut.js'); // BAN: ban VIP theo luat cua ban nao
 const NGAY = 864e5, GIU = 30, COOKIE = 'ov_may_dev';
 const TEP = { '/qt-datk.html': 'qt-datk.html', '/qt-datk.js': 'qt-datk.js', '/gioithieu.css': 'gioithieu.css' };
 // Cac cap cua doi nhau tren ban Live: hai tai khoan om hai ben thi gan nhu khong mat gi ma van tinh doanh so
@@ -87,7 +87,7 @@ function gan({ store, Err, admin, getPlayer, reason, qt, bao }) {
         const k = `${x.x},${x.y}`, o = cap.get(k) ?? cap.set(k, { ids: [x.x, x.y], chung: 0, doi: 0, chip: 0, chipDoi: 0 }).get(k), a = JSON.parse(x.ca), b = JSON.parse(x.cb);
         o.chung++; o.chip += x.dat;
         // So phan LECH giua hai cua: dat them vai chip o cua ben kia khong che duoc
-        const n = (DOI[x.ban] ?? []).reduce((n, [s, t]) => { const p = (a[s] || 0) - (a[t] || 0), r = (b[s] || 0) - (b[t] || 0); return p * r < 0 ? n + Math.min(Math.abs(p), Math.abs(r)) : n; }, 0);
+        const n = (DOI[BAN[x.ban] ?? x.ban] ?? []).reduce((n, [s, t]) => { const p = (a[s] || 0) - (a[t] || 0), r = (b[s] || 0) - (b[t] || 0); return p * r < 0 ? n + Math.min(Math.abs(p), Math.abs(r)) : n; }, 0);
         if (n) { o.doi++; o.chipDoi += n; }
       }
       for (const [k, o] of cap) {
