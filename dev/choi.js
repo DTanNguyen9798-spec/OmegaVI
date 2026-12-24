@@ -18,16 +18,33 @@
     return datGoc(tro, cuoc, uid);
   };
   // Casino Live (g/live.js dung chung voi LIVE nen khong sua o do): lenh dat kem cam ket cua van va hat cua may nay, moi van mot hat
+  // Ghi cam ket va hat da gui vao may nay de trang /toi doi chieu voi bien lai: may chu doi hat sau van thi lo ra. Khoa: ma van (tro nhieu buoc: ma cua lenh mo van); banvip-web.js ghi cung kho
+  const luuCamKet = (ma, moi) => {
+    try {
+      let kho; try { kho = JSON.parse(localStorage.getItem('ov_camket')); } catch { }
+      const { [ma]: cu, ...con } = kho ?? {};
+      localStorage.setItem('ov_camket', JSON.stringify(Object.fromEntries([...Object.entries(con), [ma, moi]].slice(-300))));
+      return cu;
+    } catch { } // het cho hay bi chan: van dat binh thuong, /toi bao khong doi chieu duoc
+  };
   const layGoc = window.fetch?.bind(window), live = {};
   if (layGoc) window.fetch = async (url, o) => {
+    if (url === '/api/choi') try {
+      const { ma, tro, cuoc } = JSON.parse(o.body), me = w.live[tro];
+      if (cuoc.camKet && !(['ban', 'phao'].includes(cuoc.viec) && me?.may && !me.done)) luuCamKet(ma, { c: cuoc.camKet, h: cuoc.hatKhach }); // me ca dang do dung hat cua lenh mo me, khong phai cam ket vua lay
+    } catch { }
     if (url !== '/api/live/dat') return layGoc(url, o);
+    let ma, cu;
     try {
       const b = JSON.parse(o.body);
       if (live[b.ban]?.van !== b.van) live[b.ban] = { ...await (await layGoc(`/api/congbang/live?ban=${b.ban}`, { signal: o.signal })).json(), hat: Array.from(crypto.getRandomValues(new Uint8Array(16)), x => x.toString(16).padStart(2, '0')).join('') };
       const k = live[b.ban];
       if (k.van === b.van) o = { ...o, body: JSON.stringify({ ...b, camKet: k.camKet, hatKhach: k.hat }) };
+      if (k.van === b.van && k.camKet) cu = luuCamKet(ma = `live:${b.ban}:${b.van}`, { c: k.camKet, h: k.hat });
     } catch { } // mat mang: may chu van cam ket, chi la may nay khong gop hat
-    return layGoc(url, o);
+    const r = await layGoc(url, o);
+    if (cu && r.status >= 400 && r.status < 500) luuCamKet(ma, cu); // lenh them bi tu choi: may chu con giu hat cua lenh truoc
+    return r;
   };
   // Muc tra va muc hu man choi dang hien: may chu tu choi neu quan tri vua doi
   const hien = tro => ({ tile: TILE.nay[tro] ?? null, hu: TILE.hu[tro] ? { n: TILE.hu[tro].n, x: TILE.hu[tro].x } : null });

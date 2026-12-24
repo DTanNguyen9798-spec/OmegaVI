@@ -5,18 +5,20 @@ window.addEventListener('toiSanSang', async ({ detail: { uid, api, tao, vi, gio,
   function ve(d) {
     o.textContent = '';
     o.append(tao('h2', 'Giới hạn của tôi'), tao('p', `Hôm nay: đã cược ${vi(d.homNay.dat)} chip, chơi khoảng ${d.homNay.phut} phút. Siết giới hạn áp ngay; nới hoặc bỏ phải chờ ${d.choMs / 864e5} ngày. Máy chủ chặn đặt thêm, ván đang dở vẫn chơi nốt được. Thời gian tính giữa các lần cược cách nhau không quá 5 phút.`, 'mo'));
-    const f = tao('form'), o2 = {};
+    const f = tao('form'), o2 = {}, cham = new Set(), gui = muc => api('POST', 'gioihan', { uid, muc }).then(ve, loi); // cham: o nguoi choi da go vao
     for (const [k, ten] of Object.entries(TEN)) {
       const l = tao('label', ten), i = tao('input'); i.type = 'number'; i.min = 1; i.step = 1; i.inputMode = 'numeric'; i.value = d.muc[k] ?? ''; i.placeholder = 'không giới hạn';
       o2[k] = i; l.append(i);
       if (d.cho[k]) l.append(tao('span', `Đang chờ: ${d.cho[k].gt === null ? 'bỏ giới hạn' : vi(d.cho[k].gt)}, áp từ ${gio(d.cho[k].tu)}`, 'mo'));
+      i.oninput = () => cham.add(k);
       f.append(l);
+      if (d.cho[k]) { const huy = tao('button', 'Hủy yêu cầu này, giữ mức đang áp'); huy.type = 'button'; huy.onclick = () => gui({ [k]: d.muc[k] }); f.append(huy); }
     }
     f.append(tao('button', 'Lưu giới hạn'));
     f.onsubmit = e => {
       e.preventDefault();
-      const muc = Object.fromEntries(Object.entries(o2).filter(([k, i]) => i.value !== String(d.muc[k] ?? '')).map(([k, i]) => [k, i.value === '' ? null : Number(i.value)]));
-      if (Object.keys(muc).length) api('POST', 'gioihan', { uid, muc }).then(ve, loi);
+      const muc = Object.fromEntries(Object.entries(o2).filter(([k, i]) => i.value !== String(d.muc[k] ?? '') || (d.cho[k] && cham.has(k))).map(([k, i]) => [k, i.value === '' ? null : Number(i.value)]));
+      if (Object.keys(muc).length) gui(muc); // go lai dung muc dang ap: huy yeu cau noi dang cho
     };
     o.append(f, tao('h2', 'Tự khóa đặt cược'));
     if (d.khoa) o.append(tao('p', `Đang khóa tới ${gio(d.khoa)}.`, 'ep'));

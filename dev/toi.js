@@ -38,6 +38,11 @@
   }
 
   const NHAN = { kiem_duoc: ['Đã mở hạt: kiểm được', 'ok'], ep: ['VÁN BỊ ÉP: kết quả do quản trị sắp, không phải ngẫu nhiên', 'ep'], dang_choi: ['Đang chơi: hạt chưa mở', 'mo'], khong_co: ['Ván cũ, không có cam kết', 'mo'], hoan: ['Ván bị ngắt: đã hoàn chip, không rút kết quả', 'mo'] };
+  const DOI = {
+    khop: ['Cam kết và hạt của bạn khớp với bản máy này lưu lúc đặt.', 'ok'],
+    khac: ['KHÔNG KHỚP VỚI BẢN MÁY NÀY LƯU LÚC ĐẶT: cam kết hoặc hạt trong biên lai đã khác lúc bạn đặt. Đừng tin kết quả kiểm lại của ván này.', 'ep'],
+    khong_luu: ['Không đối chiếu được: máy này không có bản lưu cam kết của ván (đặt ở máy khác, ván đã cũ, hoặc đã xóa dữ liệu trang). Nếu máy chủ đổi hạt sau ván thì trang này không phát hiện được.', 'mo'],
+  };
   const nhan = t => tao('div', ...NHAN[t]);
   async function chiTiet(van, o) {
     const b = await api('GET', 'bienlai/mot?van=' + encodeURIComponent(van)), c = b.congBang;
@@ -45,15 +50,23 @@
     o.append(tao('div', `Mã ván: ${b.van}`, 'mo'), tao('div', `Đặt ${vi(b.dat)}, nhận ${vi(b.tra)}${b.hu ? ` (trong đó nổ hũ ${vi(b.hu)})` : ''}. ${b.live ? 'Lãi lỗ ở ví bàn Live' : 'Sổ cái'}: ${b.lai >= 0 ? '+' : ''}${vi(b.lai)}${b.soSau === null ? '' : `, số dư sau ${vi(b.soSau)}`}.`),
       tao('div', b.live ? (b.khop ? 'Sổ bàn Live khớp với ván.' : 'SỔ BÀN LIVE KHÔNG KHỚP VỚI VÁN.') : b.khop ? 'Sổ cái khớp với ván.' : 'SỔ CÁI KHÔNG KHỚP VỚI VÁN.', b.khop ? 'ok' : 'ep'),
       tao('pre', b.live ? 'Casino Live giữ chip ở ví bàn, không ghi từng ván vào sổ cái.' : b.dong.map(d => `#${d.id}  ${gio(d.at)}  ${d.so >= 0 ? '+' : ''}${vi(d.so)}  ${d.lydo}  → ${vi(d.sau)}`).join('\n') || 'Không có dòng sổ: ván hoà vốn, số dư không đổi.'));
+    if (b.cat) o.append(tao('div', `Ván dài ${vi(b.soBuoc)} lượt: phần sổ cái và phần cược chỉ liệt kê ${b.buoc.length} lượt đầu. Tổng tiền ở trên tính đủ cả ván.`, 'mo'));
+    // Tro nhieu buoc luu theo ma cua lenh mo van, la buoc dau
+    let kho; try { kho = JSON.parse(localStorage.getItem('ov_camket')); } catch { }
+    const luu = kho?.[b.van] ?? kho?.[b.buoc[0]?.ma], dc = T.doiChieu(luu, b);
+    if (dc) o.append(tao('div', ...DOI[dc]));
+    if (dc === 'khac') o.append(tao('pre', `Máy này đã lưu lúc đặt:\nCam kết: ${luu.c}\nHạt của bạn: ${luu.h}`));
     if (c.camKet) o.append(tao('pre', `Cam kết: ${c.camKet}\nHạt máy chủ: ${c.hat ?? '(chưa mở)'}\n${b.live ? `Hạt của bạn: ${c.hatCuaBan || '(không góp)'}\nHạt của cả bàn: ${c.hatKhach ?? '(chưa mở)'}` : `Hạt của bạn: ${c.hatKhach || '(không góp)'}`}\nBạn nhận cam kết trước khi đặt: ${c.thay ? 'có' : 'không'}`));
     o.append(tao('pre', `Cược: ${b.buoc.map(x => JSON.stringify(x.cuoc)).join('\n      ')}\nKết quả: ${JSON.stringify(b.kq)}`));
     if (c.trangThai !== 'kiem_duoc') return;
     const nut = tao('button', 'Kiểm lại trên máy này'), ra = tao('div');
     nut.onclick = () => kiem(c).then(r => {
       ra.textContent = '';
-      ra.append(tao('div', r.camKetKhop ? 'Hạt đúng với cam kết.' : 'HẠT KHÔNG ĐÚNG VỚI CAM KẾT.', r.camKetKhop ? 'ok' : 'ep'),
+      ra.append(tao('div', r.camKetKhop ? 'Hạt đúng với cam kết ghi trong biên lai.' : 'HẠT KHÔNG ĐÚNG VỚI CAM KẾT GHI TRONG BIÊN LAI.', r.camKetKhop ? 'ok' : 'ep'),
         tao('div', r.sai ? `${r.sai} số KHÔNG khớp.` : `${c.rut.length} số ngẫu nhiên tính lại đều khớp${c.cat ? ' (mẻ dài: chỉ ghi phần đầu)' : ''}.`, r.sai ? 'ep' : 'ok'),
-        tao('pre', 'Các số theo thứ tự rút (số trong khoảng 0 tới n−1):\n' + c.rut.map(([n, so]) => `${so}/${n}`).join('  ')));
+        tao('pre', 'Các số theo thứ tự rút (số trong khoảng 0 tới n−1):\n' + c.rut.map(([n, so]) => `${so}/${n}`).join('  ')),
+        tao('div', 'Trang này chỉ kiểm hạt và dãy số. Trang chưa tính lại kết quả và tiền trả theo luật trò từ dãy số đó.', 'mo'));
+      if (dc === 'khac') ra.append(tao('div', ...DOI.khac));
       if (c.hatCuaBan) ra.append(tao('div', r.thieu ? 'HẠT CỦA BẠN KHÔNG CÓ TRONG HẠT CỦA VÁN.' : 'Hạt của bạn có trong hạt của ván. Hạt của người khác bạn không kiểm được.', r.thieu ? 'ep' : 'ok'));
       const d = boBai(c.rut);
       if (d) ra.append(tao('pre', 'Bộ bài sau khi xáo (máy chủ chia từ bộ này):\n' + d.join(' ')));

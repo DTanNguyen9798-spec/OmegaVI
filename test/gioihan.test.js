@@ -133,3 +133,21 @@ test('Casino Live: xoa cuoc truoc khi khoa thi khong tinh vao tong cuoc ngay; va
   b.van -= 2 * 864e5; app.q('UPDATE lv_cuoc SET van = ? WHERE pid = ?').run(b.van, a.id);
   assert.equal((await xoa()).status, 200); assert.equal(await homNay(), 80);
 });
+
+test('trang /toi: dang cho noi thi go lai muc cu hoac bam huy deu huy duoc; chi sua o khac thi yeu cau van con', async t => {
+  const { nguoi } = await mo(t), a = await nguoi('gh_8'), nghe = {};
+  const tao = (ten, chu = '') => ({ ten, chu, con: [], gt: '', get value() { return this.gt; }, set value(v) { this.gt = String(v); }, append(...x) { this.con.push(...x); }, set textContent(_) { this.con = []; }, tim(f) { return f(this) ? this : this.con.reduce((k, c) => k || c.tim?.(f), null); } }), o = tao('section');
+  require('node:vm').runInNewContext(fs.readFileSync(path.join(__dirname, '../dev/toi-gioihan.js'), 'utf8'), { window: { addEventListener: (k, f) => { nghe[k] = f; } }, document: { getElementById: () => o, createTextNode: chu => ({ chu }) }, confirm: () => true });
+  let gui = 0, xong = Promise.resolve(); const loi = [];
+  const api = (m, p, b) => { if (m === 'POST') gui++; return xong = a.goi(m, p, b).then(r => { if (r.status !== 200) throw new Error(r.json.error); return r.json; }); };
+  await a.dat({ moiVan: 1000 }); await a.dat({ moiVan: 5000 });
+  await nghe.toiSanSang({ detail: { uid: a.id, api, tao, vi: String, gio: String, loi: e => loi.push(e) } });
+  const yen = async () => { await xong; await new Promise(r => setImmediate(r)); }, cho = async () => (await a.goi('GET', 'gioihan')).json.cho.moiVan?.gt;
+  const go = (i, v) => { const n = o.tim(x => x.ten === 'form').con.filter(x => x.ten === 'label')[i].tim(x => x.ten === 'input'); n.value = v; n.oninput(); }, luu = async () => { o.tim(x => x.ten === 'form').onsubmit({ preventDefault() {} }); await yen(); };
+  await yen(); await luu(); assert.equal(gui, 0); assert.equal(await cho(), 5000);
+  go(1, '9000'); await luu(); assert.equal(gui, 1); assert.equal(await cho(), 5000);
+  go(0, '1000'); await luu(); assert.equal(gui, 2); assert.equal(await cho(), undefined);
+  await a.dat({ moiVan: null }); await nghe.toiSanSang({ detail: { uid: a.id, api, tao, vi: String, gio: String, loi: e => loi.push(e) } }); await yen(); assert.equal(await cho(), null);
+  o.tim(x => x.chu?.startsWith?.('Hủy yêu cầu')).onclick(); await yen();
+  assert.equal(await cho(), undefined); assert.equal((await a.goi('GET', 'gioihan')).json.muc.moiVan, 1000); assert.deepEqual(loi, []);
+});

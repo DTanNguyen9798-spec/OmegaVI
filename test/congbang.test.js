@@ -214,7 +214,7 @@ function trangVip(goi) {
     fetch: async u => ({ json: async () => (await goi(u.replace('/api/', ''))).json }), document: { querySelectorAll: s => s === '[data-cua]' ? Object.values(nut) : [] },
     localStorage: { getItem: k => kho.get(k) ?? null, setItem: (k, v) => kho.set(k, v) }, EventSource: class { addEventListener(t, f) { sk[t] = f; } close() {} } };
   require('node:vm').runInNewContext(fs.readFileSync(path.join(__dirname, '..', 'banvip-web.js'), 'utf8'), c);
-  return { $, nut, bao, kho, nho: () => JSON.parse(kho.get('ov_camket') ?? '{}'), sk: (t, d) => sk[t]({ data: JSON.stringify(d) }), cho: (ms = 30) => new Promise(r => setTimeout(r, ms)) };
+  return { $, nut, bao, kho, nho: () => JSON.parse(kho.get('ov_camket') ?? '{}'), sk: (t, d) => sk[t]({ data: JSON.stringify(d) }), cho: async (ms = 30) => { await new Promise(r => setTimeout(r, ms)); for (let i = 0; i < 1000 && !sk.chup; i++) await new Promise(r => setTimeout(r, 10)); } }; // may tai nang: doi trang mo xong kenh nghe
 }
 const CHUP = { pha: 'dat', van: 1, con: 9000, kq: null, cau: [] };
 
