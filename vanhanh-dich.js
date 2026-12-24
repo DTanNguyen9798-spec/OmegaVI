@@ -235,6 +235,7 @@ Vượt giới hạn mỗi ván bạn đã đặt: # chip.|Over the per-round li
 Vượt giới hạn cược trong ngày bạn đã đặt: # chip, hôm nay đã cược #.|Over the daily betting limit you set: # chips; bet today: #.
 Bạn đã chơi đủ # phút bạn đặt cho hôm nay.|You have played the # minutes you set for today.
 Người chơi đang tự khóa đặt cược.|The player has locked their own betting.
+Bạn đang tự khóa đặt cược nên không mua được.|You have locked your own betting, so you cannot buy.
 Bạn đang tự khóa đặt cược nên không nạp được. Rút vẫn được.|You have locked your own betting, so you cannot top up. You can still withdraw.
 Vượt hạn mức trong ngày của người chơi.|Over the player's daily limit.
 Vượt hạn mức trong tháng của người chơi.|Over the player's monthly limit.

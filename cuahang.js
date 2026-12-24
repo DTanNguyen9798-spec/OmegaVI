@@ -1,11 +1,17 @@
 // Cua hang chip MO PHONG (docs/ke-hoach-van-hanh.md muc 3). Chi ban DEV. KHONG thu tien, KHONG noi cong thanh toan,
 // KHONG nhan so the hay thong tin tra tien: duong mua chi nhan dung cac truong trong MUA_TRUONG. Gia la "USD gia lap", luu bang xu (cent).
+const { dangKhoa } = require('./dev/gioihan.js');
 const NGAY = 864e5;
 // Goi theo ke hoach muc 3.2
 const GOI = [{ id: 'nho', ten: 'Gói Nhỏ', gia: 99, chip: 10000 }, { id: 'vua', ten: 'Gói Vừa', gia: 199, chip: 21000 }, { id: 'lon', ten: 'Gói Lớn', gia: 499, chip: 55000 },
   { id: 'ratlon', ten: 'Gói Rất lớn', gia: 999, chip: 115000 }, { id: 'lonnhat', ten: 'Gói Lớn nhất', gia: 1999, chip: 240000 }].map(g => ({ ...g, bat: true }));
 const TRAN = { ngay: 2000, thang: 10000 }; // tran chung moi tai khoan, muc 3.6
 const KHOA = { '24h': NGAY, '7d': 7 * NGAY, '30d': 30 * NGAY, mai: 1000 * 365 * NGAY };
+// Vi sao khong mua, nap duoc (chanMua). naprut.js dung lai cac cau nay
+const CHAN = {
+  tuoi: 'Người chơi chưa xác nhận từ 18 tuổi.', khoaQt: 'Tài khoản này đang bị khóa mua.', tuKhoa: 'Người chơi đang tự khóa mua.', tuKhoaCuoc: 'Người chơi đang tự khóa đặt cược.',
+  ngay: 'Vượt hạn mức trong ngày của người chơi.', thang: 'Vượt hạn mức trong tháng của người chơi.',
+};
 const KICHBAN = { ok: 'ok', cho: 'cho', huy: 'huy', loi: 'loi' }; // "Google gia lap" tra loi gi
 const LY = { thieuChip: 'Trả tiền mà không nhận chip', trung: 'Bị trừ hai lần', nham: 'Mua nhầm, chưa dùng', mot_phan: 'Mua nhầm, đã dùng một phần', duoi18: 'Người dưới 18 mua', nguoikhac: 'Người khác dùng máy để mua', nganhang: 'Đòi tiền qua ngân hàng', khac: 'Lý do khác' };
 const MUA_TRUONG = ['uid', 'ver', 'goi', 'key', 'kichban', 'lan2'];
@@ -34,11 +40,11 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt }) {
     const t = f => l.filter(f).reduce((s, d) => s + d.gia, 0);
     return { ngay: t(d => d.n === nay), thang: t(d => d.n.slice(0, 7) === nay.slice(0, 7)), lanNay: l.filter(d => d.n === nay && d.tt !== 'hoan').length };
   }
-  // Nap gia lap (naprut.js) tinh chung vao tran: nguonThem(pid, tu) tra [{ at, gia }]. chanMua: ly do khong cho mua hay nap, null la duoc
+  // Nap gia lap (naprut.js) tinh chung vao tran: nguonThem(pid, tu) tra [{ at, gia }]. chanMua: ly do khong cho mua, giao don cho, nap (ke ca the, cong tay), null la duoc. dangKhoa: tu khoa dat cuoc o trang Cua toi
   let nguonThem = () => [], kiemGoi = () => {}, chanHoan = () => {}; // chanHoan(pid): naprut.js bao loi khi con lenh rut cho.  kiemGoi(goi moi): naprut.js tu choi goi lam rut loi hon mua
   function chanMua(pid, gia) {
     const n = nguoi(pid), da = daMua(pid);
-    return !n.tuoi ? 'tuoi' : n.khoa_qt ? 'khoaQt' : n.khoa_den > Date.now() ? 'tuKhoa' : da.ngay + gia > n.ngay ? 'ngay' : da.thang + gia > n.thang ? 'thang' : null;
+    return !n.tuoi ? 'tuoi' : n.khoa_qt ? 'khoaQt' : n.khoa_den > Date.now() ? 'tuKhoa' : dangKhoa(q, pid) ? 'tuKhoaCuoc' : da.ngay + gia > n.ngay ? 'ngay' : da.thang + gia > n.thang ? 'thang' : null;
   }
   const dung = c => { if (c.body.uid !== c.player.id) mine(c); };
   // Cong chip vao vi va ghi vao so nguon de bao cao khop
@@ -54,7 +60,7 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt }) {
       const pid = c.player.id, n = nguoi(pid);
       return {
         goi: goiDs().filter(g => g.bat), tuoi: !!n.tuoi, han: { ngay: n.ngay, thang: n.thang }, cho: n.cho_luc ? { ngay: n.cho_ngay, thang: n.cho_thang, luc: n.cho_luc } : null, tran: TRAN,
-        daMua: daMua(pid), khoaDen: n.khoa_den > Date.now() ? n.khoa_den : 0, khoaLuon: n.khoa_den > Date.now() + 100 * 365 * NGAY, khoaQt: !!n.khoa_qt,
+        daMua: daMua(pid), khoaDen: n.khoa_den > Date.now() ? n.khoa_den : 0, khoaLuon: n.khoa_den > Date.now() + 100 * 365 * NGAY, khoaCuoc: dangKhoa(q, pid), khoaQt: !!n.khoa_qt,
         don: donDs('WHERE d.pid = ?', pid).slice(0, 50).map(({ id, at, ten, chip, gia, tt, thu }) => ({ id, at, ten, chip, gia, tt, ttTen: TT[tt], thu })),
       };
     }),
@@ -76,6 +82,7 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt }) {
       if (v === 'tuoi') loi(403, 'Hãy xác nhận bạn từ 18 tuổi trước khi mua.');
       if (v === 'khoaQt') loi(403, 'Tài khoản này đang bị khóa mua.');
       if (v === 'tuKhoa') loi(403, 'Bạn đang tự khóa mua.');
+      if (v === 'tuKhoaCuoc') loi(403, 'Bạn đang tự khóa đặt cược nên không mua được.');
       if (!g) loi(400, 'Gói này đang tạm ngừng.');
       if (v === 'ngay') loi(400, 'Gói này vượt hạn mức mua trong ngày của bạn.');
       if (v === 'thang') loi(400, 'Gói này vượt hạn mức mua trong tháng của bạn.');
@@ -123,6 +130,7 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt }) {
     'POST /api/admin/ch/cho': admin(c => {
       const d = motDon(c.body.don), r = reason(c); if (typeof c.body.duyet !== 'boolean') loi(400, 'Dữ liệu không hợp lệ');
       if (d.tt !== 'cho') loi(400, 'Đơn này không còn chờ.');
+      const v = c.body.duyet && chanMua(d.pid, 0); if (v) loi(400, `Không giao được. ${CHAN[v]}`); // gia 0: don cho da nam trong daMua
       q('INSERT INTO ch_xl VALUES(?, ?, ?, ?, ?)').run(d.id, Date.now(), c.admin.name, c.body.duyet ? 'ok' : 'huy', r);
       if (c.body.duyet) congChip(getPlayer(d.pid), d.chip);
       audit(c.admin.name, c.body.duyet ? 'Duyệt đơn chờ (mô phỏng)' : 'Hủy đơn chờ (mô phỏng)', `Đơn #${d.id} của ${d.nguoi}. Lý do: ${r}`);
@@ -166,4 +174,4 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt }) {
   };
   return { routes, chanMua, daMua, nguoi, goiDs, tinhThem: fn => { nguonThem = fn; }, khiDoiGoi: fn => { kiemGoi = fn; }, khiHoan: fn => { chanHoan = fn; } };
 }
-module.exports = { gan, GOI, TRAN };
+module.exports = { gan, GOI, TRAN, CHAN };
