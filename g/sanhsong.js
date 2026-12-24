@@ -160,10 +160,19 @@ function ssChipBay(s, tu, den, chu, lech = 0, n = 4) {
 }
 // Vung choi bai: chieu cao la, vi tri noi chia
 const ssCho = s => ({ h: s.rong ? s.H * .42 : s.u * .29, bo: s.rong ? [s.B.x + s.B.w * .9, s.H * .5] : [s.cx + s.u * .3, s.H * .3], w: s.rong ? Math.min(s.B.w * .6, s.H * 2.3) : s.u, x: s.rong ? s.B.x + s.B.w * .4 : s.cx });
+// Ban moi dung trong tro (banbai.py) dat tren nen cua tro: o vuong dung ban doc, bang rong dung ban ngang
+function ssBanMoi(s, id) {
+  ssCanh(s, id + '/nen', .3);
+  const i = ssImg(id + (s.rong ? '/ban_ngang' : '/ban_doc'));
+  if (!i) return;
+  const { x, w } = ssCho(s), bw = s.rong ? Math.max(w * 1.3, s.H * 2.1) : s.W * 1.06, bh = s.H * (s.rong ? .99 : .8);
+  s.c.drawImage(i, (s.rong ? x : s.cx) - bw / 2, s.H * (s.rong ? .005 : .09), bw, bh);
+}
 function ssTienLen(s) {
-  ssBan(s, '#14704a', '#052417'); ssNha(s);
+  ssBanMoi(s, 'tienlen');
+  for (const d of [-1, 1]) ssAnh(s.c, 'tienlen/den', s.cx + d * (s.rong ? ssCho(s).w * .66 : s.W * .41), s.H * .16, s.H * (s.rong ? .3 : .2), Math.sin(s.t * 2.2 + d) * .1);
   const c = s.c, { h, bo, w, x } = ssCho(s), T = 4.2, v = s.t % T, ra = 1 - ssEm(ssTron(v, T - .45, .45));
-  const tay = ['3s', '7d', '9c', 'Jh', 'Qs', 'As', '2h'], giua = [['4s', '5h', '6d', '7c'], ['8d', '9h', '10s', 'Jc'], ['2s', '2d']];
+  const tay = ['*3s', '*7d', '*9c', '*Jh', '*Qs', '*As', '*2h'], giua = [['*4s', '*5h', '*6d', '*7c'], ['*8d', '*9h', '*10s', '*Jc'], ['*2s', '*2d']];
   giua.forEach((bo3, n) => bo3.forEach((la, i) => {
     const d = v - .9 - n * .8 - i * .03, p = ssTron(d, 0, .24);
     if (!p) return;
@@ -223,9 +232,9 @@ function ssPoker(s) { // go mun, khay 5 o cuon roi dung, la thang bung quat giua
   if (v > 2.6 && v < 3.8) ssNo(c, cx, s.H * .34, s.u * .55, (v - 2.6) / 1.2, n, 14);
 }
 function ssXiDach(s) {
-  ssBan(s, '#0f6b3c', '#04200f'); ssNha(s);
+  ssBanMoi(s, 'xidach');
   const c = s.c, { h, bo, w, x } = ssCho(s), T = 4, v = s.t % T, thu = ssEm(ssTron(v, T - .45, .45));
-  const bai = [['7c', 0, -.5, .1, 2.2], ['10d', 0, .5, .4, 2.4], ['As', 1, -.6, .25, .8], ['5h', 1, .1, .55, 1.05], ['5d', 1, .8, 1.5, 1.85]];
+  const bai = [['*7c', 0, -.5, .1, 2.2], ['*10d', 0, .5, .4, 2.4], ['*As', 1, -.6, .25, .8], ['*5h', 1, .1, .55, 1.05], ['*5d', 1, .8, 1.5, 1.85]];
   bai.forEach(([la, hang, d, td, tl], i) => {
     const den = [x + d * h * (s.rong ? .9 : .65), s.H * (hang ? (s.rong ? .7 : .65) : (s.rong ? .25 : .36))];
     ssBay(c, la, bo, [ssLon(den[0], bo[0] - w, thu), ssLon(den[1], bo[1], thu)], h, ssTron(v, td, .3), ssTron(v, tl, .25) * (1 - thu), d * .12, hang && v > 2.7 ? .6 + .4 * Math.sin(v * 14) : 0);

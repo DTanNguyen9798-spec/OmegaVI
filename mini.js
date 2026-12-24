@@ -260,7 +260,7 @@ PLAY.xocdia = (res = [1, 0, 1, 0], msg = 'Chạm vào cửa để đặt', xong 
     const cuoc = xdBets, ve = Object.keys(XD).filter(k => XD[k][2](n));
     xdBets = {}; settle('xocdia', total, back);
     PLAY.xocdia(r, `${n} đỏ ${4 - n} trắng, ${n % 2 ? 'Lẻ' : 'Chẵn'}. ${outcome(back - total)}`, { cuoc, ve });
-    hdDien(1700, 'shake', back - total, total, () => {
+    (window.xdDien || hdDien)(1700, 'shake', back - total, total, () => {
       // Dong xu nhay len, cua thua ve nha cai, cua trung ve vi
       document.querySelectorAll('.plate i').forEach((e, i) => { if (!hdTat()) hdDien2(e, [{ translate: '0px 0px' }, { translate: '0px -26px', scale: 1.2, offset: .4 }, { translate: '0px 0px' }], { duration: 340, delay: i * 70 }); });
       for (const k in cuoc) { const o = document.querySelector(`[data-xd="${k}"]`); if (ve.includes(k)) { if (back > total) hdNo(o, { n: 12 }); hdChip(o, HD_VI, { n: 5 }); } else hdChip(o, '.plate', { n: 2, nay: false }); }

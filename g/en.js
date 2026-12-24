@@ -1037,6 +1037,10 @@ Thêm số lượng chọn nhanh|More quick picks
 Quay bóng|Draw balls
 Bỏ qua hoạt cảnh|Skip animation
 Nặn bát|Squeeze the bowl
+Chẵn #|Even #
+Lẻ #|Odd #
+# đỏ #|# red #
+# trắng #|# white #
 Kéo bát để mở|Drag the bowl to open
 Các ván gần đây|Recent rounds
 Luật và bảng trả đầy đủ|Rules and full payouts
@@ -1133,9 +1137,30 @@ Chip nhận cho một dây ở mức đặt #, với # · # · # trái liền nh
 # dây cố định, tính từ cột ngoài cùng bên trái.|# fixed lines, counted from the leftmost column.
 Mỗi dây trả một lần, các dây cộng dồn.|Each line pays once; lines add up.
 Ong vàng chỉ ra ở cột #, #, #.|The golden bee appears only in columns #, #, #.
+# cột|# reels
+hệ số nhân #|multiplier #
+(làm tròn)|(rounded)
+Lượt đầu|First spin
+Tự quay|Auto spin
+Số lượt|Spins
+Lỗ tối đa (chip)|Max loss (chips)
+Không giới hạn|No limit
+Dừng khi vào vòng thưởng|Stop on a bonus round
+Dừng khi thắng lớn (từ # lần mức đặt)|Stop on a big win (# times the bet or more)
+Bắt đầu tự quay|Start auto spin
+Dừng tự quay: đã vào vòng thưởng.|Auto spin stopped: bonus round.
+Dừng tự quay: thắng lớn.|Auto spin stopped: big win.
+Dừng tự quay: chạm mức lỗ đã chọn.|Auto spin stopped: loss limit reached.
 Trái trúng nổ, trái phía trên rơi xuống và trái mới lấp chỗ trống.|Winning fruit bursts, fruit above falls and new fruit fills the gaps.
 Hết dây trúng thì xong ván.|The round ends when no line wins.
 Hệ số theo từng lần nổ liên tiếp: x#, x#, x#, x#, x#, sau đó giữ x#.|Multiplier for each burst in a row: x#, x#, x#, x#, x#, then stays at x#.
+Đàn cá xếp hình!|Fish formation!
+Số viên|Shots to fire
+Dừng khi số dư còn|Stop when balance is down to
+Để # là không dừng theo số dư.|Leave # for no balance stop.
+Bắn|Fire
+Số dư đã tới mức dừng, tự bắn đã tắt|Balance reached your stop level, auto fire is off
+: chọn số viên (mặc định #) và mức số dư để dừng, mỗi viên vẫn trừ chip như thường.|: pick a shot count (default #) and a balance to stop at; every shot still costs chips.
 `;
 const NGU = (() => { try { return localStorage.getItem('omegavi_lang') === 'en' ? 'en' : 'vi'; } catch { return 'vi'; } })();
 const DAU = /[À-ÖØ-öø-ÿĂăĐđĨĩŨũƠơƯưẠ-ỹ]/, SO = /\d+(?:[.,]\d+)*/g;

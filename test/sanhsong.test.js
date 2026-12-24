@@ -26,3 +26,11 @@ test('canh rong dau ho: dau thu, mat, la bai dung hinh trong tro, co tep that, k
   assert.match(canh, /'\*Ks'/); // bo bai moi
   assert.doesNotMatch(canh, /chip/i);
 });
+test('Tien Len, Xi Dach dung ban va bo bai moi; o sanh ca ve tu dai ca trong tro', () => {
+  for (const id of ['tienlen', 'xidach']) for (const f of ['nen', 'ban_doc', 'ban_ngang']) co(id + '/' + f);
+  co('tienlen/den');
+  for (const f of ['ssTienLen', 'ssXiDach']) {
+    const canh = js.split(`function ${f}(s) {`)[1].split('\n}\n')[0];
+    assert.match(canh, /ssBanMoi\(s/); assert.match(canh, /'\*As'/); assert.doesNotMatch(canh, /'(10|[2-9JQKA])[shdc]'/);
+  }
+});

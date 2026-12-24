@@ -4,6 +4,20 @@
   const ve = PLAY.xocdia, SO = { do3: 3, trang3: 1, do4: 4, trang4: 0 };
   const tong = c => Object.values(c).reduce((t, v) => t + v, 0);
   let truoc = {}; // cua dat cua van vua xoc
+  let daGhi = null; // van da ghi vao lich su
+
+  // Nan bat: thay cho hdDien. Lop busy giau so du va cau bao, khong chuc mung, khong bay chip cho toi khi mo.
+  window.xdDien = (ms, kind, net, bet, cuoi) => {
+    if (!w.xdNan || still()) return hdDien(ms, kind, net, bet, cuoi);
+    onLeave ||= hdDon;
+    reveal(ms, kind, net, bet);
+    clearTimeout(rvT); clearInterval(rvTick);
+    const bat = document.querySelector('#body .xdbat');
+    const mo = () => { stopReveal(); celebrate(net, bet); cuoi?.(); };
+    if (!bat) return mo();
+    nanBat(bat, mo);
+  };
+
   PLAY.xocdia = (...a) => {
     ve(...a);
     const body = $('body'), ban = document.querySelector('#body .table'), dia = ban?.querySelector('.plate');
@@ -31,6 +45,12 @@
     body.insertAdjacentHTML('beforeend', '<i class="xdkhung" aria-hidden="true"></i>');
     // Cuoc lai, Gap doi chi xep lai cua dat; chip van chi tru khi bam Xoc
     if (a[2]?.cuoc) truoc = { ...a[2].cuoc };
+    // Lich su: moi hat la so quan do cua mot van
+    const m = w.live.xocdia ||= { done: true, ls: [] };
+    if (a[2]?.cuoc && a[2].cuoc !== daGhi) { daGhi = a[2].cuoc; m.ls = [...(m.ls || []), a[0].reduce((t, v) => t + v, 0)].slice(-20); save(); }
+    const ls = m.ls || [], dem = f => ls.filter(f).length;
+    veLichSu(document.querySelector('#body .acts'), 'xdNan', ls.slice(-14).map(n => `<i class="${n % 2 ? 'le' : 'chan'}" title="${n} đỏ ${4 - n} trắng">${n}</i>`).join(''), ls.length,
+      `<span>Chẵn ${dem(n => !(n % 2))}</span><span>Lẻ ${dem(n => n % 2)}</span><span>4 đỏ ${dem(n => n === 4)}</span><span>4 trắng ${dem(n => !n)}</span>`);
     const them = (id, chu, tat, moi) => {
       const n = document.createElement('button');
       n.className = 'go alt'; n.id = id; n.textContent = chu; n.disabled = tat;
