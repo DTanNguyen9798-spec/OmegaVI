@@ -163,7 +163,7 @@ const THEM = ['./gioithieu.js', './dautu.js', './baocao-dev.js', './phat-dev.js'
 function gan(captcha, canSoi) { // canSoi: tu ngung nhan cuoc khi so chip lech
   let dk, chanDat = () => {}, nhaDat = () => {}, cbl, traDat = () => {};
   return {
-    chan: (pid, them, van) => chanDat(pid, them, van), // Casino Live dung truoc khi routes() chay
+    chan: (...a) => chanDat(...a), // Casino Live dung truoc khi routes() chay
     cbLive(store) { // cam ket bam cua Casino Live, server.js goi luc tao ban
       // Van Live bi ngat duoc hoan ngay sau day, truoc khi co gioi han: ghi phan hoan trong chinh giao dich hoan. Chua co bang (nang cap) thi thoi, taoGioiHan lay lai tu so van, da gom phan hoan
       traDat = (...a) => { if (coTra(store.q)) ghiTra(store.q, ...a); };

@@ -95,7 +95,7 @@
   }
   async function thuLai(b) {
     b.disabled = true; await hoi(true);
-    if (!b.isConnected) return; // da dong cua so, hoac dong bao loi da ve lai
+    if (!b.isConnected || (b.dataset.lvthu && !$('dlg').open)) return; // da dong cua so (nut van con trong trang), hoac dong bao loi da ve lai
     b.disabled = false; const id = b.dataset.lvthu;
     if (id && !loi && !dongCua(id)) moBan(id); else if (id) b.closest('#body').querySelector('.msg').textContent = loi || 'Bàn này đang tạm đóng.';
   }

@@ -220,7 +220,8 @@ function gan({ store, Err, admin, getPlayer, reason, qt, bao }) {
   const soi = () => dang ??= new Promise((ok, sai) => {
     const w = new Worker(__filename, { workerData: { datkSoi: file } }), hen = setTimeout(() => { sai(new Error('Soi quá 2 phút nên đã dừng')); w.terminate(); }, 120000); hen.unref();
     tatLuong = () => w.terminate();
-    w.once('message', m => { m.loi ? sai(new Error(m.loi)) : ok(nho = m.kq); w.terminate(); }); // maychoi.js cung nghe lenh nen luong khong tu het w.once('error', sai); w.once('exit', () => { clearTimeout(hen); sai(new Error('Luồng soi dừng giữa chừng')); });
+    w.once('message', m => { m.loi ? sai(new Error(m.loi)) : ok(nho = m.kq); w.terminate(); }); // maychoi.js cung nghe lenh nen luong khong tu het
+    w.once('error', sai); w.once('exit', () => { clearTimeout(hen); sai(new Error('Luồng soi dừng giữa chừng')); });
   }).catch(e => { if (tatLuong) console.error(e); throw new Err(503, 'Chưa soi được số liệu ván. Đợi một lát rồi tải lại trang.'); }).finally(() => { dang = tatLuong = null; });
   async function nghi() {
     const kq = nho && Date.now() - nho.luc < 10 * PHUT ? nho : await soi(); // ten va khoa doc luc tra loi, khong giu cung ket qua

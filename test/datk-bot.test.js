@@ -143,3 +143,19 @@ test('trò có loạt ván tự động đều được bỏ qua khi soi máy ch
   const tro = new Set(['mini.js', ...fs.readdirSync(path.join(g, 'g')).filter(f => f.endsWith('.js')).map(f => 'g/' + f)].flatMap(f => [...doc(f).matchAll(/loatGan\('(\w+)'/g)].map(x => x[1])));
   const ds = /tuDong: new Set\(J\("(.*?)"\)\)/.exec(doc('datk.js'))[1]; assert.ok(tro.size >= 2); for (const t of tro) assert.ok(ds.includes(`'${t}'`), t);
 });
+
+test('luồng soi lỗi hay tự thoát: trang báo chưa soi được, máy chủ không sập', () => {
+  const { spawnSync } = require('node:child_process'), dir = fs.mkdtempSync(path.join(os.tmpdir(), 'datkl-'));
+  try {
+    for (const [ten, ma] of [['nem', "throw new Error('luong hong')"], ['thoat', 'process.exit(0)']]) {
+      const f = path.join(dir, ten + '.js'); fs.writeFileSync(f, ma);
+      const chay = `const wt = require('node:worker_threads'), G = wt.Worker; wt.Worker = class extends G { constructor(t, o) { super(o?.workerData?.datkSoi ? ${JSON.stringify(f)} : t, o); } };
+        const { setAdmin } = require('./server.js'), { taoDev } = require('./dev.js');
+        (async () => { const app = taoDev({ dir: ${JSON.stringify(path.join(dir, 'd-' + ten))} }); await new Promise(r => app.server.listen(0, '127.0.0.1', r)); await setAdmin(app, 'chu_nha', '${MK}');
+          const goc = 'http://localhost:' + app.server.address().port, h = { 'Content-Type': 'application/json', Origin: goc }, l = await fetch(goc + '/api/admin/login', { method: 'POST', headers: h, body: JSON.stringify({ name: 'chu_nha', pass: '${MK}' }) });
+          const r = await fetch(goc + '/api/admin/datk/nghi', { headers: { Cookie: l.headers.getSetCookie()[0].split(';')[0] } }), s = await fetch(goc + '/api/suckhoe'); console.log('KQ', l.status, r.status, s.status); await app.close(); process.exit(0); })();`;
+      const r = spawnSync(process.execPath, ['-e', chay], { cwd: path.join(__dirname, '..'), encoding: 'utf8', timeout: 30000 });
+      assert.match(r.stdout, /KQ 200 503 200/, `${ten}: ${r.status} ${r.stderr.slice(-400)}`);
+    }
+  } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+});

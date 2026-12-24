@@ -303,3 +303,12 @@ test('gioi han tuan, thang o Casino Live gui song song: khong lenh nao lot qua m
     assert.deepEqual(kq, thua ? [200, 200, 200, 403, 403, 403] : [200, 200, 403, 403, 403, 403], k); assert.equal(d.homNay.dat, thua ? 120 : 80); assert.equal(app.q('SELECT chip FROM lv_vi WHERE pid = ?').get(a.id).chip, 1000 - d.homNay.dat);
   }
 });
+
+test('cuoc Live dat sau nua dem vao van mo tu hom truoc: tinh vao ngay mo van, xoa di thi het; gio choi van tinh cho hom nay', t => {
+  const o = khoGh(t); o.toi('2026-12-20T23:59:50'); o.moGh(); const a = o.nguoi('an', '2026-12-01T00:00:00'), van = o.luc; o.muc(a, { moiNgay: 1000, moiTuan: 1000 }); // Chu nhat
+  o.gh.chan(a, 400, 400, van); o.toi('2026-12-21T00:00:02'); o.gh.chan(a, 500, 900, van); // thu Hai, van con nhan cuoc
+  const dat = ngay => o.store.q('SELECT dat FROM gh_ngay WHERE pid = ? AND ngay = ?').get(a, ngay)?.dat; assert.deepEqual([dat('2026-12-20'), dat('2026-12-21')], [900, 0]);
+  assert.throws(() => o.gh.chan(a, 200, 1100, van), /Vượt giới hạn/); // khong lach duoc muc cua hom truoc
+  o.gh.nha(a, 900, van); assert.deepEqual([dat('2026-12-20'), dat('2026-12-21')], [0, 0]);
+  o.toi('2026-12-24T10:00:00'); o.gh.chan(a, 1000); assert.throws(() => o.gh.chan(a, 1), /Vượt giới hạn/);
+});

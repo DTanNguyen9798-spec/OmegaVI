@@ -1,5 +1,5 @@
 // Chi ban DEV (dev.js): nguoi choi tu dat gioi han cuoc, gioi han thoi gian, tu khoa. May chu cuong che trong giao dich cua van.
-//   chan(pid, them, van): goi truoc khi tru chip dat them. them: chip dat lan nay, van: tong dat cua van ke ca lan nay. Nem loi thi ca giao dich huy.
+//   chan(pid, them, van, tu): goi truoc khi tru chip dat them. them: chip dat lan nay, van: tong dat cua van ke ca lan nay, tu: luc mo van (Casino Live; bo trong la bay gio), cuoc tinh vao ngay do. Nem loi thi ca giao dich huy.
 //   Chi chan dat THEM: van dang do van choi not va nhan tra duoc.
 //   traVe(pid, so, luc): chip van tra lai (khong ke no hu), tinh vao ngay mo van (luc). Goi trong giao dich cua van.
 // Lo hom nay = chip da dat hom nay - chip cac van mo hom nay da tra. Chip con trong van do tinh nhu da mat, nen dat xong thua het cung khong qua muc.
@@ -47,8 +47,8 @@ function taoGioiHan({ store: { db, q, tx }, Err, player, day, nay = Date.now }) 
     return { muc, cho, khoa: h?.khoa ?? 0 };
   }
   const luu = (pid, h) => q('INSERT OR REPLACE INTO gh VALUES(?, ?, ?, ?)').run(pid, JSON.stringify(h.muc), JSON.stringify(h.cho), h.khoa);
-  const homNay = pid => q('SELECT dat, ms, cuoi FROM gh_ngay WHERE pid = ? AND ngay = ?').get(pid, day()) ?? { dat: 0, ms: 0, cuoi: 0 };
-  const daTra = pid => q('SELECT tra FROM gh_tra WHERE pid = ? AND ngay = ?').get(pid, day())?.tra ?? 0;
+  const homNay = (pid, d = day()) => q('SELECT dat, ms, cuoi FROM gh_ngay WHERE pid = ? AND ngay = ?').get(pid, d) ?? { dat: 0, ms: 0, cuoi: 0 };
+  const daTra = (pid, d = day()) => q('SELECT tra FROM gh_tra WHERE pid = ? AND ngay = ?').get(pid, d)?.tra ?? 0;
   // Chan tren 9e15: tong ca thang qua so nguyen an toan thi doc ra se nem loi va ket moi van
   const TRAN = 9000000000000000, sau = (a, b) => a > b ? a : b;
   const datKy = (pid, tu, den) => q(`SELECT MIN(${TRAN}, COALESCE(SUM(dat), 0)) n FROM gh_ngay WHERE pid = ? AND ngay BETWEEN ? AND ?`).get(pid, tu, den).n;
@@ -60,20 +60,21 @@ function taoGioiHan({ store: { db, q, tx }, Err, player, day, nay = Date.now }) 
   }
   const ra = pid => { const h = doc(pid), n = homNay(pid), d = day(), k = dauKy(d); return { ...h, khoa: h.khoa > nay() ? h.khoa : 0, homNay: { dat: n.dat, lo: n.dat - daTra(pid), phut: Math.floor(n.ms / 60000) }, tuan: xemKy(pid, k.tuan, d), thang: xemKy(pid, k.thang, d), choMs: CHO }; };
 
-  function chan(pid, them, van = them) {
+  function chan(pid, them, van = them, tu) {
     if (!(them > 0)) return;
-    const h = doc(pid), t = nay(), n = homNay(pid), { moiVan, moiNgay, thuaNgay, phutNgay } = h.muc, d = day(), k = dauKy(d);
+    const h = doc(pid), t = nay(), nayNgay = day(), d = tu === undefined ? nayNgay : ngayCua(tu), n = homNay(pid, d), g = homNay(pid), { moiVan, moiNgay, thuaNgay, phutNgay } = h.muc, k = dauKy(d); // n: ngay cua van, g: gio choi cua hom nay
     const KY = [['tuần', 'Tuan', k.tuan], ['tháng', 'Thang', k.thang]];
     if (h.khoa > t) chan_(`Bạn đã tự khóa đặt cược tới ${new Date(h.khoa).toLocaleString('vi-VN')}.`);
     if (moiVan !== undefined && van > moiVan) chan_(`Vượt giới hạn mỗi ván bạn đã đặt: ${vi(moiVan)} chip.`);
     if (moiNgay !== undefined && n.dat + them > moiNgay) chan_(`Vượt giới hạn cược trong ngày bạn đã đặt: ${vi(moiNgay)} chip, hôm nay đã cược ${vi(n.dat)}.`);
     for (const [ten, K, tu] of KY) { const muc = h.muc['moi' + K]; if (muc === undefined) continue; const da = datKy(pid, tu, d); if (da + them > muc) chan_(`Vượt giới hạn cược trong ${ten} bạn đã đặt: ${vi(muc)} chip, ${ten} này đã cược ${vi(da)}.`); }
     const thua = (muc, lo, ten, luc) => { if (muc !== undefined && them > muc - lo) chan_(`Vượt giới hạn thua mỗi ${ten} bạn đã đặt: ${vi(muc)} chip. ${luc} bạn còn được thua ${vi(Math.max(0, muc - lo))} chip, lệnh này có thể thua ${vi(them)}.`); };
-    thua(thuaNgay, n.dat - daTra(pid), 'ngày', 'Hôm nay');
+    thua(thuaNgay, n.dat - daTra(pid, d), 'ngày', 'Hôm nay');
     for (const [ten, K, tu] of KY) if (h.muc['thua' + K] !== undefined) thua(h.muc['thua' + K], loKy(pid, tu, d), ten, ten === 'tuần' ? 'Tuần này' : 'Tháng này');
-    const ms = n.ms + (n.cuoi && t - n.cuoi <= NGHI ? Math.max(0, t - n.cuoi) : 0);
+    const ms = g.ms + (g.cuoi && t - g.cuoi <= NGHI ? Math.max(0, t - g.cuoi) : 0);
     if (phutNgay !== undefined && ms >= phutNgay * 60000) chan_(`Bạn đã chơi đủ ${phutNgay} phút bạn đặt cho hôm nay.`);
-    q('INSERT OR REPLACE INTO gh_ngay VALUES(?, ?, ?, ?, ?)').run(pid, day(), n.dat + them, ms, t);
+    q('INSERT OR REPLACE INTO gh_ngay VALUES(?, ?, ?, ?, ?)').run(pid, nayNgay, g.dat + (d === nayNgay ? them : 0), ms, t);
+    if (d !== nayNgay) q('INSERT INTO gh_ngay VALUES(?, ?, ?, 0, 0) ON CONFLICT DO UPDATE SET dat = dat + excluded.dat').run(pid, d, them);
   }
 
   // Rut cuoc da dat o Casino Live truoc khi khoa: khong tinh vao tong cuoc nua. tu: luc mo van; van mo tu hom truoc thi tru ve hom truoc (tuan, thang giam theo), khong tru vao hom nay

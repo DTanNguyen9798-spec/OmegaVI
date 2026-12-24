@@ -182,7 +182,7 @@ function gan({ store, Err, lim, LIM, pub, admin, day, playerOf, getPlayer, reaso
   };
   // Ai mo ho so nguoi choi nao: mot dong nhat ky cho mot nguoi xem, mot ho so trong 10 phut (trang goi hai duong mot luc, va goi lai sau moi lan luu).
   // Chi ghi ma so: nhat ky khong xoa duoc, nguoi choi xoa tai khoan thi ten khong duoc con o day. Trang Nhat ky tu tra ten luc xem (server.js). Tai khoan may khong phai ho so cua ai
-  const HO_SO = new Set(['GET /api/admin/player', 'GET /api/admin/qt/chitiet']), GOP_XEM = 600000, daXem = new Map(); // khoa -> luc ghi; mo lai may chu thi cung lam du mot dong
+  const HO_SO = new Set(['GET /api/admin/player', 'GET /api/admin/qt/chitiet', 'GET /api/admin/socai/nguoi']), GOP_XEM = 600000, daXem = new Map(); // khoa -> luc ghi; mo lai may chu thi cung lam du mot dong
   function ghiXem(c) {
     const id = Number(c.query.get('id')), k = `${c.admin.id}|${id}`, now = Date.now(); if (now - daXem.get(k) < GOP_XEM) return;
     if (q('SELECT loai FROM players WHERE id = ?').get(id)?.loai !== 'nguoi') return;

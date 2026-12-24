@@ -208,7 +208,7 @@ function taoLive({ store, Err, playerOf, mine, putW, tat = () => false, tile = (
     if (dat > TOI_DA) loi(400, 'Mỗi ván đặt tối đa 1.000.000.000 chip.');
     for (const [k, v] of l) moi[k] = (moi[k] ?? 0) + v;
     cb?.gop(b.van, b.id, pid, c.body); // sai cam ket thi ca lenh huy
-    chan(pid, them, dat);
+    chan(pid, them, dat, b.van); // b.van: luc mo van, cuoc tinh vao ngay do nhu luc rut va luc tra
     tru(pid, them);
     q('INSERT INTO lv_lenh VALUES(?, ?, ?)').run(pid, ma, Date.now());
     q('INSERT INTO lv_cuoc(van, ban, pid, cua, dat) VALUES(?, ?, ?, ?, ?) ON CONFLICT DO UPDATE SET cua = excluded.cua, dat = excluded.dat').run(b.van, b.id, pid, JSON.stringify(moi), dat);
