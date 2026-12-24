@@ -36,3 +36,29 @@ test('trả chip: úp mất gà; theo, tố nhận 19/20 cả gà làm tròn xu�
 test('người chơi giỏi nhất thu dưới 100% ở cấp đang chạy và tổ hợp cấp lỏng nhất (đo đủ: test/lieng-do.js)', () => {
   for (const r of do_([[3, 3, 3], [1, 1, 1]], 3000, 7)) assert.ok(r.tren < 0 && r.thu < 1, `${r.cap}: ${r.tren} ${r.thu}`);
 });
+
+test('chia bài: mức quá 2.500.000 hay còn dưới 2 lần mức thì không chia, không trừ chip, báo rõ', () => {
+  const { nap } = require('../maychoi.js');
+  const chia = (muc, chip) => { const run = nap(); return JSON.parse(run(`w = { chip: ${chip}, live: {}, log: [], prog: {}, played: 0, calm: true }; stake = ${muc}; const cu = PLAY.lieng; let cau = ''; PLAY.lieng = m => { if (m) cau = m; cu(m); }; PLAY.lieng(); $('deal').onclick(); JSON.stringify({ chip: w.chip, co: !!w.live.lieng, cau })`)); };
+  for (const [muc, chip] of [[100, 200], [2500000, 5000000], [2500000, 1e8]]) assert.deepEqual(chia(muc, chip), { chip: chip - muc, co: true, cau: '' });
+  for (const muc of [2500001, 5e6, 1e7]) { const r = chia(muc, 1e8); assert.deepEqual([r.chip, r.co], [1e8, false]); assert.match(r.cau, /tối đa 10\.000\.000.*mức cao nhất là 2\.500\.000/); }
+  for (const chip of [100, 150, 199]) { const r = chia(100, chip); assert.deepEqual([r.chip, r.co], [chip, false]); assert.match(r.cau, /ít nhất 2 lần mức.*200 chip/); }
+  assert.match(chia(100, 99).cau, /Không đủ chip/);
+});
+
+test('soi.js: úp, theo, tố đúng luật thì im, kể cả mức sảnh riêng; mức đặt không khớp nước đi vẫn bị ghi', () => {
+  const { soi } = require('../soi.js'), w = x => ({ chip: 0, free: 0, paid: 0, locked: 0, spins: 0, spun: '', played: 0, log: [], prog: {}, live: {}, ...x }), sanh = { lieng: [100, 1000] }, DAU = 1e5;
+  // sua(b): sua van da xong truoc khi gui; giua: co luu luc van dang do khong
+  const van = (nuoc, { muc = 100, sua = () => {}, giua = true, o = {} } = {}) => {
+    const a = J(`(globalThis.x = lgMoi(${muc}, deck()))`), b = JSON.parse(g.run(`lgDi(x, '${nuoc}'); JSON.stringify(x)`)); sua(b);
+    return soi(w(giua ? { chip: DAU - muc, live: { lieng: a } } : { chip: DAU }), w({ chip: DAU + b.back - b.bet, played: 1, log: [['lieng', b.back - b.bet]], live: { lieng: b } }), o).map(x => x.ma);
+  };
+  for (const nuoc of ['up', 'theo', 'to']) for (const giua of [true, false]) for (const o of [{}, { sanh }]) assert.deepEqual(van(nuoc, { giua, o }), [], `${nuoc} ${giua} ${JSON.stringify(o)}`);
+  assert.ok(van('to', { muc: 200, giua: false, o: { sanh } }).includes('dat_la'), 'mức ngoài sảnh'); assert.ok(van('up', { muc: 400, giua: false, o: { sanh } }).includes('dat_la'));
+  const lai = b => { b.back = b.win === 0 ? Math.floor((b.bet * (1 + b.theo.filter(Boolean).length) + b.muc * (3 - b.theo.filter(Boolean).length)) * 19 / 20) : 0; };
+  for (const giua of [true, false]) for (const [nuoc, bet] of [['up', 200], ['theo', 100], ['theo', 300], ['theo', 400], ['to', 200], ['to', 500]]) assert.ok(van(nuoc, { giua, sua: b => { b.bet = bet; lai(b); } }).includes('van_do'), `${nuoc} ${bet} ${giua}`);
+  for (const nuoc of ['', 'x', undefined, 'constructor']) assert.ok(van('theo', { sua: b => { b.nuoc = nuoc; } }).includes('van_do'), String(nuoc));
+  assert.ok(van('theo', { sua: b => { b.muc = 50; b.bet = 100; lai(b); } }).includes('van_do'), 'đổi mức giữa ván');
+  // Van dang do ma tong cuoc da khac mot muc
+  const a = J('lgMoi(100, deck())'); assert.ok(soi(w({ chip: 900, live: { lieng: a } }), w({ chip: 800, live: { lieng: { ...a, bet: 200 } } })).map(x => x.ma).includes('van_do'));
+});

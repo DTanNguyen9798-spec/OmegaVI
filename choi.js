@@ -117,6 +117,7 @@ const ltTra = g => tron(g.bet * ltMul(g.lv, g.n));
 const mucHop = c => hopCuoc(c.muc) ? c.muc : 0, tai = c => c.cua === 'tai' || c.cua === 'xiu';
 const bocLa = r => [r(13) + 2, r(4)];
 // mo.dat(c): chip phai dat, 0 la cuoc sai; mo.lam(c, r, bai) tra ve van moi. xong(g): van vua mo da ngã ngu (tra ve chip nhan)
+// mo.loi(c, chip): cau bao vi sao khong mo duoc du chip du dat, '' la duoc; mo.itNhat(c): tong dat it nhat de choi tiep duoc, gioi han cua nguoi choi xet theo so nay (Lieng)
 // viec[ten](g, c, r): null la khong hop le, undefined la van con, so la van xong voi chip nhan. them: viec nay dat them chip
 // Moi phep tinh he so chay duoi muc tra ghi luc mo van (g.tile), nhu g/tile.js
 function xdXong(g) {
@@ -292,13 +293,13 @@ NHIEU.phom = doiKhang({
   xem: g => ({ bet: g.bet, first: g.first, turn: g.turn, phase: g.phase, stock: up(g.stock), hands: cheTay(g), eaten: g.eaten, discards: g.discards, melds: g.melds, sent: g.sent, order: g.order, turns: g.turns, last: g.last, done: g.done, ...(g.done && { winner: g.winner, ...(g.u !== undefined && { u: g.u }) }) }),
 });
 // Lieng: ba may chi quyet sau nuoc cua nguoi choi nen khong can dienBai. MAY_BAI.lieng: cap cua ba ghe, ghi vao van luc chia (dev/maycap.js doi)
-const { lgMoi, lgDi } = L('({ lgMoi, lgDi })');
+const { lgMoi, lgDi, lgLoi, LG_TRAN } = L('({ lgMoi, lgDi, lgLoi, LG_TRAN })');
 MAY_BAI.lieng = () => [3, 3, 3];
 const lgNuoc = nuoc => (g, c) => nuoc === 'up' || c.muc === g.muc ? lgDi(g, nuoc) : null;
 NHIEU.lieng = {
-  mo: { dat: c => hopCuoc(c.muc) && c.muc <= 2500000 ? c.muc : 0, lam: (c, r, bai) => lgMoi(c.muc, bai ? [...bai] : xaoBai(r), MAY_BAI.lieng()) },
+  mo: { dat: mucHop, loi: (c, chip) => lgLoi(c.muc, chip), itNhat: c => 2 * c.muc, lam: (c, r, bai) => lgMoi(c.muc, bai ? [...bai] : xaoBai(r), MAY_BAI.lieng()) },
   viec: { up: lgNuoc('up'), theo: lgNuoc('theo'), to: lgNuoc('to') },
-  them: { theo: c => hopCuoc(c.muc) ? c.muc : 0, to: c => hopCuoc(c.muc) && c.muc <= 2500000 ? 3 * c.muc : 0 },
+  them: { theo: c => hopCuoc(c.muc) ? c.muc : 0, to: c => hopCuoc(c.muc) && c.muc <= LG_TRAN ? 3 * c.muc : 0 },
   // Bai cua may chi con so la khi van chua xong
   xem: g => ({ bet: g.bet, muc: g.muc, me: g.me, tay: g.done ? g.tay : g.tay.map(h => h.map(() => null)), ...(g.done && { nuoc: g.nuoc, theo: g.theo, win: g.win, back: g.back }) }),
 };
@@ -377,7 +378,14 @@ function taoChoi({ store, skTien, Err, player, mine, putW, countPlays, publicCfg
     const muc = viec === 'mo' ? mucHu(tro, cfg, tile) : g.hu;
     if (viec === 'mo' && (('tile' in cuoc && cuoc.tile !== (tile ?? null)) || khacHu(cuoc, muc))) loi(400, 'Tỉ lệ trả vừa đổi. Đóng trò rồi mở lại để xem mức mới.');
     if (w.chip < them) loi(400, 'Không đủ chip.', { thieu: true });
+    const khongMo = viec === 'mo' && luat.mo.loi?.(cuoc, w.chip); if (khongMo) loi(400, khongMo);
     if (them > 0) chan(p.id, them, (g ? tongDat(luat, g) : 0) + them);
+    // Gioi han phai con cho cho buoc sau. Chi xet roi tra lai: so da cuoc trong ngay chi ghi phan that su dat
+    const itNhat = viec === 'mo' ? luat.mo.itNhat?.(cuoc) ?? 0 : 0;
+    if (itNhat > them) {
+      db.exec('SAVEPOINT xet');
+      try { chan(p.id, itNhat - them, itNhat); } catch (e) { e.message += ' Trò này cần 2 lần mức mới chơi tiếp được.'; throw e; } finally { db.exec('ROLLBACK TO xet; RELEASE xet'); }
+    }
     let s;
     if (viec === 'mo') { const x = sap(tro, p.id, cuoc, truoc1); s = x && { id: x.id, kb: x.kb, q: [...x.q], bai: x.bai, truoc: x.truoc, cap: x.cap }; } else s = g.sap;
     // Quan tri DEV chon la sap ra: tu buoc nay van la van ep, cac buoc truoc cua van cung bo khoi so cuoc

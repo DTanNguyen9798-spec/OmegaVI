@@ -3,7 +3,7 @@
 // Hang rao so gia: moi so tai khoan va ma the phai co tien to GIA-; nguoi choi khong go so tai khoan nao, may chu tu sinh.
 // Chip chi doi o hai cho: congChip (nap da duyet, nhan lai chip rut) va lenh rut (giu chip). Ket qua cuoi cua moi giao dich hay lenh rut
 // la MOT dong trong nr_xl, nr_rut_xl (khoa chinh), ghi cung giao dich SQLite voi vi: cong, duyet, tu choi, huy loai tru nhau.
-const crypto = require('node:crypto'), { TRAN, CHAN } = require('./cuahang.js'), { nhanVien } = require('./hotro.js'), { NGUON } = require('./quantri.js'), { dangKhoa } = require('./dev/gioihan.js');
+const crypto = require('node:crypto'), { TRAN, CHAN, daXoa: tenXoa } = require('./cuahang.js'), { nhanVien } = require('./hotro.js'), { NGUON } = require('./quantri.js'), { dangKhoa } = require('./dev/gioihan.js');
 Object.assign(NGUON, { napgia: 'Nạp giả lập', rutgia: 'Rút giả lập' }); // ten trong bao cao; dat o day de tep cua LIVE khong nhac toi
 const BAN = { 'longho-vip': 'longho' }, TEN_BAN = { 'longho-vip': 'Rồng Hổ bàn VIP' }; // ban rieng: dung luat, dung muc tra cua ban chung (live.js)
 const HANG = [{ ma: 'dong', ten: 'Đồng' }, { ma: 'bac', ten: 'Bạc' }, { ma: 'vang', ten: 'Vàng' }, { ma: 'kimcuong', ten: 'Kim cương' }];
@@ -15,7 +15,7 @@ const TT = { cho: 'Chờ cộng chip', xem: 'Cần xem tay', cong: 'Đã cộng 
 const TTR = { cho: 'Chờ duyệt, đang giữ chip', duyet: 'Đã duyệt (giả lập)', tuchoi: 'Từ chối, đã trả chip', huy: 'Đã hủy, đã trả chip' };
 const VI = {
   thieu: 'Thiếu nội dung chuyển khoản.', ten: 'Không có tài khoản nào khớp nội dung.', nhieu: 'Nội dung khớp nhiều tài khoản.', tkTat: 'Tài khoản nhận đang tắt.', muc: 'Số tiền ngoài mức cho phép một lần.',
-  khoa: 'Tài khoản người chơi đang bị khóa.', ...CHAN, vi: 'Ví đã quá lớn.', lon: 'Số chip nạp trong ngày đã lớn, cần người xem tay.',
+  khoa: 'Tài khoản người chơi đang bị khóa.', xoa: 'Tài khoản này đã bị xóa.', ...CHAN, vi: 'Ví đã quá lớn.', lon: 'Số chip nạp trong ngày đã lớn, cần người xem tay.',
 };
 // Ten ngan hang, vi, nha mang, thuong hieu the co that: khong cho dat, ke ca khi co chu "gia lap"
 const THAT_DAI = 'vietcombank vietinbank bidv agribank techcombank mbbank vpbank tpbank sacombank hdbank eximbank seabank lpbank lienviet namabank bacabank pvcombank abbank kienlong vietabank baoviet saigonbank ncbbank oceanbank gpbank coopbank dongabank vrbank shinhan hsbc citibank standardchartered publicbank woori hongleong timo momo zalopay vnpay shopeepay viettel vinaphone mobifone vietnamobile gmobile wintel paypal stripe mastercard americanexpress revolut transferwise payoneer westernunion maduro digicel scotiabank banconacional wellsfargo jpmorgan barclays santander deutschebank bankofamerica'.split(' ');
@@ -114,7 +114,7 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, lim
   const motGd = id => (Number.isSafeInteger(id) && gdDs('WHERE g.id = ?', id)[0]) || loi(404, 'Không có giao dịch này.');
   // Vi sao khong cong duoc cho nguoi nay luc nay; null la duoc. Tran, khoa, 18+ dung chung ham voi cua hang
   function vuong(p, g) {
-    if (p.locked || p.loai !== 'nguoi') return 'khoa';
+    if (p.locked || p.loai !== 'nguoi') return 'khoa'; if (tenXoa(p.name)) return 'xoa'; // da tu xoa roi bi mo khoa nham
     return cuaHang.chanMua(p.id, g.tien) ?? (JSON.parse(p.w).chip + g.chip > Number.MAX_SAFE_INTEGER ? 'vi' : null);
   }
   function congChip(p, n, nguon) {
@@ -161,11 +161,11 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, lim
   const motRut = id => (Number.isSafeInteger(id) && rutDs('WHERE r.id = ?', id)[0]) || loi(404, 'Không có lệnh rút này.');
   const rutHomNay = pid => rutDs('WHERE r.pid = ? AND r.at > ?', pid, Date.now() - 2 * 864e5).filter(r => (r.tt === 'cho' || r.tt === 'duyet') && NGAYCUA(r.at) === NGAYCUA(Date.now())).reduce((s, r) => s + r.chip, 0);
   // Duyet, tu choi, huy deu di qua day: doc trang thai va ghi ket qua trong cung giao dich, nen chi mot viec thang va chip tra dung mot lan
-  function xongRut(r, kq, ai, lydo) {
+  function xongRut(r, kq, ai, lydo, p = getPlayer(r.pid)) { // p: c.player khi chinh chu huy (server.js putW)
     if (r.tt !== 'cho') loi(409, 'Lệnh rút này đã xử lý rồi.');
     q('INSERT INTO nr_rut_xl VALUES(?, ?, ?, ?, ?)').run(r.id, Date.now(), ai, kq, lydo);
     if (kq === 'duyet') return null;
-    const ra = congChip(getPlayer(r.pid), r.chip, 'rutgia'); boRut(r); return ra;
+    const ra = congChip(p, r.chip, 'rutgia'); boRut(r); return ra;
   }
   // Bao cao: chip tra lai la lenh rut khong thanh, khong phai chip phat ra hay chip nhan. congChip vua ghi n vao cot "vao" cua hom nay:
   // chuyen no thanh bot n o cot "ra" cua ngay gui lenh. vao - ra khong doi nen doi soat van khop
@@ -233,7 +233,7 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, lim
       const x = khop(nd), g = { ma: 'GL' + crypto.randomBytes(6).toString('hex').toUpperCase(), nguon: 'nganhang', gui: c.player.id, key, tk: tk.id, den: `${tk.ten} ${tk.so}`, tien, chip: doiChip(k, tien), nd, pid: x.p?.id };
       g.vi = x.vi ?? (!tk.bat ? 'tkTat' : mucSai(k, tien) ? 'muc' : vuong(x.p, g) ?? (k.tuDong && cuaHang.quaLon(x.p.id, g.chip) ? 'lon' : null));
       const da = themGd(g);
-      if (!g.vi && k.tuDong) congGd(da, x.p, '(tự động)', 'Khớp đúng một tài khoản');
+      if (!g.vi && k.tuDong) congGd(da, x.p.id === c.player.id ? c.player : x.p, '(tự động)', 'Khớp đúng một tài khoản');
       return { ma: g.ma, trung: false }; // nhu ngan hang: chi bao da chuyen, khong noi noi dung khop ai
     }),
     'POST /api/nr/the': player(512, c => {
@@ -264,7 +264,7 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, lim
     }),
     'POST /api/nr/rut/huy': player(256, c => {
       dung(c); const r = motRut(c.body.id); if (r.pid !== c.player.id) loi(404, 'Không có lệnh rút này.');
-      return xongRut(r, 'huy', c.player.name, 'Người chơi hủy');
+      return xongRut(r, 'huy', c.player.name, 'Người chơi hủy', c.player);
     }),
 
     // ---------- Quan tri va cham soc khach hang ----------
@@ -317,7 +317,7 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, lim
       xongRut(l, c.body.duyet ? 'duyet' : 'tuchoi', c.admin.name, r);
       audit(c.admin.name, c.body.duyet ? 'Duyệt rút (giả lập)' : 'Từ chối rút (giả lập)', `${l.ma} của ${l.nguoi ?? '#' + l.pid}: ${so(l.chip)} chip${c.body.duyet ? '' : ', đã trả chip'}. Lý do: ${r}`);
       return {};
-    }, { lenh: { so: c => c.body.duyet ? motRut(c.body.id).chip : 0, nhan: c => `p:${motRut(c.body.id).pid}`, mota: c => { const l = motRut(c.body.id); return `Duyệt rút giả lập ${l.ma} của ${l.nguoi}`; } } }),
+    }, { lenh: { so: c => c.body.duyet ? motRut(c.body.id).chip : 0, nhan: c => `r:${motRut(c.body.id).pid}`, mota: c => { const l = motRut(c.body.id); return `Duyệt rút giả lập ${l.ma} của ${l.nguoi}`; } } }),
     // Them, sua, tat, xoa tai khoan nhan gia. Xoa la an di: giao dich cu van giu ten va so luc chuyen
     'POST /api/admin/nr/tk': viec(QL, c => {
       const { id, xoa, bat } = c.body, cu = id === undefined ? null : motTk(id);
@@ -352,6 +352,8 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, lim
         if (the && the.gia > x.tiGiaRut) loi(400, `Thẻ seri ${the.seri} chưa dùng đã chốt ${so(Math.ceil(the.gia))} chip cho 1 USD: nạp thẻ rồi rút sẽ lời. Tỉ giá rút không được thấp hơn mức đó.`);
         const gd = q('SELECT g.ma, g.chip * 100.0 / g.tien gia FROM nr_gd g WHERE NOT EXISTS (SELECT 1 FROM nr_xl x WHERE x.gd = g.id) ORDER BY gia DESC LIMIT 1').get();
         if (gd && gd.gia > x.tiGiaRut) loi(400, `Giao dịch ${gd.ma} chưa xử lý đã chốt ${so(Math.ceil(gd.gia))} chip cho 1 USD: cộng rồi rút sẽ lời. Cộng hoặc từ chối giao dịch đó trước, hoặc giữ tỉ giá rút từ mức đó.`);
+        const don = q("SELECT d.id, d.chip * 100.0 / d.gia ti FROM ch_don d WHERE d.dau = 'cho' AND NOT EXISTS (SELECT 1 FROM ch_xl x WHERE x.don = d.id) ORDER BY ti DESC LIMIT 1").get();
+        if (don && don.ti > x.tiGiaRut) loi(400, `Đơn #${don.id} ở cửa hàng đang chờ đã chốt ${so(Math.ceil(don.ti))} chip cho 1 USD: giao rồi rút sẽ lời. Giao hoặc hủy đơn đó trước, hoặc giữ tỉ giá rút từ mức đó.`);
       }
       if (!nguyen(x.toiDa, 1, TRAN.ngay) || !nguyen(x.toiThieu, 1, x.toiDa)) loi(400, 'Mức nạp một lần phải trong khoảng 0,01 đến 20 USD giả lập, tối thiểu không quá tối đa.');
       if (x.toiThieu * x.tiGia < 100) loi(400, 'Mức nạp ít nhất phải đổi được ít nhất 1 chip.');

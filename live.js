@@ -162,8 +162,8 @@ function taoLive({ store, Err, playerOf, mine, putW, tat = () => false, tile = (
     const g = b.ngoi.get(k.pid); g.noi.delete(k);
     if (!g.noi.size) { b.ngoi.delete(k.pid); if (!dung) { b.ten.set(k.pid, g.ten); doi(b, k.pid); } }
   }
-  function kiemPhien(b) { // phien het han, dang xuat hay bi khoa thi moi ra
-    for (const [pid, g] of b.ngoi) for (const k of g.noi) if (playerOf(k.c)?.id !== pid) { ghi(k.res, goi('het', {})); k.res.end(); roi(b, k); }
+  function kiemPhien(b) { // phien het han, dang xuat, bi khoa, hay het quyen vao ban rieng thi moi ra
+    for (const [pid, g] of b.ngoi) for (const k of g.noi) if (playerOf(k.c)?.id !== pid || (b.id !== b.goc && !vaoBan(b.id, pid))) { ghi(k.res, goi('het', {})); k.res.end(); roi(b, k); }
   }
   function nghe(c) {
     const b = banVao(c.query.get('ban'), c.player.id), p = c.player, res = c.res;

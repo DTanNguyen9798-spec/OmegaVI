@@ -3,6 +3,10 @@
 // dung duoc nuoc tot nhat cho tung tay bai, va do duoc duoi 100% voi moi to hop cap (test/lieng-do.js). Doi LG_CAP hay LG_HE phai do lai.
 const LG_HE = [19, 20]; // nguoi thang nhan 19/20 ca ga, lam tron xuong
 const LG_THEM = { up: 0, theo: 1, to: 3 };
+// Vi sao khong chia duoc o muc nay ('' la duoc). To la 4 lan muc, tran mot van 10 trieu; con duoi 2 lan muc thi chia xong chac chan phai up. choi.js dung chung
+const LG_TRAN = 2500000;
+const lgLoi = (muc, chip) => muc > LG_TRAN ? `Mỗi ván Liêng đặt tối đa ${(LG_TRAN * 4).toLocaleString('vi-VN')} chip, mà tố là 4 lần mức, nên mức cao nhất là ${LG_TRAN.toLocaleString('vi-VN')} chip. Chọn mức nhỏ hơn.`
+  : chip < 2 * muc ? `Liêng cần ít nhất 2 lần mức để còn theo được: ${(2 * muc).toLocaleString('vi-VN')} chip. Chọn mức nhỏ hơn.` : '';
 // [phan bai yeu hon can co de theo nuoc theo, de theo nuoc to] theo cap 1..5
 const LG_CAP = [null, [.45, .65], [.5, .7], [.55, .7], [.55, .75], [.6, .75]], LG_CAP_GOC = 3;
 // Sap > Lieng > Anh > diem; bang nhau thi so la to nhat roi chat (co 3 > ro 2 > chuon 1 > bich 0). Hai tay trong mot bo khong bao gio bang nhau
@@ -65,7 +69,8 @@ PLAY.lieng = msg => {
     <p class="rule">Bạn và ba máy mỗi bên ba lá. Đặt gà một mức, xem bài rồi chọn úp, theo (thêm 1 mức) hoặc tố (thêm 3 mức).</p>
     <p class="rule">Sáp (ba lá cùng số) lớn nhất, rồi Liêng (ba lá liên tiếp, Q K A lớn nhất, A 2 3 nhỏ nhất), rồi Ảnh (ba lá J, Q, K), cuối cùng tính điểm hàng đơn vị.</p>
     <p class="rule">Bằng nhau thì so lá to nhất, rồi chất: cơ, rô, chuồn, bích.</p>
-    <p class="rule">Máy theo thì góp bằng bạn, máy úp mất phần gà. Máy chỉ nhìn bài của nó.</p>
+    <p class="rule">Máy theo thì góp bằng bạn, máy úp mất phần gà. Máy chỉ nhìn bài của nó và nước của bạn.</p>
+    <p class="rule">Phải có ít nhất 2 lần mức mới chia bài, để còn theo được. Mức cao nhất ${LG_TRAN.toLocaleString('vi-VN')} chip.</p>
     <p class="rule">Người thắng nhận ${LG_HE[0] * 100 / LG_HE[1]}% cả gà, làm tròn xuống.</p>`;
   if (on) {
     for (const [id, nuoc] of [['lgUp', 'up'], ['lgTheo', 'theo'], ['lgTo', 'to']]) $(id).onclick = () => {
@@ -78,6 +83,7 @@ PLAY.lieng = msg => {
   }
   onStake(() => PLAY.lieng(msg));
   $('deal').onclick = () => {
+    const loi = w.chip >= stake || stake > LG_TRAN ? lgLoi(stake, w.chip) : ''; if (loi) return PLAY.lieng(loi);
     if (!pay(stake)) return PLAY.lieng(need);
     w.live.lieng = lgMoi(stake, deck()); save();
     lgChia();

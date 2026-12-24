@@ -15,9 +15,10 @@ const CHAN = {
 const KICHBAN = { ok: 'ok', cho: 'cho', huy: 'huy', loi: 'loi' }; // "Google gia lap" tra loi gi
 const LY = { thieuChip: 'Trả tiền mà không nhận chip', trung: 'Bị trừ hai lần', nham: 'Mua nhầm, chưa dùng', mot_phan: 'Mua nhầm, đã dùng một phần', duoi18: 'Người dưới 18 mua', nguoikhac: 'Người khác dùng máy để mua', nganhang: 'Đòi tiền qua ngân hàng', khac: 'Lý do khác' };
 const MUA_TRUONG = ['uid', 'ver', 'goi', 'key', 'kichban', 'lan2'];
+const daXoa = ten => ten == null || /^da_xoa_/.test(ten); // chu don da tu xoa tai khoan (phongthu.js xoaTk). Dang ky khong cho ten nay, va khong xet khoa vi quan tri co the mo khoa nham
 const TT = { ok: 'Đã giao chip', cho: 'Đang chờ thanh toán', huy: 'Đã hủy', loi: 'Thanh toán lỗi', hoan: 'Đã hoàn' };
 
-function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, canDuyet = Infinity }) {
+function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, canDuyet = Infinity, daCong = () => 0, khiTuVao = () => {} }) {
   const { db, q, audit } = store, loi = (s, m, them) => { throw new Err(s, m, them); }, vi = n => n.toLocaleString('vi-VN');
   const chiThem = b => `CREATE TRIGGER IF NOT EXISTS ${b}_upd BEFORE UPDATE ON ${b} BEGIN SELECT RAISE(ABORT, 'so chi them'); END; CREATE TRIGGER IF NOT EXISTS ${b}_del BEFORE DELETE ON ${b} BEGIN SELECT RAISE(ABORT, 'so chi them'); END;`;
   db.exec(`CREATE TABLE IF NOT EXISTS ch_don(id INTEGER PRIMARY KEY AUTOINCREMENT, at INTEGER NOT NULL, pid INTEGER NOT NULL, key TEXT NOT NULL, goi TEXT NOT NULL, ten TEXT NOT NULL, chip INTEGER NOT NULL, gia INTEGER NOT NULL, dau TEXT NOT NULL, UNIQUE(pid, key));
@@ -47,11 +48,11 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, can
     return !n.tuoi ? 'tuoi' : n.khoa_qt ? 'khoaQt' : n.khoa_den > Date.now() ? 'tuKhoa' : dangKhoa(q, pid) ? 'tuKhoaCuoc' : da.ngay + gia > n.ngay ? 'ngay' : da.thang + gia > n.thang ? 'thang' : null;
   }
   // Chip tu vao vi khong ai duyet (mua giao ngay, nap tu cong) cong don trong 24 gio theo nguoi nhan (cung cua so voi phongthu.js). Toi nguong lenh lon thi phai qua tay nhan vien, noi co luat nguoi thu hai (phongthu.js)
+  // daCong: phan quan tri cong cho nguoi do trong 24 gio ma chua qua nguoi thu hai. phongthu.js cung xem tuVao, nen chia ra hai duong khong lach duoc. Don giao tay chi nam o so cua phongthu.js
   let tuThem = () => 0;
-  function quaLon(pid, chip) {
-    const dau = Date.now() - NGAY;
-    return chip + q("SELECT TOTAL(chip) n FROM ch_don WHERE pid = ? AND at >= ? AND dau = 'ok'").get(pid, dau).n + tuThem(pid, dau) >= canDuyet;
-  }
+  const tuVao = pid => { const dau = Date.now() - NGAY; return q("SELECT TOTAL(chip) n FROM ch_don WHERE pid = ? AND at >= ? AND dau = 'ok'").get(pid, dau).n + tuThem(pid, dau); };
+  const quaLon = (pid, chip) => chip + tuVao(pid) + daCong(pid) >= canDuyet;
+  khiTuVao(tuVao);
   const dung = c => { if (c.body.uid !== c.player.id) mine(c); };
   // Cong chip vao vi va ghi vao so nguon de bao cao khop
   function congChip(p, so) {
@@ -137,6 +138,7 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, can
     'POST /api/admin/ch/cho': admin(c => {
       const d = motDon(c.body.don), r = reason(c); if (typeof c.body.duyet !== 'boolean') loi(400, 'Dữ liệu không hợp lệ');
       if (d.tt !== 'cho') loi(400, 'Đơn này không còn chờ.');
+      if (c.body.duyet && daXoa(d.nguoi)) loi(400, 'Không giao được. Người chơi đã xóa tài khoản này, hãy hủy đơn.');
       const v = c.body.duyet && chanMua(d.pid, 0); if (v) loi(400, `Không giao được. ${CHAN[v]}`); // gia 0: don cho da nam trong daMua
       q('INSERT INTO ch_xl VALUES(?, ?, ?, ?, ?)').run(d.id, Date.now(), c.admin.name, c.body.duyet ? 'ok' : 'huy', r);
       if (c.body.duyet) congChip(getPlayer(d.pid), d.chip);
@@ -181,4 +183,4 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, can
   };
   return { routes, chanMua, daMua, nguoi, goiDs, quaLon, tinhThem: fn => { nguonThem = fn; }, tinhTuCong: fn => { tuThem = fn; }, khiDoiGoi: fn => { kiemGoi = fn; }, khiHoan: fn => { chanHoan = fn; } };
 }
-module.exports = { gan, GOI, TRAN, CHAN };
+module.exports = { gan, GOI, TRAN, CHAN, daXoa };

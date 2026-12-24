@@ -228,6 +228,8 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
   // Trinh duyet dung chung cookie cho moi cong cua localhost: ban Dev dat ten rieng de khong da phien cua ban Live
   const DUOI = dev ? '_dev' : '', COOKIE = { p: ['ov_choi' + DUOI, '/api', 30 * DAY], a: ['ov_quantri' + DUOI, '/api/admin', DAY / 2] };
   const cfg = () => JSON.parse(q('SELECT json FROM config').get().json);
+  // DEV: dau cua tung su kien de biet nguoi khac vua sua tu luc mo trang. Khong luu vao cau hinh: cleanPromo bo truong la
+  const voiDau = k => dev ? { ...k, promos: k.promos.map(p => ({ ...p, cu: PT.dauSk(p) })) } : k;
   const setCfg = c => q('UPDATE config SET json = ?').run(JSON.stringify(c));
   // Su kien het suat: dem lai nhieu nhat 5 giay mot lan, vi moi nguoi hoi cau hinh moi phut
   let hetSk = { luc: 0, ds: {} };
@@ -303,8 +305,10 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
     if (c.body.ver !== c.player.ver) throw new Err(409, 'Tiến độ vừa được cập nhật ở nơi khác.', full(c.player));
     return JSON.parse(c.player.w);
   }
+  // seen la lan cuoi chinh nguoi do thao tac (khoiphuc.js va soi.js dua vao). Quan tri hay nguoi khac dong toi vi thi khong doi seen, chi tang ver de trinh duyet dong bo
+  const chinhChu = new WeakSet(); // c.player cua yeu cau dang chay
   function putW(p, w) {
-    q('UPDATE players SET w = ?, ver = ver + 1, seen = ? WHERE id = ?').run(JSON.stringify(w), Date.now(), p.id);
+    q('UPDATE players SET w = ?, ver = ver + 1, seen = COALESCE(?, seen) WHERE id = ?').run(JSON.stringify(w), chinhChu.has(p) || p.loai === 'may' ? Date.now() : null, p.id);
     return p.ver + 1;
   }
   function countPlays(was, w) { // log xep moi truoc, nen dem dung so van tang them
@@ -403,28 +407,30 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
     'GET /api/admin/me': pub(0, c => { const a = adminOf(c); return { admin: a?.name ?? null, moiTruong: MOI, ...(a && { vai: a.vai, quyen: PT.quyenCua(a.vai), cai2: pt.thieu2(a) || undefined }) }; }),
     'POST /api/admin/login': pub(4096, async c => { const a = await login(c, 'a'); audit(a.name, 'Đăng nhập', `Từ ${c.ip}`); return { admin: a.name, vai: a.vai, quyen: PT.quyenCua(a.vai), cai2: pt.thieu2(a) || undefined }; }),
     'POST /api/admin/logout': admin(c => { endSession(c, 'a'); audit(c.admin.name, 'Đăng xuất', ''); return {}; }),
-    'GET /api/admin/config': admin(() => cfg()),
+    'GET /api/admin/config': admin(() => voiDau(cfg())),
     'POST /api/admin/promo': admin(c => {
       const k = cfg(), p = cleanPromo(c.body.promo, k.promos); if (p.hinh && !q('SELECT 1 FROM qc_hinh WHERE ma = ?').get(p.hinh)) bad('Hình chưa được tải lên.');
       const old = k.promos.find(x => x.id === p.id);
+      if (dev && old && c.body.promo.cu != null && c.body.promo.cu !== PT.dauSk(old)) throw new Err(409, 'Sự kiện này vừa được người khác sửa. Tải lại trang rồi làm lại.');
+      const them = dev ? PT.phatThem(p, old, q('SELECT COUNT(*) n FROM claims WHERE promo = ?').get(p.id).n, Math.max(100, qt.phat.giaiToiDa?.() ?? 0)) : null; if (Number.isNaN(them)) bad('Nhập Tổng số suất (từ 1 trở lên) để máy chủ tính được sự kiện phát tối đa bao nhiêu.');
       k.promos = old ? k.promos.map(x => x.id === p.id ? p : x) : [p, ...k.promos];
       setCfg(k);
       const diff = old && Object.keys(p).filter(i => p[i] !== old[i]).map(i => `${i}: ${JSON.stringify(old[i])} → ${JSON.stringify(p[i])}`).join('; ');
       audit(c.admin.name, old ? 'Sửa khuyến mãi' : 'Tạo khuyến mãi', `${p.title}: ${old ? diff || 'không đổi gì' : JSON.stringify(p)}`);
-      return k;
+      return dev ? { ...voiDau(k), them } : k; // them: phongthu.js dem vao han muc va muc can nguoi thu hai duyet
     }),
     'POST /api/admin/promo/order': admin(c => {
       const k = cfg(), i = k.promos.findIndex(x => x.id === c.body.id); if (i < 0 || ![1, -1].includes(c.body.huong)) bad();
       const j = i + c.body.huong;
       if (j >= 0 && j < k.promos.length) { [k.promos[i], k.promos[j]] = [k.promos[j], k.promos[i]]; setCfg(k); audit(c.admin.name, 'Xếp thứ tự sự kiện', `${k.promos[j].title}: vị trí ${i + 1} → ${j + 1}`); }
-      return k;
+      return voiDau(k);
     }),
     'POST /api/admin/promo/delete': admin(c => {
       const k = cfg(), p = k.promos.find(x => x.id === c.body.id);
       if (!p) throw new Err(404, 'Khuyến mãi này không còn nữa');
       k.promos = k.promos.filter(x => x !== p); setCfg(k);
       audit(c.admin.name, 'Xóa khuyến mãi', `${p.title}: ${JSON.stringify(p)}`);
-      return k;
+      return voiDau(k);
     }),
     'POST /api/admin/game': admin(c => {
       const k = cfg(), g = GAMES.find(x => x.id === c.body.id);
@@ -495,7 +501,7 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
   if (dev) { Object.assign(routes, dev.routes({ store, pub, player, playerOf, mine, putW, countPlays, publicCfg, startSession, phatNoHu, lim, skTien, chot: qt.luu, nguon: qt.nguon, admin, getPlayer, ghiNghi, day, phat: qt.phat, bao: pt.bao, casino })); qt.noiDev(); }
   // Phan them chi co o ban DEV: danh sach nam o dev.js (THEM), nen goi LIVE khong nhac toi tep nao cua no. Tung tep tu lo duong, tep tinh va html cua minh
   const them = [];
-  if (dev) for (const m of dev.them) them.push(m.gan({ store, Err, mine, putW, player, pub, admin, getPlayer, reason, lim, qt, cfg, them, playerOf, checkPass, cleanPass, hashPass, LIM, bao: pt.bao, canDuyet: LIM.canDuyet })); // khuyenmai.js doc cac phan truoc no qua them
+  if (dev) for (const m of dev.them) them.push(m.gan({ store, Err, mine, putW, player, pub, admin, getPlayer, reason, lim, qt, cfg, them, playerOf, checkPass, cleanPass, hashPass, LIM, bao: pt.bao, canDuyet: LIM.canDuyet, daCong: pt.daCong, khiTuVao: pt.khiTuVao })); // khuyenmai.js doc cac phan truoc no qua them
   for (const x of them) Object.assign(routes, x.routes);
 
   // --- HTTP ---
@@ -571,6 +577,7 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
     // Kiem quyen sau khi doc xong body, roi chay fn dong bo ngay: khong co khe de phien vua bi huy van lot
     const run = () => {
       if (r.role === 'player' && !(c.player = playerOf(c))) throw new Err(401, 'Phiên đã hết, hãy đăng nhập lại.');
+      if (r.role === 'player') chinhChu.add(c.player);
       if (r.role === 'player') lim.take(`u:${c.player.id}`, LIM.nguoi, 60000);
       if (r.role === 'admin' && !(c.admin = adminOf(c))) throw new Err(401, 'Hãy đăng nhập quản trị.');
       if (!['public', 'player', 'admin'].includes(r.role)) throw new Err(403, 'Không có quyền');

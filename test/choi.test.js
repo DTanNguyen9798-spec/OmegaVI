@@ -992,9 +992,23 @@ test('lieng: may chu chia va giu chip; bai may kin toi khi xong; muc la, gui lai
     assert.equal((await a.dat({ tro: 'lieng', ma, cuoc })).json.lap, true); assert.equal(a.w().chip, chip);
   }
   assert.equal(a.w().played, 5); assert.equal(app.q('SELECT SUM(tra - dat) s FROM choi_van').get().s, chip - 100000);
-  const b = await nguoi('lan_91', 150), m = await choiBuoc(b, 'lieng', { viec: 'mo', muc: 100 });
-  assert.equal((await b.dat({ tro: 'lieng', cuoc: tiep(m.v, 'theo', { muc: 100 }) })).json.thieu, true); assert.equal(b.w().chip, 50);
-  assert.equal((await b.dat({ tro: 'lieng', cuoc: tiep(m.v, 'up') })).status, 200); assert.equal(b.w().chip, 50);
+  const b = await nguoi('lan_91', 250), m = await choiBuoc(b, 'lieng', { viec: 'mo', muc: 100 });
+  assert.equal((await b.dat({ tro: 'lieng', cuoc: tiep(m.v, 'to', { muc: 100 }) })).json.thieu, true); assert.equal(b.w().chip, 150);
+  assert.equal((await b.dat({ tro: 'lieng', cuoc: tiep(m.v, 'up') })).status, 200); assert.equal(b.w().chip, 150);
+});
+
+test('lieng: muc qua 2.500.000, con duoi 2 lan muc, gioi han nguoi choi duoi 2 lan muc thi khong chia, khong tru chip', async t => {
+  const { app, nguoi } = await mo(t), mo1 = async (p, muc) => { const r = await p.dat({ tro: 'lieng', cuoc: { viec: 'mo', muc } }); if (r.json.ver) p.ver = r.json.ver; return r; };
+  const a = await nguoi('lan_93', 1e8); for (const muc of [2500001, 1e7]) { const r = await mo1(a, muc); assert.equal(r.status, 400); assert.match(r.json.error, /mức cao nhất là 2\.500\.000/); } assert.equal(a.w().chip, 1e8); assert.equal((await mo1(a, 2500000)).status, 200);
+  const b = await nguoi('lan_94', 199); let r = await mo1(b, 100); assert.equal(r.status, 400); assert.match(r.json.error, /ít nhất 2 lần mức.*200 chip/); assert.ok(!r.json.thieu, 'trình duyệt phải hiện câu này, không đổi thành câu thiếu chip'); assert.equal(b.w().chip, 199);
+  const it = await nguoi('lan_95', 99); assert.equal((await mo1(it, 100)).json.thieu, true);
+  // Gioi han tu dat: moi van, moi ngay. So da cuoc trong ngay chi ghi phan that su dat
+  const gh = (p, muc) => app.q('INSERT OR REPLACE INTO gh VALUES(?, ?, ?, 0)').run(p.id, JSON.stringify(muc), '{}'), ngay = p => app.q('SELECT TOTAL(dat) n FROM gh_ngay WHERE pid = ?').get(p.id).n;
+  for (const [i, k] of ['moiVan', 'moiNgay'].entries()) {
+    const p = await nguoi('lan_97' + i, 1000); gh(p, { [k]: 199 }); r = await mo1(p, 100); assert.equal(r.status, 403, JSON.stringify(r.json)); assert.match(r.json.error, /Vượt giới hạn.*2 lần mức/); assert.equal(p.w().chip, 1000); assert.equal(ngay(p), 0);
+    gh(p, { [k]: 200 }); r = await mo1(p, 100); assert.equal(r.status, 200, JSON.stringify(r.json)); assert.equal(ngay(p), 100);
+    r = await p.dat({ tro: 'lieng', cuoc: tiep(r.json.kq.live, 'theo', { muc: 100 }) }); assert.equal(r.status, 200, JSON.stringify(r.json)); assert.equal(ngay(p), 200);
+  }
 });
 
 // ---- Dua Thu: nhieu cua; may chu rut thu hang va giu chip ----

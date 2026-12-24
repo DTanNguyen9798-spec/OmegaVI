@@ -259,3 +259,57 @@ test('LIVE không đổi: món đổi thưởng lưu ngay, không có mức phá
   const r = await ql('POST', 'admin/qt/mon', { mon: { ten: 'Món thử', loai: 'chip', gia: 1, giatri: 1e9, bat: true, thutu: 0 } }); assert.equal(r.st, 200); assert.deepEqual(r.j, {});
   assert.ok(!('coTran' in (await ql('GET', 'admin/qt/mon')).j)); assert.equal(m.app.q("SELECT COUNT(*) n FROM pragma_table_info('mon') WHERE name IN ('tran', 'da')").get().n, 0);
 });
+
+test('DEV: sự kiện phát thưởng phải có tổng số suất, tính vào hạn mức và người thứ hai duyệt; các cách lách đều bị chặn', async t => {
+  const m = await mo(t, taoDev, { canDuyet: 10000, hanMuc: 50000 }), p = await m.nguoi('khach_a'), ql = await m.quan('nv_quanly', 'quanly'), sep = await m.quan('sep');
+  const goc = { on: true, type: 'gift', title: 'Thử', desc: '', reward: 'chip', amount: 100, start: '', end: '', goal: 1 }, ds = () => JSON.parse(m.app.q('SELECT json FROM config').get().json).promos, lay = id => ds().find(x => x.id === id);
+  const gui = (x, c = ql) => c('POST', 'admin/promo', { promo: { ...goc, ...x } }), ngayMoi = () => ['pt_tu', 'pt_chip'].forEach(b => m.app.q(`DELETE FROM ${b}`).run()), duyet = (id, ok = true) => sep('POST', 'admin/pt/duyet', { id, ok });
+  const dau = ds().length;
+  // Khong tran tong: khong tinh duoc nen khong luu, ca voi Chu, ca khi tao luc tat
+  for (const c of [ql, sep]) for (const x of [{}, { suat: 0 }, { on: false }, { type: 'daily' }, { type: 'code', code: 'THUMA1' }, { reward: 'point' }, { reward: 'spin' }]) { const r = await gui(x, c); assert.equal(r.st, 400, JSON.stringify(x)); assert.match(r.j.error, /Tổng số suất/); }
+  assert.equal((await gui({ suat: 501 })).st, 403, 'quá hạn mức của Quản lý'); assert.equal(ds().length, dau);
+  // Toi muc duyet: cho nguoi khac, chua co su kien nao
+  let r = await gui({ suat: 200 }); assert.equal(r.st, 409); assert.ok(r.j.choDuyet); assert.equal(ds().length, dau);
+  assert.match((await sep('GET', 'admin/pt')).j.cho[0].mota, /20\.000 chip hay điểm.*sự kiện mới "Thử".*200 suất/);
+  assert.equal((await ql('POST', 'admin/pt/duyet', { id: r.j.choDuyet, ok: true })).st, 403); assert.equal((await duyet(r.j.choDuyet)).st, 200); assert.equal(ds().length, dau + 1); assert.equal(ds()[0].suat, 200); assert.equal((await duyet(r.j.choDuyet)).st, 400);
+  // Luot quay tinh theo o cao nhat (100 diem); nhieu muc tinh theo muc cao nhat
+  ngayMoi(); assert.equal((await gui({ reward: 'spin', amount: 1, suat: 100 })).st, 409);
+  const moc = [{ ten: '', goal: 1, reward: 'chip', amount: 1 }, { ten: '', goal: 2, reward: 'chip', amount: 1000 }]; assert.equal((await gui({ type: 'mission', kieu: 'muc', moc, amount: 1, suat: 10 })).st, 409);
+  // Chia nhieu su kien, hai quan tri, cong voi lenh cong chip
+  ngayMoi(); r = await gui({ suat: 60 }); assert.equal(r.st, 200); assert.ok(r.j.promos); const a = ds()[0].id;
+  assert.equal((await gui({ suat: 40 })).st, 409); assert.equal((await gui({ suat: 40 }, sep)).st, 409, 'hai quản trị'); assert.equal((await ql('POST', 'admin/qt/chinh', { id: p.id, viec: 'cong', dv: 'chip', so: 4000, reason: 'thử cộng dồn', key: khoa() })).st, 409);
+  // Doi ten, tat, bat, ha roi khong tinh them; nang suat, nang thuong, doi dieu kien nhan thi tinh
+  const sua = (x, c) => gui({ ...lay(a), ...x }, c);
+  for (const x of [{ title: 'Tên khác' }, { on: false }, { on: true }]) assert.equal((await sua(x)).st, 200); assert.equal(m.app.q('SELECT SUM(so) n FROM pt_tu').get().n, 6000);
+  for (const x of [{ suat: 100 }, { amount: 200 }, { type: 'daily' }, { reward: 'point' }]) assert.equal((await sua(x)).st, 409, JSON.stringify(x)); assert.equal((await sua({ reward: 'spin' })).st, 403, 'đổi sang lượt quay: gấp 100 lần, quá cả hạn mức'); assert.equal((await sua({ suat: 0 })).st, 400, 'bỏ trần');
+  // Phan da nhan khong tinh lai
+  assert.equal((await p('POST', 'claim', { uid: p.id, ver: m.app.q('SELECT ver FROM players WHERE id = ?').get(p.id).ver, id: a })).st, 200); ngayMoi();
+  assert.equal((await sua({ amount: 200 })).st, 200); assert.equal(m.app.q('SELECT SUM(so) n FROM pt_tu').get().n, 59 * 100);
+  // Lenh cho cu khong de len su kien vua bi nguoi khac tat
+  ngayMoi(); const cu = (await sua({ suat: 200 })).j.choDuyet; assert.ok(cu); assert.equal((await sua({ on: false }, sep)).st, 200); assert.equal((await duyet(cu)).st, 409); assert.deepEqual([lay(a).on, lay(a).suat], [false, 60]);
+  const lai = (await sua({ suat: 200 })).j.choDuyet; assert.notEqual(lai, cu); assert.equal((await duyet(lai)).st, 200); assert.equal(lay(a).suat, 200);
+  // Su kien co tu truoc, khong tran: doi chu, tat duoc; bat lai, tang thuong, keo dai ngay thi phai dat tran. Dat tran thi tinh ca phan con lai
+  ngayMoi(); const chao = x => gui({ ...lay('chao'), ...x }); assert.ok(!lay('chao').suat);
+  assert.equal((await chao({ title: 'Quà mới' })).st, 200); for (const x of [{ amount: 501 }, { type: 'daily' }, { end: '2999-01-01' }, { reward: 'point' }]) assert.equal((await chao(x)).st, 400, JSON.stringify(x));
+  assert.equal((await chao({ on: false })).st, 200); assert.equal((await chao({ on: true })).st, 400); assert.equal((await chao({ on: true, suat: 20 })).st, 409); assert.equal((await chao({ on: true, suat: 10 })).st, 200); assert.equal(m.app.q('SELECT SUM(so) n FROM pt_tu').get().n, 5000);
+});
+
+test('DEV: hai quản trị cùng sửa một sự kiện: trang cũ không đè lên bản vừa đổi; trang quản trị gửi lại dấu', async t => {
+  const m = await mo(t), a = await m.quan('sep'), b = await m.quan('pho'), lay = async (c, id) => (await c('GET', 'admin/config')).j.promos.find(x => x.id === id), gui = (c, promo) => c('POST', 'admin/promo', { promo }), kho = id => JSON.parse(m.app.q('SELECT json FROM config').get().json).promos.find(x => x.id === id);
+  const tao = await gui(a, { on: true, type: 'gift', title: 'Quà chung', desc: '', reward: 'chip', amount: 100, start: '', end: '', goal: 1, suat: 10 }); assert.equal(tao.st, 200); const id = tao.j.promos[0].id;
+  const cua = await lay(b, id), cuaA = await lay(a, id); assert.match(cua.cu, /^[0-9a-f]{64}$/); assert.equal(cua.cu, cuaA.cu); assert.equal(tao.j.promos[0].cu, cua.cu);
+  assert.equal((await gui(a, { ...cuaA, on: false })).st, 200); assert.ok(!('cu' in kho(id)), 'dấu không lưu vào cấu hình');
+  const r = await gui(b, { ...cua, title: 'Đè lên' }); assert.equal(r.st, 409); assert.match(r.j.error, /vừa được người khác sửa/); assert.deepEqual([kho(id).title, kho(id).on], ['Quà chung', false]);
+  // Hai nguoi luu cung luc voi cung dau: chi mot nguoi duoc. Tai lai thi luu duoc; doi thu tu khong lam cu dau
+  const nay = await lay(b, id); assert.deepEqual((await Promise.all([gui(a, { ...nay, title: 'Của A' }), gui(b, { ...nay, title: 'Của B' })])).map(x => x.st).sort(), [200, 409]);
+  const moi = await lay(b, id); const x = await a('POST', 'admin/promo/order', { id, huong: 1 }); assert.equal(x.j.promos.find(p => p.id === id).cu, moi.cu); assert.equal((await gui(b, { ...moi, title: 'Của B' })).st, 200); assert.equal(kho(id).title, 'Của B');
+  // Nguoi choi khong thay dau; form sua gui dau luc mo form, ban sao thi khong
+  assert.ok(!(await m.khach()('GET', 'state')).j.cfg.promos.some(p => 'cu' in p)); assert.ok(fs.readFileSync(path.join(__dirname, '..', 'admin-qt.js'), 'utf8').includes("...(id && !ban ? { id, ...(v.cu && { cu: v.cu }) } : {}), type: loai"));
+  const l = await mo(t, create), q = await l.quan('sep'); assert.ok(!(await q('GET', 'admin/config')).j.promos.some(p => 'cu' in p), 'LIVE không đổi');
+});
+
+test('LIVE không đổi: sự kiện không cần tổng số suất, không tính hạn mức', async t => {
+  const m = await mo(t, create, { canDuyet: 10, hanMuc: 10 }), ql = await m.quan('nv_quanly', 'quanly');
+  const r = await ql('POST', 'admin/promo', { promo: { on: true, type: 'gift', title: 'Thử', desc: '', reward: 'chip', amount: 100000, start: '', end: '', goal: 1 } }); assert.equal(r.st, 200); assert.ok(!('them' in r.j));
+  assert.equal(m.app.q('SELECT COUNT(*) n FROM pt_chip').get().n, 0);
+});

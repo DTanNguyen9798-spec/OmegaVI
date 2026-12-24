@@ -91,3 +91,34 @@ test('soi.js tinh lai van: bai rac khai thang lon, la trung bi ghi; van that thi
   assert.deepEqual(choi(rac, 80000), ['sai_ket_qua']);
   assert.ok(choi([[9, 0], [9, 0], [9, 0], [9, 0], [9, 0]], 0).includes('van_do'));
 });
+
+test('soi.js: ván bỏ dở qua lần đổi mức trả tính theo bảng lúc chia; bảng tự chế, ván sau và ván mới vẫn bị ghi', () => {
+  const { soi } = require('../soi.js'), t = load('g/tile.js', 'g/pokerdoi.js');
+  const bangO = p => { t.run(`TILE.ap(${p ? `{ pokerdoi: ${p} }` : '{}'})`); return JSON.parse(t.run('JSON.stringify(PD_HE)')); };
+  const w = x => ({ chip: 0, free: 0, paid: 0, locked: 0, spins: 0, spun: '', played: 0, log: [], prog: {}, live: {}, ...x });
+  const rac = [[2, 0], [5, 1], [7, 2], [9, 3], [13, 0]], doiJ = [[11, 0], [11, 1], [2, 2], [4, 3], [7, 0]], culu = [[9, 0], [9, 1], [9, 2], [4, 0], [4, 1]], vua = [[10, 0], [11, 0], [12, 0], [13, 0], [14, 0]];
+  const van = (c, he, bet = 1000) => ({ bet, c, giu: [1, 1, 1, 1, 1], he, done: false });
+  // Van do luc truoc o dau, ket thuc luc bang goc da chay lai (chinh rong)
+  const xong = (g, back, them = {}, chinh) => soi(w({ chip: 9000, live: { pokerdoi: g } }), w({ chip: 9000 + back, played: 1, log: [['pokerdoi', back - g.bet]], live: { pokerdoi: { ...g, done: true, back, ...them } } }), { chinh }).map(x => x.ma);
+  for (const p of [85, 88.5, 90, 97, 99]) {
+    const he = bangO(p);
+    for (const bet of [10, 137, 1000]) for (const [c, k] of [[rac, -1], [doiJ, 8], [culu, 3], [vua, 0]]) { const back = k < 0 ? 0 : Math.floor(bet * he[k] + 1e-6); assert.deepEqual(xong(van(c, he, bet), back), [], `${p} ${bet} ${k}`); }
+    assert.ok(xong(van(culu, he), 7000).includes('sai_ket_qua'), 'trả theo bảng khác với bảng lúc chia'); assert.ok(xong(van(rac, he), 800 * 1000).includes('sai_ket_qua'));
+    assert.ok(xong(van(culu, he), Math.floor(1000 * bangO(99)[3]) + 50, { he: bangO(99).map(x => x + .05) }).includes('van_do'), 'đổi bảng giữa ván');
+  }
+  // Bang tu che: khong phai bang nhan deu trong khoang quan tri dat duoc
+  const goc = bangO(0);
+  for (const he of [goc.map(x => x * 2), goc.map(x => x * 1.05), goc.map(x => x * .5), goc.map((x, i) => i === 3 ? 9 : x), [...goc, 5], goc.slice(1), null, 'x', { ...goc }, goc.map(String), [NaN, ...goc.slice(1)]])
+    assert.ok(xong(van(culu, he), Array.isArray(he) && he[3] > 7 ? Math.floor(1000 * he[3]) : 7500).includes('sai_ket_qua'), JSON.stringify(he));
+  // Van moi chia khi bang goc dang chay ma mang bang khac: ghi ngay luc chia. Dang chinh muc thi thoi, van do tu truoc luu lai thi thoi
+  const he = bangO(99), chia = (cu, chinh) => soi(w({ chip: 10000, live: cu ? { pokerdoi: cu } : {} }), w({ chip: 9000, live: { pokerdoi: van(culu, he) } }), { chinh }).map(x => x.ma);
+  assert.deepEqual(chia(), ['van_do']); assert.deepEqual(chia({ ...van(rac, goc), done: true, back: 0 }), ['van_do']); assert.deepEqual(chia(undefined, new Set(['pokerdoi'])), []);
+  const g = van(culu, he); assert.deepEqual(soi(w({ chip: 9000, live: { pokerdoi: g } }), w({ chip: 9000, live: { pokerdoi: { ...g, giu: [0, 0, 0, 0, 0] } } })), []);
+  // Chi van dau (van do cu) duoc tinh theo bang cu; van sau trong cung lan luu phai theo bang goc
+  const cu90 = van(culu, bangO(90)), hai = (net2, them, chip) => soi(w({ chip: 9000, live: { pokerdoi: cu90 } }), w({ chip, played: 2, log: [['pokerdoi', net2], ['pokerdoi', Math.floor(1000 * cu90.he[3]) - 1000]], live: { pokerdoi: them } })).map(x => x.ma), tra1 = Math.floor(1000 * cu90.he[3]);
+  assert.deepEqual(hai(6000, { ...van(culu, goc), done: true, back: 7000 }, 9000 + tra1 + 6000), []);
+  assert.ok(hai(tra1 - 1000, { ...van(culu, cu90.he), done: true, back: tra1 }, 9000 + 2 * tra1 - 1000).includes('sai_ket_qua'));
+  // Van do cu xong roi chia ngay van moi: van moi mang bang goc
+  const tiep = he2 => soi(w({ chip: 9000, live: { pokerdoi: cu90 } }), w({ chip: 8000 + tra1, played: 1, log: [['pokerdoi', tra1 - 1000]], live: { pokerdoi: van(rac, he2) } })).map(x => x.ma);
+  assert.deepEqual(tiep(goc), []); assert.deepEqual(tiep(cu90.he), ['van_do']);
+});

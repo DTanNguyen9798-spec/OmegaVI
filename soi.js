@@ -30,6 +30,12 @@ const LT_HE = [0, ...[4 / 3, 3 / 2, 2, 3].flatMap(r => Array.from({ length: 8 },
 const CT_HE = [100, 25, 10, 5, 3, 2, 1];
 // Poker Doi Bai: bang goc cung thu tu bo voi PK (mini.js). pdBac tra ve vi tri bo, -1 la khong co gi
 const PD_HE = [800, 50, 25, 7, 5, 4, 3, 2, 1];
+// Bang ghi trong van do cu: chi nhan dung bang goc nhan deu (g/pokerdoi.js), muc 85 den 99, buoc 0,5 nhu quantri.js. Khac thi tinh theo bang goc
+function pdBang(he) {
+  if (!Array.isArray(he) || he.length !== PD_HE.length || !he.every(Number.isFinite)) return PD_HE;
+  const k = he[0] / PD_HE[0], p = k * 96.1472, dung = p > 84.99 && p < 99.01 && Math.abs(p * 2 - Math.round(p * 2)) < .001;
+  return dung && he.every((x, i) => Math.abs(x - PD_HE[i] * k) < .001) ? he : PD_HE;
+}
 function pdBac(h) {
   const r = h.map(c => c[0]).sort((a, b) => a - b), dem = {};
   r.forEach(x => dem[x] = (dem[x] || 0) + 1);
@@ -75,7 +81,7 @@ const TINH = {
   demla(g) { const la = p => p === g.win ? 0 : g.white ? 13 : g.hands[p].length === 13 ? 26 : Math.min(26, g.hands[p].length + 2 * g.hands[p].filter(c => c >= 48).length); const thu = (la(0) + la(1) + la(2) + la(3)) * g.gia; return g.win === 0 ? thu - Math.floor(thu / 20) : -la(0) * g.gia; },
   phom: g => g.winner === 0 ? Math.floor(g.bet * 3.8) - g.bet : -g.bet,
   lieng: g => g.win === 0 ? Math.floor((g.bet * (1 + g.theo.filter(Boolean).length) + g.muc * (3 - g.theo.filter(Boolean).length)) * 19 / 20) - g.bet : -g.bet,
-  pokerdoi: g => lech1(g.back, g.bet * (PD_HE[pdBac(g.c)] || 0)) - g.bet,
+  pokerdoi: (g, he = PD_HE) => lech1(g.back, g.bet * (he[pdBac(g.c)] || 0)) - g.bet,
   leothap(g) { if (g.fell) return -g.bet; const r = { de: 4 / 3, vua: 3 / 2, kho: 2, ac: 3 }[g.lv]; return lech1(g.back, g.bet * (Math.round(9600 * r ** g.n) / 1e4)) - g.bet; },
   caothe(g) { const k = CT_HE.findIndex((_, i) => g.o.filter(x => x === i).length === 3); return lech1(g.back, g.bet * (CT_HE[k] || 0)) - g.bet; },
 };
@@ -96,7 +102,9 @@ const DO = {
   phom: (a, b) => !dau(b.stock, a.stock) || a.first !== b.first ? 'bài nọc bị đổi' : '',
 };
 // Loi cua chinh van do, khong can ban truoc
+const LG_LAN = { __proto__: null, up: 1, theo: 2, to: 4 }; // tong cuoc theo nuoc, tinh bang lan muc
 const TU = {
+  lieng: g => g.bet !== g.muc * (g.done ? LG_LAN[g.nuoc] : 1) ? `tổng cược ${g.bet} không khớp mức ${g.muc} và nước đã đi` : '',
   pokerdoi: g => g.c.length !== 5 || new Set(g.c.map(String)).size !== 5 || !g.c.every(([b, c]) => b >= 2 && b <= 14 && c >= 0 && c <= 3) ? 'năm lá không hợp lệ' : '',
   demla: g => g.gia * 26 !== g.bet ? 'giá một lá không khớp số chip giữ trước' : g.done && !g.white && g.hands[g.win].length ? 'người thắng vẫn còn bài' : '',
   dieu: g => g.done && g.out > g.c ? 'thu dây ở hệ số cao hơn điểm đứt' : '',
@@ -145,9 +153,12 @@ function soiVan(cu, moi, them, { bu, now, du, van, chinh, sanh, giaPhao, dev }) 
   if (du && (luot ? lech < 0 || lech > 1000 * luot || lech % 100 : lech)) ra.push([lech > 0 ? 'chip_thua' : 'chip_thieu', `Chip ${lech > 0 ? 'nhiều' : 'ít'} hơn sổ ${vi(Math.abs(lech))}: ví ${vi(cu.chip)} → ${vi(moi.chip)}, ${them.length} ván mới`, lech]);
 
   // Tung van: khong thang qua muc cao nhat cua tro, khong dat qua so chip dang co
+  // Poker Doi Bai: van do giu bang tra luc chia, ke ca khi quan tri da tra muc ve mac dinh tu lau. Chi dong cu nhat (ket qua cua chinh van do do) duoc tinh theo bang cu
+  let pdCu = mo(cu.live.pokerdoi) ? pdBang(cu.live.pokerdoi.he) : PD_HE; const pdHe = pdCu;
   let co = cu.chip + doCu + Math.max(0, bu) + 10 * Math.max(0, tieu) + 1000 * luot;
   for (const [g, net] of [...them].reverse()) {
-    const [cao, tran = Infinity, he] = chinh.has(g) ? [Infinity, LUAT[g]?.[1]] : LUAT[g] || [Infinity], dat = Math.min(co, tran);
+    const [cao, tran = Infinity, he] = chinh.has(g) ? [Infinity, LUAT[g]?.[1]] : g === 'pokerdoi' ? [pdCu[0], TRAN, [0, ...pdCu]] : LUAT[g] || [Infinity], dat = Math.min(co, tran);
+    if (g === 'pokerdoi') pdCu = PD_HE;
     if (-net > dat) ra.push(['dat_qua', `${g}: thua ${vi(-net)} trong khi chỉ đặt được tối đa ${vi(dat)}`, net]);
     else if (net > dat * (cao - 1) + .999) ra.push(['thang_qua', `${g}: thắng ${vi(net)}, cao nhất theo luật là ${vi(Math.floor(dat * (cao - 1)))}`, net]);
     else if (he && !he.some(h => khopHe(net, h, dat))) ra.push(['so_la', `${g}: lãi lỗ ${vi(net)} không khớp mức đặt và hệ số nào`, net]);
@@ -167,7 +178,8 @@ function soiVan(cu, moi, them, { bu, now, du, van, chinh, sanh, giaPhao, dev }) 
       if (b.done && !b.shots && (xong || a.shots === a.airN)) continue; // me hoan het dan thi dong ma khong ghi lich su
       if (b.shots < a.shots - a.airN || b.bet < a.bet - a.air || b.back < a.back) sua('số viên hoặc số chip của mẻ bị giảm'); continue;
     }
-    if (a.bet !== b.bet) { sua(`mức đặt đổi từ ${a.bet} thành ${b.bet}`); continue; }
+    // Lieng: theo, to lam tong cuoc tang, TU.lieng kiem
+    if (a.bet !== b.bet && id !== 'lieng') { sua(`mức đặt đổi từ ${a.bet} thành ${b.bet}`); continue; }
     const loi = chinh.has(id) && ['caothap'].includes(id) ? '' : DO[id]?.(a, b); if (loi) sua(loi);
   }
   for (const [id, b] of Object.entries(moi.live)) {
@@ -183,12 +195,17 @@ function soiVan(cu, moi, them, { bu, now, du, van, chinh, sanh, giaPhao, dev }) 
     }
     const loi = chinh.has(id) && id === 'hainhip' ? '' : TU[id]?.(b); if (loi) ra.push(['van_do', `${id}: ${loi}`]);
     if (mo(b) && !(Array.isArray(b.bets) ? b.bets.every(x => hopCuoc(x.n)) : hopCuoc(b.bet))) ra.push(['dat_la', `${id}: mức đặt ${vi(giam(b))} không có trên bàn`]);
-    else if (sanh[id] && cu.live[id]?.bet !== b.bet && !sanh[id].includes(id === 'demla' ? b.gia : b.bet)) ra.push(['dat_la', `${id}: mức đặt ${vi(+b.bet || 0)} không có trong sảnh`]);
+    else if (sanh[id] && (id === 'lieng' ? cu.live[id]?.muc !== b.muc : cu.live[id]?.bet !== b.bet) && !sanh[id].includes(id === 'demla' ? b.gia : id === 'lieng' ? b.muc : b.bet)) ra.push(['dat_la', `${id}: mức đặt ${vi(+(id === 'lieng' ? b.muc : b.bet) || 0)} không có trong sảnh`]);
     if (id === 'dieu' && b.done && b.out && Math.log(b.out / 100) / 8e-5 > now - b.t0 + 60000) ra.push(['dong_ho', `dieu: thu ở ${b.out / 100}x sớm hơn thời gian bay cần có`]);
     const moiNhat = them.find(l => l[0] === id);
+    // Van vua chia khi bang goc dang chay thi phai mang bang goc: ghi ngay luc chia, vi luc xong se tinh theo bang nay
+    if (id === 'pokerdoi' && mo(b) && !chinh.has(id) && (moiNhat || !mo(cu.live[id])) && !bang(b.he, PD_HE)) ra.push(['van_do', `${id}: ván mới chia mang bảng trả khác bảng đang chạy`]);
     // Baccarat khong co van do, chi giu cua dat cua van gan nhat (last). Chi xet khi lan luu nay co van moi: "van truoc" cu nam yen thi khong tinh
     if (id === 'baccarat' && sanh[id] && moiNhat && isObj(b.last)) { const la = ['p', 'b', 't'].filter(k => k in b.last && !ghepMuc(b.last[k], sanh[id])); if (la.length) ra.push(['dat_la', `${id}: đặt ${la.map(k => vi(+b.last[k] || 0)).join(', ')} không ghép được từ các mức của sảnh`]); }
-    if (b.done && moiNhat && TINH[id] && !chinh.has(id) && TINH[id](b) !== moiNhat[1]) ra.push(['sai_ket_qua', `${id}: ván ra ${vi(TINH[id](b))} nhưng lịch sử ghi ${vi(moiNhat[1])}`, moiNhat[1] - TINH[id](b)]);
+    if (b.done && moiNhat && TINH[id] && !chinh.has(id)) {
+      const kq = id === 'pokerdoi' && them.filter(l => l[0] === id).length === 1 ? TINH[id](b, pdHe) : TINH[id](b);
+      if (kq !== moiNhat[1]) ra.push(['sai_ket_qua', `${id}: ván ra ${vi(kq)} nhưng lịch sử ghi ${vi(moiNhat[1])}`, moiNhat[1] - kq]);
+    }
   }
   return ra;
 }
