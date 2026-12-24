@@ -20,7 +20,7 @@ function tab(p, kho = new Map()) {
   class El {
     constructor(ten) { Object.assign(this, { ten, con: [], cha: null, hidden: false, nghe: {}, dataset: {}, textContent: '' }); }
     get parentNode() { return this.cha; }
-    get classList() { return { contains: c => (this.className || '').split(' ').includes(c) }; }
+    get classList() { const ds = () => (this.className || '').split(' ').filter(Boolean); return { contains: c => ds().includes(c), toggle: (c, co) => { this.className = [...ds().filter(x => x !== c), ...(co ? [c] : [])].join(' '); } }; }
     setAttribute(k, v) { this[k] = v; } addEventListener(k, f) { this.nghe[k] = f; }
     append(...l) { for (const e of l) { if (e.cha) e.cha.con = e.cha.con.filter(x => x !== e); e.cha = this; this.con.push(e); } }
     replaceChildren(...l) { this.con = []; this.append(...l); }
@@ -31,7 +31,7 @@ function tab(p, kho = new Map()) {
     localStorage: { getItem: k => kho.get(k) ?? null, setItem: (k, v) => kho.set(k, v) }, taiKhoan: { nguoi: () => o.p && { id: o.p.id } },
     document: { get hidden() { return o.hidden; }, createElement: t => new El(t), head: new El('head'), body, querySelector: () => null, addEventListener: (k, f) => { nghe[k] = f; } } });
   c.window = c;
-  vm.runInContext('let hdXong = null, hdChay = [], bnHiemDang = null, loBan = false, dtBan = false, slBusy = false, slAuto = 0, qyBusy = false, qyAuto = 0, vtBusy = false, vtAuto = 0, tlPhat = null, pmPhat = null;' + /const xtRanh = .+/.exec(doc('g/xemthu.js'))[0], c);
+  vm.runInContext('let hdXong = null, hdChay = [], bnHiemDang = null, loBan = false, dtBan = false, slBusy = false, slAuto = 0, qyBusy = false, qyAuto = 0, vtBusy = false, vtAuto = 0, tlPhat = null, pmPhat = null, lu = null;' + /const xtRanh = .+/.exec(doc('g/xemthu.js'))[0], c);
   vm.runInContext(doc('dev/nhac-gio.js'), c);
   const hop = body.con.find(e => e.id === 'nhacGio');
   return Object.assign(o, { c, hop, nghe, dat: s => vm.runInContext(s, c), thay: () => hop.hidden ? null : hop.con[0].textContent, dong: () => hop.con[2].onclick(),
@@ -96,4 +96,19 @@ test('không hiện lúc ván đang chạy, đang diễn, đang tự quay hay c�
   const a = tab(p); ban('xidach')(a); await a.qua(VAO); assert.ok(a.thay());
   a.c.w.live.xidach = { bet: 100 }; await a.qua(250); assert.equal(a.thay(), null); a.c.w.live.xidach.done = true; await a.qua(12000); assert.ok(a.thay());
   a.c.w.live.xidach = { bet: 100 }; await a.qua(250); a.c.w.live.xidach.done = true; await a.qua(12000); assert.equal(a.thay(), null);
+});
+
+test('bắn cá, cả 5 trò: mẻ dở không chặn; đang bắn thì đợi, bắn liên tục quá 3 phút thì vẫn hiện và không ngắt lượt bắn', async t => {
+  const { nguoi } = await mo(t), p = await nguoi('ng_5'), VUNG = vm.runInNewContext(`(${/const LU_VUNG = (\{[^]*?\n\});/.exec(doc('g/luoi.js'))[1]})`, new Proxy({}, { has: (_, k) => typeof k === 'string', get: () => new Proxy(() => {}, { apply: () => 0 }) }));
+  assert.deepEqual(Object.keys(VUNG).sort(), ['bangcuc', 'longcung', 'luoi', 'mientay', 'vucsau']); p.choi(65);
+  for (const id of Object.keys(VUNG)) {
+    const vao = sung => { const a = tab(p); a.el.dlg.open = true; a.el.dlg.className = `g-${id} lu-tro g-luoi`; a.el['lu-cam'] = { hidden: true }; a.c.w.live[id] = { bet: 100, back: 0, shots: 5, may: 1 }; a.dat(`lu = Object.assign({ hold: false, key: false, tu: 0, shots: [], ngam: null }, ${sung})`); return a; };
+    let a = vao('{}'); await a.qua(VAO); assert.ok(a.thay(), id + ': mẻ dở, súng nghỉ'); assert.ok(a.hop.classList.contains('ca'));
+    for (const sung of ['{ hold: true }', '{ key: true }', '{ tu: 50 }', '{ shots: [{}] }']) {
+      a = vao(sung); const cu = a.dat('JSON.stringify(lu)'); await a.qua(180000); assert.equal(a.thay(), null, id + sung);
+      await a.qua(10000); assert.ok(a.thay(), id + sung + ' quá 3 phút'); await a.qua(20000); assert.ok(a.thay(), 'vẫn bắn thì không nhấp nháy'); assert.equal(a.dat('JSON.stringify(lu)'), cu); a.dong(); await a.qua(5000); assert.equal(a.thay(), null);
+    }
+    a = vao('{ hold: true }'); await a.qua(VAO); a.dat('lu.hold = false'); await a.qua(2000); assert.ok(a.thay(), id + ': ngừng bắn');
+    a = vao('{}'); a.el['lu-cam'].hidden = false; await a.qua(200000); assert.equal(a.thay(), null, id + ': đang đọc cẩm nang');
+  }
 });
