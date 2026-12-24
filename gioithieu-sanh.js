@@ -6,7 +6,7 @@
   document.getElementById('lobby').insertAdjacentHTML('beforebegin', '<p style="margin:10px 0"><a class="go" href="gioithieu.html" style="display:block;text-align:center;text-decoration:none">Mã giới thiệu và hoa hồng</a></p>');
   new MutationObserver(() => {
     const f = body.querySelector('form.tkf');
-    if (f?.elements.carry && !f.elements.ma_gt) {
+    if (f?.elements.pass?.autocomplete === 'new-password' && !f.elements.ma_gt) { // chi form dang ky (g/net.js); dang nhap la current-password
       f.querySelector('.rule').insertAdjacentHTML('beforebegin', '<label>Mã giới thiệu (nếu có)<input name="ma_gt" maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false"></label>');
       f.elements.ma_gt.value = ma; f.elements.ma_gt.oninput = e => { ma = e.target.value; };
     }
