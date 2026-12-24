@@ -217,7 +217,7 @@ const LAI = {
     sua: ['đổi số chip đang giữ (pot) thành 1.000.000 rồi bấm Dừng', async c => { c.bam('start'); c.run('w.live.caothap.pot = 1e6; w.live.caothap.n = 1; save(); PLAY.caothap()'); c.bam('take'); }],
     mu: c => { c.bam(c.live('caothap').c[0] < 8 ? 'hi' : 'lo'); return JSON.stringify(c.live('caothap').c); },
   },
-  xocdia: { choi: nhieuCua('xd', ['chan', 'le', 'do3', 'trang3', 'do4', 'trang4'], 'shake'), tinh: ({ k, bang }) => { const n = tong(bang.map(x => x[1])), t = n % 2 ? { le: 19, [n === 3 ? 'do3' : 'trang3']: 38 } : { chan: 19, ...(n === 4 && { do4: 150 }), ...(!n && { trang4: 150 }) }; return { dat: k.dat, le: Object.keys(k.cua).length, tra: tong(Object.entries(k.cua).map(([x, v]) => v * (t[x] || 0) / 10)) }; } },
+  xocdia: { choi: nhieuCua('xd', ['chan', 'le', 'do3', 'trang3', 'do4', 'trang4'], 'shake'), tinh: ({ k, bang }) => { const n = tong(bang.map(x => x[1])), t = n % 2 ? { le: 19, [n === 3 ? 'do3' : 'trang3']: 38 } : { chan: 19, ...(n === 4 && { do4: 150 }), ...(!n && { trang4: 150 }) }; const p = Object.entries(k.cua).map(([x, v]) => v * (t[x] || 0) / 10), le = p.filter(x => Math.abs(x - Math.round(x)) > 1e-6).length; return { dat: k.dat, le, tronRieng: le > 1, tra: tong(p) }; } },
   demla: {
     mo: async c => { c.bam('tl-deal'); return {}; },
     ket: async (c, r, k, nhip) => { while (c.dangDo('demla')) { c.run('tlAct(w.live.demla.turn, tlBot(tlView(w.live.demla, w.live.demla.turn)))'); if (nhip && !r(8)) await nhip(); } return k; },
@@ -577,7 +577,8 @@ async function dungSai(may, tro, van) {
     c.dat(muc); c.run('__g.bang.length = 0; __g.bo.length = 0');
     const k = await L.choi(c, hat(hatMoi()), nhip), x = L.tinh({ c, k, muc, bang: c.json('__g.bang'), bo: c.json('__g.bo') }), doi = c.chip() - truoc, dong1 = c.json('w.log[0]');
     // Mức tự nhập có thể ra chip lẻ: trò làm tròn lên hoặc xuống ngẫu nhiên, mỗi lần tròn lệch dưới 1 chip (x.le: số lần tròn). Số nguyên thì phải khớp tuyệt đối
-    if (Math.abs(x.tra - Math.round(x.tra)) < 1e-6) x.tra = Math.round(x.tra);
+    // tronRieng: tu hai cua tra le tro len, moi cua tron rieng nen tong tinh ra so nguyen van co the lech
+    if (!x.tronRieng && Math.abs(x.tra - Math.round(x.tra)) < 1e-6) x.tra = Math.round(x.tra);
     else if (Math.abs(doi + x.dat - x.tra) < (x.le || 1)) x.tra = doi + x.dat;
     if (doi !== x.tra - x.dat) loi.push(`chip đổi ${vi(doi)}, tính lại phải là ${vi(x.tra - x.dat)}`);
     if (!x.boQua && (dong1?.[0] !== tro || dong1[1] !== x.tra - x.dat)) loi.push(`lịch sử ghi ${vi(dong1?.[1] ?? 0)}`);
