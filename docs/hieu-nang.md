@@ -66,6 +66,18 @@ Báo cáo không nhanh hơn: mở luồng tốn thêm một chút, và luồng p
 ## Trang tỉ lệ trả công khai (chỉ DEV, 24/12/2026)
 `minhbach.js` tính ở luồng phụ và giữ kết quả 5 phút. Để đọc nhanh, nó tạo hai chỉ mục trên `choi_van` (`choi_van_mb`, `choi_van_ep`). Lần mở máy đầu tiên với cơ sở dữ liệu chưa có hai chỉ mục này mất thêm khoảng 4 giây với 400 nghìn ván (người review đo); máy chủ chưa nhận khách trong lúc đó. Chỉ tốn một lần, các lần mở sau không tạo lại.
 
+## Casino Live, 300 người cùng lúc (24/12/2026)
+`node tai/live.js 300 4`: 300 người ảo, 5 bàn, mỗi người 4 ván, chạy trên một máy 4 nhân đang dùng chung (tải khoảng 4,5), chưa qua mạng thật.
+
+| Việc | p50 | p95 | p99 | Lâu nhất |
+|---|---|---|---|---|
+| Đặt cược | 1,6 ms | 4,6 ms | 8,5 ms | 67 ms |
+| Máy chủ rút xong tới lúc máy khách nhận | 6,6 ms | 13,9 ms | 15 ms | 15,4 ms |
+| Mang chip vào bàn (cả 300 người một lượt) | 279 ms | 417 ms | 419 ms | 419 ms |
+| Vào bàn tới gói đầu tiên (cả 300 người một lượt) | 300 ms | 324 ms | 331 ms | 332 ms |
+
+Không lỗi, tổng chip khớp từng chip. Bộ nhớ đỉnh 86 MB, CPU khoảng 6% một nhân, mỗi người nhận 0,28 KB/giây. Vòng lặp máy chủ bị giữ lâu nhất 230 ms, một lần.
+
 ## Còn chậm, chưa sửa (2000 người, DEV)
 Các đường quản trị này cộng gộp cả lịch sử, chỉ chạy khi quản trị mở trang, nhưng vẫn chặn mọi người trong lúc chạy:
 - `/api/admin/socai` (đối chiếu 400 nghìn dòng sổ cái): 2 s, đã chạy ở luồng phụ (`socai.js`) nên không chặn người chơi.

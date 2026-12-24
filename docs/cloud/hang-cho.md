@@ -20,7 +20,6 @@ Cập nhật 24/12, 22:35 giờ VN (ca-2412-1415). Mỗi việc một nhóm file
 Còn lại:
 3. Giới hạn THUA mỗi ngày do người chơi tự đặt. Đụng luật chặn cược. File: `dev/gioihan.js`, `dev/toi-gioihan.js`, `choi.js`, `live.js`.
 4. Casino Live chưa rút nổ hũ ở máy chủ. Đụng chip. File: `live.js`.
-5. Đo tải Casino Live 300 người bằng `tai/live.js` lúc máy rảnh, ghi số vào `docs/hieu-nang.md`.
 6. Vá chỗ sót của `soi.js` (đo 24/12 bằng `tai/do-soi.js`, xem `docs/chong-an-gian.md`; chỉ ghi nhận, không trừ chip). Năm chỗ, đã thử không báo nhầm trừ khi ghi chú: (a) bắn cá, mẻ đã xong thì lãi lỗ trong lịch sử phải bằng `b.back - b.bet`; (b) Cao Thấp chưa tính lại kết quả: lãi lỗ chỉ được là `-bet` hoặc `floor(pot) - bet`; (c) Bánh Xe, Baccarat, Rồng Hổ tính lại từ `last` và phần tử cuối của `hist`; (d) bắn cá, mẻ đang tiếp: chip bắn và thu thêm phải khớp số viên, số cá mới, chỉ áp khi đúng cùng một mẻ; (e) ngoại lệ `nho` miễn mọi dòng bắn cá, chỉ nên miễn mức dưới 10 chip (chưa thử).
 8. Trang `/toi` chưa tính lại kết quả theo luật từng trò, chỉ kiểm hạt và dãy số.
 11. Marketing mô phỏng (DEV): chiến dịch, kênh, ngân sách, chi phí mỗi người mới. Không giúp người chơi trực tiếp nên xếp cuối.
