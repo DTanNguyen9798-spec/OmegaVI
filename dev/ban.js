@@ -3,7 +3,7 @@
 // Da dang nhap thi van do may chu giu (g/choi.js): bai, lenh ep, luot quan tri deu xu ly o may chu; o day chi gui nhip, ve nhan va bao di tiep.
 // Phan con lai cua tep la cho khach, van con o trinh duyet. Khong sua ma tro: chi boc cac ham toan cuc. Van bi ep danh dau g.devEp de phan hoc cua may bo qua.
 (() => {
-  const B = DEV_BAN, goc = { tlNew, tlRun, pmDeal, pmDraw, pmTake, pmMyTake, pdRut, poker: null };
+  const B = DEV_BAN, goc = { tlNew, tlRun, pmDeal, pmDraw, pmTake, pmMyTake, pdRut, tlKet };
   const may = (() => { try { let m = sessionStorage.getItem('devBanMa'); if (!m) sessionStorage.setItem('devBanMa', m = Math.random().toString(36).slice(2, 10)); return m; } catch { return Math.random().toString(36).slice(2, 10); } })();
   let ghe = {}, gheTro = null; // ghe quan tri dang giu cua tro dang mo
   let cho = 20000, doi = null; // doi: { khoa, han } cua luot dang cho quan tri
@@ -41,6 +41,11 @@
     const g = goc.tlNew(bet, lead, moi ? moi.map(tlCode) : cards);
     if (moi) g.devEp = true;
     return g;
+  };
+  // Bang ket van xep nguoi thang len dau: bo nhan "May" o dung dong cua ghe quan tri tu danh
+  tlKet = g => {
+    const thuTu = [g.win, ...[0, 1, 2, 3].filter(p => p !== g.win)];
+    return goc.tlKet(g).replace(/<li[^]*?<\/li>/g, d => tuDanh(tlKieu.khoa, thuTu.shift()) ? d.replace('<span class="nhan-may">Máy</span>', '') : d);
   };
   // ----- Phom -----
   pmDeal = (bet, first = 0, d = deck()) => {
@@ -131,6 +136,7 @@
     boc('hit', rut); boc('stand', rut);
   });
   bocTro('baicao', () => chiaVan('baicao', 'deal'));
+  bocTro('lieng', () => chiaVan('lieng', 'deal'));
   bocTro('poker', () => chiaVan('poker', 'deal'));
   bocTro('pokerdoi', () => chiaVan('pokerdoi', 'pdChia'));
   pdRut = (c, giu) => {
@@ -186,6 +192,7 @@
         an: pmEatable(g), duocDanh: !g.done && g.phase === 'discard' ? pmDiscards(g.hands[g.turn], g.eaten[g.turn]).map(i => g.hands[g.turn][i]) : [] });
     } else if (tro === 'xidach') { if (g?.me) Object.assign(o, { xong: !!g.done, bai: [g.me, g.b], ke: g.done ? [] : g.d.slice(-6).reverse() }); }
     else if (tro === 'baicao') { if (bcCu) Object.assign(o, { bai: [bcCu.me, bcCu.cai] }); }
+    else if (tro === 'lieng') { if (g?.me) Object.assign(o, { xong: !!g.done, bai: [g.me, ...g.tay], noi: B.lgNoi(g) }); }
     else if (tro === 'poker') { if (xemBai.poker) o.bai = [xemBai.poker, []]; }
     else if (tro === 'pokerdoi') { if (g?.c) Object.assign(o, { xong: !!g.done, bai: [g.c, []], giu: g.giu }); }
     else if (tro === 'caothap') { if (g?.c) Object.assign(o, { xong: !!g.done, bai: [[g.c], []] }); }
@@ -196,14 +203,18 @@
 
   // ----- Nhan tren man nguoi choi va nhip -----
   const css = document.createElement('style');
-  css.textContent = '#devBan{margin:0 44px 6px;text-align:center;font-weight:800;font-size:13px;line-height:1.3}#devBan:empty{display:none}#devBan b,#devBan i{display:inline-block;margin:2px;padding:3px 12px;border-radius:12px;font-style:normal}#devBan b{background:#c3103f;color:#fff;border:2px dashed #ffd23e}#devBan i{background:#1a0745;color:#ffe27a;border:2px dashed #ffd23e}';
+  css.textContent = '#devBan{margin:0 44px 6px;text-align:center;font-weight:800;font-size:13px;line-height:1.3}#devBan:empty{display:none}#devBan :is(b,i,em){display:inline-block;margin:2px;padding:3px 12px;border-radius:12px;font-style:normal}#devBan b{background:#c3103f;color:#fff;border:2px dashed #ffd23e}#devBan :is(i,em){background:#1a0745;color:#ffe27a;border:2px dashed #ffd23e}'
+    + [1, 2, 3].map(p => `#dlg:has(#devBan [data-tu~="${p}"]) :is(.tl-s${p},.pm-seat[data-ghe="${p}"]) .nhan-may{display:none}`).join('');
   document.head.append(css);
   const nhan = document.createElement('div'); nhan.id = 'devBan'; nhan.setAttribute('role', 'status');
   $('dlg').prepend(nhan);
   let daVe = '', dang = false;
   function ve(tro) {
     const ai = tro && gheTro === tro ? Object.entries(ghe).map(([i, g]) => `${B.TRO[tro].ghe[i]}: ${g.qt}${g.tu ? ' (tự đánh)' : ' (xem)'}`).join(' · ') : '';
-    const s = (tro && (epBan || w.live[tro]?.devEp) ? '<b>BÀN ĐANG ÉP BÀI</b>' : '') + (ai ? `<i>Quản trị, ${esc(ai)}</i>` : '');
+    // Nhan "May" chi an o ghe quan tri tu danh (em data-tu, luat o tren); chi xem thi may van danh nen giu nhan.
+    // The i de g/hanhdong.css an het nhan: chi dung khi ca ba ghe may deu co nguoi tu danh
+    const tu = ai ? Object.keys(ghe).filter(i => ghe[i].tu) : [], het = tu.length === 3;
+    const s = (tro && (epBan || w.live[tro]?.devEp) ? '<b>BÀN ĐANG ÉP BÀI</b>' : '') + (!ai ? '' : het ? `<i>Quản trị, ${esc(ai)}</i>` : `<em data-tu="${tu.join(' ')}">Quản trị, ${esc(ai)}</em>`);
     if (s !== daVe) nhan.innerHTML = daVe = s;
   }
   async function nhip() {

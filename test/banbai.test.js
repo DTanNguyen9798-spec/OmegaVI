@@ -4,7 +4,7 @@ const { spawnSync } = require('node:child_process'), { webcrypto } = require('no
 const { create, openDb, setAdmin } = require('../server.js'), { taoDev } = require('../dev.js');
 const B = require('../dev/banbai.js'), { taoBan } = require('../dev/ban-may-chu.js'), { load } = require('./load.js');
 const ROOT = path.join(__dirname, '..');
-const G = load('g/tienlen.js', 'g/phom.js', 'g/ban.js', 'g/demla.js', 'g/baicao.js', 'g/pokerdoi.js');
+const G = load('g/tienlen.js', 'g/phom.js', 'g/ban.js', 'g/demla.js', 'g/baicao.js', 'g/pokerdoi.js', 'g/lieng.js');
 const run = (ham, ...a) => { G.ctx.__a = JSON.stringify(a); return JSON.parse(G.run(`JSON.stringify((${ham})(...JSON.parse(__a)))`)); };
 const du52 = d => { assert.equal(d.length, 52); assert.equal(new Set(d.map(B.khoa)).size, 52); };
 const BO = () => run('deck');
@@ -40,12 +40,22 @@ test('mau bai dung luat cua tro, khong trung la, du 52 la, va toi dung ghe', () 
       for (let i = 0; i < 3; i++) { me.push(e.pop()); cai.push(e.pop()); }
       assert.equal(run('h => bcDiem(h)', cai), diem);
     }
+    // Lieng: dung hang bai o dung ghe theo cach chia that cua tro, ca khi ep ca ba may
+    for (const [mau, ten] of [['sap', 'Sáp'], ['lieng', 'Liêng'], ['anh', 'Ảnh'], ['chin', '9 điểm']]) {
+      const x = B.chonBai('lieng', { 1: { mau }, 2: { mau }, 3: { mau } }); assert.ok(x.ghe, x.loi);
+      const e = B.chia('lieng', x.ghe, BO()); du52(e);
+      const g = run('d => lgMoi(100, d)', e); assert.deepEqual(g.tay, [1, 2, 3].map(i => x.ghe[i]));
+      for (const h of g.tay) assert.equal(run('h => lgXet(h).ten', h), ten, JSON.stringify(h));
+    }
     const bac = B.chia('baccarat', B.chonBai('baccarat', { 1: { mau: 'cai9' } }).ghe, BO()); assert.equal(run('h => bnSum(h)', [bac[1], bac[3]]), 9);
     assert.equal(B.chia('longho', B.chonBai('longho', { 1: { mau: 'hok' } }).ghe, BO())[1][0], 13);
   }
 });
 
 test('tu chon la: dung ghe, dung cho; tu choi khi khong the', () => {
+  const bon = { 0: { la: [[14, 0], [14, 1], [14, 2]] }, 1: { la: [[2, 0]] }, 3: { la: [[9, 1], [7, 1]] } }, lg = run('d => lgMoi(100, d)', B.chia('lieng', B.chonBai('lieng', bon).ghe, BO()));
+  assert.deepEqual(lg.me, bon[0].la); assert.deepEqual(lg.tay[0][0], [2, 0]); assert.deepEqual(lg.tay[2].slice(0, 2), bon[3].la); assert.ok([lg.me, ...lg.tay].every(h => h.length === 3));
+  assert.match(B.chonBai('lieng', { 1: { la: [[2, 0], [3, 0], [4, 0], [5, 0]] } }).loi, /từ 1 đến 3 lá/);
   const tay = [[14, 3], [13, 2], [2, 0]];
   for (const tro of ['tienlen', 'xidach', 'baicao', 'poker', 'pokerdoi']) {
     const l = tay.slice(0, B.TRO[tro].la[0]), r = B.chonBai(tro, { 0: { la: l } }), d = B.chia(tro, r.ghe, BO());
@@ -156,7 +166,7 @@ test('quan tri khong con xem thi ghe tra ve may; ban dong thi an', () => {
 function sanh() {
   class Err extends Error { constructor(s, m) { super(m); this.status = s; } }
   const srv = taoBan({ audit() {}, Err, pub: (max, fn) => ({ fn }) }), goi = (p, body, admin) => JSON.parse(JSON.stringify(srv.routes[p].fn({ body: JSON.parse(JSON.stringify(body)), admin, query: new URLSearchParams(body) })));
-  const nut = new Map(), nhipDs = [], hen = new Map(); let soHen = 0;
+  const tao = [], nut = new Map(), nhipDs = [], hen = new Map(); let soHen = 0;
   const el = () => new Proxy(function () {}, { get: (o, k) => k === Symbol.toPrimitive ? () => '' : k === 'classList' ? { add() {}, remove() {}, toggle() {}, contains: () => false } : k === 'dataset' || k === 'style' ? {} : k === 'querySelectorAll' ? () => [] : k in o ? o[k] : el(), set: (o, k, v) => (o[k] = v, true), apply: () => el() });
   const theoId = id => { if (!nut.has(id)) nut.set(id, el()); return nut.get(id); };
   const ctx = vm.createContext({ console, crypto: webcrypto, structuredClone, URLSearchParams, performance, addEventListener() {}, requestAnimationFrame: () => 0, cancelAnimationFrame() {},
@@ -165,7 +175,7 @@ function sanh() {
     fetch: async (url, o) => ({ ok: true, json: async () => goi(`POST ${url}`, JSON.parse(o.body)) }),
     XMLHttpRequest: class { open(m, u) { this.u = u; } setRequestHeader() {} send(b) { this.responseText = JSON.stringify(goi(`POST ${this.u}`, JSON.parse(b))); this.status = 200; } } });
   ctx.window = ctx;
-  ctx.document = { getElementById: theoId, querySelector: el, querySelectorAll: () => [], addEventListener() {}, createElement: el, head: el(), body: el() };
+  ctx.document = { getElementById: theoId, querySelector: el, querySelectorAll: () => [], addEventListener() {}, createElement: () => { const e = el(); tao.push(e); return e; }, head: el(), body: el() };
   const nap = c => vm.runInContext(c, ctx);
   const tep = f => vm.runInContext(fs.readFileSync(path.join(ROOT, f), 'utf8'), ctx, { filename: f });
   tep('config.js');
@@ -173,10 +183,10 @@ function sanh() {
     const w = { chip: 1e6, live: {}, log: [], prog: {}, played: 0, calm: true };
     function rnd(n) { return crypto.getRandomValues(new Uint32Array(1))[0] % n; }
     const save = () => {}, beep = () => {}, still = () => true, reveal = () => {}, stopReveal = () => {}, celebrate = () => {}, rain = () => {}, dieCube = () => '', bcCube = () => '', cube = () => '';`);
-  ['art.js', 'sym.js', 'games.js', 'mini.js', 'g/tienlen.js', 'g/phom.js', 'g/ban.js', 'g/demla.js', 'g/baicao.js', 'g/pokerdoi.js', 'dev/banbai.js', 'dev/ban.js'].forEach(tep);
+  ['art.js', 'sym.js', 'games.js', 'mini.js', 'g/tienlen.js', 'g/phom.js', 'g/ban.js', 'g/demla.js', 'g/baicao.js', 'g/pokerdoi.js', 'g/lieng.js', 'dev/banbai.js', 'dev/ban.js'].forEach(tep);
   const dlg = theoId('dlg');
   return {
-    nap, hen, goi, theoId,
+    nap, hen, goi, theoId, nhan: () => tao.find(e => e.id === 'devBan').innerHTML,
     mo(tro) { dlg.open = true; dlg.className = `g-${tro}`; nap(`PLAY.${tro}()`); },
     async nhip() { for (const f of nhipDs) await f(); },
     qt: (p, body, ten = 'qt') => goi(`POST /api/admin/ban/${p}`, body, { name: ten }),
@@ -265,6 +275,33 @@ test('trong tro Xi Dach, Bai Cao, Poker Doi Bai, Baccarat, Rong Ho: ra dung bai 
   }
 });
 
+test('trong tro Lieng: ngoi ghe may xem du bon tay bai, ep bai dung luc chia, van sau khong bi danh dau', async () => {
+  const s = sanh(), ban = 'maythu01-lieng', van = () => lay(s.nap('JSON.stringify(w.live.lieng)'));
+  s.mo('lieng'); await s.nhip();
+  assert.deepEqual(['a', 'b', 'c'].map(ten => s.qt('vao', { ban }, ten).ghe), [1, 2, 3]); assert.throws(() => s.qt('vao', { ban }, 'd'), /đã đầy/);
+  assert.throws(() => s.qt('che', { ban, tu: true }, 'a'), /Liêng/); assert.throws(() => s.qt('rut', { ban, la: [[3, 0]] }, 'a'), /không bốc/);
+  s.qt('dat', { ban, ghe: { 0: { la: [[14, 0], [14, 1], [14, 2]] }, 1: { mau: 'anh' }, 2: { la: [[2, 0], [3, 1], [5, 2]] } } }, 'a');
+  s.theoId('deal').onclick();
+  let g = van(); assert.equal(g.devEp, true); assert.deepEqual([g.me, g.tay[1]], [[[14, 0], [14, 1], [14, 2]], [[2, 0], [3, 1], [5, 2]]]);
+  await s.nhip(); let x = s.xem(ban, 'a'); assert.equal(x.ep, true); assert.equal(x.tt.xong, false); assert.deepEqual(x.tt.bai, [g.me, ...g.tay]);
+  s.theoId('lgTo').onclick(); g = van(); assert.deepEqual([g.done, g.win, g.theo[1]], [true, 0, false]);
+  await s.nhip(); x = s.xem(ban, 'a'); assert.equal(x.tt.xong, true); assert.match(x.nk.at(-1), /^Người chơi tố; Tuyết Lan (theo|úp), Tám Nghĩa úp, Hai Thành (theo|úp); Người chơi thắng$/);
+  s.theoId('deal').onclick(); assert.equal(van().devEp, undefined); await s.nhip(); assert.equal(s.xem(ban, 'a').ep, false);
+});
+
+test('nhan "May": chi an o dung ghe quan tri tu danh; chi xem thi khong an', async () => {
+  const s = sanh(), ban = 'maythu01-tienlen', NHAN = '<span class="nhan-may">Máy</span>', an = () => (s.nhan().match(/data-tu="([^"]*)"/) || [])[1];
+  s.mo('tienlen'); await s.nhip(); assert.equal(s.nhan(), '');
+  s.nap('var v; do v = tlNew(10, 1, deck().map(tlCode)); while (v.done); v.done = true; v.win = 2');
+  const co = () => s.nap('tlKet(v)').split('<li').slice(1).map(d => d.includes(NHAN)); // dong: nguoi thang (ghe 2), roi ghe 0, 1, 3
+  assert.deepEqual(co(), [true, false, true, true]);
+  s.qt('vao', { ban }, 'a'); await s.nhip(); assert.equal(an(), '1'); assert.ok(!s.nhan().includes('<i>'), 'the i lam g/hanhdong.css an ca ba ghe'); assert.deepEqual(co(), [true, false, false, true]);
+  s.qt('vao', { ban }, 'b'); await s.nhip(); assert.equal(an(), '1 2'); assert.deepEqual(co(), [false, false, false, true]);
+  s.qt('che', { ban, tu: false }, 'a'); await s.nhip(); assert.equal(an(), '2'); assert.match(s.nhan(), /Bảy Phong: a \(xem\)/); assert.deepEqual(co(), [false, false, true, true]);
+  s.qt('che', { ban, tu: false }, 'b'); await s.nhip(); assert.equal(an(), '');
+  s.qt('che', { ban, tu: true }, 'a'); s.qt('che', { ban, tu: true }, 'b'); s.qt('vao', { ban }, 'c'); await s.nhip(); assert.match(s.nhan(), /<i>Quản trị, /, 'ca ba ghe co nguoi'); assert.deepEqual(co(), [false, false, false, false]);
+});
+
 // ----- LIVE -----
 test('LIVE: khong co route, khong phuc vu va khong nap ma ep bai', async t => {
   const m = await mo(t, create({ dir: tam(t) })), qt = await quanTri(m, 'quan_tri');
@@ -278,7 +315,7 @@ test('LIVE: khong co route, khong phuc vu va khong nap ma ep bai', async t => {
   const r = spawnSync(process.execPath, ['-e', `const { create } = require('./server.js'); const a = create({ dir: ${JSON.stringify(tam(t))} }); process.stdout.write(Object.keys(require.cache).join('\\n')); process.exit(0)`], { cwd: ROOT, encoding: 'utf8' });
   assert.equal(r.status, 0, r.stderr); assert.match(r.stdout, /server\.js/); assert.ok(!/[\\/]dev[\\/]|dev\.js/.test(r.stdout));
   // Ma trang va may chu that khong nhac toi cong cu nay
-  for (const f of ['server.js', 'index.html', 'admin.html', 'admin.js', 'app.js', 'games.js', 'mini.js', 'g/tienlen.js', 'g/phom.js', 'g/demla.js', 'maychoi.js', 'quantri.js']) assert.ok(!/banbai|DEV_BAN|ban-quantri|ban-may-chu|devEp/.test(fs.readFileSync(path.join(ROOT, f), 'utf8')), f);
+  for (const f of ['server.js', 'index.html', 'admin.html', 'admin.js', 'app.js', 'games.js', 'mini.js', 'g/tienlen.js', 'g/phom.js', 'g/demla.js', 'g/lieng.js', 'g/lieng.css', 'maychoi.js', 'quantri.js']) assert.ok(!/banbai|DEV_BAN|ban-quantri|ban-may-chu|devEp/.test(fs.readFileSync(path.join(ROOT, f), 'utf8')), f);
 });
 
 test('trang Dev phuc vu tep ban bai va gan vao sanh, quan tri', async t => {

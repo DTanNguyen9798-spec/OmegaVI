@@ -44,6 +44,26 @@ test('tro mot lenh: ep bai va la thu ba ap o may chu, van ep khong vao bao cao, 
   await khop(m);
 });
 
+test('lieng: ep bai o may chu, quan tri xem du bon tay, nguoi choi khong thay bai may; van ep dung ngoai so lieu, van thuong van vao', async t => {
+  const m = await mo(t), mo1 = () => m.choi('lieng', { viec: 'mo', muc: 100 }), dem = () => m.app.q("SELECT COALESCE(SUM(van), 0) n FROM tro_ngay WHERE tro = 'lieng'").get().n;
+  const A = [[14, 0], [14, 1], [14, 2]], thap = [[2, 0], [3, 1], [5, 2]];
+  await m.vao('lieng'); assert.equal((await m.qt('che', 'lieng', { tu: true })).status, 400); assert.match((await m.qt('nuoc', 'lieng', { viec: 'theo' })).json.error, /Liêng/);
+  let r, ep = 0;
+  for (const [nuoc, muc] of [['up'], ['theo', 100], ['to', 100]]) {
+    await m.qt('dat', 'lieng', { ghe: { 0: { la: A }, 1: { mau: 'lieng' }, 2: { la: thap }, 3: { mau: 'anh' } } }); assert.equal((await m.nhip('lieng')).ep, true);
+    if (!ep) assert.equal((await m.choi('lieng', { viec: 'mo', muc: 100, camKet: 'a'.repeat(64) })).status, 400); // lenh bi tu choi: bai da xep con nguyen
+    r = await mo1(); assert.equal(r.kb, 'epbai'); assert.deepEqual(r.kq.live.me, A); assert.ok(r.kq.live.tay.flat().every(c => c === null)); assert.equal(r.kq.live.sap, undefined);
+    let x = await m.xem('lieng'); assert.equal(x.ep, true); assert.equal(x.dat, null); assert.deepEqual([x.tt.xong, x.tt.bai[0], x.tt.bai[2]], [false, A, thap]); assert.ok(x.tt.bai.flat().every(Boolean)); assert.equal(x.tt.bai.flat().length, 12);
+    r = await m.buoc('lieng', nuoc, muc && { muc }); assert.equal(r.status, 200); assert.equal(r.kb, 'epbai'); assert.equal(r.kq.live.ep, 1); assert.deepEqual(r.kq.live.tay, x.tt.bai.slice(1));
+    assert.equal((await m.nhip('lieng')).ep, true); x = await m.xem('lieng'); assert.equal(x.tt.xong, true); assert.match(x.nk.at(-1), nuoc === 'up' ? /^Người chơi úp$/ : /Người chơi thắng$/); ep++;
+  }
+  assert.equal(m.w().played, 0); assert.equal(m.w().log.length, 0); assert.equal(m.w().so?.lieng, undefined); assert.equal(dem(), 0);
+  assert.equal(m.app.q("SELECT COUNT(*) n FROM choi_van WHERE tro = 'lieng' AND kb IS NULL").get().n, 0);
+  // Khong dat gi: quan tri ngoi xem thi van la van thuong, vao so lieu
+  r = await mo1(); assert.equal(r.kb, null); assert.equal((await m.xem('lieng')).ep, false); r = await m.buoc('lieng', 'theo', { muc: 100 }); assert.equal(r.kb, null); assert.equal(r.kq.live.ep, undefined);
+  assert.equal(dem(), 1); assert.equal(m.w().played, 1); assert.equal(m.w().so.lieng[2], 1); await khop(m);
+});
+
 test('xi dach, cao thap, poker doi bai: la da chon ra dung thu tu; ep giua van cung bo ca van khoi so cuoc', async t => {
   const m = await mo(t);
   await m.vao('xidach'); await m.qt('dat', 'xidach', { ghe: { 0: { la: [[7, 0], [5, 0]] }, 1: { la: [[10, 0], [6, 0]] } } });
