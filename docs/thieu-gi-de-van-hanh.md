@@ -131,7 +131,7 @@ Số ngẫu nhiên của ván chơi đã dùng loại mạnh (`rnd()` trong `app
 
 ### 2.7. Chơi có trách nhiệm
 - **[Xong DEV]** Trang `/toi`: giới hạn cược mỗi ván, mỗi ngày, thời gian chơi (nới phải chờ 7 ngày), tự khóa từ 24 giờ tới vĩnh viễn, máy chủ chặn (`dev/gioihan.js`, `test/gioihan.test.js`). Chưa thấy: giới hạn thua, nhắc giờ, giới hạn theo tuần và tháng.
-- **Đang có:** chưa có công cụ nào cho người chơi. Có "Tự quay 10" ở trò quay (`g/slot.js`, `g/quay.js`).
+- **Đang có:** chưa có công cụ nào cho người chơi. Có "Tự quay (10, 30, 50 lượt, có mức lỗ tự dừng)" ở trò quay (`g/slot.js`, `g/quay.js`).
 - **Thiếu:** giới hạn nạp, giới hạn thua, giới hạn thời gian, nhắc giờ, tạm nghỉ, tự loại trừ, xem tổng đã nạp và thua, tự dừng khi quay tự động tới mức thua đã đặt.
 - **Yêu cầu theo báo về chính sách CGA** ([văn bản](https://gobiernu.cw/wp-content/uploads/2025/05/CGA-responsible-gaming-policy.pdf), chưa mở được; [AGB](https://agbrief.com/news/world/24/02/2025/curacaos-responsible-gambling-overhaul-what-operators-must-know/)) [P]: giới hạn ngày, tuần, tháng; muốn **tăng** phải chờ 7 ngày; tạm nghỉ từ 24 giờ đến 3 tháng; tự loại trừ 1, 3, 5 năm hoặc trọn đời, có hiệu lực ngay. Một trang điều kiện giấy phép lại ghi tối thiểu 6 tháng, nên phải đọc bản gốc.
 - **Cách rẻ nhất:** tự làm và làm sớm, ngay trên chip vui. Máy chủ phải chặn, không chỉ ẩn nút. Mức trong `ke-hoach-van-hanh.md` mục 3.6 (chờ 24 giờ) dành cho bán chip; đường B lấy mức chặt hơn.
