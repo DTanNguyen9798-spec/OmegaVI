@@ -16,4 +16,4 @@ Lời chủ dự án: máy học tất cả trò mà máy vào chơi với ngư�
 - Nhiều tài khoản quản trị. Quản trị vào một bàn có máy thì tự được xếp vào một ghế máy còn trống (mỗi ghế một người). Hết ghế thì quản trị vào sau nhận báo "Các máy trong phòng đã đầy".
 - Quản trị đang ngồi ghế máy xem được bài người chơi, bài trên bàn và bài của các máy (poker và mọi trò bài có lật lá).
 - Trên màn hình bàn của quản trị: chỉnh bài sắp ra theo hướng có lợi, hoặc tự chọn đúng con bài sắp ra (lá bốc, lá rút thêm, lá lật kế tiếp...).
-- Tạm hiểu (chủ dự án chưa nói): quản trị được tự đánh thay máy ở ghế đó; không bấm gì quá thời gian chờ thì máy tự đánh. Quản trị rời bàn thì ghế trả về cho máy.
+- Chủ dự án đã chốt: mỗi ghế có công tắc chọn "Tự đánh" (quản trị cầm ghế, tự bấm) hoặc "Máy tự chơi" (máy đánh, quản trị chỉ xem và chỉnh bài); đổi được bất cứ lúc nào. Đang "Tự đánh" mà quá thời gian chờ thì máy đánh hộ nước đó. Quản trị rời bàn thì ghế trả về cho máy.
