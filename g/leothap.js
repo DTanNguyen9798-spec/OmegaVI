@@ -33,12 +33,16 @@ function ltMo(g, o) {
   return 'qua';
 }
 
-// ===== Hinh (tu ve) =====
-const LT_CUA = '<svg viewBox="0 0 40 30" aria-hidden="true"><path d="M9 29V13a11 11 0 0 1 22 0v16Z" fill="#2a1a10" stroke="#e8b65a" stroke-width="2"/><path d="M20 9l5 7-5 7-5-7Z" fill="#e8b65a"/></svg>';
-const LT_DEN = '<svg viewBox="0 0 40 30" aria-hidden="true"><ellipse cx="20" cy="16" rx="11" ry="10" fill="#2fd08a" stroke="#0a4a30" stroke-width="2"/><ellipse cx="20" cy="16" rx="4.5" ry="9.5" fill="none" stroke="#d8ffe8" stroke-width="1.4"/><path d="M14 6h12M14 26h12M20 2v4" stroke="#ffd65c" stroke-width="2.4" stroke-linecap="round"/></svg>';
-const LT_BAY = '<svg viewBox="0 0 40 30" aria-hidden="true"><path d="M3 27 8 9l5 18 2-22 5 22 5-22 2 22 5-18 5 18Z" fill="#dfe6f0" stroke="#5a1018" stroke-width="1.6" stroke-linejoin="round"/><path d="M2 27h36" stroke="#ff5a4a" stroke-width="4" stroke-linecap="round"/></svg>';
-// Nha leo thap: mu vang co den, khan do
-const LT_NGUOI = '<svg class="lt-nguoi" viewBox="0 0 40 40" aria-hidden="true"><path d="M11 39q1-13 9-13t9 13Z" fill="#2a6ad8" stroke="#10204a" stroke-width="2"/><path d="M11 27q9 7 18 0l-3 8-4-3q-6 2-11-5Z" fill="#e8283c"/><circle cx="20" cy="18" r="10" fill="#f2c096" stroke="#4a2410" stroke-width="1.6"/><path d="M8 16q0-13 12-13t12 13Z" fill="#ffc62e" stroke="#5a3400" stroke-width="1.8"/><circle cx="20" cy="9" r="3.6" fill="#fff8c8" stroke="#5a3400" stroke-width="1.4"/><circle cx="16" cy="21" r="1.7" fill="#2a1503"/><circle cx="24" cy="21" r="1.7" fill="#2a1503"/><path d="M17 25q3 2 6 0" stroke="#7a3418" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>';
+// ===== Hinh dung 3D (assets/generated/nguon/catleo.py) =====
+const ltAnh = (n, w, h, lop = '') => `<svg ${lop}viewBox="0 0 ${w} ${h}" aria-hidden="true"><image href="assets/generated/leothap/lop/${n}.webp" width="${w}" height="${h}"/></svg>`;
+const LT_CUA = ltAnh('cua', 40, 30), LT_DEN = ltAnh('den', 40, 30), LT_BAY = ltAnh('bay', 40, 30);
+const LT_NGUOI = ltAnh('leo', 40, 40, 'class="lt-nguoi" '); // nha leo thap: mu vang co den, khan do
+// Nap san den va bay de luc mo o hien ngay
+let ltNapRoi = false;
+function ltNap() {
+  if (ltNapRoi || typeof Image !== 'function') return;
+  ltNapRoi = true; for (const n of ['den', 'bay', 'leo']) new Image().src = `assets/generated/leothap/lop/${n}.webp`;
+}
 
 // Cham dup vao mot o: cu thu hai khong duoc chon luon tang tren (hang o co the nam dung cho ngon tay)
 const ltChamDoi = e => !!(e?.isTrusted && performance.now() - ltChon < 350);
@@ -65,7 +69,7 @@ function ltDienChon(g, r, tu) {
 }
 
 PLAY.leothap = (msg = '') => {
-  onLeave ||= hdDon;
+  onLeave ||= hdDon; ltNap();
   const g = w.live.leothap, on = !!g && !g.done, lv = on ? g.lv : ltLv, ve = g && (on || g.lv === ltLv) ? g : null;
   const [ten, m, k] = LT[lv], n = ve ? ve.n : 0, T = window.tile?.('leothap') ?? .96;
   const pot = on ? g.bet * ltMul(lv, n) : 0;
@@ -82,7 +86,7 @@ PLAY.leothap = (msg = '') => {
     `<div class="lt-tang ${on && t === n ? 'dang' : ''} ${ve && t < ve.n ? 'qua' : ''}"><b>x${ltSo(ltMul(lv, t + 1))}</b><div style="--m:${m}">${Array.from({ length: m }, (_, i) => o(t, i)).join('')}</div></div>`).join('');
   if (!msg) msg = on ? (n ? `Tầng ${n}: đang giữ ${ltLe(pot)} chip` : 'Chọn một ô ở tầng 1')
     : ve ? (ve.fell ? `Sập bẫy! ${outcome(-ve.bet)}` : `Xuống tháp ở tầng ${ve.n}. ${outcome(ve.back - ve.bet)}`) : 'Chọn độ khó, chọn mức rồi vào tháp';
-  $('body').innerHTML = `<h2>Leo Tháp</h2>${balance()}<div class="lt-thap lt-${lv}">${tang}<div class="lt-chan">${n || ve?.fell ? '' : LT_NGUOI}<span>Chân tháp</span></div></div>
+  $('body').innerHTML = `<h2>Leo Tháp</h2>${balance()}<div class="lt-thap lt-${lv}"><i class="lt-dinh"></i>${tang}<div class="lt-chan">${n || ve?.fell ? '' : LT_NGUOI}<span>Chân tháp</span></div></div>
     <div class="lt-dk"><p class="msg" role="status">${msg}</p>
     ${on ? `<button class="go alt lt-nut" id="ltTake" ${n ? '' : 'disabled'}>${n ? `Dừng, lấy ${ltLe(pot)}` : 'Qua một tầng mới được dừng'}</button>`
     : `<button class="go lt-nut" id="ltGo">Vào tháp</button><div class="lv">${Object.entries(LT).map(([x, [t]]) => `<button data-lt="${x}" aria-pressed="${x === ltLv}">${t}</button>`).join('')}</div>${chipsRow()}`}
