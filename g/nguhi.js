@@ -866,10 +866,9 @@ Hôm nay bạn đã điểm danh rồi|आप आज हाज़िरी ल�
 Chip chơi kiểu khách ở lại máy này, không chuyển sang tài khoản. Tài khoản mới có quà chào riêng.|मेहमान के चिप इसी डिवाइस पर रहते हैं, खाते में नहीं जाते। नए खाते को अलग स्वागत उपहार मिलता है।
 Hôm nay bạn đã hết lượt quay|आज के आपके स्पिन खत्म हो गए हैं
 Cần ít nhất 10 điểm|कम से कम 10 अंक चाहिए
-Mèo Mun|काली बिल्ली
-Bác Cú|उल्लू चाचा
-Khỉ Tếu|हँसमुख बंदर
-Khỉ Tí|नन्हा बंदर
+Tuyết Lan|तुयेत लान
+Tám Nghĩa|ताम न्गिया
+Hai Thành|हाय थान
 Cáo Lém|चालाक लोमड़ी
 Ù!|पूरा मेल!
 Thua ù|पूरे मेल से हारे

@@ -869,10 +869,9 @@ Hôm nay bạn đã điểm danh rồi|You already checked in today
 Chip chơi kiểu khách ở lại máy này, không chuyển sang tài khoản. Tài khoản mới có quà chào riêng.|Guest chips stay on this device and do not move to the account. New accounts get their own welcome gift.
 Hôm nay bạn đã hết lượt quay|You have no spins left today
 Cần ít nhất 10 điểm|You need at least 10 points
-Mèo Mun|Black Cat
-Bác Cú|Uncle Owl
-Khỉ Tếu|Jolly Monkey
-Khỉ Tí|Tiny Monkey
+Tuyết Lan|Tuyet Lan
+Tám Nghĩa|Tam Nghia
+Hai Thành|Hai Thanh
 Cáo Lém|Sly Fox
 Ù!|Full meld!
 Thua ù|Lost to full meld
@@ -1674,7 +1673,7 @@ const EN_MAU = [
   [/^Tới lượt (.+)$/, (_, a) => `${enDich(a)}'s turn`],
   [/^Không chặn được (.+)$/, (_, a) => `This does not beat ${enBai(a)}`],
   [/^Đánh (.+)$/, (_, a) => `Play ${enBai(a)}`],
-  [/^(Bạn|Mèo Mun|Bác Cú|Khỉ Tếu|Khỉ Tí|Cáo Lém|Bảy Phong|Út Diễm|Năm Khôi)( |: )((?:(?!\. ).)+)$/, (_, ai, noi, v) => {
+  [/^(Bạn|Tuyết Lan|Tám Nghĩa|Hai Thành|Cáo Lém|Bảy Phong|Út Diễm|Năm Khôi)( |: )((?:(?!\. ).)+)$/, (_, ai, noi, v) => {
     const ban = ai === 'Bạn', t = enDich(ai), s = ban ? '' : 's';
     if (noi === ': ') { const x = enTra(v) ?? enBai(v); return DAU.test(x) ? null : `${t}: ${x}`; } // null: enDich tach o dau ': ' va dich tung ve
     if (/^bỏ lượt/.test(v)) return `${t} pass${ban ? '' : 'es'}${v.endsWith('.') ? '.' : ''}`;
@@ -1708,7 +1707,7 @@ let mauDs;
 function mauTra(s) {
   mauDs ??= [...enMap].filter(([k]) => k.includes('@')).sort((a, b) => b[0].replace(/@/g, '').length - a[0].replace(/@/g, '').length).map(([k, v]) => {
     const p = k.split('@').map(x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
-    const dau = k.startsWith('@ ') ? '(Mèo Mun|Bác Cú|Khỉ Tếu|Khỉ Tí|Cáo Lém|Bảy Phong|Út Diễm|Năm Khôi)' : null;
+    const dau = k.startsWith('@ ') ? '(Tuyết Lan|Tám Nghĩa|Hai Thành|Cáo Lém|Bảy Phong|Út Diễm|Năm Khôi)' : null;
     return [new RegExp('^' + p.map((x, i) => i ? (i === 1 && dau ? dau : '((?:(?![.!?:] ).)+?)') + x : x).join('') + '(\\.?)$'), v];
   });
   const la = /^(đôi thông|đôi|ba con|tứ quý|sảnh) /;
@@ -1716,7 +1715,7 @@ function mauTra(s) {
     const m = r.exec(s);
     if (m) { let i = 1; return v.replace(/@/g, () => { const x = m[i++]; return la.test(x) ? mauTra(x) ?? x : enDich(x); }) + m[m.length - 1]; }
   }
-  const n = /^(Mèo Mun|Bác Cú|Khỉ Tếu|Khỉ Tí|Cáo Lém|Bảy Phong|Út Diễm|Năm Khôi|Bạn): (.+)$/.exec(s), x = n && enTra(n[2]);
+  const n = /^(Tuyết Lan|Tám Nghĩa|Hai Thành|Cáo Lém|Bảy Phong|Út Diễm|Năm Khôi|Bạn): (.+)$/.exec(s), x = n && enTra(n[2]);
   return x ? `${enDich(n[1])}: ${x}` : null;
 }
 function enDich(s) {

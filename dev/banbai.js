@@ -45,7 +45,7 @@ const DEV_BAN = (() => {
   const TRO = {
     tienlen: { ten: 'Tiến Lên', may: [1, 2, 3], ghe: ['Người chơi', ...MAY3], la: [13, 13, 13, 13], mau: TL, danh: true },
     demla: { ten: 'Đếm Lá', may: [1, 2, 3], ghe: ['Người chơi', ...MAY3], la: [13, 13, 13, 13], mau: TL, danh: true },
-    phom: { ten: 'Phỏm', may: [1, 2, 3], ghe: ['Người chơi', 'Mèo Mun', 'Bác Cú', 'Khỉ Tếu'], la: [9, 9, 9, 9], rut: 'Lá bốc kế tiếp từ nọc', danh: true,
+    phom: { ten: 'Phỏm', may: [1, 2, 3], ghe: ['Người chơi', 'Tuyết Lan', 'Tám Nghĩa', 'Hai Thành'], la: [9, 9, 9, 9], rut: 'Lá bốc kế tiếp từ nọc', danh: true,
       mau: { u: ['Ù (ba phỏm sẵn)', phom(3)], ganu: ['Gần ù (hai phỏm và một đôi)', ganU] } },
     xidach: { ten: 'Xì Dách', may: [1], ghe: ['Người chơi', 'Nhà cái'], la: [2, 2], rut: 'Lá rút kế tiếp',
       mau: { xidach: ['Xì dách (A và 10, J, Q, K)', theoBac([14], muoi)], xiban: ['Xì bàn: hai lá A (trò này chưa có luật xì bàn, tính 12 điểm)', theoBac([14], [14])], hai0: ['20 điểm', theoBac(muoi, muoi)] } },

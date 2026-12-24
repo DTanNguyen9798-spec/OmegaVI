@@ -866,10 +866,9 @@ Hôm nay bạn đã điểm danh rồi|Você já fez check-in hoje
 Chip chơi kiểu khách ở lại máy này, không chuyển sang tài khoản. Tài khoản mới có quà chào riêng.|As fichas de visitante ficam neste aparelho e não passam para a conta. Contas novas têm seu próprio presente de boas-vindas.
 Hôm nay bạn đã hết lượt quay|Você não tem mais giros hoje
 Cần ít nhất 10 điểm|São necessários pelo menos 10 pontos
-Mèo Mun|Gato Preto
-Bác Cú|Tio Coruja
-Khỉ Tếu|Macaco Alegre
-Khỉ Tí|Macaquinho
+Tuyết Lan|Tuyet Lan
+Tám Nghĩa|Tam Nghia
+Hai Thành|Hai Thanh
 Cáo Lém|Raposa Esperta
 Ù!|Jogo completo!
 Thua ù|Perdeu para jogo completo

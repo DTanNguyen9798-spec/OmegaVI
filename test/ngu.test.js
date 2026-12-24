@@ -44,7 +44,7 @@ test('nạp bảng rồi dịch được câu ghép, giữ đúng số', () => {
     const s = c.enDich('Thắng 1250 chip');
     assert.match(s, /1.?250/, m);
     assert.doesNotMatch(s, /Thắng|#/, m);
-    assert.doesNotMatch(c.enDich('Khỉ Tếu đánh 9♠'), /đánh|[#@]/, m);
+    assert.doesNotMatch(c.enDich('Hai Thành đánh 9♠'), /đánh|[#@]/, m);
   }
 });
 test('LIVE phục vụ và đóng gói đủ tệp ngôn ngữ', () => {

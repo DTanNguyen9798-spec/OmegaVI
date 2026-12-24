@@ -7,8 +7,8 @@ const bang = (dau, dong, trong) => dong.length ? `<div class="wrap"><table><thea
 const goc = s => `<span data-goc>${esc(s)}</span>`;
 const tyLe = ds => ds.map((x, i) => x ? `F${i + 1} ${x.toLocaleString('vi-VN')}%` : '').filter(Boolean).join(' · ');
 async function api(path, body) {
-  const r = await fetch('/api/' + path, body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {});
-  const d = await r.json(); if (!r.ok) throw Object.assign(new Error(d.error), { status: r.status }); return d;
+  const r = await fetch('/api/' + path, body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {}).catch(() => { throw new Error('Mất kết nối máy chủ.'); });
+  const d = await r.json().catch(() => { throw new Error('Máy chủ đang bận'); }); if (!r.ok) throw Object.assign(new Error(d.error), { status: r.status }); return d;
 }
 // Chep vao bo nho tam; trang khong chay qua https (mang noi bo) thi dung cach cu
 async function chep(nut, chu) {
@@ -54,8 +54,9 @@ async function tai(bao = '') {
       try {
         const s = await api('state');
         const r = await api('gt/nhan', { uid: s.user.id, ver: s.ver });
-        tai(`Đã nhận ${fmt(r.so)} chip vào ví.`);
-      } catch (e) { tai(e.message); }
+        await tai(`Đã nhận ${fmt(r.so)} chip vào ví.`);
+      } catch (e) { await tai(e.message); }
+      $('trang').scrollIntoView({ block: 'start' }); // cau bao o dau trang
     };
   } catch (e) { $('trang').innerHTML = e.status === 401 ? '<p class="card">Hãy đăng nhập ở sảnh, mục Tính năng, rồi mở lại trang này.</p>' : `<p class="loi">${esc(e.message)}</p>`; }
 }

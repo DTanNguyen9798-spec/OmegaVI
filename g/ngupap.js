@@ -866,10 +866,9 @@ Hôm nay bạn đã điểm danh rồi|Bo a check-in kaba awe
 Chip chơi kiểu khách ở lại máy này, không chuyển sang tài khoản. Tài khoản mới có quà chào riêng.|E chipnan di bishitante ta keda riba e aparato aki i no ta pasa pa e kuenta. Kuenta nobo tin nan mes regalo di bon bini.
 Hôm nay bạn đã hết lượt quay|Bo no tin mas buelta awe
 Cần ít nhất 10 điểm|Bo mester di por lo menos 10 punto
-Mèo Mun|Pushi Pretu
-Bác Cú|Tio Palabrua
-Khỉ Tếu|Makaku Alegre
-Khỉ Tí|Makaku Chikí
+Tuyết Lan|Tuyet Lan
+Tám Nghĩa|Tam Nghia
+Hai Thành|Hai Thanh
 Cáo Lém|Zorro Astuto
 Ù!|Tur karta kombiná!
 Thua ù|A pèrdè kontra man kompleto

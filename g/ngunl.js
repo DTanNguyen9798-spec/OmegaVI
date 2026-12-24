@@ -866,10 +866,9 @@ Hôm nay bạn đã điểm danh rồi|Je bent vandaag al ingecheckt
 Chip chơi kiểu khách ở lại máy này, không chuyển sang tài khoản. Tài khoản mới có quà chào riêng.|Gastchips blijven op dit apparaat en gaan niet naar het account. Nieuwe accounts krijgen hun eigen welkomstcadeau.
 Hôm nay bạn đã hết lượt quay|Je hebt vandaag geen draaibeurten meer
 Cần ít nhất 10 điểm|Je hebt minstens 10 punten nodig
-Mèo Mun|Zwarte Kat
-Bác Cú|Oom Uil
-Khỉ Tếu|Vrolijke Aap
-Khỉ Tí|Aapje
+Tuyết Lan|Tuyet Lan
+Tám Nghĩa|Tam Nghia
+Hai Thành|Hai Thanh
 Cáo Lém|Slimme Vos
 Ù!|Alles uitgelegd!
 Thua ù|Verloren van een volle hand

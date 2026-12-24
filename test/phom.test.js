@@ -86,7 +86,7 @@ test('may khong nhin bai nguoi khac', () => {
 });
 
 test('loi nhan moi trang thai deu dung duoc, ke ca khi may di dau', () => {
-  assert.equal(run(`let t; do t = pmDeal(10, 2); while (t.done); return pmMessage(t, { p: 2, deal: true })`), 'Bác Cú đang tính…');
+  assert.equal(run(`let t; do t = pmDeal(10, 2); while (t.done); return pmMessage(t, { p: 2, deal: true })`), 'Tám Nghĩa đang tính…');
   assert.ok(run(`for (let k = 0; k < 100; k++) {
     const t = pmDeal(10, k % 4); pmMessage(t, { p: t.turn, deal: true });
     while (!t.done) pmMessage(t, pmBotStep(t));

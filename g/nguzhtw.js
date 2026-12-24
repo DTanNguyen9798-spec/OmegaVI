@@ -866,10 +866,9 @@ Hôm nay bạn đã điểm danh rồi|你今天已經簽到過了
 Chip chơi kiểu khách ở lại máy này, không chuyển sang tài khoản. Tài khoản mới có quà chào riêng.|訪客籌碼留在本裝置，不會轉入帳號。新帳號有單獨的歡迎禮。
 Hôm nay bạn đã hết lượt quay|你今天的轉盤次數已用完
 Cần ít nhất 10 điểm|至少需要 10 點
-Mèo Mun|黑貓
-Bác Cú|貓頭鷹伯伯
-Khỉ Tếu|開心猴
-Khỉ Tí|小猴子
+Tuyết Lan|雪蘭
+Tám Nghĩa|八義
+Hai Thành|二誠
 Cáo Lém|機靈狐
 Ù!|胡牌!
 Thua ù|輸給胡牌

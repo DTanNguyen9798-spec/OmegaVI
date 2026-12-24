@@ -866,10 +866,9 @@ Hôm nay bạn đã điểm danh rồi|Du hast heute schon eingecheckt
 Chip chơi kiểu khách ở lại máy này, không chuyển sang tài khoản. Tài khoản mới có quà chào riêng.|Gast-Chips bleiben auf diesem Gerät und gehen nicht auf das Konto über. Neue Konten haben ihr eigenes Willkommensgeschenk.
 Hôm nay bạn đã hết lượt quay|Du hast heute keine Drehungen mehr
 Cần ít nhất 10 điểm|Du brauchst mindestens 10 Punkte
-Mèo Mun|Schwarze Katze
-Bác Cú|Onkel Eule
-Khỉ Tếu|Fröhlicher Affe
-Khỉ Tí|Äffchen
+Tuyết Lan|Tuyet Lan
+Tám Nghĩa|Tam Nghia
+Hai Thành|Hai Thanh
 Cáo Lém|Schlauer Fuchs
 Ù!|Komplett ausgelegt!
 Thua ù|Verloren gegen komplettes Blatt

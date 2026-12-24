@@ -866,10 +866,9 @@ Hôm nay bạn đã điểm danh rồi|Ya te registraste hoy
 Chip chơi kiểu khách ở lại máy này, không chuyển sang tài khoản. Tài khoản mới có quà chào riêng.|Las fichas de invitado se quedan en este dispositivo y no pasan a la cuenta. Las cuentas nuevas tienen su propio regalo de bienvenida.
 Hôm nay bạn đã hết lượt quay|Hoy ya no te quedan giros
 Cần ít nhất 10 điểm|Necesitas al menos 10 puntos
-Mèo Mun|Gato Negro
-Bác Cú|Tío Búho
-Khỉ Tếu|Mono Alegre
-Khỉ Tí|Monito
+Tuyết Lan|Tuyet Lan
+Tám Nghĩa|Tam Nghia
+Hai Thành|Hai Thanh
 Cáo Lém|Zorro Astuto
 Ù!|¡Juego completo!
 Thua ù|Perdió por juego completo

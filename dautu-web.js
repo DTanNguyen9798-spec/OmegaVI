@@ -2,8 +2,8 @@
 const $ = id => document.getElementById(id), fmt = n => (n || 0).toLocaleString('vi-VN');
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 async function api(path, body) {
-  const r = await fetch('/api/' + path, body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {});
-  const d = await r.json(); if (!r.ok) throw Object.assign(new Error(d.error), { status: r.status }); return d;
+  const r = await fetch('/api/' + path, body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {}).catch(() => { throw new Error('Mất kết nối máy chủ.'); });
+  const d = await r.json().catch(() => { throw new Error('Máy chủ đang bận'); }); if (!r.ok) throw Object.assign(new Error(d.error), { status: r.status }); return d;
 }
 const bao = (t, loi) => { $('bao').textContent = t; $('bao').className = loi ? 'loi' : 'canh'; };
 function veDo(ds) {
@@ -15,7 +15,7 @@ const khoang = p => p >= 1440 ? `${+(p / 1440).toFixed(1)} ngày` : p >= 60 ? `$
 async function lenh(path, them, xong) {
   document.querySelectorAll('button').forEach(b => { b.disabled = true; });
   try { const s = await api('state'); const r = await api(path, { uid: s.user.id, ver: s.ver, ...them }); bao(xong(r)); } catch (e) { bao(e.message, true); }
-  tai();
+  await tai(); $('bao').scrollIntoView({ block: 'center' }); // nut o cuoi trang, cau bao o dau trang
 }
 async function tai() {
   try {

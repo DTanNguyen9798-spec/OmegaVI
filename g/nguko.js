@@ -866,10 +866,9 @@ Hôm nay bạn đã điểm danh rồi|오늘은 이미 출석했습니다
 Chip chơi kiểu khách ở lại máy này, không chuyển sang tài khoản. Tài khoản mới có quà chào riêng.|게스트 칩은 이 기기에 남으며 계정으로 옮겨지지 않습니다. 새 계정에는 별도의 환영 선물이 있습니다.
 Hôm nay bạn đã hết lượt quay|오늘은 남은 회전이 없습니다
 Cần ít nhất 10 điểm|최소 10포인트가 필요합니다
-Mèo Mun|검은 고양이
-Bác Cú|부엉이 아저씨
-Khỉ Tếu|명랑한 원숭이
-Khỉ Tí|아기 원숭이
+Tuyết Lan|뚜옛 란
+Tám Nghĩa|탐 응이아
+Hai Thành|하이 타인
 Cáo Lém|꾀돌이 여우
 Ù!|모두 완성!
 Thua ù|풀 멜드에 패배

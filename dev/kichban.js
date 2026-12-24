@@ -44,7 +44,7 @@ const DEV_KICHBAN = (() => {
     // Lieng chia xen ke tu cuoi bo: ban, may 1, 2, 3. Ba may trong ca ba van deu du manh de theo o moi cap
     lieng: {
       thang: kb('Sáp Át', 'Bạn ba lá A, ba máy đều Ảnh: bấm Theo gà hay Tố đều thắng cả gà', () => ({ bai: bo([], [[14, 3], [11, 0], [11, 1], [11, 2], [14, 2], [12, 0], [12, 1], [12, 2], [14, 1], [13, 0], [13, 1], [13, 2]]) })),
-      thua: kb('Máy có Sáp', 'Bạn 1 điểm, Mèo Mun ba lá A: theo là thua', () => ({ bai: bo([], [[2, 0], [14, 3], [11, 1], [11, 2], [3, 0], [14, 2], [12, 1], [12, 2], [6, 1], [14, 1], [13, 1], [13, 2]]) })),
+      thua: kb('Máy có Sáp', 'Bạn 1 điểm, Tuyết Lan ba lá A: theo là thua', () => ({ bai: bo([], [[2, 0], [14, 3], [11, 1], [11, 2], [3, 0], [14, 2], [12, 1], [12, 2], [6, 1], [14, 1], [13, 1], [13, 2]]) })),
       suyt: kb('Suýt: 9 điểm thua Ảnh', 'Bạn 9 điểm, ba máy đều Ảnh', () => ({ bai: bo([], [[2, 0], [11, 0], [11, 1], [11, 2], [3, 0], [12, 0], [12, 1], [12, 2], [4, 1], [13, 0], [13, 1], [13, 2]]) })),
     },
     duathu: {
@@ -130,11 +130,11 @@ const DEV_KICHBAN = (() => {
     },
     phom: {
       u: kb('Ù ngay', 'Bạn đi đầu với ba phỏm và một lá lẻ, ù khi vừa chia', () => ({ bai: bo([], [[3, 0], [3, 1], [3, 2], [9, 0], [9, 1], [9, 3], [5, 3], [6, 3], [7, 3], [13, 0]]), truoc: 0 })),
-      mayu: kb('Máy ù ngay', 'Mèo Mun đi đầu và ù khi vừa chia, bạn thua', () => {
+      mayu: kb('Máy ù ngay', 'Tuyết Lan đi đầu và ù khi vừa chia, bạn thua', () => {
         const u = [[4, 0], [4, 1], [4, 2], [10, 0], [10, 1], [10, 3], [6, 2], [7, 2], [8, 2], [13, 0]], b = tru(deck(), u);
         return { bai: [...b.slice(9), ...u, ...b.slice(0, 9)], truoc: 1 };
       }),
-      suyt: kb('Suýt: ù thiếu một lá', 'Bạn có hai phỏm và đôi J, thêm một lá J là ù. Mèo Mun đi đầu và ù trước', () => {
+      suyt: kb('Suýt: ù thiếu một lá', 'Bạn có hai phỏm và đôi J, thêm một lá J là ù. Tuyết Lan đi đầu và ù trước', () => {
         const u = [[4, 0], [4, 1], [4, 2], [10, 0], [10, 1], [10, 3], [6, 2], [7, 2], [8, 2], [13, 0]];
         const ban = [[3, 0], [3, 1], [3, 3], [9, 0], [9, 1], [9, 3], [11, 0], [11, 1], [5, 3]];
         return { bai: [...tru(deck(), [...u, ...ban]), ...u, ...ban], truoc: 1 };

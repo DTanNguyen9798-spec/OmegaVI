@@ -866,10 +866,9 @@ Hôm nay bạn đã điểm danh rồi|Vous avez déjà pointé aujourd'hui
 Chip chơi kiểu khách ở lại máy này, không chuyển sang tài khoản. Tài khoản mới có quà chào riêng.|Les jetons d'invité restent sur cet appareil et ne passent pas sur le compte. Les nouveaux comptes ont leur propre cadeau de bienvenue.
 Hôm nay bạn đã hết lượt quay|Vous n'avez plus de tours aujourd'hui
 Cần ít nhất 10 điểm|Il faut au moins 10 points
-Mèo Mun|Chat Noir
-Bác Cú|Oncle Hibou
-Khỉ Tếu|Singe Joyeux
-Khỉ Tí|Petit Singe
+Tuyết Lan|Tuyet Lan
+Tám Nghĩa|Tam Nghia
+Hai Thành|Hai Thanh
 Cáo Lém|Renard Rusé
 Ù!|Main complète !
 Thua ù|Perdu contre une main complète

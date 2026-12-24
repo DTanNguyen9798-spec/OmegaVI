@@ -179,7 +179,7 @@ function pmBotStep(g) {
 }
 
 // ===== Giao dien =====
-const PM_WHO = [['Bạn', null], ['Mèo Mun', 'meo'], ['Bác Cú', 'cu'], ['Khỉ Tếu', 'khi']];
+const PM_WHO = [['Bạn', null], ['Tuyết Lan', 'meo'], ['Tám Nghĩa', 'cu'], ['Hai Thành', 'khi']];
 let pmDue = 0; // gio bot se di; ve lai (cham bai, xep bai) khong duoc hen lai tu dau
 let pmTimer, pmSel = null, pmSort = 0;
 // Van do may chu giu (dev/choi.js): dien lai tung buoc may chu da tinh, cung cach voi tlPhat (g/tienlen.js)

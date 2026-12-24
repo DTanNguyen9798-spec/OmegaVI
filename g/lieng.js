@@ -46,7 +46,7 @@ function lgDi(g, nuoc) {
   return g.back = g.win ? 0 : Math.floor(ga * LG_HE[0] / LG_HE[1]);
 }
 
-const LG_TEN = ['Mèo Mun', 'Bác Cú', 'Khỉ Tếu'];
+const LG_TEN = ['Tuyết Lan', 'Tám Nghĩa', 'Hai Thành'];
 const lgLung = '<b class="lg-lung"></b>';
 const lgLa = c => `<span class="la"><span>${!c?.length ? lgLung : typeof bnLa === 'function' ? bnLa(c) : cardSvg(c)}</span></span>`;
 const lgHang = (h, cls = '') => `<div class="hang ${cls}">${(h || [null, null, null]).map(lgLa).join('')}</div>`;
