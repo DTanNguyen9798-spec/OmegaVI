@@ -222,7 +222,7 @@ function gan(captcha) {
 }
 const thuMuc = () => process.env.DEV_DATA ? path.resolve(process.env.DEV_DATA) : path.join(__dirname, 'data', 'dev');
 // captcha: mo sanh bang dong lenh thi bat; goi tu test thi tat, tru khi yeu cau
-function taoDev({ dir = thuMuc(), captcha = false, ...o } = {}) { hangRao(); const dev = gan(captcha); return Object.assign(create({ ...o, dir, https: false, hosts: [], dev }), { maCaptcha: dev.maCaptcha }); }
+function taoDev({ dir = thuMuc(), captcha = false, ...o } = {}) { hangRao(); const dev = gan(captcha), app = create({ ...o, dir, https: false, hosts: [], dev }), dong = app.close; return Object.assign(app, { maCaptcha: dev.maCaptcha, close: async () => { await app.soCai.dong(); return dong(); } }); }
 
 // ---- Dong lenh ----
 const GIUP = `Công cụ Dev của OmegaVI, chỉ chạy trên máy này. Dữ liệu riêng ở data/dev/.
