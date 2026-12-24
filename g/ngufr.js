@@ -115,7 +115,7 @@ Chưa trúng|Perdu
 # Tiền cổ|# Pièces anciennes
 # Quạt trầm|# Éventails de santal
 Tượng Thần Tài thay được mọi hình, đường có Thần Tài thay hình được nhân đôi.|Le Dieu de la Richesse remplace tout symbole, et la ligne qu'il complète paie double.
-243 cách trúng|243 façons de gagner
+# cách trúng|# façons de gagner
 Ngọc bích|Disque de jade
 Trống đồng|Tambour de bronze
 Đỉnh đồng|Urne de bronze
@@ -1285,4 +1285,118 @@ Hoa hồng của tài khoản này đang bị khóa.|La commission de ce compte 
 Mã giới thiệu không đúng.|Code de parrainage incorrect.
 Kiểm tra lại, hoặc để trống ô này.|Vérifiez-le ou laissez ce champ vide.
 Mỗi người giữ tối đa # hợp đồng @ cùng lúc.|Chaque joueur peut détenir au plus # contrats @ à la fois.
+Mã giới thiệu và hoa hồng|Code de parrainage et commission
+Mã giới thiệu không đúng. Kiểm tra lại, hoặc để trống ô này.|Ce code de parrainage n'est pas valide. Vérifiez-le ou laissez la case vide.
+Hoa hồng là chip trong trò chơi: không bán, không đổi ra tiền, không đổi quà.|La commission est en jetons du jeu : ni vendus, ni échangeables contre de l'argent ou des prix.
+Mã giới thiệu của bạn|Votre code de parrainage
+Sao chép mã|Copier le code
+Sao chép đường dẫn mời|Copier le lien d'invitation
+Đã sao chép|Copié
+Không sao chép được, hãy bôi đen để chép|Copie impossible, sélectionnez le texte
+Tổng hoa hồng|Commission totale
+Cấp của bạn|Votre rang
+Người bạn giới thiệu|Personnes que vous avez invitées
+Trạng thái|Statut
+Hoa hồng bạn nhận|Votre commission
+Chưa được tính vì cùng địa chỉ mạng|Non compté : même adresse réseau
+Hoạt động|Actif
+Chưa hoạt động|Pas encore actif
+Hoa hồng theo nguồn|Commission par source
+Nguồn|Source
+Từ F#|De F#
+Tổng cộng|Total général
+Đội của bạn trong # ngày|Votre équipe, # derniers jours
+Tầng #|Niveau #
+Các cấp bậc|Tous les rangs
+Bạn đang ở cấp này|Voici votre rang
+Bạn đã qua cấp này|Vous avez dépassé ce rang
+Còn thiếu # F# hoạt động|Il manque # F# actifs
+Còn thiếu # doanh số nhóm|Il manque # de volume d'équipe
+Đã đủ điều kiện|Conditions remplies
+Điều kiện|Conditions
+Từ # F# hoạt động|Au moins # F# actifs
+Doanh số nhóm từ #|Volume d'équipe d'au moins #
+Không cần điều kiện|Aucune condition
+Quyền lợi|Avantages
+Hoa hồng trên cược|Commission sur les mises
+Hoa hồng trên chip quà|Commission sur les jetons offerts
+Không có hoa hồng trên cược|Pas de commission sur les mises
+Thưởng quản lý #% hoa hồng của F#|Prime de gestion : #% de votre commission F#
+F# hoạt động là F# cược hợp lệ từ # chip trong # ngày.|Un F# actif est un F# avec au moins # jetons de mises valides en # jours.
+Lên cấp ngay khi đủ. Không còn đủ thì được giữ # ngày rồi xuống một bậc.|Vous montez de rang dès que vous remplissez les conditions. Sinon vous le gardez # jours puis descendez d'un cran.
+Thưởng doanh số F# trong tháng, cấp nào cũng được|Prime mensuelle de ventes F#, pour tous les rangs
+Đạt # thưởng # chip|Atteignez # pour # jetons
+Chưa có mốc thưởng.|Aucun palier de prime pour l'instant.
+Doanh số F# tháng này|Volume F# ce mois-ci
+Còn # nữa đến mốc kế tiếp|Encore # pour le palier suivant
+Chỉ lấy mốc cao nhất đạt được, không cộng dồn.|Seul le plus haut palier atteint compte ; les paliers ne s'additionnent pas.
+Tối đa # chip mỗi ngày cho mỗi người.|Au plus # jetons par personne et par jour.
+Cả hệ thống tối đa # chip mỗi ngày.|Au plus # jetons par jour pour tout le système.
+Vượt trần thì phần dư có thể không được trả.|Au-delà d'un plafond, rien n'est garanti.
+Mỗi khoản làm tròn xuống đến chip nguyên.|Chaque ligne est arrondie au jeton entier inférieur.
+Chỉ tính cược ở bàn do máy chủ rút kết quả và chip quà sự kiện.|Seules comptent les mises aux tables tirées par le serveur et les jetons offerts d'événements.
+Chip quà|Jetons offerts
+Hãy đăng nhập ở sảnh, mục Tính năng, rồi mở lại trang này.|Connectez-vous depuis le menu du hall, puis rouvrez cette page.
+Trò mô phỏng bằng chip, không phải đầu tư thật, không đổi ra tiền.|Une simulation en jetons, pas un vrai investissement, jamais échangeable contre de l'argent.
+Chỉ số mô phỏng (để xem, không ảnh hưởng mức trả của gói)|Indice simulé (pour information, sans effet sur les versements)
+# kỳ, mỗi kỳ # ngày|# périodes de # jours chacune
+# kỳ, mỗi kỳ # giờ|# périodes de # heures chacune
+# kỳ, mỗi kỳ # phút|# périodes de # minutes chacune
+Trả # mỗi kỳ, thêm # kỳ cuối|Verse # par période, plus # à la dernière
+Đại lý và mã khuyến mãi|Agents et codes promo
+Đại lý và mã khuyến mãi ›|Agents et codes promo ›
+‹ Giới thiệu bạn bè|‹ Parrainer des amis
+Mọi con số là chip trong trò chơi: không bán, không đổi ra tiền.|Tous les chiffres sont des jetons du jeu : ni vendus, ni échangeables contre de l'argent.
+Mã dành cho bạn|Codes pour vous
+Mã|Code
+Bộ|Lot
+Hạn|Expire
+Chưa có mã nào.|Aucun code pour l'instant.
+Đổi mã ở sảnh, mục Sự kiện, ô nhập mã.|Utilisez les codes dans le hall, rubrique Événements, dans la case code.
+Tài khoản này chưa phải đại lý. Lên cấp giới thiệu hoặc được quản trị chỉ định thì mục đại lý sẽ mở.|Ce compte n'est pas encore agent. La rubrique s'ouvre en montant de rang ou sur nomination d'un administrateur.
+Quản trị đang khóa quyền tạo mã của bạn.|Un administrateur a bloqué votre droit de créer des codes.
+Bộ mã được dùng|Lots de codes utilisables
+Chưa có bộ nào dành cho bạn.|Aucun lot pour vous pour l'instant.
+Mỗi lượt đổi được # chip|Chaque utilisation donne # jetons
+Mỗi lượt đổi được # điểm|Chaque utilisation donne # points
+Mỗi lượt đổi được # lượt quay|Chaque utilisation donne # tours
+Bạn đã tạo # trên # mã. Còn tạo được # mã.|Vous avez créé # codes sur #. Il vous en reste # à créer.
+Chỉ người trong nhánh của bạn đổi được.|Seules les personnes de votre branche peuvent les utiliser.
+Số mã|Codes
+Lượt mỗi mã|Utilisations par code
+Riêng cho (tên)|Réservé à (nom)
+Tạo mã|Créer des codes
+Đã tạo # mã.|# codes créés.
+Mã bạn đã tạo|Vos codes
+Đã đổi|Utilisés
+Riêng cho|Réservé à
+Quản trị đã khóa|Bloqué par l'administrateur
+Chưa tạo mã nào.|Vous n'avez créé aucun code.
+Đã lưu.|Enregistré.
+Doanh thu nhánh|Ventes de la branche
+Đến|Au
+Đang xem nhánh của|Branche consultée :
+Về nhánh của tôi|Retour à ma branche
+Người trong nhánh|Personnes dans la branche
+Chip đã dùng|Jetons misés
+Chip thu về|Jetons conservés
+Hoa hồng trong kỳ|Commission sur la période
+Chip phát qua mã|Jetons donnés par codes
+Chip đã dùng là tổng chip đặt cược. Chip thu về là chip đã dùng trừ chip trả thưởng, có thể âm.|Les jetons misés sont le total des mises. Les jetons conservés sont les mises moins les gains versés, parfois négatifs.
+Ván chơi một mình do trình duyệt báo lên, chỉ để tham khảo.|Les parties en solo sont déclarées par le navigateur, à titre indicatif.
+Tầng|Niveau
+Số người|Personnes
+Người được giới thiệu trực tiếp|Personnes invitées directement
+Đại lý cấp con|Sous-agents
+Theo thời gian|Dans le temps
+Thời gian|Période
+Chip đã dùng trong kỳ|Jetons misés sur la période
+Chip đã dùng từ trước tới nay|Jetons misés au total
+Cả nhánh trong kỳ|Toute la branche sur la période
+Xem nhánh|Voir la branche
+Chưa có ai.|Personne pour l'instant.
+Chưa có ván nào trong khoảng này.|Aucune manche sur cette période.
+Bạn đã dùng hết lượt của bộ mã này.|Vous avez épuisé vos utilisations de ce lot.
+Tài khoản này chưa phải đại lý.|Ce compte n'est pas agent.
+Người này không thuộc nhánh của bạn.|Cette personne n'est pas dans votre branche.
 `);

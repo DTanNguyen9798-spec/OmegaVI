@@ -115,7 +115,7 @@ Chưa trúng|لا فوز
 # Tiền cổ|# عملات قديمة
 # Quạt trầm|# مراوح صندل
 Tượng Thần Tài thay được mọi hình, đường có Thần Tài thay hình được nhân đôi.|إله الثروة يحلّ محل أي رمز، والخط الذي يكمله يدفع ضعفين.
-243 cách trúng|243 طريقة للفوز
+# cách trúng|# طريقة للفوز
 Ngọc bích|قرص اليشم
 Trống đồng|طبل برونزي
 Đỉnh đồng|جرّة برونزية
@@ -1285,4 +1285,118 @@ Hoa hồng của tài khoản này đang bị khóa.|عمولة هذا الحس�
 Mã giới thiệu không đúng.|رمز الدعوة خاطئ.
 Kiểm tra lại, hoặc để trống ô này.|تحقق منه أو اترك الحقل فارغاً.
 Mỗi người giữ tối đa # hợp đồng @ cùng lúc.|يمكن لكل لاعب امتلاك # عقود @ كحد أقصى في الوقت نفسه.
+Mã giới thiệu và hoa hồng|رمز الدعوة والعمولة
+Mã giới thiệu không đúng. Kiểm tra lại, hoặc để trống ô này.|رمز الدعوة غير صالح. تحقق منه أو اترك الخانة فارغة.
+Hoa hồng là chip trong trò chơi: không bán, không đổi ra tiền, không đổi quà.|العمولة رقائق داخل اللعبة: لا تُباع ولا تُستبدل بمال أو جوائز.
+Mã giới thiệu của bạn|رمز دعوتك
+Sao chép mã|انسخ الرمز
+Sao chép đường dẫn mời|انسخ رابط الدعوة
+Đã sao chép|تم النسخ
+Không sao chép được, hãy bôi đen để chép|تعذر النسخ، حدّد النص يدوياً
+Tổng hoa hồng|إجمالي العمولة
+Cấp của bạn|رتبتك
+Người bạn giới thiệu|من دعوتهم
+Trạng thái|الحالة
+Hoa hồng bạn nhận|عمولتك
+Chưa được tính vì cùng địa chỉ mạng|لا يُحتسب: عنوان الشبكة نفسه
+Hoạt động|نشط
+Chưa hoạt động|غير نشط بعد
+Hoa hồng theo nguồn|العمولة حسب المصدر
+Nguồn|المصدر
+Từ F#|من F#
+Tổng cộng|المجموع الكلي
+Đội của bạn trong # ngày|فريقك، آخر # يوماً
+Tầng #|المستوى #
+Các cấp bậc|كل الرتب
+Bạn đang ở cấp này|هذه رتبتك
+Bạn đã qua cấp này|تجاوزت هذه الرتبة
+Còn thiếu # F# hoạt động|تحتاج إلى # من F# النشطين بعد
+Còn thiếu # doanh số nhóm|تحتاج إلى حجم فريق # بعد
+Đã đủ điều kiện|استوفيت الشروط
+Điều kiện|الشروط
+Từ # F# hoạt động|# على الأقل من F# النشطين
+Doanh số nhóm từ #|حجم الفريق # على الأقل
+Không cần điều kiện|بلا شروط
+Quyền lợi|المزايا
+Hoa hồng trên cược|العمولة على الرهانات
+Hoa hồng trên chip quà|العمولة على رقائق الهدايا
+Không có hoa hồng trên cược|لا عمولة على الرهانات
+Thưởng quản lý #% hoa hồng của F#|مكافأة الإدارة: #% من عمولة F# لديك
+F# hoạt động là F# cược hợp lệ từ # chip trong # ngày.|F# النشط هو F# لديه رهانات صحيحة # رقاقة على الأقل خلال # يوماً.
+Lên cấp ngay khi đủ. Không còn đủ thì được giữ # ngày rồi xuống một bậc.|ترتقي فور استيفاء الشروط. وإن لم تعد مستوفياً تحتفظ بالرتبة # يوماً ثم تنزل درجة.
+Thưởng doanh số F# trong tháng, cấp nào cũng được|مكافأة مبيعات F# الشهرية، لكل الرتب
+Đạt # thưởng # chip|ابلغ # لتحصل على # رقاقة
+Chưa có mốc thưởng.|لا درجات مكافأة بعد.
+Doanh số F# tháng này|حجم F# هذا الشهر
+Còn # nữa đến mốc kế tiếp|يتبقى # للدرجة التالية
+Chỉ lấy mốc cao nhất đạt được, không cộng dồn.|تُحتسب أعلى درجة بلغتها فقط؛ ولا تُجمع الدرجات.
+Tối đa # chip mỗi ngày cho mỗi người.|بحد أقصى # رقاقة للشخص يومياً.
+Cả hệ thống tối đa # chip mỗi ngày.|بحد أقصى # رقاقة يومياً في النظام كله.
+Vượt trần thì phần dư có thể không được trả.|ما يتجاوز الحد قد لا يُدفع.
+Mỗi khoản làm tròn xuống đến chip nguyên.|يُقرَّب كل بند للأسفل إلى رقائق كاملة.
+Chỉ tính cược ở bàn do máy chủ rút kết quả và chip quà sự kiện.|تُحتسب فقط رهانات الطاولات التي يسحبها الخادم ورقائق هدايا الفعاليات.
+Chip quà|رقائق الهدايا
+Hãy đăng nhập ở sảnh, mục Tính năng, rồi mở lại trang này.|سجّل الدخول من قائمة الردهة ثم افتح الصفحة مجدداً.
+Trò mô phỏng bằng chip, không phải đầu tư thật, không đổi ra tiền.|محاكاة بالرقائق، ليست استثماراً حقيقياً، ولا تُستبدل بمال أبداً.
+Chỉ số mô phỏng (để xem, không ảnh hưởng mức trả của gói)|مؤشر محاكى (للعرض فقط، لا يغيّر الدفعات)
+# kỳ, mỗi kỳ # ngày|# فترات، كل منها # يوم
+# kỳ, mỗi kỳ # giờ|# فترات، كل منها # ساعة
+# kỳ, mỗi kỳ # phút|# فترات، كل منها # دقيقة
+Trả # mỗi kỳ, thêm # kỳ cuối|تدفع # لكل فترة، مع # إضافية في الأخيرة
+Đại lý và mã khuyến mãi|الوكلاء ورموز العروض
+Đại lý và mã khuyến mãi ›|الوكلاء ورموز العروض ›
+‹ Giới thiệu bạn bè|‹ ادعُ الأصدقاء
+Mọi con số là chip trong trò chơi: không bán, không đổi ra tiền.|كل الأرقام رقائق داخل اللعبة: لا تُباع ولا تُستبدل بمال.
+Mã dành cho bạn|رموز لك
+Mã|الرمز
+Bộ|المجموعة
+Hạn|تنتهي
+Chưa có mã nào.|لا رموز بعد.
+Đổi mã ở sảnh, mục Sự kiện, ô nhập mã.|استخدم الرموز في الردهة، ضمن الفعاليات، في خانة الرمز.
+Tài khoản này chưa phải đại lý. Lên cấp giới thiệu hoặc được quản trị chỉ định thì mục đại lý sẽ mở.|هذا الحساب ليس وكيلاً بعد. يُفتح القسم عند الترقية أو بتعيين من المشرف.
+Quản trị đang khóa quyền tạo mã của bạn.|أقفل المشرف صلاحيتك في إنشاء الرموز.
+Bộ mã được dùng|مجموعات الرموز المتاحة لك
+Chưa có bộ nào dành cho bạn.|لا مجموعات لك بعد.
+Mỗi lượt đổi được # chip|كل استخدام يمنح # رقاقة
+Mỗi lượt đổi được # điểm|كل استخدام يمنح # نقطة
+Mỗi lượt đổi được # lượt quay|كل استخدام يمنح # دورة
+Bạn đã tạo # trên # mã. Còn tạo được # mã.|أنشأت # من # رمزاً. يمكنك إنشاء # أخرى.
+Chỉ người trong nhánh của bạn đổi được.|لا يستخدمها إلا أفراد فرعك.
+Số mã|الرموز
+Lượt mỗi mã|مرات استخدام كل رمز
+Riêng cho (tên)|مخصص لـ (الاسم)
+Tạo mã|أنشئ رموزاً
+Đã tạo # mã.|أُنشئ # رمز.
+Mã bạn đã tạo|رموزك
+Đã đổi|المستخدم
+Riêng cho|مخصص لـ
+Quản trị đã khóa|أقفله المشرف
+Chưa tạo mã nào.|لم تنشئ أي رمز.
+Đã lưu.|تم الحفظ.
+Doanh thu nhánh|مبيعات الفرع
+Đến|إلى
+Đang xem nhánh của|تعرض فرع
+Về nhánh của tôi|العودة إلى فرعي
+Người trong nhánh|أفراد الفرع
+Chip đã dùng|الرقائق المستخدمة
+Chip thu về|الرقائق المحتفظ بها
+Hoa hồng trong kỳ|عمولة الفترة
+Chip phát qua mã|رقائق منحتها الرموز
+Chip đã dùng là tổng chip đặt cược. Chip thu về là chip đã dùng trừ chip trả thưởng, có thể âm.|الرقائق المستخدمة هي مجموع الرهانات. والمحتفظ بها هي المستخدمة ناقص المدفوعة، وقد تكون سالبة.
+Ván chơi một mình do trình duyệt báo lên, chỉ để tham khảo.|الجولات الفردية يبلّغ عنها المتصفح، للاسترشاد فقط.
+Tầng|المستوى
+Số người|الأشخاص
+Người được giới thiệu trực tiếp|من دعوتهم مباشرة
+Đại lý cấp con|وكلاء فرعيون
+Theo thời gian|عبر الزمن
+Thời gian|الفترة
+Chip đã dùng trong kỳ|الرقائق المستخدمة في الفترة
+Chip đã dùng từ trước tới nay|الرقائق المستخدمة منذ البداية
+Cả nhánh trong kỳ|الفرع كله في الفترة
+Xem nhánh|اعرض الفرع
+Chưa có ai.|لا أحد بعد.
+Chưa có ván nào trong khoảng này.|لا جولات في هذه الفترة.
+Bạn đã dùng hết lượt của bộ mã này.|استنفدت مرات استخدامك لهذه المجموعة.
+Tài khoản này chưa phải đại lý.|هذا الحساب ليس وكيلاً.
+Người này không thuộc nhánh của bạn.|هذا الشخص ليس في فرعك.
 `);

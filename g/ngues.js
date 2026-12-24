@@ -115,7 +115,7 @@ Chưa trúng|Sin premio
 # Tiền cổ|# Monedas antiguas
 # Quạt trầm|# Abanicos de sándalo
 Tượng Thần Tài thay được mọi hình, đường có Thần Tài thay hình được nhân đôi.|El Dios de la Fortuna sustituye cualquier símbolo, y la línea que completa paga el doble.
-243 cách trúng|243 formas de ganar
+# cách trúng|# formas de ganar
 Ngọc bích|Disco de jade
 Trống đồng|Tambor de bronce
 Đỉnh đồng|Urna de bronce
@@ -1285,4 +1285,118 @@ Hoa hồng của tài khoản này đang bị khóa.|La comisión de esta cuenta
 Mã giới thiệu không đúng.|Código de invitación incorrecto.
 Kiểm tra lại, hoặc để trống ô này.|Revísalo o deja este campo vacío.
 Mỗi người giữ tối đa # hợp đồng @ cùng lúc.|Cada jugador puede tener como máximo # contratos @ a la vez.
+Mã giới thiệu và hoa hồng|Código de invitación y comisión
+Mã giới thiệu không đúng. Kiểm tra lại, hoặc để trống ô này.|Ese código de invitación no es válido. Revísalo o deja la casilla vacía.
+Hoa hồng là chip trong trò chơi: không bán, không đổi ra tiền, không đổi quà.|La comisión son fichas del juego: no se venden ni se cambian por dinero o premios.
+Mã giới thiệu của bạn|Tu código de invitación
+Sao chép mã|Copiar código
+Sao chép đường dẫn mời|Copiar enlace de invitación
+Đã sao chép|Copiado
+Không sao chép được, hãy bôi đen để chép|No se pudo copiar, selecciona el texto
+Tổng hoa hồng|Comisión total
+Cấp của bạn|Tu rango
+Người bạn giới thiệu|Personas que invitaste
+Trạng thái|Estado
+Hoa hồng bạn nhận|Tu comisión
+Chưa được tính vì cùng địa chỉ mạng|No cuenta: misma dirección de red
+Hoạt động|Activo
+Chưa hoạt động|Aún no activo
+Hoa hồng theo nguồn|Comisión por origen
+Nguồn|Origen
+Từ F#|De F#
+Tổng cộng|Total general
+Đội của bạn trong # ngày|Tu equipo, últimos # días
+Tầng #|Nivel #
+Các cấp bậc|Todos los rangos
+Bạn đang ở cấp này|Este es tu rango
+Bạn đã qua cấp này|Ya superaste este rango
+Còn thiếu # F# hoạt động|Faltan # F# activos
+Còn thiếu # doanh số nhóm|Falta # de volumen de equipo
+Đã đủ điều kiện|Requisitos cumplidos
+Điều kiện|Requisitos
+Từ # F# hoạt động|Al menos # F# activos
+Doanh số nhóm từ #|Volumen de equipo de al menos #
+Không cần điều kiện|Sin requisitos
+Quyền lợi|Beneficios
+Hoa hồng trên cược|Comisión sobre apuestas
+Hoa hồng trên chip quà|Comisión sobre fichas de regalo
+Không có hoa hồng trên cược|Sin comisión sobre apuestas
+Thưởng quản lý #% hoa hồng của F#|Bono de gestión: #% de tu comisión de F#
+F# hoạt động là F# cược hợp lệ từ # chip trong # ngày.|Un F# activo es un F# con al menos # fichas de apuestas válidas en # días.
+Lên cấp ngay khi đủ. Không còn đủ thì được giữ # ngày rồi xuống một bậc.|Subes de rango en cuanto cumples. Si dejas de cumplir, lo conservas # días y luego bajas un escalón.
+Thưởng doanh số F# trong tháng, cấp nào cũng được|Bono mensual por ventas F#, para todos los rangos
+Đạt # thưởng # chip|Llega a # y gana # fichas
+Chưa có mốc thưởng.|Aún no hay escalones de bono.
+Doanh số F# tháng này|Volumen F# este mes
+Còn # nữa đến mốc kế tiếp|Faltan # para el siguiente escalón
+Chỉ lấy mốc cao nhất đạt được, không cộng dồn.|Solo cuenta el escalón más alto alcanzado; no se suman.
+Tối đa # chip mỗi ngày cho mỗi người.|Como máximo # fichas por persona al día.
+Cả hệ thống tối đa # chip mỗi ngày.|Como máximo # fichas al día en todo el sistema.
+Vượt trần thì phần dư có thể không được trả.|Lo que supere un tope puede no pagarse.
+Mỗi khoản làm tròn xuống đến chip nguyên.|Cada concepto se redondea hacia abajo a fichas enteras.
+Chỉ tính cược ở bàn do máy chủ rút kết quả và chip quà sự kiện.|Solo cuentan las apuestas en mesas sorteadas por el servidor y las fichas de regalo de eventos.
+Chip quà|Fichas de regalo
+Hãy đăng nhập ở sảnh, mục Tính năng, rồi mở lại trang này.|Inicia sesión desde el menú del vestíbulo y vuelve a abrir esta página.
+Trò mô phỏng bằng chip, không phải đầu tư thật, không đổi ra tiền.|Una simulación con fichas, no es una inversión real y nunca se cambia por dinero.
+Chỉ số mô phỏng (để xem, không ảnh hưởng mức trả của gói)|Índice simulado (solo para ver, no cambia los pagos)
+# kỳ, mỗi kỳ # ngày|# periodos de # días cada uno
+# kỳ, mỗi kỳ # giờ|# periodos de # horas cada uno
+# kỳ, mỗi kỳ # phút|# periodos de # minutos cada uno
+Trả # mỗi kỳ, thêm # kỳ cuối|Paga # por periodo, más # en el último
+Đại lý và mã khuyến mãi|Agentes y códigos promocionales
+Đại lý và mã khuyến mãi ›|Agentes y códigos promocionales ›
+‹ Giới thiệu bạn bè|‹ Invitar amigos
+Mọi con số là chip trong trò chơi: không bán, không đổi ra tiền.|Todas las cifras son fichas del juego: no se venden ni se cambian por dinero.
+Mã dành cho bạn|Códigos para ti
+Mã|Código
+Bộ|Conjunto
+Hạn|Caduca
+Chưa có mã nào.|Aún no hay códigos.
+Đổi mã ở sảnh, mục Sự kiện, ô nhập mã.|Canjea los códigos en el vestíbulo, en Eventos, en la casilla de código.
+Tài khoản này chưa phải đại lý. Lên cấp giới thiệu hoặc được quản trị chỉ định thì mục đại lý sẽ mở.|Esta cuenta aún no es agente. La sección se abre al subir de rango o si un administrador te nombra.
+Quản trị đang khóa quyền tạo mã của bạn.|Un administrador ha bloqueado tu permiso para crear códigos.
+Bộ mã được dùng|Conjuntos de códigos que puedes usar
+Chưa có bộ nào dành cho bạn.|Aún no hay conjuntos para ti.
+Mỗi lượt đổi được # chip|Cada uso da # fichas
+Mỗi lượt đổi được # điểm|Cada uso da # puntos
+Mỗi lượt đổi được # lượt quay|Cada uso da # tiradas
+Bạn đã tạo # trên # mã. Còn tạo được # mã.|Creaste # de # códigos. Puedes crear # más.
+Chỉ người trong nhánh của bạn đổi được.|Solo las personas de tu rama pueden canjearlos.
+Số mã|Códigos
+Lượt mỗi mã|Usos por código
+Riêng cho (tên)|Solo para (nombre)
+Tạo mã|Crear códigos
+Đã tạo # mã.|# códigos creados.
+Mã bạn đã tạo|Tus códigos
+Đã đổi|Usados
+Riêng cho|Solo para
+Quản trị đã khóa|Bloqueado por el administrador
+Chưa tạo mã nào.|No has creado ningún código.
+Đã lưu.|Guardado.
+Doanh thu nhánh|Ventas de la rama
+Đến|Hasta
+Đang xem nhánh của|Viendo la rama de
+Về nhánh của tôi|Volver a mi rama
+Người trong nhánh|Personas en la rama
+Chip đã dùng|Fichas usadas
+Chip thu về|Fichas retenidas
+Hoa hồng trong kỳ|Comisión del periodo
+Chip phát qua mã|Fichas dadas por códigos
+Chip đã dùng là tổng chip đặt cược. Chip thu về là chip đã dùng trừ chip trả thưởng, có thể âm.|Fichas usadas es el total apostado. Fichas retenidas son las usadas menos las pagadas y puede ser negativo.
+Ván chơi một mình do trình duyệt báo lên, chỉ để tham khảo.|Las partidas en solitario las informa el navegador y son solo orientativas.
+Tầng|Nivel
+Số người|Personas
+Người được giới thiệu trực tiếp|Personas que invitaste directamente
+Đại lý cấp con|Subagentes
+Theo thời gian|A lo largo del tiempo
+Thời gian|Periodo
+Chip đã dùng trong kỳ|Fichas usadas en el periodo
+Chip đã dùng từ trước tới nay|Fichas usadas en total
+Cả nhánh trong kỳ|Toda la rama en el periodo
+Xem nhánh|Ver rama
+Chưa có ai.|Nadie todavía.
+Chưa có ván nào trong khoảng này.|No hay rondas en este periodo.
+Bạn đã dùng hết lượt của bộ mã này.|Has agotado tus usos de este conjunto de códigos.
+Tài khoản này chưa phải đại lý.|Esta cuenta no es agente.
+Người này không thuộc nhánh của bạn.|Esta persona no está en tu rama.
 `);

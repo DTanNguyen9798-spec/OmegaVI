@@ -1324,7 +1324,7 @@ Hoa hồng trên cược|Commission on bets
 Hoa hồng trên chip quà|Commission on gift chips
 Không có hoa hồng trên cược|No commission on bets
 Thưởng quản lý #% hoa hồng của F#|Manager bonus: #% of your F# commission
-F# hoạt động là F# cược hợp lệ từ # chip trong # ngày.|An active F# has at least # chips of valid bets in # days.
+F# hoạt động là F# cược hợp lệ từ # chip trong # ngày.|An active F# is an F# with at least # chips of valid bets in # days.
 Lên cấp ngay khi đủ. Không còn đủ thì được giữ # ngày rồi xuống một bậc.|You rank up as soon as you qualify. If you stop qualifying you keep the rank for # days, then drop one step.
 Thưởng doanh số F# trong tháng, cấp nào cũng được|Monthly F# sales bonus, for every rank
 Đạt # thưởng # chip|Reach # for # chips

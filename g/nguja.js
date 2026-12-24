@@ -115,7 +115,7 @@ Chưa trúng|はずれ
 # Tiền cổ|古銭 # 枚
 # Quạt trầm|白檀の扇 # 本
 Tượng Thần Tài thay được mọi hình, đường có Thần Tài thay hình được nhân đôi.|財神はどの絵柄の代わりにもなり、財神で完成したラインは2倍払いです。
-243 cách trúng|243通りの当たり方
+# cách trúng|#通りの当たり方
 Ngọc bích|翡翠の円盤
 Trống đồng|銅鼓
 Đỉnh đồng|銅の壺
@@ -1285,4 +1285,118 @@ Hoa hồng của tài khoản này đang bị khóa.|このアカウントのコ
 Mã giới thiệu không đúng.|招待コードが違います。
 Kiểm tra lại, hoặc để trống ô này.|確認するか、この欄を空にしてください。
 Mỗi người giữ tối đa # hợp đồng @ cùng lúc.|@の契約は1人#件まで同時に持てます。
+Mã giới thiệu và hoa hồng|招待コードとコミッション
+Mã giới thiệu không đúng. Kiểm tra lại, hoặc để trống ô này.|その招待コードは無効です。確認するか、空欄にしてください。
+Hoa hồng là chip trong trò chơi: không bán, không đổi ra tiền, không đổi quà.|コミッションはゲーム内チップです。販売せず、現金や景品に換えられません。
+Mã giới thiệu của bạn|あなたの招待コード
+Sao chép mã|コードをコピー
+Sao chép đường dẫn mời|招待リンクをコピー
+Đã sao chép|コピーしました
+Không sao chép được, hãy bôi đen để chép|コピーできません。文字を選択してください
+Tổng hoa hồng|コミッション合計
+Cấp của bạn|あなたのランク
+Người bạn giới thiệu|招待した人
+Trạng thái|状態
+Hoa hồng bạn nhận|あなたのコミッション
+Chưa được tính vì cùng địa chỉ mạng|対象外：同じネットワークアドレス
+Hoạt động|アクティブ
+Chưa hoạt động|まだ非アクティブ
+Hoa hồng theo nguồn|発生元別コミッション
+Nguồn|発生元
+Từ F#|F#から
+Tổng cộng|総計
+Đội của bạn trong # ngày|あなたのチーム（直近#日）
+Tầng #|レベル #
+Các cấp bậc|全ランク
+Bạn đang ở cấp này|これがあなたのランクです
+Bạn đã qua cấp này|このランクは通過しました
+Còn thiếu # F# hoạt động|あと#人のアクティブF#が必要
+Còn thiếu # doanh số nhóm|あとチーム売上#が必要
+Đã đủ điều kiện|条件達成
+Điều kiện|条件
+Từ # F# hoạt động|アクティブF#が#人以上
+Doanh số nhóm từ #|チーム売上#以上
+Không cần điều kiện|条件なし
+Quyền lợi|特典
+Hoa hồng trên cược|ベットのコミッション
+Hoa hồng trên chip quà|贈呈チップのコミッション
+Không có hoa hồng trên cược|ベットのコミッションなし
+Thưởng quản lý #% hoa hồng của F#|管理ボーナス：F#コミッションの#%
+F# hoạt động là F# cược hợp lệ từ # chip trong # ngày.|アクティブF#とは、F#のうち有効ベットが#チップ以上（#日間）の人です。
+Lên cấp ngay khi đủ. Không còn đủ thì được giữ # ngày rồi xuống một bậc.|条件を満たすとすぐ昇格します。満たさなくなると#日間維持した後、1段階下がります。
+Thưởng doanh số F# trong tháng, cấp nào cũng được|月間F#売上ボーナス（全ランク対象）
+Đạt # thưởng # chip|#達成で#チップ
+Chưa có mốc thưởng.|ボーナス段階はまだありません。
+Doanh số F# tháng này|今月のF#売上
+Còn # nữa đến mốc kế tiếp|次の段階まであと#
+Chỉ lấy mốc cao nhất đạt được, không cộng dồn.|到達した最高段階のみ適用され、合算しません。
+Tối đa # chip mỗi ngày cho mỗi người.|1人1日最大#チップ。
+Cả hệ thống tối đa # chip mỗi ngày.|システム全体で1日最大#チップ。
+Vượt trần thì phần dư có thể không được trả.|上限を超える分は支払われない場合があります。
+Mỗi khoản làm tròn xuống đến chip nguyên.|各項目はチップ単位で切り捨てます。
+Chỉ tính cược ở bàn do máy chủ rút kết quả và chip quà sự kiện.|サーバー抽選テーブルのベットとイベント贈呈チップのみ対象です。
+Chip quà|贈呈チップ
+Hãy đăng nhập ở sảnh, mục Tính năng, rồi mở lại trang này.|ロビーのメニューからログインして、このページを開き直してください。
+Trò mô phỏng bằng chip, không phải đầu tư thật, không đổi ra tiền.|チップを使うシミュレーションで、実際の投資ではなく、現金には換えられません。
+Chỉ số mô phỏng (để xem, không ảnh hưởng mức trả của gói)|模擬指数（参考表示、支払いは変わりません）
+# kỳ, mỗi kỳ # ngày|#期、各#日
+# kỳ, mỗi kỳ # giờ|#期、各#時間
+# kỳ, mỗi kỳ # phút|#期、各#分
+Trả # mỗi kỳ, thêm # kỳ cuối|毎期#支払い、最終期に#追加
+Đại lý và mã khuyến mãi|代理店とプロモコード
+Đại lý và mã khuyến mãi ›|代理店とプロモコード ›
+‹ Giới thiệu bạn bè|‹ 友達を招待
+Mọi con số là chip trong trò chơi: không bán, không đổi ra tiền.|数値はすべてゲーム内チップです。販売せず、現金に換えられません。
+Mã dành cho bạn|あなた向けのコード
+Mã|コード
+Bộ|セット
+Hạn|期限
+Chưa có mã nào.|コードはまだありません。
+Đổi mã ở sảnh, mục Sự kiện, ô nhập mã.|ロビーの「イベント」のコード欄で引き換えてください。
+Tài khoản này chưa phải đại lý. Lên cấp giới thiệu hoặc được quản trị chỉ định thì mục đại lý sẽ mở.|このアカウントはまだ代理店ではありません。昇格するか管理者に任命されると開きます。
+Quản trị đang khóa quyền tạo mã của bạn.|管理者があなたのコード作成権限をロックしました。
+Bộ mã được dùng|使えるコードセット
+Chưa có bộ nào dành cho bạn.|利用できるセットはまだありません。
+Mỗi lượt đổi được # chip|1回の利用で#チップ
+Mỗi lượt đổi được # điểm|1回の利用で#ポイント
+Mỗi lượt đổi được # lượt quay|1回の利用で#スピン
+Bạn đã tạo # trên # mã. Còn tạo được # mã.|#/#個のコードを作成しました。あと#個作れます。
+Chỉ người trong nhánh của bạn đổi được.|あなたの系列の人だけが引き換えられます。
+Số mã|コード
+Lượt mỗi mã|1コードの利用回数
+Riêng cho (tên)|対象者限定（名前）
+Tạo mã|コードを作成
+Đã tạo # mã.|#個のコードを作成しました。
+Mã bạn đã tạo|あなたのコード
+Đã đổi|使用済み
+Riêng cho|対象者
+Quản trị đã khóa|管理者がロック
+Chưa tạo mã nào.|コードはまだ作成していません。
+Đã lưu.|保存しました。
+Doanh thu nhánh|系列の売上
+Đến|終了
+Đang xem nhánh của|表示中の系列：
+Về nhánh của tôi|自分の系列に戻る
+Người trong nhánh|系列の人数
+Chip đã dùng|使用チップ
+Chip thu về|留保チップ
+Hoa hồng trong kỳ|期間内コミッション
+Chip phát qua mã|コードで配ったチップ
+Chip đã dùng là tổng chip đặt cược. Chip thu về là chip đã dùng trừ chip trả thưởng, có thể âm.|使用チップは総ベット額です。留保チップは使用分から払戻しを引いた値で、マイナスもあります。
+Ván chơi một mình do trình duyệt báo lên, chỉ để tham khảo.|1人プレイはブラウザ報告のため参考値です。
+Tầng|階層
+Số người|人数
+Người được giới thiệu trực tiếp|直接招待した人
+Đại lý cấp con|下位代理店
+Theo thời gian|推移
+Thời gian|期間
+Chip đã dùng trong kỳ|期間内の使用チップ
+Chip đã dùng từ trước tới nay|累計使用チップ
+Cả nhánh trong kỳ|期間内の系列全体
+Xem nhánh|系列を見る
+Chưa có ai.|まだ誰もいません。
+Chưa có ván nào trong khoảng này.|この期間のゲームはありません。
+Bạn đã dùng hết lượt của bộ mã này.|このコードセットの利用回数を使い切りました。
+Tài khoản này chưa phải đại lý.|このアカウントは代理店ではありません。
+Người này không thuộc nhánh của bạn.|この人はあなたの系列にいません。
 `);

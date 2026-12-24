@@ -115,7 +115,7 @@ Chưa trúng|कोई जीत नहीं
 # Tiền cổ|# पुराने सिक्के
 # Quạt trầm|# चंदन के पंखे
 Tượng Thần Tài thay được mọi hình, đường có Thần Tài thay hình được nhân đôi.|धन देवता किसी भी चिह्न की जगह लेता है, और उससे पूरी हुई लाइन दोगुना देती है।
-243 cách trúng|जीतने के 243 तरीके
+# cách trúng|जीतने के # तरीके
 Ngọc bích|जेड चक्र
 Trống đồng|काँसे का नगाड़ा
 Đỉnh đồng|काँसे का कलश
@@ -1285,4 +1285,118 @@ Hoa hồng của tài khoản này đang bị khóa.|इस खाते का 
 Mã giới thiệu không đúng.|रेफ़रल कोड ग़लत है।
 Kiểm tra lại, hoặc để trống ô này.|जाँचें, या यह खाना खाली छोड़ें।
 Mỗi người giữ tối đa # hợp đồng @ cùng lúc.|हर खिलाड़ी एक साथ अधिकतम # @ अनुबंध रख सकता है।
+Mã giới thiệu và hoa hồng|रेफ़रल कोड और कमीशन
+Mã giới thiệu không đúng. Kiểm tra lại, hoặc để trống ô này.|यह रेफ़रल कोड मान्य नहीं है। जाँचें, या खाना खाली छोड़ें।
+Hoa hồng là chip trong trò chơi: không bán, không đổi ra tiền, không đổi quà.|कमीशन खेल की चिप है: न बिकती है, न पैसे या इनाम में बदलती है।
+Mã giới thiệu của bạn|आपका रेफ़रल कोड
+Sao chép mã|कोड कॉपी करें
+Sao chép đường dẫn mời|आमंत्रण लिंक कॉपी करें
+Đã sao chép|कॉपी हो गया
+Không sao chép được, hãy bôi đen để chép|कॉपी नहीं हुआ, पाठ चुनकर कॉपी करें
+Tổng hoa hồng|कुल कमीशन
+Cấp của bạn|आपका दर्जा
+Người bạn giới thiệu|आपके बुलाए लोग
+Trạng thái|स्थिति
+Hoa hồng bạn nhận|आपका कमीशन
+Chưa được tính vì cùng địa chỉ mạng|नहीं गिना: एक ही नेटवर्क पता
+Hoạt động|सक्रिय
+Chưa hoạt động|अभी सक्रिय नहीं
+Hoa hồng theo nguồn|स्रोत के अनुसार कमीशन
+Nguồn|स्रोत
+Từ F#|F# से
+Tổng cộng|महायोग
+Đội của bạn trong # ngày|आपकी टीम, पिछले # दिन
+Tầng #|स्तर #
+Các cấp bậc|सभी दर्जे
+Bạn đang ở cấp này|यह आपका दर्जा है
+Bạn đã qua cấp này|आप यह दर्जा पार कर चुके हैं
+Còn thiếu # F# hoạt động|# और सक्रिय F# चाहिए
+Còn thiếu # doanh số nhóm|# और टीम कारोबार चाहिए
+Đã đủ điều kiện|शर्तें पूरी
+Điều kiện|शर्तें
+Từ # F# hoạt động|कम से कम # सक्रिय F#
+Doanh số nhóm từ #|टीम कारोबार कम से कम #
+Không cần điều kiện|कोई शर्त नहीं
+Quyền lợi|लाभ
+Hoa hồng trên cược|दाँव पर कमीशन
+Hoa hồng trên chip quà|उपहार चिप पर कमीशन
+Không có hoa hồng trên cược|दाँव पर कोई कमीशन नहीं
+Thưởng quản lý #% hoa hồng của F#|प्रबंधन बोनस: आपके F# कमीशन का #%
+F# hoạt động là F# cược hợp lệ từ # chip trong # ngày.|सक्रिय F# वह F# है जिसके वैध दाँव कम से कम # चिप हों (# दिन में)।
+Lên cấp ngay khi đủ. Không còn đủ thì được giữ # ngày rồi xuống một bậc.|शर्त पूरी होते ही दर्जा बढ़ता है। शर्त टूटने पर # दिन तक रहता है, फिर एक सीढ़ी घटता है।
+Thưởng doanh số F# trong tháng, cấp nào cũng được|मासिक F# बिक्री बोनस, हर दर्जे के लिए
+Đạt # thưởng # chip|# तक पहुँचें, # चिप पाएँ
+Chưa có mốc thưởng.|अभी कोई बोनस सीढ़ी नहीं।
+Doanh số F# tháng này|इस महीने का F# कारोबार
+Còn # nữa đến mốc kế tiếp|अगली सीढ़ी तक # बाकी
+Chỉ lấy mốc cao nhất đạt được, không cộng dồn.|सिर्फ़ सबसे ऊँची पहुँची सीढ़ी गिनी जाती है; सीढ़ियाँ नहीं जुड़तीं।
+Tối đa # chip mỗi ngày cho mỗi người.|प्रति व्यक्ति रोज़ अधिकतम # चिप।
+Cả hệ thống tối đa # chip mỗi ngày.|पूरे सिस्टम में रोज़ अधिकतम # चिप।
+Vượt trần thì phần dư có thể không được trả.|सीमा से ऊपर का भुगतान न भी हो सकता है।
+Mỗi khoản làm tròn xuống đến chip nguyên.|हर मद पूरी चिप तक नीचे पूर्णांक होती है।
+Chỉ tính cược ở bàn do máy chủ rút kết quả và chip quà sự kiện.|सिर्फ़ सर्वर-ड्रॉ मेज़ों के दाँव और इवेंट की उपहार चिप गिनी जाती हैं।
+Chip quà|उपहार चिप
+Hãy đăng nhập ở sảnh, mục Tính năng, rồi mở lại trang này.|लॉबी मेनू से लॉग इन करें, फिर यह पेज दोबारा खोलें।
+Trò mô phỏng bằng chip, không phải đầu tư thật, không đổi ra tiền.|चिप वाला सिमुलेशन, असली निवेश नहीं, पैसे में कभी नहीं बदलता।
+Chỉ số mô phỏng (để xem, không ảnh hưởng mức trả của gói)|सिमुलेटेड सूचकांक (केवल देखने के लिए, भुगतान नहीं बदलता)
+# kỳ, mỗi kỳ # ngày|# किस्तें, हर एक # दिन
+# kỳ, mỗi kỳ # giờ|# किस्तें, हर एक # घंटे
+# kỳ, mỗi kỳ # phút|# किस्तें, हर एक # मिनट
+Trả # mỗi kỳ, thêm # kỳ cuối|हर किस्त # भुगतान, आख़िरी में # अतिरिक्त
+Đại lý và mã khuyến mãi|एजेंट और प्रोमो कोड
+Đại lý và mã khuyến mãi ›|एजेंट और प्रोमो कोड ›
+‹ Giới thiệu bạn bè|‹ दोस्तों को बुलाएँ
+Mọi con số là chip trong trò chơi: không bán, không đổi ra tiền.|सभी अंक खेल की चिप हैं: न बिकती हैं, न पैसे में बदलती हैं।
+Mã dành cho bạn|आपके लिए कोड
+Mã|कोड
+Bộ|सेट
+Hạn|समाप्ति
+Chưa có mã nào.|अभी कोई कोड नहीं।
+Đổi mã ở sảnh, mục Sự kiện, ô nhập mã.|लॉबी में इवेंट के कोड खाने में कोड डालें।
+Tài khoản này chưa phải đại lý. Lên cấp giới thiệu hoặc được quản trị chỉ định thì mục đại lý sẽ mở.|यह खाता अभी एजेंट नहीं है। दर्जा बढ़ने या एडमिन की नियुक्ति पर खुलेगा।
+Quản trị đang khóa quyền tạo mã của bạn.|एडमिन ने आपका कोड बनाने का अधिकार बंद किया है।
+Bộ mã được dùng|आपके उपयोग योग्य कोड सेट
+Chưa có bộ nào dành cho bạn.|अभी आपके लिए कोई सेट नहीं।
+Mỗi lượt đổi được # chip|हर उपयोग पर # चिप
+Mỗi lượt đổi được # điểm|हर उपयोग पर # अंक
+Mỗi lượt đổi được # lượt quay|हर उपयोग पर # चक्कर
+Bạn đã tạo # trên # mã. Còn tạo được # mã.|आपने # में से # कोड बनाए। # और बना सकते हैं।
+Chỉ người trong nhánh của bạn đổi được.|सिर्फ़ आपकी शाखा के लोग इन्हें भुना सकते हैं।
+Số mã|कोड
+Lượt mỗi mã|प्रति कोड उपयोग
+Riêng cho (tên)|सिर्फ़ (नाम) के लिए
+Tạo mã|कोड बनाएँ
+Đã tạo # mã.|# कोड बने।
+Mã bạn đã tạo|आपके कोड
+Đã đổi|उपयोग हुए
+Riêng cho|सिर्फ़ इनके लिए
+Quản trị đã khóa|एडमिन द्वारा बंद
+Chưa tạo mã nào.|आपने कोई कोड नहीं बनाया।
+Đã lưu.|सहेजा गया।
+Doanh thu nhánh|शाखा कारोबार
+Đến|तक
+Đang xem nhánh của|इनकी शाखा देख रहे हैं
+Về nhánh của tôi|मेरी शाखा पर लौटें
+Người trong nhánh|शाखा में लोग
+Chip đã dùng|लगाई चिप
+Chip thu về|रखी गई चिप
+Hoa hồng trong kỳ|अवधि का कमीशन
+Chip phát qua mã|कोड से दी गई चिप
+Chip đã dùng là tổng chip đặt cược. Chip thu về là chip đã dùng trừ chip trả thưởng, có thể âm.|लगाई चिप कुल दाँव है। रखी चिप = लगाई घटा भुगतान, ऋणात्मक हो सकती है।
+Ván chơi một mình do trình duyệt báo lên, chỉ để tham khảo.|अकेले खेले दौर ब्राउज़र बताता है, सिर्फ़ संदर्भ के लिए।
+Tầng|स्तर
+Số người|लोग
+Người được giới thiệu trực tiếp|आपके सीधे बुलाए लोग
+Đại lý cấp con|उप-एजेंट
+Theo thời gian|समय के साथ
+Thời gian|अवधि
+Chip đã dùng trong kỳ|अवधि में लगाई चिप
+Chip đã dùng từ trước tới nay|अब तक लगाई चिप
+Cả nhánh trong kỳ|अवधि में पूरी शाखा
+Xem nhánh|शाखा देखें
+Chưa có ai.|अभी कोई नहीं।
+Chưa có ván nào trong khoảng này.|इस अवधि में कोई दौर नहीं।
+Bạn đã dùng hết lượt của bộ mã này.|इस कोड सेट के आपके उपयोग ख़त्म हो गए।
+Tài khoản này chưa phải đại lý.|यह खाता एजेंट नहीं है।
+Người này không thuộc nhánh của bạn.|यह व्यक्ति आपकी शाखा में नहीं है।
 `);

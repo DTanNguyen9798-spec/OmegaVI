@@ -115,7 +115,7 @@ Chưa trúng|Kein Gewinn
 # Tiền cổ|# Alte Münzen
 # Quạt trầm|# Sandelholzfächer
 Tượng Thần Tài thay được mọi hình, đường có Thần Tài thay hình được nhân đôi.|Der Gott des Reichtums ersetzt jedes Symbol, und eine von ihm vervollständigte Linie zahlt doppelt.
-243 cách trúng|243 Gewinnwege
+# cách trúng|# Gewinnwege
 Ngọc bích|Jadescheibe
 Trống đồng|Bronzetrommel
 Đỉnh đồng|Bronzeurne
@@ -1285,4 +1285,118 @@ Hoa hồng của tài khoản này đang bị khóa.|Die Provision dieses Kontos
 Mã giới thiệu không đúng.|Falscher Einladungscode.
 Kiểm tra lại, hoặc để trống ô này.|Prüfe ihn oder lass das Feld leer.
 Mỗi người giữ tối đa # hợp đồng @ cùng lúc.|Jeder Spieler darf höchstens # @-Verträge gleichzeitig halten.
+Mã giới thiệu và hoa hồng|Einladungscode und Provision
+Mã giới thiệu không đúng. Kiểm tra lại, hoặc để trống ô này.|Dieser Einladungscode ist ungültig. Prüfe ihn oder lass das Feld leer.
+Hoa hồng là chip trong trò chơi: không bán, không đổi ra tiền, không đổi quà.|Provision sind Spielchips: unverkäuflich und nicht gegen Geld oder Preise tauschbar.
+Mã giới thiệu của bạn|Dein Einladungscode
+Sao chép mã|Code kopieren
+Sao chép đường dẫn mời|Einladungslink kopieren
+Đã sao chép|Kopiert
+Không sao chép được, hãy bôi đen để chép|Kopieren nicht möglich, markiere den Text
+Tổng hoa hồng|Provision gesamt
+Cấp của bạn|Dein Rang
+Người bạn giới thiệu|Von dir Eingeladene
+Trạng thái|Status
+Hoa hồng bạn nhận|Deine Provision
+Chưa được tính vì cùng địa chỉ mạng|Zählt nicht: gleiche Netzwerkadresse
+Hoạt động|Aktiv
+Chưa hoạt động|Noch nicht aktiv
+Hoa hồng theo nguồn|Provision nach Quelle
+Nguồn|Quelle
+Từ F#|Von F#
+Tổng cộng|Gesamtsumme
+Đội của bạn trong # ngày|Dein Team, letzte # Tage
+Tầng #|Stufe #
+Các cấp bậc|Alle Ränge
+Bạn đang ở cấp này|Das ist dein Rang
+Bạn đã qua cấp này|Diesen Rang hast du übertroffen
+Còn thiếu # F# hoạt động|Noch # aktive F# nötig
+Còn thiếu # doanh số nhóm|Noch # Teamumsatz nötig
+Đã đủ điều kiện|Bedingungen erfüllt
+Điều kiện|Bedingungen
+Từ # F# hoạt động|Mindestens # aktive F#
+Doanh số nhóm từ #|Teamumsatz mindestens #
+Không cần điều kiện|Keine Bedingungen
+Quyền lợi|Vorteile
+Hoa hồng trên cược|Provision auf Einsätze
+Hoa hồng trên chip quà|Provision auf Geschenkchips
+Không có hoa hồng trên cược|Keine Provision auf Einsätze
+Thưởng quản lý #% hoa hồng của F#|Leitungsbonus: #% deiner F#-Provision
+F# hoạt động là F# cược hợp lệ từ # chip trong # ngày.|Ein aktiver F# ist ein F# mit mindestens # Chips gültigen Einsätzen in # Tagen.
+Lên cấp ngay khi đủ. Không còn đủ thì được giữ # ngày rồi xuống một bậc.|Du steigst auf, sobald du die Bedingungen erfüllst. Sonst behältst du den Rang # Tage und fällst dann eine Stufe.
+Thưởng doanh số F# trong tháng, cấp nào cũng được|Monatlicher F#-Umsatzbonus, für jeden Rang
+Đạt # thưởng # chip|Erreiche # für # Chips
+Chưa có mốc thưởng.|Noch keine Bonusstufen.
+Doanh số F# tháng này|F#-Umsatz diesen Monat
+Còn # nữa đến mốc kế tiếp|Noch # bis zur nächsten Stufe
+Chỉ lấy mốc cao nhất đạt được, không cộng dồn.|Nur die höchste erreichte Stufe zählt; Stufen addieren sich nicht.
+Tối đa # chip mỗi ngày cho mỗi người.|Höchstens # Chips pro Person und Tag.
+Cả hệ thống tối đa # chip mỗi ngày.|Höchstens # Chips pro Tag im gesamten System.
+Vượt trần thì phần dư có thể không được trả.|Was über einer Obergrenze liegt, wird evtl. nicht gezahlt.
+Mỗi khoản làm tròn xuống đến chip nguyên.|Jeder Posten wird auf ganze Chips abgerundet.
+Chỉ tính cược ở bàn do máy chủ rút kết quả và chip quà sự kiện.|Nur Einsätze an vom Server gezogenen Tischen und Event-Chips zählen.
+Chip quà|Geschenkchips
+Hãy đăng nhập ở sảnh, mục Tính năng, rồi mở lại trang này.|Melde dich über das Lobby-Menü an und öffne diese Seite erneut.
+Trò mô phỏng bằng chip, không phải đầu tư thật, không đổi ra tiền.|Eine Simulation mit Chips, keine echte Geldanlage, niemals gegen Geld tauschbar.
+Chỉ số mô phỏng (để xem, không ảnh hưởng mức trả của gói)|Simulierter Index (nur zur Ansicht, ändert keine Auszahlungen)
+# kỳ, mỗi kỳ # ngày|# Perioden zu je # Tagen
+# kỳ, mỗi kỳ # giờ|# Perioden zu je # Stunden
+# kỳ, mỗi kỳ # phút|# Perioden zu je # Minuten
+Trả # mỗi kỳ, thêm # kỳ cuối|Zahlt # je Periode, plus # in der letzten
+Đại lý và mã khuyến mãi|Agenten und Aktionscodes
+Đại lý và mã khuyến mãi ›|Agenten und Aktionscodes ›
+‹ Giới thiệu bạn bè|‹ Freunde einladen
+Mọi con số là chip trong trò chơi: không bán, không đổi ra tiền.|Alle Zahlen sind Spielchips: unverkäuflich und nicht gegen Geld tauschbar.
+Mã dành cho bạn|Codes für dich
+Mã|Code
+Bộ|Set
+Hạn|Läuft ab
+Chưa có mã nào.|Noch keine Codes.
+Đổi mã ở sảnh, mục Sự kiện, ô nhập mã.|Löse Codes in der Lobby unter Events im Codefeld ein.
+Tài khoản này chưa phải đại lý. Lên cấp giới thiệu hoặc được quản trị chỉ định thì mục đại lý sẽ mở.|Dieses Konto ist noch kein Agent. Der Bereich öffnet sich beim Aufstieg oder durch Ernennung.
+Quản trị đang khóa quyền tạo mã của bạn.|Ein Administrator hat dein Recht zum Erstellen von Codes gesperrt.
+Bộ mã được dùng|Nutzbare Code-Sets
+Chưa có bộ nào dành cho bạn.|Noch keine Sets für dich.
+Mỗi lượt đổi được # chip|Jede Nutzung gibt # Chips
+Mỗi lượt đổi được # điểm|Jede Nutzung gibt # Punkte
+Mỗi lượt đổi được # lượt quay|Jede Nutzung gibt # Drehungen
+Bạn đã tạo # trên # mã. Còn tạo được # mã.|Du hast # von # Codes erstellt. Du kannst noch # erstellen.
+Chỉ người trong nhánh của bạn đổi được.|Nur Personen in deinem Zweig können sie einlösen.
+Số mã|Codes
+Lượt mỗi mã|Nutzungen je Code
+Riêng cho (tên)|Nur für (Name)
+Tạo mã|Codes erstellen
+Đã tạo # mã.|# Codes erstellt.
+Mã bạn đã tạo|Deine Codes
+Đã đổi|Genutzt
+Riêng cho|Nur für
+Quản trị đã khóa|Vom Admin gesperrt
+Chưa tạo mã nào.|Du hast noch keine Codes erstellt.
+Đã lưu.|Gespeichert.
+Doanh thu nhánh|Umsatz des Zweigs
+Đến|Bis
+Đang xem nhánh của|Ansicht des Zweigs von
+Về nhánh của tôi|Zurück zu meinem Zweig
+Người trong nhánh|Personen im Zweig
+Chip đã dùng|Eingesetzte Chips
+Chip thu về|Einbehaltene Chips
+Hoa hồng trong kỳ|Provision im Zeitraum
+Chip phát qua mã|Durch Codes vergebene Chips
+Chip đã dùng là tổng chip đặt cược. Chip thu về là chip đã dùng trừ chip trả thưởng, có thể âm.|Eingesetzte Chips sind die Summe aller Einsätze. Einbehaltene sind Einsätze minus Auszahlungen, auch negativ.
+Ván chơi một mình do trình duyệt báo lên, chỉ để tham khảo.|Solorunden meldet der Browser, sie dienen nur zur Orientierung.
+Tầng|Stufe
+Số người|Personen
+Người được giới thiệu trực tiếp|Direkt von dir Eingeladene
+Đại lý cấp con|Unteragenten
+Theo thời gian|Im Zeitverlauf
+Thời gian|Zeitraum
+Chip đã dùng trong kỳ|Eingesetzte Chips im Zeitraum
+Chip đã dùng từ trước tới nay|Eingesetzte Chips insgesamt
+Cả nhánh trong kỳ|Ganzer Zweig im Zeitraum
+Xem nhánh|Zweig ansehen
+Chưa có ai.|Noch niemand.
+Chưa có ván nào trong khoảng này.|Keine Runden in diesem Zeitraum.
+Bạn đã dùng hết lượt của bộ mã này.|Deine Nutzungen für dieses Code-Set sind aufgebraucht.
+Tài khoản này chưa phải đại lý.|Dieses Konto ist kein Agent.
+Người này không thuộc nhánh của bạn.|Diese Person ist nicht in deinem Zweig.
 `);

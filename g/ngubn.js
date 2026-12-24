@@ -115,7 +115,7 @@ Chưa trúng|কোনো জয় নেই
 # Tiền cổ|# টি পুরনো মুদ্রা
 # Quạt trầm|# টি চন্দনের পাখা
 Tượng Thần Tài thay được mọi hình, đường có Thần Tài thay hình được nhân đôi.|ধনদেবতা যেকোনো প্রতীকের বদলে বসে, আর তাঁর পূর্ণ করা লাইন দ্বিগুণ দেয়।
-243 cách trúng|জেতার 243 উপায়
+# cách trúng|জেতার # উপায়
 Ngọc bích|জেড চাকতি
 Trống đồng|কাঁসার ঢাক
 Đỉnh đồng|কাঁসার কলস
@@ -1285,4 +1285,118 @@ Hoa hồng của tài khoản này đang bị khóa.|এই অ্যাকা�
 Mã giới thiệu không đúng.|রেফারেল কোড ভুল।
 Kiểm tra lại, hoặc để trống ô này.|দেখে নিন, বা ঘরটি খালি রাখুন।
 Mỗi người giữ tối đa # hợp đồng @ cùng lúc.|প্রত্যেকে একসঙ্গে সর্বোচ্চ # টি @ চুক্তি রাখতে পারেন।
+Mã giới thiệu và hoa hồng|রেফারেল কোড ও কমিশন
+Mã giới thiệu không đúng. Kiểm tra lại, hoặc để trống ô này.|রেফারেল কোডটি বৈধ নয়। দেখে নিন, বা ঘরটি খালি রাখুন।
+Hoa hồng là chip trong trò chơi: không bán, không đổi ra tiền, không đổi quà.|কমিশন হল খেলার চিপ: বিক্রি হয় না, টাকা বা পুরস্কারে বদলানো যায় না।
+Mã giới thiệu của bạn|আপনার রেফারেল কোড
+Sao chép mã|কোড কপি করুন
+Sao chép đường dẫn mời|আমন্ত্রণ লিঙ্ক কপি করুন
+Đã sao chép|কপি হয়েছে
+Không sao chép được, hãy bôi đen để chép|কপি হয়নি, লেখাটি বেছে নিন
+Tổng hoa hồng|মোট কমিশন
+Cấp của bạn|আপনার পদ
+Người bạn giới thiệu|আপনি যাদের ডেকেছেন
+Trạng thái|অবস্থা
+Hoa hồng bạn nhận|আপনার কমিশন
+Chưa được tính vì cùng địa chỉ mạng|ধরা হয়নি: একই নেটওয়ার্ক ঠিকানা
+Hoạt động|সক্রিয়
+Chưa hoạt động|এখনো সক্রিয় নয়
+Hoa hồng theo nguồn|উৎস অনুযায়ী কমিশন
+Nguồn|উৎস
+Từ F#|F# থেকে
+Tổng cộng|সর্বমোট
+Đội của bạn trong # ngày|আপনার দল, শেষ # দিন
+Tầng #|স্তর #
+Các cấp bậc|সব পদ
+Bạn đang ở cấp này|এটি আপনার পদ
+Bạn đã qua cấp này|আপনি এই পদ পেরিয়েছেন
+Còn thiếu # F# hoạt động|আরও # সক্রিয় F# দরকার
+Còn thiếu # doanh số nhóm|আরও # দলীয় লেনদেন দরকার
+Đã đủ điều kiện|শর্ত পূরণ
+Điều kiện|শর্ত
+Từ # F# hoạt động|অন্তত # সক্রিয় F#
+Doanh số nhóm từ #|দলীয় লেনদেন অন্তত #
+Không cần điều kiện|কোনো শর্ত নেই
+Quyền lợi|সুবিধা
+Hoa hồng trên cược|বাজিতে কমিশন
+Hoa hồng trên chip quà|উপহার চিপে কমিশন
+Không có hoa hồng trên cược|বাজিতে কমিশন নেই
+Thưởng quản lý #% hoa hồng của F#|পরিচালনা বোনাস: আপনার F# কমিশনের #%
+F# hoạt động là F# cược hợp lệ từ # chip trong # ngày.|সক্রিয় F# হল সেই F# যার বৈধ বাজি অন্তত # চিপ (# দিনে)।
+Lên cấp ngay khi đủ. Không còn đủ thì được giữ # ngày rồi xuống một bậc.|শর্ত পূরণ হলেই পদোন্নতি। শর্ত না থাকলে # দিন পদ থাকে, তারপর এক ধাপ নামে।
+Thưởng doanh số F# trong tháng, cấp nào cũng được|মাসিক F# বিক্রয় বোনাস, সব পদের জন্য
+Đạt # thưởng # chip|# ছুঁলে # চিপ
+Chưa có mốc thưởng.|এখনো কোনো বোনাস ধাপ নেই।
+Doanh số F# tháng này|এ মাসের F# লেনদেন
+Còn # nữa đến mốc kế tiếp|পরের ধাপে আর #
+Chỉ lấy mốc cao nhất đạt được, không cộng dồn.|শুধু সর্বোচ্চ ছোঁয়া ধাপ গোনা হয়; ধাপ যোগ হয় না।
+Tối đa # chip mỗi ngày cho mỗi người.|জনপ্রতি দিনে সর্বোচ্চ # চিপ।
+Cả hệ thống tối đa # chip mỗi ngày.|পুরো ব্যবস্থায় দিনে সর্বোচ্চ # চিপ।
+Vượt trần thì phần dư có thể không được trả.|সীমার বেশি অংশ নাও দেওয়া হতে পারে।
+Mỗi khoản làm tròn xuống đến chip nguyên.|প্রতিটি খাত পূর্ণ চিপে নিচের দিকে ধরা হয়।
+Chỉ tính cược ở bàn do máy chủ rút kết quả và chip quà sự kiện.|শুধু সার্ভার-তোলা টেবিলের বাজি ও ইভেন্টের উপহার চিপ গোনা হয়।
+Chip quà|উপহার চিপ
+Hãy đăng nhập ở sảnh, mục Tính năng, rồi mở lại trang này.|লবি মেনু থেকে লগ ইন করে পাতাটি আবার খুলুন।
+Trò mô phỏng bằng chip, không phải đầu tư thật, không đổi ra tiền.|চিপের অনুকরণ, আসল বিনিয়োগ নয়, কখনো টাকায় বদলানো যায় না।
+Chỉ số mô phỏng (để xem, không ảnh hưởng mức trả của gói)|কৃত্রিম সূচক (শুধু দেখার জন্য, অর্থ প্রদান বদলায় না)
+# kỳ, mỗi kỳ # ngày|# কিস্তি, প্রতিটি # দিন
+# kỳ, mỗi kỳ # giờ|# কিস্তি, প্রতিটি # ঘণ্টা
+# kỳ, mỗi kỳ # phút|# কিস্তি, প্রতিটি # মিনিট
+Trả # mỗi kỳ, thêm # kỳ cuối|প্রতি কিস্তিতে # দেয়, শেষে আরও #
+Đại lý và mã khuyến mãi|এজেন্ট ও প্রোমো কোড
+Đại lý và mã khuyến mãi ›|এজেন্ট ও প্রোমো কোড ›
+‹ Giới thiệu bạn bè|‹ বন্ধুদের ডাকুন
+Mọi con số là chip trong trò chơi: không bán, không đổi ra tiền.|সব সংখ্যা খেলার চিপ: বিক্রি হয় না, টাকায় বদলানো যায় না।
+Mã dành cho bạn|আপনার জন্য কোড
+Mã|কোড
+Bộ|সেট
+Hạn|মেয়াদ
+Chưa có mã nào.|এখনো কোনো কোড নেই।
+Đổi mã ở sảnh, mục Sự kiện, ô nhập mã.|লবির ইভেন্টে কোডের ঘরে কোড দিন।
+Tài khoản này chưa phải đại lý. Lên cấp giới thiệu hoặc được quản trị chỉ định thì mục đại lý sẽ mở.|এই অ্যাকাউন্ট এখনো এজেন্ট নয়। পদোন্নতি বা অ্যাডমিনের নিয়োগে খুলবে।
+Quản trị đang khóa quyền tạo mã của bạn.|অ্যাডমিন আপনার কোড তৈরির অধিকার বন্ধ করেছেন।
+Bộ mã được dùng|ব্যবহারযোগ্য কোড সেট
+Chưa có bộ nào dành cho bạn.|এখনো আপনার কোনো সেট নেই।
+Mỗi lượt đổi được # chip|প্রতি ব্যবহারে # চিপ
+Mỗi lượt đổi được # điểm|প্রতি ব্যবহারে # পয়েন্ট
+Mỗi lượt đổi được # lượt quay|প্রতি ব্যবহারে # ঘোরা
+Bạn đã tạo # trên # mã. Còn tạo được # mã.|আপনি # / # কোড বানিয়েছেন। আরও # বানাতে পারবেন।
+Chỉ người trong nhánh của bạn đổi được.|শুধু আপনার শাখার লোক এগুলো ব্যবহার করতে পারবেন।
+Số mã|কোড
+Lượt mỗi mã|প্রতি কোডে ব্যবহার
+Riêng cho (tên)|শুধু (নাম)-এর জন্য
+Tạo mã|কোড বানান
+Đã tạo # mã.|# কোড তৈরি হয়েছে।
+Mã bạn đã tạo|আপনার কোড
+Đã đổi|ব্যবহৃত
+Riêng cho|শুধু যার জন্য
+Quản trị đã khóa|অ্যাডমিন বন্ধ করেছেন
+Chưa tạo mã nào.|আপনি কোনো কোড বানাননি।
+Đã lưu.|সংরক্ষিত।
+Doanh thu nhánh|শাখার লেনদেন
+Đến|পর্যন্ত
+Đang xem nhánh của|যার শাখা দেখছেন
+Về nhánh của tôi|আমার শাখায় ফিরুন
+Người trong nhánh|শাখার লোক
+Chip đã dùng|ব্যবহৃত চিপ
+Chip thu về|রাখা চিপ
+Hoa hồng trong kỳ|সময়ের কমিশন
+Chip phát qua mã|কোডে দেওয়া চিপ
+Chip đã dùng là tổng chip đặt cược. Chip thu về là chip đã dùng trừ chip trả thưởng, có thể âm.|ব্যবহৃত চিপ মোট বাজি। রাখা চিপ = ব্যবহৃত বাদ দেওয়া চিপ, ঋণাত্মক হতে পারে।
+Ván chơi một mình do trình duyệt báo lên, chỉ để tham khảo.|একক খেলা ব্রাউজার জানায়, শুধু তথ্যের জন্য।
+Tầng|স্তর
+Số người|লোক
+Người được giới thiệu trực tiếp|আপনি সরাসরি যাদের ডেকেছেন
+Đại lý cấp con|উপ-এজেন্ট
+Theo thời gian|সময় অনুযায়ী
+Thời gian|সময়কাল
+Chip đã dùng trong kỳ|সময়ে ব্যবহৃত চিপ
+Chip đã dùng từ trước tới nay|এ পর্যন্ত ব্যবহৃত চিপ
+Cả nhánh trong kỳ|সময়ে পুরো শাখা
+Xem nhánh|শাখা দেখুন
+Chưa có ai.|এখনো কেউ নেই।
+Chưa có ván nào trong khoảng này.|এই সময়ে কোনো রাউন্ড নেই।
+Bạn đã dùng hết lượt của bộ mã này.|এই কোড সেটে আপনার ব্যবহার শেষ।
+Tài khoản này chưa phải đại lý.|এই অ্যাকাউন্ট এজেন্ট নয়।
+Người này không thuộc nhánh của bạn.|এই ব্যক্তি আপনার শাখায় নেই।
 `);

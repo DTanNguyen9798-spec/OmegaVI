@@ -115,7 +115,7 @@ Chưa trúng|No a gana
 # Tiền cổ|# Moneda bieu
 # Quạt trầm|# Wairu di sándalo
 Tượng Thần Tài thay được mọi hình, đường có Thần Tài thay hình được nhân đôi.|Dios di Rikesa ta remplasá kualke símbolo, i e liña ku e kompletá ta paga dòbel.
-243 cách trúng|243 manera di gana
+# cách trúng|# manera di gana
 Ngọc bích|Disko di jade
 Trống đồng|Tambú di brons
 Đỉnh đồng|Pòchi di brons
@@ -1285,4 +1285,118 @@ Hoa hồng của tài khoản này đang bị khóa.|Komishon di e kuenta aki ta
 Mã giới thiệu không đúng.|Kódigo di invitashon robes.
 Kiểm tra lại, hoặc để trống ô này.|Kontrol'é òf laga e kampo aki bashí.
 Mỗi người giữ tối đa # hợp đồng @ cùng lúc.|Kada hungadó por tin máksimo # kontrakt @ na mes tempu.
+Mã giới thiệu và hoa hồng|Kódigo di invitashon i komishon
+Mã giới thiệu không đúng. Kiểm tra lại, hoặc để trống ô này.|E kódigo di invitashon ei no ta bálido. Kontrol'é òf laga e kaha bashí.
+Hoa hồng là chip trong trò chơi: không bán, không đổi ra tiền, không đổi quà.|Komishon ta chip di wega: no ta na benta, no por kambia pa plaka ni premio.
+Mã giới thiệu của bạn|Bo kódigo di invitashon
+Sao chép mã|Kopia kódigo
+Sao chép đường dẫn mời|Kopia link di invitashon
+Đã sao chép|Kopiá
+Không sao chép được, hãy bôi đen để chép|No por a kopia, markea e teksto
+Tổng hoa hồng|Komishon total
+Cấp của bạn|Bo rango
+Người bạn giới thiệu|Hendenan ku bo a invitá
+Trạng thái|Estado
+Hoa hồng bạn nhận|Bo komishon
+Chưa được tính vì cùng địa chỉ mạng|No ta konta: mesun adrès di rèt
+Hoạt động|Aktivo
+Chưa hoạt động|Ainda no aktivo
+Hoa hồng theo nguồn|Komishon pa fuente
+Nguồn|Fuente
+Từ F#|Di F#
+Tổng cộng|Total general
+Đội của bạn trong # ngày|Bo tim, último # dia
+Tầng #|Nivel #
+Các cấp bậc|Tur rango
+Bạn đang ở cấp này|Esaki ta bo rango
+Bạn đã qua cấp này|Bo a pasa e rango aki
+Còn thiếu # F# hoạt động|Falta # F# aktivo
+Còn thiếu # doanh số nhóm|Falta # volúmen di tim
+Đã đủ điều kiện|Rekisitonan kumplí
+Điều kiện|Rekisitonan
+Từ # F# hoạt động|Por lo ménos # F# aktivo
+Doanh số nhóm từ #|Volúmen di tim di por lo ménos #
+Không cần điều kiện|Sin rekisito
+Quyền lợi|Benefisionan
+Hoa hồng trên cược|Komishon riba apuesta
+Hoa hồng trên chip quà|Komishon riba chip di regalo
+Không có hoa hồng trên cược|No tin komishon riba apuesta
+Thưởng quản lý #% hoa hồng của F#|Bono di maneho: #% di bo komishon di F#
+F# hoạt động là F# cược hợp lệ từ # chip trong # ngày.|Un F# aktivo ta un F# ku por lo ménos # chip di apuesta bálido den # dia.
+Lên cấp ngay khi đủ. Không còn đủ thì được giữ # ngày rồi xuống một bậc.|Bo ta subi asina bo kumpli. Si bo stòp di kumpli, bo ta keda ku e rango # dia i despues baha un trapi.
+Thưởng doanh số F# trong tháng, cấp nào cũng được|Bono mensual di benta F#, pa tur rango
+Đạt # thưởng # chip|Yega # pa # chip
+Chưa có mốc thưởng.|Ainda no tin trapi di bono.
+Doanh số F# tháng này|Volúmen F# e luna aki
+Còn # nữa đến mốc kế tiếp|Falta # pa e siguiente trapi
+Chỉ lấy mốc cao nhất đạt được, không cộng dồn.|Ta konta solamente e trapi di mas haltu; nan no ta suma.
+Tối đa # chip mỗi ngày cho mỗi người.|Máksimo # chip pa persona pa dia.
+Cả hệ thống tối đa # chip mỗi ngày.|Máksimo # chip pa dia den henter e sistema.
+Vượt trần thì phần dư có thể không được trả.|Loke pasa un límite por ta no wòrdu pagá.
+Mỗi khoản làm tròn xuống đến chip nguyên.|Kada partida ta redondeá pa abou na chip kompleto.
+Chỉ tính cược ở bàn do máy chủ rút kết quả và chip quà sự kiện.|Ta konta solamente apuesta na mesa ku server ta saka i chip di evento.
+Chip quà|Chip di regalo
+Hãy đăng nhập ở sảnh, mục Tính năng, rồi mở lại trang này.|Drenta for di menu di lobby i habri e página aki atrobe.
+Trò mô phỏng bằng chip, không phải đầu tư thật, không đổi ra tiền.|Un simulashon ku chip, no ta inversion real, nunka por kambia pa plaka.
+Chỉ số mô phỏng (để xem, không ảnh hưởng mức trả của gói)|Índice simulá (solamente pa mira, no ta kambia e pagonan)
+# kỳ, mỗi kỳ # ngày|# periodo di # dia kada un
+# kỳ, mỗi kỳ # giờ|# periodo di # ora kada un
+# kỳ, mỗi kỳ # phút|# periodo di # minüt kada un
+Trả # mỗi kỳ, thêm # kỳ cuối|Ta paga # pa periodo, mas # den e último
+Đại lý và mã khuyến mãi|Agentenan i kódigo di promoshon
+Đại lý và mã khuyến mãi ›|Agentenan i kódigo di promoshon ›
+‹ Giới thiệu bạn bè|‹ Invitá amigunan
+Mọi con số là chip trong trò chơi: không bán, không đổi ra tiền.|Tur number ta chip di wega: no ta na benta, no por kambia pa plaka.
+Mã dành cho bạn|Kódigonan pa bo
+Mã|Kódigo
+Bộ|Set
+Hạn|Ta vense
+Chưa có mã nào.|Ainda no tin kódigo.
+Đổi mã ở sảnh, mục Sự kiện, ô nhập mã.|Kambia kódigo den lobby, bou di Eventonan, den e kaha di kódigo.
+Tài khoản này chưa phải đại lý. Lên cấp giới thiệu hoặc được quản trị chỉ định thì mục đại lý sẽ mở.|E kuenta aki no ta agente ainda. E parti ta habri ora bo subi rango òf un atministradó nombra bo.
+Quản trị đang khóa quyền tạo mã của bạn.|Un atministradó a blòkiá bo derecho di krea kódigo.
+Bộ mã được dùng|Set di kódigo ku bo por usa
+Chưa có bộ nào dành cho bạn.|Ainda no tin set pa bo.
+Mỗi lượt đổi được # chip|Kada uso ta duna # chip
+Mỗi lượt đổi được # điểm|Kada uso ta duna # punto
+Mỗi lượt đổi được # lượt quay|Kada uso ta duna # bùlta
+Bạn đã tạo # trên # mã. Còn tạo được # mã.|Bo a krea # di # kódigo. Bo por krea # mas.
+Chỉ người trong nhánh của bạn đổi được.|Solamente hende den bo rama por kambia nan.
+Số mã|Kódigonan
+Lượt mỗi mã|Uso pa kódigo
+Riêng cho (tên)|Solamente pa (nòmber)
+Tạo mã|Krea kódigo
+Đã tạo # mã.|# kódigo kreá.
+Mã bạn đã tạo|Bo kódigonan
+Đã đổi|Usá
+Riêng cho|Solamente pa
+Quản trị đã khóa|Blòkiá pa atministradó
+Chưa tạo mã nào.|Bo no a krea ningun kódigo.
+Đã lưu.|Wardá.
+Doanh thu nhánh|Benta di e rama
+Đến|Te
+Đang xem nhánh của|Ta mira e rama di
+Về nhánh của tôi|Bèk na mi rama
+Người trong nhánh|Hende den rama
+Chip đã dùng|Chip usá
+Chip thu về|Chip retení
+Hoa hồng trong kỳ|Komishon den periodo
+Chip phát qua mã|Chip duná pa kódigo
+Chip đã dùng là tổng chip đặt cược. Chip thu về là chip đã dùng trừ chip trả thưởng, có thể âm.|Chip usá ta e total apostá. Chip retení ta chip usá ménos chip pagá, i por ta negativo.
+Ván chơi một mình do trình duyệt báo lên, chỉ để tham khảo.|Wega solo ta wòrdu raportá dor di browser, solamente komo referensia.
+Tầng|Nivel
+Số người|Personanan
+Người được giới thiệu trực tiếp|Hendenan ku bo a invitá direktamente
+Đại lý cấp con|Sub-agentenan
+Theo thời gian|Riba tempu
+Thời gian|Periodo
+Chip đã dùng trong kỳ|Chip usá den periodo
+Chip đã dùng từ trước tới nay|Chip usá den total
+Cả nhánh trong kỳ|Henter e rama den periodo
+Xem nhánh|Mira rama
+Chưa có ai.|Ainda ningun hende.
+Chưa có ván nào trong khoảng này.|No tin wega den e periodo aki.
+Bạn đã dùng hết lượt của bộ mã này.|Bo usonan di e set di kódigo aki a kaba.
+Tài khoản này chưa phải đại lý.|E kuenta aki no ta agente.
+Người này không thuộc nhánh của bạn.|E persona aki no ta den bo rama.
 `);

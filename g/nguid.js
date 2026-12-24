@@ -115,7 +115,7 @@ Chưa trúng|Tidak menang
 # Tiền cổ|# Koin kuno
 # Quạt trầm|# Kipas cendana
 Tượng Thần Tài thay được mọi hình, đường có Thần Tài thay hình được nhân đôi.|Dewa Rezeki menggantikan simbol apa pun, dan garis yang dilengkapinya dibayar dua kali.
-243 cách trúng|243 cara menang
+# cách trúng|# cara menang
 Ngọc bích|Cakram giok
 Trống đồng|Genderang perunggu
 Đỉnh đồng|Guci perunggu
@@ -1285,4 +1285,118 @@ Hoa hồng của tài khoản này đang bị khóa.|Komisi akun ini dikunci.
 Mã giới thiệu không đúng.|Kode undangan salah.
 Kiểm tra lại, hoặc để trống ô này.|Periksa lagi, atau kosongkan isian ini.
 Mỗi người giữ tối đa # hợp đồng @ cùng lúc.|Setiap pemain maksimal memegang # kontrak @ sekaligus.
+Mã giới thiệu và hoa hồng|Kode undangan dan komisi
+Mã giới thiệu không đúng. Kiểm tra lại, hoặc để trống ô này.|Kode undangan itu tidak berlaku. Periksa, atau kosongkan isian.
+Hoa hồng là chip trong trò chơi: không bán, không đổi ra tiền, không đổi quà.|Komisi berupa chip game: tidak dijual, tidak bisa ditukar uang atau hadiah.
+Mã giới thiệu của bạn|Kode undangan Anda
+Sao chép mã|Salin kode
+Sao chép đường dẫn mời|Salin tautan undangan
+Đã sao chép|Tersalin
+Không sao chép được, hãy bôi đen để chép|Gagal menyalin, pilih teksnya
+Tổng hoa hồng|Total komisi
+Cấp của bạn|Peringkat Anda
+Người bạn giới thiệu|Orang yang Anda undang
+Trạng thái|Status
+Hoa hồng bạn nhận|Komisi Anda
+Chưa được tính vì cùng địa chỉ mạng|Tidak dihitung: alamat jaringan sama
+Hoạt động|Aktif
+Chưa hoạt động|Belum aktif
+Hoa hồng theo nguồn|Komisi per sumber
+Nguồn|Sumber
+Từ F#|Dari F#
+Tổng cộng|Jumlah seluruhnya
+Đội của bạn trong # ngày|Tim Anda, # hari terakhir
+Tầng #|Level #
+Các cấp bậc|Semua peringkat
+Bạn đang ở cấp này|Ini peringkat Anda
+Bạn đã qua cấp này|Anda sudah melewati peringkat ini
+Còn thiếu # F# hoạt động|Kurang # F# aktif
+Còn thiếu # doanh số nhóm|Kurang # omzet tim
+Đã đủ điều kiện|Syarat terpenuhi
+Điều kiện|Syarat
+Từ # F# hoạt động|Minimal # F# aktif
+Doanh số nhóm từ #|Omzet tim minimal #
+Không cần điều kiện|Tanpa syarat
+Quyền lợi|Manfaat
+Hoa hồng trên cược|Komisi taruhan
+Hoa hồng trên chip quà|Komisi chip hadiah
+Không có hoa hồng trên cược|Tanpa komisi taruhan
+Thưởng quản lý #% hoa hồng của F#|Bonus pengelolaan: #% dari komisi F# Anda
+F# hoạt động là F# cược hợp lệ từ # chip trong # ngày.|F# aktif adalah F# dengan minimal # chip taruhan sah dalam # hari.
+Lên cấp ngay khi đủ. Không còn đủ thì được giữ # ngày rồi xuống một bậc.|Anda naik peringkat begitu memenuhi syarat. Jika tidak lagi memenuhi, peringkat bertahan # hari lalu turun satu tingkat.
+Thưởng doanh số F# trong tháng, cấp nào cũng được|Bonus penjualan F# bulanan, untuk semua peringkat
+Đạt # thưởng # chip|Capai # untuk # chip
+Chưa có mốc thưởng.|Belum ada tingkat bonus.
+Doanh số F# tháng này|Omzet F# bulan ini
+Còn # nữa đến mốc kế tiếp|Kurang # ke tingkat berikutnya
+Chỉ lấy mốc cao nhất đạt được, không cộng dồn.|Hanya tingkat tertinggi yang dihitung; tidak dijumlahkan.
+Tối đa # chip mỗi ngày cho mỗi người.|Maksimal # chip per orang per hari.
+Cả hệ thống tối đa # chip mỗi ngày.|Maksimal # chip per hari untuk seluruh sistem.
+Vượt trần thì phần dư có thể không được trả.|Yang melebihi batas mungkin tidak dibayar.
+Mỗi khoản làm tròn xuống đến chip nguyên.|Tiap pos dibulatkan ke bawah ke chip utuh.
+Chỉ tính cược ở bàn do máy chủ rút kết quả và chip quà sự kiện.|Hanya taruhan di meja yang diundi server dan chip hadiah event yang dihitung.
+Chip quà|Chip hadiah
+Hãy đăng nhập ở sảnh, mục Tính năng, rồi mở lại trang này.|Masuk dari menu lobi, lalu buka lagi halaman ini.
+Trò mô phỏng bằng chip, không phải đầu tư thật, không đổi ra tiền.|Simulasi dengan chip, bukan investasi sungguhan, tidak pernah bisa ditukar uang.
+Chỉ số mô phỏng (để xem, không ảnh hưởng mức trả của gói)|Indeks simulasi (hanya untuk dilihat, tidak mengubah pembayaran)
+# kỳ, mỗi kỳ # ngày|# periode masing-masing # hari
+# kỳ, mỗi kỳ # giờ|# periode masing-masing # jam
+# kỳ, mỗi kỳ # phút|# periode masing-masing # menit
+Trả # mỗi kỳ, thêm # kỳ cuối|Bayar # per periode, tambah # di periode terakhir
+Đại lý và mã khuyến mãi|Agen dan kode promo
+Đại lý và mã khuyến mãi ›|Agen dan kode promo ›
+‹ Giới thiệu bạn bè|‹ Undang teman
+Mọi con số là chip trong trò chơi: không bán, không đổi ra tiền.|Semua angka adalah chip game: tidak dijual, tidak bisa ditukar uang.
+Mã dành cho bạn|Kode untuk Anda
+Mã|Kode
+Bộ|Set
+Hạn|Kedaluwarsa
+Chưa có mã nào.|Belum ada kode.
+Đổi mã ở sảnh, mục Sự kiện, ô nhập mã.|Tukarkan kode di lobi, di menu Event, pada kotak kode.
+Tài khoản này chưa phải đại lý. Lên cấp giới thiệu hoặc được quản trị chỉ định thì mục đại lý sẽ mở.|Akun ini belum agen. Bagian agen terbuka saat naik peringkat atau ditunjuk admin.
+Quản trị đang khóa quyền tạo mã của bạn.|Admin mengunci hak Anda membuat kode.
+Bộ mã được dùng|Set kode yang bisa dipakai
+Chưa có bộ nào dành cho bạn.|Belum ada set untuk Anda.
+Mỗi lượt đổi được # chip|Tiap pakai dapat # chip
+Mỗi lượt đổi được # điểm|Tiap pakai dapat # poin
+Mỗi lượt đổi được # lượt quay|Tiap pakai dapat # putaran
+Bạn đã tạo # trên # mã. Còn tạo được # mã.|Anda membuat # dari # kode. Masih bisa membuat #.
+Chỉ người trong nhánh của bạn đổi được.|Hanya orang di cabang Anda yang bisa menukarnya.
+Số mã|Kode
+Lượt mỗi mã|Pemakaian per kode
+Riêng cho (tên)|Khusus untuk (nama)
+Tạo mã|Buat kode
+Đã tạo # mã.|# kode dibuat.
+Mã bạn đã tạo|Kode Anda
+Đã đổi|Terpakai
+Riêng cho|Khusus untuk
+Quản trị đã khóa|Dikunci admin
+Chưa tạo mã nào.|Anda belum membuat kode.
+Đã lưu.|Tersimpan.
+Doanh thu nhánh|Omzet cabang
+Đến|Sampai
+Đang xem nhánh của|Melihat cabang
+Về nhánh của tôi|Kembali ke cabang saya
+Người trong nhánh|Orang di cabang
+Chip đã dùng|Chip dipakai
+Chip thu về|Chip tertahan
+Hoa hồng trong kỳ|Komisi periode ini
+Chip phát qua mã|Chip dari kode
+Chip đã dùng là tổng chip đặt cược. Chip thu về là chip đã dùng trừ chip trả thưởng, có thể âm.|Chip dipakai adalah total taruhan. Chip tertahan adalah chip dipakai dikurangi yang dibayarkan, bisa negatif.
+Ván chơi một mình do trình duyệt báo lên, chỉ để tham khảo.|Ronde solo dilaporkan browser, hanya sebagai acuan.
+Tầng|Tingkat
+Số người|Orang
+Người được giới thiệu trực tiếp|Orang yang Anda undang langsung
+Đại lý cấp con|Sub-agen
+Theo thời gian|Dari waktu ke waktu
+Thời gian|Periode
+Chip đã dùng trong kỳ|Chip dipakai periode ini
+Chip đã dùng từ trước tới nay|Chip dipakai sepanjang waktu
+Cả nhánh trong kỳ|Seluruh cabang periode ini
+Xem nhánh|Lihat cabang
+Chưa có ai.|Belum ada siapa pun.
+Chưa có ván nào trong khoảng này.|Tidak ada ronde pada periode ini.
+Bạn đã dùng hết lượt của bộ mã này.|Jatah Anda untuk set kode ini habis.
+Tài khoản này chưa phải đại lý.|Akun ini bukan agen.
+Người này không thuộc nhánh của bạn.|Orang ini tidak ada di cabang Anda.
 `);

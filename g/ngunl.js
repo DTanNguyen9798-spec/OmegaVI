@@ -115,7 +115,7 @@ Chưa trúng|Geen prijs
 # Tiền cổ|# Oude munten
 # Quạt trầm|# Sandelhouten waaiers
 Tượng Thần Tài thay được mọi hình, đường có Thần Tài thay hình được nhân đôi.|De God van de Rijkdom vervangt elk symbool, en een lijn die hij afmaakt betaalt dubbel.
-243 cách trúng|243 manieren om te winnen
+# cách trúng|# manieren om te winnen
 Ngọc bích|Jadeschijf
 Trống đồng|Bronzen trom
 Đỉnh đồng|Bronzen urn
@@ -1285,4 +1285,118 @@ Hoa hồng của tài khoản này đang bị khóa.|De commissie van dit accoun
 Mã giới thiệu không đúng.|Onjuiste uitnodigingscode.
 Kiểm tra lại, hoặc để trống ô này.|Controleer hem of laat dit veld leeg.
 Mỗi người giữ tối đa # hợp đồng @ cùng lúc.|Elke speler mag maximaal # @-contracten tegelijk hebben.
+Mã giới thiệu và hoa hồng|Uitnodigingscode en commissie
+Mã giới thiệu không đúng. Kiểm tra lại, hoặc để trống ô này.|Die uitnodigingscode is ongeldig. Controleer hem of laat het vak leeg.
+Hoa hồng là chip trong trò chơi: không bán, không đổi ra tiền, không đổi quà.|Commissie bestaat uit spelchips: niet te koop, niet inwisselbaar voor geld of prijzen.
+Mã giới thiệu của bạn|Jouw uitnodigingscode
+Sao chép mã|Code kopiëren
+Sao chép đường dẫn mời|Uitnodigingslink kopiëren
+Đã sao chép|Gekopieerd
+Không sao chép được, hãy bôi đen để chép|Kopiëren mislukt, selecteer de tekst
+Tổng hoa hồng|Totale commissie
+Cấp của bạn|Jouw rang
+Người bạn giới thiệu|Mensen die jij uitnodigde
+Trạng thái|Status
+Hoa hồng bạn nhận|Jouw commissie
+Chưa được tính vì cùng địa chỉ mạng|Telt niet: zelfde netwerkadres
+Hoạt động|Actief
+Chưa hoạt động|Nog niet actief
+Hoa hồng theo nguồn|Commissie per bron
+Nguồn|Bron
+Từ F#|Van F#
+Tổng cộng|Eindtotaal
+Đội của bạn trong # ngày|Je team, laatste # dagen
+Tầng #|Niveau #
+Các cấp bậc|Alle rangen
+Bạn đang ở cấp này|Dit is jouw rang
+Bạn đã qua cấp này|Deze rang ben je voorbij
+Còn thiếu # F# hoạt động|Nog # actieve F# nodig
+Còn thiếu # doanh số nhóm|Nog # teamomzet nodig
+Đã đủ điều kiện|Voorwaarden gehaald
+Điều kiện|Voorwaarden
+Từ # F# hoạt động|Minstens # actieve F#
+Doanh số nhóm từ #|Teamomzet van minstens #
+Không cần điều kiện|Geen voorwaarden
+Quyền lợi|Voordelen
+Hoa hồng trên cược|Commissie over inzetten
+Hoa hồng trên chip quà|Commissie over cadeauchips
+Không có hoa hồng trên cược|Geen commissie over inzetten
+Thưởng quản lý #% hoa hồng của F#|Beheerbonus: #% van je F#-commissie
+F# hoạt động là F# cược hợp lệ từ # chip trong # ngày.|Een actieve F# is een F# met minstens # chips aan geldige inzetten in # dagen.
+Lên cấp ngay khi đủ. Không còn đủ thì được giữ # ngày rồi xuống một bậc.|Je stijgt zodra je voldoet. Voldoe je niet meer, dan houd je de rang # dagen en zak je één trede.
+Thưởng doanh số F# trong tháng, cấp nào cũng được|Maandelijkse F#-verkoopbonus, voor elke rang
+Đạt # thưởng # chip|Haal # voor # chips
+Chưa có mốc thưởng.|Nog geen bonustreden.
+Doanh số F# tháng này|F#-omzet deze maand
+Còn # nữa đến mốc kế tiếp|Nog # tot de volgende trede
+Chỉ lấy mốc cao nhất đạt được, không cộng dồn.|Alleen de hoogste bereikte trede telt; treden tellen niet op.
+Tối đa # chip mỗi ngày cho mỗi người.|Maximaal # chips per persoon per dag.
+Cả hệ thống tối đa # chip mỗi ngày.|Maximaal # chips per dag voor het hele systeem.
+Vượt trần thì phần dư có thể không được trả.|Boven een limiet wordt mogelijk niet uitbetaald.
+Mỗi khoản làm tròn xuống đến chip nguyên.|Elke post wordt naar beneden afgerond op hele chips.
+Chỉ tính cược ở bàn do máy chủ rút kết quả và chip quà sự kiện.|Alleen inzetten aan door de server getrokken tafels en evenementchips tellen.
+Chip quà|Cadeauchips
+Hãy đăng nhập ở sảnh, mục Tính năng, rồi mở lại trang này.|Log in via het lobbymenu en open deze pagina opnieuw.
+Trò mô phỏng bằng chip, không phải đầu tư thật, không đổi ra tiền.|Een simulatie met chips, geen echte investering, nooit inwisselbaar voor geld.
+Chỉ số mô phỏng (để xem, không ảnh hưởng mức trả của gói)|Gesimuleerde index (alleen ter info, verandert geen uitbetalingen)
+# kỳ, mỗi kỳ # ngày|# perioden van elk # dagen
+# kỳ, mỗi kỳ # giờ|# perioden van elk # uur
+# kỳ, mỗi kỳ # phút|# perioden van elk # minuten
+Trả # mỗi kỳ, thêm # kỳ cuối|Keert # per periode uit, plus # in de laatste
+Đại lý và mã khuyến mãi|Agenten en promocodes
+Đại lý và mã khuyến mãi ›|Agenten en promocodes ›
+‹ Giới thiệu bạn bè|‹ Vrienden uitnodigen
+Mọi con số là chip trong trò chơi: không bán, không đổi ra tiền.|Alle getallen zijn spelchips: niet te koop, niet inwisselbaar voor geld.
+Mã dành cho bạn|Codes voor jou
+Mã|Code
+Bộ|Set
+Hạn|Verloopt
+Chưa có mã nào.|Nog geen codes.
+Đổi mã ở sảnh, mục Sự kiện, ô nhập mã.|Verzilver codes in de lobby, onder Evenementen, in het codevak.
+Tài khoản này chưa phải đại lý. Lên cấp giới thiệu hoặc được quản trị chỉ định thì mục đại lý sẽ mở.|Dit account is nog geen agent. Het onderdeel opent bij een hogere rang of benoeming door een beheerder.
+Quản trị đang khóa quyền tạo mã của bạn.|Een beheerder heeft je recht om codes te maken geblokkeerd.
+Bộ mã được dùng|Codesets die je kunt gebruiken
+Chưa có bộ nào dành cho bạn.|Nog geen sets voor jou.
+Mỗi lượt đổi được # chip|Elk gebruik geeft # chips
+Mỗi lượt đổi được # điểm|Elk gebruik geeft # punten
+Mỗi lượt đổi được # lượt quay|Elk gebruik geeft # draaien
+Bạn đã tạo # trên # mã. Còn tạo được # mã.|Je maakte # van # codes. Je kunt er nog # maken.
+Chỉ người trong nhánh của bạn đổi được.|Alleen mensen in jouw tak kunnen ze verzilveren.
+Số mã|Codes
+Lượt mỗi mã|Gebruik per code
+Riêng cho (tên)|Alleen voor (naam)
+Tạo mã|Codes maken
+Đã tạo # mã.|# codes gemaakt.
+Mã bạn đã tạo|Jouw codes
+Đã đổi|Gebruikt
+Riêng cho|Alleen voor
+Quản trị đã khóa|Geblokkeerd door beheerder
+Chưa tạo mã nào.|Je hebt nog geen codes gemaakt.
+Đã lưu.|Opgeslagen.
+Doanh thu nhánh|Omzet van de tak
+Đến|Tot
+Đang xem nhánh của|Tak bekijken van
+Về nhánh của tôi|Terug naar mijn tak
+Người trong nhánh|Mensen in de tak
+Chip đã dùng|Ingezette chips
+Chip thu về|Behouden chips
+Hoa hồng trong kỳ|Commissie in periode
+Chip phát qua mã|Chips via codes gegeven
+Chip đã dùng là tổng chip đặt cược. Chip thu về là chip đã dùng trừ chip trả thưởng, có thể âm.|Ingezette chips is de totale inzet. Behouden chips is inzet min uitbetaling en kan negatief zijn.
+Ván chơi một mình do trình duyệt báo lên, chỉ để tham khảo.|Solorondes worden door de browser gemeld, alleen ter indicatie.
+Tầng|Niveau
+Số người|Personen
+Người được giới thiệu trực tiếp|Mensen die jij direct uitnodigde
+Đại lý cấp con|Subagenten
+Theo thời gian|In de tijd
+Thời gian|Periode
+Chip đã dùng trong kỳ|Ingezette chips in periode
+Chip đã dùng từ trước tới nay|Ingezette chips in totaal
+Cả nhánh trong kỳ|Hele tak in periode
+Xem nhánh|Tak bekijken
+Chưa có ai.|Nog niemand.
+Chưa có ván nào trong khoảng này.|Geen rondes in deze periode.
+Bạn đã dùng hết lượt của bộ mã này.|Je gebruik van deze codeset is op.
+Tài khoản này chưa phải đại lý.|Dit account is geen agent.
+Người này không thuộc nhánh của bạn.|Deze persoon zit niet in jouw tak.
 `);

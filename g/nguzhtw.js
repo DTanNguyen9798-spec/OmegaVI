@@ -115,7 +115,7 @@ Chưa trúng|未中獎
 # Tiền cổ|# 枚古錢
 # Quạt trầm|# 把檀香扇
 Tượng Thần Tài thay được mọi hình, đường có Thần Tài thay hình được nhân đôi.|財神可代替任意圖案,由它補成的線賠付加倍。
-243 cách trúng|243 種中獎方式
+# cách trúng|# 種中獎方式
 Ngọc bích|玉璧
 Trống đồng|銅鼓
 Đỉnh đồng|銅鼎
@@ -1285,4 +1285,118 @@ Hoa hồng của tài khoản này đang bị khóa.|該賬戶的佣金已被鎖
 Mã giới thiệu không đúng.|邀請碼不正確。
 Kiểm tra lại, hoặc để trống ô này.|請檢查，或將此項留空。
 Mỗi người giữ tối đa # hợp đồng @ cùng lúc.|每人同時最多持有 # 份@合約。
+Mã giới thiệu và hoa hồng|邀請碼與佣金
+Mã giới thiệu không đúng. Kiểm tra lại, hoặc để trống ô này.|該邀請碼無效。請檢查，或留空。
+Hoa hồng là chip trong trò chơi: không bán, không đổi ra tiền, không đổi quà.|佣金是遊戲內籌碼：不出售，不可兌換現金或獎品。
+Mã giới thiệu của bạn|你的邀請碼
+Sao chép mã|複製邀請碼
+Sao chép đường dẫn mời|複製邀請連結
+Đã sao chép|已複製
+Không sao chép được, hãy bôi đen để chép|無法複製，請手動選中文字複製
+Tổng hoa hồng|佣金總額
+Cấp của bạn|你的等級
+Người bạn giới thiệu|你邀請的人
+Trạng thái|狀態
+Hoa hồng bạn nhận|你的佣金
+Chưa được tính vì cùng địa chỉ mạng|未計入：網路地址相同
+Hoạt động|活躍
+Chưa hoạt động|尚未活躍
+Hoa hồng theo nguồn|佣金來源
+Nguồn|來源
+Từ F#|來自 F#
+Tổng cộng|總計
+Đội của bạn trong # ngày|你的團隊（近 # 天）
+Tầng #|等級 #
+Các cấp bậc|全部等級
+Bạn đang ở cấp này|這是你的等級
+Bạn đã qua cấp này|你已超過此等級
+Còn thiếu # F# hoạt động|還需 # 名活躍 F#
+Còn thiếu # doanh số nhóm|還需 # 團隊業績
+Đã đủ điều kiện|條件已達成
+Điều kiện|條件
+Từ # F# hoạt động|至少 # 名活躍 F#
+Doanh số nhóm từ #|團隊業績至少 #
+Không cần điều kiện|無條件
+Quyền lợi|權益
+Hoa hồng trên cược|投注佣金
+Hoa hồng trên chip quà|贈送籌碼佣金
+Không có hoa hồng trên cược|無投注佣金
+Thưởng quản lý #% hoa hồng của F#|管理獎勵：你的 F# 佣金的 #%
+F# hoạt động là F# cược hợp lệ từ # chip trong # ngày.|活躍 F# 是指 F# 有效投注至少 # 籌碼（# 天內）。
+Lên cấp ngay khi đủ. Không còn đủ thì được giữ # ngày rồi xuống một bậc.|達到條件即升級。若不再達標，等級保留 # 天，之後降一級。
+Thưởng doanh số F# trong tháng, cấp nào cũng được|F# 月度業績獎勵（所有等級）
+Đạt # thưởng # chip|達到 # 得 # 籌碼
+Chưa có mốc thưởng.|暫無獎勵檔位。
+Doanh số F# tháng này|本月 F# 業績
+Còn # nữa đến mốc kế tiếp|距下一檔還差 #
+Chỉ lấy mốc cao nhất đạt được, không cộng dồn.|只按達到的最高檔計算，各檔不疊加。
+Tối đa # chip mỗi ngày cho mỗi người.|每人每天最多 # 籌碼。
+Cả hệ thống tối đa # chip mỗi ngày.|全系統每天最多 # 籌碼。
+Vượt trần thì phần dư có thể không được trả.|超出上限的部分可能不發放。
+Mỗi khoản làm tròn xuống đến chip nguyên.|各項向下取整到整數籌碼。
+Chỉ tính cược ở bàn do máy chủ rút kết quả và chip quà sự kiện.|僅計算伺服器開獎桌臺的投注和活動贈送籌碼。
+Chip quà|贈送籌碼
+Hãy đăng nhập ở sảnh, mục Tính năng, rồi mở lại trang này.|請從大廳選單登入，然後重新開啟本頁。
+Trò mô phỏng bằng chip, không phải đầu tư thật, không đổi ra tiền.|用籌碼進行的模擬，不是真實投資，永遠不能兌換現金。
+Chỉ số mô phỏng (để xem, không ảnh hưởng mức trả của gói)|模擬指數（僅供觀看，不改變套餐回報）
+# kỳ, mỗi kỳ # ngày|# 期，每期 # 天
+# kỳ, mỗi kỳ # giờ|# 期，每期 # 小時
+# kỳ, mỗi kỳ # phút|# 期，每期 # 分鐘
+Trả # mỗi kỳ, thêm # kỳ cuối|每期返 #，最後一期另加 #
+Đại lý và mã khuyến mãi|代理與優惠碼
+Đại lý và mã khuyến mãi ›|代理與優惠碼 ›
+‹ Giới thiệu bạn bè|‹ 邀請好友
+Mọi con số là chip trong trò chơi: không bán, không đổi ra tiền.|所有數字均為遊戲內籌碼：不出售，不可兌換現金。
+Mã dành cho bạn|給你的碼
+Mã|碼
+Bộ|組合
+Hạn|到期
+Chưa có mã nào.|暫無碼。
+Đổi mã ở sảnh, mục Sự kiện, ô nhập mã.|請在大廳“活動”中的輸入框兌換碼。
+Tài khoản này chưa phải đại lý. Lên cấp giới thiệu hoặc được quản trị chỉ định thì mục đại lý sẽ mở.|該賬戶還不是代理。升級或由管理員任命後開放代理功能。
+Quản trị đang khóa quyền tạo mã của bạn.|管理員已鎖定你的建立碼許可權。
+Bộ mã được dùng|你可使用的碼組合
+Chưa có bộ nào dành cho bạn.|暫無可用組合。
+Mỗi lượt đổi được # chip|每次使用得 # 籌碼
+Mỗi lượt đổi được # điểm|每次使用得 # 積分
+Mỗi lượt đổi được # lượt quay|每次使用得 # 次旋轉
+Bạn đã tạo # trên # mã. Còn tạo được # mã.|你已建立 # / # 個碼。還可建立 # 個。
+Chỉ người trong nhánh của bạn đổi được.|只有你分支內的人可以兌換。
+Số mã|優惠碼
+Lượt mỗi mã|每個碼可用次數
+Riêng cho (tên)|僅限（名稱）
+Tạo mã|建立碼
+Đã tạo # mã.|已建立 # 個碼。
+Mã bạn đã tạo|你的碼
+Đã đổi|已使用
+Riêng cho|僅限
+Quản trị đã khóa|已被管理員鎖定
+Chưa tạo mã nào.|你還沒有建立任何碼。
+Đã lưu.|已儲存。
+Doanh thu nhánh|分支業績
+Đến|至
+Đang xem nhánh của|正在檢視分支：
+Về nhánh của tôi|返回我的分支
+Người trong nhánh|分支人數
+Chip đã dùng|已用籌碼
+Chip thu về|留存籌碼
+Hoa hồng trong kỳ|本期佣金
+Chip phát qua mã|透過碼發放的籌碼
+Chip đã dùng là tổng chip đặt cược. Chip thu về là chip đã dùng trừ chip trả thưởng, có thể âm.|已用籌碼是投注總額。留存籌碼是已用籌碼減去派發籌碼，可能為負。
+Ván chơi một mình do trình duyệt báo lên, chỉ để tham khảo.|單人局由瀏覽器上報，僅供參考。
+Tầng|級別
+Số người|人數
+Người được giới thiệu trực tiếp|你直接邀請的人
+Đại lý cấp con|下級代理
+Theo thời gian|隨時間變化
+Thời gian|期間
+Chip đã dùng trong kỳ|本期已用籌碼
+Chip đã dùng từ trước tới nay|累計已用籌碼
+Cả nhánh trong kỳ|本期整個分支
+Xem nhánh|檢視分支
+Chưa có ai.|暫無人員。
+Chưa có ván nào trong khoảng này.|本期沒有牌局。
+Bạn đã dùng hết lượt của bộ mã này.|你在該碼組合的使用次數已用完。
+Tài khoản này chưa phải đại lý.|該賬戶不是代理。
+Người này không thuộc nhánh của bạn.|此人不在你的分支內。
 `);

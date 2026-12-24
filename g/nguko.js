@@ -115,7 +115,7 @@ Chưa trúng|꽝
 # Tiền cổ|옛 동전 # 개
 # Quạt trầm|백단 부채 # 개
 Tượng Thần Tài thay được mọi hình, đường có Thần Tài thay hình được nhân đôi.|재물신은 모든 그림을 대신하며, 재물신이 완성한 라인은 2배를 지급합니다.
-243 cách trúng|243가지 당첨 방식
+# cách trúng|#가지 당첨 방식
 Ngọc bích|옥 원반
 Trống đồng|청동 북
 Đỉnh đồng|청동 단지
@@ -1285,4 +1285,118 @@ Hoa hồng của tài khoản này đang bị khóa.|이 계정의 수수료는 
 Mã giới thiệu không đúng.|초대 코드가 잘못되었습니다.
 Kiểm tra lại, hoặc để trống ô này.|확인하거나 이 칸을 비워 두세요.
 Mỗi người giữ tối đa # hợp đồng @ cùng lúc.|한 사람당 @ 계약은 동시에 최대 #개입니다.
+Mã giới thiệu và hoa hồng|초대 코드와 수수료
+Mã giới thiệu không đúng. Kiểm tra lại, hoặc để trống ô này.|유효하지 않은 초대 코드입니다. 확인하거나 비워 두세요.
+Hoa hồng là chip trong trò chơi: không bán, không đổi ra tiền, không đổi quà.|수수료는 게임 칩입니다. 판매하지 않으며 현금이나 상품으로 바꿀 수 없습니다.
+Mã giới thiệu của bạn|내 초대 코드
+Sao chép mã|코드 복사
+Sao chép đường dẫn mời|초대 링크 복사
+Đã sao chép|복사됨
+Không sao chép được, hãy bôi đen để chép|복사할 수 없습니다. 글자를 선택하세요
+Tổng hoa hồng|총 수수료
+Cấp của bạn|내 등급
+Người bạn giới thiệu|내가 초대한 사람
+Trạng thái|상태
+Hoa hồng bạn nhận|내 수수료
+Chưa được tính vì cùng địa chỉ mạng|제외: 같은 네트워크 주소
+Hoạt động|활동 중
+Chưa hoạt động|아직 비활동
+Hoa hồng theo nguồn|출처별 수수료
+Nguồn|출처
+Từ F#|F#에서
+Tổng cộng|총합
+Đội của bạn trong # ngày|내 팀, 최근 #일
+Tầng #|레벨 #
+Các cấp bậc|전체 등급
+Bạn đang ở cấp này|현재 내 등급
+Bạn đã qua cấp này|이미 지난 등급
+Còn thiếu # F# hoạt động|활동 F# #명 더 필요
+Còn thiếu # doanh số nhóm|팀 실적 # 더 필요
+Đã đủ điều kiện|조건 충족
+Điều kiện|조건
+Từ # F# hoạt động|활동 F# #명 이상
+Doanh số nhóm từ #|팀 실적 # 이상
+Không cần điều kiện|조건 없음
+Quyền lợi|혜택
+Hoa hồng trên cược|베팅 수수료
+Hoa hồng trên chip quà|증정 칩 수수료
+Không có hoa hồng trên cược|베팅 수수료 없음
+Thưởng quản lý #% hoa hồng của F#|관리 보너스: F# 수수료의 #%
+F# hoạt động là F# cược hợp lệ từ # chip trong # ngày.|활동 F#란 F# 중 유효 베팅이 #칩 이상(#일 기준)인 사람입니다.
+Lên cấp ngay khi đủ. Không còn đủ thì được giữ # ngày rồi xuống một bậc.|조건을 채우면 바로 승급합니다. 조건이 깨지면 #일 유지 후 한 단계 내려갑니다.
+Thưởng doanh số F# trong tháng, cấp nào cũng được|월간 F# 판매 보너스, 모든 등급
+Đạt # thưởng # chip|# 달성 시 #칩
+Chưa có mốc thưởng.|아직 보너스 단계가 없습니다.
+Doanh số F# tháng này|이번 달 F# 실적
+Còn # nữa đến mốc kế tiếp|다음 단계까지 #
+Chỉ lấy mốc cao nhất đạt được, không cộng dồn.|도달한 최고 단계만 적용되며 합산하지 않습니다.
+Tối đa # chip mỗi ngày cho mỗi người.|1인당 하루 최대 #칩.
+Cả hệ thống tối đa # chip mỗi ngày.|전체 시스템 하루 최대 #칩.
+Vượt trần thì phần dư có thể không được trả.|한도를 넘는 금액은 지급되지 않을 수 있습니다.
+Mỗi khoản làm tròn xuống đến chip nguyên.|각 항목은 칩 단위로 내림합니다.
+Chỉ tính cược ở bàn do máy chủ rút kết quả và chip quà sự kiện.|서버 추첨 테이블의 베팅과 이벤트 증정 칩만 인정됩니다.
+Chip quà|증정 칩
+Hãy đăng nhập ở sảnh, mục Tính năng, rồi mở lại trang này.|로비 메뉴에서 로그인한 뒤 이 페이지를 다시 여세요.
+Trò mô phỏng bằng chip, không phải đầu tư thật, không đổi ra tiền.|칩으로 하는 시뮬레이션이며 실제 투자가 아니고 현금으로 바꿀 수 없습니다.
+Chỉ số mô phỏng (để xem, không ảnh hưởng mức trả của gói)|모의 지수(참고용, 지급액에 영향 없음)
+# kỳ, mỗi kỳ # ngày|#회, 회당 #일
+# kỳ, mỗi kỳ # giờ|#회, 회당 #시간
+# kỳ, mỗi kỳ # phút|#회, 회당 #분
+Trả # mỗi kỳ, thêm # kỳ cuối|매회 # 지급, 마지막 회에 # 추가
+Đại lý và mã khuyến mãi|에이전트와 프로모션 코드
+Đại lý và mã khuyến mãi ›|에이전트와 프로모션 코드 ›
+‹ Giới thiệu bạn bè|‹ 친구 초대
+Mọi con số là chip trong trò chơi: không bán, không đổi ra tiền.|모든 숫자는 게임 칩입니다. 판매하지 않으며 현금으로 바꿀 수 없습니다.
+Mã dành cho bạn|나를 위한 코드
+Mã|코드
+Bộ|세트
+Hạn|만료
+Chưa có mã nào.|아직 코드가 없습니다.
+Đổi mã ở sảnh, mục Sự kiện, ô nhập mã.|로비의 이벤트 메뉴 코드 칸에서 사용하세요.
+Tài khoản này chưa phải đại lý. Lên cấp giới thiệu hoặc được quản trị chỉ định thì mục đại lý sẽ mở.|아직 에이전트 계정이 아닙니다. 승급하거나 관리자가 지정하면 열립니다.
+Quản trị đang khóa quyền tạo mã của bạn.|관리자가 코드 생성 권한을 잠갔습니다.
+Bộ mã được dùng|사용할 수 있는 코드 세트
+Chưa có bộ nào dành cho bạn.|아직 사용할 세트가 없습니다.
+Mỗi lượt đổi được # chip|사용할 때마다 #칩
+Mỗi lượt đổi được # điểm|사용할 때마다 #포인트
+Mỗi lượt đổi được # lượt quay|사용할 때마다 #회전
+Bạn đã tạo # trên # mã. Còn tạo được # mã.|#/#개의 코드를 만들었습니다. #개 더 만들 수 있습니다.
+Chỉ người trong nhánh của bạn đổi được.|내 계열 사람만 사용할 수 있습니다.
+Số mã|코드
+Lượt mỗi mã|코드당 사용 횟수
+Riêng cho (tên)|지정 대상(이름)
+Tạo mã|코드 만들기
+Đã tạo # mã.|코드 #개를 만들었습니다.
+Mã bạn đã tạo|내 코드
+Đã đổi|사용됨
+Riêng cho|지정 대상
+Quản trị đã khóa|관리자 잠금
+Chưa tạo mã nào.|만든 코드가 없습니다.
+Đã lưu.|저장했습니다.
+Doanh thu nhánh|계열 실적
+Đến|종료
+Đang xem nhánh của|보고 있는 계열:
+Về nhánh của tôi|내 계열로 돌아가기
+Người trong nhánh|계열 인원
+Chip đã dùng|사용 칩
+Chip thu về|보유 칩
+Hoa hồng trong kỳ|기간 수수료
+Chip phát qua mã|코드로 지급한 칩
+Chip đã dùng là tổng chip đặt cược. Chip thu về là chip đã dùng trừ chip trả thưởng, có thể âm.|사용 칩은 총 베팅액입니다. 보유 칩은 사용 칩에서 지급 칩을 뺀 값이며 음수일 수 있습니다.
+Ván chơi một mình do trình duyệt báo lên, chỉ để tham khảo.|1인 게임은 브라우저 보고값이라 참고용입니다.
+Tầng|단계
+Số người|인원
+Người được giới thiệu trực tiếp|직접 초대한 사람
+Đại lý cấp con|하위 에이전트
+Theo thời gian|기간별 추이
+Thời gian|기간
+Chip đã dùng trong kỳ|기간 사용 칩
+Chip đã dùng từ trước tới nay|누적 사용 칩
+Cả nhánh trong kỳ|기간 전체 계열
+Xem nhánh|계열 보기
+Chưa có ai.|아직 없습니다.
+Chưa có ván nào trong khoảng này.|이 기간에는 게임이 없습니다.
+Bạn đã dùng hết lượt của bộ mã này.|이 코드 세트의 사용 횟수를 모두 썼습니다.
+Tài khoản này chưa phải đại lý.|에이전트 계정이 아닙니다.
+Người này không thuộc nhánh của bạn.|내 계열에 없는 사람입니다.
 `);

@@ -115,7 +115,7 @@ Chưa trúng|ไม่ถูกรางวัล
 # Tiền cổ|เหรียญโบราณ # เหรียญ
 # Quạt trầm|พัดไม้จันทน์ # เล่ม
 Tượng Thần Tài thay được mọi hình, đường có Thần Tài thay hình được nhân đôi.|เทพเจ้าโชคลาภแทนได้ทุกสัญลักษณ์ และไลน์ที่ท่านช่วยเติมเต็มจ่ายสองเท่า
-243 cách trúng|ชนะได้ 243 แบบ
+# cách trúng|ชนะได้ # แบบ
 Ngọc bích|จานหยก
 Trống đồng|กลองสำริด
 Đỉnh đồng|ไหสำริด
@@ -1285,4 +1285,118 @@ Hoa hồng của tài khoản này đang bị khóa.|ค่าคอมมิช
 Mã giới thiệu không đúng.|รหัสแนะนำไม่ถูกต้อง
 Kiểm tra lại, hoặc để trống ô này.|ตรวจสอบอีกครั้ง หรือเว้นช่องนี้ว่าง
 Mỗi người giữ tối đa # hợp đồng @ cùng lúc.|แต่ละคนถือสัญญา @ พร้อมกันได้สูงสุด # ฉบับ
+Mã giới thiệu và hoa hồng|รหัสแนะนำและค่าคอมมิชชัน
+Mã giới thiệu không đúng. Kiểm tra lại, hoặc để trống ô này.|รหัสแนะนำไม่ถูกต้อง ตรวจสอบ หรือเว้นว่างไว้
+Hoa hồng là chip trong trò chơi: không bán, không đổi ra tiền, không đổi quà.|ค่าคอมมิชชันเป็นชิปในเกม ไม่มีขาย แลกเป็นเงินหรือของรางวัลไม่ได้
+Mã giới thiệu của bạn|รหัสแนะนำของคุณ
+Sao chép mã|คัดลอกรหัส
+Sao chép đường dẫn mời|คัดลอกลิงก์เชิญ
+Đã sao chép|คัดลอกแล้ว
+Không sao chép được, hãy bôi đen để chép|คัดลอกไม่ได้ กรุณาเลือกข้อความ
+Tổng hoa hồng|ค่าคอมมิชชันรวม
+Cấp của bạn|ระดับของคุณ
+Người bạn giới thiệu|คนที่คุณชวน
+Trạng thái|สถานะ
+Hoa hồng bạn nhận|ค่าคอมมิชชันของคุณ
+Chưa được tính vì cùng địa chỉ mạng|ไม่นับ: ที่อยู่เครือข่ายเดียวกัน
+Hoạt động|ใช้งานอยู่
+Chưa hoạt động|ยังไม่ใช้งาน
+Hoa hồng theo nguồn|ค่าคอมมิชชันตามแหล่ง
+Nguồn|แหล่งที่มา
+Từ F#|จาก F#
+Tổng cộng|รวมทั้งหมด
+Đội của bạn trong # ngày|ทีมของคุณ # วันล่าสุด
+Tầng #|เลเวล #
+Các cấp bậc|ระดับทั้งหมด
+Bạn đang ở cấp này|นี่คือระดับของคุณ
+Bạn đã qua cấp này|คุณผ่านระดับนี้แล้ว
+Còn thiếu # F# hoạt động|ต้องการ F# ที่ใช้งานอีก # คน
+Còn thiếu # doanh số nhóm|ต้องการยอดทีมอีก #
+Đã đủ điều kiện|ครบเงื่อนไข
+Điều kiện|เงื่อนไข
+Từ # F# hoạt động|F# ที่ใช้งานอย่างน้อย # คน
+Doanh số nhóm từ #|ยอดทีมอย่างน้อย #
+Không cần điều kiện|ไม่มีเงื่อนไข
+Quyền lợi|สิทธิประโยชน์
+Hoa hồng trên cược|ค่าคอมจากเดิมพัน
+Hoa hồng trên chip quà|ค่าคอมจากชิปของขวัญ
+Không có hoa hồng trên cược|ไม่มีค่าคอมจากเดิมพัน
+Thưởng quản lý #% hoa hồng của F#|โบนัสการจัดการ: #% ของค่าคอม F# ของคุณ
+F# hoạt động là F# cược hợp lệ từ # chip trong # ngày.|F# ที่ใช้งานคือ F# ที่มีเดิมพันถูกต้องอย่างน้อย # ชิปใน # วัน
+Lên cấp ngay khi đủ. Không còn đủ thì được giữ # ngày rồi xuống một bậc.|เลื่อนระดับทันทีเมื่อครบเงื่อนไข หากไม่ครบจะคงระดับ # วันแล้วลดหนึ่งขั้น
+Thưởng doanh số F# trong tháng, cấp nào cũng được|โบนัสยอดขาย F# รายเดือน สำหรับทุกระดับ
+Đạt # thưởng # chip|ถึง # รับ # ชิป
+Chưa có mốc thưởng.|ยังไม่มีขั้นโบนัส
+Doanh số F# tháng này|ยอด F# เดือนนี้
+Còn # nữa đến mốc kế tiếp|อีก # ถึงขั้นถัดไป
+Chỉ lấy mốc cao nhất đạt được, không cộng dồn.|นับเฉพาะขั้นสูงสุดที่ถึง ไม่รวมกัน
+Tối đa # chip mỗi ngày cho mỗi người.|สูงสุด # ชิปต่อคนต่อวัน
+Cả hệ thống tối đa # chip mỗi ngày.|สูงสุด # ชิปต่อวันทั้งระบบ
+Vượt trần thì phần dư có thể không được trả.|ส่วนที่เกินเพดานอาจไม่จ่าย
+Mỗi khoản làm tròn xuống đến chip nguyên.|แต่ละรายการปัดลงเป็นชิปเต็ม
+Chỉ tính cược ở bàn do máy chủ rút kết quả và chip quà sự kiện.|นับเฉพาะเดิมพันที่โต๊ะซึ่งเซิร์ฟเวอร์ออกผลและชิปของขวัญจากกิจกรรม
+Chip quà|ชิปของขวัญ
+Hãy đăng nhập ở sảnh, mục Tính năng, rồi mở lại trang này.|เข้าสู่ระบบจากเมนูล็อบบี้ แล้วเปิดหน้านี้อีกครั้ง
+Trò mô phỏng bằng chip, không phải đầu tư thật, không đổi ra tiền.|การจำลองด้วยชิป ไม่ใช่การลงทุนจริง แลกเป็นเงินไม่ได้
+Chỉ số mô phỏng (để xem, không ảnh hưởng mức trả của gói)|ดัชนีจำลอง (ดูเท่านั้น ไม่เปลี่ยนการจ่าย)
+# kỳ, mỗi kỳ # ngày|# งวด งวดละ # วัน
+# kỳ, mỗi kỳ # giờ|# งวด งวดละ # ชั่วโมง
+# kỳ, mỗi kỳ # phút|# งวด งวดละ # นาที
+Trả # mỗi kỳ, thêm # kỳ cuối|จ่ายงวดละ # บวก # ในงวดสุดท้าย
+Đại lý và mã khuyến mãi|ตัวแทนและรหัสโปรโมชัน
+Đại lý và mã khuyến mãi ›|ตัวแทนและรหัสโปรโมชัน ›
+‹ Giới thiệu bạn bè|‹ ชวนเพื่อน
+Mọi con số là chip trong trò chơi: không bán, không đổi ra tiền.|ตัวเลขทั้งหมดเป็นชิปในเกม ไม่มีขาย แลกเป็นเงินไม่ได้
+Mã dành cho bạn|รหัสสำหรับคุณ
+Mã|รหัส
+Bộ|ชุด
+Hạn|หมดอายุ
+Chưa có mã nào.|ยังไม่มีรหัส
+Đổi mã ở sảnh, mục Sự kiện, ô nhập mã.|ใช้รหัสในล็อบบี้ หมวดกิจกรรม ที่ช่องใส่รหัส
+Tài khoản này chưa phải đại lý. Lên cấp giới thiệu hoặc được quản trị chỉ định thì mục đại lý sẽ mở.|บัญชีนี้ยังไม่เป็นตัวแทน จะเปิดเมื่อเลื่อนระดับหรือผู้ดูแลแต่งตั้ง
+Quản trị đang khóa quyền tạo mã của bạn.|ผู้ดูแลล็อกสิทธิ์สร้างรหัสของคุณ
+Bộ mã được dùng|ชุดรหัสที่คุณใช้ได้
+Chưa có bộ nào dành cho bạn.|ยังไม่มีชุดสำหรับคุณ
+Mỗi lượt đổi được # chip|ใช้แต่ละครั้งได้ # ชิป
+Mỗi lượt đổi được # điểm|ใช้แต่ละครั้งได้ # คะแนน
+Mỗi lượt đổi được # lượt quay|ใช้แต่ละครั้งได้ # รอบหมุน
+Bạn đã tạo # trên # mã. Còn tạo được # mã.|คุณสร้างแล้ว # จาก # รหัส สร้างได้อีก #
+Chỉ người trong nhánh của bạn đổi được.|เฉพาะคนในสายของคุณใช้ได้
+Số mã|รหัส
+Lượt mỗi mã|จำนวนครั้งต่อรหัส
+Riêng cho (tên)|เฉพาะ (ชื่อ)
+Tạo mã|สร้างรหัส
+Đã tạo # mã.|สร้างแล้ว # รหัส
+Mã bạn đã tạo|รหัสของคุณ
+Đã đổi|ใช้แล้ว
+Riêng cho|เฉพาะ
+Quản trị đã khóa|ผู้ดูแลล็อก
+Chưa tạo mã nào.|คุณยังไม่ได้สร้างรหัส
+Đã lưu.|บันทึกแล้ว
+Doanh thu nhánh|ยอดของสาย
+Đến|ถึง
+Đang xem nhánh của|กำลังดูสายของ
+Về nhánh của tôi|กลับไปสายของฉัน
+Người trong nhánh|คนในสาย
+Chip đã dùng|ชิปที่ใช้
+Chip thu về|ชิปคงเหลือ
+Hoa hồng trong kỳ|ค่าคอมในช่วง
+Chip phát qua mã|ชิปที่แจกด้วยรหัส
+Chip đã dùng là tổng chip đặt cược. Chip thu về là chip đã dùng trừ chip trả thưởng, có thể âm.|ชิปที่ใช้คือยอดเดิมพันรวม ชิปคงเหลือคือชิปที่ใช้ลบชิปที่จ่าย อาจติดลบ
+Ván chơi một mình do trình duyệt báo lên, chỉ để tham khảo.|ตาเล่นเดี่ยวรายงานโดยเบราว์เซอร์ ใช้อ้างอิงเท่านั้น
+Tầng|ชั้น
+Số người|จำนวนคน
+Người được giới thiệu trực tiếp|คนที่คุณชวนโดยตรง
+Đại lý cấp con|ตัวแทนย่อย
+Theo thời gian|ตามช่วงเวลา
+Thời gian|ช่วงเวลา
+Chip đã dùng trong kỳ|ชิปที่ใช้ในช่วง
+Chip đã dùng từ trước tới nay|ชิปที่ใช้ทั้งหมด
+Cả nhánh trong kỳ|ทั้งสายในช่วง
+Xem nhánh|ดูสาย
+Chưa có ai.|ยังไม่มีใคร
+Chưa có ván nào trong khoảng này.|ไม่มีรอบในช่วงนี้
+Bạn đã dùng hết lượt của bộ mã này.|คุณใช้สิทธิ์ของชุดรหัสนี้หมดแล้ว
+Tài khoản này chưa phải đại lý.|บัญชีนี้ไม่ใช่ตัวแทน
+Người này không thuộc nhánh của bạn.|คนนี้ไม่อยู่ในสายของคุณ
 `);
