@@ -97,3 +97,10 @@ dialog.lu-tro{width:min(98vw,1120px);max-width:98vw;max-height:96dvh;padding:10p
 .lu-tro .lu-ds small{grid-column:1/-1;font-size:12px;color:#e2d2ff}
 @media(max-width:560px){.lu-tro .lu-kn{right:5px;gap:6px}.lu-tro .lu-kn button,.lu-tro .lu-hoi{width:46px;height:46px}.lu-tro .lu-kn svg{left:10px;top:4px}.lu-tro .lu-hoi{left:5px}}
 @media(max-height:520px){.lu-tro .lu-kn{grid-template-columns:repeat(2,44px);gap:6px}.lu-tro .lu-kn #lu-khoa{grid-column:2}.lu-tro .lu-kn button,.lu-tro .lu-hoi{width:44px;height:44px}.lu-tro .lu-kn svg{left:9px;top:3px}}
+/* Dien thoai dung: bon o thong tin xep 2x2 co dinh (so dai ra khong nhay dong), san choi bot dung phan hang thu hai */
+@media(max-width:560px) and (min-height:521px){
+  .lu-tro .lu-hud{display:grid;grid-template-columns:repeat(2,minmax(0,max-content));gap:5px 6px;font-size:12px;line-height:1.35}
+  .lu-tro .lu-hud span{padding:1px 8px;text-align:center}
+  .lu-tro .lu-hud b{font-size:15px}
+  .lu-tro .lu-stage{height:calc(96dvh - 230px)}
+}

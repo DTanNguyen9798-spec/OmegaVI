@@ -146,3 +146,15 @@ test('tu ban: chon so vien va muc so du dung, moi vien van tru dung muc dan', ()
   assert.deepEqual(ban(`return ['100.000', '100 000', '650', '0', ''].map(luTuDoc).concat(['100,5', '1.5', '-5', 'abc'].map(s => Number.isNaN(luTuDoc(s))));`), [100000, 100000, 650, 0, 0, true, true, true, true], 'dau cham la ngan nghin, sai thi khong ban');
   assert.deepEqual(ban(`luTuBat(7, -5); return [lu.tu, lu.dung];`), [100, 0], 'so la thi ve mac dinh');
 });
+test('bang thong tin: chip moi giay theo muc dan va nhip ban that, ngung thi ve 0, khong ghi DOM moi khung, khong doi chip', () => {
+  const do_ = than => ban(`w.chip = 1e8; const o = { v: 0, n: 0 }; let t = 1000; lu.prev = t; const vien = () => w.live.luoi?.shots || 0;
+    const khung = (n, giu) => { lu.hold = giu; for (let i = 0; i < n; i++) { t += 20; lu.prev = t; luStep(.02); lu.shots = []; const g = luTieuBuoc(t); if (g !== undefined) { o.v = g; o.n++; } } }; ${than}`);
+  for (const [chuanBi, tra] of [['', 100], ['luBet = 5000;', 5000], ['lu.phao = luPhaoSo();', 200]]) {
+    const r = do_(`${chuanBi} khung(500, true); const v = o.v, that = vien() * ${tra} / 10, ghi = o.n, chip = 1e8 - w.chip === vien() * ${tra}; khung(100, false); const sau = o.v, n = o.n; khung(200, false); return { v, that, ghi, chip, sau, them: o.n - n };`);
+    assert.ok(Math.abs(r.v / r.that - 1) < .05, `${tra}: hien ${r.v}, that ${r.that}`);
+    assert.ok(r.ghi <= 21, `10 giay ghi ${r.ghi} lan`); assert.equal(r.chip, true);
+    assert.equal(r.sau, 0, 'ngung 2 giay thi ve 0'); assert.equal(r.them, 0, 'luc nghi khong ghi gi');
+  }
+  assert.equal(do_(`khung(26, false); lu.cool = 0; luFire(); khung(26, false); return o.v;`), 100, 'mot phat le khong bi nhan len');
+  assert.equal(do_(`w.chip = 50; khung(100, true); return o.n;`), 0, 'khong ban duoc thi khong dem');
+});
