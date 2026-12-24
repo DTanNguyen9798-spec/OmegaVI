@@ -26,7 +26,7 @@ const ANH = {
   ruong: [['nen', 'nen'], ['ruong', 'lac', '50% 80%'], ['da', 'noi'], ['bay', 'noi'], ['bui', 'lap']],
   khobau: [['nen', 'nen'], ['dua1', 'dua', '12% 72%'], ['dua2', 'dua', '90% 72%'], ['ruong', 'lac', '53% 78%'], ['bay', 'noi'], ['bui', 'lap'], ['tia', 'bung', '50% 55%']],
   thuyen: [['nen', 'nen'], ['thuyen', 'dua', '50% 80%'], ['song1', 'song'], ['song2', 'song'], ['bay', 'noi'], ['bui', 'lap']],
-  dieu: [['nen', 'nen'], ['duoi', 'dua', '44% 62%'], ['dieu', 'luon', '50% 36%'], ['may1', 'noi'], ['may2', 'noi'], ['bay', 'noi'], ['bui', 'lap']],
+  dieu: [['nen', 'nen'], ['o_canh', 'nen'], ['o_may', 'noi'], ['o_kite', 'luon', '50% 36%'], ['bay', 'noi'], ['bui', 'lap']],
   trungthu: [['nen', 'nen'], ['sao1', 'dua', '15% 0%'], ['sao2', 'dua', '85% 0%'], ['banh2', 'roi', '23% 74%'], ['banh3', 'roi', '77% 74%'], ['banh1', 'lac', '50% 80%'], ['bay', 'noi'], ['bui', 'lap']],
   denlong: [['nen', 'nen'], ['den2', 'dua', '22% 0%'], ['den3', 'dua', '77% 0%'], ['den4', 'dua', '18% 0%'], ['den5', 'dua', '82% 0%'], ['den1', 'dua', '50% 0%'], ['bay', 'noi'], ['bui', 'lap']],
   luoi: [['nen', 'nen'], ['ca4', 'boi'], ['ca5', 'boi'], ['ca2', 'boi'], ['ca3', 'boi'], ['ca1', 'luon', '50% 40%'], ['bong', 'lap'], ['bay', 'noi']],
