@@ -98,12 +98,15 @@ function gan({ store, Err, player, admin, getPlayer, reason, cfg, them, qt, bao,
   // Dau cua bo: lenh cho duyet khong de len bo vua bi nguoi khac sua hay tat
   const dauBo = b => crypto.createHash('sha256').update(JSON.stringify(COT.map(k => b[k]))).digest('hex'), dongBo = id => q('SELECT * FROM km_bo WHERE id = ?').get(id);
   const vi = n => n.toLocaleString('vi-VN'), DV = { chip: 'chip', point: 'điểm', spin: 'lượt quay' }, lenhKm = mota => ({ dem: (c, r) => r.them, lenh: { so: (c, r) => r.them, nhan: () => 'sk', mota, xin: c => { const x = c.body.bo; if (x?.id != null) x.cu ??= dauBo(dongBo(x.id)); } } }); // 'sk': cong chung mot muc voi moi su kien
-  // Moi lan mo may: bo dang bat ma phan con co the phat chua tung duoc tinh (bo co tu truoc cot tinh) toi muc can nguoi thu hai thi tam tat. Bat lai phai qua duyet
+  // Moi lan mo may: bo dang bat ma phan con co the phat chua tung duoc tinh (bo co tu truoc cot tinh) toi muc can nguoi thu hai thi tam tat. Bat lai phai qua duyet.
+  // Xet ca tong: nhieu bo nho cong lai vuot muc thi tat tu bo lon nhat cho toi khi duoi muc. Bo het han khong phat duoc nua nen khong tinh; keo dai han thi luc sua se tinh
   store.tx(() => {
-    for (const b of q('SELECT * FROM km_bo WHERE bat = 1').all()) {
-      const luot = sucChua(b) - Math.max(b.tinh, q('SELECT COUNT(*) n FROM km_dung WHERE bo = ?').get(b.id).n), n = luot * giaLuot(b); if (n < canDuyet) continue;
-      const nd = `Bộ #${b.id} "${b.ten}" có từ trước, còn có thể phát ${vi(n)} ${b.reward === 'chip' ? 'chip' : 'điểm'} mà chưa ai duyệt nên đã tạm tắt. Bật lại ở trang Mã khuyến mãi thì phải có người thứ hai duyệt.`;
-      q('UPDATE km_bo SET bat = 0 WHERE id = ?').run(b.id); nk('qt', '(máy chủ)', 'Tạm tắt bộ mã', b.id, null, nd); audit('(máy chủ)', 'Tạm tắt bộ mã khuyến mãi', nd); bao(`km_cu:${b.id}`, true, nd);
+    const cu = q("SELECT * FROM km_bo WHERE bat = 1 AND (den = '' OR den >= ?)").all(ngayCua(Date.now())).map(b => ({ b, n: Math.max(0, sucChua(b) - Math.max(b.tinh, q('SELECT COUNT(*) n FROM km_dung WHERE bo = ?').get(b.id).n)) * giaLuot(b) })).sort((x, y) => y.n - x.n);
+    let tong = cu.reduce((s, x) => s + x.n, 0);
+    for (const { b, n } of cu) {
+      if (tong < canDuyet) break;
+      const nd = `Bộ #${b.id} "${b.ten}" có từ trước, còn có thể phát ${vi(n)} ${b.reward === 'chip' ? 'chip' : 'điểm'} mà chưa ai duyệt${n < canDuyet ? `, cộng các bộ cũ khác là ${vi(tong)},` : ''} nên đã tạm tắt. Bật lại ở trang Mã khuyến mãi thì phải có người thứ hai duyệt.`;
+      q('UPDATE km_bo SET bat = 0 WHERE id = ?').run(b.id); nk('qt', '(máy chủ)', 'Tạm tắt bộ mã', b.id, null, nd); audit('(máy chủ)', 'Tạm tắt bộ mã khuyến mãi', nd); bao(`km_cu:${b.id}`, true, nd); tong -= n;
     }
   });
   const dsMa = (dk, ts, gioiHan = 200, bo_ = 0) => q(`SELECT m.ma, m.bo, b.ten, b.reward, b.amount, m.chu, m.nhan, m.luot, m.han, m.khoa, m.at, (SELECT COUNT(*) FROM km_dung d WHERE d.ma = m.ma) daDung FROM km_ma m JOIN km_bo b ON b.id = m.bo ${dk} ORDER BY m.at DESC, m.ma LIMIT ? OFFSET ?`).all(...ts, gioiHan, bo_).map(x => ({ ...x, chu: ten(x.chu), nhan: ten(x.nhan) }));

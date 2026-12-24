@@ -135,6 +135,16 @@ const TINH = {
   leothap(g) { if (g.fell) return -g.bet; const r = { de: 4 / 3, vua: 3 / 2, kho: 2, ac: 3 }[g.lv]; return lech1(g.back, g.bet * (Math.round(9600 * r ** g.n) / 1e4)) - g.bet; },
   caothe(g) { const k = CT_HE.findIndex((_, i) => g.o.filter(x => x === i).length === 3); return lech1(g.back, g.bet * (CT_HE[k] || 0)) - g.bet; },
 };
+// Ban cuoc chung (g/ban.js): khong co van do, chi de lai cua dat cua van gan nhat (last) va ket qua o cuoi bang cau (hist). Tra ve tong nhan lai; undefined: ket qua la
+const RL_DO = new Set([1, 3, 5, 7, 9, 12, 14, 16, 18, 19, 21, 23, 25, 27, 30, 32, 34, 36]), RL = {
+  low: n => n && n < 19 ? 2 : 0, high: n => n > 18 ? 2 : 0, even: n => n && n % 2 === 0 ? 2 : 0, odd: n => n % 2 ? 2 : 0, red: n => RL_DO.has(n) ? 2 : 0, black: n => n && !RL_DO.has(n) ? 2 : 0,
+  d1: n => n && n < 13 ? 3 : 0, d2: n => n > 12 && n < 25 ? 3 : 0, d3: n => n > 24 ? 3 : 0, c1: n => n % 3 === 1 ? 3 : 0, c2: n => n % 3 === 2 ? 3 : 0, c3: n => n && n % 3 === 0 ? 3 : 0,
+};
+const BAN = {
+  longho: { cua: k => ['d', 't', 'h'].includes(k), tra: ({ d = 0, t = 0, h = 0 }, k) => ({ d: d * 2, t: t * 2, h: h * 13 + Math.floor(d / 2) + Math.floor(t / 2) })[k] },
+  baccarat: { cua: k => ['p', 'b', 't'].includes(k), tra: ({ p = 0, b = 0, t = 0 }, k) => ({ p: p * 2, b: b + Math.floor(b * 19 / 20), t: t * 10 + p + b })[k] },
+  roulette: { cua: k => Object.hasOwn(RL, k) || /^n([0-9]|[12][0-9]|3[0-6])$/.test(k), tra: (o, n) => Number.isInteger(n) && n >= 0 && n <= 36 ? tong(Object.entries(o).map(([k, v]) => v * (Object.hasOwn(RL, k) ? RL[k](n) : k === 'n' + n ? 36 : 0))) : undefined },
+};
 // Van do luc truoc (a) va chinh van do luc sau (b): nhung gi luat khong cho doi. Tra ve cau mo ta, '' la on
 const dau = (a, b) => bang(b.slice(0, a.length), a);
 const DO = {
@@ -201,7 +211,8 @@ function soi(cu, moi, { bu = 0, now = Date.now(), chinh = new Set(), sanh = {}, 
   return ra;
 }
 function soiVan(cu, moi, them, { bu, now, du, van, chinh, sanh, giaPhao, dev }) {
-  const ra = [], nho = them.filter(([g]) => laLuoi(moi.live[g])).length; // van dat duoi 10 chip khong tang so van: chi ban ca co
+  // Van dat duoi 10 chip khong tang so van: chi ban ca co. Lai lo cua dong phai vua voi muc dat duoi 10 (cao nhat 150 lan); me vua xong con do thi xem dung so chip da ban
+  const ra = [], nho = them.filter(([g, net], i) => { const b = moi.live[g]; return laLuoi(b) && net > -10 && net < 10 * 150 && !(b.done && b.bet >= 10 && them.findIndex(l => l[0] === g) === i); }).length;
   if (van >= 0 && van <= 20 && (them.length < van || them.length - van > nho)) ra.push(['so_van', `Số ván tăng ${van} nhưng lịch sử thêm ${them.length} dòng`]);
 
   // So chip: vi moi = vi cu + lai lo cac van + chip doi tu diem + chip cua van do cu - chip cua van do moi
@@ -245,6 +256,8 @@ function soiVan(cu, moi, them, { bu, now, du, van, chinh, sanh, giaPhao, dev }) 
     if (a.bet !== b.bet && id !== 'lieng') { sua(`mức đặt đổi từ ${a.bet} thành ${b.bet}`); continue; }
     const loi = chinh.has(id) && ['caothap'].includes(id) ? '' : DO[id]?.(a, b); if (loi) sua(loi);
   }
+  // Ban cuoc chung: van moi nao cung them mot ket qua vao bang cau
+  for (const id of Object.keys(BAN)) if (them.some(l => l[0] === id) && (!isObj(moi.live[id]) || bang(moi.live[id], cu.live[id]))) ra.push(['van_do', `${id}: có ván mới nhưng bảng cầu không thêm kết quả`]);
   for (const [id, b] of Object.entries(moi.live)) {
     if (!isObj(b) || (dev && b.dev) || bang(b, cu.live[id])) continue;
     if (laLuoi(b)) {
@@ -254,6 +267,13 @@ function soiVan(cu, moi, them, { bu, now, du, van, chinh, sanh, giaPhao, dev }) 
       const a = cu.live[id], tiep = mo(a) && laLuoi(a) && !them.some(l => l[0] === id && !b.done), cuCa = tiep ? tong(Object.values(a.got)) : 0;
       const maxBan = Math.max(b.shots * gia, tiep ? a.bet - (a.phi ?? 0) + Math.max(0, b.shots - a.shots + a.airN) * gia : 0), maxThu = Math.max(ca * vien * 150, tiep ? a.back + Math.max(0, ca - cuCa) * vien * 150 : 0);
       if (![b.bet, b.back, b.shots, b.air, b.airN, phi].every(nat) || b.air > b.bet || b.bet - phi > maxBan || ca > b.shots || b.back > maxThu) ra.push(['van_do', `${id}: số viên, số chip bắn và số chip thu không khớp nhau`, b.back - b.bet]);
+      // Dung cung mot me: chi so voi phan moi them tu lan luu truoc. Vien dang bay luc do (air) co the da trung hay duoc hoan. Me rong da dong la me khac
+      else if (mo(a) && laLuoi(a) && !(b.done && !b.shots) && them.filter(l => l[0] === id).length === (b.done ? 1 : 0)) {
+        const vienMoi = b.shots - a.shots + a.airN, banMoi = b.bet - phi - (a.bet - (a.phi ?? 0)) + a.air, thuMoi = b.back - a.back; // moi con ca tra nhieu nhat 150 lan muc, gia vien khong thap hon muc x min(1, gia phao)
+        if (banMoi < Math.max(0, vienMoi) || banMoi > Math.max(0, vienMoi) * gia || (thuMoi && ca <= cuCa) || thuMoi * Math.min(1, giaPhao[id] || 1) > banMoi * 150 || Object.entries(a.got).some(([k, n]) => (b.got[k] ?? 0) < n)) ra.push(['van_do', `${id}: chip bắn, chip thu thêm không khớp số viên và số cá mới của mẻ`, thuMoi]);
+      }
+      // Me sau me vua xong ma vien nao cung duoc hoan thi dong khong ghi lich su: dong moi nhat la cua me truoc
+      const l = them.find(l => l[0] === id); if (b.done && l && (b.shots || b.bet) && !chinh.has(id) && l[1] !== b.back - b.bet) ra.push(['sai_ket_qua', `${id}: mẻ ra ${vi(b.back - b.bet)} nhưng lịch sử ghi ${vi(l[1])}`, l[1] - b.back + b.bet]);
       continue;
     }
     const loi = chinh.has(id) && id === 'hainhip' ? '' : TU[id]?.(b, cu.live[id], mo(cu.live[id]) && them.filter(l => l[0] === id).length === (b.done ? 1 : 0)); if (loi) ra.push(['van_do', `${id}: ${loi}`]);
@@ -265,6 +285,13 @@ function soiVan(cu, moi, them, { bu, now, du, van, chinh, sanh, giaPhao, dev }) 
     if (id === 'pokerdoi' && mo(b) && !chinh.has(id) && (moiNhat || !mo(cu.live[id])) && !bang(b.he, PD_HE)) ra.push(['van_do', `${id}: ván mới chia mang bảng trả khác bảng đang chạy`]);
     // Baccarat khong co van do, chi giu cua dat cua van gan nhat (last). Chi xet khi lan luu nay co van moi: "van truoc" cu nam yen thi khong tinh
     if (id === 'baccarat' && sanh[id] && moiNhat && isObj(b.last)) { const la = ['p', 'b', 't'].filter(k => k in b.last && !ghepMuc(b.last[k], sanh[id])); if (la.length) ra.push(['dat_la', `${id}: đặt ${la.map(k => vi(+b.last[k] || 0)).join(', ')} không ghép được từ các mức của sảnh`]); }
+    // Cao Thap: thua mat muc dat, dung thi lay so dang giu lam tron xuong. La mo khong luu lai het nen khong biet van nao dang ra phai thua
+    if (id === 'caothap' && b.done && moiNhat && !chinh.has(id) && moiNhat[1] !== -b.bet && !(b.n > 0 && moiNhat[1] === Math.floor(b.pot) - b.bet)) ra.push(['sai_ket_qua', `${id}: đang giữ ${vi(Math.floor(b.pot))}, đặt ${vi(b.bet)} nhưng lịch sử ghi ${vi(moiNhat[1])}`, moiNhat[1] + b.bet]);
+    if (BAN[id] && moiNhat && !chinh.has(id)) {
+      const l = isObj(b.last) && Object.entries(b.last), hop = l && l.length && l.every(([k, v]) => BAN[id].cua(k) && nat(v)), kq = hop ? BAN[id].tra(b.last, Array.isArray(b.hist) ? b.hist.at(-1) : undefined) : undefined;
+      if (kq === undefined) ra.push(['van_do', `${id}: cửa đặt hoặc kết quả của ván gần nhất không đọc được`]);
+      else { const net = kq - tong(l.map(x => x[1])); if (net !== moiNhat[1]) ra.push(['sai_ket_qua', `${id}: ván ra ${vi(net)} nhưng lịch sử ghi ${vi(moiNhat[1])}`, moiNhat[1] - net]); }
+    }
     if (b.done && moiNhat && TINH[id] && !chinh.has(id)) {
       const kq = id === 'pokerdoi' && them.filter(l => l[0] === id).length === 1 ? TINH[id](b, pdHe) : TINH[id](b);
       if (kq !== moiNhat[1]) ra.push(['sai_ket_qua', `${id}: ván ra ${vi(kq)} nhưng lịch sử ghi ${vi(moiNhat[1])}`, moiNhat[1] - kq]);

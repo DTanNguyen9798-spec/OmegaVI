@@ -89,24 +89,24 @@ Hạt 7 và 99 cũng ra 0 ở ba dòng đầu. Cứ quá 20 ván trong một l�
 |---|---|---:|---|
 | Tăng chip | +1, +100, +10.000, +1.000.000 | 100% | |
 | | +1.000, giả là lượt quay ngày | 0% | mọi trò |
-| Khai thắng, không chơi | mức 100, đúng hệ số nhỏ hoặc cao nhất | 0% | mọi trò |
+| Khai thắng, không chơi | mức 100, đúng hệ số nhỏ hoặc cao nhất | 7% | 39 trò, trừ Bánh Xe, Baccarat, Rồng Hổ |
 | | kèm ván giả chép từ một ván thắng thật | 0% | mọi trò |
-| | số tùy ý 777.777 | 4% | 40 trò, trừ Tiến Lên và Phỏm |
+| | số tùy ý 777.777 | 11% | 37 trò, trừ Tiến Lên, Phỏm, Bánh Xe, Baccarat, Rồng Hổ |
 | | quá mức cao nhất 1% | 100% | |
-| Đổi mức đặt, ván chưa lưu giữa chừng | thắng x2, x10, x100 | 0%, 6%, 16% | mọi trò; chỉ bắt vài mẻ bắn cá vượt giá viên |
-| | thua còn 1/10 | 0% | mọi trò |
-| | nhân x10 trong lịch sử, quên sửa ván | 32% | trò không để lại đủ dữ liệu ván |
-| Đổi mức đặt, ván đã lưu giữa chừng | thắng x2, x10, x100 | 47%, 61%, 93% | chỉ 5 trò bắn cá |
+| Đổi mức đặt, ván chưa lưu giữa chừng | thắng x2, x10, x100 | 6%, 14%, 24% | mọi trò, trừ Bánh Xe, Baccarat, Rồng Hổ; bắt thêm vài mẻ bắn cá vượt giá viên |
+| | thua còn 1/10 | 8% | 39 trò, trừ Bánh Xe, Baccarat, Rồng Hổ |
+| | nhân x10 trong lịch sử, quên sửa ván | 80% | Tài Xỉu, Bầu Cua, Xóc Đĩa |
+| Đổi mức đặt, ván đã lưu giữa chừng | thắng x2, x10, x100 | 95%, 98%, 100% | vài mẻ ở Vực Sâu, Long Cung, Biển Băng |
 | | thua còn 1/10 | 100% | |
-| Đổi bài, kết quả | lật thua thành thắng, chỉ sửa chip và lịch sử | 28% | 30 trò; bắt ở Xì Dách, Liêng, Cào Thẻ, Poker Đổi Bài, Đếm Lá, Tiến Lên, Phỏm, Tài Xỉu Hai Nhịp, Leo Tháp, Thuyền, Kho Báu, Diều |
+| Đổi bài, kết quả | lật thua thành thắng, chỉ sửa chip và lịch sử | 49% | 22 trò; bắt hết ở bốn trò bắn cá (trừ Vực Sâu), Cao Thấp, Bánh Xe, Baccarat, Rồng Hổ, Xì Dách, Liêng, Cào Thẻ, Poker Đổi Bài, Đếm Lá, Tiến Lên, Phỏm, Tài Xỉu Hai Nhịp, Leo Tháp, Thuyền, Kho Báu, Diều |
 | | thay cả ván bằng ván thắng, chưa lưu giữa chừng | 0% | mọi trò |
-| | thay cả ván bằng ván thắng, đã lưu giữa chừng | 90% | chỉ 5 trò bắn cá |
-| | ván đang dở, thay bằng ván dở khác cùng mức | 75% | hầu hết trò nhiều bước, khi ván thay trông như một nước đi tiếp hợp lệ |
+| | thay cả ván bằng ván thắng, đã lưu giữa chừng | 93% | chỉ 5 trò bắn cá |
+| | ván đang dở, thay bằng ván dở khác cùng mức | 77% | 9 trong 15 trò nhiều bước, khi ván thay trông như một nước đi tiếp hợp lệ |
 | | lật ván dở rồi che bằng một ván nữa trong cùng lần lưu | 0% | cả 16 trò nhiều bước thử được |
 | | sửa ván trong bảng điều khiển trước khi kịp lưu | 41% | 10 trong 17 trò |
 | Giấu ván thua | trả lại chip, xóa dòng thua, xóa ván dở, sửa dòng cũ, nạp ví cũ lùi 1, 5, 20 ván | 100% | |
 | Gộp một lần lưu | bỏ các ván thua trong lô 5 hoặc 15 ván thật | 0% | mọi trò |
-| | bịa 5 hoặc 20 ván thắng nhỏ | 0% | mọi trò |
+| | bịa 5 hoặc 20 ván thắng nhỏ | 7% | 39 trò, trừ Bánh Xe, Baccarat, Rồng Hổ |
 | | bịa 21 hoặc 50 ván | 100% | nhưng ván thật cũng bị ghi y như vậy |
 
 Theo trò (số lần bắt trên số lần thử, gộp mọi mức nên chỉ để so các trò với nhau):
@@ -123,7 +123,7 @@ Theo trò (số lần bắt trên số lần thử, gộp mọi mức nên chỉ
 | Vòng Quay Lộc | 15/75 | 0/33 | 0/30 | 30/90 | 0/80 |
 | Cào Thẻ | 15/75 | 4/21 | 15/30 | 30/90 | 0/76 |
 | Poker Đổi Bài | 15/75 | 15/25 | 37/78 | 30/79 | 0/163 |
-| Cao Thấp | 15/75 | 19/38 | 23/78 | 30/90 | 0/126 |
+| Cao Thấp | 15/75 | 26/38 | 38/78 | 30/90 | 0/126 |
 | Xóc Đĩa | 15/75 | 0/15 | 0/30 | 30/90 | 0/79 |
 | Tiến Lên Đếm Lá | 15/75 | 19/34 | 41/78 | 30/90 | 0/177 |
 | Tiến Lên | 30/75 | 16/26 | 41/78 | 30/89 | 0/194 |
@@ -145,18 +145,18 @@ Theo trò (số lần bắt trên số lần thử, gộp mọi mức nên chỉ
 | Thuyền Vượt Sóng | 15/75 | 31/59 | 36/78 | 30/90 | 0/150 |
 | Đảo Kho Báu | 15/75 | 21/35 | 40/78 | 30/90 | 0/144 |
 | Diều Gặp Gió | 15/75 | 6/21 | 30/63 | 30/90 | 0/100 |
-| Bánh Xe Vịnh | 15/75 | 0/19 | 0/30 | 30/80 | 0/85 |
-| Baccarat | 15/75 | 0/16 | 0/30 | 30/90 | 0/74 |
-| Rồng Hổ | 15/75 | 0/34 | 0/30 | 30/90 | 0/81 |
+| Bánh Xe Vịnh | 60/75 | 19/19 | 15/30 | 60/80 | 0/85 |
+| Baccarat | 60/75 | 16/16 | 16/30 | 60/90 | 0/74 |
+| Rồng Hổ | 60/75 | 34/34 | 15/30 | 60/90 | 0/81 |
 | Sicbo | 15/75 | 0/27 | 0/30 | 30/84 | 0/79 |
 | Keno | 15/75 | 0/16 | 0/30 | 30/85 | 0/79 |
-| Mẻ Lưới Đầy | 15/75 | 24/73 | 29/78 | 30/81 | 0/162 |
-| Sông Nước Miền Tây | 15/75 | 29/73 | 29/78 | 30/86 | 0/144 |
-| Vực Sâu | 15/75 | 34/84 | 26/78 | 30/90 | 0/165 |
-| Long Cung | 15/75 | 32/77 | 26/78 | 30/89 | 0/160 |
-| Biển Băng | 15/75 | 27/69 | 26/78 | 30/89 | 0/152 |
+| Mẻ Lưới Đầy | 15/75 | 41/73 | 46/78 | 30/81 | 0/162 |
+| Sông Nước Miền Tây | 15/75 | 44/73 | 46/78 | 30/86 | 0/144 |
+| Vực Sâu | 15/75 | 55/84 | 42/78 | 30/90 | 0/165 |
+| Long Cung | 15/75 | 53/77 | 45/78 | 30/89 | 0/160 |
+| Biển Băng | 15/75 | 43/69 | 45/78 | 30/89 | 0/152 |
 
-Tăng chip và Giấu ván thua không khác nhau giữa các trò. Trò nhiều bước bắt được nhiều hơn vì để lại bài trong `w.live`; trò một lệnh gần như không để lại gì để đối chiếu.
+Tăng chip và Giấu ván thua không khác nhau giữa các trò. Trò nhiều bước bắt được nhiều hơn vì để lại bài trong `w.live`; Bánh Xe, Baccarat, Rồng Hổ để lại cửa đặt và bảng cầu nên cũng tính lại được; các trò một lệnh khác gần như không để lại gì để đối chiếu.
 
 **Về nguyên tắc không bắt được ở LIVE.** Trình duyệt tự rút kết quả và tự báo, nên bản lưu gian có thể giống hệt bản lưu của người may mắn:
 

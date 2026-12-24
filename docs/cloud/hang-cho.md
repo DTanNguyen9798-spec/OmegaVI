@@ -14,12 +14,9 @@ C. Các trò còn lại: đối chiếu đặc tả và dựng hình mới, mỗ
 Cập nhật 24/12, 22:35 giờ VN (ca-2412-1415). Mỗi việc một nhóm file riêng nên giao song song được. Việc đụng chip, quyền: một agent sửa mỗi lúc, agent khác review trước khi push. Chữ mới gộp vào `g/en.js`, `g/ngu*.js` một lần ở cuối.
 
 Đang làm trong ca này (phần dở nằm ở nhánh `claude/elegant-edison-4l7sor`):
-- 60 người dùng chung một mạng đăng nhập ĐÚNG cùng lúc thì 30 người bị báo "Đợi 15 phút" (cả LIVE, có từ trước). File: `server.js`.
-- Vá chỗ sót của `soi.js` (việc 6 bên dưới).
 - Soi nốt giao diện 5 ngôn ngữ còn lại (bn, zhcn, zhtw, pap, ko); trang `/toi` tính lại kết quả theo luật trò và có bản dịch.
 
 Còn lại:
-6. Vá chỗ sót của `soi.js` (đo 24/12 bằng `tai/do-soi.js`, xem `docs/chong-an-gian.md`; chỉ ghi nhận, không trừ chip). Năm chỗ, đã thử không báo nhầm trừ khi ghi chú: (a) bắn cá, mẻ đã xong thì lãi lỗ trong lịch sử phải bằng `b.back - b.bet`; (b) Cao Thấp chưa tính lại kết quả: lãi lỗ chỉ được là `-bet` hoặc `floor(pot) - bet`; (c) Bánh Xe, Baccarat, Rồng Hổ tính lại từ `last` và phần tử cuối của `hist`; (d) bắn cá, mẻ đang tiếp: chip bắn và thu thêm phải khớp số viên, số cá mới, chỉ áp khi đúng cùng một mẻ; (e) ngoại lệ `nho` miễn mọi dòng bắn cá, chỉ nên miễn mức dưới 10 chip (chưa thử).
 8. Trang `/toi` chưa tính lại kết quả theo luật từng trò, chỉ kiểm hạt và dãy số.
 11. Marketing mô phỏng (DEV): chiến dịch, kênh, ngân sách, chi phí mỗi người mới. Không giúp người chơi trực tiếp nên xếp cuối.
 - Hình rồng, phượng ở bảng quảng cáo (1,7 MB): nén lại thì xấu đi rõ, giữ nguyên. Muốn nhẹ hơn thì xuất lại từ `assets/generated/nguon/linhthu*.py`.
@@ -101,6 +98,7 @@ Trả lời được câu nào thì trả lời; chưa trả lời thì việc k
 - 24/12 (cloud): Opus review Đua Thú: không thấy lỗi chip (máy chủ DEV rút thứ hạng, gửi song song và gửi lại không tính hai lần, tỉ lệ trả đếm lại từ luật máy chủ 95,2 đến 96%). Sửa một lỗi hiển thị khi quản trị bật hũ: số dư đã gồm tiền hũ, tin nổ hũ và biển thắng hiện khi còn đang đua; nay đợi đua xong (`g/duathu.js`, `dev/choi.js`, `g/tile.js`). Thêm test ở `test/duathu.test.js`, `test/choi.test.js`.
 
 ## Đã tự chọn
+- 24/12 tối, đăng nhập (cả LIVE): nhiều người chung một mạng đăng nhập đúng cùng lúc thì xếp hàng chờ, không còn báo "Đợi 15 phút". Mạng đã gõ sai từ 15 lần trở lên thì hết lượt vẫn phải đợi như cũ.
 - 24/12 tối, giới hạn thua mỗi ngày (DEV): tính đặt trừ trả trong ngày, chip trong ván dở tính như đã thua; đang lời thì được thua cả phần lời cộng mức đã đặt; nổ hũ, quà, mã không tính là thắng.
 - 24/12 tối, nổ hũ Casino Live (DEV, mặc định tắt): bật hũ một trò là bật luôn bàn Live cùng tên, kể cả bàn VIP. Mỗi người mỗi ván một lượt, nhà trả, không ai góp hũ.
 - 24/12 tối, hạn mức quản trị (DEV): trần phát mỗi ngày của điểm danh, quà chào, vòng quay tính bằng 30 ngày; tạo hay nâng bộ mã khuyến mãi cũng tính vào hạn mức 2 triệu và mức 10 triệu cần người thứ hai. Đại lý vẫn tạo được mã trong bộ cũ có từ trước mà không ai duyệt: bạn nên tắt bộ cũ nào quá lớn.

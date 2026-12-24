@@ -81,3 +81,19 @@ test('doi mat khau, xoa tai khoan khi hang day: 503 thi khong mat luot thu, theo
   }
   assert.ok(tu > 0, 'chưa gặp 503'); const d = await m.goi('matkhau', { uid: r0.j.user.id, cu: pass, moi: 'mat-khau-moi-22' }, ip, r0.ck); assert.equal(d.st, 200, JSON.stringify(d.j));
 });
+
+test('60 nguoi dang nhap DUNG cung luc tu mot IPv4: khong ai bi bao doi 15 phut, thu lai theo so giay thi ai cung vao; do mat khau song song van chi duoc 30 lan moi mang', async t => {
+  const m = await mo(t), pass = 'mat-khau-thu-1', ip = '6.6.6.6', ds = Array.from({ length: 60 }, (_, i) => 'quan_' + i); const dk = await Promise.all(ds.map((name, i) => m.goi('register', { name, pass }, `3.3.${i}.3`))); assert.ok(dk.every(r => r.st === 200));
+  let dau = 0, cho = 0; await Promise.all(ds.map(async name => { for (let i = 0; i < 40; i++) { const r = await m.goi('login', { name, pass }, ip); if (r.st === 200) { dau += i === 0; return; } assert.equal(r.st, 503, JSON.stringify(r.j)); assert.ok(r.j.cho >= 1 && r.j.cho <= 15); cho++; await nghi(r.j.cho * 60); } assert.fail(name + ' khong vao duoc'); }));
+  assert.ok(dau >= 30 && cho > 0, `${dau} ${cho}`);
+  // Do song song: dung 30 lan bam, phan con lai 503 roi 429; dung mat khau luc nay cung bi chan
+  const sai = () => Promise.all(Array.from({ length: 80 }, (_, i) => m.goi('login', { name: 'quan_' + i % 60, pass: 'sai-mat-khau' }, '6.6.6.7'))), l = [...await sai(), ...await sai(), ...await sai()], n = s => l.filter(r => r.st === s).length;
+  assert.equal(n(401), 30); assert.ok(n(503) > 0 && n(429) > 0); assert.equal(n(401) + n(503) + n(429), 240); assert.equal((await m.goi('login', { name: 'quan_1', pass }, '6.6.6.7')).st, 429); assert.equal((await m.goi('login', { name: 'quan_1', pass }, '6.6.6.8')).st, 200);
+});
+test('mang quan tri quen het han sau 30 ngay ke ca khi may khong mo lai', async t => {
+  const m = await mo(t, { loginName: 2 }), { setAdmin } = require('../server.js'), pass = 'mat-khau-thu-1', vao = (ip, p = pass) => m.goi('admin/login', { name: 'sep', pass: p }, ip).then(r => r.st), that = Date.now; t.after(() => { Date.now = that; }); await setAdmin(m.app, 'sep', pass);
+  assert.equal(await vao('9.1.1.1'), 200); const pha = async () => { for (const i of [2, 3, 4]) await vao('9.1.2.' + i, 'sai-mat-khau'); };
+  await pha(); assert.equal(await vao('9.1.3.1'), 429, 'mang la: dinh tran theo ten'); assert.equal(await vao('9.1.1.1'), 200, 'mang quen');
+  Date.now = () => that() + 31 * 864e5; await pha(); assert.equal(await vao('9.1.1.1'), 429, 'qua 30 ngay thi la mang la');
+  Date.now = () => that() + 31 * 864e5 + 16 * 60000; assert.equal(await vao('9.1.1.1'), 200); await pha(); assert.equal(await vao('9.1.1.1'), 200, 'vao lai thi quen lai');
+});

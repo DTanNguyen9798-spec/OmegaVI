@@ -252,6 +252,7 @@ function limiter() {
       if (e.n >= max) throw new Err(429, `Thử quá nhiều lần. Đợi ${Math.ceil((e.until - now) / 60000)} phút rồi thử lại.`);
       e.n++;
     },
+    dem: key => { const e = m.get(key); return e && e.until >= Date.now() ? e.n : 0; },
     refund(key) { const e = m.get(key); if (e?.n) e.n--; },
   };
 }
@@ -297,20 +298,29 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
   const adminOf = c => { const id = uidOf(c, 'a'); return id && q('SELECT id, name, vai FROM admins WHERE id = ?').get(id); };
 
   // Mang ma quan tri dang nhap thanh cong trong 30 ngay qua: co lan bam rieng, va khong dinh tran chung theo ten, de nguoi co nhieu mang khong khoa duoc quan tri o ngoai. Khong tra ra dau ca
-  const quenQt = new Set(q("SELECT detail FROM audit WHERE action = 'Đăng nhập' AND at > ? ORDER BY id DESC LIMIT 2000").all(Date.now() - 30 * DAY).filter(x => x.detail.startsWith('Từ ')).map(x => PT.mang(x.detail.slice(3))));
+  const QUEN = 30 * DAY, quenQt = new Map(); // mang -> lan vao gan nhat; xet han luc dung, vi may co the chay nhieu thang khong mo lai
+  for (const x of q("SELECT at, detail FROM audit WHERE action = 'Đăng nhập' AND at > ? ORDER BY id DESC LIMIT 2000").all(Date.now() - QUEN)) { const k = x.detail.startsWith('Từ ') && PT.mang(x.detail.slice(3)); if (k && !quenQt.has(k)) quenQt.set(k, x.at); }
   // Goi truoc khi tru luot thu, captcha: hang dong thi 503 ngay, khong mat gi. Tra ve cac thu checkPass, hashPass can de xep dung lan, dung mang
-  function xepBam(c, kind) { const mang = PT.mang(c.ip), lan = kind === 'dk' ? 'dk' : kind !== 'a' ? 'dn' : quenQt.has(mang) ? 'quen' : 'qt'; BAM.xem(lan, mang, LIM.bamMang); return { lan, mang, toiDa: LIM.bamMang, res: c.res }; }
+  function xepBam(c, kind) { const mang = PT.mang(c.ip), lan = kind === 'dk' ? 'dk' : kind !== 'a' ? 'dn' : Date.now() - (quenQt.get(mang) ?? -Infinity) < QUEN ? 'quen' : 'qt'; BAM.xem(lan, mang, LIM.bamMang); return { lan, mang, toiDa: LIM.bamMang, res: c.res }; }
 
   // --- dang nhap: dem truoc khi bam de gui song song khong lach duoc ---
+  // Luot cua mang (loginIp) gom ca lenh dang cho bam. Ca quan ca phe vao dung cung luc thi het luot vi dang cho chu khong vi sai: bao 503 kem so giay, trang tu thu lai.
+  // Khong nhan them lenh nao nen tong so lan bam chua biet dung sai van khong qua loginIp. Mang da sai tu nua muc tro len thi van 429
+  const dangVao = new Map(), CHO_VAO = 3;
   async function login(c, kind) {
     const { name, pass } = c.body;
     if (typeof name !== 'string' || typeof pass !== 'string' || name.length > 60 || pass.length > 128) bad('Sai tên hoặc mật khẩu.');
     const key = name.normalize('NFKC').trim().toLowerCase();
     const bam = xepBam(c, kind);
     const keys = [[`${kind}ip:${PT.mang(c.ip)}`, LIM.loginIp], [`${kind}ni:${PT.mang(c.ip)}:${key}`, LIM.login], ...(bam.lan === 'quen' ? [] : [[`${kind}n:${key}`, LIM.loginName]])];
+    const kIp = keys[0][0], cho = dangVao.get(kIp) ?? 0, daDung = lim.dem(kIp);
+    if (daDung >= LIM.loginIp && (daDung - cho) * 2 < LIM.loginIp) throw new Err(503, 'Đang có nhiều người cùng vào. Đợi vài giây rồi thử lại.', { cho: CHO_VAO });
     keys.forEach(([k, n]) => lim.take(k, n, 15 * 60000));
     const table = kind === 'p' ? 'players' : 'admins', row = q(`SELECT * FROM ${table} WHERE key = ?`).get(key);
-    if (!await checkPass(pass, row, bam)) {
+    dangVao.set(kIp, cho + 1); let dung;
+    try { dung = await checkPass(pass, row, bam); } catch (e) { if (e instanceof Err) keys.forEach(([k]) => lim.refund(k)); throw e; } // chua bam (hang day, khach dong trang) thi chua doan duoc gi
+    finally { const n = dangVao.get(kIp) - 1; if (n) dangVao.set(kIp, n); else dangVao.delete(kIp); }
+    if (!dung) {
       pt.nguoiSai(); if (kind === 'a' && row) { audit(row.name, 'Đăng nhập sai', `Từ ${c.ip}`); pt.saiQuanTri(c, row.name); }
       throw new Err(401, 'Sai tên hoặc mật khẩu.');
     }
@@ -448,7 +458,7 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
     }),
 
     'GET /api/admin/me': pub(0, c => { const a = adminOf(c); return { admin: a?.name ?? null, moiTruong: MOI, ...(a && { vai: a.vai, quyen: PT.quyenCua(a.vai), cai2: pt.thieu2(a) || undefined }) }; }),
-    'POST /api/admin/login': pub(4096, async c => { const a = await login(c, 'a'); audit(a.name, 'Đăng nhập', `Từ ${c.ip}`); quenQt.add(PT.mang(c.ip)); return { admin: a.name, vai: a.vai, quyen: PT.quyenCua(a.vai), cai2: pt.thieu2(a) || undefined }; }),
+    'POST /api/admin/login': pub(4096, async c => { const a = await login(c, 'a'); audit(a.name, 'Đăng nhập', `Từ ${c.ip}`); quenQt.set(PT.mang(c.ip), Date.now()); return { admin: a.name, vai: a.vai, quyen: PT.quyenCua(a.vai), cai2: pt.thieu2(a) || undefined }; }),
     'POST /api/admin/logout': admin(c => { endSession(c, 'a'); audit(c.admin.name, 'Đăng xuất', ''); return {}; }),
     'GET /api/admin/config': admin(() => voiDau(cfg())),
     'POST /api/admin/promo': admin(c => {

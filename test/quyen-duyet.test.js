@@ -389,6 +389,13 @@ test('DEV nâng cấp: bộ mã cũ vượt mức cần duyệt bị tạm tắt
   await m.app.close(); const k = taoDev({ dir, limits: lim }); assert.equal(k.q('SELECT bat FROM km_bo WHERE id = ?').get(lon).bat, 1, 'đã duyệt thì mở máy lại không bị tắt nữa'); m.app.close = () => k.close();
 });
 
+test('DEV nâng cấp: nhiều bộ mã cũ nhỏ cộng lại vượt mức thì tắt từ bộ lớn nhất cho tới khi dưới mức; bộ hết hạn không tính; mở máy lại không tắt thêm', async t => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'qd-')); t.after(() => fs.rmSync(dir, { recursive: true, force: true })); const mo2 = () => taoDev({ dir, limits: { canDuyet: 100000 } }); let app = mo2();
+  const them = (ten, luot, den = '', tinh = 0) => app.q("INSERT INTO km_bo(ten, reward, amount, luot, moiDaiLy, tong, moiNguoi, tu, den, chiNhanh, bat, caps, dl, at, tinh) VALUES(?, 'chip', 100, ?, 5, 1, 1, '', ?, 0, 1, '[]', '[]', 1, ?)").run(ten, luot, den, tinh);
+  for (const [i, luot] of [400, 990, 300, 500, 200].entries()) them('Bộ ' + i, luot); them('Hết hạn', 5000, '2026-01-01'); them('Đã duyệt', 5000, '', 5000); await app.close();
+  for (let lan = 0; lan < 3; lan++) { app = mo2(); assert.deepEqual(app.q('SELECT ten FROM km_bo WHERE bat = 0 ORDER BY id').all().map(x => x.ten), ['Bộ 1', 'Bộ 3']); assert.equal(app.q("SELECT COUNT(*) n FROM audit WHERE action = 'Tạm tắt bộ mã khuyến mãi'").get().n, 2); await app.close(); }
+});
+
 test('DEV: hai quản trị cùng sửa một sự kiện: trang cũ không đè lên bản vừa đổi; trang quản trị gửi lại dấu', async t => {
   const m = await mo(t), a = await m.quan('sep'), b = await m.quan('pho'), lay = async (c, id) => (await c('GET', 'admin/config')).j.promos.find(x => x.id === id), gui = (c, promo) => c('POST', 'admin/promo', { promo }), kho = id => JSON.parse(m.app.q('SELECT json FROM config').get().json).promos.find(x => x.id === id);
   const tao = await gui(a, { on: true, type: 'gift', title: 'Quà chung', desc: '', reward: 'chip', amount: 100, start: '', end: '', goal: 1, suat: 10 }); assert.equal(tao.st, 200); const id = tao.j.promos[0].id;
