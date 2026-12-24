@@ -784,6 +784,7 @@ phí #|cuota #
 Đang dùng pháo|Cañón activado
 Đang chờ máy chủ, súng tạm dừng|Esperando al servidor, arma en pausa
 Giá pháo vừa đổi. Bấm Đổi Pháo lại để xem giá mới.|El precio del cañón acaba de cambiar. Pulsa Usar cañón de nuevo para ver el nuevo precio.
+Mức của sảnh đã đổi, hãy chọn chip và đặt lại từ đầu|Las apuestas de la sala han cambiado. Elige tus fichas y vuelve a apostar desde el principio
 Mức đạn này không còn trong sảnh. Đóng trò rồi mở lại.|Esta apuesta ya no está en la sala. Cierra el juego y vuelve a abrirlo.
 Chưa đổi sang pháo.|Aún no has cambiado al cañón.
 mỗi viên # chip|# fichas por disparo
@@ -1735,6 +1736,32 @@ Không có quyền|Sin permiso
 Súng và đạn|Armas y munición
 Bấm Quên mật khẩu ở sảnh.|Pulsa «Olvidé mi contraseña» en el lobby.
 Dùng mã khôi phục được cấp lúc tạo tài khoản, hoặc gửi yêu cầu để người quản lý duyệt.|Usa el código de recuperación que recibiste al crear la cuenta o envía una solicitud para que un administrador la apruebe.
+Chẵn #|Par #
+Lẻ #|Impar #
+# đỏ #|# rojas #
+# trắng #|# blancas #
+# cột|# rodillos
+hệ số nhân #|multiplicador #
+(làm tròn)|(redondeado)
+Lượt đầu|Primera tirada
+Tự quay|Giro auto
+Số lượt|Número de giros
+Lỗ tối đa (chip)|Pérdida máxima (fichas)
+Không giới hạn|Sin límite
+Dừng khi vào vòng thưởng|Parar en ronda de bonus
+Dừng khi thắng lớn (từ # lần mức đặt)|Parar con gran premio (# veces la apuesta o más)
+Bắt đầu tự quay|Iniciar giro auto
+Dừng tự quay: đã vào vòng thưởng.|Giro auto detenido: ronda de bonus.
+Tạm dừng tự quay: đang chờ lưu lên máy chủ.|Giro auto en pausa: esperando guardar en el servidor.
+Dừng tự quay: thắng lớn.|Giro auto detenido: gran premio.
+Dừng tự quay: chạm mức lỗ đã chọn.|Giro auto detenido: límite de pérdida alcanzado.
+Đàn cá xếp hình!|¡Formación de peces!
+Số viên|Número de tiros
+Dừng khi số dư còn|Parar cuando el saldo sea
+Để # là không dừng theo số dư.|Deja # para no parar por saldo.
+Bắn|Disparar
+Số dư đã tới mức dừng, tự bắn đã tắt|El saldo llegó a tu límite, tiro automático apagado
+: chọn số viên (mặc định #) và mức số dư để dừng, mỗi viên vẫn trừ chip như thường.|: elige los tiros (# por defecto) y el saldo para parar; cada tiro sigue costando fichas.
 Quên mật khẩu?|¿Olvidaste tu contraseña?
 Có yêu cầu đặt lại mật khẩu tài khoản của bạn.|Hay una solicitud para restablecer la contraseña de tu cuenta.
 Xem ngay|Ver ahora

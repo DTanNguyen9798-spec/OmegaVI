@@ -43,7 +43,7 @@ html dialog:is(.g-caoboi,.g-movang,.g-rongbien,.g-xuongkeo) #body{max-width:1160
   .qy-nv{position:absolute;z-index:0;right:100%;bottom:-16px;height:min(46vh,370px);margin:0 -46px 0 0}
   .qy-nv canvas{left:auto;right:7%;translate:none;bottom:0;width:120%;height:100%}
   .qy-board{left:92px}
-  .qy>.msg,.qy>.chips,.qy>.qy-btns{padding-left:184px}
+  .qy>.msg,.qy>.chips,.qy>.qy-btns,.qy>.tq-tinh{padding-left:184px}
 }
 @media(min-width:1000px) and (min-height:560px) and (max-width:1160px){.qy5 .qy-board,.qy6 .qy-board{max-width:min(calc(100% - 184px),max(300px,calc((100dvh - 358px)*1.5)))}}
 

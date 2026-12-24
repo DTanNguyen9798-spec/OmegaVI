@@ -102,3 +102,17 @@
   #dlg.g-baucua .chips button{width:42px;height:42px}
   #dlg.g-baucua .msg{margin:3px 0}
 }
+
+/* nan bat va dai lich su */
+#dlg.g-baucua .vls{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 12px;margin:6px auto 0;color:#e8d3a4;font-size:12.5px}
+#dlg.g-baucua .vls label{display:flex;align-items:center;gap:6px;min-height:32px;font-weight:800;font-size:14px}
+#dlg.g-baucua .vls input{width:20px;height:20px;accent-color:#e9b04a}
+#dlg.g-baucua .vls .dai{display:flex;justify-content:center;gap:3px;max-width:100%;overflow:hidden}
+#dlg.g-baucua .vls .tk{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px 9px;padding:1px 10px;border-radius:12px;background:#0a0504c4}
+#dlg.g-baucua .vls .tk span{display:flex;align-items:center;gap:2px;font-weight:800;white-space:nowrap}
+#dlg.g-baucua .busy .vls .dai i:last-child,#dlg.g-baucua .busy .vls .tk{visibility:hidden}
+#dlg.g-baucua .vls .dai i{display:flex;flex-direction:column;padding:2px;border-radius:8px;background:#0a0504d0;box-shadow:0 0 0 1px #c99a4e66}
+#dlg.g-baucua .vls .dai i:last-child{box-shadow:0 0 0 1.5px #ffd98a}
+#dlg.g-baucua .vls img{width:16px;height:16px}
+#dlg.g-baucua #body.busy.nan .batup{animation:tx-lac .9s both;opacity:1;pointer-events:auto;touch-action:none;cursor:grab}
+@media (max-height:480px) and (orientation:landscape){#dlg.g-baucua .vls{margin-top:3px;gap:2px 8px}#dlg.g-baucua .vls .dai i{flex-direction:row}#dlg.g-baucua .vls img{width:12px;height:12px}}

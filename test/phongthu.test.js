@@ -1,11 +1,13 @@
 // Phong thu: thu tan cong that tren may chu tam o may nay. Giai thich tung duong: docs/phong-thu.md
 const test = require('node:test'), assert = require('node:assert'), http = require('node:http'), fs = require('node:fs'), os = require('node:os'), path = require('node:path'), { spawnSync } = require('node:child_process');
 const { create, setAdmin, openDb, blank } = require('../server.js'), { taoDev } = require('../dev.js'), PT = require('../phongthu.js'), { soi } = require('../soi.js');
-const MK = 'mat-khau-thu-1', tam = t => { const d = fs.mkdtempSync(path.join(os.tmpdir(), 'pt-')); t.after(() => fs.rmSync(d, { recursive: true, force: true })); return d; };
+// Windows: tep co so du lieu vua dong co the con bi giu mot luc. Chi bo qua dung ba ma loi nay va chi o buoc don thu muc tam
+const donTam = d => { try { fs.rmSync(d, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 }); } catch (e) { if (!['EPERM', 'EBUSY', 'ENOTEMPTY'].includes(e.code)) throw e; } };
+const MK = 'mat-khau-thu-1', tam = t => { const d = fs.mkdtempSync(path.join(os.tmpdir(), 'pt-')); t.after(() => donTam(d)); return d; };
 
 async function mo(t, o = {}, tao = create) {
   const dir = o.dir ?? fs.mkdtempSync(path.join(os.tmpdir(), 'pt-')), app = tao({ dir, ...o, limits: { register: 1000, ...o.limits } }); let dong = false;
-  await new Promise(r => app.server.listen(0, '127.0.0.1', r)); const tat = async () => { if (!dong) { dong = true; await app.close(); } }; t.after(async () => { await tat(); if (!o.dir) fs.rmSync(dir, { recursive: true, force: true }); });
+  await new Promise(r => app.server.listen(0, '127.0.0.1', r)); const tat = async () => { if (!dong) { dong = true; await app.close(); } }; t.after(async () => { await tat(); if (!o.dir) donTam(dir); });
   const port = app.server.address().port, origin = `http${o.https ? 's' : ''}://127.0.0.1:${port}`;
   const raw = (m, p, h = {}, b) => new Promise((ok, no) => { const r = http.request({ host: '127.0.0.1', port, method: m, path: p, headers: { ...(m === 'GET' ? {} : { origin, 'content-type': 'application/json' }), ...h }, agent: false }, s => { let d = ''; s.on('data', x => d += x); s.on('end', () => ok({ st: s.statusCode, h: s.headers, j: (() => { try { return JSON.parse(d); } catch { return null; } })() })); }); r.on('error', no); r.end(m === 'GET' ? undefined : JSON.stringify(b ?? {})); });
   const khach = (h = {}) => { let ck = ''; return async (m, p, b) => { const r = await raw(m, '/api/' + p, { cookie: ck, ...h }, b), s = (r.h['set-cookie'] || []).map(x => x.split(';')[0]); if (s.length) ck = s.join('; '); return r; }; };

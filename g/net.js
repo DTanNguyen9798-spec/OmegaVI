@@ -3,7 +3,10 @@
 (() => {
   if (!('api' in (document.documentElement?.dataset || {}))) return;
   let khoa = null; // vi khoa o may chu: { cai, ve } la cac muc duoc luu, con lai chi may chu doi (vi.js)
-  let cur = null, ver = 0, guest = '', sent = '', dirty = false, timer = 0, busy = '', line = Promise.resolve(), cfgText = '';
+  let cur = null, ver = 0, guest = '', sent = '', dirty = false, timer = 0, busy = '', line = Promise.resolve(), cfgText = '', loi = false, daLuu = 0;
+  // Tu quay tam dung khi ban luu chua len duoc may chu: qua 20 van mot lan luu thi soi.js ghi nghi van (mat mang that)
+  // Khong con gi cho gui (may chu tu choi 400, da gui luc pagehide) thi khong cho, keo ket mai
+  window.chuaLuu = () => !!cur && (dirty || busy === 'save') && (loi || w.played - daLuu >= 10);
   // Cai dat cua may (tieng, chuyen dong) thi giu, con lai ve 0
   const blank = () => ({ ...('music' in w && { music: w.music }), ...('vol' in w && { vol: w.vol }), free: 0, paid: 0, locked: 0, chip: 0, day: '', spun: '', streak: 0, fav: [], sound: w.sound, calm: w.calm, played: 0, log: [], live: {}, spins: 0, claims: {}, prog: {} });
   const banLuu = () => { if (!khoa) return w; const lay = (o, ks) => Object.fromEntries(ks.filter(k => o?.[k] !== undefined).map(k => [k, o[k]])); return { ...lay(w, khoa.cai), live: lay(w.live, khoa.ve) }; };
@@ -55,7 +58,7 @@
   function adopt(r) {
     const moi = cur?.id !== r.user.id; // vua dang nhap, hay mo lai sanh khi da dang nhap
     if (!cur) guest = JSON.stringify(w);
-    cur = r.user; ver = r.ver; w = { ...blank(), ...r.w }; dirty = false; sent = chup(); stopTimer();
+    cur = r.user; ver = r.ver; w = { ...blank(), ...r.w }; dirty = false; sent = chup(); loi = false; daLuu = w.played; stopTimer();
     show(cur.name);
     if (moi) window.skVao?.();
   }
@@ -88,12 +91,13 @@
     stopTimer();
     while (cur && dirty) {
       busy = 'save';
-      const r = await api('PUT', 'save', payload(ver));
+      const goi = payload(ver), van = w.played;
+      const r = await api('PUT', 'save', goi);
       busy = '';
-      if (r.ok) { ver = Math.max(ver, r.ver); if (all) continue; return; }
+      if (r.ok) { ver = Math.max(ver, r.ver); loi = false; daLuu = van; if (all) continue; return; }
       if (refused(r)) return;
       if (r.status === 400 || r.status === 413) return toast(`Chưa lưu được: ${r.error}`);
-      dirty = true; sent = ''; toast('Mất kết nối máy chủ. Sẽ tự lưu lại, bạn đừng đóng trang.');
+      dirty = true; loi = true; sent = ''; toast('Mất kết nối máy chủ. Sẽ tự lưu lại, bạn đừng đóng trang.');
       stopTimer(); later(5000);
       return;
     }
@@ -153,7 +157,7 @@
       }
       // Thu dieu / chot dieu dang bay, ban ca: lech phien ban (tab khac, vua mat mang) thi nap ban moi tai cho, khong dong tro, gui lai mot lan
       if (r.status === 409 && r.w && (uid || (tro === 'dieu' && cuoc.viec !== 'mo')) && r.user?.id === cur.id) {
-        cur = r.user; ver = r.ver; w = { ...blank(), ...r.w }; sent = chup(); dirty = false;
+        cur = r.user; ver = r.ver; w = { ...blank(), ...r.w }; sent = chup(); dirty = false; loi = false; daLuu = w.played;
         r = await api('POST', 'choi', { ...goi, ver, ma: crypto.randomUUID() });
       }
       busy = '';
@@ -174,7 +178,7 @@
         w.played++; w.log = [[tro, thu + hu - tong], ...w.log].slice(0, 20);
         skTien(w.prog, activePromos(), tro);
       }
-      if (!dirty) sent = chup(); // ban luu da khop voi may chu, khoi gui lai
+      if (!dirty) { sent = chup(); daLuu = w.played; } // ban luu da khop voi may chu, khoi gui lai
       save();
       if (hu) setTimeout(() => TILE.anHu(hu, tong)); // sau khi tro bat dau dien ket qua
       return r;
