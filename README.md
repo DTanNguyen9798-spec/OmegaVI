@@ -6,7 +6,7 @@ Sảnh game giải trí chạy trên trình duyệt. Điểm và chip chỉ dùn
 1. Tạo tài khoản quản trị (một lần, máy sẽ hỏi mật khẩu): `node server.js --tao-admin <tên>`
 2. Chạy: `node server.js`, rồi mở http://localhost:8123 (sảnh) và http://localhost:8123/admin.html (quản trị).
 
-Sao lưu: `node server.js --sao-luu`. Kiểm thử: `node --test`. Cần Node 24 trở lên.
+Sao lưu: `node server.js --sao-luu`; thử bản sao: `--thu-khoi-phuc <tệp>`. Gói đưa lên máy chủ, không có mã DEV: `node dong-goi.js`. Bảo mật: `docs/phong-thu.md`. Kiểm thử: `node --test`. Cần Node 24 trở lên.
 
 Biến môi trường của `server.js`: `PORT` (mặc định 8123), `HOST` (mặc định 127.0.0.1), `OMEGAVI_DATA` (thư mục dữ liệu, mặc định `data/`), `TEN_MIEN` (tên miền được phép, cách nhau bằng dấu phẩy), `HTTPS=1` (khi đứng sau proxy HTTPS; máy chủ không tự chạy HTTPS), `PROXY=1` (chỉ bật khi proxy chạy cùng máy và ghi `X-Forwarded-For`, để giới hạn đăng nhập tính đúng IP từng khách), `CASINO_NGOAI` (xem `docs/cong-casino.md`).
 

@@ -17,15 +17,17 @@ async function api(path, body) {
   } catch { throw new Error('Không nối được máy chủ. Kiểm tra node server.js còn chạy không.'); }
   if (r.ok) return d;
   if (r.status === 401 && path !== 'login') gate(d.error);
-  throw new Error(d.error);
+  if (d.cai2) { page = 'baove'; render(); }
+  throw Object.assign(new Error(d.error), { can2: d.can2 });
 }
 function gate(msg = '') { // ve form dang nhap, xoa sach du lieu dang hien
   turn++;
   document.querySelectorAll('dialog[open]').forEach(d => d.close());
   $('page').innerHTML = $('pbody').innerHTML = $('note').textContent = '';
-  document.body.className = 'out'; $('side').hidden = $('page').hidden = true; $('login').hidden = false; $('lerr').textContent = msg;
+  document.body.className = 'out'; $('side').hidden = $('page').hidden = true; $('login').hidden = false; $('lma').hidden = true; $('login').elements.ma.value = ''; $('lerr').textContent = msg;
 }
-function enter(name) {
+function enter(name, r = {}) {
+  window.vaoQuanTri?.(r);
   document.body.className = ''; $('login').hidden = true; $('side').hidden = $('page').hidden = false; $('who').textContent = name;
   render();
 }
@@ -160,8 +162,8 @@ $('login').onsubmit = async e => {
   const x = $('login').elements, b = $('login').querySelector('button');
   if (b.disabled) return;
   b.disabled = true; $('lerr').textContent = '';
-  try { const r = await api('login', { name: x.name.value, pass: x.pass.value }); x.pass.value = ''; page = 'overview'; enter(r.admin); } catch (y) { $('lerr').textContent = y.message; } finally { b.disabled = false; }
+  try { const r = await api('login', { name: x.name.value, pass: x.pass.value, ...($('lma').hidden ? {} : { ma: x.ma.value }) }); x.pass.value = x.ma.value = ''; $('lma').hidden = true; page = 'overview'; enter(r.admin, r); } catch (y) { if (y.can2) { $('lma').hidden = false; x.ma.value = ''; x.ma.focus(); } $('lerr').textContent = y.message; } finally { b.disabled = false; }
 };
 $('logout').onclick = () => api('logout', {}).then(() => gate(), x => note(x.message, true));
 if (!('api' in document.documentElement.dataset)) $('noapi').hidden = false;
-else api('me').then(r => r.admin ? enter(r.admin) : gate(), e => gate(e.message));
+else addEventListener('DOMContentLoaded', () => api('me').then(r => r.admin ? enter(r.admin, r) : gate(), e => gate(e.message))); // cho cac tep trang khac nap xong
