@@ -223,7 +223,7 @@ function limiter() {
 
 function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limits = {}, dev = null, noHu = false, live: caiLive = {}, proxy = false, bat2Lop = https, inRa = false, guiNgoai = null } = {}) { // dev: chi dev.js truyen vao
   const store = openDb(dir, !!dev), { q, tx, audit } = store, lim = limiter();
-  const LIM = { register: 10, login: 5, loginIp: 30, loginName: 50, code: 10, codeIp: 40, hai: 8, ip: dev ? Infinity : 6000, nguoi: dev ? Infinity : 900, phienChoi: 10, nghiQt: 60, hanMuc: 2e6, canDuyet: 1e7, baoChinh: 1e7, baoThang: 1e7, baoSai: 200, baoDangKy: 8, ...limits }; // ip, nguoi: so lenh API moi phut; nghiQt: phut
+  const LIM = { register: 10, login: 5, loginIp: 30, loginName: 50, code: 10, codeIp: 40, hai: 8, ip: dev ? Infinity : 6000, nguoi: dev ? Infinity : 900, phienChoi: 10, nghiQt: 60, hanMuc: 2e6, canDuyet: 1e7, baoChinh: 1e7, baoThang: 1e7, baoSai: 200, baoDangKy: 8, trung: 5, trungNgay: 15, ...limits }; // ip, nguoi: so lenh API moi phut; nghiQt: phut
   const MOI = dev ? 'DEV' : 'LIVE'; // co moi truong, hien o trang quan tri, trang Dev va API trang thai
   // Trinh duyet dung chung cookie cho moi cong cua localhost: ban Dev dat ten rieng de khong da phien cua ban Live
   const DUOI = dev ? '_dev' : '', COOKIE = { p: ['ov_choi' + DUOI, '/api', 30 * DAY], a: ['ov_quantri' + DUOI, '/api/admin', DAY / 2] };
@@ -347,9 +347,12 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
       if (PT.tenGia(name)) bad('Tên này dễ nhầm với nhân viên của trang. Chọn tên khác.'); if (PT.matKhauYeu(pass, name)) bad('Mật khẩu này quá dễ đoán. Chọn câu dài hơn.');
       lim.take(`r:${PT.mang(c.ip)}`, LIM.register, 3600000);
       const key = name.toLowerCase(), taken = () => { if (q('SELECT 1 FROM players WHERE key = ?').get(key)) throw new Err(409, 'Tên này đã có người dùng.'); };
-      taken();
-      them.forEach(x => x.kiemMa?.(c));
+      // DEV: kiem captcha TRUOC khi noi ten con hay het (neu sau thi ten con trong duoc hoan luot, do ten khong ton gi).
+      // Moi mang chi duoc nghe "da co nguoi dung" vai lan; het luot thi ten nao cung bi tu choi nhu nhau
       if (dev?.kiemDangKy) try { dev.kiemDangKy(c); } catch (e) { lim.refund(`r:${PT.mang(c.ip)}`); throw e; }
+      const dem = dev ? [[`rt:${PT.mang(c.ip)}`, LIM.trung, 3600000], [`rtn:${PT.mang(c.ip)}`, LIM.trungNgay, DAY]] : [];
+      dem.forEach(a => lim.take(...a)); taken(); dem.forEach(([k]) => lim.refund(k));
+      them.forEach(x => x.kiemMa?.(c));
       const salt = crypto.randomBytes(16), hash = await hashPass(pass, salt);
       return tx(() => {
         taken();

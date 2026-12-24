@@ -21,6 +21,7 @@ Cửa hàng là bản mô phỏng, không thu tiền và không hỏi số thẻ
 Tôi quên mật khẩu thì làm sao?|What if I forget my password?
 Bấm Quên mật khẩu ở sảnh.|Tap "Forgot password" in the lobby.
 Dùng mã khôi phục được cấp lúc tạo tài khoản, hoặc gửi yêu cầu để người quản lý duyệt.|Use the recovery code issued when the account was created, or send a request for an administrator to approve.
+Tạo xong sẽ hiện mã khôi phục một lần: chép lại để dùng khi quên mật khẩu.|A recovery code is shown once after sign-up: write it down in case you forget your password.
 Quên mật khẩu?|Forgot password?
 Có yêu cầu đặt lại mật khẩu tài khoản của bạn.|Someone asked to reset the password of your account.
 Xem ngay|Check now

@@ -1765,4 +1765,5 @@ Dùng mã khôi phục được cấp lúc tạo tài khoản, hoặc gửi yêu
 Quên mật khẩu?|ลืมรหัสผ่าน?
 Có yêu cầu đặt lại mật khẩu tài khoản của bạn.|มีคำขอรีเซ็ตรหัสผ่านบัญชีของคุณ
 Xem ngay|ดูเลย
+Tạo xong sẽ hiện mã khôi phục một lần: chép lại để dùng khi quên mật khẩu.|เมื่อสร้างบัญชีเสร็จ รหัสกู้คืนจะแสดงครั้งเดียว: จดไว้ใช้เมื่อลืมรหัสผ่าน
 `);
