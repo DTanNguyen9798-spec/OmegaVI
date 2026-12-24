@@ -20,7 +20,7 @@ async function mo(t, dev = true) {
   };
   const quan = async () => { await setAdmin(app, 'quan_ly', MK); const c = khach(); assert.equal((await c.post('admin/login', { name: 'quan_ly', pass: MK })).status, 200); return c; };
   // May DEV chi nghe 127.0.0.1: gia dia chi ngoai bang cach goi thang ham ghi dau
-  let ghi; const mang = (p, ip) => (ghi ??= require('../datk.js').gan({ store: app, Err: Error, admin: f => f, qt: { phat: {} }, dir }).thay)({ ip, req: { headers: {} }, res: { getHeader() {}, setHeader() {} } }, p.id);
+  let ghi; const mang = (p, ip) => (ghi ??= require('../datk.js').gan({ store: app, Err: Error, admin: f => f, qt: { phat: {} } }).thay)({ ip, req: { headers: {} }, res: { getHeader() {}, setHeader() {} } }, p.id);
   // Van Live da chot: cua cua tung nguoi
   let soVan = Date.now() - 100000;
   const van = (ban, ...ds) => { soVan++; for (const [p, cua] of ds) { app.q('INSERT INTO lv_cuoc(van, ban, pid, cua, dat) VALUES(?, ?, ?, ?, 100)').run(soVan, ban, p.id, JSON.stringify(cua)); app.q('UPDATE lv_cuoc SET tra = 0 WHERE van = ? AND ban = ? AND pid = ?').run(soVan, ban, p.id); } };

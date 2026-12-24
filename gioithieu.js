@@ -1,7 +1,7 @@
 // Ma gioi thieu, cap bac, hoa hong bang chip. server.js chi gan o ban DEV; LIVE khong co duong nao. Thiet ke: docs/gioi-thieu-da-cap.md
 // Chi tinh tu so cua MAY CHU: van Casino Live (lv_cuoc), van may chu rut (choi_van, bo van sap san), qua chip su kien (sk_nhan).
 // So hoa hong (gt_so) chi them. Chot lai mot ngay chi bu phan con thieu nen khong cong hai lan.
-const crypto = require('node:crypto'), PT = require('./phongthu.js');
+const crypto = require('node:crypto'), { mang } = require('./phongthu.js');
 const CHU = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', NGAY = 864e5;
 const TEP = { '/gioithieu.html': 'gioithieu.html', '/gioithieu-web.js': 'gioithieu-web.js', '/gioithieu-sanh.js': 'gioithieu-sanh.js', '/qt-gioithieu.html': 'qt-gioithieu.html', '/qt-gioithieu.js': 'qt-gioithieu.js', '/gioithieu.css': 'gioithieu.css' };
 const cap = (ten, f1, nhom, heSo, tang, ql) => ({ ten, f1, nhom, heSo, tang, ql });
@@ -45,8 +45,8 @@ function khoangNgay(d) { const a = new Date(`${d}T00:00:00`), b = new Date(a); b
 const lui = (d, n) => { const a = new Date(`${d}T12:00:00`); a.setDate(a.getDate() - n); return a.toLocaleDateString('sv'); };
 const noiBo = ip => ip === '::1' || /^127\./.test(ip);
 
-function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, lim, qt, dir }) {
-  const { db, q, tx, audit } = store, khoaMat = PT.layKhoa(dir).khoa, loi = (s, m) => { throw new Err(s, m); }, vi = n => n.toLocaleString('vi-VN');
+function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, lim, qt }) {
+  const { db, q, tx, audit } = store, loi = (s, m) => { throw new Err(s, m); }, vi = n => n.toLocaleString('vi-VN');
   const chiThem = b => `CREATE TRIGGER IF NOT EXISTS ${b}_upd BEFORE UPDATE ON ${b} BEGIN SELECT RAISE(ABORT, 'so chi them'); END; CREATE TRIGGER IF NOT EXISTS ${b}_del BEFORE DELETE ON ${b} BEGIN SELECT RAISE(ABORT, 'so chi them'); END;`;
   db.exec(`CREATE TABLE IF NOT EXISTS gt_tv(pid INTEGER PRIMARY KEY, ma TEXT NOT NULL UNIQUE, cha INTEGER, khoa INTEGER NOT NULL DEFAULT 0, cap INTEGER NOT NULL DEFAULT 0, cap_luc INTEGER NOT NULL DEFAULT 0, ip TEXT, nghi INTEGER NOT NULL DEFAULT 0, luc INTEGER NOT NULL);
     CREATE INDEX IF NOT EXISTS gt_tv_cha ON gt_tv(cha);
@@ -92,7 +92,7 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, lim, qt
     if (!theoMa(m)) loi(400, 'Mã giới thiệu không đúng. Kiểm tra lại, hoặc để trống ô này.');
   }
   function dangKy(c, id) {
-    const m = maGui(c), c0 = cau(), ip = crypto.createHmac('sha256', khoaMat).update('gt|' + PT.mang(c.ip)).digest('hex').slice(0, 24); // co khoa bi mat: khong do nguoc ra dia chi duoc
+    const m = maGui(c), c0 = cau(), ip = crypto.createHmac('sha256', store.khoa).update('gt|' + mang(c.ip)).digest('hex').slice(0, 24); // ca /64 IPv6 la mot mang; khoa bi mat: khong do nguoc duoc
     tv(id); q('UPDATE gt_tv SET ip = ? WHERE pid = ?').run(ip, id);
     const cha = m && c0.bat ? theoMa(m) : undefined; if (!cha) return;
     ganCha(id, cha);

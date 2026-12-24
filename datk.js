@@ -10,8 +10,8 @@ const MUC = { cao: 3, vua: 2, thap: 1 };
 const ngayCua = t => new Date(t).toLocaleDateString('sv');
 const noiBo = ip => ip === '::1' || /^127\./.test(ip);
 
-function gan({ store, Err, admin, getPlayer, reason, qt, dir, bao }) {
-  const { db, q, audit } = store, loi = (s, m) => { throw new Err(s, m); }, khoaMat = PT.layKhoa(dir).khoa;
+function gan({ store, Err, admin, getPlayer, reason, qt, bao }) {
+  const { db, q, audit } = store, loi = (s, m) => { throw new Err(s, m); }, khoaMat = store.khoa;
   db.exec(`CREATE TABLE IF NOT EXISTS dtk_dau(pid INTEGER NOT NULL, loai TEXT NOT NULL, dau TEXT NOT NULL, ngay TEXT NOT NULL, PRIMARY KEY(pid, loai, dau)) WITHOUT ROWID;
     CREATE INDEX IF NOT EXISTS dtk_dau_dau ON dtk_dau(loai, dau);
     CREATE TABLE IF NOT EXISTS dtk_khoa(pid INTEGER PRIMARY KEY, at INTEGER NOT NULL, ai TEXT NOT NULL, lydo TEXT NOT NULL);`);
