@@ -1,5 +1,5 @@
 // Muc phat chip mien phi: quan tri chinh, may chu ap, thong ke va bao cao. server.js chi gan o ban DEV; LIVE khong co duong nao va giu muc cu.
-// Tran tinh bang chip quy doi (10 diem = 100 chip), theo ngay cua may chu. Cac ham duyet() chay TRONG giao dich cua duong phat
+// Tran tinh bang chip quy doi (10 diem = 100 chip), theo ngay cua may chu. Cac ham duyet() va vongQuay() chay TRONG giao dich cua duong phat
 // (server.js chay moi duong nguoi choi trong tx dong bo) nen gui song song khong vuot tran.
 const BC = require('./baocao-tinh.js'), { ky } = require('./baocao-kytinh.js'), { docPhat, quyChip, ngayCua } = require('./phat-so.js'), { NGUON } = require('./quantri.js');
 const vm = require('node:vm'), fs = require('node:fs'), path = require('node:path');
@@ -9,7 +9,7 @@ const TEP = { '/phat-them.js': 'phat-them.js', '/phat-sanh.js': 'phat-sanh.js' }
 // Hoat dong. muc: so muc chinh duoc o day (su kien chinh theo tung su kien). tran: may chu kiem duoc tran
 const HD = {
   diemdanh: { ten: 'Điểm danh (ngày 1 đến 7 của chuỗi)', dv: 'diem', muc: Array(7).fill(DIEM_NGAY), tran: true },
-  vongquay: { ten: 'Vòng quay mỗi ngày (6 ô)', dv: 'diem', muc: [10, 20, 30, 50, 80, 100], tran: false },
+  vongquay: { ten: 'Vòng quay mỗi ngày (6 ô)', dv: 'diem', muc: [10, 20, 30, 50, 80, 100], tran: true },
   quachao: { ten: 'Quà chào', tran: true }, maqua: { ten: 'Mã quà', tran: true }, nhiemvu: { ten: 'Nhiệm vụ', tran: true }, sukien: { ten: 'Sự kiện khác', tran: true },
   gioithieu: { ten: 'Hoa hồng giới thiệu', tran: true, dv: 'chip', ghi: 'tỉ lệ đặt ở trang Giới thiệu' }, khuyenmai: { ten: 'Mã khuyến mãi theo cấp', tran: true, dv: 'chip', ghi: 'mức theo từng mã' },
 };
@@ -65,6 +65,10 @@ function gan({ store, Err, admin, qt, cfg, reason }) {
     const m = muc('hd:diemdanh'), so = m.muc[(chuoi - 1) % 7];
     kiem(pid, 'hd:diemdanh', quyChip('diem', so), m); return so;
   }
+  // Vong quay (vi.js): tran kiem theo o CAO NHAT truoc khi quay, nen khong vuot va khong quay lai de chon o duoc
+  function vongQuay(pid) {
+    const m = muc('hd:vongquay'); kiem(pid, 'hd:vongquay', quyChip('diem', Math.max(...m.muc)), m); return m.muc;
+  }
   // Muc rieng cua mot su kien thay cho muc ghi trong su kien: m la mot phan thuong cua skMoc(promo), sua tai cho
   const apSk = (promo, m, r) => { const i = skMoc(promo).findIndex(x => x.ma === m.ma); if (r.muc?.[i] !== undefined) m.amount = r.muc[i]; return m; };
   function sk(pid, promo, m) {
@@ -87,7 +91,7 @@ function gan({ store, Err, admin, qt, cfg, reason }) {
     const cu = q("SELECT truoc, sau FROM phat_doi WHERE khoa = 'hd:vongquay' AND tu > ? AND tu <= ? AND id NOT IN (SELECT doi FROM phat_huy)").all(Date.now() - 3 * 864e5, Date.now()).flatMap(x => [JSON.parse(x.truoc), JSON.parse(x.sau)]);
     return Math.max(...[r, ...cu].flatMap(x => x.muc));
   }
-  Object.assign(qt.phat, { duyet, diemDanh, sk, cong, giaiToiDa });
+  Object.assign(qt.phat, { duyet, diemDanh, vongQuay, sk, cong, giaiToiDa });
 
   // ----- Quan tri -----
   function docKhoa(khoa) {
@@ -107,7 +111,6 @@ function gan({ store, Err, admin, qt, cfg, reason }) {
       for (const n of x.muc) if (!Number.isSafeInteger(n) || n < nho || n > lon || (k.id === 'vongquay' && n % 10)) bad(`Mỗi mức là số nguyên từ ${vi(nho)} đến ${vi(lon)}${k.id === 'vongquay' ? ', chia hết cho 10' : ''}.`);
       o.muc = x.muc.slice();
     } else if (!k.promo && k.soMuc) o.muc = HD[k.id].muc.slice();
-    if (!k.tran && (o.capNguoi !== null || o.capMay !== null)) bad('Máy chủ chưa tự quay vòng quay nên chưa áp được trần.');
     return o;
   }
   const chuMuc = m => `${m.bat ? 'bật' : 'tắt'}, mức ${m.muc ? m.muc.map(vi).join('/') : 'theo sự kiện'}, trần người ${m.capNguoi === null ? 'không' : vi(m.capNguoi)}, trần máy chủ ${m.capMay === null ? 'không' : vi(m.capMay)}`;

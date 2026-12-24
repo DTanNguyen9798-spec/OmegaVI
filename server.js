@@ -372,7 +372,7 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
       const old = mine(c), w = cleanW(c.body.w);
       // Nhung muc may chu tu giu: diem danh va qua da nhan
       w.day = old.day; w.streak = old.streak; w.claims = old.claims;
-      const now = Date.now(), giaiMax = qt.phat.giaiToiDa?.(), nghi = [...giu(old, w, { now, thay: c.player.seen, giaiMax }), ...soi(old, w, { now, bu: dev ? dev.bu(old, w) : 0, chinh: qt.daChinh(), giaiMax, ...qt.mucHop(), dev: !!dev })];
+      const now = Date.now(), nghi = [...giu(old, w, { now, thay: c.player.seen }), ...soi(old, w, { now, bu: dev ? dev.bu(old, w) : 0, chinh: qt.daChinh(), ...qt.mucHop(), dev: !!dev })];
       if (nghi.length) ghiNghi(store, c.player.id, nghi); // chi ghi nhan: van luu nhu thuong
       countPlays(old.played, w); qt.luu(c.player, old, w);
       return { ver: putW(c.player, w) };
@@ -488,7 +488,7 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
   Object.assign(routes, qt.routes);
   const pt = PT.gan({ store, Err, lim, LIM, pub, admin, day, playerOf, getPlayer, reason, checkPass, cleanPass, hashPass, startSession, endSession, can2Lop: !dev && !!bat2Lop, inRa, blank, qt });
   Object.assign(routes, pt.routes);
-  if (dev) { Object.assign(routes, dev.routes({ store, pub, player, playerOf, mine, putW, countPlays, publicCfg, startSession, phatNoHu, lim, skTien, chot: qt.luu, nguon: qt.nguon, admin, getPlayer, ghiNghi, day })); qt.noiDev(); }
+  if (dev) { Object.assign(routes, dev.routes({ store, pub, player, playerOf, mine, putW, countPlays, publicCfg, startSession, phatNoHu, lim, skTien, chot: qt.luu, nguon: qt.nguon, admin, getPlayer, ghiNghi, day, phat: qt.phat })); qt.noiDev(); }
   // Phan them chi co o ban DEV: danh sach nam o dev.js (THEM), nen goi LIVE khong nhac toi tep nao cua no. Tung tep tu lo duong, tep tinh va html cua minh
   const them = [];
   if (dev) for (const m of dev.them) them.push(m.gan({ store, Err, mine, putW, player, pub, admin, getPlayer, reason, lim, qt, cfg, them })); // khuyenmai.js doc cac phan truoc no qua them

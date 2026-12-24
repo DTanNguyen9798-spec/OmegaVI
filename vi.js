@@ -19,7 +19,7 @@ const VE = {
 };
 const TIEN = ['chip', 'free', 'paid', 'locked', 'spins', 'spun', 'doi', 'played', 'devCong', 'devBu'];
 
-function gan({ store, Err, player, admin, getPlayer, mine, putW, chot, ghiNghi, day }) {
+function gan({ store, Err, player, admin, getPlayer, mine, putW, chot, ghiNghi, day, phat }) {
   const { q, tx } = store, bad = (m = 'Dữ liệu không hợp lệ') => { throw new Err(400, m); };
   // Van do cu do trinh duyet giu (tu truoc khi khoa): khong ai choi not duoc nua nen tra lai chip dang dat, mot lan luc mo may chu
   tx(() => {
@@ -44,8 +44,9 @@ function gan({ store, Err, player, admin, getPlayer, mine, putW, chot, ghiNghi, 
     }),
     'POST /api/quay': player(1024, c => doiVi(c, w => {
       if (w.spun !== day()) w.spun = day(); else if (w.spins > 0) w.spins--; else bad('Hôm nay bạn đã hết lượt quay');
-      const i = crypto.randomInt(PRIZES.length); w.free += PRIZES[i];
-      return { i, diem: PRIZES[i] };
+      const giai = phat?.vongQuay?.(c.player.id) ?? PRIZES; // muc va tran quan tri dat (phat-dev.js), kiem truoc khi quay
+      const i = crypto.randomInt(giai.length); w.free += giai[i];
+      return { i, diem: giai[i] };
     })),
     // Nhu sanh: 10 diem = 100 chip, tieu diem thuong truoc, diem khoa khong dung duoc
     'POST /api/doidiem': player(1024, c => doiVi(c, w => {

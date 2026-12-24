@@ -23,7 +23,7 @@
     const chu = m => `${m.bat ? 'bật' : 'tắt'}; ${m.muc ? m.muc.map(n).join('/') : 'theo sự kiện'}; người ${tran(m.capNguoi)}; máy chủ ${tran(m.capMay)}`;
     return `<p class="hint bc-sat">Mức do máy chủ áp. Trần tính bằng <b>chip quy đổi</b> (10 điểm = 100 chip) trong một ngày; vượt trần thì lượt nhận bị từ chối. Lượt quay chưa phải chip nên không tính vào trần. Hạ mức 0 hoặc tắt để ngừng phát.</p>
       ${dauh('Hoạt động')}${bang(['Hoạt động', ...dau], c.hoatDong.map(x => hang(x, x.ten)), '')}
-      <p class="hint">Vòng quay còn quay ở trình duyệt: máy chủ đã áp bật/tắt và mức cao nhất khi lưu ví, chưa áp được trần cho tới khi vòng quay chuyển lên máy chủ.</p>
+      <p class="hint">Vòng quay: trần được kiểm theo ô cao nhất trước khi quay, nên khi còn ít hơn ô cao nhất thì vòng quay dừng.</p>
       ${dauh('Từng sự kiện, mã quà, quà chào, nhiệm vụ')}${bang(['Sự kiện', ...dau], c.suKien.map(x => hang(x, `${esc(x.ten)}${x.dangBat ? '' : ' <small>(đang tắt ở mục Sự kiện)</small>'}`)), 'Chưa có sự kiện nào.')}
       ${dauh('Lịch sử đổi mức')}${bang(['Phần thưởng', 'Đổi lúc', 'Ai', 'Áp từ', 'Trước', 'Sau', 'Lý do', ''], c.lichSu.map(x => `<tr><td>${esc(tenKhoa(x.khoa))}</td>${o(gio(x.at))}${o(esc(x.ai))}${o(gio(x.tu))}${o(chu(x.truoc))}${o(chu(x.sau))}${o(esc(x.lydo))}${o(x.huy ? `Đã hủy (${esc(x.aiHuy)})` : x.tu > c.bayGio ? `<button class="del" data-ph="huy" data-v="${x.id}">Hủy hẹn</button>` : '')}</tr>`), 'Chưa đổi lần nào, đang chạy mức mặc định.')}`;
   }

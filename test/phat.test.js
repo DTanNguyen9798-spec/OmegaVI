@@ -62,27 +62,28 @@ test('đổi mức: cần lý do, có nhật ký từ mấy lên mấy, hẹn gi
   const cho = (await a('GET', 'api/admin/phat')).j.lichSu[0];
   assert.equal((await a('POST', 'api/admin/phat/huy', { id: cho.id })).status, 200); assert.equal((await a('POST', 'api/admin/phat/huy', { id: cho.id })).status, 400);
   assert.match(app.q("SELECT detail FROM audit WHERE action = 'Đổi mức phát chip'").get().detail, /1\.000.*→.*5\.000.*thử mức/);
-  for (const [khoa, muc, them] of [['hd:diemdanh', { muc: muc7(-1) }], ['hd:diemdanh', { muc: [1] }], ['hd:diemdanh', { muc: muc7(1.5) }], ['hd:vongquay', { muc: [15, 20, 30, 50, 80, 100] }], ['hd:vongquay', { muc: [10, 20, 30, 50, 80, 100], capMay: 5 }], ['hd:sukien', { capMay: -1 }], ['hd:sukien', { capMay: 5 }, { reason: '' }]])
+  for (const [khoa, muc, them] of [['hd:diemdanh', { muc: muc7(-1) }], ['hd:diemdanh', { muc: [1] }], ['hd:diemdanh', { muc: muc7(1.5) }], ['hd:vongquay', { muc: [15, 20, 30, 50, 80, 100] }], ['hd:sukien', { capMay: -1 }], ['hd:sukien', { capMay: 5 }, { reason: '' }]])
     assert.equal((await dat(khoa, muc, them)).status, 400, JSON.stringify([khoa, muc, them]));
   assert.equal((await dat('hd:khong', {})).status, 404); assert.equal((await dat('sk:khong', {})).status, 404);
   assert.equal((await m.khach()('POST', 'api/admin/phat', { khoa: 'hd:sukien' })).status, 401);
 });
 
-test('vòng quay: ô cao hơn thì máy chủ nhận, quá mức bị kéo về, tắt thì không thêm điểm', async t => {
-  const m = await may(t, taoD), { app, dat } = m;
-  await dat('hd:vongquay', { muc: [10, 20, 30, 50, 80, 500] });
-  const p = m.nguoi(), luu = async them => p.goi('PUT', 'save', { w: { ...p.vi(), free: p.vi().free + them, spun: hom() } });
-  assert.equal((await luu(500)).status, 200); assert.equal(p.vi().free, 500);
-  assert.equal(app.q("SELECT TOTAL(vao) n FROM nguon_ngay WHERE nguon = 'vongquay'").get().n, 500);
-  const q2 = m.nguoi(); await q2.goi('PUT', 'save', { w: { ...q2.vi(), free: 9999, spun: hom() } }); assert.equal(q2.vi().free, 500);
-  await dat('hd:vongquay', { bat: false, muc: [10, 20, 30, 50, 80, 500] });
-  const q3 = m.nguoi(); await q3.goi('PUT', 'save', { w: { ...q3.vi(), free: 100, spun: hom() } }); assert.equal(q3.vi().free, 0);
+test('vòng quay ở máy chủ: ô theo mức đặt, trần máy chủ khi song song, tắt thì không quay', async t => {
+  const m = await may(t, taoD), { app, dat } = m, muc = [500, 500, 500, 500, 500, 500];
+  assert.equal((await dat('hd:vongquay', { muc, capMay: 10000 })).status, 200);
+  const l = Array.from({ length: 8 }, m.nguoi), kq = await Promise.all(l.map(p => p.goi('POST', 'quay')));
+  assert.equal(kq.filter(r => r.status === 200).length, 2, JSON.stringify(kq[0].j)); assert.ok(kq.filter(r => r.status !== 200).every(r => /hết mức/.test(r.j.error)));
+  assert.equal(app.q("SELECT TOTAL(vao) n FROM nguon_ngay WHERE nguon = 'vongquay'").get().n, 1000);
+  assert.ok(l.filter(p => !p.vi().free).every(p => !p.vi().spun), 'bị từ chối thì không mất lượt');
+  // Tran kiem theo o cao nhat: con it hon o cao nhat thi khong quay
+  await dat('hd:vongquay', { muc: [10, 10, 10, 10, 10, 500], capNguoi: 4999 }); assert.match((await m.nguoi().goi('POST', 'quay')).j.error, /đủ mức/);
+  await dat('hd:vongquay', { bat: false, muc }); assert.match((await m.nguoi().goi('POST', 'quay')).j.error, /tạm dừng/);
 });
 
 test('thống kê: theo nguồn, hoạt động, sự kiện; đổi điểm sang chip không đếm hai lần; ước tính', async t => {
   const m = await may(t, taoD), { app, a } = m, p = m.nguoi();
   await p.goi('POST', 'checkin'); await p.goi('POST', 'claim', { id: 'chao' });
-  const w = p.vi(); await p.goi('PUT', 'save', { w: { ...w, free: 0, chip: w.chip + 10000, doi: 1000 } }); // doi 1.000 diem lay 10.000 chip
+  for (let i = 0; i < 100; i++) assert.equal((await p.goi('POST', 'doidiem')).status, 200); // doi 1.000 diem lay 10.000 chip
   const x = (await a('GET', 'api/admin/phat/bc')).j, t1 = x.tong.nguoi;
   assert.equal(t1.phat, 10000 + 500); assert.equal(t1.phatTatCa, 10500); assert.equal(t1.luuHanhChip, 10500); assert.equal(t1.luuHanhDiem, 0); assert.equal(t1.phinh, 10500);
   const dd = x.hoatDong.find(y => y.id === 'diemdanh'); assert.deepEqual([dd.diem, dd.quy, dd.nguoi, dd.lan, dd.tb], [1000, 10000, 1, 1, 10000]);
