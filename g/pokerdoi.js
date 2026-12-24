@@ -9,9 +9,9 @@ const PD_P = [.00002489287743, .00010777060859, .00236213647333, .01151088060541
 const pdRtp = (he = PD_HE) => PD_P.reduce((s, p, i) => s + p * he[i], 0);
 const pdBo = () => Array.from({ length: 52 }, (_, i) => [2 + (i >> 2), i & 3]);
 // La khong giu duoc thay bang la rut tu 47 la con lai; la da bo khong quay lai
-function pdRut(c, giu) {
+function pdRut(c, giu, boc = rnd) {
   const con = pdBo().filter(x => !c.some(y => y[0] === x[0] && y[1] === x[1]));
-  return c.map((la, i) => giu[i] ? la : con.splice(rnd(con.length), 1)[0]);
+  return c.map((la, i) => giu[i] ? la : con.splice(boc(con.length), 1)[0]);
 }
 
 const pdSo = x => String(+x.toFixed(3)).replace('.', ',');
@@ -20,6 +20,24 @@ const pdMat = c => !c ? pdLung : typeof bnLa === 'function' ? bnLa(c) : cardSvg(
 const pdTen = k => k < 0 ? 'Chưa có bộ' : PK[k][0];
 let pdLuc = -1e9; // luc bam Chia hoac Doi gan nhat: cham doi khong duoc lam ca hai viec
 const pdChamDoi = e => { if (!e) return false; if (e.timeStamp - pdLuc < 450) return true; pdLuc = e.timeStamp; return false; };
+
+// Dien chia bai va doi bai cua van o w.live.pokerdoi: dung chung voi van do may chu giu (dev/choi.js)
+function pdDienChia() {
+  PLAY.pokerdoi();
+  if (still()) return;
+  stopReveal();
+  trongBody('.pd-ban .la').forEach((e, i) => chiaBai(e, i * 140));
+  reveal(1200, 'bai');
+}
+function pdDienDoi(g, doi) {
+  const k = pkRank(g.c), net = g.back - g.bet;
+  PLAY.pokerdoi(`${k < 0 ? 'Không có bộ' : PK[k][0]}. ${outcome(net)}`);
+  if (still() || !doi.length) return reveal(0, 'bai', net, g.bet);
+  stopReveal();
+  const L = trongBody('.pd-ban .la');
+  doi.forEach((i, n) => chiaBai(L[i], n * 160));
+  reveal(Math.max(800, doi.length * 160 + 650), 'bai', net, g.bet);
+}
 
 PLAY.pokerdoi = (msg = '') => {
   const g = w.live.pokerdoi, dang = !!g && !g.done, he = dang ? g.he : PD_HE, k = g ? pkRank(g.c) : -1;
@@ -35,7 +53,7 @@ PLAY.pokerdoi = (msg = '') => {
     <div class="pd-phai">    <p class="msg" role="status">${msg || (dang ? k >= 0 ? `Đang có: ${PK[k][0]}. Chạm lá muốn giữ` : 'Chạm lá muốn giữ' : g ? k >= 0 ? PK[k][0] : 'Không có bộ' : 'Chọn mức rồi chia bài')}</p>
     ${bangCu && k >= 0 ? `<p class="rule">Ván vừa rồi trả x${pdSo(g.he[k])} theo bảng lúc chia. Bảng đang hiện áp dụng cho ván sau.</p>` : ''}
     ${dang ? `<p class="pd-coc"><img src="${chipAnh(g.bet)}" alt=""> Đã đặt <b>${fmt(g.bet)}</b> chip</p><button class="go" id="pdDoi">${doi ? `Đổi ${doi} lá` : 'Giữ cả năm lá'}</button>`
-    : `${chipsRow()}<button class="go" id="pdChia">Chia bài</button>`}
+    : `${chipsSanh('pokerdoi')}<button class="go" id="pdChia">Chia bài</button>`}
     <p class="rule">Chia năm lá. Chạm để giữ, rồi đổi các lá còn lại một lần. Trả theo năm lá sau khi đổi.</p>
     <p class="rule">Hệ số là số chip nhận lại, gồm cả tiền đặt. Chip lẻ làm tròn ngẫu nhiên, trung bình đúng hệ số.</p>
     <p class="rule">Tổng trả về lý thuyết khoảng ${pdSo(+(pdRtp(he) * 100).toFixed(2))}% khi giữ bài theo cách tối ưu, giữ cách khác thì thấp hơn. Bộ 52 lá xáo mới mỗi ván.</p></div>`;
@@ -51,12 +69,7 @@ PLAY.pokerdoi = (msg = '') => {
       const k = pkRank(g.c), back = k < 0 ? 0 : tron(g.bet * g.he[k]), net = back - g.bet;
       g.back = back; // soi.js doi chieu (chip le lam tron ngau nhien)
       settle('pokerdoi', g.bet, back); // settle luu ca van da xong
-      PLAY.pokerdoi(`${k < 0 ? 'Không có bộ' : PK[k][0]}. ${outcome(net)}`);
-      if (still() || !doi.length) return reveal(0, 'bai', net, g.bet);
-      stopReveal();
-      const L = trongBody('.pd-ban .la');
-      doi.forEach((i, n) => chiaBai(L[i], n * 160));
-      reveal(Math.max(800, doi.length * 160 + 650), 'bai', net, g.bet);
+      pdDienDoi(g, doi);
     };
     return;
   }
@@ -65,11 +78,7 @@ PLAY.pokerdoi = (msg = '') => {
     if ((w.live.pokerdoi && !w.live.pokerdoi.done) || pdChamDoi(e)) return;
     if (!pay(stake)) return PLAY.pokerdoi(need);
     w.live.pokerdoi = { bet: stake, c: deck().slice(0, 5), giu: [0, 0, 0, 0, 0], he: [...PD_HE], done: false };
-    save(); PLAY.pokerdoi();
-    if (still()) return;
-    stopReveal();
-    trongBody('.pd-ban .la').forEach((e, i) => chiaBai(e, i * 140));
-    reveal(1200, 'bai');
+    save(); pdDienChia();
   };
 };
 

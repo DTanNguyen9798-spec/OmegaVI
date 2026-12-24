@@ -279,3 +279,18 @@ Dở:
 8. Màn ngang rộng, và màn dọc trên điện thoại thật.
 
 Không cần chụp bảng TÍNH NĂNG MUA, vì OmegaVI không làm và bấm nhầm có thể mất tiền.
+
+## 9. So với bản OmegaVI đang có (24/12/2026)
+
+Xem lại ảnh: không có ảnh mới, chưa có cảnh quay. Phần chung (máy chủ, bỏ qua, tự quay, phép tính thắng, gom code) ở `mahjong-ways-2.md` mục 9. **Chưa chạy thử game.**
+
+| Còn thiếu hoặc khác | Bản mình hiện nay | Nên làm | Độ khó | Mức |
+|---|---|---|---|---|
+| Nấc hiện tại to ở giữa, thấy nấc kế | `slBac` đã có nấc đã qua, đang sáng, kế tiếp, nằm thành dãy | phóng to nấc đang sáng, trượt dãy khi lên nấc; chỉ đổi hình | Dễ | B |
+| Thang nhân đôi | cao nhất x8 (`trungthu`) và x10 (`vuontrai`) | chỉ cho trò mới; mô phỏng trần x64 trước, vì phần lớn tiền trả dồn vào rất ít lượt | Khó | C |
+| Khung vàng đổi thành WILD | không có | chung với việc 6 ở `mahjong-ways-2.md` | Khó | B |
+| Số hàng mỗi cột khác nhau, 3.600 đường | các trò đều là lưới đều | chưa cần, khó đọc trên điện thoại | Vừa | C |
+| Bày x512, x1024 lúc chờ | không có | không làm nếu không kèm cơ hội đạt | | Không làm |
+| Mua tính năng | không có | không làm | | Không làm |
+
+`caoboi` (Thị Trấn Bụi Đỏ) đã giữ chủ đề miền Tây hoang dã. Trò mới nên chọn chủ đề khác để không trùng.

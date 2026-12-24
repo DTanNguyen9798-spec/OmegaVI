@@ -10,9 +10,9 @@ const ltLe = x => ltSo(Math.floor(x * 100 + 1e-6) / 100);
 let ltLv = 'vua', ltXong = -1e9, ltChon = -1e9; // luc van vua ket thuc, luc vua chon o
 
 // Rut bay cua mot tang: truoc het la o da chon co bay khong (dung k/m), roi rai so bay con lai deu vao cac o khac
-function ltRut(lv, o) {
-  const [, m, k] = LT[lv], trung = rnd(m) < k, con = Array.from({ length: m }, (_, i) => i).filter(i => i !== o), b = trung ? [o] : [];
-  while (b.length < k) b.push(con.splice(rnd(con.length), 1)[0]);
+function ltRut(lv, o, boc = rnd) {
+  const [, m, k] = LT[lv], trung = boc(m) < k, con = Array.from({ length: m }, (_, i) => i).filter(i => i !== o), b = trung ? [o] : [];
+  while (b.length < k) b.push(con.splice(boc(con.length), 1)[0]);
   return b.sort((x, y) => x - y);
 }
 function ltDung(g) {
@@ -39,6 +39,30 @@ const LT_DEN = '<svg viewBox="0 0 40 30" aria-hidden="true"><ellipse cx="20" cy=
 const LT_BAY = '<svg viewBox="0 0 40 30" aria-hidden="true"><path d="M3 27 8 9l5 18 2-22 5 22 5-22 2 22 5-18 5 18Z" fill="#dfe6f0" stroke="#5a1018" stroke-width="1.6" stroke-linejoin="round"/><path d="M2 27h36" stroke="#ff5a4a" stroke-width="4" stroke-linecap="round"/></svg>';
 // Nha leo thap: mu vang co den, khan do
 const LT_NGUOI = '<svg class="lt-nguoi" viewBox="0 0 40 40" aria-hidden="true"><path d="M11 39q1-13 9-13t9 13Z" fill="#2a6ad8" stroke="#10204a" stroke-width="2"/><path d="M11 27q9 7 18 0l-3 8-4-3q-6 2-11-5Z" fill="#e8283c"/><circle cx="20" cy="18" r="10" fill="#f2c096" stroke="#4a2410" stroke-width="1.6"/><path d="M8 16q0-13 12-13t12 13Z" fill="#ffc62e" stroke="#5a3400" stroke-width="1.8"/><circle cx="20" cy="9" r="3.6" fill="#fff8c8" stroke="#5a3400" stroke-width="1.4"/><circle cx="16" cy="21" r="1.7" fill="#2a1503"/><circle cx="24" cy="21" r="1.7" fill="#2a1503"/><path d="M17 25q3 2 6 0" stroke="#7a3418" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>';
+
+// Cham dup vao mot o: cu thu hai khong duoc chon luon tang tren (hang o co the nam dung cho ngon tay)
+const ltChamDoi = e => !!(e?.isTrusted && performance.now() - ltChon < 350);
+// Nut Vao thap nam dung cho nut Dung: cu bam tre ngay sau khi van ket thuc khong duoc thanh dat van moi
+const ltChan = e => !!(e?.isTrusted && performance.now() - ltXong < 600) || !!(w.live.leothap && !w.live.leothap.done);
+// Ba canh dien cua mot van da chot o w.live.leothap: dung chung voi van do may chu giu (dev/choi.js)
+function ltDienVao(tu) {
+  ltChon = performance.now(); PLAY.leothap(); window.sfx?.('deal', .5);
+  hdChip(tu, '.lt-chan', { n: 3, ms: 300, nay: false });
+}
+function ltDienLay(g) {
+  ltLv = g.lv; ltXong = performance.now(); PLAY.leothap(); celebrate(g.back - g.bet, g.bet);
+  if (g.back > g.bet) { hdNo('.lt-nguoi', { n: 18, luc: 90 }); hdChip('.lt-nguoi', HD_VI, { n: 8 }); }
+}
+function ltDienChon(g, r, tu) {
+  ltChon = performance.now();
+  if (g.done) { ltXong = ltChon; ltLv = g.lv; }
+  PLAY.leothap();
+  const nguoi = document.querySelector('.lt-nguoi');
+  if (nguoi) hdDen(nguoi, tu, { ms: 380, cong: 24 });
+  if (r === 'bay') { window.sfx?.('trap'); hdDien(800, 'lt-roi', -g.bet, g.bet); hdRung('.lt-thap', 8, 400, 120); return; }
+  window.sfx?.('gem', g.n);
+  if (r === 'dinh') { celebrate(g.back - g.bet, g.bet); hdNo('.lt-nguoi', { n: 24, luc: 120 }); hdChip('.lt-nguoi', HD_VI, { n: 9 }); }
+}
 
 PLAY.leothap = (msg = '') => {
   onLeave ||= hdDon;
@@ -67,37 +91,23 @@ PLAY.leothap = (msg = '') => {
     <p class="rule">Tổng trả về lý thuyết khoảng ${ltSo(+(T * 100).toFixed(1))}%, dừng ở tầng nào và độ khó nào cũng vậy.</p></div>`;
   if (on) {
     $('ltTake').onclick = () => {
-      if (!ltDung(g)) return;
-      ltXong = performance.now(); PLAY.leothap(); celebrate(g.back - g.bet, g.bet);
-      if (g.back > g.bet) { hdNo('.lt-nguoi', { n: 18, luc: 90 }); hdChip('.lt-nguoi', HD_VI, { n: 8 }); }
+      if (ltDung(g)) ltDienLay(g);
     };
     for (let i = 0; i < m; i++) $('ltO' + i).onclick = e => {
-      // Cham dup vao mot o: cu thu hai khong duoc chon luon tang tren (hang o co the nam dung cho ngon tay)
-      if (e?.isTrusted && performance.now() - ltChon < 350) return;
+      if (ltChamDoi(e)) return;
       const tu = hdO('.lt-nguoi'), r = ltMo(g, i);
-      if (!r) return;
-      ltChon = performance.now();
-      if (g.done) ltXong = ltChon;
-      PLAY.leothap();
-      const nguoi = document.querySelector('.lt-nguoi');
-      if (nguoi) hdDen(nguoi, tu, { ms: 380, cong: 24 });
-      if (r === 'bay') { window.sfx?.('trap'); hdDien(800, 'lt-roi', -g.bet, g.bet); hdRung('.lt-thap', 8, 400, 120); return; }
-      window.sfx?.('gem', g.n);
-      if (r === 'dinh') { celebrate(g.back - g.bet, g.bet); hdNo('.lt-nguoi', { n: 24, luc: 120 }); hdChip('.lt-nguoi', HD_VI, { n: 9 }); }
+      if (r) ltDienChon(g, r, tu);
     };
     return;
   }
   onStake(() => PLAY.leothap());
   document.querySelectorAll('[data-lt]').forEach(b => b.onclick = () => { ltLv = b.dataset.lt; PLAY.leothap(); });
   $('ltGo').onclick = e => {
-    // Nut nay nam dung cho nut Dung: cu bam tre ngay sau khi van ket thuc khong duoc thanh dat van moi
-    if (e?.isTrusted && performance.now() - ltXong < 600) return;
-    if (w.live.leothap && !w.live.leothap.done) return;
+    if (ltChan(e)) return;
     if (!pay(stake)) return PLAY.leothap(need);
     const tu = hdO(hdChon());
     w.live.leothap = { bet: stake, lv: ltLv, n: 0, h: [], done: false, ...window.tileMoi?.('leothap') }; save();
-    ltChon = performance.now(); PLAY.leothap(); window.sfx?.('deal', .5);
-    hdChip(tu, '.lt-chan', { n: 3, ms: 300, nay: false });
+    ltDienVao(tu);
   };
 };
 

@@ -246,8 +246,13 @@ function qyOpen(id) {
 async function qySpin() {
   const id = qyId, g = QY[id], bet = stake;
   if (!pay(bet)) { qyAuto = 0; qyControls(); return qyMsg(need); }
-  const res = g.round(bet), net = res.total - bet, tok = ++qyTok;
+  const res = g.round(bet), tok = ++qyTok;
   settle(id, bet, res.total);
+  return qyDienVan(id, res, bet, tok);
+}
+// Dien mot van da chot: dung chung voi van do may chu rut (dev/choi.js)
+async function qyDienVan(id, res, bet, tok) {
+  const g = QY[id], net = res.total - bet;
   qyTimers = []; qyBusy = true;
   if (qyAuto) qyAuto--;
   qyLast[id] = res.steps.filter(s => s.grid).at(-1).grid;

@@ -87,7 +87,7 @@ Màn chờ: tên trò y 7-22%, tranh giới thiệu x 29-71%, y 24-68%, lời gi
 | Vào bàn | có "Vị trí của bạn" + mũi tên | [Thấy] ở 1.jpg, không còn ở a1 (59 s sau) |
 | Bắn → trúng → hạ | khoảng 0,4-1,5 s mỗi cá trong chuỗi a | [Suy đoán] khung cách 0,37-0,39 s, không theo được từng viên |
 | Vòng vàng + số tiền | a8 vòng sáng, số 3.894; a9 (0,39 s sau) hết vòng, còn bụi, số 10.308 cùng chỗ | [Thấy]. [Suy đoán] Một số đang chạy tăng, không phải hai lần thắng |
-| Cá lớn băng qua màn | cá kiếm dịch khoảng 10% trong 3 s | [Thấy] a1-a9 |
+| Cá lớn băng qua màn | cá kiếm dịch khoảng 16-22% trong 3 s (sửa 24/12, trước ghi 10%) | [Thấy] a1-a9, đo bằng mắt |
 | Trùm ma cà rồng | có mặt suốt c1-c6 (1,9 s), tổng thời gian chưa rõ | [Thấy] |
 | Bộ xương thức tỉnh | chưa rõ | chỉ có trong tranh giới thiệu |
 
@@ -106,7 +106,7 @@ Màn chờ: tên trò y 7-22%, tranh giới thiệu x 29-71%, y 24-68%, lời gi
 |---|---|---|
 | Nhỏ, vừa | cùng một vòng vàng, khác số | cỡ vòng tăng theo hệ số; số cộng dồn vào một chỗ thay vì chồng lên nhau |
 | Lớn | chưa rõ | thêm bụi vàng 1 s, huy hiệu ở mép |
-| Trùm | bảng hệ số nhảy số | bảng hệ số lớn, nhảy số xong dừng 1 s |
+| Trùm | bảng hệ số; đứng yên x287 trong 1,9 s dù đang bị bắn (mục mới 24/12) | bảng hệ số lớn, chỉ đổi khi máy chủ đổi |
 | Hũ | chưa rõ | biển giữa trên 3 s, bỏ qua được |
 
 ---
@@ -177,3 +177,29 @@ Tên làm việc: "Vực Đêm". Giữ ý nền tối có cá phát sáng. Khôn
 7. Trúng hũ, thắng lớn.
 8. Các tranh giới thiệu còn lại (mới có 2 tranh).
 9. Màn dọc trên điện thoại.
+
+---
+
+## Bổ sung 24/12/2026
+
+Nguồn: xem lại chuỗi a, b, c, sung và 4 ảnh mới trong `anh/ocean-king/` (sảnh và tranh giới thiệu, không có cảnh trong bàn).
+
+- [Thấy] **Hệ số trùm không tăng theo từng viên trúng:** x287 đứng yên suốt c1-c6 (1,9 s) trong khi trùm đang bị bắn. Điều gì làm nó tăng: chưa rõ. Số "x28" ở 1.jpg bị tàu che bên phải nên không dùng để so.
+- [Thấy] **Số hũ nhảy đều từng khung:** ở mức 200 mỗi bước là 189,70 hoặc 173,90; ở mức 800 là 907,63 hoặc 832,00, đều là 12 hoặc 11 lần một bước nhỏ cố định. [Suy đoán] Số chạy do máy khách tự nội suy, không phản ánh từng lần góp. OmegaVI không làm số chạy kiểu này.
+- [Thấy] Số thắng đếm lên khoảng 1-1,3 s rồi giữ và mờ; hai số chạy song song tới 7.500. Điều này ủng hộ suy đoán ở mục 3 về cặp 3.894 và 10.308.
+- [Thấy] Nhịp pháo phượng khoảng 2,6-3,1 viên/s, giá mỗi viên gấp 5 mức cược.
+- [Thấy] Trùm trôi khoảng 7% bề ngang/s.
+- [Thấy] 1.jpg và sung1 cách nhau khoảng 81 s, cùng có tàu ma, tiên cá, cá kiếm vàng, ma cà rồng ở vị trí gần giống. [Suy đoán] Cảnh lặp theo kịch bản, giống Jackpot Fishing mục 10.
+- [Thấy] Cụm dơi nhỏ xoay trong vòng điện lam: một nhóm cá đi chung một vòng. Tác dụng chưa rõ.
+
+## So với bản OmegaVI đang có
+
+Phần chung ở `jackpot-fishing.md` mục 11. Bàn gần nhất là `vucsau`: đã có nền tối và cá phát sáng.
+
+| Còn thiếu hoặc khác | Bản mình hiện nay | Nên làm | Độ khó | Mức |
+|---|---|---|---|---|
+| Số thắng đếm lên | chỉ biển thắng lớn mới đếm số | số gộp của mẻ đếm lên 0,5-0,8 s, đè tiếp nếu trúng thêm | Dễ | A, làm cùng việc gộp số |
+| Làm mờ bụi, xác cá sau số | số và hiệu ứng cùng độ sáng | hạ sáng hiệu ứng phía sau số còn khoảng 50% | Dễ | B |
+| Ba tầng cỡ cá rõ rệt | trùm đi một mình, mỗi 30-48 s | ở `vucsau` thêm một con lớn phát sáng băng qua giữa hai lần trùm | Vừa | B |
+| Đạn đắt gấp nhiều lần, bắn chậm | bốn mức, súng to bắn chậm hơn | chưa cần; bốn mức đã đủ | | C |
+| Trùm có hệ số thay đổi | hệ số cố định | chỉ khi kết quả đã ở máy chủ và luật được duyệt; nếu làm, hệ số đang hiện phải đúng số dùng để trả | Khó | C |
