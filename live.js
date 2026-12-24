@@ -40,7 +40,7 @@ const BANG = `
   CREATE TABLE IF NOT EXISTS lv_ngoai(ma TEXT PRIMARY KEY, pid INTEGER NOT NULL, dat INTEGER NOT NULL, tra INTEGER, huy INTEGER NOT NULL DEFAULT 0, luc INTEGER NOT NULL) WITHOUT ROWID;`;
 
 // nhip: { dat, khoa, xem } mili giay, dien la he so hoat canh; rnd: chi bai kiem thu moi doi. Mac dinh la crypto.randomInt
-function taoLive({ store, Err, playerOf, mine, putW, tat = () => false, tile = () => undefined, nhip = {}, rnd = n => crypto.randomInt(n), env = process.env, chan = () => {} }) { // chan(pid, them, van): chi ban DEV truyen vao
+function taoLive({ store, Err, playerOf, mine, putW, tat = () => false, tile = () => undefined, nhip = {}, rnd = n => crypto.randomInt(n), env = process.env, chan = () => {}, banThem = {}, vaoBan = () => false }) { // chan(pid, them, van): chi ban DEV truyen vao. banThem: { ma ban: ma tro }, ban rieng cung luat va muc tra voi tro do; ai vao duoc do vaoBan(ma, pid) quyet
   const { db, q, tx } = store, N = { dat: 15000, khoa: 1200, xem: 4000, dien: 1, gom: 400, ...nhip };
   const loi = (st, m, them) => { throw new Err(st, m, them); };
   db.exec(BANG);
@@ -67,8 +67,9 @@ function taoLive({ store, Err, playerOf, mine, putW, tat = () => false, tile = (
   // ---- Ban ----
   let dung = false, noi = 0, vanCuoi = q('SELECT MAX(van) m FROM lv_cuoc').get().m ?? 0, donLuc = Date.now();
   // ngoi: pid -> { ten, noi: Set ket noi }; cuoc: pid -> { ten, cua, dat }, chi de hien, so that o lv_cuoc
-  const ban = Object.fromEntries(Object.keys(LUAT).map(id => [id, { id, luat: LUAT[id], van: 0, pha: 'nghi', den: 0, lau: 0, dien: 0, kq: null, ra: [], cau: [], ngoi: new Map(), cuoc: new Map(), lenh: new Map(), doi: new Set(), gom: null, hen: null }]));
+  const ban = Object.fromEntries([...Object.keys(LUAT).map(id => [id, id]), ...Object.entries(banThem)].map(([id, goc]) => [id, { id, goc, luat: LUAT[goc], van: 0, pha: 'nghi', den: 0, lau: 0, dien: 0, kq: null, ra: [], cau: [], ngoi: new Map(), cuoc: new Map(), lenh: new Map(), doi: new Set(), gom: null, hen: null }]));
   const layBan = id => typeof id === 'string' && Object.hasOwn(ban, id) ? ban[id] : loi(404, 'Không có bàn này');
+  const banVao = (id, pid) => { const b = layBan(id); return b.id === b.goc || vaoBan(b.id, pid) ? b : loi(403, 'Bàn này dành riêng.'); };
   const con = b => Math.max(0, b.den - Date.now());
   const goi = (ten, o) => `event:${ten}\ndata:${JSON.stringify(o)}\n\n`;
   const toi = (b, pid) => {
@@ -105,10 +106,10 @@ function taoLive({ store, Err, playerOf, mine, putW, tat = () => false, tile = (
     kiemPhien(b);
     const roi = [...b.cuoc].filter(([pid]) => !b.ngoi.has(pid)).map(([, c]) => c.ten); // da roi ban nhung con cuoc o van vua xong
     b.cuoc.clear(); b.lenh.clear(); b.kq = null; b.ra = [];
-    const tam = tat(b.id);
+    const tam = tat(b.goc);
     if (tam || !b.ngoi.size) { vaoPha(b, 'nghi', 0); phat(b, goi('nghi', { tam, roi })); if (b.ngoi.size) hen(b, 5000, moVan); return; }
     b.van = vanCuoi = Math.max(vanCuoi + 1, Date.now());
-    b.tile = tile(b.id); // van nay tra theo muc luc mo van
+    b.tile = tile(b.goc); // van nay tra theo muc luc mo van
     vaoPha(b, 'dat', N.dat); hen(b, N.dat, khoa);
     phat(b, goi('van', { van: b.van, con: N.dat, lau: N.dat, n: b.ngoi.size, roi }), pid => goi('toi', toi(b, pid)));
   }
@@ -122,14 +123,14 @@ function taoLive({ store, Err, playerOf, mine, putW, tat = () => false, tile = (
     const ds = tx(() => {
       const l = q('SELECT pid, cua, dat FROM lv_cuoc WHERE van = ? AND ban = ? AND tra IS NULL').all(b.van, b.id);
       for (const c of l) {
-        c.tra = b.tile === undefined ? b.luat.tra(JSON.parse(c.cua), kq) : traTheo(b.id, b.tile, JSON.parse(c.cua), kq);
+        c.tra = b.tile === undefined ? b.luat.tra(JSON.parse(c.cua), kq) : traTheo(b.goc, b.tile, JSON.parse(c.cua), kq);
         if (!Number.isSafeInteger(c.tra) || c.tra < 0) throw new Error(`Số trả sai: ${c.tra}`);
         q('UPDATE lv_cuoc SET tra = ? WHERE van = ? AND ban = ? AND pid = ?').run(c.tra, b.van, b.id, c.pid);
         if (c.tra) cong(c.pid, c.tra);
       }
       if (l.length) {
         q('INSERT INTO lv_van VALUES(?, ?, ?, ?, ?, ?)').run(b.van, b.id, JSON.stringify(kq), l.length, l.reduce((s, c) => s + c.dat, 0), l.reduce((s, c) => s + c.tra, 0));
-        q('INSERT INTO plays VALUES(?, ?) ON CONFLICT(game) DO UPDATE SET n = n + excluded.n').run(b.id, l.length);
+        q('INSERT INTO plays VALUES(?, ?) ON CONFLICT(game) DO UPDATE SET n = n + excluded.n').run(b.goc, l.length);
       }
       return l;
     });
@@ -147,7 +148,7 @@ function taoLive({ store, Err, playerOf, mine, putW, tat = () => false, tile = (
   // ---- Noi (SSE) ----
   function chup(b) {
     const ds = [...new Set([...b.ngoi.keys(), ...b.cuoc.keys()])].map(pid => dong1(b, pid));
-    return { ban: b.id, van: b.van, pha: b.pha, tam: b.pha === 'nghi' && tat(b.id), con: con(b), lau: b.lau, dien: b.dien, n: b.ngoi.size, ds, kq: b.kq, ra: b.ra, cau: b.cau };
+    return { ban: b.id, van: b.van, pha: b.pha, tam: b.pha === 'nghi' && tat(b.goc), con: con(b), lau: b.lau, dien: b.dien, n: b.ngoi.size, ds, kq: b.kq, ra: b.ra, cau: b.cau };
   }
   function roi(b, k) {
     if (!k.song) return; k.song = false; noi--; clearInterval(k.nhip);
@@ -158,7 +159,7 @@ function taoLive({ store, Err, playerOf, mine, putW, tat = () => false, tile = (
     for (const [pid, g] of b.ngoi) for (const k of g.noi) if (playerOf(k.c)?.id !== pid) { ghi(k.res, goi('het', {})); k.res.end(); roi(b, k); }
   }
   function nghe(c) {
-    const b = layBan(c.query.get('ban')), p = c.player, res = c.res;
+    const b = banVao(c.query.get('ban'), c.player.id), p = c.player, res = c.res;
     let cua = 0; for (const x of Object.values(ban)) cua += x.ngoi.get(p.id)?.noi.size ?? 0;
     if (cua >= 6) loi(429, 'Bạn đang mở quá nhiều bàn Live.');
     if (noi >= 3000) loi(503, 'Bàn Live đang đầy, thử lại sau.');
@@ -180,7 +181,7 @@ function taoLive({ store, Err, playerOf, mine, putW, tat = () => false, tile = (
   function moCuoc(b, van) { if (van !== b.van || b.pha !== 'dat' || Date.now() >= b.den) loi(409, 'Đã khóa cược, đợi ván sau.', { khoa: true }); }
   function dat(c) {
     dungNguoi(c);
-    const { ma, van, cua } = c.body, b = layBan(c.body.ban), pid = c.player.id;
+    const { ma, van, cua } = c.body, pid = c.player.id, b = banVao(c.body.ban, pid);
     if (typeof ma !== 'string' || !/^[\w-]{8,40}$/.test(ma)) loi(400, 'Thiếu mã lệnh.');
     if (q('SELECT 1 FROM lv_lenh WHERE pid = ? AND ma = ?').get(pid, ma)) return { ...toi(b, pid), lap: true }; // gui lap: khong tru lan nua
     moCuoc(b, van);
@@ -220,7 +221,7 @@ function taoLive({ store, Err, playerOf, mine, putW, tat = () => false, tile = (
   }
   const sanh = c => {
     const p = playerOf(c);
-    return { ban: Object.values(ban).map(b => ({ id: b.id, pha: tat(b.id) ? 'dong' : b.pha, n: b.ngoi.size, cau: b.pha === 'mo' ? b.cau.slice(0, -1).slice(-8) : b.cau.slice(-8) })), toi: p ? { chip: vi(p.id), treo: treo(p.id) } : null };
+    return { ban: Object.values(ban).filter(b => b.id === b.goc).map(b => ({ id: b.id, pha: tat(b.id) ? 'dong' : b.pha, n: b.ngoi.size, cau: b.pha === 'mo' ? b.cau.slice(0, -1).slice(-8) : b.cau.slice(-8) })), toi: p ? { chip: vi(p.id), treo: treo(p.id) } : null };
   };
 
   return {

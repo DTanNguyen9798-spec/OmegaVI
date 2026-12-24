@@ -133,17 +133,17 @@ function gan({ store, Err, lim, LIM, pub, admin, day, playerOf, getPlayer, reaso
 
   // ---- Quyen: goi trong ham dieu phoi, truoc va sau khi chay lenh ----
   const thieu2 = a => can2Lop && !co2(a.id);
-  function truoc(c, duong) {
-    if (!duocLam(c.admin.vai, duong)) bad(`Vai trò ${VAI[c.admin.vai] ?? 'này'} không có quyền làm việc này.`, 403);
+  function truoc(c, duong, vai) { // vai: vai tro ma chinh duong do khai them (chi phan them cua DEV dung)
+    if (!duocLam(c.admin.vai, duong) && !vai?.includes(c.admin.vai)) bad(`Vai trò ${VAI[c.admin.vai] ?? 'này'} không có quyền làm việc này.`, 403);
     if (thieu2(c.admin) && !KHI_CHUA_2LOP.has(duong.replace('/api/admin/', ''))) bad('Cần bật xác thực hai lớp trước: vào mục Bảo vệ.', 403, { cai2: true });
   }
   const DEM = { // so chip, diem mot lenh vua dong toi
     'POST /api/admin/player/adjust': c => Math.abs(c.body.amount), 'POST /api/admin/qt/chinh': (c, r) => Math.abs(r.sau - r.truoc), 'POST /api/admin/qt/chuyen': c => c.body.so,
     'POST /api/admin/qt/lech': (c, r) => Math.abs(r.chip) + Math.abs(r.diem), 'POST /api/admin/qt/may/cap': (c, r) => c.body.chip * r.n, 'POST /api/admin/qt/may/tao': (c, r) => c.body.chip * r.n,
   };
-  function sau(c, duong, r) { // nam trong cung giao dich voi lenh: qua han muc thi ca lenh bi huy
-    if (!Object.hasOwn(DEM, duong) || r?.trung) return;
-    const n = DEM[duong](c, r), ai = c.admin.name;
+  function sau(c, duong, r, dem) { // nam trong cung giao dich voi lenh: qua han muc thi ca lenh bi huy
+    const tinh = Object.hasOwn(DEM, duong) ? DEM[duong] : dem; if (!tinh || r?.trung) return;
+    const n = tinh(c, r), ai = c.admin.name;
     const t = q('INSERT INTO pt_chip VALUES(?, ?, ?) ON CONFLICT DO UPDATE SET so = so + excluded.so RETURNING so').get(ai, day(), n).so;
     if (c.admin.vai !== 'chu' && t > LIM.hanMuc) bad(`Vượt hạn mức ${vi(LIM.hanMuc)} chip và điểm mỗi ngày của bạn. Nhờ Chủ làm lệnh này.`, 403);
     if (n >= LIM.baoChinh) bao(`chinh_lon:${ai}`, true, `${ai} vừa cộng, trừ hoặc chuyển ${vi(n)} chip hay điểm trong một lệnh. Tổng hôm nay ${vi(t)}.`);

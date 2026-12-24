@@ -17,7 +17,7 @@ const hoatDong = p => !p ? 'sukien' : p.id.startsWith('km-') ? 'khuyenmai' : p.i
 const TOI_DA = 1e6, TRAN_MAX = 1e12;
 // Nguon la phep doi hay chuyen: chi phan chenh moi la phat hay thu, khong dem hai lan khi doi diem sang chip
 const DOI = new Set(['doidiem', 'doithuong', 'chuyen', 'dautu']);
-const NHOM = { dau: 'mang', dev: 'dev', lech: 'lech', epbai: 'ep', cuahang: 'mua' }; // cuahang: chip mua mo phong, khong phai phat mien phi. // khong tinh la phat mien phi: so mang vao, cong cu Dev, lech da xac nhan, van thu bi ep
+const NHOM = { dau: 'mang', dev: 'dev', lech: 'lech', epbai: 'ep', cuahang: 'mua', napgia: 'mua', rutgia: 'mua' }; // cuahang, napgia, rutgia: chip mua, nap, rut mo phong, khong phai phat mien phi. // khong tinh la phat mien phi: so mang vao, cong cu Dev, lech da xac nhan, van thu bi ep
 const SK_DV = { chip: 'chip', point: 'diem', spin: 'luot' };
 
 // Mo phong tran tren cac lan phat da co: ds [{day, pid, n}] (chip quy doi). Tra ve tong duoc phat

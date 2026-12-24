@@ -36,7 +36,7 @@ const MAU = [
 // 20 phieu mau de tap xu ly (ke hoach muc 5.10): [loai, so phieu]
 const PHIEU_MAU = [['muaHang', 3], ['hoanTien', 3], ['khieuNai', 4], ['duoi18', 2], ['kiemSoat', 2], ['duLieu', 2], ['khac', 2], ['biChiem', 1], ['taiKhoan', 1]];
 
-function gan({ store, Err, player, pub, admin, lim, coSoThe }) {
+function gan({ store, Err, player, pub, admin, lim, coSoThe, vip = () => null }) { // vip(pid): hang VIP gia lap (naprut.js): phieu thuong len muc cao, giao san nhan vien phu trach
   const { db, q, audit } = store, loi = (s, m) => { throw new Err(s, m); };
   const chiThem = b => `CREATE TRIGGER IF NOT EXISTS ${b}_upd BEFORE UPDATE ON ${b} BEGIN SELECT RAISE(ABORT, 'nhat ky chi them'); END; CREATE TRIGGER IF NOT EXISTS ${b}_del BEFORE DELETE ON ${b} BEGIN SELECT RAISE(ABORT, 'nhat ky chi them'); END;`;
   const coMau = !!q("SELECT 1 FROM sqlite_master WHERE name = 'ht_mau'").get();
@@ -67,9 +67,10 @@ function gan({ store, Err, player, pub, admin, lim, coSoThe }) {
   }
   const moLaiDuoc = p => p.tt !== 'xong' && p.tt !== 'dong' || Date.now() - (p.xong ?? p.capnhat) <= 30 * NGAY;
   function taoPhieu(pid, loai, tieude, noidung, ten, mau = 0) {
-    const nay = Date.now(), muc = LOAI[loai][1], [h1, hx] = han(muc, loai);
+    const nay = Date.now(), v = pid && vip(pid), muc = v?.uuTien && LOAI[loai][1] === 'thuong' ? 'cao' : LOAI[loai][1], [h1, hx] = han(muc, loai);
     const id = Number(q('INSERT INTO ht_phieu(pid, loai, muc, tieude, tt, luc, han1, hanx, capnhat, mau) VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?)').run(pid, loai, muc, tieude, 'moi', nay, nay + h1 * GIO, nay + hx * GIO, nay, mau).lastInsertRowid);
     tin(id, 'khach', ten, noidung); log(id, ten, `Tạo yêu cầu (${LOAI[loai][0]}, mức ${MUC[muc]})`);
+    if (v?.nv) { q('UPDATE ht_phieu SET nguoi = ? WHERE id = ?').run(v.nv, id); log(id, '(hệ thống)', `Giao cho nhân viên phụ trách VIP: ${v.nv}`); }
     return q('SELECT * FROM ht_phieu WHERE id = ?').get(id);
   }
   const cuaToi = c => { const p = phieu(c.body.id); if (p.pid !== c.player.id) loi(404, 'Không có yêu cầu này.'); return p; }; // khong lo phieu nguoi khac co ton tai
@@ -112,7 +113,7 @@ function gan({ store, Err, player, pub, admin, lim, coSoThe }) {
     'GET /api/admin/ht': admin(c => {
       donDep();
       const f = k => c.query.get(k) || '', nay = Date.now(), s = f('q').normalize('NFKC').trim().toLowerCase();
-      let ds = q('SELECT p.*, n.name ten FROM ht_phieu p LEFT JOIN players n ON n.id = p.pid ORDER BY p.id DESC').all().map(p => ({ ...p, ten: p.ten ?? (p.mau ? 'Khách mẫu' : `#${p.pid}`), tre: tre(p, nay) }));
+      let ds = q('SELECT p.*, n.name ten FROM ht_phieu p LEFT JOIN players n ON n.id = p.pid ORDER BY p.id DESC').all().map(p => ({ ...p, ten: p.ten ?? (p.mau ? 'Khách mẫu' : `#${p.pid}`), tre: tre(p, nay), vip: p.pid ? vip(p.pid)?.ten : undefined }));
       const dem = { mo: ds.filter(p => p.tt !== 'xong' && p.tt !== 'dong').length, tre: ds.filter(p => p.tre && p.tt !== 'xong').length, chuaNhan: ds.filter(p => !p.nguoi && p.tt !== 'xong' && p.tt !== 'dong').length };
       if (f('tt') === 'mo') ds = ds.filter(p => p.tt !== 'xong' && p.tt !== 'dong'); else if (f('tt')) ds = ds.filter(p => p.tt === f('tt'));
       for (const k of ['muc', 'loai', 'nguoi']) if (f(k)) ds = ds.filter(p => p[k] === f(k));

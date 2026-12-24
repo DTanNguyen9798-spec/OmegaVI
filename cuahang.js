@@ -30,9 +30,15 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt }) {
   const giao = d => d.tt === 'ok' || d.tt === 'hoan';
   // Da tieu trong ngay va thang (xu): don da giao va don dang cho deu tinh, don da hoan thi khong
   function daMua(pid) {
-    const nay = new Date().toLocaleDateString('sv'), l = donDs('WHERE d.pid = ? AND d.at > ?', pid, Date.now() - 32 * NGAY).filter(d => d.tt === 'ok' || d.tt === 'cho').map(d => ({ ...d, n: new Date(d.at).toLocaleDateString('sv') }));
+    const nay = new Date().toLocaleDateString('sv'), l = [...donDs('WHERE d.pid = ? AND d.at > ?', pid, Date.now() - 32 * NGAY).filter(d => d.tt === 'ok' || d.tt === 'cho'), ...nguonThem(pid, Date.now() - 32 * NGAY)].map(d => ({ ...d, n: new Date(d.at).toLocaleDateString('sv') }));
     const t = f => l.filter(f).reduce((s, d) => s + d.gia, 0);
     return { ngay: t(d => d.n === nay), thang: t(d => d.n.slice(0, 7) === nay.slice(0, 7)), lanNay: l.filter(d => d.n === nay).length };
+  }
+  // Nap gia lap (naprut.js) tinh chung vao tran: nguonThem(pid, tu) tra [{ at, gia }]. chanMua: ly do khong cho mua hay nap, null la duoc
+  let nguonThem = () => [];
+  function chanMua(pid, gia) {
+    const n = nguoi(pid), da = daMua(pid);
+    return !n.tuoi ? 'tuoi' : n.khoa_qt ? 'khoaQt' : n.khoa_den > Date.now() ? 'tuKhoa' : da.ngay + gia > n.ngay ? 'ngay' : da.thang + gia > n.thang ? 'thang' : null;
   }
   const dung = c => { if (c.body.uid !== c.player.id) mine(c); };
   // Cong chip vao vi va ghi vao so nguon de bao cao khop
@@ -66,15 +72,14 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt }) {
       // Cung mot khoa: tra lai don cu, khong cong chip lan nua
       const cu = q('SELECT id, goi FROM ch_don WHERE pid = ? AND key = ?').get(pid, key);
       if (cu) { if (cu.goi !== goi) loi(409, 'Khóa này đã dùng cho gói khác.'); const d = motDon(cu.id); return { trung: true, don: d.id, tt: d.tt, ver: c.player.ver, chip: JSON.parse(c.player.w).chip }; }
-      const n = nguoi(pid);
-      if (!n.tuoi) loi(403, 'Hãy xác nhận bạn từ 18 tuổi trước khi mua.');
-      if (n.khoa_qt) loi(403, 'Tài khoản này đang bị khóa mua.');
-      if (n.khoa_den > Date.now()) loi(403, 'Bạn đang tự khóa mua.');
-      const g = goiDs().find(x => x.id === goi && x.bat); if (!g) loi(400, 'Gói này đang tạm ngừng.');
-      const da = daMua(pid);
-      if (da.ngay + g.gia > n.ngay) loi(400, 'Gói này vượt hạn mức mua trong ngày của bạn.');
-      if (da.thang + g.gia > n.thang) loi(400, 'Gói này vượt hạn mức mua trong tháng của bạn.');
-      if (da.lanNay >= 1 && lan2 !== true) loi(409, 'Đây là lần mua thêm trong ngày, cần xác nhận lại.', { xacNhan: true });
+      const g = goiDs().find(x => x.id === goi && x.bat), v = chanMua(pid, g?.gia ?? 0);
+      if (v === 'tuoi') loi(403, 'Hãy xác nhận bạn từ 18 tuổi trước khi mua.');
+      if (v === 'khoaQt') loi(403, 'Tài khoản này đang bị khóa mua.');
+      if (v === 'tuKhoa') loi(403, 'Bạn đang tự khóa mua.');
+      if (!g) loi(400, 'Gói này đang tạm ngừng.');
+      if (v === 'ngay') loi(400, 'Gói này vượt hạn mức mua trong ngày của bạn.');
+      if (v === 'thang') loi(400, 'Gói này vượt hạn mức mua trong tháng của bạn.');
+      if (daMua(pid).lanNay >= 1 && lan2 !== true) loi(409, 'Đây là lần mua thêm trong ngày, cần xác nhận lại.', { xacNhan: true });
       mine(c);
       const id = Number(q('INSERT INTO ch_don(at, pid, key, goi, ten, chip, gia, dau) VALUES(?, ?, ?, ?, ?, ?, ?, ?)').run(Date.now(), pid, key, g.id, g.ten, g.chip, g.gia, kichban).lastInsertRowid);
       const sau = kichban === 'ok' ? congChip(c.player, g.chip) : { ver: c.player.ver, chip: JSON.parse(c.player.w).chip };
@@ -156,6 +161,6 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt }) {
       return { goi: moi };
     }),
   };
-  return { routes };
+  return { routes, chanMua, daMua, nguoi, tinhThem: fn => { nguonThem = fn; } };
 }
 module.exports = { gan, GOI, TRAN };

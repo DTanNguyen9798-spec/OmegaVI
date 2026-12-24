@@ -22,7 +22,7 @@ const { promoLive: live, skMoc, skTien, skDuDk, SK_NOI, SK_KIEU, SK_DK } = vm.ru
 // LIVE chi phuc vu tep co ten trong tep-live.js; so khop nguyen van, khong giai ma duong dan. DEV them moi tep trong g/ de thu nhanh
 const HOP_LE = new Set([...TRANG, ...G.map(f => 'g/' + f)]);
 const staticFile = (p, laDev) => { const f = p === '/' ? 'index.html' : p.slice(1); return HOP_LE.has(f) || (laDev && /^g\/[a-z0-9]+\.(js|css)$/.test(f)) || /^assets\/generated\/[a-z0-9]+\/lop\/[a-z0-9_]+\.webp$/.test(f) ? f : null; };
-const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.webp': 'image/webp' };
+const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json' };
 // ---- Nen va bo nho dem cho tep tinh (ban Live) ----
 const br = promisify(zlib.brotliCompress), gz = promisify(zlib.gzip);
 // Kieu nen trinh duyet nhan: uu tien br, roi gzip; q=0 la tu choi
@@ -482,7 +482,7 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
     })),
   };
 
-  const casino = taoLive({ store, Err, playerOf, mine, putW, tat: id => cfg().off.includes(id), tile: id => cfg().tile?.[id], chan: dev?.chan, ...caiLive });
+  const casino = taoLive({ store, Err, playerOf, mine, putW, tat: id => cfg().off.includes(id), tile: id => cfg().tile?.[id], chan: dev?.chan, banThem: dev?.banThem, vaoBan: (id, pid) => them.some(x => x.vaoBan?.(id, pid)), ...caiLive });
   Object.assign(routes, casino.routes({ pub, player }));
   const qt = require('./quantri.js').gan({ store, laDev: q('PRAGMA application_id').get().application_id === DAU_DEV, Err, GAMES, blank, day, cfg, setCfg, lim, reason, getPlayer, mine, putW, full, player, pub, playerOf });
   Object.assign(routes, qt.routes);
@@ -532,6 +532,7 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
   }
   async function handle(req, res) {
     for (const [k, v] of Object.entries(HEADERS)) res.setHeader(k, v);
+    if (dev?.csp) res.setHeader('Content-Security-Policy', HEADERS['Content-Security-Policy'] + dev.csp);
     if (https) res.setHeader('Strict-Transport-Security', 'max-age=31536000');
     // Ban DEV khong hoi mat khau: yeu cau tu may khac, hay di qua duong ham, proxy ra mang thi tu choi, ke ca khi Host da doi thanh localhost
     if (dev && PT.devBiMo(req)) throw new Err(403, 'Bản DEV chỉ mở trên chính máy đang chạy nó, không cho đi qua mạng, proxy hay đường hầm.');
@@ -569,8 +570,8 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
       if (r.role === 'player') lim.take(`u:${c.player.id}`, LIM.nguoi, 60000);
       if (r.role === 'admin' && !(c.admin = adminOf(c))) throw new Err(401, 'Hãy đăng nhập quản trị.');
       if (!['public', 'player', 'admin'].includes(r.role)) throw new Err(403, 'Không có quyền');
-      const duong = `${req.method} ${p}`; if (r.role === 'admin') pt.truoc(c, duong);
-      const ra = r.fn(c); if (r.role === 'admin') pt.sau(c, duong, ra);
+      const duong = `${req.method} ${p}`; if (r.role === 'admin') pt.truoc(c, duong, r.vai);
+      const ra = r.fn(c); if (r.role === 'admin') pt.sau(c, duong, ra, r.dem);
       return ra;
     };
     const out = r.role === 'public' ? await run() : await tx(run); // viec cho luong phu thi chay sau khi giao dich da dong
