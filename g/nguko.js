@@ -1413,4 +1413,18 @@ Chưa có ván nào trong khoảng này.|이 기간에는 게임이 없습니다
 Bạn đã dùng hết lượt của bộ mã này.|이 코드 세트의 사용 횟수를 모두 썼습니다.
 Tài khoản này chưa phải đại lý.|에이전트 계정이 아닙니다.
 Người này không thuộc nhánh của bạn.|내 계열에 없는 사람입니다.
+Lô Tô|로또 빙고
+Chọn mức rồi dò số|베팅을 고르고 추첨하세요
+Đổi tờ|카드 바꾸기
+Bi #/#|공 #/#
+Dò nhanh|빠른 추첨
+Dò số|추첨
+Đang kêu số|번호를 부르는 중
+Kinh ở bi thứ #!|#번째 공에서 한 줄 완성!
+Chưa kinh.|완성된 줄 없음.
+Kinh trước bi #|#번째 공 전에 완성
+Tờ có # hàng, mỗi hàng # số.|카드는 #줄이며 줄마다 숫자 #개가 있습니다.
+Mỗi ván rút tối đa # bi trong # số, hàng nào đủ # số trước là Kinh.|매 판 최대 #개의 공을 뽑고(번호 총 #개), #개 숫자가 먼저 다 나온 줄이 당첨됩니다.
+Kinh càng sớm hệ số càng cao; tờ nào cũng có cơ hội như nhau.|줄이 빨리 완성될수록 배당이 높으며 모든 카드의 확률은 같습니다.
+Các bi đã ra|나온 공
 `);

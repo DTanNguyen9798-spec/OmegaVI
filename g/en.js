@@ -1415,6 +1415,20 @@ Chưa có ván nào trong khoảng này.|No rounds in this period.
 Bạn đã dùng hết lượt của bộ mã này.|You have used up your uses for this code set.
 Tài khoản này chưa phải đại lý.|This account is not an agent.
 Người này không thuộc nhánh của bạn.|This person is not in your branch.
+Lô Tô|Loto
+Chọn mức rồi dò số|Pick a bet, then draw
+Đổi tờ|New card
+Bi #/#|Ball #/#
+Dò nhanh|Fast draw
+Dò số|Draw
+Đang kêu số|Calling numbers
+Kinh ở bi thứ #!|Line complete on ball #!
+Chưa kinh.|No line.
+Kinh trước bi #|Line before ball #
+Tờ có # hàng, mỗi hàng # số.|A card has # rows of # numbers each.
+Mỗi ván rút tối đa # bi trong # số, hàng nào đủ # số trước là Kinh.|Up to # of # balls are drawn each round; the first row with all # numbers wins.
+Kinh càng sớm hệ số càng cao; tờ nào cũng có cơ hội như nhau.|The earlier the line, the higher the multiplier; every card has the same chance.
+Các bi đã ra|Balls drawn
 `;
 const NGU_DS = [['vi', 'Tiếng Việt'], ['en', 'English'], ['zhcn', '简体中文', 'zh-Hans'], ['zhtw', '繁體中文', 'zh-Hant'], ['hi', 'हिन्दी'], ['es', 'Español'], ['fr', 'Français'], ['ar', 'العربية'], ['bn', 'বাংলা'], ['pt', 'Português'],
   ['ru', 'Русский'], ['id', 'Bahasa Indonesia'], ['ja', '日本語'], ['de', 'Deutsch'], ['ko', '한국어'], ['th', 'ไทย'], ['nl', 'Nederlands'], ['pap', 'Papiamentu']];

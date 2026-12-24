@@ -5,12 +5,17 @@
 function moSoCai({ db, q, tx: tx0 }) {
   db.exec(`CREATE TABLE IF NOT EXISTS so_cai(id INTEGER PRIMARY KEY AUTOINCREMENT, at INTEGER NOT NULL, pid INTEGER NOT NULL, dv TEXT NOT NULL, so INTEGER NOT NULL, lydo TEXT NOT NULL, ma TEXT, sau INTEGER NOT NULL);
     CREATE INDEX IF NOT EXISTS so_cai_nguoi ON so_cai(pid, dv, id);
+    CREATE INDEX IF NOT EXISTS so_cai_luc ON so_cai(at);
+    CREATE TABLE IF NOT EXISTS so_cai_moc(id INTEGER PRIMARY KEY CHECK (id = 1), day TEXT NOT NULL);
     CREATE TABLE IF NOT EXISTS so_cai_cho(pid INTEGER PRIMARY KEY);
     CREATE TRIGGER IF NOT EXISTS so_cai_upd BEFORE UPDATE ON so_cai BEGIN SELECT RAISE(ABORT, 'so chi them'); END;
     CREATE TRIGGER IF NOT EXISTS so_cai_del BEFORE DELETE ON so_cai BEGIN SELECT RAISE(ABORT, 'so chi them'); END;
     CREATE TRIGGER IF NOT EXISTS so_cai_moi AFTER INSERT ON players BEGIN INSERT OR IGNORE INTO so_cai_cho VALUES(NEW.id); END;
     CREATE TRIGGER IF NOT EXISTS so_cai_doi AFTER UPDATE OF w ON players WHEN NEW.w <> OLD.w BEGIN INSERT OR IGNORE INTO so_cai_cho VALUES(NEW.id); END;
     CREATE TRIGGER IF NOT EXISTS so_cai_xoa AFTER DELETE ON players BEGIN INSERT OR IGNORE INTO so_cai_cho VALUES(OLD.id); END;`);
+  // Ngay mo so: toi het ngay nay thong ke lay so nguon cu (phat-so.js). So da co tu truoc thi lay ngay cua dong dau
+  const dau = q('SELECT MIN(at) t FROM so_cai').get().t;
+  q('INSERT OR IGNORE INTO so_cai_moc VALUES(1, ?)').run(new Date(dau ?? Date.now()).toLocaleDateString('sv'));
   let viec = []; // [pid, dv, so, lydo, ma] cua giao dich dang chay
   const lyDo = (pid, dv, so, lydo, ma = null) => { if (so) viec.push([pid, dv, so, lydo, ma]); };
   const so = v => Number.isSafeInteger(v) ? v : 0;
