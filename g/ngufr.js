@@ -2053,4 +2053,5 @@ Tính cả hũ, tỉ lệ trả về lý thuyết ước tính khoảng #%.|Jack
 Tính cả hũ, tỉ lệ trả về lý thuyết ước tính từ #% đến #%.|Jackpot compris, le retour théorique estimé va de #% à #%.
 Tỉ lệ trả về lý thuyết của trò này: khoảng #% (chưa tính hũ).|Retour théorique de ce jeu : environ #% (hors jackpot).
 Tỉ lệ trả về lý thuyết của trò này: khoảng #% mỗi bước (chưa tính hũ).|Retour théorique de ce jeu : environ #% par étape (hors jackpot).
+Bạn đã tự khóa đặt cược tới #:#:# #/#/#, chưa mua gói mới được. Gói đang có vẫn chạy và nhận được.|Vous avez bloqué vos mises jusqu'à #:#:# le #/#/#, vous ne pouvez donc pas encore acheter de nouvelle formule. Vos formules en cours continuent et peuvent toujours être réclamées.
 `);

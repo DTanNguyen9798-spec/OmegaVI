@@ -2053,4 +2053,5 @@ Tính cả hũ, tỉ lệ trả về lý thuyết ước tính khoảng #%.|ジ�
 Tính cả hũ, tỉ lệ trả về lý thuyết ước tính từ #% đến #%.|ジャックポット込みの理論還元率は推定 #%～#% です。
 Tỉ lệ trả về lý thuyết của trò này: khoảng #% (chưa tính hũ).|このゲームの理論還元率:約 #%（ジャックポットを除く）。
 Tỉ lệ trả về lý thuyết của trò này: khoảng #% mỗi bước (chưa tính hũ).|このゲームの理論還元率:1ステップ約 #%（ジャックポットを除く）。
+Bạn đã tự khóa đặt cược tới #:#:# #/#/#, chưa mua gói mới được. Gói đang có vẫn chạy và nhận được.|#:#:# #/#/# まで賭けを自己ロックしているため、新しいパックはまだ購入できません。現在のパックは継続し、受け取りもできます。
 `);

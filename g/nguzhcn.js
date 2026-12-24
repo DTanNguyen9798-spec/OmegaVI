@@ -2053,4 +2053,5 @@ Tính cả hũ, tỉ lệ trả về lý thuyết ước tính khoảng #%.|计�
 Tính cả hũ, tỉ lệ trả về lý thuyết ước tính từ #% đến #%.|计入头奖，理论返还率估计为 #% 至 #%。
 Tỉ lệ trả về lý thuyết của trò này: khoảng #% (chưa tính hũ).|本游戏理论返还率:约 #%（未计头奖）。
 Tỉ lệ trả về lý thuyết của trò này: khoảng #% mỗi bước (chưa tính hũ).|本游戏理论返还率:每步约 #%（未计头奖）。
+Bạn đã tự khóa đặt cược tới #:#:# #/#/#, chưa mua gói mới được. Gói đang có vẫn chạy và nhận được.|您已自行锁定下注至 #:#:# #/#/#，暂时不能购买新套餐。现有套餐照常运行，仍可领取。
 `);

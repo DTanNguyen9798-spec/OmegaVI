@@ -2053,4 +2053,5 @@ Tính cả hũ, tỉ lệ trả về lý thuyết ước tính khoảng #%.|잭�
 Tính cả hũ, tỉ lệ trả về lý thuyết ước tính từ #% đến #%.|잭팟을 포함한 이론 환급률은 추정 #%에서 #%입니다.
 Tỉ lệ trả về lý thuyết của trò này: khoảng #% (chưa tính hũ).|이 게임의 이론 환급률: 약 #% (잭팟 제외).
 Tỉ lệ trả về lý thuyết của trò này: khoảng #% mỗi bước (chưa tính hũ).|이 게임의 이론 환급률: 단계당 약 #% (잭팟 제외).
+Bạn đã tự khóa đặt cược tới #:#:# #/#/#, chưa mua gói mới được. Gói đang có vẫn chạy và nhận được.|#:#:# #/#/#까지 베팅을 직접 잠근 상태라 아직 새 상품을 구매할 수 없습니다. 기존 상품은 계속 진행되며 받을 수 있습니다.
 `);

@@ -1703,6 +1703,7 @@ Tính cả hũ, tỉ lệ trả về lý thuyết ước tính khoảng #%.|With
 Tính cả hũ, tỉ lệ trả về lý thuyết ước tính từ #% đến #%.|With the jackpot, the estimated theoretical return is from #% to #%.
 Tỉ lệ trả về lý thuyết của trò này: khoảng #% (chưa tính hũ).|Theoretical return for this game: about #% (jackpot not included).
 Tỉ lệ trả về lý thuyết của trò này: khoảng #% mỗi bước (chưa tính hũ).|Theoretical return for this game: about #% per step (jackpot not included).
+Bạn đã tự khóa đặt cược tới #:#:# #/#/#, chưa mua gói mới được. Gói đang có vẫn chạy và nhận được.|You have locked your own betting until #:#:# #/#/#, so you cannot buy a new package yet. Your current packages keep running and can still be claimed.
 `;
 const NGU_DS = [['vi', 'Tiếng Việt'], ['en', 'English'], ['zhcn', '简体中文', 'zh-Hans'], ['zhtw', '繁體中文', 'zh-Hant'], ['hi', 'हिन्दी'], ['es', 'Español'], ['fr', 'Français'], ['ar', 'العربية'], ['bn', 'বাংলা'], ['pt', 'Português'],
   ['ru', 'Русский'], ['id', 'Bahasa Indonesia'], ['ja', '日本語'], ['de', 'Deutsch'], ['ko', '한국어'], ['th', 'ไทย'], ['nl', 'Nederlands'], ['pap', 'Papiamentu']];

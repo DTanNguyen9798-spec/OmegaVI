@@ -2053,4 +2053,5 @@ Tính cả hũ, tỉ lệ trả về lý thuyết ước tính khoảng #%.|Deng
 Tính cả hũ, tỉ lệ trả về lý thuyết ước tính từ #% đến #%.|Dengan jackpot, perkiraan pengembalian teoretis dari #% sampai #%.
 Tỉ lệ trả về lý thuyết của trò này: khoảng #% (chưa tính hũ).|Pengembalian teoretis permainan ini: sekitar #% (belum termasuk jackpot).
 Tỉ lệ trả về lý thuyết của trò này: khoảng #% mỗi bước (chưa tính hũ).|Pengembalian teoretis permainan ini: sekitar #% tiap langkah (belum termasuk jackpot).
+Bạn đã tự khóa đặt cược tới #:#:# #/#/#, chưa mua gói mới được. Gói đang có vẫn chạy và nhận được.|Kamu mengunci sendiri taruhanmu sampai #:#:# #/#/#, jadi belum bisa membeli paket baru. Paket yang ada tetap berjalan dan masih bisa diklaim.
 `);

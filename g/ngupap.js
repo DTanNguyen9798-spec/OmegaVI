@@ -2053,4 +2053,5 @@ Tính cả hũ, tỉ lệ trả về lý thuyết ước tính khoảng #%.|Ku e
 Tính cả hũ, tỉ lệ trả về lý thuyết ước tính từ #% đến #%.|Ku e jackpot, e retorno teorétiko estimá ta di #% te #%.
 Tỉ lệ trả về lý thuyết của trò này: khoảng #% (chưa tính hũ).|Retorno teorétiko di e wega aki: rònt di #% (sin konta jackpot).
 Tỉ lệ trả về lý thuyết của trò này: khoảng #% mỗi bước (chưa tính hũ).|Retorno teorétiko di e wega aki: rònt di #% pa stap (sin konta jackpot).
+Bạn đã tự khóa đặt cược tới #:#:# #/#/#, chưa mua gói mới được. Gói đang có vẫn chạy và nhận được.|Bo a blòkia bo apuestanan te #:#:# dia #/#/#, p'esei bo no por kumpra un pakèt nobo ainda. Bo pakètnan aktual ta sigui kore i bo por tuma nan ainda.
 `);

@@ -2053,4 +2053,5 @@ Tính cả hũ, tỉ lệ trả về lý thuyết ước tính khoảng #%.|Mit 
 Tính cả hũ, tỉ lệ trả về lý thuyết ước tính từ #% đến #%.|Mit Jackpot liegt die theoretische Rückzahlung geschätzt zwischen #% und #%.
 Tỉ lệ trả về lý thuyết của trò này: khoảng #% (chưa tính hũ).|Theoretische Rückzahlung dieses Spiels: etwa #% (ohne Jackpot).
 Tỉ lệ trả về lý thuyết của trò này: khoảng #% mỗi bước (chưa tính hũ).|Theoretische Rückzahlung dieses Spiels: etwa #% je Schritt (ohne Jackpot).
+Bạn đã tự khóa đặt cược tới #:#:# #/#/#, chưa mua gói mới được. Gói đang có vẫn chạy và nhận được.|Du hast deine Einsätze bis #:#:# #/#/# selbst gesperrt und kannst daher noch kein neues Paket kaufen. Deine laufenden Pakete bleiben aktiv und lassen sich weiterhin abholen.
 `);

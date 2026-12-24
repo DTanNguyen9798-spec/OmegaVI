@@ -2053,4 +2053,5 @@ Tính cả hũ, tỉ lệ trả về lý thuyết ước tính khoảng #%.|Met 
 Tính cả hũ, tỉ lệ trả về lý thuyết ước tính từ #% đến #%.|Met de jackpot is de geschatte theoretische uitkering #% tot #%.
 Tỉ lệ trả về lý thuyết của trò này: khoảng #% (chưa tính hũ).|Theoretische uitkering van dit spel: ongeveer #% (zonder jackpot).
 Tỉ lệ trả về lý thuyết của trò này: khoảng #% mỗi bước (chưa tính hũ).|Theoretische uitkering van dit spel: ongeveer #% per stap (zonder jackpot).
+Bạn đã tự khóa đặt cược tới #:#:# #/#/#, chưa mua gói mới được. Gói đang có vẫn chạy và nhận được.|Je hebt je inzetten zelf geblokkeerd tot #:#:# #/#/#, dus je kunt nog geen nieuw pakket kopen. Je huidige pakketten lopen door en je kunt ze nog steeds ophalen.
 `);

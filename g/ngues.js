@@ -2053,4 +2053,5 @@ Tính cả hũ, tỉ lệ trả về lý thuyết ước tính khoảng #%.|Con 
 Tính cả hũ, tỉ lệ trả về lý thuyết ước tính từ #% đến #%.|Con el bote, el retorno teórico estimado va del #% al #%.
 Tỉ lệ trả về lý thuyết của trò này: khoảng #% (chưa tính hũ).|Retorno teórico de este juego: cerca del #% (sin contar el bote).
 Tỉ lệ trả về lý thuyết của trò này: khoảng #% mỗi bước (chưa tính hũ).|Retorno teórico de este juego: cerca del #% por paso (sin contar el bote).
+Bạn đã tự khóa đặt cược tới #:#:# #/#/#, chưa mua gói mới được. Gói đang có vẫn chạy và nhận được.|Has bloqueado tus apuestas hasta las #:#:# del #/#/#, así que aún no puedes comprar un paquete nuevo. Tus paquetes actuales siguen activos y puedes cobrarlos.
 `);
