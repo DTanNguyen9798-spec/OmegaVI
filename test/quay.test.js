@@ -3,7 +3,7 @@ const test = require('node:test'), assert = require('node:assert'), fs = require
 const doc = fs.readFileSync(path.join(__dirname, '..', 'docs/thiet-ke-slot.md'), 'utf8').replace(/\r\n/g, '\n'); // git tren Windows co the doi sang CRLF
 const goc = vm.createContext({ process: { argv: [] } }), chay = c => vm.runInContext(c, goc);
 chay(doc.split('```js kiem\n')[1].split('\nconst N = ')[0]);
-const g = load('g/quay.js'), get = e => JSON.parse(g.run(`JSON.stringify(${e})`));
+const g = load('g/slot.js', 'g/quay.js'), get = e => JSON.parse(g.run(`JSON.stringify(${e})`));
 g.run('const hat = s => { let seed = s; return n => { seed = (seed + 0x6D2B79F5) >>> 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t ^= t + Math.imul(t ^ t >>> 7, 61 | t); return ((t ^ t >>> 14) >>> 0) % n; }; };');
 const TRO = { caoboi: ['CB', 'cb'], movang: ['MV', 'mv'], rongbien: ['RG', 'rg'], xuongkeo: ['KT', 'kt'] };
 // Dong bang dau tai lieu: | `id` | ten | luoi | diem rieng | **96,630%** | 42,6% | 16,8% | ...
@@ -96,4 +96,15 @@ test('du tep hinh cho moi bieu tuong, moi tro duoi 400 KB', () => {
     for (const f of can) assert.equal(fs.readFileSync(path.join(D, f + '.webp')).toString('latin1', 8, 12), 'WEBP', `${id}/${f}`);
     assert.ok(fs.readdirSync(D).reduce((t, f) => t + fs.statSync(path.join(D, f)).size, 0) < 400e3, id);
   }
+});
+test('phep tinh thang: ket thuc bang dung tong cua van, khong lech o muc chia het cho 10', () => {
+  for (const id of Object.keys(TRO)) assert.equal(g.run(`(() => { const r = hat(9); for (let i = 0; i < 20000; i++) { const x = QY.${id}.round(10, r), t = qyTinhVan(x, '${id}'); if (/undefined|NaN|≈/.test(t) || !!t !== x.total > 0) return 'sai ' + t; if (t && !t.replace(/<[^>]+>/g, '').endsWith('= ' + x.total)) return 'tong ' + t; } return 'ok'; })()`), 'ok', id);
+});
+test('phep tinh 243 cach: so cach x chip moi cach x he so', () => {
+  const s = { mul: 2, win: 156, ways: [{ sym: 'ung', n: 4, x: 12, win: 96 }, { sym: 'noi', n: 3, x: 6, win: 60 }] };
+  assert.equal(g.run(`qyTinh(${JSON.stringify(s)}, 'caoboi')`).replace(/<[^>]+>/g, ''), '(Ủng da 4 cột: 12 cách × 4 + Nồi đậu 3 cột: 6 cách × 5) × hệ số nhân 2 = 156');
+});
+test('doi muc dat thi dong bang Tu quay, khong de muc lo ghi theo muc cu', () => {
+  assert.equal(g.run(`(() => { const o = { hidden: true }; let doi; new Function('$', 'onStake', 'return ' + qyOpen)(k => k === 'qyTq' ? o : $(k), f => doi = f)('caoboi'); o.hidden = false; doi(); return o.hidden; })()`), true);
+  g.run('onLeave()');
 });

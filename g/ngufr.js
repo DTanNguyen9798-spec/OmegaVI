@@ -784,6 +784,7 @@ phí #|frais #
 Đang dùng pháo|Canon activé
 Đang chờ máy chủ, súng tạm dừng|En attente du serveur, tir en pause
 Giá pháo vừa đổi. Bấm Đổi Pháo lại để xem giá mới.|Le prix du canon vient de changer. Touchez à nouveau Passer au canon pour voir le nouveau prix.
+Mức của sảnh đã đổi, hãy chọn chip và đặt lại từ đầu|Les mises de la salle ont changé. Choisissez vos jetons et misez à nouveau depuis le début
 Mức đạn này không còn trong sảnh. Đóng trò rồi mở lại.|Cette mise n'est plus proposée dans la salle. Fermez le jeu puis rouvrez-le.
 Chưa đổi sang pháo.|Vous n'êtes pas encore passé au canon.
 mỗi viên # chip|# jetons par tir
@@ -1737,5 +1738,31 @@ Bấm Quên mật khẩu ở sảnh.|Appuyez sur « Mot de passe oublié » dans
 Dùng mã khôi phục được cấp lúc tạo tài khoản, hoặc gửi yêu cầu để người quản lý duyệt.|Utilisez le code de récupération remis à la création du compte, ou envoyez une demande à faire approuver par un administrateur.
 Quên mật khẩu?|Mot de passe oublié ?
 Có yêu cầu đặt lại mật khẩu tài khoản của bạn.|Une demande de réinitialisation du mot de passe de votre compte a été faite.
+Chẵn #|Pair #
+Lẻ #|Impair #
+# đỏ #|# rouges #
+# trắng #|# blanches #
+# cột|# rouleaux
+hệ số nhân #|multiplicateur #
+(làm tròn)|(arrondi)
+Lượt đầu|Premier tour
+Tự quay|Tours auto
+Số lượt|Nombre de tours
+Lỗ tối đa (chip)|Perte maximale (jetons)
+Không giới hạn|Sans limite
+Dừng khi vào vòng thưởng|Arrêter au tour bonus
+Dừng khi thắng lớn (từ # lần mức đặt)|Arrêter sur un gros gain (# fois la mise ou plus)
+Bắt đầu tự quay|Lancer les tours auto
+Dừng tự quay: đã vào vòng thưởng.|Tours auto arrêtés : tour bonus.
+Tạm dừng tự quay: đang chờ lưu lên máy chủ.|Tours auto en pause : sauvegarde sur le serveur en attente.
+Dừng tự quay: thắng lớn.|Tours auto arrêtés : gros gain.
+Dừng tự quay: chạm mức lỗ đã chọn.|Tours auto arrêtés : limite de perte atteinte.
+Đàn cá xếp hình!|Formation de poissons !
+Số viên|Nombre de coups
+Dừng khi số dư còn|Arrêter quand le solde est à
+Để # là không dừng theo số dư.|Laissez # pour ne pas arrêter selon le solde.
+Bắn|Tirer
+Số dư đã tới mức dừng, tự bắn đã tắt|Le solde a atteint votre seuil, tir auto désactivé
+: chọn số viên (mặc định #) và mức số dư để dừng, mỗi viên vẫn trừ chip như thường.| : choisissez le nombre de coups (# par défaut) et le solde d'arrêt ; chaque coup coûte toujours des jetons.
 Xem ngay|Voir maintenant
 `);

@@ -1,6 +1,6 @@
 // Moi tro o trang chu va moi bang quang cao co canh song, hinh canh dung deu co tep that
 const test = require('node:test'), assert = require('node:assert'), fs = require('fs'), path = require('path');
-const R = path.join(__dirname, '..'), doc = f => fs.readFileSync(path.join(R, f), 'utf8');
+const R = path.join(__dirname, '..'), doc = f => fs.readFileSync(path.join(R, f), 'utf8').replace(/\r\n/g, '\n'); // Windows co the lay ma ve voi CRLF
 const js = doc('g/sanhsong.js'), co = p => assert.ok(fs.existsSync(path.join(R, 'assets/generated', p.replace('/', '/lop/') + '.webp')), p);
 const IDS = [...doc('config.js').matchAll(/{ id: '(\w+)', name: '[^']+', cat:/g)].map(m => m[1]);
 test('moi tro va bang diem danh, vong quay co canh song', () => {
@@ -25,4 +25,12 @@ test('canh rong dau ho: dau thu, mat, la bai dung hinh trong tro, co tep that, k
   for (const p of ['lung', 'jden', 'jdo', 'qden', 'qdo', 'kden', 'kdo']) co('longho/' + p);
   assert.match(canh, /'\*Ks'/); // bo bai moi
   assert.doesNotMatch(canh, /chip/i);
+});
+test('Tien Len, Xi Dach dung ban va bo bai moi; o sanh ca ve tu dai ca trong tro', () => {
+  for (const id of ['tienlen', 'xidach']) for (const f of ['nen', 'ban_doc', 'ban_ngang']) co(id + '/' + f);
+  co('tienlen/den');
+  for (const f of ['ssTienLen', 'ssXiDach']) {
+    const canh = js.split(`function ${f}(s) {`)[1].split('\n}\n')[0];
+    assert.match(canh, /ssBanMoi\(s/); assert.match(canh, /'\*As'/); assert.doesNotMatch(canh, /'(10|[2-9JQKA])[shdc]'/);
+  }
 });
