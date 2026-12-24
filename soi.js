@@ -4,7 +4,7 @@
 // May chu khong rut ket qua van choi nen khong biet van nao that. O day chi doi chieu so sach va luat:
 // ai khai mot van thang hop le ma khong he choi thi soi() KHONG thay. Xem docs/chong-an-gian.md.
 const DAY = 864e5, MAT = 1e5;
-const ghepMuc = require('node:vm').runInNewContext(require('node:fs').readFileSync(require('node:path').join(__dirname, 'config.js'), 'utf8') + ';ghepMuc', { structuredClone, localStorage: { getItem: () => null } });
+let gm; const ghepMuc = (...a) => (gm ??= require('node:vm').runInNewContext(require('node:fs').readFileSync(require('node:path').join(__dirname, 'config.js'), 'utf8') + ';ghepMuc', { structuredClone, localStorage: { getItem: () => null } }))(...a); // nap khi can: goi DEV tinh chay soi.js trong trinh duyet, khong co node:vm
 // Muc dat nguoi choi tu nhap duoc: so nguyen 10..10 trieu (games.js). TRAN: tran cua tro mot cua
 const CUOC_MIN = 10, TRAN = 1e7;
 const hopCuoc = n => Number.isSafeInteger(n) && n >= CUOC_MIN && n <= TRAN;

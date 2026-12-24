@@ -60,7 +60,7 @@ function gan({ store, Err, player, admin, getPlayer, mine, putW, chot, ghiNghi, 
       const f = Math.min(10, w.free); w.free -= f; w.paid -= 10 - f; w.chip += 100; w.doi = (w.doi || 0) + 10;
       return {};
     })),
-    'GET /api/admin/socai': admin(() => store.soCai.doiChieu()),
+    'GET /api/admin/socai': admin(() => store.soCai.doiChieuNen()),
     'GET /api/admin/socai/nguoi': admin(c => { const p = getPlayer(+c.query.get('id')); return { id: p.id, ten: p.name, dong: store.soCai.cua(p.id, 50, +c.query.get('truoc') || undefined) }; }),
   };
   return { routes };

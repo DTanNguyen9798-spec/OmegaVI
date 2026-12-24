@@ -1,7 +1,7 @@
 // May chu OmegaVI: trang tinh + API, chi dung thu vien co san cua Node.
 //   node server.js                    chay tai http://localhost:8123 (doi cong bang bien PORT)
 //   node server.js --tao-admin <ten>  tao hoac dat lai mat khau quan tri (hoi mat khau qua stdin)
-//   node server.js --sao-luu          chep co so du lieu vao data/sao-luu/
+//   node server.js --sao-luu          chep co so du lieu vao data/sao-luu/ (khi chay may chu thi tu sao luu theo lich, xem saoluu.js)
 //   node server.js --thu-khoi-phuc <tep>, --kiem-nhat-ky, --vai-tro <ten> <vai>, --tat-2lop <ten>   xem docs/phong-thu.md
 // GIOI HAN: ket qua van choi tinh o trinh duyet, may chu chi luu lai. No kiem hinh dang du lieu, giu cho
 // hai thiet bi khong ghi de nhau va khong phat trung qua, nhung KHONG chung thuc duoc so chip: ai sua
@@ -11,7 +11,7 @@ const http = require('node:http'), fs = require('node:fs'), path = require('node
 const crypto = require('node:crypto'), { promisify } = require('node:util'), { DatabaseSync } = require('node:sqlite');
 const { soi, giu } = require('./soi.js');
 const { taoLive } = require('./live.js'); // ban choi chung do may chu dieu khien
-const PT = require('./phongthu.js'), { TRANG, G } = require('./tep-live.js');
+const PT = require('./phongthu.js'), { TRANG, G } = require('./tep-live.js'), SL = require('./saoluu.js'), CB = require('./canhbao.js');
 const ROOT = __dirname, scrypt = promisify(crypto.scrypt);
 const DAY = 864e5, MAX = Number.MAX_SAFE_INTEGER; // co tro tra ca ty chip mot van
 
@@ -221,7 +221,7 @@ function limiter() {
   };
 }
 
-function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limits = {}, dev = null, noHu = false, live: caiLive = {}, proxy = false, bat2Lop = https, inRa = false } = {}) { // dev: chi dev.js truyen vao
+function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limits = {}, dev = null, noHu = false, live: caiLive = {}, proxy = false, bat2Lop = https, inRa = false, guiNgoai = null } = {}) { // dev: chi dev.js truyen vao
   const store = openDb(dir, !!dev), { q, tx, audit } = store, lim = limiter();
   const LIM = { register: 10, login: 5, loginIp: 30, loginName: 50, code: 10, codeIp: 40, hai: 8, ip: dev ? Infinity : 6000, nguoi: dev ? Infinity : 900, phienChoi: 10, nghiQt: 60, hanMuc: 2e6, canDuyet: 1e7, baoChinh: 1e7, baoThang: 1e7, baoSai: 200, baoDangKy: 8, ...limits }; // ip, nguoi: so lenh API moi phut; nghiQt: phut
   const MOI = dev ? 'DEV' : 'LIVE'; // co moi truong, hien o trang quan tri, trang Dev va API trang thai
@@ -362,8 +362,8 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
         for (const [pr, d] of Object.entries(w.claims)) q('INSERT INTO claims VALUES(?, ?, ?, ?)').run(id, ...(() => { const p = promos.find(x => skMoc(x).some(m => m.ma === pr)); return [p.id, p.type === 'daily' ? d : pr.slice(p.id.length)]; })(), d);
         // Vi cua khach nam o trinh duyet nen khong kiem duoc; mang theo nhieu thi ghi lai de quan tri xem
         if (w.chip >= 100000 || w.paid || w.locked) ghiNghi(store, id, [{ ma: 'dang_ky', nd: `Đăng ký mang theo ${w.chip.toLocaleString('vi-VN')} chip, ${w.paid + w.locked} điểm mua hoặc khóa, ${w.played} ván`, chip: w.chip }]);
-        countPlays(0, w); startSession(c, 'p', id); qt.moSo(id, w); pt.nguoiMoi(c); them.forEach(x => x.dangKy?.(c, id));
-        return full(getPlayer(id));
+        countPlays(0, w); startSession(c, 'p', id); qt.moSo(id, w); pt.nguoiMoi(c); const kem = them.map(x => x.dangKy?.(c, id)); // them co the gui kem vai muc (DEV: ma khoi phuc, hien mot lan)
+        return Object.assign(full(getPlayer(id)), ...kem);
       });
     }),
     'POST /api/login': pub(4096, async c => { const p = await login(c, 'p'); q('UPDATE players SET seen = ? WHERE id = ?').run(Date.now(), p.id); return full(p); }),
@@ -486,12 +486,12 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
   Object.assign(routes, casino.routes({ pub, player }));
   const qt = require('./quantri.js').gan({ store, laDev: q('PRAGMA application_id').get().application_id === DAU_DEV, Err, GAMES, blank, day, cfg, setCfg, lim, reason, getPlayer, mine, putW, full, player, pub, playerOf });
   Object.assign(routes, qt.routes);
-  const pt = PT.gan({ store, Err, lim, LIM, pub, admin, day, playerOf, getPlayer, reason, checkPass, cleanPass, hashPass, startSession, endSession, can2Lop: !dev && !!bat2Lop, inRa, blank, qt, duyet: !!dev, goiLai: (duong, c) => routes[duong].fn(c) });
+  const pt = PT.gan({ store, Err, lim, LIM, pub, admin, day, playerOf, getPlayer, reason, checkPass, cleanPass, hashPass, startSession, endSession, can2Lop: !dev && !!bat2Lop, inRa, guiNgoai, blank, qt, duyet: !!dev, goiLai: (duong, c) => routes[duong].fn(c) });
   Object.assign(routes, pt.routes);
   if (dev) { Object.assign(routes, dev.routes({ store, pub, player, playerOf, mine, putW, countPlays, publicCfg, startSession, phatNoHu, lim, skTien, chot: qt.luu, nguon: qt.nguon, admin, getPlayer, ghiNghi, day, phat: qt.phat, bao: pt.bao, casino })); qt.noiDev(); }
   // Phan them chi co o ban DEV: danh sach nam o dev.js (THEM), nen goi LIVE khong nhac toi tep nao cua no. Tung tep tu lo duong, tep tinh va html cua minh
   const them = [];
-  if (dev) for (const m of dev.them) them.push(m.gan({ store, Err, mine, putW, player, pub, admin, getPlayer, reason, lim, qt, cfg, them })); // khuyenmai.js doc cac phan truoc no qua them
+  if (dev) for (const m of dev.them) them.push(m.gan({ store, Err, mine, putW, player, pub, admin, getPlayer, reason, lim, qt, cfg, them, playerOf, checkPass, cleanPass, hashPass, LIM })); // khuyenmai.js doc cac phan truoc no qua them
   for (const x of them) Object.assign(routes, x.routes);
 
   // --- HTTP ---
@@ -631,14 +631,16 @@ async function main([cmd, ...args]) {
   }
   if (cmd === '--thu-khoi-phuc') { // mo mot ban CHEP cua ban sao luu trong thu muc tam, khong dung toi du lieu dang chay
     if (args.length !== 1 || !fs.existsSync(args[0])) throw new Err(400, 'Dùng: node server.js --thu-khoi-phuc <tệp sao lưu .db>');
-    const tam = fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'khoiphuc-'));
-    try {
-      fs.copyFileSync(args[0], path.join(tam, 'omegavi.db')); const k = path.join(dir, PT.TEP_KHOA); if (fs.existsSync(k)) fs.copyFileSync(k, path.join(tam, PT.TEP_KHOA));
-      const s = openDb(tam), ok = s.db.prepare('PRAGMA integrity_check').get().integrity_check, n = s.q('SELECT COUNT(*) n, MAX(seen) t FROM players').get(), nk = s.kiemNhatKy(); s.db.close();
-      console.log(`Tệp ${ok === 'ok' ? 'lành' : 'HỎNG: ' + ok}. ${n.n} người chơi, lần chơi cuối ${n.t ? new Date(n.t).toLocaleString('vi-VN') : 'chưa có'}. Nhật ký ${nk.so} dòng, ${nk.hong === null ? 'liền mạch' : `đứt ở dòng #${nk.hong}`}.`);
-      if (ok !== 'ok' || nk.hong !== null) process.exitCode = 1;
-    } finally { fs.rmSync(tam, { recursive: true, force: true }); }
+    const { ok, nguoi, lanCuoi, nk } = SL.kiemBanSao(openDb, args[0], dir);
+    console.log(`Tệp ${ok === 'ok' ? 'lành' : 'HỎNG: ' + ok}. ${nguoi} người chơi, lần chơi cuối ${lanCuoi ? new Date(lanCuoi).toLocaleString('vi-VN') : 'chưa có'}. Nhật ký ${nk.so} dòng, ${nk.hong === null ? 'liền mạch' : `đứt ở dòng #${nk.hong}`}.`);
+    if (ok !== 'ok' || nk.hong !== null) process.exitCode = 1;
     return;
+  }
+  if (cmd === '--thu-canh-bao') { // gui that mot tin thu toi CANH_BAO_URL; chi chay khi nguoi chu go lenh nay
+    const gui = CB.taoGui(ch.canhBaoUrl);
+    if (!gui) throw new Err(400, 'Cảnh báo ra ngoài đang tắt. Thêm CANH_BAO_URL vào may-chu.env để bật.');
+    if (await gui('thu', false)) return console.log('Đã gửi tin thử.');
+    throw new Err(502, 'Không gửi được tin thử.');
   }
   if (cmd === '--kiem-nhat-ky') {
     const s = openDb(dir), nk = s.kiemNhatKy(); s.db.close(); if (nk.hong !== null) process.exitCode = 1;
@@ -654,8 +656,9 @@ async function main([cmd, ...args]) {
     } finally { s.db.close(); }
     return console.log('Xong. Các phiên của người này đã bị đăng xuất.');
   }
-  if (cmd) throw new Err(400, 'Lệnh không có. Dùng: node server.js [--tao-admin <tên> | --sao-luu | --thu-khoi-phuc <tệp> | --kiem-nhat-ky | --vai-tro <tên> <vai> | --tat-2lop <tên>]');
-  const app = create({ dir, https, proxy, inRa: true, hosts });
+  if (cmd) throw new Err(400, 'Lệnh không có. Dùng: node server.js [--tao-admin <tên> | --sao-luu | --thu-khoi-phuc <tệp> | --thu-canh-bao | --kiem-nhat-ky | --vai-tro <tên> <vai> | --tat-2lop <tên>]');
+  const app = create({ dir, https, proxy, inRa: true, hosts, guiNgoai: CB.taoGui(ch.canhBaoUrl) });
+  let dungLich = () => {};
   app.server.on('error', e => { console.error(e.code === 'EADDRINUSE' ? `Cổng ${port} đang có chương trình khác dùng. Đổi cổng bằng biến PORT.` : e.message); process.exit(1); });
   app.server.listen(port, host, () => {
     console.log(`[LIVE] Bản LIVE, dữ liệu thật: ${path.join(dir, 'omegavi.db')}`);
@@ -663,9 +666,11 @@ async function main([cmd, ...args]) {
     if (!PT.tuMayNay(app.server.address().address) && !https) console.warn('CẢNH BÁO: máy chủ đang mở ra mạng mà không có HTTPS. Người cùng mạng đọc được mật khẩu. Xem docs/phong-thu.md, mục đưa lên mạng.');
     if (https && !hosts.length) console.warn('CẢNH BÁO: HTTPS=1 nhưng chưa khai TEN_MIEN, người vào bằng tên miền sẽ bị từ chối.');
     try { app.pt.quet(); } catch (e) { console.error(e); }
+    console.log(ch.saoLuuGio ? `Sao lưu tự động mỗi ${ch.saoLuuGio} giờ, giữ ${ch.saoLuuGiu} bản trong ${path.join(dir, 'sao-luu')}.` : 'Sao lưu tự động đang tắt (SAO_LUU_GIO=0).');
+    dungLich = SL.lenLich({ store: app, openDb, dir, gio: ch.saoLuuGio, giu: ch.saoLuuGiu, bao: app.pt.bao });
     if (!app.q('SELECT 1 FROM admins').get()) console.log('Chưa có quản trị. Tạo bằng: node server.js --tao-admin <tên>');
   });
-  for (const s of ['SIGINT', 'SIGTERM']) process.once(s, () => app.close().then(() => process.exit(0)));
+  for (const s of ['SIGINT', 'SIGTERM']) process.once(s, () => { dungLich(); app.close().then(() => process.exit(0)); });
 }
 module.exports = { create, setAdmin, hoiMatKhau, openDb, docNghi, blank, cleanName, Err, GAMES };
 if (require.main === module) main(process.argv.slice(2)).catch(e => { console.error(e instanceof Err ? e.message : e); process.exit(1); });
