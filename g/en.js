@@ -789,6 +789,16 @@ Hãy đăng nhập lại|Please log in again
 Đăng xuất|Log out
 Tên|Name
 Mật khẩu|Password
+Mật khẩu và tài khoản|Password and account
+Mật khẩu hiện tại|Current password
+Mật khẩu mới|New password
+Đổi mật khẩu|Change password
+Đổi xong, các máy khác sẽ bị đăng xuất.|Other devices will be signed out.
+Đã đổi mật khẩu.|Password changed.
+Gõ mật khẩu để xóa tài khoản|Enter your password to delete the account
+Xóa là mất hết chip, điểm và tiến độ, không lấy lại được.|All chips, points and progress will be lost. This cannot be undone.
+Xóa tài khoản|Delete account
+Đã xóa tài khoản.|Account deleted.
 Tên từ # ký tự, mật khẩu từ # ký tự.|Name: # characters or more. Password: # or more.
 Hãy nhớ mật khẩu: chưa có cách lấy lại.|Remember your password: it cannot be recovered yet.
 Chuyển tiến độ khách sang tài khoản này|Move guest progress to this account

@@ -106,7 +106,7 @@ const TU = {
 };
 
 // chinh: cac tro dang hay vua doi muc tra (quantri.js), bang he so goc o tren khong con dung nen bo qua cac phep so theo he so
-function soi(cu, moi, { bu = 0, now = Date.now(), chinh = new Set() } = {}) {
+function soi(cu, moi, { bu = 0, now = Date.now(), chinh = new Set(), dev = false } = {}) {
   const ra = [], bao = (ma, nd, chip = 0) => ra.push({ ma, nd, chip: Number.isSafeInteger(Math.round(chip)) ? Math.round(chip) : 0 });
   try {
     const van = moi.played - cu.played;
@@ -119,7 +119,7 @@ function soi(cu, moi, { bu = 0, now = Date.now(), chinh = new Set() } = {}) {
     for (let k = 0; k <= L.length; k++) {
       const cuoi = L.slice(k);
       if (cuoi.length !== Math.min(C.length, 20 - k) || !bang(cuoi, C.slice(0, cuoi.length))) continue;
-      const l = soiVan(cu, moi, L.slice(0, k), { bu, now, chinh, du: k < 20 || van <= 20, van });
+      const l = soiVan(cu, moi, L.slice(0, k), { bu, now, chinh, dev, du: k < 20 || van <= 20, van });
       if (!nhat || l.length < nhat.length) nhat = l;
       if (!l.length) break;
     }
@@ -128,7 +128,7 @@ function soi(cu, moi, { bu = 0, now = Date.now(), chinh = new Set() } = {}) {
   } catch { bao('hinh_dang', 'Ván đang dở có hình dạng lạ, không đọc được', (moi.chip || 0) - (cu.chip || 0)); }
   return ra;
 }
-function soiVan(cu, moi, them, { bu, now, du, van, chinh }) {
+function soiVan(cu, moi, them, { bu, now, du, van, chinh, dev }) {
   const ra = [], nho = them.filter(([g]) => laLuoi(moi.live[g])).length; // van dat duoi 10 chip khong tang so van: chi ban ca co
   if (van >= 0 && van <= 20 && (them.length < van || them.length - van > nho)) ra.push(['so_van', `Số ván tăng ${van} nhưng lịch sử thêm ${them.length} dòng`]);
 
@@ -152,7 +152,7 @@ function soiVan(cu, moi, them, { bu, now, du, van, chinh }) {
 
   for (const [id, a] of Object.entries(cu.live)) {
     const b = moi.live[id];
-    if (!mo(a) || a.dev || b?.dev) continue; // dev: van sap san o ban Dev, khong ghi lich su
+    if (!mo(a) || (dev && (a.dev || b?.dev))) continue; // chi tin dau nay o ban DEV, o LIVE nguoi choi tu gan duoc. dev: van sap san o ban Dev, khong ghi lich su
     const xong = them.filter(l => l[0] === id).length, sua = nd => ra.push(['van_do', `${id}: ${nd}`]);
     if (!isObj(b)) { sua('ván đang dở biến mất'); continue; }
     if (!xong && !(b.done && laLuoi(b) && !b.shots) && b.done) { sua('ván đang dở kết thúc mà không ghi lịch sử'); continue; }
@@ -165,7 +165,7 @@ function soiVan(cu, moi, them, { bu, now, du, van, chinh }) {
     const loi = chinh.has(id) && ['caothap'].includes(id) ? '' : DO[id]?.(a, b); if (loi) sua(loi);
   }
   for (const [id, b] of Object.entries(moi.live)) {
-    if (!isObj(b) || b.dev || bang(b, cu.live[id])) continue;
+    if (!isObj(b) || (dev && b.dev) || bang(b, cu.live[id])) continue;
     if (laLuoi(b)) {
       const ca = tong(Object.values(b.got));
       if (![b.bet, b.back, b.shots, b.air, b.airN].every(nat) || b.air > b.bet || b.bet > b.shots * 5000 || ca > b.shots || b.back > ca * 5000 * 150) ra.push(['van_do', `${id}: số viên, số chip bắn và số chip thu không khớp nhau`, b.back - b.bet]);

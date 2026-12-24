@@ -1,0 +1,212 @@
+// Lop phong thu cua may chu: khoa bi mat, nhat ky noi chuoi, xac thuc hai lop (TOTP), vai tro quan tri, canh bao bat thuong,
+// doi mat khau va xoa tai khoan. server.js goi. Giai thich cho nguoi khong lap trinh: docs/phong-thu.md
+const crypto = require('node:crypto'), fs = require('node:fs'), path = require('node:path');
+
+// ---- Khoa bi mat: nam canh co so du lieu nhung KHONG nam trong ban sao luu .db, nen lo ban sao luu thi khong lo khoa hai lop ----
+const TEP_KHOA = 'khoa-bi-mat';
+function layKhoa(dir) {
+  const f = path.join(dir, TEP_KHOA);
+  try { fs.writeFileSync(f, crypto.randomBytes(32).toString('hex') + '\n', { flag: 'wx', mode: 0o600 }); return { khoa: docKhoa(f), moi: true }; }
+  catch (e) { if (e.code !== 'EEXIST') throw e; return { khoa: docKhoa(f), moi: false }; }
+}
+function docKhoa(f) { const s = fs.readFileSync(f, 'utf8').trim(); if (!/^[0-9a-f]{64}$/.test(s)) throw new Error(`Tệp khóa ${f} bị hỏng. Chép lại từ bản sao lưu của tệp này.`); return Buffer.from(s, 'hex'); }
+
+// ---- Nhat ky noi chuoi: moi dong mang ma bam cua dong truoc. Sua, xoa hay chen mot dong o giua thi chuoi dut ----
+function noiNhatKy({ db, q, tx, dir }) {
+  const { khoa, moi } = layKhoa(dir), DAU = 'omegavi';
+  db.exec(`CREATE TABLE IF NOT EXISTS audit_bam(id INTEGER PRIMARY KEY, bam TEXT NOT NULL);
+    CREATE TRIGGER IF NOT EXISTS audit_bam_upd BEFORE UPDATE ON audit_bam BEGIN SELECT RAISE(ABORT, 'nhat ky chi them'); END;
+    CREATE TRIGGER IF NOT EXISTS audit_bam_del BEFORE DELETE ON audit_bam BEGIN SELECT RAISE(ABORT, 'nhat ky chi them'); END;`);
+  const bam = (truoc, d) => crypto.createHmac('sha256', khoa).update(truoc + JSON.stringify([d.id, d.at, d.admin, d.action, d.detail])).digest('hex');
+  const cuoi = () => q('SELECT bam FROM audit_bam ORDER BY id DESC LIMIT 1').get()?.bam ?? DAU;
+  const them = d => q('INSERT INTO audit_bam VALUES(?, ?)').run(d.id, bam(cuoi(), d));
+  const trong = fn => db.isTransaction ? fn() : tx(fn);
+  // Co so du lieu cu chua co chuoi: noi cac dong dang co. Chi lam khi khoa vua duoc tao, sau do thieu ma bam la dau hieu bi dong vao
+  if (moi) trong(() => { if (!q('SELECT 1 FROM audit_bam').get()) for (const d of q('SELECT * FROM audit ORDER BY id').all()) them(d); });
+  return {
+    khoa,
+    audit: (admin, action, detail) => trong(() => {
+      const d = { at: Date.now(), admin, action, detail };
+      d.id = Number(q('INSERT INTO audit(at, admin, action, detail) VALUES(?, ?, ?, ?)').run(d.at, admin, action, detail).lastInsertRowid); them(d);
+    }),
+    // hong: ma so dong dau tien khong khop, null la khop het. cuoi: dau van tay, chep ra ngoai thi biet duoc ca viec cat bo doan cuoi
+    kiemNhatKy() {
+      let truoc = DAU, n = 0;
+      for (const d of q('SELECT a.*, b.bam FROM audit a LEFT JOIN audit_bam b ON b.id = a.id ORDER BY a.id').all()) { const m = bam(truoc, d); if (m !== d.bam) return { hong: d.id, so: n, cuoi: '' }; truoc = m; n++; }
+      const du = q('SELECT MIN(id) id FROM audit_bam WHERE id NOT IN (SELECT id FROM audit)').get().id;
+      return { hong: du ?? null, so: n, cuoi: n ? truoc.slice(0, 16) : '' };
+    },
+  };
+}
+
+// ---- TOTP (RFC 6238): SHA-1, 6 so, 30 giay, dung voi Google Authenticator, Aegis, 1Password... ----
+const B32 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
+function b32(b) { let s = '', v = 0, n = 0; for (const x of b) { v = (v << 8 | x) & 0xffff; n += 8; while (n >= 5) { n -= 5; s += B32[v >> n & 31]; } } return n ? s + B32[v << 5 - n & 31] : s; }
+function maTotp(bi, buoc) {
+  const t = Buffer.alloc(8); t.writeBigUInt64BE(BigInt(buoc));
+  const h = crypto.createHmac('sha1', bi).update(t).digest(), o = h[19] & 15;
+  return String((h.readUInt32BE(o) & 0x7fffffff) % 1e6).padStart(6, '0');
+}
+const buocNay = (t = Date.now()) => Math.floor(t / 30000);
+// Tra ve buoc khop, 0 la sai. Dong ho lech toi da mot buoc; buoc da dung roi thi khong nhan lai
+function khopTotp(bi, ma, truoc = 0, t = Date.now()) {
+  if (typeof ma !== 'string' || !/^\d{6}$/.test(ma)) return 0;
+  for (const b of [0, -1, 1].map(x => buocNay(t) + x)) if (b > truoc && crypto.timingSafeEqual(Buffer.from(maTotp(bi, b)), Buffer.from(ma))) return b;
+  return 0;
+}
+const goi = (khoa, b) => { const iv = crypto.randomBytes(12), c = crypto.createCipheriv('aes-256-gcm', khoa, iv), d = Buffer.concat([c.update(b), c.final()]); return Buffer.concat([iv, c.getAuthTag(), d]); };
+const mo = (khoa, x) => { x = Buffer.from(x); const c = crypto.createDecipheriv('aes-256-gcm', khoa, x.subarray(0, 12)); c.setAuthTag(x.subarray(12, 28)); return Buffer.concat([c.update(x.subarray(28)), c.final()]); };
+
+// ---- Vai tro. Duong nao khong co ten o day thi CHI chu lam duoc: quen khai thi khoa, khong ho ----
+const VAI = { chu: 'Chủ', quanly: 'Quản lý', ketoan: 'Kế toán', hotro: 'Hỗ trợ' };
+const AI_CUNG = ['GET pt', 'POST 2lop/tao', 'POST 2lop/bat', 'POST 2lop/tat', 'POST matkhau', 'POST logout'];
+const XEM = ['GET overview', 'GET players', 'GET player', 'GET qt/nguoi', 'GET qt/chitiet', 'GET nghivan'];
+const TIEN = ['GET plays', 'GET audit', 'GET qt/bc', 'GET qt/baocao', 'GET qt/baocao/nguoi', 'GET qt/baocao/csv', 'GET qt/sukien', 'GET qt/sukien/nhan', 'GET qt/qc', 'GET qt/mon', 'GET qt/tile', 'GET qt/them', 'GET qt/may'];
+const QUYEN = {
+  hotro: new Set([...AI_CUNG, ...XEM, 'POST player/lock']),
+  ketoan: new Set([...AI_CUNG, ...XEM, ...TIEN, 'POST qt/phi', 'POST qt/phi/xoa']),
+  quanly: new Set([...AI_CUNG, ...XEM, ...TIEN, 'GET config', 'POST player/lock', 'POST player/adjust', 'POST qt/chinh', 'POST qt/chuyen', 'POST promo', 'POST promo/order', 'POST promo/delete', 'POST game', 'POST feature', 'POST qt/mon', 'POST qt/qc', 'POST qt/qc/hinh', 'POST qt/may/bat', 'POST qt/may/cap', 'POST pt/xem']),
+};
+const duocLam = (vai, duong) => vai === 'chu' || !!QUYEN[vai]?.has(duong.replace('/api/admin/', ''));
+// Chua cai hai lop ma ban nay bat buoc: chi mo dung nhung duong can de cai
+const KHI_CHUA_2LOP = new Set(['GET pt', 'POST 2lop/tao', 'POST 2lop/bat', 'POST matkhau', 'POST logout']);
+
+// ---- Mat khau de doan va ten gia nhan vien ----
+const YEU = new Set('12345678 123456789 1234567890 0123456789 0987654321 87654321 11111111 00000000 88888888 66666666 99999999 12341234 11223344 123123123 password password1 passw0rd qwertyui qwerty123 qwertyuiop iloveyou abc12345 abcd1234 1q2w3e4r 1qaz2wsx matkhau1 matkhau123 anhyeuem emyeuanh omegavi1 omegavi123'.split(' '));
+const matKhauYeu = (p, ten = '') => YEU.has(p.toLowerCase()) || p.toLowerCase() === ten.toLowerCase() || new Set(p).size < 3;
+const tenGia = ten => { const s = ten.normalize('NFD').replace(/\p{M}/gu, '').replace(/[đĐ]/g, 'd').toLowerCase().replace(/_/g, ''); return s.includes('omegavi') || /^(admin|quantri|hotro|cskh|chamsoc|hethong|system|support|nhanvien|daxoa)/.test(s); };
+
+// Mang cua khach de dem gioi han: IPv6 gop theo /64, vi mot nha co ca ty dia chi trong cung /64
+function mang(ip) {
+  if (!ip.includes(':')) return ip;
+  const [a, b] = ip.split('%')[0].toLowerCase().split('::'), l = a ? a.split(':') : [], r = b ? b.split(':') : [];
+  return (b === undefined ? l : [...l, ...Array(Math.max(0, 8 - l.length - r.length)).fill('0'), ...r]).slice(0, 4).map(x => x.replace(/^0+(?=.)/, '')).join(':') + '::/64';
+}
+
+// ---- Ban DEV: nhan dien yeu cau di qua duong ham hay proxy ra mang (ngrok, cloudflared, nginx...). Cac dich vu do luon them it nhat mot dau nay ----
+const DAU_PROXY = ['forwarded', 'x-forwarded-for', 'x-forwarded-host', 'x-forwarded-proto', 'x-real-ip', 'cf-connecting-ip', 'cf-ray', 'x-original-host', 'via'];
+const tuMayNay = ip => /^(::ffff:)?127\./.test(ip || '') || ip === '::1';
+const devBiMo = req => !tuMayNay(req.socket.remoteAddress) || DAU_PROXY.some(k => k in req.headers);
+
+function gan({ store, Err, lim, LIM, pub, admin, day, playerOf, getPlayer, reason, checkPass, cleanPass, hashPass, startSession, endSession, can2Lop, inRa = false, blank, qt }) {
+  const { db, q, tx, audit, khoa } = store, bad = (m, st = 400, x) => { throw new Err(st, m, x); }, vi = n => n.toLocaleString('vi-VN'), cho = new Map();
+  tx(() => {
+    if (!q("SELECT 1 FROM pragma_table_info('admins') WHERE name = 'vai'").get()) db.exec("ALTER TABLE admins ADD COLUMN vai TEXT NOT NULL DEFAULT 'chu'");
+    db.exec(`CREATE TABLE IF NOT EXISTS admin_2lop(aid INTEGER PRIMARY KEY, bi BLOB NOT NULL, buoc INTEGER NOT NULL, du TEXT NOT NULL, luc INTEGER NOT NULL);
+      CREATE TABLE IF NOT EXISTS pt_chip(ai TEXT NOT NULL, day TEXT NOT NULL, so INTEGER NOT NULL, PRIMARY KEY(ai, day)) WITHOUT ROWID;
+      CREATE TABLE IF NOT EXISTS canh_bao(id INTEGER PRIMARY KEY AUTOINCREMENT, khoa TEXT NOT NULL UNIQUE, luc INTEGER NOT NULL, nang INTEGER NOT NULL, nd TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 1, xem TEXT);`);
+  });
+
+  // ---- Canh bao: moi loai, moi doi tuong, moi ngay mot dong ----
+  function bao(ma, nang, nd) {
+    const k = `${day()}|${ma}`, cu = q('SELECT 1 FROM canh_bao WHERE khoa = ?').get(k);
+    q('INSERT INTO canh_bao(khoa, luc, nang, nd) VALUES(?, ?, ?, ?) ON CONFLICT(khoa) DO UPDATE SET n = n + 1, luc = excluded.luc, nd = excluded.nd').run(k, Date.now(), +nang, nd.slice(0, 300));
+    if (inRa && !cu) console.warn(`[CẢNH BÁO] ${nd}`);
+  }
+  let sai = { het: 0, n: 0 }, dk = new Map(), ngayNk = '';
+  function nguoiSai() { const t = Date.now(); if (sai.het < t) sai = { het: t + 36e5, n: 0 }; if (++sai.n === LIM.baoSai) bao('do_mat_khau', true, `${LIM.baoSai} lần đăng nhập sai trong một giờ trên toàn trang: có thể đang bị dò mật khẩu hàng loạt.`); }
+  function nguoiMoi(c) { const k = `${day()}|${mang(c.ip)}`; if (dk.size > 5000) dk = new Map(); const n = (dk.get(k) || 0) + 1; dk.set(k, n); if (n === LIM.baoDangKy) bao(`dang_ky:${mang(c.ip)}`, false, `${n} tài khoản mới trong ngày từ cùng một mạng (${mang(c.ip)}): có thể là tài khoản ảo.`); }
+  // Quet dinh ky: ai thang nhieu bat thuong trong ngay, va nhat ky con lien mach khong
+  function quet() {
+    for (const x of q("SELECT t.pid, p.name, TOTAL(t.tra) - TOTAL(t.dat) lai FROM tro_nguoi t JOIN players p ON p.id = t.pid WHERE t.day = ? AND p.loai = 'nguoi' GROUP BY t.pid HAVING lai >= ? ORDER BY lai DESC LIMIT 20").all(day(), LIM.baoThang)) bao(`thang:${x.pid}`, true, `${x.name} (#${x.pid}) lãi ${vi(x.lai)} chip trong hôm nay. Xem lại các ván trước khi tin.`);
+    if (ngayNk !== day()) { ngayNk = day(); const k = store.kiemNhatKy(); if (k.hong !== null) bao('nhat_ky', true, `Nhật ký quản trị bị đứt ở dòng #${k.hong}: có người sửa thẳng vào cơ sở dữ liệu, hoặc tệp ${TEP_KHOA} không đúng.`); }
+  }
+  const hen = setInterval(() => { try { quet(); } catch (e) { console.error(e); } }, 600000); hen.unref();
+
+  // ---- Hai lop ----
+  const co2 = id => !!q('SELECT 1 FROM admin_2lop WHERE aid = ?').get(id);
+  function kiem2(a, ma) { // goi sau khi mat khau dung. Ma da dung thi khong dung lai duoc
+    const r = q('SELECT * FROM admin_2lop WHERE aid = ?').get(a.id); if (!r) return;
+    if (typeof ma !== 'string' || !ma.trim()) bad('Nhập mã 6 số trong ứng dụng xác thực.', 401, { can2: true });
+    lim.take(`a2:${a.id}`, LIM.hai, 15 * 60000); ma = ma.replace(/[\s-]/g, '').toUpperCase();
+    const b = khopTotp(mo(khoa, r.bi), ma, r.buoc), h = crypto.createHash('sha256').update(ma).digest('hex'), du = JSON.parse(r.du);
+    if (b) q('UPDATE admin_2lop SET buoc = ? WHERE aid = ?').run(b, a.id);
+    else if (du.includes(h)) { q('UPDATE admin_2lop SET du = ? WHERE aid = ?').run(JSON.stringify(du.filter(x => x !== h)), a.id); audit(a.name, 'Dùng mã dự phòng', `Còn ${du.length - 1} mã`); bao(`du_phong:${a.name}`, false, `${a.name} đăng nhập bằng mã dự phòng.`); }
+    else { audit(a.name, 'Mã xác thực sai', ''); bao(`hai_sai:${a.name}`, true, `Có người biết đúng mật khẩu của ${a.name} nhưng nhập sai mã xác thực. Không phải bạn thì đổi mật khẩu ngay.`); bad('Mã xác thực không đúng.', 401, { can2: true }); }
+    lim.refund(`a2:${a.id}`);
+  }
+  const sauDangNhap = (c, a) => { // goi truoc khi ghi nhat ky dang nhap
+    const l = q("SELECT TOTAL(detail = ?) cu, COUNT(*) n FROM audit WHERE admin = ? AND action = 'Đăng nhập'").get(`Từ ${c.ip}`, a.name);
+    if (l.n && !l.cu) bao(`ip_moi:${a.name}:${c.ip}`, false, `${a.name} đăng nhập quản trị từ địa chỉ chưa từng thấy: ${c.ip}.`);
+  };
+  const saiQuanTri = (c, ten) => { const n = q("SELECT COUNT(*) n FROM audit WHERE admin = ? AND action = 'Đăng nhập sai' AND at > ?").get(ten, Date.now() - 15 * 60000).n; if (n >= 5) bao(`do_qt:${ten}`, true, `${n} lần đăng nhập sai vào tài khoản quản trị ${ten} trong 15 phút, gần nhất từ ${c.ip}.`); };
+
+  // ---- Quyen: goi trong ham dieu phoi, truoc va sau khi chay lenh ----
+  const thieu2 = a => can2Lop && !co2(a.id);
+  function truoc(c, duong) {
+    if (!duocLam(c.admin.vai, duong)) bad(`Vai trò ${VAI[c.admin.vai] ?? 'này'} không có quyền làm việc này.`, 403);
+    if (thieu2(c.admin) && !KHI_CHUA_2LOP.has(duong.replace('/api/admin/', ''))) bad('Cần bật xác thực hai lớp trước: vào mục Bảo vệ.', 403, { cai2: true });
+  }
+  const DEM = { // so chip, diem mot lenh vua dong toi
+    'POST /api/admin/player/adjust': c => Math.abs(c.body.amount), 'POST /api/admin/qt/chinh': (c, r) => Math.abs(r.sau - r.truoc), 'POST /api/admin/qt/chuyen': c => c.body.so,
+    'POST /api/admin/qt/lech': (c, r) => Math.abs(r.chip) + Math.abs(r.diem), 'POST /api/admin/qt/may/cap': (c, r) => c.body.chip * r.n, 'POST /api/admin/qt/may/tao': (c, r) => c.body.chip * r.n,
+  };
+  function sau(c, duong, r) { // nam trong cung giao dich voi lenh: qua han muc thi ca lenh bi huy
+    if (!Object.hasOwn(DEM, duong) || r?.trung) return;
+    const n = DEM[duong](c, r), ai = c.admin.name;
+    const t = q('INSERT INTO pt_chip VALUES(?, ?, ?) ON CONFLICT DO UPDATE SET so = so + excluded.so RETURNING so').get(ai, day(), n).so;
+    if (c.admin.vai !== 'chu' && t > LIM.hanMuc) bad(`Vượt hạn mức ${vi(LIM.hanMuc)} chip và điểm mỗi ngày của bạn. Nhờ Chủ làm lệnh này.`, 403);
+    if (n >= LIM.baoChinh) bao(`chinh_lon:${ai}`, true, `${ai} vừa cộng, trừ hoặc chuyển ${vi(n)} chip hay điểm trong một lệnh. Tổng hôm nay ${vi(t)}.`);
+  }
+
+  // ---- Duong goi ----
+  const layAdmin = ten => (typeof ten === 'string' && q('SELECT * FROM admins WHERE key = ?').get(ten.normalize('NFKC').trim().toLowerCase())) || bad('Không có quản trị này.', 404);
+  const dungMk = async (bang, id, pass, khoaLim) => { lim.take(khoaLim, LIM.login, 15 * 60000); const r = q(`SELECT * FROM ${bang} WHERE id = ?`).get(id); if (typeof pass !== 'string' || pass.length > 128 || !await checkPass(pass, r)) bad('Mật khẩu hiện tại không đúng.'); lim.refund(khoaLim); const n = q(`SELECT * FROM ${bang} WHERE id = ?`).get(id); if (!n || Buffer.compare(n.hash, r.hash)) bad('Tài khoản vừa thay đổi, thử lại.', 409); return n; };
+  async function doiMk(c, kind, bang, r, min) {
+    await dungMk(bang, r.id, c.body.cu, `mk${kind}:${r.id}`);
+    const moi = cleanPass(c.body.moi, min); if (moi === c.body.cu) bad('Mật khẩu mới phải khác mật khẩu cũ.'); if (matKhauYeu(moi, r.name)) bad('Mật khẩu này quá dễ đoán. Chọn câu dài hơn.');
+    const salt = crypto.randomBytes(16), hash = await hashPass(moi, salt);
+    tx(() => { q(`UPDATE ${bang} SET salt = ?, hash = ? WHERE id = ?`).run(salt, hash, r.id); q('DELETE FROM sessions WHERE kind = ? AND uid = ?').run(kind, r.id); startSession(c, kind, r.id); if (kind === 'a') audit(r.name, 'Đổi mật khẩu', 'Đã đăng xuất các máy khác'); });
+    return {};
+  }
+  const cuaToi = c => { const p = playerOf(c); if (!p) bad('Phiên đã hết, hãy đăng nhập lại.', 401); if (c.body.uid !== p.id) bad('Bạn vừa đổi tài khoản ở tab khác.', 409, { other: true }); return p; };
+  const coBang = t => !!q('SELECT 1 FROM sqlite_master WHERE name = ?').get(t);
+  function xoaTk(p) { // giu so sach (khong con ten), bo moi thu nhan ra nguoi
+    if (coBang('lv_vi') && (q('SELECT chip FROM lv_vi WHERE pid = ?').get(p.id)?.chip || q('SELECT 1 FROM lv_cuoc WHERE pid = ? AND tra IS NULL').get(p.id))) bad('Bạn còn chip ở bàn Casino Live. Mang chip về ví rồi xóa.');
+    const s = q('SELECT chip, diem, cho FROM so_du WHERE pid = ?').get(p.id); let ten = `da_xoa_${p.id}`; while (q('SELECT 1 FROM players WHERE key = ?').get(ten)) ten = `da_xoa_${crypto.randomBytes(5).toString('hex')}`;
+    qt.nguon(p.id, 'xoa', 'chip', -(s.chip + s.cho)); qt.nguon(p.id, 'xoa', 'diem', -s.diem);
+    q('UPDATE players SET name = ?, key = ?, salt = ?, hash = ?, locked = 1, w = ?, ver = ver + 1 WHERE id = ?').run(ten, ten, crypto.randomBytes(16), crypto.randomBytes(32), JSON.stringify(blank()), p.id);
+    q('UPDATE so_du SET cho = 0 WHERE pid = ?').run(p.id); q("DELETE FROM sessions WHERE kind = 'p' AND uid = ?").run(p.id);
+    if (coBang('sdt')) q('DELETE FROM sdt WHERE pid = ?').run(p.id); if (coBang('gt_tv')) q('UPDATE gt_tv SET ip = NULL WHERE pid = ?').run(p.id);
+    audit('(người chơi)', 'Tự xóa tài khoản', `#${p.id}`);
+  }
+  const routes = {
+    // Doi mat khau: moi may khac bi dang xuat. Cong khai vi phai bam mat khau ngoai giao dich; tu kiem phien o cuaToi
+    'POST /api/matkhau': pub(4096, async c => doiMk(c, 'p', 'players', cuaToi(c), 8)),
+    'POST /api/xoataikhoan': pub(4096, async c => { const p = await dungMk('players', cuaToi(c).id, c.body.pass, `mkp:${c.body.uid}`); tx(() => xoaTk(getPlayer(p.id))); endSession(c, 'p'); return {}; }),
+    'POST /api/thoathet': pub(1024, c => { const p = cuaToi(c); q("DELETE FROM sessions WHERE kind = 'p' AND uid = ?").run(p.id); startSession(c, 'p', p.id); return {}; }),
+
+    'GET /api/admin/pt': admin(c => {
+      const chu = c.admin.vai === 'chu' && !thieu2(c.admin), rong = duocLam(c.admin.vai, 'POST pt/xem') && !thieu2(c.admin);
+      return { toi: { ten: c.admin.name, vai: c.admin.vai, hai: co2(c.admin.id) }, ep: can2Lop, vai: VAI, hanMuc: LIM.hanMuc,
+        nguoi: chu ? q("SELECT a.name ten, a.vai, (SELECT COUNT(*) FROM admin_2lop h WHERE h.aid = a.id) hai, (SELECT COUNT(*) FROM sessions s WHERE s.kind = 'a' AND s.uid = a.id AND s.expires > ?) phien FROM admins a ORDER BY a.id").all(Date.now()) : null,
+        canhBao: rong ? q('SELECT id, luc, nang, nd, n, xem FROM canh_bao ORDER BY xem IS NOT NULL, luc DESC, id DESC LIMIT 100').all() : null, nhatKy: chu ? store.kiemNhatKy() : null };
+    }),
+    'POST /api/admin/pt/xem': admin(c => { if (!Number.isSafeInteger(c.body.id)) bad('Dữ liệu không hợp lệ'); q('UPDATE canh_bao SET xem = ? WHERE id = ? AND xem IS NULL').run(c.admin.name, c.body.id); return {}; }),
+    'POST /api/admin/pt/vai': admin(c => {
+      const a = layAdmin(c.body.ten), { vai } = c.body, r = reason(c); if (typeof vai !== 'string' || !Object.hasOwn(VAI, vai)) bad('Không có vai trò này.');
+      if (a.vai === 'chu' && vai !== 'chu' && q("SELECT COUNT(*) n FROM admins WHERE vai = 'chu'").get().n < 2) bad('Phải còn ít nhất một Chủ.');
+      q('UPDATE admins SET vai = ? WHERE id = ?').run(vai, a.id); audit(c.admin.name, 'Đổi vai trò quản trị', `${a.name}: ${VAI[a.vai]} → ${VAI[vai]}. Lý do: ${r}`); return {};
+    }),
+    'POST /api/admin/pt/duoi': admin(c => { const a = layAdmin(c.body.ten), r = reason(c); q("DELETE FROM sessions WHERE kind = 'a' AND uid = ?").run(a.id); audit(c.admin.name, 'Đăng xuất mọi máy của quản trị', `${a.name}. Lý do: ${r}`); return {}; }),
+    'POST /api/admin/2lop/tao': admin(c => {
+      if (co2(c.admin.id)) bad('Xác thực hai lớp đang bật rồi.'); const bi = crypto.randomBytes(20), m = b32(bi); cho.set(c.admin.id, { bi, het: Date.now() + 600000 });
+      return { ma: m, uri: `otpauth://totp/OmegaVI:${encodeURIComponent(c.admin.name)}?secret=${m}&issuer=OmegaVI` };
+    }),
+    'POST /api/admin/2lop/bat': admin(async c => {
+      const a = await dungMk('admins', c.admin.id, c.body.pass, `mka:${c.admin.id}`), x = cho.get(a.id); if (!x || x.het < Date.now()) bad('Đã quá 10 phút. Bấm tạo mã lại.');
+      lim.take(`a2:${a.id}`, LIM.hai, 15 * 60000); const b = khopTotp(x.bi, typeof c.body.ma === 'string' ? c.body.ma.replace(/\s/g, '') : '', 0); if (!b) bad('Mã 6 số không đúng. Kiểm tra giờ trên điện thoại.');
+      const du = Array.from({ length: 8 }, () => b32(crypto.randomBytes(7)).slice(0, 10)); cho.delete(a.id); lim.refund(`a2:${a.id}`);
+      tx(() => { q('INSERT INTO admin_2lop VALUES(?, ?, ?, ?, ?)').run(a.id, goi(khoa, x.bi), b, JSON.stringify(du.map(d => crypto.createHash('sha256').update(d).digest('hex'))), Date.now()); q("DELETE FROM sessions WHERE kind = 'a' AND uid = ?").run(a.id); startSession(c, 'a', a.id); audit(a.name, 'Bật xác thực hai lớp', ''); });
+      return { du }; // chi hien mot lan
+    }),
+    'POST /api/admin/2lop/tat': admin(async c => {
+      if (can2Lop) bad('Bản này bắt buộc xác thực hai lớp. Mất điện thoại thì đặt lại bằng dòng lệnh trên máy chủ.', 403);
+      const a = await dungMk('admins', c.admin.id, c.body.pass, `mka:${c.admin.id}`); if (!co2(a.id)) bad('Xác thực hai lớp chưa bật.'); kiem2(a, c.body.ma);
+      tx(() => { q('DELETE FROM admin_2lop WHERE aid = ?').run(a.id); audit(a.name, 'Tắt xác thực hai lớp', ''); bao(`tat_2lop:${a.name}`, true, `${a.name} vừa tắt xác thực hai lớp.`); }); return {};
+    }),
+    'POST /api/admin/matkhau': admin(async c => doiMk(c, 'a', 'admins', c.admin, 10)),
+  };
+  return { routes, bao, quet, nguoiSai, nguoiMoi, kiem2, sauDangNhap, saiQuanTri, truoc, sau, thieu2, dong: () => clearInterval(hen) };
+}
+module.exports = { gan, noiNhatKy, layKhoa, TEP_KHOA, VAI, duocLam, maTotp, khopTotp, b32, buocNay, mang, matKhauYeu, tenGia, devBiMo, tuMayNay };
