@@ -1212,6 +1212,62 @@ Bạn chưa đăng ký gói nào.|You have no plan yet.
 Chưa tới hạn trả.|Nothing is due yet.
 Gói này đang tạm dừng.|This plan is paused.
 Gói đã hết suất, hãy quay lại sau.|This plan is full, come back later.
+Đại lý và mã khuyến mãi|Agents and promo codes
+Đại lý và mã khuyến mãi ›|Agents and promo codes ›
+‹ Giới thiệu bạn bè|‹ Invite friends
+Mọi con số là chip trong trò chơi: không bán, không đổi ra tiền.|All numbers are in-game chips: not for sale, not exchangeable for money.
+Mã dành cho bạn|Codes for you
+Mã|Code
+Bộ|Set
+Hạn|Expires
+Chưa có mã nào.|No codes yet.
+Đổi mã ở sảnh, mục Sự kiện, ô nhập mã.|Redeem codes in the lobby, under Events, in the code box.
+Tài khoản này chưa phải đại lý. Lên cấp giới thiệu hoặc được quản trị chỉ định thì mục đại lý sẽ mở.|This account is not an agent yet. The agent section opens when you rank up or an admin appoints you.
+Quản trị đang khóa quyền tạo mã của bạn.|An admin has locked your right to create codes.
+Bộ mã được dùng|Code sets you can use
+Chưa có bộ nào dành cho bạn.|No sets for you yet.
+Mỗi lượt đổi được # chip|Each use gives # chips
+Mỗi lượt đổi được # điểm|Each use gives # points
+Mỗi lượt đổi được # lượt quay|Each use gives # spins
+Bạn đã tạo # trên # mã. Còn tạo được # mã.|You created # of # codes. You can create # more.
+Chỉ người trong nhánh của bạn đổi được.|Only people in your branch can redeem these.
+Số mã|Codes
+Lượt mỗi mã|Uses per code
+Riêng cho (tên)|Only for (name)
+Tạo mã|Create codes
+Đã tạo # mã.|# codes created.
+Mã bạn đã tạo|Your codes
+Đã đổi|Used
+Riêng cho|Only for
+Quản trị đã khóa|Locked by admin
+Chưa tạo mã nào.|You have not created any codes.
+Đã lưu.|Saved.
+Doanh thu nhánh|Branch revenue
+Đến|To
+Đang xem nhánh của|Viewing the branch of
+Về nhánh của tôi|Back to my branch
+Người trong nhánh|People in branch
+Chip đã dùng|Chips used
+Chip thu về|Chips kept
+Hoa hồng trong kỳ|Commission in period
+Chip phát qua mã|Chips given by codes
+Chip đã dùng là tổng chip đặt cược. Chip thu về là chip đã dùng trừ chip trả thưởng, có thể âm.|Chips used is the total wagered. Chips kept is chips used minus chips paid out, and can be negative.
+Ván chơi một mình do trình duyệt báo lên, chỉ để tham khảo.|Solo rounds are reported by the browser and are for reference only.
+Tầng|Level
+Số người|People
+Người được giới thiệu trực tiếp|People you invited directly
+Đại lý cấp con|Sub-agents
+Theo thời gian|Over time
+Thời gian|Period
+Chip đã dùng trong kỳ|Chips used in period
+Chip đã dùng từ trước tới nay|Chips used all time
+Cả nhánh trong kỳ|Whole branch in period
+Xem nhánh|View branch
+Chưa có ai.|Nobody yet.
+Chưa có ván nào trong khoảng này.|No rounds in this period.
+Bạn đã dùng hết lượt của bộ mã này.|You have used up your uses for this code set.
+Tài khoản này chưa phải đại lý.|This account is not an agent.
+Người này không thuộc nhánh của bạn.|This person is not in your branch.
 `;
 const NGU = (() => { try { return localStorage.getItem('omegavi_lang') === 'en' ? 'en' : 'vi'; } catch { return 'vi'; } })();
 const DAU = /[À-ÖØ-öø-ÿĂăĐđĨĩŨũƠơƯưẠ-ỹ]/, SO = /\d+(?:[.,]\d+)*/g;

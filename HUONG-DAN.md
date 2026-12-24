@@ -77,6 +77,12 @@ Bàn bị ép hiện chữ **BÀN ĐANG ÉP BÀI**. Để cả hai cửa sổ hi
 ### Giới thiệu, hoa hồng và đầu tư mô phỏng (chỉ DEV, bằng chip)
 Chạy `node dev.js`. Thành viên: http://localhost:8130/gioithieu.html và http://localhost:8130/dautu.html. Quản trị (đăng nhập ở admin.html trước): **Giới thiệu** và **Đầu tư mô phỏng** ở thanh bên. Cách tính và mức đang đặt: `docs/gioi-thieu-da-cap.md`. Bản LIVE không có hai mục này.
 
+### Mã khuyến mãi theo đại lý (chỉ DEV)
+
+- Trang quản trị, mục **Mã khuyến mãi đại lý**: tạo **bộ mã** (thưởng, lượt mỗi mã, số mã mỗi đại lý, tổng số mã, hạn), chọn cấp đại lý hoặc nêu tên đại lý được dùng; giao mã xuống cho đại lý hay người chơi; khóa mã, khóa quyền đại lý; xem báo cáo và nhật ký.
+- Đại lý là tài khoản đạt cấp từ bậc thứ hai trở lên, hoặc được quản trị chỉ định. Trang của đại lý: từ trang giới thiệu, mục **Đại lý và mã khuyến mãi** (tạo mã, xem chip đã dùng và doanh thu nhánh mình).
+- Người chơi đổi mã ở đúng ô nhập mã của mục Sự kiện.
+
 ## 7. Hình 3D
 Mỗi trò có một thư mục ở `assets/generated/<tên trò>/lop`. Mỗi tệp `.webp` là một lớp chuyển động. Cách dựng lại hình: xem `assets/generated/nguon/README.md`.
 

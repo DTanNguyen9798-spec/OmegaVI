@@ -263,7 +263,7 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, lim, qt
   };
 
   return {
-    routes, kiemMa, dangKy,
+    routes, kiemMa, dangKy, cau,
     chot, chotGan, ganCha, // cho test
     file: p => Object.hasOwn(TEP, p) ? TEP[p] : null,
     html: (f, d) => f === 'index.html' ? d.replace('</body>', '<script src="gioithieu-sanh.js"></script></body>') : f === 'admin.html' ? d.replace('<a href="index.html">', '<a href="qt-gioithieu.html">Giới thiệu</a><a href="index.html">') : d,

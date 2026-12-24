@@ -26,8 +26,8 @@ function theCap(k, i, d) {
     : thieuF1 || thieuDs ? `${thieuF1 ? `<p class="loi">Còn thiếu ${fmt(thieuF1)} F1 hoạt động</p>` : ''}${thieuDs ? `<p class="loi">Còn thiếu ${fmt(thieuDs)} doanh số nhóm</p>` : ''}` : '<p class="canh">Đã đủ điều kiện</p>';
   return `<div class="card"><b style="font-size:19px">${esc(k.ten)}</b>${tinh}
     <p class="mo">Điều kiện</p>${k.f1 || k.nhom ? `<p>Từ ${fmt(k.f1)} F1 hoạt động</p><p>Doanh số nhóm từ ${fmt(k.nhom)}</p>` : '<p>Không cần điều kiện</p>'}
-    <p class="mo">Quyền lợi</p>${tyLe(k.cuoc) ? `<p><span>Hoa hồng trên cược</span>: <b>${tyLe(k.cuoc)}</b></p>` : '<p>Không có hoa hồng trên cược</p>'}
-    ${tyLe(k.nhan) ? `<p><span>Hoa hồng trên chip quà</span>: <b>${tyLe(k.nhan)}</b></p>` : ''}${k.ql ? `<p>Thưởng quản lý ${k.ql.toLocaleString('vi-VN')}% hoa hồng của F1</p>` : ''}</div>`;
+    <p class="mo">Quyền lợi</p>${tyLe(k.cuoc) ? `<p class="mo">Hoa hồng trên cược</p><p><b>${tyLe(k.cuoc)}</b></p>` : '<p>Không có hoa hồng trên cược</p>'}
+    ${tyLe(k.nhan) ? `<p class="mo">Hoa hồng trên chip quà</p><p><b>${tyLe(k.nhan)}</b></p>` : ''}${k.ql ? `<p>Thưởng quản lý ${k.ql.toLocaleString('vi-VN')}% hoa hồng của F1</p>` : ''}</div>`;
 }
 async function tai(bao = '') {
   try {
@@ -38,11 +38,12 @@ async function tai(bao = '') {
         <p class="mo">Đường dẫn mời</p><p data-goc style="overflow-wrap:anywhere">${esc(link)}</p><div class="hang"><button id="chepLink">Sao chép đường dẫn mời</button></div>${d.cha ? `<p class="mo"><span>Người giới thiệu bạn</span>: ${goc(d.cha)}</p>` : ''}</div>
       <div class="card so"><div><span>Tổng hoa hồng</span><b>${fmt(n.tong)}</b></div><div><span>Chờ nhận</span><b>${fmt(d.cho)}</b></div><div><span>Đã nhận</span><b>${fmt(d.daNhan)}</b></div><div><span>Cấp của bạn</span><b>${esc(k.ten)}</b></div></div>
       <div class="hang"><button class="main" id="nhan" ${d.cho && !d.khoa ? '' : 'disabled'}>Nhận ${fmt(d.cho)} chip</button></div>
+      <p><a class="go" href="daily.html">Đại lý và mã khuyến mãi ›</a></p>
       <h2>Người bạn giới thiệu</h2>${bang(['Tên', 'Cược hợp lệ 30 ngày', 'Trạng thái', 'Hoa hồng bạn nhận'], d.f1.map(x => [goc(x.ten), fmt(x.ds), x.chua ? 'Chưa được tính vì cùng địa chỉ mạng' : x.hoatDong ? 'Hoạt động' : 'Chưa hoạt động', fmt(x.hh)]), 'Chưa có ai nhập mã của bạn.')}
       <h2>Hoa hồng theo nguồn</h2>${bang(['Nguồn', 'Chip'], nguon, '')}
       <h2>Đội của bạn trong 30 ngày</h2><div class="card so">${d.tang.map((s, i) => `<div><span>Tầng ${i + 1}</span><b>${fmt(s)}</b></div>`).join('')}<div><span>F1 hoạt động</span><b>${fmt(d.f1Du)}</b></div><div><span>Doanh số nhóm</span><b>${fmt(d.nhom)}</b></div></div>
-      <h2>Các cấp bậc</h2><div class="so">${d.ds.map((x, i) => theCap(x, i, d)).join('')}</div>
-      <p class="mo">F1 hoạt động là F1 cược hợp lệ từ ${fmt(d.f1Toi)} chip trong ${30} ngày.</p><p class="mo">Lên cấp ngay khi đủ. Không còn đủ thì được giữ ${d.giuNgay} ngày rồi xuống một bậc.</p>
+      <h2>Các cấp bậc</h2><div class="luoi">${d.ds.map((x, i) => theCap(x, i, d)).join('')}</div>
+      <p class="mo">F1 hoạt động là F1 cược hợp lệ từ ${fmt(d.f1Toi)} chip trong 30 ngày.</p><p class="mo">Lên cấp ngay khi đủ. Không còn đủ thì được giữ ${d.giuNgay} ngày rồi xuống một bậc.</p>
       <h2>Thưởng doanh số F1 trong tháng, cấp nào cũng được</h2><div class="card">${d.mocDs.map(m => `<p>Đạt ${fmt(m.ds)} thưởng ${fmt(m.thuong)} chip</p>`).join('') || '<p>Chưa có mốc thưởng.</p>'}<p class="mo">Doanh số F1 tháng này: ${fmt(d.dsThang)}</p>${moc ? `<p class="mo">Còn ${fmt(moc.ds - d.dsThang)} nữa đến mốc kế tiếp</p>` : ''}<p class="mo">Chỉ lấy mốc cao nhất đạt được, không cộng dồn.</p></div>
       <p class="mo">Tối đa ${fmt(d.tran.nguoiNgay)} chip mỗi ngày cho mỗi người.</p><p class="mo">Cả hệ thống tối đa ${fmt(d.tran.heThongNgay)} chip mỗi ngày.</p><p class="mo">Vượt trần thì phần dư có thể không được trả.</p><p class="mo">Mỗi khoản làm tròn xuống đến chip nguyên.</p><p class="mo">Chỉ tính cược ở bàn do máy chủ rút kết quả và chip quà sự kiện.</p>
       <h2>Sổ hoa hồng</h2>${bang(['Ngày', 'Khoản', 'Từ', 'Tính trên', 'Chip'], d.so.map(x => [x.ngay, LOAI[x.loai], x.tang ? `F${x.tang} ${goc(x.tu)}` : '', fmt(x.goc), '+' + fmt(x.so)]), 'Chưa có khoản nào.')}`;
