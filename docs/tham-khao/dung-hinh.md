@@ -265,3 +265,13 @@ Sửa `g/luoi.js`, thêm câu trong `g/en.js`, thêm test trong `test/luoi.test.
 - Tệp: `g/anh.js`, `g/sanhsong.js` (thêm `ssBanMoi`), `test/sanhsong.test.js`, lớp `o_*.webp`, script `assets/generated/nguon/o_sanhca.js` (tô lại màu cá thì chạy lại).
 - Lớp cũ của hai trò bài (`bich, chuon, ro, co, tien, den1, den2, as, kh, vuong`) không còn dùng ở ô sảnh, chưa xóa.
 - `node --test`: 429 đạt, 0 trượt. Chụp ô ở 375 và 1280 bằng Edge ẩn. Chưa thử điện thoại thật.
+
+## Sửa ba chỗ hình yếu: J Q K, đầu hổ, nai Bầu Cua (dung-hinh, 24/12/2026, chưa commit)
+
+- J Q K là hình người: hoàng tử (khăn vấn, lông trĩ, áo giao lĩnh, kiếm), hoàng hậu (khăn vành, phượng, áo nhật bình, kiềng), vua (mũ cánh chuồn nạm ngọc, râu ba chòm, ngọc khuê). Bản đỏ và bản đen. `nguon/longho_nguoi.py <tạm> het xuat`.
+- Đầu hổ: nét sọc liền, bớt vân lông nhỏ, thêm lông che viền hàm dưới. `nguon/ho_gon.py <tạm>` (mắt khớp khung cũ 440x427).
+- Nai: gạc gỗ mun dày, mặt nâu sẫm (`matnai`, `connai`, `x2`, `x3`). `nguon/baucua_nai.py <tạm> xuat`.
+- Ghép lại lớp ô sảnh có các hình này: `longho/o_ho`, `poker/o_js, o_qs, o_ks`, `caothap/o_ks`, `xidach/o_2`.
+- Chỉ đổi ảnh, giữ tên, cỡ, số khung; không sửa mã. Đừng chạy lại `longho_xuat.py` cho J Q K, hổ hay `baucua_xuat.py` cho nai từ PNG cũ (sẽ đè hình mới).
+- `node --test` trừ `live.test.js`: 427 đạt, 0 trượt. Ảnh trước (trái), sau (phải): `C:\Users\Admin\AppData\Local\Temp\claude\s\494828186870\scratchpad\jqk\truoc-sau-*.png` (thư mục tạm, có thể mất).
+- Còn thiếu: mảng sọc bên má hổ vẫn hơi to; trong bàn Rồng Hổ hổ bị game làm tối khi không thắng; lá rất nhỏ (34 px) chỉ phân biệt nhờ dáng mũ; chưa thử trên điện thoại thật.
