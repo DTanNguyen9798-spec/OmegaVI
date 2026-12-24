@@ -24,6 +24,7 @@ Nạp lại 24/12 tối. Mỗi việc một nhóm file riêng nên giao song son
 10. Đo tải Casino Live bằng `tai/live.js`, ghi số vào `docs/hieu-nang.md`. File: `docs/hieu-nang.md`, `tai/live.js`.
 11. Thêm test cho quảng cáo đối tác (chưa có test riêng). File: `test/quangcao.test.js` (mới), `g/quangcao.js` nếu test lộ lỗi.
 12. Sửa tài liệu cũ: `docs/viec-can-lam.md` (mục "Đang chạy" của 23/12, mục "Đang làm dở") và `docs/lich-chay-va-theo-doi.md` (còn ghi 45/60 phút, nay là 25 phút).
+- Lô Tô: cùng lỗi hiển thị vừa sửa ở Đua Thú, nếu bật hũ thì số dư và biển thắng hũ hiện khi còn đang kêu số. Thêm `aria-busy` cho bàn và trừ cả phần hũ khỏi số dư lúc diễn. File: `g/loto.js`, `dev/choi.js`, `test/loto.test.js`.
 
 Làm sau, sau khi các nhánh đang dở đã gộp (đụng cùng file):
 - Hạn mức chip mỗi ngày chưa tính lệnh tạo sự kiện phát chip (`phongthu.js`, `POST /api/admin/promo`).
@@ -89,10 +90,12 @@ Trả lời được câu nào thì trả lời; chưa trả lời thì việc k
 
 - 24/12 (cloud): Opus review phát hiện nhiều tài khoản (`datk.js`, `qt-datk.*`). Quyền (chỉ Chủ), mã băm có khóa, LIVE: đạt, thêm test quyền. Đã sửa: dấu chỉ hết hạn khi có người đăng nhập hay mở trang (nay tự dọn lúc mở máy và mỗi giờ, đúng 30 ngày; xóa cả cảnh báo "chung thiết bị" cũ và dấu của tài khoản xóa bằng công cụ Dev); quán đông bị nêu tên cả quán (nay chỉ nêu người có dấu hiệu); hai người quen đặt tự do cùng bàn bị báo mức Cao. Còn lại: hai người cùng mạng cùng nhận quà ai cũng có vẫn bị báo mức Vừa (chỉ báo, không khóa); trong lúc khóa thưởng, chuỗi điểm danh và quà hết hạn thì mất, trang đã ghi rõ.
 
-- 24/12 (cloud): thêm Đua Thú (`duathu`, mục 15 của `docs/tro-moi.md`): sáu con thú tự vẽ bằng canvas, máy chủ DEV rút thứ hạng và giữ chip; tỉ lệ trả 95,2 đến 96% tùy cửa, test `test/duathu.test.js`. Đã thử ở 375x667, 740x360, 1280x720 (Chromium giả lập), chưa thử máy thật; bản dịch 16 tiếng là máy dịch. **CHỜ REVIEW bằng agent Opus** (đụng chip).
+- 24/12 (cloud): thêm Đua Thú (`duathu`, mục 15 của `docs/tro-moi.md`): sáu con thú tự vẽ bằng canvas, máy chủ DEV rút thứ hạng và giữ chip; tỉ lệ trả 95,2 đến 96% tùy cửa, test `test/duathu.test.js`. Đã thử ở 375x667, 740x360, 1280x720 (Chromium giả lập), chưa thử máy thật; bản dịch 16 tiếng là máy dịch. Opus đã review 24/12, xem dòng dưới.
+
+- 24/12 (cloud): Opus review Đua Thú: không thấy lỗi chip (máy chủ DEV rút thứ hạng, gửi song song và gửi lại không tính hai lần, tỉ lệ trả đếm lại từ luật máy chủ 95,2 đến 96%). Sửa một lỗi hiển thị khi quản trị bật hũ: số dư đã gồm tiền hũ, tin nổ hũ và biển thắng hiện khi còn đang đua; nay đợi đua xong (`g/duathu.js`, `dev/choi.js`, `g/tile.js`). Thêm test ở `test/duathu.test.js`, `test/choi.test.js`.
 
 ## Đã tự chọn
-- Đua Thú (24/12, đụng chip, CHỜ Opus review): một loại cửa "về nhất", đặt được nhiều con; trọng số Báo 30, Ngựa 24, Sói 18, Hươu 14, Hổ 9, Bò Tót 5 trên 100; hệ số 3,2 / 4 / 5,3 / 6,8 / 10,6 / 19,2; quản trị đổi mức thì mỗi hệ số làm tròn xuống hai số lẻ; thứ hạng chốt lúc bấm Đua; không có kịch bản nổ hũ riêng ở trang Dev.
+- Đua Thú (24/12, đụng chip, Opus đã review): một loại cửa "về nhất", đặt được nhiều con; trọng số Báo 30, Ngựa 24, Sói 18, Hươu 14, Hổ 9, Bò Tót 5 trên 100; hệ số 3,2 / 4 / 5,3 / 6,8 / 10,6 / 19,2; quản trị đổi mức thì mỗi hệ số làm tròn xuống hai số lẻ; thứ hạng chốt lúc bấm Đua; không có kịch bản nổ hũ riêng ở trang Dev.
 - Món đổi thưởng cho chip (DEV, đụng chip, 24/12): mỗi món có tổng chip được phát, hết thì tự ẩn; phần có thể phát thêm tính vào hạn mức ngày (2 triệu, trừ Chủ) và mức 10 triệu cần người thứ hai duyệt. Làm món rẻ hơn thì tính lại toàn bộ phần còn lại; tính cả món đang tắt. Món cũ chưa có mức thì tạm ẩn tới khi đặt. LIVE không đổi. Chưa có agent khác review.
 - Công bằng: mỗi (người, trò) một hạt cam kết; bắn cá một hạt cho cả mẻ. Trang người chơi tính lại số ngẫu nhiên và bộ bài xáo, chưa chạy lại toàn bộ luật trả. Máy chủ DEV xếp lại giày Baccarat/Rồng Hổ như mới mỗi ván để kết quả chỉ phụ thuộc hạt.
 - Giới hạn: nới hoặc bỏ chờ 7 ngày; khóa 24 giờ, 7, 30, 180, 365 ngày hoặc vĩnh viễn; thời gian chơi tính theo các lần cược cách nhau không quá 5 phút. Đếm Lá tính theo số chip giữ trước (26 lá).
@@ -132,6 +135,8 @@ Trả lời được câu nào thì trả lời; chưa trả lời thì việc k
 - Ô mã giới thiệu ở form đăng ký DEV: đúng là không hiện (thử bằng trình duyệt), đã sửa `gioithieu-sanh.js` nhận form qua ô mật khẩu mới. Câu mã khôi phục ở form và hộp mã sau khi đăng ký hiện đúng.
 - Còn mở (LIVE, chưa sửa): `g/so.css` gọi `g/dien.css` nhưng tệp này không có trong `tep-live.js`, nên LIVE báo 404 và thiếu hoạt cảnh xúc xắc, lá bài, chip bay.
 - Máy Tiến Lên, Đếm Lá: trong ván chơi thử coi người khác luôn chịu bẻ bộ để chặn (đo thấy mạnh hơn); không đụng chia bài hay cách trả, hũ vẫn khóa.
+
+- Đua Thú trong `tep-live.js`: giữ như Lô Tô và các trò mới khác. Danh sách này chỉ cho phép tệp có trong gói LIVE (`index.html` gọi tệp nào thì bắt buộc phải khai), không tự đưa gì lên bản thật; trò chỉ sang LIVE khi chủ dự án cho chuyển cả đợt.
 
 ## Đo máy bài (24/12, máy đối thủ đếm bài và chơi thử)
 **Đo lại 24/12 (tối) sau khi đổi cách nghĩ của máy.** Trong ván chơi thử, máy giờ coi người khác chịu bẻ đôi, ba, sảnh để chặn (trước chỉ thỉnh thoảng). Đo bằng `tai/do-may-bai.js`, bộ bài mới, ba ghế kia cùng một máy, số là phần người chơi thu lại, ± là 95%:
