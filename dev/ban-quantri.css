@@ -1,0 +1,15 @@
+/* Chi ban DEV: trang "Ban bai" trong quan tri */
+.bq-ep{display:inline-block;padding:2px 12px;border-radius:10px;background:#c3103f;border:2px dashed #ffd23e;font-weight:800}
+.bq-ghe{margin-bottom:10px}
+.bq-ghe.toi{border-color:#ffc62e}
+.bq-ghe.luot{box-shadow:0 0 0 3px #8dffc0}
+.bq-la{display:inline-block;min-width:34px;margin:2px;padding:3px 4px;border-radius:7px;border:2px solid #6e5526;background:#f7f0df;color:#17120f;font-weight:800;text-align:center;line-height:1.2}
+.bq-la.do{color:#b30f24}
+button.bq-la{min-height:40px;min-width:40px}
+button.bq-la[aria-pressed=true]{background:#ffc62e;border-color:#fff}
+button.bq-la[disabled]{opacity:.3}
+.bq-hang{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.bq-hang label{margin:0}
+.bq-luoi{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:3px;margin:6px 0}
+.bq-luoi button.bq-la{min-width:0;margin:0;padding:2px 0;font-size:14px}
+@media(max-width:760px){.bq-luoi{grid-template-columns:repeat(7,minmax(0,1fr))}}

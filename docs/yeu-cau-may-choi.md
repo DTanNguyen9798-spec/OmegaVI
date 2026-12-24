@@ -17,3 +17,6 @@ Lời chủ dự án: máy học tất cả trò mà máy vào chơi với ngư�
 - Quản trị đang ngồi ghế máy xem được bài người chơi, bài trên bàn và bài của các máy (poker và mọi trò bài có lật lá).
 - Trên màn hình bàn của quản trị: chỉnh bài sắp ra theo hướng có lợi, hoặc tự chọn đúng con bài sắp ra (lá bốc, lá rút thêm, lá lật kế tiếp...).
 - Chủ dự án đã chốt: mỗi ghế có công tắc chọn "Tự đánh" (quản trị cầm ghế, tự bấm) hoặc "Máy tự chơi" (máy đánh, quản trị chỉ xem và chỉnh bài); đổi được bất cứ lúc nào. Đang "Tự đánh" mà quá thời gian chờ thì máy đánh hộ nước đó. Quản trị rời bàn thì ghế trả về cho máy.
+
+## Chủ dự án chốt (24/12)
+Đầu tư, hoa hồng theo tầng, ép bài, ghế máy bí mật: làm trên DEV để nghiên cứu, thử gian lận, và chuẩn bị triển khai đầu tư theo hướng minh bạch hơn. Lên LIVE thì bỏ tất cả những gì liên quan đến gian lận.
