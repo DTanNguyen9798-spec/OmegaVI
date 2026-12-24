@@ -485,7 +485,7 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
     })),
   };
 
-  const casino = taoLive({ store, Err, playerOf, mine, putW, tat: id => cfg().off.includes(id), tile: id => cfg().tile?.[id], chan: dev?.chan, ...caiLive });
+  const casino = taoLive({ store, Err, playerOf, mine, putW, tat: id => cfg().off.includes(id), tile: id => cfg().tile?.[id], chan: dev?.chan, nha: dev?.nha, ...caiLive });
   Object.assign(routes, casino.routes({ pub, player }));
   const qt = require('./quantri.js').gan({ store, laDev: q('PRAGMA application_id').get().application_id === DAU_DEV, Err, GAMES, blank, day, cfg, setCfg, lim, reason, getPlayer, mine, putW, full, player, pub, playerOf });
   Object.assign(routes, qt.routes);

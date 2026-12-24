@@ -477,7 +477,7 @@ function taoChoi({ store, skTien, Err, player, mine, putW, countPlays, publicCfg
         if (me.shots || me.phi) g.me = me;
       });
       if (w.chip < dat) loi(400, 'Không đủ chip.', { thieu: true });
-      if (dat > 0) chan(p.id, dat);
+      if (dat > 0) chan(p.id, dat, g.me.bet); // mot me la mot van: gioi han moi van tinh ca me
       w.chip += tra - dat; luuDo();
       van = g.me ? g.van : null; cbv = g.me && g.cb ? cb.dong(g.cb, !!g.me.dev) : null;
       if (g.me) { const { hu: _, ...live } = g.me; w.live = { ...w.live, [tro]: live }; }

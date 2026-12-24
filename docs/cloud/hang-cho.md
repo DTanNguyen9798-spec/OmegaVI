@@ -28,7 +28,7 @@ C. Các trò còn lại: đối chiếu đặc tả và dựng hình mới, mỗ
 - "15 trò làm trước" còn thiếu: Đua Thú ảo (Vừa), Mậu Binh và Liêng (Khó, máy chơi cùng phải chứng minh được dưới 100% như Sâm Lốc), Sâm Lốc (đang chờ ở trên). Săn Thủy Quái thuộc phần bắn cá.
 
 ## Đã xong
-- 24/12 (cloud): DEV công bằng và bảo vệ người chơi, trang `/toi`: cam kết băm trước ván và mở hạt sau ván (`dev/congbang.js`), biên lai từ sổ cái (`dev/bienlai.js`), giới hạn cược/thời gian và tự khóa (`dev/gioihan.js`), tự ngừng nhận cược khi sổ chip lệch (`dev/cansoi.js`). Test `congbang`, `gioihan`, `cansoi`. CHƯA có review bằng agent Opus (phiên làm không gọi được agent).
+- 24/12 (cloud): DEV công bằng và bảo vệ người chơi, trang `/toi`: cam kết băm trước ván và mở hạt sau ván (`dev/congbang.js`), biên lai từ sổ cái (`dev/bienlai.js`), giới hạn cược/thời gian và tự khóa (`dev/gioihan.js`), tự ngừng nhận cược khi sổ chip lệch (`dev/cansoi.js`). Test `congbang`, `gioihan`, `cansoi`. Opus đã review 24/12, xem dòng cuối mục này.
 - 24/12: DEV lấy lại mật khẩu không cần email/SMS (mã khôi phục, hoặc yêu cầu hỗ trợ do Chủ duyệt), `test/khoiphuc.test.js`. CHƯA có agent khác review.
 - 24/12: DEV lấy lại mật khẩu không cần email/SMS (mã khôi phục, hoặc yêu cầu hỗ trợ do Chủ duyệt), `test/khoiphuc.test.js`. Đã review (24/12, agent Opus), xem "Đã tự chọn".
 - 24/12: đăng ký chỉ tính tối đa 1 ngày chuỗi điểm danh khách tự khai; `PROXY=1` cho giới hạn theo IP khi đứng sau proxy cùng máy (chip, điểm khách khai vẫn nhận, chờ máy chủ giữ chip).
@@ -67,9 +67,12 @@ C. Các trò còn lại: đối chiếu đặc tả và dựng hình mới, mỗ
 
 - 24/12 (cloud): Opus review phát hiện nhiều tài khoản (`datk.js`, `qt-datk.*`). Quyền (chỉ Chủ), mã băm có khóa, LIVE: đạt, thêm test quyền. Đã sửa: dấu chỉ hết hạn khi có người đăng nhập hay mở trang (nay tự dọn lúc mở máy và mỗi giờ, đúng 30 ngày; xóa cả cảnh báo "chung thiết bị" cũ và dấu của tài khoản xóa bằng công cụ Dev); quán đông bị nêu tên cả quán (nay chỉ nêu người có dấu hiệu); hai người quen đặt tự do cùng bàn bị báo mức Cao. Còn lại: hai người cùng mạng cùng nhận quà ai cũng có vẫn bị báo mức Vừa (chỉ báo, không khóa); trong lúc khóa thưởng, chuỗi điểm danh và quà hết hạn thì mất, trang đã ghi rõ.
 
+- 24/12 (cloud): Opus review phần đụng chip của công bằng, giới hạn, cân sổ (`choi.js`, `live.js`, `dev/cansoi.js`, `dev/gioihan.js`). Sửa ba lỗi, có test: giới hạn mỗi ván không tính cả mẻ bắn cá nên chia nhỏ loạt đạn là lách được; xóa cược Casino Live trước khi khóa vẫn bị tính vào tổng cược ngày; một lần soi sổ bị lỗi thoáng qua là việc soi theo nhịp tắt luôn. Không thấy lỗi: cùng hạt thì 31 trò ra cùng kết quả, số trả, dù chơi trò khác xen giữa (ba trò đánh bài với máy: chỉ bộ bài do hạt, nước máy nghĩ dùng số riêng); biên lai chỉ của mình; người chơi không tự làm ngừng cược được qua các đường đã thử. Dò báo nhầm: bật cân sổ cho mọi test DEV và chạy đủ `angian --van 150`, không lần nào báo nhầm.
+
 ## Đã tự chọn
 - Công bằng: mỗi (người, trò) một hạt cam kết; bắn cá một hạt cho cả mẻ. Trang người chơi tính lại số ngẫu nhiên và bộ bài xáo, chưa chạy lại toàn bộ luật trả. Máy chủ DEV xếp lại giày Baccarat/Rồng Hổ như mới mỗi ván để kết quả chỉ phụ thuộc hạt.
 - Giới hạn: nới hoặc bỏ chờ 7 ngày; khóa 24 giờ, 7, 30, 180, 365 ngày hoặc vĩnh viễn; thời gian chơi tính theo các lần cược cách nhau không quá 5 phút. Đếm Lá tính theo số chip giữ trước (26 lá).
+- Bắn cá: giới hạn mỗi ván tính theo cả mẻ lưới; chạm mức thì kéo lưới để mở mẻ mới. Cược Live đã xóa chỉ được trừ lại nếu ván mở trong hôm nay.
 - Cân sổ: bật khi chạy `node dev.js`, tắt trong `taoDev()` của test (test ghi thẳng chip vào ví để dựng cảnh).
 - Chốt hoa hồng (24/12, đụng chip): cộng dồn tổng ngày thay vì cộng lại từng dòng, thêm chỉ mục; đã so sổ cũ/mới giống nhau, CHƯA có agent Opus review.
 - Nhiều tài khoản (DEV): lưu mã bằm của dải mạng và cookie ngẫu nhiên 30 ngày; chỉ cảnh báo, khóa thưởng bằng tay (vai Chủ), không tự trừ chip.

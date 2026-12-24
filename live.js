@@ -40,7 +40,7 @@ const BANG = `
   CREATE TABLE IF NOT EXISTS lv_ngoai(ma TEXT PRIMARY KEY, pid INTEGER NOT NULL, dat INTEGER NOT NULL, tra INTEGER, huy INTEGER NOT NULL DEFAULT 0, luc INTEGER NOT NULL) WITHOUT ROWID;`;
 
 // nhip: { dat, khoa, xem } mili giay, dien la he so hoat canh; rnd: chi bai kiem thu moi doi. Mac dinh la crypto.randomInt
-function taoLive({ store, Err, playerOf, mine, putW, tat = () => false, tile = () => undefined, nhip = {}, rnd = n => crypto.randomInt(n), env = process.env, chan = () => {} }) { // chan(pid, them, van): chi ban DEV truyen vao
+function taoLive({ store, Err, playerOf, mine, putW, tat = () => false, tile = () => undefined, nhip = {}, rnd = n => crypto.randomInt(n), env = process.env, chan = () => {}, nha = () => {} }) { // chan(pid, them, van), nha(pid, so, van): chi ban DEV truyen vao
   const { db, q, tx } = store, N = { dat: 15000, khoa: 1200, xem: 4000, dien: 1, gom: 400, ...nhip };
   const loi = (st, m, them) => { throw new Err(st, m, them); };
   db.exec(BANG);
@@ -201,7 +201,7 @@ function taoLive({ store, Err, playerOf, mine, putW, tat = () => false, tile = (
   function xoa(c) {
     dungNguoi(c);
     const b = layBan(c.body.ban), pid = c.player.id, r = b.cuoc.get(pid); moCuoc(b, c.body.van);
-    if (r) { hoanTra(pid, r.dat); q('DELETE FROM lv_cuoc WHERE van = ? AND ban = ? AND pid = ?').run(b.van, b.id, pid); b.cuoc.delete(pid); sauDo(b, pid); }
+    if (r) { hoanTra(pid, r.dat); nha(pid, r.dat, b.van); q('DELETE FROM lv_cuoc WHERE van = ? AND ban = ? AND pid = ?').run(b.van, b.id, pid); b.cuoc.delete(pid); sauDo(b, pid); }
     return toi(b, pid);
   }
   const baoVi = pid => setImmediate(() => { if (!dung) for (const b of Object.values(ban)) gui1(b, pid); });
