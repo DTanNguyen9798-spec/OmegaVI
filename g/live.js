@@ -298,7 +298,7 @@
     f.hidden = false;
     f.innerHTML = `<h3>Chip ở bàn</h3><p>Ví: <b>${fmt(co)}</b> · Ở bàn: <b>${fmt(S.toi.chip)}</b></p>${co >= 10 ? `<div class="lv-muc">${l.map(n => `<button type="button" data-so="${n}">${fmt(n)}</button>`).join('')}<button type="button" data-so="${co}">Tất cả</button></div>
       <label>Số chip mang vào<input id="lvSo" type="number" inputmode="numeric" min="1" max="${co}" step="1" value="${l.at(-1) > 1000 ? 1000 : l.at(-1) ?? co}"></label><button class="lv-ok">Mang vào bàn</button>` : '<p>Ví đang hết chip.</p><button type="button" class="lv-ok" data-open="shop">Đổi chip</button>'}
-      <div class="lv-hang">${S.toi.chip ? '<button type="button" id="lvRut">Mang hết về ví</button>' : ''}<button type="button" id="lvThoi">${dau ? 'Chỉ xem' : 'Đóng'}</button></div><p class="lv-loi" role="alert"></p><p class="lv-nho">Rời bàn thì chip còn lại tự về ví. Chip chỉ để chơi, không đổi ra tiền hay quà.</p>`;
+      <div class="lv-hang">${S.toi.chip ? '<button type="button" id="lvRut">Mang hết về ví</button>' : ''}<button type="button" id="lvThoi">${dau ? 'Chỉ xem' : 'Đóng'}</button></div><p class="lv-loi" role="alert"></p><p class="lv-nho">Rời bàn thì chip còn lại tự về ví. Chip chỉ để chơi, không đổi ra tiền hay quà.</p><p class="lv-nho">Còn cược chưa mở thì chip ở lại bàn, lấy về bằng nút Mang về ví ở sảnh.</p>`;
     f.querySelectorAll('[data-so]').forEach(b => { b.onclick = () => chuyenVao(+b.dataset.so); });
     $('lvThoi').onclick = () => { f.hidden = true; }; if ($('lvRut')) $('lvRut').onclick = () => chuyen('live/rut', {});
   }
