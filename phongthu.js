@@ -148,6 +148,7 @@ function gan({ store, Err, lim, LIM, pub, admin, day, playerOf, getPlayer, reaso
   const DEM = { // so chip, diem mot lenh vua dong toi
     'POST /api/admin/player/adjust': c => Math.abs(c.body.amount), 'POST /api/admin/qt/chinh': (c, r) => Math.abs(r.sau - r.truoc), 'POST /api/admin/qt/chuyen': c => c.body.so,
     'POST /api/admin/qt/lech': (c, r) => Math.abs(r.chip) + Math.abs(r.diem), 'POST /api/admin/qt/may/cap': (c, r) => c.body.chip * r.n, 'POST /api/admin/qt/may/tao': (c, r) => c.body.chip * r.n,
+    ...(duyet && { 'POST /api/admin/qt/mon': (c, r) => r.them }), // chip mon doi thuong duoc phep phat them; LIVE khong co
   };
   function sau(c, duong, r) { // nam trong cung giao dich voi lenh: qua han muc thi ca lenh bi huy
     if (r?.trung) return;
@@ -166,9 +167,10 @@ function gan({ store, Err, lim, LIM, pub, admin, day, playerOf, getPlayer, reaso
   const CONG = {
     'POST /api/admin/player/adjust': c => c.body.amount, 'POST /api/admin/qt/chinh': (c, r) => r.sau - r.truoc, 'POST /api/admin/qt/chuyen': c => c.body.so,
     'POST /api/admin/qt/may/cap': DEM['POST /api/admin/qt/may/cap'], 'POST /api/admin/qt/may/tao': DEM['POST /api/admin/qt/may/tao'],
+    'POST /api/admin/qt/mon': (c, r) => r.them,
     'POST /api/admin/ch/cho': c => c.body.duyet ? q('SELECT chip FROM ch_don WHERE id = ?').get(c.body.don).chip : 0,
   };
-  const HAN_DUYET = 864e5, TEN_LENH = { adjust: 'Cộng số dư', chinh: 'Cộng số dư', chuyen: 'Chuyển số dư', cap: 'Cấp chip cho máy', tao: 'Tạo tài khoản máy', cho: 'Giao chip đơn chờ (mô phỏng)' };
+  const HAN_DUYET = 864e5, TEN_LENH = { adjust: 'Cộng số dư', chinh: 'Cộng số dư', chuyen: 'Chuyển số dư', cap: 'Cấp chip cho máy', tao: 'Tạo tài khoản máy', cho: 'Giao chip đơn chờ (mô phỏng)', mon: 'Món đổi thưởng, tổng có thể phát thêm' };
   function canNguoiHai(c, duong, r) {
     if (!Object.hasOwn(CONG, duong)) return;
     const n = CONG[duong](c, r); if (!(n > 0)) return;
@@ -184,7 +186,7 @@ function gan({ store, Err, lim, LIM, pub, admin, day, playerOf, getPlayer, reaso
     if (!id) {
       if (q("SELECT COUNT(*) n FROM pt_duyet WHERE aid = ? AND tt = 'cho' AND luc > ?").get(a.id, Date.now() - HAN_DUYET).n >= 20) bad('Bạn đang có quá nhiều lệnh chờ duyệt.');
       const b = c.body, ai = ten(b.den ?? b.id), tu = ten(b.tu);
-      const mota = `${TEN_LENH[duong.split('/').pop()]}: ${vi(n)}${b.dv === 'diem' || b.field === 'point' ? ' điểm' : ' chip'}${tu ? ` từ ${tu}` : ''}${ai ? ` cho ${ai}` : ''}${b.don ? `, đơn #${b.don}` : ''}. Lý do: ${b.reason ?? 'không ghi'}`.slice(0, 300);
+      const mota = `${TEN_LENH[duong.split('/').pop()]}: ${vi(n)}${b.dv === 'diem' || b.field === 'point' ? ' điểm' : ' chip'}${tu ? ` từ ${tu}` : ''}${ai ? ` cho ${ai}` : ''}${b.don ? `, đơn #${b.don}` : ''}${b.mon ? `, ${b.mon.id != null ? `sửa món #${b.mon.id}` : 'món mới'} "${b.mon.ten.trim()}": ${vi(b.mon.gia)} điểm đổi ${vi(+b.mon.giatri)} chip` : ''}. Lý do: ${b.reason ?? 'không ghi'}`.slice(0, 300);
       id = Number(q('INSERT INTO pt_duyet(luc, aid, ai, duong, body, mota, n) VALUES(?, ?, ?, ?, ?, ?, ?)').run(Date.now(), a.id, a.name, duong, body, mota, n).lastInsertRowid);
       audit(a.name, 'Xin duyệt lệnh lớn', `#${id}. ${mota}`); bao(`cho_duyet:${id}`, false, `${a.name} chờ người thứ hai duyệt lệnh #${id}. ${mota}`);
     }

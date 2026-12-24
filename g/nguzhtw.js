@@ -785,6 +785,8 @@ phí #|費用 #
 Đang chờ máy chủ, súng tạm dừng|等待伺服器，暫停射擊
 Giá pháo vừa đổi. Bấm Đổi Pháo lại để xem giá mới.|大炮價格剛剛變動。請再點“換大炮”檢視新價格。
 Mức của sảnh đã đổi, hãy chọn chip và đặt lại từ đầu|大廳的注額已更改，請選擇籌碼並重新下注
+Mức sảnh vừa đổi. Bấm Xóa đặt rồi đặt lại.|本大廳的注額剛剛更改。請點「清除下注」後重新下注。
+Mức đặt này không còn trong sảnh. Đóng trò rồi mở lại.|本大廳已沒有這個注額。請關閉遊戲後重新開啟。
 Mức đạn này không còn trong sảnh. Đóng trò rồi mở lại.|本大廳已沒有這個注額。請關閉遊戲後重新開啟。
 Chưa đổi sang pháo.|尚未換成大炮。
 mỗi viên # chip|每發 # 籌碼
