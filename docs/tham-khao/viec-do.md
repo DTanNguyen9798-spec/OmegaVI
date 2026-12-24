@@ -32,3 +32,28 @@
 - Chờ chủ dự án: nhịp bắn chung (17-42 hay 3-8 viên/giây); nhân vật Bụi Đỏ, Mỏ Vàng, Xưởng Kẹo (thuê vẽ hay đổi thành đồ vật, đề xuất đồ vật). Dọn D:\Code: chủ dự án quyết để nguyên, đừng hỏi lại.
 - Chụp còn thiếu: bảng cá 4 trò, Đổi Pháo, Mini Poker, bảng slot, bàn Live, lắc bát.
 - Phiên mới: báo chủ dự án trước khi giao đợt việc mới.
+
+## Bàn giao cho cloud (24/12, chủ dự án tắt máy)
+
+Đợt hình nhóm A trên claude/dung-hinh-local. node --test 442/442. Chưa chụp trong game ở cỡ nào, chưa thử điện thoại thật.
+
+Xong:
+- H1: 10/17 hình (đủ 9 hình của denlong: slxanh, sltim, slquat, slbanh, sltrong, slmeo, sllan, slwild, sllixi; thêm slbuoi).
+- D1: 8 ảnh trái và ong `vuontrai/lop/s_*.webp`, `VT_SYM` trong `g/vuontrai.js` dùng ảnh (chỉ hiển thị, chưa có agent khác review).
+- H3: 5 hình rv*. H4: mameo.
+
+Dở (dùng được nhưng chưa phải bản cuối):
+- H2: 23 lớp ô sảnh đã thay nhưng render nửa độ phân giải. Chỉnh bánh xe Vòng Quay nhạt, chữ "GIỮ" và "9" tối, lá J/K bị che, ong và chữ "OMEGA" nhỏ đã nằm trong `nguon/sauo.py`, chỉ cần render lại. Ô Cào Thẻ xem thử còn khó hiểu (lớp bạc), nên xem lại.
+- H4 macu, makhi, H5 ththuyen: bản nháp nửa cỡ.
+
+Chưa làm:
+- H1 còn 7 hình gốc: slca, slsao, slbanhtt, sltho, slcuoi, slhang, sltrang (trungthu đang lẫn cũ mới). Chữ "PHÚC" trên lì xì còn mờ.
+- H5 kbngoc (vẫn ảnh cũ; mã sửa vấu đã có trong script).
+- Thêm sauo.py, slhinh.py, vatpham.py vào `nguon/README.md`.
+
+Cách dựng (cần bpy), chạy trong `assets/generated/nguon`, <tam> là thư mục ngoài repo:
+- H1: `python slhinh.py <tam> het` rồi `python slhinh.py <tam> xuat` (bước xuat cần đủ 17 PNG; lâu hơn 10 phút).
+- H2: `node sauo_la.js <tam>/la`, `python sauo.py <tam>/ra <tam>/la het`, `python sauo_xuat.py <tam>/ra <tam>/xem.png`.
+- H4/H5: `python vatpham.py <tam> macu,makhi,ththuyen,kbngoc`.
+
+Gộp: nhánh claude/omegavi-ban-local-kiayj2 xung đột với nhánh này ở mini.js, g/slot.js, g/sanhsong.js (chưa gộp ở máy chủ dự án).

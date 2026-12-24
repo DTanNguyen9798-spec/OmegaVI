@@ -53,20 +53,18 @@ const VT = {
 // Cac o no: hop cua moi duong trung
 const vtNoO = wins => new Set(wins.flatMap(x => VT.lines[x.i].slice(0, x.n).map((r, c) => `${c}-${r}`)));
 
-// ===================== Hinh (tu ve, khung 100x100) =====================
-const VT_NET = 'stroke="#3a1030" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"';
-const vtLa = (x, y, goc) => `<path d="M0 0Q12-16 30-6 18 10 0 0Z" transform="translate(${x} ${y}) rotate(${goc})" fill="#48c845" ${VT_NET}/>`;
-const vtBong = (x, y, rx, ry) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" transform="rotate(35 ${x} ${y})" fill="#fff" opacity=".55"/>`;
-// k: [ten, mau nen o, hinh]
+// ===================== Hinh (dung 3D: assets/generated/nguon/sauo.py) =====================
+// k: [ten, mau nen o, hinh trong khung 100x100]
+const vtHinh = k => `<image href="assets/generated/vuontrai/lop/s_${k}.webp" x="-4" y="-4" width="108" height="108"/>`;
 const VT_SYM = {
-  man: ['Mận đỏ', '#5a2050', `<path d="M50 20c-12 0-15 13-19 25-5 13-19 20-17 34 2 12 17 13 36 13s34-1 36-13c2-14-12-21-17-34-4-12-7-25-19-25Z" fill="#ff5a76" ${VT_NET}/><path d="M36 90q4-10 14-10t14 10" fill="none" stroke="#b81848" stroke-width="3"/><path d="M50 20q-1-9 6-13" fill="none" ${VT_NET}/>${vtLa(56, 10, 10)}${vtBong(35, 58, 5, 13)}`],
-  chom: ['Chôm chôm', '#14503a', `<path d="${Array.from({ length: 16 }, (_, i) => { const a = i * Math.PI / 8, p = (r, t) => `${(50 + r * Math.cos(t)).toFixed(1)} ${(54 + r * Math.sin(t)).toFixed(1)}`; return `M${p(28, a)}Q${p(40, a + .05)} ${p(43, a + .34)}`; }).join('')}" fill="none" stroke="#c8e83a" stroke-width="4.5" stroke-linecap="round"/><circle cx="50" cy="54" r="30" fill="#e8283c" ${VT_NET}/><g fill="#ffb03a">${[[38, 44], [56, 40], [66, 56], [46, 58], [58, 70], [36, 68]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3"/>`).join('')}</g>${vtBong(39, 40, 5, 9)}`],
-  khe: ['Khế vàng', '#5a3a10', `<path d="M50 6 62 36 95 40 70 61 79 93 50 74 21 93 30 61 5 40 38 36Z" fill="#ffe23a" stroke="#6a8a10" stroke-width="4" stroke-linejoin="round"/><path d="M50 54V14M50 54 87 43M50 54 73 85M50 54 27 85M50 54 13 43" stroke="#d8a800" stroke-width="3" stroke-linecap="round"/><circle cx="50" cy="54" r="7" fill="#b8e83a" stroke="#6a8a10" stroke-width="2"/>`],
-  mang: ['Măng cụt', '#123e5e', `<circle cx="50" cy="60" r="32" fill="#6a1e78" ${VT_NET}/><path d="M50 38Q34 18 15 32q9 18 35 11Zm0 0q16-20 35-6-9 18-35 11Zm0 3Q32 44 33 62q15-4 17-21Zm0 0q18 3 17 21-15-4-17-21Z" fill="#5ab83a" ${VT_NET}/><path d="M50 39V20" fill="none" stroke="#3a1030" stroke-width="6" stroke-linecap="round"/>${vtBong(33, 66, 4, 10)}`],
-  thanh: ['Thanh long', '#123f68', `<ellipse cx="50" cy="55" rx="27" ry="37" fill="#ff3a96" ${VT_NET}/><path d="M37 25Q16 16 14 4q22 2 30 17ZM63 25q21-9 23-21-22 2-30 17ZM25 50Q6 48 4 34q18 0 26 9ZM75 50q19-2 21-16-18 0-26 9ZM28 74Q10 78 7 66q14-6 23-2ZM72 74q18 4 21-8-14-6-23-2Z" fill="#8ae040" ${VT_NET}/><path d="M39 47q11 9 22 0M39 68q11 9 22 0" fill="none" stroke="#a80a58" stroke-width="3.5" stroke-linecap="round"/>${vtBong(39, 40, 4, 11)}`],
-  xoai: ['Xoài chín', '#31205e', `<path d="M66 16c22 8 30 36 16 56-16 23-48 27-62 14-9-9-4-20 6-25 11-6 10-17 14-28 5-13 14-21 26-17Z" fill="#ffae1a" ${VT_NET}/><path d="M76 34c8 20-6 44-36 52" fill="none" stroke="#e8620a" stroke-width="6" stroke-linecap="round" opacity=".7"/>${vtLa(64, 17, -40)}${vtBong(52, 34, 5, 12)}`],
-  dua: ['Dưa hấu', '#5a0f20', `<path d="M5 32h90a45 52 0 0 1-90 0Z" fill="#1f9a3a" ${VT_NET}/><path d="M13 32h74a37 43 0 0 1-74 0Z" fill="#e8ffd0"/><path d="M19 32h62a31 36 0 0 1-62 0Z" fill="#ff3a4a"/><g fill="#2a0a14">${[[34, 42], [50, 39], [66, 42], [42, 55], [58, 55], [50, 63]].map(([x, y]) => `<path d="M${x} ${y - 5}q6 9 0 10-6-1 0-10Z"/>`).join('')}</g><path d="M5 32h90" fill="none" ${VT_NET}/>`],
-  ong: ['Ong vàng', '#7a5200', `<path d="M42 34Q18 2 12 24t28 22ZM58 34q24-32 30-10T60 46Z" fill="#e8fbff" ${VT_NET}/><ellipse cx="50" cy="55" rx="28" ry="26" fill="#ffd21e" ${VT_NET}/><path d="M25 46q25 10 50 0M23 63q27 12 54 0" fill="none" stroke="#3a2008" stroke-width="7"/><circle cx="39" cy="40" r="4.5" fill="#2a1503"/><circle cx="61" cy="40" r="4.5" fill="#2a1503"/><path d="M42 31q-4-14-13-16M58 31q4-14 13-16" fill="none" ${VT_NET}/><rect x="14" y="75" width="72" height="20" rx="8" fill="#c3103f" ${VT_NET}/><text x="50" y="90" font-size="15" font-weight="800" text-anchor="middle" fill="#fff6b8">THAY</text>`],
+  man: ['Mận đỏ', '#3c1232', vtHinh('man')],
+  chom: ['Chôm chôm', '#0c3426', vtHinh('chom')],
+  khe: ['Khế vàng', '#10303a', vtHinh('khe')],
+  mang: ['Măng cụt', '#0e3550', vtHinh('mang')],
+  thanh: ['Thanh long', '#0d2c46', vtHinh('thanh')],
+  xoai: ['Xoài chín', '#241642', vtHinh('xoai')],
+  dua: ['Dưa hấu', '#3c0a16', vtHinh('dua')],
+  ong: ['Ong vàng', '#4a3204', vtHinh('ong')],
 };
 const vtIcon = k => `<svg class="vt-i" viewBox="0 0 100 100" role="img" aria-label="${VT_SYM[k][0]}"><rect x="1" y="1" width="98" height="98" rx="18" fill="${VT_SYM[k][1]}"/>${VT_SYM[k][2]}</svg>`;
 
@@ -143,6 +141,8 @@ function vtStop() {
 
 PLAY.vuontrai = () => {
   vtStop();
+  // Tai san 8 hinh de luc quay khong bi trong o
+  if (typeof Image === 'function') Object.keys(VT_SYM).forEach(k => { new Image().src = `assets/generated/vuontrai/lop/s_${k}.webp`; });
   // Man cho: chi de ngam, khong co duong trung
   if (!vtLast) { const k = Object.keys(VT.p); vtLast = Array.from({ length: VT.cols }, (_, c) => Array.from({ length: VT.rows }, (_, r) => k[(c * 3 + r * 2) % k.length])); }
   $('body').innerHTML = `<h2>Vườn Trái Ngọt</h2><p class="vt-bal"><span>Chip: <b id="vtChip">${fmt(w.chip)}</b></span><span class="vt-tong">Thắng: <b id="vtWin">0</b></span></p>
