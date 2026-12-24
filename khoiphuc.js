@@ -30,6 +30,9 @@ function gan({ store, Err, pub, player, admin, getPlayer, reason, lim, playerOf,
   }
   const tenKhoa = v => typeof v === 'string' && v.length <= 60 ? v.normalize('NFKC').trim().toLowerCase() : loi('Nhập tên tài khoản.');
   const theoTen = key => q("SELECT id, name, hash, locked, seen FROM players WHERE key = ? AND locked = 0 AND loai = 'nguoi'").get(key);
+  const huyYc = pid => q("UPDATE kp_yc SET tt = 'huy' WHERE pid = ? AND tt IN ('cho', 'duyet')").run(pid);
+  // Con dung tai khoan sau luc do khong: luu vi, dang nhap, mo phien moi, hay dat cuoc Casino Live (vi rieng nen khong doi seen; so van la gio mo van)
+  const conDung = (p, tu) => p.seen > tu || !!q("SELECT 1 FROM sessions WHERE kind = 'p' AND uid = ? AND seen > ?").get(p.id, tu) || !!q('SELECT 1 FROM lv_cuoc WHERE pid = ? AND van > ?').get(p.id, tu);
   function don() {
     const nay = Date.now();
     q("DELETE FROM kp_yc WHERE (tt = 'cho' AND luc < ?) OR (tt <> 'cho' AND COALESCE(tu, duyet, luc) < ?)").run(nay - HAN_CHO, nay - 30 * NGAY);
@@ -48,7 +51,7 @@ function gan({ store, Err, pub, player, admin, getPlayer, reason, lim, playerOf,
       const { p, cach } = tim();
       q('UPDATE players SET salt = ?, hash = ?, ver = ver + 1 WHERE id = ?').run(salt, hash, p.id);
       q("DELETE FROM sessions WHERE kind = 'p' AND uid = ?").run(p.id);
-      q("UPDATE kp_yc SET tt = 'huy' WHERE pid = ? AND tt IN ('cho', 'duyet')").run(p.id);
+      huyYc(p.id);
       audit('(người chơi)', 'Đặt lại mật khẩu', `#${p.id} bằng ${cach}`);
       return { ma: capMa(p.id) };
     });
@@ -67,9 +70,9 @@ function gan({ store, Err, pub, player, admin, getPlayer, reason, lim, playerOf,
       const { pass } = c.body;
       if (typeof pass !== 'string' || pass.length > 128 || !await checkPass(pass, q('SELECT * FROM players WHERE id = ?').get(p.id))) loi('Mật khẩu không đúng.');
       lim.refund(`kpcap:${p.id}`);
-      return tx(() => { const n = dangNhap(c); if (Buffer.compare(n.hash, p.hash)) loi('Tài khoản vừa thay đổi, thử lại.', 409); return { ma: capMa(n.id) }; });
+      return tx(() => { const n = dangNhap(c); if (Buffer.compare(n.hash, p.hash)) loi('Tài khoản vừa thay đổi, thử lại.', 409); huyYc(n.id); return { ma: capMa(n.id) }; }); // go dung mat khau: khong mat mat khau
     }),
-    'POST /api/kp/huy': player(256, c => { q("UPDATE kp_yc SET tt = 'huy' WHERE pid = ? AND tt IN ('cho', 'duyet')").run(c.player.id); return {}; }),
+    'POST /api/kp/huy': player(256, c => { huyYc(c.player.id); return {}; }),
 
     'POST /api/kp/dat': pub(2048, async c => {
       const key = tenKhoa(c.body.name), ma = gon(c.body.ma), hoan = dem(c, 'kp', key);
@@ -103,7 +106,7 @@ function gan({ store, Err, pub, player, admin, getPlayer, reason, lim, playerOf,
         const p = theoTen(key), nay = Date.now();
         const y = q("SELECT * FROM kp_yc WHERE bam = ? AND pid = ? AND tt = 'duyet'").get(phieu, p?.id ?? 0);
         // Chu tai khoan con choi hay dang nhap sau luc duyet thi ho chua mat mat khau: khong cho dung (tru khi duyet la tai khoan bi chiem)
-        if (!y || nay < y.tu || nay > y.tu + HAN_DUNG || (!y.chiem && p.seen > y.duyet)) loi(SAI_PHIEU);
+        if (!y || nay < y.tu || nay > y.tu + HAN_DUNG || (!y.chiem && conDung(p, y.duyet))) loi(SAI_PHIEU);
         q("UPDATE kp_yc SET tt = 'xong' WHERE id = ?").run(y.id);
         return { p, cach: `yêu cầu hỗ trợ #${y.id}` };
       });
@@ -114,7 +117,7 @@ function gan({ store, Err, pub, player, admin, getPlayer, reason, lim, playerOf,
       don();
       return { choGio: cho / GIO, ds: q(`SELECT y.id, y.pid, y.nd, y.sdt, y.tt, y.luc, y.duyet, y.tu, y.chiem, y.ai, p.name, p.created, p.seen, p.locked,
           (SELECT COUNT(*) FROM kp_yc z WHERE z.pid = y.pid) soYc
-        FROM kp_yc y JOIN players p ON p.id = y.pid ORDER BY y.tt <> 'cho', y.id DESC LIMIT 100`).all().map(({ seen, ...y }) => ({ ...y, seen, conDung: seen > y.luc })) };
+        FROM kp_yc y JOIN players p ON p.id = y.pid ORDER BY y.tt <> 'cho', y.id DESC LIMIT 100`).all().map(({ seen, ...y }) => ({ ...y, seen, conDung: conDung({ id: y.pid, seen }, y.luc) })) };
     }),
     'POST /api/admin/kp/xu': admin(c => {
       don();
