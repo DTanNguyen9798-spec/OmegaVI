@@ -33,7 +33,7 @@ Cách đếm đổi từ năm câu SQL sang đọc sổ một lượt theo `id`,
 
 ## Sổ lớn: đề xuất gộp và dọn (chưa làm, không xóa gì)
 
-Đo trước đó trên 1.000.000 dòng giả: tệp 101 MB; thống kê cả sổ 0,6 giây; lưu hành 0,3 giây. Hai câu này còn chạy ở luồng chính.
+Đo trước đó trên 1.000.000 dòng giả: tệp 101 MB; thống kê cả sổ 0,6 giây; lưu hành 0,3 giây. Hai câu này nay chạy ở luồng phụ (`baocao-dev-luong.js`, DEV).
 
 Làm theo thứ tự, chỉ khi cần:
 

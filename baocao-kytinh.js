@@ -171,4 +171,23 @@ function tongThat(data, c, tu, den) {
   return c === 'giu' ? tong(l, 'dat') - tong(l, 'tra') : tong(l, c);
 }
 
-module.exports = { ky, lienTruoc, namTruoc, haiKy, phu, gap, chiSo, soKy, xuHuong, moHinh, duBao, duBaoHet, chuoiNgay, IT_NHAT };
+// ---- Giu chan ----
+// Nhom theo ngay dang ky trong [tu, den]: bao nhieu nguoi co choi dung ngay thu 1, 7, 30 sau ngay dang ky.
+// Ngay thu N phai da tron (truoc hom nay) moi tinh, chua thi ve = null. bo: ma tai khoan khong tinh. Chi tra so dem, khong co ten hay ma nguoi
+const MOC_GIU = [1, 7, 30];
+function giuChan(data, tu, den, homNay, bo = new Set()) {
+  const nhom = new Map(), cho = new Map(); // cho: 'ma nguoi|ngay can co mat' -> [nhom, thu tu moc]
+  for (const { day, pid } of trong(data.moi, tu, den)) {
+    if (bo.has(pid)) continue;
+    let g = nhom.get(day); if (!g) { const han = MOC_GIU.map(m => cong(day, m)); nhom.set(day, g = { day, nguoi: 0, han, ve: han.map(h => h < homNay ? 0 : null) }); }
+    g.nguoi++;
+    g.han.forEach((h, i) => { if (g.ve[i] !== null) cho.set(`${pid}|${h}`, [g, i]); });
+  }
+  for (const x of data.nguoi) { const k = `${x.pid}|${x.day}`, c = cho.get(k); if (c) { c[0].ve[c[1]]++; cho.delete(k); } } // moi nguoi dem mot lan
+  const dong = [...nhom.values()].map(({ day, nguoi, ve }) => ({ day, nguoi, ve })).sort((a, b) => a.day < b.day ? 1 : -1);
+  // Dong chung: moi moc chi cong cac nhom da du ngay
+  const chung = MOC_GIU.map((_, i) => { const l = dong.filter(x => x.ve[i] !== null); return { nguoi: tong(l, 'nguoi'), ve: l.length ? l.reduce((s, x) => s + x.ve[i], 0) : null }; });
+  return { moc: MOC_GIU, dong, nguoi: tong(dong, 'nguoi'), chung };
+}
+
+module.exports = { giuChan, ky, lienTruoc, namTruoc, haiKy, phu, gap, chiSo, soKy, xuHuong, moHinh, duBao, duBaoHet, chuoiNgay, IT_NHAT };
