@@ -16,7 +16,7 @@ function gan(o) {
   return {
     routes: { ...hoTro.routes, ...cuaHang.routes, ...napRut.routes }, vaoBan: napRut.vaoBan, chanXoa: napRut.chanXoa,
     file: p => Object.hasOwn(TEP, p) ? TEP[p] : null,
-    html: (f, d) => f === 'index.html' ? d.replace('</body>', SANH) : f === 'admin.html' ? d.replace('<a href="index.html">', '<a href="qt-hotro.html">Hỗ trợ</a><a href="qt-cuahang.html">Cửa hàng (mô phỏng)</a><a href="qt-naprut.html">Nạp, rút, VIP (giả lập)</a><a href="index.html">').replace('<script src="admin.js">', '<script src="banvip-ten.js"></script><script src="admin.js">') : d,
+    html: (f, d) => f === 'index.html' ? d.replace('</body>', SANH) : f === 'admin.html' ? d.replace('<a href="index.html">', '<a href="qt-hotro.html">Hỗ trợ</a><a href="qt-cuahang.html">Cửa hàng (mô phỏng)</a><a href="qt-naprut.html" data-vai="hotro ketoan quanly">Nạp, rút, VIP (giả lập)</a><a href="index.html">').replace('<script src="admin.js">', '<script src="banvip-ten.js"></script><script src="admin.js">') : d,
     dong() {},
   };
 }

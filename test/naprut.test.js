@@ -421,6 +421,11 @@ test('cộng tay nạp, duyệt rút và thẻ đếm theo cửa sổ 24 giờ v
   await m.khop(a);
 });
 
+test('liên kết trang nạp, rút ở quản trị khai đúng các vai đọc được trang', async t => {
+  const m = await mo(t), q = await m.quan(), vai = (await q.raw('admin.html')).chu.match(/href="qt-naprut\.html" data-vai="([a-z ]+)"/)[1].split(' '); assert.match(doc('admin-pt.js'), /dataset\.vai/);
+  for (const v of ['hotro', 'ketoan', 'quanly']) assert.equal((await (await m.quan('nv_' + v, v)).get('admin/nr')).status === 200, vai.includes(v), v);
+});
+
 test('bàn VIP với phần của cloud: cam kết băm chỉ cho người vào được bàn, biên lai mở được; canh sổ không ngừng nhầm vì nạp, rút giả lập', async t => {
   const m = await mo(t, true, { canSoi: true, live: { nhip: { dat: 400, khoa: 20, xem: 20, dien: 0, gom: 5 } } }), p = await m.nguoi('khach_vip'), r = await m.nguoi('khach_thuong'), q = await m.quan(), ver = () => m.app.q('SELECT ver FROM players WHERE id = ?').get(p.id).ver;
   await q.cau({ vip: { dong: 100, bac: 200, vang: 300, kimcuong: 400 } }); await p.chuyen('khach_vip', 500); const rut = (await p.rut(10000)).j.id; await p.huy(rut); await q.lam('rut', { id: (await p.rut(10000)).j.id, duyet: true });

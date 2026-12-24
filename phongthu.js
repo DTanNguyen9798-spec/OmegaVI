@@ -71,6 +71,7 @@ const QUYEN = {
   quanly: new Set([...AI_CUNG, ...XEM, ...TIEN, ...HT, 'POST ht/mau', 'POST ht/phieumau', 'GET ch', 'POST ch/khoa', 'POST ch/cho', 'POST ch/hoan', ...PHAT_XEM, 'POST phat', 'POST phat/huy', 'POST pt/duyet', 'GET config', 'POST player/lock', 'POST player/adjust', 'POST qt/chinh', 'POST qt/chuyen', 'POST promo', 'POST promo/order', 'POST promo/delete', 'POST game', 'POST feature', 'POST qt/mon', 'POST qt/qc', 'POST qt/qc/hinh', 'POST qt/may/bat', 'POST qt/may/cap', 'POST pt/xem']),
 };
 const duocLam = (vai, duong) => vai === 'chu' || !!QUYEN[vai]?.has(duong.replace('/api/admin/', ''));
+const quyenCua = vai => vai === 'chu' ? undefined : [...QUYEN[vai] ?? []]; // gui cho trang quan tri de an nut; quyen that van kiem o truoc()
 // Chua cai hai lop ma ban nay bat buoc: chi mo dung nhung duong can de cai
 const KHI_CHUA_2LOP = new Set(['GET pt', 'POST 2lop/tao', 'POST 2lop/bat', 'POST matkhau', 'POST logout']);
 
@@ -323,4 +324,4 @@ function gan({ store, Err, lim, LIM, pub, admin, day, playerOf, getPlayer, reaso
   if (duyet) routes['POST /api/admin/pt/duyet'] = admin(xuLy);
   return { routes, xinDuyet, bao, quet, nguoiSai, nguoiMoi, kiem2, sauDangNhap, saiQuanTri, truoc, sau, thieu2, dong: () => clearInterval(hen) };
 }
-module.exports = { gan, noiNhatKy, layKhoa, TEP_KHOA, VAI, duocLam, maTotp, khopTotp, b32, buocNay, mang, matKhauYeu, tenGia, devBiMo, tuMayNay };
+module.exports = { gan, noiNhatKy, layKhoa, TEP_KHOA, VAI, duocLam, quyenCua, maTotp, khopTotp, b32, buocNay, mang, matKhauYeu, tenGia, devBiMo, tuMayNay };
