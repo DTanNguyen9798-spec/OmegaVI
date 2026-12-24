@@ -1958,4 +1958,5 @@ Mở trang Ván của tôi ở sảnh (/toi) để đặt giới hạn cược, 
 Giới hạn chơi|プレイ制限
 Hôm nay bạn đã chơi # giờ.|今日は # 時間プレイしました。
 Hôm nay bạn đã chơi # giờ # phút.|今日は # 時間 # 分プレイしました。
+Còn cược chưa mở thì chip ở lại bàn, lấy về bằng nút Mang về ví ở sảnh.|結果の出ていない賭けがあると、チップはテーブルに残ります。ロビーの「財布に戻る」ボタンで取り戻せます。
 `);

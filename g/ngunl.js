@@ -1958,4 +1958,5 @@ Mở trang Ván của tôi ở sảnh (/toi) để đặt giới hạn cược, 
 Giới hạn chơi|Speellimieten
 Hôm nay bạn đã chơi # giờ.|Je hebt vandaag # uur gespeeld.
 Hôm nay bạn đã chơi # giờ # phút.|Je hebt vandaag # uur # min gespeeld.
+Còn cược chưa mở thì chip ở lại bàn, lấy về bằng nút Mang về ví ở sảnh.|Staat er nog een inzet open, dan blijven je chips aan tafel. Haal ze terug met de knop "Terug naar portemonnee" in de lobby.
 `);

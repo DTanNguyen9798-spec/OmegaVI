@@ -1670,6 +1670,7 @@ Liêng cần ít nhất # lần mức để còn theo được: # chip.|Lieng ne
 Chọn mức nhỏ hơn.|Choose a smaller bet.
 Phải có ít nhất # lần mức mới chia bài, để còn theo được. Mức cao nhất # chip.|You need at least # times the bet to deal, so you can still call. The highest bet is # chips.
 Trò này cần # lần mức mới chơi tiếp được.|This game needs # times the bet to play on.
+Còn cược chưa mở thì chip ở lại bàn, lấy về bằng nút Mang về ví ở sảnh.|If a bet is still open, your chips stay at the table. Get them back with the Return to wallet button in the lobby.
 `;
 const NGU_DS = [['vi', 'Tiếng Việt'], ['en', 'English'], ['zhcn', '简体中文', 'zh-Hans'], ['zhtw', '繁體中文', 'zh-Hant'], ['hi', 'हिन्दी'], ['es', 'Español'], ['fr', 'Français'], ['ar', 'العربية'], ['bn', 'বাংলা'], ['pt', 'Português'],
   ['ru', 'Русский'], ['id', 'Bahasa Indonesia'], ['ja', '日本語'], ['de', 'Deutsch'], ['ko', '한국어'], ['th', 'ไทย'], ['nl', 'Nederlands'], ['pap', 'Papiamentu']];

@@ -1958,4 +1958,5 @@ Mở trang Ván của tôi ở sảnh (/toi) để đặt giới hạn cược, 
 Giới hạn chơi|이용 제한
 Hôm nay bạn đã chơi # giờ.|오늘 # 시간 플레이했습니다.
 Hôm nay bạn đã chơi # giờ # phút.|오늘 # 시간 # 분 플레이했습니다.
+Còn cược chưa mở thì chip ở lại bàn, lấy về bằng nút Mang về ví ở sảnh.|아직 결과가 나오지 않은 베팅이 있으면 칩은 테이블에 남습니다. 로비의 '지갑으로 돌아가기' 버튼으로 되찾으세요.
 `);

@@ -1958,4 +1958,5 @@ Mở trang Ván của tôi ở sảnh (/toi) để đặt giới hạn cược, 
 Giới hạn chơi|Límites de juego
 Hôm nay bạn đã chơi # giờ.|Hoy has jugado # h.
 Hôm nay bạn đã chơi # giờ # phút.|Hoy has jugado # h # min.
+Còn cược chưa mở thì chip ở lại bàn, lấy về bằng nút Mang về ví ở sảnh.|Si queda una apuesta sin resolver, tus fichas se quedan en la mesa. Recupéralas con el botón «Volver a la cartera» del lobby.
 `);

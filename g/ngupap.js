@@ -1958,4 +1958,5 @@ Mở trang Ván của tôi ở sảnh (/toi) để đặt giới hạn cược, 
 Giới hạn chơi|Límite di wega
 Hôm nay bạn đã chơi # giờ.|Awe bo a hunga # ora.
 Hôm nay bạn đã chơi # giờ # phút.|Awe bo a hunga # ora # minüt.
+Còn cược chưa mở thì chip ở lại bàn, lấy về bằng nút Mang về ví ở sảnh.|Si tin un apuesta ku no a habri ainda, bo chipnan ta keda na mesa. Tuma nan bèk ku e boton "Bèk na portamoni" den e lobi.
 `);

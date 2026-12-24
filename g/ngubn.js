@@ -1958,4 +1958,5 @@ Mở trang Ván của tôi ở sảnh (/toi) để đặt giới hạn cược, 
 Giới hạn chơi|খেলার সীমা
 Hôm nay bạn đã chơi # giờ.|আজ আপনি # ঘণ্টা খেলেছেন।
 Hôm nay bạn đã chơi # giờ # phút.|আজ আপনি # ঘণ্টা # মিনিট খেলেছেন।
+Còn cược chưa mở thì chip ở lại bàn, lấy về bằng nút Mang về ví ở sảnh.|কোনো বাজির ফল বাকি থাকলে চিপ টেবিলেই থাকে। লবির "ওয়ালেটে ফিরুন" বোতাম দিয়ে ফেরত নিন।
 `);

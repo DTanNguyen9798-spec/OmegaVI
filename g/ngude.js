@@ -1958,4 +1958,5 @@ Mở trang Ván của tôi ở sảnh (/toi) để đặt giới hạn cược, 
 Giới hạn chơi|Spiellimits
 Hôm nay bạn đã chơi # giờ.|Du hast heute # Std. gespielt.
 Hôm nay bạn đã chơi # giờ # phút.|Du hast heute # Std. # Min. gespielt.
+Còn cược chưa mở thì chip ở lại bàn, lấy về bằng nút Mang về ví ở sảnh.|Ist ein Einsatz noch offen, bleiben deine Chips am Tisch. Hol sie dir in der Lobby mit dem Knopf „Zurück zur Geldbörse“ zurück.
 `);
