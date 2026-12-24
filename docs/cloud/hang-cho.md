@@ -10,7 +10,7 @@ Bảy agent đang làm, mỗi agent một nhánh cục bộ trong `.claude/workt
 - `viec-may-chu`: XONG trên DEV 24/12: sổ cái, ép bài với ván máy chủ, khóa `PUT /api/save`, một chỗ cấu hình máy chủ. Thêm trò: `docs/them-tro-may-chu.md`. Chưa đưa sang LIVE.
 - `viec-phong-thu`: bảo mật, `docs/phong-thu.md`, danh sách tệp cho phép ở LIVE, gói LIVE, đổi mật khẩu, xóa tài khoản, phân quyền.
 - `viec-gioi-thieu`: tổng hoa hồng theo người, trang đại lý, mã khuyến mãi theo cấp.
-- `viec-may-bai`: máy 5 cấp, tự học (Tiến Lên, Đếm Lá, Phỏm, Sâm).
+- `viec-may-bai`: XONG trên DEV 24/12 phần A: máy 5 cấp, tự học cho Tiến Lên, Đếm Lá, Phỏm (Sâm chưa gộp nên chưa có). Số đo ở mục "Máy 5 cấp".
 - `viec-ngon-ngu`: thêm các ngôn ngữ và Papiamentu, DEV mặc định tiếng Việt.
 - `viec-van-hanh`: hỗ trợ khách, cửa hàng chip mô phỏng, nháp marketing.
 - `viec-bao-cao`: thống kê chip đã phát, chỉnh mức phát.
@@ -99,3 +99,25 @@ Máy rút thử cách chia các lá còn ẩn rồi chơi tới hết ván (240 
 - Thời gian máy nghĩ (Node trên máy chủ cloud, một nước): trung bình khoảng 15ms, 95% dưới 50-60ms, chậm nhất khoảng 230ms. Điện thoại ước chậm hơn 3-5 lần; chưa đo trên điện thoại thật.
 - Máy chơi hộ tài khoản máy (`maychoi.js`) dùng cùng mã nhưng chỉ thử 24 ván mỗi nước cho nhẹ. Nút Gợi ý vẫn dùng cách đánh đơn giản.
 - Bàn bài do máy chủ DEV giữ (`choi.js`) cũng dùng máy mới. Kịch bản DEV "Chặt heo" đặt `cap: 1` (máy đánh cách đơn giản) để máy còn đánh đúng bài đã sắp.
+
+## Máy 5 cấp (24/12, chỉ DEV)
+
+Trang quản trị DEV, mục "Cấp máy": chọn cấp cho từng trò và từng ghế máy, cho máy tự đấu, xem số ván đã học, đặt lại. Mã ở `dev/maycap*.js`, test `test/maycap.test.js`. Cấp gốc (Tiến Lên, Đếm Lá: 5; Phỏm: 3) và chưa học gì thì máy đánh y như bản chơi. Máy chỉ dùng bài của nó và thông tin công khai.
+
+Cách đánh: Tiến Lên và Đếm Lá: 1 đánh bừa, 2 ra lá nhỏ và chặn được là chặn, 3 máy đơn giản cũ, 4 đếm bài và chơi thử 60 ván mỗi nước, 5 chơi thử 240 ván. Phỏm: 1 ăn và thả bừa, 2 thả lá lẻ to nhất, 3 máy cũ, 4 và 5 rút thử các lá còn ẩn rồi chơi tới hết ván (4 ít, 5 nhiều).
+
+Người chơi thu lại khi cả ba ghế cùng cấp (người đánh giống máy đơn giản cũ), ± là khoảng tin cậy 95%, chưa tự học:
+
+| Cấp | Tiến Lên | Đếm Lá | Phỏm |
+|---|---|---|---|
+| 1 | 316% ±3 (8.000 ván) | 168% ±1 (8.000) | 280% ±5 (4.000) |
+| 2 | 123% ±4 (8.000) | 99,6% ±0,9 (8.000) | 109% ±5 (4.000) |
+| 3 | 96% ±4 (8.000) | 98,8% ±1,2 (8.000) | 95% ±5 (4.000) |
+| 4 | 98% ±6 (3.000) | 97,6% ±1,7 (3.000) | 102% ±6 (3.000) |
+| 5 | 90% ±7 | 97,3% ±2,1 | 92% ±12 (700) |
+
+Nói thẳng: cấp 1 và 2 khác rõ. Từ cấp 3 đến 5, với người đánh đơn giản, số đo gần nhau và phần lớn nằm trong sai số, nhất là Phỏm (chưa chứng minh được cấp 4, 5 mạnh hơn cấp 3). Ở Tiến Lên và Đếm Lá, cấp 5 hơn cấp 3 khi người chơi đếm bài hoặc luôn chặn (bảng "Đo máy bài"). Với người chơi rất giỏi thì chưa cấp nào được chứng minh giữ dưới 100%.
+
+Tự học đo thử (cấp 3, tự đấu 20.000 ván, rồi đo lại 20.000 ván): Đếm Lá 98,8% còn 94,4% ±0,6 (máy học ra là nên luôn chặn); Tiến Lên 96% còn 92% ±2; Phỏm 95% thành 98% ±2, tức không khá hơn. Tự học chỉ chỉnh ba tham số mỗi cấp, không làm máy giỏi lên nhiều. Ván với người thật chỉ tính ván máy chủ giữ (tài khoản đăng nhập), không tính ván khách trên trình duyệt, ván ép bài và kịch bản thử; chúng góp tỉ lệ người thật chặn để tự đấu bắt chước.
+
+Thời gian nghĩ trên máy phiên cloud (Node): cấp 1 đến 3 dưới 1 ms mỗi nước, Tiến Lên cấp 4 khoảng 10 ms, Phỏm cấp 4 khoảng 15 ms và cấp 5 khoảng 50 ms (trung bình). Chưa đo trên điện thoại.
