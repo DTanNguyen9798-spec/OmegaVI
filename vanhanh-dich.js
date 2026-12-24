@@ -347,7 +347,6 @@ Phí|Fee
 # lần, cơ hội #/#|# times, chance #/#
 Nổ hũ: cơ hội #/# nhận thêm # lần số chip đã đặt.|Jackpot: a #/# chance to receive an extra # times the chips bet.
 Trung bình cộng thêm #%, chưa nằm trong mức công bố nhưng có trong số đo được.|On average this adds #%, which is not in the published rate but is in the measured one.
-Casino Live không có nổ hũ.|Casino Live has no jackpot.
 chưa trừ phí đổi # chip.|before the # chip switching fee.
 Phí này tính vào chip đặt nên tỉ lệ đo được có thể thấp hơn mức công bố.|The fee counts as chips bet, so the measured rate can be lower than the published one.
 Mức Êm|Calm level
@@ -355,6 +354,10 @@ Mức Gắt|Wild level
 Không tính được: các ván trả y như nhau.|Cannot be calculated: every round paid the same.
 Dưới # ván, hoặc tiền cược dồn vào quá ít ván, thì ghi chưa đủ ván.|Below # rounds, or when the bets are concentrated in too few rounds, we say there are not enough rounds.
 Dưới # người chơi, hoặc một người chiếm quá nửa số ván hay tiền cược, thì ghi chưa đủ người chơi.|With fewer than # players, or when one player accounts for more than half of the rounds or the chips bet, we say there are not enough players.
+Nổ hũ: bạn nhận thêm # chip.|Jackpot: you got # extra chips.
+Bàn Casino Live cùng tên áp cùng mức nổ hũ này.|The Live Casino table of the same name uses this same jackpot.
+Vượt giới hạn thua mỗi ngày bạn đã đặt: # chip.|Over the daily loss limit you set: # chips.
+Hôm nay bạn còn được thua # chip, lệnh này có thể thua #.|You can still lose # chips today; this bet could lose #.
 `;
 for (const l of VH_TU.trim().split('\n')) { const i = l.indexOf('|'); if (!enMap.has(l.slice(0, i))) enMap.set(l.slice(0, i), l.slice(i + 1)); } // tep g/ngu<ma>.js co the da nap truoc
 // g/en.js da dich trang truoc khi co cac dong tren: quet lai chu co san (tieng Anh; ngon ngu khac quet sau khi nap xong tep)

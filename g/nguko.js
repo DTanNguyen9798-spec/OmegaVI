@@ -206,7 +206,7 @@ Casino Live|라이브 카지노
 Bàn chung, mọi người cùng xem một kết quả. Người chia là hình minh họa.|공용 테이블로 모두 같은 결과를 봅니다. 딜러는 삽화입니다.
 Cần máy chủ|서버 필요
 Đang nối…|연결 중…
-Bàn trống, mời vào|빈 테이블입니다. 앉으세요
+Bàn trống, mời vào|빈 테이블
 # người đang ngồi|# 명 착석
 Mang về ví|지갑으로 옮기기
 Bạn còn|보유
@@ -1091,7 +1091,7 @@ Tới bạn chặn|이길 차례입니다
 Bạn được đánh tự do|원하는 대로 내세요
 Vòng mới|새 바닥
 Xếp số|숫자순 정렬
-Xếp bộ|조합순 정렬
+Xếp bộ|조합순
 Gợi ý|힌트
 Bốn nhà cùng góp #, về nhất nhận # chip.|네 명이 # 씩 걸고, 1등이 # 칩을 받습니다.
 Hũ #|판돈 #
@@ -1114,7 +1114,7 @@ Chỉ tính nhất, không phạt thối heo.|1등만 인정하며 남은 2에 �
 Máy đếm bài đã ra, giả định nhiều cách chia các lá còn ẩn rồi chơi thử để chọn nước. Máy không nhìn bài của bạn, không can thiệp chia bài hay kết quả.|컴퓨터는 나온 카드를 세고, 숨은 카드가 나뉘었을 여러 경우를 가정해 시험해 본 뒤 수를 고릅니다. 당신의 패를 보지 않으며 카드 분배나 결과에 개입하지 않습니다.
 Không chặn được, hãy bỏ lượt|이길 수 없으니 패스하세요
 Chặn được, nhưng nên giữ bài|이길 수 있지만 아껴 두는 게 좋습니다
-Khác|직접 입력
+Khác|기타
 Tự đặt số chip|베팅 금액 직접 입력
 Số chip muốn đặt|걸 칩
 Từ # đến #, đang có|#부터 #까지, 보유
@@ -2010,7 +2010,6 @@ Phí|요금
 # lần, cơ hội #/#|# 배, 확률 #/#
 Nổ hũ: cơ hội #/# nhận thêm # lần số chip đã đặt.|잭팟: #/# 확률로 베팅한 칩의 # 배를 추가로 받습니다.
 Trung bình cộng thêm #%, chưa nằm trong mức công bố nhưng có trong số đo được.|평균 #%가 더해지며, 공표값에는 없지만 측정값에는 포함됩니다.
-Casino Live không có nổ hũ.|라이브 카지노에는 잭팟이 없습니다.
 chưa trừ phí đổi # chip.|변경 요금 # 칩을 빼기 전입니다.
 Phí này tính vào chip đặt nên tỉ lệ đo được có thể thấp hơn mức công bố.|이 요금은 베팅 칩으로 계산되므로 측정값이 공표값보다 낮을 수 있습니다.
 Tài hoặc Xỉu|대 또는 소
@@ -2069,4 +2068,33 @@ Xì bàng là hai lá A, xì dách là A với #, J, Q hoặc K, ngũ linh là #
 Xếp từ lớn xuống: xì bàng, xì dách, ngũ linh, rồi tới điểm.|높은 순서: 더블 에이스, 내추럴 블랙잭, 파이브 카드, 그다음 점수.
 A tính #, # hoặc #.|A는 #, # 또는 #로 셉니다.
 Đủ # điểm mới được dằn, nhà cái dằn từ #.|# 점 이상이어야 스탠드할 수 있고, 딜러는 #부터 스탠드합니다.
+Đang có nhiều người cùng vào. Đợi vài giây rồi thử lại.|지금 접속하는 사람이 많습니다. 몇 초 후 다시 시도하세요.
+Đang có nhiều người cùng vào. Bạn đang trong hàng chờ, đừng đóng trang.|지금 접속하는 사람이 많습니다. 대기 중이니 이 페이지를 닫지 마세요.
+Nước ròng|썰물
+Trấn Hải|바다 봉인
+Bão tuyết|눈보라
+Giảm súng|대포 낮추기
+Tăng súng|대포 높이기
+Người chia là hình minh họa, kết quả do máy chủ rút sau khi khóa cược|딜러는 일러스트이며, 베팅 마감 후 서버가 결과를 뽑습니다
+Chip ở bàn, bấm để mang thêm hoặc mang về|테이블의 칩, 눌러서 추가하거나 회수
+Người chia, hình minh họa|딜러, 일러스트
+Kết quả các ván gần đây, mới nhất ở cuối|최근 결과, 최신이 마지막
+A nhỏ nhất, K lớn nhất.|A가 가장 낮고 K가 가장 높습니다.
+Hòa thì cửa Rồng, Hổ được hoàn một nửa.|타이면 용, 호랑이 베팅의 절반을 돌려받습니다.
+Rồng, Hổ ăn #:#, Hòa ăn #:#.|용, 호랑이는 #:#, 타이는 #:# 지급.
+Con ăn #:#, Cái ăn #:# làm tròn xuống, Hòa ăn #:#.|플레이어 #:#, 뱅커 #:#(내림), 타이 #:# 지급.
+Kết quả do máy chủ rút ngẫu nhiên sau khi khóa cược.|베팅 마감 후 서버가 결과를 무작위로 뽑습니다.
+Người chia là hình minh họa, không phải quay trực tiếp.|딜러는 일러스트이며 실시간 영상이 아닙니다.
+Chip chỉ để chơi.|칩은 게임용입니다.
+Số x là tổng chip nhận lại, đã gồm chip đặt.|x 숫자는 베팅을 포함해 돌려받는 칩 총액입니다.
+Đặt #|베팅 #
+Chờ|대기
+Kim chỉ ô x#|바늘이 x#에 멈췄습니다
+Nổ hũ: mỗi ván bạn có đặt có cơ hội #/# nhận thêm # lần số chip đã đặt.|잭팟: 베팅한 판마다 #/# 확률로 베팅의 # 배를 추가로 받습니다.
+Máy chủ rút sau kết quả, mỗi người một lượt.|결과가 나온 뒤 서버가 플레이어마다 한 번씩 추첨합니다.
+Trong đó nổ hũ # chip|이 중 잭팟 # 칩
+Nổ hũ: bạn nhận thêm # chip.|잭팟: # 칩을 추가로 받았습니다.
+Bàn Casino Live cùng tên áp cùng mức nổ hũ này.|같은 이름의 라이브 카지노 테이블에도 같은 잭팟이 적용됩니다.
+Vượt giới hạn thua mỗi ngày bạn đã đặt: # chip.|설정한 일일 손실 한도를 초과합니다: # 칩.
+Hôm nay bạn còn được thua # chip, lệnh này có thể thua #.|오늘 더 잃을 수 있는 칩은 # 개이며, 이 베팅은 # 개를 잃을 수 있습니다.
 `);

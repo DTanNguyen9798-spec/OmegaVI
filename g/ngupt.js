@@ -206,7 +206,7 @@ Casino Live|Cassino ao vivo
 Bàn chung, mọi người cùng xem một kết quả. Người chia là hình minh họa.|Mesas compartilhadas, todos veem o mesmo resultado. O crupiê é uma ilustração.
 Cần máy chủ|Requer servidor
 Đang nối…|Conectando…
-Bàn trống, mời vào|Mesa vazia, sente-se
+Bàn trống, mời vào|Mesa livre
 # người đang ngồi|# sentados
 Mang về ví|Devolver à carteira
 Bạn còn|Você tem
@@ -251,8 +251,8 @@ Bàn Live do máy chủ OmegaVI chia bài và giữ chip. Trang xem thử này k
 Ví vừa thay đổi ở nơi khác, đã nạp số mới. Xem lại rồi bấm lần nữa nếu cần.|Sua carteira mudou em outro lugar e foi recarregada. Confira e tente de novo se precisar.
 Yêu thích|Favoritos
 Sự kiện|Eventos
-Vòng quay|Roda da sorte
-Đổi chip|Ganhar fichas
+Vòng quay|Roda
+Đổi chip|Mais fichas
 Tính năng|Menu
 Điểm|Pontos
 Khách|Visitante
@@ -386,7 +386,7 @@ Thắng # chip|Ganhou # fichas
 Thua # chip|Perdeu # fichas
 Hòa, hoàn chip|Empate, fichas devolvidas
 Huề vốn|Sem ganho nem perda
-Đặt cược|Façam apostas
+Đặt cược|Apostem
 Mở bài|Revelar
 Đang mở bài|Revelando
 chạm để xem ngay|toque para pular
@@ -533,7 +533,7 @@ Qua đủ # sóng tự cập bến.|Depois de # ondas ele atraca sozinho.
 Cập bến sau # sóng.|Atracou depois de # ondas.
 Sóng đánh lật thuyền.|Uma onda virou o barco.
 Thắng lớn|Grande prêmio
-Xem thử|Prévia
+Xem thử|Demo
 Minh họa|Demo
 Chạm để tắt|Toque para fechar
 Thắng Lớn|Grande Vitória
@@ -552,7 +552,7 @@ Sóng|Onda
 # Sóng|# Ondas
 Tá #-#|Dúzia #-#
 Tá #-# đang đặt #|Dúzia #-#, # aposta
-Cột #|Coluna #
+Cột #|Col. #
 Cột # đang đặt #|Coluna #, # aposta
 #-# đang đặt #|#-#, # aposta
 Chưa có ván nào|Ainda sem rodadas
@@ -1091,7 +1091,7 @@ Tới bạn chặn|Sua vez de superar
 Bạn được đánh tự do|Jogue o que quiser
 Vòng mới|Nova vaza
 Xếp số|Ordenar por valor
-Xếp bộ|Ordenar por jogo
+Xếp bộ|Combos
 Gợi ý|Dica
 Bốn nhà cùng góp #, về nhất nhận # chip.|Quatro jogadores colocam # cada; o primeiro leva # fichas.
 Hũ #|Pote #
@@ -1114,7 +1114,7 @@ Chỉ tính nhất, không phạt thối heo.|Só o primeiro conta; não há mul
 Máy đếm bài đã ra, giả định nhiều cách chia các lá còn ẩn rồi chơi thử để chọn nước. Máy không nhìn bài của bạn, không can thiệp chia bài hay kết quả.|As máquinas contam as cartas já jogadas, imaginam várias divisões das cartas ocultas e simulam para escolher a jogada. Elas não veem a sua mão nem interferem na distribuição ou no resultado.
 Không chặn được, hãy bỏ lượt|Você não consegue superar, então passe
 Chặn được, nhưng nên giữ bài|Você poderia superar, mas é melhor segurar
-Khác|Personalizada
+Khác|Outro
 Tự đặt số chip|Valor de aposta personalizado
 Số chip muốn đặt|Fichas a apostar
 Từ # đến #, đang có|De # a #, você tem
@@ -2010,7 +2010,6 @@ Phí|Taxa
 # lần, cơ hội #/#|# vezes, chance #/#
 Nổ hũ: cơ hội #/# nhận thêm # lần số chip đã đặt.|Jackpot: chance de #/# de receber mais # vezes as fichas apostadas.
 Trung bình cộng thêm #%, chưa nằm trong mức công bố nhưng có trong số đo được.|Em média isso acrescenta #%, fora da taxa publicada mas incluído na medida.
-Casino Live không có nổ hũ.|O Cassino ao vivo não tem jackpot.
 chưa trừ phí đổi # chip.|sem descontar a taxa de mudança de # fichas.
 Phí này tính vào chip đặt nên tỉ lệ đo được có thể thấp hơn mức công bố.|Essa taxa conta como fichas apostadas, então a taxa medida pode ser menor que a publicada.
 Tài hoặc Xỉu|Grande ou Pequeno
@@ -2069,4 +2068,33 @@ Xì bàng là hai lá A, xì dách là A với #, J, Q hoặc K, ngũ linh là #
 Xếp từ lớn xuống: xì bàng, xì dách, ngũ linh, rồi tới điểm.|Da maior para a menor: par de ases, blackjack natural, mão de cinco cartas e depois os pontos.
 A tính #, # hoặc #.|O ás vale #, # ou #.
 Đủ # điểm mới được dằn, nhà cái dằn từ #.|É preciso ter # pontos para parar; a banca para a partir de #.
+Đang có nhiều người cùng vào. Đợi vài giây rồi thử lại.|Há muita gente entrando agora. Aguarde alguns segundos e tente de novo.
+Đang có nhiều người cùng vào. Bạn đang trong hàng chờ, đừng đóng trang.|Há muita gente entrando agora. Você está na fila, não feche esta página.
+Nước ròng|Maré baixa
+Trấn Hải|Selo do mar
+Bão tuyết|Nevasca
+Giảm súng|Diminuir canhão
+Tăng súng|Aumentar canhão
+Người chia là hình minh họa, kết quả do máy chủ rút sau khi khóa cược|O crupiê é uma ilustração; o servidor sorteia o resultado após fechar as apostas
+Chip ở bàn, bấm để mang thêm hoặc mang về|Fichas na mesa, toque para adicionar ou retirar
+Người chia, hình minh họa|Crupiê, ilustração
+Kết quả các ván gần đây, mới nhất ở cuối|Resultados recentes, o mais novo no fim
+A nhỏ nhất, K lớn nhất.|A é a menor, K é a maior.
+Hòa thì cửa Rồng, Hổ được hoàn một nửa.|No empate, Dragão e Tigre recebem metade de volta.
+Rồng, Hổ ăn #:#, Hòa ăn #:#.|Dragão e Tigre pagam #:#, Empate paga #:#.
+Con ăn #:#, Cái ăn #:# làm tròn xuống, Hòa ăn #:#.|Jogador paga #:#, Banca #:# arredondado para baixo, Empate #:#.
+Kết quả do máy chủ rút ngẫu nhiên sau khi khóa cược.|O servidor sorteia o resultado após fechar as apostas.
+Người chia là hình minh họa, không phải quay trực tiếp.|O crupiê é uma ilustração, não um vídeo ao vivo.
+Chip chỉ để chơi.|As fichas são só para jogar.
+Số x là tổng chip nhận lại, đã gồm chip đặt.|O número x é o total de fichas devolvidas, aposta incluída.
+Đặt #|Aposta #
+Chờ|Aguarde
+Kim chỉ ô x#|O ponteiro parou em x#
+Nổ hũ: mỗi ván bạn có đặt có cơ hội #/# nhận thêm # lần số chip đã đặt.|Jackpot: cada rodada em que você aposta tem chance de #/# de render mais # vezes a aposta.
+Máy chủ rút sau kết quả, mỗi người một lượt.|O servidor sorteia depois do resultado, um sorteio por jogador.
+Trong đó nổ hũ # chip|Incluindo jackpot de # fichas
+Nổ hũ: bạn nhận thêm # chip.|Jackpot: você recebeu mais # fichas.
+Bàn Casino Live cùng tên áp cùng mức nổ hũ này.|A mesa de mesmo nome no Cassino ao vivo usa este mesmo jackpot.
+Vượt giới hạn thua mỗi ngày bạn đã đặt: # chip.|Acima do limite de perda diária que você definiu: # fichas.
+Hôm nay bạn còn được thua # chip, lệnh này có thể thua #.|Hoje você ainda pode perder # fichas; esta aposta pode perder #.
 `);

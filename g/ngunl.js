@@ -191,7 +191,7 @@ Chẵn/Lẻ|Even/Oneven
 Tá và Cột nhận lại x#.|Dozijnen en kolommen geven x#.
 nhận x#|betaalt x#
 Rồng, Hổ nhận lại x#|Draak en Tijger geven x#
-Hòa x#|Gelijkspel x#
+Hòa x#|Gelijk x#
 Con nhận lại x#|Speler geeft x#
 Cái x#|Bank x#
 Đỏ/Đen, Chẵn/Lẻ, #-#/#-# nhận lại x#.|Rood/Zwart, Even/Oneven, #-#/#-# geven x#.
@@ -206,7 +206,7 @@ Casino Live|Live casino
 Bàn chung, mọi người cùng xem một kết quả. Người chia là hình minh họa.|Gedeelde tafels, iedereen ziet hetzelfde resultaat. De croupier is een illustratie.
 Cần máy chủ|Server nodig
 Đang nối…|Verbinden…
-Bàn trống, mời vào|Lege tafel, neem plaats
+Bàn trống, mời vào|Vrije tafel
 # người đang ngồi|# aan tafel
 Mang về ví|Chips naar portemonnee
 Bạn còn|Je hebt
@@ -415,7 +415,7 @@ Chạm vào con vật để đặt|Tik op een dier om in te zetten
 Lắc|Schudden
 Lắc (#)|Schudden (#)
 Cược lại|Zelfde inzet
-Gấp đôi|Verdubbelen
+Gấp đôi|Dubbel
 Hoàn trả trung bình khoảng #%|Gemiddelde uitkering ongeveer #%
 Xóc (#)|Schudden (#)
 Xóa đặt|Inzetten wissen
@@ -533,7 +533,7 @@ Qua đủ # sóng tự cập bến.|Na # golven meert hij vanzelf aan.
 Cập bến sau # sóng.|Aangemeerd na # golven.
 Sóng đánh lật thuyền.|Een golf deed de boot kapseizen.
 Thắng lớn|Grote winst
-Xem thử|Voorbeeld
+Xem thử|Demo
 Minh họa|Demo
 Chạm để tắt|Tik om te sluiten
 Thắng Lớn|Grote Winst
@@ -552,7 +552,7 @@ Sóng|Golf
 # Sóng|# Golven
 Tá #-#|Dozijn #-#
 Tá #-# đang đặt #|Dozijn #-#, # inzet
-Cột #|Kolom #
+Cột #|Kol. #
 Cột # đang đặt #|Kolom #, # inzet
 #-# đang đặt #|#-#, # inzet
 Chưa có ván nào|Nog geen rondes
@@ -583,9 +583,9 @@ Ra số # thì mọi cửa ngoài đều thua.|Bij # verliezen alle buiteninzett
 Cửa nào cũng trả về trung bình #%.|Elke inzet geeft gemiddeld #% terug.
 Con|Speler
 Cái|Bank
-Hòa|Gelijkspel
+Hòa|Gelijk
 ăn #:#|betaalt #:#
-Hòa #|Gelijkspel #
+Hòa #|Gelijk #
 Con #|Speler #
 Cái #|Bank #
 Rồng #|Draak #
@@ -1091,7 +1091,7 @@ Tới bạn chặn|Jouw beurt om te overtroeven
 Bạn được đánh tự do|Speel wat je wilt
 Vòng mới|Nieuwe slag
 Xếp số|Sorteren op waarde
-Xếp bộ|Sorteren op combinatie
+Xếp bộ|Combi's
 Gợi ý|Tip
 Bốn nhà cùng góp #, về nhất nhận # chip.|Vier spelers zetten elk # in; de eerste krijgt # chips.
 Hũ #|Pot #
@@ -2010,7 +2010,6 @@ Phí|Kosten
 # lần, cơ hội #/#|# keer, kans #/#
 Nổ hũ: cơ hội #/# nhận thêm # lần số chip đã đặt.|Jackpot: #/# kans om # keer de ingezette chips extra te krijgen.
 Trung bình cộng thêm #%, chưa nằm trong mức công bố nhưng có trong số đo được.|Gemiddeld komt er #% bij; dat zit niet in het gepubliceerde, maar wel in het gemeten percentage.
-Casino Live không có nổ hũ.|Het Live casino heeft geen jackpot.
 chưa trừ phí đổi # chip.|zonder aftrek van de overstapkosten van # chips.
 Phí này tính vào chip đặt nên tỉ lệ đo được có thể thấp hơn mức công bố.|Deze kosten tellen als ingezette chips, dus het gemeten percentage kan lager zijn dan het gepubliceerde.
 Tài hoặc Xỉu|Groot of Klein
@@ -2069,4 +2068,33 @@ Xì bàng là hai lá A, xì dách là A với #, J, Q hoặc K, ngũ linh là #
 Xếp từ lớn xuống: xì bàng, xì dách, ngũ linh, rồi tới điểm.|Van hoog naar laag: dubbele aas, natuurlijke blackjack, vijfkaartenhand, daarna punten.
 A tính #, # hoặc #.|Een aas telt #, # of #.
 Đủ # điểm mới được dằn, nhà cái dằn từ #.|Je hebt # punten nodig om te passen; de bank past vanaf #.
+Đang có nhiều người cùng vào. Đợi vài giây rồi thử lại.|Er komen nu veel mensen tegelijk binnen. Wacht een paar seconden en probeer het opnieuw.
+Đang có nhiều người cùng vào. Bạn đang trong hàng chờ, đừng đóng trang.|Er komen nu veel mensen tegelijk binnen. Je staat in de wachtrij, houd deze pagina open.
+Nước ròng|Eb
+Trấn Hải|Zeezegel
+Bão tuyết|Sneeuwstorm
+Giảm súng|Kanon lager
+Tăng súng|Kanon hoger
+Người chia là hình minh họa, kết quả do máy chủ rút sau khi khóa cược|De croupier is een illustratie; de server trekt de uitslag nadat de inzetten sluiten
+Chip ở bàn, bấm để mang thêm hoặc mang về|Chips aan tafel, tik om bij te zetten of terug te halen
+Người chia, hình minh họa|Croupier, illustratie
+Kết quả các ván gần đây, mới nhất ở cuối|Recente uitslagen, nieuwste achteraan
+A nhỏ nhất, K lớn nhất.|A is het laagst, K het hoogst.
+Hòa thì cửa Rồng, Hổ được hoàn một nửa.|Bij gelijkspel krijgen Draak en Tijger de helft terug.
+Rồng, Hổ ăn #:#, Hòa ăn #:#.|Draak en Tijger betalen #:#, Gelijk betaalt #:#.
+Con ăn #:#, Cái ăn #:# làm tròn xuống, Hòa ăn #:#.|Speler betaalt #:#, Bank #:# naar beneden afgerond, Gelijk #:#.
+Kết quả do máy chủ rút ngẫu nhiên sau khi khóa cược.|De server trekt de uitslag willekeurig nadat de inzetten sluiten.
+Người chia là hình minh họa, không phải quay trực tiếp.|De croupier is een illustratie, geen livevideo.
+Chip chỉ để chơi.|Chips zijn alleen om te spelen.
+Số x là tổng chip nhận lại, đã gồm chip đặt.|Het x-getal is het totaal aan teruggegeven chips, inclusief inzet.
+Đặt #|Inzet #
+Chờ|Wacht
+Kim chỉ ô x#|De wijzer staat op x#
+Nổ hũ: mỗi ván bạn có đặt có cơ hội #/# nhận thêm # lần số chip đã đặt.|Jackpot: elke ronde waarin je inzet heeft #/# kans op # keer je inzet extra.
+Máy chủ rút sau kết quả, mỗi người một lượt.|De server trekt na de uitslag, één trekking per speler.
+Trong đó nổ hũ # chip|Inclusief jackpot van # chips
+Nổ hũ: bạn nhận thêm # chip.|Jackpot: je krijgt # chips extra.
+Bàn Casino Live cùng tên áp cùng mức nổ hũ này.|De gelijknamige tafel in het Live casino gebruikt dezelfde jackpot.
+Vượt giới hạn thua mỗi ngày bạn đã đặt: # chip.|Boven de dagelijkse verlieslimiet die je hebt ingesteld: # chips.
+Hôm nay bạn còn được thua # chip, lệnh này có thể thua #.|Je mag vandaag nog # chips verliezen; deze inzet kan # verliezen.
 `);

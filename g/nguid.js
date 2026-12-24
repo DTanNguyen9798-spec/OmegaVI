@@ -206,7 +206,7 @@ Casino Live|Kasino Langsung
 Bàn chung, mọi người cùng xem một kết quả. Người chia là hình minh họa.|Meja bersama, semua melihat hasil yang sama. Bandar hanyalah ilustrasi.
 Cần máy chủ|Perlu server
 Đang nối…|Menghubungkan…
-Bàn trống, mời vào|Meja kosong, silakan duduk
+Bàn trống, mời vào|Meja kosong
 # người đang ngồi|# duduk
 Mang về ví|Kembalikan ke dompet
 Bạn còn|Kamu punya
@@ -251,7 +251,7 @@ Bàn Live do máy chủ OmegaVI chia bài và giữ chip. Trang xem thử này k
 Ví vừa thay đổi ở nơi khác, đã nạp số mới. Xem lại rồi bấm lần nữa nếu cần.|Dompetmu baru berubah di tempat lain dan sudah dimuat ulang. Periksa dan coba lagi bila perlu.
 Yêu thích|Favorit
 Sự kiện|Acara
-Vòng quay|Roda keberuntungan
+Vòng quay|Roda hoki
 Đổi chip|Ambil chip
 Tính năng|Menu
 Điểm|Poin
@@ -533,7 +533,7 @@ Qua đủ # sóng tự cập bến.|Setelah # ombak perahu berlabuh sendiri.
 Cập bến sau # sóng.|Berlabuh setelah # ombak.
 Sóng đánh lật thuyền.|Ombak membalikkan perahu.
 Thắng lớn|Menang besar
-Xem thử|Pratinjau
+Xem thử|Demo
 Minh họa|Demo
 Chạm để tắt|Ketuk untuk menutup
 Thắng Lớn|Menang Besar
@@ -552,7 +552,7 @@ Sóng|Ombak
 # Sóng|# Ombak
 Tá #-#|Lusin #-#
 Tá #-# đang đặt #|Lusin #-#, # taruhan
-Cột #|Kolom #
+Cột #|Kol. #
 Cột # đang đặt #|Kolom #, # taruhan
 #-# đang đặt #|#-#, # taruhan
 Chưa có ván nào|Belum ada ronde
@@ -1091,7 +1091,7 @@ Tới bạn chặn|Giliranmu mengalahkan
 Bạn được đánh tự do|Mainkan apa saja
 Vòng mới|Putaran baru
 Xếp số|Urutkan nilai
-Xếp bộ|Urutkan kombinasi
+Xếp bộ|Kombinasi
 Gợi ý|Petunjuk
 Bốn nhà cùng góp #, về nhất nhận # chip.|Empat pemain memasang # masing-masing; juara pertama mengambil # chip.
 Hũ #|Pot #
@@ -1114,7 +1114,7 @@ Chỉ tính nhất, không phạt thối heo.|Hanya juara pertama dihitung; sisa
 Máy đếm bài đã ra, giả định nhiều cách chia các lá còn ẩn rồi chơi thử để chọn nước. Máy không nhìn bài của bạn, không can thiệp chia bài hay kết quả.|Komputer menghitung kartu yang sudah keluar, mengandaikan banyak pembagian kartu tersembunyi lalu mencobanya untuk memilih langkah. Komputer tidak melihat kartu Anda dan tidak mengatur pembagian atau hasil.
 Không chặn được, hãy bỏ lượt|Tidak bisa mengalahkan, jadi lewat
 Chặn được, nhưng nên giữ bài|Bisa mengalahkan, tapi lebih baik ditahan
-Khác|Atur sendiri
+Khác|Lain
 Tự đặt số chip|Jumlah taruhan sendiri
 Số chip muốn đặt|Chip untuk dipasang
 Từ # đến #, đang có|Dari # sampai #, kamu punya
@@ -2010,7 +2010,6 @@ Phí|Biaya
 # lần, cơ hội #/#|# kali, peluang #/#
 Nổ hũ: cơ hội #/# nhận thêm # lần số chip đã đặt.|Jackpot: peluang #/# mendapat tambahan # kali chip yang dipasang.
 Trung bình cộng thêm #%, chưa nằm trong mức công bố nhưng có trong số đo được.|Rata-rata menambah #%, tidak termasuk tingkat yang diumumkan tetapi termasuk yang terukur.
-Casino Live không có nổ hũ.|Kasino Langsung tidak punya jackpot.
 chưa trừ phí đổi # chip.|belum dikurangi biaya ganti # chip.
 Phí này tính vào chip đặt nên tỉ lệ đo được có thể thấp hơn mức công bố.|Biaya ini dihitung sebagai chip yang dipasang, jadi tingkat terukur bisa lebih rendah dari yang diumumkan.
 Tài hoặc Xỉu|Besar atau Kecil
@@ -2069,4 +2068,33 @@ Xì bàng là hai lá A, xì dách là A với #, J, Q hoặc K, ngũ linh là #
 Xếp từ lớn xuống: xì bàng, xì dách, ngũ linh, rồi tới điểm.|Dari yang tertinggi: Dua As, Blackjack alami, Lima kartu, lalu poin.
 A tính #, # hoặc #.|A bernilai #, # atau #.
 Đủ # điểm mới được dằn, nhà cái dằn từ #.|Perlu # poin untuk berhenti; bandar berhenti mulai #.
+Đang có nhiều người cùng vào. Đợi vài giây rồi thử lại.|Banyak orang sedang masuk sekarang. Tunggu beberapa detik lalu coba lagi.
+Đang có nhiều người cùng vào. Bạn đang trong hàng chờ, đừng đóng trang.|Banyak orang sedang masuk sekarang. Kamu ada dalam antrean, jangan tutup halaman ini.
+Nước ròng|Air surut
+Trấn Hải|Segel laut
+Bão tuyết|Badai salju
+Giảm súng|Turunkan meriam
+Tăng súng|Naikkan meriam
+Người chia là hình minh họa, kết quả do máy chủ rút sau khi khóa cược|Bandar hanya ilustrasi; server mengundi hasil setelah taruhan ditutup
+Chip ở bàn, bấm để mang thêm hoặc mang về|Chip di meja, ketuk untuk menambah atau mengambil
+Người chia, hình minh họa|Bandar, ilustrasi
+Kết quả các ván gần đây, mới nhất ở cuối|Hasil terbaru, yang paling baru di akhir
+A nhỏ nhất, K lớn nhất.|A terkecil, K terbesar.
+Hòa thì cửa Rồng, Hổ được hoàn một nửa.|Jika seri, taruhan Naga dan Harimau kembali setengah.
+Rồng, Hổ ăn #:#, Hòa ăn #:#.|Naga dan Harimau membayar #:#, Seri #:#.
+Con ăn #:#, Cái ăn #:# làm tròn xuống, Hòa ăn #:#.|Pemain membayar #:#, Bankir #:# dibulatkan ke bawah, Seri #:#.
+Kết quả do máy chủ rút ngẫu nhiên sau khi khóa cược.|Server mengundi hasil secara acak setelah taruhan ditutup.
+Người chia là hình minh họa, không phải quay trực tiếp.|Bandar hanya ilustrasi, bukan siaran langsung.
+Chip chỉ để chơi.|Chip hanya untuk bermain.
+Số x là tổng chip nhận lại, đã gồm chip đặt.|Angka x adalah total chip yang kembali, termasuk taruhan.
+Đặt #|Taruhan #
+Chờ|Tunggu
+Kim chỉ ô x#|Jarum menunjuk x#
+Nổ hũ: mỗi ván bạn có đặt có cơ hội #/# nhận thêm # lần số chip đã đặt.|Jackpot: tiap ronde yang kamu ikuti berpeluang #/# memberi tambahan # kali taruhanmu.
+Máy chủ rút sau kết quả, mỗi người một lượt.|Server mengundi setelah hasil keluar, satu undian per pemain.
+Trong đó nổ hũ # chip|Termasuk jackpot # chip
+Nổ hũ: bạn nhận thêm # chip.|Jackpot: kamu mendapat tambahan # chip.
+Bàn Casino Live cùng tên áp cùng mức nổ hũ này.|Meja Kasino Langsung dengan nama yang sama memakai jackpot yang sama.
+Vượt giới hạn thua mỗi ngày bạn đã đặt: # chip.|Melebihi batas kalah harian yang kamu tetapkan: # chip.
+Hôm nay bạn còn được thua # chip, lệnh này có thể thua #.|Hari ini kamu masih boleh kalah # chip; taruhan ini bisa kalah #.
 `);

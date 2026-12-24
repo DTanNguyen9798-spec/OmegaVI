@@ -206,7 +206,7 @@ Casino Live|Casino en direct
 Bàn chung, mọi người cùng xem một kết quả. Người chia là hình minh họa.|Tables partagées, tout le monde voit le même résultat. Le croupier est une illustration.
 Cần máy chủ|Serveur requis
 Đang nối…|Connexion…
-Bàn trống, mời vào|Table vide, prenez place
+Bàn trống, mời vào|Table libre
 # người đang ngồi|# assis
 Mang về ví|Remettre au portefeuille
 Bạn còn|Vous avez
@@ -250,9 +250,9 @@ Chip ở bàn chung do máy chủ giữ, nên cần có tài khoản.|Les jetons
 Bàn Live do máy chủ OmegaVI chia bài và giữ chip. Trang xem thử này không có máy chủ nên chưa vào được.|Les tables en direct sont distribuées et tenues par le serveur OmegaVI. Cette page d'aperçu n'a pas de serveur, vous ne pouvez pas rejoindre.
 Ví vừa thay đổi ở nơi khác, đã nạp số mới. Xem lại rồi bấm lần nữa nếu cần.|Votre portefeuille a changé ailleurs et a été rechargé. Vérifiez-le et réessayez si besoin.
 Yêu thích|Favoris
-Sự kiện|Événements
-Vòng quay|Roue de la chance
-Đổi chip|Obtenir des jetons
+Sự kiện|Offres
+Vòng quay|Roue
+Đổi chip|Plus de jetons
 Tính năng|Menu
 Điểm|Points
 Khách|Invité
@@ -386,7 +386,7 @@ Thắng # chip|Gagné # jetons
 Thua # chip|Perdu # jetons
 Hòa, hoàn chip|Égalité, jetons rendus
 Huề vốn|Ni gain ni perte
-Đặt cược|Faites vos mises
+Đặt cược|Misez
 Mở bài|Découvrir le bol
 Đang mở bài|Ouverture
 chạm để xem ngay|touchez pour passer
@@ -533,7 +533,7 @@ Qua đủ # sóng tự cập bến.|Après # vagues, il accoste tout seul.
 Cập bến sau # sóng.|Accosté après # vagues.
 Sóng đánh lật thuyền.|Une vague a fait chavirer le bateau.
 Thắng lớn|Gros gain
-Xem thử|Aperçu
+Xem thử|Démo
 Minh họa|Démo
 Chạm để tắt|Touchez pour fermer
 Thắng Lớn|Gros Gain
@@ -552,7 +552,7 @@ Sóng|Vague
 # Sóng|# Vagues
 Tá #-#|Douzaine #-#
 Tá #-# đang đặt #|Douzaine #-#, # mise
-Cột #|Colonne #
+Cột #|Col. #
 Cột # đang đặt #|Colonne #, # mise
 #-# đang đặt #|#-#, # mise
 Chưa có ván nào|Aucun tour pour l'instant
@@ -574,7 +574,7 @@ Ra # đen|Tombée sur # noir
 Ra # xanh|Tombée sur # vert
 Ra # xanh.|Tombée sur # vert.
 Chọn chip rồi chạm vào ô để đặt|Choisissez un jeton, puis touchez une case pour miser
-Chọn chip rồi chạm vào cửa để đặt|Choisissez un jeton, puis touchez un côté pour miser
+Chọn chip rồi chạm vào cửa để đặt|Choisissez un jeton, puis un côté
 Bánh xe một số #, # ô.|Roulette à # seul avec # cases.
 Số đơn ăn #:#.|Les numéros seuls paient #:#.
 Đỏ/Đen, Chẵn/Lẻ, #-#/#-# ăn #:#.|Rouge/Noir, Pair/Impair et #-#/#-# paient #:#.
@@ -1091,7 +1091,7 @@ Tới bạn chặn|À vous de surenchérir
 Bạn được đánh tự do|Jouez ce que vous voulez
 Vòng mới|Nouveau pli
 Xếp số|Trier par valeur
-Xếp bộ|Trier par combinaison
+Xếp bộ|Combos
 Gợi ý|Indice
 Bốn nhà cùng góp #, về nhất nhận # chip.|Quatre joueurs misent # chacun ; le premier prend # jetons.
 Hũ #|Pot #
@@ -1114,7 +1114,7 @@ Chỉ tính nhất, không phạt thối heo.|Seul le premier compte ; aucune p�
 Máy đếm bài đã ra, giả định nhiều cách chia các lá còn ẩn rồi chơi thử để chọn nước. Máy không nhìn bài của bạn, không can thiệp chia bài hay kết quả.|Les ordinateurs comptent les cartes jouées, imaginent de nombreuses répartitions des cartes cachées et les simulent pour choisir leur coup. Ils ne voient pas votre main et ne touchent ni à la donne ni au résultat.
 Không chặn được, hãy bỏ lượt|Vous ne pouvez pas battre, passez
 Chặn được, nhưng nên giữ bài|Vous pourriez battre, mais mieux vaut garder
-Khác|Personnalisée
+Khác|Autre
 Tự đặt số chip|Montant de mise personnalisé
 Số chip muốn đặt|Jetons à miser
 Từ # đến #, đang có|De # à #, vous avez
@@ -1916,7 +1916,7 @@ Tố|Relancer
 Theo gà #|Suivre #
 Tố #|Relancer #
 Gà #|Pot #
-Ba lá đấu ba máy|Trois cartes contre trois robots
+Ba lá đấu ba máy|Trois cartes, trois robots
 Đến lượt bạn: úp, theo hay tố|À vous : se coucher, suivre ou relancer
 Bạn úp bài|Vous vous couchez
 Máy thắng ván|Un robot gagne la main
@@ -2010,7 +2010,6 @@ Phí|Frais
 # lần, cơ hội #/#|# fois, chance #/#
 Nổ hũ: cơ hội #/# nhận thêm # lần số chip đã đặt.|Jackpot : #/# de chance de recevoir en plus # fois les jetons misés.
 Trung bình cộng thêm #%, chưa nằm trong mức công bố nhưng có trong số đo được.|En moyenne, cela ajoute #%, absent du taux publié mais compris dans le taux mesuré.
-Casino Live không có nổ hũ.|Le Casino en direct n'a pas de jackpot.
 chưa trừ phí đổi # chip.|hors frais de passage de # jetons.
 Phí này tính vào chip đặt nên tỉ lệ đo được có thể thấp hơn mức công bố.|Ces frais comptent comme des jetons misés, le taux mesuré peut donc être inférieur au taux publié.
 Tài hoặc Xỉu|Grand ou Petit
@@ -2069,4 +2068,33 @@ Xì bàng là hai lá A, xì dách là A với #, J, Q hoặc K, ngũ linh là #
 Xếp từ lớn xuống: xì bàng, xì dách, ngũ linh, rồi tới điểm.|Du plus fort au plus faible : double as, blackjack naturel, main de cinq cartes, puis les points.
 A tính #, # hoặc #.|L'as vaut #, # ou #.
 Đủ # điểm mới được dằn, nhà cái dằn từ #.|Il faut # points pour rester ; la banque reste à partir de #.
+Đang có nhiều người cùng vào. Đợi vài giây rồi thử lại.|Beaucoup de joueurs arrivent en ce moment. Attendez quelques secondes et réessayez.
+Đang có nhiều người cùng vào. Bạn đang trong hàng chờ, đừng đóng trang.|Beaucoup de joueurs arrivent en ce moment. Vous êtes dans la file d'attente, ne fermez pas cette page.
+Nước ròng|Marée basse
+Trấn Hải|Sceau marin
+Bão tuyết|Blizzard
+Giảm súng|Baisser le canon
+Tăng súng|Monter le canon
+Người chia là hình minh họa, kết quả do máy chủ rút sau khi khóa cược|Le croupier est une illustration ; le serveur tire le résultat après la clôture des mises
+Chip ở bàn, bấm để mang thêm hoặc mang về|Jetons à la table, touchez pour en ajouter ou en retirer
+Người chia, hình minh họa|Croupier, illustration
+Kết quả các ván gần đây, mới nhất ở cuối|Résultats récents, le dernier à la fin
+A nhỏ nhất, K lớn nhất.|A est la plus faible, K la plus forte.
+Hòa thì cửa Rồng, Hổ được hoàn một nửa.|En cas d'égalité, Dragon et Tigre récupèrent la moitié.
+Rồng, Hổ ăn #:#, Hòa ăn #:#.|Dragon et Tigre paient #:#, Égalité paie #:#.
+Con ăn #:#, Cái ăn #:# làm tròn xuống, Hòa ăn #:#.|Joueur paie #:#, Banque #:# arrondi à l'inférieur, Égalité #:#.
+Kết quả do máy chủ rút ngẫu nhiên sau khi khóa cược.|Le serveur tire le résultat au hasard après la clôture des mises.
+Người chia là hình minh họa, không phải quay trực tiếp.|Le croupier est une illustration, pas une vidéo en direct.
+Chip chỉ để chơi.|Les jetons servent uniquement à jouer.
+Số x là tổng chip nhận lại, đã gồm chip đặt.|Le nombre x est le total de jetons rendus, mise comprise.
+Đặt #|Mise #
+Chờ|Attente
+Kim chỉ ô x#|L'aiguille indique x#
+Nổ hũ: mỗi ván bạn có đặt có cơ hội #/# nhận thêm # lần số chip đã đặt.|Jackpot : chaque manche où vous misez a #/# de chance de vous donner en plus # fois votre mise.
+Máy chủ rút sau kết quả, mỗi người một lượt.|Le serveur tire après le résultat, un tirage par joueur.
+Trong đó nổ hũ # chip|Dont un jackpot de # jetons
+Nổ hũ: bạn nhận thêm # chip.|Jackpot : vous recevez # jetons en plus.
+Bàn Casino Live cùng tên áp cùng mức nổ hũ này.|La table du même nom au Casino en direct applique ce même jackpot.
+Vượt giới hạn thua mỗi ngày bạn đã đặt: # chip.|Vous dépassez la limite de perte quotidienne que vous avez fixée : # jetons.
+Hôm nay bạn còn được thua # chip, lệnh này có thể thua #.|Vous pouvez encore perdre # jetons aujourd'hui ; cette mise pourrait en perdre #.
 `);

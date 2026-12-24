@@ -209,7 +209,7 @@ Casino Live|Live Casino
 Bàn chung, mọi người cùng xem một kết quả. Người chia là hình minh họa.|Shared tables, everyone sees the same result. The dealer is an illustration.
 Cần máy chủ|Server required
 Đang nối…|Connecting…
-Bàn trống, mời vào|Empty table, take a seat
+Bàn trống, mời vào|Open table
 # người đang ngồi|# seated
 Mang về ví|Move to wallet
 Bạn còn|You have
@@ -536,7 +536,7 @@ Qua đủ # sóng tự cập bến.|After # waves it docks by itself.
 Cập bến sau # sóng.|Docked after # waves.
 Sóng đánh lật thuyền.|A wave tipped the boat.
 Thắng lớn|Big win
-Xem thử|Preview
+Xem thử|Demo
 Minh họa|Demo
 Chạm để tắt|Tap to close
 Thắng Lớn|Big Win
@@ -555,7 +555,7 @@ Sóng|Wave
 # Sóng|# Waves
 Tá #-#|Dozen #-#
 Tá #-# đang đặt #|Dozen #-#, # bet
-Cột #|Column #
+Cột #|Col. #
 Cột # đang đặt #|Column #, # bet
 #-# đang đặt #|#-#, # bet
 Chưa có ván nào|No rounds yet
@@ -1121,7 +1121,7 @@ Chỉ tính nhất, không phạt thối heo.|Only first place counts; no penalt
 Máy đếm bài đã ra, giả định nhiều cách chia các lá còn ẩn rồi chơi thử để chọn nước. Máy không nhìn bài của bạn, không can thiệp chia bài hay kết quả.|Bots count the cards already played, imagine many ways the hidden cards may be split and play them out to pick a move. They cannot see your hand and never touch the deal or the result.
 Không chặn được, hãy bỏ lượt|You cannot beat this, so pass
 Chặn được, nhưng nên giữ bài|You could beat this, but better to hold
-Khác|Custom
+Khác|Other
 Tự đặt số chip|Custom bet amount
 Số chip muốn đặt|Chips to bet
 Từ # đến #, đang có|From # to #, you have
@@ -1719,6 +1719,31 @@ Xì bàng là hai lá A, xì dách là A với #, J, Q hoặc K, ngũ linh là #
 Xếp từ lớn xuống: xì bàng, xì dách, ngũ linh, rồi tới điểm.|Highest first: Double Aces, Natural 21, five-card hand, then points.
 A tính #, # hoặc #.|An ace counts as #, # or #.
 Đủ # điểm mới được dằn, nhà cái dằn từ #.|You need # points to stand; the dealer stands from #.
+Đang có nhiều người cùng vào. Đợi vài giây rồi thử lại.|Many people are joining right now. Wait a few seconds and try again.
+Đang có nhiều người cùng vào. Bạn đang trong hàng chờ, đừng đóng trang.|Many people are joining right now. You are in the queue, please keep this page open.
+Nước ròng|Ebb tide
+Trấn Hải|Sea Seal
+Bão tuyết|Blizzard
+Giảm súng|Lower cannon
+Tăng súng|Raise cannon
+Người chia là hình minh họa, kết quả do máy chủ rút sau khi khóa cược|The dealer is an illustration; the server draws the result after bets close
+Chip ở bàn, bấm để mang thêm hoặc mang về|Chips at the table, tap to add or take back
+Người chia, hình minh họa|Dealer, illustration
+Kết quả các ván gần đây, mới nhất ở cuối|Recent results, newest last
+A nhỏ nhất, K lớn nhất.|A is lowest, K is highest.
+Hòa thì cửa Rồng, Hổ được hoàn một nửa.|On a tie, Dragon and Tiger bets get half back.
+Rồng, Hổ ăn #:#, Hòa ăn #:#.|Dragon and Tiger pay #:#, Tie pays #:#.
+Con ăn #:#, Cái ăn #:# làm tròn xuống, Hòa ăn #:#.|Player pays #:#, Banker pays #:# rounded down, Tie pays #:#.
+Kết quả do máy chủ rút ngẫu nhiên sau khi khóa cược.|The server draws the result at random after bets close.
+Người chia là hình minh họa, không phải quay trực tiếp.|The dealer is an illustration, not a live video.
+Chip chỉ để chơi.|Chips are for play only.
+Số x là tổng chip nhận lại, đã gồm chip đặt.|The x number is the chips returned, bet included.
+Đặt #|Bet #
+Chờ|Wait
+Kim chỉ ô x#|The pointer lands on x#
+Nổ hũ: mỗi ván bạn có đặt có cơ hội #/# nhận thêm # lần số chip đã đặt.|Jackpot: each round you bet on has a #/# chance of # times your bet on top.
+Máy chủ rút sau kết quả, mỗi người một lượt.|The server draws after the result, one draw per player.
+Trong đó nổ hũ # chip|Including a jackpot of # chips
 `;
 const NGU_DS = [['vi', 'Tiếng Việt'], ['en', 'English'], ['zhcn', '简体中文', 'zh-Hans'], ['zhtw', '繁體中文', 'zh-Hant'], ['hi', 'हिन्दी'], ['es', 'Español'], ['fr', 'Français'], ['ar', 'العربية'], ['bn', 'বাংলা'], ['pt', 'Português'],
   ['ru', 'Русский'], ['id', 'Bahasa Indonesia'], ['ja', '日本語'], ['de', 'Deutsch'], ['ko', '한국어'], ['th', 'ไทย'], ['nl', 'Nederlands'], ['pap', 'Papiamentu']];
@@ -1785,16 +1810,21 @@ function mauTra(s) {
     const m = r.exec(s);
     if (m) { let i = 1; return v.replace(/@/g, () => { const x = m[i++]; return la.test(x) ? mauTra(x) ?? x : enDich(x); }) + m[m.length - 1]; }
   }
+  // "9 Thỏ ngọc", "Hồng ngọc 3 cột × 1": ten hinh da co trong bang
+  const h = /^(\d+) (\D+)$/.exec(s), c = /^(\D+) (\d+) cột × ([\d.,]+)(\.?)$/.exec(s);
+  if (h && enMap.has(h[2])) return `${h[1]} × ${enMap.get(h[2])}`;
+  if (c && enMap.has(c[1])) return `${enMap.get(c[1])} ${enTra(c[2] + ' cột ×') ?? c[2] + ' ×'} ${c[3]}${c[4]}`;
   const n = /^(Tuyết Lan|Tám Nghĩa|Hai Thành|Cáo Lém|Bảy Phong|Út Diễm|Năm Khôi|Bạn): (.+)$/.exec(s), x = n && enTra(n[2]);
   return x ? `${enDich(n[1])}: ${x}` : null;
 }
 function enDich(s) {
-  if (!DAU.test(s) && !/\b(chip|Con|Cua|Hoa sen|Nai|Quay|Xem)\b|^N\d$/.test(s)) return s;
+  // Cau tieng Viet khong dau nao: phai ke ten, neu khong se bi coi la chu nuoc ngoai va bo qua
+  if (!DAU.test(s) && !/\b(chip|Con|Cua|Hoa sen|Nai|Quay|Xem)\b|^N\d$|^\s*(?:Chia \(|(?:Chip:?|Tham gia|Cao|Long Cung|Bom|Thanh long|THAY|xanh|Xanh \d+)\s*$|Ra \d+ xanh|Bi \d+\/)/.test(s)) return s;
   // Chu da dich co the co dau (Phap, Duc...): khong dich lai, neu khong MutationObserver quay vong
   if (daDich.has(s.trim())) return s;
   const [, a, t, b] = /^(\s*)([\s\S]*?)(\s*)$/.exec(s), gon = t.replace(/\s+/g, ' '), ca = enTra(gon);
   if (ca !== null) { if (NGU !== 'en') daDich.add(ca.trim()); return a + ca + b; }
-  for (const cat of [' · ', /(?<=[.!?]) (?=\S)/, ': ', ', ']) {
+  for (const cat of [/(?<=[.!?]) (?=\S)/, ' · ', ': ', ', ']) {
     const p = gon.split(cat);
     if (p.length > 1) return a + p.map(enDich).join(typeof cat === 'string' ? cat : ' ') + b;
   }

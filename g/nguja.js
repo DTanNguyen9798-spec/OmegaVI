@@ -206,7 +206,7 @@ Casino Live|ライブカジノ
 Bàn chung, mọi người cùng xem một kết quả. Người chia là hình minh họa.|共有テーブルで全員が同じ結果を見ます。ディーラーはイラストです。
 Cần máy chủ|サーバーが必要
 Đang nối…|接続中…
-Bàn trống, mời vào|空席のテーブルです。着席してください
+Bàn trống, mời vào|空席あり
 # người đang ngồi|# 人着席中
 Mang về ví|財布に戻す
 Bạn còn|所持中
@@ -1091,7 +1091,7 @@ Tới bạn chặn|あなたが上回る番です
 Bạn được đánh tự do|自由に出せます
 Vòng mới|新しい場
 Xếp số|数字順に並べる
-Xếp bộ|役順に並べる
+Xếp bộ|役順
 Gợi ý|ヒント
 Bốn nhà cùng góp #, về nhất nhận # chip.|4人が # ずつ出し、1着が # チップを受け取ります。
 Hũ #|ポット #
@@ -1114,7 +1114,7 @@ Chỉ tính nhất, không phạt thối heo.|1着のみ。残った2の罰は�
 Máy đếm bài đã ra, giả định nhiều cách chia các lá còn ẩn rồi chơi thử để chọn nước. Máy không nhìn bài của bạn, không can thiệp chia bài hay kết quả.|コンピューターは出たカードを数え、伏せられたカードの配り方を何通りも想定して試しに打ってから手を選びます。あなたの手札は見ず、配札や結果にも干渉しません。
 Không chặn được, hãy bỏ lượt|上回れないのでパス
 Chặn được, nhưng nên giữ bài|上回れますが温存がおすすめ
-Khác|カスタム
+Khác|任意
 Tự đặt số chip|賭け額を指定
 Số chip muốn đặt|賭けるチップ
 Từ # đến #, đang có|# から #、所持
@@ -2010,7 +2010,6 @@ Phí|料金
 # lần, cơ hội #/#|# 倍、確率 #/#
 Nổ hũ: cơ hội #/# nhận thêm # lần số chip đã đặt.|ジャックポット：#/# の確率で、賭けたチップの # 倍を追加で獲得します。
 Trung bình cộng thêm #%, chưa nằm trong mức công bố nhưng có trong số đo được.|平均で #% 上乗せされます。公表値には含まれませんが、実測値には含まれます。
-Casino Live không có nổ hũ.|ライブカジノにジャックポットはありません。
 chưa trừ phí đổi # chip.|切替料 # チップを差し引く前の値です。
 Phí này tính vào chip đặt nên tỉ lệ đo được có thể thấp hơn mức công bố.|この料金は賭けチップに数えるため、実測値は公表値より低くなることがあります。
 Tài hoặc Xỉu|大または小
@@ -2069,4 +2068,33 @@ Xì bàng là hai lá A, xì dách là A với #, J, Q hoặc K, ngũ linh là #
 Xếp từ lớn xuống: xì bàng, xì dách, ngũ linh, rồi tới điểm.|強い順に、ダブルエース、ナチュラルブラックジャック、ファイブカード、その次が点数です。
 A tính #, # hoặc #.|A は #、#、# のいずれかで数えます。
 Đủ # điểm mới được dằn, nhà cái dằn từ #.|# 点以上でスタンドできます。親は # からスタンドします。
+Đang có nhiều người cùng vào. Đợi vài giây rồi thử lại.|ただいま大勢の方がアクセスしています。数秒待ってからもう一度お試しください。
+Đang có nhiều người cùng vào. Bạn đang trong hàng chờ, đừng đóng trang.|ただいま大勢の方がアクセスしています。順番待ち中です。このページを閉じないでください。
+Nước ròng|引き潮
+Trấn Hải|海鎮め
+Bão tuyết|吹雪
+Giảm súng|大砲を下げる
+Tăng súng|大砲を上げる
+Người chia là hình minh họa, kết quả do máy chủ rút sau khi khóa cược|ディーラーはイラストです。結果は締め切り後にサーバーが抽選します
+Chip ở bàn, bấm để mang thêm hoặc mang về|テーブルのチップ。タップで追加・引き出し
+Người chia, hình minh họa|ディーラー（イラスト）
+Kết quả các ván gần đây, mới nhất ở cuối|最近の結果（最新は最後）
+A nhỏ nhất, K lớn nhất.|A が最小、K が最大。
+Hòa thì cửa Rồng, Hổ được hoàn một nửa.|引き分けはドラゴンとタイガーの賭けの半分が戻ります。
+Rồng, Hổ ăn #:#, Hòa ăn #:#.|ドラゴンとタイガーは #:#、引き分けは #:#。
+Con ăn #:#, Cái ăn #:# làm tròn xuống, Hòa ăn #:#.|プレイヤーは #:#、バンカーは #:#（端数切り捨て）、引き分けは #:#。
+Kết quả do máy chủ rút ngẫu nhiên sau khi khóa cược.|結果は締め切り後にサーバーが無作為に抽選します。
+Người chia là hình minh họa, không phải quay trực tiếp.|ディーラーはイラストで、生中継ではありません。
+Chip chỉ để chơi.|チップは遊び専用です。
+Số x là tổng chip nhận lại, đã gồm chip đặt.|x の数字は賭け金を含む払い戻しの合計です。
+Đặt #|ベット #
+Chờ|待機
+Kim chỉ ô x#|針は x# を指しました
+Nổ hũ: mỗi ván bạn có đặt có cơ hội #/# nhận thêm # lần số chip đã đặt.|ジャックポット：賭けた回ごとに #/# の確率で、賭け金の # 倍を追加で獲得します。
+Máy chủ rút sau kết quả, mỗi người một lượt.|結果のあとにサーバーが、1人1回ずつ抽選します。
+Trong đó nổ hũ # chip|うちジャックポット # チップ
+Nổ hũ: bạn nhận thêm # chip.|ジャックポット：# チップを追加で獲得しました。
+Bàn Casino Live cùng tên áp cùng mức nổ hũ này.|同名のライブカジノのテーブルにも同じジャックポットが適用されます。
+Vượt giới hạn thua mỗi ngày bạn đã đặt: # chip.|設定した1日の負け上限を超えます：# チップ。
+Hôm nay bạn còn được thua # chip, lệnh này có thể thua #.|今日の残りの負け枠は # チップ、この賭けの最大の負けは # です。
 `);

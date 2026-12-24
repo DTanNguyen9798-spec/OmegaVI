@@ -206,7 +206,7 @@ Casino Live|लाइव कसीनो
 Bàn chung, mọi người cùng xem một kết quả. Người chia là hình minh họa.|साझा मेज़ें, सभी को एक ही नतीजा दिखता है। डीलर एक चित्र है।
 Cần máy chủ|सर्वर ज़रूरी
 Đang nối…|जुड़ रहे हैं…
-Bàn trống, mời vào|खाली मेज़, बैठिए
+Bàn trống, mời vào|खाली मेज़
 # người đang ngồi|# बैठे हैं
 Mang về ví|चिप बटुए में लौटाएँ
 Bạn còn|आपके पास
@@ -1114,7 +1114,7 @@ Chỉ tính nhất, không phạt thối heo.|सिर्फ़ पहला �
 Máy đếm bài đã ra, giả định nhiều cách chia các lá còn ẩn rồi chơi thử để chọn nước. Máy không nhìn bài của bạn, không can thiệp chia bài hay kết quả.|कंप्यूटर खेले जा चुके पत्ते गिनता है, छिपे पत्तों के कई संभावित बँटवारे मानकर आज़माता है और फिर चाल चुनता है। वह आपके पत्ते नहीं देखता और न बँटवारे या नतीजे में दखल देता है।
 Không chặn được, hãy bỏ lượt|आप इसे नहीं काट सकते, पास करें
 Chặn được, nhưng nên giữ bài|काट सकते हैं, पर रोकना बेहतर
-Khác|अपनी रकम
+Khác|अन्य
 Tự đặt số chip|अपनी दाँव रकम
 Số chip muốn đặt|लगाने की चिप
 Từ # đến #, đang có|# से # तक, आपके पास
@@ -2010,7 +2010,6 @@ Phí|शुल्क
 # lần, cơ hội #/#|# गुना, संभावना #/#
 Nổ hũ: cơ hội #/# nhận thêm # lần số chip đã đặt.|जैकपॉट: #/# संभावना से लगाई गई चिप का # गुना अतिरिक्त मिलता है।
 Trung bình cộng thêm #%, chưa nằm trong mức công bố nhưng có trong số đo được.|औसतन #% जुड़ता है, जो घोषित दर में नहीं है पर मापी गई दर में है।
-Casino Live không có nổ hũ.|लाइव कसीनो में जैकपॉट नहीं है।
 chưa trừ phí đổi # chip.|बदलने का # चिप शुल्क घटाए बिना।
 Phí này tính vào chip đặt nên tỉ lệ đo được có thể thấp hơn mức công bố.|यह शुल्क दाँव की चिप में गिना जाता है, इसलिए मापी गई दर घोषित दर से कम हो सकती है।
 Tài hoặc Xỉu|बड़ा या छोटा
@@ -2069,4 +2068,33 @@ Xì bàng là hai lá A, xì dách là A với #, J, Q hoặc K, ngũ linh là #
 Xếp từ lớn xuống: xì bàng, xì dách, ngũ linh, rồi tới điểm.|बड़े से छोटा: दो इक्के, नैचुरल ब्लैकजैक, पाँच पत्तों का हाथ, फिर अंक।
 A tính #, # hoặc #.|A = #, # या #।
 Đủ # điểm mới được dằn, nhà cái dằn từ #.|रुकने के लिए # अंक चाहिए; बैंकर # अंक से रुकता है।
+Đang có nhiều người cùng vào. Đợi vài giây rồi thử lại.|अभी बहुत लोग एक साथ आ रहे हैं। कुछ सेकंड रुककर फिर कोशिश करें।
+Đang có nhiều người cùng vào. Bạn đang trong hàng chờ, đừng đóng trang.|अभी बहुत लोग एक साथ आ रहे हैं। आप कतार में हैं, यह पेज बंद न करें।
+Nước ròng|उतरता ज्वार
+Trấn Hải|सागर मुहर
+Bão tuyết|बर्फ़ीला तूफ़ान
+Giảm súng|तोप घटाएँ
+Tăng súng|तोप बढ़ाएँ
+Người chia là hình minh họa, kết quả do máy chủ rút sau khi khóa cược|डीलर एक चित्र है; दाँव बंद होने के बाद सर्वर परिणाम निकालता है
+Chip ở bàn, bấm để mang thêm hoặc mang về|टेबल पर चिप, और लाने या लौटाने के लिए छुएँ
+Người chia, hình minh họa|डीलर, चित्र
+Kết quả các ván gần đây, mới nhất ở cuối|हाल के परिणाम, नया सबसे अंत में
+A nhỏ nhất, K lớn nhất.|A सबसे छोटा, K सबसे बड़ा।
+Hòa thì cửa Rồng, Hổ được hoàn một nửa.|टाई पर ड्रैगन और टाइगर के दाँव का आधा लौटता है।
+Rồng, Hổ ăn #:#, Hòa ăn #:#.|ड्रैगन और टाइगर #:#, टाई #:# देता है।
+Con ăn #:#, Cái ăn #:# làm tròn xuống, Hòa ăn #:#.|प्लेयर #:#, बैंकर #:# (नीचे पूर्णांकित), टाई #:# देता है।
+Kết quả do máy chủ rút ngẫu nhiên sau khi khóa cược.|दाँव बंद होने के बाद सर्वर यादृच्छिक परिणाम निकालता है।
+Người chia là hình minh họa, không phải quay trực tiếp.|डीलर एक चित्र है, लाइव वीडियो नहीं।
+Chip chỉ để chơi.|चिप केवल खेलने के लिए हैं।
+Số x là tổng chip nhận lại, đã gồm chip đặt.|x संख्या लौटने वाले कुल चिप हैं, दाँव सहित।
+Đặt #|दाँव #
+Chờ|रुकें
+Kim chỉ ô x#|सुई x# पर रुकी
+Nổ hũ: mỗi ván bạn có đặt có cơ hội #/# nhận thêm # lần số chip đã đặt.|जैकपॉट: जिस दौर में आप दाँव लगाते हैं, उसमें #/# संभावना से दाँव का # गुना अतिरिक्त मिलता है।
+Máy chủ rút sau kết quả, mỗi người một lượt.|सर्वर नतीजे के बाद निकालता है, हर खिलाड़ी के लिए एक बार।
+Trong đó nổ hũ # chip|इसमें जैकपॉट # चिप
+Nổ hũ: bạn nhận thêm # chip.|जैकपॉट: आपको # अतिरिक्त चिप मिलीं।
+Bàn Casino Live cùng tên áp cùng mức nổ hũ này.|इसी नाम की लाइव कसीनो टेबल पर यही जैकपॉट लागू है।
+Vượt giới hạn thua mỗi ngày bạn đã đặt: # chip.|आपकी तय दैनिक हार सीमा पार: # चिप।
+Hôm nay bạn còn được thua # chip, lệnh này có thể thua #.|आज आप और # चिप हार सकते हैं; यह दाँव # हार सकता है।
 `);

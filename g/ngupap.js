@@ -206,7 +206,7 @@ Casino Live|Casino na bibo
 Bàn chung, mọi người cùng xem một kết quả. Người chia là hình minh họa.|Mesanan kompartí, tur hende ta mira e mesun resultado. E dealer ta un ilustrashon.
 Cần máy chủ|Mester di server
 Đang nối…|Ta konektá…
-Bàn trống, mời vào|Mesa bashí, tuma asiento
+Bàn trống, mời vào|Mesa liber
 # người đang ngồi|# sintá
 Mang về ví|Manda bèk na portamoni
 Bạn còn|Bo tin
@@ -251,7 +251,7 @@ Bàn Live do máy chủ OmegaVI chia bài và giữ chip. Trang xem thử này k
 Ví vừa thay đổi ở nơi khác, đã nạp số mới. Xem lại rồi bấm lần nữa nếu cần.|Bo portamoni a kambia na otro lugá i a wòrdu kargá atrobe. Kontrol'é i purba atrobe si ta nesesario.
 Yêu thích|Favoritonan
 Sự kiện|Eventonan
-Vòng quay|Rueda di suerte
+Vòng quay|Rueda
 Đổi chip|Haña chip
 Tính năng|Menú
 Điểm|Punto
@@ -533,7 +533,7 @@ Qua đủ # sóng tự cập bến.|Despues di # ola e ta mara su mes.
 Cập bến sau # sóng.|A mara despues di # ola.
 Sóng đánh lật thuyền.|Un ola a bòltu e boto.
 Thắng lớn|Gananshi grandi
-Xem thử|Muestra
+Xem thử|Demo
 Minh họa|Demo
 Chạm để tắt|Primi pa sera
 Thắng Lớn|Gananshi Grandi
@@ -552,7 +552,7 @@ Sóng|Ola
 # Sóng|# Ola
 Tá #-#|Dozijn #-#
 Tá #-# đang đặt #|Dozijn #-#, # apuesta
-Cột #|Kolom #
+Cột #|Kol. #
 Cột # đang đặt #|Kolom #, # apuesta
 #-# đang đặt #|#-#, # apuesta
 Chưa có ván nào|Ainda no tin ronda
@@ -1091,7 +1091,7 @@ Tới bạn chặn|Bo turno pa bati
 Bạn được đánh tự do|Hunga loke bo ke
 Vòng mới|Ronda di karta nobo
 Xếp số|Ordená pa balor
-Xếp bộ|Ordená pa kombinashon
+Xếp bộ|Kombinashon
 Gợi ý|Konseho
 Bốn nhà cùng góp #, về nhất nhận # chip.|Kuater hungadó ta pone # kada un; e promé ta haña # chip.
 Hũ #|Pòt #
@@ -1114,7 +1114,7 @@ Chỉ tính nhất, không phạt thối heo.|Promé lugá so ta konta; no tin b
 Máy đếm bài đã ra, giả định nhiều cách chia các lá còn ẩn rồi chơi thử để chọn nước. Máy không nhìn bài của bạn, không can thiệp chia bài hay kết quả.|E kòmpiuternan ta konta e kartanan hungá, imaginá hopi manera kon e kartanan skondí por ta partí i purba nan pa skohe un hugada. Nan no ta mira bo kartanan i no ta mishi ku e repartimentu òf e resultado.
 Không chặn được, hãy bỏ lượt|Bo no por bati esaki, p'esei pasa
 Chặn được, nhưng nên giữ bài|Bo por bati esaki, pero mihó want'é
-Khác|Personal
+Khác|Otro
 Tự đặt số chip|Suma di apuesta personal
 Số chip muốn đặt|Chip pa apostá
 Từ # đến #, đang có|Di # te #, bo tin
@@ -2010,7 +2010,6 @@ Phí|Kosto
 # lần, cơ hội #/#|# biaha, chèns #/#
 Nổ hũ: cơ hội #/# nhận thêm # lần số chip đã đặt.|Jackpot: chèns di #/# pa haña # biaha e chipnan apostá èkstra.
 Trung bình cộng thêm #%, chưa nằm trong mức công bố nhưng có trong số đo được.|Komo promedio e ta suma #%, ku no ta den e porsentahe publiká pero si den esun midí.
-Casino Live không có nổ hũ.|Casino na bibo no tin jackpot.
 chưa trừ phí đổi # chip.|sin kita e kosto di kambio di # chip.
 Phí này tính vào chip đặt nên tỉ lệ đo được có thể thấp hơn mức công bố.|E kosto aki ta konta komo chip apostá, p'esei e porsentahe midí por ta mas abou ku esun publiká.
 Tài hoặc Xỉu|Grandi òf Chikí
@@ -2069,4 +2068,33 @@ Xì bàng là hai lá A, xì dách là A với #, J, Q hoặc K, ngũ linh là #
 Xếp từ lớn xuống: xì bàng, xì dách, ngũ linh, rồi tới điểm.|Di haltu pa abou: dos as, blackjack natural, man di sinku karta, despues punto.
 A tính #, # hoặc #.|Un A ta konta #, # òf #.
 Đủ # điểm mới được dằn, nhà cái dằn từ #.|Bo mester di # punto pa keda; e banka ta keda for di #.
+Đang có nhiều người cùng vào. Đợi vài giây rồi thử lại.|Tin hopi hende ta drenta awor. Warda un par di sekonde i purba di nobo.
+Đang có nhiều người cùng vào. Bạn đang trong hàng chờ, đừng đóng trang.|Tin hopi hende ta drenta awor. Bo ta den fila, no sera e página aki.
+Nước ròng|Marea abou
+Trấn Hải|Seyo di laman
+Bão tuyết|Tormenta di sneu
+Giảm súng|Baha kañon
+Tăng súng|Subi kañon
+Người chia là hình minh họa, kết quả do máy chủ rút sau khi khóa cược|E krupié ta un ilustrashon; e server ta saka e resultado despues ku apuesta sera
+Chip ở bàn, bấm để mang thêm hoặc mang về|Chip na mesa, tòch pa agregá of saka
+Người chia, hình minh họa|Krupié, ilustrashon
+Kết quả các ván gần đây, mới nhất ở cuối|Resultadonan resien, esun mas nobo na final
+A nhỏ nhất, K lớn nhất.|A ta esun mas abou, K esun mas haltu.
+Hòa thì cửa Rồng, Hổ được hoàn một nửa.|Den kaso di empate, Draak i Tiger ta haña mitar bèk.
+Rồng, Hổ ăn #:#, Hòa ăn #:#.|Draak i Tiger ta paga #:#, Empate #:#.
+Con ăn #:#, Cái ăn #:# làm tròn xuống, Hòa ăn #:#.|Hungadó ta paga #:#, Banka #:# rondoná pa abou, Empate #:#.
+Kết quả do máy chủ rút ngẫu nhiên sau khi khóa cược.|E server ta saka e resultado na suerte despues ku apuesta sera.
+Người chia là hình minh họa, không phải quay trực tiếp.|E krupié ta un ilustrashon, no un video na bibu.
+Chip chỉ để chơi.|Chip ta solamente pa hunga.
+Số x là tổng chip nhận lại, đã gồm chip đặt.|E number x ta e total di chip ku ta bini bèk, apuesta inkluí.
+Đặt #|Apuesta #
+Chờ|Warda
+Kim chỉ ô x#|E wijzer ta riba x#
+Nổ hũ: mỗi ván bạn có đặt có cơ hội #/# nhận thêm # lần số chip đã đặt.|Jackpot: kada ronda ku bo apostá tin un chèns di #/# pa haña # biaha bo apuesta èkstra.
+Máy chủ rút sau kết quả, mỗi người một lượt.|E server ta saka despues di e resultado, un biaha pa kada hungadó.
+Trong đó nổ hũ # chip|Inkluyendo un jackpot di # chip
+Nổ hũ: bạn nhận thêm # chip.|Jackpot: bo a haña # chip èkstra.
+Bàn Casino Live cùng tên áp cùng mức nổ hũ này.|E mesa ku mesun nòmber den Casino na bibo ta usa e mesun jackpot.
+Vượt giới hạn thua mỗi ngày bạn đã đặt: # chip.|Riba e límite di pèrdida pa dia ku bo a pone: # chip.
+Hôm nay bạn còn được thua # chip, lệnh này có thể thua #.|Awe bo por pèrdè # chip mas; e apuesta aki por pèrdè #.
 `);

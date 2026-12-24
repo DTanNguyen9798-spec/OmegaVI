@@ -206,7 +206,7 @@ Casino Live|লাইভ ক্যাসিনো
 Bàn chung, mọi người cùng xem một kết quả. Người chia là hình minh họa.|যৌথ টেবিল, সবাই একই ফল দেখে। ডিলার একটি ছবি।
 Cần máy chủ|সার্ভার দরকার
 Đang nối…|সংযোগ হচ্ছে…
-Bàn trống, mời vào|খালি টেবিল, বসুন
+Bàn trống, mời vào|খালি টেবিল
 # người đang ngồi|# জন বসে আছেন
 Mang về ví|ওয়ালেটে ফেরত দিন
 Bạn còn|আপনার আছে
@@ -1091,7 +1091,7 @@ Tới bạn chặn|আপনার পালা, হারান
 Bạn được đánh tự do|যা খুশি খেলুন
 Vòng mới|নতুন দান
 Xếp số|মান অনুযায়ী সাজান
-Xếp bộ|সেট অনুযায়ী সাজান
+Xếp bộ|সেট সাজান
 Gợi ý|ইঙ্গিত
 Bốn nhà cùng góp #, về nhất nhận # chip.|চার খেলোয়াড় # করে রাখে; প্রথমজন # চিপ পায়।
 Hũ #|পট #
@@ -1114,7 +1114,7 @@ Chỉ tính nhất, không phạt thối heo.|শুধু প্রথম স�
 Máy đếm bài đã ra, giả định nhiều cách chia các lá còn ẩn rồi chơi thử để chọn nước. Máy không nhìn bài của bạn, không can thiệp chia bài hay kết quả.|কম্পিউটার খেলা হয়ে যাওয়া তাস গোনে, লুকানো তাসের নানা সম্ভাব্য ভাগ ধরে খেলে দেখে তারপর চাল বেছে নেয়। সে আপনার তাস দেখে না, বণ্টন বা ফলাফলেও হস্তক্ষেপ করে না।
 Không chặn được, hãy bỏ lượt|আপনি হারাতে পারবেন না, পাস দিন
 Chặn được, nhưng nên giữ bài|হারাতে পারেন, তবে রেখে দেওয়া ভালো
-Khác|নিজের মতো
+Khác|অন্য
 Tự đặt số chip|নিজের বাজির পরিমাণ
 Số chip muốn đặt|যত চিপ রাখবেন
 Từ # đến #, đang có|# থেকে # পর্যন্ত, আপনার আছে
@@ -2010,7 +2010,6 @@ Phí|ফি
 # lần, cơ hội #/#|# গুণ, সম্ভাবনা #/#
 Nổ hũ: cơ hội #/# nhận thêm # lần số chip đã đặt.|জ্যাকপট: #/# সম্ভাবনায় বাজি ধরা চিপের # গুণ অতিরিক্ত পাবেন।
 Trung bình cộng thêm #%, chưa nằm trong mức công bố nhưng có trong số đo được.|গড়ে #% যোগ হয়, যা ঘোষিত হারে নেই কিন্তু মাপা হারে আছে।
-Casino Live không có nổ hũ.|লাইভ ক্যাসিনোতে জ্যাকপট নেই।
 chưa trừ phí đổi # chip.|বদলের # চিপ ফি বাদ না দিয়ে।
 Phí này tính vào chip đặt nên tỉ lệ đo được có thể thấp hơn mức công bố.|এই ফি বাজির চিপ হিসেবে গোনা হয়, তাই মাপা হার ঘোষিত হারের চেয়ে কম হতে পারে।
 Tài hoặc Xỉu|বড় বা ছোট
@@ -2069,4 +2068,33 @@ Xì bàng là hai lá A, xì dách là A với #, J, Q hoặc K, ngũ linh là #
 Xếp từ lớn xuống: xì bàng, xì dách, ngũ linh, rồi tới điểm.|বড় থেকে ছোট: জোড়া টেক্কা, ন্যাচারাল ব্ল্যাকজ্যাক, পাঁচ তাসের হাত, তারপর পয়েন্ট।
 A tính #, # hoặc #.|A = #, # বা #।
 Đủ # điểm mới được dằn, nhà cái dằn từ #.|থামতে # পয়েন্ট লাগবে; ব্যাংকার # থেকে থামে।
+Đang có nhiều người cùng vào. Đợi vài giây rồi thử lại.|এখন একসঙ্গে অনেকে ঢুকছেন। কয়েক সেকেন্ড পরে আবার চেষ্টা করুন।
+Đang có nhiều người cùng vào. Bạn đang trong hàng chờ, đừng đóng trang.|এখন একসঙ্গে অনেকে ঢুকছেন। আপনি সারিতে আছেন, পাতাটি বন্ধ করবেন না।
+Nước ròng|ভাটা
+Trấn Hải|সাগর সিল
+Bão tuyết|তুষারঝড়
+Giảm súng|কামান কমান
+Tăng súng|কামান বাড়ান
+Người chia là hình minh họa, kết quả do máy chủ rút sau khi khóa cược|ডিলার একটি চিত্র; বাজি বন্ধ হলে সার্ভার ফল বের করে
+Chip ở bàn, bấm để mang thêm hoặc mang về|টেবিলের চিপ, যোগ বা ফেরত নিতে চাপুন
+Người chia, hình minh họa|ডিলার, চিত্র
+Kết quả các ván gần đây, mới nhất ở cuối|সাম্প্রতিক ফল, নতুনটি শেষে
+A nhỏ nhất, K lớn nhất.|A সবচেয়ে ছোট, K সবচেয়ে বড়।
+Hòa thì cửa Rồng, Hổ được hoàn một nửa.|টাই হলে ড্রাগন ও টাইগারের বাজির অর্ধেক ফেরত।
+Rồng, Hổ ăn #:#, Hòa ăn #:#.|ড্রাগন ও টাইগার #:#, টাই #:# দেয়।
+Con ăn #:#, Cái ăn #:# làm tròn xuống, Hòa ăn #:#.|প্লেয়ার #:#, ব্যাংকার #:# (নিচে পূর্ণ করা), টাই #:# দেয়।
+Kết quả do máy chủ rút ngẫu nhiên sau khi khóa cược.|বাজি বন্ধ হলে সার্ভার দৈবভাবে ফল বের করে।
+Người chia là hình minh họa, không phải quay trực tiếp.|ডিলার একটি চিত্র, সরাসরি ভিডিও নয়।
+Chip chỉ để chơi.|চিপ শুধু খেলার জন্য।
+Số x là tổng chip nhận lại, đã gồm chip đặt.|x সংখ্যা হলো ফেরত মোট চিপ, বাজিসহ।
+Đặt #|বাজি #
+Chờ|অপেক্ষা
+Kim chỉ ô x#|কাঁটা x# ঘরে
+Nổ hũ: mỗi ván bạn có đặt có cơ hội #/# nhận thêm # lần số chip đã đặt.|জ্যাকপট: আপনি বাজি ধরা প্রতি রাউন্ডে #/# সম্ভাবনায় বাজির # গুণ অতিরিক্ত পাবেন।
+Máy chủ rút sau kết quả, mỗi người một lượt.|ফলাফলের পরে সার্ভার টানে, প্রতি খেলোয়াড়ের জন্য একবার।
+Trong đó nổ hũ # chip|এর মধ্যে জ্যাকপট # চিপ
+Nổ hũ: bạn nhận thêm # chip.|জ্যাকপট: আপনি অতিরিক্ত # চিপ পেলেন।
+Bàn Casino Live cùng tên áp cùng mức nổ hũ này.|একই নামের লাইভ ক্যাসিনো টেবিলে একই জ্যাকপট চলে।
+Vượt giới hạn thua mỗi ngày bạn đã đặt: # chip.|আপনার ঠিক করা দৈনিক হারের সীমা ছাড়িয়েছে: # চিপ।
+Hôm nay bạn còn được thua # chip, lệnh này có thể thua #.|আজ আপনি আরও # চিপ হারতে পারেন; এই বাজিতে # হারতে পারেন।
 `);

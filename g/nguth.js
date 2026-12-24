@@ -206,7 +206,7 @@ Casino Live|คาสิโนสด
 Bàn chung, mọi người cùng xem một kết quả. Người chia là hình minh họa.|โต๊ะร่วม ทุกคนเห็นผลเดียวกัน เจ้ามือเป็นภาพประกอบ
 Cần máy chủ|ต้องมีเซิร์ฟเวอร์
 Đang nối…|กำลังเชื่อมต่อ…
-Bàn trống, mời vào|โต๊ะว่าง เชิญนั่ง
+Bàn trống, mời vào|โต๊ะว่าง
 # người đang ngồi|มี # คนนั่งอยู่
 Mang về ví|คืนเข้ากระเป๋า
 Bạn còn|คุณมี
@@ -1091,7 +1091,7 @@ Tới bạn chặn|ตาคุณกินต่อ
 Bạn được đánh tự do|ลงอะไรก็ได้
 Vòng mới|รอบใหม่
 Xếp số|เรียงตามแต้ม
-Xếp bộ|เรียงตามชุด
+Xếp bộ|เรียงชุด
 Gợi ý|คำใบ้
 Bốn nhà cùng góp #, về nhất nhận # chip.|สี่คนลงคนละ # ที่หนึ่งได้ # ชิป
 Hũ #|กองกลาง #
@@ -1114,7 +1114,7 @@ Chỉ tính nhất, không phạt thối heo.|นับเฉพาะที่�
 Máy đếm bài đã ra, giả định nhiều cách chia các lá còn ẩn rồi chơi thử để chọn nước. Máy không nhìn bài của bạn, không can thiệp chia bài hay kết quả.|คอมพิวเตอร์นับไพ่ที่ออกแล้ว สมมติการแจกไพ่ที่ซ่อนอยู่หลายแบบแล้วลองเล่นก่อนเลือกตาเดิน ไม่ดูไพ่ของคุณ และไม่แทรกแซงการแจกไพ่หรือผลลัพธ์
 Không chặn được, hãy bỏ lượt|กินไม่ได้ ให้ผ่าน
 Chặn được, nhưng nên giữ bài|กินได้ แต่เก็บไว้ดีกว่า
-Khác|กำหนดเอง
+Khác|อื่น ๆ
 Tự đặt số chip|จำนวนเดิมพันกำหนดเอง
 Số chip muốn đặt|ชิปที่จะวาง
 Từ # đến #, đang có|จาก # ถึง # คุณมี
@@ -2010,7 +2010,6 @@ Phí|ค่าธรรมเนียม
 # lần, cơ hội #/#|# เท่า โอกาส #/#
 Nổ hũ: cơ hội #/# nhận thêm # lần số chip đã đặt.|แจ็กพอต: โอกาส #/# ที่จะได้เพิ่ม # เท่าของชิปที่เดิมพัน
 Trung bình cộng thêm #%, chưa nằm trong mức công bố nhưng có trong số đo được.|เฉลี่ยเพิ่ม #% ซึ่งไม่รวมในค่าที่ประกาศ แต่รวมในค่าที่วัดได้
-Casino Live không có nổ hũ.|คาสิโนสดไม่มีแจ็กพอต
 chưa trừ phí đổi # chip.|ยังไม่หักค่าเปลี่ยน # ชิป
 Phí này tính vào chip đặt nên tỉ lệ đo được có thể thấp hơn mức công bố.|ค่านี้นับเป็นชิปที่เดิมพัน อัตราที่วัดได้จึงอาจต่ำกว่าค่าที่ประกาศ
 Tài hoặc Xỉu|ใหญ่หรือเล็ก
@@ -2069,4 +2068,33 @@ Xì bàng là hai lá A, xì dách là A với #, J, Q hoặc K, ngũ linh là #
 Xếp từ lớn xuống: xì bàng, xì dách, ngũ linh, rồi tới điểm.|เรียงจากสูงไปต่ำ: เอซคู่ แบล็กแจ็กธรรมชาติ ไพ่ห้าใบ แล้วจึงเทียบแต้ม
 A tính #, # hoặc #.|A นับเป็น #, # หรือ #
 Đủ # điểm mới được dằn, nhà cái dằn từ #.|ต้องมี # แต้มจึงจะอยู่ได้ เจ้ามืออยู่ตั้งแต่ #
+Đang có nhiều người cùng vào. Đợi vài giây rồi thử lại.|ตอนนี้มีคนเข้าพร้อมกันจำนวนมาก รอสักครู่แล้วลองใหม่
+Đang có nhiều người cùng vào. Bạn đang trong hàng chờ, đừng đóng trang.|ตอนนี้มีคนเข้าพร้อมกันจำนวนมาก คุณอยู่ในคิว อย่าปิดหน้านี้
+Nước ròng|น้ำลง
+Trấn Hải|ผนึกทะเล
+Bão tuyết|พายุหิมะ
+Giảm súng|ลดปืน
+Tăng súng|เพิ่มปืน
+Người chia là hình minh họa, kết quả do máy chủ rút sau khi khóa cược|ดีลเลอร์เป็นภาพประกอบ เซิร์ฟเวอร์สุ่มผลหลังปิดรับเดิมพัน
+Chip ở bàn, bấm để mang thêm hoặc mang về|ชิปบนโต๊ะ แตะเพื่อเพิ่มหรือนำกลับ
+Người chia, hình minh họa|ดีลเลอร์ ภาพประกอบ
+Kết quả các ván gần đây, mới nhất ở cuối|ผลล่าสุด ใหม่สุดอยู่ท้าย
+A nhỏ nhất, K lớn nhất.|A ต่ำสุด K สูงสุด
+Hòa thì cửa Rồng, Hổ được hoàn một nửa.|เสมอ เดิมพันมังกรและเสือได้คืนครึ่งหนึ่ง
+Rồng, Hổ ăn #:#, Hòa ăn #:#.|มังกรและเสือจ่าย #:# เสมอจ่าย #:#
+Con ăn #:#, Cái ăn #:# làm tròn xuống, Hòa ăn #:#.|ผู้เล่นจ่าย #:# เจ้ามือจ่าย #:# ปัดลง เสมอจ่าย #:#
+Kết quả do máy chủ rút ngẫu nhiên sau khi khóa cược.|เซิร์ฟเวอร์สุ่มผลหลังปิดรับเดิมพัน
+Người chia là hình minh họa, không phải quay trực tiếp.|ดีลเลอร์เป็นภาพประกอบ ไม่ใช่การถ่ายทอดสด
+Chip chỉ để chơi.|ชิปใช้เล่นเท่านั้น
+Số x là tổng chip nhận lại, đã gồm chip đặt.|เลข x คือชิปที่ได้คืนทั้งหมด รวมเดิมพันแล้ว
+Đặt #|เดิมพัน #
+Chờ|รอ
+Kim chỉ ô x#|เข็มชี้ช่อง x#
+Nổ hũ: mỗi ván bạn có đặt có cơ hội #/# nhận thêm # lần số chip đã đặt.|แจ็กพอต: ทุกตาที่คุณเดิมพันมีโอกาส #/# ได้เพิ่ม # เท่าของเดิมพัน
+Máy chủ rút sau kết quả, mỗi người một lượt.|เซิร์ฟเวอร์สุ่มหลังผลออก คนละหนึ่งครั้ง
+Trong đó nổ hũ # chip|รวมแจ็กพอต # ชิป
+Nổ hũ: bạn nhận thêm # chip.|แจ็กพอต: คุณได้เพิ่ม # ชิป
+Bàn Casino Live cùng tên áp cùng mức nổ hũ này.|โต๊ะคาสิโนสดชื่อเดียวกันใช้แจ็กพอตเดียวกันนี้
+Vượt giới hạn thua mỗi ngày bạn đã đặt: # chip.|เกินขีดจำกัดการเสียต่อวันที่คุณตั้งไว้: # ชิป
+Hôm nay bạn còn được thua # chip, lệnh này có thể thua #.|วันนี้คุณยังเสียได้อีก # ชิป เดิมพันนี้อาจเสีย #
 `);

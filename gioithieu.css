@@ -16,7 +16,7 @@ button:disabled{opacity:.45;cursor:default}
 .ma{font:700 28px/1.4 monospace;letter-spacing:3px;color:#ffd23e}
 .wrap{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:15px}
-th,td{text-align:left;padding:7px 8px;border-bottom:1px solid #6d52b855}
+th,td{text-align:start;padding:7px 8px;border-bottom:1px solid #6d52b855}
 th{color:#c9b8f0;font-weight:700}
 .mo{color:#c9b8f0;font-size:14px}
 .canh{border:2px solid #ffc62e;background:#3a2a05;border-radius:12px;padding:8px 14px;margin:10px 0;font-weight:700}

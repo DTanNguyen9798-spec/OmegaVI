@@ -89,3 +89,72 @@
 #dlg.g-roulette #body>p{margin:2px 0}
 #dlg.g-roulette h2{margin-bottom:0}
 }
+
+/* ===== Ngôn ngữ khác tiếng Việt: chữ dài hơn nên co lại, xuống dòng. Mọi luật đều có html:not([lang=vi]) để bố cục tiếng Việt giữ nguyên ===== */
+/* Chữ do CSS viết sẵn bằng tiếng Việt */
+html:not([lang=vi]) body.ghimay :is(.tl-seat .tl-info,.pm-seat:not([data-ghe="0"])) b::after{content:'Bot'}
+html:not([lang=vi]) .g-baccarat .bn-tay.bn-trai:empty:before{content:'P'}
+html:not([lang=vi]) .g-baccarat .bn-tay.bn-phai:empty:before{content:'B'}
+html:not([lang=vi]) .g-phom .pm-card.ate:after{content:'✓'}
+html:not([lang=vi]) .g-phom .pm-me .pm-pile:empty:before{content:''}
+/* Nút trong bàn chơi: hai dòng thay vì cắt chữ */
+html:not([lang=vi]) #dlg:is(.g-xocdia,.g-baucua,.g-roulette,.g-baccarat,.g-longho) .acts .go{white-space:normal;line-height:1.1;overflow-wrap:break-word}
+html:not([lang=vi]) #dlg.g-lieng .lg-giua{max-width:62%;font-size:12px;line-height:1.2;text-align:center}
+html:not([lang=vi]) #dlg:is(.g-xocdia,.g-baucua) #body>.acts .go{white-space:normal;font-size:clamp(11px,3vw,12.5px);padding-inline:4px}
+html:not([lang=vi]) #dlg.g-xocdia #body>.acts .go{flex:1 1 auto;min-width:min-content;min-height:40px}
+html:not([lang=vi]) #dlg .dt-nut .go{font-size:12px;padding-inline:6px}
+html:not([lang=vi]) #dlg.g-baucua .chips [data-tu]{font-size:11px}
+html:not([lang=vi]) .g-thantai .pays{font-size:12px;grid-template-columns:1fr 1fr}
+html:not([lang=vi]) .g-thantai .pays em{min-width:0;overflow-wrap:anywhere}
+html:not([lang=vi]) .g-thantai .pays svg{width:20px;height:20px}
+html:not([lang=vi]) #dlg .lu-bar .go{white-space:normal;line-height:1.1;font-size:14px;padding-inline:8px}
+html:not([lang=vi]) #dlg .lu-bar .go b{white-space:normal}
+html:not([lang=vi]) #dlg .lu-kn span{align-items:flex-end;white-space:normal;text-align:center;font-size:8.5px;line-height:.95;inset:auto -5px 3px}
+html:not([lang=vi]) #dlg.g-xocdia .bc button:not([data-xd=chan],[data-xd=le]) b{font-size:12px;padding-inline-start:12px}
+html:not([lang=vi]) #dlg.g-khobau .lv{flex-wrap:wrap}
+html:not([lang=vi]) #dlg:is(.g-tienlen,.g-phom) :is(.tl-acts,.pm-acts) .go{padding-inline:4px;font-size:14px}
+/* Sảnh và mục Tính năng */
+html:not([lang=vi]) .grid2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+html:not([lang=vi]) #dlg .grid2 .cell{overflow-wrap:anywhere}
+html:not([lang=vi]) .tag:not(.soon){letter-spacing:0}
+html:not([lang=vi]) :is(.games,.games.mixa) .tile:nth-child(n) .play b{overflow-wrap:break-word}
+html:is([lang=de],[lang=nl]) :is(.games,.games.mixa) .tile:nth-child(n) .play b{font-size:clamp(10px,2.7vw,19px);letter-spacing:0}
+@media(min-width:561px){html:not([lang=vi]) .tag:not(.soon){font-size:12px}}
+@media(max-width:560px){
+html:not([lang=vi]) .bottom nav{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) minmax(0,1.4fr) minmax(0,1fr);gap:5px;padding-inline:5px;font-size:12px}
+html:not([lang=vi]) .bottom nav .big{flex-direction:column;gap:0;padding:4px 4px 8px;font-size:13px;line-height:1.1;text-align:center;white-space:normal;min-width:0}
+html:not([lang=vi]) .bottom nav .big img{margin:-22px auto 0}
+html:not([lang=vi]) .sk-ds button{font-size:13px}
+html:not([lang=vi]) #dlg .grid2 .cell:has(>img){font-size:12.5px;gap:6px;padding:8px 6px}
+html:not([lang=vi]) #dlg .grid2 .cell>img{width:42px;height:42px}
+html:not([lang=vi]) #dlg[class^=g-]:has(>.xt-nut:not([hidden])) #body>h2{padding-inline:46px;font-size:24px}
+html:not([lang=vi]) #dlg.g-poker .pays span{font-size:10px;letter-spacing:-.03em}
+html:not([lang=vi]) .bn-cua:not(.bn-hoa) b{font-size:min(7.2cqw,5.6cqh)}
+}
+/* Bàn casino */
+html:not([lang=vi]) .bn-cua.bn-hoa b{font-size:min(7cqw,4cqh)}
+@media(min-aspect-ratio:1/1){
+html:not([lang=vi]) .bn-cua:not(.bn-hoa) b{font-size:min(2.6cqw,6.4cqh)}
+html:not([lang=vi]) .bn-cua.bn-hoa b{font-size:min(1.7cqw,5cqh)}
+}
+@media(max-height:500px) and (orientation:landscape){
+html:not([lang=vi]) #dlg.g-taixiu .txben{font-size:17px}
+html:not([lang=vi]) .bnc .bn-dock .go{font-size:12.5px;padding-inline:8px}
+html:not([lang=vi]) .bnc .bn-dock .chips{flex-wrap:nowrap}
+html:not([lang=vi]) #dlg.g-lieng .lg-may .diem{max-width:100%;padding-inline:3px;font-size:10px;overflow:hidden;text-overflow:ellipsis}
+}
+/* Casino Live */
+html:not([lang=vi]) .lvb-ba .lvo-t{font-size:clamp(17px,5.4vw,24px)}
+html:not([lang=vi]) .lvb-ro .ng{font-size:11.5px;letter-spacing:-.02em}
+html:not([lang=vi]) .lv-gio b{font-size:21px;margin-top:-20px}
+html:not([lang=vi]) .lv-nut button{white-space:normal;line-height:1.1;font-size:12px;padding:0 7px}
+html:not([lang=vi]) .lv-baccarat .lv-cau i,html:not([lang=vi]) .lvc[data-live=baccarat] .lvc-cau i{font-size:0}
+@media(max-width:560px){
+html:not([lang=vi]) .lv-chip{flex:0 1 auto;min-width:0;overflow-x:auto;scrollbar-width:none;margin:-9px 0 -4px;padding:9px 4px 4px}
+html:not([lang=vi]) .lv-chip button{flex:none}
+html:not([lang=vi]) .lv-nut{flex:none}
+html:not([lang=vi]) .lv-nut button{max-width:84px}
+html:not([lang=vi]) .lv-tren h2{font-size:17px}
+}
+/* Chữ viết từ phải sang trái: form và danh sách canh theo mép phải */
+[dir=rtl] .tkf{text-align:right}

@@ -2010,7 +2010,6 @@ Phí|費用
 # lần, cơ hội #/#|# 倍，機會 #/#
 Nổ hũ: cơ hội #/# nhận thêm # lần số chip đã đặt.|頭獎：有 #/# 的機會額外獲得下注籌碼的 # 倍。
 Trung bình cộng thêm #%, chưa nằm trong mức công bố nhưng có trong số đo được.|平均增加 #%，未計入公布值，但包含在實測值中。
-Casino Live không có nổ hũ.|真人娛樂場沒有頭獎。
 chưa trừ phí đổi # chip.|未扣除 # 籌碼的換炮費。
 Phí này tính vào chip đặt nên tỉ lệ đo được có thể thấp hơn mức công bố.|該費用計入下注籌碼，因此實測返還率可能低於公布值。
 Tài hoặc Xỉu|大或小
@@ -2069,4 +2068,33 @@ Xì bàng là hai lá A, xì dách là A với #, J, Q hoặc K, ngũ linh là #
 Xếp từ lớn xuống: xì bàng, xì dách, ngũ linh, rồi tới điểm.|從大到小：雙A、天生二十一點、五小龍，然後比點數。
 A tính #, # hoặc #.|A 算 #、# 或 #。
 Đủ # điểm mới được dằn, nhà cái dằn từ #.|滿 # 點才能停牌，莊家從 # 點起停牌。
+Đang có nhiều người cùng vào. Đợi vài giây rồi thử lại.|現在進入的人很多。請等幾秒再試。
+Đang có nhiều người cùng vào. Bạn đang trong hàng chờ, đừng đóng trang.|現在進入的人很多。您正在排隊，請不要關閉頁面。
+Nước ròng|退潮
+Trấn Hải|鎮海
+Bão tuyết|暴風雪
+Giảm súng|降低砲值
+Tăng súng|提高砲值
+Người chia là hình minh họa, kết quả do máy chủ rút sau khi khóa cược|荷官為插圖，停止下注後由伺服器抽取結果
+Chip ở bàn, bấm để mang thêm hoặc mang về|桌上籌碼，點按可加入或取回
+Người chia, hình minh họa|荷官（插圖）
+Kết quả các ván gần đây, mới nhất ở cuối|近期結果，最新的在最後
+A nhỏ nhất, K lớn nhất.|A 最小，K 最大。
+Hòa thì cửa Rồng, Hổ được hoàn một nửa.|和局時，龍、虎下注退回一半。
+Rồng, Hổ ăn #:#, Hòa ăn #:#.|龍、虎賠 #:#，和賠 #:#。
+Con ăn #:#, Cái ăn #:# làm tròn xuống, Hòa ăn #:#.|閒賠 #:#，莊賠 #:#（向下取整），和賠 #:#。
+Kết quả do máy chủ rút ngẫu nhiên sau khi khóa cược.|停止下注後由伺服器隨機抽取結果。
+Người chia là hình minh họa, không phải quay trực tiếp.|荷官為插圖，並非真人直播。
+Chip chỉ để chơi.|籌碼僅供娛樂。
+Số x là tổng chip nhận lại, đã gồm chip đặt.|x 數字為返還的籌碼總數，已含下注。
+Đặt #|下注 #
+Chờ|等待
+Kim chỉ ô x#|指針指向 x#
+Nổ hũ: mỗi ván bạn có đặt có cơ hội #/# nhận thêm # lần số chip đã đặt.|頭獎：您下注的每局有 #/# 的機會額外獲得下注籌碼的 # 倍。
+Máy chủ rút sau kết quả, mỗi người một lượt.|伺服器在結果出來後抽取，每人一次。
+Trong đó nổ hũ # chip|其中頭獎 # 籌碼
+Nổ hũ: bạn nhận thêm # chip.|頭獎：您額外獲得 # 籌碼。
+Bàn Casino Live cùng tên áp cùng mức nổ hũ này.|同名的真人娛樂場牌桌使用相同的頭獎。
+Vượt giới hạn thua mỗi ngày bạn đã đặt: # chip.|超過您設定的每日虧損上限：# 籌碼。
+Hôm nay bạn còn được thua # chip, lệnh này có thể thua #.|今天您還可虧損 # 籌碼，此注可能虧損 #。
 `);
