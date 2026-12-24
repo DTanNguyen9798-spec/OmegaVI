@@ -1476,6 +1476,7 @@ Hệ số là số chip nhận lại khi con đó về nhất, gồm cả tiền
 Thứ hạng được chốt lúc bấm Đua, đường đua chỉ diễn lại.|The finishing order is fixed when you tap Race; the track only replays it.
 Tổng trả về lý thuyết từ #% đến #% tùy con.|Theoretical total return ranges from #% to #% depending on the beast.
 Ván của tôi: biên lai, tự kiểm, giới hạn chơi|My rounds: receipts, self-check, play limits
+Máy|Bot
 Máy #|Bot #
 Máy # +#|Bot # +#
 Mẻ Lưới Đầy dùng pháo lưới hải quân|Full Net uses the navy net cannon
@@ -1746,6 +1747,7 @@ Máy chủ rút sau kết quả, mỗi người một lượt.|The server draws 
 Trong đó nổ hũ # chip|Including a jackpot of # chips
 Không tìm thấy|Not found
 Thiếu khóa chống gửi trùng.|Missing duplicate-protection key.
+# ngày|# days
 Có bản mới, tải lại trang|New version available, reload the page
 Tải lại|Reload
 Bạn đã đủ # tuổi chưa?|Are you # or older?

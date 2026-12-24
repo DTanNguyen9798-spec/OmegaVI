@@ -1581,6 +1581,7 @@ Dữ liệu không hợp lệ|データが無効です
 Không có đơn này.|その注文はありません。
 Ví đã quá lớn.|ウォレット残高が大きすぎます。
 Ván của tôi: biên lai, tự kiểm, giới hạn chơi|自分の対局：明細、自己検証、プレイ制限
+Máy|CPU
 Máy #|CPU#
 Máy # +#|CPU# +#
 Mẻ Lưới Đầy dùng pháo lưới hải quân|大漁の網は海軍ネット砲を使用

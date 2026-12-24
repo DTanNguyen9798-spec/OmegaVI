@@ -1581,6 +1581,7 @@ Dữ liệu không hợp lệ|Dato no ta válido
 Không có đơn này.|E òrdu ei no ta eksistí.
 Ví đã quá lớn.|Bo wallet ta muchu grandi.
 Ván của tôi: biên lai, tự kiểm, giới hạn chơi|Mi rondanan: resibu, kontrol propio, límite di wega
+Máy|Bot
 Máy #|Bot #
 Máy # +#|Bot # +#
 Mẻ Lưới Đầy dùng pháo lưới hải quân|Full Net ta usa e kañon di ret naval

@@ -13,5 +13,3 @@
 [data-khung=bang]{--k1:#bff1ff;--k2:#2f9be8}[data-khung=sen]{--k1:#ffb0d8;--k2:#d8408c}[data-khung=saobang]{--k1:#d9c8ff;--k2:#8a4bff}
 .hieu{display:block;max-width:130px;overflow:hidden;text-overflow:ellipsis;font-size:11px;line-height:1.2;color:#ffe9a8}
 /* Ban LIVE (hay khong biet moi truong): ghe may tren ban bai luon ghi ro */
-body.ghimay .tl-seat .tl-info b::after,body.ghimay .pm-seat:not([data-ghe="0"]) b::after{content:'Máy';display:inline-block;margin-left:5px;padding:0 6px;border-radius:7px;background:#1757ac;color:#fff;-webkit-text-fill-color:#fff;font-size:11px;font-weight:800;line-height:1.5;vertical-align:middle}
-html[lang=en] body.ghimay .tl-seat .tl-info b::after,html[lang=en] body.ghimay .pm-seat:not([data-ghe="0"]) b::after{content:'Bot'}

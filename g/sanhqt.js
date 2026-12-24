@@ -1,11 +1,7 @@
-// Phan nguoi choi thay cua quantri.js: bang xep hang, doi diem lay do trong tro, khung anh va danh hieu dang deo, nhan "Máy" tren ban bai.
+// Phan nguoi choi thay cua quantri.js: bang xep hang, doi diem lay do trong tro, khung anh va danh hieu dang deo.
 (() => {
   const KHUNG = ['vang', 'ngoc', 'lua', 'bang', 'sen', 'saobang'], coMay = 'api' in (document.documentElement?.dataset || {});
   const lay = async p => { try { const r = await fetch('/api/' + p); return r.ok ? await r.json() : { loi: (await r.json()).error }; } catch { return { loi: 'Không nối được máy chủ' }; } };
-  // Chi ban DEV (dau trong co so du lieu, may chu bao) moi bo nhan may
-  const nhan = () => document.body.classList.toggle('ghimay', CFG.dev !== true);
-  const cfg0 = applyCfg; applyCfg = c => { cfg0(c); nhan(); }; nhan();
-
   function deo() {
     const a = document.querySelector('.me .ava'), lv = $('lv'), k = w.deo?.khung; if (!a) return;
     if (KHUNG.includes(k)) a.dataset.khung = k; else delete a.dataset.khung;

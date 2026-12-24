@@ -1581,6 +1581,7 @@ Dữ liệu không hợp lệ|Datos no válidos
 Không có đơn này.|No existe ese pedido.
 Ví đã quá lớn.|Tu monedero es demasiado grande.
 Ván của tôi: biên lai, tự kiểm, giới hạn chơi|Mis partidas: recibos, autoverificación, límites de juego
+Máy|Bot
 Máy #|Bot #
 Máy # +#|Bot # +#
 Mẻ Lưới Đầy dùng pháo lưới hải quân|Red Llena usa el cañón de redes naval

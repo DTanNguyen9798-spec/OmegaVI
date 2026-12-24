@@ -1581,6 +1581,7 @@ Dữ liệu không hợp lệ|Data tidak valid
 Không có đơn này.|Pesanan itu tidak ada.
 Ví đã quá lớn.|Dompetmu terlalu besar.
 Ván của tôi: biên lai, tự kiểm, giới hạn chơi|Rondeku: bukti, periksa sendiri, batas bermain
+Máy|Bot
 Máy #|Bot #
 Máy # +#|Bot # +#
 Mẻ Lưới Đầy dùng pháo lưới hải quân|Jala Penuh memakai meriam jaring angkatan laut

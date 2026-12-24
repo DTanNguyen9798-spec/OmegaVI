@@ -1581,6 +1581,7 @@ Dữ liệu không hợp lệ|Données non valides
 Không có đơn này.|Cette commande n'existe pas.
 Ví đã quá lớn.|Votre portefeuille est trop grand.
 Ván của tôi: biên lai, tự kiểm, giới hạn chơi|Mes parties : reçus, auto-vérification, limites de jeu
+Máy|Bot
 Máy #|Bot #
 Máy # +#|Bot # +#
 Mẻ Lưới Đầy dùng pháo lưới hải quân|Filet Plein utilise le canon à filets naval

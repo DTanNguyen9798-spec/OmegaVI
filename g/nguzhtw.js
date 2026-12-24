@@ -1581,6 +1581,7 @@ Dữ liệu không hợp lệ|資料無效
 Không có đơn này.|沒有此訂單。
 Ví đã quá lớn.|錢包餘額過大。
 Ván của tôi: biên lai, tự kiểm, giới hạn chơi|我的牌局：憑證、自行核驗、遊戲限制
+Máy|電腦
 Máy #|電腦#
 Máy # +#|電腦# +#
 Mẻ Lưới Đầy dùng pháo lưới hải quân|滿載漁網使用海軍網砲

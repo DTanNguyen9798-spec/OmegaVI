@@ -1581,6 +1581,7 @@ Dữ liệu không hợp lệ|Ongeldige gegevens
 Không có đơn này.|Die bestelling bestaat niet.
 Ví đã quá lớn.|Je wallet is te groot.
 Ván của tôi: biên lai, tự kiểm, giới hạn chơi|Mijn rondes: bonnen, zelfcontrole, speellimieten
+Máy|Bot
 Máy #|Bot #
 Máy # +#|Bot # +#
 Mẻ Lưới Đầy dùng pháo lưới hải quân|Vol Net gebruikt het marine-netkanon

@@ -1581,6 +1581,7 @@ Dữ liệu không hợp lệ|Ungültige Daten
 Không có đơn này.|Diese Bestellung gibt es nicht.
 Ví đã quá lớn.|Dein Wallet ist zu groß.
 Ván của tôi: biên lai, tự kiểm, giới hạn chơi|Meine Runden: Belege, Selbstprüfung, Spiellimits
+Máy|Bot
 Máy #|Bot #
 Máy # +#|Bot # +#
 Mẻ Lưới Đầy dùng pháo lưới hải quân|Volles Netz nutzt die Marine-Netzkanone

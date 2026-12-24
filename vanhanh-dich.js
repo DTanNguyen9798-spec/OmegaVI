@@ -112,7 +112,6 @@ Lưu hạn mức|Save limits
 Tự khóa mua|Lock my purchases
 Đã khóa thì không mở sớm được.|A lock cannot be lifted early.
 # giờ|# hours
-# ngày|# days
 Vĩnh viễn|Permanent
 Lịch sử đơn|Order history
 Đơn|Order

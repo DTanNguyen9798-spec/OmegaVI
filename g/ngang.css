@@ -113,7 +113,6 @@ dialog.sk .sk-nd .sk-mot{margin:4px 0;padding:5px 12px}
 
 /* ===== Ngôn ngữ khác tiếng Việt: chữ dài hơn nên co lại, xuống dòng. Mọi luật đều có html:not([lang=vi]) để bố cục tiếng Việt giữ nguyên ===== */
 /* Chữ do CSS viết sẵn bằng tiếng Việt */
-html:not([lang=vi]) body.ghimay :is(.tl-seat .tl-info,.pm-seat:not([data-ghe="0"])) b::after{content:'Bot'}
 html:not([lang=vi]) .g-baccarat .bn-tay.bn-trai:empty:before{content:'P'}
 html:not([lang=vi]) .g-baccarat .bn-tay.bn-phai:empty:before{content:'B'}
 html:not([lang=vi]) .g-phom .pm-card.ate:after{content:'✓'}
@@ -152,7 +151,6 @@ html:not([lang=vi]) #dlg .grid2 .cell>img{width:42px;height:42px}
 html:not([lang=vi]) #dlg[class^=g-]:has(>.xt-nut:not([hidden])) #body>h2{padding-inline:46px;font-size:24px}
 html:lang(ja) #dlg[class^=g-]:has(>.xt-nut:not([hidden])) #body>h2{padding-inline:40px;font-size:20px}
 html:lang(ja) #dlg .tl-seat .tl-info b{font-size:9.5px;letter-spacing:-.12em}
-html:lang(ja) body.ghimay #dlg .tl-seat .tl-info b::after{margin-left:2px;padding:0 3px;font-size:9px;letter-spacing:0}
 html:not([lang=vi]) .g-xidach .xd-nhan.xi{font-size:15px}
 html:not([lang=vi]) #dlg.g-poker .pays span{font-size:10px;letter-spacing:-.03em}
 html:not([lang=vi]) .bn-cua:not(.bn-hoa) b{font-size:min(7.2cqw,5.6cqh)}

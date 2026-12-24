@@ -1581,6 +1581,7 @@ Dữ liệu không hợp lệ|잘못된 데이터
 Không có đơn này.|해당 주문이 없습니다.
 Ví đã quá lớn.|지갑 잔액이 너무 큽니다.
 Ván của tôi: biên lai, tự kiểm, giới hạn chơi|내 게임: 영수증, 직접 검증, 이용 제한
+Máy|봇
 Máy #|봇 #
 Máy # +#|봇 # +#
 Mẻ Lưới Đầy dùng pháo lưới hải quân|만선 그물은 해군 그물포를 사용
