@@ -6,7 +6,7 @@ const ROOT = path.join(__dirname, '..'), doc = f => fs.readFileSync(path.join(RO
 
 // Sanh DEV dong goi tinh: index.html + khongmaychu, kichban, thu, sanh
 function sanh() {
-  const els = {}, nut = {}, kho = new Map(), nhan = [], loi = [];
+  const els = {}, nut = {}, kho = new Map([['omegavi_tuoi', 'du']]), nhan = [], loi = [];
   const gia = (o = {}) => new Proxy(Object.assign(() => {}, { style: { setProperty() {}, removeProperty() {} }, dataset: {}, classList: { add() {}, remove() {}, toggle() {}, contains: () => false }, innerHTML: '', className: '', children: [], elements: {}, isConnected: true, clientWidth: 0, clientHeight: 0 }, o), {
     get: (x, k) => k === Symbol.toPrimitive ? () => '' : k === Symbol.iterator ? undefined : k === 'then' ? undefined : k in x && k !== 'length' && k !== 'name' ? x[k] : k === 'showModal' ? () => { x.open = true; } : k === 'close' ? () => { x.open = false; x.onclose?.(); } : /^on/.test(String(k)) ? undefined : gia(),
     set: (x, k, v) => (x[k] = v, true), apply: () => gia(),
