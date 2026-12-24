@@ -1,5 +1,5 @@
 // Ma gioi thieu, cap bac, hoa hong (gioithieu.js). Chi ban DEV
-const test = require('node:test'), assert = require('node:assert'), fs = require('node:fs'), os = require('node:os'), path = require('node:path');
+const test = require('node:test'), assert = require('node:assert'), fs = require('node:fs'), os = require('node:os'), path = require('node:path'), crypto = require('node:crypto');
 const { create, setAdmin, blank } = require('../server.js'), { taoDev } = require('../dev.js'), { MAC_DINH } = require('../gioithieu.js');
 const MK = 'mat-khau-thu-1', HOM_NAY = new Date().toLocaleDateString('sv');
 
@@ -122,6 +122,32 @@ test('trang người chơi: mã, hoa hồng từng người được giới thi�
   assert.deepEqual(x.f1.map(y => [y.ten, y.hh, y.hoatDong]), [['ong_b', 600, true], ['ong_c', 300, true]]); // dung muc 0,6% hien o cap dang giu
   assert.deepEqual([x.nguon.tang, x.nguon.doanhso, x.nguon.tong, x.cho], [[900, 0, 0], 200, 1100, 1100]);
   assert.equal(x.dsThang, 150000);
+});
+
+test('trò nhiều bước: tính theo cả ván, rút non không cày được hoa hồng; ván sắp sẵn bị bỏ', async t => {
+  const m = await mo(t), a = await m.nguoi('ong_a'), b = await m.nguoi('ong_b', a.ma, { chip: 100000 }), q = await m.quan();
+  const buoc = async cuoc => { const r = await b.post('choi', { uid: b.id, ver: b.ver(), ma: crypto.randomUUID(), tro: 'dieu', cuoc }); assert.equal(r.status, 200, r.chu); return r.j; };
+  const doanhSo = async () => { await q.post('admin/gt/chot'); return m.app.q('SELECT TOTAL(ds) n FROM gt_ds WHERE pid = ?').get(b.id).n; };
+  // Dieu tu thu o x1.01: dat 1.000, nhan 1.010. Dong dat (tra 0) va dong tra (dat 0) la cua cung mot van
+  let r;
+  for (let i = 0; i < 50 && (!r || r.kq.live.done); i++) r = await buoc({ viec: 'mo', muc: 1000, auto: 101 });
+  const g = JSON.parse(m.app.q("SELECT g FROM choi_do WHERE pid = ? AND tro = 'dieu'").get(b.id).g);
+  m.app.q("UPDATE choi_do SET g = ? WHERE pid = ? AND tro = 'dieu'").run(JSON.stringify({ ...g, c: 5000, t0: Date.now() - 10000 }), b.id);
+  const truoc = await doanhSo(); // van chua chot: chua tinh
+  r = await buoc({ viec: 'xem', van: r.kq.live.van, buoc: r.kq.live.buoc });
+  assert.equal(r.tra, 1010);
+  const xong = m.app.q("SELECT TOTAL(MIN(1000, ABS(json_extract(kq, '$.live.back') - 1000))) n FROM choi_van WHERE pid = ? AND json_extract(kq, '$.live.done') AND json_extract(kq, '$.live.back') IS NOT NULL").get(b.id).n;
+  assert.equal(await doanhSo(), xong); // moi van lo tinh ca 1.000, van thang x1.01 chi tinh 10
+  assert.equal(xong - truoc, 10);
+  // Me luoi ban ca, nhu choi.js ghi: phi phao, mot loat dan, keo luoi. Tong dat 300, nhan 280: chi tinh 20
+  const dong = (dat, tra, kq, kb = null) => m.app.q('INSERT INTO choi_van(pid, ma, tro, luc, cuoc, dat, tra, chip, ver, kq, kb) VALUES(?, ?, ?, ?, ?, ?, ?, 0, 0, ?, ?)').run(b.id, crypto.randomUUID(), 'luoi', Date.now(), '{}', dat, tra, JSON.stringify(kq), kb);
+  const me = (kb = null) => {
+    dong(100, 0, { nhieu: 1, tong: 0, live: { done: false, bet: 100, back: 0 } }, kb);
+    dong(200, 280, { nhieu: 1, tong: 0, live: { done: false, bet: 300, back: 280 } }, kb);
+    dong(0, 0, { nhieu: 1, tong: 300, thu: 280, live: { done: true, bet: 300, back: 280 } }, kb);
+  };
+  me(); assert.equal(await doanhSo(), xong + 20);
+  me('sap'); assert.equal(await doanhSo(), xong + 20, 'mẻ có viên sắp sẵn bị bỏ');
 });
 
 test('cấu hình vô lý bị từ chối; đường quản trị cần đăng nhập quản trị', async t => {
