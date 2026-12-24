@@ -1,4 +1,6 @@
 // Trang cua dai ly: ma khuyen mai va bao cao nhanh cua chinh minh. Moi quyen va con so o may chu (khuyenmai.js)
+// Chua tu khai du 18 tuoi o sanh (app.js, omegavi_tuoi) thi ve sanh tra loi
+try { if (localStorage.getItem('omegavi_tuoi') !== 'du') throw 0; } catch { document.documentElement.hidden = true; location.replace('index.html'); throw new Error('Chưa tự khai đủ 18 tuổi, về sảnh'); }
 const $ = id => document.getElementById(id), fmt = n => (n || 0).toLocaleString('vi-VN');
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const goc = s => `<span data-goc>${esc(s)}</span>`;

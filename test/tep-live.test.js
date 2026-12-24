@@ -26,7 +26,7 @@ test('LIVE chỉ có đúng các đường API đã duyệt', async t => {
 });
 test('LIVE chỉ phục vụ tệp trong danh sách; tệp nào khác trong kho mã đều 404', async t => {
   const { lay } = await mo(t), cho = new Set([...TRANG, ...G.map(f => 'g/' + f)]);
-  for (const f of ['index.html', 'admin.html']) for (const [, u] of fs.readFileSync(path.join(ROOT, f), 'utf8').matchAll(/(?:src|href)="(?!http)([^"]+)"/g)) assert.ok(cho.has(u), `${f} gọi ${u} nhưng tep-live.js chưa khai`);
+  for (const f of TRANG.filter(f => f.endsWith('.html'))) for (const [, u] of fs.readFileSync(path.join(ROOT, f), 'utf8').matchAll(/(?:src|href)="(?!http|#)([^"#]+)/g)) assert.ok(cho.has(u), `${f} gọi ${u} nhưng tep-live.js chưa khai`);
   tepThu(t);
   if (process.env.THU_LOI === 'nem') throw new Error('thu'); if (process.env.THU_LOI === 'thoat') process.exit(3); if (process.env.THU_LOI === 'giet') process.kill(process.pid, 'SIGKILL');
   const moi = [...fs.readdirSync(ROOT).filter(f => fs.statSync(path.join(ROOT, f)).isFile()), ...['g', 'dev', 'docs', 'test'].flatMap(d => fs.readdirSync(path.join(ROOT, d)).map(f => `${d}/${f}`))];

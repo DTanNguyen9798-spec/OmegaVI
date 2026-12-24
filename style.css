@@ -59,6 +59,7 @@ h2.sec:after{transform:scaleX(-1)}
 .empty{text-align:center;padding:40px 10px;color:#ffe9b0}
 .tuoi18{display:inline-flex;align-items:center;justify-content:center;flex:none;width:34px;height:34px;border-radius:50%;border:3px solid #ff3b47;background:#fff;color:#14060a;font-weight:800;font-size:13px;line-height:1;text-shadow:none}
 footer{text-align:center;font-size:13px;margin-top:26px;text-shadow:0 1px 3px #000}
+.phaply{display:flex;flex-wrap:wrap;justify-content:center;gap:0 20px}.phaply a{display:inline-flex;align-items:center;min-height:44px;color:#ffe9b0}
 .bottom{position:fixed;inset:auto 0 0;max-width:760px;margin:auto;padding:0 12px;z-index:1}
 .filters{display:flex;justify-content:space-around;background:#1a0745ee;border:2px solid #7a4fd0;border-radius:30px;margin:0 auto 14px;max-width:520px}
 .filters button{padding:6px 14px;border-radius:30px;font-weight:700}
