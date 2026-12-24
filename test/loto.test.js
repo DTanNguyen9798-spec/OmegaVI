@@ -1,5 +1,5 @@
 const test = require('node:test'), assert = require('node:assert');
-const { load } = require('./load.js');
+const { load } = require('./load.js'), { nap } = require('../maychoi.js');
 const g = load('g/loto.js'), J = c => JSON.parse(g.run(`JSON.stringify(${c})`));
 const C = (n, k) => { if (k < 0 || k > n) return 0n; let r = 1n; for (let i = 1n; i <= BigInt(k); i++) r = r * (BigInt(n) - BigInt(k) + i) / i; return r; };
 const hat = 'const hat = s => { let x = s; return n => { x = (x + 0x6D2B79F5) >>> 0; let t = Math.imul(x ^ x >>> 15, 1 | x); t ^= t + Math.imul(t ^ t >>> 7, 61 | t); return ((t ^ t >>> 14) >>> 0) % n; }; };';
@@ -32,4 +32,28 @@ test('quản trị đổi mức trả: tổng trả vẫn sát mức đặt, b�
   const t = load('g/tile.js', 'g/loto.js'), goc = t.run('loRtp()');
   for (let p = 85; p <= 99; p += .5) { t.run(`TILE.ap({ loto: ${p} })`); assert.ok(Math.abs(t.run('loRtp()') * 100 - p) < .5, String(p)); }
   t.run('TILE.ap({})'); assert.equal(t.run('loRtp()'), goc);
+});
+test('bấm nút thật: chip trừ và trả một lần; đang kêu số thì khóa, số dư chưa lộ thưởng; đóng giữa chừng chip vẫn đúng', () => {
+  const r = JSON.parse(nap()(`JSON.stringify((() => {
+    w = { chip: 1e6, live: {}, log: [], prog: {}, played: 0, calm: true }; stake = 100; PLAY.loto(); loTo = [[1, 2, 3, 4, 5], [16, 17, 18, 19, 20], [31, 32, 33, 34, 35]];
+    const ds = [], goc = settle, rutCu = loRut, dienCu = loDien; settle = (...a) => { ds.push(a); goc(...a); }; loRut = () => Array.from({ length: 60 }, (_, i) => i + 1);
+    try {
+      loDien = eval('(' + dienCu.toString().replace('still()', 'false') + ')'); // bat hoat canh
+      PLAY.loto(); const nut = $('loDo').onclick; nut(); nut(); $('loDoi').onclick();
+      const giua = { ban: loBan, html: $('body').innerHTML, chip: w.chip, n: ds.length, to: loTo[0] };
+      onLeave(); PLAY.loto(); const mo = { ban: loBan, chip: w.chip, n: ds.length };
+      w.chip = 99; $('loDo').onclick();
+      return { ds, giua, mo, thieu: [w.chip, ds.length] };
+    } finally { settle = goc; loRut = rutCu; loDien = dienCu; loStop(); }
+  })())`));
+  assert.deepEqual(r.ds, [['loto', 100, 10000]]);
+  assert.equal(r.giua.ban, true); assert.equal(r.giua.chip, 1e6 + 9900); assert.equal(r.giua.n, 1); assert.deepEqual(r.giua.to, [1, 2, 3, 4, 5]);
+  assert.match(r.giua.html, /Chip: <b>999\D?900</);
+  assert.deepEqual(r.mo, { ban: false, chip: 1e6 + 9900, n: 1 }); assert.deepEqual(r.thieu, [99, 1]);
+});
+test('soi.js dùng đúng bảng hệ số của trò', () => {
+  const { soi } = require('../soi.js'), w = x => ({ chip: 1000, free: 0, paid: 0, locked: 0, spins: 0, spun: '', played: 0, log: [], prog: {}, live: {}, ...x });
+  const thu = he => soi(w({}), w({ chip: 900 + 100 * he, played: 1, log: [['loto', 100 * he - 100]] })).map(x => x.ma);
+  for (const he of [0, ...J('LO_GOC').map(x => x[1])]) assert.deepEqual(thu(he), [], String(he));
+  assert.ok(thu(500).length);
 });
