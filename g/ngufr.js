@@ -1768,4 +1768,21 @@ Số dư đã tới mức dừng, tự bắn đã tắt|Le solde a atteint votre
 : chọn số viên (mặc định #) và mức số dư để dừng, mỗi viên vẫn trừ chip như thường.| : choisissez le nombre de coups (# par défaut) et le solde d'arrêt ; chaque coup coûte toujours des jetons.
 Xem ngay|Voir maintenant
 Tạo xong sẽ hiện mã khôi phục một lần: chép lại để dùng khi quên mật khẩu.|Un code de récupération s’affichera une seule fois : notez-le en cas d’oubli du mot de passe.
+Đua Thú|Course des fauves
+Báo Đốm|Léopard tacheté
+Ngựa Ô|Cheval noir
+Sói Xám|Loup gris
+Hươu Sừng|Cerf à bois
+Hổ Vằn|Tigre rayé
+Bò Tót|Taureau de combat
+Đặt thêm hoặc bấm Đua|Misez encore ou touchez Courir
+Đua (#)|Courir (#)
+Đua nhanh|Course rapide
+Đang đua|Course en cours
+Đường đua|Piste
+Về nhất|Vainqueur
+Sáu con đua, chọn con về nhất; đặt được nhiều con.|Six animaux courent ; choisissez le vainqueur, plusieurs mises possibles.
+Hệ số là số chip nhận lại khi con đó về nhất, gồm cả tiền đặt.|Le multiplicateur est le nombre de jetons rendus si cet animal gagne, mise comprise.
+Thứ hạng được chốt lúc bấm Đua, đường đua chỉ diễn lại.|L'ordre est fixé quand vous touchez Courir ; la piste ne fait que le rejouer.
+Tổng trả về lý thuyết từ #% đến #% tùy con.|Retour total théorique de #% à #% selon l'animal.
 `);
