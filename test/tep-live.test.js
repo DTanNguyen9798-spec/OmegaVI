@@ -12,7 +12,7 @@ const donCu = () => { for (const f of fs.readdirSync(path.join(ROOT, 'g'))) { co
 function tepThu(t) { donCu(); const f = path.join(ROOT, 'g', `thutep${process.pid}.js`), don = () => xoaThu(f); process.once('exit', don); t.after(() => { don(); process.off('exit', don); }); fs.writeFileSync(f, '1'); }
 
 // Duong API da duyet cho LIVE. Them duong moi: hoi "nguoi choi that co can khong", roi them vao day
-const DUONG = `GET /api/state|GET /api/nohu|POST /api/register|POST /api/login|POST /api/logout|PUT /api/save|POST /api/claim|POST /api/code|POST /api/checkin|POST /api/matkhau|POST /api/xoataikhoan|POST /api/thoathet
+const DUONG = `GET /api/state|GET /api/suckhoe|GET /api/nohu|POST /api/register|POST /api/login|POST /api/logout|PUT /api/save|POST /api/claim|POST /api/code|POST /api/checkin|POST /api/matkhau|POST /api/xoataikhoan|POST /api/thoathet
 GET /api/live|GET /api/live/nghe|POST /api/live/dat|POST /api/live/xoa|POST /api/live/nap|POST /api/live/rut|GET /api/bxh|GET /api/doithuong|POST /api/doithuong|GET /api/qc/hinh|POST /api/qc/dem
 GET /api/admin/me|POST /api/admin/login|POST /api/admin/logout|GET /api/admin/config|POST /api/admin/promo|POST /api/admin/promo/order|POST /api/admin/promo/delete|POST /api/admin/game|POST /api/admin/feature|GET /api/admin/plays|GET /api/admin/players|GET /api/admin/player|POST /api/admin/player/lock|POST /api/admin/player/adjust|GET /api/admin/nghivan|GET /api/admin/audit|GET /api/admin/overview
 GET /api/admin/pt|POST /api/admin/pt/xem|POST /api/admin/pt/vai|POST /api/admin/pt/duoi|POST /api/admin/2lop/tao|POST /api/admin/2lop/bat|POST /api/admin/2lop/tat|POST /api/admin/matkhau

@@ -24,6 +24,16 @@ const HOP_LE = new Set([...TRANG, ...G.map(f => 'g/' + f)]);
 const staticFile = (p, laDev) => { const f = p === '/' ? 'index.html' : p.slice(1); return HOP_LE.has(f) || (laDev && /^g\/[a-z0-9]+\.(js|css)$/.test(f)) || /^assets\/generated\/[a-z0-9]+\/lop\/[a-z0-9_]+\.webp$/.test(f) ? f : null; };
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json' };
 // ---- Nen va bo nho dem cho tep tinh (ban Live) ----
+// Ma ban: bam noi dung moi tep chu ma trang goi duoc, tinh mot lan luc mo may. Trang giu ma nay tu luc tai (data-ban), /api/state tra ma hien tai; khac nhau la co ban moi (g/net.js)
+const banDaTinh = new Map();
+function maBan(ten, ds, dung) {
+  if (!banDaTinh.has(ten)) {
+    const h = crypto.createHash('sha256');
+    for (const f of [...ds].sort()) try { const d = dung(f, fs.readFileSync(path.join(ROOT, f))); h.update(`${f}\0${d.length}\0`).update(d); } catch (e) { if (e.code !== 'ENOENT') throw e; }
+    banDaTinh.set(ten, h.digest('hex').slice(0, 16));
+  }
+  return banDaTinh.get(ten);
+}
 const br = promisify(zlib.brotliCompress), gz = promisify(zlib.gzip);
 // Kieu nen trinh duyet nhan: uu tien br, roi gzip; q=0 la tu choi
 function kieuNen(h = '') {
@@ -259,7 +269,7 @@ function limiter() {
 
 function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limits = {}, dev = null, noHu = false, live: caiLive = {}, proxy = false, bat2Lop = https, inRa = false, guiNgoai = null } = {}) { // dev: chi dev.js truyen vao
   const store = openDb(dir, !!dev), { q, tx, audit } = store, lim = limiter();
-  const LIM = { register: 10, login: 5, loginIp: 30, loginName: 50, code: 10, codeIp: 40, hai: 8, ip: dev ? Infinity : 6000, nguoi: dev ? Infinity : 900, bamMang: dev ? Infinity : 30, phienChoi: 10, nghiQt: 60, hanMuc: 2e6, canDuyet: 1e7, baoChinh: 1e7, baoThang: 1e7, baoSai: 200, baoDangKy: 8, trung: 5, trungNgay: 15, ...limits }; // ip, nguoi: so lenh API moi phut; nghiQt: phut; bamMang: so lan bam mat khau cung cho cua mot mang khi co mang khac cung cho (taoHang)
+  const LIM = { register: 10, login: 5, loginIp: 30, loginName: 50, code: 10, codeIp: 40, hai: 8, ip: dev ? Infinity : 6000, nguoi: dev ? Infinity : 900, bamMang: dev ? Infinity : 30, phienChoi: 10, nghiQt: 60, hanMuc: 2e6, canDuyet: 1e7, sucKhoe: 30, baoChinh: 1e7, baoThang: 1e7, baoSai: 200, baoDangKy: 8, trung: 5, trungNgay: 15, ...limits }; // ip, nguoi: so lenh API moi phut; nghiQt: phut; sucKhoe: so lan goi /api/suckhoe moi phut cua mot mang; bamMang: so lan bam mat khau cung cho cua mot mang khi co mang khac cung cho (taoHang)
   const MOI = dev ? 'DEV' : 'LIVE'; // co moi truong, hien o trang quan tri, trang Dev va API trang thai
   // Trinh duyet dung chung cookie cho moi cong cua localhost: ban Dev dat ten rieng de khong da phien cua ban Live
   const DUOI = dev ? '_dev' : '', COOKIE = { p: ['ov_choi' + DUOI, '/api', 30 * DAY], a: ['ov_quantri' + DUOI, '/api/admin', DAY / 2] };
@@ -390,9 +400,15 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
   // Vai tro ghi ngay tung duong; ham dieu phoi ben duoi kiem truoc khi goi fn
   const routes = {
     'GET /api/state': pub(0, c => {
-      const p = playerOf(c), out = { moiTruong: MOI, ...(dev && { khoaVi: dev.khoaVi }), cfg: publicCfg(), user: null };
+      const p = playerOf(c), out = { moiTruong: MOI, ban: BAN, ...(dev && { khoaVi: dev.khoaVi }), cfg: publicCfg(), user: null };
       if (!p) return out;
       return { ...out, ...full(p), ...(c.query.get('ver') === String(p.ver) ? { w: undefined } : {}) };
+    }),
+    // Cho dich vu theo doi goi thu: chi noi on hay hong, khong noi gi ve ban, cau hinh hay loi
+    'GET /api/suckhoe': pub(0, c => {
+      lim.take(`sk:${PT.mang(c.ip)}`, LIM.sucKhoe, 60000);
+      try { q('SELECT json FROM config').get().json; q('SELECT id FROM players LIMIT 1').get(); } catch (e) { console.error(e); return send(c.res, 503, { trangThai: 'hong' }); }
+      return { trangThai: 'on' };
     }),
     'GET /api/nohu': pub(0, c => {
       if (!coTin) return { tat: true };
@@ -558,6 +574,9 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
   for (const x of them) Object.assign(routes, x.routes);
 
   // --- HTTP ---
+  // Duong dan -> tep duoc phat; html cua DEV con duoc chen them ma cua tung phan
+  const tepCua = p => dev?.file(p) || them.map(x => x.file(p)).find(Boolean) || staticFile(p, !!dev), chen = (f, d) => dev && f.endsWith('.html') ? them.reduce((s, x) => x.html(f, s), dev.html(f, d.toString())) : d;
+  const BAN = maBan(MOI, dev ? new Set(['', 'g/', 'dev/'].flatMap(d => fs.readdirSync(path.join(ROOT, d)).filter(f => /\.(html|js|css|svg|webmanifest)$/.test(f)).map(f => tepCua('/' + d + f)).filter(Boolean))) : HOP_LE, chen);
   // Chan DNS rebinding: chi nhan localhost, dia chi IP, hoac ten mien khai trong TEN_MIEN
   let nhacProxy = false;
   const hostOk = h => { try { const n = new URL('http://' + h).hostname; return dev ? dev.hosts.includes(n) : n === 'localhost' || net.isIP(n.replace(/^\[|\]$/g, '')) > 0 || hosts.includes(n); } catch { return false; } };
@@ -602,14 +621,14 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
     if (!hostOk(req.headers.host)) throw new Err(421, 'Sai tên máy chủ');
     const [p, qs = ''] = req.url.split('?', 2);
     if (!p.startsWith('/api/')) {
-      const f = dev?.file(p) || them.map(x => x.file(p)).find(Boolean) || staticFile(p, !!dev);
+      const f = tepCua(p);
       if (!f) throw new Err(404, 'Không tìm thấy');
       if (req.method !== 'GET' && req.method !== 'HEAD') throw new Err(405, 'Không hỗ trợ');
       // Dau hieu cho net.js va admin.js biet co API (may chu tinh thi khong co, khoi goi thu)
-      const dung = d => f.endsWith('.html') ? d.toString().replace('<html', `<html data-api data-moi="${MOI}"`) : d;
+      const dung = d => f.endsWith('.html') ? d.toString().replace('<html', `<html data-api data-moi="${MOI}" data-ban="${BAN}"`) : d;
       const mat = e => { throw e.code === 'ENOENT' ? new Err(404, 'Không tìm thấy') : e; };
       if (!dev) return await phatTep(req, res, f, dung).catch(mat);
-      const data = them.reduce((d, x) => x.html(f, d), dev.html(f, dung(await fs.promises.readFile(path.join(ROOT, f)).catch(mat))));
+      const data = chen(f, dung(await fs.promises.readFile(path.join(ROOT, f)).catch(mat)));
       res.writeHead(200, { 'Content-Type': MIME[path.extname(f)], 'Cache-Control': 'no-cache' });
       return res.end(req.method === 'HEAD' ? undefined : data);
     }
@@ -729,6 +748,7 @@ async function main([cmd, ...args]) {
     console.log(`[LIVE] Bản LIVE, dữ liệu thật: ${path.join(dir, 'omegavi.db')}`);
     console.log(`Sảnh: http://localhost:${port}   Quản trị: http://localhost:${port}/admin.html`);
     if (!PT.tuMayNay(app.server.address().address) && !https) console.warn('CẢNH BÁO: máy chủ đang mở ra mạng mà không có HTTPS. Người cùng mạng đọc được mật khẩu. Xem docs/phong-thu.md, mục đưa lên mạng.');
+    if (new Date().getTimezoneOffset() !== -420) console.warn('CẢNH BÁO: máy chủ không chạy theo giờ Việt Nam, ngày mới (điểm danh, vòng quay, sự kiện) sẽ sai giờ. Thêm TZ=Asia/Ho_Chi_Minh vào may-chu.env rồi chạy lại.');
     if (https && !hosts.length) console.warn('CẢNH BÁO: HTTPS=1 nhưng chưa khai TEN_MIEN, người vào bằng tên miền sẽ bị từ chối.');
     try { app.pt.quet(); } catch (e) { console.error(e); }
     console.log(ch.saoLuuGio ? `Sao lưu tự động mỗi ${ch.saoLuuGio} giờ, giữ ${ch.saoLuuGiu} bản trong ${path.join(dir, 'sao-luu')}.` : 'Sao lưu tự động đang tắt. Bật: thêm SAO_LUU_GIO=24 vào may-chu.env. Chép tay: node server.js --sao-luu');

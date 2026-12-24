@@ -20,6 +20,7 @@
 .tkf{text-align:left}.tkf label{display:block;margin-top:12px;font-weight:700}.tkf input:not([type=checkbox]){display:block;width:100%;font:inherit;font-weight:500;padding:10px 16px;border-radius:16px;border:2px solid var(--line);background:#0006;color:#fff}
 .cap{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:12px}.cap[hidden]{display:none}.cap img{border-radius:12px}.cap label{flex:1 1 100%;margin-top:0!important}
 .tkf .ck{display:flex;gap:10px;align-items:center}.tkf .ck input{flex:none}.tkf .msg{text-align:center}
+#banMoi{position:absolute;bottom:100%;left:0;right:0;width:max-content;max-width:calc(100% - 24px);margin:0 auto 8px;display:flex;align-items:center;gap:12px;padding:6px 6px 6px 16px;border:2px solid #ffc62e;border-radius:16px;background:#2a1170;font-weight:700;font-size:15px;line-height:1.3;box-shadow:0 6px 20px #000a}.bottom:has(#banMoi:not([hidden])){z-index:3}#banMoi[hidden]{display:none}#banMoi .go{flex:none;min-height:40px;padding:6px 14px;font-size:15px}
 .me span:last-child{max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}@media(max-width:560px){.me span:last-child{max-width:84px}}`;
   document.head.append(css);
   const toastBox = document.createElement('div');
@@ -132,7 +133,7 @@
 
   const prevSave = window.onSave;
   window.onSave = () => {
-    prevSave?.();
+    prevSave?.(); veBan();
     if (!cur) return;
     try { localStorage.setItem('omegavi', guest); } catch {} // app.js vua ghi du lieu tai khoan, tra lai ban khach
     if (chup() === sent) return;
@@ -173,13 +174,36 @@
     if (cur && dirty) api('PUT', 'save', payload(ver + (busy === 'save' ? 1 : 0))).then(r => { if (r.ok) ver = Math.max(ver, r.ver); });
   });
 
+  // ----- Trang mo tu truoc lan cap nhat -----
+  // Ma ban luc tai trang khac ma may chu dang chay: bao nhe o sanh, khong tu tai lai. Dang mo tro, hay con van do thi an, xong moi hien
+  const BAN = document.documentElement.dataset.ban;
+  let banMoi = null;
+  const ranh = () => !$('dlg').open && !Object.values(w.live).some(v => v && (!v.done || v.mo === false));
+  function xemBan(ban) {
+    if (!BAN || !ban) return;
+    if (!banMoi) {
+      if (ban === BAN) return;
+      banMoi = document.createElement('div'); banMoi.id = 'banMoi'; banMoi.hidden = true; banMoi.setAttribute('role', 'status');
+      banMoi.innerHTML = '<span>Có bản mới, tải lại trang</span><button class="go">Tải lại</button>';
+      const b = banMoi.querySelector('button');
+      b.onclick = () => { b.disabled = true; queue(async () => {
+        await flush(); if (dirty || treo) { b.disabled = false; return toast('Không nối được máy chủ'); } // chua luu xong thi khong tai lai
+        location.reload();
+      }); };
+      document.querySelector('.bottom').append(banMoi);
+      new MutationObserver(() => veBan()).observe($('dlg'), { attributes: true, attributeFilter: ['open'] });
+    }
+    banMoi.dataset.co = ban === BAN ? '' : '1'; veBan();
+  }
+  const veBan = () => { if (banMoi) banMoi.hidden = !banMoi.dataset.co || !ranh(); };
+
   async function sync() {
     if (treo && cur) return tuNoi();
     let r = await api('GET', 'state?ver=' + (cur ? ver : ''));
     // Nguoi khac ma trung so phien ban thi khong co w: hoi lai ngay, khong kem ver (xep hang lai o day thi hang tu cho chinh no)
     if (r.ok && r.user && r.user.id !== cur?.id && !r.w) r = await api('GET', 'state?ver=');
     if (!r.ok) return;
-    khoa = r.khoaVi || null;
+    khoa = r.khoaVi || null; xemBan(r.ban);
     const t = JSON.stringify(r.cfg);
     if (t !== cfgText) { cfgText = t; applyCfg(r.cfg); }
     if (!r.user) { if (cur) { toGuest(); toast('Bạn đã đăng xuất.'); } return; }

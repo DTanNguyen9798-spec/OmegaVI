@@ -16,11 +16,11 @@ async function mo(t, live) {
   const r = await goi('POST', 'register', { name: 'noi_lai', pass: 'mat-khau-thu-1' }), id = r.json.user.id;
   app.q("UPDATE players SET w = json_set(w, '$.chip', 100000) WHERE id = ?").run(id);
   const vi = () => JSON.parse(app.q('SELECT w FROM players WHERE id = ?').get(id).w), van = () => app.q('SELECT COUNT(*) n FROM choi_van WHERE pid = ? AND dat > 0').get(id).n;
-  return { app, id, ck: r.ck, vi, van, goi: (m, p, b) => goi(m, p, b, r.ck), goiThang: goi, sanh: () => sanh(goi, r.ck, live) };
+  return { app, id, ck: r.ck, vi, van, goi: (m, p, b) => goi(m, p, b, r.ck), goiThang: goi, sanh: ban => sanh(goi, r.ck, live, ban) };
 }
 
 // mang.hong(p, body): cat kieu nao; mang.gui: cac lenh da toi may chu; bao: cac cau bao hien ra; ve: cac lan ve lai tro
-async function sanh(goi, ck, live) {
+async function sanh(goi, ck, live, ban) {
   const L = require('../maychoi.js').nap(), ctx = L('globalThis'), d = L('document'), nghe = {}, ngheW = {}, mang = { hong: null, gui: [], ck }, bao = [], ve = [];
   // Hen gio nhanh gap 100 lan
   ctx.setTimeout = (fn, ms) => { const h = setTimeout(fn, ms / 100); h.unref?.(); return h; }; ctx.clearTimeout = clearTimeout;
@@ -36,9 +36,9 @@ async function sanh(goi, ck, live) {
     if (typeof k === 'number') return { ok: false, status: k, json: async () => { throw new Error('trang loi HTML'); } };
     return { ok: r.status === 200, status: r.status, json: async () => r.json };
   };
-  d.documentElement = { dataset: { api: '' } }; d.addEventListener = (k, f) => { nghe[k] = f; }; d.dispatchEvent = d.removeEventListener = () => {}; d.head = d.body;
+  d.documentElement = { dataset: { api: '', ban } }; const canh = []; ctx.MutationObserver = class { constructor(f) { canh.push(f); } observe() {} }; ctx.location = { lan: 0, reload() { this.lan++; } }; d.addEventListener = (k, f) => { nghe[k] = f; }; d.dispatchEvent = d.removeEventListener = () => {}; d.head = d.body;
   const hop = { open: false, lop: '', classList: { contains: x => hop.lop === x, add() {}, remove() {}, toggle() {} }, querySelectorAll: () => [], append() {}, close() { hop.open = false; hop.dong = (hop.dong || 0) + 1; } };
-  d.createElement = () => ({ style: {}, setAttribute() {}, append() {}, set textContent(x) { bao.push(x); } });
+  let the; d.createElement = () => the = ({ dataset: {}, style: {}, setAttribute() {}, append() {}, querySelector() { return this.nut ??= {}; }, set textContent(x) { bao.push(x); } });
   ctx.hopThu = hop; ctx.veThu = (tro, chu) => ve.push([tro, chu]);
   L('var views = { checkin() {} }, leave = () => {}, lobby = () => {}, applyCfg = c => { CFG = c; }; window.onSave = undefined');
   // Hop thoai doc duoc trang thai mo; save() cua maychoi.js la rong nen noi thang vao onSave nhu app.js
@@ -47,7 +47,7 @@ async function sanh(goi, ck, live) {
   await nghe.DOMContentLoaded(); await doi(() => L('choiMayChu.co()'));
   const dat = (tro, cuoc) => { ctx.cuocThu = cuoc; return L(`choiMayChu.dat('${tro}', cuocThu)`); };
   const moTro = tro => { hop.open = true; hop.lop = 'g-' + tro; L(`PLAY['${tro}'] = m => veThu('${tro}', m)`); };
-  return { L, mang, bao, ve, hop, dat, moTro, chip: () => L('w.chip'), coMang: () => { mang.hong = null; ngheW.online(); } };
+  return { L, mang, bao, ve, hop, dat, moTro, the: () => the, canh, taiLai: () => ctx.location.lan, hoi: () => ngheW.online(), chip: () => L('w.chip'), coMang: () => { mang.hong = null; ngheW.online(); } };
 }
 const doi = async (f, ten = 'doi qua lau') => { for (let i = 0; i < 400; i++) { if (f()) return; await nghi(10); } assert.fail(ten); };
 const MOT = { taixiu: { cua: 'tai', muc: 100 }, baucua: { cua: { bau: 100, cua: 50 } } }, NOI = /^Đã có mạng lại\. /;
@@ -245,4 +245,16 @@ test('Casino Live: gui lai cung ma thi gui dung than lenh lan dau, /toi khong ba
   assert.equal(than().length, 2); assert.equal(than()[0], than()[1]); assert.deepEqual(luu(), {}); assert.equal(hoi, 1, 'gui lai thi khong hoi cam ket nua');
   assert.equal(T.doiChieu(luu()['live:longho:7'], { live: true, congBang: { trangThai: 'kiem_duoc', camKet: 'x', hatCuaBan: '' } }), 'khong_luu');
   await gui('lenh-moi-0002').catch(() => {}); assert.equal(hoi, 2, 'lenh khac van hoi cam ket');
+});
+
+for (const live of [false, true]) test(`trang mở từ trước lần cập nhật (${live ? 'LIVE' : 'DEV'}): chỉ báo ở sảnh khi không có ván dở, không tự tải lại, lưu xong mới tải lại`, async t => {
+  const s = await mo(t, live), ban = (await s.goi('GET', 'state')).json.ban; assert.match(ban, /^[0-9a-f]{16}$/);
+  const cu = await s.sanh(ban); cu.hoi(); await nghi(100); assert.notEqual(cu.the().id, 'banMoi', 'cùng bản thì không báo');
+  const n = await s.sanh('ban-cu'); await doi(() => n.the().id === 'banMoi'); const b = n.the(); assert.equal(b.hidden, false);
+  n.hop.open = true; n.canh.forEach(f => f()); assert.equal(b.hidden, true, 'đang mở trò');
+  n.hop.open = false; n.L("w.live.poker = { done: false }"); n.canh.forEach(f => f()); assert.equal(b.hidden, true, 'còn ván dở');
+  n.L("w.live.poker = { done: true, mo: false }; window.onSave()"); assert.equal(b.hidden, true, 'thẻ chưa cào');
+  n.L("w.live.poker = { done: true }; window.onSave()"); assert.equal(b.hidden, false); assert.equal(n.taiLai(), 0, 'không tự tải lại');
+  n.mang.hong = () => 'di'; n.L('w.sound = !w.sound; window.onSave()'); b.nut.onclick(); await doi(() => !b.nut.disabled); assert.equal(n.taiLai(), 0, 'chưa lưu được thì không tải lại');
+  n.mang.hong = null; b.nut.onclick(); await doi(() => n.taiLai() === 1); assert.equal(s.vi().sound, n.L('w.sound'));
 });

@@ -153,16 +153,36 @@ OMEGAVI_DATA=/srv/omegavi/data
 | `HOST` | Bỏ trống: chỉ phần mềm trên cùng máy gọi được. Đây là cách nên dùng khi có proxy. `0.0.0.0` là mở thẳng ra mạng, không có HTTPS |
 | `PORT` | Cổng, mặc định 8123 |
 | `OMEGAVI_DATA` | Thư mục dữ liệu. Để ngoài thư mục mã, cập nhật mã không đụng dữ liệu |
-| `TZ` | Múi giờ, để ngày mới bắt đầu đúng 0 giờ |
+| `TZ` | Múi giờ, để ngày mới bắt đầu đúng 0 giờ. Máy không chạy theo giờ Việt Nam thì lúc mở có dòng CẢNH BÁO |
 
 Các bước:
 1. Thuê máy chủ, cài Node 24. Trỏ tên miền về IP của nó.
 2. Ở máy nhà: `node dong-goi.js`, chép thư mục `dist/live` lên máy chủ. Gói này không có công cụ Dev.
 3. Tạo `may-chu.env` như trên, rồi `node server.js --tao-admin <tên>`.
 4. Cài phần lo HTTPS ở phía trước, chuyển tới `http://127.0.0.1:8123` và giữ nguyên tên miền (header `Host`).
-5. Cho `node server.js` tự chạy lại khi máy khởi động (systemd hoặc pm2), chạy bằng tài khoản thường, không dùng root.
+5. Cho máy chủ tự chạy lại khi sập hay khi máy khởi động, xem "Tự chạy lại bằng systemd" bên dưới. Không chạy bằng root.
 6. Tường lửa: chỉ mở cổng HTTPS (Cloudflare Tunnel thì không cần mở cổng nào). Không mở 8123.
 7. Bật sao lưu tự động (`SAO_LUU_GIO=24`, mục 5). Đặt việc chép `sao-luu` sang máy khác. Mỗi tháng thử `--thu-khoi-phuc`.
+
+### Tự chạy lại bằng systemd
+Trên máy chủ Linux, gói đã chép vào `/srv/omegavi/live`, tệp mẫu `docs/omegavi.service` chép vào `/tmp`:
+```
+sudo useradd --system --home-dir /srv/omegavi --shell /usr/sbin/nologin omegavi
+sudo install -d -o omegavi -g omegavi -m 700 /srv/omegavi/data
+sudo chown -R root:omegavi /srv/omegavi/live
+sudo chmod -R u=rwX,g=rX,o= /srv/omegavi/live
+sudo cp /tmp/omegavi.service /etc/systemd/system/
+sudo systemctl daemon-reload
+sudo systemctl enable --now omegavi
+```
+Node không nằm ở `/usr/bin/node` (gõ `command -v node` để xem) thì sửa dòng `ExecStart`. Đừng dùng Node nằm trong thư mục nhà: dịch vụ không thấy thư mục đó.
+
+- Xem đang chạy không: `systemctl status omegavi`. Xem chữ máy chủ in ra: `journalctl -u omegavi -n 50`.
+- Lệnh tay (tạo quản trị, sao lưu) chạy bằng đúng tài khoản đó: `cd /srv/omegavi/live && sudo -u omegavi env OMEGAVI_DATA=/srv/omegavi/data node server.js --tao-admin <tên>`.
+- Cập nhật: chép gói mới, chạy lại hai lệnh `chown`, `chmod`, rồi `sudo systemctl restart omegavi`. Ai đang mở trang thì thấy báo **Có bản mới, tải lại trang** trong khoảng một phút, chỉ khi không có ván dở.
+
+### Kiểm sức khỏe
+`https://ten-mien-cua-ban.com/api/suckhoe` đọc thử cơ sở dữ liệu: ổn thì trả mã 200 và `{"trangThai":"on"}`, hỏng thì mã 503 và `{"trangThai":"hong"}`. Khai địa chỉ này cho dịch vụ gọi thử trang (loại miễn phí là đủ), mỗi phút một lần, báo khi khác 200. Mỗi mạng gọi được 30 lần mỗi phút.
 
 Đổi máy chủ: dừng máy cũ, chép thư mục dữ liệu và `may-chu.env` sang máy mới, trỏ tên miền về IP mới. Danh sách kiểm và chi phí: `docs/phong-thu.md`.
 
