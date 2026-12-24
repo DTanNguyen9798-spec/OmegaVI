@@ -82,6 +82,55 @@ test('DEV: người xin mất quyền thì không duyệt được; hạn mức 
   assert.equal(m.app.q("SELECT so FROM pt_chip WHERE ai = 'nv_quanly'").get().so, 2000);
 });
 
+test('DEV: giao chip đơn chờ của cửa hàng cũng cộng dồn và chờ người thứ hai', async t => {
+  const m = await mo(t, taoDev, { canDuyet: 1000 }), p = await m.nguoi('khach_a'), a = await m.quan('sep'), b = await m.quan('nv_quanly', 'quanly'), dau = m.chip(p);
+  const don = chip => Number(m.app.q("INSERT INTO ch_don(at, pid, key, goi, ten, chip, gia, dau) VALUES(?, ?, ?, 'thu', 'Thử', ?, 99, 'cho')").run(Date.now(), p.id, khoa(), chip).lastInsertRowid);
+  const giao = (d, duyet = true) => a('POST', 'admin/ch/cho', { don: d, duyet, reason: 'thử giao' });
+  assert.equal((await giao(don(600))).st, 200); assert.equal(m.chip(p), dau + 600);
+  const d = don(400), r = await giao(d); assert.equal(r.st, 409, 'chia nhỏ qua cửa hàng'); assert.ok(r.j.choDuyet); assert.equal(m.chip(p), dau + 600);
+  assert.equal(m.app.q('SELECT COUNT(*) n FROM ch_xl WHERE don = ?').get(d).n, 0);
+  assert.equal((await b('POST', 'admin/pt/duyet', { id: r.j.choDuyet, ok: true })).st, 200); assert.equal(m.chip(p), dau + 1000);
+  assert.equal((await giao(don(5000), false)).st, 200, 'hủy đơn không cộng chip nên không cần duyệt');
+});
+
+test('DEV: "đặt đúng số" không cộng quá số đã xin; lệnh đã áp dụng không duyệt lại; nhiều người nhận và gửi song song không lách được', async t => {
+  const m = await mo(t, taoDev, { canDuyet: 1000 }), p = await m.nguoi('khach_a'), a = await m.quan('sep'), b = await m.quan('pho'), dau = 500;
+  m.app.q("UPDATE players SET w = json_set(w, '$.chip', 500) WHERE id = ?").run(p.id);
+  const gui = (x, key = khoa()) => a('POST', 'admin/qt/chinh', { id: p.id, dv: 'chip', reason: 'thử lách', key, ...x }), duyet = (id, ok = true) => b('POST', 'admin/pt/duyet', { id, ok });
+  // Xin dat dung khi vi con day (cong 1000), roi rut can vi truoc khi duyet: khong duoc cong nhieu hon 1000
+  const id = (await gui({ viec: 'dat', so: dau + 1000 })).j.choDuyet; assert.ok(id);
+  assert.equal((await gui({ viec: 'tru', so: dau })).st, 200); assert.equal((await duyet(id)).st, 409); assert.equal(m.chip(p), 0);
+  assert.equal(m.app.q('SELECT tt FROM pt_duyet WHERE id = ?').get(id).tt, 'cho'); assert.equal((await duyet(id, false)).st, 200);
+  // Lenh cho roi sang ngay sau gui lai cung khoa va qua: duyet lenh cu khong cong them, khong ghi la da duyet
+  assert.equal((await gui({ viec: 'cong', so: 600 })).st, 200); const k = khoa(), cu = (await gui({ viec: 'cong', so: 500 }, k)).j.choDuyet; assert.ok(cu);
+  m.app.q('DELETE FROM pt_tu').run(); assert.equal((await gui({ viec: 'cong', so: 500 }, k)).st, 200);
+  assert.equal((await duyet(cu)).st, 409); assert.equal(m.chip(p), 1100); assert.equal(m.app.q('SELECT tt FROM pt_duyet WHERE id = ?').get(cu).tt, 'cho');
+  // Chia nho cho nhieu nguoi, gui cung luc: tong qua duoc luon duoi muc
+  m.app.q('DELETE FROM pt_tu').run(); const ds = []; for (let i = 0; i < 4; i++) ds.push(await m.nguoi(`nhan_${i}`));
+  const l = await Promise.all(Array.from({ length: 12 }, (_, i) => gui({ id: ds[i % 4].id, viec: 'cong', so: 300 })));
+  assert.equal(l.filter(r => r.st === 200).length, 3); assert.equal(l.filter(r => r.st === 409).length, 9); assert.equal(ds.reduce((x, d) => x + m.chip(d) - blank().chip, 0), 900);
+  // Duyet song song: ap dung mot lan
+  const c = l.find(r => r.st === 409).j.choDuyet, tong = () => ds.reduce((x, d) => x + m.chip(d), 0), truoc = tong();
+  assert.deepEqual((await Promise.all([1, 2, 3, 4].map(() => duyet(c)))).map(r => r.st).sort(), [200, 400, 400, 400]); assert.equal(tong(), truoc + 300);
+});
+
+test('DEV: chỉ có một quản trị thì nói rõ; người duyệt vừa tạo hay vừa đổi vai thì cảnh báo', async t => {
+  const m = await mo(t, taoDev, { canDuyet: 1000 }), p = await m.nguoi('khach_a'), a = await m.quan('sep');
+  const xin = () => a('POST', 'admin/qt/chinh', { id: p.id, viec: 'cong', dv: 'chip', so: 2000, reason: 'thử một mình', key: khoa() });
+  const canhBao = () => m.app.q("SELECT COUNT(*) n FROM canh_bao WHERE khoa LIKE '%duyet_moi:%'").get().n;
+  let r = await xin(); assert.match(r.j.error, /chưa có ai khác/); assert.equal((await a('GET', 'admin/pt')).j.motMinh, true);
+  const ht = await m.quan('sep_2', 'hotro'); assert.equal((await a('GET', 'admin/pt')).j.motMinh, true, 'Hỗ trợ không duyệt được'); assert.equal((await ht('GET', 'admin/pt')).j.motMinh, false);
+  m.app.q("UPDATE admins SET vai = 'quanly' WHERE key = 'sep_2'").run(); assert.equal((await a('GET', 'admin/pt')).j.motMinh, false);
+  assert.equal((await ht('POST', 'admin/pt/duyet', { id: r.j.choDuyet, ok: true })).st, 200); assert.equal(canhBao(), 1, 'tài khoản mới tạo');
+  // Tai khoan da lau: khong bao; vua doi vai: bao
+  const that = Date.now; try {
+    Date.now = () => that() + 2 * 864e5; const c = m.khach(), d = m.khach(); for (const [x, ten] of [[c, 'sep'], [d, 'sep_2']]) assert.equal((await x('POST', 'admin/login', { name: ten, pass: MK })).st, 200);
+    const lam = async () => { const y = await c('POST', 'admin/qt/chinh', { id: p.id, viec: 'cong', dv: 'chip', so: 2000, reason: 'thử lần nữa', key: khoa() }); assert.doesNotMatch(y.j.error, /chưa có ai khác/); assert.equal((await d('POST', 'admin/pt/duyet', { id: y.j.choDuyet, ok: true })).st, 200); };
+    await lam(); assert.equal(canhBao(), 1);
+    assert.equal((await c('POST', 'admin/pt/vai', { ten: 'sep_2', vai: 'chu', reason: 'nâng quyền' })).st, 200); await lam(); assert.equal(canhBao(), 2);
+  } finally { Date.now = that; }
+});
+
 test('LIVE không đổi: lệnh lớn áp ngay, không có đường duyệt hay bảng mới', async t => {
   const m = await mo(t, create, { canDuyet: 10 }), p = await m.nguoi('khach_a'), a = await m.quan('sep'), dau = m.chip(p);
   assert.equal((await a('POST', 'admin/qt/chinh', { id: p.id, viec: 'cong', dv: 'chip', so: 5e7, reason: 'thử live', key: khoa() })).st, 200);

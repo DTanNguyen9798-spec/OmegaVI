@@ -20,6 +20,7 @@ C. Các trò còn lại: đối chiếu đặc tả và dựng hình mới, mỗ
 7. Cập nhật `HUONG-DAN.md` và `README.md` cho khớp code.
 
 ## Chờ bạn
+- Duyệt hai người (DEV): nếu chỉ có một quản trị thì lệnh cộng từ 10 triệu không ai duyệt được. Cần bạn tạo thêm tài khoản cho **một người khác** (`node dev.js tao-admin <tên>`); một người giữ cả hai tài khoản thì bước duyệt mất tác dụng. Cũng cần bạn chọn: có đưa món đổi thưởng loại chip vào hạn mức và bước duyệt không (hiện Quản lý tạo được món 1 điểm đổi rất nhiều chip). Chi tiết: `docs/phong-thu.md`.
 - Sâm Lốc vẫn ở nhánh `claude/samloc-chua-dat`, CHƯA gộp. Đã thử dạy máy mô phỏng cho Sâm: người đánh đơn giản còn khoảng 88-91%, nhưng người giỏi đo được 97,7% ±5,2 và 99,5% ±5,2 (mỗi số 4.000 ván), chưa chứng minh được dưới 100% nên dừng. Bản thử ở commit WIP nhánh `viec-may-sam` (chỉ có trên máy phiên cloud, chưa push). Chọn: hạ hệ số trả, dạy máy tiếp rồi đo mẫu lớn hơn, hoặc bỏ trò.
 - Tiến Lên và Đếm Lá: máy mới đã gộp, ăn lại giảm mạnh nhưng CHƯA chứng minh được dưới 100% với người chơi giỏi nhất (xem số đo ở mục "Đo máy bài"). Hũ của hai trò tạm khóa trong code (`CAM_HU` ở `g/tile.js`).
 - Ba trò Thị Trấn Bụi Đỏ, Mỏ Vàng, Xưởng Kẹo đang dùng con rồng làm nhân vật đứng cạnh khung (từ commit `edc4e11`), lệch `docs/thiet-ke-slot.md` (gấu mèo, chuột chũi, thợ ong). Hình cũ còn đó nhưng là kiểu mắt to, trái yêu cầu phong cách người lớn, nên CHƯA trả lại. Chọn: dựng nhân vật mới, trả hình cũ, hay giữ rồng.
@@ -133,3 +134,4 @@ Tự học đo thử (cấp 3, tự đấu 20.000 ván, rồi đo lại 20.000 v
 
 Thời gian nghĩ trên máy phiên cloud (Node): cấp 1 đến 3 dưới 1 ms mỗi nước, Tiến Lên cấp 4 khoảng 10 ms, Phỏm cấp 4 khoảng 15 ms và cấp 5 khoảng 50 ms (trung bình). Chưa đo trên điện thoại.
 - Quản trị DEV: Hỗ trợ dùng trang hỗ trợ, xem đơn, khóa mua (không mở); Kế toán xem đơn và phát chip; Quản lý thêm duyệt, hoàn đơn, đổi mức phát; đổi gói chip chỉ Chủ (bảng ở `docs/phong-thu.md`). Cộng từ 10 triệu chip hay điểm một ngày cần người thứ hai (Chủ hoặc Quản lý) duyệt; LIVE không đổi.
+- Review duyệt hai người (Opus, 24/12): vá ba chỗ lách (giao chip đơn chờ cửa hàng không bị tính; "đặt đúng số" cộng nhiều hơn số đã xin lúc duyệt; duyệt lại lệnh đã áp dụng). Người duyệt vừa tạo hay đổi vai trong 24 giờ chỉ cảnh báo, không chặn. Test bắn cá ở trình duyệt chập chờn khi máy nặng tải: bộ chờ của test nay đợi hết câu trả lời.

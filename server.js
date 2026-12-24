@@ -580,8 +580,8 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
     try { out = r.role === 'public' ? await run() : await tx(run); } // viec cho luong phu thi chay sau khi giao dich da dong
     catch (e) {
       if (!e.canDuyet) throw e; // DEV: lenh cong lon da bi huy, ghi lai cho nguoi thu hai duyet
-      const id = tx(() => pt.xinDuyet(c, e.canDuyet));
-      throw new Err(409, `Lệnh cộng lớn: chưa áp dụng, đã ghi chờ người thứ hai duyệt (lệnh #${id}, xem mục Bảo vệ).`, { choDuyet: id });
+      const { id, coNguoi } = tx(() => pt.xinDuyet(c, e.canDuyet));
+      throw new Err(409, `Lệnh cộng lớn: chưa áp dụng, đã ghi chờ người thứ hai duyệt (lệnh #${id}, xem mục Bảo vệ).${coNguoi ? '' : ' Hiện chưa có ai khác đủ quyền duyệt: cần thêm một tài khoản quản trị cho người thứ hai.'}`, { choDuyet: id });
     }
     if (!res.headersSent) send(res, 200, out); // hinh, CSV va duong SSE cua Casino Live tu gui lay
   }
