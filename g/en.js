@@ -1,5 +1,6 @@
 // Tieng Anh: dich chu dang hien tren trang. Ma tro choi van viet tieng Viet; tep nay thay chu sau khi trang ve xong.
-// Moi dong: tieng Viet|English. So trong cau viet la #, giu dung thu tu. Cau ghep thi dich tung ve.
+// Moi dong: tieng Viet|English. So trong cau viet la #, giu dung thu tu. Cau ghep thi dich tung ve. @ la ten hoac la bai.
+// Ngon ngu khac: moi thu tieng mot tep g/ngu<ma>.js cung khoa voi bang nay, chi tai khi nguoi choi chon. Them dong o day thi them vao moi tep do.
 const EN_TU = `
 Tiến Lên Đếm Lá|Tien Len Card Count
 Đếm lá|Card count
@@ -116,7 +117,7 @@ Chưa trúng|No win
 # Tiền cổ|# Old coins
 # Quạt trầm|# Sandalwood fans
 Tượng Thần Tài thay được mọi hình, đường có Thần Tài thay hình được nhân đôi.|The Wealth God stands in for any symbol, and a line it completes pays double.
-243 cách trúng|243 ways to win
+# cách trúng|# ways to win
 Ngọc bích|Jade disc
 Trống đồng|Bronze drum
 Đỉnh đồng|Bronze urn
@@ -263,7 +264,7 @@ Chip|Chips
 Một lượt vòng quay miễn phí mỗi ngày|One free wheel spin a day
 Chip chỉ để chơi, không quy đổi ra tiền|Chips are for play only and have no cash value
 Điểm và chip chỉ dùng trong game: không nạp, không rút, không đổi thưởng.|Points and chips are for play only: no deposits, no withdrawals, no prizes.
-Chỉ dành cho người từ 18 tuổi trở lên.|For players aged 18 and over only.
+Chỉ dành cho người từ # tuổi trở lên.|For players aged # and over only.
 Cấp #|Level #
 Ghé vịnh mỗi ngày|Visit the bay daily
 Điểm danh nhận # điểm|Check in for # points
@@ -831,6 +832,16 @@ Hãy đăng nhập lại|Please log in again
 Đăng xuất|Log out
 Tên|Name
 Mật khẩu|Password
+Mật khẩu và tài khoản|Password and account
+Mật khẩu hiện tại|Current password
+Mật khẩu mới|New password
+Đổi mật khẩu|Change password
+Đổi xong, các máy khác sẽ bị đăng xuất.|Other devices will be signed out.
+Đã đổi mật khẩu.|Password changed.
+Gõ mật khẩu để xóa tài khoản|Enter your password to delete the account
+Xóa là mất hết chip, điểm và tiến độ, không lấy lại được.|All chips, points and progress will be lost. This cannot be undone.
+Xóa tài khoản|Delete account
+Đã xóa tài khoản.|Account deleted.
 Tên từ # ký tự, mật khẩu từ # ký tự.|Name: # characters or more. Password: # or more.
 Hãy nhớ mật khẩu: chưa có cách lấy lại.|Remember your password: it cannot be recovered yet.
 Chuyển tiến độ khách sang tài khoản này|Move guest progress to this account
@@ -1143,10 +1154,272 @@ Ong vàng chỉ ra ở cột #, #, #.|The golden bee appears only in columns #, 
 Trái trúng nổ, trái phía trên rơi xuống và trái mới lấp chỗ trống.|Winning fruit bursts, fruit above falls and new fruit fills the gaps.
 Hết dây trúng thì xong ván.|The round ends when no line wins.
 Hệ số theo từng lần nổ liên tiếp: x#, x#, x#, x#, x#, sau đó giữ x#.|Multiplier for each burst in a row: x#, x#, x#, x#, x#, then stays at x#.
+Chào @|Hello @
+Tới lượt @|@'s turn
+Yêu thích @|Favorite @
+Không chặn được @|This does not beat @
+Đánh @|Play @
+Bạn đánh @|You play @
+Bạn đánh @ và hạ bài|You play @ and meld
+@ đánh @|@ plays @
+@ đánh @ và hạ bài|@ plays @ and melds
+Bạn bỏ lượt|You pass
+@ bỏ lượt|@ passes
+Bạn bốc nọc|You draw
+@ bốc nọc|@ draws
+Bạn đang tính|You are thinking
+@ đang tính|@ is thinking
+Bạn về nhất|You come first
+@ về nhất|@ comes first
+Bạn ù|You have a full meld
+@ ù|@ has a full meld
+Bạn đánh|You play
+@ đánh|@ plays
+Bạn ăn @|You take @
+@ ăn @|@ takes @
+đôi @|pair of @
+ba con @|three @
+tứ quý @|four @
+sảnh @|straight @
+đôi thông @|pair run @
+# đôi thông|run of # pairs
+vừa nổ hũ ở|hit the jackpot in
+, nhận|, winning
+NỔ HŨ|JACKPOT
+Quảng cáo|Ad
+chip|chips
+Chỉ dành cho người từ # tuổi|For players aged # and over
+‹ Về sảnh|‹ Back to lobby
+Giới thiệu bạn bè|Refer a friend
+Đầu tư cùng chúng tôi (trò mô phỏng bằng chip)|Invest with us (a chip simulation game)
+Đầu tư cùng chúng tôi|Invest with us
+OmegaVI · Giới thiệu bạn bè|OmegaVI · Refer a friend
+OmegaVI · Đầu tư cùng chúng tôi|OmegaVI · Invest with us
+Mã giới thiệu (nếu có)|Referral code (optional)
+Số điện thoại|Phone number
+Thêm số để xác minh tài khoản sau này.|Add a number to verify your account later.
+Lưu số|Save number
+Nhập số mới để đổi|Enter a new number to change it
+đã xác minh|verified
+chưa xác minh.|not verified.
+Gửi mã xác minh sẽ có sau.|Sending verification codes is coming later.
+Hoa hồng là chip trong trò chơi|Commission is in-game chips
+không bán|not sold
+không đổi ra tiền|not exchangeable for money
+không đổi quà.|not exchangeable for gifts.
+không đổi ra tiền.|not exchangeable for money.
+Mã của bạn|Your code
+Đường dẫn mời|Invite link
+Chép đường dẫn|Copy link
+Đã chép|Copied
+Người giới thiệu bạn|You were referred by
+Chương trình đang tạm dừng.|The programme is paused.
+Hoa hồng của bạn đang bị khóa.|Your commission is locked.
+Chờ nhận|Pending
+Cấp|Rank
+Thành viên|Member
+Đồng|Bronze
+Bạc|Silver
+Vàng|Gold
+Kim Cương|Diamond
+Lên Đồng|To reach Bronze
+Lên Bạc|To reach Silver
+Lên Vàng|To reach Gold
+Lên Kim Cương|To reach Diamond
+Đội của bạn (# ngày)|Your team (# days)
+Tầng # (F#)|Level # (F#)
+F# hoạt động|Active F#
+Doanh số nhóm|Group volume
+cần # F# hoạt động (còn thiếu #) và doanh số nhóm # (còn thiếu #).|you need # active F# (# more) and group volume of # (# more).
+F# hoạt động là F# cược hợp lệ từ # chip.|An active F# is an F# with valid bets of at least # chips.
+Bạn đang ở cấp cao nhất.|You are at the highest rank.
+Cược hợp lệ # ngày|Valid bets, # days
+Chưa có ai nhập mã của bạn.|No one has used your code yet.
+Các cấp và mức hưởng|Ranks and rewards
+Hệ số|Factor
+Nhận tới|Earns down to
+Quản lý|Manager
+Trên cược hợp lệ|On valid bets
+Trên chip nhận từ sự kiện|On chips received from events
+không có|none
+Thưởng doanh số F# trong tháng|Monthly F# volume bonus
+Tối đa # chip mỗi ngày.|Up to # chips per day.
+Chỉ tính bàn do máy chủ rút kết quả (Casino Live).|Only tables where the server draws the result count (Live Casino).
+Sổ hoa hồng|Commission ledger
+Ngày|Date
+Khoản|Item
+Từ|From
+Tính trên|Calculated on
+Cược|Bet
+Chip nhận|Chips received
+Thưởng quản lý|Manager bonus
+Thưởng doanh số|Volume bonus
+Chưa có khoản nào.|Nothing yet.
+Đã nhận # chip vào ví.|# chips added to your wallet.
+Hãy đăng nhập ở sảnh (mục Tính năng) rồi mở lại trang này.|Log in from the lobby (Features section), then open this page again.
+Trò mô phỏng bằng chip|A simulation game played with chips
+không phải đầu tư thật|not a real investment
+Đồ thị mô phỏng # phút|#-minute simulated chart
+hiện tại #|now #
+Chỉ số mô phỏng (để xem|Simulated index (for display only
+không ảnh hưởng mức trả của gói):|does not affect package payouts):
+Các gói|Packages
+Đang tạm dừng bán.|Sales are paused.
+Gói Mầm|Sprout pack
+Gói Chồi|Shoot pack
+Gói Cây|Tree pack
+Giá # chip|Price # chips
+# kỳ|# periods
+mỗi kỳ # ngày|# day(s) per period
+mỗi kỳ # giờ|# hour(s) per period
+mỗi kỳ # phút|# minute(s) per period
+Trả # mỗi kỳ|Pays # per period
+thêm # kỳ cuối|plus # in the last period
+Tổng nhận #|Total payout #
+Chưa có gói nào đang mở.|No packages are open.
+Hợp đồng của bạn|Your contracts
+Nhận # chip đến hạn|Claim # chips due
+Gói|Package
+Đã nộp|Paid in
+Kỳ đã nhận|Periods received
+Đã nhận / tổng|Received / total
+Kỳ tới|Next period
+chờ nhận|ready to claim
+xong|done
+Bạn chưa đăng ký gói nào.|You have not signed up for any package.
+Không hủy giữa chừng được.|It cannot be cancelled midway.
+Đăng ký @ giá @ chip?|Sign up for @ at @ chips?
+Đã đăng ký @.|Signed up for @.
+Gói này đang tạm dừng.|This package is paused.
+Gói đã hết suất, hãy quay lại sau.|This package is sold out, please come back later.
+Chưa tới hạn trả.|No payment is due yet.
+Chưa có hoa hồng để nhận.|There is no commission to claim.
+Hoa hồng của tài khoản này đang bị khóa.|Commission on this account is locked.
+Mã giới thiệu không đúng.|Wrong referral code.
+Kiểm tra lại, hoặc để trống ô này.|Check it, or leave this field empty.
+Mỗi người giữ tối đa # hợp đồng @ cùng lúc.|Each player can hold at most # @ contracts at a time.
+Mã giới thiệu và hoa hồng|Referral code and commission
+Mã giới thiệu không đúng. Kiểm tra lại, hoặc để trống ô này.|That referral code is not valid. Check it, or leave the box empty.
+Hoa hồng là chip trong trò chơi: không bán, không đổi ra tiền, không đổi quà.|Commission is in-game chips: not for sale, not exchangeable for money or prizes.
+Mã giới thiệu của bạn|Your referral code
+Sao chép mã|Copy code
+Sao chép đường dẫn mời|Copy invite link
+Đã sao chép|Copied
+Không sao chép được, hãy bôi đen để chép|Could not copy, select the text instead
+Tổng hoa hồng|Total commission
+Cấp của bạn|Your rank
+Người bạn giới thiệu|People you invited
+Trạng thái|Status
+Hoa hồng bạn nhận|Your commission
+Chưa được tính vì cùng địa chỉ mạng|Not counted: same network address
+Hoạt động|Active
+Chưa hoạt động|Not active yet
+Hoa hồng theo nguồn|Commission by source
+Nguồn|Source
+Từ F#|From F#
+Tổng cộng|Grand total
+Đội của bạn trong # ngày|Your team, last # days
+Tầng #|Level #
+Các cấp bậc|All ranks
+Bạn đang ở cấp này|This is your rank
+Bạn đã qua cấp này|You have passed this rank
+Còn thiếu # F# hoạt động|# more active F# needed
+Còn thiếu # doanh số nhóm|# more team volume needed
+Đã đủ điều kiện|Requirements met
+Điều kiện|Requirements
+Từ # F# hoạt động|At least # active F#
+Doanh số nhóm từ #|Team volume of at least #
+Không cần điều kiện|No requirements
+Quyền lợi|Benefits
+Hoa hồng trên cược|Commission on bets
+Hoa hồng trên chip quà|Commission on gift chips
+Không có hoa hồng trên cược|No commission on bets
+Thưởng quản lý #% hoa hồng của F#|Manager bonus: #% of your F# commission
+F# hoạt động là F# cược hợp lệ từ # chip trong # ngày.|An active F# is an F# with at least # chips of valid bets in # days.
+Lên cấp ngay khi đủ. Không còn đủ thì được giữ # ngày rồi xuống một bậc.|You rank up as soon as you qualify. If you stop qualifying you keep the rank for # days, then drop one step.
+Thưởng doanh số F# trong tháng, cấp nào cũng được|Monthly F# sales bonus, for every rank
+Đạt # thưởng # chip|Reach # for # chips
+Chưa có mốc thưởng.|No bonus steps yet.
+Doanh số F# tháng này|F# volume this month
+Còn # nữa đến mốc kế tiếp|# more to the next step
+Chỉ lấy mốc cao nhất đạt được, không cộng dồn.|Only the highest step reached counts; steps do not add up.
+Tối đa # chip mỗi ngày cho mỗi người.|At most # chips per person per day.
+Cả hệ thống tối đa # chip mỗi ngày.|At most # chips per day across the whole system.
+Vượt trần thì phần dư có thể không được trả.|Anything above a cap may not be paid.
+Mỗi khoản làm tròn xuống đến chip nguyên.|Each item is rounded down to whole chips.
+Chỉ tính cược ở bàn do máy chủ rút kết quả và chip quà sự kiện.|Only bets at server-drawn tables and event gift chips count.
+Chip quà|Gift chips
+Hãy đăng nhập ở sảnh, mục Tính năng, rồi mở lại trang này.|Sign in from the lobby menu, then open this page again.
+Trò mô phỏng bằng chip, không phải đầu tư thật, không đổi ra tiền.|A simulation with chips, not a real investment, never exchangeable for money.
+Chỉ số mô phỏng (để xem, không ảnh hưởng mức trả của gói)|Simulated index (for display only, does not change plan payouts)
+# kỳ, mỗi kỳ # ngày|# periods of # days each
+# kỳ, mỗi kỳ # giờ|# periods of # hours each
+# kỳ, mỗi kỳ # phút|# periods of # minutes each
+Trả # mỗi kỳ, thêm # kỳ cuối|Pays # per period, plus # in the last one
+Đại lý và mã khuyến mãi|Agents and promo codes
+Đại lý và mã khuyến mãi ›|Agents and promo codes ›
+‹ Giới thiệu bạn bè|‹ Invite friends
+Mọi con số là chip trong trò chơi: không bán, không đổi ra tiền.|All numbers are in-game chips: not for sale, not exchangeable for money.
+Mã dành cho bạn|Codes for you
+Mã|Code
+Bộ|Set
+Hạn|Expires
+Chưa có mã nào.|No codes yet.
+Đổi mã ở sảnh, mục Sự kiện, ô nhập mã.|Redeem codes in the lobby, under Events, in the code box.
+Tài khoản này chưa phải đại lý. Lên cấp giới thiệu hoặc được quản trị chỉ định thì mục đại lý sẽ mở.|This account is not an agent yet. The agent section opens when you rank up or an admin appoints you.
+Quản trị đang khóa quyền tạo mã của bạn.|An admin has locked your right to create codes.
+Bộ mã được dùng|Code sets you can use
+Chưa có bộ nào dành cho bạn.|No sets for you yet.
+Mỗi lượt đổi được # chip|Each use gives # chips
+Mỗi lượt đổi được # điểm|Each use gives # points
+Mỗi lượt đổi được # lượt quay|Each use gives # spins
+Bạn đã tạo # trên # mã. Còn tạo được # mã.|You created # of # codes. You can create # more.
+Chỉ người trong nhánh của bạn đổi được.|Only people in your branch can redeem these.
+Số mã|Codes
+Lượt mỗi mã|Uses per code
+Riêng cho (tên)|Only for (name)
+Tạo mã|Create codes
+Đã tạo # mã.|# codes created.
+Mã bạn đã tạo|Your codes
+Đã đổi|Used
+Riêng cho|Only for
+Quản trị đã khóa|Locked by admin
+Chưa tạo mã nào.|You have not created any codes.
+Đã lưu.|Saved.
+Doanh thu nhánh|Branch revenue
+Đến|To
+Đang xem nhánh của|Viewing the branch of
+Về nhánh của tôi|Back to my branch
+Người trong nhánh|People in branch
+Chip đã dùng|Chips used
+Chip thu về|Chips kept
+Hoa hồng trong kỳ|Commission in period
+Chip phát qua mã|Chips given by codes
+Chip đã dùng là tổng chip đặt cược. Chip thu về là chip đã dùng trừ chip trả thưởng, có thể âm.|Chips used is the total wagered. Chips kept is chips used minus chips paid out, and can be negative.
+Ván chơi một mình do trình duyệt báo lên, chỉ để tham khảo.|Solo rounds are reported by the browser and are for reference only.
+Tầng|Level
+Số người|People
+Người được giới thiệu trực tiếp|People you invited directly
+Đại lý cấp con|Sub-agents
+Theo thời gian|Over time
+Thời gian|Period
+Chip đã dùng trong kỳ|Chips used in period
+Chip đã dùng từ trước tới nay|Chips used all time
+Cả nhánh trong kỳ|Whole branch in period
+Xem nhánh|View branch
+Chưa có ai.|Nobody yet.
+Chưa có ván nào trong khoảng này.|No rounds in this period.
+Bạn đã dùng hết lượt của bộ mã này.|You have used up your uses for this code set.
+Tài khoản này chưa phải đại lý.|This account is not an agent.
+Người này không thuộc nhánh của bạn.|This person is not in your branch.
 `;
-const NGU = (() => { try { return localStorage.getItem('omegavi_lang') === 'en' ? 'en' : 'vi'; } catch { return 'vi'; } })();
+const NGU_DS = [['vi', 'Tiếng Việt'], ['en', 'English'], ['zhcn', '简体中文', 'zh-Hans'], ['zhtw', '繁體中文', 'zh-Hant'], ['hi', 'हिन्दी'], ['es', 'Español'], ['fr', 'Français'], ['ar', 'العربية'], ['bn', 'বাংলা'], ['pt', 'Português'],
+  ['ru', 'Русский'], ['id', 'Bahasa Indonesia'], ['ja', '日本語'], ['de', 'Deutsch'], ['ko', '한국어'], ['th', 'ไทย'], ['nl', 'Nederlands'], ['pap', 'Papiamentu']];
+// Chua chon (hoac ma la) thi tieng Viet
+const NGU = (() => { try { const v = localStorage.getItem('omegavi_lang'); return NGU_DS.some(x => x[0] === v) ? v : 'vi'; } catch { return 'vi'; } })();
 const DAU = /[À-ÖØ-öø-ÿĂăĐđĨĩŨũƠơƯưẠ-ỹ]/, SO = /\d+(?:[.,]\d+)*/g;
 const enSo = n => n.replace(/[.,]/g, (c, i) => /^\d{3}(?!\d)/.test(n.slice(i + 1)) && c === '.' ? ',' : '.');
+const GIU_SO = /^(es|fr|pt|ru|id|de|nl|pap)$/, daDich = new Set(); // cac thu tieng nay viet so nhu tieng Viet: 1.250 va 1,95
 const enMap = new Map(EN_TU.trim().split('\n').map(l => { const i = l.indexOf('|'); return [l.slice(0, i), l.slice(i + 1)]; }));
 const enBai = s => s.replace(/^đôi thông/, 'pair run').replace(/^đôi (.+)/, 'pair of $1').replace(/^ba con (.+)/, 'three $1').replace(/^tứ quý/, 'four').replace(/^sảnh/, 'straight').replace(/^(\d+) đôi thông.*/, 'run of $1 pairs');
 const EN_MAU = [
@@ -1158,6 +1431,8 @@ const EN_MAU = [
   [/^Yêu thích (.+)$/, (_, a) => `Favorite ${enDich(a)}`],
   [/^Đến (\d\d)-(\d\d)-(\d{4})$/, (_, d, m, y) => `Until ${y}-${m}-${d}`],
   [/^Chào (.+)$/, (_, a) => `Hello ${a}`],
+  [/^Đăng ký (.+) giá ([\d.]+) chip\?$/, (_, g, n) => `Sign up for ${enDich(g)} at ${enSo(n)} chips?`],
+  [/^Đã đăng ký (.+?)\.$/, (_, g) => `Signed up for ${enDich(g)}.`],
   [/^Tới lượt (.+)$/, (_, a) => `${enDich(a)}'s turn`],
   [/^Không chặn được (.+)$/, (_, a) => `This does not beat ${enBai(a)}`],
   [/^Đánh (.+)$/, (_, a) => `Play ${enBai(a)}`],
@@ -1180,16 +1455,38 @@ function enTra(s) {
   const so = [], k = s.replace(SO, n => { so.push(n); return '#'; });
   const cham = k.endsWith('.') ? enMap.get(k.slice(0, -1)) : enMap.get(k + '.')?.slice(0, -1);
   const e = enMap.get(k) ?? (cham && k.endsWith('.') ? cham + '.' : cham);
-  if (e !== undefined) { let i = 0; return e.replace(/#/g, () => enSo(so[i++] ?? '')).replace(/(^|[^\d.,])1 (chip|spin|point|card|round|wave|pearl|shot|trap|game)s\b/g, '$11 $2'); }
+  if (e !== undefined) {
+    let i = 0; const v = e.replace(/#/g, () => GIU_SO.test(NGU) ? so[i++] ?? '' : enSo(so[i++] ?? ''));
+    return NGU === 'en' || NGU === 'vi' ? v.replace(/(^|[^\d.,])1 (chip|spin|point|card|round|wave|pearl|shot|trap|game)s\b/g, '$11 $2') : v;
+  }
   if (/[:!]$/.test(s)) { const v = enTra(s.slice(0, -1)); if (v) return v + s.slice(-1); }
   if (s.startsWith('· ')) { const v = enTra(s.slice(2)); return v && '· ' + v; }
+  if (NGU !== 'en' && NGU !== 'vi') return mauTra(s);
   for (const [r, f] of EN_MAU) { const m = r.exec(s), v = m && f(...m); if (v) return v; }
   return null;
 }
+// Ngon ngu khac tieng Anh: cau co ten, la bai tra theo cac khoa co @ trong bang (khoa cu the hon xet truoc)
+let mauDs;
+function mauTra(s) {
+  mauDs ??= [...enMap].filter(([k]) => k.includes('@')).sort((a, b) => b[0].replace(/@/g, '').length - a[0].replace(/@/g, '').length).map(([k, v]) => {
+    const p = k.split('@').map(x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+    const dau = k.startsWith('@ ') ? '(Mèo Mun|Bác Cú|Khỉ Tếu|Khỉ Tí|Cáo Lém|Bảy Phong|Út Diễm|Năm Khôi)' : null;
+    return [new RegExp('^' + p.map((x, i) => i ? (i === 1 && dau ? dau : '((?:(?![.!?:] ).)+?)') + x : x).join('') + '(\\.?)$'), v];
+  });
+  const la = /^(đôi thông|đôi|ba con|tứ quý|sảnh) /;
+  for (const [r, v] of mauDs) {
+    const m = r.exec(s);
+    if (m) { let i = 1; return v.replace(/@/g, () => { const x = m[i++]; return la.test(x) ? mauTra(x) ?? x : enDich(x); }) + m[m.length - 1]; }
+  }
+  const n = /^(Mèo Mun|Bác Cú|Khỉ Tếu|Khỉ Tí|Cáo Lém|Bảy Phong|Út Diễm|Năm Khôi|Bạn): (.+)$/.exec(s), x = n && enTra(n[2]);
+  return x ? `${enDich(n[1])}: ${x}` : null;
+}
 function enDich(s) {
   if (!DAU.test(s) && !/\b(chip|Con|Cua|Hoa sen|Nai|Quay|Xem)\b|^N\d$/.test(s)) return s;
+  // Chu da dich co the co dau (Phap, Duc...): khong dich lai, neu khong MutationObserver quay vong
+  if (daDich.has(s.trim())) return s;
   const [, a, t, b] = /^(\s*)([\s\S]*?)(\s*)$/.exec(s), gon = t.replace(/\s+/g, ' '), ca = enTra(gon);
-  if (ca !== null) return a + ca + b;
+  if (ca !== null) { if (NGU !== 'en') daDich.add(ca.trim()); return a + ca + b; }
   for (const cat of [' · ', /(?<=[.!?]) (?=\S)/, ': ', ', ']) {
     const p = gon.split(cat);
     if (p.length > 1) return a + p.map(enDich).join(typeof cat === 'string' ? cat : ' ') + b;
@@ -1197,8 +1494,8 @@ function enDich(s) {
   if (DAU.test(gon)) (window.enThieu ??= new Set()).add(gon);
   return s;
 }
-if (NGU === 'en') {
-  document.documentElement.lang = 'en';
+// Dich ca trang roi canh moi thay doi
+function nguBat() {
   const TT = ['aria-label', 'placeholder', 'title', 'data-t'];
   const chu = n => { const p = n.parentNode; if (!p || /^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName) || p.closest?.('[data-goc]')) return; const v = enDich(n.data); if (v !== n.data) n.data = v; };
   const the = e => { for (const k of TT) if (e.hasAttribute(k)) { const o = e.getAttribute(k), v = enDich(o); if (v !== o) e.setAttribute(k, v); } };
@@ -1211,6 +1508,29 @@ if (NGU === 'en') {
   quet(document.body);
   new MutationObserver(l => l.forEach(m => m.type === 'characterData' ? chu(m.target) : m.type === 'attributes' ? the(m.target) : m.addedNodes.forEach(quet)))
     .observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: TT });
+  const hoi = window.confirm; if (hoi) window.confirm = s => hoi.call(window, enDich(String(s)));
   for (const k of ['fillText', 'strokeText']) { const goc = CanvasRenderingContext2D.prototype[k]; CanvasRenderingContext2D.prototype[k] = function (s, ...r) { return goc.call(this, enDich(String(s)), ...r); }; }
+}
+// Tep g/ngu<ma>.js goi ham nay. Khoa nao tep chua co thi tam hien tieng Anh.
+function nguNap(bang) {
+  for (const l of bang.trim().split('\n')) { const i = l.indexOf('|'); enMap.set(l.slice(0, i), l.slice(i + 1)); }
+  mauDs = undefined;
+}
+if (NGU !== 'vi' && typeof document !== 'undefined') {
+  const de = document.documentElement;
+  de.lang = NGU_DS.find(x => x[0] === NGU)[2] ?? NGU;
+  if (NGU === 'en') nguBat();
+  else {
+    if (NGU === 'ar') {
+      de.dir = 'rtl';
+      // Ban choi, cot quay, la bai xep theo vi tri: giu trai sang phai, chi chu trong do tu chay theo tieng A Rap
+      const kieu = document.createElement('style');
+      kieu.textContent = '[dir=rtl] #dlg[class^="g-"] #body{direction:ltr}[dir=rtl] #dlg[class^="g-"] #body :is(h2,h3,p,li,label,span,small,button,td,th,.msg){unicode-bidi:plaintext}[dir=rtl] .ticker{direction:ltr}[dir=rtl] .ticker span{unicode-bidi:plaintext}[dir=rtl] .tuoi18{direction:ltr;unicode-bidi:isolate}';
+      document.head.append(kieu);
+    }
+    const tep = document.createElement('script');
+    tep.src = `g/ngu${NGU}.js`; tep.onload = nguBat;
+    document.head.append(tep);
+  }
 }
 function doiNgu(v) { try { localStorage.setItem('omegavi_lang', v); } catch {} location.reload(); }

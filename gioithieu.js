@@ -101,11 +101,16 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, lim, qt
   }
 
   // ---- So lieu ----
-  // Doanh so hop le mot ngay cua tung nguoi: moi van lay so nho hon giua chip dat va chip that su thang/thua
+  // Doanh so hop le mot ngay cua tung nguoi: moi van lay so nho hon giua chip dat va chip that su thang/thua.
+  // Tro nhieu buoc (va ban ca) ghi moi buoc mot dong, dat va tra nam khac dong: chi tinh o dong chot van (kq.live.done),
+  // lay tong dat ca van (kq.tong) doi voi tong nhan (ban ca: kq.thu). Van chua chot thi chua tinh; van xong tinh vao ngay chot
   function gomNgay(d) {
     const [a, b] = khoangNgay(d), o = new Map(), mot = pid => { let x = o.get(pid); if (!x) o.set(pid, x = { ds: 0, nhan: 0 }); return x; };
     if (coBang('lv_cuoc')) for (const x of q('SELECT pid, SUM(MIN(dat, ABS(tra - dat))) n FROM lv_cuoc WHERE tra IS NOT NULL AND hoan = 0 AND van >= ? AND van < ? GROUP BY pid').all(a, b)) mot(x.pid).ds += x.n;
-    if (coBang('choi_van')) for (const x of q('SELECT pid, SUM(MIN(dat, ABS(tra - dat))) n FROM choi_van WHERE kb IS NULL AND luc >= ? AND luc < ? GROUP BY pid').all(a, b)) mot(x.pid).ds += x.n;
+    if (coBang('choi_van')) for (const x of q(`SELECT pid, TOTAL(CASE
+        WHEN json_extract(kq, '$.nhieu') IS NULL THEN MIN(dat, ABS(tra - dat))
+        WHEN json_extract(kq, '$.live.done') AND json_extract(kq, '$.lai') IS NULL THEN MIN(json_extract(kq, '$.tong'), ABS(COALESCE(json_extract(kq, '$.thu'), tra - hu) - json_extract(kq, '$.tong')))
+        END) n FROM choi_van WHERE kb IS NULL AND luc >= ? AND luc < ? GROUP BY pid`).all(a, b)) mot(x.pid).ds += x.n;
     if (coBang('sk_nhan')) for (const x of q("SELECT pid, SUM(amount) n FROM sk_nhan WHERE reward = 'chip' AND at >= ? AND at < ? GROUP BY pid").all(a, b)) mot(x.pid).nhan += x.n;
     // Bang van cu bi don sau 30 ngay: chi tang, khong ghi de bang so nho hon
     for (const [pid, x] of o) q('INSERT INTO gt_ds VALUES(?, ?, ?, ?) ON CONFLICT DO UPDATE SET ds = MAX(ds, excluded.ds), nhan = MAX(nhan, excluded.nhan)').run(d, pid, x.ds, x.nhan);
@@ -190,10 +195,22 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, lim, qt
       const c0 = cau(), pid = c.player.id, m = tv(pid), den = ngayCua(Date.now()), tu = lui(den, 29), t = thanhTich(pid, c0.tyLe.length);
       const tang = []; let lop = [pid]; const thay = new Set(lop);
       for (let i = 0; i < c0.tyLe.length; i++) { lop = lop.flatMap(conCua).filter(x => !thay.has(x) && thay.add(x)); tang.push(lop.length); }
+      // Muc huong THAT cua tung cap, tinh dung nhu chot(): ti le tang x he so, chi toi so tang cua cap
+      const muc = (ds, k) => ds.map((x, i) => i < k.tang ? Math.round(x * k.heSo * 1e4) / 1e4 : 0);
+      // F1 gom ca nguoi chua duoc tinh (nghi tai khoan ao), de nguoi gioi thieu biet
+      const f1 = q('SELECT pid, nghi FROM gt_tv WHERE cha = ? ORDER BY pid').all(pid).map(x => {
+        const ds = ds1(x.pid, tu, den), chua = !!x.nghi && c0.chanCungMang;
+        return { ten: ten(x.pid), ds, chua, hoatDong: !x.nghi && ds >= Math.max(1, c0.f1Toi), hh: q('SELECT TOTAL(so) n FROM gt_so WHERE pid = ? AND tu = ? AND tang = 1').get(pid, x.pid).n };
+      });
+      const khoan = q('SELECT loai, tang, TOTAL(so) so FROM gt_so WHERE pid = ? GROUP BY loai, tang').all(pid);
+      const tong = dk => khoan.filter(dk).reduce((s, x) => s + x.so, 0);
       return {
-        bat: c0.bat, ma: m.ma, khoa: !!m.khoa, cha: m.cha == null ? null : ten(m.cha), cap: Math.min(m.cap, c0.cap.length - 1), ds: c0.cap, tyLe: c0.tyLe, tyLeNhan: c0.tyLeNhan, mocDs: c0.mocDs, tran: c0.tran, f1Toi: c0.f1Toi,
+        bat: c0.bat, ma: m.ma, khoa: !!m.khoa, cha: m.cha == null ? null : ten(m.cha), cap: Math.min(m.cap, c0.cap.length - 1),
+        ds: c0.cap.map(k => ({ ten: k.ten, f1: k.f1, nhom: k.nhom, ql: k.ql, cuoc: muc(c0.tyLe, k), nhan: muc(c0.tyLeNhan, k) })),
+        mocDs: c0.mocDs, tran: c0.tran, f1Toi: c0.f1Toi, giuNgay: c0.giuNgay,
         f1Du: t.f1, nhom: t.nhom, tang, cho: choNhan(pid).so, daNhan: q('SELECT TOTAL(so) n FROM gt_nhan WHERE pid = ?').get(pid).n,
-        f1: conCua(pid).slice(0, 100).map(x => ({ ten: ten(x), ds: ds1(x, tu, den) })),
+        f1, dsThang: q('SELECT pid FROM gt_tv WHERE cha = ? AND nghi = 0').all(pid).reduce((s, x) => s + ds1(x.pid, den.slice(0, 7) + '-01', den), 0),
+        nguon: { tang: Array.from({ length: Math.max(c0.tyLe.length, ...khoan.map(x => x.tang)) }, (_, i) => tong(x => x.tang === i + 1)), quanly: tong(x => x.loai === 'quanly'), doanhso: tong(x => x.loai === 'doanhso'), tong: tong(() => true) },
         so: q('SELECT s.ngay, s.loai, s.tu, s.tang, s.goc, s.so FROM gt_so s WHERE s.pid = ? ORDER BY s.id DESC LIMIT 50').all(pid).map(({ tu: x, ...s }) => ({ ...s, tu: s.tang === 1 ? ten(x) : '' })), // tang sau khong lo ten
       };
     }),
@@ -251,7 +268,7 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, lim, qt
   };
 
   return {
-    routes, kiemMa, dangKy,
+    routes, kiemMa, dangKy, cau,
     chot, chotGan, ganCha, // cho test
     file: p => Object.hasOwn(TEP, p) ? TEP[p] : null,
     html: (f, d) => f === 'index.html' ? d.replace('</body>', '<script src="gioithieu-sanh.js"></script></body>') : f === 'admin.html' ? d.replace('<a href="index.html">', '<a href="qt-gioithieu.html">Giới thiệu</a><a href="index.html">') : d,

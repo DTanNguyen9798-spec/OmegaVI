@@ -1,6 +1,7 @@
 // Chi ban DEV: noi ban bai dang mo voi trang quan tri cua Dev (dev/ban-may-chu.js). Nap sau dev/sanh.js va dev/banbai.js.
 // Gui trang thai ban theo nhip, ap lenh ep bai dung luc chia hoac rut, va nhuong luot may cho quan tri "tu danh".
-// Khong sua ma tro: chi boc cac ham toan cuc. Van bi ep danh dau g.devEp de phan hoc cua may bo qua.
+// Da dang nhap thi van do may chu giu (dev/choi.js): bai, lenh ep, luot quan tri deu xu ly o may chu; o day chi gui nhip, ve nhan va bao di tiep.
+// Phan con lai cua tep la cho khach, van con o trinh duyet. Khong sua ma tro: chi boc cac ham toan cuc. Van bi ep danh dau g.devEp de phan hoc cua may bo qua.
 (() => {
   const B = DEV_BAN, goc = { tlNew, tlRun, pmDeal, pmDraw, pmTake, pmMyTake, pdRut, poker: null };
   const may = (() => { try { let m = sessionStorage.getItem('devBanMa'); if (!m) sessionStorage.setItem('devBanMa', m = Math.random().toString(36).slice(2, 10)); return m; } catch { return Math.random().toString(36).slice(2, 10); } })();
@@ -17,7 +18,8 @@
       return x.status === 200 ? JSON.parse(x.responseText) : {};
     } catch { return {}; }
   }
-  const lay = (tro, loai, n) => goi('ban/lay', { ban: maBan(tro), loai, n });
+  const mc = tro => !!window.choiMayChu?.co() && !(w.live[tro] && !w.live[tro].done && !w.live[tro].may);
+  const lay = (tro, loai, n) => mc(tro) ? {} : goi('ban/lay', { ban: maBan(tro), loai, n });
   const laRut = (tro, n) => lay(tro, 'rut', n).rut || [];
   // Bo bai da xep theo lenh cho van sap chia; null neu khong co lenh
   function xep(tro, d, them) {
@@ -65,6 +67,7 @@
   }
   tlRun = them => {
     const g = tlState(), tro = tlKieu.khoa;
+    if (g?.may && !tlPhat) return clearTimeout(tlT); // dang doi ghe quan tri: nhip se goi di tiep
     if (!g || g.done || g.turn === 0 || !tuDanh(tro, g.turn)) return goc.tlRun(them);
     clearTimeout(tlT);
     tlT = hen(`${tro}|${maTl(g)}`, () => { if ($('dlg').open && tlState() === g && !g.done) tlAct(g.turn, tlMayDi(g, g.turn)); });
@@ -73,6 +76,7 @@
   pmDraw = fx => {
     goc.pmDraw(fx);
     const g = w.live.phom;
+    if (g?.may) { if (!pmPhat && g.turn) clearTimeout(pmTimer); return; }
     if (!g || g.done || g.turn === 0 || !tuDanh('phom', g.turn)) return;
     clearTimeout(pmTimer);
     pmTimer = hen(`phom|${maPm(g)}`, () => { if ($('dlg').open && w.live.phom === g && !g.done) mayPhom(g); });
@@ -169,6 +173,7 @@
 
   // ----- Trang thai gui len -----
   function trangThai(tro) {
+    if (mc(tro)) return {}; // may chu tu doc van
     const g = w.live[tro], o = { ep: !!(g?.devEp ?? epLuot[tro]), loi, xong: true, bai: [] };
     if (tro === 'tienlen' || tro === 'demla') {
       if (!g?.hands) return o;
@@ -207,7 +212,7 @@
     if (dang) return;
     dang = true;
     try {
-      const r = await fetch('/api/dev/ban/nhip', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ban: maBan(tro), tro, nguoi: document.querySelector('.me span:last-child')?.firstChild?.textContent || '', tt: trangThai(tro) }) });
+      const r = await fetch('/api/dev/ban/nhip', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ban: maBan(tro), tro, may: mc(tro), nguoi: document.querySelector('.me span:last-child')?.firstChild?.textContent || '', tt: trangThai(tro) }) });
       if (!r.ok) return;
       const d = await r.json();
       if (troNay() !== tro) return;
@@ -219,6 +224,7 @@
         if (g && !g.done && g.turn) { if (tro === 'phom') pmDraw(); else if (tro === tlKieu.khoa) tlRun(); }
       }
       if (d.nuoc) apNuoc(tro, d.nuoc);
+      if (d.tiep) window.choiMayTiep?.(tro);
       ve(tro);
     } catch {} finally { dang = false; }
   }

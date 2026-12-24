@@ -1,0 +1,18 @@
+// DANH SACH CHO PHEP cua ban LIVE. Tep nao khong co ten o day thi may chu LIVE khong phuc vu va goi LIVE (dong-goi.js) khong chep.
+// Truoc khi them mot dong, tu hoi: tep nay co phai cong cu DEV (ep bai, sap ket qua, gia lap) khong? Co thi KHONG them.
+// test/tep-live.test.js bao loi khi index.html, admin.html goi tep chua khai, hay khi LIVE co duong API chua duyet.
+const TRANG = ['index.html', 'admin.html', 'style.css', 'admin.css', 'config.js', 'art.js', 'sym.js', 'app.js', 'fx.js', 'games.js', 'mini.js', 'admin.js', 'admin-qt.js', 'admin-qt.css', 'baocao-tinh.js', 'admin-bc.js', 'admin-pt.js'];
+const G = [
+  'anh.css', 'anh.js', 'audio.js', 'baicao.css', 'baicao.js', 'ban.css', 'ban.js', 'baucua.css', 'baucua.js', 'bay.css', 'bay.js', 'caothap.css',
+  'caothe.css', 'caothe.js', 'demla.js', 'dohoa.css', 'dohoa.js', 'en.js', 'giaodien.css', 'hanhdong.css', 'khongoc.css', 'khongoc.js', 'leothap.css',
+  'leothap.js', 'live.css', 'live.js', 'longho.css', 'luoi.css', 'luoi.js', 'net.js', 'ngang.css', 'nohu.css', 'nohu.js', 'phom.css', 'phom.js',
+  'phu.js', 'poker.css', 'poker.js', 'pokerdoi.css', 'pokerdoi.js', 'quangcao.css', 'quangcao.js', 'quay.css', 'quay.js', 'sanhqt.css', 'sanhqt.js',
+  'sanhsong.js', 'sicbo.css', 'sicbo.js', 'slot.css', 'slot.js', 'so.css', 'so.js', 'sukien.css', 'sukien.js', 'taixiu.css', 'taixiu.js', 'thabi.css',
+  'thabi.js', 'thantai.css', 'thantai.js', 'thu.js', 'tienlen.css', 'tienlen.js', 'tile.js', 'trong.css', 'vongquay.css', 'vongquay.js',
+  'vuontrai.css', 'vuontrai.js', 'xemthu.css', 'xemthu.js', 'xidach.css', 'xocdia.css', 'xocdia.js',
+  // Ban dich, chi nap khi nguoi choi chon ngon ngu do
+  ...'zhcn zhtw hi es fr ar bn pt ru id ja de ko th nl pap'.split(' ').map(m => `ngu${m}.js`),
+];
+// Ma chay o may chu, khong bao gio phat ra trinh duyet
+const MAYCHU = ['server.js', 'tep-live.js', 'phongthu.js', 'quantri.js', 'live.js', 'soi.js', 'maychoi.js'];
+module.exports = { TRANG, G, MAYCHU };

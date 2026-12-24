@@ -4,11 +4,17 @@ Hạn: 03/01/2027 (`PLAN.md`). Luật chạy: `docs/cloud/LUAT.md`. Nhánh làm 
 
 Phiên tự động đọc cả bản này (trên `main`) lẫn bản trên nhánh làm việc; việc đã xong thì ghi ở bản trên nhánh, không làm lại.
 
-## Đang dở (ghi 06:42 ngày 24/12, giờ VN) — phiên mới đọc trước
-Chủ dự án bảo: "phần chờ t, m tự làm đi" (mục "Chờ bạn" của OmegaVI).
-- Xong và đã push: tăng điểm danh lên 1.000 điểm; chặn chuỗi điểm danh khai khống; `PROXY=1` cho giới hạn theo IP.
-- Đang làm: agent sửa máy chơi Tiến Lên, Đếm Lá, Sâm Lốc (nhánh `viec-may-bai`, worktree `.claude/worktrees/agent-a9d7ca04ab08e6e28`), tạm tắt hũ, Sâm Lốc chỉ gộp khi đo dưới 100%. Xong thì nó tự gộp và push nhánh làm việc. Chưa thấy commit đó trên nhánh thì kiểm worktree, không còn thì làm lại.
-- Còn lại, làm SAU khi phần trên đã vào nhánh: gộp nhánh làm việc vào `main` (đã được giao; xung đột duy nhất lúc 06:35 là `docs/cloud/hang-cho.md`), chạy `node --test` trước khi push.
+## Đang dở (ghi 10:10 ngày 24/12, giờ VN) — phiên mới đọc trước
+Chủ dự án cho tự quyết, ghi vào `docs/nhat-ky-quyet-dinh.md`. Yêu cầu ở `docs/yeu-cau-*.md`. Việc số một: khóa ví.
+Bảy agent đang làm, mỗi agent một nhánh cục bộ trong `.claude/worktrees/` (mất nếu máy bị thu hồi; nhánh nào chưa vào nhánh làm việc thì kiểm worktree, không còn thì làm lại):
+- `viec-may-chu`: gộp `origin/claude/may-chu-giu-chip`, sổ cái, nối ép bài, khóa `PUT /api/save` (DEV).
+- `viec-phong-thu`: bảo mật, `docs/phong-thu.md`, danh sách tệp cho phép ở LIVE, gói LIVE, đổi mật khẩu, xóa tài khoản, phân quyền.
+- `viec-gioi-thieu`: tổng hoa hồng theo người, trang đại lý, mã khuyến mãi theo cấp.
+- `viec-may-bai`: máy 5 cấp, tự học (Tiến Lên, Đếm Lá, Phỏm, Sâm).
+- `viec-ngon-ngu`: thêm các ngôn ngữ và Papiamentu, DEV mặc định tiếng Việt.
+- `viec-van-hanh`: hỗ trợ khách, cửa hàng chip mô phỏng, nháp marketing.
+- `viec-bao-cao`: thống kê chip đã phát, chỉnh mức phát.
+Sau khi ghép hết và test đạt: gộp vào `main`.
 
 ## Việc dở từ máy chủ dự án (thêm 23/12/2026, làm TRƯỚC mục "Sẵn sàng")
 Đặc tả ở `docs/tham-khao/dac-ta/` (chỉ chữ); ghi chú ở `docs/tham-khao/dung-hinh.md` và `viec-do.md`. Đọc bản mới nhất, kể cả trên `origin/claude/dung-hinh-local` (có commit mới thì gộp trước).

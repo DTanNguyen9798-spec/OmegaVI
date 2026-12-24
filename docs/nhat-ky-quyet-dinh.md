@@ -18,3 +18,8 @@
 | 24/12 | Sau khi khóa ví, làm tiếp theo thứ tự: người chơi tự kiểm kết quả, biên lai từng ván, giới hạn và tự loại trừ, cầu dao tự ngừng nhận cược khi sổ lệch | `docs/thieu-gi-de-van-hanh.md`: đáng làm nhất, dùng được cả khi chip miễn phí | Được |
 | 24/12 | Chưa làm thanh toán thật, KYC, xin giấy phép | Cần luật sư trả lời trước: giấy phép Curaçao có thể không cho nhận người ở Curaçao | Chủ dự án quyết |
 | 24/12 | Làm ngay thống kê chip đã phát và chỉnh mức phát, song song với khóa ví | Chủ dự án yêu cầu trực tiếp, nên không chờ theo thứ tự đã định | Được |
+| 24/12 | Quản trị phải có xác thực hai lớp khi chạy `HTTPS=1`; bản ở máy thì tùy chọn | Lộ mật khẩu quản trị là mất cả trang; ở máy nhà thì không nên gây phiền | Được |
+| 24/12 | Bốn vai trò quản trị; tài khoản có sẵn là Chủ; người khác cộng trừ tối đa 2 triệu chip mỗi ngày | Giảm thiệt hại khi một tài khoản bị chiếm hoặc lạm quyền | Được |
+| 24/12 | Bản DEV không có công tắc mở ra mạng | DEV không hỏi mật khẩu và ép được kết quả | Không nên |
+| 24/12 | Xóa tài khoản là bỏ tên, số điện thoại và chip, giữ dòng sổ cũ | Xóa hẳn thì sổ không còn khớp | Được |
+| 24/12 | Giữ trần cấu hình hoa hồng 5%, không hạ xuống 1% | Mức mặc định chi tối đa khoảng 0,95%, dưới phần nhà cái giữ ở Baccarat (1,06%); trên 1% quản trị đã cảnh báo đỏ. Hạ trần thì phải sửa nhiều bài thử | Được: xét lại trước khi lên LIVE |

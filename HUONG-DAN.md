@@ -43,12 +43,15 @@ Vài trò mới ở sảnh:
 - **Tỉ lệ trả thưởng, Cá bắn, Nổ hũ:** chỉnh mức trả.
 - **Tài khoản máy, Đổi thưởng, Quảng cáo:** quản lý máy chơi tự động, món đổi và quảng cáo.
 - **Báo cáo, Nghi vấn, Nhật ký:** đối chiếu sổ, dấu hiệu lạ, thao tác quản trị.
+- **Bảo vệ:** xác thực hai lớp, đổi mật khẩu, vai trò từng quản trị, cảnh báo.
 
 ## 5. Sao lưu
 ```
 node server.js --sao-luu
 ```
 Bản sao nằm trong `data\sao-luu`. Chép nó sang ổ khác hoặc USB. Thư mục `data` không lên GitHub, nên mất máy là mất dữ liệu nếu chưa chép.
+
+Thử xem bản sao có dùng được không: `node server.js --thu-khoi-phuc <tệp>`. Cất riêng tệp `data\khoa-bi-mat`: thiếu nó thì phải cài lại xác thực hai lớp.
 
 ## 6. Công cụ Dev (để thử trò)
 ```
@@ -76,6 +79,12 @@ Bàn bị ép hiện chữ **BÀN ĐANG ÉP BÀI**. Để cả hai cửa sổ hi
 
 ### Giới thiệu, hoa hồng và đầu tư mô phỏng (chỉ DEV, bằng chip)
 Chạy `node dev.js`. Thành viên: http://localhost:8130/gioithieu.html và http://localhost:8130/dautu.html. Quản trị (đăng nhập ở admin.html trước): **Giới thiệu** và **Đầu tư mô phỏng** ở thanh bên. Cách tính và mức đang đặt: `docs/gioi-thieu-da-cap.md`. Bản LIVE không có hai mục này.
+
+### Mã khuyến mãi theo đại lý (chỉ DEV)
+
+- Trang quản trị, mục **Mã khuyến mãi đại lý**: tạo **bộ mã** (thưởng, lượt mỗi mã, số mã mỗi đại lý, tổng số mã, hạn), chọn cấp đại lý hoặc nêu tên đại lý được dùng; giao mã xuống cho đại lý hay người chơi; khóa mã, khóa quyền đại lý; xem báo cáo và nhật ký.
+- Đại lý là tài khoản đạt cấp từ bậc thứ hai trở lên, hoặc được quản trị chỉ định. Trang của đại lý: từ trang giới thiệu, mục **Đại lý và mã khuyến mãi** (tạo mã, xem chip đã dùng và doanh thu nhánh mình).
+- Người chơi đổi mã ở đúng ô nhập mã của mục Sự kiện.
 
 Báo cáo so kỳ và dự báo (chỉ DEV): trang quản trị, **Báo cáo**, thẻ **So kỳ và dự báo**. Muốn xem thử biểu đồ khi chưa có số thì bấm **Tạo dữ liệu mẫu**; số mẫu không ghi vào cơ sở dữ liệu.
 

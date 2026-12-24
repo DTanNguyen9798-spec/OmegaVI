@@ -145,6 +145,7 @@
 
   // Van do may chu rut (dev/choi.js): kich ban da duoc lay o may chu, o day chi hien nhan va sap lai neu dang lap
   document.addEventListener('devVan', ({ detail: { tro: id, kb } }) => {
+    if (kb === 'epbai') kb = null; // quan tri ep bai: nhan rieng o dev/ban.js, khong phai kich ban
     hien = kb ? { tro: id, kb } : null;
     if (kb) { delete cho[id]; if (lap[id] && goi('next', { tro: id, kb: lap[id] })) cho[id] = lap[id]; }
     ve();
