@@ -219,6 +219,7 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, lim, qt
       if (tv(pid).khoa) loi(403, 'Hoa hồng của tài khoản này đang bị khóa.');
       const { so, den } = choNhan(pid); if (!so) loi(400, 'Chưa có hoa hồng để nhận.');
       const w = mine(c); if (w.chip + so > Number.MAX_SAFE_INTEGER) loi(400, 'Ví đã quá lớn.');
+      qt.phat.duyet?.(pid, 'gioithieu', so); // tran phat do quan tri dat
       w.chip += so; qt.nguon(pid, 'gioithieu', 'chip', so);
       q('INSERT INTO gt_nhan(at, pid, so, den) VALUES(?, ?, ?, ?)').run(Date.now(), pid, so, den);
       return { ver: putW(c.player, w), so, chip: w.chip };
