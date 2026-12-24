@@ -27,7 +27,7 @@ function tab(p, kho = new Map()) {
   }
   const el = { dlg: Object.assign(new El('dialog'), { open: false, className: '' }), body: Object.assign(new El('div'), { inert: false }) }, body = new El('body'), hen = new Map(), nghe = {}; let nay = 1e12, so = 0;
   const o = { p, el, lan: 0, hidden: false };
-  const c = vm.createContext({ $: id => el[id], fetch: u => { o.lan++; return o.p.lay(u); }, w: { live: {} }, Date: { now: () => nay }, setInterval: (f, ms) => (hen.set(++so, { f, ms, at: nay + ms }), so), clearInterval: i => hen.delete(i),
+  const c = vm.createContext({ $: id => el[id], fetch: u => { o.lan++; return o.hua = o.p.lay(u).then(async r => { const d = await r.json(); return { ok: r.ok, json: async () => d }; }); }, w: { live: {} }, Date: { now: () => nay }, setInterval: (f, ms) => (hen.set(++so, { f, ms, at: nay + ms }), so), clearInterval: i => hen.delete(i),
     localStorage: { getItem: k => kho.get(k) ?? null, setItem: (k, v) => kho.set(k, v) }, taiKhoan: { nguoi: () => o.p && { id: o.p.id } },
     document: { get hidden() { return o.hidden; }, createElement: t => new El(t), head: new El('head'), body, querySelector: () => null, addEventListener: (k, f) => { nghe[k] = f; } } });
   c.window = c;
@@ -35,7 +35,7 @@ function tab(p, kho = new Map()) {
   vm.runInContext(doc('dev/nhac-gio.js'), c);
   const hop = body.con.find(e => e.id === 'nhacGio');
   return Object.assign(o, { c, hop, nghe, dat: s => vm.runInContext(s, c), thay: () => hop.hidden ? null : hop.con[0].textContent, dong: () => hop.con[2].onclick(),
-    async qua(ms) { for (const toi = nay + ms; nay < toi;) { nay += 250; for (const h of [...hen.values()]) if (h.at <= nay) { h.at += h.ms; const lan = o.lan; h.f(); if (o.lan > lan) await new Promise(r => setTimeout(r, 60)); } } } });
+    async qua(ms) { for (const toi = nay + ms; nay < toi;) { nay += 250; for (const h of [...hen.values()]) if (h.at <= nay) { h.at += h.ms; const lan = o.lan; h.f(); if (o.lan > lan) { await o.hua.catch(() => {}); await new Promise(r => setTimeout(r, 5)); } } } } });
 }
 const VAO = 8000; // du de hoi may chu mot lan va cho ranh
 
