@@ -542,6 +542,13 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
       const p = getPlayer(c.body.id), r = reason(c), { field, amount } = c.body, w = JSON.parse(p.w);
       if (field !== 'chip' && field !== 'point') bad();
       if (!Number.isSafeInteger(amount) || !amount || Math.abs(amount) > 1e6) bad('Số lượng là số nguyên khác 0, tối đa 1.000.000.');
+      // Khoa chong gui trung nhu qt/chinh, chung bang lenh. Trang mo tu ban cu chua gui khoa: van nhan, nhung lenh y het cua cung nguoi trong mot phut thi khong ap
+      const { key } = c.body, nd = JSON.stringify(['adjust', [p.id, field, amount]]), coKhoa = key !== undefined;
+      if (coKhoa) {
+        if (typeof key !== 'string' || !/^[\w-]{8,64}$/.test(key)) bad('Thiếu khóa chống gửi trùng.');
+        const cu = q('SELECT nd FROM lenh WHERE key = ?').get(key);
+        if (cu) { if (cu.nd !== nd) throw new Err(409, 'Khóa này đã dùng cho lệnh khác, không áp dụng.'); return { trung: true }; }
+      } else if (q('SELECT 1 FROM (SELECT ai, nd, at FROM lenh ORDER BY rowid DESC LIMIT 500) WHERE ai = ? AND nd = ? AND at > ?').get(c.admin.name, nd, Date.now() - 60000)) throw new Err(409, 'Lệnh y hệt vừa được áp dụng. Tải lại trang để xem số dư; nếu muốn làm thêm lần nữa thì đợi một phút.');
       const have = field === 'chip' ? w.chip : w.free + w.paid;
       if (have + amount < 0) bad(`Người chơi chỉ còn ${have.toLocaleString('vi-VN')}, không trừ được chừng đó.`);
       if (field === 'chip' || amount > 0) give(w, field, amount);
@@ -549,7 +556,8 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
       putW(p, w); qt.nguon(p.id, 'quantri', field === 'chip' ? 'chip' : 'diem', amount);
       const now = field === 'chip' ? w.chip : w.free + w.paid;
       audit(c.admin.name, 'Chỉnh số dư', `${p.name} (#${p.id}): ${amount > 0 ? '+' : ''}${amount} ${field === 'chip' ? 'chip' : 'điểm'} (${have} → ${now}). Lý do: ${r}`);
-      return {};
+      q('INSERT INTO lenh VALUES(?, ?, ?, ?, ?)').run(coKhoa ? key : `cu-${crypto.randomUUID()}`, Date.now(), c.admin.name, nd, '{}');
+      return { trung: false };
     }),
     'GET /api/admin/nghivan': admin(() => ({ list: docNghi(store) })),
     'GET /api/admin/audit': admin(c => {

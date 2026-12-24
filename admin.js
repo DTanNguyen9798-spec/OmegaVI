@@ -129,15 +129,18 @@ async function openPlayer(id, msg = '') {
     <form id="adj"><h3>Cộng hoặc trừ</h3><div class="two"><label>Loại<select name="field"><option value="chip">Chip</option><option value="point">Điểm</option></select></label><label>Số lượng (trừ thì ghi số âm)<input name="amount" type="number" step="1" min="-1000000" max="1000000" required></label></div>
       <label>Lý do<input name="reason" required minlength="3" maxlength="200"></label><p class="err" role="alert"></p><div class="acts"><button class="main">Lưu thay đổi</button></div></form>
     <form id="lock"><h3>${p.locked ? 'Mở khóa' : 'Khóa'} tài khoản</h3><label>Lý do<input name="reason" required minlength="3" maxlength="200"></label><p class="err" role="alert"></p><div class="acts"><button type="button" data-close>Đóng</button><button class="${p.locked ? 'main' : 'del'}">${p.locked ? 'Mở khóa' : 'Khóa tài khoản'}</button></div></form>`;
+  // Khoa giu nguyen khi gui lai (mat mang, bam lai) de may chu khong ap hai lan; doi so hay ly do thi la lenh moi
+  const khoaMoi = () => crypto.randomUUID?.() ?? Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, '0')).join('');
+  let key = khoaMoi(); $('adj').addEventListener('input', () => { key = khoaMoi(); });
   const hook = (form, path, body, done) => form.onsubmit = async e => {
     e.preventDefault();
     const b = form.querySelector('button:not([type=button])');
     if (b.disabled) return;
     b.disabled = true;
-    try { await api(path, { id, reason: form.elements.reason.value, ...body(form.elements) }); await openPlayer(id, done); render(); } catch (x) { form.querySelector('.err').textContent = x.message; b.disabled = false; }
+    try { const r = await api(path, { id, reason: form.elements.reason.value, ...body(form.elements) }); await openPlayer(id, done(r)); render(); } catch (x) { form.querySelector('.err').textContent = x.message; b.disabled = false; }
   };
-  hook($('adj'), 'player/adjust', x => ({ field: x.field.value, amount: +x.amount.value }), 'Đã đổi số dư và ghi nhật ký.');
-  hook($('lock'), 'player/lock', () => ({ locked: !p.locked }), p.locked ? 'Đã mở khóa.' : 'Đã khóa và đăng xuất người chơi này.');
+  hook($('adj'), 'player/adjust', x => ({ field: x.field.value, amount: +x.amount.value, key }), r => r.trung ? 'Lệnh này đã áp dụng từ trước, không áp lần nữa.' : 'Đã đổi số dư và ghi nhật ký.');
+  hook($('lock'), 'player/lock', () => ({ locked: !p.locked }), () => p.locked ? 'Đã mở khóa.' : 'Đã khóa và đăng xuất người chơi này.');
   if (!$('pdlg').open) $('pdlg').showModal();
   $('pdlg').scrollTop = 0;
 }

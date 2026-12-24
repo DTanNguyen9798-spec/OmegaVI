@@ -69,6 +69,7 @@ function gan({ store, Err, player, admin, getPlayer, mine, putW, chot, ghiNghi, 
     'POST /api/quay': player(1024, c => doiVi(c, w => {
       if (w.spun !== day()) w.spun = day(); else if (w.spins > 0) w.spins--; else bad('Hôm nay bạn đã hết lượt quay');
       const giai = phat?.vongQuay?.(c.player.id) ?? PRIZES; // muc va tran quan tri dat (phat-dev.js), kiem truoc khi quay
+      if (!Number.isSafeInteger(w.free + w.paid + w.locked + Math.max(...giai))) bad('Ví đã quá lớn.'); // xet theo o cao nhat, truoc khi quay: khong quay lai de chon o duoc, luot quay con nguyen
       const i = crypto.randomInt(giai.length); w.free += giai[i];
       return { i, diem: giai[i] };
     })),
