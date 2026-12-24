@@ -53,7 +53,10 @@ function saoLuu({ store, openDb, dir, giu, now = Date.now(), trong = conTrong })
 // Nhu saoLuu nhung o luong phu voi ket noi rieng, may chu van tra loi trong luc chep. Tra ve Promise, co them ham dung()
 function saoLuuPhu({ dir, giu }) {
   const w = new Worker(__filename, { workerData: { saoLuu: { dir, giu } } });
-  const p = new Promise((r, j) => { w.once('message', x => x.loi ? j(new Error(x.loi)) : r(x.kq)); w.once('error', j); w.once('exit', m => j(new Error(`Luồng sao lưu dừng giữa chừng (mã ${m}).`))); });
+  const p = new Promise((r, j) => {
+    let x; w.once('message', m => { x = m; w.terminate(); }); // phai tu tat: maychoi.js nap trong luong phu thi cho lenh mai
+    w.once('error', j); w.once('exit', m => x?.kq ? r(x.kq) : j(new Error(x?.loi ?? `Luồng sao lưu dừng giữa chừng (mã ${m}).`)));
+  });
   p.dung = () => w.terminate(); return p;
 }
 
@@ -88,9 +91,10 @@ function lenLich({ store, openDb, dir, gio, giu, bao, log = console, moi = 60000
 }
 module.exports = { saoLuu, saoLuuPhu, kiemBanSao, denHan, lenLich };
 if (!isMainThread && workerData?.saoLuu) {
-  const { dir, giu } = workerData.saoLuu;
+  const { dir, giu } = workerData.saoLuu; let tra; // dong het tep roi moi tra loi, vi luong chinh tat luong nay ngay khi nhan
   try {
     const db = new DatabaseSync(path.join(dir, 'omegavi.db'), { readOnly: true });
-    try { db.exec('PRAGMA busy_timeout=5000'); parentPort.postMessage({ kq: saoLuu({ store: { q: s => db.prepare(s) }, openDb: require('./server.js').openDb, dir, giu }) }); } finally { db.close(); }
-  } catch (e) { parentPort.postMessage({ loi: e.message }); }
+    try { db.exec('PRAGMA busy_timeout=5000'); tra = { kq: saoLuu({ store: { q: s => db.prepare(s) }, openDb: require('./server.js').openDb, dir, giu }) }; } finally { db.close(); }
+  } catch (e) { tra = { loi: e.message }; }
+  parentPort.postMessage(tra);
 }
