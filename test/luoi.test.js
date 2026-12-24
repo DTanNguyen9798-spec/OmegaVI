@@ -158,3 +158,26 @@ test('bang thong tin: chip moi giay theo muc dan va nhip ban that, ngung thi ve 
   assert.equal(do_(`khung(26, false); lu.cool = 0; luFire(); khung(26, false); return o.v;`), 100, 'mot phat le khong bi nhan len');
   assert.equal(do_(`w.chip = 50; khung(100, true); return o.n;`), 0, 'khong ban duoc thi khong dem');
 });
+// Ban chay voi still() = false (load.js khoa cung la true): chay lai nguon trong mot ham rieng
+const dong = than => plain(load().run(`(() => { const still = () => false; ${require('node:fs').readFileSync(require('node:path').join(__dirname, '../g/luoi.js'), 'utf8')}; ${BAN} ${than} })()`));
+const LOAT = `w.chip = 1e6; lu.fish = [0, 1, 2, 3, 4, 5].map(i => Object.assign(ca(), { p: [.3 + i * .08, .4, .3 + i * .08, .4, .3 + i * .08, .4, .3 + i * .08, .4], ph: 0 })); lu.fish.forEach(luPlace); lu.cap = 0;
+  const g0 = luHit; luHit = (b, f, r, c) => g0(b, f, () => 0, c); const n = luBom(400, 200), chip = w.chip, me = { ...w.live.luoi }, no = lu.no.map(x => -x.t / LU_NHANH), so = lu.texts.map(x => x.v).reduce((a, b) => a + b, 0), song = lu.fish.filter(luSong).length;`;
+test('bat nhieu con cung luc: chip cong du ngay, hinh no lech nhip duoi 2 giay; giam chuyen dong thi no cung luc', () => {
+  const r = dong(`${LOAT} const luc = []; let cu = 0; for (let i = 0; i < 300; i++) { luStep(.01); const k = lu.no.filter(x => x.t >= 0).length; if (k > cu) { luc.push(i / 100); cu = k; } } return { n, chip, me, no, so, song, luc, het: lu.fish.length, sau: w.chip };`);
+  assert.equal(r.n, 6); assert.equal(r.chip, 1e6 - 600 + 1200, 'chip dung truoc khi hinh no xong'); assert.deepEqual([r.me.bet, r.me.back, r.so], [600, 1200, 1200]);
+  assert.equal(r.song, 0, 'con cho no khong con ban trung duoc'); assert.equal(r.sau, r.chip, 'no xong khong cong them');
+  assert.equal(r.no[0], 0); r.no.forEach((t, i) => { if (i) assert.ok(t > r.no[i - 1] + .05 && t < 1.7, String(r.no)); });
+  assert.equal(r.luc.length, 6, 'sau lan no rieng ' + r.luc); assert.equal(r.het, 0);
+  const e = ban(`${LOAT} return { chip, no };`); assert.equal(e.chip, r.chip); assert.ok(e.no.length === 6 && e.no.every(t => t === 0));
+  assert.deepEqual(dong(`w.chip = 1e6; luShoot(100); const f = ca(); luPlace(f); lu.fish = [f]; const ra = []; for (let i = 0; i < 4; i++) { ra.push(luTre()); lu.T += .1; } return ra;`), [0, 0, 0, 0], 'bat lan luot thi khong phai cho');
+});
+test('kinh nut: trum o ca nam vung, con thuong chi o Mien Tay, giam chuyen dong thi khong co', () => {
+  const than = `return Object.keys(LU_VUNG).map(id => { luVg = id; const co = m => { w.chip = 1e6; lu.kinh = null; lu.vong = []; w.live[id] = { ...luFresh(), bet: 100, back: 1e6, shots: 1 }; const f = ca(); f.sp = luLoai(id).find(x => x.m === m); luPlace(f); luCatch(f, { bet: 100 }, 100 * m); return !!lu.kinh; }; return [id, co(150), co(70)]; });`;
+  assert.deepEqual(dong(than), [['luoi', true, false], ['longcung', true, false], ['bangcuc', true, false], ['mientay', true, true], ['vucsau', true, false]]);
+  assert.ok(ban(than).every(x => !x[1] && !x[2]));
+});
+test('nhan he so: con dang khoa, con duoi con tro, con tren duong dan khi ngam bang phim; ngam bom thi khong', () => {
+  assert.deepEqual(ban(`const a = ca(), b = ca(); b.p = b.p.map((v, i) => i % 2 ? .7 : .2); lu.fish = [a, b]; lu.fish.forEach(luPlace); const ai = () => lu.fish.indexOf(luNgamCa()), ra = [ai()];
+    lu.tro = { x: a.x, y: a.y }; ra.push(ai()); lu.tro = { x: 5, y: 5 }; ra.push(ai()); lu.khoa = true; lu.muc = b; ra.push(ai()); lu.ngam = { x: 0, y: 0 }; ra.push(ai());
+    lu.ngam = lu.tro = null; lu.khoa = false; lu.phim = true; luAim(a.x, a.y); ra.push(ai()); a.dead = .1; ra.push(ai()); return ra;`), [-1, 0, -1, 1, -1, 0, -1]);
+});
