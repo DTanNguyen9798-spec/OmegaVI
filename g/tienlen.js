@@ -312,7 +312,7 @@ function tlDanh(g, p, cards) {
 }
 const tlView = (g, p) => ({ hand: g.hands[p].slice(), table: g.table && g.table.slice(), must: g.must, left: g.hands.map(h => h.length), me: p });
 // Nuoc cua may: chi thong tin cong khai va bai cua ghe p. g.cap = 1: cach danh don gian (kich ban thu cua DEV can may di dung bai)
-const tlMayDi = (g, p, mau) => g.cap === 1 ? tlBot(tlView(g, p)) : tlKhon({ ...tlView(g, p), by: g.by, passed: g.passed.slice(), ra: (g.ra || []).slice(), dem: !!g.gia }, mau);
+function tlMayDi(g, p, mau) { return g.cap === 1 ? tlBot(tlView(g, p)) : tlKhon({ ...tlView(g, p), by: g.by, passed: g.passed.slice(), ra: (g.ra || []).slice(), dem: !!g.gia }, mau); }
 
 // ===== Giao dien =====
 let tlSel = new Set(), tlT = 0, tlSorted = false, tlHintAt = 0, tlDaKet = null;
