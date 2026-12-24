@@ -107,6 +107,8 @@ const TILE = (() => {
   };
 
   const KHOANG = [.85, .99], NEN = { xidach: .98, tienlen: .95, demla: .98, phom: .95 }; // NEN: muc uoc tinh cua cac tro khong co ti le co dinh
+  // Chua do duoc duoi 100% voi nguoi choi gioi (docs/cloud/hang-cho.md) thi khong bat hu: hu chi lam ti le tang them
+  const CAM_HU = ['tienlen', 'demla'];
   const tenTro = id => GAMES.find(g => g.id === id)?.name ?? id, phan = v => `${vi(v * 100)}%`;
   const moiTro = () => [...Object.keys(TRO), ...Object.keys(KHONG)];
   const laCa = id => typeof luLoai === 'function' && Object.hasOwn(LU_VUNG, id) && Object.hasOwn(TRO, id);
@@ -134,7 +136,7 @@ const TILE = (() => {
       if (laCa(id)) for (const f of luLoai(id)) { const v = cfg?.[`ca:${id}:${f.id}`]; if (hopChet(f.m, v)) c[f.id] = v; }
       if (Object.keys(c).length) ca[id] = c; else delete ca[id];
       const h = cfg?.[`hu:${id}`];
-      if (hopHu(h) && h.bat && traGoc(id).every(v => trong(v + h.x / h.n))) hu[id] = h; else delete hu[id];
+      if (hopHu(h) && h.bat && !CAM_HU.includes(id) && traGoc(id).every(v => trong(v + h.x / h.n))) hu[id] = h; else delete hu[id];
     }
   }
   // Thu mot cau hinh roi tra lai muc dang ap
@@ -151,6 +153,7 @@ const TILE = (() => {
       } else if (loai === 'hu') {
         if (!moiTro().includes(id)) return 'Không có trò này.';
         if (!hopHu(v)) return `${tenTro(id)}: hũ cần 1/N với N từ 10 đến 10.000.000, thưởng từ 1 đến 100.000 lần mức đặt, đều là số nguyên.`;
+        if (v.bat && CAM_HU.includes(id)) return `${tenTro(id)}: tạm không bật hũ, vì chưa đo được người chơi giỏi thu về dưới 100%.`;
         if (v.bat && !hu[id]) { const [a, b] = traGoc(id).map(x => x + v.x / v.n); return `${tenTro(id)}: tính cả hũ thì tỉ lệ trả là ${a === b ? phan(a) : `${phan(a)} đến ${phan(b)}`}, phải nằm trong ${phan(KHOANG[0])} đến ${phan(KHOANG[1])}.`; }
       }
     }
