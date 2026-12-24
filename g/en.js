@@ -1,5 +1,6 @@
 // Tieng Anh: dich chu dang hien tren trang. Ma tro choi van viet tieng Viet; tep nay thay chu sau khi trang ve xong.
-// Moi dong: tieng Viet|English. So trong cau viet la #, giu dung thu tu. Cau ghep thi dich tung ve.
+// Moi dong: tieng Viet|English. So trong cau viet la #, giu dung thu tu. Cau ghep thi dich tung ve. @ la ten hoac la bai.
+// Ngon ngu khac: moi thu tieng mot tep g/ngu<ma>.js cung khoa voi bang nay, chi tai khi nguoi choi chon. Them dong o day thi them vao moi tep do.
 const EN_TU = `
 Tiến Lên Đếm Lá|Tien Len Card Count
 Đếm lá|Card count
@@ -1099,10 +1100,48 @@ Ong vàng chỉ ra ở cột #, #, #.|The golden bee appears only in columns #, 
 Trái trúng nổ, trái phía trên rơi xuống và trái mới lấp chỗ trống.|Winning fruit bursts, fruit above falls and new fruit fills the gaps.
 Hết dây trúng thì xong ván.|The round ends when no line wins.
 Hệ số theo từng lần nổ liên tiếp: x#, x#, x#, x#, x#, sau đó giữ x#.|Multiplier for each burst in a row: x#, x#, x#, x#, x#, then stays at x#.
+Chào @|Hello @
+Tới lượt @|@'s turn
+Yêu thích @|Favorite @
+Không chặn được @|This does not beat @
+Đánh @|Play @
+Bạn đánh @|You play @
+Bạn đánh @ và hạ bài|You play @ and meld
+@ đánh @|@ plays @
+@ đánh @ và hạ bài|@ plays @ and melds
+Bạn bỏ lượt|You pass
+@ bỏ lượt|@ passes
+Bạn bốc nọc|You draw
+@ bốc nọc|@ draws
+Bạn đang tính|You are thinking
+@ đang tính|@ is thinking
+Bạn về nhất|You come first
+@ về nhất|@ comes first
+Bạn ù|You have a full meld
+@ ù|@ has a full meld
+Bạn đánh|You play
+@ đánh|@ plays
+Bạn ăn @|You take @
+@ ăn @|@ takes @
+đôi @|pair of @
+ba con @|three @
+tứ quý @|four @
+sảnh @|straight @
+đôi thông @|pair run @
+# đôi thông|run of # pairs
+vừa nổ hũ ở|hit the jackpot in
+, nhận|, winning
+NỔ HŨ|JACKPOT
+Quảng cáo|Ad
+chip|chips
 `;
-const NGU = (() => { try { return localStorage.getItem('omegavi_lang') === 'en' ? 'en' : 'vi'; } catch { return 'vi'; } })();
+const NGU_DS = [['vi', 'Tiếng Việt'], ['en', 'English'], ['zhcn', '简体中文', 'zh-Hans'], ['zhtw', '繁體中文', 'zh-Hant'], ['hi', 'हिन्दी'], ['es', 'Español'], ['fr', 'Français'], ['ar', 'العربية'], ['bn', 'বাংলা'], ['pt', 'Português'],
+  ['ru', 'Русский'], ['id', 'Bahasa Indonesia'], ['ja', '日本語'], ['de', 'Deutsch'], ['ko', '한국어'], ['th', 'ไทย'], ['nl', 'Nederlands'], ['pap', 'Papiamentu']];
+// Chua chon (hoac ma la) thi tieng Viet
+const NGU = (() => { try { const v = localStorage.getItem('omegavi_lang'); return NGU_DS.some(x => x[0] === v) ? v : 'vi'; } catch { return 'vi'; } })();
 const DAU = /[À-ÖØ-öø-ÿĂăĐđĨĩŨũƠơƯưẠ-ỹ]/, SO = /\d+(?:[.,]\d+)*/g;
 const enSo = n => n.replace(/[.,]/g, (c, i) => /^\d{3}(?!\d)/.test(n.slice(i + 1)) && c === '.' ? ',' : '.');
+const GIU_SO = /^(es|fr|pt|ru|id|de|nl|pap)$/, daDich = new Set(); // cac thu tieng nay viet so nhu tieng Viet: 1.250 va 1,95
 const enMap = new Map(EN_TU.trim().split('\n').map(l => { const i = l.indexOf('|'); return [l.slice(0, i), l.slice(i + 1)]; }));
 const enBai = s => s.replace(/^đôi thông/, 'pair run').replace(/^đôi (.+)/, 'pair of $1').replace(/^ba con (.+)/, 'three $1').replace(/^tứ quý/, 'four').replace(/^sảnh/, 'straight').replace(/^(\d+) đôi thông.*/, 'run of $1 pairs');
 const EN_MAU = [
@@ -1136,16 +1175,38 @@ function enTra(s) {
   const so = [], k = s.replace(SO, n => { so.push(n); return '#'; });
   const cham = k.endsWith('.') ? enMap.get(k.slice(0, -1)) : enMap.get(k + '.')?.slice(0, -1);
   const e = enMap.get(k) ?? (cham && k.endsWith('.') ? cham + '.' : cham);
-  if (e !== undefined) { let i = 0; return e.replace(/#/g, () => enSo(so[i++] ?? '')).replace(/(^|[^\d.,])1 (chip|spin|point|card|round|wave|pearl|shot|trap|game)s\b/g, '$11 $2'); }
+  if (e !== undefined) {
+    let i = 0; const v = e.replace(/#/g, () => GIU_SO.test(NGU) ? so[i++] ?? '' : enSo(so[i++] ?? ''));
+    return NGU === 'en' || NGU === 'vi' ? v.replace(/(^|[^\d.,])1 (chip|spin|point|card|round|wave|pearl|shot|trap|game)s\b/g, '$11 $2') : v;
+  }
   if (/[:!]$/.test(s)) { const v = enTra(s.slice(0, -1)); if (v) return v + s.slice(-1); }
   if (s.startsWith('· ')) { const v = enTra(s.slice(2)); return v && '· ' + v; }
+  if (NGU !== 'en' && NGU !== 'vi') return mauTra(s);
   for (const [r, f] of EN_MAU) { const m = r.exec(s), v = m && f(...m); if (v) return v; }
   return null;
 }
+// Ngon ngu khac tieng Anh: cau co ten, la bai tra theo cac khoa co @ trong bang (khoa cu the hon xet truoc)
+let mauDs;
+function mauTra(s) {
+  mauDs ??= [...enMap].filter(([k]) => k.includes('@')).sort((a, b) => b[0].replace(/@/g, '').length - a[0].replace(/@/g, '').length).map(([k, v]) => {
+    const p = k.split('@').map(x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+    const dau = k.startsWith('@ ') ? '(Mèo Mun|Bác Cú|Khỉ Tếu|Khỉ Tí|Cáo Lém|Bảy Phong|Út Diễm|Năm Khôi)' : null;
+    return [new RegExp('^' + p.map((x, i) => i ? (i === 1 && dau ? dau : '((?:(?![.!?:] ).)+?)') + x : x).join('') + '(\\.?)$'), v];
+  });
+  const la = /^(đôi thông|đôi|ba con|tứ quý|sảnh) /;
+  for (const [r, v] of mauDs) {
+    const m = r.exec(s);
+    if (m) { let i = 1; return v.replace(/@/g, () => { const x = m[i++]; return la.test(x) ? mauTra(x) ?? x : enDich(x); }) + m[m.length - 1]; }
+  }
+  const n = /^(Mèo Mun|Bác Cú|Khỉ Tếu|Khỉ Tí|Cáo Lém|Bảy Phong|Út Diễm|Năm Khôi|Bạn): (.+)$/.exec(s), x = n && enTra(n[2]);
+  return x ? `${enDich(n[1])}: ${x}` : null;
+}
 function enDich(s) {
   if (!DAU.test(s) && !/\b(chip|Con|Cua|Hoa sen|Nai|Quay|Xem)\b|^N\d$/.test(s)) return s;
+  // Chu da dich co the co dau (Phap, Duc...): khong dich lai, neu khong MutationObserver quay vong
+  if (daDich.has(s.trim())) return s;
   const [, a, t, b] = /^(\s*)([\s\S]*?)(\s*)$/.exec(s), gon = t.replace(/\s+/g, ' '), ca = enTra(gon);
-  if (ca !== null) return a + ca + b;
+  if (ca !== null) { if (NGU !== 'en') daDich.add(ca.trim()); return a + ca + b; }
   for (const cat of [' · ', /(?<=[.!?]) (?=\S)/, ': ', ', ']) {
     const p = gon.split(cat);
     if (p.length > 1) return a + p.map(enDich).join(typeof cat === 'string' ? cat : ' ') + b;
@@ -1153,8 +1214,8 @@ function enDich(s) {
   if (DAU.test(gon)) (window.enThieu ??= new Set()).add(gon);
   return s;
 }
-if (NGU === 'en') {
-  document.documentElement.lang = 'en';
+// Dich ca trang roi canh moi thay doi
+function nguBat() {
   const TT = ['aria-label', 'placeholder', 'title', 'data-t'];
   const chu = n => { const p = n.parentNode; if (!p || /^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName) || p.closest?.('[data-goc]')) return; const v = enDich(n.data); if (v !== n.data) n.data = v; };
   const the = e => { for (const k of TT) if (e.hasAttribute(k)) { const o = e.getAttribute(k), v = enDich(o); if (v !== o) e.setAttribute(k, v); } };
@@ -1168,5 +1229,27 @@ if (NGU === 'en') {
   new MutationObserver(l => l.forEach(m => m.type === 'characterData' ? chu(m.target) : m.type === 'attributes' ? the(m.target) : m.addedNodes.forEach(quet)))
     .observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: TT });
   for (const k of ['fillText', 'strokeText']) { const goc = CanvasRenderingContext2D.prototype[k]; CanvasRenderingContext2D.prototype[k] = function (s, ...r) { return goc.call(this, enDich(String(s)), ...r); }; }
+}
+// Tep g/ngu<ma>.js goi ham nay. Khoa nao tep chua co thi tam hien tieng Anh.
+function nguNap(bang) {
+  for (const l of bang.trim().split('\n')) { const i = l.indexOf('|'); enMap.set(l.slice(0, i), l.slice(i + 1)); }
+  mauDs = undefined;
+}
+if (NGU !== 'vi') {
+  const de = document.documentElement;
+  de.lang = NGU_DS.find(x => x[0] === NGU)[2] ?? NGU;
+  if (NGU === 'en') nguBat();
+  else {
+    if (NGU === 'ar') {
+      de.dir = 'rtl';
+      // Ban choi, cot quay, la bai xep theo vi tri: giu trai sang phai, chi chu trong do tu chay theo tieng A Rap
+      const kieu = document.createElement('style');
+      kieu.textContent = '[dir=rtl] #dlg[class^="g-"] #body{direction:ltr}[dir=rtl] #dlg[class^="g-"] #body :is(h2,h3,p,li,label,span,small,button,td,th,.msg){unicode-bidi:plaintext}[dir=rtl] .ticker{direction:ltr}[dir=rtl] .ticker span{unicode-bidi:plaintext}';
+      document.head.append(kieu);
+    }
+    const tep = document.createElement('script');
+    tep.src = `g/ngu${NGU}.js`; tep.onload = nguBat;
+    document.head.append(tep);
+  }
 }
 function doiNgu(v) { try { localStorage.setItem('omegavi_lang', v); } catch {} location.reload(); }
