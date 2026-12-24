@@ -59,6 +59,7 @@ C. Các trò còn lại: đối chiếu đặc tả và dựng hình mới, mỗ
 - 24/12 (cloud): Opus review phần chip của Lô Tô, Cào Thẻ và Poker Đổi Bài: không thấy lỗi chip, không sửa mã trò. Đã xem: máy chủ DEV rút kết quả, gửi song song, gửi lại, hai tab, ván dở, thiếu chip, làm tròn, tỉ lệ trả. Thêm test cho các chỗ còn thiếu (`test/loto.test.js`, `test/choi.test.js`). Khi quản trị đổi mức trả từ 85 đến 99%, Lô Tô lệch nhiều nhất 0,08 điểm phần trăm do hệ số làm tròn hai số lẻ.
 
 ## Đã tự chọn
+- Chốt hoa hồng (24/12, đụng chip): cộng dồn tổng ngày thay vì cộng lại từng dòng, thêm chỉ mục; đã so sổ cũ/mới giống nhau, CHƯA có agent Opus review.
 - Thống kê phát, thu đọc từ sổ cái (DEV): ngày mở sổ cái và trước đó vẫn lấy sổ nguồn cũ; trần phát vẫn đọc sổ nguồn vì sổ cái ghi ở cuối giao dịch. Chưa có review Opus. Chi tiết và đề xuất dọn sổ: `docs/so-cai-thong-ke.md`.
 - Diều: bỏ qua Thu 350ms sau khi thả và bỏ qua Thả 500ms sau khi ván kết thúc (hai nút cùng chỗ).
 - Vòng Quay Lộc: 24 ô bằng nhau, x8 x3 x2 x1,5 x1 x0,5 x0 theo số ô 1, 1, 3, 2, 2, 2, 13; không nổ hũ.
