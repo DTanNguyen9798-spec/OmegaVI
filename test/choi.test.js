@@ -800,3 +800,45 @@ test('bai doi khang o trinh duyet: dien lai tung nuoc roi khop ban cua may chu; 
   assert.equal(L('loiDien.join()'), ''); assert.ok(L('soDien') > 40, 'co dien tung nuoc'); await cho('true'); assert.equal(a.w().played, 12); khongNghi(app);
   assert.equal(a.w().chip, 1000000 + app.q('SELECT SUM(tra - dat) s FROM choi_van').get().s);
 });
+
+// ---- Lo To: cuoc kem to giay; may chu kiem to, rut 60 bi ----
+test('lo to: may chu kiem to, rut bi, tra dung luat; to sai khong mat chip; gui lai cung ma khong tru hai lan', async t => {
+  const { app, nguoi } = await mo(t), a = await nguoi('lan_81', 100000), to = [[1, 12, 23, 34, 45], [2, 13, 24, 35, 46], [3, 14, 25, 36, 47]];
+  for (const cuoc of [{ muc: 100 }, { muc: 100, to: [to[0]] }, { muc: 100, to: [to[0], to[0], to[2]] }, { muc: 100, to: 'abc' }, { muc: 9, to }, { muc: -100, to }]) assert.equal((await a.dat({ tro: 'loto', cuoc })).status, 400, JSON.stringify(cuoc));
+  for (let i = 0; i < 20; i++) {
+    const ma = crypto.randomUUID(), r = await a.dat({ tro: 'loto', ma, cuoc: { muc: 100, to } });
+    assert.equal(r.status, 200, JSON.stringify(r.json)); a.ver = r.json.ver;
+    assert.equal(new Set(r.json.kq.bi).size, 60);
+    assert.equal(r.json.tra, 100 * hopLuat('loXet')(to, r.json.kq.bi).he);
+    const lai = await a.dat({ tro: 'loto', ma, cuoc: { muc: 500, to } }); assert.equal(lai.json.tra, r.json.tra); assert.equal(lai.json.dat, 100);
+  }
+  assert.equal(a.w().chip, 100000 + app.q('SELECT SUM(tra - dat) s FROM choi_van').get().s);
+  assert.equal(app.q('SELECT COUNT(*) n FROM choi_van').get().n, 20);
+  assert.equal(app.q('SELECT COUNT(*) n FROM nghi_van').get().n, 0);
+});
+test('lo to, cao the, poker doi bai: gui song song cung ma hay khac ma deu chi tinh mot lan; thieu chip khong tru', async t => {
+  const { app, nguoi } = await mo(t), a = await nguoi('lan_82', 100000), to = [[1, 12, 23, 34, 45], [2, 13, 24, 35, 46], [3, 14, 25, 36, 47]];
+  const dung = () => assert.equal(a.w().chip, 100000 + app.q('SELECT SUM(tra - dat) s FROM choi_van').get().s), nap3 = f => Promise.all([1, 2, 3].map(f));
+  for (const [tro, cuoc] of [['loto', { muc: 100, to }], ['caothe', { muc: 100 }]]) for (let i = 0; i < 5; i++) {
+    const ma = crypto.randomUUID(), l = await nap3(() => a.dat({ ma, tro, cuoc }));
+    assert.ok(l.every(r => r.status === 200), JSON.stringify(l[0].json)); assert.equal(l.filter(r => !r.json.lap).length, 1);
+    // Khac ma nhung cung ver (hai tab): chi mot van duoc nhan
+    a.ver = l[0].json.ver; const k = await nap3(() => a.dat({ tro, cuoc }));
+    assert.deepEqual(k.map(r => r.status).sort(), [200, 409, 409]); a.ver = k.find(r => r.status === 200).json.ver; dung();
+  }
+  for (let i = 0; i < 5; i++) {
+    const m = await choiBuoc(a, 'pokerdoi', { viec: 'mo', muc: 100 }), cuoc = tiep(m.v, 'doi', { giu: [1, 0, 0, 0, 0] }), ma = crypto.randomUUID();
+    const l = await nap3(() => a.dat({ ma, tro: 'pokerdoi', cuoc })); assert.equal(l.filter(r => !r.json.lap).length, 1); a.ver = l[0].json.ver; dung();
+    // Doi lan nua van da xong: chi nhan lai man hinh, khong rut va khong tra them
+    const chip = a.w().chip, lai = await a.dat({ tro: 'pokerdoi', cuoc }); assert.equal(lai.json.kq.lai, 1); assert.equal(lai.json.tra, 0); assert.equal(a.w().chip, chip); a.ver = lai.json.ver;
+  }
+  const b = await nguoi('lan_83', 99);
+  for (const [tro, cuoc] of [['loto', { muc: 100, to }], ['caothe', { muc: 100 }], ['pokerdoi', { viec: 'mo', muc: 100 }]]) assert.equal((await b.dat({ tro, cuoc })).json.thieu, true, tro);
+  assert.equal(b.w().chip, 99);
+});
+test('lo to: quan tri doi muc tra thi chip le lam tron dung trung binh, bang tra ve mac dinh', () => {
+  const to = [[1, 2, 3, 4, 5], [16, 17, 18, 19, 20], [31, 32, 33, 34, 35]], bi = [...Array.from({ length: 50 }, (_, i) => 40 + i + 1), 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]; // kinh o bi 55: hoan von
+  const n = 20000; let s = 0; for (let i = 0; i < n; i++) { const x = LUAT.loto.tra({ muc: 10, to }, { bi }, 90); assert.ok(x === 9 || x === 10); s += x; }
+  hopLuat('TILE.ap({ loto: 90 })'); const he = hopLuat('LO_BAC[5][1]'); hopLuat('TILE.ap({})');
+  assert.ok(Math.abs(s / n - 10 * he) < .02, `${s / n} ${he}`); assert.equal(LUAT.loto.tra({ muc: 10, to }, { bi }), 10);
+});

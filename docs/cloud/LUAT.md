@@ -15,6 +15,8 @@
 ## Chạy tới khi hết việc (chủ dự án chốt 24/12/2026)
 Một ca đã bắt đầu thì làm liên tục, bất kể ngày hay đêm.
 
+**Số agent phụ (chủ dự án chốt 24/12/2026).** Đến hết ngày 03/01/2027: càng nhiều càng tốt, từ 12 agent cùng lúc trở lên khi đủ việc không đụng cùng file; con số tối đa ghi ở mục khác trong file này không áp dụng. Từ 04/01/2027: tối đa 4 agent cùng lúc.
+
 **Điều phối phải nhìn trước (chủ dự án chốt 24/12/2026).** Lúc mở ca, và mỗi khi một việc hay một agent xong, phiên điều phối phân tích lại:
 - Việc hiện tại: đang dở, đang chờ, bị chặn, lỗi còn mở.
 - Việc tương lai: phần chưa làm trong kế hoạch và yêu cầu, rủi ro, việc sẽ phát sinh sau các việc đang làm.

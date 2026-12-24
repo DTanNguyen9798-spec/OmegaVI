@@ -223,7 +223,7 @@ function limiter() {
 
 function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limits = {}, dev = null, noHu = false, live: caiLive = {}, proxy = false, bat2Lop = https, inRa = false } = {}) { // dev: chi dev.js truyen vao
   const store = openDb(dir, !!dev), { q, tx, audit } = store, lim = limiter();
-  const LIM = { register: 10, login: 5, loginIp: 30, loginName: 50, code: 10, codeIp: 40, hai: 8, ip: dev ? Infinity : 6000, nguoi: dev ? Infinity : 900, phienChoi: 10, nghiQt: 60, hanMuc: 2e6, baoChinh: 1e7, baoThang: 1e7, baoSai: 200, baoDangKy: 8, ...limits }; // ip, nguoi: so lenh API moi phut; nghiQt: phut
+  const LIM = { register: 10, login: 5, loginIp: 30, loginName: 50, code: 10, codeIp: 40, hai: 8, ip: dev ? Infinity : 6000, nguoi: dev ? Infinity : 900, phienChoi: 10, nghiQt: 60, hanMuc: 2e6, canDuyet: 1e7, baoChinh: 1e7, baoThang: 1e7, baoSai: 200, baoDangKy: 8, ...limits }; // ip, nguoi: so lenh API moi phut; nghiQt: phut
   const MOI = dev ? 'DEV' : 'LIVE'; // co moi truong, hien o trang quan tri, trang Dev va API trang thai
   // Trinh duyet dung chung cookie cho moi cong cua localhost: ban Dev dat ten rieng de khong da phien cua ban Live
   const DUOI = dev ? '_dev' : '', COOKIE = { p: ['ov_choi' + DUOI, '/api', 30 * DAY], a: ['ov_quantri' + DUOI, '/api/admin', DAY / 2] };
@@ -486,7 +486,7 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
   Object.assign(routes, casino.routes({ pub, player }));
   const qt = require('./quantri.js').gan({ store, laDev: q('PRAGMA application_id').get().application_id === DAU_DEV, Err, GAMES, blank, day, cfg, setCfg, lim, reason, getPlayer, mine, putW, full, player, pub, playerOf });
   Object.assign(routes, qt.routes);
-  const pt = PT.gan({ store, Err, lim, LIM, pub, admin, day, playerOf, getPlayer, reason, checkPass, cleanPass, hashPass, startSession, endSession, can2Lop: !dev && !!bat2Lop, inRa, blank, qt, chanXoa: pid => them.forEach(x => x.chanXoa?.(pid)) });
+  const pt = PT.gan({ store, Err, lim, LIM, pub, admin, day, playerOf, getPlayer, reason, checkPass, cleanPass, hashPass, startSession, endSession, can2Lop: !dev && !!bat2Lop, inRa, blank, qt, duyet: !!dev, goiLai: (duong, c) => routes[duong].fn(c), chanXoa: pid => them.forEach(x => x.chanXoa?.(pid)) });
   Object.assign(routes, pt.routes);
   if (dev) { Object.assign(routes, dev.routes({ store, pub, player, playerOf, mine, putW, countPlays, publicCfg, startSession, phatNoHu, lim, skTien, chot: qt.luu, nguon: qt.nguon, admin, getPlayer, ghiNghi, day, phat: qt.phat, bao: pt.bao, casino })); qt.noiDev(); }
   // Phan them chi co o ban DEV: danh sach nam o dev.js (THEM), nen goi LIVE khong nhac toi tep nao cua no. Tung tep tu lo duong, tep tinh va html cua minh
@@ -574,7 +574,13 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
       const ra = r.fn(c); if (r.role === 'admin') pt.sau(c, duong, ra, r.dem);
       return ra;
     };
-    const out = r.role === 'public' ? await run() : await tx(run); // viec cho luong phu thi chay sau khi giao dich da dong
+    let out;
+    try { out = r.role === 'public' ? await run() : await tx(run); } // viec cho luong phu thi chay sau khi giao dich da dong
+    catch (e) {
+      if (!e.canDuyet) throw e; // DEV: lenh cong lon da bi huy, ghi lai cho nguoi thu hai duyet
+      const id = tx(() => pt.xinDuyet(c, e.canDuyet));
+      throw new Err(409, `Lệnh cộng lớn: chưa áp dụng, đã ghi chờ người thứ hai duyệt (lệnh #${id}, xem mục Bảo vệ).`, { choDuyet: id });
+    }
     if (!res.headersSent) send(res, 200, out); // hinh, CSV va duong SSE cua Casino Live tu gui lay
   }
   function send(res, status, obj) {
