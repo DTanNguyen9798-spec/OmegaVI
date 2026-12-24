@@ -91,7 +91,7 @@ const DAU_PROXY = ['forwarded', 'x-forwarded-for', 'x-forwarded-host', 'x-forwar
 const tuMayNay = ip => /^(::ffff:)?127\./.test(ip || '') || ip === '::1';
 const devBiMo = req => !tuMayNay(req.socket.remoteAddress) || DAU_PROXY.some(k => k in req.headers);
 
-function gan({ store, Err, lim, LIM, pub, admin, day, playerOf, getPlayer, reason, checkPass, cleanPass, hashPass, startSession, endSession, can2Lop, inRa = false, blank, qt, duyet = false, goiLai }) {
+function gan({ store, Err, lim, LIM, pub, admin, day, playerOf, getPlayer, reason, checkPass, cleanPass, hashPass, startSession, endSession, can2Lop, inRa = false, guiNgoai = null, blank, qt, duyet = false, goiLai }) {
   const { db, q, tx, audit, khoa } = store, bad = (m, st = 400, x) => { throw new Err(st, m, x); }, vi = n => n.toLocaleString('vi-VN'), cho = new Map();
   tx(() => {
     if (!q("SELECT 1 FROM pragma_table_info('admins') WHERE name = 'vai'").get()) db.exec("ALTER TABLE admins ADD COLUMN vai TEXT NOT NULL DEFAULT 'chu'");
@@ -108,6 +108,8 @@ function gan({ store, Err, lim, LIM, pub, admin, day, playerOf, getPlayer, reaso
     const k = `${day()}|${ma}`, cu = q('SELECT 1 FROM canh_bao WHERE khoa = ?').get(k);
     q('INSERT INTO canh_bao(khoa, luc, nang, nd) VALUES(?, ?, ?, ?) ON CONFLICT(khoa) DO UPDATE SET n = n + 1, luc = excluded.luc, nd = excluded.nd').run(k, Date.now(), +nang, nd.slice(0, 300));
     if (inRa && !cu) console.warn(`[CẢNH BÁO] ${nd}`);
+    // Gui ra ngoai sau khi giao dich dang chay da xong: lenh bi huy thi dong canh bao mat, khong gui
+    if (guiNgoai && !cu) setImmediate(() => { try { if (q('SELECT 1 FROM canh_bao WHERE khoa = ?').get(k)) guiNgoai(ma, nang); } catch {} });
   }
   let sai = { het: 0, n: 0 }, dk = new Map(), ngayNk = '';
   function nguoiSai() { const t = Date.now(); if (sai.het < t) sai = { het: t + 36e5, n: 0 }; if (++sai.n === LIM.baoSai) bao('do_mat_khau', true, `${LIM.baoSai} lần đăng nhập sai trong một giờ trên toàn trang: có thể đang bị dò mật khẩu hàng loạt.`); }
