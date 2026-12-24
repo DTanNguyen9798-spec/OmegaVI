@@ -109,7 +109,7 @@ body #body:not(.busy) .ct.dung{box-shadow:inset 0 0 0 3px #7a3c08,inset 0 0 40px
 /* ===== Chip bay, bo qua ===== */
 .chipbay{position:fixed;z-index:6;left:-17px;top:-17px;width:34px;height:34px;pointer-events:none;filter:drop-shadow(0 4px 4px #0009)}
 .boqua{position:fixed;z-index:7;left:50%;bottom:max(16px,env(safe-area-inset-bottom));translate:-50%;min-height:44px;padding:6px 22px;border-radius:24px;font-weight:800;font-size:15px;color:#ffe9b0;background:#1c0409e8;border:2px solid #e9b04a;box-shadow:0 4px 14px #000a;animation:fade .3s .25s both}
-h2+p b{display:inline-block}
+h2+p b{display:inline-block;transform-origin:0 50%}
 
 @keyframes dn-vong{0%{opacity:1;transform:scale(.97);box-shadow:0 0 30px #ffb400,inset 0 0 30px #ffb400}100%{opacity:0;transform:scale(1.4);box-shadow:0 0 50px #ffb40000}}
 @keyframes dn-may{from{transform:translateY(2px) scale(1.01,.98)}to{transform:translateY(-3px) scale(.99,1.02)}}

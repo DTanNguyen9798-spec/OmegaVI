@@ -39,7 +39,7 @@ const BANNERS = [
 const PLAY = {}; // games.js, mini.js, g/*.js dien vao
 // Tro nao co vong ve hay hen gio thi gan onLeave de don khi roi tro
 let onLeave = null;
-function leave() { const f = onLeave; onLeave = null; f?.(); traMuc(); stopReveal(); $('dlg').className = ''; }
+function leave() { const f = onLeave; onLeave = null; f?.(); window.hdDon?.(); traMuc(); stopReveal(); $('dlg').className = ''; }
 let tab = 'game', cat = 'all', onlyFav = false;
 const tile = (g, i) => `<div class="tile ${canPlay(g) ? '' : 'off'}" style="--c1:${g.bg.split(',')[0]};--c2:${g.bg.split(',')[1]};--d:${-i * .7}s"><button class="play" data-game="${g.id}">${anh3d(g.id) ?? `${WIDE}<svg viewBox="0 0 160 160" aria-hidden="true">${ART[g.id]?.() ?? ''}</svg>`}<b data-t="${g.name}">${g.name}</b></button>
   <button class="star" data-fav="${g.id}" aria-label="Yêu thích ${g.name}" aria-pressed="${w.fav.includes(g.id)}">★</button>${canPlay(g) ? g.fresh ? '<span class="tag">Mới</span>' : '' : `<span class="tag soon">${g.ready ? 'Tạm đóng' : 'Sắp mở'}</span>`}</div>`;

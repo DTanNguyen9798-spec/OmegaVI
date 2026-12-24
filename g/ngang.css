@@ -40,6 +40,8 @@ dialog.sk .sk-nd .sk-mot{margin:4px 0;padding:5px 12px}
 
 /* nút Xem thử sang đầu cột phải, bên trái tên trò, không đè sân chơi */
 #dlg:is(.g-denlong,.g-trungthu,.g-ruong,.g-thabi,.g-thuyen,.g-dieu,.g-khobau,.g-poker,.g-phom,.g-caoboi,.g-movang,.g-rongbien,.g-xuongkeo)>.xt-nut{left:calc(50% + 8px);width:44px;padding:2px;border-radius:12px;font-size:12px;line-height:1.15}
+/* bản DEV: thanh Thử kết quả chiếm giữa hàng đầu, góc trái trống nên nút về đó */
+#dlg:has(>#devBang:not(:empty)):is(.g-denlong,.g-trungthu,.g-ruong,.g-thabi,.g-thuyen,.g-dieu,.g-khobau,.g-poker,.g-phom,.g-caoboi,.g-movang,.g-rongbien,.g-xuongkeo)>.xt-nut{left:12px}
 
 /* sân chơi nằm cột trái */
 #dlg:is(.g-denlong,.g-trungthu,.g-ruong,.g-thabi,.g-thuyen,.g-dieu,.g-khobau,.g-poker,.g-phom) #body>:is(#slBoard,.reel,#pegs,svg,.dv-sky,.kb-board,.table,.pm-felt),#dlg:is(.g-caoboi,.g-movang,.g-rongbien,.g-xuongkeo) .qy>.qy-board{grid-column:1;grid-row:1/11;align-self:start;justify-self:center}

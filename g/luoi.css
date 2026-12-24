@@ -107,3 +107,4 @@ dialog.lu-tro{width:min(98vw,1120px);max-width:98vw;max-height:96dvh;padding:10p
   .lu-tro .lu-hud b{font-size:15px}
   .lu-tro .lu-stage{height:calc(96dvh - 230px)}
 }
+@media(max-width:400px){.lu-tro[data-vung=mientay] h2{font-size:22px}}

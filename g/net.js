@@ -377,6 +377,7 @@
 
   // --- giao dien tai khoan ---
   function form(reg, note = '', name = '') {
+    $('dlg').scrollTop = 0; // mo tu menu dang cuon thi khong mat tieu de
     $('body').innerHTML = `<h2>${reg ? 'Đăng ký' : 'Đăng nhập'}</h2><form class="tkf"><p class="msg" role="alert">${esc(note)}</p>
       <label>Tên<input name="name" required minlength="3" maxlength="20" autocomplete="username" autocapitalize="none" spellcheck="false" value="${esc(name)}"></label>
       <label>Mật khẩu<input name="pass" type="password" required minlength="8" maxlength="128" autocomplete="${reg ? 'new-password' : 'current-password'}"></label>

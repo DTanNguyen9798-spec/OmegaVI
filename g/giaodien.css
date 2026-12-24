@@ -59,3 +59,8 @@ dialog:not([class*=g-]) input:not([type=checkbox],[type=range]){border-color:#c9
 .filters button,.wallet button{min-height:40px}
 .wallet{padding-block:0}
 .tile .star{width:40px;height:40px}
+/* Hop thoai dai (Tinh nang, Tim kiem, Dang ky man ngang): cuon xuong van thay nut dong */
+#dlg:not([class*=g-])>#close{position:sticky;top:-6px;right:auto;display:block;margin:-7px -7px -37px auto}
+#dlg:not([class*=g-])>#body:not(:has(>.wheelbox)){display:flow-root}
+dialog:not([class*=g-]) h2{text-wrap:balance}
+@media(max-width:560px){dialog.sk h2{margin-bottom:12px}}

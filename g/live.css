@@ -211,7 +211,7 @@ dialog.g-live[open] #body{max-width:none;height:100%}
   .lvb-ro{grid-template-columns:repeat(14,1fr);grid-auto-rows:min(14vh,56px)}.lvb-ro .lvo{grid-area:var(--h)}
 }
 /* hang chip cuon ngang rieng de nut Dat lai, Xoa luon trong man */
-@media(min-aspect-ratio:1/1) and (max-height:480px){.lv-chip{flex:0 1 auto;min-width:0;overflow-x:auto;scrollbar-width:none;margin:-9px 0 -4px;padding:9px 4px 4px}.lv-chip button,.lv-nut{flex:none}.lv-ds ul{grid-template-columns:1fr}.lv-san{--x:0}.lvb-sb{min-height:178px}.lv-gio{width:56px;height:56px;top:44px}.lv-minh{top:44px}.lv-gio b{font-size:20px}.lv-gio small{bottom:9px;font-size:8.5px}}
+@media(min-aspect-ratio:1/1) and (max-height:480px){.lv-chip{flex:0 1 auto;min-width:0;overflow-x:auto;scrollbar-width:none;margin:-9px 0 -4px;padding:9px 4px 4px}.lv-chip button,.lv-nut{flex:none}.lv-chip{gap:3px}.lv-chip button{width:35px;height:35px}.lv-dock{gap:5px}.lv-ds ul{grid-template-columns:1fr}.lv-san{--x:0}.lvb-sb{min-height:178px}.lv-gio{width:56px;height:56px;top:44px}.lv-minh{top:44px}.lv-gio b{font-size:20px}.lv-gio small{bottom:9px;font-size:8.5px}}
 @media(min-width:1000px) and (min-height:620px){
   .lvr{grid:minmax(220px,1fr) auto/minmax(0,1fr) 292px}
   .lv-san{grid-area:1/1}.lv-duoi{grid-area:2/1;display:block;padding:0 18px 14px}
