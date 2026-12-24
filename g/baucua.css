@@ -67,13 +67,25 @@
   #dlg.g-baucua .bc small{min-height:15px;line-height:15px}
   #dlg.g-baucua .chips{margin:3px 0 2px}
   #dlg.g-baucua .bc{gap:4px}
-  #dlg.g-baucua .bc button svg{width:min(54px,11dvh);height:min(54px,11dvh);margin:0 auto}
+  #dlg.g-baucua .bc button svg{width:min(54px,9dvh);height:min(54px,9dvh);margin:0 auto}
   #dlg.g-baucua .bchs{font-size:10px;line-height:12px}
-  #dlg.g-baucua #body>.acts{grid-template-columns:1fr 1fr;gap:5px}
+  /* chip va bon nut moi thu mot hang rieng (cot 2-3): dat canh nhau thi nut bi ep, de len o cuoc */
+  #dlg.g-baucua #body>.chips,#dlg.g-baucua #body>.acts{grid-column:2/4!important}
+  #dlg.g-baucua #body>.acts{grid-template-columns:1fr 1fr 1.3fr 1fr;gap:5px;margin-top:2px}
   #dlg.g-baucua #body>.acts .go{font-size:13px;min-height:40px}
   #dlg.g-baucua .bcn{top:2px;right:2px}
   #dlg.g-baucua .bcn img{width:14px;height:14px}
   #dlg.g-baucua .bcn b{margin-left:6px;font-size:12px;line-height:18px}
+}
+
+@media (max-height:400px) and (orientation:landscape) and (min-width:600px){
+  #dlg.g-baucua .bchs{display:none}
+  #dlg.g-baucua h2{font-size:18px}
+  #dlg.g-baucua #body>h2+p{margin:1px auto;line-height:19px;font-size:13px}
+  #dlg.g-baucua .msg{margin:1px 0;font-size:13px}
+  #dlg.g-baucua .chips{margin:4px 0 2px}
+  #dlg.g-baucua #body>.chips button{width:38px;height:38px;font-size:12px}
+  #dlg.g-baucua #body>.acts .go{min-height:36px}
 }
 
 /* man doc thap (dien thoai nho): thu dia va o; nut Lac luon bam day man */

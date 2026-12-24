@@ -11,6 +11,6 @@
       f.elements.ma_gt.value = ma; f.elements.ma_gt.oninput = e => { ma = e.target.value; };
     }
     const g = body.querySelector('.grid2');
-    if (g?.querySelector('[data-open="checkin"]') && !g.querySelector('[href="gioithieu.html"]')) g.insertAdjacentHTML('beforeend', '<a class="cell" href="gioithieu.html" style="text-decoration:none">Giới thiệu bạn bè</a>');
+    if (g?.querySelector('[data-open="checkin"]') && !g.querySelector('[href="gioithieu.html"]')) g.insertAdjacentHTML('beforeend', '<a class="cell" href="gioithieu.html" style="text-decoration:none;color:inherit">Giới thiệu bạn bè</a>');
   }).observe(body, { childList: true, subtree: true });
 })();
