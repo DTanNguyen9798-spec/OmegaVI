@@ -41,10 +41,13 @@ function gan({ store, Err, pub, player, admin, getPlayer, reason, lim, playerOf,
   function don() {
     const nay = Date.now();
     q("DELETE FROM kp_yc WHERE (tt = 'cho' AND luc < ?) OR (tt <> 'cho' AND COALESCE(tu, duyet, luc) < ?)").run(nay - HAN_CHO, nay - 30 * NGAY);
+    // Dong cua ten khong co: Chu khong thay nen khong don duoc, chi giu mot so moi nhat
+    q('DELETE FROM kp_yc WHERE pid IS NULL AND id NOT IN (SELECT id FROM kp_yc WHERE pid IS NULL ORDER BY id DESC LIMIT ?)').run(TOI_DA_CHO);
   }
-  // Dem truoc khi bam, theo ten go vao (co that hay khong deu nhu nhau). Tra ve ham hoan lai khi thanh cong
+  // Dem truoc khi bam, theo ten go vao (co that hay khong deu nhu nhau). Tra ve ham hoan lai khi thanh cong.
+  // Khong dem gop moi mang theo ten: ma 100 bit khong do duoc, con tran chung thi ke pha doi vai mang la chan duoc chu that lay lai tai khoan
   function dem(c, loai, key) {
-    const ds = [[`${loai}ip:${PT.mang(c.ip)}`, 30], [`${loai}ni:${PT.mang(c.ip)}:${key}`, 5], [`${loai}n:${key}`, 50]];
+    const ds = [[`${loai}ip:${PT.mang(c.ip)}`, 30], [`${loai}ni:${PT.mang(c.ip)}:${key}`, 5]];
     ds.forEach(([k, n]) => lim.take(k, n, 15 * 60000));
     return () => ds.forEach(([k]) => lim.refund(k));
   }
@@ -102,7 +105,7 @@ function gan({ store, Err, pub, player, admin, getPlayer, reason, lim, playerOf,
       lim.take(`kpyc:${PT.mang(c.ip)}`, 3, NGAY);
       return tx(() => {
         don();
-        if (q("SELECT COUNT(*) n FROM kp_yc WHERE tt = 'cho'").get().n >= TOI_DA_CHO) loi('Đang có quá nhiều yêu cầu, thử lại sau.', 503);
+        if (q("SELECT COUNT(*) n FROM kp_yc WHERE tt = 'cho' AND pid IS NOT NULL").get().n >= TOI_DA_CHO) loi('Đang có quá nhiều yêu cầu, thử lại sau.', 503);
         const p = theoTen(key), luu = p && q('SELECT so FROM sdt WHERE pid = ?').get(p.id);
         q("INSERT INTO kp_yc(pid, bam, nd, sdt, tt, luc) VALUES(?, ?, ?, ?, 'cho', ?)").run(p?.id ?? null, sha(phieu), nd, so && luu ? +(so === luu.so) : null, Date.now());
         return { phieu: chiaNhom(phieu) };
@@ -115,6 +118,9 @@ function gan({ store, Err, pub, player, admin, getPlayer, reason, lim, playerOf,
         const y = q("SELECT * FROM kp_yc WHERE bam = ? AND pid = ? AND tt = 'duyet'").get(phieu, p?.id ?? 0);
         // Chu tai khoan con choi hay dang nhap sau luc duyet thi ho chua mat mat khau: khong cho dung (tru khi duyet la tai khoan bi chiem)
         if (!y || nay < y.tu || nay > y.tu + HAN_DUNG || (!y.chiem && conDung(p, y.duyet))) loi(SAI_PHIEU);
+        // Bi chiem ma phieu khong co bang chung so dien thoai: so dang luu co the la cua ke chiem. Khong tin so do nua (ke ca sau 7 ngay)
+        // cho toi khi chu tai khoan luu lai, khong thi ke chiem bao "bi chiem" bang so cua minh la khoi cho 24 gio
+        if (y.chiem && !sdtTin(y)) q('UPDATE sdt SET at = ? WHERE pid = ?').run(Number.MAX_SAFE_INTEGER, p.id);
         q("UPDATE kp_yc SET tt = 'xong' WHERE id = ?").run(y.id);
         return { p, cach: `yêu cầu hỗ trợ #${y.id}` };
       });

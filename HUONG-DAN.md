@@ -49,14 +49,14 @@ Vài trò mới ở sảnh:
 - **Bảo vệ:** xác thực hai lớp, đổi mật khẩu, vai trò từng quản trị, cảnh báo.
 
 ## 5. Sao lưu
-Khi máy chủ đang chạy (`node server.js`), game **tự sao lưu mỗi 24 giờ** và giữ 14 bản gần nhất, tên `tu-dong-...db` trong `data\sao-luu`. Mỗi bản được mở thử xong mới tính là đạt; hỏng thì báo ở mục **Bảo vệ** và giữ nguyên các bản cũ. Muốn đổi, thêm vào tệp `may-chu.env` (tạo cạnh `server.js`) rồi chạy lại máy chủ:
+Sao lưu tự động **đang tắt sẵn**. Muốn bật, thêm vào tệp `may-chu.env` (tạo cạnh `server.js`) rồi chạy lại máy chủ:
 ```
-# số giờ giữa hai lần, 0 là tắt
+# số giờ giữa hai lần, bỏ trống hay 0 là tắt
 SAO_LUU_GIO=24
 # số bản tự động được giữ
 SAO_LUU_GIU=14
 ```
-Máy tắt thì không sao lưu; bật lại, quá hạn là chép ngay. Bản Dev không tự sao lưu.
+Bản sao tên `tu-dong-...db` nằm trong `data\sao-luu`, mỗi bản được mở thử xong mới tính là đạt. Khi quá số bản, máy xóa bản `tu-dong-` cũ nhất; bản chép tay không bị đụng. Bản mới hỏng, ổ đĩa sắp đầy, hoặc bản cũ có nhiều dữ liệu hơn bản mới thì không xóa và báo ở mục **Bảo vệ**. Máy tắt thì không sao lưu; bật lại, quá hạn là chép ngay. Bản Dev không tự sao lưu.
 
 ```
 node server.js --sao-luu
@@ -79,7 +79,7 @@ Mở http://localhost:8130/dev. Ở đây tạo tài khoản thử, cộng trừ
 Các việc đó cũng làm được bằng dòng lệnh, xem `node dev.js --help`.
 
 **Công bằng và bảo vệ người chơi (chỉ bản Dev).** Người chơi đăng nhập mở http://localhost:8130/toi ("Ván của tôi" ở sảnh):
-- Biên lai từng ván (30 ngày), tiền lấy từ sổ cái. Ván đã xong có nút "Kiểm lại": máy của người chơi tự tính lại số ngẫu nhiên từ hạt đã mở và so với cam kết công bố trước ván. Ván bị sắp sẵn hay ép bài ghi rõ "VÁN BỊ ÉP". Casino Live và ván khách chưa đăng nhập chưa có phần này.
+- Biên lai từng ván (30 ngày), tiền lấy từ sổ cái. Ván đã xong có nút "Kiểm lại": máy của người chơi tự tính lại số ngẫu nhiên từ hạt đã mở và so với cam kết công bố trước ván. Ván bị sắp sẵn hay ép bài ghi rõ "VÁN BỊ ÉP". Casino Live cũng có: cả bàn chung một cam kết mỗi ván, hạt khách là hạt của những người đặt gộp lại nên bạn chỉ kiểm được hạt của mình có trong đó; tiền Live không ghi từng ván vào sổ cái. Ván khách chưa đăng nhập chưa có phần này.
 - Giới hạn cược mỗi ván, mỗi ngày, thời gian chơi (siết áp ngay, nới chờ 7 ngày) và tự khóa đặt cược (không ai mở sớm được).
 - Sổ chip lệch (ví khác sổ, chip không rõ nguồn, sổ đứt, Casino Live không khớp) thì máy chủ tự ngừng nhận cược, ghi nhật ký và cảnh báo; trang quản trị hiện bảng đỏ, mở lại phải nhập lý do. Sửa chip bằng tay trong cơ sở dữ liệu cũng làm ngừng: dùng công cụ Dev để cộng trừ chip.
 
@@ -149,7 +149,7 @@ Các bước:
 4. Cài phần lo HTTPS ở phía trước, chuyển tới `http://127.0.0.1:8123` và giữ nguyên tên miền (header `Host`).
 5. Cho `node server.js` tự chạy lại khi máy khởi động (systemd hoặc pm2), chạy bằng tài khoản thường, không dùng root.
 6. Tường lửa: chỉ mở cổng HTTPS (Cloudflare Tunnel thì không cần mở cổng nào). Không mở 8123.
-7. Máy chủ tự sao lưu mỗi ngày (mục 5). Đặt việc chép `sao-luu` sang máy khác. Mỗi tháng thử `--thu-khoi-phuc`.
+7. Bật sao lưu tự động (`SAO_LUU_GIO=24`, mục 5). Đặt việc chép `sao-luu` sang máy khác. Mỗi tháng thử `--thu-khoi-phuc`.
 
 Đổi máy chủ: dừng máy cũ, chép thư mục dữ liệu và `may-chu.env` sang máy mới, trỏ tên miền về IP mới. Danh sách kiểm và chi phí: `docs/phong-thu.md`.
 
