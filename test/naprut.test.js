@@ -327,6 +327,7 @@ test('bàn VIP: tự khóa, giới hạn ván, ngày và thời gian chặn y nh
   const vip = await layBan(t, m, p, 'longho-vip'), thuong = await layBan(t, m, p, 'longho'), han = muc => p.post('gioihan', { uid: p.id, muc }), so = () => m.app.q('SELECT dat FROM gh_ngay WHERE pid = ?').get(p.id).dat;
   const chan = async re => { const l = [await vip(100), await thuong(100)]; for (const r of l) { assert.equal(r.status, 403, r.chu); assert.match(r.chu, re); assert.equal(r.j.gioiHan, true); } assert.equal(l[0].j.error, l[1].j.error); };
   assert.equal((await vip(300)).status, 200); assert.equal((await thuong(200)).status, 200); assert.equal(so(), 500, 'hai bàn cộng chung');
+  await han({ thuaNgay: 550 }); await chan(/còn được thua 50 chip/); m.app.q('DELETE FROM gh').run();
   await han({ moiNgay: 550 }); await chan(/giới hạn cược trong ngày/); assert.equal((await vip(50)).status, 200); assert.equal(so(), 550);
   m.app.q('DELETE FROM gh').run(); await han({ moiVan: 250 }); await chan(/giới hạn mỗi ván/);
   m.app.q('DELETE FROM gh').run(); await han({ phutNgay: 10 }); m.app.q('UPDATE gh_ngay SET ms = 600000 WHERE pid = ?').run(p.id); await chan(/đủ 10 phút/);

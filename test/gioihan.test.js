@@ -151,3 +151,49 @@ test('trang /toi: dang cho noi thi go lai muc cu hoac bam huy deu huy duoc; chi 
   o.tim(x => x.chu?.startsWith?.('Hủy yêu cầu')).onclick(); await yen();
   assert.equal(await cho(), undefined); assert.equal((await a.goi('GET', 'gioihan')).json.muc.moiVan, 1000); assert.deepEqual(loi, []);
 });
+
+test('gioi han thua moi ngay: tu choi khi dat them ma thua het thi qua muc; no hu, qua khong tinh la thang; van do choi not; siet ngay, noi cho', async t => {
+  const { app, nguoi } = await mo(t), a = await nguoi('gh_20'), cfg = JSON.parse(app.q('SELECT json FROM config').get().json);
+  app.q('UPDATE config SET json = ?').run(JSON.stringify({ ...cfg, tile: { taixiu: 85, 'hu:taixiu': { bat: true, n: 10, x: 1 } } }));
+  assert.equal((await a.dat({ thuaNgay: 1000 })).status, 200); let lo = 0, hu = 0, chan = 0;
+  for (let i = 0; i < 150; i++) {
+    const muc = [100, 300, 700][i % 3], chip = a.w().chip, r = await a.tx(muc);
+    if (lo + muc > 1000) { chan++; assert.equal(r.status, 403, `${lo} ${muc}`); assert.equal(r.json.gioiHan, true); assert.match(r.json.error, /thua mỗi ngày bạn đã đặt: 1\.000 chip/); assert.ok(r.json.error.includes(`còn được thua ${(1000 - lo).toLocaleString('vi-VN')} chip`), r.json.error); assert.equal(a.w().chip, chip); }
+    else { assert.equal(r.status, 200, `${lo} ${muc} ${r.json.error}`); lo += r.json.dat - r.json.tra; hu += r.json.hu || 0; }
+    assert.equal((await a.goi('GET', 'gioihan')).json.homNay.lo, lo);
+    if (lo > 900) { await a.goi('POST', 'claim', { uid: a.id, ver: a.ver, id: 'chao' }).then(x => { if (x.status === 200) a.ver = x.json.ver; }); app.q('UPDATE gh_tra SET tra = tra + 800 WHERE pid = ?').run(a.id); lo -= 800; } // go bot de chay tiep; qua 500 chip khong doi lo
+  }
+  assert.ok(chan > 5 && hu > 0, `${chan} ${hu}`);
+  let r = (await a.dat({ thuaNgay: 5000 })).json; assert.equal(r.muc.thuaNgay, 1000); assert.ok(r.cho.thuaNgay.tu - Date.now() > 6 * 864e5); assert.equal((await a.dat({ thuaNgay: 500 })).json.muc.thuaNgay, 500); assert.equal((await a.dat({ thuaNgay: 0 })).status, 400);
+});
+
+test('gioi han thua: tro nhieu buoc, Lieng 2 lan muc, ban ca theo loat, van mo hom truoc, van dang do luc het muc', async t => {
+  const { app, nguoi } = await mo(t), a = await nguoi('gh_21'), lo = async p => (await p.goi('GET', 'gioihan')).json.homNay.lo;
+  await a.dat({ thuaNgay: 250 });
+  let n = await a.choi('khobau', { viec: 'mo', muc: 200, n: 3 }); assert.equal(n.status, 200); assert.equal(await lo(a), 200, 'chip trong van do tinh la co the mat'); assert.equal((await a.tx(100)).status, 403);
+  let g = n.json.kq.live, tra = 0; for (const i of [0, 7]) if (!g.done) { n = await a.choi('khobau', { viec: 'lat', i, van: g.van, buoc: g.buoc }); assert.equal(n.status, 200); g = n.json.kq.live; }
+  if (!g.done) { n = await a.choi('khobau', { viec: 'lay', van: g.van, buoc: g.buoc }); tra = n.json.tra; } assert.equal(await lo(a), 200 - tra);
+  const b = await nguoi('gh_22'); await b.dat({ thuaNgay: 199 }); let r = await b.choi('lieng', { viec: 'mo', muc: 100 }); assert.equal(r.status, 403); assert.match(r.json.error, /còn được thua 199 chip.*2 lần mức/); assert.equal(await lo(b), 0); assert.equal(b.w().chip, 1e6);
+  await b.dat({ thuaNgay: null }); app.q('DELETE FROM gh WHERE pid = ?').run(b.id); await b.dat({ thuaNgay: 200 }); r = await b.choi('lieng', { viec: 'mo', muc: 100 }); assert.equal(r.status, 200); g = r.json.kq.live; r = await b.choi('lieng', { viec: 'to', muc: 100, van: g.van, buoc: g.buoc }); assert.equal(r.status, 403); r = await b.choi('lieng', { viec: 'theo', muc: 100, van: g.van, buoc: g.buoc }); assert.equal(r.status, 200); assert.equal(await lo(b), 200 - r.json.tra);
+  const c = await nguoi('gh_23'), L = hopLuat, ca = L('luLoai()[0].id'), muc = L('luSanhDs()[0].muc[0]'), ban = k => c.choi('luoi', { viec: 'ban', ti: L('luLoai().map(luChet)'), hu: null, dan: Array(k).fill([muc, ca, 0]) }); await c.dat({ thuaNgay: muc * 10 }); let l = 0;
+  for (let i = 0; i < 40; i++) { r = await ban(3); assert.equal(r.status, l + 3 * muc > 10 * muc ? 403 : 200, `${l}`); if (r.status === 200) l += r.json.dat - r.json.tra; else break; } assert.equal(await lo(c), l); assert.equal((await c.choi('luoi', { viec: 'keo' })).status, 200);
+  // Van mo hom truoc, tra hom nay: tinh ve hom truoc, khong cho them cho thua hom nay
+  const d = await nguoi('gh_24'); n = await d.choi('thuyen', { viec: 'mo', muc: 100, lv: 'em' }); g = n.json.kq.live; app.q('UPDATE choi_van SET luc = luc - 864e5 WHERE pid = ?').run(d.id); app.q('UPDATE gh_ngay SET ngay = ? WHERE pid = ?').run(new Date(Date.now() - 864e5).toLocaleDateString('sv'), d.id); assert.equal(await lo(d), 0);
+  do { n = await d.choi('thuyen', { viec: 'song', van: g.van, buoc: g.buoc }); g = n.json.kq.live; if (!g.done) n = await d.choi('thuyen', { viec: 'ben', van: g.van, buoc: g.buoc }); } while (!n.json.kq.live.done); assert.equal(await lo(d), 0);
+});
+
+test('gioi han thua o Casino Live: cong chung voi tro khac, rut cuoc thi nha, van bi ngat thi hoan, tinh theo tien tra that; bang moi them lay lai so hom nay', async t => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'omegavi-gh2-')); t.after(() => fs.rmSync(dir, { recursive: true, force: true })); const mo2 = async nhip => { const m = await mo(t, o => taoDev({ ...o, dir }), { live: { nhip } }), dong = m.app.close; let p; m.app.close = () => p ??= dong(); return m; }; // test tu tat may giua chung, t.after khong tat lan hai
+  const { nguoi, app } = await mo2({ dat: 60000 }), a = await nguoi('gh_25'); await a.goi('POST', 'live/nap', { uid: a.id, ver: a.ver, so: 5000 }); a.ver = app.q('SELECT ver FROM players WHERE id = ?').get(a.id).ver;
+  await a.dat({ thuaNgay: 300 }); const lo = async () => (await a.goi('GET', 'gioihan')).json.homNay.lo, b = app.casino.ban.sicbo;
+  const nghe = async cua => { const c = new AbortController(); t.after(() => c.abort()); await fetch(`http://127.0.0.1:${cua.server.address().port}/api/live/nghe?ban=sicbo`, { headers: { cookie: a.ck }, signal: c.signal }); const x = cua.casino.ban.sicbo; for (let i = 0; i < 200 && x.pha !== 'dat'; i++) await new Promise(r => setTimeout(r, 10)); return c; };
+  const c = await nghe(app), dat = (v, x = b, g = a.goi) => g('POST', 'live/dat', { uid: a.id, ban: 'sicbo', ma: crypto.randomUUID(), van: x.van, cua: { tai: v } });
+  assert.equal((await dat(200)).status, 200); const r = await dat(101); assert.equal(r.status, 403); assert.match(r.json.error, /còn được thua 100 chip/); assert.equal((await a.tx(101)).status, 403);
+  assert.equal((await a.goi('POST', 'live/xoa', { uid: a.id, ban: 'sicbo', van: b.van })).status, 200); assert.equal(await lo(), 0); assert.equal((await dat(300)).status, 200); assert.equal(await lo(), 300);
+  // Tat may giua van: lan mo sau hoan chip, lo ve 0
+  c.abort(); await app.close(); const m2 = await mo2({ dat: 200, khoa: 20, xem: 4000, dien: 0, gom: 5 }), goi = (m, p, x) => m2.goi(m, p, x, a.ck), lo2 = async () => (await goi('GET', 'gioihan')).json.homNay.lo;
+  assert.equal(m2.app.q('SELECT hoan FROM lv_cuoc WHERE pid = ?').get(a.id).hoan, 1); assert.equal(await lo2(), 0);
+  await nghe(m2.app); const x = m2.app.casino.ban.sicbo, k = await dat(300, x, goi); assert.equal(k.status, 200, k.json.error); const van = k.json.van; let v; for (let i = 0; i < 300 && !(v = m2.app.q('SELECT tra FROM lv_cuoc WHERE van = ? AND tra IS NOT NULL').get(van)); i++) await new Promise(y => setTimeout(y, 10)); assert.equal(await lo2(), 300 - v.tra);
+  // Nang cap giua ngay: bang chua co thi lay tu so van hom nay
+  m2.app.q('DROP TABLE gh_tra').run(); await m2.app.close(); const m3 = await mo2({ dat: 200 }); assert.equal((await m3.goi('GET', 'gioihan', null, a.ck)).json.homNay.lo, 300 - v.tra);
+});

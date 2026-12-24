@@ -110,7 +110,7 @@
   function vao(id) {
     const b = BANL[id];
     $('body').innerHTML = `<div class="lvr lv-${id} ban-${b.mau}">
-      <div class="lv-tren"><h2>${b.ten}</h2><span class="lv-hinh" title="Người chia là hình minh họa, kết quả do máy chủ rút sau khi khóa cược">Bàn chung</span><details class="lv-luat"><summary>Luật</summary><p>${TILE.luatLive(id, b.luat)}<br>Kết quả do máy chủ rút ngẫu nhiên sau khi khóa cược. Người chia là hình minh họa, không phải quay trực tiếp. Chip chỉ để chơi.</p></details><button class="lv-vi" id="lvVi" aria-label="Chip ở bàn, bấm để mang thêm hoặc mang về"><img src="${ANHL}giaodien/lop/chip.webp" alt=""><b id="lvChip">…</b><i>+</i></button></div>
+      <div class="lv-tren"><h2>${b.ten}</h2><span class="lv-hinh" title="Người chia là hình minh họa, kết quả do máy chủ rút sau khi khóa cược">Bàn chung</span><details class="lv-luat"><summary>Luật</summary><p>${TILE.luatLive(id, b.luat)}<br>Kết quả do máy chủ rút ngẫu nhiên sau khi khóa cược. Người chia là hình minh họa, không phải quay trực tiếp. Chip chỉ để chơi.</p><p id="lvHu" hidden></p></details><button class="lv-vi" id="lvVi" aria-label="Chip ở bàn, bấm để mang thêm hoặc mang về"><img src="${ANHL}giaodien/lop/chip.webp" alt=""><b id="lvChip">…</b><i>+</i></button></div>
       <div class="lv-san"><picture><source media="(min-aspect-ratio:1/1)" srcset="${bnHinh('phongngang')}"><img class="lv-phong" src="${bnHinh('phongdoc')}" alt=""></picture><img class="lv-nguoi" src="${BN_NGUOI}" alt="Người chia, hình minh họa"><img class="lv-mat" src="${bnHinh(`ban${b.mau}ngang`)}" alt=""><span class="lv-minh">Hình minh họa</span>
         <div class="lv-gio" id="lvGio"><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="26"/><circle class="v" cx="30" cy="30" r="26" pathLength="100"/></svg><b></b><small></small></div><div class="lv-dien" id="lvDien"></div></div>
       <div class="lv-ben"><div class="lv-cau" id="lvCau" role="img" aria-label="Kết quả các ván gần đây, mới nhất ở cuối"></div><div class="lv-ds"><h3 id="lvN">Đang nối…</h3><ul id="lvDs" data-goc></ul></div></div>
@@ -132,6 +132,8 @@
     onLeave = roi;
     dien0(); mo(); S.dong = setInterval(nhipGio, 200);
   }
+  // Muc no hu cua van, chi co khi may chu gui (ban DEV va quan tri bat)
+  function veHu(h) { const e = $('lvHu'); if (!e || h === undefined) return; e.hidden = !h; if (h) e.textContent = `Nổ hũ: mỗi ván bạn có đặt có cơ hội 1/${fmt(h.n)} nhận thêm ${fmt(h.x)} lần số chip đã đặt. Máy chủ rút sau kết quả, mỗi người một lượt.`; }
   function roi() {
     const s = S; if (!s) return; S = null;
     s.es?.close(); clearInterval(s.dong); s.hen.forEach(clearTimeout); clearTimeout(s.gui); clearTimeout(s.noiLai);
@@ -153,7 +155,7 @@
     nghe('chup', g => {
       s.hen.forEach(clearTimeout); s.hen = []; s.dien = false; s.toiCho = null; if (!s.bay) s.cho = {};
       Object.assign(s, { n: g.n, cau: g.cau, ra: g.ra, ds: new Map(g.ds.map(([t, d, c]) => [t, { dat: d, cua: c }])) });
-      vaoPha(g.pha, g.van, g.con, g.lau);
+      vaoPha(g.pha, g.van, g.con, g.lau); veHu(g.hu);
       if (g.pha === 'mo') { const qua = g.lau - g.con; if (qua < g.dien) { s.cau = g.cau.slice(0, -1); dien(g, qua / 1000); } else { s.kq = g.kq; dien1(g.kq, 99); ketThuc(g, true); } }
       else { s.kq = null; dien0(); tinNhan(g.pha === 'dat' ? 'Mời đặt cược' : g.pha === 'khoa' ? 'Đã khóa cược' : g.tam ? 'Bàn đang tạm đóng' : 'Đang mở ván mới'); }
       veCau1(); veDs(); veO();
@@ -164,7 +166,7 @@
     nghe('van', g => {
       if (s.toi.dat) s.truoc = { ...s.toi.cua };
       ketDien(); moi(g); s.n = g.n; s.cu = s.kq?.n ?? s.cu; s.kq = null; s.ra = []; s.toi = { ...s.toi, van: g.van, cua: {}, dat: 0 }; s.cho = {};
-      vaoPha('dat', g.van, g.con, g.lau); dien0(); tinNhan('Mời đặt cược'); veDs(); veO();
+      vaoPha('dat', g.van, g.con, g.lau); veHu(g.hu); dien0(); tinNhan('Mời đặt cược'); veDs(); veO();
     });
     nghe('khoa', g => { vaoPha('khoa', g.van, g.con, g.lau); s.cho = {}; dien0(); tinNhan('Đã khóa cược, chờ mở'); if (s.id === 'sicbo' || s.id === 'xocdia') sfx?.('shake'); veO(); });
     nghe('mo', g => { vaoPha('mo', g.van, g.con, g.lau); dien(g, 0); });
@@ -242,7 +244,7 @@
     if (t.dat) s.datVan = t.van;
     s.toi = { ...s.toi, ...t }; chu('#lvChip', fmt(t.chip));
     // Ket qua cua van da dat ma minh khong xem duoc (rot mang, may chu khoi dong lai)
-    if (t.cu && t.cu.van === s.datVan && s.daBao !== t.cu.van && !(s.pha === 'mo' && s.van === t.cu.van)) { s.daBao = t.cu.van; const net = t.cu.tra - t.cu.dat; tinNhan(t.cu.hoan ? `Ván trước bị ngắt, đã hoàn ${fmt(t.cu.dat)} chip` : `Ván trước: ${outcome(net)}`, '', true); }
+    if (t.cu && t.cu.van === s.datVan && s.daBao !== t.cu.van && !(s.pha === 'mo' && s.van === t.cu.van)) { s.daBao = t.cu.van; const net = t.cu.tra - t.cu.dat; tinNhan(t.cu.hoan ? `Ván trước bị ngắt, đã hoàn ${fmt(t.cu.dat)} chip` : `Ván trước: ${outcome(net)}${chuHu(t.cu.hu)}`, '', true); }
     veO(); if (lan0 && !t.chip && !t.treo) moNap(true);
   }
 
@@ -256,12 +258,13 @@
     s.hen.push(setTimeout(ketDien, g.dien - qua * 1000));
   }
   function ketDien() { if (!S?.dien) return; const g = S.goi; S.hen.forEach(clearTimeout); S.hen = []; S.dien = false; S.cau = g.cau; ketThuc(g); }
+  const chuHu = hu => hu ? `. Trong đó nổ hũ ${fmt(hu)} chip` : '';
   function ketThuc(g, tre) {
     const s = S, minh = nguoi()?.name, r = g.ra.find(x => x[0] === minh);
     s.ra = g.ra; s.cu = g.kq.n; for (const [t, d, tra] of g.ra) s.ds.set(t, { cua: {}, ...s.ds.get(t), dat: d, tra });
     if (r) s.daBao = g.van; if (s.toiCho) nhanToi(s.toiCho);
-    tinNhan(`${noi(s.id, g.kq)}${r ? `. ${outcome(r[2] - r[1])}` : ''}`, r && r[2] > r[1] ? 'an' : 'kq');
-    if (r && !tre) { if (r[2] > r[1]) celebrate(r[2] - r[1], r[1]); else { rung(); sfx?.(r[2] === r[1] ? 'push' : 'lose'); } }
+    tinNhan(`${noi(s.id, g.kq)}${r ? `. ${outcome(r[2] - r[1])}${chuHu(r[3])}` : ''}`, r && r[2] > r[1] ? 'an' : 'kq');
+    if (r && !tre) { if (r[2] > r[1]) celebrate(r[2] - r[1], r[1]); else { rung(); sfx?.(r[2] === r[1] ? 'push' : 'lose'); } if (r[3]) TILE.anHu(r[3], r[1]); }
     veCau1(); veDs(); veO();
   }
 

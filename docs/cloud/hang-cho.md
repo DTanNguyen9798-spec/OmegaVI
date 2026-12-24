@@ -13,13 +13,12 @@ C. Các trò còn lại: đối chiếu đặc tả và dựng hình mới, mỗ
 ## Sẵn sàng (làm từ trên xuống)
 Cập nhật 24/12, 22:35 giờ VN (ca-2412-1415). Mỗi việc một nhóm file riêng nên giao song song được. Việc đụng chip, quyền: một agent sửa mỗi lúc, agent khác review trước khi push. Chữ mới gộp vào `g/en.js`, `g/ngu*.js` một lần ở cuối.
 
-Đang làm trong ca này (nếu ca đứt: phần dở nằm ở nhánh `claude/elegant-edison-4l7sor`):
-- Chip đợt 2: cân sổ mở lại được khi có dòng đứt cũ, ví sát trần, cờ "đã nhận cam kết", hũ Lô Tô hiện sớm, người tự khóa vẫn mua được gói đầu tư, mức phát (điểm danh, quà chào) phải có người thứ hai duyệt.
-- Mất mạng giữa ván (`g/net.js`): review lần đầu KHÔNG đạt (3 lỗi nặng), đang sửa, phải review lại rồi mới push.
+Đang làm trong ca này (phần dở nằm ở nhánh `claude/elegant-edison-4l7sor`):
+- 60 người dùng chung một mạng đăng nhập ĐÚNG cùng lúc thì 30 người bị báo "Đợi 15 phút" (cả LIVE, có từ trước). File: `server.js`.
+- Vá chỗ sót của `soi.js` (việc 6 bên dưới).
+- Soi giao diện 6 ngôn ngữ (de, fr, es, ar, hi, ja) ở cỡ điện thoại.
 
 Còn lại:
-3. Giới hạn THUA mỗi ngày do người chơi tự đặt. Đụng luật chặn cược. File: `dev/gioihan.js`, `dev/toi-gioihan.js`, `choi.js`, `live.js`.
-4. Casino Live chưa rút nổ hũ ở máy chủ. Đụng chip. File: `live.js`.
 6. Vá chỗ sót của `soi.js` (đo 24/12 bằng `tai/do-soi.js`, xem `docs/chong-an-gian.md`; chỉ ghi nhận, không trừ chip). Năm chỗ, đã thử không báo nhầm trừ khi ghi chú: (a) bắn cá, mẻ đã xong thì lãi lỗ trong lịch sử phải bằng `b.back - b.bet`; (b) Cao Thấp chưa tính lại kết quả: lãi lỗ chỉ được là `-bet` hoặc `floor(pot) - bet`; (c) Bánh Xe, Baccarat, Rồng Hổ tính lại từ `last` và phần tử cuối của `hist`; (d) bắn cá, mẻ đang tiếp: chip bắn và thu thêm phải khớp số viên, số cá mới, chỉ áp khi đúng cùng một mẻ; (e) ngoại lệ `nho` miễn mọi dòng bắn cá, chỉ nên miễn mức dưới 10 chip (chưa thử).
 8. Trang `/toi` chưa tính lại kết quả theo luật từng trò, chỉ kiểm hạt và dãy số.
 11. Marketing mô phỏng (DEV): chiến dịch, kênh, ngân sách, chi phí mỗi người mới. Không giúp người chơi trực tiếp nên xếp cuối.
@@ -102,6 +101,8 @@ Trả lời được câu nào thì trả lời; chưa trả lời thì việc k
 - 24/12 (cloud): Opus review Đua Thú: không thấy lỗi chip (máy chủ DEV rút thứ hạng, gửi song song và gửi lại không tính hai lần, tỉ lệ trả đếm lại từ luật máy chủ 95,2 đến 96%). Sửa một lỗi hiển thị khi quản trị bật hũ: số dư đã gồm tiền hũ, tin nổ hũ và biển thắng hiện khi còn đang đua; nay đợi đua xong (`g/duathu.js`, `dev/choi.js`, `g/tile.js`). Thêm test ở `test/duathu.test.js`, `test/choi.test.js`.
 
 ## Đã tự chọn
+- 24/12 tối, giới hạn thua mỗi ngày (DEV): tính đặt trừ trả trong ngày, chip trong ván dở tính như đã thua; đang lời thì được thua cả phần lời cộng mức đã đặt; nổ hũ, quà, mã không tính là thắng.
+- 24/12 tối, nổ hũ Casino Live (DEV, mặc định tắt): bật hũ một trò là bật luôn bàn Live cùng tên, kể cả bàn VIP. Mỗi người mỗi ván một lượt, nhà trả, không ai góp hũ.
 - 24/12 tối, hạn mức quản trị (DEV): trần phát mỗi ngày của điểm danh, quà chào, vòng quay tính bằng 30 ngày; tạo hay nâng bộ mã khuyến mãi cũng tính vào hạn mức 2 triệu và mức 10 triệu cần người thứ hai. Đại lý vẫn tạo được mã trong bộ cũ có từ trước mà không ai duyệt: bạn nên tắt bộ cũ nào quá lớn.
 - 24/12 tối, đăng ký dồn dập: xếp hàng, đăng nhập đi trước đăng ký; 300 người đăng ký cùng lúc đều vào được, chờ lâu nhất 18,8 giây (trước đó chỉ 69 người vào được).
 - 24/12 tối, Xì Dách luật Việt (đụng chip): thắng thường x1,9, ngũ linh x3, xì dách x2,5, xì bàng x4 (tính cả vốn), bằng điểm hoàn, đủ 16 mới được dằn. Nhà cái dằn từ 17 chứ không phải 15 như đặc tả: dằn từ 15 và hoàn khi bằng điểm thì người đánh giỏi thu trên 100%. Người đánh tối ưu thu 96,3%, kiểm bằng mã thật của trò. Ván dở chơi nốt theo luật cũ. Lúc đưa lên LIVE: ai để trang mở từ trước sẽ chia thêm ván theo mã cũ và bị ghi nghi vấn (chỉ ghi, không trừ chip).

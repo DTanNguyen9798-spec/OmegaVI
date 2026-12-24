@@ -304,7 +304,7 @@ const xemVan = (luat, g) => ({ ...luat.xem(g), van: g.van, buoc: g.buoc, may: 1,
 // epSo(pid, so): lai lo cua van bi ep ket qua (kich ban, ep bai), ghi vao so rieng; van do khong vao w.so nen khong vao bao cao ti le tra
 // tay: cong cu ban bai cua DEV (dev/ban-may-chu.js): buoc(pid, tro, g, viec, cuoc) xep la sap ra truoc mot buoc, may(pid, tro, g) nuoc cua ghe quan tri, sau(pid, tro, kq, ep) bai vua ra
 // sap(tro, pid, cuoc, truoc): kich ban thu cua DEV, tra ve { q: [so hoac ham n => so], bai, kb, id } hoac null; xong(sap, dat, tra) goi khi van chot
-function taoChoi({ store, skTien, Err, player, mine, putW, countPlays, publicCfg, sap = () => null, xong: xong_ = () => {}, chot = () => {}, onHu = () => {}, epSo = () => {}, tay = null, lim = null, cb = null, chan = () => {}, ghiNghi = () => {}, rnd = n => crypto.randomInt(n) }) { // cb: dev/congbang.js; chan(pid, them, van): dev.js chan dat cuoc (gioi han, ngung khi lech so)
+function taoChoi({ store, skTien, Err, player, mine, putW, countPlays, publicCfg, sap = () => null, xong: xong_ = () => {}, chot = () => {}, onHu = () => {}, epSo = () => {}, tay = null, lim = null, cb = null, chan = () => {}, traVe = () => {}, ghiNghi = () => {}, rnd = n => crypto.randomInt(n) }) { // cb: dev/congbang.js; chan(pid, them, van): dev.js chan dat cuoc (gioi han, ngung khi lech so)
   const { db, q } = store, loi = (st, m, them) => { throw new Err(st, m, them); };
   db.exec(`CREATE TABLE IF NOT EXISTS choi_van(pid INTEGER NOT NULL, ma TEXT NOT NULL, tro TEXT NOT NULL, luc INTEGER NOT NULL, cuoc TEXT NOT NULL, dat INTEGER NOT NULL, tra INTEGER NOT NULL, chip INTEGER NOT NULL, ver INTEGER NOT NULL, kq TEXT NOT NULL, kb TEXT, PRIMARY KEY(pid, ma)) WITHOUT ROWID;
     CREATE INDEX IF NOT EXISTS choi_van_luc ON choi_van(luc);
@@ -341,6 +341,8 @@ function taoChoi({ store, skTien, Err, player, mine, putW, countPlays, publicCfg
     store.lyDo?.(p.id, 'chip', tra + hu - dat, (kb ? 'epbai:' : 'van:') + tro, ma);
     const v = { tro, kq: JSON.stringify(kq), dat, tra: tra + hu, hu, chip: w.chip, ver: putW(p, w), kb, cb: cbv && JSON.stringify(cbv) };
     q('INSERT INTO choi_van(pid, ma, tro, luc, cuoc, dat, tra, chip, ver, kq, kb, hu, cb, van) VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)').run(p.id, ma, tro, Date.now(), JSON.stringify(cuoc), dat, v.tra, v.chip, v.ver, v.kq, v.kb, hu, v.cb, van);
+    // Tien tra tinh vao ngay mo van; ban ca thi moi loat tu dat tu tra nen tinh ngay luc ban
+    if (tra) traVe(p.id, tra, CA_TRO.includes(tro) || van === null || van === ma ? Date.now() : q('SELECT luc FROM choi_van WHERE pid = ? AND van = ? ORDER BY luc LIMIT 1').get(p.id, van).luc);
     if (hu) onHu(p.name, tro, hu); // sau khi ghi van: loi truoc do thi giao dich huy va khong phat tin
     return ra(v, false);
   };
@@ -564,4 +566,4 @@ function taoChoi({ store, skTien, Err, player, mine, putW, countPlays, publicCfg
   const choiGiuBai = c => { const tra = tay?.chup?.(c.player.id, c.body.tro); try { return choi(c); } catch (e) { tra?.(); throw e; } };
   return { routes: { 'POST /api/choi': player(4096, choiGiuBai), 'GET /api/choi/dieu': player(0, dieuHoi), ...(cb && { 'GET /api/congbang/camket': player(0, hoiCamKet) }) } };
 }
-module.exports = { taoChoi, LUAT, NHIEU, MAY_BAI, CA_TRO, theoCa, heTaiXiu, tron, xepLaiShoe, hopLuat: L };
+module.exports = { taoChoi, LUAT, NHIEU, MAY_BAI, CA_TRO, theoCa, heTaiXiu, tron, xepLaiShoe, hopLuat: L, mucHu };

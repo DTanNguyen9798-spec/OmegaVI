@@ -1,10 +1,11 @@
 // Phan "Gioi han choi" cua trang Van cua toi (dev/toi.js bao khi da biet nguoi dang nhap)
 window.addEventListener('toiSanSang', async ({ detail: { uid, api, tao, vi, gio, loi } }) => {
   const o = document.getElementById('gioiHan');
-  const TEN = { moiVan: 'Cược tối đa mỗi ván (chip)', moiNgay: 'Tổng cược tối đa mỗi ngày (chip)', phutNgay: 'Thời gian chơi tối đa mỗi ngày (phút)' };
+  const TEN = { moiVan: 'Cược tối đa mỗi ván (chip)', moiNgay: 'Tổng cược tối đa mỗi ngày (chip)', thuaNgay: 'Thua tối đa mỗi ngày (chip)', phutNgay: 'Thời gian chơi tối đa mỗi ngày (phút)' };
   function ve(d) {
     o.textContent = '';
-    o.append(tao('h2', 'Giới hạn của tôi'), tao('p', `Hôm nay: đã cược ${vi(d.homNay.dat)} chip, chơi khoảng ${d.homNay.phut} phút. Siết giới hạn áp ngay; nới hoặc bỏ phải chờ ${d.choMs / 864e5} ngày. Máy chủ chặn đặt thêm, ván đang dở vẫn chơi nốt được. Thời gian tính giữa các lần cược cách nhau không quá 5 phút.`, 'mo'));
+    o.append(tao('h2', 'Giới hạn của tôi'), tao('p', `Hôm nay: đã cược ${vi(d.homNay.dat)} chip, ${d.homNay.lo < 0 ? 'đang lời' : 'đang thua'} ${vi(Math.abs(d.homNay.lo))} chip, chơi khoảng ${d.homNay.phut} phút. Siết giới hạn áp ngay; nới hoặc bỏ phải chờ ${d.choMs / 864e5} ngày. Máy chủ chặn đặt thêm, ván đang dở vẫn chơi nốt được. Thời gian tính giữa các lần cược cách nhau không quá 5 phút.`, 'mo'),
+      tao('p', 'Số thua là chip đã đặt trừ chip các ván trả lại trong ngày. Chip trong ván đang dở tính như đã thua cho tới khi ván xong. Nổ hũ, quà và mã không tính là thắng.', 'mo'));
     const f = tao('form'), o2 = {}, cham = new Set(), gui = muc => api('POST', 'gioihan', { uid, muc }).then(ve, loi); // cham: o nguoi choi da go vao
     for (const [k, ten] of Object.entries(TEN)) {
       const l = tao('label', ten), i = tao('input'); i.type = 'number'; i.min = 1; i.step = 1; i.inputMode = 'numeric'; i.value = d.muc[k] ?? ''; i.placeholder = 'không giới hạn';

@@ -293,3 +293,32 @@ test('ban VIP: mat hang giua chung hay mo trang khi da mat hang thi noi ro va ch
   const q = trangVip(async d => ({ status: 200, json: d === 'nr/vip' ? { vip: { ban: false } } : { ban: [], toi: { chip: 50, treo: 0 } } })); await q.cho(-1).catch(() => {});
   assert.match(q.$('trang').innerHTML, /Bàn riêng mở từ hạng Vàng/); assert.equal(q.$('chipCon').textContent, '50');
 });
+
+test('Casino Live no hu (DEV): moi nguoi moi van mot luot, rut tu hat da cam ket, vao so, bien lai, bao cao; mac dinh tat; LIVE khong doi', async t => {
+  const { app, goi, nguoi } = await mo(t, taoDev, { live: { nhip: { dat: 250, khoa: 10, xem: 60, dien: .05, gom: 10 } } }), ds = [], tabs = []; t.after(() => tabs.forEach(r => r.destroy()));
+  const port = app.server.address().port, b = app.casino.ban.longho, cho = ms => new Promise(r => setTimeout(r, ms)), goc = JSON.parse(app.q('SELECT json FROM config').get().json), LV = require('../live.js');
+  const bat = tile => app.q('UPDATE config SET json = ?').run(JSON.stringify({ ...goc, tile })), nghe = ai => new Promise(ok => { const r = http.get({ host: '127.0.0.1', port, path: '/api/live/nghe?ban=longho', agent: false, headers: { cookie: ai.ck } }, s => { ai.sse = ''; s.on('data', d => { ai.sse += d; ok(); }); s.on('error', () => {}); }); r.on('error', () => {}); tabs.push(r); });
+  for (const ten of ['cbh_1', 'cbh_2', 'cbh_3']) { const x = await nguoi(ten); assert.equal((await x.goi('POST', 'live/nap', { uid: x.id, ver: app.q('SELECT ver FROM players WHERE id = ?').get(x.id).ver, so: 50000 })).status, 200); ds.push(x); } for (const x of ds) await nghe(x);
+  let hong = 0; const van = async () => { // mot van: ca ba dat, tra ve ma van
+    let truoc = b.van; for (let i = 0; i < 400 && !(b.pha === 'dat' && b.van !== truoc && b.den - Date.now() > 150); i++) await cho(5); const v = b.van;
+    const r = await Promise.all(ds.map((x, i) => x.goi('POST', 'live/dat', { uid: x.id, ban: 'longho', van: v, ma: crypto.randomUUID(), cua: { [i ? 't' : 'd']: 100 * (i + 1) } }))); if (r.some(x => x.status !== 200)) { assert.ok(++hong < 20, r[0].json.error); return van(); } // may cham: qua gio dat thi lam van sau
+    for (let i = 0; i < 400 && !app.q('SELECT 1 FROM lv_van WHERE van = ?').get(v); i++) await cho(5); return v;
+  };
+  const mot = async (x, v) => (await x.goi('GET', `bienlai/mot?van=live:longho:${v}`)).json, rutCua = v => JSON.parse(app.q('SELECT rut FROM cb_live WHERE van = ?').get(v).rut);
+  const v0 = await van(); assert.ok(rutCua(v0).every(([n]) => n !== 10)); assert.equal((await mot(ds[0], v0)).hu, 0); assert.ok(!/"hu":\{/.test(ds[0].sse), 'chưa bật');
+  bat({ longho: 85, 'hu:longho': { bat: true, n: 10, x: 1 } }); await van(); let trung = 0, moc = (await goi('GET', 'nohu')).json.moc;
+  for (let i = 0; i < 60 && trung < 3; i++) {
+    const v = await van(), rut = rutCua(v), dong = app.q('SELECT * FROM lv_cuoc WHERE van = ? ORDER BY pid').all(v), kq = JSON.parse(app.q('SELECT kq FROM lv_van WHERE van = ?').get(v).kq); assert.equal(dong.length, 3); assert.deepEqual(rut.slice(-3).map(x => x[0]), [10, 10, 10]); assert.notEqual(rut.at(-4)[0], 10);
+    for (const [k, d] of dong.entries()) {
+      const hu = rut.at(k - 3)[1] === 0 ? d.dat : 0, x = ds.find(y => y.id === d.pid), bl = await mot(x, v); assert.equal(d.hu, hu); assert.equal(d.huThu, rut.length - 2 + k); assert.equal(bl.khop, true); assert.equal(bl.hu, hu); assert.equal(bl.tra, d.tra); assert.equal(bl.congBang.huThu, d.huThu); assert.equal(bl.lai, d.tra - d.dat); tinhLai(bl.congBang);
+      assert.equal(d.tra - hu, LV.traTheo('longho', 85, JSON.parse(d.cua), kq)); trung += hu > 0;
+    }
+  }
+  assert.ok(trung >= 3); assert.deepEqual(app.casino.kiem(), []); assert.match(ds[0].sse, /"hu":\{"n":10,"x":1\}/);
+  await cho(900); const tin = (await goi('GET', 'nohu?tu=' + (moc - 1))).json.ds; assert.ok(tin.length && tin.every(x => x.tro === 'longho' && /^cbh_/.test(x.ten)), JSON.stringify(tin));
+  // Bao cao tinh ca hu; gioi han thua thi khong tinh hu la thang
+  const n = app.q("SELECT SUM(dat) dat, SUM(tra) tra, SUM(hu) hu FROM lv_cuoc WHERE pid = ? AND tra IS NOT NULL").get(ds[0].id), nn = app.q("SELECT SUM(dat) dat, SUM(tra) tra FROM tro_nguoi WHERE pid = ? AND tro = 'longho'").get(ds[0].id); assert.deepEqual([nn.dat, nn.tra], [n.dat, n.tra]);
+  assert.equal(app.q('SELECT tra FROM gh_tra WHERE pid = ?').get(ds[0].id)?.tra ?? 0, n.tra - n.hu);
+  const { taoCanSoi } = require('../dev/cansoi.js'); app.tx(() => {}); assert.ok(!(await taoCanSoi({ store: app, Err: Error, admin: x => x, casino: app.casino }).soi()).some(x => /Live/.test(x)));
+  const live = await mo(t, require('../server.js').create, {}); assert.equal(live.app.q("SELECT COUNT(*) n FROM pragma_table_info('lv_cuoc') WHERE name IN ('hu', 'huThu')").get().n, 0);
+  });

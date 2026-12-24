@@ -57,6 +57,7 @@
     if (dc) o.append(tao('div', ...DOI[dc]));
     if (dc === 'khac') o.append(tao('pre', `Máy này đã lưu lúc đặt:\nCam kết: ${luu.c}\nHạt của bạn: ${luu.h}`));
     if (c.camKet) o.append(tao('pre', `Cam kết: ${c.camKet}\nHạt máy chủ: ${c.hat ?? '(chưa mở)'}\n${b.live ? `Hạt của bạn: ${c.hatCuaBan || '(không góp)'}\nHạt của cả bàn: ${c.hatKhach ?? '(chưa mở)'}` : `Hạt của bạn: ${c.hatKhach || '(không góp)'}`}\nBạn nhận cam kết trước khi đặt: ${c.thay ? 'có' : 'không'}`));
+    if (c.huThu && c.rut?.[c.huThu - 1]) o.append(tao('div', `Lượt rút nổ hũ của bạn: số thứ ${c.huThu} trong dãy, ra ${c.rut[c.huThu - 1][1]} trong ${vi(c.rut[c.huThu - 1][0])} số tính từ 0. Ra 0 là trúng.`, 'mo'));
     o.append(tao('pre', `Cược: ${b.buoc.map(x => JSON.stringify(x.cuoc)).join('\n      ')}\nKết quả: ${JSON.stringify(b.kq)}`));
     if (c.trangThai !== 'kiem_duoc') return;
     const nut = tao('button', 'Kiểm lại trên máy này'), ra = tao('div');

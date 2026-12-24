@@ -12,10 +12,10 @@ function taoBienLai({ store: { db, q }, Err, player, lim = null, cbLive, banThem
     const t = q('SELECT * FROM lv_van WHERE van = ? AND ban = ?').get(c.van, ban), s = q('SELECT SUM(dat) dat, SUM(tra) tra, COUNT(*) n FROM lv_cuoc WHERE van = ? AND ban = ?').get(c.van, ban);
     const cbv = cbLive?.bienLai(c.van, ban, pid), tra = c.tra ?? 0;
     return {
-      van, tro: banThem[ban] ?? ban, live: true, luc: c.van, dat: c.dat, tra, hu: 0, lai: c.tra === null ? 0 : tra - c.dat,
+      van, tro: banThem[ban] ?? ban, live: true, luc: c.van, dat: c.dat, tra, hu: c.hu ?? 0, lai: c.tra === null ? 0 : tra - c.dat,
       khop: c.hoan ? tra === c.dat : c.tra === null || !!t && t.dat === s.dat && t.tra === s.tra && t.nguoi === s.n,
       soSau: null, dong: [],
-      congBang: { trangThai: c.hoan ? 'hoan' : !cbv ? 'khong_co' : cbv.hat ? 'kiem_duoc' : 'dang_choi', ...cbv },
+      congBang: { trangThai: c.hoan ? 'hoan' : !cbv ? 'khong_co' : cbv.hat ? 'kiem_duoc' : 'dang_choi', ...cbv, ...(c.huThu && cbv?.hat && { huThu: c.huThu }) },
       buoc: [{ ma: van, luc: c.van, cuoc: { cua: JSON.parse(c.cua) }, dat: c.dat, tra }], kq: doc(t?.kq),
     };
   }

@@ -59,7 +59,7 @@ function taoCongBangLive({ store: { db, q }, Err }) {
       const d = dong(van, ban); if (!d) return null;
       const hatKhach = q("SELECT hat FROM cb_live_hat WHERE van = ? AND ban = ? AND hat <> '' ORDER BY pid").all(van, ban).map(x => x.hat).join('.'), rut = [];
       return {
-        so: n => { const v = soThu(d.hat, hatKhach, rut.length, n); rut.push([n, v]); return v; },
+        so: n => { const v = soThu(d.hat, hatKhach, rut.length, n); rut.push([n, v]); return v; }, thu: () => rut.length,
         luu: nguoi => nguoi ? q('UPDATE cb_live SET hatKhach = ?, rut = ? WHERE van = ? AND ban = ?').run(hatKhach, JSON.stringify(rut), van, ban) : q('DELETE FROM cb_live WHERE van = ? AND ban = ?').run(van, ban),
       };
     },

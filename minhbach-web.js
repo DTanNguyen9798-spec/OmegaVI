@@ -22,7 +22,7 @@ function doDuoc(d) {
 function the(g) {
   const ghi = [
     g.cua?.some(([t]) => t.includes('mỗi bước')) && 'Mức công bố tính cho từng bước. Ván đi nhiều bước thì tỉ lệ của cả ván thấp hơn.',
-    g.hu && `Nổ hũ: cơ hội 1/${fmt(g.hu.n)} nhận thêm ${fmt(g.hu.x)} lần số chip đã đặt. Trung bình cộng thêm ${pt(g.hu.them)}, chưa nằm trong mức công bố nhưng có trong số đo được. Casino Live không có nổ hũ.`,
+    g.hu && `Nổ hũ: cơ hội 1/${fmt(g.hu.n)} nhận thêm ${fmt(g.hu.x)} lần số chip đã đặt. Trung bình cộng thêm ${pt(g.hu.them)}, chưa nằm trong mức công bố nhưng có trong số đo được. Bàn Casino Live cùng tên áp cùng mức nổ hũ này.`,
     g.phao && `Pháo: ${hep(g.phao.muc)}, chưa trừ phí đổi ${fmt(g.phao.phi)} chip. Phí này tính vào chip đặt nên tỉ lệ đo được có thể thấp hơn mức công bố.`,
   ].filter(Boolean);
   return `<section class="card" data-tro="${esc(g.id)}"><h2 style="margin-top:0">${esc(g.ten)}</h2>
