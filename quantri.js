@@ -1,7 +1,7 @@
 // Phan quan tri mo rong cua may chu: so chip, chinh va chuyen chip, ti le tra, tai khoan may, doi thuong, quang cao, bao cao.
 // server.js goi gan() mot lan. Co so du lieu cu chi duoc THEM bang va cot, khong sua hay xoa dong nao.
 // So du nguoi that do trinh duyet gui len (PUT /api/save), nen so nay chi dang tin toi muc do; phan khong giai thich duoc hien thanh "lech".
-const crypto = require('node:crypto'), { moLuong } = require('./maychoi.js'), BC = require('./baocao-tinh.js');
+const crypto = require('node:crypto'), { moLuong } = require('./maychoi.js'), BC = require('./baocao-tinh.js'), PT = require('./phongthu.js');
 const { SANH, SANH_NOI, kiemSanh, PHAO_GOC, coPhao, kiemPhao, tiLePhao, phaoLo, phaoVuot, PHAO_VUOT } = require('node:vm').runInNewContext(require('node:fs').readFileSync(require('node:path').join(__dirname, 'config.js'), 'utf8') + ';({ SANH, SANH_NOI, kiemSanh, PHAO_GOC, coPhao, kiemPhao, tiLePhao, phaoLo, phaoVuot, PHAO_VUOT })', { structuredClone, localStorage: { getItem: () => null } });
 const KHONG_CHINH = ['xidach', 'lieng', 'tienlen', 'demla', 'phom'], MUC = { min: 85, max: 99, buoc: .5 };
 const NGUON = { dau: 'Số dư lúc mở sổ', qua: 'Quà sự kiện', ma: 'Mã quà', diemdanh: 'Điểm danh', vongquay: 'Vòng quay', doidiem: 'Đổi điểm lấy chip', quantri: 'Quản trị cộng trừ', chuyen: 'Chuyển giữa tài khoản', doithuong: 'Đổi thưởng', capmay: 'Cấp cho máy', lech: 'Lệch đã xác nhận', dev: 'Công cụ Dev', xoa: 'Xóa tài khoản chưa chơi', gioithieu: 'Hoa hồng giới thiệu', khuyenmai: 'Mã khuyến mãi theo cấp', dautu: 'Đầu tư mô phỏng', epbai: 'Ván thử bị ép kết quả (DEV)', cuahang: 'Cửa hàng chip (mô phỏng)' };
@@ -249,7 +249,7 @@ function gan({ store, laDev, Err, GAMES, blank, day, cfg, setCfg, lim, reason, g
 
   // ===== Quang cao =====
   const qcChay = (x, d = day()) => !!x.bat && !!x.hinh && (!x.tu || x.tu <= d) && (!x.den || x.den >= d);
-  let qcNho = null, dem = new Map(), thay = new Map(), muoi = crypto.randomBytes(16);
+  let qcNho = null, dem = new Map(), thay = new Map(), tranMang = new Map(), muoi = crypto.randomBytes(16);
   const qcMo = () => { const d = day(); if (qcNho?.d !== d) qcNho = { d, ds: q('SELECT * FROM qc WHERE bat = 1 ORDER BY thutu, id').all().filter(x => qcChay(x, d)) }; return qcNho.ds; };
   const soNgay = d => new Date(+d.slice(0, 4), +d.slice(5, 7), 0).getDate();
   // Gop so dem trong bo nho xuong co so du lieu. tien tinh bang phan nghin dong nen luon la so nguyen, tinh theo don gia luc dem
@@ -259,7 +259,7 @@ function gan({ store, laDev, Err, GAMES, blank, day, cfg, setCfg, lim, reason, g
     for (const [k, [h, b]] of dem) { const [id, d] = k.split('|'), x = ds[id]; if (id.startsWith('sk:')) ghiSk.run(id.slice(3), d, h, b); else if (x) ghi.run(+id, d, h, b, x.cach === 'nghin' ? h * x.gia : x.cach === 'bam' ? b * x.gia * 1000 : 0); }
     dem.clear();
     const d = day(); for (const x of qcMo()) if (x.cach === 'thang' && !q('SELECT 1 FROM qc_ngay WHERE qc = ? AND day = ? AND tien > 0').get(x.id, d)) ghi.run(x.id, d, 0, 0, Math.round(x.gia * 1000 / soNgay(d)));
-    const n = Date.now(); for (const [k, t] of thay) if (t < n) thay.delete(k);
+    const n = Date.now(); for (const [k, t] of thay) if (t < n) thay.delete(k); for (const [k, x] of tranMang) if (x.het < n) tranMang.delete(k);
   }
   const henQc = setInterval(() => { try { tx(qcDon); } catch (e) { console.error(e); } }, 10000); henQc.unref();
   function docQc(x) {
@@ -377,13 +377,15 @@ function gan({ store, laDev, Err, GAMES, blank, day, cfg, setCfg, lim, reason, g
       const h = q('SELECT kieu, data FROM qc_hinh WHERE ma = ?').get(c.query.get('ma') || ''); if (!h) throw new Err(404, 'Không tìm thấy');
       c.res.writeHead(200, { 'Content-Type': h.kieu, 'Cache-Control': 'public, max-age=31536000, immutable' }); c.res.end(Buffer.from(h.data)); // ma la ma bam noi dung nen giu lau duoc
     }),
-    // Moi nguoi xem tinh toi da mot lan hien moi 30 phut va mot lan bam moi gio cho moi quang cao. Dau nhan nguoi xem chi nam trong bo nho, da bam voi muoi ngau nhien
+    // Moi nguoi xem tinh toi da mot lan hien moi 30 phut va mot lan bam moi gio cho moi quang cao. Dau nhan nguoi xem chi nam trong bo nho, da bam voi muoi ngau nhien;
+    // khoi dong lai may chu thi dem lai tu dau (chap nhan). Khach chua dang nhap nhan bang mang + User-Agent, ma User-Agent tu khai duoc, nen moi mang con co tran: 30 lan hien moi 30 phut, 10 lan bam moi gio cho moi quang cao
     'POST /api/qc/dem': pub(1024, c => {
-      lim.take(`qc:${c.ip}`, 3000, 600000);
+      const mang = PT.mang(c.ip); lim.take(`qc:${mang}`, 3000, 600000);
       const { hien = [], bam = [], skXem = [], skBam = [] } = c.body; if (![hien, bam, skXem, skBam].every(l => Array.isArray(l) && l.length <= 40 && l.every(x => typeof x === 'number' || typeof x === 'string'))) bad('Dữ liệu không hợp lệ');
-      const mo = new Set([...qcMo().map(x => x.id), ...cfg().promos.filter(x => x.on).map(x => 'sk:' + x.id)]), sk = l => l.map(x => 'sk:' + x), ai = crypto.createHmac('sha256', muoi).update(`${playerOf(c)?.id ?? `${c.ip}|${c.req.headers['user-agent']}`}`).digest('base64url').slice(0, 16), n = Date.now(); let k = 0;
+      const mo = new Set([...qcMo().map(x => x.id), ...cfg().promos.filter(x => x.on).map(x => 'sk:' + x.id)]), sk = l => l.map(x => 'sk:' + x), bam16 = s => crypto.createHmac('sha256', muoi).update(s).digest('base64url').slice(0, 16), pid = playerOf(c)?.id, ai = bam16(`${pid ?? `${mang}|${c.req.headers['user-agent']}`}`), nha = pid == null && bam16(mang), n = Date.now(); let k = 0;
       for (const [l, i, lau] of [[hien, 0, 18e5], [bam, 1, 36e5], [sk(skXem), 0, 18e5], [sk(skBam), 1, 36e5]]) for (const id of new Set(l)) {
-        const d = `${i}|${id}|${ai}`; if (!mo.has(id) || thay.get(d) > n || thay.size > 2e5) continue;
+        const d = `${i}|${id}|${ai}`; if (!mo.has(id) || thay.get(d) > n || thay.size + tranMang.size > 2e5) continue;
+        if (nha) { const kt = `${i}|${id}|${nha}`; let x = tranMang.get(kt); if (!x || x.het <= n) tranMang.set(kt, x = { n: 0, het: n + lau }); if (x.n >= [30, 10][i]) continue; x.n++; }
         thay.set(d, n + lau); const m = `${id}|${day()}`, v = dem.get(m) || [0, 0]; v[i]++; dem.set(m, v); k++;
       }
       return { n: k };
