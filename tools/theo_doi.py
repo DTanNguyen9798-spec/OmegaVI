@@ -11,8 +11,8 @@ import json, os, re, subprocess, sys, urllib.error, urllib.request
 
 NHANH_TT = "origin/claude/trang-thai"
 CO = "docs/cloud/tam-dung"
-HAN_PHUT = 60         # im lâu hơn thì coi là mất tín hiệu (luật: báo ít nhất 30 phút một lần)
-HAN_COMMIT_PHUT = 45  # commit mới hơn thì có thể còn phiên đang làm
+HAN_PHUT = 25         # im lâu hơn thì coi là mất tín hiệu (luật: báo ít nhất 10 phút một lần)
+HAN_COMMIT_PHUT = 25  # commit mới hơn thì có thể còn phiên đang làm
 AN = 0x08000000 if os.name == "nt" else 0  # không bật cửa sổ đen
 URL_DUNG = re.compile(r"https://api\.anthropic\.com/v1/claude_code/routines/trig_[A-Za-z0-9]+/fire")
 

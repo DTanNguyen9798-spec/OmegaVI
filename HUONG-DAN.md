@@ -29,6 +29,7 @@ Giữ cửa sổ này mở, rồi vào:
 Tắt game: bấm `Ctrl + C` trong cửa sổ đó.
 
 Vài trò mới ở sảnh:
+- **Liêng:** chọn mức, bấm **Chia bài**, xem ba lá của mình rồi chọn **Úp**, **Theo gà** (thêm 1 mức) hoặc **Tố** (thêm 3 mức). Bài cao nhất ăn gà.
 - **Vòng Quay Lộc:** chọn mức, bấm **Quay**.
 - **Lô Tô:** chọn tờ và mức, bấm mua rồi xem rút bi.
 - **Đua Thú:** chọn mức, chạm con thú muốn đặt (đặt được nhiều con), bấm **Đua**. Chạm đường đua để bỏ qua.
@@ -95,7 +96,7 @@ Vào bàn là ngồi vào một ghế máy còn trống và xem được bài m�
 - **Lá sắp ra:** chọn lá bốc, lá rút, lá lật kế tiếp (Phỏm, Xì Dách, Poker Đổi Bài, Cao Thấp, Baccarat).
 - Xì Dách, Bài Cào và các trò có nhà cái: nhà cái đánh theo luật cố định nên chỉ xem và chỉnh bài.
 
-Bàn bị ép hiện chữ **BÀN ĐANG ÉP BÀI**. Để cả hai cửa sổ hiện trên màn hình: trò bài chạy ở cửa sổ sảnh. Chưa có Sâm Lốc.
+Bàn bị ép hiện chữ **BÀN ĐANG ÉP BÀI**. Để cả hai cửa sổ hiện trên màn hình: trò bài chạy ở cửa sổ sảnh. Chưa có Liêng và Sâm Lốc.
 
 ### Giới thiệu, hoa hồng và đầu tư mô phỏng (chỉ DEV, bằng chip)
 Chạy `node dev.js`. Thành viên: http://localhost:8130/gioithieu.html và http://localhost:8130/dautu.html. Quản trị (đăng nhập ở admin.html trước): **Giới thiệu** và **Đầu tư mô phỏng** ở thanh bên. Cách tính và mức đang đặt: `docs/gioi-thieu-da-cap.md`. Bản LIVE không có hai mục này.
@@ -113,7 +114,7 @@ Chip đã phát và mức phát (chỉ DEV): trang quản trị, mục **Phát c
 ### Quên mật khẩu, nhiều tài khoản, cấp máy (chỉ DEV)
 - Người chơi bấm **Quên mật khẩu?** ở sảnh: dùng mã khôi phục, hoặc gửi yêu cầu. Quản trị vai Chủ duyệt ở **Khôi phục mật khẩu**.
 - **Nhiều tài khoản** (chỉ vai Chủ): xem dấu hiệu một người dùng nhiều tài khoản; khóa thưởng bằng tay.
-- **Cấp máy (DEV):** chọn độ mạnh 1 đến 5 cho máy đánh bài.
+- **Cấp máy (DEV):** chọn độ mạnh 1 đến 5 cho máy ở Tiến Lên, Đếm Lá, Phỏm, Liêng.
 - Cộng từ 10 triệu chip hay điểm một ngày cần một quản trị thứ hai (Chủ hoặc Quản lý) duyệt.
 
 ## Trợ giúp và cửa hàng chip mô phỏng (chỉ DEV)
