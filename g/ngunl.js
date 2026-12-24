@@ -1959,4 +1959,89 @@ Giới hạn chơi|Speellimieten
 Hôm nay bạn đã chơi # giờ.|Je hebt vandaag # uur gespeeld.
 Hôm nay bạn đã chơi # giờ # phút.|Je hebt vandaag # uur # min gespeeld.
 Còn cược chưa mở thì chip ở lại bàn, lấy về bằng nút Mang về ví ở sảnh.|Staat er nog een inzet open, dan blijven je chips aan tafel. Haal ze terug met de knop "Chips naar portemonnee" in de lobby.
+Tỉ lệ trả công khai|Gepubliceerde uitkeringspercentages
+Tỉ lệ trả là trung bình dài hạn của rất nhiều ván, không phải lời hứa cho ván sắp tới.|Het uitkeringspercentage is een langetermijngemiddelde over heel veel rondes, geen belofte over de volgende.
+Ván sau không bù cho ván trước.|Latere rondes maken eerdere niet goed.
+Cách đọc các con số|Zo lees je deze cijfers
+Đang công bố|Gepubliceerd
+mức tính bằng công thức từ luật và bảng trả của trò, áp dụng như nhau cho mọi người.|met een formule berekend uit de regels en uitbetalingstabel van het spel, voor iedereen gelijk.
+Trò có nhiều cửa thì ghi mức thấp nhất và cao nhất.|Spellen met meerdere inzetten tonen het laagste en hoogste percentage.
+Đo được|Gemeten
+tổng chip trả chia tổng chip đặt của các ván đã xong trong # ngày gần nhất, kể từ lần đổi tỉ lệ gần nhất.|alle uitbetaalde chips gedeeld door alle ingezette chips van afgeronde rondes in de laatste # dagen, vanaf de laatste wijziging van het percentage.
+Khoảng sai số #%|#%-foutmarge
+tính từ độ chênh thật giữa các ván.|berekend uit het werkelijke verschil tussen rondes.
+Khoảng rộng nghĩa là số đo còn dao động nhiều.|Een brede marge betekent dat de meting nog veel schommelt.
+Trò có giải lớn hiếm gặp thì sai số thật có thể rộng hơn.|Bij spellen met zeldzame grote prijzen kan de werkelijke fout groter zijn.
+Cứ khoảng # trò thì có # trò mà tỉ lệ thật nằm ngoài khoảng, chỉ do ngẫu nhiên.|Van ongeveer # spellen valt bij # het echte percentage puur door toeval buiten de marge.
+Đo được cao hay thấp không cho biết ván tới thắng hay thua.|Een hoge of lage meting zegt niet of de volgende ronde wint of verliest.
+Số ván làm tròn xuống hàng trăm.|Het aantal rondes wordt naar beneden afgerond op honderdtallen.
+Không tính tài khoản máy, tài khoản thử và ván bị ép kết quả.|Botaccounts, testaccounts en rondes met een afgedwongen uitslag tellen niet mee.
+Ở Casino Live, mỗi ván của bàn tính là một ván.|In het Live casino telt elke tafelronde als één ronde.
+Số liệu lúc|Gegevens van
+Tìm trò|Spel zoeken
+Không tìm thấy trò nào.|Geen spellen gevonden.
+Chưa đủ ván để công bố|Nog te weinig rondes om te publiceren
+Chưa đủ người chơi để công bố|Nog te weinig spelers om te publiceren
+Không có mức công bố|Geen gepubliceerd percentage
+Trò này không chỉnh được tỉ lệ trả.|Het uitkeringspercentage van dit spel is niet instelbaar.
+Kết quả phụ thuộc lúc bạn rút hay dừng nên không có một con số chung.|De uitslag hangt af van wanneer je een kaart neemt of past, dus er is geen vast cijfer.
+Bài đối kháng: kết quả do lá bài và cách đánh.|Kaarten tegen elkaar: de uitslag hangt af van de kaarten en hoe ze worden gespeeld.
+Người thắng nhận #% tổng cược.|De winnaar krijgt #% van de totale inzet.
+Phế #% tính trên số chip người nhất thu được.|Er gaat #% commissie af van de chips die de nummer één ophaalt.
+Đo từ ngày|Gemeten sinds
+Mức công bố tính cho từng bước.|Het gepubliceerde percentage geldt per stap.
+Ván đi nhiều bước thì tỉ lệ của cả ván thấp hơn.|Bij meerdere stappen is het percentage van de hele ronde lager.
+Mức công bố từng cửa|Gepubliceerd percentage per inzet
+Cửa|Soort inzet
+Tỉ lệ trả|Uitkeringspercentage
+Lịch sử đổi tỉ lệ|Geschiedenis van wijzigingen
+Chưa đổi tỉ lệ lần nào.|Het percentage is nog nooit gewijzigd.
+Chỉ hiện # lần đổi gần nhất.|Alleen de laatste # wijzigingen worden getoond.
+Mục|Onderdeel
+Cũ|Oud
+Mức chung|Algemeen percentage
+Mặc định|Standaard
+Theo mức chung|Volgt het algemene percentage
+Nổ hũ|Jackpot
+Tắt|Uit
+Giá|Prijs
+Bắt|Vangst
+Phí|Kosten
+# lần, cơ hội #/#|# keer, kans #/#
+Nổ hũ: cơ hội #/# nhận thêm # lần số chip đã đặt.|Jackpot: #/# kans om # keer de ingezette chips extra te krijgen.
+Trung bình cộng thêm #%, chưa nằm trong mức công bố nhưng có trong số đo được.|Gemiddeld komt er #% bij; dat zit niet in het gepubliceerde, maar wel in het gemeten percentage.
+Casino Live không có nổ hũ.|Het Live casino heeft geen jackpot.
+chưa trừ phí đổi # chip.|zonder aftrek van de overstapkosten van # chips.
+Phí này tính vào chip đặt nên tỉ lệ đo được có thể thấp hơn mức công bố.|Deze kosten tellen als ingezette chips, dus het gemeten percentage kan lager zijn dan het gepubliceerde.
+Tài hoặc Xỉu|Groot of Klein
+Mỗi con vật|Elk dier
+Mỗi đường|Per lijn
+Mỗi viên trúng cá|Per schot dat een vis raakt
+Còn # bậc thắng, mỗi bước|Nog # winnende rangen, per stap
+Thu ở x#|Innen bij x#
+Mức Êm|Niveau Rustig
+Mức Gắt|Niveau Wild
+Nhịp #|Tel #
+Nhịp #, viên đầu #, cửa Tài|Tel #, eerste dobbelsteen #, Groot
+dừng sau # sóng|stoppen na # golven
+dừng ở tầng #|stoppen op verdieping #
+dừng sau # ô|stoppen na # vakken
+Số đơn|Enkel nummer
+Tá và Cột|Dozijnen en kolommen
+Chọn # số|Kies # nummers
+Hạng của bạn đã đổi nên bạn không còn vào được bàn riêng.|Je niveau is gewijzigd, dus je kunt niet meer aan de privétafel.
+Chip này vẫn là của bạn.|Deze chips zijn nog steeds van jou.
+Bấm nút dưới đây để lấy về, hoặc dùng ở các bàn Casino Live chung.|Druk op de knop hieronder om ze terug te halen, of gebruik ze aan de openbare tafels van het Live casino.
+Bạn còn cược đang chờ kết quả.|Je hebt nog een inzet die op de uitslag wacht.
+Thắng hay hoàn thì chip về đây khi ván xong.|Gewonnen of terugbetaalde chips komen hier binnen als de ronde voorbij is.
+Mất kết nối, đang thử lại…|Verbinding verbroken, opnieuw proberen…
+Đã có mạng lại.|Je bent weer online.
+Ván vừa rồi đã được tính.|Je laatste ronde is geteld.
+Lệnh vừa rồi chưa được tính, chip không bị trừ.|Je laatste actie is niet geteld en er zijn geen chips afgeschreven.
+Ván đang dở vẫn còn, bạn chơi tiếp được.|Je onafgemaakte ronde is er nog, je kunt verder spelen.
+Số chip đã khớp với máy chủ.|Je chips komen nu overeen met de server.
+Danh sách mã đang tạm ẩn trong thời gian bạn tự khóa đặt cược và sẽ hiện lại khi hết khóa. Mã không bị hủy, hạn dùng giữ nguyên.|Je codelijst is verborgen zolang je je inzetten zelf hebt geblokkeerd en verschijnt weer als de blokkade afloopt. Codes worden niet geannuleerd en hun vervaldatum blijft gelijk.
+Không tính được: các ván trả y như nhau.|Niet te berekenen: elke ronde betaalde hetzelfde.
+Dưới # ván, hoặc tiền cược dồn vào quá ít ván, thì ghi chưa đủ ván.|Onder # rondes, of als de inzetten in te weinig rondes zitten, melden we dat er te weinig rondes zijn.
+Dưới # người chơi, hoặc một người chiếm quá nửa số ván hay tiền cược, thì ghi chưa đủ người chơi.|Onder # spelers, of als één speler meer dan de helft van de rondes of inzetten heeft, melden we dat er te weinig spelers zijn.
 `);

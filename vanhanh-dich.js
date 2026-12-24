@@ -271,6 +271,11 @@ Bàn riêng Rồng Hổ|Private Dragon Tiger table
 Cùng luật, cùng tỉ lệ trả và cùng cách rút kết quả với bàn Rồng Hổ chung.|Same rules, same payouts and same way of drawing results as the public Dragon Tiger table.
 Bàn riêng mở từ hạng Vàng.|The private table opens from the Gold tier.
 Bàn Rồng Hổ chung có cùng luật và tỉ lệ trả.|The public Dragon Tiger table has the same rules and payouts.
+Hạng của bạn đã đổi nên bạn không còn vào được bàn riêng.|Your tier has changed, so you can no longer enter the private table.
+Chip này vẫn là của bạn.|These chips are still yours.
+Bấm nút dưới đây để lấy về, hoặc dùng ở các bàn Casino Live chung.|Press the button below to take them back, or use them at the public Casino Live tables.
+Bạn còn cược đang chờ kết quả.|You still have a bet waiting for its result.
+Thắng hay hoàn thì chip về đây khi ván xong.|Winnings or refunds will arrive here when the round ends.
 Mở kết quả|Revealing the result
 Xóa cược|Clear bets
 Số chip mang vào bàn|Chips to bring to the table
@@ -293,6 +298,63 @@ Mở trang Ván của tôi ở sảnh (/toi) để đặt giới hạn cược, 
 Giới hạn chơi|Play limits
 Hôm nay bạn đã chơi # giờ.|You have played # h today.
 Hôm nay bạn đã chơi # giờ # phút.|You have played # h # min today.
+Tỉ lệ trả công khai|Published payout rates
+Tỉ lệ trả là trung bình dài hạn của rất nhiều ván, không phải lời hứa cho ván sắp tới.|The payout rate is a long-run average over a great many rounds, not a promise about the next one.
+Ván sau không bù cho ván trước.|Later rounds do not make up for earlier ones.
+Cách đọc các con số|How to read these numbers
+Đang công bố|Published
+mức tính bằng công thức từ luật và bảng trả của trò, áp dụng như nhau cho mọi người.|calculated from the game's rules and paytable, the same for everyone.
+Trò có nhiều cửa thì ghi mức thấp nhất và cao nhất.|Games with several bets show the lowest and highest rate.
+Đo được|Measured
+tổng chip trả chia tổng chip đặt của các ván đã xong trong # ngày gần nhất, kể từ lần đổi tỉ lệ gần nhất.|total chips paid divided by total chips bet over finished rounds in the last # days, counted from the latest rate change.
+Khoảng sai số #%|#% margin of error
+tính từ độ chênh thật giữa các ván.|calculated from the actual spread between rounds.
+Khoảng rộng nghĩa là số đo còn dao động nhiều.|A wide range means the measurement still varies a lot.
+Trò có giải lớn hiếm gặp thì sai số thật có thể rộng hơn.|For games with rare big prizes the true error may be wider.
+Cứ khoảng # trò thì có # trò mà tỉ lệ thật nằm ngoài khoảng, chỉ do ngẫu nhiên.|In about every # games, # will have a true rate outside the range purely by chance.
+Đo được cao hay thấp không cho biết ván tới thắng hay thua.|A high or low measurement does not tell you whether the next round wins or loses.
+Số ván làm tròn xuống hàng trăm.|Round counts are rounded down to the nearest hundred.
+Không tính tài khoản máy, tài khoản thử và ván bị ép kết quả.|Bot accounts, test accounts and rounds with a forced result are not counted.
+Ở Casino Live, mỗi ván của bàn tính là một ván.|In Casino Live, each table round counts as one round.
+Số liệu lúc|Figures as of
+Tìm trò|Find a game
+Không tìm thấy trò nào.|No games found.
+Chưa đủ ván để công bố|Not enough rounds to publish
+Chưa đủ người chơi để công bố|Not enough players to publish
+Không có mức công bố|No published rate
+Trò này không chỉnh được tỉ lệ trả.|The payout rate of this game cannot be adjusted.
+Kết quả phụ thuộc lúc bạn rút hay dừng nên không có một con số chung.|The result depends on when you draw or stand, so there is no single figure.
+Bài đối kháng: kết quả do lá bài và cách đánh.|Player-versus-player cards: the result depends on the cards and how they are played.
+Phế #% tính trên số chip người nhất thu được.|A #% fee is taken from the chips the first-place player collects.
+Đo từ ngày|Measured since
+Mức công bố tính cho từng bước.|The published rate is per step.
+Ván đi nhiều bước thì tỉ lệ của cả ván thấp hơn.|Over several steps, the rate for the whole round is lower.
+Mức công bố từng cửa|Published rate for each bet
+Cửa|Bet type
+Tỉ lệ trả|Payout rate
+Lịch sử đổi tỉ lệ|Rate change history
+Chưa đổi tỉ lệ lần nào.|The rate has never been changed.
+Chỉ hiện # lần đổi gần nhất.|Only the latest # changes are shown.
+Mục|Item
+Cũ|Old
+Mức chung|Overall rate
+Mặc định|Default
+Theo mức chung|Follows the overall rate
+Tắt|Off
+Giá|Price
+Bắt|Catch
+Phí|Fee
+# lần, cơ hội #/#|# times, chance #/#
+Nổ hũ: cơ hội #/# nhận thêm # lần số chip đã đặt.|Jackpot: a #/# chance to receive an extra # times the chips bet.
+Trung bình cộng thêm #%, chưa nằm trong mức công bố nhưng có trong số đo được.|On average this adds #%, which is not in the published rate but is in the measured one.
+Casino Live không có nổ hũ.|Casino Live has no jackpot.
+chưa trừ phí đổi # chip.|before the # chip switching fee.
+Phí này tính vào chip đặt nên tỉ lệ đo được có thể thấp hơn mức công bố.|The fee counts as chips bet, so the measured rate can be lower than the published one.
+Mức Êm|Calm level
+Mức Gắt|Wild level
+Không tính được: các ván trả y như nhau.|Cannot be calculated: every round paid the same.
+Dưới # ván, hoặc tiền cược dồn vào quá ít ván, thì ghi chưa đủ ván.|Below # rounds, or when the bets are concentrated in too few rounds, we say there are not enough rounds.
+Dưới # người chơi, hoặc một người chiếm quá nửa số ván hay tiền cược, thì ghi chưa đủ người chơi.|With fewer than # players, or when one player accounts for more than half of the rounds or the chips bet, we say there are not enough players.
 `;
 for (const l of VH_TU.trim().split('\n')) { const i = l.indexOf('|'); if (!enMap.has(l.slice(0, i))) enMap.set(l.slice(0, i), l.slice(i + 1)); } // tep g/ngu<ma>.js co the da nap truoc
 // g/en.js da dich trang truoc khi co cac dong tren: quet lai chu co san (tieng Anh; ngon ngu khac quet sau khi nap xong tep)

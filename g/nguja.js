@@ -1959,4 +1959,89 @@ Giới hạn chơi|プレイ制限
 Hôm nay bạn đã chơi # giờ.|今日は # 時間プレイしました。
 Hôm nay bạn đã chơi # giờ # phút.|今日は # 時間 # 分プレイしました。
 Còn cược chưa mở thì chip ở lại bàn, lấy về bằng nút Mang về ví ở sảnh.|結果の出ていない賭けがあると、チップはテーブルに残ります。ロビーの「財布に戻す」ボタンで取り戻せます。
+Tỉ lệ trả công khai|公開還元率
+Tỉ lệ trả là trung bình dài hạn của rất nhiều ván, không phải lời hứa cho ván sắp tới.|還元率は非常に多くの回の長期平均で、次の回を約束するものではありません。
+Ván sau không bù cho ván trước.|後の回が前の回を埋め合わせることはありません。
+Cách đọc các con số|数字の見方
+Đang công bố|公表値
+mức tính bằng công thức từ luật và bảng trả của trò, áp dụng như nhau cho mọi người.|ゲームのルールと配当表から計算した値で、全員に同じです。
+Trò có nhiều cửa thì ghi mức thấp nhất và cao nhất.|賭け方が複数あるゲームは最低値と最高値を示します。
+Đo được|実測値
+tổng chip trả chia tổng chip đặt của các ván đã xong trong # ngày gần nhất, kể từ lần đổi tỉ lệ gần nhất.|直近 # 日間に終了した回の払い戻しチップ合計を賭けチップ合計で割った値です。直近の還元率変更以降を対象とします。
+Khoảng sai số #%|#% 誤差範囲
+tính từ độ chênh thật giữa các ván.|回ごとの実際のばらつきから計算します。
+Khoảng rộng nghĩa là số đo còn dao động nhiều.|範囲が広いほど、実測値はまだ大きく変動します。
+Trò có giải lớn hiếm gặp thì sai số thật có thể rộng hơn.|大きな賞がまれに出るゲームでは、実際の誤差はさらに広い場合があります。
+Cứ khoảng # trò thì có # trò mà tỉ lệ thật nằm ngoài khoảng, chỉ do ngẫu nhiên.|およそ # ゲームのうち # つは、偶然だけで真の還元率が範囲外になります。
+Đo được cao hay thấp không cho biết ván tới thắng hay thua.|実測値の高低から、次の回の勝ち負けは分かりません。
+Số ván làm tròn xuống hàng trăm.|回数は百の位まで切り捨てます。
+Không tính tài khoản máy, tài khoản thử và ván bị ép kết quả.|ボットアカウント、テストアカウント、結果を強制した回は含みません。
+Ở Casino Live, mỗi ván của bàn tính là một ván.|ライブカジノでは、テーブルの1回を1回として数えます。
+Số liệu lúc|データ時刻
+Tìm trò|ゲームを探す
+Không tìm thấy trò nào.|ゲームが見つかりません。
+Chưa đủ ván để công bố|公開に必要な回数に達していません
+Chưa đủ người chơi để công bố|公開に必要な人数に達していません
+Không có mức công bố|公表値なし
+Trò này không chỉnh được tỉ lệ trả.|このゲームの還元率は調整できません。
+Kết quả phụ thuộc lúc bạn rút hay dừng nên không có một con số chung.|結果はヒットやスタンドのタイミングで変わるため、共通の数値はありません。
+Bài đối kháng: kết quả do lá bài và cách đánh.|対戦カードゲーム：結果は札と打ち方で決まります。
+Người thắng nhận #% tổng cược.|勝者は賭け総額の #% を受け取ります。
+Phế #% tính trên số chip người nhất thu được.|1位が受け取るチップから #% の手数料を引きます。
+Đo từ ngày|測定開始日
+Mức công bố tính cho từng bước.|公表値は1ステップごとの値です。
+Ván đi nhiều bước thì tỉ lệ của cả ván thấp hơn.|ステップを重ねると、1回全体の還元率は下がります。
+Mức công bố từng cửa|賭けごとの公表値
+Cửa|賭けの種類
+Tỉ lệ trả|還元率
+Lịch sử đổi tỉ lệ|還元率の変更履歴
+Chưa đổi tỉ lệ lần nào.|還元率は一度も変更されていません。
+Chỉ hiện # lần đổi gần nhất.|直近 # 件の変更のみ表示します。
+Mục|項目
+Cũ|変更前
+Mức chung|全体の還元率
+Mặc định|デフォルト
+Theo mức chung|全体の還元率に従う
+Nổ hũ|ジャックポット
+Tắt|オフ
+Giá|価格
+Bắt|捕獲
+Phí|料金
+# lần, cơ hội #/#|# 倍、確率 #/#
+Nổ hũ: cơ hội #/# nhận thêm # lần số chip đã đặt.|ジャックポット：#/# の確率で、賭けたチップの # 倍を追加で獲得します。
+Trung bình cộng thêm #%, chưa nằm trong mức công bố nhưng có trong số đo được.|平均で #% 上乗せされます。公表値には含まれませんが、実測値には含まれます。
+Casino Live không có nổ hũ.|ライブカジノにジャックポットはありません。
+chưa trừ phí đổi # chip.|切替料 # チップを差し引く前の値です。
+Phí này tính vào chip đặt nên tỉ lệ đo được có thể thấp hơn mức công bố.|この料金は賭けチップに数えるため、実測値は公表値より低くなることがあります。
+Tài hoặc Xỉu|大または小
+Mỗi con vật|動物ごと
+Mỗi đường|1ラインごと
+Mỗi viên trúng cá|魚に命中した1発ごと
+Còn # bậc thắng, mỗi bước|残り # 個の当たりランク、1ステップごと
+Thu ở x#|x# で受け取る
+Mức Êm|おだやかレベル
+Mức Gắt|ワイルドレベル
+Nhịp #|第 # 拍
+Nhịp #, viên đầu #, cửa Tài|第 # 拍、最初のサイコロ #、大
+dừng sau # sóng|# 個の波のあとに停止
+dừng ở tầng #|# 階で停止
+dừng sau # ô|# マスのあとに停止
+Số đơn|単一番号
+Tá và Cột|ダズンとコラム
+Chọn # số|# 個の数字を選ぶ
+Hạng của bạn đã đổi nên bạn không còn vào được bàn riêng.|ランクが変わったため、専用テーブルには入れなくなりました。
+Chip này vẫn là của bạn.|このチップは引き続きあなたのものです。
+Bấm nút dưới đây để lấy về, hoặc dùng ở các bàn Casino Live chung.|下のボタンで取り戻すか、ライブカジノの一般テーブルで使えます。
+Bạn còn cược đang chờ kết quả.|結果待ちの賭けが残っています。
+Thắng hay hoàn thì chip về đây khi ván xong.|当たりや返還のチップは、回が終わるとここに入ります。
+Mất kết nối, đang thử lại…|接続が切れました。再試行中…
+Đã có mạng lại.|オンラインに戻りました。
+Ván vừa rồi đã được tính.|直前の回は記録されました。
+Lệnh vừa rồi chưa được tính, chip không bị trừ.|直前の操作は反映されず、チップは引かれていません。
+Ván đang dở vẫn còn, bạn chơi tiếp được.|途中の回は残っています。続けて遊べます。
+Số chip đã khớp với máy chủ.|チップ数がサーバーと一致しました。
+Danh sách mã đang tạm ẩn trong thời gian bạn tự khóa đặt cược và sẽ hiện lại khi hết khóa. Mã không bị hủy, hạn dùng giữ nguyên.|賭けを自己ロックしている間、コード一覧は一時的に非表示になり、ロックが終わると再び表示されます。コードは無効にならず、有効期限も変わりません。
+Không tính được: các ván trả y như nhau.|計算できません：すべての回の払い戻しが同じです。
+Dưới # ván, hoặc tiền cược dồn vào quá ít ván, thì ghi chưa đủ ván.|# 回未満の場合、または賭けが少数の回に集中している場合は、回数不足と表示します。
+Dưới # người chơi, hoặc một người chiếm quá nửa số ván hay tiền cược, thì ghi chưa đủ người chơi.|# 人未満の場合、または1人が回数か賭け額の半分超を占める場合は、人数不足と表示します。
 `);

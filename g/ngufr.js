@@ -1959,4 +1959,89 @@ Giới hạn chơi|Limites de jeu
 Hôm nay bạn đã chơi # giờ.|Vous avez joué # h aujourd'hui.
 Hôm nay bạn đã chơi # giờ # phút.|Vous avez joué # h # min aujourd'hui.
 Còn cược chưa mở thì chip ở lại bàn, lấy về bằng nút Mang về ví ở sảnh.|S'il reste une mise non résolue, vos jetons restent à la table. Récupérez-les avec le bouton « Remettre au portefeuille » dans le lobby.
+Tỉ lệ trả công khai|Taux de retour publiés
+Tỉ lệ trả là trung bình dài hạn của rất nhiều ván, không phải lời hứa cho ván sắp tới.|Le taux de retour est une moyenne à long terme sur un très grand nombre de manches, pas une promesse pour la prochaine.
+Ván sau không bù cho ván trước.|Les manches suivantes ne compensent pas les précédentes.
+Cách đọc các con số|Comment lire ces chiffres
+Đang công bố|Publié
+mức tính bằng công thức từ luật và bảng trả của trò, áp dụng như nhau cho mọi người.|calculé d'après les règles et la table des gains du jeu, identique pour tous.
+Trò có nhiều cửa thì ghi mức thấp nhất và cao nhất.|Les jeux à plusieurs mises indiquent le taux le plus bas et le plus haut.
+Đo được|Mesuré
+tổng chip trả chia tổng chip đặt của các ván đã xong trong # ngày gần nhất, kể từ lần đổi tỉ lệ gần nhất.|total des jetons payés divisé par le total misé sur les manches terminées des # derniers jours, depuis le dernier changement de taux.
+Khoảng sai số #%|Marge d'erreur à #%
+tính từ độ chênh thật giữa các ván.|calculée d'après les écarts réels entre les manches.
+Khoảng rộng nghĩa là số đo còn dao động nhiều.|Une marge large signifie que la mesure varie encore beaucoup.
+Trò có giải lớn hiếm gặp thì sai số thật có thể rộng hơn.|Pour les jeux à gros lots rares, l'erreur réelle peut être plus grande.
+Cứ khoảng # trò thì có # trò mà tỉ lệ thật nằm ngoài khoảng, chỉ do ngẫu nhiên.|Sur # jeux, environ # a son taux réel hors de la marge, par pur hasard.
+Đo được cao hay thấp không cho biết ván tới thắng hay thua.|Une mesure haute ou basse ne dit pas si la prochaine manche sera gagnée ou perdue.
+Số ván làm tròn xuống hàng trăm.|Le nombre de manches est arrondi à la centaine inférieure.
+Không tính tài khoản máy, tài khoản thử và ván bị ép kết quả.|Les comptes de robots, les comptes de test et les manches au résultat forcé ne sont pas comptés.
+Ở Casino Live, mỗi ván của bàn tính là một ván.|Au Casino en direct, chaque manche de la table compte pour une manche.
+Số liệu lúc|Données au
+Tìm trò|Chercher un jeu
+Không tìm thấy trò nào.|Aucun jeu trouvé.
+Chưa đủ ván để công bố|Pas assez de manches pour publier
+Chưa đủ người chơi để công bố|Pas assez de joueurs pour publier
+Không có mức công bố|Aucun taux publié
+Trò này không chỉnh được tỉ lệ trả.|Le taux de retour de ce jeu n'est pas réglable.
+Kết quả phụ thuộc lúc bạn rút hay dừng nên không có một con số chung.|Le résultat dépend du moment où vous tirez ou restez, il n'y a donc pas de chiffre unique.
+Bài đối kháng: kết quả do lá bài và cách đánh.|Cartes entre joueurs : le résultat dépend des cartes et de la façon de les jouer.
+Người thắng nhận #% tổng cược.|Le gagnant reçoit #% du total misé.
+Phế #% tính trên số chip người nhất thu được.|Une commission de #% est prélevée sur les jetons ramassés par le premier.
+Đo từ ngày|Mesuré depuis le
+Mức công bố tính cho từng bước.|Le taux publié vaut pour chaque étape.
+Ván đi nhiều bước thì tỉ lệ của cả ván thấp hơn.|Sur plusieurs étapes, le taux de la manche entière est plus bas.
+Mức công bố từng cửa|Taux publié pour chaque mise
+Cửa|Type de mise
+Tỉ lệ trả|Taux de retour
+Lịch sử đổi tỉ lệ|Historique des changements de taux
+Chưa đổi tỉ lệ lần nào.|Le taux n'a jamais été modifié.
+Chỉ hiện # lần đổi gần nhất.|Seuls les # derniers changements sont affichés.
+Mục|Élément
+Cũ|Ancien
+Mức chung|Taux général
+Mặc định|Par défaut
+Theo mức chung|Suit le taux général
+Nổ hũ|Jackpot
+Tắt|Désactivé
+Giá|Prix
+Bắt|Capture
+Phí|Frais
+# lần, cơ hội #/#|# fois, chance #/#
+Nổ hũ: cơ hội #/# nhận thêm # lần số chip đã đặt.|Jackpot : #/# de chance de recevoir en plus # fois les jetons misés.
+Trung bình cộng thêm #%, chưa nằm trong mức công bố nhưng có trong số đo được.|En moyenne, cela ajoute #%, absent du taux publié mais compris dans le taux mesuré.
+Casino Live không có nổ hũ.|Le Casino en direct n'a pas de jackpot.
+chưa trừ phí đổi # chip.|hors frais de passage de # jetons.
+Phí này tính vào chip đặt nên tỉ lệ đo được có thể thấp hơn mức công bố.|Ces frais comptent comme des jetons misés, le taux mesuré peut donc être inférieur au taux publié.
+Tài hoặc Xỉu|Grand ou Petit
+Mỗi con vật|Chaque animal
+Mỗi đường|Par ligne
+Mỗi viên trúng cá|Par tir qui touche un poisson
+Còn # bậc thắng, mỗi bước|# rangs gagnants restants, par étape
+Thu ở x#|Encaisser à x#
+Mức Êm|Niveau calme
+Mức Gắt|Niveau sauvage
+Nhịp #|Temps #
+Nhịp #, viên đầu #, cửa Tài|Temps #, premier dé #, Grand
+dừng sau # sóng|arrêt après # vagues
+dừng ở tầng #|arrêt à l'étage #
+dừng sau # ô|arrêt après # cases
+Số đơn|Numéro unique
+Tá và Cột|Douzaines et colonnes
+Chọn # số|Choisir # numéros
+Hạng của bạn đã đổi nên bạn không còn vào được bàn riêng.|Votre niveau a changé, vous ne pouvez donc plus accéder à la table privée.
+Chip này vẫn là của bạn.|Ces jetons sont toujours à vous.
+Bấm nút dưới đây để lấy về, hoặc dùng ở các bàn Casino Live chung.|Appuyez sur le bouton ci-dessous pour les récupérer, ou utilisez-les aux tables publiques du Casino en direct.
+Bạn còn cược đang chờ kết quả.|Vous avez encore une mise en attente de résultat.
+Thắng hay hoàn thì chip về đây khi ván xong.|Les jetons gagnés ou remboursés arriveront ici à la fin de la manche.
+Mất kết nối, đang thử lại…|Connexion perdue, nouvelle tentative…
+Đã có mạng lại.|Vous êtes de nouveau en ligne.
+Ván vừa rồi đã được tính.|Votre dernière manche a été comptée.
+Lệnh vừa rồi chưa được tính, chip không bị trừ.|Votre dernière action n'a pas été comptée et aucun jeton n'a été retiré.
+Ván đang dở vẫn còn, bạn chơi tiếp được.|Votre manche en cours est toujours là, vous pouvez continuer.
+Số chip đã khớp với máy chủ.|Vos jetons correspondent maintenant au serveur.
+Danh sách mã đang tạm ẩn trong thời gian bạn tự khóa đặt cược và sẽ hiện lại khi hết khóa. Mã không bị hủy, hạn dùng giữ nguyên.|Votre liste de codes est masquée tant que vos mises sont bloquées et réapparaîtra à la fin du blocage. Les codes ne sont pas annulés et leur date d'expiration ne change pas.
+Không tính được: các ván trả y như nhau.|Calcul impossible : toutes les manches ont payé la même chose.
+Dưới # ván, hoặc tiền cược dồn vào quá ít ván, thì ghi chưa đủ ván.|En dessous de # manches, ou si les mises sont concentrées sur trop peu de manches, nous indiquons qu'il n'y a pas assez de manches.
+Dưới # người chơi, hoặc một người chiếm quá nửa số ván hay tiền cược, thì ghi chưa đủ người chơi.|En dessous de # joueurs, ou si un seul joueur représente plus de la moitié des manches ou des mises, nous indiquons qu'il n'y a pas assez de joueurs.
 `);

@@ -1959,4 +1959,89 @@ Giới hạn chơi|Spiellimits
 Hôm nay bạn đã chơi # giờ.|Du hast heute # Std. gespielt.
 Hôm nay bạn đã chơi # giờ # phút.|Du hast heute # Std. # Min. gespielt.
 Còn cược chưa mở thì chip ở lại bàn, lấy về bằng nút Mang về ví ở sảnh.|Ist ein Einsatz noch offen, bleiben deine Chips am Tisch. Hol sie dir in der Lobby mit dem Knopf „Chips in die Geldbörse“ zurück.
+Tỉ lệ trả công khai|Veröffentlichte Auszahlungsquoten
+Tỉ lệ trả là trung bình dài hạn của rất nhiều ván, không phải lời hứa cho ván sắp tới.|Die Auszahlungsquote ist ein langfristiger Durchschnitt über sehr viele Runden, kein Versprechen für die nächste.
+Ván sau không bù cho ván trước.|Spätere Runden gleichen frühere nicht aus.
+Cách đọc các con số|So liest du diese Zahlen
+Đang công bố|Veröffentlicht
+mức tính bằng công thức từ luật và bảng trả của trò, áp dụng như nhau cho mọi người.|nach Formel aus Regeln und Gewinntabelle des Spiels berechnet, für alle gleich.
+Trò có nhiều cửa thì ghi mức thấp nhất và cao nhất.|Bei Spielen mit mehreren Wetten stehen die niedrigste und die höchste Quote.
+Đo được|Gemessen
+tổng chip trả chia tổng chip đặt của các ván đã xong trong # ngày gần nhất, kể từ lần đổi tỉ lệ gần nhất.|alle ausgezahlten Chips geteilt durch alle gesetzten Chips der beendeten Runden der letzten # Tage, ab der letzten Quotenänderung.
+Khoảng sai số #%|#%-Fehlerbereich
+tính từ độ chênh thật giữa các ván.|aus der tatsächlichen Streuung zwischen den Runden berechnet.
+Khoảng rộng nghĩa là số đo còn dao động nhiều.|Ein breiter Bereich heißt, dass die Messung noch stark schwankt.
+Trò có giải lớn hiếm gặp thì sai số thật có thể rộng hơn.|Bei Spielen mit seltenen großen Gewinnen kann der tatsächliche Fehler größer sein.
+Cứ khoảng # trò thì có # trò mà tỉ lệ thật nằm ngoài khoảng, chỉ do ngẫu nhiên.|Von etwa # Spielen liegt bei # die wahre Quote rein zufällig außerhalb des Bereichs.
+Đo được cao hay thấp không cho biết ván tới thắng hay thua.|Eine hohe oder niedrige Messung sagt nicht, ob die nächste Runde gewinnt oder verliert.
+Số ván làm tròn xuống hàng trăm.|Die Rundenzahl wird auf volle Hundert abgerundet.
+Không tính tài khoản máy, tài khoản thử và ván bị ép kết quả.|Bot-Konten, Testkonten und Runden mit erzwungenem Ergebnis zählen nicht.
+Ở Casino Live, mỗi ván của bàn tính là một ván.|Im Live-Casino zählt jede Runde des Tisches als eine Runde.
+Số liệu lúc|Datenstand
+Tìm trò|Spiel suchen
+Không tìm thấy trò nào.|Kein Spiel gefunden.
+Chưa đủ ván để công bố|Noch nicht genug Runden für eine Veröffentlichung
+Chưa đủ người chơi để công bố|Noch nicht genug Spieler für eine Veröffentlichung
+Không có mức công bố|Keine veröffentlichte Quote
+Trò này không chỉnh được tỉ lệ trả.|Die Auszahlungsquote dieses Spiels ist nicht einstellbar.
+Kết quả phụ thuộc lúc bạn rút hay dừng nên không có một con số chung.|Das Ergebnis hängt davon ab, wann du ziehst oder hältst, daher gibt es keine einzelne Zahl.
+Bài đối kháng: kết quả do lá bài và cách đánh.|Kartenspiel gegeneinander: Das Ergebnis hängt von den Karten und der Spielweise ab.
+Người thắng nhận #% tổng cược.|Der Sieger erhält #% aller Einsätze.
+Phế #% tính trên số chip người nhất thu được.|Auf die Chips, die der erste Platz einsammelt, fallen #% Gebühr an.
+Đo từ ngày|Gemessen seit
+Mức công bố tính cho từng bước.|Die veröffentlichte Quote gilt je Schritt.
+Ván đi nhiều bước thì tỉ lệ của cả ván thấp hơn.|Bei mehreren Schritten ist die Quote der ganzen Runde niedriger.
+Mức công bố từng cửa|Veröffentlichte Quote je Wette
+Cửa|Wette
+Tỉ lệ trả|Auszahlungsquote
+Lịch sử đổi tỉ lệ|Verlauf der Quotenänderungen
+Chưa đổi tỉ lệ lần nào.|Die Quote wurde noch nie geändert.
+Chỉ hiện # lần đổi gần nhất.|Nur die letzten # Änderungen werden angezeigt.
+Mục|Posten
+Cũ|Alt
+Mức chung|Gesamtquote
+Mặc định|Standard
+Theo mức chung|Folgt der Gesamtquote
+Nổ hũ|Jackpot
+Tắt|Aus
+Giá|Preis
+Bắt|Fang
+Phí|Gebühr
+# lần, cơ hội #/#|#-fach, Chance #/#
+Nổ hũ: cơ hội #/# nhận thêm # lần số chip đã đặt.|Jackpot: Chance von #/#, zusätzlich das #-Fache der gesetzten Chips zu erhalten.
+Trung bình cộng thêm #%, chưa nằm trong mức công bố nhưng có trong số đo được.|Das bringt im Schnitt #% mehr, nicht in der veröffentlichten, aber in der gemessenen Quote enthalten.
+Casino Live không có nổ hũ.|Das Live-Casino hat keinen Jackpot.
+chưa trừ phí đổi # chip.|vor Abzug der Wechselgebühr von # Chips.
+Phí này tính vào chip đặt nên tỉ lệ đo được có thể thấp hơn mức công bố.|Die Gebühr zählt als gesetzte Chips, daher kann die gemessene Quote unter der veröffentlichten liegen.
+Tài hoặc Xỉu|Groß oder Klein
+Mỗi con vật|Jedes Tier
+Mỗi đường|Pro Linie
+Mỗi viên trúng cá|Pro Schuss, der einen Fisch trifft
+Còn # bậc thắng, mỗi bước|Noch # Gewinnränge, je Schritt
+Thu ở x#|Einlösen bei x#
+Mức Êm|Stufe Ruhig
+Mức Gắt|Stufe Wild
+Nhịp #|Takt #
+Nhịp #, viên đầu #, cửa Tài|Takt #, erster Würfel #, Groß
+dừng sau # sóng|Stopp nach # Wellen
+dừng ở tầng #|Stopp auf Ebene #
+dừng sau # ô|Stopp nach # Feldern
+Số đơn|Einzelne Zahl
+Tá và Cột|Dutzende und Kolonnen
+Chọn # số|# Zahlen wählen
+Hạng của bạn đã đổi nên bạn không còn vào được bàn riêng.|Deine Stufe hat sich geändert, daher kommst du nicht mehr an den privaten Tisch.
+Chip này vẫn là của bạn.|Diese Chips gehören weiterhin dir.
+Bấm nút dưới đây để lấy về, hoặc dùng ở các bàn Casino Live chung.|Drücke den Knopf unten, um sie zurückzuholen, oder nutze sie an den öffentlichen Tischen im Live-Casino.
+Bạn còn cược đang chờ kết quả.|Ein Einsatz von dir wartet noch auf das Ergebnis.
+Thắng hay hoàn thì chip về đây khi ván xong.|Gewinne oder Rückzahlungen kommen hier an, wenn die Runde endet.
+Mất kết nối, đang thử lại…|Verbindung verloren, neuer Versuch…
+Đã có mạng lại.|Du bist wieder online.
+Ván vừa rồi đã được tính.|Deine letzte Runde wurde gezählt.
+Lệnh vừa rồi chưa được tính, chip không bị trừ.|Deine letzte Aktion wurde nicht gezählt, es wurden keine Chips abgezogen.
+Ván đang dở vẫn còn, bạn chơi tiếp được.|Deine offene Runde ist noch da, du kannst weiterspielen.
+Số chip đã khớp với máy chủ.|Deine Chips stimmen jetzt mit dem Server überein.
+Danh sách mã đang tạm ẩn trong thời gian bạn tự khóa đặt cược và sẽ hiện lại khi hết khóa. Mã không bị hủy, hạn dùng giữ nguyên.|Deine Codeliste ist ausgeblendet, solange du deine Einsätze selbst gesperrt hast, und erscheint nach Ende der Sperre wieder. Codes verfallen dadurch nicht, ihr Ablaufdatum bleibt gleich.
+Không tính được: các ván trả y như nhau.|Nicht berechenbar: Alle Runden zahlten gleich viel.
+Dưới # ván, hoặc tiền cược dồn vào quá ít ván, thì ghi chưa đủ ván.|Unter # Runden, oder wenn sich die Einsätze auf zu wenige Runden verteilen, schreiben wir, dass es nicht genug Runden sind.
+Dưới # người chơi, hoặc một người chiếm quá nửa số ván hay tiền cược, thì ghi chưa đủ người chơi.|Unter # Spielern, oder wenn auf eine Person mehr als die Hälfte der Runden oder Einsätze entfällt, schreiben wir, dass es nicht genug Spieler sind.
 `);

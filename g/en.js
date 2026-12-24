@@ -1671,6 +1671,29 @@ Chọn mức nhỏ hơn.|Choose a smaller bet.
 Phải có ít nhất # lần mức mới chia bài, để còn theo được. Mức cao nhất # chip.|You need at least # times the bet to deal, so you can still call. The highest bet is # chips.
 Trò này cần # lần mức mới chơi tiếp được.|This game needs # times the bet to play on.
 Còn cược chưa mở thì chip ở lại bàn, lấy về bằng nút Mang về ví ở sảnh.|If a bet is still open, your chips stay at the table. Get them back with the Move to wallet button in the lobby.
+Người thắng nhận #% tổng cược.|The winner receives #% of the pot.
+Nổ hũ|Jackpot
+Tài hoặc Xỉu|Big or Small
+Mỗi con vật|Each animal
+Mỗi đường|Per line
+Mỗi viên trúng cá|Per shot that hits a fish
+Còn # bậc thắng, mỗi bước|# winning ranks left, per step
+Thu ở x#|Collect at x#
+Nhịp #|Beat #
+Nhịp #, viên đầu #, cửa Tài|Beat #, first die #, Big
+dừng sau # sóng|stop after # waves
+dừng ở tầng #|stop at floor #
+dừng sau # ô|stop after # tiles
+Số đơn|Single number
+Tá và Cột|Dozens and Columns
+Chọn # số|Pick # numbers
+Mất kết nối, đang thử lại…|Connection lost, retrying…
+Đã có mạng lại.|You are back online.
+Ván vừa rồi đã được tính.|Your last round was counted.
+Lệnh vừa rồi chưa được tính, chip không bị trừ.|Your last action was not counted and no chips were taken.
+Ván đang dở vẫn còn, bạn chơi tiếp được.|Your unfinished round is still there, you can keep playing.
+Số chip đã khớp với máy chủ.|Your chips now match the server.
+Danh sách mã đang tạm ẩn trong thời gian bạn tự khóa đặt cược và sẽ hiện lại khi hết khóa. Mã không bị hủy, hạn dùng giữ nguyên.|Your code list is hidden while you are self-excluded from betting and will reappear when the exclusion ends. Codes are not cancelled, and their expiry dates stay the same.
 `;
 const NGU_DS = [['vi', 'Tiếng Việt'], ['en', 'English'], ['zhcn', '简体中文', 'zh-Hans'], ['zhtw', '繁體中文', 'zh-Hant'], ['hi', 'हिन्दी'], ['es', 'Español'], ['fr', 'Français'], ['ar', 'العربية'], ['bn', 'বাংলা'], ['pt', 'Português'],
   ['ru', 'Русский'], ['id', 'Bahasa Indonesia'], ['ja', '日本語'], ['de', 'Deutsch'], ['ko', '한국어'], ['th', 'ไทย'], ['nl', 'Nederlands'], ['pap', 'Papiamentu']];

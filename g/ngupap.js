@@ -1959,4 +1959,89 @@ Giới hạn chơi|Límite di wega
 Hôm nay bạn đã chơi # giờ.|Awe bo a hunga # ora.
 Hôm nay bạn đã chơi # giờ # phút.|Awe bo a hunga # ora # minüt.
 Còn cược chưa mở thì chip ở lại bàn, lấy về bằng nút Mang về ví ở sảnh.|Si tin un apuesta ku no a habri ainda, bo chipnan ta keda na mesa. Tuma nan bèk ku e boton "Manda bèk na portamoni" den e lobi.
+Tỉ lệ trả công khai|Porsentahe di retorno publiká
+Tỉ lệ trả là trung bình dài hạn của rất nhiều ván, không phải lời hứa cho ván sắp tới.|E porsentahe di retorno ta un promedio riba plaso largu di hopi ronda, no un promesa pa e siguiente.
+Ván sau không bù cho ván trước.|Siguiente rondanan no ta kompensá esnan anterior.
+Cách đọc các con số|Kon pa lesa e sifranan aki
+Đang công bố|Publiká
+mức tính bằng công thức từ luật và bảng trả của trò, áp dụng như nhau cho mọi người.|kalkulá ku fórmula for di e reglanan i e tabèl di pago di e wega, meskos pa tur hende.
+Trò có nhiều cửa thì ghi mức thấp nhất và cao nhất.|Wega ku vários apuesta ta mustra e porsentahe mas abou i mas haltu.
+Đo được|Midí
+tổng chip trả chia tổng chip đặt của các ván đã xong trong # ngày gần nhất, kể từ lần đổi tỉ lệ gần nhất.|total di chip pagá dividí pa total di chip apostá den e rondanan kabá di e último # dianan, for di e último kambio di porsentahe.
+Khoảng sai số #%|Márgen di eror di #%
+tính từ độ chênh thật giữa các ván.|kalkulá for di e diferensia real entre rondanan.
+Khoảng rộng nghĩa là số đo còn dao động nhiều.|Un márgen hanchu ta nifiká ku e midí ta varia hopi ainda.
+Trò có giải lớn hiếm gặp thì sai số thật có thể rộng hơn.|Pa wega ku premio grandi ku ta kai poko biaha, e eror real por ta mas grandi.
+Cứ khoảng # trò thì có # trò mà tỉ lệ thật nằm ngoài khoảng, chỉ do ngẫu nhiên.|Di kada # wega mas o ménos # tin su porsentahe real pafó di e márgen pa pura kasualidat.
+Đo được cao hay thấp không cho biết ván tới thắng hay thua.|Un midí haltu òf abou no ta bisa si e siguiente ronda ta gana òf pèrdè.
+Số ván làm tròn xuống hàng trăm.|E kantidat di ronda ta rondoná pa abou te na shen.
+Không tính tài khoản máy, tài khoản thử và ván bị ép kết quả.|Kuenta di bot, kuenta di prueba i ronda ku resultado fòrsá no ta konta.
+Ở Casino Live, mỗi ván của bàn tính là một ván.|Den Casino na bibo kada ronda di e mesa ta konta komo un ronda.
+Số liệu lúc|Dato di
+Tìm trò|Buska wega
+Không tìm thấy trò nào.|No a haña ningun wega.
+Chưa đủ ván để công bố|No tin sufisiente ronda ainda pa publiká
+Chưa đủ người chơi để công bố|No tin sufisiente hungadó ainda pa publiká
+Không có mức công bố|No tin porsentahe publiká
+Trò này không chỉnh được tỉ lệ trả.|No por ahustá e porsentahe di retorno di e wega aki.
+Kết quả phụ thuộc lúc bạn rút hay dừng nên không có một con số chung.|E resultado ta dependé di ki ora bo ta kue karta òf keda, p'esei no tin un solo sifra.
+Bài đối kháng: kết quả do lá bài và cách đánh.|Karta entre hungadónan: e resultado ta dependé di e kartanan i kon nan ta hunga nan.
+Người thắng nhận #% tổng cược.|E ganadó ta haña #% di e total apostá.
+Phế #% tính trên số chip người nhất thu được.|Ta kobra #% komishon riba e chipnan ku e promé lugá ta kohe.
+Đo từ ngày|Midí for di
+Mức công bố tính cho từng bước.|E porsentahe publiká ta pa kada stap.
+Ván đi nhiều bước thì tỉ lệ của cả ván thấp hơn.|Ku vários stap, e porsentahe di henter e ronda ta mas abou.
+Mức công bố từng cửa|Porsentahe publiká pa kada apuesta
+Cửa|Tipo di apuesta
+Tỉ lệ trả|Porsentahe di retorno
+Lịch sử đổi tỉ lệ|Historia di kambio di porsentahe
+Chưa đổi tỉ lệ lần nào.|E porsentahe nunka a kambia.
+Chỉ hiện # lần đổi gần nhất.|Ta mustra solamente e último # kambionan.
+Mục|Punto
+Cũ|Bieu
+Mức chung|Porsentahe general
+Mặc định|Standart
+Theo mức chung|Ta sigui e porsentahe general
+Nổ hũ|Jackpot
+Tắt|Pagá
+Giá|Preis
+Bắt|Kue
+Phí|Kosto
+# lần, cơ hội #/#|# biaha, chèns #/#
+Nổ hũ: cơ hội #/# nhận thêm # lần số chip đã đặt.|Jackpot: chèns di #/# pa haña # biaha e chipnan apostá èkstra.
+Trung bình cộng thêm #%, chưa nằm trong mức công bố nhưng có trong số đo được.|Komo promedio e ta suma #%, ku no ta den e porsentahe publiká pero si den esun midí.
+Casino Live không có nổ hũ.|Casino na bibo no tin jackpot.
+chưa trừ phí đổi # chip.|sin kita e kosto di kambio di # chip.
+Phí này tính vào chip đặt nên tỉ lệ đo được có thể thấp hơn mức công bố.|E kosto aki ta konta komo chip apostá, p'esei e porsentahe midí por ta mas abou ku esun publiká.
+Tài hoặc Xỉu|Grandi òf Chikí
+Mỗi con vật|Kada animal
+Mỗi đường|Pa liña
+Mỗi viên trúng cá|Pa tiro ku dal un piská
+Còn # bậc thắng, mỗi bước|Ta keda # rango ganadó, pa stap
+Thu ở x#|Kobra na x#
+Mức Êm|Nivel kalmu
+Mức Gắt|Nivel salbahe
+Nhịp #|Tèmpu #
+Nhịp #, viên đầu #, cửa Tài|Tèmpu #, promé dado #, Grandi
+dừng sau # sóng|para despues di # ola
+dừng ở tầng #|para na piso #
+dừng sau # ô|para despues di # vaki
+Số đơn|Un solo number
+Tá và Cột|Dozijn i kolom
+Chọn # số|Skohe # number
+Hạng của bạn đã đổi nên bạn không còn vào được bàn riêng.|Bo nivel a kambia, p'esei bo no por drenta e mesa privá mas.
+Chip này vẫn là của bạn.|E chipnan aki ta di bo ainda.
+Bấm nút dưới đây để lấy về, hoặc dùng ở các bàn Casino Live chung.|Primi e boton akibou pa tuma nan bèk, òf usa nan na e mesanan públiko di Casino na bibo.
+Bạn còn cược đang chờ kết quả.|Bo tin un apuesta ainda ku ta warda resultado.
+Thắng hay hoàn thì chip về đây khi ván xong.|Chip ganá òf debolbé ta yega aki ora e ronda kaba.
+Mất kết nối, đang thử lại…|Konekshon pèrdí, ta purba atrobe…
+Đã có mạng lại.|Bo ta online atrobe.
+Ván vừa rồi đã được tính.|Bo último ronda a wòrdu kontá.
+Lệnh vừa rồi chưa được tính, chip không bị trừ.|Bo último akshon no a wòrdu kontá i no a kita ningun chip.
+Ván đang dở vẫn còn, bạn chơi tiếp được.|Bo ronda ku no a kaba ta ei ainda, bo por sigui hunga.
+Số chip đã khớp với máy chủ.|Bo chipnan ta kuadra ku e server awor.
+Danh sách mã đang tạm ẩn trong thời gian bạn tự khóa đặt cược và sẽ hiện lại khi hết khóa. Mã không bị hủy, hạn dùng giữ nguyên.|Bo lista di kódigo ta skondí tanten ku bo a blòkia bo apuestanan i lo aparesé atrobe ora e blòkeo kaba. E kódigonan no ta wòrdu kanselá i nan fecha di vensementu ta keda meskos.
+Không tính được: các ván trả y như nhau.|No por kalkulá: tur ronda a paga meskos.
+Dưới # ván, hoặc tiền cược dồn vào quá ít ván, thì ghi chưa đủ ván.|Bou di # ronda, òf si e apuestanan ta konsentrá den muchu poko ronda, nos ta bisa ku no tin sufisiente ronda.
+Dưới # người chơi, hoặc một người chiếm quá nửa số ván hay tiền cược, thì ghi chưa đủ người chơi.|Bou di # hungadó, òf si un hungadó tin mas ku mitar di e rondanan òf apuestanan, nos ta bisa ku no tin sufisiente hungadó.
 `);

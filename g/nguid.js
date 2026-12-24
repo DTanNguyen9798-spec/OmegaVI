@@ -1959,4 +1959,89 @@ Giới hạn chơi|Batas bermain
 Hôm nay bạn đã chơi # giờ.|Hari ini kamu sudah bermain # jam.
 Hôm nay bạn đã chơi # giờ # phút.|Hari ini kamu sudah bermain # jam # menit.
 Còn cược chưa mở thì chip ở lại bàn, lấy về bằng nút Mang về ví ở sảnh.|Jika masih ada taruhan yang belum dibuka, chip tetap di meja. Ambil kembali dengan tombol "Kembalikan ke dompet" di lobi.
+Tỉ lệ trả công khai|Tingkat pengembalian yang diumumkan
+Tỉ lệ trả là trung bình dài hạn của rất nhiều ván, không phải lời hứa cho ván sắp tới.|Tingkat pengembalian adalah rata-rata jangka panjang dari sangat banyak ronde, bukan janji untuk ronde berikutnya.
+Ván sau không bù cho ván trước.|Ronde berikutnya tidak menebus ronde sebelumnya.
+Cách đọc các con số|Cara membaca angka-angka ini
+Đang công bố|Diumumkan
+mức tính bằng công thức từ luật và bảng trả của trò, áp dụng như nhau cho mọi người.|dihitung dengan rumus dari aturan dan tabel bayaran game, sama untuk semua orang.
+Trò có nhiều cửa thì ghi mức thấp nhất và cao nhất.|Game dengan beberapa taruhan menampilkan tingkat terendah dan tertinggi.
+Đo được|Terukur
+tổng chip trả chia tổng chip đặt của các ván đã xong trong # ngày gần nhất, kể từ lần đổi tỉ lệ gần nhất.|total chip yang dibayarkan dibagi total chip yang dipasang pada ronde selesai dalam # hari terakhir, sejak perubahan tingkat terakhir.
+Khoảng sai số #%|Rentang galat #%
+tính từ độ chênh thật giữa các ván.|dihitung dari selisih nyata antar ronde.
+Khoảng rộng nghĩa là số đo còn dao động nhiều.|Rentang lebar berarti hasil ukur masih banyak berubah.
+Trò có giải lớn hiếm gặp thì sai số thật có thể rộng hơn.|Untuk game dengan hadiah besar yang jarang, galat sebenarnya bisa lebih lebar.
+Cứ khoảng # trò thì có # trò mà tỉ lệ thật nằm ngoài khoảng, chỉ do ngẫu nhiên.|Dari sekitar # game, # punya tingkat sebenarnya di luar rentang, murni karena kebetulan.
+Đo được cao hay thấp không cho biết ván tới thắng hay thua.|Hasil ukur tinggi atau rendah tidak memberi tahu apakah ronde berikutnya menang atau kalah.
+Số ván làm tròn xuống hàng trăm.|Jumlah ronde dibulatkan ke bawah ke ratusan.
+Không tính tài khoản máy, tài khoản thử và ván bị ép kết quả.|Akun bot, akun uji, dan ronde dengan hasil yang dipaksakan tidak dihitung.
+Ở Casino Live, mỗi ván của bàn tính là một ván.|Di Kasino Langsung, setiap ronde meja dihitung satu ronde.
+Số liệu lúc|Data per
+Tìm trò|Cari game
+Không tìm thấy trò nào.|Game tidak ditemukan.
+Chưa đủ ván để công bố|Ronde belum cukup untuk diumumkan
+Chưa đủ người chơi để công bố|Pemain belum cukup untuk diumumkan
+Không có mức công bố|Tidak ada tingkat yang diumumkan
+Trò này không chỉnh được tỉ lệ trả.|Tingkat pengembalian game ini tidak bisa diatur.
+Kết quả phụ thuộc lúc bạn rút hay dừng nên không có một con số chung.|Hasil tergantung kapan kamu menambah kartu atau berhenti, jadi tidak ada satu angka umum.
+Bài đối kháng: kết quả do lá bài và cách đánh.|Kartu antar pemain: hasil tergantung kartu dan cara bermain.
+Người thắng nhận #% tổng cược.|Pemenang menerima #% dari total taruhan.
+Phế #% tính trên số chip người nhất thu được.|Potongan #% diambil dari chip yang dikumpulkan pemain peringkat pertama.
+Đo từ ngày|Diukur sejak
+Mức công bố tính cho từng bước.|Tingkat yang diumumkan berlaku per langkah.
+Ván đi nhiều bước thì tỉ lệ của cả ván thấp hơn.|Jika banyak langkah, tingkat untuk seluruh ronde lebih rendah.
+Mức công bố từng cửa|Tingkat yang diumumkan per taruhan
+Cửa|Jenis taruhan
+Tỉ lệ trả|Tingkat pengembalian
+Lịch sử đổi tỉ lệ|Riwayat perubahan tingkat
+Chưa đổi tỉ lệ lần nào.|Tingkat belum pernah diubah.
+Chỉ hiện # lần đổi gần nhất.|Hanya # perubahan terakhir yang ditampilkan.
+Mục|Butir
+Cũ|Lama
+Mức chung|Tingkat umum
+Mặc định|Bawaan
+Theo mức chung|Mengikuti tingkat umum
+Nổ hũ|Jackpot
+Tắt|Mati
+Giá|Harga
+Bắt|Tangkap
+Phí|Biaya
+# lần, cơ hội #/#|# kali, peluang #/#
+Nổ hũ: cơ hội #/# nhận thêm # lần số chip đã đặt.|Jackpot: peluang #/# mendapat tambahan # kali chip yang dipasang.
+Trung bình cộng thêm #%, chưa nằm trong mức công bố nhưng có trong số đo được.|Rata-rata menambah #%, tidak termasuk tingkat yang diumumkan tetapi termasuk yang terukur.
+Casino Live không có nổ hũ.|Kasino Langsung tidak punya jackpot.
+chưa trừ phí đổi # chip.|belum dikurangi biaya ganti # chip.
+Phí này tính vào chip đặt nên tỉ lệ đo được có thể thấp hơn mức công bố.|Biaya ini dihitung sebagai chip yang dipasang, jadi tingkat terukur bisa lebih rendah dari yang diumumkan.
+Tài hoặc Xỉu|Besar atau Kecil
+Mỗi con vật|Tiap hewan
+Mỗi đường|Tiap garis
+Mỗi viên trúng cá|Tiap tembakan yang mengenai ikan
+Còn # bậc thắng, mỗi bước|Sisa # nilai menang, tiap langkah
+Thu ở x#|Ambil di x#
+Mức Êm|Tingkat Tenang
+Mức Gắt|Tingkat Liar
+Nhịp #|Ketukan #
+Nhịp #, viên đầu #, cửa Tài|Ketukan #, dadu pertama #, Besar
+dừng sau # sóng|berhenti setelah # ombak
+dừng ở tầng #|berhenti di lantai #
+dừng sau # ô|berhenti setelah # petak
+Số đơn|Angka tunggal
+Tá và Cột|Lusinan dan kolom
+Chọn # số|Pilih # angka
+Hạng của bạn đã đổi nên bạn không còn vào được bàn riêng.|Tingkatmu berubah, jadi kamu tidak bisa lagi masuk ke meja privat.
+Chip này vẫn là của bạn.|Chip ini tetap milikmu.
+Bấm nút dưới đây để lấy về, hoặc dùng ở các bàn Casino Live chung.|Tekan tombol di bawah untuk mengambilnya, atau pakai di meja umum Kasino Langsung.
+Bạn còn cược đang chờ kết quả.|Kamu masih punya taruhan yang menunggu hasil.
+Thắng hay hoàn thì chip về đây khi ván xong.|Chip kemenangan atau pengembalian masuk ke sini saat ronde selesai.
+Mất kết nối, đang thử lại…|Koneksi terputus, mencoba lagi…
+Đã có mạng lại.|Kamu sudah online lagi.
+Ván vừa rồi đã được tính.|Ronde terakhirmu sudah dihitung.
+Lệnh vừa rồi chưa được tính, chip không bị trừ.|Tindakan terakhirmu belum dihitung dan chip tidak dipotong.
+Ván đang dở vẫn còn, bạn chơi tiếp được.|Rondemu yang belum selesai masih ada, kamu bisa lanjut bermain.
+Số chip đã khớp với máy chủ.|Chip-mu sudah cocok dengan server.
+Danh sách mã đang tạm ẩn trong thời gian bạn tự khóa đặt cược và sẽ hiện lại khi hết khóa. Mã không bị hủy, hạn dùng giữ nguyên.|Daftar kodemu disembunyikan selama kamu mengunci taruhanmu dan akan muncul lagi saat kunci berakhir. Kode tidak dibatalkan dan masa berlakunya tetap sama.
+Không tính được: các ván trả y như nhau.|Tidak bisa dihitung: semua ronde membayar sama.
+Dưới # ván, hoặc tiền cược dồn vào quá ít ván, thì ghi chưa đủ ván.|Di bawah # ronde, atau jika taruhan terpusat di terlalu sedikit ronde, kami tulis ronde belum cukup.
+Dưới # người chơi, hoặc một người chiếm quá nửa số ván hay tiền cược, thì ghi chưa đủ người chơi.|Di bawah # pemain, atau jika satu pemain memegang lebih dari separuh ronde atau taruhan, kami tulis pemain belum cukup.
 `);

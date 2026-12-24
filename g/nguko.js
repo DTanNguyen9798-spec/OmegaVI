@@ -1959,4 +1959,89 @@ Giới hạn chơi|이용 제한
 Hôm nay bạn đã chơi # giờ.|오늘 # 시간 플레이했습니다.
 Hôm nay bạn đã chơi # giờ # phút.|오늘 # 시간 # 분 플레이했습니다.
 Còn cược chưa mở thì chip ở lại bàn, lấy về bằng nút Mang về ví ở sảnh.|아직 결과가 나오지 않은 베팅이 있으면 칩은 테이블에 남습니다. 로비의 '지갑으로 옮기기' 버튼으로 되찾으세요.
+Tỉ lệ trả công khai|공개 환급률
+Tỉ lệ trả là trung bình dài hạn của rất nhiều ván, không phải lời hứa cho ván sắp tới.|환급률은 아주 많은 판의 장기 평균이며 다음 판에 대한 약속이 아닙니다.
+Ván sau không bù cho ván trước.|다음 판이 이전 판을 보상하지 않습니다.
+Cách đọc các con số|숫자 읽는 법
+Đang công bố|공표값
+mức tính bằng công thức từ luật và bảng trả của trò, áp dụng như nhau cho mọi người.|게임 규칙과 배당표로 계산한 값으로, 모두에게 똑같이 적용됩니다.
+Trò có nhiều cửa thì ghi mức thấp nhất và cao nhất.|베팅 종류가 여러 개인 게임은 가장 낮은 값과 높은 값을 표시합니다.
+Đo được|측정값
+tổng chip trả chia tổng chip đặt của các ván đã xong trong # ngày gần nhất, kể từ lần đổi tỉ lệ gần nhất.|최근 # 일 동안 끝난 판의 총 지급 칩을 총 베팅 칩으로 나눈 값으로, 마지막 환급률 변경 이후부터 셉니다.
+Khoảng sai số #%|#% 오차 범위
+tính từ độ chênh thật giữa các ván.|판마다의 실제 차이로 계산합니다.
+Khoảng rộng nghĩa là số đo còn dao động nhiều.|범위가 넓으면 측정값이 아직 많이 흔들린다는 뜻입니다.
+Trò có giải lớn hiếm gặp thì sai số thật có thể rộng hơn.|드물게 큰 상이 나오는 게임은 실제 오차가 더 클 수 있습니다.
+Cứ khoảng # trò thì có # trò mà tỉ lệ thật nằm ngoài khoảng, chỉ do ngẫu nhiên.|게임 약 # 개 중 # 개는 순전히 우연으로 실제 환급률이 범위를 벗어납니다.
+Đo được cao hay thấp không cho biết ván tới thắng hay thua.|측정값이 높거나 낮다고 해서 다음 판의 승패를 알 수는 없습니다.
+Số ván làm tròn xuống hàng trăm.|판수는 백 단위로 내림합니다.
+Không tính tài khoản máy, tài khoản thử và ván bị ép kết quả.|봇 계정, 테스트 계정, 결과를 강제한 판은 포함하지 않습니다.
+Ở Casino Live, mỗi ván của bàn tính là một ván.|라이브 카지노에서는 테이블의 한 판을 한 판으로 셉니다.
+Số liệu lúc|데이터 기준 시각
+Tìm trò|게임 찾기
+Không tìm thấy trò nào.|게임을 찾을 수 없습니다.
+Chưa đủ ván để công bố|공개하기에 판수가 부족합니다
+Chưa đủ người chơi để công bố|공개하기에 플레이어가 부족합니다
+Không có mức công bố|공표값 없음
+Trò này không chỉnh được tỉ lệ trả.|이 게임의 환급률은 조정할 수 없습니다.
+Kết quả phụ thuộc lúc bạn rút hay dừng nên không có một con số chung.|언제 히트하거나 스탠드하는지에 따라 결과가 달라 하나의 수치가 없습니다.
+Bài đối kháng: kết quả do lá bài và cách đánh.|대전 카드 게임: 결과는 패와 플레이 방식에 달려 있습니다.
+Người thắng nhận #% tổng cược.|승자는 총 베팅의 #%를 받습니다.
+Phế #% tính trên số chip người nhất thu được.|1등이 거둔 칩에서 #% 수수료를 뗍니다.
+Đo từ ngày|측정 시작일
+Mức công bố tính cho từng bước.|공표값은 단계당 값입니다.
+Ván đi nhiều bước thì tỉ lệ của cả ván thấp hơn.|여러 단계를 가면 판 전체의 환급률은 더 낮습니다.
+Mức công bố từng cửa|베팅별 공표값
+Cửa|베팅 종류
+Tỉ lệ trả|환급률
+Lịch sử đổi tỉ lệ|환급률 변경 기록
+Chưa đổi tỉ lệ lần nào.|환급률을 바꾼 적이 없습니다.
+Chỉ hiện # lần đổi gần nhất.|최근 변경 # 건만 표시합니다.
+Mục|항목
+Cũ|이전
+Mức chung|전체 환급률
+Mặc định|기본값
+Theo mức chung|전체 환급률을 따름
+Nổ hũ|잭팟
+Tắt|꺼짐
+Giá|가격
+Bắt|포획
+Phí|요금
+# lần, cơ hội #/#|# 배, 확률 #/#
+Nổ hũ: cơ hội #/# nhận thêm # lần số chip đã đặt.|잭팟: #/# 확률로 베팅한 칩의 # 배를 추가로 받습니다.
+Trung bình cộng thêm #%, chưa nằm trong mức công bố nhưng có trong số đo được.|평균 #%가 더해지며, 공표값에는 없지만 측정값에는 포함됩니다.
+Casino Live không có nổ hũ.|라이브 카지노에는 잭팟이 없습니다.
+chưa trừ phí đổi # chip.|변경 요금 # 칩을 빼기 전입니다.
+Phí này tính vào chip đặt nên tỉ lệ đo được có thể thấp hơn mức công bố.|이 요금은 베팅 칩으로 계산되므로 측정값이 공표값보다 낮을 수 있습니다.
+Tài hoặc Xỉu|대 또는 소
+Mỗi con vật|동물마다
+Mỗi đường|라인당
+Mỗi viên trúng cá|물고기를 맞힌 한 발당
+Còn # bậc thắng, mỗi bước|남은 당첨 등급 # 개, 단계당
+Thu ở x#|x# 에서 받기
+Mức Êm|잔잔함 난이도
+Mức Gắt|와일드 난이도
+Nhịp #|# 박자
+Nhịp #, viên đầu #, cửa Tài|# 박자, 첫 주사위 #, 대
+dừng sau # sóng|파도 # 개 후 멈춤
+dừng ở tầng #|# 층에서 멈춤
+dừng sau # ô|# 칸 후 멈춤
+Số đơn|단일 숫자
+Tá và Cột|더즌과 컬럼
+Chọn # số|숫자 # 개 고르기
+Hạng của bạn đã đổi nên bạn không còn vào được bàn riêng.|등급이 바뀌어 더 이상 전용 테이블에 들어갈 수 없습니다.
+Chip này vẫn là của bạn.|이 칩은 여전히 회원님의 것입니다.
+Bấm nút dưới đây để lấy về, hoặc dùng ở các bàn Casino Live chung.|아래 버튼을 눌러 되찾거나 라이브 카지노의 일반 테이블에서 사용하세요.
+Bạn còn cược đang chờ kết quả.|아직 결과를 기다리는 베팅이 있습니다.
+Thắng hay hoàn thì chip về đây khi ván xong.|당첨되거나 환불된 칩은 판이 끝나면 여기로 들어옵니다.
+Mất kết nối, đang thử lại…|연결이 끊겨 다시 시도하는 중…
+Đã có mạng lại.|다시 연결되었습니다.
+Ván vừa rồi đã được tính.|방금 판이 반영되었습니다.
+Lệnh vừa rồi chưa được tính, chip không bị trừ.|방금 동작은 반영되지 않았고 칩도 차감되지 않았습니다.
+Ván đang dở vẫn còn, bạn chơi tiếp được.|끝나지 않은 판이 그대로 있으니 계속할 수 있습니다.
+Số chip đã khớp với máy chủ.|칩이 서버와 일치합니다.
+Danh sách mã đang tạm ẩn trong thời gian bạn tự khóa đặt cược và sẽ hiện lại khi hết khóa. Mã không bị hủy, hạn dùng giữ nguyên.|베팅을 직접 잠근 동안 코드 목록은 잠시 숨겨지며, 잠금이 끝나면 다시 표시됩니다. 코드는 취소되지 않고 유효 기간도 그대로입니다.
+Không tính được: các ván trả y như nhau.|계산할 수 없습니다: 모든 판의 지급이 같습니다.
+Dưới # ván, hoặc tiền cược dồn vào quá ít ván, thì ghi chưa đủ ván.|# 판 미만이거나 베팅이 너무 적은 판에 몰리면 판수 부족으로 표시합니다.
+Dưới # người chơi, hoặc một người chiếm quá nửa số ván hay tiền cược, thì ghi chưa đủ người chơi.|플레이어가 # 명 미만이거나 한 명이 판수나 베팅액의 절반을 넘게 차지하면 플레이어 부족으로 표시합니다.
 `);

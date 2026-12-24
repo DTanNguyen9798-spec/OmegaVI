@@ -1959,4 +1959,89 @@ Giới hạn chơi|Limites de jogo
 Hôm nay bạn đã chơi # giờ.|Você jogou # h hoje.
 Hôm nay bạn đã chơi # giờ # phút.|Você jogou # h # min hoje.
 Còn cược chưa mở thì chip ở lại bàn, lấy về bằng nút Mang về ví ở sảnh.|Se ainda houver aposta sem resultado, suas fichas ficam na mesa. Recupere-as com o botão "Devolver à carteira" no lobby.
+Tỉ lệ trả công khai|Taxas de retorno publicadas
+Tỉ lệ trả là trung bình dài hạn của rất nhiều ván, không phải lời hứa cho ván sắp tới.|A taxa de retorno é uma média de longo prazo de muitas rodadas, não uma promessa sobre a próxima.
+Ván sau không bù cho ván trước.|As rodadas seguintes não compensam as anteriores.
+Cách đọc các con số|Como ler estes números
+Đang công bố|Publicada
+mức tính bằng công thức từ luật và bảng trả của trò, áp dụng như nhau cho mọi người.|calculada pelas regras e pela tabela de pagamentos do jogo, igual para todos.
+Trò có nhiều cửa thì ghi mức thấp nhất và cao nhất.|Jogos com várias apostas mostram a taxa mais baixa e a mais alta.
+Đo được|Medida
+tổng chip trả chia tổng chip đặt của các ván đã xong trong # ngày gần nhất, kể từ lần đổi tỉ lệ gần nhất.|total de fichas pagas dividido pelo total apostado nas rodadas encerradas dos últimos # dias, desde a última mudança de taxa.
+Khoảng sai số #%|Margem de erro de #%
+tính từ độ chênh thật giữa các ván.|calculada pela variação real entre as rodadas.
+Khoảng rộng nghĩa là số đo còn dao động nhiều.|Uma margem larga significa que a medição ainda varia muito.
+Trò có giải lớn hiếm gặp thì sai số thật có thể rộng hơn.|Em jogos com prêmios grandes e raros, o erro real pode ser maior.
+Cứ khoảng # trò thì có # trò mà tỉ lệ thật nằm ngoài khoảng, chỉ do ngẫu nhiên.|De cada # jogos, cerca de # tem a taxa real fora da margem por puro acaso.
+Đo được cao hay thấp không cho biết ván tới thắng hay thua.|Uma medição alta ou baixa não diz se a próxima rodada será ganha ou perdida.
+Số ván làm tròn xuống hàng trăm.|O número de rodadas é arredondado para baixo até a centena.
+Không tính tài khoản máy, tài khoản thử và ván bị ép kết quả.|Contas de robôs, contas de teste e rodadas com resultado forçado não são contadas.
+Ở Casino Live, mỗi ván của bàn tính là một ván.|No Cassino ao vivo, cada rodada da mesa conta como uma rodada.
+Số liệu lúc|Dados de
+Tìm trò|Buscar jogo
+Không tìm thấy trò nào.|Nenhum jogo encontrado.
+Chưa đủ ván để công bố|Ainda não há rodadas suficientes para publicar
+Chưa đủ người chơi để công bố|Ainda não há jogadores suficientes para publicar
+Không có mức công bố|Sem taxa publicada
+Trò này không chỉnh được tỉ lệ trả.|A taxa de retorno deste jogo não pode ser ajustada.
+Kết quả phụ thuộc lúc bạn rút hay dừng nên không có một con số chung.|O resultado depende de quando você pede ou para, por isso não há um número único.
+Bài đối kháng: kết quả do lá bài và cách đánh.|Cartas entre jogadores: o resultado depende das cartas e de como são jogadas.
+Người thắng nhận #% tổng cược.|O vencedor recebe #% do total apostado.
+Phế #% tính trên số chip người nhất thu được.|Uma taxa de #% é cobrada sobre as fichas que o primeiro colocado recolhe.
+Đo từ ngày|Medida desde
+Mức công bố tính cho từng bước.|A taxa publicada é por etapa.
+Ván đi nhiều bước thì tỉ lệ của cả ván thấp hơn.|Com várias etapas, a taxa da rodada inteira é menor.
+Mức công bố từng cửa|Taxa publicada de cada aposta
+Cửa|Aposta
+Tỉ lệ trả|Taxa de retorno
+Lịch sử đổi tỉ lệ|Histórico de mudanças da taxa
+Chưa đổi tỉ lệ lần nào.|A taxa nunca foi alterada.
+Chỉ hiện # lần đổi gần nhất.|São mostradas apenas as últimas # mudanças.
+Mục|Item
+Cũ|Antes
+Mức chung|Taxa geral
+Mặc định|Padrão
+Theo mức chung|Segue a taxa geral
+Nổ hũ|Jackpot
+Tắt|Desligado
+Giá|Preço
+Bắt|Captura
+Phí|Taxa
+# lần, cơ hội #/#|# vezes, chance #/#
+Nổ hũ: cơ hội #/# nhận thêm # lần số chip đã đặt.|Jackpot: chance de #/# de receber mais # vezes as fichas apostadas.
+Trung bình cộng thêm #%, chưa nằm trong mức công bố nhưng có trong số đo được.|Em média isso acrescenta #%, fora da taxa publicada mas incluído na medida.
+Casino Live không có nổ hũ.|O Cassino ao vivo não tem jackpot.
+chưa trừ phí đổi # chip.|sem descontar a taxa de mudança de # fichas.
+Phí này tính vào chip đặt nên tỉ lệ đo được có thể thấp hơn mức công bố.|Essa taxa conta como fichas apostadas, então a taxa medida pode ser menor que a publicada.
+Tài hoặc Xỉu|Grande ou Pequeno
+Mỗi con vật|Cada animal
+Mỗi đường|Por linha
+Mỗi viên trúng cá|Por tiro que acerta um peixe
+Còn # bậc thắng, mỗi bước|Restam # valores vencedores, por etapa
+Thu ở x#|Retirar em x#
+Mức Êm|Nível calmo
+Mức Gắt|Nível selvagem
+Nhịp #|Tempo #
+Nhịp #, viên đầu #, cửa Tài|Tempo #, primeiro dado #, Grande
+dừng sau # sóng|parar após # ondas
+dừng ở tầng #|parar no andar #
+dừng sau # ô|parar após # casas
+Số đơn|Número único
+Tá và Cột|Dúzias e colunas
+Chọn # số|Escolher # números
+Hạng của bạn đã đổi nên bạn không còn vào được bàn riêng.|Seu nível mudou, então você não pode mais entrar na mesa privada.
+Chip này vẫn là của bạn.|Estas fichas continuam sendo suas.
+Bấm nút dưới đây để lấy về, hoặc dùng ở các bàn Casino Live chung.|Toque no botão abaixo para recuperá-las ou use-as nas mesas públicas do Cassino ao vivo.
+Bạn còn cược đang chờ kết quả.|Você ainda tem uma aposta aguardando resultado.
+Thắng hay hoàn thì chip về đây khi ván xong.|As fichas ganhas ou devolvidas chegam aqui quando a rodada terminar.
+Mất kết nối, đang thử lại…|Conexão perdida, tentando de novo…
+Đã có mạng lại.|Você está online novamente.
+Ván vừa rồi đã được tính.|Sua última rodada foi contada.
+Lệnh vừa rồi chưa được tính, chip không bị trừ.|Sua última ação não foi contada e nenhuma ficha foi descontada.
+Ván đang dở vẫn còn, bạn chơi tiếp được.|Sua rodada inacabada continua lá, você pode seguir jogando.
+Số chip đã khớp với máy chủ.|Suas fichas agora coincidem com o servidor.
+Danh sách mã đang tạm ẩn trong thời gian bạn tự khóa đặt cược và sẽ hiện lại khi hết khóa. Mã không bị hủy, hạn dùng giữ nguyên.|Sua lista de códigos fica oculta enquanto suas apostas estão bloqueadas e volta a aparecer quando o bloqueio terminar. Os códigos não são cancelados e a validade continua a mesma.
+Không tính được: các ván trả y như nhau.|Não é possível calcular: todas as rodadas pagaram o mesmo.
+Dưới # ván, hoặc tiền cược dồn vào quá ít ván, thì ghi chưa đủ ván.|Abaixo de # rodadas, ou se as apostas se concentram em poucas rodadas, informamos que não há rodadas suficientes.
+Dưới # người chơi, hoặc một người chiếm quá nửa số ván hay tiền cược, thì ghi chưa đủ người chơi.|Abaixo de # jogadores, ou se um só jogador tem mais da metade das rodadas ou das apostas, informamos que não há jogadores suficientes.
 `);

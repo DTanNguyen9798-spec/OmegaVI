@@ -1959,4 +1959,89 @@ Giới hạn chơi|遊戲限制
 Hôm nay bạn đã chơi # giờ.|您今天已玩 # 小時。
 Hôm nay bạn đã chơi # giờ # phút.|您今天已玩 # 小時 # 分鐘。
 Còn cược chưa mở thì chip ở lại bàn, lấy về bằng nút Mang về ví ở sảnh.|若還有未開的下注，籌碼會留在桌上。請在大廳點「籌碼退回錢包」取回。
+Tỉ lệ trả công khai|公開返還率
+Tỉ lệ trả là trung bình dài hạn của rất nhiều ván, không phải lời hứa cho ván sắp tới.|返還率是大量牌局的長期平均值，不是對下一局的承諾。
+Ván sau không bù cho ván trước.|後面的牌局不會補償之前的牌局。
+Cách đọc các con số|如何解讀這些數字
+Đang công bố|公布值
+mức tính bằng công thức từ luật và bảng trả của trò, áp dụng như nhau cho mọi người.|依遊戲規則與賠付表用公式計算，對所有人一視同仁。
+Trò có nhiều cửa thì ghi mức thấp nhất và cao nhất.|有多種下注的遊戲會列出最低和最高值。
+Đo được|實測值
+tổng chip trả chia tổng chip đặt của các ván đã xong trong # ngày gần nhất, kể từ lần đổi tỉ lệ gần nhất.|最近 # 天內已結束牌局的總返還籌碼除以總下注籌碼，從最近一次調整返還率算起。
+Khoảng sai số #%|#% 誤差範圍
+tính từ độ chênh thật giữa các ván.|依各局之間的實際差異計算。
+Khoảng rộng nghĩa là số đo còn dao động nhiều.|範圍較寬表示實測值仍有較大波動。
+Trò có giải lớn hiếm gặp thì sai số thật có thể rộng hơn.|有罕見大獎的遊戲，實際誤差可能更大。
+Cứ khoảng # trò thì có # trò mà tỉ lệ thật nằm ngoài khoảng, chỉ do ngẫu nhiên.|大約每 # 個遊戲中就有 # 個的真實返還率落在範圍之外，純屬隨機。
+Đo được cao hay thấp không cho biết ván tới thắng hay thua.|實測值高低並不能說明下一局是贏是輸。
+Số ván làm tròn xuống hàng trăm.|局數向下取整到百位。
+Không tính tài khoản máy, tài khoản thử và ván bị ép kết quả.|不計入電腦帳號、測試帳號和被強制指定結果的牌局。
+Ở Casino Live, mỗi ván của bàn tính là một ván.|在真人娛樂場，牌桌的每一局算作一局。
+Số liệu lúc|資料時間
+Tìm trò|尋找遊戲
+Không tìm thấy trò nào.|找不到遊戲。
+Chưa đủ ván để công bố|局數不足，暫不公布
+Chưa đủ người chơi để công bố|玩家人數不足，暫不公布
+Không có mức công bố|沒有公布值
+Trò này không chỉnh được tỉ lệ trả.|此遊戲的返還率不可調整。
+Kết quả phụ thuộc lúc bạn rút hay dừng nên không có một con số chung.|結果取決於您何時要牌或停牌，因此沒有統一的數字。
+Bài đối kháng: kết quả do lá bài và cách đánh.|對戰牌局：結果取決於牌和打法。
+Người thắng nhận #% tổng cược.|贏家獲得總下注的 #%。
+Phế #% tính trên số chip người nhất thu được.|按第一名所得籌碼抽取 #% 的抽水。
+Đo từ ngày|實測起始日期
+Mức công bố tính cho từng bước.|公布值按每一步計算。
+Ván đi nhiều bước thì tỉ lệ của cả ván thấp hơn.|走多步時，整局的返還率會更低。
+Mức công bố từng cửa|各下注的公布值
+Cửa|下注項
+Tỉ lệ trả|返還率
+Lịch sử đổi tỉ lệ|返還率調整紀錄
+Chưa đổi tỉ lệ lần nào.|從未調整過返還率。
+Chỉ hiện # lần đổi gần nhất.|僅顯示最近 # 次調整。
+Mục|項目
+Cũ|舊值
+Mức chung|總體返還率
+Mặc định|預設
+Theo mức chung|跟隨總體返還率
+Nổ hũ|頭獎
+Tắt|關閉
+Giá|價格
+Bắt|捕獲
+Phí|費用
+# lần, cơ hội #/#|# 倍，機會 #/#
+Nổ hũ: cơ hội #/# nhận thêm # lần số chip đã đặt.|頭獎：有 #/# 的機會額外獲得下注籌碼的 # 倍。
+Trung bình cộng thêm #%, chưa nằm trong mức công bố nhưng có trong số đo được.|平均增加 #%，未計入公布值，但包含在實測值中。
+Casino Live không có nổ hũ.|真人娛樂場沒有頭獎。
+chưa trừ phí đổi # chip.|未扣除 # 籌碼的換炮費。
+Phí này tính vào chip đặt nên tỉ lệ đo được có thể thấp hơn mức công bố.|該費用計入下注籌碼，因此實測返還率可能低於公布值。
+Tài hoặc Xỉu|大或小
+Mỗi con vật|每種動物
+Mỗi đường|每條線
+Mỗi viên trúng cá|每發命中魚的炮彈
+Còn # bậc thắng, mỗi bước|剩餘 # 個獲勝點數，每步
+Thu ở x#|在 x# 收取
+Mức Êm|平穩難度
+Mức Gắt|狂野難度
+Nhịp #|第 # 輪
+Nhịp #, viên đầu #, cửa Tài|第 # 輪，首顆骰子 #，押大
+dừng sau # sóng|過 # 個浪後停止
+dừng ở tầng #|在第 # 層停止
+dừng sau # ô|翻 # 格後停止
+Số đơn|單個號碼
+Tá và Cột|打和列
+Chọn # số|選 # 個號碼
+Hạng của bạn đã đổi nên bạn không còn vào được bàn riêng.|您的等級已變更，因此不能再進入私人牌桌。
+Chip này vẫn là của bạn.|這些籌碼仍然屬於您。
+Bấm nút dưới đây để lấy về, hoặc dùng ở các bàn Casino Live chung.|點擊下方按鈕取回，或在公共真人娛樂場牌桌使用。
+Bạn còn cược đang chờ kết quả.|您還有下注在等待結果。
+Thắng hay hoàn thì chip về đây khi ván xong.|贏得或退還的籌碼會在本局結束後到這裡。
+Mất kết nối, đang thử lại…|連線已中斷，正在重試…
+Đã có mạng lại.|網路已恢復。
+Ván vừa rồi đã được tính.|你的上一局已計入。
+Lệnh vừa rồi chưa được tính, chip không bị trừ.|剛才的操作未計入，籌碼沒有被扣除。
+Ván đang dở vẫn còn, bạn chơi tiếp được.|未完成的一局仍保留，你可以繼續玩。
+Số chip đã khớp với máy chủ.|籌碼數已與伺服器一致。
+Danh sách mã đang tạm ẩn trong thời gian bạn tự khóa đặt cược và sẽ hiện lại khi hết khóa. Mã không bị hủy, hạn dùng giữ nguyên.|您自行鎖定下注期間，兌換碼清單暫時隱藏，鎖定結束後會重新顯示。兌換碼不會作廢，有效期限不變。
+Không tính được: các ván trả y như nhau.|無法計算：每局返還都相同。
+Dưới # ván, hoặc tiền cược dồn vào quá ít ván, thì ghi chưa đủ ván.|不足 # 局，或下注集中在太少的牌局時，會註明局數不足。
+Dưới # người chơi, hoặc một người chiếm quá nửa số ván hay tiền cược, thì ghi chưa đủ người chơi.|不足 # 名玩家，或一名玩家占牌局數或下注額過半時，會註明玩家人數不足。
 `);
