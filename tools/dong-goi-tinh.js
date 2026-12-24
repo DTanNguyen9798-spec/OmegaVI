@@ -57,7 +57,7 @@ function dongGoi(ra) {
   const anh = ['goi.js', ...tepAnh].map(the).join('');
 
   let trang = doc('index.html'), qt = doc('admin.html');
-  for (const h of [trang, qt]) for (const [, f] of h.matchAll(/(?:src|href)="(?!https?:)([^"]+\.(?:js|css))"/g)) chep(f);
+  for (const h of [trang, qt]) for (const [, f] of h.matchAll(/(?:src|href)="(?!https?:)([^"]+\.(?:js|css|svg))"/g)) chep(f);
   for (const f of fs.readdirSync(path.join(ROOT, 'g'))) if (/^ngu\w+\.js$/.test(f)) chep('g/' + f); // tep ngon ngu: tai khi nguoi choi chon
   const dev = ['khongmaychu', 'kichban', 'thu', 'sanh'], may = ['quantri-tinh', 'may', 'may-cau', 'may-chat']; // may-chat phai sau may va may-cau
   for (const f of [...dev, ...may, 'may-gia', 'choi', 'bc-gialap']) chep(`dev/${f}.js`);

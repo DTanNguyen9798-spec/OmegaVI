@@ -1664,6 +1664,7 @@ Cục vàng không tính dòng; đủ # cục thì vào Giữ Vàng.|Nuggets do 
 Rồng phủ kín cột và thay mọi hình trừ Ngọc rồng.|The dragon fills its reel and stands in for anything but the pearl.
 Kẹo sao không tính hình trúng, chỉ cộng vào hệ số.|Star candies are not winning symbols; they only add to the multiplier.
 Khi có trúng, chip nhân với tổng số trên Kẹo sao.|On a win, chips are multiplied by the sum of the star candy numbers.
+Ví đã quá lớn.|Your wallet is too large.
 Mỗi ván Liêng đặt tối đa # chip, mà tố là # lần mức, nên mức cao nhất là # chip.|Lieng allows at most # chips per round and a raise costs # times the bet, so the highest bet is # chips.
 Liêng cần ít nhất # lần mức để còn theo được: # chip.|Lieng needs at least # times the bet so you can still call: # chips.
 Chọn mức nhỏ hơn.|Choose a smaller bet.
