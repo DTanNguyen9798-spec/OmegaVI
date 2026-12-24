@@ -25,6 +25,7 @@ Nạp lại 24/12 tối. Mỗi việc một nhóm file riêng nên giao song son
 11. Thêm test cho quảng cáo đối tác (chưa có test riêng). File: `test/quangcao.test.js` (mới), `g/quangcao.js` nếu test lộ lỗi.
 12. Sửa tài liệu cũ: `docs/viec-can-lam.md` (mục "Đang chạy" của 23/12, mục "Đang làm dở") và `docs/lich-chay-va-theo-doi.md` (còn ghi 45/60 phút, nay là 25 phút).
 - Lô Tô: cùng lỗi hiển thị vừa sửa ở Đua Thú, nếu bật hũ thì số dư và biển thắng hũ hiện khi còn đang kêu số. Thêm `aria-busy` cho bàn và trừ cả phần hũ khỏi số dư lúc diễn. File: `g/loto.js`, `dev/choi.js`, `test/loto.test.js`.
+- Review độc lập chưa làm: `dev/gioihan.js`, `dev/congbang*.js`, `dev/bienlai.js`, `dev/cansoi.js`, commit `6721c22`: chip, quyền, dữ liệu cá nhân.
 
 Làm sau, sau khi các nhánh đang dở đã gộp (đụng cùng file):
 - Hạn mức chip mỗi ngày chưa tính lệnh tạo sự kiện phát chip (`phongthu.js`, `POST /api/admin/promo`).
@@ -44,6 +45,7 @@ Trả lời được câu nào thì trả lời; chưa trả lời thì việc k
 9. **Tiền thật, giấy phép:** cần bạn hỏi luật sư trước; hiện chỉ dùng chip chơi.
 10. **Báo giả "bị chiếm" (bản DEV):** chủ thật gửi yêu cầu mới thì phiếu của người báo giả vẫn chạy hết 24 giờ, bạn phải tự bấm "Báo giả". Có muốn máy tự dừng phiếu đó không? Đề xuất: không, vì kẻ phá cũng dùng cách đó chặn được chủ thật mãi.
 11. **Sao lưu tự động ở bản thật** đang tắt, vì có xóa bản cũ mà bạn chưa thử. Bật không? Bật bằng dòng `SAO_LUU_GIO=24` trong `may-chu.env`; nên thử trước với một bản chép dữ liệu. Chưa bật thì tự chạy `node server.js --sao-luu`.
+- **Tên người đã xóa tài khoản trong dữ liệu cũ (DEV):** nhật ký ghi trước bản sửa, nội dung tự gõ trong phiếu hỗ trợ và nhật ký quản trị vẫn còn tên. Giữ, hay cho phép xóa tên?
 
 ## Ghi chú kỹ thuật (không cần trả lời)
 - Công bằng và giới hạn chưa phủ: Casino Live (người chơi chỉ kiểm được hạt của mình nằm trong hạt chung của bàn, không kiểm được hạt người khác là thật, nên chưa loại được việc máy chủ tự thêm hạt để chọn kết quả; muốn loại phải dùng nguồn ngẫu nhiên công khai bên ngoài), ván khách chưa đăng nhập (rút ở trình duyệt, không bị chặn). Hạt bí mật nằm trong cơ sở dữ liệu nên ai mở được tệp đó thì đọc được; muốn giấu cả với quản trị phải tách dịch vụ rút số.
@@ -53,6 +55,7 @@ Trả lời được câu nào thì trả lời; chưa trả lời thì việc k
 - "15 trò làm trước" còn thiếu: Mậu Binh và Liêng (Khó, máy chơi cùng phải đo như Sâm Lốc), Sâm Lốc. Săn Thủy Quái thuộc phần bắn cá.
 
 ## Đã xong
+- 24/12 (cloud): rà mã ví, sổ cái, phát chip, phân quyền, bắn cá: không thấy lỗi chip chắc chắn; sửa lỗi xóa tài khoản còn sót tên trong nhật ký mã đại lý và hỗ trợ (kèm test). Soi mọi trò bản DEV ở 375x667, 740x360, 1280x720: không lỗi console; sửa Bầu Cua, Poker, Bánh Xe ở điện thoại ngang, cuộn ngang và tiêu đề bị che ở màn hẹp. Chưa soi bản LIVE, chưa thử máy thật, chưa nghe âm thanh, chưa có người khác review.
 - 24/12 (cloud): DEV Casino Live có cam kết băm, hạt khách, mở hạt sau ván và biên lai ở `/toi` (`dev/congbang.js`, `dev/bienlai.js`; `live.js` chỉ thêm móc `cb`, LIVE không truyền). Luật trả giữ nguyên. Test trong `test/congbang.test.js`, thử Roulette trên trình duyệt 390px. CHƯA có agent khác review.
 - 24/12 (cloud): DEV công bằng và bảo vệ người chơi, trang `/toi`: cam kết băm trước ván và mở hạt sau ván (`dev/congbang.js`), biên lai từ sổ cái (`dev/bienlai.js`), giới hạn cược/thời gian và tự khóa (`dev/gioihan.js`), tự ngừng nhận cược khi sổ chip lệch (`dev/cansoi.js`). Test `congbang`, `gioihan`, `cansoi`. CHƯA có review bằng agent Opus (phiên làm không gọi được agent).
 - 24/12: DEV lấy lại mật khẩu không cần email/SMS (mã khôi phục, hoặc yêu cầu hỗ trợ do Chủ duyệt), `test/khoiphuc.test.js`. CHƯA có agent khác review.
@@ -98,6 +101,8 @@ Trả lời được câu nào thì trả lời; chưa trả lời thì việc k
 - 24/12 (cloud): Opus review Đua Thú: không thấy lỗi chip (máy chủ DEV rút thứ hạng, gửi song song và gửi lại không tính hai lần, tỉ lệ trả đếm lại từ luật máy chủ 95,2 đến 96%). Sửa một lỗi hiển thị khi quản trị bật hũ: số dư đã gồm tiền hũ, tin nổ hũ và biển thắng hiện khi còn đang đua; nay đợi đua xong (`g/duathu.js`, `dev/choi.js`, `g/tile.js`). Thêm test ở `test/duathu.test.js`, `test/choi.test.js`.
 
 ## Đã tự chọn
+- Nhật ký do người chơi tạo ra (mã đại lý, hỗ trợ) lưu `#<mã số>` thay cho tên; trang quản trị đổi ra tên hiện tại khi xem.
+- Màn ngang rất thấp (cao dưới 400px): Bầu Cua ẩn dòng hệ số trong ô (luật vẫn ghi dưới bàn).
 - Casino Live cam kết (DEV): mỗi (ván, bàn) một hạt, hạt khách là hạt của người đặt nối lại; `dev/choi.js` bọc `fetch` của lệnh đặt để không sửa `g/live.js` dùng chung với LIVE. Làm tròn chip lẻ Xóc Đĩa vẫn rút ngoài cam kết (không đụng luật trả). Ván bị ngắt chỉ ghi "đã hoàn chip", không mở hạt.
 - Sao lưu tự động (chỉ LIVE) tắt sẵn; bật thì giữ 14 bản `tu-dong-*`, bản chép tay không bị xóa. Cảnh báo ra ngoài tắt sẵn, chỉ gửi loại cảnh báo, tối đa 20 tin mỗi giờ (tin thường nhiều nhất 10).
 - Review sao lưu và cảnh báo (24/12, agent Opus), đã sửa kèm test: dữ liệu đang chạy bị mất thì bản sao rỗng dần đẩy hết bản tốt ra; đĩa đầy làm lệnh ghi cảnh báo ném lỗi và sập máy chủ; không kiểm chỗ trống trước khi chép; chép chặn máy chủ (nay chạy luồng phụ); tắt ngang để lại tệp dở mãi mãi; tin thường chiếm hết lượt của tin gấp. `CANH_BAO_URL` chỉ đọc từ biến môi trường hay `may-chu.env`, không theo chuyển hướng, không đường nào từ web đổi được: không thấy lỗ SSRF. Đổi hai chỗ test mặc định 24 thành 0 vì đổi mặc định.
