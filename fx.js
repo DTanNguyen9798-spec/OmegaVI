@@ -72,7 +72,7 @@ function rainFrame(t) {
   return coins.length > 0;
 }
 // Rung nhe luc ket qua dung. Giam chuyen dong hoac tat Am thanh thi thoi, may khong co ham rung thi bo qua
-const rung = () => { if (!still() && w.sound) navigator.vibrate?.(20); };
+const rung = () => { if (!still() && w.sound) globalThis.navigator?.vibrate?.(20); };
 function celebrate(net, bet = 10) {
   if (net === undefined) return beep(600);
   rung();
