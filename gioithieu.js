@@ -91,7 +91,7 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, lim, qt
   // Luc dang ky: goi truoc khi tao tai khoan, roi goi dangKy trong giao dich tao
   function kiemMa(c) {
     const m = maGui(c); if (!m || !cau().bat) return;
-    lim.take(`gtma:${c.ip}`, 40, 3600000);
+    lim.take(`gtma:${mang(c.ip)}`, 40, 3600000);
     if (!theoMa(m)) loi(400, 'Mã giới thiệu không đúng. Kiểm tra lại, hoặc để trống ô này.');
   }
   function dangKy(c, id) {
@@ -100,7 +100,9 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, lim, qt
     const cha = m && c0.bat ? theoMa(m) : undefined; if (!cha) return;
     ganCha(id, cha);
     // Cung dia chi mang voi nguoi gioi thieu: nghi tai khoan ao. Mang noi bo cua may (DEV) thi bo qua
-    if (!noiBo(c.ip) && tv(cha).ip === ip) q('UPDATE gt_tv SET nghi = 1 WHERE pid = ?').run(id);
+    // Dong ghi truoc 24/12/2026 con bam kieu cu (khong khoa, nguyen dia chi): so ca hai, khong thi moi nguoi gioi thieu cu lot kiem nay
+    const cu = crypto.createHash('sha256').update('gt|' + c.ip).digest('hex').slice(0, 24);
+    if (!noiBo(c.ip) && [ip, cu].includes(tv(cha).ip)) q('UPDATE gt_tv SET nghi = 1 WHERE pid = ?').run(id);
   }
 
   // ---- So lieu ----
