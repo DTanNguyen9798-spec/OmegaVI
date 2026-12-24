@@ -290,8 +290,8 @@ PLAY.duathu = (msg = 'Chạm vào con vật để đặt') => {
   const tong = Object.values(dtBets).reduce((a, b) => a + b, 0), khoa = dtBan ? ' disabled' : '';
   if (!dtBan) { if (dtKhung) cancelAnimationFrame(dtKhung); dtKhung = 0; dtTok++; }
   const cua = dtVan && !tong ? dtVan.cua : dtBets, dat = dtBan ? Object.values(cua).reduce((a, b) => a + b, 0) : tong, rtp = DT.map(([k, , p]) => p * DT_HE[k]);
-  $('body').innerHTML = `<div class="dt-trai"><h2>Đua Thú</h2>${balance(dtBan ? w.chip - dtVan.tra : w.chip)}
-    <canvas class="dt-san" id="dtSan" role="img" aria-label="Đường đua"></canvas>
+  $('body').innerHTML = `<div class="dt-trai"><h2>Đua Thú</h2>${balance(dtBan ? w.chip - dtVan.che : w.chip)}
+    <canvas class="dt-san" id="dtSan" aria-busy="${dtBan}" role="img" aria-label="Đường đua"></canvas>
     <p class="msg" id="dtMsg" role="status">${msg}</p></div><div class="dt-phai">
     <div class="dt-cua">${DT.map(([k, ten], i) => `<button data-dt="${k}" class="${dtBets[k] ? 'on' : ''} ${dtVan && !dtBan && dtVan.thu[0] === k ? 'hit' : ''}"${khoa}><i>${i + 1}</i><b>x${dtSo(DT_HE[k])}</b><canvas data-mat="${k}" aria-hidden="true"></canvas><span>${ten}</span><small>${cua[k] ? fmt(cua[k]) : ''}</small></button>`).join('')}</div>${chipsRow()}
     <div class="dt-nut"><button class="go alt" id="dtXoa"${khoa || (tong ? '' : ' disabled')}>Xóa đặt</button><button class="go" id="dtGo"${khoa || (tong ? '' : ' disabled')}>Đua (${fmt(dat)})</button><button class="go alt" id="dtNhanh" aria-pressed="${dtNhanh}">Đua nhanh</button></div></div>
@@ -314,18 +314,19 @@ PLAY.duathu = (msg = 'Chạm vào con vật để đặt') => {
     const dat = Object.values(dtBets).reduce((a, b) => a + b, 0);
     if (!pay(dat)) return PLAY.duathu(need);
     const thu = dtRut(), cuoc = dtBets, tra = dtTra(cuoc, thu);
+    const truoc = w.chip;
     dtBets = {}; settle('duathu', dat, tra);
-    dtDien(thu, cuoc, dat, tra);
+    dtDien(thu, cuoc, dat, tra, w.chip - truoc); // settle co the cong them no hu
   };
   $('dtSan').onclick = () => dtXong?.(); // cham duong dua de bo qua
   onLeave = dtStop;
   if (!dtBan) dtChay();
 };
-// Dien lai mot van da chot: dung chung voi van do may chu rut (dev/choi.js)
-function dtDien(thu, cua, dat, tra) {
+// Dien lai mot van da chot: dung chung voi van do may chu rut (dev/choi.js). che: chip da vao vi (tien tra va no hu), chua cho thay khi dang dua
+function dtDien(thu, cua, dat, tra, che = tra) {
   dtStop();
   const giay = dtGiay(thu, dtNhanh), net = tra - dat, tok = dtTok;
-  dtVan = { thu, cua, tra, giay, pha: Object.fromEntries(thu.map((k, i) => [k, rnd(628) / 100 + i])), het: Math.max(...Object.values(giay)) * 1.02 };
+  dtVan = { thu, cua, tra, che, giay, pha: Object.fromEntries(thu.map((k, i) => [k, rnd(628) / 100 + i])), het: Math.max(...Object.values(giay)) * 1.02 };
   const xong = () => {
     if (tok !== dtTok) return;
     dtStop();
