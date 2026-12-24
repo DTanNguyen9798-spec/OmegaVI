@@ -16,7 +16,7 @@
 | 24/12 | DEV: sổ chip lệch thì máy chủ tự ngừng nhận cược (tắt trong test) | Chặn thiệt hại lan khi có lỗi chip | Được |
 | 24/12 | Chốt hoa hồng cộng dồn tổng ngày thay vì cộng lại từng dòng, thêm chỉ mục | Nhanh hơn với cây lớn; đã so sổ cũ và mới giống nhau, đã review | Được |
 | 24/12 | DEV: phát hiện nhiều tài khoản chỉ cảnh báo (lưu mã băm mạng và cookie 30 ngày), Chủ khóa thưởng bằng tay, không tự trừ chip; ngưỡng nghi 3 ván và 70% (có liên hệ), 10 ván và 80% (người lạ) | Tránh phạt oan người chung mạng | Được |
-| 24/12 | Sao lưu tự động chỉ ở LIVE, mỗi 24 giờ, giữ 14 bản; cảnh báo ra ngoài tắt sẵn | Không xóa bản chép tay, không gửi dữ liệu người chơi ra ngoài | Được |
+| 24/12 | Sao lưu tự động chỉ ở LIVE, **tắt sẵn** (sửa sau review: trước đó mặc định 24 giờ), bật thì giữ 14 bản; cảnh báo ra ngoài tắt sẵn | Có xóa bản cũ mà chủ dự án chưa thử; không xóa bản chép tay, không gửi dữ liệu người chơi ra ngoài | Được |
 | 24/12 | DEV: thống kê chip phát, thu đọc từ sổ cái; đối chiếu sổ chạy ở luồng phụ, vẫn kiểm cả sổ | Máy chủ không đứng khi sổ lớn; dòng cũ bị sửa vẫn lộ | Được |
 | 24/12 | DEV: máy chủ chỉ nhận đúng mức cược quản trị đặt cho sảnh, sai thì từ chối và ghi nghi vấn (mức vừa đổi trong 1 giờ thì không ghi) | Chặn sửa mức ở trình duyệt, không báo oan bàn đang mở | Được |
 | 24/12 | DEV lấy lại mật khẩu: vá 4 lỗi phiếu và đua đổi mật khẩu; ô đăng ký giới hạn báo "tên đã có" 5 lần một giờ, 15 lần một ngày | Chặn chiếm tài khoản và dò tên | Được |

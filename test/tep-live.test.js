@@ -32,6 +32,20 @@ test('LIVE chỉ phục vụ tệp trong danh sách; tệp nào khác trong kho 
   const moi = [...fs.readdirSync(ROOT).filter(f => fs.statSync(path.join(ROOT, f)).isFile()), ...['g', 'dev', 'docs', 'test'].flatMap(d => fs.readdirSync(path.join(ROOT, d)).map(f => `${d}/${f}`))];
   for (const f of moi) assert.equal((await lay('/' + f))[0], cho.has(f) ? 200 : 404, f);
 });
+// index.html chi goi tep lop ngoai; CSS con goi tiep bang @import, url(), JS nap them bang ten 'g/...'. Thieu trong danh sach thi LIVE 404 ma khong ai thay
+test('mọi tệp mà CSS, JS của LIVE gọi tiếp đều mở được trên LIVE', async t => {
+  const { lay } = await mo(t), goi = new Map(), them = (u, f) => { if (!/^(?:data:|https?:|#|%23)/.test(u)) /* %23: tro trong chinh hinh SVG nhung */ goi.set(new URL(u, `http://x/${f}`).pathname, f); };
+  for (const f of [...TRANG, ...G.map(x => 'g/' + x)]) {
+    const s = fs.readFileSync(path.join(ROOT, f), 'utf8');
+    if (f.endsWith('.css')) for (const m of s.replace(/\/\*[^]*?\*\//g, '').matchAll(/@import\s+["']([^"']+)|url\(\s*["']?([^"')]+)/g)) them(m[1] ?? m[2], f);
+    else for (const [, u] of s.matchAll(/["'`]((?:g\/[\w-]+\.(?:js|css))|(?:assets\/generated\/\w+\/lop\/\w+\.webp))["'`]/g)) them('/' + u, f); // JS: duong dan tinh theo trang
+  }
+  assert.equal(goi.get('/g/dien.css'), 'g/so.css'); assert.ok(goi.size > 50, 'bộ dò không còn thấy gì');
+  const thieu = []; for (const [u, f] of goi) if ((await lay(u))[0] !== 200) thieu.push(`${f} gọi ${u}`);
+  assert.deepEqual(thieu, [], 'thiếu trong tep-live.js hoặc không có tệp');
+  // Ban dich nap theo ma ngon ngu: tep nao co trong g/ cung phai khai
+  assert.deepEqual(fs.readdirSync(path.join(ROOT, 'g')).filter(f => /^ngu[a-z]+\.js$/.test(f) && !G.includes(f)), []);
+});
 test('tệp thử của bài trên luôn được dọn, kể cả khi lỗi hay thoát giữa chừng', async t => {
   const con = () => fs.readdirSync(path.join(ROOT, 'g')).filter(f => /^thutep/.test(f)); assert.deepEqual(con(), [], 'tệp rác trong g/');
   const { NODE_TEST_CONTEXT: _, ...env } = process.env, rieng = tam(t);

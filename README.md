@@ -26,17 +26,18 @@ Lệnh khác của `server.js`: `--vai-tro <tên> <chu|quanly|ketoan|hotro>`, `-
 Chỉ bản Dev có: ví khóa (chỉ máy chủ đổi chip) và sổ cái; "Ván của tôi" ở `/toi` (biên lai, tự kiểm kết quả, giới hạn chơi); lấy lại mật khẩu; giới thiệu, đại lý, đầu tư mô phỏng; cửa hàng chip mô phỏng và trợ giúp; phát hiện nhiều tài khoản; cấp máy 5 bậc; phát chip. Cách dùng: `HUONG-DAN.md`.
 
 ## Trò chơi
-40 trò, khai trong `config.js`:
+41 trò, khai trong `config.js`:
 - Xúc xắc: Tài Xỉu, Bầu Cua, Xóc Đĩa, Tài Xỉu Hai Nhịp, Sicbo.
 - Bài lá: Xì Dách, Cao Thấp, Tiến Lên, Tiến Lên Đếm Lá, Phỏm, Bài Cào, Poker Năm Lá, Poker Đổi Bài.
 - Quay hình: Phố Đèn Lồng, Thị Trấn Bụi Đỏ, Mỏ Vàng Chuột Chũi, Rồng Biển Mây, Xưởng Kẹo Trái Cây, Rương Vịnh Biếc, Đêm Trung Thu, Thần Tài 3x3, Kho Ngọc Cổ, Vườn Trái Ngọt.
-- Bàn chơi: Lô Tô, Vòng Quay Lộc, Bánh Xe Vịnh, Baccarat, Rồng Hổ, Keno.
+- Bàn chơi: Lô Tô, Vòng Quay Lộc, Bánh Xe Vịnh, Baccarat, Rồng Hổ, Keno, Đua Thú.
 - Giải trí: Mẻ Lưới Đầy, Sông Nước Miền Tây, Vực Sâu, Long Cung, Biển Băng, Diều Gặp Gió, Thả Bi, Thuyền Vượt Sóng, Leo Tháp, Cào Thẻ, Đảo Kho Báu.
 
 Tài Xỉu có **Nặn bát** và lịch sử các ván gần đây. Xóc Đĩa và Bầu Cua có **Cược lại**, **Gấp đôi**.
 
 Vài trò mới (mức trả là mức gốc, quản trị chỉnh được):
 - **Lô Tô:** tờ 3 hàng 5 số, rút tối đa 60 bi trong 90, kinh càng sớm thưởng càng lớn. Trả về 96,39%.
+- **Đua Thú:** sáu con thú, đặt con về nhất (đặt được nhiều con), hệ số x3,2 đến x19,2. Trả về 95,2% đến 96% tùy con.
 - **Vòng Quay Lộc:** bánh xe 24 ô bằng nhau, hệ số từ x0 đến x8. Trả về 95,83%.
 - **Poker Đổi Bài:** chia năm lá, chọn lá giữ, đổi một lần. Đôi J trở lên mới có thưởng. Trả về khoảng 96,15% khi giữ tối ưu.
 - **Leo Tháp:** 8 tầng, 4 độ khó, mỗi tầng chọn một ô tránh bẫy. Qua ít nhất một tầng thì được dừng lấy thưởng. Trả về 96%.
