@@ -15,7 +15,8 @@ function taoGui(url, { goi = fetch, toiDa = 20, log = console, gio = Date.now } 
   let cua = { het: 0, n: 0 };
   return async (ma, nang) => {
     const t = gio(); if (cua.het <= t) cua = { het: t + 36e5, n: 0 };
-    if (++cua.n > toiDa) return false;
+    if (cua.n >= (nang ? toiDa : toiDa / 2)) return false; // tin thuong chi duoc nua so tin, de ke pha khong lam het cho cua tin gap
+    cua.n++;
     const goc = String(ma).split(':')[0], chu = `[OmegaVI]${nang ? ' GẤP:' : ''} ${LOAI[goc] ?? 'Cảnh báo'}. Mở trang quản trị, mục Bảo vệ để xem.`;
     try {
       const r = await goi(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text: chu, content: chu }), redirect: 'error', signal: AbortSignal.timeout(5000) });
