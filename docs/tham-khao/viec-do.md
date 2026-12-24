@@ -82,3 +82,11 @@ Phạm vi: mọi số tiền là giả lập và ghi rõ như vậy trên màn h
 - Đã xem trong game bản DEV ở 1024x768 và 375x812: Đêm Trung Thu, ô sảnh, Kho Báu (ngọc nổi rõ trên nền). Ở 1024x768: Thuyền Vượt Sóng, Phỏm. Không lỗi console. Phố Đèn Lồng mới thấy lúc đang chuyển cảnh. Chưa thử điện thoại thật.
 - Còn sửa: Thuyền Vượt Sóng, thuyền ở "Bến" bị cắt mép trái (`mini.js`, ảnh rộng 84 đặt giữa cột 56); lỗi có từ ảnh cũ. Sửa sau khi gộp với cloud.
 - Phiên trên máy đang làm nạp, rút mô phỏng và VIP ở nhánh riêng `claude/nap-rut-mo-phong` (chưa push). Cloud đừng làm trùng.
+
+## Nạp, rút mô phỏng và VIP: XONG mã, review Opus đạt (24/12 chiều)
+- Nhánh `claude/nap-rut-mo-phong` (5 commit, cuối `11379ab`), tách từ nhánh cloud ở `10824c8`. Mới có trên máy, thư mục `D:\Code\OMEGAVI-naprut`; chưa push, chưa gộp. `node --test` 625/625 trên Windows. Cách thử: `HUONG-DAN.md`, mục "Nạp, rút giả lập và VIP".
+- Kèm sửa ba tệp test hỏng trên Windows (`3e00ca1`): phongthu, tep-live, vi.test.js.
+- Tự chọn: nạp 10.000 chip/USD giả lập, rút 12.500; rút tối đa 500.000 chip/ngày; VIP 10/50/150/400 USD theo tổng nạp.
+- Chờ chủ dự án: chip quà có được rút không (đang được); hạng VIP có trừ phần đã rút không (đang không trừ).
+- Điểm nhẹ còn lại: mất tệp khóa băm thì tên đã xóa hiện lại ở giao dịch chưa gán, nên sao lưu tệp khóa. Gõ tên có dấu mà không còn ai dùng thì chip vào người trùng tên không dấu.
+- Chưa bấm thử trên trình duyệt: nút gửi lệnh rút ở bản cuối (có hộp xác nhận), điện thoại thật.
