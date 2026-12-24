@@ -30,6 +30,7 @@ Tắt game: bấm `Ctrl + C` trong cửa sổ đó.
 
 Vài trò mới ở sảnh:
 - **Vòng Quay Lộc:** chọn mức, bấm **Quay**.
+- **Lô Tô:** chọn tờ và mức, bấm mua rồi xem rút bi.
 - **Poker Đổi Bài:** bấm **Chia bài**, chạm lá muốn giữ, rồi bấm **Đổi**.
 - **Leo Tháp:** chọn độ khó, bấm **Vào tháp**, chọn ô từng tầng. Bấm **Dừng, lấy** để nhận thưởng.
 - **Cào Thẻ:** bấm **Mua thẻ**, rồi cào hoặc bấm **Mở hết**.
@@ -41,6 +42,7 @@ Vài trò mới ở sảnh:
 - **Trò chơi:** đề xuất, tạm đóng hoặc mở lại từng trò.
 - **Người chơi:** khóa, cộng trừ chip (phải ghi lý do, có nhật ký).
 - **Tỉ lệ trả thưởng, Cá bắn, Nổ hũ:** chỉnh mức trả.
+- **Mức sảnh, Pháo bắn cá:** đặt mức cược của từng sảnh và các mức pháo.
 - **Tài khoản máy, Đổi thưởng, Quảng cáo:** quản lý máy chơi tự động, món đổi và quảng cáo.
 - **Báo cáo, Nghi vấn, Nhật ký:** đối chiếu sổ, dấu hiệu lạ, thao tác quản trị.
 - **Bảo vệ:** xác thực hai lớp, đổi mật khẩu, vai trò từng quản trị, cảnh báo.
@@ -106,6 +108,12 @@ Chạy `node dev.js`. Thành viên: http://localhost:8130/gioithieu.html và htt
 Báo cáo so kỳ và dự báo (chỉ DEV): trang quản trị, **Báo cáo**, thẻ **So kỳ và dự báo**. Muốn xem thử biểu đồ khi chưa có số thì bấm **Tạo dữ liệu mẫu**; số mẫu không ghi vào cơ sở dữ liệu.
 
 Chip đã phát và mức phát (chỉ DEV): trang quản trị, mục **Phát chip**. Thẻ **Mức phát** để bật/tắt, đặt mức, trần và hẹn giờ; thẻ **Thống kê và báo cáo** để xem và xuất CSV. Mức mặc định giữ như trước.
+
+### Quên mật khẩu, nhiều tài khoản, cấp máy (chỉ DEV)
+- Người chơi bấm **Quên mật khẩu?** ở sảnh: dùng mã khôi phục, hoặc gửi yêu cầu. Quản trị vai Chủ duyệt ở **Khôi phục mật khẩu**.
+- **Nhiều tài khoản** (chỉ vai Chủ): xem dấu hiệu một người dùng nhiều tài khoản; khóa thưởng bằng tay.
+- **Cấp máy (DEV):** chọn độ mạnh 1 đến 5 cho máy đánh bài.
+- Cộng từ 10 triệu chip hay điểm một ngày cần một quản trị thứ hai (Chủ hoặc Quản lý) duyệt.
 
 ## Trợ giúp và cửa hàng chip mô phỏng (chỉ DEV)
 Chạy `node dev.js`. Ở sảnh có hai nút: http://localhost:8130/cuahang.html (không thu tiền, không hỏi số thẻ) và http://localhost:8130/hotro.html. Quản trị: **Hỗ trợ** và **Cửa hàng (mô phỏng)** ở thanh bên. Muốn tập xử lý, vào Hỗ trợ bấm **Nạp 20 phiếu mẫu**. Bản nháp marketing ở `docs/marketing/` (chưa đăng). Bản LIVE không có các mục này.

@@ -1768,4 +1768,21 @@ Số dư đã tới mức dừng, tự bắn đã tắt|残高が停止ライン
 : chọn số viên (mặc định #) và mức số dư để dừng, mỗi viên vẫn trừ chip như thường.|:発射数(初期値 #)と停止する残高を選びます。1発ごとに通常どおりチップがかかります。
 Xem ngay|今すぐ見る
 Tạo xong sẽ hiện mã khôi phục một lần: chép lại để dùng khi quên mật khẩu.|登録後に復旧コードが一度だけ表示されます。パスワードを忘れたときのために書き留めてください。
+Đua Thú|猛獣レース
+Báo Đốm|斑点ヒョウ
+Ngựa Ô|黒馬
+Sói Xám|灰色オオカミ
+Hươu Sừng|角の鹿
+Hổ Vằn|しまトラ
+Bò Tót|闘牛
+Đặt thêm hoặc bấm Đua|追加で賭けるかレースを押す
+Đua (#)|レース (#)
+Đua nhanh|高速レース
+Đang đua|レース中
+Đường đua|コース
+Về nhất|1着
+Sáu con đua, chọn con về nhất; đặt được nhiều con.|6頭が競走。1着を選びます。複数に賭けられます。
+Hệ số là số chip nhận lại khi con đó về nhất, gồm cả tiền đặt.|倍率はその動物が勝った時に戻るチップ数（賭け金込み）です。
+Thứ hạng được chốt lúc bấm Đua, đường đua chỉ diễn lại.|着順はレースを押した時に決まり、コースは再現するだけです。
+Tổng trả về lý thuyết từ #% đến #% tùy con.|理論上の払戻率は動物により #% から #% です。
 `);
