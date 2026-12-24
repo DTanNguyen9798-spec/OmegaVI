@@ -206,7 +206,7 @@ const TILE = (() => {
 
   // No hu: hien tin va hieu ung sau khi tro dien xong ket qua
   function anHu(chip, bet) {
-    const phat = () => $('body')?.inert || (typeof tlPhat !== 'undefined' && tlPhat) || (typeof pmPhat !== 'undefined' && pmPhat); // phat: may chu da tinh, man choi con dang dien lai
+    const phat = () => $('body')?.inert || !!document.querySelector?.('#body [aria-busy=true]') || (typeof tlPhat !== 'undefined' && tlPhat) || (typeof pmPhat !== 'undefined' && pmPhat); // phat: may chu da tinh, man choi con dang dien lai
     const dien = lan => phat() && lan < 40 ? setTimeout(dien, 500, lan + 1) : setTimeout(() => window.celebrate?.(chip, bet), 1600);
     dien(0);
   }
@@ -224,7 +224,7 @@ const TILE = (() => {
     const s = (w.so ||= {}), o = s[id] || [0, 0, 0];
     s[id] = [o[0] + bet, o[1] + back, o[2] + 1];
     settle0(id, bet, back);
-    if (them) baoHu(id, them, bet);
+    if (them) setTimeout(() => baoHu(id, them, bet)); // sau khi tro bat dau dien, de tin hu doi dien xong
   };
 
   if (typeof leave === 'function' && typeof applyCfg === 'function') {
