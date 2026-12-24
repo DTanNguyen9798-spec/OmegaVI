@@ -202,6 +202,10 @@ const TL_SUIT = ['M10 1C10 1 1 8 1 13a4.6 4.6 0 0 0 8 3c-.2 2-1 3-2.5 4h7c-1.500
 const tlSuit = (s, x, y, size, fill, them = '') => `<path transform="translate(${x - size / 2} ${y - size / 2}) scale(${size / 20})" d="${TL_SUIT[s]}" fill="${fill}"${them}/>`;
 // c = null la lung bai
 function tlCard(c) {
+  // Bo bai moi chung (bnLa, g/ban.js) va lung trong dong; khi test khong nap g/ban.js thi ve tay nhu cu
+  if (typeof bnLa === 'function') return c == null
+    ? `<svg class="pc tl-pc tl-lung" viewBox="0 0 63 88" role="img" aria-label="Bài úp"><image href="assets/generated/longho/lop/lung.webp" width="63" height="88" preserveAspectRatio="none"/></svg>`
+    : bnLa(tlPair(c)).replace('class="bn-la"', `class="bn-la pc tl-pc${tlRank(c) === 12 ? ' tl-heo' : ''}"`);
   if (c == null) return `<svg class="pc tl-pc" viewBox="0 0 48 68" role="img" aria-label="Bài úp"><rect x=".6" y=".6" width="46.8" height="66.8" rx="5" fill="#f4ead2" stroke="#5a4217"/><rect x="3" y="3" width="42" height="62" rx="3.500" fill="#4a0c18" stroke="#d8b56a"/><path d="M3 17 17 3M3 31 31 3M3 45 45 3M3 59 45 17M11 65 45 31M25 65 45 45M39 65 45 59M31 3 45 17M17 3 45 31M3 3 45 45M3 17 45 59M3 31 37 65M3 45 23 65M3 59 9 65" stroke="#d8b56a" stroke-opacity=".3" stroke-width=".7" fill="none"/><ellipse cx="24" cy="34" rx="12" ry="15" fill="#2b050d" stroke="#e8c87a" stroke-width="1.200"/><text x="24" y="40.500" font-family="serif" font-size="18" font-weight="700" text-anchor="middle" fill="#f0d494">Ω</text></svg>`;
   const [r, s] = tlPair(c), t = face(r), mau = s > 1 ? '#b30f24' : '#141019', heo = r === 2;
   const goc = `<text x="11.500" y="19" font-family="'Times New Roman',serif" font-size="20" font-weight="700" text-anchor="middle"${r === 10 ? ' textLength="17" lengthAdjust="spacingAndGlyphs"' : ''} fill="${mau}">${t}</text>${tlSuit(s, 11.5, 27, 11, mau)}`;
@@ -213,14 +217,14 @@ function tlCard(c) {
 }
 function tlBadge(p) {
   const [, chu, s, sang, toi] = TL_BOTS[p];
-  return `<svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="tlv${p}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0bd"/><stop offset=".35" stop-color="#c9963c"/><stop offset=".6" stop-color="#6e4712"/><stop offset="1" stop-color="#f0cd7c"/></linearGradient><radialGradient id="tlm${p}" cx=".38" cy=".3" r=".8"><stop offset="0" stop-color="${sang}"/><stop offset="1" stop-color="${toi}"/></radialGradient></defs>
-    <circle cx="50" cy="50" r="48" fill="url(#tlv${p})"/><circle cx="50" cy="50" r="40" fill="url(#tlm${p})" stroke="#3a2404" stroke-width="2"/><circle cx="50" cy="50" r="34" fill="none" stroke="#e8c87a" stroke-width="1.500" stroke-dasharray="1 4.300" stroke-linecap="round"/>
-    <text x="50" y="66" font-family="'Times New Roman',serif" font-size="46" font-weight="700" text-anchor="middle" fill="url(#tlv${p})">${chu}</text>${tlSuit(s, 50, 21, 14, '#f0d494')}<path d="M22 24C36 4 66 6 78 24 62 14 38 14 22 24Z" fill="#fff" opacity=".16"/></svg>`;
+  return `<svg viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="tlm${p}" cx=".38" cy=".3" r=".8"><stop offset="0" stop-color="${sang}"/><stop offset="1" stop-color="${toi}"/></radialGradient></defs>
+    <image href="assets/generated/tienlen/lop/vanh.webp" width="100" height="100"/><circle cx="50" cy="50" r="35" fill="url(#tlm${p})"/>
+    <text x="50" y="66" font-family="'Times New Roman',serif" font-size="44" font-weight="700" text-anchor="middle" fill="#f3d58c">${chu}</text>${tlSuit(s, 50, 24, 13, '#f0d494')}<path d="M25 30C36 13 64 14 75 30 62 22 38 22 25 30Z" fill="#fff" opacity=".16"/></svg>`;
 }
 function tlSeat(g, p) {
   const on = g && !g.done, n = g ? g.hands[p].length : 13;
   return `<div class="tl-seat tl-s${p}${on && g.turn === p ? ' tl-on' : ''}${on && g.passed[p] ? ' tl-out' : ''}${g?.done && g.win === p ? ' tl-won' : ''}">
-    <span class="tl-face">${tlBadge(p)}<i aria-label="Còn ${n} lá">${n}</i></span><span class="tl-info"><b>${TL_BOTS[p][0]}</b><em>${g?.done && g.win === p ? 'Nhất!' : on && g.passed[p] ? 'Bỏ lượt' : on && g.turn === p ? 'Đang nghĩ…' : n <= 2 && on ? 'Sắp hết!' : ''}</em></span>
+    <span class="tl-face">${tlBadge(p)}<i aria-label="Còn ${n} lá">${n}</i></span><span class="tl-info"><b>${TL_BOTS[p][0]}</b><em>${g?.done && g.win === p ? 'Nhất!' : on && g.passed[p] ? 'Bỏ lượt' : on && g.turn === p ? 'Đang nghĩ…' : n === 1 && on ? 'Báo 1' : n === 2 && on ? 'Sắp hết!' : ''}</em></span>
     <span class="tl-fan" aria-hidden="true">${Array.from({ length: n }, (_, i) => `<i style="--i:${i - (n - 1) / 2}"></i>`).join('')}</span></div>`;
 }
 function tlPile(cards, cls = '') {

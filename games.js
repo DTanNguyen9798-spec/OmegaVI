@@ -315,12 +315,18 @@ const score = h => {
   return t;
 };
 // Van dang do luu trong w.live nen dong cua so hay tai lai trang van choi tiep
+// La bo moi (bnLa) va lung chung; khi test khong nap g/ thi la SVG cu
+const xdLung = '<b class="xd-lung"></b>';
+const xdLa = c => typeof bnLa !== 'function' ? laLat(c) : `<span class="la"><span>${c ? bnLa(c) : xdLung}<i aria-hidden="true">${xdLung}</i></span></span>`;
 // moi: { me, b } la vi tri la moi dau tien moi ben, lat: lat la up cua nha cai, kq: 1 thang, 0 hue, -1 thua
 PLAY.xidach = (msg = '', moi = {}) => {
   const g = w.live.xidach, on = g && !g.done, { kq } = moi;
-  const hang = (l, cls, up) => `<div class="hang ${cls}">${l.map((c, i) => laLat(up && i ? null : c)).join('')}</div>`;
-  $('body').innerHTML = `<h2>Xì Dách</h2>${balance()}<div class="table xd ${g ? '' : 'trong'}">${hopBai}${g ? `<p class="diem">Nhà cái${on ? '' : `: ${score(g.b)}`}</p>${hang(g.b, `cai ${kq < 0 ? 'an' : kq > 0 ? 'kem' : ''}`, on)}
-    ${on || kq !== undefined ? `<span class="coc" ${kq > 0 ? 'data-coc' : ''}><img src="${chipAnh(g.bet)}" alt=""><b>${fmt(g.bet)}</b></span>` : ''}${hang(g.me, `ban ${kq > 0 ? 'an' : kq < 0 ? 'kem' : ''}`)}<p class="diem">Bạn: ${score(g.me)}</p>` : ''}</div>
+  // Nhan tren bai: chi ghi dieu da ro (bai nha cai con up thi khong ghi). Luc dang dien thi g/xidach.css giau
+  const nhan = l => score(l) > 21 ? ['Quắc', 'quac'] : l.length === 2 && score(l) === 21 ? ['Xì dách', 'xi'] : !on && g && l === g.me ? ['Dừng', 'dung'] : null;
+  const hang = (l, cls, up) => { const n = l.length && !up && nhan(l); return `<div class="hang ${cls}">${l.map((c, i) => xdLa(up && i ? null : c)).join('')}${n ? `<b class="xd-nhan ${n[1]}">${n[0]}</b>` : ''}</div>`; };
+  const cho = (cls, chu, ten) => `<div class="xd-cho ${cls}"><span aria-hidden="true">${chu}</span><p class="diem">${ten}</p></div>`;
+  $('body').innerHTML = `<h2>Xì Dách</h2>${balance()}<div class="xdban ${g ? '' : 'trong'}">${hopBai}${cho('xd-nc', 'C', `Nhà cái${!g || on ? '' : `: ${score(g.b)}`}`)}${hang(g ? g.b : [], `cai ${kq < 0 ? 'an' : kq > 0 ? 'kem' : ''}`, on)}
+    <div class="xd-giua">${g && (on || kq !== undefined) ? `<span class="coc" ${kq > 0 ? 'data-coc' : ''}><img src="${chipAnh(g.bet)}" alt=""><b>${fmt(g.bet)}</b></span>` : ''}</div>${hang(g ? g.me : [], `ban ${kq > 0 ? 'an' : kq < 0 ? 'kem' : ''}`)}${cho('xd-toi', 'B', g ? `Bạn: ${score(g.me)}` : 'Bạn')}</div>
     <p class="msg">${msg || (on ? `Đang đặt ${fmt(g.bet)}` : 'Chọn mức rồi chia bài')}</p>${on ? '<div class="acts"><button class="go" id="hit">Rút thêm</button><button class="go alt" id="stand">Dừng</button></div>' : chipsRow() + '<button class="go" id="deal">Chia bài</button>'}
     <p class="rule">Gần 21 hơn thì thắng, quá 21 là thua. Nhà cái rút tới 17. Hai lá đầu được 21 ăn 3:2.</p>`;
   onStake(() => PLAY.xidach(msg));
