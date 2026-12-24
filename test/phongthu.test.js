@@ -81,13 +81,15 @@ test('phiên: quản trị bỏ quên thì hết, người chơi đổi mật kh
 });
 
 test('xóa tài khoản: cần mật khẩu, bỏ tên và số điện thoại, sổ vẫn khớp, không vào lại được', async t => {
-  const m = await mo(t, {}, taoDev), p = await m.nguoi('khach_xoa', { chip: 500, free: 20, live: { caothap: { bet: 100, pot: 100, n: 0, c: [[5, 0]] } } });
+  const m = await mo(t, {}, taoDev), p = await m.nguoi('khach_xoa');
+  for (const [loai, so] of [['chip', 600], ['diem', 20]]) await p('POST', 'dev/chip', { viec: 'credit', pid: p.id, loai, so, key: 'nap-thu-' + loai });
+  p.ver = (await p('GET', 'state')).j.ver; const van = await p('POST', 'choi', { uid: p.id, ver: p.ver, ma: 'van-dang-do-de-xoa-1', tro: 'caothap', cuoc: { viec: 'mo', muc: 100 } }); assert.equal(van.st, 200); p.ver = van.j.ver; // ván dở giữ 100 chip
   await p('POST', 'sdt', { so: '0912345678' }); assert.equal((await p('POST', 'xoataikhoan', { uid: p.id, pass: 'sai-mat-khau' })).st, 400);
   assert.equal((await p('POST', 'live/nap', { uid: p.id, ver: p.ver, so: 100 })).st, 200); assert.equal((await p('POST', 'xoataikhoan', { uid: p.id, pass: MK })).st, 400, 'còn chip ở bàn Live');
   await p('POST', 'live/rut', { uid: p.id, ver: p.ver + 1 }); const r = await p('POST', 'xoataikhoan', { uid: p.id, pass: MK }); assert.equal(r.st, 200, JSON.stringify(r.j));
   assert.equal((await p('GET', 'state')).j.user, null); assert.equal((await m.khach()('POST', 'login', { name: 'khach_xoa', pass: MK })).st, 401);
   const x = m.app.q('SELECT * FROM players WHERE id = ?').get(p.id); assert.equal(x.name, `da_xoa_${p.id}`); assert.equal(x.locked, 1); assert.equal(JSON.parse(x.w).chip, 0); assert.equal(m.app.q('SELECT COUNT(*) n FROM sdt').get().n, 0);
-  const s = m.app.q('SELECT * FROM so_du WHERE pid = ?').get(p.id); assert.equal(s.chip + s.cho + s.live - s.so_chip, 0); assert.equal(s.diem - s.so_diem, 0);
+  const s = m.app.q('SELECT * FROM so_du WHERE pid = ?').get(p.id); assert.equal(s.chip + s.cho + s.live - s.so_chip, 0); assert.equal(s.diem - s.so_diem, 0); const sc = m.app.soCai.doiChieu(); assert.deepEqual([sc.lech, sc.khongRo], [[], []]);
   assert.ok((await m.nguoi('khach_xoa')).id !== p.id, 'tên dùng lại được, là tài khoản khác');
 });
 

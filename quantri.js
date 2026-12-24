@@ -127,7 +127,7 @@ function gan({ store, laDev, Err, GAMES, blank, day, cfg, setCfg, lim, reason, g
   // ===== So chip =====
   function nguon(pid, ng, dv, so) {
     if (!so) return;
-    if (!['dau', 'lech', 'epbai'].includes(ng)) store.lyDo?.(pid, dv, so, ng); // so cai (socai.js): ba muc kia khong doi vi luc nay
+    if (!['dau', 'lech', 'epbai', 'xoa'].includes(ng)) store.lyDo?.(pid, dv, so, ng); // so cai (socai.js): cac muc kia khong doi vi luc nay, hay noi goi tu bao ly do
     const { loai } = q('SELECT loai FROM so_du WHERE pid = ?').get(pid), v = Math.max(0, so), r = Math.max(0, -so);
     q('INSERT INTO nguon_nguoi VALUES(?, ?, ?, ?, ?, ?) ON CONFLICT DO UPDATE SET vao = vao + excluded.vao, ra = ra + excluded.ra').run(pid, day(), ng, dv, v, r);
     q('INSERT INTO nguon_ngay VALUES(?, ?, ?, ?, ?, ?) ON CONFLICT DO UPDATE SET vao = vao + excluded.vao, ra = ra + excluded.ra').run(day(), loai, ng, dv, v, r);

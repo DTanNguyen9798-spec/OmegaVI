@@ -28,7 +28,7 @@ async function mayTam(loai = 'dev') {
       const ten = `an_${++so}`, id = Number(app.q('INSERT INTO players(name, key, salt, hash, w, created, seen) VALUES(?, ?, ?, ?, ?, ?, ?)').run(ten, ten, crypto.randomBytes(16), crypto.randomBytes(32), JSON.stringify({ ...blank(), chip: VON, calm: true, calmTay: true, ...w }), Date.now(), Date.now()).lastInsertRowid);
       let cookie;
       if (loai === 'dev') ({ cookie } = await goi('POST', '/api/dev/login', { pid: id }));
-      else { const k = crypto.randomBytes(32).toString('base64url'); app.q("INSERT INTO sessions VALUES(?, 'p', ?, ?)").run(crypto.createHash('sha256').update(k).digest('hex'), id, Date.now() + 864e5); cookie = 'ov_choi=' + k; } // Live khong co dang nhap nhanh
+      else { const k = crypto.randomBytes(32).toString('base64url'); app.q("INSERT INTO sessions(token, kind, uid, expires) VALUES(?, 'p', ?, ?)").run(crypto.createHash('sha256').update(k).digest('hex'), id, Date.now() + 864e5); cookie = 'ov_choi=' + k; } // Live khong co dang nhap nhanh
       return { id, cookie, vi: () => JSON.parse(hang(id).w), ver: () => hang(id).ver, nghi: () => app.q('SELECT ma, nd FROM nghi_van WHERE pid = ?').all(id),
         gui(w, ver = hang(id).ver) { return goi('PUT', '/api/save', { uid: id, ver, w }, { cookie }); },
         xin(p, b = {}) { return goi('POST', '/api/' + p, { uid: id, ver: hang(id).ver, ...b }, { cookie }); } };

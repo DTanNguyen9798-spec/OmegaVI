@@ -12,6 +12,7 @@ async function mo(t, dev = true) {
   const nguoi = async (ten, gt, w) => {
     const c = khach(), r = await c.post('register', { name: ten, pass: MK, ...(gt && { gt }), ...(w && { w: { ...blank(), ...w } }) });
     assert.equal(r.status, 200, r.chu);
+    if (dev && w?.chip) assert.equal((await c.post('dev/chip', { viec: 'set', pid: r.j.user.id, loai: 'chip', so: w.chip, key: require('node:crypto').randomUUID() })).status, 200); // Dev: đăng ký không mang chip khách
     const id = r.j.user.id, ma = dev ? (await c.get('gt/toi')).j.ma : undefined;
     return Object.assign(c, { id, ma, ver: () => app.q('SELECT ver FROM players WHERE id = ?').get(id).ver, chip: () => JSON.parse(app.q('SELECT w FROM players WHERE id = ?').get(id).w).chip, nhan: () => c.post('gt/nhan', { uid: id, ver: app.q('SELECT ver FROM players WHERE id = ?').get(id).ver }) });
   };
