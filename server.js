@@ -362,8 +362,8 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
         for (const [pr, d] of Object.entries(w.claims)) q('INSERT INTO claims VALUES(?, ?, ?, ?)').run(id, ...(() => { const p = promos.find(x => skMoc(x).some(m => m.ma === pr)); return [p.id, p.type === 'daily' ? d : pr.slice(p.id.length)]; })(), d);
         // Vi cua khach nam o trinh duyet nen khong kiem duoc; mang theo nhieu thi ghi lai de quan tri xem
         if (w.chip >= 100000 || w.paid || w.locked) ghiNghi(store, id, [{ ma: 'dang_ky', nd: `Đăng ký mang theo ${w.chip.toLocaleString('vi-VN')} chip, ${w.paid + w.locked} điểm mua hoặc khóa, ${w.played} ván`, chip: w.chip }]);
-        countPlays(0, w); startSession(c, 'p', id); qt.moSo(id, w); pt.nguoiMoi(c); them.forEach(x => x.dangKy?.(c, id));
-        return full(getPlayer(id));
+        countPlays(0, w); startSession(c, 'p', id); qt.moSo(id, w); pt.nguoiMoi(c); const kem = them.map(x => x.dangKy?.(c, id)); // them co the gui kem vai muc (DEV: ma khoi phuc, hien mot lan)
+        return Object.assign(full(getPlayer(id)), ...kem);
       });
     }),
     'POST /api/login': pub(4096, async c => { const p = await login(c, 'p'); q('UPDATE players SET seen = ? WHERE id = ?').run(Date.now(), p.id); return full(p); }),
@@ -491,7 +491,7 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
   if (dev) { Object.assign(routes, dev.routes({ store, pub, player, playerOf, mine, putW, countPlays, publicCfg, startSession, phatNoHu, lim, skTien, chot: qt.luu, nguon: qt.nguon, admin, getPlayer, ghiNghi, day, phat: qt.phat, bao: pt.bao, casino })); qt.noiDev(); }
   // Phan them chi co o ban DEV: danh sach nam o dev.js (THEM), nen goi LIVE khong nhac toi tep nao cua no. Tung tep tu lo duong, tep tinh va html cua minh
   const them = [];
-  if (dev) for (const m of dev.them) them.push(m.gan({ store, Err, mine, putW, player, pub, admin, getPlayer, reason, lim, qt, cfg, them })); // khuyenmai.js doc cac phan truoc no qua them
+  if (dev) for (const m of dev.them) them.push(m.gan({ store, Err, mine, putW, player, pub, admin, getPlayer, reason, lim, qt, cfg, them, playerOf, checkPass, cleanPass, hashPass, LIM })); // khuyenmai.js doc cac phan truoc no qua them
   for (const x of them) Object.assign(routes, x.routes);
 
   // --- HTTP ---

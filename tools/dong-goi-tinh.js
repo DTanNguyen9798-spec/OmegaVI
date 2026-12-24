@@ -1,0 +1,80 @@
+// Dong goi ban DEV tinh: chay duoc tren may chu tep tinh bat ky, khong can dev.js. Chi dong vao mot thu muc, khong dang di dau.
+//   node tools/dong-goi-tinh.js [thu-muc]     mac dinh dist/tinh-dev
+// Chip tinh bang dung choi.js (dev/may-gia.js). Anh nhung vao goi-anh*.js vi noi dang chi nhan it tep.
+const fs = require('node:fs'), path = require('node:path'), vm = require('node:vm');
+const ROOT = path.join(__dirname, '..'), KIEM = 'goi-dev.txt', MANH = 8e6; // MANH: so chu toi da moi tep anh
+const doc = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
+const the = f => `<script src="${f}"></script>`;
+const sua = (s, cu, moi) => { if (!s.includes(cu)) throw new Error(`Không thấy chỗ cần sửa: ${cu}`); return s.replace(cu, () => moi); };
+
+// Ma ma maychoi.js nap vao hop luat (tru cach choi cua may): bat tu chinh nap() de khong lech khi doi danh sach tep
+function hopLuat() {
+  const ra = [], chay = vm.runInContext;
+  vm.runInContext = (ma, ctx, o) => { if (o?.filename !== 'cachchoi') ra.push(ma); return chay(ma, ctx, o); };
+  try { require(path.join(ROOT, 'maychoi.js')).nap(); } finally { vm.runInContext = chay; }
+  return [...ra, doc('dev/kichban.js'), doc('dev/thu.js')];
+}
+const luatGoi = () => `window.LUAT_GOI = { hop: ${JSON.stringify(hopLuat())}, cjs: {${['choi.js', 'soi.js'].map(f => `\n'${f}': function (module, exports, require, setImmediate) {\n${doc(f)}\n}`)} } };\n`;
+
+function css(f) {
+  return doc(f)
+    .replace(/@import (?:url\()?["']([\w./-]+)["']\)?;/g, (_, x) => doc(path.posix.join(path.posix.dirname(f), x)))
+    .replace(/url\((["']?)(?:\.\.\/)?(assets\/[^)"']+)\1\)/g, (_, q, a) => `url(data:image/webp;base64,${fs.readFileSync(path.join(ROOT, a)).toString('base64')})`);
+}
+
+function dongGoi(ra) {
+  ra = path.resolve(ra);
+  if (fs.existsSync(ra) && fs.readdirSync(ra).length) { // chi ghi de goi cu cua chinh no
+    if (!fs.existsSync(path.join(ra, KIEM))) throw new Error(`Thư mục ${ra} đang có thứ khác. Chọn thư mục mới.`);
+    fs.rmSync(ra, { recursive: true });
+  }
+  const ds = new Set();
+  const ghi = (f, b) => { ds.add(f); fs.mkdirSync(path.dirname(path.join(ra, f)), { recursive: true }); fs.writeFileSync(path.join(ra, f), b); };
+  const chep = f => ghi(f, f.endsWith('.css') ? css(f) : doc(f));
+
+  // Anh: moi manh la mot tep, goi.js doi duong dan thanh du lieu luc man choi gan vao trang
+  const goc = path.join(ROOT, 'assets/generated'), manh = [{}];
+  let dai = 0;
+  for (const d of fs.readdirSync(goc).sort()) {
+    const lop = path.join(goc, d, 'lop');
+    if (!fs.existsSync(lop)) continue;
+    for (const f of fs.readdirSync(lop).filter(f => f.endsWith('.webp')).sort()) {
+      const u = 'data:image/webp;base64,' + fs.readFileSync(path.join(lop, f)).toString('base64');
+      if (dai && dai + u.length > MANH) { manh.push({}); dai = 0; }
+      manh.at(-1)[`assets/generated/${d}/lop/${f}`] = u; dai += u.length;
+    }
+  }
+  const tepAnh = manh.map((m, i) => { const f = `goi-anh${i + 1}.js`; ghi(f, `Object.assign(GOI, ${JSON.stringify(m)});\n`); return f; });
+  ghi('goi.js', `const GOI = {};
+(() => {
+  const doi = s => typeof s === 'string' && s.includes('assets/generated/') ? s.replace(/assets\\/generated\\/[\\w/]+\\.webp/g, k => GOI[k] || k) : s;
+  const bao = (P, k) => { const D = Object.getOwnPropertyDescriptor(P, k); Object.defineProperty(P, k, { ...D, set(v) { D.set.call(this, doi(v)); } }); };
+  bao(Element.prototype, 'innerHTML'); bao(Element.prototype, 'outerHTML'); bao(HTMLImageElement.prototype, 'src');
+  const c = Element.prototype.insertAdjacentHTML; Element.prototype.insertAdjacentHTML = function (v, s) { return c.call(this, v, doi(s)); };
+  const a = Element.prototype.setAttribute; Element.prototype.setAttribute = function (k, v) { return a.call(this, k, doi(v)); }; // hinh SVG (Tha Bi) dat qua href
+})();
+`);
+  const anh = ['goi.js', ...tepAnh].map(the).join('');
+
+  let trang = doc('index.html'), qt = doc('admin.html');
+  for (const h of [trang, qt]) for (const [, f] of h.matchAll(/(?:src|href)="(?!https?:)([^"]+\.(?:js|css))"/g)) chep(f);
+  for (const f of fs.readdirSync(path.join(ROOT, 'g'))) if (/^ngu\w+\.js$/.test(f)) chep('g/' + f); // tep ngon ngu: tai khi nguoi choi chon
+  const dev = ['khongmaychu', 'kichban', 'thu', 'sanh'], may = ['quantri-tinh', 'may', 'may-cau', 'may-chat']; // may-chat phai sau may va may-cau
+  for (const f of [...dev, ...may, 'may-gia', 'choi', 'bc-gialap']) chep(`dev/${f}.js`);
+  ghi('dev/luat-goi.js', luatGoi());
+
+  trang = sua(trang, '<script src=', anh + '<script src=');
+  trang = trang.replace(/<title>[^<]*<\/title>/, '<title>OmegaVI Dev</title>');
+  trang = sua(trang, '</body>', [...dev.map(f => `dev/${f}.js`), 'dev/luat-goi.js', 'dev/may-gia.js', 'dev/choi.js', ...may.map(f => `dev/${f}.js`)].map(the).join('') + '</body>');
+  ghi('index.html', trang);
+  qt = sua(qt, '<html lang="vi">', '<html lang="vi" data-api data-moi="DEV">');
+  qt = sua(qt, '<script src="admin.js">', anh + ['may', 'bc-gialap', 'quantri-tinh', 'kichban', 'thu'].map(f => the(`dev/${f}.js`)).join('') + '<script src="admin.js">');
+  ghi('admin.html', qt);
+  ghi(KIEM, 'Gói DEV tĩnh của OmegaVI. Chip chỉ để thử.\n');
+  return { ra, ds: [...ds] };
+}
+module.exports = { dongGoi };
+if (require.main === module) try {
+  const { ra, ds } = dongGoi(process.argv[2] || path.join(ROOT, 'dist/tinh-dev'));
+  console.log(`Đã đóng gói ${ds.length} tệp vào ${ra}\nChạy thử: python3 -m http.server -d "${ra}" 8441`);
+} catch (e) { console.error(e.message); process.exit(1); }
