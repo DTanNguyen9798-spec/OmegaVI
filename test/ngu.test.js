@@ -40,3 +40,7 @@ test('nạp bảng rồi dịch được câu ghép, giữ đúng số', () => {
     assert.doesNotMatch(c.enDich('Khỉ Tếu đánh 9♠'), /đánh|[#@]/, m);
   }
 });
+test('LIVE phục vụ và đóng gói đủ tệp ngôn ngữ', () => {
+  const { G } = require('../tep-live.js');
+  for (const m of ma) assert.ok(G.includes(`ngu${m}.js`), m);
+});

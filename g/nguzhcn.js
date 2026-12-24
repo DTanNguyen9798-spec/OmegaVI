@@ -830,6 +830,16 @@ Hãy đăng nhập lại|请重新登录
 Đăng xuất|退出登录
 Tên|名称
 Mật khẩu|密码
+Mật khẩu và tài khoản|密码与账户
+Mật khẩu hiện tại|当前密码
+Mật khẩu mới|新密码
+Đổi mật khẩu|修改密码
+Đổi xong, các máy khác sẽ bị đăng xuất.|其他设备将退出登录。
+Đã đổi mật khẩu.|密码已修改。
+Gõ mật khẩu để xóa tài khoản|输入密码以删除账户
+Xóa là mất hết chip, điểm và tiến độ, không lấy lại được.|所有筹码、积分和进度都会丢失，且无法恢复。
+Xóa tài khoản|删除账户
+Đã xóa tài khoản.|账户已删除。
 Tên từ # ký tự, mật khẩu từ # ký tự.|名称至少 # 个字符。密码至少 # 个字符。
 Hãy nhớ mật khẩu: chưa có cách lấy lại.|请记住密码:目前无法找回。
 Chuyển tiến độ khách sang tài khoản này|将游客进度转到此账号

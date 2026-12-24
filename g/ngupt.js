@@ -830,6 +830,16 @@ Hãy đăng nhập lại|Entre novamente
 Đăng xuất|Sair
 Tên|Nome
 Mật khẩu|Senha
+Mật khẩu và tài khoản|Senha e conta
+Mật khẩu hiện tại|Senha atual
+Mật khẩu mới|Nova senha
+Đổi mật khẩu|Alterar senha
+Đổi xong, các máy khác sẽ bị đăng xuất.|A sessão será terminada nos outros dispositivos.
+Đã đổi mật khẩu.|Senha alterada.
+Gõ mật khẩu để xóa tài khoản|Introduza a senha para eliminar a conta
+Xóa là mất hết chip, điểm và tiến độ, không lấy lại được.|Perderá todas as fichas, pontos e progresso. Não pode ser anulado.
+Xóa tài khoản|Eliminar conta
+Đã xóa tài khoản.|Conta eliminada.
 Tên từ # ký tự, mật khẩu từ # ký tự.|Nome: # caracteres ou mais. Senha: # ou mais.
 Hãy nhớ mật khẩu: chưa có cách lấy lại.|Lembre sua senha: ainda não é possível recuperá-la.
 Chuyển tiến độ khách sang tài khoản này|Passar o progresso de visitante para esta conta

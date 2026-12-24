@@ -830,6 +830,16 @@ Hãy đăng nhập lại|다시 로그인하세요
 Đăng xuất|로그아웃
 Tên|이름
 Mật khẩu|비밀번호
+Mật khẩu và tài khoản|비밀번호와 계정
+Mật khẩu hiện tại|현재 비밀번호
+Mật khẩu mới|새 비밀번호
+Đổi mật khẩu|비밀번호 변경
+Đổi xong, các máy khác sẽ bị đăng xuất.|다른 기기에서는 로그아웃됩니다.
+Đã đổi mật khẩu.|비밀번호를 변경했습니다.
+Gõ mật khẩu để xóa tài khoản|계정을 삭제하려면 비밀번호를 입력하세요
+Xóa là mất hết chip, điểm và tiến độ, không lấy lại được.|모든 칩, 포인트, 진행 상황이 사라지며 되돌릴 수 없습니다.
+Xóa tài khoản|계정 삭제
+Đã xóa tài khoản.|계정을 삭제했습니다.
 Tên từ # ký tự, mật khẩu từ # ký tự.|이름은 # 자 이상, 비밀번호는 # 자 이상.
 Hãy nhớ mật khẩu: chưa có cách lấy lại.|비밀번호를 기억하세요. 아직 복구할 수 없습니다.
 Chuyển tiến độ khách sang tài khoản này|손님 진행 상황을 이 계정으로 옮기기

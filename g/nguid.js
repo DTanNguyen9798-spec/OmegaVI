@@ -830,6 +830,16 @@ Hãy đăng nhập lại|Silakan masuk lagi
 Đăng xuất|Keluar
 Tên|Nama
 Mật khẩu|Kata sandi
+Mật khẩu và tài khoản|Kata sandi dan akun
+Mật khẩu hiện tại|Kata sandi saat ini
+Mật khẩu mới|Kata sandi baru
+Đổi mật khẩu|Ganti kata sandi
+Đổi xong, các máy khác sẽ bị đăng xuất.|Perangkat lain akan dikeluarkan.
+Đã đổi mật khẩu.|Kata sandi diganti.
+Gõ mật khẩu để xóa tài khoản|Ketik kata sandi untuk menghapus akun
+Xóa là mất hết chip, điểm và tiến độ, không lấy lại được.|Semua chip, poin, dan kemajuan akan hilang dan tidak bisa dikembalikan.
+Xóa tài khoản|Hapus akun
+Đã xóa tài khoản.|Akun dihapus.
 Tên từ # ký tự, mật khẩu từ # ký tự.|Nama: # karakter atau lebih. Kata sandi: # atau lebih.
 Hãy nhớ mật khẩu: chưa có cách lấy lại.|Ingat kata sandimu: belum bisa dipulihkan.
 Chuyển tiến độ khách sang tài khoản này|Pindahkan kemajuan tamu ke akun ini

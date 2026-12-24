@@ -830,6 +830,16 @@ Hãy đăng nhập lại|もう一度ログインしてください
 Đăng xuất|ログアウト
 Tên|名前
 Mật khẩu|パスワード
+Mật khẩu và tài khoản|パスワードとアカウント
+Mật khẩu hiện tại|現在のパスワード
+Mật khẩu mới|新しいパスワード
+Đổi mật khẩu|パスワードを変更
+Đổi xong, các máy khác sẽ bị đăng xuất.|他の端末はログアウトされます。
+Đã đổi mật khẩu.|パスワードを変更しました。
+Gõ mật khẩu để xóa tài khoản|アカウントを削除するにはパスワードを入力
+Xóa là mất hết chip, điểm và tiến độ, không lấy lại được.|チップ・ポイント・進行状況はすべて失われ、元に戻せません。
+Xóa tài khoản|アカウントを削除
+Đã xóa tài khoản.|アカウントを削除しました。
 Tên từ # ký tự, mật khẩu từ # ký tự.|名前は # 文字以上。パスワードは # 文字以上。
 Hãy nhớ mật khẩu: chưa có cách lấy lại.|パスワードは忘れないでください。まだ再発行できません。
 Chuyển tiến độ khách sang tài khoản này|ゲストの進行状況をこのアカウントに移す

@@ -830,6 +830,16 @@ Hãy đăng nhập lại|Veuillez vous reconnecter
 Đăng xuất|Se déconnecter
 Tên|Nom
 Mật khẩu|Mot de passe
+Mật khẩu và tài khoản|Mot de passe et compte
+Mật khẩu hiện tại|Mot de passe actuel
+Mật khẩu mới|Nouveau mot de passe
+Đổi mật khẩu|Changer le mot de passe
+Đổi xong, các máy khác sẽ bị đăng xuất.|Les autres appareils seront déconnectés.
+Đã đổi mật khẩu.|Mot de passe modifié.
+Gõ mật khẩu để xóa tài khoản|Saisissez votre mot de passe pour supprimer le compte
+Xóa là mất hết chip, điểm và tiến độ, không lấy lại được.|Tous les jetons, points et progrès seront perdus. Action irréversible.
+Xóa tài khoản|Supprimer le compte
+Đã xóa tài khoản.|Compte supprimé.
 Tên từ # ký tự, mật khẩu từ # ký tự.|Nom : # caractères ou plus. Mot de passe : # ou plus.
 Hãy nhớ mật khẩu: chưa có cách lấy lại.|Retenez votre mot de passe : il ne peut pas encore être récupéré.
 Chuyển tiến độ khách sang tài khoản này|Transférer la progression d'invité vers ce compte

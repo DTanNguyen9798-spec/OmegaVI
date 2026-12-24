@@ -830,6 +830,16 @@ Hãy đăng nhập lại|Log opnieuw in
 Đăng xuất|Uitloggen
 Tên|Naam
 Mật khẩu|Wachtwoord
+Mật khẩu và tài khoản|Wachtwoord en account
+Mật khẩu hiện tại|Huidig wachtwoord
+Mật khẩu mới|Nieuw wachtwoord
+Đổi mật khẩu|Wachtwoord wijzigen
+Đổi xong, các máy khác sẽ bị đăng xuất.|Andere apparaten worden uitgelogd.
+Đã đổi mật khẩu.|Wachtwoord gewijzigd.
+Gõ mật khẩu để xóa tài khoản|Voer je wachtwoord in om het account te verwijderen
+Xóa là mất hết chip, điểm và tiến độ, không lấy lại được.|Alle chips, punten en voortgang gaan verloren. Dit kan niet ongedaan worden.
+Xóa tài khoản|Account verwijderen
+Đã xóa tài khoản.|Account verwijderd.
 Tên từ # ký tự, mật khẩu từ # ký tự.|Naam: # tekens of meer. Wachtwoord: # of meer.
 Hãy nhớ mật khẩu: chưa có cách lấy lại.|Onthoud je wachtwoord: het kan nog niet hersteld worden.
 Chuyển tiến độ khách sang tài khoản này|Gastvoortgang naar dit account overzetten

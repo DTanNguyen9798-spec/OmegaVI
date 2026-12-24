@@ -830,6 +830,16 @@ Hãy đăng nhập lại|Drenta atrobe
 Đăng xuất|Sali
 Tên|Nòmber
 Mật khẩu|Kontraseña
+Mật khẩu và tài khoản|Kontraseña i kuenta
+Mật khẩu hiện tại|Kontraseña aktual
+Mật khẩu mới|Kontraseña nobo
+Đổi mật khẩu|Kambia kontraseña
+Đổi xong, các máy khác sẽ bị đăng xuất.|E otro aparatonan lo sali for di e kuenta.
+Đã đổi mật khẩu.|Kontraseña a kambia.
+Gõ mật khẩu để xóa tài khoản|Skirbi bo kontraseña pa kita e kuenta
+Xóa là mất hết chip, điểm và tiến độ, không lấy lại được.|Tur chip, punto i progreso lo pèrdè i no por haña nan bèk.
+Xóa tài khoản|Kita kuenta
+Đã xóa tài khoản.|Kuenta a wòrdu kitá.
 Tên từ # ký tự, mật khẩu từ # ký tự.|Nòmber: # lèter òf mas. Kontraseña: # òf mas.
 Hãy nhớ mật khẩu: chưa có cách lấy lại.|Kòrda bo kontraseña: ainda no por rekuper'é.
 Chuyển tiến độ khách sang tài khoản này|Pasa progreso di bishitante na e kuenta aki

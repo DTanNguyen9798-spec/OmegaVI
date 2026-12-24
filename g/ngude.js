@@ -830,6 +830,16 @@ Hãy đăng nhập lại|Bitte erneut anmelden
 Đăng xuất|Abmelden
 Tên|Name
 Mật khẩu|Passwort
+Mật khẩu và tài khoản|Passwort und Konto
+Mật khẩu hiện tại|Aktuelles Passwort
+Mật khẩu mới|Neues Passwort
+Đổi mật khẩu|Passwort ändern
+Đổi xong, các máy khác sẽ bị đăng xuất.|Andere Geräte werden abgemeldet.
+Đã đổi mật khẩu.|Passwort geändert.
+Gõ mật khẩu để xóa tài khoản|Passwort eingeben, um das Konto zu löschen
+Xóa là mất hết chip, điểm và tiến độ, không lấy lại được.|Alle Chips, Punkte und Fortschritte gehen verloren. Nicht rückgängig zu machen.
+Xóa tài khoản|Konto löschen
+Đã xóa tài khoản.|Konto gelöscht.
 Tên từ # ký tự, mật khẩu từ # ký tự.|Name: # Zeichen oder mehr. Passwort: # oder mehr.
 Hãy nhớ mật khẩu: chưa có cách lấy lại.|Merke dir dein Passwort: Es kann noch nicht wiederhergestellt werden.
 Chuyển tiến độ khách sang tài khoản này|Gastfortschritt auf dieses Konto übertragen
