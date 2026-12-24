@@ -293,7 +293,7 @@ const xemVan = (luat, g) => ({ ...luat.xem(g), van: g.van, buoc: g.buoc, may: 1,
 // epSo(pid, so): lai lo cua van bi ep ket qua (kich ban, ep bai), ghi vao so rieng; van do khong vao w.so nen khong vao bao cao ti le tra
 // tay: cong cu ban bai cua DEV (dev/ban-may-chu.js): buoc(pid, tro, g, viec, cuoc) xep la sap ra truoc mot buoc, may(pid, tro, g) nuoc cua ghe quan tri, sau(pid, tro, kq, ep) bai vua ra
 // sap(tro, pid, cuoc, truoc): kich ban thu cua DEV, tra ve { q: [so hoac ham n => so], bai, kb, id } hoac null; xong(sap, dat, tra) goi khi van chot
-function taoChoi({ store, skTien, Err, player, mine, putW, countPlays, publicCfg, sap = () => null, xong: xong_ = () => {}, chot = () => {}, onHu = () => {}, epSo = () => {}, tay = null, lim = null, cb = null, rnd = n => crypto.randomInt(n) }) { // cb: dev/congbang.js
+function taoChoi({ store, skTien, Err, player, mine, putW, countPlays, publicCfg, sap = () => null, xong: xong_ = () => {}, chot = () => {}, onHu = () => {}, epSo = () => {}, tay = null, lim = null, cb = null, chan = () => {}, rnd = n => crypto.randomInt(n) }) { // cb: dev/congbang.js; chan(pid, them, van): dev.js chan dat cuoc (gioi han, ngung khi lech so)
   const { db, q } = store, loi = (st, m, them) => { throw new Err(st, m, them); };
   db.exec(`CREATE TABLE IF NOT EXISTS choi_van(pid INTEGER NOT NULL, ma TEXT NOT NULL, tro TEXT NOT NULL, luc INTEGER NOT NULL, cuoc TEXT NOT NULL, dat INTEGER NOT NULL, tra INTEGER NOT NULL, chip INTEGER NOT NULL, ver INTEGER NOT NULL, kq TEXT NOT NULL, kb TEXT, PRIMARY KEY(pid, ma)) WITHOUT ROWID;
     CREATE INDEX IF NOT EXISTS choi_van_luc ON choi_van(luc);
@@ -346,6 +346,7 @@ function taoChoi({ store, skTien, Err, player, mine, putW, countPlays, publicCfg
     const muc = viec === 'mo' ? mucHu(tro, cfg, tile) : g.hu;
     if (viec === 'mo' && (('tile' in cuoc && cuoc.tile !== (tile ?? null)) || khacHu(cuoc, muc))) loi(400, 'Tỉ lệ trả vừa đổi. Đóng trò rồi mở lại để xem mức mới.');
     if (w.chip < them) loi(400, 'Không đủ chip.', { thieu: true });
+    if (them > 0) chan(p.id, them, (g ? tongDat(luat, g) : 0) + them);
     let s;
     if (viec === 'mo') { const x = sap(tro, p.id, cuoc, truoc1); s = x && { id: x.id, kb: x.kb, q: [...x.q], bai: x.bai, truoc: x.truoc, cap: x.cap }; } else s = g.sap;
     // Quan tri DEV chon la sap ra: tu buoc nay van la van ep, cac buoc truoc cua van cung bo khoi so cuoc
@@ -457,6 +458,7 @@ function taoChoi({ store, skTien, Err, player, mine, putW, countPlays, publicCfg
         if (me.shots || me.phi) g.me = me;
       });
       if (w.chip < dat) loi(400, 'Không đủ chip.', { thieu: true });
+      if (dat > 0) chan(p.id, dat);
       w.chip += tra - dat; luuDo();
       van = g.me ? g.van : null; cbv = g.me && g.cb ? cb.dong(g.cb, !!g.me.dev) : null;
       if (g.me) { const { hu: _, ...live } = g.me; w.live = { ...w.live, [tro]: live }; }
@@ -486,6 +488,7 @@ function taoChoi({ store, skTien, Err, player, mine, putW, countPlays, publicCfg
     const muc = mucHu(tro, cfg, tile);
     if (('tile' in cuoc && cuoc.tile !== (tile ?? null)) || khacHu(cuoc, muc)) loi(400, 'Tỉ lệ trả vừa đổi. Đóng trò rồi mở lại để xem mức mới.');
     if (w.chip < dat) loi(400, 'Không đủ chip.', { thieu: true });
+    chan(p.id, dat);
     const s = sap(tro, p.id, cuoc), st = cb?.lay(p.id, tro, cuoc), goc = soCua(st);
     const [kq, tra] = voiNguon(goc, () => { const kq = luat.rut(bocSo(s ? [...s.q] : [], goc), s?.bai, cuoc, tile); return [kq, luat.tra(cuoc, kq, tile)]; }, true);
     const hu = s ? 0 : rutHu(tro, muc, dat, tra, goc);
