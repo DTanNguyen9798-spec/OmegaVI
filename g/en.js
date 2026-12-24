@@ -1527,7 +1527,7 @@ if (NGU !== 'vi' && typeof document !== 'undefined') {
       de.dir = 'rtl';
       // Ban choi, cot quay, la bai xep theo vi tri: giu trai sang phai, chi chu trong do tu chay theo tieng A Rap
       const kieu = document.createElement('style');
-      kieu.textContent = '[dir=rtl] #dlg[class^="g-"] #body{direction:ltr}[dir=rtl] #dlg[class^="g-"] #body :is(h2,h3,p,li,label,span,small,button,td,th,.msg){unicode-bidi:plaintext}[dir=rtl] .ticker{direction:ltr}[dir=rtl] .ticker span{unicode-bidi:plaintext}';
+      kieu.textContent = '[dir=rtl] #dlg[class^="g-"] #body{direction:ltr}[dir=rtl] #dlg[class^="g-"] #body :is(h2,h3,p,li,label,span,small,button,td,th,.msg){unicode-bidi:plaintext}[dir=rtl] .ticker{direction:ltr}[dir=rtl] .ticker span{unicode-bidi:plaintext}[dir=rtl] .tuoi18{direction:ltr;unicode-bidi:isolate}';
       document.head.append(kieu);
     }
     const tep = document.createElement('script');
