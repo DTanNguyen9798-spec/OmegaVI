@@ -1445,7 +1445,6 @@ Chip chỉ để chơi, không đổi ra tiền, quà hay hàng hóa, không chu
 Cửa hàng chip có thu tiền thật không?|هل يأخذ متجر الرقائق مالًا حقيقيًا؟
 Cửa hàng là bản mô phỏng, không thu tiền và không hỏi số thẻ.|المتجر محاكاة. لا يحصّل شيئًا ولا يطلب رقم بطاقة.
 Tôi quên mật khẩu thì làm sao?|ماذا لو نسيت كلمة المرور؟
-Hiện chưa tự đặt lại được.|إعادة التعيين الذاتية غير متاحة بعد.
 Hãy liên hệ người quản lý game.|يرجى التواصل مع مشرف اللعبة.
 Ai được chơi?|من يمكنه اللعب؟
 Chỉ người từ # tuổi.|من بلغ # عامًا فأكثر فقط.
@@ -1734,4 +1733,9 @@ Không có người chơi này|هذا اللاعب غير موجود
 Không có quyền|غير مسموح
 Đại lý|الوكلاء
 Súng và đạn|المدافع والذخيرة
+Bấm Quên mật khẩu ở sảnh.|اضغط على "نسيت كلمة المرور" في الردهة.
+Dùng mã khôi phục được cấp lúc tạo tài khoản, hoặc gửi yêu cầu để người quản lý duyệt.|استخدم رمز الاسترداد الذي حصلت عليه عند إنشاء الحساب، أو أرسل طلبًا ليوافق عليه المدير.
+Quên mật khẩu?|هل نسيت كلمة المرور؟
+Có yêu cầu đặt lại mật khẩu tài khoản của bạn.|يوجد طلب لإعادة تعيين كلمة مرور حسابك.
+Xem ngay|عرض الآن
 `);
