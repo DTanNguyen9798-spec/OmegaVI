@@ -2190,7 +2190,6 @@ Hôm nay: đã cược # chip, đang thua # chip, chơi khoảng # phút.|आज
 Siết giới hạn áp ngay; nới hoặc bỏ phải chờ # ngày.|सीमा कसना तुरंत लागू होता है; ढीली करने या हटाने में # दिन लगते हैं।
 Máy chủ chặn đặt thêm, ván đang dở vẫn chơi nốt được.|सर्वर नए दाँव रोकता है, पर चल रहा दौर पूरा कर सकते हैं।
 Thời gian tính giữa các lần cược cách nhau không quá # phút.|समय उन दाँवों के बीच गिना जाता है जिनमें # मिनट से ज़्यादा अंतर न हो।
-Số thua là chip đã đặt trừ chip các ván trả lại trong ngày.|हानि = उस दिन लगाई गई चिप घटा दौरों से लौटी चिप।
 Chip trong ván đang dở tính như đã thua cho tới khi ván xong.|अधूरे दौर की चिप दौर खत्म होने तक हारी हुई मानी जाती हैं।
 Nổ hũ, quà và mã không tính là thắng.|जैकपॉट, उपहार और कोड जीत में नहीं गिने जाते।
 không giới hạn|कोई सीमा नहीं
@@ -2233,4 +2232,57 @@ Sảnh chỉ mở cho người từ # tuổi trở lên nên bạn chưa vào đ
 Tôi bấm nhầm, trả lời lại|गलत बटन दब गया, फिर से उत्तर दें
 Đây là bạn tự khai, không phải kiểm tuổi.|यह आपकी अपनी घोषणा है, आयु की जाँच नहीं।
 Câu trả lời chỉ lưu trên máy này, không gửi lên máy chủ.|आपका उत्तर केवल इस डिवाइस पर सहेजा जाता है, सर्वर को नहीं भेजा जाता।
+Chơi nhanh|तेज़ खेल
+Tự chia|ऑटो बाँट
+Tự thả|ऑटो गेंद
+Số bi|गेंदें
+Bắt đầu|शुरू करें
+Dừng loạt|रोकें
+Còn #/# ván|#/# दौर बाकी
+Loạt này:|इस बार:
+Đã chơi #/# ván.|#/# दौर खेले।
+Mỗi lần đặt thêm tối đa # chip một cửa|हर बार एक खाने पर अधिकतम # चिप जोड़ सकते हैं
+# - #tỷ chip|# - # अरब चिप
+Đang mở|नतीजा
+Lọc bàn|टेबल छाँटें
+Xúc xắc, xóc đĩa|पासे और सिक्के
+Chơi gần đây|हाल में खेले
+Thử lại|फिर कोशिश करें
+Chưa có bàn nào.|अभी कोई टेबल नहीं है।
+Bấm ★ trên ô bàn để thêm vào yêu thích.|पसंदीदा में जोड़ने के लिए टेबल पर ★ दबाएँ।
+Bạn chưa vào bàn nào trên máy này.|आपने इस डिवाइस पर अभी कोई टेबल नहीं खोली है।
+Điều khoản sử dụng|उपयोग की शर्तें
+Chính sách riêng tư|गोपनीयता नीति
+Đã dừng: đủ số ván.|रुका: सभी दौर पूरे।
+Đã dừng: không đủ chip.|रुका: चिप कम हैं।
+Đã dừng: bạn bấm Dừng.|रुका: आपने रोकें दबाया।
+Đã dừng: trang đang ẩn.|रुका: पेज छिपा हुआ है।
+Đã dừng: mất mạng.|रुका: इंटरनेट बंद है।
+Đã dừng: mất kết nối máy chủ.|रुका: सर्वर से कनेक्शन टूट गया।
+Đã dừng: mức đặt vừa đổi.|रुका: दाँव बदल गया।
+Đã dừng: chạm mức lỗ đã chọn.|रुका: चुनी हुई हार सीमा पूरी।
+Đã dừng: thắng lớn.|रुका: बड़ी जीत।
+Đã dừng: ván không đặt được.|रुका: दाँव नहीं लग सका।
+Vượt giới hạn cược trong tuần bạn đã đặt: # chip, tuần này đã cược #.|आपकी तय साप्ताहिक दाँव सीमा पार: # चिप, इस हफ़्ते के दाँव: #।
+Vượt giới hạn cược trong tháng bạn đã đặt: # chip, tháng này đã cược #.|आपकी तय मासिक दाँव सीमा पार: # चिप, इस महीने के दाँव: #।
+Vượt giới hạn thua mỗi tuần bạn đã đặt: # chip.|आपकी तय साप्ताहिक हार सीमा पार: # चिप।
+Vượt giới hạn thua mỗi tháng bạn đã đặt: # chip.|आपकी तय मासिक हार सीमा पार: # चिप।
+Tuần này bạn còn được thua # chip, lệnh này có thể thua #.|इस हफ़्ते आप और # चिप हार सकते हैं; यह दाँव # हार सकता है।
+Tháng này bạn còn được thua # chip, lệnh này có thể thua #.|इस महीने आप और # चिप हार सकते हैं; यह दाँव # हार सकता है।
+Tổng cược tối đa mỗi tuần (chip)|हर हफ़्ते का अधिकतम कुल दाँव (चिप)
+Tổng cược tối đa mỗi tháng (chip)|हर महीने का अधिकतम कुल दाँव (चिप)
+Thua tối đa mỗi tuần (chip)|हर हफ़्ते की अधिकतम हार (चिप)
+Thua tối đa mỗi tháng (chip)|हर महीने की अधिकतम हार (चिप)
+Tuần này (từ #/#/#): đã cược # chip, đang lời # chip.|इस हफ़्ते (#/#/# से): # चिप का दाँव, # चिप का लाभ।
+Tháng này (từ #/#/#): đã cược # chip, đang lời # chip.|इस महीने (#/#/# से): # चिप का दाँव, # चिप का लाभ।
+Tuần này (từ #/#/#): đã cược # chip, đang thua # chip.|इस हफ़्ते (#/#/# से): # चिप का दाँव, # चिप की हानि।
+Tháng này (từ #/#/#): đã cược # chip, đang thua # chip.|इस महीने (#/#/# से): # चिप का दाँव, # चिप की हानि।
+Tuần này: số cược chỉ có từ ngày #/#/#, các ngày trước không được tính.|इस हफ़्ते: दाँव का रिकॉर्ड केवल #/#/# से है, पहले के दिन नहीं गिने जाते।
+Tháng này: số cược chỉ có từ ngày #/#/#, các ngày trước không được tính.|इस महीने: दाँव का रिकॉर्ड केवल #/#/# से है, पहले के दिन नहीं गिने जाते।
+Tuần này: số thua chỉ tính từ ngày #/#/#, các ngày trước máy chủ chưa ghi đủ.|इस हफ़्ते: हानि केवल #/#/# से गिनी जाती है, पहले के दिनों का सर्वर रिकॉर्ड पूरा नहीं है।
+Tháng này: số thua chỉ tính từ ngày #/#/#, các ngày trước máy chủ chưa ghi đủ.|इस महीने: हानि केवल #/#/# से गिनी जाती है, पहले के दिनों का सर्वर रिकॉर्ड पूरा नहीं है।
+Tuần bắt đầu thứ Hai, tháng tính theo lịch, theo giờ máy chủ.|हफ़्ता सोमवार से शुरू होता है और महीना कैलेंडर के अनुसार, सर्वर के समय से।
+Số thua là chip đã đặt trừ chip các ván trả lại, tính vào ngày mở ván.|हानि = लगाई गई चिप घटा दौरों से लौटी चिप, दौर शुरू होने वाले दिन में गिनी जाती है।
+Cam kết vừa đổi. Đặt lại.|प्रतिबद्धता अभी बदली है। फिर से दाँव लगाएँ।
+Mất kết nối|कनेक्शन टूट गया
 `);

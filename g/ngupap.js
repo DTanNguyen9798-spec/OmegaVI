@@ -2190,7 +2190,6 @@ Hôm nay: đã cược # chip, đang thua # chip, chơi khoảng # phút.|Awe: a
 Siết giới hạn áp ngay; nới hoặc bỏ phải chờ # ngày.|Un límite mas strikto ta bira aktivo mesora; hisa òf kita un límite ta dura # dia.
 Máy chủ chặn đặt thêm, ván đang dở vẫn chơi nốt được.|E server ta blòkia apuesta nobo, pero bo por kaba e ronda ku ta andando.
 Thời gian tính giữa các lần cược cách nhau không quá # phút.|Tempu ta konta entre apuestanan ku no mas ku # minüt entre nan.
-Số thua là chip đã đặt trừ chip các ván trả lại trong ngày.|Pèrdida ta loke bo a apostá ménos loke e rondanan a debolbé e dia ei.
 Chip trong ván đang dở tính như đã thua cho tới khi ván xong.|Chip den un ronda no kabá ta konta komo pèrdí te ora e ronda kaba.
 Nổ hũ, quà và mã không tính là thắng.|Jackpot, regalo i kódigo no ta konta komo ganashi.
 không giới hạn|sin límite
@@ -2233,4 +2232,57 @@ Sảnh chỉ mở cho người từ # tuổi trở lên nên bạn chưa vào đ
 Tôi bấm nhầm, trả lời lại|Mi a primi e boton robes, kontestá di nobo
 Đây là bạn tự khai, không phải kiểm tuổi.|Esaki ta bo mes deklarashon, no un kontrol di edat.
 Câu trả lời chỉ lưu trên máy này, không gửi lên máy chủ.|Bo kontesta ta wòrdu wardá solamente riba e aparato aki i no ta wòrdu mandá na e server.
+Chơi nhanh|Wega lihé
+Tự chia|Parti outo
+Tự thả|Bala outo
+Số bi|Balanan
+Bắt đầu|Kuminsá
+Dừng loạt|Stòp
+Còn #/# ván|Falta #/# ronda
+Loạt này:|E seri aki:
+Đã chơi #/# ván.|A hunga #/# ronda.
+Mỗi lần đặt thêm tối đa # chip một cửa|Kada biaha bo por agregá máksimo # chip pa kaha
+# - #tỷ chip|# - #.000 mion chip
+Đang mở|Resultado
+Lọc bàn|Filtra mesa
+Xúc xắc, xóc đĩa|Dobbel i moneda
+Chơi gần đây|Hungá resien
+Thử lại|Purba atrobe
+Chưa có bàn nào.|No tin mesa ainda.
+Bấm ★ trên ô bàn để thêm vào yêu thích.|Primi ★ riba un mesa pa agregá na favoritonan.
+Bạn chưa vào bàn nào trên máy này.|Bo no a drenta ningun mesa riba e aparato aki ainda.
+Điều khoản sử dụng|Kondishonnan di uso
+Chính sách riêng tư|Maneho di privasidat
+Đã dừng: đủ số ván.|A stòp: tur ronda a kaba.
+Đã dừng: không đủ chip.|A stòp: no tin sufisiente chip.
+Đã dừng: bạn bấm Dừng.|A stòp: bo a primi Stòp.
+Đã dừng: trang đang ẩn.|A stòp: e página ta skondí.
+Đã dừng: mất mạng.|A stòp: no tin internèt.
+Đã dừng: mất kết nối máy chủ.|A stòp: konekshon ku server pèrdí.
+Đã dừng: mức đặt vừa đổi.|A stòp: e apuesta a kambia.
+Đã dừng: chạm mức lỗ đã chọn.|A stòp: límite di pèrdida alkansá.
+Đã dừng: thắng lớn.|A stòp: gana grandi.
+Đã dừng: ván không đặt được.|A stòp: no por a apostá.
+Vượt giới hạn cược trong tuần bạn đã đặt: # chip, tuần này đã cược #.|Ta pasa e límite di apuesta pa siman ku bo a pone: # chip; e siman aki a apostá #.
+Vượt giới hạn cược trong tháng bạn đã đặt: # chip, tháng này đã cược #.|Ta pasa e límite di apuesta pa luna ku bo a pone: # chip; e luna aki a apostá #.
+Vượt giới hạn thua mỗi tuần bạn đã đặt: # chip.|Riba e límite di pèrdida pa siman ku bo a pone: # chip.
+Vượt giới hạn thua mỗi tháng bạn đã đặt: # chip.|Riba e límite di pèrdida pa luna ku bo a pone: # chip.
+Tuần này bạn còn được thua # chip, lệnh này có thể thua #.|E siman aki bo por pèrdè # chip mas; e apuesta aki por pèrdè #.
+Tháng này bạn còn được thua # chip, lệnh này có thể thua #.|E luna aki bo por pèrdè # chip mas; e apuesta aki por pèrdè #.
+Tổng cược tối đa mỗi tuần (chip)|Total máksimo di apuesta pa siman (chip)
+Tổng cược tối đa mỗi tháng (chip)|Total máksimo di apuesta pa luna (chip)
+Thua tối đa mỗi tuần (chip)|Pèrdida máksimo pa siman (chip)
+Thua tối đa mỗi tháng (chip)|Pèrdida máksimo pa luna (chip)
+Tuần này (từ #/#/#): đã cược # chip, đang lời # chip.|E siman aki (for di #/#/#): apostá # chip, ganashi # chip.
+Tháng này (từ #/#/#): đã cược # chip, đang lời # chip.|E luna aki (for di #/#/#): apostá # chip, ganashi # chip.
+Tuần này (từ #/#/#): đã cược # chip, đang thua # chip.|E siman aki (for di #/#/#): apostá # chip, pèrdida # chip.
+Tháng này (từ #/#/#): đã cược # chip, đang thua # chip.|E luna aki (for di #/#/#): apostá # chip, pèrdida # chip.
+Tuần này: số cược chỉ có từ ngày #/#/#, các ngày trước không được tính.|E siman aki: apuestanan ta registrá solamente for di #/#/#; e dianan promé no ta konta.
+Tháng này: số cược chỉ có từ ngày #/#/#, các ngày trước không được tính.|E luna aki: apuestanan ta registrá solamente for di #/#/#; e dianan promé no ta konta.
+Tuần này: số thua chỉ tính từ ngày #/#/#, các ngày trước máy chủ chưa ghi đủ.|E siman aki: pèrdida ta konta solamente for di #/#/#; server no tin e dianan promé kompletu.
+Tháng này: số thua chỉ tính từ ngày #/#/#, các ngày trước máy chủ chưa ghi đủ.|E luna aki: pèrdida ta konta solamente for di #/#/#; server no tin e dianan promé kompletu.
+Tuần bắt đầu thứ Hai, tháng tính theo lịch, theo giờ máy chủ.|Siman ta kuminsá djaluna i luna ta sigui kalènder, segun ora di server.
+Số thua là chip đã đặt trừ chip các ván trả lại, tính vào ngày mở ván.|Pèrdida ta loke bo a apostá ménos loke e rondanan a debolbé, kontá riba e dia ku e ronda a kuminsá.
+Cam kết vừa đổi. Đặt lại.|E kompromiso a kaba di kambia. Apostá atrobe.
+Mất kết nối|Konekshon pèrdí
 `);

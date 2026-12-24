@@ -2190,7 +2190,6 @@ Hôm nay: đã cược # chip, đang thua # chip, chơi khoảng # phút.|Aujour
 Siết giới hạn áp ngay; nới hoặc bỏ phải chờ # ngày.|Une limite plus stricte s'applique aussitôt ; l'assouplir ou la retirer prend # jours.
 Máy chủ chặn đặt thêm, ván đang dở vẫn chơi nốt được.|Le serveur bloque les nouvelles mises, mais vous pouvez finir la manche en cours.
 Thời gian tính giữa các lần cược cách nhau không quá # phút.|Le temps compte entre des mises espacées d'au plus # minutes.
-Số thua là chip đã đặt trừ chip các ván trả lại trong ngày.|La perte est le total misé moins ce que les manches ont rendu ce jour-là.
 Chip trong ván đang dở tính như đã thua cho tới khi ván xong.|Les jetons d'une manche en cours comptent comme perdus jusqu'à sa fin.
 Nổ hũ, quà và mã không tính là thắng.|Jackpots, cadeaux et codes ne comptent pas comme gains.
 không giới hạn|aucune limite
@@ -2233,4 +2232,57 @@ Sảnh chỉ mở cho người từ # tuổi trở lên nên bạn chưa vào đ
 Tôi bấm nhầm, trả lời lại|Mauvais bouton, répondre à nouveau
 Đây là bạn tự khai, không phải kiểm tuổi.|Il s'agit de votre propre déclaration, pas d'une vérification de l'âge.
 Câu trả lời chỉ lưu trên máy này, không gửi lên máy chủ.|Votre réponse est enregistrée uniquement sur cet appareil et n'est pas envoyée au serveur.
+Chơi nhanh|Jeu rapide
+Tự chia|Donne auto
+Tự thả|Bille auto
+Số bi|Billes
+Bắt đầu|Démarrer
+Dừng loạt|Arrêter
+Còn #/# ván|Reste #/# tours
+Loạt này:|Cette série :
+Đã chơi #/# ván.|#/# tours joués.
+Mỗi lần đặt thêm tối đa # chip một cửa|Chaque ajout est limité à # jetons par case
+# - #tỷ chip|# - # Md jetons
+Đang mở|Tirage
+Lọc bàn|Filtrer les tables
+Xúc xắc, xóc đĩa|Dés et pièces
+Chơi gần đây|Joués récemment
+Thử lại|Réessayer
+Chưa có bàn nào.|Aucune table pour l'instant.
+Bấm ★ trên ô bàn để thêm vào yêu thích.|Touchez ★ sur une table pour l'ajouter aux favoris.
+Bạn chưa vào bàn nào trên máy này.|Vous n'avez rejoint aucune table sur cet appareil.
+Điều khoản sử dụng|Conditions d'utilisation
+Chính sách riêng tư|Politique de confidentialité
+Đã dừng: đủ số ván.|Arrêté : tous les tours sont joués.
+Đã dừng: không đủ chip.|Arrêté : pas assez de jetons.
+Đã dừng: bạn bấm Dừng.|Arrêté : vous avez touché Arrêter.
+Đã dừng: trang đang ẩn.|Arrêté : la page est masquée.
+Đã dừng: mất mạng.|Arrêté : vous êtes hors ligne.
+Đã dừng: mất kết nối máy chủ.|Arrêté : connexion au serveur perdue.
+Đã dừng: mức đặt vừa đổi.|Arrêté : la mise a changé.
+Đã dừng: chạm mức lỗ đã chọn.|Arrêté : limite de perte atteinte.
+Đã dừng: thắng lớn.|Arrêté : gros gain.
+Đã dừng: ván không đặt được.|Arrêté : la mise n'a pas pu être placée.
+Vượt giới hạn cược trong tuần bạn đã đặt: # chip, tuần này đã cược #.|Vous dépassez la limite de mise hebdomadaire que vous avez fixée : # jetons ; misé cette semaine : #.
+Vượt giới hạn cược trong tháng bạn đã đặt: # chip, tháng này đã cược #.|Vous dépassez la limite de mise mensuelle que vous avez fixée : # jetons ; misé ce mois-ci : #.
+Vượt giới hạn thua mỗi tuần bạn đã đặt: # chip.|Vous dépassez la limite de perte hebdomadaire que vous avez fixée : # jetons.
+Vượt giới hạn thua mỗi tháng bạn đã đặt: # chip.|Vous dépassez la limite de perte mensuelle que vous avez fixée : # jetons.
+Tuần này bạn còn được thua # chip, lệnh này có thể thua #.|Vous pouvez encore perdre # jetons cette semaine ; cette mise pourrait en perdre #.
+Tháng này bạn còn được thua # chip, lệnh này có thể thua #.|Vous pouvez encore perdre # jetons ce mois-ci ; cette mise pourrait en perdre #.
+Tổng cược tối đa mỗi tuần (chip)|Total maximal des mises par semaine (jetons)
+Tổng cược tối đa mỗi tháng (chip)|Total maximal des mises par mois (jetons)
+Thua tối đa mỗi tuần (chip)|Perte maximale par semaine (jetons)
+Thua tối đa mỗi tháng (chip)|Perte maximale par mois (jetons)
+Tuần này (từ #/#/#): đã cược # chip, đang lời # chip.|Cette semaine (depuis le #/#/#) : # jetons misés, gain de # jetons.
+Tháng này (từ #/#/#): đã cược # chip, đang lời # chip.|Ce mois-ci (depuis le #/#/#) : # jetons misés, gain de # jetons.
+Tuần này (từ #/#/#): đã cược # chip, đang thua # chip.|Cette semaine (depuis le #/#/#) : # jetons misés, perte de # jetons.
+Tháng này (từ #/#/#): đã cược # chip, đang thua # chip.|Ce mois-ci (depuis le #/#/#) : # jetons misés, perte de # jetons.
+Tuần này: số cược chỉ có từ ngày #/#/#, các ngày trước không được tính.|Cette semaine : les mises ne sont connues que depuis le #/#/# ; les jours précédents ne comptent pas.
+Tháng này: số cược chỉ có từ ngày #/#/#, các ngày trước không được tính.|Ce mois-ci : les mises ne sont connues que depuis le #/#/# ; les jours précédents ne comptent pas.
+Tuần này: số thua chỉ tính từ ngày #/#/#, các ngày trước máy chủ chưa ghi đủ.|Cette semaine : la perte n'est comptée que depuis le #/#/# ; le serveur n'a pas tout enregistré avant.
+Tháng này: số thua chỉ tính từ ngày #/#/#, các ngày trước máy chủ chưa ghi đủ.|Ce mois-ci : la perte n'est comptée que depuis le #/#/# ; le serveur n'a pas tout enregistré avant.
+Tuần bắt đầu thứ Hai, tháng tính theo lịch, theo giờ máy chủ.|La semaine commence le lundi et le mois suit le calendrier, à l'heure du serveur.
+Số thua là chip đã đặt trừ chip các ván trả lại, tính vào ngày mở ván.|La perte est le total misé moins ce que les manches ont rendu, comptée le jour où la manche a été ouverte.
+Cam kết vừa đổi. Đặt lại.|L'engagement vient de changer. Misez à nouveau.
+Mất kết nối|Connexion perdue
 `);

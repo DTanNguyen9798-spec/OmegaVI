@@ -1763,6 +1763,39 @@ Sảnh chỉ mở cho người từ # tuổi trở lên nên bạn chưa vào đ
 Tôi bấm nhầm, trả lời lại|I tapped the wrong button, answer again
 Đây là bạn tự khai, không phải kiểm tuổi.|This is your own declaration, not an age check.
 Câu trả lời chỉ lưu trên máy này, không gửi lên máy chủ.|Your answer is saved only on this device and is not sent to the server.
+Chơi nhanh|Fast play
+Tự chia|Auto deal
+Tự thả|Auto drop
+Số bi|Balls
+Bắt đầu|Start
+Dừng loạt|Stop run
+Còn #/# ván|#/# rounds left
+Loạt này:|This run:
+Đã chơi #/# ván.|Played #/# rounds.
+Mỗi lần đặt thêm tối đa # chip một cửa|Each tap can add at most # chips per spot
+# - #tỷ chip|# - #B chips
+Đang mở|Result
+Lọc bàn|Filter tables
+Xúc xắc, xóc đĩa|Dice and coins
+Chơi gần đây|Recently played
+Thử lại|Try again
+Chưa có bàn nào.|No tables yet.
+Bấm ★ trên ô bàn để thêm vào yêu thích.|Tap ★ on a table to add it to your favorites.
+Bạn chưa vào bàn nào trên máy này.|You have not joined any table on this device.
+Điều khoản sử dụng|Terms of use
+Chính sách riêng tư|Privacy policy
+Đã dừng: đủ số ván.|Stopped: all rounds played.
+Đã dừng: không đủ chip.|Stopped: not enough chips.
+Đã dừng: bạn bấm Dừng.|Stopped: you tapped Stop.
+Đã dừng: trang đang ẩn.|Stopped: the page is hidden.
+Đã dừng: mất mạng.|Stopped: you are offline.
+Đã dừng: mất kết nối máy chủ.|Stopped: lost the server connection.
+Đã dừng: mức đặt vừa đổi.|Stopped: the bet has changed.
+Đã dừng: chạm mức lỗ đã chọn.|Stopped: loss limit reached.
+Đã dừng: thắng lớn.|Stopped: big win.
+Đã dừng: ván không đặt được.|Stopped: the bet was not accepted.
+Mất kết nối|Connection lost
+Cam kết vừa đổi. Đặt lại.|The commitment just changed. Place your bet again.
 `;
 const NGU_DS = [['vi', 'Tiếng Việt'], ['en', 'English'], ['zhcn', '简体中文', 'zh-Hans'], ['zhtw', '繁體中文', 'zh-Hant'], ['hi', 'हिन्दी'], ['es', 'Español'], ['fr', 'Français'], ['ar', 'العربية'], ['bn', 'বাংলা'], ['pt', 'Português'],
   ['ru', 'Русский'], ['id', 'Bahasa Indonesia'], ['ja', '日本語'], ['de', 'Deutsch'], ['ko', '한국어'], ['th', 'ไทย'], ['nl', 'Nederlands'], ['pap', 'Papiamentu']];

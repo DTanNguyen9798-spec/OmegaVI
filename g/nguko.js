@@ -2190,7 +2190,6 @@ Hôm nay: đã cược # chip, đang thua # chip, chơi khoảng # phút.|오늘
 Siết giới hạn áp ngay; nới hoặc bỏ phải chờ # ngày.|한도를 줄이면 바로 적용되고, 늘리거나 없애려면 #일이 걸립니다.
 Máy chủ chặn đặt thêm, ván đang dở vẫn chơi nốt được.|서버가 새 베팅을 막지만 진행 중인 판은 끝까지 할 수 있습니다.
 Thời gian tính giữa các lần cược cách nhau không quá # phút.|시간은 간격이 #분 이하인 베팅 사이로 계산합니다.
-Số thua là chip đã đặt trừ chip các ván trả lại trong ngày.|손실은 그날 베팅한 칩에서 각 판이 돌려준 칩을 뺀 값입니다.
 Chip trong ván đang dở tính như đã thua cho tới khi ván xong.|끝나지 않은 판의 칩은 끝날 때까지 잃은 것으로 계산합니다.
 Nổ hũ, quà và mã không tính là thắng.|잭팟, 선물, 코드는 이익으로 계산하지 않습니다.
 không giới hạn|한도 없음
@@ -2233,4 +2232,57 @@ Sảnh chỉ mở cho người từ # tuổi trở lên nên bạn chưa vào đ
 Tôi bấm nhầm, trả lời lại|잘못 눌렀어요, 다시 답변하기
 Đây là bạn tự khai, không phải kiểm tuổi.|이는 본인이 직접 밝힌 것이며 연령 확인이 아닙니다.
 Câu trả lời chỉ lưu trên máy này, không gửi lên máy chủ.|답변은 이 기기에만 저장되며 서버로 전송되지 않습니다.
+Chơi nhanh|빠른 플레이
+Tự chia|자동 돌리기
+Tự thả|자동 투하
+Số bi|공 개수
+Bắt đầu|시작
+Dừng loạt|정지
+Còn #/# ván|#/#판 남음
+Loạt này:|이번 연속:
+Đã chơi #/# ván.|#/#판을 했습니다.
+Mỗi lần đặt thêm tối đa # chip một cửa|한 번에 칸마다 최대 # 칩까지 추가할 수 있습니다
+# - #tỷ chip|# - #0억 칩
+Đang mở|결과
+Lọc bàn|테이블 고르기
+Xúc xắc, xóc đĩa|주사위와 동전
+Chơi gần đây|최근 플레이
+Thử lại|다시 시도
+Chưa có bàn nào.|아직 테이블이 없습니다.
+Bấm ★ trên ô bàn để thêm vào yêu thích.|테이블의 ★을 누르면 즐겨찾기에 추가됩니다.
+Bạn chưa vào bàn nào trên máy này.|이 기기에서 아직 들어간 테이블이 없습니다.
+Điều khoản sử dụng|이용약관
+Chính sách riêng tư|개인정보 처리방침
+Đã dừng: đủ số ván.|정지: 정한 판수를 모두 했습니다.
+Đã dừng: không đủ chip.|정지: 칩이 부족합니다.
+Đã dừng: bạn bấm Dừng.|정지: 정지 버튼을 눌렀습니다.
+Đã dừng: trang đang ẩn.|정지: 페이지가 숨겨져 있습니다.
+Đã dừng: mất mạng.|정지: 인터넷이 끊겼습니다.
+Đã dừng: mất kết nối máy chủ.|정지: 서버 연결이 끊겼습니다.
+Đã dừng: mức đặt vừa đổi.|정지: 베팅 금액이 바뀌었습니다.
+Đã dừng: chạm mức lỗ đã chọn.|정지: 손실 한도 도달.
+Đã dừng: thắng lớn.|정지: 큰 승리.
+Đã dừng: ván không đặt được.|정지: 베팅하지 못했습니다.
+Vượt giới hạn cược trong tuần bạn đã đặt: # chip, tuần này đã cược #.|설정한 주간 베팅 한도를 넘습니다: # 칩, 이번 주 베팅 #.
+Vượt giới hạn cược trong tháng bạn đã đặt: # chip, tháng này đã cược #.|설정한 월간 베팅 한도를 넘습니다: # 칩, 이번 달 베팅 #.
+Vượt giới hạn thua mỗi tuần bạn đã đặt: # chip.|설정한 주간 손실 한도를 초과합니다: # 칩.
+Vượt giới hạn thua mỗi tháng bạn đã đặt: # chip.|설정한 월간 손실 한도를 초과합니다: # 칩.
+Tuần này bạn còn được thua # chip, lệnh này có thể thua #.|이번 주에 더 잃을 수 있는 칩은 # 개이며, 이 베팅은 # 개를 잃을 수 있습니다.
+Tháng này bạn còn được thua # chip, lệnh này có thể thua #.|이번 달에 더 잃을 수 있는 칩은 # 개이며, 이 베팅은 # 개를 잃을 수 있습니다.
+Tổng cược tối đa mỗi tuần (chip)|한 주 최대 총베팅(칩)
+Tổng cược tối đa mỗi tháng (chip)|한 달 최대 총베팅(칩)
+Thua tối đa mỗi tuần (chip)|한 주 최대 손실(칩)
+Thua tối đa mỗi tháng (chip)|한 달 최대 손실(칩)
+Tuần này (từ #/#/#): đã cược # chip, đang lời # chip.|이번 주(#/#/#부터): 베팅 # 칩, 이익 # 칩.
+Tháng này (từ #/#/#): đã cược # chip, đang lời # chip.|이번 달(#/#/#부터): 베팅 # 칩, 이익 # 칩.
+Tuần này (từ #/#/#): đã cược # chip, đang thua # chip.|이번 주(#/#/#부터): 베팅 # 칩, 손실 # 칩.
+Tháng này (từ #/#/#): đã cược # chip, đang thua # chip.|이번 달(#/#/#부터): 베팅 # 칩, 손실 # 칩.
+Tuần này: số cược chỉ có từ ngày #/#/#, các ngày trước không được tính.|이번 주: 베팅 기록은 #/#/#부터만 있으며 그 전 날은 포함되지 않습니다.
+Tháng này: số cược chỉ có từ ngày #/#/#, các ngày trước không được tính.|이번 달: 베팅 기록은 #/#/#부터만 있으며 그 전 날은 포함되지 않습니다.
+Tuần này: số thua chỉ tính từ ngày #/#/#, các ngày trước máy chủ chưa ghi đủ.|이번 주: 손실은 #/#/#부터만 계산하며 그 전 날은 서버 기록이 완전하지 않습니다.
+Tháng này: số thua chỉ tính từ ngày #/#/#, các ngày trước máy chủ chưa ghi đủ.|이번 달: 손실은 #/#/#부터만 계산하며 그 전 날은 서버 기록이 완전하지 않습니다.
+Tuần bắt đầu thứ Hai, tháng tính theo lịch, theo giờ máy chủ.|한 주는 월요일에 시작하고 한 달은 달력을 따르며 서버 시간 기준입니다.
+Số thua là chip đã đặt trừ chip các ván trả lại, tính vào ngày mở ván.|손실은 베팅한 칩에서 각 판이 돌려준 칩을 뺀 값이며, 판이 시작된 날에 계산합니다.
+Cam kết vừa đổi. Đặt lại.|커밋이 방금 바뀌었습니다. 다시 베팅하세요.
+Mất kết nối|연결이 끊겼습니다
 `);

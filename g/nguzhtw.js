@@ -2190,7 +2190,6 @@ Hôm nay: đã cược # chip, đang thua # chip, chơi khoảng # phút.|今天
 Siết giới hạn áp ngay; nới hoặc bỏ phải chờ # ngày.|收緊限額立即生效；放寬或取消需等待 # 天。
 Máy chủ chặn đặt thêm, ván đang dở vẫn chơi nốt được.|伺服器會阻止新的下注，進行中的局仍可玩完。
 Thời gian tính giữa các lần cược cách nhau không quá # phút.|時間按間隔不超過 # 分鐘的下注計算。
-Số thua là chip đã đặt trừ chip các ván trả lại trong ngày.|虧損為當天下注的籌碼減去各局返還的籌碼。
 Chip trong ván đang dở tính như đã thua cho tới khi ván xong.|未完成局中的籌碼在結束前按虧損計算。
 Nổ hũ, quà và mã không tính là thắng.|頭獎、禮物和禮品碼不算盈利。
 không giới hạn|無限額
@@ -2233,4 +2232,57 @@ Sảnh chỉ mở cho người từ # tuổi trở lên nên bạn chưa vào đ
 Tôi bấm nhầm, trả lời lại|我按錯了，重新回答
 Đây là bạn tự khai, không phải kiểm tuổi.|這是您的自行聲明，並非年齡查驗。
 Câu trả lời chỉ lưu trên máy này, không gửi lên máy chủ.|您的回答僅儲存在本裝置上，不會傳送到伺服器。
+Chơi nhanh|快速玩
+Tự chia|自動發牌
+Tự thả|自動放球
+Số bi|球數
+Bắt đầu|開始
+Dừng loạt|停止連玩
+Còn #/# ván|剩 #/# 局
+Loạt này:|本輪:
+Đã chơi #/# ván.|已玩 #/# 局。
+Mỗi lần đặt thêm tối đa # chip một cửa|每次加注每門最多 # 籌碼
+# - #tỷ chip|# - #0億 籌碼
+Đang mở|開獎中
+Lọc bàn|篩選牌桌
+Xúc xắc, xóc đĩa|骰子和色碟
+Chơi gần đây|最近玩過
+Thử lại|重試
+Chưa có bàn nào.|還沒有牌桌。
+Bấm ★ trên ô bàn để thêm vào yêu thích.|點牌桌上的 ★ 即可加入收藏。
+Bạn chưa vào bàn nào trên máy này.|您在此裝置上還沒有進過任何牌桌。
+Điều khoản sử dụng|使用條款
+Chính sách riêng tư|隱私權政策
+Đã dừng: đủ số ván.|已停止：局數已滿。
+Đã dừng: không đủ chip.|已停止：籌碼不足。
+Đã dừng: bạn bấm Dừng.|已停止：您點了停止。
+Đã dừng: trang đang ẩn.|已停止：頁面已隱藏。
+Đã dừng: mất mạng.|已停止：網路已中斷。
+Đã dừng: mất kết nối máy chủ.|已停止：與伺服器的連線已中斷。
+Đã dừng: mức đặt vừa đổi.|已停止：下注額剛有變動。
+Đã dừng: chạm mức lỗ đã chọn.|已停止：達到所選虧損上限。
+Đã dừng: thắng lớn.|已停止：大贏。
+Đã dừng: ván không đặt được.|已停止：本局未能下注。
+Vượt giới hạn cược trong tuần bạn đã đặt: # chip, tuần này đã cược #.|超過您設定的每週下注上限：# 籌碼，本週已下注 #。
+Vượt giới hạn cược trong tháng bạn đã đặt: # chip, tháng này đã cược #.|超過您設定的每月下注上限：# 籌碼，本月已下注 #。
+Vượt giới hạn thua mỗi tuần bạn đã đặt: # chip.|超過您設定的每週虧損上限：# 籌碼。
+Vượt giới hạn thua mỗi tháng bạn đã đặt: # chip.|超過您設定的每月虧損上限：# 籌碼。
+Tuần này bạn còn được thua # chip, lệnh này có thể thua #.|本週您還可虧損 # 籌碼，此注可能虧損 #。
+Tháng này bạn còn được thua # chip, lệnh này có thể thua #.|本月您還可虧損 # 籌碼，此注可能虧損 #。
+Tổng cược tối đa mỗi tuần (chip)|每週最高下注總額（籌碼）
+Tổng cược tối đa mỗi tháng (chip)|每月最高下注總額（籌碼）
+Thua tối đa mỗi tuần (chip)|每週最高虧損（籌碼）
+Thua tối đa mỗi tháng (chip)|每月最高虧損（籌碼）
+Tuần này (từ #/#/#): đã cược # chip, đang lời # chip.|本週（從 #/#/# 起）：已下注 # 籌碼，盈利 # 籌碼。
+Tháng này (từ #/#/#): đã cược # chip, đang lời # chip.|本月（從 #/#/# 起）：已下注 # 籌碼，盈利 # 籌碼。
+Tuần này (từ #/#/#): đã cược # chip, đang thua # chip.|本週（從 #/#/# 起）：已下注 # 籌碼，虧損 # 籌碼。
+Tháng này (từ #/#/#): đã cược # chip, đang thua # chip.|本月（從 #/#/# 起）：已下注 # 籌碼，虧損 # 籌碼。
+Tuần này: số cược chỉ có từ ngày #/#/#, các ngày trước không được tính.|本週：下注額只從 #/#/# 起有記錄，之前的日子不計入。
+Tháng này: số cược chỉ có từ ngày #/#/#, các ngày trước không được tính.|本月：下注額只從 #/#/# 起有記錄，之前的日子不計入。
+Tuần này: số thua chỉ tính từ ngày #/#/#, các ngày trước máy chủ chưa ghi đủ.|本週：虧損只從 #/#/# 起計算，之前的日子伺服器記錄不全。
+Tháng này: số thua chỉ tính từ ngày #/#/#, các ngày trước máy chủ chưa ghi đủ.|本月：虧損只從 #/#/# 起計算，之前的日子伺服器記錄不全。
+Tuần bắt đầu thứ Hai, tháng tính theo lịch, theo giờ máy chủ.|每週從星期一開始，每月按日曆計算，以伺服器時間為準。
+Số thua là chip đã đặt trừ chip các ván trả lại, tính vào ngày mở ván.|虧損為下注的籌碼減去各局返還的籌碼，計入開局當天。
+Cam kết vừa đổi. Đặt lại.|承諾值剛有變動，請重新下注。
+Mất kết nối|連線已中斷
 `);

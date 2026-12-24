@@ -2190,7 +2190,6 @@ Hôm nay: đã cược # chip, đang thua # chip, chơi khoảng # phút.|今日
 Siết giới hạn áp ngay; nới hoặc bỏ phải chờ # ngày.|制限を厳しくするとすぐ適用、緩めるか外すには # 日かかります。
 Máy chủ chặn đặt thêm, ván đang dở vẫn chơi nốt được.|サーバーは新しい賭けを止めますが、進行中の回は最後まで遊べます。
 Thời gian tính giữa các lần cược cách nhau không quá # phút.|時間は間隔が # 分以内の賭けの間で数えます。
-Số thua là chip đã đặt trừ chip các ván trả lại trong ngày.|損失は、その日に賭けたチップから各回で戻ったチップを引いたものです。
 Chip trong ván đang dở tính như đã thua cho tới khi ván xong.|進行中の回のチップは、終わるまで負けとして数えます。
 Nổ hũ, quà và mã không tính là thắng.|ジャックポット、ギフト、コードは勝ちに数えません。
 không giới hạn|制限なし
@@ -2233,4 +2232,57 @@ Sảnh chỉ mở cho người từ # tuổi trở lên nên bạn chưa vào đ
 Tôi bấm nhầm, trả lời lại|押し間違えたので回答し直す
 Đây là bạn tự khai, không phải kiểm tuổi.|これはご本人による自己申告であり、年齢確認ではありません。
 Câu trả lời chỉ lưu trên máy này, không gửi lên máy chủ.|回答はこの端末にのみ保存され、サーバーには送信されません。
+Chơi nhanh|高速プレイ
+Tự chia|オート配札
+Tự thả|オート投下
+Số bi|玉の数
+Bắt đầu|開始
+Dừng loạt|停止
+Còn #/# ván|残り #/# 回
+Loạt này:|今回:
+Đã chơi #/# ván.|#/# 回プレイしました。
+Mỗi lần đặt thêm tối đa # chip một cửa|1回の追加は1か所につき最大 # チップです
+# - #tỷ chip|# - #0億 チップ
+Đang mở|結果発表
+Lọc bàn|テーブルを絞り込む
+Xúc xắc, xóc đĩa|サイコロとコイン
+Chơi gần đây|最近のプレイ
+Thử lại|再試行
+Chưa có bàn nào.|テーブルはまだありません。
+Bấm ★ trên ô bàn để thêm vào yêu thích.|テーブルの ★ を押すとお気に入りに追加できます。
+Bạn chưa vào bàn nào trên máy này.|この端末ではまだどのテーブルにも入っていません。
+Điều khoản sử dụng|利用規約
+Chính sách riêng tư|プライバシーポリシー
+Đã dừng: đủ số ván.|停止：予定の回数が終わりました。
+Đã dừng: không đủ chip.|停止：チップが足りません。
+Đã dừng: bạn bấm Dừng.|停止：停止ボタンが押されました。
+Đã dừng: trang đang ẩn.|停止：ページが非表示です。
+Đã dừng: mất mạng.|停止：インターネットが切れました。
+Đã dừng: mất kết nối máy chủ.|停止：サーバーとの接続が切れました。
+Đã dừng: mức đặt vừa đổi.|停止：賭け金が変わりました。
+Đã dừng: chạm mức lỗ đã chọn.|停止：損失上限に達しました。
+Đã dừng: thắng lớn.|停止：大当たり。
+Đã dừng: ván không đặt được.|停止：賭けられませんでした。
+Vượt giới hạn cược trong tuần bạn đã đặt: # chip, tuần này đã cược #.|設定した1週間の賭け上限を超えています：# チップ、今週の賭け #。
+Vượt giới hạn cược trong tháng bạn đã đặt: # chip, tháng này đã cược #.|設定した1か月の賭け上限を超えています：# チップ、今月の賭け #。
+Vượt giới hạn thua mỗi tuần bạn đã đặt: # chip.|設定した1週間の負け上限を超えます：# チップ。
+Vượt giới hạn thua mỗi tháng bạn đã đặt: # chip.|設定した1か月の負け上限を超えます：# チップ。
+Tuần này bạn còn được thua # chip, lệnh này có thể thua #.|今週の残りの負け枠は # チップ、この賭けの最大の負けは # です。
+Tháng này bạn còn được thua # chip, lệnh này có thể thua #.|今月の残りの負け枠は # チップ、この賭けの最大の負けは # です。
+Tổng cược tối đa mỗi tuần (chip)|1週間の最大賭け金合計（チップ）
+Tổng cược tối đa mỗi tháng (chip)|1か月の最大賭け金合計（チップ）
+Thua tối đa mỗi tuần (chip)|1週間の最大損失（チップ）
+Thua tối đa mỗi tháng (chip)|1か月の最大損失（チップ）
+Tuần này (từ #/#/#): đã cược # chip, đang lời # chip.|今週（#/#/# から）：賭け # チップ、プラス # チップ。
+Tháng này (từ #/#/#): đã cược # chip, đang lời # chip.|今月（#/#/# から）：賭け # チップ、プラス # チップ。
+Tuần này (từ #/#/#): đã cược # chip, đang thua # chip.|今週（#/#/# から）：賭け # チップ、マイナス # チップ。
+Tháng này (từ #/#/#): đã cược # chip, đang thua # chip.|今月（#/#/# から）：賭け # チップ、マイナス # チップ。
+Tuần này: số cược chỉ có từ ngày #/#/#, các ngày trước không được tính.|今週：賭けの記録は #/#/# からで、それより前の日は含みません。
+Tháng này: số cược chỉ có từ ngày #/#/#, các ngày trước không được tính.|今月：賭けの記録は #/#/# からで、それより前の日は含みません。
+Tuần này: số thua chỉ tính từ ngày #/#/#, các ngày trước máy chủ chưa ghi đủ.|今週：損失は #/#/# からの計算です。それより前の日はサーバーの記録がそろっていません。
+Tháng này: số thua chỉ tính từ ngày #/#/#, các ngày trước máy chủ chưa ghi đủ.|今月：損失は #/#/# からの計算です。それより前の日はサーバーの記録がそろっていません。
+Tuần bắt đầu thứ Hai, tháng tính theo lịch, theo giờ máy chủ.|週は月曜始まり、月は暦どおりで、サーバーの時刻によります。
+Số thua là chip đã đặt trừ chip các ván trả lại, tính vào ngày mở ván.|損失は、賭けたチップから各回で戻ったチップを引いたもので、その回が始まった日に数えます。
+Cam kết vừa đổi. Đặt lại.|コミットメントが変わりました。もう一度賭けてください。
+Mất kết nối|接続が切れました
 `);

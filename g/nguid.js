@@ -2190,7 +2190,6 @@ Hôm nay: đã cược # chip, đang thua # chip, chơi khoảng # phút.|Hari i
 Siết giới hạn áp ngay; nới hoặc bỏ phải chờ # ngày.|Batas yang lebih ketat langsung berlaku; melonggarkan atau menghapus perlu # hari.
 Máy chủ chặn đặt thêm, ván đang dở vẫn chơi nốt được.|Server memblokir taruhan baru, tetapi ronde yang berjalan bisa diselesaikan.
 Thời gian tính giữa các lần cược cách nhau không quá # phút.|Waktu dihitung antara taruhan yang berjarak tidak lebih dari # menit.
-Số thua là chip đã đặt trừ chip các ván trả lại trong ngày.|Kekalahan adalah chip yang dipasang dikurangi chip yang dikembalikan ronde pada hari itu.
 Chip trong ván đang dở tính như đã thua cho tới khi ván xong.|Chip di ronde yang belum selesai dihitung kalah sampai ronde selesai.
 Nổ hũ, quà và mã không tính là thắng.|Jackpot, hadiah, dan kode tidak dihitung sebagai kemenangan.
 không giới hạn|tanpa batas
@@ -2233,4 +2232,57 @@ Sảnh chỉ mở cho người từ # tuổi trở lên nên bạn chưa vào đ
 Tôi bấm nhầm, trả lời lại|Saya salah tekan, jawab lagi
 Đây là bạn tự khai, không phải kiểm tuổi.|Ini pernyataan Anda sendiri, bukan pemeriksaan usia.
 Câu trả lời chỉ lưu trên máy này, không gửi lên máy chủ.|Jawaban Anda hanya disimpan di perangkat ini dan tidak dikirim ke server.
+Chơi nhanh|Main cepat
+Tự chia|Bagi otomatis
+Tự thả|Bola otomatis
+Số bi|Jumlah bola
+Bắt đầu|Mulai
+Dừng loạt|Berhenti
+Còn #/# ván|Sisa #/# ronde
+Loạt này:|Seri ini:
+Đã chơi #/# ván.|Sudah main #/# ronde.
+Mỗi lần đặt thêm tối đa # chip một cửa|Tiap ketukan menambah paling banyak # chip per petak
+# - #tỷ chip|# - # miliar chip
+Đang mở|Hasil
+Lọc bàn|Saring meja
+Xúc xắc, xóc đĩa|Dadu dan koin
+Chơi gần đây|Baru dimainkan
+Thử lại|Coba lagi
+Chưa có bàn nào.|Belum ada meja.
+Bấm ★ trên ô bàn để thêm vào yêu thích.|Ketuk ★ pada meja untuk menambahkannya ke favorit.
+Bạn chưa vào bàn nào trên máy này.|Kamu belum masuk meja mana pun di perangkat ini.
+Điều khoản sử dụng|Ketentuan penggunaan
+Chính sách riêng tư|Kebijakan privasi
+Đã dừng: đủ số ván.|Berhenti: semua ronde selesai.
+Đã dừng: không đủ chip.|Berhenti: chip tidak cukup.
+Đã dừng: bạn bấm Dừng.|Berhenti: kamu menekan Berhenti.
+Đã dừng: trang đang ẩn.|Berhenti: halaman tersembunyi.
+Đã dừng: mất mạng.|Berhenti: internet terputus.
+Đã dừng: mất kết nối máy chủ.|Berhenti: koneksi ke server terputus.
+Đã dừng: mức đặt vừa đổi.|Berhenti: taruhan berubah.
+Đã dừng: chạm mức lỗ đã chọn.|Berhenti: batas kalah tercapai.
+Đã dừng: thắng lớn.|Berhenti: menang besar.
+Đã dừng: ván không đặt được.|Berhenti: taruhan tidak bisa dipasang.
+Vượt giới hạn cược trong tuần bạn đã đặt: # chip, tuần này đã cược #.|Melebihi batas taruhan mingguan yang kamu atur: # chip; sudah dipasang minggu ini: #.
+Vượt giới hạn cược trong tháng bạn đã đặt: # chip, tháng này đã cược #.|Melebihi batas taruhan bulanan yang kamu atur: # chip; sudah dipasang bulan ini: #.
+Vượt giới hạn thua mỗi tuần bạn đã đặt: # chip.|Melebihi batas kalah mingguan yang kamu tetapkan: # chip.
+Vượt giới hạn thua mỗi tháng bạn đã đặt: # chip.|Melebihi batas kalah bulanan yang kamu tetapkan: # chip.
+Tuần này bạn còn được thua # chip, lệnh này có thể thua #.|Minggu ini kamu masih boleh kalah # chip; taruhan ini bisa kalah #.
+Tháng này bạn còn được thua # chip, lệnh này có thể thua #.|Bulan ini kamu masih boleh kalah # chip; taruhan ini bisa kalah #.
+Tổng cược tối đa mỗi tuần (chip)|Total taruhan maksimum per minggu (chip)
+Tổng cược tối đa mỗi tháng (chip)|Total taruhan maksimum per bulan (chip)
+Thua tối đa mỗi tuần (chip)|Kekalahan maksimum per minggu (chip)
+Thua tối đa mỗi tháng (chip)|Kekalahan maksimum per bulan (chip)
+Tuần này (từ #/#/#): đã cược # chip, đang lời # chip.|Minggu ini (sejak #/#/#): bertaruh # chip, untung # chip.
+Tháng này (từ #/#/#): đã cược # chip, đang lời # chip.|Bulan ini (sejak #/#/#): bertaruh # chip, untung # chip.
+Tuần này (từ #/#/#): đã cược # chip, đang thua # chip.|Minggu ini (sejak #/#/#): bertaruh # chip, rugi # chip.
+Tháng này (từ #/#/#): đã cược # chip, đang thua # chip.|Bulan ini (sejak #/#/#): bertaruh # chip, rugi # chip.
+Tuần này: số cược chỉ có từ ngày #/#/#, các ngày trước không được tính.|Minggu ini: taruhan baru tercatat sejak #/#/#, hari sebelumnya tidak dihitung.
+Tháng này: số cược chỉ có từ ngày #/#/#, các ngày trước không được tính.|Bulan ini: taruhan baru tercatat sejak #/#/#, hari sebelumnya tidak dihitung.
+Tuần này: số thua chỉ tính từ ngày #/#/#, các ngày trước máy chủ chưa ghi đủ.|Minggu ini: kekalahan baru dihitung sejak #/#/#, catatan server untuk hari sebelumnya tidak lengkap.
+Tháng này: số thua chỉ tính từ ngày #/#/#, các ngày trước máy chủ chưa ghi đủ.|Bulan ini: kekalahan baru dihitung sejak #/#/#, catatan server untuk hari sebelumnya tidak lengkap.
+Tuần bắt đầu thứ Hai, tháng tính theo lịch, theo giờ máy chủ.|Minggu dimulai hari Senin, bulan mengikuti kalender, menurut waktu server.
+Số thua là chip đã đặt trừ chip các ván trả lại, tính vào ngày mở ván.|Kekalahan adalah chip yang dipasang dikurangi chip yang dikembalikan ronde, dihitung pada hari ronde dibuka.
+Cam kết vừa đổi. Đặt lại.|Komitmen baru saja berubah. Pasang taruhan lagi.
+Mất kết nối|Koneksi terputus
 `);

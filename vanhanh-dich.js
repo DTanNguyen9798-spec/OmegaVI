@@ -446,7 +446,6 @@ Hôm nay: đã cược # chip, đang thua # chip, chơi khoảng # phút.|Today:
 Siết giới hạn áp ngay; nới hoặc bỏ phải chờ # ngày.|Tighter limits apply at once; loosening or removing one takes # days.
 Máy chủ chặn đặt thêm, ván đang dở vẫn chơi nốt được.|The server blocks new bets, but you can finish a round in progress.
 Thời gian tính giữa các lần cược cách nhau không quá # phút.|Time counts between bets no more than # minutes apart.
-Số thua là chip đã đặt trừ chip các ván trả lại trong ngày.|Loss is the chips you bet minus the chips rounds paid back that day.
 Chip trong ván đang dở tính như đã thua cho tới khi ván xong.|Chips in an unfinished round count as lost until the round ends.
 Nổ hũ, quà và mã không tính là thắng.|Jackpots, gifts and codes do not count as winnings.
 không giới hạn|no limit
@@ -475,6 +474,26 @@ Trò chưa tính lại được thì trang ghi rõ.|If a game cannot be recalcul
 Phần này không chứng minh tỉ lệ trả tốt và không thay được kiểm định.|This does not prove the payout rate is good and does not replace certified testing.
 Xem thêm|Show more
 Không có biên lai này.|No such receipt.
+Vượt giới hạn cược trong tuần bạn đã đặt: # chip, tuần này đã cược #.|Over the weekly betting limit you set: # chips; bet this week: #.
+Vượt giới hạn cược trong tháng bạn đã đặt: # chip, tháng này đã cược #.|Over the monthly betting limit you set: # chips; bet this month: #.
+Vượt giới hạn thua mỗi tuần bạn đã đặt: # chip.|Over the weekly loss limit you set: # chips.
+Vượt giới hạn thua mỗi tháng bạn đã đặt: # chip.|Over the monthly loss limit you set: # chips.
+Tuần này bạn còn được thua # chip, lệnh này có thể thua #.|You can still lose # chips this week; this bet could lose #.
+Tháng này bạn còn được thua # chip, lệnh này có thể thua #.|You can still lose # chips this month; this bet could lose #.
+Tổng cược tối đa mỗi tuần (chip)|Maximum total bet per week (chips)
+Tổng cược tối đa mỗi tháng (chip)|Maximum total bet per month (chips)
+Thua tối đa mỗi tuần (chip)|Maximum loss per week (chips)
+Thua tối đa mỗi tháng (chip)|Maximum loss per month (chips)
+Tuần này (từ #/#/#): đã cược # chip, đang lời # chip.|This week (from #/#/#): bet # chips, up # chips.
+Tháng này (từ #/#/#): đã cược # chip, đang lời # chip.|This month (from #/#/#): bet # chips, up # chips.
+Tuần này (từ #/#/#): đã cược # chip, đang thua # chip.|This week (from #/#/#): bet # chips, down # chips.
+Tháng này (từ #/#/#): đã cược # chip, đang thua # chip.|This month (from #/#/#): bet # chips, down # chips.
+Tuần này: số cược chỉ có từ ngày #/#/#, các ngày trước không được tính.|This week: bets are only on record from #/#/#; earlier days are not counted.
+Tháng này: số cược chỉ có từ ngày #/#/#, các ngày trước không được tính.|This month: bets are only on record from #/#/#; earlier days are not counted.
+Tuần này: số thua chỉ tính từ ngày #/#/#, các ngày trước máy chủ chưa ghi đủ.|This week: losses are only counted from #/#/#; the server has no full record of earlier days.
+Tháng này: số thua chỉ tính từ ngày #/#/#, các ngày trước máy chủ chưa ghi đủ.|This month: losses are only counted from #/#/#; the server has no full record of earlier days.
+Tuần bắt đầu thứ Hai, tháng tính theo lịch, theo giờ máy chủ.|Weeks start on Monday and months follow the calendar, in server time.
+Số thua là chip đã đặt trừ chip các ván trả lại, tính vào ngày mở ván.|Loss is the chips you bet minus the chips rounds paid back, counted on the day the round opened.
 `;
 for (const l of VH_TU.trim().split('\n')) { const i = l.indexOf('|'); if (!enMap.has(l.slice(0, i))) enMap.set(l.slice(0, i), l.slice(i + 1)); } // tep g/ngu<ma>.js co the da nap truoc
 // g/en.js da dich trang truoc khi co cac dong tren: quet lai chu co san (tieng Anh; ngon ngu khac quet sau khi nap xong tep)

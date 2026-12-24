@@ -195,3 +195,12 @@ html:is([lang=de],[lang=nl]) .games.mixa .tile:is(:nth-child(1),:nth-child(4)) .
 }
 /* Chữ viết từ phải sang trái: form và danh sách canh theo mép phải */
 [dir=rtl] .tkf{text-align:right}
+/* Sicbo điện thoại xoay ngang: chữ nước ngoài dài nên ba nút rộng theo chữ, hàng chip nhường chỗ và vuốt ngang được */
+@media(max-height:500px) and (orientation:landscape) and (min-width:600px){
+html:not([lang=vi]) #dlg.g-sicbo .sbfoot .chips{flex:0 1 auto;min-width:0;justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:-5px 0;padding:9px 4px}
+html:not([lang=vi]) #dlg.g-sicbo .sbfoot .chips button{flex:none}
+html:not([lang=vi]) #dlg.g-sicbo .sbfoot .acts{flex:1 0 auto;gap:4px}
+html:not([lang=vi]) #dlg.g-sicbo .sbfoot .acts .go{flex:1 0 auto;width:min-content;min-width:42px;font-size:11.5px;letter-spacing:-.02em;padding-inline:4px}
+}
+/* Mini Poker tiếng Nhật: tên bộ dài không đẩy hệ số sang cột bên */
+@media(max-width:420px){html:lang(ja) #dlg.g-poker #body .pays span{letter-spacing:-.1em}}

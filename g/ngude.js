@@ -2190,7 +2190,6 @@ Hôm nay: đã cược # chip, đang thua # chip, chơi khoảng # phút.|Heute:
 Siết giới hạn áp ngay; nới hoặc bỏ phải chờ # ngày.|Strengere Limits gelten sofort; Lockern oder Aufheben dauert # Tage.
 Máy chủ chặn đặt thêm, ván đang dở vẫn chơi nốt được.|Der Server sperrt neue Einsätze, eine laufende Runde kannst du beenden.
 Thời gian tính giữa các lần cược cách nhau không quá # phút.|Gezählt wird die Zeit zwischen Einsätzen mit höchstens # Minuten Abstand.
-Số thua là chip đã đặt trừ chip các ván trả lại trong ngày.|Verlust sind die gesetzten Chips minus die an diesem Tag zurückgezahlten Chips.
 Chip trong ván đang dở tính như đã thua cho tới khi ván xong.|Chips in einer laufenden Runde gelten bis zu deren Ende als verloren.
 Nổ hũ, quà và mã không tính là thắng.|Jackpots, Geschenke und Codes zählen nicht als Gewinn.
 không giới hạn|kein Limit
@@ -2233,4 +2232,57 @@ Sảnh chỉ mở cho người từ # tuổi trở lên nên bạn chưa vào đ
 Tôi bấm nhầm, trả lời lại|Falsche Taste gedrückt, neu antworten
 Đây là bạn tự khai, không phải kiểm tuổi.|Dies ist deine eigene Angabe, keine Altersprüfung.
 Câu trả lời chỉ lưu trên máy này, không gửi lên máy chủ.|Deine Antwort wird nur auf diesem Gerät gespeichert und nicht an den Server gesendet.
+Chơi nhanh|Schnell
+Tự chia|Auto-Geben
+Tự thả|Auto-Kugel
+Số bi|Kugeln
+Bắt đầu|Start
+Dừng loạt|Stopp
+Còn #/# ván|Noch #/# Runden
+Loạt này:|Serie:
+Đã chơi #/# ván.|#/# Runden gespielt.
+Mỗi lần đặt thêm tối đa # chip một cửa|Pro Tippen höchstens # Chips je Feld
+# - #tỷ chip|# - # Mrd. Chips
+Đang mở|Ergebnis
+Lọc bàn|Tische filtern
+Xúc xắc, xóc đĩa|Würfel und Münzen
+Chơi gần đây|Zuletzt gespielt
+Thử lại|Erneut versuchen
+Chưa có bàn nào.|Noch keine Tische.
+Bấm ★ trên ô bàn để thêm vào yêu thích.|Tippe auf ★ an einem Tisch, um ihn zu den Favoriten hinzuzufügen.
+Bạn chưa vào bàn nào trên máy này.|Du warst auf diesem Gerät noch an keinem Tisch.
+Điều khoản sử dụng|Nutzungsbedingungen
+Chính sách riêng tư|Datenschutzerklärung
+Đã dừng: đủ số ván.|Gestoppt: alle Runden gespielt.
+Đã dừng: không đủ chip.|Gestoppt: nicht genug Chips.
+Đã dừng: bạn bấm Dừng.|Gestoppt: du hast Stopp gedrückt.
+Đã dừng: trang đang ẩn.|Gestoppt: die Seite ist ausgeblendet.
+Đã dừng: mất mạng.|Gestoppt: du bist offline.
+Đã dừng: mất kết nối máy chủ.|Gestoppt: Serververbindung verloren.
+Đã dừng: mức đặt vừa đổi.|Gestoppt: der Einsatz hat sich geändert.
+Đã dừng: chạm mức lỗ đã chọn.|Gestoppt: Verlustlimit erreicht.
+Đã dừng: thắng lớn.|Gestoppt: großer Gewinn.
+Đã dừng: ván không đặt được.|Gestoppt: Einsatz nicht angenommen.
+Vượt giới hạn cược trong tuần bạn đã đặt: # chip, tuần này đã cược #.|Über dem von dir gesetzten wöchentlichen Einsatzlimit: # Chips; diese Woche gesetzt: #.
+Vượt giới hạn cược trong tháng bạn đã đặt: # chip, tháng này đã cược #.|Über dem von dir gesetzten monatlichen Einsatzlimit: # Chips; diesen Monat gesetzt: #.
+Vượt giới hạn thua mỗi tuần bạn đã đặt: # chip.|Über dem von dir gesetzten wöchentlichen Verlustlimit: # Chips.
+Vượt giới hạn thua mỗi tháng bạn đã đặt: # chip.|Über dem von dir gesetzten monatlichen Verlustlimit: # Chips.
+Tuần này bạn còn được thua # chip, lệnh này có thể thua #.|Diese Woche darfst du noch # Chips verlieren; dieser Einsatz könnte # verlieren.
+Tháng này bạn còn được thua # chip, lệnh này có thể thua #.|Diesen Monat darfst du noch # Chips verlieren; dieser Einsatz könnte # verlieren.
+Tổng cược tối đa mỗi tuần (chip)|Höchster Gesamteinsatz pro Woche (Chips)
+Tổng cược tối đa mỗi tháng (chip)|Höchster Gesamteinsatz pro Monat (Chips)
+Thua tối đa mỗi tuần (chip)|Höchster Verlust pro Woche (Chips)
+Thua tối đa mỗi tháng (chip)|Höchster Verlust pro Monat (Chips)
+Tuần này (từ #/#/#): đã cược # chip, đang lời # chip.|Diese Woche (ab #/#/#): # Chips gesetzt, # Chips im Plus.
+Tháng này (từ #/#/#): đã cược # chip, đang lời # chip.|Diesen Monat (ab #/#/#): # Chips gesetzt, # Chips im Plus.
+Tuần này (từ #/#/#): đã cược # chip, đang thua # chip.|Diese Woche (ab #/#/#): # Chips gesetzt, # Chips im Minus.
+Tháng này (từ #/#/#): đã cược # chip, đang thua # chip.|Diesen Monat (ab #/#/#): # Chips gesetzt, # Chips im Minus.
+Tuần này: số cược chỉ có từ ngày #/#/#, các ngày trước không được tính.|Diese Woche: Einsätze sind erst ab #/#/# erfasst, frühere Tage zählen nicht mit.
+Tháng này: số cược chỉ có từ ngày #/#/#, các ngày trước không được tính.|Diesen Monat: Einsätze sind erst ab #/#/# erfasst, frühere Tage zählen nicht mit.
+Tuần này: số thua chỉ tính từ ngày #/#/#, các ngày trước máy chủ chưa ghi đủ.|Diese Woche: Der Verlust zählt erst ab #/#/#, frühere Tage hat der Server nicht vollständig erfasst.
+Tháng này: số thua chỉ tính từ ngày #/#/#, các ngày trước máy chủ chưa ghi đủ.|Diesen Monat: Der Verlust zählt erst ab #/#/#, frühere Tage hat der Server nicht vollständig erfasst.
+Tuần bắt đầu thứ Hai, tháng tính theo lịch, theo giờ máy chủ.|Die Woche beginnt am Montag, der Monat folgt dem Kalender, jeweils nach Serverzeit.
+Số thua là chip đã đặt trừ chip các ván trả lại, tính vào ngày mở ván.|Verlust sind die gesetzten Chips minus die zurückgezahlten Chips, gezählt an dem Tag, an dem die Runde begann.
+Cam kết vừa đổi. Đặt lại.|Die Festlegung hat sich gerade geändert. Setze noch einmal.
+Mất kết nối|Offline
 `);
