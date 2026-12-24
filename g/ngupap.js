@@ -1445,7 +1445,6 @@ Chip chỉ để chơi, không đổi ra tiền, quà hay hàng hóa, không chu
 Cửa hàng chip có thu tiền thật không?|E tienda di chip ta kobra plaka di bèrdat?
 Cửa hàng là bản mô phỏng, không thu tiền và không hỏi số thẻ.|E tienda ta un simulashon. E no ta kobra nada ni puntra number di karchi.
 Tôi quên mật khẩu thì làm sao?|Kiko si mi lubidá mi password?
-Hiện chưa tự đặt lại được.|Ainda no por reset bo mes.
 Hãy liên hệ người quản lý game.|Tuma kontakto ku e atministradó di wega.
 Ai được chơi?|Ken por hunga?
 Chỉ người từ # tuổi.|Solamente hende di # aña bai ariba.
@@ -1734,4 +1733,9 @@ Không có người chơi này|E hungadó ei no ta eksistí
 Không có quyền|No tin pèrmit
 Đại lý|Agentenan
 Súng và đạn|Arma i munishon
+Bấm Quên mật khẩu ở sảnh.|Primi "Lubidá kontraseña" den e lobby.
+Dùng mã khôi phục được cấp lúc tạo tài khoản, hoặc gửi yêu cầu để người quản lý duyệt.|Usa e kódigo di rekuperashon ku bo a haña ora di krea e kuenta, òf manda un petishon pa un atministradó aprobá.
+Quên mật khẩu?|Bo a lubidá bo kontraseña?
+Có yêu cầu đặt lại mật khẩu tài khoản của bạn.|Tin un petishon pa reset e kontraseña di bo kuenta.
+Xem ngay|Wak awor
 `);
