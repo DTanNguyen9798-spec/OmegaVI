@@ -95,3 +95,13 @@ test('mã quản trị đưa xuống đúng người thấy và đổi được;
   assert.equal((await a.post('admin/km/bo', { bo: BO })).status, 401);
   assert.equal((await q.post('admin/km/bo', { bo: { ...BO, id: bo, amount: 999999 } })).status, 400);
 });
+
+test('đại lý bị khóa tài khoản thì mã đã phát không đổi được nữa; mở khóa thì đổi lại được', async t => {
+  const m = await mo(t), { a, con, q, bo } = await dung(m);
+  const [ma] = (await a.post('dl/tao', { bo, so: 1, luot: 1 })).j.ds, truoc = con.chip();
+  const khoa = locked => q.post('admin/player/lock', { id: a.id, locked, reason: 'nghi gian lận' });
+  assert.equal((await khoa(true)).status, 200);
+  assert.equal((await con.doi(ma)).status, 400); assert.equal(con.chip(), truoc);
+  assert.equal((await khoa(false)).status, 200);
+  assert.equal((await con.doi(ma)).status, 200); assert.equal(con.chip(), truoc + 100);
+});

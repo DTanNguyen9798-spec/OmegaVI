@@ -784,6 +784,7 @@ phí #|الرسم #
 Đang dùng pháo|المدفع مفعّل
 Đang chờ máy chủ, súng tạm dừng|بانتظار الخادم، الإطلاق متوقف
 Giá pháo vừa đổi. Bấm Đổi Pháo lại để xem giá mới.|تغيّر سعر المدفع للتو. اضغط "استخدم المدفع" مجدداً لرؤية السعر الجديد.
+Mức của sảnh đã đổi, hãy chọn chip và đặt lại từ đầu|تغيّرت رهانات القاعة. اختر رقائقك وراهن من جديد من البداية
 Mức đạn này không còn trong sảnh. Đóng trò rồi mở lại.|لم يعد هذا الرهان متاحاً في القاعة. أغلق اللعبة وافتحها من جديد.
 Chưa đổi sang pháo.|لم تنتقل إلى المدفع بعد.
 mỗi viên # chip|# رقاقة لكل طلقة
@@ -1413,4 +1414,356 @@ Chưa có ván nào trong khoảng này.|لا جولات في هذه الفتر�
 Bạn đã dùng hết lượt của bộ mã này.|استنفدت مرات استخدامك لهذه المجموعة.
 Tài khoản này chưa phải đại lý.|هذا الحساب ليس وكيلاً.
 Người này không thuộc nhánh của bạn.|هذا الشخص ليس في فرعك.
+Lô Tô|لوتو
+Chọn mức rồi dò số|اختر الرهان ثم اسحب
+Đổi tờ|بطاقة جديدة
+Bi #/#|كرة #/#
+Dò nhanh|سحب سريع
+Dò số|اسحب
+Đang kêu số|يجري نداء الأرقام
+Kinh ở bi thứ #!|اكتمل صف عند الكرة #!
+Chưa kinh.|لا يوجد صف.
+Kinh trước bi #|صف قبل الكرة #
+Tờ có # hàng, mỗi hàng # số.|في البطاقة # صفوف، في كل صف # أرقام.
+Mỗi ván rút tối đa # bi trong # số, hàng nào đủ # số trước là Kinh.|تُسحب في كل جولة # كرة على الأكثر من #؛ يفوز أول صف تكتمل أرقامه الـ#.
+Kinh càng sớm hệ số càng cao; tờ nào cũng có cơ hội như nhau.|كلما اكتمل الصف أبكر زاد المضاعف؛ لكل بطاقة الفرصة نفسها.
+Các bi đã ra|الكرات المسحوبة
+Cửa hàng chip (mô phỏng)|متجر الرقائق (محاكاة)
+Cửa hàng chip|متجر الرقائق
+Trợ giúp|المساعدة
+Trung tâm hỗ trợ|مركز الدعم
+Trung tâm hỗ trợ.|مركز الدعم.
+Chúng tôi không bao giờ hỏi mật khẩu, mã OTP hay số thẻ.|لا نطلب أبدًا كلمة المرور أو رمز OTP أو رقم البطاقة.
+Đừng gửi những thứ đó.|لا ترسلها.
+MÔ PHỎNG, KHÔNG THU TIỀN.|محاكاة، لا يُحصَّل أي مال.
+Giá là USD giả lập, không hỏi số thẻ hay thông tin trả tiền.|الأسعار بدولار وهمي؛ لا يُطلب رقم البطاقة أو بيانات الدفع.
+Chip chỉ dùng để chơi trong OmegaVI, không đổi ra tiền, quà hay hàng hóa, không chuyển hay bán lại được.|الرقائق للعب داخل OmegaVI فقط. لا تُستبدل بمال أو هدايا أو بضائع، ولا تُنقل أو يعاد بيعها.
+Chỉ dành cho người từ # tuổi.|لمن بلغ # عامًا فأكثر فقط.
+Câu hỏi thường gặp|الأسئلة الشائعة
+Chip có đổi ra tiền được không?|هل يمكن تحويل الرقائق إلى مال؟
+Không.|لا.
+Chip chỉ để chơi, không đổi ra tiền, quà hay hàng hóa, không chuyển hay bán lại được.|الرقائق للعب فقط. لا تُستبدل بمال أو هدايا أو بضائع، ولا تُنقل أو يعاد بيعها.
+Cửa hàng chip có thu tiền thật không?|هل يأخذ متجر الرقائق مالًا حقيقيًا؟
+Cửa hàng là bản mô phỏng, không thu tiền và không hỏi số thẻ.|المتجر محاكاة. لا يحصّل شيئًا ولا يطلب رقم بطاقة.
+Tôi quên mật khẩu thì làm sao?|ماذا لو نسيت كلمة المرور؟
+Hãy liên hệ người quản lý game.|يرجى التواصل مع مشرف اللعبة.
+Ai được chơi?|من يمكنه اللعب؟
+Chỉ người từ # tuổi.|من بلغ # عامًا فأكثر فقط.
+Tôi muốn hạn chế hoặc dừng chơi?|أريد تقييد اللعب أو التوقف
+Trong cửa hàng bạn có thể hạ hạn mức mua hoặc tự khóa mua.|في المتجر يمكنك خفض حد الشراء أو قفل المشتريات.
+Bạn cũng có thể gửi yêu cầu để được hỗ trợ.|يمكنك أيضًا إرسال طلب مساعدة.
+Bao lâu thì được trả lời?|متى يصلني الرد؟
+Mỗi yêu cầu có hạn trả lời hiện ngay sau khi gửi.|يظهر موعد الرد فور إرسال الطلب.
+Hãy đăng nhập ở sảnh (mục Tính năng) để gửi yêu cầu và xem trả lời.|سجّل الدخول من الردهة (قائمة الميزات) لإرسال الطلبات وقراءة الردود.
+Gửi yêu cầu|إرسال طلب
+Loại yêu cầu|نوع الطلب
+Tiêu đề|العنوان
+Nội dung|الرسالة
+Yêu cầu của bạn|طلباتك
+Hạn trả lời|الرد قبل
+Hỗ trợ trả lời|رد الدعم
+Bạn viết|كتبتَ
+Trả lời thêm|إضافة رد
+Gửi trả lời|إرسال الرد
+Bạn hài lòng mức nào?|ما مدى رضاك؟
+Bạn đã đánh giá # sao|قيّمتَ بـ # نجوم
+Bạn chưa gửi yêu cầu nào.|لم ترسل أي طلب بعد.
+Đã nhận yêu cầu số #.|استلمنا الطلب رقم #.
+Chúng tôi sẽ trả lời trước hạn ghi trong yêu cầu.|سنرد قبل الموعد المذكور في الطلب.
+Đã gửi trả lời.|أُرسل الرد.
+Cảm ơn bạn đã đánh giá.|شكرًا على تقييمك.
+Hoàn đơn số #|استرداد الطلب رقم #
+Mua chip mô phỏng|شراء رقائق (محاكاة)
+Hoàn đơn mua|استرداد شراء
+Khiếu nại ván chơi|اعتراض على جولة
+Lỗi trò chơi|خلل في اللعبة
+Tài khoản bị người khác dùng|شخص آخر يستخدم حسابي
+Người dưới 18 tuổi|لاعب دون 18 عامًا
+Người dưới # tuổi|لاعب دون # عامًا
+Tôi muốn dừng hoặc hạn chế chơi|أريد إيقاف اللعب أو تقييده
+Dữ liệu cá nhân|البيانات الشخصية
+Không đồng ý với quyết định|استئناف قرار
+Câu hỏi khác|سؤال آخر
+Đang xử lý|قيد المعالجة
+Chờ khách|بانتظارك
+Đã giải quyết|تم الحل
+Đã đóng|مغلق
+Đừng gửi số thẻ hay thông tin trả tiền.|لا ترسل أرقام بطاقات أو بيانات دفع.
+Hãy xóa dãy số đó rồi gửi lại.|احذف تلك الأرقام وأرسل مجددًا.
+Tiêu đề từ # đến # ký tự.|يجب أن يكون العنوان من # إلى # حرفًا.
+Nội dung từ # đến # ký tự.|يجب أن تكون الرسالة من # إلى # حرفًا.
+Chọn loại yêu cầu.|اختر نوع الطلب.
+Bạn đã gửi # yêu cầu trong # giờ qua.|أرسلتَ # طلبات خلال آخر # ساعة.
+Bạn đang có # yêu cầu chưa xong.|لديك بالفعل # طلبات لم تُحل.
+Hãy trả lời thêm trong yêu cầu đã gửi.|يرجى الرد داخل طلب مرسل.
+Không có yêu cầu này.|هذا الطلب غير موجود.
+Yêu cầu này đã đóng quá # ngày.|أُغلق هذا الطلب منذ أكثر من # أيام.
+Yêu cầu này đã quá dài.|هذا الطلب طويل جدًا.
+Hãy gửi yêu cầu mới.|يرجى إرسال طلب جديد.
+Chỉ đánh giá yêu cầu đã giải quyết.|يمكن تقييم الطلبات المحلولة فقط.
+Chọn từ # đến # sao.|اختر من # إلى # نجوم.
+Bạn đã đánh giá rồi.|سبق أن قيّمت.
+Xác nhận độ tuổi|تأكيد العمر
+Tôi xác nhận mình đã đủ # tuổi trở lên.|أؤكد أن عمري # عامًا أو أكثر.
+Vào cửa hàng|دخول المتجر
+Cửa hàng chỉ dành cho người từ # tuổi.|المتجر لمن بلغ # عامًا فأكثر فقط.
+Bạn luôn có chip miễn phí mỗi ngày, không mua vẫn chơi được.|تحصل على رقائق مجانية كل يوم؛ يمكنك اللعب دون شراء.
+Kịch bản thanh toán giả lập (để thử)|نتيجة الدفع الوهمي (للتجربة)
+Thành công|نجح
+Đang chờ|قيد الانتظار
+Khách hủy|ألغاه المشتري
+Lỗi thanh toán|فشل الدفع
+Gói Nhỏ|باقة صغيرة
+Gói Vừa|باقة متوسطة
+Gói Lớn|باقة كبيرة
+Gói Rất lớn|باقة كبيرة جدًا
+Gói Lớn nhất|أكبر باقة
+# USD giả lập|# دولار وهمي
+USD giả lập|دولار وهمي
+Mua (mô phỏng)|شراء (محاكاة)
+Hạn mức mua|حدود الشراء
+Hôm nay đã dùng # / # USD giả lập|المستخدم اليوم: # / # دولار وهمي
+Tháng này đã dùng # / # USD giả lập|المستخدم هذا الشهر: # / # دولار وهمي
+Hạn mức ngày (USD giả lập)|الحد اليومي (دولار وهمي)
+Hạn mức tháng (USD giả lập)|الحد الشهري (دولار وهمي)
+Hạ mức có tác dụng ngay.|خفض الحد يسري فورًا.
+Nâng mức phải chờ # giờ rồi bấm lưu lại để xác nhận.|رفع الحد يتطلب انتظار # ساعة ثم الحفظ مجددًا للتأكيد.
+Xác nhận nâng mức từ|تأكيد الرفع ابتداءً من
+Lưu hạn mức|حفظ الحدود
+Tự khóa mua|قفل مشترياتي
+Đã khóa thì không mở sớm được.|لا يمكن فك القفل قبل موعده.
+# giờ|# ساعة
+# ngày|# أيام
+Vĩnh viễn|دائم
+Lịch sử đơn|سجل الطلبات
+Đơn|الطلب
+Lúc|الوقت
+Gói chip|باقة الرقائق
+Chưa có đơn nào.|لا طلبات بعد.
+Yêu cầu hoàn|طلب استرداد
+Đã giao chip|سُلّمت الرقائق
+Đang chờ thanh toán|بانتظار الدفع
+Đã hủy|أُلغي
+Thanh toán lỗi|فشل الدفع
+Đã hoàn|أُعيد المبلغ
+(thu # chip)|(سُحبت # رقاقة)
+Tài khoản này đang bị khóa mua.|المشتريات مقفلة لهذا الحساب.
+Bạn đã tự khóa mua vĩnh viễn.|قفلتَ مشترياتك نهائيًا.
+Bạn đang tự khóa mua đến|مشترياتك مقفلة حتى
+Bạn đang tự khóa mua.|مشترياتك مقفلة.
+Đây là lần mua thêm trong ngày.|هذه عملية شراء أخرى اليوم.
+Bạn vẫn muốn mua?|هل ما زلت تريد الشراء؟
+Mô phỏng, không thu tiền.|محاكاة، لا يُحصَّل أي مال.
+Bạn nhận # chip.|ستحصل على # رقاقة.
+Chip không đổi ra tiền.|الرقائق لا تُستبدل بمال.
+Khóa mua và không thể mở sớm.|ستُقفل المشتريات ولا يمكن فتحها قبل الموعد.
+Bạn chắc chứ?|هل أنت متأكد؟
+Đã giao chip vào ví (mô phỏng, không thu tiền).|أُضيفت الرقائق إلى محفظتك (محاكاة، دون خصم).
+Đơn đang chờ thanh toán giả lập, chưa cộng chip.|الطلب ينتظر الدفع الوهمي؛ لم تُضف رقائق بعد.
+Đã hủy, không cộng chip.|أُلغي؛ لم تُضف رقائق.
+Thanh toán giả lập bị lỗi, không cộng chip.|فشل الدفع الوهمي؛ لم تُضف رقائق.
+Đơn này đã xử lý rồi.|سبقت معالجة هذا الطلب.
+Mức nâng sẽ chờ # giờ.|سينتظر الرفع # ساعة.
+Đã lưu hạn mức.|حُفظت الحدود.
+Đã khóa mua.|قُفلت المشتريات.
+Cửa hàng mô phỏng không nhận thông tin thanh toán hay dữ liệu lạ.|المتجر الوهمي لا يقبل بيانات دفع أو بيانات غريبة.
+Thiếu khóa chống gửi trùng.|مفتاح منع الإرسال المكرر مفقود.
+Khóa này đã dùng cho gói khác.|استُخدم هذا المفتاح لباقة أخرى.
+Hãy xác nhận bạn từ # tuổi trước khi mua.|أكّد أن عمرك # عامًا أو أكثر قبل الشراء.
+Gói này đang tạm ngừng.|هذه الباقة غير متاحة حاليًا.
+Gói này vượt hạn mức mua trong ngày của bạn.|هذه الباقة تتجاوز حدك اليومي.
+Gói này vượt hạn mức mua trong tháng của bạn.|هذه الباقة تتجاوز حدك الشهري.
+Đây là lần mua thêm trong ngày, cần xác nhận lại.|شراء آخر اليوم يحتاج إلى تأكيد.
+Hạn mức không vượt # USD một ngày và # USD một tháng.|لا تتجاوز الحدود # دولارًا يوميًا و# دولارًا شهريًا.
+Chọn thời gian khóa.|اختر مدة القفل.
+Dữ liệu không hợp lệ|بيانات غير صالحة
+Không có đơn này.|هذا الطلب غير موجود.
+Ví đã quá lớn.|محفظتك كبيرة جدًا.
+Ván của tôi: biên lai, tự kiểm, giới hạn chơi|جولاتي: الإيصالات، التحقق الذاتي، حدود اللعب
+Máy #|آلي #
+Máy # +#|آلي # +#
+Mẻ Lưới Đầy dùng pháo lưới hải quân|الشبكة الممتلئة تستخدم مدفع الشباك البحري
+bắn bọc lưới chì|يطلق كبسولات شباك رصاصية
+kỹ năng Sonar|المهارات: السونار
+Lưới vét|شبكة الجر
+Đèn dụ|مصباح الإغراء
+Long Cung dùng long pháo hoàng kim|قصر التنين يستخدم مدفع التنين الذهبي
+bắn long châu và đinh ba|يطلق لآلئ التنين ورماحًا ثلاثية
+kỹ năng Trấn Hải|المهارات: ختم البحر
+Lôi Long|تنين الرعد
+Long Châu|لؤلؤة التنين
+Biển Băng dùng pháo băng hàn|البحر المتجمد يستخدم مدفع الصقيع
+bắn lao băng|يطلق رماح الجليد
+kỹ năng Bão tuyết|المهارات: العاصفة الثلجية
+Mưa băng|مطر الجليد
+Hố băng|ثقب الجليد
+Sông Nước Miền Tây dùng súng lao sông nước|أنهار الغرب تستخدم بندقية حربون النهر
+bắn lao móc có dây|يطلق حرابين بحبال
+kỹ năng Nước ròng|المهارات: الجزر
+Quăng chài|شبكة الرمي
+Rải cám|نثر الطعم
+Vực Sâu dùng pháo plasma vực thẳm|الهاوية تستخدم مدفع بلازما الأعماق
+bắn tia plasma|يطلق أشعة البلازما
+kỹ năng Xung EMP|المهارات: نبضة EMP
+Tia diệt|شعاع الموت
+Hố xoáy|دوامة
+Pháo lưới hải quân|مدفع الشباك البحري
+Long pháo hoàng kim|مدفع التنين الذهبي
+Pháo băng hàn|مدفع الصقيع
+Súng lao sông nước|بندقية حربون النهر
+Pháo plasma vực thẳm|مدفع بلازما الأعماق
+bắn bọc lưới chì.|يطلق كبسولات شباك رصاصية.
+Mỗi viên chỉ tính một con, hiệu ứng lan rộng chỉ là hình.|كل طلقة تُحسب لسمكة واحدة؛ تأثيرات المساحة بصرية فقط.
+Chạm hoặc giữ để bắn; phím mũi tên xoay súng, phím cách để bắn|المس أو اضغط مطولًا للإطلاق؛ الأسهم تدير المدفع والمسافة تطلق
+Kéo dải lưới tới luồng cá rồi thả tay|اسحب شريط الشبكة إلى السرب ثم أفلت
+Sét đánh các cá hệ số cao nhất đang hiện.|يضرب البرق أعلى الأسماك قيمة على الشاشة.
+Chạm màn để giáng sét|المس الشاشة لإنزال البرق
+Kéo vùng mưa băng tới đàn cá rồi thả tay|اسحب مطر الجليد إلى السرب ثم أفلت
+Kéo miệng chài tới đàn cá rồi thả tay|اسحب فم الشبكة إلى السرب ثم أفلت
+Kéo để ngắm tia từ nòng súng rồi thả tay|اسحب لتوجيه الشعاع من الفوهة ثم أفلت
+Vùng đánh chưa có cá, không tốn chip|لا أسماك في تلك المنطقة؛ لم تُصرف رقائق
+một dải lưới quét ngang cả màn.|شريط شباك يمسح الشاشة كلها.
+sét đánh các con hệ số cao nhất đang hiện.|يضرب البرق أعلى الأسماك قيمة على الشاشة.
+mưa lao băng trong một vòng tròn.|مطر من رماح الجليد داخل دائرة.
+quăng chài chụp một vòng rộng.|شبكة رمي تغطي دائرة واسعة.
+tia plasma xuyên thẳng từ nòng súng.|شعاع بلازما يخترق مستقيمًا من الفوهة.
+thả đèn gọi thêm đàn cá và dụ cá tụ quanh đèn|يُنزل مصباحًا ينادي مزيدًا من الأسماك ويجمعها حوله
+hút cá đang bơi về một chỗ (trừ con rồng dài)|يسحب الأسماك السابحة إلى نقطة (عدا التنين الطويل)
+phá hố băng cho đàn cá ùa lên|يكسر ثقبًا في الجليد لتندفع الأسماك
+rải cám gọi thêm đàn cá|ينثر الطعم لجذب مزيد من الأسماك
+Bấm nút|اضغط الزر
+kéo tới chỗ muốn rồi thả tay.|اسحب إلى المكان المطلوب ثم أفلت.
+Bấm nút rồi chạm màn.|اضغط الزر ثم المس الشاشة.
+Mỗi con trúng tính là một viên cùng mức đạn|كل سمكة مصابة تُحسب طلقة بالرهان نفسه
+tối đa # con; số chip trừ hiện trên màn trước khi thả.|حتى # سمكة؛ تظهر كلفة الرقائق قبل الإفلات.
+Hồi # giây.|إعادة الشحن # ثانية.
+cá đứng yên # giây|تتجمد الأسماك # ثوانٍ
+cá bơi chậm lại # giây|تتباطأ الأسماك # ثوانٍ
+hồi # giây.|إعادة الشحن # ثانية.
+Kỹ năng không đổi tỉ lệ bắt|المهارات لا تغيّر فرصة الصيد
+mỗi viên trúng cá luôn trả về lý thuyết #%.|العائد النظري لكل إصابة دائمًا #%.
+mỗi viên trúng cá luôn trả về lý thuyết từ #% đến #% tùy loài.|العائد النظري لكل إصابة دائمًا من #% إلى #% حسب النوع.
+Tỉ lệ bắt mỗi viên trúng của từng loài ghi dưới tên loài ở trên; bắt được thì nhận mức đạn nhân hệ số.|فرصة الصيد لكل إصابة لكل نوع مكتوبة تحت اسمه أعلاه؛ الصيد يدفع الطلقة مضروبة في المضاعف.
+Trả về lý thuyết trên mỗi viên trúng cá từ #% đến #% tùy loài|العائد النظري لكل إصابة من #% إلى #% حسب النوع
+Trả về lý thuyết trên mỗi viên trúng cá #%|العائد النظري لكل إصابة #%
+không phụ thuộc người chơi hay các viên trước.|بغض النظر عن اللاعب أو الطلقات السابقة.
+# viên|# طلقة
+bắn #|أُطلق #
+bắt #%|صيد #%
+Thắng|فوز
+Bánh xe # ô|عجلة من # خانة
+Đặt nhịp #|رهان النبضة #
+Kết quả|النتيجة
+Các bước của ván|خطوات الجولة
+Mỗi ván|لكل جولة
+Mỗi thẻ|لكل بطاقة
+giữ tối ưu|مع الاحتفاظ الأمثل
+GIỮ|احتفظ
+Hệ số theo từng lần nổ liên tiếp|المضاعف لكل انهيار متتالٍ
+sau đó giữ x#.|ثم يبقى x#.
+Mức Dễ|مستوى سهل
+Mức Vừa|مستوى متوسط
+Mức Khó|مستوى صعب
+Mức Cực khó|مستوى شديد الصعوبة
+mỗi tầng # ô|# خانات في كل طابق
+# ô bẫy.|# خانات فخ.
+MINH HỌA|رسم توضيحي
+Cảnh dựng sẵn|مشهد مُعَدّ
+không phải kết quả thật|ليست نتيجة حقيقية
+Chưa lưu được|لم يُحفظ بعد
+Mất kết nối.|انقطع الاتصال.
+Nếu ván đã được tính|إن كانت الجولة قد احتُسبت
+số chip sẽ tự cập nhật khi có mạng lại.|فستتحدث رقائقك عند عودة الاتصال.
+Xóa hẳn tài khoản này?|حذف هذا الحساب نهائيًا؟
+Không lấy lại được.|لا يمكن استرجاعه.
+Còn ván đang dở|هناك جولة لم تنتهِ
+chơi nốt đã.|أكملها أولًا.
+Cửa hoặc mức đặt không hợp lệ.|خانة الرهان أو قيمته غير صالحة.
+Nước đi không hợp lệ.|حركة غير صالحة.
+Tỉ lệ trả vừa đổi.|تغيّرت نسبة الدفع للتو.
+Đóng trò rồi mở lại để xem mức mới.|أغلق اللعبة وافتحها لرؤية القيم الجديدة.
+Số chip sai|عدد الرقائق خاطئ
+Nổ hũ vừa đổi.|تغيّرت إعدادات الجائزة الكبرى للتو.
+đóng trò rồi mở lại.|أغلق اللعبة وأعد فتحها.
+Đóng trò rồi mở lại.|أغلق اللعبة وأعد فتحها.
+Loạt đạn không hợp lệ.|دفعة طلقات غير صالحة.
+Giá pháo vừa đổi.|تغيّر سعر المدفع للتو.
+Thiếu mã ván.|معرّف الجولة مفقود.
+Trò này chưa chạy ở máy chủ.|هذه اللعبة لا تعمل على الخادم بعد.
+Mã trong hình đã hết hạn.|انتهت صلاحية رمز الصورة.
+Nhập mã mới nhé.|يرجى إدخال الرمز الجديد.
+Mã trong hình chưa đúng.|رمز الصورة خاطئ.
+Số điện thoại chưa đúng.|رقم الهاتف غير صحيح.
+Nhập số di động Việt Nam|أدخل رقم جوال فيتنامي
+ví dụ # # #.|مثلًا # # #.
+Mỗi người giữ tối đa # hợp đồng # cùng lúc.|لا يحمل الشخص أكثر من # عقود # في الوقت نفسه.
+Không có gói này.|هذه الحزمة غير موجودة.
+Không tự giới thiệu chính mình được.|لا يمكنك إحالة نفسك.
+Không có bộ mã này.|مجموعة الرموز هذه غير موجودة.
+Hạn mã không hợp lệ hoặc dài hơn hạn của bộ.|صلاحية الرمز غير صالحة أو أطول من صلاحية المجموعة.
+Bộ này chỉ còn # mã.|لم يبقَ في هذه المجموعة سوى # رموز.
+Ngày bắt đầu phải trước ngày kết thúc.|يجب أن يسبق تاريخ البدء تاريخ الانتهاء.
+Chọn khoảng tối đa # năm.|اختر مدة لا تتجاوز # سنوات.
+Ngày không hợp lệ.|تاريخ غير صالح.
+Bạn không được tạo mã trong bộ này.|لا يمكنك إنشاء رموز في هذه المجموعة.
+Bạn còn tạo được # mã trong bộ này.|يمكنك إنشاء # رموز أخرى في هذه المجموعة.
+Bạn không có mã này.|هذا الرمز ليس لك.
+Quản trị đã khóa mã này.|قفل المشرف هذا الرمز.
+Không có mã này.|هذا الرمز غير موجود.
+Số mã là số nguyên từ # đến #.|عدد الرموز عدد صحيح من # إلى #.
+Không có bàn này|هذه الطاولة غير موجودة
+Bạn đang mở quá nhiều bàn Live.|فتحتَ عددًا كبيرًا من طاولات Live.
+Bàn Live đang đầy|طاولة Live ممتلئة
+thử lại sau.|حاول لاحقًا.
+Bạn vừa đổi tài khoản ở tab khác.|بدّلت الحساب في تبويب آخر.
+Số chip không hợp lệ.|عدد رقائق غير صالح.
+Thiếu mã lệnh.|معرّف الأمر مفقود.
+Đóng bàn rồi mở lại|أغلق الطاولة وأعد فتحها
+hoặc đợi ván sau.|أو انتظر الجولة التالية.
+Cửa hoặc số chip không hợp lệ.|خانة الرهان أو عدد الرقائق غير صالح.
+Đặt quá nhiều lần trong một ván.|رهانات كثيرة جدًا في جولة واحدة.
+Mỗi ván đặt tối đa # chip.|أقصى رهان في الجولة # رقاقة.
+Ví chỉ còn # chip.|في محفظتك # رقاقة فقط.
+Ví ở bàn đã quá lớn.|محفظة الطاولة كبيرة جدًا.
+Khuyến mãi này không còn nữa|هذا العرض لم يعد متاحًا
+Máy chủ đang bận|الخادم مشغول
+đợi vài giây rồi thử lại.|انتظر بضع ثوانٍ ثم حاول.
+Thử quá nhiều lần.|محاولات كثيرة جدًا.
+Đợi # phút rồi thử lại.|انتظر # دقائق ثم حاول.
+Không có người chơi này|هذا اللاعب غير موجود
+Không có quyền|غير مسموح
+Đại lý|الوكلاء
+Súng và đạn|المدافع والذخيرة
+Bấm Quên mật khẩu ở sảnh.|اضغط على "نسيت كلمة المرور" في الردهة.
+Dùng mã khôi phục được cấp lúc tạo tài khoản, hoặc gửi yêu cầu để người quản lý duyệt.|استخدم رمز الاسترداد الذي حصلت عليه عند إنشاء الحساب، أو أرسل طلبًا ليوافق عليه المدير.
+Quên mật khẩu?|هل نسيت كلمة المرور؟
+Có yêu cầu đặt lại mật khẩu tài khoản của bạn.|يوجد طلب لإعادة تعيين كلمة مرور حسابك.
+Chẵn #|زوجي #
+Lẻ #|فردي #
+# đỏ #|# أحمر #
+# trắng #|# أبيض #
+# cột|# بكرات
+hệ số nhân #|المضاعف #
+(làm tròn)|(بعد التقريب)
+Lượt đầu|الجولة الأولى
+Tự quay|دوران تلقائي
+Số lượt|عدد الدورات
+Lỗ tối đa (chip)|أقصى خسارة (رقائق)
+Không giới hạn|بلا حد
+Dừng khi vào vòng thưởng|التوقف عند جولة المكافأة
+Dừng khi thắng lớn (từ # lần mức đặt)|التوقف عند فوز كبير (# أضعاف الرهان فأكثر)
+Bắt đầu tự quay|بدء الدوران التلقائي
+Dừng tự quay: đã vào vòng thưởng.|توقف الدوران التلقائي: دخلت جولة المكافأة.
+Tạm dừng tự quay: đang chờ lưu lên máy chủ.|إيقاف مؤقت للدوران التلقائي: بانتظار الحفظ على الخادم.
+Dừng tự quay: thắng lớn.|توقف الدوران التلقائي: فوز كبير.
+Dừng tự quay: chạm mức lỗ đã chọn.|توقف الدوران التلقائي: بلغت حد الخسارة المختار.
+Đàn cá xếp hình!|تشكيلة أسماك!
+Số viên|عدد الطلقات
+Dừng khi số dư còn|التوقف عند بقاء رصيد
+Để # là không dừng theo số dư.|اترك # لعدم التوقف حسب الرصيد.
+Bắn|أطلق
+Số dư đã tới mức dừng, tự bắn đã tắt|بلغ الرصيد حد التوقف، توقف الإطلاق التلقائي
+: chọn số viên (mặc định #) và mức số dư để dừng, mỗi viên vẫn trừ chip như thường.|: اختر عدد الطلقات (الافتراضي #) ورصيد التوقف؛ وكل طلقة تكلف رقائق كالمعتاد.
+Xem ngay|عرض الآن
+Tạo xong sẽ hiện mã khôi phục một lần: chép lại để dùng khi quên mật khẩu.|بعد إنشاء الحساب سيظهر رمز الاسترداد مرة واحدة: دوّنه لاستخدامه إذا نسيت كلمة المرور.
 `);

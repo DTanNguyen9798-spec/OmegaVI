@@ -1,7 +1,7 @@
 // Muc phat chip mien phi: quan tri chinh, may chu ap, thong ke va bao cao. server.js chi gan o ban DEV; LIVE khong co duong nao va giu muc cu.
 // Tran tinh bang chip quy doi (10 diem = 100 chip), theo ngay cua may chu. Cac ham duyet() va vongQuay() chay TRONG giao dich cua duong phat
 // (server.js chay moi duong nguoi choi trong tx dong bo) nen gui song song khong vuot tran.
-const BC = require('./baocao-tinh.js'), { ky } = require('./baocao-kytinh.js'), { docPhat, quyChip, ngayCua } = require('./phat-so.js'), { NGUON } = require('./quantri.js');
+const BC = require('./baocao-tinh.js'), { ky } = require('./baocao-kytinh.js'), { docPhat, luuHanh, mocSoCai, noiSoCai, quyChip, ngayCua } = require('./phat-so.js'), { NGUON } = require('./quantri.js');
 const vm = require('node:vm'), fs = require('node:fs'), path = require('node:path');
 const { DIEM_NGAY, skMoc } = vm.runInNewContext(fs.readFileSync(path.join(__dirname, 'config.js'), 'utf8') + ';({ DIEM_NGAY, skMoc })', { structuredClone, localStorage: { getItem: () => null } });
 
@@ -17,7 +17,7 @@ const hoatDong = p => !p ? 'sukien' : p.id.startsWith('km-') ? 'khuyenmai' : p.i
 const TOI_DA = 1e6, TRAN_MAX = 1e12;
 // Nguon la phep doi hay chuyen: chi phan chenh moi la phat hay thu, khong dem hai lan khi doi diem sang chip
 const DOI = new Set(['doidiem', 'doithuong', 'chuyen', 'dautu']);
-const NHOM = { dau: 'mang', dev: 'dev', lech: 'lech', epbai: 'ep', cuahang: 'mua' }; // cuahang: chip mua mo phong, khong phai phat mien phi. // khong tinh la phat mien phi: so mang vao, cong cu Dev, lech da xac nhan, van thu bi ep
+const NHOM = { dau: 'mang', dev: 'dev', lech: 'lech', khong_ro: 'lech', epbai: 'ep', cuahang: 'mua' }; // cuahang: chip mua mo phong, khong phai phat mien phi. // khong tinh la phat mien phi: so mang vao, cong cu Dev, lech da xac nhan, van thu bi ep
 const SK_DV = { chip: 'chip', point: 'diem', spin: 'luot' };
 
 // Mo phong tran tren cac lan phat da co: ds [{day, pid, n}] (chip quy doi). Tra ve tong duoc phat
@@ -38,6 +38,7 @@ function gan({ store, Err, admin, qt, cfg, reason }) {
   db.exec(`CREATE TABLE IF NOT EXISTS phat_doi(id INTEGER PRIMARY KEY AUTOINCREMENT, at INTEGER NOT NULL, ai TEXT NOT NULL, khoa TEXT NOT NULL, tu INTEGER NOT NULL, truoc TEXT NOT NULL, sau TEXT NOT NULL, lydo TEXT NOT NULL);
     CREATE TABLE IF NOT EXISTS phat_huy(doi INTEGER PRIMARY KEY, at INTEGER NOT NULL, ai TEXT NOT NULL);
     ${['phat_doi', 'phat_huy'].map(chiThem).join('\n')}`);
+  noiSoCai(db);
 
   // ----- Muc dang chay: dong moi nhat (theo gio ap, roi theo thu tu) da toi gio va chua bi huy -----
   const macDinh = khoa => { const [loai, id] = khoa.split(':'); return { bat: true, muc: loai === 'hd' ? HD[id].muc?.slice() ?? null : null, capNguoi: null, capMay: null }; };
@@ -56,8 +57,8 @@ function gan({ store, Err, admin, qt, cfg, reason }) {
     if (!m.bat) bad('Phần thưởng này đang tạm dừng.');
     if (!them || (m.capNguoi === null && m.capMay === null)) return;
     const hom = ngayCua(Date.now()), promos = cfg().promos, tong = l => l.reduce((s, x) => s + x.n, 0);
-    if (m.capNguoi !== null && tong(lanPhat(docPhat(q, { tu: hom, den: hom, pid }), khoa, promos)) + them > m.capNguoi) bad('Hôm nay bạn đã nhận đủ mức của phần thưởng này.');
-    if (m.capMay !== null && tong(lanPhat(docPhat(q, { tu: hom, den: hom }), khoa, promos)) + them > m.capMay) bad('Hôm nay phần thưởng này đã phát hết mức, mai quay lại nhé.');
+    if (m.capNguoi !== null && tong(lanPhat(docPhat(q, { tu: hom, den: hom, pid, tran: true }), khoa, promos)) + them > m.capNguoi) bad('Hôm nay bạn đã nhận đủ mức của phần thưởng này.');
+    if (m.capMay !== null && tong(lanPhat(docPhat(q, { tu: hom, den: hom, tran: true }), khoa, promos)) + them > m.capMay) bad('Hôm nay phần thưởng này đã phát hết mức, mai quay lại nhé.');
   }
   // so: chip quy doi sap phat. Duong phat cua phan khac (gioi thieu, ma khuyen mai, vong quay o may chu) chi can goi ham nay
   const duyet = (pid, id, so) => kiem(pid, 'hd:' + id, so);
@@ -155,7 +156,7 @@ function gan({ store, Err, admin, qt, cfg, reason }) {
     // Nguoi nhan khac nhau va so lan theo khoa
     const nguoiNhan = (ds, khoa) => { const m = new Map(); for (const x of ds) { const k = khoa(x); if (k === null) continue; let o = m.get(k); if (!o) m.set(k, o = { ai: new Set(), lan: 0, chip: 0, diem: 0, luot: 0, quy: 0 }); o.ai.add(x.pid); o.lan++; const dv = x.dv ?? SK_DV[x.reward], n = x.vao ?? x.amount; o[dv] += n; o.quy += quyChip(dv, n); } return m; };
     const nhan = nguoiNhan(so.nguoi.filter(x => x.vao), x => x.nguon + '|' + x.loai);
-    const nguon = gop(so.ngay).map(x => { const n = nhan.get(x.nguon + '|' + x.loai)?.ai.size || 0; return { ...x, ten: NGUON[x.nguon] ?? x.nguon, nguoi: n, tb: n ? Math.round((x.chip + quyChip('diem', x.diem)) / n) : null }; }).sort((a, b) => b.phat - a.phat);
+    const nguon = gop(so.ngay).map(x => { const n = nhan.get(x.nguon + '|' + x.loai)?.ai.size || 0; return { ...x, ten: NGUON[x.nguon] ?? (x.nguon === 'khong_ro' ? 'Đổi ví không rõ nguồn' : x.nguon), nguoi: n, tb: n ? Math.round((x.chip + quyChip('diem', x.diem)) / n) : null }; }).sort((a, b) => b.phat - a.phat);
     const hang = m => [...m].map(([k, o]) => ({ k, chip: o.chip, diem: o.diem, luot: o.luot, quy: o.quy, lan: o.lan, nguoi: o.ai.size, tb: Math.round(o.quy / o.ai.size) })).sort((a, b) => b.quy - a.quy);
     const theoLoai = (l, khoa) => nguoiNhan(l, x => x.loai === null ? null : `${khoa(x)}|${x.loai}`);
     const khac = so.nguoi.filter(x => x.vao && ['diemdanh', 'vongquay', 'gioithieu', 'khuyenmai'].includes(x.nguon));
@@ -165,9 +166,10 @@ function gan({ store, Err, admin, qt, cfg, reason }) {
     const cuoc = q('SELECT day, loai, TOTAL(dat) dat, TOTAL(tra) tra FROM tro_ngay WHERE day BETWEEN ? AND ? GROUP BY day, loai').all(tu, den);
     const tongHop = loai => {
       const l = gop(so.ngay).filter(x => x.loai === loai), tatCa = gop(ca.ngay).filter(x => x.loai === loai), t = (ds, k) => ds.reduce((s, x) => s + x[k], 0);
-      const cu = cuoc.filter(x => x.loai === loai), e = l.filter(x => x.nhom === 'ep'), sd = q('SELECT TOTAL(chip + cho + live) chip, TOTAL(diem) diem, COUNT(*) n FROM so_du WHERE loai = ?').get(loai);
+      const cu = cuoc.filter(x => x.loai === loai), e = l.filter(x => x.nhom === 'ep'), sd = q('SELECT TOTAL(chip) chip, TOTAL(cho + live) treo, TOTAL(diem) diem, COUNT(*) n FROM so_du WHERE loai = ?').get(loai);
+      const so_ = luuHanh(q, loai); // vi (so_du) phai bang so cai, lech thi bao ra
       const dat = t(cu, 'dat'), tra = t(cu, 'tra'), phat = t(l, 'phat'), thu = t(l, 'thu');
-      return { phatTatCa: t(tatCa, 'phat'), thuTatCa: t(tatCa, 'thu'), phat, thu, dat, thang: tra, epThang: t(e, 'chip') + quyChip('diem', t(e, 'diem')), epThua: t(e, 'raChip') + quyChip('diem', t(e, 'raDiem')), mang: t(l.filter(x => x.nhom === 'mang'), 'mang'), mua: t(l.filter(x => x.nhom === 'mua'), 'mang'), dev: t(l.filter(x => x.nhom === 'dev'), 'mang'), phinh: phat - thu + tra - dat, luuHanhChip: sd.chip, luuHanhDiem: sd.diem, taiKhoan: sd.n };
+      return { phatTatCa: t(tatCa, 'phat'), thuTatCa: t(tatCa, 'thu'), phat, thu, dat, thang: tra, epThang: t(e, 'chip') + quyChip('diem', t(e, 'diem')), epThua: t(e, 'raChip') + quyChip('diem', t(e, 'raDiem')), mang: t(l.filter(x => x.nhom === 'mang'), 'mang'), mua: t(l.filter(x => x.nhom === 'mua'), 'mang'), dev: t(l.filter(x => x.nhom === 'dev'), 'mang'), phinh: phat - thu + tra - dat, luuHanhChip: so_.chip + sd.treo, luuHanhDiem: so_.diem, lechViChip: sd.chip - so_.chip, lechViDiem: sd.diem - so_.diem, taiKhoan: sd.n };
     };
     // Theo ngay, tuan, thang
     const cot = [];
@@ -179,7 +181,7 @@ function gan({ store, Err, admin, qt, cfg, reason }) {
       }
       cot.push(mot);
     }
-    return { tu, den, nhom, batDau: q('SELECT MIN(day) d FROM nguon_ngay').get().d, tong: { nguoi: tongHop('nguoi'), may: tongHop('may') }, nguon, hoatDong: hd, suKien, cot };
+    return { tu, den, nhom, batDau: q('SELECT MIN(day) d FROM nguon_ngay').get().d, mocSoCai: mocSoCai(q), tong: { nguoi: tongHop('nguoi'), may: tongHop('may') }, nguon, hoatDong: hd, suKien, cot };
   }
 
   const routes = {

@@ -4,6 +4,7 @@
 // May chu khong rut ket qua van choi nen khong biet van nao that. O day chi doi chieu so sach va luat:
 // ai khai mot van thang hop le ma khong he choi thi soi() KHONG thay. Xem docs/chong-an-gian.md.
 const DAY = 864e5, MAT = 1e5;
+let gm; const ghepMuc = (...a) => (gm ??= require('node:vm').runInNewContext(require('node:fs').readFileSync(require('node:path').join(__dirname, 'config.js'), 'utf8') + ';ghepMuc', { structuredClone, localStorage: { getItem: () => null } }))(...a); // nap khi can: goi DEV tinh chay soi.js trong trinh duyet, khong co node:vm
 // Muc dat nguoi choi tu nhap duoc: so nguyen 10..10 trieu (games.js). TRAN: tran cua tro mot cua
 const CUOC_MIN = 10, TRAN = 1e7;
 const hopCuoc = n => Number.isSafeInteger(n) && n >= CUOC_MIN && n <= TRAN;
@@ -44,7 +45,7 @@ function pdBac(h) {
 // Tien tra le lam tron len hoac xuong: nhan so trong van neu lech duoi 1 chip so voi muc x he so
 const lech1 = (back, dung) => Math.abs(back - dung) < 1 ? back : Math.floor(dung);
 const LUAT = {
-  taixiu: [2, TRAN, [0, 2]], baucua: [4], xidach: [2.5, TRAN, [0, 1, 2, 2.5]], caothap: [MAT, TRAN], baicao: [3, TRAN, [0, 1, 1.9, 3]], vongquay: [8, TRAN, [0, .5, 1, 1.5, 2, 3, 8]], pokerdoi: [800, TRAN, [0, 1, 2, 3, 4, 5, 7, 25, 50, 800]], xocdia: [15], leothap: [6298.56, TRAN, LT_HE], caothe: [100, TRAN, [0, ...CT_HE]],
+  taixiu: [2, TRAN, [0, 2]], baucua: [4], xidach: [2.5, TRAN, [0, 1, 2, 2.5]], caothap: [MAT, TRAN], baicao: [3, TRAN, [0, 1, 1.9, 3]], vongquay: [8, TRAN, [0, .5, 1, 1.5, 2, 3, 8]], loto: [100, TRAN, [0, 1, 2, 4, 9, 25, 100]], pokerdoi: [800, TRAN, [0, 1, 2, 3, 4, 5, 7, 25, 50, 800]], xocdia: [15], leothap: [6298.56, TRAN, LT_HE], caothe: [100, TRAN, [0, ...CT_HE]],
   demla: [3.85, TRAN], tienlen: [3.8, TRAN, [0, 3.8]], phom: [3.8, TRAN, [0, 3.8]], poker: [1000, TRAN, [0, 2, 6, 9, 15, 25, 45, 150, 400, 1000]],
   denlong: [48050, TRAN], caoboi: [MAT * 10, TRAN], movang: [1975, TRAN], rongbien: [9300, TRAN], xuongkeo: [8400, TRAN], trungthu: [MAT, TRAN], vuontrai: [MAT, TRAN],
   thantai: [500, TRAN], khongoc: [2500, TRAN], ruong: [100, TRAN], luoi: [150], longcung: [150], bangcuc: [150], mientay: [150], vucsau: [150], dieu: [1000, TRAN],
@@ -183,6 +184,8 @@ function soiVan(cu, moi, them, { bu, now, du, van, chinh, sanh, giaPhao, dev }) 
     else if (sanh[id] && cu.live[id]?.bet !== b.bet && !sanh[id].includes(id === 'demla' ? b.gia : b.bet)) ra.push(['dat_la', `${id}: mức đặt ${vi(+b.bet || 0)} không có trong sảnh`]);
     if (id === 'dieu' && b.done && b.out && Math.log(b.out / 100) / 8e-5 > now - b.t0 + 60000) ra.push(['dong_ho', `dieu: thu ở ${b.out / 100}x sớm hơn thời gian bay cần có`]);
     const moiNhat = them.find(l => l[0] === id);
+    // Baccarat khong co van do, chi giu cua dat cua van gan nhat (last). Chi xet khi lan luu nay co van moi: "van truoc" cu nam yen thi khong tinh
+    if (id === 'baccarat' && sanh[id] && moiNhat && isObj(b.last)) { const la = ['p', 'b', 't'].filter(k => k in b.last && !ghepMuc(b.last[k], sanh[id])); if (la.length) ra.push(['dat_la', `${id}: đặt ${la.map(k => vi(+b.last[k] || 0)).join(', ')} không ghép được từ các mức của sảnh`]); }
     if (b.done && moiNhat && TINH[id] && !chinh.has(id) && TINH[id](b) !== moiNhat[1]) ra.push(['sai_ket_qua', `${id}: ván ra ${vi(TINH[id](b))} nhưng lịch sử ghi ${vi(moiNhat[1])}`, moiNhat[1] - TINH[id](b)]);
   }
   return ra;

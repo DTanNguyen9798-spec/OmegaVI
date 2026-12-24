@@ -784,6 +784,7 @@ phí #|费用 #
 Đang dùng pháo|正在使用大炮
 Đang chờ máy chủ, súng tạm dừng|等待服务器，暂停射击
 Giá pháo vừa đổi. Bấm Đổi Pháo lại để xem giá mới.|大炮价格刚刚变动。请再点“换大炮”查看新价格。
+Mức của sảnh đã đổi, hãy chọn chip và đặt lại từ đầu|大厅的注额已更改，请选择筹码并重新下注
 Mức đạn này không còn trong sảnh. Đóng trò rồi mở lại.|本大厅已没有这个注额。请关闭游戏后重新打开。
 Chưa đổi sang pháo.|尚未换成大炮。
 mỗi viên # chip|每发 # 筹码
@@ -1413,4 +1414,356 @@ Chưa có ván nào trong khoảng này.|本期没有牌局。
 Bạn đã dùng hết lượt của bộ mã này.|你在该码组合的使用次数已用完。
 Tài khoản này chưa phải đại lý.|该账户不是代理。
 Người này không thuộc nhánh của bạn.|此人不在你的分支内。
+Lô Tô|越南乐透
+Chọn mức rồi dò số|选择投注后开号
+Đổi tờ|换一张
+Bi #/#|第#/#球
+Dò nhanh|快速开号
+Dò số|开号
+Đang kêu số|正在叫号
+Kinh ở bi thứ #!|第#球连成一行！
+Chưa kinh.|未连成。
+Kinh trước bi #|第#球之前连成
+Tờ có # hàng, mỗi hàng # số.|每张票有#行，每行#个号码。
+Mỗi ván rút tối đa # bi trong # số, hàng nào đủ # số trước là Kinh.|每局最多抽#个球（号码共#个），最先集齐一行#个号码即中。
+Kinh càng sớm hệ số càng cao; tờ nào cũng có cơ hội như nhau.|连成越早倍数越高；每张票机会相同。
+Các bi đã ra|已开出的球
+Cửa hàng chip (mô phỏng)|筹码商店（模拟）
+Cửa hàng chip|筹码商店
+Trợ giúp|帮助
+Trung tâm hỗ trợ|支持中心
+Trung tâm hỗ trợ.|支持中心。
+Chúng tôi không bao giờ hỏi mật khẩu, mã OTP hay số thẻ.|我们绝不会索要密码、OTP验证码或卡号。
+Đừng gửi những thứ đó.|请不要发送这些信息。
+MÔ PHỎNG, KHÔNG THU TIỀN.|模拟功能，不收费。
+Giá là USD giả lập, không hỏi số thẻ hay thông tin trả tiền.|价格为模拟美元；不会询问卡号或付款信息。
+Chip chỉ dùng để chơi trong OmegaVI, không đổi ra tiền, quà hay hàng hóa, không chuyển hay bán lại được.|筹码仅用于在 OmegaVI 内游戏，不可兑换现金、礼品或商品，不可转让或转售。
+Chỉ dành cho người từ # tuổi.|仅限#岁及以上人士。
+Câu hỏi thường gặp|常见问题
+Chip có đổi ra tiền được không?|筹码可以兑换现金吗？
+Không.|不可以。
+Chip chỉ để chơi, không đổi ra tiền, quà hay hàng hóa, không chuyển hay bán lại được.|筹码仅供游戏，不可兑换现金、礼品或商品，不可转让或转售。
+Cửa hàng chip có thu tiền thật không?|筹码商店会收真钱吗？
+Cửa hàng là bản mô phỏng, không thu tiền và không hỏi số thẻ.|商店仅为模拟，不收费，也不会索要卡号。
+Tôi quên mật khẩu thì làm sao?|忘记密码怎么办？
+Hãy liên hệ người quản lý game.|请联系游戏管理员。
+Ai được chơi?|谁可以玩？
+Chỉ người từ # tuổi.|仅限#岁及以上人士。
+Tôi muốn hạn chế hoặc dừng chơi?|我想限制或停止游戏
+Trong cửa hàng bạn có thể hạ hạn mức mua hoặc tự khóa mua.|您可以在商店降低购买限额或自行锁定购买。
+Bạn cũng có thể gửi yêu cầu để được hỗ trợ.|也可以提交请求寻求帮助。
+Bao lâu thì được trả lời?|多久能得到回复？
+Mỗi yêu cầu có hạn trả lời hiện ngay sau khi gửi.|每个请求提交后会立即显示回复期限。
+Hãy đăng nhập ở sảnh (mục Tính năng) để gửi yêu cầu và xem trả lời.|请在大厅（功能菜单）登录，以提交请求并查看回复。
+Gửi yêu cầu|提交请求
+Loại yêu cầu|请求类型
+Tiêu đề|标题
+Nội dung|内容
+Yêu cầu của bạn|您的请求
+Hạn trả lời|回复期限
+Hỗ trợ trả lời|客服回复
+Bạn viết|您写道
+Trả lời thêm|追加回复
+Gửi trả lời|发送回复
+Bạn hài lòng mức nào?|您的满意度如何？
+Bạn đã đánh giá # sao|您已评了#星
+Bạn chưa gửi yêu cầu nào.|您还没有提交任何请求。
+Đã nhận yêu cầu số #.|已收到第#号请求。
+Chúng tôi sẽ trả lời trước hạn ghi trong yêu cầu.|我们将在请求所示期限前回复。
+Đã gửi trả lời.|回复已发送。
+Cảm ơn bạn đã đánh giá.|感谢您的评价。
+Hoàn đơn số #|订单#退款
+Mua chip mô phỏng|模拟购买筹码
+Hoàn đơn mua|订单退款
+Khiếu nại ván chơi|游戏对局申诉
+Lỗi trò chơi|游戏故障
+Tài khoản bị người khác dùng|账号被他人使用
+Người dưới 18 tuổi|未满18岁的玩家
+Người dưới # tuổi|未满#岁的玩家
+Tôi muốn dừng hoặc hạn chế chơi|我想停止或限制游戏
+Dữ liệu cá nhân|个人数据
+Không đồng ý với quyết định|对决定提出异议
+Câu hỏi khác|其他问题
+Đang xử lý|处理中
+Chờ khách|等待您回复
+Đã giải quyết|已解决
+Đã đóng|已关闭
+Đừng gửi số thẻ hay thông tin trả tiền.|请不要发送卡号或付款信息。
+Hãy xóa dãy số đó rồi gửi lại.|请删除这串数字后重新发送。
+Tiêu đề từ # đến # ký tự.|标题须为#至#个字符。
+Nội dung từ # đến # ký tự.|内容须为#至#个字符。
+Chọn loại yêu cầu.|请选择请求类型。
+Bạn đã gửi # yêu cầu trong # giờ qua.|您已发送#个请求（过去#小时内）。
+Bạn đang có # yêu cầu chưa xong.|您已有#个未处理完的请求。
+Hãy trả lời thêm trong yêu cầu đã gửi.|请在已提交的请求中回复。
+Không có yêu cầu này.|没有此请求。
+Yêu cầu này đã đóng quá # ngày.|此请求已关闭超过#天。
+Yêu cầu này đã quá dài.|此请求内容过长。
+Hãy gửi yêu cầu mới.|请提交新请求。
+Chỉ đánh giá yêu cầu đã giải quyết.|只能评价已解决的请求。
+Chọn từ # đến # sao.|请选择#到#星。
+Bạn đã đánh giá rồi.|您已经评过了。
+Xác nhận độ tuổi|年龄确认
+Tôi xác nhận mình đã đủ # tuổi trở lên.|我确认本人已年满#岁。
+Vào cửa hàng|进入商店
+Cửa hàng chỉ dành cho người từ # tuổi.|商店仅限#岁及以上人士。
+Bạn luôn có chip miễn phí mỗi ngày, không mua vẫn chơi được.|每天都有免费筹码，不购买也能玩。
+Kịch bản thanh toán giả lập (để thử)|模拟付款结果（测试用）
+Thành công|成功
+Đang chờ|处理中
+Khách hủy|买家取消
+Lỗi thanh toán|付款失败
+Gói Nhỏ|小礼包
+Gói Vừa|中礼包
+Gói Lớn|大礼包
+Gói Rất lớn|超大礼包
+Gói Lớn nhất|最大礼包
+# USD giả lập|#模拟美元
+USD giả lập|模拟美元
+Mua (mô phỏng)|购买（模拟）
+Hạn mức mua|购买限额
+Hôm nay đã dùng # / # USD giả lập|今日已用 # / # 模拟美元
+Tháng này đã dùng # / # USD giả lập|本月已用 # / # 模拟美元
+Hạn mức ngày (USD giả lập)|每日限额（模拟美元）
+Hạn mức tháng (USD giả lập)|每月限额（模拟美元）
+Hạ mức có tác dụng ngay.|降低限额立即生效。
+Nâng mức phải chờ # giờ rồi bấm lưu lại để xác nhận.|提高限额需等待#小时，再点保存确认。
+Xác nhận nâng mức từ|确认提高限额的时间起
+Lưu hạn mức|保存限额
+Tự khóa mua|自行锁定购买
+Đã khóa thì không mở sớm được.|锁定后无法提前解除。
+# giờ|#小时
+# ngày|#天
+Vĩnh viễn|永久
+Lịch sử đơn|订单记录
+Đơn|订单
+Lúc|时间
+Gói chip|筹码包
+Chưa có đơn nào.|暂无订单。
+Yêu cầu hoàn|申请退款
+Đã giao chip|筹码已发放
+Đang chờ thanh toán|等待付款
+Đã hủy|已取消
+Thanh toán lỗi|付款失败
+Đã hoàn|已退款
+(thu # chip)|（收回#筹码）
+Tài khoản này đang bị khóa mua.|此账号已被锁定购买。
+Bạn đã tự khóa mua vĩnh viễn.|您已永久锁定购买。
+Bạn đang tự khóa mua đến|您的购买锁定至
+Bạn đang tự khóa mua.|您已锁定购买。
+Đây là lần mua thêm trong ngày.|这是今天的又一次购买。
+Bạn vẫn muốn mua?|您仍要购买吗？
+Mô phỏng, không thu tiền.|模拟功能，不收费。
+Bạn nhận # chip.|您将获得#筹码。
+Chip không đổi ra tiền.|筹码不可兑换现金。
+Khóa mua và không thể mở sớm.|锁定购买后无法提前解除。
+Bạn chắc chứ?|您确定吗？
+Đã giao chip vào ví (mô phỏng, không thu tiền).|筹码已存入钱包（模拟，未收费）。
+Đơn đang chờ thanh toán giả lập, chưa cộng chip.|订单正在等待模拟付款，尚未加筹码。
+Đã hủy, không cộng chip.|已取消，未加筹码。
+Thanh toán giả lập bị lỗi, không cộng chip.|模拟付款失败，未加筹码。
+Đơn này đã xử lý rồi.|此订单已处理过。
+Mức nâng sẽ chờ # giờ.|提高限额需等待#小时。
+Đã lưu hạn mức.|限额已保存。
+Đã khóa mua.|购买已锁定。
+Cửa hàng mô phỏng không nhận thông tin thanh toán hay dữ liệu lạ.|模拟商店不接收付款信息或异常数据。
+Thiếu khóa chống gửi trùng.|缺少防重复提交密钥。
+Khóa này đã dùng cho gói khác.|此密钥已用于其他礼包。
+Hãy xác nhận bạn từ # tuổi trước khi mua.|购买前请确认您已年满#岁。
+Gói này đang tạm ngừng.|此礼包暂停销售。
+Gói này vượt hạn mức mua trong ngày của bạn.|此礼包超过您的每日购买限额。
+Gói này vượt hạn mức mua trong tháng của bạn.|此礼包超过您的每月购买限额。
+Đây là lần mua thêm trong ngày, cần xác nhận lại.|这是今天的又一次购买，需要再次确认。
+Hạn mức không vượt # USD một ngày và # USD một tháng.|限额不得超过每日#美元、每月#美元。
+Chọn thời gian khóa.|请选择锁定时长。
+Dữ liệu không hợp lệ|数据无效
+Không có đơn này.|没有此订单。
+Ví đã quá lớn.|钱包余额过大。
+Ván của tôi: biên lai, tự kiểm, giới hạn chơi|我的对局：凭证、自助核验、游戏限制
+Máy #|机器人#
+Máy # +#|机器人# +#
+Mẻ Lưới Đầy dùng pháo lưới hải quân|满载渔网使用海军网炮
+bắn bọc lưới chì|发射铅网弹
+kỹ năng Sonar|技能：声呐
+Lưới vét|拖网
+Đèn dụ|诱鱼灯
+Long Cung dùng long pháo hoàng kim|龙宫使用黄金龙炮
+bắn long châu và đinh ba|发射龙珠与三叉戟
+kỹ năng Trấn Hải|技能：镇海
+Lôi Long|雷龙
+Long Châu|龙珠
+Biển Băng dùng pháo băng hàn|冰海使用寒冰炮
+bắn lao băng|发射冰矛
+kỹ năng Bão tuyết|技能：暴风雪
+Mưa băng|冰雨
+Hố băng|冰洞
+Sông Nước Miền Tây dùng súng lao sông nước|西部水乡使用河道鱼叉枪
+bắn lao móc có dây|发射带绳鱼叉
+kỹ năng Nước ròng|技能：退潮
+Quăng chài|撒网
+Rải cám|撒饵
+Vực Sâu dùng pháo plasma vực thẳm|深渊使用深渊等离子炮
+bắn tia plasma|发射等离子束
+kỹ năng Xung EMP|技能：电磁脉冲
+Tia diệt|毁灭光束
+Hố xoáy|漩涡
+Pháo lưới hải quân|海军网炮
+Long pháo hoàng kim|黄金龙炮
+Pháo băng hàn|寒冰炮
+Súng lao sông nước|河道鱼叉枪
+Pháo plasma vực thẳm|深渊等离子炮
+bắn bọc lưới chì.|发射铅网弹。
+Mỗi viên chỉ tính một con, hiệu ứng lan rộng chỉ là hình.|每发子弹只算一条鱼，扩散特效仅为画面。
+Chạm hoặc giữ để bắn; phím mũi tên xoay súng, phím cách để bắn|点击或按住射击；方向键转动炮口，空格键发射
+Kéo dải lưới tới luồng cá rồi thả tay|将网带拖到鱼群处后松手
+Sét đánh các cá hệ số cao nhất đang hiện.|闪电劈向当前倍数最高的鱼。
+Chạm màn để giáng sét|点击屏幕降下闪电
+Kéo vùng mưa băng tới đàn cá rồi thả tay|将冰雨区域拖到鱼群处后松手
+Kéo miệng chài tới đàn cá rồi thả tay|将网口拖到鱼群处后松手
+Kéo để ngắm tia từ nòng súng rồi thả tay|从炮口拖动瞄准光束后松手
+Vùng đánh chưa có cá, không tốn chip|该区域没有鱼，不扣筹码
+một dải lưới quét ngang cả màn.|一道网带横扫全屏。
+sét đánh các con hệ số cao nhất đang hiện.|闪电劈向当前倍数最高的鱼。
+mưa lao băng trong một vòng tròn.|圆形范围内降下冰矛雨。
+quăng chài chụp một vòng rộng.|撒网罩住一大圈。
+tia plasma xuyên thẳng từ nòng súng.|等离子束从炮口直线贯穿。
+thả đèn gọi thêm đàn cá và dụ cá tụ quanh đèn|放下灯，召来更多鱼并引它们聚到灯旁
+hút cá đang bơi về một chỗ (trừ con rồng dài)|把游动的鱼吸到一处（长龙除外）
+phá hố băng cho đàn cá ùa lên|凿开冰洞，让鱼群涌上来
+rải cám gọi thêm đàn cá|撒饵召来更多鱼
+Bấm nút|按下按钮
+kéo tới chỗ muốn rồi thả tay.|拖到目标处后松手。
+Bấm nút rồi chạm màn.|按下按钮后点击屏幕。
+Mỗi con trúng tính là một viên cùng mức đạn|每条命中的鱼算作一发同等注额的子弹
+tối đa # con; số chip trừ hiện trên màn trước khi thả.|最多#条；松手前屏幕会显示扣除的筹码。
+Hồi # giây.|冷却#秒。
+cá đứng yên # giây|鱼静止#秒
+cá bơi chậm lại # giây|鱼减速#秒
+hồi # giây.|冷却#秒。
+Kỹ năng không đổi tỉ lệ bắt|技能不改变捕获率
+mỗi viên trúng cá luôn trả về lý thuyết #%.|每发命中子弹的理论返还恒为#%。
+mỗi viên trúng cá luôn trả về lý thuyết từ #% đến #% tùy loài.|每发命中子弹的理论返还按鱼种为#%到#%。
+Tỉ lệ bắt mỗi viên trúng của từng loài ghi dưới tên loài ở trên; bắt được thì nhận mức đạn nhân hệ số.|各鱼种每发命中的捕获率标在上方鱼名下；捕获后按注额乘倍数派彩。
+Trả về lý thuyết trên mỗi viên trúng cá từ #% đến #% tùy loài|每发命中鱼的理论返还按鱼种为#%到#%
+Trả về lý thuyết trên mỗi viên trúng cá #%|每发命中鱼的理论返还为#%
+không phụ thuộc người chơi hay các viên trước.|与玩家及之前的子弹无关。
+# viên|#发
+bắn #|射出#
+bắt #%|捕获#%
+Thắng|赢
+Bánh xe # ô|#格转盘
+Đặt nhịp #|第#轮下注
+Kết quả|结果
+Các bước của ván|本局步骤
+Mỗi ván|每局
+Mỗi thẻ|每张卡
+giữ tối ưu|最优保留
+GIỮ|保留
+Hệ số theo từng lần nổ liên tiếp|每次连续消除的倍数
+sau đó giữ x#.|之后保持x#。
+Mức Dễ|简单难度
+Mức Vừa|中等难度
+Mức Khó|困难难度
+Mức Cực khó|极难难度
+mỗi tầng # ô|每层#格
+# ô bẫy.|#个陷阱格。
+MINH HỌA|示意图
+Cảnh dựng sẵn|摆拍场景
+không phải kết quả thật|并非真实结果
+Chưa lưu được|尚未保存
+Mất kết nối.|连接已断开。
+Nếu ván đã được tính|若本局已计入
+số chip sẽ tự cập nhật khi có mạng lại.|网络恢复后筹码会自动更新。
+Xóa hẳn tài khoản này?|要永久删除此账号吗？
+Không lấy lại được.|删除后无法恢复。
+Còn ván đang dở|还有未结束的对局
+chơi nốt đã.|请先打完。
+Cửa hoặc mức đặt không hợp lệ.|下注位置或注额无效。
+Nước đi không hợp lệ.|操作无效。
+Tỉ lệ trả vừa đổi.|赔付比例刚刚更改。
+Đóng trò rồi mở lại để xem mức mới.|请关闭游戏后重新打开查看新数值。
+Số chip sai|筹码数错误
+Nổ hũ vừa đổi.|奖池设置刚刚更改。
+đóng trò rồi mở lại.|关闭游戏后重新打开。
+Đóng trò rồi mở lại.|请关闭游戏后重新打开。
+Loạt đạn không hợp lệ.|本轮射击无效。
+Giá pháo vừa đổi.|炮弹价格刚刚更改。
+Thiếu mã ván.|缺少对局编号。
+Trò này chưa chạy ở máy chủ.|此游戏尚未在服务器上运行。
+Mã trong hình đã hết hạn.|图形验证码已过期。
+Nhập mã mới nhé.|请输入新验证码。
+Mã trong hình chưa đúng.|图形验证码错误。
+Số điện thoại chưa đúng.|手机号码无效。
+Nhập số di động Việt Nam|请输入越南手机号
+ví dụ # # #.|例如 # # #。
+Mỗi người giữ tối đa # hợp đồng # cùng lúc.|每人最多同时持有#份合约#。
+Không có gói này.|没有此套餐。
+Không tự giới thiệu chính mình được.|不能推荐自己。
+Không có bộ mã này.|没有此兑换码组。
+Hạn mã không hợp lệ hoặc dài hơn hạn của bộ.|兑换码有效期无效或超过该组期限。
+Bộ này chỉ còn # mã.|此组仅剩#个兑换码。
+Ngày bắt đầu phải trước ngày kết thúc.|开始日期必须早于结束日期。
+Chọn khoảng tối đa # năm.|所选范围最多#年。
+Ngày không hợp lệ.|日期无效。
+Bạn không được tạo mã trong bộ này.|您无权在此组生成兑换码。
+Bạn còn tạo được # mã trong bộ này.|您在此组还可生成#个兑换码。
+Bạn không có mã này.|您没有此兑换码。
+Quản trị đã khóa mã này.|管理员已锁定此兑换码。
+Không có mã này.|没有此兑换码。
+Số mã là số nguyên từ # đến #.|兑换码数量须为#到#的整数。
+Không có bàn này|没有此牌桌
+Bạn đang mở quá nhiều bàn Live.|您打开的 Live 牌桌过多。
+Bàn Live đang đầy|Live 牌桌已满
+thử lại sau.|请稍后再试。
+Bạn vừa đổi tài khoản ở tab khác.|您已在其他标签页切换账号。
+Số chip không hợp lệ.|筹码数无效。
+Thiếu mã lệnh.|缺少指令编号。
+Đóng bàn rồi mở lại|请关闭牌桌后重新打开
+hoặc đợi ván sau.|或等下一局。
+Cửa hoặc số chip không hợp lệ.|下注位置或筹码数无效。
+Đặt quá nhiều lần trong một ván.|单局下注次数过多。
+Mỗi ván đặt tối đa # chip.|每局最多下注#筹码。
+Ví chỉ còn # chip.|钱包仅剩#筹码。
+Ví ở bàn đã quá lớn.|牌桌钱包余额过大。
+Khuyến mãi này không còn nữa|此优惠已失效
+Máy chủ đang bận|服务器繁忙
+đợi vài giây rồi thử lại.|请稍候几秒再试。
+Thử quá nhiều lần.|尝试次数过多。
+Đợi # phút rồi thử lại.|请等待#分钟后再试。
+Không có người chơi này|没有此玩家
+Không có quyền|无权限
+Đại lý|代理
+Súng và đạn|枪与子弹
+Bấm Quên mật khẩu ở sảnh.|在大厅点击“忘记密码”。
+Dùng mã khôi phục được cấp lúc tạo tài khoản, hoặc gửi yêu cầu để người quản lý duyệt.|使用创建账号时发放的恢复码，或提交申请等待管理员批准。
+Quên mật khẩu?|忘记密码？
+Có yêu cầu đặt lại mật khẩu tài khoản của bạn.|有人申请重置您账号的密码。
+Chẵn #|双 #
+Lẻ #|单 #
+# đỏ #|# 红 #
+# trắng #|# 白 #
+# cột|# 转轴
+hệ số nhân #|倍数 #
+(làm tròn)|(取整后)
+Lượt đầu|首轮
+Tự quay|自动旋转
+Số lượt|旋转次数
+Lỗ tối đa (chip)|最大亏损(筹码)
+Không giới hạn|不限
+Dừng khi vào vòng thưởng|进入奖励回合时停止
+Dừng khi thắng lớn (từ # lần mức đặt)|大赢时停止(达下注额 # 倍以上)
+Bắt đầu tự quay|开始自动旋转
+Dừng tự quay: đã vào vòng thưởng.|自动旋转已停止:进入奖励回合。
+Tạm dừng tự quay: đang chờ lưu lên máy chủ.|自动旋转暂停:等待保存到服务器。
+Dừng tự quay: thắng lớn.|自动旋转已停止:大赢。
+Dừng tự quay: chạm mức lỗ đã chọn.|自动旋转已停止:达到所选亏损上限。
+Đàn cá xếp hình!|鱼群列阵!
+Số viên|发射次数
+Dừng khi số dư còn|余额剩到此数时停止
+Để # là không dừng theo số dư.|填 # 表示不按余额停止。
+Bắn|发射
+Số dư đã tới mức dừng, tự bắn đã tắt|余额已到停止线,自动射击已关闭
+: chọn số viên (mặc định #) và mức số dư để dừng, mỗi viên vẫn trừ chip như thường.|:选择发数(默认 #)和停止余额;每发仍照常扣筹码。
+Xem ngay|立即查看
+Tạo xong sẽ hiện mã khôi phục một lần: chép lại để dùng khi quên mật khẩu.|注册完成后恢复码只显示一次:请抄下来,忘记密码时使用。
 `);

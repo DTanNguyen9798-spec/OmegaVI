@@ -5,15 +5,20 @@ const PRIZES = [10, 20, 30, 50, 80, 100]; // nhu app.js (test so hai bang)
 const isObj = v => v !== null && typeof v === 'object' && !Array.isArray(v), dung = v => typeof v === 'boolean';
 // Cai dat trinh duyet duoc luu. Khong muc nao dinh toi chip, diem, ket qua hay thong ke
 const CAI = {
-  sound: dung, calm: dung, calmTay: dung, music: dung, txNan: dung,
+  sound: dung, calm: dung, calmTay: dung, music: dung, txNan: dung, xdNan: dung, bcNan: dung,
   vol: v => typeof v === 'number' && v >= 0 && v <= 1,
   fav: v => Array.isArray(v) && v.length <= 100 && v.every(x => typeof x === 'string' && /^[\w-]{1,40}$/.test(x)),
   deo: v => isObj(v) && Object.values(v).every(x => typeof x === 'string' && x.length <= 40), // quantri.js luu() bo mon chua co
   dvHist: v => Array.isArray(v) && v.length <= 10 && v.every(x => Array.isArray(x) && x.length === 2 && x.every(n => Number.isSafeInteger(n) && n >= 0)),
 };
+// Lich su Bau Cua, Xoc Dia: chi nhan dung dang { done: true, ls } nhu g/baucua.js, g/xocdia.js ghi, ls toi da 20 van; sai mot cho thi giu ban cu
+const BC_CON = ['bau', 'cua', 'tom', 'ca', 'ga', 'nai']; // nhu BC o games.js (test so hai bang)
+const lichSu = hop => (cu, v) => v.done === true && Object.keys(v).length === 2 && Array.isArray(v.ls) && v.ls.length <= 20 && v.ls.every(hop) && !dangGiu({ x: cu }) ? { done: true, ls: v.ls } : cu;
 // Phan chi de ve nam trong w.live: bang cau va cua cu cua ban cuoc, the cao da lat, la danh dau giu
 const VE = {
   ...Object.fromEntries(['roulette', 'baccarat', 'longho'].map(tro => [tro, (cu, v) => v.done === true && !dangGiu({ x: cu }) && JSON.stringify(v).length < 3000 ? { done: true, hist: Array.isArray(v.hist) ? v.hist : [], last: isObj(v.last) ? v.last : null } : cu])),
+  baucua: lichSu(x => Array.isArray(x) && x.length === 3 && x.every(k => BC_CON.includes(k))), // ba con cua mot van
+  xocdia: lichSu(n => Number.isInteger(n) && n >= 0 && n <= 4), // so quan do cua mot van
   caothe: (cu, v) => cu && v.mo === true ? { ...cu, mo: true } : cu,
   pokerdoi: (cu, v) => cu && !cu.done && Array.isArray(v.giu) && v.giu.length === 5 ? { ...cu, giu: v.giu.map(x => x ? 1 : 0) } : cu,
 };
@@ -55,7 +60,7 @@ function gan({ store, Err, player, admin, getPlayer, mine, putW, chot, ghiNghi, 
       const f = Math.min(10, w.free); w.free -= f; w.paid -= 10 - f; w.chip += 100; w.doi = (w.doi || 0) + 10;
       return {};
     })),
-    'GET /api/admin/socai': admin(() => store.soCai.doiChieu()),
+    'GET /api/admin/socai': admin(() => store.soCai.doiChieuNen()),
     'GET /api/admin/socai/nguoi': admin(c => { const p = getPlayer(+c.query.get('id')); return { id: p.id, ten: p.name, dong: store.soCai.cua(p.id, 50, +c.query.get('truoc') || undefined) }; }),
   };
   return { routes };

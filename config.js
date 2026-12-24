@@ -16,6 +16,7 @@ const GAMES = [
   { id: 'baicao', name: 'Bài Cào', cat: 'card', sec: 0, ready: 1, fresh: 1, bg: '#a3202c,#1c0508' },
   { id: 'poker', name: 'Poker Năm Lá', cat: 'card', sec: 0, ready: 1, fresh: 1, bg: '#a24dff,#3b0f8f' },
   { id: 'pokerdoi', name: 'Poker Đổi Bài', cat: 'card', sec: 0, ready: 1, fresh: 1, bg: '#1d6fb8,#061a33' },
+  { id: 'loto', name: 'Lô Tô', cat: 'table', sec: 0, ready: 1, fresh: 1, bg: '#b4442a,#2a0a05' },
   { id: 'vongquay', name: 'Vòng Quay Lộc', cat: 'table', sec: 0, ready: 1, fresh: 1, bg: '#d8342c,#3a0610' },
   { id: 'denlong', name: 'Phố Đèn Lồng', cat: 'reel', sec: 1, ready: 1, fresh: 1, bg: '#4a5cff,#1a1160' },
   { id: 'caoboi', name: 'Thị Trấn Bụi Đỏ', cat: 'reel', sec: 0, ready: 1, fresh: 1, bg: '#ff8a2e,#7a1a10' },
@@ -107,6 +108,19 @@ function kiemSanh(id, c) {
 }
 // Muc quan tri da dat: [{ id, ten, muc }], hoac undefined de tro dung mac dinh cua minh
 const mucSanh = id => { const c = CFG.sanh?.[id]; return c && !kiemSanh(id, c) ? SANH[id].map(s => ({ id: s.id, ten: s.ten, muc: [...c[s.id]] })) : undefined; };
+// Tro nhieu cua: so chip mot cua la tong cac chip da cham, nen phai ghep duoc tu cac muc cua sanh. Dung chung cho g/ban.js va soi.js.
+// Muc la ky lam phai thu qua 5000 buoc thi coi la hop le: tha bo sot, khong bao oan
+function ghepMuc(n, ds) {
+  const uoc = (a, b) => b ? uoc(b, a % b) : a, m = [...ds].sort((a, b) => b - a), nho = m.at(-1), g = m.reduce(uoc); let buoc = 5000;
+  if (!Number.isSafeInteger(n) || n < nho || n % g) return false;
+  const thu = (con, i) => {
+    if (con % nho === 0 || buoc-- <= 0) return true;
+    if (i === m.length - 1) return false;
+    for (let k = Math.min(Math.floor(con / m[i]), nho / g - 1); k >= 0; k--) if (thu(con - k * m[i], i + 1)) return true;
+    return false;
+  };
+  return thu(n, 0);
+}
 // Phao cua tro ban ca: CFG.phao = { tro: { gia, bat, nhip, phi } }. gia: gia moi vien = gia x muc dan; bat: nhan xac suat bat; nhip: nhan khoang cach hai vien; phi: chip tra khi doi sang phao
 const PHAO_GOC = { gia: 2, bat: 2, nhip: 3, phi: 5000 };
 // [ten, nho nhat, lon nhat, buoc]

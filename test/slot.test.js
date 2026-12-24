@@ -109,3 +109,25 @@ test('bang tra thuong: moi hinh mot hang, so dung voi muc dat', () => {
     for (const v of Object.values(p)) assert.ok(html.includes(v.map(x => `<b>${x * unit}</b>`).join('')), id);
   }
 });
+
+test('tu quay: dung theo lua chon, muc lo khong bi vuot', () => {
+  const thu = o => g.run(`tqDung(${JSON.stringify({ bet: 10, net: -10, bonus: false, chip: 1000, dau: 1000, ...o })})`);
+  g.run('Object.assign(tq, { lo: 0, thuong: false, lon: false })');
+  assert.equal(thu({ bonus: true, net: 500, chip: 0 }), '');
+  g.run('tq.lo = 10'); assert.equal(thu({ chip: 910 }), ''); assert.match(thu({ chip: 900 }), /mức lỗ/); // da lo 100 = muc 10 lan muc dat 10
+  g.run('tq.lo = 0; tq.thuong = true'); assert.match(thu({ bonus: true }), /vòng thưởng/);
+  g.run('tq.thuong = false; tq.lon = true'); assert.match(thu({ net: 80 }), /thắng lớn/); assert.equal(thu({ net: 79 }), '');
+  g.run('tq.lon = false');
+});
+
+test('phep tinh thang: so hang nhan he so ra dung tien cua buoc', () => {
+  const chu = t => t.replace(/<[^>]+>/g, '');
+  assert.equal(chu(g.run(`tqPhep([['A', 50], ['B', 30]], 3, 240)`)), '(A 50 + B 30) × hệ số nhân 3 = 240');
+  assert.equal(chu(g.run(`tqPhep([['A', 60]], 1, 60)`)), 'A = 60');
+  assert.equal(chu(g.run(`tqPhep([['A', 2.2]], 1, 3)`)), 'A 2.2 ≈ 3 (làm tròn)');
+  assert.equal(g.run(`(() => { const r = slSeed(11); for (let i = 0; i < 4000; i++) for (const x of [slDlRound(20, r), slTtRound(20, r)]) { const t = slTinhVan(x); if (/undefined|NaN|≈/.test(t) || !!t !== x.total > 0) return 'sai ' + t; if (t && !t.replace(/<[^>]+>/g, '').endsWith('= ' + x.total)) return 'tong ' + t; } return 'ok'; })()`), 'ok');
+});
+test('doi muc dat thi dong bang Tu quay, khong de muc lo ghi theo muc cu', () => {
+  assert.equal(g.run(`(() => { const o = { hidden: true }; let doi; new Function('$', 'onStake', 'return ' + slOpen)(k => k === 'slTq' ? o : $(k), f => doi = f)('denlong'); o.hidden = false; doi(); return o.hidden; })()`), true);
+  g.run('onLeave()');
+});

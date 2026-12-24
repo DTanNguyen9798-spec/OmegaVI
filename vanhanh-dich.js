@@ -19,7 +19,12 @@ Chip chỉ để chơi, không đổi ra tiền, quà hay hàng hóa, không chu
 Cửa hàng chip có thu tiền thật không?|Does the chip shop charge real money?
 Cửa hàng là bản mô phỏng, không thu tiền và không hỏi số thẻ.|The shop is a simulation. It charges nothing and never asks for a card number.
 Tôi quên mật khẩu thì làm sao?|What if I forget my password?
-Hiện chưa tự đặt lại được.|Self-service reset is not available yet.
+Bấm Quên mật khẩu ở sảnh.|Tap "Forgot password" in the lobby.
+Dùng mã khôi phục được cấp lúc tạo tài khoản, hoặc gửi yêu cầu để người quản lý duyệt.|Use the recovery code issued when the account was created, or send a request for an administrator to approve.
+Tạo xong sẽ hiện mã khôi phục một lần: chép lại để dùng khi quên mật khẩu.|A recovery code is shown once after sign-up: write it down in case you forget your password.
+Quên mật khẩu?|Forgot password?
+Có yêu cầu đặt lại mật khẩu tài khoản của bạn.|Someone asked to reset the password of your account.
+Xem ngay|Check now
 Hãy liên hệ người quản lý game.|Please contact the game operator.
 Ai được chơi?|Who may play?
 Chỉ người từ # tuổi.|Only people aged # and over.
@@ -154,7 +159,7 @@ Dữ liệu không hợp lệ|Invalid data
 Không có đơn này.|No such order.
 Ví đã quá lớn.|Your wallet is too large.
 `;
-for (const l of VH_TU.trim().split('\n')) { const i = l.indexOf('|'); enMap.set(l.slice(0, i), l.slice(i + 1)); }
+for (const l of VH_TU.trim().split('\n')) { const i = l.indexOf('|'); if (!enMap.has(l.slice(0, i))) enMap.set(l.slice(0, i), l.slice(i + 1)); } // tep g/ngu<ma>.js co the da nap truoc
 // g/en.js da dich trang truoc khi co cac dong tren: quet lai chu co san (tieng Anh; ngon ngu khac quet sau khi nap xong tep)
 if (NGU === 'en') {
   const d = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);

@@ -1,10 +1,12 @@
 // Ví khóa ở máy chủ (vi.js) và sổ cái (socai.js): chỉ ở DEV. Hai đường docs/danh-gia-he-thong.md đã thử được phải bị chặn.
 const test = require('node:test'), assert = require('node:assert'), fs = require('node:fs'), os = require('node:os'), path = require('node:path'), crypto = require('node:crypto'), { DatabaseSync } = require('node:sqlite'), { spawnSync } = require('node:child_process');
 const { create, setAdmin, blank } = require('../server.js'), { taoDev } = require('../dev.js'), VI = require('../vi.js'), ROOT = path.join(__dirname, '..'), doc = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
+// Windows: tep co so du lieu vua dong co the con bi giu mot luc. Chi bo qua dung ba ma loi nay va chi o buoc don thu muc tam
+const donTam = d => { try { fs.rmSync(d, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 }); } catch (e) { if (!['EPERM', 'EBUSY', 'ENOTEMPTY'].includes(e.code)) throw e; } };
 const MK = 'mat-khau-thu-1', ngay = () => new Date().toLocaleDateString('sv');
 async function mo(t, { dev = true, dir = fs.mkdtempSync(path.join(os.tmpdir(), 'vi-')) } = {}) {
   const app = (dev ? taoDev : create)({ dir, limits: { register: 1e5 } }); await new Promise(r => app.server.listen(0, '127.0.0.1', r)); let dong = false;
-  const tat = async () => { if (!dong) { dong = true; await app.close(); } }; t.after(async () => { await tat(); fs.rmSync(dir, { recursive: true, force: true }); });
+  const tat = async () => { if (!dong) { dong = true; await app.close(); } }; t.after(async () => { await tat(); donTam(dir); });
   const o = `http://127.0.0.1:${app.server.address().port}`;
   const khach = () => { let ck = ''; return async (m, p, b) => { const r = await fetch(`${o}/${p}`, { method: m, headers: { cookie: ck, origin: o, 'content-type': 'application/json' }, body: m === 'GET' ? undefined : JSON.stringify(b ?? {}) }); const s = r.headers.getSetCookie().map(x => x.split(';')[0]); if (s.length) ck = s.join('; '); const chu = await r.text(); let j; try { j = JSON.parse(chu); } catch {} return { status: r.status, j, chu }; }; };
   const vi = id => JSON.parse(app.q('SELECT w FROM players WHERE id = ?').get(id).w), ver = id => app.q('SELECT ver FROM players WHERE id = ?').get(id).ver;
@@ -82,6 +84,33 @@ test('sổ cái: mỗi lần đổi chip một dòng có lý do, chỉ ghi thêm
   assert.equal((await a('GET', `api/admin/socai/nguoi?id=${p.id}`)).j.dong[0].sau, p.vi().chip); assert.equal((await p.g('GET', 'api/admin/socai')).status, 401);
 });
 
+test('đối chiếu: ra đúng như cách đếm bằng SQL trên sổ bị phá; máy chủ đếm ở luồng phụ, không đứng', async t => {
+  const m = await mo(t), a = await m.quan(), { app } = m, { q, db } = app, ds = []; for (let i = 0; i < 5; i++) ds.push(await m.nguoi('nguoi_dc' + i, 1000 + i));
+  const them = db.prepare("INSERT INTO so_cai(at, pid, dv, so, lydo, ma, sau) VALUES(1, ?, 'chip', ?, ?, NULL, ?)"); db.exec('BEGIN');
+  const du = ds.map(p => p.vi().chip); for (let k = 0; k < 25000; k++) { const i = k % 5, n = k % 7 - 3; du[i] += n; them.run(ds[i].id, n, k % 9000 ? 'van:taixiu' : 'khong_ro', du[i]); }
+  ds.forEach((p, i) => q("UPDATE players SET w = json_set(w, '$.chip', ?) WHERE id = ?").run(du[i], p.id)); q('DELETE FROM so_cai_cho').run(); db.exec('COMMIT');
+  assert.deepEqual([app.soCai.doiChieu().lech, app.soCai.doiChieu().dut], [[], []]);
+  // Pha: sua mot dong o giua, xoa mot dong, doi vi, bo so du cua mot nguoi
+  db.exec('DROP TRIGGER so_cai_upd; DROP TRIGGER so_cai_del'); const giua = q('SELECT id FROM so_cai WHERE pid = ? AND dv = ? ORDER BY id LIMIT 1 OFFSET 2000');
+  q('UPDATE so_cai SET so = so + 5 WHERE id = ?').run(giua.get(ds[0].id, 'chip').id); q('DELETE FROM so_cai WHERE id = ?').run(giua.get(ds[1].id, 'chip').id + 5); q("DELETE FROM so_cai WHERE pid = ? AND dv = 'diem'").run(ds[2].id);
+  q("UPDATE players SET w = json_set(w, '$.chip', 9007199254740991) WHERE id = ?").run(ds[3].id); q("UPDATE players SET w = json_remove(json_set(w, '$.free', 7), '$.locked') WHERE id = ?").run(ds[4].id); q('DELETE FROM so_cai_cho').run();
+  const vi = { chip: "json_extract(p.w, '$.chip')", diem: "json_extract(p.w, '$.free') + json_extract(p.w, '$.paid') + COALESCE(json_extract(p.w, '$.locked'), 0)" }; // cach dem cu
+  const chuan = { dong: q('SELECT COUNT(*) n FROM so_cai').get().n, nguoi: 5,
+    lech: Object.entries(vi).flatMap(([dv, x]) => q(`SELECT p.id, p.name ten, '${dv}' dv, ${x} vi, COALESCE(s.so, 0) so FROM players p LEFT JOIN (SELECT pid, SUM(so) so FROM so_cai WHERE dv = '${dv}' GROUP BY pid) s ON s.pid = p.id WHERE s.so IS NULL OR s.so <> ${x} ORDER BY p.id LIMIT 100`).all()),
+    dut: q('SELECT id, pid, dv FROM (SELECT id, pid, dv, so, sau, LAG(sau, 1, 0) OVER (PARTITION BY pid, dv ORDER BY id) truoc FROM so_cai) WHERE truoc + so <> sau ORDER BY pid, dv, id LIMIT 100').all(),
+    khongRo: q("SELECT pid id, dv, COUNT(*) n, SUM(so) so FROM so_cai WHERE lydo = 'khong_ro' GROUP BY pid, dv ORDER BY MAX(id) DESC LIMIT 100").all(),
+    lyDo: q('SELECT dv, lydo, COUNT(*) n, TOTAL(MAX(so, 0)) vao, TOTAL(MAX(-so, 0)) ra FROM so_cai GROUP BY dv, lydo ORDER BY dv, lydo').all() };
+  const thuong = x => JSON.parse(JSON.stringify(x)); assert.deepEqual(thuong(app.soCai.doiChieu()), thuong(chuan));
+  assert.ok(chuan.dut.length >= 2 && chuan.khongRo.length && ['0chip', '1chip', '2diem', '3chip', '4diem'].every(k => chuan.lech.some(x => x.id === ds[k[0]].id && x.dv === k.slice(1))), JSON.stringify(chuan.lech));
+  // Duong quan tri: khong dem o luong chinh; hoi don dap thi chi them mot lan dem nua, ai cung nhan ket qua dung
+  await new Promise(r => setTimeout(r, 100)); // phan dem o tren chiem luong lau: de ket noi giu san da het han kip dong
+  const p0 = db.prepare; let quet = 0; db.prepare = s => { if (/FROM so_cai ORDER BY id$/.test(s)) quet++; return p0.call(db, s); };
+  const kq = await Promise.all(Array.from({ length: 6 }, () => a('GET', 'api/admin/socai').catch(e => { throw e.cause ?? e; }))); db.prepare = p0;
+  for (const r of kq) { assert.equal(r.status, 200); assert.deepEqual(r.j, thuong(chuan)); } assert.equal(quet, 0, 'máy chủ không quét cả sổ ở luồng chính');
+  // Vi vua bi sua thang, chua giao dich nao ghi so: lan hoi nay phai bao lech du no duoc ghi 'khong_ro' ngay sau do
+  q("UPDATE players SET w = json_set(w, '$.chip', ?) WHERE id = ?").run(du[2] + 55, ds[2].id); const r = (await a('GET', 'api/admin/socai')).j; assert.deepEqual(r.lech.filter(x => x.id === ds[2].id && x.dv === 'chip').map(x => x.vi - x.so), [55]);
+});
+
 test('mở lại dữ liệu DEV cũ: ví vào sổ bằng số dư đầu, ván dở của trình duyệt được trả chip một lần', async t => {
   let m = await mo(t); const p = await m.nguoi('nguoi_cu', 3000); m.app.qt; await m.tat();
   const db = new DatabaseSync(path.join(m.dir, 'omegavi.db')); // nhu ban truoc khi co so cai
@@ -93,6 +122,30 @@ test('mở lại dữ liệu DEV cũ: ví vào sổ bằng số dư đầu, ván
   const s = m.app.q('SELECT chip, cho, live, so_chip FROM so_du WHERE pid = ?').get(p.id); assert.equal(s.chip + s.cho + s.live, s.so_chip);
   await m.tat(); m = await mo(t, { dir: cu }); assert.equal(m.vi(p.id).chip, 3000); assert.equal(m.app.soCai.cua(p.id).filter(x => x.dv === 'chip').length, 2);
   const r = spawnSync(process.execPath, [path.join(ROOT, 'dev.js'), 'doichieu'], { encoding: 'utf8', env: { ...process.env, DEV_DATA: cu } }); assert.match(r.stdout, /tổng sổ khớp ví/);
+});
+
+test('Bầu Cua, Xóc Đĩa: nặn bát và lịch sử lưu được khi ví khóa; giá trị lạ, ván dở và chip thì không', async t => {
+  const { hopLuat } = require('../choi.js'), m = await mo(t), p = await m.nguoi('nguoi_nan', 1000), chip = p.vi().chip;
+  for (const k of ['bau', 'cua', 'tom', 'ca', 'ga', 'nai']) assert.ok(hopLuat('Object.keys(BC)').includes(k)); assert.equal(hopLuat('Object.keys(BC).length'), 6);
+  const bc = { done: true, ls: [['bau', 'cua', 'ca'], ['nai', 'nai', 'nai']] }, xd = { done: true, ls: [0, 1, 2, 3, 4] }, luu = live => p.luu({ live });
+  assert.equal((await p.luu({ xdNan: true, bcNan: true, live: { baucua: bc, xocdia: xd } })).status, 200);
+  assert.deepEqual([p.vi().xdNan, p.vi().bcNan, p.vi().live.baucua, p.vi().live.xocdia], [true, true, bc, xd]);
+  for (const x of [{ xdNan: 1 }, { bcNan: 'true' }, { bcNan: null }]) assert.equal((await p.luu(x)).status, 400, JSON.stringify(x));
+  const n = (k, v) => Array(k).fill(v), van = ['bau', 'cua', 'ca'];
+  for (const v of [{ done: false, ls: [1] }, { done: 1, ls: [1] }, { ls: [1] }, { done: true }, { done: true, ls: 'x' }, { done: true, ls: { 0: 1 } }, { done: true, ls: n(21, 1) }, { done: true, ls: [5] }, { done: true, ls: [-1] }, { done: true, ls: [1.5] }, { done: true, ls: ['1'] }, { done: true, ls: [null] }, { done: true, ls: [[1]] }, { done: true, ls: [1], bet: 5e6 }, { done: false, bet: 1e6, ls: [] }, { done: true, ls: [1], may: 1 }]) { assert.equal((await luu({ xocdia: v })).status, 200); assert.deepEqual(p.vi().live.xocdia, xd, JSON.stringify(v)); }
+  for (const v of [{ done: false, ls: [van] }, { done: true, ls: n(21, van) }, { done: true, ls: ['bau'] }, { done: true, ls: [['bau', 'cua']] }, { done: true, ls: [[...van, 'ga']] }, { done: true, ls: [['bau', 'cua', 'voi']] }, { done: true, ls: [['bau', 'cua', 'constructor']] }, { done: true, ls: [['bau', 'cua', ['ca']]] }, { done: true, ls: [['bau', 'cua', 1]] }, { done: true, ls: [van], back: 1e6 }]) { assert.equal((await luu({ baucua: v })).status, 200); assert.deepEqual(p.vi().live.baucua, bc, JSON.stringify(v)); }
+  await luu({ baucua: { done: true, ls: n(20, van) }, xocdia: { done: true, ls: n(20, 4) } }); assert.deepEqual([p.vi().live.baucua.ls.length, p.vi().live.xocdia.ls.length], [20, 20]);
+  assert.equal(p.vi().chip, chip); assert.equal(p.vi().played, 0); khop(m.app);
+});
+
+test('sảnh thật ở DEV: chơi Bầu Cua, Xóc Đĩa rồi mở lại trang thì còn lịch sử và ô Nặn bát', async () => {
+  const { mayTam, moSanh } = require('../dev/angian.js'), may = await mayTam('dev');
+  try {
+    const ng = await may.moi({ chip: 1e5 }), c = await moSanh(may, ng); c.run('w.xdNan = w.bcNan = true; save()');
+    for (let i = 0; i < 3; i++) for (const [tro, dat] of [['xocdia', "xdBets = { chan: 100 }"], ['baucua', "bets = { bau: 100 }"]]) { c.run(`${dat}; PLAY.${tro}()`); c.run("$('dlg').classList.contains = () => true; $('dlg').open = true"); c.bam('shake'); await c.yen(); await c.chay(9000); await c.yen(); }
+    await c.luu(); const w = ng.vi(); assert.equal(w.chip, 1e5, 'lưu lịch sử không kèm chip'); assert.deepEqual([w.live.xocdia, w.live.baucua], [c.live('xocdia'), c.live('baucua')]); assert.deepEqual([w.live.xocdia.ls.length, w.live.baucua.ls.length], [3, 3]);
+    const d = await moSanh(may, ng); assert.deepEqual([d.run('w.xdNan'), d.run('w.bcNan'), d.live('xocdia'), d.live('baucua')], [true, true, w.live.xocdia, w.live.baucua]); assert.equal(d.run('w.chip'), w.chip); assert.deepEqual([...c.loi, ...d.loi], []);
+  } finally { await may.dong(); }
 });
 
 test('sảnh thật ở DEV: nút Quay, Đổi điểm và lưu cài đặt chạy qua máy chủ; form đăng ký không hỏi chuyển chip', async () => {

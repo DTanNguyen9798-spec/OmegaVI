@@ -6,7 +6,7 @@ const G = [
   'anh.css', 'anh.js', 'audio.js', 'baicao.css', 'baicao.js', 'ban.css', 'ban.js', 'baucua.css', 'baucua.js', 'bay.css', 'bay.js', 'caothap.css',
   'caothe.css', 'caothe.js', 'demla.js', 'dohoa.css', 'dohoa.js', 'en.js', 'giaodien.css', 'hanhdong.css', 'khongoc.css', 'khongoc.js', 'leothap.css',
   'leothap.js', 'live.css', 'live.js', 'longho.css', 'luoi.css', 'luoi.js', 'net.js', 'ngang.css', 'nohu.css', 'nohu.js', 'phom.css', 'phom.js',
-  'phu.js', 'poker.css', 'poker.js', 'pokerdoi.css', 'pokerdoi.js', 'quangcao.css', 'quangcao.js', 'quay.css', 'quay.js', 'sanhqt.css', 'sanhqt.js',
+  'phu.js', 'poker.css', 'poker.js', 'pokerdoi.css', 'pokerdoi.js', 'quangcao.css', 'quangcao.js', 'quay.css', 'quay.js', 'loto.css', 'loto.js', 'sanhqt.css', 'sanhqt.js',
   'sanhsong.js', 'sicbo.css', 'sicbo.js', 'slot.css', 'slot.js', 'so.css', 'so.js', 'sukien.css', 'sukien.js', 'taixiu.css', 'taixiu.js', 'thabi.css',
   'thabi.js', 'thantai.css', 'thantai.js', 'thu.js', 'tienlen.css', 'tienlen.js', 'tile.js', 'trong.css', 'vongquay.css', 'vongquay.js',
   'vuontrai.css', 'vuontrai.js', 'xemthu.css', 'xemthu.js', 'xidach.css', 'xocdia.css', 'xocdia.js',
@@ -14,5 +14,5 @@ const G = [
   ...'zhcn zhtw hi es fr ar bn pt ru id ja de ko th nl pap'.split(' ').map(m => `ngu${m}.js`),
 ];
 // Ma chay o may chu, khong bao gio phat ra trinh duyet
-const MAYCHU = ['server.js', 'cauhinh.js', 'tep-live.js', 'phongthu.js', 'quantri.js', 'live.js', 'soi.js', 'maychoi.js'];
+const MAYCHU = ['server.js', 'cauhinh.js', 'tep-live.js', 'phongthu.js', 'quantri.js', 'live.js', 'soi.js', 'maychoi.js', 'saoluu.js', 'canhbao.js'];
 module.exports = { TRANG, G, MAYCHU };
