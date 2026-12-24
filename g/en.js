@@ -640,6 +640,7 @@ Thu được từ #x.|You can reel in from #x.
 Cơ hội dây còn tới mốc x là # / x; có ván đứt ngay ở #x.|The chance to reach x is # / x; some rounds snap at once at #x.
 Trần #x.|Cap #x.
 Đóng cửa sổ diều vẫn bay.|The kite keeps flying if you close the window.
+Hệ số nhận tính lúc máy chủ nhận được lệnh thu.|The multiplier is the one when the server receives your request.
 Ô tự thu cần số từ # trở lên, hoặc để trống|Auto reel needs a number from # up, or leave it empty
 Hàng # cột #: ô chưa lật|Row # column #: hidden
 Hàng # cột #: bẫy|Row # column #: trap
@@ -775,6 +776,47 @@ Mỗi viên chỉ tính một con, lưới bung chỉ là hình.|Each shot count
 Bấm Kéo lưới hoặc đóng trò để ghi mẻ vào lịch sử.|Tap Haul in or close the game to record the catch.
 Mẻ dở vẫn còn, bắn tiếp hoặc bấm Kéo lưới|Your catch is still open: keep shooting or tap Haul in
 Chạm vào cá để bắn|Tap a fish to shoot
+Vị trí của bạn|Your position
+Chọn sảnh|Choose hall
+Đổi Pháo|Use Cannon
+Súng thường|Standard gun
+miễn phí|free
+phí #|fee #
+Đã về súng thường|Back to the standard gun
+Đang dùng pháo|Cannon on
+Đang chờ máy chủ, súng tạm dừng|Waiting for the server, the gun is paused
+Giá pháo vừa đổi. Bấm Đổi Pháo lại để xem giá mới.|The cannon price just changed. Tap Use Cannon again to see the new price.
+Mức đạn này không còn trong sảnh. Đóng trò rồi mở lại.|This bet is no longer in the hall. Close the game and open it again.
+Chưa đổi sang pháo.|You have not switched to the cannon.
+mỗi viên # chip|# chips per shot
+Đổi sang pháo?|Switch to the cannon?
+Phí # chip, không hoàn.|Fee: # chips, non-refundable.
+Mỗi viên trừ x# mức đạn, tỉ lệ bắt x#, bắn chậm hơn # lần.|Each shot costs x# the bet, catch chance x#, # times slower.
+Đổi, trừ # chip|Switch for # chips
+Thôi|Cancel
+Không đủ chip để đổi pháo: phí #, bạn còn #.|Not enough chips for the cannon: the fee is #, you have #.
+Không đủ chip để đổi pháo.|Not enough chips for the cannon.
+Chọn sảnh có mức đạn nhỏ hơn hoặc|Pick a hall with smaller shots or
+Phí đổi pháo # chip.|Cannon fee # chips.
+Mọi mức đạn bắn cùng một nhịp.|Every bet fires at the same rate.
+Tỉ lệ bắt #% · Pháo #%|Catch chance #% · Cannon #%
+Pháo #%|Cannon #%
+Pháo|Cannon
+Phí mỗi lần đổi sang pháo: # chip.|Fee each time you switch to the cannon: # chips.
+Phí không hoàn khi về súng thường hoặc rời bàn.|The fee is not refunded when you switch back or leave the table.
+Mỗi viên pháo trừ x# mức đạn.|Each cannon shot costs x# the bet.
+Tỉ lệ bắt nhân x#, cao nhất #%.|Catch chance is multiplied by #, up to #%.
+Pháo bắn chậm hơn # lần.|The cannon fires # times slower.
+Tiền thắng vẫn là mức đạn nhân hệ số của cá.|Wins are still the bet times the fish's multiplier.
+Viên trượt được hoàn đúng số chip đã trừ.|A missed shot refunds exactly what it cost.
+Trả về lý thuyết mỗi viên pháo trúng cá, chưa tính phí đổi: #%.|Theoretical return per cannon hit, before the switching fee: #%.
+Trả về lý thuyết mỗi viên pháo trúng cá, chưa tính phí đổi: từ #% đến #% tùy loài.|Theoretical return per cannon hit, before the switching fee: #% to #% depending on species.
+Mỗi viên súng thường tốn đúng mức đã chọn, viên pháo tốn theo giá ghi trong cẩm nang.|Standard shots cost the amount you picked; cannon shots cost the price in the guide.
+Sảnh Thường|Regular Hall
+Sảnh Lớn|Grand Hall
+đạn # chip|# chips per shot
+đạn #|# per shot
+Các sảnh chỉ khác nhau ở mức đạn, hệ số và tỉ lệ bắt như nhau.|Halls differ only in bet per shot; multipliers and catch rates are the same.
 Không nối được máy chủ|Cannot reach the server
 Tiến độ vừa được cập nhật ở nơi khác.|Your progress was just updated elsewhere.
 Đã nạp bản mới nhất.|The latest version is loaded.
