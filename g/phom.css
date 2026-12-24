@@ -64,3 +64,22 @@ dialog.g-phom{width:min(96vw,720px)}
 .g-phom .pm-stock .pc{margin-bottom:6px}
 .g-phom .pm-me:empty:before{content:"";}
 .g-phom .pm-me .pm-pile:empty:before{content:"Bài bạn đánh hiện ở đây";font-size:12px;line-height:30px;color:#c9f5e0aa}
+/* Dien thoai xoay ngang: thu ban cho lot man, thay du noc bai va bai cua minh */
+@media(max-height:500px) and (orientation:landscape) and (min-width:600px){
+  .g-phom .pm-seat:nth-child(1),.g-phom .pm-seat:nth-child(3){margin-top:0}
+  .g-phom .pm-seat{gap:1px;padding:1px 2px}
+  .g-phom .pm-seat b{font-size:13px}
+  .g-phom .pm-seat small{font-size:11px}
+  .g-phom .pm-ava{width:42px;height:42px;margin:-2px 0}
+  .g-phom .pm-mini{width:22px;height:30px;font-size:12px}
+  .g-phom .pm-mid{margin:2px 0 0}
+  .g-phom .pm-mid .pc{width:40px}
+  .g-phom .pm-last i{width:40px;height:56px}
+  .g-phom .pm-hello{padding:20px 0}
+  /* het van: bai con lai xep chong, bang diem hai cot */
+  .g-phom .pm-res{display:grid;grid-template-columns:1fr 1fr;gap:3px 6px;max-width:none;margin:3px 0}
+  .g-phom .pm-res li{margin:0;padding:0 8px;font-size:12px;white-space:nowrap}
+  .g-phom .pm-felt:has(.pm-res) .pm-mini{width:19px;height:26px;font-size:11px}
+  .g-phom .pm-felt:has(.pm-res) .pm-mini i{font-size:11px}
+  .g-phom .pm-left .pm-mini+.pm-mini{margin-left:-10px}
+}

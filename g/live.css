@@ -23,6 +23,7 @@
 dialog.g-live[open]{width:100vw;max-width:none;height:100dvh;max-height:none;padding:0;border:0;border-radius:0;overflow:hidden;background:#0b0705;animation:none}
 dialog.g-live[open] #body{max-width:none;height:100%}
 .g-live #close{top:max(6px,env(safe-area-inset-top));right:8px;width:34px;height:34px;font-size:22px;background:#1b120dcc;border:1px solid #d9b36a;box-shadow:none;color:#f6dca0}
+.g-live #close:after{content:"";position:absolute;inset:-5px}
 .lvr{--v:#d9b36a;--vs:#f6dca0;isolation:isolate;position:relative;height:100%;display:grid;grid:auto minmax(150px,1fr) auto auto/minmax(0,1fr);color:#f4ead6;font-variant-numeric:tabular-nums}
 .lvr button{touch-action:manipulation}
 .lvr p{margin:0}
@@ -164,7 +165,7 @@ dialog.g-live[open] #body{max-width:none;height:100%}
 .lv-chip [aria-pressed=true]{transform:translateY(-4px) scale(1.08);outline:2px solid var(--vs);outline-offset:1px}
 .lv-nut{display:flex;align-items:center;gap:6px;min-width:0}
 .lv-nut span{display:none}
-.lv-nut button,.lv-nap button{height:36px;padding:0 10px;border-radius:8px;border:1px solid var(--v);font-size:13.5px;font-weight:700;white-space:nowrap;color:var(--vs);background:#1b120d}
+.lv-nut button,.lv-nap button{height:40px;padding:0 10px;border-radius:8px;border:1px solid var(--v);font-size:13.5px;font-weight:700;white-space:nowrap;color:var(--vs);background:#1b120d}
 .lv-nut button:disabled{opacity:.4}
 
 /* Mang chip vao ban */
@@ -193,7 +194,8 @@ dialog.g-live[open] #body{max-width:none;height:100%}
   .lvb-xd .lvo{height:min(20vh,84px)}.lvb-xd .to{height:min(26vh,110px)}
   .lvb-ro{grid-template-columns:repeat(14,1fr);grid-auto-rows:min(14vh,56px)}.lvb-ro .lvo{grid-area:var(--h)}
 }
-@media(min-aspect-ratio:1/1) and (max-height:480px){.lv-ds ul{grid-template-columns:1fr}.lv-san{--x:0}.lvb-sb{min-height:178px}.lv-gio{width:56px;height:56px;top:44px}.lv-minh{top:44px}.lv-gio b{font-size:20px}.lv-gio small{bottom:9px;font-size:8.5px}}
+/* hang chip cuon ngang rieng de nut Dat lai, Xoa luon trong man */
+@media(min-aspect-ratio:1/1) and (max-height:480px){.lv-chip{flex:0 1 auto;min-width:0;overflow-x:auto;scrollbar-width:none;margin:-9px 0 -4px;padding:9px 4px 4px}.lv-chip button,.lv-nut{flex:none}.lv-ds ul{grid-template-columns:1fr}.lv-san{--x:0}.lvb-sb{min-height:178px}.lv-gio{width:56px;height:56px;top:44px}.lv-minh{top:44px}.lv-gio b{font-size:20px}.lv-gio small{bottom:9px;font-size:8.5px}}
 @media(min-width:1000px) and (min-height:620px){
   .lvr{grid:minmax(220px,1fr) auto/minmax(0,1fr) 292px}
   .lv-san{grid-area:1/1}.lv-duoi{grid-area:2/1;display:block;padding:0 18px 14px}

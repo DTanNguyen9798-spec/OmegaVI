@@ -28,7 +28,7 @@ dialog.g-duathu{width:min(96vw,620px);padding:10px 8px;border:2px solid #a9813c;
   dialog.g-duathu{width:min(98vw,900px);padding:6px 10px}
   #dlg.g-duathu #body{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);grid-auto-rows:min-content;column-gap:10px;align-content:start;align-items:start}
   #dlg.g-duathu #body>.rule,#dlg.g-duathu #body>p{grid-column:1/-1}
-  .g-duathu .dt-phai{padding-top:40px}
+  .g-duathu .dt-phai{padding-top:48px}
   .g-duathu h2{font-size:18px;margin:0}
   .g-duathu .dt-san{height:calc(100vh - 124px);max-height:270px}
   .g-duathu .dt-cua canvas{height:34px}
