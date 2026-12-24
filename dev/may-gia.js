@@ -31,7 +31,7 @@
   let p; // dong "players" cua lan goi dang chay
   const luu = () => { try { localStorage.setItem(KHO, JSON.stringify(van)); } catch {} };
   const q = sql => ({
-    all: () => sql.startsWith('PRAGMA table_info') ? [{ name: 'cb' }, { name: 'van' }, { name: 'hu' }] : la(sql),
+    all: () => sql.startsWith('SELECT truoc FROM sanh_so') ? [] : sql.startsWith('PRAGMA table_info') ? [{ name: 'cb' }, { name: 'van' }, { name: 'hu' }] : la(sql),
     get: (a, b, c) => {
       if (sql.startsWith('SELECT g FROM choi_do')) { const h = van[b]; return h && h[0] === c ? { g: h[1] } : undefined; }
       if (sql.startsWith('SELECT * FROM choi_van')) return lichSu.get(b);

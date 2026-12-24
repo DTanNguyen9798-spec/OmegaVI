@@ -52,6 +52,14 @@ test('máy chủ giả chạy choi.js cho mọi trò; ví khớp, ván dở còn
   const lai = await g2.dat('caothap', { viec: 'mo', muc: 100 }); assert.equal(lai.kq.lai, 1); assert.equal(g2.w.chip, g.w.chip);
 });
 
+test('mức đặt ngoài sảnh quản trị đặt: máy chủ giả từ chối bằng lời của choi.js, không trừ chip', async t => {
+  const ra = path.join(tam(t), 'goi'); dongGoi(ra);
+  const g = trang(ra);
+  g.ctx.CFG.sanh = { taixiu: JSON.parse(g.L(`JSON.stringify(Object.fromEntries(SANH.taixiu.map(s => [s.id, s.muc])))`)) };
+  const chip = g.w.chip, r = await g.dat('taixiu', { cua: 'tai', muc: 1234567 });
+  assert.equal(r.status, 400); assert.match(r.error, /không còn trong sảnh/); assert.equal(g.w.chip, chip);
+});
+
 test('kịch bản đọc cửa đang đặt: tờ Lô Tô của người chơi', async t => {
   const ra = path.join(tam(t), 'goi'); dongGoi(ra);
   const g = trang(ra, new Map(), { loto: 'truot' }), to = JSON.parse(g.L('JSON.stringify(loTaoTo())'));
