@@ -1091,7 +1091,7 @@ Tới bạn chặn|Bo turno pa bati
 Bạn được đánh tự do|Hunga loke bo ke
 Vòng mới|Ronda di karta nobo
 Xếp số|Ordená pa balor
-Xếp bộ|Kombinashon
+Xếp bộ|Combo
 Gợi ý|Konseho
 Bốn nhà cùng góp #, về nhất nhận # chip.|Kuater hungadó ta pone # kada un; e promé ta haña # chip.
 Hũ #|Pòt #
@@ -2097,4 +2097,128 @@ Nổ hũ: bạn nhận thêm # chip.|Jackpot: bo a haña # chip èkstra.
 Bàn Casino Live cùng tên áp cùng mức nổ hũ này.|E mesa ku mesun nòmber den Casino na bibo ta usa e mesun jackpot.
 Vượt giới hạn thua mỗi ngày bạn đã đặt: # chip.|Riba e límite di pèrdida pa dia ku bo a pone: # chip.
 Hôm nay bạn còn được thua # chip, lệnh này có thể thua #.|Awe bo por pèrdè # chip mas; e apuesta aki por pèrdè #.
+Lỗi #|Eror #
+Trình duyệt chỉ cho tính khi mở bằng localhost hoặc HTTPS.|E browser ta permití e kálkulo aki solamente ku localhost òf HTTPS.
+Đã mở hạt: kiểm được|Simia revelá: por kontrolá
+VÁN BỊ ÉP: kết quả do quản trị sắp, không phải ngẫu nhiên|RONDA FORSÁ: un atministradó a pone e resultado, no ta na suerte
+Đang chơi: hạt chưa mở|Ta hungando: simia no revelá ainda
+Ván cũ, không có cam kết|Ronda bieu, sin kompromiso
+Ván bị ngắt: đã hoàn chip, không rút kết quả|Ronda interumpí: chip debolbé, ningun resultado saká
+Cam kết và hạt của bạn khớp với bản máy này lưu lúc đặt.|E kompromiso i bo simia ta kuadra ku e kopia ku e aparato aki a warda ora bo a apostá.
+KHÔNG KHỚP VỚI BẢN MÁY NÀY LƯU LÚC ĐẶT: cam kết hoặc hạt trong biên lai đã khác lúc bạn đặt.|NO TA KUADRA KU E KOPIA WARDÁ RIBA E APARATO AKI: e kompromiso òf simia riba e resibu ta diferente for di ora bo a apostá.
+Đừng tin kết quả kiểm lại của ván này.|No konfia e kontrol nobo di e ronda aki.
+Không đối chiếu được: máy này không có bản lưu cam kết của ván (đặt ở máy khác, ván đã cũ, hoặc đã xóa dữ liệu trang).|No por kompará: e aparato aki no tin e kompromiso di e ronda (apostá ku otro aparato, ronda bieu, òf dato di e sitio kitá).
+Nếu máy chủ đổi hạt sau ván thì trang này không phát hiện được.|Si e server a kambia e simia despues di e ronda, e página aki no por ripará.
+Kết quả tính lại khác kết quả ghi trong biên lai.|E resultado kalkulá di nobo ta diferente for di esun riba e resibu.
+Tiền trả: tính lại ra #, biên lai ghi #.|Pago: kalkulá di nobo #, resibu ta bisa #.
+Nổ hũ: tính lại ra #, biên lai ghi #.|Jackpot: kalkulá di nobo #, resibu ta bisa #.
+Tiền đặt: tính lại ra #, biên lai ghi #.|Apuesta: kalkulá di nobo #, resibu ta bisa #.
+Mức trả ghi trong biên lai khác mức màn chơi gửi lúc đặt, hoặc không hợp lệ.|E nivel di pago riba e resibu ta diferente for di esun ku e wega a manda ku e apuesta, òf no ta válido.
+Dãy số không đúng thứ tự hoặc số lượng mà luật trò cần.|E numbernan no tin e òrdu òf kantidat ku e reglanan ta eksigí.
+Lệnh hoặc kết quả trong biên lai không chạy được theo luật trò.|E hugadanan òf resultado riba e resibu no ta posibel segun e reglanan.
+Chưa tính lại được trò này: kết quả và tiền trả chưa được kiểm.|E wega aki no por ser kalkulá di nobo ainda: resultado i pago no ta kontrolá.
+Không đủ dữ liệu để tính lại: biên lai chỉ ghi phần đầu của ván dài.|No tin sufisiente dato pa kalkulá: e resibu tin solamente kuminsamentu di un ronda largu.
+Không đủ dữ liệu để tính lại: biên lai của ván này không ghi mức trả lúc mở ván.|No tin sufisiente dato pa kalkulá: e resibu aki no tin e nivel di pago na kuminsamentu di e ronda.
+Không chạy được phần tính lại trên máy này: kết quả và tiền trả chưa được kiểm.|No por a kalkulá di nobo riba e aparato aki: resultado i pago no ta kontrolá.
+KHÔNG KHỚP: tính lại theo luật trò thì khác biên lai.|NO TA KUADRA: kalkulá di nobo segun e reglanan ta diferente for di e resibu.
+Kết quả tính lại|Resultado kalkulá di nobo
+Mã trò trên máy chủ đã đổi từ lúc mở ván này, nên chỗ khác có thể do luật đổi.|E kódigo di e wega riba e server a kambia despues ku e ronda a habri, pues e diferensia por ta pa motibu di un kambio di regla.
+Hạt hoặc dãy số sai nên phần tính lại theo luật trò không có giá trị.|E simia òf e numbernan ta robes, pues kalkulá di nobo no ta prueba nada.
+Tính lại theo luật trò: kết quả và nổ hũ khớp, tiền trả nằm trong khoảng cho phép.|Kalkulá di nobo segun e reglanan: resultado i jackpot ta kuadra, pago ta denter di e rango permití.
+Tính lại theo luật trò: kết quả, tiền trả và nổ hũ đều khớp với biên lai.|Kalkulá di nobo segun e reglanan: resultado, pago i jackpot tur ta kuadra ku e resibu.
+Bàn Live làm tròn chip lẻ ngoài dãy số: tiền trả đúng từ # đến #.|Mesa na bibo ta rondoná frakshon di chip pafó di e seri: e pago korekto ta di # te #.
+Lúc thu dây tính theo đồng hồ máy chủ, trang này không kiểm được.|E momentu di rekohé e liña ta usa oloshi di e server, e página aki no por kontrolá esei.
+Phần tính lại dùng cược ghi trong biên lai: hãy xem đó có đúng là cược bạn đã đặt.|E kálkulo ta usa e apuesta riba e resibu: wak si ta di bèrdat bo apuesta.
+Bảng trả áp cho ván này (tỉ lệ trả trung bình)|Tabèl di pago di e ronda aki (retorno promedio)
+Mã ván|ID di ronda
+Đặt #, nhận #, trong đó nổ hũ #.|Apuesta #, risibí #, inkluso un jackpot di #.
+Đặt #, nhận #.|Apuesta #, risibí #.
+Đặt #, lãi #.|Apuesta #, ganashi #.
+Đặt #, lỗ #.|Apuesta #, pèrdida #.
+Lãi lỗ ở ví bàn Live: +#.|Balanse den portamoni di e mesa na bibo: +#.
+Lãi lỗ ở ví bàn Live: -#.|Balanse den portamoni di e mesa na bibo: -#.
+Sổ cái: +#.|Buki mayor: +#.
+Sổ cái: -#.|Buki mayor: -#.
+Sổ cái: +#, số dư sau #.|Buki mayor: +#, saldo despues #.
+Sổ cái: -#, số dư sau #.|Buki mayor: -#, saldo despues #.
+Sổ bàn Live khớp với ván.|E buki di e mesa na bibo ta kuadra ku e ronda.
+SỔ BÀN LIVE KHÔNG KHỚP VỚI VÁN.|E BUKI DI E MESA NA BIBO NO TA KUADRA KU E RONDA.
+Sổ cái khớp với ván.|E buki mayor ta kuadra ku e ronda.
+SỔ CÁI KHÔNG KHỚP VỚI VÁN.|E BUKI MAYOR NO TA KUADRA KU E RONDA.
+Casino Live giữ chip ở ví bàn, không ghi từng ván vào sổ cái.|Casino na bibo ta warda chip den portamoni di e mesa i no ta skirbi kada ronda den e buki mayor.
+Không có dòng sổ: ván hoà vốn, số dư không đổi.|No tin entrada: e ronda a keda igual i e saldo no a kambia.
+Ván dài # lượt: phần sổ cái và phần cược chỉ liệt kê # lượt đầu.|Ronda largu di # hugada: e buki i e apuestanan ta mustra solamente e promé #.
+Tổng tiền ở trên tính đủ cả ván.|E totalnan ariba ta kubri henter e ronda.
+Cam kết máy này đã lưu lúc đặt|Kompromiso wardá riba e aparato aki ora bo a apostá
+Hạt máy này đã lưu lúc đặt|Simia wardá riba e aparato aki ora bo a apostá
+Cam kết|Kompromiso
+Hạt máy chủ|Simia di e server
+Hạt máy chủ: chưa mở.|Simia di e server: no revelá ainda.
+Hạt của bạn|Bo simia
+Hạt của bạn: không góp.|Bo simia: no agregá.
+Hạt của cả bàn|Simia di henter e mesa
+Hạt của cả bàn: không ai góp.|Simia di henter e mesa: ningun hende no a agregá.
+Hạt của cả bàn: chưa mở.|Simia di henter e mesa: no revelá ainda.
+Bạn nhận cam kết trước khi đặt: có.|Bo a risibí e kompromiso promé ku apostá: sí.
+Bạn nhận cam kết trước khi đặt: không.|Bo a risibí e kompromiso promé ku apostá: nò.
+Mức trả lúc mở ván: mặc định của trò.|Nivel di pago na kuminsamentu: esun normal di e wega.
+Mức trả lúc mở ván: quản trị đặt #%.|Nivel di pago na kuminsamentu: un atministradó a pone #%.
+Nổ hũ lúc mở ván: cơ hội #/#, thưởng # lần tiền đặt.|Jackpot na kuminsamentu: chèns #/#, ta paga # biaha e apuesta.
+Nổ hũ lúc mở ván: tắt.|Jackpot na kuminsamentu: kòrtá.
+Lượt rút nổ hũ của bạn là số thứ # trong dãy, ra # trong # số tính từ #.|Bo sorteo di jackpot ta number # den e seri; a sali # for di # number kontá for di #.
+Ra # là trúng.|Si sali #, bo ta gana.
+Kiểm lại trên máy này|Kontrolá di nobo riba e aparato aki
+Hạt đúng với cam kết ghi trong biên lai.|E simia ta kuadra ku e kompromiso riba e resibu.
+HẠT KHÔNG ĐÚNG VỚI CAM KẾT GHI TRONG BIÊN LAI.|E SIMIA NO TA KUADRA KU E KOMPROMISO RIBA E RESIBU.
+# số KHÔNG khớp.|# number NO ta kuadra.
+# số ngẫu nhiên tính lại đều khớp (mẻ dài, chỉ ghi phần đầu).|# number na suerte kalkulá di nobo, tur ta kuadra (redu largu, solamente e kuminsamentu ta anotá).
+# số ngẫu nhiên tính lại đều khớp.|# number na suerte kalkulá di nobo, tur ta kuadra.
+HẠT CỦA BẠN KHÔNG CÓ TRONG HẠT CỦA VÁN.|BO SIMIA NO TA DEN E SIMIA DI E RONDA.
+Hạt của bạn có trong hạt của ván.|Bo simia ta den e simia di e ronda.
+Hạt của người khác bạn không kiểm được.|Bo no por kontrolá e simianan di otro hungadó.
+Các số theo thứ tự rút (số trong khoảng # tới n−#)|Numbernan den òrdu di sorteo (kada un di # te n−#)
+Bộ bài sau khi xáo (máy chủ chia từ bộ này)|E karta despues di bruha (e server ta parti for di nan)
+Hãy đăng nhập ở sảnh rồi mở lại trang này.|Drenta bo kuenta den e lobby i habri e página aki di nobo.
+Cược tối đa mỗi ván (chip)|Apuesta máksimo pa ronda (chip)
+Tổng cược tối đa mỗi ngày (chip)|Total máksimo di apuesta pa dia (chip)
+Thua tối đa mỗi ngày (chip)|Pèrdida máksimo pa dia (chip)
+Thời gian chơi tối đa mỗi ngày (phút)|Tempu máksimo di hunga pa dia (minüt)
+Giới hạn của tôi|Mi límitenan
+Hôm nay: đã cược # chip, đang lời # chip, chơi khoảng # phút.|Awe: apostá # chip, ganashi # chip, hungá mas o ménos # minüt.
+Hôm nay: đã cược # chip, đang thua # chip, chơi khoảng # phút.|Awe: apostá # chip, pèrdida # chip, hungá mas o ménos # minüt.
+Siết giới hạn áp ngay; nới hoặc bỏ phải chờ # ngày.|Un límite mas strikto ta bira aktivo mesora; hisa òf kita un límite ta dura # dia.
+Máy chủ chặn đặt thêm, ván đang dở vẫn chơi nốt được.|E server ta blòkia apuesta nobo, pero bo por kaba e ronda ku ta andando.
+Thời gian tính giữa các lần cược cách nhau không quá # phút.|Tempu ta konta entre apuestanan ku no mas ku # minüt entre nan.
+Số thua là chip đã đặt trừ chip các ván trả lại trong ngày.|Pèrdida ta loke bo a apostá ménos loke e rondanan a debolbé e dia ei.
+Chip trong ván đang dở tính như đã thua cho tới khi ván xong.|Chip den un ronda no kabá ta konta komo pèrdí te ora e ronda kaba.
+Nổ hũ, quà và mã không tính là thắng.|Jackpot, regalo i kódigo no ta konta komo ganashi.
+không giới hạn|sin límite
+Đang chờ: #, áp từ #:#:# #/#/#|Pendiente: #, ta bira aktivo #:#:# #/#/#
+Đang chờ: bỏ giới hạn, áp từ #:#:# #/#/#|Pendiente: kita e límite, ta bira aktivo #:#:# #/#/#
+Hủy yêu cầu này, giữ mức đang áp|Kanselá e petishon aki i tene e límite aktual
+Lưu giới hạn|Warda límite
+Tự khóa đặt cược|Blòkia bo mes di apostá
+Đang khóa tới #:#:# #/#/#.|Blòkiá te #:#:# #/#/#.
+# tháng|# luna
+# năm|# aña
+Tự khóa|Blòkia mi
+Đã khóa thì không ai mở sớm được, kể cả quản trị.|Unabes blòkiá, ningun hende no por habri esaki mas trempan, ni un atministradó.
+Khóa?|Blòkia?
+Ván của tôi (DEV)|Mi rondanan (DEV)
+← Về sảnh|← Bèk na lobby
+Ván của tôi|Mi rondanan
+Biên lai từng ván|Resibu di kada ronda
+Tiền lấy từ sổ cái.|E montantenan ta bini for di e buki mayor.
+Giữ # ngày.|Ta wòrdu wardá # dia.
+Trước ván máy chủ công bố cam kết, là SHA-# của hạt bí mật.|Promé ku e ronda e server ta publiká un kompromiso, e SHA-# di un simia sekreto.
+Trình duyệt góp thêm hạt của bạn, xong ván máy chủ mới mở hạt.|Bo browser ta agregá bo mes simia, i e server ta revelá di dje solamente despues di e ronda.
+Ở Casino Live cả bàn chung một hạt máy chủ, hạt khách là hạt của mọi người đặt gộp lại: bạn chỉ kiểm được hạt của mình có trong đó.|Den Casino na bibo henter e mesa ta kompartí un simia di server, i e simia di kliente ta uni esnan di tur ku a apostá: bo por kontrolá solamente ku esun di bo ta aden.
+Nút Kiểm lại tính ngay trên máy bạn: dãy số từ hạt, rồi kết quả, tiền trả và nổ hũ theo đúng luật của trò.|E boton di kontrolá di nobo ta kalkulá riba bo mes aparato: e numbernan for di e simia, despues resultado, pago i jackpot segun e reglanan di e wega.
+Trò chưa tính lại được thì trang ghi rõ.|Si un wega no por ser kalkulá di nobo ainda, e página ta bisa esei.
+Phần này không chứng minh tỉ lệ trả tốt và không thay được kiểm định.|Esaki no ta prueba ku e retorno ta bon i no ta remplasá un kontrol sertifiká.
+Xem thêm|Mustra mas
+Không tìm thấy|No hañá
+Không có biên lai này.|E resibu aki no ta eksistí.
+Có bản mới, tải lại trang|Tin un vershon nobo, rekargá e página
+Tải lại|Rekargá
 `);

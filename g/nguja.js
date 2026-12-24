@@ -2097,4 +2097,128 @@ Nổ hũ: bạn nhận thêm # chip.|ジャックポット：# チップを追�
 Bàn Casino Live cùng tên áp cùng mức nổ hũ này.|同名のライブカジノのテーブルにも同じジャックポットが適用されます。
 Vượt giới hạn thua mỗi ngày bạn đã đặt: # chip.|設定した1日の負け上限を超えます：# チップ。
 Hôm nay bạn còn được thua # chip, lệnh này có thể thua #.|今日の残りの負け枠は # チップ、この賭けの最大の負けは # です。
+Lỗi #|エラー #
+Trình duyệt chỉ cho tính khi mở bằng localhost hoặc HTTPS.|この計算は localhost または HTTPS で開いた場合のみブラウザが許可します。
+Đã mở hạt: kiểm được|シード公開済み：検証できます
+VÁN BỊ ÉP: kết quả do quản trị sắp, không phải ngẫu nhiên|強制された回：結果は管理者が設定したもので、無作為ではありません
+Đang chơi: hạt chưa mở|プレイ中：シードは未公開
+Ván cũ, không có cam kết|古い回のためコミットメントなし
+Ván bị ngắt: đã hoàn chip, không rút kết quả|中断された回：チップは返却、結果の抽選なし
+Cam kết và hạt của bạn khớp với bản máy này lưu lúc đặt.|コミットメントとあなたのシードは、賭けた時にこの端末が保存した控えと一致します。
+KHÔNG KHỚP VỚI BẢN MÁY NÀY LƯU LÚC ĐẶT: cam kết hoặc hạt trong biên lai đã khác lúc bạn đặt.|賭けた時にこの端末が保存した控えと一致しません：明細のコミットメントまたはシードが異なります。
+Đừng tin kết quả kiểm lại của ván này.|この回の再検証結果は信用しないでください。
+Không đối chiếu được: máy này không có bản lưu cam kết của ván (đặt ở máy khác, ván đã cũ, hoặc đã xóa dữ liệu trang).|照合できません：この端末にこの回のコミットメントがありません（別の端末で賭けた、古い回、またはサイトデータを削除）。
+Nếu máy chủ đổi hạt sau ván thì trang này không phát hiện được.|回の後にサーバーがシードを変えた場合、このページでは検出できません。
+Kết quả tính lại khác kết quả ghi trong biên lai.|再計算の結果が明細の記録と異なります。
+Tiền trả: tính lại ra #, biên lai ghi #.|払い戻し：再計算は #、明細は #。
+Nổ hũ: tính lại ra #, biên lai ghi #.|ジャックポット：再計算は #、明細は #。
+Tiền đặt: tính lại ra #, biên lai ghi #.|賭け金：再計算は #、明細は #。
+Mức trả ghi trong biên lai khác mức màn chơi gửi lúc đặt, hoặc không hợp lệ.|明細の払い戻し設定が、賭けた時にゲーム画面が送ったものと違うか、無効です。
+Dãy số không đúng thứ tự hoặc số lượng mà luật trò cần.|数字の順序または個数がゲームのルールに合いません。
+Lệnh hoặc kết quả trong biên lai không chạy được theo luật trò.|明細の操作または結果はゲームのルールでは成り立ちません。
+Chưa tính lại được trò này: kết quả và tiền trả chưa được kiểm.|このゲームはまだ再計算できません：結果と払い戻しは未検証です。
+Không đủ dữ liệu để tính lại: biên lai chỉ ghi phần đầu của ván dài.|再計算のデータが足りません：明細には長い回の最初の部分しかありません。
+Không đủ dữ liệu để tính lại: biên lai của ván này không ghi mức trả lúc mở ván.|再計算のデータが足りません：この明細には開始時の払い戻し設定がありません。
+Không chạy được phần tính lại trên máy này: kết quả và tiền trả chưa được kiểm.|この端末では再計算を実行できませんでした：結果と払い戻しは未検証です。
+KHÔNG KHỚP: tính lại theo luật trò thì khác biên lai.|不一致：ゲームのルールで再計算すると明細と異なります。
+Kết quả tính lại|再計算の結果
+Mã trò trên máy chủ đã đổi từ lúc mở ván này, nên chỗ khác có thể do luật đổi.|この回の開始後にサーバーのゲームコードが変わったため、違いはルール変更によるものかもしれません。
+Hạt hoặc dãy số sai nên phần tính lại theo luật trò không có giá trị.|シードまたは数字が誤っているため、ルールによる再計算には意味がありません。
+Tính lại theo luật trò: kết quả và nổ hũ khớp, tiền trả nằm trong khoảng cho phép.|ゲームのルールで再計算：結果とジャックポットは一致、払い戻しは許容範囲内です。
+Tính lại theo luật trò: kết quả, tiền trả và nổ hũ đều khớp với biên lai.|ゲームのルールで再計算：結果、払い戻し、ジャックポットはすべて明細と一致します。
+Bàn Live làm tròn chip lẻ ngoài dãy số: tiền trả đúng từ # đến #.|ライブテーブルは端数のチップを数列の外で丸めます：正しい払い戻しは # から # です。
+Lúc thu dây tính theo đồng hồ máy chủ, trang này không kiểm được.|糸を巻く時刻はサーバーの時計によるため、このページでは検証できません。
+Phần tính lại dùng cược ghi trong biên lai: hãy xem đó có đúng là cược bạn đã đặt.|再計算には明細の賭けを使います：本当に自分の賭けか確認してください。
+Bảng trả áp cho ván này (tỉ lệ trả trung bình)|この回の払い戻し表（平均還元率）
+Mã ván|回の ID
+Đặt #, nhận #, trong đó nổ hũ #.|賭け #、受取 #、うちジャックポット #。
+Đặt #, nhận #.|賭け #、受取 #。
+Đặt #, lãi #.|賭け #、利益 #。
+Đặt #, lỗ #.|賭け #、損失 #。
+Lãi lỗ ở ví bàn Live: +#.|ライブテーブル財布の収支：+#。
+Lãi lỗ ở ví bàn Live: -#.|ライブテーブル財布の収支：-#。
+Sổ cái: +#.|台帳：+#。
+Sổ cái: -#.|台帳：-#。
+Sổ cái: +#, số dư sau #.|台帳：+#、その後の残高 #。
+Sổ cái: -#, số dư sau #.|台帳：-#、その後の残高 #。
+Sổ bàn Live khớp với ván.|ライブテーブルの台帳はこの回と一致します。
+SỔ BÀN LIVE KHÔNG KHỚP VỚI VÁN.|ライブテーブルの台帳がこの回と一致しません。
+Sổ cái khớp với ván.|台帳はこの回と一致します。
+SỔ CÁI KHÔNG KHỚP VỚI VÁN.|台帳がこの回と一致しません。
+Casino Live giữ chip ở ví bàn, không ghi từng ván vào sổ cái.|ライブカジノはチップをテーブルの財布で管理し、回ごとに台帳へは記録しません。
+Không có dòng sổ: ván hoà vốn, số dư không đổi.|台帳の記録なし：この回は増減がなく、残高は変わっていません。
+Ván dài # lượt: phần sổ cái và phần cược chỉ liệt kê # lượt đầu.|# 手の長い回：台帳と賭けの一覧は最初の # 手のみです。
+Tổng tiền ở trên tính đủ cả ván.|上の合計は回全体を含みます。
+Cam kết máy này đã lưu lúc đặt|賭けた時にこの端末が保存したコミットメント
+Hạt máy này đã lưu lúc đặt|賭けた時にこの端末が保存したシード
+Cam kết|コミットメント
+Hạt máy chủ|サーバーのシード
+Hạt máy chủ: chưa mở.|サーバーのシード：未公開。
+Hạt của bạn|あなたのシード
+Hạt của bạn: không góp.|あなたのシード：提供なし。
+Hạt của cả bàn|テーブル全体のシード
+Hạt của cả bàn: không ai góp.|テーブル全体のシード：提供者なし。
+Hạt của cả bàn: chưa mở.|テーブル全体のシード：未公開。
+Bạn nhận cam kết trước khi đặt: có.|賭ける前にコミットメントを受信：はい。
+Bạn nhận cam kết trước khi đặt: không.|賭ける前にコミットメントを受信：いいえ。
+Mức trả lúc mở ván: mặc định của trò.|開始時の払い戻し設定：ゲームの標準。
+Mức trả lúc mở ván: quản trị đặt #%.|開始時の払い戻し設定：管理者が #% に設定。
+Nổ hũ lúc mở ván: cơ hội #/#, thưởng # lần tiền đặt.|開始時のジャックポット：確率 #/#、賭け金の # 倍。
+Nổ hũ lúc mở ván: tắt.|開始時のジャックポット：オフ。
+Lượt rút nổ hũ của bạn là số thứ # trong dãy, ra # trong # số tính từ #.|あなたのジャックポット抽選は数列の # 番目で、出た数は #（全 # 個、# から数えます）。
+Ra # là trúng.|# が出れば当たりです。
+Kiểm lại trên máy này|この端末で再検証
+Hạt đúng với cam kết ghi trong biên lai.|シードは明細のコミットメントと一致します。
+HẠT KHÔNG ĐÚNG VỚI CAM KẾT GHI TRONG BIÊN LAI.|シードが明細のコミットメントと一致しません。
+# số KHÔNG khớp.|# 個の数字が一致しません。
+# số ngẫu nhiên tính lại đều khớp (mẻ dài, chỉ ghi phần đầu).|再計算した乱数 # 個はすべて一致（長い網のため最初の部分のみ記録）。
+# số ngẫu nhiên tính lại đều khớp.|再計算した乱数 # 個はすべて一致。
+HẠT CỦA BẠN KHÔNG CÓ TRONG HẠT CỦA VÁN.|あなたのシードがこの回のシードに含まれていません。
+Hạt của bạn có trong hạt của ván.|あなたのシードはこの回のシードに含まれています。
+Hạt của người khác bạn không kiểm được.|ほかの人のシードは検証できません。
+Các số theo thứ tự rút (số trong khoảng # tới n−#)|抽選順の数字（それぞれ # から n−# まで）
+Bộ bài sau khi xáo (máy chủ chia từ bộ này)|シャッフル後の山札（サーバーはここから配ります）
+Hãy đăng nhập ở sảnh rồi mở lại trang này.|ロビーでログインしてから、このページを開き直してください。
+Cược tối đa mỗi ván (chip)|1回の最大賭け金（チップ）
+Tổng cược tối đa mỗi ngày (chip)|1日の最大賭け金合計（チップ）
+Thua tối đa mỗi ngày (chip)|1日の最大損失（チップ）
+Thời gian chơi tối đa mỗi ngày (phút)|1日の最大プレイ時間（分）
+Giới hạn của tôi|自分の制限
+Hôm nay: đã cược # chip, đang lời # chip, chơi khoảng # phút.|今日：賭け # チップ、プラス # チップ、プレイ約 # 分。
+Hôm nay: đã cược # chip, đang thua # chip, chơi khoảng # phút.|今日：賭け # チップ、マイナス # チップ、プレイ約 # 分。
+Siết giới hạn áp ngay; nới hoặc bỏ phải chờ # ngày.|制限を厳しくするとすぐ適用、緩めるか外すには # 日かかります。
+Máy chủ chặn đặt thêm, ván đang dở vẫn chơi nốt được.|サーバーは新しい賭けを止めますが、進行中の回は最後まで遊べます。
+Thời gian tính giữa các lần cược cách nhau không quá # phút.|時間は間隔が # 分以内の賭けの間で数えます。
+Số thua là chip đã đặt trừ chip các ván trả lại trong ngày.|損失は、その日に賭けたチップから各回で戻ったチップを引いたものです。
+Chip trong ván đang dở tính như đã thua cho tới khi ván xong.|進行中の回のチップは、終わるまで負けとして数えます。
+Nổ hũ, quà và mã không tính là thắng.|ジャックポット、ギフト、コードは勝ちに数えません。
+không giới hạn|制限なし
+Đang chờ: #, áp từ #:#:# #/#/#|保留中：#、#:#:# #/#/# から適用
+Đang chờ: bỏ giới hạn, áp từ #:#:# #/#/#|保留中：制限の解除、#:#:# #/#/# から適用
+Hủy yêu cầu này, giữ mức đang áp|この申請を取り消し、今の制限を保つ
+Lưu giới hạn|制限を保存
+Tự khóa đặt cược|賭けの自己ロック
+Đang khóa tới #:#:# #/#/#.|#:#:# #/#/# までロック中。
+# tháng|# か月
+# năm|# 年
+Tự khóa|ロックする
+Đã khóa thì không ai mở sớm được, kể cả quản trị.|ロックすると、管理者を含め誰も早く解除できません。
+Khóa?|ロックしますか？
+Ván của tôi (DEV)|自分の対局 (DEV)
+← Về sảnh|← ロビーに戻る
+Ván của tôi|自分の対局
+Biên lai từng ván|各回の明細
+Tiền lấy từ sổ cái.|金額は台帳によるものです。
+Giữ # ngày.|# 日間保存。
+Trước ván máy chủ công bố cam kết, là SHA-# của hạt bí mật.|回の前に、サーバーは秘密のシードの SHA-# をコミットメントとして公開します。
+Trình duyệt góp thêm hạt của bạn, xong ván máy chủ mới mở hạt.|ブラウザがあなた自身のシードを加え、サーバーは回の後にだけシードを公開します。
+Ở Casino Live cả bàn chung một hạt máy chủ, hạt khách là hạt của mọi người đặt gộp lại: bạn chỉ kiểm được hạt của mình có trong đó.|ライブカジノではテーブル全体で1つのサーバーシードを共有し、客側シードは賭けた全員のシードを合わせたものです：確認できるのは自分のシードが含まれることだけです。
+Nút Kiểm lại tính ngay trên máy bạn: dãy số từ hạt, rồi kết quả, tiền trả và nổ hũ theo đúng luật của trò.|再検証ボタンは自分の端末で計算します：シードから数字を出し、ゲームのルールで結果、払い戻し、ジャックポットを求めます。
+Trò chưa tính lại được thì trang ghi rõ.|まだ再計算できないゲームはページにその旨を表示します。
+Phần này không chứng minh tỉ lệ trả tốt và không thay được kiểm định.|これは還元率が良いことの証明ではなく、認定試験の代わりにもなりません。
+Xem thêm|もっと見る
+Không tìm thấy|見つかりません
+Không có biên lai này.|この明細はありません。
+Có bản mới, tải lại trang|新しいバージョンがあります。ページを再読み込みしてください
+Tải lại|再読み込み
 `);

@@ -2097,4 +2097,128 @@ Nổ hũ: bạn nhận thêm # chip.|잭팟: # 칩을 추가로 받았습니다.
 Bàn Casino Live cùng tên áp cùng mức nổ hũ này.|같은 이름의 라이브 카지노 테이블에도 같은 잭팟이 적용됩니다.
 Vượt giới hạn thua mỗi ngày bạn đã đặt: # chip.|설정한 일일 손실 한도를 초과합니다: # 칩.
 Hôm nay bạn còn được thua # chip, lệnh này có thể thua #.|오늘 더 잃을 수 있는 칩은 # 개이며, 이 베팅은 # 개를 잃을 수 있습니다.
+Lỗi #|오류 #
+Trình duyệt chỉ cho tính khi mở bằng localhost hoặc HTTPS.|브라우저는 localhost 또는 HTTPS에서만 이 계산을 허용합니다.
+Đã mở hạt: kiểm được|시드 공개됨: 검증 가능
+VÁN BỊ ÉP: kết quả do quản trị sắp, không phải ngẫu nhiên|강제된 판: 결과를 관리자가 정했으며 무작위가 아닙니다
+Đang chơi: hạt chưa mở|진행 중: 시드가 아직 공개되지 않음
+Ván cũ, không có cam kết|오래된 판, 커밋 값 없음
+Ván bị ngắt: đã hoàn chip, không rút kết quả|중단된 판: 칩 반환, 결과 추첨 없음
+Cam kết và hạt của bạn khớp với bản máy này lưu lúc đặt.|커밋 값과 내 시드가 베팅할 때 이 기기에 저장한 사본과 일치합니다.
+KHÔNG KHỚP VỚI BẢN MÁY NÀY LƯU LÚC ĐẶT: cam kết hoặc hạt trong biên lai đã khác lúc bạn đặt.|베팅할 때 이 기기에 저장한 사본과 일치하지 않음: 영수증의 커밋 값 또는 시드가 다릅니다.
+Đừng tin kết quả kiểm lại của ván này.|이 판의 재검증 결과를 믿지 마세요.
+Không đối chiếu được: máy này không có bản lưu cam kết của ván (đặt ở máy khác, ván đã cũ, hoặc đã xóa dữ liệu trang).|대조할 수 없음: 이 기기에 이 판의 커밋 값이 없습니다(다른 기기에서 베팅, 오래된 판, 또는 사이트 데이터 삭제).
+Nếu máy chủ đổi hạt sau ván thì trang này không phát hiện được.|서버가 판 이후에 시드를 바꿨다면 이 페이지로는 알 수 없습니다.
+Kết quả tính lại khác kết quả ghi trong biên lai.|다시 계산한 결과가 영수증의 기록과 다릅니다.
+Tiền trả: tính lại ra #, biên lai ghi #.|지급: 재계산 #, 영수증 #.
+Nổ hũ: tính lại ra #, biên lai ghi #.|잭팟: 재계산 #, 영수증 #.
+Tiền đặt: tính lại ra #, biên lai ghi #.|베팅: 재계산 #, 영수증 #.
+Mức trả ghi trong biên lai khác mức màn chơi gửi lúc đặt, hoặc không hợp lệ.|영수증의 지급 수준이 베팅할 때 게임 화면이 보낸 것과 다르거나 유효하지 않습니다.
+Dãy số không đúng thứ tự hoặc số lượng mà luật trò cần.|숫자의 순서나 개수가 게임 규칙에 맞지 않습니다.
+Lệnh hoặc kết quả trong biên lai không chạy được theo luật trò.|영수증의 동작이나 결과는 게임 규칙상 불가능합니다.
+Chưa tính lại được trò này: kết quả và tiền trả chưa được kiểm.|이 게임은 아직 다시 계산할 수 없음: 결과와 지급이 검증되지 않았습니다.
+Không đủ dữ liệu để tính lại: biên lai chỉ ghi phần đầu của ván dài.|다시 계산할 데이터 부족: 영수증에는 긴 판의 앞부분만 있습니다.
+Không đủ dữ liệu để tính lại: biên lai của ván này không ghi mức trả lúc mở ván.|다시 계산할 데이터 부족: 이 영수증에는 시작 시 지급 수준이 없습니다.
+Không chạy được phần tính lại trên máy này: kết quả và tiền trả chưa được kiểm.|이 기기에서 재계산을 실행할 수 없음: 결과와 지급이 검증되지 않았습니다.
+KHÔNG KHỚP: tính lại theo luật trò thì khác biên lai.|불일치: 게임 규칙으로 다시 계산하면 영수증과 다릅니다.
+Kết quả tính lại|재계산 결과
+Mã trò trên máy chủ đã đổi từ lúc mở ván này, nên chỗ khác có thể do luật đổi.|이 판이 시작된 뒤 서버의 게임 코드가 바뀌어, 차이는 규칙 변경 때문일 수 있습니다.
+Hạt hoặc dãy số sai nên phần tính lại theo luật trò không có giá trị.|시드나 숫자가 잘못되어 규칙에 따른 재계산은 의미가 없습니다.
+Tính lại theo luật trò: kết quả và nổ hũ khớp, tiền trả nằm trong khoảng cho phép.|게임 규칙으로 재계산: 결과와 잭팟이 일치하고 지급이 허용 범위 안입니다.
+Tính lại theo luật trò: kết quả, tiền trả và nổ hũ đều khớp với biên lai.|게임 규칙으로 재계산: 결과, 지급, 잭팟이 모두 영수증과 일치합니다.
+Bàn Live làm tròn chip lẻ ngoài dãy số: tiền trả đúng từ # đến #.|라이브 테이블은 소수 칩을 숫자열 밖에서 반올림함: 올바른 지급은 #에서 #까지입니다.
+Lúc thu dây tính theo đồng hồ máy chủ, trang này không kiểm được.|줄을 감는 시각은 서버 시계를 따르므로 이 페이지로 검증할 수 없습니다.
+Phần tính lại dùng cược ghi trong biên lai: hãy xem đó có đúng là cược bạn đã đặt.|재계산은 영수증의 베팅을 사용함: 실제로 내가 한 베팅인지 확인하세요.
+Bảng trả áp cho ván này (tỉ lệ trả trung bình)|이 판의 지급표(평균 환급률)
+Mã ván|판 ID
+Đặt #, nhận #, trong đó nổ hũ #.|베팅 #, 수령 #, 이 중 잭팟 #.
+Đặt #, nhận #.|베팅 #, 수령 #.
+Đặt #, lãi #.|베팅 #, 이익 #.
+Đặt #, lỗ #.|베팅 #, 손실 #.
+Lãi lỗ ở ví bàn Live: +#.|라이브 테이블 지갑 손익: +#.
+Lãi lỗ ở ví bàn Live: -#.|라이브 테이블 지갑 손익: -#.
+Sổ cái: +#.|원장: +#.
+Sổ cái: -#.|원장: -#.
+Sổ cái: +#, số dư sau #.|원장: +#, 이후 잔액 #.
+Sổ cái: -#, số dư sau #.|원장: -#, 이후 잔액 #.
+Sổ bàn Live khớp với ván.|라이브 테이블 원장이 이 판과 일치합니다.
+SỔ BÀN LIVE KHÔNG KHỚP VỚI VÁN.|라이브 테이블 원장이 이 판과 일치하지 않습니다.
+Sổ cái khớp với ván.|원장이 이 판과 일치합니다.
+SỔ CÁI KHÔNG KHỚP VỚI VÁN.|원장이 이 판과 일치하지 않습니다.
+Casino Live giữ chip ở ví bàn, không ghi từng ván vào sổ cái.|라이브 카지노는 칩을 테이블 지갑에 보관하며 판마다 원장에 기록하지 않습니다.
+Không có dòng sổ: ván hoà vốn, số dư không đổi.|원장 기록 없음: 본전인 판이라 잔액이 바뀌지 않았습니다.
+Ván dài # lượt: phần sổ cái và phần cược chỉ liệt kê # lượt đầu.|#수의 긴 판: 원장과 베팅 목록에는 처음 #수만 표시됩니다.
+Tổng tiền ở trên tính đủ cả ván.|위 합계는 판 전체를 포함합니다.
+Cam kết máy này đã lưu lúc đặt|베팅할 때 이 기기에 저장한 커밋 값
+Hạt máy này đã lưu lúc đặt|베팅할 때 이 기기에 저장한 시드
+Cam kết|커밋 값
+Hạt máy chủ|서버 시드
+Hạt máy chủ: chưa mở.|서버 시드: 아직 공개되지 않음.
+Hạt của bạn|내 시드
+Hạt của bạn: không góp.|내 시드: 추가하지 않음.
+Hạt của cả bàn|테이블 전체 시드
+Hạt của cả bàn: không ai góp.|테이블 전체 시드: 아무도 추가하지 않음.
+Hạt của cả bàn: chưa mở.|테이블 전체 시드: 아직 공개되지 않음.
+Bạn nhận cam kết trước khi đặt: có.|베팅 전에 커밋 값을 받음: 예.
+Bạn nhận cam kết trước khi đặt: không.|베팅 전에 커밋 값을 받음: 아니요.
+Mức trả lúc mở ván: mặc định của trò.|시작 시 지급 수준: 게임 기본값.
+Mức trả lúc mở ván: quản trị đặt #%.|시작 시 지급 수준: 관리자가 #%로 설정.
+Nổ hũ lúc mở ván: cơ hội #/#, thưởng # lần tiền đặt.|시작 시 잭팟: 확률 #/#, 베팅의 #배 지급.
+Nổ hũ lúc mở ván: tắt.|시작 시 잭팟: 꺼짐.
+Lượt rút nổ hũ của bạn là số thứ # trong dãy, ra # trong # số tính từ #.|내 잭팟 추첨은 숫자열의 #번째이며 #이(가) 나왔습니다(모두 #개, #부터 셈).
+Ra # là trúng.|#이(가) 나오면 당첨입니다.
+Kiểm lại trên máy này|이 기기에서 다시 검증
+Hạt đúng với cam kết ghi trong biên lai.|시드가 영수증의 커밋 값과 일치합니다.
+HẠT KHÔNG ĐÚNG VỚI CAM KẾT GHI TRONG BIÊN LAI.|시드가 영수증의 커밋 값과 일치하지 않습니다.
+# số KHÔNG khớp.|#개 숫자가 일치하지 않습니다.
+# số ngẫu nhiên tính lại đều khớp (mẻ dài, chỉ ghi phần đầu).|다시 계산한 무작위 숫자 #개가 모두 일치(긴 그물, 앞부분만 기록).
+# số ngẫu nhiên tính lại đều khớp.|다시 계산한 무작위 숫자 #개가 모두 일치.
+HẠT CỦA BẠN KHÔNG CÓ TRONG HẠT CỦA VÁN.|내 시드가 이 판의 시드에 없습니다.
+Hạt của bạn có trong hạt của ván.|내 시드가 이 판의 시드에 들어 있습니다.
+Hạt của người khác bạn không kiểm được.|다른 사람의 시드는 검증할 수 없습니다.
+Các số theo thứ tự rút (số trong khoảng # tới n−#)|추첨 순서대로의 숫자(각각 #부터 n−#까지)
+Bộ bài sau khi xáo (máy chủ chia từ bộ này)|섞은 뒤의 카드 묶음(서버가 여기서 나눠 줌)
+Hãy đăng nhập ở sảnh rồi mở lại trang này.|로비에서 로그인한 뒤 이 페이지를 다시 여세요.
+Cược tối đa mỗi ván (chip)|판당 최대 베팅(칩)
+Tổng cược tối đa mỗi ngày (chip)|하루 최대 총베팅(칩)
+Thua tối đa mỗi ngày (chip)|하루 최대 손실(칩)
+Thời gian chơi tối đa mỗi ngày (phút)|하루 최대 이용 시간(분)
+Giới hạn của tôi|내 한도
+Hôm nay: đã cược # chip, đang lời # chip, chơi khoảng # phút.|오늘: 베팅 # 칩, 이익 # 칩, 약 #분 이용.
+Hôm nay: đã cược # chip, đang thua # chip, chơi khoảng # phút.|오늘: 베팅 # 칩, 손실 # 칩, 약 #분 이용.
+Siết giới hạn áp ngay; nới hoặc bỏ phải chờ # ngày.|한도를 줄이면 바로 적용되고, 늘리거나 없애려면 #일이 걸립니다.
+Máy chủ chặn đặt thêm, ván đang dở vẫn chơi nốt được.|서버가 새 베팅을 막지만 진행 중인 판은 끝까지 할 수 있습니다.
+Thời gian tính giữa các lần cược cách nhau không quá # phút.|시간은 간격이 #분 이하인 베팅 사이로 계산합니다.
+Số thua là chip đã đặt trừ chip các ván trả lại trong ngày.|손실은 그날 베팅한 칩에서 각 판이 돌려준 칩을 뺀 값입니다.
+Chip trong ván đang dở tính như đã thua cho tới khi ván xong.|끝나지 않은 판의 칩은 끝날 때까지 잃은 것으로 계산합니다.
+Nổ hũ, quà và mã không tính là thắng.|잭팟, 선물, 코드는 이익으로 계산하지 않습니다.
+không giới hạn|한도 없음
+Đang chờ: #, áp từ #:#:# #/#/#|대기 중: #, #:#:# #/#/#부터 적용
+Đang chờ: bỏ giới hạn, áp từ #:#:# #/#/#|대기 중: 한도 해제, #:#:# #/#/#부터 적용
+Hủy yêu cầu này, giữ mức đang áp|이 요청을 취소하고 현재 한도 유지
+Lưu giới hạn|한도 저장
+Tự khóa đặt cược|베팅 자가 잠금
+Đang khóa tới #:#:# #/#/#.|#:#:# #/#/#까지 잠김.
+# tháng|#개월
+# năm|#년
+Tự khóa|잠그기
+Đã khóa thì không ai mở sớm được, kể cả quản trị.|잠근 뒤에는 관리자를 포함해 아무도 일찍 풀 수 없습니다.
+Khóa?|잠글까요?
+Ván của tôi (DEV)|내 게임 (DEV)
+← Về sảnh|← 로비로 돌아가기
+Ván của tôi|내 게임
+Biên lai từng ván|판별 영수증
+Tiền lấy từ sổ cái.|금액은 원장에서 가져옵니다.
+Giữ # ngày.|#일간 보관.
+Trước ván máy chủ công bố cam kết, là SHA-# của hạt bí mật.|판 전에 서버가 비밀 시드의 SHA-# 값을 커밋 값으로 공개합니다.
+Trình duyệt góp thêm hạt của bạn, xong ván máy chủ mới mở hạt.|브라우저가 내 시드를 더하고, 서버는 판이 끝난 뒤에만 시드를 공개합니다.
+Ở Casino Live cả bàn chung một hạt máy chủ, hạt khách là hạt của mọi người đặt gộp lại: bạn chỉ kiểm được hạt của mình có trong đó.|라이브 카지노에서는 테이블 전체가 서버 시드 하나를 함께 쓰고, 고객 시드는 베팅한 모두의 시드를 합친 것입니다: 내 시드가 들어 있는지만 확인할 수 있습니다.
+Nút Kiểm lại tính ngay trên máy bạn: dãy số từ hạt, rồi kết quả, tiền trả và nổ hũ theo đúng luật của trò.|다시 검증 버튼은 내 기기에서 계산합니다: 시드에서 숫자를 구하고, 게임 규칙대로 결과, 지급, 잭팟을 구합니다.
+Trò chưa tính lại được thì trang ghi rõ.|아직 다시 계산할 수 없는 게임은 페이지에 표시됩니다.
+Phần này không chứng minh tỉ lệ trả tốt và không thay được kiểm định.|이것은 환급률이 좋다는 증명이 아니며 공인 검사를 대신하지 않습니다.
+Xem thêm|더 보기
+Không tìm thấy|찾을 수 없음
+Không có biên lai này.|해당 영수증이 없습니다.
+Có bản mới, tải lại trang|새 버전이 있습니다. 페이지를 새로고침하세요
+Tải lại|새로고침
 `);

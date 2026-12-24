@@ -84,7 +84,7 @@
     longho: { d: ['R', '#c3202e'], t: ['H', '#1c62bd'], h: ['=', '#12804a'] }, baccarat: { p: ['Con', '#1c62bd'], b: ['Cái', '#c3202e'], t: ['H', '#12804a'] },
     roulette: n => [n, bnHex(n)], sicbo: s => [s, s >= 11 ? '#c3202e' : '#1c62bd'], xocdia: n => [n, n % 2 ? '#1c62bd' : '#c3202e'],
   };
-  const veCau = (id, l, nguoc) => (nguoc ? [...l].reverse() : l).map(x => { const [t, m] = typeof CAU[id] === 'function' ? CAU[id](x) : CAU[id][x]; return `<i style="--k:${m}">${t}</i>`; }).join('');
+  const veCau = (id, l, nguoc) => (nguoc ? [...l].reverse() : l).map(x => { const [t, m] = typeof CAU[id] === 'function' ? CAU[id](x) : CAU[id][x]; return `<i data-k="${x}" style="--k:${m}">${t}</i>`; }).join('');
   const noi = (id, q) => id === 'longho' ? `Rồng ${face(q.d[0])}, Hổ ${face(q.t[0])}: ${{ d: 'Rồng thắng', t: 'Hổ thắng', h: 'Hòa' }[q.win]}`
     : id === 'baccarat' ? `Con ${q.ps}, Cái ${q.bs}: ${{ p: 'Con thắng', b: 'Cái thắng', t: 'Hòa' }[q.win]}`
     : id === 'roulette' ? `Ra ${q.n} ${bnColor(q.n)}`

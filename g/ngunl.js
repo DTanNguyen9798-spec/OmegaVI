@@ -720,7 +720,7 @@ Sân Long Cung.|Hof van het drakenpaleis.
 Đáy biển băng.|Bodem van de ijszee.
 Khúc sông miền Tây.|Westelijke rivierbocht.
 Hội đèn dưới vực.|Lantaarnfeest in de diepte.
-Khóa|Vergrendelen
+Khóa|Richten
 Tự bắn|Auto
 Băng|Bevriezen
 Bom|Bom
@@ -2097,4 +2097,128 @@ Nổ hũ: bạn nhận thêm # chip.|Jackpot: je krijgt # chips extra.
 Bàn Casino Live cùng tên áp cùng mức nổ hũ này.|De gelijknamige tafel in het Live casino gebruikt dezelfde jackpot.
 Vượt giới hạn thua mỗi ngày bạn đã đặt: # chip.|Boven de dagelijkse verlieslimiet die je hebt ingesteld: # chips.
 Hôm nay bạn còn được thua # chip, lệnh này có thể thua #.|Je mag vandaag nog # chips verliezen; deze inzet kan # verliezen.
+Lỗi #|Fout #
+Trình duyệt chỉ cho tính khi mở bằng localhost hoặc HTTPS.|De browser staat deze berekening alleen toe via localhost of HTTPS.
+Đã mở hạt: kiểm được|Seed onthuld: te controleren
+VÁN BỊ ÉP: kết quả do quản trị sắp, không phải ngẫu nhiên|GEFORCEERDE RONDE: uitslag bepaald door een beheerder, niet willekeurig
+Đang chơi: hạt chưa mở|Bezig: seed nog niet onthuld
+Ván cũ, không có cam kết|Oude ronde, geen vastlegging
+Ván bị ngắt: đã hoàn chip, không rút kết quả|Ronde onderbroken: chips terugbetaald, geen uitslag getrokken
+Cam kết và hạt của bạn khớp với bản máy này lưu lúc đặt.|De vastlegging en jouw seed komen overeen met de kopie die dit apparaat bij het inzetten bewaarde.
+KHÔNG KHỚP VỚI BẢN MÁY NÀY LƯU LÚC ĐẶT: cam kết hoặc hạt trong biên lai đã khác lúc bạn đặt.|KOMT NIET OVEREEN MET DE KOPIE OP DIT APPARAAT: de vastlegging of seed op de bon verschilt van toen je inzette.
+Đừng tin kết quả kiểm lại của ván này.|Vertrouw de hercontrole van deze ronde niet.
+Không đối chiếu được: máy này không có bản lưu cam kết của ván (đặt ở máy khác, ván đã cũ, hoặc đã xóa dữ liệu trang).|Vergelijken kan niet: dit apparaat heeft geen vastlegging van de ronde (ingezet op een ander apparaat, oude ronde of sitegegevens gewist).
+Nếu máy chủ đổi hạt sau ván thì trang này không phát hiện được.|Als de server de seed na de ronde heeft veranderd, kan deze pagina dat niet zien.
+Kết quả tính lại khác kết quả ghi trong biên lai.|De herberekende uitslag verschilt van die op de bon.
+Tiền trả: tính lại ra #, biên lai ghi #.|Uitbetaling: herberekend #, bon vermeldt #.
+Nổ hũ: tính lại ra #, biên lai ghi #.|Jackpot: herberekend #, bon vermeldt #.
+Tiền đặt: tính lại ra #, biên lai ghi #.|Inzet: herberekend #, bon vermeldt #.
+Mức trả ghi trong biên lai khác mức màn chơi gửi lúc đặt, hoặc không hợp lệ.|Het uitbetalingsniveau op de bon verschilt van wat het spel bij de inzet stuurde, of is ongeldig.
+Dãy số không đúng thứ tự hoặc số lượng mà luật trò cần.|De getallen hebben niet de volgorde of het aantal dat de spelregels vragen.
+Lệnh hoặc kết quả trong biên lai không chạy được theo luật trò.|De zetten of de uitslag op de bon kunnen niet volgens de spelregels.
+Chưa tính lại được trò này: kết quả và tiền trả chưa được kiểm.|Dit spel kan nog niet worden herberekend: uitslag en uitbetaling zijn niet gecontroleerd.
+Không đủ dữ liệu để tính lại: biên lai chỉ ghi phần đầu của ván dài.|Te weinig gegevens om te herberekenen: de bon bevat alleen het begin van een lange ronde.
+Không đủ dữ liệu để tính lại: biên lai của ván này không ghi mức trả lúc mở ván.|Te weinig gegevens om te herberekenen: deze bon vermeldt het uitbetalingsniveau bij het begin niet.
+Không chạy được phần tính lại trên máy này: kết quả và tiền trả chưa được kiểm.|Herberekenen lukte niet op dit apparaat: uitslag en uitbetaling zijn niet gecontroleerd.
+KHÔNG KHỚP: tính lại theo luật trò thì khác biên lai.|KOMT NIET OVEREEN: herberekend volgens de spelregels wijkt het af van de bon.
+Kết quả tính lại|Herberekende uitslag
+Mã trò trên máy chủ đã đổi từ lúc mở ván này, nên chỗ khác có thể do luật đổi.|De spelcode op de server is gewijzigd sinds deze ronde begon, dus het verschil kan door een regelwijziging komen.
+Hạt hoặc dãy số sai nên phần tính lại theo luật trò không có giá trị.|De seed of de getallen kloppen niet, dus herberekenen volgens de regels bewijst niets.
+Tính lại theo luật trò: kết quả và nổ hũ khớp, tiền trả nằm trong khoảng cho phép.|Herberekend volgens de spelregels: uitslag en jackpot kloppen, uitbetaling binnen de toegestane marge.
+Tính lại theo luật trò: kết quả, tiền trả và nổ hũ đều khớp với biên lai.|Herberekend volgens de spelregels: uitslag, uitbetaling en jackpot kloppen allemaal met de bon.
+Bàn Live làm tròn chip lẻ ngoài dãy số: tiền trả đúng từ # đến #.|Livetafels ronden delen van chips af buiten de getallenreeks: de juiste uitbetaling ligt tussen # en #.
+Lúc thu dây tính theo đồng hồ máy chủ, trang này không kiểm được.|Het moment van binnenhalen volgt de serverklok, dat kan deze pagina niet controleren.
+Phần tính lại dùng cược ghi trong biên lai: hãy xem đó có đúng là cược bạn đã đặt.|De herberekening gebruikt de inzet op de bon: kijk of dat echt jouw inzet was.
+Bảng trả áp cho ván này (tỉ lệ trả trung bình)|Uitbetalingstabel van deze ronde (gemiddelde teruggave)
+Mã ván|Ronde-ID
+Đặt #, nhận #, trong đó nổ hũ #.|Inzet #, ontvangen #, waarvan jackpot #.
+Đặt #, nhận #.|Inzet #, ontvangen #.
+Đặt #, lãi #.|Inzet #, winst #.
+Đặt #, lỗ #.|Inzet #, verlies #.
+Lãi lỗ ở ví bàn Live: +#.|Saldo in de portemonnee van de livetafel: +#.
+Lãi lỗ ở ví bàn Live: -#.|Saldo in de portemonnee van de livetafel: -#.
+Sổ cái: +#.|Grootboek: +#.
+Sổ cái: -#.|Grootboek: -#.
+Sổ cái: +#, số dư sau #.|Grootboek: +#, saldo daarna #.
+Sổ cái: -#, số dư sau #.|Grootboek: -#, saldo daarna #.
+Sổ bàn Live khớp với ván.|Het boek van de livetafel klopt met de ronde.
+SỔ BÀN LIVE KHÔNG KHỚP VỚI VÁN.|HET BOEK VAN DE LIVETAFEL KLOPT NIET MET DE RONDE.
+Sổ cái khớp với ván.|Het grootboek klopt met de ronde.
+SỔ CÁI KHÔNG KHỚP VỚI VÁN.|HET GROOTBOEK KLOPT NIET MET DE RONDE.
+Casino Live giữ chip ở ví bàn, không ghi từng ván vào sổ cái.|Het Live casino houdt chips in de tafelportemonnee en boekt niet elke ronde in het grootboek.
+Không có dòng sổ: ván hoà vốn, số dư không đổi.|Geen boeking: de ronde speelde quitte en het saldo bleef gelijk.
+Ván dài # lượt: phần sổ cái và phần cược chỉ liệt kê # lượt đầu.|Lange ronde van # zetten: het grootboek en de inzetten tonen alleen de eerste #.
+Tổng tiền ở trên tính đủ cả ván.|De totalen hierboven gelden voor de hele ronde.
+Cam kết máy này đã lưu lúc đặt|Vastlegging die dit apparaat bij het inzetten bewaarde
+Hạt máy này đã lưu lúc đặt|Seed die dit apparaat bij het inzetten bewaarde
+Cam kết|Vastlegging
+Hạt máy chủ|Serverseed
+Hạt máy chủ: chưa mở.|Serverseed: nog niet onthuld.
+Hạt của bạn|Jouw seed
+Hạt của bạn: không góp.|Jouw seed: niet toegevoegd.
+Hạt của cả bàn|Seed van de hele tafel
+Hạt của cả bàn: không ai góp.|Seed van de hele tafel: niemand voegde er een toe.
+Hạt của cả bàn: chưa mở.|Seed van de hele tafel: nog niet onthuld.
+Bạn nhận cam kết trước khi đặt: có.|Vastlegging ontvangen vóór het inzetten: ja.
+Bạn nhận cam kết trước khi đặt: không.|Vastlegging ontvangen vóór het inzetten: nee.
+Mức trả lúc mở ván: mặc định của trò.|Uitbetalingsniveau bij het begin: standaard van het spel.
+Mức trả lúc mở ván: quản trị đặt #%.|Uitbetalingsniveau bij het begin: door een beheerder op #% gezet.
+Nổ hũ lúc mở ván: cơ hội #/#, thưởng # lần tiền đặt.|Jackpot bij het begin: kans #/#, betaalt # keer de inzet.
+Nổ hũ lúc mở ván: tắt.|Jackpot bij het begin: uit.
+Lượt rút nổ hũ của bạn là số thứ # trong dãy, ra # trong # số tính từ #.|Jouw jackpottrekking is getal # in de reeks; er kwam # uit van # getallen, geteld vanaf #.
+Ra # là trúng.|Bij # win je.
+Kiểm lại trên máy này|Opnieuw controleren op dit apparaat
+Hạt đúng với cam kết ghi trong biên lai.|De seed klopt met de vastlegging op de bon.
+HẠT KHÔNG ĐÚNG VỚI CAM KẾT GHI TRONG BIÊN LAI.|DE SEED KLOPT NIET MET DE VASTLEGGING OP DE BON.
+# số KHÔNG khớp.|# getallen kloppen NIET.
+# số ngẫu nhiên tính lại đều khớp (mẻ dài, chỉ ghi phần đầu).|# willekeurige getallen herberekend, alle kloppen (lange vangst, alleen het begin is bewaard).
+# số ngẫu nhiên tính lại đều khớp.|# willekeurige getallen herberekend, alle kloppen.
+HẠT CỦA BẠN KHÔNG CÓ TRONG HẠT CỦA VÁN.|JOUW SEED ZIT NIET IN DE SEED VAN DE RONDE.
+Hạt của bạn có trong hạt của ván.|Jouw seed zit in de seed van de ronde.
+Hạt của người khác bạn không kiểm được.|De seeds van andere spelers kun je niet controleren.
+Các số theo thứ tự rút (số trong khoảng # tới n−#)|Getallen op trekkingsvolgorde (elk van # tot n−#)
+Bộ bài sau khi xáo (máy chủ chia từ bộ này)|Kaarten na het schudden (de server deelt hieruit)
+Hãy đăng nhập ở sảnh rồi mở lại trang này.|Log in via de lobby en open deze pagina opnieuw.
+Cược tối đa mỗi ván (chip)|Maximale inzet per ronde (chips)
+Tổng cược tối đa mỗi ngày (chip)|Maximale totale inzet per dag (chips)
+Thua tối đa mỗi ngày (chip)|Maximaal verlies per dag (chips)
+Thời gian chơi tối đa mỗi ngày (phút)|Maximale speeltijd per dag (minuten)
+Giới hạn của tôi|Mijn limieten
+Hôm nay: đã cược # chip, đang lời # chip, chơi khoảng # phút.|Vandaag: # chips ingezet, # chips winst, ongeveer # minuten gespeeld.
+Hôm nay: đã cược # chip, đang thua # chip, chơi khoảng # phút.|Vandaag: # chips ingezet, # chips verlies, ongeveer # minuten gespeeld.
+Siết giới hạn áp ngay; nới hoặc bỏ phải chờ # ngày.|Strengere limieten gelden meteen; versoepelen of opheffen duurt # dagen.
+Máy chủ chặn đặt thêm, ván đang dở vẫn chơi nốt được.|De server blokkeert nieuwe inzetten, maar een lopende ronde kun je afmaken.
+Thời gian tính giữa các lần cược cách nhau không quá # phút.|Tijd telt tussen inzetten met hoogstens # minuten ertussen.
+Số thua là chip đã đặt trừ chip các ván trả lại trong ngày.|Verlies is wat je inzette min wat de rondes die dag teruggaven.
+Chip trong ván đang dở tính như đã thua cho tới khi ván xong.|Chips in een lopende ronde tellen als verloren tot de ronde klaar is.
+Nổ hũ, quà và mã không tính là thắng.|Jackpots, cadeaus en codes tellen niet als winst.
+không giới hạn|geen limiet
+Đang chờ: #, áp từ #:#:# #/#/#|In afwachting: #, geldt vanaf #:#:# #/#/#
+Đang chờ: bỏ giới hạn, áp từ #:#:# #/#/#|In afwachting: limiet opheffen, geldt vanaf #:#:# #/#/#
+Hủy yêu cầu này, giữ mức đang áp|Dit verzoek annuleren en de huidige limiet houden
+Lưu giới hạn|Limieten opslaan
+Tự khóa đặt cược|Jezelf uitsluiten van inzetten
+Đang khóa tới #:#:# #/#/#.|Vergrendeld tot #:#:# #/#/#.
+# tháng|# maanden
+# năm|# jaar
+Tự khóa|Mij uitsluiten
+Đã khóa thì không ai mở sớm được, kể cả quản trị.|Eenmaal vergrendeld kan niemand het eerder openen, ook een beheerder niet.
+Khóa?|Vergrendelen?
+Ván của tôi (DEV)|Mijn rondes (DEV)
+← Về sảnh|← Terug naar de lobby
+Ván của tôi|Mijn rondes
+Biên lai từng ván|Bon van elke ronde
+Tiền lấy từ sổ cái.|De bedragen komen uit het grootboek.
+Giữ # ngày.|# dagen bewaard.
+Trước ván máy chủ công bố cam kết, là SHA-# của hạt bí mật.|Vóór de ronde publiceert de server een vastlegging, de SHA-# van een geheime seed.
+Trình duyệt góp thêm hạt của bạn, xong ván máy chủ mới mở hạt.|Je browser voegt je eigen seed toe en de server onthult de zijne pas na de ronde.
+Ở Casino Live cả bàn chung một hạt máy chủ, hạt khách là hạt của mọi người đặt gộp lại: bạn chỉ kiểm được hạt của mình có trong đó.|In het Live casino deelt de hele tafel één serverseed, en de clientseed voegt de seeds samen van iedereen die inzette: je kunt alleen controleren of die van jou erin zit.
+Nút Kiểm lại tính ngay trên máy bạn: dãy số từ hạt, rồi kết quả, tiền trả và nổ hũ theo đúng luật của trò.|De knop voor opnieuw controleren rekent op je eigen apparaat: de getallen uit de seed, daarna uitslag, uitbetaling en jackpot volgens de spelregels.
+Trò chưa tính lại được thì trang ghi rõ.|Als een spel nog niet herberekend kan worden, zegt de pagina dat.
+Phần này không chứng minh tỉ lệ trả tốt và không thay được kiểm định.|Dit bewijst niet dat de teruggave goed is en vervangt geen gecertificeerde test.
+Xem thêm|Meer tonen
+Không tìm thấy|Niet gevonden
+Không có biên lai này.|Deze bon bestaat niet.
+Có bản mới, tải lại trang|Nieuwe versie beschikbaar, laad de pagina opnieuw
+Tải lại|Opnieuw laden
 `);

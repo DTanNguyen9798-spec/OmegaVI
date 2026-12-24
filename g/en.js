@@ -1744,6 +1744,9 @@ Kim chỉ ô x#|The pointer lands on x#
 Nổ hũ: mỗi ván bạn có đặt có cơ hội #/# nhận thêm # lần số chip đã đặt.|Jackpot: each round you bet on has a #/# chance of # times your bet on top.
 Máy chủ rút sau kết quả, mỗi người một lượt.|The server draws after the result, one draw per player.
 Trong đó nổ hũ # chip|Including a jackpot of # chips
+Không tìm thấy|Not found
+Có bản mới, tải lại trang|New version available, reload the page
+Tải lại|Reload
 `;
 const NGU_DS = [['vi', 'Tiếng Việt'], ['en', 'English'], ['zhcn', '简体中文', 'zh-Hans'], ['zhtw', '繁體中文', 'zh-Hant'], ['hi', 'हिन्दी'], ['es', 'Español'], ['fr', 'Français'], ['ar', 'العربية'], ['bn', 'বাংলা'], ['pt', 'Português'],
   ['ru', 'Русский'], ['id', 'Bahasa Indonesia'], ['ja', '日本語'], ['de', 'Deutsch'], ['ko', '한국어'], ['th', 'ไทย'], ['nl', 'Nederlands'], ['pap', 'Papiamentu']];

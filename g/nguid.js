@@ -2097,4 +2097,128 @@ Nổ hũ: bạn nhận thêm # chip.|Jackpot: kamu mendapat tambahan # chip.
 Bàn Casino Live cùng tên áp cùng mức nổ hũ này.|Meja Kasino Langsung dengan nama yang sama memakai jackpot yang sama.
 Vượt giới hạn thua mỗi ngày bạn đã đặt: # chip.|Melebihi batas kalah harian yang kamu tetapkan: # chip.
 Hôm nay bạn còn được thua # chip, lệnh này có thể thua #.|Hari ini kamu masih boleh kalah # chip; taruhan ini bisa kalah #.
+Lỗi #|Kesalahan #
+Trình duyệt chỉ cho tính khi mở bằng localhost hoặc HTTPS.|Browser hanya mengizinkan perhitungan ini lewat localhost atau HTTPS.
+Đã mở hạt: kiểm được|Seed sudah dibuka: bisa diperiksa
+VÁN BỊ ÉP: kết quả do quản trị sắp, không phải ngẫu nhiên|RONDE PAKSAAN: hasil diatur admin, bukan acak
+Đang chơi: hạt chưa mở|Sedang dimainkan: seed belum dibuka
+Ván cũ, không có cam kết|Ronde lama, tanpa komitmen
+Ván bị ngắt: đã hoàn chip, không rút kết quả|Ronde terputus: chip dikembalikan, tidak ada hasil yang diundi
+Cam kết và hạt của bạn khớp với bản máy này lưu lúc đặt.|Komitmen dan seed kamu cocok dengan salinan yang disimpan perangkat ini saat bertaruh.
+KHÔNG KHỚP VỚI BẢN MÁY NÀY LƯU LÚC ĐẶT: cam kết hoặc hạt trong biên lai đã khác lúc bạn đặt.|TIDAK COCOK DENGAN SALINAN DI PERANGKAT INI SAAT BERTARUH: komitmen atau seed di bukti berbeda.
+Đừng tin kết quả kiểm lại của ván này.|Jangan percaya hasil pemeriksaan ulang ronde ini.
+Không đối chiếu được: máy này không có bản lưu cam kết của ván (đặt ở máy khác, ván đã cũ, hoặc đã xóa dữ liệu trang).|Tidak bisa dibandingkan: perangkat ini tidak menyimpan komitmen ronde (bertaruh di perangkat lain, ronde lama, atau data situs dihapus).
+Nếu máy chủ đổi hạt sau ván thì trang này không phát hiện được.|Jika server mengganti seed setelah ronde, halaman ini tidak bisa mendeteksinya.
+Kết quả tính lại khác kết quả ghi trong biên lai.|Hasil hitung ulang berbeda dari yang tercatat di bukti.
+Tiền trả: tính lại ra #, biên lai ghi #.|Pembayaran: hitung ulang #, bukti mencatat #.
+Nổ hũ: tính lại ra #, biên lai ghi #.|Jackpot: hitung ulang #, bukti mencatat #.
+Tiền đặt: tính lại ra #, biên lai ghi #.|Taruhan: hitung ulang #, bukti mencatat #.
+Mức trả ghi trong biên lai khác mức màn chơi gửi lúc đặt, hoặc không hợp lệ.|Tingkat pembayaran di bukti berbeda dari yang dikirim layar game saat bertaruh, atau tidak valid.
+Dãy số không đúng thứ tự hoặc số lượng mà luật trò cần.|Urutan atau jumlah angka tidak sesuai aturan game.
+Lệnh hoặc kết quả trong biên lai không chạy được theo luật trò.|Langkah atau hasil di bukti tidak bisa dijalankan menurut aturan game.
+Chưa tính lại được trò này: kết quả và tiền trả chưa được kiểm.|Game ini belum bisa dihitung ulang: hasil dan pembayaran belum diperiksa.
+Không đủ dữ liệu để tính lại: biên lai chỉ ghi phần đầu của ván dài.|Data tidak cukup untuk hitung ulang: bukti hanya mencatat awal ronde panjang.
+Không đủ dữ liệu để tính lại: biên lai của ván này không ghi mức trả lúc mở ván.|Data tidak cukup untuk hitung ulang: bukti ini tidak mencatat tingkat pembayaran saat ronde dibuka.
+Không chạy được phần tính lại trên máy này: kết quả và tiền trả chưa được kiểm.|Hitung ulang tidak bisa dijalankan di perangkat ini: hasil dan pembayaran belum diperiksa.
+KHÔNG KHỚP: tính lại theo luật trò thì khác biên lai.|TIDAK COCOK: hitung ulang menurut aturan game berbeda dari bukti.
+Kết quả tính lại|Hasil hitung ulang
+Mã trò trên máy chủ đã đổi từ lúc mở ván này, nên chỗ khác có thể do luật đổi.|Kode game di server sudah berubah sejak ronde ini dibuka, jadi perbedaannya bisa karena perubahan aturan.
+Hạt hoặc dãy số sai nên phần tính lại theo luật trò không có giá trị.|Seed atau angkanya salah, jadi hitung ulang menurut aturan tidak membuktikan apa pun.
+Tính lại theo luật trò: kết quả và nổ hũ khớp, tiền trả nằm trong khoảng cho phép.|Dihitung ulang menurut aturan game: hasil dan jackpot cocok, pembayaran dalam rentang yang diizinkan.
+Tính lại theo luật trò: kết quả, tiền trả và nổ hũ đều khớp với biên lai.|Dihitung ulang menurut aturan game: hasil, pembayaran, dan jackpot semuanya cocok dengan bukti.
+Bàn Live làm tròn chip lẻ ngoài dãy số: tiền trả đúng từ # đến #.|Meja Langsung membulatkan pecahan chip di luar deret angka: pembayaran yang benar dari # sampai #.
+Lúc thu dây tính theo đồng hồ máy chủ, trang này không kiểm được.|Saat menarik tali memakai jam server, halaman ini tidak bisa memeriksanya.
+Phần tính lại dùng cược ghi trong biên lai: hãy xem đó có đúng là cược bạn đã đặt.|Hitung ulang memakai taruhan di bukti: pastikan itu benar taruhanmu.
+Bảng trả áp cho ván này (tỉ lệ trả trung bình)|Tabel pembayaran ronde ini (rata-rata pengembalian)
+Mã ván|ID ronde
+Đặt #, nhận #, trong đó nổ hũ #.|Taruhan #, diterima #, termasuk jackpot #.
+Đặt #, nhận #.|Taruhan #, diterima #.
+Đặt #, lãi #.|Taruhan #, untung #.
+Đặt #, lỗ #.|Taruhan #, rugi #.
+Lãi lỗ ở ví bàn Live: +#.|Saldo bersih dompet meja Langsung: +#.
+Lãi lỗ ở ví bàn Live: -#.|Saldo bersih dompet meja Langsung: -#.
+Sổ cái: +#.|Buku besar: +#.
+Sổ cái: -#.|Buku besar: -#.
+Sổ cái: +#, số dư sau #.|Buku besar: +#, saldo setelahnya #.
+Sổ cái: -#, số dư sau #.|Buku besar: -#, saldo setelahnya #.
+Sổ bàn Live khớp với ván.|Buku meja Langsung cocok dengan ronde.
+SỔ BÀN LIVE KHÔNG KHỚP VỚI VÁN.|BUKU MEJA LANGSUNG TIDAK COCOK DENGAN RONDE.
+Sổ cái khớp với ván.|Buku besar cocok dengan ronde.
+SỔ CÁI KHÔNG KHỚP VỚI VÁN.|BUKU BESAR TIDAK COCOK DENGAN RONDE.
+Casino Live giữ chip ở ví bàn, không ghi từng ván vào sổ cái.|Kasino Langsung menyimpan chip di dompet meja dan tidak mencatat tiap ronde di buku besar.
+Không có dòng sổ: ván hoà vốn, số dư không đổi.|Tidak ada catatan: ronde impas, saldo tidak berubah.
+Ván dài # lượt: phần sổ cái và phần cược chỉ liệt kê # lượt đầu.|Ronde panjang # langkah: buku besar dan taruhan hanya menampilkan # langkah pertama.
+Tổng tiền ở trên tính đủ cả ván.|Total di atas mencakup seluruh ronde.
+Cam kết máy này đã lưu lúc đặt|Komitmen yang disimpan perangkat ini saat bertaruh
+Hạt máy này đã lưu lúc đặt|Seed yang disimpan perangkat ini saat bertaruh
+Cam kết|Komitmen
+Hạt máy chủ|Seed server
+Hạt máy chủ: chưa mở.|Seed server: belum dibuka.
+Hạt của bạn|Seed kamu
+Hạt của bạn: không góp.|Seed kamu: tidak ditambahkan.
+Hạt của cả bàn|Seed seluruh meja
+Hạt của cả bàn: không ai góp.|Seed seluruh meja: tidak ada yang menambahkan.
+Hạt của cả bàn: chưa mở.|Seed seluruh meja: belum dibuka.
+Bạn nhận cam kết trước khi đặt: có.|Komitmen diterima sebelum bertaruh: ya.
+Bạn nhận cam kết trước khi đặt: không.|Komitmen diterima sebelum bertaruh: tidak.
+Mức trả lúc mở ván: mặc định của trò.|Tingkat pembayaran saat ronde dibuka: bawaan game.
+Mức trả lúc mở ván: quản trị đặt #%.|Tingkat pembayaran saat ronde dibuka: diatur admin ke #%.
+Nổ hũ lúc mở ván: cơ hội #/#, thưởng # lần tiền đặt.|Jackpot saat ronde dibuka: peluang #/#, membayar # kali taruhan.
+Nổ hũ lúc mở ván: tắt.|Jackpot saat ronde dibuka: mati.
+Lượt rút nổ hũ của bạn là số thứ # trong dãy, ra # trong # số tính từ #.|Undian jackpotmu adalah angka ke-# dalam deret; keluar # dari # angka yang dihitung mulai #.
+Ra # là trúng.|Keluar # berarti menang.
+Kiểm lại trên máy này|Periksa ulang di perangkat ini
+Hạt đúng với cam kết ghi trong biên lai.|Seed cocok dengan komitmen di bukti.
+HẠT KHÔNG ĐÚNG VỚI CAM KẾT GHI TRONG BIÊN LAI.|SEED TIDAK COCOK DENGAN KOMITMEN DI BUKTI.
+# số KHÔNG khớp.|# angka TIDAK cocok.
+# số ngẫu nhiên tính lại đều khớp (mẻ dài, chỉ ghi phần đầu).|# angka acak dihitung ulang, semuanya cocok (tarikan jaring panjang, hanya awalnya yang dicatat).
+# số ngẫu nhiên tính lại đều khớp.|# angka acak dihitung ulang, semuanya cocok.
+HẠT CỦA BẠN KHÔNG CÓ TRONG HẠT CỦA VÁN.|SEED KAMU TIDAK ADA DALAM SEED RONDE.
+Hạt của bạn có trong hạt của ván.|Seed kamu ada dalam seed ronde.
+Hạt của người khác bạn không kiểm được.|Kamu tidak bisa memeriksa seed pemain lain.
+Các số theo thứ tự rút (số trong khoảng # tới n−#)|Angka menurut urutan undian (masing-masing dari # sampai n−#)
+Bộ bài sau khi xáo (máy chủ chia từ bộ này)|Dek setelah dikocok (server membagikan dari dek ini)
+Hãy đăng nhập ở sảnh rồi mở lại trang này.|Masuk dari lobi, lalu buka lagi halaman ini.
+Cược tối đa mỗi ván (chip)|Taruhan maksimum per ronde (chip)
+Tổng cược tối đa mỗi ngày (chip)|Total taruhan maksimum per hari (chip)
+Thua tối đa mỗi ngày (chip)|Kekalahan maksimum per hari (chip)
+Thời gian chơi tối đa mỗi ngày (phút)|Waktu bermain maksimum per hari (menit)
+Giới hạn của tôi|Batas saya
+Hôm nay: đã cược # chip, đang lời # chip, chơi khoảng # phút.|Hari ini: bertaruh # chip, untung # chip, bermain sekitar # menit.
+Hôm nay: đã cược # chip, đang thua # chip, chơi khoảng # phút.|Hari ini: bertaruh # chip, rugi # chip, bermain sekitar # menit.
+Siết giới hạn áp ngay; nới hoặc bỏ phải chờ # ngày.|Batas yang lebih ketat langsung berlaku; melonggarkan atau menghapus perlu # hari.
+Máy chủ chặn đặt thêm, ván đang dở vẫn chơi nốt được.|Server memblokir taruhan baru, tetapi ronde yang berjalan bisa diselesaikan.
+Thời gian tính giữa các lần cược cách nhau không quá # phút.|Waktu dihitung antara taruhan yang berjarak tidak lebih dari # menit.
+Số thua là chip đã đặt trừ chip các ván trả lại trong ngày.|Kekalahan adalah chip yang dipasang dikurangi chip yang dikembalikan ronde pada hari itu.
+Chip trong ván đang dở tính như đã thua cho tới khi ván xong.|Chip di ronde yang belum selesai dihitung kalah sampai ronde selesai.
+Nổ hũ, quà và mã không tính là thắng.|Jackpot, hadiah, dan kode tidak dihitung sebagai kemenangan.
+không giới hạn|tanpa batas
+Đang chờ: #, áp từ #:#:# #/#/#|Menunggu: #, berlaku mulai #:#:# #/#/#
+Đang chờ: bỏ giới hạn, áp từ #:#:# #/#/#|Menunggu: hapus batas, berlaku mulai #:#:# #/#/#
+Hủy yêu cầu này, giữ mức đang áp|Batalkan permintaan ini, pertahankan batas sekarang
+Lưu giới hạn|Simpan batas
+Tự khóa đặt cược|Kunci diri dari bertaruh
+Đang khóa tới #:#:# #/#/#.|Terkunci sampai #:#:# #/#/#.
+# tháng|# bulan
+# năm|# tahun
+Tự khóa|Kunci saya
+Đã khóa thì không ai mở sớm được, kể cả quản trị.|Setelah dikunci, tak seorang pun bisa membukanya lebih awal, termasuk admin.
+Khóa?|Kunci?
+Ván của tôi (DEV)|Rondeku (DEV)
+← Về sảnh|← Kembali ke lobi
+Ván của tôi|Rondeku
+Biên lai từng ván|Bukti tiap ronde
+Tiền lấy từ sổ cái.|Jumlah diambil dari buku besar.
+Giữ # ngày.|Disimpan # hari.
+Trước ván máy chủ công bố cam kết, là SHA-# của hạt bí mật.|Sebelum ronde, server mengumumkan komitmen, yaitu SHA-# dari seed rahasia.
+Trình duyệt góp thêm hạt của bạn, xong ván máy chủ mới mở hạt.|Browser menambahkan seed kamu sendiri, dan server baru membuka seed-nya setelah ronde.
+Ở Casino Live cả bàn chung một hạt máy chủ, hạt khách là hạt của mọi người đặt gộp lại: bạn chỉ kiểm được hạt của mình có trong đó.|Di Kasino Langsung seluruh meja berbagi satu seed server, dan seed klien menggabungkan seed semua yang bertaruh: kamu hanya bisa memeriksa bahwa seed kamu ada di dalamnya.
+Nút Kiểm lại tính ngay trên máy bạn: dãy số từ hạt, rồi kết quả, tiền trả và nổ hũ theo đúng luật của trò.|Tombol Periksa ulang menghitung di perangkatmu sendiri: angka dari seed, lalu hasil, pembayaran, dan jackpot menurut aturan game.
+Trò chưa tính lại được thì trang ghi rõ.|Jika suatu game belum bisa dihitung ulang, halaman ini menyebutkannya.
+Phần này không chứng minh tỉ lệ trả tốt và không thay được kiểm định.|Ini tidak membuktikan tingkat pengembalian bagus dan tidak menggantikan pengujian bersertifikat.
+Xem thêm|Lihat lainnya
+Không tìm thấy|Tidak ditemukan
+Không có biên lai này.|Bukti ini tidak ada.
+Có bản mới, tải lại trang|Ada versi baru, muat ulang halaman
+Tải lại|Muat ulang
 `);

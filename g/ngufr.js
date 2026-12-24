@@ -2097,4 +2097,128 @@ Nổ hũ: bạn nhận thêm # chip.|Jackpot : vous recevez # jetons en plus.
 Bàn Casino Live cùng tên áp cùng mức nổ hũ này.|La table du même nom au Casino en direct applique ce même jackpot.
 Vượt giới hạn thua mỗi ngày bạn đã đặt: # chip.|Vous dépassez la limite de perte quotidienne que vous avez fixée : # jetons.
 Hôm nay bạn còn được thua # chip, lệnh này có thể thua #.|Vous pouvez encore perdre # jetons aujourd'hui ; cette mise pourrait en perdre #.
+Lỗi #|Erreur #
+Trình duyệt chỉ cho tính khi mở bằng localhost hoặc HTTPS.|Le navigateur n'autorise ce calcul que sur localhost ou en HTTPS.
+Đã mở hạt: kiểm được|Graine révélée : vérifiable
+VÁN BỊ ÉP: kết quả do quản trị sắp, không phải ngẫu nhiên|MANCHE FORCÉE : résultat fixé par un administrateur, pas aléatoire
+Đang chơi: hạt chưa mở|En cours : graine pas encore révélée
+Ván cũ, không có cam kết|Ancienne manche, sans engagement
+Ván bị ngắt: đã hoàn chip, không rút kết quả|Manche interrompue : jetons rendus, aucun résultat tiré
+Cam kết và hạt của bạn khớp với bản máy này lưu lúc đặt.|L'engagement et votre graine correspondent à la copie enregistrée sur cet appareil au moment de la mise.
+KHÔNG KHỚP VỚI BẢN MÁY NÀY LƯU LÚC ĐẶT: cam kết hoặc hạt trong biên lai đã khác lúc bạn đặt.|NE CORRESPOND PAS À LA COPIE ENREGISTRÉE SUR CET APPAREIL : l'engagement ou la graine du reçu diffère du moment de la mise.
+Đừng tin kết quả kiểm lại của ván này.|Ne vous fiez pas à la revérification de cette manche.
+Không đối chiếu được: máy này không có bản lưu cam kết của ván (đặt ở máy khác, ván đã cũ, hoặc đã xóa dữ liệu trang).|Comparaison impossible : cet appareil n'a pas l'engagement de la manche (mise sur un autre appareil, manche ancienne ou données du site effacées).
+Nếu máy chủ đổi hạt sau ván thì trang này không phát hiện được.|Si le serveur a changé la graine après la manche, cette page ne peut pas le détecter.
+Kết quả tính lại khác kết quả ghi trong biên lai.|Le résultat recalculé diffère de celui du reçu.
+Tiền trả: tính lại ra #, biên lai ghi #.|Paiement : recalculé #, le reçu indique #.
+Nổ hũ: tính lại ra #, biên lai ghi #.|Jackpot : recalculé #, le reçu indique #.
+Tiền đặt: tính lại ra #, biên lai ghi #.|Mise : recalculée #, le reçu indique #.
+Mức trả ghi trong biên lai khác mức màn chơi gửi lúc đặt, hoặc không hợp lệ.|Le niveau de paiement du reçu diffère de celui envoyé par le jeu avec la mise, ou n'est pas valide.
+Dãy số không đúng thứ tự hoặc số lượng mà luật trò cần.|Les nombres n'ont pas l'ordre ou la quantité exigés par les règles.
+Lệnh hoặc kết quả trong biên lai không chạy được theo luật trò.|Les coups ou le résultat du reçu sont impossibles selon les règles du jeu.
+Chưa tính lại được trò này: kết quả và tiền trả chưa được kiểm.|Ce jeu ne peut pas encore être recalculé : résultat et paiement non vérifiés.
+Không đủ dữ liệu để tính lại: biên lai chỉ ghi phần đầu của ván dài.|Données insuffisantes pour recalculer : le reçu ne contient que le début d'une longue manche.
+Không đủ dữ liệu để tính lại: biên lai của ván này không ghi mức trả lúc mở ván.|Données insuffisantes pour recalculer : ce reçu n'indique pas le niveau de paiement à l'ouverture de la manche.
+Không chạy được phần tính lại trên máy này: kết quả và tiền trả chưa được kiểm.|Le recalcul n'a pas pu s'exécuter sur cet appareil : résultat et paiement non vérifiés.
+KHÔNG KHỚP: tính lại theo luật trò thì khác biên lai.|NON CONFORME : le recalcul selon les règles du jeu diffère du reçu.
+Kết quả tính lại|Résultat recalculé
+Mã trò trên máy chủ đã đổi từ lúc mở ván này, nên chỗ khác có thể do luật đổi.|Le code du jeu sur le serveur a changé depuis l'ouverture de cette manche ; l'écart peut venir d'un changement de règles.
+Hạt hoặc dãy số sai nên phần tính lại theo luật trò không có giá trị.|La graine ou les nombres sont faux : le recalcul selon les règles ne prouve rien.
+Tính lại theo luật trò: kết quả và nổ hũ khớp, tiền trả nằm trong khoảng cho phép.|Recalculé selon les règles du jeu : résultat et jackpot conformes, paiement dans la marge autorisée.
+Tính lại theo luật trò: kết quả, tiền trả và nổ hũ đều khớp với biên lai.|Recalculé selon les règles du jeu : résultat, paiement et jackpot conformes au reçu.
+Bàn Live làm tròn chip lẻ ngoài dãy số: tiền trả đúng từ # đến #.|Les tables en direct arrondissent les fractions de jeton hors de la suite de nombres : le paiement correct va de # à #.
+Lúc thu dây tính theo đồng hồ máy chủ, trang này không kiểm được.|Le moment où vous ramenez le fil suit l'horloge du serveur ; cette page ne peut pas le vérifier.
+Phần tính lại dùng cược ghi trong biên lai: hãy xem đó có đúng là cược bạn đã đặt.|Le recalcul utilise la mise inscrite sur le reçu : vérifiez que c'est bien la vôtre.
+Bảng trả áp cho ván này (tỉ lệ trả trung bình)|Table de paiement de cette manche (retour moyen)
+Mã ván|ID de manche
+Đặt #, nhận #, trong đó nổ hũ #.|Mise #, reçu #, dont un jackpot de #.
+Đặt #, nhận #.|Mise #, reçu #.
+Đặt #, lãi #.|Mise #, gain #.
+Đặt #, lỗ #.|Mise #, perte #.
+Lãi lỗ ở ví bàn Live: +#.|Solde au portefeuille de la table en direct : +#.
+Lãi lỗ ở ví bàn Live: -#.|Solde au portefeuille de la table en direct : -#.
+Sổ cái: +#.|Registre : +#.
+Sổ cái: -#.|Registre : -#.
+Sổ cái: +#, số dư sau #.|Registre : +#, solde après #.
+Sổ cái: -#, số dư sau #.|Registre : -#, solde après #.
+Sổ bàn Live khớp với ván.|Le registre de la table en direct correspond à la manche.
+SỔ BÀN LIVE KHÔNG KHỚP VỚI VÁN.|LE REGISTRE DE LA TABLE EN DIRECT NE CORRESPOND PAS À LA MANCHE.
+Sổ cái khớp với ván.|Le registre correspond à la manche.
+SỔ CÁI KHÔNG KHỚP VỚI VÁN.|LE REGISTRE NE CORRESPOND PAS À LA MANCHE.
+Casino Live giữ chip ở ví bàn, không ghi từng ván vào sổ cái.|Le Casino en direct garde les jetons dans le portefeuille de la table et n'inscrit pas chaque manche au registre.
+Không có dòng sổ: ván hoà vốn, số dư không đổi.|Aucune ligne au registre : manche à l'équilibre, solde inchangé.
+Ván dài # lượt: phần sổ cái và phần cược chỉ liệt kê # lượt đầu.|Longue manche de # coups : le registre et les mises ne montrent que les # premiers.
+Tổng tiền ở trên tính đủ cả ván.|Les totaux ci-dessus couvrent toute la manche.
+Cam kết máy này đã lưu lúc đặt|Engagement enregistré sur cet appareil au moment de la mise
+Hạt máy này đã lưu lúc đặt|Graine enregistrée sur cet appareil au moment de la mise
+Cam kết|Engagement
+Hạt máy chủ|Graine du serveur
+Hạt máy chủ: chưa mở.|Graine du serveur : pas encore révélée.
+Hạt của bạn|Votre graine
+Hạt của bạn: không góp.|Votre graine : non fournie.
+Hạt của cả bàn|Graine de toute la table
+Hạt của cả bàn: không ai góp.|Graine de toute la table : personne n'en a fourni.
+Hạt của cả bàn: chưa mở.|Graine de toute la table : pas encore révélée.
+Bạn nhận cam kết trước khi đặt: có.|Engagement reçu avant la mise : oui.
+Bạn nhận cam kết trước khi đặt: không.|Engagement reçu avant la mise : non.
+Mức trả lúc mở ván: mặc định của trò.|Niveau de paiement à l'ouverture : celui du jeu par défaut.
+Mức trả lúc mở ván: quản trị đặt #%.|Niveau de paiement à l'ouverture : fixé à #% par un administrateur.
+Nổ hũ lúc mở ván: cơ hội #/#, thưởng # lần tiền đặt.|Jackpot à l'ouverture : chance #/#, paie # fois la mise.
+Nổ hũ lúc mở ván: tắt.|Jackpot à l'ouverture : désactivé.
+Lượt rút nổ hũ của bạn là số thứ # trong dãy, ra # trong # số tính từ #.|Votre tirage de jackpot est le numéro # de la suite ; il a donné # parmi # nombres comptés à partir de #.
+Ra # là trúng.|Tirer # fait gagner.
+Kiểm lại trên máy này|Revérifier sur cet appareil
+Hạt đúng với cam kết ghi trong biên lai.|La graine correspond à l'engagement du reçu.
+HẠT KHÔNG ĐÚNG VỚI CAM KẾT GHI TRONG BIÊN LAI.|LA GRAINE NE CORRESPOND PAS À L'ENGAGEMENT DU REÇU.
+# số KHÔNG khớp.|# nombres NON conformes.
+# số ngẫu nhiên tính lại đều khớp (mẻ dài, chỉ ghi phần đầu).|# nombres aléatoires recalculés, tous conformes (long coup de filet, seul le début est inscrit).
+# số ngẫu nhiên tính lại đều khớp.|# nombres aléatoires recalculés, tous conformes.
+HẠT CỦA BẠN KHÔNG CÓ TRONG HẠT CỦA VÁN.|VOTRE GRAINE N'EST PAS DANS CELLE DE LA MANCHE.
+Hạt của bạn có trong hạt của ván.|Votre graine est dans celle de la manche.
+Hạt của người khác bạn không kiểm được.|Vous ne pouvez pas vérifier les graines des autres joueurs.
+Các số theo thứ tự rút (số trong khoảng # tới n−#)|Nombres dans l'ordre du tirage (chacun de # à n−#)
+Bộ bài sau khi xáo (máy chủ chia từ bộ này)|Paquet après mélange (le serveur distribue à partir de lui)
+Hãy đăng nhập ở sảnh rồi mở lại trang này.|Connectez-vous depuis le lobby, puis rouvrez cette page.
+Cược tối đa mỗi ván (chip)|Mise maximale par manche (jetons)
+Tổng cược tối đa mỗi ngày (chip)|Total maximal des mises par jour (jetons)
+Thua tối đa mỗi ngày (chip)|Perte maximale par jour (jetons)
+Thời gian chơi tối đa mỗi ngày (phút)|Temps de jeu maximal par jour (minutes)
+Giới hạn của tôi|Mes limites
+Hôm nay: đã cược # chip, đang lời # chip, chơi khoảng # phút.|Aujourd'hui : # jetons misés, gain de # jetons, environ # minutes de jeu.
+Hôm nay: đã cược # chip, đang thua # chip, chơi khoảng # phút.|Aujourd'hui : # jetons misés, perte de # jetons, environ # minutes de jeu.
+Siết giới hạn áp ngay; nới hoặc bỏ phải chờ # ngày.|Une limite plus stricte s'applique aussitôt ; l'assouplir ou la retirer prend # jours.
+Máy chủ chặn đặt thêm, ván đang dở vẫn chơi nốt được.|Le serveur bloque les nouvelles mises, mais vous pouvez finir la manche en cours.
+Thời gian tính giữa các lần cược cách nhau không quá # phút.|Le temps compte entre des mises espacées d'au plus # minutes.
+Số thua là chip đã đặt trừ chip các ván trả lại trong ngày.|La perte est le total misé moins ce que les manches ont rendu ce jour-là.
+Chip trong ván đang dở tính như đã thua cho tới khi ván xong.|Les jetons d'une manche en cours comptent comme perdus jusqu'à sa fin.
+Nổ hũ, quà và mã không tính là thắng.|Jackpots, cadeaux et codes ne comptent pas comme gains.
+không giới hạn|aucune limite
+Đang chờ: #, áp từ #:#:# #/#/#|En attente : #, appliqué à partir du #:#:# #/#/#
+Đang chờ: bỏ giới hạn, áp từ #:#:# #/#/#|En attente : retrait de la limite, appliqué à partir du #:#:# #/#/#
+Hủy yêu cầu này, giữ mức đang áp|Annuler cette demande et garder la limite actuelle
+Lưu giới hạn|Enregistrer les limites
+Tự khóa đặt cược|Auto-exclusion des mises
+Đang khóa tới #:#:# #/#/#.|Verrouillé jusqu'au #:#:# #/#/#.
+# tháng|# mois
+# năm|# an
+Tự khóa|Me verrouiller
+Đã khóa thì không ai mở sớm được, kể cả quản trị.|Une fois verrouillé, personne ne peut l'ouvrir plus tôt, pas même un administrateur.
+Khóa?|Verrouiller ?
+Ván của tôi (DEV)|Mes parties (DEV)
+← Về sảnh|← Retour au lobby
+Ván của tôi|Mes parties
+Biên lai từng ván|Reçu de chaque manche
+Tiền lấy từ sổ cái.|Les montants viennent du registre.
+Giữ # ngày.|Conservés # jours.
+Trước ván máy chủ công bố cam kết, là SHA-# của hạt bí mật.|Avant la manche, le serveur publie un engagement, le SHA-# d'une graine secrète.
+Trình duyệt góp thêm hạt của bạn, xong ván máy chủ mới mở hạt.|Votre navigateur ajoute votre propre graine, et le serveur ne révèle la sienne qu'après la manche.
+Ở Casino Live cả bàn chung một hạt máy chủ, hạt khách là hạt của mọi người đặt gộp lại: bạn chỉ kiểm được hạt của mình có trong đó.|Au Casino en direct, toute la table partage une graine du serveur, et la graine client réunit celles de tous ceux qui ont misé : vous pouvez seulement vérifier que la vôtre y est.
+Nút Kiểm lại tính ngay trên máy bạn: dãy số từ hạt, rồi kết quả, tiền trả và nổ hũ theo đúng luật của trò.|Le bouton Revérifier calcule sur votre propre appareil : les nombres à partir de la graine, puis le résultat, le paiement et le jackpot selon les règles du jeu.
+Trò chưa tính lại được thì trang ghi rõ.|Si un jeu ne peut pas encore être recalculé, la page le précise.
+Phần này không chứng minh tỉ lệ trả tốt và không thay được kiểm định.|Cela ne prouve pas que le taux de retour est bon et ne remplace pas une certification.
+Xem thêm|Voir plus
+Không tìm thấy|Introuvable
+Không có biên lai này.|Ce reçu n'existe pas.
+Có bản mới, tải lại trang|Nouvelle version disponible, rechargez la page
+Tải lại|Recharger
 `);

@@ -358,6 +358,127 @@ Nổ hũ: bạn nhận thêm # chip.|Jackpot: you got # extra chips.
 Bàn Casino Live cùng tên áp cùng mức nổ hũ này.|The Live Casino table of the same name uses this same jackpot.
 Vượt giới hạn thua mỗi ngày bạn đã đặt: # chip.|Over the daily loss limit you set: # chips.
 Hôm nay bạn còn được thua # chip, lệnh này có thể thua #.|You can still lose # chips today; this bet could lose #.
+Lỗi #|Error #
+Trình duyệt chỉ cho tính khi mở bằng localhost hoặc HTTPS.|The browser only allows this calculation over localhost or HTTPS.
+Đã mở hạt: kiểm được|Seed revealed: can be checked
+VÁN BỊ ÉP: kết quả do quản trị sắp, không phải ngẫu nhiên|FORCED ROUND: the result was set by an administrator, not random
+Đang chơi: hạt chưa mở|In progress: seed not revealed yet
+Ván cũ, không có cam kết|Old round, no commitment
+Ván bị ngắt: đã hoàn chip, không rút kết quả|Round interrupted: chips refunded, no result drawn
+Cam kết và hạt của bạn khớp với bản máy này lưu lúc đặt.|The commitment and your seed match the copy this device saved when you bet.
+KHÔNG KHỚP VỚI BẢN MÁY NÀY LƯU LÚC ĐẶT: cam kết hoặc hạt trong biên lai đã khác lúc bạn đặt.|DOES NOT MATCH THE COPY SAVED ON THIS DEVICE: the commitment or seed in the receipt differs from when you bet.
+Đừng tin kết quả kiểm lại của ván này.|Do not trust the re-check of this round.
+Không đối chiếu được: máy này không có bản lưu cam kết của ván (đặt ở máy khác, ván đã cũ, hoặc đã xóa dữ liệu trang).|Cannot compare: this device has no saved commitment for the round (bet on another device, old round, or site data cleared).
+Nếu máy chủ đổi hạt sau ván thì trang này không phát hiện được.|If the server changed the seed after the round, this page cannot detect it.
+Kết quả tính lại khác kết quả ghi trong biên lai.|The recalculated result differs from the one on the receipt.
+Tiền trả: tính lại ra #, biên lai ghi #.|Payout: recalculated #, receipt says #.
+Nổ hũ: tính lại ra #, biên lai ghi #.|Jackpot: recalculated #, receipt says #.
+Tiền đặt: tính lại ra #, biên lai ghi #.|Bet: recalculated #, receipt says #.
+Mức trả ghi trong biên lai khác mức màn chơi gửi lúc đặt, hoặc không hợp lệ.|The payout level on the receipt differs from the one the game screen sent with the bet, or is invalid.
+Dãy số không đúng thứ tự hoặc số lượng mà luật trò cần.|The numbers do not have the order or count the game rules need.
+Lệnh hoặc kết quả trong biên lai không chạy được theo luật trò.|The moves or the result on the receipt cannot be played under the game rules.
+Chưa tính lại được trò này: kết quả và tiền trả chưa được kiểm.|This game cannot be recalculated yet: the result and payout have not been checked.
+Không đủ dữ liệu để tính lại: biên lai chỉ ghi phần đầu của ván dài.|Not enough data to recalculate: the receipt only holds the first part of a long round.
+Không đủ dữ liệu để tính lại: biên lai của ván này không ghi mức trả lúc mở ván.|Not enough data to recalculate: this receipt does not record the payout level when the round opened.
+Không chạy được phần tính lại trên máy này: kết quả và tiền trả chưa được kiểm.|The recalculation could not run on this device: the result and payout have not been checked.
+KHÔNG KHỚP: tính lại theo luật trò thì khác biên lai.|MISMATCH: recalculating with the game rules differs from the receipt.
+Kết quả tính lại|Recalculated result
+Mã trò trên máy chủ đã đổi từ lúc mở ván này, nên chỗ khác có thể do luật đổi.|The game code on the server has changed since this round opened, so the difference may come from a rule change.
+Hạt hoặc dãy số sai nên phần tính lại theo luật trò không có giá trị.|The seed or the numbers are wrong, so recalculating with the game rules proves nothing.
+Tính lại theo luật trò: kết quả và nổ hũ khớp, tiền trả nằm trong khoảng cho phép.|Recalculated with the game rules: result and jackpot match, payout is within the allowed range.
+Tính lại theo luật trò: kết quả, tiền trả và nổ hũ đều khớp với biên lai.|Recalculated with the game rules: result, payout and jackpot all match the receipt.
+Bàn Live làm tròn chip lẻ ngoài dãy số: tiền trả đúng từ # đến #.|Live tables round fractional chips outside the number sequence: the correct payout is from # to #.
+Lúc thu dây tính theo đồng hồ máy chủ, trang này không kiểm được.|The cash-out moment uses the server clock, which this page cannot check.
+Phần tính lại dùng cược ghi trong biên lai: hãy xem đó có đúng là cược bạn đã đặt.|The recalculation uses the bet on the receipt: check that it is really the bet you placed.
+Bảng trả áp cho ván này (tỉ lệ trả trung bình)|Payout table for this round (average return)
+Mã ván|Round ID
+Đặt #, nhận #, trong đó nổ hũ #.|Bet #, received #, including a jackpot of #.
+Đặt #, nhận #.|Bet #, received #.
+Đặt #, lãi #.|Bet #, won #.
+Đặt #, lỗ #.|Bet #, lost #.
+Lãi lỗ ở ví bàn Live: +#.|Net in the Live table wallet: +#.
+Lãi lỗ ở ví bàn Live: -#.|Net in the Live table wallet: -#.
+Sổ cái: +#.|Ledger: +#.
+Sổ cái: -#.|Ledger: -#.
+Sổ cái: +#, số dư sau #.|Ledger: +#, balance after #.
+Sổ cái: -#, số dư sau #.|Ledger: -#, balance after #.
+Sổ bàn Live khớp với ván.|The Live table ledger matches the round.
+SỔ BÀN LIVE KHÔNG KHỚP VỚI VÁN.|THE LIVE TABLE LEDGER DOES NOT MATCH THE ROUND.
+Sổ cái khớp với ván.|The ledger matches the round.
+SỔ CÁI KHÔNG KHỚP VỚI VÁN.|THE LEDGER DOES NOT MATCH THE ROUND.
+Casino Live giữ chip ở ví bàn, không ghi từng ván vào sổ cái.|Live Casino keeps chips in the table wallet and does not write each round to the ledger.
+Không có dòng sổ: ván hoà vốn, số dư không đổi.|No ledger entry: the round broke even and the balance did not change.
+Ván dài # lượt: phần sổ cái và phần cược chỉ liệt kê # lượt đầu.|Long round of # moves: the ledger and bet lists only show the first #.
+Tổng tiền ở trên tính đủ cả ván.|The totals above cover the whole round.
+Cam kết máy này đã lưu lúc đặt|Commitment this device saved when you bet
+Hạt máy này đã lưu lúc đặt|Seed this device saved when you bet
+Cam kết|Commitment
+Hạt máy chủ|Server seed
+Hạt máy chủ: chưa mở.|Server seed: not revealed yet.
+Hạt của bạn|Your seed
+Hạt của bạn: không góp.|Your seed: none added.
+Hạt của cả bàn|Whole table's seed
+Hạt của cả bàn: không ai góp.|Whole table's seed: nobody added one.
+Hạt của cả bàn: chưa mở.|Whole table's seed: not revealed yet.
+Bạn nhận cam kết trước khi đặt: có.|You received the commitment before betting: yes.
+Bạn nhận cam kết trước khi đặt: không.|You received the commitment before betting: no.
+Mức trả lúc mở ván: mặc định của trò.|Payout level when the round opened: the game's default.
+Mức trả lúc mở ván: quản trị đặt #%.|Payout level when the round opened: set to #% by an administrator.
+Nổ hũ lúc mở ván: cơ hội #/#, thưởng # lần tiền đặt.|Jackpot when the round opened: #/# chance, pays # times the bet.
+Nổ hũ lúc mở ván: tắt.|Jackpot when the round opened: off.
+Lượt rút nổ hũ của bạn là số thứ # trong dãy, ra # trong # số tính từ #.|Your jackpot draw is number # in the sequence; it came out # of # numbers counted from #.
+Ra # là trúng.|Drawing # wins.
+Kiểm lại trên máy này|Re-check on this device
+Hạt đúng với cam kết ghi trong biên lai.|The seed matches the commitment on the receipt.
+HẠT KHÔNG ĐÚNG VỚI CAM KẾT GHI TRONG BIÊN LAI.|THE SEED DOES NOT MATCH THE COMMITMENT ON THE RECEIPT.
+# số KHÔNG khớp.|Numbers that do NOT match: #.
+# số ngẫu nhiên tính lại đều khớp (mẻ dài, chỉ ghi phần đầu).|Random numbers recalculated, all match: # (long net, only the first part is recorded).
+# số ngẫu nhiên tính lại đều khớp.|Random numbers recalculated, all match: #.
+HẠT CỦA BẠN KHÔNG CÓ TRONG HẠT CỦA VÁN.|YOUR SEED IS NOT PART OF THE ROUND'S SEED.
+Hạt của bạn có trong hạt của ván.|Your seed is part of the round's seed.
+Hạt của người khác bạn không kiểm được.|You cannot check other players' seeds.
+Các số theo thứ tự rút (số trong khoảng # tới n−#)|Numbers in draw order (each from # to n−#)
+Bộ bài sau khi xáo (máy chủ chia từ bộ này)|Deck after shuffling (the server deals from this deck)
+Hãy đăng nhập ở sảnh rồi mở lại trang này.|Log in from the lobby, then reopen this page.
+Cược tối đa mỗi ván (chip)|Maximum bet per round (chips)
+Tổng cược tối đa mỗi ngày (chip)|Maximum total bets per day (chips)
+Thua tối đa mỗi ngày (chip)|Maximum loss per day (chips)
+Thời gian chơi tối đa mỗi ngày (phút)|Maximum play time per day (minutes)
+Giới hạn của tôi|My limits
+Hôm nay: đã cược # chip, đang lời # chip, chơi khoảng # phút.|Today: bet # chips, up # chips, played about # minutes.
+Hôm nay: đã cược # chip, đang thua # chip, chơi khoảng # phút.|Today: bet # chips, down # chips, played about # minutes.
+Siết giới hạn áp ngay; nới hoặc bỏ phải chờ # ngày.|Tighter limits apply at once; loosening or removing one takes # days.
+Máy chủ chặn đặt thêm, ván đang dở vẫn chơi nốt được.|The server blocks new bets, but you can finish a round in progress.
+Thời gian tính giữa các lần cược cách nhau không quá # phút.|Time counts between bets no more than # minutes apart.
+Số thua là chip đã đặt trừ chip các ván trả lại trong ngày.|Loss is the chips you bet minus the chips rounds paid back that day.
+Chip trong ván đang dở tính như đã thua cho tới khi ván xong.|Chips in an unfinished round count as lost until the round ends.
+Nổ hũ, quà và mã không tính là thắng.|Jackpots, gifts and codes do not count as winnings.
+không giới hạn|no limit
+Đang chờ: #, áp từ #:#:# #/#/#|Pending: #, applies from #:#:# #/#/#
+Đang chờ: bỏ giới hạn, áp từ #:#:# #/#/#|Pending: remove the limit, applies from #:#:# #/#/#
+Hủy yêu cầu này, giữ mức đang áp|Cancel this request, keep the current limit
+Lưu giới hạn|Save limits
+Tự khóa đặt cược|Self-exclusion from betting
+Đang khóa tới #:#:# #/#/#.|Locked until #:#:# #/#/#.
+# tháng|# months
+# năm|# year
+Tự khóa|Lock myself out
+Đã khóa thì không ai mở sớm được, kể cả quản trị.|Once locked, nobody can unlock it early, not even an administrator.
+Khóa?|Lock?
+Ván của tôi (DEV)|My rounds (DEV)
+← Về sảnh|← Back to lobby
+Ván của tôi|My rounds
+Biên lai từng ván|Receipt for each round
+Tiền lấy từ sổ cái.|Amounts come from the ledger.
+Giữ # ngày.|Kept for # days.
+Trước ván máy chủ công bố cam kết, là SHA-# của hạt bí mật.|Before the round the server publishes a commitment, the SHA-# of a secret seed.
+Trình duyệt góp thêm hạt của bạn, xong ván máy chủ mới mở hạt.|Your browser adds your own seed, and the server reveals its seed only after the round.
+Ở Casino Live cả bàn chung một hạt máy chủ, hạt khách là hạt của mọi người đặt gộp lại: bạn chỉ kiểm được hạt của mình có trong đó.|In Live Casino the whole table shares one server seed, and the client seed joins the seeds of everyone who bet: you can only check that yours is in it.
+Nút Kiểm lại tính ngay trên máy bạn: dãy số từ hạt, rồi kết quả, tiền trả và nổ hũ theo đúng luật của trò.|The Re-check button calculates on your own device: the numbers from the seed, then the result, payout and jackpot under the game's own rules.
+Trò chưa tính lại được thì trang ghi rõ.|If a game cannot be recalculated yet, the page says so.
+Phần này không chứng minh tỉ lệ trả tốt và không thay được kiểm định.|This does not prove the payout rate is good and does not replace certified testing.
+Xem thêm|Show more
+Không có biên lai này.|No such receipt.
 `;
 for (const l of VH_TU.trim().split('\n')) { const i = l.indexOf('|'); if (!enMap.has(l.slice(0, i))) enMap.set(l.slice(0, i), l.slice(i + 1)); } // tep g/ngu<ma>.js co the da nap truoc
 // g/en.js da dich trang truoc khi co cac dong tren: quet lai chu co san (tieng Anh; ngon ngu khac quet sau khi nap xong tep)

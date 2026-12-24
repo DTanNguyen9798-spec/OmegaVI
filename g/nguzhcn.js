@@ -1114,7 +1114,7 @@ Chỉ tính nhất, không phạt thối heo.|只算第一名;手中剩二不罚
 Máy đếm bài đã ra, giả định nhiều cách chia các lá còn ẩn rồi chơi thử để chọn nước. Máy không nhìn bài của bạn, không can thiệp chia bài hay kết quả.|电脑会记住已出的牌，假设未知牌的多种分配方式并试打后再决定出牌。电脑看不到你的手牌，也不干预发牌和结果。
 Không chặn được, hãy bỏ lượt|你压不过,选择不出
 Chặn được, nhưng nên giữ bài|你能压过,但最好留着
-Khác|自定义
+Khác|其他
 Tự đặt số chip|自定义下注额
 Số chip muốn đặt|下注筹码
 Từ # đến #, đang có|从 # 到 #,你有
@@ -2097,4 +2097,128 @@ Nổ hũ: bạn nhận thêm # chip.|头奖：您额外获得 # 筹码。
 Bàn Casino Live cùng tên áp cùng mức nổ hũ này.|同名的真人娱乐场牌桌使用相同的头奖。
 Vượt giới hạn thua mỗi ngày bạn đã đặt: # chip.|超过您设定的每日亏损上限：# 筹码。
 Hôm nay bạn còn được thua # chip, lệnh này có thể thua #.|今天您还可亏损 # 筹码，此注可能亏损 #。
+Lỗi #|错误 #
+Trình duyệt chỉ cho tính khi mở bằng localhost hoặc HTTPS.|浏览器仅允许在 localhost 或 HTTPS 下进行此计算。
+Đã mở hạt: kiểm được|种子已公开：可以核验
+VÁN BỊ ÉP: kết quả do quản trị sắp, không phải ngẫu nhiên|强制结果局：结果由管理员安排，并非随机
+Đang chơi: hạt chưa mở|进行中：种子尚未公开
+Ván cũ, không có cam kết|旧局，没有承诺值
+Ván bị ngắt: đã hoàn chip, không rút kết quả|本局中断：已退回筹码，未抽取结果
+Cam kết và hạt của bạn khớp với bản máy này lưu lúc đặt.|承诺值和您的种子与本机下注时保存的一致。
+KHÔNG KHỚP VỚI BẢN MÁY NÀY LƯU LÚC ĐẶT: cam kết hoặc hạt trong biên lai đã khác lúc bạn đặt.|与本机下注时保存的不一致：凭证中的承诺值或种子与您下注时不同。
+Đừng tin kết quả kiểm lại của ván này.|请勿相信本局的复核结果。
+Không đối chiếu được: máy này không có bản lưu cam kết của ván (đặt ở máy khác, ván đã cũ, hoặc đã xóa dữ liệu trang).|无法比对：本机没有保存本局的承诺值（在其他设备下注、旧局，或已清除网站数据）。
+Nếu máy chủ đổi hạt sau ván thì trang này không phát hiện được.|如果服务器在局后更换种子，本页无法发现。
+Kết quả tính lại khác kết quả ghi trong biên lai.|重新计算的结果与凭证记录不同。
+Tiền trả: tính lại ra #, biên lai ghi #.|派彩：重新计算为 #，凭证记录为 #。
+Nổ hũ: tính lại ra #, biên lai ghi #.|头奖：重新计算为 #，凭证记录为 #。
+Tiền đặt: tính lại ra #, biên lai ghi #.|下注：重新计算为 #，凭证记录为 #。
+Mức trả ghi trong biên lai khác mức màn chơi gửi lúc đặt, hoặc không hợp lệ.|凭证中的派彩等级与游戏界面下注时发送的不同，或无效。
+Dãy số không đúng thứ tự hoặc số lượng mà luật trò cần.|数字的顺序或数量不符合游戏规则的要求。
+Lệnh hoặc kết quả trong biên lai không chạy được theo luật trò.|凭证中的操作或结果按游戏规则无法执行。
+Chưa tính lại được trò này: kết quả và tiền trả chưa được kiểm.|此游戏暂时无法重新计算：结果和派彩未经核验。
+Không đủ dữ liệu để tính lại: biên lai chỉ ghi phần đầu của ván dài.|数据不足，无法重新计算：凭证只记录了长局的开头部分。
+Không đủ dữ liệu để tính lại: biên lai của ván này không ghi mức trả lúc mở ván.|数据不足，无法重新计算：本局凭证没有记录开局时的派彩等级。
+Không chạy được phần tính lại trên máy này: kết quả và tiền trả chưa được kiểm.|本机无法运行重新计算：结果和派彩未经核验。
+KHÔNG KHỚP: tính lại theo luật trò thì khác biên lai.|不一致：按游戏规则重新计算与凭证不同。
+Kết quả tính lại|重新计算结果
+Mã trò trên máy chủ đã đổi từ lúc mở ván này, nên chỗ khác có thể do luật đổi.|本局开局后服务器上的游戏代码已更改，因此差异可能来自规则变动。
+Hạt hoặc dãy số sai nên phần tính lại theo luật trò không có giá trị.|种子或数字有误，因此按游戏规则重新计算没有意义。
+Tính lại theo luật trò: kết quả và nổ hũ khớp, tiền trả nằm trong khoảng cho phép.|按游戏规则重新计算：结果和头奖一致，派彩在允许范围内。
+Tính lại theo luật trò: kết quả, tiền trả và nổ hũ đều khớp với biên lai.|按游戏规则重新计算：结果、派彩和头奖均与凭证一致。
+Bàn Live làm tròn chip lẻ ngoài dãy số: tiền trả đúng từ # đến #.|真人桌在数字序列之外对零碎筹码取整：正确派彩为 # 至 #。
+Lúc thu dây tính theo đồng hồ máy chủ, trang này không kiểm được.|收线时刻按服务器时钟计算，本页无法核验。
+Phần tính lại dùng cược ghi trong biên lai: hãy xem đó có đúng là cược bạn đã đặt.|重新计算使用凭证中的下注：请确认这确实是您下的注。
+Bảng trả áp cho ván này (tỉ lệ trả trung bình)|本局适用的派彩表（平均返还率）
+Mã ván|局号
+Đặt #, nhận #, trong đó nổ hũ #.|下注 #，收回 #，其中头奖 #。
+Đặt #, nhận #.|下注 #，收回 #。
+Đặt #, lãi #.|下注 #，盈利 #。
+Đặt #, lỗ #.|下注 #，亏损 #。
+Lãi lỗ ở ví bàn Live: +#.|真人桌钱包盈亏：+#。
+Lãi lỗ ở ví bàn Live: -#.|真人桌钱包盈亏：-#。
+Sổ cái: +#.|账本：+#。
+Sổ cái: -#.|账本：-#。
+Sổ cái: +#, số dư sau #.|账本：+#，之后余额 #。
+Sổ cái: -#, số dư sau #.|账本：-#，之后余额 #。
+Sổ bàn Live khớp với ván.|真人桌账本与本局一致。
+SỔ BÀN LIVE KHÔNG KHỚP VỚI VÁN.|真人桌账本与本局不一致。
+Sổ cái khớp với ván.|账本与本局一致。
+SỔ CÁI KHÔNG KHỚP VỚI VÁN.|账本与本局不一致。
+Casino Live giữ chip ở ví bàn, không ghi từng ván vào sổ cái.|真人娱乐场的筹码存于牌桌钱包，不会逐局写入账本。
+Không có dòng sổ: ván hoà vốn, số dư không đổi.|没有账本记录：本局不赚不赔，余额不变。
+Ván dài # lượt: phần sổ cái và phần cược chỉ liệt kê # lượt đầu.|长局共 # 手：账本和下注部分只列出前 # 手。
+Tổng tiền ở trên tính đủ cả ván.|以上总额涵盖整局。
+Cam kết máy này đã lưu lúc đặt|本机下注时保存的承诺值
+Hạt máy này đã lưu lúc đặt|本机下注时保存的种子
+Cam kết|承诺值
+Hạt máy chủ|服务器种子
+Hạt máy chủ: chưa mở.|服务器种子：尚未公开。
+Hạt của bạn|您的种子
+Hạt của bạn: không góp.|您的种子：未提供。
+Hạt của cả bàn|全桌种子
+Hạt của cả bàn: không ai góp.|全桌种子：无人提供。
+Hạt của cả bàn: chưa mở.|全桌种子：尚未公开。
+Bạn nhận cam kết trước khi đặt: có.|下注前已收到承诺值：是。
+Bạn nhận cam kết trước khi đặt: không.|下注前已收到承诺值：否。
+Mức trả lúc mở ván: mặc định của trò.|开局时的派彩等级：游戏默认。
+Mức trả lúc mở ván: quản trị đặt #%.|开局时的派彩等级：管理员设为 #%。
+Nổ hũ lúc mở ván: cơ hội #/#, thưởng # lần tiền đặt.|开局时的头奖：机会 #/#，奖励下注的 # 倍。
+Nổ hũ lúc mở ván: tắt.|开局时的头奖：关闭。
+Lượt rút nổ hũ của bạn là số thứ # trong dãy, ra # trong # số tính từ #.|您的头奖抽取是序列中的第 # 个数，抽到 #，共 # 个数，从 # 数起。
+Ra # là trúng.|抽到 # 即中奖。
+Kiểm lại trên máy này|在本机复核
+Hạt đúng với cam kết ghi trong biên lai.|种子与凭证中的承诺值相符。
+HẠT KHÔNG ĐÚNG VỚI CAM KẾT GHI TRONG BIÊN LAI.|种子与凭证中的承诺值不符。
+# số KHÔNG khớp.|# 个数字不一致。
+# số ngẫu nhiên tính lại đều khớp (mẻ dài, chỉ ghi phần đầu).|重新计算 # 个随机数，全部一致（长网，只记录开头部分）。
+# số ngẫu nhiên tính lại đều khớp.|重新计算 # 个随机数，全部一致。
+HẠT CỦA BẠN KHÔNG CÓ TRONG HẠT CỦA VÁN.|您的种子不在本局的种子中。
+Hạt của bạn có trong hạt của ván.|您的种子包含在本局的种子中。
+Hạt của người khác bạn không kiểm được.|您无法核验其他人的种子。
+Các số theo thứ tự rút (số trong khoảng # tới n−#)|按抽取顺序排列的数字（每个从 # 到 n−#）
+Bộ bài sau khi xáo (máy chủ chia từ bộ này)|洗牌后的牌组（服务器从此牌组发牌）
+Hãy đăng nhập ở sảnh rồi mở lại trang này.|请在大厅登录，然后重新打开本页。
+Cược tối đa mỗi ván (chip)|每局最高下注（筹码）
+Tổng cược tối đa mỗi ngày (chip)|每日最高下注总额（筹码）
+Thua tối đa mỗi ngày (chip)|每日最高亏损（筹码）
+Thời gian chơi tối đa mỗi ngày (phút)|每日最长游戏时间（分钟）
+Giới hạn của tôi|我的限额
+Hôm nay: đã cược # chip, đang lời # chip, chơi khoảng # phút.|今天：已下注 # 筹码，盈利 # 筹码，约玩了 # 分钟。
+Hôm nay: đã cược # chip, đang thua # chip, chơi khoảng # phút.|今天：已下注 # 筹码，亏损 # 筹码，约玩了 # 分钟。
+Siết giới hạn áp ngay; nới hoặc bỏ phải chờ # ngày.|收紧限额立即生效；放宽或取消需等待 # 天。
+Máy chủ chặn đặt thêm, ván đang dở vẫn chơi nốt được.|服务器会阻止新的下注，进行中的局仍可玩完。
+Thời gian tính giữa các lần cược cách nhau không quá # phút.|时间按间隔不超过 # 分钟的下注计算。
+Số thua là chip đã đặt trừ chip các ván trả lại trong ngày.|亏损为当天下注的筹码减去各局返还的筹码。
+Chip trong ván đang dở tính như đã thua cho tới khi ván xong.|未完成局中的筹码在结束前按亏损计算。
+Nổ hũ, quà và mã không tính là thắng.|头奖、礼物和礼品码不算盈利。
+không giới hạn|无限额
+Đang chờ: #, áp từ #:#:# #/#/#|等待中：#，自 #:#:# #/#/# 起生效
+Đang chờ: bỏ giới hạn, áp từ #:#:# #/#/#|等待中：取消限额，自 #:#:# #/#/# 起生效
+Hủy yêu cầu này, giữ mức đang áp|取消此请求，保留当前限额
+Lưu giới hạn|保存限额
+Tự khóa đặt cược|自我锁定下注
+Đang khóa tới #:#:# #/#/#.|锁定至 #:#:# #/#/#。
+# tháng|# 个月
+# năm|# 年
+Tự khóa|锁定
+Đã khóa thì không ai mở sớm được, kể cả quản trị.|锁定后任何人都不能提前解锁，包括管理员。
+Khóa?|锁定？
+Ván của tôi (DEV)|我的对局 (DEV)
+← Về sảnh|← 返回大厅
+Ván của tôi|我的对局
+Biên lai từng ván|每局凭证
+Tiền lấy từ sổ cái.|金额取自账本。
+Giữ # ngày.|保留 # 天。
+Trước ván máy chủ công bố cam kết, là SHA-# của hạt bí mật.|每局开始前，服务器公布承诺值，即秘密种子的 SHA-#。
+Trình duyệt góp thêm hạt của bạn, xong ván máy chủ mới mở hạt.|浏览器会加入您自己的种子，局后服务器才公开其种子。
+Ở Casino Live cả bàn chung một hạt máy chủ, hạt khách là hạt của mọi người đặt gộp lại: bạn chỉ kiểm được hạt của mình có trong đó.|真人娱乐场全桌共用一个服务器种子，客户种子由所有下注者的种子合并而成：您只能核验自己的种子在其中。
+Nút Kiểm lại tính ngay trên máy bạn: dãy số từ hạt, rồi kết quả, tiền trả và nổ hũ theo đúng luật của trò.|“复核”按钮直接在您的设备上计算：由种子得出数字，再按游戏规则得出结果、派彩和头奖。
+Trò chưa tính lại được thì trang ghi rõ.|如果某游戏暂时无法重新计算，页面会注明。
+Phần này không chứng minh tỉ lệ trả tốt và không thay được kiểm định.|这不能证明返还率良好，也不能代替正式检测。
+Xem thêm|查看更多
+Không tìm thấy|未找到
+Không có biên lai này.|没有此凭证。
+Có bản mới, tải lại trang|有新版本，请重新加载页面
+Tải lại|重新加载
 `);

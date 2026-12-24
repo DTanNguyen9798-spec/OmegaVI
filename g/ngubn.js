@@ -2097,4 +2097,128 @@ Nổ hũ: bạn nhận thêm # chip.|জ্যাকপট: আপনি অত�
 Bàn Casino Live cùng tên áp cùng mức nổ hũ này.|একই নামের লাইভ ক্যাসিনো টেবিলে একই জ্যাকপট চলে।
 Vượt giới hạn thua mỗi ngày bạn đã đặt: # chip.|আপনার ঠিক করা দৈনিক হারের সীমা ছাড়িয়েছে: # চিপ।
 Hôm nay bạn còn được thua # chip, lệnh này có thể thua #.|আজ আপনি আরও # চিপ হারতে পারেন; এই বাজিতে # হারতে পারেন।
+Lỗi #|ত্রুটি #
+Trình duyệt chỉ cho tính khi mở bằng localhost hoặc HTTPS.|ব্রাউজার শুধু localhost বা HTTPS-এ এই হিসাব করতে দেয়।
+Đã mở hạt: kiểm được|সিড প্রকাশিত: যাচাই করা যাবে
+VÁN BỊ ÉP: kết quả do quản trị sắp, không phải ngẫu nhiên|চাপানো রাউন্ড: ফল অ্যাডমিন ঠিক করেছেন, দৈব নয়
+Đang chơi: hạt chưa mở|খেলা চলছে: সিড এখনো প্রকাশ হয়নি
+Ván cũ, không có cam kết|পুরোনো রাউন্ড, প্রতিশ্রুতি নেই
+Ván bị ngắt: đã hoàn chip, không rút kết quả|রাউন্ড বাধাগ্রস্ত: চিপ ফেরত দেওয়া হয়েছে, ফল টানা হয়নি
+Cam kết và hạt của bạn khớp với bản máy này lưu lúc đặt.|প্রতিশ্রুতি ও আপনার সিড বাজির সময় এই ডিভাইসে রাখা কপির সঙ্গে মেলে।
+KHÔNG KHỚP VỚI BẢN MÁY NÀY LƯU LÚC ĐẶT: cam kết hoặc hạt trong biên lai đã khác lúc bạn đặt.|বাজির সময় এই ডিভাইসে রাখা কপির সঙ্গে মেলে না: রসিদের প্রতিশ্রুতি বা সিড আলাদা।
+Đừng tin kết quả kiểm lại của ván này.|এই রাউন্ডের পুনঃযাচাইয়ের ফল বিশ্বাস করবেন না।
+Không đối chiếu được: máy này không có bản lưu cam kết của ván (đặt ở máy khác, ván đã cũ, hoặc đã xóa dữ liệu trang).|মেলানো যাচ্ছে না: এই ডিভাইসে রাউন্ডের প্রতিশ্রুতি রাখা নেই (অন্য ডিভাইসে বাজি, পুরোনো রাউন্ড, বা সাইটের ডেটা মোছা)।
+Nếu máy chủ đổi hạt sau ván thì trang này không phát hiện được.|রাউন্ডের পরে সার্ভার সিড বদলালে এই পাতা তা ধরতে পারে না।
+Kết quả tính lại khác kết quả ghi trong biên lai.|আবার হিসাব করা ফল রসিদের ফল থেকে আলাদা।
+Tiền trả: tính lại ra #, biên lai ghi #.|পরিশোধ: আবার হিসাবে #, রসিদে #।
+Nổ hũ: tính lại ra #, biên lai ghi #.|জ্যাকপট: আবার হিসাবে #, রসিদে #।
+Tiền đặt: tính lại ra #, biên lai ghi #.|বাজি: আবার হিসাবে #, রসিদে #।
+Mức trả ghi trong biên lai khác mức màn chơi gửi lúc đặt, hoặc không hợp lệ.|রসিদের পরিশোধের স্তর বাজির সময় গেমের পাঠানো স্তর থেকে আলাদা, বা অবৈধ।
+Dãy số không đúng thứ tự hoặc số lượng mà luật trò cần.|সংখ্যার ক্রম বা পরিমাণ গেমের নিয়ম মেনে নেই।
+Lệnh hoặc kết quả trong biên lai không chạy được theo luật trò.|রসিদের চাল বা ফল গেমের নিয়মে সম্ভব নয়।
+Chưa tính lại được trò này: kết quả và tiền trả chưa được kiểm.|এই গেম এখনো আবার হিসাব করা যায় না: ফল ও পরিশোধ যাচাই হয়নি।
+Không đủ dữ liệu để tính lại: biên lai chỉ ghi phần đầu của ván dài.|আবার হিসাবের তথ্য কম: রসিদে লম্বা রাউন্ডের শুধু শুরুর অংশ আছে।
+Không đủ dữ liệu để tính lại: biên lai của ván này không ghi mức trả lúc mở ván.|আবার হিসাবের তথ্য কম: এই রসিদে রাউন্ড শুরুর পরিশোধের স্তর লেখা নেই।
+Không chạy được phần tính lại trên máy này: kết quả và tiền trả chưa được kiểm.|এই ডিভাইসে আবার হিসাব চালানো যায়নি: ফল ও পরিশোধ যাচাই হয়নি।
+KHÔNG KHỚP: tính lại theo luật trò thì khác biên lai.|মেলে না: গেমের নিয়মে আবার হিসাব রসিদ থেকে আলাদা।
+Kết quả tính lại|আবার হিসাবের ফল
+Mã trò trên máy chủ đã đổi từ lúc mở ván này, nên chỗ khác có thể do luật đổi.|রাউন্ড শুরুর পর সার্ভারে গেমের কোড বদলেছে, তাই পার্থক্য নিয়ম বদলের কারণে হতে পারে।
+Hạt hoặc dãy số sai nên phần tính lại theo luật trò không có giá trị.|সিড বা সংখ্যা ভুল, তাই নিয়ম মেনে আবার হিসাবের মানে নেই।
+Tính lại theo luật trò: kết quả và nổ hũ khớp, tiền trả nằm trong khoảng cho phép.|গেমের নিয়মে আবার হিসাব: ফল ও জ্যাকপট মেলে, পরিশোধ অনুমোদিত সীমায়।
+Tính lại theo luật trò: kết quả, tiền trả và nổ hũ đều khớp với biên lai.|গেমের নিয়মে আবার হিসাব: ফল, পরিশোধ ও জ্যাকপট সবই রসিদের সঙ্গে মেলে।
+Bàn Live làm tròn chip lẻ ngoài dãy số: tiền trả đúng từ # đến #.|লাইভ টেবিল ভগ্ন চিপ সংখ্যাক্রমের বাইরে পূর্ণ করে: সঠিক পরিশোধ # থেকে #।
+Lúc thu dây tính theo đồng hồ máy chủ, trang này không kiểm được.|সুতা গোটানোর সময় সার্ভারের ঘড়ি মেনে চলে, এই পাতা তা যাচাই করতে পারে না।
+Phần tính lại dùng cược ghi trong biên lai: hãy xem đó có đúng là cược bạn đã đặt.|আবার হিসাবে রসিদের বাজি ব্যবহার হয়: দেখুন সেটি সত্যিই আপনার বাজি কি না।
+Bảng trả áp cho ván này (tỉ lệ trả trung bình)|এই রাউন্ডের পরিশোধ তালিকা (গড় ফেরত)
+Mã ván|রাউন্ড আইডি
+Đặt #, nhận #, trong đó nổ hũ #.|বাজি #, পেয়েছেন #, এর মধ্যে জ্যাকপট #।
+Đặt #, nhận #.|বাজি #, পেয়েছেন #।
+Đặt #, lãi #.|বাজি #, লাভ #।
+Đặt #, lỗ #.|বাজি #, ক্ষতি #।
+Lãi lỗ ở ví bàn Live: +#.|লাইভ টেবিল ওয়ালেটে লাভ-ক্ষতি: +#।
+Lãi lỗ ở ví bàn Live: -#.|লাইভ টেবিল ওয়ালেটে লাভ-ক্ষতি: -#।
+Sổ cái: +#.|খতিয়ান: +#।
+Sổ cái: -#.|খতিয়ান: -#।
+Sổ cái: +#, số dư sau #.|খতিয়ান: +#, পরে ব্যালেন্স #।
+Sổ cái: -#, số dư sau #.|খতিয়ান: -#, পরে ব্যালেন্স #।
+Sổ bàn Live khớp với ván.|লাইভ টেবিলের খতিয়ান রাউন্ডের সঙ্গে মেলে।
+SỔ BÀN LIVE KHÔNG KHỚP VỚI VÁN.|লাইভ টেবিলের খতিয়ান রাউন্ডের সঙ্গে মেলে না।
+Sổ cái khớp với ván.|খতিয়ান রাউন্ডের সঙ্গে মেলে।
+SỔ CÁI KHÔNG KHỚP VỚI VÁN.|খতিয়ান রাউন্ডের সঙ্গে মেলে না।
+Casino Live giữ chip ở ví bàn, không ghi từng ván vào sổ cái.|লাইভ ক্যাসিনো চিপ টেবিলের ওয়ালেটে রাখে, প্রতি রাউন্ড খতিয়ানে লেখে না।
+Không có dòng sổ: ván hoà vốn, số dư không đổi.|খতিয়ানে লেখা নেই: রাউন্ড সমান সমান, ব্যালেন্স বদলায়নি।
+Ván dài # lượt: phần sổ cái và phần cược chỉ liệt kê # lượt đầu.|# চালের লম্বা রাউন্ড: খতিয়ান ও বাজিতে শুধু প্রথম # চাল দেখানো হয়।
+Tổng tiền ở trên tính đủ cả ván.|উপরের মোট পুরো রাউন্ডের।
+Cam kết máy này đã lưu lúc đặt|বাজির সময় এই ডিভাইসে রাখা প্রতিশ্রুতি
+Hạt máy này đã lưu lúc đặt|বাজির সময় এই ডিভাইসে রাখা সিড
+Cam kết|প্রতিশ্রুতি
+Hạt máy chủ|সার্ভারের সিড
+Hạt máy chủ: chưa mở.|সার্ভারের সিড: এখনো প্রকাশ হয়নি।
+Hạt của bạn|আপনার সিড
+Hạt của bạn: không góp.|আপনার সিড: যোগ করা হয়নি।
+Hạt của cả bàn|পুরো টেবিলের সিড
+Hạt của cả bàn: không ai góp.|পুরো টেবিলের সিড: কেউ যোগ করেননি।
+Hạt của cả bàn: chưa mở.|পুরো টেবিলের সিড: এখনো প্রকাশ হয়নি।
+Bạn nhận cam kết trước khi đặt: có.|বাজির আগে প্রতিশ্রুতি পেয়েছেন: হ্যাঁ।
+Bạn nhận cam kết trước khi đặt: không.|বাজির আগে প্রতিশ্রুতি পেয়েছেন: না।
+Mức trả lúc mở ván: mặc định của trò.|রাউন্ড শুরুতে পরিশোধের স্তর: গেমের ডিফল্ট।
+Mức trả lúc mở ván: quản trị đặt #%.|রাউন্ড শুরুতে পরিশোধের স্তর: অ্যাডমিন #% রেখেছেন।
+Nổ hũ lúc mở ván: cơ hội #/#, thưởng # lần tiền đặt.|রাউন্ড শুরুতে জ্যাকপট: সম্ভাবনা #/#, বাজির # গুণ দেয়।
+Nổ hũ lúc mở ván: tắt.|রাউন্ড শুরুতে জ্যাকপট: বন্ধ।
+Lượt rút nổ hũ của bạn là số thứ # trong dãy, ra # trong # số tính từ #.|আপনার জ্যাকপট টানা ক্রমের # নম্বর সংখ্যা; উঠেছে #, মোট # সংখ্যার মধ্যে, গোনা # থেকে।
+Ra # là trúng.|# উঠলে জয়।
+Kiểm lại trên máy này|এই ডিভাইসে আবার যাচাই
+Hạt đúng với cam kết ghi trong biên lai.|সিড রসিদের প্রতিশ্রুতির সঙ্গে মেলে।
+HẠT KHÔNG ĐÚNG VỚI CAM KẾT GHI TRONG BIÊN LAI.|সিড রসিদের প্রতিশ্রুতির সঙ্গে মেলে না।
+# số KHÔNG khớp.|# সংখ্যা মেলে না।
+# số ngẫu nhiên tính lại đều khớp (mẻ dài, chỉ ghi phần đầu).|আবার হিসাব করা # দৈব সংখ্যা সব মেলে (লম্বা খেপ, শুধু শুরুর অংশ লেখা)।
+# số ngẫu nhiên tính lại đều khớp.|আবার হিসাব করা # দৈব সংখ্যা সব মেলে।
+HẠT CỦA BẠN KHÔNG CÓ TRONG HẠT CỦA VÁN.|আপনার সিড রাউন্ডের সিডে নেই।
+Hạt của bạn có trong hạt của ván.|আপনার সিড রাউন্ডের সিডে আছে।
+Hạt của người khác bạn không kiểm được.|অন্য খেলোয়াড়ের সিড আপনি যাচাই করতে পারবেন না।
+Các số theo thứ tự rút (số trong khoảng # tới n−#)|টানার ক্রমে সংখ্যা (প্রতিটি # থেকে n−#)
+Bộ bài sau khi xáo (máy chủ chia từ bộ này)|শাফলের পরের তাস (সার্ভার এখান থেকে বাঁটে)
+Hãy đăng nhập ở sảnh rồi mở lại trang này.|লবিতে লগ ইন করে এই পাতা আবার খুলুন।
+Cược tối đa mỗi ván (chip)|প্রতি রাউন্ডে সর্বোচ্চ বাজি (চিপ)
+Tổng cược tối đa mỗi ngày (chip)|দিনে সর্বোচ্চ মোট বাজি (চিপ)
+Thua tối đa mỗi ngày (chip)|দিনে সর্বোচ্চ হার (চিপ)
+Thời gian chơi tối đa mỗi ngày (phút)|দিনে সর্বোচ্চ খেলার সময় (মিনিট)
+Giới hạn của tôi|আমার সীমা
+Hôm nay: đã cược # chip, đang lời # chip, chơi khoảng # phút.|আজ: বাজি # চিপ, লাভ # চিপ, খেলেছেন প্রায় # মিনিট।
+Hôm nay: đã cược # chip, đang thua # chip, chơi khoảng # phút.|আজ: বাজি # চিপ, ক্ষতি # চিপ, খেলেছেন প্রায় # মিনিট।
+Siết giới hạn áp ngay; nới hoặc bỏ phải chờ # ngày.|সীমা কড়া করলে সঙ্গে সঙ্গে চালু; শিথিল বা বাদ দিতে # দিন লাগে।
+Máy chủ chặn đặt thêm, ván đang dở vẫn chơi nốt được.|সার্ভার নতুন বাজি আটকায়, তবে চলতি রাউন্ড শেষ করতে পারবেন।
+Thời gian tính giữa các lần cược cách nhau không quá # phút.|সময় গোনা হয় সর্বোচ্চ # মিনিট ব্যবধানের বাজির মধ্যে।
+Số thua là chip đã đặt trừ chip các ván trả lại trong ngày.|হার হলো সেদিনের বাজির চিপ থেকে রাউন্ডের ফেরত চিপ বাদ।
+Chip trong ván đang dở tính như đã thua cho tới khi ván xong.|অসমাপ্ত রাউন্ডের চিপ রাউন্ড শেষ না হওয়া পর্যন্ত হারা ধরা হয়।
+Nổ hũ, quà và mã không tính là thắng.|জ্যাকপট, উপহার ও কোড জেতা হিসেবে ধরা হয় না।
+không giới hạn|সীমা নেই
+Đang chờ: #, áp từ #:#:# #/#/#|অপেক্ষমাণ: #, চালু #:#:# #/#/# থেকে
+Đang chờ: bỏ giới hạn, áp từ #:#:# #/#/#|অপেক্ষমাণ: সীমা বাদ, চালু #:#:# #/#/# থেকে
+Hủy yêu cầu này, giữ mức đang áp|এই অনুরোধ বাতিল, বর্তমান সীমা থাকুক
+Lưu giới hạn|সীমা সংরক্ষণ
+Tự khóa đặt cược|নিজেকে বাজি থেকে লক
+Đang khóa tới #:#:# #/#/#.|#:#:# #/#/# পর্যন্ত লক।
+# tháng|# মাস
+# năm|# বছর
+Tự khóa|নিজেকে লক করুন
+Đã khóa thì không ai mở sớm được, kể cả quản trị.|লক করার পর কেউ আগে খুলতে পারবে না, অ্যাডমিনও নয়।
+Khóa?|লক করবেন?
+Ván của tôi (DEV)|আমার রাউন্ড (DEV)
+← Về sảnh|← লবিতে ফিরুন
+Ván của tôi|আমার রাউন্ড
+Biên lai từng ván|প্রতি রাউন্ডের রসিদ
+Tiền lấy từ sổ cái.|টাকার অঙ্ক খতিয়ান থেকে নেওয়া।
+Giữ # ngày.|# দিন রাখা হয়।
+Trước ván máy chủ công bố cam kết, là SHA-# của hạt bí mật.|রাউন্ডের আগে সার্ভার প্রতিশ্রুতি প্রকাশ করে, যা গোপন সিডের SHA-#।
+Trình duyệt góp thêm hạt của bạn, xong ván máy chủ mới mở hạt.|ব্রাউজার আপনার নিজের সিড যোগ করে, সার্ভার রাউন্ডের পরেই শুধু তার সিড প্রকাশ করে।
+Ở Casino Live cả bàn chung một hạt máy chủ, hạt khách là hạt của mọi người đặt gộp lại: bạn chỉ kiểm được hạt của mình có trong đó.|লাইভ ক্যাসিনোতে পুরো টেবিল একটি সার্ভার সিড ভাগ করে, আর খেলোয়াড় সিড সব বাজিকরের সিড মিলিয়ে তৈরি: আপনি শুধু যাচাই করতে পারেন যে আপনারটি তাতে আছে।
+Nút Kiểm lại tính ngay trên máy bạn: dãy số từ hạt, rồi kết quả, tiền trả và nổ hũ theo đúng luật của trò.|আবার যাচাই বোতাম আপনার নিজের ডিভাইসে হিসাব করে: সিড থেকে সংখ্যা, তারপর গেমের নিয়মে ফল, পরিশোধ ও জ্যাকপট।
+Trò chưa tính lại được thì trang ghi rõ.|কোনো গেম এখনো আবার হিসাব করা না গেলে পাতায় তা লেখা থাকে।
+Phần này không chứng minh tỉ lệ trả tốt và không thay được kiểm định.|এটি ফেরতের হার ভালো তা প্রমাণ করে না এবং স্বীকৃত পরীক্ষার বিকল্প নয়।
+Xem thêm|আরও দেখুন
+Không tìm thấy|পাওয়া যায়নি
+Không có biên lai này.|এই রসিদ নেই।
+Có bản mới, tải lại trang|নতুন সংস্করণ এসেছে, পাতাটি আবার লোড করুন
+Tải lại|আবার লোড
 `);

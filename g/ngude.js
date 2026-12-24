@@ -2097,4 +2097,128 @@ Nổ hũ: bạn nhận thêm # chip.|Jackpot: Du erhältst # Chips extra.
 Bàn Casino Live cùng tên áp cùng mức nổ hũ này.|Der gleichnamige Tisch im Live-Casino nutzt denselben Jackpot.
 Vượt giới hạn thua mỗi ngày bạn đã đặt: # chip.|Über dem von dir gesetzten täglichen Verlustlimit: # Chips.
 Hôm nay bạn còn được thua # chip, lệnh này có thể thua #.|Heute darfst du noch # Chips verlieren; dieser Einsatz könnte # verlieren.
+Lỗi #|Fehler #
+Trình duyệt chỉ cho tính khi mở bằng localhost hoặc HTTPS.|Der Browser erlaubt diese Berechnung nur über localhost oder HTTPS.
+Đã mở hạt: kiểm được|Seed offengelegt: prüfbar
+VÁN BỊ ÉP: kết quả do quản trị sắp, không phải ngẫu nhiên|ERZWUNGENE RUNDE: Ergebnis von einem Admin festgelegt, nicht zufällig
+Đang chơi: hạt chưa mở|Läuft: Seed noch nicht offengelegt
+Ván cũ, không có cam kết|Alte Runde, ohne Festlegung
+Ván bị ngắt: đã hoàn chip, không rút kết quả|Runde unterbrochen: Chips erstattet, kein Ergebnis gezogen
+Cam kết và hạt của bạn khớp với bản máy này lưu lúc đặt.|Festlegung und dein Seed stimmen mit der Kopie überein, die dieses Gerät beim Setzen gespeichert hat.
+KHÔNG KHỚP VỚI BẢN MÁY NÀY LƯU LÚC ĐẶT: cam kết hoặc hạt trong biên lai đã khác lúc bạn đặt.|STIMMT NICHT MIT DER KOPIE AUF DIESEM GERÄT ÜBEREIN: Festlegung oder Seed im Beleg weichen vom Zeitpunkt des Setzens ab.
+Đừng tin kết quả kiểm lại của ván này.|Vertraue der Nachprüfung dieser Runde nicht.
+Không đối chiếu được: máy này không có bản lưu cam kết của ván (đặt ở máy khác, ván đã cũ, hoặc đã xóa dữ liệu trang).|Vergleich nicht möglich: Dieses Gerät hat keine gespeicherte Festlegung der Runde (auf anderem Gerät gesetzt, alte Runde oder Websitedaten gelöscht).
+Nếu máy chủ đổi hạt sau ván thì trang này không phát hiện được.|Hat der Server den Seed nach der Runde geändert, kann diese Seite das nicht erkennen.
+Kết quả tính lại khác kết quả ghi trong biên lai.|Das neu berechnete Ergebnis weicht vom Beleg ab.
+Tiền trả: tính lại ra #, biên lai ghi #.|Auszahlung: neu berechnet #, laut Beleg #.
+Nổ hũ: tính lại ra #, biên lai ghi #.|Jackpot: neu berechnet #, laut Beleg #.
+Tiền đặt: tính lại ra #, biên lai ghi #.|Einsatz: neu berechnet #, laut Beleg #.
+Mức trả ghi trong biên lai khác mức màn chơi gửi lúc đặt, hoặc không hợp lệ.|Die Auszahlungsstufe im Beleg weicht von der beim Setzen gesendeten ab oder ist ungültig.
+Dãy số không đúng thứ tự hoặc số lượng mà luật trò cần.|Die Zahlen haben nicht die Reihenfolge oder Anzahl, die die Spielregeln verlangen.
+Lệnh hoặc kết quả trong biên lai không chạy được theo luật trò.|Die Züge oder das Ergebnis im Beleg sind nach den Spielregeln nicht möglich.
+Chưa tính lại được trò này: kết quả và tiền trả chưa được kiểm.|Dieses Spiel lässt sich noch nicht nachrechnen: Ergebnis und Auszahlung sind ungeprüft.
+Không đủ dữ liệu để tính lại: biên lai chỉ ghi phần đầu của ván dài.|Zu wenig Daten zum Nachrechnen: Der Beleg enthält nur den Anfang einer langen Runde.
+Không đủ dữ liệu để tính lại: biên lai của ván này không ghi mức trả lúc mở ván.|Zu wenig Daten zum Nachrechnen: Dieser Beleg enthält die Auszahlungsstufe bei Rundenbeginn nicht.
+Không chạy được phần tính lại trên máy này: kết quả và tiền trả chưa được kiểm.|Nachrechnen auf diesem Gerät nicht möglich: Ergebnis und Auszahlung sind ungeprüft.
+KHÔNG KHỚP: tính lại theo luật trò thì khác biên lai.|ABWEICHUNG: Die Nachrechnung nach den Spielregeln weicht vom Beleg ab.
+Kết quả tính lại|Neu berechnetes Ergebnis
+Mã trò trên máy chủ đã đổi từ lúc mở ván này, nên chỗ khác có thể do luật đổi.|Der Spielcode auf dem Server wurde seit Rundenbeginn geändert, die Abweichung kann also von einer Regeländerung kommen.
+Hạt hoặc dãy số sai nên phần tính lại theo luật trò không có giá trị.|Seed oder Zahlen sind falsch, daher beweist das Nachrechnen nach den Regeln nichts.
+Tính lại theo luật trò: kết quả và nổ hũ khớp, tiền trả nằm trong khoảng cho phép.|Nach den Spielregeln nachgerechnet: Ergebnis und Jackpot stimmen, die Auszahlung liegt im erlaubten Bereich.
+Tính lại theo luật trò: kết quả, tiền trả và nổ hũ đều khớp với biên lai.|Nach den Spielregeln nachgerechnet: Ergebnis, Auszahlung und Jackpot stimmen mit dem Beleg überein.
+Bàn Live làm tròn chip lẻ ngoài dãy số: tiền trả đúng từ # đến #.|Live-Tische runden Chip-Bruchteile außerhalb der Zahlenfolge: Die richtige Auszahlung liegt zwischen # und #.
+Lúc thu dây tính theo đồng hồ máy chủ, trang này không kiểm được.|Der Moment des Einholens richtet sich nach der Serveruhr, das kann diese Seite nicht prüfen.
+Phần tính lại dùng cược ghi trong biên lai: hãy xem đó có đúng là cược bạn đã đặt.|Die Nachrechnung nutzt den Einsatz im Beleg: Prüfe, ob es wirklich dein Einsatz war.
+Bảng trả áp cho ván này (tỉ lệ trả trung bình)|Auszahlungstabelle dieser Runde (mittlere Auszahlungsquote)
+Mã ván|Runden-ID
+Đặt #, nhận #, trong đó nổ hũ #.|Einsatz #, erhalten #, davon Jackpot #.
+Đặt #, nhận #.|Einsatz #, erhalten #.
+Đặt #, lãi #.|Einsatz #, Gewinn #.
+Đặt #, lỗ #.|Einsatz #, Verlust #.
+Lãi lỗ ở ví bàn Live: +#.|Bilanz der Live-Tisch-Geldbörse: +#.
+Lãi lỗ ở ví bàn Live: -#.|Bilanz der Live-Tisch-Geldbörse: -#.
+Sổ cái: +#.|Kontobuch: +#.
+Sổ cái: -#.|Kontobuch: -#.
+Sổ cái: +#, số dư sau #.|Kontobuch: +#, Stand danach #.
+Sổ cái: -#, số dư sau #.|Kontobuch: -#, Stand danach #.
+Sổ bàn Live khớp với ván.|Das Buch des Live-Tischs stimmt mit der Runde überein.
+SỔ BÀN LIVE KHÔNG KHỚP VỚI VÁN.|DAS BUCH DES LIVE-TISCHS STIMMT NICHT MIT DER RUNDE ÜBEREIN.
+Sổ cái khớp với ván.|Das Kontobuch stimmt mit der Runde überein.
+SỔ CÁI KHÔNG KHỚP VỚI VÁN.|DAS KONTOBUCH STIMMT NICHT MIT DER RUNDE ÜBEREIN.
+Casino Live giữ chip ở ví bàn, không ghi từng ván vào sổ cái.|Das Live-Casino hält Chips in der Tisch-Geldbörse und bucht nicht jede Runde ins Kontobuch.
+Không có dòng sổ: ván hoà vốn, số dư không đổi.|Kein Eintrag: Die Runde ging null auf null aus, der Stand blieb gleich.
+Ván dài # lượt: phần sổ cái và phần cược chỉ liệt kê # lượt đầu.|Lange Runde mit # Zügen: Kontobuch und Einsätze zeigen nur die ersten #.
+Tổng tiền ở trên tính đủ cả ván.|Die Summen oben umfassen die ganze Runde.
+Cam kết máy này đã lưu lúc đặt|Beim Setzen auf diesem Gerät gespeicherte Festlegung
+Hạt máy này đã lưu lúc đặt|Beim Setzen auf diesem Gerät gespeicherter Seed
+Cam kết|Festlegung
+Hạt máy chủ|Server-Seed
+Hạt máy chủ: chưa mở.|Server-Seed: noch nicht offengelegt.
+Hạt của bạn|Dein Seed
+Hạt của bạn: không góp.|Dein Seed: nicht beigetragen.
+Hạt của cả bàn|Seed des ganzen Tischs
+Hạt của cả bàn: không ai góp.|Seed des ganzen Tischs: niemand hat beigetragen.
+Hạt của cả bàn: chưa mở.|Seed des ganzen Tischs: noch nicht offengelegt.
+Bạn nhận cam kết trước khi đặt: có.|Festlegung vor dem Setzen erhalten: ja.
+Bạn nhận cam kết trước khi đặt: không.|Festlegung vor dem Setzen erhalten: nein.
+Mức trả lúc mở ván: mặc định của trò.|Auszahlungsstufe bei Rundenbeginn: Standard des Spiels.
+Mức trả lúc mở ván: quản trị đặt #%.|Auszahlungsstufe bei Rundenbeginn: von einem Admin auf #% gesetzt.
+Nổ hũ lúc mở ván: cơ hội #/#, thưởng # lần tiền đặt.|Jackpot bei Rundenbeginn: Chance #/#, zahlt das #-Fache des Einsatzes.
+Nổ hũ lúc mở ván: tắt.|Jackpot bei Rundenbeginn: aus.
+Lượt rút nổ hũ của bạn là số thứ # trong dãy, ra # trong # số tính từ #.|Deine Jackpot-Ziehung ist Zahl # der Folge; gezogen wurde # aus # Zahlen, gezählt ab #.
+Ra # là trúng.|Bei # gewinnst du.
+Kiểm lại trên máy này|Auf diesem Gerät nachprüfen
+Hạt đúng với cam kết ghi trong biên lai.|Der Seed passt zur Festlegung im Beleg.
+HẠT KHÔNG ĐÚNG VỚI CAM KẾT GHI TRONG BIÊN LAI.|DER SEED PASST NICHT ZUR FESTLEGUNG IM BELEG.
+# số KHÔNG khớp.|# Zahlen stimmen NICHT.
+# số ngẫu nhiên tính lại đều khớp (mẻ dài, chỉ ghi phần đầu).|# Zufallszahlen neu berechnet, alle stimmen (langer Fang, nur der Anfang ist gespeichert).
+# số ngẫu nhiên tính lại đều khớp.|# Zufallszahlen neu berechnet, alle stimmen.
+HẠT CỦA BẠN KHÔNG CÓ TRONG HẠT CỦA VÁN.|DEIN SEED IST NICHT IM SEED DER RUNDE ENTHALTEN.
+Hạt của bạn có trong hạt của ván.|Dein Seed ist im Seed der Runde enthalten.
+Hạt của người khác bạn không kiểm được.|Die Seeds anderer Spieler kannst du nicht prüfen.
+Các số theo thứ tự rút (số trong khoảng # tới n−#)|Zahlen in Ziehungsreihenfolge (jede von # bis n−#)
+Bộ bài sau khi xáo (máy chủ chia từ bộ này)|Deck nach dem Mischen (daraus gibt der Server)
+Hãy đăng nhập ở sảnh rồi mở lại trang này.|Melde dich in der Lobby an und öffne diese Seite erneut.
+Cược tối đa mỗi ván (chip)|Höchsteinsatz pro Runde (Chips)
+Tổng cược tối đa mỗi ngày (chip)|Höchster Gesamteinsatz pro Tag (Chips)
+Thua tối đa mỗi ngày (chip)|Höchster Verlust pro Tag (Chips)
+Thời gian chơi tối đa mỗi ngày (phút)|Längste Spielzeit pro Tag (Minuten)
+Giới hạn của tôi|Meine Limits
+Hôm nay: đã cược # chip, đang lời # chip, chơi khoảng # phút.|Heute: # Chips gesetzt, # Chips im Plus, etwa # Minuten gespielt.
+Hôm nay: đã cược # chip, đang thua # chip, chơi khoảng # phút.|Heute: # Chips gesetzt, # Chips im Minus, etwa # Minuten gespielt.
+Siết giới hạn áp ngay; nới hoặc bỏ phải chờ # ngày.|Strengere Limits gelten sofort; Lockern oder Aufheben dauert # Tage.
+Máy chủ chặn đặt thêm, ván đang dở vẫn chơi nốt được.|Der Server sperrt neue Einsätze, eine laufende Runde kannst du beenden.
+Thời gian tính giữa các lần cược cách nhau không quá # phút.|Gezählt wird die Zeit zwischen Einsätzen mit höchstens # Minuten Abstand.
+Số thua là chip đã đặt trừ chip các ván trả lại trong ngày.|Verlust sind die gesetzten Chips minus die an diesem Tag zurückgezahlten Chips.
+Chip trong ván đang dở tính như đã thua cho tới khi ván xong.|Chips in einer laufenden Runde gelten bis zu deren Ende als verloren.
+Nổ hũ, quà và mã không tính là thắng.|Jackpots, Geschenke und Codes zählen nicht als Gewinn.
+không giới hạn|kein Limit
+Đang chờ: #, áp từ #:#:# #/#/#|Ausstehend: #, gilt ab #:#:# #/#/#
+Đang chờ: bỏ giới hạn, áp từ #:#:# #/#/#|Ausstehend: Limit aufheben, gilt ab #:#:# #/#/#
+Hủy yêu cầu này, giữ mức đang áp|Diese Anfrage abbrechen, aktuelles Limit behalten
+Lưu giới hạn|Limits speichern
+Tự khóa đặt cược|Selbstsperre für Einsätze
+Đang khóa tới #:#:# #/#/#.|Gesperrt bis #:#:# #/#/#.
+# tháng|# Monate
+# năm|# Jahr
+Tự khóa|Mich sperren
+Đã khóa thì không ai mở sớm được, kể cả quản trị.|Ist die Sperre aktiv, kann niemand sie vorzeitig aufheben, auch kein Admin.
+Khóa?|Sperren?
+Ván của tôi (DEV)|Meine Runden (DEV)
+← Về sảnh|← Zurück zur Lobby
+Ván của tôi|Meine Runden
+Biên lai từng ván|Beleg für jede Runde
+Tiền lấy từ sổ cái.|Die Beträge stammen aus dem Kontobuch.
+Giữ # ngày.|# Tage aufbewahrt.
+Trước ván máy chủ công bố cam kết, là SHA-# của hạt bí mật.|Vor der Runde veröffentlicht der Server eine Festlegung, den SHA-# eines geheimen Seeds.
+Trình duyệt góp thêm hạt của bạn, xong ván máy chủ mới mở hạt.|Dein Browser fügt deinen eigenen Seed hinzu, der Server legt seinen erst nach der Runde offen.
+Ở Casino Live cả bàn chung một hạt máy chủ, hạt khách là hạt của mọi người đặt gộp lại: bạn chỉ kiểm được hạt của mình có trong đó.|Im Live-Casino teilt sich der ganze Tisch einen Server-Seed, und der Client-Seed vereint die Seeds aller, die gesetzt haben: Du kannst nur prüfen, ob deiner enthalten ist.
+Nút Kiểm lại tính ngay trên máy bạn: dãy số từ hạt, rồi kết quả, tiền trả và nổ hũ theo đúng luật của trò.|Der Knopf zum Nachprüfen rechnet auf deinem eigenen Gerät: die Zahlen aus dem Seed, dann Ergebnis, Auszahlung und Jackpot nach den Spielregeln.
+Trò chưa tính lại được thì trang ghi rõ.|Lässt sich ein Spiel noch nicht nachrechnen, sagt die Seite das.
+Phần này không chứng minh tỉ lệ trả tốt và không thay được kiểm định.|Das beweist keine gute Auszahlungsquote und ersetzt keine zertifizierte Prüfung.
+Xem thêm|Mehr anzeigen
+Không tìm thấy|Nicht gefunden
+Không có biên lai này.|Diesen Beleg gibt es nicht.
+Có bản mới, tải lại trang|Neue Version verfügbar, lade die Seite neu
+Tải lại|Neu laden
 `);

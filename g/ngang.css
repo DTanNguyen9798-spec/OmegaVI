@@ -107,9 +107,10 @@ html:not([lang=vi]) #dlg.g-baucua .chips [data-tu]{font-size:11px}
 html:not([lang=vi]) .g-thantai .pays{font-size:12px;grid-template-columns:1fr 1fr}
 html:not([lang=vi]) .g-thantai .pays em{min-width:0;overflow-wrap:anywhere}
 html:not([lang=vi]) .g-thantai .pays svg{width:20px;height:20px}
+html:not([lang=vi]) #dlg.g-sicbo .sbfoot .acts .go{white-space:normal;line-height:1.1;font-size:12.5px;padding-inline:4px}
 html:not([lang=vi]) #dlg .lu-bar .go{white-space:normal;line-height:1.1;font-size:14px;padding-inline:8px}
 html:not([lang=vi]) #dlg .lu-bar .go b{white-space:normal}
-html:not([lang=vi]) #dlg .lu-kn span{align-items:flex-end;white-space:normal;text-align:center;font-size:8.5px;line-height:.95;inset:auto -5px 3px}
+html:not([lang=vi]) #dlg .lu-kn span{align-items:flex-end;white-space:normal;text-align:center;font-size:8px;letter-spacing:-.04em;line-height:.95;inset:auto -5px 3px}
 html:not([lang=vi]) #dlg.g-xocdia .bc button:not([data-xd=chan],[data-xd=le]) b{font-size:12px;padding-inline-start:12px}
 html:not([lang=vi]) #dlg.g-khobau .lv{flex-wrap:wrap}
 html:not([lang=vi]) #dlg:is(.g-tienlen,.g-phom) :is(.tl-acts,.pm-acts) .go{padding-inline:4px;font-size:14px}
@@ -128,6 +129,10 @@ html:not([lang=vi]) .sk-ds button{font-size:13px}
 html:not([lang=vi]) #dlg .grid2 .cell:has(>img){font-size:12.5px;gap:6px;padding:8px 6px}
 html:not([lang=vi]) #dlg .grid2 .cell>img{width:42px;height:42px}
 html:not([lang=vi]) #dlg[class^=g-]:has(>.xt-nut:not([hidden])) #body>h2{padding-inline:46px;font-size:24px}
+html:lang(ja) #dlg[class^=g-]:has(>.xt-nut:not([hidden])) #body>h2{padding-inline:40px;font-size:20px}
+html:lang(ja) #dlg .tl-seat .tl-info b{font-size:9.5px;letter-spacing:-.12em}
+html:lang(ja) body.ghimay #dlg .tl-seat .tl-info b::after{margin-left:2px;padding:0 3px;font-size:9px;letter-spacing:0}
+html:not([lang=vi]) .g-xidach .xd-nhan.xi{font-size:15px}
 html:not([lang=vi]) #dlg.g-poker .pays span{font-size:10px;letter-spacing:-.03em}
 html:not([lang=vi]) .bn-cua:not(.bn-hoa) b{font-size:min(7.2cqw,5.6cqh)}
 }
@@ -142,19 +147,32 @@ html:not([lang=vi]) #dlg.g-taixiu .txben{font-size:17px}
 html:not([lang=vi]) .bnc .bn-dock .go{font-size:12.5px;padding-inline:8px}
 html:not([lang=vi]) .bnc .bn-dock .chips{flex-wrap:nowrap}
 html:not([lang=vi]) #dlg.g-lieng .lg-may .diem{max-width:100%;padding-inline:3px;font-size:10px;overflow:hidden;text-overflow:ellipsis}
+html:lang(ja) #dlg.g-lieng .lg-may .diem{padding-inline:1px;font-size:8.5px;letter-spacing:-.06em}
 }
 /* Casino Live */
 html:not([lang=vi]) .lvb-ba .lvo-t{font-size:clamp(17px,5.4vw,24px)}
 html:not([lang=vi]) .lvb-ro .ng{font-size:11.5px;letter-spacing:-.02em}
 html:not([lang=vi]) .lv-gio b{font-size:21px;margin-top:-20px}
 html:not([lang=vi]) .lv-nut button{white-space:normal;line-height:1.1;font-size:12px;padding:0 7px}
-html:not([lang=vi]) .lv-baccarat .lv-cau i,html:not([lang=vi]) .lvc[data-live=baccarat] .lvc-cau i{font-size:0}
+/* cầu: một chữ quốc tế trong chấm (P, B, T; D, T) để không chỉ dựa vào màu */
+html:not([lang=vi]) :is(.lv-baccarat,.lv-longho) .lv-cau i,html:not([lang=vi]) .lvc:is([data-live=baccarat],[data-live=longho]) .lvc-cau i{font-size:0}
+html:not([lang=vi]) :is(.lv-cau,.lvc-cau) i::after{font-size:10px;letter-spacing:0}
+html:not([lang=vi]) .lv-cau i::after{font-size:calc(var(--o)*.62)}
+html:not([lang=vi]) :is(.lv-baccarat .lv-cau,.lvc[data-live=baccarat] .lvc-cau) i[data-k=p]::after{content:'P'}
+html:not([lang=vi]) :is(.lv-baccarat .lv-cau,.lvc[data-live=baccarat] .lvc-cau) i[data-k=b]::after{content:'B'}
+html:not([lang=vi]) :is(.lv-baccarat .lv-cau,.lvc[data-live=baccarat] .lvc-cau) i[data-k=t]::after,html:not([lang=vi]) :is(.lv-longho .lv-cau,.lvc[data-live=longho] .lvc-cau) i[data-k=t]::after{content:'T'}
+html:not([lang=vi]) :is(.lv-longho .lv-cau,.lvc[data-live=longho] .lvc-cau) i[data-k=d]::after{content:'D'}
+html:not([lang=vi]) :is(.lv-longho .lv-cau,.lvc[data-live=longho] .lvc-cau) i[data-k=h]::after{content:'='}
+html:is([lang=de],[lang=nl]) .lvc b{font-size:14px;letter-spacing:-.02em}
 @media(max-width:560px){
 html:not([lang=vi]) .lv-chip{flex:0 1 auto;min-width:0;overflow-x:auto;scrollbar-width:none;margin:-9px 0 -4px;padding:9px 4px 4px}
 html:not([lang=vi]) .lv-chip button{flex:none}
 html:not([lang=vi]) .lv-nut{flex:none}
 html:not([lang=vi]) .lv-nut button{max-width:84px}
 html:not([lang=vi]) .lv-tren h2{font-size:17px}
+html:not([lang=vi]) .lv-luat summary{white-space:nowrap}
+html:lang(ja) .lv-tren h2{font-size:13px;letter-spacing:-.05em}
+html:is([lang=de],[lang=nl]) .games.mixa .tile:is(:nth-child(1),:nth-child(4)) .play b{font-size:17px}
 }
 /* Chữ viết từ phải sang trái: form và danh sách canh theo mép phải */
 [dir=rtl] .tkf{text-align:right}
