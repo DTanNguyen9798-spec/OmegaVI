@@ -12,6 +12,12 @@
 - Git do phiên chính chạy. Agent phụ trả về ngắn gọn. Trước khi merge, một agent khác người viết review.
 - Việc nhỏ vài bước thì làm thẳng, không gọi agent.
 
+## Chạy tới khi hết việc (chủ dự án chốt 24/12/2026)
+- Một ca đã bắt đầu thì làm liên tục. Xong việc được giao, xong một đợt hay agent phụ trả kết quả đều KHÔNG phải lý do kết thúc: lấy ngay việc kế.
+- "Sẵn sàng" còn dưới 4 việc thì nạp thêm (từ `PLAN.md`, `docs/`, `docs/yeu-cau-*.md` so với code). Hết nữa thì quay vòng: soi lỗi bố cục và console, thêm test chỗ thiếu, review code mới gộp, sửa tài liệu lệch code.
+- Trước khi kết thúc phải tự kiểm và ghi vào hàng chờ: còn mục nào trong "Sẵn sàng", vì sao từng mục không làm được. Còn một mục làm được thì không được kết thúc.
+- Chỉ được dừng khi: thật sự hết việc làm được, chạm hạn mức, có cờ `tam-dung`, hoặc có phiên khác đang làm. Khi dừng phải báo lý do.
+
 ## Tự chạy (chủ dự án chốt 23/12/2026)
 - Việc lấy từ `docs/cloud/hang-cho.md` trên `main`, làm từ trên xuống; xong một việc làm ngay việc kế, không chờ hỏi.
 - Nhánh làm việc: `claude/omegavi-ban-local-kiayj2`. Commit và push nhánh này sau mỗi bước, khi `node --test` đạt.
