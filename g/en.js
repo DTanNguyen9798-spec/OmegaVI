@@ -1054,6 +1054,7 @@ Tới trắng, thắng ngay: tứ quý heo, sảnh rồng # đến A, sáu đôi
 Mỗi nhà góp mức cược.|Everyone puts in the bet.
 Về nhất nhận cả bốn phần, trừ #% phế (làm tròn xuống).|First place takes all four shares minus a #% fee, rounded down.
 Chỉ tính nhất, không phạt thối heo.|Only first place counts; no penalty for leftover twos.
+Máy đếm bài đã ra, giả định nhiều cách chia các lá còn ẩn rồi chơi thử để chọn nước. Máy không nhìn bài của bạn, không can thiệp chia bài hay kết quả.|Bots count the cards already played, imagine many ways the hidden cards may be split and play them out to pick a move. They cannot see your hand and never touch the deal or the result.
 Không chặn được, hãy bỏ lượt|You cannot beat this, so pass
 Chặn được, nhưng nên giữ bài|You could beat this, but better to hold
 Khác|Custom

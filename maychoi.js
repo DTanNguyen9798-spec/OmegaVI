@@ -21,6 +21,7 @@ function nap() {
 
 // Cach choi cua may: chon cua nhu nguoi choi binh thuong. Moi ham choi dung mot van voi muc stake; tra false la khong choi duoc
 const CACH = `const MAY = (() => {
+  const MAY_MAU = 24; // ba ghe may o ban bai: cung ma nhu nguoi choi gap, it van choi thu hon cho do nang luong phu
   const chon = a => a[rnd(a.length)], bam = id => $(id).onclick(), con = id => w.live[id] && !w.live[id].done;
   const mo = (id, bat, buoc) => { if (!con(id)) { PLAY[id](); bat(); } for (let i = 0; con(id) && i < 200; i++) buoc(w.live[id]); return true; };
   const CHOI = {
@@ -41,8 +42,8 @@ const CACH = `const MAY = (() => {
     baccarat() { bnBets.baccarat = { [chon(['p', 'b', 't'])]: stake }; bnRound('baccarat'); }, longho() { bnBets.longho = { [chon(['d', 't', 'h'])]: stake }; bnRound('longho'); },
     sicbo() { sbBets = { [chon(Object.keys(SB))]: stake }; sbPlay(); sbBets = {}; }, keno() { knPicks = knDraw(rnd(10) + 1); knPlay(); },
     ...Object.fromEntries(GAMES.filter(g => LU_VUNG[g.id]).map(g => [g.id, () => ban(g.id)])),
-    demla() { tlKieu = TL_DEMLA; if (!con('demla')) { const coc = tlKieu.coc(); if (!coc || !pay(coc)) return; tlKieu.van(w.live.demla = tlNew(coc, null, deck().map(tlCode))); } const g = w.live.demla; for (let i = 0; !g.done && i < 1000; i++) tlApply(g, g.turn, tlBot(tlView(g, g.turn))); tlSettle(g); },
-    tienlen() { tlKieu = TL_THUONG; if (!con('tienlen')) { if (!pay(stake)) return; w.live.tienlen = tlNew(stake, null, deck().map(tlCode)); } const g = w.live.tienlen; for (let i = 0; !g.done && i < 1000; i++) tlApply(g, g.turn, tlBot(tlView(g, g.turn))); tlSettle(g); },
+    demla() { tlKieu = TL_DEMLA; if (!con('demla')) { const coc = tlKieu.coc(); if (!coc || !pay(coc)) return; tlKieu.van(w.live.demla = tlNew(coc, null, deck().map(tlCode))); } const g = w.live.demla; for (let i = 0; !g.done && i < 1000; i++) tlApply(g, g.turn, g.turn ? tlMayDi(g, g.turn, MAY_MAU) : tlBot(tlView(g, g.turn))); tlSettle(g); },
+    tienlen() { tlKieu = TL_THUONG; if (!con('tienlen')) { if (!pay(stake)) return; w.live.tienlen = tlNew(stake, null, deck().map(tlCode)); } const g = w.live.tienlen; for (let i = 0; !g.done && i < 1000; i++) tlApply(g, g.turn, g.turn ? tlMayDi(g, g.turn, MAY_MAU) : tlBot(tlView(g, g.turn))); tlSettle(g); },
     phom() { if (!con('phom')) { if (!pay(stake)) return; w.live.phom = pmDeal(stake); } const g = w.live.phom; for (let i = 0; !g.done && i < 1000; i++) pmBotStep(g); if (g.done && !g.paid) { g.paid = true; settle('phom', g.bet, g.winner === 0 ? pmPrize(g.bet) : 0); } },
   };
   // Cach giu don gian (gan toi uu) cho may choi Poker Doi Bai
