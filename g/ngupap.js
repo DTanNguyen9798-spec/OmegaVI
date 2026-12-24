@@ -2221,4 +2221,15 @@ Không tìm thấy|No hañá
 Không có biên lai này.|E resibu aki no ta eksistí.
 Có bản mới, tải lại trang|Tin un vershon nobo, rekargá e página
 Tải lại|Rekargá
+Bạn đã đủ # tuổi chưa?|Bo tin # aña òf mas?
+OmegaVI chỉ dành cho người từ # tuổi trở lên.|OmegaVI ta solamente pa persona di # aña òf mas.
+Trả lời xong mới vào được sảnh.|Por fabor kontestá promé ku bo drenta e lobby.
+Tôi đã đủ # tuổi|Mi tin # aña òf mas
+Tôi chưa đủ # tuổi|Mi tin ménos ku # aña
+Hẹn gặp bạn khi đủ # tuổi|Te ora bo kumpli # aña
+Cảm ơn bạn đã trả lời thật.|Danki pa kontestá honestamente.
+Sảnh chỉ mở cho người từ # tuổi trở lên nên bạn chưa vào được.|E lobby ta habrí solamente pa persona di # aña òf mas, p'esei bo no por drenta ainda.
+Tôi bấm nhầm, trả lời lại|Mi a primi e boton robes, kontestá di nobo
+Đây là bạn tự khai, không phải kiểm tuổi.|Esaki ta bo mes deklarashon, no un kontrol di edat.
+Câu trả lời chỉ lưu trên máy này, không gửi lên máy chủ.|Bo kontesta ta wòrdu wardá solamente riba e aparato aki i no ta wòrdu mandá na e server.
 `);

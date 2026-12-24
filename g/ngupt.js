@@ -2221,4 +2221,15 @@ Không tìm thấy|Não encontrado
 Không có biên lai này.|Esse recibo não existe.
 Có bản mới, tải lại trang|Há uma versão nova, recarregue a página
 Tải lại|Recarregar
+Bạn đã đủ # tuổi chưa?|Você tem # anos ou mais?
+OmegaVI chỉ dành cho người từ # tuổi trở lên.|O OmegaVI é apenas para pessoas com # anos ou mais.
+Trả lời xong mới vào được sảnh.|Responda antes de entrar no lobby.
+Tôi đã đủ # tuổi|Tenho # anos ou mais
+Tôi chưa đủ # tuổi|Tenho menos de # anos
+Hẹn gặp bạn khi đủ # tuổi|Até quando você completar # anos
+Cảm ơn bạn đã trả lời thật.|Agradecemos por responder com sinceridade.
+Sảnh chỉ mở cho người từ # tuổi trở lên nên bạn chưa vào được.|O lobby só está aberto a pessoas com # anos ou mais, por isso você ainda não pode entrar.
+Tôi bấm nhầm, trả lời lại|Toquei no botão errado, responder de novo
+Đây là bạn tự khai, không phải kiểm tuổi.|Esta é a sua própria declaração, não uma verificação de idade.
+Câu trả lời chỉ lưu trên máy này, không gửi lên máy chủ.|Sua resposta fica salva apenas neste aparelho e não é enviada ao servidor.
 `);

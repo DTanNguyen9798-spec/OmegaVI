@@ -2221,4 +2221,15 @@ Không tìm thấy|Nicht gefunden
 Không có biên lai này.|Diesen Beleg gibt es nicht.
 Có bản mới, tải lại trang|Neue Version verfügbar, lade die Seite neu
 Tải lại|Neu laden
+Bạn đã đủ # tuổi chưa?|Bist du # Jahre oder älter?
+OmegaVI chỉ dành cho người từ # tuổi trở lên.|OmegaVI ist nur für Personen ab # Jahren.
+Trả lời xong mới vào được sảnh.|Bitte antworte, bevor du die Lobby betrittst.
+Tôi đã đủ # tuổi|Ich bin # oder älter
+Tôi chưa đủ # tuổi|Ich bin unter #
+Hẹn gặp bạn khi đủ # tuổi|Bis bald, wenn du # bist
+Cảm ơn bạn đã trả lời thật.|Danke für deine ehrliche Antwort.
+Sảnh chỉ mở cho người từ # tuổi trở lên nên bạn chưa vào được.|Die Lobby ist nur für Personen ab # Jahren geöffnet, daher kannst du noch nicht eintreten.
+Tôi bấm nhầm, trả lời lại|Falsche Taste gedrückt, neu antworten
+Đây là bạn tự khai, không phải kiểm tuổi.|Dies ist deine eigene Angabe, keine Altersprüfung.
+Câu trả lời chỉ lưu trên máy này, không gửi lên máy chủ.|Deine Antwort wird nur auf diesem Gerät gespeichert und nicht an den Server gesendet.
 `);

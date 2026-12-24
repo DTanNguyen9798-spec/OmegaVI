@@ -2221,4 +2221,15 @@ Không tìm thấy|찾을 수 없음
 Không có biên lai này.|해당 영수증이 없습니다.
 Có bản mới, tải lại trang|새 버전이 있습니다. 페이지를 새로고침하세요
 Tải lại|새로고침
+Bạn đã đủ # tuổi chưa?|만 #세 이상이신가요?
+OmegaVI chỉ dành cho người từ # tuổi trở lên.|OmegaVI는 만 #세 이상만 이용할 수 있습니다.
+Trả lời xong mới vào được sảnh.|답변하셔야 로비에 들어갈 수 있습니다.
+Tôi đã đủ # tuổi|만 #세 이상입니다
+Tôi chưa đủ # tuổi|만 #세 미만입니다
+Hẹn gặp bạn khi đủ # tuổi|만 #세가 되면 다시 만나요
+Cảm ơn bạn đã trả lời thật.|솔직하게 답변해 주셔서 감사합니다.
+Sảnh chỉ mở cho người từ # tuổi trở lên nên bạn chưa vào được.|로비는 만 #세 이상에게만 열려 있어 아직 들어가실 수 없습니다.
+Tôi bấm nhầm, trả lời lại|잘못 눌렀어요, 다시 답변하기
+Đây là bạn tự khai, không phải kiểm tuổi.|이는 본인이 직접 밝힌 것이며 연령 확인이 아닙니다.
+Câu trả lời chỉ lưu trên máy này, không gửi lên máy chủ.|답변은 이 기기에만 저장되며 서버로 전송되지 않습니다.
 `);

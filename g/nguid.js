@@ -2221,4 +2221,15 @@ Không tìm thấy|Tidak ditemukan
 Không có biên lai này.|Bukti ini tidak ada.
 Có bản mới, tải lại trang|Ada versi baru, muat ulang halaman
 Tải lại|Muat ulang
+Bạn đã đủ # tuổi chưa?|Apakah Anda sudah berusia # tahun?
+OmegaVI chỉ dành cho người từ # tuổi trở lên.|OmegaVI hanya untuk usia # tahun ke atas.
+Trả lời xong mới vào được sảnh.|Jawab dulu sebelum masuk ke lobi.
+Tôi đã đủ # tuổi|Saya sudah berusia # tahun
+Tôi chưa đủ # tuổi|Saya belum berusia # tahun
+Hẹn gặp bạn khi đủ # tuổi|Sampai jumpa saat Anda berusia # tahun
+Cảm ơn bạn đã trả lời thật.|Terima kasih telah menjawab dengan jujur.
+Sảnh chỉ mở cho người từ # tuổi trở lên nên bạn chưa vào được.|Lobi hanya terbuka untuk usia # tahun ke atas, jadi Anda belum bisa masuk.
+Tôi bấm nhầm, trả lời lại|Saya salah tekan, jawab lagi
+Đây là bạn tự khai, không phải kiểm tuổi.|Ini pernyataan Anda sendiri, bukan pemeriksaan usia.
+Câu trả lời chỉ lưu trên máy này, không gửi lên máy chủ.|Jawaban Anda hanya disimpan di perangkat ini dan tidak dikirim ke server.
 `);

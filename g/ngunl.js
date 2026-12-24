@@ -2221,4 +2221,15 @@ Không tìm thấy|Niet gevonden
 Không có biên lai này.|Deze bon bestaat niet.
 Có bản mới, tải lại trang|Nieuwe versie beschikbaar, laad de pagina opnieuw
 Tải lại|Opnieuw laden
+Bạn đã đủ # tuổi chưa?|Ben je # jaar of ouder?
+OmegaVI chỉ dành cho người từ # tuổi trở lên.|OmegaVI is uitsluitend voor personen van # jaar en ouder.
+Trả lời xong mới vào được sảnh.|Geef antwoord voordat je de lobby binnengaat.
+Tôi đã đủ # tuổi|Ik ben # jaar of ouder
+Tôi chưa đủ # tuổi|Ik ben jonger dan # jaar
+Hẹn gặp bạn khi đủ # tuổi|Tot ziens wanneer je # jaar bent
+Cảm ơn bạn đã trả lời thật.|Bedankt voor je eerlijke antwoord.
+Sảnh chỉ mở cho người từ # tuổi trở lên nên bạn chưa vào được.|De lobby is alleen open voor personen van # jaar en ouder, dus je kunt nog niet naar binnen.
+Tôi bấm nhầm, trả lời lại|Verkeerde knop, opnieuw antwoorden
+Đây là bạn tự khai, không phải kiểm tuổi.|Dit is je eigen verklaring, geen leeftijdscontrole.
+Câu trả lời chỉ lưu trên máy này, không gửi lên máy chủ.|Je antwoord wordt alleen op dit apparaat bewaard en niet naar de server gestuurd.
 `);

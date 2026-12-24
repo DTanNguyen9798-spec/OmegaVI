@@ -1747,6 +1747,17 @@ Trong đó nổ hũ # chip|Including a jackpot of # chips
 Không tìm thấy|Not found
 Có bản mới, tải lại trang|New version available, reload the page
 Tải lại|Reload
+Bạn đã đủ # tuổi chưa?|Are you # or older?
+OmegaVI chỉ dành cho người từ # tuổi trở lên.|OmegaVI is only for people aged # and over.
+Trả lời xong mới vào được sảnh.|Please answer before entering the lobby.
+Tôi đã đủ # tuổi|I am # or older
+Tôi chưa đủ # tuổi|I am under #
+Hẹn gặp bạn khi đủ # tuổi|See you when you turn #
+Cảm ơn bạn đã trả lời thật.|Thank you for answering honestly.
+Sảnh chỉ mở cho người từ # tuổi trở lên nên bạn chưa vào được.|The lobby is only open to people aged # and over, so you cannot enter yet.
+Tôi bấm nhầm, trả lời lại|I tapped the wrong button, answer again
+Đây là bạn tự khai, không phải kiểm tuổi.|This is your own declaration, not an age check.
+Câu trả lời chỉ lưu trên máy này, không gửi lên máy chủ.|Your answer is saved only on this device and is not sent to the server.
 `;
 const NGU_DS = [['vi', 'Tiếng Việt'], ['en', 'English'], ['zhcn', '简体中文', 'zh-Hans'], ['zhtw', '繁體中文', 'zh-Hant'], ['hi', 'हिन्दी'], ['es', 'Español'], ['fr', 'Français'], ['ar', 'العربية'], ['bn', 'বাংলা'], ['pt', 'Português'],
   ['ru', 'Русский'], ['id', 'Bahasa Indonesia'], ['ja', '日本語'], ['de', 'Deutsch'], ['ko', '한국어'], ['th', 'ไทย'], ['nl', 'Nederlands'], ['pap', 'Papiamentu']];
@@ -1871,7 +1882,9 @@ if (NGU !== 'vi' && typeof document !== 'undefined') {
       document.head.append(kieu);
     }
     const tep = document.createElement('script');
-    tep.src = `g/ngu${NGU}.js`; tep.onload = nguBat;
+    // Tep ve sau trang: hop hoi 18 tuoi (index.html) an chu toi khi dich xong, de khong loe tieng Viet. Tai hong thi van hien, khong giu nguoi choi lai
+    de.dataset.choNgu = ''; const hien = () => delete de.dataset.choNgu;
+    tep.src = `g/ngu${NGU}.js`; tep.onload = () => { try { nguBat(); } finally { hien(); } }; tep.onerror = hien;
     document.head.append(tep);
   }
 }

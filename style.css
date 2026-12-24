@@ -246,4 +246,5 @@ body:has(dialog[class^="g-"][open]) .wallet{visibility:hidden}
 #tuoi h2{margin:6px 0;outline:0}#tuoi .acts{margin:14px 0}#tuoi .go{flex:1 1 200px;min-height:48px}
 #tuoi :is(.go,select):focus-visible{outline:3px solid #fff;outline-offset:3px}
 #tuoi .row{justify-content:center;border:0;padding-bottom:0}#tuoiNgu{min-height:44px}
+html[data-cho-ngu] #tuoi{opacity:0;animation:none;pointer-events:none} /* dang tai ban dich (g/en.js); khong dung visibility de tieu diem van vao duoc */
 @media(max-height:420px){#tuoi{width:min(94vw,640px);padding:12px 18px}#tuoi>.tuoi18{width:40px;height:40px;border-width:4px;font-size:15px}#tuoi h2{font-size:24px;margin:2px 0}#tuoi .acts{margin:10px 0}}
