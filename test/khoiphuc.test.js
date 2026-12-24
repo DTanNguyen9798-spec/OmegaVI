@@ -111,6 +111,44 @@ test('yêu cầu giả: chủ tài khoản còn hoạt động hoặc hủy thì
   assert.equal((await dat(y.phieu)).status, 200);
 });
 
+test('phiếu đã duyệt hết hiệu lực khi chủ tài khoản đổi mật khẩu, cấp mã mới, mở phiên mới hay đặt cược Casino Live', async t => {
+  const { app, khach, tk, chu } = await mo(t, taoDev, { limits: { kpCho: 0 } }), qt = await chu(), { q } = app;
+  const viec = {
+    doi_mk: a => a.k.post('matkhau', { uid: a.id, cu: PASS, moi: 'mat-khau-chu-doi' }),
+    cap_ma: a => a.k.post('kp/cap', { uid: a.id, pass: PASS }),
+    thoat_het: a => a.k.post('thoathet', { uid: a.id }),
+    cuoc_live: a => { q("INSERT INTO lv_cuoc(van, ban, pid, cua, dat, tra) VALUES(?, 'thu', ?, '{}', 1, 0)").run(Date.now() + 1000, a.id); return { status: 200 }; },
+    khong_lam_gi: () => ({ status: 200 }),
+  };
+  let ip = 0;
+  for (const [ten, lam] of Object.entries(viec)) {
+    const a = await tk(ten), phieu = 'ABCDE'.repeat(3) + 'AAAA' + 'ABCDE'[ip++]; // ghi thang yeu cau: moi mang chi gui duoc 3 lan mot ngay
+    q("INSERT INTO kp_yc(pid, bam, nd, tt, luc) VALUES(?, ?, 'kẻ gian giả làm chủ', 'cho', ?)").run(a.id, require('node:crypto').createHash('sha256').update(phieu).digest('hex'), Date.now());
+    assert.equal((await qt.post('admin/kp/xu', { id: q('SELECT MAX(id) id FROM kp_yc').get().id, duyet: true, reason: 'bị lừa' })).status, 200);
+    await new Promise(r => setTimeout(r, 5));
+    assert.equal((await lam(a)).status, 200, ten);
+    const r = await khach().post('kp/dat-phieu', { name: ten, phieu, moi: MOI });
+    assert.equal(r.status, ten === 'khong_lam_gi' ? 200 : 400, ten);
+  }
+});
+
+test('kẻ giữ phiên cũ đổi mật khẩu cùng lúc chủ đặt lại: không bao giờ đè lên được', async t => {
+  const { khach, tk } = await mo(t, taoDev, { limits: { register: 100 } });
+  for (let i = 0; i < 10; i++) {
+    const a = await tk(`dua_${i}`), cho = ms => new Promise(r => setTimeout(r, ms));
+    const [ke, chu] = await Promise.all([a.k.post('matkhau', { uid: a.id, cu: PASS, moi: 'mat-khau-ke-gian' }), cho(i * 8).then(() => khach().post('kp/dat', { name: `dua_${i}`, ma: a.ma, moi: MOI }))]);
+    assert.ok(ke.status !== 200 || chu.status !== 200, `lần ${i}: cả hai cùng báo xong`);
+    if (chu.status === 200) { assert.equal(await vao(khach(), `dua_${i}`, MOI), 200); assert.equal((await a.k.get('kp/toi')).status, 401); }
+  }
+});
+
+test('xóa tài khoản thì xóa luôn mã khôi phục và mô tả trong yêu cầu', async t => {
+  const { app, khach, tk } = await mo(t), a = await tk();
+  await khach().post('kp/yeucau', { name: 'nan_nhan', noidung: 'Tôi tên thật là Nguyễn Văn A' });
+  assert.equal((await a.k.post('xoataikhoan', { uid: a.id, pass: PASS })).status, 200);
+  for (const b of ['kp_ma', 'kp_yc']) assert.equal(app.q(`SELECT COUNT(*) n FROM ${b}`).get().n, 0, b);
+});
+
 test('LIVE không có khôi phục mật khẩu', async t => {
   const { goc, khach } = await mo(t, create), k = khach(), r = await k.post('register', { name: 'nguoi_1', pass: PASS });
   assert.equal(r.status, 200); assert.ok(!('maKhoiPhuc' in r.json));

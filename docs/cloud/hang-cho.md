@@ -30,6 +30,7 @@ C. Các trò còn lại: đối chiếu đặc tả và dựng hình mới, mỗ
 ## Đã xong
 - 24/12 (cloud): DEV công bằng và bảo vệ người chơi, trang `/toi`: cam kết băm trước ván và mở hạt sau ván (`dev/congbang.js`), biên lai từ sổ cái (`dev/bienlai.js`), giới hạn cược/thời gian và tự khóa (`dev/gioihan.js`), tự ngừng nhận cược khi sổ chip lệch (`dev/cansoi.js`). Test `congbang`, `gioihan`, `cansoi`. CHƯA có review bằng agent Opus (phiên làm không gọi được agent).
 - 24/12: DEV lấy lại mật khẩu không cần email/SMS (mã khôi phục, hoặc yêu cầu hỗ trợ do Chủ duyệt), `test/khoiphuc.test.js`. CHƯA có agent khác review.
+- 24/12: DEV lấy lại mật khẩu không cần email/SMS (mã khôi phục, hoặc yêu cầu hỗ trợ do Chủ duyệt), `test/khoiphuc.test.js`. Đã review (24/12, agent Opus), xem "Đã tự chọn".
 - 24/12: đăng ký chỉ tính tối đa 1 ngày chuỗi điểm danh khách tự khai; `PROXY=1` cho giới hạn theo IP khi đứng sau proxy cùng máy (chip, điểm khách khai vẫn nhận, chờ máy chủ giữ chip).
 - 23/12 tối: gộp `ban-giao/ca-ngay-2312-bo-cuc`; soi mọi trò ở 375x667, 740x360, 1280x720 (hàng chờ việc 1), sửa nút khuất, bảng Poker tràn, cửa sổ Poker/Thần Tài/Kho Ngọc lệch trái trên desktop. Không có lỗi console.
 
@@ -98,6 +99,10 @@ C. Các trò còn lại: đối chiếu đặc tả và dựng hình mới, mỗ
 - Mức sảnh, Baccarat: mỗi cửa là tổng nhiều lần bấm nên không có trần; phải từ mức thấp nhất và chia hết cho ước chung của các mức (mức 200, 500 thì 300 vẫn được nhận dù bấm không ra).
 - Mức sảnh: mức cũ vừa đổi trong 1 giờ chỉ từ chối, không ghi nghi vấn, vì bàn đang mở có thể chưa kịp hiện mức mới.
 - Soát bản vá `8620f49` (gộp ở `44cf8ec`): chặn mã của đại lý bị khóa là đúng. Sửa hai chỗ: người giới thiệu có từ trước bản vá lưu địa chỉ kiểu băm cũ nên lọt kiểm cùng mạng (nay so cả hai kiểu); giới hạn dò mã giới thiệu nay cũng đếm theo /64.
+- Review lấy lại mật khẩu (DEV): sửa 4 lỗi. Phiếu đã duyệt vẫn dùng được sau khi chủ tài khoản đổi mật khẩu, cấp mã mới hoặc chỉ chơi Casino Live; kẻ giữ phiên cũ đổi mật khẩu cùng lúc thì đè được mật khẩu vừa đặt lại (sửa ở `phongthu.js`, dùng chung với LIVE, chỉ khác khi hai lệnh đổi mật khẩu chạy cùng lúc); xóa tài khoản còn sót mô tả trong yêu cầu; ô đăng ký DEV nói tên đã có trước khi kiểm captcha. Có test tấn công cho từng lỗi. Thêm bản dịch còn thiếu ở 16 ngôn ngữ (máy dịch, chưa soát).
+- Ô đăng ký DEV: mỗi mạng nghe "Tên này đã có người dùng" tối đa 5 lần một giờ, 15 lần một ngày (`trung`, `trungNgay` ở `server.js`).
+- Còn mở, cần quyết: duyệt "bị chiếm" không khóa đăng nhập, kẻ biết mật khẩu vào lại được và hủy phiếu.
+- Còn mở (thấy khi review, chưa sửa): `gioithieu-sanh.js` chờ ô `carry` mới thêm ô mã giới thiệu, mà form đăng ký DEV không còn ô đó khi ví khóa, nên có thể không hiện ô nhập mã.
 
 ## Đo máy bài (24/12, máy đối thủ đếm bài và chơi thử)
 Máy rút thử cách chia các lá còn ẩn rồi chơi tới hết ván (240 ván cho mỗi nước). Chỉ dùng bài của nó và thông tin công khai; `test/demla.test.js` đổi bài người khác thì nước đi không đổi. Không đụng chia bài, không đụng kết quả. Số là phần người chơi thu lại, ± là khoảng tin cậy 95%.
