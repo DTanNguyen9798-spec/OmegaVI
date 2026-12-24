@@ -222,3 +222,17 @@ test('nghi tài khoản ảo: người giới thiệu ghi địa chỉ kiểu c�
   assert.deepEqual([nghi(b), nghi(c)], [1, 0]);
   gt.dong();
 });
+
+test('sảnh DEV: ô mã giới thiệu hiện ở form đăng ký dù không có ô chuyển tiến độ, không hiện ở form đăng nhập', () => {
+  const doc = f => require('node:fs').readFileSync(require('node:path').join(__dirname, '..', f), 'utf8');
+  assert.match(doc('g/net.js'), /name="pass" type="password"[^>]*autocomplete="\$\{reg \? 'new-password' : 'current-password'\}"/); // dau hieu gioithieu-sanh.js dua vao
+  const thu = autocomplete => {
+    let doi; const o = {}, els = { pass: { autocomplete } };
+    const f = { elements: els, querySelector: () => ({ insertAdjacentHTML: (_, h) => { o.html = h; els.ma_gt = {}; } }) };
+    const body = { querySelector: s => s === 'form.tkf' ? f : null };
+    require('node:vm').runInNewContext(doc('gioithieu-sanh.js'), { URLSearchParams, location: { search: '?gt=MOI123' }, document: { getElementById: id => id === 'body' ? body : { insertAdjacentHTML() {} } }, MutationObserver: class { constructor(g) { doi = g; } observe() {} } });
+    doi(); doi(); return { html: o.html, gt: els.ma_gt?.value };
+  };
+  const r = thu('new-password'); assert.match(r.html, /name="ma_gt"/); assert.equal(r.gt, 'MOI123');
+  assert.equal(thu('current-password').html, undefined);
+});

@@ -275,6 +275,7 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
     const now = q(`SELECT * FROM ${table} WHERE id = ?`).get(row.id); // doc lai: co the vua bi khoa hay doi mat khau
     if (!now || Buffer.compare(now.hash, row.hash)) throw new Err(401, 'Sai tên hoặc mật khẩu.');
     if (now.locked) throw new Err(403, 'Tài khoản này đang bị khóa.');
+    if (kind === 'p') them.forEach(x => x.chanVao?.(now)); // DEV: tai khoan bao bi chiem (khoiphuc.js)
     if (kind === 'a') { pt.kiem2(now, c.body.ma); pt.sauDangNhap(c, now); }
     startSession(c, kind, row.id);
     return now;

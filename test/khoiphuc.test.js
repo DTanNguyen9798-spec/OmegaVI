@@ -146,13 +146,89 @@ test('xóa tài khoản thì xóa luôn mã khôi phục và mô tả trong yêu
   const { app, khach, tk } = await mo(t), a = await tk();
   await khach().post('kp/yeucau', { name: 'nan_nhan', noidung: 'Tôi tên thật là Nguyễn Văn A' });
   assert.equal((await a.k.post('xoataikhoan', { uid: a.id, pass: PASS })).status, 200);
-  for (const b of ['kp_ma', 'kp_yc']) assert.equal(app.q(`SELECT COUNT(*) n FROM ${b}`).get().n, 0, b);
+  for (const b of ['kp_ma', 'kp_yc', 'kp_khoa']) assert.equal(app.q(`SELECT COUNT(*) n FROM ${b}`).get().n, 0, b);
+});
+
+// Gui yeu cau cho nan_nhan roi Chu duyet "bi chiem"
+async function baoChiem(app, khach, qt, them = {}) {
+  const r = await khach().post('kp/yeucau', { name: 'nan_nhan', noidung: 'Có người lấy mất tài khoản của tôi', ...them }), id = app.q('SELECT MAX(id) id FROM kp_yc').get().id;
+  assert.equal(r.status, 200);
+  assert.equal((await qt.post('admin/kp/xu', { id, duyet: true, chiem: true, reason: 'khách bị chiếm' })).status, 200);
+  return { id, phieu: r.json.phieu };
+}
+
+test('bị chiếm: mật khẩu cũ và mã khôi phục không dùng được, không hủy được phiếu, tới khi đặt mật khẩu mới bằng phiếu', async t => {
+  const { app, khach, tk, chu } = await mo(t, taoDev, { limits: { kpCho: 0 } }), a = await tk(), qt = await chu(), ke = khach();
+  assert.equal(await vao(ke, 'nan_nhan', PASS), 200);
+  const maKe = (await ke.post('kp/cap', { uid: a.id, pass: PASS })).json.ma; // ke chiem tu cap ma moi
+  const y = await baoChiem(app, khach, qt);
+  for (const k of [a.k, ke]) assert.equal((await k.get('kp/toi')).status, 401);
+  const sai = await khach().post('login', { name: 'nan_nhan', pass: 'sai-mat-khau' }), dung = await ke.post('login', { name: 'nan_nhan', pass: PASS });
+  assert.equal(sai.status, 401); assert.doesNotMatch(sai.json.error, /chiếm/); // go sai thi khong noi gi ve viec khoa
+  assert.equal(dung.status, 403); assert.match(dung.json.error, /bị chiếm/);
+  for (const [p, b] of [['kp/huy', {}], ['kp/cap', { uid: a.id, pass: PASS }], ['matkhau', { uid: a.id, cu: PASS, moi: 'mat-khau-ke-gian' }], ['thoathet', { uid: a.id }], ['xoataikhoan', { uid: a.id, pass: PASS }]]) assert.equal((await ke.post(p, b)).status, 401, p);
+  const m = await khach().post('kp/dat', { name: 'nan_nhan', ma: maKe, moi: 'mat-khau-ke-gian' });
+  assert.deepEqual([m.status, m.json.error], [400, (await khach().post('kp/dat', { name: 'khong_co_ai', ma: maKe, moi: 'mat-khau-ke-gian' })).json.error]);
+  assert.equal(app.q('SELECT tt FROM kp_yc WHERE id = ?').get(y.id).tt, 'duyet');
+  // Phieu het han thi van khoa: ke chiem khong ngoi doi duoc
+  const { tu } = app.q('SELECT tu FROM kp_yc WHERE id = ?').get(y.id);
+  app.q('UPDATE kp_yc SET tu = ? WHERE id = ?').run(tu - 4 * 864e5, y.id);
+  assert.equal((await khach().post('kp/dat-phieu', { name: 'nan_nhan', phieu: y.phieu, moi: MOI })).status, 400);
+  assert.equal(await vao(ke, 'nan_nhan', PASS), 403);
+  app.q('UPDATE kp_yc SET tu = ? WHERE id = ?').run(tu, y.id);
+  assert.equal((await khach().post('kp/dat-phieu', { name: 'nan_nhan', phieu: y.phieu, moi: MOI })).status, 200);
+  assert.equal(await vao(ke, 'nan_nhan', PASS), 401); assert.equal(await vao(khach(), 'nan_nhan', MOI), 200);
+  assert.equal(app.q('SELECT COUNT(*) n FROM kp_khoa').get().n, 0);
+});
+
+test('bị chiếm: kẻ đang đổi mật khẩu, đăng nhập hay xóa tài khoản đúng lúc Chủ duyệt cũng không lọt', async t => {
+  const { app, khach, tk, chu } = await mo(t, taoDev, { limits: { register: 100, kpCho: 0 } }), qt = await chu();
+  for (let i = 0; i < 12; i++) {
+    const ten = `dua_${i}`, a = await tk(ten), ke = khach(), viec = [() => a.k.post('matkhau', { uid: a.id, cu: PASS, moi: 'mat-khau-ke-gian' }), () => ke.post('login', { name: ten, pass: PASS }), () => a.k.post('xoataikhoan', { uid: a.id, pass: PASS })][i % 3];
+    app.q("INSERT INTO kp_yc(pid, bam, nd, tt, luc) VALUES(?, 'x', 'bị chiếm', 'cho', ?)").run(a.id, Date.now());
+    const id = app.q('SELECT MAX(id) id FROM kp_yc').get().id, lam = viec();
+    await new Promise(r => setTimeout(r, (i / 3 | 0) * 25));
+    const d = await qt.post('admin/kp/xu', { id, duyet: true, chiem: true, reason: 'bị chiếm' }); await lam;
+    if (d.status !== 200) continue; // ke lam xong truoc khi duyet: yeu cau da bi huy hay tai khoan da xoa
+    for (const k of [a.k, ke]) assert.equal((await k.get('kp/toi')).status, 401, ten);
+    assert.equal(app.q('SELECT tt FROM kp_yc WHERE id = ?').get(id).tt, 'duyet', ten); assert.equal(await vao(khach(), ten, PASS), 403, ten);
+  }
+});
+
+test('báo giả để khóa người khác: gửi yêu cầu không khóa, phiếu phải chờ khi thiếu bằng chứng, chỉ Chủ mở lại', async t => {
+  const { app, khach, tk, chu } = await mo(t), a = await tk(), qt = await chu(), q = app.q;
+  await khach().post('kp/yeucau', { name: 'nan_nhan', noidung: 'Tài khoản này bị chiếm, khóa giúp tôi' });
+  assert.equal((await a.k.get('kp/toi')).status, 200); assert.equal(await vao(khach(), 'nan_nhan', PASS), 200);
+  const dat = phieu => khach().post('kp/dat-phieu', { name: 'nan_nhan', phieu, moi: MOI });
+  let y = await baoChiem(app, khach, qt); // khong co so dien thoai: khoa nhung phieu van cho
+  assert.equal((await dat(y.phieu)).status, 400);
+  assert.deepEqual((await qt.get('admin/kp')).json.khoa.map(k => k.pid), [a.id]);
+  // Thu hoi phieu khong tu mo khoa; mo lai la lenh rieng, chi Chu, phai co ly do
+  const nv = await chu('nhan_vien'), mo1 = (k, o) => k.post('admin/kp/mo', { pid: a.id, reason: 'báo giả', ...o });
+  for (const vai of ['hotro', 'quanly', 'ketoan']) { q("UPDATE admins SET vai = ? WHERE key = 'nhan_vien'").run(vai); assert.equal((await mo1(nv)).status, 403); }
+  assert.equal((await mo1(khach())).status, 401); assert.equal((await mo1(qt, { reason: '' })).status, 400);
+  assert.equal(await vao(khach(), 'nan_nhan', PASS), 403);
+  assert.equal((await mo1(qt)).status, 200); assert.equal((await mo1(qt)).status, 404);
+  assert.equal(await vao(a.k, 'nan_nhan', PASS), 200);
+  q('UPDATE kp_yc SET tu = ? WHERE id = ?').run(Date.now() - 1000, y.id);
+  assert.equal((await dat(y.phieu)).status, 400); // phieu cua nguoi bao gia da chet
+  assert.ok(q('SELECT 1 FROM audit WHERE action = ?').get('Mở lại mật khẩu cũ'));
+  // So dien thoai khop nhung moi luu (ke chiem vua doi so): van phai cho. Luu tu lau thi dung ngay
+  const so = '0912345678'; assert.equal((await a.k.post('sdt', { so })).status, 200);
+  q('DELETE FROM kp_yc').run(); y = await baoChiem(app, khach, qt, { sdt: so });
+  assert.equal((await dat(y.phieu)).status, 400); assert.equal((await mo1(qt)).status, 200);
+  q('UPDATE sdt SET at = ? WHERE pid = ?').run(Date.now() - 8 * 864e5, a.id);
+  const phieu = 'ABCDE'.repeat(4); // ghi thang: mang nay da het luot gui trong ngay
+  q("INSERT INTO kp_yc(pid, bam, nd, sdt, tt, luc) VALUES(?, ?, 'bị chiếm', 1, 'cho', ?)").run(a.id, require('node:crypto').createHash('sha256').update(phieu).digest('hex'), Date.now());
+  assert.equal((await qt.post('admin/kp/xu', { id: q('SELECT MAX(id) id FROM kp_yc').get().id, duyet: true, chiem: true, reason: 'đúng số điện thoại' })).status, 200);
+  assert.equal((await dat(phieu)).status, 200);
 });
 
 test('LIVE không có khôi phục mật khẩu', async t => {
   const { goc, khach } = await mo(t, create), k = khach(), r = await k.post('register', { name: 'nguoi_1', pass: PASS });
   assert.equal(r.status, 200); assert.ok(!('maKhoiPhuc' in r.json));
   for (const p of ['kp/dat', 'kp/yeucau', 'kp/dat-phieu', 'kp/cap']) assert.equal((await k.post(p, {})).status, 404);
+  assert.equal((await k.post('admin/kp/mo', {})).status, 404);
   for (const p of ['kp/toi', 'admin/kp']) assert.equal((await k.get(p)).status, 404);
   for (const f of ['khoiphuc.html', 'khoiphuc.js', 'khoiphuc-web.js', 'khoiphuc-sanh.js', 'qt-khoiphuc.html', 'qt-khoiphuc.js']) assert.equal((await fetch(`${goc}/${f}`)).status, 404, f);
   assert.doesNotMatch(await (await fetch(goc)).text(), /khoiphuc/);
