@@ -82,7 +82,7 @@ Người khác có dùng mức 100. Danh sách mức đầy đủ và sức mạ
 
 ## 4. Chuyển động, hiệu ứng, ăn mừng
 
-### Chuỗi nổ bom [Thấy, a1-a5]
+### Chuỗi nổ bom [Thấy, a1-a5; nguyên nhân có thể là ngư lôi, xem phần bổ sung cuối tệp]
 | Mốc | Diễn biến |
 |---|---|
 | 0 s | cầu trắng vàng lớn đầy mảnh xu; bom bên trái bắt đầu sáng viền xanh |
@@ -175,3 +175,26 @@ Không làm thành trò riêng ở bản đầu. Tách "Nổ xu" thành hiệu �
 7. Danh sách sảnh; bàn đủ 4 người.
 8. Các tranh giới thiệu còn lại.
 9. Màn dọc trên điện thoại.
+
+---
+
+## Bổ sung 24/12/2026
+
+Nguồn: xem lại chuỗi a, b, d và 2 ảnh mới trong `anh/happy-fishing/` (chỉ là tranh giới thiệu).
+
+- [Thấy] Từ a1 sang a2, số dư của người bắn giảm từ 1.500 còn 300, đúng 1.200, bằng giá ngư lôi ở mức 200. [Suy đoán] Vụ nổ lớn ở a1-a5 **bắt đầu từ ngư lôi**, rồi bom đầu lâu nổ dây chuyền theo. Đặc tả cũ xem là cua bom.
+- [Thấy] Thưởng +2.000, +800, +400 đã nổi nhưng số dư vẫn là 300 tới a5; khoảng 20 s sau (b1) là 3.500. Số thưởng và số dư lệch nhau, người chơi không đối chiếu được. Không bắt chước.
+- [Thấy] Nhịp bắn của người khác khoảng 5,2 viên/s.
+- [Thấy] Khoảng 22-25 con trên màn.
+- [Thấy] Bàn tay chỉ nút đổi sảnh có ở a1-a3, mất ở a4.
+
+## So với bản OmegaVI đang có
+
+Phần chung ở `jackpot-fishing.md` mục 11. "Nổ xu" đã mượn xong: có nổ xu, bọt, lửa, vàng theo vùng, ba cỡ.
+
+| Còn thiếu hoặc khác | Bản mình hiện nay | Nên làm | Độ khó | Mức |
+|---|---|---|---|---|
+| Nổ lệch nhịp | nhiều con cùng trúng thì nổ gần như cùng lúc | lệch nhau 0,3-0,4 s từ gần ra xa; chip vẫn chốt ngay, chỉ hình đi sau; tổng dưới 2 s | Vừa | B |
+| Số dư khớp số thưởng | chip cộng khi cá bị bắt | giữ nguyên. Khi chuyển lên máy chủ phải thử lại điểm này | | Giữ |
+| Vành xu quanh cá quý | hào quang và sao theo hạng | không thêm vành xu; đủ phân biệt | | C |
+| Đạn to giá cao (ngư lôi) | bom tính mỗi con một viên | giữ cách mình: giá theo số con dễ hiểu hơn. Hiện tổng giá trước khi bắn | Dễ | B |
