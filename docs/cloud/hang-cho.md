@@ -16,9 +16,19 @@ Cập nhật 24/12, 22:35 giờ VN (ca-2412-1415). Mỗi việc một nhóm file
 Đang làm trong ca này (phần dở nằm ở nhánh `claude/elegant-edison-4l7sor`):
 - Soi nốt giao diện 5 ngôn ngữ còn lại (bn, zhcn, zhtw, pap, ko); trang `/toi` tính lại kết quả theo luật trò và có bản dịch.
 
-Còn lại:
-8. Trang `/toi` chưa tính lại kết quả theo luật từng trò, chỉ kiểm hạt và dãy số.
-11. Marketing mô phỏng (DEV): chiến dịch, kênh, ngân sách, chi phí mỗi người mới. Không giúp người chơi trực tiếp nên xếp cuối.
+Còn lại (nạp lại 24/12, 24:20 giờ VN, đối chiếu tài liệu với code ở `d648e19`):
+1. Dựng sẵn đường "LIVE máy chủ giữ chip", mặc định TẮT, không phát hành. Tách phần dùng chung khỏi `dev/`, LIVE không có đường ép bài hay sắp bài, test gói có cờ. Đụng chip, lớn, làm một mình, có review. File: `server.js`, `choi.js`, `vi.js`, `socai.js`, `dev.js`, `dev/choi.js`, `g/net.js`, `tep-live.js`, `dong-goi.js`.
+2. Báo "có bản mới, tải lại trang" khi trang mở từ trước lần cập nhật, chỉ khi không có ván dở. File: `server.js`, `g/net.js`.
+3. Hỏi tự xác nhận đủ 18 tuổi trước khi vào sảnh. File: `app.js`, `index.html`, `style.css`.
+4. Phông chữ phát từ máy chủ mình thay vì Google. File: `phong.js`, `server.js`, `tep-live.js`, `dong-goi.js`.
+5. Đường kiểm sức khỏe, mẫu tự chạy lại, cảnh báo thiếu `TZ`. File: `server.js`, `HUONG-DAN.md`.
+6. Ghi lỗi JavaScript của người chơi về máy chủ, không kèm tên hay ví. File: `g/loi.js` (mới), `server.js`, trang quản trị.
+7. Test tắt ngang máy chủ giữa ván (DEV) rồi mở lại. File: `test/khoidonglai.test.js` (mới).
+8. Test trộn ngẫu nhiên mọi đường chip có hạt cố định. File: `test/trontien.test.js` (mới).
+9. Cảnh thắng riêng: Keno, Thả Bi, Rương, Thuyền, Xì Dách. File: `mini.js`, `g/so.js`, `games.js`.
+10. Hình phẳng trong Thần Tài, Kho Ngọc Cổ, Cào Thẻ, Leo Tháp: dựng lại.
+11. Hình trong ô của Xưởng Kẹo, Bụi Đỏ, Mỏ Vàng còn kiểu đồ chơi (trừ nhân vật, chờ chủ dự án chọn).
+12. Phỏm dùng bộ bài mới như các trò bài khác. File: `g/phom.js`, `g/phom.css`.
 - Hình rồng, phượng ở bảng quảng cáo (1,7 MB): nén lại thì xấu đi rõ, giữ nguyên. Muốn nhẹ hơn thì xuất lại từ `assets/generated/nguon/linhthu*.py`.
 
 ## Chờ bạn
