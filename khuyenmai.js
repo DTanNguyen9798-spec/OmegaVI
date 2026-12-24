@@ -53,7 +53,7 @@ function gan({ store, Err, player, admin, getPlayer, reason, cfg, them }) {
     const b = bo(m.bo), nay = ngayCua(Date.now()), pid = c.player.id;
     if (!b.bat || (b.tu && nay < b.tu) || (b.den && nay > b.den) || (m.han && nay > m.han)) return sai();
     if (m.nhan != null && m.nhan !== pid) return sai();
-    if (m.chu != null && (m.chu === pid || tinhTrang(m.chu).khoa || (b.chiNhanh && !trongNhanh(m.chu, pid)) || q('SELECT nghi FROM gt_tv WHERE pid = ?').get(pid)?.nghi)) return sai();
+    if (m.chu != null && (m.chu === pid || tinhTrang(m.chu).khoa || q('SELECT locked FROM players WHERE id = ?').get(m.chu)?.locked || (b.chiNhanh && !trongNhanh(m.chu, pid)) || q('SELECT nghi FROM gt_tv WHERE pid = ?').get(pid)?.nghi)) return sai();
     if (q('SELECT COUNT(*) n FROM km_dung WHERE pid = ? AND bo = ?').get(pid, b.id).n >= b.moiNguoi) loi(400, 'Bạn đã dùng hết lượt của bộ mã này.');
     return { id: 'km-' + ma, on: true, type: 'code', title: b.ten, reward: b.reward, amount: b.amount, suat: m.luot, gioihan: 0, code: ma };
   }
