@@ -84,7 +84,7 @@ Các việc đó cũng làm được bằng dòng lệnh, xem `node dev.js --hel
 
 **Công bằng và bảo vệ người chơi (chỉ bản Dev).** Người chơi đăng nhập mở http://localhost:8130/toi ("Ván của tôi" ở sảnh):
 - Biên lai từng ván (30 ngày), tiền lấy từ sổ cái. Ván đã xong có nút "Kiểm lại": máy của người chơi tự tính lại số ngẫu nhiên từ hạt đã mở và so với cam kết công bố trước ván. Ván bị sắp sẵn hay ép bài ghi rõ "VÁN BỊ ÉP". Casino Live cũng có: cả bàn chung một cam kết mỗi ván, hạt khách là hạt của những người đặt gộp lại nên bạn chỉ kiểm được hạt của mình có trong đó; tiền Live không ghi từng ván vào sổ cái. Ván khách chưa đăng nhập chưa có phần này.
-- Giới hạn cược mỗi ván, cược mỗi ngày, thua mỗi ngày, thời gian chơi mỗi ngày (siết áp ngay, nới chờ 7 ngày) và tự khóa đặt cược (không ai mở sớm được).
+- Giới hạn cược mỗi ván, cược mỗi ngày, thua mỗi ngày, cược và thua theo tuần, tháng, thời gian chơi mỗi ngày (siết áp ngay, nới chờ 7 ngày) và tự khóa đặt cược (không ai mở sớm được).
 - Sổ chip lệch (ví khác sổ, chip không rõ nguồn, sổ đứt, Casino Live không khớp) thì máy chủ tự ngừng nhận cược, ghi nhật ký và cảnh báo; trang quản trị hiện bảng đỏ, mở lại phải nhập lý do. Sửa chip bằng tay trong cơ sở dữ liệu cũng làm ngừng: dùng công cụ Dev để cộng trừ chip.
 
 ### Bàn bài trên trang quản trị Dev

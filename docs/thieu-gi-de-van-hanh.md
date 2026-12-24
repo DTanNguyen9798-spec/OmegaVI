@@ -130,7 +130,7 @@ Số ngẫu nhiên của ván chơi đã dùng loại mạnh (`rnd()` trong `app
 - **Cách rẻ nhất:** tự viết khoảng 10 luật cảnh báo (nạp rồi rút mà gần như không chơi, nhiều tài khoản chung thẻ, hai người cố ý thua cho nhau). Thuê người phụ trách bán thời gian: [GĐ] 1.000 đến 3.000 USD mỗi tháng. Người thật quyết từng ca.
 
 ### 2.7. Chơi có trách nhiệm
-- **[Xong DEV]** Trang `/toi`: giới hạn cược mỗi ván, cược mỗi ngày, thua mỗi ngày, thời gian chơi (nới phải chờ 7 ngày), tự khóa từ 24 giờ tới vĩnh viễn, máy chủ chặn (`dev/gioihan.js`, `test/gioihan.test.js`). Cứ 60 phút chơi thì nhắc một lần (`dev/nhac-gio.js`). Chưa thấy: giới hạn theo tuần và tháng.
+- **[Xong DEV]** Trang `/toi`: giới hạn cược mỗi ván, cược mỗi ngày, thua mỗi ngày, cược và thua theo tuần, tháng, thời gian chơi (nới phải chờ 7 ngày), tự khóa từ 24 giờ tới vĩnh viễn, máy chủ chặn (`dev/gioihan.js`, `test/gioihan.test.js`). Cứ 60 phút chơi thì nhắc một lần (`dev/nhac-gio.js`).
 - **Đang có:** chưa có công cụ nào cho người chơi. Có "Tự quay (10, 30, 50 lượt, có mức lỗ tự dừng)" ở trò quay (`g/slot.js`, `g/quay.js`).
 - **Thiếu:** giới hạn nạp, giới hạn thua, giới hạn thời gian, nhắc giờ, tạm nghỉ, tự loại trừ, xem tổng đã nạp và thua, tự dừng khi quay tự động tới mức thua đã đặt.
 - **Yêu cầu theo báo về chính sách CGA** ([văn bản](https://gobiernu.cw/wp-content/uploads/2025/05/CGA-responsible-gaming-policy.pdf), chưa mở được; [AGB](https://agbrief.com/news/world/24/02/2025/curacaos-responsible-gambling-overhaul-what-operators-must-know/)) [P]: giới hạn ngày, tuần, tháng; muốn **tăng** phải chờ 7 ngày; tạm nghỉ từ 24 giờ đến 3 tháng; tự loại trừ 1, 3, 5 năm hoặc trọn đời, có hiệu lực ngay. Một trang điều kiện giấy phép lại ghi tối thiểu 6 tháng, nên phải đọc bản gốc.

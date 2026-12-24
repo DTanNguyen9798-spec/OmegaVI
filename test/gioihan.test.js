@@ -210,3 +210,96 @@ test('nang cap dung luc con cuoc Live bi ngat: phan hoan chi tinh la da tra mot 
   app.q('DROP TABLE gh_tra').run(); c.abort(); await app.close(); // du lieu cua ban cu: chua co bang nay
   const m = await mo2(); assert.equal(m.app.q('SELECT hoan FROM lv_cuoc WHERE pid = ?').get(a.id).hoan, 1); assert.equal((await m.goi('GET', 'gioihan', null, a.ck)).json.homNay.lo, 0);
 });
+
+// Dong ho gia van chay: doi gio may chu (cung tien trinh) toi luc can, tra lai khi xong
+function dongHo(t) {
+  const That = Date; let lech = 0;
+  globalThis.Date = class extends That { constructor(...a) { if (a.length) super(...a); else super(That.now() + lech); } static now() { return That.now() + lech; } };
+  t.after(() => { globalThis.Date = That; });
+  return luc => { lech = new That(luc).getTime() - That.now(); };
+}
+const xemGh = async a => (await a.goi('GET', 'gioihan')).json;
+
+test('gioi han cuoc theo tuan, thang: cham dung muc van duoc, qua mot chip thi chan; sang thu Hai, sang mong 1 thi tinh lai', async t => {
+  const toi = dongHo(t); toi('2026-12-31T12:00:00'); const { nguoi } = await mo(t), a = await nguoi('gh_40');
+  assert.equal((await a.dat({ moiTuan: 1000, moiThang: 1500 })).status, 200); assert.equal((await a.tx(400)).status, 200);
+  toi('2027-01-01T00:00:05'); let d = await xemGh(a); // thang moi, tuan cu
+  assert.deepEqual([d.homNay.dat, d.tuan.dat, d.thang.dat, d.tuan.tu, d.thang.tu], [0, 400, 0, '2026-12-28', '2027-01-01']); assert.deepEqual([d.tuan.datTu, d.tuan.loTu, d.thang.datTu], [undefined, undefined, undefined], 'tai khoan moi thi khong thieu so');
+  const chip = a.w().chip; let r = await a.tx(601); assert.equal(r.status, 403); assert.equal(r.json.gioiHan, true); assert.equal(r.json.error, 'Vượt giới hạn cược trong tuần bạn đã đặt: 1.000 chip, tuần này đã cược 400.'); assert.equal(a.w().chip, chip);
+  assert.equal((await a.tx(600)).status, 200); toi('2027-01-03T23:59:30'); assert.equal((await a.tx(10)).status, 403, 'Chu nhat van la tuan cu');
+  toi('2027-01-04T00:00:05'); d = await xemGh(a); assert.deepEqual([d.tuan.dat, d.thang.dat, d.tuan.tu], [0, 600, '2027-01-04']);
+  assert.equal((await a.tx(900)).status, 200); r = await a.tx(10); assert.equal(r.status, 403); assert.equal(r.json.error, 'Vượt giới hạn cược trong tháng bạn đã đặt: 1.500 chip, tháng này đã cược 1.500.');
+  // Siet ap ngay, noi cho 7 ngay
+  d = (await a.dat({ moiThang: 9000, thuaTuan: 700, thuaThang: null })).json; assert.deepEqual([d.muc.moiThang, d.cho.moiThang.gt, d.muc.thuaTuan, d.muc.thuaThang], [1500, 9000, 700, undefined]); assert.ok(d.cho.moiThang.tu - Date.now() > 6 * 864e5);
+  d = (await a.dat({ thuaTuan: null })).json; assert.deepEqual([d.muc.thuaTuan, d.cho.thuaTuan.gt], [700, null]); assert.equal((await a.dat({ thuaThang: 0 })).status, 400);
+  toi('2027-01-11T00:00:00'); d = await xemGh(a); assert.equal(d.muc.moiThang, 1500, 'chua du 7 ngay'); assert.equal((await a.tx(10)).status, 403);
+  toi('2027-01-11T00:01:00'); d = await xemGh(a); assert.deepEqual([d.muc.moiThang, d.muc.thuaTuan, d.cho], [9000, undefined, {}]); assert.equal((await a.tx(10)).status, 200);
+});
+
+// Kho that, dong ho tu dat: thang thua do bai test quyet
+function khoGh(t) {
+  const { openDb, Err } = require('../server.js'), { taoGioiHan } = require('../dev/gioihan.js'), dir = fs.mkdtempSync(path.join(os.tmpdir(), 'omegavi-gh4-')), store = openDb(dir); t.after(() => { store.db.close(); fs.rmSync(dir, { recursive: true, force: true }); });
+  const o = { luc: 0, store, luc0: s => new Date(s).getTime(), toi: s => { o.luc = o.luc0(s); }, moGh: () => o.gh = taoGioiHan({ store, Err, player: (_, f) => f, day: () => new Date(o.luc).toLocaleDateString('sv'), nay: () => o.luc }),
+    nguoi: (ten, tao) => Number(store.q('INSERT INTO players(name, key, salt, hash, w, created, seen) VALUES(?, ?, ?, ?, ?, ?, ?)').run(ten, ten, Buffer.alloc(16), Buffer.alloc(32), '{}', o.luc0(tao), 0).lastInsertRowid),
+    muc: (pid, muc) => o.gh.routes['POST /api/gioihan']({ player: { id: pid }, body: { uid: pid, muc } }) };
+  return o;
+}
+
+test('gioi han thua theo tuan, thang: cong ca cac ngay truoc, chip van do tinh nhu mat, hoan va rut cuoc Live tru dung ngay mo van', async t => {
+  const o = khoGh(t); o.toi('2026-12-30T10:00:00'); const p = o.nguoi('gh_u1', '2026-12-30T09:00:00'), { chan, traVe, nha, ra } = o.moGh(), lo = () => { const r = ra(p); return [r.homNay.lo, r.tuan.lo, r.thang.lo]; };
+  o.muc(p, { thuaTuan: 1000, thuaThang: 1500 });
+  chan(p, 600); traVe(p, 200, o.luc); assert.deepEqual(lo(), [400, 400, 400]);
+  o.toi('2027-01-01T10:00:00'); assert.deepEqual(lo(), [0, 400, 0]);
+  assert.throws(() => chan(p, 601), { message: 'Vượt giới hạn thua mỗi tuần bạn đã đặt: 1.000 chip. Tuần này bạn còn được thua 600 chip, lệnh này có thể thua 601.' });
+  chan(p, 600); assert.deepEqual(lo(), [600, 1000, 600]); assert.throws(() => chan(p, 1), /Tuần này bạn còn được thua 0 chip/); // van con do: tinh nhu mat
+  traVe(p, 900, o.luc); assert.deepEqual(lo(), [-300, 100, -300]); chan(p, 900); assert.deepEqual(lo(), [600, 1000, 600]);
+  // Cuoc Live mo toi Chu nhat, bi ngat, sang thu Hai moi hoan: ve Chu nhat, tuan moi khong duoc thua them
+  traVe(p, 500, o.luc); o.toi('2027-01-03T23:59:50'); const van = o.luc; chan(p, 500); assert.deepEqual(lo(), [500, 1000, 600]);
+  o.toi('2027-01-04T00:00:05'); traVe(p, 300, van); assert.deepEqual(lo(), [0, 0, 300]);
+  // Rut cuoc cua van mo hom truoc, cung tuan: tuan va thang giam, hom nay khong am
+  o.toi('2027-01-05T23:59:50'); const van2 = o.luc; chan(p, 200); assert.equal(ra(p).tuan.dat, 200); o.toi('2027-01-06T00:00:01'); chan(p, 50); nha(p, 200, van2); assert.deepEqual(lo(), [50, 50, 350]); assert.deepEqual([ra(p).homNay.dat, ra(p).tuan.dat], [50, 50]);
+  chan(p, 950); assert.throws(() => chan(p, 1), /thua mỗi tuần/); o.toi('2027-01-11T09:00:00'); // thang con 1500 - 1300 = 200
+  assert.throws(() => chan(p, 201), { message: 'Vượt giới hạn thua mỗi tháng bạn đã đặt: 1.500 chip. Tháng này bạn còn được thua 200 chip, lệnh này có thể thua 201.' }); chan(p, 200); assert.equal(ra(p).thang.lo, 1500);
+  o.toi('2027-02-01T00:00:00'); chan(p, 1000); assert.deepEqual(lo(), [1000, 1000, 1000]);
+  // Tong rat lon khong nem loi so nguyen
+  for (let i = 2; i < 9; i++) o.store.q('INSERT INTO gh_ngay VALUES(?, ?, 9000000000000000, 0, 0)').run(p, `2027-02-0${i}`);
+  o.toi('2027-02-09T00:00:00'); assert.equal(ra(p).thang.lo, 9e15); assert.throws(() => chan(p, 1), { status: 403 });
+});
+
+test('dau tuan la thu Hai, ke ca qua nam va nam nhuan', () => {
+  const { dauKy } = require('../dev/gioihan.js');
+  for (const [d, tuan, thang] of [['2027-01-03', '2026-12-28', '2027-01-01'], ['2027-01-04', '2027-01-04', '2027-01-01'], ['2028-03-01', '2028-02-28', '2028-03-01'], ['2027-03-28', '2027-03-22', '2027-03-01'], ['2027-10-31', '2027-10-25', '2027-10-01']]) assert.deepEqual(dauKy(d), { tuan, thang }, d);
+});
+
+test('nang cap kho cu: thieu so tra cac ngay truoc thi khong tinh thua oan, bao tu ngay nao; mo lai moc khong doi', async t => {
+  const o = khoGh(t); o.toi('2026-12-24T10:00:00'); const cu = o.nguoi('gh_u2', '2026-11-01T09:00:00'), { q, db } = o.store;
+  // Ban cu: co gh_ngay tu 15/12, chua co gh_tra va gh_moc
+  db.exec("CREATE TABLE gh_ngay(pid INTEGER NOT NULL, ngay TEXT NOT NULL, dat INTEGER NOT NULL, ms INTEGER NOT NULL, cuoi INTEGER NOT NULL, PRIMARY KEY(pid, ngay)) WITHOUT ROWID");
+  for (const [d, n] of [['2026-12-15', 1000], ['2026-12-22', 700], ['2026-12-24', 50]]) q('INSERT INTO gh_ngay VALUES(?, ?, ?, 0, 0)').run(cu, d, n);
+  let { ra } = o.moGh(), r = ra(cu);
+  assert.deepEqual(r.tuan, { tu: '2026-12-21', dat: 750, lo: 50, datTu: undefined, loTu: '2026-12-24' }); assert.deepEqual(r.thang, { tu: '2026-12-01', dat: 1750, lo: 50, datTu: '2026-12-15', loTu: '2026-12-24' });
+  const moi = o.nguoi('gh_u3', '2026-12-24T11:00:00'); assert.deepEqual([ra(moi).thang.datTu, ra(moi).thang.loTu], [undefined, undefined]);
+  o.toi('2026-12-26T10:00:00'); ({ ra } = o.moGh()); assert.equal(ra(cu).tuan.loTu, '2026-12-24'); o.gh.chan(cu, 100); assert.equal(ra(cu).tuan.lo, 150);
+  o.toi('2026-12-28T10:00:00'); r = ra(cu); assert.deepEqual([r.tuan.loTu, r.thang.loTu, r.thang.lo], [undefined, '2026-12-24', 150]); o.toi('2027-01-01T10:00:00'); assert.equal(ra(cu).thang.loTu, undefined);
+  // Ban da co gh_tra, chua co gh_moc: so tra ghi ve ngay cu khong bien ngay do thanh du so
+  db.exec('DROP TABLE gh_moc'); q("INSERT INTO gh_tra VALUES(?, '2026-12-02', 5)").run(cu); o.toi('2026-12-29T10:00:00'); r = o.moGh().ra(cu); assert.deepEqual([r.tuan.loTu, r.thang.loTu, r.thang.lo], ['2026-12-29', '2026-12-29', 0]);
+});
+
+test('nang cap giua ngay tu kho chua co bang gioi han nao: lay lai ca so dat lan so tra hom nay, khong thanh dang loi oan', async t => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'omegavi-gh5-')); t.after(() => fs.rmSync(dir, { recursive: true, force: true })); const mo2 = async () => { const m = await mo(t, o => taoDev({ ...o, dir })), dong = m.app.close; let p; m.app.close = () => p ??= dong(); return m; };
+  const m = await mo2(), a = await m.nguoi('gh_41'); for (let i = 0; i < 5; i++) assert.equal((await a.tx(100)).status, 200);
+  const truoc = (await xemGh(a)).homNay; for (const b of ['gh_ngay', 'gh_tra', 'gh_moc']) m.app.q(`DROP TABLE ${b}`).run(); await m.app.close();
+  const m2 = await mo2(), d = (await m2.goi('GET', 'gioihan', null, a.ck)).json; assert.deepEqual([d.homNay.dat, d.homNay.lo, d.thang.lo], [500, truoc.lo, truoc.lo]);
+});
+
+test('gioi han tuan, thang o Casino Live gui song song: khong lenh nao lot qua muc, dung muc van duoc', async t => {
+  const toi = dongHo(t); toi('2026-12-24T12:00:00'); const { nguoi, app } = await mo(t, taoDev, { live: { nhip: { dat: 60000 } } });
+  for (const [i, k] of ['moiTuan', 'moiThang', 'thuaTuan', 'thuaThang'].entries()) {
+    const a = await nguoi('gh_5' + i), c = new AbortController(); t.after(() => c.abort()); await a.goi('POST', 'live/nap', { uid: a.id, ver: a.ver, so: 1000 }); await a.dat({ [k]: 120 });
+    app.q("INSERT INTO gh_ngay VALUES(?, '2026-12-23', 40, 0, 0)").run(a.id); // hom qua
+    await fetch(`http://127.0.0.1:${app.server.address().port}/api/live/nghe?ban=sicbo`, { headers: { cookie: a.ck }, signal: c.signal }); const b = app.casino.ban.sicbo; for (let j = 0; j < 200 && b.pha !== 'dat'; j++) await new Promise(r => setTimeout(r, 10));
+    const l = await Promise.all(Array.from({ length: 6 }, () => a.goi('POST', 'live/dat', { uid: a.id, ban: 'sicbo', ma: crypto.randomUUID(), van: b.van, cua: { tai: 40 } }))), kq = l.map(r => r.status).sort(), d = await xemGh(a), thua = k.startsWith('thua');
+    // Moc cua phan thua doc luc mo may (24/12) nen 40 cua hom qua chi vao tong cuoc
+    assert.deepEqual(kq, thua ? [200, 200, 200, 403, 403, 403] : [200, 200, 403, 403, 403, 403], k); assert.equal(d.homNay.dat, thua ? 120 : 80); assert.equal(app.q('SELECT chip FROM lv_vi WHERE pid = ?').get(a.id).chip, 1000 - d.homNay.dat);
+  }
+});

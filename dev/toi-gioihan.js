@@ -1,11 +1,16 @@
 // Phan "Gioi han choi" cua trang Van cua toi (dev/toi.js bao khi da biet nguoi dang nhap)
 window.addEventListener('toiSanSang', async ({ detail: { uid, api, tao, vi, gio, loi } }) => {
   const o = document.getElementById('gioiHan');
-  const TEN = { moiVan: 'Cược tối đa mỗi ván (chip)', moiNgay: 'Tổng cược tối đa mỗi ngày (chip)', thuaNgay: 'Thua tối đa mỗi ngày (chip)', phutNgay: 'Thời gian chơi tối đa mỗi ngày (phút)' };
+  const TEN = { moiVan: 'Cược tối đa mỗi ván (chip)', moiNgay: 'Tổng cược tối đa mỗi ngày (chip)', moiTuan: 'Tổng cược tối đa mỗi tuần (chip)', moiThang: 'Tổng cược tối đa mỗi tháng (chip)', thuaNgay: 'Thua tối đa mỗi ngày (chip)', thuaTuan: 'Thua tối đa mỗi tuần (chip)', thuaThang: 'Thua tối đa mỗi tháng (chip)', phutNgay: 'Thời gian chơi tối đa mỗi ngày (phút)' };
+  const ngay = s => s.split('-').reverse().join('/'), loLai = n => `${n < 0 ? 'đang lời' : 'đang thua'} ${vi(Math.abs(n))} chip`;
+  // Kho cu thieu so cac ngay dau ky: noi ro tinh tu ngay nao
+  const dongKy = (ten, k) => [tao('p', `${ten} (từ ${ngay(k.tu)}): đã cược ${vi(k.dat)} chip, ${loLai(k.lo)}.`, 'mo'),
+    ...(k.datTu ? [tao('p', `${ten}: số cược chỉ có từ ngày ${ngay(k.datTu)}, các ngày trước không được tính.`, 'mo')] : []), ...(k.loTu ? [tao('p', `${ten}: số thua chỉ tính từ ngày ${ngay(k.loTu)}, các ngày trước máy chủ chưa ghi đủ.`, 'mo')] : [])];
   function ve(d) {
     o.textContent = '';
-    o.append(tao('h2', 'Giới hạn của tôi'), tao('p', `Hôm nay: đã cược ${vi(d.homNay.dat)} chip, ${d.homNay.lo < 0 ? 'đang lời' : 'đang thua'} ${vi(Math.abs(d.homNay.lo))} chip, chơi khoảng ${d.homNay.phut} phút. Siết giới hạn áp ngay; nới hoặc bỏ phải chờ ${d.choMs / 864e5} ngày. Máy chủ chặn đặt thêm, ván đang dở vẫn chơi nốt được. Thời gian tính giữa các lần cược cách nhau không quá 5 phút.`, 'mo'),
-      tao('p', 'Số thua là chip đã đặt trừ chip các ván trả lại trong ngày. Chip trong ván đang dở tính như đã thua cho tới khi ván xong. Nổ hũ, quà và mã không tính là thắng.', 'mo'));
+    o.append(tao('h2', 'Giới hạn của tôi'), tao('p', `Hôm nay: đã cược ${vi(d.homNay.dat)} chip, ${loLai(d.homNay.lo)}, chơi khoảng ${d.homNay.phut} phút. Siết giới hạn áp ngay; nới hoặc bỏ phải chờ ${d.choMs / 864e5} ngày. Máy chủ chặn đặt thêm, ván đang dở vẫn chơi nốt được. Thời gian tính giữa các lần cược cách nhau không quá 5 phút.`, 'mo'),
+      ...dongKy('Tuần này', d.tuan), ...dongKy('Tháng này', d.thang), tao('p', 'Tuần bắt đầu thứ Hai, tháng tính theo lịch, theo giờ máy chủ.', 'mo'),
+      tao('p', 'Số thua là chip đã đặt trừ chip các ván trả lại, tính vào ngày mở ván. Chip trong ván đang dở tính như đã thua cho tới khi ván xong. Nổ hũ, quà và mã không tính là thắng.', 'mo'));
     const f = tao('form'), o2 = {}, cham = new Set(), gui = muc => api('POST', 'gioihan', { uid, muc }).then(ve, loi); // cham: o nguoi choi da go vao
     for (const [k, ten] of Object.entries(TEN)) {
       const l = tao('label', ten), i = tao('input'); i.type = 'number'; i.min = 1; i.step = 1; i.inputMode = 'numeric'; i.value = d.muc[k] ?? ''; i.placeholder = 'không giới hạn';
