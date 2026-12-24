@@ -1735,8 +1735,8 @@ Không có quyền|No tin pèrmit
 Súng và đạn|Arma i munishon
 Bấm Quên mật khẩu ở sảnh.|Primi "Lubidá kontraseña" den e lobby.
 Dùng mã khôi phục được cấp lúc tạo tài khoản, hoặc gửi yêu cầu để người quản lý duyệt.|Usa e kódigo di rekuperashon ku bo a haña ora di krea e kuenta, òf manda un petishon pa un atministradó aprobá.
-Tạo xong sẽ hiện mã khôi phục một lần: chép lại để dùng khi quên mật khẩu.|Despues lo mira un kódigo di rekuperashon un biaha so: skirbié pa ora bo lubidá bo kontraseña.
 Quên mật khẩu?|Bo a lubidá bo kontraseña?
 Có yêu cầu đặt lại mật khẩu tài khoản của bạn.|Tin un petishon pa reset e kontraseña di bo kuenta.
 Xem ngay|Wak awor
+Tạo xong sẽ hiện mã khôi phục một lần: chép lại để dùng khi quên mật khẩu.|Despues lo mira un kódigo di rekuperashon un biaha so: skirbié pa ora bo lubidá bo kontraseña.
 `);

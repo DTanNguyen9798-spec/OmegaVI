@@ -1735,8 +1735,8 @@ Không có quyền|権限がありません
 Súng và đạn|砲と弾
 Bấm Quên mật khẩu ở sảnh.|ロビーで「パスワードを忘れた」を押してください。
 Dùng mã khôi phục được cấp lúc tạo tài khoản, hoặc gửi yêu cầu để người quản lý duyệt.|アカウント作成時に発行された復旧コードを使うか、申請を送って管理者の承認を受けてください。
+Quên mật khẩu?|パスワードをお忘れですか？
+Có yêu cầu đặt lại mật khẩu tài khoản của bạn.|あなたのアカウントのパスワード再設定が申請されました。
+Xem ngay|今すぐ見る
 Tạo xong sẽ hiện mã khôi phục một lần: chép lại để dùng khi quên mật khẩu.|登録後に復旧コードが一度だけ表示されます。パスワードを忘れたときのために書き留めてください。
-Quên mật khẩu?|パスワードをお忘れですか?
-Có yêu cầu đặt lại mật khẩu tài khoản của bạn.|あなたのアカウントのパスワード再設定が申請されています。
-Xem ngay|今すぐ確認
 `);

@@ -1734,9 +1734,9 @@ Không có quyền|无权限
 Đại lý|代理
 Súng và đạn|枪与子弹
 Bấm Quên mật khẩu ở sảnh.|在大厅点击“忘记密码”。
-Dùng mã khôi phục được cấp lúc tạo tài khoản, hoặc gửi yêu cầu để người quản lý duyệt.|使用创建账号时发放的恢复码,或提交申请由管理员审核。
-Tạo xong sẽ hiện mã khôi phục một lần: chép lại để dùng khi quên mật khẩu.|注册完成后恢复码只显示一次:请抄下来,忘记密码时使用。
-Quên mật khẩu?|忘记密码?
+Dùng mã khôi phục được cấp lúc tạo tài khoản, hoặc gửi yêu cầu để người quản lý duyệt.|使用创建账号时发放的恢复码，或提交申请等待管理员批准。
+Quên mật khẩu?|忘记密码？
 Có yêu cầu đặt lại mật khẩu tài khoản của bạn.|有人申请重置您账号的密码。
 Xem ngay|立即查看
+Tạo xong sẽ hiện mã khôi phục một lần: chép lại để dùng khi quên mật khẩu.|注册完成后恢复码只显示一次:请抄下来,忘记密码时使用。
 `);

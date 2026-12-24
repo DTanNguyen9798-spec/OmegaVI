@@ -1733,10 +1733,10 @@ Không có người chơi này|Ce joueur n'existe pas
 Không có quyền|Non autorisé
 Đại lý|Agents
 Súng và đạn|Armes et munitions
-Bấm Quên mật khẩu ở sảnh.|Touchez « Mot de passe oublié » dans le salon.
-Dùng mã khôi phục được cấp lúc tạo tài khoản, hoặc gửi yêu cầu để người quản lý duyệt.|Utilisez le code de récupération reçu à la création du compte, ou envoyez une demande à faire approuver par un administrateur.
-Tạo xong sẽ hiện mã khôi phục một lần: chép lại để dùng khi quên mật khẩu.|Un code de récupération s’affichera une seule fois : notez-le en cas d’oubli du mot de passe.
+Bấm Quên mật khẩu ở sảnh.|Appuyez sur « Mot de passe oublié » dans le lobby.
+Dùng mã khôi phục được cấp lúc tạo tài khoản, hoặc gửi yêu cầu để người quản lý duyệt.|Utilisez le code de récupération remis à la création du compte, ou envoyez une demande à faire approuver par un administrateur.
 Quên mật khẩu?|Mot de passe oublié ?
-Có yêu cầu đặt lại mật khẩu tài khoản của bạn.|Une réinitialisation du mot de passe de votre compte a été demandée.
+Có yêu cầu đặt lại mật khẩu tài khoản của bạn.|Une demande de réinitialisation du mot de passe de votre compte a été faite.
 Xem ngay|Voir maintenant
+Tạo xong sẽ hiện mã khôi phục một lần: chép lại để dùng khi quên mật khẩu.|Un code de récupération s’affichera une seule fois : notez-le en cas d’oubli du mot de passe.
 `);

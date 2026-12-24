@@ -1735,8 +1735,8 @@ Không có quyền|권한이 없습니다
 Súng và đạn|포와 탄약
 Bấm Quên mật khẩu ở sảnh.|로비에서 "비밀번호 찾기"를 누르세요.
 Dùng mã khôi phục được cấp lúc tạo tài khoản, hoặc gửi yêu cầu để người quản lý duyệt.|계정을 만들 때 받은 복구 코드를 사용하거나, 요청을 보내 관리자의 승인을 받으세요.
-Tạo xong sẽ hiện mã khôi phục một lần: chép lại để dùng khi quên mật khẩu.|가입 후 복구 코드가 한 번만 표시됩니다. 비밀번호를 잊었을 때 쓰도록 적어 두세요.
 Quên mật khẩu?|비밀번호를 잊으셨나요?
-Có yêu cầu đặt lại mật khẩu tài khoản của bạn.|회원님 계정의 비밀번호 재설정 요청이 있습니다.
+Có yêu cầu đặt lại mật khẩu tài khoản của bạn.|내 계정의 비밀번호 재설정 요청이 있습니다.
 Xem ngay|지금 보기
+Tạo xong sẽ hiện mã khôi phục một lần: chép lại để dùng khi quên mật khẩu.|가입 후 복구 코드가 한 번만 표시됩니다. 비밀번호를 잊었을 때 쓰도록 적어 두세요.
 `);

@@ -1733,10 +1733,10 @@ Không có người chơi này|Die speler bestaat niet
 Không có quyền|Niet toegestaan
 Đại lý|Agenten
 Súng và đạn|Wapens en munitie
-Bấm Quên mật khẩu ở sảnh.|Tik in de lobby op "Wachtwoord vergeten".
-Dùng mã khôi phục được cấp lúc tạo tài khoản, hoặc gửi yêu cầu để người quản lý duyệt.|Gebruik de herstelcode die je bij het aanmaken van je account kreeg, of stuur een verzoek dat een beheerder goedkeurt.
-Tạo xong sẽ hiện mã khôi phục một lần: chép lại để dùng khi quên mật khẩu.|Daarna zie je één keer een herstelcode: schrijf die op voor als je je wachtwoord vergeet.
+Bấm Quên mật khẩu ở sảnh.|Tik op "Wachtwoord vergeten" in de lobby.
+Dùng mã khôi phục được cấp lúc tạo tài khoản, hoặc gửi yêu cầu để người quản lý duyệt.|Gebruik de herstelcode die je kreeg bij het aanmaken van het account, of stuur een verzoek dat een beheerder goedkeurt.
 Quên mật khẩu?|Wachtwoord vergeten?
-Có yêu cầu đặt lại mật khẩu tài khoản của bạn.|Er is gevraagd om het wachtwoord van je account opnieuw in te stellen.
+Có yêu cầu đặt lại mật khẩu tài khoản của bạn.|Er is een verzoek om het wachtwoord van je account opnieuw in te stellen.
 Xem ngay|Nu bekijken
+Tạo xong sẽ hiện mã khôi phục một lần: chép lại để dùng khi quên mật khẩu.|Daarna zie je één keer een herstelcode: schrijf die op voor als je je wachtwoord vergeet.
 `);

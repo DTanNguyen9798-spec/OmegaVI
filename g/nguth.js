@@ -1735,8 +1735,8 @@ Không có quyền|ไม่ได้รับอนุญาต
 Súng và đạn|ปืนและกระสุน
 Bấm Quên mật khẩu ở sảnh.|กด "ลืมรหัสผ่าน" ที่ล็อบบี้
 Dùng mã khôi phục được cấp lúc tạo tài khoản, hoặc gửi yêu cầu để người quản lý duyệt.|ใช้รหัสกู้คืนที่ได้รับตอนสร้างบัญชี หรือส่งคำขอให้ผู้ดูแลอนุมัติ
-Tạo xong sẽ hiện mã khôi phục một lần: chép lại để dùng khi quên mật khẩu.|เมื่อสร้างบัญชีเสร็จ รหัสกู้คืนจะแสดงครั้งเดียว: จดไว้ใช้เมื่อลืมรหัสผ่าน
 Quên mật khẩu?|ลืมรหัสผ่าน?
 Có yêu cầu đặt lại mật khẩu tài khoản của bạn.|มีคำขอรีเซ็ตรหัสผ่านบัญชีของคุณ
 Xem ngay|ดูเลย
+Tạo xong sẽ hiện mã khôi phục một lần: chép lại để dùng khi quên mật khẩu.|เมื่อสร้างบัญชีเสร็จ รหัสกู้คืนจะแสดงครั้งเดียว: จดไว้ใช้เมื่อลืมรหัสผ่าน
 `);

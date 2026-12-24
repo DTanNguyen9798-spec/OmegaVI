@@ -1735,8 +1735,8 @@ Không có quyền|Nicht erlaubt
 Súng và đạn|Waffen und Munition
 Bấm Quên mật khẩu ở sảnh.|Tippe in der Lobby auf „Passwort vergessen“.
 Dùng mã khôi phục được cấp lúc tạo tài khoản, hoặc gửi yêu cầu để người quản lý duyệt.|Nutze den Wiederherstellungscode, den du beim Erstellen des Kontos erhalten hast, oder sende eine Anfrage, die ein Administrator genehmigt.
-Tạo xong sẽ hiện mã khôi phục một lần: chép lại để dùng khi quên mật khẩu.|Danach wird einmalig ein Wiederherstellungscode angezeigt: Notiere ihn, falls du dein Passwort vergisst.
 Quên mật khẩu?|Passwort vergessen?
-Có yêu cầu đặt lại mật khẩu tài khoản của bạn.|Für dein Konto wurde das Zurücksetzen des Passworts angefordert.
+Có yêu cầu đặt lại mật khẩu tài khoản của bạn.|Es gibt eine Anfrage, das Passwort deines Kontos zurückzusetzen.
 Xem ngay|Jetzt ansehen
+Tạo xong sẽ hiện mã khôi phục một lần: chép lại để dùng khi quên mật khẩu.|Danach wird einmalig ein Wiederherstellungscode angezeigt: Notiere ihn, falls du dein Passwort vergisst.
 `);

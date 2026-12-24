@@ -1733,10 +1733,10 @@ Không có người chơi này|No existe ese jugador
 Không có quyền|Sin permiso
 Đại lý|Agentes
 Súng và đạn|Armas y munición
-Bấm Quên mật khẩu ở sảnh.|Pulsa "Olvidé mi contraseña" en la sala.
+Bấm Quên mật khẩu ở sảnh.|Pulsa «Olvidé mi contraseña» en el lobby.
 Dùng mã khôi phục được cấp lúc tạo tài khoản, hoặc gửi yêu cầu để người quản lý duyệt.|Usa el código de recuperación que recibiste al crear la cuenta o envía una solicitud para que un administrador la apruebe.
-Tạo xong sẽ hiện mã khôi phục một lần: chép lại để dùng khi quên mật khẩu.|Al terminar verás un código de recuperación una sola vez: anótalo por si olvidas la contraseña.
 Quên mật khẩu?|¿Olvidaste tu contraseña?
-Có yêu cầu đặt lại mật khẩu tài khoản của bạn.|Alguien pidió restablecer la contraseña de tu cuenta.
+Có yêu cầu đặt lại mật khẩu tài khoản của bạn.|Hay una solicitud para restablecer la contraseña de tu cuenta.
 Xem ngay|Ver ahora
+Tạo xong sẽ hiện mã khôi phục một lần: chép lại để dùng khi quên mật khẩu.|Al terminar verás un código de recuperación una sola vez: anótalo por si olvidas la contraseña.
 `);

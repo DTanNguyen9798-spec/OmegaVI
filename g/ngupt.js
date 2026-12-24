@@ -1733,10 +1733,10 @@ Không có người chơi này|Esse jogador não existe
 Không có quyền|Sem permissão
 Đại lý|Agentes
 Súng và đạn|Armas e munição
-Bấm Quên mật khẩu ở sảnh.|Toque em "Esqueci a senha" no saguão.
+Bấm Quên mật khẩu ở sảnh.|Toque em "Esqueci a senha" no lobby.
 Dùng mã khôi phục được cấp lúc tạo tài khoản, hoặc gửi yêu cầu để người quản lý duyệt.|Use o código de recuperação recebido ao criar a conta ou envie um pedido para um administrador aprovar.
-Tạo xong sẽ hiện mã khôi phục một lần: chép lại để dùng khi quên mật khẩu.|Ao terminar, um código de recuperação aparece uma única vez: anote-o para usar se esquecer a senha.
 Quên mật khẩu?|Esqueceu a senha?
 Có yêu cầu đặt lại mật khẩu tài khoản của bạn.|Há um pedido para redefinir a senha da sua conta.
 Xem ngay|Ver agora
+Tạo xong sẽ hiện mã khôi phục một lần: chép lại để dùng khi quên mật khẩu.|Ao terminar, um código de recuperação aparece uma única vez: anote-o para usar se esquecer a senha.
 `);
