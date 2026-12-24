@@ -223,7 +223,7 @@ function limiter() {
 
 function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limits = {}, dev = null, noHu = false, live: caiLive = {}, proxy = false, bat2Lop = https, inRa = false, guiNgoai = null } = {}) { // dev: chi dev.js truyen vao
   const store = openDb(dir, !!dev), { q, tx, audit } = store, lim = limiter();
-  const LIM = { register: 10, login: 5, loginIp: 30, loginName: 50, code: 10, codeIp: 40, hai: 8, ip: dev ? Infinity : 6000, nguoi: dev ? Infinity : 900, phienChoi: 10, nghiQt: 60, hanMuc: 2e6, canDuyet: 1e7, baoChinh: 1e7, baoThang: 1e7, baoSai: 200, baoDangKy: 8, ...limits }; // ip, nguoi: so lenh API moi phut; nghiQt: phut
+  const LIM = { register: 10, login: 5, loginIp: 30, loginName: 50, code: 10, codeIp: 40, hai: 8, ip: dev ? Infinity : 6000, nguoi: dev ? Infinity : 900, phienChoi: 10, nghiQt: 60, hanMuc: 2e6, canDuyet: 1e7, baoChinh: 1e7, baoThang: 1e7, baoSai: 200, baoDangKy: 8, trung: 5, trungNgay: 15, ...limits }; // ip, nguoi: so lenh API moi phut; nghiQt: phut
   const MOI = dev ? 'DEV' : 'LIVE'; // co moi truong, hien o trang quan tri, trang Dev va API trang thai
   // Trinh duyet dung chung cookie cho moi cong cua localhost: ban Dev dat ten rieng de khong da phien cua ban Live
   const DUOI = dev ? '_dev' : '', COOKIE = { p: ['ov_choi' + DUOI, '/api', 30 * DAY], a: ['ov_quantri' + DUOI, '/api/admin', DAY / 2] };
@@ -347,9 +347,12 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
       if (PT.tenGia(name)) bad('Tên này dễ nhầm với nhân viên của trang. Chọn tên khác.'); if (PT.matKhauYeu(pass, name)) bad('Mật khẩu này quá dễ đoán. Chọn câu dài hơn.');
       lim.take(`r:${PT.mang(c.ip)}`, LIM.register, 3600000);
       const key = name.toLowerCase(), taken = () => { if (q('SELECT 1 FROM players WHERE key = ?').get(key)) throw new Err(409, 'Tên này đã có người dùng.'); };
-      taken();
-      them.forEach(x => x.kiemMa?.(c));
+      // DEV: kiem captcha TRUOC khi noi ten con hay het (neu sau thi ten con trong duoc hoan luot, do ten khong ton gi).
+      // Moi mang chi duoc nghe "da co nguoi dung" vai lan; het luot thi ten nao cung bi tu choi nhu nhau
       if (dev?.kiemDangKy) try { dev.kiemDangKy(c); } catch (e) { lim.refund(`r:${PT.mang(c.ip)}`); throw e; }
+      const dem = dev ? [[`rt:${PT.mang(c.ip)}`, LIM.trung, 3600000], [`rtn:${PT.mang(c.ip)}`, LIM.trungNgay, DAY]] : [];
+      dem.forEach(a => lim.take(...a)); taken(); dem.forEach(([k]) => lim.refund(k));
+      them.forEach(x => x.kiemMa?.(c));
       const salt = crypto.randomBytes(16), hash = await hashPass(pass, salt);
       return tx(() => {
         taken();
@@ -366,7 +369,7 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
         return Object.assign(full(getPlayer(id)), ...kem);
       });
     }),
-    'POST /api/login': pub(4096, async c => { const p = await login(c, 'p'); q('UPDATE players SET seen = ? WHERE id = ?').run(Date.now(), p.id); return full(p); }),
+    'POST /api/login': pub(4096, async c => { const p = await login(c, 'p'); q('UPDATE players SET seen = ? WHERE id = ?').run(Date.now(), p.id); them.forEach(x => x.thay?.(c, p.id)); return full(p); }),
     'POST /api/logout': pub(1024, c => { endSession(c, 'p'); return {}; }),
     'PUT /api/save': player(65536, c => {
       const old = mine(c), w = cleanW(c.body.w);
@@ -380,14 +383,14 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
     'POST /api/claim': player(4096, c => {
       const p = cfg().promos.find(x => x.id === c.body.id && x.type !== 'code' && live(x));
       if (!p) throw new Err(400, 'Sự kiện này không còn nhận được');
-      return claim(c, p, c.body.moc);
+      const r = claim(c, p, c.body.moc); them.forEach(x => x.thay?.(c, c.player.id)); return r;
     }),
     'POST /api/code': player(4096, c => {
       const code = typeof c.body.code === 'string' ? c.body.code.trim().toUpperCase() : '';
       lim.take(`c:${c.player.id}`, LIM.code, 600000); lim.take(`ci:${PT.mang(c.ip)}`, LIM.codeIp, 600000);
       const p = code && (cfg().promos.find(x => x.type === 'code' && x.code === code && live(x)) || them.map(x => x.timMa?.(code, c)).find(Boolean)); // them: ma cua dai ly, chi DEV
       if (!p) throw new Err(400, 'Mã không đúng hoặc đã hết hạn');
-      const r = claim(c, p); them.forEach(x => x.daDung?.(p, c)); return r;
+      const r = claim(c, p); them.forEach(x => { x.daDung?.(p, c); x.thay?.(c, c.player.id); }); return r;
     }),
     'POST /api/checkin': player(4096, c => {
       if (JSON.parse(c.player.w).day === day()) throw new Err(400, 'Hôm nay bạn đã điểm danh rồi');
@@ -491,7 +494,7 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
   if (dev) { Object.assign(routes, dev.routes({ store, pub, player, playerOf, mine, putW, countPlays, publicCfg, startSession, phatNoHu, lim, skTien, chot: qt.luu, nguon: qt.nguon, admin, getPlayer, ghiNghi, day, phat: qt.phat, bao: pt.bao, casino })); qt.noiDev(); }
   // Phan them chi co o ban DEV: danh sach nam o dev.js (THEM), nen goi LIVE khong nhac toi tep nao cua no. Tung tep tu lo duong, tep tinh va html cua minh
   const them = [];
-  if (dev) for (const m of dev.them) them.push(m.gan({ store, Err, mine, putW, player, pub, admin, getPlayer, reason, lim, qt, cfg, them, playerOf, checkPass, cleanPass, hashPass, LIM })); // khuyenmai.js doc cac phan truoc no qua them
+  if (dev) for (const m of dev.them) them.push(m.gan({ store, Err, mine, putW, player, pub, admin, getPlayer, reason, lim, qt, cfg, them, playerOf, checkPass, cleanPass, hashPass, LIM, bao: pt.bao })); // khuyenmai.js doc cac phan truoc no qua them
   for (const x of them) Object.assign(routes, x.routes);
 
   // --- HTTP ---
@@ -577,8 +580,8 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
     try { out = r.role === 'public' ? await run() : await tx(run); } // viec cho luong phu thi chay sau khi giao dich da dong
     catch (e) {
       if (!e.canDuyet) throw e; // DEV: lenh cong lon da bi huy, ghi lai cho nguoi thu hai duyet
-      const id = tx(() => pt.xinDuyet(c, e.canDuyet));
-      throw new Err(409, `Lệnh cộng lớn: chưa áp dụng, đã ghi chờ người thứ hai duyệt (lệnh #${id}, xem mục Bảo vệ).`, { choDuyet: id });
+      const { id, coNguoi } = tx(() => pt.xinDuyet(c, e.canDuyet));
+      throw new Err(409, `Lệnh cộng lớn: chưa áp dụng, đã ghi chờ người thứ hai duyệt (lệnh #${id}, xem mục Bảo vệ).${coNguoi ? '' : ' Hiện chưa có ai khác đủ quyền duyệt: cần thêm một tài khoản quản trị cho người thứ hai.'}`, { choDuyet: id });
     }
     if (!res.headersSent) send(res, 200, out); // hinh, CSV va duong SSE cua Casino Live tu gui lay
   }

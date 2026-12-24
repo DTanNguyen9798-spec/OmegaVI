@@ -1736,6 +1736,10 @@ Không có người chơi này|沒有此玩家
 Không có quyền|無權限
 Đại lý|代理
 Súng và đạn|槍與子彈
+Bấm Quên mật khẩu ở sảnh.|在大廳點擊「忘記密碼」。
+Dùng mã khôi phục được cấp lúc tạo tài khoản, hoặc gửi yêu cầu để người quản lý duyệt.|使用建立帳號時發放的復原碼，或提交申請等待管理員核准。
+Quên mật khẩu?|忘記密碼？
+Có yêu cầu đặt lại mật khẩu tài khoản của bạn.|有人申請重設您帳號的密碼。
 Chẵn #|雙 #
 Lẻ #|單 #
 # đỏ #|# 紅 #
@@ -1762,9 +1766,6 @@ Dừng khi số dư còn|餘額剩到此數時停止
 Bắn|發射
 Số dư đã tới mức dừng, tự bắn đã tắt|餘額已到停止線,自動射擊已關閉
 : chọn số viên (mặc định #) và mức số dư để dừng, mỗi viên vẫn trừ chip như thường.|:選擇發數(預設 #)和停止餘額;每發仍照常扣籌碼。
-Bấm Quên mật khẩu ở sảnh.|在大廳點擊「忘記密碼」。
-Dùng mã khôi phục được cấp lúc tạo tài khoản, hoặc gửi yêu cầu để người quản lý duyệt.|使用建立帳號時取得的復原碼，或送出申請由管理員審核。
-Quên mật khẩu?|忘記密碼？
-Có yêu cầu đặt lại mật khẩu tài khoản của bạn.|有人申請重設你帳號的密碼。
 Xem ngay|立即查看
+Tạo xong sẽ hiện mã khôi phục một lần: chép lại để dùng khi quên mật khẩu.|註冊完成後復原碼只顯示一次:請抄下來,忘記密碼時使用。
 `);

@@ -1736,6 +1736,8 @@ Không có người chơi này|Diesen Spieler gibt es nicht
 Không có quyền|Nicht erlaubt
 Đại lý|Vertreter
 Súng và đạn|Waffen und Munition
+Bấm Quên mật khẩu ở sảnh.|Tippe in der Lobby auf „Passwort vergessen“.
+Dùng mã khôi phục được cấp lúc tạo tài khoản, hoặc gửi yêu cầu để người quản lý duyệt.|Nutze den Wiederherstellungscode, den du beim Erstellen des Kontos erhalten hast, oder sende eine Anfrage, die ein Administrator genehmigt.
 Chẵn #|Gerade #
 Lẻ #|Ungerade #
 # đỏ #|# rot #
@@ -1762,9 +1764,8 @@ Dừng khi số dư còn|Stoppen bei Guthaben von
 Bắn|Feuern
 Số dư đã tới mức dừng, tự bắn đã tắt|Guthaben hat die Stoppgrenze erreicht, Automatik ist aus
 : chọn số viên (mặc định #) và mức số dư để dừng, mỗi viên vẫn trừ chip như thường.|: Schusszahl (Standard #) und Stopp-Guthaben wählen; jeder Schuss kostet wie gewohnt Chips.
-Bấm Quên mật khẩu ở sảnh.|Tippe in der Lobby auf „Passwort vergessen“.
-Dùng mã khôi phục được cấp lúc tạo tài khoản, hoặc gửi yêu cầu để người quản lý duyệt.|Nutze den Wiederherstellungscode, den du beim Erstellen des Kontos erhalten hast, oder sende eine Anfrage zur Freigabe durch die Verwaltung.
 Quên mật khẩu?|Passwort vergessen?
 Có yêu cầu đặt lại mật khẩu tài khoản của bạn.|Es gibt eine Anfrage, das Passwort deines Kontos zurückzusetzen.
 Xem ngay|Jetzt ansehen
+Tạo xong sẽ hiện mã khôi phục một lần: chép lại để dùng khi quên mật khẩu.|Danach wird einmalig ein Wiederherstellungscode angezeigt: Notiere ihn, falls du dein Passwort vergisst.
 `);

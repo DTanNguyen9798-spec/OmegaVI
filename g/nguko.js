@@ -1736,6 +1736,10 @@ Không có người chơi này|해당 플레이어가 없습니다
 Không có quyền|권한이 없습니다
 Đại lý|에이전트
 Súng và đạn|포와 탄약
+Bấm Quên mật khẩu ở sảnh.|로비에서 "비밀번호 찾기"를 누르세요.
+Dùng mã khôi phục được cấp lúc tạo tài khoản, hoặc gửi yêu cầu để người quản lý duyệt.|계정을 만들 때 받은 복구 코드를 사용하거나, 요청을 보내 관리자의 승인을 받으세요.
+Quên mật khẩu?|비밀번호를 잊으셨나요?
+Có yêu cầu đặt lại mật khẩu tài khoản của bạn.|내 계정의 비밀번호 재설정 요청이 있습니다.
 Chẵn #|짝 #
 Lẻ #|홀 #
 # đỏ #|빨강 #개 #
@@ -1762,9 +1766,6 @@ Dừng khi số dư còn|잔액이 이만큼 남으면 멈춤
 Bắn|발사
 Số dư đã tới mức dừng, tự bắn đã tắt|잔액이 정지 기준에 도달해 자동 발사가 꺼졌습니다
 : chọn số viên (mặc định #) và mức số dư để dừng, mỗi viên vẫn trừ chip như thường.|: 발사 수(기본 #)와 멈출 잔액을 고르세요. 발마다 평소처럼 칩이 듭니다.
-Bấm Quên mật khẩu ở sảnh.|로비에서 비밀번호 찾기를 누르세요.
-Dùng mã khôi phục được cấp lúc tạo tài khoản, hoặc gửi yêu cầu để người quản lý duyệt.|계정을 만들 때 받은 복구 코드를 사용하거나, 관리자 승인을 받도록 요청을 보내세요.
-Quên mật khẩu?|비밀번호를 잊으셨나요?
-Có yêu cầu đặt lại mật khẩu tài khoản của bạn.|계정 비밀번호 재설정 요청이 있습니다.
 Xem ngay|지금 보기
+Tạo xong sẽ hiện mã khôi phục một lần: chép lại để dùng khi quên mật khẩu.|가입 후 복구 코드가 한 번만 표시됩니다. 비밀번호를 잊었을 때 쓰도록 적어 두세요.
 `);

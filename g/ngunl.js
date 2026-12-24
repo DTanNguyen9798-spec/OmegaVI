@@ -1736,6 +1736,8 @@ Không có người chơi này|Die speler bestaat niet
 Không có quyền|Niet toegestaan
 Đại lý|Agenten
 Súng và đạn|Wapens en munitie
+Bấm Quên mật khẩu ở sảnh.|Tik op "Wachtwoord vergeten" in de lobby.
+Dùng mã khôi phục được cấp lúc tạo tài khoản, hoặc gửi yêu cầu để người quản lý duyệt.|Gebruik de herstelcode die je kreeg bij het aanmaken van het account, of stuur een verzoek dat een beheerder goedkeurt.
 Chẵn #|Even #
 Lẻ #|Oneven #
 # đỏ #|# rood #
@@ -1762,9 +1764,8 @@ Dừng khi số dư còn|Stoppen als het saldo is
 Bắn|Vuren
 Số dư đã tới mức dừng, tự bắn đã tắt|Saldo heeft je stopgrens bereikt, automatisch schieten is uit
 : chọn số viên (mặc định #) và mức số dư để dừng, mỗi viên vẫn trừ chip như thường.|: kies het aantal schoten (standaard #) en het stopsaldo; elk schot kost nog steeds chips.
-Bấm Quên mật khẩu ở sảnh.|Tik in de lobby op Wachtwoord vergeten.
-Dùng mã khôi phục được cấp lúc tạo tài khoản, hoặc gửi yêu cầu để người quản lý duyệt.|Gebruik de herstelcode die je kreeg bij het aanmaken van je account, of stuur een verzoek ter goedkeuring door de beheerder.
 Quên mật khẩu?|Wachtwoord vergeten?
 Có yêu cầu đặt lại mật khẩu tài khoản của bạn.|Er is een verzoek om het wachtwoord van je account opnieuw in te stellen.
 Xem ngay|Nu bekijken
+Tạo xong sẽ hiện mã khôi phục một lần: chép lại để dùng khi quên mật khẩu.|Daarna zie je één keer een herstelcode: schrijf die op voor als je je wachtwoord vergeet.
 `);

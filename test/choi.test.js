@@ -634,13 +634,13 @@ test('ban ca: no hu rut mot lan luc keo luoi, tinh tren ca me', async t => {
 
 // Trinh duyet that (g/net.js, g/luoi.js, dev/choi.js) noi vao may chu that; mang.hong: ham quyet dinh mat yeu cau hay mat cau tra loi
 async function trinhDuyet(goi, a, mang, suaMa = s => s) {
-  const L = require('../maychoi.js').nap(), ctx = L('globalThis'), doc = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8'), viec = [];
+  const L = require('../maychoi.js').nap(), ctx = L('globalThis'), doc = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8'), viec = []; let dangCho = 0; // so lenh da gui, trinh duyet chua nhan xong cau tra loi
   ctx.setTimeout = (fn, ms) => { const h = setTimeout(fn, Math.min(ms, 5)); h.unref?.(); return h; }; ctx.clearTimeout = clearTimeout;
   ctx.CustomEvent = class { constructor(t, o) { Object.assign(this, { type: t }, o); } };
   ctx.fetch = async (p, o = {}) => {
     const b = o.body && JSON.parse(o.body), k = mang.hong?.(p, b); if (k === 'di') throw new Error('mat mang');
     if (p.endsWith('/choi')) viec.push(b); if (p.endsWith('/save')) mang.luu = (mang.luu || 0) + 1;
-    const r = await goi(o.method || 'GET', p.replace(/^\/?api\//, ''), b, a.ck); if (k === 've') throw new Error('mat mang');
+    dangCho++; const r = await goi(o.method || 'GET', p.replace(/^\/?api\//, ''), b, a.ck).finally(() => dangCho--); if (k === 've') throw new Error('mat mang');
     return { ok: r.status === 200, status: r.status, json: async () => r.json };
   };
   const nghe = {}; L('document').documentElement = { dataset: { api: '' } }; L('document').addEventListener = (k, f) => { nghe[k] = f; }; L('document').dispatchEvent = L('document').removeEventListener = () => {}; L('document').head = L('document').body;
@@ -649,7 +649,8 @@ async function trinhDuyet(goi, a, mang, suaMa = s => s) {
   // save() cua hop la rong; net.js chi can duoc goi khi luu
   await nghe.DOMContentLoaded(); await new Promise(r => setTimeout(r, 60));
   assert.ok(L('choiMayChu.co()')); L("var luThumb = () => '', luSize = () => {}; PLAY.luoi(); luRun(false); lu.loai = luLoai(); var con = id => ({ sp: lu.loai.find(f => f.id === id), x: 50, y: 50, dead: 0 }); lu.W = 800; lu.H = 500; lu.s = 1; var luCatch = (f, b, win) => { f.dead = 1; }; ");
-  const yen = async () => { for (let i = 0, k = -1; i < 400; i++) { await new Promise(r => setTimeout(r, 15)); if (viec.length === k && L('luChip() === w.chip')) return; k = viec.length; } assert.fail('con treo'); };
+  // Keo luoi khong giu cho chip, nen chip khop chua du: phai doi ca cau tra loi ve (may nang tai thi ve cham)
+  const yen = async () => { for (let i = 0, k = -1; i < 400; i++) { await new Promise(r => setTimeout(r, 15)); if (!dangCho && viec.length === k && L('luChip() === w.chip')) return; k = dangCho ? -1 : viec.length; } assert.fail('con treo'); };
   return { L, viec, yen };
 }
 

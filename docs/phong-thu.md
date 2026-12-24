@@ -83,7 +83,11 @@ Thử lại bất cứ lúc nào: `node --test test/phongthu.test.js` và `node 
   | Xem mức phát chip và báo cáo, ước tính | không | có | có | có |
   | Đổi, hủy hẹn mức phát chip | không | không | có | có |
 
-- **Người thứ hai duyệt (chỉ DEV):** một quản trị cộng từ 10.000.000 chip hay điểm trong một ngày (một lệnh hoặc cộng dồn) thì lệnh làm tổng chạm mức đó không được áp dụng mà nằm chờ ở mục **Bảo vệ**. Người khác (Chủ hoặc Quản lý có quyền làm chính lệnh đó) bấm Duyệt thì mới áp dụng; người xin chỉ rút lại được. Chờ quá 24 giờ thì hết hạn. Tính cả: cộng, chuyển số dư, cấp chip cho máy, tạo tài khoản máy, giao chip đơn chờ. Chưa tính: mức phát tự động, mã khuyến mãi, gói chip, công cụ Dev. Chỉ có một quản trị thì lệnh lớn không ai duyệt được: tạo thêm tài khoản.
+- **Người thứ hai duyệt (chỉ DEV):** một quản trị cộng từ 10.000.000 chip hay điểm trong một ngày (một lệnh hoặc cộng dồn) thì lệnh làm tổng chạm mức đó không được áp dụng mà nằm chờ ở mục **Bảo vệ**. Người khác (Chủ hoặc Quản lý có quyền làm chính lệnh đó) bấm Duyệt thì mới áp dụng; người xin chỉ rút lại được. Chờ quá 24 giờ thì hết hạn. Tính cả: cộng, chuyển số dư, cấp chip cho máy, tạo tài khoản máy, giao chip đơn chờ. Chưa tính: mức phát tự động, mã khuyến mãi, gói chip, công cụ Dev. Món đổi thưởng loại chip cũng chưa tính: người có quyền Quản lý trở lên tạo món giá 1 điểm đổi lấy rất nhiều chip thì không bị hạn mức hay bước duyệt nào chặn (chỉ có nhật ký).
+  - **Chỉ có một quản trị:** lệnh lớn của bạn **không ai duyệt được** và hết hạn sau 24 giờ. Trang Bảo vệ và thông báo lỗi sẽ nói rõ. Cách làm: chạy `node dev.js tao-admin <tên>` cho **một người khác**, để người đó tự đặt mật khẩu, rồi chọn vai trò Chủ hoặc Quản lý ở mục Bảo vệ. Lệnh nhỏ vẫn làm một mình được.
+  - **Đừng tự giữ cả hai tài khoản.** Máy không biết hai tài khoản có cùng một người hay không: ai chạy được lệnh trên máy chủ thì tạo được tài khoản thứ hai rồi tự duyệt, hoặc chia dưới 10 triệu cho mỗi tài khoản. Máy chỉ cảnh báo khi người duyệt vừa được tạo, đặt lại mật khẩu hay đổi vai trò trong 24 giờ.
+  - Mức 10 triệu tính theo từng quản trị, từng ngày lịch: gần 10 triệu trước nửa đêm và gần 10 triệu sau nửa đêm vẫn qua. Lệnh đã được duyệt không cộng vào mức này.
+  - Khi duyệt mà số dư đã đổi khiến lệnh cộng nhiều hơn số đã xin (kiểu "đặt đúng số"), hoặc lệnh đó đã áp dụng rồi, máy từ chối: hãy xin lại.
 - **Nhật ký:** `node server.js --kiem-nhat-ky` in ra "dấu cuối". Chép dấu này ra ngoài mỗi tuần: nếu ai cắt mất đoạn cuối nhật ký thì dấu sẽ khác, còn máy không tự biết được. Người lấy được cả tệp `khoa-bi-mat` thì làm giả được nhật ký.
 - **Cảnh báo** hiện ở mục Bảo vệ và cửa sổ máy chủ. Gửi ra ngoài được qua webhook (`CANH_BAO_URL`), tắt sẵn, xem HUONG-DAN mục 5.
 - **Người chơi** đổi mật khẩu và xóa tài khoản trong menu. Xóa là bỏ tên, số điện thoại, chip; dòng sổ và nhật ký cũ vẫn giữ để đối chiếu, trong đó còn tên cũ.
@@ -91,9 +95,9 @@ Thử lại bất cứ lúc nào: `node --test test/phongthu.test.js` và `node 
 ## Lấy lại mật khẩu (chỉ DEV)
 Không cần email hay SMS. LIVE chưa có.
 - **Mã khôi phục** 20 ký tự, hiện một lần lúc đăng ký, máy chủ chỉ giữ dạng băm, dùng xong đổi mã khác. Đổi mật khẩu thì mã cũ hết hiệu lực; cấp lại ở trang **Quên mật khẩu** (phải gõ mật khẩu).
-- **Mất mã:** khách gửi yêu cầu và giữ mã phiếu. Chỉ **Chủ** duyệt (trang quản trị, **Khôi phục mật khẩu**). Phải chờ 24 giờ; chủ tài khoản thấy báo, hủy được, còn đăng nhập hay chơi thì phiếu không dùng được. "Bị chiếm" thì không chờ và đăng xuất mọi máy.
-- Trang khôi phục trả lời giống nhau dù tên có hay không. **Ô đăng ký vẫn báo "Tên này đã có người dùng"** nên vẫn dò được tên nào đã có.
-- Hở: Chủ duyệt nhầm là mất tài khoản; khách không đăng nhập trong 24 giờ thì không biết có người gửi yêu cầu giả.
+- **Mất mã:** khách gửi yêu cầu và giữ mã phiếu. Chỉ **Chủ** duyệt (trang quản trị, **Khôi phục mật khẩu**). Phải chờ 24 giờ; chủ tài khoản thấy báo, hủy được, còn đăng nhập, chơi (kể cả Casino Live), đổi mật khẩu hay cấp mã mới thì phiếu không dùng được. "Bị chiếm" thì không chờ và đăng xuất mọi máy.
+- Trang khôi phục trả lời giống nhau dù tên có hay không. Ô đăng ký vẫn báo "Tên này đã có người dùng", nhưng trên DEV phải đúng captcha trước và mỗi mạng chỉ được nghe câu đó 5 lần một giờ, 15 lần một ngày; hết lượt thì tên nào cũng bị từ chối như nhau. Đổi nhiều mạng thì vẫn dò được. LIVE chưa có phần này.
+- Hở: Chủ duyệt nhầm là mất tài khoản; khách không đăng nhập trong 24 giờ thì không biết có người gửi yêu cầu giả. Duyệt "bị chiếm" chỉ đăng xuất, không khóa: kẻ đang biết mật khẩu vào lại được và hủy phiếu trước khi khách dùng. Gặp vậy thì khóa tài khoản rồi xử lý tay.
 
 ## Yêu cầu cho phần khác
 **Máy chủ giữ chip** (Đỏ)
@@ -132,7 +136,7 @@ Khi nghi bị xâm nhập: đăng xuất mọi quản trị ở mục Bảo vệ
 
 ## Chưa chặn được
 - Tự sửa chip trên LIVE, cho tới khi khóa ví.
-- Một người nhiều tài khoản trên nhiều mạng; hai người thông đồng.
+- Một người nhiều tài khoản: bản DEV nay **cảnh báo** (trang quản trị, mục Nhiều tài khoản) khi chung trình duyệt, chung mạng kèm dấu hiệu khác, đặt hai cửa đối nhau, hoặc nhiều người được giới thiệu chỉ nhận quà. Quản trị (vai Chủ) khóa thưởng bằng tay, trang không tự trừ chip. **Vẫn lọt:** người đổi cả mạng lẫn trình duyệt, không dùng mã giới thiệu, chỉ đổi mã quà; hoặc chơi vài ván cho có.
 - DDoS lớn nếu không có Cloudflare.
 - Người có quyền trên máy chủ, hoặc máy của quản trị bị nhiễm mã độc.
 - LIVE: lệnh lớn của Chủ không cần người thứ hai duyệt (bản DEV đã cần).

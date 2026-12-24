@@ -1736,6 +1736,8 @@ Không có người chơi này|E hungadó ei no ta eksistí
 Không có quyền|No tin pèrmit
 Đại lý|Agentenan
 Súng và đạn|Arma i munishon
+Bấm Quên mật khẩu ở sảnh.|Primi "Lubidá kontraseña" den e lobby.
+Dùng mã khôi phục được cấp lúc tạo tài khoản, hoặc gửi yêu cầu để người quản lý duyệt.|Usa e kódigo di rekuperashon ku bo a haña ora di krea e kuenta, òf manda un petishon pa un atministradó aprobá.
 Chẵn #|Par #
 Lẻ #|Impar #
 # đỏ #|# kòrá #
@@ -1762,9 +1764,8 @@ Dừng khi số dư còn|Stòp ora saldo ta
 Bắn|Tira
 Số dư đã tới mức dừng, tự bắn đã tắt|Saldo a yega bo límite, tiramentu outomátiko ta pagá
 : chọn số viên (mặc định #) và mức số dư để dừng, mỗi viên vẫn trừ chip như thường.|: skohe kantidat di tiru (standard #) i saldo pa stòp; kada tiru ta kosta chip manera semper.
-Bấm Quên mật khẩu ở sảnh.|Primi Lubidá kontraseña den lobby.
-Dùng mã khôi phục được cấp lúc tạo tài khoản, hoặc gửi yêu cầu để người quản lý duyệt.|Usa e kódigo di rekuperashon ku bo a haña ora di krea e kuenta, òf manda un petishon pa e maneho aprobá.
 Quên mật khẩu?|Bo a lubidá bo kontraseña?
 Có yêu cầu đặt lại mật khẩu tài khoản của bạn.|Tin un petishon pa reset e kontraseña di bo kuenta.
 Xem ngay|Wak awor
+Tạo xong sẽ hiện mã khôi phục một lần: chép lại để dùng khi quên mật khẩu.|Despues lo mira un kódigo di rekuperashon un biaha so: skirbié pa ora bo lubidá bo kontraseña.
 `);

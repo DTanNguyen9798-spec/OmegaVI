@@ -1,20 +1,22 @@
 // Quan tri cua hang chip mo phong: so don, hoan don, khoa mua, gia goi. Moi quyen va phep tinh o may chu (cuahang.js)
-let loc = {};
+let loc = {}, vai = 'chu';
+const lamDuoc = v => vai === 'chu' || v.includes(vai); // chi de an nut, quyen that kiem o may chu (phongthu.js)
 const api2 = (p, b) => api('admin/ch' + p, b);
 async function lam(fn, xong) { try { const r = await fn(); await tai(); bao(typeof xong === 'function' ? xong(r) : xong); } catch (e) { bao(e.message, true); } }
 const lyDo = () => prompt('Lý do (ít nhất 3 ký tự):');
 async function tai() {
   try {
-    const d = await api2('?' + new URLSearchParams(loc)), t = d.tong;
+    vai = (await api('admin/me')).vai ?? vai;
+    const d = await api2('?' + new URLSearchParams(loc)), t = d.tong, ql = lamDuoc(['quanly']), khoa = lamDuoc(['quanly', 'hotro']);
     const nhom = (ten, ds) => `<h2>${ten}</h2>${bang(['Nhóm', 'Đơn', 'Đã giao', 'Đang chờ', 'Đã hoàn', 'Gộp (USD giả lập)', 'Hoàn (USD giả lập)', 'Chip giao', 'Chip thu lại'], ds.map(x => [esc(x.ten), fmt(x.don), fmt(x.giao), fmt(x.cho), fmt(x.hoan), usd(x.gop), usd(x.hoanTien), fmt(x.chip), fmt(x.thu)]), 'Chưa có đơn.')}`;
     $('trang').innerHTML = `<form id="loc" class="hang"><label>Từ <input type="date" name="tu" value="${esc(loc.tu ?? '')}"></label><label>Đến <input type="date" name="den" value="${esc(loc.den ?? '')}"></label><select name="tt"><option value="">Mọi trạng thái</option>${Object.entries(d.ttTen).map(([k, v]) => `<option value="${k}" ${loc.tt === k ? 'selected' : ''}>${esc(v)}</option>`).join('')}</select><input name="q" placeholder="Tên hoặc số đơn" value="${esc(loc.q ?? '')}"><button>Lọc</button></form>
       <div class="card so">${[['Gộp (USD giả lập)', usd(t.gop)], ['Hoàn (USD giả lập)', usd(t.hoanTien)], ['Còn lại (USD giả lập)', usd(t.gop - t.hoanTien)], ['Số đơn đã giao', fmt(t.giao)], ['Người có đơn chưa hoàn', fmt(t.nguoi)], ['Chip giao', fmt(t.chip)], ['Chip thu lại', fmt(t.thu)], ['Chip không thu được', fmt(t.thieu)]].map(([a, b]) => `<div><span>${a}</span><b>${b}</b></div>`).join('')}</div>
       <p class="${d.doiSoat.lech ? 'loi' : 'mo'}">Đối soát toàn bộ: chip theo sổ đơn ${fmt(d.doiSoat.don)}, theo sổ chip ${fmt(d.doiSoat.so)}, lệch ${fmt(d.doiSoat.lech)}.</p>
       <h2>Sổ đơn</h2>${bang(['Đơn', 'Lúc', 'Người chơi', 'Gói', 'Chip', 'USD giả lập', 'Trạng thái', 'Việc'], d.don.map(x => [`#${x.id}`, gio(x.at), esc(x.nguoi ?? '#' + x.pid), esc(x.ten), fmt(x.chip), usd(x.gia), x.tt === 'hoan' ? `Đã hoàn: ${esc(d.ly[x.ly])} (thu ${fmt(x.thu)}${x.thieu ? `, thiếu ${fmt(x.thieu)}` : ''}). ${esc(x.lydo)}` : esc(d.ttTen[x.tt]),
-        x.tt === 'ok' ? `<select data-ly="${x.id}"><option value="">(chọn trường hợp)</option>${Object.entries(d.ly).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join('')}</select> <button data-hoan="${x.id}">Hoàn đơn</button> <button data-khoa="${x.pid}">Khóa mua</button>` : x.tt === 'cho' ? `<button data-duyet="${x.id}">Giả lập: đã trả</button> <button data-huy="${x.id}">Giả lập: hủy</button>` : '']), 'Chưa có đơn.')}
+        x.tt === 'ok' ? `${ql ? `<select data-ly="${x.id}"><option value="">(chọn trường hợp)</option>${Object.entries(d.ly).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join('')}</select> <button data-hoan="${x.id}">Hoàn đơn</button> ` : ''}${khoa ? `<button data-khoa="${x.pid}">Khóa mua</button>` : ''}` : x.tt === 'cho' && ql ? `<button data-duyet="${x.id}">Giả lập: đã trả</button> <button data-huy="${x.id}">Giả lập: hủy</button>` : '']), 'Chưa có đơn.')}
       ${nhom('Theo gói', d.theoGoi)}${nhom('Theo ngày', d.theoNgay)}
-      <h2>Đang khóa mua</h2>${bang(['Người chơi', 'Kiểu', ''], d.khoa.map(x => [esc(x.ten), x.khoaQt ? 'Quản trị khóa' : 'Tự khóa', x.khoaQt ? `<button data-mokhoa="${x.id}">Mở khóa</button>` : '']), 'Không có ai.')}
-      <h2>Gói chip</h2><form id="goi" class="card">${bang(['Mã', 'Tên', 'Giá (USD giả lập)', 'Chip', 'Bán'], d.goi.map(g => [esc(g.id), `<input name="ten" value="${esc(g.ten)}" maxlength="30">`, `<input name="gia" value="${g.gia / 100}" type="number" min="0.01" max="20" step="0.01">`, `<input name="chip" value="${g.chip}" type="number" min="1">`, `<input name="bat" type="checkbox" ${g.bat ? 'checked' : ''}>`]), '')}<div class="hang"><button class="main">Lưu gói</button></div></form>`;
+      <h2>Đang khóa mua</h2>${bang(['Người chơi', 'Kiểu', ''], d.khoa.map(x => [esc(x.ten), x.khoaQt ? 'Quản trị khóa' : 'Tự khóa', x.khoaQt && ql ? `<button data-mokhoa="${x.id}">Mở khóa</button>` : '']), 'Không có ai.')}
+      ${lamDuoc([]) ? `<h2>Gói chip</h2><form id="goi" class="card">${bang(['Mã', 'Tên', 'Giá (USD giả lập)', 'Chip', 'Bán'], d.goi.map(g => [esc(g.id), `<input name="ten" value="${esc(g.ten)}" maxlength="30">`, `<input name="gia" value="${g.gia / 100}" type="number" min="0.01" max="20" step="0.01">`, `<input name="chip" value="${g.chip}" type="number" min="1">`, `<input name="bat" type="checkbox" ${g.bat ? 'checked' : ''}>`]), '')}<div class="hang"><button class="main">Lưu gói</button></div></form>` : ''}`;
     $('loc').onsubmit = e => { e.preventDefault(); loc = Object.fromEntries([...new FormData(e.target)].filter(([, v]) => v)); tai(); };
     const nut = (ten, fn) => document.querySelectorAll(`[data-${ten}]`).forEach(b => b.onclick = () => { const r = lyDo(); if (r !== null) fn(+b.dataset[ten], r); });
     nut('hoan', (don, reason) => lam(() => api2('/hoan', { don, reason, ly: document.querySelector(`[data-ly="${don}"]`).value }), r => `Đã hoàn, thu ${fmt(r.thu)} chip, thiếu ${fmt(r.thieu)}.`));
@@ -22,7 +24,7 @@ async function tai() {
     nut('huy', (don, reason) => lam(() => api2('/cho', { don, reason, duyet: false }), 'Đã hủy đơn.'));
     nut('khoa', (id, reason) => lam(() => api2('/khoa', { id, reason, khoa: true }), 'Đã khóa mua.'));
     nut('mokhoa', (id, reason) => lam(() => api2('/khoa', { id, reason, khoa: false }), 'Đã mở khóa.'));
-    $('goi').onsubmit = e => {
+    if ($('goi')) $('goi').onsubmit = e => {
       e.preventDefault();
       const cot = n => [...e.target.querySelectorAll(`[name="${n}"]`)], [ten, gia, chip, bat] = ['ten', 'gia', 'chip', 'bat'].map(cot);
       lam(() => api2('/goi', { goi: d.goi.map((g, i) => ({ id: g.id, ten: ten[i].value, gia: Math.round(gia[i].value * 100), chip: Number(chip[i].value), bat: bat[i].checked })) }), 'Đã lưu gói.');

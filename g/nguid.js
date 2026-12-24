@@ -1736,6 +1736,10 @@ Không có người chơi này|Pemain itu tidak ada
 Không có quyền|Tidak diizinkan
 Đại lý|Agen
 Súng và đạn|Senjata dan peluru
+Bấm Quên mật khẩu ở sảnh.|Ketuk "Lupa kata sandi" di lobi.
+Dùng mã khôi phục được cấp lúc tạo tài khoản, hoặc gửi yêu cầu để người quản lý duyệt.|Gunakan kode pemulihan yang diberikan saat akun dibuat, atau kirim permintaan untuk disetujui pengelola.
+Quên mật khẩu?|Lupa kata sandi?
+Có yêu cầu đặt lại mật khẩu tài khoản của bạn.|Ada permintaan untuk mengatur ulang kata sandi akun Anda.
 Chẵn #|Genap #
 Lẻ #|Ganjil #
 # đỏ #|# merah #
@@ -1762,9 +1766,6 @@ Dừng khi số dư còn|Berhenti saat saldo tinggal
 Bắn|Tembak
 Số dư đã tới mức dừng, tự bắn đã tắt|Saldo mencapai batas berhenti, tembak otomatis mati
 : chọn số viên (mặc định #) và mức số dư để dừng, mỗi viên vẫn trừ chip như thường.|: pilih jumlah tembakan (bawaan #) dan saldo untuk berhenti; tiap tembakan tetap memakai chip.
-Bấm Quên mật khẩu ở sảnh.|Ketuk Lupa kata sandi di lobi.
-Dùng mã khôi phục được cấp lúc tạo tài khoản, hoặc gửi yêu cầu để người quản lý duyệt.|Gunakan kode pemulihan yang diberikan saat akun dibuat, atau kirim permintaan untuk disetujui pengelola.
-Quên mật khẩu?|Lupa kata sandi?
-Có yêu cầu đặt lại mật khẩu tài khoản của bạn.|Ada permintaan untuk mengatur ulang kata sandi akunmu.
 Xem ngay|Lihat sekarang
+Tạo xong sẽ hiện mã khôi phục một lần: chép lại để dùng khi quên mật khẩu.|Setelah akun dibuat, kode pemulihan tampil satu kali: catat untuk dipakai jika lupa kata sandi.
 `);

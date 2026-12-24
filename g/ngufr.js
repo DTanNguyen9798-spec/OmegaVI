@@ -1736,6 +1736,10 @@ Không có người chơi này|Ce joueur n'existe pas
 Không có quyền|Non autorisé
 Đại lý|Agents
 Súng và đạn|Armes et munitions
+Bấm Quên mật khẩu ở sảnh.|Appuyez sur « Mot de passe oublié » dans le lobby.
+Dùng mã khôi phục được cấp lúc tạo tài khoản, hoặc gửi yêu cầu để người quản lý duyệt.|Utilisez le code de récupération remis à la création du compte, ou envoyez une demande à faire approuver par un administrateur.
+Quên mật khẩu?|Mot de passe oublié ?
+Có yêu cầu đặt lại mật khẩu tài khoản của bạn.|Une demande de réinitialisation du mot de passe de votre compte a été faite.
 Chẵn #|Pair #
 Lẻ #|Impair #
 # đỏ #|# rouges #
@@ -1762,9 +1766,6 @@ Dừng khi số dư còn|Arrêter quand le solde est à
 Bắn|Tirer
 Số dư đã tới mức dừng, tự bắn đã tắt|Le solde a atteint votre seuil, tir auto désactivé
 : chọn số viên (mặc định #) và mức số dư để dừng, mỗi viên vẫn trừ chip như thường.| : choisissez le nombre de coups (# par défaut) et le solde d'arrêt ; chaque coup coûte toujours des jetons.
-Bấm Quên mật khẩu ở sảnh.|Appuie sur « Mot de passe oublié » dans le hall.
-Dùng mã khôi phục được cấp lúc tạo tài khoản, hoặc gửi yêu cầu để người quản lý duyệt.|Utilise le code de récupération reçu à la création du compte, ou envoie une demande à faire approuver par le gestionnaire.
-Quên mật khẩu?|Mot de passe oublié ?
-Có yêu cầu đặt lại mật khẩu tài khoản của bạn.|Une demande de réinitialisation du mot de passe de ton compte est en cours.
 Xem ngay|Voir maintenant
+Tạo xong sẽ hiện mã khôi phục một lần: chép lại để dùng khi quên mật khẩu.|Un code de récupération s’affichera une seule fois : notez-le en cas d’oubli du mot de passe.
 `);

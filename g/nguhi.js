@@ -1767,4 +1767,5 @@ Dùng mã khôi phục được cấp lúc tạo tài khoản, hoặc gửi yêu
 Quên mật khẩu?|पासवर्ड भूल गए?
 Có yêu cầu đặt lại mật khẩu tài khoản của bạn.|आपके खाते का पासवर्ड रीसेट करने का अनुरोध आया है।
 Xem ngay|अभी देखें
+Tạo xong sẽ hiện mã khôi phục một lần: chép lại để dùng khi quên mật khẩu.|खाता बनने के बाद रिकवरी कोड एक ही बार दिखेगा: पासवर्ड भूलने पर काम आएगा, इसे लिख लें।
 `);

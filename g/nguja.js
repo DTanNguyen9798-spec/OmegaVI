@@ -1736,6 +1736,10 @@ Không có người chơi này|そのプレイヤーはいません
 Không có quyền|権限がありません
 Đại lý|代理店
 Súng và đạn|砲と弾
+Bấm Quên mật khẩu ở sảnh.|ロビーで「パスワードを忘れた」を押してください。
+Dùng mã khôi phục được cấp lúc tạo tài khoản, hoặc gửi yêu cầu để người quản lý duyệt.|アカウント作成時に発行された復旧コードを使うか、申請を送って管理者の承認を受けてください。
+Quên mật khẩu?|パスワードをお忘れですか？
+Có yêu cầu đặt lại mật khẩu tài khoản của bạn.|あなたのアカウントのパスワード再設定が申請されました。
 Chẵn #|丁 #
 Lẻ #|半 #
 # đỏ #|赤#つ #
@@ -1762,9 +1766,6 @@ Dừng khi số dư còn|停止する残高
 Bắn|発射
 Số dư đã tới mức dừng, tự bắn đã tắt|残高が停止ラインに達したため、自動射撃をオフにしました
 : chọn số viên (mặc định #) và mức số dư để dừng, mỗi viên vẫn trừ chip như thường.|:発射数(初期値 #)と停止する残高を選びます。1発ごとに通常どおりチップがかかります。
-Bấm Quên mật khẩu ở sảnh.|ロビーの「パスワードを忘れた」を押してください。
-Dùng mã khôi phục được cấp lúc tạo tài khoản, hoặc gửi yêu cầu để người quản lý duyệt.|アカウント作成時に発行された復旧コードを使うか、管理者の承認を受けるための申請を送ってください。
-Quên mật khẩu?|パスワードを忘れましたか？
-Có yêu cầu đặt lại mật khẩu tài khoản của bạn.|あなたのアカウントのパスワード再設定の申請があります。
 Xem ngay|今すぐ見る
+Tạo xong sẽ hiện mã khôi phục một lần: chép lại để dùng khi quên mật khẩu.|登録後に復旧コードが一度だけ表示されます。パスワードを忘れたときのために書き留めてください。
 `);
