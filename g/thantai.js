@@ -61,8 +61,14 @@ PLAY.thantai = (msg = 'Chọn mức rồi quay', duong = []) => {
   onStake(() => PLAY.thantai(msg, duong));
   $('act').onclick = () => {
     if (!pay(stake)) return PLAY.thantai(need);
-    const v = tnVan(stake), bet = stake, net = v.total - bet, trung = v.he.map((h, i) => h ? i : -1).filter(i => i >= 0);
+    const v = tnVan(stake), bet = stake;
     settle('thantai', bet, v.total);
+    tnDien(v, bet);
+  };
+};
+// Dien lai mot van da chot: dung chung voi van do may chu rut (dev/choi.js)
+function tnDien(v, bet) {
+    const net = v.total - bet, trung = v.he.map((h, i) => h ? i : -1).filter(i => i >= 0);
     tnCu.grid = v.grid;
     PLAY.thantai(`${trung.length ? `${trung.length} đường trúng` : 'Chưa trúng'}. ${outcome(net)}`, trung);
     hdChip(hdChon(), '.tn-may', { n: 3, ms: 260, nay: false });
@@ -72,8 +78,7 @@ PLAY.thantai = (msg = 'Chọn mức rồi quay', duong = []) => {
       hdChip('.tn-may', HD_VI, { n: 8 });
     });
     if (!hdTat()) [0, 1, 2].forEach(c => hdSau(480 + c * 250, () => { window.sfx?.('stop', c); hdRung('.tn-may', 4, 160); }));
-  };
-};
+}
 
 ART.thantai = () => halo(80, 58, 80) + [['nen', 2, 66, 62], ['coc', 96, 66, 62]].map(([k, x, y, s]) => `<g transform="translate(${x} ${y}) scale(${s / 100})">${TN_HINH[k]}</g>`).join('')
   + `<g transform="translate(30 4)">${TN_HINH.than}</g>` + coin(62, 114, 12) + coin(98, 116, 10, 14) + spark(24, 28, 8) + spark(140, 22, 9);

@@ -36,7 +36,7 @@ Quy ước: **[Thấy]** có trong ảnh. **[Suy đoán]** suy từ ảnh. **[Đ
 | Hiệp sĩ đen lửa tím | MAX x100 |
 | Rồng ba đầu | MAX x150 (chữ bị che một phần) |
 
-- [Thấy] Một phao ở d1 ghi khoảng "x9..", bị vụ nổ che, có thể là loại chưa ghi nhận.
+- [Thấy] Một phao ở d1 ghi "MAX x9?", chữ số cuối bị đồng xu che (có thể là x90): thêm một mục tiêu loại MAX chưa ghi nhận.
 - [Thấy] Có phao rương phát sáng (c1), không thấy hệ số.
 - [Thấy] Người khác ở mức 400: hạ khổng lồ xanh lam được 12.000 (bằng x30), khổng lồ xanh lục được 18.000 (bằng x45). Hai số này khớp khoảng ghi trên phao.
 - [Suy đoán] Khoảng hệ số là tiền thưởng cơ bản, "x5 bạo thưởng" là cơ hội nhân thêm. Điều kiện: **chưa rõ**.
@@ -181,3 +181,26 @@ Tên làm việc: "Hội Làng Bên Sông". Bè tre chở **con rối nước v�
 7. Chuỗi trúng → hạ → nổ, khung 100 ms trở xuống.
 8. Hình pháo ở mức 1.000-2.000 và trên 7.000.
 9. Màn dọc trên điện thoại.
+
+---
+
+## Bổ sung 24/12/2026
+
+Nguồn: xem lại chuỗi b, d và 4 ảnh mới trong `anh/boom-legend/` (sảnh và tranh giới thiệu).
+
+- [Thấy] Nhịp bắn khoảng 4,4-5,1 viên/s, mỗi viên 400. Ở d1-d3 số dư là 761.682, 760.882, 760.082: mỗi khung 2 viên.
+- [Thấy] Phao trôi khoảng 4,5% bề ngang/s, tức 21-22 s qua hết màn; hai hàng ngược chiều. Rồng ba đầu, hiệp sĩ đen và rương nằm giữa hai hàng.
+- [Thấy] Yêu tinh bị trúng sáng viền rồi bay lên suốt b1-b3 (trên 0,9 s).
+- [Thấy, tranh giới thiệu] Cá sấu phá băng trên sông tuyết, có số 88,888: xác nhận có hình nền tuyết trong tranh. Trong bàn thật có nền này không: chưa rõ. Số trong tranh không phải bảng trả thưởng.
+
+## So với bản OmegaVI đang có
+
+Phần chung ở `jackpot-fishing.md` mục 11. Đã mượn xong hai ý hay nhất: hệ số trên mục tiêu, và kính nứt khi bắt cá lớn (chỉ ở `mientay`, từ x20).
+
+| Còn thiếu hoặc khác | Bản mình hiện nay | Nên làm | Độ khó | Mức |
+|---|---|---|---|---|
+| Hệ số trên mọi mục tiêu | nhãn chỉ có từ x12 | hiện thêm nhãn cho con đang ngắm hoặc đang khóa, không hiện hết cho đỡ rối | Dễ | B |
+| Hai hàng ngược chiều | chưa có | dùng làm một đội hình trong đợt cá (mục 11, việc 6) | Dễ | A, làm cùng đội hình |
+| Kính nứt | chỉ Miền Tây | dùng cho trùm ở các vùng khác, mỗi vùng một kiểu (băng rạn ở `bangcuc`); tắt khi giảm chuyển động | Dễ | B |
+| Khoảng hệ số, "x5 bạo thưởng" | hệ số cố định | không làm lúc này: khó hiểu hơn và phải ghi thêm xác suất | Vừa | C |
+| Bàn bắn trên sông làm trò riêng | chưa có | phải dựng nhiều nhân vật mới, để sau | Khó | C |

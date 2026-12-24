@@ -40,7 +40,8 @@ Ba thứ tạo cảm giác "game xịn" theo thứ tự tác động:
 
 - **Họ:** mỗi loài một cặp màu tương phản, nhận ra được từ xa: đỏ với kem, xanh với vàng, tím với cam. Cá trùm gần như luôn là vàng kim.
 - **Mình thiếu:** nhiều loài cùng tông xanh dương, chìm vào nước.
-- **Sửa:** loài mới dùng cặp màu chưa có; nền nhạt lại để không tranh màu.
+- **Hướng mới (chủ dự án chốt 24/12/2026, thay hướng "tối, tả thực" về màu):** cá sặc sỡ, bão hòa cao; mỗi loài một cặp màu tương phản, viền tối, nhận ra từ xa. Giữ dáng và giải phẫu đang có.
+- **Sửa:** `assets/generated/nguon/mauca.py` tô lại cả năm vùng, bảng cặp màu từng loài nằm đầu tệp; nền giữ trầm để không tranh màu. *Đã làm.*
 
 ## 6. Cỡ cá (A)
 
@@ -156,13 +157,14 @@ Cả năm dùng chung một engine và cùng bảng hệ số, tỉ lệ bắt, 
 | x70 | Cá mập | Nghê biển | Ba ba núi | Cá voi sát thủ | Tàu ngầm vàng |
 | x150 | Rồng biển | Rùa rồng | Cá sấu chúa | Cá voi lưng gù | Thủy quái |
 
-## Hướng mỹ thuật cho người lớn (thay phần tả mắt to, màu kẹo ở trên)
+## Hướng mỹ thuật cho người lớn (thay phần tả mắt to ở trên)
 
-Chủ dự án chê bộ cá đầu tiên giống trò con nít. Hướng mới:
+Chủ dự án chê bộ cá đầu tiên giống trò con nít. Hướng mới về dáng và giải phẫu như dưới đây; riêng **màu** thì từ 24/12/2026 chủ dự án muốn sặc sỡ, không còn "tối, tả thực":
 
+- **Màu:** bão hòa cao, mỗi loài một cặp màu tương phản, viền tối (xem mục 5).
 - **Dáng:** giải phẫu cá thật, thân thon, khe mang và nắp mang rõ, hàm lộ răng. Không tròn mập.
 - **Mắt:** nhỏ, dẹt, nằm sâu dưới xương mày; cá dữ có con ngươi khe dọc. Bỏ đốm sáng to và mí dày.
-- **Bề mặt:** vảy và vân chạm nổi thật, khe tối, cạnh sáng. Cá hệ số cao dùng vàng đúc, ngọc sẫm và son, phản chiếu gắt.
+- **Bề mặt:** vảy và vân chạm nổi thật, khe tối, cạnh sáng. Cá hệ số cao ưu tiên vàng kim, phản chiếu gắt.
 - **Ánh sáng:** phòng tối, vài dải đèn sáng gắt, viền sáng mạnh từ phía sau.
 - **Trùm:** dáng tượng chạm khắc Á Đông: bờm nhiều lớp, sừng, nanh cong, mắt sâu.
 - **Nền:** sâu và tối, chỉ sáng một vùng giữa để cá nổi lên.

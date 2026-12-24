@@ -43,14 +43,19 @@ PLAY.vongquay = (msg = 'Chọn mức rồi quay', tu = vqGoc) => {
     if (!pay(stake)) return PLAY.vongquay(need);
     const i = rnd(VQ_HE.length), he = VQ_HE[i], bet = stake, back = tron(bet * he), net = back - bet;
     settle('vongquay', bet, back);
+    vqDien(i, bet, back);
+  };
+};
+// Dien lai mot van da chot: dung chung voi van do may chu rut (dev/choi.js)
+function vqDien(i, bet, back) {
+    const he = VQ_HE[i], net = back - bet;
     // Quay them du 5 vong roi dung giua o i
     const cu = vqGoc % 360;
     vqGoc = 1800 + (360 - i * VQ_O) % 360;
     vqCu = { i, he };
     PLAY.vongquay(`Ô x${vqSo(he)}. ${outcome(net)}`, cu);
     reveal(VQ_MS, 'vongquay', net, bet);
-  };
-};
+}
 
 // Hinh o sanh: banh xe 12 mui va kim
 ART.vongquay = () => halo(80, 60, 80) + '<circle cx="80" cy="66" r="52" fill="url(#gGold)"/><circle cx="80" cy="66" r="47" fill="#6e0f18"/>'

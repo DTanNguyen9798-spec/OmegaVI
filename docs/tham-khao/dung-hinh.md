@@ -196,7 +196,8 @@ Chưa commit (agent không chạy git). Không dựng Blender mới.
 
 - Xong: cảnh động trong `g/sanhsong.js` dùng hình trong trò (đầu rồng, hổ và lá bài mới; quân hai mặt; khay gỗ 5 ô; hai nút Cao/Thấp; bảng sao, bi thủy tinh, hệ số mức Vừa). Lớp tĩnh `*/lop/o_*.webp` ghép bằng `assets/generated/nguon/o_sanhmoi.js`, khai ở `g/anh.js`; bỏ kiểu `hamt, hamp, raut, raup` trong `g/anh.css`.
 - `node --test` trừ `live.test.js`: 403 đạt, 0 trượt. Ảnh thử 375x667 và 1280x720.
-- Còn thiếu: băng quảng cáo Rồng Hổ (khung rộng) vẫn là cảnh rồng đấu hổ cũ (`longho/lop/chien0..2`); hình cũ không còn dùng ở ô chưa xóa; chưa thử trên điện thoại thật.
+- Bổ sung: băng quảng cáo Rồng Hổ đã đổi sang cùng cảnh đầu rồng, đầu hổ, lá bài mới; bỏ mã cảnh giao chiến và sửa `test/sanhsong.test.js`.
+- Còn thiếu: `longho/lop/chien0..2`, `nguon/rongho` và hình ô cũ không còn dùng, chưa xóa; chưa thử trên điện thoại thật.
 
 ## Bắn cá: cua đồng riêng cho Sông Nước Miền Tây (viet-script, 24/12/2026, chưa commit)
 
@@ -206,3 +207,54 @@ Chưa commit (agent không chạy git). Không dựng Blender mới.
 - Ảnh thử `thu-dung\jackpot-fishing\game-mientay-*.png` (1280x720, 390x844; vài con được ép ra giữa màn để chụp).
 - `node --test` trừ `live.test.js`: 403 đạt, 0 trượt.
 - Còn thiếu: chưa thử trên điện thoại thật.
+
+## Diều Gặp Gió: hình mới diều, nền trời, đứt dây (dung-hinh, 24/12/2026, chưa commit)
+
+- Diều sáo cánh trăng khuyết (trống đồng, ba ống sáo): `nguon/dieu_sao.py` (bpy, 48 khung) ra `dieu/lop/dv_dieu.webp`. Mây, ngân hà, trăng, làng ven sông: `nguon/dieu_canh.py` (numpy) ra `dv_may0..2, dv_sao, dv_trang, dv_lang`.
+- `g/bay.js`: dải lụa, cuộn dây, đứt dây (lóe sáng, sợi toé, dây quật về, diều nhào lộn). Chỉ hiển thị; không đổi luật, hệ số, thời điểm thu, chip. `g/bay.css`, `g/anh.js`, `g/sanhsong.js` không đổi.
+- `node --test` 418 đạt, 0 trượt. Ảnh thử 375x667 và 1280x720: `thu-dung\dieu\`.
+- Còn thiếu: ô sảnh vẫn dùng diều cũ (`g/sanhsong.js`, `g/anh.js`); chưa thử điện thoại thật; chưa đo độ mượt ở mức đồ hoạ Nhẹ.
+
+## Baccarat: huy hiệu điểm, ô bài, vén bài, biển kết quả (dung-hinh, 24/12/2026, chưa commit)
+
+- Đã có từ trước (không làm lại): bàn tím, lưng bài và J Q K, vén góc, lá thứ ba nằm ngang, bảng cầu.
+- Mới: huy hiệu điểm Con xanh / Cái đỏ và biển kết quả CON THẮNG / CÁI THẮNG / HÒA dựng Blender (`nguon/baccarat_bien.py`, ra `baccarat/lop/bien_*.webp`, `diem_*.webp`); hai ô bài ghi tên trên nỉ lúc chờ; lá đang vén nhấc lên, phóng 1,5 lần, có hào quang (tắt khi máy đặt giảm chuyển động).
+- Ghép: khối Baccarat trong `g/ban.css` (chỉ bộ chọn `.g-baccarat`), 1 dòng trong `PLAY.baccarat` của `g/ban.js`. Không đổi luật, hệ số, chip; không sửa `anh.js`, `sanhsong.js`.
+- Ảnh thử `thu-dung\baccarat\` (1280x720, 375x667).
+- Còn thiếu: chế độ Nhanh và bàn lục "chơi một mình", 4 cửa phụ (đụng luật, không làm); chưa thử trên điện thoại thật.
+
+## Bàn Tiến Lên và Xì Dách (dung-hinh, 24/12/2026, chưa commit)
+
+- Xong: bàn nỉ Blender ngang và dọc cho hai trò, đèn lồng và vành ghế (`assets/generated/nguon/banbai.py`); Tiến Lên (cả Đếm Lá dùng chung bàn) dùng bộ bài mới, nhãn "Báo 1"; Xì Dách có bàn riêng, ghế nhà cái và ghế mình, vòng cược, nhãn Quắc / Xì dách / Dừng. Ảnh thử `thu-dung\ban-bai\` (375x667, 1280x720, 844x390).
+- Tệp: `g/tienlen.js`, `g/tienlen.css`, `g/xidach.css` (mới), `tienlen/lop/{ban_ngang,ban_doc,den,vanh}.webp`, `xidach/lop/{ban_ngang,ban_doc}.webp`. Tệp dùng chung: `games.js` chỉ khối `PLAY.xidach` và hàm `xdLa` ngay trên; `index.html` thêm một dòng nạp `g/xidach.css`.
+- Không đổi luật, hệ số, chip, máy chơi (Q7, Q8 giữ luật đang chạy).
+- `node --test` trừ `live.test.js`: 407 đạt, 1 trượt (`anh.test.js` thiếu `dieu/lop/o_canh.webp`, việc đang làm dở của trò khác).
+- Còn thiếu: người chia hình người cho Xì Dách (A/B, chưa dựng); ô sảnh hai trò vẫn hình cũ; thẻ chọn bàn (không có trong luồng hiện tại); Tiến Lên 375x667 cuộn 28 px lúc đang đánh (chỉ dòng "Luật chơi"); chưa thử trên điện thoại thật.
+
+## Ô sảnh Diều Gặp Gió (dung-hinh, 24/12/2026)
+
+Chưa commit. Ô sảnh và băng quảng cáo dùng cảnh mới (hoàng hôn, làng ven sông, mây, diều sáo `dv_*`): `g/sanhsong.js`, `g/anh.js`; lớp `dieu/lop/o_{dieu,canh,may,kite}.webp` ghép bằng `nguon/o_sanhmoi.js`. `node --test` trừ `live.test.js`: 408 đạt. Hình cũ `dieu/lop/dieu, duoi, may1, may2` chưa xóa.
+
+## Bắn cá: tô lại màu cả năm vùng (viet-script, 24/12/2026, chưa commit)
+
+- Hậu kỳ, không dựng lại Blender: `assets/generated/nguon/mauca.py` tô lại 52 dải ảnh cá theo bảng `VUNG` ở đầu tệp (màu thân `a`, màu vây/càng/hoa văn `b`), tăng bão hòa, viền tối. Khung, cỡ ảnh, `LU_ANH`, vùng trúng đạn không đổi.
+- Lệnh: `D:\Code\OMEGAVI-bl\Scripts\python.exe assets\generated\nguon\mauca.py D:\Code\OMEGAVI-thamkhao\goc-ca [vùng ...] [--loai a,b] [--thu <thư mục ra>]`. Mặc định 3 tiến trình (`SO=`), nên đặt `OMP_NUM_THREADS=1`.
+- `goc-ca\` giữ ảnh màu cũ, đừng xóa: script luôn làm từ đó nên chạy lại không chồng màu. Dựng lại loài nào bằng Blender thì chạy lại script cho loài đó; ảnh mới tự thành ảnh gốc.
+- Ảnh trước (trên) và sau (dưới): `thu-dung\jackpot-fishing\mau\so-<vùng>.png`; màn dọc `doc-sau.png`. Cá được xếp cố định để so, không phải mật độ thật.
+- `node --test` trừ `live.test.js`: 413 đạt, 0 trượt.
+- Còn thiếu: ô sảnh (`ca1..ca5.webp`) và hình vẽ tay dự phòng `LU_ART` vẫn màu cũ; quầng `q` giữ màu cũ; chưa thử trên điện thoại thật.
+
+## Bắn cá: cá chết nổ mạnh, sóng nước, sảnh, pháo (24/12/2026, chưa commit)
+
+Sửa `g/luoi.js`, thêm câu trong `g/en.js`, thêm test trong `test/luoi.test.js`. Không dựng Blender, mọi hình vẽ bằng canvas. Áp cho cả năm vùng.
+
+- Cá chết: chớp trắng, vòng sóng, mảnh sáng, khói theo ba cỡ, xu trào ra rồi gom về súng. x20 đến x45: huy hiệu nhỏ cạnh súng. Trên x45 và mẻ đang lãi: vòng hào quang lớn tại chỗ bắt, số đếm lên; mẻ đang lỗ thì vẫn huy hiệu nhỏ. Bỏ bảng khiên giữa bàn. Số thắng gần nhau trong 0,4 giây gộp lại; số của Máy nhỏ và mờ.
+- Giảm chuyển động: không rung, chớp, khói, mảnh, xu; vòng đứng yên, hiện số cuối. Mức Nhẹ: nửa số mảnh và khói, một lớp sóng.
+- Sóng nước: 20 ô mạng sáng hòa vào nhau (`luMang`, `luMangVe`), độ đậm ở `LU_VUNG[].song`.
+- "Vị trí của bạn": 6 giây hoặc tới viên đầu.
+- Sảnh: `window.mucSanh(id)`, không có thì Sảnh Thường 100/500, Sảnh Lớn 1.000/5.000. `id` là id từng vùng: luoi, longcung, bangcuc, mientay, vucsau.
+- Súng thường mọi mức cùng nhịp 24 ms. Pháo: `window.phaoCa(id)`, phí nằm trong `L.bet` và `L.phi`, có hỏi lại trước khi trừ, rời bàn là mất.
+- Sửa kèm: dòng giảm giật súng (`lu.kick`) bị nuốt vào chú thích nên súng không hồi về, nay chạy lại.
+- Ảnh trong `thu-dung\jackpot-fishing\`: `no-truoc.jpg`, `no-sau.jpg`, `no-sau-doc.jpg`, `no-sau-nhe-giam-chuyen-dong.jpg`, `ban-sanh-phao-ngang.jpg`, `phao-xac-nhan-390x844.png`, `ban-844x390.png`.
+- Test cả bộ trừ `live.test.js`: 413 đạt, 0 trượt.
+- Còn thiếu: chưa review phần chip; chưa thử điện thoại thật; ở 844x390 tên sảnh bị cắt đuôi; chưa chụp được cảnh cá lớn văng lên kính ở Miền Tây với hình thật (máy chậm, hình chưa tải kịp).

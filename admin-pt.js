@@ -1,6 +1,6 @@
 // Trang Bao ve: xac thuc hai lop, mat khau, vai tro quan tri, canh bao, nhat ky. Nap sau admin.js. May chu: phongthu.js
 const TRANG_VAI = { // muc nao vai tro nao mo duoc; chi de an nut, quyen that kiem o may chu
-  hotro: ['overview', 'players', 'nghi', 'baove'], ketoan: ['overview', 'players', 'nghi', 'baove', 'mon', 'qc', 'baocao', 'audit', 'tile', 'ca', 'hu', 'may'],
+  hotro: ['overview', 'players', 'nghi', 'baove'], ketoan: ['overview', 'players', 'nghi', 'baove', 'mon', 'qc', 'baocao', 'audit', 'tile', 'ca', 'sanh', 'phao', 'hu', 'may'],
 };
 window.vaoQuanTri = r => {
   document.querySelectorAll('#side [data-page]').forEach(b => { b.hidden = !!TRANG_VAI[r.vai] && !TRANG_VAI[r.vai].includes(b.dataset.page); });
