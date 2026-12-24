@@ -20,9 +20,13 @@
   // Muc tra va muc hu man choi dang hien: may chu tu choi neu quan tri vua doi
   const hien = tro => ({ tile: TILE.nay[tro] ?? null, hu: TILE.hu[tro] ? { n: TILE.hu[tro].n, x: TILE.hu[tro].x } : null });
 
+  // Man ve tu truoc khi quan tri doi muc sanh van giu muc cu: bao tai cho va ve lai (chipsSanh chon muc moi), khong gui, vi may chu ghi nghi van muc la
+  const lechMuc = (tro, muc) => { const ds = window.mucSanh?.(tro)?.flatMap(s => s.muc); return !!ds && !ds.includes(muc); }; // Dem La: muc la gia mot la, dung so trong sanh
+
   // van(): { cuoc, tong, bao(loi), ghi(r): cap nhat trang thai tro, dien(r) }
   async function gui(tro, nut, van) {
     if (dang) return;
+    if ('muc' in van.cuoc && lechMuc(tro, van.cuoc.muc)) return van.bao(BN_LECH);
     if (w.chip < van.tong) return van.bao(need);
     if (van.sai) return van.bao(van.sai);
     dang = tro; if (!van.tuKhoa) khoa(tro); // tuKhoa: tro tu khoa nut cua no (quay hinh khong ve lai man)
@@ -73,11 +77,10 @@
     return { cuoc: { cua }, tong: cong(cua), bao: loi => PLAY.sicbo(a[0], loi, a[2]), ghi: r => { sbLast = cua; sbBets = {}; sbGhi(r.kq); }, dien: r => sbDien({ d: r.kq, bet: r.dat, back: r.tra }) };
   });
   for (const tro of ['baccarat', 'longho', 'roulette']) gan(tro, ['bnGo'], a => {
-    // Chip con tren cua hay "Dat lai" tu truoc khi quan tri doi muc sanh: bao tai cho, khong gui (cung phep thu voi dungCua o choi.js)
-    const ds = window.mucSanh?.(tro)?.flatMap(s => s.muc), uoc = ds?.reduce(function f(a, b) { return b ? f(b, a % b) : a; });
+    // Chip con tren cua hay "Dat lai" tu truoc khi quan tri doi muc sanh: bao tai cho, khong gui (bnDungSanh o g/ban.js, cung phep thu ghepMuc voi choi.js)
     const cua = { ...bnBets[tro] }, rou = tro === 'roulette', ma = kq => rou ? kq.n : kq.win;
     return {
-      cuoc: { cua }, tong: cong(cua), sai: ds && Object.values(cua).some(n => n < ds[0] || n % uoc) && 'Mức sảnh vừa đổi. Bấm Xóa đặt rồi đặt lại.',
+      cuoc: { cua }, tong: cong(cua), sai: !bnDungSanh(tro, cua) && 'Mức sảnh vừa đổi. Bấm Xóa đặt rồi đặt lại.',
       bao: loi => PLAY[tro]({ res: a[0]?.res, look: a[0]?.look, msg: loi }),
       ghi: r => { bnBets[tro] = {}; bnGhi(tro, cua, ma(r.kq)); },
       dien: r => bnDien[tro]({ res: rou ? r.kq.n : r.kq, bets: cua, bet: r.dat, back: r.tra, net: r.tra - r.dat }),
@@ -104,6 +107,7 @@
   // chip: so phai co de bam; dien(g, r, truoc): g la van moi, truoc la van truoc buoc nay
   async function buoc(tro, viec, them, chip, dien, ghi) {
     if (dang) return;
+    if (viec === 'mo' && lechMuc(tro, them.muc)) return PLAY[tro](BN_LECH); // chi luc mo: van do van choi not duoc
     if (w.chip < chip) return PLAY[tro](need);
     const truoc = w.live[tro], cu = truoc && !truoc.done ? { van: truoc.van, buoc: truoc.buoc } : {};
     dang = tro; khoa(tro);
@@ -240,6 +244,13 @@
   }
   async function guiLoat(ds) {
     const { tro, uid, ban, ti, hu } = ds[0]; let r;
+    // Vien ban truoc khi trang biet muc sanh moi: may chu chac chan tu choi ca loat va co the ghi nghi van. Khong gui, nha giu cho (chip chua tru); vien muc moi van gui
+    const muc = (window.mucSanh?.(tro) ?? LU_SANH).flatMap(s => s.muc), cu = ds.filter(x => !muc.includes(x.muc));
+    if (cu.length) {
+      treo -= cong(cu.map(x => x.tra)); ds = ds.filter(x => muc.includes(x.muc));
+      if (lu && lu === ban) { luHud(); luSay(BN_LECH); }
+      if (!ds.length) return;
+    }
     try { r = await window.choiMayChu.dat(tro, { viec: 'ban', ti, hu, dan: ds.map(x => [x.muc, x.ca, x.phao]) }, uid); } finally { treo -= cong(ds.map(x => x.tra)); }
     if (r.ok && r.kb) baoKv(tro, r.kb);
     if (!lu || lu !== ban) return; // da roi ban: chip van dung, khong dien

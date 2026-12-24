@@ -96,3 +96,11 @@ Phạm vi: mọi số tiền là giả lập và ghi rõ như vậy trên màn h
 - Sửa kèm: Tự bắn dừng đúng số dư khi máy chủ giữ ví; `choi.js` chặn cược sai mức sảnh; ví khóa giữ cài đặt nặn bát và lịch sử Bầu Cua, Xóc Đĩa; bộ kiểm Xóc Đĩa hết báo nhầm 1 chip; test chạy được trên Windows.
 - Hàm nặn bát đổi tên `window.xdNan` (trước là `xdDien`, trùng tên hàm của cloud).
 - Nên làm tiếp: ô sảnh mất vài giây mới hiện hình ở lần mở đầu (323 hình); câu mới dịch máy, tiếng Papiamento cần người bản xứ soát.
+
+## Gộp lần hai với cloud (24/12)
+- Nhánh hình đã gộp cloud ở `9fdf57e`, review Opus đạt, `node --test` 672/672. Cloud có thêm 16 commit sau mốc đó, chưa gộp.
+- Mức sảnh dùng cách của cloud (`kiemMuc`). Màn còn giữ mức cũ thì báo tại chỗ, không gửi, nên người chơi không bị ghi nghi oan (cả bắn cá). Baccarat chỉ nhận số ghép được từ chip.
+- Nên xem lại: khôi phục mật khẩu chọn "bị chiếm" bỏ qua 24 giờ chờ mà một Chủ tự làm được; đề xuất bắt người thứ hai duyệt.
+- Nhánh `claude/nap-rut-mo-phong` (`d8cf93a`) cũng đã gộp cloud ở `9fdf57e`, review Opus đạt, 688/688. Thêm: tự khóa chặn nạp và mua, lệnh từ 10 triệu chip/ngày cần người thứ hai, thẻ cào chốt chip lúc tạo, gói LIVE lọc câu chữ nạp, rút giả lập.
+- Hai nhánh máy chưa gộp với nhau; cả hai cùng thêm dòng vào `g/ngu*.js` nên khi gộp lấy cả hai phần, bỏ khóa trùng.
+- Giới hạn đã biết: ngưỡng 10 triệu tính theo từng người nhận, chia ra nhiều tài khoản thì không bị chặn.
