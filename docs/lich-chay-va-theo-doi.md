@@ -2,7 +2,7 @@
 
 Viết 24/12/2026, giờ Việt Nam. Đây là đề xuất: chưa tạo, sửa hay xoá lịch nào.
 
-**Luật chủ dự án chốt sau đó (24/12, `docs/cloud/LUAT.md`):** phiên đang làm báo ít nhất **10 phút** một lần; quá **25 phút** không có dấu hiệu thì ca khác được vào. Tài liệu này đã sửa theo. Riêng `tools/theo_doi.py` vẫn dùng mốc cũ 60 và 45 phút, phải sửa trước khi đưa vào app.
+**Luật chủ dự án chốt sau đó (24/12, `docs/cloud/LUAT.md`):** phiên đang làm báo ít nhất **10 phút** một lần; quá **25 phút** không có dấu hiệu thì ca khác được vào. Tài liệu này đã sửa theo. `tools/theo_doi.py` cũng đã dùng mốc 25 phút.
 
 **Làm gì trước**
 1. Tạo lại lịch cho OTA (mục 1). Lúc 13:52 hôm nay danh sách lịch **không còn lịch nào mở ca OTA**; phiên OTA đang chạy mà dừng thì không có gì mở lại.

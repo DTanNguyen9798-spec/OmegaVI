@@ -29,15 +29,19 @@ Viết ngày 24/12/2026 cho chủ dự án. Đây là bản kế hoạch, **khô
 ### 1.1. Đang có gì
 | Phần | Tình trạng ngày 24/12/2026 |
 |---|---|
-| Trò chơi | 39 trò, sảnh, tài khoản, trang quản trị, báo cáo |
-| Máy chủ giữ chip | Nhánh chính: Casino Live, và Tài Xỉu trên DEV. Nhánh `claude/may-chu-giu-chip` ghi đã chuyển mọi trò trên DEV (3 trò Tiến Lên, Đếm Lá, Phỏm mới nhất), **chưa gộp** và **chưa khóa** đường ghi chip |
-| Người chơi tự sửa chip | **Còn sửa được** qua `PUT /api/save` (`docs/chong-an-gian.md`) |
+| Trò chơi | 42 trò, sảnh, tài khoản, trang quản trị, báo cáo |
+| Máy chủ giữ chip | DEV: mọi trò, đã khóa đường ghi chip. LIVE: mới có Casino Live, phần còn lại **chưa chuyển sang** (`docs/live-may-chu-giu-chip.md`) |
+| Người chơi tự sửa chip | LIVE **còn sửa được** qua `PUT /api/save`. DEV đã khóa (`docs/chong-an-gian.md`) |
 | Đầu tư mô phỏng, giới thiệu nhiều tầng, ép bài, ghế máy | Có trên DEV; có test chứng minh LIVE không có đường gọi |
-| Trang hoa hồng cho người chơi, mã khuyến mãi theo đại lý, báo cáo dự báo, nhiều ngôn ngữ | Đang làm ở các nhánh khác |
+| Trang hoa hồng cho người chơi, mã khuyến mãi theo đại lý, báo cáo dự báo, nhiều ngôn ngữ | Hoa hồng, mã khuyến mãi, dự báo: có trên DEV. 18 thứ tiếng: đã có, bản dịch máy |
 | Nhãn 18+ và hỏi tuổi | Nhãn ở đầu và chân sảnh. Lần đầu vào sảnh phải tự khai đủ 18 tuổi mới chơi được. Là tự khai, không phải kiểm tuổi |
-| Cửa hàng chip, ứng dụng Android, Play Billing | Chưa có |
-| Đổi mật khẩu, xóa tài khoản, điều khoản, chính sách riêng tư, hộp thư hỗ trợ | Chưa có |
-| HTTPS, tên miền, sao lưu tự động, báo động khi hỏng | Chưa có |
+| Cửa hàng chip | Có bản mô phỏng trên DEV, không thu tiền |
+| Ứng dụng Android, Play Billing | Chưa có |
+| Đổi mật khẩu, xóa tài khoản | Đã có |
+| Hộp thư hỗ trợ | Có trên DEV |
+| Điều khoản, chính sách riêng tư | Chưa có |
+| HTTPS, tên miền | Chưa có |
+| Sao lưu tự động, gửi cảnh báo ra ngoài | Có mã, đang tắt. Bản sao chưa tự chép sang máy khác |
 
 ### 1.2. Điều kiện bắt buộc trước khi nhận đồng đầu tiên
 Thiếu một dòng là chưa bán.
@@ -115,15 +119,15 @@ Cột LIVE là đề xuất cho bản **bán chip**. Bạn duyệt lại khi ch�
 
 | Tính năng | Trên DEV làm thế nào | Kiểm tra và đánh giá | Khi lên LIVE | Lý do |
 |---|---|---|---|---|
-| Cửa hàng chip | Gói, giá, nút mua, "Google giả lập" trả lời thành công, chờ, hủy, lỗi. **Chưa có** | 12 tình huống ở mục 3.4 | **Sửa** | Thay phần giả lập bằng Play Billing thật |
-| Hoàn tiền | Nút mô phỏng hoàn và đòi tiền qua ngân hàng. **Chưa có** | Chip thu hồi đúng, không thu hai lần | **Sửa** | Nối với Google |
-| Hạn mức chi, tự khóa | Người chơi tự đặt. **Chưa có** | Không vượt được bằng hai máy hay đổi giờ | **Giữ** | |
-| Marketing mô phỏng | Tạo chiến dịch, kênh, nước, ngân sách, mẫu quảng cáo; số nhập tay hoặc sinh giả. **Chưa có** | Tính đúng CPI, giữ chân, ARPPU, hoàn vốn; bị chặn khi chọn nước cấm | **Sửa** | Số lấy từ kênh thật, chỉ nước đã duyệt |
-| Hộp thư hỗ trợ | Phiếu, loại, hạn trả lời, mẫu trả lời, nhật ký. **Chưa có** | Chạy 20 phiếu mẫu, đo thời gian và số phiếu trễ | **Giữ** | |
+| Cửa hàng chip | Gói, giá, nút mua, "Google giả lập" trả lời thành công, chờ, hủy, lỗi. Đã có (`cuahang.js`) | 12 tình huống ở mục 3.4 | **Sửa** | Thay phần giả lập bằng Play Billing thật |
+| Hoàn tiền | Nút mô phỏng hoàn và đòi tiền qua ngân hàng. Đã có (`cuahang.js`) | Chip thu hồi đúng, không thu hai lần | **Sửa** | Nối với Google |
+| Hạn mức chi, tự khóa | Người chơi tự đặt. Đã có, cùng giới hạn cược, thua và thời gian ở trang `/toi` | Không vượt được bằng hai máy hay đổi giờ | **Giữ** | |
+| Marketing mô phỏng | Tạo chiến dịch, kênh, nước, ngân sách, mẫu quảng cáo; số nhập tay hoặc sinh giả. Đã có (`marketing.js`) | Tính đúng CPI, giữ chân, ARPPU, hoàn vốn; bị chặn khi chọn nước cấm | **Sửa** | Số lấy từ kênh thật, chỉ nước đã duyệt |
+| Hộp thư hỗ trợ | Phiếu, loại, hạn trả lời, mẫu trả lời, nhật ký. Đã có (`hotro.js`) | Chạy 20 phiếu mẫu, đo thời gian và số phiếu trễ | **Giữ** | |
 | Quảng cáo đối tác ở sảnh | Có nhãn "Quảng cáo", đếm lượt | Đếm đúng | **Sửa** | Không nhận casino tiền thật, cá cược, vay tiền, đầu tư |
 | Cộng, trừ, chuyển chip | Quản trị, có nhật ký | Hai người bấm cùng lúc; hoàn tác | **Sửa** | Giữ cộng trừ có lý do. Bỏ chuyển chip giữa người chơi |
 | Đổi điểm lấy chip, khung ảnh, danh hiệu | Đang có | Không đổi hai lần | **Giữ** | Không đổi điểm hay chip lấy quà thật, thẻ nạp |
-| Nhiều ngôn ngữ, có Papiamentu | Mặc định tiếng Việt trên DEV. Đang làm, bản dịch máy | Người bản xứ đọc luật chơi, giá, hoàn tiền | **Giữ, sửa** | Chỉ bật ngôn ngữ đã có người đọc lại, nhất là phần tiền |
+| Nhiều ngôn ngữ, có Papiamentu | Mặc định tiếng Việt. Đã có 18 thứ tiếng, bản dịch máy | Người bản xứ đọc luật chơi, giá, hoàn tiền | **Giữ, sửa** | Chỉ bật ngôn ngữ đã có người đọc lại, nhất là phần tiền |
 | Nhãn 18+, hỏi tuổi | Đã có, đã thử người khai dưới 18 | Kiểm tuổi thật nếu luật sư nói cần | **Giữ** | Tự khai không ngăn được người khai sai |
 | Người chơi ở Việt Nam | DEV không chặn; có công tắc giả lập nước | Thử từng nước: cho chơi, cho mua, cho quảng cáo | **Chặn mua**; phần chơi miễn phí chờ luật sư | Mục 4.2 |
 
@@ -427,7 +431,7 @@ Không dùng danh sách này để bán hàng. Người chi nhiều nhất cần
 - Thời gian giữ đề xuất [GĐ]: phiếu hỗ trợ 24 tháng, nhật ký kỹ thuật 90 ngày. Đơn mua giữ theo luật thuế, kế toán xác nhận.
 - Khách xóa tài khoản: hỏi xác nhận, báo số chip sẽ mất, xóa trong 30 ngày, nói rõ phần nào phải giữ vì thuế.
 - **Khi lộ dữ liệu:** chặn, giữ bằng chứng, xác định ai bị ảnh hưởng, gọi luật sư trong ngày, báo cơ quan và khách theo hạn của từng nước. Luật châu Âu có mốc 72 giờ kể từ khi biết (theo hiểu biết chung, chưa tra lại). Luật Bảo vệ dữ liệu cá nhân của Việt Nam hiệu lực từ 1/1/2026 cũng có mốc 72 giờ; các nguồn khác nhau về lúc bắt đầu đếm ([EY](https://www.ey.com/en_vn/technical/tax/tax-and-law-updates/legal-alert-july-2025-personal-data-protection-law), [DFDL](https://www.dfdl.com/insights/legal-and-tax-updates/vietnam-personal-data-protection-2026-what-foreign-organizations-need-to-know/)) [P]. Kế hoạch lấy mốc sớm nhất.
-- Phông chữ đang tải từ Google, nên Google thấy địa chỉ mạng của người chơi. Nên tự chứa phông trước khi mở.
+- Phông chữ đã nằm trên máy chủ của mình (`assets/phong`), không còn tải từ Google.
 
 ### 5.9. Mẫu trả lời
 Thay phần trong ngoặc vuông. Không gửi mẫu khi chưa tra sổ.

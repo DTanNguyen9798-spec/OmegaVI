@@ -35,7 +35,7 @@ Viết ngày 24/12/2026 cho người không phải lập trình viên. **Không 
 | Người trong nhà lạm quyền | Cộng chip, chỉnh tỉ lệ cho người quen | Bốn vai trò. Người không phải Chủ chỉ cộng trừ tối đa 2.000.000 chip mỗi ngày. Nhật ký nối chuỗi. Cảnh báo lệnh từ 10 triệu | LIVE: Chủ vẫn một mình cộng được 1 tỷ (chỉ có cảnh báo). DEV: lệnh cộng lớn phải có người thứ hai duyệt | Vàng |
 | DDoS (dội cho sập) | Trang ngừng | Giới hạn 900 lệnh mỗi phút một người, 6.000 mỗi phút một mạng; hàng đợi băm mật khẩu có trần | Tấn công lớn làm nghẽn đường truyền trước khi tới máy chủ. Cần Cloudflare | Đỏ khi lên mạng |
 | Lộ bí mật | Giả phiên, giải mã khóa hai lớp | Không có mật khẩu hay khóa trong kho mã. Tệp `khoa-bi-mat` chỉ chủ máy đọc được và không được phát ra web | Trên Windows, quyền tệp theo tài khoản Windows | Xanh |
-| Thư viện ngoài | Mã độc lẫn vào gói cài | Không dùng gói ngoài nào | Node.js phải tự cập nhật. Phông chữ tải từ Google | Xanh |
+| Thư viện ngoài | Mã độc lẫn vào gói cài | Không dùng gói ngoài nào. Phông chữ nằm trên máy chủ của mình | Node.js phải tự cập nhật | Xanh |
 | Mất dữ liệu | Mất hết tài khoản | Sao lưu tự động (tắt sẵn, bật bằng `SAO_LUU_GIO=24`), mở thử từng bản, giữ 14 bản; `--sao-luu` và `--thu-khoi-phuc` | Chưa tự chép sang máy khác | Đỏ khi lên mạng |
 | Máy chủ DEV hay công cụ ép bài lọt ra mạng | Ai cũng chọn được kết quả, cộng chip, không cần mật khẩu | DEV chỉ nghe trên máy này, từ chối lệnh đi qua đường hầm hay proxy. LIVE chỉ phát tệp có tên trong danh sách. Gói LIVE không chứa tệp DEV | Một đường hầm xóa sạch mọi dấu vết proxy thì DEV không nhận ra. Đừng bao giờ mở đường hầm vào cổng 8130 | Xanh nếu làm đúng |
 
@@ -134,7 +134,7 @@ Không cần email hay SMS. LIVE chưa có.
 3. Đã làm (24/12): băm địa chỉ mạng có khóa bí mật, IPv6 gộp theo /64.
 4. Kiểm "cùng mạng" chỉ đúng khi đã bật `PROXY=1` sau proxy.
 
-**Bộ thử ăn gian:** phép tính đối chiếu của Xóc Đĩa có lúc báo nhầm lệch 1 chip khi đặt nhiều cửa với mức lẻ (gặp 1 lần trong 4 lần chạy). Ví dụ mức 372: hai cửa trả 706,8 và 2.827,2, cùng được làm tròn lên nên lệch 1 chip, còn phép đối chiếu cộng lại thành số nguyên 3.534 và đòi khớp tuyệt đối. Trò làm tròn đúng luật; cần sửa phép đối chiếu ở `dev/angian.js`.
+**Bộ thử ăn gian:** trước đây phép đối chiếu Xóc Đĩa có lúc báo nhầm lệch 1 chip khi đặt nhiều cửa với mức lẻ, vì trò làm tròn riêng từng cửa. **Đã sửa** ở `dev/angian.js`; trò vẫn làm tròn đúng luật.
 
 ## Việc phải làm khi đưa lên mạng
 Phương án rẻ nhất, theo thứ tự. Giá là ước lượng, xem lại trước khi mua.

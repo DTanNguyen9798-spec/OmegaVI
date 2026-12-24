@@ -28,6 +28,8 @@ Giữ cửa sổ này mở, rồi vào:
 
 Tắt game: bấm `Ctrl + C` trong cửa sổ đó.
 
+**Hộp hỏi 18 tuổi:** lần đầu vào sảnh phải bấm **Tôi đã đủ 18 tuổi** mới chơi được. Đây là tự khai, không phải kiểm tuổi. Câu trả lời chỉ lưu trong trình duyệt đó, không gửi lên máy chủ; bấm nhầm thì chọn **Tôi bấm nhầm, trả lời lại**. Đổi trình duyệt hay xóa dữ liệu trình duyệt thì bị hỏi lại.
+
 Vài trò mới ở sảnh:
 - **Liêng:** chọn mức, bấm **Chia bài**, xem ba lá của mình rồi chọn **Úp**, **Theo gà** (thêm 1 mức) hoặc **Tố** (thêm 3 mức). Bài cao nhất ăn gà.
 - **Vòng Quay Lộc:** chọn mức, bấm **Quay**.
@@ -47,6 +49,7 @@ Vài trò mới ở sảnh:
 - **Mức sảnh, Pháo bắn cá:** đặt mức cược của từng sảnh và các mức pháo.
 - **Tài khoản máy, Đổi thưởng, Quảng cáo:** quản lý máy chơi tự động, món đổi và quảng cáo.
 - **Báo cáo, Nghi vấn, Nhật ký:** đối chiếu sổ, dấu hiệu lạ, thao tác quản trị.
+- **Lỗi trang** (chỉ vai Chủ): lỗi trên máy người chơi, lỗi giống nhau gộp một dòng kèm số lần. Không ghi tên, ví hay địa chỉ mạng; 30 ngày không gặp lại thì tự xóa. Có người báo trò bị đứng thì xem ở đây trước.
 - **Bảo vệ:** xác thực hai lớp, đổi mật khẩu, vai trò từng quản trị, cảnh báo.
 
 ## 5. Sao lưu
@@ -81,7 +84,7 @@ Các việc đó cũng làm được bằng dòng lệnh, xem `node dev.js --hel
 
 **Công bằng và bảo vệ người chơi (chỉ bản Dev).** Người chơi đăng nhập mở http://localhost:8130/toi ("Ván của tôi" ở sảnh):
 - Biên lai từng ván (30 ngày), tiền lấy từ sổ cái. Ván đã xong có nút "Kiểm lại": máy của người chơi tự tính lại số ngẫu nhiên từ hạt đã mở và so với cam kết công bố trước ván. Ván bị sắp sẵn hay ép bài ghi rõ "VÁN BỊ ÉP". Casino Live cũng có: cả bàn chung một cam kết mỗi ván, hạt khách là hạt của những người đặt gộp lại nên bạn chỉ kiểm được hạt của mình có trong đó; tiền Live không ghi từng ván vào sổ cái. Ván khách chưa đăng nhập chưa có phần này.
-- Giới hạn cược mỗi ván, mỗi ngày, thời gian chơi (siết áp ngay, nới chờ 7 ngày) và tự khóa đặt cược (không ai mở sớm được).
+- Giới hạn cược mỗi ván, cược mỗi ngày, thua mỗi ngày, thời gian chơi mỗi ngày (siết áp ngay, nới chờ 7 ngày) và tự khóa đặt cược (không ai mở sớm được).
 - Sổ chip lệch (ví khác sổ, chip không rõ nguồn, sổ đứt, Casino Live không khớp) thì máy chủ tự ngừng nhận cược, ghi nhật ký và cảnh báo; trang quản trị hiện bảng đỏ, mở lại phải nhập lý do. Sửa chip bằng tay trong cơ sở dữ liệu cũng làm ngừng: dùng công cụ Dev để cộng trừ chip.
 
 ### Bàn bài trên trang quản trị Dev
@@ -115,7 +118,7 @@ Chip đã phát và mức phát (chỉ DEV): trang quản trị, mục **Phát c
 - Người chơi bấm **Quên mật khẩu?** ở sảnh: dùng mã khôi phục, hoặc gửi yêu cầu. Quản trị vai Chủ duyệt ở **Khôi phục mật khẩu**.
 - **Nhiều tài khoản** (chỉ vai Chủ): xem dấu hiệu một người dùng nhiều tài khoản; khóa thưởng bằng tay.
 - **Cấp máy (DEV):** chọn độ mạnh 1 đến 5 cho máy ở Tiến Lên, Đếm Lá, Phỏm, Liêng.
-- Cộng từ 10 triệu chip hay điểm một ngày cần một quản trị thứ hai (Chủ hoặc Quản lý) duyệt.
+- Cộng dồn trong 24 giờ gần nhất từ 10 triệu chip hay điểm thì cần một quản trị thứ hai (Chủ hoặc Quản lý) duyệt. Tính theo cả người cộng lẫn người nhận, bên nào chạm mức cũng phải duyệt.
 
 ## Trợ giúp và cửa hàng chip mô phỏng (chỉ DEV)
 Chạy `node dev.js`. Ở sảnh có hai nút: http://localhost:8130/cuahang.html (không thu tiền, không hỏi số thẻ) và http://localhost:8130/hotro.html. Quản trị: **Hỗ trợ** và **Cửa hàng (mô phỏng)** ở thanh bên. Muốn tập xử lý, vào Hỗ trợ bấm **Nạp 20 phiếu mẫu**. Bản nháp marketing ở `docs/marketing/` (chưa đăng). Bản LIVE không có các mục này.
@@ -130,7 +133,7 @@ Tỉ giá rút (mặc định 12.500 chip cho 1 USD) tách khỏi tỉ giá nạ
 
 Nạp giả lập tính chung vào trần mua của cửa hàng (20 USD một ngày, 100 USD một tháng, giả lập) và tuân theo tự khóa mua, kể cả khi nhân viên cộng tay. Tự khóa đặt cược ở trang Của tôi cũng chặn nạp (chuyển khoản, thẻ cào, cộng tay); rút vẫn được. Test: `node --test test/naprut.test.js`.
 
-Cộng tay, duyệt rút và tạo thẻ cào tính dồn trong ngày: từ 10.000.000 chip thì lệnh chưa áp dụng mà chờ **người thứ hai** duyệt ở quản trị, mục Bảo vệ.
+Cộng tay, duyệt rút và tạo thẻ cào tính dồn 24 giờ gần nhất, theo cả người làm lệnh lẫn người nhận: từ 10.000.000 chip thì lệnh chưa áp dụng mà chờ **người thứ hai** duyệt ở quản trị, mục Bảo vệ.
 
 ## Đưa lên máy chủ thật
 Chỉ thêm IP là **chưa đủ**. Còn cần: tên miền, HTTPS, tường lửa, sao lưu, và phần khóa ví phải được chuyển sang LIVE (hiện mới có ở DEV; chưa chuyển thì ai cũng tự sửa được chip).
@@ -199,7 +202,7 @@ Hình bên trong trò (chip, mặt bàn, biểu tượng) nằm ở `assets/gene
 Máy yếu hoặc chóng mặt: vào Tính năng, bật **Giảm chuyển động**. Máy nào đã tắt hiệu ứng trong cài đặt hệ thống thì game tự bật sẵn mục này.
 
 ## Ngôn ngữ
-Mặc định là tiếng Việt. Vào Tính năng, mục **Ngôn ngữ**, chọn English. Từ điển nằm ở `g/en.js`, mỗi dòng một câu; thêm chữ mới vào game thì thêm một dòng ở đó. Trang quản trị chỉ có tiếng Việt.
+Mặc định là tiếng Việt. Có 18 thứ tiếng: vào Tính năng, mục **Ngôn ngữ** để chọn (hộp hỏi 18 tuổi cũng có chỗ chọn). Các bản dịch là dịch máy, chưa có người bản xứ đọc lại. Thêm chữ mới vào game thì thêm một dòng vào `g/en.js` và cả 16 tệp `g/ngu*.js`; thiếu tệp nào thì `node --test` báo. Trang quản trị chỉ có tiếng Việt.
 
 ## 8. Gặp lỗi
 - **Cổng 8123 đang bận:** đã có một cửa sổ khác đang chạy game, tắt nó đi.

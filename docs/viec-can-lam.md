@@ -43,12 +43,12 @@ Mục tiêu: khách vào nhanh, chơi không khựng, không mất chip. Làm th
 - [ ] **HTTPS và tên miền**: chưa có máy chủ, tên miền. Mã đã sẵn: `HTTPS=1`, `TEN_MIEN=<tên miền>`, và `PROXY=1` để tính đúng IP từng khách khi proxy ở cùng máy.
 - [ ] **CDN** (như Cloudflare) phát ảnh thay máy chủ. Không lưu đệm `/api/`.
 - [ ] **Giảm dung lượng ảnh**: chỉ tải ảnh của trò đang mở, có cỡ nhỏ cho điện thoại.
-- [ ] **Đăng ký và đăng nhập dồn dập**: xếp hàng bước mã hóa mật khẩu, báo khách đang chờ, thử máy nhiều nhân hơn. Không hạ độ mạnh mã hóa. Hiện hàng đợi giữ 64 người, quá thì báo "Máy chủ đang bận": thử 300 người cùng lúc ngày 24/12 (máy đang rất đông việc) chỉ 76 người đăng ký được ngay.
+- [x] **Đăng ký và đăng nhập dồn dập**: đã xếp hàng bước mã hóa mật khẩu, đăng nhập đi trước đăng ký, không hạ độ mạnh mã hóa. Hàng quá dài thì báo đợi vài giây rồi thử lại. Thử 300 người đăng ký cùng lúc ngày 24/12: vào được hết, chờ lâu nhất 18,8 giây. Muốn nhanh hơn thì cần máy nhiều nhân hơn.
 - [ ] **Máy chủ tính kết quả và giữ chip**: bắt buộc trước khi mở cho người lạ. Chủ dự án đã duyệt.
   - Xong trên DEV: mọi trò, nổ hũ, vòng quay, đổi điểm, sổ cái, khóa ví (`choi.js`, `vi.js`, `socai.js`, `test/choi.test.js`, `test/vi.test.js`). Gửi lại cùng mã ván thì không trừ hai lần. Quản trị chỉnh tỉ lệ thì máy chủ dùng cùng mức.
   - Còn lại: chuyển sang LIVE. Khách chưa đăng nhập vẫn tính ở trình duyệt, ví riêng.
-- [ ] **Mất mạng giữa ván**: tự nối lại, trở về đúng ván, không trừ cược hai lần.
-- [ ] **Sao lưu tự động**: mã đã có (`saoluu.js`, mỗi bản được mở thử), đang tắt, chờ chủ dự án bật `SAO_LUU_GIO=24`. Còn thiếu: tự chép ra máy khác, báo khi máy chủ ngừng, tự chạy lại.
+- [ ] **Mất mạng giữa ván**: xong trên DEV (`test/noilai.test.js`): tự nối lại, trở về đúng ván, không trừ cược hai lần. LIVE chờ chuyển máy chủ giữ chip sang.
+- [ ] **Sao lưu tự động**: mã đã có (`saoluu.js`, mỗi bản được mở thử), đang tắt, chờ chủ dự án bật `SAO_LUU_GIO=24`. Tự chạy lại: có tệp mẫu `docs/omegavi.service`. Báo khi máy chủ ngừng: có địa chỉ `/api/suckhoe`, cần khai với một dịch vụ gọi thử. Còn thiếu: tự chép ra máy khác.
 - [ ] **Đo tải trên mạng thật** với `tai/nguoi300.js` (cần sửa để gọi máy chủ ở xa) và điện thoại 4G. Đo lại sau khi có Casino Live. Mốc đề xuất: 95% yêu cầu dưới 300 ms, trang mở dưới 3 giây trên 4G.
 
 ## Tài khoản, sự kiện (chủ dự án yêu cầu 23/12/2026, làm trên DEV)
@@ -62,9 +62,9 @@ Mục tiêu: khách vào nhanh, chơi không khựng, không mất chip. Làm th
 
 ## Cá bắn và nổ hũ trong quản trị (23/12/2026, nhánh `viec-tileca`)
 Xong: tỉ lệ chết từng con ở 5 trò bắn cá và hũ cho từng trò (khóa `ca:<trò>:<cá>`, `hu:<trò>` trong `cfg.tile`, logic ở `g/tile.js`, `test/them.test.js`). Còn thiếu:
-- Casino Live (`live.js`) chưa rút hũ. Các trò khác trên DEV đã do máy chủ rút (`choi.js`); LIVE vẫn rút ở trình duyệt.
+- Hũ ở Casino Live (`live.js`): DEV đã rút, LIVE chưa. Các trò khác trên DEV đã do máy chủ rút (`choi.js`); LIVE vẫn rút ở trình duyệt.
 - Hũ Tiến Lên, Đếm Lá, Liêng đang khóa (`CAM_HU` trong `g/tile.js`).
-- Xì Dách, Tiến Lên, Phỏm không có tỉ lệ cố định: mức gốc dùng để chặn hũ là ước tính 98%, 95%, 95%.
+- Xì Dách, Tiến Lên, Đếm Lá, Phỏm, Liêng không có tỉ lệ cố định: mức gốc dùng để chặn hũ là ước tính 96,3%, 95%, 98%, 95%, 95%.
 
 ## Làm sau
 - Dựng lại 12 bộ symbol và nhân vật theo thứ tự trong `danh-gia-giao-dien.md`; bỏ mắt to, thú bông, tên "Khỉ Tí", "Mèo Mun".

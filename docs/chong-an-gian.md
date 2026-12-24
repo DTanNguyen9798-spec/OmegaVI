@@ -17,7 +17,8 @@ Test giữ các dòng trên: `test/vi.test.js`, `test/angian.test.js`.
 - Khách chưa đăng nhập vẫn chơi bằng ví trên máy họ và sửa được; ví đó không vào được tài khoản.
 - Công cụ Dev (cộng chip, ép bài, chọn kết quả) cố ý mở, nên DEV chỉ chạy trong máy.
 - Bắn cá: máy chủ rút bắt hay không, nhưng vị trí cá ở trình duyệt, nên người sửa mã có thể không bao giờ bắn trượt. Tỉ lệ trả mỗi viên vẫn do máy chủ giữ.
-- Máy chơi hộ người (bot) và nhiều tài khoản một người: chưa chặn.
+- Máy chơi hộ người (bot): chưa chặn.
+- Nhiều tài khoản một người: DEV có trang dò dấu hiệu (`datk.js`), chỉ cảnh báo; quản trị vai Chủ tự khóa thưởng. LIVE chưa có.
 
 Phần dưới là kết quả ngày 23/12, trước khi khóa ví. Nó còn đúng cho LIVE.
 
@@ -193,10 +194,10 @@ Chỉ tới bước 7 mới thật sự hết sửa chip. Làm xong bước 1 đ
 2. Lúc khóa: giữ số chip cũ hay cho mọi người bắt đầu lại.
 3. Khách chưa đăng nhập có được mang chip vào tài khoản mới không (nên không, thay bằng quà chào cố định).
 
-## Sửa nhỏ nên làm ở mã trò (chưa sửa)
+## Sửa nhỏ nên làm ở mã trò
 
-- `games.js`, hàm `pay(n)`: từ chối `n` không phải số nguyên dương. Hết đặt số âm và số lẻ qua giao diện; người sửa thẳng `w.chip` thì vẫn lọt.
-- Xì Dách, Cao Thấp, Tài Xỉu Hai Nhịp, Thuyền: hàm kết thúc ván nên thoát ngay nếu ván đã `done`.
+- **Đã sửa.** `games.js`, hàm `pay(n)`: từ chối `n` không phải số nguyên dương. Hết đặt số âm và số lẻ qua giao diện; ở LIVE, người sửa thẳng `w.chip` thì vẫn lọt.
+- **Chưa sửa.** Xì Dách, Cao Thấp, Tài Xỉu Hai Nhịp, Thuyền: hàm kết thúc ván nên thoát ngay nếu ván đã `done`.
 
 ## Thông báo nổ hũ
 

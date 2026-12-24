@@ -64,7 +64,7 @@ Cách kiểm: đọc code, chạy `node --test` (441 bài, đạt hết), chạy
 | Vừa **[Xong DEV]** | Vòng quay ngày lúc nào cũng khai trúng ô 100 | `angian`: lọt, tối đa 100 điểm mỗi lượt | Máy chủ quay |
 | Vừa | LIVE chưa có captcha; captcha chữ số ở DEV chỉ chặn bot đơn giản | Đọc `dangky.js` | Dùng dịch vụ như Turnstile |
 | Vừa **[Xong]** | Người chơi chưa đổi được mật khẩu, chưa xóa được tài khoản | Không thấy đường gọi nào | Phải có trước khi mở |
-| Nhẹ **[Một phần]**: HSTS đã có khi `HTTPS=1`; phông vẫn tải từ Google | Chưa ép trình duyệt luôn dùng HTTPS (HSTS); phông chữ tải từ Google nên Google thấy IP người chơi | Xem phản hồi máy chủ | Bật khi có tên miền; tự chứa phông |
+| Nhẹ **[Một phần]**: HSTS đã có khi `HTTPS=1`; phông chữ đã nằm trên máy chủ của mình, không còn tải từ Google | Chưa ép trình duyệt luôn dùng HTTPS (HSTS) khi chưa đặt `HTTPS=1` | Xem phản hồi máy chủ | Bật khi có tên miền |
 
 Đã chặn tốt trong lần thử: vào quản trị không quyền, dò mã quà, nhận quà hai lần, ghi vào ví người khác, gọi từ trang web lạ, mở nhầm dữ liệu DEV và LIVE.
 
