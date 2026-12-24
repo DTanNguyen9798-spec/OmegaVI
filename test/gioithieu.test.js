@@ -18,7 +18,8 @@ async function mo(t, dev = true) {
   };
   // Mot van ban Live da chot, nhu live.js ghi
   let n = 0;
-  const van = (p, dat, tra, kb = null) => app.q('INSERT INTO lv_cuoc(van, ban, pid, cua, dat, tra) VALUES(?, ?, ?, ?, ?, ?)').run(Date.now() - 1000 - ++n, 'baccarat', p.id, '{}', dat, tra);
+  const gocVan = Date.now() - 1000; // mốc cố định: tính lại mỗi lần thì đồng hồ nhích 1 ms là trùng mã ván
+  const van = (p, dat, tra, kb = null) => app.q('INSERT INTO lv_cuoc(van, ban, pid, cua, dat, tra) VALUES(?, ?, ?, ?, ?, ?)').run(gocVan - ++n, 'baccarat', p.id, '{}', dat, tra);
   const quan = async () => { await setAdmin(app, 'quan_ly', MK); const c = khach(); assert.equal((await c.post('admin/login', { name: 'quan_ly', pass: MK })).status, 200); return c; };
   const so = (pid, loai) => app.q('SELECT TOTAL(so) n FROM gt_so WHERE pid = ?' + (loai ? ' AND loai = ?' : '')).get(...loai ? [pid, loai] : [pid]).n;
   const cay = async () => { const a = await nguoi('ong_a'), b = await nguoi('ong_b', a.ma), c = await nguoi('ong_c', b.ma), d = await nguoi('ong_d', c.ma), e = await nguoi('ong_e', d.ma); return { a, b, c, d, e }; };

@@ -860,6 +860,9 @@ Phiên đã hết, hãy đăng nhập lại.|Sua sessão expirou, entre novament
 Bạn đã nhận quà này rồi|Você já resgatou este presente
 Bạn chưa chơi đủ số ván|Você não jogou rodadas suficientes
 Hôm nay bạn đã điểm danh rồi|Você já fez check-in hoje
+Chip chơi kiểu khách ở lại máy này, không chuyển sang tài khoản. Tài khoản mới có quà chào riêng.|As fichas de visitante ficam neste aparelho e não passam para a conta. Contas novas têm seu próprio presente de boas-vindas.
+Hôm nay bạn đã hết lượt quay|Você não tem mais giros hoje
+Cần ít nhất 10 điểm|São necessários pelo menos 10 pontos
 Mèo Mun|Gato Preto
 Bác Cú|Tio Coruja
 Khỉ Tếu|Macaco Alegre

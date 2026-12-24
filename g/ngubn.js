@@ -860,6 +860,9 @@ Phiên đã hết, hãy đăng nhập lại.|আপনার সেশন শে
 Bạn đã nhận quà này rồi|আপনি এই উপহার আগেই নিয়েছেন
 Bạn chưa chơi đủ số ván|আপনি যথেষ্ট রাউন্ড খেলেননি
 Hôm nay bạn đã điểm danh rồi|আপনি আজ হাজিরা দিয়েছেন
+Chip chơi kiểu khách ở lại máy này, không chuyển sang tài khoản. Tài khoản mới có quà chào riêng.|অতিথির চিপ এই ডিভাইসেই থাকে, অ্যাকাউন্টে যায় না। নতুন অ্যাকাউন্টের জন্য আলাদা স্বাগত উপহার আছে।
+Hôm nay bạn đã hết lượt quay|আজ আপনার স্পিন শেষ
+Cần ít nhất 10 điểm|কমপক্ষে 10 পয়েন্ট লাগবে
 Mèo Mun|কালো বিড়াল
 Bác Cú|পেঁচা কাকা
 Khỉ Tếu|হাসিখুশি বানর

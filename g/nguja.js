@@ -860,6 +860,9 @@ Phiên đã hết, hãy đăng nhập lại.|セッションが切れました�
 Bạn đã nhận quà này rồi|このギフトは受取済みです
 Bạn chưa chơi đủ số ván|プレイ回数が足りません
 Hôm nay bạn đã điểm danh rồi|今日はチェックイン済みです
+Chip chơi kiểu khách ở lại máy này, không chuyển sang tài khoản. Tài khoản mới có quà chào riêng.|ゲストのチップはこの端末に残り、アカウントには移りません。新しいアカウントには専用のウェルカムギフトがあります。
+Hôm nay bạn đã hết lượt quay|今日のスピンは残っていません
+Cần ít nhất 10 điểm|10ポイント以上必要です
 Mèo Mun|黒猫
 Bác Cú|フクロウおじさん
 Khỉ Tếu|ゆかいなサル

@@ -860,6 +860,9 @@ Phiên đã hết, hãy đăng nhập lại.|Bo seshon a kaba, drenta atrobe.
 Bạn đã nhận quà này rồi|Bo a tuma e regalo aki kaba
 Bạn chưa chơi đủ số ván|Bo no a hunga sufisiente ronda
 Hôm nay bạn đã điểm danh rồi|Bo a check-in kaba awe
+Chip chơi kiểu khách ở lại máy này, không chuyển sang tài khoản. Tài khoản mới có quà chào riêng.|E chipnan di bishitante ta keda riba e aparato aki i no ta pasa pa e kuenta. Kuenta nobo tin nan mes regalo di bon bini.
+Hôm nay bạn đã hết lượt quay|Bo no tin mas buelta awe
+Cần ít nhất 10 điểm|Bo mester di por lo menos 10 punto
 Mèo Mun|Pushi Pretu
 Bác Cú|Tio Palabrua
 Khỉ Tếu|Makaku Alegre
