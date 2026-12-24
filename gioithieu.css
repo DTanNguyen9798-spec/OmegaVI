@@ -1,6 +1,6 @@
 /* Trang thanh vien cua phan gioi thieu va dau tu mo phong (chi DEV) */
 *{box-sizing:border-box;margin:0;padding:0}
-body{font:500 16px/1.5 'Baloo 2',system-ui,sans-serif;color:#fff;background:linear-gradient(#0d0a1c,#231244 60%,#0d0a1c) fixed;min-height:100vh;padding:16px}
+body{font:500 16px/1.5 'Baloo 2',system-ui,sans-serif;color:#fff;background:#0d0a1c linear-gradient(#0d0a1c,#231244 60%,#0d0a1c) fixed;min-height:100vh;padding:16px}
 main{max-width:760px;margin:auto}
 h1{font:400 28px/1.3 'Paytone One',sans-serif;color:#ffd23e;margin:6px 0 10px}
 h2{font-size:19px;color:#ffd23e;margin:22px 0 8px}
