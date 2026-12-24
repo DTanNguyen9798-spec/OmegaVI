@@ -3,9 +3,11 @@
 // Canh ve ca vao anh span .anh (g/anh.js); anh tinh van con do de dung khi chua tai xong.
 const SS_GOC = 'assets/generated/', SS_IMG = {};
 let ssMoi = 0; // tang moi khi co hinh tai xong
+let ssThieu = 0; // so hinh khung dang ve con cho tai; hinh hong thi khong cho
 function ssImg(p) {
   let i = SS_IMG[p];
-  if (!i) { i = SS_IMG[p] = new Image(); i.onload = () => { ssMoi++; }; i.src = `${SS_GOC}${p.replace('/', '/lop/')}.webp`; }
+  if (!i) { i = SS_IMG[p] = new Image(); i.onload = i.onerror = () => { ssMoi++; }; i.fetchPriority = 'high'; i.src = `${SS_GOC}${p.replace('/', '/lop/')}.webp`; }
+  if (!i.complete) ssThieu++;
   return i.naturalWidth ? i : null;
 }
 const ssK = (v, a = 0, b = 1) => v < a ? a : v > b ? b : v, ssTron = (v, a, d) => ssK((v - a) / d), ssEm = v => v * v * (3 - 2 * v), ssLon = (a, b, v) => a + (b - a) * v;
@@ -54,9 +56,9 @@ function ssNen(s, khoa, ve) {
   const k = `${khoa}|${s.cv.width}x${s.cv.height}`;
   if (s.nen?.k !== k || s.nen.v !== ssMoi) {
     const e = s.nen?.k === k ? s.nen.e : document.createElement('canvas'); e.width = s.cv.width; e.height = s.cv.height;
-    const c = e.getContext('2d'); c.scale(e.width / s.W, e.height / s.H); ve(c);
-    s.nen = { k, v: ssMoi, e };
-  }
+    const c = e.getContext('2d'), truoc = ssThieu; c.scale(e.width / s.W, e.height / s.H); ve(c);
+    s.nen = { k, v: ssMoi, e, thieu: ssThieu - truoc };
+  } else ssThieu += s.nen.thieu; // nen luu san con thieu hinh thi khung nay cung thieu
   s.c.drawImage(s.nen.e, 0, 0, s.W, s.H);
 }
 // Anh canh: phu kin; khung rat ngang thi lap guong de khong phong to mot dai trong
@@ -496,9 +498,13 @@ function ssRuongMo(s, x, y, h) { // ruong rung roi phun ngoc va xu
 
 // ---- Rong, phuong ----
 // Dai khung nguyen con (g/thu.js); (x, y) tam, w be ngang
-function ssRong(s, x, y, w, lat) { ssSang(s.c, x, y, w * .42, '#ff8a20', .22); thuVe(s.c, 'rong', s.t, x, y, w, 0, lat); }
+let ssNhe = false; // hinh tinh dang nhin thay da tai xong: moi bat dau tai va ve canh song
+// Anh tinh dang trong man hinh da tai (hoac hong) het chua; anh ngoai man hinh thi khong cho
+const ssTinhDu = ds => [...ds].every(i => { if (i.complete) return true; const b = i.getBoundingClientRect(); return !b.width || b.bottom < 0 || b.top > innerHeight || b.right < 0 || b.left > innerWidth; });
+function ssThu(...a) { if (!thuVe(...a) && !THU_ANH[a[1]].complete) ssThieu++; }
+function ssRong(s, x, y, w, lat) { ssSang(s.c, x, y, w * .42, '#ff8a20', .22); ssThu(s.c, 'rong', s.t, x, y, w, 0, lat); }
 function ssPhuong(s, x, y, w, lat) {
-  ssSang(s.c, x, y, w * .55, '#ff7a20', .42); thuVe(s.c, 'phuong', s.t + .7, x, y, w, 0, lat);
+  ssSang(s.c, x, y, w * .55, '#ff7a20', .42); ssThu(s.c, 'phuong', s.t + .7, x, y, w, 0, lat);
 }
 function ssRongPhuong(s) {
   const rong = s.rong, W = rong ? s.B.w : s.W, x0 = rong ? s.B.x : 0, H = s.H, lac = (a, p) => Math.sin(s.t * a + p) * H * .025;
@@ -850,7 +856,9 @@ if (typeof document !== 'undefined' && 'IntersectionObserver' in window) {
     khung++;
     if (document.hidden || $('dlg').open) return;
     const dung = still();
+    if (!ssNhe && khung % 5 === 0) { const ds = document.querySelectorAll('.anh img'); ssNhe = ds.length > 0 && ssTinhDu(ds); }
     if (dung && khung % 20) return;
+    if (!ssNhe) return; // mang danh cho hinh tinh truoc
     const dpr = DH.dpr(), ds = [...san.values()].filter(s => s.thay && (!s.sl || s.sl.classList.contains('on')));
     const bat = performance.now();
     ds.forEach((s, i) => {
@@ -858,15 +866,21 @@ if (typeof document !== 'undefined' && 'IntersectionObserver' in window) {
       if (nang > 1 && !s.rong && s.W && (i + khung) % nang) return;
       const W = s.cv.clientWidth, H = s.cv.clientHeight;
       if (!W || !H) return;
+      // hinh tinh cua o nay xong roi moi tai hinh cua canh song
+      if (!s.san && !(s.san = ssTinhDu(s.cv.parentNode.querySelectorAll('img')))) return;
       if (s.W !== W || s.H !== H) { s.W = W; s.H = H; s.cv.width = Math.round(W * dpr); s.cv.height = Math.round(H * dpr); }
-      else if (dung && s.moi === ssMoi) return;
+      else if (dung && s.hien && s.moi === ssMoi) return;
       s.moi = ssMoi;
+      ssThieu = 0;
       ssVe(s, dung ? 2.6 : ms / 1000 + s.lech);
-      if (!s.hien && ssMoi) { s.hien = 1; s.cv.parentNode.classList.add('co-song'); }
+      // du hinh roi moi thay anh tinh; truoc do canvas an (g/anh.css)
+      if (!s.hien && !ssThieu) { s.hien = 1; s.cv.parentNode.classList.add('co-song'); }
     });
     cuoi = cuoi * .9 + (performance.now() - bat) * .1;
     nang = cuoi > 11 ? 3 : cuoi > 7 ? 2 : cuoi < 4 ? 1 : nang;
   };
   DH.khiDoi(() => { for (const s of san.values()) s.W = 0; });
+  // phong chu toi sau (phong.js): bo la bai da ve bang phong cua may
+  document.fonts?.addEventListener?.('loadingdone', () => { for (const k in SS_LA) delete SS_LA[k]; ssMoi++; });
   DH.vong(vong, () => DH.cfg().song);
 }

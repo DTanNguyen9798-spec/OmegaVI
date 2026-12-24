@@ -104,3 +104,9 @@ Phạm vi: mọi số tiền là giả lập và ghi rõ như vậy trên màn h
 - Nhánh `claude/nap-rut-mo-phong` (`d8cf93a`) cũng đã gộp cloud ở `9fdf57e`, review Opus đạt, 688/688. Thêm: tự khóa chặn nạp và mua, lệnh từ 10 triệu chip/ngày cần người thứ hai, thẻ cào chốt chip lúc tạo, gói LIVE lọc câu chữ nạp, rút giả lập.
 - Hai nhánh máy chưa gộp với nhau; cả hai cùng thêm dòng vào `g/ngu*.js` nên khi gộp lấy cả hai phần, bỏ khóa trùng.
 - Giới hạn đã biết: ngưỡng 10 triệu tính theo từng người nhận, chia ra nhiều tài khoản thì không bị chặn.
+
+## Ô sảnh hiện hình nhanh hơn (24/12)
+- Cảnh động của ô chỉ thay ảnh tĩnh khi đủ hình; hình đang nhìn thấy tải trước rồng, phượng (`g/sanhsong.js`, `g/anh.js`).
+- Phông Google nạp bằng `phong.js`, không đặt `<link>` ngoài trong trang nữa: máy chủ phông chậm từng làm sảnh đứng hơn 20 giây. Trang html mới cũng dùng `phong.js` (có test giữ).
+- Đo trên Edge cỡ điện thoại, giả lập 4G chậm: nền các ô đủ sau khoảng 7 giây (trước 7,5 đến 10). Chưa đo trên điện thoại thật.
+- Còn làm được: nén hoặc tách hình rồng, phượng (1,7 MB); để phông ngay trên máy chủ của game.

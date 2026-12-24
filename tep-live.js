@@ -1,7 +1,7 @@
 // DANH SACH CHO PHEP cua ban LIVE. Tep nao khong co ten o day thi may chu LIVE khong phuc vu va goi LIVE (dong-goi.js) khong chep.
 // Truoc khi them mot dong, tu hoi: tep nay co phai cong cu DEV (ep bai, sap ket qua, gia lap) khong? Co thi KHONG them.
 // test/tep-live.test.js bao loi khi index.html, admin.html goi tep chua khai, hay khi LIVE co duong API chua duyet.
-const TRANG = ['index.html', 'admin.html', 'style.css', 'admin.css', 'config.js', 'art.js', 'sym.js', 'app.js', 'fx.js', 'games.js', 'mini.js', 'admin.js', 'admin-qt.js', 'admin-qt.css', 'baocao-tinh.js', 'admin-bc.js', 'admin-pt.js'];
+const TRANG = ['index.html', 'admin.html', 'phong.js', 'style.css', 'admin.css', 'config.js', 'art.js', 'sym.js', 'app.js', 'fx.js', 'games.js', 'mini.js', 'admin.js', 'admin-qt.js', 'admin-qt.css', 'baocao-tinh.js', 'admin-bc.js', 'admin-pt.js'];
 const G = [
   'anh.css', 'anh.js', 'audio.js', 'baicao.css', 'baicao.js', 'ban.css', 'ban.js', 'baucua.css', 'baucua.js', 'bay.css', 'bay.js', 'caothap.css',
   'caothe.css', 'caothe.js', 'demla.js', 'dohoa.css', 'dohoa.js', 'en.js', 'giaodien.css', 'hanhdong.css', 'khongoc.css', 'khongoc.js', 'leothap.css',

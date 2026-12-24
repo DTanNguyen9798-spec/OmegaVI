@@ -22,6 +22,7 @@ test('đóng gói: đủ tệp trang gọi, có ảnh, không ghi đè thư mụ
   const ra = path.join(tam(t), 'goi'), { ds } = dongGoi(ra);
   for (const h of ['index.html', 'admin.html']) for (const [, f] of fs.readFileSync(path.join(ra, h), 'utf8').matchAll(/(?:src|href)="(?!https?:)([^"]+\.(?:js|css))"/g)) assert.ok(ds.includes(f), `${h} gọi ${f}`);
   assert.ok(ds.includes('goi-anh1.js'));
+  const tr = fs.readFileSync(path.join(ra, 'index.html'), 'utf8'); assert.ok(tr.indexOf('</head>') < tr.indexOf('goi-anh1.js') && tr.indexOf('goi-anh1.js') < tr.indexOf('g/en.js')); // anh goi san nam cuoi than trang, khong chan phan dau; truoc moi tep cua tro
   dongGoi(ra); // goi cu thi ghi de duoc
   const khac = tam(t); fs.writeFileSync(path.join(khac, 'giu.txt'), 'x'); assert.throws(() => dongGoi(khac), /đang có thứ khác/);
 });
