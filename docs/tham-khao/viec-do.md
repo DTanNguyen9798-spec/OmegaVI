@@ -90,3 +90,9 @@ Phạm vi: mọi số tiền là giả lập và ghi rõ như vậy trên màn h
 - Chủ dự án chốt 24/12: chip quà VẪN được rút (giả lập, DEV), giữ nguyên mã. Hạng VIP tính theo tổng nạp, KHÔNG trừ phần đã rút, giữ nguyên mã.
 - Điểm nhẹ còn lại: mất tệp khóa băm thì tên đã xóa hiện lại ở giao dịch chưa gán, nên sao lưu tệp khóa. Gõ tên có dấu mà không còn ai dùng thì chip vào người trùng tên không dấu.
 - Chưa bấm thử trên trình duyệt: nút gửi lệnh rút ở bản cuối (có hộp xác nhận), điện thoại thật.
+
+## Đã gộp với cloud (24/12, tối)
+- `claude/dung-hinh-local` đã gộp nhánh cloud ở `7849583`, review Opus đạt, `node --test` 643/643. Cloud lấy nhánh này về thì không còn xung đột từ các commit trước mốc đó.
+- Sửa kèm: Tự bắn dừng đúng số dư khi máy chủ giữ ví; `choi.js` chặn cược sai mức sảnh; ví khóa giữ cài đặt nặn bát và lịch sử Bầu Cua, Xóc Đĩa; bộ kiểm Xóc Đĩa hết báo nhầm 1 chip; test chạy được trên Windows.
+- Hàm nặn bát đổi tên `window.xdNan` (trước là `xdDien`, trùng tên hàm của cloud).
+- Nên làm tiếp: ô sảnh mất vài giây mới hiện hình ở lần mở đầu (323 hình); câu mới dịch máy, tiếng Papiamento cần người bản xứ soát.
