@@ -226,7 +226,7 @@ const pmAva = p => `<span class="pm-ava">${PM_WHO[p][1] ? `<svg viewBox="0 0 100
 // Bo bai moi chung (bnLa, g/ban.js) va lung trong dong; khi test khong nap g/ban.js thi la SVG cu
 const pmLa = c => typeof bnLa !== 'function' ? cardSvg(c) : c ? bnLa(c).replace('class="bn-la"', 'class="bn-la pc"')
   : '<svg class="pc" viewBox="0 0 63 88" role="img" aria-label="Bài úp"><image href="assets/generated/longho/lop/lung.webp" width="63" height="88" preserveAspectRatio="none"/></svg>';
-const pmMini = (c, cls = '') => `<span class="pm-mini ${c[1] > 1 ? 'red' : ''} ${cls}" role="img" aria-label="${pmName(c)}">${face(c[0])}<i>${'♠♣♦♥'[c[1]]}</i></span>`;
+const pmMini = (c, cls = '') => `<span class="pm-mini ${c[1] > 1 ? 'red' : ''} ${c[0] === 10 ? 'muoi' : ''} ${cls}" role="img" aria-label="${pmName(c)}">${face(c[0])}<i>${'♠♣♦♥'[c[1]]}</i></span>`;
 const pmByRank = (a, b) => pmV(a) - pmV(b) || a[1] - b[1];
 const pmBySuit = (a, b) => a[1] - b[1] || pmV(a) - pmV(b);
 const pmMeldHtml = (g, p) => g.melds[p].length ? `<div class="pm-melds">${g.melds[p].map(m => `<span class="pm-meld">${[...m].sort(pmByRank).map(c => pmMini(c, g.sent.some(s => pmKey(s.c) === pmKey(c)) ? 'sent' : '')).join('')}</span>`).join('')}</div>` : '';
