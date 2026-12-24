@@ -125,13 +125,13 @@ Cỡ đã sát, không cần đổi.
 
 - **Họ:** vòng tia quay, khung vàng, số nhảy đếm lên, xu trào ra; hiện ngay trên chỗ bắn, không chặn tay.
 - **Mình thiếu:** chỉ có chữ bay cùng hiệu ứng chung của sảnh.
-- **Sửa:** vòng khiên vàng tự vẽ, tên cá, hệ số, số đếm lên trong khoảng 1 giây. Vẫn bắn tiếp được.
+- **Sửa:** vòng khiên vàng tự vẽ, tên cá, hệ số, số đếm lên trong khoảng 1 giây. Vẫn bắn tiếp được. *Đã làm.*
 
 ## 18. Giao diện (B)
 
-- **Nút:** họ dùng nút vuông viền kim loại cho kỹ năng, nút tròn vàng cho tăng giảm súng nằm sát đế. Mình đặt nút hơi xa đế. Sửa: đưa sát, viền vàng dập nổi.
-- **Khung:** họ dùng khung vàng chạm, góc có ngọc. Mình viền vàng một nét. Sửa: viền hai lớp, góc có đinh ngọc.
-- **Chữ số:** họ dùng số vàng chuyển màu, viền nâu đậm, đều bề ngang. Mình dùng một màu. Sửa: chuyển màu vàng, viền tối.
+- **Nút:** họ dùng nút vuông viền kim loại cho kỹ năng, nút tròn vàng cho tăng giảm súng nằm sát đế. Mình đặt nút hơi xa đế. Sửa: đưa sát, viền vàng dập nổi. *Đã làm.*
+- **Khung:** họ dùng khung vàng chạm, góc có ngọc. Mình viền vàng một nét. Sửa: viền hai lớp, góc có đinh ngọc. *Đã làm.*
+- **Chữ số:** họ dùng số vàng chuyển màu, viền nâu đậm, đều bề ngang. Mình dùng một màu. Sửa: chuyển màu vàng, viền tối. *Đã làm.*
 - **Không làm theo:** ô "jackpot" và nút tự bắn. Ô thưởng dồn nói về tiền mình không có; tự bắn khiến người chơi tiêu chip mà không để ý.
 
 ## 19. Màn chọn phòng (C)
