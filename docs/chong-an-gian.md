@@ -1,5 +1,26 @@
 # Chống ăn gian
 
+## Hiện nay (24/12/2026)
+
+| | DEV, người đã đăng nhập | LIVE |
+|---|---|---|
+| Ai giữ chip và rút kết quả | Máy chủ, mọi trò trong `config.js` | Trình duyệt |
+| Tự ghi chip, khai ván, nạp ví cũ, sửa ván dở | CHẶN | **LỌT** |
+| Đăng ký mang chip giả rồi nạp vào Casino Live | CHẶN: tài khoản mới bắt đầu từ 0 và nhận quà chào | **LỌT** |
+| Khai trúng ô vòng quay, đổi điểm khống | CHẶN: máy chủ quay và đổi | **LỌT** |
+| Sổ cái từng lần đổi ví | Có, chỉ ghi thêm. So với ví: `node dev.js doichieu` | Chưa có |
+
+Test giữ các dòng trên: `test/vi.test.js`, `test/angian.test.js`.
+
+**Còn hở:**
+- LIVE giữ nguyên như cũ cho tới khi chủ dự án cho chuyển phần này sang.
+- Khách chưa đăng nhập vẫn chơi bằng ví trên máy họ và sửa được; ví đó không vào được tài khoản.
+- Công cụ Dev (cộng chip, ép bài, chọn kết quả) cố ý mở, nên DEV chỉ chạy trong máy.
+- Bắn cá: máy chủ rút bắt hay không, nhưng vị trí cá ở trình duyệt, nên người sửa mã có thể không bao giờ bắn trượt. Tỉ lệ trả mỗi viên vẫn do máy chủ giữ.
+- Máy chơi hộ người (bot) và nhiều tài khoản một người: chưa chặn.
+
+Phần dưới là kết quả ngày 23/12, trước khi khóa ví. Nó còn đúng cho LIVE.
+
 Số liệu lấy từ `node dev.js angian` ngày 23/12/2026, chạy thật trên máy chủ tạm. Chạy lại lệnh đó để có số mới.
 
 ## Nói thẳng
@@ -39,7 +60,7 @@ Máy chủ:
 
 - **CHẶN:** chip âm, lẻ, NaN, quá lớn; tự cộng điểm, điểm mua, lượt quay; quay miễn phí nhiều lần một ngày; nhận quà, nhập mã, điểm danh hai lần; dò mã; ghi vào ví người khác; tài khoản bị khóa; vào quản trị không có quyền; vào trang Dev trên LIVE; mở nhầm cơ sở dữ liệu.
 - **LỌT:** ghi chip tùy ý; tự khai đủ ván để nhận quà nhiệm vụ; mang ví khách tự sửa vào lúc đăng ký; vòng quay lúc nào cũng khai trúng ô 100 điểm; quay trước lượt của ngày mai.
-- **Tài Xỉu, Bầu Cua, Xóc Đĩa, Rồng Hổ, Baccarat, Sicbo, Bánh Xe, Keno, Poker, Thả Bi, Rương, Phố Đèn Lồng, Đêm Trung Thu, Thị Trấn Bụi Đỏ, Mỏ Vàng, Rồng Biển, Xưởng Kẹo rút ở máy chủ (chỉ DEV):** gửi lặp mã, đổi cửa cùng mã, phiên bản cũ, mức đặt sai và khai kèm kết quả đều CHẶN. Nhưng ví vẫn sửa được qua `PUT /api/save`, nên chưa kín cho tới khi khóa đường đó.
+- **Tài Xỉu, Bầu Cua, Xóc Đĩa, Rồng Hổ, Baccarat, Sicbo, Bánh Xe, Keno, Poker, Thả Bi, Rương, Phố Đèn Lồng, Đêm Trung Thu, Thị Trấn Bụi Đỏ, Mỏ Vàng, Rồng Biển, Xưởng Kẹo rút ở máy chủ (chỉ DEV):** gửi lặp mã, đổi cửa cùng mã, phiên bản cũ, mức đặt sai và khai kèm kết quả đều CHẶN. Lúc đó ví còn sửa được qua `PUT /api/save`; trên DEV đường này đã khóa.
 
 ## Bộ phát hiện làm được gì
 
@@ -60,6 +81,8 @@ Nền đã có trong `choi.js` và chạy ở DEV cho Tài Xỉu, Bầu Cua, Xó
 | 5 | Tiến Lên, Phỏm | Máy chủ chia bài, chạy máy đánh, chỉ gửi bài của người chơi | Cao. Nhiều luật và trạng thái |
 | 6 | Mẻ Lưới, Long Cung | Gửi đạn theo từng loạt, máy chủ quyết con nào trúng. Vị trí cá vẫn ở trình duyệt | Cao. Nhiều lệnh nhất: 300 người bắn cần gom loạt và đo tải |
 | 7 | Tất cả | **Khóa chip**: `PUT /api/save` bỏ qua chip, số ván, lịch sử, nhiệm vụ, ván dở; chỉ còn lưu cài đặt. Vòng quay và đổi điểm cũng lên máy chủ. Đăng ký không nhận chip từ ví khách | Khách chưa đăng nhập chơi ví riêng, không đem vào tài khoản |
+
+**Trên DEV cả bảy bước đã xong** (chip cũ giữ nguyên, ghi thành "số dư đầu"; khách không mang chip vào tài khoản). Còn lại là đưa sang LIVE.
 
 Chỉ tới bước 7 mới thật sự hết sửa chip. Làm xong bước 1 đến 6 mà chưa khóa thì vẫn hở như cũ. Khi khóa, số chip hiện có không biết thật giả, nên cần quyết một lần: giữ nguyên hay đặt lại.
 
