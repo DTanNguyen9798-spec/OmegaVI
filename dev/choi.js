@@ -2,7 +2,7 @@
 // Khach chua dang nhap khong co vi o may chu nen van choi nhu cu.
 (() => {
   // Cac tro may chu dang rut (test/choi.test.js doi chieu voi choi.js): g/bay.js dua vao de ghi luat
-  window.choiTro = ['taixiu', 'baucua', 'xocdia', 'longho', 'baccarat', 'sicbo', 'roulette', 'keno', 'poker', 'thabi', 'denlong', 'trungthu', 'caoboi', 'movang', 'rongbien', 'xuongkeo', 'ruong', 'baicao', 'vongquay', 'thantai', 'khongoc', 'vuontrai', 'caothe', 'xidach', 'caothap', 'hainhip', 'thuyen', 'khobau', 'pokerdoi', 'leothap', 'dieu', 'luoi', 'longcung', 'bangcuc', 'mientay', 'vucsau', 'tienlen', 'demla', 'phom'];
+  window.choiTro = ['taixiu', 'baucua', 'xocdia', 'longho', 'baccarat', 'sicbo', 'roulette', 'keno', 'poker', 'thabi', 'denlong', 'trungthu', 'caoboi', 'movang', 'rongbien', 'xuongkeo', 'ruong', 'baicao', 'vongquay', 'loto', 'thantai', 'khongoc', 'vuontrai', 'caothe', 'xidach', 'caothap', 'hainhip', 'thuyen', 'khobau', 'pokerdoi', 'leothap', 'dieu', 'luoi', 'longcung', 'bangcuc', 'mientay', 'vucsau', 'tienlen', 'demla', 'phom'];
   let dang = ''; // tro dang cho may chu: chan bam hai lan va doi cua giua chung
   const khoa = tro => { if (dang === tro) document.querySelectorAll('#body button').forEach(b => { b.disabled = true; }); };
   const cong = o => Object.values(o).reduce((a, b) => a + b, 0);
@@ -76,6 +76,7 @@
   });
   motMuc('baicao', 'deal', () => ({}), (a, loi) => PLAY.baicao(loi), r => bc3Dien(r.kq.me, r.kq.cai, r.dat, r.tra));
   motMuc('vongquay', 'vqQuay', () => ({}), (a, loi) => PLAY.vongquay(loi), r => vqDien(r.kq.i, r.dat, r.tra));
+  motMuc('loto', 'loDo', () => ({ to: loTo }), (a, loi) => PLAY.loto(loi), (r, a, c) => loDien(r.kq.bi, c.to, r.dat, r.tra), undefined, () => loBan);
   motMuc('thantai', 'act', () => ({}), (a, loi) => PLAY.thantai(loi), r => tnDien(r.kq, r.dat));
   motMuc('khongoc', 'act', () => ({}), (a, loi) => PLAY.khongoc(loi), r => ncDien(r.kq, r.dat));
   motMuc('caothe', 'ctMua', () => ({}), (a, loi) => PLAY.caothe(loi), () => ctDienMua(), undefined, e => ctChan(e));

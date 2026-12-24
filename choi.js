@@ -74,6 +74,7 @@ const LUAT = {
   keno: motMuc('keno', r => { const a = Array.from({ length: 40 }, (_, i) => i + 1); for (let i = 0; i < 10; i++) { const j = i + r(40 - i); [a[i], a[j]] = [a[j], a[i]]; } return a.slice(0, 10); },
     (c, kq) => tron(c.muc * knMul(c.so.length, kq.filter(n => c.so.includes(n)).length)), soKeno),
   poker: motMuc('poker', (r, bai) => (bai ?? xaoBai(r)).slice(0, 5), (c, kq) => { const k = pkRank(kq); return k < 0 ? 0 : tron(c.muc * PK[k][1]); }),
+  loto: motMuc('loto', r => ({ bi: L('loRut')(r) }), (c, kq) => tron(c.muc * L('loXet')(c.to, kq.bi).he), c => L('loHopTo')(c.to)),
   thabi: motMuc('thabi', r => { const p = [0]; for (let i = 0; i < 8; i++) p.push(p[i] + r(2)); return p; },
     (c, kq) => tron(c.muc * TB[c.lv][1][kq[8]]), c => typeof c.lv === 'string' && Object.hasOwn(TB, c.lv)),
   ...Object.fromEntries(['denlong', 'trungthu'].map(id => [id, quayHinh(id, `SL_GAME.${id}`)])),
