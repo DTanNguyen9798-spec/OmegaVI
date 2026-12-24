@@ -132,7 +132,7 @@
     caothap: N('thua', 'thang', 'thang', 'leo'), xocdia: N('thua', 'nho', 'lon', 'bondo'), tienlen: N('suyt', 'toitrang', null, null), demla: N('suyt', 'toitrang', null, null),
     baicao: N('thua', 'thang', 'batay', null), vongquay: N('truot', 'nho', 'lon', null), caothe: N('truot', 'nho', 'lon', 'vuongmien'), pokerdoi: N('truot', 'haidoi', 'culu', 'sanhrong'), phom: N('mayu', 'u', null, null), poker: N('thua', 'nho', 'sanhnho', 'sanhrong'), denlong: N('thua', 'nho', 'lon', 'denthan'),
     caoboi: N('truot', 'nho', 'lon', 'canhtruong'), movang: N('thua', 'nho', 'lon', 'cuocbac'), rongbien: N('truot', 'nho', 'lon', 'barong'),
-    xuongkeo: N('truot', 'nho', 'lon', 'timsao'), ruong: N('truot', 'nho', 'lon', 'ngoc'), luoi: ca, mientay: ca, vucsau: ca, longcung: ca, bangcuc: ca,
+    xuongkeo: N('truot', 'nho', 'lon', 'timsao'), loto: N('truot', 'nho', 'kinhsom', 'kinhsom'), ruong: N('truot', 'nho', 'lon', 'ngoc'), luoi: ca, mientay: ca, vucsau: ca, longcung: ca, bangcuc: ca,
     dieu: N('dutngay', 'nho', 'bay10', 'tran'), thabi: N('giua', 'nho', 'trai', 'trai'), hainhip: N('thua', 'thang', 'latkeo', null),
     leothap: N('roi', 'dinh', 'dinh', 'dinh'),
     thuyen: N('lat', 'quahet', 'quahet', 'quahet'), trungthu: N('truot', 'nho', 'lon', 'trang30'), vuontrai: N('truot', 'nho', 'lon', 'duahau'), khobau: N('giua', 'hangdau', 'hangdau', 'hangdau'),

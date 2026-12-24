@@ -1413,4 +1413,18 @@ Chưa có ván nào trong khoảng này.|Tidak ada ronde pada periode ini.
 Bạn đã dùng hết lượt của bộ mã này.|Jatah Anda untuk set kode ini habis.
 Tài khoản này chưa phải đại lý.|Akun ini bukan agen.
 Người này không thuộc nhánh của bạn.|Orang ini tidak ada di cabang Anda.
+Lô Tô|Loto
+Chọn mức rồi dò số|Pilih taruhan lalu undi
+Đổi tờ|Ganti kartu
+Bi #/#|Bola #/#
+Dò nhanh|Undi cepat
+Dò số|Undi
+Đang kêu số|Membacakan nomor
+Kinh ở bi thứ #!|Baris lengkap di bola #!
+Chưa kinh.|Tidak ada baris.
+Kinh trước bi #|Baris sebelum bola #
+Tờ có # hàng, mỗi hàng # số.|Kartu berisi # baris, tiap baris # nomor.
+Mỗi ván rút tối đa # bi trong # số, hàng nào đủ # số trước là Kinh.|Tiap ronde diundi paling banyak # bola dari #; baris pertama yang # nomornya lengkap menang.
+Kinh càng sớm hệ số càng cao; tờ nào cũng có cơ hội như nhau.|Makin cepat baris lengkap, makin besar pengali; semua kartu berpeluang sama.
+Các bi đã ra|Bola yang keluar
 `);

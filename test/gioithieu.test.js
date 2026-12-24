@@ -174,3 +174,14 @@ test('cấu hình vô lý bị từ chối; đường quản trị cần đăng 
     for (const c of [m.khach(), p]) assert.equal((await (g === 'GET' ? c.get(d.slice(5)) : c.post(d.slice(5)))).status, 401, k);
   }
 });
+
+test('nghi tài khoản ảo: hai địa chỉ IPv6 cùng /64 tính là một mạng; khác /64 thì không', async t => {
+  const m = await mo(t), app = m.app, khong = () => {};
+  const gt = require('../gioithieu.js').gan({ store: app, Err: Error, mine: khong, putW: khong, player: () => ({}), admin: () => ({}), getPlayer: khong, reason: khong, lim: { take: khong }, qt: app.qt });
+  const a = await m.nguoi('ong_a'), b = await m.nguoi('ong_b'), c = await m.nguoi('ong_c'), nghi = p => app.q('SELECT nghi FROM gt_tv WHERE pid = ?').get(p.id).nghi;
+  gt.dangKy({ ip: '2001:db8:1:2::1', body: {} }, a.id);
+  gt.dangKy({ ip: '2001:db8:1:2:aaaa:bbbb:cccc:dddd', body: { gt: a.ma } }, b.id);
+  gt.dangKy({ ip: '2001:db8:1:3::1', body: { gt: a.ma } }, c.id);
+  assert.deepEqual([nghi(b), nghi(c)], [1, 0]);
+  gt.dong();
+});
