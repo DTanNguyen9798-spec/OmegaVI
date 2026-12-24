@@ -262,6 +262,7 @@ Chip|칩
 Một lượt vòng quay miễn phí mỗi ngày|하루 한 번 무료 룰렛
 Chip chỉ để chơi, không quy đổi ra tiền|칩은 놀이용이며 현금 가치가 없습니다
 Điểm và chip chỉ dùng trong game: không nạp, không rút, không đổi thưởng.|포인트와 칩은 놀이용입니다: 충전, 출금, 경품이 없습니다.
+Chỉ dành cho người từ # tuổi trở lên.|#세 이상만 이용할 수 있습니다.
 Cấp #|레벨 #
 Ghé vịnh mỗi ngày|매일 만에 들르세요
 Điểm danh nhận # điểm|출석하고 # 포인트
@@ -1132,4 +1133,114 @@ vừa nổ hũ ở|님 잭팟 당첨:
 NỔ HŨ|잭팟
 Quảng cáo|광고
 chip|칩
+Chỉ dành cho người từ # tuổi|#세 이상만 이용 가능
+‹ Về sảnh|‹ 로비로 돌아가기
+Giới thiệu bạn bè|친구 초대
+Đầu tư cùng chúng tôi (trò mô phỏng bằng chip)|함께 투자하기(칩 시뮬레이션 게임)
+Đầu tư cùng chúng tôi|함께 투자하기
+OmegaVI · Giới thiệu bạn bè|OmegaVI · 친구 초대
+OmegaVI · Đầu tư cùng chúng tôi|OmegaVI · 함께 투자하기
+Mã giới thiệu (nếu có)|초대 코드(선택)
+Số điện thoại|전화번호
+Thêm số để xác minh tài khoản sau này.|나중에 계정을 인증하려면 번호를 추가하세요.
+Lưu số|번호 저장
+Nhập số mới để đổi|변경하려면 새 번호를 입력하세요
+đã xác minh|인증됨
+chưa xác minh.|인증 안 됨.
+Gửi mã xác minh sẽ có sau.|인증 코드 발송은 추후 제공됩니다.
+Hoa hồng là chip trong trò chơi|수수료는 게임 칩입니다
+không bán|판매 불가
+không đổi ra tiền|현금 교환 불가
+không đổi quà.|선물 교환 불가.
+không đổi ra tiền.|현금 교환 불가.
+Mã của bạn|내 코드
+Đường dẫn mời|초대 링크
+Chép đường dẫn|링크 복사
+Đã chép|복사됨
+Người giới thiệu bạn|나를 초대한 사람
+Chương trình đang tạm dừng.|프로그램이 일시 중지되었습니다.
+Hoa hồng của bạn đang bị khóa.|수수료가 잠겨 있습니다.
+Chờ nhận|대기 중
+Cấp|등급
+Thành viên|회원
+Đồng|브론즈
+Bạc|실버
+Vàng|골드
+Kim Cương|다이아몬드
+Lên Đồng|브론즈까지
+Lên Bạc|실버까지
+Lên Vàng|골드까지
+Lên Kim Cương|다이아몬드까지
+Đội của bạn (# ngày)|내 팀(#일)
+Tầng # (F#)|#단계(F#)
+F# hoạt động|활동 F#
+Doanh số nhóm|그룹 실적
+cần # F# hoạt động (còn thiếu #) và doanh số nhóm # (còn thiếu #).|활동 F# #명(#명 부족)과 그룹 실적 #(# 부족)이 필요합니다.
+F# hoạt động là F# cược hợp lệ từ # chip.|활동 F#란 유효 베팅이 #칩 이상인 F#입니다.
+Bạn đang ở cấp cao nhất.|최고 등급입니다.
+Cược hợp lệ # ngày|#일간 유효 베팅
+Chưa có ai nhập mã của bạn.|아직 내 코드를 사용한 사람이 없습니다.
+Các cấp và mức hưởng|등급과 혜택
+Hệ số|배수
+Nhận tới|수령 단계
+Quản lý|관리
+Trên cược hợp lệ|유효 베팅 기준
+Trên chip nhận từ sự kiện|이벤트로 받은 칩 기준
+không có|없음
+Thưởng doanh số F# trong tháng|월간 F# 실적 보너스
+Tối đa # chip mỗi ngày.|하루 최대 #칩.
+Chỉ tính bàn do máy chủ rút kết quả (Casino Live).|서버가 결과를 추첨하는 테이블만 인정됩니다(라이브 카지노).
+Sổ hoa hồng|수수료 내역
+Ngày|날짜
+Khoản|항목
+Từ|대상
+Tính trên|계산 기준
+Cược|베팅
+Chip nhận|받은 칩
+Thưởng quản lý|관리 보너스
+Thưởng doanh số|실적 보너스
+Chưa có khoản nào.|아직 내역이 없습니다.
+Đã nhận # chip vào ví.|#칩이 지갑에 추가되었습니다.
+Hãy đăng nhập ở sảnh (mục Tính năng) rồi mở lại trang này.|로비(기능 메뉴)에서 로그인한 뒤 이 페이지를 다시 여세요.
+Trò mô phỏng bằng chip|칩으로 하는 시뮬레이션 게임
+không phải đầu tư thật|실제 투자가 아닙니다
+Đồ thị mô phỏng # phút|#분 모의 차트
+hiện tại #|현재 #
+Chỉ số mô phỏng (để xem|모의 지수(참고용
+không ảnh hưởng mức trả của gói):|상품 지급액에는 영향이 없습니다):
+Các gói|상품
+Đang tạm dừng bán.|판매 일시 중지.
+Gói Mầm|새싹 상품
+Gói Chồi|새순 상품
+Gói Cây|나무 상품
+Giá # chip|가격 #칩
+# kỳ|#회
+mỗi kỳ # ngày|회당 #일
+mỗi kỳ # giờ|회당 #시간
+mỗi kỳ # phút|회당 #분
+Trả # mỗi kỳ|매회 # 지급
+thêm # kỳ cuối|마지막 회에 # 추가
+Tổng nhận #|총 수령 #
+Chưa có gói nào đang mở.|판매 중인 상품이 없습니다.
+Hợp đồng của bạn|내 계약
+Nhận # chip đến hạn|만기된 #칩 받기
+Gói|상품
+Đã nộp|납입
+Kỳ đã nhận|받은 회차
+Đã nhận / tổng|받음 / 합계
+Kỳ tới|다음 회차
+chờ nhận|수령 가능
+xong|완료
+Bạn chưa đăng ký gói nào.|아직 가입한 상품이 없습니다.
+Không hủy giữa chừng được.|도중에 취소할 수 없습니다.
+Đăng ký @ giá @ chip?|@ 상품을 @칩에 가입할까요?
+Đã đăng ký @.|@ 가입 완료.
+Gói này đang tạm dừng.|이 상품은 일시 중지되었습니다.
+Gói đã hết suất, hãy quay lại sau.|상품이 마감되었습니다. 나중에 다시 오세요.
+Chưa tới hạn trả.|아직 지급일이 아닙니다.
+Chưa có hoa hồng để nhận.|받을 수수료가 없습니다.
+Hoa hồng của tài khoản này đang bị khóa.|이 계정의 수수료는 잠겨 있습니다.
+Mã giới thiệu không đúng.|초대 코드가 잘못되었습니다.
+Kiểm tra lại, hoặc để trống ô này.|확인하거나 이 칸을 비워 두세요.
+Mỗi người giữ tối đa # hợp đồng @ cùng lúc.|한 사람당 @ 계약은 동시에 최대 #개입니다.
 `);

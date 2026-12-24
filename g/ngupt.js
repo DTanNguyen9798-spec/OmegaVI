@@ -262,6 +262,7 @@ Chip|Fichas
 Một lượt vòng quay miễn phí mỗi ngày|Um giro grátis da roda por dia
 Chip chỉ để chơi, không quy đổi ra tiền|As fichas são só para jogar e não têm valor em dinheiro
 Điểm và chip chỉ dùng trong game: không nạp, không rút, không đổi thưởng.|Pontos e fichas são só para jogar: sem depósitos, sem saques, sem prêmios.
+Chỉ dành cho người từ # tuổi trở lên.|Apenas para maiores de # anos.
 Cấp #|Nível #
 Ghé vịnh mỗi ngày|Visite a baía todo dia
 Điểm danh nhận # điểm|Faça check-in e ganhe # pontos
@@ -1132,4 +1133,114 @@ vừa nổ hũ ở|tirou o prêmio máximo em
 NỔ HŨ|PRÊMIO MÁXIMO
 Quảng cáo|Anúncio
 chip|fichas
+Chỉ dành cho người từ # tuổi|Apenas para maiores de # anos
+‹ Về sảnh|‹ Voltar ao salão
+Giới thiệu bạn bè|Indique um amigo
+Đầu tư cùng chúng tôi (trò mô phỏng bằng chip)|Invista connosco (jogo de simulação com fichas)
+Đầu tư cùng chúng tôi|Invista connosco
+OmegaVI · Giới thiệu bạn bè|OmegaVI · Indique um amigo
+OmegaVI · Đầu tư cùng chúng tôi|OmegaVI · Invista connosco
+Mã giới thiệu (nếu có)|Código de convite (opcional)
+Số điện thoại|Número de telefone
+Thêm số để xác minh tài khoản sau này.|Adicione um número para verificar a conta mais tarde.
+Lưu số|Guardar número
+Nhập số mới để đổi|Introduza um novo número para o alterar
+đã xác minh|verificado
+chưa xác minh.|não verificado.
+Gửi mã xác minh sẽ có sau.|O envio de códigos de verificação chegará mais tarde.
+Hoa hồng là chip trong trò chơi|A comissão são fichas do jogo
+không bán|não se vendem
+không đổi ra tiền|não se trocam por dinheiro
+không đổi quà.|não se trocam por presentes.
+không đổi ra tiền.|não se trocam por dinheiro.
+Mã của bạn|O seu código
+Đường dẫn mời|Ligação de convite
+Chép đường dẫn|Copiar ligação
+Đã chép|Copiado
+Người giới thiệu bạn|Foi convidado por
+Chương trình đang tạm dừng.|O programa está em pausa.
+Hoa hồng của bạn đang bị khóa.|A sua comissão está bloqueada.
+Chờ nhận|Pendente
+Cấp|Nível de membro
+Thành viên|Membro
+Đồng|Bronze
+Bạc|Prata
+Vàng|Ouro
+Kim Cương|Diamante
+Lên Đồng|Para chegar a Bronze
+Lên Bạc|Para chegar a Prata
+Lên Vàng|Para chegar a Ouro
+Lên Kim Cương|Para chegar a Diamante
+Đội của bạn (# ngày)|A sua equipa (# dias)
+Tầng # (F#)|Escalão # (F#)
+F# hoạt động|F# ativos
+Doanh số nhóm|Volume do grupo
+cần # F# hoạt động (còn thiếu #) và doanh số nhóm # (còn thiếu #).|precisa de # F# ativos (faltam #) e de um volume de grupo de # (faltam #).
+F# hoạt động là F# cược hợp lệ từ # chip.|Um F# ativo é um F# com apostas válidas de pelo menos # fichas.
+Bạn đang ở cấp cao nhất.|Está no nível mais alto.
+Cược hợp lệ # ngày|Apostas válidas, # dias
+Chưa có ai nhập mã của bạn.|Ainda ninguém usou o seu código.
+Các cấp và mức hưởng|Níveis e recompensas
+Hệ số|Fator
+Nhận tới|Recebe até
+Quản lý|Gestão
+Trên cược hợp lệ|Sobre apostas válidas
+Trên chip nhận từ sự kiện|Sobre fichas recebidas de eventos
+không có|nenhum
+Thưởng doanh số F# trong tháng|Bónus mensal de volume F#
+Tối đa # chip mỗi ngày.|Até # fichas por dia.
+Chỉ tính bàn do máy chủ rút kết quả (Casino Live).|Só contam as mesas em que o servidor sorteia o resultado (Casino ao Vivo).
+Sổ hoa hồng|Registo de comissões
+Ngày|Data
+Khoản|Item
+Từ|De
+Tính trên|Calculado sobre
+Cược|Apostar
+Chip nhận|Fichas recebidas
+Thưởng quản lý|Bónus de gestão
+Thưởng doanh số|Bónus de volume
+Chưa có khoản nào.|Ainda não há nada.
+Đã nhận # chip vào ví.|# fichas adicionadas à sua carteira.
+Hãy đăng nhập ở sảnh (mục Tính năng) rồi mở lại trang này.|Inicie sessão no salão (secção Funcionalidades) e volte a abrir esta página.
+Trò mô phỏng bằng chip|Jogo de simulação jogado com fichas
+không phải đầu tư thật|não é um investimento real
+Đồ thị mô phỏng # phút|Gráfico simulado de # minutos
+hiện tại #|agora #
+Chỉ số mô phỏng (để xem|Índice simulado (apenas para ver
+không ảnh hưởng mức trả của gói):|não afeta os pagamentos dos pacotes):
+Các gói|Pacotes
+Đang tạm dừng bán.|Vendas em pausa.
+Gói Mầm|Pacote Broto
+Gói Chồi|Pacote Rebento
+Gói Cây|Pacote Árvore
+Giá # chip|Preço # fichas
+# kỳ|# períodos
+mỗi kỳ # ngày|# dia(s) por período
+mỗi kỳ # giờ|# hora(s) por período
+mỗi kỳ # phút|# minuto(s) por período
+Trả # mỗi kỳ|Paga # por período
+thêm # kỳ cuối|mais # no último período
+Tổng nhận #|Total a receber #
+Chưa có gói nào đang mở.|Não há pacotes abertos.
+Hợp đồng của bạn|Os seus contratos
+Nhận # chip đến hạn|Receber # fichas vencidas
+Gói|Pacote
+Đã nộp|Pago
+Kỳ đã nhận|Períodos recebidos
+Đã nhận / tổng|Recebido / total
+Kỳ tới|Próximo período
+chờ nhận|por receber
+xong|concluído
+Bạn chưa đăng ký gói nào.|Ainda não subscreveu nenhum pacote.
+Không hủy giữa chừng được.|Não pode ser cancelado a meio.
+Đăng ký @ giá @ chip?|Subscrever @ por @ fichas?
+Đã đăng ký @.|Subscreveu @.
+Gói này đang tạm dừng.|Este pacote está em pausa.
+Gói đã hết suất, hãy quay lại sau.|Pacote esgotado, volte mais tarde.
+Chưa tới hạn trả.|Ainda não há pagamento vencido.
+Chưa có hoa hồng để nhận.|Não há comissão para receber.
+Hoa hồng của tài khoản này đang bị khóa.|A comissão desta conta está bloqueada.
+Mã giới thiệu không đúng.|Código de convite errado.
+Kiểm tra lại, hoặc để trống ô này.|Verifique ou deixe este campo vazio.
+Mỗi người giữ tối đa # hợp đồng @ cùng lúc.|Cada jogador pode ter no máximo # contratos @ ao mesmo tempo.
 `);

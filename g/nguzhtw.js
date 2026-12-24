@@ -262,6 +262,7 @@ Chip|籌碼
 Một lượt vòng quay miễn phí mỗi ngày|每天一次免費轉盤
 Chip chỉ để chơi, không quy đổi ra tiền|籌碼僅供遊戲,沒有現金價值
 Điểm và chip chỉ dùng trong game: không nạp, không rút, không đổi thưởng.|積分和籌碼僅供遊戲:不充值、不提現、不兌獎。
+Chỉ dành cho người từ # tuổi trở lên.|僅限年滿 # 歲者使用。
 Cấp #|等級 #
 Ghé vịnh mỗi ngày|每天來海灣看看
 Điểm danh nhận # điểm|簽到領 # 積分
@@ -1132,4 +1133,114 @@ vừa nổ hũ ở|在以下游戲中中了頭獎:
 NỔ HŨ|頭獎
 Quảng cáo|廣告
 chip|籌碼
+Chỉ dành cho người từ # tuổi|僅限年滿 # 歲者
+‹ Về sảnh|‹ 返回大廳
+Giới thiệu bạn bè|邀請好友
+Đầu tư cùng chúng tôi (trò mô phỏng bằng chip)|與我們一起投資（籌碼模擬遊戲）
+Đầu tư cùng chúng tôi|與我們一起投資
+OmegaVI · Giới thiệu bạn bè|OmegaVI · 邀請好友
+OmegaVI · Đầu tư cùng chúng tôi|OmegaVI · 與我們一起投資
+Mã giới thiệu (nếu có)|邀請碼（可選）
+Số điện thoại|手機號碼
+Thêm số để xác minh tài khoản sau này.|新增號碼，以便日後驗證賬戶。
+Lưu số|儲存號碼
+Nhập số mới để đổi|輸入新號碼即可更換
+đã xác minh|已驗證
+chưa xác minh.|未驗證。
+Gửi mã xác minh sẽ có sau.|傳送驗證碼功能以後推出。
+Hoa hồng là chip trong trò chơi|佣金是遊戲內籌碼
+không bán|不出售
+không đổi ra tiền|不可兌換現金
+không đổi quà.|不可兌換禮品。
+không đổi ra tiền.|不可兌換現金。
+Mã của bạn|你的邀請碼
+Đường dẫn mời|邀請連結
+Chép đường dẫn|複製連結
+Đã chép|已複製
+Người giới thiệu bạn|你的推薦人
+Chương trình đang tạm dừng.|活動暫停中。
+Hoa hồng của bạn đang bị khóa.|你的佣金已被鎖定。
+Chờ nhận|待領取
+Cấp|等級
+Thành viên|會員
+Đồng|青銅
+Bạc|白銀
+Vàng|黃金
+Kim Cương|鑽石
+Lên Đồng|升到青銅
+Lên Bạc|升到白銀
+Lên Vàng|升到黃金
+Lên Kim Cương|升到鑽石
+Đội của bạn (# ngày)|你的團隊（# 天）
+Tầng # (F#)|第 # 層（F#）
+F# hoạt động|活躍 F#
+Doanh số nhóm|團隊業績
+cần # F# hoạt động (còn thiếu #) và doanh số nhóm # (còn thiếu #).|還需 # 名活躍 F#（還差 #）和團隊業績 #（還差 #）。
+F# hoạt động là F# cược hợp lệ từ # chip.|活躍 F# 指有效投注達 # 籌碼以上的 F#。
+Bạn đang ở cấp cao nhất.|你已是最高等級。
+Cược hợp lệ # ngày|# 天有效投注
+Chưa có ai nhập mã của bạn.|還沒有人使用你的邀請碼。
+Các cấp và mức hưởng|等級與獎勵
+Hệ số|係數
+Nhận tới|可享至
+Quản lý|管理
+Trên cược hợp lệ|按有效投注
+Trên chip nhận từ sự kiện|按活動所得籌碼
+không có|無
+Thưởng doanh số F# trong tháng|F# 月度業績獎勵
+Tối đa # chip mỗi ngày.|每天最多 # 籌碼。
+Chỉ tính bàn do máy chủ rút kết quả (Casino Live).|僅計算由伺服器開獎的桌臺（真人娛樂場）。
+Sổ hoa hồng|佣金記錄
+Ngày|日期
+Khoản|專案
+Từ|來自
+Tính trên|計算基數
+Cược|下注
+Chip nhận|所得籌碼
+Thưởng quản lý|管理獎勵
+Thưởng doanh số|業績獎勵
+Chưa có khoản nào.|暫無記錄。
+Đã nhận # chip vào ví.|# 籌碼已存入錢包。
+Hãy đăng nhập ở sảnh (mục Tính năng) rồi mở lại trang này.|請在大廳登入（功能欄目），然後重新開啟本頁。
+Trò mô phỏng bằng chip|用籌碼進行的模擬遊戲
+không phải đầu tư thật|不是真實投資
+Đồ thị mô phỏng # phút|# 分鐘模擬走勢圖
+hiện tại #|當前 #
+Chỉ số mô phỏng (để xem|模擬指數（僅供觀看
+không ảnh hưởng mức trả của gói):|不影響套餐回報）：
+Các gói|套餐
+Đang tạm dừng bán.|暫停銷售。
+Gói Mầm|萌芽套餐
+Gói Chồi|新苗套餐
+Gói Cây|大樹套餐
+Giá # chip|價格 # 籌碼
+# kỳ|# 期
+mỗi kỳ # ngày|每期 # 天
+mỗi kỳ # giờ|每期 # 小時
+mỗi kỳ # phút|每期 # 分鐘
+Trả # mỗi kỳ|每期返 #
+thêm # kỳ cuối|最後一期另加 #
+Tổng nhận #|總返還 #
+Chưa có gói nào đang mở.|暫無開放的套餐。
+Hợp đồng của bạn|你的合約
+Nhận # chip đến hạn|領取到期的 # 籌碼
+Gói|套餐
+Đã nộp|已投入
+Kỳ đã nhận|已領期數
+Đã nhận / tổng|已領 / 總額
+Kỳ tới|下一期
+chờ nhận|待領取
+xong|已完成
+Bạn chưa đăng ký gói nào.|你還沒有訂購任何套餐。
+Không hủy giữa chừng được.|中途不可取消。
+Đăng ký @ giá @ chip?|確定以 @ 籌碼訂購 @ 嗎？
+Đã đăng ký @.|已訂購 @。
+Gói này đang tạm dừng.|該套餐暫停中。
+Gói đã hết suất, hãy quay lại sau.|套餐名額已滿，請稍後再來。
+Chưa tới hạn trả.|尚未到返還時間。
+Chưa có hoa hồng để nhận.|暫無可領取的佣金。
+Hoa hồng của tài khoản này đang bị khóa.|該賬戶的佣金已被鎖定。
+Mã giới thiệu không đúng.|邀請碼不正確。
+Kiểm tra lại, hoặc để trống ô này.|請檢查，或將此項留空。
+Mỗi người giữ tối đa # hợp đồng @ cùng lúc.|每人同時最多持有 # 份@合約。
 `);

@@ -262,6 +262,7 @@ Chip|Jetons
 Một lượt vòng quay miễn phí mỗi ngày|Un tour de roue gratuit par jour
 Chip chỉ để chơi, không quy đổi ra tiền|Les jetons servent uniquement à jouer et n'ont aucune valeur en argent
 Điểm và chip chỉ dùng trong game: không nạp, không rút, không đổi thưởng.|Les points et jetons servent uniquement à jouer : aucun dépôt, aucun retrait, aucun prix.
+Chỉ dành cho người từ # tuổi trở lên.|Réservé aux personnes de # ans et plus.
 Cấp #|Niveau #
 Ghé vịnh mỗi ngày|Visitez la baie chaque jour
 Điểm danh nhận # điểm|Pointez pour # points
@@ -1132,4 +1133,114 @@ vừa nổ hũ ở|a décroché le jackpot sur
 NỔ HŨ|JACKPOT
 Quảng cáo|Publicité
 chip|jetons
+Chỉ dành cho người từ # tuổi|Réservé aux # ans et plus
+‹ Về sảnh|‹ Retour au hall
+Giới thiệu bạn bè|Parrainer un ami
+Đầu tư cùng chúng tôi (trò mô phỏng bằng chip)|Investissez avec nous (jeu de simulation en jetons)
+Đầu tư cùng chúng tôi|Investissez avec nous
+OmegaVI · Giới thiệu bạn bè|OmegaVI · Parrainer un ami
+OmegaVI · Đầu tư cùng chúng tôi|OmegaVI · Investissez avec nous
+Mã giới thiệu (nếu có)|Code de parrainage (facultatif)
+Số điện thoại|Numéro de téléphone
+Thêm số để xác minh tài khoản sau này.|Ajoutez un numéro pour vérifier votre compte plus tard.
+Lưu số|Enregistrer le numéro
+Nhập số mới để đổi|Saisissez un nouveau numéro pour le changer
+đã xác minh|vérifié
+chưa xác minh.|non vérifié.
+Gửi mã xác minh sẽ có sau.|L'envoi de codes de vérification viendra plus tard.
+Hoa hồng là chip trong trò chơi|La commission est en jetons du jeu
+không bán|non vendus
+không đổi ra tiền|non échangeables contre de l'argent
+không đổi quà.|non échangeables contre des cadeaux.
+không đổi ra tiền.|non échangeables contre de l'argent.
+Mã của bạn|Votre code
+Đường dẫn mời|Lien d'invitation
+Chép đường dẫn|Copier le lien
+Đã chép|Copié
+Người giới thiệu bạn|Vous avez été parrainé par
+Chương trình đang tạm dừng.|Le programme est en pause.
+Hoa hồng của bạn đang bị khóa.|Votre commission est bloquée.
+Chờ nhận|En attente
+Cấp|Rang
+Thành viên|Membre
+Đồng|Bronze
+Bạc|Argent
+Vàng|Or
+Kim Cương|Diamant
+Lên Đồng|Pour atteindre Bronze
+Lên Bạc|Pour atteindre Argent
+Lên Vàng|Pour atteindre Or
+Lên Kim Cương|Pour atteindre Diamant
+Đội của bạn (# ngày)|Votre équipe (# jours)
+Tầng # (F#)|Niveau # (F#)
+F# hoạt động|F# actifs
+Doanh số nhóm|Volume du groupe
+cần # F# hoạt động (còn thiếu #) và doanh số nhóm # (còn thiếu #).|il vous faut # F# actifs (encore #) et un volume de groupe de # (encore #).
+F# hoạt động là F# cược hợp lệ từ # chip.|Un F# actif est un F# avec des mises valides d'au moins # jetons.
+Bạn đang ở cấp cao nhất.|Vous êtes au rang le plus élevé.
+Cược hợp lệ # ngày|Mises valides, # jours
+Chưa có ai nhập mã của bạn.|Personne n'a encore utilisé votre code.
+Các cấp và mức hưởng|Rangs et récompenses
+Hệ số|Coefficient
+Nhận tới|Touche jusqu'à
+Quản lý|Gestion
+Trên cược hợp lệ|Sur les mises valides
+Trên chip nhận từ sự kiện|Sur les jetons reçus des événements
+không có|aucun
+Thưởng doanh số F# trong tháng|Prime mensuelle de volume F#
+Tối đa # chip mỗi ngày.|Jusqu'à # jetons par jour.
+Chỉ tính bàn do máy chủ rút kết quả (Casino Live).|Seules comptent les tables dont le serveur tire le résultat (Casino en direct).
+Sổ hoa hồng|Registre des commissions
+Ngày|Date
+Khoản|Poste
+Từ|De
+Tính trên|Calculé sur
+Cược|Miser
+Chip nhận|Jetons reçus
+Thưởng quản lý|Prime de gestion
+Thưởng doanh số|Prime de volume
+Chưa có khoản nào.|Rien pour l'instant.
+Đã nhận # chip vào ví.|# jetons ajoutés à votre portefeuille.
+Hãy đăng nhập ở sảnh (mục Tính năng) rồi mở lại trang này.|Connectez-vous depuis le hall (rubrique Fonctions), puis rouvrez cette page.
+Trò mô phỏng bằng chip|Jeu de simulation joué en jetons
+không phải đầu tư thật|ce n'est pas un vrai investissement
+Đồ thị mô phỏng # phút|Graphique simulé sur # minutes
+hiện tại #|actuellement #
+Chỉ số mô phỏng (để xem|Indice simulé (pour information
+không ảnh hưởng mức trả của gói):|sans effet sur les gains des formules) :
+Các gói|Formules
+Đang tạm dừng bán.|Vente en pause.
+Gói Mầm|Formule Germe
+Gói Chồi|Formule Pousse
+Gói Cây|Formule Arbre
+Giá # chip|Prix # jetons
+# kỳ|# périodes
+mỗi kỳ # ngày|# jour(s) par période
+mỗi kỳ # giờ|# heure(s) par période
+mỗi kỳ # phút|# minute(s) par période
+Trả # mỗi kỳ|Verse # par période
+thêm # kỳ cuối|plus # à la dernière période
+Tổng nhận #|Total reçu #
+Chưa có gói nào đang mở.|Aucune formule ouverte.
+Hợp đồng của bạn|Vos contrats
+Nhận # chip đến hạn|Encaisser # jetons échus
+Gói|Formule
+Đã nộp|Versé
+Kỳ đã nhận|Périodes reçues
+Đã nhận / tổng|Reçu / total
+Kỳ tới|Prochaine période
+chờ nhận|à encaisser
+xong|terminé
+Bạn chưa đăng ký gói nào.|Vous n'avez souscrit aucune formule.
+Không hủy giữa chừng được.|Annulation impossible en cours de route.
+Đăng ký @ giá @ chip?|Souscrire à @ pour @ jetons ?
+Đã đăng ký @.|Souscription à @ effectuée.
+Gói này đang tạm dừng.|Cette formule est en pause.
+Gói đã hết suất, hãy quay lại sau.|Formule épuisée, revenez plus tard.
+Chưa tới hạn trả.|Aucun versement n'est encore dû.
+Chưa có hoa hồng để nhận.|Aucune commission à encaisser.
+Hoa hồng của tài khoản này đang bị khóa.|La commission de ce compte est bloquée.
+Mã giới thiệu không đúng.|Code de parrainage incorrect.
+Kiểm tra lại, hoặc để trống ô này.|Vérifiez-le ou laissez ce champ vide.
+Mỗi người giữ tối đa # hợp đồng @ cùng lúc.|Chaque joueur peut détenir au plus # contrats @ à la fois.
 `);

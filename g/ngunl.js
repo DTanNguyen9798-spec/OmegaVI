@@ -262,6 +262,7 @@ Chip|Chips
 Một lượt vòng quay miễn phí mỗi ngày|Eén gratis draai per dag
 Chip chỉ để chơi, không quy đổi ra tiền|Chips zijn alleen om te spelen en hebben geen geldwaarde
 Điểm và chip chỉ dùng trong game: không nạp, không rút, không đổi thưởng.|Punten en chips zijn alleen om te spelen: niet storten, niet opnemen, geen prijzen.
+Chỉ dành cho người từ # tuổi trở lên.|Uitsluitend voor # jaar en ouder.
 Cấp #|Niveau #
 Ghé vịnh mỗi ngày|Bezoek elke dag de baai
 Điểm danh nhận # điểm|Check in voor # punten
@@ -1132,4 +1133,114 @@ vừa nổ hũ ở|won de jackpot bij
 NỔ HŨ|JACKPOT
 Quảng cáo|Advertentie
 chip|chips
+Chỉ dành cho người từ # tuổi|Alleen voor # jaar en ouder
+‹ Về sảnh|‹ Terug naar de lobby
+Giới thiệu bạn bè|Nodig een vriend uit
+Đầu tư cùng chúng tôi (trò mô phỏng bằng chip)|Investeer met ons (een simulatiespel met chips)
+Đầu tư cùng chúng tôi|Investeer met ons
+OmegaVI · Giới thiệu bạn bè|OmegaVI · Nodig een vriend uit
+OmegaVI · Đầu tư cùng chúng tôi|OmegaVI · Investeer met ons
+Mã giới thiệu (nếu có)|Uitnodigingscode (optioneel)
+Số điện thoại|Telefoonnummer
+Thêm số để xác minh tài khoản sau này.|Voeg een nummer toe om je account later te verifiëren.
+Lưu số|Nummer opslaan
+Nhập số mới để đổi|Voer een nieuw nummer in om het te wijzigen
+đã xác minh|geverifieerd
+chưa xác minh.|niet geverifieerd.
+Gửi mã xác minh sẽ có sau.|Het versturen van verificatiecodes komt later.
+Hoa hồng là chip trong trò chơi|Commissie bestaat uit spelchips
+không bán|niet te koop
+không đổi ra tiền|niet inwisselbaar voor geld
+không đổi quà.|niet inwisselbaar voor cadeaus.
+không đổi ra tiền.|niet inwisselbaar voor geld.
+Mã của bạn|Jouw code
+Đường dẫn mời|Uitnodigingslink
+Chép đường dẫn|Link kopiëren
+Đã chép|Gekopieerd
+Người giới thiệu bạn|Je bent uitgenodigd door
+Chương trình đang tạm dừng.|Het programma is gepauzeerd.
+Hoa hồng của bạn đang bị khóa.|Je commissie is geblokkeerd.
+Chờ nhận|In afwachting
+Cấp|Rang
+Thành viên|Lid
+Đồng|Brons
+Bạc|Zilver
+Vàng|Goud
+Kim Cương|Diamant
+Lên Đồng|Naar Brons
+Lên Bạc|Naar Zilver
+Lên Vàng|Naar Goud
+Lên Kim Cương|Naar Diamant
+Đội của bạn (# ngày)|Je team (# dagen)
+Tầng # (F#)|Laag # (F#)
+F# hoạt động|Actieve F#
+Doanh số nhóm|Groepsomzet
+cần # F# hoạt động (còn thiếu #) và doanh số nhóm # (còn thiếu #).|je hebt # actieve F# nodig (nog #) en # groepsomzet (nog #).
+F# hoạt động là F# cược hợp lệ từ # chip.|Een actieve F# is een F# met geldige inzetten van minstens # chips.
+Bạn đang ở cấp cao nhất.|Je hebt de hoogste rang.
+Cược hợp lệ # ngày|Geldige inzetten, # dagen
+Chưa có ai nhập mã của bạn.|Niemand heeft je code nog gebruikt.
+Các cấp và mức hưởng|Rangen en beloningen
+Hệ số|Factor
+Nhận tới|Verdient tot
+Quản lý|Beheer
+Trên cược hợp lệ|Over geldige inzetten
+Trên chip nhận từ sự kiện|Over chips uit evenementen
+không có|geen
+Thưởng doanh số F# trong tháng|Maandelijkse F#-omzetbonus
+Tối đa # chip mỗi ngày.|Maximaal # chips per dag.
+Chỉ tính bàn do máy chủ rút kết quả (Casino Live).|Alleen tafels waarvan de server de uitslag trekt tellen mee (Live Casino).
+Sổ hoa hồng|Commissieboek
+Ngày|Datum
+Khoản|Post
+Từ|Van
+Tính trên|Berekend over
+Cược|Inzetten
+Chip nhận|Ontvangen chips
+Thưởng quản lý|Beheerbonus
+Thưởng doanh số|Omzetbonus
+Chưa có khoản nào.|Nog niets.
+Đã nhận # chip vào ví.|# chips aan je portemonnee toegevoegd.
+Hãy đăng nhập ở sảnh (mục Tính năng) rồi mở lại trang này.|Log in via de lobby (onderdeel Functies) en open deze pagina opnieuw.
+Trò mô phỏng bằng chip|Een simulatiespel met chips
+không phải đầu tư thật|geen echte investering
+Đồ thị mô phỏng # phút|Gesimuleerde grafiek van # minuten
+hiện tại #|nu #
+Chỉ số mô phỏng (để xem|Gesimuleerde index (alleen ter info
+không ảnh hưởng mức trả của gói):|heeft geen invloed op de uitbetaling van pakketten):
+Các gói|Pakketten
+Đang tạm dừng bán.|Verkoop gepauzeerd.
+Gói Mầm|Pakket Kiem
+Gói Chồi|Pakket Scheut
+Gói Cây|Pakket Boom
+Giá # chip|Prijs # chips
+# kỳ|# perioden
+mỗi kỳ # ngày|# dag(en) per periode
+mỗi kỳ # giờ|# uur per periode
+mỗi kỳ # phút|# minuten per periode
+Trả # mỗi kỳ|Keert # per periode uit
+thêm # kỳ cuối|plus # in de laatste periode
+Tổng nhận #|Totale uitkering #
+Chưa có gói nào đang mở.|Geen pakketten beschikbaar.
+Hợp đồng của bạn|Je contracten
+Nhận # chip đến hạn|# vervallen chips ophalen
+Gói|Pakket
+Đã nộp|Ingelegd
+Kỳ đã nhận|Ontvangen perioden
+Đã nhận / tổng|Ontvangen / totaal
+Kỳ tới|Volgende periode
+chờ nhận|klaar om op te halen
+xong|klaar
+Bạn chưa đăng ký gói nào.|Je hebt nog geen pakket genomen.
+Không hủy giữa chừng được.|Tussentijds annuleren kan niet.
+Đăng ký @ giá @ chip?|@ nemen voor @ chips?
+Đã đăng ký @.|@ genomen.
+Gói này đang tạm dừng.|Dit pakket is gepauzeerd.
+Gói đã hết suất, hãy quay lại sau.|Pakket uitverkocht, kom later terug.
+Chưa tới hạn trả.|Er is nog geen betaling verschuldigd.
+Chưa có hoa hồng để nhận.|Geen commissie om op te halen.
+Hoa hồng của tài khoản này đang bị khóa.|De commissie van dit account is geblokkeerd.
+Mã giới thiệu không đúng.|Onjuiste uitnodigingscode.
+Kiểm tra lại, hoặc để trống ô này.|Controleer hem of laat dit veld leeg.
+Mỗi người giữ tối đa # hợp đồng @ cùng lúc.|Elke speler mag maximaal # @-contracten tegelijk hebben.
 `);

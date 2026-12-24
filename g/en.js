@@ -264,7 +264,7 @@ Chip|Chips
 Một lượt vòng quay miễn phí mỗi ngày|One free wheel spin a day
 Chip chỉ để chơi, không quy đổi ra tiền|Chips are for play only and have no cash value
 Điểm và chip chỉ dùng trong game: không nạp, không rút, không đổi thưởng.|Points and chips are for play only: no deposits, no withdrawals, no prizes.
-Chỉ dành cho người từ 18 tuổi trở lên.|For players aged 18 and over only.
+Chỉ dành cho người từ # tuổi trở lên.|For players aged # and over only.
 Cấp #|Level #
 Ghé vịnh mỗi ngày|Visit the bay daily
 Điểm danh nhận # điểm|Check in for # points
@@ -1135,6 +1135,116 @@ vừa nổ hũ ở|hit the jackpot in
 NỔ HŨ|JACKPOT
 Quảng cáo|Ad
 chip|chips
+Chỉ dành cho người từ # tuổi|For players aged # and over
+‹ Về sảnh|‹ Back to lobby
+Giới thiệu bạn bè|Refer a friend
+Đầu tư cùng chúng tôi (trò mô phỏng bằng chip)|Invest with us (a chip simulation game)
+Đầu tư cùng chúng tôi|Invest with us
+OmegaVI · Giới thiệu bạn bè|OmegaVI · Refer a friend
+OmegaVI · Đầu tư cùng chúng tôi|OmegaVI · Invest with us
+Mã giới thiệu (nếu có)|Referral code (optional)
+Số điện thoại|Phone number
+Thêm số để xác minh tài khoản sau này.|Add a number to verify your account later.
+Lưu số|Save number
+Nhập số mới để đổi|Enter a new number to change it
+đã xác minh|verified
+chưa xác minh.|not verified.
+Gửi mã xác minh sẽ có sau.|Sending verification codes is coming later.
+Hoa hồng là chip trong trò chơi|Commission is in-game chips
+không bán|not sold
+không đổi ra tiền|not exchangeable for money
+không đổi quà.|not exchangeable for gifts.
+không đổi ra tiền.|not exchangeable for money.
+Mã của bạn|Your code
+Đường dẫn mời|Invite link
+Chép đường dẫn|Copy link
+Đã chép|Copied
+Người giới thiệu bạn|You were referred by
+Chương trình đang tạm dừng.|The programme is paused.
+Hoa hồng của bạn đang bị khóa.|Your commission is locked.
+Chờ nhận|Pending
+Cấp|Rank
+Thành viên|Member
+Đồng|Bronze
+Bạc|Silver
+Vàng|Gold
+Kim Cương|Diamond
+Lên Đồng|To reach Bronze
+Lên Bạc|To reach Silver
+Lên Vàng|To reach Gold
+Lên Kim Cương|To reach Diamond
+Đội của bạn (# ngày)|Your team (# days)
+Tầng # (F#)|Level # (F#)
+F# hoạt động|Active F#
+Doanh số nhóm|Group volume
+cần # F# hoạt động (còn thiếu #) và doanh số nhóm # (còn thiếu #).|you need # active F# (# more) and group volume of # (# more).
+F# hoạt động là F# cược hợp lệ từ # chip.|An active F# is an F# with valid bets of at least # chips.
+Bạn đang ở cấp cao nhất.|You are at the highest rank.
+Cược hợp lệ # ngày|Valid bets, # days
+Chưa có ai nhập mã của bạn.|No one has used your code yet.
+Các cấp và mức hưởng|Ranks and rewards
+Hệ số|Factor
+Nhận tới|Earns down to
+Quản lý|Manager
+Trên cược hợp lệ|On valid bets
+Trên chip nhận từ sự kiện|On chips received from events
+không có|none
+Thưởng doanh số F# trong tháng|Monthly F# volume bonus
+Tối đa # chip mỗi ngày.|Up to # chips per day.
+Chỉ tính bàn do máy chủ rút kết quả (Casino Live).|Only tables where the server draws the result count (Live Casino).
+Sổ hoa hồng|Commission ledger
+Ngày|Date
+Khoản|Item
+Từ|From
+Tính trên|Calculated on
+Cược|Bet
+Chip nhận|Chips received
+Thưởng quản lý|Manager bonus
+Thưởng doanh số|Volume bonus
+Chưa có khoản nào.|Nothing yet.
+Đã nhận # chip vào ví.|# chips added to your wallet.
+Hãy đăng nhập ở sảnh (mục Tính năng) rồi mở lại trang này.|Log in from the lobby (Features section), then open this page again.
+Trò mô phỏng bằng chip|A simulation game played with chips
+không phải đầu tư thật|not a real investment
+Đồ thị mô phỏng # phút|#-minute simulated chart
+hiện tại #|now #
+Chỉ số mô phỏng (để xem|Simulated index (for display only
+không ảnh hưởng mức trả của gói):|does not affect package payouts):
+Các gói|Packages
+Đang tạm dừng bán.|Sales are paused.
+Gói Mầm|Sprout pack
+Gói Chồi|Shoot pack
+Gói Cây|Tree pack
+Giá # chip|Price # chips
+# kỳ|# periods
+mỗi kỳ # ngày|# day(s) per period
+mỗi kỳ # giờ|# hour(s) per period
+mỗi kỳ # phút|# minute(s) per period
+Trả # mỗi kỳ|Pays # per period
+thêm # kỳ cuối|plus # in the last period
+Tổng nhận #|Total payout #
+Chưa có gói nào đang mở.|No packages are open.
+Hợp đồng của bạn|Your contracts
+Nhận # chip đến hạn|Claim # chips due
+Gói|Package
+Đã nộp|Paid in
+Kỳ đã nhận|Periods received
+Đã nhận / tổng|Received / total
+Kỳ tới|Next period
+chờ nhận|ready to claim
+xong|done
+Bạn chưa đăng ký gói nào.|You have not signed up for any package.
+Không hủy giữa chừng được.|It cannot be cancelled midway.
+Đăng ký @ giá @ chip?|Sign up for @ at @ chips?
+Đã đăng ký @.|Signed up for @.
+Gói này đang tạm dừng.|This package is paused.
+Gói đã hết suất, hãy quay lại sau.|This package is sold out, please come back later.
+Chưa tới hạn trả.|No payment is due yet.
+Chưa có hoa hồng để nhận.|There is no commission to claim.
+Hoa hồng của tài khoản này đang bị khóa.|Commission on this account is locked.
+Mã giới thiệu không đúng.|Wrong referral code.
+Kiểm tra lại, hoặc để trống ô này.|Check it, or leave this field empty.
+Mỗi người giữ tối đa # hợp đồng @ cùng lúc.|Each player can hold at most # @ contracts at a time.
 `;
 const NGU_DS = [['vi', 'Tiếng Việt'], ['en', 'English'], ['zhcn', '简体中文', 'zh-Hans'], ['zhtw', '繁體中文', 'zh-Hant'], ['hi', 'हिन्दी'], ['es', 'Español'], ['fr', 'Français'], ['ar', 'العربية'], ['bn', 'বাংলা'], ['pt', 'Português'],
   ['ru', 'Русский'], ['id', 'Bahasa Indonesia'], ['ja', '日本語'], ['de', 'Deutsch'], ['ko', '한국어'], ['th', 'ไทย'], ['nl', 'Nederlands'], ['pap', 'Papiamentu']];
@@ -1154,6 +1264,8 @@ const EN_MAU = [
   [/^Yêu thích (.+)$/, (_, a) => `Favorite ${enDich(a)}`],
   [/^Đến (\d\d)-(\d\d)-(\d{4})$/, (_, d, m, y) => `Until ${y}-${m}-${d}`],
   [/^Chào (.+)$/, (_, a) => `Hello ${a}`],
+  [/^Đăng ký (.+) giá ([\d.]+) chip\?$/, (_, g, n) => `Sign up for ${enDich(g)} at ${enSo(n)} chips?`],
+  [/^Đã đăng ký (.+?)\.$/, (_, g) => `Signed up for ${enDich(g)}.`],
   [/^Tới lượt (.+)$/, (_, a) => `${enDich(a)}'s turn`],
   [/^Không chặn được (.+)$/, (_, a) => `This does not beat ${enBai(a)}`],
   [/^Đánh (.+)$/, (_, a) => `Play ${enBai(a)}`],
@@ -1229,6 +1341,7 @@ function nguBat() {
   quet(document.body);
   new MutationObserver(l => l.forEach(m => m.type === 'characterData' ? chu(m.target) : m.type === 'attributes' ? the(m.target) : m.addedNodes.forEach(quet)))
     .observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: TT });
+  const hoi = window.confirm; if (hoi) window.confirm = s => hoi.call(window, enDich(String(s)));
   for (const k of ['fillText', 'strokeText']) { const goc = CanvasRenderingContext2D.prototype[k]; CanvasRenderingContext2D.prototype[k] = function (s, ...r) { return goc.call(this, enDich(String(s)), ...r); }; }
 }
 // Tep g/ngu<ma>.js goi ham nay. Khoa nao tep chua co thi tam hien tieng Anh.

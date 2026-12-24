@@ -262,6 +262,7 @@ Chip|رقائق
 Một lượt vòng quay miễn phí mỗi ngày|دورة مجانية واحدة للعجلة يومياً
 Chip chỉ để chơi, không quy đổi ra tiền|الرقائق للعب فقط وليست لها أي قيمة نقدية
 Điểm và chip chỉ dùng trong game: không nạp, không rút, không đổi thưởng.|النقاط والرقائق للعب فقط: لا إيداع ولا سحب ولا جوائز.
+Chỉ dành cho người từ # tuổi trở lên.|مخصص لمن بلغوا # عاماً فأكثر فقط.
 Cấp #|المستوى #
 Ghé vịnh mỗi ngày|زر الخليج كل يوم
 Điểm danh nhận # điểm|سجّل حضورك لتحصل على # نقاط
@@ -1132,4 +1133,114 @@ vừa nổ hũ ở|ربح الجائزة الكبرى في
 NỔ HŨ|الجائزة الكبرى
 Quảng cáo|إعلان
 chip|رقاقة
+Chỉ dành cho người từ # tuổi|لمن هم في سن # عاماً فأكثر فقط
+‹ Về sảnh|‹ العودة إلى الردهة
+Giới thiệu bạn bè|ادعُ صديقاً
+Đầu tư cùng chúng tôi (trò mô phỏng bằng chip)|استثمر معنا (لعبة محاكاة بالرقائق)
+Đầu tư cùng chúng tôi|استثمر معنا
+OmegaVI · Giới thiệu bạn bè|OmegaVI · ادعُ صديقاً
+OmegaVI · Đầu tư cùng chúng tôi|OmegaVI · استثمر معنا
+Mã giới thiệu (nếu có)|رمز الدعوة (اختياري)
+Số điện thoại|رقم الهاتف
+Thêm số để xác minh tài khoản sau này.|أضف رقماً لتوثيق حسابك لاحقاً.
+Lưu số|احفظ الرقم
+Nhập số mới để đổi|أدخل رقماً جديداً لتغييره
+đã xác minh|موثّق
+chưa xác minh.|غير موثّق.
+Gửi mã xác minh sẽ có sau.|سيُتاح إرسال رموز التحقق لاحقاً.
+Hoa hồng là chip trong trò chơi|العمولة رقائق داخل اللعبة
+không bán|لا تُباع
+không đổi ra tiền|لا تُستبدل بمال
+không đổi quà.|لا تُستبدل بهدايا.
+không đổi ra tiền.|لا تُستبدل بمال.
+Mã của bạn|رمزك
+Đường dẫn mời|رابط الدعوة
+Chép đường dẫn|انسخ الرابط
+Đã chép|تم النسخ
+Người giới thiệu bạn|دعاك
+Chương trình đang tạm dừng.|البرنامج متوقف مؤقتاً.
+Hoa hồng của bạn đang bị khóa.|عمولتك مقفلة.
+Chờ nhận|قيد الانتظار
+Cấp|الرتبة
+Thành viên|عضو
+Đồng|برونزي
+Bạc|فضي
+Vàng|ذهبي
+Kim Cương|ماسي
+Lên Đồng|للترقية إلى البرونزي
+Lên Bạc|للترقية إلى الفضي
+Lên Vàng|للترقية إلى الذهبي
+Lên Kim Cương|للترقية إلى الماسي
+Đội của bạn (# ngày)|فريقك (# يوماً)
+Tầng # (F#)|المستوى # (F#)
+F# hoạt động|F# النشطون
+Doanh số nhóm|حجم المجموعة
+cần # F# hoạt động (còn thiếu #) và doanh số nhóm # (còn thiếu #).|تحتاج إلى # من F# النشطين (ينقصك #) وحجم مجموعة # (ينقصك #).
+F# hoạt động là F# cược hợp lệ từ # chip.|F# النشط هو F# بلغت رهاناته الصحيحة # رقاقة على الأقل.
+Bạn đang ở cấp cao nhất.|أنت في أعلى رتبة.
+Cược hợp lệ # ngày|الرهانات الصحيحة، # يوماً
+Chưa có ai nhập mã của bạn.|لم يستخدم أحد رمزك بعد.
+Các cấp và mức hưởng|الرتب والمكافآت
+Hệ số|المعامل
+Nhận tới|يربح حتى
+Quản lý|الإدارة
+Trên cược hợp lệ|على الرهانات الصحيحة
+Trên chip nhận từ sự kiện|على رقائق الفعاليات
+không có|لا شيء
+Thưởng doanh số F# trong tháng|مكافأة حجم F# الشهرية
+Tối đa # chip mỗi ngày.|بحد أقصى # رقاقة يومياً.
+Chỉ tính bàn do máy chủ rút kết quả (Casino Live).|تُحتسب فقط الطاولات التي يسحب الخادم نتيجتها (الكازينو المباشر).
+Sổ hoa hồng|سجل العمولات
+Ngày|التاريخ
+Khoản|البند
+Từ|من
+Tính trên|أساس الحساب
+Cược|ضع الرهان
+Chip nhận|الرقائق المستلمة
+Thưởng quản lý|مكافأة الإدارة
+Thưởng doanh số|مكافأة الحجم
+Chưa có khoản nào.|لا شيء بعد.
+Đã nhận # chip vào ví.|أُضيفت # رقاقة إلى محفظتك.
+Hãy đăng nhập ở sảnh (mục Tính năng) rồi mở lại trang này.|سجّل الدخول من الردهة (قسم الميزات) ثم افتح هذه الصفحة مجدداً.
+Trò mô phỏng bằng chip|لعبة محاكاة بالرقائق
+không phải đầu tư thật|ليست استثماراً حقيقياً
+Đồ thị mô phỏng # phút|رسم بياني محاكى لمدة # دقيقة
+hiện tại #|الآن #
+Chỉ số mô phỏng (để xem|مؤشر محاكى (للعرض فقط
+không ảnh hưởng mức trả của gói):|لا يؤثر على دفعات الباقات):
+Các gói|الباقات
+Đang tạm dừng bán.|البيع متوقف مؤقتاً.
+Gói Mầm|باقة البذرة
+Gói Chồi|باقة البرعم
+Gói Cây|باقة الشجرة
+Giá # chip|السعر # رقاقة
+# kỳ|# فترات
+mỗi kỳ # ngày|# يوم لكل فترة
+mỗi kỳ # giờ|# ساعة لكل فترة
+mỗi kỳ # phút|# دقيقة لكل فترة
+Trả # mỗi kỳ|تدفع # لكل فترة
+thêm # kỳ cuối|إضافة # في الفترة الأخيرة
+Tổng nhận #|إجمالي المستلم #
+Chưa có gói nào đang mở.|لا توجد باقات مفتوحة.
+Hợp đồng của bạn|عقودك
+Nhận # chip đến hạn|استلم # رقاقة مستحقة
+Gói|الباقة
+Đã nộp|المدفوع
+Kỳ đã nhận|الفترات المستلمة
+Đã nhận / tổng|المستلم / الإجمالي
+Kỳ tới|الفترة التالية
+chờ nhận|جاهز للاستلام
+xong|منتهٍ
+Bạn chưa đăng ký gói nào.|لم تشترك في أي باقة بعد.
+Không hủy giữa chừng được.|لا يمكن الإلغاء في منتصف المدة.
+Đăng ký @ giá @ chip?|الاشتراك في @ مقابل @ رقاقة؟
+Đã đăng ký @.|تم الاشتراك في @.
+Gói này đang tạm dừng.|هذه الباقة متوقفة مؤقتاً.
+Gói đã hết suất, hãy quay lại sau.|نفدت الباقة، عد لاحقاً.
+Chưa tới hạn trả.|لم يحن موعد أي دفعة بعد.
+Chưa có hoa hồng để nhận.|لا توجد عمولة للاستلام.
+Hoa hồng của tài khoản này đang bị khóa.|عمولة هذا الحساب مقفلة.
+Mã giới thiệu không đúng.|رمز الدعوة خاطئ.
+Kiểm tra lại, hoặc để trống ô này.|تحقق منه أو اترك الحقل فارغاً.
+Mỗi người giữ tối đa # hợp đồng @ cùng lúc.|يمكن لكل لاعب امتلاك # عقود @ كحد أقصى في الوقت نفسه.
 `);

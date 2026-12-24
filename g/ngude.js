@@ -262,6 +262,7 @@ Chip|Chips
 Một lượt vòng quay miễn phí mỗi ngày|Ein Gratisdreh am Rad pro Tag
 Chip chỉ để chơi, không quy đổi ra tiền|Chips sind nur zum Spielen und haben keinen Geldwert
 Điểm và chip chỉ dùng trong game: không nạp, không rút, không đổi thưởng.|Punkte und Chips sind nur zum Spielen: keine Einzahlungen, keine Auszahlungen, keine Preise.
+Chỉ dành cho người từ # tuổi trở lên.|Nur für Personen ab # Jahren.
 Cấp #|Stufe #
 Ghé vịnh mỗi ngày|Besuche täglich die Bucht
 Điểm danh nhận # điểm|Einchecken für # Punkte
@@ -1132,4 +1133,114 @@ vừa nổ hũ ở|hat den Jackpot geknackt bei
 NỔ HŨ|JACKPOT
 Quảng cáo|Werbung
 chip|Chips
+Chỉ dành cho người từ # tuổi|Nur für Personen ab # Jahren
+‹ Về sảnh|‹ Zurück zur Lobby
+Giới thiệu bạn bè|Freunde werben
+Đầu tư cùng chúng tôi (trò mô phỏng bằng chip)|Investiere mit uns (ein Simulationsspiel mit Chips)
+Đầu tư cùng chúng tôi|Investiere mit uns
+OmegaVI · Giới thiệu bạn bè|OmegaVI · Freunde werben
+OmegaVI · Đầu tư cùng chúng tôi|OmegaVI · Investiere mit uns
+Mã giới thiệu (nếu có)|Einladungscode (optional)
+Số điện thoại|Telefonnummer
+Thêm số để xác minh tài khoản sau này.|Füge eine Nummer hinzu, um dein Konto später zu bestätigen.
+Lưu số|Nummer speichern
+Nhập số mới để đổi|Neue Nummer eingeben, um sie zu ändern
+đã xác minh|bestätigt
+chưa xác minh.|nicht bestätigt.
+Gửi mã xác minh sẽ có sau.|Der Versand von Bestätigungscodes kommt später.
+Hoa hồng là chip trong trò chơi|Provision sind Spielchips
+không bán|nicht verkäuflich
+không đổi ra tiền|nicht gegen Geld tauschbar
+không đổi quà.|nicht gegen Geschenke tauschbar.
+không đổi ra tiền.|nicht gegen Geld tauschbar.
+Mã của bạn|Dein Code
+Đường dẫn mời|Einladungslink
+Chép đường dẫn|Link kopieren
+Đã chép|Kopiert
+Người giới thiệu bạn|Geworben von
+Chương trình đang tạm dừng.|Das Programm ist pausiert.
+Hoa hồng của bạn đang bị khóa.|Deine Provision ist gesperrt.
+Chờ nhận|Ausstehend
+Cấp|Rang
+Thành viên|Mitglied
+Đồng|Bronze
+Bạc|Silber
+Vàng|Gold
+Kim Cương|Diamant
+Lên Đồng|Aufstieg zu Bronze
+Lên Bạc|Aufstieg zu Silber
+Lên Vàng|Aufstieg zu Gold
+Lên Kim Cương|Aufstieg zu Diamant
+Đội của bạn (# ngày)|Dein Team (# Tage)
+Tầng # (F#)|Ebene # (F#)
+F# hoạt động|Aktive F#
+Doanh số nhóm|Gruppenumsatz
+cần # F# hoạt động (còn thiếu #) và doanh số nhóm # (còn thiếu #).|du brauchst # aktive F# (noch #) und # Gruppenumsatz (noch #).
+F# hoạt động là F# cược hợp lệ từ # chip.|Ein aktiver F# ist ein F# mit gültigen Einsätzen ab # Chips.
+Bạn đang ở cấp cao nhất.|Du hast den höchsten Rang.
+Cược hợp lệ # ngày|Gültige Einsätze, # Tage
+Chưa có ai nhập mã của bạn.|Noch hat niemand deinen Code benutzt.
+Các cấp và mức hưởng|Ränge und Belohnungen
+Hệ số|Faktor
+Nhận tới|Verdient bis
+Quản lý|Leitung
+Trên cược hợp lệ|Auf gültige Einsätze
+Trên chip nhận từ sự kiện|Auf Chips aus Events
+không có|keine
+Thưởng doanh số F# trong tháng|Monatlicher F#-Umsatzbonus
+Tối đa # chip mỗi ngày.|Höchstens # Chips pro Tag.
+Chỉ tính bàn do máy chủ rút kết quả (Casino Live).|Es zählen nur Tische, deren Ergebnis der Server zieht (Live-Casino).
+Sổ hoa hồng|Provisionsbuch
+Ngày|Datum
+Khoản|Posten
+Từ|Von
+Tính trên|Berechnet auf
+Cược|Setzen
+Chip nhận|Erhaltene Chips
+Thưởng quản lý|Leitungsbonus
+Thưởng doanh số|Umsatzbonus
+Chưa có khoản nào.|Noch nichts.
+Đã nhận # chip vào ví.|# Chips deiner Geldbörse gutgeschrieben.
+Hãy đăng nhập ở sảnh (mục Tính năng) rồi mở lại trang này.|Melde dich in der Lobby an (Bereich Funktionen) und öffne diese Seite erneut.
+Trò mô phỏng bằng chip|Ein Simulationsspiel mit Chips
+không phải đầu tư thật|keine echte Geldanlage
+Đồ thị mô phỏng # phút|Simuliertes Diagramm über # Minuten
+hiện tại #|jetzt #
+Chỉ số mô phỏng (để xem|Simulierter Index (nur zur Ansicht
+không ảnh hưởng mức trả của gói):|ohne Einfluss auf die Auszahlung der Pakete):
+Các gói|Pakete
+Đang tạm dừng bán.|Verkauf pausiert.
+Gói Mầm|Paket Keim
+Gói Chồi|Paket Spross
+Gói Cây|Paket Baum
+Giá # chip|Preis # Chips
+# kỳ|# Perioden
+mỗi kỳ # ngày|# Tag(e) je Periode
+mỗi kỳ # giờ|# Stunde(n) je Periode
+mỗi kỳ # phút|# Minute(n) je Periode
+Trả # mỗi kỳ|Zahlt # je Periode
+thêm # kỳ cuối|plus # in der letzten Periode
+Tổng nhận #|Gesamtauszahlung #
+Chưa có gói nào đang mở.|Keine Pakete verfügbar.
+Hợp đồng của bạn|Deine Verträge
+Nhận # chip đến hạn|# fällige Chips abholen
+Gói|Paket
+Đã nộp|Eingezahlt
+Kỳ đã nhận|Erhaltene Perioden
+Đã nhận / tổng|Erhalten / gesamt
+Kỳ tới|Nächste Periode
+chờ nhận|abholbereit
+xong|fertig
+Bạn chưa đăng ký gói nào.|Du hast noch kein Paket gebucht.
+Không hủy giữa chừng được.|Kann unterwegs nicht storniert werden.
+Đăng ký @ giá @ chip?|@ für @ Chips buchen?
+Đã đăng ký @.|@ gebucht.
+Gói này đang tạm dừng.|Dieses Paket ist pausiert.
+Gói đã hết suất, hãy quay lại sau.|Paket ausverkauft, komm später wieder.
+Chưa tới hạn trả.|Noch ist keine Zahlung fällig.
+Chưa có hoa hồng để nhận.|Keine Provision zum Abholen.
+Hoa hồng của tài khoản này đang bị khóa.|Die Provision dieses Kontos ist gesperrt.
+Mã giới thiệu không đúng.|Falscher Einladungscode.
+Kiểm tra lại, hoặc để trống ô này.|Prüfe ihn oder lass das Feld leer.
+Mỗi người giữ tối đa # hợp đồng @ cùng lúc.|Jeder Spieler darf höchstens # @-Verträge gleichzeitig halten.
 `);

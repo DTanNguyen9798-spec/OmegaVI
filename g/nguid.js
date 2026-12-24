@@ -262,6 +262,7 @@ Chip|Chip
 Một lượt vòng quay miễn phí mỗi ngày|Satu putaran roda gratis per hari
 Chip chỉ để chơi, không quy đổi ra tiền|Chip hanya untuk bermain dan tidak bernilai uang
 Điểm và chip chỉ dùng trong game: không nạp, không rút, không đổi thưởng.|Poin dan chip hanya untuk bermain: tanpa setor, tanpa tarik, tanpa hadiah.
+Chỉ dành cho người từ # tuổi trở lên.|Hanya untuk usia # tahun ke atas.
 Cấp #|Level #
 Ghé vịnh mỗi ngày|Kunjungi teluk setiap hari
 Điểm danh nhận # điểm|Check-in dapat # poin
@@ -1132,4 +1133,114 @@ vừa nổ hũ ở|meraih jackpot di
 NỔ HŨ|JACKPOT
 Quảng cáo|Iklan
 chip|chip
+Chỉ dành cho người từ # tuổi|Khusus usia # tahun ke atas
+‹ Về sảnh|‹ Kembali ke lobi
+Giới thiệu bạn bè|Ajak teman
+Đầu tư cùng chúng tôi (trò mô phỏng bằng chip)|Investasi bersama kami (permainan simulasi chip)
+Đầu tư cùng chúng tôi|Investasi bersama kami
+OmegaVI · Giới thiệu bạn bè|OmegaVI · Ajak teman
+OmegaVI · Đầu tư cùng chúng tôi|OmegaVI · Investasi bersama kami
+Mã giới thiệu (nếu có)|Kode undangan (opsional)
+Số điện thoại|Nomor telepon
+Thêm số để xác minh tài khoản sau này.|Tambahkan nomor untuk memverifikasi akun nanti.
+Lưu số|Simpan nomor
+Nhập số mới để đổi|Masukkan nomor baru untuk menggantinya
+đã xác minh|terverifikasi
+chưa xác minh.|belum terverifikasi.
+Gửi mã xác minh sẽ có sau.|Pengiriman kode verifikasi akan hadir nanti.
+Hoa hồng là chip trong trò chơi|Komisi berupa chip dalam game
+không bán|tidak dijual
+không đổi ra tiền|tidak bisa ditukar uang
+không đổi quà.|tidak bisa ditukar hadiah.
+không đổi ra tiền.|tidak bisa ditukar uang.
+Mã của bạn|Kode Anda
+Đường dẫn mời|Tautan undangan
+Chép đường dẫn|Salin tautan
+Đã chép|Tersalin
+Người giới thiệu bạn|Anda diundang oleh
+Chương trình đang tạm dừng.|Program sedang dijeda.
+Hoa hồng của bạn đang bị khóa.|Komisi Anda dikunci.
+Chờ nhận|Menunggu
+Cấp|Peringkat
+Thành viên|Anggota
+Đồng|Perunggu
+Bạc|Perak
+Vàng|Emas
+Kim Cương|Berlian
+Lên Đồng|Naik ke Perunggu
+Lên Bạc|Naik ke Perak
+Lên Vàng|Naik ke Emas
+Lên Kim Cương|Naik ke Berlian
+Đội của bạn (# ngày)|Tim Anda (# hari)
+Tầng # (F#)|Lapis # (F#)
+F# hoạt động|F# aktif
+Doanh số nhóm|Omzet grup
+cần # F# hoạt động (còn thiếu #) và doanh số nhóm # (còn thiếu #).|butuh # F# aktif (kurang #) dan omzet grup # (kurang #).
+F# hoạt động là F# cược hợp lệ từ # chip.|F# aktif adalah F# dengan taruhan sah minimal # chip.
+Bạn đang ở cấp cao nhất.|Anda di peringkat tertinggi.
+Cược hợp lệ # ngày|Taruhan sah, # hari
+Chưa có ai nhập mã của bạn.|Belum ada yang memakai kode Anda.
+Các cấp và mức hưởng|Peringkat dan imbalan
+Hệ số|Faktor
+Nhận tới|Menerima sampai
+Quản lý|Pengelolaan
+Trên cược hợp lệ|Dari taruhan sah
+Trên chip nhận từ sự kiện|Dari chip hasil event
+không có|tidak ada
+Thưởng doanh số F# trong tháng|Bonus omzet F# bulanan
+Tối đa # chip mỗi ngày.|Maksimal # chip per hari.
+Chỉ tính bàn do máy chủ rút kết quả (Casino Live).|Hanya menghitung meja yang hasilnya diundi server (Live Casino).
+Sổ hoa hồng|Buku komisi
+Ngày|Tanggal
+Khoản|Pos
+Từ|Dari
+Tính trên|Dihitung dari
+Cược|Taruhan
+Chip nhận|Chip diterima
+Thưởng quản lý|Bonus pengelolaan
+Thưởng doanh số|Bonus omzet
+Chưa có khoản nào.|Belum ada apa-apa.
+Đã nhận # chip vào ví.|# chip masuk ke dompet Anda.
+Hãy đăng nhập ở sảnh (mục Tính năng) rồi mở lại trang này.|Masuk dari lobi (bagian Fitur), lalu buka lagi halaman ini.
+Trò mô phỏng bằng chip|Permainan simulasi dengan chip
+không phải đầu tư thật|bukan investasi sungguhan
+Đồ thị mô phỏng # phút|Grafik simulasi # menit
+hiện tại #|sekarang #
+Chỉ số mô phỏng (để xem|Indeks simulasi (hanya untuk dilihat
+không ảnh hưởng mức trả của gói):|tidak memengaruhi pembayaran paket):
+Các gói|Paket
+Đang tạm dừng bán.|Penjualan dijeda.
+Gói Mầm|Paket Tunas
+Gói Chồi|Paket Pucuk
+Gói Cây|Paket Pohon
+Giá # chip|Harga # chip
+# kỳ|# periode
+mỗi kỳ # ngày|# hari per periode
+mỗi kỳ # giờ|# jam per periode
+mỗi kỳ # phút|# menit per periode
+Trả # mỗi kỳ|Bayar # per periode
+thêm # kỳ cuối|tambah # di periode terakhir
+Tổng nhận #|Total diterima #
+Chưa có gói nào đang mở.|Tidak ada paket yang dibuka.
+Hợp đồng của bạn|Kontrak Anda
+Nhận # chip đến hạn|Ambil # chip jatuh tempo
+Gói|Paket
+Đã nộp|Disetor
+Kỳ đã nhận|Periode diterima
+Đã nhận / tổng|Diterima / total
+Kỳ tới|Periode berikutnya
+chờ nhận|siap diambil
+xong|selesai
+Bạn chưa đăng ký gói nào.|Anda belum mengambil paket apa pun.
+Không hủy giữa chừng được.|Tidak bisa dibatalkan di tengah jalan.
+Đăng ký @ giá @ chip?|Ambil @ seharga @ chip?
+Đã đăng ký @.|@ sudah diambil.
+Gói này đang tạm dừng.|Paket ini sedang dijeda.
+Gói đã hết suất, hãy quay lại sau.|Paket sudah habis, kembali lagi nanti.
+Chưa tới hạn trả.|Belum ada pembayaran yang jatuh tempo.
+Chưa có hoa hồng để nhận.|Belum ada komisi untuk diambil.
+Hoa hồng của tài khoản này đang bị khóa.|Komisi akun ini dikunci.
+Mã giới thiệu không đúng.|Kode undangan salah.
+Kiểm tra lại, hoặc để trống ô này.|Periksa lagi, atau kosongkan isian ini.
+Mỗi người giữ tối đa # hợp đồng @ cùng lúc.|Setiap pemain maksimal memegang # kontrak @ sekaligus.
 `);

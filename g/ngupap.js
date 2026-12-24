@@ -262,6 +262,7 @@ Chip|Chip
 Một lượt vòng quay miễn phí mỗi ngày|Un bira grátis di rueda pa dia
 Chip chỉ để chơi, không quy đổi ra tiền|Chip ta pa hunga so i no tin balor di plaka
 Điểm và chip chỉ dùng trong game: không nạp, không rút, không đổi thưởng.|Punto i chip ta pa hunga so: no por depositá, no por saka, no tin premio.
+Chỉ dành cho người từ # tuổi trở lên.|Solamente pa persona di # aña òf mas.
 Cấp #|Nivel #
 Ghé vịnh mỗi ngày|Bishitá e baai tur dia
 Điểm danh nhận # điểm|Check-in pa # punto
@@ -1132,4 +1133,114 @@ vừa nổ hũ ở|a gana e jackpot na
 NỔ HŨ|JACKPOT
 Quảng cáo|Propaganda
 chip|chip
+Chỉ dành cho người từ # tuổi|Solamente pa # aña òf mas
+‹ Về sảnh|‹ Bèk pa lobby
+Giới thiệu bạn bè|Invitá un amigu
+Đầu tư cùng chúng tôi (trò mô phỏng bằng chip)|Invertí ku nos (un wega di simulashon ku chip)
+Đầu tư cùng chúng tôi|Invertí ku nos
+OmegaVI · Giới thiệu bạn bè|OmegaVI · Invitá un amigu
+OmegaVI · Đầu tư cùng chúng tôi|OmegaVI · Invertí ku nos
+Mã giới thiệu (nếu có)|Kódigo di invitashon (opshonal)
+Số điện thoại|Number di telefon
+Thêm số để xác minh tài khoản sau này.|Añadí un number pa verifiká bo kuenta despues.
+Lưu số|Warda number
+Nhập số mới để đổi|Skirbi un number nobo pa kambi'é
+đã xác minh|verifiká
+chưa xác minh.|no verifiká.
+Gửi mã xác minh sẽ có sau.|Mandamentu di kódigo di verifikashon lo bin despues.
+Hoa hồng là chip trong trò chơi|Komishon ta chip di wega
+không bán|no ta na benta
+không đổi ra tiền|no por kambia pa plaka
+không đổi quà.|no por kambia pa regalo.
+không đổi ra tiền.|no por kambia pa plaka.
+Mã của bạn|Bo kódigo
+Đường dẫn mời|Link di invitashon
+Chép đường dẫn|Kopia link
+Đã chép|Kopiá
+Người giới thiệu bạn|Bo a wòrdu invitá pa
+Chương trình đang tạm dừng.|E programa ta na pousa.
+Hoa hồng của bạn đang bị khóa.|Bo komishon ta blòkiá.
+Chờ nhận|Pendiente
+Cấp|Rango
+Thành viên|Miembro
+Đồng|Bròns
+Bạc|Plata
+Vàng|Oro
+Kim Cương|Diamante
+Lên Đồng|Pa yega Bròns
+Lên Bạc|Pa yega Plata
+Lên Vàng|Pa yega Oro
+Lên Kim Cương|Pa yega Diamante
+Đội của bạn (# ngày)|Bo tim (# dia)
+Tầng # (F#)|Nivel # (F#)
+F# hoạt động|F# aktivo
+Doanh số nhóm|Volúmen di grupo
+cần # F# hoạt động (còn thiếu #) và doanh số nhóm # (còn thiếu #).|bo mester # F# aktivo (falta #) i # volúmen di grupo (falta #).
+F# hoạt động là F# cược hợp lệ từ # chip.|Un F# aktivo ta un F# ku apuesta bálido di por lo ménos # chip.
+Bạn đang ở cấp cao nhất.|Bo tin e rango mas haltu.
+Cược hợp lệ # ngày|Apuesta bálido, # dia
+Chưa có ai nhập mã của bạn.|Ningun hende no a usa bo kódigo ainda.
+Các cấp và mức hưởng|Rango i premio
+Hệ số|Faktor
+Nhận tới|Ta gana te ku
+Quản lý|Maneho
+Trên cược hợp lệ|Riba apuesta bálido
+Trên chip nhận từ sự kiện|Riba chip risibí for di evento
+không có|ningun
+Thưởng doanh số F# trong tháng|Bono mensual di volúmen F#
+Tối đa # chip mỗi ngày.|Máksimo # chip pa dia.
+Chỉ tính bàn do máy chủ rút kết quả (Casino Live).|Ta konta solamente mesa kaminda e server ta saka e resultado (Casino Live).
+Sổ hoa hồng|Buki di komishon
+Ngày|Fecha
+Khoản|Partida
+Từ|Di
+Tính trên|Kalkulá riba
+Cược|Apostá
+Chip nhận|Chip risibí
+Thưởng quản lý|Bono di maneho
+Thưởng doanh số|Bono di volúmen
+Chưa có khoản nào.|Ainda no tin nada.
+Đã nhận # chip vào ví.|# chip añadí na bo portefeuille.
+Hãy đăng nhập ở sảnh (mục Tính năng) rồi mở lại trang này.|Drenta for di lobby (parti Funshonnan) i habri e página aki atrobe.
+Trò mô phỏng bằng chip|Un wega di simulashon ku chip
+không phải đầu tư thật|no ta un inversion real
+Đồ thị mô phỏng # phút|Gráfiko simulá di # minüt
+hiện tại #|awor #
+Chỉ số mô phỏng (để xem|Índice simulá (solamente pa mira
+không ảnh hưởng mức trả của gói):|no ta influensiá e pago di e pakètnan):
+Các gói|Pakètnan
+Đang tạm dừng bán.|Benta ta na pousa.
+Gói Mầm|Pakèt Simia
+Gói Chồi|Pakèt Retoño
+Gói Cây|Pakèt Palu
+Giá # chip|Preis # chip
+# kỳ|# periodo
+mỗi kỳ # ngày|# dia pa periodo
+mỗi kỳ # giờ|# ora pa periodo
+mỗi kỳ # phút|# minüt pa periodo
+Trả # mỗi kỳ|Ta paga # pa periodo
+thêm # kỳ cuối|mas # den e último periodo
+Tổng nhận #|Pago total #
+Chưa có gói nào đang mở.|No tin pakèt habrí.
+Hợp đồng của bạn|Bo kontraktnan
+Nhận # chip đến hạn|Kohe # chip vensí
+Gói|Pakèt
+Đã nộp|Pagá
+Kỳ đã nhận|Periodo risibí
+Đã nhận / tổng|Risibí / total
+Kỳ tới|Siguiente periodo
+chờ nhận|kla pa kohe
+xong|kla
+Bạn chưa đăng ký gói nào.|Bo no a tuma ningun pakèt ainda.
+Không hủy giữa chừng được.|No por kanselá mei mei.
+Đăng ký @ giá @ chip?|Tuma @ pa @ chip?
+Đã đăng ký @.|Bo a tuma @.
+Gói này đang tạm dừng.|E pakèt aki ta na pousa.
+Gói đã hết suất, hãy quay lại sau.|E pakèt a kaba, bin bèk despues.
+Chưa tới hạn trả.|Ainda no tin pago vensí.
+Chưa có hoa hồng để nhận.|No tin komishon pa kohe.
+Hoa hồng của tài khoản này đang bị khóa.|Komishon di e kuenta aki ta blòkiá.
+Mã giới thiệu không đúng.|Kódigo di invitashon robes.
+Kiểm tra lại, hoặc để trống ô này.|Kontrol'é òf laga e kampo aki bashí.
+Mỗi người giữ tối đa # hợp đồng @ cùng lúc.|Kada hungadó por tin máksimo # kontrakt @ na mes tempu.
 `);

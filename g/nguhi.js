@@ -262,6 +262,7 @@ Chip|चिप
 Một lượt vòng quay miễn phí mỗi ngày|पहिये का एक मुफ़्त चक्कर रोज़
 Chip chỉ để chơi, không quy đổi ra tiền|चिप सिर्फ़ खेलने के लिए हैं, इनका कोई नकद मूल्य नहीं
 Điểm và chip chỉ dùng trong game: không nạp, không rút, không đổi thưởng.|अंक और चिप सिर्फ़ खेलने के लिए हैं: न जमा, न निकासी, न इनाम।
+Chỉ dành cho người từ # tuổi trở lên.|केवल # वर्ष या उससे अधिक आयु के लोगों के लिए।
 Cấp #|स्तर #
 Ghé vịnh mỗi ngày|रोज़ खाड़ी पर आएँ
 Điểm danh nhận # điểm|हाज़िरी पर # अंक
@@ -1132,4 +1133,114 @@ vừa nổ hũ ở|ने जैकपॉट जीता
 NỔ HŨ|जैकपॉट
 Quảng cáo|विज्ञापन
 chip|चिप
+Chỉ dành cho người từ # tuổi|केवल # वर्ष और उससे अधिक के लिए
+‹ Về sảnh|‹ लॉबी पर लौटें
+Giới thiệu bạn bè|दोस्त को बुलाएँ
+Đầu tư cùng chúng tôi (trò mô phỏng bằng chip)|हमारे साथ निवेश करें (चिप वाला सिमुलेशन खेल)
+Đầu tư cùng chúng tôi|हमारे साथ निवेश करें
+OmegaVI · Giới thiệu bạn bè|OmegaVI · दोस्त को बुलाएँ
+OmegaVI · Đầu tư cùng chúng tôi|OmegaVI · हमारे साथ निवेश करें
+Mã giới thiệu (nếu có)|रेफ़रल कोड (वैकल्पिक)
+Số điện thoại|फ़ोन नंबर
+Thêm số để xác minh tài khoản sau này.|बाद में खाता सत्यापित करने के लिए नंबर जोड़ें।
+Lưu số|नंबर सहेजें
+Nhập số mới để đổi|बदलने के लिए नया नंबर डालें
+đã xác minh|सत्यापित
+chưa xác minh.|सत्यापित नहीं।
+Gửi mã xác minh sẽ có sau.|सत्यापन कोड भेजने की सुविधा बाद में आएगी।
+Hoa hồng là chip trong trò chơi|कमीशन खेल की चिप है
+không bán|बेची नहीं जाती
+không đổi ra tiền|पैसे में नहीं बदलती
+không đổi quà.|उपहार में नहीं बदलती।
+không đổi ra tiền.|पैसे में नहीं बदलती।
+Mã của bạn|आपका कोड
+Đường dẫn mời|आमंत्रण लिंक
+Chép đường dẫn|लिंक कॉपी करें
+Đã chép|कॉपी हो गया
+Người giới thiệu bạn|आपको बुलाने वाले
+Chương trình đang tạm dừng.|कार्यक्रम अभी रुका हुआ है।
+Hoa hồng của bạn đang bị khóa.|आपका कमीशन बंद है।
+Chờ nhận|बाकी
+Cấp|दर्जा
+Thành viên|सदस्य
+Đồng|कांस्य
+Bạc|रजत
+Vàng|स्वर्ण
+Kim Cương|हीरा
+Lên Đồng|कांस्य तक पहुँचने के लिए
+Lên Bạc|रजत तक पहुँचने के लिए
+Lên Vàng|स्वर्ण तक पहुँचने के लिए
+Lên Kim Cương|हीरा तक पहुँचने के लिए
+Đội của bạn (# ngày)|आपकी टीम (# दिन)
+Tầng # (F#)|स्तर # (F#)
+F# hoạt động|सक्रिय F#
+Doanh số nhóm|समूह कारोबार
+cần # F# hoạt động (còn thiếu #) và doanh số nhóm # (còn thiếu #).|# सक्रिय F# चाहिए (# और) और समूह कारोबार # (# और)।
+F# hoạt động là F# cược hợp lệ từ # chip.|सक्रिय F# वह F# है जिसके वैध दाँव कम से कम # चिप हों।
+Bạn đang ở cấp cao nhất.|आप सबसे ऊँचे दर्जे पर हैं।
+Cược hợp lệ # ngày|वैध दाँव, # दिन
+Chưa có ai nhập mã của bạn.|अभी तक किसी ने आपका कोड नहीं डाला।
+Các cấp và mức hưởng|दर्जे और लाभ
+Hệ số|गुणांक
+Nhận tới|कहाँ तक मिलता है
+Quản lý|प्रबंधन
+Trên cược hợp lệ|वैध दाँव पर
+Trên chip nhận từ sự kiện|इवेंट से मिली चिप पर
+không có|कोई नहीं
+Thưởng doanh số F# trong tháng|मासिक F# कारोबार बोनस
+Tối đa # chip mỗi ngày.|रोज़ अधिकतम # चिप।
+Chỉ tính bàn do máy chủ rút kết quả (Casino Live).|केवल वे मेज़ें गिनी जाती हैं जिनका नतीजा सर्वर निकालता है (लाइव कसीनो)।
+Sổ hoa hồng|कमीशन बही
+Ngày|तारीख़
+Khoản|मद
+Từ|किससे
+Tính trên|किस पर गणना
+Cược|दाँव लगाएँ
+Chip nhận|मिली चिप
+Thưởng quản lý|प्रबंधन बोनस
+Thưởng doanh số|कारोबार बोनस
+Chưa có khoản nào.|अभी कुछ नहीं।
+Đã nhận # chip vào ví.|# चिप आपके बटुए में जोड़ी गईं।
+Hãy đăng nhập ở sảnh (mục Tính năng) rồi mở lại trang này.|लॉबी (सुविधाएँ) से लॉग इन करें, फिर यह पेज दोबारा खोलें।
+Trò mô phỏng bằng chip|चिप से खेला जाने वाला सिमुलेशन खेल
+không phải đầu tư thật|यह असली निवेश नहीं है
+Đồ thị mô phỏng # phút|# मिनट का सिमुलेटेड ग्राफ़
+hiện tại #|अभी #
+Chỉ số mô phỏng (để xem|सिमुलेटेड सूचकांक (केवल देखने के लिए
+không ảnh hưởng mức trả của gói):|पैकेज के भुगतान पर असर नहीं):
+Các gói|पैकेज
+Đang tạm dừng bán.|बिक्री रुकी है।
+Gói Mầm|अंकुर पैकेज
+Gói Chồi|कोंपल पैकेज
+Gói Cây|पेड़ पैकेज
+Giá # chip|कीमत # चिप
+# kỳ|# किस्तें
+mỗi kỳ # ngày|हर किस्त # दिन
+mỗi kỳ # giờ|हर किस्त # घंटे
+mỗi kỳ # phút|हर किस्त # मिनट
+Trả # mỗi kỳ|हर किस्त # भुगतान
+thêm # kỳ cuối|आख़िरी किस्त में # अतिरिक्त
+Tổng nhận #|कुल प्राप्ति #
+Chưa có gói nào đang mở.|अभी कोई पैकेज खुला नहीं।
+Hợp đồng của bạn|आपके अनुबंध
+Nhận # chip đến hạn|देय # चिप लें
+Gói|पैकेज
+Đã nộp|जमा किया
+Kỳ đã nhận|मिली किस्तें
+Đã nhận / tổng|मिला / कुल
+Kỳ tới|अगली किस्त
+chờ nhận|लेने के लिए तैयार
+xong|पूरा
+Bạn chưa đăng ký gói nào.|आपने कोई पैकेज नहीं लिया है।
+Không hủy giữa chừng được.|बीच में रद्द नहीं कर सकते।
+Đăng ký @ giá @ chip?|@ को @ चिप में लें?
+Đã đăng ký @.|@ ले लिया गया।
+Gói này đang tạm dừng.|यह पैकेज अभी रुका है।
+Gói đã hết suất, hãy quay lại sau.|पैकेज ख़त्म हो गया, बाद में आएँ।
+Chưa tới hạn trả.|अभी कोई भुगतान देय नहीं।
+Chưa có hoa hồng để nhận.|लेने के लिए कोई कमीशन नहीं।
+Hoa hồng của tài khoản này đang bị khóa.|इस खाते का कमीशन बंद है।
+Mã giới thiệu không đúng.|रेफ़रल कोड ग़लत है।
+Kiểm tra lại, hoặc để trống ô này.|जाँचें, या यह खाना खाली छोड़ें।
+Mỗi người giữ tối đa # hợp đồng @ cùng lúc.|हर खिलाड़ी एक साथ अधिकतम # @ अनुबंध रख सकता है।
 `);

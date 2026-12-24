@@ -262,6 +262,7 @@ Chip|チップ
 Một lượt vòng quay miễn phí mỗi ngày|ホイールは1日1回無料
 Chip chỉ để chơi, không quy đổi ra tiền|チップは遊び専用で、金銭的価値はありません
 Điểm và chip chỉ dùng trong game: không nạp, không rút, không đổi thưởng.|ポイントとチップは遊び専用:入金・出金・景品はありません。
+Chỉ dành cho người từ # tuổi trở lên.|#歳以上の方のみご利用いただけます。
 Cấp #|レベル #
 Ghé vịnh mỗi ngày|毎日湾に立ち寄ろう
 Điểm danh nhận # điểm|チェックインで # ポイント
@@ -1132,4 +1133,114 @@ vừa nổ hũ ở|さんがジャックポット獲得:
 NỔ HŨ|ジャックポット
 Quảng cáo|広告
 chip|チップ
+Chỉ dành cho người từ # tuổi|#歳以上の方限定
+‹ Về sảnh|‹ ロビーに戻る
+Giới thiệu bạn bè|友達を招待
+Đầu tư cùng chúng tôi (trò mô phỏng bằng chip)|私たちと一緒に投資（チップのシミュレーションゲーム）
+Đầu tư cùng chúng tôi|私たちと一緒に投資
+OmegaVI · Giới thiệu bạn bè|OmegaVI · 友達を招待
+OmegaVI · Đầu tư cùng chúng tôi|OmegaVI · 私たちと一緒に投資
+Mã giới thiệu (nếu có)|招待コード（任意）
+Số điện thoại|電話番号
+Thêm số để xác minh tài khoản sau này.|後でアカウントを確認できるよう番号を追加してください。
+Lưu số|番号を保存
+Nhập số mới để đổi|変更するには新しい番号を入力
+đã xác minh|確認済み
+chưa xác minh.|未確認。
+Gửi mã xác minh sẽ có sau.|確認コードの送信は今後対応予定です。
+Hoa hồng là chip trong trò chơi|コミッションはゲーム内チップです
+không bán|販売しません
+không đổi ra tiền|現金には換えられません
+không đổi quà.|景品には換えられません。
+không đổi ra tiền.|現金には換えられません。
+Mã của bạn|あなたのコード
+Đường dẫn mời|招待リンク
+Chép đường dẫn|リンクをコピー
+Đã chép|コピーしました
+Người giới thiệu bạn|紹介者
+Chương trình đang tạm dừng.|プログラムは一時停止中です。
+Hoa hồng của bạn đang bị khóa.|あなたのコミッションはロックされています。
+Chờ nhận|受取待ち
+Cấp|ランク
+Thành viên|メンバー
+Đồng|ブロンズ
+Bạc|シルバー
+Vàng|ゴールド
+Kim Cương|ダイヤモンド
+Lên Đồng|ブロンズ昇格まで
+Lên Bạc|シルバー昇格まで
+Lên Vàng|ゴールド昇格まで
+Lên Kim Cương|ダイヤモンド昇格まで
+Đội của bạn (# ngày)|あなたのチーム（#日間）
+Tầng # (F#)|第#層（F#）
+F# hoạt động|アクティブF#
+Doanh số nhóm|グループ売上
+cần # F# hoạt động (còn thiếu #) và doanh số nhóm # (còn thiếu #).|アクティブF#が#人（あと#人）とグループ売上#（あと#）が必要です。
+F# hoạt động là F# cược hợp lệ từ # chip.|アクティブF#とは有効ベットが#チップ以上のF#です。
+Bạn đang ở cấp cao nhất.|最高ランクです。
+Cược hợp lệ # ngày|#日間の有効ベット
+Chưa có ai nhập mã của bạn.|まだ誰もあなたのコードを使っていません。
+Các cấp và mức hưởng|ランクと特典
+Hệ số|倍率
+Nhận tới|受取階層
+Quản lý|管理
+Trên cược hợp lệ|有効ベットに対して
+Trên chip nhận từ sự kiện|イベント受取チップに対して
+không có|なし
+Thưởng doanh số F# trong tháng|月間F#売上ボーナス
+Tối đa # chip mỗi ngày.|1日最大#チップ。
+Chỉ tính bàn do máy chủ rút kết quả (Casino Live).|サーバーが結果を抽選するテーブルのみ対象です（ライブカジノ）。
+Sổ hoa hồng|コミッション履歴
+Ngày|日付
+Khoản|項目
+Từ|相手
+Tính trên|計算基準
+Cược|ベット
+Chip nhận|受取チップ
+Thưởng quản lý|管理ボーナス
+Thưởng doanh số|売上ボーナス
+Chưa có khoản nào.|まだ何もありません。
+Đã nhận # chip vào ví.|#チップをウォレットに追加しました。
+Hãy đăng nhập ở sảnh (mục Tính năng) rồi mở lại trang này.|ロビー（機能メニュー）からログインして、このページを開き直してください。
+Trò mô phỏng bằng chip|チップで遊ぶシミュレーションゲーム
+không phải đầu tư thật|実際の投資ではありません
+Đồ thị mô phỏng # phút|#分間の模擬チャート
+hiện tại #|現在 #
+Chỉ số mô phỏng (để xem|模擬指数（参考表示
+không ảnh hưởng mức trả của gói):|パックの支払いには影響しません）:
+Các gói|パック
+Đang tạm dừng bán.|販売一時停止中。
+Gói Mầm|芽パック
+Gói Chồi|若木パック
+Gói Cây|大樹パック
+Giá # chip|価格 #チップ
+# kỳ|#期
+mỗi kỳ # ngày|1期#日
+mỗi kỳ # giờ|1期#時間
+mỗi kỳ # phút|1期#分
+Trả # mỗi kỳ|毎期#を支払い
+thêm # kỳ cuối|最終期に#を追加
+Tổng nhận #|受取合計 #
+Chưa có gói nào đang mở.|販売中のパックはありません。
+Hợp đồng của bạn|あなたの契約
+Nhận # chip đến hạn|期限の来た#チップを受け取る
+Gói|パック
+Đã nộp|支払額
+Kỳ đã nhận|受取期数
+Đã nhận / tổng|受取済み／合計
+Kỳ tới|次の期
+chờ nhận|受取可能
+xong|完了
+Bạn chưa đăng ký gói nào.|まだパックを申し込んでいません。
+Không hủy giữa chừng được.|途中でキャンセルできません。
+Đăng ký @ giá @ chip?|@を@チップで申し込みますか？
+Đã đăng ký @.|@に申し込みました。
+Gói này đang tạm dừng.|このパックは一時停止中です。
+Gói đã hết suất, hãy quay lại sau.|パックは売り切れです。後でまた来てください。
+Chưa tới hạn trả.|まだ支払期日ではありません。
+Chưa có hoa hồng để nhận.|受け取れるコミッションはありません。
+Hoa hồng của tài khoản này đang bị khóa.|このアカウントのコミッションはロックされています。
+Mã giới thiệu không đúng.|招待コードが違います。
+Kiểm tra lại, hoặc để trống ô này.|確認するか、この欄を空にしてください。
+Mỗi người giữ tối đa # hợp đồng @ cùng lúc.|@の契約は1人#件まで同時に持てます。
 `);
