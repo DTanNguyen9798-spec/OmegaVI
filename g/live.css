@@ -12,6 +12,9 @@
 .lvc-vat.v-longho{width:87%;left:6%;top:38%}.lvc-vat.v-baccarat{width:102%;left:-4%;top:26%}.lvc-vat.v-roulette{width:69%;left:-6%;top:42%}.lvc-vat.v-sicbo{width:151%;left:-40%;top:4%}.lvc-vat.v-xocdia{width:85%;left:-19%;top:42%}
 .lvc b{position:absolute;inset:auto 0 23px;font:700 17px/1.2 'Noto Serif','Times New Roman',serif;color:#f6dca0;text-shadow:0 2px 3px #000}
 .lvc small{position:absolute;inset:auto 0 6px;font-size:11.5px;line-height:1.3;color:#e8dcc4}
+.lvc-cau{position:absolute;inset:6px 6px auto;height:17px;overflow:hidden;display:flex;flex-flow:row-reverse wrap;justify-content:center;gap:2px}
+.lvc-cau i{box-sizing:border-box;min-width:17px;height:17px;padding:0 3px;border-radius:9px;background:var(--k);box-shadow:inset 0 0 0 1px #fff6;color:#fff;font:800 10px/17px 'Baloo 2',sans-serif}
+.lv-nhac{text-align:center;font-size:12px;color:#e8dcc4;margin:8px 0 0;text-shadow:0 1px 3px #000}
 .lv-giu{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;padding:8px 12px;border-radius:12px;border:1px solid #d9b36a;background:#170d08e8}
 .lv-giu b{color:#f6dca0}.lv-giu .go{padding:6px 14px;font-size:15px;flex:none}
 @media(max-width:620px){.lvc-day{grid-template-columns:repeat(5,33%);overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;margin:0 -12px;padding:0 12px 6px}.lvc{scroll-snap-align:center}}

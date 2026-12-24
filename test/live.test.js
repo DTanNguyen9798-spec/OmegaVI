@@ -179,3 +179,16 @@ test('giao dien: cua o trinh duyet khop may chu, tep hinh co that, khong co may 
   const s = fs.readFileSync(path.join(__dirname, '../g/live.js'), 'utf8'); assert.match(s, /!COMAY\) return 'Cần máy chủ'/); assert.ok(!/Math\.random\(\)[^;]*(rut|kq)/.test(s));
   for (const [, f] of s.matchAll(/vat: '([^']+)'/g)) assert.ok(fs.existsSync(path.join(__dirname, '../assets/generated', f + '.webp')), f);
 });
+
+test('sanh: o ban ve day ket qua may chu gui, van moi nhat ben phai, co cau nhac', async () => {
+  const g = load('g/ban.js', 'g/so.js'); let html = '';
+  Object.assign(g.ctx, { AbortController, fetch: async () => ({ ok: true, status: 200, json: async () => ({ ban: [{ id: 'longho', pha: 'mo', n: 0, cau: ['d', 'h', 't'] }, { id: 'roulette', pha: 'dat', n: 2, cau: [0, 7] }], toi: null }) }) });
+  g.ctx.document.documentElement = { dataset: { api: '' } };
+  g.ctx.document.getElementById = g.ctx.ghi = () => ({ insertAdjacentHTML: (_, h) => { html = h; }, set innerHTML(_) {} });
+  g.run('var tab = "game", cat = "all", onlyFav = false, lobby = () => {}');
+  const s = fs.readFileSync(path.join(__dirname, '../g/live.js'), 'utf8').replaceAll("$('", "ghi('"); g.run(s);
+  g.run('lobby()'); assert.match(html, /Kết quả trước không ảnh hưởng ván sau/); assert.match(html, /data-lvk="longho" aria-hidden="true"><\/span>/, 'chua co tin thi de trong');
+  await cho(20); g.run('lobby()');
+  const day = id => [...new RegExp(`data-lvk="${id}"[^>]*>(.*?)</span>`).exec(html)[1].matchAll(/<i[^>]*>(.*?)<\/i>/g)].map(x => x[1]);
+  assert.deepEqual(day('longho'), ['H', '=', 'R']); assert.deepEqual(day('roulette'), ['7', '0']); assert.deepEqual(day('sicbo'), []);
+});

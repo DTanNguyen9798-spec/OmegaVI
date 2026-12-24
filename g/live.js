@@ -29,13 +29,15 @@
     const b = tin?.ban.find(x => x.id === id);
     return !b ? 'Đang nối…' : b.pha === 'dong' ? 'Tạm đóng' : b.n ? `${b.n} người đang ngồi` : 'Bàn trống, mời vào';
   };
-  const cong1 = ([id, b]) => `<button class="lvc" data-live="${id}"><img class="lvc-nen" src="${ANHL}longhoban/lop/phongdoc.webp" alt="" loading="lazy"><img class="lvc-ng" src="${ANHL}dealer/lop/nguoi.webp" alt="" loading="lazy"><img class="lvc-vat v-${id}" src="${ANHL}${b.vat}.webp" alt="" loading="lazy"><b>${b.ten}</b><small data-lvt="${id}">${trangThai(id)}</small></button>`;
+  // May chu gui toi da 8 van, da bo van dang dien. Xep nguoc de van moi nhat nam ben phai, o hep thi van cu bi che
+  const cauSanh = id => veCau(id, tin?.ban.find(x => x.id === id)?.cau ?? [], true);
+  const cong1 = ([id, b]) => `<button class="lvc" data-live="${id}"><img class="lvc-nen" src="${ANHL}longhoban/lop/phongdoc.webp" alt="" loading="lazy"><img class="lvc-ng" src="${ANHL}dealer/lop/nguoi.webp" alt="" loading="lazy"><img class="lvc-vat v-${id}" src="${ANHL}${b.vat}.webp" alt="" loading="lazy"><span class="lvc-cau" data-lvk="${id}" aria-hidden="true">${cauSanh(id)}</span><b>${b.ten}</b><small data-lvt="${id}">${trangThai(id)}</small></button>`;
   const giu = () => tin?.toi?.chip && nguoi() ? `<div class="lv-giu"><span>Bạn còn <b>${fmt(tin.toi.chip)}</b> chip ở bàn Live</span><button class="go" id="lvVe">Mang về ví</button></div>` : '';
   const sanh0 = lobby;
   lobby = () => {
     sanh0();
     if (tab !== 'game' || cat !== 'all' || onlyFav) return;
-    $('lobby').insertAdjacentHTML('afterbegin', `<section class="lvs"><h2 class="sec"><span>Casino Live</span></h2><p class="lv-chu">Bàn chung, mọi người cùng xem một kết quả. Người chia là hình minh họa.</p><div class="lvc-day">${Object.entries(BANL).map(cong1).join('')}</div><div id="lvGiu">${giu()}</div></section>`);
+    $('lobby').insertAdjacentHTML('afterbegin', `<section class="lvs"><h2 class="sec"><span>Casino Live</span></h2><p class="lv-chu">Bàn chung, mọi người cùng xem một kết quả. Người chia là hình minh họa.</p><div class="lvc-day">${Object.entries(BANL).map(cong1).join('')}</div>${COMAY ? '<p class="lv-nhac">Kết quả trước không ảnh hưởng ván sau</p>' : ''}<div id="lvGiu">${giu()}</div></section>`);
     noiVe(); hoi();
   };
   const noiVe = () => { const b = $('lvVe'); if (b) b.onclick = async () => { b.disabled = true; const r = await taiKhoan.chuyen('live/rut', {}); hoiLuc = 0; if (r.ok) hoi(); else { b.disabled = false; $('lvGiu').firstChild.firstChild.textContent = r.error; } }; };
@@ -46,6 +48,7 @@
     if (!r.ok) return;
     tin = r;
     document.querySelectorAll('[data-lvt]').forEach(e => { e.textContent = trangThai(e.dataset.lvt); });
+    document.querySelectorAll('[data-lvk]').forEach(e => { const m = cauSanh(e.dataset.lvk); if (e.dataset.cu !== m) { e.dataset.cu = m; e.innerHTML = m; } });
     if ($('lvGiu')) { $('lvGiu').innerHTML = giu(); noiVe(); }
   }
   setInterval(() => { if (!document.hidden && !$('dlg').open && document.querySelector('.lvs')) hoi(); }, 12000);
@@ -81,7 +84,7 @@
     longho: { d: ['R', '#c3202e'], t: ['H', '#1c62bd'], h: ['=', '#12804a'] }, baccarat: { p: ['Con', '#1c62bd'], b: ['Cái', '#c3202e'], t: ['H', '#12804a'] },
     roulette: n => [n, bnHex(n)], sicbo: s => [s, s >= 11 ? '#c3202e' : '#1c62bd'], xocdia: n => [n, n % 2 ? '#1c62bd' : '#c3202e'],
   };
-  const veCau = (id, l) => l.map(x => { const [t, m] = typeof CAU[id] === 'function' ? CAU[id](x) : CAU[id][x]; return `<i style="--k:${m}">${t}</i>`; }).join('');
+  const veCau = (id, l, nguoc) => (nguoc ? [...l].reverse() : l).map(x => { const [t, m] = typeof CAU[id] === 'function' ? CAU[id](x) : CAU[id][x]; return `<i style="--k:${m}">${t}</i>`; }).join('');
   const noi = (id, q) => id === 'longho' ? `Rồng ${face(q.d[0])}, Hổ ${face(q.t[0])}: ${{ d: 'Rồng thắng', t: 'Hổ thắng', h: 'Hòa' }[q.win]}`
     : id === 'baccarat' ? `Con ${q.ps}, Cái ${q.bs}: ${{ p: 'Con thắng', b: 'Cái thắng', t: 'Hòa' }[q.win]}`
     : id === 'roulette' ? `Ra ${q.n} ${bnColor(q.n)}`
@@ -258,7 +261,7 @@
     s.ra = g.ra; s.cu = g.kq.n; for (const [t, d, tra] of g.ra) s.ds.set(t, { cua: {}, ...s.ds.get(t), dat: d, tra });
     if (r) s.daBao = g.van; if (s.toiCho) nhanToi(s.toiCho);
     tinNhan(`${noi(s.id, g.kq)}${r ? `. ${outcome(r[2] - r[1])}` : ''}`, r && r[2] > r[1] ? 'an' : 'kq');
-    if (r && !tre) { if (r[2] > r[1]) celebrate(r[2] - r[1], r[1]); else sfx?.(r[2] === r[1] ? 'push' : 'lose'); }
+    if (r && !tre) { if (r[2] > r[1]) celebrate(r[2] - r[1], r[1]); else { rung(); sfx?.(r[2] === r[1] ? 'push' : 'lose'); } }
     veCau1(); veDs(); veO();
   }
 
