@@ -785,6 +785,8 @@ phí #|taxa #
 Đang chờ máy chủ, súng tạm dừng|À espera do servidor, arma em pausa
 Giá pháo vừa đổi. Bấm Đổi Pháo lại để xem giá mới.|O preço do canhão acabou de mudar. Toque em Usar canhão de novo para ver o novo preço.
 Mức của sảnh đã đổi, hãy chọn chip và đặt lại từ đầu|As apostas da sala mudaram. Escolha suas fichas e aposte de novo desde o início
+Mức sảnh vừa đổi. Bấm Xóa đặt rồi đặt lại.|As apostas da sala acabaram de mudar. Toque em Limpar apostas e aposte de novo.
+Mức đặt này không còn trong sảnh. Đóng trò rồi mở lại.|Esta aposta já não existe na sala. Feche o jogo e abra-o de novo.
 Mức đạn này không còn trong sảnh. Đóng trò rồi mở lại.|Esta aposta já não existe na sala. Feche o jogo e abra-o de novo.
 Chưa đổi sang pháo.|Ainda não mudou para o canhão.
 mỗi viên # chip|# fichas por tiro
