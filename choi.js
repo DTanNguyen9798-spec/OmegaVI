@@ -400,6 +400,13 @@ function taoChoi({ store, skTien, Err, player, mine, putW, countPlays, publicCfg
     xepSau.set(pid, n + 1);
     return lamNot(pid, tro).finally(() => { const m = xepSau.get(pid) - 1; if (m) xepSau.set(pid, m); else xepSau.delete(pid); }).then(() => c.lai());
   }
+  // Trang tai lai luc may dang nghi, hay mat cau tra loi: ver no giu la ver truoc hay sau ghiCho, chi lech dung phan may vua lam not (nghiVer: { cu, moi }, ghi kem van).
+  // Khong 409 dong tro, cung KHONG chay lenh (nuoc do chon tren man cu): chi tra man hinh dung kem phan vi ma van nay da doi
+  function veLai(c, tro) {
+    const p = c.player, v = docDo(p.id, tro)?.nghiVer; if (c.body.uid !== p.id || v?.moi !== p.ver || !v.cu.includes(c.body.ver)) return null;
+    const w = JSON.parse(p.w), { chip, so, played, log, prog, devBu } = w;
+    return ghiVan(p, c.body.ma, tro, c.body.cuoc, 0, 0, w, { nhieu: 1, lai: 1, live: w.live[tro] ?? null, tong: 0, vi: { chip, so, played, log, prog, ...(devBu !== undefined && { devBu }) } }, null);
+  }
   // Ghi cac nuoc may vua nghi xong. undefined: chua co ket qua, xem lai choi_do (con phai nghi tiep, hay van da khac)
   function ghiNot(pid, tro, ma, kq) {
     const p = q('SELECT * FROM players WHERE id = ?').get(pid), hang = p && q('SELECT g FROM choi_do WHERE pid = ? AND tro = ? AND tao = ?').get(pid, tro, p.created), cu = hang && JSON.parse(hang.g);
@@ -410,8 +417,9 @@ function taoChoi({ store, skTien, Err, player, mine, putW, countPlays, publicCfg
     if (may.tay) g.canThiep = true;
     if (may.can) { const di = g.di; delete g.di; ghiDo(pid, tro, hang.g, { ...ngoai, ...(g.canThiep && { canThiep: true }), nghi: { ...n, g, di } }); return; }
     // Vi khong chua noi: ket qua nam trong treo nhu buoc thuong. Chip dat da tru tu truoc nen them la 0; bo dong van chua xong de lenh nay coi nhu bi tu choi
-    const sau = treo => () => { ghiDo(pid, tro, hang.g, { ...ngoai, treo }); q('DELETE FROM choi_van WHERE pid = ? AND ma = ? AND dat = 0').run(pid, ma); };
-    return chotBuoc({ p, ma, tro, cuoc, luat, w, g, back, s, st: g.cb, goc, them: 0, canThiep: !!g.canThiep, sau, daGhi: true });
+    const nghiVer = { cu: n.ver === p.ver ? [p.ver - 1, p.ver] : [p.ver], moi: p.ver + 1 };
+    const sau = treo => () => { ghiDo(pid, tro, hang.g, { ...ngoai, treo, nghiVer }); const w0 = JSON.parse(p.w); w0.live = { ...w0.live, [tro]: xemVan(luat, ngoai) }; putW(p, w0); q('DELETE FROM choi_van WHERE pid = ? AND ma = ? AND dat = 0').run(pid, ma); };
+    return chotBuoc({ p, ma, tro, cuoc, luat, w, g, back, s, st: g.cb, goc, them: 0, canThiep: !!g.canThiep, sau, nghiVer });
   }
   // Nuoc cua ghe may cho doiKhang(): ghe quan tri (DEV) truoc, roi cac nuoc da nghi san, het thi dung van lai (can). Quan tri da chen mot nuoc thi cac nuoc nghi san khong con dung the bai
   function ngheMay(pid, tro, san) {
@@ -504,17 +512,18 @@ function taoChoi({ store, skTien, Err, player, mine, putW, countPlays, publicCfg
     const di = g.di ?? []; delete g.di;
     const moi = cuoc.viec === 'mo', ngoai = moi ? g : { ...JSON.parse(hang.g), ...(s && { sap: s }), ...(canThiep && { canThiep: true }) };
     w.chip -= them; if (s) w.devBu = (w.devBu || 0) - them;
-    // Van vua mo ma may chu tat ngang: man hinh nay de nguoi choi bam duoc (bam gi thi may chu cung lam not roi dua man hinh dung)
-    if (moi) w.live = { ...w.live, [tro]: { ...xemVan(luat, g), turn: 0, ...(tro === 'phom' ? { phase: 'take' } : { must: false }) } };
-    q('INSERT OR REPLACE INTO choi_do VALUES(?, ?, ?, ?)').run(p.id, tro, p.created, JSON.stringify({ ...ngoai, nghi: { ma, cuoc, g, di } }));
+    // Trang tai lai giua chung thay van o luot may kem nghi: g/choi.js hien "May dang nghi" va tu gui viec 'may' de nhan man hinh dung (veLai)
+    w.live = { ...w.live, [tro]: { ...xemVan(luat, g), nghi: 1 } };
+    q('INSERT OR REPLACE INTO choi_do VALUES(?, ?, ?, ?)').run(p.id, tro, p.created, JSON.stringify({ ...ngoai, nghi: { ma, cuoc, g, di, ver: p.ver + 1 } }));
     chot(p, vi0, w);
     ghiVan(p, ma, tro, cuoc, them, 0, w, { nhieu: 1, dang: 1, live: null, tong: tongDat(luat, g) }, s?.kb ?? null, 0, { cbv: g.cb && cb.dong(g.cb, !!s || canThiep), van: g.van });
     return lamNot(p.id, tro).then(r => r ?? c.lai()); // null: van bi don mat trong luc nghi (xoa tai khoan)
   }
-  // Tinh tien va ghi mot buoc. treo: ket qua da chot tu lan truoc; sau(treo): viec ghi lai khi vi khong chua noi; daGhi: lenh nay da co dong van tu ghiCho
-  function chotBuoc({ p, ma, tro, cuoc, luat, w, vi0 = JSON.parse(p.w), g, back, treo, s, st, goc, them, canThiep, sau, chot: laChot = true, daGhi = false }) {
+  // Tinh tien va ghi mot buoc. treo: ket qua da chot tu lan truoc; sau(treo): viec ghi lai khi vi khong chua noi; nghiVer: lenh nay da co dong van tu ghiCho (xem veLai)
+  function chotBuoc({ p, ma, tro, cuoc, luat, w, vi0 = JSON.parse(p.w), g, back, treo, s, st, goc, them, canThiep, sau, chot: laChot = true, nghiVer = null }) {
     const cfg = publicCfg(), truoc = w.played;
-    const di = treo ? treo.di : g.di; delete g.di; if (di && !treo) di.at(-1).length = 1; // ban sau nuoc cuoi la live
+    const di = treo ? treo.di : g.di; delete g.di; if (di?.length && !treo) di.at(-1).length = 1; // ban sau nuoc cuoi la live. Rong: quan tri (DEV) cam lai ghe luc may dang nghi, chua ai di nuoc nao
+    delete g.nghiVer;
     const xong = back !== undefined, tong = tongDat(luat, g);
     if (xong) { g.done = true; g.back = back; }
     const tra = back ?? 0, hu = treo ? treo.hu : xong && !s ? rutHu(tro, g.hu, tong, tra, goc) : 0;
@@ -527,11 +536,11 @@ function taoChoi({ store, skTien, Err, player, mine, putW, countPlays, publicCfg
     if (xong) {
       if (!s) { w.played++; w.log = [[tro, tra + hu - tong], ...w.log].slice(0, 20); skTien(w.prog, cfg.promos, tro); countPlays(truoc, w); }
       if (s) epSo(p.id, tra - tong); else { const so = w.so?.[tro] || [0, 0, 0]; w.so = { ...w.so, [tro]: [so[0] + tong, so[1] + tra + hu, so[2] + 1] }; }
-      if (luat.nho) q('INSERT OR REPLACE INTO choi_do VALUES(?, ?, ?, ?)').run(p.id, tro, p.created, JSON.stringify({ nho: luat.nho(g) })); else q('DELETE FROM choi_do WHERE pid = ? AND tro = ?').run(p.id, tro);
-    } else q('INSERT OR REPLACE INTO choi_do VALUES(?, ?, ?, ?)').run(p.id, tro, p.created, JSON.stringify(g));
+      if (luat.nho) q('INSERT OR REPLACE INTO choi_do VALUES(?, ?, ?, ?)').run(p.id, tro, p.created, JSON.stringify({ nho: luat.nho(g), ...(nghiVer && { nghiVer }) })); else q('DELETE FROM choi_do WHERE pid = ? AND tro = ?').run(p.id, tro);
+    } else q('INSERT OR REPLACE INTO choi_do VALUES(?, ?, ?, ?)').run(p.id, tro, p.created, JSON.stringify(nghiVer ? { ...g, nghiVer } : g));
     chot(p, vi0, w);
-    const kq = (daGhi ? ghiThem : ghiVan)(p, ma, tro, cuoc, them, tra, w, { nhieu: 1, live, tong }, s?.kb ?? null, hu, { cbv, van: g.van });
-    if (di) kq.kq.di = di; // gui lap thi khong co: trinh duyet ve thang ban cuoi
+    const kq = (nghiVer ? ghiThem : ghiVan)(p, ma, tro, cuoc, them, tra, w, { nhieu: 1, live, tong }, s?.kb ?? null, hu, { cbv, van: g.van });
+    if (di?.length) kq.kq.di = di; // gui lap thi khong co: trinh duyet ve thang ban cuoi
     if (xong && s) xong_(s, tong, tra);
     return kq;
   }
@@ -626,8 +635,10 @@ function taoChoi({ store, skTien, Err, player, mine, putW, countPlays, publicCfg
     // Xem ma truoc khi xem ver: van da tinh ma mat tra loi thi ver da tang
     const cu = q('SELECT * FROM choi_van WHERE pid = ? AND ma = ?').get(p.id, ma);
     if (cu && !(nghi && JSON.parse(cu.kq).dang && docDo(p.id, cu.tro)?.nghi?.ma === ma)) return ra(cu, true);
+    if (cu) return doiNghi(c, cu.tro); // ma nay dang cho may nghi, du gui kem tro khac
     if (nghi && typeof tro === 'string' && Object.hasOwn(MAY_BAI, tro)) {
-      if (cu || docDo(p.id, tro)?.nghi) return doiNghi(c, cu?.tro ?? tro);
+      if (docDo(p.id, tro)?.nghi) return doiNghi(c, tro);
+      if (c.body.ver !== p.ver) { const v = veLai(c, tro); if (v) return v; }
       if (nghi.can(tro)) nghi.xem(p.id); // het cho thi tu choi truoc khi chia bai hay nhan nuoc
     }
     if (typeof tro === 'string' && Object.hasOwn(NHIEU, tro)) return nhieuBuoc(c, p, ma, tro, cuoc);

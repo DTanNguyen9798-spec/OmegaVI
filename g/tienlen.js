@@ -424,6 +424,7 @@ function tlWhy(g) {
   return '';
 }
 function tlSay(g) {
+  if (g.nghi) return 'Máy đang nghĩ nước, đợi một chút.'; // trang tai lai giua luc may chu nghi (g/choi.js)
   if (g.turn !== 0) return g.say || `Tới lượt ${tlWho(g.turn)}`;
   if (g.must) return 'Bạn giữ 3♠, hãy đánh trước';
   return `${g.say ? g.say + '. ' : ''}${g.table ? 'Tới bạn chặn' : 'Bạn được đánh tự do'}`;
@@ -561,7 +562,7 @@ function tlDien(ev) {
 function tlRun(them = 0) {
   clearTimeout(tlT);
   const g = tlState();
-  if (!g || g.done || g.turn === 0) return;
+  if (!g || g.done || g.turn === 0 || g.nghi) return;
   tlT = setTimeout(() => {
     if ($('dlg').open && tlState() === g && !g.done) tlPhat ? tlDuyet() : tlAct(g.turn, tlMayDi(g, g.turn));
   }, them + 380 + Math.random() * 220);
