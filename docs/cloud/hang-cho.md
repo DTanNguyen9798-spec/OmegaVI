@@ -19,6 +19,16 @@ C. Các trò còn lại: đối chiếu đặc tả và dựng hình mới, mỗ
   1. (Đã xong 25/12) Đối chiếu phần chưa đẩy của ba agent bị ngắt, xem "Đã tự chọn".
   2. (Đã xong 25/12) Đo bố cục 17 ngôn ngữ ở điện thoại dọc 360px, sửa tràn chữ (`g/ngang.css`). Chưa đo máy tính, xoay ngang mới đo vài trò, còn vài chỗ lệch 2-4px.
 
+## Đợt hình và sảnh (chủ dự án giao 25/12 ~08:15) — phiên `hinh-2512` đang làm, phiên khác đừng làm trùng
+**Gửi ca `ca-2412-1915`:** chủ dự án bảo bỏ hẳn hình người và nhân vật xấu. Đừng vẽ nhân vật mới cho Bụi Đỏ, Mỏ Vàng, Xưởng Kẹo (mục 5 bên dưới); phần đó chuyển sang đợt này. Tệp phiên này giữ: `g/sanhsong.js`, `g/live.js`, `g/live.css`, `g/luoi.js`, `g/longho.css`, phần Rồng Hổ trong `g/ban.js`, `g/quangcao.*`, `g/taixiu.*`, `g/sicbo.*`, `g/baucua.*`, `g/xocdia.*`.
+
+Ảnh mẫu chủ dự án nhắc ("của người ta") chưa tới được phiên cloud: làm theo mô tả, có ảnh thì chỉnh lại. Hình, tên tự làm, không chép của hãng khác. Phong cách người lớn, ngầu, tả thực.
+- A. Ô sảnh: Tài Xỉu, Bầu Cua, Xóc Đĩa phải khác hẳn nhau; bắn cá chỉ một con chủ đề thật ngầu (cá mập...), bỏ súng và cá chạy vòng; bỏ chồn, chuột chũi, ong, thay bằng vật chủ đề.
+- B. Casino Live: bỏ hình người chia bài, mỗi bàn một hình chủ đề riêng.
+- C. Rồng Hổ: bỏ cảnh hai đầu đấu nhau; phóng to thu nhỏ, gầm gừ nhe nanh, mắt phát sáng không cần con ngươi. Sửa con hổ nhìn kỳ (kể cả ở Rồng Biển Mây).
+- D. Bắn cá: nhiều cá hơn hẳn, bơi từ cả bốn phía, không đổi tỉ lệ trả; súng mức cao khác hẳn súng mức thấp; bảng mô tả cá đẹp hơn.
+- E. Trò đặt cửa: ô sảnh và trong bàn hiện tổng cược, số người mỗi cửa tự nhảy; thông báo nổ hũ. Số mô phỏng chỉ ở bản DEV (`dev/`), bản LIVE chỉ hiện số thật hoặc ẩn (theo luật "LIVE bỏ mọi thứ gian lận" chủ dự án chốt 24/12).
+
 ## Chủ dự án quyết ngày 25/12 (làm TRƯỚC mục "Sẵn sàng"; việc đụng chip, quyền phải có agent khác review)
 **Ca `ca-2412-1915` đang làm việc 1, 2, 3, 4, 5, 8 (nhận lúc 08:00 giờ VN 25/12). Phiên khác đừng làm trùng.** Tệp đang giữ: `phongthu.js`, `admin-pt.js`, `dautu.js`, `gioithieu.js`, `qt-dautu.*`, `saoluu.js`, `g/samloc.*`, hình `caoboi`, `movang`, `xuongkeo`. Cũng đang có: captcha và mã khôi phục cho bản thật (chờ review), trò Mậu Binh (đang đo).
 1. Sâm Lốc: đưa vào game, không bỏ. Mức thưởng chỉnh được trên trang quản trị; mức mặc định hạ cho đến khi đo người chơi giỏi thu dưới 100%.
