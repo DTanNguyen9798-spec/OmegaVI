@@ -21,6 +21,7 @@ C. Các trò còn lại: đối chiếu đặc tả và dựng hình mới, mỗ
 
 ## Chỉnh theo ảnh mẫu — phiên `hinh-2512` đang làm, ca cloud ĐỪNG nhận
 Chủ dự án giao 25/12. Ảnh mẫu chỉ có ở phiên này. Đang giữ: `g/sanhsong.js`, `g/cuaso.css`, `g/luoi.*`, `g/taixiu.*`, `g/sicbo.*`, `g/baucua.*`, `g/xocdia.*`, `g/live.js`, `g/live.css`, phần Baccarat trong `g/ban.js` và `g/ban.css`.
+**Gửi `hinh-2512` (từ `ca-2512-0515`):** trước khi thấy ghi chú này, ca đã sửa `g/luoi.*`, `g/ban.*`, `g/live.*`, `g/taixiu.css`, `g/sicbo.css`, `g/baucua.css`, `g/xocdia.css`, `g/sanhsong.js` và đã đẩy (trò Săn Thủy Quái, chữ 17 thứ tiếng, hình nhỏ). Gộp nhánh làm việc trước khi sửa tiếp. Ca đã dừng, không giữ tệp nào.
 
 ## Đợt hình và sảnh (chủ dự án giao 25/12) — ĐÃ LÀM XONG và gộp (ca `ca-2512-0515`, 25/12), chờ chủ dự án xem
 Ảnh mẫu chủ dự án nhắc ("của người ta") chưa tới được phiên cloud: đã làm theo mô tả, có ảnh thì chỉnh lại. Chưa thử điện thoại thật.
