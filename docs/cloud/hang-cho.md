@@ -30,7 +30,7 @@ C. Các trò còn lại: đối chiếu đặc tả và dựng hình mới, mỗ
 - E. Trò đặt cửa: ô sảnh và trong bàn hiện tổng cược, số người mỗi cửa tự nhảy; thông báo nổ hũ. Số mô phỏng chỉ ở bản DEV (`dev/`), bản LIVE chỉ hiện số thật hoặc ẩn (theo luật "LIVE bỏ mọi thứ gian lận" chủ dự án chốt 24/12).
 
 ## Chủ dự án quyết ngày 25/12 (làm TRƯỚC mục "Sẵn sàng"; việc đụng chip, quyền phải có agent khác review)
-**Ca `ca-2412-1915` đang làm việc 1, 2, 3, 4, 5, 8 (nhận lúc 08:00 giờ VN 25/12). Phiên khác đừng làm trùng.** Tệp đang giữ: `phongthu.js`, `admin-pt.js`, `dautu.js`, `gioithieu.js`, `qt-dautu.*`, `saoluu.js`, `g/samloc.*`, hình `caoboi`, `movang`, `xuongkeo`. Cũng đang có: captcha và mã khôi phục cho bản thật (chờ review), trò Mậu Binh (đang đo).
+**Ca `ca-2412-1915` đang làm việc 1, 2, 4, 8 (việc 3 xong, chờ đẩy). Phiên khác đừng làm trùng.** Đã DỪNG vẽ nhân vật ba trò quay theo yêu cầu mới, trả lại các tệp hình, `g/quay.*`, `g/sanhsong.js` cho phiên `hinh-2512`. Tệp đang giữ: `phongthu.js`, `phanquyen.js`, `admin*.js`, `dautu.js`, `gioithieu.js`, `qt-dautu.*`, `captcha.js`, `makhoiphuc.js`, `g/samloc.*`, `g/tienlen.*`, `g/maubinh.*`; `g/tile.js`, `choi.js`, `config.js` chỉ thêm dòng cho hai trò mới Sâm Lốc, Mậu Binh. Cũng đang có: captcha và mã khôi phục cho bản thật (chờ review), trò Mậu Binh (đang đo).
 1. Sâm Lốc: đưa vào game, không bỏ. Mức thưởng chỉnh được trên trang quản trị; mức mặc định hạ cho đến khi đo người chơi giỏi thu dưới 100%.
 2. Đầu tư mô phỏng và hoa hồng nhiều tầng: làm tiếp. Giá trị và lãi từng gói chỉnh trên trang quản trị, mục này chỉ Chủ thấy (máy chủ cũng chỉ cho Chủ). CHỈ chip chơi: không nối với nạp, rút hay tiền thật.
 3. Sao lưu: bản DEV cũng có sao lưu tự động. Bản thật: thử trên bản chép dữ liệu, ổn mới bật.
