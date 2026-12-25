@@ -369,3 +369,32 @@ dialog.g-live[open] #body{max-width:none;height:100%}
 }
 .calm .lvr *,.calm .lvc,.calm .lvc img{animation:none!important;transition:none!important}
 .calm .lvdia.mo .lvbat{opacity:0}.calm .lvl i{display:none}
+
+/* Baccarat theo anh mau: dai bao cua thang (ten lon tren, diem va thang thua duoi), la bai to tren dien thoai */
+.lvr.lv-baccarat .lv-tin:is(.kq,.an){height:auto;line-height:1.25;padding:3px 14px;white-space:normal;text-wrap:balance;font-size:clamp(11px,calc(var(--u)*2.6),20px);color:#fff;background:linear-gradient(90deg,#0000,#d8780a 14% 86%,#0000);text-shadow:0 1px 2px #000}
+.lv-baccarat .lv-tin>b{display:block;font:800 clamp(15px,calc(var(--u)*4.6),34px)/1.2 'Noto Serif','Times New Roman',serif;text-transform:uppercase;letter-spacing:.04em;color:#fff3c4}
+/* Man doc: hai la dau canh nhau, la thu ba nam ngang o duoi; diem len canh ten ben */
+@media(max-aspect-ratio:1/1){
+  .lvr.lv-baccarat{--rong:min(20cqw,27cqh)}
+  .lvr.lv-baccarat .lv-dien{gap:3cqw}
+  .lvr.lv-baccarat .lvt{min-width:0;flex:0 0 48cqw}
+  .lvr.lv-baccarat .lvt>div{flex-wrap:wrap;align-content:center;row-gap:0;width:100%;max-width:calc(var(--rong)*2 + 8px)}
+  .lvr.lv-baccarat .lvl{height:calc(var(--rong)*88/63)}
+  .lvr.lv-baccarat .lvl:nth-child(3){rotate:90deg;margin:calc(var(--rong)*-.18) 25% 0}
+  .lvr.lv-baccarat .lvt output{top:-27px;bottom:auto;left:calc(50% + 42px)}
+  .lvr.lv-baccarat .lvt:last-child output{left:calc(50% - 42px)}
+  .lvr.lv-baccarat .lv-ma{top:auto;bottom:0;font-size:10px}
+}
+/* Dien thoai xoay ngang: thu hang tren, bang cau, o cuoc va thanh chip de la bai cao them */
+@media(min-aspect-ratio:1/1) and (max-height:520px){
+  .lvr.lv-baccarat .lv-tren{padding-top:2px;padding-bottom:0}.lvr.lv-baccarat .lv-tren h2{font-size:18px;line-height:1.5}
+  .lvr.lv-baccarat .lv-dau{height:calc(var(--u)*16)}
+  .lvr.lv-baccarat .lv-cau{--o:calc(var(--u)*2.6)}.lvr.lv-baccarat .lv-lon{--l:calc(var(--u)*2.6)}.lvr.lv-baccarat .lv-tke{font-size:calc(var(--u)*2.4);line-height:1.2}.lvr.lv-baccarat .lv-tke p{line-height:1.2}
+  .lvr.lv-baccarat .lvb-bac{grid-template-rows:repeat(6,calc(var(--u)*3.3));gap:2px}
+  .lvr.lv-baccarat .lvb-bac .lvo{min-height:0}.lvr.lv-baccarat .lvb-bac :not(.con,.cai).lvo{line-height:1}
+  .lvr.lv-baccarat{--rong:10cqw}.lvr.lv-baccarat .lv-dien{gap:19cqw}.lvr.lv-baccarat .lvt{flex:0 0 40cqw}
+  .lvr.lv-baccarat .lvt>b{display:none}
+  .lvr.lv-baccarat .lv-tin{bottom:50%;max-width:19cqw}.lvr.lv-baccarat .lv-tin:is(.kq,.an){padding:3px 8px;font-size:10.5px}.lvr.lv-baccarat .lv-tin>b{font-size:15px;letter-spacing:0}
+  #dlg .lvr.lv-baccarat .lv-chip button{width:34px;height:34px}.lvr.lv-baccarat .lv-chip{padding:8px 8px 4px}
+  .lvr.lv-baccarat .lv-vi img{width:32px;height:32px}
+}

@@ -332,6 +332,7 @@
     s.ra = g.ra; s.cu = g.kq.n; for (const [t, d, tra] of g.ra) s.ds.set(t, { cua: {}, ...s.ds.get(t), dat: d, tra });
     if (r) s.daBao = g.van; if (s.toiCho) nhanToi(s.toiCho);
     tinNhan(`${noi(s.id, g.kq)}${r ? `. ${outcome(r[2] - r[1])}${chuHu(r[3])}` : ''}`, r && r[2] > r[1] ? 'an' : 'kq');
+    if (s.id === 'baccarat') $('lvTin').insertAdjacentHTML?.('afterbegin', `<b>${{ p: 'Con thắng', b: 'Cái thắng', t: 'Hòa' }[g.kq.win]}</b>`);
     if (r && !tre) { if (r[2] > r[1]) celebrate(r[2] - r[1], r[1]); else { rung(); sfx?.(r[2] === r[1] ? 'push' : 'lose'); } if (r[3]) TILE.anHu(r[3], r[1]); }
     veCau1(); veDs(); veO();
   }

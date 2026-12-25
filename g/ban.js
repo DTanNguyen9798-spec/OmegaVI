@@ -228,10 +228,22 @@ function bnBay(k, tu) {
   const d = den.getBoundingClientRect();
   den.animate([{ transform: `translate(${tu.x + tu.width / 2 - d.x - d.width / 2}px,${tu.y + tu.height / 2 - d.y - d.height / 2}px) scale(1.2)` }, { transform: 'none' }], { duration: 320, easing: 'cubic-bezier(.2,.7,.3,1)' });
 }
+// Cau lon (Baccarat): cung ben thi xuong, doi ben thi sang cot moi, cham day hoac vuong thi re ngang. Hoa chi gach vao o truoc
+function bnLon(h, mau) {
+  const o = new Map(); let ben, cot = -1, x = 0, y = 0, cuoi;
+  for (const k of h) {
+    if (k === 't') { if (cuoi) cuoi.hoa = true; continue; }
+    if (k !== ben) { ben = k; cot++; while (o.has(cot + ',0')) cot++; x = cot; y = 0; } else if (y < 5 && !o.has(`${x},${y + 1}`)) y++; else x++;
+    o.set(`${x},${y}`, cuoi = { x, y, k });
+  }
+  const bo = Math.max(0, Math.max(0, ...[...o.values()].map(c => c.x)) - 17); // giu 18 cot moi nhat
+  return [...o.values()].filter(c => c.x >= bo).map(c => `<i class="${c.hoa ? 'hoa' : ''}" style="--k:${mau(c.k)};grid-area:${c.y + 1}/${c.x - bo + 1}"></i>`).join('');
+}
 // Bang cau: 6 hang, dien tung cot tu trai sang
 function bnCau(id, look) {
   const h = bnMem(id).cau || bnMem(id).hist, mau = k => look.find(l => l[0] === k);
-  return `<div class="bn-cau"><div class="bn-luoi" role="img" aria-label="Lịch sử ${h.length} ván, mới nhất bên phải">${h.map(k => `<i style="--k:${mau(k)[2]}">${mau(k)[3]}</i>`).join('')}</div>
+  const lon = id === 'baccarat' ? `<div class="bn-lon" aria-hidden="true">${bnLon(h, k => mau(k)[2])}</div>` : '';
+  return `<div class="bn-cau"><div class="bn-luoi" role="img" aria-label="Lịch sử ${h.length} ván, mới nhất bên phải">${h.map(k => `<i style="--k:${mau(k)[2]}">${mau(k)[3]}</i>`).join('')}</div>${lon}
     <div class="bn-tong">${look.map(([k, ten, c]) => `<span style="--k:${c}">${ten} ${h.filter(x => x === k).length}</span>`).join('')}</div></div>`;
 }
 // Tay bai mot ben. Du ba la: la thu ba nam ngang, diem hai la dau hien truoc, mo la thu ba moi doi sang diem cuoi.
@@ -293,7 +305,7 @@ function bnCasino(id, name, { mau, sides, tie, them = [], look, rule }, view, ms
   const thu = (ten, cho, k) => ten ? `<div class="bn-thu bn-${cho}"><canvas data-thu="${ten}" data-kieu="${shown ? res.win === k || hoa ? 'gam' : 'thua' : ''}" aria-hidden="true"></canvas></div>` : '';
   const cua = [sides[0], tie, sides[1], ...them];
   const cuoc = shown && !cu ? bnTotal(shown) : bnTotal(bnBets[id]);
-  $('body').innerHTML = `<div class="bnc bn-${mau} ${shown ? 'bn-xong' : ''} ${shown && sides.some(x => x[3].length > 2) ? 'bn-sau-la' : ''} ${w.chiaNhanh ? 'bn-toc' : ''}"><div class="bn-san">
+  $('body').innerHTML = `<div class="bnc bn-${mau} ${shown ? 'bn-xong' : ''} ${shown && sides.some(x => x[3].length > 2) ? 'bn-sau-la' : ''} ${w.chiaNhanh ? 'bn-toc' : ''}"><div class="bn-san">${id === 'baccarat' ? '<i class="bn-khay" aria-hidden="true"></i><i class="bn-hop" aria-hidden="true"></i>' : ''}
     ${thu(sides[0][5], 'trai', sides[0][0])}${thu(sides[1][5], 'phai', sides[1][0])}${tay(sides[0], 'trai')}${tay(sides[1], 'phai')}
     ${bnNi(id, cua, chips, { shown, res, hoa, ben: [sides[0][0], sides[1][0]] })}
     <p class="msg">${msg}</p><p class="bn-cho-mo">Đang mở bài, chạm để xem ngay</p>${bnDockBan(id, bnTotal(bnBets[id]))}</div>
