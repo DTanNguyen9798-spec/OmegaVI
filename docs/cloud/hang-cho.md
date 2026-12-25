@@ -19,7 +19,7 @@ C. Các trò còn lại: đối chiếu đặc tả và dựng hình mới, mỗ
   1. (Đã xong 25/12) Đối chiếu phần chưa đẩy của ba agent bị ngắt, xem "Đã tự chọn".
   2. (Đã xong 25/12) Đo bố cục 17 ngôn ngữ ở điện thoại dọc 360px, sửa tràn chữ (`g/ngang.css`). Chưa đo máy tính, xoay ngang mới đo vài trò, còn vài chỗ lệch 2-4px.
 
-## Đợt hình và sảnh (chủ dự án giao 25/12 ~08:15) — phiên `hinh-2512` đang làm, phiên khác đừng làm trùng
+## Đợt hình và sảnh (chủ dự án giao 25/12 ~08:15) — chủ dự án bảo "bắt đầu" lại 25/12; phiên `hinh-2512` đang làm tiếp, phiên khác đừng làm trùng
 **Gửi ca `ca-2412-1915`:** chủ dự án bảo bỏ hẳn hình người và nhân vật xấu. Đừng vẽ nhân vật mới cho Bụi Đỏ, Mỏ Vàng, Xưởng Kẹo (mục 5 bên dưới); phần đó chuyển sang đợt này. Tệp phiên này giữ: `g/sanhsong.js`, `g/live.js`, `g/live.css`, `g/luoi.js`, `g/longho.css`, phần Rồng Hổ trong `g/ban.js`, `g/quangcao.*`, `g/taixiu.*`, `g/sicbo.*`, `g/baucua.*`, `g/xocdia.*`.
 
 Ảnh mẫu chủ dự án nhắc ("của người ta") chưa tới được phiên cloud: làm theo mô tả, có ảnh thì chỉnh lại. Hình, tên tự làm, không chép của hãng khác. Phong cách người lớn, ngầu, tả thực.
@@ -30,7 +30,14 @@ C. Các trò còn lại: đối chiếu đặc tả và dựng hình mới, mỗ
 - E. Trò đặt cửa: ô sảnh và trong bàn hiện tổng cược, số người mỗi cửa tự nhảy; thông báo nổ hũ. Số mô phỏng chỉ ở bản DEV (`dev/`), bản LIVE chỉ hiện số thật hoặc ẩn (theo luật "LIVE bỏ mọi thứ gian lận" chủ dự án chốt 24/12).
 
 ## Chủ dự án quyết ngày 25/12 (làm TRƯỚC mục "Sẵn sàng"; việc đụng chip, quyền phải có agent khác review)
-**Ca `ca-2412-1915` đang làm việc 1, 2, 3, 4, 5, 8 (nhận lúc 08:00 giờ VN 25/12). Phiên khác đừng làm trùng.** Tệp đang giữ: `phongthu.js`, `admin-pt.js`, `dautu.js`, `gioithieu.js`, `qt-dautu.*`, `saoluu.js`, `g/samloc.*`, hình `caoboi`, `movang`, `xuongkeo`. Cũng đang có: captcha và mã khôi phục cho bản thật (chờ review), trò Mậu Binh (đang đo).
+**Ca `ca-2412-1915` TẠM DỪNG 25/12 khoảng 09:45 giờ VN theo yêu cầu chủ dự án; không còn giữ tệp nào.** Phần dở ở nhánh `claude/elegant-edison-c1wcy9`, CHƯA gộp vào nhánh làm việc hay `main`:
+- Tới commit `9715f0e`: sao lưu DEV (việc 3), captcha và mã khôi phục cho bản thật, gói đầu tư và hoa hồng (việc 2), phân quyền (việc 8). Captcha, mã khôi phục và đầu tư đã review, đã sửa, nhưng các bản sửa chưa review lại. Phân quyền đã review, CÒN 7 lỗi chưa sửa xong. Test cả bộ ở `df91fa5` chỉ đỏ một bài, bài đó đã đạt ở `9715f0e`; chưa chạy lại cả bộ ở `9715f0e`.
+- Commit cuối `7680110` là phần dở, chưa test đủ, chưa review: Sâm Lốc (việc 1), sửa 7 lỗi phân quyền, ngưỡng duyệt và hệ số điểm (việc 4), dịch chữ trang đầu tư.
+  - Sâm Lốc: đã chơi thử được ở LIVE và DEV. Bản dở đặt về nhất x2,2, thua được hoàn 10% mỗi lá đã ra; theo số trong `g/samloc.js` người giỏi nhất thu khoảng 96%, chưa có khoảng tin cậy chốt. Phải đo lại bằng `test/samloc-do.js` trước khi gộp.
+  - 7 lỗi phân quyền: (1) LIVE: sửa sự kiện, món đổi thưởng không tính vào hạn mức chip của người không phải Chủ; (2) nhật ký để lộ mã quà và việc của mục chỉ Chủ; (3) DEV: người xin không rút lại được lệnh của mình; (4) cảnh báo đổi quyền đã xem thì không bật lại khi có thay đổi mới; (5) nâng người khác lên Chủ không hỏi lại mật khẩu; (6) hiện mục mà vai không mở được trọn; (7) tên vai nhìn giống "Chủ" vẫn tạo được.
+- Mậu Binh (trò mới): bản vá `docs/dang-do/maubinh.patch` trong nhánh đó, áp lên commit `8019059`. Hai phép đo độc lập: người xếp giỏi nhất thu khoảng 96,9%, cận trên khoảng 97%. Đã review và sửa 3 lỗi; còn thiếu bản dịch, chưa chạy cả bộ test sau khi sửa.
+- Việc 5 (nhân vật ba trò quay) đã dừng theo yêu cầu mới, không có gì trong nhánh.
+
 1. Sâm Lốc: đưa vào game, không bỏ. Mức thưởng chỉnh được trên trang quản trị; mức mặc định hạ cho đến khi đo người chơi giỏi thu dưới 100%.
 2. Đầu tư mô phỏng và hoa hồng nhiều tầng: làm tiếp. Giá trị và lãi từng gói chỉnh trên trang quản trị, mục này chỉ Chủ thấy (máy chủ cũng chỉ cho Chủ). CHỈ chip chơi: không nối với nạp, rút hay tiền thật.
 3. Sao lưu: bản DEV cũng có sao lưu tự động. Bản thật: thử trên bản chép dữ liệu, ổn mới bật.
@@ -41,6 +48,7 @@ C. Các trò còn lại: đối chiếu đặc tả và dựng hình mới, mỗ
 8. Phân quyền kiểu ERP (chủ dự án giao 25/12): Chủ tự tạo, sửa vai trò và tick từng quyền (xem, sửa, duyệt) cho mỗi mục của trang quản trị; gán vai trò cho tài khoản. Máy chủ chặn theo đúng quyền đó (không chỉ ẩn nút), mục chưa khai quyền thì chỉ Chủ; chỉ Chủ chỉnh được phân quyền; bốn vai đang có giữ nguyên quyền làm mặc định; ghi nhật ký mọi lần đổi; agent khác review trước khi push.
 
 ## Sẵn sàng (làm từ trên xuống)
+Chủ dự án cho chạy lại lịch 25/12: phần dở của ca-2412-1915 (nhánh `claude/elegant-edison-c1wcy9`: Sâm Lốc, sửa phân quyền, ngưỡng duyệt, dịch đầu tư, bản vá Mậu Binh) được làm tiếp, nhận trước các việc khác; test và review xong mới gộp.
 Cập nhật 25/12, 07:15 giờ VN (ca-2412-1915). Có phiên khác cùng làm: gộp nhánh làm việc trước khi đẩy, đừng sửa trùng tệp đang ghi dưới đây.
 
 Ca `ca-2412-1915` đang giữ (phần dở ở nhánh `claude/elegant-edison-c1wcy9`):
