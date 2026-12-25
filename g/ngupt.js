@@ -844,7 +844,49 @@ Xóa là mất hết chip, điểm và tiến độ, không lấy lại được
 Xóa tài khoản|Eliminar conta
 Đã xóa tài khoản.|Conta eliminada.
 Tên từ # ký tự, mật khẩu từ # ký tự.|Nome: # caracteres ou mais. Senha: # ou mais.
-Hãy nhớ mật khẩu: chưa có cách lấy lại.|Lembre sua senha: ainda não é possível recuperá-la.
+Mã khôi phục của bạn|O seu código de recuperação
+Chỉ hiện một lần này.|Só é mostrado desta vez.
+Chép ra giấy và cất kỹ: quên mật khẩu thì dùng mã này để đặt lại.|Anote-o em papel e guarde-o bem: se esquecer a senha, use este código para redefini-la.
+Đừng gửi cho ai.|Não o envie a ninguém.
+Lỡ mất mã thì tạo mã khác ở Tính năng, mục Mật khẩu và tài khoản.|Se perder o código, crie outro em Menu, na secção Senha e conta.
+Chép mã|Copiar código
+Tôi đã cất mã|Já guardei o código
+Máy này không cho chép tự động.|Este dispositivo não permite copiar automaticamente.
+Mã đã được bôi đen, bạn tự chép nhé.|O código está selecionado; copie-o manualmente.
+Lấy lại mật khẩu|Recuperar a senha
+Mã khôi phục|Código de recuperação
+Đổi xong thì mọi máy đang đăng nhập bị thoát và bạn nhận một mã khôi phục mới.|Depois da alteração, a sessão termina em todos os dispositivos e você recebe um novo código de recuperação.
+Mất cả mật khẩu lẫn mã khôi phục thì hiện chưa có cách lấy lại tài khoản.|Se perder a senha e também o código de recuperação, de momento não há forma de recuperar a conta.
+Đặt mật khẩu mới|Definir nova senha
+Quay lại đăng nhập|Voltar a entrar
+Không nhìn được hình|Não consigo ver a imagem
+Tạo xong sẽ hiện mã khôi phục đúng một lần: chép lại, quên mật khẩu thì dùng mã đó.|Ao terminar, um código de recuperação aparece uma única vez: anote-o e use-o se esquecer a senha.
+Quên mật khẩu|Esqueci a senha
+Gõ mật khẩu để tạo mã khôi phục|Digite a senha para criar um código de recuperação
+Mã khôi phục dùng để đặt lại mật khẩu khi quên.|O código de recuperação serve para redefinir a senha se a esquecer.
+Tạo mã khôi phục|Criar código de recuperação
+Mất kết nối nên chưa biết đã đổi xong chưa.|A ligação caiu e não sabemos se a alteração foi concluída.
+Thử đăng nhập bằng mật khẩu mới trước.|Tente primeiro entrar com a nova senha.
+Đăng nhập bằng mật khẩu mới nhé.|Entre com a nova senha.
+Bạn không cần nhập mã.|Não precisa digitar o código.
+Đợi # giây rồi bấm Tạo tài khoản, máy sẽ báo khi xong.|Espere # segundos e depois toque em Criar conta. Você será avisado quando a espera acabar.
+Đã đợi xong.|A espera terminou.
+Bấm Tạo tài khoản nhé.|Toque em Criar conta.
+Bạn đã có mã khôi phục.|Você já tem um código de recuperação.
+Tạo mã mới thì mã cũ hết hiệu lực.|Se criar um novo código, o antigo deixa de ser válido.
+Bạn chưa có mã khôi phục dùng được.|Você não tem um código de recuperação válido.
+Đổi mật khẩu thì mã cũ cũng hết hiệu lực.|Se alterar a senha, o código antigo também deixa de ser válido.
+Hãy tạo mã rồi cất kỹ.|Crie um código e guarde-o bem.
+Đang có nhiều tài khoản mới được tạo nên cần thêm một bước.|Estão a ser criadas muitas contas novas, por isso é preciso mais um passo.
+Nhập mã trong hình rồi bấm lại.|Digite o código da imagem e toque de novo.
+Lượt đợi đã hết hạn.|A sua espera expirou.
+Nhập mã trong hình, hoặc đợi lại từ đầu.|Digite o código da imagem ou recomece a espera.
+Chưa đợi đủ thời gian.|Ainda não esperou tempo suficiente.
+Đợi thêm một chút rồi bấm lại.|Espere mais um pouco e toque de novo.
+Cách đợi này đang hết lượt.|Esta opção de espera está esgotada por agora.
+Thử lại sau, nhờ người khác đọc giúp mã, hoặc liên hệ theo mục # của Điều khoản sử dụng.|Tente mais tarde, peça a alguém que leia o código ou contacte-nos conforme a secção # dos Termos de uso.
+Không đặt lại được.|Não foi possível redefinir a senha.
+Kiểm tra tên và mã khôi phục.|Verifique o nome e o código de recuperação.
 Chuyển tiến độ khách sang tài khoản này|Passar o progresso de visitante para esta conta
 Tiến độ khách vẫn giữ trên máy này, đăng xuất là thấy lại.|O progresso de visitante fica neste aparelho; saia para vê-lo de novo.
 Tạo tài khoản|Criar conta
@@ -1786,7 +1828,10 @@ Số dư đã tới mức dừng, tự bắn đã tắt|O saldo chegou ao seu li
 Quên mật khẩu?|Esqueceu a senha?
 Có yêu cầu đặt lại mật khẩu tài khoản của bạn.|Há um pedido para redefinir a senha da sua conta.
 Xem ngay|Ver agora
-Tạo xong sẽ hiện mã khôi phục một lần: chép lại để dùng khi quên mật khẩu.|Ao terminar, um código de recuperação aparece uma única vez: anote-o para usar se esquecer a senha.
+Mất mã khôi phục: gửi yêu cầu hỗ trợ|Perdi o código de recuperação: enviar pedido de ajuda
+Tài khoản đang tạm khóa vì có người báo bị chiếm.|Esta conta está temporariamente bloqueada porque alguém comunicou que foi invadida.
+Vào trang Quên mật khẩu: dùng mã phiếu để đặt mật khẩu mới.|Abra a página Esqueci a senha: use o código do pedido para definir uma nova senha.
+Nếu bạn không báo việc này, gửi yêu cầu hỗ trợ ở đó ngay.|Se não foi você que comunicou, envie ali um pedido de ajuda imediatamente.
 Đua Thú|Corrida das feras
 Báo Đốm|Leopardo pintado
 Ngựa Ô|Cavalo negro
@@ -2327,7 +2372,6 @@ Bạn đã có món này rồi.|Você já tem este item.
 Món này đã phát hết mức.|Este item já se esgotou.
 Bạn còn chip ở bàn Casino Live.|Você ainda tem fichas numa mesa do Casino Live.
 Mang chip về ví rồi xóa.|Leve as fichas para a carteira e depois exclua.
-Mật khẩu không đúng.|Senha incorreta.
 Nhập tên tài khoản.|Digite o nome da conta.
 Tạm ngừng nhận cược để đối chiếu sổ chip.|Apostas pausadas para conciliar o registro de fichas.
 Ván đang dở vẫn chơi nốt được.|A rodada em andamento pode ser concluída.

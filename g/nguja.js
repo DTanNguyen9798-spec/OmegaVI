@@ -844,7 +844,49 @@ Xóa là mất hết chip, điểm và tiến độ, không lấy lại được
 Xóa tài khoản|アカウントを削除
 Đã xóa tài khoản.|アカウントを削除しました。
 Tên từ # ký tự, mật khẩu từ # ký tự.|名前は # 文字以上。パスワードは # 文字以上。
-Hãy nhớ mật khẩu: chưa có cách lấy lại.|パスワードは忘れないでください。まだ再発行できません。
+Mã khôi phục của bạn|復旧コード
+Chỉ hiện một lần này.|表示されるのは今回だけです。
+Chép ra giấy và cất kỹ: quên mật khẩu thì dùng mã này để đặt lại.|紙に書いて大切に保管してください。パスワードを忘れたときは、このコードで再設定できます。
+Đừng gửi cho ai.|誰にも送らないでください。
+Lỡ mất mã thì tạo mã khác ở Tính năng, mục Mật khẩu và tài khoản.|コードをなくしたら、メニューの「パスワードとアカウント」で別のコードを作成してください。
+Chép mã|コードをコピー
+Tôi đã cất mã|コードを保管しました
+Máy này không cho chép tự động.|この端末では自動コピーができません。
+Mã đã được bôi đen, bạn tự chép nhé.|コードを選択してあるので、ご自分でコピーしてください。
+Lấy lại mật khẩu|パスワードの再設定
+Mã khôi phục|復旧コード
+Đổi xong thì mọi máy đang đăng nhập bị thoát và bạn nhận một mã khôi phục mới.|変更すると、ログイン中のすべての端末がログアウトされ、新しい復旧コードが発行されます。
+Mất cả mật khẩu lẫn mã khôi phục thì hiện chưa có cách lấy lại tài khoản.|パスワードと復旧コードを両方なくすと、現在アカウントを取り戻す方法はありません。
+Đặt mật khẩu mới|新しいパスワードを設定
+Quay lại đăng nhập|ログインに戻る
+Không nhìn được hình|画像が見えない
+Tạo xong sẽ hiện mã khôi phục đúng một lần: chép lại, quên mật khẩu thì dùng mã đó.|登録後に復旧コードが一度だけ表示されます。書き留めて、パスワードを忘れたときに使ってください。
+Quên mật khẩu|パスワードを忘れた
+Gõ mật khẩu để tạo mã khôi phục|復旧コードを作るにはパスワードを入力
+Mã khôi phục dùng để đặt lại mật khẩu khi quên.|復旧コードは、パスワードを忘れたときの再設定に使います。
+Tạo mã khôi phục|復旧コードを作成
+Mất kết nối nên chưa biết đã đổi xong chưa.|接続が切れたため、変更が完了したか確認できません。
+Thử đăng nhập bằng mật khẩu mới trước.|まず新しいパスワードでログインしてみてください。
+Đăng nhập bằng mật khẩu mới nhé.|新しいパスワードでログインしてください。
+Bạn không cần nhập mã.|コードの入力は不要です。
+Đợi # giây rồi bấm Tạo tài khoản, máy sẽ báo khi xong.|# 秒待ってから「アカウント作成」を押してください。時間になったらお知らせします。
+Đã đợi xong.|待ち時間が終わりました。
+Bấm Tạo tài khoản nhé.|「アカウント作成」を押してください。
+Bạn đã có mã khôi phục.|復旧コードはすでにあります。
+Tạo mã mới thì mã cũ hết hiệu lực.|新しいコードを作ると、古いコードは使えなくなります。
+Bạn chưa có mã khôi phục dùng được.|使える復旧コードがありません。
+Đổi mật khẩu thì mã cũ cũng hết hiệu lực.|パスワードを変更したときも、古いコードは使えなくなります。
+Hãy tạo mã rồi cất kỹ.|コードを作成して大切に保管してください。
+Đang có nhiều tài khoản mới được tạo nên cần thêm một bước.|新しいアカウントの作成が集中しているため、もう一つ手順が必要です。
+Nhập mã trong hình rồi bấm lại.|画像のコードを入力して、もう一度押してください。
+Lượt đợi đã hết hạn.|待ち時間の有効期限が切れました。
+Nhập mã trong hình, hoặc đợi lại từ đầu.|画像のコードを入力するか、最初から待ち直してください。
+Chưa đợi đủ thời gian.|待ち時間がまだ足りません。
+Đợi thêm một chút rồi bấm lại.|もう少し待ってから、もう一度押してください。
+Cách đợi này đang hết lượt.|この待つ方法は、今は回数の上限に達しています。
+Thử lại sau, nhờ người khác đọc giúp mã, hoặc liên hệ theo mục # của Điều khoản sử dụng.|後でもう一度試すか、誰かにコードを読んでもらうか、利用規約の第 # 項に従ってご連絡ください。
+Không đặt lại được.|再設定できませんでした。
+Kiểm tra tên và mã khôi phục.|名前と復旧コードを確認してください。
 Chuyển tiến độ khách sang tài khoản này|ゲストの進行状況をこのアカウントに移す
 Tiến độ khách vẫn giữ trên máy này, đăng xuất là thấy lại.|ゲストの進行状況はこの端末に残ります。ログアウトすると再び表示されます。
 Tạo tài khoản|アカウント作成
@@ -1786,7 +1828,10 @@ Bắn|発射
 Số dư đã tới mức dừng, tự bắn đã tắt|残高が停止ラインに達したため、自動射撃をオフにしました
 : chọn số viên (mặc định #) và mức số dư để dừng, mỗi viên vẫn trừ chip như thường.|:発射数(初期値 #)と停止する残高を選びます。1発ごとに通常どおりチップがかかります。
 Xem ngay|今すぐ見る
-Tạo xong sẽ hiện mã khôi phục một lần: chép lại để dùng khi quên mật khẩu.|登録後に復旧コードが一度だけ表示されます。パスワードを忘れたときのために書き留めてください。
+Mất mã khôi phục: gửi yêu cầu hỗ trợ|復旧コードをなくした場合：サポートに申請する
+Tài khoản đang tạm khóa vì có người báo bị chiếm.|乗っ取られたという報告があったため、このアカウントは一時的にロックされています。
+Vào trang Quên mật khẩu: dùng mã phiếu để đặt mật khẩu mới.|「パスワードを忘れた」ページを開き、受付コードで新しいパスワードを設定してください。
+Nếu bạn không báo việc này, gửi yêu cầu hỗ trợ ở đó ngay.|報告したのがあなたでない場合は、すぐにそこからサポートに申請してください。
 Đua Thú|猛獣レース
 Báo Đốm|斑点ヒョウ
 Ngựa Ô|黒馬
@@ -2327,7 +2372,6 @@ Bạn đã có món này rồi.|このアイテムはすでに持っています
 Món này đã phát hết mức.|このアイテムは配布上限に達しました。
 Bạn còn chip ở bàn Casino Live.|Casino Live のテーブルにチップが残っています。
 Mang chip về ví rồi xóa.|チップをウォレットに戻してから削除してください。
-Mật khẩu không đúng.|パスワードが違います。
 Nhập tên tài khoản.|アカウント名を入力してください。
 Tạm ngừng nhận cược để đối chiếu sổ chip.|チップ台帳の照合のためベットを一時停止中です。
 Ván đang dở vẫn chơi nốt được.|進行中のゲームは最後まで遊べます。

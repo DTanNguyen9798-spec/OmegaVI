@@ -844,7 +844,49 @@ Xóa là mất hết chip, điểm và tiến độ, không lấy lại được
 Xóa tài khoản|Kita kuenta
 Đã xóa tài khoản.|Kuenta a wòrdu kitá.
 Tên từ # ký tự, mật khẩu từ # ký tự.|Nòmber: # lèter òf mas. Kontraseña: # òf mas.
-Hãy nhớ mật khẩu: chưa có cách lấy lại.|Kòrda bo kontraseña: ainda no por rekuper'é.
+Mã khôi phục của bạn|Bo kódigo di rekuperashon
+Chỉ hiện một lần này.|E ta aparesé solamente e biaha aki.
+Chép ra giấy và cất kỹ: quên mật khẩu thì dùng mã này để đặt lại.|Skirbié riba papel i ward'é bon: si bo lubidá bo kontraseña, usa e kódigo aki pa pone un nobo.
+Đừng gửi cho ai.|No mand'é pa niun hende.
+Lỡ mất mã thì tạo mã khác ở Tính năng, mục Mật khẩu và tài khoản.|Si bo pèrdè e kódigo, krea un otro den Menú, bou di Kontraseña i kuenta.
+Chép mã|Kopia kódigo
+Tôi đã cất mã|Mi a warda e kódigo
+Máy này không cho chép tự động.|E aparato aki no ta pèrmití kopia outomátiko.
+Mã đã được bôi đen, bạn tự chép nhé.|E kódigo ta selektá; kopi'é bo mes.
+Lấy lại mật khẩu|Rekuperá kontraseña
+Mã khôi phục|Kódigo di rekuperashon
+Đổi xong thì mọi máy đang đăng nhập bị thoát và bạn nhận một mã khôi phục mới.|Despues di e kambio, tur aparato konektá lo sali for di e kuenta i bo ta haña un kódigo di rekuperashon nobo.
+Mất cả mật khẩu lẫn mã khôi phục thì hiện chưa có cách lấy lại tài khoản.|Si bo pèrdè tantu bo kontraseña komo bo kódigo di rekuperashon, na e momentu aki no tin manera pa rekuperá e kuenta.
+Đặt mật khẩu mới|Pone kontraseña nobo
+Quay lại đăng nhập|Bèk pa drenta
+Không nhìn được hình|Mi no por mira e imágen
+Tạo xong sẽ hiện mã khôi phục đúng một lần: chép lại, quên mật khẩu thì dùng mã đó.|Despues, un kódigo di rekuperashon ta aparesé un solo biaha: skirbié i us'é si bo lubidá bo kontraseña.
+Quên mật khẩu|Mi a lubidá mi kontraseña
+Gõ mật khẩu để tạo mã khôi phục|Skirbi bo kontraseña pa krea un kódigo di rekuperashon
+Mã khôi phục dùng để đặt lại mật khẩu khi quên.|Ku e kódigo di rekuperashon bo por pone un kontraseña nobo si bo lubid'é.
+Tạo mã khôi phục|Krea kódigo di rekuperashon
+Mất kết nối nên chưa biết đã đổi xong chưa.|E konekshon a kai, pues nos no sa si e kambio a pasa.
+Thử đăng nhập bằng mật khẩu mới trước.|Purba drenta ku e kontraseña nobo promé.
+Đăng nhập bằng mật khẩu mới nhé.|Drenta ku e kontraseña nobo.
+Bạn không cần nhập mã.|Bo no mester skirbi e kódigo.
+Đợi # giây rồi bấm Tạo tài khoản, máy sẽ báo khi xong.|Warda # sekònde i despues primi Krea kuenta. Bo lo haña un aviso ora e tempu pasa.
+Đã đợi xong.|E tempu di warda a pasa.
+Bấm Tạo tài khoản nhé.|Primi Krea kuenta awor.
+Bạn đã có mã khôi phục.|Bo tin un kódigo di rekuperashon kaba.
+Tạo mã mới thì mã cũ hết hiệu lực.|Si bo krea un kódigo nobo, esun bieu no ta bale mas.
+Bạn chưa có mã khôi phục dùng được.|Bo no tin un kódigo di rekuperashon ku ta bale.
+Đổi mật khẩu thì mã cũ cũng hết hiệu lực.|Si bo kambia bo kontraseña, e kódigo bieu tampoko no ta bale mas.
+Hãy tạo mã rồi cất kỹ.|Krea un kódigo i ward'é bon.
+Đang có nhiều tài khoản mới được tạo nên cần thêm một bước.|Hopi kuenta nobo ta wòrdu kreá, p'esei mester di un paso mas.
+Nhập mã trong hình rồi bấm lại.|Skirbi e kódigo di e imágen i primi atrobe.
+Lượt đợi đã hết hạn.|Bo tempu di warda a vense.
+Nhập mã trong hình, hoặc đợi lại từ đầu.|Skirbi e kódigo di e imágen, òf kuminsá warda di nobo.
+Chưa đợi đủ thời gian.|Bo no a warda sufisiente ainda.
+Đợi thêm một chút rồi bấm lại.|Warda un tiki mas i primi atrobe.
+Cách đợi này đang hết lượt.|E opshon di warda aki a kaba pa awor.
+Thử lại sau, nhờ người khác đọc giúp mã, hoặc liên hệ theo mục # của Điều khoản sử dụng.|Purba atrobe mas lat, pidi un hende lesa e kódigo pa bo, òf tuma kontakto manera ta pará den sekshon # di e Kondishonnan di uso.
+Không đặt lại được.|No por a pone un kontraseña nobo.
+Kiểm tra tên và mã khôi phục.|Kontrolá e nòmber i e kódigo di rekuperashon.
 Chuyển tiến độ khách sang tài khoản này|Pasa progreso di bishitante na e kuenta aki
 Tiến độ khách vẫn giữ trên máy này, đăng xuất là thấy lại.|Progreso di bishitante ta keda riba e aparato aki; sali pa mir'é atrobe.
 Tạo tài khoản|Krea kuenta
@@ -1786,7 +1828,10 @@ Số dư đã tới mức dừng, tự bắn đã tắt|Saldo a yega bo límite,
 Quên mật khẩu?|Bo a lubidá bo kontraseña?
 Có yêu cầu đặt lại mật khẩu tài khoản của bạn.|Tin un petishon pa reset e kontraseña di bo kuenta.
 Xem ngay|Wak awor
-Tạo xong sẽ hiện mã khôi phục một lần: chép lại để dùng khi quên mật khẩu.|Despues lo mira un kódigo di rekuperashon un biaha so: skirbié pa ora bo lubidá bo kontraseña.
+Mất mã khôi phục: gửi yêu cầu hỗ trợ|Mi a pèrdè e kódigo di rekuperashon: manda un petishon pa yudansa
+Tài khoản đang tạm khóa vì có người báo bị chiếm.|E kuenta aki ta será temporalmente pasobra un hende a rapòrtá ku otro a tuma e kuenta over.
+Vào trang Quên mật khẩu: dùng mã phiếu để đặt mật khẩu mới.|Bai na e página Mi a lubidá mi kontraseña: usa e kódigo di bo petishon pa pone un kontraseña nobo.
+Nếu bạn không báo việc này, gửi yêu cầu hỗ trợ ở đó ngay.|Si no ta bo a rapòrtá esaki, manda un petishon pa yudansa einan mesora.
 Đua Thú|Kareda di bestia
 Báo Đốm|Leopardo manchá
 Ngựa Ô|Kabai pretu
@@ -2327,7 +2372,6 @@ Bạn đã có món này rồi.|Bo tin e artíkulo aki kaba.
 Món này đã phát hết mức.|E artíkulo aki a kaba.
 Bạn còn chip ở bàn Casino Live.|Bo tin chip ainda na un mesa di Casino Live.
 Mang chip về ví rồi xóa.|Hiba e chipnan bek na bo portamoneda i despues kita.
-Mật khẩu không đúng.|Kontraseña robes.
 Nhập tên tài khoản.|Yena e nòmber di kuenta.
 Tạm ngừng nhận cược để đối chiếu sổ chip.|Apuesta ta pará pa kontrolá e buki di chip.
 Ván đang dở vẫn chơi nốt được.|Bo por kaba e rònde ku ta andando.

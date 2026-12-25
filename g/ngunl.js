@@ -844,7 +844,49 @@ Xóa là mất hết chip, điểm và tiến độ, không lấy lại được
 Xóa tài khoản|Account verwijderen
 Đã xóa tài khoản.|Account verwijderd.
 Tên từ # ký tự, mật khẩu từ # ký tự.|Naam: # tekens of meer. Wachtwoord: # of meer.
-Hãy nhớ mật khẩu: chưa có cách lấy lại.|Onthoud je wachtwoord: het kan nog niet hersteld worden.
+Mã khôi phục của bạn|Je herstelcode
+Chỉ hiện một lần này.|Deze code wordt alleen nu getoond.
+Chép ra giấy và cất kỹ: quên mật khẩu thì dùng mã này để đặt lại.|Schrijf hem op papier en bewaar hem goed: als je je wachtwoord vergeet, stel je het met deze code opnieuw in.
+Đừng gửi cho ai.|Stuur hem naar niemand.
+Lỡ mất mã thì tạo mã khác ở Tính năng, mục Mật khẩu và tài khoản.|Code kwijt? Maak een nieuwe in Menu, onder Wachtwoord en account.
+Chép mã|Code kopiëren
+Tôi đã cất mã|Ik heb de code bewaard
+Máy này không cho chép tự động.|Dit apparaat staat automatisch kopiëren niet toe.
+Mã đã được bôi đen, bạn tự chép nhé.|De code is geselecteerd; kopieer hem zelf.
+Lấy lại mật khẩu|Wachtwoord herstellen
+Mã khôi phục|Herstelcode
+Đổi xong thì mọi máy đang đăng nhập bị thoát và bạn nhận một mã khôi phục mới.|Daarna worden alle ingelogde apparaten uitgelogd en krijg je een nieuwe herstelcode.
+Mất cả mật khẩu lẫn mã khôi phục thì hiện chưa có cách lấy lại tài khoản.|Als je zowel je wachtwoord als je herstelcode kwijt bent, is er op dit moment geen manier om het account terug te krijgen.
+Đặt mật khẩu mới|Nieuw wachtwoord instellen
+Quay lại đăng nhập|Terug naar inloggen
+Không nhìn được hình|Ik kan de afbeelding niet zien
+Tạo xong sẽ hiện mã khôi phục đúng một lần: chép lại, quên mật khẩu thì dùng mã đó.|Daarna zie je precies één keer een herstelcode: schrijf hem op en gebruik hem als je je wachtwoord vergeet.
+Quên mật khẩu|Wachtwoord vergeten
+Gõ mật khẩu để tạo mã khôi phục|Voer je wachtwoord in om een herstelcode te maken
+Mã khôi phục dùng để đặt lại mật khẩu khi quên.|Met de herstelcode stel je een vergeten wachtwoord opnieuw in.
+Tạo mã khôi phục|Herstelcode maken
+Mất kết nối nên chưa biết đã đổi xong chưa.|De verbinding viel weg, dus we weten niet of de wijziging gelukt is.
+Thử đăng nhập bằng mật khẩu mới trước.|Probeer eerst in te loggen met het nieuwe wachtwoord.
+Đăng nhập bằng mật khẩu mới nhé.|Log in met het nieuwe wachtwoord.
+Bạn không cần nhập mã.|Je hoeft de code niet in te voeren.
+Đợi # giây rồi bấm Tạo tài khoản, máy sẽ báo khi xong.|Wacht # seconden en tik dan op Account maken. Je krijgt een melding als het wachten voorbij is.
+Đã đợi xong.|Het wachten is voorbij.
+Bấm Tạo tài khoản nhé.|Tik nu op Account maken.
+Bạn đã có mã khôi phục.|Je hebt al een herstelcode.
+Tạo mã mới thì mã cũ hết hiệu lực.|Als je een nieuwe code maakt, werkt de oude niet meer.
+Bạn chưa có mã khôi phục dùng được.|Je hebt geen werkende herstelcode.
+Đổi mật khẩu thì mã cũ cũng hết hiệu lực.|Als je je wachtwoord wijzigt, werkt de oude code ook niet meer.
+Hãy tạo mã rồi cất kỹ.|Maak een code en bewaar hem goed.
+Đang có nhiều tài khoản mới được tạo nên cần thêm một bước.|Er worden veel nieuwe accounts gemaakt, dus er is een extra stap nodig.
+Nhập mã trong hình rồi bấm lại.|Voer de code uit de afbeelding in en tik opnieuw.
+Lượt đợi đã hết hạn.|Je wachttijd is verlopen.
+Nhập mã trong hình, hoặc đợi lại từ đầu.|Voer de code uit de afbeelding in of begin opnieuw met wachten.
+Chưa đợi đủ thời gian.|Je hebt nog niet lang genoeg gewacht.
+Đợi thêm một chút rồi bấm lại.|Wacht nog even en tik dan opnieuw.
+Cách đợi này đang hết lượt.|Deze wachtoptie is voorlopig op.
+Thử lại sau, nhờ người khác đọc giúp mã, hoặc liên hệ theo mục # của Điều khoản sử dụng.|Probeer het later opnieuw, laat iemand de code voorlezen of neem contact op zoals beschreven in artikel # van de Gebruiksvoorwaarden.
+Không đặt lại được.|Het wachtwoord kon niet opnieuw worden ingesteld.
+Kiểm tra tên và mã khôi phục.|Controleer de naam en de herstelcode.
 Chuyển tiến độ khách sang tài khoản này|Gastvoortgang naar dit account overzetten
 Tiến độ khách vẫn giữ trên máy này, đăng xuất là thấy lại.|De gastvoortgang blijft op dit apparaat; log uit om die weer te zien.
 Tạo tài khoản|Account maken
@@ -1786,7 +1828,10 @@ Số dư đã tới mức dừng, tự bắn đã tắt|Saldo heeft je stopgrens
 Quên mật khẩu?|Wachtwoord vergeten?
 Có yêu cầu đặt lại mật khẩu tài khoản của bạn.|Er is een verzoek om het wachtwoord van je account opnieuw in te stellen.
 Xem ngay|Nu bekijken
-Tạo xong sẽ hiện mã khôi phục một lần: chép lại để dùng khi quên mật khẩu.|Daarna zie je één keer een herstelcode: schrijf die op voor als je je wachtwoord vergeet.
+Mất mã khôi phục: gửi yêu cầu hỗ trợ|Herstelcode kwijt: hulpverzoek sturen
+Tài khoản đang tạm khóa vì có người báo bị chiếm.|Dit account is tijdelijk vergrendeld omdat iemand heeft gemeld dat het is overgenomen.
+Vào trang Quên mật khẩu: dùng mã phiếu để đặt mật khẩu mới.|Ga naar de pagina Wachtwoord vergeten: stel met je ticketcode een nieuw wachtwoord in.
+Nếu bạn không báo việc này, gửi yêu cầu hỗ trợ ở đó ngay.|Heb jij dit niet gemeld, stuur daar dan meteen een hulpverzoek.
 Đua Thú|Dierenrace
 Báo Đốm|Gevlekte luipaard
 Ngựa Ô|Zwart paard
@@ -2327,7 +2372,6 @@ Bạn đã có món này rồi.|Je hebt dit item al.
 Món này đã phát hết mức.|Dit item is op.
 Bạn còn chip ở bàn Casino Live.|Je hebt nog fiches aan een Casino Live-tafel.
 Mang chip về ví rồi xóa.|Haal de fiches terug naar je portemonnee en verwijder daarna.
-Mật khẩu không đúng.|Verkeerd wachtwoord.
 Nhập tên tài khoản.|Voer de accountnaam in.
 Tạm ngừng nhận cược để đối chiếu sổ chip.|Inzetten gepauzeerd om de fichesadministratie te controleren.
 Ván đang dở vẫn chơi nốt được.|Een lopende ronde kun je afmaken.

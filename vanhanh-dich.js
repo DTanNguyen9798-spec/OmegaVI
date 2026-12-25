@@ -21,7 +21,10 @@ Cửa hàng là bản mô phỏng, không thu tiền và không hỏi số thẻ
 Tôi quên mật khẩu thì làm sao?|What if I forget my password?
 Bấm Quên mật khẩu ở sảnh.|Tap "Forgot password" in the lobby.
 Dùng mã khôi phục được cấp lúc tạo tài khoản, hoặc gửi yêu cầu để người quản lý duyệt.|Use the recovery code issued when the account was created, or send a request for an administrator to approve.
-Tạo xong sẽ hiện mã khôi phục một lần: chép lại để dùng khi quên mật khẩu.|A recovery code is shown once after sign-up: write it down in case you forget your password.
+Mất mã khôi phục: gửi yêu cầu hỗ trợ|Lost your recovery code: send a support request
+Tài khoản đang tạm khóa vì có người báo bị chiếm.|This account is temporarily locked because someone reported it as taken over.
+Vào trang Quên mật khẩu: dùng mã phiếu để đặt mật khẩu mới.|Go to the Forgot password page: use your ticket code to set a new password.
+Nếu bạn không báo việc này, gửi yêu cầu hỗ trợ ở đó ngay.|If you did not report this, send a support request there right away.
 Quên mật khẩu?|Forgot password?
 Có yêu cầu đặt lại mật khẩu tài khoản của bạn.|Someone asked to reset the password of your account.
 Xem ngay|Check now
@@ -494,7 +497,6 @@ Tuần này: số thua chỉ tính từ ngày #/#/#, các ngày trước máy ch
 Tháng này: số thua chỉ tính từ ngày #/#/#, các ngày trước máy chủ chưa ghi đủ.|This month: losses are only counted from #/#/#; the server has no full record of earlier days.
 Tuần bắt đầu thứ Hai, tháng tính theo lịch, theo giờ máy chủ.|Weeks start on Monday and months follow the calendar, in server time.
 Số thua là chip đã đặt trừ chip các ván trả lại, tính vào ngày mở ván.|Loss is the chips you bet minus the chips rounds paid back, counted on the day the round opened.
-Mật khẩu không đúng.|Wrong password.
 Nhập tên tài khoản.|Enter the account name.
 Tạm ngừng nhận cược để đối chiếu sổ chip.|Betting is paused to reconcile the chip ledger.
 Phần thưởng của tài khoản này đang bị khóa.|Rewards for this account are locked.

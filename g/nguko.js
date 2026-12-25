@@ -844,7 +844,49 @@ Xóa là mất hết chip, điểm và tiến độ, không lấy lại được
 Xóa tài khoản|계정 삭제
 Đã xóa tài khoản.|계정을 삭제했습니다.
 Tên từ # ký tự, mật khẩu từ # ký tự.|이름은 # 자 이상, 비밀번호는 # 자 이상.
-Hãy nhớ mật khẩu: chưa có cách lấy lại.|비밀번호를 기억하세요. 아직 복구할 수 없습니다.
+Mã khôi phục của bạn|내 복구 코드
+Chỉ hiện một lần này.|지금 한 번만 표시됩니다.
+Chép ra giấy và cất kỹ: quên mật khẩu thì dùng mã này để đặt lại.|종이에 적어 안전하게 보관하세요. 비밀번호를 잊으면 이 코드로 재설정할 수 있습니다.
+Đừng gửi cho ai.|누구에게도 보내지 마세요.
+Lỡ mất mã thì tạo mã khác ở Tính năng, mục Mật khẩu và tài khoản.|코드를 잃어버리면 메뉴의 비밀번호와 계정에서 다른 코드를 만드세요.
+Chép mã|코드 복사
+Tôi đã cất mã|코드를 보관했어요
+Máy này không cho chép tự động.|이 기기에서는 자동 복사가 되지 않습니다.
+Mã đã được bôi đen, bạn tự chép nhé.|코드를 선택해 두었으니 직접 복사하세요.
+Lấy lại mật khẩu|비밀번호 재설정
+Mã khôi phục|복구 코드
+Đổi xong thì mọi máy đang đăng nhập bị thoát và bạn nhận một mã khôi phục mới.|변경하면 로그인된 모든 기기에서 로그아웃되고 새 복구 코드를 받습니다.
+Mất cả mật khẩu lẫn mã khôi phục thì hiện chưa có cách lấy lại tài khoản.|비밀번호와 복구 코드를 모두 잃어버리면 현재로서는 계정을 되찾을 방법이 없습니다.
+Đặt mật khẩu mới|새 비밀번호 설정
+Quay lại đăng nhập|로그인으로 돌아가기
+Không nhìn được hình|그림이 보이지 않아요
+Tạo xong sẽ hiện mã khôi phục đúng một lần: chép lại, quên mật khẩu thì dùng mã đó.|가입 후 복구 코드가 딱 한 번만 표시됩니다. 적어 두었다가 비밀번호를 잊으면 사용하세요.
+Quên mật khẩu|비밀번호 찾기
+Gõ mật khẩu để tạo mã khôi phục|복구 코드를 만들려면 비밀번호를 입력하세요
+Mã khôi phục dùng để đặt lại mật khẩu khi quên.|복구 코드는 비밀번호를 잊었을 때 재설정하는 데 씁니다.
+Tạo mã khôi phục|복구 코드 만들기
+Mất kết nối nên chưa biết đã đổi xong chưa.|연결이 끊겨 변경이 완료되었는지 알 수 없습니다.
+Thử đăng nhập bằng mật khẩu mới trước.|먼저 새 비밀번호로 로그인해 보세요.
+Đăng nhập bằng mật khẩu mới nhé.|새 비밀번호로 로그인하세요.
+Bạn không cần nhập mã.|코드를 입력할 필요가 없습니다.
+Đợi # giây rồi bấm Tạo tài khoản, máy sẽ báo khi xong.|# 초 기다린 뒤 "계정 만들기"를 누르세요. 시간이 되면 알려 드립니다.
+Đã đợi xong.|대기가 끝났습니다.
+Bấm Tạo tài khoản nhé.|이제 "계정 만들기"를 누르세요.
+Bạn đã có mã khôi phục.|이미 복구 코드가 있습니다.
+Tạo mã mới thì mã cũ hết hiệu lực.|새 코드를 만들면 이전 코드는 쓸 수 없게 됩니다.
+Bạn chưa có mã khôi phục dùng được.|사용할 수 있는 복구 코드가 없습니다.
+Đổi mật khẩu thì mã cũ cũng hết hiệu lực.|비밀번호를 바꿔도 이전 코드는 쓸 수 없게 됩니다.
+Hãy tạo mã rồi cất kỹ.|코드를 만들어 안전하게 보관하세요.
+Đang có nhiều tài khoản mới được tạo nên cần thêm một bước.|새 계정이 많이 만들어지고 있어 한 단계가 더 필요합니다.
+Nhập mã trong hình rồi bấm lại.|그림 속 코드를 입력하고 다시 누르세요.
+Lượt đợi đã hết hạn.|대기 유효 시간이 지났습니다.
+Nhập mã trong hình, hoặc đợi lại từ đầu.|그림 속 코드를 입력하거나 처음부터 다시 기다리세요.
+Chưa đợi đủ thời gian.|아직 충분히 기다리지 않았습니다.
+Đợi thêm một chút rồi bấm lại.|조금 더 기다린 뒤 다시 누르세요.
+Cách đợi này đang hết lượt.|기다리는 방법은 지금 이용 한도가 찼습니다.
+Thử lại sau, nhờ người khác đọc giúp mã, hoặc liên hệ theo mục # của Điều khoản sử dụng.|나중에 다시 시도하거나, 다른 사람에게 코드를 읽어 달라고 하거나, 이용약관 # 항에 따라 문의하세요.
+Không đặt lại được.|비밀번호를 재설정할 수 없습니다.
+Kiểm tra tên và mã khôi phục.|이름과 복구 코드를 확인하세요.
 Chuyển tiến độ khách sang tài khoản này|손님 진행 상황을 이 계정으로 옮기기
 Tiến độ khách vẫn giữ trên máy này, đăng xuất là thấy lại.|손님 진행 상황은 이 기기에 남으며, 로그아웃하면 다시 볼 수 있습니다.
 Tạo tài khoản|계정 만들기
@@ -1786,7 +1828,10 @@ Bắn|발사
 Số dư đã tới mức dừng, tự bắn đã tắt|잔액이 정지 기준에 도달해 자동 발사가 꺼졌습니다
 : chọn số viên (mặc định #) và mức số dư để dừng, mỗi viên vẫn trừ chip như thường.|: 발사 수(기본 #)와 멈출 잔액을 고르세요. 발마다 평소처럼 칩이 듭니다.
 Xem ngay|지금 보기
-Tạo xong sẽ hiện mã khôi phục một lần: chép lại để dùng khi quên mật khẩu.|가입 후 복구 코드가 한 번만 표시됩니다. 비밀번호를 잊었을 때 쓰도록 적어 두세요.
+Mất mã khôi phục: gửi yêu cầu hỗ trợ|복구 코드를 잃어버렸다면: 지원 요청 보내기
+Tài khoản đang tạm khóa vì có người báo bị chiếm.|계정을 빼앗겼다는 신고가 있어 이 계정이 일시적으로 잠겼습니다.
+Vào trang Quên mật khẩu: dùng mã phiếu để đặt mật khẩu mới.|"비밀번호 찾기" 페이지에서 접수 코드로 새 비밀번호를 설정하세요.
+Nếu bạn không báo việc này, gửi yêu cầu hỗ trợ ở đó ngay.|본인이 신고하지 않았다면 그곳에서 바로 지원 요청을 보내세요.
 Đua Thú|맹수 경주
 Báo Đốm|점박이 표범
 Ngựa Ô|흑마
@@ -2327,7 +2372,6 @@ Bạn đã có món này rồi.|이미 보유한 아이템입니다.
 Món này đã phát hết mức.|이 아이템은 모두 소진되었습니다.
 Bạn còn chip ở bàn Casino Live.|Casino Live 테이블에 칩이 남아 있습니다.
 Mang chip về ví rồi xóa.|칩을 지갑으로 옮긴 뒤 삭제하세요.
-Mật khẩu không đúng.|비밀번호가 틀렸습니다.
 Nhập tên tài khoản.|계정 이름을 입력하세요.
 Tạm ngừng nhận cược để đối chiếu sổ chip.|칩 장부 대조를 위해 베팅을 잠시 중단합니다.
 Ván đang dở vẫn chơi nốt được.|진행 중인 게임은 마칠 수 있습니다.

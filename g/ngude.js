@@ -844,7 +844,49 @@ Xóa là mất hết chip, điểm và tiến độ, không lấy lại được
 Xóa tài khoản|Konto löschen
 Đã xóa tài khoản.|Konto gelöscht.
 Tên từ # ký tự, mật khẩu từ # ký tự.|Name: # Zeichen oder mehr. Passwort: # oder mehr.
-Hãy nhớ mật khẩu: chưa có cách lấy lại.|Merke dir dein Passwort: Es kann noch nicht wiederhergestellt werden.
+Mã khôi phục của bạn|Dein Wieder­herstellungs­code
+Chỉ hiện một lần này.|Er wird nur dieses eine Mal angezeigt.
+Chép ra giấy và cất kỹ: quên mật khẩu thì dùng mã này để đặt lại.|Schreib ihn auf Papier und bewahre ihn sicher auf: Wenn du dein Passwort vergisst, setzt du es mit diesem Code zurück.
+Đừng gửi cho ai.|Gib ihn an niemanden weiter.
+Lỡ mất mã thì tạo mã khác ở Tính năng, mục Mật khẩu và tài khoản.|Code verloren? Erstelle einen neuen im Menü unter „Passwort und Konto“.
+Chép mã|Code kopieren
+Tôi đã cất mã|Code ist gesichert
+Máy này không cho chép tự động.|Dieses Gerät erlaubt kein automatisches Kopieren.
+Mã đã được bôi đen, bạn tự chép nhé.|Der Code ist markiert, bitte kopiere ihn selbst.
+Lấy lại mật khẩu|Passwort zurücksetzen
+Mã khôi phục|Wiederherstellungscode
+Đổi xong thì mọi máy đang đăng nhập bị thoát và bạn nhận một mã khôi phục mới.|Danach werden alle angemeldeten Geräte abgemeldet und du erhältst einen neuen Wiederherstellungscode.
+Mất cả mật khẩu lẫn mã khôi phục thì hiện chưa có cách lấy lại tài khoản.|Wenn du Passwort und Wiederherstellungscode verlierst, gibt es derzeit keine Möglichkeit, das Konto zurückzubekommen.
+Đặt mật khẩu mới|Neues Passwort festlegen
+Quay lại đăng nhập|Zurück zur Anmeldung
+Không nhìn được hình|Ich kann das Bild nicht sehen
+Tạo xong sẽ hiện mã khôi phục đúng một lần: chép lại, quên mật khẩu thì dùng mã đó.|Danach wird genau einmal ein Wiederherstellungscode angezeigt: Schreib ihn auf und nutze ihn, falls du dein Passwort vergisst.
+Quên mật khẩu|Passwort vergessen
+Gõ mật khẩu để tạo mã khôi phục|Passwort eingeben, um einen Wiederherstellungscode zu erstellen
+Mã khôi phục dùng để đặt lại mật khẩu khi quên.|Mit dem Wiederherstellungscode setzt du ein vergessenes Passwort zurück.
+Tạo mã khôi phục|Wiederherstellungscode erstellen
+Mất kết nối nên chưa biết đã đổi xong chưa.|Die Verbindung ist abgebrochen, daher ist unklar, ob die Änderung geklappt hat.
+Thử đăng nhập bằng mật khẩu mới trước.|Versuche zuerst, dich mit dem neuen Passwort anzumelden.
+Đăng nhập bằng mật khẩu mới nhé.|Melde dich mit dem neuen Passwort an.
+Bạn không cần nhập mã.|Du musst den Code nicht eingeben.
+Đợi # giây rồi bấm Tạo tài khoản, máy sẽ báo khi xong.|Warte # Sekunden und tippe dann auf „Konto erstellen“. Du wirst informiert, wenn die Zeit um ist.
+Đã đợi xong.|Die Wartezeit ist um.
+Bấm Tạo tài khoản nhé.|Tippe jetzt auf „Konto erstellen“.
+Bạn đã có mã khôi phục.|Du hast bereits einen Wiederherstellungscode.
+Tạo mã mới thì mã cũ hết hiệu lực.|Wenn du einen neuen Code erstellst, wird der alte ungültig.
+Bạn chưa có mã khôi phục dùng được.|Du hast keinen gültigen Wiederherstellungscode.
+Đổi mật khẩu thì mã cũ cũng hết hiệu lực.|Auch wenn du dein Passwort änderst, wird der alte Code ungültig.
+Hãy tạo mã rồi cất kỹ.|Erstelle einen Code und bewahre ihn sicher auf.
+Đang có nhiều tài khoản mới được tạo nên cần thêm một bước.|Gerade werden viele neue Konten erstellt, deshalb ist ein weiterer Schritt nötig.
+Nhập mã trong hình rồi bấm lại.|Gib den Code aus dem Bild ein und tippe erneut.
+Lượt đợi đã hết hạn.|Deine Wartezeit ist abgelaufen.
+Nhập mã trong hình, hoặc đợi lại từ đầu.|Gib den Code aus dem Bild ein oder warte noch einmal von vorn.
+Chưa đợi đủ thời gian.|Du hast noch nicht lange genug gewartet.
+Đợi thêm một chút rồi bấm lại.|Warte noch etwas und tippe dann erneut.
+Cách đợi này đang hết lượt.|Diese Wartemöglichkeit ist derzeit ausgeschöpft.
+Thử lại sau, nhờ người khác đọc giúp mã, hoặc liên hệ theo mục # của Điều khoản sử dụng.|Versuche es später erneut, lass dir den Code von jemandem vorlesen oder kontaktiere uns wie in Abschnitt # der Nutzungsbedingungen beschrieben.
+Không đặt lại được.|Das Passwort konnte nicht zurückgesetzt werden.
+Kiểm tra tên và mã khôi phục.|Prüfe den Namen und den Wiederherstellungscode.
 Chuyển tiến độ khách sang tài khoản này|Gastfortschritt auf dieses Konto übertragen
 Tiến độ khách vẫn giữ trên máy này, đăng xuất là thấy lại.|Der Gastfortschritt bleibt auf diesem Gerät; melde dich ab, um ihn wieder zu sehen.
 Tạo tài khoản|Konto erstellen
@@ -1786,7 +1828,10 @@ Số dư đã tới mức dừng, tự bắn đã tắt|Guthaben hat die Stoppgr
 Quên mật khẩu?|Passwort vergessen?
 Có yêu cầu đặt lại mật khẩu tài khoản của bạn.|Es gibt eine Anfrage, das Passwort deines Kontos zurückzusetzen.
 Xem ngay|Jetzt ansehen
-Tạo xong sẽ hiện mã khôi phục một lần: chép lại để dùng khi quên mật khẩu.|Danach wird einmalig ein Wiederherstellungscode angezeigt: Notiere ihn, falls du dein Passwort vergisst.
+Mất mã khôi phục: gửi yêu cầu hỗ trợ|Wiederherstellungscode verloren: Supportanfrage senden
+Tài khoản đang tạm khóa vì có người báo bị chiếm.|Dieses Konto ist vorübergehend gesperrt, weil jemand gemeldet hat, dass es übernommen wurde.
+Vào trang Quên mật khẩu: dùng mã phiếu để đặt mật khẩu mới.|Öffne die Seite „Passwort vergessen“: Lege mit deinem Ticketcode ein neues Passwort fest.
+Nếu bạn không báo việc này, gửi yêu cầu hỗ trợ ở đó ngay.|Wenn du das nicht gemeldet hast, sende dort sofort eine Supportanfrage.
 Đua Thú|Tierrennen
 Báo Đốm|Fleckenleopard
 Ngựa Ô|Rappe
@@ -2327,7 +2372,6 @@ Bạn đã có món này rồi.|Du besitzt diesen Gegenstand bereits.
 Món này đã phát hết mức.|Dieser Gegenstand ist vergriffen.
 Bạn còn chip ở bàn Casino Live.|Du hast noch Chips an einem Casino-Live-Tisch.
 Mang chip về ví rồi xóa.|Bring die Chips in deine Geldbörse zurück und lösche dann.
-Mật khẩu không đúng.|Falsches Passwort.
 Nhập tên tài khoản.|Gib den Kontonamen ein.
 Tạm ngừng nhận cược để đối chiếu sổ chip.|Einsätze pausieren, um das Chip-Buch abzugleichen.
 Ván đang dở vẫn chơi nốt được.|Eine laufende Runde kann beendet werden.

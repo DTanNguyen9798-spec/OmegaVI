@@ -844,7 +844,49 @@ Xóa là mất hết chip, điểm và tiến độ, không lấy lại được
 Xóa tài khoản|Supprimer le compte
 Đã xóa tài khoản.|Compte supprimé.
 Tên từ # ký tự, mật khẩu từ # ký tự.|Nom : # caractères ou plus. Mot de passe : # ou plus.
-Hãy nhớ mật khẩu: chưa có cách lấy lại.|Retenez votre mot de passe : il ne peut pas encore être récupéré.
+Mã khôi phục của bạn|Votre code de récupération
+Chỉ hiện một lần này.|Il ne s'affiche que cette fois.
+Chép ra giấy và cất kỹ: quên mật khẩu thì dùng mã này để đặt lại.|Notez-le sur papier et gardez-le en lieu sûr : si vous oubliez votre mot de passe, ce code permet de le réinitialiser.
+Đừng gửi cho ai.|Ne l'envoyez à personne.
+Lỡ mất mã thì tạo mã khác ở Tính năng, mục Mật khẩu và tài khoản.|Si vous perdez le code, créez-en un autre dans Menu, rubrique Mot de passe et compte.
+Chép mã|Copier le code
+Tôi đã cất mã|J'ai noté le code
+Máy này không cho chép tự động.|Cet appareil ne permet pas la copie automatique.
+Mã đã được bôi đen, bạn tự chép nhé.|Le code est sélectionné, copiez-le vous-même.
+Lấy lại mật khẩu|Récupérer le mot de passe
+Mã khôi phục|Code de récupération
+Đổi xong thì mọi máy đang đăng nhập bị thoát và bạn nhận một mã khôi phục mới.|Après le changement, tous les appareils connectés seront déconnectés et vous recevrez un nouveau code de récupération.
+Mất cả mật khẩu lẫn mã khôi phục thì hiện chưa có cách lấy lại tài khoản.|Si vous perdez à la fois le mot de passe et le code de récupération, il n'existe actuellement aucun moyen de récupérer le compte.
+Đặt mật khẩu mới|Définir le mot de passe
+Quay lại đăng nhập|Retour à la connexion
+Không nhìn được hình|Je ne vois pas l'image
+Tạo xong sẽ hiện mã khôi phục đúng một lần: chép lại, quên mật khẩu thì dùng mã đó.|Ensuite, un code de récupération s'affichera une seule fois : notez-le et utilisez-le si vous oubliez votre mot de passe.
+Quên mật khẩu|Mot de passe oublié
+Gõ mật khẩu để tạo mã khôi phục|Saisissez votre mot de passe pour créer un code de récupération
+Mã khôi phục dùng để đặt lại mật khẩu khi quên.|Le code de récupération sert à réinitialiser le mot de passe en cas d'oubli.
+Tạo mã khôi phục|Créer un code de récupération
+Mất kết nối nên chưa biết đã đổi xong chưa.|La connexion a été coupée : impossible de savoir si le changement a abouti.
+Thử đăng nhập bằng mật khẩu mới trước.|Essayez d'abord de vous connecter avec le nouveau mot de passe.
+Đăng nhập bằng mật khẩu mới nhé.|Connectez-vous avec le nouveau mot de passe.
+Bạn không cần nhập mã.|Vous n'avez pas besoin de saisir le code.
+Đợi # giây rồi bấm Tạo tài khoản, máy sẽ báo khi xong.|Attendez # secondes, puis touchez Créer un compte. Vous serez prévenu à la fin de l'attente.
+Đã đợi xong.|L'attente est terminée.
+Bấm Tạo tài khoản nhé.|Touchez Créer un compte.
+Bạn đã có mã khôi phục.|Vous avez déjà un code de récupération.
+Tạo mã mới thì mã cũ hết hiệu lực.|Si vous créez un nouveau code, l'ancien ne fonctionnera plus.
+Bạn chưa có mã khôi phục dùng được.|Vous n'avez pas de code de récupération valide.
+Đổi mật khẩu thì mã cũ cũng hết hiệu lực.|Changer de mot de passe rend aussi l'ancien code inutilisable.
+Hãy tạo mã rồi cất kỹ.|Créez un code et gardez-le en lieu sûr.
+Đang có nhiều tài khoản mới được tạo nên cần thêm một bước.|Beaucoup de comptes sont en cours de création : une étape de plus est nécessaire.
+Nhập mã trong hình rồi bấm lại.|Saisissez le code de l'image, puis touchez à nouveau.
+Lượt đợi đã hết hạn.|Votre attente a expiré.
+Nhập mã trong hình, hoặc đợi lại từ đầu.|Saisissez le code de l'image ou recommencez l'attente.
+Chưa đợi đủ thời gian.|Vous n'avez pas encore attendu assez longtemps.
+Đợi thêm một chút rồi bấm lại.|Attendez encore un peu, puis touchez à nouveau.
+Cách đợi này đang hết lượt.|Cette option d'attente est épuisée pour le moment.
+Thử lại sau, nhờ người khác đọc giúp mã, hoặc liên hệ theo mục # của Điều khoản sử dụng.|Réessayez plus tard, demandez à quelqu'un de vous lire le code ou contactez-nous comme indiqué à la section # des Conditions d'utilisation.
+Không đặt lại được.|Impossible de réinitialiser le mot de passe.
+Kiểm tra tên và mã khôi phục.|Vérifiez le nom et le code de récupération.
 Chuyển tiến độ khách sang tài khoản này|Transférer la progression d'invité vers ce compte
 Tiến độ khách vẫn giữ trên máy này, đăng xuất là thấy lại.|La progression d'invité reste sur cet appareil ; déconnectez-vous pour la revoir.
 Tạo tài khoản|Créer un compte
@@ -1786,7 +1828,10 @@ Bắn|Tirer
 Số dư đã tới mức dừng, tự bắn đã tắt|Le solde a atteint votre seuil, tir auto désactivé
 : chọn số viên (mặc định #) và mức số dư để dừng, mỗi viên vẫn trừ chip như thường.| : choisissez le nombre de coups (# par défaut) et le solde d'arrêt ; chaque coup coûte toujours des jetons.
 Xem ngay|Voir maintenant
-Tạo xong sẽ hiện mã khôi phục một lần: chép lại để dùng khi quên mật khẩu.|Un code de récupération s’affichera une seule fois : notez-le en cas d’oubli du mot de passe.
+Mất mã khôi phục: gửi yêu cầu hỗ trợ|Code de récupération perdu : envoyer une demande d'aide
+Tài khoản đang tạm khóa vì có người báo bị chiếm.|Ce compte est temporairement bloqué car quelqu'un a signalé qu'il avait été piraté.
+Vào trang Quên mật khẩu: dùng mã phiếu để đặt mật khẩu mới.|Ouvrez la page Mot de passe oublié : utilisez le code de votre demande pour définir un nouveau mot de passe.
+Nếu bạn không báo việc này, gửi yêu cầu hỗ trợ ở đó ngay.|Si ce signalement ne vient pas de vous, envoyez-y immédiatement une demande d'aide.
 Đua Thú|Course des fauves
 Báo Đốm|Léopard tacheté
 Ngựa Ô|Cheval noir
@@ -2327,7 +2372,6 @@ Bạn đã có món này rồi.|Vous possédez déjà cet article.
 Món này đã phát hết mức.|Cet article est épuisé.
 Bạn còn chip ở bàn Casino Live.|Il vous reste des jetons à une table Casino Live.
 Mang chip về ví rồi xóa.|Rapatriez les jetons dans votre portefeuille, puis supprimez.
-Mật khẩu không đúng.|Mot de passe incorrect.
 Nhập tên tài khoản.|Saisissez le nom du compte.
 Tạm ngừng nhận cược để đối chiếu sổ chip.|Les mises sont suspendues pour vérifier le registre des jetons.
 Ván đang dở vẫn chơi nốt được.|La partie en cours peut être terminée.

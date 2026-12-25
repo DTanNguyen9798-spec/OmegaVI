@@ -847,7 +847,49 @@ Xóa là mất hết chip, điểm và tiến độ, không lấy lại được
 Xóa tài khoản|Delete account
 Đã xóa tài khoản.|Account deleted.
 Tên từ # ký tự, mật khẩu từ # ký tự.|Name: # characters or more. Password: # or more.
-Hãy nhớ mật khẩu: chưa có cách lấy lại.|Remember your password: it cannot be recovered yet.
+Mã khôi phục của bạn|Your recovery code
+Chỉ hiện một lần này.|This is the only time it will be shown.
+Chép ra giấy và cất kỹ: quên mật khẩu thì dùng mã này để đặt lại.|Write it down on paper and keep it safe: if you forget your password, use this code to reset it.
+Đừng gửi cho ai.|Do not send it to anyone.
+Lỡ mất mã thì tạo mã khác ở Tính năng, mục Mật khẩu và tài khoản.|If you lose the code, create another one in Menu, under Password and account.
+Chép mã|Copy code
+Tôi đã cất mã|I have saved the code
+Máy này không cho chép tự động.|This device does not allow automatic copying.
+Mã đã được bôi đen, bạn tự chép nhé.|The code is selected; please copy it yourself.
+Lấy lại mật khẩu|Recover your password
+Mã khôi phục|Recovery code
+Đổi xong thì mọi máy đang đăng nhập bị thoát và bạn nhận một mã khôi phục mới.|After the change, every logged-in device is logged out and you get a new recovery code.
+Mất cả mật khẩu lẫn mã khôi phục thì hiện chưa có cách lấy lại tài khoản.|If you lose both your password and your recovery code, there is currently no way to get the account back.
+Đặt mật khẩu mới|Set new password
+Quay lại đăng nhập|Back to log in
+Không nhìn được hình|I can't see the picture
+Tạo xong sẽ hiện mã khôi phục đúng một lần: chép lại, quên mật khẩu thì dùng mã đó.|After sign-up, a recovery code is shown only once: write it down and use it if you forget your password.
+Quên mật khẩu|Forgot password
+Gõ mật khẩu để tạo mã khôi phục|Enter your password to create a recovery code
+Mã khôi phục dùng để đặt lại mật khẩu khi quên.|The recovery code lets you reset your password if you forget it.
+Tạo mã khôi phục|Create recovery code
+Mất kết nối nên chưa biết đã đổi xong chưa.|The connection was lost, so we do not know whether the change went through.
+Thử đăng nhập bằng mật khẩu mới trước.|Try logging in with the new password first.
+Đăng nhập bằng mật khẩu mới nhé.|Please log in with the new password.
+Bạn không cần nhập mã.|You do not need to enter the code.
+Đợi # giây rồi bấm Tạo tài khoản, máy sẽ báo khi xong.|Wait # seconds, then tap Create account. You will be told when the wait is over.
+Đã đợi xong.|The wait is over.
+Bấm Tạo tài khoản nhé.|Tap Create account now.
+Bạn đã có mã khôi phục.|You already have a recovery code.
+Tạo mã mới thì mã cũ hết hiệu lực.|Creating a new code makes the old one stop working.
+Bạn chưa có mã khôi phục dùng được.|You do not have a working recovery code.
+Đổi mật khẩu thì mã cũ cũng hết hiệu lực.|Changing your password also makes the old code stop working.
+Hãy tạo mã rồi cất kỹ.|Create a code and keep it safe.
+Đang có nhiều tài khoản mới được tạo nên cần thêm một bước.|Many new accounts are being created, so one more step is needed.
+Nhập mã trong hình rồi bấm lại.|Enter the code in the picture and tap again.
+Lượt đợi đã hết hạn.|Your wait has expired.
+Nhập mã trong hình, hoặc đợi lại từ đầu.|Enter the code in the picture, or start the wait again.
+Chưa đợi đủ thời gian.|You have not waited long enough yet.
+Đợi thêm một chút rồi bấm lại.|Wait a little longer and tap again.
+Cách đợi này đang hết lượt.|This waiting option is used up for now.
+Thử lại sau, nhờ người khác đọc giúp mã, hoặc liên hệ theo mục # của Điều khoản sử dụng.|Try again later, ask someone to read the code for you, or contact us as described in section # of the Terms of Use.
+Không đặt lại được.|The password could not be reset.
+Kiểm tra tên và mã khôi phục.|Check the name and the recovery code.
 Chuyển tiến độ khách sang tài khoản này|Move guest progress to this account
 Tiến độ khách vẫn giữ trên máy này, đăng xuất là thấy lại.|Guest progress stays on this device; log out to see it again.
 Tạo tài khoản|Create account
