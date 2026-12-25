@@ -752,6 +752,34 @@ Cá kiếm vàng|황금 황새치
 Tàu ngầm vàng|황금 잠수함
 Thủy quái|바다 괴물
 Thủy quái vực sâu trỗi dậy!|심해 괴물이 솟아오른다!
+Săn Thủy Quái|바다 괴물 사냥
+Cá quỷ răng|송곳니물고기
+Lươn điện|전기뱀장어
+Cá mao quỷ|악마 쏠배감펭
+Bọ giáp biển|거대 삼엽충
+Cá mập búa|귀상어
+Rùa gai|가시거북
+Mực ma|유령 오징어
+Thằn lằn biển|모사사우루스
+Cá giáp cổ|고대 갑주어
+Rắn biển ba đầu|세 머리 바다뱀
+Rắn biển ba đầu trồi lên!|세 머리 바다뱀이 떠오른다!
+Nghĩa địa thủy quái.|괴물의 무덤.
+Lao Săn|사냥 작살
+Đại Bác|대포
+Pháo Xoay|회전포
+Pháo Diệt Quái|괴물 처단포
+Săn Thủy Quái dùng giàn pháo săn quái|바다 괴물 사냥은 괴물 사냥 포대를 사용
+bắn lao thép và đạn nổ|강철 작살과 폭발탄을 발사
+bắn lao thép và đạn nổ.|강철 작살과 폭발탄을 발사.
+kỹ năng Xích neo|기술: 닻 사슬
+Xích neo|닻 사슬
+Bom chìm|폭뢰
+Mồi máu|피 미끼
+Giàn pháo săn quái|괴물 사냥 포대
+Kéo vùng nổ tới bầy quái rồi thả tay|폭발 범위를 괴물 무리로 끌어 놓으세요
+thả bom chìm nổ trong một vòng rộng.|폭뢰를 떨어뜨려 넓은 원 안을 폭파.
+thả mồi máu gọi thêm quái cỡ lớn|피 미끼로 대형 괴물을 더 불러옴
 Sân Long Cung.|용궁 뜰.
 Đáy biển băng.|얼음 바다 바닥.
 Khúc sông miền Tây.|서쪽 강 굽이.

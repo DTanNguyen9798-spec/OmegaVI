@@ -752,6 +752,34 @@ Cá kiếm vàng|Todak emas
 Tàu ngầm vàng|Kapal selam emas
 Thủy quái|Monster laut
 Thủy quái vực sâu trỗi dậy!|Monster laut dalam bangkit!
+Săn Thủy Quái|Buru Monster Laut
+Cá quỷ răng|Ikan taring
+Lươn điện|Belut listrik
+Cá mao quỷ|Lepu iblis
+Bọ giáp biển|Trilobit raksasa
+Cá mập búa|Hiu martil
+Rùa gai|Kura-kura berduri
+Mực ma|Cumi hantu
+Thằn lằn biển|Kadal laut
+Cá giáp cổ|Ikan lapis baja purba
+Rắn biển ba đầu|Ular laut berkepala tiga
+Rắn biển ba đầu trồi lên!|Ular laut berkepala tiga muncul!
+Nghĩa địa thủy quái.|Kuburan monster.
+Lao Săn|Harpun Pemburu
+Đại Bác|Meriam Besar
+Pháo Xoay|Meriam Putar
+Pháo Diệt Quái|Meriam Pembasmi
+Săn Thủy Quái dùng giàn pháo săn quái|Buru Monster Laut memakai baterai pemburu monster
+bắn lao thép và đạn nổ|menembakkan harpun baja dan peluru ledak
+bắn lao thép và đạn nổ.|menembakkan harpun baja dan peluru ledak.
+kỹ năng Xích neo|keahlian: Rantai jangkar
+Xích neo|Rantai jangkar
+Bom chìm|Bom laut dalam
+Mồi máu|Umpan darah
+Giàn pháo săn quái|Baterai pemburu monster
+Kéo vùng nổ tới bầy quái rồi thả tay|Seret zona ledak ke kawanan monster lalu lepas
+thả bom chìm nổ trong một vòng rộng.|menjatuhkan bom laut dalam yang meledak dalam lingkaran luas.
+thả mồi máu gọi thêm quái cỡ lớn|menebar umpan darah untuk memanggil lebih banyak monster besar
 Sân Long Cung.|Halaman Istana Naga.
 Đáy biển băng.|Dasar laut beku.
 Khúc sông miền Tây.|Tikungan sungai barat.

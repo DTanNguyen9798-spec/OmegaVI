@@ -127,7 +127,7 @@ test('lap lai, tra ve ngau nhien, dong bo voi nut Thu ket qua trong tro', async 
 });
 
 test('ban ca: ca nam tro nhan kich ban theo vien', () => {
-  for (const tro of ['luoi', 'mientay', 'vucsau', 'longcung', 'bangcuc']) for (const kb of ['batca', 'truot', 'suyt']) assert.equal(sanh().run(`!!DEV_THU.lay('${tro}', '${kb}')`), true, tro + kb);
+  for (const tro of ['luoi', 'mientay', 'vucsau', 'sanquai', 'longcung', 'bangcuc']) for (const kb of ['batca', 'truot', 'suyt']) assert.equal(sanh().run(`!!DEV_THU.lay('${tro}', '${kb}')`), true, tro + kb);
 });
 
 // ===== Chi ban DEV =====

@@ -752,6 +752,34 @@ Cá kiếm vàng|Pez espada dorado
 Tàu ngầm vàng|Submarino dorado
 Thủy quái|Monstruo marino
 Thủy quái vực sâu trỗi dậy!|¡El monstruo de las profundidades emerge!
+Săn Thủy Quái|Caza de monstruos
+Cá quỷ răng|Pez colmillo
+Lươn điện|Anguila eléctrica
+Cá mao quỷ|Pez león demonio
+Bọ giáp biển|Trilobite gigante
+Cá mập búa|Tiburón martillo
+Rùa gai|Tortuga con púas
+Mực ma|Calamar fantasma
+Thằn lằn biển|Mosasaurio
+Cá giáp cổ|Pez acorazado
+Rắn biển ba đầu|Serpiente marina de tres cabezas
+Rắn biển ba đầu trồi lên!|¡Emerge la serpiente marina de tres cabezas!
+Nghĩa địa thủy quái.|Cementerio de monstruos.
+Lao Săn|Arpón de caza
+Đại Bác|Gran cañón
+Pháo Xoay|Cañón rotatorio
+Pháo Diệt Quái|Cañón matamonstruos
+Săn Thủy Quái dùng giàn pháo săn quái|Caza de monstruos usa la batería cazamonstruos
+bắn lao thép và đạn nổ|dispara arpones de acero y proyectiles explosivos
+bắn lao thép và đạn nổ.|dispara arpones de acero y proyectiles explosivos.
+kỹ năng Xích neo|habilidades: Cadenas de ancla
+Xích neo|Cadenas de ancla
+Bom chìm|Carga de profundidad
+Mồi máu|Cebo de sangre
+Giàn pháo săn quái|Batería cazamonstruos
+Kéo vùng nổ tới bầy quái rồi thả tay|Arrastra la zona de explosión hasta los monstruos y suelta
+thả bom chìm nổ trong một vòng rộng.|lanza cargas de profundidad que explotan en un círculo amplio.
+thả mồi máu gọi thêm quái cỡ lớn|echa cebo de sangre que atrae más monstruos grandes
 Sân Long Cung.|Patio del palacio del dragón.
 Đáy biển băng.|Fondo del mar helado.
 Khúc sông miền Tây.|Recodo del río del oeste.

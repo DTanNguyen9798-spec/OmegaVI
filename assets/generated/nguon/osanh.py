@@ -15,7 +15,7 @@ NHANH = float(os.environ.get('NHANH', '1'))
 # ten tep lop -> tro
 LOP = {
     'taixiu': ['x1', 'x2', 'x3'], 'baucua': ['bau', 'cua'], 'xocdia': ['dia', 'bat'],
-    'luoi': ['chu'], 'longcung': ['chu'], 'mientay': ['chu'], 'vucsau': ['chu'], 'bangcuc': ['chu'],
+    'luoi': ['chu'], 'longcung': ['chu'], 'mientay': ['chu'], 'vucsau': ['chu'], 'bangcuc': ['chu'], 'sanquai': ['chu'],
     'caoboi': ['chu'], 'movang': ['chu'], 'xuongkeo': ['chu'],
     'duathu': ['chu'], 'thantai': ['chu'],
 }
@@ -25,7 +25,7 @@ BT = [('caoboi', 'schon', 'bt-sung', 256), ('movang', 'schui', 'bt-thuocno', 256
 NEN = {
     'taixiu': ('#ff3a24', '#3a0006', '#ffd257', .40), 'baucua': ('#1fc96a', '#012a18', '#e9ff7a', .40), 'xocdia': ('#7b4dff', '#0d0438', '#63e8ff', .40),
     'luoi': ('#ff9a2a', '#041a5c', '#fff0a8', .42), 'longcung': ('#22e0c0', '#022c3c', '#fff6b0', .42), 'mientay': ('#ffd02a', '#0c3a12', '#fff7a0', .40),
-    'vucsau': ('#b02cff', '#05010f', '#ff66e0', .42), 'bangcuc': ('#bff6ff', '#063a78', '#ffffff', .42),
+    'sanquai': ('#e8381f', '#12040c', '#ffb070', .42), 'vucsau': ('#b02cff', '#05010f', '#ff66e0', .42), 'bangcuc': ('#bff6ff', '#063a78', '#ffffff', .42),
     'caoboi': ('#ffb038', '#4a0d04', '#ffe9a0', .42), 'movang': ('#ffcf3a', '#1d0c02', '#fff2b0', .44), 'xuongkeo': ('#ff62c0', '#3c0650', '#ffd9f2', .42),
     'duathu': ('#3f9cff', '#04123e', '#d8f0ff', .42), 'thantai': ('#ff5a2a', '#4a0010', '#ffd66a', .42),
 }
@@ -67,7 +67,7 @@ CHO = {
     'baucua': {'bau': (.33, .32, .64), 'cua': (.63, .48, .60)},
     'xocdia': {'dia': (.50, .50, .92), 'bat': (.56, .23, .60)},
     'luoi': {'chu': (.50, .41, .97)}, 'longcung': {'chu': (.50, .40, .95)}, 'mientay': {'chu': (.50, .41, .92)},
-    'vucsau': {'chu': (.50, .41, .95)}, 'bangcuc': {'chu': (.50, .41, .97)},
+    'vucsau': {'chu': (.50, .41, .95)}, 'bangcuc': {'chu': (.50, .41, .97)}, 'sanquai': {'chu': (.50, .50, 1.0)},
     'caoboi': {'chu': (.50, .40, .84)}, 'movang': {'chu': (.50, .41, .90)}, 'xuongkeo': {'chu': (.50, .41, .90)},
     'duathu': {'chu': (.50, .40, .84)}, 'thantai': {'chu': (.50, .41, .88)},
 }

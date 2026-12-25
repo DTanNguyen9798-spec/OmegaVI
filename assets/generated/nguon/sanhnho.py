@@ -48,6 +48,7 @@ trong dongdo:.21 rvoc:.31 rvsanho:.31 rvsao:.31 rvsong:.31 rvtrai:.31 slbanh:.24
 trungthu nen:.63
 vongquay nen:.63 vong:.51
 vucsau o_canh:.62 o_chu:.62
+sanquai o_canh:.62 o_chu:.62
 vuontrai cay:.51 nen:.63 trai:.51
 xidach ban_doc:.59 ban_ngang:.45 nen:.63
 xocdia o_bat:.62 o_canh:.62 o_dia:.62
@@ -69,7 +70,7 @@ for dong in TI_LE.strip().split('\n'):
     d, *ds = dong.split()
     for x in ds:
         t, k = x.split(':'); p = f'{d}/{t}'; im, cu = mo(p); k = float(k)
-        c, h = LUOI.get(p) or (CA.get(t) if d in ('ca', 'mientay', 'longcung', 'bangcuc', 'vucsau') else None) or (1, 1)
+        c, h = LUOI.get(p) or (CA.get(t) if d in ('ca', 'mientay', 'longcung', 'bangcuc', 'vucsau', 'sanquai') else None) or (1, 1)
         a, b = im.width // c, im.height // h; a2, b2 = round(a * k), round(b * k)
         S = Image.new('RGBA', (a2 * c, b2 * h))
         for i in range(c * h): u, v = i % c, i // c; S.paste(thu(im.crop((u * a, v * b, u * a + a, v * b + b)), (a2, b2)), (u * a2, v * b2))

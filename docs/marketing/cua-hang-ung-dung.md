@@ -11,7 +11,7 @@ Khai đúng sự thật trong bảng câu hỏi xếp tuổi: **có cờ bạc m
 CHỈ DÀNH CHO NGƯỜI TỪ 18 TUỔI. ĐÂY LÀ TRÒ CHƠI GIẢI TRÍ, KHÔNG PHẢI CỜ BẠC TIỀN THẬT.
 Chip chỉ dùng để chơi trong OmegaVI. Chip không đổi được ra tiền, quà hay hàng hóa, không chuyển hay bán lại được. Bạn không thể kiếm tiền từ trò chơi này. Chơi thắng ở đây không nói lên gì về đánh bạc tiền thật.
 
-Trong sảnh có 44 trò:
+Trong sảnh có 45 trò:
 • Bài: Tiến Lên, Tiến Lên Đếm Lá, Sâm Lốc, Phỏm, Liêng, Mậu Binh, Bài Cào, Xì Dách, Poker, Baccarat
 • Xúc xắc và bàn: Bầu Cua, Tài Xỉu, Xóc Đĩa, Sicbo, Rồng Hổ
 • Vòng quay, cột quay, cào thẻ, keno, lô tô, đua thú, leo tháp

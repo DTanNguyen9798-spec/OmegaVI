@@ -46,7 +46,7 @@ test('máy chơi hộ: người thật hầu như không bị nêu, máy chạy 
 });
 
 test('tự quay, tự bắn không phải máy chơi hộ, và lúc máy tự quay được tính là quãng nghỉ', () => {
-  for (const tro of [...MAYQUAY, 'trungthu', 'rongbien', 'mientay', 'vucsau', 'bangcuc']) assert.deepEqual(dauMay(gioChoi(LUON.map(([a]) => [a, 20 * H]), () => 3000, KHONG, tro)), [], tro);
+  for (const tro of [...MAYQUAY, 'trungthu', 'rongbien', 'mientay', 'vucsau', 'sanquai', 'bangcuc']) assert.deepEqual(dauMay(gioChoi(LUON.map(([a]) => [a, 20 * H]), () => 3000, KHONG, tro)), [], tro);
   // Moi 6 gio: bam tay 5 gio, roi de may tu quay 1 gio
   const tay = [0, 1, 2].flatMap(k => gioChoi([[k * 6 * H, 5 * H]], () => 3000 + loga(700, .6) + (u() < .05 ? mu(15 * G) : 0), KHONG, 'taixiu').map(x => ({ ...x, van: `t${k}${x.van}` })));
   const quay = [0, 1, 2].flatMap(k => gioChoi([[k * 6 * H + 5 * H, H]], () => 3000, KHONG, 'denlong').map(x => ({ ...x, van: `q${k}${x.van}` })));

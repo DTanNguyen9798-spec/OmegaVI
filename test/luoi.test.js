@@ -171,9 +171,9 @@ test('bat nhieu con cung luc: chip cong du ngay, hinh no lech nhip duoi 2 giay; 
   const e = ban(`${LOAT} return { chip, no };`); assert.equal(e.chip, r.chip); assert.ok(e.no.length === 6 && e.no.every(t => t === 0));
   assert.deepEqual(dong(`w.chip = 1e6; luShoot(100); const f = ca(); luPlace(f); lu.fish = [f]; const ra = []; for (let i = 0; i < 4; i++) { ra.push(luTre()); lu.T += .1; } return ra;`), [0, 0, 0, 0], 'bat lan luot thi khong phai cho');
 });
-test('kinh nut: trum o ca nam vung, con thuong chi o Mien Tay, giam chuyen dong thi khong co', () => {
+test('kinh nut: trum o ca sau vung, con thuong chi o Mien Tay, giam chuyen dong thi khong co', () => {
   const than = `return Object.keys(LU_VUNG).map(id => { luVg = id; const co = m => { w.chip = 1e6; lu.kinh = null; lu.vong = []; w.live[id] = { ...luFresh(), bet: 100, back: 1e6, shots: 1 }; const f = ca(); f.sp = luLoai(id).find(x => x.m === m); luPlace(f); luCatch(f, { bet: 100 }, 100 * m); return !!lu.kinh; }; return [id, co(150), co(70)]; });`;
-  assert.deepEqual(dong(than), [['luoi', true, false], ['longcung', true, false], ['bangcuc', true, false], ['mientay', true, true], ['vucsau', true, false]]);
+  assert.deepEqual(dong(than), [['luoi', true, false], ['longcung', true, false], ['bangcuc', true, false], ['mientay', true, true], ['vucsau', true, false], ['sanquai', true, false]]);
   assert.ok(ban(than).every(x => !x[1] && !x[2]));
 });
 test('nhan he so: con dang khoa, con duoi con tro, con tren duong dan khi ngam bang phim; ngam bom thi khong', () => {

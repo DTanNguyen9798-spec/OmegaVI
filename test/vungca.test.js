@@ -2,18 +2,31 @@
 const test = require('node:test'), assert = require('node:assert'), fs = require('fs'), path = require('path'), { load } = require('./load.js');
 const R = path.join(__dirname, '..'), fresh = () => load('g/luoi.js'), plain = v => JSON.parse(JSON.stringify(v));
 const VUNG = plain(fresh().run('Object.keys(LU_VUNG)'));
-test('nam vung nuoc, moi vung mo duoc nhu mot tro rieng', () => {
-  assert.deepEqual(VUNG, ['luoi', 'longcung', 'bangcuc', 'mientay', 'vucsau']);
+test('sau vung nuoc, moi vung mo duoc nhu mot tro rieng', () => {
+  assert.deepEqual(VUNG, ['luoi', 'longcung', 'bangcuc', 'mientay', 'vucsau', 'sanquai']);
   assert.ok(fresh().run('Object.keys(LU_VUNG).every(id => typeof PLAY[id] === "function" && typeof ART[id] === "function")'));
 });
 test('moi vung giu dung he so, toc do, mat do cua bang goc', () => {
   const g = fresh(), goc = plain(g.run('LU_FISH'));
   for (const id of VUNG.slice(1)) {
     const l = plain(g.run(`luLoai('${id}')`)); assert.equal(l.length, 10, id);
-    l.forEach((f, i) => { for (const k of ['m', 'spd', 'n', 'max', 'wt']) assert.equal(f[k], goc[i][k], `${id} ${f.id} ${k}`); });
+    l.forEach((f, i) => { for (const k of id === 'sanquai' ? ['m', 'spd'] : ['m', 'spd', 'n', 'max', 'wt']) assert.equal(f[k], goc[i][k], `${id} ${f.id} ${k}`); });
   }
   const v = plain(g.run('luLoai("luoi")')); // vinh ca tach doi hai loai nho, tong luot va he so khong doi
   for (const m of [2, 3]) assert.equal(v.filter(f => f.m === m).reduce((a, f) => a + f.wt, 0), goc.find(f => f.m === m).wt);
+});
+test('San Thuy Quai: it ca nho, nhieu con to, trum ra day hon; he so, ti le bat va muc tra moi vien y nhu cac vung khac', () => {
+  const g = fresh(), l = plain(g.run("luLoai('sanquai')")), goc = plain(g.run("luLoai('vucsau')")), phan = (ds, dk) => ds.filter(dk).reduce((a, f) => a + f.wt, 0) / ds.reduce((a, f) => a + f.wt, 0);
+  assert.ok(phan(l, f => f.m >= 12) > .55 && phan(goc, f => f.m >= 12) < .3, 'phan luot cua con x12 tro len'); assert.ok(l.reduce((a, f) => a + f.len, 0) > goc.reduce((a, f) => a + f.len, 0));
+  assert.deepEqual(plain(g.run("(luVg = 'sanquai', luLoai().map(f => [f.m, luChet(f), luTile()]))")), plain(g.run("(luVg = 'vucsau', luLoai().map(f => [f.m, luChet(f), luTile()]))")));
+  assert.ok(g.run("LU_VUNG.sanquai.nhipTrum[1] < 30 && (luVg = 'sanquai', luTran(5e5)) < (luVg = 'vucsau', luTran(5e5))"));
+  // quay het moi so rut: dung 955/1000 cho tung con, moi muc dan
+  assert.deepEqual(plain(g.run("(luVg = 'sanquai', luLoai().map(f => { let n = 0; for (let i = 0; i < 1000 * f.m; i++) n += luRoll(f.m, () => i, f.id); return n; }))")), l.map(() => 955));
+});
+test('San Thuy Quai: nang sung chi doi muc dat va hinh. Khong tru chip khi nang, di qua ca hai sanh, bon khau ve khac nhau, ti le bat khong doi', () => {
+  const r = trong('sanquai', `const ds = [], chip0 = w.chip; for (const b of luMoiMuc()) { luChonMuc(b); ds.push([luBet, luTenSung(luCap(b)), luSanh().id, luLoai().map(luChet).join()]); } return { ds, tru: chip0 - w.chip, me: w.live.sanquai === undefined };`);
+  assert.deepEqual(r.ds.map(x => x.slice(0, 3)), [[100, 'Lao Săn', 'thuong'], [500, 'Đại Bác', 'thuong'], [1000, 'Pháo Xoay', 'lon'], [5000, 'Pháo Diệt Quái', 'lon']]);
+  assert.equal(new Set(r.ds.map(x => x[3])).size, 1); assert.equal(r.tru, 0); assert.equal(r.me, true);
 });
 test('khong vung nao dung lai ca cua vung khac', () => {
   const l = plain(fresh().run('Object.keys(LU_VUNG).flatMap(id => luLoai(id).map(f => [f.id, f.name]))'));
@@ -45,13 +58,13 @@ const trong = (vg, than) => plain(fresh().run(`(() => { luVg = '${vg}'; ${MAN} l
 test('moi tro mot bo rieng: ten ky nang, kieu danh, sung va dan khong trung nhau', () => {
   const g = fresh(), bo = plain(g.run('Object.values(LU_BO)'));
   assert.equal(bo.length, VUNG.length);
-  for (const k of ['sung', 'dan']) assert.equal(new Set(bo.map(b => b[k])).size, 5, k);
-  assert.equal(new Set(bo.flatMap(b => Object.values(b.kn).map(k => k.ten))).size, 15);
-  assert.equal(new Set(bo.flatMap(b => Object.values(b.kn).map(k => k.d))).size, 15);
-  assert.equal(new Set(bo.map(b => b.kn.bom.kieu)).size, 5);
+  for (const k of ['sung', 'dan']) assert.equal(new Set(bo.map(b => b[k])).size, 6, k);
+  assert.equal(new Set(bo.flatMap(b => Object.values(b.kn).map(k => k.ten))).size, 18);
+  assert.equal(new Set(bo.flatMap(b => Object.values(b.kn).map(k => k.d))).size, 18);
+  assert.equal(new Set(bo.map(b => b.kn.bom.kieu)).size, 6);
   assert.ok(g.run('Object.keys(LU_VUNG).every(id => LU_BO[id] && LU_SUNGVE[id] && LU_DEMAU[id])'));
 });
-test('don danh cua ca nam tro: moi con trung la mot vien cung muc dan, tru va tra dung so', () => {
+test('don danh cua ca sau tro: moi con trung la mot vien cung muc dan, tru va tra dung so', () => {
   for (const vg of VUNG) {
     const r = trong(vg, `let hit = []; const h = luHit; luHit = (b, f, q) => { const v = h(b, f, () => hit.length === 1 ? 0 : 1e9); hit.push([b, f.m, v]); return v; };
       for (const [i, x] of [[4, 400], [0, 430], [2, 445]]) ca(i, x, 200); const n = luBom(400, 200); return { n, hit, chip: w.chip, L: w.live.${vg}, hoi: lu.hoi.bom, lai: luBom(400, 200) };`);
@@ -78,7 +91,7 @@ test('don danh: mo phong tra ve quanh 95,5% nhu vien thuong', () => {
     assert.ok(v[0] > .915 && v[0] < .995, vg + ' ' + v[0]); assert.equal(v[1], Math.min(8, v[2])); assert.equal(v[3], 0);
   }
 });
-test('khong che va ho tro cua ca nam tro: khong tru chip, ca dung hoac cham roi boi lai', () => {
+test('khong che va ho tro cua ca sau tro: khong tru chip, ca dung hoac cham roi boi lai', () => {
   for (const vg of VUNG) {
     const r = trong(vg, `const f = ca(4, 300, 200); f.rate = .01; lu.cap = 0; luBang(); const u = f.u; for (let i = 0; i < 60; i++) luStep(1 / 60); const sau = f.u - u, k = luKn().bang; for (let i = 0; i < 600; i++) luStep(1 / 60); const u1 = f.u; for (let i = 0; i < 60; i++) luStep(1 / 60); const boi = f.u - u1; luMoi(); for (let i = 0; i < 30; i++) luStep(1 / 60); return { sau, boi, kieu: k.kieu, hoi: lu.hoi.moi > 0, chip: w.chip, me: w.live.${vg} === undefined, dan: lu.fish.length > 1, keo: !!lu.hut, mk: luKn().moi.kieu };`);
     if (r.kieu === 'dung') assert.equal(r.sau, 0, vg); else assert.ok(r.sau > 0 && r.sau < r.boi * .5, vg);

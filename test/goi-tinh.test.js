@@ -39,14 +39,14 @@ test('máy chủ giả chạy choi.js cho mọi trò; ví khớp, ván dở còn
     assert.ok(r.ok, `${tro}: ${r.error}`); assert.equal(g.w.chip, truoc - r.dat + r.tra + (r.hu || 0), tro);
   }
   for (const [tro, c] of Object.entries(M)) { const r = await g.dat(tro, { viec: 'mo', ...c }); assert.ok(r.ok, `${tro}: ${r.error}`); }
-  for (const tro of ['luoi', 'mientay', 'vucsau', 'longcung', 'bangcuc']) {
+  for (const tro of ['luoi', 'mientay', 'vucsau', 'sanquai', 'longcung', 'bangcuc']) {
     const [ti, hu, muc, ca] = JSON.parse(g.L(`luVg = '${tro}'; JSON.stringify([luLoai().map(luChet), TILE.hu['${tro}'] ? { n: TILE.hu['${tro}'].n, x: TILE.hu['${tro}'].x } : null, LU_BETS[0], luLoai()[0].id])`));
     const r = await g.dat(tro, { viec: 'ban', ti, hu, dan: [[muc, ca, 0]] }); assert.ok(r.ok, `${tro}: ${r.error}`);
     assert.ok((await g.dat(tro, { viec: 'keo' })).ok, tro);
   }
   // Tat du 40 tro cua choiTro trong g/choi.js (trong goi la dev/choi.js) deu da thu
   const choiTro = [...fs.readFileSync(path.join(ra, 'dev/choi.js'), 'utf8').match(/window\.choiTro = \[([^\]]+)\]/)[1].matchAll(/'(\w+)'/g)].map(m => m[1]);
-  assert.deepEqual([...Object.keys(C), ...Object.keys(M), 'luoi', 'mientay', 'vucsau', 'longcung', 'bangcuc'].sort(), choiTro.sort());
+  assert.deepEqual([...Object.keys(C), ...Object.keys(M), 'luoi', 'mientay', 'vucsau', 'sanquai', 'longcung', 'bangcuc'].sort(), choiTro.sort());
   const sai = await g.dat('taixiu', { cua: 'tai', muc: 1 }), chip = g.w.chip; assert.equal(sai.ok, false); assert.equal(g.w.chip, chip);
   // Tai lai trang: van do van o may chu gia
   const g2 = trang(ra, kho); Object.assign(g2.w, JSON.parse(JSON.stringify(g.w)));
