@@ -51,21 +51,12 @@ C. Các trò còn lại: đối chiếu đặc tả và dựng hình mới, mỗ
 8. Phân quyền kiểu ERP (chủ dự án giao 25/12): Chủ tự tạo, sửa vai trò và tick từng quyền (xem, sửa, duyệt) cho mỗi mục của trang quản trị; gán vai trò cho tài khoản. Máy chủ chặn theo đúng quyền đó (không chỉ ẩn nút), mục chưa khai quyền thì chỉ Chủ; chỉ Chủ chỉnh được phân quyền; bốn vai đang có giữ nguyên quyền làm mặc định; ghi nhật ký mọi lần đổi; agent khác review trước khi push.
 
 ## Sẵn sàng (làm từ trên xuống)
-**Ca `ca-2512-1016` dừng 25/12 khoảng 21:00 giờ VN.** Đã đi hết năm bước của luật:
-1. Test đỏ, nhánh dở: không còn nhánh bàn giao có commit mới chưa gộp; test chập chờn `khoidonglai` đã sửa trong test; cả bộ 1.419 test đạt, sau đợt sửa cuối 1.423/1.423.
-2. Nạp việc: A đến F, cấp máy Sâm Lốc, sao lưu nơi thứ hai, khiếu nại ván, tự ngừng trò lệch, tài liệu luật và toán.
-3. Soi giao diện 45 trò, LIVE và DEV, ba cỡ màn; đo tốc độ và tải máy chủ.
-4. Review bởi agent khác người viết cho các phần đụng chip, đăng nhập, phân quyền, dữ liệu cá nhân, kể cả hai phần cũ chưa ai review.
-5. Thêm test phiên đăng nhập và quyền; tài liệu theo code.
-Việc còn lại đều cần chủ dự án (xem "Chờ bạn", tiền thật, đưa lên mạng, diễn tập trên dữ liệu thật) hoặc máy, điện thoại thật.
-Còn biết mà chưa làm: nút dưới 40px ở ô Keno, lá bài Phỏm và Mậu Binh, ô Leo Tháp (phải đổi thiết kế, chờ chủ dự án xem); hai ảnh rồng phượng chiếm khoảng 30% dung lượng sảnh (thử tải muộn thì mất hình ở trang đầu nên không áp dụng).
+**Ca `ca-2612-0115` (rạng sáng 26/12), đã push:**
+- Ô Keno, lá Phỏm và Mậu Binh, ô Leo Tháp chạm được từ 40px. Mậu Binh vào "Bàn bài" DEV. 132 chuỗi dịch còn thiếu (máy dịch). Chữ tràn ở máy tính, điện thoại ngang.
+- Chip, đã review độc lập: hoàn đơn khi chip còn trong ván dở hoặc gói đầu tư; sửa sự kiện nhiều mức thì nhận thưởng hai lần; đổi người giới thiệu thì thưởng mốc trả hai lần; bộ soi ghi oan ván nhiều bước; sổ cái qua nửa đêm; form sửa sự kiện cũ làm mất các mức.
+- Bảo mật, đã review độc lập: hai đường làm máy chủ đứng (bộ soi ván Sâm và ván bắn cá, ghi lỗi trang), thiếu lọc ở Bàn bài, lộ tên ở hai mục quản trị.
 
-**Việc tối 25/12 (A đến F): XONG cả (ca `ca-2512-1016`, 25/12),** xem "Đã xong". Chờ chủ dự án xem hình hổ, bàn Phỏm mới.
-
-Còn lại, ai rảnh thì nhận:
-1. Bước 10 của `docs/live-may-chu-giu-chip.md`: diễn tập trên bản chép dữ liệu THẬT (cần chủ dự án), đo tải qua proxy. Phần dữ liệu giả đã đo xong.
-2. Đo khung hình bắn cá trên máy có GPU hoặc điện thoại thật (máy cloud không có GPU; phần tính mỗi khung 0,5-3 ms).
-- Hình rồng, phượng ở bảng quảng cáo (1,7 MB): nén lại thì xấu đi rõ, giữ nguyên. Muốn nhẹ hơn thì xuất lại từ `assets/generated/nguon/linhthu*.py`.
+Còn lại cần chủ dự án hoặc máy thật: "Chờ bạn", tiền thật, đưa lên mạng, diễn tập trên dữ liệu thật, điện thoại thật. Còn làm được, ít gấp: cho `tai/nguoi300.js` trỏ tới máy chủ ở địa chỉ khác; số phiên bản riêng từng trò; nhóm người chơi và đo khuyến mãi (`thieu-gi-de-van-hanh.md` 2.11).
 
 ## Kế hoạch tới hạn 03/01/2027
 - 26-27/12: hết việc A-F, chạy cả bộ test, soi 45 trò ở ba cỡ màn.
@@ -82,6 +73,7 @@ Trả lời được câu nào thì trả lời; chưa trả lời thì việc k
 4. Năm bàn Casino Live đang chung một khoảng cược (10 đến 1 tỷ) nên bộ lọc mức cược ở sảnh đang ẩn. Muốn mỗi bàn một mức riêng thì cho biết mức.
 5. Tiền thưởng có cần điều kiện cược và trần rút không (`docs/thieu-gi-de-van-hanh.md` mục 2.8)? Đụng chip nên chưa tự làm.
 6. Có hỏi ngày sinh và chặn theo nước không (mục 2.5)? Đang chỉ tự khai đủ 18.
+7. Trang Điều khoản và Riêng tư chỉ có tiếng Việt. Có muốn dịch máy văn bản pháp lý không?
 
 ## Ghi chú kỹ thuật (không cần trả lời)
 - Công bằng và giới hạn chưa phủ: Casino Live (người chơi chỉ kiểm được hạt của mình nằm trong hạt chung của bàn, không kiểm được hạt người khác là thật, nên chưa loại được việc máy chủ tự thêm hạt để chọn kết quả; muốn loại phải dùng nguồn ngẫu nhiên công khai bên ngoài), ván khách chưa đăng nhập (rút ở trình duyệt, không bị chặn). Hạt bí mật nằm trong cơ sở dữ liệu nên ai mở được tệp đó thì đọc được; muốn giấu cả với quản trị phải tách dịch vụ rút số.
@@ -160,6 +152,9 @@ Trả lời được câu nào thì trả lời; chưa trả lời thì việc k
 - 25/12 sáng, "LIVE máy chủ giữ chip" làm xong bước 1 đến 9, cờ `MAY_CHU_GIU_CHIP` mặc định TẮT; review so 184 mục khi cờ tắt, chỉ khác những chỗ cố ý đổi (trang pháp lý, giữ kết nối 65 giây). CHƯA nên bật.
 
 ## Đã tự chọn
+- 26/12, đụng chip: quản trị không hoàn được đơn (trừ lý do dưới 18, ngân hàng) khi khách còn chip trong ván dở hoặc gói đầu tư chưa trả hết; tài khoản đã khóa hay xóa thì không chặn.
+- 26/12: ván dở gửi lên lớn hơn 8.192 ký tự (ván thật lớn nhất đo được 787) thì bộ soi bỏ qua và ghi nghi vấn.
+- 26/12: đổi người giới thiệu thì chốt ngay trước khi đổi; cha mới chỉ tính doanh số từ lúc gắn; gỡ rồi gắn lại đúng cha cũ thì nối tiếp.
 - 25/12 (ca-2512-1016): hoàn đơn mà khách còn chip ở bàn Casino Live và ví không đủ thì từ chối (trừ trường hợp dưới 18, đòi tiền qua ngân hàng): khách không mang chip về thì đơn không hoàn được.
 - 25/12: lọc số thẻ bỏ ngày dd/mm/yyyy và cụm bắt đầu bằng 0 để đỡ chặn nhầm số điện thoại.
 - 25/12: ô lọc mức cược ở sảnh Live tự ẩn khi mọi bàn cùng khoảng.
@@ -213,7 +208,7 @@ Trả lời được câu nào thì trả lời; chưa trả lời thì việc k
 - Ngưỡng nghi đặt hai cửa: có liên hệ 3 ván và từ 70% số chip đặt chung nằm đối nhau (thêm 24/12 khi review); người lạ 10 ván và từ 80% ván chung.
 - Chốt hoa hồng (24/12, đụng chip): cộng dồn tổng ngày thay vì cộng lại từng dòng, thêm chỉ mục; đã so sổ cũ/mới giống nhau. Opus đã review 24/12, xem "Đã xong".
 - Thống kê phát, thu đọc từ sổ cái (DEV): ngày mở sổ cái và trước đó vẫn lấy sổ nguồn cũ; trần phát vẫn đọc sổ nguồn vì sổ cái ghi ở cuối giao dịch. Đã review (24/12, agent Opus), xem dòng dưới. Chi tiết và đề xuất dọn sổ: `docs/so-cai-thong-ke.md`.
-- Review thống kê sổ cái (DEV): sửa một lỗi, lãi lỗ ván bị ép ở trò nhiều bước bị cộng riêng bước đặt và bước trả; nay lấy từ sổ nguồn. Không thấy đường nào lách trần phát. Đối chiếu sổ cái chạy ở luồng phụ, vẫn kiểm cả sổ (không dùng mốc, để dòng cũ bị sửa vẫn lộ): 1 triệu dòng giả, máy chủ đứng lâu nhất 43 mili giây thay vì cả lần đếm. Còn nhỏ, chưa sửa: giao dịch chạy vắt qua nửa đêm đúng ngày mở sổ cái có thể bị tính ở cả hai sổ.
+- Review thống kê sổ cái (DEV): sửa một lỗi, lãi lỗ ván bị ép ở trò nhiều bước bị cộng riêng bước đặt và bước trả; nay lấy từ sổ nguồn. Không thấy đường nào lách trần phát. Đối chiếu sổ cái chạy ở luồng phụ, vẫn kiểm cả sổ (không dùng mốc, để dòng cũ bị sửa vẫn lộ): 1 triệu dòng giả, máy chủ đứng lâu nhất 43 mili giây thay vì cả lần đếm. Giao dịch vắt qua nửa đêm: đã sửa 26/12.
 - Diều: bỏ qua Thu 350ms sau khi thả và bỏ qua Thả 500ms sau khi ván kết thúc (hai nút cùng chỗ).
 - Vòng Quay Lộc: 24 ô bằng nhau, x8 x3 x2 x1,5 x1 x0,5 x0 theo số ô 1, 1, 3, 2, 2, 2, 13; không nổ hũ.
 - Baccarat: ván Hòa không làm tối Con, Cái (hai cửa được hoàn chip).
@@ -229,7 +224,7 @@ Trả lời được câu nào thì trả lời; chưa trả lời thì việc k
 - Cào Thẻ: thẻ không trúng lấy 9 hình từ bộ 14 (7 loại, mỗi loại 2); thẻ trúng 3 hình trúng + 6 hình từ 12 hình còn lại, xáo vị trí; ghi rõ trong trò.
 - Cào Thẻ: cào được khoảng 60% thì mở hết; thẻ còn che thì số dư chưa cộng thưởng và không mua thẻ mới; phần đã cào không lưu (mở lại thì che kín, kết quả giữ nguyên).
 - Vườn Trái Ngọt (`vuontrai`, mục 3 của `docs/tro-moi.md`): lưới 5×4, 10 dây, ăn từ 3 trái tính từ cột trái, ong vàng thay mọi trái (cột 2-4), nổ liên tiếp x1, x2, x4, x7, x10; tỉ lệ trả 95,13% (mô phỏng, không tính chính xác được); không lượt miễn phí; hình SVG phẳng tự vẽ. Chưa tra nhãn hiệu cho tên.
-- Poker Đổi Bài: soi.js tính lại ván theo bảng gốc. Ván bỏ dở quá 3 ngày qua lần quản trị đổi mức có thể bị ghi nhầm vào sổ nghi vấn (chỉ ghi, không trừ chip); chưa sửa.
+- Poker Đổi Bài: soi.js tính lại ván theo bảng gốc. Ván bỏ dở quá 3 ngày qua lần quản trị đổi mức có thể bị ghi nhầm vào sổ nghi vấn (chỉ ghi, không trừ chip); đã sửa từ trước (soi theo bảng ghi lúc chia).
 - Lô Tô: tờ 3 hàng 5 số, đổi tờ tùy ý; rút tối đa 60 bi trong 90; kinh trước bi 21 / 29 / 37 / 45 / 53 / 61 nhận x100 / 25 / 9 / 4 / 2 / 1; khoảng 33% ván có kinh. Bản dịch 16 ngôn ngữ là máy dịch, chưa soát.
 - Mức sảnh (DEV): máy chủ chỉ nhận đúng các mức quản trị đã đặt cho 9 trò bài (Đếm Lá tính theo giá một lá), sai thì từ chối, không trừ chip và ghi nghi vấn; bắn cá ngoài mức nay cũng ghi. Trò chưa đặt mức riêng vẫn cho tự nhập như cũ. Ván đang dở chơi nốt theo mức cũ.
 - Mức sảnh, Baccarat: mỗi cửa là tổng nhiều lần bấm nên không có trần; phải từ mức thấp nhất và chia hết cho ước chung của các mức (mức 200, 500 thì 300 vẫn được nhận dù bấm không ra).
