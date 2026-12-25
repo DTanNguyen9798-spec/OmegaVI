@@ -189,6 +189,6 @@
 /* khung vat goc ho phach (--ho o g/cuaso.css) thay khung go cua ban Sicbo; o Tai, Xiu chu rat lon */
 #dlg.g-sicbo #body .table.sbtable:has(>.cube,>.hid){border-image:var(--ho) 40 fill/20px stretch;border-width:20px;background:none}
 #dlg.g-sicbo .sbpanel{border-image:var(--ho) 40 fill/14px stretch;background:none}
-@media(max-height:500px) and (orientation:landscape) and (min-width:600px){#dlg.g-sicbo #body>.sbpanel{border-width:8px;border-image-width:8px}#dlg.g-sicbo .sbpanel .sbdoor{min-height:36px}}
+@media(max-height:500px) and (orientation:landscape) and (min-width:600px){#dlg.g-sicbo #body>.sbpanel{border-width:8px;border-image-width:8px}#dlg.g-sicbo .sbpanel .sbdoor{min-height:40px}}
 #dlg.g-sicbo .table .cs-hu{top:-20px}
 #dlg.g-sicbo .sbhist:not(:empty){align-items:center}

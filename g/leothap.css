@@ -41,7 +41,7 @@ dialog.g-leothap{background:linear-gradient(#0d083066,#0d0830c0 40%,#0b0618 75%)
   #dlg.g-leothap #body>*{grid-column:2;min-width:0}
   #dlg.g-leothap #body>h2{font-size:21px;margin:4px 38px}
   #dlg.g-leothap #body>h2+p{margin:0}
-  #dlg.g-leothap #body>.lt-thap{grid-column:1;grid-row:1/4;align-self:start;margin:0;--h:clamp(26px,calc((94dvh - 80px)/9),50px)}
+  #dlg.g-leothap #body>.lt-thap{grid-column:1;grid-row:1/4;align-self:start;margin:0;--h:clamp(26px,calc((100dvh - 64px)/9),50px)}
 }
 @media(orientation:landscape) and (min-width:600px){
   dialog.g-leothap{margin-inline:auto}

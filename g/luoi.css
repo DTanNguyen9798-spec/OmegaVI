@@ -129,7 +129,7 @@ dialog.lu-tro{width:min(98vw,1120px);max-width:98vw;max-height:96dvh;padding:10p
 @media(max-height:520px){
   .lu-tro .lu-cam{padding:0 8px 10px}
   .lu-tro .lu-cam-dau{padding:3px 14px;margin:0 -8px 4px}
-  .lu-tro .lu-cam-dau .go{min-height:34px;padding:3px 14px}
+  .lu-tro .lu-cam-dau .go{min-height:40px;padding:3px 14px}
   .lu-tro .lu-bang{gap:5px}
   .lu-tro .lu-bang h3{margin:2px 0;font-size:12px}
   .lu-tro .lu-ds button{min-height:40px;padding:1px}
