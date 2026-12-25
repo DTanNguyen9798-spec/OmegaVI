@@ -24,7 +24,7 @@ Cách kiểm: đọc code, chạy `node --test` (441 bài, đạt hết), chạy
 | Quản trị vào bàn, xem bài mọi ghế | Có | `dev/ban-may-chu.js`, `test/banbai.test.js` |
 | Ép bài ván sau, chọn lá sắp ra | Có | Như trên. 10 trò bài |
 | Nhiều quản trị, mỗi người một ghế, hết ghế thì báo đầy | Có | Có test |
-| Công tắc "Tự đánh" hoặc "Máy tự chơi" | Có | Tiến Lên, Đếm Lá, Phỏm. Trò có nhà cái đánh theo luật cố định nên không có công tắc |
+| Công tắc "Tự đánh" hoặc "Máy tự chơi" | Có | Tiến Lên, Đếm Lá, Sâm Lốc (cả bước báo Sâm), Phỏm, Liêng (chọn sẵn trước khi người chơi đi). Trò có nhà cái đánh theo luật cố định nên không có công tắc |
 | LIVE không có mã ép bài | Có | Có test cho đường gọi, tệp và mã nạp |
 
 ### Giới thiệu và đầu tư (`yeu-cau-gioi-thieu.md`, `yeu-cau-dau-tu.md`)
