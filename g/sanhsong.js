@@ -445,7 +445,7 @@ function ssVinh(s) { ssCanh(s, 'ruong/nen', .1); ssMua(s, s.rong ? 22 : 8, s.u *
 // ---- Vat chu de: nen mau rieng va mot vat that to (assets/generated/nguon/osanh.py) ----
 // vien: mau phu quanh nen; lop: ten -> tam lop trong khung vuong (khop CHO trong osanh.py); mat: mat sang (x, y, r) theo khung
 const SS_HOP = { taixiu: [.05, .06, .93, .71], baucua: [.13, .01, .91, .71], xocdia: [.04, .08, .96, .79], luoi: [.01, 0, .99, .86], longcung: [.03, .07, .97, .73],
-  mientay: [.04, 0, .96, .82], vucsau: [.03, 0, .97, .89], bangcuc: [.05, 0, .95, .9], caoboi: [.08, .05, .92, .75], movang: [.13, 0, .87, .86], xuongkeo: [.11, 0, .89, .86], duathu: [.08, .04, .92, .76], thantai: [.07, 0, .93, .85] };
+  mientay: [.04, 0, .96, .82], vucsau: [.03, 0, .97, .89], bangcuc: [.05, 0, .95, .9], caoboi: [.08, .05, .92, .75], movang: [.13, 0, .87, .86], xuongkeo: [.11, 0, .89, .86], duathu: [.08, .04, .92, .76], thantai: [.07, 0, .93, .85], sanquai: [.07, .12, .86, 1] };
 // Cho trong con lai cua o, chua ten tro va dai so: tren, duoi (px), tam ngang, be ngang
 function ssCho_o(s) {
   if (s.cho && s.cho.W === s.W && s.t - s.cho.t < .5 && s.t >= s.cho.t) return s.cho;

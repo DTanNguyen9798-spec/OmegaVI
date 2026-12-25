@@ -21,7 +21,7 @@
 .cs-o .cs-luoi .cs-t{font-size:min(7.3cqw,13px);letter-spacing:-.2px}
 .cs-o .cs-dau .cs-ca{margin-left:auto}
 /* o sanh: ten tro kieu logo noi (co chu do ssTen_o, g/sanhsong.js). --m: mau chu, --v: mau vien */
-.tile .play>b{--m:linear-gradient(#fffbe0 12%,#ffd42a 50%,#ff7600 88%);--v:#4a0800;bottom:4px;padding:2px 4px 0;line-height:1.08;white-space:nowrap;letter-spacing:0;text-wrap:balance;background:var(--m);-webkit-background-clip:text;background-clip:text;rotate:-3deg;
+.tile .play>b{--m:linear-gradient(#fffbe0 12%,#ffd42a 50%,#ff7600 88%);--v:#4a0800;bottom:4px;padding:.3em 4px 0;line-height:1.08;white-space:nowrap;letter-spacing:0;text-wrap:balance;background:var(--m);-webkit-background-clip:text;background-clip:text;rotate:-3deg;
   filter:drop-shadow(1.3px 0 0 var(--v)) drop-shadow(-1.3px 0 0 var(--v)) drop-shadow(0 -1.3px 0 var(--v)) drop-shadow(0 2.5px 0 var(--v)) drop-shadow(0 3px 4px #000c)}
 .tile .play>b.hai{white-space:normal}
 .tile .play:is([data-game=luoi],[data-game=bangcuc],[data-game=vucsau],[data-game=longcung],[data-game=thuyen],[data-game=khobau],[data-game=dieu])>b{--m:linear-gradient(#fff 15%,#9df4ff 50%,#1c8dff 88%);--v:#03104a}

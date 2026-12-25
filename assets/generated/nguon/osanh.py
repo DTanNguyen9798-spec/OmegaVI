@@ -1,7 +1,7 @@
 # Hinh o sanh: moi tro mot vat chu de to (Tai Xiu, Bau Cua, Xoc Dia, nam bai ban ca, Bui Do, Mo Vang, Xuong Keo, Dua Thu, Than Tai).
 # python3 osanh.py <thu muc tam ngoai repo> [ten,ten | het]        NHANH=.5 dung thu nho
 # python3 osanh.py <thu muc tam> xuat [ten,ten]                    nen webp vao ../<tro>/lop (o_canh = nen mau, o_*.webp = vat)
-# xuat ten 'dau': o Rong Ho va hinh o ho cua Rong Bien May, ghep tu longho/lop/daurong, dauho (longho_dau.py).
+# xuat ten 'dau': hinh o ho cua Rong Bien May, ghep tu longho/lop/dauho (longho_dong.py).
 # xuat ten 'bt': bieu tuong tren cuon cua Bui Do, Mo Vang, Vuon Trai, Than Tai.
 # Canh song ve cac lop nay: ssVat trong g/sanhsong.js. Xong chay lai sanhnho.py. Can bpy, numpy, pillow, scipy, scikit-image.
 import os, sys, math, random
@@ -98,7 +98,7 @@ def luu(im, f, q=76):
 
 
 # mat rong, mat ho trong longho/lop/dau*.webp (ti le anh); phat sang dac, khong con nguoi
-MAT = {'rong': ('daurong', 'matrong', [(.470, .509, .050)], '#ffb020'), 'ho': ('dauho', 'matho', [(.458, .346, .052), (.278, .338, .030)], '#38d8ff')}
+MAT = {'rong': ('daurong', 'matrong', [(.470, .509, .050)], '#ffb020'), 'ho': ('dauho', 'matho', [(.377, .408, .044), (.621, .408, .044)], '#38d8ff')}
 
 
 def dau_thu(loai):
@@ -124,14 +124,9 @@ def dau_thu(loai):
     return rgb
 
 
-def xuat_dau():  # o Rong Ho: hai dau quay lung vao nhau, lech cheo; va o ho trong Rong Bien May
+def xuat_dau():  # o ho trong Rong Bien May (lop o sanh Rong Ho do longho_o.py lam)
     from PIL import Image
     A = os.path.join(HERE, '..')
-    for ten, loai, cx, cy in (('o_rong', 'rong', .31, .26), ('o_ho', 'ho', .69, .50)):
-        im = dau_thu(loai).transpose(Image.FLIP_LEFT_RIGHT)
-        v = Image.new('RGBA', (max(im.size),) * 2)
-        v.paste(im, ((v.width - im.width) // 2, (v.height - im.height) // 2))
-        luu(dat(v, cx, cy, .64), os.path.join(A, 'longho', 'lop', ten + '.webp'))
     im = dau_thu('ho')
     k = 248 / max(im.size)
     im = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)

@@ -15,10 +15,10 @@ def xuat():
         fr=[Image.open(f'{RA_}/{ten}{i}.png').convert('RGBA') for i in range(SO)]; w,h=fr[0].size
         to=Image.new('RGBA',(w*COT,h*((SO+COT-1)//COT)))
         for i,a in enumerate(fr): to.paste(a,(i%COT*w,i//COT*h))
-        to.save(os.path.join(L_,ten+'dong.webp'),quality=82,method=6)
+        to.save(os.path.join(L_,ten+'dong.webp'),quality=76 if ten=='ho' else 82,method=6) # long ho soi min, nen manh hon cho khoi phinh
         td=[json.load(open(f'{RA_}/{ten}{i}.json')) for i in range(SO)]; toado[ten]=td
         # anh tinh (o sanh, luc chua tai xong dai khung): khung gam vua, kem lop mat rieng chong khit
-        k=5; fr[k].resize((440,440),Image.LANCZOS).save(os.path.join(L_,'dau'+ten+'.webp'),quality=86,method=6)
+        k=5; fr[k].resize((440,440),Image.LANCZOS).save(os.path.join(L_,'dau'+ten+'.webp'),quality=82 if ten=='ho' else 86,method=6)
         m=np.zeros((440,440,3)); yy,xx=np.mgrid[0:440,0:440]
         mau=np.array((255,120,30) if ten=='rong' else (70,200,255),float)
         for ex,ey,er in td[k]['mat']:
@@ -163,7 +163,7 @@ def long_that(o,n,ham,ten='long',hat=1):  # moc long tren luoi o (he mo hinh), t
     VN/=np.linalg.norm(VN,axis=1)[:,None]+1e-9
     if (VN*(V-V.mean(0))).sum()<0: VN=-VN
     nr=VN[T[i,0]]*(1-u)+VN[T[i,1]]*u*(1-v)+VN[T[i,2]]*u*v; nr/=np.linalg.norm(nr,axis=1)[:,None]+1e-9
-    C_=mau_ho(p,ham); Ld=dai_long(p)*(.75+.5*g.random(n))
+    C_=mau_ho(p,ham); Ld=dai_long(p)*(.55+.9*g.random(n))
     # huong long: tu mui toa ra ngoai va ra sau
     fl=p-np.array((1.05,0,.04)); fl/=np.linalg.norm(fl,axis=1)[:,None]+1e-9
     tg=fl-nr*(fl*nr).sum(1)[:,None]; tg/=np.linalg.norm(tg,axis=1)[:,None]+1e-9
@@ -173,8 +173,10 @@ def long_that(o,n,ham,ten='long',hat=1):  # moc long tren luoi o (he mo hinh), t
     P=np.stack([p-nr*.004, p+d*(Ld*.40)[:,None], p+d*(Ld*.74)[:,None]+ru*.35, p+d*Ld[:,None]+tg*(Ld*.12)[:,None]+ru],1)
     # vuot thanh chum nhon: cac soi dai chum dau ve soi dan dau cua o luoi
     o_=np.floor(p/.05).astype(np.int64); key=(o_[:,0]*73856093)^(o_[:,1]*19349663)^(o_[:,2]*83492791); _,dau,nhom=np.unique(key,return_index=True,return_inverse=True)
-    chum=(mem(Ld,.06,.13)*.66)[:,None]; P[:,3]+=(P[dau[nhom],3]-P[:,3])*chum; P[:,2]+=(P[dau[nhom],2]-P[:,2])*chum*.6
-    r0=(.0021+.0008*np.clip(Ld/.2,0,1))[:,None]; R=r0*np.array((1.,.8,.5,.06))[None,:]
+    # long mem: chum rat nhe, ngon moi soi toe mot kieu
+    lech=g.normal(0,1,(n,3))*(Ld*.10)[:,None]; P[:,2]+=lech*.45; P[:,3]+=lech
+    chum=(mem(Ld,.07,.15)*.22)[:,None]; P[:,3]+=(P[dau[nhom],3]-P[:,3])*chum; P[:,2]+=(P[dau[nhom],2]-P[:,2])*chum*.6
+    r0=(.0018+.0004*np.clip(Ld/.2,0,1))[:,None]; R=r0*np.array((1.,.75,.42,.04))[None,:]
     C_=np.clip(C_*(.80+.40*g.random(n))[:,None],0,1)
     return P,R,C_
 def soi(ten,P,R,C_,M,rough=.45,sang=.16):
@@ -229,9 +231,9 @@ def ho_(t):
     # tai nho, cup ra hai ben
     G.ong([(-.06,.42,.52),(-.08,.52,.68),(-.14,.61,.81)],[.17,.12,.012],k=.05)
     G.el((.075,.51,.68),(.09,.06,.09),(-.5,0,0),k=.02,tru=True)
-    # rang cua ria long: cac mui nhon quanh ma, dai nhat ngang mat, thu dan ve cam
+    # bo long ma: khoi mem lien nhau, mui chi nhu nhe (nhon qua thi long xep tang nhu long vu)
     for (y0,z0),(y1,z1),r in(((.42,.40),(.66,.52),.09),((.46,.26),(.75,.34),.10),((.48,.13),(.83,.13),.11),((.50,.0),(.86,-.08),.115),((.48,-.12),(.79,-.27),.11),((.44,-.22),(.68,-.45),.11),((.38,-.28),(.54,-.59),.095),((.30,-.30),(.38,-.63),.075)):
-        G.ong([(-.12,y0-.08,z0),(-.06,(y0+y1)/2,(z0+z1)/2+.02),(-.10,y1,z1)],[r,r*.55,.006],k=.06)
+        G.ong([(-.12,y0-.08,z0),(-.06,(y0+y1)/2,(z0+z1)/2+.01),(-.11,y1-(y1-y0)*.22,z1-(z1-z0)*.22)],[r*1.08,r*.85,.040],k=.14)
     G.el((-.14,.40,.16),(.26,.26,.34),k=.12)
     # vom mieng: khoet duoi mom
     G.el((.66,0,-.50),(.52,.30,.27+lip*.0),(0,0,0),k=.035,tru=True)
@@ -254,7 +256,7 @@ def ho_(t):
         trong=((n[:,2]>.3)&(p[:,2]>-.44)&(p[:,0]>.1)&(np.abs(p[:,1])<.27))[:,None]; c=np.where(trong,lin(70,6,12),c)
         return np.concatenate([c,np.zeros((len(p),1))],1)
     oh=H.luoi('ham',dv,cham,mau2)
-    P,R,C_=long_that(o,260000,False,hat=1)
+    P,R,C_=long_that(o,340000,False,hat=1)
     n_=P[:,0]; aa=np.abs(n_[:,1]); m=~(((n_[:,2]<-.19+lip)&(n_[:,0]>.2)&(aa<.31))|((n_[:,0]>.88)&(n_[:,2]>-.07)&(aa<.15))|((da_giac(aa,n_[:,2],MAT_VIEN)>.5)&(n_[:,0]>.3))|(net(aa,n_[:,2],MAT_VIEN+MAT_VIEN[:1],[.016]*9)>.5)&(n_[:,0]>.3)); P,R,C_=P[m],R[m],C_[m]
     Ph,Rh,Ch=long_that(oh,36000,True,hat=2)
     n_=Ph[:,0]; m=~((n_[:,2]>-.43)&(n_[:,0]>.1)&(np.abs(n_[:,1])<.26)); Ph,Rh,Ch=Ph[m],Rh[m],Ch[m]
@@ -360,7 +362,8 @@ def dung_khung(ten,i):
 NHANH=float(os.environ.get('NHANH','1'))
 # khung may anh chung: hop bao cua khung khep va khung ha het
 bf=f'{RA_}/{VIEC}khung.json'
-if os.path.exists(bf): B=np.array(json.load(open(bf)))
+if VIEC=='ho': B=np.array((-1.0419,1.0452,-.9943,.8960)) # khung co dinh: doi bo long khong lam lech toa do mat, mom (LH_DIEM)
+elif os.path.exists(bf): B=np.array(json.load(open(bf)))
 else:
     dung_khung(VIEC,0); b0=dat_khung(VIEC,0); dung_khung(VIEC,SO-1); b1=dat_khung(VIEC,0)
     B=np.array((min(b0[0],b1[0]),max(b0[1],b1[1]),min(b0[2],b1[2]),max(b0[3],b1[3]))); json.dump(B.tolist(),open(bf,'w'))

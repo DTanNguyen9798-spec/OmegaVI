@@ -1,4 +1,4 @@
-// Ghep lop hinh tinh cho o sanh Rong Ho, Xoc Dia, Mini Poker, Cao Thap, Tha Bi, Dieu Gap Gio tu hinh da dung trong tro (khong can Blender).
+// Ghep lop hinh tinh cho o sanh Xoc Dia, Mini Poker, Cao Thap, Tha Bi, Dieu Gap Gio tu hinh da dung trong tro (khong can Blender). Rong Ho: longho_o.py.
 // Chay (tu thu muc goc): node assets/generated/nguon/o_sanhmoi.js . Can Node 22 tro len va Edge/Chrome (doi bang bien BROWSER), chay an.
 const http = require('http'), fs = require('fs'), path = require('path'), os = require('os'), { spawn } = require('child_process');
 const R = path.join(__dirname, '../../..'), ngu = ms => new Promise(r => setTimeout(r, ms));
@@ -8,11 +8,6 @@ async function ghep() {
   const to = (w, h) => { const e = document.createElement('canvas'); e.width = w; e.height = h; return e; };
   const ra = {}, xuat = (ten, w, h, ve, q = .86) => { const e = to(w, h); ve(e.getContext('2d')); ra[ten] = e.toDataURL('image/webp', q); };
   await document.fonts.load("700 38px 'Baloo 2'"); await document.fonts.load("800 30px 'Paytone One'");
-  // Rong Ho: hai dau kem mat sang
-  for (const [t, x] of [['rong', 4], ['ho', 296]]) {
-    const d = await tai('longho/dau' + t), m = await tai('longho/mat' + t), w = 340, h = w * d.height / d.width;
-    xuat('longho/o_' + t, 640, 640, c => { c.drawImage(d, x, 260 - h / 2, w, h); c.globalCompositeOperation = 'screen'; c.drawImage(m, x, 260 - h / 2, w, h); c.globalCompositeOperation = 'destination-in'; c.drawImage(d, x, 260 - h / 2, w, h); });
-  }
   // Xoc Dia: quan hai mat va bat dung vao cho lop cu
   const q = [await tai('xocdia/quando'), await tai('xocdia/quantrang')];
   [[173, 426, 100, 73, 0], [269, 416, 103, 55, 1], [374, 430, 96, 72, 1], [287, 396, 93, 69, 0]].forEach(([x, y, w, h, m], i) => xuat(`xocdia/o_q${i + 1}`, 640, 640, c => c.drawImage(q[m], x, y, w, h)));
