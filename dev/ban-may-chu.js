@@ -29,7 +29,7 @@ function taoBan({ audit, Err, pub, nay = Date.now, playerOf = () => null, vanDo 
     const t = nay();
     for (const [id, b] of ds) {
       if (t - b.luc > BAN_HET) ds.delete(id);
-      else for (const [i, g] of Object.entries(b.ghe)) if (t - g.luc > GHE_HET || t - b.luc > BAN_AN) delete b.ghe[i];
+      else for (const [i, g] of Object.entries(b.ghe)) if (t - g.luc > GHE_HET || t - b.luc > BAN_AN) { delete b.ghe[i]; boNuoc(b, i); }
     }
   }
   const lay = id => { don(); return typeof id === 'string' && ds.get(id) || loi(404, 'Bàn này không còn nữa.'); };
@@ -41,7 +41,7 @@ function taoBan({ audit, Err, pub, nay = Date.now, playerOf = () => null, vanDo 
   const tom = b => ({ ban: b.id, tro: b.tro, ten: B.TRO[b.tro].ten, nguoi: b.nguoi, ep: dangEp(b), ghe: B.TRO[b.tro].may.map(i => ({ i, ten: B.TRO[b.tro].ghe[i], qt: b.ghe[i]?.qt ?? null, tu: !!b.ghe[i]?.tu })) });
 
   // ----- Van do may chu giu -----
-  const cuaNguoi = (pid, tro) => [...ds.values()].filter(b => b.pid === pid && b.tro === tro && nay() - b.luc <= BAN_AN).sort((x, y) => y.luc - x.luc)[0];
+  const cuaNguoi = (pid, tro) => [...ds.values()].filter(b => b.pid === pid && b.tro === tro && nay() - b.luc <= BAN_AN).sort((x, y) => !!Object.keys(y.ghe).length - !!Object.keys(x.ghe).length || y.luc - x.luc)[0]; // ban co quan tri ngoi truoc, roi ban moi nhat: mo ban khac khong ne duoc
   const maVan = g => `${g.van}|${g.buoc}`;
   function dayLen(b, noc, la) { const thieu = B.dayLen(noc, la); b.loi = thieu.length ? `${thieu.map(B.ten).join(' ')} không còn trong nọc` : ''; }
   const nua = (ghe = null) => ({ id: null, kb: 'epbai', q: [], ...ghe });
@@ -139,7 +139,7 @@ function taoBan({ audit, Err, pub, nay = Date.now, playerOf = () => null, vanDo 
       if (ds.size >= TOI_DA) ds.delete([...ds].sort((x, y) => x[1].luc - y[1].luc)[0][0]);
       ds.set(ban, b = { id: ban, tro, ghe: {}, dat: null, rut: [], nuoc: null, nk: [] });
     }
-    b.luc = nay(); b.tt = tt; b.pid = c.body.may === true ? playerOf(c)?.id ?? null : null; tuoi(b);
+    b.luc = nay(); b.tt = tt; { const pid = c.body.may === true ? playerOf(c)?.id ?? null : null; if (pid !== b.pid) { Object.assign(b, { dat: null, nuoc: null, han: null, lg: null }); b.rut = []; } b.pid = pid; } tuoi(b); // doi cach giu van thi bo moi lenh cho: khong thi nguoi choi tat co may la doc duoc nuoc, bai quan tri da chon
     b.nguoi = typeof nguoi === 'string' && nguoi ? nguoi.slice(0, 40) : 'Khách';
     const noi = b.tt.noi; if (typeof noi === 'string' && noi && b.nk.at(-1) !== noi.slice(0, 120)) b.nk = [...b.nk, noi.slice(0, 120)].slice(-30);
     if (b.pid) { // van may chu giu: lenh ap ngay trong van, trinh duyet chi can biet khi nao di tiep
@@ -166,12 +166,12 @@ function taoBan({ audit, Err, pub, nay = Date.now, playerOf = () => null, vanDo 
     if (i !== null) { b.ghe[i].luc = nay(); return { ghe: i }; }
     i = t.may.find(k => !b.ghe[k]);
     if (i === undefined) loi(409, 'Các máy trong phòng đã đầy.');
-    for (const x of ds.values()) { const k = gheCua(x, ai); if (k !== null) delete x.ghe[k]; } // moi nguoi mot ghe
+    for (const x of ds.values()) { const k = gheCua(x, ai); if (k !== null) { delete x.ghe[k]; boNuoc(x, k); } } // moi nguoi mot ghe
     b.ghe[i] = { qt: ai, luc: nay(), tu: !!t.danh };
     audit(ai, 'Vào bàn (DEV)', `${noiBan(b)}: ghế ${t.ghe[i]}`);
     return { ghe: i };
   }
-  const boNuoc = (b, i) => { if (b.nuoc?.ghe === i) b.nuoc = null; delete b.lg?.ghe[i]; };
+  function boNuoc(b, i) { if (b.nuoc?.ghe === +i) b.nuoc = null; delete b.lg?.ghe[i]; }
   function ra(c) {
     const b = lay(c.body.ban), i = gheCua(b, c.admin.name);
     if (i !== null) { delete b.ghe[i]; boNuoc(b, i); }

@@ -154,6 +154,8 @@ Vào bàn là ngồi vào một ghế máy còn trống và xem được bài m�
 - **Lá sắp ra:** chọn lá bốc, lá rút, lá lật kế tiếp (Phỏm, Xì Dách, Poker Đổi Bài, Cao Thấp, Baccarat).
 - Xì Dách, Bài Cào và các trò có nhà cái: nhà cái đánh theo luật cố định nên chỉ xem và chỉnh bài.
 
+Ván ép không vào thống kê, nhưng chip thua thật nên vẫn tính vào giới hạn cược và giới hạn thua của người chơi.
+
 Bàn bị ép hiện chữ **BÀN ĐANG ÉP BÀI**. Ván có nước do quản trị chọn cũng tính là ván bị ép: chip vẫn cộng trừ như thường, nhưng ván không vào lịch sử, thống kê và việc học của máy. Để cả hai cửa sổ hiện trên màn hình: trò bài chạy ở cửa sổ sảnh.
 
 ### Giới thiệu, hoa hồng và đầu tư mô phỏng (chỉ DEV, bằng chip)

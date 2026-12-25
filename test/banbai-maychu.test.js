@@ -248,3 +248,11 @@ test('lenh cua nguoi choi bi tu choi thi la quan tri da chon va bo bai da xep co
   await m.qt('rut', 'pokerdoi', { la: [la] }); await sai(m.buoc('pokerdoi', 'doi', { giu: [0, 2, 1, 1, 1] })); r = await m.buoc('pokerdoi', 'doi', { giu: [0, 1, 1, 1, 1] }); assert.deepEqual(r.kq.live.c[0], la);
   await m.vao('baicao'); await m.qt('dat', 'baicao', { ghe: { 1: { mau: 'batay' } } }); await sai(m.choi('baicao', { muc: 100, camKet: 'a'.repeat(64) })); r = await m.choi('baicao', { muc: 100 }); assert.equal(r.kb, 'epbai');
 });
+
+test('nguoi choi tat co may giu van, hay mo ban khac, deu khong doc duoc va khong ne duoc lenh quan tri da chon', async t => {
+  const m = await mo(t), ban = 'may00001-baicao', ck = (await m.goi('POST', 'login', { name: 'nguoi_1', pass: 'mat-khau-thu-1' })).ck, nhip = (b, may) => m.goi('POST', 'dev/ban/nhip', { ban: b, tro: 'baicao', tt: {}, may, nguoi: 'nguoi_1' }, ck);
+  await m.vao('baicao'); await m.qt('dat', 'baicao', { ghe: { 1: { mau: 'batay' } } });
+  await nhip('may00002-baicao', true); assert.equal((await m.choi('baicao', { muc: 100 })).kb, 'epbai', 'ban moi hon khong che duoc ban co quan tri');
+  await m.qt('dat', 'baicao', { ghe: { 1: { mau: 'batay' } } }); await nhip(ban, false);
+  const r = await m.goi('POST', 'dev/ban/lay', { ban, loai: 'chia' }, ck); assert.ok(!r.json.dat, JSON.stringify(r.json));
+});
