@@ -18,16 +18,17 @@ async function layCamKet(van) {
   ve();
 }
 // Trang /toi doc khoa nay de doi chieu cam ket may nay da thay voi bien lai
-function nhoCamKet(k) {
+function nhoCamKet(k, ai) {
   try {
-    const ma = `live:${BAN}:${k.van}`, { [ma]: _, ...cu } = JSON.parse(localStorage.getItem('ov_camket')) ?? {};
+    const ma = `live:${BAN}:${k.van}:${ai}`, { [ma]: _, ...cu } = JSON.parse(localStorage.getItem('ov_camket')) ?? {};
     localStorage.setItem('ov_camket', JSON.stringify(Object.fromEntries([...Object.entries(cu), [ma, { c: k.ck, h: k.hat }]].slice(-300))));
   } catch { }
 }
 async function dat(cua) {
   const k = K; if (S.pha !== 'dat' || k.van !== S.van || !k.xong) return;
   if (!k.ck) k.mu = true;
-  if (await gui('live/dat', { ban: BAN, van: k.van, ma: crypto.randomUUID(), cua: { [cua]: muc }, ...(k.ck && { camKet: k.ck, hatKhach: k.hat }) }) && k.ck) nhoCamKet(k);
+  const ai = uid; // tai khoan luc bam
+  if (await gui('live/dat', { ban: BAN, van: k.van, ma: crypto.randomUUID(), cua: { [cua]: muc }, ...(k.ck && { camKet: k.ck, hatKhach: k.hat }) }) && k.ck) nhoCamKet(k, ai);
 }
 const PHA = { noi: 'Đang nối…', dat: 'Mời đặt cược', khoa: 'Đã khóa cược', mo: 'Mở kết quả', nghi: 'Đang mở ván mới' };
 function ve() {

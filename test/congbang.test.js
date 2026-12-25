@@ -231,9 +231,9 @@ test('ban VIP: trang gui kem cam ket dang hien va hat, bien lai ghi da nhan cam 
   const p = trangVip((d, than) => a.goi(than ? 'POST' : 'GET', d, than)); await p.cho();
   p.sk('chup', { ...CHUP, van: b.van }); p.sk('toi', { uid: a.id, chip: 5000, cua: {}, dat: 0 });
   for (let i = 0; i < 50 && p.nut.d.disabled; i++) await p.cho(10);
-  const ck = p.$('ck').textContent, ma = `live:longho-vip:${b.van}`; assert.match(ck, /^[0-9a-f]{64}$/); assert.ok(p.$('ckNgan').textContent.startsWith(ck.slice(0, 12)));
+  const ck = p.$('ck').textContent, van = `live:longho-vip:${b.van}`, ma = `${van}:${a.id}`; assert.match(ck, /^[0-9a-f]{64}$/); assert.ok(p.$('ckNgan').textContent.startsWith(ck.slice(0, 12)));
   p.nut.d.onclick(); for (let i = 0; i < 50 && !p.nho()[ma]; i++) await p.cho(10);
-  let v; for (let i = 0; i < 300 && !(v = (await a.goi('GET', 'bienlai/mot?van=' + ma)).json.congBang)?.hat; i++) await p.cho(10);
+  let v; for (let i = 0; i < 300 && !(v = (await a.goi('GET', 'bienlai/mot?van=' + van)).json.congBang)?.hat; i++) await p.cho(10);
   assert.equal(v.thay, true); assert.equal(v.camKet, ck); assert.equal(v.trangThai, 'kiem_duoc'); assert.match(v.hatCuaBan, /^[0-9a-f]{32}$/); tinhLai(v);
   assert.deepEqual(p.nho(), { [ma]: { c: ck, h: v.hatCuaBan } });
 });
@@ -250,7 +250,7 @@ test('ban VIP: qua van moi khi dang lay cam ket hay dang gui, khong dung cam ket
   // Lenh cua van 2 tra loi khi trang da o van 3
   p.sk('van', { van: 3, con: 9000 }); p.sk('toi', { van: 3, chip: 50, cua: {}, dat: 0 }); dat[0].tra({ van: 2, chip: 7, cua: { d: 100 }, dat: 100 }); dat[1].tra({ error: 'Đã khóa cược, đợi ván sau.' }, 409); await p.cho();
   assert.equal(p.$('chip').textContent, '50'); assert.equal(p.nut.d.querySelector().textContent, ''); assert.equal(p.bao.at(-1), 'Đã khóa cược, đợi ván sau.');
-  assert.deepEqual(p.nho(), { 'live:longho-vip:2': { c: 'b'.repeat(64), h: dat[0].b.hatKhach } });
+  assert.deepEqual(p.nho(), { 'live:longho-vip:2:0': { c: 'b'.repeat(64), h: dat[0].b.hatKhach } });
   hoi[2].tra({ van: 3, camKet: 'c'.repeat(64) }); await p.cho(); p.nut.t.onclick(); assert.equal(dat[2].b.camKet, 'c'.repeat(64)); assert.notEqual(dat[2].b.hatKhach, dat[0].b.hatKhach);
 });
 
@@ -264,7 +264,7 @@ test('ban VIP: khong lay duoc cam ket thi bao, van dat duoc, khong nhan la da th
   ck = null; p.sk('van', { van: 2, con: 9000 }); await p.cho(5); ck = { van: 2, camKet: 'b'.repeat(64) }; await p.cho(80);
   p.kho.set('ov_camket', JSON.stringify(Object.fromEntries(Array.from({ length: 300 }, (_, i) => ['cu-' + i, { c: '', h: '' }]))));
   p.nut.d.onclick(); await p.cho(); assert.equal(dat[2].camKet, 'b'.repeat(64));
-  const n = Object.keys(p.nho()); assert.equal(n.length, 300); assert.equal(n[0], 'cu-1'); assert.equal(n.at(-1), 'live:longho-vip:2');
+  const n = Object.keys(p.nho()); assert.equal(n.length, 300); assert.equal(n[0], 'cu-1'); assert.equal(n.at(-1), 'live:longho-vip:2:0');
   p.kho.set('ov_camket', '{hong'); p.nut.d.onclick(); await p.cho(); assert.equal(dat.length, 4); assert.equal(p.kho.get('ov_camket'), '{hong');
 });
 
@@ -307,7 +307,7 @@ test('DEV: qua /api/live/dat, hai may xoa cuoc roi dat lai, may bi tu choi: /toi
   const may = () => {
     const kho = {}, window = { fetch: async (u, o) => { const r = await p.goi(o?.method ?? 'GET', u.replace(/^\/api\//, ''), o?.body && JSON.parse(o.body)); return { status: r.status, json: async () => r.json }; } };
     new Function('window', 'localStorage', 'document', 'w', 'han', 'crypto', doan)(window, { getItem: k => kho[k] ?? null, setItem: (k, v) => { kho[k] = v; } }, {}, { live: {} }, () => ({}), require('node:crypto').webcrypto);
-    return { dat: async (van, so) => (await window.fetch('/api/live/dat', { method: 'POST', body: JSON.stringify({ uid: p.id, ban: 'longho', van, ma: require('node:crypto').randomUUID(), cua: { d: so } }) })).status, luu: van => JSON.parse(kho.ov_camket ?? '{}')['live:longho:' + van] };
+    return { dat: async (van, so) => (await window.fetch('/api/live/dat', { method: 'POST', body: JSON.stringify({ uid: p.id, ban: 'longho', van, ma: require('node:crypto').randomUUID(), cua: { d: so } }) })).status, luu: van => JSON.parse(kho.ov_camket ?? '{}')[`live:longho:${van}:${p.id}`] };
   };
   const chip = () => app.q('SELECT chip FROM lv_vi WHERE pid = ?').get(p.id).chip, A = may(), B = may(), C = may();
   for (let i = 0; i < 1500 && !(b.pha === 'dat' && b.den - Date.now() > 3000); i++) await cho(10); const van = b.van;

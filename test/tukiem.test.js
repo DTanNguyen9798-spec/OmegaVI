@@ -3,8 +3,8 @@ const test = require('node:test'), assert = require('node:assert'), http = requi
 const { taoDev } = require('../dev.js'), { taoBienLai } = require('../dev/bienlai.js'), { bam, soThu } = require('../congbang.js'), T = require('../congbang-tinh.js'), { GOI } = require('../tinhlai.js'), { LUAT, NHIEU, hopLuat } = require('../choi.js');
 const doc = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
 
-async function mo(t) {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'omegavi-tk-')), app = taoDev({ dir, limits: { register: 1000 } });
+async function mo(t, them) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'omegavi-tk-')), app = taoDev({ dir, limits: { register: 1000 }, ...them });
   await new Promise(r => app.server.listen(0, '127.0.0.1', r));
   const port = app.server.address().port, origin = `http://127.0.0.1:${port}`;
   t.after(async () => { await app.close(); fs.rmSync(dir, { recursive: true, force: true }); });
@@ -15,7 +15,11 @@ async function mo(t) {
   const r = await goi('POST', 'register', { name: 'tu_kiem', pass: 'mat-khau-thu-1' }), id = r.json.user.id;
   app.q("UPDATE players SET w = json_set(w, '$.chip', 1000000) WHERE id = ?").run(id);
   const lay = async (p, o = {}) => { const x = await goi(o.method || 'GET', p.replace(/^\/?api\//, ''), o.body && JSON.parse(o.body), r.ck); return { ok: x.status === 200, status: x.status, json: async () => x.json }; };
-  return { app, id, lay, goi: (m, p, b) => goi(m, p, b, r.ck) };
+  const nguoi = async name => { // them mot tai khoan tren cung may chu
+    const x = await goi('POST', 'register', { name, pass: 'mat-khau-thu-1' });
+    return { id: x.json.user.id, ck: x.ck, lay: async (p, o = {}) => { const y = await goi(o.method || 'GET', p.replace(/^\/?api\//, ''), o.body && JSON.parse(o.body), x.ck); return { ok: y.status === 200, status: y.status, json: async () => y.json }; } };
+  };
+  return { app, id, lay, ck: r.ck, port, nguoi, goi: (m, p, b) => goi(m, p, b, r.ck) };
 }
 const khoNho = () => { const m = new Map(); return { getItem: k => m.get(k) ?? null, setItem: (k, v) => { m.set(k, String(v)); }, removeItem: k => m.delete(k), doc: () => JSON.parse(m.get('ov_camket') ?? '{}') }; };
 
@@ -98,11 +102,53 @@ test('Casino Live: luu theo live:<ban>:<van>; lenh them bi tu choi thi tra lai b
   const { lay } = await mo(t), kho = khoNho(); let st = 200;
   const gia = async (p, o) => p.startsWith('/api/congbang/live') ? { ok: true, status: 200, json: async () => ({ van: 5, camKet: 'ck' }) } : p === '/api/live/dat' ? { ok: st === 200, status: st, json: async () => ({}) } : lay(p, o);
   const s1 = await sanh(gia, kho), dat = s => s.L("fetch('/api/live/dat', { body: JSON.stringify({ ban: 'sicbo', van: 5, cua: { tai: 10 } }) })");
-  await dat(s1); const cu = kho.doc(); assert.deepEqual(Object.keys(cu), ['live:sicbo:5']); assert.equal(cu['live:sicbo:5'].c, 'ck');
+  await dat(s1); const cu = kho.doc(); assert.deepEqual(Object.keys(cu), ['live:sicbo:5:undefined']); assert.equal(cu['live:sicbo:5:undefined'].c, 'ck'); assert.equal(cu['live:sicbo:5:undefined'].x, undefined);
   const s2 = await sanh(gia, kho); st = 403; await dat(s2); assert.deepEqual(kho.doc(), cu); // tai lai trang: hat moi
   st = 200; await dat(s2); assert.notDeepEqual(kho.doc(), cu);
-  const l = cu['live:sicbo:5'], b = c => ({ live: true, congBang: { trangThai: 'kiem_duoc', camKet: 'ck', hatCuaBan: l.h, hatKhach: `${l.h}.khac`, ...c } });
+  const l = cu['live:sicbo:5:undefined'], b = c => ({ live: true, congBang: { trangThai: 'kiem_duoc', camKet: 'ck', hatCuaBan: l.h, hatKhach: `${l.h}.khac`, ...c } });
   assert.equal(T.doiChieu(l, b()), 'khop'); assert.equal(T.doiChieu(l, b({ hatCuaBan: 'x' })), 'khac'); assert.equal(T.doiChieu(l, b({ trangThai: 'ep' })), null);
+});
+
+// Ban Long Ho that: moi nguoi co chip o ban va mot kenh nghe; dat(may, nguoi) dat o van dang nhan cuoc
+async function banLive(t) {
+  const m = await mo(t, { live: { nhip: { dat: 4000, khoa: 10, xem: 60, dien: .05, gom: 10 } } }), b = m.app.casino.ban.longho, cho = ms => new Promise(r => setTimeout(r, ms));
+  const vao = async p => {
+    m.app.q('INSERT INTO lv_vi(pid, chip, nap) VALUES(?, 10000, 10000)').run(p.id);
+    await new Promise(ok => { const r = http.get({ host: '127.0.0.1', port: m.port, path: '/api/live/nghe?ban=longho', agent: false, headers: { cookie: p.ck } }, s => { s.on('data', ok); s.on('error', () => {}); }); r.on('error', () => {}); t.after(() => r.destroy()); });
+  };
+  const moVan = async () => { for (let i = 0; i < 1500 && !(b.pha === 'dat' && b.den - Date.now() > 3000); i++) await cho(10); return b.van; };
+  const dat = async (may, p, van, lenh = crypto.randomUUID()) => { may.L('globalThis').lenhThu = JSON.stringify({ uid: p.id, ban: 'longho', van, ma: lenh, cua: { d: 100 } }); return (await may.L("fetch('/api/live/dat', { method: 'POST', body: lenhThu })")).status; };
+  const moHat = async (p, van) => { for (let i = 0; i < 1500; i++) { if ((await (await p.lay(`/api/bienlai/mot?van=live:longho:${van}`)).json()).congBang?.hat) return; await cho(10); } assert.fail('chua mo hat'); };
+  return { ...m, vao, moVan, dat, moHat };
+}
+// Duong lenh dat Casino Live bi cat: 'di' chua toi may chu, 've' may chu nhan roi nhung mat cau tra loi
+const cat = (lay, kieu) => async (p, o) => { if (p !== '/api/live/dat') return lay(p, o); if (kieu() === 'di') throw new Error('mat mang'); const r = await lay(p, o); if (kieu() === 've') throw new Error('mat mang'); return r; };
+
+test('Casino Live: lenh mat mang truoc khi toi may chu, may khac cung tai khoan dat van do: khong bao oan la khong khop', async t => {
+  const s = await banLive(t), p = { id: s.id, ck: s.ck, lay: s.lay }; await s.vao(p);
+  const khoA = khoNho(), khoB = khoNho(), khoC = khoNho(); let kieu = 'di';
+  const A = await sanh(cat(p.lay, () => kieu), khoA), B = await sanh(p.lay, khoB), C = await sanh(cat(p.lay, () => kieu), khoC), van = await s.moVan(), khoa = `live:longho:${van}:${p.id}`;
+  await assert.rejects(s.dat(A, p, van)); assert.equal(khoA.doc()[khoa].x, 1, 'chua xac nhan');
+  assert.equal(await s.dat(B, p, van), 200); assert.equal(khoB.doc()[khoa].x, undefined);
+  // May C: mat cau tra loi roi gui lai cung ma thi duoc xac nhan
+  const lenh = crypto.randomUUID(); kieu = 've'; await assert.rejects(s.dat(C, p, van, lenh)); assert.equal(khoC.doc()[khoa].x, 1);
+  kieu = ''; assert.equal(await s.dat(C, p, van, lenh), 200); assert.equal(khoC.doc()[khoa].x, undefined);
+  // Tai lai may B roi dat them ma mat mang: muc da xac nhan giu nguyen
+  const daNhan = khoB.doc()[khoa]; await assert.rejects(s.dat(await sanh(cat(p.lay, () => 'di'), khoB), p, van)); assert.deepEqual(khoB.doc()[khoa], daNhan);
+  await s.moHat(p, van);
+  const xem = async kho => (await trangToi(p.lay, kho))(0);
+  let chu = await xem(khoA); assert.ok(chu.includes(KHONG), chu); assert.ok(!chu.includes(KHAC)); assert.ok(!chu.includes(KHOP));
+  for (const k of [khoB, khoC]) { chu = await xem(k); assert.ok(chu.includes(KHOP), chu); }
+  const cu = khoNho(); cu.setItem('ov_camket', JSON.stringify({ [`live:longho:${van}`]: daNhan })); assert.ok((await xem(cu)).includes(KHOP), 'muc ghi truoc khi khoa co uid van doc duoc');
+});
+
+test('Casino Live: hai tai khoan lan luot dat cung van tren mot trinh duyet co tai lai trang: moi nguoi doi chieu dung hat cua minh', async t => {
+  const s = await banLive(t), p = { id: s.id, ck: s.ck, lay: s.lay }, q = await s.nguoi('nguoi_hai'), kho = khoNho(); await s.vao(p); await s.vao(q);
+  const van = await s.moVan();
+  assert.equal(await s.dat(await sanh(p.lay, kho), p, van), 200);
+  assert.equal(await s.dat(await sanh(q.lay, kho), q, van), 200);
+  await s.moHat(q, van);
+  for (const x of [p, q]) { const chu = await (await trangToi(x.lay, kho))(0); assert.ok(chu.includes(KHOP), chu); assert.ok(!chu.includes(KHAC)); }
 });
 
 // ----- Duong bien lai -----

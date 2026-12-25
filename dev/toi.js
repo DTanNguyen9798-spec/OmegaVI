@@ -97,7 +97,8 @@
     if (b.cat) them(`Ván dài ${vi(b.soBuoc)} lượt: phần sổ cái và phần cược chỉ liệt kê ${b.buoc.length} lượt đầu. Tổng tiền ở trên tính đủ cả ván.`, 'mo');
     // Tro nhieu buoc luu theo ma cua lenh mo van, la buoc dau
     let kho; try { kho = JSON.parse(localStorage.getItem('ov_camket')); } catch { }
-    const luu = kho?.[b.van] ?? kho?.[b.buoc[0]?.ma], dc = T.doiChieu(luu, b);
+    // Casino Live: khoa kem uid (muc cu khong co uid van doc duoc). x: may chu chua xac nhan da nhan hat nay, khong doi chieu
+    const luu = (b.live ? kho?.[`${b.van}:${toi.uid}`] : null) ?? kho?.[b.van] ?? kho?.[b.buoc[0]?.ma], dc = T.doiChieu(luu?.x ? null : luu, b);
     if (dc) o.append(tao('div', ...DOI[dc]));
     if (dc === 'khac') o.append(ma2('Cam kết máy này đã lưu lúc đặt', luu.c), ma2('Hạt máy này đã lưu lúc đặt', luu.h));
     if (c.camKet) {
