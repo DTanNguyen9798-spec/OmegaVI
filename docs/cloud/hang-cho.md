@@ -51,13 +51,14 @@ C. Các trò còn lại: đối chiếu đặc tả và dựng hình mới, mỗ
 8. Phân quyền kiểu ERP (chủ dự án giao 25/12): Chủ tự tạo, sửa vai trò và tick từng quyền (xem, sửa, duyệt) cho mỗi mục của trang quản trị; gán vai trò cho tài khoản. Máy chủ chặn theo đúng quyền đó (không chỉ ẩn nút), mục chưa khai quyền thì chỉ Chủ; chỉ Chủ chỉnh được phân quyền; bốn vai đang có giữ nguyên quyền làm mặc định; ghi nhật ký mọi lần đổi; agent khác review trước khi push.
 
 ## Sẵn sàng (làm từ trên xuống)
-**Ca `ca-2512-0515` dừng 25/12 khoảng 15:10 giờ VN.** Đã đi hết năm bước của luật:
-1. Test đỏ, nhánh dở: đã gộp hết phần dở của `ca-2412-1915` và sáu bản vá đợt hình; cả bộ test đạt.
-2. Nạp việc: làm Săn Thủy Quái (đủ 15 trò ưu tiên), gộp mã nút Quay, ghế Liêng và báo Sâm ở bàn quản trị (DEV), Rồng Biển Mây, hình nhỏ cho sảnh điện thoại.
-3. Soi giao diện: 45 trò ở LIVE và DEV, ba cỡ màn, và năm bàn Casino Live: không lỗi. 17 thứ tiếng ở các màn mới: 472 lỗi chữ còn 0.
-4. Review bởi agent khác người viết: phân quyền, Sâm Lốc, Mậu Binh, Baccarat và Casino Live, ghế Liêng, bắn cá; lỗi tìm ra đã sửa kèm test.
-5. Test, tài liệu: bộ thử ăn gian đủ 45 trò, máy chủ DEV 243 chặn, 0 lọt; tài liệu đã theo số mới.
-Việc dưới đây chưa làm được vì cần chủ dự án hoặc cần máy thật.
+**Ca `ca-2512-1016` dừng 25/12 khoảng 21:00 giờ VN.** Đã đi hết năm bước của luật:
+1. Test đỏ, nhánh dở: không còn nhánh bàn giao có commit mới chưa gộp; test chập chờn `khoidonglai` đã sửa trong test; cả bộ 1.419 test đạt, sau đợt sửa cuối 1.423/1.423.
+2. Nạp việc: A đến F, cấp máy Sâm Lốc, sao lưu nơi thứ hai, khiếu nại ván, tự ngừng trò lệch, tài liệu luật và toán.
+3. Soi giao diện 45 trò, LIVE và DEV, ba cỡ màn; đo tốc độ và tải máy chủ.
+4. Review bởi agent khác người viết cho các phần đụng chip, đăng nhập, phân quyền, dữ liệu cá nhân, kể cả hai phần cũ chưa ai review.
+5. Thêm test phiên đăng nhập và quyền; tài liệu theo code.
+Việc còn lại đều cần chủ dự án (xem "Chờ bạn", tiền thật, đưa lên mạng, diễn tập trên dữ liệu thật) hoặc máy, điện thoại thật.
+Còn biết mà chưa làm: nút dưới 40px ở ô Keno, lá bài Phỏm và Mậu Binh, ô Leo Tháp (phải đổi thiết kế, chờ chủ dự án xem); hai ảnh rồng phượng chiếm khoảng 30% dung lượng sảnh (thử tải muộn thì mất hình ở trang đầu nên không áp dụng).
 
 **Việc tối 25/12 (A đến F): XONG cả (ca `ca-2512-1016`, 25/12),** xem "Đã xong". Chờ chủ dự án xem hình hổ, bàn Phỏm mới.
 
