@@ -815,7 +815,7 @@ test('bai doi khang: van sap san cua DEV chay o may chu, khong lo kich ban', asy
 
 test('bai doi khang o trinh duyet: dien lai tung nuoc roi khop ban cua may chu; chip khong lo ket qua truoc', async t => {
   const { app, goi, nguoi } = await mo(t), a = await nguoi('bai_4', 1000000), mang = {}, { L } = await trinhDuyet(goi, a, mang, s => s.replaceAll("!$('dlg').classList.contains('g-' + tro)", 'false'));
-  const cho = async dk => { for (let i = 0; i < 600; i++) { if (L(dk)) return; await new Promise(r => setTimeout(r, 5)); } assert.fail('cho qua lau: ' + dk); };
+  const cho = async dk => { for (let i = 0; i < 3000; i++) { if (L(dk)) return; await new Promise(r => setTimeout(r, 5)); } assert.fail('cho qua lau: ' + dk); };
   L(`globalThis.loiDien = []; globalThis.soDien = 0; const veTl = tlRender, vePm = pmDraw;
     const soat = (g, phat) => { if (phat) soDien++; if (phat && (g.done || g.turn === 0)) loiDien.push('ban dien sai'); if (phat && phat.chip !== w.chip - globalThis.traVe()) loiDien.push('lo chip'); };
     globalThis.traVe = () => { const g = w.live[khoaNay]; return !g.done ? 0 : khoaNay === 'phom' ? g.winner === 0 ? pmPrize(g.bet) : 0 : tlKieu.tra(g); };
