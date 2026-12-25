@@ -156,7 +156,7 @@ const TILE = (() => {
       } else if (loai === 'hu') {
         if (!moiTro().includes(id)) return 'Không có trò này.';
         if (!hopHu(v)) return `${tenTro(id)}: hũ cần 1/N với N từ 10 đến 10.000.000, thưởng từ 1 đến 100.000 lần mức đặt, đều là số nguyên.`;
-        if (v.bat && CAM_HU.includes(id)) return `${tenTro(id)}: tạm không bật hũ, vì chưa đo được người chơi giỏi thu về dưới 100%.`;
+        if (v.bat && CAM_HU.includes(id)) return `${tenTro(id)}: tạm không bật hũ, vì chưa đo tỉ lệ thu về khi có thêm hũ.`;
         if (v.bat && !hu[id]) { const [a, b] = traGoc(id).map(x => x + v.x / v.n); return `${tenTro(id)}: tính cả hũ thì tỉ lệ trả là ${a === b ? phan(a) : `${phan(a)} đến ${phan(b)}`}, phải nằm trong ${phan(KHOANG[0])} đến ${phan(KHOANG[1])}.`; }
       }
     }

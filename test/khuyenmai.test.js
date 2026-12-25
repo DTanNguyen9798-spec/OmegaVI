@@ -156,3 +156,9 @@ test('mã gán từ trước: đang tự khóa cược thì ẩn khỏi trang Đ
   m.app.q('UPDATE gh SET khoa = ?').run(Date.now() - 1);
   assert.deepEqual(await cua(a), [[maA], false]); assert.equal((await a.doi(maA)).status, 200);
 });
+
+test('vai được xem Sự kiện và Phát chip không thấy mã khuyến mãi đại lý còn dùng được', async t => {
+  const m = await mo(t), { a, con, q, bo } = await dung(m), k = await a.post('dl/tao', { bo, so: 1, luot: 2 }); assert.equal(k.status, 200, k.chu);
+  const [ma] = k.j.ds; assert.equal((await con.doi(ma)).status, 200);
+  for (const u of ['admin/qt/sukien', 'admin/phat/bc']) { const r = await q.get(u); assert.equal(r.status, 200, u); assert.ok(!r.chu.includes(ma), u); assert.match(r.chu, /km-\*/, u); }
+});

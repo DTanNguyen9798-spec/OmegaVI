@@ -46,7 +46,7 @@ const MAC_DINH = {
   quanly: 'tongquan.xem nguoi.xem nguoi.sua sodu.sua nghi.xem sukien.xem sukien.sua tro.xem tro.sua mon.xem mon.sua qc.xem qc.sua may.xem may.sua tile.xem them.xem sanh.xem phao.xem baocao.xem nhatky.xem canhbao.xem',
 };
 // Viec nay trong nhat ky chi tra cho Chu: noi ve muc ma vai khac khong xem duoc. Che luc doc, nhat ky van ghi du
-const NHAT_KY_CHU = ['Tạo vai trò', 'Sửa vai trò', 'Đưa vai trò về mặc định', 'Xóa vai trò'];
+const NHAT_KY_CHU = ['Tạo vai trò', 'Sửa vai trò', 'Đưa vai trò về mặc định', 'Xóa vai trò', 'Tạo quản trị', 'Đổi vai trò quản trị', 'Đặt lại mật khẩu quản trị', 'Đăng xuất mọi máy của quản trị'];
 const ngan = duong => duong.replace('/api/admin/', '');
 
 // Ten vai tro: vai co san, va vai Chu tu tao (bang vai_tro)
@@ -54,7 +54,8 @@ const tenVai = (q, vai) => Object.hasOwn(VAI, vai) ? VAI[vai] : q('SELECT ten FR
 const cacVai = q => ({ ...VAI, ...Object.fromEntries(q('SELECT ma, ten FROM vai_tro ORDER BY id').all().filter(r => !Object.hasOwn(VAI, r.ma)).map(r => [r.ma, r.ten])) });
 const khoaTen = ten => ten.normalize('NFD').replace(/\p{M}/gu, '').replace(/[đĐ]/g, 'd').toLowerCase().replace(/[^a-z0-9]/g, ''); // chi con chu va so khong dau: "Chu", "Chủ.", "quan ly" deu trung vai co san (ma vai co san cung o dang nay)
 const TEN_VAI = /^[a-zA-ZÀ-ÃÈ-ÊÌÍÒ-ÕÙÚÝà-ãè-êìíò-õùúýĂăĐđĨĩŨũƠơƯưẠ-ỹ0-9 .,()&+/-]{2,30}$/; // chu Viet va vai dau cau: khong the dat ten bang chu trong giong nhu nhung khac ma
-const timVai = (q, s) => Object.hasOwn(VAI, s) ? s : q('SELECT ma, ten FROM vai_tro').all().find(r => r.ma === s || khoaTen(s) && khoaTen(r.ten) === khoaTen(s))?.ma; // dong lenh --vai-tro: ma hoac ten vai
+const nhinTen = ten => khoaTen(ten).replace(/[l1]/g, 'i').replace(/0/g, 'o'); // chu nhin giong nhau: "Quản Iý", "Quản 1ý" trung "Quản lý"
+const timVai = (q, s) => Object.hasOwn(VAI, s) ? s : Object.keys(VAI).find(k => khoaTen(VAI[k]) === khoaTen(s)) ?? q('SELECT ma, ten FROM vai_tro').all().find(r => r.ma === s || khoaTen(s) && khoaTen(r.ten) === khoaTen(s))?.ma; // dong lenh --vai-tro: ma hoac ten vai
 const taoBang = db => db.exec('CREATE TABLE IF NOT EXISTS vai_tro(id INTEGER PRIMARY KEY AUTOINCREMENT, ma TEXT NOT NULL UNIQUE, ten TEXT NOT NULL, khoa TEXT NOT NULL UNIQUE, quyen TEXT, ver INTEGER NOT NULL, luc INTEGER NOT NULL)'); // quyen NULL: vai co san dang theo mac dinh
 
 // Mot bang quyen: phan LIVE o tren, cong phan cua DEV (dev/phanquyen-dev.js) khi co
@@ -134,7 +135,8 @@ function tao({ MUC: mucThem = [], AI_CUNG: cungThem = [], NHAT_KY_CHU: nkThem = 
       'POST /api/admin/pt/vaitro': admin(c => {
         const moi = c.body.ma === undefined, v = moi ? { ma: `vt_${crypto.randomBytes(6).toString('hex')}`, cu: new Set() } : layVai(c), lydo = reason(c), quyen = docQuyen(c.body.quyen), ten = !moi && coSan(v.ma) ? v.ten : docTen(c.body.ten);
         if (moi && q('SELECT COUNT(*) n FROM vai_tro').get().n >= 50) bad('Đã có quá nhiều vai trò, hãy xóa bớt.');
-        if (!coSan(v.ma) && (Object.hasOwn(VAI, khoaTen(ten)) || Object.entries(cacVai(q)).some(([ma, t]) => ma !== v.ma && khoaTen(t) === khoaTen(ten)))) bad('Đã có vai trò tên này.', 409);
+        if (!coSan(v.ma) && ([...Object.keys(VAI), ...Object.entries(cacVai(q)).filter(([ma]) => ma !== v.ma).map(([, t]) => t)].some(t => nhinTen(t) === nhinTen(ten)))) bad('Đã có vai trò tên này.', 409);
+        if (!coSan(v.ma) && /^chu(?![a-z])/.test(ten.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase())) bad('Tên vai trò không được bắt đầu bằng chữ Chủ.', 409);
         luu(v.ma, ten, quyen); ghi(c, moi ? 'Tạo vai trò' : 'Sửa vai trò', v.ma, ten, v.ten ?? ten, v.cu, quyen, lydo);
         return { ma: v.ma };
       }),

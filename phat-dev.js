@@ -54,7 +54,7 @@ function tinh(q, { tu, den, nhom, nguonTen }) {
   const theoLoai = (l, khoa) => nguoiNhan(l, x => x.loai === null ? null : `${khoa(x)}|${x.loai}`);
   const khac = so.nguoi.filter(x => x.vao && ['diemdanh', 'vongquay', 'gioithieu', 'khuyenmai'].includes(x.nguon));
   const hd = hang(new Map([...theoLoai(khac, x => x.nguon), ...theoLoai(so.sk, x => hoatDong(promos.find(p => p.id === x.promo) ?? { id: x.promo }))])).map(x => { const [id, loai] = x.k.split('|'); return { ...x, id, loai, ten: HD[id]?.ten ?? id }; });
-  const suKien = hang(theoLoai(so.sk, x => x.promo)).map(x => { const [id, loai] = x.k.split('|'); return { ...x, id, loai, ten: promos.find(p => p.id === id)?.title ?? `Sự kiện đã xóa (${id})` }; });
+  const suKien = hang(theoLoai(so.sk, x => x.promo.startsWith('km-') ? 'km-*' : x.promo)).map(x => { const [id, loai] = x.k.split('|'); return { ...x, id, loai, ten: id === 'km-*' ? 'Mã khuyến mãi đại lý' : promos.find(p => p.id === id)?.title ?? `Sự kiện đã xóa (${id})` }; });
   // Cuoc va thang cuoc. Van DEV bi ep khong vao tro_ngay: may chu ghi lai lo cua no vao so nguon 'epbai'
   const cuoc = q('SELECT day, loai, TOTAL(dat) dat, TOTAL(tra) tra FROM tro_ngay WHERE day BETWEEN ? AND ? GROUP BY day, loai').all(tu, den);
   const tongHop = loai => {
@@ -94,7 +94,7 @@ function gan({ store, Err, admin, qt, cfg, reason }) {
   // Cac lan phat hom nay cua mot hoat dong hay mot su kien: [{ day, pid, n }]
   function lanPhat(so, khoa, promos) {
     const [loai, id] = khoa.split(':'), sk = l => l.map(x => ({ day: x.day, pid: x.pid, n: quyChip(SK_DV[x.reward], x.amount) }));
-    if (loai === 'sk') return sk(so.sk.filter(x => x.promo === id));
+    if (loai === 'sk') return sk(so.sk.filter(x => id === 'km-*' ? x.promo.startsWith('km-') : x.promo === id && !id.startsWith('km-')));
     if (['quachao', 'maqua', 'nhiemvu', 'sukien', 'khuyenmai'].includes(id)) return sk(so.sk.filter(x => hoatDong(promos.find(p => p.id === x.promo) ?? { id: x.promo }) === id));
     return so.nguoi.filter(x => x.nguon === id && x.vao).map(x => ({ day: x.day, pid: x.pid, n: quyChip(x.dv, x.vao) }));
   }

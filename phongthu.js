@@ -157,7 +157,7 @@ function gan({ store, Err, lim, LIM, pub, admin, day, playerOf, getPlayer, reaso
   // ---- Canh bao: moi loai, moi doi tuong, moi ngay mot dong ----
   function bao(ma, nang, nd) {
     const k = `${day()}|${ma}`, cu = q('SELECT 1 FROM canh_bao WHERE khoa = ?').get(k);
-    q('INSERT INTO canh_bao(khoa, luc, nang, nd) VALUES(?, ?, ?, ?) ON CONFLICT(khoa) DO UPDATE SET n = n + 1, luc = excluded.luc, nd = excluded.nd').run(k, Date.now(), +nang, nd.slice(0, 300));
+    q('INSERT INTO canh_bao(khoa, luc, nang, nd) VALUES(?, ?, ?, ?) ON CONFLICT(khoa) DO UPDATE SET n = n + 1, luc = excluded.luc, nd = excluded.nd' + (/^(chinh_lon|tat_2lop|hai_sai|doi_nguong)/.test(ma) ? ', xem = NULL' : '')).run(k, Date.now(), +nang, nd.slice(0, 300));
     if (inRa && !cu) console.warn(`[CẢNH BÁO] ${nd}`);
     // Gui ra ngoai sau khi giao dich dang chay da xong: lenh bi huy thi dong canh bao mat, khong gui
     if (guiNgoai && !cu) setImmediate(() => { try { if (q('SELECT 1 FROM canh_bao WHERE khoa = ?').get(k)) guiNgoai(ma, nang); } catch {} });
@@ -372,12 +372,12 @@ function gan({ store, Err, lim, LIM, pub, admin, day, playerOf, getPlayer, reaso
     // Trong luc bam, Chu co the vua doi mat khau, bi doi vai hay bi dang xuat: dung phien dang goi phai con song
     return { chu, conChu() { const n = adminOf(c); if (n?.id !== chu.id || n.vai !== 'chu' || Buffer.compare(q('SELECT hash FROM admins WHERE id = ?').get(chu.id).hash, chu.hash)) bad('Tài khoản vừa thay đổi, thử lại.', 409); } };
   }
-  async function nangChu(c, a, lydo) { const { conChu } = await hoiChu(c); return tx(() => { conChu(); const n = layAdmin(a.name); if (n.id !== a.id || n.vai !== a.vai) bad('Tài khoản vừa thay đổi, thử lại.', 409); return doiVai(c, n, 'chu', lydo); }); }
+  async function doiChu(c, a, vai, lydo) { const { conChu } = await hoiChu(c); return tx(() => { conChu(); const n = layAdmin(a.name); if (n.id !== a.id || n.vai !== a.vai) bad('Tài khoản vừa thay đổi, thử lại.', 409); return doiVai(c, n, vai, lydo); }); } // nang len Chu, hay ha mot Chu
 
   // Nhat ky, canh bao cho nguoi khong phai Chu: bo dong noi ve muc chi Chu, va lenh cho duyet cua viec nguoi do khong lam duoc
   const lenhCua = (vai, id) => { const x = duyet && q('SELECT duong FROM pt_duyet WHERE id = ?').get(id); return !!x && coQuyen(vai, x.duong); };
   const thayNk = (vai, x) => vai === 'chu' || !B.nhatKyChu.includes(x.action) && (!/ lệnh lớn$/.test(x.action) || lenhCua(vai, Number(/^#(\d+)/.exec(x.detail)?.[1] ?? 0)));
-  const thayCb = (vai, khoa) => { const [, loai, id] = khoa.split(/[|:]/); return vai === 'chu' || loai !== 'doi_quyen' && loai !== 'doi_nguong' && (!['cho_duyet', 'duyet_moi'].includes(loai) || lenhCua(vai, Number(id))); };
+  const thayCb = (vai, khoa) => { const [, loai, id] = khoa.split(/[|:]/); return vai === 'chu' || !['doi_quyen', 'doi_nguong', 'dt_cu', 'km_cu'].includes(loai) && (!['cho_duyet', 'duyet_moi'].includes(loai) || lenhCua(vai, Number(id))); };
   // Dong cu con ghi nguyen ma qua (nhat ky khong sua duoc) nen che luc tra ra
   const cheMa = s => s.replace(/"code":"[^"]+"/g, '"code":"(đã che)"').replace(/\bcode: "[^"]*" → "[^"]*"/g, 'code: (đã che)');
   function docNk(vai, truoc, n) {
@@ -403,7 +403,7 @@ function gan({ store, Err, lim, LIM, pub, admin, day, playerOf, getPlayer, reaso
     'POST /api/admin/pt/xem': admin(c => { if (!Number.isSafeInteger(c.body.id)) bad('Dữ liệu không hợp lệ'); const x = q('SELECT khoa FROM canh_bao WHERE id = ?').get(c.body.id); if (x && !thayCb(c.admin.vai, x.khoa)) return {}; q('UPDATE canh_bao SET xem = ? WHERE id = ? AND xem IS NULL').run(c.admin.name, c.body.id); return {}; }),
     'POST /api/admin/pt/vai': admin(c => {
       const a = layAdmin(c.body.ten), { vai } = c.body, r = reason(c); if (!coVai(vai)) bad('Không có vai trò này.');
-      return vai === 'chu' && a.vai !== 'chu' ? nangChu(c, a, r) : doiVai(c, a, vai, r);
+      return (vai === 'chu') !== (a.vai === 'chu') ? doiChu(c, a, vai, r) : doiVai(c, a, vai, r);
     }),
     // Tao tai khoan quan tri moi: nam trong CHI_CHU cua phanquyen.js nen chi Chu goi duoc. Hoi lai mat khau cua Chu de phien bo quen khong de ra duoc tai khoan.
     // Ten da co thi tu choi: trang nay khong dat lai mat khau cua ai

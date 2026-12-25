@@ -32,6 +32,8 @@ Tắt game: bấm `Ctrl + C` trong cửa sổ đó.
 
 Vài trò mới ở sảnh:
 - **Liêng:** chọn mức, bấm **Chia bài**, xem ba lá của mình rồi chọn **Úp**, **Theo gà** (thêm 1 mức) hoặc **Tố** (thêm 3 mức). Bài cao nhất ăn gà.
+- **Sâm Lốc:** chia xong chọn **Báo Sâm** hoặc **Không báo**, rồi đánh như Tiến Lên (không xét chất). Báo Sâm mà bị chặn một lần là thua.
+- **Mậu Binh:** chạm hai lá để đổi chỗ hoặc kéo thả, xếp ba chi 3, 5, 5 lá từ yếu tới mạnh, rồi bấm **Chốt bài**. Bí thì bấm **Xếp gợi ý**.
 - **Vòng Quay Lộc:** chọn mức, bấm **Quay**.
 - **Lô Tô:** chọn tờ và mức, bấm mua rồi xem rút bi.
 - **Đua Thú:** chọn mức, chạm con thú muốn đặt (đặt được nhiều con), bấm **Đua**. Chạm đường đua để bỏ qua.

@@ -84,6 +84,15 @@ test('soi: ván thật thì im; đổi người báo Sâm, đổi hệ số, kha
   let x; do { run('MAY.CHOI.samloc()'); x = vi(R); run('MAY.CHOI.samloc()'); } while (!run('w.live.samloc.win')); const y = vi(R); y.live.samloc.back += 50; y.chip += 50; y.log[0][1] += 50; assert.ok(soi(x, y).length);
 });
 
+test('soi: ván dở giữ mức quản trị cũ thì im, ván mới mang mức cũ thì ghi; bỏ bài không ra bàn, tới trắng giả, Sâm bị chặn giả đều bị ghi', () => {
+  const run = nap(), R = c => JSON.parse(run(`JSON.stringify(${c})`)); run(moi);
+  const chia = "do { w.live = {}; PLAY.samloc(); $('tl-deal').onclick(); } while (w.live.samloc.done)", het = '{ const g = w.live.samloc; if (g.hoi && !g.turn) smBao(g, 0, false); while (!g.done) smMay(g, 4); tlSettle(g); }';
+  for (let i = 0; i < 40; i++) { run(`TILE.ap({ samloc: ${85 + i % 27 * .5} })`); run(chia); run('TILE.ap({})'); const a = vi(R); run(het); assert.deepEqual(soi(a, vi(R)), [], String(i)); }
+  { const a = vi(R); run('TILE.ap({ samloc: 90 })'); run(chia); run('TILE.ap({})'); assert.ok(soi(a, vi(R)).some(x => /hệ số khác/.test(x.nd))); }
+  const gian = f => { run(chia); run('smBao(w.live.samloc, 0, false)'); run('{ const g = w.live.samloc; while (g.hoi) smBao(g, g.turn, false); }'); const a = vi(R), b = structuredClone(a), g = b.live.samloc; f(g); Object.assign(g, { done: true, win: 0, back: 220 }); b.chip += 220; b.played++; b.log = [['samloc', 120], ...b.log].slice(0, 20); return soi(a, b).filter(x => x.ma === 'van_do'); };
+  assert.ok(gian(g => { g.hands[0] = []; }).length); assert.ok(gian(g => { g.white = 'Tứ quý heo'; }).length); assert.ok(gian(g => { g.sam = 2; g.chan = true; }).length);
+});
+
 test('mức quản trị: hệ số đổi theo, ván dở giữ hệ số cũ, quá mức an toàn thì không cho lưu, hũ khóa', () => {
   const run = nap(), R = c => JSON.parse(run(`JSON.stringify(${c})`)), goc = R('SM_HE'), tran = R('TILE.TRO.samloc.tran'); run(moi);
   assert.deepEqual(goc, R('SM_GOC')); run('do { w.live = {}; PLAY.samloc(); $("tl-deal").onclick(); } while (w.live.samloc.done)');

@@ -100,7 +100,7 @@ test('chỉ Chủ chỉnh phân quyền: không ai tự nâng quyền, không gi
   for (const vai of [het, 'hotro']) assert.equal((await chu('POST', 'admin/pt/vai', { ten: 'sep', vai, reason: LY })).st, 400, 'Chủ cuối cùng');
   for (const vai of ['vt_la', 'constructor', '', null]) assert.equal((await chu('POST', 'admin/pt/vai', { ten: 'nv_a', vai, reason: LY })).st, 400);
   assert.equal((await chu('POST', 'admin/pt/tao', { ten: 'nguoi_moi', pass: 'mot-cau-kha-dai-9', vai: het, cua: MK })).st, 200); assert.equal(m.app.q("SELECT vai FROM admins WHERE key = 'nguoi_moi'").get().vai, het);
-  assert.equal((await m.quan('sep2')) && (await chu('POST', 'admin/pt/vai', { ten: 'sep', vai: het, reason: LY })).st, 200, 'còn Chủ khác thì hạ được'); assert.equal((await chu('GET', 'admin/pt/quyen')).st, 403, 'hạ rồi thì mất quyền ngay');
+  assert.equal((await m.quan('sep2')) && (await chu('POST', 'admin/pt/vai', { ten: 'sep', vai: het, reason: LY })).st, 400, 'hạ một Chủ phải nhập mật khẩu'); assert.equal((await chu('POST', 'admin/pt/vai', { ten: 'sep', vai: het, reason: LY, cua: MK })).st, 200, 'còn Chủ khác thì hạ được'); assert.equal((await chu('GET', 'admin/pt/quyen')).st, 403, 'hạ rồi thì mất quyền ngay');
 });
 
 test('tên vai trò: thoát HTML, không trùng, không giả tên có sẵn, không ký tự ẩn', async t => {

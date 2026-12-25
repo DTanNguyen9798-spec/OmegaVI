@@ -152,6 +152,20 @@ test('tai lai trang luc may dang nghi: thay may dang nghi, bam gi (luc dang nghi
   m.khop();
 });
 
+test('Sam Loc: tai lai luc may nghi nuoc ket thuc van thi van nhan dung ket qua, khong 409; van sau chia binh thuong', async t => {
+  cham(t, 120); const m = await mo(t), p = await m.nguoi('sam_xong'); let gap = 0;
+  for (let i = 0; i < 25 && !gap; i++) {
+    p.datVi(1e6); let g = (await p.xin({ tro: 'samloc', cuoc: { viec: 'mo', muc: 100 } })).kq.live;
+    while (!g.done) {
+      const x = await denNghi(p, 'samloc', nuoc('samloc', g)); if (!x.cho) { g = x.r.kq.live; continue; }
+      const s = await m.goi('GET', 'state', null, p.ck), L0 = s.w.live.samloc, goc = await x.cho; g = goc.kq.live; if (!g.done) continue;
+      const r = await m.goi('POST', 'choi', { uid: p.id, ver: s.ver, ma: ma(), tro: 'samloc', cuoc: { viec: 'may', van: L0.van, buoc: L0.buoc } }, p.ck);
+      assert.equal(r.st, 200, r.error); assert.equal(r.kq.lai, 1); assert.equal(r.kq.vi.chip, p.w().chip); gap++;
+    }
+  }
+  assert.ok(gap); m.khop();
+});
+
 test('gui lai cung ma nhung khac tro luc may dang nghi: tra dung ket qua cua ma do', async t => {
   cham(t, 200); const m = await mo(t), p = await m.nguoi('khac_tro'); p.datVi(1e6); let x; while (!(x = await denNghi(p, 'tienlen', { viec: 'mo', muc: 100 })).cho) m.app.q('DELETE FROM choi_do').run();
   const chip = p.w().chip, r = await p.xin({ tro: 'taixiu', cuoc: { cua: 'tai', muc: 100 } }, { ma: x.a }), goc = await x.cho; assert.equal(r.st, 200, r.error); assert.equal(r.lap, true); assert.equal(r.tro, 'tienlen'); assert.equal(r.kq.live.van, goc.kq.live.van); assert.equal(p.w().chip, chip); m.khop();

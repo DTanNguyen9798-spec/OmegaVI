@@ -5,7 +5,7 @@ Cập nhật tối 24/12/2026 (giờ Việt Nam). Hạn dự án: 3/1/2027. Nhá
 ## Hiện trạng (tối 24/12/2026) — đọc mục này trước
 - **Việc đang làm và việc kế tiếp** ghi ở `docs/cloud/hang-cho.md`. Phiên nào đang chạy: nhánh `claude/trang-thai`. Luật: `docs/cloud/LUAT.md`.
 - **Đã gộp vào nhánh làm việc:** `claude/may-chu-giu-chip`, `claude/dung-hinh-local` (tới `4d666f0`), `ban-giao/ca-ngay-2312-bo-cuc`. Nhánh làm việc đang đi trước `main`; gộp vào `main` do chủ dự án quyết.
-- **DEV:** cả 42 trò do máy chủ rút kết quả và giữ chip khi đã đăng nhập; ví đã khóa, có sổ cái. `node dev.js angian maychu` ngày 24/12: 152 CHẶN, 0 LỌT.
+- **DEV:** cả 44 trò do máy chủ rút kết quả và giữ chip khi đã đăng nhập; ví đã khóa, có sổ cái. `node dev.js angian maychu` ngày 24/12: 152 CHẶN, 0 LỌT.
 - **LIVE:** chưa chuyển phần giữ chip. Thử lại 24/12: tài khoản mới vẫn tự ghi được 9 tỷ chip qua `PUT /api/save`. Chưa mở cho người lạ.
 - **Chờ chủ dự án:** mục "Chờ bạn" trong hàng chờ.
 - **Máy chủ dự án:** phiên Local dựng hình đẩy lên `claude/dung-hinh-local`; việc còn lại ở `docs/tham-khao/viec-do.md`, đặc tả ở `docs/tham-khao/dac-ta/`. Nhắn "sắp off" thì phiên đó commit, push và chép đặc tả. Lúc 23/12 phiên này để Bypass permissions, nhắc chủ dự án đổi lại khi xong.
@@ -68,7 +68,7 @@ Xong: tỉ lệ chết từng con ở 5 trò bắn cá và hũ cho từng trò (
 
 ## Làm sau
 - Dựng lại 12 bộ symbol và nhân vật theo thứ tự trong `danh-gia-giao-dien.md`; bỏ mắt to, thú bông, tên "Khỉ Tí", "Mèo Mun".
-- Trò mới theo `tro-moi.md`. Trong 15 trò làm trước còn Mậu Binh, Sâm Lốc (chờ chủ dự án) và phần thêm cho bắn cá.
+- Trò mới theo `tro-moi.md`. Trong 15 trò làm trước còn phần thêm cho bắn cá (Săn Thủy Quái).
 - Thử trên điện thoại thật: độ mượt và âm thanh.
 - Chờ chủ dự án quyết: thuê họa sĩ cho nhân vật và logo; đổi đề tài Xưởng Kẹo; đổi tên Mỏ Vàng Chuột Chũi.
 

@@ -166,19 +166,20 @@ document.addEventListener('click', e => {
   else if (d.ptXem) act(b, () => api('pt/xem', { id: +d.ptXem }));
   else if (d.ptDuoi) { const reason = prompt(`Đăng xuất ${d.ptDuoi} khỏi mọi máy. Lý do:`); if (reason) act(b, () => api('pt/duoi', { ten: d.ptDuoi, reason }), 'Đã đăng xuất.'); }
 });
-// Nang len Chu: may chu doi lai mat khau, nen dung bieu mau chu khong dung prompt (prompt hien ro mat khau)
-function hoiNangChu(ten) {
+// Nang len Chu hay ha mot Chu: may chu doi lai mat khau, nen dung bieu mau chu khong dung prompt (prompt hien ro mat khau)
+function hoiChuDoi(ten, vai, tenVai) {
+  const len = vai === 'chu', nut = len ? 'Nâng lên Chủ' : 'Hạ vai trò';
   const h = document.createElement('dialog'); document.body.append(h); h.addEventListener('close', () => { h.remove(); render(); });
-  h.innerHTML = `<form><h2>Nâng ${esc(ten)} lên Chủ</h2><p>Chủ làm được mọi việc, kể cả hạ vai trò của bạn. Chỉ nâng người bạn tin hẳn.</p><label>Lý do<input name="reason" required minlength="3" maxlength="200" autocomplete="off"></label><label>Mật khẩu của bạn<input name="cua" type="password" required maxlength="128" autocomplete="current-password"></label><label>Mã 6 số (nếu bạn đã bật hai lớp)<input name="ma" inputmode="numeric" maxlength="12" autocomplete="one-time-code"></label><p class="err" role="alert"></p><div class="acts"><button type="button" data-close>Hủy</button><button class="main">Nâng lên Chủ</button></div></form>`;
+  h.innerHTML = `<form><h2>${len ? `Nâng ${esc(ten)} lên Chủ` : `Hạ ${esc(ten)} từ Chủ xuống ${esc(tenVai)}`}</h2><p>${len ? 'Chủ làm được mọi việc, kể cả hạ vai trò của bạn. Chỉ nâng người bạn tin hẳn.' : 'Người này mất quyền Chủ ngay lập tức.'}</p><label>Lý do<input name="reason" required minlength="3" maxlength="200" autocomplete="off"></label><label>Mật khẩu của bạn<input name="cua" type="password" required maxlength="128" autocomplete="current-password"></label><label>Mã 6 số (nếu bạn đã bật hai lớp)<input name="ma" inputmode="numeric" maxlength="12" autocomplete="one-time-code"></label><p class="err" role="alert"></p><div class="acts"><button type="button" data-close>Hủy</button><button class="main">${nut}</button></div></form>`;
   const f = h.querySelector('form'); h.showModal();
   f.onsubmit = async e => {
     e.preventDefault(); const b = f.querySelector('.main'), x = f.elements; if (b.disabled) return; b.disabled = true;
-    try { await api('pt/vai', { ten, vai: 'chu', reason: x.reason.value, cua: x.cua.value, ma: x.ma.value }); h.close(); note('Đã nâng lên Chủ.'); } catch (y) { f.querySelector('.err').textContent = y.message; } finally { b.disabled = false; }
+    try { await api('pt/vai', { ten, vai, reason: x.reason.value, cua: x.cua.value, ma: x.ma.value }); h.close(); note(len ? 'Đã nâng lên Chủ.' : 'Đã đổi vai trò.'); } catch (y) { f.querySelector('.err').textContent = y.message; } finally { b.disabled = false; }
   };
 }
 document.addEventListener('change', e => {
   const ten = e.target.dataset?.ptVai; if (!ten) return;
-  if (e.target.value === 'chu') return hoiNangChu(ten);
+  const s = e.target; if (s.value === 'chu' || s.querySelector('option[selected]')?.value === 'chu') return hoiChuDoi(ten, s.value, s.selectedOptions[0].textContent);
   const reason = prompt(`Đổi vai trò của ${ten}. Lý do:`); if (!reason) return render();
   act(e.target, () => api('pt/vai', { ten, vai: e.target.value, reason }), 'Đã đổi vai trò.').then(render);
 });

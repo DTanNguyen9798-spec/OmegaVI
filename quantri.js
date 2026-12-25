@@ -585,6 +585,9 @@ function gan({ store, laDev, Err, GAMES, blank, day, cfg, setCfg, lim, reason, g
       for (const x of q('SELECT promo, TOTAL(xem) xem, TOTAL(bam) bam FROM sk_ngay GROUP BY promo').all()) Object.assign(lay(x.promo), { xem: x.xem, bam: x.bam });
       for (const x of q('SELECT promo, COUNT(*) luot, COUNT(DISTINCT pid) nguoi FROM claims GROUP BY promo').all()) Object.assign(lay(x.promo), { luot: x.luot, nguoi: x.nguoi });
       for (const x of q('SELECT promo, reward, TOTAL(amount) n FROM sk_nhan GROUP BY promo, reward').all()) lay(x.promo)[x.reward] = x.n;
+      // Su kien km-<MA> la ma khuyen mai cua dai ly (khuyenmai.js, chi Chu xem): gop mot dong, khong tra ma ra
+      const km = Object.keys(o).filter(k => k.startsWith('km-')), gop = { xem: 0, bam: 0, nguoi: 0, luot: 0, chip: 0, point: 0, spin: 0 };
+      for (const k of km) { for (const t in gop) gop[t] += o[k][t] ?? 0; delete o[k]; } if (km.length) o['km-*'] = gop;
       return { so: o };
     }),
     'GET /api/admin/qt/sukien/nhan': admin(c => {
