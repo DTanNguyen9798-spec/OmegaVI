@@ -754,7 +754,7 @@ function kin(tro, v) {
   if (v.stock) assert.ok(v.stock.every(c => c === null));
   if (!v.done) { assert.ok(v.hands.slice(1).flat().every(c => c === null), tro); assert.ok(!('win' in v) && !('winner' in v) && !('back' in v)); }
 }
-const dungTra = (tro, v) => tro === 'tienlen' ? (v.win === 0 ? 380 : 0) : tro === 'demla' ? hopLuat('dlTra')(v) : tro === 'samloc' ? (v.win === 0 ? v.sam === 0 ? 240 : 220 : v.sam === 0 ? 0 : 10 * (10 - v.hands[0].length)) : v.winner === 0 ? 380 : 0;
+const dungTra = (tro, v) => tro === 'tienlen' ? (v.win === 0 ? 380 : 0) : tro === 'demla' ? hopLuat('dlTra')(v) : tro === 'samloc' ? (v.win === 0 ? v.sam === 0 ? 230 : 210 : v.sam === 0 ? 0 : 10 * (10 - v.hands[0].length)) : v.winner === 0 ? 380 : 0;
 
 test('bai doi khang: bai may khong lo, chip khop so sach, luu lai vi khong bi nghi, ai nhat van truoc di dau', async t => {
   const { app, goi, nguoi } = await mo(t), a = await nguoi('bai_1', 1000000); let van = 0;

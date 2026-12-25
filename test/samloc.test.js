@@ -29,14 +29,14 @@ test('tới trắng: tứ quý heo, sảnh mười lá, năm đôi', () => {
 });
 
 const TAY = [[la(14), la(14, 1), la(3)], [la(2), la(4)], [la(5), la(6)], [la(7), la(8)]];
-const dung = (hands, them = {}) => g.run(`var v = Object.assign(smNew(100, 0, deck().map(tlCode)), { done: false, white: undefined, win: undefined, hoi: 1, hands: ${ds(hands)} }, ${ds(them)}); v.he = [2.2, 2.4]`);
+const dung = (hands, them = {}) => g.run(`var v = Object.assign(smNew(100, 0, deck().map(tlCode)), { done: false, white: undefined, win: undefined, hoi: 1, hands: ${ds(hands)} }, ${ds(them)}); v.he = [2.1, 2.3]`);
 test('báo Sâm: bị chặn thì ván kết thúc ngay, trọn lọt nhận mức riêng, báo hỏng mất hết', () => {
   dung(TAY); assert.ok(J('smBao(v, 0, true)')); assert.deepEqual(J('[v.sam, v.turn, v.hoi]'), [0, 0, 0]);
   assert.ok(g.run(`smDanh(v, 0, [${la(14)}, ${la(14, 1)}])`)); g.run('smDanh(v, 1, null); smDanh(v, 2, null); smDanh(v, 3, null)'); g.run(`smDanh(v, 0, [${la(3)}])`);
-  assert.deepEqual(J('[v.done, v.win, v.chan ?? false, smTra(v)]'), [true, 0, false, 240]);
+  assert.deepEqual(J('[v.done, v.win, v.chan ?? false, smTra(v)]'), [true, 0, false, 230]);
   dung(TAY); g.run(`smBao(v, 0, true); smDanh(v, 0, [${la(3)}]); smDanh(v, 1, [${la(4)}])`); assert.deepEqual(J('[v.done, v.win, v.chan, smTra(v)]'), [true, 1, true, 0]);
   // May bao Sam, nguoi choi chan duoc thi nhan nhu ve nhat
-  dung(TAY, { sam: 2, turn: 2, hoi: 0 }); g.run(`smDanh(v, 2, [${la(5)}]); smDanh(v, 3, null); smDanh(v, 0, [${la(14)}])`); assert.deepEqual(J('[v.done, v.win, v.chan, smTra(v)]'), [true, 0, true, 220]);
+  dung(TAY, { sam: 2, turn: 2, hoi: 0 }); g.run(`smDanh(v, 2, [${la(5)}]); smDanh(v, 3, null); smDanh(v, 0, [${la(14)}])`); assert.deepEqual(J('[v.done, v.win, v.chan, smTra(v)]'), [true, 0, true, 210]);
 });
 test('thua thì mỗi lá đã ra được hoàn 1/10 mức; tính một lần', () => {
   const tay = [Array.from({ length: 4 }, (_, i) => la(3 + i)), [la(2)], [la(5, 1), la(6, 1)], [la(7), la(8)]];
@@ -76,7 +76,7 @@ test('thu một lần lúc chia, trả một lần khi xong; tải lại giữa 
 test('soi: ván thật thì im; đổi người báo Sâm, đổi hệ số, khai hoàn nhiều hơn thì ghi', () => {
   const run = nap(), R = c => JSON.parse(run(`JSON.stringify(${c})`)); run(moi); run('MAY.CHOI.samloc()');
   for (let i = 0; i < 150; i++) { const a = vi(R); run('MAY.CHOI.samloc()'); assert.deepEqual(soi(a, vi(R)), []); }
-  assert.ok(run('ds.every(x => x[1] === 100 && (x[2] <= 90 && x[2] % 10 === 0 || [220, 240].includes(x[2])))'));
+  assert.ok(run('ds.every(x => x[1] === 100 && (x[2] <= 90 && x[2] % 10 === 0 || [210, 230].includes(x[2])))'));
   run('do { w.live = {}; PLAY.samloc(); $("tl-deal").onclick(); } while (w.live.samloc.done); smHoi(false)');
   for (const sua of [b => { b.sam = 0; b.hoi = 0; b.turn = 0; }, b => { b.he = [9, 9]; }, b => { b.hands[0] = [51]; }]) {
     run('w.live.samloc.hoi = 0; w.live.samloc.sam = null'); const a = vi(R), b = vi(R); sua(b.live.samloc); if (JSON.stringify(a) !== JSON.stringify(b)) assert.ok(soi(a, b).some(x => x.ma === 'van_do'), String(sua));
@@ -89,7 +89,7 @@ test('soi: ván dở giữ mức quản trị cũ thì im, ván mới mang mức
   const chia = "do { w.live = {}; PLAY.samloc(); $('tl-deal').onclick(); } while (w.live.samloc.done)", het = '{ const g = w.live.samloc; if (g.hoi && !g.turn) smBao(g, 0, false); while (!g.done) smMay(g, 4); tlSettle(g); }';
   for (let i = 0; i < 40; i++) { run(`TILE.ap({ samloc: ${85 + i % 27 * .5} })`); run(chia); run('TILE.ap({})'); const a = vi(R); run(het); assert.deepEqual(soi(a, vi(R)), [], String(i)); }
   { const a = vi(R); run('TILE.ap({ samloc: 90 })'); run(chia); run('TILE.ap({})'); assert.ok(soi(a, vi(R)).some(x => /hệ số khác/.test(x.nd))); }
-  const gian = f => { run(chia); run('smBao(w.live.samloc, 0, false)'); run('{ const g = w.live.samloc; while (g.hoi) smBao(g, g.turn, false); }'); const a = vi(R), b = structuredClone(a), g = b.live.samloc; f(g); Object.assign(g, { done: true, win: 0, back: 220 }); b.chip += 220; b.played++; b.log = [['samloc', 120], ...b.log].slice(0, 20); return soi(a, b).filter(x => x.ma === 'van_do'); };
+  const gian = f => { run(chia); run('smBao(w.live.samloc, 0, false)'); run('{ const g = w.live.samloc; while (g.hoi) smBao(g, g.turn, false); }'); const a = vi(R), b = structuredClone(a), g = b.live.samloc; f(g); Object.assign(g, { done: true, win: 0, back: 210 }); b.chip += 210; b.played++; b.log = [['samloc', 110], ...b.log].slice(0, 20); return soi(a, b).filter(x => x.ma === 'van_do'); };
   assert.ok(gian(g => { g.hands[0] = []; }).length); assert.ok(gian(g => { g.white = 'Tứ quý heo'; }).length); assert.ok(gian(g => { g.sam = 2; g.chan = true; }).length);
 });
 

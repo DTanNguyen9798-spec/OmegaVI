@@ -143,7 +143,7 @@
   };
   const GHICHU = {
     lieng: 'Trả cao nhất x3,8 nên không có nổ hũ.', maubinh: 'Trả cao nhất x2,1 nên không có nổ hũ.', baicao: 'Trả cao nhất x3 nên không có nổ hũ.', duathu: 'Mức trả theo con được đặt, không có kịch bản nổ hũ riêng.', vongquay: 'Trả cao nhất x8 nên không có nổ hũ.', taixiu: 'Chỉ trả 1:1 nên không có thắng lớn hay nổ hũ.', baucua: 'Trả cao nhất x4 nên không có nổ hũ.', xidach: 'Trả cao nhất x4 nên không có nổ hũ.',
-    samloc: 'Thắng lớn: bấm Báo Sâm rồi ra ba con 2, ba con A, ba con K, lá 3 sau cùng. Trả cao nhất x2,4 nên không có nổ hũ.', tienlen: 'Chỉ có một mức thắng (x3,8).', demla: 'Tiền theo số lá còn lại, cao nhất khoảng x3,85 số chip giữ trước nên không có nổ hũ.', phom: 'Chỉ có một mức thắng (x3,8).', hainhip: 'Hệ số thấp nên không có nổ hũ. Thắng lớn (Lật kèo) cần đặt Xỉu cả hai nhịp.',
+    samloc: 'Thắng lớn: bấm Báo Sâm rồi ra ba con 2, ba con A, ba con K, lá 3 sau cùng. Trả cao nhất x2,3 nên không có nổ hũ.', tienlen: 'Chỉ có một mức thắng (x3,8).', demla: 'Tiền theo số lá còn lại, cao nhất khoảng x3,85 số chip giữ trước nên không có nổ hũ.', phom: 'Chỉ có một mức thắng (x3,8).', hainhip: 'Hệ số thấp nên không có nổ hũ. Thắng lớn (Lật kèo) cần đặt Xỉu cả hai nhịp.',
     luoi: 'Số chip thắng tùy con cá viên đạn trúng; cá lớn mới đủ mức nổ hũ.', thabi: 'Nổ hũ chỉ đủ 10 lần khi chọn mức Vừa hoặc Gắt.',
     keno: 'Cần chọn số trước khi quay.', caothap: 'Nổ hũ: luôn bấm Cao hơn đủ 12 lần rồi Dừng.', khobau: 'Lật từ ô cuối lên để an toàn.',
     leothap: 'Thắng nhỏ: dừng sớm; thắng lớn: leo đủ 8 tầng.', thuyen: 'Thắng nhỏ: cập bến sớm; thắng lớn: đi đủ 10 sóng.', dieu: 'Phải bấm thu trước khi dây đứt.', sicbo: 'Các mức tính theo cửa đang đặt; nổ hũ ra bộ ba 6, cần đặt bộ ba.',

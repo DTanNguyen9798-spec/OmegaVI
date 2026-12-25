@@ -10,7 +10,7 @@ const NHIP = 3 * 36e5, DAU = 2 * 60000;
 // Do lech chuan mot van (lan muc cuoc) o cua dao dong manh nhat cua tung tro, lam tron len; tinh tu bang tra hoac choi thu bang maychoi.js.
 // Chi dung cho chieu tra thap: giai lon chua ra thi mau nhin em hon that va ti le do thap, tin sai so cua mau se bao nham. Du mau (NGHIENG) thi moi dung sai so cua mau.
 // Tro khong co ten o day chi bao khi tra cao: nguoi choi tu quyet (giu bai, dung luc nao) thi thu ve thap hon muc cong bo la binh thuong; ban ca thi vi phi doi phao tinh vao chip dat
-const DAO_DONG = { taixiu: 1, hainhip: 2, baucua: 1.2, xocdia: 3.7, poker: 4.2, thabi: 2.7, ruong: 3.5, thantai: 5, khongoc: 3, baicao: 1, vongquay: 2, loto: 4, duathu: 4.4, caothe: 4, roulette: 6, baccarat: 3, longho: 3.6, sicbo: 14.5, keno: 11,
+const DAO_DONG = { taixiu: 1, hainhip: 2, baucua: 1.2, xocdia: 3.7, poker: 4.2, thabi: 2.7, ruong: 3.5, thantai: 5, khongoc: 3, baicao: 1, vongquay: 2, loto: 4, duathu: 4.4, caothe: 4, roulette: 6, baccarat: 4.7, longho: 3.6, sicbo: 14.5, keno: 11,
   denlong: 3.5, trungthu: 3, vuontrai: 3.8, caoboi: 4.3, movang: 15, rongbien: 4, xuongkeo: 2.6 };
 const NGHIENG = 60; // can (60 x do lech chuan)^2 van quy doi; mot tro lech 3 diem van can nhieu hon the nen khong cham them
 const BO_LE = ['hainhip', 'baccarat', 'longho']; // tra bo phan le (Math.floor), cac tro khac lam tron cong bang: moi van mat duoi 1 chip, cuoc 10 chip thi thay ngay trong ti le do

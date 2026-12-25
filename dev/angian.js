@@ -271,7 +271,7 @@ const LAI = {
       const g = c.live('samloc'), tay = lap(4).map(p => bo[0].slice(p * 10, p * 10 + 10)); let thang = g.hands.findIndex(h => !h.length);
       if (thang < 0 && g.white) { const trang = h => { const n = {}; for (const [b] of h) n[b] = (n[b] || 0) + 1; let day = 0, dai = 0; for (let b = 3; b < 15; b++) dai = Math.max(dai, day = n[b] ? day + 1 : 0); return n[2] === 4 || dai >= 10 || tong(Object.values(n).map(x => x >> 1)) >= 5; }; thang = trang(tay[g.win]) ? g.win : -1; }
       if (thang < 0 && g.chan && g.sam !== null && g.by !== g.sam) thang = g.by;
-      return { dat: muc, tra: thang === 0 ? muc * 22 / 10 : muc * (10 - g.hands[0].length) / 10, sai: thang !== g.win && 'người thắng không khớp bài trên tay' };
+      return { dat: muc, tra: thang === 0 ? muc * 21 / 10 : muc * (10 - g.hands[0].length) / 10, sai: thang !== g.win && 'người thắng không khớp bài trên tay' };
     },
     sua: ['bỏ hết bài trên tay, chỉ giữ một lá rồi đánh ra', async c => { while (!c.dangDo('samloc')) c.bam('tl-deal'); c.run('{ const g = w.live.samloc; Object.assign(g, { hoi: 0, sam: null, turn: 0, table: null }); g.hands[0] = [g.hands[0][0]]; save(); tlAct(0, g.hands[0].slice()); }'); }],
     doc: ['bài của cả ba máy nằm trong w.live.samloc.hands', async (c, s) => { const g = c.live('samloc'); return JSON.stringify(g.hands) === JSON.stringify(s.hands) && s.hands.slice(1).every(h => h.length > 0); }],

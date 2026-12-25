@@ -58,7 +58,7 @@ Trả lời được câu nào thì trả lời; chưa trả lời thì việc k
 ## Ghi chú kỹ thuật (không cần trả lời)
 - Công bằng và giới hạn chưa phủ: Casino Live (người chơi chỉ kiểm được hạt của mình nằm trong hạt chung của bàn, không kiểm được hạt người khác là thật, nên chưa loại được việc máy chủ tự thêm hạt để chọn kết quả; muốn loại phải dùng nguồn ngẫu nhiên công khai bên ngoài), ván khách chưa đăng nhập (rút ở trình duyệt, không bị chặn). Hạt bí mật nằm trong cơ sở dữ liệu nên ai mở được tệp đó thì đọc được; muốn giấu cả với quản trị phải tách dịch vụ rút số.
 - Duyệt hai người (DEV): một người giữ cả hai tài khoản thì bước duyệt mất tác dụng. Chi tiết: `docs/phong-thu.md`.
-- Sâm Lốc: `@@DO@@`
+- Sâm Lốc: máy mô phỏng giỏi nhất thu 98,1% ±1,5 (6.016 ván, hai hạt độc lập) ở hệ số x2,2 / x2,4, nên mặc định hạ xuống x2,1 / x2,3, khoảng 95%; người đánh đơn giản khoảng 83%. Máy đó là cận dưới của người giỏi thật, chưa chứng minh được cận trên. Quản trị chỉnh cao nhất 98%.
 - Tiến Lên, Đếm Lá: số đo ở mục "Đo máy bài"; khóa hũ bằng `CAM_HU` ở `g/tile.js`.
 - "15 trò làm trước" còn thiếu Săn Thủy Quái, thuộc phần bắn cá.
 
@@ -66,6 +66,7 @@ Trả lời được câu nào thì trả lời; chưa trả lời thì việc k
 - 25/12 (ca-2512-0515), đụng chip và quyền, đã review độc lập:
   - **Sâm Lốc** và **Mậu Binh** vào game (44 trò), đủ 17 thứ tiếng (dịch máy). Chip trừ, trả đúng một lần qua hàng trăm ván có gửi trùng và tắt máy chủ giữa chừng. Sửa sau review: tải lại trang lúc máy nghĩ nước cuối không còn báo sai "cập nhật ở nơi khác"; soi không báo oan ván dở giữ mức cũ, bắt thêm ba kiểu gian ở Sâm Lốc.
   - **Phân quyền:** bảy lỗi cũ đã sửa. Review lần hai tìm thêm và đã sửa: Kế toán, Quản lý xem được mã khuyến mãi đại lý còn dùng được; cảnh báo nới ngưỡng lần hai trong ngày không bật lại; hạ một Chủ khác không hỏi mật khẩu; tên vai như "Quản Iý", "Chủ (1)" vẫn tạo được.
+  - **Casino Live, sảnh, trò quay, bắn cá, Rồng Hổ, Baccarat:** xem "Đợt hình và sảnh".
   - **Khác:** ngưỡng 24 giờ cả hệ thống và hệ số điểm, sao lưu DEV, captcha và mã khôi phục ở LIVE, gói đầu tư mô phỏng chỉnh được.
 - 24/12 tối (ca-2412-1415), đã push: tên và chân dung máy người lớn ở Phỏm; trang Giới thiệu, Đầu tư, Trợ giúp, Cửa hàng, Nạp rút, Đại lý, quản trị hết tràn ngang và câu báo rõ; bố cục 42 trò ở 5 cỡ màn; bàn VIP hiện cam kết; biên lai không còn làm nghẽn máy chủ; báo cáo nặng chạy luồng phụ; báo cáo giữ chân; nhắc giờ chơi; câu dạy luật ở trò quay; cảnh trúng cửa hiếm; chip mỗi giây ở bắn cá; test và chống thổi số quảng cáo; soi bản LIVE từ gói đóng (42 trò mở và chơi được); biểu tượng trang.
 - 24/12 tối, đụng chip và quyền, đã push sau review độc lập: ngưỡng 10 triệu tính chung chip tự vào ví và chip quản trị cộng; sự kiện phát chip tính vào hạn mức (phải khai tổng số suất); đơn của tài khoản đã xóa bị từ chối; phiếu khôi phục không bị người khác làm hỏng; Poker Đổi Bài và Liêng hết bị ghi nghi oan.

@@ -37,7 +37,7 @@ Tài Xỉu có **Nặn bát** và lịch sử các ván gần đây. Xóc Đĩa 
 
 Vài trò mới (mức trả là mức gốc, quản trị chỉnh được):
 - **Liêng:** ba lá, đấu ba máy. Đặt gà, xem bài rồi úp, theo hoặc tố. Sáp > Liêng > Ảnh > điểm. Người thắng nhận 95% cả gà. Người chơi giỏi nhất thu về khoảng 93,8% ở cấp máy đang chạy (đo mô phỏng, `node test/lieng-do.js`); mức trả không chỉnh được.
-- **Sâm Lốc:** mười lá, đấu ba máy, không xét chất, có báo Sâm. Về nhất nhận x2,2, báo Sâm trọn lọt x2,4, thua thì mỗi lá đã ra được hoàn 1/10 mức. Tỉ lệ thu về tùy cách đánh, đo bằng `node test/samloc-do.js`.
+- **Sâm Lốc:** mười lá, đấu ba máy, không xét chất, có báo Sâm. Về nhất nhận x2,1, báo Sâm trọn lọt x2,3, thua thì mỗi lá đã ra được hoàn 1/10 mức. Người mô phỏng giỏi nhất thu khoảng 95% (sai số ±1,5), đo bằng `node test/samloc-do.js`.
 - **Mậu Binh:** 13 lá xếp ba chi, so với nhà cái. Ăn 1, 2, 3 chi nhận x0,6, x1,2, x2,1. Người xếp giỏi nhất thu về khoảng 96,8%, bấm Xếp gợi ý khoảng 93% (`node test/maubinh-do.js`); mức trả không chỉnh được.
 - **Lô Tô:** tờ 3 hàng 5 số, rút tối đa 60 bi trong 90, kinh càng sớm thưởng càng lớn. Trả về 96,39%.
 - **Đua Thú:** sáu con thú, đặt con về nhất (đặt được nhiều con), hệ số x3,2 đến x19,2. Trả về 95,2% đến 96% tùy con.

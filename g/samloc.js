@@ -3,7 +3,7 @@
 const SM_LA = 10;
 // He so tra theo muc dat, da gom von: ve nhat, bao Sam tron lot. Thua thi moi la da ra duoc hoan SM_HOAN muc dat (bao Sam hong thi khong).
 // Phan hoan lam nguoi danh binh thuong do thiet so voi nguoi rat gioi. Chot theo so do cua test/samloc-do.js; doi luat, cach may danh hay SM_MAU phai do lai
-const SM_GOC = [2.2, 2.4], SM_HE = [...SM_GOC], SM_HOAN = .1;
+const SM_GOC = [2.1, 2.3], SM_HE = [...SM_GOC], SM_HOAN = .1;
 const smType = cards => { const x = tlType(cards); return x && x.t !== 'thong' ? x : null; };
 // Cung loai thi phai hon BAC (cung bac khac chat khong chan duoc). Chat heo: tu quy, theo tlBeats
 const smBeats = (a, b) => !!a && a.t !== 'thong' && tlBeats(a, b) && (!b || a.t !== b.t || a.n !== b.n || tlRank(a.top) > tlRank(b.top));
@@ -203,7 +203,8 @@ const smMay = (g, mau) => g.hoi ? smBao(g, g.turn, g.cap !== 1 && smNenBao(smVie
 const smTra = (g, lam = tron) => g.back ??= lam(g.bet * (g.win ? g.sam === 0 ? 0 : SM_HOAN * (SM_LA - g.hands[0].length) : g.he[g.sam === 0 ? 1 : 0]));
 
 // Ti le thu ve cua tung kieu nguoi choi, do bang test/samloc-do.js: [ten, phan van ve nhat, phan van bao Sam tron lot, phan muc dat duoc hoan trung binh]
-const SM_DO = [['Đánh đơn giản, chặn được là chặn', .2141, 0, .3796], ['Đánh và báo Sâm như máy', .2422, .0078, .294], ['Người chơi giỏi nhất đo được', .255, .0088, .3823]];
+// Do 25/12/2026 o he so 2,2 / 2,4, hai hat doc lap, 6.016 van: nguoi gioi thu 98,1% ±1,5, sat 100% nen ha goc xuong 2,1 / 2,3. 'Gioi nhat do duoc' la nguoi mo phong manh nhat da dung, khong phai can tren da chung minh.
+const SM_DO = [['Đánh đơn giản, chặn được là chặn', .2141, 0, .3796], ['Đánh và báo Sâm như máy', .2422, .0078, .294], ['Người chơi giỏi nhất đo được', .2779, .0079, .3506]];
 const smTiLe = (he = SM_HE) => SM_DO.map(([ten, a, b, c]) => [ten, a * he[0] + b * he[1] + c]);
 
 // ===== Giao dien: dung chung ban, ghe va dien cua g/tienlen.js =====

@@ -84,7 +84,7 @@ const mbLa = l => Array.isArray(l) && l.length === 13 && l.every(c => Array.isAr
 const mbLai = g => { if (!mbLa(g.me) || !mbLa(g.cai)) return null; const x = { bet: g.bet, me: g.me, cai: g.cai, done: false }; return mbSoi().mbChot(x, g.xep) === null ? null : x; };
 // Tien tra le lam tron len hoac xuong: nhan so trong van neu lech duoi 1 chip so voi muc x he so
 const lech1 = (back, dung) => Math.abs(back - dung) < 1 ? back : Math.floor(dung);
-const SM_HE = [2.2, 2.4]; // Sam Loc: ve nhat, bao Sam tron lot (SM_GOC o g/samloc.js); thua duoc hoan 1/10 muc cho moi la da ra
+const SM_HE = [2.1, 2.3]; // Sam Loc: ve nhat, bao Sam tron lot (SM_GOC o g/samloc.js); thua duoc hoan 1/10 muc cho moi la da ra
 // Van do giu he so luc chia: chi nhan cap he so ma mot muc quan tri hop le sinh ra duoc (hai so le, cung ti le voi goc, muc 85 den 98). Khac thi tinh theo goc
 const smBang = he => Array.isArray(he) && he.length === 2 && he.every(x => Number.isFinite(x) && Math.abs(x * 100 - Math.round(x * 100)) < 1e-6) && he[0] >= 1.7 && he[0] <= 2.3 && Math.abs(he[1] - he[0] * SM_HE[1] / SM_HE[0]) < .0115 ? he : SM_HE;
 const smLuat = he => [he[1], TRAN, [0, .1, .2, .3, .4, .5, .6, .7, .8, .9, ...he]];
@@ -161,7 +161,7 @@ const BAN = {
   baccarat: { cua: k => ['p', 'b', 't'].includes(k) || Object.hasOwn(BC_PHU, k), tra({ p = 0, b = 0, t = 0, ...phu }, k, la) {
     const chinh = { p: p * 2, b: b + Math.floor(b * 19 / 20), t: t * 9 + p + b }[k];
     if (chinh === undefined || !Object.keys(phu).length) return chinh;
-    if (!Array.isArray(la) || la.length !== 2 || !la.every(h => Array.isArray(h) && (h.length === 2 || h.length === 3) && h.every(Array.isArray))) return undefined;
+    if (!Array.isArray(la) || la.length !== 2 || !la.every(h => Array.isArray(h) && (h.length === 2 || h.length === 3) && h.every(c => Array.isArray(c) && c.length === 2 && Number.isInteger(c[0]) && c[0] >= 2 && c[0] <= 14 && Number.isInteger(c[1]) && c[1] >= 0 && c[1] <= 3))) return undefined;
     const diem = h => h.reduce((s, [r]) => s + (r === 14 ? 1 : r >= 10 ? 0 : r), 0) % 10, [x, y] = la.map(diem);
     if (k !== (x > y ? 'p' : y > x ? 'b' : 't')) return undefined;
     return chinh + tong(Object.entries(phu).map(([c, v]) => Math.floor(v * BC_PHU[c](la) / 100)));

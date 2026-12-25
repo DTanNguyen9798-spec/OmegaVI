@@ -134,7 +134,7 @@
       return `<div class="lvtab" role="tablist">${Object.entries(SB_TABS).map(([k, [ten]]) => `<button role="tab" data-lvtab="${k}">${ten}</button>`).join('')}</div><div class="lvb-sb" data-tab="chinh">${nhom('chinh', 'n5', l('chinh'))}${nhom('tong', 'n14', l('tong'))}${nhom('mat', 'n6', l('mat'))}${nhom('doi', 'n12', l('doi'))}${nhom('cap', 'n15', l('cap'))}</div>`;
     },
   };
-  const trung = (id, k, q) => PHU[k] ? bnBacTrung(k, q) : id === 'longho' || id === 'baccarat' ? q.win === k : id === 'roulette' ? bnRouMul(k, q.n) > 0 : id === 'sicbo' ? SB[k].mul(q.d) > 0 : XD[k][2](tongO(q.d));
+  const trung = (id, k, q) => id === 'baccarat' && PHU[k] ? bnBacTrung(k, q) : id === 'longho' || id === 'baccarat' ? q.win === k : id === 'roulette' ? bnRouMul(k, q.n) > 0 : id === 'sicbo' ? SB[k].mul(q.d) > 0 : XD[k][2](tongO(q.d));
   const CAU = {
     longho: { d: ['R', '#c3202e'], t: ['H', '#1c62bd'], h: ['=', '#12804a'] }, baccarat: { p: ['Con', '#1c62bd'], b: ['Cái', '#c3202e'], t: ['H', '#12804a'] },
     roulette: n => [n, bnHex(n)], sicbo: s => [s, s >= 11 ? '#c3202e' : '#1c62bd'], xocdia: n => [n, n % 2 ? '#1c62bd' : '#c3202e'],
@@ -166,7 +166,7 @@
     const b = BANL[id];
     const bang = 'Kết quả các ván gần đây, mới nhất ở cuối';
     $('body').innerHTML = `<div class="lvr lv-${id} ban-${b.mau}">
-      <picture><source media="(min-aspect-ratio:1/1)" srcset="${bnHinh('phongngang')}"><img class="lv-phong" src="${bnHinh('phongdoc')}" alt=""></picture>
+      <picture><source media="(min-aspect-ratio:1/1)" srcset="${ANHL}longhoban/lop/phongngang.webp"><img class="lv-phong" src="${ANHL}longhoban/lop/phongdoc.webp" alt=""></picture>
       <div class="lv-tren"><h2>${b.ten}</h2><span class="lv-hinh" title="Người chia là hình minh họa, kết quả do máy chủ rút sau khi khóa cược">Bàn chung</span><details class="lv-luat"><summary>Luật</summary><p>${TILE.luatLive(id, b.luat)}<br>Kết quả do máy chủ rút ngẫu nhiên sau khi khóa cược. Người chia là hình minh họa, không phải quay trực tiếp. Chip chỉ để chơi.</p><p id="lvHu" hidden></p></details></div>
       <div class="lv-dau"><div class="lv-bang lv-cau" id="lvCau" role="img" aria-label="${bang}"></div>
         <div class="lv-cho"><i class="lv-den"></i><img class="lv-nguoi" src="${hinhL(id, 'nguoi')}" alt="Người chia, hình minh họa"><img class="lv-cum" src="${hinhL(id, 'vat')}" alt=""><span class="lv-minh">Hình minh họa</span></div>
