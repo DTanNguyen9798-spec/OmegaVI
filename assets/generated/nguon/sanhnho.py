@@ -1,7 +1,7 @@
 # Hinh nho cho sanh (g/anh.js, g/sanhsong.js). Doi hinh goc thi chay lai: python3 assets/generated/nguon/sanhnho.py
 #   sanh/lop/o_<tro>.webp       : cac lop o sanh cua tro ghep san thanh mot tam, hien trong luc cho canh song
 #   sanh/lop/<thumuc>_<ten>.webp: hinh canh song thu nho cho dien thoai doc, ti le = co ve lon nhat do o man rong den 450px (canvas toi da 1,5 px moi don vi) cong 5%.
-#   ca/rong khong co ban nho: bon tro quay va Me Luoi Day dung lai hinh goc sanh da tai
+#   ca/rong khong co ban nho: Me Luoi Day dung lai hinh goc sanh da tai
 # Ghi kem sanhnho.json: ma bam hinh goc, test/anh.test.js so de bao khi hinh goc da doi ma chua chay lai
 import hashlib, io, json, os, re
 from PIL import Image, ImageFilter
@@ -27,7 +27,7 @@ lieng b4:.51 b6:.51 nen:.63
 maubinh chi1:.51 chi2:.51 chi3:.51 nen:.63
 linhthu phuong:.55
 longcung o_canh:.62 o_chu:.62
-longho dauho:.49 daurong:.44 jden:.79 jdo:.79 kden:.79 nen:.63 qden:.79 qdo:.79
+longho dauho:.49 daurong:.44 hodong:.58 jden:.79 jdo:.79 kden:.79 nen:.63 qden:.79 qdo:.79 rongdong:.58
 loto bi:.51 to:.51
 luoi o_canh:.62 o_chu:.62
 mientay o_canh:.62 o_chu:.62
@@ -53,7 +53,7 @@ xidach ban_doc:.59 ban_ngang:.45 nen:.63
 xocdia o_bat:.62 o_canh:.62 o_dia:.62
 xuongkeo o_canh:.62 o_chu:.62
 '''
-LUOI = {'ca/xu': (16, 2), 'linhthu/phuong': (8, 5)} # dai khung: (cot, hang), thu tung o de khung khong lem sang nhau
+LUOI = {'ca/xu': (16, 2), 'linhthu/phuong': (8, 5), 'longho/rongdong': (4, 2), 'longho/hodong': (4, 2)} # dai khung: (cot, hang), thu tung o de khung khong lem sang nhau
 doc = lambda f: open(os.path.join(G, f), encoding='utf8').read()
 CA = {m[1]: (int(m[3]), -(-int(m[2]) // int(m[3]))) for m in re.finditer(r'^  (\w+): \[(\d+), (\d+), -', doc('luoi.js').split('const LU_ANH')[1].split('\n};')[0], re.M)}
 os.makedirs(RA, exist_ok=True); bam = {}; tong = [0, 0]

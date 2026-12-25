@@ -94,7 +94,8 @@ test('du tep hinh cho moi bieu tuong, moi tro duoi 400 KB', () => {
   for (const id of Object.keys(TRO)) {
     const D = path.join(__dirname, '..', 'assets/generated', id, 'lop'), can = get(`Object.keys(QY.${id}.sym)`).map(k => 's' + k).concat('nen', id === 'rongbien' ? ['nv1', 'nv2', 'rongdoc'] : get(`QY.${id}.vat`));
     for (const f of can) assert.equal(fs.readFileSync(path.join(D, f + '.webp')).toString('latin1', 8, 12), 'WEBP', `${id}/${f}`);
-    if (id !== 'rongbien') { assert.equal(get(`QY.${id}.vat`).length, 2); assert.ok(!fs.existsSync(path.join(D, 'nv1.webp')) && !fs.existsSync(path.join(D, 'nv2.webp')), id); } // nhan vat cu da bo
+    if (id === 'rongbien') assert.deepEqual([get('QY.rongbien.vat'), get('QY.rongbien.lon')], [['nv1'], 'nv2']); // mot con rong ta thuc, hinh ha mieng o man thang lon
+    else { assert.equal(get(`QY.${id}.vat`).length, 2); assert.ok(!fs.existsSync(path.join(D, 'nv1.webp')) && !fs.existsSync(path.join(D, 'nv2.webp')), id); } // nhan vat cu da bo
     assert.ok(fs.readdirSync(D).reduce((t, f) => t + fs.statSync(path.join(D, f)).size, 0) < 400e3, id);
   }
 });
