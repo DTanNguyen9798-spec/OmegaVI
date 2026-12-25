@@ -134,3 +134,7 @@ Chờ chủ dự án, đừng tự chọn:
 
 Đã chốt, đừng hỏi lại: chip quà vẫn rút được (giả lập); hạng VIP không trừ phần đã rút; khôi phục tài khoản "bị chiếm" giữ như cũ.
 Nạp, rút chỉ ở DEV và là giả lập; không đưa lên LIVE khi chủ dự án chưa xem xét.
+
+## Rồng mới: DỞ, phiên trên máy làm tiếp (25/12)
+- Chủ dự án bảo tạm dừng 25/12, hôm sau làm tiếp. Cloud ĐỪNG làm trùng việc này (cả việc 3 "nén hình rồng" ở trên: chờ rồng mới; phượng thì vẫn làm được).
+- Đã có script dựng ảnh tĩnh, chưa ghép game, chưa đổi ảnh nào trong `assets/`. Chi tiết: `dung-hinh.md`, mục "Rồng nguyên con mới".
