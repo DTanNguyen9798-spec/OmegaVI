@@ -125,7 +125,7 @@
 #dlg.g-xocdia .vls .dai i.chan{background:#e9eef2;color:#16202a;box-shadow:inset 0 0 0 1px #8fa0ad}
 #dlg.g-xocdia .vls .dai i:last-child{box-shadow:0 0 0 2px #ffd36a}
 #dlg.g-xocdia #body.busy.nan .xdbat{display:block;animation:tx-lac .9s both;pointer-events:auto;touch-action:none;cursor:grab}
-@media (orientation:portrait) and (max-width:699px){#dlg.g-xocdia #body>.vls{grid-row:11}}
+@media (orientation:portrait) and (max-width:699px){#dlg.g-xocdia #body>.vls{grid-row:10}#dlg.g-xocdia #body>.rule{grid-row:11}}
 @media (max-height:500px) and (orientation:landscape){#dlg.g-xocdia #body>.vls{grid-row:7;margin-top:4px}#dlg.g-xocdia .vls label{min-height:26px}}
 /* man may tinh: dai lich su nam truoc dong luat va van thay duoc khong can cuon */
 @media (min-width:700px) and (min-height:501px){#dlg.g-xocdia #body>.vls{grid-row:8}#dlg.g-xocdia #body>.rule{grid-row:9}}
@@ -179,3 +179,8 @@
   #dlg.g-xocdia .cs-d{flex-direction:row;justify-content:center;gap:6px;align-items:baseline}
   #dlg.g-xocdia .bc button:is([data-xd=chan],[data-xd=le]) .cs-d{flex-direction:column;align-items:center;gap:0}
 }
+
+/* khung vat goc ho phach (--ho o g/cuaso.css) */
+#dlg.g-xocdia #body>.xdkhung{border-image:var(--ho) 40 fill/22px stretch}
+#dlg.g-xocdia .table .cs-hu{top:-6px}
+@media (max-height:500px) and (orientation:landscape){#dlg.g-xocdia #body>.xdkhung{border-image-width:14px}}

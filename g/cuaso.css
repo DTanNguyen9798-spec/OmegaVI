@@ -87,12 +87,29 @@
 }
 
 /* thanh cam ket bam cuoi ban (chi ban Dev co cam ket) */
-#dlg .cs-cam{grid-column:1/-1;display:flex;align-items:center;gap:8px;width:100%;max-width:560px;margin:8px auto 0;padding:3px 3px 3px 12px;border:1px solid #c99a4e;border-radius:22px;background:#2a1204e6;color:#f3dcaa;font:700 12px/1.3 'Baloo 2',sans-serif;order:9}
+#dlg .cs-cam{grid-column:1/-1;display:flex;align-items:center;gap:8px;width:100%;max-width:560px;margin:8px auto 0;padding:3px 3px 3px 12px;border:2px solid #e0a040;border-radius:22px;background:linear-gradient(#5a2c06,#2a1204);box-shadow:0 0 0 1px #5a3008,0 4px 10px #000a;color:#f3dcaa;font:700 12px/1.3 'Baloo 2',sans-serif;order:9}
 #dlg .cs-cam b{flex:none;color:#ffd257}
 #dlg .cs-cam code{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px}
 #dlg .cs-cam button{flex:none;min-height:32px;padding:0 12px;border:1px solid #ffd98a;border-radius:18px;background:linear-gradient(#7a4a10,#3a1c04);color:#ffe9b0;font:800 12px 'Baloo 2',sans-serif}
 #dlg.g-xocdia #body>.cs-cam{grid-row:20}
 #dlg:is(.g-taixiu,.g-baucua) #body>.cs-cam{grid-column:1/-1!important}
+/* ===== Ban theo anh mau (chu du an 25/12): khung vat goc ho phach, thanh tong tren dinh, dem nguoc, ma van ===== */
+#dlg:is(.g-taixiu,.g-sicbo,.g-baucua,.g-xocdia){--ho:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23ffe9a8'/%3E%3Cstop offset='.5' stop-color='%23e08a14'/%3E%3Cstop offset='1' stop-color='%237a3c04'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M30 0H90L120 30V90L90 120H30L0 90V30Z' fill='url%28%23g%29'/%3E%3Cpath d='M31 4H89L116 31V89L89 116H31L4 89V31Z' fill='%23a9560a'/%3E%3Cpath d='M34 11H86L109 34V86L86 109H34L11 86V34Z' fill='%23e08a14'/%3E%3Cpath d='M35 13H85L107 35V85L85 107H35L13 85V35Z' fill='%234a2306'/%3E%3C/svg%3E");--o:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23f0c067'/%3E%3Cstop offset='.5' stop-color='%239a5a12'/%3E%3Cstop offset='1' stop-color='%235e3308'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M30 0H90L120 30V90L90 120H30L0 90V30Z' fill='url%28%23g%29'/%3E%3Cpath d='M31 4H89L116 31V89L89 116H31L4 89V31Z' fill='%232a1203'/%3E%3Cpath d='M34 11H86L109 34V86L86 109H34L11 86V34Z' fill='%239a5a12'/%3E%3Cpath d='M35 13H85L107 35V85L85 107H35L13 85V35Z' fill='%23241003'/%3E%3C/svg%3E")}
+.cs-khung{position:absolute;z-index:-1;pointer-events:none;border:22px solid #0000;border-image:var(--ho) 40 fill/22px stretch;filter:drop-shadow(0 10px 14px #000c)}
+/* tong dat ca cac cua va dem nguoc: chi ve khi co nguon so (ban LIVE chua co nen khong hien) */
+#dlg .cs-hu{position:absolute;z-index:7;left:50%;top:-13px;translate:-50% 0;padding:0 18px;border:2px solid #f0c067;border-radius:4px 4px 18px 18px;background:linear-gradient(#8d1420,#3c050c);box-shadow:0 0 14px #ffae3a77,0 3px 8px #000c;font:800 clamp(15px,2.6dvh,28px)/1.45 'Baloo 2',sans-serif;font-style:normal;color:#fff;white-space:nowrap;font-variant-numeric:tabular-nums;pointer-events:none}
+#dlg .cs-hu:before{content:'\2684';margin-right:8px;color:#ffe3a0}
+#dlg .cs-dem{position:absolute;z-index:7;display:grid;place-items:center;width:38px;height:38px;border:2px solid #f0c067;border-radius:50%;background:radial-gradient(#3a2a20,#0a0605);box-shadow:0 3px 8px #000c;font:800 17px/1 'Baloo 2',sans-serif;font-style:normal;color:#fff;font-variant-numeric:tabular-nums;pointer-events:none;left:var(--dem-x,calc(100% - 48px));top:var(--dem-y,8px)}
+#dlg .cs-dem:empty,#dlg .cs-hu:empty,#dlg #body.busy .cs-dem{display:none}
+#dlg.g-taixiu .cs-dem{--dem-x:calc(50% + var(--k)*86px);--dem-y:calc(50% - var(--k)*66px)}
+#dlg.g-xocdia .cs-dem{--dem-x:calc(50% + var(--d)*.4);--dem-y:calc(var(--d)*.18)}
+/* hang cham lich su trong ray toi, so van cua may nay dung dau ray */
+#dlg :is(.txls,.vls .dai,.sbhist)[data-ma]{align-items:center}
+#dlg :is(.txls,.vls .dai,.sbhist)[data-ma]:before{content:'#' attr(data-ma);flex:none;margin-right:5px;font:800 12px/1 'Baloo 2',sans-serif;color:#c9a96e}
+#dlg :is(.txls,.vls .dai){min-height:28px;min-width:min(240px,70vw);padding:3px 10px;border:1px solid #c99a4e;border-radius:18px;background:#160a02e6;box-shadow:inset 0 2px 6px #000c}
+/* chua co van nao: ray hien cac o cham trong */
+#dlg :is(.txls,.vls .dai):empty{background:radial-gradient(circle,#0000 0 6px,#c99a4e55 7px 8px,#0000 9px) center/24px 100% space,#160a02e6}
+
 /* dien thoai doc thap: so them vao o nao thi thu dia lai bay nhieu, de chip va nut van nam trong man */
 @media(orientation:portrait) and (max-width:699px){
   #dlg:is(.g-baucua,.g-xocdia,.g-sicbo) .cs-d{flex-direction:row;justify-content:center;align-items:baseline;gap:6px}
