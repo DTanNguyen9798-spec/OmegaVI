@@ -60,25 +60,27 @@ function moSoCai({ db, q, tx: tx0, noiLai = false }) {
   // Ngay mo so: toi het ngay nay thong ke lay so nguon cu (phat-so.js). So da co tu truoc thi lay ngay cua dong dau
   const dau = q('SELECT MIN(at) t FROM so_cai').get().t;
   q('INSERT OR IGNORE INTO so_cai_moc VALUES(1, ?)').run(new Date(dau ?? Date.now()).toLocaleDateString('sv'));
-  let viec = []; // [pid, dv, so, lydo, ma] cua giao dich dang chay
-  const lyDo = (pid, dv, so, lydo, ma = null) => { if (so) viec.push([pid, dv, so, lydo, ma]); };
+  // Gio cua dong la luc bao ly do (cung luc so nguon ghi ngay), khong phai luc chot: giao dich vat qua nua dem dung ngay mo so
+  // thi hai so van xep khoan do vao cung mot ngay, khong tinh hai lan
+  let viec = [], batDau = 0; // viec: [pid, dv, so, lydo, ma, luc] cua giao dich dang chay
+  const lyDo = (pid, dv, so, lydo, ma = null) => { if (so) viec.push([pid, dv, so, lydo, ma, Date.now()]); };
   const so = v => Number.isSafeInteger(v) ? v : 0;
   function ghi(du_ = 'khong_ro') { // du_: ly do cho phan khong duong nao nhan
     const cho = q('SELECT pid FROM so_cai_cho').all(); if (!cho.length) return;
-    const at = Date.now(), them = (pid, dv, n, lydo, ma, sau) => q('INSERT INTO so_cai(at, pid, dv, so, lydo, ma, sau) VALUES(?, ?, ?, ?, ?, ?, ?)').run(at, pid, dv, n, lydo, ma, sau);
+    const at = Date.now(), them = (pid, dv, n, lydo, ma, sau, luc = at) => q('INSERT INTO so_cai(at, pid, dv, so, lydo, ma, sau) VALUES(?, ?, ?, ?, ?, ?, ?)').run(luc, pid, dv, n, lydo, ma, sau);
     for (const { pid } of cho) {
       const p = q('SELECT w FROM players WHERE id = ?').get(pid), w = p ? JSON.parse(p.w) : null;
       for (const [dv, nay] of [['chip', so(w?.chip)], ['diem', so(w?.free) + so(w?.paid) + so(w?.locked)]]) {
         const cuoi = q('SELECT sau FROM so_cai WHERE pid = ? AND dv = ? ORDER BY id DESC LIMIT 1').get(pid, dv); let du = cuoi?.sau ?? 0;
         const l = p ? viec.filter(x => x[0] === pid && x[1] === dv) : [], du0 = nay - l.reduce((a, x) => a + x[2], 0) - du;
-        if (!cuoi && p) them(pid, dv, du0, 'dau', null, du += du0); // so du dau, ke ca bang 0: tu day tro di doi vi nao cung phai co ly do
-        for (const [, , n, lydo, ma] of l) them(pid, dv, n, lydo, ma, du += n);
+        if (!cuoi && p) them(pid, dv, du0, 'dau', null, du += du0, batDau || at); // so du dau, ke ca bang 0: tu day tro di doi vi nao cung phai co ly do
+        for (const [, , n, lydo, ma, luc] of l) them(pid, dv, n, lydo, ma, du += n, luc);
         if (nay !== du) them(pid, dv, nay - du, p ? du_ : 'xoa', null, nay);
       }
     }
     q('DELETE FROM so_cai_cho').run();
   }
-  const tx = fn => tx0(() => { viec = []; const r = fn(); ghi(); viec = []; return r; });
+  const tx = fn => tx0(() => { viec = []; batDau = Date.now(); const r = fn(); ghi(); viec = []; batDau = 0; return r; });
   // Doi chieu khong chan may chu: luong phu mo ket noi chi doc rieng, dem tren mot anh chup cua co so du lieu (WAL nen khong khoa ai).
   // Moi luc mot luong; ai goi khi luong dang chay thi dung chung lan KE TIEP, vi anh chup dang dem co the cu hon luc ho hoi
   let dang = null, ke = null, luong = null, dong = false;

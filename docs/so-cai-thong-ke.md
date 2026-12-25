@@ -14,6 +14,8 @@
 
 Dữ liệu cũ: trước khi có sổ cái, mỗi ví chỉ được ghi một dòng `dau` (số dư lúc mở sổ), không có lịch sử. Ngày mở sổ cái cũng lấy từ sổ nguồn vì sổ cái chỉ phủ một phần ngày đó. Ngày mở ghi ở bảng `so_cai_moc`.
 
+Cột `at` của dòng là giờ lúc đường đó báo lý do (cùng lúc sổ nguồn ghi ngày), không phải giờ chốt giao dịch: giao dịch vắt qua nửa đêm đúng ngày mở sổ không bị tính ở cả hai sổ. Dòng `dau` lấy giờ bắt đầu giao dịch.
+
 Trần chưa đọc sổ cái vì sổ cái ghi dòng ở cuối giao dịch: chốt hoa hồng nhiều người trong một giao dịch sẽ không thấy khoản vừa phát.
 
 Khác nhau đã biết giữa hai sổ:
