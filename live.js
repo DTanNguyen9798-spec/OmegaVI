@@ -127,6 +127,7 @@ function taoLive({ store, Err, playerOf, mine, putW, tat = () => false, tile = (
   // Da khoa cuoc roi moi rut. Rut, tra chip va ghi van nam trong mot giao dich
   function mo(b) {
     const st = cb?.lay(b.van, b.id);
+    if (cb && !st) throw new Error(`Mất hạt đã cam kết của ván ${b.van}`); // khong rut bang so khac: ngat() hoan chip
     if (st) xepLaiShoe();
     const kq = b.luat.rut(st ? st.so : rnd);
     const ds = tx(() => {

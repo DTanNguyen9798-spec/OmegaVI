@@ -323,6 +323,19 @@ test('DEV: qua /api/live/dat, hai may xoa cuoc roi dat lai, may bi tu choi: /toi
   assert.equal(chip(), 9700 + bl.tra); assert.equal(app.q('SELECT COUNT(*) n FROM lv_lenh WHERE pid = ?').get(p.id).n, 3);
 });
 
+test('Casino Live: mat hat da cam ket giua van thi hoan chip, khong rut bang so khac', async t => {
+  const { app, nguoi } = await mo(t, taoDev, { live: { nhip: { dat: 1500, khoa: 10, xem: 60, dien: .05, gom: 10 } } }), port = app.server.address().port, b = app.casino.ban.roulette, p = await nguoi('mat_hat'), cho = ms => new Promise(r => setTimeout(r, ms));
+  app.q('INSERT INTO lv_vi(pid, chip, nap) VALUES(?, 1000, 1000)').run(p.id); t.mock.method(console, 'error', () => {});
+  await new Promise(ok => { const r = http.get({ host: '127.0.0.1', port, path: '/api/live/nghe?ban=roulette', agent: false, headers: { cookie: p.ck } }, s => { s.on('data', ok); s.on('error', () => {}); }); r.on('error', () => {}); t.after(() => r.destroy()); });
+  for (let i = 0; i < 1000 && !(b.pha === 'dat' && b.den - Date.now() > 1000); i++) await cho(10); const van = b.van;
+  const r = await p.goi('POST', 'live/dat', { uid: p.id, ban: 'roulette', van, ma: crypto.randomUUID(), cua: { red: 100 } }); assert.equal(r.status, 200, r.json.error);
+  app.q('DELETE FROM cb_live WHERE van = ?').run(van);
+  const xem = () => app.q('SELECT tra, hoan FROM lv_cuoc WHERE van = ?').get(van); for (let i = 0; i < 1000 && xem().tra === null; i++) await cho(10);
+  assert.deepEqual({ ...xem() }, { tra: 100, hoan: 1 }); assert.equal(app.q('SELECT chip FROM lv_vi WHERE pid = ?').get(p.id).chip, 1000); assert.equal(app.q('SELECT COUNT(*) n FROM lv_van WHERE van = ?').get(van).n, 0);
+  assert.equal((await p.goi('GET', 'bienlai/mot?van=live:roulette:' + van)).json.congBang.trangThai, 'hoan'); assert.deepEqual(app.casino.kiem(), []);
+  for (let i = 0; i < 500 && b.van === van; i++) await cho(10); assert.ok(b.van > van, 'ban chay tiep');
+});
+
 test('ban VIP: mat hang giua chung hay mo trang khi da mat hang thi noi ro va cho mang chip ve vi; con hang thi noi lai', async () => {
   let ban = true, chip = 700, treo = 100, rut = 0;
   const p = trangVip(async (d, b) => {
