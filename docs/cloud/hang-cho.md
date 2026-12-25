@@ -43,8 +43,8 @@ C. Các trò còn lại: đối chiếu đặc tả và dựng hình mới, mỗ
 ## Sẵn sàng (làm từ trên xuống)
 Còn lại, ai rảnh thì nhận:
 1. Bước 10 của `docs/live-may-chu-giu-chip.md`: diễn tập trên bản chép dữ liệu THẬT (cần chủ dự án), đo tải qua proxy. Phần dữ liệu giả đã đo xong.
-2. Gộp chung mã nút Quay, Tự quay của các trò quay (`g/slot.js`, `g/quay.js`, `g/vuontrai.js`, `g/thantai.js`, `g/khongoc.js`).
-3. Tự đánh cho ghế Liêng ở bàn bài quản trị (DEV).
+2. Đo khung hình bắn cá trên máy có GPU hoặc điện thoại thật (máy cloud không có GPU; phần tính mỗi khung 0,5-3 ms).
+3. Soi Baccarat (`soi.js`): kiểm cả luật rút lá thứ ba của ván trình duyệt khai (lợi ích có hạn, chỉ khi trình duyệt giữ chip).
 4. `ca/lop/rong.webp` (702 KB) ở sảnh điện thoại: làm bản nhỏ như dải Rồng Hổ.
 - Hình rồng, phượng ở bảng quảng cáo (1,7 MB): nén lại thì xấu đi rõ, giữ nguyên. Muốn nhẹ hơn thì xuất lại từ `assets/generated/nguon/linhthu*.py`.
 
@@ -60,7 +60,7 @@ Trả lời được câu nào thì trả lời; chưa trả lời thì việc k
 ## Ghi chú kỹ thuật (không cần trả lời)
 - Công bằng và giới hạn chưa phủ: Casino Live (người chơi chỉ kiểm được hạt của mình nằm trong hạt chung của bàn, không kiểm được hạt người khác là thật, nên chưa loại được việc máy chủ tự thêm hạt để chọn kết quả; muốn loại phải dùng nguồn ngẫu nhiên công khai bên ngoài), ván khách chưa đăng nhập (rút ở trình duyệt, không bị chặn). Hạt bí mật nằm trong cơ sở dữ liệu nên ai mở được tệp đó thì đọc được; muốn giấu cả với quản trị phải tách dịch vụ rút số.
 - Duyệt hai người (DEV): một người giữ cả hai tài khoản thì bước duyệt mất tác dụng. Chi tiết: `docs/phong-thu.md`.
-- Sâm Lốc: máy mô phỏng giỏi nhất thu 98,1% ±1,5 (6.016 ván, hai hạt độc lập) ở hệ số x2,2 / x2,4, nên mặc định hạ xuống x2,1 / x2,3, khoảng 95%; người đánh đơn giản khoảng 83%. Máy đó là cận dưới của người giỏi thật, chưa chứng minh được cận trên. Quản trị chỉnh cao nhất 98%.
+- Sâm Lốc: máy mô phỏng giỏi nhất thu 98,1% ±1,5 (6.016 ván, hai hạt độc lập) ở hệ số x2,2 / x2,4, nên mặc định hạ xuống x2,1 / x2,3, khoảng 95%; người đánh đơn giản khoảng 83%. Đo lại ở x2,1 / x2,3: 92,8% ±2,9 (1.316 ván, hạt khác). Máy đó là cận dưới của người giỏi thật, chưa chứng minh được cận trên. Quản trị chỉnh cao nhất 98%.
 - Tiến Lên, Đếm Lá: số đo ở mục "Đo máy bài"; khóa hũ bằng `CAM_HU` ở `g/tile.js`.
 - "15 trò làm trước" còn thiếu Săn Thủy Quái, thuộc phần bắn cá.
 
@@ -129,6 +129,9 @@ Trả lời được câu nào thì trả lời; chưa trả lời thì việc k
 - 25/12 sáng, "LIVE máy chủ giữ chip" làm xong bước 1 đến 9, cờ `MAY_CHU_GIU_CHIP` mặc định TẮT; review so 184 mục khi cờ tắt, chỉ khác những chỗ cố ý đổi (trang pháp lý, giữ kết nối 65 giây). CHƯA nên bật.
 
 ## Đã tự chọn
+- 25/12 (DEV): ghế Liêng do quản trị ngồi thì chọn sẵn Theo hay Úp, không bắt ván dừng chờ; không kịp chọn thì máy quyết.
+- 25/12 (DEV): ván có nước do quản trị tự đánh được tính là ván ép ở cả năm trò (Tiến Lên, Đếm Lá, Sâm Lốc, Phỏm, Liêng): không vào thống kê, người chơi thấy nhãn. Trước đây các ván này vẫn vào thống kê.
+- 25/12: Sâm Lốc mặc định x2,1 / x2,3 thay cho x2,2 / x2,4, vì đo đủ ván thì người giỏi thu sát 100%.
 - 25/12: hạ một Chủ xuống vai thấp hơn cũng phải nhập lại mật khẩu (và mã hai lớp nếu có).
 - 25/12: Nhật ký về tạo quản trị, đổi vai trò, đăng xuất quản trị chỉ Chủ thấy. Cảnh báo sổ chip lệch vẫn cho Quản lý thấy để kịp xử lý.
 - 25/12: cảnh báo cộng trừ lớn, tắt hai lớp, gõ sai mã hai lớp, đổi ngưỡng mà lặp lại trong ngày thì hiện lại là chưa xem.
