@@ -201,3 +201,48 @@ test('tự xóa tài khoản: tin và nhật ký hỗ trợ không còn giữ t�
   const r = await xem();
   assert.doesNotMatch(JSON.stringify([r.tin, r.log, r.khach]), /khach_xoa/);
 });
+
+test('cửa hàng: không hoàn đơn khi khách đang gửi chip ở Casino Live mà ví không đủ để thu; trẻ em mua thì vẫn hoàn', async t => {
+  const m = await mo(t), p = await m.nguoi('gui_live'), q = await m.quan(); await p.post('ch/tuoi', { du18: true });
+  const don = (await p.mua()).j.don, ver = () => m.app.q('SELECT ver FROM players WHERE id = ?').get(p.id).ver, hoan = (x, ly) => q.post('admin/ch/hoan', { don: x, ly, reason: 'khách yêu cầu' });
+  const r = await p.post('live/nap', { uid: p.id, ver: ver(), so: 9000 }); assert.equal(r.status, 200, r.chu); assert.equal(p.chip(), 1000);
+  const k = await hoan(don, 'nham'); assert.equal(k.status, 400); assert.match(k.j.error, /9\.000 chip ở bàn Casino Live/); assert.equal(p.chip(), 1000); assert.equal(m.app.q('SELECT COUNT(*) n FROM ch_hoan').get().n, 0);
+  const v = await p.post('live/rut', { uid: p.id, ver: ver() }); assert.equal(v.status, 200, v.chu);
+  const kq = await Promise.all([1, 2, 3].map(() => hoan(don, 'nham'))); assert.deepEqual(kq.map(x => x.status).sort(), [200, 400, 400]); assert.equal(p.chip(), 0);
+  const hai = (await p.mua()).j.don; assert.equal((await p.post('live/nap', { uid: p.id, ver: ver(), so: 9000 })).status, 200);
+  assert.deepEqual((await hoan(hai, 'duoi18')).j, { thu: 1000, thieu: 9000 }); assert.equal((await q.get('admin/ch')).j.doiSoat.lech, 0);
+});
+
+test('giao đơn chờ gửi song song chỉ cộng một lần; không thấy đơn của người khác', async t => {
+  const m = await mo(t), a = await m.nguoi('khach_a'), b = await m.nguoi('khach_b'), q = await m.quan(); await a.post('ch/tuoi', { du18: true });
+  const don = (await a.mua('nho', { kichban: 'cho' })).j.don, xl = duyet => q.post('admin/ch/cho', { don, duyet, reason: 'giả lập đã trả' });
+  assert.deepEqual((await Promise.all([xl(true), xl(true), xl(false)])).map(r => r.status).sort(), [200, 400, 400]); assert.equal(a.chip(), 10000); assert.equal(nguon(m), 10000);
+  assert.equal((await b.get('ch')).j.don.length, 0); assert.equal((await b.post('ch/mua', { uid: a.id, ver: 0, goi: 'nho', key: khoa() })).status, 409);
+});
+
+test('trường chọn gửi dạng mảng thì báo 400, không thành lỗi máy chủ; mã gói phải là chuỗi', async t => {
+  const m = await mo(t), p = await m.nguoi('gui_mang'), q = await m.quan(); await p.post('ch/tuoi', { du18: true });
+  const don = (await p.mua()).j.don, ma = async r => assert.equal((await r).status, 400);
+  await ma(p.mua('nho', { kichban: ['ok'], lan2: true })); await ma(p.post('ch/khoa', { thoi: ['mai'] })); assert.equal((await p.get('ch')).j.khoaDen, 0);
+  await ma(p.post('ht/gui', { loai: ['loi'], tieude: 'Trò bị đứng', noidung: 'Vòng quay đứng giữa chừng.' }));
+  const id = (await p.post('ht/gui', { loai: 'loi', tieude: 'Trò bị đứng', noidung: 'Vòng quay đứng giữa chừng.' })).j.id;
+  await ma(q.post('admin/ch/hoan', { don, ly: ['nham'], reason: 'thử mảng' }));
+  for (const x of [{ tt: ['xong'] }, { muc: ['khan'] }, { loai: ['khac'] }]) await ma(q.post('admin/ht/sua', { id, ...x }));
+  await ma(q.post('admin/ht/traloi', { id, noidung: 'Đã sửa.', noibo: false, tt: ['xong'] }));
+  for (const x of [['nho'], null, 12, undefined]) await ma(q.post('admin/ch/goi', { goi: [{ id: x, ten: 'Gói Nhỏ', gia: 99, chip: 10000, bat: true }] }));
+});
+
+test('trang hỗ trợ: vai chỉ xem không có nút trả lời, sửa phiếu; nút khóa trong lúc gửi', async () => {
+  const phieu = { id: 1, tieude: '<img src=x onerror=1>', tt: 'moi', muc: 'cao', loai: 'loi', nguoi: '', luc: 1, han1: 2, hanx: 3 }, nut = [{ disabled: false }, { disabled: false }];
+  const dung = quyen => {
+    const o = {}, c = vm.createContext({ URLSearchParams, Date, location: { pathname: '/qt-hotro.html' }, document: { getElementById: id => o[id] ??= { elements: { mau: {}, id: {} }, scrollIntoView() {} }, querySelectorAll: s => s.startsWith('button') ? nut.filter(b => !b.disabled) : [] },
+      fetch: async u => ({ ok: true, json: async () => /admin\/me/.test(u) ? { quyen } : /\/mau/.test(u) ? { ds: [] } : /\/phieu/.test(u) ? { phieu, khach: null, log: [], tin: [{ at: 1, vai: 'khach', ai: '<b>', nd: '<script>' }] } : { loai: { loi: ['Lỗi'] }, muc: { cao: 'Cao' }, tt: { moi: 'Mới' }, admin: [], toi: 'nv', suaMau: false, dem: {}, ds: [], tong: 0 } }) });
+    vm.runInContext(doc('vanhanh-chung.js') + ';' + doc('qt-hotro.js') + ';mo = 1; this.tai = tai; this.lam = lam;', c); return { o, c };
+  };
+  const xem = ['GET ht', 'GET ht/phieu', 'GET ht/mau', 'GET ht/baocao'];
+  for (const [quyen, co] of [[xem, false], [[...xem, 'POST ht/sua', 'POST ht/traloi'], true], [undefined, true]]) {
+    const { o, c } = dung(quyen); await c.tai(); const h = o.noi.innerHTML; assert.match(h, /&lt;script&gt;/); assert.doesNotMatch(h, /<script|<img/);
+    for (const id of ['sua', 'tl', 'nhan']) assert.equal(h.includes(`id="${id}"`), co, `${id} ${quyen}`);
+  }
+  const { c } = dung(undefined); await c.tai(); let xong; const cho = c.lam(() => new Promise(r => { xong = r; }), 'Đã gửi.'); assert.deepEqual(nut.map(b => b.disabled), [true, true]); xong(); await cho; assert.deepEqual(nut.map(b => b.disabled), [false, false]);
+});

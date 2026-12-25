@@ -36,6 +36,7 @@ const MAU = [
 // 20 phieu mau de tap xu ly (ke hoach muc 5.10): [loai, so phieu]
 const PHIEU_MAU = [['muaHang', 3], ['hoanTien', 3], ['khieuNai', 4], ['duoi18', 2], ['kiemSoat', 2], ['duLieu', 2], ['khac', 2], ['biChiem', 1], ['taiKhoan', 1]];
 
+const co = (o, k) => typeof k === 'string' && Object.hasOwn(o, k); // Object.hasOwn doi ['ok'] thanh 'ok': chi nhan chuoi that
 // Quyen tung duong khai o phongthu.js (QUYEN)
 const nhanVien = q => require('./phanquyen.js').bang(true).nguoiCo(q, 'GET ht'); // nguoi mo duoc trang ho tro
 
@@ -87,7 +88,7 @@ function gan({ store, Err, player, pub, admin, lim, coSoThe, vip = () => null })
     'GET /api/ht/toi': player(0, c => { donDep(); return { ds: q('SELECT * FROM ht_phieu WHERE pid = ? ORDER BY id DESC LIMIT 30').all(c.player.id).map(congKhai) }; }),
     'POST /api/ht/gui': player(8192, c => {
       const pid = c.player.id, { loai } = c.body;
-      if (!Object.hasOwn(LOAI, loai)) loi(400, 'Chọn loại yêu cầu.');
+      if (!co(LOAI, loai)) loi(400, 'Chọn loại yêu cầu.');
       const tieude = chu(c.body.tieude, 5, 100, 'Tiêu đề'), noidung = chu(c.body.noidung, 10, 2000, 'Nội dung');
       // Gioi han luu trong co so du lieu nen khoi dong lai may chu khong xoa duoc
       if (q('SELECT COUNT(*) n FROM ht_phieu WHERE pid = ? AND luc > ?').get(pid, Date.now() - NGAY).n >= 5) loi(429, 'Bạn đã gửi 5 yêu cầu trong 24 giờ qua. Hãy trả lời thêm trong yêu cầu đã gửi.');
@@ -135,7 +136,7 @@ function gan({ store, Err, player, pub, admin, lim, coSoThe, vip = () => null })
     }),
     'POST /api/admin/ht/traloi': admin(c => {
       const p = phieu(c.body.id), nd = chu(c.body.noidung, 2, 2000, 'Nội dung'), { noibo, tt } = c.body, nay = Date.now();
-      if (typeof noibo !== 'boolean' || (tt !== undefined && !Object.hasOwn(TT, tt))) loi(400, 'Dữ liệu không hợp lệ');
+      if (typeof noibo !== 'boolean' || (tt !== undefined && !co(TT, tt))) loi(400, 'Dữ liệu không hợp lệ');
       tin(p.id, noibo ? 'noibo' : 'nv', c.admin.name, nd); log(p.id, c.admin.name, noibo ? 'Ghi chú nội bộ' : 'Trả lời khách');
       if (!noibo) {
         const moi = tt ?? 'cho';
@@ -148,7 +149,7 @@ function gan({ store, Err, player, pub, admin, lim, coSoThe, vip = () => null })
     }),
     'POST /api/admin/ht/sua': admin(c => {
       const p = phieu(c.body.id), tt = c.body.tt ?? p.tt, muc = c.body.muc ?? p.muc, nguoi = c.body.nguoi ?? p.nguoi, loai = c.body.loai ?? p.loai, nay = Date.now();
-      if (!Object.hasOwn(TT, tt) || !Object.hasOwn(MUC, muc) || !Object.hasOwn(LOAI, loai)) loi(400, 'Dữ liệu không hợp lệ');
+      if (!co(TT, tt) || !co(MUC, muc) || !co(LOAI, loai)) loi(400, 'Dữ liệu không hợp lệ');
       if (nguoi !== '' && nguoi !== p.nguoi && !nhanVien(q).includes(nguoi)) loi(400, 'Không có nhân viên này, hoặc vai trò của họ không mở được trang hỗ trợ.');
       const doi = [['Trạng thái', TT[p.tt], TT[tt]], ['Mức', MUC[p.muc], MUC[muc]], ['Loại', LOAI[p.loai][0], LOAI[loai][0]], ['Người nhận', p.nguoi || 'chưa có', nguoi || 'chưa có']].filter(([, a, b]) => a !== b).map(([k, a, b]) => `${k}: ${a} → ${b}`);
       if (!doi.length) return {};

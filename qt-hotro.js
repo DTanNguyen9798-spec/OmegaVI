@@ -1,22 +1,28 @@
 // Quan tri ho tro. Moi quyen o may chu (hotro.js)
-let loc = { tt: 'mo' }, mo = 0, tab = 'hop';
+let loc = { tt: 'mo' }, mo = 0, tab = 'hop', quyen; // quyen: cac duong vai nay goi duoc, Chu thi khong co (goi duoc het)
+const lamDuoc = d => !quyen || quyen.includes(d); // chi de an nut, quyen that kiem o may chu (phongthu.js)
 const api2 = (p, b) => api('admin/ht' + p, b);
-async function lam(fn, xong) { try { await fn(); await tai(); bao(xong); } catch (e) { bao(e.message, true); } }
+// Khoa nut trong luc gui: bam hai lan khong gui khach hai tin giong nhau. Loi thi giu nguyen chu dang go
+async function lam(fn, xong) {
+  const nut = [...document.querySelectorAll('button:not(:disabled)')]; nut.forEach(b => { b.disabled = true; });
+  try { await fn(); await tai(); bao(xong); } catch (e) { bao(e.message, true); }
+  nut.forEach(b => { b.disabled = false; });
+}
 const chon = (ten, o, v, trong) => `<select name="${ten}">${trong === undefined ? '' : `<option value="">${trong}</option>`}${o.map(([k, t]) => `<option value="${esc(k)}" ${k === v ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select>`;
 const so = v => v === null ? 'chưa đủ số liệu' : v.toLocaleString('vi-VN', { maximumFractionDigits: 1 });
 const pt = v => v === null ? 'chưa đủ số liệu' : so(v) + '%';
 async function hop() {
   const d = await api2('?' + new URLSearchParams(loc)), mau = (await api2('/mau')).ds;
-  const loai = Object.entries(d.loai).map(([k, v]) => [k, v[0]]), muc = Object.entries(d.muc), tt = Object.entries(d.tt), nguoi = (d.admin.length ? d.admin : [d.toi]).map(a => [a, a]), suaMau = d.suaMau; // Ho tro khong sua mau, khong nap phieu mau
+  const loai = Object.entries(d.loai).map(([k, v]) => [k, v[0]]), muc = Object.entries(d.muc), tt = Object.entries(d.tt), nguoi = (d.admin.length ? d.admin : [d.toi]).map(a => [a, a]), suaMau = d.suaMau, suaPhieu = lamDuoc('POST ht/sua'), traLoi = lamDuoc('POST ht/traloi'); // Ho tro khong sua mau, khong nap phieu mau
   let ct = '';
   if (mo) {
     const x = await api2('/phieu?id=' + mo), p = x.phieu;
     ct = `<div class="card"><p><b>#${p.id} ${esc(p.tieude)}</b>${p.tre ? ' <span class="loi">QUÁ HẠN</span>' : ''}</p>
       <p class="mo">${x.khach ? `${esc(x.khach.name)} (#${x.khach.id})${x.khach.locked ? ', đang bị khóa' : ''}` : p.mau ? 'Khách mẫu' : 'Tài khoản đã xóa'} · tạo ${gio(p.luc)} · hạn trả lời ${gio(p.han1)}${p.tra1 ? ' (đã trả ' + gio(p.tra1) + ')' : ''} · hạn xử lý ${gio(p.hanx)}${p.sao ? ` · khách chấm ${p.sao} sao` : ''}</p>
-      <form id="sua" class="hang">${chon('tt', tt, p.tt)}${chon('muc', muc, p.muc)}${chon('loai', loai, p.loai)}${chon('nguoi', !p.nguoi || nguoi.some(([a]) => a === p.nguoi) ? nguoi : [...nguoi, [p.nguoi, p.nguoi]], p.nguoi, '(chưa giao)')}<button>Lưu</button><button type="button" id="nhan">Tôi nhận</button></form>
+      ${suaPhieu ? `<form id="sua" class="hang">${chon('tt', tt, p.tt)}${chon('muc', muc, p.muc)}${chon('loai', loai, p.loai)}${chon('nguoi', !p.nguoi || nguoi.some(([a]) => a === p.nguoi) ? nguoi : [...nguoi, [p.nguoi, p.nguoi]], p.nguoi, '(chưa giao)')}<button>Lưu</button><button type="button" id="nhan">Tôi nhận</button></form>` : ''}
       ${x.tin.map(m => `<div class="tin ${m.vai === 'khach' ? '' : m.vai}"><p class="mo">${m.vai === 'noibo' ? 'Ghi chú nội bộ · ' : ''}${esc(m.ai)} · ${gio(m.at)}</p>${esc(m.nd)}</div>`).join('')}
-      <form id="tl"><label>Mẫu trả lời ${chon('mau', mau.map(m => [String(m.id), m.ten]), '', '(chọn mẫu)')}</label><textarea name="noidung" required minlength="2" maxlength="2000"></textarea>
-        <div class="hang"><label>Sau khi trả lời ${chon('sau', tt.filter(([k]) => k !== 'moi'), 'cho')}</label><button class="main" name="gui" value="khach">Gửi cho khách</button><button name="gui" value="noibo">Lưu ghi chú nội bộ</button></div></form>
+      ${traLoi ? `<form id="tl"><label>Mẫu trả lời ${chon('mau', mau.map(m => [String(m.id), m.ten]), '', '(chọn mẫu)')}</label><textarea name="noidung" required minlength="2" maxlength="2000"></textarea>
+        <div class="hang"><label>Sau khi trả lời ${chon('sau', tt.filter(([k]) => k !== 'moi'), 'cho')}</label><button class="main" name="gui" value="khach">Gửi cho khách</button><button name="gui" value="noibo">Lưu ghi chú nội bộ</button></div></form>` : ''}
       <details><summary>Nhật ký phiếu</summary>${bang(['Lúc', 'Ai', 'Việc'], x.log.map(l => [gio(l.at), esc(l.ai), esc(l.viec)]), '')}</details></div>`;
   }
   $('noi').innerHTML = `<div class="card so"><div><span>Đang mở</span><b>${fmt(d.dem.mo)}</b></div><div><span>Quá hạn</span><b>${fmt(d.dem.tre)}</b></div><div><span>Chưa ai nhận</span><b>${fmt(d.dem.chuaNhan)}</b></div></div>
@@ -27,9 +33,11 @@ async function hop() {
   $('loc').onsubmit = e => { e.preventDefault(); loc = Object.fromEntries([...new FormData(e.target)].filter(([, v]) => v)); tai(); };
   if (suaMau) $('mauPhieu').onclick = () => lam(() => api2('/phieumau', {}), 'Đã nạp 20 phiếu mẫu.');
   document.querySelectorAll('[data-mo]').forEach(b => b.onclick = () => { mo = +b.dataset.mo; tai(); });
-  if (mo) {
+  if (mo && suaPhieu) {
     $('sua').onsubmit = e => { e.preventDefault(); const f = e.target.elements; lam(() => api2('/sua', { id: mo, tt: f.tt.value, muc: f.muc.value, loai: f.loai.value, nguoi: f.nguoi.value }), 'Đã lưu.'); };
     $('nhan').onclick = () => lam(() => api2('/sua', { id: mo, nguoi: d.toi }), 'Đã nhận phiếu.');
+  }
+  if (mo && traLoi) {
     const tl = $('tl');
     tl.elements.mau.onchange = e => { const m = mau.find(x => String(x.id) === e.target.value); if (m) tl.elements.noidung.value = m.nd; };
     tl.onsubmit = e => { e.preventDefault(); const noibo = e.submitter?.value === 'noibo'; lam(() => api2('/traloi', { id: mo, noidung: tl.elements.noidung.value, noibo, ...(noibo ? {} : { tt: tl.elements.sau.value }) }), noibo ? 'Đã ghi chú.' : 'Đã gửi.'); };
@@ -55,6 +63,7 @@ async function tai() {
       $('trang').innerHTML = '<div class="hang"><button data-tab="hop">Hộp xử lý</button><button data-tab="bc">Báo cáo</button></div><div id="noi"></div>';
       document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; bao(''); tai(); });
     }
+    quyen = (await api('admin/me')).quyen;
     await (tab === 'bc' ? baoCao() : hop());
   } catch (e) { loiTrang(e, true); }
 }

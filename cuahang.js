@@ -16,6 +16,7 @@ const KICHBAN = { ok: 'ok', cho: 'cho', huy: 'huy', loi: 'loi' }; // "Google gia
 const LY = { thieuChip: 'Trả tiền mà không nhận chip', trung: 'Bị trừ hai lần', nham: 'Mua nhầm, chưa dùng', mot_phan: 'Mua nhầm, đã dùng một phần', duoi18: 'Người dưới 18 mua', nguoikhac: 'Người khác dùng máy để mua', nganhang: 'Đòi tiền qua ngân hàng', khac: 'Lý do khác' };
 const MUA_TRUONG = ['uid', 'ver', 'goi', 'key', 'kichban', 'lan2'];
 const daXoa = ten => ten == null || /^da_xoa_/.test(ten); // chu don da tu xoa tai khoan (phongthu.js xoaTk). Dang ky khong cho ten nay, va khong xet khoa vi quan tri co the mo khoa nham
+const co = (o, k) => typeof k === 'string' && Object.hasOwn(o, k); // Object.hasOwn doi ['ok'] thanh 'ok': chi nhan chuoi that
 const TT = { ok: 'Đã giao chip', cho: 'Đang chờ thanh toán', huy: 'Đã hủy', loi: 'Thanh toán lỗi', hoan: 'Đã hoàn' };
 
 function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, canDuyet = Infinity, daCong = () => 0, khiTuVao = () => {} }) {
@@ -80,7 +81,7 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, can
       dung(c);
       const { key, goi, kichban = 'ok', lan2 } = c.body, pid = c.player.id;
       if (typeof key !== 'string' || !/^[\w-]{8,64}$/.test(key)) loi(400, 'Thiếu khóa chống gửi trùng.');
-      if (!Object.hasOwn(KICHBAN, kichban)) loi(400, 'Dữ liệu không hợp lệ');
+      if (!co(KICHBAN, kichban)) loi(400, 'Dữ liệu không hợp lệ');
       // Cung mot khoa: tra lai don cu, khong cong chip lan nua
       const cu = q('SELECT id, goi FROM ch_don WHERE pid = ? AND key = ?').get(pid, key);
       if (cu) { if (cu.goi !== goi) loi(409, 'Khóa này đã dùng cho gói khác.'); const d = motDon(cu.id); return { trung: true, don: d.id, tt: d.tt, ver: c.player.ver, chip: JSON.parse(c.player.w).chip }; }
@@ -112,7 +113,7 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, can
       return { cho: luc };
     }),
     'POST /api/ch/khoa': player(256, c => {
-      const { thoi } = c.body; if (!Object.hasOwn(KHOA, thoi)) loi(400, 'Chọn thời gian khóa.');
+      const { thoi } = c.body; if (!co(KHOA, thoi)) loi(400, 'Chọn thời gian khóa.');
       nguoi(c.player.id); q('UPDATE ch_nguoi SET khoa_den = MAX(khoa_den, ?) WHERE pid = ?').run(Date.now() + KHOA[thoi], c.player.id); // khong rut ngan, khong mo som
       return {};
     }),
@@ -147,11 +148,14 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, can
     // Hoan don: thu lai chip cua don, khong de so du am; phan thieu ghi vao ho so. Moi don hoan mot lan
     'POST /api/admin/ch/hoan': admin(c => {
       const d = motDon(c.body.don), r = reason(c), { ly } = c.body;
-      if (!Object.hasOwn(LY, ly)) loi(400, 'Chọn trường hợp hoàn.');
+      if (!co(LY, ly)) loi(400, 'Chọn trường hợp hoàn.');
       if (d.tt === 'hoan') loi(400, 'Đơn này đã hoàn rồi.');
       if (d.tt !== 'ok') loi(400, 'Chỉ hoàn đơn đã giao chip.');
       chanHoan(d.pid); // chip dang giu o lenh rut khong thu duoc, huy lenh sau khi hoan la giu ca hai
       const p = getPlayer(d.pid), w = JSON.parse(p.w), thu = Math.max(0, Math.min(w.chip, d.chip)), thieu = d.chip - thu;
+      // Chip gui o ban Casino Live cung khong thu duoc: hoan luc nay thi khach vua duoc hoan vua giu chip. Tre em mua va doi tien qua ngan hang thi van hoan ngay, phan thieu ghi vao ho so
+      const live = thieu && ly !== 'duoi18' && ly !== 'nganhang' ? q('SELECT live FROM so_du WHERE pid = ?').get(p.id)?.live ?? 0 : 0;
+      if (live > 0) loi(400, `Ví chỉ còn ${vi(w.chip)} chip, không đủ thu lại, mà người chơi đang gửi ${vi(live)} chip ở bàn Casino Live. Nhờ họ mang chip về ví rồi hoàn.`);
       w.chip -= thu; qt.nguon(p.id, 'cuahang', 'chip', -thu); putW(p, w);
       q('INSERT INTO ch_hoan VALUES(?, ?, ?, ?, ?, ?, ?)').run(d.id, Date.now(), c.admin.name, ly, r, thu, thieu);
       if (ly === 'duoi18') { nguoi(p.id); q('UPDATE ch_nguoi SET khoa_qt = 1, tuoi = NULL WHERE pid = ?').run(p.id); }
@@ -168,7 +172,7 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, can
       const ds = c.body.goi, nguyen = (v, max) => Number.isSafeInteger(v) && v >= 1 && v <= max;
       if (!Array.isArray(ds) || !ds.length || ds.length > 10) loi(400, 'Cần từ 1 đến 10 gói.');
       const moi = ds.map(g => {
-        if (!/^[a-z0-9]{1,12}$/.test(g?.id) || typeof g.ten !== 'string' || !g.ten.trim() || g.ten.length > 30 || typeof g.bat !== 'boolean' || !nguyen(g.gia, TRAN.ngay) || !nguyen(g.chip, 1e7)) loi(400, 'Gói không hợp lệ: giá tối đa 20 USD, chip tối đa 10.000.000.');
+        if (typeof g?.id !== 'string' || !/^[a-z0-9]{1,12}$/.test(g.id) || typeof g.ten !== 'string' || !g.ten.trim() || g.ten.length > 30 || typeof g.bat !== 'boolean' || !nguyen(g.gia, TRAN.ngay) || !nguyen(g.chip, 1e7)) loi(400, 'Gói không hợp lệ: giá tối đa 20 USD, chip tối đa 10.000.000.');
         return { id: g.id, ten: g.ten.trim(), gia: g.gia, chip: g.chip, bat: g.bat };
       });
       if (new Set(moi.map(g => g.id)).size !== moi.length) loi(400, 'Mã gói bị trùng.');
