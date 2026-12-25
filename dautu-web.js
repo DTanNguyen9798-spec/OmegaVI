@@ -22,7 +22,7 @@ async function lenh(path, them, xong) {
 }
 async function tai() {
   try {
-    const d = await api('dt'), cho = d.hd.reduce((s, h) => s + h.cho, 0);
+    const d = await api('dt'), { cho } = d; // d.cho: tong moi hop dong, bang duoi chi hien 50
     $('trang').innerHTML = `<div class="card"><p class="mo">Chỉ số mô phỏng (để xem, không ảnh hưởng mức trả của gói): <b>${fmt(d.do.at(-1))}</b></p>${veDo(d.do)}</div>
       <h2>Các gói</h2><p class="mo">Đây là trò chơi: chip trả về do máy chủ tạo ra theo bảng có sẵn, không có kinh doanh hay sinh lời nào đứng sau.</p><p class="mo">Ngoài đời không có khoản đầu tư nào chắc chắn lời. Ai hứa như vậy thì nên coi là lừa đảo.</p>${d.bat ? '' : '<p class="canh">Đang tạm dừng bán.</p>'}<div class="so">${d.goi.map(g => `<div class="card"><b style="font-size:19px">${esc(g.ten)}</b><span>Giá ${fmt(g.gia)} chip</span><span>${g.ky} kỳ, mỗi kỳ ${khoang(g.phut)}</span><span>Trả ${fmt(g.moiKy)} mỗi kỳ${g.cuoi ? `, thêm ${fmt(g.cuoi)} kỳ cuối` : ''}</span><span>Tổng nhận ${fmt(tong(g))}</span><span>${tong(g) > g.gia ? `Nhiều hơn giá ${fmt(tong(g) - g.gia)} chip chơi` : tong(g) < g.gia ? `Ít hơn giá ${fmt(g.gia - tong(g))} chip chơi` : 'Bằng đúng giá gói'}</span><div class="hang"><button class="main" data-mua="${g.id}" ${d.bat && !g.het ? '' : 'disabled'}>${g.het ? 'Hết suất' : 'Đăng ký'}</button></div></div>`).join('') || '<p class="mo">Chưa có gói nào đang mở.</p>'}</div>
       <h2>Hợp đồng của bạn</h2><div class="hang"><button class="main" id="nhan" ${cho ? '' : 'disabled'}>Nhận ${fmt(cho)} chip đến hạn</button></div>

@@ -145,7 +145,7 @@ const TAO = {
   doithuong: [5, (m, r, p) => ng(p, 'doithuong', { id: 1 + r(2), key: khoa() })(m)],
   'gt.chot': [3, (m, r) => quan(m, r, 'gt/chot', {}, { sep: 1 })], 'gt.nhan': [5, (m, r) => ng(m.nguoi[r(4) ? 0 : 1], 'gt/nhan', {})(m)],
   // ----- dau tu, cua hang, nap rut gia lap -----
-  'dt.mua': [5, (m, r, p) => ng(p, 'dt/mua', { goi: chon(r, ['mam', 'mam', 'choi', 'cay', 'la']), key: khoa() })(m)], 'dt.nhan': [5, (m, r, p) => ng(p, 'dt/nhan', {})(m)],
+  'dt.mua': [5, (m, r, p) => { const goi = chon(r, ['mam', 'mam', 'choi', 'cay', 'la']), D = require('../dautu.js'), g = D.MAC_DINH.goi.find(x => x.id === goi); return ng(p, 'dt/mua', { goi, dau: g ? D.dauGoi(g) : 'la', key: khoa() })(m); }], 'dt.nhan': [5, (m, r, p) => ng(p, 'dt/nhan', {})(m)],
   'ch.mua': [6, (m, r, p) => ng(p, 'ch/mua', { goi: chon(r, ['nho', 'nho', 'vua', 'lon', 'lonnhat']), kichban: chon(r, ['ok', 'ok', 'cho', 'cho', 'huy', 'loi']), lan2: !!r(5), key: khoa() })(m)],
   'ch.cho': [5, (m, r) => quan(m, r, 'ch/cho', { don: cheo(r, uuTien(m, r, "SELECT id FROM ch_don d WHERE dau = 'cho'", 'NOT EXISTS (SELECT 1 FROM ch_xl x WHERE x.don = d.id)')?.id ?? 1), duyet: !!r(4) })],
   'ch.hoan': [4, (m, r) => quan(m, r, 'ch/hoan', { don: cheo(r, uuTien(m, r, 'SELECT id FROM ch_don d WHERE 1', "dau = 'ok' AND NOT EXISTS (SELECT 1 FROM ch_hoan x WHERE x.don = d.id)")?.id ?? 1), ly: chon(r, ['nham', 'trung', 'khac']) })],

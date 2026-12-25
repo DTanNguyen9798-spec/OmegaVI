@@ -21,22 +21,25 @@ function chiaKy(g, sai) {
 }
 
 // Goi gui len ghi muc tra theo mot trong hai cach: lai (% ca ky han), moiKy de trong thi chia deu; hoac moiKy va cuoi (so chip)
-function kiemCau(x, loi) {
+// cu: ban dang chay. Goi co tu truoc ma muc tra khong doi thi khong xet gioi han moi, khong thi mot goi cu chan viec luu moi goi khac
+function kiemCau(x, loi, cu) {
   const sai = m => loi(400, m), so = (v, min, max, ten) => { if (!Number.isSafeInteger(v) || v < min || v > max) sai(`${ten} là số nguyên từ ${min} đến ${vi(max)}.`); return v; };
   if (!x || typeof x !== 'object' || typeof x.bat !== 'boolean' || !Array.isArray(x.goi) || x.goi.length < 1 || x.goi.length > 10) sai('Cần từ 1 đến 10 gói.');
   const c = { bat: x.bat, tranNo: so(x.tranNo, 0, 1e12, 'Trần còn phải trả'), goi: x.goi.map(g => {
     const id = typeof g?.id === 'string' && /^[a-z0-9]{2,12}$/.test(g.id) ? g.id : sai('Mã gói gồm 2 đến 12 chữ thường hoặc số.'), ten = typeof g.ten === 'string' ? g.ten.trim() : '';
     if (ten.length < 2 || ten.length > 30 || typeof g.bat !== 'boolean') sai('Tên gói từ 2 đến 30 ký tự.');
     const o = { id, ten, gia: so(g.gia, 10, 1e6, 'Giá gói'), ky: so(g.ky, 1, 365, 'Số kỳ'), phut: so(g.phut, 1, 10080, 'Số phút mỗi kỳ') }, moiKy = v => so(v, 0, 1e7, 'Trả mỗi kỳ');
-    if (o.ky * o.phut > 525600) sai(`${ten}: cả gói tối đa 365 ngày.`);
+    const coSan = cu.goi.find(c => c.id === id), nguyen = o => !!coSan && ['gia', 'ky', 'phut', 'moiKy', 'cuoi'].every(k => coSan[k] === o[k]);
     if (g.lai === undefined) Object.assign(o, { moiKy: moiKy(g.moiKy), cuoi: so(g.cuoi, 0, 1e7, 'Trả thêm kỳ cuối') });
     else {
-      if (typeof g.lai !== 'number' || !(g.lai >= -50 && g.lai <= 100) || Math.abs(g.lai * 1e4 - Math.round(g.lai * 1e4)) > 1e-6) sai(`${ten}: lãi từ -50% đến 100% giá gói, tối đa 4 số lẻ.`);
-      Object.assign(o, chiaKy({ ...o, lai: g.lai, moiKy: g.moiKy == null ? null : moiKy(g.moiKy) }, sai));
+      const daiLai = v => { if (typeof v !== 'number' || !(v >= -100 && v <= 100) || Math.abs(v * 1e4 - Math.round(v * 1e4)) > 1e-6) sai(`${ten}: lãi từ -50% đến 100% giá gói, tối đa 4 số lẻ.`); return v; };
+      Object.assign(o, chiaKy({ ...o, lai: daiLai(g.lai), moiKy: g.moiKy == null ? null : moiKy(g.moiKy) }, sai));
     }
+    if (!nguyen(o) && o.ky * o.phut > 525600) sai(`${ten}: cả gói tối đa 365 ngày.`);
+    if (!nguyen(o) && g.lai < -50) sai(`${ten}: lãi từ -50% đến 100% giá gói, tối đa 4 số lẻ.`);
     Object.assign(o, { toiDa: so(g.toiDa, 1, 20, 'Số hợp đồng tối đa mỗi người'), suat: so(g.suat, 0, 1e6, 'Tổng số suất'), bat: g.bat });
     if (tongTra(o) > 2 * o.gia) sai(`${ten}: tổng trả ${vi(tongTra(o))} vượt 2 lần giá gói.`);
-    if (2 * tongTra(o) < o.gia) sai(`${ten}: tổng trả ${vi(tongTra(o))} chưa tới nửa giá gói.`);
+    if (!nguyen(o) && 2 * tongTra(o) < o.gia) sai(`${ten}: tổng trả ${vi(tongTra(o))} chưa tới nửa giá gói.`);
     return o;
   }) };
   if (new Set(c.goi.map(g => g.id)).size !== c.goi.length) sai('Mã gói bị trùng.');
@@ -84,7 +87,8 @@ function gan({ store, Err, mine, putW, player, admin, qt, bao, canDuyet = Infini
   // Phan them so voi ban dang chay, tung goi mot: ha goi nay khong bu cho goi kia
   const themSinh = (cu, moi) => moi.goi.reduce((s, g) => { const c = cu.goi.find(x => x.id === g.id); return s + Math.max(0, conSinh(g) - (c ? conSinh(c) : 0)); }, 0);
   const kiemTong = c => { const n = tongSinh(c); if (n > SINH_MAX) loi(400, `Các gói có thể sinh ra tới ${vi(n)} chip. Tối đa cho phép ${vi(SINH_MAX)}: giảm số suất hoặc lãi.`); return n; };
-  const kiemCu = c => { if (c.body.cu != null && c.body.cu !== bam(cau())) loi(409, 'Các gói vừa được người khác sửa. Tải lại trang rồi làm lại.'); };
+  // cu: ban nguoi gui dang thay, bat buoc, de trang cu hay lenh cho cu khong de len ban moi
+  const kiemCu = c => { if (typeof c.body.cu !== 'string' || !c.body.cu) loi(409, 'Trang đang mở là bản cũ. Tải lại trang rồi làm lại.'); if (c.body.cu !== bam(cau())) loi(409, 'Các gói vừa được người khác sửa. Tải lại trang rồi làm lại.'); };
   // Kho co tu truoc khi co so suat: goi dang ban duoc them SUAT suat; goi dang tat khong con suat nen mo lai phai dat suat (va qua nguong duyet).
   // Tong chip chua ai duyet toi nguong thi tat tu goi lon nhat, nhu bo ma khuyen mai cu (khuyenmai.js)
   store.tx(() => {
@@ -110,10 +114,13 @@ function gan({ store, Err, mine, putW, player, admin, qt, bao, canDuyet = Infini
 
   const routes = {
     'GET /api/dt': player(0, c => {
-      const k = cau(), nay = Date.now();
+      const k = cau(), nay = Date.now(), choCua = m => den(m, toiHan(m, nay)) - m.daTra;
+      // Den han truoc, roi con no, roi da xong; chi hien 50 nhung cho la tong cua MOI hop dong, dung bang so nut Nhan se tra
+      const ds = hopDong('WHERE m.pid = ?', c.player.id), hang = m => choCua(m) > 0 ? 0 : conNo(m) > 0 ? 1 : 2;
       return {
+        cho: ds.reduce((s, m) => s + choCua(m), 0),
         bat: k.bat, goi: k.goi.filter(g => g.bat).map(g => ({ id: g.id, ten: g.ten, gia: g.gia, ky: g.ky, phut: g.phut, moiKy: g.moiKy, cuoi: g.cuoi, toiDa: g.toiDa, het: !conSuat(g), dau: dauGoi(g) })), do: doThi(nay),
-        hd: hopDong('WHERE m.pid = ?', c.player.id).slice(0, 50).map(m => { const h = toiHan(m, nay); return { id: m.id, ten: m.ten, gia: m.gia, ky: m.ky, daKy: m.daKy, daTra: m.daTra, tong: tongTra(m), cho: den(m, h) - m.daTra, ke: h < m.ky ? m.at + (h + 1) * m.phut * 60000 : null }; }),
+        hd: ds.toSorted((a, b) => hang(a) - hang(b)).slice(0, 50).map(m => { const h = toiHan(m, nay); return { id: m.id, ten: m.ten, gia: m.gia, ky: m.ky, daKy: m.daKy, daTra: m.daTra, tong: tongTra(m), cho: choCua(m), ke: h < m.ky ? m.at + (h + 1) * m.phut * 60000 : null }; }),
       };
     }),
     'POST /api/dt/mua': player(1024, c => {
@@ -124,7 +131,8 @@ function gan({ store, Err, mine, putW, player, admin, qt, bao, canDuyet = Infini
       if (cu) { if (cu.goi !== c.body.goi) loi(409, 'Khóa này đã dùng cho gói khác.'); return { trung: true, ver: c.player.ver, chip: JSON.parse(c.player.w).chip }; }
       const het = dangKhoa(q, pid); if (het) loi(403, `Bạn đã tự khóa đặt cược tới ${new Date(het).toLocaleString('vi-VN')}, chưa mua gói mới được. Gói đang có vẫn chạy và nhận được.`);
       const k = cau(), g = k.bat && k.goi.find(x => x.id === c.body.goi && x.bat); if (!g) loi(400, 'Gói này đang tạm dừng.');
-      if (c.body.dau != null && c.body.dau !== dauGoi(g)) loi(409, 'Gói này vừa đổi điều kiện. Xem lại rồi hãy đăng ký.');
+      if (typeof c.body.dau !== 'string' || !c.body.dau) loi(409, 'Trang đang mở là bản cũ. Tải lại trang rồi đăng ký lại.');
+      if (c.body.dau !== dauGoi(g)) loi(409, 'Gói này vừa đổi điều kiện. Xem lại rồi hãy đăng ký.');
       if (hopDong('WHERE m.pid = ? AND m.goi = ?', pid, g.id).filter(m => conNo(m) > 0).length >= g.toiDa) loi(400, `Mỗi người giữ tối đa ${g.toiDa} hợp đồng ${g.ten} cùng lúc.`);
       if (!conSuat(g) || tongNo() + tongTra(g) > k.tranNo) loi(400, 'Gói đã hết suất, hãy quay lại sau.');
       const w = mine(c); if (w.chip < g.gia) loi(400, 'Không đủ chip.');
@@ -164,17 +172,17 @@ function gan({ store, Err, mine, putW, player, admin, qt, bao, canDuyet = Infini
     }),
     // Chi tinh, khong luu
     'POST /api/admin/dt/xem': admin(c => {
-      const cu = cau(), moi = kiemCau(c.body.cau, loi), sinh = kiemTong(moi), them = themSinh(cu, moi);
+      const cu = cau(), moi = kiemCau(c.body.cau, loi, cu), sinh = kiemTong(moi), them = themSinh(cu, moi);
       return { goi: chiPhi(moi), sinhCu: tongSinh(cu), sinh, them, canDuyet: them >= canDuyet, nguong: Number.isFinite(canDuyet) ? canDuyet : null, khac: khac(cu, moi) };
     }),
     'POST /api/admin/dt/cau': { ...admin(c => {
       kiemCu(c);
-      const moi = kiemCau(c.body.cau, loi), cu = cau(), tong = kiemTong(moi), them = themSinh(cu, moi), ds = khac(cu, moi);
+      const cu = cau(), moi = kiemCau(c.body.cau, loi, cu), tong = kiemTong(moi), them = themSinh(cu, moi), ds = khac(cu, moi);
       if (!ds.length) return { cau: cu, them: 0, tong };
       luuCau(moi); audit(c.admin.name, 'Đổi gói đầu tư mô phỏng', `${ds.join('; ')}. Chip còn có thể sinh ra: ${vi(tongSinh(cu))} → ${vi(tong)}`);
       c.dtMoTa = `Đổi gói đầu tư mô phỏng (${ds.join('; ').slice(0, 300)}), chip sinh thêm tối đa`;
       return { cau: moi, them, tong };
-    }), dem: (c, r) => r.them, lenh: { so: (c, r) => r.them, nhan: () => 'sk', mota: c => c.dtMoTa, xin: c => { c.body.cu ??= bam(cau()); } } }, // 'sk': chung mot muc voi su kien, ma khuyen mai (phongthu.js)
+    }), dem: (c, r) => r.them, lenh: { so: (c, r) => r.them, nhan: () => 'sk', mota: c => c.dtMoTa } }, // 'sk': chung mot muc voi su kien, ma khuyen mai (phongthu.js)
     'POST /api/admin/dt/goi': admin(c => {
       const k = cau(), g = k.goi.find(x => x.id === c.body.id), { bat } = c.body; if (!g || typeof bat !== 'boolean') loi(400, 'Không có gói này.');
       if (bat) kiemCu(c); // tat thi luon duoc, mo ban thi phai dung ban dang nhin thay
@@ -194,4 +202,4 @@ function gan({ store, Err, mine, putW, player, admin, qt, bao, canDuyet = Infini
     dong() {},
   };
 }
-module.exports = { gan, MAC_DINH };
+module.exports = { gan, MAC_DINH, dauGoi };

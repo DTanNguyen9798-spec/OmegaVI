@@ -94,8 +94,8 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, lim, qt
   const cau = () => { const r = q('SELECT json FROM gt_cau').get(); return r ? { ...MAC_DINH, ...JSON.parse(r.json) } : structuredClone(MAC_DINH); };
   const bam = x => crypto.createHash('sha256').update(JSON.stringify(x)).digest('hex').slice(0, 24), ghiLs = (ai, c) => q('INSERT INTO gt_cau_ls(at, ai, json) VALUES(?, ?, ?)').run(Date.now(), ai, JSON.stringify(c));
   if (!q('SELECT 1 FROM gt_cau_ls').get()) ghiLs('(máy chủ)', cau()); // moc dau: ban dang chay luc mo may
-  // Cau hinh dung de chot ngay d: ban cuoi cung cua ngay do. Ngay truoc khi co lich su thi dung ban dang chay
-  const cauNgay = d => { const r = q('SELECT json FROM gt_cau_ls WHERE at < ? ORDER BY id DESC LIMIT 1').get(khoangNgay(d)[1]); return r ? { ...MAC_DINH, ...JSON.parse(r.json) } : cau(); };
+  // Cau hinh dung de chot ngay d: ban cuoi cung cua ngay do. Ngay truoc khi co lich su thi dung ban DAU TIEN ghi duoc, khong dung ban dang chay: nang muc hom nay ma tra bu ngay cu la sinh chip
+  const cauNgay = d => { const r = q('SELECT json FROM gt_cau_ls WHERE at < ? ORDER BY id DESC LIMIT 1').get(khoangNgay(d)[1]) ?? q('SELECT json FROM gt_cau_ls ORDER BY id LIMIT 1').get(); return { ...MAC_DINH, ...JSON.parse(r.json) }; };
   const coBang = t => !!q("SELECT 1 FROM sqlite_master WHERE name = ?").get(t);
   const taoMa = () => { for (;;) { const m = Array.from({ length: 7 }, () => CHU[crypto.randomInt(CHU.length)]).join(''); if (!q('SELECT 1 FROM gt_tv WHERE ma = ?').get(m)) return m; } };
   const tv = pid => q('SELECT * FROM gt_tv WHERE pid = ?').get(pid) ?? (q('INSERT INTO gt_tv(pid, ma, luc) VALUES(?, ?, ?)').run(pid, taoMa(), Date.now()), q('SELECT * FROM gt_tv WHERE pid = ?').get(pid));
@@ -309,15 +309,16 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, lim, qt
       return { cu: uoc(cu), moi: uoc(moi), toiDaCu: toiDa(cu), toiDa: toiDa(moi), tran: moi.tran, them, canDuyet: them >= canDuyet, nguong: Number.isFinite(canDuyet) ? canDuyet : null, khac: khac(cu, moi) };
     }),
     'POST /api/admin/gt/cau': { ...admin(c => {
-      const moi = kiemCau(c.body.cau, loi), cu = cau(), ds = khac(cu, moi), them = themHoaHong(cu, moi);
-      if (c.body.cu != null && c.body.cu !== bam(cu)) loi(409, 'Cấu hình vừa được người khác sửa. Tải lại trang rồi làm lại.');
+      const cu = cau(); // cu: ban nguoi gui dang thay, bat buoc, de trang cu hay lenh cho cu khong de len ban moi
+      if (typeof c.body.cu !== 'string' || !c.body.cu) loi(409, 'Trang đang mở là bản cũ. Tải lại trang rồi làm lại.'); if (c.body.cu !== bam(cu)) loi(409, 'Cấu hình vừa được người khác sửa. Tải lại trang rồi làm lại.');
+      const moi = kiemCau(c.body.cau, loi), ds = khac(cu, moi), them = themHoaHong(cu, moi);
       if (!ds.length) return { cau: cu, toiDa: toiDa(cu), them: 0, tong: 0 };
       chotGan(); // chot theo ban cu truoc: phan cuoc toi luc nay huong dung muc luc cuoc, ha muc khong lam mat
       q('INSERT INTO gt_cau VALUES(1, ?) ON CONFLICT(id) DO UPDATE SET json = excluded.json').run(JSON.stringify(moi)); ghiLs(c.admin.name, moi);
       audit(c.admin.name, 'Đổi cấu hình giới thiệu', `${ds.join('; ')}. Chi tối đa ${chuSo(toiDa(cu))}% → ${chuSo(toiDa(moi))}% doanh số`);
       c.gtMoTa = `Đổi hoa hồng giới thiệu (${ds.join('; ').slice(0, 300)}), tính bằng trần hệ thống × ${NGAY_TRAN} ngày`;
       return { cau: moi, toiDa: toiDa(moi), them, tong: them };
-    }), dem: (c, r) => r.them, lenh: { so: (c, r) => r.them, nhan: () => 'sk', mota: c => c.gtMoTa, xin: c => { c.body.cu ??= bam(cau()); } } }, // 'sk': chung mot muc voi su kien, ma khuyen mai (phongthu.js)
+    }), dem: (c, r) => r.them, lenh: { so: (c, r) => r.them, nhan: () => 'sk', mota: c => c.gtMoTa } }, // 'sk': chung mot muc voi su kien, ma khuyen mai (phongthu.js)
     'GET /api/admin/gt/cay': admin(c => {
       const v = c.query.get('q') || '', den = ngayCua(Date.now()), tu = lui(den, 29), c0 = cau();
       if (!v) return { goc: q("SELECT t.pid id, p.name ten, t.cap, (SELECT COUNT(*) FROM gt_tv x WHERE x.cha = t.pid) con FROM gt_tv t JOIN players p ON p.id = t.pid WHERE t.cha IS NULL ORDER BY con DESC, t.pid LIMIT 50").all() };

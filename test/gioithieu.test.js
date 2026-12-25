@@ -3,12 +3,15 @@ const test = require('node:test'), assert = require('node:assert'), fs = require
 const { create, setAdmin, blank } = require('../server.js'), { taoDev } = require('../dev.js'), { MAC_DINH, nangHon } = require('../gioithieu.js');
 const MK = 'mat-khau-thu-1', HOM_NAY = new Date().toLocaleDateString('sv');
 
-async function mo(t, dev = true, limits = {}) {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'gt-')), app = (dev ? taoDev : create)({ dir, limits: { register: 1e5, ...limits } });
+async function mo(t, dev = true, limits = {}, dir = fs.mkdtempSync(path.join(os.tmpdir(), 'gt-'))) {
+  const app = (dev ? taoDev : create)({ dir, limits: { register: 1e5, ...limits } });
   await new Promise(r => app.server.listen(0, '127.0.0.1', r));
   const o = `http://127.0.0.1:${app.server.address().port}`;
-  t.after(async () => { await app.close(); fs.rmSync(dir, { recursive: true, force: true }); });
-  const khach = () => { let ck = ''; const g = async (m, p, b) => { const r = await fetch(`${o}/${p}`, { method: m, headers: { cookie: ck, origin: o, ...(m === 'GET' ? {} : { 'content-type': 'application/json' }) }, body: m === 'GET' ? undefined : JSON.stringify(b ?? {}) }); const s = r.headers.getSetCookie().map(x => x.split(';')[0]); if (s.length) ck = s.join('; '); const chu = await r.text(); let j = null; try { j = JSON.parse(chu); } catch {} return { status: r.status, j, chu }; }; return { raw: p => g('GET', p), get: p => g('GET', 'api/' + p), post: (p, b) => g('POST', 'api/' + p, b) }; };
+  let tat; const dong = () => tat ??= app.close(); // test tu dong de mo lai cung kho
+  t.after(async () => { await dong(); fs.rmSync(dir, { recursive: true, force: true }); });
+  const khach = () => { let ck = ''; const g = async (m, p, b) => { const r = await fetch(`${o}/${p}`, { method: m, headers: { cookie: ck, origin: o, ...(m === 'GET' ? {} : { 'content-type': 'application/json' }) }, body: m === 'GET' ? undefined : JSON.stringify(b ?? {}) }); const s = r.headers.getSetCookie().map(x => x.split(';')[0]); if (s.length) ck = s.join('; '); const chu = await r.text(); let j = null; try { j = JSON.parse(chu); } catch {} return { status: r.status, j, chu }; }; const get = p => g('GET', 'api/' + p), tho = (p, b) => g('POST', 'api/' + p, b);
+    // Như trang thật: gửi kèm bản đang thấy (cu). Thử thiếu cu thì dùng tho
+    return { raw: p => g('GET', p), get, tho, post: async (p, b) => tho(p, p === 'admin/gt/cau' && !(b && 'cu' in b) ? { ...b, cu: (await get('admin/gt')).j?.phienBan } : b) }; };
   const nguoi = async (ten, gt, w) => {
     const c = khach(), r = await c.post('register', { name: ten, pass: MK, ...(gt && { gt }), ...(w && { w: { ...blank(), ...w } }) });
     assert.equal(r.status, 200, r.chu);
@@ -23,7 +26,7 @@ async function mo(t, dev = true, limits = {}) {
   const quan = async (ten = 'quan_ly') => { await setAdmin(app, ten, MK); const c = khach(); assert.equal((await c.post('admin/login', { name: ten, pass: MK })).status, 200); return c; };
   const so = (pid, loai) => app.q('SELECT TOTAL(so) n FROM gt_so WHERE pid = ?' + (loai ? ' AND loai = ?' : '')).get(...loai ? [pid, loai] : [pid]).n;
   const cay = async () => { const a = await nguoi('ong_a'), b = await nguoi('ong_b', a.ma), c = await nguoi('ong_c', b.ma), d = await nguoi('ong_d', c.ma), e = await nguoi('ong_e', d.ma); return { a, b, c, d, e }; };
-  return { app, khach, nguoi, van, quan, so, cay };
+  return { app, dong, khach, nguoi, van, quan, so, cay };
 }
 const capDu = (them = {}) => ({ ...structuredClone(MAC_DINH), cap: [{ ten: 'Thanh vien', f1: 0, nhom: 0, heSo: 1, tang: 3, ql: 0 }], ...them });
 
@@ -100,7 +103,9 @@ test('không vượt trần người, trần hệ thống; khóa hoa hồng thì
 
 test('trần hệ thống khớp sổ: hoàn tác giữa lượt chốt, chốt song song, qua ngày, hạ rồi nâng trần, kho cũ chưa có chỉ mục', async t => {
   const m = await mo(t, true, { canDuyet: 1e12 }), { a, b, c } = await m.cay(), q = await m.quan(), db = m.app.db;
-  const tran = async (nguoiNgay, heThongNgay) => assert.equal((await q.post('admin/gt/cau', { cau: capDu({ mocDs: [], tran: { nguoiNgay, heThongNgay } }) })).status, 200);
+  // Lùi lịch sử cấu hình 2 ngày: như bản này đã chạy từ trước hôm qua, nên hôm qua cũng chốt theo nó
+  const lui = () => { db.exec('DROP TRIGGER gt_cau_ls_upd'); m.app.q('UPDATE gt_cau_ls SET at = at - ?').run(2 * 864e5); db.exec("CREATE TRIGGER gt_cau_ls_upd BEFORE UPDATE ON gt_cau_ls BEGIN SELECT RAISE(ABORT, 'so chi them'); END"); };
+  const tran = async (nguoiNgay, heThongNgay) => { assert.equal((await q.post('admin/gt/cau', { cau: capDu({ mocDs: [], tran: { nguoiNgay, heThongNgay } }) })).status, 200); lui(); };
   const chot = async () => { const r = await q.post('admin/gt/chot'); assert.equal(r.status, 200, r.chu); return r.j.them; };
   const [nay, qua] = [0, 1].map(i => { const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() - i); return d.toLocaleDateString('sv'); });
   const ngay = d => m.app.q('SELECT TOTAL(so) n FROM gt_so WHERE ngay = ?').get(d).n, dem = () => m.app.q('SELECT COUNT(*) n FROM gt_so').get().n;
@@ -282,4 +287,20 @@ test('đổi tỉ lệ không tính lại ngày đã qua; phần cược trướ
   assert.throws(() => app.q('DELETE FROM gt_cau_ls').run(), /chi them/);
   const cho = (await a.get('gt/toi')).j.cho, truoc = a.chip(); assert.equal((await a.nhan()).status, 200); assert.equal(a.chip(), truoc + cho); await b.nhan();
   const { tong: t2 } = (await q.get('admin/qt/baocao')).j; assert.deepEqual([t2.nguoi.lech, t2.nguoi.lechSo], [0, 0]);
+});
+
+test('kho cũ vừa nâng cấp: nâng hoa hồng không trả bù cho ngày đã qua, kể cả sau khi mở lại máy', async t => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'gt-cu-')); t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  let m = await mo(t, true, {}, dir); const a = await m.nguoi('ong_a'), b = await m.nguoi('ong_b', a.ma);
+  for (let i = 7; i >= 1; i--) { const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() - i); m.app.q('INSERT INTO gt_ds VALUES(?, ?, 500000, 0)').run(d.toLocaleDateString('sv'), b.id); }
+  m.app.db.exec('DROP TABLE gt_cau_ls'); await m.dong(); // kho cu chua co lich su
+  m = await mo(t, true, {}, dir); const tong = () => m.app.q("SELECT TOTAL(so) n FROM gt_so WHERE loai = 'cuoc'").get().n; assert.equal(tong(), 7 * 1500, 'bản đang chạy: 0,3%');
+  const q = await m.quan(), cau = structuredClone(MAC_DINH); cau.tyLe = [2, 0.1, 0.05]; const r = await q.post('admin/gt/cau', { cau }); assert.equal(r.status, 200, r.chu);
+  await q.post('admin/gt/chot'); assert.equal(tong(), 10500); await m.dong(); m = await mo(t, true, {}, dir); assert.equal(tong(), 10500, 'mở lại máy chốt 7 ngày cũng không bù');
+});
+
+test('lưu hoa hồng thiếu bản đang thấy thì từ chối, không đè bản người khác vừa lưu', async t => {
+  const m = await mo(t), q = await m.quan(), c = structuredClone(MAC_DINH); c.tyLe[0] = 0.1; assert.equal((await q.post('admin/gt/cau', { cau: c })).status, 200);
+  for (const cu of [undefined, null, '']) { const r = await q.tho('admin/gt/cau', { cau: { ...structuredClone(MAC_DINH), f1Toi: 1500 }, cu }); assert.equal(r.status, 409, r.chu); assert.match(r.j.error, /Tải lại trang/); }
+  assert.equal((await q.get('admin/gt')).j.cau.tyLe[0], 0.1);
 });

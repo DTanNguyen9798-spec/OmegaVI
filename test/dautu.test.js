@@ -8,12 +8,15 @@ async function mo(t, dev = true, limits = {}, dir = fs.mkdtempSync(path.join(os.
   await new Promise(r => app.server.listen(0, '127.0.0.1', r));
   const o = `http://127.0.0.1:${app.server.address().port}`;
   t.after(async () => { await app.close(); fs.rmSync(dir, { recursive: true, force: true }); });
-  const khach = () => { let ck = ''; const g = async (m, p, b) => { const r = await fetch(`${o}/${p}`, { method: m, headers: { cookie: ck, origin: o, ...(m === 'GET' ? {} : { 'content-type': 'application/json' }) }, body: m === 'GET' ? undefined : JSON.stringify(b ?? {}) }); const s = r.headers.getSetCookie().map(x => x.split(';')[0]); if (s.length) ck = s.join('; '); const chu = await r.text(); let j = null; try { j = JSON.parse(chu); } catch {} return { status: r.status, j, chu }; }; return { raw: p => g('GET', p), get: p => g('GET', 'api/' + p), post: (p, b) => g('POST', 'api/' + p, b) }; };
+  const khach = () => { let ck = ''; const g = async (m, p, b) => { const r = await fetch(`${o}/${p}`, { method: m, headers: { cookie: ck, origin: o, ...(m === 'GET' ? {} : { 'content-type': 'application/json' }) }, body: m === 'GET' ? undefined : JSON.stringify(b ?? {}) }); const s = r.headers.getSetCookie().map(x => x.split(';')[0]); if (s.length) ck = s.join('; '); const chu = await r.text(); let j = null; try { j = JSON.parse(chu); } catch {} return { status: r.status, j, chu }; }; const get = p => g('GET', 'api/' + p), tho = (p, b) => g('POST', 'api/' + p, b);
+    // Như trang thật: gửi kèm bản đang thấy (cu). Thử thiếu cu thì dùng tho
+    const post = async (p, b) => tho(p, (p === 'admin/dt/cau' || p === 'admin/dt/goi') && !(b && 'cu' in b) ? { ...b, cu: (await get('admin/dt')).j?.dau } : b);
+    return { raw: p => g('GET', p), get, post, tho }; };
   const nguoi = async (ten, chip) => {
     const c = khach(), r = await c.post('register', { name: ten, pass: MK, w: { ...blank(), chip } }); assert.equal(r.status, 200, r.chu);
     if (dev) assert.equal((await c.post('dev/chip', { viec: 'set', pid: r.j.user.id, loai: 'chip', so: chip, key: khoa() })).status, 200); // Dev: đăng ký không mang chip khách
     const id = r.j.user.id, ver = () => app.q('SELECT ver FROM players WHERE id = ?').get(id).ver;
-    return Object.assign(c, { id, chip: () => JSON.parse(app.q('SELECT w FROM players WHERE id = ?').get(id).w).chip, mua: (goi, key = khoa()) => c.post('dt/mua', { uid: id, ver: ver(), goi, key }), nhan: () => c.post('dt/nhan', { uid: id, ver: ver() }) });
+    return Object.assign(c, { id, chip: () => JSON.parse(app.q('SELECT w FROM players WHERE id = ?').get(id).w).chip, mua: async (goi, key = khoa()) => { const dau = (await c.get('dt')).j?.goi.find(g => g.id === goi)?.dau ?? 'x'; return c.post('dt/mua', { uid: id, ver: ver(), goi, key, dau }); }, nhan: () => c.post('dt/nhan', { uid: id, ver: ver() }) });
   };
   const quan = async (ten = 'quan_ly', vai = 'chu') => { await setAdmin(app, ten, MK); app.q('UPDATE admins SET vai = ? WHERE key = ?').run(vai, ten); const c = khach(); assert.equal((await c.post('admin/login', { name: ten, pass: MK })).status, 200); return c; };
   // Lui gio mua de toi han, khong phai cho
@@ -220,4 +223,32 @@ test('kho cũ chưa có số suất: hợp đồng giữ nguyên, gói nhỏ bá
   const lai = taoDev({ dir }); assert.equal(lai.q('SELECT json FROM dt_cau').get().json, truoc); assert.equal(lai.q('SELECT COUNT(*) n FROM audit').get().n, n); await lai.close();
   // Mo lai goi lon phai qua nguoi thu hai
   d.cau.goi[2].bat = true; d.cau.goi[2].suat = 1001; assert.ok((await q.post('admin/dt/cau', { cau: d.cau, cu: d.dau })).j.choDuyet);
+});
+
+test('thiếu bản đang thấy thì từ chối: lưu gói, mở bán, mua; tắt gói thì vẫn được', async t => {
+  const m = await mo(t), q = await m.quan(), p = await m.nguoi('nha_dau_tu', 50000), thieu = r => { assert.equal(r.status, 409, r.chu); assert.match(r.j.error, /Tải lại trang/); };
+  const cau = structuredClone(MAC_DINH); cau.goi[0].gia = 40000; cau.goi[0].moiKy = 14000;
+  for (const cu of [undefined, null, '']) { thieu(await q.tho('admin/dt/cau', { cau, cu })); thieu(await q.tho('admin/dt/goi', { id: 'mam', bat: true, cu })); }
+  assert.equal(m.app.q('SELECT COUNT(*) n FROM dt_cau').get().n, 0); assert.equal((await q.post('admin/dt/cau', { cau })).status, 200);
+  for (const dau of [undefined, null, '']) thieu(await p.post('dt/mua', { uid: p.id, ver: m.app.q('SELECT ver FROM players WHERE id = ?').get(p.id).ver, goi: 'mam', key: khoa(), dau }));
+  assert.equal(p.chip(), 50000, 'không bị trừ giá mới'); assert.equal((await q.tho('admin/dt/goi', { id: 'mam', bat: false })).status, 200);
+});
+
+test('gói cũ ngoài giới hạn mới (lỗ quá nửa, dài hơn 365 ngày) không chặn việc sửa gói khác; đổi chính nó thì phải theo giới hạn', async t => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'dt-lo-')); t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const cu = taoDev({ dir }), c0 = structuredClone(MAC_DINH); c0.goi.push({ id: 'lo', ten: 'Gói Lỗ', gia: 1000, ky: 1, phut: 1440, moiKy: 300, cuoi: 0, toiDa: 1, bat: true }, { id: 'dai', ten: 'Gói Dài', gia: 1000, ky: 100, phut: 10080, moiKy: 10, cuoi: 10, toiDa: 1, bat: true });
+  c0.goi.forEach(g => { delete g.suat; }); cu.q('INSERT INTO dt_cau VALUES(1, ?)').run(JSON.stringify(c0)); await cu.close();
+  const m = await mo(t, true, {}, dir), q = await m.quan(), d = (await q.get('admin/dt')).j;
+  const trang = fn => { const c = structuredClone(d.cau); c.goi = c.goi.map((g, i) => { const { cuoi, ...x } = g; return { ...x, lai: d.goi[i].lai }; }); fn(c.goi); return c; }; // như trang gửi: lãi %, trả mỗi kỳ
+  for (const fn of [g => { g[3].gia = 2000; }, g => { g[3].lai = -60; }, g => { g[4].ky = 101; }, g => { g[3].id = 'lomoi'; }]) assert.equal((await q.post('admin/dt/xem', { cau: trang(fn) })).status, 400);
+  const r = await q.post('admin/dt/cau', { cau: trang(g => { g[0].lai = 3; g[3].suat = 5; g[4].ten = 'Gói Rất Dài'; }) }); assert.equal(r.status, 200, r.chu);
+  assert.deepEqual(r.j.cau.goi.slice(3).map(g => [g.gia, g.moiKy, g.cuoi]), [[1000, 300, 0], [1000, 10, 10]]);
+});
+
+test('hơn 50 hợp đồng: nút Nhận vẫn thấy hết chip đến hạn, hợp đồng còn nợ xếp trước', async t => {
+  const m = await mo(t), p = await m.nguoi('nha_dau_tu', 100000), them = (goi, ky, luc) => m.app.q('INSERT INTO dt_mua(pid, key, goi, ten, gia, ky, phut, moiKy, cuoi, at) VALUES(?, ?, ?, ?, 100, ?, 1440, 10, 100, ?)').run(p.id, khoa(), goi, goi, ky, luc);
+  const cu = Number(them('cu', 1, Date.now() - NGAY - 5000).lastInsertRowid); for (let i = 0; i < 60; i++) them('moi', 5, Date.now());
+  const d = (await p.get('dt')).j; assert.equal(d.cho, 110); assert.equal(d.hd.length, 50); assert.equal(d.hd[0].id, cu, 'đến hạn thì lên đầu');
+  assert.equal((await p.nhan()).j.so, 110); const sau = (await p.get('dt')).j; assert.equal(sau.cho, 0); assert.ok(sau.hd.every(h => h.tong > h.daTra), 'xong rồi thì xuống cuối');
+  assert.match((await p.raw('dautu-web.js')).chu, /d\.cho/);
 });
