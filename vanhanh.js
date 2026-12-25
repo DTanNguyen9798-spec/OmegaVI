@@ -3,10 +3,19 @@ const TEP = Object.fromEntries(['hotro.html', 'hotro-web.js', 'qt-hotro.html', '
   'naprut.html', 'naprut-web.js', 'naprut.css', 'qt-naprut.html', 'qt-naprut.js', 'nganhang.html', 'nganhang-web.js', 'nganhang.webmanifest', 'nganhang.svg', 'banvip.html', 'banvip-web.js', 'banvip-ten.js'].map(f => ['/' + f, f]));
 
 // Chuoi co giong so the (13 den 19 chu so, qua duoc phep kiem Luhn): tu choi de khong bao gio luu so the cua khach
+// The hay di kem so khac (han 12/27, CVV, so don) nen thu tung cum bat dau va ket thuc o ranh gioi nhom so
+const luhn = d => [...d].reverse().reduce((t, c, i) => t + (i % 2 ? (c * 2 > 9 ? c * 2 - 9 : c * 2) : +c), 0) % 10 === 0;
 function coSoThe(s) {
-  return (String(s).match(/\d(?:[ .-]?\d){12,18}/g) || []).some(m => {
-    const d = m.replace(/\D/g, '');
-    return [...d].reverse().reduce((t, c, i) => t + (i % 2 ? (c * 2 > 9 ? c * 2 - 9 : c * 2) : +c), 0) % 10 === 0;
+  // Ngay du nam (24/12/2026) khong phai so the: bo ra de hai ngay viet lien nhau khong bi chan nham
+  const chu = String(s).replace(/(?<!\d)\d{1,2}([\/.-])\d{1,2}\1(?:19|20)\d\d(?!\d)/g, '|');
+  return (chu.match(/\d+(?:[\s.\/_–—-]{1,3}\d+)*/g) || []).some(day => {
+    const nhom = day.match(/\d+/g);
+    return nhom.some((dau, i) => {
+      if (dau[0] === '0') return false; // khong so the nao bat dau bang 0 (so dien thoai thi co)
+      let d = '';
+      for (let j = i; j < nhom.length && (d += nhom[j]).length <= 19; j++) if (d.length >= 13 && luhn(d)) return true;
+      return false;
+    });
   });
 }
 

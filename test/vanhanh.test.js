@@ -128,6 +128,11 @@ test('số thẻ bị từ chối, số thường thì không', () => {
   for (const s of ['đơn số 12', 'mua 240000 chip lúc 24/12/2026', '1234567890123']) assert.ok(!coSoThe(s), s);
 });
 
+test('số thẻ đi kèm số khác vẫn bị từ chối; ngày tháng và số điện thoại thì không', () => {
+  for (const s of ['4111 1111 1111 1111 12/27', '4111-1111-1111-1111 123', 'đơn 12 4111 1111 1111 1111', '4111/1111/1111/1111', '4111  1111  1111  1111', '4111 - 1111 - 1111 - 1111', 'số 2026 4111111111111111 456']) assert.ok(coSoThe(s), s);
+  for (const s of ['từ 24/12/2026 - 25/12/2026', 'gọi 0912 345 678 hoặc 0987 654 321', 'đơn 12, 13, 14 ngày 24/12']) assert.ok(!coSoThe(s), s);
+});
+
 test('hỗ trợ: gửi, chỉ xem được của mình, ghi chú nội bộ không lộ, trạng thái, mở lại, đánh giá, nhật ký', async t => {
   const m = await mo(t), a = await m.nguoi('khach_a'), b = await m.nguoi('khach_b'), q = await m.quan();
   const gui = (p, them = {}) => p.post('ht/gui', { loai: 'loi', tieude: 'Trò bị đứng', noidung: 'Vòng quay đứng giữa chừng.', ...them });

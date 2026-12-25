@@ -65,6 +65,16 @@ test('đại lý tạo mã không vượt bộ; đổi đúng một lần, đún
   assert.deepEqual([bc.maTao, bc.luot, bc.nguoi, bc.chip, bc.theoDaiLy[0].ten], [2, 2, 2, 200, 'dai_ly']);
 });
 
+test('hạn mã đã qua bị từ chối, không tốn hạn mức; hạn hôm nay thì được', async t => {
+  const m = await mo(t), { a, q, bo } = await dung(m), ngay = n => new Date(Date.now() + n * 864e5).toLocaleDateString('sv');
+  for (const han of [ngay(-1), '2000-01-01']) {
+    assert.equal((await a.post('dl/tao', { bo, so: 1, luot: 1, han })).status, 400, han);
+    assert.equal((await q.post('admin/km/tao', { bo, so: 1, luot: 1, han })).status, 400, han);
+  }
+  assert.equal(m.app.q('SELECT COUNT(*) n FROM km_ma').get().n, 0);
+  const r = await a.post('dl/tao', { bo, so: 2, luot: 1, han: ngay(0) }); assert.equal(r.status, 200, r.chu);
+});
+
 test('đại lý chỉ thấy nhánh của mình; chip đã dùng và doanh thu đúng sổ', async t => {
   const m = await mo(t), { a, a2, con, chau, ngoai } = await dung(m);
   // Van ban Live: dat cuoc roi chot, so theo ngay (tro_nguoi) do trigger ghi luc chot

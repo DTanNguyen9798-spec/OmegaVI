@@ -79,7 +79,7 @@ function gan({ store, Err, player, admin, getPlayer, reason, cfg, them, qt, bao,
   function taoMa(b, { so, luot, han, chu, nhan }) {
     const nguyen = (v, max, t) => { if (!Number.isSafeInteger(v) || v < 1 || v > max) loi(400, `${t} là số nguyên từ 1 đến ${max}.`); return v; };
     nguyen(so, 200, 'Số mã'); nguyen(luot, b.luot, 'Số lượt mỗi mã');
-    if (han !== '' && (!laNgay(han) || (b.den && han > b.den))) loi(400, 'Hạn mã không hợp lệ hoặc dài hơn hạn của bộ.');
+    if (han !== '' && (!laNgay(han) || han < ngayCua(Date.now()) || (b.den && han > b.den))) loi(400, 'Hạn mã không hợp lệ hoặc dài hơn hạn của bộ.');
     if (demMa(b.id) + so > b.tong) loi(400, `Bộ này chỉ còn ${Math.max(0, b.tong - demMa(b.id))} mã.`);
     const ds = [];
     while (ds.length < so) {
