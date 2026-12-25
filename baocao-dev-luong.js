@@ -1,8 +1,8 @@
-// Bao cao nang (phat/bc, qt/bc/kytinh) tinh o luong phu, ket noi chi doc rieng, de nguoi choi khong phai cho. Chi DEV; phat-dev.js va baocao-dev.js goi.
+// Bao cao nang (phat/bc, qt/bc, qt/bc/kytinh) tinh o luong phu, ket noi chi doc rieng, de nguoi choi khong phai cho. Chi DEV; phat-dev.js va baocao-dev.js goi (qt/bc qua store.bcNen).
 // Moi co so du lieu mot hang, moi luc mot luong. Luong mo xong bao 'san' roi may chu moi giao viec: anh chup luon moi hon luc hoi,
 // nen ai hoi giong het truoc luc giao thi dung chung lan do; hoi sau luc giao thi dung chung lan ke tiep, vi anh chup dang tinh co the cu hon.
 const { Worker, isMainThread, workerData, parentPort } = require('node:worker_threads'), { DatabaseSync } = require('node:sqlite');
-const VIEC = { phat: './phat-dev.js', kytinh: './baocao-dev.js' }; // moi tep co ham tinh(q, o), chi doc
+const VIEC = { phat: './phat-dev.js', kytinh: './baocao-dev.js', bc: './quantri.js' }; // moi tep co ham tinh(q, o), chi doc. quantri.js keo theo maychoi.js (cung nghe parentPort) nhung luc do viec da nhan xong
 const HAN = 60000, CHO = 8; // mot lan chay toi da (ms), so viec khac nhau duoc xep hang
 
 function moDoc(file) {

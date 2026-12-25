@@ -165,3 +165,19 @@ Quy mô 5000 người: xem mục "Tải máy chủ đo lại" ở trên.
 
 ## Đã thử nhưng không áp dụng: tải muộn ảnh rồng, phượng (25/12/2026)
 Hai ảnh `ca_rong.webp`, `linhthu_phuong.webp` thuộc trang đầu của bảng quảng cáo. Thử chỉ tải khi trang sắp hiện lại: mạng 1,6 Mbit/s không bớt byte nào lúc tải xong (2,06 MB), mạng không bóp bớt 0,7 đến 1,8 MB trong 20 giây đầu, đổi lại lần hiện đầu tiên không có rồng phượng. Giữ như cũ vì mất hình ở trang đầu.
+
+## Ba đường DEV chậm ở 5000 người (25/12/2026)
+`node tai/lon.js 5000`, máy 4 nhân, load average 2-4 lúc bắt đầu mỗi lượt. Trước = mã `1853da6` chạy với `tai/lon.js` mới. "Người khác chờ" = một máy khách ở luồng riêng gọi `/api/bxh` liên tục trong lúc gọi đường nặng, lấy lần chờ lâu nhất, trung vị 5 lần.
+
+| Đường | gọi đầu / trung vị, trước | sau | người khác chờ, trước | sau |
+|---|---|---|---|---|
+| `/api/minhbach` (luồng phụ) | 12,1 s | 1,4 s | không đo | không đo |
+| `/api/dl` (gốc cây, 5000 người) | 516 / 440 ms | 314 / 305 ms | 425 ms | 217 ms |
+| `/api/admin/qt/bc` | 852 / 522 ms | 779 / 404 ms | 312 ms | 2 ms |
+
+- `minhbach.js`: chậm vì SQLite quét lại cả `lv_cuoc` một lần cho mỗi trò có mốc. Ép đọc `lv_cuoc` trước rồi tra mốc (`MATERIALIZED`, `CROSS JOIN`).
+- `khuyenmai.js`: báo cáo nhánh hỏi một lần cho cả nhánh thay vì từng người. Vẫn ở luồng chính.
+- `quantri.js`: số người chơi, top thắng, top thua dùng chung một lần cộng (cả LIVE). Ở DEV phần đọc nặng chạy ở luồng báo cáo (`baocao-dev-luong.js`), chung hàng với `phat/bc` và `qt/bc/kytinh` nên có thể phải đợi báo cáo đang chạy.
+- Kết quả: `/api/dl` (15 lần hỏi), `qt/bc` (5) và `/api/minhbach` của bản cũ và mới giống nhau từng byte (trừ giờ tính `luc`), trên dữ liệu 5000 người đã thêm ván nhiều bước, tài khoản máy, tiền trả khác nhau. Có test `test/hieunang.test.js`.
+- `tai/lon.js`: in thêm thời gian lần gọi đầu; 6 đường trước đây 404 vì thiếu tham số nay gọi đúng. Dữ liệu giả của nó để `choi_van.van` trống, nên số `minhbach` ở bảng trên chủ yếu là phần Casino Live (điền `van` vào thì 10,9 s còn 1,5 s).
+- Thấy khi đo, chưa sửa: `/api/gt/toi` lần đầu 2,1 s, `/api/admin/datk/nghi` lần đầu 0,9 s, `/api/admin/gt` 0,33 s.

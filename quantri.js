@@ -39,6 +39,28 @@ function docHinh(b) {
   return null;
 }
 
+const SQL_TRO = 'SELECT loai, tro, TOTAL(dat) dat, TOTAL(tra) tra, TOTAL(van) van FROM tro_ngay WHERE day BETWEEN ? AND ? GROUP BY loai, tro ORDER BY loai DESC, dat DESC';
+// Phan doc nang cua trang Bao cao, chi doc: ban DEV gan store.bcNen de chay o luong phu (baocao-dev.js), LIVE tinh tai cho
+function tinh(q, { tu, den, loai }) {
+  const [tu2, den2] = BC.kyTruoc(tu, den), ngay = new Map(), mot = day => { let x = ngay.get(day); if (!x) ngay.set(day, x = { day, dat: 0, tra: 0, van: 0, choi: 0, moi: 0 }); return x; };
+  for (const x of q('SELECT day, TOTAL(dat) dat, TOTAL(tra) tra, TOTAL(van) van FROM tro_ngay WHERE loai = ? AND day BETWEEN ? AND ? GROUP BY day').all(loai, tu2, den)) Object.assign(mot(x.day), x);
+  for (const x of q('SELECT t.day, COUNT(DISTINCT t.pid) n FROM tro_nguoi t JOIN players p ON p.id = t.pid WHERE p.loai = ? AND t.day BETWEEN ? AND ? GROUP BY t.day').all(loai, tu2, den)) mot(x.day).choi = x.n;
+  for (const x of q("SELECT date(created / 1000, 'unixepoch', 'localtime') day, COUNT(*) n FROM players WHERE loai = ? GROUP BY 1 HAVING day BETWEEN ? AND ?").all(loai, tu2, den)) mot(x.day).moi = x.n;
+  // Mot lan cong theo nguoi cho ca ba so: so nguoi choi ky nay, 10 nguoi thang nhieu nhat, 10 nguoi thua nhieu nhat
+  const moi = q('SELECT p.id, p.name, TOTAL(t.dat) dat, TOTAL(t.tra) tra, TOTAL(t.van) van FROM tro_nguoi t JOIN players p ON p.id = t.pid WHERE p.loai = ? AND t.day BETWEEN ? AND ? GROUP BY p.id').all(loai, tu, den);
+  const choi = [moi.length, q('SELECT COUNT(DISTINCT t.pid) n FROM tro_nguoi t JOIN players p ON p.id = t.pid WHERE p.loai = ? AND t.day BETWEEN ? AND ?').get(loai, tu2, den2).n];
+  const nguoiTro = Object.fromEntries(q('SELECT t.tro, COUNT(DISTINCT t.pid) n FROM tro_nguoi t JOIN players p ON p.id = t.pid WHERE p.loai = ? AND t.day BETWEEN ? AND ? GROUP BY t.tro').all(loai, tu, den).map(x => [x.tro, x.n]));
+  const dau = lai => moi.filter(x => lai(x) > 0).sort((a, b) => lai(b) - lai(a) || a.id - b.id).slice(0, 10);
+  return {
+    tu2, den2, ngay: [...ngay.values()], choi,
+    tro: q(SQL_TRO).all(tu, den).filter(x => x.loai === loai).map(({ loai: _, ...x }) => ({ ...x, nguoi: nguoiTro[x.tro] || 0 })),
+    gio: q('SELECT gio, TOTAL(dat) dat, TOTAL(tra) tra, TOTAL(van) van FROM tro_gio WHERE loai = ? AND day BETWEEN ? AND ? GROUP BY gio ORDER BY gio').all(loai, tu, den),
+    thang: dau(x => x.tra - x.dat), thua: dau(x => x.dat - x.tra),
+    qc: q('SELECT n.day, x.id, x.ten, n.hien, n.bam, n.tien FROM qc_ngay n JOIN qc x ON x.id = n.qc WHERE n.day BETWEEN ? AND ? ORDER BY n.day, x.id').all(tu2, den),
+    phi: q('SELECT id, day, ten, tien, thang FROM chi_phi ORDER BY day DESC, id DESC').all(),
+  };
+}
+
 function gan({ store, laDev, Err, GAMES, blank, day, cfg, setCfg, lim, reason, getPlayer, mine, putW, full, player, pub, playerOf }) {
   const { db, q, tx, audit } = store, bad = m => { throw new Err(400, m); }, vi = n => n.toLocaleString('vi-VN');
   const ten = Object.fromEntries(GAMES.map(g => [g.id, g.name]).concat([['ngoai', 'Casino ngoài']])), CHINH = GAMES.map(g => g.id).filter(id => !KHONG_CHINH.includes(id));
@@ -297,7 +319,7 @@ function gan({ store, laDev, Err, GAMES, blank, day, cfg, setCfg, lim, reason, g
     return o;
   }
   const bcNguon = (tu, den) => q('SELECT loai, nguon, dv, TOTAL(vao) vao, TOTAL(ra) ra FROM nguon_ngay WHERE day BETWEEN ? AND ? GROUP BY loai, nguon, dv ORDER BY loai DESC, dv, vao DESC').all(tu, den);
-  const bcTro = (tu, den) => q('SELECT loai, tro, TOTAL(dat) dat, TOTAL(tra) tra, TOTAL(van) van FROM tro_ngay WHERE day BETWEEN ? AND ? GROUP BY loai, tro ORDER BY loai DESC, dat DESC').all(tu, den);
+  const bcTro = (tu, den) => q(SQL_TRO).all(tu, den);
   const bcNgay = (tu, den) => q(`SELECT day, loai, TOTAL(vao) vao, TOTAL(ra) ra, TOTAL(dat) dat, TOTAL(tra) tra, TOTAL(van) van FROM (SELECT day, loai, vao, ra, 0 dat, 0 tra, 0 van FROM nguon_ngay WHERE dv = 'chip' AND day BETWEEN ?1 AND ?2 UNION ALL SELECT day, loai, 0, 0, dat, tra, van FROM tro_ngay WHERE day BETWEEN ?1 AND ?2) GROUP BY day, loai ORDER BY day DESC, loai DESC`).all(tu, den);
   const bcNguoi = (tu, den, loai, n, tuDong) => q(`SELECT p.id, p.name, p.loai, s.chip, t.dat, t.tra, t.van, COALESCE((SELECT TOTAL(vao) FROM nguon_nguoi g WHERE g.pid = p.id AND g.dv = 'chip' AND g.nguon <> 'dau' AND g.day BETWEEN ?1 AND ?2), 0) nhan
     FROM (SELECT pid, TOTAL(dat) dat, TOTAL(tra) tra, TOTAL(van) van FROM tro_nguoi WHERE day BETWEEN ?1 AND ?2 GROUP BY pid) t JOIN players p ON p.id = t.pid JOIN so_du s ON s.pid = t.pid WHERE p.loai = ?3 ORDER BY t.dat - t.tra DESC, p.id LIMIT ?4 OFFSET ?5`).all(tu, den, loai, n, tuDong);
@@ -306,24 +328,11 @@ function gan({ store, laDev, Err, GAMES, blank, day, cfg, setCfg, lim, reason, g
   async function bcDayDu(c) {
     const [tu, den] = khoang(c), loai = c.query.get('loai') === 'may' ? 'may' : 'nguoi';
     if (BC.soNgay(tu, den) > 366) bad('Chọn khoảng tối đa 366 ngày.');
-    const [tu2, den2] = BC.kyTruoc(tu, den), ngay = new Map(), mot = day => { let x = ngay.get(day); if (!x) ngay.set(day, x = { day, dat: 0, tra: 0, van: 0, choi: 0, moi: 0 }); return x; };
-    for (const x of q('SELECT day, TOTAL(dat) dat, TOTAL(tra) tra, TOTAL(van) van FROM tro_ngay WHERE loai = ? AND day BETWEEN ? AND ? GROUP BY day').all(loai, tu2, den)) Object.assign(mot(x.day), x);
-    for (const x of q('SELECT t.day, COUNT(DISTINCT t.pid) n FROM tro_nguoi t JOIN players p ON p.id = t.pid WHERE p.loai = ? AND t.day BETWEEN ? AND ? GROUP BY t.day').all(loai, tu2, den)) mot(x.day).choi = x.n;
-    for (const x of q("SELECT date(created / 1000, 'unixepoch', 'localtime') day, COUNT(*) n FROM players WHERE loai = ? GROUP BY 1 HAVING day BETWEEN ? AND ?").all(loai, tu2, den)) mot(x.day).moi = x.n;
-    const choi = [[tu, den], [tu2, den2]].map(([a, b]) => q('SELECT COUNT(DISTINCT t.pid) n FROM tro_nguoi t JOIN players p ON p.id = t.pid WHERE p.loai = ? AND t.day BETWEEN ? AND ?').get(loai, a, b).n);
-    const nguoiTro = Object.fromEntries(q('SELECT t.tro, COUNT(DISTINCT t.pid) n FROM tro_nguoi t JOIN players p ON p.id = t.pid WHERE p.loai = ? AND t.day BETWEEN ? AND ? GROUP BY t.tro').all(loai, tu, den).map(x => [x.tro, x.n]));
-    const dau = xep => q(`SELECT p.id, p.name, TOTAL(t.dat) dat, TOTAL(t.tra) tra, TOTAL(t.van) van FROM tro_nguoi t JOIN players p ON p.id = t.pid WHERE p.loai = ? AND t.day BETWEEN ? AND ? GROUP BY p.id HAVING ${xep} > 0 ORDER BY ${xep} DESC, p.id LIMIT 10`).all(loai, tu, den);
     qcDon();
-    const t = cfg().tile || {}, md = await luong.goi('bang', { tile: {} });
-    return {
-      mayChu: true, tu, den, tu2, den2, loai, ngay: [...ngay.values()], choi,
-      tro: bcTro(tu, den).filter(x => x.loai === loai).map(({ loai: _, ...x }) => ({ ...x, nguoi: nguoiTro[x.tro] || 0 })),
-      gio: q('SELECT gio, TOTAL(dat) dat, TOTAL(tra) tra, TOTAL(van) van FROM tro_gio WHERE loai = ? AND day BETWEEN ? AND ? GROUP BY gio ORDER BY gio').all(loai, tu, den),
-      thang: dau('TOTAL(t.tra) - TOTAL(t.dat)'), thua: dau('TOTAL(t.dat) - TOTAL(t.tra)'),
-      qc: q('SELECT n.day, x.id, x.ten, n.hien, n.bam, n.tien FROM qc_ngay n JOIN qc x ON x.id = n.qc WHERE n.day BETWEEN ? AND ? ORDER BY n.day, x.id').all(tu2, den),
-      phi: q('SELECT id, day, ten, tien, thang FROM chi_phi ORDER BY day DESC, id DESC').all(),
-      muc: t, macdinh: md.bang,
-    };
+    // Cho do ti le mac dinh truoc roi moi doc, nhu khi tinh tai cho thi so lieu la luc sau cung
+    const t = cfg().tile || {}, md = await luong.goi('bang', { tile: {} }), o = { tu, den, loai };
+    const { tu2, den2, ngay, choi, tro, gio, thang, thua, qc, phi } = await (store.bcNen?.(o) ?? tinh(q, o));
+    return { mayChu: true, tu, den, tu2, den2, loai, ngay, choi, tro, gio, thang, thua, qc, phi, muc: t, macdinh: md.bang };
   }
   const LOAI = { nguoi: 'Người thật', may: 'Máy' };
   const o = v => { let s = String(v ?? ''); if (typeof v === 'string' && /^[=+\-@\t\r]/.test(s)) s = "'" + s; return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
@@ -642,4 +651,4 @@ function gan({ store, laDev, Err, GAMES, blank, day, cfg, setCfg, lim, reason, g
     dong: async () => { if (dong) return; dong = true; clearInterval(hen); clearInterval(henQc); try { tx(qcDon); } catch (e) { console.error(e); } await luong.dong(); },
   };
 }
-module.exports = { gan, dangGiu, docHinh, KHONG_CHINH, NGUON, ANH_DD };
+module.exports = { gan, tinh, dangGiu, docHinh, KHONG_CHINH, NGUON, ANH_DD };

@@ -23,7 +23,7 @@ const EP = `instr(cb, '"ep":true') > 0`, CHI_MUC = `CREATE INDEX IF NOT EXISTS c
 
 // Van that cua nguoi that tu moc cua tung tro. moc: { tro: ms }, banThem: { ma ban Live rieng: ma tro }
 function doVan(q, moc, banThem) {
-  const AI = "pid IN (SELECT id FROM players WHERE loai = 'nguoi' AND id NOT IN (SELECT pid FROM dev_tk) AND id NOT IN (SELECT pid FROM dev_xoa))", M = 'm(tro, luc) AS (SELECT key, value FROM json_each(?))';
+  const AI = "pid IN (SELECT id FROM players WHERE loai = 'nguoi' AND id NOT IN (SELECT pid FROM dev_tk) AND id NOT IN (SELECT pid FROM dev_xoa))", M = 'm(tro, luc) AS MATERIALIZED (SELECT key, value FROM json_each(?))';
   const TONG = 'COUNT(*) n, TOTAL(d) d, TOTAL(t) t, TOTAL(1.0 * d * d) dd, TOTAL(1.0 * t * t) tt, TOTAL(1.0 * d * t) dt', ds = JSON.stringify(moc), ra = {};
   const cua = tro => ra[tro] ||= { n: 0, d: 0, t: 0, dd: 0, tt: 0, dt: 0, ai: new Map() }; // ai: pid -> [chip dat, so van co dat]
   const cong = (tro, x) => { const o = cua(tro); for (const k of ['n', 'd', 't', 'dd', 'tt', 'dt']) o[k] += x[k]; return o; };
@@ -36,7 +36,7 @@ function doVan(q, moc, banThem) {
   // Casino Live: ca ban chung mot ket qua nen mot van cua ban la MOT quan sat, khong phai moi nguoi mot quan sat
   const coLive = q("SELECT 1 FROM sqlite_master WHERE name = 'lv_cuoc'").get(), ban = JSON.stringify(banThem);
   const LIVE = `${M}, b(ban, tro) AS (SELECT key, value FROM json_each(?)), c AS (SELECT COALESCE(b.tro, l.ban) tro, l.ban, l.van, l.pid, l.dat, l.tra FROM lv_cuoc l LEFT JOIN b ON b.ban = l.ban WHERE l.tra IS NOT NULL AND l.hoan = 0 AND l.${AI}),
-    h AS (SELECT c.* FROM c JOIN m ON m.tro = c.tro WHERE c.van >= m.luc)`;
+    h AS (SELECT c.* FROM c CROSS JOIN m ON m.tro = c.tro WHERE c.van >= m.luc)`; // CROSS JOIN: doc lv_cuoc truoc, tra moc theo tro. De SQLite tu chon thi no quet lai ca lv_cuoc cho moi tro (16 giay voi 100.000 dong)
   if (coLive) {
     for (const x of q(`WITH ${LIVE}, v AS (SELECT tro, SUM(dat) d, SUM(tra) t FROM h GROUP BY tro, ban, van) SELECT tro, ${TONG} FROM v GROUP BY tro`).all(ds, ban)) cong(x.tro, x);
     for (const x of q(`WITH ${LIVE} SELECT tro, pid, COUNT(*) n, TOTAL(dat) d FROM h GROUP BY tro, pid`).all(ds, ban)) gop(cua(x.tro), x);

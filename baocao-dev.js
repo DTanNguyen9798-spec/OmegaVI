@@ -60,6 +60,7 @@ function tinh(q, { mau, loai, buoc, xt, xd, gt, gd, homNay, o, nguonTen }) {
 
 function gan({ store, Err, admin }) {
   const { NGUON } = require('./quantri.js'), hang = hangCua(store, Err), bad = m => { throw new Err(400, m); };
+  store.bcNen = o => hang.hoi('bc', o); // phan doc nang cua qt/bc (quantri.js) cung chay o luong nay
   const hom = () => new Date().toLocaleDateString('sv'); // theo gio may chu, cung cach voi so
   function hoi(c) {
     const g = k => c.query.get(k) || '', homNay = hom();

@@ -128,13 +128,16 @@ function gan({ store, Err, player, admin, getPlayer, reason, cfg, them, qt, bao,
   // ---- Bao cao nhanh cua mot dai ly ----
   function baoCaoNhanh(goc, tu, den) {
     const ds = nhanh(goc), co = t => !!q("SELECT 1 FROM sqlite_master WHERE name = ?").get(t);
-    const so = new Map(ds.map(x => [x.pid, q('SELECT TOTAL(dat) dat, TOTAL(tra) tra, TOTAL(van) van FROM tro_nguoi WHERE pid = ? AND day BETWEEN ? AND ?').get(x.pid, tu, den)]));
-    const gop = l => l.reduce((s, x) => { const v = so.get(x.pid); s.nguoi++; s.dat += v.dat; s.thu += v.dat - v.tra; s.van += v.van; return s; }, { nguoi: 0, dat: 0, thu: 0, van: 0 });
-    const con = new Map(); for (const x of ds) { const cha = q('SELECT cha FROM gt_tv WHERE pid = ?').get(x.pid).cha; (con.get(cha) ?? con.set(cha, []).get(cha)).push(x); }
+    // Hoi mot lan cho ca nhanh thay vi tung nguoi. CROSS JOIN: di tu danh sach nguoi, tra theo khoa chinh, nhanh nho khong phai quet bang cua moi nguoi
+    const ids = JSON.stringify(ds.map(x => x.pid)), trong = 'FROM json_each(?) j CROSS JOIN tro_nguoi t ON t.pid = j.value WHERE t.day BETWEEN ? AND ?';
+    const so = new Map(q(`SELECT t.pid, TOTAL(t.dat) dat, TOTAL(t.tra) tra, TOTAL(t.van) van ${trong} GROUP BY t.pid`).all(ids, tu, den).map(x => [x.pid, x]));
+    const gop = l => l.reduce((s, x) => { const v = so.get(x.pid) ?? { dat: 0, tra: 0, van: 0 }; s.nguoi++; s.dat += v.dat; s.thu += v.dat - v.tra; s.van += v.van; return s; }, { nguoi: 0, dat: 0, thu: 0, van: 0 });
+    const chaCua = new Map(q('SELECT t.pid, t.cha FROM json_each(?) j CROSS JOIN gt_tv t ON t.pid = j.value').all(ids).map(x => [x.pid, x.cha]));
+    const con = new Map(); for (const x of ds) { const cha = chaCua.get(x.pid); (con.get(cha) ?? con.set(cha, []).get(cha)).push(x); }
     const duoi = x => [x, ...(con.get(x.pid) ?? []).flatMap(duoi)];
     const dong = x => ({ id: x.pid, ten: ten(x.pid), tang: x.tang, daiLy: laDaiLy(x.pid), rieng: gop([x]), nhanh: gop(duoi(x)), tatCa: q('SELECT TOTAL(dat) n FROM tro_nguoi WHERE pid = ?').get(x.pid).n });
     const theoThang = (moc(den) - moc(tu)) / NGAY > 62, ky = new Map();
-    for (const x of ds) for (const r of q('SELECT day, TOTAL(dat) dat, TOTAL(tra) tra FROM tro_nguoi WHERE pid = ? AND day BETWEEN ? AND ? GROUP BY day').all(x.pid, tu, den)) {
+    for (const r of q(`SELECT t.day, TOTAL(t.dat) dat, TOTAL(t.tra) tra ${trong} GROUP BY t.day`).all(ids, tu, den)) {
       const k = theoThang ? r.day.slice(0, 7) : r.day, o = ky.get(k) ?? ky.set(k, { ky: k, dat: 0, thu: 0 }).get(k); o.dat += r.dat; o.thu += r.dat - r.tra;
     }
     return {
