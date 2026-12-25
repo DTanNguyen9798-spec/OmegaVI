@@ -5,7 +5,7 @@
   const ANHL = 'assets/generated/', hinhL = (id, lop) => `${ANHL}live/lop/${id}_${lop}.webp`; // moi ban: nen, vat chu de, nguoi chia (hinh minh hoa) mac ao mau ban
   const BANL = {
     longho: { ten: 'Rồng Hổ', mau: 'xanh', luat: 'Mỗi bên một lá từ giày 8 bộ, trộn lại mỗi ván. A nhỏ nhất, K lớn nhất. Hòa thì cửa Rồng, Hổ được hoàn một nửa. Rồng, Hổ ăn 1:1, Hòa ăn 12:1.' },
-    baccarat: { ten: 'Baccarat', mau: 'tim', luat: 'Giày 8 bộ, trộn lại mỗi ván. Rút lá thứ ba theo luật chuẩn. Con ăn 1:1, Cái ăn 0,95:1 làm tròn xuống, Hòa ăn 9:1. Hòa thì cửa Con, Cái được hoàn chip.' },
+    baccarat: { ten: 'Baccarat', mau: 'tim', luat: 'Giày 8 bộ, trộn lại mỗi ván. Rút lá thứ ba theo luật chuẩn. Con ăn 1:1, Cái ăn 0,95:1 làm tròn xuống, Hòa ăn 8:1. Hòa thì cửa Con, Cái được hoàn chip.' },
     roulette: { ten: 'Roulette', mau: 'xanh', luat: 'Bánh xe một số 0, 37 ô. Số đơn ăn 35:1. Đỏ/Đen, Chẵn/Lẻ, 1-18/19-36 ăn 1:1. Tá và Cột ăn 2:1. Ra số 0 thì mọi cửa ngoài đều thua.' },
     sicbo: { ten: 'Sicbo', mau: 'tim', luat: 'Số x là tổng chip nhận lại cho mỗi chip đặt ở cửa đó, đã gồm chip đặt. Ra bộ ba thì Tài, Xỉu, Chẵn, Lẻ đều thua.' },
     xocdia: { ten: 'Xóc Đĩa', mau: 'xanh', luat: 'Bốn đồng, mỗi đồng ra đỏ hoặc trắng. Chẵn hay Lẻ tính theo số mặt đỏ, 0 đỏ là Chẵn. Số x là tổng chip nhận lại, đã gồm chip đặt.' },

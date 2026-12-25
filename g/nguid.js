@@ -589,6 +589,38 @@ Con|Pemain
 Cái|Bankir
 Hòa|Seri
 ăn #:#|bayar #:#
+Con đôi|Pasangan Pemain
+Cái đôi|Pasangan Bankir
+Đôi hoàn hảo|Pasangan Sempurna
+Một bên đôi|Salah Satu Pasangan
+Cửa phụ xét theo lá bài, kể cả khi Hòa.|Taruhan sampingan ditentukan oleh kartu, juga saat seri.
+Đôi là hai lá đầu của một bên cùng bậc.|Pasangan adalah dua kartu pertama satu pihak dengan angka yang sama.
+Con đôi, Cái đôi xét riêng từng bên, Một bên đôi là Con hoặc Cái có đôi.|Pasangan Pemain dan Pasangan Bankir melihat satu pihak; Salah Satu Pasangan menang jika Pemain atau Bankir punya pasangan.
+Đôi hoàn hảo là đôi cùng chất ở Con hoặc Cái, trả một lần dù cả hai bên đều có.|Pasangan Sempurna adalah pasangan sejenis pada Pemain atau Bankir, dibayar sekali walau keduanya punya.
+Tài là cả ván dùng # hoặc # lá, Xỉu là đúng # lá.|Besar berarti ronde memakai # atau # kartu, Kecil berarti tepat # kartu.
+Tiền thắng cửa phụ làm tròn xuống.|Kemenangan taruhan sampingan dibulatkan ke bawah.
+Hệ số cửa phụ|Bayaran taruhan sampingan
+Con đôi ăn #:#|Pasangan Pemain bayar #:#
+Con đôi nhận x#|Pasangan Pemain bayar x#
+Con đôi #%|Pasangan Pemain #%
+Cái đôi ăn #:#|Pasangan Bankir bayar #:#
+Cái đôi nhận x#|Pasangan Bankir bayar x#
+Cái đôi #%|Pasangan Bankir #%
+Đôi hoàn hảo ăn #:#|Pasangan Sempurna bayar #:#
+Đôi hoàn hảo nhận x#|Pasangan Sempurna bayar x#
+Đôi hoàn hảo #%|Pasangan Sempurna #%
+Một bên đôi ăn #:#|Salah Satu Pasangan bayar #:#
+Một bên đôi nhận x#|Salah Satu Pasangan bayar x#
+Một bên đôi #%|Salah Satu Pasangan #%
+Tài ăn #:#|Besar bayar #:#
+Tài nhận x#|Besar bayar x#
+Tài #%|Besar #%
+Xỉu ăn #:#|Kecil bayar #:#
+Xỉu nhận x#|Kecil bayar x#
+Xỉu #%|Kecil #%
+Xỉu ăn #:#.|Kecil bayar #:#.
+Xỉu nhận x#.|Kecil bayar x#.
+Xỉu #%.|Kecil #%.
 Hòa #|Seri #
 Con #|Pemain #
 Cái #|Bankir #

@@ -589,6 +589,38 @@ Con|Speler
 Cái|Bank
 Hòa|Gelijk
 ăn #:#|betaalt #:#
+Con đôi|Speler-paar
+Cái đôi|Bank-paar
+Đôi hoàn hảo|Perfect paar
+Một bên đôi|Eén van beide paren
+Cửa phụ xét theo lá bài, kể cả khi Hòa.|Zijweddenschappen volgen de kaarten, ook bij gelijkspel.
+Đôi là hai lá đầu của một bên cùng bậc.|Een paar is als de eerste twee kaarten van één kant dezelfde waarde hebben.
+Con đôi, Cái đôi xét riêng từng bên, Một bên đôi là Con hoặc Cái có đôi.|Speler-paar en Bank-paar kijken elk naar één kant; Eén van beide paren wint als Speler of Bank een paar heeft.
+Đôi hoàn hảo là đôi cùng chất ở Con hoặc Cái, trả một lần dù cả hai bên đều có.|Perfect paar is een paar van dezelfde kleur bij Speler of Bank, één keer uitbetaald ook als beide het hebben.
+Tài là cả ván dùng # hoặc # lá, Xỉu là đúng # lá.|Groot betekent dat de ronde # of # kaarten gebruikt, Klein betekent precies # kaarten.
+Tiền thắng cửa phụ làm tròn xuống.|Winst uit zijweddenschappen wordt naar beneden afgerond.
+Hệ số cửa phụ|Uitbetaling zijweddenschappen
+Con đôi ăn #:#|Speler-paar betaalt #:#
+Con đôi nhận x#|Speler-paar betaalt x#
+Con đôi #%|Speler-paar #%
+Cái đôi ăn #:#|Bank-paar betaalt #:#
+Cái đôi nhận x#|Bank-paar betaalt x#
+Cái đôi #%|Bank-paar #%
+Đôi hoàn hảo ăn #:#|Perfect paar betaalt #:#
+Đôi hoàn hảo nhận x#|Perfect paar betaalt x#
+Đôi hoàn hảo #%|Perfect paar #%
+Một bên đôi ăn #:#|Eén van beide paren betaalt #:#
+Một bên đôi nhận x#|Eén van beide paren betaalt x#
+Một bên đôi #%|Eén van beide paren #%
+Tài ăn #:#|Groot betaalt #:#
+Tài nhận x#|Groot betaalt x#
+Tài #%|Groot #%
+Xỉu ăn #:#|Klein betaalt #:#
+Xỉu nhận x#|Klein betaalt x#
+Xỉu #%|Klein #%
+Xỉu ăn #:#.|Klein betaalt #:#.
+Xỉu nhận x#.|Klein betaalt x#.
+Xỉu #%.|Klein #%.
 Hòa #|Gelijk #
 Con #|Speler #
 Cái #|Bank #

@@ -589,6 +589,38 @@ Con|Jogador
 Cái|Banca
 Hòa|Empate
 ăn #:#|paga #:#
+Con đôi|Par do Jogador
+Cái đôi|Par da Banca
+Đôi hoàn hảo|Par perfeito
+Một bên đôi|Qualquer par
+Cửa phụ xét theo lá bài, kể cả khi Hòa.|As apostas paralelas dependem das cartas, mesmo no empate.
+Đôi là hai lá đầu của một bên cùng bậc.|Um par são as duas primeiras cartas de um lado com o mesmo valor.
+Con đôi, Cái đôi xét riêng từng bên, Một bên đôi là Con hoặc Cái có đôi.|Par do Jogador e Par da Banca olham um só lado; Qualquer par ganha se o Jogador ou a Banca tiver par.
+Đôi hoàn hảo là đôi cùng chất ở Con hoặc Cái, trả một lần dù cả hai bên đều có.|O Par perfeito é um par do mesmo naipe no Jogador ou na Banca, pago uma vez mesmo que os dois tenham.
+Tài là cả ván dùng # hoặc # lá, Xỉu là đúng # lá.|Grande significa que a rodada usa # ou # cartas, Pequeno significa exatamente # cartas.
+Tiền thắng cửa phụ làm tròn xuống.|Os ganhos paralelos são arredondados para baixo.
+Hệ số cửa phụ|Pagamentos das apostas paralelas
+Con đôi ăn #:#|Par do Jogador paga #:#
+Con đôi nhận x#|Par do Jogador paga x#
+Con đôi #%|Par do Jogador #%
+Cái đôi ăn #:#|Par da Banca paga #:#
+Cái đôi nhận x#|Par da Banca paga x#
+Cái đôi #%|Par da Banca #%
+Đôi hoàn hảo ăn #:#|Par perfeito paga #:#
+Đôi hoàn hảo nhận x#|Par perfeito paga x#
+Đôi hoàn hảo #%|Par perfeito #%
+Một bên đôi ăn #:#|Qualquer par paga #:#
+Một bên đôi nhận x#|Qualquer par paga x#
+Một bên đôi #%|Qualquer par #%
+Tài ăn #:#|Grande paga #:#
+Tài nhận x#|Grande paga x#
+Tài #%|Grande #%
+Xỉu ăn #:#|Pequeno paga #:#
+Xỉu nhận x#|Pequeno paga x#
+Xỉu #%|Pequeno #%
+Xỉu ăn #:#.|Pequeno paga #:#.
+Xỉu nhận x#.|Pequeno paga x#.
+Xỉu #%.|Pequeno #%.
 Hòa #|Empate #
 Con #|Jogador #
 Cái #|Banca #

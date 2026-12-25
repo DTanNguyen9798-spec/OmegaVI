@@ -42,7 +42,8 @@
   const VONG = Array.from({ length: 37 }, (_, i) => i);
   const roulette = muc => () => { const b = bnBets.roulette; return { q: [BN_WHEEL.indexOf(chon(VONG, n => Object.entries(b).reduce((s, [k, v]) => s + v * bnRouMul(k, n), 0) / (tong(b) || 1), muc))] }; };
   const BAC_BAI = { p: [[4, 0], [4, 1], [5, 2], [4, 3]], b: [[4, 0], [5, 1], [4, 2], [4, 3]], t: [[4, 0], [5, 1], [5, 2], [4, 3], [2, 0], [2, 1]] };
-  const baccarat = muc => () => { const b = bnBets.baccarat; return giay(BAC_BAI[chon(['p', 'b', 't'], w => bnBacBack(b, w) / (tong(b) || 1), muc)]); };
+  const bacVan = l => { let i = 0; return bnBacPlay(() => l[i++]); }; // ca van cua bo bai sap: cua phu tinh theo la
+  const baccarat = muc => () => { const b = bnBets.baccarat; return giay(BAC_BAI[chon(['p', 'b', 't'], w => bnBacBack(b, bacVan(BAC_BAI[w])) / (tong(b) || 1), muc)]); };
   const LH_BAI = { d: [[13, 3], [2, 0]], t: [[2, 3], [13, 0]], h: [[9, 3], [9, 0]] };
   const longho = muc => () => { const b = bnBets.longho; return giay(LH_BAI[chon(['d', 't', 'h'], w => bnLhBack(b, w) / (tong(b) || 1), muc)]); };
   const keno = muc => () => { const k = knPicks.length, h = chon(Array.from({ length: Math.min(k, 10) + 1 }, (_, i) => i), h => knMul(k, h), muc); return kenoHit(h); };

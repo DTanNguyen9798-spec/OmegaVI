@@ -14,7 +14,7 @@ const NGAY = 864e5, GIU = 30 * NGAY;
 
 // Dung lai dung cong thuc cua ban choi don: nap ca bo tro nhu sanh (maychoi.js), chi lay phan luat
 const L = napTro();
-const { bnShoe, bnLhWin, bnLhBack, bnBacPlay, bnBacBack, bnRouMul, BN_OUT, SB, sbBack, XD, tron } = L('({ bnShoe, bnLhWin, bnLhBack, bnBacPlay, bnBacBack, bnRouMul, BN_OUT, SB, sbBack, XD, tron })');
+const { bnShoe, bnLhWin, bnLhBack, bnBacPlay, bnBacBack, BN_BAC_CUA, bnRouMul, BN_OUT, SB, sbBack, XD, tron } = L('({ bnShoe, bnLhWin, bnLhBack, bnBacPlay, bnBacBack, BN_BAC_CUA, bnRouMul, BN_OUT, SB, sbBack, XD, tron })');
 // Quan tri doi muc tra thi tinh bang chinh g/tile.js roi tra bang ve mac dinh ngay
 const traTheo = (id, tile, b, kq) => { const i = JSON.stringify(id); return Number(L(`TILE.ap(${JSON.stringify({ [id]: tile })}, ${i}); { const x = TILE.ban(${i}, ${JSON.stringify(b)}, ${JSON.stringify(kq)}); TILE.ap({}, ${i}); x; }`)); };
 const tong = o => Object.values(o).reduce((a, b) => a + b, 0);
@@ -25,7 +25,7 @@ const xepLaiShoe = () => L('BN_SHOE').splice(0, SHOE_MOI.length, ...SHOE_MOI);
 // cua: cac cua hop le; rut(r): r(n) la so deu trong [0, n); ma: ghi vao bang cau; tra: tong nhan lai (gom chip dat); dien: mili giay hoat canh
 const LUAT = {
   longho: { cua: ['d', 't', 'h'], rut: r => { const [d, t] = bnShoe(2, r); return { d, t, win: bnLhWin(d, t) }; }, ma: k => k.win, tra: (b, k) => bnLhBack(b, k.win), dien: () => 3800 },
-  baccarat: { cua: ['p', 'b', 't'], rut: r => { const l = bnShoe(6, r); let i = 0; return bnBacPlay(() => l[i++]); }, ma: k => k.win, tra: (b, k) => bnBacBack(b, k.win), dien: k => 5400 + 1700 * (k.p.length + k.b.length - 4) },
+  baccarat: { cua: BN_BAC_CUA, rut: r => { const l = bnShoe(6, r); let i = 0; return bnBacPlay(() => l[i++]); }, ma: k => k.win, tra: (b, k) => bnBacBack(b, k), dien: k => 5400 + 1700 * (k.p.length + k.b.length - 4) },
   roulette: { cua: [...Array.from({ length: 37 }, (_, i) => 'n' + i), ...Object.keys(BN_OUT)], rut: r => ({ n: r(37) }), ma: k => k.n, tra: (b, k) => Object.entries(b).reduce((s, [c, v]) => s + v * bnRouMul(c, k.n), 0), dien: () => 5200 },
   sicbo: { cua: Object.keys(SB), rut: r => ({ d: [r(6) + 1, r(6) + 1, r(6) + 1] }), ma: k => tong(k.d), tra: (b, k) => sbBack(b, k.d), dien: () => 2800 },
   xocdia: { cua: Object.keys(XD), rut: r => ({ d: [r(2), r(2), r(2), r(2)] }), ma: k => tong(k.d), tra: (b, k) => Object.entries(b).reduce((s, [c, v]) => s + (XD[c][2](tong(k.d)) ? tron(v * XD[c][1]) : 0), 0), dien: () => 2800 },

@@ -589,6 +589,38 @@ Con|闲
 Cái|庄
 Hòa|和
 ăn #:#|赔 #:#
+Con đôi|闲对
+Cái đôi|庄对
+Đôi hoàn hảo|完美对子
+Một bên đôi|任意对子
+Cửa phụ xét theo lá bài, kể cả khi Hòa.|边注按牌面结算，即使和局也一样。
+Đôi là hai lá đầu của một bên cùng bậc.|对子指一方前两张牌点数相同。
+Con đôi, Cái đôi xét riêng từng bên, Một bên đôi là Con hoặc Cái có đôi.|闲对和庄对各看一方；闲或庄有对子则任意对子获胜。
+Đôi hoàn hảo là đôi cùng chất ở Con hoặc Cái, trả một lần dù cả hai bên đều có.|完美对子是闲或庄的同花色对子，即使双方都有也只赔一次。
+Tài là cả ván dùng # hoặc # lá, Xỉu là đúng # lá.|大指本局共用#或#张牌，小指正好#张牌。
+Tiền thắng cửa phụ làm tròn xuống.|边注奖金向下取整。
+Hệ số cửa phụ|边注赔率
+Con đôi ăn #:#|闲对 赔 #:#
+Con đôi nhận x#|闲对 赔 x#
+Con đôi #%|闲对 #%
+Cái đôi ăn #:#|庄对 赔 #:#
+Cái đôi nhận x#|庄对 赔 x#
+Cái đôi #%|庄对 #%
+Đôi hoàn hảo ăn #:#|完美对子 赔 #:#
+Đôi hoàn hảo nhận x#|完美对子 赔 x#
+Đôi hoàn hảo #%|完美对子 #%
+Một bên đôi ăn #:#|任意对子 赔 #:#
+Một bên đôi nhận x#|任意对子 赔 x#
+Một bên đôi #%|任意对子 #%
+Tài ăn #:#|大 赔 #:#
+Tài nhận x#|大 赔 x#
+Tài #%|大 #%
+Xỉu ăn #:#|小 赔 #:#
+Xỉu nhận x#|小 赔 x#
+Xỉu #%|小 #%
+Xỉu ăn #:#.|小 赔 #:#。
+Xỉu nhận x#.|小 赔 x#。
+Xỉu #%.|小 #%。
 Hòa #|和 #
 Con #|闲 #
 Cái #|庄 #

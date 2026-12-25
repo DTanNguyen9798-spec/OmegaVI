@@ -51,7 +51,7 @@ test('luat va ti le dung bang ban choi don, dat theo boi cua 10 thi tra luon la 
   const g = load('g/ban.js', 'g/so.js'), J = c => JSON.parse(g.run(`JSON.stringify(${c})`)), r = n => crypto.randomInt(n);
   for (const [id, l] of Object.entries(LUAT)) for (let i = 0; i < 400; i++) {
     const k = l.rut(r), b = Object.fromEntries([...l.cua].filter(() => r(3) === 0).map(c => [c, 10 * (1 + r(50))])), s = JSON.stringify(b);
-    const don = { longho: () => `bnLhBack(${s}, '${k.win}')`, baccarat: () => `bnBacBack(${s}, '${k.win}')`, roulette: () => `Object.entries(${s}).reduce((t, [c, v]) => t + v * bnRouMul(c, ${k.n}), 0)`, sicbo: () => `sbBack(${s}, ${JSON.stringify(k.d)})`, xocdia: () => `Object.entries(${s}).reduce((t, [c, v]) => t + (XD[c][2](${k.d.reduce((a, x) => a + x, 0)}) ? Math.round(v * XD[c][1]) : 0), 0)` }[id]();
+    const don = { longho: () => `bnLhBack(${s}, '${k.win}')`, baccarat: () => `bnBacBack(${s}, ${JSON.stringify(k)})`, roulette: () => `Object.entries(${s}).reduce((t, [c, v]) => t + v * bnRouMul(c, ${k.n}), 0)`, sicbo: () => `sbBack(${s}, ${JSON.stringify(k.d)})`, xocdia: () => `Object.entries(${s}).reduce((t, [c, v]) => t + (XD[c][2](${k.d.reduce((a, x) => a + x, 0)}) ? Math.round(v * XD[c][1]) : 0), 0)` }[id]();
     const tra = l.tra(b, k); assert.equal(tra, J(don), `${id} ${s} ${JSON.stringify(k)}`); assert.ok(Number.isSafeInteger(tra) && tra >= 0);
     if (id === 'longho') assert.equal(k.win, J(`bnLhWin(${JSON.stringify(k.d)}, ${JSON.stringify(k.t)})`));
   }
@@ -191,4 +191,15 @@ test('sanh: o ban ve day ket qua may chu gui, van moi nhat ben phai, co cau nhac
   await cho(20); g.run('lobby()');
   const day = id => [...new RegExp(`data-lvk="${id}"[^>]*>(.*?)</span>`).exec(html)[1].matchAll(/<i[^>]*>(.*?)<\/i>/g)].map(x => x[1]);
   assert.deepEqual(day('longho'), ['H', '=', 'R']); assert.deepEqual(day('roulette'), ['7', '0']); assert.deepEqual(day('sicbo'), []);
+});
+
+test('baccarat cua phu: ban Live nhan dat, tra theo la bai cua van, dung mot lan', async t => {
+  // rnd tra 0: xao mot phan giu nguyen thu tu giay, ket qua tinh duoc tu chinh goi mo van
+  const { nguoi, chipO } = await mo(t, { nhip: { dat: 500 } }), a = await nguoi('Phu_A', 2000, 2000), tab = await a.nghe('baccarat'), { van } = await vanMoi(tab);
+  const cua = { pp: 10, bp: 10, pf: 10, ep: 10, tai: 10, xiu: 10, t: 10 };
+  for (const sai of [{ pair: 10 }, { pp: 9 }, { tai: 10.5 }, { pf: -10 }]) assert.equal((await a.dat('baccarat', van, sai)).status, 400);
+  const d = await a.dat('baccarat', van, cua); assert.equal(d.status, 200, d.error); assert.equal(d.dat, 70);
+  const m = await tab.cho('mo', x => x.van === van), g = load('g/ban.js'), tra = g.run(`bnBacBack(${JSON.stringify(cua)}, ${JSON.stringify(m.kq)})`);
+  assert.deepEqual(m.ra.map(x => x.slice(1, 3)), [[70, tra]]);
+  assert.equal(chipO(a.uid), 2000 - 70 + tra);
 });

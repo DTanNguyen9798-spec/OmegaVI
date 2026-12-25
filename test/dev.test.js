@@ -208,7 +208,7 @@ const CHOI = {
   // 3 bay: he so 0.96 * C(25,3) = 0.96 * 2300 khi mo het 22 o
   khobau: { hangdau: [g => { g.bam('kbGo'); for (let i = 24; i > 2; i--) g.cham('kb:' + i); }, 100, 220800, /22 viên ngọc/], giua: [g => { g.bam('kbGo'); g.cham('kb:12'); }, 100, 0, /Trúng bẫy/] },
   roulette: { so0: [g => { dat('bn', 'n0', 'red', 'even')(g); g.bam('bnGo'); }, 300, 3600, /Ra 0 xanh/], trungso: [g => { dat('bn', 'n8', 'n23', 'n23', 'red', 'red', 'red')(g); g.bam('bnGo'); }, 600, 7200 + 600, /Ra 23 đỏ/] },
-  baccarat: { hoa: [g => { dat('bn', 't', 'p')(g); g.bam('bnGo'); }, 200, 1100, /Con 9, Cái 9: Hòa/], laba: [g => { dat('bn', 'b', 'p')(g); g.bam('bnGo'); }, 200, 195, /Con 7, Cái 8: Cái thắng/], hoalaba: [g => { dat('bn', 't')(g); g.bam('bnGo'); }, 100, 1000, /Con 9, Cái 9: Hòa/] },
+  baccarat: { hoa: [g => { dat('bn', 't', 'p')(g); g.bam('bnGo'); }, 200, 1000, /Con 9, Cái 9: Hòa/], laba: [g => { dat('bn', 'b', 'p')(g); g.bam('bnGo'); }, 200, 195, /Con 7, Cái 8: Cái thắng/], hoalaba: [g => { dat('bn', 't')(g); g.bam('bnGo'); }, 100, 900, /Con 9, Cái 9: Hòa/] },
   longho: { hoa: [g => { dat('bn', 'h', 'd')(g); g.bam('bnGo'); }, 200, 1350, /Rồng K, Hổ K: Hòa/], rong: [g => { dat('bn', 'd')(g); g.bam('bnGo'); }, 100, 200, /Rồng K, Hổ A: Rồng thắng/] },
   sicbo: { boba: [g => { dat('sb', 'tai', 'chan', 'any')(g); g.bam('sbshake'); }, 300, 3500, /bộ ba 6/], tong4: [g => { g.cham('tabsb:tong'); g.cham('sb:t4'); g.bam('sbshake'); }, 100, 7000, /4 điểm/] },
   keno: { trunghet: [g => { dat('kn', 3, 17, 40, 8, 22)(g); g.bam('knspin'); }, 100, 35000, /Trúng 5\/5 số/], truothet: [g => { dat('kn', 3, 17, 40)(g); g.bam('knspin'); }, 100, 0, /Trúng 0\/3 số/] },

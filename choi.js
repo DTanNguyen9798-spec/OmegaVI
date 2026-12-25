@@ -13,7 +13,7 @@ let nguon = n => crypto.randomInt(n); // voiNguon() doi tam sang so cua van (cam
 const tron = x => { const n = Math.round(x); return Math.abs(x - n) < 1e-6 ? n : Math.floor(x) + (nguon(2 ** 32) / 2 ** 32 < x - Math.floor(x)); };
 // Dung lai dung luat va bang tra cua ban choi o trinh duyet: nap ca bo tro nhu sanh (maychoi.js), nhu live.js
 const L = nap();
-const { BC, XD, SB, bnShoe, bnBacPlay, bnBacBack, bnLhWin, bnLhBack, sbBack } = L('({ BC, XD, SB, bnShoe, bnBacPlay, bnBacBack, bnLhWin, bnLhBack, sbBack })');
+const { BC, XD, SB, bnShoe, bnBacPlay, bnBacBack, BN_BAC_CUA, bnLhWin, bnLhBack, sbBack } = L('({ BC, XD, SB, bnShoe, bnBacPlay, bnBacBack, BN_BAC_CUA, bnLhWin, bnLhBack, sbBack })');
 const { BN_WHEEL, BN_OUT, PK, pkRank, RV_BAG, RV_LINES, rvLine, TB, knMul } = L('({ BN_WHEEL, BN_OUT, PK, pkRank, RV_BAG, RV_LINES, rvLine, TB, knMul })');
 // Bo 416 la cua Baccarat, Rong Ho giu thu tu tu van truoc: xep lai nhu moi de ket qua chi phu thuoc so cua van
 const SHOE_MOI = L('BN_SHOE.slice()');
@@ -82,7 +82,7 @@ const LUAT = {
   xocdia: nhieuCua('xocdia', Object.keys(XD), r => [1, 2, 3, 4].map(() => r(2)),
     (b, kq) => Object.entries(b).reduce((s, [k, v]) => s + (XD[k][2](tong(kq)) ? tron(v * XD[k][1]) : 0), 0)),
   longho: nhieuCua('longho', ['d', 't', 'h'], (r, bai) => { const [d, t] = bai ?? bnShoe(2, r); return { d, t, win: bnLhWin(d, t) }; }, (b, kq) => bnLhBack(b, kq.win)),
-  baccarat: nhieuCua('baccarat', ['p', 'b', 't'], (r, bai) => { const l = bai ?? bnShoe(6, r); let i = 0; return bnBacPlay(() => l[i++]); }, (b, kq) => bnBacBack(b, kq.win)),
+  baccarat: nhieuCua('baccarat', BN_BAC_CUA, (r, bai) => { const l = bai ?? bnShoe(6, r); let i = 0; return bnBacPlay(() => l[i++]); }, (b, kq) => bnBacBack(b, kq)),
   sicbo: nhieuCua('sicbo', Object.keys(SB), r => [r(6) + 1, r(6) + 1, r(6) + 1], (b, kq) => sbBack(b, kq)),
   // r(37) la vi tri o tren banh xe, khong phai so (kich ban DEV cung tinh theo vi tri)
   roulette: nhieuCua('roulette', [...Array.from({ length: 37 }, (_, i) => 'n' + i), ...Object.keys(BN_OUT)], r => ({ n: BN_WHEEL[r(37)] }), (b, kq) => L('TILE.ban')('roulette', b, kq)),

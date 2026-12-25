@@ -38,12 +38,33 @@ function bnBacPlay(next) {
   const ps = bnSum(p), bs = bnSum(b);
   return { p, b, ps, bs, win: ps > bs ? 'p' : bs > ps ? 'b' : 't' };
 }
-// p: Con 1:1, b: Cai 0,95:1 lam tron xuong, t: Hoa 9:1. Hoa thi hoan cua Con/Cai
-function bnBacBack(bets, win) {
-  const p = bets.p || 0, b = bets.b || 0, t = bets.t || 0;
-  if (win === 't') return t * 10 + p + b;
-  return win === 'p' ? p * 2 : b + Math.floor(b * 19 / 20);
+// Cua phu: [ten, tong nhan lai tren 100 chip (gom chip dat), cach an]. He so chu du an chot theo anh mau 25/12 (ngoai khoang 94-97%, xem PLAN.md)
+const BN_PHU = {
+  pp: ['Con đôi', 1200, 'ăn 11:1'], bp: ['Cái đôi', 1200, 'ăn 11:1'], pf: ['Đôi hoàn hảo', 2600, 'ăn 25:1'],
+  ep: ['Một bên đôi', 600, 'ăn 5:1'], tai: ['Tài', 154, 'ăn 0,54:1'], xiu: ['Xỉu', 250, 'ăn 1,5:1'],
+};
+const BN_BAC_CUA = ['p', 'b', 't', ...Object.keys(BN_PHU)];
+const bnDoi = h => h[0][0] === h[1][0], bnDoiHao = h => bnDoi(h) && h[0][1] === h[1][1]; // hai la dau: cung bac (K va Q khong phai doi), hoan hao thi cung chat
+// Cua k co trung van r = bnBacPlay(...) khong. Cua phu chi nhin bai, ke ca khi Hoa
+function bnBacTrung(k, r) {
+  if (k === 'pp') return bnDoi(r.p);
+  if (k === 'bp') return bnDoi(r.b);
+  if (k === 'ep') return bnDoi(r.p) || bnDoi(r.b);
+  if (k === 'pf') return bnDoiHao(r.p) || bnDoiHao(r.b); // tra mot lan du ca hai ben deu co
+  if (k === 'tai') return r.p.length + r.b.length > 4;
+  if (k === 'xiu') return r.p.length + r.b.length === 4;
+  return r.win === k;
 }
+// p: Con 1:1, b: Cai 0,95:1 lam tron xuong, t: Hoa 8:1. Hoa thi hoan cua Con/Cai.
+// kq: ca van bnBacPlay; chi dat ba cua chinh thi truyen rieng 'p', 'b', 't' cung duoc (dat cua phu ma thieu bai thi nem loi, khong tra mo)
+function bnBacBack(bets, kq) {
+  const win = kq.win ?? kq, p = bets.p || 0, b = bets.b || 0, t = bets.t || 0;
+  let s = win === 't' ? t * 9 + p + b : win === 'p' ? p * 2 : b + Math.floor(b * 19 / 20);
+  for (const k in BN_PHU) if (bets[k] && bnBacTrung(k, kq)) s += Math.floor(bets[k] * BN_PHU[k][1] / 100);
+  return s;
+}
+// Luat cua phu de ghi trong tro. he(k): chu he so cua cua do (quan tri doi muc tra thi g/tile.js dua he so dang ap; luc do chip le tron ngau nhien, cau do g/tile.js ghi). Moi cau, moi muc co mot dong dich rieng
+const bnLuatPhu = he => `Cửa phụ xét theo lá bài, kể cả khi Hòa. Đôi là hai lá đầu của một bên cùng bậc. Con đôi, Cái đôi xét riêng từng bên, Một bên đôi là Con hoặc Cái có đôi. Đôi hoàn hảo là đôi cùng chất ở Con hoặc Cái, trả một lần dù cả hai bên đều có. Tài là cả ván dùng 5 hoặc 6 lá, Xỉu là đúng 4 lá. ${he ? '' : 'Tiền thắng cửa phụ làm tròn xuống. '}Hệ số cửa phụ: ${Object.keys(BN_PHU).map(k => `${BN_PHU[k][0]} ${he ? he(k) : BN_PHU[k][2]}`).join(' · ')}.`;
 
 // ===== Rong Ho: moi ben mot la, A nho nhat
 const bnRank = c => c[0] === 14 ? 1 : c[0];
@@ -62,7 +83,7 @@ const BN_COT = 12; // so cot bang cau, moi cot 6 van
 const bnTotal = b => Object.values(b).reduce((a, v) => a + v, 0);
 const BN_DRAW = {
   roulette: () => { const n = BN_WHEEL[rnd(37)]; return { res: n, code: n, back: b => Object.entries(b).reduce((s, [k, v]) => s + v * bnRouMul(k, n), 0) }; },
-  baccarat: () => { const cards = bnShoe(6); let i = 0; const r = bnBacPlay(() => cards[i++]); return { res: r, code: r.win, back: b => bnBacBack(b, r.win) }; },
+  baccarat: () => { const cards = bnShoe(6); let i = 0; const r = bnBacPlay(() => cards[i++]); return { res: r, code: r.win, back: b => bnBacBack(b, r) }; },
   longho: () => { const [d, t] = bnShoe(2), win = bnLhWin(d, t); return { res: { d, t, win }, code: win, back: b => bnLhBack(b, win) }; },
 };
 // Mot van: tru chip, rut ket qua, chot chip ngay (truoc hoat canh). Tra null neu khong dat duoc
@@ -71,14 +92,16 @@ function bnRound(id) {
   if (!bet || !pay(bet)) return null;
   bnBets[id] = {};
   const d = BN_DRAW[id](), back = d.back(bets);
-  bnGhi(id, bets, d.code);
+  bnGhi(id, bets, d.code, d.res);
   settle(id, bet, back);
   return { res: d.res, bets, bet, back, net: back - bet };
 }
 
-function bnGhi(id, bets, code) {
+// res: ca ket qua cua van. Baccarat giu them la cua van gan nhat (la) de soi.js tinh lai duoc cua phu
+function bnGhi(id, bets, code, res) {
   const m = bnMem(id), cau = [...(m.cau || m.hist), code];
   m.hist = [...m.hist, code].slice(-10); m.last = bets;
+  if (id === 'baccarat') m.la = [res.p, res.b];
   m.cau = cau.length > BN_COT * 6 ? cau.slice(6) : cau; // bang cau day thi bo cot cu nhat
 }
 // Dien lai mot van da chot cua tung tro, do bnBind gan. Dung chung voi van do may chu rut (g/choi.js)
@@ -284,9 +307,9 @@ PLAY.baccarat = (view = {}) => {
   bnCasino('baccarat', 'Baccarat', {
     mau: 'tim',
     sides: [['p', 'Con', 'ăn 1:1', hand('p'), res ? res.ps : '', ''], ['b', 'Cái', 'ăn 0,95:1', hand('b'), res ? res.bs : '', '']],
-    tie: ['t', 'Hòa', 'ăn 9:1'], them: BN_BAC_THEM.map(([k, ten]) => [k, ten, bnAnThem(k)]),
+    tie: ['t', 'Hòa', 'ăn 8:1'], them: BN_BAC_THEM.map(([k, ten]) => [k, ten, bnAnThem(k)]),
     look: [['p', 'Con', '#1762c4', 'Con'], ['b', 'Cái', '#cf1f2e', 'Cái'], ['t', 'Hòa', '#12904a', 'H']],
-    rule: 'Giày 8 bộ, trộn lại mỗi ván. A tính 1, 10-J-Q-K tính 0, lấy hàng đơn vị. Rút lá thứ ba theo luật chuẩn. Hòa thì cửa Con, Cái được hoàn chip.<br>Trả về trung bình: Con 98,76% · Cái 98,94% · Hòa 95,16%. Tiền thắng cửa Cái làm tròn xuống: đặt 10 ăn 9 (còn 96,65%), đặt bội số của 20 thì đủ.',
+    rule: `Giày 8 bộ, trộn lại mỗi ván. A tính 1, 10-J-Q-K tính 0, lấy hàng đơn vị. Rút lá thứ ba theo luật chuẩn. Hòa thì cửa Con, Cái được hoàn chip. ${bnLuatPhu()}<br>Trả về trung bình: Con 98,76% · Cái 98,94% · Hòa 85,64% · Con đôi 89,64% · Cái đôi 89,64% · Đôi hoàn hảo 86,97% · Một bên đôi 86,29% · Tài 95,65% · Xỉu 94,72%. Tiền thắng cửa Cái làm tròn xuống: đặt 10 ăn 9 (còn 96,65%), đặt bội số của 20 thì đủ.`,
   }, view, view.shown ? `<b class="bn-ten">${{ p: 'Con thắng', b: 'Cái thắng', t: 'Hòa' }[res.win]}</b>${msg}` : msg);
   bnBind('baccarat', view, PLAY.baccarat, r => { const n = bnBacNhip(r), co = i => [...n.p[i], ...n.b[i]].filter(Boolean); const q = bnToc(); return { ms: n.ms * q, chia: co(0).map(x => x * q), lat: co(1).map(x => x * q) }; }, 'bnmo', r => `Con ${r.ps}, Cái ${r.bs}: ${{ p: 'Con thắng', b: 'Cái thắng', t: 'Hòa' }[r.win]}`);
 };

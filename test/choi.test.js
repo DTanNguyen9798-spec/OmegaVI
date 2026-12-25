@@ -1,5 +1,5 @@
 const test = require('node:test'), assert = require('node:assert'), http = require('node:http'), fs = require('node:fs'), os = require('node:os'), path = require('node:path'), crypto = require('node:crypto');
-const { create } = require('../server.js'), { taoDev } = require('../dev.js'), { LUAT, NHIEU, hopLuat, CA_TRO, theoCa } = require('../choi.js');
+const { create } = require('../server.js'), { taoDev } = require('../dev.js'), { LUAT, NHIEU, hopLuat, CA_TRO, theoCa } = require('../choi.js'), { load } = require('./load.js');
 
 async function mo(t, tao = taoDev) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'omegavi-choi-')), app = tao({ dir, limits: { register: 1000 } });
@@ -95,7 +95,7 @@ test('lo 1: ti le tra dem het ket qua dung nhu luat ban choi', () => {
   const la = (r, c = 0) => [r, c], lh = (d, t) => ({ d: la(d), t: la(t, 1), win: d === t ? 'h' : (d % 14 === 0 ? 1 : d) > (t === 14 ? 1 : t) ? 'd' : 't' });
   assert.equal(LUAT.longho.tra({ cua: { d: 100, t: 30, h: 10 } }, lh(13, 13)), 130 + 50 + 15);
   assert.equal(LUAT.longho.tra({ cua: { d: 100, t: 30 } }, lh(13, 14)), 200);
-  assert.equal(LUAT.baccarat.tra({ cua: { p: 100, b: 10, t: 10 } }, { win: 't' }), 100 + 10 + 100);
+  assert.equal(LUAT.baccarat.tra({ cua: { p: 100, b: 10, t: 10 } }, { win: 't' }), 100 + 10 + 90);
   assert.equal(LUAT.baccarat.tra({ cua: { b: 10 } }, { win: 'b' }), 19);
   assert.equal(LUAT.baccarat.tra({ cua: { p: 100, b: 100 } }, { win: 'p' }), 200);
   assert.equal(LUAT.sicbo.tra({ cua: { tai: 100, s6: 10, any: 10 } }, [6, 6, 6]), 130 + 350);
@@ -152,7 +152,7 @@ test('lo 1: van sap san cua DEV chay o may chu', async t => {
   r = await thu('xocdia', 'suyt', { trang4: 20, do4: 10 }); assert.deepEqual(r.kq, [0, 0, 0, 1]);
   r = await thu('xocdia', 'suyt', { do4: 10 }); assert.deepEqual(r.kq, [1, 1, 1, 0]);
   r = await thu('longho', 'hoa', { h: 10 }); assert.equal(r.kq.win, 'h'); assert.equal(r.kq.d[0], 13); assert.equal(r.tra, 130);
-  r = await thu('baccarat', 'hoa', { t: 10 }); assert.equal(r.kq.win, 't'); assert.equal(r.kq.ps, 9); assert.equal(r.tra, 100);
+  r = await thu('baccarat', 'hoa', { t: 10 }); assert.equal(r.kq.win, 't'); assert.equal(r.kq.ps, 9); assert.equal(r.tra, 90);
   r = await thu('baccarat', 'suyt', { p: 10 }); assert.equal(r.kq.ps, 8); assert.equal(r.kq.bs, 9);
   r = await thu('sicbo', 'boba', { b6: 10 }); assert.deepEqual(r.kq, [6, 6, 6]); assert.equal(r.tra, 2100);
 });
@@ -1152,4 +1152,20 @@ test('vi sat tran: la quan tri xep da dung cho van treo thi khong con lai cho va
   datVi(app, a, 0); assert.equal((await choiBuoc(a, 'xidach', tiep(m.v, 'la'))).st, 400); assert.equal((await con()).length, 1, 'lenh sai thi la con nguyen');
   datVi(app, a, MAX - 5); biChan(await choiBuoc(a, 'xidach', tiep(m.v, 'rut')), 'ngu linh'); assert.deepEqual(await con(), [], 'la da nam trong van treo');
   datVi(app, a, 1000); const r = await choiBuoc(a, 'xidach', tiep(m.v, 'dung')); assert.equal(r.st, 200); assert.equal(r.kb, 'epbai'); assert.ok(r.tra > 100); assert.deepEqual(await con(), []);
+});
+
+test('baccarat cua phu: may chu nhan dat, tra theo la bai, muc quan tri dat van ap, gui lap khong tra hai lan, cuoc gia bi tu choi', async t => {
+  const { app, nguoi } = await mo(t), a = await nguoi('phu_1', 100000), g = load('g/ban.js');
+  const cua = { pp: 10, bp: 20, pf: 30, ep: 40, tai: 50, xiu: 60, t: 10 }, ma = crypto.randomUUID();
+  const l = await Promise.all([1, 2, 3].map(() => a.dat({ ma, tro: 'baccarat', cuoc: { cua } })));
+  assert.ok(l.every(r => r.status === 200), JSON.stringify(l[0].json)); assert.equal(l.filter(r => !r.json.lap).length, 1);
+  const r = l.find(x => !x.json.lap).json;
+  assert.equal(r.dat, 220); assert.equal(r.tra, g.run(`bnBacBack(${JSON.stringify(cua)}, ${JSON.stringify(r.kq)})`));
+  assert.equal(a.w().chip, 100000 - 220 + r.tra); a.ver = r.ver;
+  for (const sai of [{ pair: 10 }, { pp: 9 }, { tai: 10.5 }, { pf: -10 }, { ep: '10' }, { pf2: 10 }]) assert.equal((await a.dat({ tro: 'baccarat', cuoc: { cua: sai } })).status, 400, JSON.stringify(sai));
+  assert.equal(a.w().chip, 100000 - 220 + r.tra);
+  const kq = { win: 'p', p: [[9, 0], [9, 0]], b: [[2, 0], [3, 0]] };
+  assert.equal(LUAT.baccarat.tra({ cua: { pf: 100 } }, kq), 2600);
+  const moi = LUAT.baccarat.tra({ cua: { pf: 100 } }, kq, 90); assert.ok(moi > 2600 && moi < 2700, `${moi}`); // muc quan tri 90% / 3,345% = x26,91
+  assert.equal(LUAT.baccarat.tra({ cua: { pf: 100 } }, kq), 2600);
 });

@@ -116,3 +116,43 @@
 #dlg.g-baucua .vls img{width:16px;height:16px}
 #dlg.g-baucua #body.busy.nan .batup{animation:tx-lac .9s both;opacity:1;pointer-events:auto;touch-action:none;cursor:grab}
 @media (max-height:480px) and (orientation:landscape){#dlg.g-baucua .vls{margin-top:3px;gap:2px 8px}#dlg.g-baucua .vls .dai i{flex-direction:row}#dlg.g-baucua .vls img{width:12px;height:12px}}
+
+/* ===== Ban Bau Cua to, day man (chu du an 25/12). --db: thanh Thu ket qua cua ban Dev ===== */
+@media (orientation:portrait) and (max-width:699px) and (min-height:781px){
+  #dlg.g-baucua .table:has(>.cube){--k:clamp(.8,calc((100dvh - var(--db,0px) - 660px)/214px),min(1.6,calc((100vw - 44px)/224px)));margin-bottom:0}
+  #dlg.g-baucua .bc button{font-size:19px}
+  #dlg.g-baucua .bc button svg{width:min(24vw,7.6dvh,130px);height:min(24vw,7.6dvh,130px)}
+  #dlg.g-baucua .chips button{width:54px;height:54px}
+  #dlg.g-baucua #body>.acts .go{min-height:54px;font-size:15px}
+  #dlg.g-baucua #body>.acts #shake{font-size:21px}
+}
+@media (max-height:500px) and (orientation:landscape) and (min-width:600px){
+  #dlg.g-baucua{padding:6px 10px}
+  #dlg.g-baucua #body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:4px 12px;max-width:none;align-content:start;align-items:center}
+  #dlg.g-baucua #body>h2{display:none}
+  #dlg.g-baucua #body>h2+p{grid-area:1/1;margin:0;justify-self:center}
+  #dlg.g-baucua #body>.msg{grid-area:1/2;margin:0 56px 0 0;font-size:14px}
+  #dlg.g-baucua #body>.table{grid-area:2/1;align-self:stretch;height:auto;aspect-ratio:auto;margin:0;--k:min(1.6,calc((100dvh - var(--db,0px) - 108px)/222px),calc(34vw/224px));min-height:calc(var(--k)*214px)}
+  #dlg.g-baucua #body>.bc{grid-area:2/2;align-self:stretch;gap:5px}
+  #dlg.g-baucua .bc button{min-height:0;font-size:15px;line-height:1.1}
+  #dlg.g-baucua .bc button svg{width:min(56px,11dvh);height:min(56px,11dvh);margin:0 auto}
+  #dlg.g-baucua .bchs{display:none}
+  #dlg.g-baucua .cs-d .cs-n{display:none}
+  #dlg.g-baucua .cs-d .cs-t{font-size:14px}
+  #dlg.g-baucua #body>.chips{grid-area:3/1!important;margin:0}
+  #dlg.g-baucua #body>.acts{grid-area:3/2!important;margin:0}
+  #dlg.g-baucua #body>.vls{grid-area:4/1/5/3}
+  #dlg.g-baucua #body>.rule{grid-area:5/1/6/3}
+  #dlg.g-baucua #body>.cs-cam{grid-row:6}
+}
+@media (min-width:700px) and (min-height:501px){
+  #dlg.g-baucua #body{max-width:1760px;margin:0 auto}
+  #dlg.g-baucua .table:has(>.cube){--k:min(2.5,calc((100dvh - var(--db,0px) - 380px)/214px),calc(36vw/224px))}
+  #dlg.g-baucua .bc button{font-size:clamp(18px,3dvh,30px)}
+  #dlg.g-baucua .bc button svg{width:min(14vw,calc((100dvh - var(--db,0px) - 330px)/2 - 96px),260px);height:min(14vw,calc((100dvh - var(--db,0px) - 330px)/2 - 96px),260px);margin:0 auto}
+  #dlg.g-baucua .cs-d .cs-t{font-size:clamp(14px,2.6dvh,28px)}
+  #dlg.g-baucua .cs-d .cs-n{font-size:clamp(11px,1.6dvh,17px)}
+  #dlg.g-baucua .bchs{font-size:clamp(12px,1.7dvh,17px)}
+  #dlg.g-baucua .chips button{width:clamp(48px,7dvh,72px);height:clamp(48px,7dvh,72px)}
+  #dlg.g-baucua #body>.acts .go{min-height:clamp(52px,8dvh,76px);font-size:clamp(16px,2.4dvh,24px)}
+}

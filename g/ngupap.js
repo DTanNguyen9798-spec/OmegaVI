@@ -589,6 +589,38 @@ Con|Hungadó
 Cái|Banka
 Hòa|Empate
 ăn #:#|ta paga #:#
+Con đôi|Par di Hungadó
+Cái đôi|Par di Banka
+Đôi hoàn hảo|Par perfekto
+Một bên đôi|Un di e dos parnan
+Cửa phụ xét theo lá bài, kể cả khi Hòa.|E apuestanan banda ta bai segun e kartanan, tambe ora ta empate.
+Đôi là hai lá đầu của một bên cùng bậc.|Un par ta e promé dos kartanan di un banda ku mesun balor.
+Con đôi, Cái đôi xét riêng từng bên, Một bên đôi là Con hoặc Cái có đôi.|Par di Hungadó i Par di Banka ta wak un banda; Un di e dos parnan ta gana si Hungadó òf Banka tin par.
+Đôi hoàn hảo là đôi cùng chất ở Con hoặc Cái, trả một lần dù cả hai bên đều có.|Par perfekto ta un par di mesun sorto serka Hungadó òf Banka, paga un biaha so asta si tur dos tin.
+Tài là cả ván dùng # hoặc # lá, Xỉu là đúng # lá.|Grandi ta nifiká ku e ronda ta usa # òf # karta, Chikí ta nifiká eksaktamente # karta.
+Tiền thắng cửa phụ làm tròn xuống.|Ganashi di apuesta banda ta wòrdu rondó pa abou.
+Hệ số cửa phụ|Pago di apuestanan banda
+Con đôi ăn #:#|Par di Hungadó ta paga #:#
+Con đôi nhận x#|Par di Hungadó ta paga x#
+Con đôi #%|Par di Hungadó #%
+Cái đôi ăn #:#|Par di Banka ta paga #:#
+Cái đôi nhận x#|Par di Banka ta paga x#
+Cái đôi #%|Par di Banka #%
+Đôi hoàn hảo ăn #:#|Par perfekto ta paga #:#
+Đôi hoàn hảo nhận x#|Par perfekto ta paga x#
+Đôi hoàn hảo #%|Par perfekto #%
+Một bên đôi ăn #:#|Un di e dos parnan ta paga #:#
+Một bên đôi nhận x#|Un di e dos parnan ta paga x#
+Một bên đôi #%|Un di e dos parnan #%
+Tài ăn #:#|Grandi ta paga #:#
+Tài nhận x#|Grandi ta paga x#
+Tài #%|Grandi #%
+Xỉu ăn #:#|Chikí ta paga #:#
+Xỉu nhận x#|Chikí ta paga x#
+Xỉu #%|Chikí #%
+Xỉu ăn #:#.|Chikí ta paga #:#.
+Xỉu nhận x#.|Chikí ta paga x#.
+Xỉu #%.|Chikí #%.
 Hòa #|Empate #
 Con #|Hungadó #
 Cái #|Banka #
