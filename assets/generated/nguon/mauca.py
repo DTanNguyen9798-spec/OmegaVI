@@ -1,5 +1,5 @@
 # mauca.py <thu muc giu anh goc> [vung ...] [--thu <thu muc ra>] [--loai a,b]
-# Hau ky mau cho ca nam tro ban ca: moi loai mot cap mau tuong phan, bao hoa cao, vien toi. Khong dung lai Blender, khong doi dang, khung, co anh.
+# Hau ky mau cho ca sau tro ban ca: moi loai mot cap mau tuong phan, bao hoa cao, vien toi. Khong dung lai Blender, khong doi dang, khung, co anh.
 # Lan dau chep anh goc (mau cu) vao <thu muc giu anh goc>/<vung>/; cac lan sau luon lam tu anh goc nen khong bi chong mau.
 # Dung lai mot loai bang Blender (ghep.py, baicat.sh, dungbo.py, thembk.py) thi chay lai tep nay: anh moi duoc nhan ra vi khong co dau DAU, thanh anh goc moi.
 import sys,os,re,math,shutil,argparse,colorsys
@@ -71,7 +71,8 @@ VUNG={
   'muclua':dict(bh=1.6,sg=.75),
   'kiemvang':dict(a='#ffc400',b='#ff3a08',mong=70,giu=.12,sg=.85),
   'taungam':dict(a='#ffb800',b='#ff2a2a',mong=150,giu=.12,sg=.85),
-  'thuyquai':dict(a='#10d870',b='#ff2fae',mong=80,giu=.08,sg=1.3)}}
+  'thuyquai':dict(a='#10d870',b='#ff2fae',mong=80,giu=.08,sg=1.3)},
+ 'sanquai':{g:dict(bh=1.35,sg=.8) for g in 'quyrang luondien maoquy bogiap mapbua ruagai mucma langbien giapco badau'.split()}}  # mau da pha san luc dung (sanquai.py): chi tang bao hoa, them vien toi
 mau=lambda h:np.array([int(h[i:i+2],16) for i in(1,3,5)],np.float32)/255
 smo=lambda v,a,b:(lambda t:t*t*(3-2*t))(np.clip((v-a)/(b-a),0,1))
 def doc(h):

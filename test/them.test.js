@@ -2,9 +2,9 @@
 const test = require('node:test'), assert = require('node:assert'), fs = require('node:fs'), os = require('node:os'), path = require('node:path'), crypto = require('node:crypto');
 const { nap } = require('../maychoi.js'), { create, setAdmin, blank } = require('../server.js');
 const run = nap(), J = c => JSON.parse(run(`JSON.stringify(${c})`)), ap = c => run(`TILE.ap(${JSON.stringify(c)})`), kiem = c => run(`TILE.kiem(${JSON.stringify(c)})`);
-const CA = ['luoi', 'longcung', 'bangcuc', 'mientay', 'vucsau'];
+const CA = ['luoi', 'longcung', 'bangcuc', 'mientay', 'vucsau', 'sanquai'];
 
-test('năm trò bắn cá, mỗi con một dòng, mặc định y như cũ', () => {
+test('sáu trò bắn cá, mỗi con một dòng, mặc định y như cũ', () => {
   const t = J('TILE.bangThem({})'); assert.deepEqual(Object.keys(t.ca).sort(), [...CA].sort());
   for (const id of CA) {
     assert.deepEqual(t.ca[id].ds.map(f => f.id), J(`luLoai('${id}').map(f => f.id)`));

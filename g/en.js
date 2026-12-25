@@ -755,6 +755,34 @@ Cá kiếm vàng|Golden swordfish
 Tàu ngầm vàng|Golden submarine
 Thủy quái|Sea monster
 Thủy quái vực sâu trỗi dậy!|The deep monster rises!
+Săn Thủy Quái|Monster Hunt
+Cá quỷ răng|Fangtooth
+Lươn điện|Electric eel
+Cá mao quỷ|Demon lionfish
+Bọ giáp biển|Giant trilobite
+Cá mập búa|Hammerhead shark
+Rùa gai|Spiked turtle
+Mực ma|Ghost squid
+Thằn lằn biển|Mosasaur
+Cá giáp cổ|Armored fish
+Rắn biển ba đầu|Three-headed sea serpent
+Rắn biển ba đầu trồi lên!|The three-headed sea serpent rises!
+Nghĩa địa thủy quái.|Monster graveyard.
+Lao Săn|Hunting Harpoon
+Đại Bác|Great Cannon
+Pháo Xoay|Rotary Cannon
+Pháo Diệt Quái|Monster Slayer
+Săn Thủy Quái dùng giàn pháo săn quái|Monster Hunt uses the monster-hunting battery
+bắn lao thép và đạn nổ|fires steel harpoons and explosive shells
+bắn lao thép và đạn nổ.|fires steel harpoons and explosive shells.
+kỹ năng Xích neo|skills: Anchor chains
+Xích neo|Anchor chains
+Bom chìm|Depth charge
+Mồi máu|Blood bait
+Giàn pháo săn quái|Monster-hunting battery
+Kéo vùng nổ tới bầy quái rồi thả tay|Drag the blast zone onto the monsters and release
+thả bom chìm nổ trong một vòng rộng.|drops depth charges that blast a wide circle.
+thả mồi máu gọi thêm quái cỡ lớn|drops blood bait that calls more big monsters
 Sân Long Cung.|Dragon Palace court.
 Đáy biển băng.|Ice sea floor.
 Khúc sông miền Tây.|Western river bend.

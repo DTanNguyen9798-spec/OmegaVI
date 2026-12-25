@@ -63,10 +63,12 @@ dialog.lu-tro{width:min(98vw,1120px);max-width:98vw;max-height:96dvh;padding:10p
 .lu-tro[data-vung=bangcuc]{--nen:url(../assets/generated/bangcuc/lop/nen.webp);--nc:#2b5973;--ng:#58d8ff}
 .lu-tro[data-vung=mientay]{--nen:url(../assets/generated/mientay/lop/nen.webp);--nc:#1a6a30;--ng:#ffb02a}
 .lu-tro[data-vung=vucsau]{--nen:url(../assets/generated/vucsau/lop/nen.webp);--nc:#241458;--ng:#d85aff}
+.lu-tro[data-vung=sanquai]{--nen:url(../assets/generated/sanquai/lop/nen.webp);--nc:#4a1410;--ng:#ff6a2a}
 .lu-tro[data-vung=longcung] .lu-stage{border-color:#d8ffe0 #2aa880 #0a5a4c #2aa880;box-shadow:0 0 0 2px #02241f,0 6px 18px #0009}
 .lu-tro[data-vung=bangcuc] .lu-stage{border-color:#fff #8ac4e0 #3a7a9c #8ac4e0;box-shadow:0 0 0 2px #0e2c40,0 6px 18px #0009}
 .lu-tro[data-vung=mientay] .lu-stage{border-color:#ffe0a0 #a8682a #6a3a10 #a8682a;box-shadow:0 0 0 2px #2c1604,0 6px 18px #0009}
 .lu-tro[data-vung=vucsau] .lu-stage{border-color:#ffd8ff #9a48e8 #4a1698 #9a48e8;box-shadow:0 0 0 2px #12043a,0 6px 18px #0009}
+.lu-tro[data-vung=sanquai] .lu-stage{border-color:#ffd0a0 #b8482a #5a140c #b8482a;box-shadow:0 0 0 2px #1c0604,0 6px 18px #0009}
 /* Nut trong man choi: khoa, tu ban, ky nang, cam nang */
 .lu-tro .lu-kn{position:absolute;right:9px;top:50%;transform:translateY(-50%);z-index:2;display:grid;gap:7px}
 .lu-tro .lu-kn button,.lu-tro .lu-hoi{position:relative;width:50px;height:50px;padding:0;border-radius:50%;border:2.5px solid #ffe08a;color:#fff;background:radial-gradient(circle at 50% 18%,#fff8,#fff0 42%),radial-gradient(circle,var(--nc,#0a4a9a) 40%,#0a0428);box-shadow:0 0 0 2px #4a2400,0 4px 8px #000a;touch-action:manipulation}

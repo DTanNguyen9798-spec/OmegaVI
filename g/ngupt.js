@@ -752,6 +752,34 @@ Cá kiếm vàng|Peixe-espada dourado
 Tàu ngầm vàng|Submarino dourado
 Thủy quái|Monstro marinho
 Thủy quái vực sâu trỗi dậy!|O monstro das profundezas surgiu!
+Săn Thủy Quái|Caça aos monstros
+Cá quỷ răng|Peixe-presa
+Lươn điện|Enguia elétrica
+Cá mao quỷ|Peixe-leão demônio
+Bọ giáp biển|Trilobita gigante
+Cá mập búa|Tubarão-martelo
+Rùa gai|Tartaruga de espinhos
+Mực ma|Lula fantasma
+Thằn lằn biển|Mosassauro
+Cá giáp cổ|Peixe couraçado
+Rắn biển ba đầu|Serpente marinha de três cabeças
+Rắn biển ba đầu trồi lên!|A serpente marinha de três cabeças emergiu!
+Nghĩa địa thủy quái.|Cemitério de monstros.
+Lao Săn|Arpão de caça
+Đại Bác|Grande canhão
+Pháo Xoay|Canhão rotativo
+Pháo Diệt Quái|Canhão mata-monstros
+Săn Thủy Quái dùng giàn pháo săn quái|Caça aos monstros usa a bateria caça-monstros
+bắn lao thép và đạn nổ|dispara arpões de aço e projéteis explosivos
+bắn lao thép và đạn nổ.|dispara arpões de aço e projéteis explosivos.
+kỹ năng Xích neo|habilidades: Correntes de âncora
+Xích neo|Correntes de âncora
+Bom chìm|Carga de profundidade
+Mồi máu|Isca de sangue
+Giàn pháo săn quái|Bateria caça-monstros
+Kéo vùng nổ tới bầy quái rồi thả tay|Arraste a zona de explosão até os monstros e solte
+thả bom chìm nổ trong một vòng rộng.|lança cargas de profundidade que explodem em um círculo amplo.
+thả mồi máu gọi thêm quái cỡ lớn|lança isca de sangue que atrai mais monstros grandes
 Sân Long Cung.|Pátio do Palácio do Dragão.
 Đáy biển băng.|Fundo do mar congelado.
 Khúc sông miền Tây.|Curva do rio do oeste.

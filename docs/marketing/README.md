@@ -15,7 +15,7 @@ Hình do dự án tự dựng (lá bài, xúc xắc, chip vẽ bằng SVG), khô
 Hai người duyệt, đủ 6 câu: đúng nước? đúng 18+? có câu "không đổi ra tiền" ngay từ đầu? hình đúng với game? có gợi ý kiếm tiền không? hình và nhạc có quyền dùng không? Ghi lại mẫu, người duyệt, ngày chạy.
 
 Còn phải làm:
-- Số "44 trò" đúng ngày 24/12/2026; đếm lại trước khi đăng. Chỉ quảng cáo trò có trong đúng bản phát hành ở nước đó.
+- Số "45 trò" đúng ngày 25/12/2026; đếm lại trước khi đăng. Chỉ quảng cáo trò có trong đúng bản phát hành ở nước đó.
 - Chụp cảnh chơi thật để kèm bài (chưa chụp).
 - Papiamentu, Hà Lan, Tây Ban Nha: chưa viết, cần người bản xứ.
 - Ứng dụng Android chưa có, nên `cua-hang-ung-dung.md` chỉ là chuẩn bị.

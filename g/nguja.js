@@ -752,6 +752,34 @@ Cá kiếm vàng|黄金カジキ
 Tàu ngầm vàng|黄金の潜水艦
 Thủy quái|海の怪物
 Thủy quái vực sâu trỗi dậy!|深海の怪物が浮上!
+Săn Thủy Quái|海獣ハント
+Cá quỷ răng|オニキンメ
+Lươn điện|電気ウナギ
+Cá mao quỷ|鬼ミノカサゴ
+Bọ giáp biển|巨大三葉虫
+Cá mập búa|シュモクザメ
+Rùa gai|トゲガメ
+Mực ma|幽霊イカ
+Thằn lằn biển|モササウルス
+Cá giáp cổ|古代の甲冑魚
+Rắn biển ba đầu|三つ首の大海蛇
+Rắn biển ba đầu trồi lên!|三つ首の大海蛇が浮上！
+Nghĩa địa thủy quái.|海獣の墓場。
+Lao Săn|狩りの銛
+Đại Bác|大砲
+Pháo Xoay|回転砲
+Pháo Diệt Quái|海獣殺し砲
+Săn Thủy Quái dùng giàn pháo săn quái|海獣ハントは海獣狩りの砲台を使う
+bắn lao thép và đạn nổ|鋼の銛と炸裂弾を撃つ
+bắn lao thép và đạn nổ.|鋼の銛と炸裂弾を撃つ。
+kỹ năng Xích neo|スキル：錨の鎖
+Xích neo|錨の鎖
+Bom chìm|爆雷
+Mồi máu|血の撒き餌
+Giàn pháo săn quái|海獣狩りの砲台
+Kéo vùng nổ tới bầy quái rồi thả tay|爆発範囲を海獣の群れまで動かして離す
+thả bom chìm nổ trong một vòng rộng.|爆雷を落として広い円の中を爆破する。
+thả mồi máu gọi thêm quái cỡ lớn|血の撒き餌で大型の海獣をさらに呼ぶ
 Sân Long Cung.|竜宮の庭。
 Đáy biển băng.|氷の海の底。
 Khúc sông miền Tây.|西の川の曲がり角。

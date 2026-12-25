@@ -100,7 +100,7 @@ test('không hiện lúc ván đang chạy, đang diễn, đang tự quay hay c�
 
 test('bắn cá, cả 5 trò: mẻ dở không chặn; đang bắn thì đợi, bắn liên tục quá 3 phút thì vẫn hiện và không ngắt lượt bắn', async t => {
   const { nguoi } = await mo(t), p = await nguoi('ng_5'), VUNG = vm.runInNewContext(`(${/const LU_VUNG = (\{[^]*?\n\});/.exec(doc('g/luoi.js'))[1]})`, new Proxy({}, { has: (_, k) => typeof k === 'string', get: () => new Proxy(() => {}, { apply: () => 0 }) }));
-  assert.deepEqual(Object.keys(VUNG).sort(), ['bangcuc', 'longcung', 'luoi', 'mientay', 'vucsau']); p.choi(65);
+  assert.deepEqual(Object.keys(VUNG).sort(), ['bangcuc', 'longcung', 'luoi', 'mientay', 'sanquai', 'vucsau']); p.choi(65);
   for (const id of Object.keys(VUNG)) {
     const vao = sung => { const a = tab(p); a.el.dlg.open = true; a.el.dlg.className = `g-${id} lu-tro g-luoi`; a.el['lu-cam'] = { hidden: true }; a.c.w.live[id] = { bet: 100, back: 0, shots: 5, may: 1 }; a.dat(`lu = Object.assign({ hold: false, key: false, tu: 0, shots: [], ngam: null }, ${sung})`); return a; };
     let a = vao('{}'); await a.qua(VAO); assert.ok(a.thay(), id + ': mẻ dở, súng nghỉ'); assert.ok(a.hop.classList.contains('ca'));

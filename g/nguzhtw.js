@@ -752,6 +752,34 @@ Cá kiếm vàng|黃金劍魚
 Tàu ngầm vàng|黃金潛艇
 Thủy quái|海怪
 Thủy quái vực sâu trỗi dậy!|深海巨獸浮現!
+Săn Thủy Quái|獵殺海怪
+Cá quỷ răng|尖牙魚
+Lươn điện|電鰻
+Cá mao quỷ|惡魔獅子魚
+Bọ giáp biển|巨型三葉蟲
+Cá mập búa|錘頭鯊
+Rùa gai|棘刺龜
+Mực ma|幽靈魷魚
+Thằn lằn biển|滄龍
+Cá giáp cổ|遠古甲冑魚
+Rắn biển ba đầu|三頭海蛇
+Rắn biển ba đầu trồi lên!|三頭海蛇浮出水面！
+Nghĩa địa thủy quái.|海怪墓場。
+Lao Săn|狩獵魚叉
+Đại Bác|巨砲
+Pháo Xoay|旋轉砲
+Pháo Diệt Quái|滅怪砲
+Săn Thủy Quái dùng giàn pháo săn quái|獵殺海怪使用獵怪砲組
+bắn lao thép và đạn nổ|發射鋼叉和爆破彈
+bắn lao thép và đạn nổ.|發射鋼叉和爆破彈。
+kỹ năng Xích neo|技能：錨鏈
+Xích neo|錨鏈
+Bom chìm|深水炸彈
+Mồi máu|血餌
+Giàn pháo săn quái|獵怪砲組
+Kéo vùng nổ tới bầy quái rồi thả tay|把爆炸區拖到怪群上再放開
+thả bom chìm nổ trong một vòng rộng.|投下深水炸彈，在大圓範圍內爆炸。
+thả mồi máu gọi thêm quái cỡ lớn|投放血餌，引來更多大型海怪
 Sân Long Cung.|龍宮庭院。
 Đáy biển băng.|冰海海底。
 Khúc sông miền Tây.|西域河灣。
