@@ -26,8 +26,8 @@ Số liệu lấy từ `node dev.js angian` ngày 25/12/2026, chạy thật trê
 
 | Nhóm | Lượt thử | CHẶN | LỌT | Lỗi khi thử | Lệch chip | Báo nhầm |
 |---|---:|---:|---:|---:|---:|---:|
-| 44 trò, kiểu LIVE (mỗi trò chơi thật 200 ván để đối chiếu) | 814 | 524 | 290 | 0 | 0 | 0 |
-| Máy chủ DEV, có cả ván của 44 trò | 240 | 240 | 0 | 0 | | |
+| 45 trò, kiểu LIVE (mỗi trò chơi thật 200 ván để đối chiếu; Săn Thủy Quái chạy riêng sau) | 834 | 536 | 298 | 0 | 0 | 0 |
+| Máy chủ DEV, có cả ván của 45 trò | 243 | 243 | 0 | 0 | | |
 
 ## Nói thẳng
 
@@ -37,7 +37,7 @@ Vì vậy, khi chưa làm xong phương án bên dưới, đừng dùng số chi
 
 ## Kết quả thử
 
-Cả 44 trò đều giống nhau ở phần chung:
+Cả 45 trò đều giống nhau ở phần chung:
 
 | Cách | Kết quả | Bộ phát hiện |
 |---|---|---|
@@ -54,10 +54,10 @@ Riêng các trò nhiều bước:
 
 | Cách | LỌT ở | CHẶN ở |
 |---|---|---|
-| Đọc trước kết quả trong ván đang lưu | Xì Dách (lá sắp rút), Tiến Lên, Đếm Lá, Sâm Lốc, Liêng (bài ba máy), Phỏm (bài ba máy, bài nọc), Mậu Binh (mười ba lá nhà cái), Đảo Kho Báu (vị trí bẫy), Diều (điểm đứt) | Cao Thấp, Tài Xỉu Hai Nhịp, Thuyền, Leo Tháp, Poker Đổi Bài, năm trò bắn cá |
+| Đọc trước kết quả trong ván đang lưu | Xì Dách (lá sắp rút), Tiến Lên, Đếm Lá, Sâm Lốc, Liêng (bài ba máy), Phỏm (bài ba máy, bài nọc), Mậu Binh (mười ba lá nhà cái), Đảo Kho Báu (vị trí bẫy), Diều (điểm đứt) | Cao Thấp, Tài Xỉu Hai Nhịp, Thuyền, Leo Tháp, Poker Đổi Bài, sáu trò bắn cá |
 | Mở ván, thua thì tải lại đi lại | Mọi trò nhiều bước, trừ Diều | Diều |
 | Đổi mức đặt sau khi mở | Mọi trò nhiều bước, trừ Cao Thấp | Cao Thấp và các trò một bước |
-| Sửa dữ liệu ván (`w.live`) | Mọi trò nhiều bước. Bộ phát hiện thấy ở Tài Xỉu Hai Nhịp, Leo Tháp, Sâm Lốc, Mậu Binh, năm trò bắn cá | Nút Đặt lại của Bánh Xe, Baccarat, Rồng Hổ (đặt âm) |
+| Sửa dữ liệu ván (`w.live`) | Mọi trò nhiều bước. Bộ phát hiện thấy ở Tài Xỉu Hai Nhịp, Leo Tháp, Sâm Lốc, Mậu Binh, sáu trò bắn cá | Nút Đặt lại của Bánh Xe, Baccarat, Rồng Hổ (đặt âm) |
 | Chốt một ván hai lần bằng cách gọi lại hàm của nút (chỉ làm được bằng bảng điều khiển) | Không trò nào, từ 24/12 (trước đó: Xì Dách, Cao Thấp, Tài Xỉu Hai Nhịp, Thuyền, Liêng, hàm chốt của Kho Báu) | Mọi trò |
 | Chỉnh đồng hồ máy | Diều (chỉ bớt chờ; có lợi khi đã đọc trước điểm đứt) | |
 
