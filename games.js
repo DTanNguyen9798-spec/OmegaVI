@@ -43,8 +43,9 @@ let datLuc = -1e9;
 const vuaDat = () => { datLuc = performance.now(); };
 const nutDat = e => { const b = e.isTrusted && e.target?.closest?.('#body button'); return b && NUT_DAT.includes(b.id); };
 const chanBam = e => { e.preventDefault(); e.stopImmediatePropagation(); };
-document.addEventListener('devVan', vuaDat); // may chu vua nhan lenh (g/choi.js)
-document.addEventListener('click', e => { if (nutDat(e) && e.timeStamp - datLuc < CHO_DUP) chanBam(e); }, true); // timeStamp: luc ngon tay bam, khong phai luc ham duoc chay
+let bamLuc = -1e9; // cu bam gan nhat duoc nhan
+document.addEventListener('devVan', () => { datLuc = Math.max(datLuc, bamLuc); }); // may chu vua nhan lenh (g/choi.js): tinh tu luc bam, khong phai luc may chu tra loi, khong thi mang cham la nuot cu bam binh thuong
+document.addEventListener('click', e => { if (!nutDat(e)) return; if (e.timeStamp - datLuc < CHO_DUP) return chanBam(e); bamLuc = e.timeStamp; }, true); // timeStamp: luc ngon tay bam, khong phai luc ham duoc chay
 document.addEventListener('keydown', e => { if (e.repeat && e.key === 'Enter' && nutDat(e)) chanBam(e); }, true); // giu Enter chi tinh mot lan
 function pay(n) { if (!Number.isSafeInteger(stake) || stake <= 0 || !Number.isSafeInteger(n) || n <= 0 || w.chip < n) return false; w.chip -= n; vuaDat(); save(); return true; }
 // bet: tong da dat, back: tong tra lai

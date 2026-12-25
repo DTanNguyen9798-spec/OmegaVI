@@ -69,3 +69,11 @@ test('khong trang nao cho phong chu tu may chu khac', () => {
   for (const f of fs.readdirSync(R).filter(f => f.endsWith('.html'))) assert.doesNotMatch(doc(f), /<link[^>]*https?:/, f);
   assert.match(doc('index.html'), /<script src="phong\.js" async><\/script>/); assert.ok(require('../tep-live.js').TRANG.includes('phong.js'));
 });
+
+test('co mang lai thi tai lai hinh da tai hong, giu hinh da co', () => {
+  const js = doc('g/sanhsong.js'), khoi = js.slice(js.indexOf('// Co mang lai')); let nghe; assert.match(khoi, /^addEventListener\('online'/m);
+  const tot = { complete: true, naturalWidth: 9 }, hong = () => ({ complete: true, naturalWidth: 0 }), dang = { complete: false, naturalWidth: 0 }, SS_IMG = { a: tot, b: hong(), c: dang }, THU_ANH = { ca: hong(), ho: tot };
+  let lai = 0; const img = [{ complete: true, naturalWidth: 0, get src() { return 'y'; }, set src(v) { lai++; } }, { complete: true, naturalWidth: 5, set src(v) { lai += 100; } }];
+  const v = new Function('addEventListener', 'SS_IMG', 'THU_ANH', 'document', 'let ssMoi = 0;' + khoi + ';return () => ssMoi;')((_, f) => { nghe = f; }, SS_IMG, THU_ANH, { querySelectorAll: () => img });
+  nghe(); assert.deepEqual([Object.keys(SS_IMG), Object.keys(THU_ANH), lai, v()], [['a', 'c'], ['ho'], 1, 1]);
+});
