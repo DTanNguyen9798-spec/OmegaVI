@@ -2573,4 +2573,136 @@ Ván này đã có yêu cầu số #.|このラウンドにはすでに番号 # 
 Hãy trả lời thêm trong yêu cầu đó.|そのリクエスト内で返信してください。
 Không có ván này, hoặc ván đã quá hạn giữ.|このラウンドは存在しないか、保存期間を過ぎています。
 Khiếu nại ván phải chọn loại Khiếu nại ván chơi.|ラウンドの異議申し立てでは、種類「ゲーム結果への異議」を選んでください。
+Không đủ chip: cần #, bạn còn #.|チップが足りません：必要 #、所持 #。
+Chọn mức đạn nhỏ hơn hoặc|弾の額を下げるか、
+Mức nhỏ nhất là # chip.|最小額は#チップです。
+Mức dừng phải là số nguyên, ví dụ # hoặc #|停止値は整数で指定してください（例：# または #）
+Ván vừa rồi trả x# theo bảng lúc chia.|直前のラウンドは配札時の配当表で x# でした。
+Bảng đang hiện áp dụng cho ván sau.|表示中の配当表は次のラウンドから適用されます。
+Nhập từ # đến # chip|#～#チップを入力してください
+Đặt cao hơn thì người chơi giỏi có thể thu về từ #% trở lên.|これ以上上げると、上手な人は#%以上を回収できます。
+THẤP|低い
+CAO|高い
+Bộ ba|ゾロ目
+Bộ ba # x#|ゾロ目 # x#
+Lẻ đều thua|奇数はすべて負け
+vừa nhận|が獲得
+Sảnh mười lá|10枚ストレート
+tổng #|合計 #
+Báo #|残り#枚
+@ đang tính…|@ が考え中…
+Về nhất x#, Sâm x#.|1位 x#、Sam x#。
+Đánh đơn giản, chặn được là chặn|単純な打ち方：出せるときは必ず出す
+Đánh và báo Sâm như máy|ボットと同じように打ち、Samを宣言する
+Người chơi giỏi nhất đo được|測定された最も上手なプレイヤー
+Máy chủ gặp lỗi, thử lại sau|サーバーエラーです。後でもう一度お試しください
+Sổ chip lệch, máy chủ đang ngừng nhận cược.|チップ台帳が一致しないため、サーバーは賭けの受付を停止しています。
+Mã giao dịch không hợp lệ.|取引コードが無効です。
+Mã giao dịch đã dùng hoặc đã hủy.|この取引コードは使用済みか取消済みです。
+Không có lệnh đặt này.|その賭け注文はありません。
+Lệnh đặt này đã hủy hoặc đã trả số khác.|この賭け注文は取消済みか、別の額で支払い済みです。
+Lệnh đặt này đã trả, không hủy được.|この賭け注文は支払い済みのため取り消せません。
+Ngoài đời không có khoản đầu tư nào chắc chắn lời.|現実には、必ず儲かる投資はありません。
+Ai hứa như vậy thì nên coi là lừa đảo.|そう約束する人は詐欺とみなしてください。
+Mỗi người giữ tối đa # hợp đồng Gói Mầm cùng lúc.|「芽プラン」の契約は一人同時に#件までです。
+Mỗi người giữ tối đa # hợp đồng Gói Chồi cùng lúc.|「つぼみプラン」の契約は一人同時に#件までです。
+Mỗi người giữ tối đa # hợp đồng Gói Cây cùng lúc.|「木プラン」の契約は一人同時に#件までです。
+Bạn đã tự khóa đặt cược tới #:#:# #/#/#, chưa mua gói mới được.|#:#:# #/#/#まで賭けを自分でロックしているため、新しいプランは購入できません。
+Gói đang có vẫn chạy và nhận được.|保有中のプランは引き続き有効で、受け取れます。
+Lãi lỗ ở ví bàn Live|Liveテーブル財布の損益
+Sổ cái|台帳
+số dư sau #.|変動後残高 #。
+Hôm nay (từ #/#/#)|今日（#/#/#から）
+Tuần này (từ #/#/#)|今週（#/#/#から）
+Tháng này (từ #/#/#)|今月（#/#/#から）
+đã cược # chip|#チップ賭けました
+đang lời # chip.|現在#チップのプラスです。
+đang thua # chip.|現在#チップのマイナスです。
+đang lời # chip|#チップのプラス
+đang thua # chip|#チップのマイナス
+chơi khoảng # phút.|プレイ時間は約#分です。
+số cược chỉ có từ ngày #/#/#, các ngày trước không được tính.|賭け額の記録は#/#/#からで、それ以前は含まれません。
+số thua chỉ tính từ ngày #/#/#, các ngày trước máy chủ chưa ghi đủ.|損失は#/#/#からの集計で、それ以前はサーバーの記録が不完全です。
+áp từ #:#:# #/#/#|#:#:# #/#/#から適用
+bỏ giới hạn|上限を解除
+Đây là mã khôi phục MỚI, chỉ hiện một lần: hãy chép lại.|これは新しい復旧コードです。一度しか表示されないので控えてください。
+Giờ bạn đăng nhập ở sảnh.|ロビーからログインしてください。
+Mã phiếu|チケットコード
+Chỉ hiện một lần: hãy chép lại.|一度しか表示されないので控えてください。
+Khi được duyệt, dùng mã này ở ô bên dưới.|承認されたら、下の欄でこのコードを使ってください。
+Nếu tên không đúng thì yêu cầu sẽ không được duyệt.|名前が違うと申請は承認されません。
+Mã khôi phục mới|新しい復旧コード
+Gõ mật khẩu để cấp mã mới|新しいコードを発行するにはパスワードを入力
+Cấp mã mới|新コードを発行
+Đang có # yêu cầu đặt lại mật khẩu cho tài khoản của bạn.|あなたのアカウントにパスワード再設定の申請が#件あります。
+Không phải bạn gửi thì hủy ngay.|心当たりがなければ今すぐ取り消してください。
+Hủy yêu cầu|申請を取り消す
+Mã khôi phục cấp lúc|復旧コードの発行日時
+Đổi mật khẩu thì mã hết hiệu lực, hãy cấp mã mới.|パスワードを変更するとコードは無効になるため、再発行してください。
+Bạn chưa có mã khôi phục.|復旧コードはまだありません。
+Chỉ hiện một lần: hãy chép lại và cất nơi an toàn.|一度しか表示されません。控えて安全な場所に保管してください。
+Chúng tôi không bao giờ hỏi mật khẩu hay mã khôi phục của bạn.|パスワードや復旧コードをお尋ねすることはありません。
+Tôi còn mã khôi phục|復旧コードを持っている
+Tên tài khoản|アカウント名
+Tôi mất mã: gửi yêu cầu hỗ trợ|コードを紛失した：サポートに申請
+Người quản lý xem xét rồi mới duyệt.|担当者が確認してから承認します。
+Sau khi duyệt còn phải chờ một thời gian.|承認後もしばらく待つ必要があります。
+Nếu trong lúc đó tài khoản vẫn có người chơi, yêu cầu bị bỏ.|その間にアカウントが使われていると申請は取り消されます。
+Số điện thoại đã lưu (nếu có)|登録済み電話番号（あれば）
+Điều gì chứng tỏ tài khoản là của bạn?|ご本人のアカウントだと分かる情報は？
+(tạo khi nào, hay chơi trò gì, số chip khoảng bao nhiêu)|（作成時期、よく遊ぶゲーム、チップのおおよその数）
+Đã được duyệt: dùng mã phiếu|承認済み：チケットコードを使う
+Đã hủy.|取り消しました。
+Chưa dùng được: yêu cầu chưa được duyệt, còn trong thời gian chờ, đã hết hạn, hoặc thông tin không đúng.|まだ使えません：未承認、待機期間中、期限切れ、または情報の誤りです。
+Mô tả từ # đến # ký tự.|説明は#～#文字で入力してください。
+Đang có quá nhiều yêu cầu, thử lại sau.|申請が多すぎます。後でお試しください。
+Tài khoản đang bị khóa. Mở khóa trước.|アカウントはロック中です。先に解除してください。
+Đang tính số liệu, đợi một lát rồi tải lại trang.|集計中です。少し待ってから再読み込みしてください。
+Trang minh bạch tính quá giờ|透明性ページの計算がタイムアウトしました
+# trò đã tự ngừng nhận cược vì trả lệch xa mức công bố:|公表値との差が大きいため#件のゲームが賭けの受付を停止しました：
+# trò trả lệch xa mức công bố:|#件のゲームの払い戻しが公表値と大きく異なります：
+Chưa đo xong từ lúc mở máy chủ.|サーバー起動後、まだ測定が終わっていません。
+Lần đo đầu bắt đầu sau khoảng # phút.|最初の測定は約#分後に始まります。
+Tỉ lệ vừa đổi, chờ lần đo sau.|割合が変更されたばかりです。次の測定をお待ちください。
+Đã hơn # giờ chưa đo lại được.|#時間以上、再測定できていません。
+#/# trò đã đủ ván để xét, không trò nào lệch xa mức công bố.|#/#件のゲームが判定に十分なラウンド数で、公表値と大きく異なるものはありません。
+Chưa trò nào đủ ván để kết luận.|結論を出せるラウンド数のゲームはまだありません。
+Nạp giả lập|模擬入金
+Rút giả lập|模擬出金
+rút giả lập|模擬出金
+Nạp, rút giả lập|模擬入出金
+Ngân hàng giả lập (DEV)|模擬銀行（DEV）
+Ngân hàng Sao Biển (giả lập)|ヒトデ銀行（模擬）
+Ngân hàng Trăng Vịnh (giả lập)|湾の月銀行（模擬）
+Ví Đom Đóm (giả lập)|ホタルウォレット（模擬）
+Người chơi hủy|プレイヤーが取消
+Giao dịch này đã xử lý rồi.|この取引は処理済みです。
+chưa rõ|不明
+Bàn riêng VIP|VIP専用テーブル
+Rồng Hổ bàn VIP|龍虎VIPテーブル
+Đóng vì khách không trả lời sau # ngày|#日間返信がないため終了しました
+(hệ thống)|（システム）
+Bàn này không còn nữa.|このテーブルはもうありません。
+Bạn chưa ngồi ở bàn này.|このテーブルに着席していません。
+Không đánh được lá đó (đang nằm trong phỏm đã ăn)|その札は捨てられません（取った札の役に含まれています）
+Không ăn được lá này|この札は取れません
+Chưa bốc được lúc này|今は山札から引けません
+Nước đó không hợp lệ theo luật|その手はルール上できません
+Chưa tới lượt ghế của bạn, hoặc lượt đã qua.|まだあなたの席の番ではないか、番が過ぎました。
+Ghế đang để máy tự chơi.|この席は自動プレイ中です。
+Bật "Tự đánh" trước.|先に「自動プレイ」をオンにしてください。
+Ván này đã xong.|このラウンドは終了しました。
+Chờ người chơi chia ván mới.|プレイヤーが次を配るまでお待ちください。
+Các máy trong phòng đã đầy.|部屋のコンピューター枠は満員です。
+(tự đánh)|（自動）
+Vào bàn (DEV)|テーブルに参加（DEV）
+(điểm danh đang tạm dừng)|（ログインボーナス停止中）
+Điểm danh đang tạm dừng|ログインボーナスは停止中です
+Vòng quay đang tạm dừng|ルーレットは停止中です
+Tập sự|見習い
+Giỏi|上級
+Cao thủ|達人
+Ngân hàng Sao Biển (giả lập) GIA-#|ヒトデ銀行（模擬） GIA-#
+Ngân hàng Trăng Vịnh (giả lập) GIA-#|湾の月銀行（模擬） GIA-#
+Ví Đom Đóm (giả lập) GIA-#|ホタルウォレット（模擬） GIA-#
 `);

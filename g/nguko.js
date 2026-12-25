@@ -2573,4 +2573,136 @@ Ván này đã có yêu cầu số #.|이 판에는 이미 # 번 요청이 있�
 Hãy trả lời thêm trong yêu cầu đó.|해당 요청 안에서 답변해 주세요.
 Không có ván này, hoặc ván đã quá hạn giữ.|해당 판이 없거나 보관 기간이 지났습니다.
 Khiếu nại ván phải chọn loại Khiếu nại ván chơi.|판에 대한 이의는 요청 유형 “게임 판 이의 제기”를 선택해야 합니다.
+Không đủ chip: cần #, bạn còn #.|칩이 부족합니다: # 필요, 보유 #.
+Chọn mức đạn nhỏ hơn hoặc|더 작은 탄 금액을 고르거나
+Mức nhỏ nhất là # chip.|최소 금액은 # 칩입니다.
+Mức dừng phải là số nguyên, ví dụ # hoặc #|중지 값은 정수여야 합니다(예: # 또는 #)
+Ván vừa rồi trả x# theo bảng lúc chia.|지난 판은 카드를 돌릴 때의 배당표에 따라 x#를 지급했습니다.
+Bảng đang hiện áp dụng cho ván sau.|표시된 배당표는 다음 판부터 적용됩니다.
+Nhập từ # đến # chip|#~# 칩을 입력하세요
+Đặt cao hơn thì người chơi giỏi có thể thu về từ #% trở lên.|더 높이면 실력자는 #% 이상을 돌려받을 수 있습니다.
+THẤP|낮음
+CAO|높음
+Bộ ba|트리플
+Bộ ba # x#|트리플 # x#
+Lẻ đều thua|홀은 모두 패배
+vừa nhận|님이 방금 획득
+Sảnh mười lá|10장 스트레이트
+tổng #|합 #
+Báo #|#장 남음
+@ đang tính…|@ 생각 중…
+Về nhất x#, Sâm x#.|1등 x#, Sam x#.
+Đánh đơn giản, chặn được là chặn|단순 플레이: 낼 수 있으면 항상 낸다
+Đánh và báo Sâm như máy|봇처럼 플레이하고 Sam 선언
+Người chơi giỏi nhất đo được|측정된 최고 플레이어
+Máy chủ gặp lỗi, thử lại sau|서버 오류입니다. 나중에 다시 시도하세요
+Sổ chip lệch, máy chủ đang ngừng nhận cược.|칩 장부가 맞지 않아 서버가 베팅을 받지 않습니다.
+Mã giao dịch không hợp lệ.|거래 코드가 올바르지 않습니다.
+Mã giao dịch đã dùng hoặc đã hủy.|이미 사용되었거나 취소된 거래 코드입니다.
+Không có lệnh đặt này.|해당 베팅 주문이 없습니다.
+Lệnh đặt này đã hủy hoặc đã trả số khác.|취소되었거나 다른 금액으로 지급된 베팅 주문입니다.
+Lệnh đặt này đã trả, không hủy được.|이미 지급된 베팅 주문은 취소할 수 없습니다.
+Ngoài đời không có khoản đầu tư nào chắc chắn lời.|현실에서 수익이 보장되는 투자는 없습니다.
+Ai hứa như vậy thì nên coi là lừa đảo.|그런 약속을 하면 사기로 보세요.
+Mỗi người giữ tối đa # hợp đồng Gói Mầm cùng lúc.|새싹 패키지 계약은 1인당 동시에 최대 #건입니다.
+Mỗi người giữ tối đa # hợp đồng Gói Chồi cùng lúc.|새순 패키지 계약은 1인당 동시에 최대 #건입니다.
+Mỗi người giữ tối đa # hợp đồng Gói Cây cùng lúc.|나무 패키지 계약은 1인당 동시에 최대 #건입니다.
+Bạn đã tự khóa đặt cược tới #:#:# #/#/#, chưa mua gói mới được.|#:#:# #/#/#까지 베팅을 스스로 잠갔으므로 아직 새 패키지를 살 수 없습니다.
+Gói đang có vẫn chạy và nhận được.|보유 중인 패키지는 계속 진행되며 받을 수 있습니다.
+Lãi lỗ ở ví bàn Live|Live 테이블 지갑 손익
+Sổ cái|원장
+số dư sau #.|이후 잔액 #.
+Hôm nay (từ #/#/#)|오늘 (#/#/#부터)
+Tuần này (từ #/#/#)|이번 주 (#/#/#부터)
+Tháng này (từ #/#/#)|이번 달 (#/#/#부터)
+đã cược # chip|# 칩 베팅
+đang lời # chip.|현재 # 칩 이익.
+đang thua # chip.|현재 # 칩 손실.
+đang lời # chip|# 칩 이익
+đang thua # chip|# 칩 손실
+chơi khoảng # phút.|약 # 분 플레이.
+số cược chỉ có từ ngày #/#/#, các ngày trước không được tính.|베팅 기록은 #/#/#부터이며 이전 날짜는 포함되지 않습니다.
+số thua chỉ tính từ ngày #/#/#, các ngày trước máy chủ chưa ghi đủ.|손실은 #/#/#부터 계산하며 이전 날짜는 서버 기록이 불완전합니다.
+áp từ #:#:# #/#/#|#:#:# #/#/#부터 적용
+bỏ giới hạn|한도 해제
+Đây là mã khôi phục MỚI, chỉ hiện một lần: hãy chép lại.|새 복구 코드입니다. 한 번만 표시되니 적어 두세요.
+Giờ bạn đăng nhập ở sảnh.|이제 로비에서 로그인하세요.
+Mã phiếu|접수 코드
+Chỉ hiện một lần: hãy chép lại.|한 번만 표시되니 적어 두세요.
+Khi được duyệt, dùng mã này ở ô bên dưới.|승인되면 아래 칸에 이 코드를 입력하세요.
+Nếu tên không đúng thì yêu cầu sẽ không được duyệt.|이름이 틀리면 요청이 승인되지 않습니다.
+Mã khôi phục mới|새 복구 코드
+Gõ mật khẩu để cấp mã mới|새 코드를 발급하려면 비밀번호를 입력하세요
+Cấp mã mới|새 코드 발급
+Đang có # yêu cầu đặt lại mật khẩu cho tài khoản của bạn.|계정에 비밀번호 재설정 요청이 #건 있습니다.
+Không phải bạn gửi thì hủy ngay.|본인이 보낸 것이 아니면 바로 취소하세요.
+Hủy yêu cầu|요청 취소
+Mã khôi phục cấp lúc|복구 코드 발급 시각
+Đổi mật khẩu thì mã hết hiệu lực, hãy cấp mã mới.|비밀번호를 바꾸면 코드가 무효가 되니 새로 발급하세요.
+Bạn chưa có mã khôi phục.|아직 복구 코드가 없습니다.
+Chỉ hiện một lần: hãy chép lại và cất nơi an toàn.|한 번만 표시됩니다. 적어서 안전하게 보관하세요.
+Chúng tôi không bao giờ hỏi mật khẩu hay mã khôi phục của bạn.|비밀번호나 복구 코드는 절대 묻지 않습니다.
+Tôi còn mã khôi phục|복구 코드가 있습니다
+Tên tài khoản|계정 이름
+Tôi mất mã: gửi yêu cầu hỗ trợ|코드를 잃었습니다: 지원 요청 보내기
+Người quản lý xem xét rồi mới duyệt.|관리자가 검토한 후 승인합니다.
+Sau khi duyệt còn phải chờ một thời gian.|승인 후에도 잠시 기다려야 합니다.
+Nếu trong lúc đó tài khoản vẫn có người chơi, yêu cầu bị bỏ.|그동안 계정으로 게임이 계속되면 요청은 취소됩니다.
+Số điện thoại đã lưu (nếu có)|저장된 전화번호(있는 경우)
+Điều gì chứng tỏ tài khoản là của bạn?|본인 계정임을 무엇으로 알 수 있나요?
+(tạo khi nào, hay chơi trò gì, số chip khoảng bao nhiêu)|(생성 시기, 즐기는 게임, 대략적인 칩 수)
+Đã được duyệt: dùng mã phiếu|승인됨: 접수 코드 사용
+Đã hủy.|취소되었습니다.
+Chưa dùng được: yêu cầu chưa được duyệt, còn trong thời gian chờ, đã hết hạn, hoặc thông tin không đúng.|아직 사용할 수 없습니다: 미승인, 대기 기간 중, 만료 또는 정보 오류입니다.
+Mô tả từ # đến # ký tự.|설명은 #~#자여야 합니다.
+Đang có quá nhiều yêu cầu, thử lại sau.|대기 중인 요청이 너무 많습니다. 나중에 다시 시도하세요.
+Tài khoản đang bị khóa. Mở khóa trước.|계정이 잠겨 있습니다. 먼저 잠금을 해제하세요.
+Đang tính số liệu, đợi một lát rồi tải lại trang.|수치를 계산 중입니다. 잠시 후 새로고침하세요.
+Trang minh bạch tính quá giờ|투명성 페이지 계산 시간이 초과되었습니다
+# trò đã tự ngừng nhận cược vì trả lệch xa mức công bố:|공시 비율과 크게 달라 #개 게임이 베팅을 중단했습니다:
+# trò trả lệch xa mức công bố:|#개 게임의 지급률이 공시 비율과 크게 다릅니다:
+Chưa đo xong từ lúc mở máy chủ.|서버 시작 후 아직 측정이 끝나지 않았습니다.
+Lần đo đầu bắt đầu sau khoảng # phút.|첫 측정은 약 #분 후 시작됩니다.
+Tỉ lệ vừa đổi, chờ lần đo sau.|비율이 방금 바뀌었습니다. 다음 측정을 기다리세요.
+Đã hơn # giờ chưa đo lại được.|#시간 넘게 다시 측정하지 못했습니다.
+#/# trò đã đủ ván để xét, không trò nào lệch xa mức công bố.|#/# 게임이 평가에 충분한 판수를 채웠고, 공시 비율과 크게 다른 게임은 없습니다.
+Chưa trò nào đủ ván để kết luận.|아직 결론을 낼 만큼 판수가 쌓인 게임이 없습니다.
+Nạp giả lập|모의 충전
+Rút giả lập|모의 출금
+rút giả lập|모의 출금
+Nạp, rút giả lập|모의 충전 및 출금
+Ngân hàng giả lập (DEV)|모의 은행(DEV)
+Ngân hàng Sao Biển (giả lập)|불가사리 은행(모의)
+Ngân hàng Trăng Vịnh (giả lập)|만월 은행(모의)
+Ví Đom Đóm (giả lập)|반딧불 지갑(모의)
+Người chơi hủy|플레이어가 취소
+Giao dịch này đã xử lý rồi.|이미 처리된 거래입니다.
+chưa rõ|알 수 없음
+Bàn riêng VIP|VIP 전용 테이블
+Rồng Hổ bàn VIP|용호 VIP 테이블
+Đóng vì khách không trả lời sau # ngày|#일 동안 답변이 없어 종료됨
+(hệ thống)|(시스템)
+Bàn này không còn nữa.|이 테이블은 더 이상 없습니다.
+Bạn chưa ngồi ở bàn này.|이 테이블에 앉아 있지 않습니다.
+Không đánh được lá đó (đang nằm trong phỏm đã ăn)|그 카드는 낼 수 없습니다(가져온 카드의 조합에 포함)
+Không ăn được lá này|이 카드는 가져올 수 없습니다
+Chưa bốc được lúc này|지금은 카드를 뽑을 수 없습니다
+Nước đó không hợp lệ theo luật|규칙상 할 수 없는 수입니다
+Chưa tới lượt ghế của bạn, hoặc lượt đã qua.|아직 당신 자리의 차례가 아니거나 차례가 지났습니다.
+Ghế đang để máy tự chơi.|이 자리는 자동 플레이 중입니다.
+Bật "Tự đánh" trước.|먼저 "자동 플레이"를 켜세요.
+Ván này đã xong.|이번 판은 끝났습니다.
+Chờ người chơi chia ván mới.|플레이어가 새 판을 돌릴 때까지 기다리세요.
+Các máy trong phòng đã đầy.|방의 봇이 모두 찼습니다.
+(tự đánh)|(자동 플레이)
+Vào bàn (DEV)|테이블 입장(DEV)
+(điểm danh đang tạm dừng)|(출석 체크 일시 중지)
+Điểm danh đang tạm dừng|출석 체크가 일시 중지되었습니다
+Vòng quay đang tạm dừng|돌림판이 일시 중지되었습니다
+Tập sự|초보
+Giỏi|고수
+Cao thủ|마스터
+Ngân hàng Sao Biển (giả lập) GIA-#|불가사리 은행(모의) GIA-#
+Ngân hàng Trăng Vịnh (giả lập) GIA-#|만월 은행(모의) GIA-#
+Ví Đom Đóm (giả lập) GIA-#|반딧불 지갑(모의) GIA-#
 `);

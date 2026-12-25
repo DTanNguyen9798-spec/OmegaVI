@@ -512,14 +512,8 @@ Vì vậy Casino Live chỉ kiểm được một phần.|So Casino Live can onl
 Máy chủ biết trước hạt bí mật, nên có thể tự thêm hạt trước khi khóa cược, hoặc ngắt ván rồi hoàn chip, để chọn kết quả.|The server knows the secret seed in advance, so it could add seeds of its own before betting closes, or abort a round and refund the chips, to choose the result.
 Phần kiểm lại không loại trừ được việc đó.|The check cannot rule that out.
 Đã mở hạt: kiểm được một phần|Seed revealed: partly verifiable
-Đây là trò chơi: chip trả về do máy chủ tạo ra theo bảng có sẵn, không có kinh doanh hay sinh lời nào đứng sau.|This is a game: the chips paid back are created by the server from a preset table. There is no business and no profit-making behind them.
-Ngoài đời không có khoản đầu tư nào chắc chắn lời. Ai hứa như vậy thì nên coi là lừa đảo.|In real life, no investment is guaranteed to make a profit. Treat anyone who promises that as a scammer.
-Nhiều hơn giá # chip chơi|Play chips above the price: #
-Ít hơn giá # chip chơi|Play chips below the price: #
-Bằng đúng giá gói|Exactly the package price
 Gói này vừa đổi điều kiện. Xem lại rồi hãy đăng ký.|The terms of this package have just changed. Check them again before signing up.
 Trang đang mở là bản cũ. Tải lại trang rồi đăng ký lại.|The page you have open is out of date. Reload it, then sign up again.
-Hoa hồng chỉ là chip chơi, không đổi ra tiền.|Commission is only play chips and cannot be exchanged for money.
 Phiên bản luật|Rules version
 Ván này không ghi phiên bản luật.|This round has no recorded rules version.
 Khiếu nại ván này|Dispute this round
@@ -527,6 +521,101 @@ Ván này đã có yêu cầu số #.|This round already has request number #.
 Hãy trả lời thêm trong yêu cầu đó.|Please reply inside that request.
 Không có ván này, hoặc ván đã quá hạn giữ.|No such round, or it is past the retention period.
 Khiếu nại ván phải chọn loại Khiếu nại ván chơi.|A round dispute must use the request type Dispute a game round.
+Lãi lỗ ở ví bàn Live|Live table wallet profit or loss
+số dư sau #.|balance after #.
+Hôm nay (từ #/#/#)|Today (since #/#/#)
+Tuần này (từ #/#/#)|This week (since #/#/#)
+Tháng này (từ #/#/#)|This month (since #/#/#)
+đã cược # chip|bet # chips
+đang lời # chip.|up # chips.
+đang thua # chip.|down # chips.
+đang lời # chip|up # chips
+đang thua # chip|down # chips
+chơi khoảng # phút.|played about # minutes.
+số cược chỉ có từ ngày #/#/#, các ngày trước không được tính.|bet amounts exist only from #/#/#; earlier days are not counted.
+số thua chỉ tính từ ngày #/#/#, các ngày trước máy chủ chưa ghi đủ.|losses are counted only from #/#/#; the server did not record earlier days fully.
+áp từ #:#:# #/#/#|applies from #:#:# #/#/#
+bỏ giới hạn|remove the limit
+Đây là mã khôi phục MỚI, chỉ hiện một lần: hãy chép lại.|This is your NEW recovery code, shown only once: write it down.
+Giờ bạn đăng nhập ở sảnh.|You can now log in from the lobby.
+Mã phiếu|Ticket code
+Chỉ hiện một lần: hãy chép lại.|Shown only once: write it down.
+Khi được duyệt, dùng mã này ở ô bên dưới.|Once approved, use this code in the box below.
+Nếu tên không đúng thì yêu cầu sẽ không được duyệt.|If the name is wrong the request will not be approved.
+Mã khôi phục mới|New recovery code
+Gõ mật khẩu để cấp mã mới|Type your password to issue a new code
+Cấp mã mới|Issue new code
+Đang có # yêu cầu đặt lại mật khẩu cho tài khoản của bạn.|There are # password reset requests for your account.
+Không phải bạn gửi thì hủy ngay.|If you did not send it, cancel it now.
+Hủy yêu cầu|Cancel request
+Mã khôi phục cấp lúc|Recovery code issued at
+Đổi mật khẩu thì mã hết hiệu lực, hãy cấp mã mới.|Changing the password voids the code; issue a new one.
+Bạn chưa có mã khôi phục.|You have no recovery code yet.
+Chỉ hiện một lần: hãy chép lại và cất nơi an toàn.|Shown only once: write it down and keep it safe.
+Chúng tôi không bao giờ hỏi mật khẩu hay mã khôi phục của bạn.|We never ask for your password or recovery code.
+Tôi còn mã khôi phục|I still have my recovery code
+Tên tài khoản|Account name
+Tôi mất mã: gửi yêu cầu hỗ trợ|I lost my code: send a support request
+Người quản lý xem xét rồi mới duyệt.|A manager reviews it before approving.
+Sau khi duyệt còn phải chờ một thời gian.|After approval there is still a waiting period.
+Nếu trong lúc đó tài khoản vẫn có người chơi, yêu cầu bị bỏ.|If the account is still being played meanwhile, the request is dropped.
+Số điện thoại đã lưu (nếu có)|Saved phone number (if any)
+Điều gì chứng tỏ tài khoản là của bạn?|What shows the account is yours?
+(tạo khi nào, hay chơi trò gì, số chip khoảng bao nhiêu)|(when it was created, which games you play, roughly how many chips)
+Đã được duyệt: dùng mã phiếu|Approved: use your ticket code
+Đã hủy.|Cancelled.
+Chưa dùng được: yêu cầu chưa được duyệt, còn trong thời gian chờ, đã hết hạn, hoặc thông tin không đúng.|Not usable yet: the request is not approved, still in the waiting period, expired, or the details are wrong.
+Mô tả từ # đến # ký tự.|The description must be # to # characters.
+Đang có quá nhiều yêu cầu, thử lại sau.|Too many requests are pending, try again later.
+Tài khoản đang bị khóa. Mở khóa trước.|The account is locked. Unlock it first.
+Đang tính số liệu, đợi một lát rồi tải lại trang.|Calculating the figures; wait a moment and reload.
+Trang minh bạch tính quá giờ|The transparency page timed out
+# trò đã tự ngừng nhận cược vì trả lệch xa mức công bố:|# games stopped taking bets because payouts are far from the published rate:
+# trò trả lệch xa mức công bố:|# games pay far from the published rate:
+Chưa đo xong từ lúc mở máy chủ.|Not measured yet since the server started.
+Lần đo đầu bắt đầu sau khoảng # phút.|The first measurement starts in about # minutes.
+Tỉ lệ vừa đổi, chờ lần đo sau.|The rate just changed; wait for the next measurement.
+Đã hơn # giờ chưa đo lại được.|Not re-measured for over # hours.
+#/# trò đã đủ ván để xét, không trò nào lệch xa mức công bố.|#/# games have enough rounds to judge; none is far from the published rate.
+Chưa trò nào đủ ván để kết luận.|No game has enough rounds to conclude yet.
+Nạp giả lập|Simulated deposit
+Rút giả lập|Simulated withdrawal
+rút giả lập|simulated withdrawal
+Nạp, rút giả lập|Simulated deposit and withdrawal
+Ngân hàng giả lập (DEV)|Simulated bank (DEV)
+Ngân hàng Sao Biển (giả lập)|Starfish Bank (simulated)
+Ngân hàng Trăng Vịnh (giả lập)|Bay Moon Bank (simulated)
+Ví Đom Đóm (giả lập)|Firefly Wallet (simulated)
+Người chơi hủy|Cancelled by player
+Giao dịch này đã xử lý rồi.|This transaction has already been processed.
+chưa rõ|unknown
+Bàn riêng VIP|VIP private table
+Rồng Hổ bàn VIP|Dragon Tiger VIP table
+Đóng vì khách không trả lời sau # ngày|Closed: no reply from the customer after # days
+(hệ thống)|(system)
+Bàn này không còn nữa.|This table no longer exists.
+Bạn chưa ngồi ở bàn này.|You are not seated at this table.
+Không đánh được lá đó (đang nằm trong phỏm đã ăn)|You cannot discard that card (it is in a meld made with a taken card)
+Không ăn được lá này|You cannot take this card
+Chưa bốc được lúc này|You cannot draw right now
+Nước đó không hợp lệ theo luật|That move is not allowed by the rules
+Chưa tới lượt ghế của bạn, hoặc lượt đã qua.|It is not your seat's turn yet, or the turn has passed.
+Ghế đang để máy tự chơi.|This seat is on auto-play.
+Bật "Tự đánh" trước.|Turn on "Auto play" first.
+Ván này đã xong.|This round is over.
+Chờ người chơi chia ván mới.|Wait for a player to deal a new round.
+Các máy trong phòng đã đầy.|All machines in the room are taken.
+(tự đánh)|(auto play)
+Vào bàn (DEV)|Join table (DEV)
+(điểm danh đang tạm dừng)|(check-in is paused)
+Điểm danh đang tạm dừng|Check-in is paused
+Vòng quay đang tạm dừng|The spin wheel is paused
+Tập sự|Novice
+Giỏi|Strong
+Cao thủ|Master
+Ngân hàng Sao Biển (giả lập) GIA-#|Starfish Bank (simulated) GIA-#
+Ngân hàng Trăng Vịnh (giả lập) GIA-#|Bay Moon Bank (simulated) GIA-#
+Ví Đom Đóm (giả lập) GIA-#|Firefly Wallet (simulated) GIA-#
 `;
 for (const l of VH_TU.trim().split('\n')) { const i = l.indexOf('|'); if (!enMap.has(l.slice(0, i))) enMap.set(l.slice(0, i), l.slice(i + 1)); } // tep g/ngu<ma>.js co the da nap truoc
 // g/en.js da dich trang truoc khi co cac dong tren: quet lai chu co san (tieng Anh; ngon ngu khac quet sau khi nap xong tep)

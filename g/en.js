@@ -2051,6 +2051,49 @@ Các bước nhân dồn; số chip lấy về làm tròn xuống.|Steps multipl
 Đoán cao từ lá|Higher guess from
 Đoán thấp từ lá|Lower guess from
 Bậc trúng|Winning ranks
+Không đủ chip: cần #, bạn còn #.|Not enough chips: you need #, you have #.
+Chọn mức đạn nhỏ hơn hoặc|Choose a smaller shot value or
+Mức nhỏ nhất là # chip.|The smallest level is # chips.
+Mức dừng phải là số nguyên, ví dụ # hoặc #|The stop value must be a whole number, e.g. # or #
+Ván vừa rồi trả x# theo bảng lúc chia.|The last round paid x# under the table in force when dealt.
+Bảng đang hiện áp dụng cho ván sau.|The table shown applies from the next round.
+Nhập từ # đến # chip|Enter # to # chips
+Đặt cao hơn thì người chơi giỏi có thể thu về từ #% trở lên.|Any higher and a skilled player could get back #% or more.
+THẤP|LOW
+CAO|HIGH
+Bộ ba|Triple
+Bộ ba # x#|Triple # x#
+Lẻ đều thua|Odd all lose
+vừa nhận|just received
+Sảnh mười lá|Ten-card straight
+tổng #|total #
+Báo #|# left!
+@ đang tính…|@ is thinking…
+Về nhất x#, Sâm x#.|First place x#, Sam x#.
+Đánh đơn giản, chặn được là chặn|Simple play: beat whenever you can
+Đánh và báo Sâm như máy|Play and call Sam like the bots
+Người chơi giỏi nhất đo được|Strongest player measured
+Máy chủ gặp lỗi, thử lại sau|Server error, try again later
+Sổ chip lệch, máy chủ đang ngừng nhận cược.|The chip ledger does not match; the server has stopped taking bets.
+Mã giao dịch không hợp lệ.|Invalid transaction code.
+Mã giao dịch đã dùng hoặc đã hủy.|This transaction code was already used or cancelled.
+Không có lệnh đặt này.|There is no such bet order.
+Lệnh đặt này đã hủy hoặc đã trả số khác.|This bet order was cancelled or paid a different amount.
+Lệnh đặt này đã trả, không hủy được.|This bet order is already paid and cannot be cancelled.
+Ngoài đời không có khoản đầu tư nào chắc chắn lời.|In real life no investment is guaranteed to profit.
+Ai hứa như vậy thì nên coi là lừa đảo.|Treat anyone who promises that as a scammer.
+Mỗi người giữ tối đa # hợp đồng Gói Mầm cùng lúc.|Each person may hold at most # Sprout Plan contracts at once.
+Mỗi người giữ tối đa # hợp đồng Gói Chồi cùng lúc.|Each person may hold at most # Bud Plan contracts at once.
+Mỗi người giữ tối đa # hợp đồng Gói Cây cùng lúc.|Each person may hold at most # Tree Plan contracts at once.
+Bạn đã tự khóa đặt cược tới #:#:# #/#/#, chưa mua gói mới được.|You locked your own betting until #:#:# #/#/#, so you cannot buy a new plan yet.
+Gói đang có vẫn chạy và nhận được.|Plans you already hold keep running and can still be collected.
+Sổ cái|Ledger
+Đây là trò chơi: chip trả về do máy chủ tạo ra theo bảng có sẵn, không có kinh doanh hay sinh lời nào đứng sau.|This is a game: the chips paid back are created by the server from a preset table. There is no business and no profit-making behind them.
+Ngoài đời không có khoản đầu tư nào chắc chắn lời. Ai hứa như vậy thì nên coi là lừa đảo.|In real life, no investment is guaranteed to make a profit. Treat anyone who promises that as a scammer.
+Nhiều hơn giá # chip chơi|Play chips above the price: #
+Ít hơn giá # chip chơi|Play chips below the price: #
+Bằng đúng giá gói|Exactly the package price
+Hoa hồng chỉ là chip chơi, không đổi ra tiền.|Commission is only play chips and cannot be exchanged for money.
 `;
 const NGU_DS = [['vi', 'Tiếng Việt'], ['en', 'English'], ['zhcn', '简体中文', 'zh-Hans'], ['zhtw', '繁體中文', 'zh-Hant'], ['hi', 'हिन्दी'], ['es', 'Español'], ['fr', 'Français'], ['ar', 'العربية'], ['bn', 'বাংলা'], ['pt', 'Português'],
   ['ru', 'Русский'], ['id', 'Bahasa Indonesia'], ['ja', '日本語'], ['de', 'Deutsch'], ['ko', '한국어'], ['th', 'ไทย'], ['nl', 'Nederlands'], ['pap', 'Papiamentu']];
@@ -2065,6 +2108,7 @@ const EN_MAU = [
   // Cot quay: "9 Thỏ ngọc", "Ủng da 2 cách" (ten hinh da co trong tu dien)
   [/^(\d+) (\D+)$/, (_, n, a) => enMap.has(a) ? `${n} × ${enMap.get(a)}` : null],
   [/^(\D+) (\d+) cách$/, (_, a, n) => enMap.has(a) ? `${enMap.get(a)}: ${n} ${n === '1' ? 'way' : 'ways'}` : null],
+  [/^(\D+) (\d+) cột × ([\d.,]+)(\.?)$/, (_, a, n, m, c) => enMap.has(a) ? `${enMap.get(a)}: ${n} ${n === '1' ? 'reel' : 'reels'} × ${m}${c}` : null],
   [/^N(\d)$/, (_, a) => 'D' + a],
   [/^(Rồng|Hổ) ([AJQK])$/, (_, a, b) => `${enDich(a)} ${b}`],
   [/^Yêu thích (.+)$/, (_, a) => `Favorite ${enDich(a)}`],
@@ -2106,10 +2150,12 @@ function enTra(s) {
   }
   if (/[:!]$/.test(s)) { const v = enTra(s.slice(0, -1)); if (v) return v + s.slice(-1); }
   if (s.startsWith('· ')) { const v = enTra(s.slice(2)); return v && '· ' + v; }
-  if (NGU !== 'en' && NGU !== 'vi') return mauTra(s);
+  if (NGU !== 'en' && NGU !== 'vi') return mauTra(s) ?? tenSo(s);
   for (const [r, f] of EN_MAU) { const m = r.exec(s), v = m && f(...m); if (v) return v; }
-  return null;
+  return tenSo(s);
 }
+// Ten da co trong bang kem so: "Mực ống x30", "Trấn Hải 12" (ca, ky nang o cac vung ban ca)
+function tenSo(s) { const m = /^(\D+?) ([x×]?\d[\d.,]*)$/.exec(s); return m && enMap.has(m[1]) ? `${enMap.get(m[1])} ${m[2]}` : null; }
 // Ngon ngu khac tieng Anh: cau co ten, la bai tra theo cac khoa co @ trong bang (khoa cu the hon xet truoc)
 let mauDs;
 function mauTra(s) {
@@ -2127,13 +2173,14 @@ function mauTra(s) {
   const h = /^(\d+) (\D+)$/.exec(s), c = /^(\D+) (\d+) cột × ([\d.,]+)(\.?)$/.exec(s);
   if (h && enMap.has(h[2])) return `${h[1]} × ${enMap.get(h[2])}`;
   if (c && enMap.has(c[1])) return `${enMap.get(c[1])} ${enTra(c[2] + ' cột ×') ?? c[2] + ' ×'} ${c[3]}${c[4]}`;
+  const ca = /^(\D+) (\d+) cách$/.exec(s); if (ca && enMap.has(ca[1])) return `${enMap.get(ca[1])}: ${enTra(ca[2] + ' cách') ?? ca[2]}`;
   const rh = /^(Rồng|Hổ) ([AJQK])$/.exec(s); if (rh) return `${enDich(rh[1])} ${rh[2]}`;
   const n = /^(Tuyết Lan|Tám Nghĩa|Hai Thành|Cáo Lém|Bảy Phong|Út Diễm|Năm Khôi|Bạn): (.+)$/.exec(s), x = n && enTra(n[2]);
   return x ? `${enDich(n[1])}: ${x}` : null;
 }
 function enDich(s) {
   // Cau tieng Viet khong dau nao: phai ke ten, neu khong se bi coi la chu nuoc ngoai va bo qua
-  if (!DAU.test(s) && !/\b(chip|Con|Cua|Hoa sen|Nai|Quay|Xem)\b|^N\d$|^\s*(?:Chia \(|(?:Chip:?|Tham gia|Cao|Long Cung|Bom|Thanh long|THAY|Thua|Chia nhanh|xanh|Xanh \d+)\s*$|Ra \d+ xanh|Bi \d+\/)/.test(s)) return s;
+  if (!DAU.test(s) && !/\b(chip|Con|Cua|Hoa sen|Nai|Quay|Xem)\b|^N\d$|^\s*(?:Chia \(|(?:Chip:?|Tham gia|Cao|CAO|Long Cung|Bom|Thanh long|THAY|Thua|Chia nhanh|xanh|Xanh \d+)\s*$|Ra \d+ xanh|Bi \d+\/)/.test(s)) return s;
   // Chu da dich co the co dau (Phap, Duc...): khong dich lai, neu khong MutationObserver quay vong
   if (daDich.has(s.trim())) return s;
   const [, a, t, b] = /^(\s*)([\s\S]*?)(\s*)$/.exec(s), gon = t.replace(/\s+/g, ' '), ca = enTra(gon);

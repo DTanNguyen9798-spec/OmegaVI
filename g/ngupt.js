@@ -2573,4 +2573,136 @@ Ván này đã có yêu cầu số #.|Esta rodada já tem o pedido número #.
 Hãy trả lời thêm trong yêu cầu đó.|Responda dentro desse pedido.
 Không có ván này, hoặc ván đã quá hạn giữ.|Não existe essa rodada, ou o prazo de guarda já passou.
 Khiếu nại ván phải chọn loại Khiếu nại ván chơi.|Para contestar uma rodada é preciso escolher o tipo «Contestar uma partida».
+Không đủ chip: cần #, bạn còn #.|Fichas insuficientes: precisa de #, tem #.
+Chọn mức đạn nhỏ hơn hoặc|Escolha um valor de tiro menor ou
+Mức nhỏ nhất là # chip.|O nível mínimo é de # fichas.
+Mức dừng phải là số nguyên, ví dụ # hoặc #|O valor de parada deve ser um número inteiro, ex.: # ou #
+Ván vừa rồi trả x# theo bảng lúc chia.|A última rodada pagou x# pela tabela vigente na distribuição.
+Bảng đang hiện áp dụng cho ván sau.|A tabela exibida vale a partir da próxima rodada.
+Nhập từ # đến # chip|Digite de # a # fichas
+Đặt cao hơn thì người chơi giỏi có thể thu về từ #% trở lên.|Acima disso, um bom jogador pode recuperar #% ou mais.
+THẤP|BAIXO
+CAO|ALTO
+Bộ ba|Trinca
+Bộ ba # x#|Trinca # x#
+Lẻ đều thua|Ímpar, todas perdem
+vừa nhận|acabou de receber
+Sảnh mười lá|Sequência de dez cartas
+tổng #|total #
+Báo #|Resta #!
+@ đang tính…|@ está pensando…
+Về nhất x#, Sâm x#.|Primeiro lugar x#, Sam x#.
+Đánh đơn giản, chặn được là chặn|Jogo simples: cobrir sempre que puder
+Đánh và báo Sâm như máy|Jogar e anunciar Sam como os bots
+Người chơi giỏi nhất đo được|Melhor jogador medido
+Máy chủ gặp lỗi, thử lại sau|Erro no servidor, tente mais tarde
+Sổ chip lệch, máy chủ đang ngừng nhận cược.|O registro de fichas não confere; o servidor parou de aceitar apostas.
+Mã giao dịch không hợp lệ.|Código de transação inválido.
+Mã giao dịch đã dùng hoặc đã hủy.|O código de transação já foi usado ou cancelado.
+Không có lệnh đặt này.|Essa ordem de aposta não existe.
+Lệnh đặt này đã hủy hoặc đã trả số khác.|A ordem de aposta foi cancelada ou paga com outro valor.
+Lệnh đặt này đã trả, không hủy được.|A ordem de aposta já foi paga e não pode ser cancelada.
+Ngoài đời không có khoản đầu tư nào chắc chắn lời.|Na vida real nenhum investimento tem lucro garantido.
+Ai hứa như vậy thì nên coi là lừa đảo.|Quem promete isso deve ser visto como golpista.
+Mỗi người giữ tối đa # hợp đồng Gói Mầm cùng lúc.|Cada pessoa pode ter no máximo # contratos do Plano Broto ao mesmo tempo.
+Mỗi người giữ tối đa # hợp đồng Gói Chồi cùng lúc.|Cada pessoa pode ter no máximo # contratos do Plano Rebento ao mesmo tempo.
+Mỗi người giữ tối đa # hợp đồng Gói Cây cùng lúc.|Cada pessoa pode ter no máximo # contratos do Plano Árvore ao mesmo tempo.
+Bạn đã tự khóa đặt cược tới #:#:# #/#/#, chưa mua gói mới được.|Você bloqueou suas apostas até #:#:# #/#/#, ainda não pode comprar um novo plano.
+Gói đang có vẫn chạy và nhận được.|Os planos que você já tem continuam e podem ser recebidos.
+Lãi lỗ ở ví bàn Live|Lucro ou perda na carteira da mesa Live
+Sổ cái|Livro-razão
+số dư sau #.|saldo depois #.
+Hôm nay (từ #/#/#)|Hoje (desde #/#/#)
+Tuần này (từ #/#/#)|Esta semana (desde #/#/#)
+Tháng này (từ #/#/#)|Este mês (desde #/#/#)
+đã cược # chip|apostou # fichas
+đang lời # chip.|ganhando # fichas.
+đang thua # chip.|perdendo # fichas.
+đang lời # chip|ganhando # fichas
+đang thua # chip|perdendo # fichas
+chơi khoảng # phút.|cerca de # minutos jogados.
+số cược chỉ có từ ngày #/#/#, các ngày trước không được tính.|as apostas só existem a partir de #/#/#; dias anteriores não contam.
+số thua chỉ tính từ ngày #/#/#, các ngày trước máy chủ chưa ghi đủ.|as perdas só contam a partir de #/#/#; antes o servidor não registrava tudo.
+áp từ #:#:# #/#/#|vale a partir de #:#:# #/#/#
+bỏ giới hạn|remover o limite
+Đây là mã khôi phục MỚI, chỉ hiện một lần: hãy chép lại.|Este é o NOVO código de recuperação, mostrado uma só vez: anote-o.
+Giờ bạn đăng nhập ở sảnh.|Agora entre pelo saguão.
+Mã phiếu|Código do pedido
+Chỉ hiện một lần: hãy chép lại.|Mostrado uma só vez: anote.
+Khi được duyệt, dùng mã này ở ô bên dưới.|Após a aprovação, use este código no campo abaixo.
+Nếu tên không đúng thì yêu cầu sẽ không được duyệt.|Se o nome estiver errado, o pedido não será aprovado.
+Mã khôi phục mới|Novo código de recuperação
+Gõ mật khẩu để cấp mã mới|Digite sua senha para gerar um novo código
+Cấp mã mới|Gerar novo código
+Đang có # yêu cầu đặt lại mật khẩu cho tài khoản của bạn.|Há # pedidos de redefinição de senha para a sua conta.
+Không phải bạn gửi thì hủy ngay.|Se não foi você, cancele agora.
+Hủy yêu cầu|Cancelar pedido
+Mã khôi phục cấp lúc|Código de recuperação gerado em
+Đổi mật khẩu thì mã hết hiệu lực, hãy cấp mã mới.|Trocar a senha invalida o código; gere outro.
+Bạn chưa có mã khôi phục.|Você ainda não tem código de recuperação.
+Chỉ hiện một lần: hãy chép lại và cất nơi an toàn.|Mostrado uma só vez: anote e guarde em local seguro.
+Chúng tôi không bao giờ hỏi mật khẩu hay mã khôi phục của bạn.|Nunca pedimos sua senha nem seu código de recuperação.
+Tôi còn mã khôi phục|Ainda tenho meu código de recuperação
+Tên tài khoản|Nome da conta
+Tôi mất mã: gửi yêu cầu hỗ trợ|Perdi o código: enviar pedido de suporte
+Người quản lý xem xét rồi mới duyệt.|Um responsável analisa antes de aprovar.
+Sau khi duyệt còn phải chờ một thời gian.|Após a aprovação ainda há um período de espera.
+Nếu trong lúc đó tài khoản vẫn có người chơi, yêu cầu bị bỏ.|Se a conta continuar sendo usada nesse período, o pedido é descartado.
+Số điện thoại đã lưu (nếu có)|Telefone salvo (se houver)
+Điều gì chứng tỏ tài khoản là của bạn?|O que mostra que a conta é sua?
+(tạo khi nào, hay chơi trò gì, số chip khoảng bao nhiêu)|(quando foi criada, o que você joga, quantas fichas mais ou menos)
+Đã được duyệt: dùng mã phiếu|Aprovado: use o código do pedido
+Đã hủy.|Cancelado.
+Chưa dùng được: yêu cầu chưa được duyệt, còn trong thời gian chờ, đã hết hạn, hoặc thông tin không đúng.|Ainda não pode ser usado: pedido não aprovado, em espera, expirado ou dados incorretos.
+Mô tả từ # đến # ký tự.|A descrição deve ter de # a # caracteres.
+Đang có quá nhiều yêu cầu, thử lại sau.|Há pedidos demais, tente mais tarde.
+Tài khoản đang bị khóa. Mở khóa trước.|A conta está bloqueada. Desbloqueie antes.
+Đang tính số liệu, đợi một lát rồi tải lại trang.|Calculando os dados; aguarde e recarregue a página.
+Trang minh bạch tính quá giờ|A página de transparência excedeu o tempo
+# trò đã tự ngừng nhận cược vì trả lệch xa mức công bố:|# jogos pararam de aceitar apostas porque o retorno está longe do publicado:
+# trò trả lệch xa mức công bố:|# jogos pagam longe do publicado:
+Chưa đo xong từ lúc mở máy chủ.|Ainda não medido desde que o servidor iniciou.
+Lần đo đầu bắt đầu sau khoảng # phút.|A primeira medição começa em cerca de # minutos.
+Tỉ lệ vừa đổi, chờ lần đo sau.|A taxa acabou de mudar; aguarde a próxima medição.
+Đã hơn # giờ chưa đo lại được.|Há mais de # horas sem nova medição.
+#/# trò đã đủ ván để xét, không trò nào lệch xa mức công bố.|#/# jogos têm rodadas suficientes; nenhum está longe do publicado.
+Chưa trò nào đủ ván để kết luận.|Nenhum jogo tem rodadas suficientes ainda.
+Nạp giả lập|Depósito simulado
+Rút giả lập|Saque simulado
+rút giả lập|saque simulado
+Nạp, rút giả lập|Depósito e saque simulados
+Ngân hàng giả lập (DEV)|Banco simulado (DEV)
+Ngân hàng Sao Biển (giả lập)|Banco Estrela-do-mar (simulado)
+Ngân hàng Trăng Vịnh (giả lập)|Banco Lua da Baía (simulado)
+Ví Đom Đóm (giả lập)|Carteira Vaga-lume (simulada)
+Người chơi hủy|Cancelado pelo jogador
+Giao dịch này đã xử lý rồi.|Esta transação já foi processada.
+chưa rõ|desconhecido
+Bàn riêng VIP|Mesa privada VIP
+Rồng Hổ bàn VIP|Mesa VIP Dragão Tigre
+Đóng vì khách không trả lời sau # ngày|Encerrado: sem resposta do cliente após # dias
+(hệ thống)|(sistema)
+Bàn này không còn nữa.|Esta mesa não existe mais.
+Bạn chưa ngồi ở bàn này.|Você não está sentado nesta mesa.
+Không đánh được lá đó (đang nằm trong phỏm đã ăn)|Não é possível descartar essa carta (está num jogo com carta comprada da mesa)
+Không ăn được lá này|Você não pode pegar esta carta
+Chưa bốc được lúc này|Não é possível comprar agora
+Nước đó không hợp lệ theo luật|Essa jogada não é permitida pelas regras
+Chưa tới lượt ghế của bạn, hoặc lượt đã qua.|Ainda não é a vez do seu lugar, ou já passou.
+Ghế đang để máy tự chơi.|O lugar está em jogo automático.
+Bật "Tự đánh" trước.|Ative primeiro "Jogo automático".
+Ván này đã xong.|Esta rodada acabou.
+Chờ người chơi chia ván mới.|Aguarde um jogador dar uma nova rodada.
+Các máy trong phòng đã đầy.|As máquinas da sala estão cheias.
+(tự đánh)|(jogo automático)
+Vào bàn (DEV)|Entrar na mesa (DEV)
+(điểm danh đang tạm dừng)|(check-in pausado)
+Điểm danh đang tạm dừng|O check-in está pausado
+Vòng quay đang tạm dừng|A roleta está pausada
+Tập sự|Novato
+Giỏi|Bom
+Cao thủ|Mestre
+Ngân hàng Sao Biển (giả lập) GIA-#|Banco Estrela-do-mar (simulado) GIA-#
+Ngân hàng Trăng Vịnh (giả lập) GIA-#|Banco Lua da Baía (simulado) GIA-#
+Ví Đom Đóm (giả lập) GIA-#|Carteira Vaga-lume (simulada) GIA-#
 `);

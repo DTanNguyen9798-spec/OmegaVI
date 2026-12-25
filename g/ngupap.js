@@ -2573,4 +2573,136 @@ Ván này đã có yêu cầu số #.|E ronda aki tin kaba e petishon number #.
 Hãy trả lời thêm trong yêu cầu đó.|Por fabor kontestá den e petishon ei.
 Không có ván này, hoặc ván đã quá hạn giữ.|E ronda aki no ta eksistí, òf e periodo di warda a pasa.
 Khiếu nại ván phải chọn loại Khiếu nại ván chơi.|Pa keha tokante un ronda bo mester skohe e tipo “Keho tokante un ronda di wega”.
+Không đủ chip: cần #, bạn còn #.|No tin sufisiente chip: bo mester #, bo tin #.
+Chọn mức đạn nhỏ hơn hoặc|Skohe un balor di tiro mas chikí òf
+Mức nhỏ nhất là # chip.|E nivel mas chikí ta # chip.
+Mức dừng phải là số nguyên, ví dụ # hoặc #|E balor pa stòp mester ta un number henter, p.e. # òf #
+Ván vừa rồi trả x# theo bảng lúc chia.|E último ronde a paga x# segun e tabel na momento di parti.
+Bảng đang hiện áp dụng cho ván sau.|E tabel mustrá ta konta for di e siguiente ronde.
+Nhập từ # đến # chip|Yena # te ku # chip
+Đặt cao hơn thì người chơi giỏi có thể thu về từ #% trở lên.|Mas haltu, un bon hungadó por haña #% òf mas bèk.
+THẤP|ABOU
+CAO|HALTU
+Bộ ba|Triple
+Bộ ba # x#|Triple # x#
+Lẻ đều thua|Impar tur ta pèrdè
+vừa nhận|fèk risibí
+Sảnh mười lá|Straight di dies karta
+tổng #|total #
+Báo #|Ta resta #!
+@ đang tính…|@ ta pensa…
+Về nhất x#, Sâm x#.|Promé lugá x#, Sam x#.
+Đánh đơn giản, chặn được là chặn|Hunga simpel: bati semper ku por
+Đánh và báo Sâm như máy|Hunga i anunsiá Sam manera e bòtnan
+Người chơi giỏi nhất đo được|Mihó hungadó midí
+Máy chủ gặp lỗi, thử lại sau|Eror di server, purba despues
+Sổ chip lệch, máy chủ đang ngừng nhận cược.|E registro di chip no ta kuadra; e server a stòp di aseptá apuesta.
+Mã giao dịch không hợp lệ.|Kódigo di transakshon no ta válido.
+Mã giao dịch đã dùng hoặc đã hủy.|E kódigo di transakshon ya ta usá òf kanselá.
+Không có lệnh đặt này.|No tin e órden di apuesta aki.
+Lệnh đặt này đã hủy hoặc đã trả số khác.|E órden di apuesta a wòrdu kanselá òf pagá ku otro suma.
+Lệnh đặt này đã trả, không hủy được.|E órden di apuesta ya ta pagá, no por kanselá.
+Ngoài đời không có khoản đầu tư nào chắc chắn lời.|Den bida real ningun inversion no ta garantisá ganashi.
+Ai hứa như vậy thì nên coi là lừa đảo.|Si un hende primintí esei, konsider'é un estafa.
+Mỗi người giữ tối đa # hợp đồng Gói Mầm cùng lúc.|Kada persona por tin máksimo # kontrakt di Pakete Spruit na mes momento.
+Mỗi người giữ tối đa # hợp đồng Gói Chồi cùng lúc.|Kada persona por tin máksimo # kontrakt di Pakete Boton na mes momento.
+Mỗi người giữ tối đa # hợp đồng Gói Cây cùng lúc.|Kada persona por tin máksimo # kontrakt di Pakete Palu na mes momento.
+Bạn đã tự khóa đặt cược tới #:#:# #/#/#, chưa mua gói mới được.|Bo mes a sera apuesta te #:#:# #/#/#, p'esei bo no por kumpra un pakete nobo ainda.
+Gói đang có vẫn chạy và nhận được.|E paketenan ku bo tin ya ta sigui kore i por kobra.
+Lãi lỗ ở ví bàn Live|Ganashi òf pèrdida den e karter di mesa Live
+Sổ cái|Buki prinsipal
+số dư sau #.|saldo despues #.
+Hôm nay (từ #/#/#)|Awe (for di #/#/#)
+Tuần này (từ #/#/#)|E siman aki (for di #/#/#)
+Tháng này (từ #/#/#)|E luna aki (for di #/#/#)
+đã cược # chip|a pone # chip
+đang lời # chip.|ta gana # chip.
+đang thua # chip.|ta pèrdè # chip.
+đang lời # chip|ta gana # chip
+đang thua # chip|ta pèrdè # chip
+chơi khoảng # phút.|a hunga mas o ménos # minüt.
+số cược chỉ có từ ngày #/#/#, các ngày trước không được tính.|apuestanan ta registrá solamente for di #/#/#; dianan anterior no ta konta.
+số thua chỉ tính từ ngày #/#/#, các ngày trước máy chủ chưa ghi đủ.|pèrdida ta konta solamente for di #/#/#; e server no a registrá dianan anterior kompletu.
+áp từ #:#:# #/#/#|ta drenta na vigor #:#:# #/#/#
+bỏ giới hạn|kita e límite
+Đây là mã khôi phục MỚI, chỉ hiện một lần: hãy chép lại.|Esaki ta bo kódigo di rekuperashon NOBO, ta mustra un biaha so: skirbié.
+Giờ bạn đăng nhập ở sảnh.|Awor drenta for di e lobby.
+Mã phiếu|Kódigo di petishon
+Chỉ hiện một lần: hãy chép lại.|Ta mustra un biaha so: skirbié.
+Khi được duyệt, dùng mã này ở ô bên dưới.|Ora e wòrdu aprobá, usa e kódigo aki den e kaha abou.
+Nếu tên không đúng thì yêu cầu sẽ không được duyệt.|Si e nòmber no ta korekto, e petishon lo no wòrdu aprobá.
+Mã khôi phục mới|Kódigo di rekuperashon nobo
+Gõ mật khẩu để cấp mã mới|Tik bo kontraseña pa saka un kódigo nobo
+Cấp mã mới|Saka kódigo nobo
+Đang có # yêu cầu đặt lại mật khẩu cho tài khoản của bạn.|Tin # petishon pa reset e kontraseña di bo kuenta.
+Không phải bạn gửi thì hủy ngay.|Si no ta abo a mand'é, kanselé awor mes.
+Hủy yêu cầu|Kanselá petishon
+Mã khôi phục cấp lúc|Kódigo di rekuperashon saká riba
+Đổi mật khẩu thì mã hết hiệu lực, hãy cấp mã mới.|Ora bo kambia kontraseña e kódigo ta perde balor; saka un nobo.
+Bạn chưa có mã khôi phục.|Bo no tin kódigo di rekuperashon ainda.
+Chỉ hiện một lần: hãy chép lại và cất nơi an toàn.|Ta mustra un biaha so: skirbié i wardé na un lugá sigur.
+Chúng tôi không bao giờ hỏi mật khẩu hay mã khôi phục của bạn.|Nunca nos ta pidi bo kontraseña òf kódigo di rekuperashon.
+Tôi còn mã khôi phục|Mi tin mi kódigo di rekuperashon ainda
+Tên tài khoản|Nòmber di kuenta
+Tôi mất mã: gửi yêu cầu hỗ trợ|Mi a pèrdè mi kódigo: manda petishon di yudansa
+Người quản lý xem xét rồi mới duyệt.|Un enkargado ta revis'é promé ku aprobashon.
+Sau khi duyệt còn phải chờ một thời gian.|Despues di aprobashon tin ku warda un tempu ainda.
+Nếu trong lúc đó tài khoản vẫn có người chơi, yêu cầu bị bỏ.|Si mientras tantu e kuenta ta sigui wòrdu usá, e petishon ta kai.
+Số điện thoại đã lưu (nếu có)|Number di telefòn wardá (si tin)
+Điều gì chứng tỏ tài khoản là của bạn?|Kiko ta mustra ku e kuenta ta di bo?
+(tạo khi nào, hay chơi trò gì, số chip khoảng bao nhiêu)|(ki dia a traha, kua wega, mas o ménos kuantu chip)
+Đã được duyệt: dùng mã phiếu|Aprobá: usa e kódigo di petishon
+Đã hủy.|Kanselá.
+Chưa dùng được: yêu cầu chưa được duyệt, còn trong thời gian chờ, đã hết hạn, hoặc thông tin không đúng.|No por usa ainda: petishon no aprobá, ainda den tempu di warda, vensé, òf datonan robes.
+Mô tả từ # đến # ký tự.|E deskripshon mester tin # te # karakter.
+Đang có quá nhiều yêu cầu, thử lại sau.|Tin demasiado petishon, purba despues.
+Tài khoản đang bị khóa. Mở khóa trước.|E kuenta ta será. Habri'é promé.
+Đang tính số liệu, đợi một lát rồi tải lại trang.|Ta kalkulando e datonan; warda un ratu i karga e página di nobo.
+Trang minh bạch tính quá giờ|E página di transparensia a tarda demasiado
+# trò đã tự ngừng nhận cược vì trả lệch xa mức công bố:|# wega a stòp di aseptá apuesta pasobra e pago ta leu for di loke a publiká:
+# trò trả lệch xa mức công bố:|# wega ta paga leu for di loke a publiká:
+Chưa đo xong từ lúc mở máy chủ.|Ainda no a midi for di ku e server a start.
+Lần đo đầu bắt đầu sau khoảng # phút.|E promé midimentu ta kuminsá den mas o ménos # minüt.
+Tỉ lệ vừa đổi, chờ lần đo sau.|E persentahe a kaba di kambia; warda e siguiente midimentu.
+Đã hơn # giờ chưa đo lại được.|Mas ku # ora sin por midi di nobo.
+#/# trò đã đủ ván để xét, không trò nào lệch xa mức công bố.|#/# wega tin sufisiente ronde pa huzga; ningun no ta leu for di loke a publiká.
+Chưa trò nào đủ ván để kết luận.|Ningun wega no tin sufisiente ronde ainda pa konkluí.
+Nạp giả lập|Depósito simulá
+Rút giả lập|Retiro simulá
+rút giả lập|retiro simulá
+Nạp, rút giả lập|Depósito i retiro simulá
+Ngân hàng giả lập (DEV)|Banko simulá (DEV)
+Ngân hàng Sao Biển (giả lập)|Banko Strea di Laman (simulá)
+Ngân hàng Trăng Vịnh (giả lập)|Banko Luna di Baai (simulá)
+Ví Đom Đóm (giả lập)|Karter Kokolishi di Kandela (simulá)
+Người chơi hủy|Kanselá dor di hungadó
+Giao dịch này đã xử lý rồi.|E transakshon aki ya a wòrdu prosesá.
+chưa rõ|deskonosí
+Bàn riêng VIP|Mesa privá VIP
+Rồng Hổ bàn VIP|Mesa VIP Drag Tiger
+Đóng vì khách không trả lời sau # ngày|Será: kliente no a kontestá despues di # dia
+(hệ thống)|(sistema)
+Bàn này không còn nữa.|E mesa aki no ta eksistí mas.
+Bạn chưa ngồi ở bàn này.|Bo no ta sintá na e mesa aki.
+Không đánh được lá đó (đang nằm trong phỏm đã ăn)|Bo no por tira e karta ei (e ta den un kombinashon tumá)
+Không ăn được lá này|Bo no por tuma e karta aki
+Chưa bốc được lúc này|Bo no por saka karta awor
+Nước đó không hợp lệ theo luật|E hunga ei no ta permití segun e reglanan
+Chưa tới lượt ghế của bạn, hoặc lượt đã qua.|No ta turno di bo asiento ainda, òf e turno a pasa.
+Ghế đang để máy tự chơi.|E asiento aki ta hunga outomátiko.
+Bật "Tự đánh" trước.|Sende "Hunga outomátiko" promé.
+Ván này đã xong.|E ronde aki a kaba.
+Chờ người chơi chia ván mới.|Warda te ora un hungadó parti un ronde nobo.
+Các máy trong phòng đã đầy.|Tur mákina den e kamber ta okupá.
+(tự đánh)|(outomátiko)
+Vào bàn (DEV)|Drenta mesa (DEV)
+(điểm danh đang tạm dừng)|(registro na pousa)
+Điểm danh đang tạm dừng|E registro ta na pousa
+Vòng quay đang tạm dừng|E rueda ta na pousa
+Tập sự|Prinsipiante
+Giỏi|Bon
+Cao thủ|Maestro
+Ngân hàng Sao Biển (giả lập) GIA-#|Banko Strea di Laman (simulá) GIA-#
+Ngân hàng Trăng Vịnh (giả lập) GIA-#|Banko Luna di Baai (simulá) GIA-#
+Ví Đom Đóm (giả lập) GIA-#|Karter Kokolishi di Kandela (simulá) GIA-#
 `);
