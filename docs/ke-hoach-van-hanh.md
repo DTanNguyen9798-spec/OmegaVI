@@ -29,7 +29,7 @@ Viết ngày 24/12/2026 cho chủ dự án. Đây là bản kế hoạch, **khô
 ### 1.1. Đang có gì
 | Phần | Tình trạng ngày 24/12/2026 |
 |---|---|
-| Trò chơi | 42 trò, sảnh, tài khoản, trang quản trị, báo cáo |
+| Trò chơi | 45 trò, sảnh, tài khoản, trang quản trị, báo cáo |
 | Máy chủ giữ chip | DEV: mọi trò, đã khóa đường ghi chip. LIVE: mới có Casino Live, phần còn lại **chưa chuyển sang** (`docs/live-may-chu-giu-chip.md`) |
 | Người chơi tự sửa chip | LIVE **còn sửa được** qua `PUT /api/save`. DEV đã khóa (`docs/chong-an-gian.md`) |
 | Đầu tư mô phỏng, giới thiệu nhiều tầng, ép bài, ghế máy | Có trên DEV; có test chứng minh LIVE không có đường gọi |

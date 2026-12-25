@@ -3,7 +3,7 @@
 Viết ngày 24/12/2026 cho người không phải lập trình viên. **Không có trang nào an toàn tuyệt đối.** Mục tiêu là làm cho việc phá tốn công hơn cái được, phát hiện sớm và khôi phục được. Mọi phép thử dưới đây chạy trên máy chủ tạm ở chính máy này, không bắn vào trang nào ngoài.
 
 ## Nói thẳng trước
-1. **Lỗ nặng nhất vẫn mở trên LIVE: người chơi tự sửa được chip.** Trình duyệt tự báo số chip, máy chủ LIVE tin. Thử thật: một tài khoản thường ghi 9.000.000.000 chip và được nhận; đăng ký mang theo 5.000.000 chip cũng được nhận. Phần máy chủ giữ chip đang được làm ở việc khác. **Chưa xong thì không mở cho người lạ.**
+1. **Lỗ nặng nhất vẫn mở trên LIVE: người chơi tự sửa được chip.** Trình duyệt tự báo số chip, máy chủ LIVE tin. Thử thật: một tài khoản thường ghi 9.000.000.000 chip và được nhận; đăng ký mang theo 5.000.000 chip cũng được nhận. Mã máy chủ giữ chip đã có sau cờ `MAY_CHU_GIU_CHIP` nhưng **đang tắt** (`live-may-chu-giu-chip.md`). **Chưa bật thì không mở cho người lạ.** Các dòng "Lọt" và "Còn hở" về chip trong tài liệu này là khi cờ tắt.
 2. Ai có quyền vào thẳng máy chủ thì làm được mọi thứ, kể cả đọc khóa bí mật. Xác thực hai lớp không chặn được người đó.
 3. Chưa có ai độc lập kiểm thử. Người viết phần phòng thủ cũng là người tự thử, nên sẽ có chỗ không nhìn ra.
 
@@ -36,14 +36,14 @@ Viết ngày 24/12/2026 cho người không phải lập trình viên. **Không 
 | DDoS (dội cho sập) | Trang ngừng | Giới hạn 900 lệnh mỗi phút một người, 6.000 mỗi phút một mạng; hàng đợi băm mật khẩu có trần | Tấn công lớn làm nghẽn đường truyền trước khi tới máy chủ. Cần Cloudflare | Đỏ khi lên mạng |
 | Lộ bí mật | Giả phiên, giải mã khóa hai lớp | Không có mật khẩu hay khóa trong kho mã. Tệp `khoa-bi-mat` chỉ chủ máy đọc được và không được phát ra web | Trên Windows, quyền tệp theo tài khoản Windows | Xanh |
 | Thư viện ngoài | Mã độc lẫn vào gói cài | Không dùng gói ngoài nào. Phông chữ nằm trên máy chủ của mình | Node.js phải tự cập nhật | Xanh |
-| Mất dữ liệu | Mất hết tài khoản | Sao lưu tự động (tắt sẵn, bật bằng `SAO_LUU_GIO=24`), mở thử từng bản, giữ 14 bản; `--sao-luu` và `--thu-khoi-phuc` | Chưa tự chép sang máy khác | Đỏ khi lên mạng |
+| Mất dữ liệu | Mất hết tài khoản | Sao lưu tự động (tắt sẵn, bật bằng `SAO_LUU_GIO=24`), mở thử từng bản, giữ 14 bản; `--sao-luu` và `--thu-khoi-phuc` | Chép thêm sang thư mục thứ hai được (`SAO_LUU_THU_HAI`, tắt sẵn); chưa bật thì không có bản ngoài máy | Đỏ khi lên mạng |
 | Máy chủ DEV hay công cụ ép bài lọt ra mạng | Ai cũng chọn được kết quả, cộng chip, không cần mật khẩu | DEV chỉ nghe trên máy này, từ chối lệnh đi qua đường hầm hay proxy. LIVE chỉ phát tệp có tên trong danh sách. Gói LIVE không chứa tệp DEV | Một đường hầm xóa sạch mọi dấu vết proxy thì DEV không nhận ra. Đừng bao giờ mở đường hầm vào cổng 8130 | Xanh nếu làm đúng |
 
 ## Kết quả thử thật
 | Phép thử | Trước | Sau |
 |---|---|---|
-| Đăng ký mang theo 5 triệu chip | **Lọt** | **Vẫn lọt** (việc máy chủ giữ chip) |
-| Tự ghi 9 tỷ chip | **Lọt** | **Vẫn lọt** (việc máy chủ giữ chip) |
+| Đăng ký mang theo 5 triệu chip | **Lọt** | **Vẫn lọt** khi cờ `MAY_CHU_GIU_CHIP` tắt |
+| Tự ghi 9 tỷ chip | **Lọt** | **Vẫn lọt** khi cờ `MAY_CHU_GIU_CHIP` tắt |
 | Gửi lại lệnh lưu cũ; ghi vào ví người khác | Bị chặn | Bị chặn |
 | Người chơi gọi đường quản trị | Bị chặn | Bị chặn |
 | Tiêm SQL ở ô đăng nhập (2 mẫu); tên có `<script>` | Bị chặn | Bị chặn |
@@ -149,11 +149,7 @@ Các dòng dưới đây chỉ có ở DEV:
 - Hở: Chủ duyệt nhầm là mất tài khoản; chủ thật gửi yêu cầu mới thì phiếu báo giả đã duyệt **không tự dừng**, Chủ phải bấm **Báo giả** trước khi hết 24 giờ; khách không đăng nhập trong 24 giờ thì không biết có người gửi yêu cầu giả. Chủ bị lừa duyệt "bị chiếm" thì chủ thật không vào được cho tới khi Chủ mở lại; số điện thoại chưa xác minh nên khớp số chỉ là dấu hiệu. Chủ bị lừa bấm mở lại thì kẻ chiếm vào lại được.
 
 ## Yêu cầu cho phần khác
-**Máy chủ giữ chip** (Đỏ)
-1. `PUT /api/save` không được đổi chip, điểm, số ván, lịch sử, tiến độ, ván dở, lượt quay miễn phí. Chỉ nhận cài đặt giao diện.
-2. Không nhận ví khách khi đăng ký. Nhiệm vụ và vòng quay do máy chủ tính.
-3. Sổ cái chỉ thêm. Khóa xóa của SQLite không nổ với `INSERT OR REPLACE` khi chưa bật `recursive_triggers`; nên nối chuỗi như nhật ký.
-4. Khi `choi.js` lên LIVE: thêm vào `MAYCHU` trong `tep-live.js` và khai đường mới trong `test/tep-live.test.js`. Ép bài vẫn chỉ gắn từ `dev.js`.
+**Máy chủ giữ chip** (Đỏ): mã đã làm (`live-may-chu-giu-chip.md`), còn diễn tập trên bản chép dữ liệu thật rồi mới bật. Ép bài vẫn chỉ gắn từ `dev.js`.
 
 **Giới thiệu, đại lý, khuyến mãi**
 1. Trần chi 5% tiền cược cao hơn phần nhà cái giữ ở vài trò (Baccarat khoảng 1,06%). Hoa hồng phải tính trên phần thua thực, hoặc trần theo từng trò, và bỏ qua cược hai cửa đối nhau.
@@ -168,7 +164,7 @@ Phương án rẻ nhất, theo thứ tự. Giá là ước lượng, xem lại t
 
 | Việc | Cách rẻ nhất | Chi phí |
 |---|---|---|
-| 1. Khóa ví | Xong phần "Máy chủ giữ chip" ở trên | 0 |
+| 1. Khóa ví | Diễn tập rồi đặt `MAY_CHU_GIU_CHIP=1` (`live-may-chu-giu-chip.md`) | 0 |
 | 2. Gói LIVE | `node dong-goi.js`, chỉ chép thư mục `dist/live` lên máy chủ, rồi `sha256sum -c kiem-tra.txt` | 0 |
 | 3. Tên miền | Mua một tên miền | Khoảng 10 đến 15 USD một năm |
 | 4. HTTPS và chống DDoS | Cloudflare gói miễn phí kèm Cloudflare Tunnel: không phải mở cổng nào, giấu địa chỉ máy chủ | 0 |
@@ -184,9 +180,9 @@ Phương án rẻ nhất, theo thứ tự. Giá là ước lượng, xem lại t
 Khi nghi bị xâm nhập: đăng xuất mọi quản trị ở mục Bảo vệ, tắt đường hầm, sao lưu nguyên trạng, chạy `--kiem-nhat-ky`, rồi mới sửa.
 
 ## Chưa chặn được
-- Tự sửa chip trên LIVE, cho tới khi khóa ví.
+- Tự sửa chip trên LIVE, cho tới khi bật `MAY_CHU_GIU_CHIP`.
 - Một người nhiều tài khoản: bản DEV nay **cảnh báo** (trang quản trị, mục Nhiều tài khoản) khi chung trình duyệt, chung mạng kèm dấu hiệu khác, đặt hai cửa đối nhau, hoặc nhiều người được giới thiệu chỉ nhận quà. Quản trị (vai Chủ) khóa thưởng bằng tay, trang không tự trừ chip. **Vẫn lọt:** người đổi cả mạng lẫn trình duyệt, không dùng mã giới thiệu, chỉ đổi mã quà; hoặc chơi vài ván cho có.
 - DDoS lớn nếu không có Cloudflare.
 - Người có quyền trên máy chủ, hoặc máy của quản trị bị nhiễm mã độc.
 - LIVE: lệnh lớn của Chủ không cần người thứ hai duyệt (bản DEV đã cần).
-- Cảnh báo ra điện thoại chỉ có khi tự khai webhook; máy chủ sập thì không báo. Sao lưu chưa tự chép sang máy khác.
+- Cảnh báo ra điện thoại chỉ có khi tự khai webhook; máy chủ sập thì không báo. Sao lưu chỉ tự chép ra ngoài máy khi đặt `SAO_LUU_THU_HAI` tới ổ mạng hay ổ khác.

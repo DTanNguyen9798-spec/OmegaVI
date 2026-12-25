@@ -5,8 +5,8 @@ Cập nhật tối 24/12/2026 (giờ Việt Nam). Hạn dự án: 3/1/2027. Nhá
 ## Hiện trạng (tối 24/12/2026) — đọc mục này trước
 - **Việc đang làm và việc kế tiếp** ghi ở `docs/cloud/hang-cho.md`. Phiên nào đang chạy: nhánh `claude/trang-thai`. Luật: `docs/cloud/LUAT.md`.
 - **Đã gộp vào nhánh làm việc:** `claude/may-chu-giu-chip`, `claude/dung-hinh-local` (tới `4d666f0`), `ban-giao/ca-ngay-2312-bo-cuc`. Nhánh làm việc đang đi trước `main`; gộp vào `main` do chủ dự án quyết.
-- **DEV:** cả 44 trò do máy chủ rút kết quả và giữ chip khi đã đăng nhập; ví đã khóa, có sổ cái. `node dev.js angian maychu` ngày 24/12: 152 CHẶN, 0 LỌT.
-- **LIVE:** chưa chuyển phần giữ chip. Thử lại 24/12: tài khoản mới vẫn tự ghi được 9 tỷ chip qua `PUT /api/save`. Chưa mở cho người lạ.
+- **DEV:** mọi trò (45 tính tới 25/12) do máy chủ rút kết quả và giữ chip khi đã đăng nhập; ví đã khóa, có sổ cái. `node dev.js angian maychu` ngày 24/12: 152 CHẶN, 0 LỌT.
+- **LIVE:** đã có mã máy chủ giữ chip sau cờ `MAY_CHU_GIU_CHIP`, mặc định tắt (`live-may-chu-giu-chip.md`). Cờ tắt thì tài khoản vẫn tự ghi được chip qua `PUT /api/save` (thử 24/12: 9 tỷ). Chưa mở cho người lạ.
 - **Chờ chủ dự án:** mục "Chờ bạn" trong hàng chờ.
 - **Máy chủ dự án:** phiên Local dựng hình đẩy lên `claude/dung-hinh-local`; việc còn lại ở `docs/tham-khao/viec-do.md`, đặc tả ở `docs/tham-khao/dac-ta/`. Nhắn "sắp off" thì phiên đó commit, push và chép đặc tả. Lúc 23/12 phiên này để Bypass permissions, nhắc chủ dự án đổi lại khi xong.
 - **WinAZ:** chỉ xem ở phiên Local. Ô xác minh do chủ dự án tự bấm.
@@ -46,18 +46,18 @@ Mục tiêu: khách vào nhanh, chơi không khựng, không mất chip. Làm th
 - [x] **Đăng ký và đăng nhập dồn dập**: đã xếp hàng bước mã hóa mật khẩu, đăng nhập đi trước đăng ký, không hạ độ mạnh mã hóa. Hàng quá dài thì báo đợi vài giây rồi thử lại. Thử 300 người đăng ký cùng lúc ngày 24/12: vào được hết, chờ lâu nhất 18,8 giây. Muốn nhanh hơn thì cần máy nhiều nhân hơn.
 - [ ] **Máy chủ tính kết quả và giữ chip**: bắt buộc trước khi mở cho người lạ. Chủ dự án đã duyệt.
   - Xong trên DEV: mọi trò, nổ hũ, vòng quay, đổi điểm, sổ cái, khóa ví (`choi.js`, `vi.js`, `socai.js`, `test/choi.test.js`, `test/vi.test.js`). Gửi lại cùng mã ván thì không trừ hai lần. Quản trị chỉnh tỉ lệ thì máy chủ dùng cùng mức.
-  - Còn lại: chuyển sang LIVE. Khách chưa đăng nhập vẫn tính ở trình duyệt, ví riêng.
-- [ ] **Mất mạng giữa ván**: xong trên DEV (`test/noilai.test.js`): tự nối lại, trở về đúng ván, không trừ cược hai lần. LIVE chờ chuyển máy chủ giữ chip sang.
-- [ ] **Sao lưu tự động**: mã đã có (`saoluu.js`, mỗi bản được mở thử), đang tắt, chờ chủ dự án bật `SAO_LUU_GIO=24`. Tự chạy lại: có tệp mẫu `docs/omegavi.service`. Báo khi máy chủ ngừng: có địa chỉ `/api/suckhoe`, cần khai với một dịch vụ gọi thử. Còn thiếu: tự chép ra máy khác.
+  - LIVE: mã đã xong, cờ tắt. Còn lại: diễn tập trên bản chép dữ liệu thật rồi bật. Khách chưa đăng nhập vẫn tính ở trình duyệt, ví riêng.
+- [ ] **Mất mạng giữa ván**: xong trên DEV (`test/noilai.test.js`): tự nối lại, trở về đúng ván, không trừ cược hai lần. LIVE có khi bật máy chủ giữ chip.
+- [ ] **Sao lưu tự động**: mã đã có (`saoluu.js`, mỗi bản được mở thử), đang tắt, chờ chủ dự án bật `SAO_LUU_GIO=24`. Tự chạy lại: có tệp mẫu `docs/omegavi.service`. Báo khi máy chủ ngừng: có địa chỉ `/api/suckhoe`, cần khai với một dịch vụ gọi thử. Chép thêm sang thư mục thứ hai: `SAO_LUU_THU_HAI` (tắt sẵn). Còn thiếu: trỏ nó ra ổ ngoài máy.
 - [ ] **Đo tải trên mạng thật** với `tai/nguoi300.js` (cần sửa để gọi máy chủ ở xa) và điện thoại 4G. Đo lại sau khi có Casino Live. Mốc đề xuất: 95% yêu cầu dưới 300 ms, trang mở dưới 3 giây trên 4G.
 
 ## Tài khoản, sự kiện (chủ dự án yêu cầu 23/12/2026, làm trên DEV)
-- [x] **Đăng ký**: tên tài khoản, mật khẩu, captcha 5 số tự vẽ (`dangky.js`). Chỉ bật khi chạy `node dev.js`; LIVE chưa có. Khi lên online nên cân nhắc Cloudflare Turnstile vì captcha chữ số chỉ chặn được bot đơn giản.
+- [x] **Đăng ký**: tên tài khoản, mật khẩu, captcha 5 số tự vẽ (`dangky.js`, `captcha.js`). DEV luôn hỏi; LIVE chỉ hỏi khi đăng ký dồn dập (`CAPTCHA_DANG_KY`, mặc định bật). Khi lên online nên cân nhắc Cloudflare Turnstile vì captcha chữ số chỉ chặn được bot đơn giản.
 - [x] **Số điện thoại**: lưu ở bảng `sdt`, chỉ trả về số đã che, luôn là "chưa xác minh".
 - [ ] **Gửi OTP xác minh số**: cần chọn nhà gửi tin. Khi có OTP thì mới chặn một số dùng cho nhiều tài khoản.
 - [x] **Popup sự kiện và bảng quảng cáo khi đăng nhập** (`g/sukien.js`, trang quản trị mục Sự kiện). Dữ liệu nằm chung danh sách khuyến mãi. Sự kiện mẫu chỉ có ở DEV. Giờ bắt đầu, kết thúc theo giờ của máy chủ: khi lên online phải chạy với `TZ=Asia/Ho_Chi_Minh`.
 - [ ] **Cài đặt tài khoản**: lịch sử. Đã có ảnh đại diện (15 hình có sẵn), đổi mật khẩu, đăng xuất máy khác, xóa tài khoản.
-- [ ] **Bảo mật còn lại** (`docs/phong-thu.md`). Xong trên DEV: người thứ hai duyệt lệnh lớn, lấy lại mật khẩu. Có mã nhưng đang tắt: gửi cảnh báo ra ngoài (`CANH_BAO_URL`), sao lưu tự động. Còn: đưa phần DEV sang LIVE.
+- [ ] **Bảo mật còn lại** (`docs/phong-thu.md`). Xong trên DEV: người thứ hai duyệt lệnh lớn, lấy lại mật khẩu (LIVE mới có mã khôi phục). Có mã nhưng đang tắt: gửi cảnh báo ra ngoài (`CANH_BAO_URL`), sao lưu tự động. Còn: đưa phần DEV sang LIVE.
 - [x] **Gộp Casino Live và chống ăn gian** (`live.js`, `soi.js`, `docs/chong-an-gian.md`). Báo cáo quản trị đã cộng chip ở bàn, cược treo và ván đã chốt của Casino Live.
 
 ## Cá bắn và nổ hũ trong quản trị (23/12/2026, nhánh `viec-tileca`)

@@ -89,7 +89,7 @@ Chép tay một bản, lúc nào cũng được:
 ```
 node server.js --sao-luu
 ```
-Bản sao nằm trong `data\sao-luu`. Chép nó sang ổ khác hoặc USB. Thư mục `data` không lên GitHub, nên mất máy là mất dữ liệu nếu chưa chép.
+Bản sao nằm trong `data\sao-luu`. Chép nó sang ổ khác hoặc USB, hoặc thêm `SAO_LUU_THU_HAI=<đường dẫn đầy đủ tới thư mục ở ổ khác>` vào `may-chu.env` để máy tự chép thêm (tắt sẵn; bản tự động vẫn cần `SAO_LUU_GIO`). Thư mục `data` không lên GitHub, nên mất máy là mất dữ liệu nếu chưa chép.
 
 Thử xem bản sao có dùng được không: `node server.js --thu-khoi-phuc <tệp>`. Cất riêng tệp `data\khoa-bi-mat`: thiếu nó thì phải cài lại xác thực hai lớp.
 
@@ -187,7 +187,7 @@ Chip đã phát và mức phát (chỉ DEV): trang quản trị, mục **Phát c
 ### Yêu cầu lấy lại mật khẩu, nhiều tài khoản, cấp máy (chỉ DEV)
 - Người chơi mất mã khôi phục thì bấm **Quên mật khẩu?** ở sảnh để gửi yêu cầu. Quản trị vai Chủ duyệt ở **Khôi phục mật khẩu**.
 - **Nhiều tài khoản** (chỉ vai Chủ): xem dấu hiệu một người dùng nhiều tài khoản; khóa thưởng bằng tay.
-- **Cấp máy (DEV):** chọn độ mạnh 1 đến 5 cho máy ở Tiến Lên, Đếm Lá, Phỏm, Liêng.
+- **Cấp máy (DEV):** chọn độ mạnh 1 đến 5 cho máy ở Tiến Lên, Đếm Lá, Sâm Lốc, Phỏm, Liêng.
 - Cộng dồn trong 24 giờ gần nhất từ 10 triệu chip thì cần một quản trị thứ hai (Chủ hoặc Quản lý) duyệt. Tính theo cả người cộng lẫn người nhận, bên nào chạm mức cũng phải duyệt. 1 điểm tính là 10 chip, nên 1 triệu điểm là chạm mức.
 - Cả hệ thống cộng lại từ 50 triệu chip trong 24 giờ thì mọi lệnh cộng kế tiếp cũng cần người thứ hai. Xem đang dùng bao nhiêu, đổi hệ số điểm và ngưỡng này ở mục **Bảo vệ** (chỉ Chủ). Siết thì áp ngay; nới thì cần **một Chủ khác** duyệt, nên đừng siết quá tay khi chỉ có một Chủ.
 
@@ -207,7 +207,7 @@ Nạp giả lập tính chung vào trần mua của cửa hàng (20 USD một ng
 Cộng tay, duyệt rút và tạo thẻ cào tính dồn 24 giờ gần nhất, theo cả người làm lệnh lẫn người nhận: từ 10.000.000 chip thì lệnh chưa áp dụng mà chờ **người thứ hai** duyệt ở quản trị, mục Bảo vệ.
 
 ## Đưa lên máy chủ thật
-Chỉ thêm IP là **chưa đủ**. Còn cần: tên miền, HTTPS, tường lửa, sao lưu, và phần khóa ví phải được chuyển sang LIVE (hiện mới có ở DEV; chưa chuyển thì ai cũng tự sửa được chip).
+Chỉ thêm IP là **chưa đủ**. Còn cần: tên miền, HTTPS, tường lửa, sao lưu, và khóa ví trên LIVE (mã đã có sau cờ `MAY_CHU_GIU_CHIP`, đang tắt; chưa bật thì ai cũng tự sửa được chip; xem mục "Máy chủ giữ chip ở bản thật").
 
 Trong mã không phải sửa địa chỉ ở đâu cả: trang web tự gọi về đúng máy chủ đã mở nó. Mọi thiết lập nằm ở **một tệp** `may-chu.env`, đặt cạnh `server.js`:
 ```

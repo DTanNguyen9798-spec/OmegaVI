@@ -16,7 +16,7 @@ Tài liệu này so OmegaVI với **một nhà vận hành có giấy phép, thu
 
 ## Tóm tắt
 1. **Chưa thể nhận tiền thật.** Trên nhánh chính, cả 39 trò chơi đơn ở bản LIVE đều rút kết quả trong trình duyệt của người chơi, và người chơi tự ghi được số chip của mình. Với tiền thật, ai rành máy tính cũng rút sạch quỹ.
-2. **[Xong DEV] Lỗ này đã bịt trên DEV:** mọi trò (nay 42) do máy chủ rút, đường ghi chip đã khóa, có sổ cái. **LIVE vẫn hở** như điểm 1.
+2. **[Xong DEV] Lỗ này đã bịt trên DEV:** mọi trò (nay 45) do máy chủ rút, đường ghi chip đã khóa, có sổ cái. **LIVE vẫn hở** như điểm 1: mã đã có sau cờ `MAY_CHU_GIU_CHIP` nhưng đang tắt.
 3. **Tám mảng gần như chưa có gì** (công cụ tự giới hạn: **[Xong DEV]**)**:** thanh toán, xác minh danh tính (KYC), chống rửa tiền, công cụ tự giới hạn, kiểm định trò chơi, chặn theo nước, báo cáo cho cơ quan cấp phép, điều khoản.
 4. **Chỗ tiết kiệm lớn nhất là số trò, không phải máy chủ.** Kiểm định được báo khoảng 5.000 đến 25.000 USD mỗi trò [P]. Đem cả 39 trò đi là khoảng 195.000 đến 975.000 USD; đem 5 trò là 25.000 đến 125.000 USD.
 5. **Năm đầu có giấy phép tốn khoảng 130.000 đến 380.000 USD** theo ước tính thô ở mục 3.2, chưa gồm quảng cáo và quỹ trả thưởng. Vì vậy nên làm bản không đổi thưởng trước.
@@ -68,7 +68,7 @@ Hai bản phải tách hẳn: chip đã phát ở đường A không bao giờ �
 | 2.14 | Pháp lý, điều khoản | Mới nghiên cứu | 0 và 1 | Lớn, chờ bên ngoài | Thuê luật sư |
 
 ### 2.1. Kết quả do máy chủ rút (lỗ lớn nhất)
-**[Xong DEV]** Mọi trò rút ở máy chủ, `PUT /api/save` không đổi được chip, vòng quay và nhiệm vụ do máy chủ tính (`choi.js`, `vi.js`, `test/choi.test.js`, `test/vi.test.js`). `node dev.js angian maychu` ngày 24/12: 152 CHẶN, 0 LỌT. **Còn:** đem sang LIVE; mất mạng giữa ván đang được kiểm thêm. Phần dưới, kể cả bảng, là lúc viết; cột "Trình duyệt" nay chỉ còn đúng với LIVE và khách chưa đăng nhập.
+**[Xong DEV]** Mọi trò rút ở máy chủ, `PUT /api/save` không đổi được chip, vòng quay và nhiệm vụ do máy chủ tính (`choi.js`, `vi.js`, `test/choi.test.js`, `test/vi.test.js`). `node dev.js angian maychu` ngày 24/12: 152 CHẶN, 0 LỌT. **Còn:** LIVE đã có mã sau cờ `MAY_CHU_GIU_CHIP` (đang tắt), cần diễn tập rồi bật. Phần dưới, kể cả bảng, là lúc viết; cột "Trình duyệt" nay chỉ còn đúng với LIVE và khách chưa đăng nhập.
 
 
 **Vì sao nặng.** Khi trình duyệt tự rút kết quả rồi báo "tôi thắng", máy chủ không có cách nào biết thật hay giả. Hôm nay tôi chạy `node dev.js angian maychu`: 27 cách gian bị chặn, **5 cách còn lọt**.
@@ -94,7 +94,7 @@ Số ngẫu nhiên của ván chơi đã dùng loại mạnh (`rnd()` trong `app
 
 ### 2.2. Kiểm định số ngẫu nhiên và tỉ lệ trả
 - **Đang có:** nhiều trò có bài kiểm thử tỉ lệ trả (`test/`); trang quản trị tính và mô phỏng tỉ lệ (`g/tile.js`, `maychoi.js`); mức chỉnh từ 85% đến 99%, áp chung mọi người, có lịch sử (`quantri.js`).
-- **Thiếu:** chứng nhận của phòng kiểm định độc lập; tài liệu luật và toán cho từng trò; số phiên bản riêng từng trò (DEV đã ghi một mã chung của mọi luật vào biên lai); quy trình "đổi mã trò thì kiểm lại". **[Xong DEV]** Cảnh báo khi tỉ lệ trả đo được lệch xa công bố (`dev/caudao.js`).
+- **Thiếu:** chứng nhận của phòng kiểm định độc lập; số phiên bản riêng từng trò (DEV đã ghi một mã chung của mọi luật vào biên lai); quy trình "đổi mã trò thì kiểm lại". **[Xong DEV]** Cảnh báo khi tỉ lệ trả đo được lệch xa công bố (`dev/caudao.js`). Bản nháp tài liệu luật và toán: `luat-va-toan.md`.
 - **Yêu cầu:** CGA có chế độ công nhận phòng kiểm định, đòi chứng chỉ ISO/IEC 17025 ([mẫu đơn CGA](https://portal.cga.cw/uploads/forms/Gaming%20Test%20House%20Application%20Form%20V250525.pdf)) [G]; phạm vi gồm số ngẫu nhiên, tỉ lệ trả, tính công bằng ([4H Agency](https://4h.agency/everything-else/tpost/jrp67dk5p1-curaao-gaming-authority-opens-recognitio)) [P]. Hạn chót và cách áp cho trò tự làm: [?].
 - **Giá tham khảo:** 5.000 đến 25.000 USD mỗi trò mỗi nước ([SourceCodeLab](https://sourcecodelab.co/rng-certification-for-gaming-compliance-guide-2026/), [Tech Insider](https://tech-insider.org/?p=8898)) [P]. Đây là số của bên bán dịch vụ và blog, phải xin báo giá.
 - **Cách rẻ nhất:** một bộ rút số dùng chung cho mọi trò, chỉ đem kiểm 5 trò luật đơn giản. Ứng viên: Baccarat, Rồng Hổ, Roulette, Sicbo, Tài Xỉu. Bắn cá để sau cùng vì khó chứng minh nhất.
@@ -145,7 +145,7 @@ Số ngẫu nhiên của ván chơi đã dùng loại mạnh (`rnd()` trong `app
 - **Cách rẻ nhất:** tự làm theo luật đơn giản. Dịch vụ chống gian lận trả phí để mức 2.
 
 ### 2.9. Bảo mật, hạ tầng
-- **[Xong]** Đổi mật khẩu; HSTS khi `HTTPS=1`; sao lưu tự động và lệnh thử khôi phục (mã có, **đang tắt**, chưa tự chép ra nơi khác); cảnh báo qua webhook (đang tắt). **[Xong DEV]** Lấy lại mật khẩu. Còn lại chưa làm.
+- **[Xong]** Đổi mật khẩu; HSTS khi `HTTPS=1`; sao lưu tự động và lệnh thử khôi phục (mã có, **đang tắt**; chép thêm sang thư mục thứ hai bằng `SAO_LUU_THU_HAI`, cũng tắt); cảnh báo qua webhook (đang tắt). **[Xong DEV]** Lấy lại mật khẩu. Còn lại chưa làm.
 - **Đang có, làm tốt:** mật khẩu mã hóa mạnh, chính sách nội dung chặt, chặn gọi từ web lạ, nén, chạy lại thì hoàn cược dở ở bàn Live, lệnh `--sao-luu`. Đo 300 người trên máy nội bộ: 99% yêu cầu dưới 6 phần nghìn giây (`viec-can-lam.md`).
 - **Thiếu:** HTTPS và tên miền, chống DDoS, sao lưu **tự động** ra nơi khác, thử khôi phục, giám sát và báo động, máy dự phòng, đổi và lấy lại mật khẩu, đo tải qua mạng thật, người ngoài thử xâm nhập. 300 người đăng ký cùng lúc phải chờ 6 đến 12 giây.
 - **Yêu cầu:** CGA công bố bộ yêu cầu an toàn thông tin tháng 4/2026, 62 trang, đối chiếu ISO 27001 ([CGA](https://portal.gamingcontrolcuracao.org/uploads/publications/KebX01agx7lkpGvnX7Y8KtcEAf663AUoJt6mzXAI.pdf)) [G]; mức nền là CIS Controls nhóm IG1 [P]. Lấy ý kiến tới 18/6/2026; đã có bản chính thức chưa: [?].

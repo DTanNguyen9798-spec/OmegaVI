@@ -37,7 +37,7 @@
    - Tab cũ biết cờ đã bật ở lần hỏi `/api/state` kế tiếp, chậm nhất 60 giây. Trong lúc đó máy chủ phải tự từ chối ví cũ (409 ở bước 7).
    - Câu mã khôi phục hiện ở cả hai bản (LIVE có mã khôi phục từ 25/12).
    - Mẻ cá đang dở thì `g/choi.js` không hỏi cam kết; lệnh mở mẻ vẫn hỏi. Nếu tab khác vừa kéo lưới mà tab này chưa biết, mẻ mới có thể mở không kèm cam kết: chip vẫn đúng, biên lai ghi `thay: false` (không được tính là đã thấy cam kết trước).
-5. **Thêm cờ** (`cauhinh.js`, `test/cauhinh.test.js`). (đã làm) `MAY_CHU_GIU_CHIP` nhận 0 hoặc 1, trống là 0, giá trị khác thì báo lỗi; ra `giuChip`. **Chưa nối:** đặt 1 lúc này không có tác dụng gì. Bước 7 nối thì bỏ dòng test cấm `server.js` nhắc tới cờ, và viết vào `HUONG-DAN.md`.
+5. **Thêm cờ** (`cauhinh.js`, `test/cauhinh.test.js`). (đã làm) `MAY_CHU_GIU_CHIP` nhận 0 hoặc 1, trống là 0, giá trị khác thì báo lỗi; ra `giuChip`. (Đã nối ở bước 7.)
 6. **Sổ cái theo tùy chọn.** (đã làm)
    - `openDb(dir, { laDev, soCai, noiLai })`; `true`/`false` vẫn nhận như cũ. LIVE không truyền `soCai` thì không có bảng sổ cái.
    - `noiLai: true` xét mọi người chơi, ghi phần chênh là `luc_tat` trong một giao dịch trước mọi giao dịch khác; hỏng thì lùi hết, mở lại không ghi hai lần.
@@ -94,7 +94,7 @@
 
 - Trần 6.000 lệnh/phút của một mạng chặn trước khi máy chủ mệt: đủ cho khoảng 25 người bắn liên tục. Quán hay nhà mạng dùng chung địa chỉ sẽ chạm. Bị chặn thì loạt đó không trừ chip. Cần quyết có nâng trần khi bật cờ hay không.
 - Mỗi loạt chiếm khoảng 700 byte (`choi_van`, `so_cai`). 60 người bắn liên tục là khoảng 560 MB mỗi giờ; `choi_van` giữ 30 ngày, `so_cai` không xóa.
-- **Tiến Lên và Đếm Lá nặng nhất:** mở một ván tốn khoảng 150 ms và 123 ms trên luồng chính vì máy tính nước đi (các trò nhiều bước khác 0,6 đến 2,8 ms). Trong lúc đó máy chủ không trả lời ai. Khoảng 7 ván mở mỗi giây là kín. Phải xử lý trước khi bật.
+- **Tiến Lên và Đếm Lá nặng nhất** (đo trước khi sửa): mở một ván tốn khoảng 150 ms và 123 ms trên luồng chính vì máy tính nước đi (các trò nhiều bước khác 0,6 đến 2,8 ms). **Đã sửa:** máy nghĩ nước ở luồng phụ (`maynghi.js`), bật cờ thì LIVE cũng dùng. Chưa thấy số đo lại dưới tải ở đây.
 
 ## Test cần có
 Đã có ở `test/live-giuchip.test.js` và `test/chuyenvi.test.js`, trừ hai mục: bộ choi, vi, noilai chưa chạy trọn trên LIVE bật cờ; Chromium thật chạy bằng tay, chưa nằm trong bộ test.
@@ -109,7 +109,7 @@
 ## Rủi ro
 - **Cao:** bước 7 và 8 đụng ví thật; chỉ bật sau diễn tập.
 - **Vừa:** tải bắn cá. Sau bước 4, mỗi 250 ms còn một lệnh, khoảng 240 lệnh/phút/người (đã đo). Trần mỗi người là 900 lệnh/phút, riêng bắn cá 600; trần một mạng 6.000 (`LIM` trong `server.js`) đủ khoảng 25 người bắn cá liên tục chung mạng, xem "Số đo".
-- **Cao:** Tiến Lên, Đếm Lá chặn luồng chính hơn 100 ms mỗi lần mở ván, xem "Số đo".
+- **Vừa:** Tiến Lên, Đếm Lá tốn CPU ở luồng phụ; hàng đầy thì người chơi bị từ chối lượt đó (`maynghi.js`), cần đo tải.
 - **Vừa:** `choi_van` và `so_cai` làm dữ liệu lớn nhanh, cần theo dõi ổ đĩa và sao lưu.
 - **Thấp:** đổi mã luật làm đổi phiên bản luật trên biên lai DEV.
 

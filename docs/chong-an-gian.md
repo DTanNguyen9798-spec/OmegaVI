@@ -2,7 +2,7 @@
 
 ## Hiện nay (25/12/2026)
 
-| | DEV, người đã đăng nhập | LIVE |
+| | DEV, người đã đăng nhập | LIVE (mặc định, `MAY_CHU_GIU_CHIP` tắt) |
 |---|---|---|
 | Ai giữ chip và rút kết quả | Máy chủ, mọi trò trong `config.js` | Trình duyệt |
 | Tự ghi chip, khai ván, nạp ví cũ, sửa ván dở | CHẶN | **LỌT** |
@@ -13,7 +13,7 @@
 Test giữ các dòng trên: `test/vi.test.js`, `test/angian.test.js`.
 
 **Còn hở:**
-- LIVE giữ nguyên như cũ cho tới khi chủ dự án cho chuyển phần này sang.
+- LIVE đã có mã máy chủ giữ chip và sổ cái sau cờ `MAY_CHU_GIU_CHIP` (`live-may-chu-giu-chip.md`), mặc định tắt. Cờ tắt thì LIVE giữ nguyên như cũ.
 - Khách chưa đăng nhập vẫn chơi bằng ví trên máy họ và sửa được; ví đó không vào được tài khoản.
 - Công cụ Dev (cộng chip, ép bài, chọn kết quả) cố ý mở, nên DEV chỉ chạy trong máy.
 - Bắn cá: máy chủ rút bắt hay không, nhưng vị trí cá ở trình duyệt, nên người sửa mã có thể không bao giờ bắn trượt. Tỉ lệ trả mỗi viên vẫn do máy chủ giữ.
@@ -194,7 +194,7 @@ Bộ soi chỉ bắt người sửa vụng (sổ không khớp) hoặc sửa vá
 
 ## Phương án: máy chủ rút kết quả và giữ chip
 
-Nền đã có trong `choi.js` và chạy ở DEV cho Tài Xỉu, Bầu Cua, Xóc Đĩa, Rồng Hổ, Baccarat, Sicbo, Bánh Xe, Keno, Poker, Thả Bi, Rương, Phố Đèn Lồng, Đêm Trung Thu, Thị Trấn Bụi Đỏ, Mỏ Vàng, Rồng Biển, Xưởng Kẹo: trình duyệt chỉ gửi cửa và mức đặt; máy chủ kiểm, rút, trừ và trả chip trong một giao dịch; mỗi ván có mã nên gửi lại không tính hai lần. Năm trò bắn cá: viên trúng cá gửi theo loạt (tối đa 40 viên, cách nhau ít nhất 250 ms), máy chủ trừ giá từng viên và rút bắt hay không; viên trượt hoặc chưa gửi thì chưa trừ. Tiến Lên, Đếm Lá, Phỏm: máy chủ chia bài, giữ bài ba máy và nọc, đánh luôn các nước của máy sau mỗi nước của người chơi; trình duyệt chỉ nhận số lá còn lại và diễn lại từng nước.
+Đã làm trong `choi.js`, chạy ở DEV cho mọi trò trong `config.js`: trình duyệt chỉ gửi cửa và mức đặt; máy chủ kiểm, rút, trừ và trả chip trong một giao dịch; mỗi ván có mã nên gửi lại không tính hai lần. Sáu trò bắn cá: viên trúng cá gửi theo loạt (tối đa 40 viên, cách nhau ít nhất 250 ms), máy chủ trừ giá từng viên và rút bắt hay không; viên trượt hoặc chưa gửi thì chưa trừ. Tiến Lên, Đếm Lá, Sâm Lốc, Phỏm, Liêng: máy chủ chia bài, giữ bài ba máy và nọc, đánh luôn các nước của máy sau mỗi nước của người chơi; trình duyệt chỉ nhận số lá còn lại và diễn lại từng nước.
 
 | Bước | Trò | Việc | Rủi ro |
 |---|---|---|---|
@@ -206,23 +206,23 @@ Nền đã có trong `choi.js` và chạy ở DEV cho Tài Xỉu, Bầu Cua, Xó
 | 6 | Mẻ Lưới, Long Cung | Gửi đạn theo từng loạt, máy chủ quyết con nào trúng. Vị trí cá vẫn ở trình duyệt | Cao. Nhiều lệnh nhất: 300 người bắn cần gom loạt và đo tải |
 | 7 | Tất cả | **Khóa chip**: `PUT /api/save` bỏ qua chip, số ván, lịch sử, nhiệm vụ, ván dở; chỉ còn lưu cài đặt. Vòng quay và đổi điểm cũng lên máy chủ. Đăng ký không nhận chip từ ví khách | Khách chưa đăng nhập chơi ví riêng, không đem vào tài khoản |
 
-**Trên DEV cả bảy bước đã xong** (chip cũ giữ nguyên, ghi thành "số dư đầu"; khách không mang chip vào tài khoản). Còn lại là đưa sang LIVE.
+**Trên DEV cả bảy bước đã xong** (chip cũ giữ nguyên, ghi thành "số dư đầu"; khách không mang chip vào tài khoản). LIVE đã có mã sau cờ `MAY_CHU_GIU_CHIP`; còn diễn tập trên bản chép dữ liệu thật rồi mới bật.
 
 Chỉ tới bước 7 mới thật sự hết sửa chip. Làm xong bước 1 đến 6 mà chưa khóa thì vẫn hở như cũ. Khi khóa, số chip hiện có không biết thật giả, nên cần quyết một lần: giữ nguyên hay đặt lại.
 
 **Cần chủ dự án quyết:**
-1. Có làm phương án này không, và có làm đủ tới bước 7 trước khi mở LIVE rộng không (nên có).
-2. Lúc khóa: giữ số chip cũ hay cho mọi người bắt đầu lại.
-3. Khách chưa đăng nhập có được mang chip vào tài khoản mới không (nên không, thay bằng quà chào cố định).
+1. Lúc khóa trên LIVE: giữ số chip cũ (mã hiện làm vậy) hay cho mọi người bắt đầu lại.
+
+Hai câu cũ đã xong trong mã: phương án làm đủ tới bước 7; khách chưa đăng nhập không mang chip vào tài khoản mới, chỉ nhận quà chào.
 
 ## Sửa nhỏ nên làm ở mã trò
 
 - **Đã sửa.** `games.js`, hàm `pay(n)`: từ chối `n` không phải số nguyên dương. Hết đặt số âm và số lẻ qua giao diện; ở LIVE, người sửa thẳng `w.chip` thì vẫn lọt.
-- **Đã sửa (24/12/2026).** Gọi lại hàm chốt ván, bấm nút của ván cũ, mở ván mới khi ván trước còn dở: ví chỉ đổi một lần mỗi ván. `test/goilai.test.js` chạy cả 42 trò.
+- **Đã sửa (24/12/2026).** Gọi lại hàm chốt ván, bấm nút của ván cũ, mở ván mới khi ván trước còn dở: ví chỉ đổi một lần mỗi ván. `test/goilai.test.js` chạy mọi trò đang mở (45).
   - Xì Dách, Cao Thấp, Tài Xỉu Hai Nhịp, Thuyền, Liêng, Đảo Kho Báu: hàm chốt thoát ngay nếu ván đã `done` hoặc nút thuộc ván khác. Phỏm và năm trò trên (trừ Kho Báu, đã có sẵn) không chia ván mới đè lên ván dở.
   - Cao Thấp: hệ số tính theo lá đang nằm lúc bấm. Cao Thấp và Thuyền: chưa qua bước nào thì gọi thẳng nút lấy chip cũng không được.
   - Bầu Cua, Xóc Đĩa: trừ đúng số chip đang đặt lúc bấm, không theo số lúc vẽ nút.
-  - Năm trò bắn cá: chỉ tính trúng hoặc hoàn chip khi còn viên đang bay với đủ giá đó. Từ 25/12, viên không trừ được chip (mức lẻ, sai) cũng không còn nằm lại trong mẻ để được hoàn hay trúng.
+  - Sáu trò bắn cá: chỉ tính trúng hoặc hoàn chip khi còn viên đang bay với đủ giá đó. Từ 25/12, viên không trừ được chip (mức lẻ, sai) cũng không còn nằm lại trong mẻ để được hoàn hay trúng.
   - Liêng: chạm đúp Chia bài thì cú thứ hai không thành Theo gà.
 - **Các chốt này chỉ ngăn bấm nhầm và gọi thẳng hàm của trò. Chúng không ngăn người sửa mã trong trình duyệt.** Ở bản trình duyệt giữ chip, người đó vẫn xóa được `done`, tự gọi `settle` hoặc gõ thẳng `w.chip`. Chỉ máy chủ giữ chip mới chặn được.
 
