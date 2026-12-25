@@ -118,7 +118,7 @@ test('mã đại lý: bị chặn bởi mức của mã khuyến mãi theo cấp
 test('hai nguồn: sổ cái khớp sổ nguồn cũ và khớp ví; ngày mở sổ lấy sổ cũ; đổi ví lạ lộ ra', async t => {
   const m = await may(t, taoD), { app, a } = m, p = m.nguoi(), p2 = m.nguoi(), ok = async r => { const x = await r; assert.equal(x.status, 200, JSON.stringify(x.j)); };
   await ok(p.goi('POST', 'checkin')); await ok(p.goi('POST', 'claim', { id: 'chao' })); await ok(p.goi('POST', 'quay')); await ok(p.goi('POST', 'doidiem'));
-  await ok(p.goi('POST', 'dev/nap', { kieu: 'cong' })); await ok(p.goi('POST', 'dt/mua', { goi: 'mam', key: crypto.randomUUID() }));
+  await ok(p.goi('POST', 'dev/nap', { kieu: 'cong' })); await ok(p.goi('POST', 'dt/mua', { goi: 'mam', dau: require('../dautu.js').dauGoi(require('../dautu.js').MAC_DINH.goi[0]), key: crypto.randomUUID() }));
   for (const [id, dv, so, viec] of [[p.id, 'chip', 700, 'cong'], [p2.id, 'diem', 40, 'cong'], [p.id, 'chip', 300, 'tru']])
     assert.equal((await a('POST', 'api/admin/qt/chinh', { id, viec, dv, so, reason: 'so hai nguồn', key: crypto.randomUUID() })).status, 200);
   await ok(p.goi('POST', 'choi', { ma: crypto.randomUUID(), tro: 'taixiu', cuoc: { cua: 'tai', muc: 100 } }));

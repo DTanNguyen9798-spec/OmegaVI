@@ -141,7 +141,7 @@ Số ván|Ronde
 Thưởng|Hadiah
 Chưa đủ ván|Lanjut bermain
 Chưa đủ điều kiện|Belum memenuhi syarat
-Hết suất|Sudah diambil semua
+Hết suất|Habis
 Tham gia|Ikut
 Bắt đầu #/#/#|Mulai #/#/#
 Bắt đầu #/#/# #:#|Mulai #/#/# #:#
@@ -837,14 +837,55 @@ Mật khẩu và tài khoản|Kata sandi dan akun
 Mật khẩu hiện tại|Kata sandi saat ini
 Mật khẩu mới|Kata sandi baru
 Đổi mật khẩu|Ganti kata sandi
-Đổi xong, các máy khác sẽ bị đăng xuất.|Perangkat lain akan dikeluarkan.
 Đã đổi mật khẩu.|Kata sandi diganti.
 Gõ mật khẩu để xóa tài khoản|Ketik kata sandi untuk menghapus akun
 Xóa là mất hết chip, điểm và tiến độ, không lấy lại được.|Semua chip, poin, dan kemajuan akan hilang dan tidak bisa dikembalikan.
 Xóa tài khoản|Hapus akun
 Đã xóa tài khoản.|Akun dihapus.
 Tên từ # ký tự, mật khẩu từ # ký tự.|Nama: # karakter atau lebih. Kata sandi: # atau lebih.
-Hãy nhớ mật khẩu: chưa có cách lấy lại.|Ingat kata sandimu: belum bisa dipulihkan.
+Mã khôi phục của bạn|Kode pemulihanmu
+Chỉ hiện một lần này.|Hanya ditampilkan sekali ini.
+Chép ra giấy và cất kỹ: quên mật khẩu thì dùng mã này để đặt lại.|Tulis di kertas dan simpan baik-baik: jika lupa kata sandi, gunakan kode ini untuk mengatur ulang.
+Đừng gửi cho ai.|Jangan kirim ke siapa pun.
+Lỡ mất mã thì tạo mã khác ở Tính năng, mục Mật khẩu và tài khoản.|Jika kode hilang, buat kode lain di Menu, bagian Kata sandi dan akun.
+Chép mã|Salin kode
+Tôi đã cất mã|Kode sudah kusimpan
+Máy này không cho chép tự động.|Perangkat ini tidak mengizinkan penyalinan otomatis.
+Mã đã được bôi đen, bạn tự chép nhé.|Kode sudah dipilih, silakan salin sendiri.
+Lấy lại mật khẩu|Pulihkan kata sandi
+Mã khôi phục|Kode pemulihan
+Đổi xong thì mọi máy đang đăng nhập bị thoát và bạn nhận một mã khôi phục mới.|Setelah diganti, semua perangkat yang masuk akan dikeluarkan dan kamu mendapat kode pemulihan baru.
+Mất cả mật khẩu lẫn mã khôi phục thì hiện chưa có cách lấy lại tài khoản.|Jika kata sandi dan kode pemulihan sama-sama hilang, saat ini belum ada cara untuk mendapatkan akun kembali.
+Đặt mật khẩu mới|Pasang kata sandi baru
+Quay lại đăng nhập|Kembali ke halaman masuk
+Không nhìn được hình|Tidak bisa melihat gambar
+Tạo xong sẽ hiện mã khôi phục đúng một lần: chép lại, quên mật khẩu thì dùng mã đó.|Setelah akun dibuat, kode pemulihan tampil hanya sekali: catat dan gunakan jika lupa kata sandi.
+Quên mật khẩu|Lupa kata sandi
+Gõ mật khẩu để tạo mã khôi phục|Ketik kata sandi untuk membuat kode pemulihan
+Mã khôi phục dùng để đặt lại mật khẩu khi quên.|Kode pemulihan dipakai untuk mengatur ulang kata sandi jika lupa.
+Tạo mã khôi phục|Buat kode pemulihan
+Mất kết nối nên chưa biết đã đổi xong chưa.|Koneksi terputus, jadi belum diketahui apakah penggantian berhasil.
+Thử đăng nhập bằng mật khẩu mới trước.|Coba masuk dengan kata sandi baru dulu.
+Đăng nhập bằng mật khẩu mới nhé.|Silakan masuk dengan kata sandi baru.
+Bạn không cần nhập mã.|Kamu tidak perlu memasukkan kode.
+Đợi # giây rồi bấm Tạo tài khoản, máy sẽ báo khi xong.|Tunggu # detik lalu ketuk Buat akun. Kamu akan diberi tahu saat waktunya selesai.
+Đã đợi xong.|Waktu tunggu selesai.
+Bấm Tạo tài khoản nhé.|Silakan ketuk Buat akun.
+Bạn đã có mã khôi phục.|Kamu sudah punya kode pemulihan.
+Tạo mã mới thì mã cũ hết hiệu lực.|Jika membuat kode baru, kode lama tidak berlaku lagi.
+Bạn chưa có mã khôi phục dùng được.|Kamu belum punya kode pemulihan yang berlaku.
+Đổi mật khẩu thì mã cũ cũng hết hiệu lực.|Jika kata sandi diganti, kode lama juga tidak berlaku lagi.
+Hãy tạo mã rồi cất kỹ.|Buat kode lalu simpan baik-baik.
+Đang có nhiều tài khoản mới được tạo nên cần thêm một bước.|Banyak akun baru sedang dibuat, jadi perlu satu langkah tambahan.
+Nhập mã trong hình rồi bấm lại.|Masukkan kode pada gambar lalu ketuk lagi.
+Lượt đợi đã hết hạn.|Waktu tunggumu sudah kedaluwarsa.
+Nhập mã trong hình, hoặc đợi lại từ đầu.|Masukkan kode pada gambar, atau tunggu lagi dari awal.
+Chưa đợi đủ thời gian.|Waktu tunggu belum cukup.
+Đợi thêm một chút rồi bấm lại.|Tunggu sebentar lagi lalu ketuk lagi.
+Cách đợi này đang hết lượt.|Jatah untuk cara menunggu ini sedang habis.
+Thử lại sau, nhờ người khác đọc giúp mã, hoặc liên hệ theo mục # của Điều khoản sử dụng.|Coba lagi nanti, minta orang lain membacakan kodenya, atau hubungi kami sesuai bagian # Ketentuan penggunaan.
+Không đặt lại được.|Kata sandi tidak bisa diatur ulang.
+Kiểm tra tên và mã khôi phục.|Periksa nama dan kode pemulihan.
 Chuyển tiến độ khách sang tài khoản này|Pindahkan kemajuan tamu ke akun ini
 Tiến độ khách vẫn giữ trên máy này, đăng xuất là thấy lại.|Kemajuan tamu tetap di perangkat ini; keluar untuk melihatnya lagi.
 Tạo tài khoản|Buat akun
@@ -1600,6 +1641,9 @@ Máy nghĩ nước bị gián đoạn. Ván vẫn giữ nguyên, thử lại sau
 Đang có quá nhiều ván cùng lúc. Đợi vài giây rồi thử lại.|Terlalu banyak ronde sekaligus. Tunggu beberapa detik lalu coba lagi.
 Máy đang nghĩ nước, đợi một chút.|Bot sedang berpikir, tunggu sebentar.
 Máy chủ đang tắt.|Server sedang dimatikan.
+Không cần mã trong hình nữa. Bấm Tạo tài khoản nhé.|Kode gambar tidak diperlukan lagi. Tekan Buat akun.
+Đổi xong, các máy khác sẽ bị đăng xuất và mã khôi phục cũ hết hiệu lực.|Setelah diganti, perangkat lain akan keluar dan kode pemulihan lama tidak berlaku.
+Đã đổi mật khẩu nên mã khôi phục cũ hết hiệu lực. Bấm Tạo mã khôi phục để lấy mã mới.|Kata sandi sudah diganti, jadi kode pemulihan lama tidak berlaku. Tekan Buat kode pemulihan untuk mendapat yang baru.
 Máy|Bot
 Máy #|Bot #
 Máy # +#|Bot # +#
@@ -1786,7 +1830,10 @@ Bắn|Tembak
 Số dư đã tới mức dừng, tự bắn đã tắt|Saldo mencapai batas berhenti, tembak otomatis mati
 : chọn số viên (mặc định #) và mức số dư để dừng, mỗi viên vẫn trừ chip như thường.|: pilih jumlah tembakan (bawaan #) dan saldo untuk berhenti; tiap tembakan tetap memakai chip.
 Xem ngay|Lihat sekarang
-Tạo xong sẽ hiện mã khôi phục một lần: chép lại để dùng khi quên mật khẩu.|Setelah akun dibuat, kode pemulihan tampil satu kali: catat untuk dipakai jika lupa kata sandi.
+Mất mã khôi phục: gửi yêu cầu hỗ trợ|Kode pemulihan hilang: kirim permintaan bantuan
+Tài khoản đang tạm khóa vì có người báo bị chiếm.|Akun ini dikunci sementara karena ada yang melaporkan akun diambil alih.
+Vào trang Quên mật khẩu: dùng mã phiếu để đặt mật khẩu mới.|Buka halaman Lupa kata sandi: gunakan kode tiket untuk memasang kata sandi baru.
+Nếu bạn không báo việc này, gửi yêu cầu hỗ trợ ở đó ngay.|Jika bukan kamu yang melapor, segera kirim permintaan bantuan di sana.
 Đua Thú|Balap Satwa
 Báo Đốm|Macan Tutul
 Ngựa Ô|Kuda Hitam
@@ -2327,7 +2374,6 @@ Bạn đã có món này rồi.|Kamu sudah punya barang ini.
 Món này đã phát hết mức.|Barang ini sudah habis dibagikan.
 Bạn còn chip ở bàn Casino Live.|Kamu masih punya chip di meja Casino Live.
 Mang chip về ví rồi xóa.|Pindahkan chip ke dompet, lalu hapus.
-Mật khẩu không đúng.|Kata sandi salah.
 Nhập tên tài khoản.|Masukkan nama akun.
 Tạm ngừng nhận cược để đối chiếu sổ chip.|Taruhan dijeda untuk mencocokkan buku chip.
 Ván đang dở vẫn chơi nốt được.|Ronde yang berjalan tetap bisa diselesaikan.
@@ -2345,4 +2391,12 @@ Phần kiểm lại không loại trừ được việc đó.|Pemeriksaan ulang 
 Đã mở hạt: kiểm được một phần|Seed dibuka: bisa diverifikasi sebagian
 Quá nhiều hạt trong một ván.|Terlalu banyak seed dalam satu ronde.
 Đợi ván sau.|Tunggu ronde berikutnya.
+Đây là trò chơi: chip trả về do máy chủ tạo ra theo bảng có sẵn, không có kinh doanh hay sinh lời nào đứng sau.|Ini permainan: chip yang dibayarkan dibuat oleh server menurut tabel yang sudah ditetapkan. Tidak ada usaha atau keuntungan nyata di baliknya.
+Ngoài đời không có khoản đầu tư nào chắc chắn lời. Ai hứa như vậy thì nên coi là lừa đảo.|Di dunia nyata tidak ada investasi yang pasti untung. Siapa pun yang menjanjikannya patut dianggap penipu.
+Nhiều hơn giá # chip chơi|Chip permainan di atas harga: #
+Ít hơn giá # chip chơi|Chip permainan di bawah harga: #
+Bằng đúng giá gói|Tepat sama dengan harga paket
+Gói này vừa đổi điều kiện. Xem lại rồi hãy đăng ký.|Ketentuan paket ini baru saja berubah. Periksa lagi sebelum mengambilnya.
+Trang đang mở là bản cũ. Tải lại trang rồi đăng ký lại.|Halaman yang terbuka sudah usang. Muat ulang, lalu ambil paketnya lagi.
+Hoa hồng chỉ là chip chơi, không đổi ra tiền.|Komisi hanya berupa chip permainan dan tidak bisa ditukar uang.
 `);

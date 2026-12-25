@@ -223,8 +223,8 @@ test('trang /toi: sua ket qua, tien tra hay no hu trong co so du lieu ma giu hat
   app.q('DELETE FROM choi_van').run();
   let r = await choi('lieng', { viec: 'mo', muc: 100 }); r = await choi('lieng', { viec: 'up', van: r.kq.live.van, buoc: r.kq.live.buoc }); assert.ok(r.kq.live.done);
   chu = await xem(); assert.match(chu, /Chưa tính lại được trò này/); assert.doesNotMatch(chu, KHOPL);
-  for (const tro of ['tienlen', 'demla', 'phom', 'lieng', 'luoi', 'mientay', 'khong-co', 'toString']) assert.equal(tinhLai({ ...bl(r.kq.live.van), tro }).tt, 'chua');
-  assert.deepEqual([...Object.keys(BUOC), 'dieu', 'tienlen', 'demla', 'phom', 'lieng'].sort(), Object.keys(NHIEU).sort(), 'tro moi thi them vao bai thu');
+  for (const tro of ['tienlen', 'demla', 'samloc', 'phom', 'lieng', 'luoi', 'mientay', 'khong-co', 'toString']) assert.equal(tinhLai({ ...bl(r.kq.live.van), tro }).tt, 'chua');
+  assert.deepEqual([...Object.keys(BUOC), 'dieu', 'tienlen', 'demla', 'samloc', 'phom', 'lieng'].sort(), Object.keys(NHIEU).sort(), 'tro moi thi them vao bai thu');
 });
 
 test('Casino Live: tinh lai tung ban theo muc luc mo van; chip le lam tron ngoai day so thi noi ro khoang; sua thi lo', () => {

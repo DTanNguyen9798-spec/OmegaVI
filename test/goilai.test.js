@@ -30,6 +30,7 @@ const THANG = {
   khobau: ['kbCash()', 'kbEnd(g, 1e6)', 'for (let i = 0; i < 25; i++) kbOpen(i)'],
   leothap: ['ltDung(g)', 'for (let i = 0; i < 5; i++) ltMo(g, i)'],
   tienlen: ['tlSettle(g)', 'tlAct(0, null)', 'tlAct(g.turn, g.hands[g.turn].slice(0, 1))'],
+  samloc: ['tlSettle(g)', 'tlAct(0, null)', 'smHoi(true)', 'smHoi(false)', 'tlAct(g.turn, g.hands[g.turn].slice(0, 1))'],
   demla: ['tlSettle(g)', 'tlAct(0, null)', 'tlAct(g.turn, g.hands[g.turn].slice(0, 1))'],
   phom: ['pmAfter({ p: 0, type: "out" })', 'pmOut()', 'pmMyTake(false)', 'pmMyTake(true)'],
 };
@@ -106,7 +107,7 @@ for (const [id, ham] of Object.entries(THANG)) test(`${id}: gọi thẳng hàm c
 });
 
 test('mở ván mới khi ván cũ còn dở: không trừ chip, không đè ván', () => {
-  for (const [id, mo] of [['phom', 'pmMo()'], ['tienlen', 'tlKieu = TL_THUONG; tlDeal()'], ['demla', 'tlKieu = TL_DEMLA; tlDeal()'], ['dieu', 'dvStart(100, 0)'], ['khobau', 'kbStart(100, 3)']]) {
+  for (const [id, mo] of [['phom', 'pmMo()'], ['tienlen', 'tlKieu = TL_THUONG; tlDeal()'], ['samloc', 'tlKieu = TL_SAMLOC; tlDeal()'], ['demla', 'tlKieu = TL_DEMLA; tlDeal()'], ['dieu', 'dvStart(100, 0)'], ['khobau', 'kbStart(100, 3)']]) {
     let g; for (let i = 0; i < 20 && !g; i++) { run(`moiVi(); ${mo}`); if (run(`dangDo('${id}')`)) g = run(`JSON.stringify(w.live.${id})`); } // Dem La co the toi trang ngay luc chia
     assert.ok(g, id); const v = run('xem()'); run(`${mo}; ${mo}`);
     assert.equal(run('xem()'), v, id); assert.equal(run(`JSON.stringify(w.live.${id})`), g, id);
@@ -168,7 +169,7 @@ function hopBam() {
     enter: (id, repeat, key = 'Enter') => phat('keydown', { isTrusted: true, repeat, key, target: dich(id) }),
   };
 }
-const NUT_MO = { taixiu: 'tai', baucua: 'shake', xocdia: 'shake', xidach: 'deal', caothap: 'start', hainhip: 'tai', thuyen: 'sail', lieng: 'deal', baicao: 'deal', poker: 'deal', pokerdoi: 'pdChia', leothap: 'ltGo', khobau: 'kbGo', dieu: 'dvFly', caothe: 'ctMua', ruong: 'act', thantai: 'act', khongoc: 'act', thabi: 'act', vongquay: 'vqQuay', loto: 'loDo', duathu: 'dtGo', sicbo: 'sbshake', keno: 'knspin', baccarat: 'bnGo', longho: 'bnGo', roulette: 'bnGo', phom: 'pm-deal', tienlen: 'tl-deal', demla: 'tl-deal', ...Object.fromEntries(Object.keys(NUT_QUAY).map(id => [id, 'act'])) };
+const NUT_MO = { taixiu: 'tai', baucua: 'shake', xocdia: 'shake', xidach: 'deal', caothap: 'start', hainhip: 'tai', thuyen: 'sail', lieng: 'deal', baicao: 'deal', poker: 'deal', pokerdoi: 'pdChia', leothap: 'ltGo', khobau: 'kbGo', dieu: 'dvFly', caothe: 'ctMua', ruong: 'act', thantai: 'act', khongoc: 'act', thabi: 'act', vongquay: 'vqQuay', loto: 'loDo', duathu: 'dtGo', sicbo: 'sbshake', keno: 'knspin', baccarat: 'bnGo', longho: 'bnGo', roulette: 'bnGo', phom: 'pm-deal', tienlen: 'tl-deal', samloc: 'tl-deal', demla: 'tl-deal', ...Object.fromEntries(Object.keys(NUT_QUAY).map(id => [id, 'act'])) };
 const CUA = { ...BAN, baucua: 'bets = { bau: 100 }', xocdia: 'xdBets = { chan: 100 }', duathu: 'dtBets = { [DT[0][0]]: 100 }' };
 
 for (const calm of [false, true]) test(`chốt chung, ${calm ? 'bật' : 'tắt'} Giảm chuyển động: cú bấm thứ hai trong 350 ms không đặt thêm`, () => {

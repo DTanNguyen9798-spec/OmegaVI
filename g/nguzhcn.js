@@ -141,7 +141,7 @@ Số ván|局数
 Thưởng|奖励
 Chưa đủ ván|继续玩
 Chưa đủ điều kiện|尚未达到条件
-Hết suất|已全部领取
+Hết suất|已无名额
 Tham gia|参加
 Bắt đầu #/#/#|开始于 #/#/#
 Bắt đầu #/#/# #:#|开始于 #/#/# #:#
@@ -837,14 +837,55 @@ Mật khẩu và tài khoản|密码与账户
 Mật khẩu hiện tại|当前密码
 Mật khẩu mới|新密码
 Đổi mật khẩu|修改密码
-Đổi xong, các máy khác sẽ bị đăng xuất.|其他设备将退出登录。
 Đã đổi mật khẩu.|密码已修改。
 Gõ mật khẩu để xóa tài khoản|输入密码以删除账户
 Xóa là mất hết chip, điểm và tiến độ, không lấy lại được.|所有筹码、积分和进度都会丢失，且无法恢复。
 Xóa tài khoản|删除账户
 Đã xóa tài khoản.|账户已删除。
 Tên từ # ký tự, mật khẩu từ # ký tự.|名称至少 # 个字符。密码至少 # 个字符。
-Hãy nhớ mật khẩu: chưa có cách lấy lại.|请记住密码:目前无法找回。
+Mã khôi phục của bạn|你的恢复码
+Chỉ hiện một lần này.|仅显示这一次。
+Chép ra giấy và cất kỹ: quên mật khẩu thì dùng mã này để đặt lại.|请抄在纸上并妥善保管：忘记密码时，用此码重设密码。
+Đừng gửi cho ai.|不要发给任何人。
+Lỡ mất mã thì tạo mã khác ở Tính năng, mục Mật khẩu và tài khoản.|如果丢失恢复码，可在“功能”的“密码与账户”中重新生成。
+Chép mã|复制恢复码
+Tôi đã cất mã|我已保存恢复码
+Máy này không cho chép tự động.|此设备不允许自动复制。
+Mã đã được bôi đen, bạn tự chép nhé.|恢复码已选中，请自行复制。
+Lấy lại mật khẩu|找回密码
+Mã khôi phục|恢复码
+Đổi xong thì mọi máy đang đăng nhập bị thoát và bạn nhận một mã khôi phục mới.|修改后，所有已登录的设备都会退出登录，你会得到一个新的恢复码。
+Mất cả mật khẩu lẫn mã khôi phục thì hiện chưa có cách lấy lại tài khoản.|如果密码和恢复码都丢失，目前没有办法找回账户。
+Đặt mật khẩu mới|设置新密码
+Quay lại đăng nhập|返回登录
+Không nhìn được hình|看不到图片
+Tạo xong sẽ hiện mã khôi phục đúng một lần: chép lại, quên mật khẩu thì dùng mã đó.|注册完成后，恢复码只显示一次：请抄下来，忘记密码时使用。
+Quên mật khẩu|忘记密码
+Gõ mật khẩu để tạo mã khôi phục|输入密码以生成恢复码
+Mã khôi phục dùng để đặt lại mật khẩu khi quên.|恢复码用于在忘记密码时重设密码。
+Tạo mã khôi phục|生成恢复码
+Mất kết nối nên chưa biết đã đổi xong chưa.|连接已断开，无法确定是否修改成功。
+Thử đăng nhập bằng mật khẩu mới trước.|请先尝试用新密码登录。
+Đăng nhập bằng mật khẩu mới nhé.|请用新密码登录。
+Bạn không cần nhập mã.|你不需要输入验证码。
+Đợi # giây rồi bấm Tạo tài khoản, máy sẽ báo khi xong.|等待 # 秒后点击“创建账号”，时间到了会提示你。
+Đã đợi xong.|等待已完成。
+Bấm Tạo tài khoản nhé.|请点击“创建账号”。
+Bạn đã có mã khôi phục.|你已有恢复码。
+Tạo mã mới thì mã cũ hết hiệu lực.|生成新恢复码后，旧恢复码将失效。
+Bạn chưa có mã khôi phục dùng được.|你没有可用的恢复码。
+Đổi mật khẩu thì mã cũ cũng hết hiệu lực.|修改密码后，旧恢复码也会失效。
+Hãy tạo mã rồi cất kỹ.|请生成恢复码并妥善保管。
+Đang có nhiều tài khoản mới được tạo nên cần thêm một bước.|目前有大量新账号正在注册，因此需要多一个步骤。
+Nhập mã trong hình rồi bấm lại.|请输入图中的验证码，然后再点一次。
+Lượt đợi đã hết hạn.|你的等待已过期。
+Nhập mã trong hình, hoặc đợi lại từ đầu.|请输入图中的验证码，或重新开始等待。
+Chưa đợi đủ thời gian.|等待时间还不够。
+Đợi thêm một chút rồi bấm lại.|请再等一会儿，然后重试。
+Cách đợi này đang hết lượt.|等待方式的次数目前已用完。
+Thử lại sau, nhờ người khác đọc giúp mã, hoặc liên hệ theo mục # của Điều khoản sử dụng.|请稍后再试，请别人帮你读出验证码，或按使用条款第 # 条联系我们。
+Không đặt lại được.|无法重设密码。
+Kiểm tra tên và mã khôi phục.|请检查名称和恢复码。
 Chuyển tiến độ khách sang tài khoản này|将游客进度转到此账号
 Tiến độ khách vẫn giữ trên máy này, đăng xuất là thấy lại.|游客进度保留在本设备上;退出登录即可再次看到。
 Tạo tài khoản|创建账号
@@ -1234,7 +1275,7 @@ Tầng # (F#)|第 # 层（F#）
 F# hoạt động|活跃 F#
 Doanh số nhóm|团队业绩
 cần # F# hoạt động (còn thiếu #) và doanh số nhóm # (còn thiếu #).|还需 # 名活跃 F#（还差 #）和团队业绩 #（还差 #）。
-F# hoạt động là F# cược hợp lệ từ # chip.|活跃 F# 指有效投注达 # 筹码以上的 F#。
+F# hoạt động là F# cược hợp lệ từ # chip.|活跃 F# 指 F# 中有效投注达 # 筹码以上的人。
 Bạn đang ở cấp cao nhất.|你已是最高等级。
 Cược hợp lệ # ngày|# 天有效投注
 Chưa có ai nhập mã của bạn.|还没有人使用你的邀请码。
@@ -1337,7 +1378,7 @@ Quyền lợi|权益
 Hoa hồng trên cược|投注佣金
 Hoa hồng trên chip quà|赠送筹码佣金
 Không có hoa hồng trên cược|无投注佣金
-Thưởng quản lý #% hoa hồng của F#|管理奖励：你的 F# 佣金的 #%
+Thưởng quản lý #% hoa hồng của F#|管理奖励：#%（按你的 F# 佣金计）
 F# hoạt động là F# cược hợp lệ từ # chip trong # ngày.|活跃 F# 是指 F# 有效投注至少 # 筹码（# 天内）。
 Lên cấp ngay khi đủ. Không còn đủ thì được giữ # ngày rồi xuống một bậc.|达到条件即升级。若不再达标，等级保留 # 天，之后降一级。
 Thưởng doanh số F# trong tháng, cấp nào cũng được|F# 月度业绩奖励（所有等级）
@@ -1600,6 +1641,9 @@ Máy nghĩ nước bị gián đoạn. Ván vẫn giữ nguyên, thử lại sau
 Đang có quá nhiều ván cùng lúc. Đợi vài giây rồi thử lại.|同时进行的牌局过多，请等几秒再试。
 Máy đang nghĩ nước, đợi một chút.|电脑正在思考，请稍候。
 Máy chủ đang tắt.|服务器正在关闭。
+Không cần mã trong hình nữa. Bấm Tạo tài khoản nhé.|不再需要图中验证码。请点击创建账号。
+Đổi xong, các máy khác sẽ bị đăng xuất và mã khôi phục cũ hết hiệu lực.|更改后，其他设备会被登出，旧恢复码失效。
+Đã đổi mật khẩu nên mã khôi phục cũ hết hiệu lực. Bấm Tạo mã khôi phục để lấy mã mới.|密码已更改，旧恢复码已失效。请点击创建恢复码获取新的。
 Máy|电脑
 Máy #|机器人#
 Máy # +#|机器人# +#
@@ -1786,7 +1830,10 @@ Bắn|发射
 Số dư đã tới mức dừng, tự bắn đã tắt|余额已到停止线,自动射击已关闭
 : chọn số viên (mặc định #) và mức số dư để dừng, mỗi viên vẫn trừ chip như thường.|:选择发数(默认 #)和停止余额;每发仍照常扣筹码。
 Xem ngay|立即查看
-Tạo xong sẽ hiện mã khôi phục một lần: chép lại để dùng khi quên mật khẩu.|注册完成后恢复码只显示一次:请抄下来,忘记密码时使用。
+Mất mã khôi phục: gửi yêu cầu hỗ trợ|恢复码丢失：提交支持请求
+Tài khoản đang tạm khóa vì có người báo bị chiếm.|有人报告此账户被盗，因此账户已暂时锁定。
+Vào trang Quên mật khẩu: dùng mã phiếu để đặt mật khẩu mới.|请前往“忘记密码”页面：用工单码设置新密码。
+Nếu bạn không báo việc này, gửi yêu cầu hỗ trợ ở đó ngay.|如果不是你报告的，请立即在那里提交支持请求。
 Đua Thú|猛兽竞速
 Báo Đốm|斑点豹
 Ngựa Ô|黑骏马
@@ -2327,7 +2374,6 @@ Bạn đã có món này rồi.|你已经拥有该物品。
 Món này đã phát hết mức.|该物品已发放完毕。
 Bạn còn chip ở bàn Casino Live.|你在真人赌场桌上还有筹码。
 Mang chip về ví rồi xóa.|请先将筹码转回钱包再删除。
-Mật khẩu không đúng.|密码错误。
 Nhập tên tài khoản.|请输入账户名。
 Tạm ngừng nhận cược để đối chiếu sổ chip.|暂停投注，正在核对筹码账目。
 Ván đang dở vẫn chơi nốt được.|进行中的牌局仍可打完。
@@ -2345,4 +2391,12 @@ Phần kiểm lại không loại trừ được việc đó.|重新验证无法
 Đã mở hạt: kiểm được một phần|种子已公开：可部分验证
 Quá nhiều hạt trong một ván.|一局中的种子过多。
 Đợi ván sau.|请等下一局。
+Đây là trò chơi: chip trả về do máy chủ tạo ra theo bảng có sẵn, không có kinh doanh hay sinh lời nào đứng sau.|这是游戏：返还的筹码由服务器按既定表格生成，背后没有任何经营或盈利。
+Ngoài đời không có khoản đầu tư nào chắc chắn lời. Ai hứa như vậy thì nên coi là lừa đảo.|现实中没有任何稳赚不赔的投资。凡是这样承诺的人，都应视为诈骗。
+Nhiều hơn giá # chip chơi|高于价格的游戏筹码：#
+Ít hơn giá # chip chơi|低于价格的游戏筹码：#
+Bằng đúng giá gói|与套餐价格相同
+Gói này vừa đổi điều kiện. Xem lại rồi hãy đăng ký.|此套餐的条件刚刚变更。请重新查看后再订购。
+Trang đang mở là bản cũ. Tải lại trang rồi đăng ký lại.|当前打开的页面是旧版本。请重新加载后再次订购。
+Hoa hồng chỉ là chip chơi, không đổi ra tiền.|佣金只是游戏筹码，不可兑换现金。
 `);

@@ -2,7 +2,7 @@
 // Khach chua dang nhap khong co vi o may chu nen van choi nhu cu.
 (() => {
   // Cac tro may chu dang rut (test/choi.test.js doi chieu voi choi.js): g/bay.js dua vao de ghi luat
-  window.choiTro = ['taixiu', 'baucua', 'xocdia', 'longho', 'baccarat', 'sicbo', 'roulette', 'keno', 'poker', 'thabi', 'denlong', 'trungthu', 'caoboi', 'movang', 'rongbien', 'xuongkeo', 'ruong', 'baicao', 'lieng', 'vongquay', 'loto', 'duathu', 'thantai', 'khongoc', 'vuontrai', 'caothe', 'xidach', 'caothap', 'hainhip', 'thuyen', 'khobau', 'pokerdoi', 'leothap', 'dieu', 'luoi', 'longcung', 'bangcuc', 'mientay', 'vucsau', 'tienlen', 'demla', 'phom'];
+  window.choiTro = ['taixiu', 'baucua', 'xocdia', 'longho', 'baccarat', 'sicbo', 'roulette', 'keno', 'poker', 'thabi', 'denlong', 'trungthu', 'caoboi', 'movang', 'rongbien', 'xuongkeo', 'ruong', 'baicao', 'lieng', 'vongquay', 'loto', 'duathu', 'thantai', 'khongoc', 'vuontrai', 'caothe', 'xidach', 'caothap', 'hainhip', 'thuyen', 'khobau', 'pokerdoi', 'leothap', 'dieu', 'luoi', 'longcung', 'bangcuc', 'mientay', 'vucsau', 'tienlen', 'samloc', 'demla', 'phom'];
   let dang = ''; // tro dang cho may chu: chan bam hai lan va doi cua giua chung
   const khoa = tro => { if (dang === tro) document.querySelectorAll('#body button').forEach(b => { b.disabled = true; }); };
   const cong = o => Object.values(o).reduce((a, b) => a + b, 0);
@@ -164,7 +164,7 @@
     try { r = await window.choiMayChu.dat(tro, { viec, ...(viec === 'mo' ? hien(tro) : cu), ...them }); } finally { dang = ''; }
     if (r.ok) { document.dispatchEvent(new CustomEvent('devVan', { detail: { tro, kb: r.kb } })); save(); }
     if (r.ok && !r.kq.lai && w.live[tro]?.done) ghi?.(w.live[tro]);
-    if (!$('dlg').open || !$('dlg').classList.contains('g-' + tro) || (tro === 'tienlen' && $('dlg').classList.contains('g-demla'))) return; // da roi tro: chip van dung, khong dien lai
+    if (!$('dlg').open || !$('dlg').classList.contains('g-' + tro) || (tro === 'tienlen' && ['g-demla', 'g-samloc'].some(c => $('dlg').classList.contains(c)))) return; // da roi tro: chip van dung, khong dien lai
     if (!r.ok) return PLAY[tro](r.thieu ? need : r.error);
     if (r.kq.lai) return PLAY[tro](); // van da doi o noi khac: ve lai theo may chu
     dien(w.live[tro], r, truoc);
@@ -258,9 +258,10 @@
   // Bai doi khang (Tien Len, Dem La, Phom): man choi tu ve lai nhieu lan nen thay thang cac ham chia, danh. Cau tra loi kem cac nuoc cua may de dien tung nuoc
   const giu = tro => window.choiMayChu?.co() && !(w.live[tro] && !w.live[tro].done && !w.live[tro].may);
   const dienBai = (tro, nhan) => (g, r) => r.kq.di ? nhan(r.kq.di, w.chip - r.tra - (r.hu || 0)) : PLAY[tro]();
-  const gocBai = { tlDeal, tlAct, pmMo, pmOut, pmMyTake };
+  const gocBai = { tlDeal, tlAct, smHoi, pmMo, pmOut, pmMyTake };
   tlDeal = () => { const k = tlKieu.khoa; return giu(k) ? buoc(k, 'mo', { muc: stake }, muc() < Infinity && tlKieu.coc() || Infinity, dienBai(k, tlNhan)) : gocBai.tlDeal(); };
   tlAct = (p, la) => { const k = tlKieu.khoa; if (!giu(k)) return gocBai.tlAct(p, la); if (!p && !tlPhat) return buoc(k, la ? 'danh' : 'bo', la ? { la } : {}, 0, dienBai(k, tlNhan)); };
+  smHoi = bao => { if (!giu('samloc')) return gocBai.smHoi(bao); if (!tlPhat) return buoc('samloc', bao ? 'bao' : 'khong', {}, 0, dienBai('samloc', tlNhan)); };
   pmMo = () => giu('phom') ? buoc('phom', 'mo', { muc: stake }, muc(), dienBai('phom', pmNhan)) : gocBai.pmMo();
   const pmGui = (ten, viec, them) => (...a) => { if (!giu('phom')) return gocBai[ten](...a); if (!pmPhat) return buoc('phom', viec(...a), them(), 0, dienBai('phom', pmNhan)); };
   pmOut = pmGui('pmOut', () => 'danh', () => ({ la: pmSel }));
@@ -273,7 +274,7 @@
     if (!w.live[tro]?.nghi) { lanMay = 0; return; }
     henMay = setTimeout(() => { if ($('dlg').open && $('dlg').classList.contains('g-' + tro) && w.live[tro]?.nghi && giu(tro)) buoc(tro, 'may', {}, 0, () => PLAY[tro]()); }, lanMay++ && Math.min(15000, 1000 * 2 ** lanMay));
   };
-  for (const tro of ['tienlen', 'demla', 'phom']) { const goc = PLAY[tro]; PLAY[tro] = (...a) => { goc(...a); hoiMay(tro); }; }
+  for (const tro of ['tienlen', 'samloc', 'demla', 'phom']) { const goc = PLAY[tro]; PLAY[tro] = (...a) => { goc(...a); hoiMay(tro); }; }
 
   // Ghe quan tri ngoi (dev/ban.js) lam van dung lai o luot may: goi khi may chu bao di tiep duoc
   window.choiMayTiep = tro => { const g = w.live[tro]; if (g?.may && !g.done && g.turn && !tlPhat && !pmPhat) return buoc(tro, 'may', {}, 0, dienBai(tro, tro === 'phom' ? pmNhan : tlNhan)); };

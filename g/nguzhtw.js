@@ -141,7 +141,7 @@ Số ván|局數
 Thưởng|獎勵
 Chưa đủ ván|繼續玩
 Chưa đủ điều kiện|尚未達到條件
-Hết suất|已全部領取
+Hết suất|已無名額
 Tham gia|參加
 Bắt đầu #/#/#|開始於 #/#/#
 Bắt đầu #/#/# #:#|開始於 #/#/# #:#
@@ -837,14 +837,55 @@ Mật khẩu và tài khoản|密碼與賬戶
 Mật khẩu hiện tại|當前密碼
 Mật khẩu mới|新密碼
 Đổi mật khẩu|修改密碼
-Đổi xong, các máy khác sẽ bị đăng xuất.|其他裝置將退出登入。
 Đã đổi mật khẩu.|密碼已修改。
 Gõ mật khẩu để xóa tài khoản|輸入密碼以刪除賬戶
 Xóa là mất hết chip, điểm và tiến độ, không lấy lại được.|所有籌碼、積分和進度都會丟失，且無法恢復。
 Xóa tài khoản|刪除賬戶
 Đã xóa tài khoản.|賬戶已刪除。
 Tên từ # ký tự, mật khẩu từ # ký tự.|名稱至少 # 個字元。密碼至少 # 個字元。
-Hãy nhớ mật khẩu: chưa có cách lấy lại.|請記住密碼:目前無法找回。
+Mã khôi phục của bạn|你的復原碼
+Chỉ hiện một lần này.|僅顯示這一次。
+Chép ra giấy và cất kỹ: quên mật khẩu thì dùng mã này để đặt lại.|請抄在紙上並妥善保管：忘記密碼時，用此碼重設密碼。
+Đừng gửi cho ai.|不要傳給任何人。
+Lỡ mất mã thì tạo mã khác ở Tính năng, mục Mật khẩu và tài khoản.|如果遺失復原碼，可在「功能」的「密碼與賬戶」中重新產生。
+Chép mã|複製復原碼
+Tôi đã cất mã|我已保存復原碼
+Máy này không cho chép tự động.|此裝置不允許自動複製。
+Mã đã được bôi đen, bạn tự chép nhé.|復原碼已選取，請自行複製。
+Lấy lại mật khẩu|找回密碼
+Mã khôi phục|復原碼
+Đổi xong thì mọi máy đang đăng nhập bị thoát và bạn nhận một mã khôi phục mới.|修改後，所有已登入的裝置都會登出，你會得到一個新的復原碼。
+Mất cả mật khẩu lẫn mã khôi phục thì hiện chưa có cách lấy lại tài khoản.|如果密碼和復原碼都遺失，目前沒有辦法找回賬戶。
+Đặt mật khẩu mới|設定新密碼
+Quay lại đăng nhập|返回登入
+Không nhìn được hình|看不到圖片
+Tạo xong sẽ hiện mã khôi phục đúng một lần: chép lại, quên mật khẩu thì dùng mã đó.|註冊完成後，復原碼只顯示一次：請抄下來，忘記密碼時使用。
+Quên mật khẩu|忘記密碼
+Gõ mật khẩu để tạo mã khôi phục|輸入密碼以產生復原碼
+Mã khôi phục dùng để đặt lại mật khẩu khi quên.|復原碼用於在忘記密碼時重設密碼。
+Tạo mã khôi phục|產生復原碼
+Mất kết nối nên chưa biết đã đổi xong chưa.|連線已中斷，無法確定是否修改成功。
+Thử đăng nhập bằng mật khẩu mới trước.|請先嘗試用新密碼登入。
+Đăng nhập bằng mật khẩu mới nhé.|請用新密碼登入。
+Bạn không cần nhập mã.|你不需要輸入驗證碼。
+Đợi # giây rồi bấm Tạo tài khoản, máy sẽ báo khi xong.|等待 # 秒後點擊「建立賬號」，時間到了會提示你。
+Đã đợi xong.|等待已完成。
+Bấm Tạo tài khoản nhé.|請點擊「建立賬號」。
+Bạn đã có mã khôi phục.|你已有復原碼。
+Tạo mã mới thì mã cũ hết hiệu lực.|產生新復原碼後，舊復原碼將失效。
+Bạn chưa có mã khôi phục dùng được.|你沒有可用的復原碼。
+Đổi mật khẩu thì mã cũ cũng hết hiệu lực.|修改密碼後，舊復原碼也會失效。
+Hãy tạo mã rồi cất kỹ.|請產生復原碼並妥善保管。
+Đang có nhiều tài khoản mới được tạo nên cần thêm một bước.|目前有大量新賬號正在註冊，因此需要多一個步驟。
+Nhập mã trong hình rồi bấm lại.|請輸入圖中的驗證碼，然後再點一次。
+Lượt đợi đã hết hạn.|你的等待已過期。
+Nhập mã trong hình, hoặc đợi lại từ đầu.|請輸入圖中的驗證碼，或重新開始等待。
+Chưa đợi đủ thời gian.|等待時間還不夠。
+Đợi thêm một chút rồi bấm lại.|請再等一會兒，然後重試。
+Cách đợi này đang hết lượt.|等待方式的次數目前已用完。
+Thử lại sau, nhờ người khác đọc giúp mã, hoặc liên hệ theo mục # của Điều khoản sử dụng.|請稍後再試，請別人幫你讀出驗證碼，或依使用條款第 # 條聯絡我們。
+Không đặt lại được.|無法重設密碼。
+Kiểm tra tên và mã khôi phục.|請檢查名稱和復原碼。
 Chuyển tiến độ khách sang tài khoản này|將遊客進度轉到此賬號
 Tiến độ khách vẫn giữ trên máy này, đăng xuất là thấy lại.|遊客進度保留在本裝置上;退出登入即可再次看到。
 Tạo tài khoản|建立賬號
@@ -1234,7 +1275,7 @@ Tầng # (F#)|第 # 層（F#）
 F# hoạt động|活躍 F#
 Doanh số nhóm|團隊業績
 cần # F# hoạt động (còn thiếu #) và doanh số nhóm # (còn thiếu #).|還需 # 名活躍 F#（還差 #）和團隊業績 #（還差 #）。
-F# hoạt động là F# cược hợp lệ từ # chip.|活躍 F# 指有效投注達 # 籌碼以上的 F#。
+F# hoạt động là F# cược hợp lệ từ # chip.|活躍 F# 指 F# 中有效投注達 # 籌碼以上的人。
 Bạn đang ở cấp cao nhất.|你已是最高等級。
 Cược hợp lệ # ngày|# 天有效投注
 Chưa có ai nhập mã của bạn.|還沒有人使用你的邀請碼。
@@ -1337,7 +1378,7 @@ Quyền lợi|權益
 Hoa hồng trên cược|投注佣金
 Hoa hồng trên chip quà|贈送籌碼佣金
 Không có hoa hồng trên cược|無投注佣金
-Thưởng quản lý #% hoa hồng của F#|管理獎勵：你的 F# 佣金的 #%
+Thưởng quản lý #% hoa hồng của F#|管理獎勵：#%（按你的 F# 佣金計）
 F# hoạt động là F# cược hợp lệ từ # chip trong # ngày.|活躍 F# 是指 F# 有效投注至少 # 籌碼（# 天內）。
 Lên cấp ngay khi đủ. Không còn đủ thì được giữ # ngày rồi xuống một bậc.|達到條件即升級。若不再達標，等級保留 # 天，之後降一級。
 Thưởng doanh số F# trong tháng, cấp nào cũng được|F# 月度業績獎勵（所有等級）
@@ -1600,6 +1641,9 @@ Máy nghĩ nước bị gián đoạn. Ván vẫn giữ nguyên, thử lại sau
 Đang có quá nhiều ván cùng lúc. Đợi vài giây rồi thử lại.|同時進行的牌局過多，請等幾秒再試。
 Máy đang nghĩ nước, đợi một chút.|電腦正在思考，請稍候。
 Máy chủ đang tắt.|伺服器正在關閉。
+Không cần mã trong hình nữa. Bấm Tạo tài khoản nhé.|不再需要圖中驗證碼。請點擊建立帳號。
+Đổi xong, các máy khác sẽ bị đăng xuất và mã khôi phục cũ hết hiệu lực.|更改後，其他裝置會被登出，舊復原碼失效。
+Đã đổi mật khẩu nên mã khôi phục cũ hết hiệu lực. Bấm Tạo mã khôi phục để lấy mã mới.|密碼已更改，舊復原碼已失效。請點擊建立復原碼取得新的。
 Máy|電腦
 Máy #|電腦#
 Máy # +#|電腦# +#
@@ -1786,7 +1830,10 @@ Bắn|發射
 Số dư đã tới mức dừng, tự bắn đã tắt|餘額已到停止線,自動射擊已關閉
 : chọn số viên (mặc định #) và mức số dư để dừng, mỗi viên vẫn trừ chip như thường.|:選擇發數(預設 #)和停止餘額;每發仍照常扣籌碼。
 Xem ngay|立即查看
-Tạo xong sẽ hiện mã khôi phục một lần: chép lại để dùng khi quên mật khẩu.|註冊完成後復原碼只顯示一次:請抄下來,忘記密碼時使用。
+Mất mã khôi phục: gửi yêu cầu hỗ trợ|復原碼遺失：提交支援請求
+Tài khoản đang tạm khóa vì có người báo bị chiếm.|有人回報此賬戶遭盜用，因此賬戶已暫時鎖定。
+Vào trang Quên mật khẩu: dùng mã phiếu để đặt mật khẩu mới.|請前往「忘記密碼」頁面：用工單碼設定新密碼。
+Nếu bạn không báo việc này, gửi yêu cầu hỗ trợ ở đó ngay.|如果不是你回報的，請立即在那裡提交支援請求。
 Đua Thú|猛獸競速
 Báo Đốm|斑點豹
 Ngựa Ô|黑駿馬
@@ -2327,7 +2374,6 @@ Bạn đã có món này rồi.|你已經擁有此物品。
 Món này đã phát hết mức.|此物品已發放完畢。
 Bạn còn chip ở bàn Casino Live.|你在真人娛樂桌上還有籌碼。
 Mang chip về ví rồi xóa.|請先將籌碼轉回錢包再刪除。
-Mật khẩu không đúng.|密碼錯誤。
 Nhập tên tài khoản.|請輸入帳戶名稱。
 Tạm ngừng nhận cược để đối chiếu sổ chip.|暫停投注，正在核對籌碼帳目。
 Ván đang dở vẫn chơi nốt được.|進行中的牌局仍可打完。
@@ -2345,4 +2391,12 @@ Phần kiểm lại không loại trừ được việc đó.|重新驗證無法
 Đã mở hạt: kiểm được một phần|種子已公開：可部分驗證
 Quá nhiều hạt trong một ván.|一局中的種子過多。
 Đợi ván sau.|請等下一局。
+Đây là trò chơi: chip trả về do máy chủ tạo ra theo bảng có sẵn, không có kinh doanh hay sinh lời nào đứng sau.|這是遊戲：返還的籌碼由伺服器按既定表格產生，背後沒有任何經營或獲利。
+Ngoài đời không có khoản đầu tư nào chắc chắn lời. Ai hứa như vậy thì nên coi là lừa đảo.|現實中沒有任何穩賺不賠的投資。凡是這樣承諾的人，都應視為詐騙。
+Nhiều hơn giá # chip chơi|高於價格的遊戲籌碼：#
+Ít hơn giá # chip chơi|低於價格的遊戲籌碼：#
+Bằng đúng giá gói|與套餐價格相同
+Gói này vừa đổi điều kiện. Xem lại rồi hãy đăng ký.|此套餐的條件剛剛變更。請重新查看後再訂購。
+Trang đang mở là bản cũ. Tải lại trang rồi đăng ký lại.|目前開啟的頁面是舊版本。請重新載入後再次訂購。
+Hoa hồng chỉ là chip chơi, không đổi ra tiền.|佣金只是遊戲籌碼，不可兌換現金。
 `);

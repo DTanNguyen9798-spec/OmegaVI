@@ -3,7 +3,7 @@
 // Da dang nhap thi van do may chu giu (g/choi.js): bai, lenh ep, luot quan tri deu xu ly o may chu; o day chi gui nhip, ve nhan va bao di tiep.
 // Phan con lai cua tep la cho khach, van con o trinh duyet. Khong sua ma tro: chi boc cac ham toan cuc. Van bi ep danh dau g.devEp de phan hoc cua may bo qua.
 (() => {
-  const B = DEV_BAN, goc = { tlNew, tlRun, pmDeal, pmDraw, pmTake, pmMyTake, pdRut, tlKet };
+  const B = DEV_BAN, goc = { tlNew, smNew, tlRun, pmDeal, pmDraw, pmTake, pmMyTake, pdRut, tlKet };
   const may = (() => { try { let m = sessionStorage.getItem('devBanMa'); if (!m) sessionStorage.setItem('devBanMa', m = Math.random().toString(36).slice(2, 10)); return m; } catch { return Math.random().toString(36).slice(2, 10); } })();
   let ghe = {}, gheTro = null; // ghe quan tri dang giu cua tro dang mo
   let cho = 20000, doi = null; // doi: { khoa, han } cua luot dang cho quan tri
@@ -42,6 +42,11 @@
     if (moi) g.devEp = true;
     return g;
   };
+  smNew = (bet, dau, cards, ...muoi) => {
+    const moi = xep('samloc', cards.map(tlPair)), g = goc.smNew(bet, dau, moi ? moi.map(tlCode) : cards, ...muoi);
+    if (moi) g.devEp = true;
+    return g;
+  };
   // Bang ket van xep nguoi thang len dau: bo nhan "May" o dung dong cua ghe quan tri tu danh
   tlKet = g => {
     const thuTu = [g.win, ...[0, 1, 2, 3].filter(p => p !== g.win)];
@@ -73,9 +78,9 @@
   tlRun = them => {
     const g = tlState(), tro = tlKieu.khoa;
     if (g?.may && !tlPhat) return clearTimeout(tlT); // dang doi ghe quan tri: nhip se goi di tiep
-    if (!g || g.done || g.turn === 0 || !tuDanh(tro, g.turn)) return goc.tlRun(them);
+    if (!g || g.done || g.turn === 0 || g.hoi || !tuDanh(tro, g.turn)) return goc.tlRun(them); // hoi: Sam Loc hoi bao Sam, may tra loi
     clearTimeout(tlT);
-    tlT = hen(`${tro}|${maTl(g)}`, () => { if ($('dlg').open && tlState() === g && !g.done) tlAct(g.turn, tlMayDi(g, g.turn)); });
+    tlT = hen(`${tro}|${maTl(g)}`, () => { if ($('dlg').open && tlState() === g && !g.done) tlKieu.may(g); });
   };
   function mayPhom(g) { const act = pmBotStep(g); window.sfx?.(act.type === 'out' ? act.lay ? 'meld' : 'place' : act.type, act.p); pmAfter(act); }
   pmDraw = fx => {
@@ -103,7 +108,7 @@
     const g = tlState();
     if (!g || g.done || tlKieu.khoa !== tro || g.turn !== n.ghe || maTl(g) !== n.ma) return;
     const la = n.viec === 'bo' ? null : n.la.map(tlCode);
-    if (!tlApply(structuredClone(g), n.ghe, la)) return void (loi = 'Nước đó không hợp lệ theo luật');
+    if (!tlKieu.danh(structuredClone(g), n.ghe, la)) return void (loi = 'Nước đó không hợp lệ theo luật');
     loi = ''; clearTimeout(tlT); tlAct(n.ghe, la);
   }
 
@@ -181,7 +186,7 @@
   function trangThai(tro) {
     if (mc(tro)) return {}; // may chu tu doc van
     const g = w.live[tro], o = { ep: !!(g?.devEp ?? epLuot[tro]), loi, xong: true, bai: [] };
-    if (tro === 'tienlen' || tro === 'demla') {
+    if (tro === 'tienlen' || tro === 'demla' || tro === 'samloc') {
       if (!g?.hands) return o;
       const la = l => l.map(tlPair);
       Object.assign(o, { xong: g.done, bai: g.hands.map(la), giua: g.table ? la(g.table) : [], luot: g.turn, ma: maTl(g), boLuot: g.passed, noi: g.say || '', phaiBaBich: g.must });

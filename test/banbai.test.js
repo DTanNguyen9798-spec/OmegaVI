@@ -57,14 +57,17 @@ test('tu chon la: dung ghe, dung cho; tu choi khi khong the', () => {
   assert.deepEqual(lg.me, bon[0].la); assert.deepEqual(lg.tay[0][0], [2, 0]); assert.deepEqual(lg.tay[2].slice(0, 2), bon[3].la); assert.ok([lg.me, ...lg.tay].every(h => h.length === 3));
   assert.match(B.chonBai('lieng', { 1: { la: [[2, 0], [3, 0], [4, 0], [5, 0]] } }).loi, /từ 1 đến 3 lá/);
   const tay = [[14, 3], [13, 2], [2, 0]];
-  for (const tro of ['tienlen', 'xidach', 'baicao', 'poker', 'pokerdoi']) {
+  for (const mau of Object.keys(B.TRO.samloc.mau)) { // Sam Loc: ghe may dung mau, moi ghe 10 la lien tiep
+    const r = B.chonBai('samloc', { 2: { mau } }), d = B.chia('samloc', r.ghe, BO()); du52(d); const k = l => l.map(String); assert.ok(r.ghe[2].every(c => k(d.slice(20, 30)).includes(String(c))), mau);
+  }
+  for (const tro of ['tienlen', 'samloc', 'xidach', 'baicao', 'poker', 'pokerdoi']) {
     const l = tay.slice(0, B.TRO[tro].la[0]), r = B.chonBai(tro, { 0: { la: l } }), d = B.chia(tro, r.ghe, BO());
     const cua = tro === 'xidach' ? [d[51], d[50]] : tro === 'baicao' ? [d[51], d[49], d[47]] : d.slice(0, l.length);
     assert.deepEqual(cua, l, tro); du52(d);
   }
   const hai = B.chonBai('tienlen', { 1: { mau: '3heo' }, 2: { mau: '3heo' } }); assert.match(hai.loi, /không đủ lá/);
   for (const yc of [{ 1: { mau: '3heo' }, 2: { mau: '4heo' } }, { 1: { la: [[5, 0]] }, 2: { la: [[5, 0]] } }, { 1: { la: [[5, 0], [5, 0]] } }, { 0: { mau: '3heo' } }, { 4: { la: [[5, 0]] } }, { 1: { mau: 'constructor' } }, { 1: { la: [[15, 0]] } }, {}]) assert.ok(B.chonBai('tienlen', yc).loi, JSON.stringify(yc));
-  assert.ok(B.chonBai('samloc', { 1: { la: [[5, 0]] } }).loi); assert.ok(B.chonBai('toString', { 1: {} }).loi);
+  assert.ok(B.chonBai('toString', { 1: {} }).loi);
   const noc = [[3, 0], [4, 0], [5, 0], [6, 0]];
   assert.deepEqual(B.dayLen(noc, [[4, 0], [3, 0], [9, 0]]), [[9, 0]]); assert.deepEqual([noc.pop(), noc.pop()], [[4, 0], [3, 0]]);
 });
@@ -183,7 +186,7 @@ function sanh() {
     const w = { chip: 1e6, live: {}, log: [], prog: {}, played: 0, calm: true };
     function rnd(n) { return crypto.getRandomValues(new Uint32Array(1))[0] % n; }
     const save = () => {}, beep = () => {}, still = () => true, reveal = () => {}, stopReveal = () => {}, celebrate = () => {}, rain = () => {}, dieCube = () => '', bcCube = () => '', cube = () => '';`);
-  ['art.js', 'sym.js', 'games.js', 'mini.js', 'g/tienlen.js', 'g/phom.js', 'g/ban.js', 'g/demla.js', 'g/baicao.js', 'g/pokerdoi.js', 'g/lieng.js', 'dev/banbai.js', 'dev/ban.js'].forEach(tep);
+  ['art.js', 'sym.js', 'games.js', 'mini.js', 'g/tienlen.js', 'g/phom.js', 'g/ban.js', 'g/demla.js', 'g/baicao.js', 'g/pokerdoi.js', 'g/lieng.js', 'g/samloc.js', 'dev/banbai.js', 'dev/ban.js'].forEach(tep);
   const dlg = theoId('dlg');
   return {
     nap, hen, goi, theoId, nhan: () => tao.find(e => e.id === 'devBan').innerHTML,

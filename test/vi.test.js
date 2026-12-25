@@ -71,7 +71,7 @@ test('vòng quay và đổi điểm: máy chủ rút, đúng lượt, gửi cùn
 test('sổ cái: mỗi lần đổi chip một dòng có lý do, chỉ ghi thêm, tổng khớp ví qua mọi nguồn', async t => {
   const m = await mo(t), a = await m.quan(), p = await m.nguoi('nguoi_so', 50000), key = () => crypto.randomUUID();
   await a('POST', 'api/admin/qt/chinh', { id: p.id, viec: 'cong', dv: 'chip', so: 100, reason: 'tặng thử', key: key() }); await a('POST', 'api/admin/qt/chinh', { id: p.id, viec: 'cong', dv: 'diem', so: 30, reason: 'tặng thử', key: key() });
-  await p.xin('checkin'); await p.xin('claim', { id: 'chao' }); await p.xin('code', { code: JSON.parse(m.app.q('SELECT json FROM config').get().json).promos.find(x => x.type === 'code').code }); await p.xin('quay'); await p.xin('doidiem'); await p.xin('dev/nap', { kieu: 'cong' }); await p.xin('dt/mua', { goi: 'mam', key: key() });
+  await p.xin('checkin'); await p.xin('claim', { id: 'chao' }); await p.xin('code', { code: JSON.parse(m.app.q('SELECT json FROM config').get().json).promos.find(x => x.type === 'code').code }); await p.xin('quay'); await p.xin('doidiem'); await p.xin('dev/nap', { kieu: 'cong' }); await p.xin('dt/mua', { goi: 'mam', dau: require('../dautu.js').dauGoi(require('../dautu.js').MAC_DINH.goi[0]), key: key() });
   for (let i = 0; i < 5; i++) assert.equal((await p.xin('choi', { ma: key(), tro: 'taixiu', cuoc: { cua: 'tai', muc: 100 } })).status, 200);
   assert.equal((await p.xin('choi', { ma: key(), tro: 'xidach', cuoc: { viec: 'mo', muc: 100 } })).status, 200);
   const co = new Set(lyDo(m.app, p.id).map(x => x[0])); for (const l of ['dau', 'dev', 'quantri', 'diemdanh', 'qua', 'ma', 'vongquay', 'doidiem', 'dautu', 'van:taixiu', 'van:xidach']) assert.ok(co.has(l), l + ' thiếu trong ' + [...co]);

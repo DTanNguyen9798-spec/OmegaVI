@@ -242,6 +242,7 @@ function theoCa(tro, cfg, tinh) {
 // Bai doi khang: may chu chia, giu bai ba may va noc, danh luon cac nuoc cua may sau moi nuoc cua nguoi choi.
 // g.di: [[nuoc, ban nguoi choi thay sau nuoc do], ...] gui kem cau tra loi de trinh duyet dien lai, khong luu. nho(g): ghe di truoc van sau
 const { tlNew, tlDanh, tlMayDi, tlCode, tlPrize, DL_TOIDA, dlTra } = L('({ tlNew, tlDanh, tlMayDi, tlCode, tlPrize, DL_TOIDA, dlTra })');
+const { smNew, smBao, smDanh, smMay, smTra } = L('({ smNew, smBao, smDanh, smMay, smTra })');
 const { pmDeal, pmTake, pmDiscard, pmBotStep, pmKey, pmPrize } = L('({ pmDeal, pmTake, pmDiscard, pmBotStep, pmKey, pmPrize })');
 const up = l => l.map(() => null), cheTay = g => g.hands.map((h, p) => p && !g.done ? up(h) : h); // bai cua may chi con so la khi van chua xong
 // nguoi(g): ban DEV co quan tri ngoi ghe may thi tra ve nuoc quan tri chon { viec, la }, hoac 'cho' de dung van lai doi (dev/ban-may-chu.js); null thi may tu di
@@ -256,7 +257,7 @@ function doiKhang({ mo, viec, may, thay, tra, xem, nho }) {
     return g.done ? tra(g) : undefined;
   };
   return {
-    mo: { dat: mo.dat, lam: (c, r, bai, truoc, nguoi, cap) => { const g = mo.lam(c, bai ? [...bai] : xaoBai(r), truoc); if (cap) g.cap = cap; ghi(g, { deal: 1 }); toi(g, nguoi); return g; } },
+    mo: { dat: mo.dat, lam: (c, r, bai, truoc, nguoi, cap) => { const g = mo.lam(c, bai ? [...bai] : xaoBai(r), truoc, r); if (cap) g.cap = cap; ghi(g, { deal: 1 }); toi(g, nguoi); return g; } },
     xong: g => g.done ? tra(g) : undefined,
     viec: {
       ...Object.fromEntries(Object.entries(viec).map(([k, f]) => [k, (g, c, r, nguoi) => { const nuoc = g.turn ? null : f(g, c); if (!nuoc) return null; ghi(g, nuoc); return toi(g, nguoi); }])),
@@ -266,7 +267,7 @@ function doiKhang({ mo, viec, may, thay, tra, xem, nho }) {
   };
 }
 // Cach danh cua ba ghe may, goi khi toi luot may: nhan ca van, tu danh mot nuoc cho ghe g.turn roi tra ve nuoc do. Doi cach nghi cua may thi doi o day
-const MAY_BAI = { tienlen: g => tlDanh(g, g.turn, tlMayDi(g, g.turn)), demla: g => tlDanh(g, g.turn, tlMayDi(g, g.turn)), phom: pmBotStep };
+const MAY_BAI = { tienlen: g => tlDanh(g, g.turn, tlMayDi(g, g.turn)), demla: g => tlDanh(g, g.turn, tlMayDi(g, g.turn)), samloc: g => smMay(g), phom: pmBotStep };
 const tienLen = (id, dat, lam, tra) => doiKhang({
   mo: { dat, lam: (c, bai, truoc) => lam(c, bai.map(tlCode), truoc ?? null) }, tra, nho: g => g.win,
   may: g => MAY_BAI[id](g), thay: (g, l) => tlDanh(g, g.turn, l.viec === 'bo' ? null : l.la.map(tlCode)),
@@ -276,6 +277,14 @@ const tienLen = (id, dat, lam, tra) => doiKhang({
 NHIEU.tienlen = tienLen('tienlen', mucHop, (c, bai, truoc) => tlNew(c.muc, truoc, bai), g => g.win === 0 ? tlPrize(g.bet) : 0);
 // Dem La: muc la gia mot la, giu truoc 26 la la so thua nhieu nhat nen vi khong bao gio am; bo ngang thi chip giu truoc van nam trong van do
 NHIEU.demla = tienLen('demla', c => mucHop(c) && DL_TOIDA * c.muc <= 1e7 ? DL_TOIDA * c.muc : 0, (c, bai, truoc) => Object.assign(tlNew(DL_TOIDA * c.muc, truoc, bai), { gia: c.muc }), dlTra);
+// Sam Loc: nguoi di truoc rut bang so cua van. Tra loi bao Sam cung la mot nuoc: nguoi choi (turn 0) truoc, roi tung may. he: he so luc chia. muoi (so rieng cho may nghi) khong gui ra
+const smNuocCua = (g, l) => g.hoi ? ['bao', 'khong'].includes(l.viec) ? smBao(g, g.turn, l.viec === 'bao') : null : ['danh', 'bo'].includes(l.viec) ? smDanh(g, g.turn, l.viec === 'bo' ? null : l.la) : null;
+NHIEU.samloc = doiKhang({
+  mo: { dat: mucHop, lam: (c, bai, truoc, r) => smNew(c.muc, truoc ?? r(4), bai.map(tlCode), r(2 ** 31)) }, tra: g => smTra(g, tron),
+  may: g => MAY_BAI.samloc(g), thay: (g, l) => smNuocCua(g, { viec: l.viec, la: l.la && l.la.map(tlCode) }),
+  viec: { danh: (g, c) => Array.isArray(c.la) && c.la.length <= 10 && c.la.every(Number.isInteger) ? smNuocCua(g, { viec: 'danh', la: [...c.la] }) : null, bo: g => smNuocCua(g, { viec: 'bo' }), bao: g => smNuocCua(g, { viec: 'bao' }), khong: g => smNuocCua(g, { viec: 'khong' }) },
+  xem: g => ({ bet: g.bet, he: g.he, hands: cheTay(g), dau: g.dau, turn: g.turn, hoi: g.hoi, sam: g.sam, table: g.table, by: g.by, prev: g.prev, ra: g.ra, passed: g.passed, bq: g.bq, say: g.say, done: g.done, ...(g.done && { win: g.win, white: g.white, chan: g.chan, back: g.back }) }),
+});
 // Mot nuoc Phom cua ghe g.turn. got chi gui cho chinh nguoi choi (ghe 0), la may boc thi khong lo
 function phomDi(g, viec, la) {
   const p = g.turn, c = viec === 'boc' ? g.stock.at(-1) : viec === 'an' ? g.last?.c : null;

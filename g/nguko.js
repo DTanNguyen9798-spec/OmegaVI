@@ -141,7 +141,7 @@ Số ván|판수
 Thưởng|보상
 Chưa đủ ván|계속하기
 Chưa đủ điều kiện|아직 조건 미달
-Hết suất|모두 받음
+Hết suất|마감
 Tham gia|참여
 Bắt đầu #/#/#|#/#/# 시작
 Bắt đầu #/#/# #:#|#/#/# #:# 시작
@@ -837,14 +837,55 @@ Mật khẩu và tài khoản|비밀번호와 계정
 Mật khẩu hiện tại|현재 비밀번호
 Mật khẩu mới|새 비밀번호
 Đổi mật khẩu|비밀번호 변경
-Đổi xong, các máy khác sẽ bị đăng xuất.|다른 기기에서는 로그아웃됩니다.
 Đã đổi mật khẩu.|비밀번호를 변경했습니다.
 Gõ mật khẩu để xóa tài khoản|계정을 삭제하려면 비밀번호를 입력하세요
 Xóa là mất hết chip, điểm và tiến độ, không lấy lại được.|모든 칩, 포인트, 진행 상황이 사라지며 되돌릴 수 없습니다.
 Xóa tài khoản|계정 삭제
 Đã xóa tài khoản.|계정을 삭제했습니다.
 Tên từ # ký tự, mật khẩu từ # ký tự.|이름은 # 자 이상, 비밀번호는 # 자 이상.
-Hãy nhớ mật khẩu: chưa có cách lấy lại.|비밀번호를 기억하세요. 아직 복구할 수 없습니다.
+Mã khôi phục của bạn|내 복구 코드
+Chỉ hiện một lần này.|지금 한 번만 표시됩니다.
+Chép ra giấy và cất kỹ: quên mật khẩu thì dùng mã này để đặt lại.|종이에 적어 안전하게 보관하세요. 비밀번호를 잊으면 이 코드로 재설정할 수 있습니다.
+Đừng gửi cho ai.|누구에게도 보내지 마세요.
+Lỡ mất mã thì tạo mã khác ở Tính năng, mục Mật khẩu và tài khoản.|코드를 잃어버리면 메뉴의 비밀번호와 계정에서 다른 코드를 만드세요.
+Chép mã|코드 복사
+Tôi đã cất mã|코드를 보관했어요
+Máy này không cho chép tự động.|이 기기에서는 자동 복사가 되지 않습니다.
+Mã đã được bôi đen, bạn tự chép nhé.|코드를 선택해 두었으니 직접 복사하세요.
+Lấy lại mật khẩu|비밀번호 재설정
+Mã khôi phục|복구 코드
+Đổi xong thì mọi máy đang đăng nhập bị thoát và bạn nhận một mã khôi phục mới.|변경하면 로그인된 모든 기기에서 로그아웃되고 새 복구 코드를 받습니다.
+Mất cả mật khẩu lẫn mã khôi phục thì hiện chưa có cách lấy lại tài khoản.|비밀번호와 복구 코드를 모두 잃어버리면 현재로서는 계정을 되찾을 방법이 없습니다.
+Đặt mật khẩu mới|새 비밀번호 설정
+Quay lại đăng nhập|로그인으로 돌아가기
+Không nhìn được hình|그림이 보이지 않아요
+Tạo xong sẽ hiện mã khôi phục đúng một lần: chép lại, quên mật khẩu thì dùng mã đó.|가입 후 복구 코드가 딱 한 번만 표시됩니다. 적어 두었다가 비밀번호를 잊으면 사용하세요.
+Quên mật khẩu|비밀번호 찾기
+Gõ mật khẩu để tạo mã khôi phục|복구 코드를 만들려면 비밀번호를 입력하세요
+Mã khôi phục dùng để đặt lại mật khẩu khi quên.|복구 코드는 비밀번호를 잊었을 때 재설정하는 데 씁니다.
+Tạo mã khôi phục|복구 코드 만들기
+Mất kết nối nên chưa biết đã đổi xong chưa.|연결이 끊겨 변경이 완료되었는지 알 수 없습니다.
+Thử đăng nhập bằng mật khẩu mới trước.|먼저 새 비밀번호로 로그인해 보세요.
+Đăng nhập bằng mật khẩu mới nhé.|새 비밀번호로 로그인하세요.
+Bạn không cần nhập mã.|코드를 입력할 필요가 없습니다.
+Đợi # giây rồi bấm Tạo tài khoản, máy sẽ báo khi xong.|# 초 기다린 뒤 "계정 만들기"를 누르세요. 시간이 되면 알려 드립니다.
+Đã đợi xong.|대기가 끝났습니다.
+Bấm Tạo tài khoản nhé.|이제 "계정 만들기"를 누르세요.
+Bạn đã có mã khôi phục.|이미 복구 코드가 있습니다.
+Tạo mã mới thì mã cũ hết hiệu lực.|새 코드를 만들면 이전 코드는 쓸 수 없게 됩니다.
+Bạn chưa có mã khôi phục dùng được.|사용할 수 있는 복구 코드가 없습니다.
+Đổi mật khẩu thì mã cũ cũng hết hiệu lực.|비밀번호를 바꿔도 이전 코드는 쓸 수 없게 됩니다.
+Hãy tạo mã rồi cất kỹ.|코드를 만들어 안전하게 보관하세요.
+Đang có nhiều tài khoản mới được tạo nên cần thêm một bước.|새 계정이 많이 만들어지고 있어 한 단계가 더 필요합니다.
+Nhập mã trong hình rồi bấm lại.|그림 속 코드를 입력하고 다시 누르세요.
+Lượt đợi đã hết hạn.|대기 유효 시간이 지났습니다.
+Nhập mã trong hình, hoặc đợi lại từ đầu.|그림 속 코드를 입력하거나 처음부터 다시 기다리세요.
+Chưa đợi đủ thời gian.|아직 충분히 기다리지 않았습니다.
+Đợi thêm một chút rồi bấm lại.|조금 더 기다린 뒤 다시 누르세요.
+Cách đợi này đang hết lượt.|기다리는 방법은 지금 이용 한도가 찼습니다.
+Thử lại sau, nhờ người khác đọc giúp mã, hoặc liên hệ theo mục # của Điều khoản sử dụng.|나중에 다시 시도하거나, 다른 사람에게 코드를 읽어 달라고 하거나, 이용약관 # 항에 따라 문의하세요.
+Không đặt lại được.|비밀번호를 재설정할 수 없습니다.
+Kiểm tra tên và mã khôi phục.|이름과 복구 코드를 확인하세요.
 Chuyển tiến độ khách sang tài khoản này|손님 진행 상황을 이 계정으로 옮기기
 Tiến độ khách vẫn giữ trên máy này, đăng xuất là thấy lại.|손님 진행 상황은 이 기기에 남으며, 로그아웃하면 다시 볼 수 있습니다.
 Tạo tài khoản|계정 만들기
@@ -1233,8 +1274,8 @@ Lên Kim Cương|다이아몬드까지
 Tầng # (F#)|#단계(F#)
 F# hoạt động|활동 F#
 Doanh số nhóm|그룹 실적
-cần # F# hoạt động (còn thiếu #) và doanh số nhóm # (còn thiếu #).|활동 F# #명(#명 부족)과 그룹 실적 #(# 부족)이 필요합니다.
-F# hoạt động là F# cược hợp lệ từ # chip.|활동 F#란 유효 베팅이 #칩 이상인 F#입니다.
+cần # F# hoạt động (còn thiếu #) và doanh số nhóm # (còn thiếu #).|#명의 활동 F#(#명 부족)과 그룹 실적 #(# 부족)이 필요합니다.
+F# hoạt động là F# cược hợp lệ từ # chip.|활동 F#란 F# 중 유효 베팅이 #칩 이상인 사람입니다.
 Bạn đang ở cấp cao nhất.|최고 등급입니다.
 Cược hợp lệ # ngày|#일간 유효 베팅
 Chưa có ai nhập mã của bạn.|아직 내 코드를 사용한 사람이 없습니다.
@@ -1326,18 +1367,18 @@ Tầng #|레벨 #
 Các cấp bậc|전체 등급
 Bạn đang ở cấp này|현재 내 등급
 Bạn đã qua cấp này|이미 지난 등급
-Còn thiếu # F# hoạt động|활동 F# #명 더 필요
+Còn thiếu # F# hoạt động|#명의 활동 F# 더 필요
 Còn thiếu # doanh số nhóm|팀 실적 # 더 필요
 Đã đủ điều kiện|조건 충족
 Điều kiện|조건
-Từ # F# hoạt động|활동 F# #명 이상
+Từ # F# hoạt động|#명 이상의 활동 F#
 Doanh số nhóm từ #|팀 실적 # 이상
 Không cần điều kiện|조건 없음
 Quyền lợi|혜택
 Hoa hồng trên cược|베팅 수수료
 Hoa hồng trên chip quà|증정 칩 수수료
 Không có hoa hồng trên cược|베팅 수수료 없음
-Thưởng quản lý #% hoa hồng của F#|관리 보너스: F# 수수료의 #%
+Thưởng quản lý #% hoa hồng của F#|관리 보너스: #% (F# 수수료 기준)
 F# hoạt động là F# cược hợp lệ từ # chip trong # ngày.|활동 F#란 F# 중 유효 베팅이 #칩 이상(#일 기준)인 사람입니다.
 Lên cấp ngay khi đủ. Không còn đủ thì được giữ # ngày rồi xuống một bậc.|조건을 채우면 바로 승급합니다. 조건이 깨지면 #일 유지 후 한 단계 내려갑니다.
 Thưởng doanh số F# trong tháng, cấp nào cũng được|월간 F# 판매 보너스, 모든 등급
@@ -1600,6 +1641,9 @@ Máy nghĩ nước bị gián đoạn. Ván vẫn giữ nguyên, thử lại sau
 Đang có quá nhiều ván cùng lúc. Đợi vài giây rồi thử lại.|동시에 진행 중인 판이 너무 많습니다. 몇 초 뒤 다시 시도하세요.
 Máy đang nghĩ nước, đợi một chút.|봇이 생각 중입니다. 잠시 기다리세요.
 Máy chủ đang tắt.|서버가 종료되는 중입니다.
+Không cần mã trong hình nữa. Bấm Tạo tài khoản nhé.|그림 코드는 더 이상 필요 없습니다. 계정 만들기를 누르세요.
+Đổi xong, các máy khác sẽ bị đăng xuất và mã khôi phục cũ hết hiệu lực.|변경하면 다른 기기는 로그아웃되고 기존 복구 코드는 쓸 수 없게 됩니다.
+Đã đổi mật khẩu nên mã khôi phục cũ hết hiệu lực. Bấm Tạo mã khôi phục để lấy mã mới.|비밀번호를 바꿔서 기존 복구 코드는 쓸 수 없습니다. 복구 코드 만들기를 눌러 새 코드를 받으세요.
 Máy|봇
 Máy #|봇 #
 Máy # +#|봇 # +#
@@ -1786,7 +1830,10 @@ Bắn|발사
 Số dư đã tới mức dừng, tự bắn đã tắt|잔액이 정지 기준에 도달해 자동 발사가 꺼졌습니다
 : chọn số viên (mặc định #) và mức số dư để dừng, mỗi viên vẫn trừ chip như thường.|: 발사 수(기본 #)와 멈출 잔액을 고르세요. 발마다 평소처럼 칩이 듭니다.
 Xem ngay|지금 보기
-Tạo xong sẽ hiện mã khôi phục một lần: chép lại để dùng khi quên mật khẩu.|가입 후 복구 코드가 한 번만 표시됩니다. 비밀번호를 잊었을 때 쓰도록 적어 두세요.
+Mất mã khôi phục: gửi yêu cầu hỗ trợ|복구 코드를 잃어버렸다면: 지원 요청 보내기
+Tài khoản đang tạm khóa vì có người báo bị chiếm.|계정을 빼앗겼다는 신고가 있어 이 계정이 일시적으로 잠겼습니다.
+Vào trang Quên mật khẩu: dùng mã phiếu để đặt mật khẩu mới.|"비밀번호 찾기" 페이지에서 접수 코드로 새 비밀번호를 설정하세요.
+Nếu bạn không báo việc này, gửi yêu cầu hỗ trợ ở đó ngay.|본인이 신고하지 않았다면 그곳에서 바로 지원 요청을 보내세요.
 Đua Thú|맹수 경주
 Báo Đốm|점박이 표범
 Ngựa Ô|흑마
@@ -2327,7 +2374,6 @@ Bạn đã có món này rồi.|이미 보유한 아이템입니다.
 Món này đã phát hết mức.|이 아이템은 모두 소진되었습니다.
 Bạn còn chip ở bàn Casino Live.|Casino Live 테이블에 칩이 남아 있습니다.
 Mang chip về ví rồi xóa.|칩을 지갑으로 옮긴 뒤 삭제하세요.
-Mật khẩu không đúng.|비밀번호가 틀렸습니다.
 Nhập tên tài khoản.|계정 이름을 입력하세요.
 Tạm ngừng nhận cược để đối chiếu sổ chip.|칩 장부 대조를 위해 베팅을 잠시 중단합니다.
 Ván đang dở vẫn chơi nốt được.|진행 중인 게임은 마칠 수 있습니다.
@@ -2345,4 +2391,12 @@ Phần kiểm lại không loại trừ được việc đó.|재검증으로는
 Đã mở hạt: kiểm được một phần|시드 공개됨: 일부 검증 가능
 Quá nhiều hạt trong một ván.|한 라운드에 시드가 너무 많습니다.
 Đợi ván sau.|다음 라운드를 기다리세요.
+Đây là trò chơi: chip trả về do máy chủ tạo ra theo bảng có sẵn, không có kinh doanh hay sinh lời nào đứng sau.|이것은 게임입니다. 지급되는 칩은 정해진 표에 따라 서버가 만들어 내며, 그 뒤에 어떤 사업이나 수익도 없습니다.
+Ngoài đời không có khoản đầu tư nào chắc chắn lời. Ai hứa như vậy thì nên coi là lừa đảo.|현실에는 수익이 보장된 투자가 없습니다. 그런 약속을 하는 사람은 사기꾼으로 보아야 합니다.
+Nhiều hơn giá # chip chơi|가격보다 많은 게임 칩: #
+Ít hơn giá # chip chơi|가격보다 적은 게임 칩: #
+Bằng đúng giá gói|상품 가격과 같음
+Gói này vừa đổi điều kiện. Xem lại rồi hãy đăng ký.|이 상품의 조건이 방금 바뀌었습니다. 다시 확인한 뒤 가입하세요.
+Trang đang mở là bản cũ. Tải lại trang rồi đăng ký lại.|열려 있는 페이지가 이전 버전입니다. 새로고침한 뒤 다시 가입하세요.
+Hoa hồng chỉ là chip chơi, không đổi ra tiền.|수수료는 게임 칩일 뿐이며 현금으로 바꿀 수 없습니다.
 `);

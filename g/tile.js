@@ -109,7 +109,7 @@ const TILE = (() => {
 
   const KHOANG = [.85, .99], NEN = { xidach: .963, lieng: .95, tienlen: .95, demla: .98, phom: .95 }; // NEN: muc uoc tinh cua cac tro khong co ti le co dinh
   // Chua do duoc duoi 100% voi nguoi choi gioi (docs/cloud/hang-cho.md) thi khong bat hu: hu chi lam ti le tang them
-  const CAM_HU = ['tienlen', 'demla', 'lieng']; // lieng: ti le do khong tinh hu
+  const CAM_HU = ['tienlen', 'demla', 'lieng', 'samloc']; // lieng: ti le do khong tinh hu
   const tenTro = id => GAMES.find(g => g.id === id)?.name ?? id, phan = v => `${vi(v * 100)}%`;
   const moiTro = () => [...Object.keys(TRO), ...Object.keys(KHONG)];
   const laCa = id => typeof luLoai === 'function' && Object.hasOwn(LU_VUNG, id) && Object.hasOwn(TRO, id);
@@ -147,6 +147,7 @@ const TILE = (() => {
   const kiem = cfg => thu(cfg, () => {
     for (const [k, v] of Object.entries(cfg)) {
       const [loai, id, f] = k.split(':');
+      if (TRO[loai]?.tran && v > TRO[loai].tran) return `${tenTro(loai)}: mức cao nhất là ${vi(TRO[loai].tran)}%. ${TRO[loai].loiTran}`;
       if (loai === 'ca') {
         const x = laCa(id) && luLoai(id).find(y => y.id === f);
         if (!x) return 'Không có con cá này.';

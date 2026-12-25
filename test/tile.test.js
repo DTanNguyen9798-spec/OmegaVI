@@ -17,6 +17,7 @@ test('công thức: tỉ lệ từng cửa sát mức đặt ở mọi mức', (
     tatCa(p);
     for (const [id, cua] of Object.entries(J('TILE.bang()'))) for (const [ten, v] of cua) {
       if (id === 'caothap') { assert.ok(v * 100 > p - .01 && v < 1, `${p} ${ten} ${v}`); continue; } // co san x1.01 nen la qua an toan cao hon muc
+      if (id === 'samloc' && !ten.startsWith('Người chơi giỏi')) { assert.ok(v * 100 < p, `${p} ${ten} ${v}`); continue; } // bai doi khang: muc la cua nguoi gioi nhat do duoc, cac kieu khac thap hon
       assert.ok(Math.abs(v * 100 - p) < 1, `${id} ${p} ${ten}: ${v * 100}`);
     }
   }

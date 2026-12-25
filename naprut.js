@@ -129,7 +129,7 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, lim
     return congChip(p, chip, 'napgia');
   }
   // Tu cong dem chung voi mua giao ngay (cuaHang.quaLon): toi nguong lenh lon thi vao hang xem tay. The cao da qua luat nay luc tao
-  cuaHang.tinhTuCong((pid, dau) => q("SELECT TOTAL(x.chip) n FROM nr_xl x JOIN nr_gd g ON g.id = x.gd WHERE x.pid = ? AND x.at >= ? AND x.kq = 'cong' AND x.ai = '(tự động)' AND g.nguon <> 'the'").get(pid, dau).n);
+  cuaHang.tinhTuCong((pid, dau) => q("SELECT TOTAL(x.chip) n FROM nr_xl x JOIN nr_gd g ON g.id = x.gd WHERE (?1 IS NULL OR x.pid = ?1) AND x.at >= ?2 AND x.kq = 'cong' AND x.ai = '(tự động)' AND g.nguon <> 'the'").get(pid, dau).n);
   const mucSai = (k, tien) => tien < k.toiThieu || tien > k.toiDa;
   function khop(nd) {
     const s = chuan(nd); if (!s) return { vi: 'thieu' };
@@ -269,13 +269,13 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, lim
 
     // ---------- Quan tri va cham soc khach hang ----------
     'GET /api/admin/nr': viec(XEM, c => {
-      const f = x => c.query.get(x) || '', s = boDau(f('q')).trim(), tat = gdDs(), rut = rutDs(), chu = c.admin.vai === 'chu', cs = chu || CS.includes(c.admin.vai);
+      const f = x => c.query.get(x) || '', s = boDau(f('q')).trim(), tat = gdDs(), rut = rutDs(), chu = c.admin.vai === 'chu', cs = c.admin.co('POST nr/cong'), ql = c.admin.co('POST nr/tk');
       const loc = (ds, tt) => ds.filter(x => (!tt || x.tt === tt) && (!s || [x.nguoi ?? '', x.nd ?? '', x.ma, x.den].some(v => boDau(v).includes(s)) || String(x.id) === s));
       const hangCua = new Map(), h = pid => { if (!hangCua.has(pid)) hangCua.set(pid, vip(pid)?.ten ?? null); return hangCua.get(pid); }, them = x => ({ ...x, hang: x.pid ? h(x.pid) : null });
       const cong = tat.filter(g => g.tt === 'cong').reduce((n, g) => n + g.chip, 0), giu = rut.filter(r => r.tt === 'cho' || r.tt === 'duyet').reduce((n, r) => n + r.chip, 0);
       const soNguon = n => q("SELECT TOTAL(vao) - TOTAL(ra) n FROM nguon_nguoi WHERE nguon = ? AND dv = 'chip'").get(n).n;
       return {
-        quyen: { cs, ql: chu || QL.includes(c.admin.vai), chu }, cau: cau(), hang: HANG, tran: TRAN, ttTen: TT, ttRut: TTR, viTen: VI,
+        quyen: { cs, ql, chu }, cau: cau(), hang: HANG, tran: TRAN, ttTen: TT, ttRut: TTR, viTen: VI,
         dem: { cho: tat.filter(g => g.tt === 'cho').length, xem: tat.filter(g => g.tt === 'xem').length, rut: rut.filter(r => r.tt === 'cho').length },
         gd: loc(tat, f('tt')).filter(g => !f('nguon') || g.nguon === f('nguon')).slice(0, 200).map(them), rut: loc(rut, f('ttRut')).slice(0, 200).map(them),
         tk: q('SELECT id, ten, so, bat FROM nr_tk WHERE xoa = 0 ORDER BY id').all(),
@@ -283,7 +283,7 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, lim
         // Ma the chua dung la thu nap duoc: chi Chu thay
         the: chu ? q("SELECT t.seri, t.ma, t.tien, t.chip, t.at, t.ai, p.name nguoi FROM nr_the t LEFT JOIN nr_gd g ON g.ma = 'THE-' || t.seri LEFT JOIN players p ON p.id = g.gui ORDER BY t.seri DESC LIMIT 100").all() : null,
         vip: q("SELECT x.pid id, p.name ten, TOTAL(x.tien) tong, v.nv FROM nr_xl x JOIN players p ON p.id = x.pid LEFT JOIN nr_vip v ON v.pid = x.pid WHERE x.kq = 'cong' GROUP BY x.pid ORDER BY tong DESC LIMIT 200").all().map(x => ({ ...x, hang: h(x.id) })).filter(x => x.hang),
-        nv: chu || QL.includes(c.admin.vai) ? nhanVien(q) : [], // ten quan tri: chi Quan ly va Chu
+        nv: ql ? nhanVien(q) : [], // ten quan tri: chi nguoi doi duoc nhan vien phu trach
       };
     }),
     'POST /api/admin/nr/gan': viec(CS, c => {

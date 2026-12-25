@@ -141,7 +141,7 @@ Số ván|Runden
 Thưởng|Belohnung
 Chưa đủ ván|Weiterspielen
 Chưa đủ điều kiện|Bedingungen noch nicht erfüllt
-Hết suất|Alles abgeholt
+Hết suất|Vergriffen
 Tham gia|Teilnehmen
 Bắt đầu #/#/#|Beginnt am #/#/#
 Bắt đầu #/#/# #:#|Beginnt am #/#/# #:#
@@ -837,14 +837,55 @@ Mật khẩu và tài khoản|Passwort und Konto
 Mật khẩu hiện tại|Aktuelles Passwort
 Mật khẩu mới|Neues Passwort
 Đổi mật khẩu|Passwort ändern
-Đổi xong, các máy khác sẽ bị đăng xuất.|Andere Geräte werden abgemeldet.
 Đã đổi mật khẩu.|Passwort geändert.
 Gõ mật khẩu để xóa tài khoản|Passwort eingeben, um das Konto zu löschen
 Xóa là mất hết chip, điểm và tiến độ, không lấy lại được.|Alle Chips, Punkte und Fortschritte gehen verloren. Nicht rückgängig zu machen.
 Xóa tài khoản|Konto löschen
 Đã xóa tài khoản.|Konto gelöscht.
 Tên từ # ký tự, mật khẩu từ # ký tự.|Name: # Zeichen oder mehr. Passwort: # oder mehr.
-Hãy nhớ mật khẩu: chưa có cách lấy lại.|Merke dir dein Passwort: Es kann noch nicht wiederhergestellt werden.
+Mã khôi phục của bạn|Dein Wieder­herstellungs­code
+Chỉ hiện một lần này.|Er wird nur dieses eine Mal angezeigt.
+Chép ra giấy và cất kỹ: quên mật khẩu thì dùng mã này để đặt lại.|Schreib ihn auf Papier und bewahre ihn sicher auf: Wenn du dein Passwort vergisst, setzt du es mit diesem Code zurück.
+Đừng gửi cho ai.|Gib ihn an niemanden weiter.
+Lỡ mất mã thì tạo mã khác ở Tính năng, mục Mật khẩu và tài khoản.|Code verloren? Erstelle einen neuen im Menü unter „Passwort und Konto“.
+Chép mã|Code kopieren
+Tôi đã cất mã|Code ist gesichert
+Máy này không cho chép tự động.|Dieses Gerät erlaubt kein automatisches Kopieren.
+Mã đã được bôi đen, bạn tự chép nhé.|Der Code ist markiert, bitte kopiere ihn selbst.
+Lấy lại mật khẩu|Passwort zurücksetzen
+Mã khôi phục|Wiederherstellungscode
+Đổi xong thì mọi máy đang đăng nhập bị thoát và bạn nhận một mã khôi phục mới.|Danach werden alle angemeldeten Geräte abgemeldet und du erhältst einen neuen Wiederherstellungscode.
+Mất cả mật khẩu lẫn mã khôi phục thì hiện chưa có cách lấy lại tài khoản.|Wenn du Passwort und Wiederherstellungscode verlierst, gibt es derzeit keine Möglichkeit, das Konto zurückzubekommen.
+Đặt mật khẩu mới|Neues Passwort festlegen
+Quay lại đăng nhập|Zurück zur Anmeldung
+Không nhìn được hình|Ich kann das Bild nicht sehen
+Tạo xong sẽ hiện mã khôi phục đúng một lần: chép lại, quên mật khẩu thì dùng mã đó.|Danach wird genau einmal ein Wiederherstellungscode angezeigt: Schreib ihn auf und nutze ihn, falls du dein Passwort vergisst.
+Quên mật khẩu|Passwort vergessen
+Gõ mật khẩu để tạo mã khôi phục|Passwort eingeben, um einen Wiederherstellungscode zu erstellen
+Mã khôi phục dùng để đặt lại mật khẩu khi quên.|Mit dem Wiederherstellungscode setzt du ein vergessenes Passwort zurück.
+Tạo mã khôi phục|Wiederherstellungscode erstellen
+Mất kết nối nên chưa biết đã đổi xong chưa.|Die Verbindung ist abgebrochen, daher ist unklar, ob die Änderung geklappt hat.
+Thử đăng nhập bằng mật khẩu mới trước.|Versuche zuerst, dich mit dem neuen Passwort anzumelden.
+Đăng nhập bằng mật khẩu mới nhé.|Melde dich mit dem neuen Passwort an.
+Bạn không cần nhập mã.|Du musst den Code nicht eingeben.
+Đợi # giây rồi bấm Tạo tài khoản, máy sẽ báo khi xong.|Warte # Sekunden und tippe dann auf „Konto erstellen“. Du wirst informiert, wenn die Zeit um ist.
+Đã đợi xong.|Die Wartezeit ist um.
+Bấm Tạo tài khoản nhé.|Tippe jetzt auf „Konto erstellen“.
+Bạn đã có mã khôi phục.|Du hast bereits einen Wiederherstellungscode.
+Tạo mã mới thì mã cũ hết hiệu lực.|Wenn du einen neuen Code erstellst, wird der alte ungültig.
+Bạn chưa có mã khôi phục dùng được.|Du hast keinen gültigen Wiederherstellungscode.
+Đổi mật khẩu thì mã cũ cũng hết hiệu lực.|Auch wenn du dein Passwort änderst, wird der alte Code ungültig.
+Hãy tạo mã rồi cất kỹ.|Erstelle einen Code und bewahre ihn sicher auf.
+Đang có nhiều tài khoản mới được tạo nên cần thêm một bước.|Gerade werden viele neue Konten erstellt, deshalb ist ein weiterer Schritt nötig.
+Nhập mã trong hình rồi bấm lại.|Gib den Code aus dem Bild ein und tippe erneut.
+Lượt đợi đã hết hạn.|Deine Wartezeit ist abgelaufen.
+Nhập mã trong hình, hoặc đợi lại từ đầu.|Gib den Code aus dem Bild ein oder warte noch einmal von vorn.
+Chưa đợi đủ thời gian.|Du hast noch nicht lange genug gewartet.
+Đợi thêm một chút rồi bấm lại.|Warte noch etwas und tippe dann erneut.
+Cách đợi này đang hết lượt.|Diese Wartemöglichkeit ist derzeit ausgeschöpft.
+Thử lại sau, nhờ người khác đọc giúp mã, hoặc liên hệ theo mục # của Điều khoản sử dụng.|Versuche es später erneut, lass dir den Code von jemandem vorlesen oder kontaktiere uns wie in Abschnitt # der Nutzungsbedingungen beschrieben.
+Không đặt lại được.|Das Passwort konnte nicht zurückgesetzt werden.
+Kiểm tra tên và mã khôi phục.|Prüfe den Namen und den Wiederherstellungscode.
 Chuyển tiến độ khách sang tài khoản này|Gastfortschritt auf dieses Konto übertragen
 Tiến độ khách vẫn giữ trên máy này, đăng xuất là thấy lại.|Der Gastfortschritt bleibt auf diesem Gerät; melde dich ab, um ihn wieder zu sehen.
 Tạo tài khoản|Konto erstellen
@@ -1600,6 +1641,9 @@ Máy nghĩ nước bị gián đoạn. Ván vẫn giữ nguyên, thử lại sau
 Đang có quá nhiều ván cùng lúc. Đợi vài giây rồi thử lại.|Zu viele Runden gleichzeitig. Warte ein paar Sekunden und versuche es erneut.
 Máy đang nghĩ nước, đợi một chút.|Die Bots überlegen, einen Moment bitte.
 Máy chủ đang tắt.|Der Server wird heruntergefahren.
+Không cần mã trong hình nữa. Bấm Tạo tài khoản nhé.|Der Bildcode wird nicht mehr gebraucht. Tippe auf Konto erstellen.
+Đổi xong, các máy khác sẽ bị đăng xuất và mã khôi phục cũ hết hiệu lực.|Nach der Änderung werden andere Geräte abgemeldet und der alte Wiederherstellungscode gilt nicht mehr.
+Đã đổi mật khẩu nên mã khôi phục cũ hết hiệu lực. Bấm Tạo mã khôi phục để lấy mã mới.|Das Passwort wurde geändert, der alte Wiederherstellungscode gilt nicht mehr. Tippe auf Wiederherstellungscode erstellen, um einen neuen zu erhalten.
 Máy|Bot
 Máy #|Bot #
 Máy # +#|Bot # +#
@@ -1786,7 +1830,10 @@ Số dư đã tới mức dừng, tự bắn đã tắt|Guthaben hat die Stoppgr
 Quên mật khẩu?|Passwort vergessen?
 Có yêu cầu đặt lại mật khẩu tài khoản của bạn.|Es gibt eine Anfrage, das Passwort deines Kontos zurückzusetzen.
 Xem ngay|Jetzt ansehen
-Tạo xong sẽ hiện mã khôi phục một lần: chép lại để dùng khi quên mật khẩu.|Danach wird einmalig ein Wiederherstellungscode angezeigt: Notiere ihn, falls du dein Passwort vergisst.
+Mất mã khôi phục: gửi yêu cầu hỗ trợ|Wiederherstellungscode verloren: Supportanfrage senden
+Tài khoản đang tạm khóa vì có người báo bị chiếm.|Dieses Konto ist vorübergehend gesperrt, weil jemand gemeldet hat, dass es übernommen wurde.
+Vào trang Quên mật khẩu: dùng mã phiếu để đặt mật khẩu mới.|Öffne die Seite „Passwort vergessen“: Lege mit deinem Ticketcode ein neues Passwort fest.
+Nếu bạn không báo việc này, gửi yêu cầu hỗ trợ ở đó ngay.|Wenn du das nicht gemeldet hast, sende dort sofort eine Supportanfrage.
 Đua Thú|Tierrennen
 Báo Đốm|Fleckenleopard
 Ngựa Ô|Rappe
@@ -2327,7 +2374,6 @@ Bạn đã có món này rồi.|Du besitzt diesen Gegenstand bereits.
 Món này đã phát hết mức.|Dieser Gegenstand ist vergriffen.
 Bạn còn chip ở bàn Casino Live.|Du hast noch Chips an einem Casino-Live-Tisch.
 Mang chip về ví rồi xóa.|Bring die Chips in deine Geldbörse zurück und lösche dann.
-Mật khẩu không đúng.|Falsches Passwort.
 Nhập tên tài khoản.|Gib den Kontonamen ein.
 Tạm ngừng nhận cược để đối chiếu sổ chip.|Einsätze pausieren, um das Chip-Buch abzugleichen.
 Ván đang dở vẫn chơi nốt được.|Eine laufende Runde kann beendet werden.
@@ -2345,4 +2391,12 @@ Phần kiểm lại không loại trừ được việc đó.|Die Prüfung kann 
 Đã mở hạt: kiểm được một phần|Seed offengelegt: teilweise prüfbar
 Quá nhiều hạt trong một ván.|Zu viele Seeds in einer Runde.
 Đợi ván sau.|Warte auf die nächste Runde.
+Đây là trò chơi: chip trả về do máy chủ tạo ra theo bảng có sẵn, không có kinh doanh hay sinh lời nào đứng sau.|Dies ist ein Spiel: Die ausgezahlten Chips erzeugt der Server nach einer festen Tabelle. Dahinter steht kein Geschäft und kein echter Gewinn.
+Ngoài đời không có khoản đầu tư nào chắc chắn lời. Ai hứa như vậy thì nên coi là lừa đảo.|Im echten Leben gibt es keine Geldanlage mit garantiertem Gewinn. Wer das verspricht, ist als Betrüger anzusehen.
+Nhiều hơn giá # chip chơi|Spielchips über dem Preis: #
+Ít hơn giá # chip chơi|Spielchips unter dem Preis: #
+Bằng đúng giá gói|Genau der Paketpreis
+Gói này vừa đổi điều kiện. Xem lại rồi hãy đăng ký.|Die Bedingungen dieses Pakets haben sich gerade geändert. Prüfe sie, bevor du buchst.
+Trang đang mở là bản cũ. Tải lại trang rồi đăng ký lại.|Die geöffnete Seite ist veraltet. Lade sie neu und buche dann noch einmal.
+Hoa hồng chỉ là chip chơi, không đổi ra tiền.|Provision besteht nur aus Spielchips und ist nicht gegen Geld tauschbar.
 `);

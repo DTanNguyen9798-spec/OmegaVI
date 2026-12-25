@@ -77,7 +77,7 @@ function taoBan({ audit, Err, pub, nay = Date.now, playerOf = () => null, vanDo 
   // Nuoc cua ghe may dang toi luot. Khong co quan tri tu danh thi null: may tu di
   function xemMay(b, g) {
     const s = b.ghe[g.turn];
-    if (!s?.tu) return null;
+    if (!s?.tu || g.hoi) return null; // hoi: Sam Loc dang hoi bao Sam, may tra loi thay ghe quan tri
     if (b.nuoc && b.nuoc.ghe === g.turn && b.nuoc.ma === maVan(g)) return b.nuoc;
     return b.han?.ghe === g.turn && nay() >= b.han.den ? null : 'cho';
   }
@@ -94,7 +94,7 @@ function taoBan({ audit, Err, pub, nay = Date.now, playerOf = () => null, vanDo 
   // Trang thai ban doc tu van may chu giu; tt: phan trinh duyet gui, chi dung khi van do trinh duyet giu
   function docVan(b) {
     const tro = b.tro, g = vanDo(b.pid, tro), o = { ep: g ? g.sap?.kb === 'epbai' || !!g.ep : !!b.cuoi?.ep, loi: b.loi || '', xong: true, bai: [] };
-    if (tro === 'tienlen' || tro === 'demla') {
+    if (tro === 'tienlen' || tro === 'demla' || tro === 'samloc') {
       if (!g?.hands) return o;
       const la = l => l.map(doiLa);
       Object.assign(o, { xong: !!g.done, bai: g.hands.map(la), giua: g.table ? la(g.table) : [], luot: g.turn, ma: maVan(g), boLuot: g.passed, noi: g.say || '', phaiBaBich: g.must });

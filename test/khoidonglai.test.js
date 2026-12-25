@@ -98,7 +98,7 @@ function kiemHat(cb, camKet, hatKhach) {
 const phat = cb => { let i = 0; return n => { assert.equal(cb.rut[i][0], n, 'thu tu rut'); return cb.rut[i++][1]; }; };
 const gon = x => JSON.parse(JSON.stringify(x));
 // Choi lai ca van tu hat: cung ket qua voi man hinh cuoi. dong: cac dong choi_van cua van theo thu tu
-const CHOI_LAI = ['khobau', 'xidach', 'leothap', 'caothap', 'thuyen', 'hainhip', 'pokerdoi'], BAI = ['tienlen', 'demla', 'phom', 'lieng'];
+const CHOI_LAI = ['khobau', 'xidach', 'leothap', 'caothap', 'thuyen', 'hainhip', 'pokerdoi'], BAI = ['tienlen', 'demla', 'samloc', 'phom', 'lieng'];
 function choiLai(tro, cb, dong) {
   const r = phat(cb), cuoi = JSON.parse(dong.at(-1).kq).live, cuoc = dong.map(x => JSON.parse(x.cuoc));
   if (BAI.includes(tro)) { const dau = JSON.parse(dong[0].kq).live, g = NHIEU[tro].mo.lam(cuoc[0], r, undefined, dau.first), [a, b] = tro === 'lieng' ? [g.me, dau.me] : [g.hands[0], dau.hands[0]]; assert.deepEqual(gon(a), b, `${tro}: bai chia`); return; }
@@ -135,7 +135,7 @@ const nua = (g, viec, them) => ({ viec, van: g.van, buoc: g.buoc, ...them });
 const banCa = () => ({ viec: 'ban', ti: L('luLoai().map(luChet)'), hu: null, dan: Array(3).fill([L('luSanhDs()[0].muc[0]'), L('luLoai()[0].id'), 0]) });
 
 // Cuoc mo van va cac nuoc thu lan luot (nuoc bi tu choi thi thu nuoc ke) de choi not mot van
-const MO = { khobau: { n: 3 }, xidach: {}, leothap: { lv: 'vua' }, caothap: {}, pokerdoi: {}, thuyen: { lv: Object.keys(L('TV'))[0] }, hainhip: { cua: 'tai' }, lieng: {}, dieu: { auto: 0 }, tienlen: {}, demla: {}, phom: {} };
+const MO = { khobau: { n: 3 }, xidach: {}, leothap: { lv: 'vua' }, caothap: {}, pokerdoi: {}, thuyen: { lv: Object.keys(L('TV'))[0] }, hainhip: { cua: 'tai' }, lieng: {}, dieu: { auto: 0 }, tienlen: {}, demla: {}, samloc: {}, phom: {} };
 const danh = g => g.hands[0].map(c => ({ viec: 'danh', la: [c] }));
 const NUOC = {
   khobau: g => g.open.length > 2 ? [{ viec: 'lay' }] : [{ viec: 'lat', i: [...Array(25).keys()].find(i => !g.open.includes(i)) }],
@@ -143,6 +143,7 @@ const NUOC = {
   caothap: g => [g.n > 1 ? { viec: 'lay' } : { viec: g.c[0] < 8 ? 'cao' : 'thap' }], pokerdoi: () => [{ viec: 'doi', giu: [1, 0, 0, 1, 0] }],
   thuyen: g => [{ viec: g.n > 1 ? 'ben' : 'song' }], hainhip: () => [{ viec: 'xem' }], lieng: g => [{ viec: 'theo', muc: g.muc }], dieu: () => [{ viec: 'lay' }],
   tienlen: g => [...(g.table ? [{ viec: 'bo' }] : []), ...danh(g)], demla: g => [...(g.table ? [{ viec: 'bo' }] : []), ...danh(g)],
+  samloc: g => g.hoi ? [{ viec: 'khong' }] : [...(g.table ? [{ viec: 'bo' }] : []), ...danh(g)],
   phom: g => [{ viec: 'boc' }, ...g.hands[0].map(c => ({ viec: 'danh', la: L('pmKey')(c) }))],
 };
 async function choiNot(dir, p, tro) {

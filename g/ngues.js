@@ -141,7 +141,7 @@ Số ván|Rondas
 Thưởng|Premio
 Chưa đủ ván|Seguir jugando
 Chưa đủ điều kiện|Aún no cumples los requisitos
-Hết suất|Todo cobrado
+Hết suất|Agotado
 Tham gia|Participar
 Bắt đầu #/#/#|Empieza el #/#/#
 Bắt đầu #/#/# #:#|Empieza el #/#/# #:#
@@ -837,14 +837,55 @@ Mật khẩu và tài khoản|Contraseña y cuenta
 Mật khẩu hiện tại|Contraseña actual
 Mật khẩu mới|Contraseña nueva
 Đổi mật khẩu|Cambiar contraseña
-Đổi xong, các máy khác sẽ bị đăng xuất.|Se cerrará la sesión en los demás dispositivos.
 Đã đổi mật khẩu.|Contraseña cambiada.
 Gõ mật khẩu để xóa tài khoản|Escribe tu contraseña para eliminar la cuenta
 Xóa là mất hết chip, điểm và tiến độ, không lấy lại được.|Se perderán todas las fichas, puntos y progreso. No se puede deshacer.
 Xóa tài khoản|Eliminar cuenta
 Đã xóa tài khoản.|Cuenta eliminada.
 Tên từ # ký tự, mật khẩu từ # ký tự.|Nombre: # caracteres o más. Contraseña: # o más.
-Hãy nhớ mật khẩu: chưa có cách lấy lại.|Recuerda tu contraseña: todavía no se puede recuperar.
+Mã khôi phục của bạn|Tu código de recuperación
+Chỉ hiện một lần này.|Solo se muestra esta vez.
+Chép ra giấy và cất kỹ: quên mật khẩu thì dùng mã này để đặt lại.|Anótalo en papel y guárdalo bien: si olvidas la contraseña, usa este código para restablecerla.
+Đừng gửi cho ai.|No se lo envíes a nadie.
+Lỡ mất mã thì tạo mã khác ở Tính năng, mục Mật khẩu và tài khoản.|Si pierdes el código, crea otro en Menú, en la sección Contraseña y cuenta.
+Chép mã|Copiar código
+Tôi đã cất mã|Ya guardé el código
+Máy này không cho chép tự động.|Este dispositivo no permite copiar automáticamente.
+Mã đã được bôi đen, bạn tự chép nhé.|El código está seleccionado: cópialo tú mismo.
+Lấy lại mật khẩu|Recuperar la contraseña
+Mã khôi phục|Código de recuperación
+Đổi xong thì mọi máy đang đăng nhập bị thoát và bạn nhận một mã khôi phục mới.|Tras el cambio se cerrará la sesión en todos los dispositivos y recibirás un nuevo código de recuperación.
+Mất cả mật khẩu lẫn mã khôi phục thì hiện chưa có cách lấy lại tài khoản.|Si pierdes la contraseña y también el código de recuperación, por ahora no hay forma de recuperar la cuenta.
+Đặt mật khẩu mới|Guardar contraseña nueva
+Quay lại đăng nhập|Volver a iniciar sesión
+Không nhìn được hình|No puedo ver la imagen
+Tạo xong sẽ hiện mã khôi phục đúng một lần: chép lại, quên mật khẩu thì dùng mã đó.|Al terminar se mostrará un código de recuperación una sola vez: anótalo y úsalo si olvidas la contraseña.
+Quên mật khẩu|Olvidé mi contraseña
+Gõ mật khẩu để tạo mã khôi phục|Escribe tu contraseña para crear un código de recuperación
+Mã khôi phục dùng để đặt lại mật khẩu khi quên.|El código de recuperación sirve para restablecer la contraseña si la olvidas.
+Tạo mã khôi phục|Crear código de recuperación
+Mất kết nối nên chưa biết đã đổi xong chưa.|Se perdió la conexión y no sabemos si el cambio se completó.
+Thử đăng nhập bằng mật khẩu mới trước.|Prueba primero a iniciar sesión con la contraseña nueva.
+Đăng nhập bằng mật khẩu mới nhé.|Inicia sesión con la contraseña nueva.
+Bạn không cần nhập mã.|No necesitas escribir el código.
+Đợi # giây rồi bấm Tạo tài khoản, máy sẽ báo khi xong.|Espera # segundos y luego pulsa Crear cuenta. Te avisaremos cuando termine la espera.
+Đã đợi xong.|La espera ha terminado.
+Bấm Tạo tài khoản nhé.|Pulsa Crear cuenta.
+Bạn đã có mã khôi phục.|Ya tienes un código de recuperación.
+Tạo mã mới thì mã cũ hết hiệu lực.|Si creas uno nuevo, el anterior deja de ser válido.
+Bạn chưa có mã khôi phục dùng được.|No tienes un código de recuperación válido.
+Đổi mật khẩu thì mã cũ cũng hết hiệu lực.|Si cambias la contraseña, el código anterior también deja de ser válido.
+Hãy tạo mã rồi cất kỹ.|Crea un código y guárdalo bien.
+Đang có nhiều tài khoản mới được tạo nên cần thêm một bước.|Se están creando muchas cuentas nuevas, así que hace falta un paso más.
+Nhập mã trong hình rồi bấm lại.|Escribe el código de la imagen y vuelve a pulsar.
+Lượt đợi đã hết hạn.|Tu espera ha caducado.
+Nhập mã trong hình, hoặc đợi lại từ đầu.|Escribe el código de la imagen o empieza la espera de nuevo.
+Chưa đợi đủ thời gian.|Aún no has esperado lo suficiente.
+Đợi thêm một chút rồi bấm lại.|Espera un poco más y vuelve a pulsar.
+Cách đợi này đang hết lượt.|Esta opción de espera está agotada por ahora.
+Thử lại sau, nhờ người khác đọc giúp mã, hoặc liên hệ theo mục # của Điều khoản sử dụng.|Inténtalo más tarde, pide a alguien que te lea el código o contáctanos como se indica en la sección # de las Condiciones de uso.
+Không đặt lại được.|No se pudo restablecer la contraseña.
+Kiểm tra tên và mã khôi phục.|Revisa el nombre y el código de recuperación.
 Chuyển tiến độ khách sang tài khoản này|Pasar el progreso de invitado a esta cuenta
 Tiến độ khách vẫn giữ trên máy này, đăng xuất là thấy lại.|El progreso de invitado queda en este dispositivo; cierra sesión para verlo de nuevo.
 Tạo tài khoản|Crear cuenta
@@ -1600,6 +1641,9 @@ Máy nghĩ nước bị gián đoạn. Ván vẫn giữ nguyên, thử lại sau
 Đang có quá nhiều ván cùng lúc. Đợi vài giây rồi thử lại.|Hay demasiadas rondas a la vez. Espera unos segundos e inténtalo de nuevo.
 Máy đang nghĩ nước, đợi một chút.|Los bots están pensando, espera un momento.
 Máy chủ đang tắt.|El servidor se está apagando.
+Không cần mã trong hình nữa. Bấm Tạo tài khoản nhé.|Ya no hace falta el código de la imagen. Pulsa Crear cuenta.
+Đổi xong, các máy khác sẽ bị đăng xuất và mã khôi phục cũ hết hiệu lực.|Tras el cambio, se cierra la sesión en los demás dispositivos y el código de recuperación anterior deja de valer.
+Đã đổi mật khẩu nên mã khôi phục cũ hết hiệu lực. Bấm Tạo mã khôi phục để lấy mã mới.|Has cambiado la contraseña, así que el código de recuperación anterior ya no vale. Pulsa Crear código de recuperación para obtener otro.
 Máy|Bot
 Máy #|Bot #
 Máy # +#|Bot # +#
@@ -1786,7 +1830,10 @@ Số dư đã tới mức dừng, tự bắn đã tắt|El saldo llegó a tu lí
 Quên mật khẩu?|¿Olvidaste tu contraseña?
 Có yêu cầu đặt lại mật khẩu tài khoản của bạn.|Hay una solicitud para restablecer la contraseña de tu cuenta.
 Xem ngay|Ver ahora
-Tạo xong sẽ hiện mã khôi phục một lần: chép lại để dùng khi quên mật khẩu.|Al terminar verás un código de recuperación una sola vez: anótalo por si olvidas la contraseña.
+Mất mã khôi phục: gửi yêu cầu hỗ trợ|Perdí el código de recuperación: enviar una solicitud de ayuda
+Tài khoản đang tạm khóa vì có người báo bị chiếm.|Esta cuenta está bloqueada temporalmente porque alguien avisó de que se la habían robado.
+Vào trang Quên mật khẩu: dùng mã phiếu để đặt mật khẩu mới.|Ve a la página Olvidé mi contraseña: usa el código de tu solicitud para poner una contraseña nueva.
+Nếu bạn không báo việc này, gửi yêu cầu hỗ trợ ở đó ngay.|Si no fuiste tú quien avisó, envía allí una solicitud de ayuda de inmediato.
 Đua Thú|Carrera de fieras
 Báo Đốm|Leopardo moteado
 Ngựa Ô|Caballo negro
@@ -2327,7 +2374,6 @@ Bạn đã có món này rồi.|Ya tienes este artículo.
 Món này đã phát hết mức.|Este artículo ya se agotó.
 Bạn còn chip ở bàn Casino Live.|Aún tienes fichas en una mesa de Casino Live.
 Mang chip về ví rồi xóa.|Devuelve las fichas a tu cartera y luego elimina.
-Mật khẩu không đúng.|Contraseña incorrecta.
 Nhập tên tài khoản.|Escribe el nombre de la cuenta.
 Tạm ngừng nhận cược để đối chiếu sổ chip.|Apuestas en pausa para cuadrar el libro de fichas.
 Ván đang dở vẫn chơi nốt được.|La partida en curso se puede terminar.
@@ -2345,4 +2391,12 @@ Phần kiểm lại không loại trừ được việc đó.|La comprobación n
 Đã mở hạt: kiểm được một phần|Semilla revelada: verificable en parte
 Quá nhiều hạt trong một ván.|Demasiadas semillas en una ronda.
 Đợi ván sau.|Espera a la siguiente ronda.
+Đây là trò chơi: chip trả về do máy chủ tạo ra theo bảng có sẵn, không có kinh doanh hay sinh lời nào đứng sau.|Esto es un juego: las fichas que se devuelven las crea el servidor según una tabla fija. No hay ningún negocio ni rentabilidad detrás.
+Ngoài đời không có khoản đầu tư nào chắc chắn lời. Ai hứa như vậy thì nên coi là lừa đảo.|En la vida real, ninguna inversión tiene la ganancia garantizada. Si alguien te lo promete, considéralo una estafa.
+Nhiều hơn giá # chip chơi|Fichas de juego por encima del precio: #
+Ít hơn giá # chip chơi|Fichas de juego por debajo del precio: #
+Bằng đúng giá gói|Igual al precio del paquete
+Gói này vừa đổi điều kiện. Xem lại rồi hãy đăng ký.|Las condiciones de este paquete acaban de cambiar. Revísalas antes de contratarlo.
+Trang đang mở là bản cũ. Tải lại trang rồi đăng ký lại.|La página abierta es una versión antigua. Recárgala y vuelve a contratar.
+Hoa hồng chỉ là chip chơi, không đổi ra tiền.|La comisión son solo fichas de juego y no se cambia por dinero.
 `);

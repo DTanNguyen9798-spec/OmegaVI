@@ -39,8 +39,8 @@ test('hũ: mặc định tắt, tổng tỉ lệ phải trong khoảng, rút kh�
   assert.equal(kiem({ taixiu: 88, 'hu:taixiu': { n: 1000, x: 100, bat: true } }), '');
   assert.match(kiem({ 'hu:taixiu': { n: 5, x: 1, bat: true } }), /N từ 10/);
   ap({ 'hu:taixiu': { n: 1000, x: 100, bat: true } }); assert.deepEqual(J('TILE.hu'), {}, 'vượt khoảng thì không rút');
-  for (const id of J('GAMES.map(g => g.id)')) assert.equal(kiem({ [`hu:${id}`]: { n: 100000, x: 100, bat: true } }) === '' || ['baccarat', 'tienlen', 'demla', 'lieng'].includes(id), true, id);
-  for (const id of ['tienlen', 'demla', 'lieng']) {
+  for (const id of J('GAMES.map(g => g.id)')) assert.equal(kiem({ [`hu:${id}`]: { n: 100000, x: 100, bat: true } }) === '' || ['baccarat', 'tienlen', 'demla', 'lieng', 'samloc'].includes(id), true, id);
+  for (const id of ['tienlen', 'demla', 'lieng', 'samloc']) {
     const c = { [`hu:${id}`]: { n: 100000, x: 100, bat: true } };
     assert.match(kiem(c), /tạm không bật hũ/); ap(c); assert.equal(J(`TILE.hu.${id} ?? null`), null, 'không rút hũ'); ap({});
     assert.equal(kiem({ [`hu:${id}`]: { n: 100000, x: 100, bat: false } }), '');

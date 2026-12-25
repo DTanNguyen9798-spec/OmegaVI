@@ -2,7 +2,7 @@
 // Chay trong luong phu nen khong lam cham may chu. Moi van deu di qua chinh ma tro nguoi choi dung: cung luat, cung bang tra, cung rnd that.
 const vm = require('node:vm'), fs = require('node:fs'), path = require('node:path'), { webcrypto } = require('node:crypto');
 const { Worker, isMainThread, parentPort } = require('node:worker_threads');
-const TEP = ['config.js', '', 'art.js', 'sym.js', 'games.js', 'mini.js', 'g/tienlen.js', 'g/phom.js', 'g/slot.js', 'g/vuontrai.js', 'g/quay.js', 'g/luoi.js', 'g/bay.js', 'g/ban.js', 'g/so.js', 'g/tile.js', 'g/thantai.js', 'g/khongoc.js', 'g/demla.js', 'g/baicao.js', 'g/lieng.js', 'g/vongquay.js', 'g/loto.js', 'g/duathu.js', 'g/pokerdoi.js', 'g/leothap.js', 'g/caothe.js'];
+const TEP = ['config.js', '', 'art.js', 'sym.js', 'games.js', 'mini.js', 'g/tienlen.js', 'g/phom.js', 'g/slot.js', 'g/vuontrai.js', 'g/quay.js', 'g/luoi.js', 'g/bay.js', 'g/ban.js', 'g/so.js', 'g/tile.js', 'g/thantai.js', 'g/khongoc.js', 'g/demla.js', 'g/samloc.js', 'g/baicao.js', 'g/lieng.js', 'g/vongquay.js', 'g/loto.js', 'g/duathu.js', 'g/pokerdoi.js', 'g/leothap.js', 'g/caothe.js'];
 
 function nap() {
   const nut = new Map();
@@ -43,6 +43,7 @@ const CACH = `const MAY = (() => {
     sicbo() { sbBets = { [chon(Object.keys(SB))]: stake }; sbPlay(); sbBets = {}; }, keno() { knPicks = knDraw(rnd(10) + 1); knPlay(); },
     ...Object.fromEntries(GAMES.filter(g => LU_VUNG[g.id]).map(g => [g.id, () => ban(g.id)])),
     demla() { tlKieu = TL_DEMLA; if (!con('demla')) { const coc = tlKieu.coc(); if (!coc || !pay(coc)) return; tlKieu.van(w.live.demla = tlNew(coc, null, deck().map(tlCode))); } const g = w.live.demla; for (let i = 0; !g.done && i < 1000; i++) tlApply(g, g.turn, g.turn ? tlMayDi(g, g.turn, MAY_MAU) : tlBot(tlView(g, g.turn))); tlSettle(g); },
+    samloc() { tlKieu = TL_SAMLOC; if (!con('samloc')) { if (!pay(stake)) return; w.live.samloc = tlKieu.tao(stake); } const g = w.live.samloc; for (let i = 0; !g.done && i < 1000; i++) if (!smMay(g, MAY_MAU)) break; tlSettle(g); },
     tienlen() { tlKieu = TL_THUONG; if (!con('tienlen')) { if (!pay(stake)) return; w.live.tienlen = tlNew(stake, null, deck().map(tlCode)); } const g = w.live.tienlen; for (let i = 0; !g.done && i < 1000; i++) tlApply(g, g.turn, g.turn ? tlMayDi(g, g.turn, MAY_MAU) : tlBot(tlView(g, g.turn))); tlSettle(g); },
     phom() { if (!con('phom')) { if (!pay(stake)) return; w.live.phom = pmDeal(stake); } const g = w.live.phom; for (let i = 0; !g.done && i < 1000; i++) pmBotStep(g); if (g.done && !g.paid) { g.paid = true; settle('phom', g.bet, g.winner === 0 ? pmPrize(g.bet) : 0); } },
   };

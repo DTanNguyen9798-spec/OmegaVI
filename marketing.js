@@ -148,7 +148,7 @@ function gan({ store, Err, admin, reason }) {
         return { ...x, bat: !!x.bat, tt: !x.batLuc ? 'Nháp' : !x.bat ? 'Đang dừng' : homNay < x.tu ? 'Chờ tới ngày' : homNay > x.den ? 'Hết ngày chạy' : 'Đang chạy', chan: chanBat(x), ...tinh(dong, homNay), hoanVon: hoanVon(dong, x.tu), canh: canhBao(dong, x.tu, homNay), dong: dong.slice(-31).reverse() };
       });
       const nhom = (k, ten) => Object.entries(Object.groupBy(tat, o => o.x[k])).map(([ma, l]) => ({ ten: ten(ma), so: l.length, ...tinh(l.flatMap(o => o.dong), homNay) }));
-      return { homNay, sua: laChu(c) || SUA.includes(c.admin.vai), chu: laChu(c), phi: PHI, cau: CAU, loaiTru: LOAI_TRU, kenh: KENH, kb: Object.fromEntries(Object.entries(KB).map(([k, v]) => [k, v.ten])), cam: Object.entries(CAM).map(([ma, [ten, ly]]) => ({ ma, ten, ly })),
+      return { homNay, sua: c.admin.co('POST mk/cd'), chu: laChu(c), phi: PHI, cau: CAU, loaiTru: LOAI_TRU, kenh: KENH, kb: Object.fromEntries(Object.entries(KB).map(([k, v]) => [k, v.ten])), cam: Object.entries(CAM).map(([ma, [ten, ly]]) => ({ ma, ten, ly })),
         nuoc: Object.entries(NUOC).map(([ma, ten]) => ({ ...duyet(ma), ten })), cd, tong: tinh(tat.flatMap(o => o.dong), homNay), theoKenh: nhom('kenh', k => KENH[k]), theoNuoc: nhom('nuoc', k => NUOC[k]) };
     }),
     'POST /api/admin/mk/cd': viec(SUA, c => {

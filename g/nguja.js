@@ -141,7 +141,7 @@ Số ván|ラウンド
 Thưởng|報酬
 Chưa đủ ván|プレイを続ける
 Chưa đủ điều kiện|まだ条件を満たしていません
-Hết suất|すべて受取済み
+Hết suất|受付終了
 Tham gia|参加
 Bắt đầu #/#/#|#/#/# 開始
 Bắt đầu #/#/# #:#|#/#/# #:# 開始
@@ -837,14 +837,55 @@ Mật khẩu và tài khoản|パスワードとアカウント
 Mật khẩu hiện tại|現在のパスワード
 Mật khẩu mới|新しいパスワード
 Đổi mật khẩu|パスワードを変更
-Đổi xong, các máy khác sẽ bị đăng xuất.|他の端末はログアウトされます。
 Đã đổi mật khẩu.|パスワードを変更しました。
 Gõ mật khẩu để xóa tài khoản|アカウントを削除するにはパスワードを入力
 Xóa là mất hết chip, điểm và tiến độ, không lấy lại được.|チップ・ポイント・進行状況はすべて失われ、元に戻せません。
 Xóa tài khoản|アカウントを削除
 Đã xóa tài khoản.|アカウントを削除しました。
 Tên từ # ký tự, mật khẩu từ # ký tự.|名前は # 文字以上。パスワードは # 文字以上。
-Hãy nhớ mật khẩu: chưa có cách lấy lại.|パスワードは忘れないでください。まだ再発行できません。
+Mã khôi phục của bạn|復旧コード
+Chỉ hiện một lần này.|表示されるのは今回だけです。
+Chép ra giấy và cất kỹ: quên mật khẩu thì dùng mã này để đặt lại.|紙に書いて大切に保管してください。パスワードを忘れたときは、このコードで再設定できます。
+Đừng gửi cho ai.|誰にも送らないでください。
+Lỡ mất mã thì tạo mã khác ở Tính năng, mục Mật khẩu và tài khoản.|コードをなくしたら、メニューの「パスワードとアカウント」で別のコードを作成してください。
+Chép mã|コードをコピー
+Tôi đã cất mã|コードを保管しました
+Máy này không cho chép tự động.|この端末では自動コピーができません。
+Mã đã được bôi đen, bạn tự chép nhé.|コードを選択してあるので、ご自分でコピーしてください。
+Lấy lại mật khẩu|パスワードの再設定
+Mã khôi phục|復旧コード
+Đổi xong thì mọi máy đang đăng nhập bị thoát và bạn nhận một mã khôi phục mới.|変更すると、ログイン中のすべての端末がログアウトされ、新しい復旧コードが発行されます。
+Mất cả mật khẩu lẫn mã khôi phục thì hiện chưa có cách lấy lại tài khoản.|パスワードと復旧コードを両方なくすと、現在アカウントを取り戻す方法はありません。
+Đặt mật khẩu mới|新しいパスワードを設定
+Quay lại đăng nhập|ログインに戻る
+Không nhìn được hình|画像が見えない
+Tạo xong sẽ hiện mã khôi phục đúng một lần: chép lại, quên mật khẩu thì dùng mã đó.|登録後に復旧コードが一度だけ表示されます。書き留めて、パスワードを忘れたときに使ってください。
+Quên mật khẩu|パスワードを忘れた
+Gõ mật khẩu để tạo mã khôi phục|復旧コードを作るにはパスワードを入力
+Mã khôi phục dùng để đặt lại mật khẩu khi quên.|復旧コードは、パスワードを忘れたときの再設定に使います。
+Tạo mã khôi phục|復旧コードを作成
+Mất kết nối nên chưa biết đã đổi xong chưa.|接続が切れたため、変更が完了したか確認できません。
+Thử đăng nhập bằng mật khẩu mới trước.|まず新しいパスワードでログインしてみてください。
+Đăng nhập bằng mật khẩu mới nhé.|新しいパスワードでログインしてください。
+Bạn không cần nhập mã.|コードの入力は不要です。
+Đợi # giây rồi bấm Tạo tài khoản, máy sẽ báo khi xong.|# 秒待ってから「アカウント作成」を押してください。時間になったらお知らせします。
+Đã đợi xong.|待ち時間が終わりました。
+Bấm Tạo tài khoản nhé.|「アカウント作成」を押してください。
+Bạn đã có mã khôi phục.|復旧コードはすでにあります。
+Tạo mã mới thì mã cũ hết hiệu lực.|新しいコードを作ると、古いコードは使えなくなります。
+Bạn chưa có mã khôi phục dùng được.|使える復旧コードがありません。
+Đổi mật khẩu thì mã cũ cũng hết hiệu lực.|パスワードを変更したときも、古いコードは使えなくなります。
+Hãy tạo mã rồi cất kỹ.|コードを作成して大切に保管してください。
+Đang có nhiều tài khoản mới được tạo nên cần thêm một bước.|新しいアカウントの作成が集中しているため、もう一つ手順が必要です。
+Nhập mã trong hình rồi bấm lại.|画像のコードを入力して、もう一度押してください。
+Lượt đợi đã hết hạn.|待ち時間の有効期限が切れました。
+Nhập mã trong hình, hoặc đợi lại từ đầu.|画像のコードを入力するか、最初から待ち直してください。
+Chưa đợi đủ thời gian.|待ち時間がまだ足りません。
+Đợi thêm một chút rồi bấm lại.|もう少し待ってから、もう一度押してください。
+Cách đợi này đang hết lượt.|この待つ方法は、今は回数の上限に達しています。
+Thử lại sau, nhờ người khác đọc giúp mã, hoặc liên hệ theo mục # của Điều khoản sử dụng.|後でもう一度試すか、誰かにコードを読んでもらうか、利用規約の第 # 項に従ってご連絡ください。
+Không đặt lại được.|再設定できませんでした。
+Kiểm tra tên và mã khôi phục.|名前と復旧コードを確認してください。
 Chuyển tiến độ khách sang tài khoản này|ゲストの進行状況をこのアカウントに移す
 Tiến độ khách vẫn giữ trên máy này, đăng xuất là thấy lại.|ゲストの進行状況はこの端末に残ります。ログアウトすると再び表示されます。
 Tạo tài khoản|アカウント作成
@@ -1233,8 +1274,8 @@ Lên Kim Cương|ダイヤモンド昇格まで
 Tầng # (F#)|第#層（F#）
 F# hoạt động|アクティブF#
 Doanh số nhóm|グループ売上
-cần # F# hoạt động (còn thiếu #) và doanh số nhóm # (còn thiếu #).|アクティブF#が#人（あと#人）とグループ売上#（あと#）が必要です。
-F# hoạt động là F# cược hợp lệ từ # chip.|アクティブF#とは有効ベットが#チップ以上のF#です。
+cần # F# hoạt động (còn thiếu #) và doanh số nhóm # (còn thiếu #).|#人のアクティブF#（あと#人）とグループ売上#（あと#）が必要です。
+F# hoạt động là F# cược hợp lệ từ # chip.|アクティブF#とは、F#のうち有効ベットが#チップ以上の人です。
 Bạn đang ở cấp cao nhất.|最高ランクです。
 Cược hợp lệ # ngày|#日間の有効ベット
 Chưa có ai nhập mã của bạn.|まだ誰もあなたのコードを使っていません。
@@ -1330,14 +1371,14 @@ Còn thiếu # F# hoạt động|あと#人のアクティブF#が必要
 Còn thiếu # doanh số nhóm|あとチーム売上#が必要
 Đã đủ điều kiện|条件達成
 Điều kiện|条件
-Từ # F# hoạt động|アクティブF#が#人以上
+Từ # F# hoạt động|#人以上のアクティブF#
 Doanh số nhóm từ #|チーム売上#以上
 Không cần điều kiện|条件なし
 Quyền lợi|特典
 Hoa hồng trên cược|ベットのコミッション
 Hoa hồng trên chip quà|贈呈チップのコミッション
 Không có hoa hồng trên cược|ベットのコミッションなし
-Thưởng quản lý #% hoa hồng của F#|管理ボーナス：F#コミッションの#%
+Thưởng quản lý #% hoa hồng của F#|管理ボーナス：#%（F#コミッションに対して）
 F# hoạt động là F# cược hợp lệ từ # chip trong # ngày.|アクティブF#とは、F#のうち有効ベットが#チップ以上（#日間）の人です。
 Lên cấp ngay khi đủ. Không còn đủ thì được giữ # ngày rồi xuống một bậc.|条件を満たすとすぐ昇格します。満たさなくなると#日間維持した後、1段階下がります。
 Thưởng doanh số F# trong tháng, cấp nào cũng được|月間F#売上ボーナス（全ランク対象）
@@ -1600,6 +1641,9 @@ Máy nghĩ nước bị gián đoạn. Ván vẫn giữ nguyên, thử lại sau
 Đang có quá nhiều ván cùng lúc. Đợi vài giây rồi thử lại.|同時に行われているゲームが多すぎます。数秒待ってからお試しください。
 Máy đang nghĩ nước, đợi một chút.|CPUが考え中です。少しお待ちください。
 Máy chủ đang tắt.|サーバーを停止しています。
+Không cần mã trong hình nữa. Bấm Tạo tài khoản nhé.|画像のコードは不要になりました。「アカウント作成」を押してください。
+Đổi xong, các máy khác sẽ bị đăng xuất và mã khôi phục cũ hết hiệu lực.|変更すると、ほかの端末はログアウトされ、古い復旧コードは無効になります。
+Đã đổi mật khẩu nên mã khôi phục cũ hết hiệu lực. Bấm Tạo mã khôi phục để lấy mã mới.|パスワードを変更したため、古い復旧コードは無効です。「復旧コードを作成」を押して新しいコードを取得してください。
 Máy|CPU
 Máy #|CPU#
 Máy # +#|CPU# +#
@@ -1786,7 +1830,10 @@ Bắn|発射
 Số dư đã tới mức dừng, tự bắn đã tắt|残高が停止ラインに達したため、自動射撃をオフにしました
 : chọn số viên (mặc định #) và mức số dư để dừng, mỗi viên vẫn trừ chip như thường.|:発射数(初期値 #)と停止する残高を選びます。1発ごとに通常どおりチップがかかります。
 Xem ngay|今すぐ見る
-Tạo xong sẽ hiện mã khôi phục một lần: chép lại để dùng khi quên mật khẩu.|登録後に復旧コードが一度だけ表示されます。パスワードを忘れたときのために書き留めてください。
+Mất mã khôi phục: gửi yêu cầu hỗ trợ|復旧コードをなくした場合：サポートに申請する
+Tài khoản đang tạm khóa vì có người báo bị chiếm.|乗っ取られたという報告があったため、このアカウントは一時的にロックされています。
+Vào trang Quên mật khẩu: dùng mã phiếu để đặt mật khẩu mới.|「パスワードを忘れた」ページを開き、受付コードで新しいパスワードを設定してください。
+Nếu bạn không báo việc này, gửi yêu cầu hỗ trợ ở đó ngay.|報告したのがあなたでない場合は、すぐにそこからサポートに申請してください。
 Đua Thú|猛獣レース
 Báo Đốm|斑点ヒョウ
 Ngựa Ô|黒馬
@@ -2327,7 +2374,6 @@ Bạn đã có món này rồi.|このアイテムはすでに持っています
 Món này đã phát hết mức.|このアイテムは配布上限に達しました。
 Bạn còn chip ở bàn Casino Live.|Casino Live のテーブルにチップが残っています。
 Mang chip về ví rồi xóa.|チップをウォレットに戻してから削除してください。
-Mật khẩu không đúng.|パスワードが違います。
 Nhập tên tài khoản.|アカウント名を入力してください。
 Tạm ngừng nhận cược để đối chiếu sổ chip.|チップ台帳の照合のためベットを一時停止中です。
 Ván đang dở vẫn chơi nốt được.|進行中のゲームは最後まで遊べます。
@@ -2345,4 +2391,12 @@ Phần kiểm lại không loại trừ được việc đó.|再検証ではそ
 Đã mở hạt: kiểm được một phần|シード公開済み：一部検証できます
 Quá nhiều hạt trong một ván.|1ゲームのシードが多すぎます。
 Đợi ván sau.|次のゲームをお待ちください。
+Đây là trò chơi: chip trả về do máy chủ tạo ra theo bảng có sẵn, không có kinh doanh hay sinh lời nào đứng sau.|これはゲームです。払い戻されるチップは、決められた表に従ってサーバーが作り出すものです。背後に事業や収益はありません。
+Ngoài đời không có khoản đầu tư nào chắc chắn lời. Ai hứa như vậy thì nên coi là lừa đảo.|現実には、必ず儲かる投資は存在しません。それを約束する人は詐欺だと考えてください。
+Nhiều hơn giá # chip chơi|価格より多いゲーム用チップ: #
+Ít hơn giá # chip chơi|価格より少ないゲーム用チップ: #
+Bằng đúng giá gói|パック価格と同額
+Gói này vừa đổi điều kiện. Xem lại rồi hãy đăng ký.|このパックの条件が変更されました。もう一度確認してから申し込んでください。
+Trang đang mở là bản cũ. Tải lại trang rồi đăng ký lại.|開いているページは古い版です。再読み込みしてから、もう一度申し込んでください。
+Hoa hồng chỉ là chip chơi, không đổi ra tiền.|コミッションはゲーム用チップのみで、現金には換えられません。
 `);
