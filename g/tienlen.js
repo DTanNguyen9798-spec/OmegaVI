@@ -315,7 +315,7 @@ const tlView = (g, p) => ({ hand: g.hands[p].slice(), table: g.table && g.table.
 function tlMayDi(g, p, mau) { return g.cap === 1 ? tlBot(tlView(g, p)) : tlKhon({ ...tlView(g, p), by: g.by, passed: g.passed.slice(), ra: (g.ra || []).slice(), dem: !!g.gia }, mau); }
 
 // ===== Giao dien =====
-let tlSel = new Set(), tlT = 0, tlSorted = false, tlHintAt = 0, tlDaKet = null;
+let tlSel = new Set(), tlT = 0, tlChatT = 0, tlSorted = false, tlHintAt = 0, tlDaKet = null;
 // Bien the choi chung ban nay (g/demla.js) doi: khoa trong w.live, tien giu truoc, tien tra va may dong chu
 const TL_THUONG = {
   khoa: 'tienlen', ten: 'Tiến Lên', phu: 'Miền Nam', logo: 'TIẾN LÊN', soLa: 13,
@@ -339,7 +339,7 @@ let tlKieu = TL_THUONG;
 // di: [[nuoc, ban sau nuoc do], ...], nuoc cuoi khong kem ban vi la chinh w.live; g: ban dang dien; chip: so chip truoc khi van chot. Roi tro hay tai lai thi thay ngay w.live
 let tlPhat = null;
 const tlState = () => tlPhat ? tlPhat.g : w.live[tlKieu.khoa];
-const tlStop = () => { clearTimeout(tlT); tlPhat = null; hdDon(); document.querySelectorAll('.tl-shout').forEach(e => e.remove()); };
+const tlStop = () => { clearTimeout(tlT); tlChatDon(); tlPhat = null; hdDon(); document.querySelectorAll('.tl-shout').forEach(e => e.remove()); };
 // Chot chip dung mot lan cho moi van
 function tlSettle(g) {
   if (!g.done || g.paid) return;
@@ -499,6 +499,17 @@ function tlShout(text) {
   e.className = 'tl-shout'; e.textContent = text;
   $('dlg').append(e); setTimeout(() => e.remove(), 1100);
 }
+// Chu "Chat!" dong ngay cho nguoi vua chat (ghe may: chan dung; minh: day ni). Nam ngoai #body nen nuoc ke ve lai van con.
+// Tat hoat canh thi chi hien chu dung yen
+function tlChatDon() { clearTimeout(tlChatT); document.querySelectorAll('.tl-chat').forEach(e => e.remove()); }
+function tlChat(p) {
+  tlChatDon();
+  const o = hdO(p ? `.tl-s${p} .tl-face` : '.tl-felt');
+  if (!o) return;
+  const [x, y] = p ? hdTam(o) : [o.x + o.width / 2, o.y + o.height - 34], w2 = 66;
+  hdThem('tl-chat' + (still() ? ' tl-im' : ''), '<b>Chặt!</b>', hdDiem(Math.max(w2, Math.min(window.innerWidth - w2, x)), y, w2 * 2));
+  tlChatT = setTimeout(tlChatDon, 1400);
+}
 // ===== Dien nuoc di: do cho cu truoc khi ve lai, ve xong thi cho bai bay tu do sang cho moi =====
 const tlGhe = p => hdO(p ? `.tl-s${p} .tl-face` : HD_VI);
 const tlDo = () => ({ tay: new Map([...document.querySelectorAll('[data-tl]')].map(b => [+b.dataset.tl, hdO(b)])), ban: [...document.querySelectorAll('.tl-pile span')].map(e => [e.innerHTML, hdO(e)]) });
@@ -562,7 +573,7 @@ function tlDien(ev) {
   if (p === 0 && ev.cards) tlSel.clear();
   tlRender('');
   tlBay(p, ev, cu);
-  if (ev.chop) { tlShout(ev.chop); window.sfx?.('chop'); } else if (!ev.cards || hdTat()) window.sfx?.(ev.cards ? 'place' : 'pass', p);
+  if (ev.chop) { tlChat(p); window.sfx?.('chop'); } else if (!ev.cards || hdTat()) window.sfx?.(ev.cards ? 'place' : 'pass', p);
   if (g.done) return hdDien(1100, 'tlend', tlNet(g), g.bet, () => tlHu(g));
   tlRun();
 }
@@ -595,7 +606,7 @@ function tlDuyet() {
 }
 function tlMoVan() {
   const g = tlState();
-  hdDon(); tlRender('');
+  tlChatDon(); hdDon(); tlRender('');
   const ms = tlChia(g);
   if (g.done) return hdDien(1300, 'tlend', tlNet(g), g.bet, () => tlHu(g));
   if (ms) { hdBoQua(() => { hdDon(); tlRun(); }); hdSau(ms, () => { hdXong = null; }); }

@@ -101,6 +101,12 @@ dialog.g-tienlen .msg.tl-luot{width:fit-content;max-width:100%;margin-inline:aut
 .g-tienlen .tl-rules ul{padding-left:18px}
 
 .g-tienlen .tl-shout{position:fixed;left:0;right:0;top:30vh;z-index:4;pointer-events:none;font:900 clamp(40px,11vw,76px)/1.1 'Times New Roman',serif;letter-spacing:2px;color:#ffe9b0;text-shadow:0 0 14px #ff8a1f,0 0 34px #ff3a1a,0 4px 0 #5a0a0a,0 12px 16px #000c;animation:tl-shout 1.1s both}
+/* "Chat!" o dung nguoi chat: dap xuong, co quang lua, roi bay len mat dan */
+.tl-chat{display:grid;place-items:center;animation:tl-chat 1.4s both}
+.tl-chat b{padding:2px 12px 4px;border-radius:14px;border:2.5px solid #ffe9a6;background:linear-gradient(#e0252f,#7d0712);box-shadow:0 0 0 2px #4a0409,0 0 22px 8px #ff7a1fb0,0 8px 14px #000c;font:900 30px/1.2 'Paytone One','Baloo 2',sans-serif;text-transform:uppercase;white-space:nowrap;color:#fff6d0;text-shadow:0 2px 0 #4a0409;rotate:-8deg}
+.tl-chat.tl-im{animation:none}
+.calm .hd.tl-chat{display:grid}
+@keyframes tl-chat{0%{opacity:0;scale:2.8}13%{opacity:1;scale:.9}22%{scale:1.12}30%{scale:1}82%{opacity:1;translate:0 0}100%{opacity:0;translate:0 -18px}}
 
 @media(min-width:600px){
   dialog.g-tienlen.g-tienlen{padding:10px 18px}
