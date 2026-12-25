@@ -51,10 +51,10 @@
     if (a[2]?.cuoc) truoc = { ...a[2].cuoc };
     // Lich su: moi hat la so quan do cua mot van
     const m = w.live.xocdia ||= { done: true, ls: [] };
-    if (a[2]?.cuoc && a[2].cuoc !== daGhi) { daGhi = a[2].cuoc; m.ls = [...(m.ls || []), a[0].reduce((t, v) => t + v, 0)].slice(-20); save(); }
+    if (a[2]?.cuoc && a[2].cuoc !== daGhi) { daGhi = a[2].cuoc; window.soVan?.('xocdia', 1); m.ls = [...(m.ls || []), a[0].reduce((t, v) => t + v, 0)].slice(-20); save(); }
     const ls = m.ls || [], dem = f => ls.filter(f).length;
     veLichSu(document.querySelector('#body .acts'), 'xdNan', ls.slice(-14).map(n => `<i class="${n % 2 ? 'le' : 'chan'}" title="${n} đỏ ${4 - n} trắng">${n}</i>`).join(''), ls.length,
-      `<span>Chẵn ${dem(n => !(n % 2))}</span><span>Lẻ ${dem(n => n % 2)}</span><span>4 đỏ ${dem(n => n === 4)}</span><span>4 trắng ${dem(n => !n)}</span>`);
+      `<span>Chẵn ${dem(n => !(n % 2))}</span><span>Lẻ ${dem(n => n % 2)}</span><span>4 đỏ ${dem(n => n === 4)}</span><span>4 trắng ${dem(n => !n)}</span>`, window.soVan?.('xocdia'));
     const them = (id, chu, tat, moi) => {
       const n = document.createElement('button');
       n.className = 'go alt'; n.id = id; n.textContent = chu; n.disabled = tat;
