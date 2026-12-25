@@ -23,7 +23,7 @@ Lệnh khác của `server.js`: `--vai-tro <tên> <chu|quanly|ketoan|hotro>`, `-
 - `node dev.js doichieu`: so sổ cái với ví.
 - Xem đủ lệnh: `node dev.js --help`.
 
-Chỉ bản Dev có: ví khóa (chỉ máy chủ đổi chip) và sổ cái; "Ván của tôi" ở `/toi` (biên lai, tự kiểm kết quả, giới hạn chơi); lấy lại mật khẩu; giới thiệu, đại lý, đầu tư mô phỏng; cửa hàng chip mô phỏng và trợ giúp; nạp, rút giả lập và bàn VIP; phát hiện nhiều tài khoản; cấp máy 5 bậc; phát chip. Cách dùng: `HUONG-DAN.md`.
+Chỉ bản Dev có: ví khóa (chỉ máy chủ đổi chip) và sổ cái (bản thật có sẵn mã nhưng cờ `MAY_CHU_GIU_CHIP` đang tắt); "Ván của tôi" ở `/toi` (biên lai, tự kiểm kết quả, giới hạn chơi); yêu cầu hỗ trợ khi mất cả mã khôi phục; giới thiệu, đại lý, đầu tư mô phỏng; cửa hàng chip mô phỏng và trợ giúp; nạp, rút giả lập và bàn VIP; phát hiện nhiều tài khoản; cấp máy 5 bậc; phát chip. Cách dùng: `HUONG-DAN.md`.
 
 ## Trò chơi
 42 trò, khai trong `config.js`:
@@ -67,7 +67,7 @@ Năm bàn chung (Rồng Hổ, Baccarat, Roulette, Sicbo, Xóc Đĩa) ở đầu 
 - `tep-live.js` (danh sách tệp bản thật được phát), `dong-goi.js` (đóng gói).
 - `socai.js`, `vi.js`: sổ cái và ví khóa (đang dùng ở Dev).
 - `gioithieu*`, `daily*`, `dautu*`, `khuyenmai*`, `cuahang*`, `hotro*`, `naprut*`, `nganhang*`, `banvip*`, `vanhanh*`, `khoiphuc*`, `datk.js`, `phat-*`, `baocao-dev.js`: tính năng chỉ có ở Dev.
-- `dev.js`, `dev/`: công cụ Dev. `choi.js`, `g/choi.js` (máy chủ rút ván), `congbang.js`, `congbang-tinh.js`, `tinhlai.js` (cam kết băm, tính lại ván), `dangky.js` (captcha đăng ký): hiện chỉ bản Dev dùng.
+- `dev.js`, `dev/`: công cụ Dev. `choi.js`, `g/choi.js`, `maynghi.js`, `vi.js`, `socai.js`, `congbang.js`, `congbang-tinh.js`, `tinhlai.js` (máy chủ rút ván, giữ chip, cam kết băm): bản Dev dùng, bản thật chỉ dùng khi bật `MAY_CHU_GIU_CHIP`. `captcha.js`, `makhoiphuc.js` (captcha đăng ký, mã khôi phục): cả hai bản dùng. `dangky.js`, `khoiphuc.js`: phần riêng của Dev.
 - `test/`: kiểm thử (`node --test`). `tai/`: đo tải. `node tai/do-soi.js` đo bộ soi gian lận bắt được bao nhiêu.
 
 ## Giới hạn hiện tại
