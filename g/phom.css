@@ -1,46 +1,68 @@
 dialog.g-phom{width:min(96vw,720px)}
-.g-phom .pm-felt{position:relative;margin:8px 0 6px;padding:8px 6px;border:4px solid #ffc62e;border-radius:28px;background:radial-gradient(ellipse at 50% 42%,#1cc489,#0a6a5a 55%,#05373f);box-shadow:inset 0 6px 22px #000b,0 5px 0 #a85a00}
+/* Ban: thanh boc da co vien vang va ni (anh ban tu dung cua nha, cung bo voi Tien Len), cat 9 manh nen co nao cung khong meo.
+   "dialog.g-phom" de thang g/trong.css */
+dialog.g-phom .pm-felt{position:relative;isolation:isolate;margin:6px 0 10px;padding:3px 2px;border:solid #0000;border-width:13px 12px;border-image:url(../assets/generated/tienlen/lop/ban_doc.webp) 150 fill / 26px stretch;border-radius:34px;background:none;box-shadow:0 14px 26px #000c}
+/* Den treo roi xuong giua ban */
+.g-phom .pm-felt:before{content:'';position:absolute;z-index:-1;inset:0;border-radius:22px;background:radial-gradient(ellipse 62% 48% at 50% 44%,#ffefbd30,#ffd98a0d 55%,#0000 75%),radial-gradient(ellipse at 50% 45%,#0000 52%,#0006);pointer-events:none}
 .g-phom .pm-foes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;align-items:start}
 .g-phom .pm-seat{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0;padding:3px 2px;border-radius:16px;border:2px solid #0000;line-height:1.15}
 .g-phom .pm-seat:nth-child(1),.g-phom .pm-seat:nth-child(3){margin-top:14px}
-.g-phom .pm-seat b{font-size:14px;white-space:nowrap}
-.g-phom .pm-seat small{font-size:12px;color:#ffe9b0}
-.g-phom .pm-seat.on{background:#ffd23e2b;border-color:#ffd23e;box-shadow:0 0 16px #ffd23e99}
-.g-phom .pm-seat.win1{background:#ffd23e40;border-color:#fff3b0;animation:pm-glow 1s ease-in-out infinite}
-.g-phom .pm-ava{display:grid;place-items:center;width:60px;height:60px;margin:-4px 0;border-radius:50%;box-shadow:0 5px 9px #000a}
+.g-phom .pm-seat b{max-width:100%;margin-top:2px;padding:1px 6px;border-radius:10px;background:linear-gradient(#24130c,#0b0605);box-shadow:0 0 0 1px #c99a4eaa,0 2px 4px #000a;font-size:13px;line-height:17px;white-space:nowrap;color:#f8e6ba}
+.g-phom .pm-seat small{font-size:12px;font-weight:700;color:#ffe9b0;text-shadow:0 1px 2px #000}
+/* So la con lai: mot xap bai up nho canh con so */
+.g-phom .pm-seat small.con:before{content:'';display:inline-block;width:8px;height:11px;margin-right:6px;vertical-align:-1px;border-radius:2px;border:1px solid #f0d28c;background:#6e0f22;box-shadow:2px -1px 0 -1px #f0d28c,3px -1px 0 #4a0915}
+.g-phom .pm-ava{position:relative;display:grid;place-items:center;flex:none;width:58px;height:58px;margin:-3px 0;border-radius:50%;box-shadow:0 6px 8px #000c,0 9px 14px #0007}
 .g-phom .pm-ava svg{width:100%;height:100%;display:block}
-.g-phom .on .pm-ava{animation:pm-bounce .7s ease-in-out infinite}
+/* Den luot: vong sang chay quanh chan dung, bang ten thanh mieng dong */
+.g-phom .pm-seat.on .pm-ava{box-shadow:0 0 16px 4px #ffc85a99}
+.g-phom .pm-seat.on .pm-ava:before{content:'';position:absolute;inset:-4px;border-radius:50%;background:conic-gradient(#0000,#ffd36a 40%,#fff6d8 50%,#0000 52%);-webkit-mask:radial-gradient(closest-side,#0000 85%,#000 87%);mask:radial-gradient(closest-side,#0000 85%,#000 87%);animation:pm-xoay .9s linear infinite}
+.g-phom .pm-seat:is(.on,.win1) b{background:linear-gradient(#ffe9ae,#d29a3c);color:#2a1503;box-shadow:0 0 0 1px #fff3cf,0 0 12px #ffc85a}
+.g-phom .pm-seat.win1 .pm-ava{box-shadow:0 0 0 3px #fff0bd,0 0 22px 8px #ffb83ecc;animation:pm-glow 1s ease-in-out infinite}
 .g-phom .pm-mini{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;width:22px;height:30px;flex:none;border-radius:4px;background:linear-gradient(165deg,#fff,#f1efe9);color:#15151c;font-size:14px;font-weight:800;line-height:1;box-shadow:0 0 0 1px #0004,0 2px 3px #0007}
 .g-phom .pm-mini i{font-style:normal;font-size:13px}
 .g-phom .pm-mini.red{color:#d2141f}
+.g-phom .pm-mini{position:relative}
+/* La an nam trong phom: cham do o goc duoi */
+.g-phom .pm-mini.an:after{content:'';position:absolute;right:1px;bottom:1px;width:6px;height:6px;border-radius:50%;background:#e01450;box-shadow:0 0 0 1px #fff}
 .g-phom .pm-mini.sent{background:#bdeaff;box-shadow:0 0 0 2px #2fd0ff,0 2px 3px #0007}
 .g-phom .pm-pile,.g-phom .pm-left,.g-phom .pm-melds{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;max-width:100%}
 .g-phom .pm-pile{min-height:30px}
 .g-phom .pm-pile .pm-mini{background:#d8d3c6}
 .g-phom .pm-melds{gap:3px 6px}
-.g-phom .pm-meld{display:flex;padding:2px;border-radius:7px;background:#ffd23e55}
+.g-phom .pm-meld{display:flex;padding:2px;border-radius:7px;background:linear-gradient(#ffdf8a66,#b9822e55);box-shadow:inset 0 0 0 1px #ffdf8a99,0 3px 6px #0007}
 .g-phom .pm-meld .pm-mini+.pm-mini,.g-phom .pm-left .pm-mini+.pm-mini{margin-left:-7px}
 .g-phom .pm-meld .pm-mini,.g-phom .pm-left .pm-mini{justify-content:flex-start;align-items:flex-start;padding:3px 0 0 2px}
 .g-phom .pm-left{opacity:.9;padding-left:7px}
-.g-phom .pm-mid{position:relative;display:flex;justify-content:center;gap:28px;margin:6px 0 2px}
-.g-phom .pm-stock,.g-phom .pm-last{display:flex;flex-direction:column;align-items:center;font-size:12px;font-weight:800;min-width:60px}
+.g-phom .pm-mid{position:relative;display:flex;justify-content:center;gap:30px;margin:6px 0 4px}
+/* Bon chat in mo duoi noc va la vua danh */
+.g-phom .pm-mid:before{content:'♠ ♥ ♣ ♦';position:absolute;z-index:-1;left:0;right:0;top:50%;translate:0 -60%;font:26px/1 serif;letter-spacing:clamp(8px,6vw,42px);white-space:nowrap;overflow:hidden;color:#f0d28c1f;pointer-events:none}
+.g-phom .pm-stock,.g-phom .pm-last{display:flex;flex-direction:column;align-items:center;font-size:12px;font-weight:800;min-width:64px}
+.g-phom .pm-mid small{padding:0 8px;border-radius:9px;background:#0a0504cc;box-shadow:0 0 0 1px #c99a4e80;line-height:17px;white-space:nowrap;color:#f6e3b6}
 .g-phom .pm-mid .pc{width:52px}
 /* Bo bai moi: bn-la trong ban.css la lop phu tuyet doi, o day la la thuong */
 .g-phom .pc{border-radius:9%/6.5%;filter:none}
 .g-phom .bn-la.pc{position:static;display:block;height:auto;aspect-ratio:63/88;box-shadow:inset 0 0 0 1px #0003,0 3px 5px #0008}
-.g-phom .pm-stock .pc{box-shadow:3px 3px 0 #7a0c2a,6px 6px 0 #5a0820}
-.g-phom .pm-last i{width:52px;height:73px;border:2px dashed #ffe27a88;border-radius:8px}
-.g-phom .pm-last.hot .pc{filter:drop-shadow(0 0 9px #ffd23e);animation:pm-glow .8s ease-in-out infinite}
-.g-phom .pm-me{display:flex;flex-direction:column;align-items:center;gap:3px;min-height:36px;border-radius:14px;padding:2px}
-.g-phom .pm-me.on{background:#ffd23e1f}
-.g-phom .pm-hello{padding:26px 0;font-weight:800;color:#ffe9b0}
+/* Noc day mong theo so la con lai (--d) */
+.g-phom .pm-stock .pc{box-shadow:var(--d) var(--d) 0 #efe4cc,calc(var(--d)*2) calc(var(--d)*2) 0 #6e0f22,calc(var(--d)*3) calc(var(--d)*3) 0 #efe4cc,calc(var(--d)*4) calc(var(--d)*4) 0 #4a0915,calc(var(--d)*4 + 2px) calc(var(--d)*4 + 6px) 9px #000c}
+/* Cho la vua danh: khung vang lot duoi */
+.g-phom .pm-last{position:relative}
+.g-phom .pm-last>.pc,.g-phom .pm-last>i{outline:1.5px solid #e9c77a88;outline-offset:3px}
+.g-phom .pm-last i{position:relative;width:52px;height:73px;margin-bottom:6px;border-radius:6px;background:#00000045;box-shadow:inset 0 4px 10px #0009}
+.g-phom .pm-last i:after{content:'♠';position:absolute;inset:0;display:grid;place-items:center;font:normal 26px serif;color:#f0d28c55}
+/* An duoc: la sang len, mui ten chi vao */
+.g-phom .pm-last.hot>.pc{outline:3px solid #ffe27a;box-shadow:0 0 18px 7px #ffc23ecc;animation:pm-glow .8s ease-in-out infinite}
+.g-phom .pm-last.hot small{background:linear-gradient(#ffe9ae,#d29a3c);color:#2a1503}
+.g-phom .pm-last.hot:after{content:'◀';position:absolute;left:calc(100% - 1px);top:30%;font-size:20px;color:#ffe27a;text-shadow:0 0 8px #ff9a1f,0 1px 2px #000;animation:pm-chi .6s ease-in-out infinite alternate}
+.g-phom .pm-me{display:flex;flex-direction:column;align-items:center;gap:3px;min-height:36px;border-radius:14px 14px 18px 18px;padding:2px;background:linear-gradient(#0000,#0003);box-shadow:inset 0 1px 0 #e9c77a55}
+.g-phom .pm-me.on{background:linear-gradient(#ffd23e08,#ffd23e30);box-shadow:inset 0 0 0 1.5px #ffd36a,0 0 12px #ffc85a66}
+.g-phom .pm-hello{margin:8px 10px 6px;padding:20px 6px;border-radius:16px;font-weight:800;color:#ffe9b0;background:#0000002e;box-shadow:inset 0 0 0 1px #e9c77a44;text-shadow:0 1px 2px #000}
 .g-phom .pm-res{list-style:none;counter-reset:pm;max-width:250px;margin:8px auto}
-.g-phom .pm-res li{counter-increment:pm;display:flex;justify-content:space-between;gap:8px;margin:3px 0;padding:2px 12px;border-radius:12px;background:#0005;font-weight:700}
+.g-phom .pm-res li{counter-increment:pm;display:flex;justify-content:space-between;gap:8px;margin:3px 0;padding:2px 12px;border-radius:12px;background:linear-gradient(#1c0f09e6,#0a0504e6);box-shadow:inset 0 0 0 1px #c99a4e66;font-weight:700}
 .g-phom .pm-res li span:before{content:counter(pm) ". "}
 .g-phom .pm-res .first{background:var(--metal);color:var(--ink)}
 .g-phom .busy .pm-res,.g-phom .busy .pm-info{visibility:hidden}
 .g-phom .msg{font-size:16px;margin:4px 0;line-height:1.3}
-.g-phom .pm-hand{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 6px;padding:8px 0 2px;min-height:96px}
+.g-phom .pm-hand{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 6px;padding:8px 0 3px;min-height:96px;border-radius:14px;background:linear-gradient(#0000 35%,#4a2a1ccc 85%,#1d0e09);box-shadow:inset 0 -2px 0 #c99a4e99}
 .g-phom .pm-card{position:relative;display:grid;align-content:center;width:56px;padding:0;border-radius:9px;transition:transform .15s;touch-action:manipulation}
 .g-phom .pm-card>*{grid-area:1/1}
 .g-phom .pm-card .pc{display:block;width:100%}
@@ -50,43 +72,71 @@ dialog.g-phom{width:min(96vw,720px)}
 .g-phom .pm-card.m0{--m:#ff3f8e}.g-phom .pm-card.m1{--m:#2fe08a}.g-phom .pm-card.m2{--m:#2fd0ff}
 .g-phom .pm-card.sel{transform:translateY(-9px) scale(1.07)}
 .g-phom .pm-card.sel>.pc{outline:3px solid #fff;outline-offset:3px}
-.g-phom .pm-card.ate:after{content:'ĂN';grid-area:1/1;place-self:start end;margin:-6px -4px 0 0;z-index:1;padding:0 5px;border-radius:8px;background:#d3104a;border:1px solid #fff;font-size:11px;font-weight:800}
+.g-phom .pm-card.ate:after{content:'ĂN';grid-area:1/1;place-self:start end;margin:-6px -4px 0 0;z-index:1;padding:0 5px;border-radius:8px;background:linear-gradient(#ff3d6e,#b00a3a);border:1.5px solid #ffe27a;box-shadow:0 2px 4px #000a;color:#fff;font-size:11px;font-weight:800}
 .g-phom .pm-card.lock .pc{filter:brightness(.72)}
 .g-phom .pm-info{font-size:13px;color:#e2d2ff;margin:2px 0}
 .g-phom .pm-info b{color:var(--gold);font-size:16px}
 .g-phom .pm-acts{gap:8px;flex-wrap:nowrap;margin:6px 0 8px}
 .g-phom .pm-acts .go{flex:1;max-width:130px;min-height:44px;padding:8px 4px;font-size:17px;white-space:nowrap}
-.g-phom .pm-rules summary{cursor:pointer;min-height:32px;line-height:32px;font-weight:800;color:#ffe9b0}
+.g-phom .pm-rules summary{cursor:pointer;min-height:40px;line-height:40px;font-weight:800;color:#ffe9b0}
 .g-phom .pm-rules .rule{text-align:left}
 @media(min-width:600px){
   .g-phom .pm-hand{flex-wrap:nowrap;gap:5px;padding-top:12px}
   .g-phom .pm-card{flex:0 1 62px;min-width:0}
   .g-phom .pm-card.meld>.pc{box-shadow:0 0 0 2px var(--m),0 0 12px var(--m)}
   .g-phom .pm-mini{width:26px;height:36px;font-size:16px}
-  .g-phom .pm-ava{width:70px;height:70px;margin:-3px 0}
+  .g-phom .pm-ava{width:68px;height:68px;margin:-3px 0}
+  .g-phom .pm-seat b{font-size:14px}
+  dialog.g-phom .pm-felt{padding:4px 8px;border-width:18px;border-image-width:36px;border-radius:46px}
+  .g-phom .pm-felt:before{border-radius:30px}
+  .g-phom .pm-mid{gap:48px}
 }
 /* May tinh man thap: bang xep hang hai cot de nut Van moi nam trong man */
 @media(min-width:600px) and (min-height:501px) and (max-height:800px){
   .g-phom .pm-res{display:grid;grid-template-columns:1fr 1fr;gap:4px 8px;max-width:520px;margin:4px auto}
   .g-phom .pm-res li{margin:0}
+  /* ban va cac hang ben duoi ep lai cho ca van nam trong 720 px */
+  dialog.g-phom{padding-top:8px;padding-bottom:4px}
+  .g-phom h2{font-size:24px;line-height:1.15;margin-bottom:0}
+  .g-phom h2+p{margin:0}
+  dialog.g-phom .pm-felt{margin:3px 0 4px;padding:0 6px;border-width:13px 14px;border-image-width:28px;border-radius:38px}
+  .g-phom .pm-seat{gap:1px}
+  .g-phom .pm-seat:nth-child(1),.g-phom .pm-seat:nth-child(3){margin-top:6px}
+  .g-phom .pm-seat small{line-height:14px}
+  .g-phom .pm-ava{width:54px;height:54px;margin:-1px 0}
+  .g-phom .pm-mid{margin:2px 0}
+  .g-phom .pm-mini{width:22px;height:30px;font-size:14px}
+  .g-phom .pm-mini i{font-size:12px}
+  .g-phom .pm-pile{min-height:30px}
+  .g-phom .pm-hello{margin:4px 10px;padding:16px 6px}
+  .g-phom .msg{margin:2px 0}
+  .g-phom .pm-hand{padding-top:10px}
+  .g-phom .pm-info{margin:0}
+  .g-phom .pm-acts{margin:3px 0 2px}
+  .g-phom .chips{margin:4px 0;gap:8px}
+  .g-phom .chips button{width:44px;height:44px;font-size:13px}
+  .g-phom #pm-deal{margin:2px 0;min-height:42px;padding-block:6px}
+  .g-phom #pm-deal+.rule{margin:2px 0 0}
 }
-@keyframes pm-bounce{50%{transform:translateY(-5px)}}
+@keyframes pm-xoay{to{transform:rotate(1turn)}}
+@keyframes pm-chi{to{translate:4px 0}}
 @keyframes pm-glow{50%{transform:scale(1.04)}}
-.g-phom .pm-mid .pc{margin-bottom:6px}
+.g-phom .pm-mid .pc{margin-bottom:8px}
 .g-phom .pm-me:empty:before{content:"";}
 .g-phom .pm-me .pm-pile:empty:before{content:"Bài bạn đánh hiện ở đây";font-size:12px;line-height:30px;color:#c9f5e0aa}
 /* Dien thoai xoay ngang: thu ban cho lot man, thay du noc bai va bai cua minh */
 @media(max-height:500px) and (orientation:landscape) and (min-width:600px){
   .g-phom .pm-seat:nth-child(1),.g-phom .pm-seat:nth-child(3){margin-top:0}
-  .g-phom .pm-seat{gap:1px;padding:1px 2px}
-  .g-phom .pm-seat b{font-size:13px}
+  .g-phom .pm-seat{gap:0;padding:0 2px}
+  .g-phom .pm-seat b{font-size:12px;line-height:15px;margin:2px 0 0;padding:0 5px}
   .g-phom .pm-seat small{font-size:11px}
   .g-phom .pm-ava{width:42px;height:42px;margin:-2px 0}
   .g-phom .pm-mini{width:22px;height:30px;font-size:14px}
   .g-phom .pm-mid{margin:2px 0 0}
-  .g-phom .pm-mid .pc{width:40px;margin-bottom:2px}
+  .g-phom .pm-mid small{line-height:14px}
+  .g-phom .pm-mid .pc{width:40px;margin-bottom:6px}
   .g-phom .pm-last i{width:40px;height:56px}
-  .g-phom .pm-hello{padding:20px 0}
+  .g-phom .pm-hello{margin:4px 8px;padding:14px 4px}
   /* la tren tay chi rong 30px: nhan AN xuong day la de khong che so */
   .g-phom .pm-card.meld:before{margin:0 5px 2px;height:3px}
   .g-phom .pm-card.ate:after{place-self:end center;margin:0 0 -8px}
@@ -109,20 +159,20 @@ dialog.g-phom{width:min(96vw,720px)}
   .g-phom .pm-me{flex-flow:row wrap;justify-content:center;gap:3px 10px;min-height:32px;padding:1px}
   .g-phom .pm-res{display:grid;grid-template-columns:1fr 1fr;gap:3px 6px;max-width:none;margin:3px 0}
   .g-phom .pm-res li{margin:0;padding:0 8px;font-size:12px;white-space:nowrap}
-  .g-phom .pm-rules summary{min-height:28px;line-height:28px}
 }
 /* Dien thoai doc man thap: cam 10 la van thay hang nut Boc, An, Danh ma khong phai cuon */
 @media(max-width:599px) and (max-height:760px){
-  dialog.g-phom{padding-top:10px}
+  dialog.g-phom{padding-top:8px}
   .g-phom h2{font-size:22px;margin-bottom:0}
   .g-phom h2+p{margin:2px 0}
-  .g-phom .pm-felt{margin:4px 0;padding:4px 3px}
+  dialog.g-phom .pm-felt{margin:3px 0 4px;padding:0;border-width:11px 9px;border-image-width:22px}
   .g-phom .pm-seat:nth-child(1),.g-phom .pm-seat:nth-child(3){margin-top:0}
-  .g-phom .pm-seat{gap:1px}
-  .g-phom .pm-seat b{font-size:13px}
+  .g-phom .pm-seat{gap:0}
+  .g-phom .pm-seat b{font-size:12px;line-height:15px;padding:0 5px}
   .g-phom .pm-ava{width:44px;height:44px;margin:-2px 0}
   .g-phom .pm-mid{margin:3px 0 1px}
-  .g-phom .pm-mid .pc{width:44px;margin-bottom:5px}
+  .g-phom .pm-mid small{line-height:15px}
+  .g-phom .pm-mid .pc{width:44px;margin-bottom:6px}
   .g-phom .pm-last i{width:44px;height:62px}
   .g-phom .msg{margin:2px 0}
   .g-phom .pm-hand{gap:6px;padding-bottom:0}
@@ -132,7 +182,8 @@ dialog.g-phom{width:min(96vw,720px)}
 /* 360x640: ca khi ba nha da ha het bai */
 @media(max-width:599px) and (max-height:650px){
   .g-phom .pm-ava{width:40px;height:40px}
-  .g-phom .pm-mid .pc{width:40px;margin-bottom:2px}
+  .g-phom .pm-mid .pc{width:40px;margin-bottom:5px}
   .g-phom .pm-last i{width:40px;height:56px}
   .g-phom .pm-card{width:52px}
 }
+@media(prefers-reduced-motion:reduce){.g-phom .pm-seat .pm-ava:before,.g-phom .pm-last.hot:after,.g-phom .pm-last.hot>.pc,.g-phom .pm-seat.win1 .pm-ava{animation:none}}

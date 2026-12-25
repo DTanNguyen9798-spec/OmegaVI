@@ -229,7 +229,7 @@ const pmLa = c => typeof bnLa !== 'function' ? cardSvg(c) : c ? bnLa(c).replace(
 const pmMini = (c, cls = '') => `<span class="pm-mini ${c[1] > 1 ? 'red' : ''} ${c[0] === 10 ? 'muoi' : ''} ${cls}" role="img" aria-label="${pmName(c)}">${face(c[0])}<i>${'♠♣♦♥'[c[1]]}</i></span>`;
 const pmByRank = (a, b) => pmV(a) - pmV(b) || a[1] - b[1];
 const pmBySuit = (a, b) => a[1] - b[1] || pmV(a) - pmV(b);
-const pmMeldHtml = (g, p) => g.melds[p].length ? `<div class="pm-melds">${g.melds[p].map(m => `<span class="pm-meld">${[...m].sort(pmByRank).map(c => pmMini(c, g.sent.some(s => pmKey(s.c) === pmKey(c)) ? 'sent' : '')).join('')}</span>`).join('')}</div>` : '';
+const pmMeldHtml = (g, p) => g.melds[p].length ? `<div class="pm-melds">${g.melds[p].map(m => `<span class="pm-meld">${[...m].sort(pmByRank).map(c => pmMini(c, [g.sent.some(s => pmKey(s.c) === pmKey(c)) && 'sent', g.eaten[p].some(x => pmKey(x) === pmKey(c)) && 'an'].filter(Boolean).join(' '))).join('')}</span>`).join('')}</div>` : '';
 const pmPile = (g, p) => `<div class="pm-pile">${g.discards[p].map(c => pmMini(c)).join('')}</div>`;
 const pmScoreText = (g, r) => r.p === g.u ? 'Ù!' : g.u !== undefined ? 'Thua ù' : r.mom ? 'Móm' : `${r.pts} điểm`;
 
@@ -237,7 +237,7 @@ function pmSeat(g, p) {
   if (!g) return `<div class="pm-seat" data-ghe="${p}">${pmAva(p)}<b>${PM_WHO[p][0]}<span class="nhan-may">Máy</span></b></div>`;
   const on = !g.done && g.turn === p, r = g.done && pmRank(g).find(x => x.p === p);
   return `<div class="pm-seat ${on ? 'on' : ''} ${g.done && g.winner === p ? 'win1' : ''}" data-ghe="${p}">${pmAva(p)}<b>${PM_WHO[p][0]}<span class="nhan-may">Máy</span></b>
-    <small>${g.done ? pmScoreText(g, r) : `${g.hands[p].length} lá${g.turns[p] === 4 ? ' · đã hạ' : ''}`}</small>
+    <small${g.done ? '' : ' class="con"'}>${g.done ? pmScoreText(g, r) : `${g.hands[p].length} lá${g.turns[p] === 4 ? ' · đã hạ' : ''}`}</small>
     ${g.done && g.hands[p].length ? `<div class="pm-left">${[...g.hands[p]].sort(pmBySuit).map(c => pmMini(c)).join('')}</div>` : ''}${pmMeldHtml(g, p)}${pmPile(g, p)}</div>`;
 }
 
@@ -279,7 +279,7 @@ function pmDraw(fx, msg) {
     return `<button class="pm-card ${cls}" data-pm="${k}" aria-pressed="${pmSel === k}" aria-label="${pmName(c)}">${pmLa(c)}</button>`;
   }).join('') ?? '';
   const center = !g ? `<p class="pm-hello">Bàn đã sẵn, chọn mức rồi chia bài</p>` : g.done ? `<ol class="pm-res">${pmRank(g).map(r => `<li class="${r.p === g.winner ? 'first' : ''}"><span>${PM_WHO[r.p][0]}</span><b>${pmScoreText(g, r)}</b></li>`).join('')}</ol>`
-    : `<div class="pm-mid"><span class="pm-stock">${pmLa(null)}<small>Nọc ${g.stock.length}</small></span>
+    : `<div class="pm-mid"><span class="pm-stock" style="--d:${(g.stock.length / 10).toFixed(2)}px">${pmLa(null)}<small>Nọc ${g.stock.length}</small></span>
       <span class="pm-last ${eatable ? 'hot' : ''}">${g.last ? pmLa(g.last.c) : '<i></i>'}<small>${g.last ? PM_WHO[g.last.p][0] + ' đánh' : 'Chưa có lá'}</small></span></div>`;
 
   $('body').innerHTML = `<h2>Phỏm</h2>${balance(pmPhat?.chip)}<div class="pm-felt"><div class="pm-foes">${[3, 2, 1].map(p => pmSeat(g, p)).join('')}</div>
