@@ -63,14 +63,48 @@ SAO_LUU_GIO=24
 # số bản tự động được giữ
 SAO_LUU_GIU=14
 ```
-Bản sao tên `tu-dong-...db` nằm trong `data\sao-luu`, mỗi bản được mở thử xong mới tính là đạt. Khi quá số bản, máy xóa bản `tu-dong-` cũ nhất; bản chép tay không bị đụng. Bản mới hỏng, ổ đĩa sắp đầy, hoặc bản cũ có nhiều dữ liệu hơn bản mới thì không xóa và báo ở mục **Bảo vệ**. Máy tắt thì không sao lưu; bật lại, quá hạn là chép ngay. Bản Dev không tự sao lưu.
+Bản sao tên `tu-dong-...db` nằm trong `data\sao-luu`, mỗi bản được mở thử xong mới tính là đạt. Khi quá số bản, máy xóa bản `tu-dong-` cũ nhất; bản chép tay không bị đụng. Bản mới hỏng, ổ đĩa sắp đầy, hoặc bản cũ có nhiều dữ liệu hơn bản mới thì không xóa và báo ở mục **Bảo vệ**. Máy tắt thì không sao lưu; bật lại, quá hạn là chép ngay.
 
+Chép tay một bản, lúc nào cũng được:
 ```
 node server.js --sao-luu
 ```
 Bản sao nằm trong `data\sao-luu`. Chép nó sang ổ khác hoặc USB. Thư mục `data` không lên GitHub, nên mất máy là mất dữ liệu nếu chưa chép.
 
 Thử xem bản sao có dùng được không: `node server.js --thu-khoi-phuc <tệp>`. Cất riêng tệp `data\khoa-bi-mat`: thiếu nó thì phải cài lại xác thực hai lớp.
+
+### Thử trên bản chép rồi mới bật
+Đã thử với dữ liệu giả (5.000 tài khoản, 411 MB) và đạt; chưa thử với dữ liệu thật. Mở một cửa sổ PowerShell **mới**, chạy lần lượt:
+```
+cd D:\Code\OMEGAVI
+node server.js --sao-luu
+mkdir D:\thu-sao-luu
+dir data\sao-luu\omegavi-*.db | sort Name | select -Last 1 | copy -Destination D:\thu-sao-luu\omegavi.db
+copy data\khoa-bi-mat D:\thu-sao-luu\
+$env:OMEGAVI_DATA="D:\thu-sao-luu"; $env:PORT="8124"; $env:SAO_LUU_GIO="24"
+node server.js
+```
+1. Dòng `[LIVE]` phải ghi `D:\thu-sao-luu`. Ghi `data` thì bấm `Ctrl + C` ngay và dừng lại.
+2. Chờ dòng `Đã sao lưu tự động: ...` (vài giây đến vài phút). Vào http://localhost:8124/admin.html: đèn **Sao lưu** ở **Tổng quan** phải xanh.
+3. Bấm `Ctrl + C`, thử bản vừa chép. Phải thấy "Tệp lành", "liền mạch" và đúng số người chơi:
+```
+node server.js --thu-khoi-phuc (dir D:\thu-sao-luu\sao-luu\tu-dong-*.db | sort Name | select -Last 1).FullName
+```
+4. **Đóng cửa sổ này**, rồi xóa thư mục `D:\thu-sao-luu` (trong đó có dữ liệu người chơi).
+
+**Bật thật:** thêm `SAO_LUU_GIO=24` vào `may-chu.env`, tắt máy chủ rồi chạy lại. Ổ đĩa cần trống ít nhất 16 lần cỡ tệp `data\omegavi.db`, thêm 200 MB; thiếu chỗ thì giảm `SAO_LUU_GIU`.
+
+**Tắt lại:** đổi thành `SAO_LUU_GIO=0` rồi chạy lại máy chủ. Các bản đã chép vẫn còn.
+
+**Lấy lại dữ liệu từ một bản sao:** tắt máy chủ, rồi chạy các lệnh dưới, thay `<tên bản sao>`. Dữ liệu đang có được cất sang một thư mục `data\cu-<ngày giờ>`, không bị xóa. Mọi thứ xảy ra sau lúc chép bản đó sẽ mất.
+```
+$cu="data\cu-$(Get-Date -Format yyyyMMdd-HHmmss)"
+mkdir $cu
+move data\omegavi.db* $cu
+copy data\sao-luu\<tên bản sao> data\omegavi.db
+node server.js
+```
+Muốn quay lại như trước: tắt máy chủ, xóa `data\omegavi.db*`, rồi chuyển các tệp `omegavi.db*` trong thư mục `data\cu-...` đó về lại `data`.
 
 ### Gửi cảnh báo ra ngoài (tắt sẵn)
 Mặc định cảnh báo chỉ hiện ở mục **Bảo vệ**. Muốn nhận cả trên điện thoại: tự tạo một webhook ở ứng dụng bạn dùng (Discord, Slack...), thêm `CANH_BAO_URL=https://...` vào `may-chu.env`, chạy `node server.js --thu-canh-bao` để gửi một tin thử, rồi chạy lại máy chủ. Tin gửi đi chỉ có loại cảnh báo, không có tên người, địa chỉ mạng hay số chip. Địa chỉ webhook coi như mật khẩu, đừng đưa lên GitHub. Máy chủ tắt hay sập thì không gửi được gì.
@@ -84,6 +118,8 @@ Muốn vào trang quản trị của bản Dev (http://localhost:8130/admin.html
 Mở http://localhost:8130/dev. Ở đây tạo tài khoản thử, cộng trừ chip, chọn sẵn kết quả ván kế. Dữ liệu thử nằm riêng, không đụng người chơi thật.
 
 Các việc đó cũng làm được bằng dòng lệnh, xem `node dev.js --help`.
+
+Bản Dev **tự sao lưu**: mỗi 24 giờ, giữ 5 bản trong `data\dev\sao-luu`, tách hẳn bản thật. Đổi trước khi chạy: `$env:DEV_SAO_LUU_GIO="6"` (số giờ, `"0"` là tắt), `$env:DEV_SAO_LUU_GIU="3"` (số bản).
 
 **Công bằng và bảo vệ người chơi (chỉ bản Dev).** Người chơi đăng nhập mở http://localhost:8130/toi ("Ván của tôi" ở sảnh):
 - Biên lai từng ván (30 ngày), tiền lấy từ sổ cái. Ván đã xong có nút "Kiểm lại": máy của người chơi tự tính lại số ngẫu nhiên từ hạt đã mở và so với cam kết công bố trước ván. Ván bị sắp sẵn hay ép bài ghi rõ "VÁN BỊ ÉP". Casino Live cũng có: cả bàn chung một cam kết mỗi ván, hạt khách là hạt của những người đặt gộp lại nên bạn chỉ kiểm được hạt của mình có trong đó, không loại trừ được việc máy chủ tự thêm hạt hay ngắt ván để chọn kết quả (trang `/toi` ghi rõ); tiền Live không ghi từng ván vào sổ cái. Ván khách chưa đăng nhập chưa có phần này.

@@ -2,9 +2,10 @@
 //   node dev.js          sanh + API + trang Dev tai http://localhost:8130/dev
 //   node dev.js angian   thu an gian moi tro tren may chu tam (xem dev/angian.js)
 //   node dev.js --help   cac lenh
-// Du lieu rieng o data/dev/ (doi bang bien DEV_DATA). server.js khong mo du lieu nay, dev.js khong mo du lieu that.
+// Tu sao luu vao data/dev/sao-luu/ khi mo sanh (DEV_SAO_LUU_GIO, DEV_SAO_LUU_GIU). Du lieu rieng o data/dev/ (doi bang bien DEV_DATA). server.js khong mo du lieu nay, dev.js khong mo du lieu that.
 const fs = require('node:fs'), path = require('node:path'), vm = require('node:vm'), crypto = require('node:crypto');
 const { create, setAdmin, hoiMatKhau, openDb, docNghi, blank, cleanName, Err, GAMES } = require('./server.js');
+const SL = require('./saoluu.js');
 const MAX = Number.MAX_SAFE_INTEGER, TOI_DA = 1e15, CAP = 100000;
 const LOOP = ['localhost', '127.0.0.1', '[::1]'];
 const LOAI = { chip: ['chip', 'chip'], diem: ['free', 'điểm'] }; // diem: phan diem thuong, khong dung toi diem PAID hay LOCKED
@@ -240,10 +241,18 @@ const thuMuc = () => process.env.DEV_DATA ? path.resolve(process.env.DEV_DATA) :
 // captcha, canSoi: mo sanh bang dong lenh thi bat; goi tu test thi tat, tru khi yeu cau (test ghi thang chip vao vi de dung canh)
 function taoDev({ dir = thuMuc(), captcha = false, canSoi = false, ...o } = {}) { hangRao(); const dev = gan(captcha, canSoi); return Object.assign(create({ ...o, dir, https: false, hosts: [], dev }), { maCaptcha: dev.maCaptcha }); }
 
+// Sao luu tu dong cua ban DEV: chi main() bat, taoDev() cua test thi khong. Ten bien rieng de cau hinh SAO_LUU_GIO cua ban that khong lan sang
+function lichDev(env = process.env) {
+  const so = (k, macDinh, min) => { const v = env[k]?.trim() || String(macDinh), n = Number(v); if (!/^\d+$/.test(v) || n < min || n > 8760) bad(`${k} phải là số nguyên từ ${min} đến 8760.`); return n; };
+  return { gio: so('DEV_SAO_LUU_GIO', 24, 0), giu: so('DEV_SAO_LUU_GIU', 5, 1) };
+}
+
 // ---- Dong lenh ----
 const GIUP = `Công cụ Dev của OmegaVI, chỉ chạy trên máy này. Dữ liệu riêng ở data/dev/.
 
 node dev.js                                  Mở sảnh và trang Dev (http://localhost:8130/dev, đổi cổng bằng biến PORT)
+                                             Tự sao lưu vào data/dev/sao-luu mỗi 24 giờ, giữ 5 bản. Đổi bằng biến
+                                             DEV_SAO_LUU_GIO (0 là tắt) và DEV_SAO_LUU_GIU
 node dev.js tao-admin <tên>                 Tạo hoặc đặt lại mật khẩu quản trị của bản Dev (mật khẩu được hỏi sau)
 
 Tài khoản thử
@@ -335,10 +344,15 @@ async function main(args) {
     try { lenh(args, congCu(s), t => console.log(t)); } finally { s.db.close(); }
     return;
   }
-  const host = process.env.HOST || '127.0.0.1', port = Number(process.env.PORT || 8130), app = taoDev({ captcha: true, canSoi: true });
+  const host = process.env.HOST || '127.0.0.1', port = Number(process.env.PORT || 8130), { gio, giu } = lichDev(), dir = thuMuc(), app = taoDev({ dir, captcha: true, canSoi: true, saoLuuGio: gio });
+  let dungLich = () => {};
   app.server.on('error', e => { console.error(e.code === 'EADDRINUSE' ? `Cổng ${port} đang có chương trình khác dùng. Đổi cổng bằng biến PORT.` : e.message); process.exit(1); });
-  app.server.listen(port, host, () => console.log(`[DEV] Bản DEV, chỉ trên máy này, dữ liệu thử: ${path.join(thuMuc(), 'omegavi.db')}\nTrang Dev: http://localhost:${port}/dev   Sảnh: http://localhost:${port}`));
-  for (const s of ['SIGINT', 'SIGTERM']) process.once(s, () => app.close().then(() => process.exit(0)));
+  app.server.listen(port, host, () => {
+    console.log(`[DEV] Bản DEV, chỉ trên máy này, dữ liệu thử: ${path.join(dir, 'omegavi.db')}\nTrang Dev: http://localhost:${port}/dev   Sảnh: http://localhost:${port}`);
+    console.log(gio ? `Sao lưu tự động mỗi ${gio} giờ, giữ ${giu} bản trong ${path.join(dir, 'sao-luu')}. Tắt bằng biến DEV_SAO_LUU_GIO=0.` : 'Sao lưu tự động đang tắt (DEV_SAO_LUU_GIO=0).');
+    dungLich = SL.lenLich({ store: app, openDb, dir, gio, giu, bao: app.pt.bao, lam: x => SL.saoLuuPhu({ ...x, laDev: true }) });
+  });
+  for (const s of ['SIGINT', 'SIGTERM']) process.once(s, () => { dungLich(); app.close().then(() => process.exit(0)); });
 }
-module.exports = { taoDev, congCu, hangRao, KICHBAN };
+module.exports = { taoDev, congCu, hangRao, lichDev, KICHBAN };
 if (require.main === module) main(process.argv.slice(2)).catch(e => { console.error(e instanceof Err ? e.message : e); process.exit(1); });

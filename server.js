@@ -438,7 +438,7 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
       return n.nguoi ? { muc: 'vang', chu: `${n.nguoi} người chơi có ví khác sổ. Lọc "Lệch sổ" ở mục Người chơi.` } : { muc: 'xanh', chu: 'Ví của mọi tài khoản khớp sổ.' };
     }],
     ['saoluu', 'POST pt/xem', now => {
-      if (dev) return { muc: 'xam', chu: 'Bản DEV không sao lưu, chỉ có dữ liệu thử.' };
+      if (dev && !saoLuuGio) return { muc: 'xam', chu: 'Bản DEV không sao lưu, chỉ có dữ liệu thử.' };
       const t = banSao(), gio = (now - t) / 36e5, lau = gio < 1 ? 'chưa tới 1 giờ' : gio < 48 ? `${Math.floor(gio)} giờ` : `${Math.floor(gio / 24)} ngày`, tat = saoLuuGio ? '' : ' Sao lưu tự động đang tắt.';
       if (!t) return { muc: 'do', chu: `Chưa có bản sao lưu nào.${tat}` };
       if (gio > (saoLuuGio ? 3 * saoLuuGio : 7 * 24)) return { muc: 'do', chu: `Bản mới nhất đã ${lau} trước.${tat}` };

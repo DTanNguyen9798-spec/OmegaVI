@@ -102,3 +102,8 @@ test('trang tổng quan: mỗi mức có hình và chữ riêng, chữ được 
   for (const x of ['■</span> Gấp', '▲</span> Cần xem', '●</span> Ổn', '○</span> Chưa có số', 'Có 1 việc gấp, 1 việc cần xem.', 'Tài &#60;Xỉu&#62;']) assert.ok(h.includes(x), x);
   assert.ok(!h.includes('<b>x</b>')); assert.equal(h.match(/<button/g).length, 2, 'mục không mở được thì không là nút'); assert.equal(ve(undefined), '');
 });
+
+test('DEV bật sao lưu tự động thì đèn sao lưu tính như bản thật; tắt thì xám', async t => {
+  const m = await mo(t, taoDev, { saoLuuGio: 24 }), a = await m.quan('sep'); assert.equal((await a.den()).saoluu.muc, 'do'); m.banSao(2 * GIO); assert.equal((await a.den()).saoluu.muc, 'xanh');
+  const n = await mo(t, taoDev), b = await n.quan('sep'); assert.equal((await b.den()).saoluu.muc, 'xam');
+});

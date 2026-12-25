@@ -1,5 +1,6 @@
 // Sao luu tu dong va canh bao ra ngoai. Chi dung thu muc tam va ham gui gia: khong gui gi ra mang
 const test = require('node:test'), assert = require('node:assert'), fs = require('node:fs'), os = require('node:os'), path = require('node:path');
+const { spawn, spawnSync } = require('node:child_process'), { taoDev, congCu, lichDev } = require('../dev.js');
 const { create, openDb } = require('../server.js'), { saoLuu, saoLuuPhu, kiemBanSao, denHan, lenLich } = require('../saoluu.js'), { taoGui } = require('../canhbao.js'), { cauHinh } = require('../cauhinh.js');
 const rac = []; process.on('exit', () => rac.forEach(d => fs.rmSync(d, { recursive: true, force: true }))); // Windows khong xoa duoc tep dang mo: don sau khi moi kho da dong
 const tam = () => { const d = fs.mkdtempSync(path.join(os.tmpdir(), 'sl-')); rac.push(d); return d; };
@@ -94,7 +95,7 @@ test('sao lưu: đĩa sắp đầy thì không chép, không xóa bản cũ; bá
 test('sao lưu: chỉ dọn đồ dở của chính nó đã quá một giờ, tệp lạ tên gần giống thì để yên', t => {
   const dir = tam(t), store = mo(t, dir), ra = path.join(dir, 'sao-luu'), xua = new Date(Date.now() - 2 * GIO); fs.mkdirSync(ra);
   const tep = (d, x, cu) => { const f = path.join(d, x); fs.writeFileSync(f, 'x'); if (cu) fs.utimesSync(f, xua, xua); return f; };
-  const bo = [tep(ra, 'tu-dong-2026-01-01T00-00-00-000Z.db.tam', true)], giuNguyen = [tep(ra, 'tu-dong-2026-01-02T00-00-00-000Z.db.tam', false), tep(ra, 'cua-toi.tam', true), tep(ra, 'tu-dong-2026-01-01.db', true), tep(ra, 'tu-dong-2026-01-01T00-00-00-000Z.db.zip', true)];
+  const bo = [tep(ra, 'tu-dong-2026-01-01T00-00-00-000Z.db.tam', true), tep(ra, 'tu-dong-2026-01-01T00-00-00-000Z.db.tam-journal', true)], giuNguyen = [tep(ra, 'tu-dong-2026-01-02T00-00-00-000Z.db.tam', false), tep(ra, 'cua-toi.tam', true), tep(ra, 'tu-dong-2026-01-01.db', true), tep(ra, 'tu-dong-2026-01-01T00-00-00-000Z.db.zip', true)];
   const d = path.join(dir, 'tam-tu-dong-abc123'); fs.mkdirSync(d); fs.utimesSync(d, xua, xua); bo.push(d);
   saoLuu({ store, openDb, dir, giu: 1, now: T });
   for (const f of bo) assert.equal(fs.existsSync(f), false, f); for (const f of giuNguyen) assert.equal(fs.existsSync(f), true, f);
@@ -112,4 +113,31 @@ test('cảnh báo ra ngoài: tin thường dồn dập không chiếm hết ch�
   const gui = taoGui('https://vi-du.invalid/x', { goi: async () => ({ ok: true }), toiDa: 4, gio: () => T }), kq = [];
   for (const nang of [false, false, false, true, true, true]) kq.push(await gui('dang_ky:x', nang));
   assert.deepEqual(kq, [true, true, false, true, true, false]);
+});
+
+test('sao lưu: chưa đến hạn chép vẫn dọn đồ dở của lần bị tắt ngang; đĩa đầy giữa chừng thì báo bằng tiếng Việt', t => {
+  const dir = tam(t), store = mo(t, dir), ra = path.join(dir, 'sao-luu'), lich = o => lenLich({ store, openDb, dir, gio: 24, giu: 3, bao() {}, log: im, ...o })();
+  lich(); const cu = ds(dir), d = path.join(ra, 'tu-dong-2026-01-01T00-00-00-000Z.db.tam'), xua = new Date(Date.now() - 2 * GIO); fs.writeFileSync(d, 'x'); fs.utimesSync(d, xua, xua);
+  lich(); assert.deepEqual(ds(dir), cu);
+  const bao = []; lenLich({ store, openDb, dir: tam(t), gio: 24, giu: 3, bao: (...a) => bao.push(a), log: im, lam: () => { throw new Error('database or disk is full'); } })(); assert.match(bao[0][2], /ổ đĩa đầy/);
+});
+
+test('sao lưu bản DEV: chép ở luồng phụ, giữ dấu DEV; xóa hẳn tài khoản thử không làm kẹt bản cũ; bản chép tay còn nguyên', async t => {
+  const dir = tam(t), app = taoDev({ dir }), ra = path.join(dir, 'sao-luu'); t.after(() => app.close()); assert.equal(fs.existsSync(ra), false, 'taoDev() của test không tự sao lưu');
+  const cc = congCu(app); cc.seed(3); const r1 = await saoLuuPhu({ dir, giu: 1, laDev: true }); assert.deepEqual([r1.ok, r1.nguoi], ['ok', app.q('SELECT COUNT(*) n FROM players').get().n]);
+  fs.writeFileSync(path.join(ra, 'omegavi-2020-01-01T00-00-00-000Z.db'), 'chep tay'); assert.equal(cc.xoa(cc.tim('thu_003')).han, true);
+  const r2 = await saoLuuPhu({ dir, giu: 1, laDev: true }); assert.equal(r2.nguoi, r1.nguoi - 1); assert.deepEqual([r2.giuLai, r2.xoa], [[], [path.basename(r1.tep)]]);
+  assert.deepEqual(ds(dir), ['omegavi-2020-01-01T00-00-00-000Z.db', path.basename(r2.tep)]);
+  const d2 = tam(t); fs.copyFileSync(r2.tep, path.join(d2, 'omegavi.db')); assert.throws(() => openDb(d2), /cơ sở dữ liệu Dev/); const s = openDb(d2, true); assert.equal(s.q('SELECT COUNT(*) n FROM players').get().n, r2.nguoi); s.db.close();
+  await assert.rejects(saoLuuPhu({ dir, giu: 1 }), /cơ sở dữ liệu Dev/, 'lịch của bản thật không nhận dữ liệu DEV');
+});
+
+test('node dev.js: tự sao lưu ngay lần mở đầu, 0 là tắt, số sai thì không mở; không theo SAO_LUU_GIO của bản thật', async t => {
+  assert.deepEqual(lichDev({}), { gio: 24, giu: 5 }); assert.deepEqual(lichDev({ DEV_SAO_LUU_GIO: '6', DEV_SAO_LUU_GIU: '2', SAO_LUU_GIO: '1' }), { gio: 6, giu: 2 });
+  for (const env of [{ DEV_SAO_LUU_GIO: 'x' }, { DEV_SAO_LUU_GIO: '-1' }, { DEV_SAO_LUU_GIO: '1.5' }, { DEV_SAO_LUU_GIU: '0' }]) assert.throws(() => lichDev(env), /DEV_SAO_LUU/);
+  const env = (dir, them) => ({ ...process.env, DEV_DATA: dir, PORT: '0', ...them }), DEV = path.join(__dirname, '..', 'dev.js');
+  assert.equal(spawnSync(process.execPath, [DEV], { env: env(tam(t), { DEV_SAO_LUU_GIO: 'x' }), timeout: 20000 }).status, 1);
+  const chay = (dir, them, doi) => new Promise((r, j) => { const p = spawn(process.execPath, [DEV], { env: env(dir, them) }); let s = ''; const h = setTimeout(() => p.kill('SIGKILL'), 30000); p.stdout.on('data', d => { s += d; if (doi.test(s)) p.kill(); }); p.on('error', j); p.on('close', () => { clearTimeout(h); r(s); }); });
+  const co = tam(t), tat = tam(t), [a, b] = await Promise.all([chay(co, {}, /Đã sao lưu tự động/), chay(tat, { DEV_SAO_LUU_GIO: '0', SAO_LUU_GIO: '1' }, /đang tắt/)]);
+  assert.match(a, /mỗi 24 giờ, giữ 5 bản/); assert.equal(ds(co).length, 1); assert.match(b, /DEV_SAO_LUU_GIO=0/); assert.equal(fs.existsSync(path.join(tat, 'sao-luu')), false);
 });
