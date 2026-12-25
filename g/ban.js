@@ -278,7 +278,7 @@ const BN_BAC_THEM = [['pp', 'Con đôi'], ['pf', 'Đôi hoàn hảo'], ['ep', 'M
 const bnAnThem = k => typeof BN_PHU === 'undefined' ? '' : BN_PHU[k]?.[2] ?? '';
 const bnTrungThem = (k, res) => typeof bnBacTrung === 'function' && !!res.p?.length && bnBacTrung(k, res);
 const bnTram = (v, doc) => (doc ? (v - 288) / 3.36 : (v - 620) / 6.52).toFixed(2); // toa do tren ni ra phan tram
-function bnNi(id, cua, chips, { shown, res, hoa, ben }) {
+function bnNi(id, cua, chips, { shown, res, hoa, ben, trong = '' }) {
   const ra = [], chip = [];
   for (const [k, ten, an] of cua) {
     const o = BN_BAN[id][k], v = chips[k], mo = !!an, trung = shown && (res.win === k || id === 'baccarat' && bnTrungThem(k, res));
@@ -295,7 +295,7 @@ function bnNi(id, cua, chips, { shown, res, hoa, ben }) {
     ra.push(`<g class="${lop}" ${mo ? `data-bn="${k}" role="button" tabindex="0"` : 'aria-disabled="true"'} aria-label="${ten}${an ? `, ${an}` : ''}${v ? `, đang đặt ${fmt(v)}` : ''}"><path class="bn-vien" d="${o.d}"/>${chu}</g>`);
     if (v) chip.push(`<span class="bn-o ${ve ? 'bn-ve' : ''}" data-chip="${k}" style="left:${bnTram(o.o[0], 0)}%;top:${bnTram(o.o[1], 1)}%"><i class="bn-xu s${v >= 500 ? 3 : v >= 100 ? 2 : v >= 50 ? 1 : 0}"></i><em class="bn-tien">${bnShort(v)}</em></span>`);
   }
-  return `<div class="bn-ni-o"><div class="bn-ni-k"><svg class="bn-ni" viewBox="620 288 652 336">${ra.join('')}</svg>${chip.join('')}</div></div>`;
+  return `<div class="bn-ni-o"><div class="bn-ni-k"><svg class="bn-ni" viewBox="620 288 652 336">${ra.join('')}</svg>${trong}${chip.join('')}</div></div>`;
 }
 const bnDockBan = (id, total) => `<div class="bn-dock"><div class="bn-nut"><button class="go alt" id="bnClear" ${total ? '' : 'disabled'}>Xóa đặt</button><div class="bn-giua"><button class="go bn-chia" id="bnGo" ${total ? '' : 'disabled'}><i aria-hidden="true"></i>Chia bài</button><label class="bn-nhanh"><input type="checkbox" id="bnNhanh" ${w.chiaNhanh ? 'checked' : ''}><span>Chia nhanh</span></label></div><button class="go alt" id="bnAgain" ${bnMem(id).last ? '' : 'disabled'}>Đặt lại</button></div>${chipsSanh(id)}</div>`;
 // Chia nhanh: rut ngan nhip chia, lat (chi la hoat canh, ket qua da chot tu truoc)
@@ -307,8 +307,8 @@ function bnCasino(id, name, { mau, sides, tie, them = [], look, rule }, view, ms
   const cua = [sides[0], tie, sides[1], ...them];
   const cuoc = shown && !cu ? bnTotal(shown) : bnTotal(bnBets[id]);
   $('body').innerHTML = `<div class="bnc bn-${mau} ${shown ? 'bn-xong' : ''} ${shown && sides.some(x => x[3].length > 2) ? 'bn-sau-la' : ''} ${w.chiaNhanh ? 'bn-toc' : ''}"><div class="bn-san">${id === 'baccarat' ? '<i class="bn-khay" aria-hidden="true"></i><i class="bn-hop" aria-hidden="true"></i>' : ''}
-    ${thu(sides[0][5], 'trai', sides[0][0])}${thu(sides[1][5], 'phai', sides[1][0])}${tay(sides[0], 'trai')}${tay(sides[1], 'phai')}
-    ${bnNi(id, cua, chips, { shown, res, hoa, ben: [sides[0][0], sides[1][0]] })}
+    ${tay(sides[0], 'trai')}${tay(sides[1], 'phai')}
+    ${bnNi(id, cua, chips, { shown, res, hoa, ben: [sides[0][0], sides[1][0]], trong: thu(sides[0][5], 'trai', sides[0][0]) + thu(sides[1][5], 'phai', sides[1][0]) })}
     <p class="msg">${msg}</p><p class="bn-cho-mo">Đang mở bài, chạm để xem ngay</p>${bnDockBan(id, bnTotal(bnBets[id]))}</div>
     ${bnCau(id, look)}<div class="bn-thanh">${balance()}<p>Tổng cược: <b>${fmt(cuoc)}</b></p><p>Tổng thắng: <b>${fmt(shown && tra || 0)}</b></p></div>
     <div class="bn-tren"><h2>${name}</h2><details class="bn-luat"><summary>Luật chơi</summary><p class="rule">${rule}</p></details></div></div>`;
@@ -397,12 +397,11 @@ function lhVong(ms) {
     else if (tinh && cv.dataset.ve === '' + bat) return;
     const c = cv.getContext('2d');
     c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, W, H); c.globalCompositeOperation = 'source-over';
-    // cho: hai con thay phien gam moi 4,4 giay; thang: gam lien hoi; thua: nam im, toi di
-    let gam = lhMuc((t + (ten === 'ho' ? 2.2 : 0)) % 4.4);
-    if (kieu === 'gam' && !bat) gam = lhMuc(t % 1.7, 1.6);
-    if (kieu === 'thua' && !bat) gam = 0;
+    // cho: nam yen (tho); thang: gam hai nhip roi ve nhu cu; thua: nam im, toi di
+    let gam = 0;
+    if (kieu === 'gam' && !bat) { cv.dataset.luc ||= t; const v = t - +cv.dataset.luc; if (v < 3.4) gam = lhMuc(v % 1.7, 1.6); }
     if (mo) gam = lhMuc(t - +cv.dataset.luc - (ten === 'ho' ? .55 : .2), 1.9);
-    if (tinh) gam = .55;
+    if (tinh) gam = kieu === 'gam' ? .55 : 0;
     c.filter = kieu === 'thua' && !bat ? 'brightness(.45) saturate(.6)' : 'none';
     const vao = mo && !tinh ? lhEm((t - +cv.dataset.luc) / .6) : 1, h = Math.min(W * .93, H * .86) * (.45 + .55 * vao);
     c.globalAlpha = vao;

@@ -1,24 +1,30 @@
 /* Rong Ho: hai dau thu cu dong (longho_dong.py), lung bai va J Q K (longho_bai.py, dung chung voi Baccarat). Nap sau ban.css */
 .bnc .bn-lung{border:0;background:url(../assets/generated/longho/lop/lung.webp) 50%/100% 100%}
 
-/* Hai con thu (canvas ve dai khung cu dong, ban.js lhVong): rong trai, ho phai, hai la bai dung giua */
-.bn-thu{position:absolute;z-index:0;top:38px;bottom:calc(var(--dock) + var(--ni-w)*.515 + 12px);width:48%;pointer-events:none}
-.bn-thu.bn-trai{left:-5%}
-.bn-thu.bn-phai{right:-5%}
+/* Hai dau thu (canvas, ban.js lhVong) in chim trong o Rong, Ho: nam duoi net ve cua o nen chu va chip luon de len; khong nhan bam */
+.g-longho .bn-ni{position:relative;z-index:1}
+.bn-thu{position:absolute;z-index:0;top:8%;width:29%;aspect-ratio:1;pointer-events:none;opacity:.92;filter:drop-shadow(-1px -1px 0 #ffffff55) drop-shadow(2px 3px 2px #000b)}
+.bn-thu.bn-trai{left:12%}
+.bn-thu.bn-phai{left:59%}
 .bn-thu canvas{display:block;width:100%;height:100%}
+/* Con thang: dau lon len, o cuoc noi len, quang sang, roi ve nhu cu */
+.g-longho #body:not(.busy) .bn-thu:has([data-kieu=gam]){animation:lh-thang 3.6s ease-in-out}
+.g-longho #body:not(.busy) .bn-thu:has([data-kieu=gam]):before{content:'';position:absolute;inset:-12%;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,#fff2b0cc,#ff9a1a66 55%,#0000);opacity:0;animation:lh-quang 3.6s ease-in-out}
+.g-longho #body:not(.busy) .bn-thu.bn-phai:has([data-kieu=gam]):before{background:radial-gradient(closest-side,#e4f6ffcc,#2aa8ff66 55%,#0000)}
+.g-longho #body:not(.busy) .bn-ni .bn-cua.bn-hit{animation:lh-noi 3.6s ease-in-out}
+.g-longho #body:not(.busy) .bn-ni .bn-cua.bn-hit .bn-vien{fill:#ffd65c14;animation:none;filter:none}
+@keyframes lh-thang{12%,80%{opacity:1;scale:1.18;filter:drop-shadow(0 0 10px #ffd65c) drop-shadow(0 8px 6px #000a)}}
+@keyframes lh-quang{12%,35%,60%{opacity:1}22%,48%,75%{opacity:.55}}
+@keyframes lh-noi{12%,80%{translate:0 -7px}}
 .g-longho .bn-tay{width:17cqw}
 .g-longho .bn-tay.bn-trai{left:auto;right:calc(50% + 2px)}
 .g-longho .bn-tay.bn-phai{left:calc(50% + 2px)}
 @media(min-aspect-ratio:1/1){
-  .bn-thu{top:26px;bottom:142px;width:calc(50% - var(--ni-w)/2 + 24px)}
-  .bn-thu.bn-trai{left:0}
-  .bn-thu.bn-phai{right:0}
   .g-longho .bn-tay{width:min(12cqh,6.6cqw)}
   .g-longho .bn-tay.bn-trai{right:calc(50% + 6px)}
   .g-longho .bn-tay.bn-phai{left:calc(50% + 6px)}
 }
 @media(min-aspect-ratio:1/1) and (min-height:620px){
-  .bn-thu{top:50px;bottom:205px;width:calc(50% - var(--ni-w)/2 + 40px)}
   .g-longho .bn-tay{width:min(14cqh,8cqw)}
 }
 /* Man chao khi vao ban */

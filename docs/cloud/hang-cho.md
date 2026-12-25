@@ -22,6 +22,13 @@ C. Các trò còn lại: đối chiếu đặc tả và dựng hình mới, mỗ
 ## Chỉnh theo ảnh mẫu (phiên `hinh-2512`, 25/12): XONG và gộp, không còn giữ tệp nào
 Ô sảnh, bắn cá, bàn đặt cửa, hai bàn Baccarat. Chờ chủ dự án xem. Ảnh mẫu chỉ có ở phiên điều phối.
 
+## Chủ dự án trả lời và giao thêm (25/12, phiên `nguoichia-2512`)
+- Rồng Hổ chơi với máy: KHÔNG có người chia bài; đầu rồng, hổ in chìm ngay trong ô cược, con thắng gầm, sáng, viền ô nổi lên rồi trở lại. Đã làm (`g/ban.js`, `g/longho.css`).
+- Baccarat chơi với máy: khỏi cần người chia bài. Casino Live giữ như cũ.
+- Ảnh người chia bài: chủ dự án cho biết tự chụp người mẫu của mình, có quyền dùng.
+- Đã gửi một PDF "Legal Opinion Memorandum" đề 25/12/2026: tự ghi là khung tuân thủ mẫu, không thay ý kiến pháp lý có chữ ký; chưa ký, chưa có tên luật sư, chưa có số giấy phép CGA. Tiền thật vẫn chưa làm, giữ chip chơi.
+- Đối chiếu "Việc dở từ máy chủ dự án": A (Rồng Hổ) và B (Tài Xỉu, trừ hũ còn chờ) đã xong. C còn mục lẻ, làm được trên cloud: bàn Phỏm; chữ "Chặt" ở Tiến Lên; lịch sử và bảng hệ số Cao Thấp; Hoàn tác, Gấp đôi ở Baccarat, Rồng Hổ; tìm bàn, lọc mức cược ở sảnh Live.
+
 ## Đợt hình và sảnh (chủ dự án giao 25/12) — ĐÃ LÀM XONG và gộp (ca `ca-2512-0515`, 25/12), chờ chủ dự án xem
 Ảnh mẫu chủ dự án nhắc ("của người ta") chưa tới được phiên cloud: đã làm theo mô tả, có ảnh thì chỉnh lại. Chưa thử điện thoại thật.
 - A. Ô sảnh: Tài Xỉu, Bầu Cua, Xóc Đĩa khác hẳn nhau; bắn cá mỗi ô một con chủ đề; bỏ chồn, chuột chũi, ong. Trong Bụi Đỏ, Mỏ Vàng, Xưởng Kẹo, Vườn Trái Ngọt, Thần Tài cũng thay nhân vật bằng vật chủ đề. Hình tải ở sảnh giảm khoảng một nửa.
@@ -63,8 +70,6 @@ Trả lời được câu nào thì trả lời; chưa trả lời thì việc k
 1. Tạo tài khoản quản trị cho người duyệt (trang quản trị, mục Bảo vệ, "Thêm quản trị").
 2. Gửi văn bản của luật sư về tiền thật trước khi làm thanh toán.
 3. Trò "Mỏ Vàng Chuột Chũi" không còn chuột chũi: muốn đổi tên gì (vd. "Mỏ Vàng")?
-4. Bàn Rồng Hổ, Baccarat chơi với máy hiện không có người chia bài (chỉ Casino Live có). Có muốn thêm không?
-5. Mặt người chia bài lấy từ ảnh bạn gửi: nếu là ảnh người thật thì cần có quyền dùng trước khi đưa game lên mạng.
 
 ## Ghi chú kỹ thuật (không cần trả lời)
 - Công bằng và giới hạn chưa phủ: Casino Live (người chơi chỉ kiểm được hạt của mình nằm trong hạt chung của bàn, không kiểm được hạt người khác là thật, nên chưa loại được việc máy chủ tự thêm hạt để chọn kết quả; muốn loại phải dùng nguồn ngẫu nhiên công khai bên ngoài), ván khách chưa đăng nhập (rút ở trình duyệt, không bị chặn). Hạt bí mật nằm trong cơ sở dữ liệu nên ai mở được tệp đó thì đọc được; muốn giấu cả với quản trị phải tách dịch vụ rút số.
