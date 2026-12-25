@@ -133,7 +133,9 @@ $('form').onsubmit = async e => {
   e.preventDefault();
   const type = f.type.value, btn = $('form').querySelector('.main');
   if (btn.disabled) return;
-  const promo = { ...(editing ? { id: editing } : {}), on: f.on.checked, type, title: f.title.value, desc: f.desc.value, reward: f.reward.value, amount: +f.amount.value, start: f.start.value, end: f.end.value, code: type === 'code' ? f.code.value : '', game: type === 'mission' ? f.game.value : '', goal: type === 'mission' ? +f.goal.value : 1 };
+  // Giu phan form nay khong hien (cac muc, vi tri, hinh, dieu kien, suat...): gui thieu la may chu xoa. Doi loai thi bo cach trinh bay rieng cua nhiem vu
+  const cu = editing && CFG.promos.find(p => p.id === editing);
+  const promo = { ...cu, ...(editing ? { id: editing } : {}), ...(cu && cu.type !== type && { kieu: 'anh', ...(type === 'code' && { noi: '' }) }), on: f.on.checked, type, title: f.title.value, desc: f.desc.value, reward: f.reward.value, amount: +f.amount.value, start: f.start.value, end: f.end.value, code: type === 'code' ? f.code.value : '', game: type === 'mission' ? f.game.value : '', goal: type === 'mission' ? +f.goal.value : 1 };
   btn.disabled = true;
   try { await api('promo', { promo }); $('dlg').close(); note('Đã lưu khuyến mãi.'); render(); } catch (x) { $('err').textContent = x.message; } finally { btn.disabled = false; }
 };

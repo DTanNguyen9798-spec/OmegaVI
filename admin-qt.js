@@ -257,7 +257,7 @@ const QT = (() => {
   };
   async function skNhan(id, trang = 0) {
     const p = CFG.promos.find(x => x.id === id), r = await api(`qt/sukien/nhan?id=${encodeURIComponent(id)}&trang=${trang}`);
-    mo(`<h2>Người nhận: ${esc(p.title)}</h2>${bang(['Lúc', 'Tên', 'Phần', 'Thưởng|'], r.list.map(x => { const m = +/-m(\d+)$/.exec(x.slot)?.[1]; return `<tr><td class="nw">${when(x.at)}</td><td>${esc(x.name ?? 'Đã xóa')}${may(x)}</td><td>${m ? esc(p.moc?.[m - 1]?.ten || `Mức ${m}`) : ''}</td>${so(`+${num(x.amount)} ${REWARDS[x.reward]}`)}</tr>`; }), 'Chưa có ai nhận.')}
+    mo(`<h2>Người nhận: ${esc(p.title)}</h2>${bang(['Lúc', 'Tên', 'Phần', 'Thưởng|'], r.list.map(x => { const m = +/-m(\d+)$/.exec(x.slot)?.[1]; return `<tr><td class="nw">${when(x.at)}</td><td>${esc(x.name ?? 'Đã xóa')}${may(x)}</td><td>${m ? esc(p.moc?.find((y, i) => (y.so ?? i + 1) === m)?.ten || `Mức ${m}`) : ''}</td>${so(`+${num(x.amount)} ${REWARDS[x.reward]}`)}</tr>`; }), 'Chưa có ai nhận.')}
       <div class="acts" style="margin-top:12px">${trang ? `<button data-qt="sktr" data-id="${esc(id)}" data-v="${trang - 1}">Mới hơn</button>` : ''}${r.more ? `<button data-qt="sktr" data-id="${esc(id)}" data-v="${trang + 1}">Cũ hơn</button>` : ''}<button data-close>Đóng</button></div>`, true);
   }
   function suaSk(id, ban) {
@@ -289,7 +289,7 @@ const QT = (() => {
     };
     veMoc(); ve();
     f.addEventListener('input', e => { const k = e.target.dataset.m; if (k) moc[+e.target.closest('.sk-m').dataset.i][k] = k === 'goal' || k === 'amount' ? +e.target.value : e.target.value; if (e.target === x.kieu || e.target === x.type) veMoc(); ve(); });
-    f.addEventListener('click', e => { const d = e.target.closest('button')?.dataset; if (!d) return; if ('themmoc' in d) moc.push({ ...moc.at(-1), ten: '', goal: Math.min(1e5, (moc.at(-1).goal || 1) * 2) }); else if (d.bomoc) moc.splice(+d.bomoc, 1); else if ('bohinh' in d) { ma = ''; x.tep.value = ''; } else return; veMoc(); ve(); });
+    f.addEventListener('click', e => { const d = e.target.closest('button')?.dataset; if (!d) return; if ('themmoc' in d) moc.push({ ...moc.at(-1), so: undefined, ten: '', goal: Math.min(1e5, (moc.at(-1).goal || 1) * 2) }); else if (d.bomoc) moc.splice(+d.bomoc, 1); else if ('bohinh' in d) { ma = ''; x.tep.value = ''; } else return; veMoc(); ve(); });
     x.tep.onchange = () => taiHinh(x.tep, f, m => { ma = m; ve(); });
     gui(f, 'promo', () => ({ promo: doc() }), () => { hop.close(); note('Đã lưu sự kiện.'); return render(); });
   }

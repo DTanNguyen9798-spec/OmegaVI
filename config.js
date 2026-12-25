@@ -72,7 +72,8 @@ const SK_NOI = { '': 'Chỉ trong mục Sự kiện', popup: 'Cửa sổ khi đ�
 const SK_KIEU = { anh: 'Hình, chữ và nút', muc: 'Bảng mức thưởng', nv: 'Danh sách nhiệm vụ' };
 const SK_DK = { '': 'Mọi người', moi: 'Tài khoản mới', diemdanh: 'Có chuỗi điểm danh' };
 // Tung phan thuong nhan rieng cua mot su kien: ma dung cho w.claims, w.prog va gui len may chu
-const skMoc = p => p.type === 'mission' && p.moc?.length ? p.moc.map((m, i) => ({ ...m, ma: `${p.id}-m${i + 1}`, tien: p.kieu === 'nv' ? `${p.id}-m${i + 1}` : p.id, game: p.kieu === 'nv' ? m.game : p.game }))
+// m.so: so co dinh cua muc (server.js cleanPromo cap luc luu); du lieu cu chua co thi la vi tri
+const skMoc = p => p.type === 'mission' && p.moc?.length ? p.moc.map((m, i) => ({ ...m, ma: `${p.id}-m${m.so ?? i + 1}`, tien: p.kieu === 'nv' ? `${p.id}-m${m.so ?? i + 1}` : p.id, game: p.kieu === 'nv' ? m.game : p.game }))
   : [{ ma: p.id, tien: p.id, ten: '', game: p.game, goal: p.type === 'mission' ? p.goal : 0, reward: p.reward, amount: p.amount }];
 // Xong mot van o tro id: cong tien do cho moi nhiem vu hop voi tro do
 const skTien = (prog, promos, id) => { for (const p of promos) if (p.type === 'mission') for (const k of new Set(skMoc(p).filter(m => !m.game || m.game === id).map(m => m.tien))) prog[k] = (prog[k] || 0) + 1; };

@@ -1,6 +1,6 @@
 // Cua hang chip MO PHONG (docs/ke-hoach-van-hanh.md muc 3). Chi ban DEV. KHONG thu tien, KHONG noi cong thanh toan,
 // KHONG nhan so the hay thong tin tra tien: duong mua chi nhan dung cac truong trong MUA_TRUONG. Gia la "USD gia lap", luu bang xu (cent).
-const { dangKhoa } = require('./dev/gioihan.js');
+const { dangKhoa } = require('./dev/gioihan.js'), { dangGiu } = require('./quantri.js');
 const NGAY = 864e5;
 // Goi theo ke hoach muc 3.2
 const GOI = [{ id: 'nho', ten: 'Gói Nhỏ', gia: 99, chip: 10000 }, { id: 'vua', ten: 'Gói Vừa', gia: 199, chip: 21000 }, { id: 'lon', ten: 'Gói Lớn', gia: 499, chip: 55000 },
@@ -157,6 +157,14 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, can
       // Chip gui o ban Casino Live cung khong thu duoc: hoan luc nay thi khach vua duoc hoan vua giu chip. Tre em mua va doi tien qua ngan hang thi van hoan ngay, phan thieu ghi vao ho so
       const live = thieu && ly !== 'duoi18' && ly !== 'nganhang' ? q('SELECT live FROM so_du WHERE pid = ?').get(p.id)?.live ?? 0 : 0;
       if (live > 0) loi(400, `Ví chỉ còn ${vi(w.chip)} chip, không đủ thu lại, mà người chơi đang gửi ${vi(live)} chip ở bàn Casino Live. Nhờ họ mang chip về ví rồi hoàn.`);
+      // Chip dang nam trong van do hay goi dau tu chua tra het se ve vi sau: cung cho. Ban ca (airN) bo qua: dan da ban khong lay lai
+      // Tai khoan bi khoa hay da xoa thi khong choi not, khong nhan tra duoc: cho se thanh khong bao gio hoan
+      if (thieu && ly !== 'duoi18' && ly !== 'nganhang' && !p.locked && !daXoa(p.name)) {
+        const van = dangGiu(Object.fromEntries(Object.entries(w.live || {}).filter(([, g]) => !(g && typeof g === 'object' && 'airN' in g))));
+        if (van > 0) loi(400, `Ví chỉ còn ${vi(w.chip)} chip, không đủ thu lại, mà người chơi còn ${vi(van)} chip trong ván đang chơi dở. Nhờ họ chơi xong ván rồi hoàn.`);
+        const no = q("SELECT 1 FROM sqlite_master WHERE name = 'dt_mua'").get() ? q('SELECT TOTAL(ky * moiKy + cuoi) - (SELECT TOTAL(so) FROM dt_tra WHERE pid = ?1) n FROM dt_mua WHERE pid = ?1').get(p.id).n : 0;
+        if (no > 0) loi(400, `Ví chỉ còn ${vi(w.chip)} chip, không đủ thu lại, mà người chơi có hợp đồng đầu tư còn ${vi(no)} chip chưa trả. Chờ trả hết và người chơi nhận về ví rồi hoàn.`);
+      }
       w.chip -= thu; qt.nguon(p.id, 'cuahang', 'chip', -thu); putW(p, w);
       q('INSERT INTO ch_hoan VALUES(?, ?, ?, ?, ?, ?, ?)').run(d.id, Date.now(), c.admin.name, ly, r, thu, thieu);
       if (ly === 'duoi18') { nguoi(p.id); q('UPDATE ch_nguoi SET khoa_qt = 1, tuoi = NULL WHERE pid = ?').run(p.id); }

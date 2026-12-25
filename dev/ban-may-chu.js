@@ -130,6 +130,15 @@ function taoBan({ audit, Err, pub, nay = Date.now, playerOf = () => null, vanDo 
   // ----- Phia trinh duyet nguoi choi -----
   // ghe[i].tu: quan tri cam ghe va tu danh; false thi may van danh, quan tri chi xem va chinh bai
   const gheRa = b => Object.fromEntries(Object.entries(b.ghe).map(([i, g]) => [i, { qt: g.qt, tu: g.tu }]));
+  // Khach tu khai trang thai ban: cac muc la bai chi giu la that, trang quan tri ve thang ra man hinh
+  const dsBai = l => Array.isArray(l) ? l.slice(0, 52).filter(x => B.dsLa([x], 1)) : [], theoGhe = (l, fn) => Array.isArray(l) ? l.slice(0, 4).map(fn) : [];
+  const locBai = tt => {
+    const o = { ...tt };
+    for (const k of ['ke', 'giua', 'duocDanh']) if (k in o) o[k] = dsBai(o[k]);
+    for (const k of ['bai', 'daDanh']) if (k in o) o[k] = theoGhe(o[k], dsBai);
+    if ('phom' in o) o.phom = theoGhe(o.phom, g => Array.isArray(g) ? g.slice(0, 13).map(dsBai) : []);
+    return o;
+  };
   function nhip(c) {
     const { ban, tro, tt, nguoi } = c.body;
     if (typeof ban !== 'string' || !MA.test(ban) || typeof tro !== 'string' || !Object.hasOwn(B.TRO, tro) || !tt || typeof tt !== 'object') loi(400, 'Dữ liệu không hợp lệ');
@@ -140,7 +149,7 @@ function taoBan({ audit, Err, pub, nay = Date.now, playerOf = () => null, vanDo 
       if (ds.size >= TOI_DA) ds.delete([...ds].sort((x, y) => x[1].luc - y[1].luc)[0][0]);
       ds.set(ban, b = { id: ban, tro, ghe: {}, dat: null, rut: [], nuoc: null, nk: [] });
     }
-    b.luc = nay(); b.tt = tt; { const pid = c.body.may === true ? playerOf(c)?.id ?? null : null; if (pid !== b.pid) { Object.assign(b, { dat: null, nuoc: null, han: null, lg: null }); b.rut = []; } b.pid = pid; } tuoi(b); // doi cach giu van thi bo moi lenh cho: khong thi nguoi choi tat co may la doc duoc nuoc, bai quan tri da chon
+    b.luc = nay(); b.tt = locBai(tt); { const pid = c.body.may === true ? playerOf(c)?.id ?? null : null; if (pid !== b.pid) { Object.assign(b, { dat: null, nuoc: null, han: null, lg: null }); b.rut = []; } b.pid = pid; } tuoi(b); // doi cach giu van thi bo moi lenh cho: khong thi nguoi choi tat co may la doc duoc nuoc, bai quan tri da chon
     b.nguoi = typeof nguoi === 'string' && nguoi ? nguoi.slice(0, 40) : 'Khách';
     const noi = b.tt.noi; if (typeof noi === 'string' && noi && b.nk.at(-1) !== noi.slice(0, 120)) b.nk = [...b.nk, noi.slice(0, 120)].slice(-30);
     if (b.pid) { // van may chu giu: lenh ap ngay trong van, trinh duyet chi can biet khi nao di tiep

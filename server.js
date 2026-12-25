@@ -121,6 +121,19 @@ function cleanPromo(x, promos) {
     });
     if (p.kieu === 'muc' && p.moc.some((m, i) => i && m.goal <= p.moc[i - 1].goal)) bad('Các mức phải xếp số ván tăng dần.');
   }
+  // Ma muc co dinh (config.js skMoc): muc cu giu so du bi chen, bo, doi cho; muc moi lay so chua tung dung, nen khong nhan lai duoc. mocCu giu so cua muc da bo
+  const cu = [...(old?.moc ?? []).map((m, i) => ({ so: m.so ?? i + 1, game: m.game, goal: m.goal })), ...(old?.mocCu ?? [])], dung = new Set();
+  if (p.moc) {
+    const lay = (m, hop) => { const c = m.so === undefined && cu.find(y => !dung.has(y.so) && hop(y)); if (c) dung.add(m.so = c.so); };
+    // Trang chi them hang o cuoi: chen muc thap thi nguoi ta go lai noi dung cac hang, so di theo hang chu khong theo muc. Nen tro va so van tin truoc so gui len
+    const gui = (m, i) => y => y.so === x.moc[i]?.so, cung = m => y => y.game === m.game && y.goal === m.goal;
+    p.moc.forEach((m, i) => lay(m, y => gui(m, i)(y) && cung(m)(y)));
+    p.moc.forEach(m => lay(m, cung(m)));
+    p.moc.forEach((m, i) => lay(m, gui(m, i))); // doi tro hay so van cua muc dang co
+    let so = Math.max(0, ...cu.map(y => y.so));
+    for (const m of p.moc) m.so ??= ++so;
+  }
+  const bo = cu.filter(y => !dung.has(y.so)); if (bo.length) p.mocCu = bo;
   if (p.type === 'mission') {
     p.game = s('game', 20); p.goal = x.goal;
     if (p.game && !GAMES.some(g => g.id === p.game)) bad();
@@ -301,7 +314,8 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
   const cfg = () => JSON.parse(q('SELECT json FROM config').get().json);
   // DEV: dau cua tung su kien de biet nguoi khac vua sua tu luc mo trang. Khong luu vao cau hinh: cleanPromo bo truong la
   const cheSk = p => JSON.stringify(p.code ? { ...p, code: '(đã che)' } : p); // nhat ky: ai doc duoc nhat ky cung khong lay duoc ma qua
-  const voiDau = k => dev ? { ...k, promos: k.promos.map(p => ({ ...p, cu: PT.dauSk(p) })) } : k;
+  const coSo = p => p.moc ? { ...p, moc: p.moc.map((m, i) => ({ ...m, so: m.so ?? i + 1 })) } : p; // muc luu tu truoc: dua so cho trang de gui lai dung
+  const voiDau = k => ({ ...k, promos: k.promos.map(p => ({ ...coSo(p), ...(dev && { cu: PT.dauSk(p) }) })) });
   const setCfg = c => q('UPDATE config SET json = ?').run(JSON.stringify(c));
   // Su kien het suat: dem lai nhieu nhat 5 giay mot lan, vi moi nguoi hoi cau hinh moi phut
   let hetSk = { luc: 0, ds: {} };
@@ -549,7 +563,7 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
     'GET /api/admin/me': pub(0, c => { const a = adminOf(c); return { admin: a?.name ?? null, moiTruong: MOI, ...(a && { ...pt.choTrang(a.vai), cai2: pt.thieu2(a) || undefined }) }; }),
     'POST /api/admin/login': pub(4096, async c => { const a = await login(c, 'a'); audit(a.name, 'Đăng nhập', `Từ ${c.ip}`); quenQt.set(PT.mang(c.ip), Date.now()); return { admin: a.name, ...pt.choTrang(a.vai), cai2: pt.thieu2(a) || undefined }; }),
     'POST /api/admin/logout': admin(c => { endSession(c, 'a'); audit(c.admin.name, 'Đăng xuất', ''); return {}; }),
-    'GET /api/admin/config': admin(() => dev ? { ...voiDau(cfg()), tuNgung: them.flatMap(x => x.ngungTro?.() ?? []) } : cfg()), // tuNgung: tro tu ngung, trang Tro choi ghi nhan
+    'GET /api/admin/config': admin(() => ({ ...voiDau(cfg()), ...(dev && { tuNgung: them.flatMap(x => x.ngungTro?.() ?? []) }) })), // tuNgung: tro tu ngung, trang Tro choi ghi nhan
     'POST /api/admin/promo': admin(c => {
       const k = cfg(), p = cleanPromo(c.body.promo, k.promos); if (p.hinh && !q('SELECT 1 FROM qc_hinh WHERE ma = ?').get(p.hinh)) bad('Hình chưa được tải lên.');
       const old = k.promos.find(x => x.id === p.id);
@@ -560,7 +574,7 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
       setCfg(k);
       const diff = old && Object.keys(p).filter(i => p[i] !== old[i]).map(i => i === 'code' ? 'code: (đã che)' : `${i}: ${JSON.stringify(old[i])} → ${JSON.stringify(p[i])}`).join('; ');
       audit(c.admin.name, old ? 'Sửa khuyến mãi' : 'Tạo khuyến mãi', `${p.title}: ${old ? diff || 'không đổi gì' : cheSk(p)}`);
-      return dev ? { ...voiDau(k), them, phan: con(old, PT.phanThem), ...(p.suat && { tong: con(null), phanTong: con(null, PT.phanThem) }) } : { ...k, them }; // them, tong (phan: tach chip va diem): phongthu.js dem vao han muc va muc can nguoi thu hai duyet
+      return dev ? { ...voiDau(k), them, phan: con(old, PT.phanThem), ...(p.suat && { tong: con(null), phanTong: con(null, PT.phanThem) }) } : { ...voiDau(k), them }; // them, tong (phan: tach chip va diem): phongthu.js dem vao han muc va muc can nguoi thu hai duyet
     }),
     'POST /api/admin/promo/order': admin(c => {
       const k = cfg(), i = k.promos.findIndex(x => x.id === c.body.id); if (i < 0 || ![1, -1].includes(c.body.huong)) bad();
@@ -733,7 +747,8 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
     const r = Object.hasOwn(routes, `${req.method} ${p}`) && routes[`${req.method} ${p}`];
     if (!r) throw new Err(404, 'Không tìm thấy');
     // Sau reverse proxy cung may (bien PROXY=1): lay dia chi cuoi trong X-Forwarded-For, la dia chi do chinh proxy ghi. Cac muc truoc do khach tu khai duoc
-    let ip = req.socket.remoteAddress.replace(/^::ffff:/, '');
+    let ip = req.socket.remoteAddress?.replace(/^::ffff:/, '');
+    if (!ip) return void res.destroy(); // khach da ngat: khong con dia chi de gioi han, va khong con ai nhan tra loi
     if (proxy && (ip === '127.0.0.1' || ip === '::1')) ip = String(req.headers['x-forwarded-for'] || '').split(',').pop().trim() || ip;
     else if (!dev && !proxy && !nhacProxy && 'x-forwarded-for' in req.headers && PT.tuMayNay(ip)) { nhacProxy = true; pt.bao('proxy', true, 'Trang đang đứng sau proxy nhưng chưa bật PROXY=1: mọi khách bị coi là một địa chỉ, giới hạn dò mật khẩu và đăng ký không còn đúng.'); }
     lim.take(`ip:${PT.mang(ip)}`, LIM.ip, 60000);

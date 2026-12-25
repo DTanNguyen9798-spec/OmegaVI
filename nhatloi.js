@@ -5,9 +5,18 @@ const crypto = require('node:crypto');
 const { mang } = require('./phongthu.js');
 const GIU = 30 * 864e5;
 
+// V8 chep mot doan du lieu vao cau bao loi JSON: thay tu ngoac kep dau toi ngoac kep cuoi truoc "is not valid JSON". Do bang indexOf vi regex chay bac ba voi chuoi toan ngoac kep
+function boJson(s) {
+  const a = s.indexOf('"'), CAU = 'is not valid JSON';
+  for (let k = s.lastIndexOf(CAU); a >= 0 && k > a; k = s.lastIndexOf(CAU, k - 1)) {
+    let e = k; while (e > 0 && /\s/.test(s[e - 1])) e--;
+    const j = e < k ? s.lastIndexOf('"', e - 1) : -1;
+    if (j > a && !/\s/.test(s.slice(j + 1, e))) return `${s.slice(0, a)}"…"${s.slice(j + 1)}`;
+  }
+  return s;
+}
 function sach(s) { // mot dong chu
-  return s.replace(/[\p{Cc}\p{Cf}]/gu, ' ')
-    .replace(/".*"(?=\S*\s+is not valid JSON)/, '"…"') // V8 chep mot doan du lieu vao cau bao loi JSON
+  return boJson(s.replace(/[\p{Cc}\p{Cf}]/gu, ' '))
     .replace(/\b(?:data|blob):[^\s)'"]+/gi, '[dữ liệu]')
     .replace(/\b[a-z][\w+.-]*:\/\/[^\s/?#)'"]+/gi, '') // bo ten may chu, giu duong dan
     .replace(/[?#](?!\.)[^\s)'"]*?((?::\d+){0,2})(?=$|[\s)'"])/g, '$1') // bo tham so, giu dong va cot
@@ -20,6 +29,7 @@ const boTen = (s, ten) => ten ? s.replace(new RegExp(`(?<![\\p{L}\\p{N}_])${ten.
 const TRINH = [['Edge', /Edg\w*\/(\d{1,4})/], ['Samsung', /SamsungBrowser\/(\d{1,4})/], ['Opera', /OPR\/(\d{1,4})/], ['Firefox', /(?:Firefox|FxiOS)\/(\d{1,4})/], ['Chrome', /(?:Chrome|CriOS)\/(\d{1,4})/], ['Safari', /Version\/(\d{1,4}).*Safari/]];
 const HE = [['Android', /Android/], ['iOS', /iPhone|iPad|iPod/], ['Windows', /Windows/], ['macOS', /Mac OS/], ['Linux', /Linux/]];
 function may(ua = '') { // chi giu loai trinh duyet va he may, khong giu ca chuoi
+  ua = String(ua).slice(0, 300); // header dai toi 16 KB lam regex Safari chay bac hai
   const t = TRINH.find(([, r]) => r.test(ua)), h = HE.find(([, r]) => r.test(ua));
   return [t && `${t[0]} ${t[1].exec(ua)[1]}`, h?.[0]].filter(Boolean).join(', ');
 }

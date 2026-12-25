@@ -561,7 +561,7 @@ function gan({ store, laDev, Err, GAMES, blank, day, cfg, setCfg, lim, reason, g
     }),
 
     // ----- Doi thuong -----
-    'GET /api/admin/qt/mon': admin(() => ({ khung: KHUNG, coTran: true, tuyTran: !laDev, mon: q('SELECT m.*, (SELECT COUNT(*) FROM mon_doi d WHERE d.mon = m.id) n FROM mon m ORDER BY thutu, id').all().map(m => laDev ? { ...m, cu: dauMon(m.id) } : m), so: q('SELECT d.id, d.at, d.ten, d.loai, d.gia, d.giatri, p.name FROM mon_doi d LEFT JOIN players p ON p.id = d.pid ORDER BY d.id DESC LIMIT 60').all() })),
+    'GET /api/admin/qt/mon': admin(c => ({ khung: KHUNG, coTran: true, tuyTran: !laDev, mon: q('SELECT m.*, (SELECT COUNT(*) FROM mon_doi d WHERE d.mon = m.id) n FROM mon m ORDER BY thutu, id').all().map(m => laDev ? { ...m, cu: dauMon(m.id) } : m), so: q('SELECT d.id, d.at, d.ten, d.loai, d.gia, d.giatri, p.name FROM mon_doi d LEFT JOIN players p ON p.id = d.pid ORDER BY d.id DESC LIMIT 60').all().map(d => d.name === null || c.admin.co('GET qt/nguoi') ? d : { ...d, name: 'Đã ẩn' }) })),
     'POST /api/admin/qt/mon': admin(c => {
       const m = docMon(c.body.mon), v = [m.ten, m.loai, m.gia, m.giatri, m.bat, m.thutu], { id } = c.body.mon; let cu = null;
       if (id != null) { cu = lapKq(c, id); if (cu.loai !== m.loai || (m.loai !== 'chip' && cu.giatri !== m.giatri)) bad('Không đổi được loại hay nội dung món đã tạo. Hãy tắt món này và tạo món mới.');
@@ -601,7 +601,8 @@ function gan({ store, laDev, Err, GAMES, blank, day, cfg, setCfg, lim, reason, g
     }),
     'GET /api/admin/qt/sukien/nhan': admin(c => {
       const id = c.query.get('id') || '', t = Math.max(0, Math.min(1e6, parseInt(c.query.get('trang')) || 0)), l = q('SELECT n.at, n.slot, n.reward, n.amount, n.pid, p.name, p.loai FROM sk_nhan n LEFT JOIN players p ON p.id = n.pid WHERE n.promo = ? ORDER BY n.id DESC LIMIT 31 OFFSET ?').all(id, t * 30);
-      return { more: l.length > 30, list: l.slice(0, 30) };
+      const xem = c.admin.co('GET qt/nguoi');
+      return { more: l.length > 30, list: l.slice(0, 30).map(x => xem ? x : { ...x, pid: null, name: x.name === null ? null : 'Đã ẩn' }) };
     }),
 
     // ----- Bao cao -----

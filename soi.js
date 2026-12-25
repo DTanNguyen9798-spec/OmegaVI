@@ -89,7 +89,10 @@ const lgSo = {
 let mbLuat;
 const mbSoi = () => mbLuat ??= require('node:vm').runInNewContext(`${require('node:fs').readFileSync(require('node:path').join(__dirname, 'g/maubinh.js'), 'utf8')};({ mbChot, mbXepDung })`, { PLAY: {}, ART: {} });
 const mbLa = l => Array.isArray(l) && l.length === 13 && l.every(c => Array.isArray(c) && c.length === 2 && Number.isInteger(c[0]) && c[0] > 1 && c[0] < 15 && Number.isInteger(c[1]) && c[1] >= 0 && c[1] < 4); // van do trinh duyet gui: la hong thi khong dua vao ham xet
-const mbLai = g => { if (!mbLa(g.me) || !mbLa(g.cai)) return null; const x = { bet: g.bet, me: g.me, cai: g.cai, done: false }; return mbSoi().mbChot(x, g.xep) === null ? null : x; };
+// Nho theo van trong mot lan soi: soi() thu toi 21 cach khop lich su, tinh lai moi lan thi mot tai khoan chiem gan het mot nhan
+let mbNho = new WeakMap();
+const mbTinh = g => { if (!mbLa(g.me) || !mbLa(g.cai)) return null; const x = { bet: g.bet, me: g.me, cai: g.cai, done: false }; return mbSoi().mbChot(x, g.xep) === null ? null : x; };
+const mbLai = g => { if (!mbNho.has(g)) mbNho.set(g, mbTinh(g)); return mbNho.get(g); };
 // Tien tra le lam tron len hoac xuong: nhan so trong van neu lech duoi 1 chip so voi muc x he so
 const lech1 = (back, dung) => Math.abs(back - dung) < 1 ? back : Math.floor(dung);
 const SM_HE = [2.1, 2.3]; // Sam Loc: ve nhat, bao Sam tron lot (SM_GOC o g/samloc.js); thua duoc hoan 1/10 muc cho moi la da ra
@@ -200,7 +203,15 @@ const DO = {
   khobau: (a, b) => a.n !== b.n || !bang(a.traps, b.traps) || !dau(a.open, b.open) ? 'vị trí bẫy hoặc ô đã mở bị đổi' : '',
   tienlen: (a, b) => b.hands.some((h, p) => { const co = new Set(a.hands[p]); return h.some(c => !co.has(c)); }) ? 'bài trên tay có lá lạ' : '',
   demla: (a, b) => a.gia !== b.gia ? 'giá một lá bị đổi' : b.hands.some((h, p) => { const co = new Set(a.hands[p]); return h.some(c => !co.has(c)); }) ? 'bài trên tay có lá lạ' : '',
-  samloc: (a, b) => !bang(a.he, b.he) || a.dau !== b.dau ? 'hệ số trả hoặc người đi trước bị đổi' : !a.hoi && (b.hoi || b.sam !== a.sam) ? 'việc báo Sâm bị đổi' : b.hands.some((h, p) => { const co = new Set(a.hands[p]); return h.some(c => !co.has(c)); }) ? 'bài trên tay có lá lạ' : a.ra.some((c, i) => b.ra[i] !== c) || a.hands.some((h, p) => h.some(c => !b.hands[p].includes(c) && !b.ra.includes(c, a.ra.length))) ? 'lá rời tay mà không ra bàn' : '',
+  samloc(a, b) {
+    // Bai do trinh duyet gui: qua 4 tay, 10 la mot tay hay 40 la da ra thi ghi luon, khong dem ra so
+    if (![a, b].every(g => g.hands.length <= 4 && g.hands.every(h => h.length <= 10) && g.ra.length <= 40)) return 'số lá không hợp lệ';
+    if (!bang(a.he, b.he) || a.dau !== b.dau) return 'hệ số trả hoặc người đi trước bị đổi';
+    if (!a.hoi && (b.hoi || b.sam !== a.sam)) return 'việc báo Sâm bị đổi';
+    if (b.hands.some((h, p) => { const co = new Set(a.hands[p]); return h.some(c => !co.has(c)); })) return 'bài trên tay có lá lạ';
+    const ra = new Set(b.ra.slice(a.ra.length));
+    return a.ra.some((c, i) => b.ra[i] !== c) || a.hands.some((h, p) => { const con = new Set(b.hands[p]); return h.some(c => !con.has(c) && !ra.has(c)); }) ? 'lá rời tay mà không ra bàn' : '';
+  },
   pokerdoi: (a, b) => !bang(a.he, b.he) || a.c.some((x, i) => (!b.done || b.giu[i]) && !bang(x, b.c[i])) ? 'bài đã chia hoặc bảng trả bị đổi' : '',
   leothap: (a, b) => a.lv !== b.lv || b.n < a.n || !dau(a.h, b.h) ? 'độ khó hoặc các tầng đã leo bị đổi' : '',
   phom: (a, b) => !dau(b.stock, a.stock) || a.first !== b.first ? 'bài nọc bị đổi' : '',
@@ -239,15 +250,28 @@ const TU = {
   caothe: g => { const n = CT_HE.map((_, i) => g.o.filter(x => x === i).length); return g.o.length !== 9 || tong(n) !== 9 || n.some(x => x > 3) || n.filter(x => x === 3).length > 1 ? 'thẻ xếp sai luật' : ''; },
 };
 
+// Van do la du lieu trinh duyet gui va bi duyet lai moi vong k: qua co thi ghi roi bo, truoc khi duyet. Van that chi vai tram toi vai nghin ky tu,
+// got va last la object vai chuc khoa (chuoi dua vao Object.values se thanh hang chuc nghin phan tu)
+const VAN_TOI_DA = 8192, KHOA_TOI_DA = 100, itKhoa = o => isObj(o) && Object.keys(o).length <= KHOA_TOI_DA;
+const quaCo = (id, g) => isObj(g) && (JSON.stringify(g).length > VAN_TOI_DA || (laLuoi(g) && !itKhoa(g.got)) || (Object.hasOwn(BAN, id) && isObj(g.last) && !itKhoa(g.last)));
+
 // sanh: { tro: [muc duoc phep] } cua cac tro quan tri da dat muc rieng (quantri.js mucHop). giaPhao: { tro: gia vien phao / muc dan }
 // chinh: cac tro dang hay vua doi muc tra (quantri.js), bang he so goc o tren khong con dung nen bo qua cac phep so theo he so
 function soi(cu, moi, { bu = 0, now = Date.now(), chinh = new Set(), sanh = {}, giaPhao = {}, dev = false } = {}) {
+  mbNho = new WeakMap();
   const ra = [], bao = (ma, nd, chip = 0) => ra.push({ ma, nd, chip: Number.isSafeInteger(Math.round(chip)) ? Math.round(chip) : 0 });
   try {
     const van = moi.played - cu.played;
     if (van < 0) bao('van_giam', `Số ván đã chơi giảm từ ${vi(cu.played)} xuống ${vi(moi.played)}: có thể nạp lại ví cũ`, moi.chip - cu.chip);
     if (van > 20) bao('qua_nhieu_van', `${vi(van)} ván trong một lần lưu, lịch sử chỉ giữ 20 nên không đối chiếu được (mất mạng lâu cũng có thể ra vậy)`, moi.chip - cu.chip);
     for (const id of Object.keys(moi.prog)) if (moi.prog[id] - (cu.prog[id] || 0) > Math.max(0, van)) { bao('nhiem_vu', `Tiến độ nhiệm vụ ${id} tăng ${vi(moi.prog[id] - (cu.prog[id] || 0))} nhưng chỉ thêm ${vi(Math.max(0, van))} ván`); break; }
+
+    const la = new Set([cu.live, moi.live].flatMap(l => Object.keys(l).filter(id => quaCo(id, l[id]))));
+    if (la.size) {
+      for (const id of la) bao('van_do', `${id}: ván quá cỡ hoặc hình dạng lạ`);
+      const bo = v => ({ ...v, live: Object.fromEntries(Object.entries(v.live).filter(([id]) => !la.has(id))) });
+      cu = bo(cu); moi = bo(moi);
+    }
 
     // Tim so dong lich su moi them. Nhieu cach khop thi lay cach it dau hieu la nhat
     const L = moi.log, C = cu.log; let nhat = null;

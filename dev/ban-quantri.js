@@ -6,7 +6,7 @@
   let soan = { ghe: {}, dich: '0', rut: [] }, chonDanh = new Set(), dang = false;
   const la = c => `<span class="bq-la${c[1] > 1 ? ' do' : ''}">${esc(B.ten(c))}</span>`;
   const ds = l => l?.length ? l.map(la).join('') : '<small>chưa có</small>';
-  const nutLa = (c, chon, data, tat) => `<button type="button" class="bq-la${c[1] > 1 ? ' do' : ''}" aria-pressed="${chon}" ${data}="${c[0]}.${c[1]}" ${tat ? 'disabled' : ''}>${esc(B.ten(c))}</button>`;
+  const nutLa = (c, chon, data, tat) => `<button type="button" class="bq-la${c[1] > 1 ? ' do' : ''}" aria-pressed="${chon}" ${data}="${esc(c[0])}.${esc(c[1])}" ${tat ? 'disabled' : ''}>${esc(B.ten(c))}</button>`;
   const tuMa = s => s.split('.').map(Number);
   const bo52 = [0, 1, 2, 3].flatMap(s => [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 2].map(r => [r, s]));
 

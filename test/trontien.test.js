@@ -211,7 +211,7 @@ async function lam(m, l) {
   if (x.dung) { kiemMa(await gui(m, x), x); khongDoi(x.laLai ? `Gửi lại lệnh cũ ${x.d} làm đổi ví` : `${x.d} làm đổi ví`); }
   else if (kieu < 10 && x.so?.length) { // so hong: am, le, qua lon, chu, trong
     const y = { ...x, b: J(x.b), khoa: false }, cho1 = chon(r, x.so); let o = y.b; for (const k of cho1.slice(0, -1)) o = o[k];
-    const cu = o[cho1.at(-1)], moi = chon(r, SO_HONG)(cu); if (x.am && Number.isInteger(moi) && Math.abs(moi) <= 1e6) return sai; o[cho1.at(-1)] = moi;
+    const cu = o[cho1.at(-1)], moi = chon(r, SO_HONG)(cu); if (x.am && Number.isInteger(moi) && Math.abs(moi) <= 1e6) return sai; if (JSON.stringify(moi) === JSON.stringify(cu)) return sai; o[cho1.at(-1)] = moi; // -0 cua 0 gui len van la 0: goi hop le, khong phai so hong
     const t = kiemMa(await gui(m, y, 'số hỏng: '), y); khongDoi(`Số hỏng ${cho1.join('.')} = ${moi} ở ${x.d} làm đổi ví`); if (t.st === 200 && !t.j.kq?.lai) sai.push(`Số hỏng ${cho1.join('.')} = ${moi} được nhận ở ${x.d}`); // lai: van da mo tu truoc, may chu chi gui lai man hinh, khong doc so dat
   } else if (kieu < 22 && x.khoa !== false) for (const t of await Promise.all(Array.from({ length: 2 + r(4) }, () => gui(m, x, 'song song: ')))) kiemMa(t, x); // cung mot goi, cung luc
   else if (kieu < 34) { // vai lenh khac nhau cung luc, co the cung ver, xen luc ban Live doi pha
