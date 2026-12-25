@@ -59,10 +59,25 @@ C. Các trò còn lại: đối chiếu đặc tả và dựng hình mới, mỗ
 5. Test, tài liệu: bộ thử ăn gian đủ 45 trò, máy chủ DEV 243 chặn, 0 lọt; tài liệu đã theo số mới.
 Việc dưới đây chưa làm được vì cần chủ dự án hoặc cần máy thật.
 
+**Việc tối 25/12 (chủ dự án bảo lên danh sách; làm từ trên xuống):**
+- A. Agent khác người viết xem lại thay đổi Rồng Hổ ngày 25/12 (`0386a4d`, `6e4c069`); soi ô sảnh, bảng quảng cáo, màn chào, cảnh trúng Hòa với đầu hổ mới; lông hai má còn giống lông vũ xếp tầng, làm mềm hơn. Hổ phải dữ, không được giống nghê.
+- B. Bàn Phỏm làm lại (đang là bàn CSS phẳng viền vàng).
+- C. Tiến Lên: chữ "Chặt" khi chặt.
+- D. Cao Thấp: lịch sử các lượt, bảng hệ số trong luật.
+- E. Baccarat, Rồng Hổ: nút Hoàn tác, Gấp đôi (đụng tập cược, cần review).
+- F. Sảnh Casino Live: tìm bàn không cần dấu, lọc theo mức cược.
+
+
 Còn lại, ai rảnh thì nhận:
 1. Bước 10 của `docs/live-may-chu-giu-chip.md`: diễn tập trên bản chép dữ liệu THẬT (cần chủ dự án), đo tải qua proxy. Phần dữ liệu giả đã đo xong.
 2. Đo khung hình bắn cá trên máy có GPU hoặc điện thoại thật (máy cloud không có GPU; phần tính mỗi khung 0,5-3 ms).
 - Hình rồng, phượng ở bảng quảng cáo (1,7 MB): nén lại thì xấu đi rõ, giữ nguyên. Muốn nhẹ hơn thì xuất lại từ `assets/generated/nguon/linhthu*.py`.
+
+## Kế hoạch tới hạn 03/01/2027
+- 26-27/12: hết việc A-F, chạy cả bộ test, soi 45 trò ở ba cỡ màn.
+- 28-30/12: đo tải, tốc độ tải trang, soát bản dịch còn thiếu; review phần gộp nạp/rút giả lập chưa có người khác xem.
+- 31/12-02/01: diễn tập máy chủ giữ chip trên bản chép dữ liệu thật (cần chủ dự án), thử điện thoại thật (cần máy), đóng gói LIVE.
+- Ngoài hạn, chờ chủ dự án: tiền thật (ý kiến luật sư có chữ ký, tên công ty, số giấy phép CGA); đưa game lên mạng.
 
 ## Chờ bạn
 Trả lời được câu nào thì trả lời; chưa trả lời thì việc khác vẫn chạy.
