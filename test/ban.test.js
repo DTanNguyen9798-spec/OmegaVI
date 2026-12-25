@@ -166,6 +166,23 @@ test('baccarat hiển thị: lá thứ ba nằm ngang, điểm hai lá đầu hi
   assert.ok(/bn-thua/.test(hai) && !/bn-ngang|bn-truoc|--t3/.test(hai));
 });
 
+test('cầu lớn Baccarat: lúc đang mở bài vẽ bỏ ván cuối, ván Hòa không lộ qua vạch trên ô ván trước', () => {
+  const look = `[['p','Con','#1','Con'],['b','Cái','#2','Cái'],['t','Hòa','#3','H']]`;
+  const ve = h => g.run(`bnMem('baccarat').cau = ${JSON.stringify(h)}; bnCau('baccarat', ${look})`);
+  const ban = (s, lop) => s.split(`class="${lop}">`)[1].split('</b>')[0];
+  const hoa = ve(['p', 'b', 't']);
+  assert.equal(ban(hoa, 'bn-lon-du').match(/class="hoa"/g).length, 1);
+  assert.doesNotMatch(ban(hoa, 'bn-lon-cho'), /hoa/);
+  assert.equal(ban(hoa, 'bn-lon-cho').match(/<i /g).length, 2, 'ô ván trước vẫn còn');
+  // đủ 18 cột: bản chờ không chứa ván cuối, bản đủ có
+  const dai = Array.from({ length: 19 }, (_, i) => i % 2 ? 'b' : 'p'), day = ve(dai);
+  assert.equal(ban(day, 'bn-lon-du').match(/<i /g).length, 18);
+  assert.equal(ban(day, 'bn-lon-cho').match(/<i /g).length, 18);
+  assert.match(ban(day, 'bn-lon-du'), /--k:#1;grid-area:1\/18/);
+  assert.match(ban(day, 'bn-lon-cho'), /--k:#2;grid-area:1\/18/);
+  g.run("delete bnMem('baccarat').cau");
+});
+
 test('cửa hiếm: chỉ nhận khi đặt đúng cửa đó và cả ván có lãi, không nhận khi thua hay suýt trúng', () => {
   const cua = (...a) => j(`bnHiemCua(${a.map(x => JSON.stringify(x)).join()})`);
   assert.equal(cua('baccarat', { win: 't' }, { t: 10 }, 90), 't');

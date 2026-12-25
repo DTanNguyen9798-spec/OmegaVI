@@ -242,7 +242,8 @@ function bnLon(h, mau) {
 // Bang cau: 6 hang, dien tung cot tu trai sang
 function bnCau(id, look) {
   const h = bnMem(id).cau || bnMem(id).hist, mau = k => look.find(l => l[0] === k);
-  const lon = id === 'baccarat' ? `<div class="bn-lon" aria-hidden="true">${bnLon(h, k => mau(k)[2])}</div>` : '';
+  // Cau lon hai ban: du, va bo van cuoi (CSS hien ban nay khi dang mo bai; Hoa chi gach len o van truoc nen khong an o cuoi duoc)
+  const ve = l => bnLon(l, k => mau(k)[2]), lon = id === 'baccarat' ? `<div class="bn-lon" aria-hidden="true"><b class="bn-lon-du">${ve(h)}</b><b class="bn-lon-cho">${ve(h.slice(0, -1))}</b></div>` : '';
   return `<div class="bn-cau"><div class="bn-luoi" role="img" aria-label="Lịch sử ${h.length} ván, mới nhất bên phải">${h.map(k => `<i style="--k:${mau(k)[2]}">${mau(k)[3]}</i>`).join('')}</div>${lon}
     <div class="bn-tong">${look.map(([k, ten, c]) => `<span style="--k:${c}">${ten} ${h.filter(x => x === k).length}</span>`).join('')}</div></div>`;
 }
