@@ -94,7 +94,10 @@ test('du tep hinh cho moi bieu tuong, moi tro duoi 400 KB', () => {
   for (const id of Object.keys(TRO)) {
     const D = path.join(__dirname, '..', 'assets/generated', id, 'lop'), can = get(`Object.keys(QY.${id}.sym)`).map(k => 's' + k).concat('nv1', 'nv2', 'nen', id === 'rongbien' ? ['rongdoc'] : []);
     for (const f of can) assert.equal(fs.readFileSync(path.join(D, f + '.webp')).toString('latin1', 8, 12), 'WEBP', `${id}/${f}`);
-    assert.ok(fs.readdirSync(D).reduce((t, f) => t + fs.statSync(path.join(D, f)).size, 0) < 400e3, id);
+    // o_*.webp la hinh o sanh (g/sanhsong.js), khong tai khi vao tro: tinh rieng
+    const nang = loc => fs.readdirSync(D).filter(loc).reduce((t, f) => t + fs.statSync(path.join(D, f)).size, 0);
+    assert.ok(nang(f => !f.startsWith('o_')) < 400e3, id);
+    assert.ok(nang(f => f.startsWith('o_')) < 60e3, id + ' o sanh');
   }
 });
 test('phep tinh thang: ket thuc bang dung tong cua van, khong lech o muc chia het cho 10', () => {
