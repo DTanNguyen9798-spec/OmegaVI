@@ -145,7 +145,7 @@ function bnBind(id, view, render, ms, kind, text) {
   document.querySelectorAll('[data-bn]').forEach(b => {
     if (b.tagName === 'g') b.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); b.onclick(); } }; // o SVG khong tu bam duoc bang phim
     b.onclick = () => {
-      if (bnTotal(bets) && $('bnGo')?.disabled) return; // dang cho may chu chot van (g/choi.js khoa cac nut, o SVG thi khong): chip them luc nay khong nam trong lenh da gui
+      if (bnTotal(bets) && $('bnGo')?.disabled === true) return; // dang cho may chu chot van (g/choi.js khoa cac nut, o SVG thi khong): chip them luc nay khong nam trong lenh da gui
       if (bnTotal(bets) + stake > w.chip) return render({ ...idle, msg: need });
       bnXep(id, { ...bets, [b.dataset.bn]: (bets[b.dataset.bn] || 0) + stake }); window.sfx?.('chip');
       const tu = document.querySelector?.('.bnc .chips [aria-pressed=true]')?.getBoundingClientRect(), k = b.dataset.bn;
