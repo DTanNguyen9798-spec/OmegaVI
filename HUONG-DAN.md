@@ -148,11 +148,13 @@ Chỉ bản Dev có. Cách thử:
 
 Vào bàn là ngồi vào một ghế máy còn trống và xem được bài mọi ghế. Hết ghế thì báo "Các máy trong phòng đã đầy".
 - **Tự đánh / Máy tự chơi:** đổi lúc nào cũng được. Đang tự đánh mà 20 giây không bấm thì máy đánh hộ.
+- **Sâm Lốc:** như Tiến Lên, thêm bước chọn **Báo Sâm** hoặc **Không báo** khi tới lượt ghế của bạn (20 giây không chọn thì máy trả lời hộ).
+- **Liêng:** ba máy quyết cùng lúc ngay khi người chơi đi, nên không có lượt để chờ. Chia bài xong, bạn chọn sẵn **Theo** hoặc **Úp** cho hai trường hợp: người chơi theo gà, người chơi tố. Chưa chọn kịp thì máy của ghế đó quyết, nút **Để máy** ghi sẵn máy sẽ theo hay úp.
 - **Ép bài ván sau:** chọn mẫu (3 đôi thông, 3 heo, ù, ba tây...) hoặc bấm từng lá, rồi **Đặt cho ván sau**.
 - **Lá sắp ra:** chọn lá bốc, lá rút, lá lật kế tiếp (Phỏm, Xì Dách, Poker Đổi Bài, Cao Thấp, Baccarat).
 - Xì Dách, Bài Cào và các trò có nhà cái: nhà cái đánh theo luật cố định nên chỉ xem và chỉnh bài.
 
-Bàn bị ép hiện chữ **BÀN ĐANG ÉP BÀI**. Để cả hai cửa sổ hiện trên màn hình: trò bài chạy ở cửa sổ sảnh. Chưa có Liêng và Sâm Lốc.
+Bàn bị ép hiện chữ **BÀN ĐANG ÉP BÀI**. Ván có nước do quản trị chọn cũng tính là ván bị ép: chip vẫn cộng trừ như thường, nhưng ván không vào lịch sử, thống kê và việc học của máy. Để cả hai cửa sổ hiện trên màn hình: trò bài chạy ở cửa sổ sảnh.
 
 ### Giới thiệu, hoa hồng và đầu tư mô phỏng (chỉ DEV, bằng chip)
 Chạy `node dev.js`. Thành viên: http://localhost:8130/gioithieu.html và http://localhost:8130/dautu.html. Quản trị (đăng nhập ở admin.html trước): **Giới thiệu** và **Đầu tư mô phỏng** ở thanh bên. Cách tính và mức đang đặt: `docs/gioi-thieu-da-cap.md`. Bản LIVE không có hai mục này.

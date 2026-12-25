@@ -40,10 +40,10 @@ function lgMoi(muc, bo, cap = [LG_CAP_GOC, LG_CAP_GOC, LG_CAP_GOC]) {
   for (let i = 0; i < 3; i++) for (const h of tay) h.push(bo.pop());
   return { muc, bet: muc, me: tay[0], tay: tay.slice(1), capMay: [null, ...cap] };
 }
-// Nuoc cua nguoi choi ket thuc van: tra ve so chip nhan lai (0 la thua hoac up)
+// Nuoc cua nguoi choi ket thuc van: tra ve so chip nhan lai (0 la thua hoac up). g.theoTay { ghe: theo hay up }: chi cong cu ghe may cua ban DEV dat, binh thuong khong co
 function lgDi(g, nuoc) {
   g.nuoc = nuoc; g.bet += LG_THEM[nuoc] * g.muc; g.done = true; g.win = -1;
-  g.theo = g.tay.map((h, i) => nuoc !== 'up' && lgMayTheo(h, g.capMay[i + 1], nuoc));
+  g.theo = g.tay.map((h, i) => nuoc !== 'up' && (g.theoTay?.[i + 1] ?? lgMayTheo(h, g.capMay[i + 1], nuoc)));
   if (nuoc === 'up') return g.back = 0;
   const vao = g.theo.filter(Boolean).length, ga = g.bet * (1 + vao) + g.muc * (3 - vao);
   g.win = [g.me, ...g.tay].reduce((n, h, i, a) => (!i || g.theo[i - 1]) && lgXet(h).v > lgXet(a[n]).v ? i : n, 0);

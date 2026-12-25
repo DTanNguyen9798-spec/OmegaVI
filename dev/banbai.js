@@ -51,8 +51,8 @@ const DEV_BAN = (() => {
     '3heo': ['3 con heo', con => bac(con, 2, 3)], '4heo': ['4 con heo', con => bac(con, 2, 4)], rong: ['Sảnh rồng 3 đến A', doRong], '6doi': ['Sáu đôi', sauDoi] };
   const MAY3 = ['Bảy Phong', 'Út Diễm', 'Năm Khôi'];
   // may: cac ghe may; la: so la moi ghe duoc dat truoc (ghe 0 truoc); rut: ten cua "la sap ra" neu tro co boc, rut giua van
-  // danh: may co nuoc de chon (quan tri cam ghe thi tu danh duoc). Nha cai danh theo luat co dinh nen khong co;
-  // khongTay: cau bao rieng vi sao ghe may khong danh tay duoc
+  // danh: may co nuoc de chon (quan tri cam ghe thi tu danh duoc). Nha cai danh theo luat co dinh nen khong co.
+  // datTruoc: ghe may khong co luot rieng, quan tri chon san nuoc truoc khi nguoi choi di
   const TRO = {
     tienlen: { ten: 'Tiến Lên', may: [1, 2, 3], ghe: ['Người chơi', ...MAY3], la: [13, 13, 13, 13], mau: TL, danh: true },
     demla: { ten: 'Đếm Lá', may: [1, 2, 3], ghe: ['Người chơi', ...MAY3], la: [13, 13, 13, 13], mau: TL, danh: true },
@@ -63,8 +63,9 @@ const DEV_BAN = (() => {
     xidach: { ten: 'Xì Dách', may: [1], ghe: ['Người chơi', 'Nhà cái'], la: [2, 2], rut: 'Lá rút kế tiếp',
       mau: { xidach: ['Xì dách (A và 10, J, Q, K)', theoBac([14], muoi)], xiban: ['Xì bàng (hai lá A)', theoBac([14], [14])], hai0: ['20 điểm', theoBac(muoi, muoi)] } },
     baicao: { ten: 'Bài Cào', may: [1], ghe: ['Người chơi', 'Nhà cái'], la: [3, 3], mau: { batay: ['Ba tây', theoBac(tay, tay, tay)], chin: ['9 nút', chinNut] } },
-    // Lieng: ba may quyet cung luc ngay sau nuoc cua nguoi choi, theo nguong cua cap may (g/lieng.js), nen khong co luot de nhuong
-    lieng: { ten: 'Liêng', may: [1, 2, 3], ghe: ['Người chơi', 'Tuyết Lan', 'Tám Nghĩa', 'Hai Thành'], la: [3, 3, 3, 3], khongTay: 'Máy ở Liêng theo hay úp theo ngưỡng cố định ngay sau nước của người chơi, không đánh tay được. Hãy ép bài ván sau.',
+    // Lieng: ba may quyet cung luc ngay sau nuoc cua nguoi choi nen khong co luot de nhuong: quan tri chon san theo hay up cho tung truong hop
+    // (nguoi choi theo, nguoi choi to); chua chon thi may cua ghe quyet theo nguong cua cap (g/lieng.js)
+    lieng: { ten: 'Liêng', may: [1, 2, 3], ghe: ['Người chơi', 'Tuyết Lan', 'Tám Nghĩa', 'Hai Thành'], la: [3, 3, 3, 3], danh: true, datTruoc: true,
       mau: { sap: ['Sáp (ba lá cùng số)', lgSap], lieng: ['Liêng (ba lá liên tiếp)', lgLieng], anh: ['Ảnh (ba lá J, Q, K)', lgAnh], chin: ['9 điểm', lgChin] } },
     baccarat: { ten: 'Baccarat', may: [1], ghe: ['Con (Player)', 'Nhà cái (Banker)'], la: [2, 2], rut: 'Lá thứ ba của ván sau', mau: { cai9: ['Cái 9 tự nhiên', tuNhien(9)], cai8: ['Cái 8 tự nhiên', tuNhien(8)] } },
     longho: { ten: 'Rồng Hổ', may: [1], ghe: ['Rồng', 'Hổ (nhà cái)'], la: [1, 1], mau: { hok: ['Hổ ra K', theoBac([13])] } },
