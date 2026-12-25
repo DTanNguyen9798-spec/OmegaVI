@@ -1,7 +1,7 @@
 // Sao luu tu dong va canh bao ra ngoai. Chi dung thu muc tam va ham gui gia: khong gui gi ra mang
 const test = require('node:test'), assert = require('node:assert'), fs = require('node:fs'), os = require('node:os'), path = require('node:path');
 const { spawn, spawnSync } = require('node:child_process'), { taoDev, congCu, lichDev } = require('../dev.js');
-const { create, openDb } = require('../server.js'), { saoLuu, saoLuuPhu, kiemBanSao, denHan, lenLich } = require('../saoluu.js'), { taoGui } = require('../canhbao.js'), { cauHinh } = require('../cauhinh.js');
+const { create, openDb } = require('../server.js'), { saoLuu, saoLuuPhu, chepThuHai, chepPhu, kiemBanSao, denHan, lenLich } = require('../saoluu.js'), { taoGui } = require('../canhbao.js'), { cauHinh } = require('../cauhinh.js');
 const rac = []; process.on('exit', () => rac.forEach(d => fs.rmSync(d, { recursive: true, force: true }))); // Windows khong xoa duoc tep dang mo: don sau khi moi kho da dong
 const tam = () => { const d = fs.mkdtempSync(path.join(os.tmpdir(), 'sl-')); rac.push(d); return d; };
 const mo = (t, dir) => { const s = openDb(dir); t.after(() => s.db.close()); return s; };
@@ -140,4 +140,75 @@ test('node dev.js: tự sao lưu ngay lần mở đầu, 0 là tắt, số sai t
   const chay = (dir, them, doi) => new Promise((r, j) => { const p = spawn(process.execPath, [DEV], { env: env(dir, them) }); let s = ''; const h = setTimeout(() => p.kill('SIGKILL'), 30000); p.stdout.on('data', d => { s += d; if (doi.test(s)) p.kill(); }); p.on('error', j); p.on('close', () => { clearTimeout(h); r(s); }); });
   const co = tam(t), tat = tam(t), [a, b] = await Promise.all([chay(co, {}, /Đã sao lưu tự động/), chay(tat, { DEV_SAO_LUU_GIO: '0', SAO_LUU_GIO: '1' }, /đang tắt/)]);
   assert.match(a, /mỗi 24 giờ, giữ 5 bản/); assert.equal(ds(co).length, 1); assert.match(b, /DEV_SAO_LUU_GIO=0/); assert.equal(fs.existsSync(path.join(tat, 'sao-luu')), false);
+});
+
+const tuDong = d => fs.readdirSync(d).sort();
+const thieuDich = d => path.join(d, 'khong-co');
+
+test('thư mục thứ hai: chép đúng bản đã đạt, giữ N bản, không xóa tệp khác; dữ liệu mất bớt hay nhật ký đứt thì giữ bản cũ', t => {
+  const dir = tam(t), dich = tam(t), store = mo(t, dir); nguoi(store, 'an'); store.audit('sep', 'Thử', '');
+  const la = ['cua-toi.db', 'omegavi-2020-01-01T00-00-00-000Z.db', 'tu-dong-2020-01-01.db']; for (const x of la) fs.writeFileSync(path.join(dich, x), 'x');
+  const lan = (i, them) => { const r = saoLuu({ store, openDb, dir, giu: 2, now: T + i * GIO }); return chepThuHai({ dir, tep: r.tep, dich, giu: 2, hong: r.nk.hong, ...them }); };
+  const ra = [0, 1, 2].map(i => lan(i));
+  assert.deepEqual(tuDong(dich), [...la, path.basename(ra[1].tep), path.basename(ra[2].tep)].sort()); assert.deepEqual(ra[2].xoa, [path.basename(ra[0].tep)]);
+  assert.equal(kiemBanSao(openDb, ra[2].tep, dir).nguoi, 1);
+  const truoc = tuDong(dich);
+  assert.throws(() => lan(3, { trong: () => 50 * 2 ** 20 }), /Ổ đĩa đích sắp đầy/); assert.deepEqual(tuDong(dich), truoc);
+  assert.equal(lan(4, { hong: 1 }).xoa.length, 0); assert.equal(tuDong(dich).length, truoc.length + 1);
+  store.q('DELETE FROM players').run(); const r = lan(5); assert.deepEqual([r.xoa.length, r.giuLai.length], [0, 2]);
+});
+
+test('thư mục thứ hai: không tồn tại, là tệp, hay trùng thư mục gốc thì báo lỗi, không tạo, không xóa gì', t => {
+  const dir = tam(t), store = mo(t, dir), r = saoLuu({ store, openDb, dir, giu: 1, now: T }), ra = path.join(dir, 'sao-luu');
+  const chep = dich => () => chepThuHai({ dir, tep: r.tep, dich, giu: 1 }), ngoai = tam(t), thieu = path.join(ngoai, 'chua-gan'), tep = path.join(ngoai, 'tep'); fs.writeFileSync(tep, 'x');
+  assert.throws(chep(thieu), /Không thấy thư mục/); assert.equal(fs.existsSync(thieu), false); assert.throws(chep(tep), /Không thấy thư mục/);
+  const lienKet = path.join(ngoai, 'lk'); fs.symlinkSync(ra, lienKet, 'junction');
+  for (const d of [ra, dir, lienKet]) assert.throws(chep(d), /trùng hoặc nằm trong/, d);
+  assert.deepEqual(ds(dir), [path.basename(r.tep)]);
+});
+
+test('thư mục thứ hai: lịch chép sau khi bản chính đạt; lỗi đích thì cảnh báo, bản chính còn nguyên; bản chính hỏng thì không chép', t => {
+  const dir = tam(t), store = mo(t, dir), dich = tam(t), bao = [], chep = chepThuHai;
+  const lich = o => lenLich({ store, openDb, dir: tam(t), gio: 24, giu: 3, bao: (...a) => bao.push(a), log: im, chep, ...o })();
+  lich({ dir, thuHai: dich }); assert.deepEqual(tuDong(dich), ds(dir)); assert.deepEqual(bao, []);
+  const d2 = tam(t); lich({ dir: d2, thuHai: path.join(dich, 'khong-co') });
+  assert.equal(ds(d2).length, 1); assert.equal(bao.length, 1); assert.match(bao[0][2], /thư mục thứ hai thất bại.*Không thấy thư mục/);
+  lich({ thuHai: dich, chep: () => { throw new Error('ENOSPC: no space left on device'); } }); assert.match(bao[1][2], /ổ đĩa đích đầy/);
+  let goi = 0; lich({ thuHai: dich, openDb: () => { throw new Error('hỏng'); }, chep: () => goi++ }); assert.equal(goi, 0);
+  assert.doesNotThrow(() => lich({ thuHai: thieuDich(dich), bao: () => { throw new Error('đầy'); } }));
+});
+
+test('thư mục thứ hai: chép ở tiến trình riêng; lỗi thì báo về; lần trước còn treo thì không chép chồng mà cảnh báo', async t => {
+  const dir = tam(t), dich = tam(t), store = mo(t, dir), r = saoLuu({ store, openDb, dir, giu: 1, now: T });
+  const p = chepPhu({ dir, tep: r.tep, dich, giu: 1, hong: null }); assert.ok(p instanceof Promise); assert.deepEqual((await p).xoa, []); assert.deepEqual(tuDong(dich), ds(dir));
+  await assert.rejects(chepPhu({ dir, tep: r.tep, dich: thieuDich(dich), giu: 1, hong: null }), /Không thấy thư mục/);
+  const bao = []; let goi = 0, dung = 0;
+  t.mock.timers.enable({ apis: ['setInterval', 'Date'], now: T });
+  const tat = lenLich({ store, openDb, dir: tam(t), gio: 1, giu: 1, bao: (...a) => bao.push(a), log: im, thuHai: dich, moi: GIO, chep: () => { goi++; const treo = new Promise(() => {}); treo.dung = () => dung++; return treo; } });
+  t.mock.timers.tick(GIO); tat();
+  assert.deepEqual([goi, dung], [1, 1]); assert.match(bao[0][2], /vẫn chưa xong/);
+});
+
+test('thư mục thứ hai: bản chép hỏng hay rỗng thì bỏ, không chiếm chỗ của bản tốt; sao-luu là liên kết tới chính nơi đó thì từ chối', t => {
+  const dir = tam(t), dich = tam(t), store = mo(t, dir); for (let i = 0; i < 100; i++) store.audit('sep', 'Thử', 'x'.repeat(200));
+  const lan = (i, cat) => { const r = saoLuu({ store, openDb, dir, giu: 9, now: T + i * GIO }); if (cat) fs.truncateSync(r.tep, cat === 1 ? 0 : fs.statSync(r.tep).size - 4096 * 5); return chepThuHai({ dir, tep: r.tep, dich, giu: 2 }); };
+  lan(0); lan(1); const tot = tuDong(dich);
+  for (const [i, cat] of [[2, 1], [3, 2]]) { assert.throws(() => lan(i, cat), /bị hỏng.*còn nguyên/); assert.deepEqual(tuDong(dich), tot); }
+  lan(4); assert.ok(tuDong(dich).includes(tot[1])); assert.equal(tuDong(dich).length, 2);
+  const d2 = tam(t), s2 = mo(t, d2), noi = tam(t); fs.symlinkSync(noi, path.join(d2, 'sao-luu'), 'junction');
+  const r = saoLuu({ store: s2, openDb, dir: d2, giu: 1, now: T }); assert.throws(() => chepThuHai({ dir: d2, tep: r.tep, dich: noi, giu: 1 }), /trùng hoặc nằm trong/);
+});
+
+test('thư mục thứ hai: cảnh báo không đè mất cảnh báo của bản chính trong ngày', t => {
+  const dir = tam(t), app = create({ dir, saoLuuGio: 24 }); t.after(() => app.close());
+  app.audit('sep', 'Thử', ''); app.db.exec("DROP TRIGGER audit_upd; UPDATE audit SET detail = 'sửa lén'");
+  lenLich({ store: app, openDb, dir, gio: 24, giu: 1, bao: app.pt.bao, log: im, thuHai: thieuDich(dir), chep: chepThuHai })();
+  const nd = app.q("SELECT nd FROM canh_bao WHERE khoa LIKE '%|sao_luu%' ORDER BY khoa").all().map(x => x.nd);
+  assert.equal(nd.length, 2); assert.match(nd[0], /nhật ký đứt/); assert.match(nd[1], /Không thấy thư mục/);
+});
+
+test('thư mục thứ hai: ổ đích treo thì máy chủ vẫn tắt được', { skip: process.platform === 'win32' }, t => {
+  const dir = tam(t), dich = tam(t), tep = path.join(dir, 'tu-dong-treo.db'); assert.equal(spawnSync('mkfifo', [tep]).status, 0); // doc ong khong ai ghi: treo mai nhu o mang mat ket noi
+  const ma = `const p = require(${JSON.stringify(path.join(__dirname, '..', 'saoluu.js'))}).chepPhu(${JSON.stringify({ dir, tep, dich, giu: 1, hong: null })}); p.catch(() => {}); setTimeout(() => { p.dung(); process.exit(0); }, 1500);`;
+  const r = spawnSync(process.execPath, ['-e', ma], { timeout: 15000, killSignal: 'SIGKILL' }); assert.deepEqual([r.status, r.signal], [0, null]);
 });

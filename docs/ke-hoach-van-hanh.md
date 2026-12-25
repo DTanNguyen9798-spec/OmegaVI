@@ -41,7 +41,7 @@ Viết ngày 24/12/2026 cho chủ dự án. Đây là bản kế hoạch, **khô
 | Hộp thư hỗ trợ | Có trên DEV |
 | Điều khoản, chính sách riêng tư | Chưa có |
 | HTTPS, tên miền | Chưa có |
-| Sao lưu tự động, gửi cảnh báo ra ngoài | Có mã, đang tắt. Bản sao chưa tự chép sang máy khác |
+| Sao lưu tự động, gửi cảnh báo ra ngoài | Có mã, đang tắt. Chép thêm sang thư mục thứ hai: có mã, đang tắt (mục 6.2) |
 
 ### 1.2. Điều kiện bắt buộc trước khi nhận đồng đầu tiên
 Thiếu một dòng là chưa bán.
@@ -515,6 +515,16 @@ AI được soạn trả lời, phân loại phiếu, làm báo cáo. **Người
 - **Khi trên khoảng 200 phiếu mỗi tháng:** cân nhắc phần mềm hỗ trợ trả phí.
 - **Khi chạy quảng cáo từ 5.000 USD:** cân nhắc công cụ đo lượt cài. Trước đó dùng số của Google Play và kênh quảng cáo.
 - Trước khi gửi dữ liệu người chơi cho dịch vụ nào, kiểm nơi lưu và hợp đồng xử lý dữ liệu.
+
+**Bật chép bản sao lưu sang nơi thứ hai** (tắt sẵn): thêm vào `may-chu.env` hai dòng rồi chạy lại máy chủ.
+```
+SAO_LUU_GIO=24
+SAO_LUU_THU_HAI=E:\omegavi-sao-luu
+```
+- Ghi đường dẫn đầy đủ tới một thư mục **đã tạo sẵn**, dành riêng cho một máy chủ, ở ổ đĩa khác hoặc máy khác. Máy chủ không tự tạo thư mục. Trên Linux hãy tạo một thư mục con **trên ổ đó** rồi ghi thư mục con, đừng ghi chính điểm gắn ổ: ổ chưa gắn thì điểm gắn vẫn còn, bản sao sẽ rơi vào ổ chính mà không báo. Không chỉnh được từ trang web.
+- Chỉ chép sau khi bản chính đã mở thử đạt. Nơi thứ hai giữ cùng số bản (`SAO_LUU_GIU`), chỉ xóa tệp `tu-dong-*.db`.
+- Chép không được (không thấy thư mục, đĩa đầy, trùng thư mục dữ liệu) thì máy chủ vẫn chạy và ghi cảnh báo "sao lưu". Lần sao lưu sau mới chép lại, chỉ chép bản mới; bản bị lỡ thì chép tay.
+- Tệp `khoa-bi-mat` không được chép theo: chép tay một lần và cất riêng. Bản sao chứa dữ liệu người chơi và không được mã hóa, nên nơi thứ hai phải là chỗ chỉ bạn mở được.
 
 ### 6.3. Chi phí
 Tất cả là **[GĐ]** để hình dung, chưa có báo giá. Không gồm giấy phép cờ bạc; nếu luật sư nói phải có thì tính lại cả dự án, vì riêng phí Curaçao khoảng 47.450 euro mỗi năm (`docs/ban-chip-curacao.md`) [P].

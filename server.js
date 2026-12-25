@@ -441,7 +441,7 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
       const t = banSao(), gio = (now - t) / 36e5, lau = gio < 1 ? 'chưa tới 1 giờ' : gio < 48 ? `${Math.floor(gio)} giờ` : `${Math.floor(gio / 24)} ngày`, tat = saoLuuGio ? '' : ' Sao lưu tự động đang tắt.';
       if (!t) return { muc: 'do', chu: `Chưa có bản sao lưu nào.${tat}` };
       if (gio > (saoLuuGio ? 3 * saoLuuGio : 7 * 24)) return { muc: 'do', chu: `Bản mới nhất đã ${lau} trước.${tat}` };
-      if (q("SELECT 1 FROM canh_bao WHERE khoa LIKE '%|sao_luu' AND luc >= ?").get(t)) return { muc: 'vang', chu: `Bản mới nhất ${lau} trước, nhưng sau đó có cảnh báo sao lưu.` };
+      if (q("SELECT 1 FROM canh_bao WHERE (khoa LIKE '%|sao_luu' OR khoa LIKE '%|sao_luu:2') AND luc >= ?").get(t)) return { muc: 'vang', chu: `Bản mới nhất ${lau} trước, nhưng sau đó có cảnh báo sao lưu.` };
       return { muc: tat || gio > 1.5 * saoLuuGio + 1 ? 'vang' : 'xanh', chu: `Bản mới nhất ${lau} trước.${tat}` }; // 1.5 nhip va mot gio: loi mot lan thi mot gio sau moi thu lai
     }],
     ['loi', 'GET loi', now => {
@@ -860,8 +860,8 @@ async function main([cmd, ...args]) {
     if (new Date().getTimezoneOffset() !== -420) console.warn('CẢNH BÁO: máy chủ không chạy theo giờ Việt Nam, ngày mới (điểm danh, vòng quay, sự kiện) sẽ sai giờ. Thêm TZ=Asia/Ho_Chi_Minh vào may-chu.env rồi chạy lại.');
     if (https && !hosts.length) console.warn('CẢNH BÁO: HTTPS=1 nhưng chưa khai TEN_MIEN, người vào bằng tên miền sẽ bị từ chối.');
     try { app.pt.quet(); } catch (e) { console.error(e); }
-    console.log(ch.saoLuuGio ? `Sao lưu tự động mỗi ${ch.saoLuuGio} giờ, giữ ${ch.saoLuuGiu} bản trong ${path.join(dir, 'sao-luu')}.` : 'Sao lưu tự động đang tắt. Bật: thêm SAO_LUU_GIO=24 vào may-chu.env. Chép tay: node server.js --sao-luu');
-    dungLich = SL.lenLich({ store: app, openDb, dir, gio: ch.saoLuuGio, giu: ch.saoLuuGiu, bao: app.pt.bao, lam: SL.saoLuuPhu });
+    console.log(ch.saoLuuGio ? `Sao lưu tự động mỗi ${ch.saoLuuGio} giờ, giữ ${ch.saoLuuGiu} bản trong ${path.join(dir, 'sao-luu')}.${ch.saoLuuThuHai ? ` Chép thêm sang ${ch.saoLuuThuHai}.` : ''}` : 'Sao lưu tự động đang tắt. Bật: thêm SAO_LUU_GIO=24 vào may-chu.env. Chép tay: node server.js --sao-luu');
+    dungLich = SL.lenLich({ store: app, openDb, dir, gio: ch.saoLuuGio, giu: ch.saoLuuGiu, bao: app.pt.bao, lam: SL.saoLuuPhu, thuHai: ch.saoLuuThuHai });
     if (!app.q('SELECT 1 FROM admins').get()) console.log('Chưa có quản trị. Tạo bằng: node server.js --tao-admin <tên>');
   });
   for (const s of ['SIGINT', 'SIGTERM']) process.once(s, () => { dungLich(); app.close().then(() => process.exit(0)); });
