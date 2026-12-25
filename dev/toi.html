@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ván của tôi (DEV)</title>
+<script src="/phong.js" async></script><link rel="stylesheet" href="/dev/toi.css">
+</head>
+<body>
+<header><a href="/">← Về sảnh</a><h1>Ván của tôi</h1></header>
+<main>
+  <p id="loi" role="alert"></p>
+  <section id="gioiHan"></section>
+  <section>
+    <h2>Biên lai từng ván</h2>
+    <p class="mo">Tiền lấy từ sổ cái. Giữ 30 ngày.</p>
+    <p class="mo">Trước ván máy chủ công bố cam kết, là SHA-256 của hạt bí mật. Trình duyệt góp thêm hạt của bạn, xong ván máy chủ mới mở hạt. Ở Casino Live cả bàn chung một hạt máy chủ, hạt khách là hạt của mọi người đặt gộp lại: bạn chỉ kiểm được hạt của mình có trong đó.</p>
+    <p class="mo">Vì vậy Casino Live chỉ kiểm được một phần. Máy chủ biết trước hạt bí mật, nên có thể tự thêm hạt trước khi khóa cược, hoặc ngắt ván rồi hoàn chip, để chọn kết quả. Phần kiểm lại không loại trừ được việc đó.</p>
+    <p class="mo">Nút Kiểm lại tính ngay trên máy bạn: dãy số từ hạt, rồi kết quả, tiền trả và nổ hũ theo đúng luật của trò. Trò chưa tính lại được thì trang ghi rõ. Phần này không chứng minh tỉ lệ trả tốt và không thay được kiểm định.</p>
+    <ul id="ds"></ul>
+    <button id="them" hidden>Xem thêm</button>
+  </section>
+</main>
+<script src="/g/en.js" data-cho></script>
+<script src="/vanhanh-dich.js"></script>
+<script src="/dev/congbang-tinh.js"></script>
+<script src="/dev/toi-gioihan.js"></script>
+<script src="/dev/toi.js"></script>
+</body>
+</html>

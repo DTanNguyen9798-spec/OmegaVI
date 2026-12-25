@@ -68,6 +68,15 @@ test('cửa hàng: phải xác nhận 18+, không nhận thông tin trả tiền
   const { tong } = (await q.get('admin/qt/baocao')).j; assert.deepEqual([tong.nguoi.lech, tong.nguoi.lechSo], [0, 0]);
 });
 
+test('cửa hàng: không giao đơn chờ cho tài khoản đã tự xóa, kể cả khi quản trị mở khóa tài khoản đó; hủy đơn vẫn được', async t => {
+  const m = await mo(t), p = await m.nguoi('se_xoa'), q = await m.quan(); await p.post('ch/tuoi', { du18: true });
+  const don = (await p.mua('nho', { kichban: 'cho' })).j.don, xl = duyet => q.post('admin/ch/cho', { don, duyet, reason: 'giả lập đã trả' }), soDu = () => m.app.q('SELECT chip FROM so_du WHERE pid = ?').get(p.id).chip;
+  assert.equal((await p.post('xoataikhoan', { uid: p.id, pass: MK })).status, 200);
+  const chan = async () => { const r = await xl(true); assert.equal(r.status, 400, r.chu); assert.match(r.j.error, /đã xóa tài khoản/); assert.deepEqual([p.chip(), soDu(), nguon(m)], [0, 0, 0]); assert.equal(m.app.q('SELECT COUNT(*) n FROM ch_xl').get().n, 0); };
+  await chan(); assert.equal((await q.post('admin/player/lock', { id: p.id, locked: false, reason: 'mở nhầm' })).status, 200); await chan();
+  assert.equal((await xl(false)).status, 200); assert.equal(p.chip(), 0); assert.equal((await q.get('admin/ch')).j.don.find(d => d.id === don).tt, 'huy');
+});
+
 test('cửa hàng: hạn mức ngày, hạ ngay, nâng phải chờ 24 giờ, tự khóa không mở sớm', async t => {
   const m = await mo(t), p = await m.nguoi('han_muc');
   await p.post('ch/tuoi', { du18: true });
@@ -180,4 +189,15 @@ test('tiếng Anh: mọi chuỗi của người chơi ở hai trang đều dịc
     // Moi thong bao loi nguoi choi co the gap, lay thang tu ma may chu
     ...[...doc('cuahang.js').split("'GET /api/admin/ch'")[0].matchAll(/loi\(\d+, '([^']+)'/g)].map(x => x[1]), ...[...doc('hotro.js').split("'GET /api/admin/ht'")[0].matchAll(/loi\(\d+, '([^']+)'/g)].map(x => x[1])];
   for (const s of thu) assert.doesNotMatch(c.enDich(s), /[ăâđêôơưạ-ỹ]/i, s);
+});
+
+test('tự xóa tài khoản: tin và nhật ký hỗ trợ không còn giữ tên khách', async t => {
+  const m = await mo(t), p = await m.nguoi('khach_xoa'), q = await m.quan();
+  const id = (await p.post('ht/gui', { loai: 'khac', tieude: 'Câu hỏi thử', noidung: 'Nội dung câu hỏi thử.' })).j.id;
+  const xem = async () => (await q.get('admin/ht/phieu?id=' + id)).j;
+  assert.equal((await xem()).tin[0].ai, 'khach_xoa');
+  assert.equal((await p.post('xoataikhoan', { uid: p.id, pass: MK })).status, 200);
+  assert.doesNotMatch(JSON.stringify(m.app.q('SELECT ai FROM ht_tin UNION ALL SELECT ai FROM ht_log').all()), /khach_xoa/);
+  const r = await xem();
+  assert.doesNotMatch(JSON.stringify([r.tin, r.log, r.khach]), /khach_xoa/);
 });

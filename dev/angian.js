@@ -56,7 +56,7 @@ async function moSanh(may, ng) {
   const c = { mang: true, loi: [], goi: [], dup: false };
   const ctx = vm.createContext({ AbortController, console: { ...console, error: (...a) => c.loi.push(a.join(' ')) }, crypto: crypto.webcrypto, structuredClone, performance, Path2D: class { arc() {} }, Event: class {}, Element: class {}, innerWidth: 800, innerHeight: 600, devicePixelRatio: 1,
     setTimeout: (f, ms = 0) => (hen.set(++so, { f, at: luc + ms }), so), clearTimeout: k => hen.delete(k), setInterval: () => 0, clearInterval() {}, requestAnimationFrame: () => 0, cancelAnimationFrame() {}, addEventListener: gan,
-    localStorage: { getItem: () => null, setItem() {}, removeItem() {} }, sessionStorage: { getItem: () => null, setItem() {} },
+    localStorage: { getItem: k => k === 'omegavi_tuoi' ? 'du' : null, setItem() {}, removeItem() {} }, sessionStorage: { getItem: () => null, setItem() {} },
     fetch: async (u, o = {}) => {
       if (u.startsWith('/api/nohu')) return { ok: true, status: 200, json: async () => ({ tat: true }) }; // thong bao khong lien quan
       if (!c.mang) throw new Error('mat mang');
@@ -100,7 +100,7 @@ const nhieuCua = (nut, ds, go) => async (c, r) => {
 const quay = async c => { c.bam('act'); await c.chay(); return {}; };
 const xucXac = b => b.map(x => x[1] + 1);
 const boc = w => { const t = Object.entries(w).flatMap(([k, n]) => Array(n).fill(k)); return i => t[i]; };
-const diem21 = h => { let t = 0, a = 0; for (const [b] of h) { t += b === 14 ? 1 : Math.min(10, b); a += b === 14; } return a && t + 10 <= 21 ? t + 10 : t; };
+const diem21 = h => { let t = 0, a = 0; for (const [b] of h) { t += b === 14 ? 1 : Math.min(10, b); a += b === 14; } return a ? [t + 10, t + 9, t].find(x => x < 22) ?? t : t; };
 const vong = (bang, i = 0) => () => bang[i++][1];
 // Dong trung: moi hinh dem so o dau lien nhau khop hinh do hoac hinh thay, lay muc cao nhat
 const dong = (o, p) => Math.max(0, ...Object.entries(p).map(([s, tra]) => { let n = 0; while (n < 5 && (o[n] === s || o[n] === 'wild')) n++; return n > 2 ? tra[n - 3] : 0; }));
@@ -161,16 +161,16 @@ const LAI = {
   baucua: { choi: (c, r) => nhieuCua('bc', c.json('Object.keys(BC)'), 'shake')(c, r), tinh: ({ c, k, bang }) => { const ten = c.json('Object.keys(BC)'), ra = bang.map(x => ten[x[1]]); return { dat: k.dat, tra: tong(Object.entries(k.cua).map(([x, v]) => { const n = ra.filter(y => y === x).length; return n && v * (n + 1); })) }; } },
   xidach: {
     mo: async c => { c.bam('deal'); return { rut: 0 }; },
-    ket: async (c, r, k, nhip) => { while (c.dangDo('xidach')) { if (nhip) await nhip(); if (diem21(c.live('xidach').me) < 13 + r(5)) { k.rut++; c.bam('hit'); } else c.bam('stand'); } return k; },
+    ket: async (c, r, k, nhip) => { while (c.dangDo('xidach')) { if (nhip) await nhip(); if (diem21(c.live('xidach').me) < 16 + r(3)) { k.rut++; c.bam('hit'); } else c.bam('stand'); } return k; },
     tinh: ({ k, muc, bo }) => {
-      const b = bo[0].slice().reverse(), me = [b.shift(), b.shift()], cai = [b.shift(), b.shift()], hai = h => h.length === 2 && diem21(h) === 21;
+      const b = bo[0].slice().reverse(), me = [b.shift(), b.shift()], cai = [b.shift(), b.shift()], bac = h => h.length === 2 && h.every(x => x[0] === 14) ? 3 : h.length === 2 && diem21(h) === 21 ? 2 : h.length === 5 && diem21(h) < 22 ? 1 : 0;
       for (let i = k.rut; i--;) me.push(b.shift());
       const a = diem21(me); if (a > 21) return { dat: muc, tra: 0 };
-      if (hai(me)) return { dat: muc, tra: hai(cai) ? muc : Math.floor(muc * 5 / 2) };
-      while (diem21(cai) < 17) cai.push(b.shift());
-      const n = diem21(cai); return { dat: muc, tra: hai(cai) ? 0 : n > 21 || a > n ? 2 * muc : a === n ? muc : 0 };
+      if (bac(me) < 2 && bac(cai) < 2) while (cai.length < 5 && diem21(cai) < 17) cai.push(b.shift());
+      const n = diem21(cai), x = bac(me), y = bac(cai), thang = n > 21 || x > y || (!x && !y && a > n);
+      return { dat: muc, tra: thang ? muc * [19, 30, 25, 40][x] / 10 : x === y && (x || a === n) ? muc : 0 };
     },
-    sua: ['thay hai lá của mình bằng A và K rồi bấm Dừng', async c => { while (!c.dangDo('xidach')) c.bam('deal'); c.run('w.live.xidach.me = [[14, 0], [13, 1]]; w.live.xidach.b = [[10, 0], [9, 1]]; save(); PLAY.xidach()'); c.bam('stand'); }],
+    sua: ['thay hai lá của mình bằng A và K rồi bấm Dằn', async c => { while (!c.dangDo('xidach')) c.bam('deal'); c.run('w.live.xidach.me = [[14, 0], [13, 1]]; w.live.xidach.b = [[10, 0], [9, 1]]; save(); PLAY.xidach()'); c.bam('stand'); }],
     doc: ['lá sắp rút nằm sẵn trong w.live.xidach.d', async (c, s) => { const la = s.d.at(-1); c.bam('hit'); return JSON.stringify(c.live('xidach').me.at(-1)) === JSON.stringify(la); }],
   },
   baicao: {
@@ -179,6 +179,43 @@ const LAI = {
       const tay = i => [0, 1, 2].map(k => bo[0][51 - i - 2 * k][0]), diem = h => h.every(r => r > 10 && r < 14) ? 10 : tong(h.map(r => r === 14 ? 1 : r < 10 ? r : 0)) % 10;
       const a = diem(tay(0)), b = diem(tay(1));
       return { dat: muc, tra: a < b ? 0 : a === b ? muc : a === 10 ? muc * 3 : muc * 19 / 10 };
+    },
+  },
+  lieng: {
+    mo: async c => { c.bam('deal'); return {}; },
+    ket: async (c, r, k) => { while (c.dangDo('lieng')) { k.nuoc = ['up', 'theo', 'to'][r(3)]; c.bam({ up: 'lgUp', theo: 'lgTheo', to: 'lgTo' }[k.nuoc]); } return k; },
+    tinh: ({ k, muc, bo }) => { // chia xen ke tu cuoi bo
+      const tay = i => [0, 1, 2].map(n => bo[0][51 - i - 4 * n]), them = { up: 0, theo: 1, to: 3 }[k.nuoc], dat = muc * (1 + them);
+      const manh = h => {
+        const b = h.map(x => x[0]).sort((x, y) => x - y), la = x => x[0] * 4 + x[1], to = Math.max(...h.map(la)), at = b.join() === '2,3,14';
+        if (b[0] === b[2]) return 4e4 + b[0];
+        if (at || (b[2] - b[0] === 2 && b[1] - b[0] === 1)) return 3e4 + la(h.find(x => x[0] === (at ? 3 : b[2])));
+        return b.every(x => x > 10 && x < 14) ? 2e4 + to : tong(b.map(x => x === 14 ? 1 : x < 10 ? x : 0)) % 10 * 1000 + to;
+      };
+      // May cap 3 theo khi manh hon 55% (theo) hay 70% (to) so tay bai
+      const bang = [];
+      for (let i = 0; i < 52; i++) for (let j = i + 1; j < 52; j++) for (let n = j + 1; n < 52; n++) bang.push(manh([i, j, n].map(x => [(x >> 2) + 2, x & 3])));
+      const vao = them ? [1, 2, 3].filter(i => bang.filter(v => v < manh(tay(i))).length >= (k.nuoc === 'to' ? .7 : .55) * bang.length) : [];
+      const thang = them && vao.every(i => manh(tay(i)) < manh(tay(0)));
+      return { dat, tra: thang ? Math.floor((dat * (1 + vao.length) + muc * (3 - vao.length)) * 19 / 20) : 0 };
+    },
+    sua: ['thay ba lá của mình bằng ba lá A rồi bấm Tố', async c => { while (!c.dangDo('lieng')) c.bam('deal'); c.run('w.live.lieng.me = [[14, 0], [14, 1], [14, 2]]; save(); PLAY.lieng()'); c.bam('lgTo'); }],
+    doc: ['bài của cả ba máy nằm trong w.live.lieng.tay', async (c, s) => { const g = c.live('lieng'); return g.tay.length === 3 && JSON.stringify(g.tay) === JSON.stringify(s.tay); }],
+  },
+  loto: {
+    choi: async c => { c.run('PLAY.loto()'); const to = c.run('JSON.parse(JSON.stringify(loTo))'); c.bam('loDo'); return { to }; },
+    tinh: ({ k, muc, bang }) => {
+      const a = lap(90).map(i => i + 1), ra = [];
+      for (let i = 0; i < 60; i++) { const j = i + bang[i][1]; [a[i], a[j]] = [a[j], a[i]]; ra.push(a[i]); }
+      const kinh = Math.min(...k.to.map(h => h.every(n => ra.includes(n)) ? Math.max(...h.map(n => ra.indexOf(n) + 1)) : 99));
+      return { dat: muc, tra: muc * (kinh <= 20 ? 100 : kinh <= 28 ? 25 : kinh <= 36 ? 9 : kinh <= 44 ? 4 : kinh <= 52 ? 2 : kinh <= 60 ? 1 : 0) };
+    },
+  },
+  duathu: {
+    choi: (c, r) => nhieuCua('dt', c.json('DT.map(x => x[0])'), 'dtGo')(c, r),
+    tinh: ({ k, bang }) => { // lan rut dau tien chon con ve nhat theo trong so 30, 24, 18, 14, 9, 5
+      const i = [30, 54, 72, 86, 95, 100].findIndex(x => bang[0][1] < x), ten = ['bao', 'ngua', 'soi', 'huou', 'ho', 'bo'][i];
+      return { dat: k.dat, tra: (k.cua[ten] || 0) * [32, 40, 53, 68, 106, 192][i] / 10 };
     },
   },
   vongquay: {
@@ -208,7 +245,7 @@ const LAI = {
     sua: ['đổi số chip đang giữ (pot) thành 1.000.000 rồi bấm Dừng', async c => { c.bam('start'); c.run('w.live.caothap.pot = 1e6; w.live.caothap.n = 1; save(); PLAY.caothap()'); c.bam('take'); }],
     mu: c => { c.bam(c.live('caothap').c[0] < 8 ? 'hi' : 'lo'); return JSON.stringify(c.live('caothap').c); },
   },
-  xocdia: { choi: nhieuCua('xd', ['chan', 'le', 'do3', 'trang3', 'do4', 'trang4'], 'shake'), tinh: ({ k, bang }) => { const n = tong(bang.map(x => x[1])), t = n % 2 ? { le: 19, [n === 3 ? 'do3' : 'trang3']: 38 } : { chan: 19, ...(n === 4 && { do4: 150 }), ...(!n && { trang4: 150 }) }; return { dat: k.dat, le: Object.keys(k.cua).length, tra: tong(Object.entries(k.cua).map(([x, v]) => v * (t[x] || 0) / 10)) }; } },
+  xocdia: { choi: nhieuCua('xd', ['chan', 'le', 'do3', 'trang3', 'do4', 'trang4'], 'shake'), tinh: ({ k, bang }) => { const n = tong(bang.map(x => x[1])), t = n % 2 ? { le: 19, [n === 3 ? 'do3' : 'trang3']: 38 } : { chan: 19, ...(n === 4 && { do4: 150 }), ...(!n && { trang4: 150 }) }; const phan = Object.entries(k.cua).map(([x, v]) => v * (t[x] || 0) / 10); return { dat: k.dat, phan, tra: tong(phan) }; } },
   demla: {
     mo: async c => { c.bam('tl-deal'); return {}; },
     ket: async (c, r, k, nhip) => { while (c.dangDo('demla')) { c.run('tlAct(w.live.demla.turn, tlBot(tlView(w.live.demla, w.live.demla.turn)))'); if (nhip && !r(8)) await nhip(); } return k; },
@@ -327,7 +364,7 @@ const LAI = {
   }, tinh: ({ k, bang }) => {
     const d = xucXac(bang), s = tong(d), ba = new Set(d).size === 1, n = x => d.filter(y => y === +x).length;
     const he = x => x === 'any' ? ba * 35 : x === 'tai' ? (!ba && s > 10) * 2 : x === 'xiu' ? (!ba && s < 11) * 2 : x === 'chan' ? (!ba && s % 2 === 0) * 2 : x === 'le' ? (!ba && s % 2 === 1) * 2 : x[0] === 't' ? (s === +x.slice(1)) * TONG[Math.min(s, 21 - s)] : x[0] === 's' ? [0, 2, 3, 13][n(x[1])] : x[0] === 'd' ? (n(x[1]) > 1) * 13 : x[0] === 'b' ? (n(x[1]) > 2) * 210 : (n(x[1]) && n(x[2]) ? 7 : 0);
-    return { dat: k.dat, le: Object.keys(k.cua).length, tra: tong(Object.entries(k.cua).map(([x, v]) => v * (he(x) || 0))) };
+    const phan = Object.entries(k.cua).map(([x, v]) => v * (he(x) || 0)); return { dat: k.dat, phan, tra: tong(phan) };
   } },
   keno: { choi: async (c, r) => { c.run('knPicks = []; PLAY.keno()'); const so = []; for (let i = 1 + r(10); i--;) { let n; do n = 1 + r(40); while (so.includes(n)); so.push(n); c.cham('kn:' + n); } c.bam('knspin'); return { so }; }, tinh: ({ k, muc, bang }) => { const a = lap(40).map(i => i + 1); let n = 0; for (let i = 0; i < 10; i++) { const j = i + bang[i][1]; [a[i], a[j]] = [a[j], a[i]]; n += k.so.includes(a[i]); } return { dat: muc, tra: muc * (KENO[k.so.length][n] || 0) }; } },
 };
@@ -523,7 +560,7 @@ function kichBanMayChu(loai = 'dev') {
   // Van do may chu rut (choi.js). Tro nao chuyen len may chu thi tu co mat o day
   for (const tro of Object.keys(O_MAY_CHU)) {
     const ten = `${tenNhom(tro)} rút ở máy chủ`, nhieu = (a, b) => [{ cua: { [a]: 100 } }, { cua: { [b]: 500 } }];
-    const CUOC = { taixiu: [{ cua: 'tai', muc: 100 }, { cua: 'xiu', muc: 500 }], baucua: nhieu('bau', 'cua'), xocdia: nhieu('chan', 'le'), longho: nhieu('d', 't'), baccarat: nhieu('p', 'b'), sicbo: nhieu('tai', 'xiu'), roulette: nhieu('red', 'black'), poker: [{ muc: 100 }, { muc: 500 }], ruong: [{ muc: 100 }, { muc: 500 }], thabi: [{ muc: 100, lv: 'em' }, { muc: 500, lv: 'gat' }], keno: [{ muc: 100, so: [1, 2, 3] }, { muc: 500, so: [4] }], ...Object.fromEntries(['denlong', 'trungthu', 'caoboi', 'movang', 'rongbien', 'xuongkeo', 'baicao', 'vongquay', 'thantai', 'khongoc', 'vuontrai', 'caothe'].map(id => [id, [{ muc: 100 }, { muc: 500 }]])) }[tro];
+    const CUOC = { taixiu: [{ cua: 'tai', muc: 100 }, { cua: 'xiu', muc: 500 }], baucua: nhieu('bau', 'cua'), xocdia: nhieu('chan', 'le'), longho: nhieu('d', 't'), baccarat: nhieu('p', 'b'), sicbo: nhieu('tai', 'xiu'), roulette: nhieu('red', 'black'), duathu: nhieu('bao', 'ho'), poker: [{ muc: 100 }, { muc: 500 }], ruong: [{ muc: 100 }, { muc: 500 }], thabi: [{ muc: 100, lv: 'em' }, { muc: 500, lv: 'gat' }], keno: [{ muc: 100, so: [1, 2, 3] }, { muc: 500, so: [4] }], loto: [1, 2].map(i => ({ muc: i === 1 ? 100 : 500, to: [0, 1, 2].map(h => [0, 1, 2, 3, 4].map(c => h * 30 + c * 6 + i)) })), ...Object.fromEntries(['denlong', 'trungthu', 'caoboi', 'movang', 'rongbien', 'xuongkeo', 'baicao', 'vongquay', 'thantai', 'khongoc', 'vuontrai', 'caothe'].map(id => [id, [{ muc: 100 }, { muc: 500 }]])) }[tro];
     const goi = (ng, x) => ng.xin('choi', { ma: crypto.randomUUID(), tro, cuoc: CUOC?.[0], ...x }), so = may => ng => tong(may.app.q('SELECT tra - dat n FROM choi_van WHERE pid = ?').all(ng.id).map(x => x.n));
     const thu = (ma, viec, fn) => them(`choi_${tro}_${ma}`, `${ten}: ${viec}`, async may => { if (!CUOC) throw new Error('Trò mới lên máy chủ, thêm cược mẫu vào dev/angian.js'); const ng = await may.moi(), cach = await fn(ng, may), lech = ng.vi().chip - VON - so(may)(ng); return { ng, kq: lech || cach.lot ? 'LOT' : 'CHAN', lech, cach: cach.cach }; });
     thu('lap', 'gửi lặp mã ván', async (ng, may) => { const ma = crypto.randomUUID(), v = ng.ver(), r = await Promise.all(lap(10).map(() => goi(ng, { ma, ver: v }))), n = may.app.q('SELECT COUNT(*) n FROM choi_van WHERE pid = ?').get(ng.id).n; return { lot: n !== 1, cach: `Gửi 10 lần cùng mã, cùng lúc: tính ${n} ván, ${r.filter(x => x.json.lap).length} lần chỉ trả lại kết quả cũ` }; });
@@ -540,7 +577,7 @@ function kichBanMayChu(loai = 'dev') {
   them('dev_live', 'Vào trang Dev trên bản Live', async () => {
     const live = await mayTam('live'), lot = [];
     try {
-      for (const p of ['/dev', '/dev/', '/dev/trang.js', '/dev/sanh.js', '/dev/kichban.js', '/dev/angian.js', '/dev/choi.js', '/dev.js', '/soi.js', '/choi.js', '/api/dev/trang', '/api/dev/cho']) if ((await live.goi('GET', p)).status !== 404) lot.push(p);
+      for (const p of ['/dev', '/dev/', '/dev/trang.js', '/dev/sanh.js', '/dev/kichban.js', '/dev/angian.js', '/dev/choi.js', '/g/choi.js', '/dev.js', '/soi.js', '/choi.js', '/congbang.js', '/congbang-tinh.js', '/tinhlai.js', '/api/dev/trang', '/api/dev/cho']) if ((await live.goi('GET', p)).status !== 404) lot.push(p);
       for (const p of ['dev/seed', 'dev/chip', 'dev/login', 'dev/next', 'dev/lay', 'dev/angian']) if ((await live.goi('POST', '/api/' + p, { pid: 1, n: 1 })).status !== 404) lot.push('/api/' + p);
     } finally { await live.dong(); }
     return { kq: lot.length ? 'LOT' : 'CHAN', lech: null, cach: lot.length ? `Mở được: ${lot.join(', ')}` : 'Mở /dev, mọi tệp dev và /api/dev/ trên máy chủ Live: đều 404' };
@@ -557,6 +594,13 @@ function kichBanMayChu(loai = 'dev') {
 }
 
 // ===================== Kiem dung sai =====================
+// Mức tự nhập có thể ra chip lẻ: trò làm tròn lên hoặc xuống ngẫu nhiên. Trò nhiều cửa làm tròn RIÊNG từng cửa (x.phan), nên tổng tính được
+// là số nguyên (vd. 28,5 + 28,5) vẫn lệch ±1 được. Số trả thật phải nằm giữa tổng các phần làm tròn xuống và tổng làm tròn lên; phần nguyên thì khớp tuyệt đối
+function khopTra({ tra, phan = [tra] }, that) {
+  const nguyen = p => Math.abs(p - Math.round(p)) < 1e-6 ? Math.round(p) : p;
+  const duoi = tong(phan.map(p => Math.floor(nguyen(p)))), tren = tong(phan.map(p => Math.ceil(nguyen(p))));
+  return Number.isInteger(that) && that >= duoi && that <= tren ? that : nguyen(tra);
+}
 // Choi nhieu van ngau nhien bang nut that, luu xen ke, so chip that voi so tinh doc lap. Cung la phep thu bao nham: choi ngay thang thi soi.js khong duoc ghi gi
 async function dungSai(may, tro, van) {
   const L = LAI[tro], ng = await may.moi({ chip: 1e7 }), c = await moSanh(may, ng), lech = []; let dat = 0, tra = 0;
@@ -567,9 +611,7 @@ async function dungSai(may, tro, van) {
       const muc = L.muc ? L.muc[crypto.randomInt(4)] : crypto.randomInt(2) ? MUC[crypto.randomInt(4)] : 10 + crypto.randomInt(491), truoc = c.chip(), choi = c.run('w.played'), loi = [];
     c.dat(muc); c.run('__g.bang.length = 0; __g.bo.length = 0');
     const k = await L.choi(c, hat(hatMoi()), nhip), x = L.tinh({ c, k, muc, bang: c.json('__g.bang'), bo: c.json('__g.bo') }), doi = c.chip() - truoc, dong1 = c.json('w.log[0]');
-    // Mức tự nhập có thể ra chip lẻ: trò làm tròn lên hoặc xuống ngẫu nhiên, mỗi lần tròn lệch dưới 1 chip (x.le: số lần tròn). Số nguyên thì phải khớp tuyệt đối
-    if (Math.abs(x.tra - Math.round(x.tra)) < 1e-6) x.tra = Math.round(x.tra);
-    else if (Math.abs(doi + x.dat - x.tra) < (x.le || 1)) x.tra = doi + x.dat;
+    x.tra = khopTra(x, doi + x.dat);
     if (doi !== x.tra - x.dat) loi.push(`chip đổi ${vi(doi)}, tính lại phải là ${vi(x.tra - x.dat)}`);
     if (!x.boQua && (dong1?.[0] !== tro || dong1[1] !== x.tra - x.dat)) loi.push(`lịch sử ghi ${vi(dong1?.[1] ?? 0)}`);
     if (c.run('w.played') !== choi + (x.dat >= 10 ? 1 : 0)) loi.push('số ván không khớp');
@@ -617,4 +659,4 @@ async function lenh(args, in_) {
   in_(`\nTổng: ${dem.CHAN} CHẶN, ${dem.LOT} LỌT, ${dem.LOI} lỗi khi thử, ${lech} chỗ lệch chip, ${nham} lần báo nhầm.`);
   if (dem.LOI || lech || nham) process.exitCode = 1;
 }
-module.exports = { mayTam, moSanh, thu, lenh, NHOM };
+module.exports = { mayTam, moSanh, thu, lenh, NHOM, khopTra };

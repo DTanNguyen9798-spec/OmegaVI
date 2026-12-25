@@ -10,7 +10,7 @@ if (process.argv[2] === '--may-chu') { // tien trinh may chu
   const app = create({ dir }), tre = monitorEventLoopDelay({ resolution: 5 }); let dinh = 0;
   app.tx(() => { for (let i = 1; i <= +N; i++) {
     const id = Number(app.q('INSERT INTO players(name, key, salt, hash, w, created, seen) VALUES(?, ?, ?, ?, ?, ?, ?)').run(`tai_${i}`, `tai_${i}`, crypto.randomBytes(16), crypto.randomBytes(32), JSON.stringify({ ...blank(), chip: 100000 }), 0, 0).lastInsertRowid);
-    app.q("INSERT INTO sessions VALUES(?, 'p', ?, ?)").run(crypto.createHash('sha256').update('phien' + i).digest('hex'), id, Date.now() + 864e5);
+    app.q("INSERT INTO sessions(token, kind, uid, expires) VALUES(?, 'p', ?, ?)").run(crypto.createHash('sha256').update('phien' + i).digest('hex'), id, Date.now() + 864e5);
   } });
   setInterval(() => { dinh = Math.max(dinh, process.memoryUsage().rss); }, 200).unref(); tre.enable();
   process.on('message', async m => {

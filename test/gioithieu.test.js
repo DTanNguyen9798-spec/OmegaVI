@@ -98,6 +98,32 @@ test('không vượt trần người, trần hệ thống; khóa hoa hồng thì
   assert.equal(m.so(a.id), 3000 + 1000 + 1000); assert.equal((await a.nhan()).status, 200); // tang 1, tang 2, moc doanh so F1 500.000
 });
 
+test('trần hệ thống khớp sổ: hoàn tác giữa lượt chốt, chốt song song, qua ngày, hạ rồi nâng trần, kho cũ chưa có chỉ mục', async t => {
+  const m = await mo(t), { a, b, c } = await m.cay(), q = await m.quan(), db = m.app.db;
+  const tran = async (nguoiNgay, heThongNgay) => assert.equal((await q.post('admin/gt/cau', { cau: capDu({ mocDs: [], tran: { nguoiNgay, heThongNgay } }) })).status, 200);
+  const chot = async () => { const r = await q.post('admin/gt/chot'); assert.equal(r.status, 200, r.chu); return r.j.them; };
+  const [nay, qua] = [0, 1].map(i => { const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() - i); return d.toLocaleDateString('sv'); });
+  const ngay = d => m.app.q('SELECT TOTAL(so) n FROM gt_so WHERE ngay = ?').get(d).n, dem = () => m.app.q('SELECT COUNT(*) n FROM gt_so').get().n;
+  const ds = (d, p, n) => m.app.q('INSERT INTO gt_ds VALUES(?, ?, ?, 0) ON CONFLICT DO UPDATE SET ds = excluded.ds').run(d, p.id, n);
+  // Kho cu: chua co chi muc moi thi ket qua van the
+  db.exec('DROP INDEX gt_ds_pid; DROP INDEX gt_so_pid_tu; DROP INDEX gt_so_ngay_pid');
+  await tran(1e6, 500); // muon moi ngay: B -> A 300; C -> B 300, C -> A 100
+  for (const d of [qua, nay]) { ds(d, b, 100000); ds(d, c, 100000); }
+  // Hong o dong thu ba: ca luot bi hoan tac, so trong; lan sau khong nho tong cua luot hong
+  db.exec("CREATE TRIGGER thu_hong BEFORE INSERT ON gt_so WHEN (SELECT COUNT(*) FROM gt_so) >= 2 BEGIN SELECT RAISE(ABORT, 'thu hong'); END");
+  assert.equal((await q.post('admin/gt/chot')).status, 500); assert.equal(dem(), 0);
+  db.exec('DROP TRIGGER thu_hong');
+  // Gui song song: tong them bang dung so da ghi; moi ngay mot tran rieng
+  const kq = await Promise.all([chot(), chot(), chot(), a.get('gt/toi')]);
+  assert.deepEqual([ngay(qua), ngay(nay)], [500, 500]);
+  assert.equal(kq.slice(0, 3).reduce((s, n) => s + n, 0), 1000);
+  // Ha tran duoi so da ghi: khong ghi them, khong ghi am. Nang lai: chi bu phan thieu
+  await tran(1e6, 100); ds(nay, c, 200000); assert.equal(await chot(), 0); assert.equal(ngay(nay), 500);
+  await tran(1e6, 650); assert.equal(await chot(), 300); assert.deepEqual([ngay(qua), ngay(nay)], [650, 650]);
+  await tran(1e6, 1e9); await chot(); assert.deepEqual([ngay(qua), ngay(nay)], [700, 1100]);
+  assert.equal(m.so(a.id) + m.so(b.id), 1800); assert.equal(await chot(), 0);
+});
+
 test('cấp bậc, thưởng doanh số, thưởng quản lý, chip nhận từ sự kiện', async t => {
   const m = await mo(t), a = await m.nguoi('ong_a'), b = await m.nguoi('ong_b', a.ma), c = await m.nguoi('ong_c', b.ma), q = await m.quan();
   const cau = { ...structuredClone(MAC_DINH), cap: [{ ten: 'Thanh vien', f1: 0, nhom: 0, heSo: 1, tang: 1, ql: 0 }, { ten: 'Vang', f1: 1, nhom: 100000, heSo: 2, tang: 3, ql: 10 }] };
@@ -160,7 +186,7 @@ test('ván bàn bị ép bài (dev/ban-may-chu.js) không tính doanh số', asy
   const choi = async cuoc => { const r = await b.post('choi', { uid: b.id, ver: b.ver(), ma: crypto.randomUUID(), tro: 'xidach', cuoc }); assert.equal(r.status, 200, r.chu); return r.j; };
   let r = await choi({ viec: 'mo', muc: 100 });
   r = await choi({ viec: 'dung', van: r.kq.live.van, buoc: r.kq.live.buoc });
-  assert.deepEqual([r.kb, r.tra], ['epbai', 200]);
+  assert.deepEqual([r.kb, r.tra], ['epbai', 190]);
   await q.post('admin/gt/chot');
   assert.equal(m.app.q('SELECT TOTAL(ds) n FROM gt_ds WHERE pid = ?').get(b.id).n, 0);
   assert.equal(m.so(a.id), 0);
@@ -173,4 +199,40 @@ test('cấu hình vô lý bị từ chối; đường quản trị cần đăng 
     assert.equal(r.role, 'admin', k); const [g, d] = k.split(' ');
     for (const c of [m.khach(), p]) assert.equal((await (g === 'GET' ? c.get(d.slice(5)) : c.post(d.slice(5)))).status, 401, k);
   }
+});
+
+test('nghi tài khoản ảo: hai địa chỉ IPv6 cùng /64 tính là một mạng; khác /64 thì không', async t => {
+  const m = await mo(t), app = m.app, khong = () => {};
+  const gt = require('../gioithieu.js').gan({ store: app, Err: Error, mine: khong, putW: khong, player: () => ({}), admin: () => ({}), getPlayer: khong, reason: khong, lim: { take: khong }, qt: app.qt });
+  const a = await m.nguoi('ong_a'), b = await m.nguoi('ong_b'), c = await m.nguoi('ong_c'), nghi = p => app.q('SELECT nghi FROM gt_tv WHERE pid = ?').get(p.id).nghi;
+  gt.dangKy({ ip: '2001:db8:1:2::1', body: {} }, a.id);
+  gt.dangKy({ ip: '2001:db8:1:2:aaaa:bbbb:cccc:dddd', body: { gt: a.ma } }, b.id);
+  gt.dangKy({ ip: '2001:db8:1:3::1', body: { gt: a.ma } }, c.id);
+  assert.deepEqual([nghi(b), nghi(c)], [1, 0]);
+  gt.dong();
+});
+
+test('nghi tài khoản ảo: người giới thiệu ghi địa chỉ kiểu cũ (trước khi băm có khóa) vẫn bị kiểm cùng mạng', async t => {
+  const m = await mo(t), app = m.app, khong = () => {};
+  const gt = require('../gioithieu.js').gan({ store: app, Err: Error, mine: khong, putW: khong, player: () => ({}), admin: () => ({}), getPlayer: khong, reason: khong, lim: { take: khong }, qt: app.qt });
+  const a = await m.nguoi('ong_a'), b = await m.nguoi('ong_b'), c = await m.nguoi('ong_c'), nghi = p => app.q('SELECT nghi FROM gt_tv WHERE pid = ?').get(p.id).nghi;
+  app.q('UPDATE gt_tv SET ip = ? WHERE pid = ?').run(crypto.createHash('sha256').update('gt|203.0.113.7').digest('hex').slice(0, 24), a.id);
+  gt.dangKy({ ip: '203.0.113.7', body: { gt: a.ma } }, b.id);
+  gt.dangKy({ ip: '203.0.113.8', body: { gt: a.ma } }, c.id);
+  assert.deepEqual([nghi(b), nghi(c)], [1, 0]);
+  gt.dong();
+});
+
+test('sảnh DEV: ô mã giới thiệu hiện ở form đăng ký dù không có ô chuyển tiến độ, không hiện ở form đăng nhập', () => {
+  const doc = f => require('node:fs').readFileSync(require('node:path').join(__dirname, '..', f), 'utf8');
+  assert.match(doc('g/net.js'), /name="pass" type="password"[^>]*autocomplete="\$\{reg \? 'new-password' : 'current-password'\}"/); // dau hieu gioithieu-sanh.js dua vao
+  const thu = autocomplete => {
+    let doi; const o = {}, els = { pass: { autocomplete } };
+    const f = { elements: els, querySelector: () => ({ insertAdjacentHTML: (_, h) => { o.html = h; els.ma_gt = {}; } }) };
+    const body = { querySelector: s => s === 'form.tkf' ? f : null };
+    require('node:vm').runInNewContext(doc('gioithieu-sanh.js'), { URLSearchParams, location: { search: '?gt=MOI123' }, document: { getElementById: id => id === 'body' ? body : { insertAdjacentHTML() {} } }, MutationObserver: class { constructor(g) { doi = g; } observe() {} } });
+    doi(); doi(); return { html: o.html, gt: els.ma_gt?.value };
+  };
+  const r = thu('new-password'); assert.match(r.html, /name="ma_gt"/); assert.equal(r.gt, 'MOI123');
+  assert.equal(thu('current-password').html, undefined);
 });

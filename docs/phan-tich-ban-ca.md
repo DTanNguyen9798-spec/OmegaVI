@@ -125,19 +125,19 @@ Cỡ đã sát, không cần đổi.
 
 - **Họ:** vòng tia quay, khung vàng, số nhảy đếm lên, xu trào ra; hiện ngay trên chỗ bắn, không chặn tay.
 - **Mình thiếu:** chỉ có chữ bay cùng hiệu ứng chung của sảnh.
-- **Sửa:** vòng khiên vàng tự vẽ, tên cá, hệ số, số đếm lên trong khoảng 1 giây. Vẫn bắn tiếp được.
+- **Sửa:** vòng khiên vàng tự vẽ, tên cá, hệ số, số đếm lên trong khoảng 1 giây. Vẫn bắn tiếp được. *Đã làm.*
 
 ## 18. Giao diện (B)
 
-- **Nút:** họ dùng nút vuông viền kim loại cho kỹ năng, nút tròn vàng cho tăng giảm súng nằm sát đế. Mình đặt nút hơi xa đế. Sửa: đưa sát, viền vàng dập nổi.
-- **Khung:** họ dùng khung vàng chạm, góc có ngọc. Mình viền vàng một nét. Sửa: viền hai lớp, góc có đinh ngọc.
-- **Chữ số:** họ dùng số vàng chuyển màu, viền nâu đậm, đều bề ngang. Mình dùng một màu. Sửa: chuyển màu vàng, viền tối.
-- **Không làm theo:** ô "jackpot" và nút tự bắn. Ô thưởng dồn nói về tiền mình không có; tự bắn khiến người chơi tiêu chip mà không để ý.
+- **Nút:** họ dùng nút vuông viền kim loại cho kỹ năng, nút tròn vàng cho tăng giảm súng nằm sát đế. Mình đặt nút hơi xa đế. Sửa: đưa sát, viền vàng dập nổi. *Đã làm.*
+- **Khung:** họ dùng khung vàng chạm, góc có ngọc. Mình viền vàng một nét. Sửa: viền hai lớp, góc có đinh ngọc. *Đã làm.*
+- **Chữ số:** họ dùng số vàng chuyển màu, viền nâu đậm, đều bề ngang. Mình dùng một màu. Sửa: chuyển màu vàng, viền tối. *Đã làm.*
+- **Lúc đầu không làm, nay đã có cả hai:** nút **Tự bắn** (chọn số viên và mức số dư để dừng, có dòng Chip/giây để người chơi thấy mình đang tiêu bao nhiêu) và nổ hũ (quản trị bật cho từng trò, thưởng là chip).
 
 ## 19. Màn chọn phòng (C)
 
 - **Họ:** ba huy hiệu cửa sổ tàu cho ba mức, trùm của từng phòng ló ra khỏi khung, dải ruy băng ghi tên, nền biển sáng.
-- **Mình:** không có phòng; chọn mức đạn ngay trong trò.
+- **Mình:** không có màn chọn phòng; trong trò có hai sảnh, Thường và Lớn, chỉ khác mức đạn.
 - **Đề xuất:** thay phòng bằng **năm trò**, mỗi trò một vùng nước, chọn ngay ở sảnh. Không cần thêm một màn hình trung gian.
 
 ## Năm vùng nước
@@ -175,7 +175,7 @@ Ba mẫu thử (cá trích, cá mập vàng, đầu rồng) nằm trong `assets/
 ## Tính năng bàn chơi đã có
 
 - **Cẩm nang** (nút "?"): từng con kèm hình, hệ số, tỉ lệ bắt và số chip nhận theo mức đạn đang chọn.
-- **Khóa:** đạn đuổi theo con đã chọn, đi xuyên con khác. **Tự bắn:** tối đa 100 viên mỗi lần bật.
+- **Khóa:** đạn đuổi theo con đã chọn, đi xuyên con khác. **Tự bắn:** chọn 100, 300 hoặc 1.000 viên mỗi lần bật, đặt được mức số dư để dừng.
 - **Băng và Mồi:** miễn phí, có thời gian hồi. **Bom:** mỗi con trong vòng là một viên thường, tối đa 10 con, số chip hiện trước khi thả.
 - Mỗi viên trúng luôn dùng chung một công thức bắt, nên kỹ năng không đổi tỉ lệ trả.
 - **Bốn góc súng:** ba súng còn lại ghi rõ "Máy", không đụng ví người chơi, tắt được trong cẩm nang. Cá thuộc về súng bắn trúng viên bắt được.

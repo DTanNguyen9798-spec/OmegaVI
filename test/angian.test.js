@@ -58,7 +58,7 @@ test('mức tự nhập: số nguyên từ 10 không bị ghi nhầm; âm, lẻ,
   const van = (net, chip = 1e6) => ma(soi(w({ chip }), w({ chip: chip + net, played: 1, log: [['taixiu', net]] })));
   for (const net of [13, -13, 12345, -999999]) assert.deepEqual(van(net), [], String(net));
   assert.deepEqual(van(5), ['so_la']);
-  for (const [id, net] of [['xidach', 19], ['xidach', -13], ['tienlen', 37], ['phom', 36], ['thabi', -12], ['thabi', 1]]) assert.deepEqual(ma(soi(w({ chip: 1000 }), w({ chip: 1000 + net, played: 1, log: [[id, net]] }))), [], id + ' ' + net);
+  for (const [id, net] of [['xidach', 12], ['xidach', 20], ['xidach', 26], ['xidach', 39], ['xidach', -13], ['tienlen', 37], ['phom', 36], ['thabi', -12], ['thabi', 1]]) assert.deepEqual(ma(soi(w({ chip: 1000 }), w({ chip: 1000 + net, played: 1, log: [[id, net]] }))), [], id + ' ' + net);
   const dat = bet => ma(soi(w({ chip: 1000 }), w({ chip: 1000, live: { caothap: { bet, pot: bet, n: 0, c: [5, 0] } } })));
   assert.ok(!dat(13).includes('dat_la'));
   for (const bet of [-100, 0, 9, 10.5, 1e7 + 1, '50']) assert.ok(dat(bet).includes('dat_la'), String(bet));
@@ -90,7 +90,9 @@ test('co moi truong va dau rieng cua hai co so du lieu', async t => {
 });
 
 test('Live khong nap va khong phuc vu ma dev', () => {
-  for (const f of ['server.js', 'soi.js']) assert.ok(!/require\(['"][^'"]*(dev|angian|kichban|choi)[^'"]*['"]\)|DEV_KICHBAN|api\/dev/.test(doc(f)), f);
+  // Cho duy nhat server.js duoc goi choi.js: trong nhanh if (giuChip), co MAY_CHU_GIU_CHIP, mac dinh tat (test/live-giuchip.test.js: co tat thi khong nap)
+  const CHO = "require('./choi.js')", sv = doc('server.js'), nhanh = sv.slice(sv.indexOf('  if (giuChip) {\n')); assert.equal(sv.split(CHO).length, 2); assert.ok(nhanh.slice(0, nhanh.indexOf('\n  }\n')).includes(CHO));
+  for (const f of ['server.js', 'soi.js']) assert.ok(!/require\(['"][^'"]*(dev|angian|kichban|choi)[^'"]*['"]\)|DEV_KICHBAN|api\/dev/.test(doc(f).replace(f === 'server.js' ? CHO : '', '')), f);
   for (const f of ['admin.html', 'admin.js', ...[...doc('index.html').matchAll(/src="([^"]+\.js)"/g)].map(m => m[1])]) assert.ok(!/angian|DEV_KICHBAN|DEV_TINH|api\/dev/.test(doc(f)), f);
 });
 
@@ -98,4 +100,13 @@ test('soi: trò đã đổi mức trả thì không báo nhầm theo hệ số g
   const cu = w({}), moi = w({ chip: 1005, played: 1, log: [['taixiu', 5]] }); // thắng nhỏ hơn mức đặt tối thiểu: chỉ có được khi mức trả đã đổi
   assert.deepEqual(ma(soi(cu, moi)), ['so_la']); assert.deepEqual(ma(soi(cu, moi, { chinh: new Set(['taixiu']) })), []);
   assert.deepEqual(ma(soi(cu, w({ chip: 5000, played: 1, log: [['taixiu', 84]] }), { chinh: new Set(['taixiu']) })), ['chip_thua']);
+});
+
+test('doi chieu chip le: nhieu cua lam tron rieng tung cua, khong noi them ngoai khoang do', () => {
+  const { khopTra } = require('../dev/angian.js'), hai = { tra: 57, phan: [28.5, 28.5] }; // hai cua 15 chip, ti le 1,9
+  for (const that of [56, 57, 58]) assert.equal(khopTra(hai, that), that, `${that}`);
+  for (const that of [55, 59, 57.5]) assert.equal(khopTra(hai, that), 57, `${that}`);
+  assert.equal(khopTra({ tra: 190, phan: [190, 0] }, 191), 190, 'so nguyen phai khop tuyet doi');
+  assert.equal(khopTra({ tra: 28.5 }, 29), 29); assert.equal(khopTra({ tra: 28.5 }, 30), 28.5);
+  assert.equal(khopTra({ tra: 19.000000001 }, 20), 19);
 });

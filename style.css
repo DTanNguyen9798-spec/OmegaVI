@@ -59,6 +59,7 @@ h2.sec:after{transform:scaleX(-1)}
 .empty{text-align:center;padding:40px 10px;color:#ffe9b0}
 .tuoi18{display:inline-flex;align-items:center;justify-content:center;flex:none;width:34px;height:34px;border-radius:50%;border:3px solid #ff3b47;background:#fff;color:#14060a;font-weight:800;font-size:13px;line-height:1;text-shadow:none}
 footer{text-align:center;font-size:13px;margin-top:26px;text-shadow:0 1px 3px #000}
+.phaply{display:flex;flex-wrap:wrap;justify-content:center;gap:0 20px}.phaply a{display:inline-flex;align-items:center;min-height:44px;color:#ffe9b0}
 .bottom{position:fixed;inset:auto 0 0;max-width:760px;margin:auto;padding:0 12px;z-index:1}
 .filters{display:flex;justify-content:space-around;background:#1a0745ee;border:2px solid #7a4fd0;border-radius:30px;margin:0 auto 14px;max-width:520px}
 .filters button{padding:6px 14px;border-radius:30px;font-weight:700}
@@ -84,7 +85,7 @@ dialog::backdrop{background:#0c0226d9}
 dialog h2{font-size:29px;line-height:1.25;margin:0 38px 6px}
 dialog p{margin:6px 0}
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
-#close{position:absolute;top:12px;right:12px;width:38px;height:38px;font-size:27px;font-weight:800;line-height:1;border-radius:50%;background:linear-gradient(#ff6d8d,#c3103f);border:2px solid #ffe27a;box-shadow:0 3px 0 #6a0a24;z-index:2}
+#close{position:absolute;top:11px;right:11px;width:40px;height:40px;font-size:27px;font-weight:800;line-height:1;border-radius:50%;background:linear-gradient(#ff6d8d,#c3103f);border:2px solid #ffe27a;box-shadow:0 3px 0 #6a0a24;z-index:2}
 .win{position:fixed;left:0;right:0;top:32vh;z-index:4;font-size:66px;line-height:1.1;pointer-events:none;animation:win 1.5s both}
 .win small{display:block;font-size:40px;text-transform:uppercase}
 .win.big{font-size:92px;animation-duration:2.4s}
@@ -212,7 +213,7 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--gold)}
 @keyframes rock{50%{transform:translateY(-4px) rotate(5deg)}}
 @keyframes hop{0%{transform:translate(-56px,0)}50%{transform:translate(-26px,-34px) rotate(-14deg)}100%{transform:none}}
 @keyframes sink{0%{transform:translateY(-14px) rotate(-70deg)}40%{transform:translateY(-30px) rotate(-100deg)}}
-@media(max-width:560px){header{gap:6px}h1{display:none}.wallet{font-size:12px}.games{gap:9px}.tile{border-radius:18px}.play b{font-size:clamp(12px,3.7vw,17px)}.mixa .tile:nth-child(1) b,.mixa .tile:nth-child(4) b{font-size:21px}.tag{font-size:10px;top:9px;right:-34px}.tag.soon{font-size:9px}nav{font-size:13px;gap:7px}nav .big{padding:9px 2px;font-size:13px;gap:2px;white-space:nowrap}nav .big svg{width:28px;height:28px}.filters button{padding:6px 10px;font-size:14px}.banner{height:132px}.banner button{padding:10px 132px 10px 16px}.banner strong{font-size:22px}.banner button span{font-size:13px;line-height:1.2}.banner button svg{height:126px;right:0}dialog{padding:14px 12px}dialog h2{font-size:24px}.cube{margin:4px 2px}.table:has(.cube,.hid){flex-wrap:nowrap}.table{gap:4px;border-radius:44px}.win.big{font-size:70px}}
+@media(max-width:560px){header{gap:6px}h1{display:none}.wallet{font-size:12px}.games{gap:9px}.tile{border-radius:18px}.play b{font-size:clamp(12px,3.7vw,17px)}.mixa .tile:nth-child(1) b,.mixa .tile:nth-child(4) b{font-size:21px}.tag{font-size:10px;top:9px;right:-34px}.tag.soon{font-size:9px}nav{font-size:13px;gap:7px}nav .big{padding:9px 2px;font-size:13px;gap:2px;white-space:nowrap}nav .big svg{width:28px;height:28px}.filters button{padding:6px 10px;font-size:14px}.banner{height:132px}.banner button{padding:10px 132px 10px 16px}.banner strong{font-size:22px}.banner button span{font-size:13px;line-height:1.2}.banner button svg{height:126px;right:0}dialog{padding:14px 12px}dialog h2{font-size:24px;margin:0 44px 6px}.cube{margin:4px 2px}.table:has(.cube,.hid){flex-wrap:nowrap}.table{gap:4px;border-radius:44px}.win.big{font-size:70px}}
 .calm *,.calm *:before,.calm *:after{animation:none!important;transition:none!important}
 .calm .ticker span{padding-left:0;white-space:normal}
 
@@ -227,7 +228,7 @@ body:has(dialog[class^="g-"][open]) .wallet{visibility:hidden}
 [data-game=tienlen] b,[data-game=luoi] b,[data-game=roulette] b,[data-game=baccarat] b{--metal:linear-gradient(#fff 15%,#aef7ff 45%,#12c8e8)}
 
 /* Chip tu dat va hop nhap so (games.js). #dlg de thang kieu chip rieng cua tung tro */
-.chips{flex-wrap:wrap}
+.chips{flex-wrap:wrap}@media(max-width:374px){.chips{gap:5px}}
 #dlg .chips button[data-tu],#dlg .lv-chip button[data-tu]{background:radial-gradient(circle,#2a1a05 0 55%,#f0c46a 57% 63%,#5a3a08 65% 74%,#0000 75%),repeating-conic-gradient(#f0c46a 0 15deg,#3a2405 15deg 45deg);border-radius:50%;color:#ffe9b0;text-shadow:0 1px 2px #000;white-space:nowrap;overflow:hidden;padding:0}
 .cuoc-hop{width:min(92vw,330px);margin:auto;padding:16px;border:1px solid #e9bd6a;border-radius:16px;background:linear-gradient(#241610,#120b08);color:#fff1d8;text-align:center;box-shadow:0 20px 60px #000c}
 .cuoc-hop::backdrop{background:#000a}
@@ -239,3 +240,12 @@ body:has(dialog[class^="g-"][open]) .wallet{visibility:hidden}
 .cuoc-hop .cuoc-loi{color:#ff8a80;margin:6px 0 0;min-height:1.2em}
 /* Casino Live dien thoai: them chip tu dat nen thu chip nho lai cho du cho nut Dat lai, Xoa */
 @media(max-width:520px){#dlg .lv-dock{gap:4px}#dlg .lv-chip{gap:3px}#dlg .lv-chip button{width:32px;height:32px;font-size:11px}#dlg .lv-nut{gap:3px}#dlg .lv-nut button{padding:0 6px;font-size:12.5px}}
+
+/* Hop tu khai du 18 tuoi (app.js): nen kin, chua tra loi thi khong thay sanh. Hai nut cung kieu, khong moi goi ben nao */
+#tuoi{text-align:center}#tuoi::backdrop{background:linear-gradient(#12063c,#4a1486 45%,#1a0a52)}
+#tuoi>.tuoi18{width:56px;height:56px;border-width:5px;font-size:21px}
+#tuoi h2{margin:6px 0;outline:0}#tuoi .acts{margin:14px 0}#tuoi .go{flex:1 1 200px;min-height:48px}
+#tuoi :is(.go,select):focus-visible{outline:3px solid #fff;outline-offset:3px}
+#tuoi .row{justify-content:center;border:0;padding-bottom:0}#tuoiNgu{min-height:44px}
+html[data-cho-ngu] #tuoi{opacity:0;animation:none;pointer-events:none} /* dang tai ban dich (g/en.js); khong dung visibility de tieu diem van vao duoc */
+@media(max-height:420px){#tuoi{width:min(94vw,640px);padding:12px 18px}#tuoi>.tuoi18{width:40px;height:40px;border-width:4px;font-size:15px}#tuoi h2{font-size:24px;margin:2px 0}#tuoi .acts{margin:10px 0}}

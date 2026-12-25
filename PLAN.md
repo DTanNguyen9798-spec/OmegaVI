@@ -42,7 +42,7 @@ File chung (`app.js`, `config.js`, `art.js`, `sym.js`, `fx.js`, `games.js`, `min
 2. Âm thanh xong: nối vào các trò mới.
 3. Máy chủ xong: rà bảo mật, áp thay đổi cần ở file chung.
 4. Sau máy chủ: công cụ Dev riêng cho OmegaVI, chỉ chạy local (tài khoản thử, cộng/trừ chip chống trùng, sắp sẵn ván kế).
-5. Đủ các phần: chạy thử cả 22 trò từ đầu tới cuối, tinh chỉnh hình, viết hướng dẫn chạy.
+5. Đủ các phần: chạy thử mọi trò (nay 42) từ đầu tới cuối, tinh chỉnh hình, viết hướng dẫn chạy.
 
 Dừng lại hỏi khi: tốn tiền, tạo tài khoản dịch vụ, đưa trang lên mạng, gộp vào `main`, xóa dữ liệu, hoặc đụng dự án khác.
 
@@ -53,4 +53,4 @@ Dừng lại hỏi khi: tốn tiền, tạo tài khoản dịch vụ, đưa tran
 4. Tiếng Anh cho khách nước ngoài: công tắc ngôn ngữ, mặc định vẫn là tiếng Việt.
 5. Chạy thử toàn bộ lần cuối trên cỡ điện thoại dọc, ngang và desktop; viết `HUONG-DAN.md`.
 
-Làm trên nhánh `claude/omegavi-ban-local`, commit và push nhánh này được. Để lại chờ người dùng: gộp vào `main`, đưa trang lên mạng, tạo tài khoản quản trị.
+Làm trên nhánh `claude/omegavi-ban-local-kiayj2` (nhánh cũ `claude/omegavi-ban-local` không dùng nữa), commit và push nhánh này được. Để lại chờ người dùng: gộp vào `main`, đưa trang lên mạng, tạo tài khoản quản trị.

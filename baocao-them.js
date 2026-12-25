@@ -5,7 +5,7 @@
   const BUOC = { ngay: 'Ngày', tuan: 'Tuần', thang: 'Tháng', quy: 'Quý', nam: 'Năm' }, DU_BAO = ['dat', 'giu', 'phat', 'van', 'choi', 'moi'];
   const THU = ['Chủ nhật', 'Thứ hai', 'Thứ ba', 'Thứ tư', 'Thứ năm', 'Thứ sáu', 'Thứ bảy'];
   const CHIEU = { tro: 'Trò chơi', nguoi: 'Người chơi', nguon: 'Nguồn chip', nhom: 'Người mới và cũ', thu: 'Thứ trong tuần', gio: 'Giờ trong ngày' };
-  let the = 'tong', loc = { kieu: 'thang', moc: '', sanh: 'truoc', tu: '', den: '', tu2: '', den2: '', loai: 'nguoi', buoc: 'thang', xt: '', xd: '', mau: '' }, cs = 'dat', chieu = 'tro', d = null;
+  let the = 'tong', loc = { kieu: 'thang', moc: '', sanh: 'truoc', tu: '', den: '', tu2: '', den2: '', loai: 'nguoi', buoc: 'thang', xt: '', xd: '', gt: '', gd: '', mau: '' }, cs = 'dat', chieu = 'tro', d = null;
 
   const n = v => v == null ? '—' : num(Math.round(v)), dau = v => (Math.round(v) > 0 ? '+' : '') + num(Math.round(v));
   const pt = v => v == null ? null : `${v > 0.0005 ? '▲ +' : v < -0.0005 ? '▼ ' : ''}${(v * 100).toFixed(1).replace('.', ',')}%`;
@@ -89,6 +89,17 @@
       ${chieu === 'nguoi' ? '<p class="hint">30 người cược nhiều nhất kỳ này.</p>' : chieu === 'nguon' ? '<p class="hint">Gồm cả nguồn "Số dư lúc mở sổ" (tài khoản mới) và chuyển giữa tài khoản.</p>' : chieu === 'gio' ? '<p class="hint">Số theo giờ chỉ có từ khi máy chủ bắt đầu ghi giờ.</p>' : ''}`;
   }
 
+  // Giu chan theo ngay dang ky. ve null: moc do chua troi qua het
+  const tiLe = (ve, nguoi) => (ve / nguoi * 100).toFixed(1).replace('.', ',') + '%';
+  const oGiu = (ve, nguoi) => ve == null ? '<span class="bkt-thieu">chưa đủ ngày</span>' : `${tiLe(ve, nguoi)}<small>${num(ve)}/${num(nguoi)} người</small>`;
+  function khoiGiuChan() {
+    const g = d.giuChan;
+    return `${dauh('Giữ chân theo ngày đăng ký', 'giuchan')}<form class="loc" data-bktf>${ngayO('gt', 'Đăng ký từ ngày', g.tu)}${ngayO('gd', 'Đến ngày', g.den)}<button class="main">Xem</button></form>
+      <p class="hint bc-sat">Tỉ lệ người có chơi ít nhất một ván vào đúng ngày thứ ${g.moc.join(', ')} sau ngày đăng ký; chỉ đăng nhập thì không tính. Luôn chỉ tính người thật, không tính tài khoản máy và tài khoản thử, không theo bộ lọc tài khoản ở trên.${d.batDau > g.tu ? ` Chỉ có người đăng ký từ ${dateVi(d.batDau)}, ngày bắt đầu có sổ.` : ''}</p>
+      ${bang(['Ngày đăng ký', 'Số người', ...g.moc.map(m => `Sau ${m} ngày`)], g.dong.length ? [`<tr><td><b>Cả khoảng</b><small>mỗi cột chỉ gồm nhóm đã đủ ngày</small></td>${o(n(g.nguoi))}${g.chung.map(x => o(oGiu(x.ve, x.nguoi))).join('')}</tr>`, ...g.dong.map(x => `<tr><td class="nw">${dateVi(x.day)}</td>${o(n(x.nguoi))}${x.ve.map(v => o(oGiu(v, x.nguoi))).join('')}</tr>`)] : [], 'Không có ai đăng ký trong khoảng này.')}
+      ${g.dong.length ? '<p class="hint">Nhóm ít người thì tỉ lệ nhảy mạnh, nên xem kèm số người.</p>' : ''}`;
+  }
+
   async function trang() {
     const q = new URLSearchParams(Object.entries(loc).filter(([, v]) => v));
     d = await api('qt/bc/kytinh?' + q);
@@ -96,19 +107,24 @@
     return `<p class="hint bc-sat">Chưa bán chip nên "doanh thu" tính bằng chip (cược, thu về, phát ra). Không có số tiền.${d.batDau ? ` Dữ liệu ${d.mau ? 'mẫu ' : ''}có từ ${dateVi(d.batDau)}.` : ' Chưa có dữ liệu nào.'}</p>
       ${d.mau ? '<p class="bc-canh" role="note"><b>DỮ LIỆU MẪU</b> 60 người chơi giả, sinh trong bộ nhớ để xem thử biểu đồ. Không phải số thật, không ghi vào cơ sở dữ liệu. Bộ lọc loại tài khoản không áp dụng. <button data-bkt="mau" data-v="">Về số thật</button></p>' : '<p><button data-bkt="mau" data-v="1">Tạo dữ liệu mẫu để xem thử (chỉ DEV)</button></p>'}
       <form class="loc" data-bktf><label>So theo${chon('kieu', KIEU, f.kieu)}</label>${f.kieu === 'tuy' ? `${ngayO('tu', 'Từ ngày', f.tu)}${ngayO('den', 'Đến ngày', f.den)}${ngayO('tu2', 'So từ (trống: liền trước)', f.tu2)}${ngayO('den2', 'So đến', f.den2)}` : `${ngayO('moc', 'Kỳ chứa ngày', f.moc)}${f.kieu === 'nam' ? '' : `<label>So với${chon('sanh', { truoc: 'Kỳ liền trước', namtruoc: 'Cùng kỳ năm trước' }, f.sanh)}</label>`}`}<label>Tài khoản${chon('loai', LOAI, loc.loai)}</label><button class="main">Xem</button></form>
-      ${khoiSo()}${khoiXuHuong()}${khoiDuBao()}${khoiChieu()}`;
+      ${khoiSo()}${khoiXuHuong()}${khoiDuBao()}${khoiChieu()}${khoiGiuChan()}`;
   }
 
   function xuat(loai) {
     const s = d.so, ptSo = v => v == null ? '' : +(v * 100).toFixed(2), tron = v => v == null ? 'thiếu' : Math.round(v * 100) / 100;
-    let dauBang, dong;
+    let dauBang, dong, nhom = d.loai, k = s.ha;
     if (loai === 'soky') { dauBang = ['Chỉ số', `Kỳ này (${s.ha.tu} đến ${s.ha.den})`, `Kỳ so sánh (${s.hb.tu} đến ${s.hb.den})`, 'Chênh lệch', '%', `Cả ${s.b.ten}`, 'Độ phủ kỳ này', 'Độ phủ kỳ so sánh']; dong = s.bang.map(x => [CS[x.c], tron(x.a), tron(x.b), x.gap == null ? 'thiếu' : Math.round(x.gap * 100) / 100, x.ly === 'truoc0' ? 'kỳ trước bằng 0' : ptSo(x.pt), tron(x.ca), s.phuA, s.phuB]); }
     else if (loai === 'xuhuong') { dauBang = ['Kỳ', 'Từ', 'Đến', 'Trọn kỳ', ...Object.values(CS), 'Tăng chip cược (%)']; dong = d.xuHuong.map(x => [x.ten, x.tu, x.den, x.tron ? 'có' : 'không', ...Object.keys(CS).map(k => x.so ? tron(x.so[k]) : 'thiếu'), ptSo(x.pt?.dat)]); }
     else if (loai === 'dubao') { dauBang = ['Chỉ số', 'Mốc', 'Dự báo', 'Thấp', 'Cao', 'Tin cậy', 'Ghi chú']; dong = d.duBao.flatMap(y => [['7 ngày tới', y.bay], ['30 ngày tới', y.ba], ...y.cuoi.map(r => [`Cả ${r.ten}`, r])].map(([m, r]) => [CS[y.c] + (y.tbNgay ? ' (TB ngày)' : ''), m, ...(r.du ? [Math.round(r.tong), Math.round(r.thap), Math.round(r.cao), r.tin, r.thieu || ''] : ['', '', '', '', r.ly])])); }
+    else if (loai === 'giuchan') {
+      const g = d.giuChan, hang = (ten, nguoi, l) => [ten, nguoi, ...l.flatMap(x => x.ve == null ? ['chưa đủ ngày', '', ''] : [x.ve, x.nguoi, ptSo(x.ve / x.nguoi)])]; k = g; nhom = 'nguoi';
+      dauBang = ['Ngày đăng ký', 'Số người', ...g.moc.flatMap(m => [`Có chơi sau ${m} ngày`, `Số người đã đủ ${m} ngày`, `Tỉ lệ sau ${m} ngày (%)`])];
+      dong = g.dong.length ? [hang('Cả khoảng', g.nguoi, g.chung), ...g.dong.map(x => hang(x.day, x.nguoi, x.ve.map(ve => ({ ve, nguoi: x.nguoi }))))] : [];
+    }
     else { const t = chieuBang(chieu); dauBang = t.dau; dong = t.dong.map(([ten, a, b, x, ...con]) => [ten, tron(a), tron(b), x.gap == null ? 'thiếu' : x.gap, x.ly === 'truoc0' ? 'kỳ trước bằng 0' : ptSo(x.pt), ...con.map(tron)]); loai = 'chieu-' + chieu; }
     if (d.mau) { dauBang = [...dauBang, 'Ghi chú nguồn']; dong = dong.map(r => [...r, 'DỮ LIỆU MẪU']); }
     const u = URL.createObjectURL(new Blob([BC.csv(dauBang, dong)], { type: 'text/csv;charset=utf-8' })), a = document.createElement('a');
-    a.href = u; a.download = `omegavi-${loai}-${d.mau ? 'du-lieu-mau' : d.loai}-${s.ha.tu}-${s.ha.den}.csv`; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 10000);
+    a.href = u; a.download = `omegavi-${loai}-${d.mau ? 'du-lieu-mau' : nhom}-${k.tu}-${k.den}.csv`; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 10000);
   }
 
   const cu = pages.baocao;

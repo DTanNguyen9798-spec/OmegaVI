@@ -377,6 +377,7 @@ function kbStart(bet, n) {
   return true;
 }
 function kbEnd(g, back) {
+  if (g.done) return;
   g.done = true; g.back = back; settle('khobau', g.bet, back);
 }
 function kbCash() {
@@ -451,7 +452,7 @@ PLAY.khobau = (msg = '', fresh = -1) => {
     };
   }
 };
-// Cac ham dien cua Kho Bau (van o w.live.khobau): dung chung voi van do may chu giu (dev/choi.js). tu: cho chip bay di
+// Cac ham dien cua Kho Bau (van o w.live.khobau): dung chung voi van do may chu giu (g/choi.js). tu: cho chip bay di
 function kbChia(tu) {
   hdDon(); PLAY.khobau(); window.sfx?.('deal', .6);
   hdChip(tu, '.kb-board', { n: 4, ms: 320, nay: false });

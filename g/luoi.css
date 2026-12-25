@@ -3,15 +3,33 @@ dialog.lu-tro{width:min(98vw,1120px);max-width:98vw;max-height:96dvh;padding:10p
 .lu-tro h2{margin:2px 44px 4px;font-size:24px}
 .lu-tro .lu-hud{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-bottom:6px;font-size:13px}
 .lu-tro .lu-hud span{padding:2px 10px;border-radius:20px;background:linear-gradient(#0003,#0009),var(--nc,#0a4a9a);border:2px solid #e0a028;box-shadow:0 0 0 1px #4a2400,inset 0 1px 0 #fff6,0 2px 4px #0008;white-space:nowrap;font-weight:700}
-.lu-tro .lu-hud b{font-size:16px;color:#ffe27a;text-shadow:0 1px 0 #6a2c00,0 2px 3px #000;font-variant-numeric:tabular-nums}
+/* Chu so vang nhu tren canvas: chuyen mau tu kem xuong cam, vien nau dam, deu be ngang */
+.lu-tro .lu-hud b,.lu-tro .lu-ds em{font-variant-numeric:tabular-nums;color:transparent;background:linear-gradient(#fffbe0 25%,#ffd840 48%,#ffab10 58%,#ff7a00 80%);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(1px 0 0 #3a1400) drop-shadow(-1px 0 0 #3a1400) drop-shadow(0 1px 0 #3a1400) drop-shadow(0 -1px 0 #3a1400)}
+.lu-tro .lu-hud b{font-size:17px}
 .lu-tro .lu-stage{position:relative;height:calc(96dvh - 206px);min-height:220px;max-height:680px;border-radius:18px;overflow:hidden;border:5px solid #d08a18;border-color:#ffe48a #d08a18 #a85c08 #d08a18;box-shadow:0 0 0 2px #4a2000,0 6px 18px #0009;background:var(--nc,#10438f)}
 /* Khung trong va bon dinh ngoc o goc, nam tren canvas nhung khong chan tay */
 .lu-tro .lu-stage::after{content:'';position:absolute;inset:0;border-radius:12px;pointer-events:none;box-shadow:inset 0 0 0 2px #5a2800,inset 0 0 26px #000a;background:radial-gradient(circle at 13px 13px,#fff 0 1.5px,var(--ng,#ff3a6a) 2px 6px,#ffe08a 6.5px 8.5px,#5a2800 9px 10px,#0000 10.5px),radial-gradient(circle at calc(100% - 13px) 13px,#fff 0 1.5px,var(--ng,#ff3a6a) 2px 6px,#ffe08a 6.5px 8.5px,#5a2800 9px 10px,#0000 10.5px),radial-gradient(circle at 13px calc(100% - 13px),#fff 0 1.5px,var(--ng,#ff3a6a) 2px 6px,#ffe08a 6.5px 8.5px,#5a2800 9px 10px,#0000 10.5px),radial-gradient(circle at calc(100% - 13px) calc(100% - 13px),#fff 0 1.5px,var(--ng,#ff3a6a) 2px 6px,#ffe08a 6.5px 8.5px,#5a2800 9px 10px,#0000 10.5px)}
 .lu-tro #lu-cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:crosshair}
 .lu-tro #lu-msg{position:absolute;left:8px;right:8px;top:30%;min-height:0;pointer-events:none;font-size:16px;line-height:1.35}
 .lu-tro #lu-msg:not(:empty){margin:0 auto;width:fit-content;max-width:calc(100% - 16px);padding:8px 14px;border-radius:16px;background:#12032ecc;border:2px solid #ffc62e}
+/* cau bao chua cho cho nut tron hai ben */
+@media(max-width:560px),(max-height:520px){.lu-tro #lu-msg:not(:has(.lu-tu-bang)){left:var(--le,56px);right:var(--le,56px);max-width:none}}
+@media(max-height:520px){.lu-tro #lu-msg{--le:106px}}
 .lu-tro #lu-msg small{display:block;font-size:12px;font-weight:500;color:#e2d2ff}
 .lu-tro #lu-msg button{pointer-events:auto;min-height:40px}
+.lu-tro #lu-msg:has(.lu-tu-bang){z-index:3;top:18%}
+.lu-tro .lu-tu-bang{pointer-events:auto}
+.lu-tro .lu-tu-bang label{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:4px 0;font-size:14px}
+.lu-tro .lu-tu-bang select,.lu-tro .lu-tu-bang input{width:120px;height:34px;min-height:0;margin:0;padding:0 8px;font-size:15px}
+.lu-tro .lu-tu-bang small{margin-bottom:4px}
+.lu-tro #lu-sanh{padding:0 8px;font:800 14px 'Baloo 2',sans-serif}
+/* man thap: chu nho lai de ten sanh khong bi cat truoc sung may */
+@media(max-height:520px){
+  .lu-tro #lu-sanh{padding:0 0 0 5px;font-size:11.5px}
+  .lu-tro #lu-msg:has(.lu-tu-bang){top:4px}
+  .lu-tro .lu-tu-bang label{margin:2px 0}
+  .lu-tro .lu-tu-bang select,.lu-tro .lu-tu-bang input{height:30px}
+}
 .lu-tro .lu-bar{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:8px}
 .lu-tro .lu-bets{display:flex;gap:7px}
 .lu-tro .lu-bets button{width:48px;height:48px;border-radius:50%;font-weight:800;font-size:16px;color:#2a0a4a;border:2px solid #fff8;background:radial-gradient(#fff 0 47%,#ffd23e 48% 52%,#0000 53%),repeating-conic-gradient(var(--k) 0 30deg,#fff 30deg 45deg);box-shadow:0 4px 0 #0008}
@@ -82,3 +100,11 @@ dialog.lu-tro{width:min(98vw,1120px);max-width:98vw;max-height:96dvh;padding:10p
 .lu-tro .lu-ds small{grid-column:1/-1;font-size:12px;color:#e2d2ff}
 @media(max-width:560px){.lu-tro .lu-kn{right:5px;gap:6px}.lu-tro .lu-kn button,.lu-tro .lu-hoi{width:46px;height:46px}.lu-tro .lu-kn svg{left:10px;top:4px}.lu-tro .lu-hoi{left:5px}}
 @media(max-height:520px){.lu-tro .lu-kn{grid-template-columns:repeat(2,44px);gap:6px}.lu-tro .lu-kn #lu-khoa{grid-column:2}.lu-tro .lu-kn button,.lu-tro .lu-hoi{width:44px;height:44px}.lu-tro .lu-kn svg{left:9px;top:3px}}
+/* Dien thoai dung: bon o thong tin xep 2x2 co dinh (so dai ra khong nhay dong), san choi bot dung phan hang thu hai */
+@media(max-width:560px) and (min-height:521px){
+  .lu-tro .lu-hud{display:grid;grid-template-columns:repeat(2,minmax(0,max-content));gap:5px 6px;font-size:12px;line-height:1.35}
+  .lu-tro .lu-hud span{padding:1px 8px;text-align:center}
+  .lu-tro .lu-hud b{font-size:15px}
+  .lu-tro .lu-stage{height:calc(96dvh - 230px)}
+}
+@media(max-width:400px){.lu-tro[data-vung=mientay] h2{font-size:22px}}

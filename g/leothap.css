@@ -1,21 +1,33 @@
+/* Leo Thap: troi dem, tuong thap xep da, moi o la mot khoi da co cua (hinh: assets/generated/nguon/catleo.py) */
+dialog.g-leothap{background:linear-gradient(#0d083066,#0d0830c0 40%,#0b0618 75%),url(../assets/generated/leothap/lop/nen.webp) top/100% auto no-repeat #0b0618}
 .g-leothap #body{user-select:none}
-.g-leothap .lt-thap{display:grid;gap:3px;--h:clamp(30px,5.1dvh,40px);margin:4px 0}
+.g-leothap .lt-thap{position:relative;isolation:isolate;display:grid;gap:3px;--h:clamp(30px,5.1dvh,40px);--x:70px;--le:0px;margin:4px 0;padding-top:12px}
+.g-leothap .lt-thap:before{content:'';position:absolute;z-index:-1;inset:12px 0 0 calc(var(--x) + var(--le));border-radius:4px 4px 10px 10px;background:linear-gradient(90deg,#0009,#0000 12%,#ffc06a1c 40%,#0000 80%,#000a),linear-gradient(#0005,#0005),url(../assets/generated/leothap/lop/tuong.webp) center/cover;box-shadow:0 0 0 1px #1a0d06,0 10px 18px #000b}
+.g-leothap .lt-dinh{position:absolute;z-index:-1;top:0;left:calc(var(--x) + var(--le) - 4px);right:-4px;height:16px;border-radius:3px;background:url(../assets/generated/leothap/lop/da.webp) 0 0/34px 20px round;filter:brightness(.85);-webkit-mask:linear-gradient(#000 0 0) 0 100%/100% 6px no-repeat,linear-gradient(90deg,#0000 18%,#000 0 82%,#0000 0) 0 0/34px 100% round;mask:linear-gradient(#000 0 0) 0 100%/100% 6px no-repeat,linear-gradient(90deg,#0000 18%,#000 0 82%,#0000 0) 0 0/34px 100% round}
 .g-leothap .lt-tang{display:grid;grid-template-columns:64px minmax(0,1fr);gap:6px;align-items:center}
-.g-leothap .lt-tang>b{font-size:12px;text-align:right;color:#d8c8b0;white-space:nowrap}
-.g-leothap .lt-tang>div{display:grid;grid-template-columns:repeat(var(--m),minmax(0,1fr));gap:5px;padding:0 4px;background:linear-gradient(#6a4630,#46291a);border-radius:8px;border-bottom:2px solid #c8924e}
-.g-leothap .lt-tang button{position:relative;height:var(--h);padding:0;border:2px solid #8a6038;border-radius:8px;background:linear-gradient(#a4744a,#6e4628);display:flex;align-items:center;justify-content:center}
-.g-leothap .lt-tang button>svg:first-child{width:100%;height:calc(var(--h) - 6px)}
-.g-leothap .lt-tang button:disabled{opacity:.6}
+.g-leothap .lt-tang>b{font-size:12px;text-align:right;color:#d8c8b0;white-space:nowrap;text-shadow:0 1px 2px #000}
+.g-leothap .lt-tang>div{display:grid;grid-template-columns:repeat(var(--m),minmax(0,1fr));gap:5px;padding:0 5px}
+.g-leothap .lt-tang button{position:relative;height:var(--h);padding:0;border:0;border-radius:7px;background:none;display:flex;align-items:center;justify-content:center;transition:none}
+.g-leothap .lt-tang button:before{content:'';position:absolute;inset:0;border:7px solid #0000;border-image:url(../assets/generated/leothap/lop/da.webp) 20 fill/7px stretch}
+.g-leothap .lt-tang button>svg:first-child{position:relative;width:100%;height:calc(var(--h) - 1px);filter:drop-shadow(0 1px 2px #000b)}
+.g-leothap .lt-tang button:disabled{opacity:1}
+.g-leothap .lt-tang button:not(.lt-mo):disabled{filter:brightness(.8)}
 .g-leothap .lt-tang.dang>b{color:#ffd65c;font-size:14px}
-.g-leothap .lt-tang.dang button{opacity:1;border-color:#ffd65c;box-shadow:0 0 8px #ffd65c;cursor:pointer}
+.g-leothap .lt-tang.dang button{cursor:pointer;box-shadow:0 0 0 2px #ffd65c,0 0 11px 2px #ffb82e}
+.g-leothap .lt-tang.dang button:before{filter:brightness(1.05) sepia(.6) saturate(1.9)}
+.g-leothap .lt-tang.dang button:active{transform:translateY(1px) scale(.98)}
 .g-leothap .lt-tang.qua>b{color:#8affc0}
-.g-leothap .lt-tang button.lt-mo{opacity:.55;background:#24402f}
-.g-leothap .lt-tang button.lt-mo.bay{background:#4a1a20}
-.g-leothap .lt-tang button.lt-mo.chon{opacity:1;border-color:#8affc0}
-.g-leothap .lt-tang button.lt-mo.bay.chon{border-color:#ff5a4a;box-shadow:0 0 10px #ff5a4a}
-.g-leothap .lt-tang .lt-nguoi{position:absolute;right:2px;bottom:1px;width:calc(var(--h) - 2px);height:calc(var(--h) - 2px)}
-.g-leothap .lt-chan{display:flex;justify-content:center;align-items:center;gap:6px;height:var(--h);margin-left:70px;font-size:12px;color:#d8c8b0;border-top:4px solid #c8924e}
-.g-leothap .lt-chan .lt-nguoi{width:var(--h);height:var(--h)}
+/* O da mo: hoc tuong lom vao, den toa sang xanh, bay hat do */
+.g-leothap .lt-tang button.lt-mo{background:radial-gradient(ellipse 55% 80% at 50% 45%,#1f8a58,#0c3324 65%,#051a12);box-shadow:inset 0 3px 6px #000c,inset 0 -1px 0 #ffffff2e}
+.g-leothap .lt-tang button.lt-mo:before{content:none}
+.g-leothap .lt-tang button.lt-mo.bay{background:radial-gradient(ellipse 60% 85% at 50% 75%,#9a2018,#3a0c10 65%,#1a0508)}
+.g-leothap .lt-tang button.lt-mo:not(.chon){filter:brightness(.6)}
+.g-leothap .lt-tang button.lt-mo.chon{box-shadow:inset 0 3px 6px #000a,0 0 0 2px #6dffb4,0 0 9px #2fd08a}
+.g-leothap .lt-tang button.lt-mo.bay.chon{box-shadow:inset 0 3px 6px #000a,0 0 0 2px #ff5a4a,0 0 13px 2px #ff3a2a}
+.g-leothap .lt-tang .lt-nguoi{position:absolute;right:1px;bottom:0;width:calc(var(--h) + 1px);height:calc(var(--h) + 1px);filter:drop-shadow(0 1px 2px #000c)}
+.g-leothap .lt-tang .lt-mo.chon:has(.lt-nguoi)>svg:first-child{margin-right:calc(var(--h)*.62)}
+.g-leothap .lt-chan{position:relative;display:flex;justify-content:center;align-items:center;gap:6px;height:var(--h);margin-left:calc(var(--x) - 5px);margin-right:-5px;font-size:12px;font-weight:700;color:#fff0d0;text-shadow:0 1px 3px #000,0 0 3px #000;border:9px solid #0000;border-image:url(../assets/generated/leothap/lop/da.webp) 20 fill/9px stretch;box-sizing:border-box}
+.g-leothap .lt-chan .lt-nguoi{width:calc(var(--h) + 6px);height:calc(var(--h) + 6px);margin:-14px 0 -4px;filter:drop-shadow(0 2px 2px #000a)}
 .g-leothap .msg{margin:4px 0;font-size:16px}
 .g-leothap .lt-nut{display:block;margin:0 auto;min-width:220px;min-height:46px}
 .g-leothap .lv{margin:8px 0 4px;gap:5px}
@@ -29,12 +41,12 @@
   #dlg.g-leothap #body>*{grid-column:2;min-width:0}
   #dlg.g-leothap #body>h2{font-size:21px;margin:4px 38px}
   #dlg.g-leothap #body>h2+p{margin:0}
-  #dlg.g-leothap #body>.lt-thap{grid-column:1;grid-row:1/4;align-self:start;margin:0;--h:clamp(26px,calc((94dvh - 68px)/9),50px)}
+  #dlg.g-leothap #body>.lt-thap{grid-column:1;grid-row:1/4;align-self:start;margin:0;--h:clamp(26px,calc((94dvh - 80px)/9),50px)}
 }
 @media(orientation:landscape) and (min-width:600px){
   dialog.g-leothap{margin-inline:auto}
-  #dlg.g-leothap:has(>.xt-nut:not([hidden])) #body>.lt-thap{padding-left:80px}
+  #dlg.g-leothap:has(>.xt-nut:not([hidden])) #body>.lt-thap{--le:80px;padding-left:80px}
+  #dlg.g-leothap .lt-thap{--x:66px}
   #dlg.g-leothap .lt-tang{grid-template-columns:60px minmax(0,1fr)}
   #dlg.g-leothap .lt-tang.dang>b{font-size:13px}
-  #dlg.g-leothap .lt-chan{margin-left:66px}
 }

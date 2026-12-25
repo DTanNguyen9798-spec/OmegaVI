@@ -1,6 +1,6 @@
 // Muc phat chip mien phi (phat-dev.js, chi DEV): may chu ap muc va tran, gui song song khong vuot, thong ke khong dem hai lan, LIVE giu nguyen
 const test = require('node:test'), assert = require('node:assert'), fs = require('node:fs'), os = require('node:os'), path = require('node:path'), crypto = require('node:crypto');
-const { create, setAdmin, blank } = require('../server.js'), { taoDev } = require('../dev.js'), { quaTran } = require('../phat-dev.js');
+const { create, setAdmin, blank } = require('../server.js'), { taoDev } = require('../dev.js'), { quaTran } = require('../phat-dev.js'), { docPhat, mocSoCai } = require('../phat-so.js');
 
 async function may(t, tao) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'phat-')), app = tao({ dir, limits: { register: 1e5 } }); await new Promise(r => app.server.listen(0, '127.0.0.1', r));
@@ -16,7 +16,9 @@ async function may(t, tao) {
     return { id, goi, vi: () => JSON.parse(app.q('SELECT w FROM players WHERE id = ?').get(id).w) };
   };
   const dat = (khoa, muc, them = {}) => a('POST', 'api/admin/phat', { khoa, muc: { bat: true, muc: null, capNguoi: null, capMay: null, ...muc }, reason: 'thử mức', ...them });
-  return { app, a, khach, nguoi, dat };
+  // Nang muc cua nguon khong co tran: phai co nguoi thu hai duyet
+  const datDuyet = async (...x) => { const r = await dat(...x); assert.equal(r.status, 409, r.chu); const b = khach(); await setAdmin(app, 'nguoi_hai', 'mat-khau-thu-1'); await b('POST', 'api/admin/login', { name: 'nguoi_hai', pass: 'mat-khau-thu-1' }); return b('POST', 'api/admin/pt/duyet', { id: r.j.choDuyet, ok: true }); };
+  return { app, a, khach, nguoi, dat, datDuyet };
 }
 const taoTest = o => create(o), taoD = o => taoDev(o);
 const hom = () => new Date().toLocaleDateString('sv');
@@ -55,9 +57,9 @@ test('sự kiện: mức riêng, trần mỗi người mỗi ngày, trần máy 
 });
 
 test('đổi mức: cần lý do, có nhật ký từ mấy lên mấy, hẹn giờ và hủy hẹn, chặn dữ liệu sai', async t => {
-  const m = await may(t, taoD), { app, a, dat } = m;
+  const m = await may(t, taoD), { app, a, dat, datDuyet } = m;
   const mai = Date.now() + 864e5, muc7 = n => Array(7).fill(n);
-  assert.equal((await dat('hd:diemdanh', { muc: muc7(5000) }, { tu: mai })).status, 200);
+  assert.equal((await datDuyet('hd:diemdanh', { muc: muc7(5000) }, { tu: mai })).status, 200);
   assert.equal((await a('GET', 'api/state')).j.cfg.phat.diemdanh.muc[0], 1000, 'chưa tới giờ thì giữ mức cũ');
   const cho = (await a('GET', 'api/admin/phat')).j.lichSu[0];
   assert.equal((await a('POST', 'api/admin/phat/huy', { id: cho.id })).status, 200); assert.equal((await a('POST', 'api/admin/phat/huy', { id: cho.id })).status, 400);
@@ -69,14 +71,14 @@ test('đổi mức: cần lý do, có nhật ký từ mấy lên mấy, hẹn gi
 });
 
 test('vòng quay ở máy chủ: ô theo mức đặt, trần máy chủ khi song song, tắt thì không quay', async t => {
-  const m = await may(t, taoD), { app, dat } = m, muc = [500, 500, 500, 500, 500, 500];
+  const m = await may(t, taoD), { app, dat, datDuyet } = m, muc = [500, 500, 500, 500, 500, 500];
   assert.equal((await dat('hd:vongquay', { muc, capMay: 10000 })).status, 200);
   const l = Array.from({ length: 8 }, m.nguoi), kq = await Promise.all(l.map(p => p.goi('POST', 'quay')));
   assert.equal(kq.filter(r => r.status === 200).length, 2, JSON.stringify(kq[0].j)); assert.ok(kq.filter(r => r.status !== 200).every(r => /hết mức/.test(r.j.error)));
   assert.equal(app.q("SELECT TOTAL(vao) n FROM nguon_ngay WHERE nguon = 'vongquay'").get().n, 1000);
   assert.ok(l.filter(p => !p.vi().free).every(p => !p.vi().spun), 'bị từ chối thì không mất lượt');
   // Tran kiem theo o cao nhat: con it hon o cao nhat thi khong quay
-  await dat('hd:vongquay', { muc: [10, 10, 10, 10, 10, 500], capNguoi: 4999 }); assert.match((await m.nguoi().goi('POST', 'quay')).j.error, /đủ mức/);
+  assert.equal((await datDuyet('hd:vongquay', { muc: [10, 10, 10, 10, 10, 500], capNguoi: 4999 })).status, 200); assert.match((await m.nguoi().goi('POST', 'quay')).j.error, /đủ mức/);
   await dat('hd:vongquay', { bat: false, muc }); assert.match((await m.nguoi().goi('POST', 'quay')).j.error, /tạm dừng/);
 });
 
@@ -111,6 +113,47 @@ test('mã đại lý: bị chặn bởi mức của mã khuyến mãi theo cấp
   assert.equal((await m.nguoi().goi('POST', 'code', { code: ma })).status, 400);
   const x = (await a('GET', 'api/admin/phat/bc')).j;
   assert.deepEqual(x.nguon.map(y => [y.nguon, y.phat]), [['khuyenmai', 300]]); assert.deepEqual(x.hoatDong.map(y => [y.id, y.quy]), [['khuyenmai', 300]]);
+});
+
+test('hai nguồn: sổ cái khớp sổ nguồn cũ và khớp ví; ngày mở sổ lấy sổ cũ; đổi ví lạ lộ ra', async t => {
+  const m = await may(t, taoD), { app, a } = m, p = m.nguoi(), p2 = m.nguoi(), ok = async r => { const x = await r; assert.equal(x.status, 200, JSON.stringify(x.j)); };
+  await ok(p.goi('POST', 'checkin')); await ok(p.goi('POST', 'claim', { id: 'chao' })); await ok(p.goi('POST', 'quay')); await ok(p.goi('POST', 'doidiem'));
+  await ok(p.goi('POST', 'dev/nap', { kieu: 'cong' })); await ok(p.goi('POST', 'dt/mua', { goi: 'mam', key: crypto.randomUUID() }));
+  for (const [id, dv, so, viec] of [[p.id, 'chip', 700, 'cong'], [p2.id, 'diem', 40, 'cong'], [p.id, 'chip', 300, 'tru']])
+    assert.equal((await a('POST', 'api/admin/qt/chinh', { id, viec, dv, so, reason: 'so hai nguồn', key: crypto.randomUUID() })).status, 200);
+  await ok(p.goi('POST', 'choi', { ma: crypto.randomUUID(), tro: 'taixiu', cuoc: { cua: 'tai', muc: 100 } }));
+  // Tai khoan may co san chip (nguon 'capmay'), va tai khoan bi xoa han (nguon 'xoa', so cai phai con nho loai)
+  app.tx(() => app.q("INSERT INTO players(name, key, salt, hash, w, created, seen, loai) VALUES('m1', 'm1', x'00', x'00', ?, 0, 0, 'may')").run(JSON.stringify({ ...blank(), chip: 400 })));
+  app.tx(() => app.q("DELETE FROM players WHERE key = 'm1'").run());
+  // Gop ve cung dang: (ngay, ai hoac loai, nguon, dv) -> vao, ra
+  const bang = ds => Object.fromEntries(ds.filter(x => x.vao || x.ra).map(x => [[x.day, x.pid ?? '', x.loai, x.nguon, x.dv].join('|'), [x.vao, x.ra]]).sort());
+  const cu = docPhat(app.q, { tran: true }); assert.deepEqual(cu.ngay.filter(y => y.loai === 'may').map(y => y.nguon).sort(), ['capmay', 'xoa']); assert.equal(mocSoCai(app.q), hom()); assert.deepEqual(bang(docPhat(app.q).ngay), bang(cu.ngay), 'ngày mở sổ còn đọc sổ cũ');
+  app.q("UPDATE so_cai_moc SET day = ''").run(); // tu day ca hom nay doc tu so cai
+  assert.equal(mocSoCai(app.q), '');
+  const moi = docPhat(app.q); assert.ok(moi.nguoi.length >= 6, 'sổ cái có dòng');
+  assert.deepEqual(bang(moi.ngay), bang(cu.ngay)); assert.deepEqual(bang(moi.nguoi), bang(cu.nguoi)); assert.deepEqual(bang(docPhat(app.q, { pid: p.id }).nguoi), bang(cu.nguoi.filter(x => x.pid === p.id)));
+  const bc = async () => (await a('GET', 'api/admin/phat/bc')).j;
+  let x = (await bc()).tong.nguoi; const vi = [p, p2].reduce((s, y) => s + y.vi().chip, 0);
+  assert.deepEqual([x.luuHanhChip, x.lechViChip, x.lechViDiem], [vi, 0, 0]);
+  // Sua thang vi: so cu khong biet, so cai ghi 'khong_ro' o giao dich sau, khong tinh la phat mien phi
+  app.q("UPDATE players SET w = json_set(w, '$.chip', json_extract(w, '$.chip') + 777) WHERE id = ?").run(p.id);
+  assert.equal((await bc()).tong.nguoi.lechViChip, 777, 'sổ cái chưa ghi thì báo lệch ví');
+  const y = await bc(); assert.deepEqual([y.tong.nguoi.lechViChip, y.tong.nguoi.phat, y.tong.nguoi.luuHanhChip - x.luuHanhChip], [0, x.phat, 777]); const kr = y.nguon.find(n => n.nguon === 'khong_ro'); assert.deepEqual([kr.chip, kr.phat, kr.mang], [777, 0, 777]);
+  // Du lieu cu khong co trong so cai: dong so nguon cua ngay truoc khi mo so van duoc tinh
+  const hq = new Date(Date.now() - 864e5).toLocaleDateString('sv');
+  app.q("INSERT INTO nguon_ngay VALUES(?, 'nguoi', 'qua', 'chip', 5000, 0)").run(hq); app.q('UPDATE so_cai_moc SET day = ?').run(hq);
+  x = await bc(); assert.equal(x.tong.nguoi.phat, y.tong.nguoi.phat + 5000); assert.equal(x.mocSoCai, hq);
+});
+
+test('ván ép nhiều bước: báo cáo tính lãi lỗ ròng cả ván, không cộng riêng bước đặt và bước trả', async t => {
+  const m = await may(t, taoD), { app, a } = m, p = m.nguoi(), ok = async r => { const x = await r; assert.equal(x.status, 200, JSON.stringify(x.j)); return x.j; };
+  await ok(p.goi('POST', 'dev/nap', { kieu: 'cong' })); const v0 = p.vi().chip;
+  await ok(p.goi('POST', 'dev/next', { tro: 'xidach', kb: 'ngulinh' })); let g = (await ok(p.goi('POST', 'choi', { ma: crypto.randomUUID(), tro: 'xidach', cuoc: { viec: 'mo', muc: 100 } }))).kq.live;
+  for (const viec of ['rut', 'rut', 'rut']) if (!g.done) g = (await ok(p.goi('POST', 'choi', { ma: crypto.randomUUID(), tro: 'xidach', cuoc: { viec, van: g.van, buoc: g.buoc } }))).kq.live;
+  assert.ok(g.done); const lai = p.vi().chip - v0; assert.equal(lai, 200);
+  const ep = async () => { const x = (await a('GET', 'api/admin/phat/bc')).j.tong.nguoi; return [x.epThang, x.epThua]; };
+  assert.deepEqual(await ep(), [lai, 0]); app.q("UPDATE so_cai_moc SET day = ''").run(); assert.deepEqual(await ep(), [lai, 0], 'đọc từ sổ cái vẫn ra lãi ròng');
+  assert.deepEqual(docPhat(app.q, { pid: p.id }).nguoi.filter(x => x.nguon === 'epbai').map(x => [x.vao, x.ra]), [[lai, 0]]);
 });
 
 test('LIVE: không có đường, tệp hay cấu hình phát; điểm danh giữ 1.000', async t => {

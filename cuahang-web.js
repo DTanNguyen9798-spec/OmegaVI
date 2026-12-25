@@ -13,7 +13,7 @@ async function mua(g) {
     throw e;
   }
 }
-const ketQua = r => ({ ok: 'Đã giao chip vào ví (mô phỏng, không thu tiền).', cho: 'Đơn đang chờ thanh toán giả lập, chưa cộng chip.', huy: 'Đã hủy, không cộng chip.', loi: 'Thanh toán giả lập bị lỗi, không cộng chip.' })[r.tt] ?? 'Đơn này đã xử lý rồi.';
+const ketQua = r => r.lon ? 'Số chip mua trong ngày đã lớn, đơn chờ nhân viên giao.' : ({ ok: 'Đã giao chip vào ví (mô phỏng, không thu tiền).', cho: 'Đơn đang chờ thanh toán giả lập, chưa cộng chip.', huy: 'Đã hủy, không cộng chip.', loi: 'Thanh toán giả lập bị lỗi, không cộng chip.' })[r.tt] ?? 'Đơn này đã xử lý rồi.';
 async function tai() {
   try {
     const d = await api('ch');
@@ -22,7 +22,7 @@ async function tai() {
       $('tuoi').onsubmit = e => { e.preventDefault(); if (!e.target.elements.du18.checked) return bao('Cửa hàng chỉ dành cho người từ 18 tuổi.', true); lam(() => api('ch/tuoi', { du18: true }), ''); };
       return;
     }
-    const khoa = d.khoaQt ? '<p class="canh">Tài khoản này đang bị khóa mua.</p>' : d.khoaDen ? (d.khoaLuon ? '<p class="canh">Bạn đã tự khóa mua vĩnh viễn.</p>' : `<p class="canh"><span>Bạn đang tự khóa mua đến</span> ${gio(d.khoaDen)}</p>`) : '';
+    const khoa = d.khoaQt ? '<p class="canh">Tài khoản này đang bị khóa mua.</p>' : d.khoaDen ? (d.khoaLuon ? '<p class="canh">Bạn đã tự khóa mua vĩnh viễn.</p>' : `<p class="canh"><span>Bạn đang tự khóa mua đến</span> ${gio(d.khoaDen)}</p>`) : d.khoaCuoc ? '<p class="canh">Bạn đang tự khóa đặt cược nên không mua được.</p>' : '';
     $('trang').innerHTML = `${khoa}<p class="mo">Bạn luôn có chip miễn phí mỗi ngày, không mua vẫn chơi được.</p>
       <label>Kịch bản thanh toán giả lập (để thử)<select id="kb">${KB.map(([v, t]) => `<option value="${v}" ${v === kichban ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
       <div class="so">${d.goi.map(g => `<div class="card"><b style="font-size:19px">${esc(g.ten)}</b><span>${fmt(g.chip)} chip</span><p class="gia">${usd(g.gia)} USD giả lập</p><button class="main" data-mua="${g.id}" ${khoa ? 'disabled' : ''}>Mua (mô phỏng)</button></div>`).join('')}</div>
@@ -31,7 +31,7 @@ async function tai() {
         <label>Hạn mức tháng (USD giả lập)<input name="thang" type="number" min="0" max="${d.tran.thang / 100}" step="0.01" value="${d.han.thang / 100}" required></label>
         <p class="mo">Hạ mức có tác dụng ngay. Nâng mức phải chờ 24 giờ rồi bấm lưu lại để xác nhận.</p>${d.cho ? `<p class="mo"><span>Xác nhận nâng mức từ</span> ${gio(d.cho.luc)}</p>` : ''}<div class="hang"><button>Lưu hạn mức</button></div></form>
       <h2>Tự khóa mua</h2><div class="card"><p class="mo">Đã khóa thì không mở sớm được.</p><div class="hang">${[['24h', '24 giờ'], ['7d', '7 ngày'], ['30d', '30 ngày'], ['mai', 'Vĩnh viễn']].map(([v, t]) => `<button data-khoa="${v}">${t}</button>`).join('')}</div></div>
-      <h2>Lịch sử đơn</h2>${bang(['Đơn', 'Lúc', 'Gói chip', 'Chip', 'USD giả lập', 'Trạng thái', ''], d.don.map(x => [`#${x.id}`, gio(x.at), esc(x.ten), fmt(x.chip), usd(x.gia), x.tt === 'hoan' ? `<span>${esc(x.ttTen)}</span> <span>(thu ${fmt(x.thu)} chip)</span>` : esc(x.ttTen), x.tt === 'ok' ? `<a href="hotro.html?loai=hoanTien&amp;don=${x.id}">Yêu cầu hoàn</a>` : '']), 'Chưa có đơn nào.')}
+      <h2>Lịch sử đơn</h2>${bang(['Đơn', 'Lúc', 'Gói chip', 'Chip', 'USD giả lập', 'Trạng thái'], d.don.map(x => [`#${x.id}`, gio(x.at), esc(x.ten), fmt(x.chip), usd(x.gia), x.tt === 'hoan' ? `<span>${esc(x.ttTen)}</span> <span>(thu ${fmt(x.thu)} chip)</span>` : x.tt === 'ok' ? `<span>${esc(x.ttTen)}</span><br><a href="hotro.html?loai=hoanTien&amp;don=${x.id}">Yêu cầu hoàn</a>` : esc(x.ttTen)]), 'Chưa có đơn nào.')}
       <p><a href="hotro.html">Trung tâm hỗ trợ</a></p>`;
     $('kb').onchange = e => { kichban = e.target.value; };
     document.querySelectorAll('[data-mua]').forEach(b => b.onclick = () => {

@@ -27,16 +27,10 @@ function ctXep(k, boc = rnd) {
 // Hang trung doc tu 9 o: hinh co du 3 cai; -1 neu khong
 const ctDoc = o => CT_W.findIndex((_, k) => o.filter(x => x === k).length === 3);
 
-const CT_HINH = [
-  '<path d="M5 31 3 11l10 8 7-13 7 13 10-8-2 20Z" fill="#ffc62e"/><path d="M6 36h28" stroke="#ffc62e" stroke-width="4"/><circle cx="20" cy="25" r="3" fill="#e8283c"/>',
-  '<path d="M11 6h18l8 11-17 19L3 17Z" fill="#35c8ff"/><path d="M3 17h34M14 17l6 19 6-19-6-11Z" fill="none" stroke="#d8f6ff" stroke-width="1.4"/>',
-  '<path d="M20 5c-9 0-11 9-11 16l-4 8h30l-4-8c0-7-2-16-11-16Z" fill="#ffb02e"/><circle cx="20" cy="33" r="4" fill="#ffd65c"/>',
-  '<path d="M20 2v6M20 32v6" stroke="#ffd65c" stroke-width="3"/><ellipse cx="20" cy="20" rx="14" ry="12" fill="#e8283c"/><path d="M13 9h14M13 31h14" stroke="#ffd65c" stroke-width="4"/><ellipse cx="20" cy="20" rx="6" ry="11.5" fill="none" stroke="#ffb0a0" stroke-width="1.4"/>',
-  '<path d="m20 3 5 11 12 1-9 8 3 13-11-7-11 7 3-13-9-8 12-1Z" fill="#c86bff"/>',
-  '<g fill="#3ccf62"><circle cx="13" cy="13" r="8"/><circle cx="27" cy="13" r="8"/><circle cx="13" cy="26" r="8"/><circle cx="27" cy="26" r="8"/></g><path d="M20 20q1 12 9 18" fill="none" stroke="#1f7a38" stroke-width="3"/><circle cx="20" cy="19.5" r="3" fill="#d8ffd8"/>',
-  '<circle cx="20" cy="20" r="16" fill="#d9a03c"/><circle cx="20" cy="20" r="11" fill="#ffe08a"/><rect x="15" y="15" width="10" height="10" fill="#7a4a10"/>',
-];
-const ctSvg = k => `<svg viewBox="0 0 40 40" aria-hidden="true" stroke="#2a1503" stroke-width="1.2" stroke-linejoin="round">${CT_HINH[k]}</svg>`;
+// Hinh dung 3D (assets/generated/nguon/catleo.py), h0..h6 theo thu tu CT_TEN
+const CT_ANH = 'assets/generated/caothe/lop/';
+const CT_HINH = CT_W.map((_, k) => `<image href="${CT_ANH}h${k}.webp" width="40" height="40"/>`);
+const ctSvg = k => `<svg viewBox="0 0 40 40" aria-hidden="true">${CT_HINH[k]}</svg>`;
 
 let ctXong = -1e9, ctMuaLuc = -1e9; // luc vua mo xong, luc vua mua (chan bam dup vao nut cung cho)
 const ctCho = g => !!g && !g.mo;
@@ -47,6 +41,13 @@ function ctMo(g) {
   return true;
 }
 
+// La nhom cua lop phu: nap tu luc mo tro. Chua nap xong thi lop phu van to kin bang mau thuong
+let ctNhom = null;
+function ctNap() {
+  if (ctNhom || typeof Image !== 'function') return;
+  ctNhom = new Image(); ctNhom.src = CT_ANH + 'phu.webp';
+  CT_W.forEach((_, k) => { new Image().src = `${CT_ANH}h${k}.webp`; });
+}
 // Lop phu: to kin roi xoa theo ngon tay / chuot. Cao duoc khoang 60% thi mo het. Chi la hinh, khong dung den chip
 function ctPhu(g) {
   const cv = $('ctCao');
@@ -56,12 +57,21 @@ function ctPhu(g) {
     if (!(W > 0) || g.mo) return;
     const k = window.devicePixelRatio || 1, c = cv.getContext('2d'), N = 24, da = new Set();
     cv.width = Math.round(W * k); cv.height = Math.round(H * k); c.scale(k, k);
-    const nen = c.createLinearGradient(0, 0, W, H);
-    [[0, '#b8862c'], [.3, '#f6dc8e'], [.55, '#c2913a'], [.8, '#ecc96e'], [1, '#9a6c1e']].forEach(([i, m]) => nen.addColorStop(i, m));
-    c.fillStyle = nen; c.fillRect(0, 0, W, H);
-    c.fillStyle = '#fff6'; for (let y = 14; y < H; y += 26) for (let x = 14 + (y % 52 ? 13 : 0); x < W; x += 26) { c.beginPath(); c.arc(x, y, 3, 0, 7); c.fill(); }
-    c.fillStyle = '#4a2800'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = `800 ${Math.round(W / 10)}px 'Baloo 2', sans-serif`;
-    c.fillText('Cào ở đây', W / 2, H / 2); // g/en.js tu dich chu ve len canvas
+    const to = () => {
+      const nen = c.createLinearGradient(0, 0, W, H);
+      [[0, '#9a9ba8'], [.3, '#f2f2f6'], [.55, '#a9abb8'], [.8, '#dcdde4'], [1, '#85869a']].forEach(([i, m]) => nen.addColorStop(i, m));
+      c.fillStyle = nen; c.fillRect(0, 0, W, H);
+      if (ctNhom?.naturalWidth) c.drawImage(ctNhom, 0, 0, W, H);
+      // Bien chu dap noi o giua
+      const x = W * .2, y = H * .41, a = W * .6, b = H * .18, r = b / 2, bien = c.createLinearGradient(0, y, 0, y + b);
+      [[0, '#fff0b8'], [.45, '#f0b93c'], [.55, '#d8952a'], [1, '#ffd977']].forEach(([i, m]) => bien.addColorStop(i, m));
+      c.save(); c.shadowColor = '#1a0830aa'; c.shadowBlur = 8 * k; c.shadowOffsetY = 3 * k; c.fillStyle = bien; c.beginPath(); c.roundRect(x, y, a, b, r); c.fill(); c.restore();
+      c.strokeStyle = '#8a5210'; c.lineWidth = 1.5; c.stroke();
+      c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = `800 ${Math.round(W / 10)}px 'Baloo 2', sans-serif`;
+      for (const [d, m] of [[1.2, '#fff3c4'], [0, '#5a1a00']]) { c.fillStyle = m; c.fillText('Cào ở đây', W / 2, H / 2 + d, a * .9); } // g/en.js tu dich chu ve len canvas
+    };
+    to();
+    if (ctNhom && !ctNhom.complete) ctNhom.addEventListener('load', () => { if (!da.size && cv.isConnected) to(); }, { once: true });
     cv.style.background = 'none';
     c.globalCompositeOperation = 'destination-out'; c.lineCap = 'round'; c.lineJoin = 'round';
     const R = W * .085;
@@ -85,10 +95,11 @@ function ctPhu(g) {
 
 // Cu cham tre vao nut vua doi tu "Mo het" sang "Mua the", hoac con the chua mo: khong mua
 const ctChan = e => !!(e?.isTrusted && performance.now() - ctXong < 600) || ctCho(w.live.caothe);
-// Dien the vua mua (da nam o w.live.caothe): dung chung voi the do may chu rut (dev/choi.js)
+// Dien the vua mua (da nam o w.live.caothe): dung chung voi the do may chu rut (g/choi.js)
 function ctDienMua() { ctMuaLuc = performance.now(); PLAY.caothe(); window.sfx?.('deal', .5); }
 
 PLAY.caothe = (msg = '') => {
+  ctNap();
   const g = w.live.caothe, cho = ctCho(g), k = g ? ctDoc(g.o) : -1, p = typeof TILE === 'object' ? TILE.nay.caothe : undefined;
   const o = Array.from({ length: 9 }, (_, i) => g ? `<span class="${!cho && g.o[i] === k ? 'trung' : ''}"${cho ? '' : ` role="img" aria-label="${CT_TEN[g.o[i]]}"`}>${ctSvg(g.o[i])}</span>` : '<span class="trong">?</span>').join('');
   if (!msg) msg = !g ? 'Chọn mức rồi mua thẻ' : cho ? 'Chip đã chốt lúc mua. Cào hoặc bấm Mở hết'

@@ -162,7 +162,7 @@ dialog.g-tienlen .msg.tl-luot{width:fit-content;max-width:100%;margin-inline:aut
   .g-tienlen .tl-logo small,.g-tienlen .tl-in{display:none}
   .g-tienlen .tl-tag{bottom:-6px;font-size:11px}
   .g-tienlen .tl-pot{left:52px;top:14px;bottom:auto;font-size:12px}
-  .g-tienlen .tl-me{bottom:12px;font-size:11px}
+  .g-tienlen .tl-me{bottom:12px;padding-left:38%;font-size:11px} /* sang phai, khong de len nhan bo bai vua danh */
   .g-tienlen .msg{margin:0;font-size:13px}
   dialog.g-tienlen .msg.tl-luot{margin-block:0;padding:0 14px}
   .g-tienlen .tl-ket{inset:8px 34px;border-radius:50px;padding:4px 16px;gap:2px}
@@ -173,7 +173,7 @@ dialog.g-tienlen .msg.tl-luot{width:fit-content;max-width:100%;margin-inline:aut
   .g-tienlen .tl-hand{--la:50px;min-height:0;padding:12px 0 1px}
   .g-tienlen .tl-hand button{flex-basis:52px}
   .g-tienlen .tl-acts{margin-top:5px}
-  .g-tienlen .tl-acts .go{min-height:36px;padding:4px 2px}
+  .g-tienlen .tl-acts .go{min-height:40px;padding:4px 2px}
   .g-tienlen .chips{margin:4px 0}
   .g-tienlen .rule{margin:2px 0}
 }

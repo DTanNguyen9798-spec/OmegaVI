@@ -6,7 +6,7 @@ const ANH = 'JSON.stringify([XD, PK, TB, SB_SINGLE, SB_TABS, KN_PAY, BN_OUT, SL_
 
 test('mọi trò: chỉnh được hoặc nói rõ lý do không', () => {
   assert.deepEqual([...IDS, ...J('Object.keys(TILE.KHONG)')].sort(), J('GAMES.map(g => g.id)').sort());
-  assert.deepEqual(J('Object.keys(TILE.KHONG)').sort(), ['demla', 'phom', 'tienlen', 'xidach']);
+  assert.deepEqual(J('Object.keys(TILE.KHONG)').sort(), ['demla', 'lieng', 'phom', 'tienlen', 'xidach']);
 });
 test('đặt rồi về mặc định thì mọi bảng trả y như cũ', () => {
   const cu = run(ANH); tatCa(88); assert.notEqual(run(ANH), cu); tatCa(97.5); run('TILE.ap({})'); assert.equal(run(ANH), cu);
@@ -63,4 +63,26 @@ test('luồng phụ: xem trước và chơi cho máy', async t => {
   const vi = JSON.stringify({ chip: 5000, live: {}, log: [], prog: {}, played: 0 }), [[pid, ver, w]] = await l.goi('choi', { tile: {}, tro: ['taixiu', 'keno'], ds: [[7, 3, vi]], n: 5 });
   const o = JSON.parse(w); assert.deepEqual([pid, ver, o.played], [7, 3, 5]);
   await assert.rejects(l.goi('xem', { id: 'khongco', van: 1, ms: 1 }));
+});
+
+test('nhiều cửa, mức cược lẻ: làm tròn riêng từng cửa, chỉ lên hoặc xuống đúng 1 chip', () => {
+  const r = nap(), j = c => JSON.parse(r(`JSON.stringify(${c})`));
+  r("TILE.ap({ xocdia: 91.5, roulette: 91.5, baccarat: 91.5, longho: 91.5 })");
+  const XD = j('Object.fromEntries(Object.entries(XD).map(([k, v]) => [k, v[1]]))'), OUT = j('Object.fromEntries(Object.entries(BN_OUT).map(([k, v]) => [k, v[1]]))');
+  const he = (id, k) => +r(`TILE.heLive('${id}', '${k}')`).slice(1).replace(',', '.');
+  // [trò, cược, kết quả, các phần được làm tròn riêng, phần trả cố định]
+  const ca = [
+    ['xocdia', { chan: 15, do4: 13, le: 99 }, { d: [1, 1, 1, 1] }, [15 * XD.chan, 13 * XD.do4], 0],
+    ['roulette', { red: 15, d1: 13, n1: 11, black: 99 }, { n: 1 }, [15 * OUT.red, 13 * OUT.d1, 11 * 33.9], 0],
+    ['baccarat', { p: 15, b: 13, t: 11 }, { win: 't' }, [11 * he('baccarat', 't')], 28],
+    ['baccarat', { p: 15, b: 13 }, { win: 'b' }, [13 * he('baccarat', 'b')], 0],
+    ['longho', { d: 15, t: 13, h: 11 }, { win: 'h' }, [11 * he('longho', 'h')], 13],
+  ];
+  for (const [id, b, kq, phan, codinh] of ca) {
+    // so ngau nhien ep ve hai dau: 0 thi moi phan le deu len, lon nhat thi deu xuong
+    const tra = x => { r(`crypto = { getRandomValues: a => (a[0] = ${x}, a) }`); return r(`TILE.ban('${id}', ${JSON.stringify(b)}, ${JSON.stringify(kq)})`); };
+    assert.ok(phan.some(p => Math.abs(p - Math.round(p)) > .01), `${id}: ca thử phải có chip lẻ`);
+    assert.equal(tra(0), codinh + phan.reduce((s, p) => s + Math.ceil(p - 1e-6), 0), `${id} lên`);
+    assert.equal(tra(2 ** 32 - 1), codinh + phan.reduce((s, p) => s + Math.floor(p + 1e-6), 0), `${id} xuống`);
+  }
 });

@@ -6,7 +6,7 @@ Bản này viết cho chủ dự án. Mọi con số dưới đây là **mức t
 - Nên trả hoa hồng theo **chip cược hợp lệ**, tổng mọi loại chi **thấp hơn phần nhà cái thu được** (thấp nhất khoảng 1,06% ở Baccarat). Vượt mức đó thì chip tự đẻ ra, phần thưởng và bảng xếp hạng mất giá trị.
 - Mức mặc định đề xuất chi tối đa khoảng 0,95% doanh số, thực tế khoảng 0,35%.
 - Cây 3 tầng là đủ. Càng sâu càng tốn chip mà người ở tầng trên gần như không có công.
-- Chỉ Casino Live (và Tài Xỉu trên DEV) là số máy chủ tự biết. Các trò khác trình duyệt tự tính, sửa được, **không** được dùng để trả hoa hồng.
+- Trên DEV, máy chủ rút kết quả mọi trò của người có tài khoản nên cược ở đâu cũng tính được. Ở LIVE chỉ Casino Live là số máy chủ tự biết; các trò khác trình duyệt tự tính, sửa được, **không** được dùng để trả hoa hồng.
 - Gắn với tiền thật thì mô hình này có rủi ro pháp lý rất lớn (mục 10).
 
 ## 2. Cây giới thiệu
@@ -20,13 +20,14 @@ Bản này viết cho chủ dự án. Mọi con số dưới đây là **mức t
 | Nguồn | Tin được? | Dùng tính hoa hồng |
 |---|---|---|
 | Cược ở bàn Casino Live (máy chủ rút kết quả) | Có | Có |
-| Tài Xỉu máy chủ rút trên DEV | Có (bỏ ván quản trị sắp sẵn) | Có |
+| Mọi trò khác trên DEV (máy chủ rút) | Có (bỏ ván quản trị sắp sẵn) | Có |
 | Chip nhận từ sự kiện, mã quà (máy chủ tự cộng) | Có | Có, mức riêng |
-| Các trò chơi ở trình duyệt, đổi điểm lấy chip | Không, sửa được | Không |
+| Ván của khách chưa đăng nhập, ván ở LIVE ngoài Casino Live | Không, sửa được | Không |
+| Đổi điểm lấy chip | Trên DEV có (máy chủ tự đổi) | Không |
 | Chip quản trị cộng, chuyển, đổi thưởng | Do người quản trị | Không (tránh tự cộng rồi tự ăn) |
 | Tài khoản máy | | Không tính, không nhận |
 
-**Điểm yếu phải biết:** ví chip hiện do trình duyệt gửi lên, người rành máy có thể tự sửa số chip rồi mang vào bàn Live cược. Hoa hồng tính đúng số đã cược, nhưng số chip đem cược có thể là giả. Vì vậy **trần chi** (mục 7) là chốt chặn thật sự. Muốn chắc hơn thì phải chuyển việc giữ ví về máy chủ.
+**Điểm yếu phải biết:** trên DEV, nơi chạy phần hoa hồng này, ví đã do máy chủ giữ nên người chơi không tự sửa chip được. LIVE thì ví vẫn do trình duyệt gửi lên: chip đem cược có thể là giả. Vì vậy phải chuyển việc giữ ví sang LIVE trước khi mở hoa hồng ở đó, và vẫn giữ **trần chi** (mục 7).
 
 **Cược hợp lệ** = số nhỏ hơn giữa *chip đặt* và *chip thật sự thắng hoặc thua* của ván. Đặt Con 100, Cái 100 để "quay vòng" thì chỉ được tính khoảng 5 chip, không phải 200. Ván hòa hoàn tiền tính 0. Trò nhiều bước (và mẻ lưới bắn cá) tính một lần cho cả ván lúc ván chốt: tổng đã đặt so với tổng nhận về.
 

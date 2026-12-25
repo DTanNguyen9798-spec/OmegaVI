@@ -23,6 +23,8 @@ html dialog:is(.g-caoboi,.g-movang,.g-rongbien,.g-xuongkeo) #body{max-width:1160
 .qy-col{position:relative;display:flex;flex-direction:column;gap:3px;min-width:0;overflow:hidden;border-radius:12px;background:linear-gradient(#0006,#ffffff14 50%,#0006);box-shadow:inset 0 0 0 1px #ffffff1c}
 .qy-c{position:relative;aspect-ratio:1;min-width:0;border-radius:12px}
 .qy-i{display:block;width:100%;height:100%;object-fit:contain;user-select:none}
+/* Hinh ta thuc sam mau: quang sang sau hinh de tach khoi nen toi */
+:is(.g-caoboi,.g-movang,.g-xuongkeo) .qy-c:is(.t0,.t1):not(.trong){background:radial-gradient(#ffe6c024,#0000 68%)}
 .qy-c.t2{background:radial-gradient(#ffffff2e,#0000 68%)}
 .qy-c.t3{background:radial-gradient(color-mix(in srgb,var(--diem) 62%,#0000),#0000 70%)}
 .qy-n{position:absolute;inset:0;display:grid;place-items:center;font:400 5cqw/1 'Paytone One','Baloo 2',sans-serif;color:#fff;-webkit-text-stroke:1.1cqw #5a1500;paint-order:stroke fill;font-variant-numeric:tabular-nums;pointer-events:none}
@@ -43,7 +45,7 @@ html dialog:is(.g-caoboi,.g-movang,.g-rongbien,.g-xuongkeo) #body{max-width:1160
   .qy-nv{position:absolute;z-index:0;right:100%;bottom:-16px;height:min(46vh,370px);margin:0 -46px 0 0}
   .qy-nv canvas{left:auto;right:7%;translate:none;bottom:0;width:120%;height:100%}
   .qy-board{left:92px}
-  .qy>.msg,.qy>.chips,.qy>.qy-btns{padding-left:184px}
+  .qy>.msg,.qy>.chips,.qy>.qy-btns,.qy>.tq-tinh,.qy>.tq-cau{padding-left:184px}
 }
 @media(min-width:1000px) and (min-height:560px) and (max-width:1160px){.qy5 .qy-board,.qy6 .qy-board{max-width:min(calc(100% - 184px),max(300px,calc((100dvh - 358px)*1.5)))}}
 
@@ -152,3 +154,4 @@ html dialog:is(.g-caoboi,.g-movang,.g-rongbien,.g-xuongkeo) #body{max-width:1160
 .tile:has([data-game=rongbien]){--t2:#fff,#a8ffe8 45%,#00c8a8}
 .tile:has([data-game=xuongkeo]){--t1:#fff,#ffb8d8 45%,#ff2f86;--t2:#fffbe0,#ffd21f 45%,#ff7a00}
 :is([data-game=caoboi],[data-game=movang],[data-game=rongbien],[data-game=xuongkeo]) b{padding-inline:2%;text-wrap:balance;font-size:clamp(12px,3.6vw,29px);line-height:1.16;background-image:linear-gradient(var(--t2)),linear-gradient(var(--t1));background-size:100% 1lh;background-position:50% 100%;background-repeat:no-repeat,repeat-y;background-origin:content-box}
+@media(max-width:400px){.g-xuongkeo .qy h2{font-size:21px}}

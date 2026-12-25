@@ -44,10 +44,30 @@ test('tro mot lenh: ep bai va la thu ba ap o may chu, van ep khong vao bao cao, 
   await khop(m);
 });
 
+test('lieng: ep bai o may chu, quan tri xem du bon tay, nguoi choi khong thay bai may; van ep dung ngoai so lieu, van thuong van vao', async t => {
+  const m = await mo(t), mo1 = () => m.choi('lieng', { viec: 'mo', muc: 100 }), dem = () => m.app.q("SELECT COALESCE(SUM(van), 0) n FROM tro_ngay WHERE tro = 'lieng'").get().n;
+  const A = [[14, 0], [14, 1], [14, 2]], thap = [[2, 0], [3, 1], [5, 2]];
+  await m.vao('lieng'); assert.equal((await m.qt('che', 'lieng', { tu: true })).status, 400); assert.match((await m.qt('nuoc', 'lieng', { viec: 'theo' })).json.error, /Liêng/);
+  let r, ep = 0;
+  for (const [nuoc, muc] of [['up'], ['theo', 100], ['to', 100]]) {
+    await m.qt('dat', 'lieng', { ghe: { 0: { la: A }, 1: { mau: 'lieng' }, 2: { la: thap }, 3: { mau: 'anh' } } }); assert.equal((await m.nhip('lieng')).ep, true);
+    if (!ep) assert.equal((await m.choi('lieng', { viec: 'mo', muc: 100, camKet: 'a'.repeat(64) })).status, 400); // lenh bi tu choi: bai da xep con nguyen
+    r = await mo1(); assert.equal(r.kb, 'epbai'); assert.deepEqual(r.kq.live.me, A); assert.ok(r.kq.live.tay.flat().every(c => c === null)); assert.equal(r.kq.live.sap, undefined);
+    let x = await m.xem('lieng'); assert.equal(x.ep, true); assert.equal(x.dat, null); assert.deepEqual([x.tt.xong, x.tt.bai[0], x.tt.bai[2]], [false, A, thap]); assert.ok(x.tt.bai.flat().every(Boolean)); assert.equal(x.tt.bai.flat().length, 12);
+    r = await m.buoc('lieng', nuoc, muc && { muc }); assert.equal(r.status, 200); assert.equal(r.kb, 'epbai'); assert.equal(r.kq.live.ep, 1); assert.deepEqual(r.kq.live.tay, x.tt.bai.slice(1));
+    assert.equal((await m.nhip('lieng')).ep, true); x = await m.xem('lieng'); assert.equal(x.tt.xong, true); assert.match(x.nk.at(-1), nuoc === 'up' ? /^Người chơi úp$/ : /Người chơi thắng$/); ep++;
+  }
+  assert.equal(m.w().played, 0); assert.equal(m.w().log.length, 0); assert.equal(m.w().so?.lieng, undefined); assert.equal(dem(), 0);
+  assert.equal(m.app.q("SELECT COUNT(*) n FROM choi_van WHERE tro = 'lieng' AND kb IS NULL").get().n, 0);
+  // Khong dat gi: quan tri ngoi xem thi van la van thuong, vao so lieu
+  r = await mo1(); assert.equal(r.kb, null); assert.equal((await m.xem('lieng')).ep, false); r = await m.buoc('lieng', 'theo', { muc: 100 }); assert.equal(r.kb, null); assert.equal(r.kq.live.ep, undefined);
+  assert.equal(dem(), 1); assert.equal(m.w().played, 1); assert.equal(m.w().so.lieng[2], 1); await khop(m);
+});
+
 test('xi dach, cao thap, poker doi bai: la da chon ra dung thu tu; ep giua van cung bo ca van khoi so cuoc', async t => {
   const m = await mo(t);
-  await m.vao('xidach'); await m.qt('dat', 'xidach', { ghe: { 0: { la: [[2, 0], [3, 0]] }, 1: { la: [[10, 0], [6, 0]] } } });
-  let r = await m.choi('xidach', { viec: 'mo', muc: 100 }); assert.deepEqual(r.kq.live.me, [[2, 0], [3, 0]]); assert.equal(r.kq.live.b[1], null);
+  await m.vao('xidach'); await m.qt('dat', 'xidach', { ghe: { 0: { la: [[7, 0], [5, 0]] }, 1: { la: [[10, 0], [6, 0]] } } });
+  let r = await m.choi('xidach', { viec: 'mo', muc: 100 }); assert.deepEqual(r.kq.live.me, [[7, 0], [5, 0]]); assert.equal(r.kq.live.b[1], null);
   const x = await m.xem('xidach'); assert.deepEqual(x.tt.bai[1], [[10, 0], [6, 0]]); assert.equal(x.ep, true); assert.equal(x.tt.ke.length, 6);
   await m.qt('rut', 'xidach', { la: [[4, 0], [5, 3]] });
   r = await m.buoc('xidach', 'rut'); assert.deepEqual(r.kq.live.me.at(-1), [4, 0]);
@@ -119,4 +139,18 @@ test('nguoi khac khong lay duoc lenh ep; khach khong gan duoc ban vao van may ch
   const r = await m.goi('POST', 'choi', { uid: b.json.user.id, ver: b.json.ver, ma: crypto.randomUUID(), tro: 'baicao', cuoc: { muc: 10 } }, b.ck);
   assert.notEqual(r.json.kb, 'epbai'); assert.equal((await m.nhip('baicao')).ep, true, 'lenh van con cho dung nguoi');
   assert.deepEqual((await m.goi('POST', 'dev/ban/lay', { ban: 'may00001-baicao', loai: 'chia' })).json, {});
+});
+
+test('lenh cua nguoi choi bi tu choi thi la quan tri da chon va bo bai da xep con nguyen, lan sau van ra dung', async t => {
+  const m = await mo(t), sai = async r => { const x = await r; assert.equal(x.status, 400, JSON.stringify(x)); };
+  await m.vao('xidach'); await m.qt('dat', 'xidach', { ghe: { 0: { la: [[7, 0], [5, 0]] }, 1: { la: [[10, 0], [6, 0]] } } });
+  await sai(m.choi('xidach', { viec: 'mo', muc: 100, camKet: 'a'.repeat(64) })); // cam ket sai: van khong mo, bo da xep con do
+  let r = await m.choi('xidach', { viec: 'mo', muc: 100 }); assert.deepEqual(r.kq.live.me, [[7, 0], [5, 0]]);
+  await m.qt('rut', 'xidach', { la: [[4, 0]] }); await sai(m.buoc('xidach', 'dung')); // 12 diem, chua duoc dan
+  r = await m.buoc('xidach', 'rut'); assert.deepEqual(r.kq.live.me.at(-1), [4, 0]);
+  await m.vao('caothap'); await m.qt('rut', 'caothap', { la: [[2, 0]] }); await m.choi('caothap', { viec: 'mo', muc: 100 });
+  await m.qt('rut', 'caothap', { la: [[9, 3]] }); await sai(m.buoc('caothap', 'thap')); r = await m.buoc('caothap', 'cao'); assert.deepEqual(r.kq.live.c, [9, 3]);
+  await m.vao('pokerdoi'); r = await m.choi('pokerdoi', { viec: 'mo', muc: 100 }); const co = new Set(r.kq.live.c.map(String)), la = [[2, 0], [3, 1], [4, 2], [5, 3], [6, 0], [7, 1]].find(c => !co.has(String(c)));
+  await m.qt('rut', 'pokerdoi', { la: [la] }); await sai(m.buoc('pokerdoi', 'doi', { giu: [0, 2, 1, 1, 1] })); r = await m.buoc('pokerdoi', 'doi', { giu: [0, 1, 1, 1, 1] }); assert.deepEqual(r.kq.live.c[0], la);
+  await m.vao('baicao'); await m.qt('dat', 'baicao', { ghe: { 1: { mau: 'batay' } } }); await sai(m.choi('baicao', { muc: 100, camKet: 'a'.repeat(64) })); r = await m.choi('baicao', { muc: 100 }); assert.equal(r.kb, 'epbai');
 });

@@ -5,13 +5,17 @@ const DV = { chip: 'chip', point: 'điểm', spin: 'lượt quay' };
 const bang = (dau, dong, trong) => dong.length ? `<div class="wrap"><table><thead><tr>${dau.map(x => `<th>${x}</th>`).join('')}</tr></thead><tbody>${dong.map(d => `<tr>${d.map(x => `<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : `<p class="mo">${trong}</p>`;
 const loc = { tu: '', den: '' }; let sua = null, timMa = '', trang = 0;
 async function api(path, body) {
-  const r = await fetch('/api/admin/' + path, body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {});
-  const d = await r.json(); if (!r.ok) throw Object.assign(new Error(d.error), { status: r.status }); return d;
+  let r, d;
+  try {
+    r = await fetch('/api/admin/' + path, body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {});
+    d = await r.json();
+  } catch { throw new Error('Không nối được máy chủ. Kiểm tra node dev.js còn chạy không.'); }
+  if (!r.ok) throw Object.assign(new Error(d.error), { status: r.status }); return d;
 }
-const bao = (t, loi) => { $('bao').textContent = t; $('bao').className = loi ? 'loi' : 'canh'; };
+const bao = (t, loi) => { $('bao').textContent = t; $('bao').className = loi ? 'loi' : 'canh'; if (t) $('bao').scrollIntoView({ block: 'nearest' }); };
 const lam = async (path, body, t) => { try { const r = await api(path, body); bao(t(r)); tai(); } catch (e) { bao(e.message, true); } };
 const o = (name, v, w = 100, kieu = 'text') => `<input name="${name}" type="${kieu}" value="${esc(v ?? '')}" style="width:${w}px">`;
-const pt = (a, b) => b ? `${(a / b * 100).toFixed(1)}%` : '—';
+const pt = (a, b) => b ? `${(a / b * 100).toFixed(1).replace('.', ',')}%` : '—';
 const doi = (a, b) => b ? `${a >= b ? '+' : ''}${((a - b) / b * 100).toFixed(0)}%` : 'kỳ trước không có';
 // Danh gia bang so that, khong du du lieu thi noi ro
 function danhGia(b, t) {
@@ -20,7 +24,7 @@ function danhGia(b, t) {
     `Tỉ lệ dùng: ${fmt(b.luot)} lượt đổi trên ${fmt(b.sucChua)} lượt của các mã tạo trong kỳ (${pt(b.luot, b.sucChua)}).`,
     `So kỳ trước liền kề: lượt đổi ${doi(b.luot, t.luot)}, người đổi ${doi(b.nguoi, t.nguoi)}, chip phát ${doi(b.chip, t.chip)}.`,
     `${fmt(b.moi)} trên ${fmt(b.luot)} lượt đến từ tài khoản lập chưa quá 7 ngày.`,
-    b.chip ? `Trong 7 ngày sau khi đổi mã, người đổi đã cược ${fmt(b.cuocSau)} chip, bằng ${(b.cuocSau / b.chip).toFixed(1)} lần chip phát ra. Đây là tương quan, chưa chứng minh mã làm họ chơi thêm.` : 'Kỳ này không phát chip qua mã.',
+    b.chip ? `Trong 7 ngày sau khi đổi mã, người đổi đã cược ${fmt(b.cuocSau)} chip, bằng ${(b.cuocSau / b.chip).toFixed(1).replace('.', ',')} lần chip phát ra. Đây là tương quan, chưa chứng minh mã làm họ chơi thêm.` : 'Kỳ này không phát chip qua mã.',
     b.sai > b.luot ? `Cảnh báo: ${fmt(b.sai)} lần nhập mã sai, nhiều hơn số lần đổi được. Nên xem nhật ký.` : `Số lần nhập mã sai: ${fmt(b.sai)}.`,
   ];
 }
@@ -75,7 +79,7 @@ async function tai() {
     if ($('toi')) $('toi').onclick = () => { trang++; tai(); };
   } catch (e) {
     if (e.status === 401) $('trang').innerHTML = '<p class="card">Hãy đăng nhập ở trang quản trị rồi mở lại trang này.</p>';
-    else bao(e.message, true);
+    else { if ($('trang').textContent === 'Đang tải…') $('trang').textContent = ''; bao(e.message, true); }
   }
 }
 tai();

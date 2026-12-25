@@ -101,14 +101,15 @@ const TILE = (() => {
     QY.movang.paytable = function () { const h = mvB.call(this); if (nay.movang === undefined) return h; const x = nay.movang / 95.973; return h.replace(/Mỗi cục mang [^<]*? chip,/, `Mỗi cục mang ${[5, 10, 20, 30, 50, 100, 250].map(v => qyU(v * x)).join(' · ')} chip,`); };
   }
   const KHONG = {
+    lieng: 'Bài đối kháng: thắng thua do lá bài và cách đánh. Người thắng nhận 95% tổng cược, ép tỉ lệ sẽ thành chia bài gian.',
     xidach: 'Tỉ lệ trả phụ thuộc người chơi rút hay dừng lúc nào, nên không có một con số chung để đặt.',
     tienlen: 'Bài đối kháng: thắng thua do lá bài và cách đánh. Người nhất nhận 95% tổng cược, ép tỉ lệ sẽ thành chia bài gian.',
     phom: 'Bài đối kháng: thắng thua do lá bài và cách đánh. Người thắng nhận 95% tổng cược, ép tỉ lệ sẽ thành chia bài gian.',
   };
 
-  const KHOANG = [.85, .99], NEN = { xidach: .98, tienlen: .95, demla: .98, phom: .95 }; // NEN: muc uoc tinh cua cac tro khong co ti le co dinh
+  const KHOANG = [.85, .99], NEN = { xidach: .963, lieng: .95, tienlen: .95, demla: .98, phom: .95 }; // NEN: muc uoc tinh cua cac tro khong co ti le co dinh
   // Chua do duoc duoi 100% voi nguoi choi gioi (docs/cloud/hang-cho.md) thi khong bat hu: hu chi lam ti le tang them
-  const CAM_HU = ['tienlen', 'demla'];
+  const CAM_HU = ['tienlen', 'demla', 'lieng']; // lieng: ti le do khong tinh hu
   const tenTro = id => GAMES.find(g => g.id === id)?.name ?? id, phan = v => `${vi(v * 100)}%`;
   const moiTro = () => [...Object.keys(TRO), ...Object.keys(KHONG)];
   const laCa = id => typeof luLoai === 'function' && Object.hasOwn(LU_VUNG, id) && Object.hasOwn(TRO, id);
@@ -206,7 +207,7 @@ const TILE = (() => {
 
   // No hu: hien tin va hieu ung sau khi tro dien xong ket qua
   function anHu(chip, bet) {
-    const phat = () => $('body')?.inert || (typeof tlPhat !== 'undefined' && tlPhat) || (typeof pmPhat !== 'undefined' && pmPhat); // phat: may chu da tinh, man choi con dang dien lai
+    const phat = () => $('body')?.inert || !!document.querySelector?.('#body [aria-busy=true]') || (typeof tlPhat !== 'undefined' && tlPhat) || (typeof pmPhat !== 'undefined' && pmPhat); // phat: may chu da tinh, man choi con dang dien lai
     const dien = lan => phat() && lan < 40 ? setTimeout(dien, 500, lan + 1) : setTimeout(() => window.celebrate?.(chip, bet), 1600);
     dien(0);
   }
@@ -224,7 +225,7 @@ const TILE = (() => {
     const s = (w.so ||= {}), o = s[id] || [0, 0, 0];
     s[id] = [o[0] + bet, o[1] + back, o[2] + 1];
     settle0(id, bet, back);
-    if (them) baoHu(id, them, bet);
+    if (them) setTimeout(() => baoHu(id, them, bet)); // sau khi tro bat dau dien, de tin hu doi dien xong
   };
 
   if (typeof leave === 'function' && typeof applyCfg === 'function') {

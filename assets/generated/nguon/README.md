@@ -39,9 +39,24 @@ Bốn trò quay (`caoboi`, `movang`, `rongbien`, `xuongkeo`), phần chung ở `
 1. `bl/bin/python caoboi.py L/caoboi het` dựng mọi hình ra PNG (thay `het` bằng tên hình, cách nhau dấu phẩy, để dựng lại vài hình).
 2. `bl/bin/python quayxuat.py L caoboi` cắt, viền, nén webp vào `../caoboi/lop`.
 
-Cảnh rồng đấu hổ ở bảng quảng cáo và ô Rồng Hổ (`rongho/`): hai con có xương, dựng từng khung bằng Cycles.
+Cảnh rồng đấu hổ toàn thân (`rongho/`), **game không còn dùng**: bảng quảng cáo và ô Rồng Hổ nay vẽ hai đầu rồng, hổ từ `longho/lop/daurong.webp`, `dauho.webp` (`ssLongHo` trong `g/sanhsong.js`). Giữ lại cách dựng để khi cần: hai con có xương, dựng từng khung bằng Cycles.
 `pip install bpy==5.3.1 numpy pillow scipy scikit-image`, rồi trong `rongho/`: `python3 canh.py <thư mục khung>` (72 khung 1152x512, khoảng 15-25 phút trên 4 nhân),
 `python3 xuat.py <thư mục khung>` ghép thành `../../longho/lop/chien0..2.webp`. `ho.py` là hổ (lưới SDF, xương, lông sợi), `rong.py` là rồng (vảy rời trên thân uốn),
-`canh.py` là biên đạo một vòng kín. Kỹ xảo va chạm vẽ thêm trên canvas (`ssLongHo` trong `g/sanhsong.js`); đổi nhịp đánh thì sửa cả mốc `SS_RH` ở đó.
+`canh.py` là biên đạo một vòng kín.
+
+Hình thêm 24/12/2026 (chạy trong thư mục này, `T` là thư mục tạm ngoài repo; bước nặng mất 10-15 phút):
+
+- `slhinh.py`: 17 hình `trong/lop/sl*.webp`. `python slhinh.py T het`, rồi `python slhinh.py T xuat` (cần đủ 17 PNG); làm lại vài hình: `python slhinh.py T cuoi,banh`, `python slhinh.py T xuat cuoi,banh`.
+- `sauo.py`: ô sảnh Vườn Trái, Cào Thẻ, Leo Tháp, Vòng Quay, Poker Đổi Bài, Bài Cào. `node sauo_la.js T/la`, `python sauo.py T/ra T/la het`, `python sauo_xuat.py T/ra T/xem.png`; xuất vài lớp: `python sauo_xuat.py T/ra chi leothap/nguoi,vongquay/vong`.
+- `vatpham.py`: huy hiệu Phỏm, thuyền, ngọc trong `trong/lop`. `python vatpham.py T macu,makhi,ththuyen,kbngoc`.
 
 Ngoại lệ: hình người chia bài ở assets/generated/longhoban dùng lưới cơ thể MakeHuman (giấy phép CC0), xem README trong thư mục nguon của nó.
+- `catleo.py`: hình trong trò Cào Thẻ và Leo Tháp. `python catleo.py T het` rồi `python catleo.py T xuat` (T là thư mục tạm).
+- `taingoc.py`: hình trong trò, khung, nền và ô sảnh Thần Tài 3x3, Kho Ngọc Cổ. `python taingoc.py T het` rồi `python taingoc.py T xuat`.
+- `quaythat.py`: 24 hình trong ô của Xưởng Kẹo, Bụi Đỏ, Mỏ Vàng (`s*.webp`, trừ `schon`, `schui`). Chạy lại `caoboi.py`, `movang.py`, `xuongkeo.py` rồi `quayxuat.py` sẽ đè các hình này bằng bản cũ.
+- `vongthat.py`: hình trong trò Vòng Quay Lộc. `python vongthat.py T het` rồi `python vongthat.py T xuat`; `python vongthat.py . kiem` so màu ô với luật.
+- `nenthat.py`: nền và lớp ô sảnh của Bụi Đỏ, Mỏ Vàng, Xưởng Kẹo. `python nenthat.py T het` rồi `python nenthat.py T xuat`, cần sẵn PNG của `quaythat.py` trong T; có cảnh dựng trên 10 phút.
+- `chipbai.py`: năm chip, bốn chất, mặt nỉ, lưng bài trong `trong/lop` và ô Đếm Lá. Cách chạy ghi ở đầu tệp.
+- `avatar.py`: 14 ảnh đại diện trong `avatar/lop`. Cách chạy ghi ở đầu tệp.
+- `sanhnho.py`: ảnh nhỏ cho sảnh trên điện thoại (`sanh/lop`), sinh từ hình gốc của các ô. **Đổi hình gốc của ô sảnh thì chạy lại** `python3 sanhnho.py`, không thì `test/anh.test.js` đỏ.
+- `canho.py`: dải khung cá nhẹ cho điện thoại và đồ họa thấp (`canho/lop`), nửa số khung. **Đổi hình cá gốc hay `LU_ANH` thì chạy lại** `python3 canho.py`, không thì `test/luoinho.test.js` đỏ.

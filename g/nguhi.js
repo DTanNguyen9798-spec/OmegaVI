@@ -206,16 +206,16 @@ Casino Live|लाइव कसीनो
 Bàn chung, mọi người cùng xem một kết quả. Người chia là hình minh họa.|साझा मेज़ें, सभी को एक ही नतीजा दिखता है। डीलर एक चित्र है।
 Cần máy chủ|सर्वर ज़रूरी
 Đang nối…|जुड़ रहे हैं…
-Bàn trống, mời vào|खाली मेज़, बैठिए
+Bàn trống, mời vào|खाली मेज़
 # người đang ngồi|# बैठे हैं
-Mang về ví|बटुए में लौटें
+Mang về ví|चिप बटुए में लौटाएँ
 Bạn còn|आपके पास
 chip ở bàn Live|लाइव मेज़ों पर चिप
 Bàn chung|साझा मेज़
 Hình minh họa|चित्रण
 Luật|नियम
 Khóa cược|दाँव बंद
-Mở|खुली
+Mở|खोलें
 Đang nối|जुड़ रहे हैं
 Mời đặt cược|अपना दाँव लगाएँ
 Đã khóa cược|दाँव बंद हो गए
@@ -784,6 +784,9 @@ phí #|शुल्क #
 Đang dùng pháo|तोप चालू
 Đang chờ máy chủ, súng tạm dừng|सर्वर का इंतज़ार, बंदूक रुकी है
 Giá pháo vừa đổi. Bấm Đổi Pháo lại để xem giá mới.|तोप की कीमत अभी बदली है। नई कीमत देखने के लिए "तोप लें" फिर दबाएँ।
+Mức của sảnh đã đổi, hãy chọn chip và đặt lại từ đầu|हॉल की दाँव राशियाँ बदल गई हैं। चिप चुनें और शुरू से फिर दाँव लगाएँ
+Mức sảnh vừa đổi. Bấm Xóa đặt rồi đặt lại.|हॉल की दाँव राशियाँ अभी बदली हैं। “दाँव हटाएँ” दबाकर फिर से दाँव लगाएँ।
+Mức đặt này không còn trong sảnh. Đóng trò rồi mở lại.|यह दाँव अब हॉल में नहीं है। खेल बंद करके फिर खोलें।
 Mức đạn này không còn trong sảnh. Đóng trò rồi mở lại.|यह दाँव अब हॉल में नहीं है। खेल बंद करके फिर खोलें।
 Chưa đổi sang pháo.|आपने अभी तोप नहीं ली है।
 mỗi viên # chip|प्रति गोली # चिप
@@ -863,10 +866,9 @@ Hôm nay bạn đã điểm danh rồi|आप आज हाज़िरी ल�
 Chip chơi kiểu khách ở lại máy này, không chuyển sang tài khoản. Tài khoản mới có quà chào riêng.|मेहमान के चिप इसी डिवाइस पर रहते हैं, खाते में नहीं जाते। नए खाते को अलग स्वागत उपहार मिलता है।
 Hôm nay bạn đã hết lượt quay|आज के आपके स्पिन खत्म हो गए हैं
 Cần ít nhất 10 điểm|कम से कम 10 अंक चाहिए
-Mèo Mun|काली बिल्ली
-Bác Cú|उल्लू चाचा
-Khỉ Tếu|हँसमुख बंदर
-Khỉ Tí|नन्हा बंदर
+Tuyết Lan|तुयेत लान
+Tám Nghĩa|ताम न्गिया
+Hai Thành|हाय थान
 Cáo Lém|चालाक लोमड़ी
 Ù!|पूरा मेल!
 Thua ù|पूरे मेल से हारे
@@ -1112,7 +1114,7 @@ Chỉ tính nhất, không phạt thối heo.|सिर्फ़ पहला �
 Máy đếm bài đã ra, giả định nhiều cách chia các lá còn ẩn rồi chơi thử để chọn nước. Máy không nhìn bài của bạn, không can thiệp chia bài hay kết quả.|कंप्यूटर खेले जा चुके पत्ते गिनता है, छिपे पत्तों के कई संभावित बँटवारे मानकर आज़माता है और फिर चाल चुनता है। वह आपके पत्ते नहीं देखता और न बँटवारे या नतीजे में दखल देता है।
 Không chặn được, hãy bỏ lượt|आप इसे नहीं काट सकते, पास करें
 Chặn được, nhưng nên giữ bài|काट सकते हैं, पर रोकना बेहतर
-Khác|अपनी रकम
+Khác|अन्य
 Tự đặt số chip|अपनी दाँव रकम
 Số chip muốn đặt|लगाने की चिप
 Từ # đến #, đang có|# से # तक, आपके पास
@@ -1413,4 +1415,934 @@ Chưa có ván nào trong khoảng này.|इस अवधि में कोई
 Bạn đã dùng hết lượt của bộ mã này.|इस कोड सेट के आपके उपयोग ख़त्म हो गए।
 Tài khoản này chưa phải đại lý.|यह खाता एजेंट नहीं है।
 Người này không thuộc nhánh của bạn.|यह व्यक्ति आपकी शाखा में नहीं है।
+Lô Tô|लोटो
+Chọn mức rồi dò số|दाँव चुनें, फिर निकालें
+Đổi tờ|नया कार्ड
+Bi #/#|गेंद #/#
+Dò nhanh|तेज़ निकालें
+Dò số|निकालें
+Đang kêu số|नंबर पुकारे जा रहे हैं
+Kinh ở bi thứ #!|गेंद # पर पंक्ति पूरी!
+Chưa kinh.|कोई पंक्ति नहीं।
+Kinh trước bi #|गेंद # से पहले पंक्ति
+Tờ có # hàng, mỗi hàng # số.|कार्ड में # पंक्तियाँ हैं, हर पंक्ति में # नंबर।
+Mỗi ván rút tối đa # bi trong # số, hàng nào đủ # số trước là Kinh.|हर दौर में अधिकतम # गेंदें निकलती हैं (कुल # नंबर); जिस पंक्ति के # नंबर पहले पूरे हों वही जीतती है।
+Kinh càng sớm hệ số càng cao; tờ nào cũng có cơ hội như nhau.|पंक्ति जितनी जल्दी, गुणक उतना बड़ा; हर कार्ड का मौका बराबर है।
+Các bi đã ra|निकली गेंदें
+Cửa hàng chip (mô phỏng)|चिप दुकान (सिमुलेशन)
+Cửa hàng chip|चिप दुकान
+Trợ giúp|मदद
+Trung tâm hỗ trợ|सहायता केंद्र
+Trung tâm hỗ trợ.|सहायता केंद्र।
+Chúng tôi không bao giờ hỏi mật khẩu, mã OTP hay số thẻ.|हम कभी पासवर्ड, OTP कोड या कार्ड नंबर नहीं पूछते।
+Đừng gửi những thứ đó.|ये न भेजें।
+MÔ PHỎNG, KHÔNG THU TIỀN.|सिमुलेशन है, कोई पैसा नहीं लिया जाता।
+Giá là USD giả lập, không hỏi số thẻ hay thông tin trả tiền.|कीमतें नकली USD में हैं; कार्ड नंबर या भुगतान जानकारी नहीं पूछी जाती।
+Chip chỉ dùng để chơi trong OmegaVI, không đổi ra tiền, quà hay hàng hóa, không chuyển hay bán lại được.|चिप केवल OmegaVI में खेलने के लिए हैं। इन्हें पैसे, उपहार या सामान में नहीं बदला जा सकता, न किसी को दिया या बेचा जा सकता है।
+Chỉ dành cho người từ # tuổi.|केवल # वर्ष या अधिक के लोगों के लिए।
+Câu hỏi thường gặp|अक्सर पूछे जाने वाले प्रश्न
+Chip có đổi ra tiền được không?|क्या चिप को पैसे में बदल सकते हैं?
+Không.|नहीं।
+Chip chỉ để chơi, không đổi ra tiền, quà hay hàng hóa, không chuyển hay bán lại được.|चिप केवल खेलने के लिए हैं। इन्हें पैसे, उपहार या सामान में नहीं बदला जा सकता, न दिया या बेचा जा सकता है।
+Cửa hàng chip có thu tiền thật không?|क्या चिप दुकान असली पैसा लेती है?
+Cửa hàng là bản mô phỏng, không thu tiền và không hỏi số thẻ.|दुकान एक सिमुलेशन है। यह कुछ नहीं लेती और कार्ड नंबर नहीं पूछती।
+Tôi quên mật khẩu thì làm sao?|पासवर्ड भूल जाऊँ तो?
+Hãy liên hệ người quản lý game.|खेल के प्रबंधक से संपर्क करें।
+Ai được chơi?|कौन खेल सकता है?
+Chỉ người từ # tuổi.|केवल # वर्ष या अधिक के लोग।
+Tôi muốn hạn chế hoặc dừng chơi?|मैं खेल सीमित करना या रोकना चाहता/चाहती हूँ
+Trong cửa hàng bạn có thể hạ hạn mức mua hoặc tự khóa mua.|दुकान में आप खरीद सीमा घटा सकते हैं या खरीद लॉक कर सकते हैं।
+Bạn cũng có thể gửi yêu cầu để được hỗ trợ.|आप मदद के लिए अनुरोध भी भेज सकते हैं।
+Bao lâu thì được trả lời?|जवाब कब मिलेगा?
+Mỗi yêu cầu có hạn trả lời hiện ngay sau khi gửi.|हर अनुरोध भेजते ही जवाब की समय-सीमा दिखती है।
+Hãy đăng nhập ở sảnh (mục Tính năng) để gửi yêu cầu và xem trả lời.|अनुरोध भेजने और जवाब देखने के लिए लॉबी (सुविधाएँ मेन्यू) से लॉग इन करें।
+Gửi yêu cầu|अनुरोध भेजें
+Loại yêu cầu|अनुरोध का प्रकार
+Tiêu đề|विषय
+Nội dung|संदेश
+Yêu cầu của bạn|आपके अनुरोध
+Hạn trả lời|जवाब की समय-सीमा
+Hỗ trợ trả lời|सहायता का जवाब
+Bạn viết|आपने लिखा
+Trả lời thêm|जवाब जोड़ें
+Gửi trả lời|जवाब भेजें
+Bạn hài lòng mức nào?|आप कितने संतुष्ट हैं?
+Bạn đã đánh giá # sao|आपने # सितारे दिए
+Bạn chưa gửi yêu cầu nào.|आपने अभी कोई अनुरोध नहीं भेजा।
+Đã nhận yêu cầu số #.|अनुरोध संख्या # मिला।
+Chúng tôi sẽ trả lời trước hạn ghi trong yêu cầu.|हम अनुरोध में लिखी समय-सीमा से पहले जवाब देंगे।
+Đã gửi trả lời.|जवाब भेज दिया गया।
+Cảm ơn bạn đã đánh giá.|रेटिंग के लिए धन्यवाद।
+Hoàn đơn số #|ऑर्डर संख्या # की वापसी
+Mua chip mô phỏng|नकली चिप खरीद
+Hoàn đơn mua|खरीद की वापसी
+Khiếu nại ván chơi|खेल के दौर पर आपत्ति
+Lỗi trò chơi|खेल की गड़बड़ी
+Tài khoản bị người khác dùng|कोई और मेरा खाता इस्तेमाल कर रहा है
+Người dưới 18 tuổi|18 वर्ष से कम का खिलाड़ी
+Người dưới # tuổi|# वर्ष से कम का खिलाड़ी
+Tôi muốn dừng hoặc hạn chế chơi|मैं खेल रोकना या सीमित करना चाहता/चाहती हूँ
+Dữ liệu cá nhân|निजी डेटा
+Không đồng ý với quyết định|किसी निर्णय पर अपील
+Câu hỏi khác|अन्य प्रश्न
+Đang xử lý|कार्रवाई जारी
+Chờ khách|आपके जवाब का इंतज़ार
+Đã giải quyết|सुलझ गया
+Đã đóng|बंद
+Đừng gửi số thẻ hay thông tin trả tiền.|कार्ड नंबर या भुगतान जानकारी न भेजें।
+Hãy xóa dãy số đó rồi gửi lại.|वे अंक हटाकर दोबारा भेजें।
+Tiêu đề từ # đến # ký tự.|विषय # से # अक्षरों का होना चाहिए।
+Nội dung từ # đến # ký tự.|संदेश # से # अक्षरों का होना चाहिए।
+Chọn loại yêu cầu.|अनुरोध का प्रकार चुनें।
+Bạn đã gửi # yêu cầu trong # giờ qua.|आपने # अनुरोध पिछले # घंटों में भेजे हैं।
+Bạn đang có # yêu cầu chưa xong.|आपके पहले से # अनुरोध अधूरे हैं।
+Hãy trả lời thêm trong yêu cầu đã gửi.|भेजे गए अनुरोध के अंदर ही जवाब दें।
+Không có yêu cầu này.|ऐसा कोई अनुरोध नहीं है।
+Yêu cầu này đã đóng quá # ngày.|यह अनुरोध # से अधिक दिन पहले बंद हो चुका है।
+Yêu cầu này đã quá dài.|यह अनुरोध बहुत लंबा हो गया है।
+Hãy gửi yêu cầu mới.|नया अनुरोध भेजें।
+Chỉ đánh giá yêu cầu đã giải quyết.|केवल सुलझे अनुरोध को रेट कर सकते हैं।
+Chọn từ # đến # sao.|# से # सितारे चुनें।
+Bạn đã đánh giá rồi.|आप पहले ही रेट कर चुके हैं।
+Xác nhận độ tuổi|उम्र की पुष्टि करें
+Tôi xác nhận mình đã đủ # tuổi trở lên.|मैं पुष्टि करता/करती हूँ कि मेरी उम्र # या अधिक है।
+Vào cửa hàng|दुकान में जाएँ
+Cửa hàng chỉ dành cho người từ # tuổi.|दुकान केवल # वर्ष या अधिक के लोगों के लिए है।
+Bạn luôn có chip miễn phí mỗi ngày, không mua vẫn chơi được.|हर दिन मुफ़्त चिप मिलती है; बिना खरीदे भी खेल सकते हैं।
+Kịch bản thanh toán giả lập (để thử)|नकली भुगतान का नतीजा (जाँच के लिए)
+Thành công|सफल
+Đang chờ|लंबित
+Khách hủy|खरीदार ने रद्द किया
+Lỗi thanh toán|भुगतान विफल
+Gói Nhỏ|छोटा पैक
+Gói Vừa|मध्यम पैक
+Gói Lớn|बड़ा पैक
+Gói Rất lớn|बहुत बड़ा पैक
+Gói Lớn nhất|सबसे बड़ा पैक
+# USD giả lập|# नकली USD
+USD giả lập|नकली USD
+Mua (mô phỏng)|खरीदें (सिमुलेशन)
+Hạn mức mua|खरीद सीमाएँ
+Hôm nay đã dùng # / # USD giả lập|आज इस्तेमाल: # / # नकली USD
+Tháng này đã dùng # / # USD giả lập|इस महीने इस्तेमाल: # / # नकली USD
+Hạn mức ngày (USD giả lập)|दैनिक सीमा (नकली USD)
+Hạn mức tháng (USD giả lập)|मासिक सीमा (नकली USD)
+Hạ mức có tác dụng ngay.|सीमा घटाना तुरंत लागू होता है।
+Nâng mức phải chờ # giờ rồi bấm lưu lại để xác nhận.|बढ़ाने के लिए # घंटे रुकें, फिर पुष्टि के लिए दोबारा सहेजें।
+Xác nhận nâng mức từ|बढ़ोतरी की पुष्टि इस समय से
+Lưu hạn mức|सीमाएँ सहेजें
+Tự khóa mua|मेरी खरीद लॉक करें
+Đã khóa thì không mở sớm được.|लॉक को पहले नहीं खोला जा सकता।
+# giờ|# घंटे
+# ngày|# दिन
+Vĩnh viễn|स्थायी
+Lịch sử đơn|ऑर्डर इतिहास
+Đơn|ऑर्डर
+Lúc|समय
+Gói chip|चिप पैक
+Chưa có đơn nào.|अभी कोई ऑर्डर नहीं।
+Yêu cầu hoàn|वापसी का अनुरोध
+Đã giao chip|चिप दे दी गईं
+Đang chờ thanh toán|भुगतान लंबित
+Đã hủy|रद्द
+Thanh toán lỗi|भुगतान विफल
+Đã hoàn|वापस किया गया
+(thu # chip)|(# चिप वापस ली गईं)
+Tài khoản này đang bị khóa mua.|इस खाते पर खरीद लॉक है।
+Bạn đã tự khóa mua vĩnh viễn.|आपने खरीद हमेशा के लिए लॉक की है।
+Bạn đang tự khóa mua đến|आपकी खरीद इस तारीख तक लॉक है
+Bạn đang tự khóa mua.|आपकी खरीद लॉक है।
+Đây là lần mua thêm trong ngày.|यह आज की एक और खरीद है।
+Bạn vẫn muốn mua?|फिर भी खरीदना है?
+Mô phỏng, không thu tiền.|सिमुलेशन है, कोई पैसा नहीं लिया जाता।
+Bạn nhận # chip.|आपको # चिप मिलेंगी।
+Chip không đổi ra tiền.|चिप को पैसे में नहीं बदला जा सकता।
+Khóa mua và không thể mở sớm.|खरीद लॉक होगी और पहले नहीं खुलेगी।
+Bạn chắc chứ?|क्या आप पक्के हैं?
+Đã giao chip vào ví (mô phỏng, không thu tiền).|चिप वॉलेट में जोड़ दी गईं (सिमुलेशन, कोई शुल्क नहीं)।
+Đơn đang chờ thanh toán giả lập, chưa cộng chip.|ऑर्डर नकली भुगतान के इंतज़ार में है; चिप अभी नहीं जुड़ीं।
+Đã hủy, không cộng chip.|रद्द; चिप नहीं जुड़ीं।
+Thanh toán giả lập bị lỗi, không cộng chip.|नकली भुगतान विफल; चिप नहीं जुड़ीं।
+Đơn này đã xử lý rồi.|यह ऑर्डर पहले ही निपट चुका है।
+Mức nâng sẽ chờ # giờ.|बढ़ोतरी # घंटे रुकेगी।
+Đã lưu hạn mức.|सीमाएँ सहेजी गईं।
+Đã khóa mua.|खरीद लॉक हो गई।
+Cửa hàng mô phỏng không nhận thông tin thanh toán hay dữ liệu lạ.|नकली दुकान भुगतान जानकारी या अनजान डेटा नहीं लेती।
+Thiếu khóa chống gửi trùng.|दोहरा भेजने से बचाने वाली कुंजी नहीं है।
+Khóa này đã dùng cho gói khác.|यह कुंजी किसी और पैक में लग चुकी है।
+Hãy xác nhận bạn từ # tuổi trước khi mua.|खरीदने से पहले पुष्टि करें कि आप # या अधिक के हैं।
+Gói này đang tạm ngừng.|यह पैक अभी उपलब्ध नहीं है।
+Gói này vượt hạn mức mua trong ngày của bạn.|यह पैक आपकी दैनिक सीमा से अधिक है।
+Gói này vượt hạn mức mua trong tháng của bạn.|यह पैक आपकी मासिक सीमा से अधिक है।
+Đây là lần mua thêm trong ngày, cần xác nhận lại.|आज की एक और खरीद की पुष्टि ज़रूरी है।
+Hạn mức không vượt # USD một ngày và # USD một tháng.|सीमाएँ प्रतिदिन # USD और प्रतिमाह # USD से अधिक नहीं हो सकतीं।
+Chọn thời gian khóa.|लॉक की अवधि चुनें।
+Dữ liệu không hợp lệ|अमान्य डेटा
+Không có đơn này.|ऐसा कोई ऑर्डर नहीं है।
+Ví đã quá lớn.|आपका वॉलेट बहुत बड़ा है।
+Ván của tôi: biên lai, tự kiểm, giới hạn chơi|मेरे दौर: रसीदें, खुद जाँच, खेल सीमाएँ
+Ảnh đại diện|अवतार
+Đổi ảnh đại diện|अवतार बदलें
+Chọn là đổi ngay. Người khác thấy ảnh này ở bảng xếp hạng.|चुनते ही बदल जाता है। दूसरे लोग यह चित्र रैंकिंग में देखते हैं।
+Trâu|भैंस
+Mèo|बिल्ली
+Chó|कुत्ता
+Thỏ|खरगोश
+Heo|सुअर
+Gà trống|मुर्गा
+Vịt đội nón|टोपी वाली बत्तख
+Ếch|मेंढक
+Voi|हाथी
+Khỉ|बंदर
+Cú mèo|उल्लू
+Rùa|कछुआ
+Máy nghĩ nước bị gián đoạn. Ván vẫn giữ nguyên, thử lại sau vài giây.|बॉट की चाल रुक गई। आपका दौर सुरक्षित है, कुछ सेकंड बाद फिर कोशिश करें।
+Đang có quá nhiều ván cùng lúc. Đợi vài giây rồi thử lại.|एक साथ बहुत सारे दौर चल रहे हैं। कुछ सेकंड रुककर फिर कोशिश करें।
+Máy đang nghĩ nước, đợi một chút.|बॉट सोच रहे हैं, कृपया रुकें।
+Máy chủ đang tắt.|सर्वर बंद हो रहा है।
+Máy|बॉट
+Máy #|बॉट #
+Máy # +#|बॉट # +#
+Mẻ Lưới Đầy dùng pháo lưới hải quân|भरा जाल नौसेना जाल तोप इस्तेमाल करता है
+bắn bọc lưới chì|सीसे के जाल कैप्सूल दागता है
+kỹ năng Sonar|कौशल: सोनार
+Lưới vét|घसीट जाल
+Đèn dụ|लुभावन दीप
+Long Cung dùng long pháo hoàng kim|ड्रैगन महल सुनहरी ड्रैगन तोप इस्तेमाल करता है
+bắn long châu và đinh ba|ड्रैगन मोती और त्रिशूल दागता है
+kỹ năng Trấn Hải|कौशल: सागर मुहर
+Lôi Long|गर्जन ड्रैगन
+Long Châu|ड्रैगन मोती
+Biển Băng dùng pháo băng hàn|बर्फ़ीला सागर पाला तोप इस्तेमाल करता है
+bắn lao băng|बर्फ़ के भाले दागता है
+kỹ năng Bão tuyết|कौशल: बर्फ़ीला तूफ़ान
+Mưa băng|बर्फ़ की बारिश
+Hố băng|बर्फ़ का छेद
+Sông Nước Miền Tây dùng súng lao sông nước|पश्चिमी नदियाँ नदी हार्पून बंदूक इस्तेमाल करती हैं
+bắn lao móc có dây|रस्सी वाले हार्पून दागता है
+kỹ năng Nước ròng|कौशल: भाटा
+Quăng chài|फेंक जाल
+Rải cám|चारा बिखेरें
+Vực Sâu dùng pháo plasma vực thẳm|अतल गहराई गहरे प्लाज़्मा तोप इस्तेमाल करती है
+bắn tia plasma|प्लाज़्मा किरणें दागता है
+kỹ năng Xung EMP|कौशल: EMP तरंग
+Tia diệt|विनाश किरण
+Hố xoáy|भँवर
+Pháo lưới hải quân|नौसेना जाल तोप
+Long pháo hoàng kim|सुनहरी ड्रैगन तोप
+Pháo băng hàn|पाला तोप
+Súng lao sông nước|नदी हार्पून बंदूक
+Pháo plasma vực thẳm|गहरे प्लाज़्मा तोप
+bắn bọc lưới chì.|सीसे के जाल कैप्सूल दागता है।
+Mỗi viên chỉ tính một con, hiệu ứng lan rộng chỉ là hình.|हर गोली केवल एक मछली पर गिनी जाती है; फैलते प्रभाव सिर्फ़ दृश्य हैं।
+Chạm hoặc giữ để bắn; phím mũi tên xoay súng, phím cách để bắn|दागने के लिए टैप करें या दबाए रखें; तीर कुंजियाँ तोप घुमाती हैं, स्पेस से गोली
+Kéo dải lưới tới luồng cá rồi thả tay|जाल पट्टी को झुंड तक खींचकर छोड़ें
+Sét đánh các cá hệ số cao nhất đang hiện.|बिजली स्क्रीन की सबसे कीमती मछलियों पर गिरती है।
+Chạm màn để giáng sét|बिजली गिराने के लिए स्क्रीन छुएँ
+Kéo vùng mưa băng tới đàn cá rồi thả tay|बर्फ़ बारिश को झुंड तक खींचकर छोड़ें
+Kéo miệng chài tới đàn cá rồi thả tay|जाल का मुँह झुंड तक खींचकर छोड़ें
+Kéo để ngắm tia từ nòng súng rồi thả tay|नली से किरण साधने के लिए खींचें और छोड़ें
+Vùng đánh chưa có cá, không tốn chip|उस जगह कोई मछली नहीं; चिप खर्च नहीं हुई
+một dải lưới quét ngang cả màn.|एक जाल पट्टी पूरी स्क्रीन पर झाड़ू लगाती है।
+sét đánh các con hệ số cao nhất đang hiện.|बिजली स्क्रीन की सबसे कीमती मछलियों पर गिरती है।
+mưa lao băng trong một vòng tròn.|एक घेरे में बर्फ़ भालों की बारिश।
+quăng chài chụp một vòng rộng.|फेंक जाल बड़े घेरे को ढकता है।
+tia plasma xuyên thẳng từ nòng súng.|प्लाज़्मा किरण नली से सीधी चीरती है।
+thả đèn gọi thêm đàn cá và dụ cá tụ quanh đèn|दीप उतारता है जो और मछलियाँ बुलाकर पास जमा करता है
+hút cá đang bơi về một chỗ (trừ con rồng dài)|तैरती मछलियों को एक जगह खींचता है (लंबे ड्रैगन को छोड़कर)
+phá hố băng cho đàn cá ùa lên|बर्फ़ में छेद करता है ताकि मछलियाँ ऊपर आएँ
+rải cám gọi thêm đàn cá|चारा बिखेरकर और मछलियाँ बुलाता है
+Bấm nút|बटन दबाएँ
+kéo tới chỗ muốn rồi thả tay.|जगह तक खींचकर छोड़ें।
+Bấm nút rồi chạm màn.|बटन दबाएँ, फिर स्क्रीन छुएँ।
+Mỗi con trúng tính là một viên cùng mức đạn|हर लगी मछली उसी दाँव की एक गोली गिनी जाती है
+tối đa # con; số chip trừ hiện trên màn trước khi thả.|अधिकतम # मछली; छोड़ने से पहले चिप खर्च दिखता है।
+Hồi # giây.|# सेकंड का कूलडाउन।
+cá đứng yên # giây|मछलियाँ # सेकंड रुक जाती हैं
+cá bơi chậm lại # giây|मछलियाँ # सेकंड धीमी तैरती हैं
+hồi # giây.|# सेकंड का कूलडाउन।
+Kỹ năng không đổi tỉ lệ bắt|कौशल पकड़ने की संभावना नहीं बदलते
+mỗi viên trúng cá luôn trả về lý thuyết #%.|हर लगी गोली पर सैद्धांतिक वापसी हमेशा #% है।
+mỗi viên trúng cá luôn trả về lý thuyết từ #% đến #% tùy loài.|हर लगी गोली पर सैद्धांतिक वापसी प्रजाति के अनुसार हमेशा #% से #% है।
+Tỉ lệ bắt mỗi viên trúng của từng loài ghi dưới tên loài ở trên; bắt được thì nhận mức đạn nhân hệ số.|हर प्रजाति की प्रति गोली पकड़ संभावना ऊपर नाम के नीचे है; पकड़ने पर दाँव गुणा गुणक मिलता है।
+Trả về lý thuyết trên mỗi viên trúng cá từ #% đến #% tùy loài|हर लगी गोली पर सैद्धांतिक वापसी प्रजाति के अनुसार #% से #%
+Trả về lý thuyết trên mỗi viên trúng cá #%|हर लगी गोली पर सैद्धांतिक वापसी #%
+không phụ thuộc người chơi hay các viên trước.|खिलाड़ी या पिछली गोलियों पर निर्भर नहीं।
+# viên|# गोलियाँ
+bắn #|दागीं #
+bắt #%|पकड़ #%
+Thắng|जीत
+Bánh xe # ô|# खानों वाला पहिया
+Đặt nhịp #|दाँव चरण #
+Kết quả|नतीजा
+Các bước của ván|दौर के चरण
+Mỗi ván|प्रति दौर
+Mỗi thẻ|प्रति कार्ड
+giữ tối ưu|सबसे अच्छा रखने पर
+GIỮ|रखें
+Hệ số theo từng lần nổ liên tiếp|लगातार हर धमाके का गुणक
+sau đó giữ x#.|उसके बाद x# रहता है।
+Mức Dễ|आसान स्तर
+Mức Vừa|मध्यम स्तर
+Mức Khó|कठिन स्तर
+Mức Cực khó|अति कठिन स्तर
+mỗi tầng # ô|हर मंज़िल पर # खाने
+# ô bẫy.|# जाल वाले खाने।
+MINH HỌA|चित्रण
+Cảnh dựng sẵn|सजाया हुआ दृश्य
+không phải kết quả thật|असली नतीजा नहीं
+Chưa lưu được|अभी सहेजा नहीं गया
+Mất kết nối.|कनेक्शन टूट गया।
+Nếu ván đã được tính|अगर दौर गिना जा चुका है
+số chip sẽ tự cập nhật khi có mạng lại.|कनेक्शन लौटने पर चिप अपने-आप अपडेट होंगी।
+Xóa hẳn tài khoản này?|यह खाता हमेशा के लिए हटाएँ?
+Không lấy lại được.|वापस नहीं मिलेगा।
+Còn ván đang dở|एक दौर अभी जारी है
+chơi nốt đã.|पहले उसे पूरा करें।
+Cửa hoặc mức đặt không hợp lệ.|दाँव की जगह या रकम अमान्य है।
+Nước đi không hợp lệ.|अमान्य चाल।
+Tỉ lệ trả vừa đổi.|भुगतान दर अभी बदली है।
+Đóng trò rồi mở lại để xem mức mới.|नए मान देखने के लिए खेल बंद करके दोबारा खोलें।
+Số chip sai|चिप संख्या गलत है
+Nổ hũ vừa đổi.|जैकपॉट सेटिंग अभी बदली है।
+đóng trò rồi mở lại.|खेल बंद करके दोबारा खोलें।
+Đóng trò rồi mở lại.|खेल बंद करके दोबारा खोलें।
+Loạt đạn không hợp lệ.|अमान्य गोलीबारी।
+Giá pháo vừa đổi.|तोप की कीमत अभी बदली है।
+Thiếu mã ván.|दौर ID नहीं है।
+Trò này chưa chạy ở máy chủ.|यह खेल अभी सर्वर पर नहीं चलता।
+Mã trong hình đã hết hạn.|चित्र कोड की समय-सीमा खत्म हो गई।
+Nhập mã mới nhé.|नया कोड डालें।
+Mã trong hình chưa đúng.|चित्र कोड गलत है।
+Số điện thoại chưa đúng.|फ़ोन नंबर गलत है।
+Nhập số di động Việt Nam|वियतनाम का मोबाइल नंबर डालें
+ví dụ # # #.|उदाहरण # # #।
+Mỗi người giữ tối đa # hợp đồng # cùng lúc.|हर व्यक्ति एक साथ अधिकतम # अनुबंध # रख सकता है।
+Không có gói này.|ऐसा कोई पैकेज नहीं है।
+Không tự giới thiệu chính mình được.|आप खुद को रेफ़र नहीं कर सकते।
+Không có bộ mã này.|ऐसा कोई कोड सेट नहीं है।
+Hạn mã không hợp lệ hoặc dài hơn hạn của bộ.|कोड की अवधि अमान्य है या सेट से लंबी है।
+Bộ này chỉ còn # mã.|इस सेट में केवल # कोड बचे हैं।
+Ngày bắt đầu phải trước ngày kết thúc.|शुरू की तारीख अंत से पहले होनी चाहिए।
+Chọn khoảng tối đa # năm.|अधिकतम # वर्ष चुनें।
+Ngày không hợp lệ.|अमान्य तारीख।
+Bạn không được tạo mã trong bộ này.|आप इस सेट में कोड नहीं बना सकते।
+Bạn còn tạo được # mã trong bộ này.|आप इस सेट में अभी # कोड बना सकते हैं।
+Bạn không có mã này.|यह कोड आपका नहीं है।
+Quản trị đã khóa mã này.|प्रबंधक ने यह कोड लॉक किया है।
+Không có mã này.|ऐसा कोई कोड नहीं है।
+Số mã là số nguyên từ # đến #.|कोड संख्या # से # के बीच पूर्ण संख्या हो।
+Không có bàn này|ऐसी कोई मेज़ नहीं है
+Bạn đang mở quá nhiều bàn Live.|आपने बहुत सारी Live मेज़ें खोली हैं।
+Bàn Live đang đầy|Live मेज़ भर गई है
+thử lại sau.|बाद में कोशिश करें।
+Bạn vừa đổi tài khoản ở tab khác.|आपने दूसरे टैब में खाता बदल लिया है।
+Số chip không hợp lệ.|अमान्य चिप संख्या।
+Thiếu mã lệnh.|कमांड ID नहीं है।
+Đóng bàn rồi mở lại|मेज़ बंद करके दोबारा खोलें
+hoặc đợi ván sau.|या अगले दौर का इंतज़ार करें।
+Cửa hoặc số chip không hợp lệ.|दाँव की जगह या चिप संख्या अमान्य।
+Đặt quá nhiều lần trong một ván.|एक दौर में बहुत ज़्यादा दाँव।
+Mỗi ván đặt tối đa # chip.|प्रति दौर अधिकतम दाँव # चिप है।
+Ví chỉ còn # chip.|वॉलेट में केवल # चिप हैं।
+Ví ở bàn đã quá lớn.|मेज़ का वॉलेट बहुत बड़ा है।
+Khuyến mãi này không còn nữa|यह ऑफ़र अब उपलब्ध नहीं
+Máy chủ đang bận|सर्वर व्यस्त है
+đợi vài giây rồi thử lại.|कुछ सेकंड रुककर फिर कोशिश करें।
+Thử quá nhiều lần.|बहुत ज़्यादा प्रयास।
+Đợi # phút rồi thử lại.|# मिनट रुककर फिर कोशिश करें।
+Không có người chơi này|ऐसा कोई खिलाड़ी नहीं है
+Không có quyền|अनुमति नहीं
+Đại lý|एजेंट
+Súng và đạn|तोपें और गोलियाँ
+Chẵn #|सम #
+Lẻ #|विषम #
+# đỏ #|# लाल #
+# trắng #|# सफ़ेद #
+# cột|# रील
+hệ số nhân #|गुणक #
+(làm tròn)|(पूर्णांकित)
+Lượt đầu|पहला दौर
+Tự quay|ऑटो स्पिन
+Số lượt|चक्करों की संख्या
+Lỗ tối đa (chip)|अधिकतम हार (चिप)
+Không giới hạn|कोई सीमा नहीं
+Dừng khi vào vòng thưởng|बोनस राउंड पर रोकें
+Dừng khi thắng lớn (từ # lần mức đặt)|बड़ी जीत पर रोकें (दाँव का # गुना या अधिक)
+Bắt đầu tự quay|ऑटो स्पिन शुरू करें
+Dừng tự quay: đã vào vòng thưởng.|ऑटो स्पिन रुका: बोनस राउंड आ गया।
+Tạm dừng tự quay: đang chờ lưu lên máy chủ.|ऑटो स्पिन थमा: सर्वर पर सेव होने का इंतज़ार।
+Dừng tự quay: thắng lớn.|ऑटो स्पिन रुका: बड़ी जीत।
+Dừng tự quay: chạm mức lỗ đã chọn.|ऑटो स्पिन रुका: चुनी हुई हार सीमा पूरी।
+Đàn cá xếp hình!|मछलियों की आकृति!
+Số viên|गोलियों की संख्या
+Dừng khi số dư còn|बैलेंस इतना रहने पर रोकें
+Để # là không dừng theo số dư.|बैलेंस पर न रोकने के लिए # रहने दें।
+Bắn|दागें
+Số dư đã tới mức dừng, tự bắn đã tắt|बैलेंस रोक सीमा पर पहुँचा, ऑटो फ़ायर बंद
+: chọn số viên (mặc định #) và mức số dư để dừng, mỗi viên vẫn trừ chip như thường.|: गोलियों की संख्या (डिफ़ॉल्ट #) और रुकने का बैलेंस चुनें; हर गोली पर पहले जैसी चिप लगती है।
+Nạp, rút, VIP (giả lập)|जमा, निकासी, VIP (सिमुलेशन)
+Nạp, rút và VIP|जमा, निकासी और VIP
+GIẢ LẬP, KHÔNG CÓ TIỀN THẬT.|सिमुलेशन है, कोई असली पैसा नहीं।
+Đừng chuyển tiền thật, đừng nhập số tài khoản hay mã thẻ thật.|असली पैसा न भेजें, असली खाता संख्या या कार्ड कोड न डालें।
+Rút cũng là giả lập: không có tiền nào được chuyển.|निकासी भी सिमुलेशन है: कोई पैसा नहीं भेजा जाता।
+Tiếp tục|जारी रखें
+Nạp|जमा
+Rút|निकासी
+Hạng VIP|VIP स्तर
+Ngân hàng giả lập|सिमुलेटेड बैंक
+Thẻ cào giả lập|सिमुलेटेड स्क्रैच कार्ड
+Chưa có hạng|अभी कोई स्तर नहीं
+Kim cương|हीरा
+Ngân hàng|बैंक
+Số tài khoản giả|नकली खाता संख्या
+Nội dung chuyển khoản|ट्रांसफ़र नोट
+Chép|कॉपी
+Đã chép.|कॉपी हो गया।
+Đã bôi đen, hãy tự chép.|चुन लिया गया, कृपया खुद कॉपी करें।
+Ghi đúng nội dung, không thêm chữ nào khác.|यही नोट लिखें, कुछ और न जोड़ें।
+Bỏ dấu thì tên của bạn trùng với tên khác. Hãy chép đúng cả dấu. Nội dung không dấu sẽ được xem tay.|मात्राचिह्न हटाने पर आपका नाम किसी और नाम जैसा हो जाता है। चिह्नों सहित ठीक-ठीक कॉपी करें। बिना चिह्न वाले नोट हाथ से जाँचे जाएँगे।
+Chưa có tài khoản nhận nào đang bật.|कोई प्राप्ति खाता चालू नहीं है।
+# USD|# USD
+Mỗi lần từ # đến # USD giả lập|हर बार # से # सिमुलेटेड USD तक
+Mở app ngân hàng giả lập|सिमुलेटेड बैंक ऐप खोलें
+Mã thẻ cào giả lập|सिमुलेटेड स्क्रैच कार्ड कोड
+Mã do quản trị bản DEV tạo, dùng một lần.|कोड DEV एडमिन बनाता है, एक बार ही चलता है।
+Đừng nhập mã thẻ thật.|असली कार्ड कोड न डालें।
+Nạp thẻ giả lập|सिमुलेटेड कार्ड भुनाएँ
+Tính chung với cửa hàng chip.|चिप दुकान के साथ जोड़कर गिना जाता है।
+Đặt hạn mức hoặc tự khóa mua|सीमा तय करें या खरीद लॉक करें
+Cần giúp về giao dịch|लेन-देन में मदद लें
+Giao dịch nạp|जमा लेन-देन
+Chưa có giao dịch nào.|अभी कोई लेन-देन नहीं।
+Tài khoản nhận giả|नकली प्राप्ति खाता
+Số chip muốn rút|निकालने के लिए चिप
+Rút ít nhất # chip.|कम से कम # चिप निकालें।
+Hôm nay đã rút # / # chip|आज निकाले गए: # / # चिप
+Chip được giữ lại ngay khi gửi lệnh.|अनुरोध भेजते ही चिप रोक लिए जाते हैं।
+Bạn hủy được khi lệnh chưa duyệt.|मंज़ूरी से पहले आप रद्द कर सकते हैं।
+Gửi lệnh rút giả lập|सिमुलेटेड निकासी भेजें
+Lệnh rút|निकासी अनुरोध
+Chưa có lệnh rút nào.|अभी कोई निकासी अनुरोध नहीं।
+Hủy lệnh|अनुरोध रद्द करें
+Rút giả lập, không có tiền nào được chuyển.|सिमुलेटेड निकासी, कोई पैसा नहीं भेजा जाता।
+Giữ lại # chip.|# चिप रोके जाएँगे।
+Đã gửi lệnh rút, chip đang được giữ.|निकासी अनुरोध भेजा गया, चिप रोके गए हैं।
+Đã hủy, chip đã về ví.|रद्द किया गया, चिप बटुए में लौट आए।
+Tổng nạp giả lập|कुल सिमुलेटेड जमा
+Bạn đã có nhân viên phụ trách riêng.|आपके लिए अलग खाता प्रबंधक है।
+Vào bàn riêng Rồng Hổ|निजी ड्रैगन टाइगर मेज़ पर जाएँ
+Từ # USD giả lập|# सिमुलेटेड USD से
+Huy hiệu|बैज
+Hỗ trợ ưu tiên|प्राथमिकता सहायता
+Bàn riêng|निजी मेज़
+Nhân viên phụ trách|खाता प्रबंधक
+Hạng không đổi tỉ lệ trả, không tặng chip và không nới hạn mức.|स्तर से भुगतान दर नहीं बदलती, चिप नहीं मिलते और सीमा नहीं बढ़ती।
+Mọi hạng đều tự đặt được hạn mức nạp và tự khóa.|हर स्तर पर जमा सीमा तय और खुद को लॉक कर सकते हैं।
+Thẻ này bạn đã nạp rồi.|आप यह कार्ड पहले ही भुना चुके हैं।
+Đã cộng chip vào ví (giả lập).|चिप बटुए में जुड़ गए (सिमुलेशन)।
+Đã nhận thẻ, đang chờ cộng chip.|कार्ड मिल गया, चिप जुड़ना बाकी है।
+Chờ cộng chip|चिप जुड़ना बाकी
+Cần xem tay|हाथ से जाँच ज़रूरी
+Đã cộng chip|चिप जुड़ गए
+Từ chối|अस्वीकृत
+Chờ duyệt, đang giữ chip|मंज़ूरी बाकी, चिप रोके हुए
+Đã duyệt (giả lập)|मंज़ूर (सिमुलेशन)
+Từ chối, đã trả chip|अस्वीकृत, चिप लौटाए गए
+Đã hủy, đã trả chip|रद्द, चिप लौटाए गए
+Thiếu nội dung chuyển khoản.|ट्रांसफ़र नोट नहीं है।
+Không có tài khoản nào khớp nội dung.|नोट से कोई खाता मेल नहीं खाता।
+Nội dung khớp nhiều tài khoản.|नोट कई खातों से मेल खाता है।
+Tài khoản nhận đang tắt.|प्राप्ति खाता बंद है।
+Số tiền ngoài mức cho phép một lần.|राशि एक बार की अनुमत सीमा से बाहर है।
+Tài khoản người chơi đang bị khóa.|खिलाड़ी का खाता लॉक है।
+Người chơi chưa xác nhận từ # tuổi.|खिलाड़ी ने # वर्ष या अधिक होने की पुष्टि नहीं की।
+Người chơi đang tự khóa mua.|खिलाड़ी ने अपनी खरीद लॉक की है।
+Bạn đã tự khóa đặt cược tới #:#:# #/#/#.|आपने #:#:# #/#/# तक अपनी बाज़ी लॉक की है।
+Vượt giới hạn mỗi ván bạn đã đặt: # chip.|आपकी तय प्रति राउंड सीमा पार: # चिप।
+Vượt giới hạn cược trong ngày bạn đã đặt: # chip, hôm nay đã cược #.|आपकी तय दैनिक दाँव सीमा पार: # चिप, आज के दाँव: #।
+Bạn đã chơi đủ # phút bạn đặt cho hôm nay.|आज के लिए तय # मिनट आप खेल चुके हैं।
+Số chip mua trong ngày đã lớn, đơn chờ nhân viên giao.|आज खरीदे चिप बहुत हैं; यह ऑर्डर स्टाफ़ देगा।
+Số chip nạp trong ngày đã lớn, cần người xem tay.|आज जमा चिप बहुत हैं; हाथ से जाँच ज़रूरी।
+Người chơi đang tự khóa đặt cược.|खिलाड़ी ने अपनी बाज़ी लॉक की है।
+Bạn đang tự khóa đặt cược nên không mua được.|आपने अपनी बाज़ी लॉक की है, इसलिए खरीद नहीं सकते।
+Bạn đang tự khóa đặt cược nên không nạp được. Rút vẫn được.|आपने अपनी बाज़ी लॉक की है, इसलिए जमा नहीं कर सकते। निकासी हो सकती है।
+Vượt hạn mức trong ngày của người chơi.|खिलाड़ी की दैनिक सीमा पार।
+Vượt hạn mức trong tháng của người chơi.|खिलाड़ी की मासिक सीमा पार।
+Trang này chỉ tạo giao dịch thử trong bản DEV, không nối với ngân hàng nào.|यह पेज केवल DEV संस्करण में परीक्षण लेन-देन बनाता है, किसी बैंक से जुड़ा नहीं।
+Tài khoản nhận|प्राप्ति खाता
+Số tiền (USD giả lập)|राशि (सिमुलेटेड USD)
+Chuyển|भेजें
+Sao kê giả lập|सिमुलेटेड स्टेटमेंट
+Đã chuyển|भेजा गया
+Nhận từ lệnh rút|निकासी से प्राप्त
+Đã chuyển (giả lập).|भेजा गया (सिमुलेशन)।
+Trang giả lập không nhận thông tin thanh toán hay dữ liệu lạ.|सिमुलेटेड पेज भुगतान जानकारी या अनजान डेटा नहीं लेते।
+Số tiền từ # đến # USD giả lập.|राशि # से # सिमुलेटेड USD हो।
+Nội dung tối đa # ký tự.|नोट अधिकतम # अक्षर का हो।
+Khóa này đã dùng cho lệnh khác, không áp dụng.|यह कुंजी दूसरे अनुरोध में लग चुकी है; कुछ लागू नहीं हुआ।
+Chỉ nhận mã thẻ cào giả lập có tiền tố GIA-.|केवल GIA- से शुरू होने वाले सिमुलेटेड कार्ड कोड मान्य हैं।
+Mã thẻ giả lập không đúng hoặc đã dùng.|सिमुलेटेड कार्ड कोड गलत है या इस्तेमाल हो चुका।
+Chọn tài khoản nhận giả.|नकली प्राप्ति खाता चुनें।
+Hãy xác nhận bạn từ # tuổi trước.|पहले पुष्टि करें कि आप # वर्ष या अधिक के हैं।
+Không có lệnh rút này.|ऐसा कोई निकासी अनुरोध नहीं।
+Không có giao dịch này.|ऐसा कोई लेन-देन नहीं।
+Không có tài khoản nhận này.|ऐसा कोई प्राप्ति खाता नहीं।
+Lệnh rút này đã xử lý rồi.|यह निकासी पहले ही निपटाई जा चुकी है।
+Mỗi ngày rút tối đa # chip.|आप दिन में अधिकतम # चिप निकाल सकते हैं।
+Bàn riêng Rồng Hổ|निजी ड्रैगन टाइगर मेज़
+Cùng luật, cùng tỉ lệ trả và cùng cách rút kết quả với bàn Rồng Hổ chung.|सार्वजनिक ड्रैगन टाइगर मेज़ जैसे ही नियम, भुगतान और नतीजा निकालने का तरीका।
+Bàn riêng mở từ hạng Vàng.|निजी मेज़ स्वर्ण स्तर से खुलती है।
+Bàn Rồng Hổ chung có cùng luật và tỉ lệ trả.|सार्वजनिक ड्रैगन टाइगर मेज़ पर वही नियम और भुगतान हैं।
+Mở kết quả|नतीजा खुल रहा है
+Xóa cược|दाँव हटाएँ
+Số chip mang vào bàn|मेज़ पर लाने के लिए चिप
+Mang chip vào|चिप लाएँ
+Đã mang chip vào bàn.|चिप मेज़ पर आ गए।
+Đã mang chip về ví.|चिप बटुए में लौट आए।
+‹ Nạp, rút và VIP|‹ जमा, निकासी और VIP
+Khi rút, # chip đổi # USD giả lập.|निकासी पर # चिप = # सिमुलेटेड USD।
+(đã ẩn)|(छिपा हुआ)
+Số tiền quá nhỏ, chưa đổi được chip nào.|राशि बहुत कम है, एक चिप भी नहीं बनता।
+Nội dung có dãy số dài giống số tài khoản hay số điện thoại. Hãy xóa dãy số đó, chỉ ghi tên tài khoản.|नोट में खाता या फ़ोन नंबर जैसा लंबा अंक-क्रम है। उसे हटाएँ और केवल खाते का नाम लिखें।
+Tài khoản còn lệnh rút giả lập đang chờ. Hủy lệnh đó trong trang Nạp, rút và VIP rồi xóa.|इस खाते में सिमुलेटेड निकासी लंबित है। जमा, निकासी और VIP पेज पर उसे रद्द करें, फिर हटाएँ।
+Bấm Quên mật khẩu ở sảnh.|लॉबी में "पासवर्ड भूल गए" दबाएँ।
+Dùng mã khôi phục được cấp lúc tạo tài khoản, hoặc gửi yêu cầu để người quản lý duyệt.|खाता बनाते समय मिला रिकवरी कोड इस्तेमाल करें, या प्रबंधक की मंज़ूरी के लिए अनुरोध भेजें।
+Quên mật khẩu?|पासवर्ड भूल गए?
+Có yêu cầu đặt lại mật khẩu tài khoản của bạn.|आपके खाते का पासवर्ड रीसेट करने का अनुरोध आया है।
+Xem ngay|अभी देखें
+Tạo xong sẽ hiện mã khôi phục một lần: chép lại để dùng khi quên mật khẩu.|खाता बनने के बाद रिकवरी कोड एक ही बार दिखेगा: पासवर्ड भूलने पर काम आएगा, इसे लिख लें।
+Đua Thú|पशु दौड़
+Báo Đốm|धब्बेदार तेंदुआ
+Ngựa Ô|काला घोड़ा
+Sói Xám|धूसर भेड़िया
+Hươu Sừng|सींग वाला हिरन
+Hổ Vằn|धारीदार बाघ
+Bò Tót|लड़ाकू सांड
+Đặt thêm hoặc bấm Đua|और लगाएँ या दौड़ दबाएँ
+Đua (#)|दौड़ (#)
+Đua nhanh|तेज़ दौड़
+Đang đua|दौड़ जारी
+Đường đua|दौड़ पथ
+Về nhất|विजेता
+Sáu con đua, chọn con về nhất; đặt được nhiều con.|छह पशु दौड़ते हैं; विजेता चुनें, कई पर दाँव लगा सकते हैं।
+Hệ số là số chip nhận lại khi con đó về nhất, gồm cả tiền đặt.|गुणक वह चिप है जो उस पशु के जीतने पर लौटती है, दाँव सहित।
+Thứ hạng được chốt lúc bấm Đua, đường đua chỉ diễn lại.|दौड़ दबाते ही क्रम तय हो जाता है; पथ उसे केवल दिखाता है।
+Tổng trả về lý thuyết từ #% đến #% tùy con.|सैद्धांतिक कुल वापसी पशु के अनुसार #% से #% तक।
+Liêng|लिएंग
+Úp|फ़ोल्ड
+Theo gà|कॉल
+Tố|रेज़
+Theo gà #|कॉल #
+Tố #|रेज़ #
+Gà #|पॉट #
+Ba lá đấu ba máy|तीन पत्ते, तीन बॉट के ख़िलाफ़
+Đến lượt bạn: úp, theo hay tố|आपकी बारी: फ़ोल्ड, कॉल या रेज़
+Bạn úp bài|आपने फ़ोल्ड किया
+Máy thắng ván|बॉट ने बाज़ी जीती
+Bạn thắng ván|आपने बाज़ी जीती
+Sáp|तीन एक जैसे
+Ảnh|चित्र पत्ते
+Bạn và ba máy mỗi bên ba lá. Đặt gà một mức, xem bài rồi chọn úp, theo (thêm # mức) hoặc tố (thêm # mức).|आपको और तीन बॉट को तीन-तीन पत्ते मिलते हैं। एक दाँव पॉट में डालें, पत्ते देखें, फिर फ़ोल्ड, कॉल (# दाँव और) या रेज़ (# दाँव और) चुनें।
+Sáp (ba lá cùng số) lớn nhất, rồi Liêng (ba lá liên tiếp, Q K A lớn nhất, A # # nhỏ nhất), rồi Ảnh (ba lá J, Q, K), cuối cùng tính điểm hàng đơn vị.|तीन एक जैसे सबसे बड़े, फिर लिएंग (लगातार तीन पत्ते, Q K A सबसे बड़ा, A # # सबसे छोटा), फिर तीन चित्र पत्ते (J, Q, K), अन्यथा कुल अंकों का इकाई अंक।
+Bằng nhau thì so lá to nhất, rồi chất: cơ, rô, chuồn, bích.|बराबरी पर सबसे बड़ा पत्ता, फिर रंग: पान, ईंट, चिड़ी, हुकुम।
+Máy theo thì góp bằng bạn, máy úp mất phần gà. Máy chỉ nhìn bài của nó và nước của bạn.|कॉल करने वाला बॉट आपके बराबर डालता है; फ़ोल्ड करने वाला अपना हिस्सा खो देता है। बॉट केवल अपने पत्ते और आपकी चाल देखता है।
+Người thắng nhận #% cả gà, làm tròn xuống.|विजेता को पॉट का #% मिलता है, नीचे की ओर पूर्णांक।
+Chip/giây|चिप/सेकंड
+Không tạo được mã riêng cho người này: không thuộc nhánh của bạn hoặc không đủ điều kiện nhận mã.|इस व्यक्ति के लिए निजी कोड नहीं बन सका: वह आपकी शाखा में नहीं है या कोड पाने के योग्य नहीं है।
+Người này đang tự khóa đặt cược, không gán mã khuyến mãi riêng được.|इस व्यक्ति ने अपनी बाज़ी लॉक की है, इसलिए निजी प्रोमो कोड नहीं दिया जा सकता।
+Kết quả trước không ảnh hưởng ván sau|पिछले नतीजे अगले दौर पर असर नहीं डालते
+Mỗi ván bốc ngẫu nhiên, không theo ván trước.|हर दौर यादृच्छिक है और पिछले दौर पर निर्भर नहीं करता।
+Dòng trúng cần từ # hình giống nhau, liền từ cột #.|जीतने वाली लाइन में # या अधिक समान चिह्न चाहिए, रील # से लगातार।
+Đủ # hình giống nhau ở ô bất kỳ là trúng.|कहीं भी # समान चिह्न आने पर जीत।
+Hình trúng nổ, hình trên rơi xuống, hình mới bù vào.|जीतने वाले चिह्न फूटते हैं, ऊपर वाले गिरते हैं, नए चिह्न जगह भरते हैं।
+Trúng nối tiếp: hệ số x#, x#, x#, x#, rồi giữ x#.|लगातार जीत: गुणक x#, x#, x#, x#, फिर x# पर बना रहता है।
+Hình giống nhau ở cột #, # và # là trúng.|रील #, # और # पर समान चिह्न आने पर जीत।
+Huy hiệu x# tính là # ô, x# tính là # ô.|x# बैज # खानों के बराबर है, x# बैज # खानों के।
+Cục vàng không tính dòng; đủ # cục thì vào Giữ Vàng.|डले लाइनों पर नहीं गिने जाते; # डले होने पर "सोना थामें" शुरू होता है।
+Rồng phủ kín cột và thay mọi hình trừ Ngọc rồng.|ड्रैगन पूरी रील भर देता है और ड्रैगन मोती को छोड़ हर चिह्न की जगह लेता है।
+Kẹo sao không tính hình trúng, chỉ cộng vào hệ số.|तारा टॉफ़ी जीतने वाला चिह्न नहीं है, यह सिर्फ़ गुणक में जुड़ती है।
+Khi có trúng, chip nhân với tổng số trên Kẹo sao.|जीत होने पर चिप तारा टॉफ़ियों की संख्याओं के जोड़ से गुणा होती हैं।
+Cam kết ván này|इस दौर की प्रतिबद्धता
+Đang lấy cam kết…|प्रतिबद्धता ली जा रही है…
+Chưa lấy được cam kết. Vẫn đặt được, biên lai sẽ ghi bạn chưa nhận cam kết.|प्रतिबद्धता नहीं मिल सकी। आप फिर भी दाँव लगा सकते हैं; रसीद में लिखा होगा कि आपको यह नहीं मिली थी।
+Máy chủ đã khóa hạt của ván bằng mã này trước khi bạn đặt.|आपके दाँव लगाने से पहले सर्वर ने इस कोड से दौर का सीड लॉक कर दिया था।
+Xem biên lai|रसीदें देखें
+Tài khoản này đã bị xóa.|यह खाता हटा दिया गया है।
+Mỗi ván Liêng đặt tối đa # chip, mà tố là # lần mức, nên mức cao nhất là # chip.|लिएंग में प्रति दौर अधिकतम दाँव # चिप है और रेज़ दाँव का # गुना होता है, इसलिए सबसे बड़ा दाँव # चिप है।
+Liêng cần ít nhất # lần mức để còn theo được: # chip.|लिएंग में कॉल कर पाने के लिए दाँव का कम से कम # गुना चाहिए: # चिप।
+Chọn mức nhỏ hơn.|छोटा दाँव चुनें।
+Phải có ít nhất # lần mức mới chia bài, để còn theo được. Mức cao nhất # chip.|पत्ते बाँटने के लिए दाँव का कम से कम # गुना चाहिए, ताकि आप कॉल कर सकें। सबसे बड़ा दाँव # चिप है।
+Trò này cần # lần mức mới chơi tiếp được.|इस खेल में आगे खेलने के लिए दाँव का # गुना चाहिए।
+Mở trang Ván của tôi ở sảnh (/toi) để đặt giới hạn cược, giới hạn thời gian chơi hoặc tự khóa đặt cược.|लॉबी में "मेरे दौर" पेज (/toi) खोलकर दाँव सीमा, खेलने के समय की सीमा तय करें या अपनी बाज़ी लॉक करें।
+Giới hạn chơi|खेल सीमाएँ
+Hôm nay bạn đã chơi # giờ.|आज आप # घंटे खेल चुके हैं।
+Hôm nay bạn đã chơi # giờ # phút.|आज आप # घंटे # मिनट खेल चुके हैं।
+Còn cược chưa mở thì chip ở lại bàn, lấy về bằng nút Mang về ví ở sảnh.|अगर कोई दाँव अभी खुला नहीं है, तो चिप टेबल पर ही रहती हैं। लॉबी में "चिप बटुए में लौटाएँ" बटन से उन्हें वापस लें।
+Tỉ lệ trả công khai|सार्वजनिक वापसी दर
+Tỉ lệ trả là trung bình dài hạn của rất nhiều ván, không phải lời hứa cho ván sắp tới.|वापसी दर बहुत सारे दौरों का लंबी अवधि का औसत है, अगले दौर का वादा नहीं।
+Ván sau không bù cho ván trước.|बाद के दौर पिछले दौरों की भरपाई नहीं करते।
+Cách đọc các con số|इन आँकड़ों को कैसे पढ़ें
+Đang công bố|घोषित दर
+mức tính bằng công thức từ luật và bảng trả của trò, áp dụng như nhau cho mọi người.|खेल के नियमों और भुगतान तालिका से सूत्र द्वारा निकाली गई, सबके लिए एक जैसी।
+Trò có nhiều cửa thì ghi mức thấp nhất và cao nhất.|कई दाँव वाले खेलों में सबसे कम और सबसे ज़्यादा दर दिखती है।
+Đo được|मापी गई दर
+tổng chip trả chia tổng chip đặt của các ván đã xong trong # ngày gần nhất, kể từ lần đổi tỉ lệ gần nhất.|पिछले # दिनों के पूरे हुए दौरों में लौटाई गई कुल चिप ÷ लगाई गई कुल चिप, पिछले दर बदलाव के बाद से।
+Khoảng sai số #%|#% त्रुटि सीमा
+tính từ độ chênh thật giữa các ván.|दौरों के बीच के असली अंतर से निकाली गई।
+Khoảng rộng nghĩa là số đo còn dao động nhiều.|चौड़ी सीमा का मतलब है कि माप अभी काफ़ी बदल रहा है।
+Trò có giải lớn hiếm gặp thì sai số thật có thể rộng hơn.|दुर्लभ बड़े इनाम वाले खेलों में असली त्रुटि और ज़्यादा हो सकती है।
+Cứ khoảng # trò thì có # trò mà tỉ lệ thật nằm ngoài khoảng, chỉ do ngẫu nhiên.|लगभग हर # खेलों में से # की असली दर केवल संयोग से सीमा के बाहर होती है।
+Đo được cao hay thấp không cho biết ván tới thắng hay thua.|माप ज़्यादा हो या कम, इससे पता नहीं चलता कि अगला दौर जीतेंगे या हारेंगे।
+Số ván làm tròn xuống hàng trăm.|दौरों की संख्या नीचे की ओर सैकड़े तक पूर्णांकित है।
+Không tính tài khoản máy, tài khoản thử và ván bị ép kết quả.|बॉट खाते, परीक्षण खाते और तय नतीजे वाले दौर नहीं गिने जाते।
+Ở Casino Live, mỗi ván của bàn tính là một ván.|लाइव कसीनो में मेज़ का हर दौर एक दौर गिना जाता है।
+Số liệu lúc|आँकड़ों का समय
+Tìm trò|खेल खोजें
+Không tìm thấy trò nào.|कोई खेल नहीं मिला।
+Chưa đủ ván để công bố|प्रकाशित करने लायक दौर अभी नहीं हुए
+Chưa đủ người chơi để công bố|प्रकाशित करने लायक खिलाड़ी अभी नहीं हैं
+Không có mức công bố|कोई घोषित दर नहीं
+Trò này không chỉnh được tỉ lệ trả.|इस खेल की वापसी दर बदली नहीं जा सकती।
+Kết quả phụ thuộc lúc bạn rút hay dừng nên không có một con số chung.|नतीजा इस पर निर्भर है कि आप कब पत्ता लेते या रुकते हैं, इसलिए कोई एक आँकड़ा नहीं है।
+Bài đối kháng: kết quả do lá bài và cách đánh.|खिलाड़ियों के बीच का ताश खेल: नतीजा पत्तों और खेलने के तरीके पर निर्भर है।
+Người thắng nhận #% tổng cược.|विजेता को कुल दाँव का #% मिलता है।
+Phế #% tính trên số chip người nhất thu được.|पहले स्थान वाले को मिली चिप पर #% कमीशन लगता है।
+Đo từ ngày|माप शुरू होने की तारीख
+Mức công bố tính cho từng bước.|घोषित दर हर कदम के लिए है।
+Ván đi nhiều bước thì tỉ lệ của cả ván thấp hơn.|कई कदम चलने पर पूरे दौर की दर कम होती है।
+Mức công bố từng cửa|हर दाँव की घोषित दर
+Cửa|दाँव का प्रकार
+Tỉ lệ trả|वापसी दर
+Lịch sử đổi tỉ lệ|दर बदलाव का इतिहास
+Chưa đổi tỉ lệ lần nào.|दर कभी नहीं बदली गई।
+Chỉ hiện # lần đổi gần nhất.|केवल पिछले # बदलाव दिखाए गए हैं।
+Mục|मद
+Cũ|पुराना
+Mức chung|कुल दर
+Mặc định|डिफ़ॉल्ट
+Theo mức chung|कुल दर के अनुसार
+Nổ hũ|जैकपॉट
+Tắt|बंद
+Giá|कीमत
+Bắt|पकड़
+Phí|शुल्क
+# lần, cơ hội #/#|# गुना, संभावना #/#
+Nổ hũ: cơ hội #/# nhận thêm # lần số chip đã đặt.|जैकपॉट: #/# संभावना से लगाई गई चिप का # गुना अतिरिक्त मिलता है।
+Trung bình cộng thêm #%, chưa nằm trong mức công bố nhưng có trong số đo được.|औसतन #% जुड़ता है, जो घोषित दर में नहीं है पर मापी गई दर में है।
+chưa trừ phí đổi # chip.|बदलने का # चिप शुल्क घटाए बिना।
+Phí này tính vào chip đặt nên tỉ lệ đo được có thể thấp hơn mức công bố.|यह शुल्क दाँव की चिप में गिना जाता है, इसलिए मापी गई दर घोषित दर से कम हो सकती है।
+Tài hoặc Xỉu|बड़ा या छोटा
+Mỗi con vật|हर जानवर
+Mỗi đường|हर लाइन
+Mỗi viên trúng cá|मछली को लगी हर गोली
+Còn # bậc thắng, mỗi bước|# जीतने वाले दर्जे बाकी, हर कदम
+Thu ở x#|x# पर लें
+Mức Êm|शांत स्तर
+Mức Gắt|जंगली स्तर
+Nhịp #|ताल #
+Nhịp #, viên đầu #, cửa Tài|ताल #, पहला पासा #, बड़ा
+dừng sau # sóng|# लहरों के बाद रुकें
+dừng ở tầng #|मंज़िल # पर रुकें
+dừng sau # ô|# खानों के बाद रुकें
+Số đơn|एक अंक
+Tá và Cột|दर्जन और कॉलम
+Chọn # số|# अंक चुनें
+Hạng của bạn đã đổi nên bạn không còn vào được bàn riêng.|आपका स्तर बदल गया है, इसलिए अब आप निजी मेज़ पर नहीं जा सकते।
+Chip này vẫn là của bạn.|ये चिप अब भी आपकी हैं।
+Bấm nút dưới đây để lấy về, hoặc dùng ở các bàn Casino Live chung.|इन्हें वापस लेने के लिए नीचे का बटन दबाएँ, या लाइव कसीनो की सार्वजनिक मेज़ों पर इस्तेमाल करें।
+Bạn còn cược đang chờ kết quả.|आपका एक दाँव अभी नतीजे का इंतज़ार कर रहा है।
+Thắng hay hoàn thì chip về đây khi ván xong.|जीत या वापसी की चिप दौर खत्म होने पर यहाँ आएँगी।
+Mất kết nối, đang thử lại…|कनेक्शन टूट गया, फिर कोशिश हो रही है…
+Đã có mạng lại.|आप फिर से ऑनलाइन हैं।
+Ván vừa rồi đã được tính.|आपका पिछला दौर गिना गया।
+Máy chủ chưa nhận lệnh vừa rồi.|सर्वर को आपकी पिछली चाल नहीं मिली।
+Ván đang dở vẫn còn, bạn chơi tiếp được.|आपका अधूरा दौर अभी मौजूद है, आप खेलना जारी रख सकते हैं।
+Số chip đã khớp với máy chủ.|आपकी चिप अब सर्वर से मेल खाती हैं।
+Danh sách mã đang tạm ẩn trong thời gian bạn tự khóa đặt cược và sẽ hiện lại khi hết khóa. Mã không bị hủy, hạn dùng giữ nguyên.|जब तक आपने अपनी बाज़ी लॉक की है, कोड सूची छिपी रहेगी और लॉक खत्म होने पर फिर दिखेगी। कोड रद्द नहीं होते और उनकी समाप्ति तिथि वही रहती है।
+Không tính được: các ván trả y như nhau.|गणना संभव नहीं: हर दौर ने एक जैसा भुगतान किया।
+Dưới # ván, hoặc tiền cược dồn vào quá ít ván, thì ghi chưa đủ ván.|# से कम दौर होने पर, या दाँव बहुत कम दौरों में केंद्रित होने पर, "पर्याप्त दौर नहीं" लिखा जाता है।
+Dưới # người chơi, hoặc một người chiếm quá nửa số ván hay tiền cược, thì ghi chưa đủ người chơi.|# से कम खिलाड़ी होने पर, या एक खिलाड़ी के पास आधे से ज़्यादा दौर या दाँव होने पर, "पर्याप्त खिलाड़ी नहीं" लिखा जाता है।
+Nổ hũ: mỗi ván chơi xong có cơ hội #/# nhận thêm # lần số chip đã đặt trong ván đó.|जैकपॉट: हर पूरे हुए दौर में #/# संभावना है कि उस दौर में लगाई गई चिप का # गुना अतिरिक्त मिले।
+Nổ hũ: mỗi mẻ lưới chơi xong có cơ hội #/# nhận thêm # lần số chip đã đặt trong mẻ đó.|जैकपॉट: जाल की हर पूरी खेप में #/# संभावना है कि उस खेप में लगाई गई चिप का # गुना अतिरिक्त मिले।
+Máy rút ngẫu nhiên sau kết quả, như nhau cho mọi người.|यह नतीजे के बाद यादृच्छिक रूप से निकाला जाता है, सबके लिए एक जैसा।
+Tính cả hũ, tỉ lệ trả về lý thuyết khoảng #%.|जैकपॉट मिलाकर सैद्धांतिक वापसी लगभग #% है।
+Tính cả hũ, tỉ lệ trả về lý thuyết từ #% đến #%.|जैकपॉट मिलाकर सैद्धांतिक वापसी #% से #% तक है।
+Tính cả hũ, tỉ lệ trả về lý thuyết ước tính khoảng #%.|जैकपॉट मिलाकर अनुमानित सैद्धांतिक वापसी लगभग #% है।
+Tính cả hũ, tỉ lệ trả về lý thuyết ước tính từ #% đến #%.|जैकपॉट मिलाकर अनुमानित सैद्धांतिक वापसी #% से #% तक है।
+Tỉ lệ trả về lý thuyết của trò này: khoảng #% (chưa tính hũ).|इस खेल की सैद्धांतिक वापसी: लगभग #% (जैकपॉट छोड़कर)।
+Tỉ lệ trả về lý thuyết của trò này: khoảng #% mỗi bước (chưa tính hũ).|इस खेल की सैद्धांतिक वापसी: हर कदम पर लगभग #% (जैकपॉट छोड़कर)।
+Bạn đã tự khóa đặt cược tới #:#:# #/#/#, chưa mua gói mới được. Gói đang có vẫn chạy và nhận được.|आपने #:#:# #/#/# तक अपनी बाज़ी लॉक की है, इसलिए अभी नया पैकेज नहीं खरीद सकते। मौजूदा पैकेज चलते रहेंगे और उनसे चिप ली जा सकती हैं।
+Đổi hình|चित्र बदलें
+Mã trong hình|चित्र कोड
+Mã gồm # chữ số|# अंकों का कोड
+Xì bàng|दो इक्के
+Xì dách|नैचुरल ब्लैकजैक
+Ngũ linh|पाँच पत्तों का हाथ
+Thắng thường|सामान्य जीत
+Quắc|बस्ट
+Dằn|रुकें
+Đủ # điểm mới được dằn|रुकने के लिए # अंक चाहिए
+Cùng bậc hoặc bằng điểm thì hoàn chip.|एक जैसा दर्जा या बराबर अंक होने पर चिप लौटा दी जाती हैं।
+Xì bàng là hai lá A, xì dách là A với #, J, Q hoặc K, ngũ linh là # lá không quá #.|दो इक्के यानी दो A, नैचुरल ब्लैकजैक यानी A के साथ #, J, Q या K, पाँच पत्तों का हाथ यानी # पत्ते और जोड़ # से ज़्यादा नहीं।
+Xếp từ lớn xuống: xì bàng, xì dách, ngũ linh, rồi tới điểm.|बड़े से छोटा: दो इक्के, नैचुरल ब्लैकजैक, पाँच पत्तों का हाथ, फिर अंक।
+A tính #, # hoặc #.|A = #, # या #।
+Đủ # điểm mới được dằn, nhà cái dằn từ #.|रुकने के लिए # अंक चाहिए; बैंकर # अंक से रुकता है।
+Đang có nhiều người cùng vào. Đợi vài giây rồi thử lại.|अभी बहुत लोग एक साथ आ रहे हैं। कुछ सेकंड रुककर फिर कोशिश करें।
+Đang có nhiều người cùng vào. Bạn đang trong hàng chờ, đừng đóng trang.|अभी बहुत लोग एक साथ आ रहे हैं। आप कतार में हैं, यह पेज बंद न करें।
+Nước ròng|उतरता ज्वार
+Trấn Hải|सागर मुहर
+Bão tuyết|बर्फ़ीला तूफ़ान
+Giảm súng|तोप घटाएँ
+Tăng súng|तोप बढ़ाएँ
+Người chia là hình minh họa, kết quả do máy chủ rút sau khi khóa cược|डीलर एक चित्र है; दाँव बंद होने के बाद सर्वर परिणाम निकालता है
+Chip ở bàn, bấm để mang thêm hoặc mang về|टेबल पर चिप, और लाने या लौटाने के लिए छुएँ
+Người chia, hình minh họa|डीलर, चित्र
+Kết quả các ván gần đây, mới nhất ở cuối|हाल के परिणाम, नया सबसे अंत में
+A nhỏ nhất, K lớn nhất.|A सबसे छोटा, K सबसे बड़ा।
+Hòa thì cửa Rồng, Hổ được hoàn một nửa.|टाई पर ड्रैगन और टाइगर के दाँव का आधा लौटता है।
+Rồng, Hổ ăn #:#, Hòa ăn #:#.|ड्रैगन और टाइगर #:#, टाई #:# देता है।
+Con ăn #:#, Cái ăn #:# làm tròn xuống, Hòa ăn #:#.|प्लेयर #:#, बैंकर #:# (नीचे पूर्णांकित), टाई #:# देता है।
+Kết quả do máy chủ rút ngẫu nhiên sau khi khóa cược.|दाँव बंद होने के बाद सर्वर यादृच्छिक परिणाम निकालता है।
+Người chia là hình minh họa, không phải quay trực tiếp.|डीलर एक चित्र है, लाइव वीडियो नहीं।
+Chip chỉ để chơi.|चिप केवल खेलने के लिए हैं।
+Số x là tổng chip nhận lại, đã gồm chip đặt.|x संख्या लौटने वाले कुल चिप हैं, दाँव सहित।
+Đặt #|दाँव #
+Chờ|रुकें
+Kim chỉ ô x#|सुई x# पर रुकी
+Nổ hũ: mỗi ván bạn có đặt có cơ hội #/# nhận thêm # lần số chip đã đặt.|जैकपॉट: जिस दौर में आप दाँव लगाते हैं, उसमें #/# संभावना से दाँव का # गुना अतिरिक्त मिलता है।
+Máy chủ rút sau kết quả, mỗi người một lượt.|सर्वर नतीजे के बाद निकालता है, हर खिलाड़ी के लिए एक बार।
+Trong đó nổ hũ # chip|इसमें जैकपॉट # चिप
+Nổ hũ: bạn nhận thêm # chip.|जैकपॉट: आपको # अतिरिक्त चिप मिलीं।
+Bàn Casino Live cùng tên áp cùng mức nổ hũ này.|इसी नाम की लाइव कसीनो टेबल पर यही जैकपॉट लागू है।
+Vượt giới hạn thua mỗi ngày bạn đã đặt: # chip.|आपकी तय दैनिक हार सीमा पार: # चिप।
+Hôm nay bạn còn được thua # chip, lệnh này có thể thua #.|आज आप और # चिप हार सकते हैं; यह दाँव # हार सकता है।
+Lỗi #|त्रुटि #
+Trình duyệt chỉ cho tính khi mở bằng localhost hoặc HTTPS.|ब्राउज़र यह गणना केवल localhost या HTTPS पर करने देता है।
+Đã mở hạt: kiểm được|सीड खुल गया: जाँच सकते हैं
+VÁN BỊ ÉP: kết quả do quản trị sắp, không phải ngẫu nhiên|थोपा गया दौर: परिणाम एडमिन ने तय किया, यादृच्छिक नहीं
+Đang chơi: hạt chưa mở|चल रहा है: सीड अभी नहीं खुला
+Ván cũ, không có cam kết|पुराना दौर, कोई प्रतिबद्धता नहीं
+Ván bị ngắt: đã hoàn chip, không rút kết quả|दौर बाधित: चिप लौटा दी गईं, परिणाम नहीं निकाला गया
+Cam kết và hạt của bạn khớp với bản máy này lưu lúc đặt.|प्रतिबद्धता और आपका सीड दाँव के समय इस डिवाइस पर सहेजी प्रति से मेल खाते हैं।
+KHÔNG KHỚP VỚI BẢN MÁY NÀY LƯU LÚC ĐẶT: cam kết hoặc hạt trong biên lai đã khác lúc bạn đặt.|दाँव के समय इस डिवाइस पर सहेजी प्रति से मेल नहीं: रसीद की प्रतिबद्धता या सीड आपके दाँव के समय से अलग है।
+Đừng tin kết quả kiểm lại của ván này.|इस दौर की दोबारा जाँच के परिणाम पर भरोसा न करें।
+Không đối chiếu được: máy này không có bản lưu cam kết của ván (đặt ở máy khác, ván đã cũ, hoặc đã xóa dữ liệu trang).|तुलना संभव नहीं: इस डिवाइस पर इस दौर की प्रतिबद्धता सहेजी नहीं है (दूसरे डिवाइस से दाँव, पुराना दौर, या साइट डेटा हटाया गया)।
+Nếu máy chủ đổi hạt sau ván thì trang này không phát hiện được.|अगर सर्वर ने दौर के बाद सीड बदला हो, तो यह पेज पकड़ नहीं सकता।
+Kết quả tính lại khác kết quả ghi trong biên lai.|दोबारा गणना का परिणाम रसीद में दर्ज परिणाम से अलग है।
+Tiền trả: tính lại ra #, biên lai ghi #.|भुगतान: दोबारा गणना #, रसीद में #।
+Nổ hũ: tính lại ra #, biên lai ghi #.|जैकपॉट: दोबारा गणना #, रसीद में #।
+Tiền đặt: tính lại ra #, biên lai ghi #.|दाँव: दोबारा गणना #, रसीद में #।
+Mức trả ghi trong biên lai khác mức màn chơi gửi lúc đặt, hoặc không hợp lệ.|रसीद का भुगतान स्तर दाँव के समय गेम स्क्रीन से भेजे स्तर से अलग है, या अमान्य है।
+Dãy số không đúng thứ tự hoặc số lượng mà luật trò cần.|संख्याओं का क्रम या गिनती गेम के नियमों के अनुसार नहीं है।
+Lệnh hoặc kết quả trong biên lai không chạy được theo luật trò.|रसीद की चालें या परिणाम गेम के नियमों से चल नहीं सकते।
+Chưa tính lại được trò này: kết quả và tiền trả chưa được kiểm.|इस गेम की दोबारा गणना अभी संभव नहीं: परिणाम और भुगतान जाँचे नहीं गए।
+Không đủ dữ liệu để tính lại: biên lai chỉ ghi phần đầu của ván dài.|दोबारा गणना के लिए डेटा कम है: रसीद में लंबे दौर का केवल पहला हिस्सा है।
+Không đủ dữ liệu để tính lại: biên lai của ván này không ghi mức trả lúc mở ván.|दोबारा गणना के लिए डेटा कम है: इस रसीद में दौर शुरू होते समय का भुगतान स्तर दर्ज नहीं है।
+Không chạy được phần tính lại trên máy này: kết quả và tiền trả chưa được kiểm.|इस डिवाइस पर दोबारा गणना नहीं चल सकी: परिणाम और भुगतान जाँचे नहीं गए।
+KHÔNG KHỚP: tính lại theo luật trò thì khác biên lai.|मेल नहीं: गेम के नियमों से दोबारा गणना रसीद से अलग है।
+Kết quả tính lại|दोबारा गणना का परिणाम
+Mã trò trên máy chủ đã đổi từ lúc mở ván này, nên chỗ khác có thể do luật đổi.|यह दौर शुरू होने के बाद सर्वर पर गेम का कोड बदला है, इसलिए अंतर नियम बदलने से हो सकता है।
+Hạt hoặc dãy số sai nên phần tính lại theo luật trò không có giá trị.|सीड या संख्याएँ गलत हैं, इसलिए गेम के नियमों से दोबारा गणना का कोई अर्थ नहीं।
+Tính lại theo luật trò: kết quả và nổ hũ khớp, tiền trả nằm trong khoảng cho phép.|गेम के नियमों से दोबारा गणना: परिणाम और जैकपॉट मेल खाते हैं, भुगतान स्वीकृत सीमा में है।
+Tính lại theo luật trò: kết quả, tiền trả và nổ hũ đều khớp với biên lai.|गेम के नियमों से दोबारा गणना: परिणाम, भुगतान और जैकपॉट सब रसीद से मेल खाते हैं।
+Bàn Live làm tròn chip lẻ ngoài dãy số: tiền trả đúng từ # đến #.|लाइव टेबल अधूरी चिप को संख्या क्रम के बाहर पूर्णांकित करती है: सही भुगतान # से # तक है।
+Lúc thu dây tính theo đồng hồ máy chủ, trang này không kiểm được.|डोर खींचने का समय सर्वर की घड़ी से चलता है, यह पेज उसे जाँच नहीं सकता।
+Phần tính lại dùng cược ghi trong biên lai: hãy xem đó có đúng là cược bạn đã đặt.|दोबारा गणना रसीद में दर्ज दाँव से होती है: देख लें कि वही आपका असली दाँव है।
+Bảng trả áp cho ván này (tỉ lệ trả trung bình)|इस दौर की भुगतान तालिका (औसत वापसी)
+Mã ván|दौर की आईडी
+Đặt #, nhận #, trong đó nổ hũ #.|दाँव #, मिला #, जिसमें जैकपॉट #।
+Đặt #, nhận #.|दाँव #, मिला #।
+Đặt #, lãi #.|दाँव #, लाभ #।
+Đặt #, lỗ #.|दाँव #, हानि #।
+Lãi lỗ ở ví bàn Live: +#.|लाइव टेबल बटुए में लाभ-हानि: +#।
+Lãi lỗ ở ví bàn Live: -#.|लाइव टेबल बटुए में लाभ-हानि: -#।
+Sổ cái: +#.|खाता-बही: +#।
+Sổ cái: -#.|खाता-बही: -#।
+Sổ cái: +#, số dư sau #.|खाता-बही: +#, बाद में शेष #।
+Sổ cái: -#, số dư sau #.|खाता-बही: -#, बाद में शेष #।
+Sổ bàn Live khớp với ván.|लाइव टेबल की बही दौर से मेल खाती है।
+SỔ BÀN LIVE KHÔNG KHỚP VỚI VÁN.|लाइव टेबल की बही दौर से मेल नहीं खाती।
+Sổ cái khớp với ván.|खाता-बही दौर से मेल खाती है।
+SỔ CÁI KHÔNG KHỚP VỚI VÁN.|खाता-बही दौर से मेल नहीं खाती।
+Casino Live giữ chip ở ví bàn, không ghi từng ván vào sổ cái.|लाइव कसीनो चिप टेबल के बटुए में रखता है और हर दौर खाता-बही में नहीं लिखता।
+Không có dòng sổ: ván hoà vốn, số dư không đổi.|कोई प्रविष्टि नहीं: दौर बराबरी पर रहा, शेष नहीं बदला।
+Ván dài # lượt: phần sổ cái và phần cược chỉ liệt kê # lượt đầu.|# चालों का लंबा दौर: बही और दाँव की सूची में केवल पहली # चालें हैं।
+Tổng tiền ở trên tính đủ cả ván.|ऊपर के कुल में पूरा दौर शामिल है।
+Cam kết máy này đã lưu lúc đặt|दाँव के समय इस डिवाइस पर सहेजी प्रतिबद्धता
+Hạt máy này đã lưu lúc đặt|दाँव के समय इस डिवाइस पर सहेजा सीड
+Cam kết|प्रतिबद्धता
+Hạt máy chủ|सर्वर का सीड
+Hạt máy chủ: chưa mở.|सर्वर का सीड: अभी नहीं खुला।
+Hạt của bạn|आपका सीड
+Hạt của bạn: không góp.|आपका सीड: नहीं जोड़ा।
+Hạt của cả bàn|पूरी टेबल का सीड
+Hạt của cả bàn: không ai góp.|पूरी टेबल का सीड: किसी ने नहीं जोड़ा।
+Hạt của cả bàn: chưa mở.|पूरी टेबल का सीड: अभी नहीं खुला।
+Bạn nhận cam kết trước khi đặt: có.|दाँव से पहले आपको प्रतिबद्धता मिली: हाँ।
+Bạn nhận cam kết trước khi đặt: không.|दाँव से पहले आपको प्रतिबद्धता मिली: नहीं।
+Mức trả lúc mở ván: mặc định của trò.|दौर शुरू होते समय भुगतान स्तर: गेम का डिफ़ॉल्ट।
+Mức trả lúc mở ván: quản trị đặt #%.|दौर शुरू होते समय भुगतान स्तर: एडमिन ने #% रखा।
+Nổ hũ lúc mở ván: cơ hội #/#, thưởng # lần tiền đặt.|दौर शुरू होते समय जैकपॉट: संभावना #/#, दाँव का # गुना इनाम।
+Nổ hũ lúc mở ván: tắt.|दौर शुरू होते समय जैकपॉट: बंद।
+Lượt rút nổ hũ của bạn là số thứ # trong dãy, ra # trong # số tính từ #.|आपका जैकपॉट ड्रॉ क्रम में संख्या # है; # निकला, कुल # संख्याओं में, जिनकी गिनती # से है।
+Ra # là trúng.|# निकलने पर जीत।
+Kiểm lại trên máy này|इस डिवाइस पर दोबारा जाँचें
+Hạt đúng với cam kết ghi trong biên lai.|सीड रसीद की प्रतिबद्धता से मेल खाता है।
+HẠT KHÔNG ĐÚNG VỚI CAM KẾT GHI TRONG BIÊN LAI.|सीड रसीद की प्रतिबद्धता से मेल नहीं खाता।
+# số KHÔNG khớp.|# संख्याएँ मेल नहीं खातीं।
+# số ngẫu nhiên tính lại đều khớp (mẻ dài, chỉ ghi phần đầu).|दोबारा गिनी # यादृच्छिक संख्याएँ सब मेल खाती हैं (लंबी खेप, केवल पहला हिस्सा दर्ज)।
+# số ngẫu nhiên tính lại đều khớp.|दोबारा गिनी # यादृच्छिक संख्याएँ सब मेल खाती हैं।
+HẠT CỦA BẠN KHÔNG CÓ TRONG HẠT CỦA VÁN.|आपका सीड दौर के सीड में नहीं है।
+Hạt của bạn có trong hạt của ván.|आपका सीड दौर के सीड में शामिल है।
+Hạt của người khác bạn không kiểm được.|दूसरे खिलाड़ियों के सीड आप नहीं जाँच सकते।
+Các số theo thứ tự rút (số trong khoảng # tới n−#)|निकलने के क्रम में संख्याएँ (हर एक # से n−# तक)
+Bộ bài sau khi xáo (máy chủ chia từ bộ này)|फेंटने के बाद की गड्डी (सर्वर इसी से बाँटता है)
+Hãy đăng nhập ở sảnh rồi mở lại trang này.|लॉबी में लॉग इन करें, फिर यह पेज दोबारा खोलें।
+Cược tối đa mỗi ván (chip)|हर दौर का अधिकतम दाँव (चिप)
+Tổng cược tối đa mỗi ngày (chip)|रोज़ का अधिकतम कुल दाँव (चिप)
+Thua tối đa mỗi ngày (chip)|रोज़ की अधिकतम हार (चिप)
+Thời gian chơi tối đa mỗi ngày (phút)|रोज़ का अधिकतम खेल समय (मिनट)
+Giới hạn của tôi|मेरी सीमाएँ
+Hôm nay: đã cược # chip, đang lời # chip, chơi khoảng # phút.|आज: # चिप का दाँव, # चिप का लाभ, लगभग # मिनट खेला।
+Hôm nay: đã cược # chip, đang thua # chip, chơi khoảng # phút.|आज: # चिप का दाँव, # चिप की हानि, लगभग # मिनट खेला।
+Siết giới hạn áp ngay; nới hoặc bỏ phải chờ # ngày.|सीमा कसना तुरंत लागू होता है; ढीली करने या हटाने में # दिन लगते हैं।
+Máy chủ chặn đặt thêm, ván đang dở vẫn chơi nốt được.|सर्वर नए दाँव रोकता है, पर चल रहा दौर पूरा कर सकते हैं।
+Thời gian tính giữa các lần cược cách nhau không quá # phút.|समय उन दाँवों के बीच गिना जाता है जिनमें # मिनट से ज़्यादा अंतर न हो।
+Chip trong ván đang dở tính như đã thua cho tới khi ván xong.|अधूरे दौर की चिप दौर खत्म होने तक हारी हुई मानी जाती हैं।
+Nổ hũ, quà và mã không tính là thắng.|जैकपॉट, उपहार और कोड जीत में नहीं गिने जाते।
+không giới hạn|कोई सीमा नहीं
+Đang chờ: #, áp từ #:#:# #/#/#|लंबित: #, #:#:# #/#/# से लागू
+Đang chờ: bỏ giới hạn, áp từ #:#:# #/#/#|लंबित: सीमा हटाना, #:#:# #/#/# से लागू
+Hủy yêu cầu này, giữ mức đang áp|यह अनुरोध रद्द करें, मौजूदा सीमा रखें
+Lưu giới hạn|सीमाएँ सहेजें
+Tự khóa đặt cược|खुद को दाँव से रोकना
+Đang khóa tới #:#:# #/#/#.|#:#:# #/#/# तक लॉक है।
+# tháng|# महीने
+# năm|# साल
+Tự khóa|लॉक करें
+Đã khóa thì không ai mở sớm được, kể cả quản trị.|लॉक होने के बाद कोई भी, एडमिन भी, जल्दी नहीं खोल सकता।
+Khóa?|लॉक करें?
+Ván của tôi (DEV)|मेरे दौर (DEV)
+← Về sảnh|← लॉबी में वापस
+Ván của tôi|मेरे दौर
+Biên lai từng ván|हर दौर की रसीद
+Tiền lấy từ sổ cái.|राशियाँ खाता-बही से आती हैं।
+Giữ # ngày.|# दिन रखी जाती हैं।
+Trước ván máy chủ công bố cam kết, là SHA-# của hạt bí mật.|दौर से पहले सर्वर प्रतिबद्धता प्रकाशित करता है, जो गुप्त सीड का SHA-# है।
+Trình duyệt góp thêm hạt của bạn, xong ván máy chủ mới mở hạt.|ब्राउज़र आपका अपना सीड जोड़ता है, और सर्वर अपना सीड दौर के बाद ही खोलता है।
+Ở Casino Live cả bàn chung một hạt máy chủ, hạt khách là hạt của mọi người đặt gộp lại: bạn chỉ kiểm được hạt của mình có trong đó.|लाइव कसीनो में पूरी टेबल का एक ही सर्वर सीड होता है, और खिलाड़ी सीड सभी दाँव लगाने वालों के सीड मिलाकर बनता है: आप केवल जाँच सकते हैं कि आपका सीड उसमें है।
+Nút Kiểm lại tính ngay trên máy bạn: dãy số từ hạt, rồi kết quả, tiền trả và nổ hũ theo đúng luật của trò.|दोबारा जाँचें बटन आपके ही डिवाइस पर गणना करता है: सीड से संख्याएँ, फिर गेम के नियमों से परिणाम, भुगतान और जैकपॉट।
+Trò chưa tính lại được thì trang ghi rõ.|जिस गेम की दोबारा गणना अभी संभव नहीं, पेज वह साफ़ बताता है।
+Phần này không chứng minh tỉ lệ trả tốt và không thay được kiểm định.|इससे अच्छी वापसी दर साबित नहीं होती और यह प्रमाणित परीक्षण की जगह नहीं लेता।
+Xem thêm|और दिखाएँ
+Không tìm thấy|नहीं मिला
+Không có biên lai này.|ऐसी कोई रसीद नहीं है।
+Có bản mới, tải lại trang|नया संस्करण आया है, पेज दोबारा लोड करें
+Tải lại|दोबारा लोड करें
+Bạn đã đủ # tuổi chưa?|क्या आपकी आयु # वर्ष या उससे अधिक है?
+OmegaVI chỉ dành cho người từ # tuổi trở lên.|OmegaVI केवल # वर्ष या उससे अधिक आयु के लोगों के लिए है।
+Trả lời xong mới vào được sảnh.|लॉबी में जाने से पहले कृपया उत्तर दें।
+Tôi đã đủ # tuổi|मेरी आयु # वर्ष या उससे अधिक है
+Tôi chưa đủ # tuổi|मेरी आयु # वर्ष से कम है
+Hẹn gặp bạn khi đủ # tuổi|# वर्ष के होने पर आपसे मुलाकात होगी
+Cảm ơn bạn đã trả lời thật.|सच्चाई से उत्तर देने के लिए धन्यवाद।
+Sảnh chỉ mở cho người từ # tuổi trở lên nên bạn chưa vào được.|लॉबी केवल # वर्ष या उससे अधिक आयु के लोगों के लिए खुली है, इसलिए आप अभी प्रवेश नहीं कर सकते।
+Tôi bấm nhầm, trả lời lại|गलत बटन दब गया, फिर से उत्तर दें
+Đây là bạn tự khai, không phải kiểm tuổi.|यह आपकी अपनी घोषणा है, आयु की जाँच नहीं।
+Câu trả lời chỉ lưu trên máy này, không gửi lên máy chủ.|आपका उत्तर केवल इस डिवाइस पर सहेजा जाता है, सर्वर को नहीं भेजा जाता।
+Chơi nhanh|तेज़ खेल
+Tự chia|ऑटो बाँट
+Tự thả|ऑटो गेंद
+Số bi|गेंदें
+Bắt đầu|शुरू करें
+Dừng loạt|रोकें
+Còn #/# ván|#/# दौर बाकी
+Loạt này:|इस बार:
+Đã chơi #/# ván.|#/# दौर खेले।
+Mỗi lần đặt thêm tối đa # chip một cửa|हर बार एक खाने पर अधिकतम # चिप जोड़ सकते हैं
+# - #tỷ chip|# - # अरब चिप
+Đang mở|नतीजा
+Lọc bàn|टेबल छाँटें
+Xúc xắc, xóc đĩa|पासे और सिक्के
+Chơi gần đây|हाल में खेले
+Thử lại|फिर कोशिश करें
+Chưa có bàn nào.|अभी कोई टेबल नहीं है।
+Bấm ★ trên ô bàn để thêm vào yêu thích.|पसंदीदा में जोड़ने के लिए टेबल पर ★ दबाएँ।
+Bạn chưa vào bàn nào trên máy này.|आपने इस डिवाइस पर अभी कोई टेबल नहीं खोली है।
+Điều khoản sử dụng|उपयोग की शर्तें
+Chính sách riêng tư|गोपनीयता नीति
+Đã dừng: đủ số ván.|रुका: सभी दौर पूरे।
+Đã dừng: không đủ chip.|रुका: चिप कम हैं।
+Đã dừng: bạn bấm Dừng.|रुका: आपने रोकें दबाया।
+Đã dừng: trang đang ẩn.|रुका: पेज छिपा हुआ है।
+Đã dừng: mất mạng.|रुका: इंटरनेट बंद है।
+Đã dừng: mất kết nối máy chủ.|रुका: सर्वर से कनेक्शन टूट गया।
+Đã dừng: mức đặt vừa đổi.|रुका: दाँव बदल गया।
+Đã dừng: chạm mức lỗ đã chọn.|रुका: चुनी हुई हार सीमा पूरी।
+Đã dừng: thắng lớn.|रुका: बड़ी जीत।
+Đã dừng: ván không đặt được.|रुका: दाँव नहीं लग सका।
+Vượt giới hạn cược trong tuần bạn đã đặt: # chip, tuần này đã cược #.|आपकी तय साप्ताहिक दाँव सीमा पार: # चिप, इस हफ़्ते के दाँव: #।
+Vượt giới hạn cược trong tháng bạn đã đặt: # chip, tháng này đã cược #.|आपकी तय मासिक दाँव सीमा पार: # चिप, इस महीने के दाँव: #।
+Vượt giới hạn thua mỗi tuần bạn đã đặt: # chip.|आपकी तय साप्ताहिक हार सीमा पार: # चिप।
+Vượt giới hạn thua mỗi tháng bạn đã đặt: # chip.|आपकी तय मासिक हार सीमा पार: # चिप।
+Tuần này bạn còn được thua # chip, lệnh này có thể thua #.|इस हफ़्ते आप और # चिप हार सकते हैं; यह दाँव # हार सकता है।
+Tháng này bạn còn được thua # chip, lệnh này có thể thua #.|इस महीने आप और # चिप हार सकते हैं; यह दाँव # हार सकता है।
+Tổng cược tối đa mỗi tuần (chip)|हर हफ़्ते का अधिकतम कुल दाँव (चिप)
+Tổng cược tối đa mỗi tháng (chip)|हर महीने का अधिकतम कुल दाँव (चिप)
+Thua tối đa mỗi tuần (chip)|हर हफ़्ते की अधिकतम हार (चिप)
+Thua tối đa mỗi tháng (chip)|हर महीने की अधिकतम हार (चिप)
+Tuần này (từ #/#/#): đã cược # chip, đang lời # chip.|इस हफ़्ते (#/#/# से): # चिप का दाँव, # चिप का लाभ।
+Tháng này (từ #/#/#): đã cược # chip, đang lời # chip.|इस महीने (#/#/# से): # चिप का दाँव, # चिप का लाभ।
+Tuần này (từ #/#/#): đã cược # chip, đang thua # chip.|इस हफ़्ते (#/#/# से): # चिप का दाँव, # चिप की हानि।
+Tháng này (từ #/#/#): đã cược # chip, đang thua # chip.|इस महीने (#/#/# से): # चिप का दाँव, # चिप की हानि।
+Tuần này: số cược chỉ có từ ngày #/#/#, các ngày trước không được tính.|इस हफ़्ते: दाँव का रिकॉर्ड केवल #/#/# से है, पहले के दिन नहीं गिने जाते।
+Tháng này: số cược chỉ có từ ngày #/#/#, các ngày trước không được tính.|इस महीने: दाँव का रिकॉर्ड केवल #/#/# से है, पहले के दिन नहीं गिने जाते।
+Tuần này: số thua chỉ tính từ ngày #/#/#, các ngày trước máy chủ chưa ghi đủ.|इस हफ़्ते: हानि केवल #/#/# से गिनी जाती है, पहले के दिनों का सर्वर रिकॉर्ड पूरा नहीं है।
+Tháng này: số thua chỉ tính từ ngày #/#/#, các ngày trước máy chủ chưa ghi đủ.|इस महीने: हानि केवल #/#/# से गिनी जाती है, पहले के दिनों का सर्वर रिकॉर्ड पूरा नहीं है।
+Tuần bắt đầu thứ Hai, tháng tính theo lịch, theo giờ máy chủ.|हफ़्ता सोमवार से शुरू होता है और महीना कैलेंडर के अनुसार, सर्वर के समय से।
+Số thua là chip đã đặt trừ chip các ván trả lại, tính vào ngày mở ván.|हानि = लगाई गई चिप घटा दौरों से लौटी चिप, दौर शुरू होने वाले दिन में गिनी जाती है।
+Cam kết vừa đổi. Đặt lại.|प्रतिबद्धता अभी बदली है। फिर से दाँव लगाएँ।
+Mất kết nối|कनेक्शन टूट गया
+Dữ liệu gửi lên quá lớn|भेजा गया डेटा बहुत बड़ा है
+Sai tên máy chủ|सर्वर का नाम गलत है
+Không hỗ trợ|समर्थित नहीं
+Yêu cầu không đến từ trang này|अनुरोध इस पेज से नहीं आया
+Cần gửi JSON|JSON भेजना आवश्यक है
+Mật khẩu từ # đến # ký tự.|पासवर्ड # से # अक्षरों का होता है।
+Tên này dễ nhầm với nhân viên của trang.|यह नाम साइट के कर्मचारी जैसा लग सकता है।
+Chọn tên khác.|कोई दूसरा नाम चुनें।
+Mật khẩu này quá dễ đoán.|यह पासवर्ड आसानी से अनुमान लगाया जा सकता है।
+Chọn câu dài hơn.|कोई लंबा वाक्यांश चुनें।
+Mật khẩu hiện tại không đúng.|मौजूदा पासवर्ड गलत है।
+Mật khẩu mới phải khác mật khẩu cũ.|नया पासवर्ड पुराने से अलग होना चाहिए।
+Tài khoản vừa thay đổi, thử lại.|खाता अभी बदला है, फिर कोशिश करें।
+Bản lưu sai|सेव डेटा अमान्य है
+Bản lưu sai ở mục @|सेव डेटा फ़ील्ड @ में अमान्य है
+Cần ít nhất # điểm|कम से कम # अंक चाहिए
+Không có món này|ऐसी कोई वस्तु नहीं है
+Khóa này đã dùng cho món khác.|यह अनुरोध कुंजी किसी दूसरी वस्तु में इस्तेमाल हो चुकी है।
+Món này đang tạm dừng.|यह वस्तु अभी रोकी गई है।
+Bạn đã có món này rồi.|यह वस्तु आपके पास पहले से है।
+Món này đã phát hết mức.|यह वस्तु पूरी बाँटी जा चुकी है।
+Bạn còn chip ở bàn Casino Live.|Casino Live टेबल पर आपके चिप अभी बाकी हैं।
+Mang chip về ví rồi xóa.|पहले चिप वॉलेट में लाएँ, फिर हटाएँ।
+Mật khẩu không đúng.|गलत पासवर्ड।
+Nhập tên tài khoản.|खाते का नाम लिखें।
+Tạm ngừng nhận cược để đối chiếu sổ chip.|चिप बही मिलान के लिए दाँव रोके गए हैं।
+Ván đang dở vẫn chơi nốt được.|चल रही बाज़ी पूरी की जा सकती है।
+Phần thưởng của tài khoản này đang bị khóa.|इस खाते के इनाम लॉक हैं।
+Liên hệ hỗ trợ.|सहायता से संपर्क करें।
+Phần thưởng này đang tạm dừng.|यह इनाम अभी रोका गया है।
+Hôm nay bạn đã nhận đủ mức của phần thưởng này.|आज इस इनाम की आपकी सीमा पूरी हो गई।
+Hôm nay phần thưởng này đã phát hết mức, mai quay lại nhé.|आज इस इनाम का कोटा खत्म, कल आइए।
+Giới hạn là số nguyên từ # trở lên, hoặc để trống.|सीमा # या उससे बड़ी पूर्ण संख्या हो, या खाली छोड़ें।
+Chọn thời gian khóa và xác nhận.|लॉक अवधि चुनें और पुष्टि करें।
+Không thấy người chơi @.|खिलाड़ी @ नहीं मिला।
+Vì vậy Casino Live chỉ kiểm được một phần.|इसलिए Casino Live की केवल आंशिक जाँच हो सकती है।
+Máy chủ biết trước hạt bí mật, nên có thể tự thêm hạt trước khi khóa cược, hoặc ngắt ván rồi hoàn chip, để chọn kết quả.|सर्वर गुप्त सीड पहले से जानता है, इसलिए नतीजा चुनने के लिए वह दांव बंद होने से पहले अपने सीड जोड़ सकता है, या राउंड रोककर चिप लौटा सकता है।
+Phần kiểm lại không loại trừ được việc đó.|दोबारा जाँच इसे नकार नहीं सकती।
+Đã mở hạt: kiểm được một phần|सीड खुला: आंशिक रूप से जाँचने योग्य
+Quá nhiều hạt trong một ván.|एक राउंड में बहुत अधिक सीड।
+Đợi ván sau.|अगले राउंड का इंतज़ार करें।
 `);

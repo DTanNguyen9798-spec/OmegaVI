@@ -23,7 +23,7 @@ tr[data-tro] td:last-child{white-space:nowrap}
 .dc{margin-top:10px;padding:8px 12px;border-radius:10px;font-weight:700;background:#0c7a48}
 .dc.sai{background:#a3123a}
 details{margin-top:14px;border-top:1px solid var(--line);padding-top:8px}
-summary{cursor:pointer;min-height:36px;font-weight:700;font-size:17px}
+summary{cursor:pointer;min-height:40px;padding:6px 0;font-weight:700;font-size:17px}
 .chon3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
 .chon3 label{margin:0;position:relative}
 .chon3 input{position:absolute;opacity:0;inset:0;min-height:0}
@@ -78,11 +78,10 @@ tr.doi td:first-child{box-shadow:inset 4px 0 var(--gold)}
 .bc-t th{position:sticky;top:0;z-index:1;background:#2a1170}
 .bc-t td:first-child,.bc-t th:first-child{position:sticky;left:0;background:#1a0745}
 .bc-t th:first-child{z-index:2;background:#2a1170}
-.bc-t button{min-height:32px;margin:0;padding:0 10px}
+.bc-t button{min-height:40px;margin:0;padding:0 10px}
 .bc-t button.bc-ten{border:0;background:none;padding:0;color:var(--gold);text-decoration:underline;text-align:left}
 .bc-phi .loc{margin-top:10px}
 .bc-phi .check{flex:none;min-height:42px}
-.bc .dauh button{min-height:36px}
 @media(max-width:1000px){.bc-the{grid-template-columns:repeat(2,minmax(0,1fr))}.bc-hai{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){.bc-nhom{width:100%}.bc-nhom button{flex:1;padding:2px 4px;font-size:15px}.bc-the{gap:8px}.bc-the .card{padding:10px 12px}.bc-the b{font-size:23px}.bc-t thead{display:table-header-group}.bc-t td:first-child{max-width:130px}}
 
@@ -123,4 +122,9 @@ td a{color:var(--gold)}
 .caanh i{display:block;background-repeat:no-repeat;background-position:0 0}
 .chontro{justify-content:flex-start;flex-wrap:wrap}
 .chontro [aria-pressed=true]{background:#ffd23e;color:#2a0a4a}
-input.hubat{width:26px;height:26px}
+input.hubat{width:40px;height:40px}
+/* Dien thoai: lien ket cuoi thanh ben nam mot hang cuon ngang nhu day nut, khong chiem nua man hinh; nhan bang hai dong khong de len dong duoi; huy hieu moi truong khong che ten */
+@media(max-width:760px){.who{column-gap:16px;overflow-wrap:normal;overflow-x:auto;margin:0 -12px;padding:0 12px 4px}.who>*{flex:none!important;white-space:nowrap}.who span,.who button{order:-1}
+  td[data-l]{overflow-wrap:anywhere}td[data-l] .st{white-space:normal}[data-sanh]{width:100%!important}
+  #moi{left:auto;right:8px;transform:none}
+  [data-l]{display:flow-root}tr[data-tro] td[data-l]:last-child{white-space:normal}[data-l]:before{position:static;float:left;width:114px;margin-left:-120px}[data-l=""]:before{content:none}}

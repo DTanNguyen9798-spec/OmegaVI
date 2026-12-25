@@ -38,10 +38,21 @@
 .g-poker .chips{margin:10px 0}
 
 /* Nut chia: ho phach, lun khi bam, toi khi dang cuon */
-.g-poker #deal{align-self:center;min-width:min(240px,70%);padding:11px 24px;border-radius:999px;font-size:20px;letter-spacing:.04em;text-transform:uppercase;color:#2b1200;text-shadow:0 1px 0 #ffe7b0aa;background:linear-gradient(#ffdf8e,#f0a21f 48%,#c7740a 52%,#e89a1c);border:1px solid #ffeab5;box-shadow:0 0 0 3px #4a2c08,0 0 0 4px #c9963f,0 6px 0 4px #2a1704,0 14px 18px #000b;margin:2px 0 10px}
+.g-poker #deal{align-self:center;flex:1 1 auto;max-width:240px;padding:11px 24px;border-radius:999px;font-size:20px;letter-spacing:.04em;text-transform:uppercase;color:#2b1200;text-shadow:0 1px 0 #ffe7b0aa;background:linear-gradient(#ffdf8e,#f0a21f 48%,#c7740a 52%,#e89a1c);border:1px solid #ffeab5;box-shadow:0 0 0 3px #4a2c08,0 0 0 4px #c9963f,0 6px 0 4px #2a1704,0 14px 18px #000b;margin:2px 0 10px}
 .g-poker #deal:hover:not(:disabled){filter:brightness(1.1)}
 .g-poker #deal:active:not(:disabled){transform:translateY(5px) scale(.98);box-shadow:0 0 0 3px #4a2c08,0 0 0 4px #c9963f,0 1px 0 4px #2a1704,0 4px 8px #000b}
 .g-poker #deal:disabled,.g-poker .busy #deal,.g-poker #body.busy #deal{filter:grayscale(.55) brightness(.6)}
+
+/* Hang nut: Choi nhanh, Chia bai, Tu chia */
+.g-poker .pk-nut{margin:2px 0 10px}
+.g-poker .pk-nut #deal{margin:0 6px}
+#pkNhanh[aria-pressed=true]{color:#2a1502;text-shadow:none;background:linear-gradient(#ffd23e,#f09a12);box-shadow:0 0 0 2px #ffe9a0,0 0 12px #ffb632}
+/* Cac van gan day: mot hang, moi nhat ben trai; van dang dien thi giau */
+.pk-ls{display:flex;gap:5px;height:24px;margin:2px 0;overflow:auto hidden;scrollbar-width:none;font-size:12px;line-height:22px}
+.pk-ls i{flex:none;font-style:normal;padding:0 8px;border:1px solid #b98a3e66;border-radius:8px;background:#0d0604cc;color:#cdbb94;white-space:nowrap}
+.pk-ls b{font-variant-numeric:tabular-nums}
+.pk-ls .lai{border-color:#e2ab48;color:#ffe3a0}
+.busy .pk-ls i:first-child{visibility:hidden}
 
 /* Bang he so */
 .g-poker .pays{grid-template-columns:1fr 1fr;gap:0 6px;margin:4px 0;padding:4px 6px;font-size:13px;line-height:1.55;border:1px solid #b98a3e;border-radius:12px;background:linear-gradient(#0d0604e6,#170c06e6);box-shadow:inset 0 0 0 2px #000,inset 0 0 0 3px #b98a3e44}
@@ -64,10 +75,10 @@
 /* Man ngang: bang he so ben trai, khay ben phai */
 @media (orientation:landscape) and (min-width:700px){
   #dlg.g-poker{width:min(94vw,900px)}
-  .g-poker #body{display:grid;grid-template-columns:252px 1fr;column-gap:22px;grid-template-rows:repeat(6,auto)}
+  .g-poker #body{display:grid;grid-template-columns:252px 1fr;column-gap:22px;grid-template-rows:repeat(7,auto)}
   .g-poker #body>h2,.g-poker #body>h2+p{grid-column:1/-1}
   .g-poker #body>*{grid-column:2}
-  .g-poker #body>.pays{grid-column:1;grid-row:3/span 4;align-self:center;grid-template-columns:1fr;font-size:14px;line-height:1.9}
+  .g-poker #body>.pays{grid-column:1;grid-row:3/span 5;align-self:center;grid-template-columns:1fr;font-size:14px;line-height:1.9}
   .g-poker .table.hand.pk{margin:4px 0;align-self:center;width:100%}
 }
 @media (orientation:landscape) and (max-height:520px){

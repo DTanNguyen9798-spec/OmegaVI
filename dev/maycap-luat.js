@@ -1,8 +1,8 @@
 // Chi ban DEV: nam cap may cho Tien Len, Dem La, Phom. Chay trong hop luat cua may chu (dev/maycap.js) va trong trinh duyet Dev (dev/maycap-web.js).
 // May chi nhan bai cua minh va thong tin ca ban deu thay. th: ba tham so tu hoc cua mot cap, deu 0 (hoac mac dinh) thi dung y cach danh goc cua cap.
 const CAP_TEN = [null, 'Tập sự', 'Dễ', 'Khá', 'Giỏi', 'Cao thủ'];
-const CAP_GOC = { tienlen: 5, demla: 5, phom: 3 }; // cap dang chay khi chua ai chinh: dung cach may cua ban choi
-const CAP_TH = { tienlen: { chan: 0, bo: 0, heo: 0 }, phom: { trien: 1.6, mom: 30, khongAn: 0 } };
+const CAP_GOC = { tienlen: 5, demla: 5, phom: 3, lieng: 3 }; // cap dang chay khi chua ai chinh: dung cach may cua ban choi
+const CAP_TH = { tienlen: { chan: 0, bo: 0, heo: 0 }, phom: { trien: 1.6, mom: 30, khongAn: 0 }, lieng: {} }; // lieng khong tu hoc: nguong cua tung cap da do (g/lieng.js)
 CAP_TH.demla = CAP_TH.tienlen;
 // Bo sinh so lay hat tu cac thong tin may duoc thay: cung the bai thi cung nuoc di
 function capSo(a) {

@@ -48,7 +48,7 @@
             <div class="bq-hang"><button class="main" data-bqnuoc="danh" ${chonDanh.size ? '' : 'disabled'}>Đánh</button>${x.tro === 'phom' ? '' : `<button data-bqnuoc="bo" ${tt.giua?.length ? '' : 'disabled'}>Bỏ lượt</button>`}</div>`}`;
       }
       danh = cong + nuoc;
-    } else danh = '<p class="hint">Nhà cái đánh theo luật cố định nên không có nước để chọn. Bạn xem bài và chọn lá sắp ra.</p>';
+    } else danh = `<p class="hint">${esc(B.TRO[x.tro].khongTay ?? 'Nhà cái đánh theo luật cố định nên không có nước để chọn. Bạn xem bài và chọn lá sắp ra.')}</p>`;
     return `<div class="bq-hang"><button data-bqra>← Rời bàn</button><b>${esc(x.ten)}</b><span>người chơi ${esc(x.nguoi)}</span>${x.ep ? '<span class="bq-ep">BÀN ĐANG ÉP BÀI</span>' : ''}</div>
       ${tt.loi ? `<p class="err">${esc(tt.loi)}</p>` : ''}${danh}
       ${tt.giua?.length ? `<p>Trên bàn: ${ds(tt.giua)}</p>` : ''}${tt.ke?.length ? `<p>Sắp ra theo thứ tự: ${ds(tt.ke)}${tt.noc != null ? ` <small>nọc còn ${+tt.noc}</small>` : ''}</p>` : ''}

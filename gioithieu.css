@@ -16,7 +16,7 @@ button:disabled{opacity:.45;cursor:default}
 .ma{font:700 28px/1.4 monospace;letter-spacing:3px;color:#ffd23e}
 .wrap{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:15px}
-th,td{text-align:left;padding:7px 8px;border-bottom:1px solid #6d52b855}
+th,td{text-align:start;padding:7px 8px;border-bottom:1px solid #6d52b855}
 th{color:#c9b8f0;font-weight:700}
 .mo{color:#c9b8f0;font-size:14px}
 .canh{border:2px solid #ffc62e;background:#3a2a05;border-radius:12px;padding:8px 14px;margin:10px 0;font-weight:700}
@@ -25,3 +25,8 @@ th{color:#c9b8f0;font-weight:700}
 svg{width:100%;height:auto;display:block}
 .luoi{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}.luoi b{color:#ffd23e}
 input:not([type=checkbox]),select{background:#0006;color:#fff;border:1px solid #6d52b8;border-radius:8px;padding:4px 8px;font:inherit;color-scheme:dark}option{background:#1a1036}
+main>a:first-child,a.go{display:inline-flex;align-items:center;min-height:42px}
+.card.so{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+.so>.card,.luoi>.card{margin-top:0}
+.hang+p,.luoi+p,.card+p{margin-top:8px}
+td [data-goc]{overflow-wrap:anywhere}

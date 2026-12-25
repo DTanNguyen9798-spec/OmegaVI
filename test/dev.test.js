@@ -141,7 +141,7 @@ function sanh(t) {
     return [...($('body').innerHTML + '').matchAll(new RegExp(`data-${m[1]}="([^"]*)"`, 'g'))].map(x => nut[`${m[1]}:${x[1]}`] = gia({ dataset: { [m[1]]: x[1] } })); };
   let hoi;
   const loi = [], ctx = vm.createContext({ console: { ...console, error: (...a) => loi.push(a.join(' ')) }, crypto: webcrypto, structuredClone, performance, Path2D: class { arc() {} }, Event: class {}, innerWidth: 800, innerHeight: 600, devicePixelRatio: 1,
-    setTimeout: () => 0, clearTimeout() {}, setInterval: (f, ms) => { if (ms === 2000) hoi = f; return 0; }, clearInterval() {}, requestAnimationFrame: () => 0, cancelAnimationFrame() {}, addEventListener() {}, localStorage: { getItem: () => null, setItem() {}, removeItem() {} },
+    setTimeout: () => 0, clearTimeout() {}, setInterval: (f, ms) => { if (ms === 2000) hoi = f; return 0; }, clearInterval() {}, requestAnimationFrame: () => 0, cancelAnimationFrame() {}, addEventListener() {}, localStorage: { getItem: k => k === 'omegavi_tuoi' ? 'du' : null, setItem() {}, removeItem() {} },
     XMLHttpRequest: class { open(m, p, bat) { assert.equal(bat, false); this.p = p; } setRequestHeader() {} send(b) { this.status = 200; this.responseText = JSON.stringify(routes[this.p](JSON.parse(b))); } },
     fetch: async (p, o) => { const d = routes[p](o && JSON.parse(o.body)); return { ok: true, json: async () => d }; },
     document: { getElementById: $, querySelector: () => gia(), querySelectorAll: tim, addEventListener() {}, removeEventListener() {}, dispatchEvent() {}, createElement: () => gia(), head: gia(), body: gia(), hidden: false } });
@@ -159,11 +159,14 @@ const dat = (k, ...l) => g => l.forEach(x => g.cham(`${k}:${x}`));
 const CHOI = {
   taixiu: { boba: [g => g.bam('tai'), 100, 0, /bộ ba/], tai17: [g => g.bam('tai'), 100, 200, /17 điểm/], xiu4: [g => g.bam('xiu'), 100, 200, /4 điểm/] },
   baucua: { bacon: [g => { dat('bc', 'cua', 'tom', 'tom')(g); g.bam('shake'); }, 300, 800, /Tôm, Tôm, Tôm/], truot: [g => { dat('bc', 'cua', 'tom')(g); g.bam('shake'); }, 200, 0] },
-  xidach: { xidach: [g => g.bam('deal'), 100, 250, /Bạn: 21/], xiban: [g => { g.bam('deal'); assert.match(g.chu(), /Bạn: 12/); g.bam('hit'); }, 100, 200, /Bạn: 21/],
-    ngulinh: [g => { g.bam('deal'); g.bam('hit'); g.bam('hit'); g.bam('hit'); assert.equal(g.json('w.live.xidach.me').length, 5); g.bam('stand'); }, 100, 200, /Bạn: 20/], nhacai: [g => { g.bam('deal'); g.bam('stand'); }, 100, 0, /Nhà cái: 21/] },
+  xidach: { xidach: [g => g.bam('deal'), 100, 250, /Bạn: 21/], xiban: [g => g.bam('deal'), 100, 400, /<b class="xd-nhan xi">Xì bàng<\/b>/],
+    ngulinh: [g => { g.bam('deal'); g.bam('hit'); g.bam('hit'); g.bam('hit'); assert.equal(g.json('w.live.xidach.me').length, 5); assert.equal(g.json('w.live.xidach.done'), true, 'du nam la tu het luot'); }, 100, 300, /Bạn: 20/], nhacai: [g => { g.bam('deal'); assert.equal(g.json('w.live.xidach.b').length, 2); }, 100, 0, /Nhà cái: 21/] },
   // Poker Doi Bai: chia roi doi ca nam la (khong giu la nao)
   pokerdoi: Object.fromEntries([['nho', 100, /Đôi J trở lên\./], ['haidoi', 200, /Hai đôi\./], ['culu', 700, /Cù lũ\./], ['sanhrong', 80000, /Sảnh rồng\./], ['truot', 0, /Không có bộ\./]].map(([k, tra, re]) => [k, [g => { g.bam('pdChia'); g.bam('pdDoi'); }, 100, tra, re]])),
   caothe: Object.fromEntries([['vuongmien', 10000, /Ba vương miện/], ['lon', 1000, /Ba chuông vàng/], ['nho', 200, /Ba cỏ bốn lá/], ['truot', 0, /Không trúng/]].map(([kb, tra, chu]) => [kb, [g => { g.bam('ctMua'); g.bam('ctMoHet'); }, 100, tra, chu]])),
+  lieng: Object.fromEntries([['thang', 760], ['thua', 0]].map(([k, tra]) => [k, [g => { g.bam('deal'); g.bam('lgTheo'); }, 200, tra]])),
+  duathu: { nho: [g => { dat('dt', 'bao', 'ho')(g); g.bam('dtGo'); }, 200, 320, /Về nhất: Báo Đốm/], lon: [g => { dat('dt', 'bao', 'ho')(g); g.bam('dtGo'); }, 200, 1060, /Về nhất: Hổ Vằn/], truot: [g => { dat('dt', 'bao')(g); g.bam('dtGo'); }, 100, 0], suyt: [g => { dat('dt', 'ho')(g); g.bam('dtGo'); }, 100, 0] },
+  loto: { kinhsom: [g => g.bam('loDo'), 100, 10000, /bi thứ 5!/], nho: [g => g.bam('loDo'), 100, 200, /bi thứ 50!/], hoanvon: [g => g.bam('loDo'), 100, 100, /bi thứ 55!/], truot: [g => g.bam('loDo'), 100, 0, /Chưa kinh/] },
   vongquay: { lon: [g => g.bam('vqQuay'), 100, 800, /Ô x8\./], nho: [g => g.bam('vqQuay'), 100, 200, /Ô x2\./], truot: [g => g.bam('vqQuay'), 100, 0, /Ô x0\./] },
   baicao: { batay: [g => g.bam('deal'), 100, 300, /Ba Tây/], hoa: [g => g.bam('deal'), 100, 100, /Bằng điểm/] },
   // 100 * tich (0.96 * 13 / so la cao hon), 12 buoc tu bac 2 toi K
@@ -175,7 +178,7 @@ const CHOI = {
       while (!g.json('w.live.tienlen.done')) { g.run('tlAct(0, tlBot(tlView(w.live.tienlen, 0)))'); may(); } }, 100, 380, /Bạn về nhất/] },
   // Giu truoc 26 x 100; toi trang thu 3 x 13 x 100 tru 5%
   demla: { toitrang: [g => g.bam('tl-deal'), 2600, 2600 + 3900 - 195, /Sảnh rồng! Bạn về nhất/] },
-  phom: { u: [g => g.bam('pm-deal'), 100, 380, /Bạn ù!/], mayu: [g => g.bam('pm-deal'), 100, 0, /Mèo Mun ù!/] },
+  phom: { u: [g => g.bam('pm-deal'), 100, 380, /Bạn ù!/], mayu: [g => g.bam('pm-deal'), 100, 0, /Tuyết Lan ù!/] },
   poker: { sanhrong: [g => g.bam('deal'), 100, 100000, /Sảnh rồng\. /], tuquy: [g => g.bam('deal'), 100, 15000, /Tứ quý\. /], sanhnho: [g => g.bam('deal'), 100, 1500, /Sảnh\. /] },
   // 20 dong, moi dong 1500 phan 20 muc dat
   denlong: { denthan: [g => g.run('slSpin()'), 100, 150000], lixi5: [g => { g.run('const r0 = slDlRound; slDlRound = (...a) => window.kq = r0(...a); SL_GAME.denlong.round = slDlRound; slSpin()'); assert.deepEqual([g.json('kq.free'), g.json('kq.spins').length, g.json('kq.spins[0].win'), g.json('kq.spins[0].sc').length], [15, 16, 5000, 5]); }, 100, g => g.json('kq.total')] },
@@ -210,6 +213,9 @@ const CHOI = {
 };
 // Suyt trung: van thua (hoac chi tra phan da trung that theo bang), khong duoc tu cong them gi
 const SUYT = {
+  lieng: [g => { g.bam('deal'); g.bam('lgTheo'); }, 200, 0, /Máy thắng ván/],
+  duathu: [g => { dat('dt', 'ho')(g); g.bam('dtGo'); }, 100, 0],
+  loto: [g => g.bam('loDo'), 100, 0, /Chưa kinh/],
   taixiu: [g => g.bam('tai'), 100, 0, /10 điểm/], baucua: [g => { dat('bc', 'cua', 'tom', 'tom')(g); g.bam('shake'); }, 300, 600],
   xidach: [g => { g.bam('deal'); g.bam('hit'); }, 100, 0, /Bạn: 22/], caothap: [g => { g.bam('start'); for (let i = 0; i < 12; i++) g.bam('hi'); }, 100, 0],
   caothe: [g => { g.bam('ctMua'); g.bam('ctMoHet'); }, 100, 0, /Không trúng/], vuontrai: [g => g.bam('act'), 100, 0],
@@ -225,7 +231,7 @@ const SUYT = {
   xocdia: [g => { dat('xd', 'do4')(g); g.bam('shake'); }, 100, 0, /3 đỏ 1 trắng/],
   tienlen: [g => { g.bam('tl-deal'); assert.equal(g.run('tlWhite(w.live.tienlen.hands[0])'), null); }, 100, 0, /Tứ quý heo! Bảy Phong về nhất/],
   demla: [g => g.bam('tl-deal'), 2600, 1300, /Bạn 13 lá/],
-  phom: [g => { g.bam('pm-deal'); assert.equal(g.run('pmBest(w.live.phom.hands[0]).rest.length'), 3); assert.ok(g.run('!!pmU([...w.live.phom.hands[0], [11, 2]])')); }, 100, 0, /Mèo Mun ù!/],
+  phom: [g => { g.bam('pm-deal'); assert.equal(g.run('pmBest(w.live.phom.hands[0]).rest.length'), 3); assert.ok(g.run('!!pmU([...w.live.phom.hands[0], [11, 2]])')); }, 100, 0, /Tuyết Lan ù!/],
   // 3 bay o 22-24: mo 21 o ngoc dau roi giam bay
   khobau: [g => { g.bam('kbGo'); for (let i = 0; i <= 21; i++) g.cham('kb:' + i); assert.equal(g.json('w.live.khobau.open.length'), 21); }, 100, 0, /Trúng bẫy/],
 };
@@ -269,7 +275,7 @@ test('kich ban luoi: vien ban truoc do khong an, vien hoan chip khong mat kich b
 
 test('chi van moi moi nhan kich ban; van do khong doi; tai lai trang van di tiep; sau do ngau nhien lai', t => {
   const g = sanh(t);
-  g.run("play('xidach')"); while (!g.json('w.live.xidach') || g.json('w.live.xidach.done')) g.bam('deal');
+  g.run("play('xidach')"); for (let x; !(x = g.json('w.live.xidach')) || x.done || g.run('xdDiem(w.live.xidach.me)') < 16;) g.bam(x && !x.done ? 'hit' : 'deal'); // du 16 moi dan duoc
   const do_ = g.json('w.live.xidach'), cu = g.run('w.played'); g.app.cc.dat('xidach', 'xidach'); g.bam('stand');
   assert.deepEqual(g.json('w.live.xidach.me'), do_.me); assert.equal(g.run('w.played'), cu + 1, 'van thuong van tinh'); assert.equal(g.app.cc.cho().length, 1);
   assert.ok(!g.nhan().includes('SẮP SẴN')); g.bam('deal'); assert.match(g.chu(), /Bạn: 21/); assert.equal(g.app.cc.cho().length, 0);

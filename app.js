@@ -39,7 +39,7 @@ const BANNERS = [
 const PLAY = {}; // games.js, mini.js, g/*.js dien vao
 // Tro nao co vong ve hay hen gio thi gan onLeave de don khi roi tro
 let onLeave = null;
-function leave() { const f = onLeave; onLeave = null; f?.(); traMuc(); stopReveal(); $('dlg').className = ''; }
+function leave() { const f = onLeave; onLeave = null; f?.(); window.hdDon?.(); traMuc(); stopReveal(); $('dlg').className = ''; }
 let tab = 'game', cat = 'all', onlyFav = false;
 const tile = (g, i) => `<div class="tile ${canPlay(g) ? '' : 'off'}" style="--c1:${g.bg.split(',')[0]};--c2:${g.bg.split(',')[1]};--d:${-i * .7}s"><button class="play" data-game="${g.id}">${anh3d(g.id) ?? `${WIDE}<svg viewBox="0 0 160 160" aria-hidden="true">${ART[g.id]?.() ?? ''}</svg>`}<b data-t="${g.name}">${g.name}</b></button>
   <button class="star" data-fav="${g.id}" aria-label="Yêu thích ${g.name}" aria-pressed="${w.fav.includes(g.id)}">★</button>${canPlay(g) ? g.fresh ? '<span class="tag">Mới</span>' : '' : `<span class="tag soon">${g.ready ? 'Tạm đóng' : 'Sắp mở'}</span>`}</div>`;
@@ -79,7 +79,7 @@ function promoState(p, m = skMoc(p)[0]) {
   return m.goal && (w.prog[m.tien] || 0) < m.goal ? 'wait' : 'ready';
 }
 function claim(p) {
-  if (!activePromos().some(x => x.id === p.id) || promoState(p) !== 'ready') return false;
+  if (!duTuoi || !activePromos().some(x => x.id === p.id) || promoState(p) !== 'ready') return false;
   w.claims[p.id] = day();
   if (p.reward === 'chip') w.chip += p.amount;
   else if (p.reward === 'point') w.free += p.amount;
@@ -159,15 +159,58 @@ const views = {
     window.onMenu?.();
   },
 };
+// ----- Tu khai du 18 tuoi truoc khi vao sanh -----
+// Chi la nguoi choi tu khai, khong phai kiem tuoi. Chi nho 'du' hay 'chua' o may nay: khong ngay sinh, khong gui may chu, khong dung toi vi w.
+// Thu bang trinh duyet: dat san localStorage omegavi_tuoi = 'du' truoc khi mo trang
+const TUOI = 'omegavi_tuoi';
+let duTuoi = false;
+{
+  let cu = null; try { cu = localStorage.getItem(TUOI); } catch {} // bi chan thi hoi lai moi lan mo
+  duTuoi = cu === 'du';
+  if (!duTuoi) hoiTuoi(cu === 'chua');
+}
+function hoiTuoi(chua) {
+  const hop = $('tuoi'), dlg = $('dlg'); let skCho = false;
+  const nho = v => { try { v ? localStorage.setItem(TUOI, v) : localStorage.removeItem(TUOI); } catch {} };
+  const ve = tuChoi => {
+    $('tuoiHoi').hidden = tuChoi; $('tuoiChao').hidden = !tuChoi;
+    const k = tuChoi ? 'tuoiChao' : 'tuoiHoi';
+    hop.setAttribute('aria-labelledby', k + 'T'); hop.setAttribute('aria-describedby', k + 'M');
+    $(k + 'T').focus(); // tieu de chu khong phai nut, de phim Enter lo tay khong tra loi thay
+  };
+  const mo = () => { if (duTuoi) return; if (!hop.open) hop.showModal(); ve(chua); };
+  dlg.showModal = () => {}; // chua tra loi thi khong tro, qua hay su kien nao mo len duoc, ke ca noi goi thang dlg.showModal()
+  hop.addEventListener('cancel', e => e.preventDefault());
+  hop.addEventListener('close', mo); // Esc lien tiep hay nut Lui cua dien thoai van dong duoc hop: mo lai
+  // Bat o window truoc moi trinh nghe khac: chua tra loi thi khong cu bam hay phim nao toi duoc sanh, nhac sanh cung chua bat
+  const bat = e => {
+    const b = e.type === 'click' && e.target.closest?.('[data-tuoi]');
+    if (b && b.dataset.tuoi === 'du') return vao();
+    e.stopPropagation(); if (e.key === 'Escape') e.preventDefault();
+    if (b) { chua = b.dataset.tuoi === 'chua'; nho(b.dataset.tuoi); ve(chua); }
+  };
+  const LOAI = ['click', 'pointerdown', 'touchend', 'keydown'];
+  LOAI.forEach(k => addEventListener(k, bat, true));
+  function vao() {
+    duTuoi = true; nho('du'); delete dlg.showModal; hop.close();
+    LOAI.forEach(k => removeEventListener(k, bat, true));
+    if (skCho) window.skVao(); // cua so su kien luc dang nhap da doi san
+  }
+  document.addEventListener('DOMContentLoaded', () => { const goc = window.skVao; if (goc) window.skVao = () => { if (duTuoi) goc(); else skCho = true; }; });
+  $('tuoiNgu').innerHTML = NGU_DS.map(([v, ten]) => `<option value="${v}" ${NGU === v ? 'selected' : ''}>${ten}</option>`).join('');
+  $('tuoiNgu').onchange = e => doiNgu(e.target.value);
+  mo();
+}
 const open = () => { if (!$('dlg').open) $('dlg').showModal(); };
 function play(id) {
+  if (!duTuoi) return;
   leave();
   $('dlg').className = 'g-' + id;
   const g = GAMES.find(x => x.id === id);
   $('dlg').style.setProperty('--g', g.bg.split(',')[1]);
   const live = w.live[id] && !w.live[id].done;
   if (PLAY[id] && (canPlay(g) || live)) PLAY[id]();
-  else $('body').innerHTML = `<h2>${g.name}</h2><svg viewBox="0 0 160 130" width="200" aria-hidden="true">${ART[id]?.() ?? ''}</svg><p>${g.ready ? 'Trò này đang tạm đóng.' : 'Trò này đang được làm, sẽ mở sau.'}</p>`;
+  else $('body').innerHTML = `<h2>${g.name}</h2><div class="o-dong">${anh3d(id) ?? `<svg viewBox="0 0 160 130" aria-hidden="true">${ART[id]?.() ?? ''}</svg>`}</div><p>${g.ready ? 'Trò này đang tạm đóng.' : 'Trò này đang được làm, sẽ mở sau.'}</p>`;
   open();
 }
 document.addEventListener('click', e => {

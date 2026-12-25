@@ -2,8 +2,13 @@
 // Khi dang nhap: ban luu that nam o may chu; localStorage luon giu ban cua KHACH, khong ghi du lieu tai khoan xuong may.
 (() => {
   if (!('api' in (document.documentElement?.dataset || {}))) return;
+  const DEV = document.documentElement.dataset.moi === 'DEV'; // captcha, so dien thoai va ma khoi phuc chi may chu DEV co
+  const LIVE = document.documentElement.dataset.moi === 'LIVE';
   let khoa = null; // vi khoa o may chu: { cai, ve } la cac muc duoc luu, con lai chi may chu doi (vi.js)
-  let cur = null, ver = 0, guest = '', sent = '', dirty = false, timer = 0, busy = '', line = Promise.resolve(), cfgText = '';
+  let cur = null, ver = 0, guest = '', sent = '', dirty = false, timer = 0, busy = '', line = Promise.resolve(), cfgText = '', loi = false, daLuu = 0;
+  // Tu quay tam dung khi ban luu chua len duoc may chu: qua 20 van mot lan luu thi soi.js ghi nghi van (mat mang that)
+  // Khong con gi cho gui (may chu tu choi 400, da gui luc pagehide) thi khong cho, keo ket mai
+  window.chuaLuu = () => !!cur && (dirty || busy === 'save') && (loi || w.played - daLuu >= 10);
   // Cai dat cua may (tieng, chuyen dong) thi giu, con lai ve 0
   const blank = () => ({ ...('music' in w && { music: w.music }), ...('vol' in w && { vol: w.vol }), free: 0, paid: 0, locked: 0, chip: 0, day: '', spun: '', streak: 0, fav: [], sound: w.sound, calm: w.calm, played: 0, log: [], live: {}, spins: 0, claims: {}, prog: {} });
   const banLuu = () => { if (!khoa) return w; const lay = (o, ks) => Object.fromEntries(ks.filter(k => o?.[k] !== undefined).map(k => [k, o[k]])); return { ...lay(w, khoa.cai), live: lay(w.live, khoa.ve) }; };
@@ -16,6 +21,7 @@
 .tkf{text-align:left}.tkf label{display:block;margin-top:12px;font-weight:700}.tkf input:not([type=checkbox]){display:block;width:100%;font:inherit;font-weight:500;padding:10px 16px;border-radius:16px;border:2px solid var(--line);background:#0006;color:#fff}
 .cap{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:12px}.cap[hidden]{display:none}.cap img{border-radius:12px}.cap label{flex:1 1 100%;margin-top:0!important}
 .tkf .ck{display:flex;gap:10px;align-items:center}.tkf .ck input{flex:none}.tkf .msg{text-align:center}
+#banMoi{position:absolute;bottom:100%;left:0;right:0;width:max-content;max-width:calc(100% - 24px);margin:0 auto 8px;display:flex;align-items:center;gap:12px;padding:6px 6px 6px 16px;border:2px solid #ffc62e;border-radius:16px;background:#2a1170;font-weight:700;font-size:15px;line-height:1.3;box-shadow:0 6px 20px #000a}.bottom:has(#banMoi:not([hidden])){z-index:3}#banMoi[hidden]{display:none}#banMoi .go{flex:none;min-height:40px;padding:6px 14px;font-size:15px}
 .me span:last-child{max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}@media(max-width:560px){.me span:last-child{max-width:84px}}`;
   document.head.append(css);
   const toastBox = document.createElement('div');
@@ -33,16 +39,20 @@
     clearTimeout(toastT); toastT = setTimeout(() => { try { toastBox.hidePopover(); } catch {} }, 5000);
   }
 
-  async function api(method, path, body) {
+  const anToast = () => { clearTimeout(toastT); if (!toastBox.showPopover) toastBox.hidden = true; else try { toastBox.hidePopover(); } catch {} };
+
+  // Duong truyen im lang (khong bao loi) thi tu cat, neu khong ca hang doi lenh ket theo
+  async function api(method, path, body, han = 10000) {
     let r, d = {};
     try {
-      r = await fetch('/api/' + path, method === 'GET' ? {} : { method, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), keepalive: method === 'PUT' });
+      r = await fetch('/api/' + path, method === 'GET' ? { signal: window.AbortSignal?.timeout?.(han) } : { method, signal: window.AbortSignal?.timeout?.(han), headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), keepalive: method === 'PUT' });
       d = await r.json();
-    } catch { if (!r || r.ok) return { ok: false, status: 0, error: 'Không nối được máy chủ' }; }
+    } catch { if (!r || r.ok) return { ok: false, status: 0, error: 'Không nối được máy chủ' }; d = { error: 'Không nối được máy chủ' }; } // cong trung gian tra trang loi, khong phai JSON
     return { ...d, ok: r.ok, status: r.status };
   }
+  const matMang = r => !r.status || r.status >= 500; // khong chac may chu da lam lenh hay chua
   const stopTimer = () => { clearTimeout(timer); timer = 0; };
-  const later = ms => { timer = setTimeout(() => { timer = 0; queue(() => flush(false)); }, ms); };
+  const later = ms => { timer = setTimeout(() => { timer = 0; queue(() => treo ? tuNoi() : flush(false)); }, ms); };
   // Moi viec doi ban luu xep hang, khong chay chong len nhau
   const queue = fn => (line = line.then(fn, fn));
 
@@ -52,30 +62,81 @@
     if ($('dlg').open) $('dlg').close();
     save(); lobby();
   }
+  function napVi(r) { cur = r.user; ver = r.ver; w = { ...blank(), ...r.w }; dirty = false; sent = chup(); loi = false; daLuu = w.played; }
+  // LIVE: cau tra loi nao kem ban luu cung noi vi co khoa khong (khoaVi). Quan trong khi chu trang vua bat hay tat: tab mo tu truoc phai tai lai, khong cho lan hoi trang thai ke tiep
   function adopt(r) {
+    if (LIVE) { khoa = r.khoaVi || null; if (buocTai(r.ban || '')) return; }
     const moi = cur?.id !== r.user.id; // vua dang nhap, hay mo lai sanh khi da dang nhap
     if (!cur) guest = JSON.stringify(w);
-    cur = r.user; ver = r.ver; w = { ...blank(), ...r.w }; dirty = false; sent = chup(); stopTimer();
+    napVi(r); boTreo(); stopTimer();
     show(cur.name);
     if (moi) window.skVao?.();
   }
   function toGuest() {
-    cur = null; dirty = false; stopTimer();
+    cur = null; dirty = false; boTreo(); stopTimer();
     let g = {}; try { g = JSON.parse(guest); } catch {}
     w = { ...blank(), ...g };
     show('Khách');
   }
+  const NOI_KHAC = 'Tiến độ vừa được cập nhật ở nơi khác. Đã nạp bản mới nhất.';
+  // Lenh ghi nguoi dang dang nhap LUC BAM (ai = cur?.id, lay truoc khi xep hang): trong luc cho, tab nay co the da nap tai khoan khac
+  const lechNguoi = ai => !cur ? 'Hãy đăng nhập lại' : cur.id !== ai ? 'Bạn vừa đổi tài khoản ở tab khác.' : '';
   // Loi chung khi may chu tu choi: tra ve true neu da xu ly
   function refused(r) {
-    if (r.status === 409 && r.w) { adopt(r); toast('Tiến độ vừa được cập nhật ở nơi khác. Đã nạp bản mới nhất.'); return true; }
+    if (r.status === 409 && r.w) { adopt(r); toast(NOI_KHAC); return true; }
     if (r.status === 409 && r.other) { dirty = false; queue(sync); return true; }
     if (r.status === 401) { toGuest(); toast(r.error); return true; }
     return false;
   }
 
+  // ----- Mat cau tra loi cua mot lenh dung chip: chua biet may chu da lam hay chua -----
+  // treo: { loi, goi, ca }: loi la cau dang hien trong tro, goi la lenh choi.js (ca: ban ca), lenh khac thi khong co goi. Con treo thi khong gui lenh moi, tu hoi lai toi khi co mang
+  let treo = null, henNoi = 0, lanNoi = 0;
+  const boTreo = () => { treo = null; clearTimeout(henNoi); henNoi = 0; lanNoi = 0; };
+  const henHoi = () => { clearTimeout(henNoi); henNoi = setTimeout(() => { henNoi = 0; queue(sync); }, Math.min(15000, 2000 * 2 ** lanNoi++) * (.7 + Math.random() * .6)); }; // lech nhau de may chu vua song lai khong bi hoi cung luc
+  const giuTreo = (loi, goi, ca) => { treo = { loi, goi, ca }; lanNoi = 0; henHoi(); };
+  // Hoi lai may chu, nap vi tai cho, khong dong tro dang mo. Tra ve { tinh: may chu da lam lenh do, bao }; chua co mang thi treo con nguyen
+  // Van dang mo tren man hinh (tru ban ca: man do tu ve lien tuc)
+  const vanMo = () => $('dlg').open ? Object.keys(w.live).find(id => $('dlg').classList.contains('g-' + id) && !(id === 'tienlen' && $('dlg').classList.contains('g-demla')) && w.live[id] && !('shots' in w.live[id]) && (w.live[id].may || !w.live[id].done || w.live[id].mo === false)) : undefined;
+  async function noiLai() {
+    const { goi, ca } = treo, r = await api('GET', 'state?ver=' + ver, null, 6000);
+    if (!r.ok) { henHoi(); return null; }
+    if (r.user?.id !== cur.id) { boTreo(); await sync(); return null; } // het phien hay doi tai khoan
+    let v = null; const chipCu = fmt(w.chip);
+    // Ma da tinh thi may chu tra lai dung ket qua cu; ver -1 de lenh chua tinh bi tu choi (409 kem w) chu khong tinh luc nay.
+    // Bi tu choi kieu khac thi chua biet gi: qua nhieu yeu cau thi hoi lai mai, loi khac (tro vua tam dong) thi hoi vai lan roi chi nap vi, khong noi da tinh hay chua
+    if (r.w && goi) {
+      v = await api('POST', 'choi', { ...goi, ver: -1 }, 6000);
+      if (v.status === 409 && v.w) v = null;
+      else if (!v.ok && !matMang(v) && (v.status === 429 || (treo.hoi = (treo.hoi || 0) + 1) < 4)) { henHoi(); return null; }
+    }
+    boTreo();
+    const van = vanMo(), moi = !!r.w;
+    // LIVE: trinh duyet tu tinh van nen khong ghep duoc phan choi luc mat mang vao ban cua may chu; dong tro va noi ro, khong thay vi duoi tro dang mo
+    if (moi && !khoa && (dirty || van)) { adopt(r); toast(NOI_KHAC); return { tinh: true, bao: NOI_KHAC }; }
+    if (r.w) { const giu = dirty && khoa ? Object.fromEntries(khoa.cai.filter(k => w[k] !== undefined).map(k => [k, w[k]])) : {}; napVi(r); Object.assign(w, giu); }
+    save(); if (!$('dlg').open) lobby();
+    // Dong "Chip" trong tro khong tu ve lai: doi dung so cu thanh so moi
+    else for (const e of document.querySelectorAll('#body b:not(b ~ b):not(.giu)')) if (!e.children.length && e.textContent === chipCu) e.textContent = fmt(w.chip);
+    const n = v?.kq?.nhieu, kin = v?.kq?.live?.mo === false, xong = v?.ok && !kin && !v.kq.lai && (!n || v.kq.live?.done && v.kq.thu === undefined);
+    // kin: the cao chua cao, khong noi truoc ket qua
+    return { ve: moi ? vanMo() ?? van : undefined, tinh: moi && (!goi || !!v), bao: 'Đã có mạng lại. ' + (xong ? `Ván vừa rồi đã được tính. ${outcome(v.tra + (v.hu || 0) - (n ? v.kq.tong : v.dat))}.`
+      : goi && !v ? 'Máy chủ chưa nhận lệnh vừa rồi.' : kin || n && !ca && v.kq.live && !v.kq.live.done ? 'Ván đang dở vẫn còn, bạn chơi tiếp được.' : 'Số chip đã khớp với máy chủ.') };
+  }
+  // Tu noi lai luc nguoi choi khong bam gi: van nhieu buoc thi ve lai dung van dang do kem cau bao
+  async function tuNoi() {
+    const { loi, ca } = treo, x = await noiLai(), d = $('dlg');
+    if (!x) return;
+    // Cau bao mat mang con nam trong tro thi thay tai cho; khong thay duoc (chu da dich, tro khac) moi hien o noi
+    let thay = false;
+    if (d.open) for (const e of document.querySelectorAll('#body *')) if (!e.children.length && e.textContent === loi) { e.textContent = x.bao; thay = true; }
+    if (x.ve) PLAY[x.ve](x.bao); else if (!thay) toast(x.bao);
+    if (ca && d.open) window.luHud?.();
+  }
+
   const prevSave = window.onSave;
   window.onSave = () => {
-    prevSave?.();
+    prevSave?.(); veBan();
     if (!cur) return;
     try { localStorage.setItem('omegavi', guest); } catch {} // app.js vua ghi du lieu tai khoan, tra lai ban khach
     if (chup() === sent) return;
@@ -84,16 +145,29 @@
     if (!timer) later(1500);
   };
   const payload = v => { dirty = false; sent = chup(); return { uid: cur.id, ver: v, w: banLuu() }; };
+  // Lan luu mat cau tra loi roi gui lai gap 409: so cua may chu van dung nhu ban da gui thi do la lan luu cua chinh minh, khong phai noi khac
+  const soVi = o => JSON.stringify([o.chip, o.free, o.paid, o.locked, o.spins, o.played, o.log]);
+  // Tra ve cau bao neu lenh truoc bi mat cau tra loi nhung may chu da lam: noi goi bao cho nguoi choi thay vi gui tiep lenh moi
   async function flush(all = true) { // all: gui toi khi khong con gi moi; hen gio thi chi gui mot lan
+    const x = treo && cur ? await noiLai() : null;
+    if (!treo) await guiLuu(all);
+    return x?.tinh ? x.bao : '';
+  }
+  let luuMat = null; // { ver, so: [vi luc gui] } cua cac lan luu khong co cau tra loi
+  async function guiLuu(all) {
     stopTimer();
     while (cur && dirty) {
       busy = 'save';
-      const r = await api('PUT', 'save', payload(ver));
+      const goi = payload(ver), van = w.played, so = soVi(w);
+      const r = await api('PUT', 'save', goi);
       busy = '';
-      if (r.ok) { ver = Math.max(ver, r.ver); if (all) continue; return; }
+      const cu = luuMat; luuMat = null;
+      if (r.status === 409 && r.w && cu?.ver === goi.ver && r.ver === goi.ver + 1 && r.user?.id === cur.id && cu.so.includes(soVi(r.w))) { ver = r.ver; dirty = true; continue; }
+      if (r.ok) { ver = Math.max(ver, r.ver); loi = false; daLuu = van; if (all) continue; return; }
       if (refused(r)) return;
       if (r.status === 400 || r.status === 413) return toast(`Chưa lưu được: ${r.error}`);
-      dirty = true; sent = ''; toast('Mất kết nối máy chủ. Sẽ tự lưu lại, bạn đừng đóng trang.');
+      luuMat = { ver: goi.ver, so: [...new Set([...(cu?.ver === goi.ver ? cu.so : []), so])] };
+      dirty = true; loi = true; sent = ''; toast('Mất kết nối máy chủ. Sẽ tự lưu lại, bạn đừng đóng trang.');
       stopTimer(); later(5000);
       return;
     }
@@ -103,32 +177,72 @@
     if (cur && dirty) api('PUT', 'save', payload(ver + (busy === 'save' ? 1 : 0))).then(r => { if (r.ok) ver = Math.max(ver, r.ver); });
   });
 
+  // ----- Trang mo tu truoc lan cap nhat -----
+  // Ma ban luc tai trang khac ma may chu dang chay: bao nhe o sanh, khong tu tai lai. Dang mo tro, hay con van do thi an, xong moi hien
+  const BAN = document.documentElement.dataset.ban;
+  let banMoi = null;
+  const ranh = () => !$('dlg').open && !Object.values(w.live).some(v => v && (!v.done || v.mo === false));
+  // Vi khoa ma trang khong co g/choi.js (tab mo tu truoc khi may chu giu chip, hay tep do tai hong): van choi o day khong vao vi that.
+  // Nguoc lai o LIVE: co g/choi.js ma vi khong con khoa (chu trang vua tat): lenh dat se 404.
+  // Buoc tai lai, moi ma ban mot lan. Tai roi van thieu, hay khong nho duoc la da tai, thi thoi: chi bao o sanh de nguoi choi tu bam
+  const TAI = 'ov_tailai', thieu = () => khoa ? !window.choiTro : LIVE && !!window.choiTro;
+  function buocTai(ban) {
+    if (!khoa && !thieu()) return false;
+    try {
+      if (!thieu()) sessionStorage.removeItem(TAI);
+      else if (sessionStorage.getItem(TAI) !== ban) { sessionStorage.setItem(TAI, ban); if (sessionStorage.getItem(TAI) === ban) { location.reload(); return true; } }
+    } catch {}
+    return false;
+  }
+  function xemBan(ban) {
+    if (!BAN || !ban) return;
+    const cu = ban !== BAN || thieu();
+    if (!banMoi) {
+      if (!cu) return;
+      banMoi = document.createElement('div'); banMoi.id = 'banMoi'; banMoi.hidden = true; banMoi.setAttribute('role', 'status');
+      banMoi.innerHTML = '<span>Có bản mới, tải lại trang</span><button class="go">Tải lại</button>';
+      const b = banMoi.querySelector('button');
+      b.onclick = () => { b.disabled = true; queue(async () => {
+        await flush(); if (dirty || treo) { b.disabled = false; return toast('Không nối được máy chủ'); } // chua luu xong thi khong tai lai
+        location.reload();
+      }); };
+      document.querySelector('.bottom').append(banMoi);
+      new MutationObserver(() => veBan()).observe($('dlg'), { attributes: true, attributeFilter: ['open'] });
+    }
+    banMoi.dataset.co = cu ? '1' : ''; veBan();
+  }
+  const veBan = () => { if (banMoi) banMoi.hidden = !banMoi.dataset.co || !ranh(); };
+
   async function sync() {
-    const r = await api('GET', 'state?ver=' + (cur ? ver : ''));
+    if (treo && cur) return tuNoi();
+    let r = await api('GET', 'state?ver=' + (cur ? ver : ''));
+    // Nguoi khac ma trung so phien ban thi khong co w: hoi lai ngay, khong kem ver (xep hang lai o day thi hang tu cho chinh no)
+    if (r.ok && r.user && r.user.id !== cur?.id && !r.w) r = await api('GET', 'state?ver=');
     if (!r.ok) return;
-    khoa = r.khoaVi || null;
+    khoa = r.khoaVi || null; if (buocTai(r.ban)) return; xemBan(r.ban);
     const t = JSON.stringify(r.cfg);
     if (t !== cfgText) { cfgText = t; applyCfg(r.cfg); }
     if (!r.user) { if (cur) { toGuest(); toast('Bạn đã đăng xuất.'); } return; }
     if (cur?.id === r.user.id) { if (r.w && !dirty && !$('dlg').open) adopt(r); return; }
-    if (!r.w) return queue(sync); // trung so phien ban voi nguoi truoc: hoi lai khong kem ver
     adopt(r);
   }
-  const wake = () => { if (!document.hidden) queue(sync); else if (dirty) queue(() => flush()); };
+  const wake = () => { if (!document.hidden) queue(sync); else if (dirty) queue(() => treo ? tuNoi() : flush()); };
   document.addEventListener('visibilitychange', wake);
   addEventListener('pageshow', e => { if (e.persisted) wake(); });
+  addEventListener('online', wake);
   setInterval(() => { if (!document.hidden) queue(sync); }, 60000);
   if (bc) bc.onmessage = e => queue(async () => { if (!cur) await sync(); else { dirty = false; cur = { id: 0 }; ver = ''; await sync(); } if (cur && typeof e.data === 'string') { guest = e.data; save(); } });
 
   // Nhan qua o may chu roi cong dung phan do vao ban dang choi
-  const take = (path, body) => queue(async () => {
-    await flush();
-    if (!cur) return 'Hãy đăng nhập lại';
-    if (dirty) return 'Không nối được máy chủ';
+  const take = (path, body, ai = cur?.id) => queue(async () => {
+    const cu = await flush(), lech = lechNguoi(ai);
+    if (lech) return lech;
+    if (dirty || treo) return 'Không nối được máy chủ';
+    if (cu) return cu;
     busy = 'claim';
     const r = await api('POST', path, { uid: cur.id, ver, ...body });
     busy = '';
-    if (!r.ok) { refused(r); return r.error; }
+    if (!r.ok) { if (!refused(r) && matMang(r)) giuTreo(r.error); return r.error; }
     ver = r.ver;
     if (r.id) { w.claims[r.id] = r.day; if (r.nhan) (cur.nhan ||= {})[r.km] = r.nhan; } else { w.day = r.day; w.streak = r.streak; }
     w[{ chip: 'chip', point: 'free', spin: 'spins' }[r.reward]] += r.amount;
@@ -139,26 +253,29 @@
   window.choiMayChu = {
     co: () => !!cur,
     // uid: ban ca gui sau luc bam nen kem nguoi da ban, khong tinh sang tai khoan vua dang nhap o tab khac
-    dat: (tro, cuoc, uid) => queue(async () => {
-      await flush();
-      if (!cur || (uid && cur.id !== uid)) return { ok: false, error: 'Hãy đăng nhập lại' };
-      if (dirty) return { ok: false, error: 'Không nối được máy chủ' };
+    dat: (tro, cuoc, uid, ai = cur?.id) => queue(async () => {
+      const guiTiep = uid || (tro === 'dieu' && cuoc.viec !== 'mo'), cu = await flush(), lech = lechNguoi(uid || ai);
+      if (lech) return { ok: false, error: lech };
+      if (dirty || treo) return { ok: false, error: 'Không nối được máy chủ' };
+      if (cu && !guiTiep) return { ok: false, error: cu };
       const goi = { uid: cur.id, ver, ma: crypto.randomUUID(), tro, cuoc };
-      let r;
+      let r, lap = false;
       busy = 'choi';
       for (const cho of [0, 700, 1500, 3000]) {
-        if (cho) await new Promise(ok => setTimeout(ok, cho));
-        r = await api('POST', 'choi', goi);
-        if (r.status && r.status < 500) break;
+        if (cho) { lap = true; toast('Mất kết nối, đang thử lại…'); await new Promise(ok => setTimeout(ok, cho)); }
+        r = await api('POST', 'choi', goi, 6000);
+        if (!matMang(r)) break;
       }
+      if (lap) anToast();
       // Thu dieu / chot dieu dang bay, ban ca: lech phien ban (tab khac, vua mat mang) thi nap ban moi tai cho, khong dong tro, gui lai mot lan
-      if (r.status === 409 && r.w && (uid || (tro === 'dieu' && cuoc.viec !== 'mo')) && r.user?.id === cur.id) {
-        cur = r.user; ver = r.ver; w = { ...blank(), ...r.w }; sent = chup(); dirty = false;
-        r = await api('POST', 'choi', { ...goi, ver, ma: crypto.randomUUID() });
+      if (r.status === 409 && r.w && guiTiep && r.user?.id === cur.id) {
+        lap = false; napVi(r); goi.ver = ver; goi.ma = crypto.randomUUID();
+        r = await api('POST', 'choi', goi, 6000);
       }
       busy = '';
       if (!r.ok) {
-        if (!refused(r) && !r.status) { r.error = 'Mất kết nối. Nếu ván đã được tính, số chip sẽ tự cập nhật khi có mạng lại.'; ver = -1; queue(sync); } // -1: lan toi buoc phai lay ban moi
+        // lap: lan truoc da mat cau tra loi, nen lan nay bi tu choi (429...) khong co nghia la van chua tinh
+        if (!refused(r) && (lap || matMang(r))) { if (!r.status || !matMang(r)) r.error = 'Mất kết nối. Nếu ván đã được tính, số chip sẽ tự cập nhật khi có mạng lại.'; giuTreo(r.error, goi, !!uid); }
         return r;
       }
       // Cong chenh lech, khong ghi de: trong luc cho co the vua doi muc khac cua ban luu
@@ -174,7 +291,7 @@
         w.played++; w.log = [[tro, thu + hu - tong], ...w.log].slice(0, 20);
         skTien(w.prog, activePromos(), tro);
       }
-      if (!dirty) sent = chup(); // ban luu da khop voi may chu, khoi gui lai
+      if (!dirty) { sent = chup(); daLuu = w.played; } // ban luu da khop voi may chu, khoi gui lai
       save();
       if (hu) setTimeout(() => TILE.anHu(hu, tong)); // sau khi tro bat dau dien ket qua
       return r;
@@ -183,15 +300,16 @@
   // Doi thuong: may chu tru diem, giao mon, tra ve vi moi. Mat mang thi gui lai cung khoa
   window.doiThuong = {
     co: () => !!cur,
-    doi: id => queue(async () => {
-      await flush();
-      if (!cur) return { ok: false, error: 'Hãy đăng nhập lại' };
-      if (dirty) return { ok: false, error: 'Không nối được máy chủ' };
-      const goi = { uid: cur.id, ver, id, key: crypto.randomUUID() }; let r;
+    doi: (id, ai = cur?.id) => queue(async () => {
+      const cu = await flush(), lech = lechNguoi(ai);
+      if (lech) return { ok: false, error: lech };
+      if (dirty || treo) return { ok: false, error: 'Không nối được máy chủ' };
+      if (cu) return { ok: false, error: cu };
+      const goi = { uid: cur.id, ver, id, key: crypto.randomUUID() }; let r, lap = false;
       busy = 'claim';
-      for (const cho of [0, 700, 1500]) { if (cho) await new Promise(ok => setTimeout(ok, cho)); r = await api('POST', 'doithuong', goi); if (r.status && r.status < 500) break; }
+      for (const cho of [0, 700, 1500]) { if (cho) { lap = true; await new Promise(ok => setTimeout(ok, cho)); } r = await api('POST', 'doithuong', goi); if (!matMang(r)) break; }
       busy = '';
-      if (!r.ok) { if (!refused(r) && !r.status) { ver = -1; queue(sync); } return r; }
+      if (!r.ok) { if (!refused(r) && (lap || matMang(r))) giuTreo(r.error); return r; }
       ver = r.ver; w = { ...blank(), ...r.w }; sent = chup(); save(); lobby();
       return r;
     }),
@@ -199,29 +317,32 @@
   // Cho g/live.js: chuyen chip giua vi va ban Casino Live. Luu het ban dang choi truoc, xong cong dung phan chenh; khong dong cua so dang mo
   window.taiKhoan = {
     nguoi: () => cur,
-    chuyen: (path, body) => queue(async () => {
-      await flush();
-      if (!cur) return { ok: false, error: 'Hãy đăng nhập lại' };
-      if (dirty) return { ok: false, error: 'Không nối được máy chủ' };
+    chuyen: (path, body, ai = cur?.id) => queue(async () => {
+      const cu = await flush(), lech = lechNguoi(ai);
+      if (lech) return { ok: false, error: lech };
+      if (dirty || treo) return { ok: false, error: 'Không nối được máy chủ' };
+      if (cu) return { ok: false, error: cu };
       busy = 'claim';
       const r = await api('POST', path, { uid: cur.id, ver, ...body });
       busy = '';
       if (r.ok) { ver = r.ver; w.chip += r.chip; sent = chup(); save(); return r; }
       // Khong tu gui lai: co the lenh truoc da xong ma mat cau tra loi
       if (r.status === 409 && r.w) { ver = r.ver; w = { ...blank(), ...r.w }; sent = chup(); save(); return { ok: false, error: 'Ví vừa thay đổi ở nơi khác, đã nạp số mới. Xem lại rồi bấm lần nữa nếu cần.' }; }
-      refused(r); return r;
+      if (!refused(r) && matMang(r)) giuTreo(r.error);
+      return r;
     }),
   };
   // Vi khoa: vong quay, doi diem do may chu lam; r.vi la so moi cua cac muc da doi. Tra ve undefined khi khong khoa (LIVE, khach) de sanh tu lam nhu cu
-  const doiVi = path => cur && khoa ? queue(async () => {
-    await flush();
-    if (!cur) return { error: 'Hãy đăng nhập lại' };
-    if (dirty) return { error: 'Không nối được máy chủ' };
+  const doiVi = (path, ai = cur?.id) => cur && khoa ? queue(async () => {
+    const cu = await flush(), lech = lechNguoi(ai);
+    if (lech) { toast(lech); return { error: lech }; }
+    if (dirty || treo) return { error: 'Không nối được máy chủ' };
+    if (cu) { toast(cu); return { error: cu }; }
     busy = 'claim';
     const r = await api('POST', path, { uid: cur.id, ver });
     busy = '';
     if (r.ok) { ver = r.ver; Object.assign(w, r.vi); save(); lobby(); }
-    else if (!refused(r)) { if (!r.status) { ver = -1; queue(sync); } toast(r.error); }
+    else if (!refused(r)) { if (matMang(r)) giuTreo(r.error); toast(r.error); }
     return r;
   }) : undefined;
   window.quayMayChu = () => doiVi('quay')?.then(r => r.ok ? r.i : -1);
@@ -256,21 +377,22 @@
 
   // --- giao dien tai khoan ---
   function form(reg, note = '', name = '') {
+    $('dlg').scrollTop = 0; // mo tu menu dang cuon thi khong mat tieu de
     $('body').innerHTML = `<h2>${reg ? 'Đăng ký' : 'Đăng nhập'}</h2><form class="tkf"><p class="msg" role="alert">${esc(note)}</p>
       <label>Tên<input name="name" required minlength="3" maxlength="20" autocomplete="username" autocapitalize="none" spellcheck="false" value="${esc(name)}"></label>
       <label>Mật khẩu<input name="pass" type="password" required minlength="8" maxlength="128" autocomplete="${reg ? 'new-password' : 'current-password'}"></label>
       ${reg ? '<div class="cap" hidden><img alt="Mã gồm 5 chữ số" width="210" height="72"><button type="button" class="go alt">Đổi hình</button><label>Mã trong hình<input name="ma" inputmode="numeric" maxlength="5" autocomplete="off"></label></div>' : ''}
-      ${reg ? '<p class="rule">Tên từ 3 ký tự, mật khẩu từ 8 ký tự. Hãy nhớ mật khẩu: chưa có cách lấy lại.</p>' + (khoa ? '<p class="rule">Chip chơi kiểu khách ở lại máy này, không chuyển sang tài khoản. Tài khoản mới có quà chào riêng.</p>' : '<label class="ck"><input name="carry" type="checkbox" checked>Chuyển tiến độ khách sang tài khoản này</label>') : '<p class="rule">Tiến độ khách vẫn giữ trên máy này, đăng xuất là thấy lại.</p>'}
+      ${reg ? `<p class="rule">Tên từ 3 ký tự, mật khẩu từ 8 ký tự. ${DEV ? 'Tạo xong sẽ hiện mã khôi phục một lần: chép lại để dùng khi quên mật khẩu.' : 'Hãy nhớ mật khẩu: chưa có cách lấy lại.'}</p>` + (khoa ? '<p class="rule">Chip chơi kiểu khách ở lại máy này, không chuyển sang tài khoản. Tài khoản mới có quà chào riêng.</p>' : '<label class="ck"><input name="carry" type="checkbox" checked>Chuyển tiến độ khách sang tài khoản này</label>') : '<p class="rule">Tiến độ khách vẫn giữ trên máy này, đăng xuất là thấy lại.</p>'}
       <div class="acts"><button class="go">${reg ? 'Tạo tài khoản' : 'Đăng nhập'}</button><button type="button" class="go alt">${reg ? 'Đã có tài khoản' : 'Đăng ký mới'}</button></div></form>`;
     const f = $('body').querySelector('form'), [ok, other] = f.querySelectorAll('.acts button'), cap = f.querySelector('.cap');
     let capId;
-    const hinh = async () => { // may chu khong co captcha thi an luon
+    const hinh = async () => { // captcha chi co o DEV; DEV tat captcha thi an luon
       const r = await api('GET', 'captcha');
       if (!f.isConnected || (!r.ok && r.status === 404) || r.tat) return;
       cap.hidden = false; f.elements.ma.required = true; f.elements.ma.value = '';
       if (r.ok) { capId = r.id; cap.querySelector('img').src = r.hinh; } else f.querySelector('.msg').textContent = r.error;
     };
-    if (cap) { cap.querySelector('button').onclick = hinh; hinh(); }
+    if (cap) { cap.querySelector('button').onclick = hinh; if (DEV) hinh(); }
     other.onclick = () => form(!reg, '', f.elements.name.value);
     f.onsubmit = async e => {
       e.preventDefault();
@@ -278,7 +400,11 @@
       ok.disabled = true;
       const { name: n, pass, carry } = f.elements, moved = reg && !!carry?.checked;
       await queue(async () => {
-        const r = await api('POST', reg ? 'register' : 'login', { name: n.value, pass: pass.value, ...(capId ? { captcha: capId, ma: f.elements.ma.value } : {}), ...(f.elements.ma_gt?.value ? { gt: f.elements.ma_gt.value } : {}), ...(moved ? { w } : {}) });
+        const goi = { name: n.value, pass: pass.value, ...(capId ? { captcha: capId, ma: f.elements.ma.value } : {}), ...(f.elements.ma_gt?.value ? { gt: f.elements.ma_gt.value } : {}), ...(moved ? { w } : {}) };
+        // Dong nguoi: may chu xep hang toi da khoang 25 giay, hang day thi tra 503 kem so giay (cho), chua tru luot hay ma captcha nao, nen tu thu lai duoc
+        const bao = t => { if (f.isConnected) f.querySelector('.msg').textContent = t; }, CHO = 'Đang có nhiều người cùng vào. Bạn đang trong hàng chờ, đừng đóng trang.', hen = setTimeout(bao, 2500, CHO);
+        let r; for (let i = 0; ; i++) { r = await api('POST', reg ? 'register' : 'login', goi, 45000); if (r.status !== 503 || !r.cho || i >= 8 || !f.isConnected) break; bao(CHO); await new Promise(x => setTimeout(x, r.cho * (700 + Math.random() * 600))); }
+        clearTimeout(hen);
         if (!r.ok) { if (f.isConnected) form(reg, r.error, n.value); return; }
         adopt(r);
         // Tien do da chuyen di thi khach bat dau lai, de nguoi sau tren may nay khong mang theo lan nua
@@ -290,9 +416,10 @@
   }
   async function logout(btn) {
     btn.disabled = true;
+    const ai = cur?.id;
     await queue(async () => {
-      await flush();
-      if (!cur) return;
+      await flush(); await sync(); // lenh dang xuat khong kem uid: hoi lai dang la ai, khong dang xuat nham nguoi vua vao o tab khac
+      const lech = lechNguoi(ai); if (lech) return toast(lech);
       if (dirty && !confirm('Chưa lưu được tiến độ mới nhất. Vẫn đăng xuất?')) { btn.disabled = false; return; }
       const r = await api('POST', 'logout', {});
       if (!r.ok) { btn.disabled = false; return toast(r.error); }
@@ -311,7 +438,8 @@
     f.onsubmit = async e => {
       e.preventDefault();
       const b = f.querySelector('button'), so = f.elements.so.value; b.disabled = true;
-      const x = await api('POST', 'sdt', { so });
+      // Lenh nay khong kem uid: hoi lai dang la ai roi moi gui, khong ghi so vao tai khoan vua dang nhap o tab khac
+      const ai = cur?.id, x = await queue(async () => { await sync(); const lech = lechNguoi(ai); if (lech) toast(lech); return lech ? { error: lech } : api('POST', 'sdt', { so }); });
       if (!f.isConnected) return;
       if (x.ok) hien(x); else { f.querySelector('.rule').textContent = x.error; b.disabled = false; }
     };
@@ -328,8 +456,9 @@
       const f = e.target, xoa = f.dataset.d === 'xoataikhoan', b = f.querySelector('button'), p = f.querySelector('.rule');
       if (b.disabled || !cur || (xoa && !confirm('Xóa hẳn tài khoản này? Không lấy lại được.'))) return;
       b.disabled = true;
+      const ai = cur.id;
       await queue(async () => {
-        await flush(); if (!cur) return;
+        await flush(); const lech = lechNguoi(ai); if (lech) return toast(lech);
         const r = await api('POST', f.dataset.d, { uid: cur.id, ...Object.fromEntries(new FormData(f)) });
         if (!r.ok) { if (r.status !== 401 && r.status !== 409) p.textContent = r.error; else if (!refused(r)) toast(r.error); return; }
         f.reset();
@@ -347,7 +476,7 @@
       : '<b>Tài khoản</b><p>Bạn đang chơi kiểu khách. Có tài khoản thì chơi tiếp được trên máy khác và nhập được mã quà.</p><div class="acts"><button class="go">Đăng nhập</button><button class="go alt">Đăng ký</button></div>';
     $('body').append(d);
     const [a, b] = d.querySelectorAll('button');
-    if (cur) { a.onclick = () => logout(a); baoVe(d); soDt(d); } else { a.onclick = () => form(false); b.onclick = () => form(true); }
+    if (cur) { a.onclick = () => logout(a); baoVe(d); if (DEV) soDt(d); } else { a.onclick = () => form(false); b.onclick = () => form(true); }
   };
   document.addEventListener('DOMContentLoaded', () => queue(sync));
 })();

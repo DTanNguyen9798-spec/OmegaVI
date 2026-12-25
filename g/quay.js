@@ -126,6 +126,7 @@ const qyScat = (g, k) => qyRow(k, `${g.sym[k][0]} (ô bất kỳ)`, [3, 4, 5].ma
 const QY = {
   caoboi: {
     name: 'Thị Trấn Bụi Đỏ', cols: 5, rows: 3, T: QY_CB, rtp: '96,63', tag: '243 cách', start: 'Chọn mức rồi quay',
+    cau: ['Hình giống nhau ở cột 1, 2 và 3 là trúng.', 'Số cách bằng tích số ô khớp của từng cột.', 'Huy hiệu x2 tính là 2 ô, x3 tính là 3 ô.', TQ_CAU_CHUNG],
     sym: { a: ['Quân A gỗ', 0, 'lac'], k: ['Quân K gỗ', 0, 'lac'], q: ['Quân Q gỗ', 0, 'lac'], ung: ['Ủng da', 1, 'nhun'], noi: ['Nồi đậu', 1, 'nhun'], ngua: ['Ngựa gỗ', 2, 'dua'], chon: ['Cảnh trưởng Gấu Mèo', 3, 'nhay'], w2: ['Huy hiệu x2', 3, 'xoay'], w3: ['Huy hiệu x3', 3, 'xoay'], tem: ['Tem thư', 3, 'lac'] },
     round: (bet, r = rnd) => qyFreeRound(QY_CB, qyCbSpin, bet, r),
     note: s => s.ways.map(x => `${QY.caoboi.sym[x.sym][0]} ${x.x} cách`),
@@ -136,6 +137,7 @@ const QY = {
   },
   movang: {
     name: 'Mỏ Vàng Chuột Chũi', cols: 5, rows: 3, T: QY_MV, rtp: '95,97', tag: '10 dòng', start: 'Chọn mức rồi quay',
+    cau: ['Dòng trúng cần từ 3 hình giống nhau, liền từ cột 1.', 'Cuốc bạc thay mọi hình trừ Cục vàng.', `Cục vàng không tính dòng; đủ ${QY_MV.du} cục thì vào Giữ Vàng.`, TQ_CAU_CHUNG],
     sym: { da: ['Đá quặng', 0, 'lac'], den: ['Đèn dầu', 0, 'dua'], cuoc: ['Cuốc', 1, 'dua'], xe: ['Xe goòng', 1, 'nhun'], mu: ['Mũ đèn', 2, 'nhun'], chui: ['Chuột chũi', 3, 'nhay'], wild: ['Cuốc bạc', 3, 'xoay'], vang: ['Cục vàng', 3, 'nhun'] },
     round: (bet, r = rnd) => qyMvRound(bet, r),
     note: s => [`${s.lines.length} dòng trúng`],
@@ -147,6 +149,7 @@ const QY = {
   },
   rongbien: {
     name: 'Rồng Biển Mây', cols: 5, rows: 3, T: QY_RB, rtp: '95,03', tag: '10 dòng', start: 'Chọn mức rồi quay',
+    cau: ['Dòng trúng cần từ 3 hình giống nhau, liền từ cột 1.', 'Rồng phủ kín cột và thay mọi hình trừ Ngọc rồng.', `3 · 4 · 5 ngọc trở lên được ${[3, 4, 5].map(n => QY_RB.free[n]).join(' · ')} lượt miễn phí.`, TQ_CAU_CHUNG],
     sym: { quat: ['Quạt lụa', 0, 'lac'], tien: ['Đồng tiền cổ', 0, 'xoay'], sen: ['Hoa sen', 1, 'nhun'], cacanh: ['Cá chép', 1, 'dua'], ho: ['Hổ đá', 2, 'nhay'], phuong: ['Phượng', 3, 'dua'], wild: ['Rồng', 3, 'nhay'], ngoc: ['Ngọc rồng', 3, 'nhun'] },
     round: (bet, r = rnd) => qyFreeRound(QY_RB, qyRbSpin, bet, r),
     note: s => s.lines.length ? [`${s.lines.length} dòng trúng`] : [],
@@ -157,6 +160,7 @@ const QY = {
   },
   xuongkeo: {
     name: 'Xưởng Kẹo Trái Cây', cols: 6, rows: 4, T: QY_XK, rtp: '95,19', tag: 'Hệ số x1', start: 'Đủ 6 hình giống nhau là trúng', roi: 1,
+    cau: ['Đủ 6 hình giống nhau ở ô bất kỳ là trúng.', 'Kẹo sao không tính hình trúng, chỉ cộng vào hệ số.', 'Khi có trúng, chip nhân với tổng số trên Kẹo sao.', TQ_CAU_CHUNG],
     sym: { chanh: ['Kẹo chanh', 0, 'lac'], nho: ['Kẹo nho', 0, 'dua'], dau: ['Kẹo dâu', 0, 'nhun'], cam: ['Kẹo cam', 1, 'xoay'], dua: ['Kẹo dứa', 1, 'lac'], tao: ['Táo bọc đường', 2, 'nhun'], tim: ['Tim thạch', 3, 'nhun'], sao: ['Kẹo sao', 3, 'xoay'] },
     round: (bet, r = rnd) => qyXkRound(bet, r),
     note: s => s.nhom.map(x => `${x.n} ${QY.xuongkeo.sym[x.sym][0]}`),
@@ -168,11 +172,12 @@ const QY = {
 };
 
 // ===================== Khung dien =====================
-let qyId = 'caoboi', qyTok = 0, qyBusy = false, qyFast = false, qyAuto = 0, qyTimers = [], qyCountT;
-const qyLast = {};
-const qyMs = ms => ms * (qyFast ? .4 : 1);
-const qyWait = ms => new Promise(ok => qyTimers.push(setTimeout(ok, qyMs(ms))));
-const qySfx = (n, a) => window.sfx?.(n, a);
+let qyId = 'caoboi', qyTok = 0, qyBusy = false, qyFast = false, qyAuto = 0, qyDau = 0, qyTimers = [], qyCountT;
+let qyLuot = false; // nguoi choi da cham de bo qua phan dien
+const qyLast = {}, qyCho = new Set();
+const qyMs = ms => qyLuot ? 0 : ms * (qyFast ? .4 : 1);
+const qyWait = ms => new Promise(ok => { const xong = () => { qyCho.delete(xong); ok(); }; qyCho.add(xong); qyTimers.push(setTimeout(xong, qyMs(ms))); });
+const qySfx = (n, a) => qyLuot || window.sfx?.(n, a);
 const qyEls = s => Array.from(document.querySelectorAll(s));
 const qySrc = (f, id = qyId) => `assets/generated/${id}/lop/${f}.webp`;
 const qyImg = (k, id = qyId) => `<img class="qy-i" src="${qySrc('s' + k, id)}" alt="${QY[id].sym[k][0]}" draggable="false">`;
@@ -184,6 +189,24 @@ const qyMsg = t => { $('qyMsg').innerHTML = t; };
 const qyTag = t => { $('qyTag').innerHTML = t; };
 const qyDen = n => `Giữ Vàng <span class="qy-den" role="img" aria-label="Còn ${n} lượt">${[0, 1, 2].map(i => `<i class="${i < n ? 'on' : ''}"></i>`).join('')}</span>`;
 const qyKhung = (c, on) => $('qyBoard').classList.toggle(c, on);
+// Phep tinh cua mot buoc: 243 cach (ways), dong (lines) hoac Xuong Keo (nhom), them tem / ngoc; Giu Vang thi cong cac cuc
+function qyTinh(s, id = qyId) {
+  const g = QY[id], mul = s.mul || 1, ten = (n, k) => tqChu(`${n} ${g.sym[k][0]}`);
+  if (s.kind) return s.kind === 'day' ? `${tqChu('Đầy 15 ô')} = ${tqSo(s.win)}` : tqPhep(s.vang.map(v => [tqChu('Cục vàng'), v[2]]), 1, s.win);
+  const ve = s.ways ? s.ways.map(x => [`${tqChu(g.sym[x.sym][0])} ${tqChu(`${x.n} cột`)}: ${tqChu(`${x.x} cách`)} × ${tqSo(x.win / x.x / mul)}`, x.win / mul, true])
+    : (s.lines || s.nhom).map(x => [ten(x.n, x.sym), x.win / (s.nhom ? 1 : mul)]);
+  if (s.scWin) ve.push([ten(s.sc.length, g.T.scat), s.scWin / mul]);
+  return tqPhep(ve, mul, s.win);
+}
+function qyTinhVan(res, id = qyId) {
+  const buoc = res.steps.filter(s => s.win);
+  if (buoc.length < 2) return buoc.length ? qyTinh(buoc[0], id) : '';
+  const [dau, ...them] = res.steps, cong = l => l.reduce((s, x) => s + x.win, 0);
+  const phan = res.free ? [['Lượt đầu', dau.win], [`${res.free} lượt miễn phí`, cong(them)]]
+    : [['Lượt đầu', dau.win], ['Giữ Vàng', cong(them.filter(s => s.kind !== 'day'))], ['Đầy 15 ô', cong(them.filter(s => s.kind === 'day'))]];
+  return tqCong(phan.filter(x => x[1]));
+}
+const qyCalc = t => { $('qyTinh').innerHTML = t; };
 // Hinh trang tri luc dang quay: boc deu, bo hinh dac biet
 const qyMo = g => { const l = Object.keys(g.T.p); return l[Math.floor(Math.random() * l.length)]; };
 function qyCount(to, ms) {
@@ -202,11 +225,12 @@ function qyControls() {
   qyEls('#body [data-stake]').forEach(b => { b.disabled = qyBusy || qyAuto > 0; b.setAttribute('aria-pressed', +b.dataset.stake === stake); });
   $('act').disabled = qyBusy || qyAuto > 0;
   $('qyFast').setAttribute('aria-pressed', qyFast);
-  $('qyAuto').textContent = qyAuto ? `Dừng (${qyAuto})` : 'Tự quay 10';
+  $('qyAuto').textContent = qyAuto ? `Dừng (${qyAuto})` : 'Tự quay';
   $('qyAuto').setAttribute('aria-pressed', qyAuto > 0);
+  tqCauChay(!qyBusy && !qyAuto);
 }
 function qyStop() {
-  qyTok++; qyBusy = false; qyAuto = 0;
+  qyTok++; qyBusy = false; qyAuto = 0; qyLuot = false; qyCho.clear(); tqCauDung();
   qyTimers.forEach(t => { clearTimeout(t); clearInterval(t); }); qyTimers = [];
   clearInterval(qyCountT);
   qyEls('.qy-big,.qy-banner').forEach(e => e.remove());
@@ -223,21 +247,26 @@ function qyOpen(id) {
       <div class="qy-frame"><div class="qy-grid">${Array.from({ length: g.cols }, (_, c) => `<div class="qy-col" id="qy-col${c}">${Array.from({ length: g.rows }, (_, r) => `<div class="qy-c" id="qy-${c}-${r}"></div>`).join('')}</div>`).join('')}</div>
       <svg class="qy-lines" id="qyLines" viewBox="0 0 500 300" preserveAspectRatio="none" aria-hidden="true"></svg></div></div>
     <p class="msg" id="qyMsg" aria-live="polite">${g.start}</p>${chipsRow()}
-    <div class="qy-btns"><button class="go alt" id="qyFast">Quay nhanh</button><button class="go qy-spin" id="act">Quay</button><button class="go alt" id="qyAuto">Tự quay 10</button></div>
+    <div class="qy-btns"><button class="go alt" id="qyFast">Quay nhanh</button><button class="go qy-spin" id="act">Quay</button><button class="go alt" id="qyAuto">Tự quay</button></div>
+    <div class="tq" id="qyTq" popover="manual" role="group" aria-label="Tự quay" hidden></div><p class="tq-tinh" id="qyTinh"></p>${tqCauVe(g.cau)}
     <details class="qy-help"><summary>Bảng trả thưởng và luật</summary><div id="qyPay"></div></details></div>`;
   qyPaint(qyLast[id]); qyCount.v = 0;
   // Muc dat khong chia het cho 10 thi co chip le (tile.js da tu ghi cau nay khi quan tri doi ti le)
   const le = () => stake % 10 && !(typeof TILE !== 'undefined' && TILE.nay[id] !== undefined) ? qyRule('Chip lẻ được làm tròn lên hoặc xuống ngẫu nhiên, cơ hội đúng bằng phần lẻ.') : '';
   const bang = () => { $('qyPay').innerHTML = QY[id].paytable() + le() + qyRule(`Tổng trả về lý thuyết ${g.rtp}%.`, 'Mỗi ô bốc ngẫu nhiên độc lập.'); };
   bang();
-  onStake(() => { qyControls(); bang(); });
+  onStake(() => { tqDong($('qyTq')); qyControls(); bang(); }); // bang Tu quay ghi muc lo theo muc dat cu nen phai dong
   $('act').onclick = () => { if (!qyBusy) qySpin(); };
   $('qyFast').onclick = () => { qyFast = !qyFast; qyControls(); };
   $('qyAuto').onclick = () => {
     if (qyAuto) { qyAuto = 0; return qyControls(); }
-    qyAuto = 10;
-    if (qyBusy) qyControls(); else qySpin();
+    tqMo($('qyTq'), id !== 'xuongkeo', () => {
+      qyAuto = tq.n; qyDau = w.chip;
+      if (qyBusy) qyControls(); else qySpin();
+    });
   };
+  // Cham vao khung khi dang quay: hien ket qua ngay. Chip da chot tu truoc nen chi bo phan dien
+  $('qyBoard').onclick = () => { if (!qyBusy || qyLuot) return; qyLuot = true; [...qyCho].forEach(f => f()); };
   qyControls(); qyThu();
   onLeave = qyStop;
 }
@@ -245,15 +274,16 @@ function qyOpen(id) {
 // Chot chip truoc, dien sau
 async function qySpin() {
   const id = qyId, g = QY[id], bet = stake;
+  qyLuot = false;
   if (!pay(bet)) { qyAuto = 0; qyControls(); return qyMsg(need); }
   const res = g.round(bet), tok = ++qyTok;
   settle(id, bet, res.total);
   return qyDienVan(id, res, bet, tok);
 }
-// Dien mot van da chot: dung chung voi van do may chu rut (dev/choi.js)
+// Dien mot van da chot: dung chung voi van do may chu rut (g/choi.js)
 async function qyDienVan(id, res, bet, tok) {
   const g = QY[id], net = res.total - bet;
-  qyTimers = []; qyBusy = true;
+  qyLuot = false; qyTimers = []; qyBusy = true; tqDong($('qyTq')); qyCalc('');
   if (qyAuto) qyAuto--;
   qyLast[id] = res.steps.filter(s => s.grid).at(-1).grid;
   $('qyChip').textContent = fmt(w.chip - res.total);
@@ -264,15 +294,22 @@ async function qyDienVan(id, res, bet, tok) {
     await qyShow(res, net > 0, tok);
     if (tok !== qyTok) return;
   }
-  qySetWin(res.total);
+  qyLuot = false;
+  qySetWin(res.total); qyCalc(qyTinhVan(res, id));
   $('qyChip').textContent = fmt(w.chip);
   qyMsg(!res.total ? `Chưa trúng. ${outcome(net)}` : `Nhận ${fmt(res.total)}. ${outcome(net)}`);
   if (net >= bet * 8) { await qyBig(res.total, bet, tok); if (tok !== qyTok) return; }
   else celebrate(net, bet);
   qyBusy = false;
   if (qyAuto && w.chip < stake) { qyAuto = 0; qyMsg(need); }
+  const ly = qyAuto ? tqDung({ bet, net, bonus: res.free > 0 || res.steps.some(s => s.kind), chip: w.chip, dau: qyDau }) : '';
+  if (ly) { qyAuto = 0; $('qyMsg').insertAdjacentHTML('beforeend', ` <span>${ly}</span>`); }
   qyControls();
-  if (qyAuto) { await qyWait(still() ? 900 : net > 0 ? 1500 : 650); if (tok === qyTok && qyAuto && !qyBusy) qySpin(); }
+  if (qyAuto) {
+    await qyWait(still() ? 900 : net > 0 ? 1500 : 650);
+    await tqCho(() => tok === qyTok && qyAuto && !qyBusy, qyWait, qyMsg);
+    if (tok === qyTok && qyAuto && !qyBusy) qySpin();
+  }
 }
 const qyThu = () => { if (typeof thuChay === 'function') thuChay(); }; // g/thu.js: rong dong
 const qyVui = on => $('qyNv').classList.toggle('vui', on);
@@ -350,7 +387,7 @@ async function qyShow(res, party, tok) {
     // Ngoc va tem dem truoc khi rong phu cot
     if (s.scWin) {
       qyMarks(s.sc, party); qyVui(party);
-      qyMsg(`${s.sc.length} ${g.sym[g.T.scat][0]}: ${fmt(s.scWin)}`);
+      qyMsg(`${s.sc.length} ${g.sym[g.T.scat][0]}: ${fmt(s.scWin)}`); qyCalc(qyTinh(s));
       cong(s.scWin, 600); qySfx('gift');
       await qyWait(1000); if (tok !== qyTok) return;
       qyMarks([], false);
@@ -363,7 +400,7 @@ async function qyShow(res, party, tok) {
     if (tien) {
       qyMarks(s.marks, party, s.lines); qyVui(party);
       const goc = s.goc ?? tien;
-      qyMsg(`${g.note(s).join(', ')}: ${fmt(goc)}`);
+      qyMsg(`${g.note(s).join(', ')}: ${fmt(goc)}`); qyCalc(qyTinh(s));
       cong(goc, 600);
       if (party && (i || res.free)) qySfx('push');
       await qyWait(res.free ? 1000 : 750); if (tok !== qyTok) return;
@@ -412,7 +449,7 @@ async function qyGiu(s, cong, tok) {
     await qyBanner('vang', 'Giữ Vàng', 'Có 3 lượt, thêm cục mới thì đếm lại', tok); if (tok !== qyTok) return;
     qyKhung('giu', true); return;
   }
-  if (s.kind === 'day') { qyKhung('day', true); qyMsg(`Đầy 15 ô: ${fmt(s.win)}`); cong(s.win, 1500); qySfx('bigwin'); rain(130); await qyWait(2200); if (tok === qyTok) qyKhung('day', false); return; }
+  if (s.kind === 'day') { qyKhung('day', true); qyMsg(`Đầy 15 ô: ${fmt(s.win)}`); cong(s.win, 1500); qySfx('bigwin'); if (!qyLuot) rain(130); await qyWait(2200); if (tok === qyTok) qyKhung('day', false); return; }
   const o = qyEls('.qy-grid .qy-c.trong');
   o.forEach(e => e.classList.add('lan'));
   await qyWait(560); if (tok !== qyTok) return;
@@ -451,7 +488,7 @@ function qyBig(total, bet, tok) {
     qyTimers.push(tick);
     const close = () => { clearInterval(tick); e.remove(); ok(); };
     e.onclick = () => done ? close() : finish();
-    qySfx('bigwin'); rain(130);
+    qySfx('bigwin'); rain(130); if (typeof rung === 'function') rung(); // may choi va test khong nap fx.js
     qyTimers.push(setTimeout(() => e.isConnected && close(), ms + 2600));
   });
 }

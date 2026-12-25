@@ -80,8 +80,8 @@
   #dlg.g-xocdia #body>h2+p{margin:0 0 8px;font-size:13px}
   #dlg.g-xocdia #body>.msg{font-size:12px}
   #dlg.g-xocdia #body>.rule{display:none}
-  #dlg.g-xocdia #body>.chips{grid-row:6;grid-column:1/3;margin:10px 0 0;align-self:center}
-  #dlg.g-xocdia #body>.acts{grid-row:6;grid-column:3/5;margin:10px 0 0;align-self:center}
+  #dlg.g-xocdia #body>.chips{grid-row:6;grid-column:1/3;margin:4px 0 0;align-self:center}
+  #dlg.g-xocdia #body>.acts{grid-row:6;grid-column:3/5;margin:4px 0 0;align-self:center}
   #dlg.g-xocdia #body .chips button{width:40px;height:40px;min-width:0;font-size:12px}
   #dlg.g-xocdia #body>.xdkhung{margin:-8px -10px;border-width:14px;border-image-width:14px}
   #dlg.g-xocdia .bc button{min-height:50px;border-width:8px;border-image-width:8px}
@@ -110,3 +110,29 @@
 #dlg.g-xocdia #body>.acts{display:flex;flex-wrap:nowrap;justify-content:center;gap:6px}
 #dlg.g-xocdia #body>.acts .go{min-width:0;padding-inline:clamp(6px,2vw,18px);white-space:nowrap;font-size:clamp(12px,3.6vw,16px)}
 @media(max-height:500px) and (orientation:landscape){#dlg.g-xocdia .msg button{min-height:22px;padding:0 10px;margin:0 4px;font-size:12px;box-shadow:none}}
+
+/* nan bat va dai lich su */
+#dlg.g-xocdia .vls{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 12px;margin:6px auto 0;color:#e8d3a4;font-size:12.5px}
+#dlg.g-xocdia .vls label{display:flex;align-items:center;gap:6px;min-height:32px;font-weight:800;font-size:14px}
+#dlg.g-xocdia .vls input{width:20px;height:20px;accent-color:#e9b04a}
+#dlg.g-xocdia .vls .dai{display:flex;justify-content:center;gap:3px;max-width:100%;overflow:hidden}
+#dlg.g-xocdia .vls .tk{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px 9px;padding:1px 10px;border-radius:12px;background:#0a0504c4}
+#dlg.g-xocdia .vls .tk span{display:flex;align-items:center;gap:2px;font-weight:800;white-space:nowrap}
+#dlg.g-xocdia .busy .vls .dai i:last-child,#dlg.g-xocdia .busy .vls .tk{visibility:hidden}
+#dlg.g-xocdia #body>.vls{grid-row:9}
+#dlg.g-xocdia .vls .dai i{flex:none;width:20px;height:20px;border-radius:50%;font:800 11px/20px 'Baloo 2',sans-serif;font-style:normal;text-align:center}
+#dlg.g-xocdia .vls .dai i.le{background:#a3112a;color:#ffe9b0;box-shadow:inset 0 0 0 1px #ffd98a}
+#dlg.g-xocdia .vls .dai i.chan{background:#e9eef2;color:#16202a;box-shadow:inset 0 0 0 1px #8fa0ad}
+#dlg.g-xocdia .vls .dai i:last-child{box-shadow:0 0 0 2px #ffd36a}
+#dlg.g-xocdia #body.busy.nan .xdbat{display:block;animation:tx-lac .9s both;pointer-events:auto;touch-action:none;cursor:grab}
+@media (orientation:portrait) and (max-width:699px){#dlg.g-xocdia #body>.vls{grid-row:11}}
+@media (max-height:500px) and (orientation:landscape){#dlg.g-xocdia #body>.vls{grid-row:7;margin-top:4px}#dlg.g-xocdia .vls label{min-height:26px}}
+/* man may tinh: dai lich su nam truoc dong luat va van thay duoc khong can cuon */
+@media (min-width:700px) and (min-height:501px){#dlg.g-xocdia #body>.vls{grid-row:8}#dlg.g-xocdia #body>.rule{grid-row:9}}
+@media (min-width:700px) and (min-height:501px) and (max-height:800px){#dlg.g-xocdia #body{--d:clamp(150px,28vh,220px)}}
+
+/* trung 4 do, 4 trang: bon dong roi tam dia xep thanh vong, men dia sang len (bnHiem trong ban.js) */
+.bnh-men{fill:#c9d6de;opacity:.22;animation:bnh-mo .5s .5s both}
+.bnh-men.do{fill:#c4182c;opacity:.4}
+.bnh-xu{filter:drop-shadow(0 5px 5px #000a);animation:xd-bung .5s calc(var(--i)*.07s) cubic-bezier(.2,.9,.3,1) both}
+@keyframes xd-bung{from{opacity:0;transform:translate(var(--x),var(--y)) scale(.5) rotate(-90deg)}}

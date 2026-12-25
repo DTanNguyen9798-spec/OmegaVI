@@ -2,24 +2,44 @@
 .lvs{margin-bottom:4px}
 .lv-chu{text-align:center;font-size:13px;color:#ffe9c0;margin:-4px 0 8px;text-shadow:0 1px 3px #000}
 .lvc-day{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
-.lvc{position:relative;isolation:isolate;aspect-ratio:3/4.3;overflow:hidden;border-radius:14px;border:1px solid #d9b36a;background:#120b08;box-shadow:0 8px 18px #0009,inset 0 0 0 1px #0008;transition:transform .2s;text-align:center}
+.lvc-o{position:relative;min-width:0}
+.lvc{position:relative;display:block;width:100%;isolation:isolate;aspect-ratio:3/4.3;overflow:hidden;border-radius:14px;border:1px solid #d9b36a;background:#120b08;box-shadow:0 8px 18px #0009,inset 0 0 0 1px #0008;transition:transform .2s;text-align:center}
 .lvc:hover{transform:translateY(-4px)}.lvc:active{transform:scale(.97)}
 .lvc img{position:absolute;pointer-events:none;user-select:none}
 .lvc-nen{inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;z-index:-3}
 .lvc-ng{left:50%;bottom:19%;height:74%;width:auto;translate:-48% 0;z-index:-2}
 .lvc:after{content:'';position:absolute;inset:48% 0 0;z-index:-1;background:linear-gradient(#0000,#0d0705 62%)}
-.lvc-vat{z-index:0;height:auto;filter:drop-shadow(0 4px 6px #000)}
+.lvc-vat{z-index:0;translate:0 -14px;height:auto;filter:drop-shadow(0 4px 6px #000)}
 .lvc-vat.v-longho{width:87%;left:6%;top:38%}.lvc-vat.v-baccarat{width:102%;left:-4%;top:26%}.lvc-vat.v-roulette{width:69%;left:-6%;top:42%}.lvc-vat.v-sicbo{width:151%;left:-40%;top:4%}.lvc-vat.v-xocdia{width:85%;left:-19%;top:42%}
-.lvc b{position:absolute;inset:auto 0 23px;font:700 17px/1.2 'Noto Serif','Times New Roman',serif;color:#f6dca0;text-shadow:0 2px 3px #000}
+.lvc b{position:absolute;inset:auto 0 38px;font:700 17px/1.2 'Noto Serif','Times New Roman',serif;color:#f6dca0;text-shadow:0 2px 3px #000}
+.lvc-muc{position:absolute;inset:auto 0 23px;font-size:11.5px;line-height:15px;font-weight:700;color:#f6dca0}
 .lvc small{position:absolute;inset:auto 0 6px;font-size:11.5px;line-height:1.3;color:#e8dcc4}
+/* Giay con nhan cuoc, dau yeu thich, o mo khi mat ket noi hay tam dong */
+.lvc-gio{position:absolute;left:6px;top:28px;padding:0 8px;border-radius:11px;background:#0b0705e6;box-shadow:inset 0 0 0 1.5px #3fcf83;color:#c9f7dc;font-size:13px;font-weight:800;line-height:22px;font-variant-numeric:tabular-nums}
+.lvc-gio:empty{display:none}.lvc-gio.gap{box-shadow:inset 0 0 0 1.5px #ff6a4a;color:#ffb3a0}
+.lvc-sao{position:absolute;right:0;top:22px;width:40px;height:40px;font-size:21px;line-height:40px;color:#fff9;text-shadow:0 0 3px #000,0 1px 3px #000}
+.lvc-sao[aria-pressed=true]{color:#ffd65c}
+.lvc-o.xam .lvc img{filter:grayscale(.85) brightness(.55)}
+.lvc-o.xam small{inset:auto 6px 4px;border-radius:9px;background:#3a2a20;color:#ffe9c0;font-weight:700}.lvc-o.khoa small{background:#8a1f1a;color:#fff}
+.lvc-loc{display:flex;justify-content:center;gap:7px;margin:0 0 9px}
+.lvc-loc button{flex:none;height:40px;padding:0 13px;border-radius:20px;border:1px solid #d9b36a88;background:#170d08d9;color:#f0dfbd;font-size:13.5px;font-weight:700;white-space:nowrap}
+.lvc-loc [aria-pressed=true]{background:linear-gradient(#f9e3ab,#c98f35);color:#241405;border-color:#f9e3ab}
+.lvs-loi:not(:empty){display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 9px;padding:7px 12px;border-radius:12px;border:1px solid #ff8a6a;background:#3a120ce8;color:#ffe0d4;font-size:14px;font-weight:700}
+.lvs-loi .go{flex:none;min-height:40px;padding:6px 14px;font-size:15px}
+.lvc-day:has(.lvc-rong){display:block}
+.lvc-rong{padding:26px 12px;text-align:center;font-size:14px;color:#ffe9c0;border:1px dashed #d9b36a88;border-radius:14px;background:#170d08a6}
+.lvc-cau{position:absolute;inset:6px 6px auto;height:17px;overflow:hidden;display:flex;flex-flow:row-reverse wrap;justify-content:center;gap:2px}
+.lvc-cau i{box-sizing:border-box;min-width:17px;height:17px;padding:0 3px;border-radius:9px;background:var(--k);box-shadow:inset 0 0 0 1px #fff6;color:#fff;font:800 10px/17px 'Baloo 2',sans-serif}
+.lv-nhac{text-align:center;font-size:12px;color:#e8dcc4;margin:8px 0 0;text-shadow:0 1px 3px #000}
 .lv-giu{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;padding:8px 12px;border-radius:12px;border:1px solid #d9b36a;background:#170d08e8}
 .lv-giu b{color:#f6dca0}.lv-giu .go{padding:6px 14px;font-size:15px;flex:none}
-@media(max-width:620px){.lvc-day{grid-template-columns:repeat(5,33%);overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;margin:0 -12px;padding:0 12px 6px}.lvc{scroll-snap-align:center}}
+@media(max-width:620px){.lvc-day{grid-template-columns:repeat(5,33%);overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;margin:0 -12px;padding:0 12px 6px}.lvc-o{scroll-snap-align:center}.lvc-loc{justify-content:flex-start;overflow-x:auto;scrollbar-width:none;margin:0 -12px 9px;padding:0 12px}}
 
 /* ===== Man hinh ban ===== */
 dialog.g-live[open]{width:100vw;max-width:none;height:100dvh;max-height:none;padding:0;border:0;border-radius:0;overflow:hidden;background:#0b0705;animation:none}
 dialog.g-live[open] #body{max-width:none;height:100%}
 .g-live #close{top:max(6px,env(safe-area-inset-top));right:8px;width:34px;height:34px;font-size:22px;background:#1b120dcc;border:1px solid #d9b36a;box-shadow:none;color:#f6dca0}
+.g-live #close:after{content:"";position:absolute;inset:-5px}
 .lvr{--v:#d9b36a;--vs:#f6dca0;isolation:isolate;position:relative;height:100%;display:grid;grid:auto minmax(150px,1fr) auto auto/minmax(0,1fr);color:#f4ead6;font-variant-numeric:tabular-nums}
 .lvr button{touch-action:manipulation}
 .lvr p{margin:0}
@@ -161,7 +181,7 @@ dialog.g-live[open] #body{max-width:none;height:100%}
 .lv-chip [aria-pressed=true]{transform:translateY(-4px) scale(1.08);outline:2px solid var(--vs);outline-offset:1px}
 .lv-nut{display:flex;align-items:center;gap:6px;min-width:0}
 .lv-nut span{display:none}
-.lv-nut button,.lv-nap button{height:36px;padding:0 10px;border-radius:8px;border:1px solid var(--v);font-size:13.5px;font-weight:700;white-space:nowrap;color:var(--vs);background:#1b120d}
+.lv-nut button,.lv-nap button{height:40px;padding:0 10px;border-radius:8px;border:1px solid var(--v);font-size:13.5px;font-weight:700;white-space:nowrap;color:var(--vs);background:#1b120d}
 .lv-nut button:disabled{opacity:.4}
 
 /* Mang chip vao ban */
@@ -190,7 +210,8 @@ dialog.g-live[open] #body{max-width:none;height:100%}
   .lvb-xd .lvo{height:min(20vh,84px)}.lvb-xd .to{height:min(26vh,110px)}
   .lvb-ro{grid-template-columns:repeat(14,1fr);grid-auto-rows:min(14vh,56px)}.lvb-ro .lvo{grid-area:var(--h)}
 }
-@media(min-aspect-ratio:1/1) and (max-height:480px){.lv-ds ul{grid-template-columns:1fr}.lv-san{--x:0}.lvb-sb{min-height:178px}.lv-gio{width:56px;height:56px;top:44px}.lv-minh{top:44px}.lv-gio b{font-size:20px}.lv-gio small{bottom:9px;font-size:8.5px}}
+/* hang chip cuon ngang rieng de nut Dat lai, Xoa luon trong man */
+@media(min-aspect-ratio:1/1) and (max-height:480px){.lv-chip{flex:0 1 auto;min-width:0;overflow-x:auto;scrollbar-width:none;margin:-9px 0 -4px;padding:9px 4px 4px}.lv-chip button,.lv-nut{flex:none}.lv-chip{gap:3px}.lv-chip button{width:35px;height:35px}.lv-dock{gap:5px}.lv-ds ul{grid-template-columns:1fr}.lv-san{--x:0}.lvb-sb{min-height:178px}.lv-gio{width:56px;height:56px;top:44px}.lv-minh{top:44px}.lv-gio b{font-size:20px}.lv-gio small{bottom:9px;font-size:8.5px}}
 @media(min-width:1000px) and (min-height:620px){
   .lvr{grid:minmax(220px,1fr) auto/minmax(0,1fr) 292px}
   .lv-san{grid-area:1/1}.lv-duoi{grid-area:2/1;display:block;padding:0 18px 14px}

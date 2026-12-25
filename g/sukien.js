@@ -54,7 +54,15 @@ if (typeof views === 'object') (() => {
   const slide0 = showSlide; showSlide = i => { slide0(i); const b = $('banner').querySelector('.sl.on'); if (b?.dataset.sk && !document.hidden && !$('dlg').open) dem('skXem', b.dataset.sk); };
 
   // Moi lan dang nhap (hay mo lai sanh khi da dang nhap) hien mot lan. Dang mo cua so khac thi doi ve sanh
-  const thu = () => { if (!doi || $('dlg').open || document.hidden) return; doi = false; tuMo = true; if (cur() && nho()[cur().id] !== day() && dsHien().length) moSk('', true); else tuMo = false; };
+  const hien = () => { tuMo = true; if (cur() && nho()[cur().id] !== day() && dsHien().length) moSk('', true); else tuMo = false; };
+  // DEV: nguoi dang tu khoa cuoc (dev/gioihan.js) thi khong moi chao; hoi khong duoc cung khong hien. LIVE khong co duong nay nen khong hoi
+  const dangKhoa = async () => { try { const r = await fetch('/api/gioihan'); return !r.ok || (await r.json()).khoa > 0; } catch { return true; } };
+  const thu = async () => {
+    if (!doi || $('dlg').open || document.hidden) return; doi = false;
+    if (document.documentElement.dataset.moi !== 'DEV') return hien();
+    const id = cur()?.id; if (!id || await dangKhoa() || cur()?.id !== id) return;
+    if ($('dlg').open || document.hidden) doi = true; else hien(); // trong luc hoi da mo cua so khac: doi ve sanh
+  };
   window.skVao = () => { doi = true; setTimeout(thu, 700); };
   $('dlg').addEventListener('close', () => setTimeout(thu, 300)); document.addEventListener('visibilitychange', thu);
 })();

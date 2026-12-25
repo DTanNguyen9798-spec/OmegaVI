@@ -11,10 +11,10 @@ Khai đúng sự thật trong bảng câu hỏi xếp tuổi: **có cờ bạc m
 CHỈ DÀNH CHO NGƯỜI TỪ 18 TUỔI. ĐÂY LÀ TRÒ CHƠI GIẢI TRÍ, KHÔNG PHẢI CỜ BẠC TIỀN THẬT.
 Chip chỉ dùng để chơi trong OmegaVI. Chip không đổi được ra tiền, quà hay hàng hóa, không chuyển hay bán lại được. Bạn không thể kiếm tiền từ trò chơi này. Chơi thắng ở đây không nói lên gì về đánh bạc tiền thật.
 
-Trong sảnh có 39 trò:
-• Bài: Tiến Lên, Tiến Lên Đếm Lá, Phỏm, Bài Cào, Xì Dách, Poker, Baccarat
+Trong sảnh có 42 trò:
+• Bài: Tiến Lên, Tiến Lên Đếm Lá, Phỏm, Liêng, Bài Cào, Xì Dách, Poker, Baccarat
 • Xúc xắc và bàn: Bầu Cua, Tài Xỉu, Xóc Đĩa, Sicbo, Rồng Hổ
-• Vòng quay, cột quay, cào thẻ, keno, leo tháp
+• Vòng quay, cột quay, cào thẻ, keno, lô tô, đua thú, leo tháp
 • Bắn cá nhiều vùng biển
 
 Có điểm danh hằng ngày để nhận điểm đổi chip.
@@ -28,10 +28,10 @@ Có điểm danh hằng ngày để nhận điểm đổi chip.
 FOR ADULTS 18+ ONLY. THIS IS ENTERTAINMENT, NOT REAL-MONEY GAMBLING.
 Chips are only for playing in OmegaVI. They cannot be exchanged for money, gifts or goods, and cannot be transferred or resold. You cannot earn money from this game. Winning here says nothing about real-money gambling.
 
-39 games in one lobby:
-• Cards: Tien Len, Tien Len Card Count, Phom Rummy, Three Card Cao, Blackjack, Poker, Baccarat
+42 games in one lobby:
+• Cards: Tien Len, Tien Len Card Count, Phom Rummy, Lieng, Three Card Cao, Blackjack, Poker, Baccarat
 • Dice and tables: Gourd Crab, Big Small, Coin Shake, Sicbo, Dragon Tiger
-• Wheels, reels, scratch cards, keno, tower climb
+• Wheels, reels, scratch cards, keno, loto, beast race, tower climb
 • Fishing games across several seas
 
 Check in daily for points you can turn into chips.

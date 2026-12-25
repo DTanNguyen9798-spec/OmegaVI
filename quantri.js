@@ -1,11 +1,13 @@
 // Phan quan tri mo rong cua may chu: so chip, chinh va chuyen chip, ti le tra, tai khoan may, doi thuong, quang cao, bao cao.
 // server.js goi gan() mot lan. Co so du lieu cu chi duoc THEM bang va cot, khong sua hay xoa dong nao.
 // So du nguoi that do trinh duyet gui len (PUT /api/save), nen so nay chi dang tin toi muc do; phan khong giai thich duoc hien thanh "lech".
-const crypto = require('node:crypto'), { moLuong } = require('./maychoi.js'), BC = require('./baocao-tinh.js');
+const crypto = require('node:crypto'), { moLuong } = require('./maychoi.js'), BC = require('./baocao-tinh.js'), PT = require('./phongthu.js');
 const { SANH, SANH_NOI, kiemSanh, PHAO_GOC, coPhao, kiemPhao, tiLePhao, phaoLo, phaoVuot, PHAO_VUOT } = require('node:vm').runInNewContext(require('node:fs').readFileSync(require('node:path').join(__dirname, 'config.js'), 'utf8') + ';({ SANH, SANH_NOI, kiemSanh, PHAO_GOC, coPhao, kiemPhao, tiLePhao, phaoLo, phaoVuot, PHAO_VUOT })', { structuredClone, localStorage: { getItem: () => null } });
-const KHONG_CHINH = ['xidach', 'tienlen', 'demla', 'phom'], MUC = { min: 85, max: 99, buoc: .5 };
+const KHONG_CHINH = ['xidach', 'lieng', 'tienlen', 'demla', 'phom'], MUC = { min: 85, max: 99, buoc: .5 };
 const NGUON = { dau: 'Số dư lúc mở sổ', qua: 'Quà sự kiện', ma: 'Mã quà', diemdanh: 'Điểm danh', vongquay: 'Vòng quay', doidiem: 'Đổi điểm lấy chip', quantri: 'Quản trị cộng trừ', chuyen: 'Chuyển giữa tài khoản', doithuong: 'Đổi thưởng', capmay: 'Cấp cho máy', lech: 'Lệch đã xác nhận', dev: 'Công cụ Dev', xoa: 'Xóa tài khoản chưa chơi', gioithieu: 'Hoa hồng giới thiệu', khuyenmai: 'Mã khuyến mãi theo cấp', dautu: 'Đầu tư mô phỏng', epbai: 'Ván thử bị ép kết quả (DEV)', cuahang: 'Cửa hàng chip (mô phỏng)' };
 const KHUNG = { vang: 'Khung vàng', ngoc: 'Khung ngọc', lua: 'Khung lửa', bang: 'Khung băng', sen: 'Khung sen', saobang: 'Khung sao băng' };
+// Anh dai dien co san (assets/generated/avatar/lop, ten hien o g/sanhqt.js); nguoi choi khong tai anh len duoc
+const ANH_DD = ['ho', 'trau', 'meo', 'cho', 'tho', 'heo', 'ga', 'vit', 'ech', 'voi', 'khi', 'cu', 'rua', 'sen', 'den'];
 const VI_TRI = { dau: 'Đầu sảnh', giua: 'Giữa sảnh', khuyenmai: 'Trong khuyến mãi' };
 const CACH = { thang: 'Theo tháng', nghin: 'Theo 1.000 lượt hiện', bam: 'Theo lượt bấm' };
 // Mon doi thuong chi la do trong tro. Chan ten goi toi tien va qua co gia tri that
@@ -110,6 +112,9 @@ function gan({ store, laDev, Err, GAMES, blank, day, cfg, setCfg, lim, reason, g
   // Goi sau khi dev.js da tao bang dev_so
   function noiDev() {
     // Su kien mau de xem giao dien, chi them mot lan vao co so du lieu Dev. Live khong co
+    // DEV: tran = tong chip mon loai chip duoc phat tu truoc toi nay, da = da phat. Mon co truoc cot nay chua co muc nen tam khong doi duoc
+    if (laDev && !q("SELECT 1 FROM pragma_table_info('mon') WHERE name = 'tran'").get()) tx(() => db.exec(`ALTER TABLE mon ADD COLUMN tran INTEGER; ALTER TABLE mon ADD COLUMN da INTEGER NOT NULL DEFAULT 0;
+      UPDATE mon SET da = (SELECT COALESCE(SUM(CAST(d.giatri AS INTEGER)), 0) FROM mon_doi d WHERE d.mon = mon.id AND d.loai = 'chip') WHERE loai = 'chip';`));
     if (laDev && !q("SELECT 1 FROM audit WHERE action = 'Thêm sự kiện mẫu'").get()) tx(() => {
       const k = cfg(), mau = (id, x) => ({ id: 'mau-' + id, on: true, type: 'mission', title: '', desc: '', reward: 'chip', amount: 100, start: '', end: '', code: '', game: '', goal: 1, noi: 'ca', kieu: 'anh', noidung: '', hinh: '', toi: '', nut: '', dk: '', dkn: 0, gioihan: 0, suat: 0, gioTu: '', gioDen: '', ...x }), m = (goal, amount, reward = 'chip', game = '', ten = '') => ({ ten, game, goal, reward, amount });
       k.promos.push(mau('muc', { title: 'Đường ra vịnh lớn', desc: 'Chơi càng nhiều ván, mở thêm mức thưởng', kieu: 'muc', moc: [m(10, 200), m(30, 500), m(80, 1200), m(150, 3, 'spin')] }),
@@ -169,6 +174,7 @@ function gan({ store, laDev, Err, GAMES, blank, day, cfg, setCfg, lim, reason, g
     // Do da doi do may chu giu; chi duoc deo thu da co
     if (cu.tui) w.tui = cu.tui; else delete w.tui;
     const deo = {}; for (const k of ['khung', 'danhhieu']) if (w.tui?.[k]?.includes(w.deo?.[k])) deo[k] = w.deo[k];
+    if (ANH_DD.includes(w.deo?.anh)) deo.anh = w.deo.anh; // anh dai dien: ai cung chon duoc, chi nhan ma trong bo co san
     w.deo = deo;
   }
 
@@ -246,7 +252,7 @@ function gan({ store, laDev, Err, GAMES, blank, day, cfg, setCfg, lim, reason, g
 
   // ===== Quang cao =====
   const qcChay = (x, d = day()) => !!x.bat && !!x.hinh && (!x.tu || x.tu <= d) && (!x.den || x.den >= d);
-  let qcNho = null, dem = new Map(), thay = new Map(), muoi = crypto.randomBytes(16);
+  let qcNho = null, dem = new Map(), thay = new Map(), tranMang = new Map(), muoi = crypto.randomBytes(16);
   const qcMo = () => { const d = day(); if (qcNho?.d !== d) qcNho = { d, ds: q('SELECT * FROM qc WHERE bat = 1 ORDER BY thutu, id').all().filter(x => qcChay(x, d)) }; return qcNho.ds; };
   const soNgay = d => new Date(+d.slice(0, 4), +d.slice(5, 7), 0).getDate();
   // Gop so dem trong bo nho xuong co so du lieu. tien tinh bang phan nghin dong nen luon la so nguyen, tinh theo don gia luc dem
@@ -256,7 +262,7 @@ function gan({ store, laDev, Err, GAMES, blank, day, cfg, setCfg, lim, reason, g
     for (const [k, [h, b]] of dem) { const [id, d] = k.split('|'), x = ds[id]; if (id.startsWith('sk:')) ghiSk.run(id.slice(3), d, h, b); else if (x) ghi.run(+id, d, h, b, x.cach === 'nghin' ? h * x.gia : x.cach === 'bam' ? b * x.gia * 1000 : 0); }
     dem.clear();
     const d = day(); for (const x of qcMo()) if (x.cach === 'thang' && !q('SELECT 1 FROM qc_ngay WHERE qc = ? AND day = ? AND tien > 0').get(x.id, d)) ghi.run(x.id, d, 0, 0, Math.round(x.gia * 1000 / soNgay(d)));
-    const n = Date.now(); for (const [k, t] of thay) if (t < n) thay.delete(k);
+    const n = Date.now(); for (const [k, t] of thay) if (t < n) thay.delete(k); for (const [k, x] of tranMang) if (x.het < n) tranMang.delete(k);
   }
   const henQc = setInterval(() => { try { tx(qcDon); } catch (e) { console.error(e); } }, 10000); henQc.unref();
   function docQc(x) {
@@ -337,6 +343,17 @@ function gan({ store, laDev, Err, GAMES, blank, day, cfg, setCfg, lim, reason, g
     if (CAM.test(o.ten) || CAM.test(o.giatri)) bad('Món đổi thưởng chỉ là đồ trong trò, không ghi tiền, thẻ hay quà có giá trị thật.');
     return o;
   };
+  // DEV: moi mon loai chip co tong chip duoc phat. Tra ve so chip lenh nay cho phep phat THEM (phongthu.js dem vao han muc va muc can nguoi thu hai duyet).
+  // Dem ca khi mon dang tat, nen bat lai khong can xin. Doi re hon thi phan con lai bi tinh lai tu dau, vi muc cu duoc dong y theo gia cu
+  const conPhat = m => Math.max(0, (m.tran ?? 0) - m.da);
+  function tranMon(m, cu, x) {
+    if (m.loai !== 'chip') return { tran: null, them: 0 };
+    const tran = x.tran == null && cu ? cu.tran : soNguyen(x.tran, 1); if (tran !== null && tran < +m.giatri) bad('Tổng chip được phát phải từ số chip của một lần đổi trở lên.');
+    const con = conPhat({ tran, da: cu?.da ?? 0 }), reHon = cu && BigInt(m.giatri) * BigInt(cu.gia) > BigInt(cu.giatri) * BigInt(m.gia);
+    return { tran, them: !cu || reHon ? con : Math.max(0, con - conPhat(cu)) };
+  }
+  // Mon dang ra sao, de biet nguoi khac da sua tu luc mo trang hay tu luc xin duyet. Khong gom 'da' vi nguoi choi doi lien tuc
+  const dauMon = id => { const m = q('SELECT * FROM mon WHERE id = ?').get(id); return JSON.stringify([m.ten, m.gia, m.giatri, m.bat, m.thutu, m.tran]); };
   const maKhoa = c => { if (typeof c.body.key !== 'string' || !/^[\w-]{8,64}$/.test(c.body.key)) bad('Thiếu khóa chống gửi trùng.'); return c.body.key; };
 
   const routes = {
@@ -345,15 +362,16 @@ function gan({ store, laDev, Err, GAMES, blank, day, cfg, setCfg, lim, reason, g
       if (!bxhNho || bxhNho.het < Date.now()) bxhNho = { het: Date.now() + 10000, list: q('SELECT p.name, p.loai, p.w FROM so_du s JOIN players p ON p.id = s.pid WHERE p.locked = 0 ORDER BY s.chip DESC, s.pid LIMIT 20').all().map(p => { const w = JSON.parse(p.w), t = { ten: tenHien(p), chip: w.chip, ...w.deo }; if (p.loai === 'may' && !laDev) t.may = true; return t; }) };
       return { list: bxhNho.list };
     }),
-    'GET /api/doithuong': player(0, c => ({ mon: q('SELECT id, ten, loai, gia, giatri FROM mon WHERE bat = 1 ORDER BY thutu, id').all(), khung: KHUNG, tui: JSON.parse(c.player.w).tui || {} })),
+    'GET /api/doithuong': player(0, c => ({ mon: q(`SELECT id, ten, loai, gia, giatri FROM mon WHERE bat = 1${laDev ? " AND (loai <> 'chip' OR da + CAST(giatri AS INTEGER) <= tran)" : ''} ORDER BY thutu, id`).all(), khung: KHUNG, tui: JSON.parse(c.player.w).tui || {} })),
     'POST /api/doithuong': player(4096, c => {
       const key = `${c.player.id}:${maKhoa(c)}`, cu = q('SELECT mon FROM mon_doi WHERE key = ?').get(key);
       if (cu) { if (cu.mon !== c.body.id) throw new Err(409, 'Khóa này đã dùng cho món khác.'); return { ...full(c.player), trung: true }; }
       const w = mine(c), m = lapKq(c, c.body.id); if (!m.bat) bad('Món này đang tạm dừng.');
       if (m.loai !== 'chip' && w.tui?.[m.loai]?.includes(m.giatri)) bad('Bạn đã có món này rồi.');
+      if (laDev && m.loai === 'chip' && !(conPhat(m) >= +m.giatri)) bad('Món này đã phát hết mức.');
       const p = c.player, tru = { ai: '(người chơi)', lydo: `Đổi thưởng: ${m.ten}`, key };
       apVi(p, 'doithuong', 'doithuong', 'diem', -m.gia, tru);
-      if (m.loai === 'chip') apVi(p, 'doithuong', 'doithuong', 'chip', +m.giatri, tru);
+      if (m.loai === 'chip') { apVi(p, 'doithuong', 'doithuong', 'chip', +m.giatri, tru); if (laDev) q('UPDATE mon SET da = da + ? WHERE id = ?').run(+m.giatri, m.id); }
       else { const v = JSON.parse(p.w); v.tui = { ...v.tui, [m.loai]: [...(v.tui?.[m.loai] || []), m.giatri] }; v.deo = { ...v.deo, [m.loai]: m.giatri }; p.w = JSON.stringify(v); p.ver = putW(p, v); }
       q('INSERT INTO mon_doi(at, pid, mon, ten, loai, gia, giatri, key) VALUES(?, ?, ?, ?, ?, ?, ?, ?)').run(Date.now(), p.id, m.id, m.ten, m.loai, m.gia, m.giatri, key);
       return { ...full(getPlayer(p.id)), trung: false };
@@ -362,13 +380,15 @@ function gan({ store, laDev, Err, GAMES, blank, day, cfg, setCfg, lim, reason, g
       const h = q('SELECT kieu, data FROM qc_hinh WHERE ma = ?').get(c.query.get('ma') || ''); if (!h) throw new Err(404, 'Không tìm thấy');
       c.res.writeHead(200, { 'Content-Type': h.kieu, 'Cache-Control': 'public, max-age=31536000, immutable' }); c.res.end(Buffer.from(h.data)); // ma la ma bam noi dung nen giu lau duoc
     }),
-    // Moi nguoi xem tinh toi da mot lan hien moi 30 phut va mot lan bam moi gio cho moi quang cao. Dau nhan nguoi xem chi nam trong bo nho, da bam voi muoi ngau nhien
+    // Moi nguoi xem tinh toi da mot lan hien moi 30 phut va mot lan bam moi gio cho moi quang cao. Dau nhan nguoi xem chi nam trong bo nho, da bam voi muoi ngau nhien;
+    // khoi dong lai may chu thi dem lai tu dau (chap nhan). Khach chua dang nhap nhan bang mang + User-Agent, ma User-Agent tu khai duoc, nen moi mang con co tran: 30 lan hien moi 30 phut, 10 lan bam moi gio cho moi quang cao
     'POST /api/qc/dem': pub(1024, c => {
-      lim.take(`qc:${c.ip}`, 3000, 600000);
+      const mang = PT.mang(c.ip); lim.take(`qc:${mang}`, 3000, 600000);
       const { hien = [], bam = [], skXem = [], skBam = [] } = c.body; if (![hien, bam, skXem, skBam].every(l => Array.isArray(l) && l.length <= 40 && l.every(x => typeof x === 'number' || typeof x === 'string'))) bad('Dữ liệu không hợp lệ');
-      const mo = new Set([...qcMo().map(x => x.id), ...cfg().promos.filter(x => x.on).map(x => 'sk:' + x.id)]), sk = l => l.map(x => 'sk:' + x), ai = crypto.createHmac('sha256', muoi).update(`${playerOf(c)?.id ?? `${c.ip}|${c.req.headers['user-agent']}`}`).digest('base64url').slice(0, 16), n = Date.now(); let k = 0;
+      const mo = new Set([...qcMo().map(x => x.id), ...cfg().promos.filter(x => x.on).map(x => 'sk:' + x.id)]), sk = l => l.map(x => 'sk:' + x), bam16 = s => crypto.createHmac('sha256', muoi).update(s).digest('base64url').slice(0, 16), pid = playerOf(c)?.id, ai = bam16(`${pid ?? `${mang}|${c.req.headers['user-agent']}`}`), nha = pid == null && bam16(mang), n = Date.now(); let k = 0;
       for (const [l, i, lau] of [[hien, 0, 18e5], [bam, 1, 36e5], [sk(skXem), 0, 18e5], [sk(skBam), 1, 36e5]]) for (const id of new Set(l)) {
-        const d = `${i}|${id}|${ai}`; if (!mo.has(id) || thay.get(d) > n || thay.size > 2e5) continue;
+        const d = `${i}|${id}|${ai}`; if (!mo.has(id) || thay.get(d) > n || thay.size + tranMang.size > 2e5) continue;
+        if (nha) { const kt = `${i}|${id}|${nha}`; let x = tranMang.get(kt); if (!x || x.het <= n) tranMang.set(kt, x = { n: 0, het: n + lau }); if (x.n >= [30, 10][i]) continue; x.n++; }
         thay.set(d, n + lau); const m = `${id}|${day()}`, v = dem.get(m) || [0, 0]; v[i]++; dem.set(m, v); k++;
       }
       return { n: k };
@@ -522,12 +542,15 @@ function gan({ store, laDev, Err, GAMES, blank, day, cfg, setCfg, lim, reason, g
     }),
 
     // ----- Doi thuong -----
-    'GET /api/admin/qt/mon': admin(() => ({ khung: KHUNG, mon: q('SELECT m.*, (SELECT COUNT(*) FROM mon_doi d WHERE d.mon = m.id) n FROM mon m ORDER BY thutu, id').all(), so: q('SELECT d.id, d.at, d.ten, d.loai, d.gia, d.giatri, p.name FROM mon_doi d LEFT JOIN players p ON p.id = d.pid ORDER BY d.id DESC LIMIT 60').all() })),
+    'GET /api/admin/qt/mon': admin(() => ({ khung: KHUNG, ...(laDev && { coTran: true }), mon: q('SELECT m.*, (SELECT COUNT(*) FROM mon_doi d WHERE d.mon = m.id) n FROM mon m ORDER BY thutu, id').all().map(m => laDev ? { ...m, cu: dauMon(m.id) } : m), so: q('SELECT d.id, d.at, d.ten, d.loai, d.gia, d.giatri, p.name FROM mon_doi d LEFT JOIN players p ON p.id = d.pid ORDER BY d.id DESC LIMIT 60').all() })),
     'POST /api/admin/qt/mon': admin(c => {
-      const m = docMon(c.body.mon), v = [m.ten, m.loai, m.gia, m.giatri, m.bat, m.thutu], { id } = c.body.mon;
-      if (id != null) { const cu = lapKq(c, id); if (cu.loai !== m.loai || (m.loai !== 'chip' && cu.giatri !== m.giatri)) bad('Không đổi được loại hay nội dung món đã tạo. Hãy tắt món này và tạo món mới.'); q('UPDATE mon SET ten = ?, loai = ?, gia = ?, giatri = ?, bat = ?, thutu = ? WHERE id = ?').run(...v, id); }
+      const m = docMon(c.body.mon), v = [m.ten, m.loai, m.gia, m.giatri, m.bat, m.thutu], { id } = c.body.mon; let cu = null;
+      if (id != null) { cu = lapKq(c, id); if (cu.loai !== m.loai || (m.loai !== 'chip' && cu.giatri !== m.giatri)) bad('Không đổi được loại hay nội dung món đã tạo. Hãy tắt món này và tạo món mới.');
+        if (laDev && c.body.mon.cu != null && c.body.mon.cu !== dauMon(id)) throw new Err(409, 'Món này vừa được người khác sửa. Tải lại trang rồi làm lại.');
+        q('UPDATE mon SET ten = ?, loai = ?, gia = ?, giatri = ?, bat = ?, thutu = ? WHERE id = ?').run(...v, id); }
       else { if (q('SELECT COUNT(*) n FROM mon').get().n >= 200) bad('Đã có quá nhiều món.'); q('INSERT INTO mon(ten, loai, gia, giatri, bat, thutu) VALUES(?, ?, ?, ?, ?, ?)').run(...v); }
-      audit(c.admin.name, id != null ? 'Sửa món đổi thưởng' : 'Tạo món đổi thưởng', `${m.ten}: ${m.loai} ${m.giatri}, giá ${vi(m.gia)} điểm, ${m.bat ? 'đang bật' : 'đang tắt'}`); return {};
+      const t = laDev && tranMon(m, cu, c.body.mon); if (t) q('UPDATE mon SET tran = ? WHERE id = ?').run(t.tran, id ?? q('SELECT MAX(id) id FROM mon').get().id);
+      audit(c.admin.name, id != null ? 'Sửa món đổi thưởng' : 'Tạo món đổi thưởng', `${m.ten}: ${m.loai} ${m.giatri}, giá ${vi(m.gia)} điểm, ${m.bat ? 'đang bật' : 'đang tắt'}${t && t.tran ? `, tổng phát tối đa ${vi(t.tran)} chip` : ''}`); return t ? { them: t.them } : {};
     }),
 
     // ----- Quang cao -----
@@ -601,9 +624,9 @@ function gan({ store, laDev, Err, GAMES, blank, day, cfg, setCfg, lim, reason, g
   function kiemMuc(m) { if (m !== null && !(typeof m === 'number' && m >= MUC.min && m <= MUC.max && Number.isInteger(m / MUC.buoc))) bad(`Mức trả từ ${MUC.min}% đến ${MUC.max}%, bước ${String(MUC.buoc).replace('.', ',')}.`); }
 
   return {
-    phat, routes, nhanQua, daChinh, mucHop, noiDev, luu, moSo, nguon, nhipMay, qcDon, tenHien,
+    phat, routes, dauMon, nhanQua, daChinh, mucHop, noiDev, luu, moSo, nguon, nhipMay, qcDon, tenHien, tenTro: ten,
     cong: () => ({ dev: laDev, tile: cfg().tile || {}, sanh: cfg().sanh || {}, phao: cfg().phao || {}, qc: qcMo().map(({ id, ten, hinh, link, vitri }) => ({ id, ten, hinh, link, vitri })) }),
     dong: async () => { if (dong) return; dong = true; clearInterval(hen); clearInterval(henQc); try { tx(qcDon); } catch (e) { console.error(e); } await luong.dong(); },
   };
 }
-module.exports = { gan, dangGiu, docHinh, KHONG_CHINH, NGUON };
+module.exports = { gan, dangGiu, docHinh, KHONG_CHINH, NGUON, ANH_DD };

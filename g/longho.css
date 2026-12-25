@@ -27,3 +27,11 @@
   .g-longho .bn-cua:not(.bn-hoa) b{font-size:min(2.6cqw,5.8cqh)}
 }
 @media (prefers-reduced-motion:reduce){.g-longho .bn-cua>:is(.bn-dau,.bn-mat){animation:none!important}}
+
+/* Trung cua Hoa: rong va ho lao vao nhau roi bat ra, hai la bai hien o giua (bnHiem trong ban.js) */
+image.bnh-trai{animation:lh-lao .75s both}
+image.bnh-phai{--h:-1;animation:lh-lao .75s both}
+.bnh-la{animation:bnh-hien .4s .42s cubic-bezier(.2,1.1,.4,1) both}
+.bn-hiem svg path.bnh-tia{transform-box:view-box;transform-origin:0 0;translate:200px 118px;opacity:.55;animation:lh-no .6s .38s ease-out both}
+@keyframes lh-lao{0%{opacity:0;transform:translateX(calc(var(--h,1)*-130px));animation-timing-function:cubic-bezier(.6,0,.9,.6)}50%{opacity:1;transform:translateX(calc(var(--h,1)*46px));animation-timing-function:cubic-bezier(.2,.8,.3,1)}100%{transform:none}}
+@keyframes lh-no{from{opacity:0;transform:scale(.2)}45%{opacity:1}}

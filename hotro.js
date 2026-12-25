@@ -13,9 +13,9 @@ const han = (muc, loai) => (muc === 'thuong' && HAN_LOAI[loai]) || HAN_MUC[muc];
 const FAQ = [
   ['Chip có đổi ra tiền được không?', 'Không. Chip chỉ để chơi, không đổi ra tiền, quà hay hàng hóa, không chuyển hay bán lại được.'],
   ['Cửa hàng chip có thu tiền thật không?', 'Không. Cửa hàng là bản mô phỏng, không thu tiền và không hỏi số thẻ.'],
-  ['Tôi quên mật khẩu thì làm sao?', 'Hiện chưa tự đặt lại được. Hãy liên hệ người quản lý game.'],
+  ['Tôi quên mật khẩu thì làm sao?', 'Bấm Quên mật khẩu ở sảnh. Dùng mã khôi phục được cấp lúc tạo tài khoản, hoặc gửi yêu cầu để người quản lý duyệt.'],
   ['Ai được chơi?', 'Chỉ người từ 18 tuổi.'],
-  ['Tôi muốn hạn chế hoặc dừng chơi?', 'Trong cửa hàng bạn có thể hạ hạn mức mua hoặc tự khóa mua. Bạn cũng có thể gửi yêu cầu để được hỗ trợ.'],
+  ['Tôi muốn hạn chế hoặc dừng chơi?', 'Mở trang Ván của tôi ở sảnh (/toi) để đặt giới hạn cược, giới hạn thời gian chơi hoặc tự khóa đặt cược. Trong cửa hàng bạn có thể hạ hạn mức mua hoặc tự khóa mua. Bạn cũng có thể gửi yêu cầu để được hỗ trợ.'],
   ['Bao lâu thì được trả lời?', 'Mỗi yêu cầu có hạn trả lời hiện ngay sau khi gửi.'],
 ];
 // Mau tra loi ban dau (ke hoach muc 5.9). Quan tri sua duoc; phan trong ngoac vuong thay truoc khi gui
@@ -36,7 +36,10 @@ const MAU = [
 // 20 phieu mau de tap xu ly (ke hoach muc 5.10): [loai, so phieu]
 const PHIEU_MAU = [['muaHang', 3], ['hoanTien', 3], ['khieuNai', 4], ['duoi18', 2], ['kiemSoat', 2], ['duLieu', 2], ['khac', 2], ['biChiem', 1], ['taiKhoan', 1]];
 
-function gan({ store, Err, player, pub, admin, lim, coSoThe }) {
+// Quyen tung duong khai o phongthu.js (QUYEN)
+const nhanVien = q => q("SELECT name FROM admins WHERE vai IN ('chu', 'hotro', 'quanly') ORDER BY name").all().map(a => a.name); // nguoi mo duoc trang ho tro
+
+function gan({ store, Err, player, pub, admin, lim, coSoThe, vip = () => null }) { // vip(pid): hang VIP gia lap (naprut.js): phieu thuong len muc cao, giao san nhan vien phu trach
   const { db, q, audit } = store, loi = (s, m) => { throw new Err(s, m); };
   const chiThem = b => `CREATE TRIGGER IF NOT EXISTS ${b}_upd BEFORE UPDATE ON ${b} BEGIN SELECT RAISE(ABORT, 'nhat ky chi them'); END; CREATE TRIGGER IF NOT EXISTS ${b}_del BEFORE DELETE ON ${b} BEGIN SELECT RAISE(ABORT, 'nhat ky chi them'); END;`;
   const coMau = !!q("SELECT 1 FROM sqlite_master WHERE name = 'ht_mau'").get();
@@ -58,6 +61,8 @@ function gan({ store, Err, player, pub, admin, lim, coSoThe }) {
     if (coSoThe(s)) loi(400, 'Đừng gửi số thẻ hay thông tin trả tiền. Hãy xóa dãy số đó rồi gửi lại.');
     return s;
   };
+  // Tin va nhat ky cua khach chi giu ma so (#id), ten tra luc doc: xoa tai khoan thi ten khong con sot trong so chi them
+  const hienTen = d => /^#\d+$/.test(d.ai) ? { ...d, ai: q('SELECT name FROM players WHERE id = ?').get(Number(d.ai.slice(1)))?.name ?? d.ai } : d;
   const phieu = id => (Number.isSafeInteger(id) && q('SELECT * FROM ht_phieu WHERE id = ?').get(id)) || loi(404, 'Không có yêu cầu này.');
   const tre = (p, nay = Date.now()) => p.tt !== 'dong' && ((p.tra1 ?? nay) > p.han1 || (p.xong ?? (p.tt === 'cho' ? 0 : nay)) > p.hanx);
   // Cho khach qua 7 ngay khong tra loi thi dong (ke hoach muc 5.2)
@@ -67,9 +72,10 @@ function gan({ store, Err, player, pub, admin, lim, coSoThe }) {
   }
   const moLaiDuoc = p => p.tt !== 'xong' && p.tt !== 'dong' || Date.now() - (p.xong ?? p.capnhat) <= 30 * NGAY;
   function taoPhieu(pid, loai, tieude, noidung, ten, mau = 0) {
-    const nay = Date.now(), muc = LOAI[loai][1], [h1, hx] = han(muc, loai);
+    const nay = Date.now(), v = pid && vip(pid), muc = v?.uuTien && LOAI[loai][1] === 'thuong' ? 'cao' : LOAI[loai][1], [h1, hx] = han(muc, loai);
     const id = Number(q('INSERT INTO ht_phieu(pid, loai, muc, tieude, tt, luc, han1, hanx, capnhat, mau) VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?)').run(pid, loai, muc, tieude, 'moi', nay, nay + h1 * GIO, nay + hx * GIO, nay, mau).lastInsertRowid);
     tin(id, 'khach', ten, noidung); log(id, ten, `Tạo yêu cầu (${LOAI[loai][0]}, mức ${MUC[muc]})`);
+    if (v?.nv) { q('UPDATE ht_phieu SET nguoi = ? WHERE id = ?').run(v.nv, id); log(id, '(hệ thống)', `Giao cho nhân viên phụ trách VIP: ${v.nv}`); }
     return q('SELECT * FROM ht_phieu WHERE id = ?').get(id);
   }
   const cuaToi = c => { const p = phieu(c.body.id); if (p.pid !== c.player.id) loi(404, 'Không có yêu cầu này.'); return p; }; // khong lo phieu nguoi khac co ton tai
@@ -86,7 +92,7 @@ function gan({ store, Err, player, pub, admin, lim, coSoThe }) {
       // Gioi han luu trong co so du lieu nen khoi dong lai may chu khong xoa duoc
       if (q('SELECT COUNT(*) n FROM ht_phieu WHERE pid = ? AND luc > ?').get(pid, Date.now() - NGAY).n >= 5) loi(429, 'Bạn đã gửi 5 yêu cầu trong 24 giờ qua. Hãy trả lời thêm trong yêu cầu đã gửi.');
       if (q("SELECT COUNT(*) n FROM ht_phieu WHERE pid = ? AND tt NOT IN ('xong', 'dong')").get(pid).n >= 5) loi(429, 'Bạn đang có 5 yêu cầu chưa xong. Hãy trả lời thêm trong yêu cầu đã gửi.');
-      const p = taoPhieu(pid, loai, tieude, noidung, c.player.name);
+      const p = taoPhieu(pid, loai, tieude, noidung, `#${pid}`);
       return { id: p.id, han1: p.han1 };
     }),
     'POST /api/ht/them': player(8192, c => {
@@ -94,10 +100,10 @@ function gan({ store, Err, player, pub, admin, lim, coSoThe }) {
       if (!moLaiDuoc(p)) loi(400, 'Yêu cầu này đã đóng quá 30 ngày. Hãy gửi yêu cầu mới.');
       lim.take(`ht:${c.player.id}`, 10, GIO);
       if (q("SELECT COUNT(*) n FROM ht_tin WHERE phieu = ? AND vai = 'khach'").get(p.id).n >= 30) loi(429, 'Yêu cầu này đã quá dài. Hãy gửi yêu cầu mới.');
-      tin(p.id, 'khach', c.player.name, nd);
+      tin(p.id, 'khach', `#${c.player.id}`, nd);
       const xong = p.tt === 'xong' || p.tt === 'dong';
       q('UPDATE ht_phieu SET tt = ?, xong = NULL, cho_tu = NULL, capnhat = ?, molai = molai + ?, sao = NULL WHERE id = ?').run(p.tra1 ? 'dang' : 'moi', Date.now(), +xong, p.id);
-      log(p.id, c.player.name, xong ? 'Khách mở lại' : 'Khách trả lời');
+      log(p.id, `#${c.player.id}`, xong ? 'Khách mở lại' : 'Khách trả lời');
       return {};
     }),
     'POST /api/ht/danhgia': player(256, c => {
@@ -105,14 +111,14 @@ function gan({ store, Err, player, pub, admin, lim, coSoThe }) {
       if (p.tt !== 'xong' && p.tt !== 'dong') loi(400, 'Chỉ đánh giá yêu cầu đã giải quyết.');
       if (!Number.isInteger(sao) || sao < 1 || sao > 5) loi(400, 'Chọn từ 1 đến 5 sao.');
       if (p.sao) loi(400, 'Bạn đã đánh giá rồi.');
-      q('UPDATE ht_phieu SET sao = ? WHERE id = ?').run(sao, p.id); log(p.id, c.player.name, `Đánh giá ${sao} sao`);
+      q('UPDATE ht_phieu SET sao = ? WHERE id = ?').run(sao, p.id); log(p.id, `#${c.player.id}`, `Đánh giá ${sao} sao`);
       return {};
     }),
 
     'GET /api/admin/ht': admin(c => {
       donDep();
       const f = k => c.query.get(k) || '', nay = Date.now(), s = f('q').normalize('NFKC').trim().toLowerCase();
-      let ds = q('SELECT p.*, n.name ten FROM ht_phieu p LEFT JOIN players n ON n.id = p.pid ORDER BY p.id DESC').all().map(p => ({ ...p, ten: p.ten ?? (p.mau ? 'Khách mẫu' : `#${p.pid}`), tre: tre(p, nay) }));
+      let ds = q('SELECT p.*, n.name ten FROM ht_phieu p LEFT JOIN players n ON n.id = p.pid ORDER BY p.id DESC').all().map(p => ({ ...p, ten: p.ten ?? (p.mau ? 'Khách mẫu' : `#${p.pid}`), tre: tre(p, nay), vip: p.pid ? vip(p.pid)?.ten : undefined }));
       const dem = { mo: ds.filter(p => p.tt !== 'xong' && p.tt !== 'dong').length, tre: ds.filter(p => p.tre && p.tt !== 'xong').length, chuaNhan: ds.filter(p => !p.nguoi && p.tt !== 'xong' && p.tt !== 'dong').length };
       if (f('tt') === 'mo') ds = ds.filter(p => p.tt !== 'xong' && p.tt !== 'dong'); else if (f('tt')) ds = ds.filter(p => p.tt === f('tt'));
       for (const k of ['muc', 'loai', 'nguoi']) if (f(k)) ds = ds.filter(p => p[k] === f(k));
@@ -121,11 +127,11 @@ function gan({ store, Err, player, pub, admin, lim, coSoThe }) {
       // Dang mo len truoc, gap nhat len dau
       const dong = p => +(p.tt === 'xong' || p.tt === 'dong');
       ds.sort((a, b) => dong(a) - dong(b) || (dong(a) ? b.id - a.id : a.hanx - b.hanx));
-      return { dem, tong: ds.length, ds: ds.slice(0, 200), loai: LOAI, muc: MUC, tt: TT, admin: q('SELECT name FROM admins ORDER BY name').all().map(a => a.name), toi: c.admin.name };
+      return { dem, tong: ds.length, ds: ds.slice(0, 200), loai: LOAI, muc: MUC, tt: TT, admin: c.admin.vai === 'hotro' ? [] : nhanVien(q), toi: c.admin.name, suaMau: c.admin.vai !== 'hotro' };
     }),
     'GET /api/admin/ht/phieu': admin(c => {
       const p = phieu(Number(c.query.get('id'))), khach = p.pid && q('SELECT id, name, locked, created FROM players WHERE id = ?').get(p.pid);
-      return { phieu: { ...p, tre: tre(p) }, khach: khach || null, tin: q('SELECT at, vai, ai, nd FROM ht_tin WHERE phieu = ? ORDER BY id').all(p.id), log: q('SELECT at, ai, viec FROM ht_log WHERE phieu = ? ORDER BY id').all(p.id) };
+      return { phieu: { ...p, tre: tre(p) }, khach: khach || null, tin: q('SELECT at, vai, ai, nd FROM ht_tin WHERE phieu = ? ORDER BY id').all(p.id).map(hienTen), log: q('SELECT at, ai, viec FROM ht_log WHERE phieu = ? ORDER BY id').all(p.id).map(hienTen) };
     }),
     'POST /api/admin/ht/traloi': admin(c => {
       const p = phieu(c.body.id), nd = chu(c.body.noidung, 2, 2000, 'Nội dung'), { noibo, tt } = c.body, nay = Date.now();
@@ -143,7 +149,7 @@ function gan({ store, Err, player, pub, admin, lim, coSoThe }) {
     'POST /api/admin/ht/sua': admin(c => {
       const p = phieu(c.body.id), tt = c.body.tt ?? p.tt, muc = c.body.muc ?? p.muc, nguoi = c.body.nguoi ?? p.nguoi, loai = c.body.loai ?? p.loai, nay = Date.now();
       if (!Object.hasOwn(TT, tt) || !Object.hasOwn(MUC, muc) || !Object.hasOwn(LOAI, loai)) loi(400, 'Dữ liệu không hợp lệ');
-      if (nguoi !== '' && !q('SELECT 1 FROM admins WHERE name = ?').get(nguoi)) loi(400, 'Không có nhân viên này.');
+      if (nguoi !== '' && nguoi !== p.nguoi && !nhanVien(q).includes(nguoi)) loi(400, 'Không có nhân viên này, hoặc vai trò của họ không mở được trang hỗ trợ.');
       const doi = [['Trạng thái', TT[p.tt], TT[tt]], ['Mức', MUC[p.muc], MUC[muc]], ['Loại', LOAI[p.loai][0], LOAI[loai][0]], ['Người nhận', p.nguoi || 'chưa có', nguoi || 'chưa có']].filter(([, a, b]) => a !== b).map(([k, a, b]) => `${k}: ${a} → ${b}`);
       if (!doi.length) return {};
       // Doi muc hoac loai thi tinh lai han tu luc tao
@@ -190,4 +196,4 @@ function gan({ store, Err, player, pub, admin, lim, coSoThe }) {
   };
   return { routes };
 }
-module.exports = { gan, LOAI, FAQ };
+module.exports = { gan, LOAI, FAQ, nhanVien };

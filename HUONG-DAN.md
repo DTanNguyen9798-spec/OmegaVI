@@ -28,8 +28,13 @@ Giữ cửa sổ này mở, rồi vào:
 
 Tắt game: bấm `Ctrl + C` trong cửa sổ đó.
 
+**Hộp hỏi 18 tuổi:** lần đầu vào sảnh phải bấm **Tôi đã đủ 18 tuổi** mới chơi được. Đây là tự khai, không phải kiểm tuổi. Câu trả lời chỉ lưu trong trình duyệt đó, không gửi lên máy chủ; bấm nhầm thì chọn **Tôi bấm nhầm, trả lời lại**. Đổi trình duyệt hay xóa dữ liệu trình duyệt thì bị hỏi lại.
+
 Vài trò mới ở sảnh:
+- **Liêng:** chọn mức, bấm **Chia bài**, xem ba lá của mình rồi chọn **Úp**, **Theo gà** (thêm 1 mức) hoặc **Tố** (thêm 3 mức). Bài cao nhất ăn gà.
 - **Vòng Quay Lộc:** chọn mức, bấm **Quay**.
+- **Lô Tô:** chọn tờ và mức, bấm mua rồi xem rút bi.
+- **Đua Thú:** chọn mức, chạm con thú muốn đặt (đặt được nhiều con), bấm **Đua**. Chạm đường đua để bỏ qua.
 - **Poker Đổi Bài:** bấm **Chia bài**, chạm lá muốn giữ, rồi bấm **Đổi**.
 - **Leo Tháp:** chọn độ khó, bấm **Vào tháp**, chọn ô từng tầng. Bấm **Dừng, lấy** để nhận thưởng.
 - **Cào Thẻ:** bấm **Mua thẻ**, rồi cào hoặc bấm **Mở hết**.
@@ -41,17 +46,31 @@ Vài trò mới ở sảnh:
 - **Trò chơi:** đề xuất, tạm đóng hoặc mở lại từng trò.
 - **Người chơi:** khóa, cộng trừ chip (phải ghi lý do, có nhật ký).
 - **Tỉ lệ trả thưởng, Cá bắn, Nổ hũ:** chỉnh mức trả.
+- **Mức sảnh, Pháo bắn cá:** đặt mức cược của từng sảnh và các mức pháo.
 - **Tài khoản máy, Đổi thưởng, Quảng cáo:** quản lý máy chơi tự động, món đổi và quảng cáo.
 - **Báo cáo, Nghi vấn, Nhật ký:** đối chiếu sổ, dấu hiệu lạ, thao tác quản trị.
+- **Lỗi trang** (chỉ vai Chủ): lỗi trên máy người chơi, lỗi giống nhau gộp một dòng kèm số lần. Không ghi tên, ví hay địa chỉ mạng; 30 ngày không gặp lại thì tự xóa. Có người báo trò bị đứng thì xem ở đây trước.
 - **Bảo vệ:** xác thực hai lớp, đổi mật khẩu, vai trò từng quản trị, cảnh báo.
 
 ## 5. Sao lưu
+Sao lưu tự động **đang tắt sẵn**. Muốn bật, thêm vào tệp `may-chu.env` (tạo cạnh `server.js`) rồi chạy lại máy chủ:
+```
+# số giờ giữa hai lần, bỏ trống hay 0 là tắt
+SAO_LUU_GIO=24
+# số bản tự động được giữ
+SAO_LUU_GIU=14
+```
+Bản sao tên `tu-dong-...db` nằm trong `data\sao-luu`, mỗi bản được mở thử xong mới tính là đạt. Khi quá số bản, máy xóa bản `tu-dong-` cũ nhất; bản chép tay không bị đụng. Bản mới hỏng, ổ đĩa sắp đầy, hoặc bản cũ có nhiều dữ liệu hơn bản mới thì không xóa và báo ở mục **Bảo vệ**. Máy tắt thì không sao lưu; bật lại, quá hạn là chép ngay. Bản Dev không tự sao lưu.
+
 ```
 node server.js --sao-luu
 ```
 Bản sao nằm trong `data\sao-luu`. Chép nó sang ổ khác hoặc USB. Thư mục `data` không lên GitHub, nên mất máy là mất dữ liệu nếu chưa chép.
 
 Thử xem bản sao có dùng được không: `node server.js --thu-khoi-phuc <tệp>`. Cất riêng tệp `data\khoa-bi-mat`: thiếu nó thì phải cài lại xác thực hai lớp.
+
+### Gửi cảnh báo ra ngoài (tắt sẵn)
+Mặc định cảnh báo chỉ hiện ở mục **Bảo vệ**. Muốn nhận cả trên điện thoại: tự tạo một webhook ở ứng dụng bạn dùng (Discord, Slack...), thêm `CANH_BAO_URL=https://...` vào `may-chu.env`, chạy `node server.js --thu-canh-bao` để gửi một tin thử, rồi chạy lại máy chủ. Tin gửi đi chỉ có loại cảnh báo, không có tên người, địa chỉ mạng hay số chip. Địa chỉ webhook coi như mật khẩu, đừng đưa lên GitHub. Máy chủ tắt hay sập thì không gửi được gì.
 
 ## 6. Công cụ Dev (để thử trò)
 ```
@@ -62,6 +81,11 @@ Muốn vào trang quản trị của bản Dev (http://localhost:8130/admin.html
 Mở http://localhost:8130/dev. Ở đây tạo tài khoản thử, cộng trừ chip, chọn sẵn kết quả ván kế. Dữ liệu thử nằm riêng, không đụng người chơi thật.
 
 Các việc đó cũng làm được bằng dòng lệnh, xem `node dev.js --help`.
+
+**Công bằng và bảo vệ người chơi (chỉ bản Dev).** Người chơi đăng nhập mở http://localhost:8130/toi ("Ván của tôi" ở sảnh):
+- Biên lai từng ván (30 ngày), tiền lấy từ sổ cái. Ván đã xong có nút "Kiểm lại": máy của người chơi tự tính lại số ngẫu nhiên từ hạt đã mở và so với cam kết công bố trước ván. Ván bị sắp sẵn hay ép bài ghi rõ "VÁN BỊ ÉP". Casino Live cũng có: cả bàn chung một cam kết mỗi ván, hạt khách là hạt của những người đặt gộp lại nên bạn chỉ kiểm được hạt của mình có trong đó, không loại trừ được việc máy chủ tự thêm hạt hay ngắt ván để chọn kết quả (trang `/toi` ghi rõ); tiền Live không ghi từng ván vào sổ cái. Ván khách chưa đăng nhập chưa có phần này.
+- Giới hạn cược mỗi ván, cược mỗi ngày, thua mỗi ngày, cược và thua theo tuần, tháng, thời gian chơi mỗi ngày (siết áp ngay, nới chờ 7 ngày) và tự khóa đặt cược (không ai mở sớm được).
+- Sổ chip lệch (ví khác sổ, chip không rõ nguồn, sổ đứt, Casino Live không khớp) thì máy chủ tự ngừng nhận cược, ghi nhật ký và cảnh báo; trang quản trị hiện bảng đỏ, mở lại phải nhập lý do. Sửa chip bằng tay trong cơ sở dữ liệu cũng làm ngừng: dùng công cụ Dev để cộng trừ chip.
 
 ### Bàn bài trên trang quản trị Dev
 Chỉ bản Dev có. Cách thử:
@@ -75,7 +99,7 @@ Vào bàn là ngồi vào một ghế máy còn trống và xem được bài m�
 - **Lá sắp ra:** chọn lá bốc, lá rút, lá lật kế tiếp (Phỏm, Xì Dách, Poker Đổi Bài, Cao Thấp, Baccarat).
 - Xì Dách, Bài Cào và các trò có nhà cái: nhà cái đánh theo luật cố định nên chỉ xem và chỉnh bài.
 
-Bàn bị ép hiện chữ **BÀN ĐANG ÉP BÀI**. Để cả hai cửa sổ hiện trên màn hình: trò bài chạy ở cửa sổ sảnh. Chưa có Sâm Lốc.
+Bàn bị ép hiện chữ **BÀN ĐANG ÉP BÀI**. Để cả hai cửa sổ hiện trên màn hình: trò bài chạy ở cửa sổ sảnh. Chưa có Liêng và Sâm Lốc.
 
 ### Giới thiệu, hoa hồng và đầu tư mô phỏng (chỉ DEV, bằng chip)
 Chạy `node dev.js`. Thành viên: http://localhost:8130/gioithieu.html và http://localhost:8130/dautu.html. Quản trị (đăng nhập ở admin.html trước): **Giới thiệu** và **Đầu tư mô phỏng** ở thanh bên. Cách tính và mức đang đặt: `docs/gioi-thieu-da-cap.md`. Bản LIVE không có hai mục này.
@@ -90,8 +114,26 @@ Báo cáo so kỳ và dự báo (chỉ DEV): trang quản trị, **Báo cáo**, 
 
 Chip đã phát và mức phát (chỉ DEV): trang quản trị, mục **Phát chip**. Thẻ **Mức phát** để bật/tắt, đặt mức, trần và hẹn giờ; thẻ **Thống kê và báo cáo** để xem và xuất CSV. Mức mặc định giữ như trước.
 
+### Quên mật khẩu, nhiều tài khoản, cấp máy (chỉ DEV)
+- Người chơi bấm **Quên mật khẩu?** ở sảnh: dùng mã khôi phục, hoặc gửi yêu cầu. Quản trị vai Chủ duyệt ở **Khôi phục mật khẩu**.
+- **Nhiều tài khoản** (chỉ vai Chủ): xem dấu hiệu một người dùng nhiều tài khoản; khóa thưởng bằng tay.
+- **Cấp máy (DEV):** chọn độ mạnh 1 đến 5 cho máy ở Tiến Lên, Đếm Lá, Phỏm, Liêng.
+- Cộng dồn trong 24 giờ gần nhất từ 10 triệu chip hay điểm thì cần một quản trị thứ hai (Chủ hoặc Quản lý) duyệt. Tính theo cả người cộng lẫn người nhận, bên nào chạm mức cũng phải duyệt.
+
 ## Trợ giúp và cửa hàng chip mô phỏng (chỉ DEV)
 Chạy `node dev.js`. Ở sảnh có hai nút: http://localhost:8130/cuahang.html (không thu tiền, không hỏi số thẻ) và http://localhost:8130/hotro.html. Quản trị: **Hỗ trợ** và **Cửa hàng (mô phỏng)** ở thanh bên. Muốn tập xử lý, vào Hỗ trợ bấm **Nạp 20 phiếu mẫu**. Bản nháp marketing ở `docs/marketing/` (chưa đăng). Bản LIVE không có các mục này.
+
+## Nạp, rút giả lập và VIP (chỉ DEV)
+Không có tiền thật, không nối ngân hàng hay nhà mạng nào. Chạy `node dev.js`, đăng nhập một tài khoản thử, rồi:
+1. Mở http://localhost:8130/naprut.html, xác nhận 18+, chép số tài khoản giả và nội dung (là tên tài khoản).
+2. Mở http://localhost:8130/nganhang.html (cài được như app từ menu trình duyệt), gõ số tiền, dán nội dung, bấm **Chuyển**. Khớp đúng một tài khoản thì chip vào ngay; sai tên, vượt mức hay vượt trần thì vào hàng xem tay.
+3. Quản trị: http://localhost:8130/qt-naprut.html. Vai **Hỗ trợ** và **Quản lý** gán người, cộng tay, từ chối, duyệt rút. **Quản lý** sửa tài khoản nhận giả, giao nhân viên phụ trách VIP. Chỉ **Chủ** đổi mức chip, bật tắt tự cộng, đổi ngưỡng VIP, tạo thẻ cào giả. **Kế toán** chỉ xem.
+
+Tỉ giá rút (mặc định 12.500 chip cho 1 USD) tách khỏi tỉ giá nạp (10.000). Máy chủ từ chối tỉ giá hay giá gói nào làm mua rồi rút có lời, kể cả gói đang tắt. Hỗ trợ và Quản lý cũng đọc, trả lời được phiếu ở http://localhost:8130/qt-hotro.html. Còn lệnh rút chờ thì chưa xóa được tài khoản.
+
+Nạp giả lập tính chung vào trần mua của cửa hàng (20 USD một ngày, 100 USD một tháng, giả lập) và tuân theo tự khóa mua, kể cả khi nhân viên cộng tay. Tự khóa đặt cược ở trang Của tôi cũng chặn nạp (chuyển khoản, thẻ cào, cộng tay); rút vẫn được. Test: `node --test test/naprut.test.js`.
+
+Cộng tay, duyệt rút và tạo thẻ cào tính dồn 24 giờ gần nhất, theo cả người làm lệnh lẫn người nhận: từ 10.000.000 chip thì lệnh chưa áp dụng mà chờ **người thứ hai** duyệt ở quản trị, mục Bảo vệ.
 
 ## Đưa lên máy chủ thật
 Chỉ thêm IP là **chưa đủ**. Còn cần: tên miền, HTTPS, tường lửa, sao lưu, và phần khóa ví phải được chuyển sang LIVE (hiện mới có ở DEV; chưa chuyển thì ai cũng tự sửa được chip).
@@ -114,16 +156,36 @@ OMEGAVI_DATA=/srv/omegavi/data
 | `HOST` | Bỏ trống: chỉ phần mềm trên cùng máy gọi được. Đây là cách nên dùng khi có proxy. `0.0.0.0` là mở thẳng ra mạng, không có HTTPS |
 | `PORT` | Cổng, mặc định 8123 |
 | `OMEGAVI_DATA` | Thư mục dữ liệu. Để ngoài thư mục mã, cập nhật mã không đụng dữ liệu |
-| `TZ` | Múi giờ, để ngày mới bắt đầu đúng 0 giờ |
+| `TZ` | Múi giờ, để ngày mới bắt đầu đúng 0 giờ. Máy không chạy theo giờ Việt Nam thì lúc mở có dòng CẢNH BÁO |
 
 Các bước:
 1. Thuê máy chủ, cài Node 24. Trỏ tên miền về IP của nó.
 2. Ở máy nhà: `node dong-goi.js`, chép thư mục `dist/live` lên máy chủ. Gói này không có công cụ Dev.
 3. Tạo `may-chu.env` như trên, rồi `node server.js --tao-admin <tên>`.
 4. Cài phần lo HTTPS ở phía trước, chuyển tới `http://127.0.0.1:8123` và giữ nguyên tên miền (header `Host`).
-5. Cho `node server.js` tự chạy lại khi máy khởi động (systemd hoặc pm2), chạy bằng tài khoản thường, không dùng root.
+5. Cho máy chủ tự chạy lại khi sập hay khi máy khởi động, xem "Tự chạy lại bằng systemd" bên dưới. Không chạy bằng root.
 6. Tường lửa: chỉ mở cổng HTTPS (Cloudflare Tunnel thì không cần mở cổng nào). Không mở 8123.
-7. Mỗi đêm chạy `node server.js --sao-luu` rồi chép bản sao sang máy khác. Mỗi tháng thử `--thu-khoi-phuc`.
+7. Bật sao lưu tự động (`SAO_LUU_GIO=24`, mục 5). Đặt việc chép `sao-luu` sang máy khác. Mỗi tháng thử `--thu-khoi-phuc`.
+
+### Tự chạy lại bằng systemd
+Trên máy chủ Linux, gói đã chép vào `/srv/omegavi/live`, tệp mẫu `docs/omegavi.service` chép vào `/tmp`:
+```
+sudo useradd --system --home-dir /srv/omegavi --shell /usr/sbin/nologin omegavi
+sudo install -d -o omegavi -g omegavi -m 700 /srv/omegavi/data
+sudo chown -R root:omegavi /srv/omegavi/live
+sudo chmod -R u=rwX,g=rX,o= /srv/omegavi/live
+sudo cp /tmp/omegavi.service /etc/systemd/system/
+sudo systemctl daemon-reload
+sudo systemctl enable --now omegavi
+```
+Node không nằm ở `/usr/bin/node` (gõ `command -v node` để xem) thì sửa dòng `ExecStart`. Đừng dùng Node nằm trong thư mục nhà: dịch vụ không thấy thư mục đó.
+
+- Xem đang chạy không: `systemctl status omegavi`. Xem chữ máy chủ in ra: `journalctl -u omegavi -n 50`.
+- Lệnh tay (tạo quản trị, sao lưu) chạy bằng đúng tài khoản đó: `cd /srv/omegavi/live && sudo -u omegavi env OMEGAVI_DATA=/srv/omegavi/data node server.js --tao-admin <tên>`.
+- Cập nhật: `sudo systemctl stop omegavi`, chép gói mới, chạy lại hai lệnh `chown`, `chmod`, rồi `sudo systemctl start omegavi`. Tắt trước khi chép để không ai nhận trang nửa cũ nửa mới. Ai đang mở trang thì thấy báo **Có bản mới, tải lại trang** trong khoảng một phút, chỉ khi không có ván dở.
+
+### Kiểm sức khỏe
+`https://ten-mien-cua-ban.com/api/suckhoe` đọc thử cơ sở dữ liệu: ổn thì trả mã 200 và `{"trangThai":"on"}`, hỏng thì mã 503 và `{"trangThai":"hong"}`. Khai địa chỉ này cho dịch vụ gọi thử trang (loại miễn phí là đủ), mỗi phút một lần, chọn kiểu gọi GET (HEAD sẽ nhận 404), báo khi khác 200. Mỗi mạng gọi được 30 lần mỗi phút.
 
 Đổi máy chủ: dừng máy cũ, chép thư mục dữ liệu và `may-chu.env` sang máy mới, trỏ tên miền về IP mới. Danh sách kiểm và chi phí: `docs/phong-thu.md`.
 
@@ -131,6 +193,9 @@ Bản Dev không đưa lên mạng được: nó tự từ chối `HOST` ngoài 
 
 ## Ví khóa và sổ cái (đang ở DEV)
 Ở `node dev.js`, chip và điểm chỉ máy chủ đổi được; trình duyệt chỉ lưu cài đặt. Khách chơi ví riêng trên máy, đăng ký thì bắt đầu từ 0 và có quà chào. Mỗi lần ví đổi là một dòng trong sổ cái. So sổ với ví của mọi tài khoản: `node dev.js doichieu`.
+
+### Máy chủ giữ chip ở bản thật (đang thử, chưa nên bật)
+`MAY_CHU_GIU_CHIP=1` trong `may-chu.env` cho bản thật chạy như trên. Mặc định tắt. Chưa diễn tập trên bản chép dữ liệu thật và chưa đo tải, nên **chưa bật lúc này**. Đổi giá trị thì lần mở máy kế tiếp tự sao lưu rồi chuyển dữ liệu. Chi tiết: `docs/live-may-chu-giu-chip.md`.
 
 ## 7. Hình 3D
 Mỗi trò có một thư mục ở `assets/generated/<tên trò>/lop`. Mỗi tệp `.webp` là một lớp chuyển động. Cách dựng lại hình: xem `assets/generated/nguon/README.md`.
@@ -140,7 +205,7 @@ Hình bên trong trò (chip, mặt bàn, biểu tượng) nằm ở `assets/gene
 Máy yếu hoặc chóng mặt: vào Tính năng, bật **Giảm chuyển động**. Máy nào đã tắt hiệu ứng trong cài đặt hệ thống thì game tự bật sẵn mục này.
 
 ## Ngôn ngữ
-Mặc định là tiếng Việt. Vào Tính năng, mục **Ngôn ngữ**, chọn English. Từ điển nằm ở `g/en.js`, mỗi dòng một câu; thêm chữ mới vào game thì thêm một dòng ở đó. Trang quản trị chỉ có tiếng Việt.
+Mặc định là tiếng Việt. Có 18 thứ tiếng: vào Tính năng, mục **Ngôn ngữ** để chọn (hộp hỏi 18 tuổi cũng có chỗ chọn). Các bản dịch là dịch máy, chưa có người bản xứ đọc lại. Thêm chữ mới vào game thì thêm một dòng vào `g/en.js` và cả 16 tệp `g/ngu*.js`; thiếu tệp nào thì `node --test` báo. Trang quản trị chỉ có tiếng Việt.
 
 ## 8. Gặp lỗi
 - **Cổng 8123 đang bận:** đã có một cửa sổ khác đang chạy game, tắt nó đi.

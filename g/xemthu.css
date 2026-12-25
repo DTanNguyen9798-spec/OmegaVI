@@ -1,5 +1,5 @@
 /* Man "Xem thu": canh thang lon dung san, chu MINH HOA hien suot */
-.xt-nut{position:absolute;top:12px;left:12px;z-index:2;min-height:38px;padding:4px 13px;border-radius:20px;border:1.5px solid #e9b04a;background:linear-gradient(#4a0e1c,#1c0308);color:#ffe3a0;font-weight:800;font-size:13px;box-shadow:0 4px 10px #0009}
+.xt-nut{position:absolute;top:11px;left:12px;z-index:2;min-height:40px;padding:4px 13px;border-radius:20px;border:1.5px solid #e9b04a;background:linear-gradient(#4a0e1c,#1c0308);color:#ffe3a0;font-weight:800;font-size:13px;box-shadow:0 4px 10px #0009}
 .xt-nut[hidden],#body.busy~.xt-nut{display:none}
 @media(max-width:560px){.xt-nut{left:10px;width:44px;min-height:40px;padding:2px;border-radius:12px;font-size:12px;line-height:1.15}}
 .xt{position:fixed;inset:0;z-index:20;overflow:hidden;cursor:pointer;background:radial-gradient(ellipse at 50% 40%,#3a0f14,#0b0208 62%,#030004);animation:fade .25s both;user-select:none;-webkit-user-select:none}

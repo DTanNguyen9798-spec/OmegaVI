@@ -1,0 +1,40 @@
+/* Lieng: ban ni xanh vien go, ba may o tren, ban o duoi */
+dialog.g-lieng{width:min(94vw,540px);padding:12px 14px;border:2px solid #c99a4e;background:radial-gradient(ellipse 90% 60% at 50% 30%,#1c2444,#0a0c18 70%,#05060a)}
+@media(min-width:760px){dialog.g-lieng{margin-inline:auto}}
+.g-lieng h2{color:#f6d58d}
+.g-lieng #body>h2+p b{color:#ffdf94;font-variant-numeric:tabular-nums}
+.g-lieng .lg-ban{--w:clamp(40px,min(16vw,9dvh),76px);--n:calc(var(--w) * .58);position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;margin:4px 0;padding:10px 4px;border-radius:36px;border:6px solid #4a2410;background:radial-gradient(ellipse at 50% 45%,#137a55,#07452f 60%,#032418);box-shadow:0 0 0 2px #e9bd6a,inset 0 8px 24px #000a,0 12px 22px #000a;perspective:700px}
+.g-lieng .lg-hang-may{display:flex;justify-content:space-around;width:100%;gap:4px}
+.g-lieng .lg-may,.g-lieng .lg-toi{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;border-radius:12px;padding:3px}
+.g-lieng .lg-ban p{margin:0}
+.g-lieng .lg-ban .diem{font-size:13px;color:#ffdf94;background:#0a0504d0;box-shadow:0 0 0 1px #c99a4e;padding:1px 8px;border-radius:9px;white-space:nowrap}
+.g-lieng .lg-tt{min-height:17px;font-size:12px;color:#fff3d0;text-align:center}
+.g-lieng .lg-tt{display:flex;flex-wrap:wrap;justify-content:center;column-gap:5px}
+.g-lieng .lg-ban .an{box-shadow:0 0 0 2px #ffd76a,0 0 16px #ffd76a99}
+.g-lieng .lg-ban .kem{opacity:.55}
+.g-lieng .hang{display:flex;justify-content:center;min-height:0;padding:0;gap:2px}
+.g-lieng .hang .la{width:var(--w);margin:0}
+.g-lieng .lg-may .hang .la{width:var(--n)}
+.g-lieng .lg-may .hang .la+.la{margin-left:-6px}
+.g-lieng .la>span{display:block;aspect-ratio:63/88}
+.g-lieng .la .bn-la,.g-lieng .la .pc,.g-lieng .lg-lung{display:block;width:100%;height:100%;border-radius:8%/6%;box-shadow:inset 0 0 0 1px #0002,0 4px 8px #000a}
+.g-lieng .lg-lung{background:url(../assets/generated/longho/lop/lung.webp) 50%/100% 100%}
+.g-lieng .lg-giua{display:flex;align-items:center;gap:6px;min-height:30px;font-weight:800;font-size:14px;color:#ffdf94}
+.g-lieng .lg-giua img{width:28px}
+.g-lieng .hopbai{right:8px;top:calc(50% - 33px);scale:.55}
+.g-lieng .msg{margin:6px 0;font-size:16px;color:#ffdc93}
+.g-lieng .chips{margin:10px 0}
+.g-lieng #deal{display:block;min-width:220px;min-height:48px;margin:0 auto}
+.g-lieng .lg-nut{display:flex;gap:8px;margin:10px 0}
+.g-lieng .lg-nut button{flex:1;min-width:0;min-height:48px}
+.g-lieng .rule{margin:4px 0;font-size:13px}
+@media(max-height:500px) and (orientation:landscape) and (min-width:600px){
+  dialog.g-lieng{width:min(96vw,800px);padding:8px 12px}
+  #dlg.g-lieng #body{display:grid;grid-template-columns:auto minmax(0,1fr);grid-auto-rows:min-content;column-gap:14px;align-content:start}
+  #dlg.g-lieng #body>*{grid-column:2;min-width:0}
+  #dlg.g-lieng #body>.lg-ban{--w:clamp(38px,13dvh,62px);grid-column:1;grid-row:1/span 12;align-self:start;margin:30px 0 0;padding:4px 8px;gap:2px;width:250px}
+  .g-lieng h2{font-size:21px;margin:0 40px 2px}
+  .g-lieng #body>p{margin:2px 0}
+  .g-lieng .chips{margin:10px 0 8px;gap:8px}
+  .g-lieng .chips button{width:46px;height:46px;font-size:14px}
+}

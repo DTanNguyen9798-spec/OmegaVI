@@ -6,8 +6,8 @@ const tlPair = c => [tlRank(c) === 12 ? 2 : tlRank(c) + 3, c & 3];
 const tlSort = h => h.slice().sort((a, b) => a - b);
 const tlName = c => `${face(tlPair(c)[0])}${'♠♣♦♥'[c & 3]}`;
 const tlPrize = bet => bet * 4 - Math.floor(bet * 4 * 5 / 100);
-// May: ten, chu khac tren huy hieu, chat, hai mau men
-const TL_BOTS = [null, ['Bảy Phong', 'P', 0, '#2f5d8f', '#0a1c33'], ['Út Diễm', 'D', 3, '#9a1f38', '#33060f'], ['Năm Khôi', 'K', 1, '#2d6b52', '#082418']];
+// May: ten, chan dung trong TL_MAT
+const TL_BOTS = [null, ['Bảy Phong', 'phong'], ['Út Diễm', 'diem'], ['Năm Khôi', 'khoi']];
 const tlWho = p => p ? TL_BOTS[p][0] : 'Bạn';
 
 // ===== Nhan dang bo va so bai =====
@@ -193,8 +193,8 @@ function tlNhanh(s, q, rd) {
     if (best.top >= 48 && gap > 5 && hand.length > 6 && on.top >> 2 < 10 && rd() < .8) return null;
     return best;
   }
-  // Khong co bo nguyen: co khi be doi, ba, sanh ra chan
-  if (on.t > 1 || rd() > (gap <= 3 ? .9 : .35)) return null;
+  // Khong co bo nguyen: be doi, ba, sanh ra chan (do 24/12: gia dinh nguoi khac chiu be bai de chan thi may manh hon ro)
+  if (on.t > 1) return null;
   const k = on.t + 1;
   for (let i = k - 1; i < hand.length; i++) {
     const top = hand[i];
@@ -325,7 +325,7 @@ const TL_THUONG = {
   luat: '<li>Mỗi nhà góp mức cược. Về nhất nhận cả bốn phần, trừ 5% phế (làm tròn xuống).</li><li>Chỉ tính nhất, không phạt thối heo.</li>',
 };
 let tlKieu = TL_THUONG;
-// Van do may chu giu (dev/choi.js): may chu da danh het cac nuoc cua may, o day dien lai tung nuoc.
+// Van do may chu giu (g/choi.js): may chu da danh het cac nuoc cua may, o day dien lai tung nuoc.
 // di: [[nuoc, ban sau nuoc do], ...], nuoc cuoi khong kem ban vi la chinh w.live; g: ban dang dien; chip: so chip truoc khi van chot. Roi tro hay tai lai thi thay ngay w.live
 let tlPhat = null;
 const tlState = () => tlPhat ? tlPhat.g : w.live[tlKieu.khoa];
@@ -362,16 +362,42 @@ function tlCard(c) {
       : tlSuit(s, 29, 44, 27, mau);
   return `<svg class="pc tl-pc${heo ? ' tl-heo' : ''}" viewBox="0 0 48 68" role="img" aria-label="${t}${'♠♣♦♥'[s]}"><rect x=".6" y=".6" width="46.8" height="66.8" rx="5" fill="${heo ? '#fff3cc' : '#fbf7ec'}" stroke="#5a4217"/><path d="M5 1H47V22Q28 36 1 42V5Q1 1 5 1Z" fill="#fff" opacity=".5"/><rect x="2.400" y="2.400" width="43.200" height="63.200" rx="3.500" fill="none" stroke="#c99a3f" stroke-width="${heo ? 1.8 : .6}"/>${giua}${goc}</svg>`;
 }
-function tlBadge(p) {
-  const [, chu, s, sang, toi] = TL_BOTS[p];
-  return `<svg viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="tlm${p}" cx=".38" cy=".3" r=".8"><stop offset="0" stop-color="${sang}"/><stop offset="1" stop-color="${toi}"/></radialGradient></defs>
-    <image href="assets/generated/tienlen/lop/vanh.webp" width="100" height="100"/><circle cx="50" cy="50" r="35" fill="url(#tlm${p})"/>
-    <text x="50" y="66" font-family="'Times New Roman',serif" font-size="44" font-weight="700" text-anchor="middle" fill="#f3d58c">${chu}</text>${tlSuit(s, 50, 24, 13, '#f0d494')}<path d="M25 30C36 13 64 14 75 30 62 22 38 22 25 30Z" fill="#fff" opacity=".16"/></svg>`;
-}
+// Chan dung ba may (khung, mat va anh sang dung chung voi pmChan o g/phom.js, nap sau tep nay nen chi goi luc ve):
+// Bay Phong toc chai nguoc, ria mep, ao khoac da; Ut Diem toc nau uon ngang vai, khuyen vang; Nam Khoi dau troc, rau quai non, ao co tru
+const TL_MAT = {
+  phong: ['#2c6470', '#06161c', () => `<path d="M38 58H63V80L50 90 38 80Z" fill="#935c3b"/><path d="M38 65Q50 78 63 64V77Q50 84 38 73Z" fill="#472414" opacity=".6"/>
+    <path d="M34 78L50 98 66 78 70 104H30Z" fill="#b9ad97"/><path d="M50 98V104" stroke="#6e6250" stroke-width="1"/>
+    <path d="M2 104Q6 84 35 75L47 104ZM98 104Q94 84 65 75L53 104Z" fill="url(#tlAoP)"/><path d="M35 74L25 84 38 95 47 104 40 85ZM65 74L75 84 62 95 53 104 60 85Z" fill="#7a4a2a" stroke="#c08a55" stroke-width=".9" stroke-linejoin="round"/>
+    <path d="M29 41Q24.500 41 26 48.500T31 55ZM71 41Q75.500 41 74 48.500T69 55Z" fill="#9a603f"/>
+    <path d="M50 18C35 18 30 29 30 43 30 51 31 58 34 64 39 70 44 73.500 50 73.500S61 70 66 64C69 58 70 51 70 43 70 29 65 18 50 18Z" fill="url(#tlDaP)"/><path d="M59 20C69 26 70 35 70 43 70 51 69 58 66 64 61 70 56 73.500 50 73.500 59 66 64 56 63 46Z" fill="#4a2214" opacity=".42"/>
+    <path d="M41 33Q50 31 59 33M37 54Q39 59 38.500 62M64 54Q61.500 59 62 62M47.500 70Q50 71 52.500 70" fill="none" stroke="#5c2e1b" stroke-width="1" stroke-linecap="round" opacity=".7"/>
+    <path d="M33.500 41Q38 36.500 47 40.500M53.500 40.500Q62 36.500 66.500 41" fill="none" stroke="#1c1310" stroke-width="2.700" stroke-linecap="round"/>${pmMatNhin(41, 45.5, .75)}${pmMatNhin(59.5, 45.5, .75)}
+    <path d="M52 44Q52.500 51 55.500 54.500 51 57.500 46 55.500" fill="none" stroke="#5f2d1a" stroke-width="1.400" stroke-linecap="round"/><path d="M44 64.500Q50 63.500 56.500 64.500 50 68 44 64.500Z" fill="#8a4838"/>
+    <path d="M38.500 64.500Q41 57.500 50 58.800 59 57.500 62 64.500 56 61.800 50 63 44.500 61.800 38.500 64.500Z" fill="#1c1310"/>
+    <path d="M30 46C22 27 29 7 51 7S79 26 70 46L68.500 34Q66 26 58 24 47 21 39 25 32 28 31.500 35Z" fill="#1a1413"/><path d="M30 46L28.500 34 32.500 30 31.500 38ZM70 46L71.500 34 67.500 30 68.500 38Z" fill="#9a938c"/><path d="M36 25Q37 14 47 11M43 23Q44 14 54 11M51 22Q53 15 61 14M59 24Q62 19 66 20" fill="none" stroke="#7d6a60" stroke-width="1.100" stroke-linecap="round" opacity=".8"/>`],
+  diem: ['#5b3a78', '#140a20', () => `<path d="M50 10C27 8 22 28 24 45 25 56 19 62 23 72 28 79 38 78 42 73H58C62 78 73 79 77 72 81 62 75 56 76 45 78 28 73 8 50 10Z" fill="#3a1a10"/>
+    <path d="M43 60H58V78L50 85 43 78Z" fill="#c08865"/><path d="M43 64Q50 73 58 63V74Q50 78 43 70Z" fill="#6d3a2a" opacity=".55"/>
+    <path d="M12 104Q14 86 38 79L50 92 63 79Q86 86 88 104Z" fill="#dba684"/><path d="M8 104Q10 88 31 81L50 99 69 81Q90 88 92 104Z" fill="url(#tlAoD)"/><path d="M31 81L50 99 69 81" fill="none" stroke="#a6e0cf" stroke-width="1.200"/><path d="M41 78Q50 91 60 78" fill="none" stroke="#e5bd72" stroke-width="1"/><circle cx="50.500" cy="85.500" r="1.900" fill="#f3d58c"/>
+    <path d="M50 20C35 20 31 31 31.500 44 32 55 40 70 50 70S68 55 68.500 44C69 31 65 20 50 20Z" fill="url(#tlDaD)"/><path d="M58 22C68 27 69 36 68.500 44 68 55 60 70 50 70 58 62 63 54 62 45Z" fill="#7a3f2c" opacity=".32"/>
+    <path d="M34.500 39.500Q40 34.500 47 38.500M54 38.500Q61 34.500 66 39.500" fill="none" stroke="#3a1a10" stroke-width="1.800" stroke-linecap="round"/><path d="M35 44.500Q40.500 38.500 47 44M54 44Q60 38.500 65.500 44.500" fill="none" stroke="#7a4a86" stroke-width="1.800" opacity=".6"/>${pmMatNhin(41, 45.5, 1.05)}${pmMatNhin(59.5, 45.5, 1.05)}
+    <path d="M51.500 45Q52 51 53.500 54 51 56.500 47.500 55" fill="none" stroke="#94543c" stroke-width="1.100" stroke-linecap="round"/><path d="M42 60Q47 58.500 50 59.600 53 58.500 58 59.500 51 67.500 42 60Z" fill="#c23a4a"/><path d="M44 60.600Q50 62 56.500 60.200 50 64 44 60.600Z" fill="#fff3e6"/><path d="M41 59.500Q42 60.300 43 60.500M59 59Q58 60 57 60.200" fill="none" stroke="#6d2a24" stroke-width="1" stroke-linecap="round"/>
+    <path d="M57 13C36 9 23 24 25 43 27 55 19 62 24 73 36 76 33 62 32 53 31 40 45 36 57 20 63 27 68 36 68 52 67 62 65 76 76 73 81 62 73 55 75 43 77 24 70 13 57 13Z" fill="url(#tlTocD)"/><path d="M54 16Q35 20 29 37M56 18Q42 32 30 44 30 58 26 68M60 17Q71 25 71 42 70 56 75 67" fill="none" stroke="#d08a58" stroke-width="1.100" stroke-linecap="round" opacity=".7"/>
+    <circle cx="33" cy="61" r="3.300" fill="none" stroke="#f0cd7e" stroke-width="1.500"/><circle cx="67" cy="61" r="3.300" fill="none" stroke="#c99a4e" stroke-width="1.500"/>`],
+  khoi: ['#3f7048', '#08180d', () => `<path d="M35 58H66V82L50 90 35 82Z" fill="#a86d49"/>
+    <path d="M0 104Q4 84 33 77L50 86 67 77Q96 84 100 104Z" fill="url(#tlAoK)"/><path d="M33 72Q50 86 67 72L68 81Q58 88 50 89 42 88 32 81Z" fill="#d9a83f" stroke="#5a3c10" stroke-width=".9"/><path d="M50 89V104" stroke="#5a3c10" stroke-width="1"/><circle cx="50" cy="96" r="1.700" fill="#fff0c4"/>
+    <path d="M27 42Q22 42 24 50T29.500 57ZM73 42Q78 42 76 50T70.500 57Z" fill="#b0714c"/>
+    <path d="M50 12C32 12 27 27 27.500 43 28 55 30 63 37 69 42 73 46 75 50 75S58 73 63 69C70 63 72 55 72.500 43 73 27 68 12 50 12Z" fill="url(#tlDaK)"/><path d="M60 14C72 21 73 33 72.500 43 72 55 70 63 63 69 58 73 54 75 50 75 61 66 66 55 65 44 65 32 65 23 60 14Z" fill="#5a2c1a" opacity=".36"/>
+    <path d="M34 24Q38 16 47 15.500 41 19 38 26Z" fill="#fff" opacity=".45"/><path d="M40 31Q50 29 60 31M42 35Q50 33.500 58 35" fill="none" stroke="#7a412a" stroke-width="1" stroke-linecap="round" opacity=".6"/>
+    <path d="M27.500 45C26 60 29 71 38 77 45 82 55 82 62 77 71 71 74 60 72.500 45 70 51 69 56 64 58 58 56 54 57 50 58 46 57 42 56 36 58 31 56 30 51 27.500 45Z" fill="#241713"/><path d="M34 66Q38 73 44 76M40 69Q43 74 48 77M66 66Q62 73 56 76M60 69Q57 74 52 77" fill="none" stroke="#7a5f50" stroke-width="1" stroke-linecap="round" opacity=".8"/>
+    <path d="M33 40.500Q39 37 46.500 40M54 40Q61 37 67 40.500" fill="none" stroke="#241713" stroke-width="2.600" stroke-linecap="round"/>${pmMatNhin(40.500, 45.5, .85)}${pmMatNhin(60, 45.5, .85)}
+    <path d="M52 45Q53 51 56 54 51 57.500 45.500 55" fill="none" stroke="#753a23" stroke-width="1.500" stroke-linecap="round"/><path d="M42.500 63Q50 60.500 58 63 50 70 42.500 63Z" fill="#a9584a"/><path d="M42.500 63Q50 65 58 63" fill="none" stroke="#4d1c16" stroke-width="1"/>`],
+};
+const TL_SAC = () => [['tlDaP', '#dca67c', '#bd8258', '#7d4a2f'], ['tlDaD', '#fbdfc4', '#ecbc98', '#c08463'], ['tlDaK', '#f0c096', '#d69c6d', '#96603f'], ['tlAoP', '#6a4024', '#3a2010', '#160b05'], ['tlAoD', '#2f8f7c', '#155a4d', '#062a24'], ['tlAoK', '#e0b04a', '#a87420', '#4f3308'], ['tlTocD', '#8a4a28', '#5c2c18', '#2c120a']].map(m => PM_DEN(...m)).join('');
+const tlBadge = p => `<svg viewBox="0 0 100 100" aria-hidden="true">${pmChan(TL_BOTS[p][1], TL_MAT, TL_SAC())}</svg>`;
 function tlSeat(g, p) {
   const on = g && !g.done, n = g ? g.hands[p].length : 13;
   return `<div class="tl-seat tl-s${p}${on && g.turn === p ? ' tl-on' : ''}${on && g.passed[p] ? ' tl-out' : ''}${g?.done && g.win === p ? ' tl-won' : ''}">
-    <span class="tl-face">${tlBadge(p)}<i aria-label="Còn ${n} lá">${n}</i></span><span class="tl-info"><b>${TL_BOTS[p][0]}</b><em>${g?.done && g.win === p ? 'Nhất!' : on && g.passed[p] ? 'Bỏ lượt' : on && g.turn === p ? 'Đang nghĩ…' : n === 1 && on ? 'Báo 1' : n === 2 && on ? 'Sắp hết!' : ''}</em></span>
+    <span class="tl-face">${tlBadge(p)}<i aria-label="Còn ${n} lá">${n}</i><span class="nhan-may">Máy</span></span><span class="tl-info"><b>${TL_BOTS[p][0]}</b><em>${g?.done && g.win === p ? 'Nhất!' : on && g.passed[p] ? 'Bỏ lượt' : on && g.turn === p ? 'Đang nghĩ…' : n === 1 && on ? 'Báo 1' : n === 2 && on ? 'Sắp hết!' : ''}</em></span>
     <span class="tl-fan" aria-hidden="true">${Array.from({ length: n }, (_, i) => `<i style="--i:${i - (n - 1) / 2}"></i>`).join('')}</span></div>`;
 }
 function tlPile(cards, cls = '') {
@@ -382,7 +408,7 @@ function tlPile(cards, cls = '') {
 function tlKet(g) {
   const dong = p => {
     const nhat = p === g.win, la = !nhat || g.white ? g.hands[p] : g.table || [];
-    return `<li${nhat ? ' class="tl-nhat"' : ''}><b>${tlWho(p)}</b><span class="tl-con" style="--n:${Math.max(1, la.length - 1)}">${la.map(c => `<span>${tlCard(c)}</span>`).join('')}</span><em>${nhat ? 'Nhất!' : `${g.hands[p].length} lá`}</em></li>`;
+    return `<li${nhat ? ' class="tl-nhat"' : ''}><b>${tlWho(p)}${p ? '<span class="nhan-may">Máy</span>' : ''}</b><span class="tl-con" style="--n:${Math.max(1, la.length - 1)}">${la.map(c => `<span>${tlCard(c)}</span>`).join('')}</span><em>${nhat ? 'Nhất!' : `${g.hands[p].length} lá`}</em></li>`;
   };
   return `<div class="tl-ket">${g.white ? `<h3>${g.white}</h3>` : ''}<ol>${[g.win, ...[0, 1, 2, 3].filter(p => p !== g.win)].map(dong).join('')}</ol></div>`;
 }
@@ -398,6 +424,7 @@ function tlWhy(g) {
   return '';
 }
 function tlSay(g) {
+  if (g.nghi) return 'Máy đang nghĩ nước, đợi một chút.'; // trang tai lai giua luc may chu nghi (g/choi.js)
   if (g.turn !== 0) return g.say || `Tới lượt ${tlWho(g.turn)}`;
   if (g.must) return 'Bạn giữ 3♠, hãy đánh trước';
   return `${g.say ? g.say + '. ' : ''}${g.table ? 'Tới bạn chặn' : 'Bạn được đánh tự do'}`;
@@ -413,7 +440,7 @@ function tlRender(msg) {
     <div class="tl-acts"><button class="go" id="tl-play">Đánh</button><button class="go alt" id="tl-pass">Bỏ lượt</button><button class="go alt" id="tl-sort" aria-pressed="${tlSorted}">${tlSorted ? 'Xếp số' : 'Xếp bộ'}</button><button class="go alt" id="tl-hint">Gợi ý</button></div>`
     : `${chipsSanh(tlKieu.khoa)}<button class="go" id="tl-deal">${g ? 'Ván mới' : 'Chia bài'}</button><p class="rule">${tlKieu.cuoc()}</p>`;
   $('body').innerHTML = `<h2>${tlKieu.ten}</h2>${balance(tlPhat?.chip)}<div class="tl-felt"><span class="tl-den" aria-hidden="true"></span><span class="tl-in" aria-hidden="true">TIẾN LÊN<small>♠ ♣ ♦ ♥</small></span>${[1, 2, 3].map(p => tlSeat(g, p)).join('')}<div class="tl-mid">${center}</div>
-    ${g ? `<span class="tl-pot">${tlKieu.hu(g)}</span><span class="tl-me">${on && g.passed[0] ? 'Bạn đã bỏ lượt' : ''}</span>` : ''}${g?.done ? tlKet(g) : ''}</div>
+    ${g ? `<span class="tl-pot">${tlKieu.hu(g)}</span>${window.anhToi?.() ?? ''}<span class="tl-me">${on && g.passed[0] ? 'Bạn đã bỏ lượt' : ''}</span>` : ''}${g?.done ? tlKet(g) : ''}</div>
     <p class="msg${on && g.turn === 0 ? ' tl-luot' : ''}" id="tl-msg" aria-live="polite">${msg || (on ? tlSay(g) : g ? tlEnd(g) : 'Chọn mức rồi chia bài')}</p>${mine}
     <details class="tl-rules"><summary>Luật chơi</summary><ul>
       <li>3 nhỏ nhất, 2 (heo) lớn nhất. Chất: ♠ &lt; ♣ &lt; ♦ &lt; ♥.</li>
@@ -535,7 +562,7 @@ function tlDien(ev) {
 function tlRun(them = 0) {
   clearTimeout(tlT);
   const g = tlState();
-  if (!g || g.done || g.turn === 0) return;
+  if (!g || g.done || g.turn === 0 || g.nghi) return;
   tlT = setTimeout(() => {
     if ($('dlg').open && tlState() === g && !g.done) tlPhat ? tlDuyet() : tlAct(g.turn, tlMayDi(g, g.turn));
   }, them + 380 + Math.random() * 220);
@@ -570,7 +597,7 @@ PLAY.tienlen = msg => { tlStop(); if (msg) tlSel.clear(); tlKieu = TL_THUONG; tl
 
 // O game: khi va cu thi tai sau bo tu quy heo
 ART.tienlen = () => halo(80, 62, 82)
-  + mascot('khi', 40, 44, .74) + mascot('cu', 121, 45, .74)
+  + [[3, 6, 16, 54], [1, 100, 16, 54], [2, 51, 2, 58]].map(([p, x, y, c]) => tlBadge(p).replace('<svg ', `<svg x="${x}" y="${y}" width="${c}" height="${c}" `)).join('')
   + puff('<ellipse cx="80" cy="124" rx="78" ry="34" fill="#0f9a68" stroke="#ffc62e" stroke-width="5"/>')
   + [['♠', -33, 38, 98], ['♣', -11, 66, 87], ['♦', 11, 94, 87], ['♥', 33, 122, 98]].map(([s, r, x, y]) => pcard('2', s, x, y, r, .98)).join('')
-  + coin(17, 110, 12) + coin(144, 111, 12, 18) + spark(80, 22, 10) + spark(16, 80, 7) + spark(146, 80, 7);
+  + coin(17, 110, 12) + coin(144, 111, 12, 18) + spark(14, 12, 9) + spark(16, 80, 7) + spark(146, 80, 7);

@@ -1,7 +1,11 @@
 // Trang tro giup cua nguoi choi. May chu giu phieu va gioi han gui (hotro.js)
 const q0 = new URLSearchParams(location.search);
 const tinHtml = m => `<div class="tin ${m.vai === 'nv' ? 'nv' : ''}"><p class="mo"><span>${m.vai === 'nv' ? 'Hỗ trợ trả lời' : 'Bạn viết'}</span> · ${gio(m.at)}</p>${goc(m.nd)}</div>`;
-async function lam(fn, xong) { try { const r = await fn(); await tai(); bao(typeof xong === 'function' ? xong(r) : xong); } catch (e) { bao(e.message, true); } }
+// Khoa nut trong luc gui: bam hai lan khong thanh hai yeu cau. Loi thi giu nguyen chu dang go
+async function lam(fn, xong) {
+  const nut = [...document.querySelectorAll('button:not(:disabled)')]; nut.forEach(b => { b.disabled = true; });
+  try { const r = await fn(); await tai(); bao(typeof xong === 'function' ? xong(r) : xong); } catch (e) { nut.forEach(b => { b.disabled = false; }); bao(e.message, true); }
+}
 async function tai() {
   try {
     const f = await api('ht/faq');

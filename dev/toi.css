@@ -1,0 +1,14 @@
+:root { color-scheme: dark; }
+body { margin: 0; background: #0f1115; color: #e8e6e3; font: 15px/1.5 'Baloo 2', system-ui, sans-serif; }
+header, main { max-width: 720px; margin: 0 auto; padding: 12px; }
+h1 { font-size: 22px; margin: 8px 0 0; } h2 { font-size: 17px; }
+a { color: #e0b44c; }
+button, input, select { font: inherit; min-height: 40px; padding: 8px 12px; border-radius: 8px; border: 1px solid #3a3f4b; background: #1a1d24; color: inherit; }
+button { cursor: pointer; }
+label { display: block; margin: 8px 0; } label input, label select { display: block; width: 100%; box-sizing: border-box; margin-top: 2px; }
+ul { list-style: none; padding: 0; }
+li { border: 1px solid #2c303a; border-radius: 10px; padding: 10px; margin: 8px 0; }
+.mo { color: #a5a29c; font-size: 13px; }
+.ep, #loi { color: #ff8b7a; }
+.ok { color: #7ed99a; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 12px; background: #0a0c10; padding: 8px; border-radius: 8px; }

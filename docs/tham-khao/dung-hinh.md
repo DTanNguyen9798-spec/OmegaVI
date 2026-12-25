@@ -36,7 +36,7 @@ Chưa đạt: hổ nhìn gần thì viền hàm dưới còn hơi giống ống,
 Commit `3b72dab` (đã có trên `origin/claude/dung-hinh-local`).
 
 - Xong: 6 mặt xúc xắc ngà (mặt đối cộng bằng 7), đĩa sơn mài viền đồng, bát úp mở mỗi ván, hai thẻ cửa (dọc: nằm dưới đĩa), số tổng to hơn, chip ở cửa đã đặt. Script `assets/generated/nguon/taixiu_ban.py`, phần ghép `g/taixiu.js`, `g/taixiu.css`.
-- Không sửa số dư, trả chip, tỉ lệ, luật (`games.js`, `choi.js`, `dev/choi.js` giữ nguyên). Chip đặt dùng lại hình `trong/lop/chip*.webp`.
+- Không sửa số dư, trả chip, tỉ lệ, luật (`games.js`, `choi.js`, `g/choi.js` giữ nguyên). Chip đặt dùng lại hình `trong/lop/chip*.webp`.
 - `node --test` trừ `live.test.js`: 224 đạt, 5 trượt, y hệt bản gốc `f3476ca`. `live.test.js`: 11 đạt, 1 trượt rồi treo, cũng trên bản gốc.
 - Còn thiếu: nặn bát (B), lịch sử ván (B), biển thắng lớn (C), cân cửa và hũ (C, chờ chủ dự án), bản MD5, ô sảnh Tài Xỉu vẫn dùng xúc xắc đỏ cũ, chưa thử trên điện thoại thật.
 
@@ -258,3 +258,20 @@ Sửa `g/luoi.js`, thêm câu trong `g/en.js`, thêm test trong `test/luoi.test.
 - Ảnh trong `thu-dung\jackpot-fishing\`: `no-truoc.jpg`, `no-sau.jpg`, `no-sau-doc.jpg`, `no-sau-nhe-giam-chuyen-dong.jpg`, `ban-sanh-phao-ngang.jpg`, `phao-xac-nhan-390x844.png`, `ban-844x390.png`.
 - Test cả bộ trừ `live.test.js`: 413 đạt, 0 trượt.
 - Còn thiếu: chưa review phần chip; chưa thử điện thoại thật; ở 844x390 tên sảnh bị cắt đuôi; chưa chụp được cảnh cá lớn văng lên kính ở Miền Tây với hình thật (máy chậm, hình chưa tải kịp).
+
+## Ô sảnh bắn cá, Tiến Lên, Xì Dách (24/12/2026, chưa commit)
+
+- Năm ô bắn cá: `<vùng>/lop/ca1..ca5.webp` dựng lại từ dải cá màu mới đang bơi trong trò. Tiến Lên, Xì Dách: cảnh sống và lớp tĩnh dùng bàn mới (`ban_doc`/`ban_ngang`) và bộ bài mới, bỏ hình người chia cho khớp trong trò.
+- Tệp: `g/anh.js`, `g/sanhsong.js` (thêm `ssBanMoi`), `test/sanhsong.test.js`, lớp `o_*.webp`, script `assets/generated/nguon/o_sanhca.js` (tô lại màu cá thì chạy lại).
+- Lớp cũ của hai trò bài (`bich, chuon, ro, co, tien, den1, den2, as, kh, vuong`) không còn dùng ở ô sảnh, chưa xóa.
+- `node --test`: 429 đạt, 0 trượt. Chụp ô ở 375 và 1280 bằng Edge ẩn. Chưa thử điện thoại thật.
+
+## Sửa ba chỗ hình yếu: J Q K, đầu hổ, nai Bầu Cua (dung-hinh, 24/12/2026, chưa commit)
+
+- J Q K là hình người: hoàng tử (khăn vấn, lông trĩ, áo giao lĩnh, kiếm), hoàng hậu (khăn vành, phượng, áo nhật bình, kiềng), vua (mũ cánh chuồn nạm ngọc, râu ba chòm, ngọc khuê). Bản đỏ và bản đen. `nguon/longho_nguoi.py <tạm> het xuat`.
+- Đầu hổ: nét sọc liền, bớt vân lông nhỏ, thêm lông che viền hàm dưới. `nguon/ho_gon.py <tạm>` (mắt khớp khung cũ 440x427).
+- Nai: gạc gỗ mun dày, mặt nâu sẫm (`matnai`, `connai`, `x2`, `x3`). `nguon/baucua_nai.py <tạm> xuat`.
+- Ghép lại lớp ô sảnh có các hình này: `longho/o_ho`, `poker/o_js, o_qs, o_ks`, `caothap/o_ks`, `xidach/o_2`.
+- Chỉ đổi ảnh, giữ tên, cỡ, số khung; không sửa mã. Đừng chạy lại `longho_xuat.py` cho J Q K, hổ hay `baucua_xuat.py` cho nai từ PNG cũ (sẽ đè hình mới).
+- `node --test` trừ `live.test.js`: 427 đạt, 0 trượt. Ảnh trước (trái), sau (phải): `C:\Users\Admin\AppData\Local\Temp\claude\s\494828186870\scratchpad\jqk\truoc-sau-*.png` (thư mục tạm, có thể mất).
+- Còn thiếu: mảng sọc bên má hổ vẫn hơi to; trong bàn Rồng Hổ hổ bị game làm tối khi không thắng; lá rất nhỏ (34 px) chỉ phân biệt nhờ dáng mũ; chưa thử trên điện thoại thật.

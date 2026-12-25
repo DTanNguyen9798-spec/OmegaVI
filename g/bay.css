@@ -22,6 +22,7 @@ dialog.g-dieu{width:min(94vw,720px)}
 
 /* Dao Kho Bau */
 dialog.g-khobau{width:min(94vw,520px)}
+@media(max-width:374px){#dlg.g-khobau .chips{margin:9px 0 6px}}
 .g-khobau .kb-info{display:flex;justify-content:center;gap:10px;margin:6px 0}
 .g-khobau .kb-info span{padding:3px 14px;border-radius:20px;background:#1a0745;border:2px solid var(--line);font-weight:700}
 .g-khobau .kb-info b{color:var(--gold)}

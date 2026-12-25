@@ -3,7 +3,7 @@ const test = require('node:test'), assert = require('node:assert'), fs = require
 const doc = fs.readFileSync(path.join(__dirname, '..', 'docs/thiet-ke-slot.md'), 'utf8').replace(/\r\n/g, '\n'); // git tren Windows co the doi sang CRLF
 const goc = vm.createContext({ process: { argv: [] } }), chay = c => vm.runInContext(c, goc);
 chay(doc.split('```js kiem\n')[1].split('\nconst N = ')[0]);
-const g = load('g/quay.js'), get = e => JSON.parse(g.run(`JSON.stringify(${e})`));
+const g = load('g/slot.js', 'g/quay.js'), get = e => JSON.parse(g.run(`JSON.stringify(${e})`));
 g.run('const hat = s => { let seed = s; return n => { seed = (seed + 0x6D2B79F5) >>> 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t ^= t + Math.imul(t ^ t >>> 7, 61 | t); return ((t ^ t >>> 14) >>> 0) % n; }; };');
 const TRO = { caoboi: ['CB', 'cb'], movang: ['MV', 'mv'], rongbien: ['RG', 'rg'], xuongkeo: ['KT', 'kt'] };
 // Dong bang dau tai lieu: | `id` | ten | luoi | diem rieng | **96,630%** | 42,6% | 16,8% | ...
@@ -96,4 +96,52 @@ test('du tep hinh cho moi bieu tuong, moi tro duoi 400 KB', () => {
     for (const f of can) assert.equal(fs.readFileSync(path.join(D, f + '.webp')).toString('latin1', 8, 12), 'WEBP', `${id}/${f}`);
     assert.ok(fs.readdirSync(D).reduce((t, f) => t + fs.statSync(path.join(D, f)).size, 0) < 400e3, id);
   }
+});
+test('phep tinh thang: ket thuc bang dung tong cua van, khong lech o muc chia het cho 10', () => {
+  for (const id of Object.keys(TRO)) assert.equal(g.run(`(() => { const r = hat(9); for (let i = 0; i < 20000; i++) { const x = QY.${id}.round(10, r), t = qyTinhVan(x, '${id}'); if (/undefined|NaN|≈/.test(t) || !!t !== x.total > 0) return 'sai ' + t; if (t && !t.replace(/<[^>]+>/g, '').endsWith('= ' + x.total)) return 'tong ' + t; } return 'ok'; })()`), 'ok', id);
+});
+test('phep tinh 243 cach: so cach x chip moi cach x he so', () => {
+  const s = { mul: 2, win: 156, ways: [{ sym: 'ung', n: 4, x: 12, win: 96 }, { sym: 'noi', n: 3, x: 6, win: 60 }] };
+  assert.equal(g.run(`qyTinh(${JSON.stringify(s)}, 'caoboi')`).replace(/<[^>]+>/g, ''), '(Ủng da 4 cột: 12 cách × 4 + Nồi đậu 3 cột: 6 cách × 5) × hệ số nhân 2 = 156');
+});
+test('doi muc dat thi dong bang Tu quay, khong de muc lo ghi theo muc cu', () => {
+  assert.equal(g.run(`(() => { const o = { hidden: true }; let doi; new Function('$', 'onStake', 'return ' + qyOpen)(k => k === 'qyTq' ? o : $(k), f => doi = f)('caoboi'); o.hidden = false; doi(); return o.hidden; })()`), true);
+  g.run('onLeave()');
+});
+test('cau day luat: cho thi doi moi 5 giay, quay hoac tu quay thi dung, dong tro thi don', () => {
+  const t = load('g/slot.js', 'g/quay.js'), hen = new Map(); let so = 0;
+  Object.assign(t.ctx, { setInterval: (f, ms) => (hen.set(++so, { f, ms }), so), clearInterval: id => hen.delete(id) });
+  const dang = () => [...hen.values()].filter(x => x.f === t.run('tqCauDoi')).map(x => x.ms);
+  for (const id of Object.keys(TRO)) {
+    t.run(`PLAY.${id}()`); assert.deepEqual(dang(), [5000], id);
+    t.run('qyBusy = true; qyControls()'); assert.deepEqual(dang(), []);
+    t.run('qyBusy = false; qyAuto = 3; qyControls()'); assert.deepEqual(dang(), []);
+    t.run('qyAuto = 0; qyControls(); qyControls()'); assert.deepEqual(dang(), [5000]);
+    t.run('onLeave()'); assert.deepEqual(dang(), []);
+  }
+});
+test('cau day luat: 3-4 cau ngan, dung voi luat trong ma', () => {
+  const cau = id => get(`QY.${id}.cau`);
+  for (const id of Object.keys(TRO)) {
+    const c = cau(id); assert.ok(c.length >= 3 && c.length <= 4);
+    for (const x of c) { assert.ok(x.length <= 56, x); assert.doesNotMatch(x, /undefined|NaN|sắp|suýt|gần trúng|may mắn|thử lại|quay tiếp|chơi thêm/i); }
+  }
+  // 243 cach: cot 1, 2, 3 khop la trung, chi cot 1, 2 thi khong; huy hieu x2 tinh 2 o, x3 tinh 3 o
+  const cb = l => luoi('caoboi', l).steps[0].ways.map(y => [y.sym, y.x]);
+  assert.match(cau('caoboi')[0], /cột 1, 2 và 3 là trúng/);
+  assert.deepEqual(cb(['chon', 'a', 'a', 'noi', 'chon', 'q', 'q', 'q', 'chon', 'k', 'k', 'k', 'k', 'k', 'k']), [['chon', 1]]);
+  assert.deepEqual(cb(['chon', 'a', 'a', 'noi', 'chon', 'q', 'k', 'k', 'k', 'chon', 'k', 'k', 'chon', 'k', 'k']), []);
+  assert.match(cau('caoboi')[2], /x2 tính là 2 ô, x3 tính là 3 ô/); assert.deepEqual(get(`['w2', 'w3', 'tem'].map(k => qyWays(k, 'chon'))`), [2, 3, 0]);
+  // Dong: tu 3 hinh, bat dau o cot 1
+  for (const id of ['movang', 'rongbien']) {
+    const [a, b] = get(`Object.keys(QY.${id}.T.p).slice(0, 2)`), tra = l => g.run(`qyLine(${JSON.stringify(l)}, QY.${id}.T.p).pay`) > 0;
+    assert.match(cau(id)[0], /từ 3 hình.*cột 1/); assert.deepEqual([tra([a, a, a, b, b]), tra([a, a, b, b, b]), tra([b, a, a, a, a])], [true, false, false]);
+  }
+  assert.equal(cau('movang')[2], 'Cục vàng không tính dòng; đủ 6 cục thì vào Giữ Vàng.'); assert.equal(g.run(`qyLine(Array(5).fill('vang'), QY_MV.p).pay`), 0); assert.equal(g.run(`qyLine(['wild', 'wild', 'vang', 'vang', 'vang'], QY_MV.p).pay`), 0);
+  assert.equal(cau('rongbien')[2], '3 · 4 · 5 ngọc trở lên được 8 · 12 · 15 lượt miễn phí.');
+  // Xuong Keo: du 6 hinh thi tra, sao khong tinh la hinh trung, tong so tren sao la he so
+  const keo = ['chanh', 'nho', 'dau', 'cam', 'dua'], bu = n => Array.from({ length: n }, (_, i) => keo[i % 5]), sao = n => Array(n).fill(0);
+  assert.match(cau('xuongkeo')[0], /^Đủ 6 hình/);
+  assert.equal(luoi('xuongkeo', [...Array(6).fill('sao'), ...bu(18)], sao(6)).total, 0);
+  const x = luoi('xuongkeo', ['sao', 'sao', ...Array(6).fill('tao'), ...bu(16)], sao(2)).steps[0]; assert.deepEqual([x.mul, x.win], [4, x.goc * 4]);
 });

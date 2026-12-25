@@ -1,6 +1,7 @@
 // "Dau tu cung chung toi": tro MO PHONG bang chip. server.js chi gan o ban DEV; LIVE khong co duong nao.
 // Muc tra la co dinh theo goi luc mua (chup lai vao hop dong); do thi chi de xem, khong anh huong tien tra.
 // Khong co duong nap, rut hay mua ban chip nao o day.
+const { dangKhoa } = require('./dev/gioihan.js');
 const TEP = { '/dautu.html': 'dautu.html', '/dautu-web.js': 'dautu-web.js', '/dautu-sanh.js': 'dautu-sanh.js', '/qt-dautu.html': 'qt-dautu.html', '/qt-dautu.js': 'qt-dautu.js', '/gioithieu.css': 'gioithieu.css' };
 const goi = (id, ten, gia, ky, moiKy, cuoi) => ({ id, ten, gia, ky, phut: 1440, moiKy, cuoi, toiDa: 2, bat: true });
 // Lai vua phai: +2%, +4%, +7%
@@ -67,6 +68,7 @@ function gan({ store, Err, mine, putW, player, admin, qt }) {
       if (typeof key !== 'string' || !/^[\w-]{8,64}$/.test(key)) loi(400, 'Thiếu khóa chống gửi trùng.');
       const cu = q('SELECT goi FROM dt_mua WHERE pid = ? AND key = ?').get(pid, key);
       if (cu) { if (cu.goi !== c.body.goi) loi(409, 'Khóa này đã dùng cho gói khác.'); return { trung: true, ver: c.player.ver, chip: JSON.parse(c.player.w).chip }; }
+      const het = dangKhoa(q, pid); if (het) loi(403, `Bạn đã tự khóa đặt cược tới ${new Date(het).toLocaleString('vi-VN')}, chưa mua gói mới được. Gói đang có vẫn chạy và nhận được.`);
       const k = cau(), g = k.bat && k.goi.find(x => x.id === c.body.goi && x.bat); if (!g) loi(400, 'Gói này đang tạm dừng.');
       if (hopDong('WHERE m.pid = ? AND m.goi = ?', pid, g.id).filter(m => conNo(m) > 0).length >= g.toiDa) loi(400, `Mỗi người giữ tối đa ${g.toiDa} hợp đồng ${g.ten} cùng lúc.`);
       if (tongNo() + tongTra(g) > k.tranNo) loi(400, 'Gói đã hết suất, hãy quay lại sau.');
@@ -80,7 +82,7 @@ function gan({ store, Err, mine, putW, player, admin, qt }) {
       const pid = c.player.id, nay = Date.now(), them = [];
       for (const m of hopDong('WHERE m.pid = ?', pid)) for (let i = m.daKy + 1; i <= toiHan(m, nay); i++) them.push([m.id, i, soKy(m, i)]);
       const so = them.reduce((s, x) => s + x[2], 0); if (!so) loi(400, 'Chưa tới hạn trả.');
-      const w = mine(c);
+      const w = mine(c); if (!Number.isSafeInteger(w.chip + so)) loi(400, 'Ví đã quá lớn.');
       // Khoa chinh (hop dong, ky) chan tra hai lan
       for (const [mua, ky, n] of them) q('INSERT INTO dt_tra VALUES(?, ?, ?, ?, ?)').run(mua, ky, pid, n, nay);
       w.chip += so; qt.nguon(pid, 'dautu', 'chip', so);

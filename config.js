@@ -13,9 +13,12 @@ const GAMES = [
   { id: 'tienlen', name: 'Tiến Lên', cat: 'card', sec: 1, ready: 1, fresh: 1, bg: '#ff6a4d,#8a1050' },
   { id: 'demla', name: 'Tiến Lên Đếm Lá', cat: 'card', sec: 1, ready: 1, fresh: 1, bg: '#c43a5e,#2a0620' },
   { id: 'phom', name: 'Phỏm', cat: 'card', sec: 1, ready: 1, fresh: 1, bg: '#19c9c0,#0b3f8a' },
+  { id: 'lieng', name: 'Liêng', cat: 'card', sec: 0, ready: 1, fresh: 1, bg: '#2a3f7a,#080c1c' },
   { id: 'baicao', name: 'Bài Cào', cat: 'card', sec: 0, ready: 1, fresh: 1, bg: '#a3202c,#1c0508' },
   { id: 'poker', name: 'Poker Năm Lá', cat: 'card', sec: 0, ready: 1, fresh: 1, bg: '#a24dff,#3b0f8f' },
   { id: 'pokerdoi', name: 'Poker Đổi Bài', cat: 'card', sec: 0, ready: 1, fresh: 1, bg: '#1d6fb8,#061a33' },
+  { id: 'loto', name: 'Lô Tô', cat: 'table', sec: 0, ready: 1, fresh: 1, bg: '#b4442a,#2a0a05' },
+  { id: 'duathu', name: 'Đua Thú', cat: 'table', sec: 0, ready: 1, fresh: 1, bg: '#8a5229,#140a20' },
   { id: 'vongquay', name: 'Vòng Quay Lộc', cat: 'table', sec: 0, ready: 1, fresh: 1, bg: '#d8342c,#3a0610' },
   { id: 'denlong', name: 'Phố Đèn Lồng', cat: 'reel', sec: 1, ready: 1, fresh: 1, bg: '#4a5cff,#1a1160' },
   { id: 'caoboi', name: 'Thị Trấn Bụi Đỏ', cat: 'reel', sec: 0, ready: 1, fresh: 1, bg: '#ff8a2e,#7a1a10' },
@@ -84,11 +87,11 @@ const activePromos = () => CFG.promos.filter(promoLive);
 
 // ===== Muc cua tung sanh (dan moi vien, chip moi van) do quan tri dat: CFG.sanh = { tro: { sanh: [muc] } }. Khong dat thi tro giu muc cua minh =====
 const SANH_BAN = [{ id: 'thuong', ten: 'Sảnh Thường', muc: [100, 500] }, { id: 'lon', ten: 'Sảnh Lớn', muc: [1000, 5000] }], SANH_BAI = [{ id: 'chinh', ten: 'Sảnh chính', muc: [10, 50, 100, 500] }];
-const SANH = { ...Object.fromEntries(['luoi', 'mientay', 'vucsau', 'longcung', 'bangcuc'].map(id => [id, SANH_BAN])), ...Object.fromEntries(['tienlen', 'demla', 'phom', 'xidach', 'caothap', 'baicao', 'poker', 'pokerdoi', 'baccarat'].map(id => [id, SANH_BAI])) };
+const SANH = { ...Object.fromEntries(['luoi', 'mientay', 'vucsau', 'longcung', 'bangcuc'].map(id => [id, SANH_BAN])), ...Object.fromEntries(['tienlen', 'demla', 'phom', 'xidach', 'caothap', 'lieng', 'baicao', 'poker', 'pokerdoi', 'baccarat'].map(id => [id, SANH_BAI])) };
 // Tro da doc muc tu day. Chua noi thi quan tri va may chu khong nhan muc rieng (neu nhan, nguoi choi dat muc cu se bi ghi nghi van oan)
-const SANH_NOI = ['luoi', 'mientay', 'vucsau', 'longcung', 'bangcuc', 'phom', 'baicao', 'poker', 'pokerdoi', 'tienlen', 'demla', 'xidach', 'caothap', 'baccarat'];
+const SANH_NOI = ['luoi', 'mientay', 'vucsau', 'longcung', 'bangcuc', 'phom', 'baicao', 'poker', 'pokerdoi', 'tienlen', 'demla', 'xidach', 'caothap', 'baccarat', 'lieng'];
 // Dem La giu truoc 26 lan muc nen tran thap hon (26 x muc <= 10 trieu)
-const sanhGioi = id => SANH[id] === SANH_BAN ? { min: 10, max: 1e5, tu: 1, den: 4 } : { min: 10, max: id === 'demla' ? 384615 : 1e7, tu: 1, den: 5 };
+const sanhGioi = id => SANH[id] === SANH_BAN ? { min: 10, max: 1e5, tu: 1, den: 4 } : { min: 10, max: id === 'demla' ? 384615 : id === 'lieng' ? 2500000 : 1e7, tu: 1, den: 5 };
 // '' la hop le, nguoc lai la cau bao loi. Muc tang dan qua ca cac sanh cua tro
 function kiemSanh(id, c) {
   if (!SANH_NOI.includes(id)) return 'Trò này chưa chỉnh được mức.';
@@ -107,6 +110,19 @@ function kiemSanh(id, c) {
 }
 // Muc quan tri da dat: [{ id, ten, muc }], hoac undefined de tro dung mac dinh cua minh
 const mucSanh = id => { const c = CFG.sanh?.[id]; return c && !kiemSanh(id, c) ? SANH[id].map(s => ({ id: s.id, ten: s.ten, muc: [...c[s.id]] })) : undefined; };
+// Tro nhieu cua: so chip mot cua la tong cac chip da cham, nen phai ghep duoc tu cac muc cua sanh. Dung chung cho g/ban.js va soi.js.
+// Muc la ky lam phai thu qua 5000 buoc thi coi la hop le: tha bo sot, khong bao oan
+function ghepMuc(n, ds) {
+  const uoc = (a, b) => b ? uoc(b, a % b) : a, m = [...ds].sort((a, b) => b - a), nho = m.at(-1), g = m.reduce(uoc); let buoc = 5000;
+  if (!Number.isSafeInteger(n) || n < nho || n % g) return false;
+  const thu = (con, i) => {
+    if (con % nho === 0 || buoc-- <= 0) return true;
+    if (i === m.length - 1) return false;
+    for (let k = Math.min(Math.floor(con / m[i]), nho / g - 1); k >= 0; k--) if (thu(con - k * m[i], i + 1)) return true;
+    return false;
+  };
+  return thu(n, 0);
+}
 // Phao cua tro ban ca: CFG.phao = { tro: { gia, bat, nhip, phi } }. gia: gia moi vien = gia x muc dan; bat: nhan xac suat bat; nhip: nhan khoang cach hai vien; phi: chip tra khi doi sang phao
 const PHAO_GOC = { gia: 2, bat: 2, nhip: 3, phi: 5000 };
 // [ten, nho nhat, lon nhat, buoc]

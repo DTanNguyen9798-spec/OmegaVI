@@ -1,0 +1,47 @@
+# Mẫu systemd cho bản LIVE. Cách dùng: HUONG-DAN.md, mục "Đưa lên máy chủ thật".
+# Mã ở /srv/omegavi/live (gói dist/live, máy chủ chỉ đọc), dữ liệu ở /srv/omegavi/data. Đổi chỗ thì sửa cả ba dòng có /srv.
+[Unit]
+Description=OmegaVI (LIVE)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=omegavi
+Group=omegavi
+WorkingDirectory=/srv/omegavi/live
+Environment=TZ=Asia/Ho_Chi_Minh
+Environment=OMEGAVI_DATA=/srv/omegavi/data
+ExecStart=/usr/bin/node server.js
+# Sập hay bị tắt ngang thì 5 giây sau tự chạy lại, không bỏ cuộc
+Restart=always
+RestartSec=5
+TimeoutStopSec=30
+
+# Không quyền thừa: chỉ ghi được vào thư mục dữ liệu, không lên được root, không thấy thư mục nhà
+ReadWritePaths=/srv/omegavi/data
+UMask=0077
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectProc=invisible
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged
+SystemCallErrorNumber=EPERM
+
+[Install]
+WantedBy=multi-user.target

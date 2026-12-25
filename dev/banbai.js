@@ -37,19 +37,31 @@ const DEV_BAN = (() => {
   const chinNut = con => tim(con, 3, l => l.reduce((s, [r]) => s + (r === 14 ? 1 : r <= 9 ? r : 0), 0) % 10 === 9);
   const tuNhien = d => con => tim(con, 2, l => l.reduce((s, [r]) => s + (r === 14 ? 1 : r >= 10 ? 0 : r), 0) % 10 === d);
 
+  // Lieng: sap la ba la cung bac; lieng la ba bac lien tiep (A 2 3 toi Q K A); anh la ba la hinh co dung mot doi (J Q K du ba bac da la lieng); 9 diem khong duoc lot thanh sap hay lieng
+  const lgSap = con => chon([2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14].map(r => bac(con, r, 3)).filter(Boolean));
+  const lgLieng = con => { for (const a of xao([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12])) { const l = [0, 1, 2].map(i => bac(con, a + i === 1 ? 14 : a + i, 1)); if (l.every(Boolean)) return l.flat(); } return null; };
+  const lgBac = l => l.map(c => c[0]).sort((a, b) => a - b), lgAnh = con => tim(con.filter(c => tay.includes(c[0])), 3, l => { const r = lgBac(l); return r[0] !== r[2] && (r[0] === r[1] || r[1] === r[2]); });
+  const lgChin = con => tim(con, 3, l => { const [a, b, c] = lgBac(l); return [a, b, c].reduce((s, r) => s + (r === 14 ? 1 : r <= 9 ? r : 0), 0) % 10 === 9 && a !== c && !(b === a + 1 && c === b + 1); });
+  // Dong dien bien cua van Lieng; van da xong thi co nuoc, theo, win
+  const lgNoi = g => { const t = TRO.lieng.ghe; return !g.done ? 'Chia bài, chờ người chơi' : g.nuoc === 'up' ? 'Người chơi úp' : `Người chơi ${g.nuoc === 'to' ? 'tố' : 'theo'}; ${g.theo.map((x, i) => `${t[i + 1]} ${x ? 'theo' : 'úp'}`).join(', ')}; ${t[g.win]} thắng`; };
+
   const TL = { '3thong': ['3 đôi thông', thong(3)], '4thong': ['4 đôi thông', thong(4)], tuquy: ['Tứ quý', tuQuy],
     '3heo': ['3 con heo', con => bac(con, 2, 3)], '4heo': ['4 con heo', con => bac(con, 2, 4)], rong: ['Sảnh rồng 3 đến A', doRong], '6doi': ['Sáu đôi', sauDoi] };
   const MAY3 = ['Bảy Phong', 'Út Diễm', 'Năm Khôi'];
   // may: cac ghe may; la: so la moi ghe duoc dat truoc (ghe 0 truoc); rut: ten cua "la sap ra" neu tro co boc, rut giua van
-  // danh: may co nuoc de chon (quan tri cam ghe thi tu danh duoc). Nha cai danh theo luat co dinh nen khong co
+  // danh: may co nuoc de chon (quan tri cam ghe thi tu danh duoc). Nha cai danh theo luat co dinh nen khong co;
+  // khongTay: cau bao rieng vi sao ghe may khong danh tay duoc
   const TRO = {
     tienlen: { ten: 'Tiến Lên', may: [1, 2, 3], ghe: ['Người chơi', ...MAY3], la: [13, 13, 13, 13], mau: TL, danh: true },
     demla: { ten: 'Đếm Lá', may: [1, 2, 3], ghe: ['Người chơi', ...MAY3], la: [13, 13, 13, 13], mau: TL, danh: true },
-    phom: { ten: 'Phỏm', may: [1, 2, 3], ghe: ['Người chơi', 'Mèo Mun', 'Bác Cú', 'Khỉ Tếu'], la: [9, 9, 9, 9], rut: 'Lá bốc kế tiếp từ nọc', danh: true,
+    phom: { ten: 'Phỏm', may: [1, 2, 3], ghe: ['Người chơi', 'Tuyết Lan', 'Tám Nghĩa', 'Hai Thành'], la: [9, 9, 9, 9], rut: 'Lá bốc kế tiếp từ nọc', danh: true,
       mau: { u: ['Ù (ba phỏm sẵn)', phom(3)], ganu: ['Gần ù (hai phỏm và một đôi)', ganU] } },
     xidach: { ten: 'Xì Dách', may: [1], ghe: ['Người chơi', 'Nhà cái'], la: [2, 2], rut: 'Lá rút kế tiếp',
-      mau: { xidach: ['Xì dách (A và 10, J, Q, K)', theoBac([14], muoi)], xiban: ['Xì bàn: hai lá A (trò này chưa có luật xì bàn, tính 12 điểm)', theoBac([14], [14])], hai0: ['20 điểm', theoBac(muoi, muoi)] } },
+      mau: { xidach: ['Xì dách (A và 10, J, Q, K)', theoBac([14], muoi)], xiban: ['Xì bàng (hai lá A)', theoBac([14], [14])], hai0: ['20 điểm', theoBac(muoi, muoi)] } },
     baicao: { ten: 'Bài Cào', may: [1], ghe: ['Người chơi', 'Nhà cái'], la: [3, 3], mau: { batay: ['Ba tây', theoBac(tay, tay, tay)], chin: ['9 nút', chinNut] } },
+    // Lieng: ba may quyet cung luc ngay sau nuoc cua nguoi choi, theo nguong cua cap may (g/lieng.js), nen khong co luot de nhuong
+    lieng: { ten: 'Liêng', may: [1, 2, 3], ghe: ['Người chơi', 'Tuyết Lan', 'Tám Nghĩa', 'Hai Thành'], la: [3, 3, 3, 3], khongTay: 'Máy ở Liêng theo hay úp theo ngưỡng cố định ngay sau nước của người chơi, không đánh tay được. Hãy ép bài ván sau.',
+      mau: { sap: ['Sáp (ba lá cùng số)', lgSap], lieng: ['Liêng (ba lá liên tiếp)', lgLieng], anh: ['Ảnh (ba lá J, Q, K)', lgAnh], chin: ['9 điểm', lgChin] } },
     baccarat: { ten: 'Baccarat', may: [1], ghe: ['Con (Player)', 'Nhà cái (Banker)'], la: [2, 2], rut: 'Lá thứ ba của ván sau', mau: { cai9: ['Cái 9 tự nhiên', tuNhien(9)], cai8: ['Cái 8 tự nhiên', tuNhien(8)] } },
     longho: { ten: 'Rồng Hổ', may: [1], ghe: ['Rồng', 'Hổ (nhà cái)'], la: [1, 1], mau: { hok: ['Hổ ra K', theoBac([13])] } },
     poker: { ten: 'Poker', may: [1], ghe: ['Người chơi', 'Người chia'], la: [5, 0], mau: {} },
@@ -107,6 +119,7 @@ const DEV_BAN = (() => {
     if (tro === 'poker' || tro === 'pokerdoi') return [...tay[0], ...con]; // nam la dau bo
     if (tro === 'xidach') { const [[m0, m1], [c0, c1]] = tay; return [...con, c1, c0, m1, m0]; } // rut tu cuoi: nguoi choi truoc
     if (tro === 'baicao') { const [m, c] = tay; return [...con, c[2], m[2], c[1], m[1], c[0], m[0]]; } // rut xen ke tu cuoi
+    if (tro === 'lieng') return [...con, ...[2, 1, 0].flatMap(i => [3, 2, 1, 0].map(p => tay[p][i]))]; // rut xen ke tu cuoi: nguoi choi, may 1, 2, 3
     if (tro === 'baccarat') { const [p, b] = tay; return [p[0], b[0], p[1], b[1], ...[0, 1].map(i => ke[i] || con.shift())]; }
     if (tro === 'longho') return [tay[0][0], tay[1][0]];
     return d;
@@ -117,6 +130,6 @@ const DEV_BAN = (() => {
     for (let i = la.length - 1; i >= 0; i--) { const j = noc.findIndex(c => khoa(c) === khoa(la[i])); if (j < 0) thieu.push(la[i]); else noc.push(...noc.splice(j, 1)); }
     return thieu;
   }
-  return { TRO, chonBai, chia, dayLen, dsLa, khoa, ten };
+  return { TRO, chonBai, chia, dayLen, dsLa, khoa, ten, lgNoi };
 })();
 if (typeof module === 'object') module.exports = DEV_BAN;

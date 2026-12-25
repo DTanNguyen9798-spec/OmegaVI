@@ -33,6 +33,7 @@ function taoBan({ audit, Err, pub, nay = Date.now, playerOf = () => null, vanDo 
   const lay = id => { don(); return typeof id === 'string' && ds.get(id) || loi(404, 'Bàn này không còn nữa.'); };
   const gheCua = (b, ai) => { const i = Object.keys(b.ghe).find(k => b.ghe[k].qt === ai); return i === undefined ? null : +i; };
   const phaiNgoi = (c, id) => { const b = lay(id), i = gheCua(b, c.admin.name); if (i === null) loi(403, 'Bạn chưa ngồi ở bàn này.'); b.ghe[i].luc = nay(); return [b, i]; };
+  const khongTay = b => B.TRO[b.tro].khongTay ?? 'Nhà cái đánh theo luật cố định, không đánh tay được. Hãy chọn lá sắp ra.';
   const dangEp = b => !!(b.dat || b.rut.length || b.tt?.ep);
   const noiBan = b => `${B.TRO[b.tro].ten}, ${b.nguoi}`;
   const tom = b => ({ ban: b.id, tro: b.tro, ten: B.TRO[b.tro].ten, nguoi: b.nguoi, ep: dangEp(b), ghe: B.TRO[b.tro].may.map(i => ({ i, ten: B.TRO[b.tro].ghe[i], qt: b.ghe[i]?.qt ?? null, tu: !!b.ghe[i]?.tu })) });
@@ -87,6 +88,8 @@ function taoBan({ audit, Err, pub, nay = Date.now, playerOf = () => null, vanDo 
     if (l === 'cho') { if (b.han?.ghe !== g.turn) b.han = { ghe: g.turn, den: nay() + CHO }; } else b.han = b.nuoc = null;
     return l;
   }
+  // Chup phan chia(), buoc(), may() se lay di; ham tra ve dat lai nhu cu (lenh bi tu choi, giao dich huy)
+  function chup(pid, tro) { const b = cuaNguoi(pid, tro); if (!b) return null; const { dat, loi, nuoc, han } = b, rut = [...b.rut]; return () => Object.assign(b, { dat, loi, nuoc, han, rut }); }
   const sau = (pid, tro, kq, ep) => { const b = cuaNguoi(pid, tro); if (b) b.cuoi = { kq, ep }; };
   // Trang thai ban doc tu van may chu giu; tt: phan trinh duyet gui, chi dung khi van do trinh duyet giu
   function docVan(b) {
@@ -103,6 +106,7 @@ function taoBan({ audit, Err, pub, nay = Date.now, playerOf = () => null, vanDo 
     } else if (tro === 'xidach') { if (g?.me) Object.assign(o, { xong: !!g.done, bai: [g.me, g.b], ke: g.done ? [] : g.d.slice(-6).reverse() }); }
     else if (tro === 'pokerdoi') { if (g?.c) Object.assign(o, { xong: !!g.done, bai: [g.c, []], giu: g.giu }); }
     else if (tro === 'caothap') { if (g?.c) Object.assign(o, { xong: !!g.done, bai: [[g.c], []] }); }
+    else if (tro === 'lieng') { if (g?.me) Object.assign(o, { xong: !!g.done, bai: [g.me, ...g.tay], noi: B.lgNoi(g) }); }
     else if (b.cuoi) { const k = b.cuoi.kq; o.bai = tro === 'baicao' ? [k.me, k.cai] : tro === 'poker' ? [k, []] : tro === 'baccarat' ? [k.p, k.b] : [[k.d], [k.t]]; }
     if (!o.xong && b.han?.ghe === o.luot && b.ghe[o.luot]?.tu) o.han = Math.max(0, b.han.den - nay());
     return o;
@@ -162,7 +166,7 @@ function taoBan({ audit, Err, pub, nay = Date.now, playerOf = () => null, vanDo 
   function che(c) {
     const [b, i] = phaiNgoi(c, c.body.ban);
     if (typeof c.body.tu !== 'boolean') loi(400, 'Dữ liệu không hợp lệ');
-    if (c.body.tu && !B.TRO[b.tro].danh) loi(400, 'Nhà cái đánh theo luật cố định, không đánh tay được. Hãy chọn lá sắp ra.');
+    if (c.body.tu && !B.TRO[b.tro].danh) loi(400, khongTay(b));
     b.ghe[i].tu = c.body.tu;
     if (!c.body.tu && b.nuoc?.ghe === i) b.nuoc = null;
     return {};
@@ -192,7 +196,7 @@ function taoBan({ audit, Err, pub, nay = Date.now, playerOf = () => null, vanDo 
   // Danh thay may: chi nguoi ngoi dung ghe dang toi luot, dang "tu danh", va chi cho dung the bai dang xem (ma)
   function nuoc(c) {
     const [b, i] = phaiNgoi(c, c.body.ban), { ma, viec, la } = c.body;
-    if (!B.TRO[b.tro].danh) loi(400, 'Nhà cái đánh theo luật cố định, không đánh tay được. Hãy chọn lá sắp ra.');
+    if (!B.TRO[b.tro].danh) loi(400, khongTay(b));
     if (!b.ghe[i].tu) loi(409, 'Ghế đang để máy tự chơi. Bật "Tự đánh" trước.');
     tuoi(b);
     if (!b.tt || b.tt.xong || b.tt.luot !== i || b.tt.ma !== ma) loi(409, 'Chưa tới lượt ghế của bạn, hoặc lượt đã qua.');
@@ -204,7 +208,7 @@ function taoBan({ audit, Err, pub, nay = Date.now, playerOf = () => null, vanDo 
   }
 
   return {
-    chia, buoc, may, sau,
+    chia, buoc, may, sau, chup,
     routes: {
       'POST /api/dev/ban/nhip': pub(65536, nhip),
       'POST /api/dev/ban/lay': pub(1024, layLenh),

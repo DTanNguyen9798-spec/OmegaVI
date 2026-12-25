@@ -1,5 +1,5 @@
 // Sicbo va Tai Xiu Hai Nhip: ban ni trong khung dung hinh (assets/generated/nguon/sicbo_ban.py), bat up, the cua.
-// Chi lo phan nhin: khong dung toi ket qua, so du, he so hay muc tra. Nap sau g/so.js va g/taixiu.js, truoc dev/choi.js.
+// Chi lo phan nhin va nut Gap doi: khong dung toi ket qua, so du, he so hay muc tra. Nap sau g/so.js va g/taixiu.js, truoc g/choi.js.
 {
   const ve = PLAY.sicbo, veHN = PLAY.hainhip, mo = window.reveal;
   const rong = window.matchMedia?.('(min-width:1000px) and (min-height:620px)');
@@ -42,6 +42,15 @@
       const muc = (cu || sbBets)[o.parentNode.dataset.sb];
       if (muc) o.dataset.muc = [500, 100, 50].find(m => muc >= m) || 10;
     }
+    // Gap doi: chi xep lai cua truoc khi lac, chip van tru luc bam Lac. Moi cua duoc them nhieu nhat bang mot lan bam (CUOC_MAX)
+    const lac = $('sbshake'), tong = sbSum(sbBets), doi = document.createElement('button');
+    doi.className = 'go alt'; doi.id = 'sbdoi'; doi.textContent = 'Gấp đôi'; doi.disabled = !tong;
+    doi.onclick = () => {
+      if (tong * 2 > w.chip) return PLAY.sicbo(dice, need);
+      if (Object.values(sbBets).some(v => v > CUOC_MAX)) return PLAY.sicbo(dice, `Mỗi lần đặt thêm tối đa ${fmt(CUOC_MAX)} chip một cửa`);
+      sbBets = Object.fromEntries(Object.entries(sbBets).map(([k, v]) => [k, v * 2])); PLAY.sicbo(dice, 'Đặt thêm hoặc bấm Lắc');
+    };
+    lac.parentNode.insertBefore(doi, lac);
   };
   rong?.addEventListener?.('change', () => { if ($('dlg').open && $('dlg').classList.contains('g-sicbo') && !$('body').inert) PLAY.sicbo(...cuoi); });
 
@@ -50,6 +59,7 @@
     const ban = $('dlg').classList.contains('g-sicbo') && kind === 'roll long' && document.querySelector('#body .sbtable');
     if (!ban) return mo(ms, kind, net, bet);
     ban.insertAdjacentHTML('beforeend', '<i class="batup" aria-hidden="true"></i>');
+    bnHiemDat('sicbo', cuoi[0], cuoi[3], net, bet); // trung bo ba: canh rieng truoc man chuc mung (g/ban.js)
     mo(1850, 'roll bat', net, bet);
   };
 
