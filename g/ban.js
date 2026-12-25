@@ -104,6 +104,23 @@ function bnGhi(id, bets, code, res) {
   if (id === 'baccarat') m.la = [res.p, res.b];
   m.cau = cau.length > BN_COT * 6 ? cau.slice(6) : cau; // bang cau day thi bo cot cu nhat
 }
+// Hoan tac (Baccarat, Rong Ho): cac lan xep truoc do. Chi gan voi dung bo cua hien tai, nen chot van, Xoa dat hay may chu nhan van (bnBets thanh {} moi) la lich su tu bo
+const bnLui = {};
+const bnLuiDs = id => bnLui[id]?.cua === bnBets[id] ? bnLui[id].ds : [];
+// Moi lan xep la mot bo cua moi, bo cu giu nguyen de quay ve
+function bnXep(id, cua) {
+  const cu = bnBets[id], giong = Object.keys(cua).length === Object.keys(cu).length && Object.entries(cua).every(([k, v]) => cu[k] === v);
+  if (giong) return;
+  bnLui[id] = { cua, ds: [...bnLuiDs(id), cu] }; bnBets[id] = cua;
+}
+function bnHoanTac(id) {
+  const ds = bnLuiDs(id);
+  if (!ds.length) return false;
+  const cua = ds.at(-1);
+  bnLui[id] = { cua, ds: ds.slice(0, -1) }; bnBets[id] = cua;
+  return true;
+}
+let bnGapLuc = -1e9; // cu bam Gap doi truoc: bam dup khong thanh gap bon
 // Dien lai mot van da chot cua tung tro, do bnBind gan. Dung chung voi van do may chu rut (g/choi.js)
 const bnDien = {};
 
@@ -128,8 +145,9 @@ function bnBind(id, view, render, ms, kind, text) {
   document.querySelectorAll('[data-bn]').forEach(b => {
     if (b.tagName === 'g') b.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); b.onclick(); } }; // o SVG khong tu bam duoc bang phim
     b.onclick = () => {
+      if (bnTotal(bets) && $('bnGo')?.disabled) return; // dang cho may chu chot van (g/choi.js khoa cac nut, o SVG thi khong): chip them luc nay khong nam trong lenh da gui
       if (bnTotal(bets) + stake > w.chip) return render({ ...idle, msg: need });
-      bets[b.dataset.bn] = (bets[b.dataset.bn] || 0) + stake; window.sfx?.('chip');
+      bnXep(id, { ...bets, [b.dataset.bn]: (bets[b.dataset.bn] || 0) + stake }); window.sfx?.('chip');
       const tu = document.querySelector?.('.bnc .chips [aria-pressed=true]')?.getBoundingClientRect(), k = b.dataset.bn;
       render({ ...idle, msg: 'Đặt thêm cửa khác hoặc bắt đầu' }); bnBay(k, tu);
     };
@@ -140,7 +158,24 @@ function bnBind(id, view, render, ms, kind, text) {
     if (!last) return;
     if (!bnDungSanh(id, last)) return render({ ...idle, msg: BN_LECH });
     if (bnTotal(last) > w.chip) return render({ ...idle, msg: need });
-    bnBets[id] = { ...last }; render({ ...idle, msg: 'Đã đặt lại như ván trước' });
+    bnXep(id, { ...last }); render({ ...idle, msg: 'Đã đặt lại như ván trước' });
+  };
+  // Hoan tac, Gap doi (chi co o ban Baccarat, Rong Ho): chi xep lai cua dat, chip van tru luc chot van
+  const lui = $('bnUndo'), doi = $('bnDouble');
+  if (lui) lui.onclick = () => {
+    if (!bnHoanTac(id)) return;
+    if (!bnDungSanh(id, bnBets[id])) { bnBets[id] = {}; return render({ ...idle, msg: BN_LECH }); }
+    render({ ...idle, msg: bnTotal(bnBets[id]) ? 'Đặt thêm cửa khác hoặc bắt đầu' : 'Chọn chip rồi chạm vào cửa để đặt' });
+  };
+  if (doi) doi.onclick = e => {
+    const luc = e?.timeStamp ?? performance.now(), dup = luc - bnGapLuc < CHO_DUP;
+    bnGapLuc = luc;
+    const cu = bnBets[id], tong = bnTotal(cu);
+    if (dup || !tong) return;
+    if (!bnDungSanh(id, cu)) { bnBets[id] = {}; return render({ ...idle, msg: BN_LECH }); }
+    if (tong * 2 > w.chip) return render({ ...idle, msg: need });
+    bnXep(id, Object.fromEntries(Object.entries(cu).map(([k, v]) => [k, v * 2]))); window.sfx?.('chip');
+    render({ ...idle, msg: 'Đặt thêm cửa khác hoặc bắt đầu' });
   };
   const dien = bnDien[id] = r => {
     render({ res: r.res, shown: r.bets, tra: r.back, msg: `${text(r.res)}. ${outcome(r.net)}`, look: Math.floor(Math.random() * 360) });
@@ -297,7 +332,7 @@ function bnNi(id, cua, chips, { shown, res, hoa, ben, trong = '' }) {
   }
   return `<div class="bn-ni-o"><div class="bn-ni-k"><svg class="bn-ni" viewBox="620 288 652 336">${ra.join('')}</svg>${trong}${chip.join('')}</div></div>`;
 }
-const bnDockBan = (id, total) => `<div class="bn-dock"><div class="bn-nut"><button class="go alt" id="bnClear" ${total ? '' : 'disabled'}>Xóa đặt</button><div class="bn-giua"><button class="go bn-chia" id="bnGo" ${total ? '' : 'disabled'}><i aria-hidden="true"></i>Chia bài</button><label class="bn-nhanh"><input type="checkbox" id="bnNhanh" ${w.chiaNhanh ? 'checked' : ''}><span>Chia nhanh</span></label></div><button class="go alt" id="bnAgain" ${bnMem(id).last ? '' : 'disabled'}>Đặt lại</button></div>${chipsSanh(id)}</div>`;
+const bnDockBan = (id, total) => `<div class="bn-dock"><div class="bn-nut"><button class="go alt" id="bnUndo" ${bnLuiDs(id).length ? '' : 'disabled'}>Hoàn tác</button><button class="go alt" id="bnClear" ${total ? '' : 'disabled'}>Xóa đặt</button><div class="bn-giua"><button class="go bn-chia" id="bnGo" ${total ? '' : 'disabled'}><i aria-hidden="true"></i>Chia bài</button><label class="bn-nhanh"><input type="checkbox" id="bnNhanh" ${w.chiaNhanh ? 'checked' : ''}><span>Chia nhanh</span></label></div><button class="go alt" id="bnDouble" ${total ? '' : 'disabled'}>Gấp đôi</button><button class="go alt" id="bnAgain" ${bnMem(id).last ? '' : 'disabled'}>Đặt lại</button></div>${chipsSanh(id)}</div>`;
 // Chia nhanh: rut ngan nhip chia, lat (chi la hoat canh, ket qua da chot tu truoc)
 const bnToc = () => w.chiaNhanh ? .4 : 1;
 function bnCasino(id, name, { mau, sides, tie, them = [], look, rule }, view, msg) {
