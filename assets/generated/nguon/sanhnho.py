@@ -8,15 +8,16 @@ from PIL import Image, ImageFilter
 N = os.path.dirname(os.path.abspath(__file__)); A = os.path.dirname(N); G = os.path.join(A, '..', '..', 'g'); RA = os.path.join(A, 'sanh', 'lop'); CO = 360
 TI_LE = '''
 baicao j:.51 k:.51 nen:.63 q:.51
-bangcuc haicau:.62 nendoc:.17 nenngang:.45
-baucua nen:.63
-ca kiem:.41 map:.38 nendoc:.17 nenngang:.45 sung3:.33 xu:.76
-caoboi nen:.39 nv1:.66 nv2:.66 sa:.25 schon:.31 sk:.25 sngua:.25 snoi:.25 sung:.25 sw2:.22 sw3:.22
+bangcuc o_canh:.62 o_chu:.62
+baucua o_bau:.62 o_canh:.62 o_cua:.62
+ca xu:.76
+caoboi o_canh:.62 o_chu:.62
 caothap nen:.69 nut_cao:.34 nut_thap:.34
 caothe nen:.63 the:.51 xu:.51
 demla l1:.51 l2:.51 l3:.51 l4:.51 nen:.63
 denlong nen:.63
 dieu dv_lang:.44 dv_may0:.44 dv_may1:.47 dv_may2:.46
+duathu o_canh:.62 o_chu:.62
 hainhip nen:.63
 keno nen:.63
 khobau nen:.63
@@ -25,31 +26,32 @@ leothap nen:.63 nguoi:.51 thap:.51
 lieng b4:.51 b6:.51 nen:.63
 maubinh chi1:.51 chi2:.51 chi3:.51 nen:.63
 linhthu phuong:.55
-longcung nendoc:.17 nenngang:.45
+longcung o_canh:.62 o_chu:.62
 longho dauho:.49 daurong:.44 jden:.79 jdo:.79 kden:.79 nen:.63 qden:.79 qdo:.79
 loto bi:.51 to:.51
-mientay caloc:.68 cuadong:.50 nendoc:.17 nenngang:.45 tomcang:.76
-movang nen:.39 nv1:.65 nv2:.65 schui:.31 scuoc:.55 sda:.39 sden:.25 smu:.25 svang:.25 sxe:.29
+luoi o_canh:.62 o_chu:.62
+mientay o_canh:.62 o_chu:.62
+movang o_canh:.62 o_chu:.62
 poker go:.45 khay:.37
 pokerdoi moi:.51 nen:.63
-rongbien nen:.42
+rongbien nen:.42 nv2:.75
 roulette nen:.63
 ruong nen:.63 ruong:.57
 samloc l1:.51 l2:.51 l3:.51 nen:.63
 sicbo nen:.63
-taixiu bat:.26 dia:.32 nen:.69
+taixiu o_canh:.62 o_x1:.62 o_x2:.62 o_x3:.62
 thabi bang:.28 nen:.63
-thantai coc:.51 nen:.63 tuong:.51 vang:.51
+thantai o_canh:.62 o_chu:.62
 thuyen nen:.63 thuyen:.54
 tienlen ban_doc:.58 ban_ngang:.52 den:.18 nen:.63
-trong bcbau:.25 bcca:.25 bccua:.25 bcga:.25 bcnai:.25 bctom:.25 dongdo:.21 rvoc:.31 rvsanho:.31 rvsao:.31 rvsong:.31 rvtrai:.31 slbanh:.24 slbanhtt:.27 slbuoi:.27 slca:.30 slcuoi:.27 slhang:.27 sllixi:.30 slquat:.30 slsao:.24 sltim:.30 sltrang:.27 slxanh:.30
+trong dongdo:.21 rvoc:.31 rvsanho:.31 rvsao:.31 rvsong:.31 rvtrai:.31 slbanh:.24 slbanhtt:.27 slbuoi:.27 slca:.30 slcuoi:.27 slhang:.27 sllixi:.30 slquat:.30 slsao:.24 sltim:.30 sltrang:.27 slxanh:.30
 trungthu nen:.63
 vongquay nen:.63 vong:.51
-vucsau canden:.66 nendoc:.17 nenngang:.45 suaden:.77
-vuontrai cay:.51 nen:.63 ong:.51 trai:.51
+vucsau o_canh:.62 o_chu:.62
+vuontrai cay:.51 nen:.63 trai:.51
 xidach ban_doc:.59 ban_ngang:.45 nen:.63
-xocdia nen:.63 quando:.19 quantrang:.19
-xuongkeo nen:.39 nv1:.58 nv2:.58 scam:.25 schanh:.17 sdau:.25 sdua:.25 snho:.25 ssao:.25 stim:.25
+xocdia o_bat:.62 o_canh:.62 o_dia:.62
+xuongkeo o_canh:.62 o_chu:.62
 '''
 LUOI = {'ca/xu': (16, 2), 'linhthu/phuong': (8, 5)} # dai khung: (cot, hang), thu tung o de khung khong lem sang nhau
 doc = lambda f: open(os.path.join(G, f), encoding='utf8').read()
@@ -92,7 +94,7 @@ for m in re.finditer(r"^  (\w+): (\[\[.*\]\]),$", doc('anh.js'), re.M):
         if kieu == 'xoe': # drop-shadow(-1px 2px 2px #1a0008b0), o rong chung 160px
             z = w / 160; bong = Image.new('RGBA', (w, h), (0x1a, 0, 8, 0)); bong.putalpha(im.getchannel('A').point(lambda v: v * 0xb0 // 255)); B = Image.new('RGBA', (w, h), (0x1a, 0, 8, 0)); B.paste(bong, (round(-z), round(2 * z)))
             im = Image.alpha_composite(B.filter(ImageFilter.GaussianBlur(2 * z)), im)
-        if nen is None: nen = im
+        if nen is None or f == 'o_canh': nen = im # o_canh la nen vuong dac: bo lop nen cu cua tro (canh trong tro) o duoi
         elif kieu == 'bung': tren.append(im)
         else: nen = Image.alpha_composite(nen, im)
     for im in tren: nen = Image.alpha_composite(nen, im)
