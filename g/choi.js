@@ -131,7 +131,7 @@
     return {
       cuoc: { cua }, tong: cong(cua), sai: !bnDungSanh(tro, cua) && 'Mức sảnh vừa đổi. Bấm Xóa đặt rồi đặt lại.',
       bao: loi => PLAY[tro]({ res: a[0]?.res, look: a[0]?.look, msg: loi }),
-      ghi: r => { bnBets[tro] = {}; bnGhi(tro, cua, ma(r.kq)); },
+      ghi: r => { bnBets[tro] = {}; bnGhi(tro, cua, ma(r.kq), r.kq); },
       dien: r => bnDien[tro]({ res: rou ? r.kq.n : r.kq, bets: cua, bet: r.dat, back: r.tra, net: r.tra - r.dat }),
     };
   });

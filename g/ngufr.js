@@ -585,6 +585,38 @@ Con|Joueur
 Cái|Banque
 Hòa|Égalité
 ăn #:#|paie #:#
+Con đôi|Paire Joueur
+Cái đôi|Paire Banque
+Đôi hoàn hảo|Paire parfaite
+Một bên đôi|Une des paires
+Cửa phụ xét theo lá bài, kể cả khi Hòa.|Les paris annexes dépendent des cartes, même en cas d’égalité.
+Đôi là hai lá đầu của một bên cùng bậc.|Une paire : les deux premières cartes d’un côté ont le même rang.
+Con đôi, Cái đôi xét riêng từng bên, Một bên đôi là Con hoặc Cái có đôi.|Paire Joueur et Paire Banque regardent un seul côté ; Une des paires gagne si le Joueur ou la Banque a une paire.
+Đôi hoàn hảo là đôi cùng chất ở Con hoặc Cái, trả một lần dù cả hai bên đều có.|La Paire parfaite est une paire de même couleur chez le Joueur ou la Banque, payée une seule fois même si les deux en ont.
+Tài là cả ván dùng # hoặc # lá, Xỉu là đúng # lá.|Grand signifie que la manche utilise # ou # cartes, Petit signifie exactement # cartes.
+Tiền thắng cửa phụ làm tròn xuống.|Les gains annexes sont arrondis à l’entier inférieur.
+Hệ số cửa phụ|Cotes des paris annexes
+Con đôi ăn #:#|Paire Joueur paie #:#
+Con đôi nhận x#|Paire Joueur paie x#
+Con đôi #%|Paire Joueur #%
+Cái đôi ăn #:#|Paire Banque paie #:#
+Cái đôi nhận x#|Paire Banque paie x#
+Cái đôi #%|Paire Banque #%
+Đôi hoàn hảo ăn #:#|Paire parfaite paie #:#
+Đôi hoàn hảo nhận x#|Paire parfaite paie x#
+Đôi hoàn hảo #%|Paire parfaite #%
+Một bên đôi ăn #:#|Une des paires paie #:#
+Một bên đôi nhận x#|Une des paires paie x#
+Một bên đôi #%|Une des paires #%
+Tài ăn #:#|Grand paie #:#
+Tài nhận x#|Grand paie x#
+Tài #%|Grand #%
+Xỉu ăn #:#|Petit paie #:#
+Xỉu nhận x#|Petit paie x#
+Xỉu #%|Petit #%
+Xỉu ăn #:#.|Petit paie #:#.
+Xỉu nhận x#.|Petit paie x#.
+Xỉu #%.|Petit #%.
 Hòa #|Égalité #
 Con #|Joueur #
 Cái #|Banque #

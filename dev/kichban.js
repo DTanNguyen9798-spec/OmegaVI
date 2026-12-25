@@ -269,7 +269,7 @@ const DEV_KICHBAN = (() => {
     },
     // Thu tu rut: Con, Cai, Con, Cai, la ba cua Con, la ba cua Cai
     baccarat: {
-      hoa: hu('Hòa 9-9', 'Hai bên 9 điểm ngay hai lá đầu, cửa Hòa ăn 9:1', () => giay([4, 0], [5, 1], [5, 2], [4, 3], [2, 0], [2, 1])),
+      hoa: hu('Hòa 9-9', 'Hai bên 9 điểm ngay hai lá đầu, cửa Hòa ăn 8:1', () => giay([4, 0], [5, 1], [5, 2], [4, 3], [2, 0], [2, 1])),
       laba: kb('Hai bên rút lá ba', 'Con 7, Cái rút lá ba được 8 và thắng', () => giay([10, 0], [13, 1], [5, 2], [3, 3], [2, 0], [5, 1])),
       hoalaba: hu('Hòa sau lá ba', 'Hai bên cùng rút lá ba, hòa 9-9', () => giay([2, 0], [13, 1], [3, 2], [3, 3], [4, 0], [6, 1])),
       suyt: kb('Suýt: Con 8, Cái 9', 'Con thua đúng 1 điểm', () => giay([4, 0], [5, 1], [4, 2], [4, 3])),

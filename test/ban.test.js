@@ -51,7 +51,7 @@ test('baccarat: mọi trường hợp rút lá thứ ba', () => {
 });
 
 test('baccarat: trả thưởng, Cái làm tròn xuống, hòa thì hoàn', () => {
-  assert.deepEqual(j(`['p','b','t'].map(x => bnBacBack({ p: 10, b: 10, t: 10 }, x))`), [20, 19, 120]);
+  assert.deepEqual(j(`['p','b','t'].map(x => bnBacBack({ p: 10, b: 10, t: 10 }, x))`), [20, 19, 110]);
   assert.deepEqual(j(`[10, 20, 50, 100, 500, 510].map(v => bnBacBack({ b: v }, 'b'))`), [19, 39, 97, 195, 975, 994]);
 });
 
@@ -74,7 +74,7 @@ test('baccarat: RTP mô phỏng 3 triệu ván gần số chuẩn', () => {
     return sum.map(v => v / N / 100); })()`);
   near(1 - r[0], .0124, .0022);
   near(1 - r[1], .0106, .0022);
-  near(1 - r[2], .0484, .006);
+  near(1 - r[2], .1436, .006); // Hoa 8:1 theo anh mau, ngoai le trong PLAN.md
 });
 
 test('baccarat: RTP chính xác khớp số ghi trong luật', () => {
@@ -93,7 +93,7 @@ test('baccarat: RTP chính xác khớp số ghi trong luật', () => {
   near(r.p + r.b + r.t, 1, 1e-9);
   near(2 * r.p + r.t, .9876, 5e-5);
   near(1.95 * r.b + r.t, .9894, 5e-5);
-  near(10 * r.t, .9516, 5e-5);
+  near(9 * r.t, .8564, 5e-5);
   near(1.9 * r.b + r.t, .9665, 5e-5);
 });
 

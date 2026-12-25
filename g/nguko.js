@@ -585,6 +585,38 @@ Con|플레이어
 Cái|뱅커
 Hòa|타이
 ăn #:#|#:# 지급
+Con đôi|플레이어 페어
+Cái đôi|뱅커 페어
+Đôi hoàn hảo|퍼펙트 페어
+Một bên đôi|아무 페어
+Cửa phụ xét theo lá bài, kể cả khi Hòa.|사이드 베팅은 타이여도 카드로 판정합니다.
+Đôi là hai lá đầu của một bên cùng bậc.|페어는 한쪽의 처음 두 장이 같은 랭크인 것입니다.
+Con đôi, Cái đôi xét riêng từng bên, Một bên đôi là Con hoặc Cái có đôi.|플레이어 페어와 뱅커 페어는 한쪽씩 보고, 아무 페어는 플레이어나 뱅커에 페어가 있으면 이깁니다.
+Đôi hoàn hảo là đôi cùng chất ở Con hoặc Cái, trả một lần dù cả hai bên đều có.|퍼펙트 페어는 플레이어나 뱅커의 같은 무늬 페어이며, 양쪽에 있어도 한 번만 지급합니다.
+Tài là cả ván dùng # hoặc # lá, Xỉu là đúng # lá.|대는 한 판에 #장이나 #장, 소는 정확히 #장을 쓰는 경우입니다.
+Tiền thắng cửa phụ làm tròn xuống.|사이드 베팅 당첨금은 내림합니다.
+Hệ số cửa phụ|사이드 베팅 배당
+Con đôi ăn #:#|플레이어 페어 #:# 지급
+Con đôi nhận x#|플레이어 페어 x# 지급
+Con đôi #%|플레이어 페어 #%
+Cái đôi ăn #:#|뱅커 페어 #:# 지급
+Cái đôi nhận x#|뱅커 페어 x# 지급
+Cái đôi #%|뱅커 페어 #%
+Đôi hoàn hảo ăn #:#|퍼펙트 페어 #:# 지급
+Đôi hoàn hảo nhận x#|퍼펙트 페어 x# 지급
+Đôi hoàn hảo #%|퍼펙트 페어 #%
+Một bên đôi ăn #:#|아무 페어 #:# 지급
+Một bên đôi nhận x#|아무 페어 x# 지급
+Một bên đôi #%|아무 페어 #%
+Tài ăn #:#|대 #:# 지급
+Tài nhận x#|대 x# 지급
+Tài #%|대 #%
+Xỉu ăn #:#|소 #:# 지급
+Xỉu nhận x#|소 x# 지급
+Xỉu #%|소 #%
+Xỉu ăn #:#.|소 #:# 지급.
+Xỉu nhận x#.|소 x# 지급.
+Xỉu #%.|소 #%.
 Hòa #|타이 #
 Con #|플레이어 #
 Cái #|뱅커 #

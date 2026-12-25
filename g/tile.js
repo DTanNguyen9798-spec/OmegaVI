@@ -18,6 +18,8 @@ const TILE = (() => {
   const PK_P = [4, 36, 624, 3744, 5108, 10200, 54912, 123552, 337920].map(n => n / 2598960);
   const TB_P = [1, 8, 28, 56, 70, 56, 28, 8, 1].map(n => n / 256);
   const BAC = { p: .4462466, b: .4585974, t: .095156 }, LH = 31 / 415; // giay 8 bo
+  // Cua phu Baccarat, giay 8 bo, dem het: doi 31/415; con lai la so cach chia bon la dau tren 416.415.414.413
+  const BAC_PHU = { pp: 31 / 415, bp: 31 / 415, ep: 4245234240 / 29518332480, pf: 987395136 / 29518332480, tai: 1 - 11183566080 / 29518332480, xiu: 11183566080 / 29518332480 };
   const KN_P = (k, h) => to(k, h) * to(40 - k, 10 - h) / to(40, 10);
   const RV_P = () => { const n = {}; for (const a of RV_BAG) for (const b of RV_BAG) for (const c of RV_BAG) { const s = [a, b, c].filter(k => k !== 'trai'), k = !s.length ? 'trai' : s.every(x => x === s[0]) ? s[0] : ''; if (k) n[k] = (n[k] || 0) + 1 / RV_BAG.length ** 3; } return n; };
 
@@ -56,10 +58,18 @@ const TILE = (() => {
       cua: () => [['Số đơn', so36 / 37], ['Đỏ/Đen, Chẵn/Lẻ, 1-18/19-36', OUTp('red') * BN_OUT.red[1]], ['Tá và Cột', OUTp('d1') * BN_OUT.d1[1]]],
       chu: () => [['Số đơn ăn 35:1', `Số đơn nhận lại x${so36}`], ['1-18/19-36 ăn 1:1', `1-18/19-36 nhận lại x${BN_OUT.red[1]}`], ['Tá và Cột ăn 2:1', `Tá và Cột nhận lại x${BN_OUT.d1[1]}`], [/ Cửa nào cũng trả về trung bình [\d,]+%\./, ''], [/^2:1$/, `x${BN_OUT.d1[1]}`]] });
     const bacG = bnBacBack, lhG = bnLhBack;
-    bnBacBack = (b, win) => !bac ? bacG(b, win) : win === 't' ? tron((b.t || 0) * bac.t) + (b.p || 0) + (b.b || 0) : tron((b[win] || 0) * bac[win]);
+    bnBacBack = (b, kq) => {
+      if (!bac) return bacG(b, kq);
+      const win = kq.win ?? kq;
+      return (win === 't' ? tron((b.t || 0) * bac.t) + (b.p || 0) + (b.b || 0) : tron((b[win] || 0) * bac[win]))
+        + tong(Object.keys(BAC_PHU).map(k => b[k] && bnBacTrung(k, kq) ? tron(b[k] * bac[k]) : 0));
+    };
     bnLhBack = (b, win) => !lh ? lhG(b, win) : win === 'h' ? tron((b.h || 0) * lh.h) + Math.floor((b.d || 0) / 2) + Math.floor((b.t || 0) / 2) : tron((b[win] || 0) * lh.d);
-    tt('baccarat', { dat: L => { bac = L && { p: lam((L - BAC.t) / BAC.p), b: lam((L - BAC.t) / BAC.b), t: lam(L / BAC.t) }; }, cua: () => { const m = bac || { p: 2, b: 1.95, t: 10 }; return [['Con', BAC.p * m.p + BAC.t], ['Cái', BAC.b * m.b + BAC.t], ['Hòa', BAC.t * m.t]]; },
-      chu: () => [[/^ăn 1:1$/, `nhận x${bac.p}`], [/^ăn 0,95:1$/, `nhận x${bac.b}`], [/^ăn 9:1$/, `nhận x${bac.t}`], [/<br>[\s\S]*$/, '']] });
+    const bacMacDinh = () => ({ p: 2, b: 1.95, t: 9, ...Object.fromEntries(Object.keys(BAC_PHU).map(k => [k, BN_PHU[k][1] / 100])) });
+    tt('baccarat', { dat: L => { bac = L && { p: lam((L - BAC.t) / BAC.p), b: lam((L - BAC.t) / BAC.b), t: lam(L / BAC.t), ...Object.fromEntries(Object.entries(BAC_PHU).map(([k, p]) => [k, lam(L / p)])) }; },
+      cua: () => { const m = bac || bacMacDinh(); return [['Con', BAC.p * m.p + BAC.t], ['Cái', BAC.b * m.b + BAC.t], ['Hòa', BAC.t * m.t], ...Object.entries(BAC_PHU).map(([k, p]) => [BN_PHU[k][0], p * m[k]])]; },
+      // Chu he so cua phu nam trong cau luat (bnLuatPhu) va tren o cuoc
+      chu: () => [[bnLuatPhu(), bnLuatPhu(k => `nhận x${bac[k]}`)], [/^ăn 1:1$/, `nhận x${bac.p}`], [/^ăn 0,95:1$/, `nhận x${bac.b}`], [/^ăn 8:1$/, `nhận x${bac.t}`], ...Object.keys(BAC_PHU).map(k => [new RegExp(`^${BN_PHU[k][2]}$`), `nhận x${bac[k]}`]), [/<br>[\s\S]*$/, '']] });
     tt('longho', { dat: L => { lh = L && { d: lam((L - LH / 2) / ((1 - LH) / 2)), h: lam(L / LH) }; }, cua: () => { const m = lh || { d: 2, h: 13 }; return [['Rồng, Hổ', (1 - LH) / 2 * m.d + LH / 2], ['Hòa', LH * m.h]]; },
       chu: () => [[/^ăn 1:1$/, `nhận x${lh.d}`], [/^ăn 12:1$/, `nhận x${lh.h}`], [/<br>[\s\S]*$/, '']] });
 
@@ -184,6 +194,12 @@ const TILE = (() => {
     if (p === undefined || !body?.querySelectorAll) return;
     const L = p / 100, chu = TRO[id].chu?.(L) || [], luat = [...body.querySelectorAll('.rule:not(.hu-chu)')];
     if (chu.length) for (const e of [...luat, ...body.querySelectorAll('small')]) { let h = e.innerHTML; for (const [a, b] of chu) h = h.replace(a, b); if (h !== e.innerHTML) e.innerHTML = h; }
+    // Chu SVG tren o cuoc (ban Baccarat, Rong Ho) va nhan doc "ten, cach an, ..." cua o do
+    if (chu.length) {
+      const doi = o => chu.reduce((h, [a, b]) => h.replace(a, b), o);
+      for (const e of body.querySelectorAll('text.bn-an')) { const o = e.firstElementChild || e, h = doi(o.textContent); if (h !== o.textContent) o.textContent = h; }
+      for (const e of body.querySelectorAll('g[data-bn][aria-label]')) e.setAttribute('aria-label', e.getAttribute('aria-label').split(', ').map(doi).join(', '));
+    }
     const e = luat.at(-1) || body.querySelector('.pays') || body.querySelector('.msg');
     if (!e || body.querySelector('.tile-chu') || ca[id]) return; // ca chinh rieng: luat cua tro ban ca tu ghi theo tung loai
     const x = document.createElement('p'); x.className = 'rule tile-chu';
@@ -237,11 +253,11 @@ const TILE = (() => {
     ap(CFG.tile);
   }
   // ----- Ban chung Casino Live: may chu (live.js) tra bang ban(), giao dien (g/live.js) hien bang heLive() va luatLive() -----
-  const ban = (id, b, k) => id === 'longho' ? bnLhBack(b, k.win) : id === 'baccarat' ? bnBacBack(b, k.win) : id === 'sicbo' ? sbBack(b, k.d)
+  const ban = (id, b, k) => id === 'longho' ? bnLhBack(b, k.win) : id === 'baccarat' ? bnBacBack(b, k) : id === 'sicbo' ? sbBack(b, k.d)
     : tong(Object.entries(b).map(([c, v]) => id === 'xocdia' ? XD[c][2](tong(k.d)) ? tron(v * XD[c][1]) : 0 : c[0] === 'n' ? +c.slice(1) === k.n ? tron(v * so36) : 0 : tron(v * bnRouMul(c, k.n))));
   const heLive = (id, k) => { const m = id === 'longho' ? lh : bac; return m && 'x' + String(m[k]).replace('.', ','); };
-  const luatLive = (id, s) => { if (nay[id] === undefined) return s; const h = x => 'x' + String(x).replace('.', ','), cua = { longho: () => `Rồng, Hổ nhận lại ${h(lh.d)}, Hòa ${h(lh.h)}.`, baccarat: () => `Con nhận lại ${h(bac.p)}, Cái ${h(bac.b)}, Hòa ${h(bac.t)}.`, roulette: () => `Số đơn nhận lại ${h(so36)}. Đỏ/Đen, Chẵn/Lẻ, 1-18/19-36 nhận lại ${h(BN_OUT.red[1])}. Tá và Cột nhận lại ${h(BN_OUT.d1[1])}.` }[id];
-    return `${cua ? s.replace(/(Rồng, Hổ ăn|Con ăn|Số đơn ăn).*?(12:1|9:1|ăn 2:1)\./, cua) : s} Tỉ lệ trả về lý thuyết của trò này: khoảng ${vi(nay[id])}%. ${LE}`; };
+  const luatLive = (id, s) => { const phu = id === 'baccarat' ? ' ' + bnLuatPhu(nay[id] === undefined ? undefined : k => `nhận ${heLive(id, k)}`) : ''; if (nay[id] === undefined) return s + phu; const h = x => 'x' + String(x).replace('.', ','), cua = { longho: () => `Rồng, Hổ nhận lại ${h(lh.d)}, Hòa ${h(lh.h)}.`, baccarat: () => `Con nhận lại ${h(bac.p)}, Cái ${h(bac.b)}, Hòa ${h(bac.t)}.`, roulette: () => `Số đơn nhận lại ${h(so36)}. Đỏ/Đen, Chẵn/Lẻ, 1-18/19-36 nhận lại ${h(BN_OUT.red[1])}. Tá và Cột nhận lại ${h(BN_OUT.d1[1])}.` }[id];
+    return `${cua ? s.replace(/(Rồng, Hổ ăn|Con ăn|Số đơn ăn).*?(12:1|8:1|ăn 2:1)\./, cua) : s}${phu} Tỉ lệ trả về lý thuyết của trò này: khoảng ${vi(nay[id])}%. ${LE}`; };
 
   return { anHu, ban, heLive, luatLive, TRO, KHONG, ap, hop, nay, hu, thu, kiem, bangThem, bang: () => Object.fromEntries(Object.keys(TRO).map(id => [id, TRO[id].cua()])) };
 })();

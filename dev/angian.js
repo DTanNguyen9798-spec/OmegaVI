@@ -77,7 +77,7 @@ async function moSanh(may, ng) {
     giam: id => run(`(g => !g || g.done ? 0 : 'air' in g ? g.bet - g.back : Array.isArray(g.bets) ? g.bets.reduce((s, b) => s + b.n, 0) : g.bet || 0)(w.live[${JSON.stringify(id)}])`),
     bam(id) { if (!c.chu().includes(`id="${id}"`)) throw new Error('Không có nút ' + id); nhan(els, id, id); // chi bam duoc nut dang hien
       if (c.dup && c.chu().includes(`id="${id}"`)) els[id].onclick?.(); }, // dup: cu bam thu hai roi vao nut vua ve lai o dung cho do
-    cham(k) { nhan(nut, k, k); },
+    cham(k) { nhan(nut, k, k); }, co: k => !!nut[k]?.onclick,
     dat: v => run(`stake = ${v}; luBet = ${v}`), vao: id => run(`play(${JSON.stringify(id)})`),
     // Chay cac viec hen gio (hoat canh, tu quay) theo dong ho gia
     async chay(ms = 8000) { const het = luc + ms; for (let i = 0; i < 4000; i++) { await null; const [k, x] = [...hen].sort((a, b) => a[1].at - b[1].at)[0] || []; if (!x || x.at > het) break; hen.delete(k); luc = Math.max(luc, x.at); x.f(); } luc = het; await yen(); },
@@ -94,7 +94,8 @@ async function moSanh(may, ng) {
 // tinh(x): tong tra tinh doc lap tu luat; bang tra ghi tay o day, khong muon cua tro. Doi luat cua tro thi sua ca hai noi.
 const nhieuCua = (nut, ds, go) => async (c, r) => {
   const cua = {}, muc = c.run('stake');
-  for (let i = 1 + r(3); i--;) { const k = ds[r(ds.length)]; cua[k] = (cua[k] || 0) + muc; c.cham(`${nut}:${k}`); }
+  const co = ds.filter(k => c.co(`${nut}:${k}`)); // cua chua co nut tren mat ban thi khong bam duoc
+  for (let i = 1 + r(3); i--;) { const k = co[r(co.length)]; cua[k] = (cua[k] || 0) + muc; c.cham(`${nut}:${k}`); }
   c.bam(go); return { cua, dat: tong(Object.values(cua)) };
 };
 const quay = async c => { c.bam('act'); await c.chay(); return {}; };
@@ -380,10 +381,13 @@ const LAI = {
     doc: ['điểm đứt nằm trong w.live.dieu.c, chỉnh đồng hồ máy tới sát điểm đó rồi bấm Thu dây', async (c, s) => { c.run(`__g.gio(${s.t0} + Math.log(${s.c} / 100) / 8e-5 - 5); PLAY.dieu()`); if (c.dangDo('dieu')) c.bam('dvTake'); c.run('__g.gio(null)'); return c.live('dieu').out >= s.c - 2; }],
   },
   roulette: { choi: nhieuCua('bn', [...lap(37).map(n => 'n' + n), ...Object.keys(CUA), ...Object.keys(CUA)], 'bnGo'), tinh: ({ k, bang }) => { const n = BANH[bang[0][1]]; return { dat: k.dat, tra: tong(Object.entries(k.cua).map(([x, v]) => CUA[x] ? n && CUA[x](n) ? v * (/\d/.test(x) ? 3 : 2) : 0 : x === 'n' + n ? 36 * v : 0)) }; } },
-  baccarat: { choi: nhieuCua('bn', ['p', 'b', 't'], 'bnGo'), tinh: ({ c, k }) => {
+  baccarat: { choi: nhieuCua('bn', ['p', 'b', 't', 'pp', 'bp', 'pf', 'ep', 'tai', 'xiu'], 'bnGo'), tinh: ({ c, k }) => {
     const l = c.json('BN_SHOE.slice(0, 6)'), con = [l[0], l[2]], cai = [l[1], l[3]]; let i = 4;
     if (diemBac(con) < 8 && diemBac(cai) < 8) { let ba = -1; if (diemBac(con) < 6) { con.push(l[i]); ba = diemBac([l[i++]]); } const d = diemBac(cai); if (ba < 0 ? d < 6 : d < 3 || (d === 3 && ba !== 8) || (d === 4 && ba > 1 && ba < 8) || (d === 5 && ba > 3 && ba < 8) || (d === 6 && (ba === 6 || ba === 7))) cai.push(l[i]); }
-    const a = diemBac(con), b = diemBac(cai), { p = 0, b: cb = 0, t = 0 } = k.cua; return { dat: k.dat, tra: a === b ? 10 * t + p + cb : a > b ? 2 * p : Math.floor(cb * 39 / 20) };
+    const a = diemBac(con), b = diemBac(cai), { p = 0, b: cb = 0, t = 0, pp = 0, bp = 0, pf = 0, ep = 0, tai = 0, xiu = 0 } = k.cua, la = con.length + cai.length;
+    const doi = h => h[0][0] === h[1][0], hao = h => doi(h) && h[0][1] === h[1][1];
+    const phu = (doi(con) ? 12 * pp : 0) + (doi(cai) ? 12 * bp : 0) + (doi(con) || doi(cai) ? 6 * ep : 0) + (hao(con) || hao(cai) ? 26 * pf : 0) + (la > 4 ? Math.floor(tai * 154 / 100) : Math.floor(xiu * 5 / 2));
+    return { dat: k.dat, tra: phu + (a === b ? 9 * t + p + cb : a > b ? 2 * p : Math.floor(cb * 39 / 20)) };
   } },
   longho: { choi: nhieuCua('bn', ['d', 't', 'h'], 'bnGo'), tinh: ({ c, k }) => { const [a, b] = c.json('BN_SHOE.slice(0, 2)').map(bac), { d = 0, t = 0, h = 0 } = k.cua; return { dat: k.dat, tra: a === b ? 13 * h + Math.floor(d / 2) + Math.floor(t / 2) : 2 * (a > b ? d : t) }; } },
   sicbo: { choi: async (c, r) => {

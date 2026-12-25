@@ -5,7 +5,7 @@
   const ANHL = 'assets/generated/';
   const BANL = {
     longho: { ten: 'Rồng Hổ', vat: 'longho/lop/rong', mau: 'xanh', luat: 'Mỗi bên một lá từ giày 8 bộ, trộn lại mỗi ván. A nhỏ nhất, K lớn nhất. Hòa thì cửa Rồng, Hổ được hoàn một nửa. Rồng, Hổ ăn 1:1, Hòa ăn 12:1.' },
-    baccarat: { ten: 'Baccarat', vat: 'baccarat/lop/9h', mau: 'tim', luat: 'Giày 8 bộ, trộn lại mỗi ván. Rút lá thứ ba theo luật chuẩn. Con ăn 1:1, Cái ăn 0,95:1 làm tròn xuống, Hòa ăn 9:1. Hòa thì cửa Con, Cái được hoàn chip.' },
+    baccarat: { ten: 'Baccarat', vat: 'baccarat/lop/9h', mau: 'tim', luat: 'Giày 8 bộ, trộn lại mỗi ván. Rút lá thứ ba theo luật chuẩn. Con ăn 1:1, Cái ăn 0,95:1 làm tròn xuống, Hòa ăn 8:1. Hòa thì cửa Con, Cái được hoàn chip.' },
     roulette: { ten: 'Roulette', vat: 'roulette/lop/banh', mau: 'xanh', luat: 'Bánh xe một số 0, 37 ô. Số đơn ăn 35:1. Đỏ/Đen, Chẵn/Lẻ, 1-18/19-36 ăn 1:1. Tá và Cột ăn 2:1. Ra số 0 thì mọi cửa ngoài đều thua.' },
     sicbo: { ten: 'Sicbo', vat: 'sicbo/lop/x1', mau: 'tim', luat: 'Số x là tổng chip nhận lại cho mỗi chip đặt ở cửa đó, đã gồm chip đặt. Ra bộ ba thì Tài, Xỉu, Chẵn, Lẻ đều thua.' },
     xocdia: { ten: 'Xóc Đĩa', vat: 'xocdia/lop/bat', mau: 'xanh', luat: 'Bốn đồng, mỗi đồng ra đỏ hoặc trắng. Chẵn hay Lẻ tính theo số mặt đỏ, 0 đỏ là Chẵn. Số x là tổng chip nhận lại, đã gồm chip đặt.' },
@@ -119,7 +119,7 @@
   const nhom = (tab, lop, l) => `<div class="lvn ${lop}" data-nhom="${tab}">${l.join('')}</div>`;
   const VEO = {
     longho: () => `<div class="lvb-ba">${o1('d', 'Rồng', TILE.heLive('longho', 'd') ?? '1:1', 'do', '')}${o1('h', 'Hòa', TILE.heLive('longho', 'h') ?? '12:1', 'xl')}${o1('t', 'Hổ', TILE.heLive('longho', 'd') ?? '1:1', 'lam')}</div>`,
-    baccarat: () => `<div class="lvb-ba">${o1('p', 'Con', TILE.heLive('baccarat', 'p') ?? '1:1', 'lam')}${o1('t', 'Hòa', TILE.heLive('baccarat', 't') ?? '9:1', 'xl')}${o1('b', 'Cái', TILE.heLive('baccarat', 'b') ?? '0,95:1', 'do')}</div>`,
+    baccarat: () => `<div class="lvb-ba">${o1('p', 'Con', TILE.heLive('baccarat', 'p') ?? '1:1', 'lam')}${o1('t', 'Hòa', TILE.heLive('baccarat', 't') ?? '8:1', 'xl')}${o1('b', 'Cái', TILE.heLive('baccarat', 'b') ?? '0,95:1', 'do')}</div>`,
     xocdia: () => `<div class="lvb-xd">${Object.entries(XD).map(([k, [ten, he]], i) => o1(k, i < 2 ? ten : `<span class="lvd">${[0, 1, 2, 3].map(j => `<i class="${j < { do3: 3, trang3: 1, do4: 4, trang4: 0 }[k] ? 'r' : ''}"></i>`).join('')}</span>`, `x${fmt(he)}`, i < 2 ? `to ${i ? 'lam' : 'do'}` : '', `aria-label="${ten}"`)).join('')}</div>`,
     roulette: () => {
       const so = n => o1('n' + n, n, '', 'so', `style="--k:${bnHex(n)};--v:${n ? `${Math.ceil(n / 6) + 1}/${(n - 1) % 6 + 1}` : '1/1/2/7'};--h:${n ? `${3 - (n - 1) % 3}/${Math.ceil(n / 3) + 1}` : '1/1/4/2'}" aria-label="Số ${n} ${bnColor(n)}"`);

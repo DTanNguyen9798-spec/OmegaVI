@@ -7,7 +7,7 @@ const TRANG = ['index.html', 'admin.html', 'bieutuong.svg', 'phong.js', 'style.c
   ...['baloo2-5.3.1-hindi', 'baloo2-5.3.1-viet', 'baloo2-5.3.1-latin-ext', 'baloo2-5.3.1-latin', 'paytone-5.3.1-viet', 'paytone-5.3.1-latin-ext', 'paytone-5.3.1-latin'].map(f => `assets/phong/${f}.woff2`)];
 const G = [
   'gop.js', 'gopma.js', 'gopma.css', 'anh.css', 'anh.js', 'audio.js', 'baicao.css', 'baicao.js', 'lieng.css', 'lieng.js', 'maubinh.css', 'maubinh.js', 'ban.css', 'ban.js', 'baucua.css', 'baucua.js', 'bay.css', 'bay.js', 'caothap.css',
-  'caothe.css', 'caothe.js', 'demla.js', 'samloc.js', 'dien.css', 'dohoa.css', 'dohoa.js', 'en.js', 'giaodien.css', 'hanhdong.css', 'khongoc.css', 'khongoc.js', 'leothap.css',
+  'caothe.css', 'caothe.js', 'cuaso.css', 'cuaso.js', 'demla.js', 'samloc.js', 'dien.css', 'dohoa.css', 'dohoa.js', 'en.js', 'giaodien.css', 'hanhdong.css', 'khongoc.css', 'khongoc.js', 'leothap.css',
   'leothap.js', 'live.css', 'live.js', 'loi.js', 'longho.css', 'luoi.css', 'luoi.js', 'net.js', 'ngang.css', 'nohu.css', 'nohu.js', 'phom.css', 'phom.js',
   'phu.js', 'poker.css', 'poker.js', 'pokerdoi.css', 'pokerdoi.js', 'quangcao.css', 'quangcao.js', 'quay.css', 'quay.js', 'loto.css', 'loto.js', 'duathu.css', 'duathu.js', 'sanhqt.css', 'sanhqt.js',
   'sanhsong.js', 'sicbo.css', 'sicbo.js', 'slot.css', 'slot.js', 'so.css', 'so.js', 'sukien.css', 'sukien.js', 'taixiu.css', 'taixiu.js', 'thabi.css',

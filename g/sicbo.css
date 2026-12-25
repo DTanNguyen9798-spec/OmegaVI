@@ -158,3 +158,30 @@
 .bnh-nut{opacity:.7;filter:drop-shadow(0 0 4px #ffd98a)}
 :is(.bnh-nut path,.bnh-khung){stroke-dasharray:1;animation:bnh-ve .5s .48s ease-out both}
 @keyframes sb-ha{from{opacity:0;transform:translateY(-70px) scale(1.25)}}
+
+/* ===== Ban Sicbo to, day man (chu du an 25/12). --db: thanh Thu ket qua cua ban Dev ===== */
+@media(max-width:699px) and (orientation:portrait) and (min-height:741px){
+  #dlg.g-sicbo .table.sbtable{--k:clamp(.56,calc((100dvh - var(--db,0px) - 660px)/192px),1.2)}
+  #dlg.g-sicbo .sbdoor{min-height:clamp(54px,7.4dvh,96px);font-size:17px}
+  #dlg.g-sicbo .sbdoor[data-sb=tai] span,#dlg.g-sicbo .sbdoor[data-sb=xiu] span{font-size:32px}
+}
+@media(max-height:500px) and (orientation:landscape) and (min-width:600px){
+  #dlg.g-sicbo #body>.msg{margin:0;font-size:13px}
+  #dlg.g-sicbo #body>.sbpanel{max-height:max(96px,calc(100dvh - var(--db,0px) - 176px));overflow:auto;align-self:start}
+  #dlg.g-sicbo .sbdoor{min-height:40px}
+}
+@media(min-width:1000px) and (min-height:620px){
+  #dlg.g-sicbo.sbrong #body{max-width:1760px}
+  #dlg.g-sicbo.sbrong .sbdoor .cs-d .cs-t{font-size:clamp(17px,2.6dvh,28px)}
+  #dlg.g-sicbo.sbrong .table.sbtable{--k:clamp(.56,calc((69dvh - var(--db,0px) - 390px)/204px),1.8);width:min(820px,56%);align-self:center}
+  #dlg.g-sicbo.sbrong .sbpanel{width:min(1720px,100%)}
+  #dlg.g-sicbo.sbrong .sbh1{height:clamp(128px,15dvh,230px)}
+  #dlg.g-sicbo.sbrong :is(.sbh2,.sbh3,.sbh4){height:clamp(46px,5.4dvh,80px)}
+  #dlg.g-sicbo.sbrong .sbpanel .sbdoor{font-size:clamp(14px,1.1vw,21px)}
+  #dlg.g-sicbo.sbrong .sbh1 .sbben b{font-size:clamp(34px,3.4vw,66px)}
+  #dlg.g-sicbo.sbrong .sbh1 .sbgiua b{font-size:clamp(16px,1.4vw,26px)}
+  #dlg.g-sicbo.sbrong .sbfoot .chips button{width:clamp(50px,6.4dvh,70px);height:clamp(50px,6.4dvh,70px)}
+  #dlg.g-sicbo.sbrong .sbfoot .go{min-height:clamp(46px,6.4dvh,68px);font-size:clamp(16px,2.4dvh,24px)}
+}
+/* man rong: hang chip va nut Lac luon bam day man */
+@media(min-width:1000px) and (min-height:620px){#dlg.g-sicbo.sbrong .sbfoot{position:sticky;bottom:0;z-index:5}}

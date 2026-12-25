@@ -16,7 +16,7 @@ const BC_CON = ['bau', 'cua', 'tom', 'ca', 'ga', 'nai']; // nhu BC o games.js (t
 const lichSu = hop => (cu, v) => v.done === true && Object.keys(v).length === 2 && Array.isArray(v.ls) && v.ls.length <= 20 && v.ls.every(hop) && !dangGiu({ x: cu }) ? { done: true, ls: v.ls } : cu;
 // Phan chi de ve nam trong w.live: bang cau va cua cu cua ban cuoc, the cao da lat, la danh dau giu
 const VE = {
-  ...Object.fromEntries(['roulette', 'baccarat', 'longho'].map(tro => [tro, (cu, v) => v.done === true && !dangGiu({ x: cu }) && JSON.stringify(v).length < 3000 ? { done: true, hist: Array.isArray(v.hist) ? v.hist : [], last: isObj(v.last) ? v.last : null } : cu])),
+  ...Object.fromEntries(['roulette', 'baccarat', 'longho'].map(tro => [tro, (cu, v) => v.done === true && !dangGiu({ x: cu }) && JSON.stringify(v).length < 3000 ? { done: true, hist: Array.isArray(v.hist) ? v.hist : [], last: isObj(v.last) ? v.last : null, ...(tro === 'baccarat' && Array.isArray(v.la) && { la: v.la }) } : cu])),
   baucua: lichSu(x => Array.isArray(x) && x.length === 3 && x.every(k => BC_CON.includes(k))), // ba con cua mot van
   xocdia: lichSu(n => Number.isInteger(n) && n >= 0 && n <= 4), // so quan do cua mot van
   caothe: (cu, v) => cu && v.mo === true ? { ...cu, mo: true } : cu,

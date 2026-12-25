@@ -136,3 +136,46 @@
 .bnh-men.do{fill:#c4182c;opacity:.4}
 .bnh-xu{filter:drop-shadow(0 5px 5px #000a);animation:xd-bung .5s calc(var(--i)*.07s) cubic-bezier(.2,.9,.3,1) both}
 @keyframes xd-bung{from{opacity:0;transform:translate(var(--x),var(--y)) scale(.5) rotate(-90deg)}}
+
+/* ===== Ban Xoc Dia to, day man (chu du an 25/12). --db: thanh Thu ket qua cua ban Dev ===== */
+@media (orientation:portrait) and (max-width:699px) and (min-height:701px){
+  #dlg.g-xocdia #body{--d:clamp(150px,calc(100dvh - var(--db,0px) - 640px),min(62vw,330px))}
+  #dlg.g-xocdia #body .bc button{min-height:clamp(84px,11dvh,128px)}
+  #dlg.g-xocdia .bc button b{font-size:17px}
+  #dlg.g-xocdia .bc button em{font-size:24px}
+  #dlg.g-xocdia .bc button:is([data-xd=chan],[data-xd=le]) b{font-size:clamp(38px,11vw,54px)}
+  #dlg.g-xocdia .bc button:is([data-xd=chan],[data-xd=le]) .cs-t{font-size:18px}
+  #dlg.g-xocdia #body .chips button{width:54px;height:54px}
+  #dlg.g-xocdia #body>.acts .go{min-height:54px}
+}
+@media (max-height:500px) and (orientation:landscape) and (min-width:600px){
+  #dlg.g-xocdia{padding:6px 10px}
+  #dlg.g-xocdia #body{--d:clamp(70px,calc(100dvh - var(--db,0px) - 232px),150px);max-width:none;gap:2px 10px}
+  #dlg.g-xocdia #body>h2{display:none}
+  #dlg.g-xocdia #body>h2+p{margin:0 0 6px}
+  #dlg.g-xocdia #body>.msg{min-height:0;line-height:1.3}
+  #dlg.g-xocdia #body>.chips{margin-top:2px}
+  #dlg.g-xocdia .bc button{min-height:48px}
+  #dlg.g-xocdia .bc button:is([data-xd=chan],[data-xd=le]) .cs-t{font-size:18px}
+  #dlg.g-xocdia #body>.acts .go{min-height:40px}
+}
+@media (min-width:700px) and (min-height:501px){
+  #dlg.g-xocdia #body{--d:clamp(150px,calc(100dvh - var(--db,0px) - 560px),min(26vw,440px));max-width:1600px}
+  #dlg.g-xocdia #body .bc button{min-height:clamp(96px,15dvh,170px)}
+  #dlg.g-xocdia #body .bc button b{font-size:clamp(15px,2.4dvh,26px)}
+  #dlg.g-xocdia #body .bc button em{font-size:clamp(22px,3.4dvh,36px)}
+  #dlg.g-xocdia #body .bc button:is([data-xd=chan],[data-xd=le]) b{font-size:clamp(46px,9dvh,100px)}
+  #dlg.g-xocdia #body .bc button:is([data-xd=chan],[data-xd=le]) .cs-t{font-size:clamp(20px,3.8dvh,42px)}
+  #dlg.g-xocdia #body .bc button:not([data-xd=chan],[data-xd=le]) .cs-t{font-size:clamp(13px,2.4dvh,26px)}
+  #dlg.g-xocdia .cs-d .cs-n{font-size:clamp(11px,1.6dvh,17px)}
+  #dlg.g-xocdia #body .chips button{width:clamp(50px,7dvh,72px);height:clamp(50px,7dvh,72px)}
+  #dlg.g-xocdia #body>.acts .go{min-height:clamp(48px,7dvh,70px);font-size:clamp(16px,2.4dvh,24px)}
+}
+/* dien thoai: an o chip trong, so nguoi nam canh tong tien cho cua thap lai */
+@media(max-width:699px) and (orientation:portrait),(max-height:500px) and (orientation:landscape){
+  #dlg.g-xocdia #body .bc button{min-height:0;border-width:9px;border-image-width:9px}
+  #dlg.g-xocdia #body .bc button:is([data-xd=chan],[data-xd=le]){min-height:0;border-width:11px;border-image-width:11px}
+  #dlg.g-xocdia #body .bc small:empty{display:none}
+  #dlg.g-xocdia .cs-d{flex-direction:row;justify-content:center;gap:6px;align-items:baseline}
+  #dlg.g-xocdia .bc button:is([data-xd=chan],[data-xd=le]) .cs-d{flex-direction:column;align-items:center;gap:0}
+}

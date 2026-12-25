@@ -585,6 +585,38 @@ Con|Spieler
 Cái|Bank
 Hòa|Remis
 ăn #:#|zahlt #:#
+Con đôi|Spieler-Paar
+Cái đôi|Bank-Paar
+Đôi hoàn hảo|Perfektes Paar
+Một bên đôi|Irgendein Paar
+Cửa phụ xét theo lá bài, kể cả khi Hòa.|Nebenwetten richten sich nach den Karten, auch bei Remis.
+Đôi là hai lá đầu của một bên cùng bậc.|Ein Paar sind die ersten zwei Karten einer Seite mit gleichem Rang.
+Con đôi, Cái đôi xét riêng từng bên, Một bên đôi là Con hoặc Cái có đôi.|Spieler-Paar und Bank-Paar gelten je für eine Seite; Irgendein Paar gewinnt, wenn Spieler oder Bank ein Paar hat.
+Đôi hoàn hảo là đôi cùng chất ở Con hoặc Cái, trả một lần dù cả hai bên đều có.|Perfektes Paar ist ein Paar gleicher Farbe bei Spieler oder Bank und wird einmal gezahlt, auch wenn beide Seiten eines haben.
+Tài là cả ván dùng # hoặc # lá, Xỉu là đúng # lá.|Groß heißt, die Runde braucht # oder # Karten, Klein heißt genau # Karten.
+Tiền thắng cửa phụ làm tròn xuống.|Gewinne aus Nebenwetten werden abgerundet.
+Hệ số cửa phụ|Quoten der Nebenwetten
+Con đôi ăn #:#|Spieler-Paar zahlt #:#
+Con đôi nhận x#|Spieler-Paar zahlt x#
+Con đôi #%|Spieler-Paar #%
+Cái đôi ăn #:#|Bank-Paar zahlt #:#
+Cái đôi nhận x#|Bank-Paar zahlt x#
+Cái đôi #%|Bank-Paar #%
+Đôi hoàn hảo ăn #:#|Perfektes Paar zahlt #:#
+Đôi hoàn hảo nhận x#|Perfektes Paar zahlt x#
+Đôi hoàn hảo #%|Perfektes Paar #%
+Một bên đôi ăn #:#|Irgendein Paar zahlt #:#
+Một bên đôi nhận x#|Irgendein Paar zahlt x#
+Một bên đôi #%|Irgendein Paar #%
+Tài ăn #:#|Groß zahlt #:#
+Tài nhận x#|Groß zahlt x#
+Tài #%|Groß #%
+Xỉu ăn #:#|Klein zahlt #:#
+Xỉu nhận x#|Klein zahlt x#
+Xỉu #%|Klein #%
+Xỉu ăn #:#.|Klein zahlt #:#.
+Xỉu nhận x#.|Klein zahlt x#.
+Xỉu #%.|Klein #%.
 Hòa #|Remis #
 Con #|Spieler #
 Cái #|Bank #

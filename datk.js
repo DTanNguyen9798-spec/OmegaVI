@@ -6,7 +6,7 @@ const crypto = require('node:crypto'), PT = require('./phongthu.js'), { BAN } = 
 const NGAY = 864e5, GIU = 30, COOKIE = 'ov_may_dev';
 const TEP = { '/qt-datk.html': 'qt-datk.html', '/qt-datk.js': 'qt-datk.js', '/gioithieu.css': 'gioithieu.css' };
 // Cac cap cua doi nhau tren ban Live: hai tai khoan om hai ben thi gan nhu khong mat gi ma van tinh doanh so
-const DOI = { baccarat: [['p', 'b']], longho: [['d', 't']], sicbo: [['tai', 'xiu'], ['chan', 'le']], xocdia: [['chan', 'le']], roulette: [['red', 'black'], ['even', 'odd'], ['low', 'high']] };
+const DOI = { baccarat: [['p', 'b'], ['tai', 'xiu']], longho: [['d', 't']], sicbo: [['tai', 'xiu'], ['chan', 'le']], xocdia: [['chan', 'le']], roulette: [['red', 'black'], ['even', 'odd'], ['low', 'high']] };
 const MUC = { cao: 3, vua: 2, thap: 1 };
 const ngayCua = t => new Date(t).toLocaleDateString('sv');
 const noiBo = ip => ip === '::1' || /^127\./.test(ip);

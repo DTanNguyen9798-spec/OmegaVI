@@ -588,6 +588,38 @@ Con|Player
 Cái|Banker
 Hòa|Tie
 ăn #:#|pays #:#
+Con đôi|Player Pair
+Cái đôi|Banker Pair
+Đôi hoàn hảo|Perfect Pair
+Một bên đôi|Either Pair
+Cửa phụ xét theo lá bài, kể cả khi Hòa.|Side bets go by the cards, even on a tie.
+Đôi là hai lá đầu của một bên cùng bậc.|A pair is the first two cards of one side having the same rank.
+Con đôi, Cái đôi xét riêng từng bên, Một bên đôi là Con hoặc Cái có đôi.|Player Pair and Banker Pair each look at one side; Either Pair wins if Player or Banker has a pair.
+Đôi hoàn hảo là đôi cùng chất ở Con hoặc Cái, trả một lần dù cả hai bên đều có.|Perfect Pair is a suited pair on Player or Banker, paid once even if both sides have one.
+Tài là cả ván dùng # hoặc # lá, Xỉu là đúng # lá.|Big means the round uses # or # cards, Small means exactly # cards.
+Tiền thắng cửa phụ làm tròn xuống.|Side bet winnings round down.
+Hệ số cửa phụ|Side bet odds
+Con đôi ăn #:#|Player Pair pays #:#
+Con đôi nhận x#|Player Pair pays x#
+Con đôi #%|Player Pair #%
+Cái đôi ăn #:#|Banker Pair pays #:#
+Cái đôi nhận x#|Banker Pair pays x#
+Cái đôi #%|Banker Pair #%
+Đôi hoàn hảo ăn #:#|Perfect Pair pays #:#
+Đôi hoàn hảo nhận x#|Perfect Pair pays x#
+Đôi hoàn hảo #%|Perfect Pair #%
+Một bên đôi ăn #:#|Either Pair pays #:#
+Một bên đôi nhận x#|Either Pair pays x#
+Một bên đôi #%|Either Pair #%
+Tài ăn #:#|Big pays #:#
+Tài nhận x#|Big pays x#
+Tài #%|Big #%
+Xỉu ăn #:#|Small pays #:#
+Xỉu nhận x#|Small pays x#
+Xỉu #%|Small #%
+Xỉu ăn #:#.|Small pays #:#.
+Xỉu nhận x#.|Small pays x#.
+Xỉu #%.|Small #%.
 Hòa #|Tie #
 Con #|Player #
 Cái #|Banker #

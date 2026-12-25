@@ -174,7 +174,7 @@
       else {
         const l = B.chia(id, r.ghe, bnShoe(6).concat(bnShoe(6)), { ke }); // bnShoe tra ban sao nen chi lam nguon ngau nhien
         epLuot[id] = true; loi = '';
-        if (id === 'baccarat') { let i = 0; const res = bnBacPlay(() => l[i++]); kq = { res, code: res.win, back: b => bnBacBack(b, res.win) }; }
+        if (id === 'baccarat') { let i = 0; const res = bnBacPlay(() => l[i++]); kq = { res, code: res.win, back: b => bnBacBack(b, res) }; }
         else { const [d, t] = l, win = bnLhWin(d, t); kq = { res: { d, t, win }, code: win, back: b => bnLhBack(b, win) }; }
       }
       xemBai[id] = kq.res;

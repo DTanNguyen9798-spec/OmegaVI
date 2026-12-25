@@ -11,11 +11,18 @@
   // Tro dang dien thi doi, de tin khong lo ket qua van cua chinh minh
   const dien = () => $('body').inert || !!document.querySelector('#body .chay, #body [aria-busy=true]');
 
+  // Ten rut gon tren bien: ten dai chi giu 6 ky tu dau
+  const gon = t => t.length > 8 ? t.slice(0, 6) + '***' : t;
   function ve(x) {
     const tro = (typeof GAMES !== 'undefined' && GAMES.find(g => g.id === x.tro)?.name) || String(x.tro);
-    const cau = document.createElement('p');
-    cau.append(chu('b', x.ten), anh ? ' hit the jackpot in ' : ' vừa nổ hũ ở ', chu('b', anh && typeof enDich === 'function' ? enDich(tro) : tro), anh ? ', winning ' : ', nhận ', chu('strong', fmt(x.chip)), ' chip' + (anh ? 's' : ''));
-    thanh.replaceChildren(chu('i', anh ? 'JACKPOT' : 'NỔ HŨ'), cau);
+    const hinh = chu('span', ''); hinh.className = 'nh-hinh';
+    if (typeof ANH !== 'undefined' && ANH[x.tro]) { const im = document.createElement('img'); im.alt = ''; im.src = `assets/generated/sanh/lop/o_${x.tro}.webp`; hinh.append(im); }
+    const cau = document.createElement('p'), dau = chu('span', ''), duoi = chu('span', '');
+    dau.append(chu('i', anh ? 'JACKPOT' : 'NỔ HŨ'), ' ', chu('b', anh && typeof enDich === 'function' ? enDich(tro) : tro));
+    duoi.append(chu('b', gon(x.ten)), anh ? ' wins' : ' vừa nhận');
+    cau.append(dau, duoi);
+    const xu = [8, 24, 62, 78, 92].map((v, i) => { const u = chu('u', ''); u.style.cssText = `left:${v}%;top:${i % 2 ? -4 : 8}px;animation-delay:${i * .19}s`; return u; });
+    thanh.replaceChildren(hinh, cau, chu('strong', fmt(x.chip)), ...xu);
   }
   function hien() {
     if (dang || !hang.length || document.hidden) return;
@@ -26,14 +33,10 @@
     const cha = $('dlg').open ? $('dlg') : document.body;
     if (thanh.parentNode !== cha) cha.append(thanh);
     const tinh = still() || !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    void thanh.offsetWidth; // vua dung hay vua chuyen cho: chot vi tri ngoai man de con truot vao
     thanh.className = tinh ? 'hien tinh' : 'hien';
-    // Chu dai hon thanh thi truot cho toi so chip roi dung lai
-    if (!tinh) {
-      const chuChay = thanh.lastChild, di = Math.min(0, thanh.clientWidth - 14 - chuChay.offsetLeft - chuChay.offsetWidth), x = n => `translateX(${n}px)`;
-      chuChay.animate?.([{ transform: x(240) }, { transform: x(0), offset: .1 }, { transform: x(0), offset: .34 }, { transform: x(di), offset: .6 }, { transform: x(di) }], { duration: HIEN, fill: 'both' });
-    }
     if (typeof sfx === 'function') sfx('gift');
-    setTimeout(() => { thanh.className = ''; setTimeout(() => { dang = false; hien(); }, 400); }, HIEN);
+    setTimeout(() => { thanh.className = tinh ? '' : 'ra'; setTimeout(() => { thanh.className = ''; setTimeout(() => { dang = false; hien(); }, 460); }, 460); }, HIEN);
   }
   window.noHu = x => {
     if (!x || typeof x.ten !== 'string' || !Number.isSafeInteger(x.chip) || x.chip <= 0 || thay.has(x.id)) return;
