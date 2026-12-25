@@ -161,7 +161,6 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, can
     }),
     'POST /api/admin/ch/khoa': admin(c => {
       const p = getPlayer(c.body.id), r = reason(c); if (typeof c.body.khoa !== 'boolean') loi(400, 'Dữ liệu không hợp lệ');
-      if (!c.body.khoa && c.admin.vai === 'hotro') loi(403, 'Vai trò Hỗ trợ chỉ khóa mua được, mở khóa phải nhờ Quản lý hoặc Chủ.');
       nguoi(p.id); q('UPDATE ch_nguoi SET khoa_qt = ? WHERE pid = ?').run(+c.body.khoa, p.id);
       audit(c.admin.name, c.body.khoa ? 'Khóa mua' : 'Mở khóa mua', `${p.name} (#${p.id}). Lý do: ${r}`);
       return {};

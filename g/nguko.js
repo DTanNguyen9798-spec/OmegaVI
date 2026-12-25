@@ -837,7 +837,6 @@ Mật khẩu và tài khoản|비밀번호와 계정
 Mật khẩu hiện tại|현재 비밀번호
 Mật khẩu mới|새 비밀번호
 Đổi mật khẩu|비밀번호 변경
-Đổi xong, các máy khác sẽ bị đăng xuất.|다른 기기에서는 로그아웃됩니다.
 Đã đổi mật khẩu.|비밀번호를 변경했습니다.
 Gõ mật khẩu để xóa tài khoản|계정을 삭제하려면 비밀번호를 입력하세요
 Xóa là mất hết chip, điểm và tiến độ, không lấy lại được.|모든 칩, 포인트, 진행 상황이 사라지며 되돌릴 수 없습니다.
@@ -1642,6 +1641,9 @@ Máy nghĩ nước bị gián đoạn. Ván vẫn giữ nguyên, thử lại sau
 Đang có quá nhiều ván cùng lúc. Đợi vài giây rồi thử lại.|동시에 진행 중인 판이 너무 많습니다. 몇 초 뒤 다시 시도하세요.
 Máy đang nghĩ nước, đợi một chút.|봇이 생각 중입니다. 잠시 기다리세요.
 Máy chủ đang tắt.|서버가 종료되는 중입니다.
+Không cần mã trong hình nữa. Bấm Tạo tài khoản nhé.|그림 코드는 더 이상 필요 없습니다. 계정 만들기를 누르세요.
+Đổi xong, các máy khác sẽ bị đăng xuất và mã khôi phục cũ hết hiệu lực.|변경하면 다른 기기는 로그아웃되고 기존 복구 코드는 쓸 수 없게 됩니다.
+Đã đổi mật khẩu nên mã khôi phục cũ hết hiệu lực. Bấm Tạo mã khôi phục để lấy mã mới.|비밀번호를 바꿔서 기존 복구 코드는 쓸 수 없습니다. 복구 코드 만들기를 눌러 새 코드를 받으세요.
 Máy|봇
 Máy #|봇 #
 Máy # +#|봇 # +#

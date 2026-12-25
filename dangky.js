@@ -14,7 +14,7 @@ function taoDangKy({ store, lim, Err, pub, player, captcha }) {
   store.db.exec('CREATE TABLE IF NOT EXISTS sdt(pid INTEGER PRIMARY KEY REFERENCES players(id), so TEXT NOT NULL, xacminh INTEGER NOT NULL DEFAULT 0, at INTEGER NOT NULL)');
   const xem = pid => { const s = q('SELECT so, xacminh FROM sdt WHERE pid = ?').get(pid); return { sdt: s ? che(s.so) : null, xacminh: !!s?.xacminh }; };
   return {
-    kiem: cap.kiem, _ma: cap._ma,
+    kiem: cap.kiem, _ma: cap._ma, dong: cap.dong,
     routes: {
       ...cap.routes,
       'GET /api/sdt': player(0, c => xem(c.player.id)),

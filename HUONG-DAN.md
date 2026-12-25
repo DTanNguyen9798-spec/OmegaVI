@@ -50,7 +50,18 @@ Vài trò mới ở sảnh:
 - **Tài khoản máy, Đổi thưởng, Quảng cáo:** quản lý máy chơi tự động, món đổi và quảng cáo.
 - **Báo cáo, Nghi vấn, Nhật ký:** đối chiếu sổ, dấu hiệu lạ, thao tác quản trị.
 - **Lỗi trang** (chỉ vai Chủ): lỗi trên máy người chơi, lỗi giống nhau gộp một dòng kèm số lần. Không ghi tên, ví hay địa chỉ mạng; 30 ngày không gặp lại thì tự xóa. Có người báo trò bị đứng thì xem ở đây trước.
-- **Bảo vệ:** xác thực hai lớp, đổi mật khẩu, vai trò từng quản trị, cảnh báo.
+- **Bảo vệ:** xác thực hai lớp, đổi mật khẩu, thêm quản trị, chọn vai trò cho từng người, cảnh báo.
+- **Phân quyền** (chỉ Chủ): tạo, sửa, xóa vai trò và tick quyền cho từng mục.
+
+### Phân quyền cho người giúp việc
+1. Mở **Phân quyền**, bấm **Tạo vai trò**, đặt tên (ví dụ "Chăm khách"). Có thể chép quyền từ một vai trò đang có.
+2. Tick quyền ở từng mục: **Xem** (chỉ đọc), **Sửa** (được thay đổi), **Duyệt** (được duyệt việc đang chờ, nếu mục đó có). Dưới mỗi ô có câu nói rõ được làm gì. Ghi lý do, bấm **Lưu vai trò**.
+3. Ở bảng **Ai giữ vai trò nào** ngay bên dưới, chọn vai trò cho từng tài khoản. Người đó làm theo quyền mới ngay, không cần đăng nhập lại.
+
+- Bốn vai trò có sẵn giữ quyền như trước. Sửa được quyền của Quản lý, Kế toán, Hỗ trợ; bấm **Về mặc định** để lấy lại như cũ. Vai trò Chủ luôn có mọi quyền.
+- Vai trò còn người giữ thì không xóa được: đổi vai trò của họ trước. Luôn phải còn ít nhất một Chủ.
+- Một số việc không giao được cho ai, ví dụ đổi tỉ lệ trả, thêm quản trị, đầu tư mô phỏng, cấp máy, ép bài, lỗi trang. Danh sách ở cuối mục Phân quyền.
+- Mọi lần đổi đều ghi vào **Nhật ký**: ai đổi, trước và sau ra sao, lý do.
 
 ### Người chơi quên mật khẩu
 Lúc đăng ký, trang hiện **mã khôi phục** đúng một lần. Quên mật khẩu thì bấm **Tính năng**, **Đăng nhập**, **Quên mật khẩu**, gõ mã và mật khẩu mới. Tài khoản có từ trước chưa có mã: đăng nhập, vào **Tính năng**, **Mật khẩu và tài khoản**, gõ lại mật khẩu rồi bấm **Tạo mã khôi phục**. Mất cả mật khẩu lẫn mã thì bản thật chưa có cách lấy lại, nên hãy nhắc người chơi cũ tạo mã.
@@ -142,6 +153,13 @@ Bàn bị ép hiện chữ **BÀN ĐANG ÉP BÀI**. Để cả hai cửa sổ hi
 
 ### Giới thiệu, hoa hồng và đầu tư mô phỏng (chỉ DEV, bằng chip)
 Chạy `node dev.js`. Thành viên: http://localhost:8130/gioithieu.html và http://localhost:8130/dautu.html. Quản trị (đăng nhập ở admin.html trước): **Giới thiệu** và **Đầu tư mô phỏng** ở thanh bên. Cách tính và mức đang đặt: `docs/gioi-thieu-da-cap.md`. Bản LIVE không có hai mục này.
+
+Hai trang quản trị này **chỉ Chủ** mở và sửa được. Chỉ là chip chơi, không nối với nạp, rút hay tiền thật.
+- **Đầu tư mô phỏng:** mỗi gói chỉnh được giá, lãi (-50% đến 100% giá gói), số kỳ, số suất; tắt hoặc xóa gói. Đổi gói chỉ áp cho hợp đồng mua sau, hợp đồng đang chạy giữ điều kiện lúc mua. Đầu trang ghi tổng chip các gói còn có thể sinh ra: chip lời do máy chủ tự tạo, **số suất** là mức chặn.
+- **Giới thiệu:** chỉnh tỉ lệ từng tầng F1 đến F5, cấp bậc, mốc thưởng, trần. Bản mới áp cho cả ngày hôm nay (kể cả phần đã cược từ sáng) và các ngày sau; ngày đã qua giữ mức của ngày đó. Riêng mốc thưởng doanh số tính theo cả tháng.
+- **Trước khi lưu:** bấm **Xem trước chi phí**. Lệnh làm sinh thêm nhiều chip phải có người thứ hai duyệt, cộng chung mức 10 triệu trong 24 giờ với sự kiện và mã khuyến mãi. Gói tính suất còn lại × chip lời; mỗi lần nâng hoa hồng tính trần hệ thống × 30 ngày.
+- **Báo "Tải lại trang":** có người vừa sửa trước bạn, hoặc trang đang mở là bản cũ. Tải lại rồi sửa lại.
+- **Nâng cấp từ bản trước:** gói đang bán được đặt 1.000 suất, gói đang tắt không còn suất nên muốn bán lại phải tăng số suất. Gói có thể sinh quá nhiều chip thì tự tắt và báo ở mục Bảo vệ.
 
 ### Mã khuyến mãi theo đại lý (chỉ DEV)
 

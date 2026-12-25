@@ -837,7 +837,6 @@ Mật khẩu và tài khoản|Kontraseña i kuenta
 Mật khẩu hiện tại|Kontraseña aktual
 Mật khẩu mới|Kontraseña nobo
 Đổi mật khẩu|Kambia kontraseña
-Đổi xong, các máy khác sẽ bị đăng xuất.|E otro aparatonan lo sali for di e kuenta.
 Đã đổi mật khẩu.|Kontraseña a kambia.
 Gõ mật khẩu để xóa tài khoản|Skirbi bo kontraseña pa kita e kuenta
 Xóa là mất hết chip, điểm và tiến độ, không lấy lại được.|Tur chip, punto i progreso lo pèrdè i no por haña nan bèk.
@@ -1642,6 +1641,9 @@ Máy nghĩ nước bị gián đoạn. Ván vẫn giữ nguyên, thử lại sau
 Đang có quá nhiều ván cùng lúc. Đợi vài giây rồi thử lại.|Tin demasiado ronda na mes momentu. Warda un par di sekònde i purba atrobe.
 Máy đang nghĩ nước, đợi một chút.|E bòtnan ta pensa, warda un ratu.
 Máy chủ đang tắt.|E server ta serando.
+Không cần mã trong hình nữa. Bấm Tạo tài khoản nhé.|E kódigo den e imágen no ta nesesario mas. Primi Krea kuenta.
+Đổi xong, các máy khác sẽ bị đăng xuất và mã khôi phục cũ hết hiệu lực.|Despues di e kambio, e otro aparatonan ta sali for di e kuenta i e kódigo di rekuperashon bieu no ta bal mas.
+Đã đổi mật khẩu nên mã khôi phục cũ hết hiệu lực. Bấm Tạo mã khôi phục để lấy mã mới.|Bo a kambia bo password, pues e kódigo di rekuperashon bieu no ta bal mas. Primi Krea kódigo di rekuperashon pa haña un nobo.
 Máy|Bot
 Máy #|Bot #
 Máy # +#|Bot # +#

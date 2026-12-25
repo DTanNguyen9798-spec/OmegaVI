@@ -837,7 +837,6 @@ Mật khẩu và tài khoản|パスワードとアカウント
 Mật khẩu hiện tại|現在のパスワード
 Mật khẩu mới|新しいパスワード
 Đổi mật khẩu|パスワードを変更
-Đổi xong, các máy khác sẽ bị đăng xuất.|他の端末はログアウトされます。
 Đã đổi mật khẩu.|パスワードを変更しました。
 Gõ mật khẩu để xóa tài khoản|アカウントを削除するにはパスワードを入力
 Xóa là mất hết chip, điểm và tiến độ, không lấy lại được.|チップ・ポイント・進行状況はすべて失われ、元に戻せません。
@@ -1642,6 +1641,9 @@ Máy nghĩ nước bị gián đoạn. Ván vẫn giữ nguyên, thử lại sau
 Đang có quá nhiều ván cùng lúc. Đợi vài giây rồi thử lại.|同時に行われているゲームが多すぎます。数秒待ってからお試しください。
 Máy đang nghĩ nước, đợi một chút.|CPUが考え中です。少しお待ちください。
 Máy chủ đang tắt.|サーバーを停止しています。
+Không cần mã trong hình nữa. Bấm Tạo tài khoản nhé.|画像のコードは不要になりました。「アカウント作成」を押してください。
+Đổi xong, các máy khác sẽ bị đăng xuất và mã khôi phục cũ hết hiệu lực.|変更すると、ほかの端末はログアウトされ、古い復旧コードは無効になります。
+Đã đổi mật khẩu nên mã khôi phục cũ hết hiệu lực. Bấm Tạo mã khôi phục để lấy mã mới.|パスワードを変更したため、古い復旧コードは無効です。「復旧コードを作成」を押して新しいコードを取得してください。
 Máy|CPU
 Máy #|CPU#
 Máy # +#|CPU# +#

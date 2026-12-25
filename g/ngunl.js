@@ -837,7 +837,6 @@ Mật khẩu và tài khoản|Wachtwoord en account
 Mật khẩu hiện tại|Huidig wachtwoord
 Mật khẩu mới|Nieuw wachtwoord
 Đổi mật khẩu|Wachtwoord wijzigen
-Đổi xong, các máy khác sẽ bị đăng xuất.|Andere apparaten worden uitgelogd.
 Đã đổi mật khẩu.|Wachtwoord gewijzigd.
 Gõ mật khẩu để xóa tài khoản|Voer je wachtwoord in om het account te verwijderen
 Xóa là mất hết chip, điểm và tiến độ, không lấy lại được.|Alle chips, punten en voortgang gaan verloren. Dit kan niet ongedaan worden.
@@ -1642,6 +1641,9 @@ Máy nghĩ nước bị gián đoạn. Ván vẫn giữ nguyên, thử lại sau
 Đang có quá nhiều ván cùng lúc. Đợi vài giây rồi thử lại.|Te veel rondes tegelijk. Wacht een paar seconden en probeer het opnieuw.
 Máy đang nghĩ nước, đợi một chút.|De bots denken na, even wachten.
 Máy chủ đang tắt.|De server wordt afgesloten.
+Không cần mã trong hình nữa. Bấm Tạo tài khoản nhé.|De code uit de afbeelding is niet meer nodig. Tik op Account aanmaken.
+Đổi xong, các máy khác sẽ bị đăng xuất và mã khôi phục cũ hết hiệu lực.|Na de wijziging worden andere apparaten uitgelogd en werkt de oude herstelcode niet meer.
+Đã đổi mật khẩu nên mã khôi phục cũ hết hiệu lực. Bấm Tạo mã khôi phục để lấy mã mới.|Je wachtwoord is gewijzigd, dus de oude herstelcode werkt niet meer. Tik op Herstelcode maken voor een nieuwe.
 Máy|Bot
 Máy #|Bot #
 Máy # +#|Bot # +#

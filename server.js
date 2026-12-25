@@ -11,7 +11,7 @@ const http = require('node:http'), fs = require('node:fs'), path = require('node
 const crypto = require('node:crypto'), { promisify } = require('node:util'), { DatabaseSync } = require('node:sqlite');
 const { soi, giu } = require('./soi.js');
 const { taoLive } = require('./live.js'); // ban choi chung do may chu dieu khien
-const PT = require('./phongthu.js'), { TRANG, G, GIU_CHIP } = require('./tep-live.js'), SL = require('./saoluu.js'), CB = require('./canhbao.js'), { taoCaptcha, canhDangKy } = require('./captcha.js');
+const PT = require('./phongthu.js'), PQ = require('./phanquyen.js'), { TRANG, G, GIU_CHIP } = require('./tep-live.js'), SL = require('./saoluu.js'), CB = require('./canhbao.js'), { taoCaptcha, canhDangKy } = require('./captcha.js');
 const ROOT = __dirname, scrypt = promisify(crypto.scrypt);
 const DAY = 864e5, MAX = Number.MAX_SAFE_INTEGER; // co tro tra ca ty chip mot van
 
@@ -170,10 +170,8 @@ function taoHang(chay, { dongThoi, choToiDa = 25000 }) {
   };
 }
 // Chua lai it nhat mot luong phu (libuv co 4) cho doc tep va nen, va mot nhan cho vong lap chinh
-const BAM = taoHang(async ds => { const ra = []; for (const [chu, salt] of ds) ra.push(await scrypt(chu, salt, 32, { N: 32768, r: 8, p: 1, maxmem: 128 * 1024 * 1024 })); return ra; }, { dongThoi: Math.min(3, Math.max(2, require('node:os').availableParallelism() - 1)) });
-// ds: [[chu, muoi], ...] bam noi tiep trong MOT cho cua hang, nen dang ky (mat khau va ma khoi phuc) khong bi tu choi giua chung
-const hashNhieu = (ds, { lan = 'dn', mang = '', ...o } = {}) => BAM.them(lan, mang, [ds.map(([chu, salt]) => [chu.normalize('NFKC'), salt])], o);
-const hashPass = async (pass, salt, o) => (await hashNhieu([[pass, salt]], o))[0];
+const BAM = taoHang((pass, salt) => scrypt(pass, salt, 32, { N: 32768, r: 8, p: 1, maxmem: 128 * 1024 * 1024 }), { dongThoi: Math.min(3, Math.max(2, require('node:os').availableParallelism() - 1)) });
+const hashPass = async (pass, salt, { lan = 'dn', mang = '', ...o } = {}) => BAM.them(lan, mang, [pass.normalize('NFKC'), salt], o);
 const DUMMY = crypto.randomBytes(16);
 async function checkPass(pass, row, o) { // ten khong ton tai van bam mot lan de thoi gian tra loi nhu nhau
   const h = await hashPass(pass, row?.salt ?? DUMMY, o);
@@ -462,7 +460,7 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
     }],
   ];
   // Mot den hong thi chi den do bao, trang tong quan van mo duoc
-  const den = a => DEN.filter(([, duong]) => PT.duocLam(a.vai, duong)).map(([ma, , xem]) => { try { return { ma, ...xem(Date.now()) }; } catch (e) { console.error(e); return { ma, muc: 'vang', chu: 'Không đọc được số liệu này.' }; } });
+  const den = a => DEN.filter(([, duong]) => pt.duocLam(a.vai, duong)).map(([ma, , xem]) => { try { return { ma, ...xem(Date.now()) }; } catch (e) { console.error(e); return { ma, muc: 'vang', chu: 'Không đọc được số liệu này.' }; } });
 
   const pub = (max, fn) => ({ role: 'public', max, fn }), player = (max, fn) => ({ role: 'player', max, fn }), admin = fn => ({ role: 'admin', max: 8192, fn });
   const getPlayer = id => { const p = Number.isSafeInteger(id) && q('SELECT * FROM players WHERE id = ?').get(id); if (!p) throw new Err(404, 'Không có người chơi này'); return p; };
@@ -498,7 +496,7 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
         const dem = dev ? [[`rt:${PT.mang(c.ip)}`, LIM.trung, 3600000], [`rtn:${PT.mang(c.ip)}`, LIM.trungNgay, DAY]] : [];
         dem.forEach(a => lim.take(...a)); taken(); dem.forEach(([k]) => lim.refund(k));
         them.forEach(x => x.kiemMa?.(c));
-        const salt = crypto.randomBytes(16), kp = them.find(x => x.taoMa), maKp = kp.taoMa(), [hash, bamKp] = await hashNhieu([[pass, salt], [maKp.ma, maKp.salt]], bam);
+        const salt = crypto.randomBytes(16), hash = await hashPass(pass, salt, bam);
         return tx(() => {
           taken();
           // Qua khach da nhan thi khong nhan lai lan nua sau khi dang ky
@@ -510,7 +508,7 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
           for (const [pr, d] of Object.entries(w.claims)) q('INSERT INTO claims VALUES(?, ?, ?, ?)').run(id, ...(() => { const p = promos.find(x => skMoc(x).some(m => m.ma === pr)); return [p.id, p.type === 'daily' ? d : pr.slice(p.id.length)]; })(), d);
           // Vi cua khach nam o trinh duyet nen khong kiem duoc; mang theo nhieu thi ghi lai de quan tri xem
           if (w.chip >= 100000 || w.paid || w.locked) ghiNghi(store, id, [{ ma: 'dang_ky', nd: `Đăng ký mang theo ${w.chip.toLocaleString('vi-VN')} chip, ${w.paid + w.locked} điểm mua hoặc khóa, ${w.played} ván`, chip: w.chip }]);
-          countPlays(0, w); startSession(c, 'p', id); qt.moSo(id, w); pt.nguoiMoi(c); const kem = them.map(x => x.dangKy?.(c, id, maKp, bamKp)); // them co the gui kem vai muc (ma khoi phuc, hien mot lan)
+          countPlays(0, w); startSession(c, 'p', id); qt.moSo(id, w); pt.nguoiMoi(c); const kem = them.map(x => x.dangKy?.(c, id)); // them co the gui kem vai muc (ma khoi phuc, hien mot lan)
           return Object.assign(full(getPlayer(id)), ...kem);
         });
       } catch (e) { nha(); throw e; } // khong tao duoc tai khoan thi khong tinh vao so dem cua captcha
@@ -546,8 +544,8 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
       return { ver: putW(c.player, w), day: w.day, streak: w.streak, reward: 'point', amount: so };
     }),
 
-    'GET /api/admin/me': pub(0, c => { const a = adminOf(c); return { admin: a?.name ?? null, moiTruong: MOI, ...(a && { vai: a.vai, quyen: PT.quyenCua(a.vai), cai2: pt.thieu2(a) || undefined }) }; }),
-    'POST /api/admin/login': pub(4096, async c => { const a = await login(c, 'a'); audit(a.name, 'Đăng nhập', `Từ ${c.ip}`); quenQt.set(PT.mang(c.ip), Date.now()); return { admin: a.name, vai: a.vai, quyen: PT.quyenCua(a.vai), cai2: pt.thieu2(a) || undefined }; }),
+    'GET /api/admin/me': pub(0, c => { const a = adminOf(c); return { admin: a?.name ?? null, moiTruong: MOI, ...(a && { ...pt.choTrang(a.vai), cai2: pt.thieu2(a) || undefined }) }; }),
+    'POST /api/admin/login': pub(4096, async c => { const a = await login(c, 'a'); audit(a.name, 'Đăng nhập', `Từ ${c.ip}`); quenQt.set(PT.mang(c.ip), Date.now()); return { admin: a.name, ...pt.choTrang(a.vai), cai2: pt.thieu2(a) || undefined }; }),
     'POST /api/admin/logout': admin(c => { endSession(c, 'a'); audit(c.admin.name, 'Đăng xuất', ''); return {}; }),
     'GET /api/admin/config': admin(() => voiDau(cfg())),
     'POST /api/admin/promo': admin(c => {
@@ -665,8 +663,8 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
   const them = [], canhDk = canhDangKy({ lim, LIM, bao: pt.bao }), capLive = dev ? null : taoCaptcha({ lim, LIM, Err, pub, can: c => captcha && canhDk.can(c) });
   // Goi truoc khi noi ten con hay het. Tra ve ham nha cho khi dang ky khong thanh. LIVE dem ngay luc nay nen gui song song khong lot
   const hoiMa = c => { if (dev) return dev.kiemDangKy(c); const a = capLive.kiem(c), b = canhDk.giu(c); return () => { a(); b(); }; };
-  if (capLive) { Object.assign(routes, capLive.routes); them.push(require('./makhoiphuc.js').gan({ store, Err, player, pub, lim, playerOf, checkPass, cleanPass, hashNhieu, xepBam })); }
-  if (dev) for (const m of dev.them) them.push(m.gan({ store, Err, mine, putW, player, pub, admin, getPlayer, reason, lim, qt, cfg, them, playerOf, checkPass, cleanPass, hashPass, hashNhieu, xepBam, LIM, bao: pt.bao, canDuyet: LIM.canDuyet, daCong: pt.daCong, khiTuVao: pt.khiTuVao })); // khuyenmai.js doc cac phan truoc no qua them
+  if (capLive) { Object.assign(routes, capLive.routes); them.push(require('./makhoiphuc.js').gan({ store, Err, player, pub, lim, playerOf, checkPass, cleanPass, hashPass, xepBam, LIM })); }
+  if (dev) for (const m of dev.them) them.push(m.gan({ store, Err, mine, putW, player, pub, admin, getPlayer, reason, lim, qt, cfg, them, playerOf, checkPass, cleanPass, hashPass, xepBam, LIM, bao: pt.bao, canDuyet: LIM.canDuyet, daCong: pt.daCong, khiTuVao: pt.khiTuVao })); // khuyenmai.js doc cac phan truoc no qua them
   for (const x of them) Object.assign(routes, x.routes);
 
   // --- HTTP ---
@@ -750,7 +748,7 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
       if (r.role === 'player') lim.take(`u:${c.player.id}`, LIM.nguoi, 60000);
       if (r.role === 'admin' && !(c.admin = adminOf(c))) throw new Err(401, 'Hãy đăng nhập quản trị.');
       if (!['public', 'player', 'admin'].includes(r.role)) throw new Err(403, 'Không có quyền');
-      const duong = `${req.method} ${p}`; if (r.role === 'admin') pt.truoc(c, duong, r.vai);
+      const duong = `${req.method} ${p}`; if (r.role === 'admin') pt.truoc(c, duong);
       const ra = r.fn(c); if (r.role === 'admin') pt.sau(c, duong, ra, r);
       return ra;
     };
@@ -781,7 +779,7 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
   });
   // Goi thang listen('0.0.0.0') voi ban DEV cung bi dong lai
   if (dev) server.on('listening', () => { const d = server.address()?.address; if (!PT.tuMayNay(d)) { server.close(); server.emit('error', new Err(403, `Bản DEV chỉ được nghe trên máy này (127.0.0.1), không được mở ra ${d}.`)); } });
-  return { ...store, server, routes, maCaptcha: id => capLive?._ma(id), phatNoHu, qt, casino, pt, nghi, close: async () => { await nghi?.dong(); if (store.soCai) await store.soCai.dong(); pt.dong(); casino.dong(); them.forEach(x => x.dong()); await qt.dong(); return new Promise(r => { server.close(() => { store.db.close(); r(); }); server.closeAllConnections(); }); } };
+  return { ...store, server, routes, captcha: capLive, maCaptcha: id => capLive?._ma(id), phatNoHu, qt, casino, pt, nghi, close: async () => { await Promise.all([nghi?.dong(), capLive?.dong(), dev?.dong?.()]); if (store.soCai) await store.soCai.dong(); pt.dong(); casino.dong(); them.forEach(x => x.dong()); await qt.dong(); return new Promise(r => { server.close(() => { store.db.close(); r(); }); server.closeAllConnections(); }); } };
 }
 
 // ---- Dong lenh ----
@@ -832,12 +830,13 @@ async function main([cmd, ...args]) {
     return console.log(nk.hong === null ? `Nhật ký ${nk.so} dòng, liền mạch. Dấu cuối: ${nk.cuoi}\nChép dấu này ra giấy hoặc chỗ khác để sau này đối chiếu.` : `NHẬT KÝ BỊ ĐỨT ở dòng #${nk.hong}: có người sửa thẳng cơ sở dữ liệu, hoặc sai tệp khóa.`);
   }
   if (cmd === '--vai-tro' || cmd === '--tat-2lop') { // ai chay duoc lenh tren may chu thi da co moi quyen; van ghi nhat ky
-    const vaiMoi = args[1], doi = cmd === '--vai-tro'; if (args.length !== (doi ? 2 : 1) || (doi && !Object.hasOwn(PT.VAI, vaiMoi))) throw new Err(400, `Dùng: node server.js --vai-tro <tên> <${Object.keys(PT.VAI).join('|')}> hoặc --tat-2lop <tên>`);
+    const vaiMoi = args[1], doi = cmd === '--vai-tro'; cach = `Dùng: node server.js --vai-tro <tên> <${Object.keys(PT.VAI).join('|')}, hoặc tên vai trò tự tạo> hoặc --tat-2lop <tên>`; if (args.length !== (doi ? 2 : 1)) throw new Err(400, cach);
     await create({ dir, giuChip: ch.giuChip }).close(); // tao du cot va bang neu day la co so du lieu cu
     const s = openDb(dir);
     try {
       const a = s.q('SELECT * FROM admins WHERE key = ?').get(args[0].normalize('NFKC').trim().toLowerCase()); if (!a) throw new Err(404, 'Không có quản trị này.');
-      s.tx(() => { if (doi) s.q('UPDATE admins SET vai = ? WHERE id = ?').run(vaiMoi, a.id); else s.q('DELETE FROM admin_2lop WHERE aid = ?').run(a.id); s.q("DELETE FROM sessions WHERE kind = 'a' AND uid = ?").run(a.id); s.audit('(dòng lệnh)', doi ? 'Đổi vai trò quản trị' : 'Tắt xác thực hai lớp', `${a.name}${doi ? `: ${PT.VAI[vaiMoi]}` : ''}`); });
+      const vai = doi && PQ.timVai(s.q, vaiMoi); if (doi && !vai) throw new Err(400, `Không có vai trò này. ${cach}`);
+      s.tx(() => { if (doi) s.q('UPDATE admins SET vai = ? WHERE id = ?').run(vai, a.id); else s.q('DELETE FROM admin_2lop WHERE aid = ?').run(a.id); s.q("DELETE FROM sessions WHERE kind = 'a' AND uid = ?").run(a.id); s.audit('(dòng lệnh)', doi ? 'Đổi vai trò quản trị' : 'Tắt xác thực hai lớp', `${a.name}${doi ? `: ${PQ.tenVai(s.q, a.vai) ?? 'không rõ'} → ${PQ.tenVai(s.q, vai)}` : ''}`); });
     } finally { s.db.close(); }
     return console.log('Xong. Các phiên của người này đã bị đăng xuất.');
   }

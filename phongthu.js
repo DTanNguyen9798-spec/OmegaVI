@@ -1,6 +1,6 @@
 // Lop phong thu cua may chu: khoa bi mat, nhat ky noi chuoi, xac thuc hai lop (TOTP), vai tro quan tri, canh bao bat thuong,
 // doi mat khau va xoa tai khoan. server.js goi. Giai thich cho nguoi khong lap trinh: docs/phong-thu.md
-const crypto = require('node:crypto'), fs = require('node:fs'), path = require('node:path');
+const crypto = require('node:crypto'), fs = require('node:fs'), path = require('node:path'), PQ = require('./phanquyen.js');
 
 // ---- Khoa bi mat: nam canh co so du lieu nhung KHONG nam trong ban sao luu .db, nen lo ban sao luu thi khong lo khoa hai lop ----
 const TEP_KHOA = 'khoa-bi-mat';
@@ -57,22 +57,10 @@ function khopTotp(bi, ma, truoc = 0, t = Date.now()) {
 const goi = (khoa, b) => { const iv = crypto.randomBytes(12), c = crypto.createCipheriv('aes-256-gcm', khoa, iv), d = Buffer.concat([c.update(b), c.final()]); return Buffer.concat([iv, c.getAuthTag(), d]); };
 const mo = (khoa, x) => { x = Buffer.from(x); const c = crypto.createDecipheriv('aes-256-gcm', khoa, x.subarray(0, 12)); c.setAuthTag(x.subarray(12, 28)); return Buffer.concat([c.update(x.subarray(28)), c.final()]); };
 
-// ---- Vai tro. Duong nao khong co ten o day thi CHI chu lam duoc: quen khai thi khoa, khong ho ----
-const VAI = { chu: 'Chủ', quanly: 'Quản lý', ketoan: 'Kế toán', hotro: 'Hỗ trợ' };
-const AI_CUNG = ['GET pt', 'POST 2lop/tao', 'POST 2lop/bat', 'POST 2lop/tat', 'POST matkhau', 'POST logout'];
-const XEM = ['GET overview', 'GET players', 'GET player', 'GET qt/nguoi', 'GET qt/chitiet', 'GET nghivan'];
-const TIEN = ['GET plays', 'GET audit', 'GET qt/bc', 'GET qt/baocao', 'GET qt/baocao/nguoi', 'GET qt/baocao/csv', 'GET qt/sukien', 'GET qt/sukien/nhan', 'GET qt/qc', 'GET qt/mon', 'GET qt/tile', 'GET qt/sanh', 'GET qt/phao', 'GET qt/them', 'GET qt/may'];
-// Ho tro, cua hang mo phong, phat chip: duong chi co o ban DEV. Doi goi chip (POST ch/goi) chi Chu
-const HT = ['GET ht', 'GET ht/phieu', 'GET ht/mau', 'GET ht/baocao', 'POST ht/traloi', 'POST ht/sua'];
-const PHAT_XEM = ['GET phat', 'GET phat/bc', 'POST phat/uoc'];
-const QUYEN = {
-  hotro: new Set([...AI_CUNG, ...XEM, 'POST player/lock', ...HT, 'GET ch', 'POST ch/khoa']), // cuahang.js: Ho tro chi khoa mua, khong mo
-  ketoan: new Set([...AI_CUNG, ...XEM, ...TIEN, 'POST qt/phi', 'POST qt/phi/xoa', 'GET ch', ...PHAT_XEM]),
-  quanly: new Set([...AI_CUNG, ...XEM, ...TIEN, ...HT, 'POST ht/mau', 'POST ht/phieumau', 'GET ch', 'POST ch/khoa', 'POST ch/cho', 'POST ch/hoan', ...PHAT_XEM, 'POST phat', 'POST phat/huy', 'POST pt/duyet', 'GET config', 'POST player/lock', 'POST player/adjust', 'POST qt/chinh', 'POST qt/chuyen', 'POST promo', 'POST promo/order', 'POST promo/delete', 'POST game', 'POST feature', 'POST qt/mon', 'POST qt/qc', 'POST qt/qc/hinh', 'POST qt/may/bat', 'POST qt/may/cap', 'POST pt/xem']),
-};
-const XEM_HO_SO = 'Xem hồ sơ người chơi';
-const duocLam = (vai, duong) => vai === 'chu' || !!QUYEN[vai]?.has(duong.replace('/api/admin/', ''));
-const quyenCua = vai => vai === 'chu' ? undefined : [...QUYEN[vai] ?? []]; // gui cho trang quan tri de an nut; quyen that van kiem o truoc()
+// ---- Vai tro va quyen: bang o phanquyen.js. Hai ham duoi chi noi ve quyen MAC DINH cua vai co san o ban LIVE; quyen that (Chu sua duoc) hoi pt.duocLam ----
+const VAI = PQ.VAI, GOC = PQ.bang(false), XEM_HO_SO = 'Xem hồ sơ người chơi';
+const duocLam = (vai, duong) => vai === 'chu' || GOC.mo(GOC.goc(vai), duong);
+const quyenCua = vai => vai === 'chu' ? undefined : GOC.cacDuong(GOC.goc(vai));
 // Chua cai hai lop ma ban nay bat buoc: chi mo dung nhung duong can de cai
 const KHI_CHUA_2LOP = new Set(['GET pt', 'POST 2lop/tao', 'POST 2lop/bat', 'POST matkhau', 'POST logout']);
 
@@ -106,12 +94,13 @@ function phatThem(p, cu, daNhan, quay, ap = x => x) {
 }
 
 function gan({ store, Err, lim, LIM, pub, admin, day, playerOf, getPlayer, reason, checkPass, cleanName, cleanPass, hashPass, adminOf, xepBam, startSession, endSession, can2Lop, inRa = false, guiNgoai = null, blank, qt, duyet = false, layDuong, chanXoa = () => {} }) {
-  const { db, q, tx, audit, khoa } = store, bad = (m, st = 400, x) => { throw new Err(st, m, x); }, vi = n => n.toLocaleString('vi-VN'), cho = new Map();
+  const { db, q, tx, audit, khoa } = store, B = PQ.bang(duyet), coQuyen = (vai, duong, body) => B.duocLam(q, vai, duong, body), tenVai = vai => PQ.tenVai(q, vai) ?? 'không rõ', bad = (m, st = 400, x) => { throw new Err(st, m, x); }, vi = n => n.toLocaleString('vi-VN'), cho = new Map();
   tx(() => {
     if (!q("SELECT 1 FROM pragma_table_info('admins') WHERE name = 'vai'").get()) db.exec("ALTER TABLE admins ADD COLUMN vai TEXT NOT NULL DEFAULT 'chu'");
     db.exec(`CREATE TABLE IF NOT EXISTS admin_2lop(aid INTEGER PRIMARY KEY, bi BLOB NOT NULL, buoc INTEGER NOT NULL, du TEXT NOT NULL, luc INTEGER NOT NULL);
       CREATE TABLE IF NOT EXISTS pt_chip(ai TEXT NOT NULL, day TEXT NOT NULL, so INTEGER NOT NULL, PRIMARY KEY(ai, day)) WITHOUT ROWID;
       CREATE TABLE IF NOT EXISTS canh_bao(id INTEGER PRIMARY KEY AUTOINCREMENT, khoa TEXT NOT NULL UNIQUE, luc INTEGER NOT NULL, nang INTEGER NOT NULL, nd TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 1, xem TEXT);`);
+    PQ.taoBang(db);
     if (duyet) moSo24(); // DEV
     if (duyet) db.exec(`CREATE TABLE IF NOT EXISTS pt_duyet(id INTEGER PRIMARY KEY AUTOINCREMENT, luc INTEGER NOT NULL, aid INTEGER NOT NULL, ai TEXT NOT NULL, duong TEXT NOT NULL, body TEXT NOT NULL, mota TEXT NOT NULL, tt TEXT NOT NULL DEFAULT 'cho', ai2 TEXT, luc2 INTEGER, n INTEGER);`);
     if (duyet) for (const k of ['n', 'tong']) if (!q("SELECT 1 FROM pragma_table_info('pt_duyet') WHERE name = ?").get(k)) db.exec(`ALTER TABLE pt_duyet ADD COLUMN ${k} INTEGER`); // tong: su kien con co the phat tong cong bao nhieu theo lenh da xin
@@ -171,8 +160,9 @@ function gan({ store, Err, lim, LIM, pub, admin, day, playerOf, getPlayer, reaso
 
   // ---- Quyen: goi trong ham dieu phoi, truoc va sau khi chay lenh ----
   const thieu2 = a => can2Lop && !co2(a.id);
-  function truoc(c, duong, vai) { // vai: vai tro ma chinh duong do khai them (chi phan them cua DEV dung)
-    if (!duocLam(c.admin.vai, duong) && !vai?.includes(c.admin.vai)) bad(`Vai trò ${VAI[c.admin.vai] ?? 'này'} không có quyền làm việc này.`, 403);
+  const ganCo = a => { a.co = duong => coQuyen(a.vai, duong); return a; }; // cho phan them cua DEV hoi quyen: c.admin.co('POST nr/cong')
+  function truoc(c, duong) {
+    ganCo(c.admin); if (!coQuyen(c.admin.vai, duong, c.body ?? {})) bad(`Vai trò ${PQ.tenVai(q, c.admin.vai) ?? 'này'} không có quyền làm việc này.`, 403);
     if (thieu2(c.admin) && !KHI_CHUA_2LOP.has(duong.replace('/api/admin/', ''))) bad('Cần bật xác thực hai lớp trước: vào mục Bảo vệ.', 403, { cai2: true });
   }
   const DEM = { // so chip, diem mot lenh vua dong toi
@@ -242,7 +232,7 @@ function gan({ store, Err, lim, LIM, pub, admin, day, playerOf, getPlayer, reaso
   }
   const suKienCua = (c, r) => { const p = c.body.promo.id ? r.promos.find(x => x.id === c.body.promo.id) : r.promos[0]; return qt.phat.apCao?.(p) ?? p; }; // su kien moi nam dau danh sach
   // Bao nhieu nguoi khac duyet duoc lenh nay
-  const nguoiDuyet = (aid, duong) => q('SELECT id, vai FROM admins WHERE id <> ?').all(aid).filter(a => duocLam(a.vai, 'POST pt/duyet') && duocDuong(a.vai, duong)).length;
+  const nguoiDuyet = (aid, duong) => q('SELECT id, vai FROM admins WHERE id <> ?').all(aid).filter(a => coQuyen(a.vai, 'POST pt/duyet') && coQuyen(a.vai, duong)).length;
   function xinDuyet(c, { duong, n, tong, viec, don, ct }) {
     // Sua mon: nho mon dang ra sao luc xin. Tu do toi luc duyet ma ai sua hay tat mon thi lenh cu khong duoc de len
     if (duong.endsWith('/qt/mon') && c.body.mon.id != null) c.body.mon.cu ??= qt.dauMon(c.body.mon.id);
@@ -258,17 +248,16 @@ function gan({ store, Err, lim, LIM, pub, admin, day, playerOf, getPlayer, reaso
     }
     return { id, coNguoi: nguoiDuyet(a.id, duong) > 0 };
   }
-  const duocDuong = (vai, duong) => duocLam(vai, duong) || !!layDuong(duong)?.vai?.includes(vai);
   function xuLy(c) {
     const { id, ok } = c.body, x = Number.isSafeInteger(id) && typeof ok === 'boolean' && q("SELECT * FROM pt_duyet WHERE id = ? AND tt = 'cho' AND luc > ?").get(id, Date.now() - HAN_DUYET);
     if (!x) bad('Lệnh này không còn chờ duyệt.');
     if (ok && x.aid === c.admin.id) bad('Phải là người khác duyệt, không tự duyệt lệnh của mình.', 403);
-    if (!duocDuong(c.admin.vai, x.duong)) bad('Bạn không có quyền làm lệnh này nên không duyệt được.', 403);
+    const body = JSON.parse(x.body); if (!coQuyen(c.admin.vai, x.duong, body)) bad('Bạn không có quyền làm lệnh này nên không duyệt được.', 403);
     if (ok) {
       const a = q('SELECT id, name, vai FROM admins WHERE id = ?').get(x.aid);
-      if (!a || !duocDuong(a.vai, x.duong) || thieu2(a)) bad('Người xin không còn quyền làm lệnh này.', 403);
+      if (!a || !coQuyen(a.vai, x.duong, body) || thieu2(a)) bad('Người xin không còn quyền làm lệnh này.', 403);
       if (x.n === null) bad('Lệnh này xin từ bản cũ, chưa ghi số chip hay điểm đã xin nên không duyệt được. Hãy từ chối và nhờ người xin gửi lại.', 409);
-      const goc = { ...c, admin: a, body: JSON.parse(x.body), daDuyet: true }; // chay dung lenh da luu, ten nguoi xin, han muc cua nguoi xin
+      const goc = { ...c, admin: ganCo(a), body, daDuyet: true }; // chay dung lenh da luu, ten nguoi xin, han muc cua nguoi xin
       const d = layDuong(x.duong), r = d.fn(goc), tinh = tinhCong(x.duong, d.lenh);
       if (r?.trung) bad('Lệnh này đã được áp dụng trước đó rồi, không áp dụng lại. Hãy từ chối lệnh chờ này.', 409);
       // "Dat dung so" hay "cap cho may het chip" tinh theo luc chay: nguoi duyet chi dong y voi so da ghi
@@ -284,9 +273,10 @@ function gan({ store, Err, lim, LIM, pub, admin, day, playerOf, getPlayer, reaso
   function soiNguoiDuyet(a, x) {
     if (q("SELECT 1 FROM audit WHERE at > ? AND (action IN ('Tạo quản trị', 'Đặt lại mật khẩu quản trị') AND detail = ? OR action = 'Đổi vai trò quản trị' AND substr(detail, 1, ?) = ?)").get(Date.now() - 864e5, a.name, a.name.length + 1, `${a.name}:`))
       bao(`duyet_moi:${x.id}`, true, `${a.name} duyệt lệnh #${x.id} của ${x.ai}, nhưng tài khoản ${a.name} vừa được tạo, đặt lại mật khẩu hoặc đổi vai trò trong 24 giờ qua. Kiểm tra có phải cùng một người không.`);
+    else if (pq.vuaSua(a.vai)) bao(`duyet_moi:${x.id}`, true, `${a.name} duyệt lệnh #${x.id} của ${x.ai}, nhưng quyền của vai trò ${tenVai(a.vai)} vừa bị sửa trong 24 giờ qua. Kiểm tra có phải cùng một người không.`);
   }
   const dsCho = a => q("SELECT id, luc, aid, ai, duong, mota FROM pt_duyet WHERE tt = 'cho' AND luc > ? ORDER BY id DESC LIMIT 100").all(Date.now() - HAN_DUYET)
-    .filter(x => x.aid === a.id || duocLam(a.vai, 'POST pt/duyet') && duocDuong(a.vai, x.duong)).map(({ aid, duong, ...x }) => ({ ...x, cuaToi: aid === a.id }));
+    .filter(x => x.aid === a.id || coQuyen(a.vai, 'POST pt/duyet') && coQuyen(a.vai, x.duong)).map(({ aid, duong, ...x }) => ({ ...x, cuaToi: aid === a.id }));
 
   // ---- Duong goi ----
   const layAdmin = ten => (typeof ten === 'string' && q('SELECT * FROM admins WHERE key = ?').get(ten.normalize('NFKC').trim().toLowerCase())) || bad('Không có quản trị này.', 404);
@@ -320,28 +310,30 @@ function gan({ store, Err, lim, LIM, pub, admin, day, playerOf, getPlayer, reaso
     if (coBang('kp_yc')) for (const b of ['kp_yc', 'kp_ma', 'kp_khoa']) q(`DELETE FROM ${b} WHERE pid = ?`).run(p.id); // mo ta trong yeu cau la chu cua nguoi choi
     audit('(người chơi)', 'Tự xóa tài khoản', `#${p.id}`);
   }
+  const pq = B.gan({ q, audit, admin, reason, bad, bao }), coVai = vai => typeof vai === 'string' && Object.hasOwn(PQ.cacVai(q), vai);
   const routes = {
+    ...pq.routes,
     // Doi mat khau: moi may khac bi dang xuat. Cong khai vi phai bam mat khau ngoai giao dich; tu kiem phien o cuaToi
     'POST /api/matkhau': pub(4096, async c => doiMk(c, 'p', 'players', cuaToi(c), 8)),
     'POST /api/xoataikhoan': pub(4096, async c => { const p = await dungMk(c, 'players', cuaToi(c).id, c.body.pass, `mkp:${c.body.uid}`); tx(() => xoaTk(getPlayer(p.id))); endSession(c, 'p'); return {}; }),
     'POST /api/thoathet': pub(1024, c => { const p = cuaToi(c); q("DELETE FROM sessions WHERE kind = 'p' AND uid = ?").run(p.id); startSession(c, 'p', p.id); return {}; }),
 
     'GET /api/admin/pt': admin(c => {
-      const chu = c.admin.vai === 'chu' && !thieu2(c.admin), rong = duocLam(c.admin.vai, 'POST pt/xem') && !thieu2(c.admin);
-      return { toi: { ten: c.admin.name, vai: c.admin.vai, hai: co2(c.admin.id) }, ep: can2Lop, vai: VAI, hanMuc: LIM.hanMuc,
+      const chu = c.admin.vai === 'chu' && !thieu2(c.admin), rong = coQuyen(c.admin.vai, 'POST pt/xem') && !thieu2(c.admin);
+      return { toi: { ten: c.admin.name, vai: c.admin.vai, tenVai: tenVai(c.admin.vai), hai: co2(c.admin.id) }, ep: can2Lop, vai: chu ? PQ.cacVai(q) : VAI, hanMuc: LIM.hanMuc,
         nguoi: chu ? q("SELECT a.name ten, a.vai, (SELECT COUNT(*) FROM admin_2lop h WHERE h.aid = a.id) hai, (SELECT COUNT(*) FROM sessions s WHERE s.kind = 'a' AND s.uid = a.id AND s.expires > ?) phien FROM admins a ORDER BY a.id").all(Date.now()) : null,
-        canhBao: rong ? q('SELECT id, luc, nang, nd, n, xem FROM canh_bao ORDER BY xem IS NOT NULL, luc DESC, id DESC LIMIT 100').all() : null, nhatKy: chu ? store.kiemNhatKy() : null, ...(duyet && !thieu2(c.admin) && { cho: dsCho(c.admin), nguong: LIM.canDuyet, motMinh: duocLam(c.admin.vai, 'POST pt/duyet') && !nguoiDuyet(c.admin.id, 'POST pt/duyet') }) };
+        canhBao: rong ? q('SELECT id, luc, nang, nd, n, xem FROM canh_bao ORDER BY xem IS NOT NULL, luc DESC, id DESC LIMIT 100').all() : null, nhatKy: chu ? store.kiemNhatKy() : null, ...(duyet && !thieu2(c.admin) && { cho: dsCho(c.admin), nguong: LIM.canDuyet, motMinh: coQuyen(c.admin.vai, 'POST pt/duyet') && !nguoiDuyet(c.admin.id, 'POST pt/duyet') }) };
     }),
     'POST /api/admin/pt/xem': admin(c => { if (!Number.isSafeInteger(c.body.id)) bad('Dữ liệu không hợp lệ'); q('UPDATE canh_bao SET xem = ? WHERE id = ? AND xem IS NULL').run(c.admin.name, c.body.id); return {}; }),
     'POST /api/admin/pt/vai': admin(c => {
-      const a = layAdmin(c.body.ten), { vai } = c.body, r = reason(c); if (typeof vai !== 'string' || !Object.hasOwn(VAI, vai)) bad('Không có vai trò này.');
+      const a = layAdmin(c.body.ten), { vai } = c.body, r = reason(c); if (!coVai(vai)) bad('Không có vai trò này.');
       if (a.vai === 'chu' && vai !== 'chu' && q("SELECT COUNT(*) n FROM admins WHERE vai = 'chu'").get().n < 2) bad('Phải còn ít nhất một Chủ.');
-      q('UPDATE admins SET vai = ? WHERE id = ?').run(vai, a.id); audit(c.admin.name, 'Đổi vai trò quản trị', `${a.name}: ${VAI[a.vai]} → ${VAI[vai]}. Lý do: ${r}`); return {};
+      q('UPDATE admins SET vai = ? WHERE id = ?').run(vai, a.id); audit(c.admin.name, 'Đổi vai trò quản trị', `${a.name}: ${tenVai(a.vai)} → ${tenVai(vai)}. Lý do: ${r}`); return {};
     }),
-    // Tao tai khoan quan tri moi: khong co ten trong QUYEN nen chi Chu goi duoc. Hoi lai mat khau cua Chu de phien bo quen khong de ra duoc tai khoan.
+    // Tao tai khoan quan tri moi: nam trong CHI_CHU cua phanquyen.js nen chi Chu goi duoc. Hoi lai mat khau cua Chu de phien bo quen khong de ra duoc tai khoan.
     // Ten da co thi tu choi: trang nay khong dat lai mat khau cua ai
     'POST /api/admin/pt/tao': admin(async c => {
-      const { vai } = c.body; if (typeof vai !== 'string' || !Object.hasOwn(VAI, vai)) bad('Không có vai trò này.');
+      const { vai } = c.body; if (!coVai(vai)) bad('Không có vai trò này.');
       const ten = cleanName(c.body.ten), key = ten.toLowerCase(), pass = cleanPass(c.body.pass, 10); if (matKhauYeu(pass, ten)) bad('Mật khẩu này quá dễ đoán. Chọn câu dài hơn.');
       const chu = await dungMk(c, 'admins', c.admin.id, c.body.cua, `mka:${c.admin.id}`);
       kiem2(chu, c.body.ma); // Chu da bat hai lop thi phai co ma: khong co dien thoai thi khong de ra duoc tai khoan
@@ -349,10 +341,11 @@ function gan({ store, Err, lim, LIM, pub, admin, day, playerOf, getPlayer, reaso
       tx(() => {
         // Trong luc bam, Chu co the vua doi mat khau, bi doi vai hay bi dang xuat: dung phien dang goi phai con song
         const n = adminOf(c); if (n?.id !== chu.id || n.vai !== 'chu' || Buffer.compare(q('SELECT hash FROM admins WHERE id = ?').get(chu.id).hash, chu.hash)) bad('Tài khoản vừa thay đổi, thử lại.', 409);
+        if (!coVai(vai)) bad('Vai trò này vừa bị xóa.', 409);
         if (q('SELECT 1 FROM admins WHERE key = ?').get(key)) bad('Tên quản trị này đã có.', 409);
         q('INSERT INTO admins(name, key, salt, hash, vai) VALUES(?, ?, ?, ?, ?)').run(ten, key, salt, hash, vai);
         audit(chu.name, 'Tạo quản trị', ten); // chi tiet dung bang ten: soiNguoiDuyet do theo do
-        bao(`tao_qt:${key}`, true, `${chu.name} vừa tạo tài khoản quản trị ${ten}, vai trò ${VAI[vai]}.`);
+        bao(`tao_qt:${key}`, true, `${chu.name} vừa tạo tài khoản quản trị ${ten}, vai trò ${tenVai(vai)}.`);
       });
       return {};
     }),
@@ -376,6 +369,6 @@ function gan({ store, Err, lim, LIM, pub, admin, day, playerOf, getPlayer, reaso
     'POST /api/admin/matkhau': admin(async c => doiMk(c, 'a', 'admins', c.admin, 10)),
   };
   if (duyet) routes['POST /api/admin/pt/duyet'] = admin(xuLy);
-  return { routes, xinDuyet, daCong, khiTuVao: fn => { tuVao = fn; }, bao, quet, nguoiSai, nguoiMoi, kiem2, sauDangNhap, saiQuanTri, truoc, sau, thieu2, dong: () => clearInterval(hen) };
+  return { routes, xinDuyet, daCong, khiTuVao: fn => { tuVao = fn; }, bao, quet, nguoiSai, nguoiMoi, kiem2, sauDangNhap, saiQuanTri, truoc, sau, thieu2, duocLam: coQuyen, choTrang: vai => ({ vai, tenVai: tenVai(vai), quyen: B.quyenCua(q, vai), ...(duyet && { lienKet: B.lienKet(q, vai) }) }), dong: () => clearInterval(hen) };
 }
 module.exports = { gan, phatThem, dauSk, noiNhatKy, layKhoa, TEP_KHOA, VAI, XEM_HO_SO, duocLam, quyenCua, maTotp, khopTotp, b32, buocNay, mang, matKhauYeu, tenGia, devBiMo, tuMayNay };

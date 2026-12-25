@@ -18,8 +18,10 @@ async function api(path, body) {
   if (r.ok) return d;
   if (r.status === 401 && path !== 'login') gate(d.error);
   if (d.cai2) { page = 'baove'; render(); }
+  else if (r.status === 403 && path !== 'me') lamMoiQuyen(); // Chu vua doi quyen cua minh: an lai nut, muc cho dung
   throw Object.assign(new Error(d.error), { can2: d.can2 });
 }
+async function lamMoiQuyen() { const cu = page, r = await api('me').catch(() => null); if (r?.admin) { window.vaoQuanTri?.(r); if (page !== cu) render(); } }
 function gate(msg = '') { // ve form dang nhap, xoa sach du lieu dang hien
   turn++;
   document.querySelectorAll('dialog[open]').forEach(d => d.close());

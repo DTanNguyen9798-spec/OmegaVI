@@ -52,7 +52,7 @@ test('chống lộ tài khoản: tên không có, tên bị khóa, mã sai trả
 });
 
 test('tấn công: mã của người khác, trang lạ, dò nhiều tên, mã cũ sau khi đổi mật khẩu', async t => {
-  const { khach, tk, goc } = await mo(t), a = await tk(), b = await tk('ke_gian');
+  const { khach, tk, goc } = await mo(t, taoDev, { limits: { kpMang: 30 } }), a = await tk(), b = await tk('ke_gian');
   assert.equal((await khach().post('kp/dat', { name: 'nan_nhan', ma: b.ma, moi: MOI })).status, 400);
   assert.equal((await khach().post('kp/dat', { name: 'nan_nhan', ma: a.ma, moi: MOI }, 'http://trang-la.example')).status, 403);
   for (const ma of [undefined, 12345, ['x'], { length: 20 }, "' OR 1=1 --"]) assert.equal((await khach().post('kp/dat', { name: 'ke_gian', ma, moi: MOI })).status, 400);
@@ -289,11 +289,11 @@ test('LIVE không có yêu cầu hỗ trợ và số điện thoại', async t =
 });
 for (const giuChip of [false, true]) {
   const ten = `LIVE ${giuChip ? 'máy chủ' : 'trình duyệt'} giữ chip`;
-  test(`${ten}: mã lưu dạng băm scrypt, đặt lại xong thoát mọi phiên, ghi nhật ký, giữ nguyên ví, dùng hai lần không được`, async t => {
+  test(`${ten}: mã chỉ lưu dạng băm có muối, đặt lại xong thoát mọi phiên, ghi nhật ký, giữ nguyên ví, dùng hai lần không được`, async t => {
     const { app, khach, tk } = await moLive(t, giuChip), { k, ma, id } = await tk(), k2 = khach(), la = khach();
     assert.equal(await vao(k2, 'nan_nhan', PASS), 200);
-    const { bam } = app.q('SELECT bam FROM kp_ma WHERE pid = ?').get(id), [salt, hash] = bam.split('.'), tho = ma.replaceAll('-', '');
-    assert.equal(require('node:crypto').scryptSync(tho, Buffer.from(salt, 'hex'), 32, { N: 32768, r: 8, p: 1, maxmem: 128 * 1024 * 1024 }).toString('hex'), hash); assert.ok(!bam.includes(tho));
+    const { bam } = app.q('SELECT bam FROM kp_ma WHERE pid = ?').get(id), [kieu, salt, hash] = bam.split('.'), tho = ma.replaceAll('-', '');
+    assert.equal(kieu, 'sha'); assert.equal(salt.length, 32); assert.equal(require('node:crypto').createHash('sha256').update(salt + tho).digest('hex'), hash); assert.ok(!bam.includes(tho));
     const vi = app.q('SELECT w FROM players WHERE id = ?').get(id).w, r = await la.post('kp/dat', { name: ' Nan_Nhan ', ma: tho.toLowerCase(), moi: MOI });
     assert.equal(r.status, 200); assert.equal(app.q('SELECT w FROM players WHERE id = ?').get(id).w, vi);
     for (const x of [k, k2]) assert.equal((await x.get('kp/toi')).status, 401);
@@ -325,7 +325,7 @@ for (const giuChip of [false, true]) {
   });
 }
 test('LIVE dò mã: tên không có, bị khóa, chưa có mã, mã sai đều trả lời y hệt; giới hạn theo mạng và tên, gửi song song không lách được', async t => {
-  const { app, khach, tk } = await moLive(t, false), { ma } = await tk(); await tk('bi_khoa'); app.q("UPDATE players SET locked = 1 WHERE key = 'bi_khoa'").run();
+  const { app, khach, tk } = await moLive(t, false, { limits: { register: 100, kpMang: 30 } }), { ma } = await tk(); await tk('bi_khoa'); app.q("UPDATE players SET locked = 1 WHERE key = 'bi_khoa'").run();
   const c = await tk('chua_ma'); app.q('DELETE FROM kp_ma WHERE pid = ?').run(c.id);
   const thu = async name => (await Promise.all(Array.from({ length: 7 }, () => khach().post('kp/dat', { name, ma: 'A'.repeat(20), moi: MOI })))).map(r => `${r.status} ${r.json.error.replace(/\d+ phút/, 'N phút')}`).sort();
   const co = await thu('nan_nhan'); assert.deepEqual(co.map(x => x.slice(0, 3)), ['400', '400', '400', '400', '400', '429', '429']);
@@ -333,7 +333,7 @@ test('LIVE dò mã: tên không có, bị khóa, chưa có mã, mã sai đều t
   assert.equal((await khach().post('kp/dat', { name: 'nan_nhan', ma, moi: MOI })).status, 429);
   // Mat khau moi khong hop le: bao truoc, khong mat luot, khong phu thuoc ten
   for (const moi of ['ngan', '12345678', undefined]) assert.deepEqual(await khach().post('kp/dat', { name: 'nan_nhan', ma, moi }), await khach().post('kp/dat', { name: 'khong_co_ai', ma, moi }));
-  // Ca mang: 30 lan moi 15 phut du doi ten lien tuc. Tren kia da het 29, ke ca lan bi chan theo ten
+  // Ca mang co tran rieng du doi ten lien tuc. Tren kia da het 29, ke ca lan bi chan theo ten
   const ra = []; for (let i = 0; i < 12; i++) ra.push((await khach().post('kp/dat', { name: `ten_${i}`, ma, moi: MOI })).status); assert.deepEqual(ra, [400, ...Array(11).fill(429)]);
 });
 test('LIVE dữ liệu cũ chưa có bảng mã: mở lên tự thêm, mở lại nhiều lần được, bản sao cũ vẫn khôi phục thử được, tài khoản cũ vẫn vào được', async t => {
@@ -344,4 +344,27 @@ test('LIVE dữ liệu cũ chưa có bảng mã: mở lên tự thêm, mở lạ
   for (let i = 0; i < 2; i++) await create({ dir: path.join(dir, 'b') }).close();
   const m = await mo(t, () => create({ dir: path.join(dir, 'b') })), a = m.khach(); assert.equal(await vao(a, 'nguoi_cu', PASS), 200);
   const { ma } = (await a.post('kp/cap', { uid: id, pass: PASS })).json; assert.equal((await m.khach().post('kp/dat', { name: 'nguoi_cu', ma, moi: MOI })).status, 200); assert.equal(await vao(m.khach(), 'nguoi_cu', MOI), 200);
+});
+
+test('LIVE: người khác chung mạng gõ sai nhiều lần không chặn được chủ thật dùng mã đúng', async t => {
+  const { khach, tk } = await moLive(t, false), { ma } = await tk();
+  const r = await Promise.all(Array.from({ length: 45 }, (_, i) => khach().post('kp/dat', { name: `bua_${i}`, ma: 'X', moi: MOI }))); assert.deepEqual([...new Set(r.map(x => x.status))], [400]);
+  assert.equal((await khach().post('kp/dat', { name: 'nan_nhan', ma, moi: MOI })).status, 200);
+});
+test('LIVE: đặt lại thành công lặp mãi thì dừng ở 5 lần một ngày, không phình nhật ký, mã chưa dùng vẫn còn; tạo mã dừng ở 10 lần', async t => {
+  const { app, khach, tk } = await moLive(t, false), a = await tk(), b = await tk('nguoi_khac'); let { ma } = a;
+  for (let i = 0; i < 5; i++) { const r = await khach().post('kp/dat', { name: 'nan_nhan', ma, moi: `mat-khau-vong-${i}` }); assert.equal(r.status, 200, `lần ${i + 1}`); ma = r.json.ma; }
+  const dong = () => app.q('SELECT * FROM kp_ma WHERE pid = ?').get(a.id), cu = dong();
+  for (let i = 0; i < 3; i++) assert.equal((await khach().post('kp/dat', { name: 'nan_nhan', ma, moi: MOI })).status, 429);
+  assert.equal(app.q("SELECT COUNT(*) n FROM audit WHERE action = 'Đặt lại mật khẩu'").get().n, 5); assert.deepEqual(dong(), cu);
+  assert.equal((await khach().post('kp/dat', { name: 'nguoi_khac', ma: b.ma, moi: MOI })).status, 200); // tran theo tai khoan
+  const k = khach(); assert.equal(await vao(k, 'nan_nhan', 'mat-khau-vong-4'), 200);
+  for (let i = 0; i < 10; i++) assert.equal((await k.post('kp/cap', { uid: a.id, pass: 'mat-khau-vong-4' })).status, 200);
+  assert.equal((await k.post('kp/cap', { uid: a.id, pass: 'mat-khau-vong-4' })).status, 429);
+});
+test('dòng mã băm kiểu cũ coi như chưa có mã', async t => {
+  const { app, khach, tk } = await moLive(t, false), { k, id, ma } = await tk(), h = app.q('SELECT hash FROM players WHERE id = ?').get(id).hash;
+  const C = require('node:crypto'), salt = C.randomBytes(16), dau = C.createHash('sha256').update(h).digest('hex').slice(0, 32), cu = C.scryptSync(ma.replaceAll('-', ''), salt, 32, { N: 32768, r: 8, p: 1, maxmem: 128 * 1024 * 1024 });
+  app.q('UPDATE kp_ma SET bam = ? WHERE pid = ?').run(`${salt.toString('hex')}.${cu.toString('hex')}.${dau}`, id);
+  assert.equal((await k.get('kp/toi')).json.maLuc, null); assert.equal((await khach().post('kp/dat', { name: 'nan_nhan', ma, moi: MOI })).status, 400);
 });

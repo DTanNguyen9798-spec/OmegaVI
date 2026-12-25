@@ -14,6 +14,7 @@ const bad = msg => { throw new Err(400, msg); };
 const vi = n => n.toLocaleString('vi-VN');
 
 const { taoChoi, hopLuat, mucHu } = require('./choi.js'), { taoDangKy } = require('./dangky.js'), { taoBan } = require('./dev/ban-may-chu.js'), { taoMayCap } = require('./dev/maycap.js'), viMay = require('./vi.js'), { taoCongBang, taoCongBangLive } = require('./congbang.js'), { taoBienLai } = require('./dev/bienlai.js'), { taoGioiHan, coTra, ghiTra } = require('./dev/gioihan.js'), { taoCanSoi } = require('./dev/cansoi.js');
+require('./phanquyen.js').napDev(require('./dev/phanquyen-dev.js')); // quyen cua cac muc chi co o DEV
 openDb.soCai = require('./socai.js').moSoCai; // so cai cho moi lan mo co so du lieu Dev, ke ca lenh go tay
 const KICHBAN = JSON.parse(vm.runInNewContext(fs.readFileSync(path.join(__dirname, 'dev/kichban.js'), 'utf8') + ';JSON.stringify(DEV_KICHBAN)')); // chi con ten va mo ta
 // Ham tao() cua kich ban, cho van do may chu rut: nap vao cung hop voi luat tro, vi co kich ban doc cua dang dat (bets) hay giay bai
@@ -173,7 +174,7 @@ function gan(captcha, canSoi, hanNghi) { // canSoi: tu ngung nhan cuoc khi so ch
     nha: (pid, so, tu) => nhaDat(pid, so, tu), traVe: (pid, so, luc) => traDat(pid, so, luc),
     hu: (cfg, id) => mucHu(id, cfg, cfg.tile?.[id]), // Casino Live no hu theo muc cua tro cung ma
     them: THEM.map(m => require(m)), mayNghi: { phu: path.join(__dirname, 'dev/maycap-phu.js'), ...(hanNghi && { han: hanNghi }) }, // may chia cap trong luong phu
-    kiemDangKy: c => dk.kiem(c), maCaptcha: id => dk._ma(id),
+    kiemDangKy: c => dk.kiem(c), maCaptcha: id => dk._ma(id), dong: () => dk?.dong(),
     hosts: LOOP, khoaVi: { cai: viMay.CAI, ve: viMay.VE }, // sanh chi gui len cac muc nay
     bu: (cu, moi) => [cu, moi].map(w => Number.isSafeInteger(w.devBu) ? w.devBu : 0).reduce((a, b) => b - a), // chip do cong cu Dev cong o sanh.js
     banThem: require('./naprut.js').BAN, csp: "; manifest-src 'self'", // ban VIP cung luat ban chung; app ngan hang gia lap cai duoc

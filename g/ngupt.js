@@ -837,7 +837,6 @@ Mật khẩu và tài khoản|Senha e conta
 Mật khẩu hiện tại|Senha atual
 Mật khẩu mới|Nova senha
 Đổi mật khẩu|Alterar senha
-Đổi xong, các máy khác sẽ bị đăng xuất.|A sessão será terminada nos outros dispositivos.
 Đã đổi mật khẩu.|Senha alterada.
 Gõ mật khẩu để xóa tài khoản|Introduza a senha para eliminar a conta
 Xóa là mất hết chip, điểm và tiến độ, không lấy lại được.|Perderá todas as fichas, pontos e progresso. Não pode ser anulado.
@@ -1642,6 +1641,9 @@ Máy nghĩ nước bị gián đoạn. Ván vẫn giữ nguyên, thử lại sau
 Đang có quá nhiều ván cùng lúc. Đợi vài giây rồi thử lại.|Há rodadas demais ao mesmo tempo. Espere alguns segundos e tente de novo.
 Máy đang nghĩ nước, đợi một chút.|Os bots estão pensando, aguarde um pouco.
 Máy chủ đang tắt.|O servidor está sendo desligado.
+Không cần mã trong hình nữa. Bấm Tạo tài khoản nhé.|O código da imagem não é mais necessário. Toque em Criar conta.
+Đổi xong, các máy khác sẽ bị đăng xuất và mã khôi phục cũ hết hiệu lực.|Depois da troca, os outros aparelhos são desconectados e o código de recuperação antigo deixa de valer.
+Đã đổi mật khẩu nên mã khôi phục cũ hết hiệu lực. Bấm Tạo mã khôi phục để lấy mã mới.|A senha mudou, então o código de recuperação antigo não vale mais. Toque em Criar código de recuperação para obter um novo.
 Máy|Bot
 Máy #|Bot #
 Máy # +#|Bot # +#

@@ -423,8 +423,8 @@ test('cộng tay nạp, duyệt rút và thẻ đếm theo cửa sổ 24 giờ v
 });
 
 test('liên kết trang nạp, rút ở quản trị khai đúng các vai đọc được trang', async t => {
-  const m = await mo(t), q = await m.quan(), vai = (await q.raw('admin.html')).chu.match(/href="qt-naprut\.html" data-vai="([a-z ]+)"/)[1].split(' '); assert.match(doc('admin-pt.js'), /dataset\.vai/);
-  for (const v of ['hotro', 'ketoan', 'quanly']) assert.equal((await (await m.quan('nv_' + v, v)).get('admin/nr')).status === 200, vai.includes(v), v);
+  const m = await mo(t), q = await m.quan(), vai = (await q.raw('admin.html')).chu.match(/href="qt-naprut\.html" data-vai="([a-z ]+)"/)[1].split(' ');
+  for (const v of ['hotro', 'ketoan', 'quanly']) { const c = await m.quan('nv_' + v, v); assert.equal((await c.get('admin/nr')).status === 200, vai.includes(v), v); assert.equal((await c.get('admin/me')).j.lienKet.includes('qt-naprut.html'), vai.includes(v), v); } // trang an lien ket theo lienKet
 });
 
 test('bàn VIP với phần của cloud: cam kết băm chỉ cho người vào được bàn, biên lai mở được; canh sổ không ngừng nhầm vì nạp, rút giả lập', async t => {

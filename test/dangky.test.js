@@ -63,7 +63,7 @@ test('form đăng ký: nói có mã khôi phục, không còn câu chưa có cá
 const http = require('node:http');
 // Goi tu dia chi 127.0.0.x khac nhau de gia lam nhieu mang
 async function live(t, limits, o) {
-  const { app } = await mo(t, x => create({ ...x, captcha: true, limits: { register: 100, ...limits }, ...o })), goc = `http://127.0.0.1:${app.server.address().port}`;
+  const { app } = await mo(t, x => create({ ...x, captcha: true, ...o, limits: { register: 100, ...limits } })), goc = `http://127.0.0.1:${app.server.address().port}`;
   const goi = (so, method, p, b) => new Promise((ok, loi) => { const r = http.request(`${goc}/api/${p}`, { method, localAddress: `127.0.0.${so}`, headers: { origin: goc, 'content-type': 'application/json' } }, x => { let s = ''; x.on('data', d => s += d); x.on('end', () => ok({ status: x.statusCode, json: JSON.parse(s) })); }); r.on('error', loi); r.end(b && JSON.stringify(b)); });
   const dk = (so, name, them) => goi(so, 'POST', 'register', { name, pass: PASS, ...them }), hinh = async so => { const h = (await goi(so, 'GET', 'captcha')).json; return { captcha: h.id, ma: app.maCaptcha(h.id) }; };
   return { app, goi, dk, hinh };
@@ -104,4 +104,20 @@ test('LIVE: không nhìn được hình thì đợi thay cho gõ mã; phải đ�
   const s = await Promise.all(['a_2', 'a_3', 'a_4'].map(n => dk(2, n, { captcha: x.id }))); assert.equal(s.filter(r => r.status === 200).length, 1, 'gửi song song chỉ được một');
   for (let i = 0; i < 2; i++) assert.equal((await goi(2, 'POST', 'captcha/doi', {})).status, 200);
   const het = await goi(2, 'POST', 'captcha/doi', {}); assert.equal(het.status, 429); assert.match(het.json.error, /liên hệ/);
+});
+
+test('LIVE: xin hình dồn dập từ nhiều mạng không làm đứng luồng chính; hết lượt thì 503 kèm số giây; đóng máy là hết luồng vẽ', async t => {
+  const { app, goi, dk } = await live(t, { capMang: 99, capChung: 1, capGiay: 25 }); assert.equal(app.captcha.tinhTrang().luong, 0, 'chưa cần thì chưa mở luồng');
+  assert.equal((await dk(2, 'mo_dau')).status, 200); const d = await goi(2, 'GET', 'captcha'); assert.equal(d.status, 200, 'người đầu tiên đợi chút là có hình'); assert.equal(app.captcha.tinhTrang().luong, 1);
+  await new Promise(r => setTimeout(r, 1100));
+  const { monitorEventLoopDelay } = require('node:perf_hooks'), h = monitorEventLoopDelay({ resolution: 5 }); h.enable();
+  const r = await Promise.all(Array.from({ length: 120 }, (_, i) => goi(10 + i, 'GET', 'captcha'))); h.disable();
+  assert.ok(h.max / 1e6 < 250, `luồng chính đứng ${(h.max / 1e6).toFixed(0)} ms`);
+  const co = r.filter(x => x.status === 200), het = r.filter(x => x.status === 503); assert.equal(co.length + het.length, 120); assert.ok(co.length >= 10 && co.length <= 50, String(co.length)); assert.ok(het.every(x => x.json.cho >= 1));
+  assert.equal(new Set(co.map(x => x.json.hinh)).size, co.length, 'mỗi người một hình');
+  const dong = app.close; let da; app.close = () => da ??= dong(); await app.close(); assert.equal(app.captcha.tinhTrang().luong, 0);
+});
+test('LIVE tắt captcha: không bao giờ mở luồng vẽ', async t => {
+  const { app, goi, dk } = await live(t, { capMang: 1 }, { captcha: false }); for (let i = 0; i < 3; i++) assert.equal((await dk(2, `t_${i}`)).status, 200);
+  assert.deepEqual((await goi(2, 'GET', 'captcha')).json, { tat: true }); assert.equal(app.captcha.tinhTrang().luong, 0);
 });

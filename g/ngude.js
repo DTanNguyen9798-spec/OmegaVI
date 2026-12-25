@@ -837,7 +837,6 @@ Mật khẩu và tài khoản|Passwort und Konto
 Mật khẩu hiện tại|Aktuelles Passwort
 Mật khẩu mới|Neues Passwort
 Đổi mật khẩu|Passwort ändern
-Đổi xong, các máy khác sẽ bị đăng xuất.|Andere Geräte werden abgemeldet.
 Đã đổi mật khẩu.|Passwort geändert.
 Gõ mật khẩu để xóa tài khoản|Passwort eingeben, um das Konto zu löschen
 Xóa là mất hết chip, điểm và tiến độ, không lấy lại được.|Alle Chips, Punkte und Fortschritte gehen verloren. Nicht rückgängig zu machen.
@@ -1642,6 +1641,9 @@ Máy nghĩ nước bị gián đoạn. Ván vẫn giữ nguyên, thử lại sau
 Đang có quá nhiều ván cùng lúc. Đợi vài giây rồi thử lại.|Zu viele Runden gleichzeitig. Warte ein paar Sekunden und versuche es erneut.
 Máy đang nghĩ nước, đợi một chút.|Die Bots überlegen, einen Moment bitte.
 Máy chủ đang tắt.|Der Server wird heruntergefahren.
+Không cần mã trong hình nữa. Bấm Tạo tài khoản nhé.|Der Bildcode wird nicht mehr gebraucht. Tippe auf Konto erstellen.
+Đổi xong, các máy khác sẽ bị đăng xuất và mã khôi phục cũ hết hiệu lực.|Nach der Änderung werden andere Geräte abgemeldet und der alte Wiederherstellungscode gilt nicht mehr.
+Đã đổi mật khẩu nên mã khôi phục cũ hết hiệu lực. Bấm Tạo mã khôi phục để lấy mã mới.|Das Passwort wurde geändert, der alte Wiederherstellungscode gilt nicht mehr. Tippe auf Wiederherstellungscode erstellen, um einen neuen zu erhalten.
 Máy|Bot
 Máy #|Bot #
 Máy # +#|Bot # +#

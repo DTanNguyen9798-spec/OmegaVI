@@ -57,7 +57,7 @@ function gan(ctx) {
     }),
     'POST /api/kp/dat-phieu': pub(2048, c => {
       const key = tenKhoa(c.body.name), phieu = sha(gon(c.body.phieu)), moi = ma.mkMoi(c, key);
-      return ma.dem(c, 'kpp', key, () => ma.datMk(c, moi, () => {
+      return ma.dem(c, 'kpp', key, bam => ma.datMk(moi, bam, () => {
         const p = theoTen(key), nay = Date.now();
         const y = q("SELECT * FROM kp_yc WHERE bam = ? AND pid = ? AND tt = 'duyet'").get(phieu, p?.id ?? 0);
         // Chu tai khoan con choi hay dang nhap sau luc duyet thi ho chua mat mat khau: khong cho dung (tru khi duyet la tai khoan bi chiem)
@@ -104,7 +104,7 @@ function gan(ctx) {
     }),
   };
   return {
-    routes, taoMa: ma.taoMa, dangKy: ma.dangKy, chanXoa: ma.chanXoa,
+    routes, dangKy: ma.dangKy, chanXoa: ma.chanXoa,
     chanVao, // server.js goi sau khi mat khau da dung, nen khong lo gi cho nguoi do ten
     file: p => Object.hasOwn(TEP, p) ? TEP[p] : null,
     html: (f, d) => f === 'index.html' ? d.replace('</body>', '<script src="khoiphuc-sanh.js"></script></body>') : f === 'admin.html' ? d.replace('<a href="index.html">', '<a href="qt-khoiphuc.html">Khôi phục mật khẩu</a><a href="index.html">') : d,

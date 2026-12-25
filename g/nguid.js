@@ -837,7 +837,6 @@ Mật khẩu và tài khoản|Kata sandi dan akun
 Mật khẩu hiện tại|Kata sandi saat ini
 Mật khẩu mới|Kata sandi baru
 Đổi mật khẩu|Ganti kata sandi
-Đổi xong, các máy khác sẽ bị đăng xuất.|Perangkat lain akan dikeluarkan.
 Đã đổi mật khẩu.|Kata sandi diganti.
 Gõ mật khẩu để xóa tài khoản|Ketik kata sandi untuk menghapus akun
 Xóa là mất hết chip, điểm và tiến độ, không lấy lại được.|Semua chip, poin, dan kemajuan akan hilang dan tidak bisa dikembalikan.
@@ -1642,6 +1641,9 @@ Máy nghĩ nước bị gián đoạn. Ván vẫn giữ nguyên, thử lại sau
 Đang có quá nhiều ván cùng lúc. Đợi vài giây rồi thử lại.|Terlalu banyak ronde sekaligus. Tunggu beberapa detik lalu coba lagi.
 Máy đang nghĩ nước, đợi một chút.|Bot sedang berpikir, tunggu sebentar.
 Máy chủ đang tắt.|Server sedang dimatikan.
+Không cần mã trong hình nữa. Bấm Tạo tài khoản nhé.|Kode gambar tidak diperlukan lagi. Tekan Buat akun.
+Đổi xong, các máy khác sẽ bị đăng xuất và mã khôi phục cũ hết hiệu lực.|Setelah diganti, perangkat lain akan keluar dan kode pemulihan lama tidak berlaku.
+Đã đổi mật khẩu nên mã khôi phục cũ hết hiệu lực. Bấm Tạo mã khôi phục để lấy mã mới.|Kata sandi sudah diganti, jadi kode pemulihan lama tidak berlaku. Tekan Buat kode pemulihan untuk mendapat yang baru.
 Máy|Bot
 Máy #|Bot #
 Máy # +#|Bot # +#

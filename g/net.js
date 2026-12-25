@@ -29,7 +29,7 @@
   const toastBox = document.createElement('div');
   toastBox.id = 'tkToast'; toastBox.setAttribute('role', 'status'); toastBox.popover = 'manual';
   document.body.append(toastBox);
-  let toastT = 0;
+  let toastT = 0, dongMa = Promise.resolve(); // dongMa: xong khi hop ma khoi phuc da dong (hopMa)
   function toast(t) { // popover de noi tren ca hop thoai dang mo
     if (!toastBox.showPopover) { // trinh duyet cu
       toastBox.style.cssText = 'position:fixed;inset:auto 4vw 110px;z-index:9'; toastBox.textContent = t; toastBox.hidden = false;
@@ -99,7 +99,7 @@
   const giuTreo = (loi, goi, ca) => { treo = { loi, goi, ca }; lanNoi = 0; henHoi(); };
   // Hoi lai may chu, nap vi tai cho, khong dong tro dang mo. Tra ve { tinh: may chu da lam lenh do, bao }; chua co mang thi treo con nguyen
   // Van dang mo tren man hinh (tru ban ca: man do tu ve lien tuc)
-  const vanMo = () => $('dlg').open ? Object.keys(w.live).find(id => $('dlg').classList.contains('g-' + id) && !(id === 'tienlen' && $('dlg').classList.contains('g-demla')) && w.live[id] && !('shots' in w.live[id]) && (w.live[id].may || !w.live[id].done || w.live[id].mo === false)) : undefined;
+  const vanMo = () => $('dlg').open ? Object.keys(w.live).find(id => $('dlg').classList.contains('g-' + id) && !(id === 'tienlen' && ['g-demla', 'g-samloc'].some(c => $('dlg').classList.contains(c))) && w.live[id] && !('shots' in w.live[id]) && (w.live[id].may || !w.live[id].done || w.live[id].mo === false)) : undefined;
   async function noiLai() {
     const { goi, ca } = treo, r = await api('GET', 'state?ver=' + ver, null, 6000);
     if (!r.ok) { henHoi(); return null; }
@@ -192,7 +192,7 @@
     if (!khoa && !thieu()) return false;
     try {
       if (!thieu()) sessionStorage.removeItem(TAI);
-      else if (sessionStorage.getItem(TAI) !== ban) { sessionStorage.setItem(TAI, ban); if (sessionStorage.getItem(TAI) === ban) { location.reload(); return true; } }
+      else if (sessionStorage.getItem(TAI) !== ban) { sessionStorage.setItem(TAI, ban); if (sessionStorage.getItem(TAI) === ban) { dongMa.then(() => location.reload()); return true; } }
     } catch {}
     return false;
   }
@@ -377,16 +377,15 @@
     if (cur) $('act').onclick = () => run($('act'), 'checkin', {}, m => { views.checkin(); toast(m); });
   };
 
-  // Ma khoi phuc chi hien mot lan: hop rieng noi tren sanh, Esc khong dong duoc. Tra ve Promise xong khi nguoi choi dong hop
-  let dongMa = Promise.resolve();
+  // Ma khoi phuc chi hien mot lan: hop rieng noi tren sanh, chi nut Toi da cat ma moi dong duoc. Tra ve Promise xong khi nguoi choi dong hop
   function hopMa(ma) {
     const d = document.createElement('dialog'); d.id = 'hopMa'; d.setAttribute('aria-labelledby', 'hopMaT');
     d.innerHTML = `<h2 id="hopMaT">Mã khôi phục của bạn</h2><p class="ma" data-goc tabindex="0">${esc(ma)}</p><p>Chỉ hiện một lần này. Chép ra giấy và cất kỹ: quên mật khẩu thì dùng mã này để đặt lại. Đừng gửi cho ai.</p>
       <p class="rule">Lỡ mất mã thì tạo mã khác ở Tính năng, mục Mật khẩu và tài khoản.</p><p class="rule" role="status"></p><div class="acts"><button type="button" class="go alt">Chép mã</button><button type="button" class="go">Tôi đã cất mã</button></div>`;
     const [chep, xong] = d.querySelectorAll('button'), o = d.querySelector('.ma');
     chep.onclick = async () => { let ok = true; try { await navigator.clipboard.writeText(ma); } catch { ok = false; getSelection().selectAllChildren(o); } d.querySelector('[role=status]').textContent = ok ? 'Đã chép' : 'Máy này không cho chép tự động. Mã đã được bôi đen, bạn tự chép nhé.'; };
-    d.addEventListener('cancel', e => e.preventDefault()); xong.onclick = () => d.close();
-    dongMa = new Promise(ok => d.addEventListener('close', () => { d.remove(); ok(); }));
+    d.addEventListener('cancel', e => e.preventDefault()); let da = false; xong.onclick = () => { da = true; d.close(); };
+    dongMa = new Promise(ok => d.addEventListener('close', () => { if (!da) return d.showModal(); d.remove(); ok(); })); // Chrome van dong khi bam Esc nhieu lan du da chan cancel: mo lai
     document.body.append(d); d.showModal(); o.focus(); return dongMa;
   }
   // Quen mat khau: dat mat khau moi bang ma khoi phuc. May chu tra loi nhu nhau du ten co hay khong
@@ -422,23 +421,33 @@
       ${reg ? `<p class="rule">Tên từ 3 ký tự, mật khẩu từ 8 ký tự. Tạo xong sẽ hiện mã khôi phục đúng một lần: chép lại, quên mật khẩu thì dùng mã đó.</p>` + (khoa ? '<p class="rule">Chip chơi kiểu khách ở lại máy này, không chuyển sang tài khoản. Tài khoản mới có quà chào riêng.</p>' : '<label class="ck"><input name="carry" type="checkbox" checked>Chuyển tiến độ khách sang tài khoản này</label>') : '<p class="rule">Tiến độ khách vẫn giữ trên máy này, đăng xuất là thấy lại.</p>'}
       <div class="acts"><button class="go">${reg ? 'Tạo tài khoản' : 'Đăng nhập'}</button><button type="button" class="go alt">${reg ? 'Đã có tài khoản' : 'Đăng ký mới'}</button></div>${reg ? '' : '<button type="button" class="quen">Quên mật khẩu</button>'}</form>`;
     const f = $('body').querySelector('form'), [ok, other] = f.querySelectorAll('.acts button'), cap = f.querySelector('.cap');
-    let capId, hen;
-    // Captcha: LIVE chi hoi khi mang nay hay ca may chu dang co nhieu tai khoan moi, con lai may chu tra { tat }. giu: giu cau loi dang hien
+    // phieu: capId la phieu doi, may chu tra lai khi dang ky khong thanh. lanHinh: bo cau tra loi cua lan hoi cu. dangGui: hinh ve trong luc gui thi khong mo nut
+    let capId = null, phieu = false, hen, lanHinh = 0, dangGui = false;
+    // Captcha: LIVE chi hoi khi mang nay hay ca may chu dang co nhieu tai khoan moi, con lai may chu tra { tat }
+    const baoLoi = t => { const m = f.querySelector('.msg'); m.textContent = t; if (t) m.scrollIntoView({ block: 'nearest' }); };
+    const thoiHoi = () => { const dangHien = !cap.hidden; clearInterval(hen); capId = null; phieu = false; cap.hidden = true; f.elements.ma.required = false; f.elements.ma.value = ''; ok.disabled = dangGui; if (dangHien) baoLoi('Không cần mã trong hình nữa. Bấm Tạo tài khoản nhé.'); };
     const doiHinh = an => { for (const x of cap.children) if (x.getAttribute('role') !== 'status') x.hidden = an; f.elements.ma.required = !an; }, noi = t => { cap.querySelector('[role=status]').textContent = t; };
     const hinh = async () => {
-      const r = await api('GET', 'captcha');
-      if (!f.isConnected || (!r.ok && r.status === 404) || r.tat) return;
-      clearInterval(hen); ok.disabled = false; cap.hidden = false; doiHinh(false); noi(''); f.elements.ma.value = '';
-      if (r.ok) { capId = r.id; cap.querySelector('img').src = r.hinh; } else f.querySelector('.msg').textContent = r.error;
+      const lan = ++lanHinh; let r;
+      for (let i = 0; ; i++) { // het hinh ve san thi may chu tra 503 kem so giay: tu hoi lai
+        r = await api('GET', 'captcha'); if (!f.isConnected || lan !== lanHinh) return;
+        if (r.tat || r.status === 404) return thoiHoi();
+        clearInterval(hen); capId = null; phieu = false; ok.disabled = dangGui; cap.hidden = false; doiHinh(false); f.elements.ma.value = '';
+        if (r.ok || r.status !== 503 || !r.cho || i >= 8) break;
+        cap.querySelector('img').hidden = true; noi(r.error); await new Promise(x => setTimeout(x, r.cho * (700 + Math.random() * 600))); if (!f.isConnected || lan !== lanHinh) return;
+      }
+      cap.querySelector('img').hidden = !r.ok; noi(r.ok ? '' : r.error);
+      if (r.ok) { capId = r.id; cap.querySelector('img').src = r.hinh; }
     };
     // Khong nhin duoc hinh: doi mot luc roi dang ky, khong phai go ma. Cau noi chi doi hai lan de may doc man hinh khong doc lien tuc
     const doi = async () => {
-      const r = await api('POST', 'captcha/doi', {});
-      if (!f.isConnected || r.tat) return;
-      if (!r.ok) return noi(r.error);
-      capId = r.id; doiHinh(true); ok.disabled = true; const het = Date.now() + r.giay * 1000 + 500;
+      const lan = ++lanHinh, r = await api('POST', 'captcha/doi', {});
+      if (!f.isConnected || lan !== lanHinh) return;
+      if (r.tat) return thoiHoi();
+      if (!r.ok) { if (!capId) await hinh(); return noi(r.error); }
+      clearInterval(hen); capId = r.id; phieu = true; doiHinh(true); ok.disabled = true; const het = Date.now() + r.giay * 1000 + 500;
       noi(`Bạn không cần nhập mã. Đợi ${r.giay} giây rồi bấm Tạo tài khoản, máy sẽ báo khi xong.`);
-      hen = setInterval(() => { if (!f.isConnected) return clearInterval(hen); if (Date.now() < het) return; clearInterval(hen); ok.disabled = false; noi('Đã đợi xong. Bấm Tạo tài khoản nhé.'); }, 500);
+      hen = setInterval(() => { if (!f.isConnected) return clearInterval(hen); if (Date.now() < het) return; clearInterval(hen); ok.disabled = dangGui; noi('Đã đợi xong. Bấm Tạo tài khoản nhé.'); }, 500);
     };
     if (cap) { const [a, b] = cap.querySelectorAll('button'); a.onclick = hinh; b.onclick = doi; hinh(); }
     else f.querySelector('.quen').onclick = () => formQuen(f.elements.name.value);
@@ -446,16 +455,20 @@
     f.onsubmit = async e => {
       e.preventDefault();
       if (ok.disabled) return;
-      ok.disabled = true;
+      ok.disabled = dangGui = true;
       const { name: n, pass, carry } = f.elements, moved = reg && !!carry?.checked;
       await queue(async () => {
         const goi = { name: n.value, pass: pass.value, ...(capId ? { captcha: capId, ma: f.elements.ma.value } : {}), ...(f.elements.ma_gt?.value ? { gt: f.elements.ma_gt.value } : {}), ...(moved ? { w } : {}) };
         // Dong nguoi: may chu xep hang toi da khoang 25 giay, hang day thi tra 503 kem so giay (cho), chua tru luot hay ma captcha nao, nen tu thu lai duoc
         const bao = t => { if (f.isConnected) f.querySelector('.msg').textContent = t; }, CHO = 'Đang có nhiều người cùng vào. Bạn đang trong hàng chờ, đừng đóng trang.', hen = setTimeout(bao, 2500, CHO);
         let r; for (let i = 0; ; i++) { r = await api('POST', reg ? 'register' : 'login', goi, 45000); if (r.status !== 503 || !r.cho || i >= 8 || !f.isConnected) break; bao(CHO); await new Promise(x => setTimeout(x, r.cho * (700 + Math.random() * 600))); }
-        clearTimeout(hen);
-        // Can captcha hay go sai ma: giu nguyen form, khoi go lai mat khau
-        if (r.captcha && f.isConnected) { f.querySelector('.msg').textContent = r.error; ok.disabled = false; if (!r.doi) { capId = null; await hinh(); f.elements.ma.focus(); } return; }
+        clearTimeout(hen); ok.disabled = dangGui = false;
+        // Dang ky khong thanh (can captcha, sai ma, ten da co...): giu nguyen form, khoi go lai mat khau. Phieu doi van dung tiep duoc, con hinh thi moi hinh mot lan nen lay hinh moi
+        if (reg && !r.ok && f.isConnected) {
+          baoLoi(r.error); if (r.status === 409) n.focus();
+          if (!phieu || (r.captcha && !r.doi)) hinh().then(() => { if (r.captcha && f.isConnected && !cap.hidden) f.elements.ma.focus(); });
+          return;
+        }
         if (!r.ok) { if (f.isConnected) form(reg, r.error, n.value); return; }
         if (r.maKhoiPhuc) hopMa(r.maKhoiPhuc);
         adopt(r);
@@ -500,7 +513,7 @@
   function baoVe(d) {
     const x = document.createElement('details'); x.className = 'tkf';
     x.innerHTML = `<summary>Mật khẩu và tài khoản</summary>
-      <form data-d="matkhau"><label>Mật khẩu hiện tại<input name="cu" type="password" required maxlength="128" autocomplete="current-password"></label><label>Mật khẩu mới<input name="moi" type="password" required minlength="8" maxlength="128" autocomplete="new-password"></label><p class="rule" role="status">Đổi xong, các máy khác sẽ bị đăng xuất.</p><button class="go">Đổi mật khẩu</button></form>
+      <form data-d="matkhau"><label>Mật khẩu hiện tại<input name="cu" type="password" required maxlength="128" autocomplete="current-password"></label><label>Mật khẩu mới<input name="moi" type="password" required minlength="8" maxlength="128" autocomplete="new-password"></label><p class="rule" role="status">Đổi xong, các máy khác sẽ bị đăng xuất và mã khôi phục cũ hết hiệu lực.</p><button class="go">Đổi mật khẩu</button></form>
       <form data-d="kp/cap"><label>Gõ mật khẩu để tạo mã khôi phục<input name="pass" type="password" required maxlength="128" autocomplete="current-password"></label><p class="rule" role="status">Mã khôi phục dùng để đặt lại mật khẩu khi quên.</p><button class="go">Tạo mã khôi phục</button></form>
       <form data-d="xoataikhoan"><label>Gõ mật khẩu để xóa tài khoản<input name="pass" type="password" required maxlength="128" autocomplete="current-password"></label><p class="rule" role="status">Xóa là mất hết chip, điểm và tiến độ, không lấy lại được.</p><button class="go alt">Xóa tài khoản</button></form>`;
     d.append(x);
@@ -516,8 +529,13 @@
         await flush(); const lech = lechNguoi(ai); if (lech) return toast(lech);
         const r = await api('POST', f.dataset.d, { uid: cur.id, ...Object.fromEntries(new FormData(f)) });
         if (!r.ok) { if (r.status !== 401 && r.status !== 409) p.textContent = r.error; else if (!refused(r)) toast(r.error); return; }
-        f.reset();
-        if (xoa) { dirty = false; toGuest(); bc?.postMessage(null); toast('Đã xóa tài khoản.'); } else { if (r.ma) hopMa(r.ma); else p.textContent = 'Đã đổi mật khẩu.'; await coMa(); }
+        const moi = f.elements.moi?.value; f.reset();
+        if (xoa) { dirty = false; toGuest(); bc?.postMessage(null); toast('Đã xóa tài khoản.'); } else {
+          await coMa(); if (r.ma) return void hopMa(r.ma);
+          // Vua doi mat khau: ma cu da chet, dien san mat khau moi de chi can bam mot lan la co ma moi
+          p.textContent = 'Đã đổi mật khẩu.'; const g = x.querySelector('[data-d="kp/cap"]'); g.elements.pass.value = moi;
+          g.querySelector('.rule').textContent = 'Đã đổi mật khẩu nên mã khôi phục cũ hết hiệu lực. Bấm Tạo mã khôi phục để lấy mã mới.'; g.scrollIntoView({ block: 'center' }); g.querySelector('button').focus();
+        }
       });
       b.disabled = false;
     });

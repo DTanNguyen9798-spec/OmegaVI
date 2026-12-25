@@ -837,7 +837,6 @@ Mật khẩu và tài khoản|पासवर्ड और खाता
 Mật khẩu hiện tại|मौजूदा पासवर्ड
 Mật khẩu mới|नया पासवर्ड
 Đổi mật khẩu|पासवर्ड बदलें
-Đổi xong, các máy khác sẽ bị đăng xuất.|बाकी डिवाइस लॉग आउट हो जाएँगे।
 Đã đổi mật khẩu.|पासवर्ड बदल गया।
 Gõ mật khẩu để xóa tài khoản|खाता हटाने के लिए पासवर्ड डालें
 Xóa là mất hết chip, điểm và tiến độ, không lấy lại được.|सारी चिप, अंक और प्रगति मिट जाएगी, वापस नहीं मिलेगी।
@@ -1642,6 +1641,9 @@ Máy nghĩ nước bị gián đoạn. Ván vẫn giữ nguyên, thử lại sau
 Đang có quá nhiều ván cùng lúc. Đợi vài giây rồi thử lại.|एक साथ बहुत सारे दौर चल रहे हैं। कुछ सेकंड रुककर फिर कोशिश करें।
 Máy đang nghĩ nước, đợi một chút.|बॉट सोच रहे हैं, कृपया रुकें।
 Máy chủ đang tắt.|सर्वर बंद हो रहा है।
+Không cần mã trong hình nữa. Bấm Tạo tài khoản nhé.|अब चित्र वाले कोड की ज़रूरत नहीं। खाता बनाएँ दबाएँ।
+Đổi xong, các máy khác sẽ bị đăng xuất và mã khôi phục cũ hết hiệu lực.|बदलने के बाद दूसरे डिवाइस लॉग आउट हो जाएँगे और पुराना रिकवरी कोड काम नहीं करेगा।
+Đã đổi mật khẩu nên mã khôi phục cũ hết hiệu lực. Bấm Tạo mã khôi phục để lấy mã mới.|पासवर्ड बदल गया, इसलिए पुराना रिकवरी कोड अब काम नहीं करेगा। नया कोड पाने के लिए रिकवरी कोड बनाएँ दबाएँ।
 Máy|बॉट
 Máy #|बॉट #
 Máy # +#|बॉट # +#

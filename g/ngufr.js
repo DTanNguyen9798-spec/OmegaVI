@@ -837,7 +837,6 @@ Mật khẩu và tài khoản|Mot de passe et compte
 Mật khẩu hiện tại|Mot de passe actuel
 Mật khẩu mới|Nouveau mot de passe
 Đổi mật khẩu|Changer le mot de passe
-Đổi xong, các máy khác sẽ bị đăng xuất.|Les autres appareils seront déconnectés.
 Đã đổi mật khẩu.|Mot de passe modifié.
 Gõ mật khẩu để xóa tài khoản|Saisissez votre mot de passe pour supprimer le compte
 Xóa là mất hết chip, điểm và tiến độ, không lấy lại được.|Tous les jetons, points et progrès seront perdus. Action irréversible.
@@ -1642,6 +1641,9 @@ Máy nghĩ nước bị gián đoạn. Ván vẫn giữ nguyên, thử lại sau
 Đang có quá nhiều ván cùng lúc. Đợi vài giây rồi thử lại.|Trop de parties en même temps. Attendez quelques secondes puis réessayez.
 Máy đang nghĩ nước, đợi một chút.|Les bots réfléchissent, patientez un instant.
 Máy chủ đang tắt.|Le serveur est en train de s’arrêter.
+Không cần mã trong hình nữa. Bấm Tạo tài khoản nhé.|Le code de l’image n’est plus nécessaire. Appuyez sur Créer un compte.
+Đổi xong, các máy khác sẽ bị đăng xuất và mã khôi phục cũ hết hiệu lực.|Après le changement, les autres appareils sont déconnectés et l’ancien code de récupération ne marche plus.
+Đã đổi mật khẩu nên mã khôi phục cũ hết hiệu lực. Bấm Tạo mã khôi phục để lấy mã mới.|Le mot de passe a changé, l’ancien code de récupération ne marche donc plus. Appuyez sur Créer un code de récupération pour en obtenir un nouveau.
 Máy|Bot
 Máy #|Bot #
 Máy # +#|Bot # +#

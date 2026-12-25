@@ -32,7 +32,7 @@ Viết ngày 24/12/2026 cho người không phải lập trình viên. **Không 
 | Tiêm SQL | Đọc, xóa cơ sở dữ liệu | Dữ liệu người dùng luôn truyền tách khỏi câu lệnh | Không thấy | Xanh |
 | Xem dữ liệu người khác (IDOR) | Lộ số dư, lịch sử, nhánh đại lý | Máy chủ lấy người chơi từ phiên, không tin số gửi lên | Trang đại lý (chỉ DEV) lấy người từ phiên và có bài thử chỉ thấy nhánh mình; cần rà lại khi đưa lên LIVE | Xanh |
 | Chiếm tài khoản quản trị | Mất toàn bộ quyền điều khiển | Hai lớp, bắt buộc khi `HTTPS=1`. Báo khi vào từ địa chỉ lạ và khi có người dò | Kẻ xấu cố tình đăng nhập sai nhiều lần có thể khóa cửa quản trị 15 phút | Xanh sau khi bật hai lớp |
-| Người trong nhà lạm quyền | Cộng chip, chỉnh tỉ lệ cho người quen | Bốn vai trò. Người không phải Chủ chỉ cộng trừ tối đa 2.000.000 chip mỗi ngày. Nhật ký nối chuỗi. Cảnh báo lệnh từ 10 triệu | LIVE: Chủ vẫn một mình cộng được 1 tỷ (chỉ có cảnh báo). DEV: lệnh cộng lớn phải có người thứ hai duyệt | Vàng |
+| Người trong nhà lạm quyền | Cộng chip, chỉnh tỉ lệ cho người quen | Quyền theo vai trò, chỉ Chủ chỉnh. Người không phải Chủ chỉ cộng trừ tối đa 2.000.000 chip mỗi ngày. Nhật ký nối chuỗi. Cảnh báo lệnh từ 10 triệu | LIVE: Chủ vẫn một mình cộng được 1 tỷ (chỉ có cảnh báo). DEV: lệnh cộng lớn phải có người thứ hai duyệt | Vàng |
 | DDoS (dội cho sập) | Trang ngừng | Giới hạn 900 lệnh mỗi phút một người, 6.000 mỗi phút một mạng; hàng đợi băm mật khẩu có trần | Tấn công lớn làm nghẽn đường truyền trước khi tới máy chủ. Cần Cloudflare | Đỏ khi lên mạng |
 | Lộ bí mật | Giả phiên, giải mã khóa hai lớp | Không có mật khẩu hay khóa trong kho mã. Tệp `khoa-bi-mat` chỉ chủ máy đọc được và không được phát ra web | Trên Windows, quyền tệp theo tài khoản Windows | Xanh |
 | Thư viện ngoài | Mã độc lẫn vào gói cài | Không dùng gói ngoài nào. Phông chữ nằm trên máy chủ của mình | Node.js phải tự cập nhật | Xanh |
@@ -68,8 +68,14 @@ Thử lại bất cứ lúc nào: `node --test test/phongthu.test.js` và `node 
 
 ## Cách dùng phần mới
 - **Hai lớp:** trang quản trị, mục **Bảo vệ**, bấm **Cài đặt**. Nhập khóa vào Google Authenticator hoặc Aegis, gõ mã 6 số. **Chép 8 mã dự phòng ra giấy.** Mất cả điện thoại lẫn mã dự phòng thì chạy trên máy chủ: `node server.js --tat-2lop <tên>`.
-- **Vai trò:** Chủ, Quản lý, Kế toán, Hỗ trợ. Tài khoản có sẵn đều là Chủ. Đổi ở mục Bảo vệ hoặc `node server.js --vai-tro <tên> <chu|quanly|ketoan|hotro>`. Chức năng mới mà quên khai quyền thì chỉ Chủ dùng được.
-- **Hỗ trợ, cửa hàng mô phỏng, phát chip (chỉ DEV):**
+- **Vai trò và quyền:** có sẵn Chủ, Quản lý, Kế toán, Hỗ trợ; Chủ tự tạo thêm vai trò và tick Xem, Sửa, Duyệt cho từng mục ở **Phân quyền** (cách làm: `HUONG-DAN.md`). Tài khoản có sẵn đều là Chủ. Đổi vai trò của một người ở mục Bảo vệ, Phân quyền, hoặc `node server.js --vai-tro <tên> <chu|quanly|ketoan|hotro|tên vai trò tự tạo>`.
+  - Máy chủ kiểm quyền ở từng lệnh, theo bảng `phanquyen.js` (mục chỉ có ở DEV: `dev/phanquyen-dev.js`). Trang chỉ ẩn nút cho gọn. Đổi quyền thì lệnh kế tiếp của phiên đang mở đã theo quyền mới.
+  - Chức năng mới mà quên khai quyền thì chỉ Chủ dùng được, và `test/phanquyen.test.js` báo lỗi cho tới khi khai.
+  - Chỉ Chủ mở được mục Phân quyền. Không ai tự nâng quyền được, không hạ được Chủ cuối cùng trên trang (dòng lệnh trên máy chủ thì được, để cứu khi mất tài khoản), không xóa được vai trò đang có người giữ.
+  - Dù tick gì, người không phải Chủ vẫn chịu hạn mức cộng trừ; lệnh lớn ở DEV vẫn cần hai người khác nhau, người duyệt phải có cả quyền Duyệt lẫn quyền làm chính lệnh đó.
+  - Mỗi lần tạo, sửa, xóa, về mặc định ghi một dòng Nhật ký có quyền trước, sau, phần thêm, phần bỏ và lý do. Thêm quyền thì có thêm cảnh báo ở mục Bảo vệ.
+  - Người duyệt lệnh lớn mà vai trò vừa bị sửa quyền trong 24 giờ thì có cảnh báo nặng.
+- **Hỗ trợ, cửa hàng mô phỏng, phát chip (chỉ DEV), quyền mặc định:**
 
   | Việc | Hỗ trợ | Kế toán | Quản lý | Chủ |
   |---|---|---|---|---|
@@ -116,12 +122,13 @@ Thử lại bất cứ lúc nào: `node --test test/phongthu.test.js` và `node 
 - Bật sẵn, tắt bằng `CAPTCHA_DANG_KY=0` trong `may-chu.env`. Tự vẽ, không gọi dịch vụ ngoài.
 - Chỉ hỏi khi một mạng đã tạo 3 tài khoản trong 24 giờ, hoặc cả trang có 30 tài khoản mới trong 10 phút (lúc đó mục Bảo vệ có cảnh báo). Người thường không thấy.
 - **Không nhìn được hình:** bấm **Không nhìn được hình**, đợi 60 giây rồi đăng ký, không phải gõ mã. Mỗi mạng 3 lượt mỗi 24 giờ, cả trang 30 lượt mỗi giờ. Hết lượt thì trang chỉ sang mục liên hệ trong Điều khoản, **mà mục đó bạn chưa điền**.
-- Hở: bot đọc được chữ số thì qua; kẻ phá dùng hết 30 lượt đợi thì người khiếm thị phải chờ. Số đếm nằm trong bộ nhớ, mở lại máy chủ là đếm lại từ đầu. Đứng sau proxy mà chưa bật `PROXY=1` thì mọi khách bị tính chung một mạng.
+- Hình được vẽ sẵn ở luồng riêng, cả trang phát tối đa 40 hình mỗi giây; hết thì trang của khách tự hỏi lại, máy chủ không đứng.
+- Hở: bot đọc được chữ số thì qua; kẻ có rất nhiều mạng xin hình dồn dập thì người mới phải đợi lâu hơn mới có hình; kẻ phá dùng hết 30 lượt đợi thì người khiếm thị phải chờ. Số đếm nằm trong bộ nhớ, mở lại máy chủ là đếm lại từ đầu. Đứng sau proxy mà chưa bật `PROXY=1` thì mọi khách bị tính chung một mạng.
 
 ## Lấy lại mật khẩu
 Không cần email hay SMS. **LIVE chỉ có mã khôi phục.** Phần yêu cầu hỗ trợ (mất mã, bị chiếm, số điện thoại) chỉ có ở DEV.
-- **Mã khôi phục** 20 ký tự, hiện một lần lúc đăng ký, máy chủ chỉ giữ dạng băm như mật khẩu, dùng xong đổi mã khác. Đổi mật khẩu thì mã cũ hết hiệu lực. Tài khoản cũ, hoặc mất mã mà còn nhớ mật khẩu: vào Tính năng, **Mật khẩu và tài khoản**, gõ mật khẩu rồi bấm **Tạo mã khôi phục**.
-- **Dùng mã:** Tính năng, Đăng nhập, **Quên mật khẩu**. Xong thì mọi máy bị đăng xuất, nhật ký ghi một dòng, khách nhận mã mới. Trong 15 phút, mỗi mạng thử được 5 lần cho một tên và 30 lần tất cả. Tên không có, bị khóa, chưa có mã hay mã sai đều trả lời như nhau.
+- **Mã khôi phục** 20 ký tự, hiện một lần lúc đăng ký, máy chủ chỉ giữ dạng băm có muối (mã ngẫu nhiên 100 bit nên không dò được), dùng xong đổi mã khác. Đổi mật khẩu thì mã cũ hết hiệu lực. Tài khoản cũ, hoặc mất mã mà còn nhớ mật khẩu: vào Tính năng, **Mật khẩu và tài khoản**, gõ mật khẩu rồi bấm **Tạo mã khôi phục**.
+- **Dùng mã:** Tính năng, Đăng nhập, **Quên mật khẩu**. Xong thì mọi máy bị đăng xuất, nhật ký ghi một dòng, khách nhận mã mới. Trong 15 phút, mỗi mạng thử được 5 lần cho một tên và 300 lần tất cả, để người khác chung wifi gõ sai không chặn được chủ thật. Mỗi tài khoản đặt lại được 5 lần và tạo mã 10 lần trong 24 giờ, để không ai làm phình nhật ký. Tên không có, bị khóa, chưa có mã hay mã sai đều trả lời như nhau.
 - **LIVE, mất cả mật khẩu lẫn mã:** chưa có cách lấy lại, kể cả với quản trị.
 
 Các dòng dưới đây chỉ có ở DEV:

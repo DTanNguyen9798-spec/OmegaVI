@@ -37,7 +37,7 @@ const MAU = [
 const PHIEU_MAU = [['muaHang', 3], ['hoanTien', 3], ['khieuNai', 4], ['duoi18', 2], ['kiemSoat', 2], ['duLieu', 2], ['khac', 2], ['biChiem', 1], ['taiKhoan', 1]];
 
 // Quyen tung duong khai o phongthu.js (QUYEN)
-const nhanVien = q => q("SELECT name FROM admins WHERE vai IN ('chu', 'hotro', 'quanly') ORDER BY name").all().map(a => a.name); // nguoi mo duoc trang ho tro
+const nhanVien = q => require('./phanquyen.js').bang(true).nguoiCo(q, 'GET ht'); // nguoi mo duoc trang ho tro
 
 function gan({ store, Err, player, pub, admin, lim, coSoThe, vip = () => null }) { // vip(pid): hang VIP gia lap (naprut.js): phieu thuong len muc cao, giao san nhan vien phu trach
   const { db, q, audit } = store, loi = (s, m) => { throw new Err(s, m); };
@@ -127,7 +127,7 @@ function gan({ store, Err, player, pub, admin, lim, coSoThe, vip = () => null })
       // Dang mo len truoc, gap nhat len dau
       const dong = p => +(p.tt === 'xong' || p.tt === 'dong');
       ds.sort((a, b) => dong(a) - dong(b) || (dong(a) ? b.id - a.id : a.hanx - b.hanx));
-      return { dem, tong: ds.length, ds: ds.slice(0, 200), loai: LOAI, muc: MUC, tt: TT, admin: c.admin.vai === 'hotro' ? [] : nhanVien(q), toi: c.admin.name, suaMau: c.admin.vai !== 'hotro' };
+      return { dem, tong: ds.length, ds: ds.slice(0, 200), loai: LOAI, muc: MUC, tt: TT, admin: c.admin.co('POST ht/mau') ? nhanVien(q) : [], toi: c.admin.name, suaMau: c.admin.co('POST ht/mau') };
     }),
     'GET /api/admin/ht/phieu': admin(c => {
       const p = phieu(Number(c.query.get('id'))), khach = p.pid && q('SELECT id, name, locked, created FROM players WHERE id = ?').get(p.pid);

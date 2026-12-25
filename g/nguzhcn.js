@@ -837,7 +837,6 @@ Mật khẩu và tài khoản|密码与账户
 Mật khẩu hiện tại|当前密码
 Mật khẩu mới|新密码
 Đổi mật khẩu|修改密码
-Đổi xong, các máy khác sẽ bị đăng xuất.|其他设备将退出登录。
 Đã đổi mật khẩu.|密码已修改。
 Gõ mật khẩu để xóa tài khoản|输入密码以删除账户
 Xóa là mất hết chip, điểm và tiến độ, không lấy lại được.|所有筹码、积分和进度都会丢失，且无法恢复。
@@ -1642,6 +1641,9 @@ Máy nghĩ nước bị gián đoạn. Ván vẫn giữ nguyên, thử lại sau
 Đang có quá nhiều ván cùng lúc. Đợi vài giây rồi thử lại.|同时进行的牌局过多，请等几秒再试。
 Máy đang nghĩ nước, đợi một chút.|电脑正在思考，请稍候。
 Máy chủ đang tắt.|服务器正在关闭。
+Không cần mã trong hình nữa. Bấm Tạo tài khoản nhé.|不再需要图中验证码。请点击创建账号。
+Đổi xong, các máy khác sẽ bị đăng xuất và mã khôi phục cũ hết hiệu lực.|更改后，其他设备会被登出，旧恢复码失效。
+Đã đổi mật khẩu nên mã khôi phục cũ hết hiệu lực. Bấm Tạo mã khôi phục để lấy mã mới.|密码已更改，旧恢复码已失效。请点击创建恢复码获取新的。
 Máy|电脑
 Máy #|机器人#
 Máy # +#|机器人# +#

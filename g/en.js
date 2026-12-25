@@ -840,7 +840,6 @@ Mật khẩu và tài khoản|Password and account
 Mật khẩu hiện tại|Current password
 Mật khẩu mới|New password
 Đổi mật khẩu|Change password
-Đổi xong, các máy khác sẽ bị đăng xuất.|Other devices will be signed out.
 Đã đổi mật khẩu.|Password changed.
 Gõ mật khẩu để xóa tài khoản|Enter your password to delete the account
 Xóa là mất hết chip, điểm và tiến độ, không lấy lại được.|All chips, points and progress will be lost. This cannot be undone.
@@ -1537,6 +1536,9 @@ Máy nghĩ nước bị gián đoạn. Ván vẫn giữ nguyên, thử lại sau
 Đang có quá nhiều ván cùng lúc. Đợi vài giây rồi thử lại.|Too many rounds at once. Wait a few seconds and try again.
 Máy đang nghĩ nước, đợi một chút.|The bots are thinking, please wait.
 Máy chủ đang tắt.|The server is shutting down.
+Không cần mã trong hình nữa. Bấm Tạo tài khoản nhé.|The picture code is no longer needed. Press Create account.
+Đổi xong, các máy khác sẽ bị đăng xuất và mã khôi phục cũ hết hiệu lực.|After the change, other devices are signed out and the old recovery code stops working.
+Đã đổi mật khẩu nên mã khôi phục cũ hết hiệu lực. Bấm Tạo mã khôi phục để lấy mã mới.|Your password changed, so the old recovery code no longer works. Press Create recovery code to get a new one.
 Máy|Bot
 Máy #|Bot #
 Máy # +#|Bot # +#
