@@ -1596,6 +1596,10 @@ Voi|Olifant
 Khỉ|Aap
 Cú mèo|Uil
 Rùa|Schildpad
+Máy nghĩ nước bị gián đoạn. Ván vẫn giữ nguyên, thử lại sau vài giây.|De zet van de bots werd onderbroken. Je ronde is bewaard, probeer het over een paar seconden opnieuw.
+Đang có quá nhiều ván cùng lúc. Đợi vài giây rồi thử lại.|Te veel rondes tegelijk. Wacht een paar seconden en probeer het opnieuw.
+Máy đang nghĩ nước, đợi một chút.|De bots denken na, even wachten.
+Máy chủ đang tắt.|De server wordt afgesloten.
 Máy|Bot
 Máy #|Bot #
 Máy # +#|Bot # +#

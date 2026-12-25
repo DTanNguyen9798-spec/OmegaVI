@@ -1596,6 +1596,10 @@ Voi|Elefante
 Khỉ|Macaco
 Cú mèo|Coruja
 Rùa|Tartaruga
+Máy nghĩ nước bị gián đoạn. Ván vẫn giữ nguyên, thử lại sau vài giây.|A jogada dos bots foi interrompida. Sua rodada está salva, tente de novo em alguns segundos.
+Đang có quá nhiều ván cùng lúc. Đợi vài giây rồi thử lại.|Há rodadas demais ao mesmo tempo. Espere alguns segundos e tente de novo.
+Máy đang nghĩ nước, đợi một chút.|Os bots estão pensando, aguarde um pouco.
+Máy chủ đang tắt.|O servidor está sendo desligado.
 Máy|Bot
 Máy #|Bot #
 Máy # +#|Bot # +#

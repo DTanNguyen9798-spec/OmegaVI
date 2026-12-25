@@ -59,3 +59,4 @@ Ngoại lệ: hình người chia bài ở assets/generated/longhoban dùng lư�
 - `chipbai.py`: năm chip, bốn chất, mặt nỉ, lưng bài trong `trong/lop` và ô Đếm Lá. Cách chạy ghi ở đầu tệp.
 - `avatar.py`: 14 ảnh đại diện trong `avatar/lop`. Cách chạy ghi ở đầu tệp.
 - `sanhnho.py`: ảnh nhỏ cho sảnh trên điện thoại (`sanh/lop`), sinh từ hình gốc của các ô. **Đổi hình gốc của ô sảnh thì chạy lại** `python3 sanhnho.py`, không thì `test/anh.test.js` đỏ.
+- `canho.py`: dải khung cá nhẹ cho điện thoại và đồ họa thấp (`canho/lop`), nửa số khung. **Đổi hình cá gốc hay `LU_ANH` thì chạy lại** `python3 canho.py`, không thì `test/luoinho.test.js` đỏ.

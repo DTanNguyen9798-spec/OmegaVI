@@ -640,6 +640,8 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
     })),
   };
 
+  // May nghi nuoc bai o luong phu (maynghi.js): chi khi may chu giu van; luong mo luc co viec dau tien
+  const nghi = dev || giuChip ? require('./maynghi.js').taoMayNghi({ Err, ...dev?.mayNghi }) : null;
   const casino = taoLive({ store, Err, playerOf, mine, putW, tat: id => cfg().off.includes(id), tile: id => cfg().tile?.[id], chan: dev?.chan, nha: dev?.nha, traVe: dev?.traVe, hu: dev && (id => dev.hu(cfg(), id)), onHu: phatNoHu, cb: dev?.cbLive?.(store), banThem: dev?.banThem, vaoBan: (id, pid) => them.some(x => x.vaoBan?.(id, pid)), ...caiLive });
   Object.assign(routes, casino.routes({ pub, player }));
   const qt = require('./quantri.js').gan({ store, laDev: q('PRAGMA application_id').get().application_id === DAU_DEV, Err, GAMES, blank, day, cfg, setCfg, lim, reason, getPlayer, mine, putW, full, player, pub, playerOf });
@@ -648,12 +650,12 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
   Object.assign(routes, pt.routes);
   store.cheDo.khiLech = () => pt.bao('che_do', true, 'Có máy chủ khác đã đổi chế độ giữ chip trên cùng dữ liệu. Máy chủ cũ còn chạy đang từ chối mọi lệnh: hãy tắt nó, chỉ để một máy chủ.');
   Object.assign(routes, require('./nhatloi.js').gan({ store, Err, lim, LIM, pub, admin, playerOf, ban: () => BAN }).routes);
-  if (dev) { Object.assign(routes, dev.routes({ store, pub, player, playerOf, mine, putW, countPlays, publicCfg, startSession, phatNoHu, lim, skTien, chot: qt.luu, nguon: qt.nguon, admin, getPlayer, ghiNghi, day, phat: qt.phat, bao: pt.bao, casino })); qt.noiDev(); }
+  if (dev) { Object.assign(routes, dev.routes({ store, pub, player, playerOf, mine, putW, countPlays, publicCfg, startSession, phatNoHu, lim, skTien, chot: qt.luu, nguon: qt.nguon, admin, getPlayer, ghiNghi, day, phat: qt.phat, bao: pt.bao, casino, nghi })); qt.noiDev(); }
   // LIVE may chu giu chip: rut ket qua, vi, so cai o may chu. Khong cuDev (khong ep duoc van), khong chan va traVe (gioi han nguoi choi: LIVE khong co bang gh_ngay)
   if (giuChip) {
     const V = require('./vi.js'), chung = { store, Err, player, mine, putW, chot: qt.luu, ghiNghi }; khoaVi = { cai: V.CAI, ve: V.VE };
     Object.assign(routes, V.gan({ ...chung, admin, getPlayer, day, phat: qt.phat, tuChoi: full }).routes,
-      require('./choi.js').taoChoi({ ...chung, skTien, countPlays, publicCfg, lim, cb: require('./congbang.js').taoCongBang({ store, Err }), onHu: (ten, tro, chip) => setImmediate(phatNoHu, { ten, tro, chip }) }).routes);
+      require('./choi.js').taoChoi({ ...chung, skTien, countPlays, publicCfg, lim, nghi, cb: require('./congbang.js').taoCongBang({ store, Err }), onHu: (ten, tro, chip) => setImmediate(phatNoHu, { ten, tro, chip }) }).routes);
   }
   // Phan them chi co o ban DEV: danh sach nam o dev.js (THEM), nen goi LIVE khong nhac toi tep nao cua no. Tung tep tu lo duong, tep tinh va html cua minh
   const them = [];
@@ -745,6 +747,8 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
       const ra = r.fn(c); if (r.role === 'admin') pt.sau(c, duong, ra, r);
       return ra;
     };
+    // Lenh phai doi van dang nghi (choi.js) thi chay lai tu dau, kiem quyen lai. e.sau chay ngay luc giao dich vua huy, nhu duoi day
+    c.lai = () => { try { return tx(run); } catch (e) { const { sau } = e; if (sau) { e.sau = null; tx(sau); } throw e; } };
     let out;
     try { out = r.role === 'public' ? await run() : await tx(run); } // viec cho luong phu thi chay sau khi giao dich da dong
     catch (e) {
@@ -770,7 +774,7 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
   });
   // Goi thang listen('0.0.0.0') voi ban DEV cung bi dong lai
   if (dev) server.on('listening', () => { const d = server.address()?.address; if (!PT.tuMayNay(d)) { server.close(); server.emit('error', new Err(403, `Bản DEV chỉ được nghe trên máy này (127.0.0.1), không được mở ra ${d}.`)); } });
-  return { ...store, server, routes, phatNoHu, qt, casino, pt, close: async () => { if (store.soCai) await store.soCai.dong(); pt.dong(); casino.dong(); them.forEach(x => x.dong()); await qt.dong(); return new Promise(r => { server.close(() => { store.db.close(); r(); }); server.closeAllConnections(); }); } };
+  return { ...store, server, routes, phatNoHu, qt, casino, pt, nghi, close: async () => { await nghi?.dong(); if (store.soCai) await store.soCai.dong(); pt.dong(); casino.dong(); them.forEach(x => x.dong()); await qt.dong(); return new Promise(r => { server.close(() => { store.db.close(); r(); }); server.closeAllConnections(); }); } };
 }
 
 // ---- Dong lenh ----

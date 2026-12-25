@@ -372,14 +372,20 @@ const LU_ANH = {
   taungam: [60, 7, -50.0, -43.75, 91.67, 70.83],
   thuyquai: [68, 7, -65.08, -67.62, 146.03, 115.87],
 };
+// Dien thoai hay do hoa thap: dai khung nhe canho/lop (assets/generated/nguon/canho.py), net nhu hinh goc, chi giu khung chan (i.nua = 2)
+const luNho = () => Math.min(innerWidth, innerHeight) <= 450 || luTiet() > 0;
+const luSoKhung = (i, m) => m[0] / (i?.nua || 1);
 function luTai() {
   if (typeof Image === 'undefined') return;
   const v = LU_VUNG[luVg];
   // duoi b: bong do, duoi q: hao quang
   for (const n of luLoai().map(f => f.id).flatMap(i => [i, i + 'b', ...(LU_QUANG.includes(i) ? [i + 'q'] : [])])) {
-    if (LU_CA[n]) continue;
-    const i = LU_CA[n] = new Image();
-    i.src = `assets/generated/${v.thu}/lop/${n}.webp`;
+    const cu = LU_CA[n], nho = luNho() && !n.startsWith('rong');
+    if (cu && (nho || !cu.nua || cu.doi)) continue;
+    const i = new Image(), goc = `assets/generated/${v.thu}/lop/${n}.webp`;
+    if (cu) { cu.doi = 1; i.onload = () => { LU_CA[n] = i; delete LU_DO[n]; }; } else LU_CA[n] = i; // man rong ra: ban nhe van ve cho toi khi hinh goc toi
+    if (nho) { i.nua = 2; i.onerror = () => { i.onerror = null; i.nua = 0; i.src = goc; }; } // ban nhe hong: dung hinh goc
+    i.src = nho ? `assets/generated/canho/lop/${n}.webp` : goc;
   }
   luNen('xu');
 }
@@ -400,12 +406,12 @@ const luCa = id => { const i = LU_CA[luHinh(id)]; return i?.naturalWidth ? i : n
 // tron: khi nhip cham hon man hinh thi phu khung ke tiep len theo phan le cho chuyen dong lien mach
 function luKhung(c, i, m, pha, k, uon = 0, chom = .7, vay = 0, tron = false) {
   if (tron) {
-    const le = ((pha % 1 + 1) % 1 * m[0]) % 1, a = c.globalAlpha;
+    const so = luSoKhung(i, m), le = ((pha % 1 + 1) % 1 * so) % 1, a = c.globalAlpha;
     luKhung(c, i, m, pha, k, uon, chom, vay);
-    if (le > .08) { c.globalAlpha = a * le; luKhung(c, i, m, pha + 1 / m[0], k, uon, chom, vay); c.globalAlpha = a; }
+    if (le > .08) { c.globalAlpha = a * le; luKhung(c, i, m, pha + 1 / so, k, uon, chom, vay); c.globalAlpha = a; }
     return;
   }
-  const [n, cot, x, y, w, h] = m, q = Math.floor((pha % 1 + 1) % 1 * n) % n, sw = (i.naturalWidth || i.width) / cot, sh = (i.naturalHeight || i.height) / Math.ceil(n / cot);
+  const [, cot, x, y, w, h] = m, n = luSoKhung(i, m), q = Math.floor((pha % 1 + 1) % 1 * n) % n, sw = (i.naturalWidth || i.width) / cot, sh = (i.naturalHeight || i.height) / Math.ceil(n / cot);
   const sx = q % cot * sw, sy = Math.floor(q / cot) * sh;
   if (luTiet() > 1 || Math.abs(uon) * k < 6e-4 && Math.abs(vay) * k < .6) { // cong duoi 1px thi ve mot lan cho nhe
     c.drawImage(i, sx, sy, sw, sh, x * k, y * k, w * k, h * k); return; }
@@ -990,7 +996,7 @@ function luWeeds(c, T) {
 const LU_DO = {};
 function luDo(ten, img) {
   if (LU_DO[ten]) return LU_DO[ten];
-  const e = document.createElement('canvas'); e.width = img.naturalWidth >> 1; e.height = img.naturalHeight >> 1;
+  const e = document.createElement('canvas'); e.width = img.naturalWidth >> 1; e.height = img.naturalHeight >> 1; e.nua = img.nua;
   const c = e.getContext('2d'); c.drawImage(img, 0, 0, e.width, e.height);
   c.globalCompositeOperation = 'source-atop'; c.fillStyle = '#ff1a10c0'; c.fillRect(0, 0, e.width, e.height);
   return LU_DO[ten] = e;
@@ -1011,7 +1017,7 @@ function luFish3d(c, f, img) {
   }
   const co = 1 - gone * .55; c.scale(co, co);
   const vay = g3.dung || still() ? 0 : m[5] * (g3.uon === 0 ? 0 : g3.tren ? .06 : .11) * luClamp(.35 + .65 * (f.v ?? 1), .5, 1.6); // boi nhanh quat manh, troi thi nhe
-  const tron = !g3.trum && f.hz * m[0] < 40 && !luTiet();
+  const tron = !g3.trum && f.hz * luSoKhung(img, m) < 40 && !luTiet();
   if (g3.dung) uon = 0; else uon *= g3.uon ?? 1;
   const bong = LU_CA[ten + 'b'], q = LU_CA[ten + 'q'];
   if (bong?.naturalWidth && !luTiet()) { // bong do lech xuong duoi ben phai man hinh, doi nguoc ve truc cua ca

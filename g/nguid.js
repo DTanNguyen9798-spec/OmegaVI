@@ -1596,6 +1596,10 @@ Voi|Gajah
 Khỉ|Monyet
 Cú mèo|Burung hantu
 Rùa|Kura-kura
+Máy nghĩ nước bị gián đoạn. Ván vẫn giữ nguyên, thử lại sau vài giây.|Giliran bot terputus. Ronde Anda tetap aman, coba lagi beberapa detik lagi.
+Đang có quá nhiều ván cùng lúc. Đợi vài giây rồi thử lại.|Terlalu banyak ronde sekaligus. Tunggu beberapa detik lalu coba lagi.
+Máy đang nghĩ nước, đợi một chút.|Bot sedang berpikir, tunggu sebentar.
+Máy chủ đang tắt.|Server sedang dimatikan.
 Máy|Bot
 Máy #|Bot #
 Máy # +#|Bot # +#

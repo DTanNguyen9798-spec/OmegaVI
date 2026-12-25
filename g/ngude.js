@@ -1596,6 +1596,10 @@ Voi|Elefant
 Khỉ|Affe
 Cú mèo|Eule
 Rùa|Schildkröte
+Máy nghĩ nước bị gián đoạn. Ván vẫn giữ nguyên, thử lại sau vài giây.|Der Zug der Bots wurde unterbrochen. Deine Runde bleibt erhalten, versuche es in ein paar Sekunden erneut.
+Đang có quá nhiều ván cùng lúc. Đợi vài giây rồi thử lại.|Zu viele Runden gleichzeitig. Warte ein paar Sekunden und versuche es erneut.
+Máy đang nghĩ nước, đợi một chút.|Die Bots überlegen, einen Moment bitte.
+Máy chủ đang tắt.|Der Server wird heruntergefahren.
 Máy|Bot
 Máy #|Bot #
 Máy # +#|Bot # +#

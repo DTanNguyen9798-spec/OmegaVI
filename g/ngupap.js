@@ -1596,6 +1596,10 @@ Voi|Olifante
 Khỉ|Makaku
 Cú mèo|Palabrua
 Rùa|Turtuga
+Máy nghĩ nước bị gián đoạn. Ván vẫn giữ nguyên, thử lại sau vài giây.|E bòtnan a keda interumpí. Bo ronda ta salbá, purba atrobe den un par di sekònde.
+Đang có quá nhiều ván cùng lúc. Đợi vài giây rồi thử lại.|Tin demasiado ronda na mes momentu. Warda un par di sekònde i purba atrobe.
+Máy đang nghĩ nước, đợi một chút.|E bòtnan ta pensa, warda un ratu.
+Máy chủ đang tắt.|E server ta serando.
 Máy|Bot
 Máy #|Bot #
 Máy # +#|Bot # +#

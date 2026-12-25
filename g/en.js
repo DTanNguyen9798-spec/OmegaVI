@@ -1491,6 +1491,10 @@ Voi|Elephant
 Khỉ|Monkey
 Cú mèo|Owl
 Rùa|Turtle
+Máy nghĩ nước bị gián đoạn. Ván vẫn giữ nguyên, thử lại sau vài giây.|The bots were interrupted. Your round is safe, try again in a few seconds.
+Đang có quá nhiều ván cùng lúc. Đợi vài giây rồi thử lại.|Too many rounds at once. Wait a few seconds and try again.
+Máy đang nghĩ nước, đợi một chút.|The bots are thinking, please wait.
+Máy chủ đang tắt.|The server is shutting down.
 Máy|Bot
 Máy #|Bot #
 Máy # +#|Bot # +#

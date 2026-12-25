@@ -13,7 +13,7 @@ const SO = `var SO, GOI = [], DUP = false, NUT = new Set();
   var dong = () => { const f = onLeave; onLeave = null; f?.(); };
   var dangDo = id => !!w.live[id] && !w.live[id].done;
   var khop = () => ({ dat: SO.dat, bet: SO.bet, chip: w.chip, dung: 1e9 - SO.dat + SO.tra });`;
-const NUT = ['tai', 'xiu', 'shake', 'deal', 'hit', 'stand', 'start', 'hi', 'lo', 'take', 'open2', 'sail', 'next', 'act', 'loDo', 'dtGo', 'vqQuay', 'lgUp', 'lgTheo', 'lgTo', 'pdChia', 'pdDoi', 'pdLa0', 'pdLa1', 'pdLa2', 'pdLa3', 'pdLa4', 'ltGo', 'ltTake', 'ltO0', 'ltO1', 'ltO2', 'ltO3', 'ltO4', 'ctMua', 'ctMoHet', 'bnGo', 'sbshake', 'knspin'];
+const NUT = ['tai', 'xiu', 'shake', 'deal', 'hit', 'stand', 'start', 'hi', 'lo', 'take', 'open2', 'sail', 'next', 'act', 'loDo', 'dtGo', 'vqQuay', 'lgUp', 'lgTheo', 'lgTo', 'pdChia', 'pdDoi', 'pdLa0', 'pdLa1', 'pdLa2', 'pdLa3', 'pdLa4', 'ltGo', 'ltTake', 'ltO0', 'ltO1', 'ltO2', 'ltO3', 'ltO4', 'ctMua', 'ctMoHet', 'bnGo', 'sbshake', 'knspin', 'kbGo', 'dvFly', 'pm-deal', 'tl-deal'];
 const run = nap(); run(SO); run(`${JSON.stringify(NUT)}.forEach(gan)`);
 const J = c => JSON.parse(run(`JSON.stringify(${c})`));
 const TRO = J('GAMES.filter(g => g.ready).map(g => g.id)'), CA = J('Object.keys(LU_VUNG)');
@@ -145,4 +145,56 @@ for (const id of CA) test(`${id}: kéo lưới hai lần, viên đã xong không
   run('luHaul()'); const x = run('xem()'); assert.equal(run('w.chip'), v, 'viên đang bay được hoàn');
   run('luHaul(); luRefund(100); luHit(100, ca, () => 0); dong()'); assert.equal(run('xem()'), x); assert.equal(run('w.log.length'), 1);
   run("luVg = 'luoi'");
+});
+
+// ----- Chot chung chong bam dup (games.js): nghe that cua document, cu bam co isTrusted va timeStamp nhu trinh duyet -----
+function hopBam() {
+  const vm = require('node:vm'), that = vm.runInContext, nghe = [];
+  vm.runInContext = (ma, ctx, o) => {
+    if (o?.filename === 'nen') ma = ma.replace('still = () => true', 'still = () => w.calm, rand = a => a, Element = class {}, rvTick = 0'); // khong co animate: bo phan ve, giu nguyen nhanh khong Giam chuyen dong
+    if (o?.filename === 'games.js') ctx.document.addEventListener = (loai, f, truoc) => nghe.push([loai, f, truoc]);
+    const r = that(ma, ctx, o);
+    if (o?.filename === 'games.js') ctx.document.addEventListener = () => {};
+    return r;
+  };
+  let run; try { run = nap(); } finally { vm.runInContext = that; }
+  run(SO); run(`${JSON.stringify(NUT)}.forEach(gan)`);
+  const phat = (loai, e) => { let chan = false; Object.assign(e, { preventDefault() { chan = true; }, stopImmediatePropagation() {} }); for (const [l, f] of nghe) if (l === loai) f(e); return !chan; };
+  const dich = id => ({ closest: () => ({ id }) });
+  return {
+    run, phat, ds: JSON.parse(run('JSON.stringify(NUT_DAT)')),
+    // sau: so ms ke tu lan dat gan nhat. Tra ve true neu cu bam toi duoc nut
+    bam: (id, sau, isTrusted = true) => { const e = { isTrusted, timeStamp: run('datLuc') + sau, target: dich(id) }; if (!phat('click', e)) return false; run(`$('${id}').onclick()`); return true; },
+    enter: (id, repeat, key = 'Enter') => phat('keydown', { isTrusted: true, repeat, key, target: dich(id) }),
+  };
+}
+const NUT_MO = { taixiu: 'tai', baucua: 'shake', xocdia: 'shake', xidach: 'deal', caothap: 'start', hainhip: 'tai', thuyen: 'sail', lieng: 'deal', baicao: 'deal', poker: 'deal', pokerdoi: 'pdChia', leothap: 'ltGo', khobau: 'kbGo', dieu: 'dvFly', caothe: 'ctMua', ruong: 'act', thantai: 'act', khongoc: 'act', thabi: 'act', vongquay: 'vqQuay', loto: 'loDo', duathu: 'dtGo', sicbo: 'sbshake', keno: 'knspin', baccarat: 'bnGo', longho: 'bnGo', roulette: 'bnGo', phom: 'pm-deal', tienlen: 'tl-deal', demla: 'tl-deal', ...Object.fromEntries(Object.keys(NUT_QUAY).map(id => [id, 'act'])) };
+const CUA = { ...BAN, baucua: 'bets = { bau: 100 }', xocdia: 'xdBets = { chan: 100 }', duathu: 'dtBets = { [DT[0][0]]: 100 }' };
+
+for (const calm of [false, true]) test(`chốt chung, ${calm ? 'bật' : 'tắt'} Giảm chuyển động: cú bấm thứ hai trong 350 ms không đặt thêm`, () => {
+  assert.deepEqual([...Object.keys(NUT_MO), ...CA].sort(), [...TRO].sort(), 'trò mới phải khai nút đặt');
+  const h = hopBam();
+  for (const [id, nut] of Object.entries(NUT_MO)) {
+    assert.ok(h.ds.includes(nut), `${id}: nút ${nut} chưa có trong NUT_DAT`);
+    h.run(`moiVi(); w.calm = ${calm}; dvEndAt = -1e9; ${CUA[id] || ''}; PLAY.${id}()`);
+    assert.equal(h.bam(nut, 1000), true, id); assert.equal(h.run('SO.nPay'), 1, id);
+    const v = h.run('xem()');
+    for (const ms of [-5, 30, 200, 349]) assert.equal(h.bam(nut, ms), false, `${id}, ${ms} ms`);
+    assert.equal(h.run('xem()'), v, id); h.run('dong()');
+  }
+  // Qua 350 ms la van moi; loat tu dong, tu quay goi ham (khong phai cu bam that) thi khong cho
+  h.run(`moiVi(); w.calm = ${calm}; PLAY.taixiu()`); h.bam('tai', 1000); assert.equal(h.bam('tai', 351), true); assert.equal(h.bam('tai', 5, false), true);
+  h.run("$('tai').onclick()"); assert.equal(h.run('SO.nPay'), 4);
+});
+
+test('chốt chung: giữ Enter chỉ tính một lần, các nút cần nhanh không bị chặn', () => {
+  const h = hopBam(); h.run('moiVi(); pay(100)');
+  for (const id of h.ds) { assert.equal(h.enter(id, false), true); assert.equal(h.enter(id, true), false, id); assert.equal(h.enter(id, true, 'Tab'), true); }
+  for (const id of ['dvTake', 'take', 'next', 'ltTake', 'ltO0', 'kbTake', 'hit', 'stand', 'hi', 'lo', 'open2', 'clear', 'loatDung', 'slAuto', 'qyAuto', 'vtAuto', 'lu-haul', 'lu-tu', 'lu-bom', '']) {
+    const e = { isTrusted: true, timeStamp: h.run('datLuc') + 5, target: { closest: () => ({ id }) } };
+    assert.equal(h.phat('click', e), true, id); assert.equal(h.enter(id, true), true, id);
+  }
+  // Bi tu choi vi thieu chip thi khong tinh la vua dat
+  h.run('moiVi(); datLuc = -1e9; w.chip = 5'); assert.equal(h.run('pay(100)'), false); assert.equal(h.run('datLuc'), -1e9);
+  h.phat('devVan', {}); assert.ok(h.run('performance.now() - datLuc') < 350, 'máy chủ vừa nhận lệnh cũng tính'); // g/choi.js phat devVan
 });

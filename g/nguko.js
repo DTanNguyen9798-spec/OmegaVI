@@ -1596,6 +1596,10 @@ Voi|코끼리
 Khỉ|원숭이
 Cú mèo|부엉이
 Rùa|거북이
+Máy nghĩ nước bị gián đoạn. Ván vẫn giữ nguyên, thử lại sau vài giây.|봇의 차례가 중단되었습니다. 판은 그대로이니 몇 초 뒤 다시 시도하세요.
+Đang có quá nhiều ván cùng lúc. Đợi vài giây rồi thử lại.|동시에 진행 중인 판이 너무 많습니다. 몇 초 뒤 다시 시도하세요.
+Máy đang nghĩ nước, đợi một chút.|봇이 생각 중입니다. 잠시 기다리세요.
+Máy chủ đang tắt.|서버가 종료되는 중입니다.
 Máy|봇
 Máy #|봇 #
 Máy # +#|봇 # +#

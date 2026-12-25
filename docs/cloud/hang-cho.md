@@ -20,17 +20,17 @@ C. Các trò còn lại: đối chiếu đặc tả và dựng hình mới, mỗ
   2. Đo bố cục và sửa tràn chữ ở các ngôn ngữ ngoài tiếng Việt.
 
 ## Sẵn sàng (làm từ trên xuống)
-Cập nhật 25/12, 04:00 giờ VN (ca-2412-1915). Mỗi việc một nhóm file riêng nên giao song song được. Việc đụng chip, quyền: một agent sửa mỗi lúc, agent khác review trước khi push. Chữ mới gộp vào `g/en.js`, `g/ngu*.js` một lần ở cuối.
+Cập nhật 25/12, 07:15 giờ VN (ca-2412-1915). Có phiên khác cùng làm: gộp nhánh làm việc trước khi đẩy, đừng sửa trùng tệp đang ghi dưới đây.
 
-Đang làm trong ca này (phần dở nằm ở nhánh `claude/elegant-edison-c1wcy9`):
-- Đo lại bố cục mọi trò bằng phông thật, tiếng Việt.
-- Nền và ô sảnh của Xưởng Kẹo, Bụi Đỏ, Mỏ Vàng cho khớp hình mới (nhân vật chờ chủ dự án).
-- Review phần ví quá lớn (`treo` trong `choi.js`) và khóa chống trùng của quản trị.
-- "LIVE máy chủ giữ chip", mặc định TẮT: kế hoạch 10 bước ở `docs/live-may-chu-giu-chip.md`. Bước 1 xong, đang làm bước 2, 3.
+Ca `ca-2412-1915` đang giữ (phần dở ở nhánh `claude/elegant-edison-c1wcy9`):
+- Máy nghĩ bài ở luồng phụ: sửa ba lỗi review tìm ra (tải lại trang giữa lúc máy nghĩ). Tệp: `choi.js`, `maynghi.js`, `g/choi.js`, `g/tienlen.js`, `g/phom.js`.
+- Review độc lập phần chặn bấm đúp, ảnh đại diện, ảnh nhỏ.
 
-Còn lại:
-1. Bước 4 đến 10 của kế hoạch trên, làm lần lượt, một mình, có review.
-2. Đo bố cục bằng phông thật ở 17 ngôn ngữ còn lại.
+Còn lại, ai rảnh thì nhận:
+1. Bước 10 của `docs/live-may-chu-giu-chip.md`: diễn tập trên bản chép dữ liệu THẬT (cần chủ dự án), đo tải qua proxy. Phần dữ liệu giả đã đo xong.
+2. Gộp chung mã nút Quay, Tự quay của các trò quay (`g/slot.js`, `g/quay.js`, `g/vuontrai.js`, `g/thantai.js`, `g/khongoc.js`).
+3. Tự đánh cho ghế Liêng ở bàn bài quản trị (DEV).
+4. Khẩu súng ở ô sảnh Bụi Đỏ (`ssSungLuc` trong `g/sanhsong.js`) còn vẽ phẳng.
 - Hình rồng, phượng ở bảng quảng cáo (1,7 MB): nén lại thì xấu đi rõ, giữ nguyên. Muốn nhẹ hơn thì xuất lại từ `assets/generated/nguon/linhthu*.py`.
 
 ## Chờ bạn
@@ -113,7 +113,18 @@ Trả lời được câu nào thì trả lời; chưa trả lời thì việc k
 - 25/12 rạng sáng, review độc lập phần đăng nhập, bộ soi, trang `/toi`, gói tĩnh, marketing: không có lỗi nặng ở đăng nhập, bộ soi (hơn 370.000 lần soi, 0 báo nhầm), `/toi`; trang marketing (DEV) từng làm đứng máy chủ, đã sửa.
 - 25/12 rạng sáng, test mới: tắt ngang máy chủ giữa ván (`khoidonglai`), trộn ngẫu nhiên mọi đường chip (`trontien`, đã chạy hơn 82.000 lệnh không lệch).
 
+- 25/12 sáng (ca-2412-1915): chơi tự động ở Thả Bi, Mini Poker; Gấp đôi ở Sicbo; nhãn "Máy" cho đối thủ; sảnh Casino Live có đếm giây, lọc, yêu thích; bắn cá hiện hệ số con đang ngắm; 15 ảnh đại diện; hình mới cho Vòng Quay Lộc, chip, lưng bài, nền ba trò quay; trang Điều khoản và Riêng tư (bản nháp); đèn trạng thái và nhật ký xem hồ sơ ở trang quản trị; DEV có giới hạn theo tuần, tháng và báo nghi máy chơi hộ.
+- 25/12 sáng, tốc độ trên điện thoại (Chromium giả lập 4G chậm): sảnh tải từ 7,9 MB còn khoảng 3,5 MB; sau đó gộp JS và CSS thì bấm được từ 4,74 giây còn 3,47 giây; mở vùng bắn cá nhanh gần gấp đôi. Chưa đo máy thật.
+- 25/12 sáng, soi cả 42 trò trên gói LIVE và máy chủ DEV ở ba cỡ màn (252 lượt chơi hết ván): không lỗi console, không tràn ngang.
+- 25/12 sáng, "LIVE máy chủ giữ chip" làm xong bước 1 đến 9, cờ `MAY_CHU_GIU_CHIP` mặc định TẮT; review so 184 mục khi cờ tắt, chỉ khác những chỗ cố ý đổi (trang pháp lý, giữ kết nối 65 giây). CHƯA nên bật.
+
 ## Đã tự chọn
+- 25/12: điều khoản và chính sách riêng tư chỉ là bản nháp viết theo đúng việc code đang làm; các ô tô vàng cần chủ dự án điền và luật sư duyệt.
+- 25/12: chuyển sang chế độ máy chủ giữ chip thì giữ nguyên chip cũ của người chơi, kể cả chip người chơi tự sửa từ trước. Muốn đặt lại thì chủ dự án quyết trước khi bật.
+- 25/12: loạt tự động dừng khi hết chip, chạm mức lỗ đã chọn, thắng lớn (nếu chọn), mất mạng, ẩn trang hay đóng trò; không tự chạy lại.
+- 25/12: bấm lần hai vào nút đặt trong 350 mili giây thì không tính.
+- 25/12 (DEV): cảnh báo máy chơi hộ và thắng quá may chỉ báo cho Chủ, không tự khóa. Không soi trò có tự quay hay chơi tự động.
+- 25/12: máy chủ giữ kết nối rỗi 65 giây (trước là 5 giây) để proxy không gặp lỗi 502 lác đác.
 - Đối chiếu ba nhánh bị ngắt (25/12): hạn mức duyệt đã được làm lại đủ ở bản mới, riêng "1 điểm tính 10 chip" vẫn chờ chủ dự án (mục "Chờ bạn"). Cam kết Casino Live (DEV): hai máy cùng tài khoản đặt một ván thì giữ hạt của cả hai (tối đa 8), trước đây máy đặt trước bị báo oan "không khớp"; trang `/toi` nói rõ Live chỉ kiểm được một phần. Dịch câu báo của máy chủ ra 17 thứ tiếng (dịch máy, chưa có người bản ngữ đọc). CHƯA có agent khác review.
 - 25/12: hộp 18+ nhớ câu trả lời ở máy người chơi, không gửi lên máy chủ; chọn "chưa đủ" thì không vào được sảnh nhưng cho trả lời lại nếu bấm nhầm. Trang riêng như bàn VIP (DEV) chưa hỏi.
 - 25/12: lỗi trang giữ tối đa 500 dòng, 30 ngày, chỉ Chủ xem, không kèm tên, ví, địa chỉ mạng.

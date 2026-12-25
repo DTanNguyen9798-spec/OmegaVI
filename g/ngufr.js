@@ -1596,6 +1596,10 @@ Voi|Éléphant
 Khỉ|Singe
 Cú mèo|Hibou
 Rùa|Tortue
+Máy nghĩ nước bị gián đoạn. Ván vẫn giữ nguyên, thử lại sau vài giây.|Le tour des bots a été interrompu. Votre partie est conservée, réessayez dans quelques secondes.
+Đang có quá nhiều ván cùng lúc. Đợi vài giây rồi thử lại.|Trop de parties en même temps. Attendez quelques secondes puis réessayez.
+Máy đang nghĩ nước, đợi một chút.|Les bots réfléchissent, patientez un instant.
+Máy chủ đang tắt.|Le serveur est en train de s’arrêter.
 Máy|Bot
 Máy #|Bot #
 Máy # +#|Bot # +#
