@@ -27,8 +27,8 @@ const chuan = s => boDau(s).replace(/[\s\u200b-\u200d\u2060\ufeff]+/g, '');
 const tenThat = s => { const t = boDau(s), lien = t.replace(/[^a-z0-9]/g, ''); return THAT_DAI.some(x => lien.includes(x)) || t.split(/[^a-z0-9]+/).some(x => THAT_NGAN.has(x)); };
 // Day tu 8 chu so (ke ca chen dau cach, cham, gach) trong noi dung: giong so tai khoan, so dien thoai, so the that
 const coDaySo = s => /\p{Nd}(?:[\s.,_/()-]*\p{Nd}){7}/u.test(s.replace(/\p{Cf}/gu, ''));
-// Chu tai khoan da xoa: khong con dong, hoac da an danh va khoa (phongthu.js, dev.js)
-const daXoa = (id, ten, khoa) => id != null && (ten == null || (!!khoa && /^da_xoa_/.test(ten))), DA_AN = '(đã ẩn)';
+// Chu tai khoan da xoa: khong con dong, hoac da an danh (phongthu.js, dev.js). Khong xet khoa: quan tri mo khoa nham thi noi dung van phai che
+const daXoa = (id, ten) => id != null && tenXoa(ten), DA_AN = '(đã ẩn)';
 
 // Goi duoc ca khi chua co bang (lenh dev.js go tay). dangCho: cau bao vi sao chua xoa duoc, null la xoa duoc
 const coBangNr = q => !!q("SELECT 1 FROM sqlite_master WHERE name = 'nr_rut_xl'").get();
@@ -108,9 +108,9 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, lim
       return luc !== undefined && (g.at <= luc || !song.has(s));
     };
   }
-  const gdDs = (dk = '', ...a) => { const che = cheTen(); return q(`SELECT g.*, n.name nguoi, n.locked nkhoa, s.name nguoiGui, s.locked skhoa, x.kq, x.at xlLuc, x.ai, x.lydo, x.chip xchip, x.pid xpid, y.pid gpid, y.ai gan FROM nr_gd g LEFT JOIN nr_xl x ON x.gd = g.id
+  const gdDs = (dk = '', ...a) => { const che = cheTen(); return q(`SELECT g.*, n.name nguoi, s.name nguoiGui, x.kq, x.at xlLuc, x.ai, x.lydo, x.chip xchip, x.pid xpid, y.pid gpid, y.ai gan FROM nr_gd g LEFT JOIN nr_xl x ON x.gd = g.id
       LEFT JOIN nr_gan y ON y.id = (SELECT MAX(id) FROM nr_gan WHERE gd = g.id) LEFT JOIN players n ON n.id = COALESCE(x.pid, y.pid, g.pid) LEFT JOIN players s ON s.id = g.gui ${dk} ORDER BY g.id DESC`).all(...a)
-    .map(({ key, kq, xchip, xpid, gpid, dau, vi, nkhoa, skhoa, ...g }) => ({ ...g, chip: kq === 'cong' ? xchip : Math.floor(g.chip), nd: daXoa(g.gui, g.nguoiGui, skhoa) || daXoa(xpid ?? gpid ?? g.pid, g.nguoi, nkhoa) || che(g) ? DA_AN : g.nd, pid: xpid ?? gpid ?? g.pid, tt: kq ?? (gpid ? 'cho' : dau), vi: !kq && !gpid ? vi : null })); };
+    .map(({ key, kq, xchip, xpid, gpid, dau, vi, ...g }) => ({ ...g, chip: kq === 'cong' ? xchip : Math.floor(g.chip), nd: daXoa(g.gui, g.nguoiGui) || daXoa(xpid ?? gpid ?? g.pid, g.nguoi) || che(g) ? DA_AN : g.nd, pid: xpid ?? gpid ?? g.pid, tt: kq ?? (gpid ? 'cho' : dau), vi: !kq && !gpid ? vi : null })); };
   const motGd = id => (Number.isSafeInteger(id) && gdDs('WHERE g.id = ?', id)[0]) || loi(404, 'Không có giao dịch này.');
   // Vi sao khong cong duoc cho nguoi nay luc nay; null la duoc. Tran, khoa, 18+ dung chung ham voi cua hang
   function vuong(p, g) {

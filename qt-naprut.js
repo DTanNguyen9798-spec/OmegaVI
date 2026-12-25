@@ -47,7 +47,8 @@ function ve() {
   document.querySelectorAll('[data-nv]').forEach(x => { x.onchange = () => lam(() => api2('/vip', { id: +x.dataset.nv, nv: x.value }), 'Đã đổi nhân viên phụ trách.'); });
   const xu = v => Math.round(Number(v) * 100);
   if ($('cau')) $('cau').onsubmit = e => { e.preventDefault(); const f = e.target.elements; lam(() => api2('/cau', { tuDong: f.tuDong.checked, tiGia: +f.tiGia.value, tiGiaRut: +f.tiGiaRut.value, toiThieu: xu(f.toiThieu.value), toiDa: xu(f.toiDa.value), muc: f.muc.value.trim().split(/\s+/).map(v => xu(v.replace(',', '.'))), rutMin: +f.rutMin.value, rutNgay: +f.rutNgay.value, vip: Object.fromEntries(D.hang.map(h => [h.ma, xu(f['vip_' + h.ma].value)])) }), 'Đã lưu mức.'); };
-  if ($('the')) $('the').onsubmit = e => { e.preventDefault(); const f = e.target.elements; lam(() => api2('/the', { tiGia: D.cau.tiGia, tien: xu(f.tien.value), n: +f.n.value }), r => `Đã tạo ${r.ds.length} thẻ.`); };
+  const { tiGia } = D.cau; // ti gia dang hien tren man hinh. Tu cap nhat thay D ma khong ve lai o nay, nen gui D luc bam thi may chu khong biet nguoi tao dang thay so cu
+  if ($('the')) $('the').onsubmit = e => { e.preventDefault(); const f = e.target.elements; lam(() => api2('/the', { tiGia, tien: xu(f.tien.value), n: +f.n.value }), r => `Đã tạo ${r.ds.length} thẻ.`); };
 }
 async function tai(het) {
   try {

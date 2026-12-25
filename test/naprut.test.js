@@ -1,5 +1,5 @@
 // Nap, rut gia lap va VIP (naprut.js): chi ban DEV. Muc 8 cua dac ta trong docs/tham-khao/viec-do.md
-const test = require('node:test'), assert = require('node:assert'), fs = require('node:fs'), os = require('node:os'), path = require('node:path'), vm = require('node:vm'), crypto = require('node:crypto');
+const test = require('node:test'), assert = require('node:assert'), fs = require('node:fs'), os = require('node:os'), path = require('node:path'), vm = require('node:vm'), crypto = require('node:crypto'), { spawn } = require('node:child_process');
 const { create, setAdmin, blank } = require('../server.js'), { taoDev } = require('../dev.js'), { dongGoi } = require('../dong-goi.js'), NR = require('../naprut.js');
 const ROOT = path.join(__dirname, '..'), MK = 'mat-khau-thu-1', khoa = () => crypto.randomUUID(), doc = f => fs.readFileSync(path.join(ROOT, f), 'utf8').replace(/\r/g, '');
 const TEP = ['naprut.html', 'naprut-web.js', 'naprut.css', 'qt-naprut.html', 'qt-naprut.js', 'nganhang.html', 'nganhang-web.js', 'nganhang.webmanifest', 'nganhang.svg', 'banvip.html', 'banvip-web.js', 'banvip-ten.js'];
@@ -518,6 +518,46 @@ test('khớp với phần mới: DEV không gửi cảnh báo ra ngoài, Hỗ tr
   const id = (await p.rut(10000)).j.id; await p.huy(id); const s = (await q.get('admin/socai')).j; assert.deepEqual([s.lech, s.dut, s.khongRo], [[], [], []]); assert.ok(s.lyDo.some(x => x.lydo === 'rutgia') && s.lyDo.some(x => x.lydo === 'napgia')); await m.khop(q);
   const ra = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'nr-tinh-')), 'goi'); t.after(() => fs.rmSync(path.dirname(ra), { recursive: true, force: true })); const { ds } = require('../tools/dong-goi-tinh.js').dongGoi(ra); assert.deepEqual(ds.filter(f => /naprut|nganhang|banvip|cuahang/.test(f)), []);
   for (const f of ds.filter(f => /\.(js|html)$/.test(f) && !/goi-anh|^g\/ngu/.test(f))) assert.doesNotMatch(fs.readFileSync(path.join(ra, f), 'utf8'), /naprut|api\/nr|napgia|longho-vip/, f);
+});
+
+test('tài khoản đã xóa rồi bị mở khóa nhầm: nội dung chuyển khoản cũ vẫn bị che', async t => {
+  const m = await mo(t), p = await m.nguoi('se_xoa_ck'), q = await m.quan(); await p.chuyen('Nguyễn Văn Bí Mật'); await p.chuyen('sai chính tả'); await q.lam('gan', { gd: (await q.xem()).gd[0].id, ten: p.ten }); await q.lam('tuchoi', { gd: (await q.xem()).gd[0].id });
+  assert.equal((await p.post('xoataikhoan', { uid: p.id, pass: MK })).status, 200); const nd = async () => (await q.xem()).gd.map(g => g.nd); assert.deepEqual(await nd(), ['(đã ẩn)', '(đã ẩn)']);
+  assert.equal((await q.post('admin/player/lock', { id: p.id, locked: false, reason: 'mở nhầm' })).status, 200); assert.deepEqual(await nd(), ['(đã ẩn)', '(đã ẩn)']); assert.equal((await q.xem('?q=bi mat')).gd.length, 0);
+});
+
+test('máy chủ bị giết giữa lúc nạp, rút, hủy: mở lại không lệch sổ; gửi lại mọi lệnh cùng khóa thì chip vẫn chỉ cộng, trừ một lần', async t => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'nr-chet-')); t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  // Chay o tien trinh rieng de SIGKILL that: khong co buoc dong co so du lieu
+  const ma0 = `const { taoDev } = require('./dev.js'), a = taoDev({ dir: process.argv[1], limits: { register: 1e5 } }); a.server.listen(0, '127.0.0.1', () => console.log('CONG ' + a.server.address().port));`;
+  const con = spawn(process.execPath, ['-e', ma0, dir], { cwd: ROOT, stdio: ['ignore', 'pipe', 'ignore'] }); t.after(() => con.kill('SIGKILL'));
+  const cong = await new Promise((r, e) => { let s = ''; con.stdout.on('data', d => { s += d; const x = /CONG (\d+)/.exec(s); if (x) r(x[1]); }); con.on('exit', () => e(new Error('máy chủ con không mở được'))); });
+  const goi = async (ck, p, b) => { const o = `http://127.0.0.1:${cong}`, r = await fetch(`${o}/api/${p}`, { method: b ? 'POST' : 'GET', headers: { cookie: ck, origin: o, 'content-type': 'application/json' }, body: b && JSON.stringify(b) }); return { st: r.status, j: await r.json(), ck: r.headers.getSetCookie().map(x => x.split(';')[0]).join('; ') }; };
+  const ds = []; for (let i = 0; i < 4; i++) { const r = await goi('', 'register', { name: `chet_${i}`, pass: MK, w: blank() }); assert.equal(r.st, 200); const id = r.j.user.id; await goi(r.ck, 'ch/tuoi', { du18: true }); ds.push({ id, ten: `chet_${i}`, ck: r.ck, nap: Array.from({ length: 15 }, khoa), rut: [] }); }
+  let xong = 0; const chet = new Promise(r => con.on('exit', r));
+  const chay = ds.flatMap(p => [
+    ...p.nap.map(async key => { await goi(p.ck, 'nr/chuyen', { uid: p.id, key, tk: 1, tien: 100, nd: p.ten }); if (++xong === 25) con.kill('SIGKILL'); }),
+    (async () => { for (;;) { const s = (await goi(p.ck, 'nr')).j; if (s.chip < 10000) continue; const key = khoa(); p.rut.push(key); const r = await goi(p.ck, 'nr/rut', { uid: p.id, ver: s.ver, key, chip: 10000, nh: 0 }); if (r.st === 200 && p.rut.length % 2) await goi(p.ck, 'nr/rut/huy', { uid: p.id, id: r.j.id }); } })(),
+  ]);
+  await Promise.allSettled(chay); await chet;
+  const app = taoDev({ dir, limits: { register: 1e5 } }); await new Promise(r => app.server.listen(0, '127.0.0.1', r)); t.after(() => app.close());
+  const o = `http://127.0.0.1:${app.server.address().port}`, gui = async (p, d, b) => { const r = await fetch(`${o}/api/${d}`, { method: 'POST', headers: { cookie: p.ck, origin: o, 'content-type': 'application/json' }, body: JSON.stringify({ uid: p.id, ...b }) }); return { st: r.status, j: await r.json() }; };
+  const so = p => ({ chip: JSON.parse(app.q('SELECT w FROM players WHERE id = ?').get(p.id).w).chip, nap: app.q("SELECT TOTAL(chip) n FROM nr_xl WHERE pid = ? AND kq = 'cong'").get(p.id).n, giu: app.q("SELECT TOTAL(chip) n FROM nr_rut r WHERE pid = ? AND NOT EXISTS (SELECT 1 FROM nr_rut_xl x WHERE x.rut = r.id AND x.kq <> 'duyet')").get(p.id).n });
+  const khop = () => { const d = app.soCai.doiChieu(); assert.deepEqual([d.lech, d.dut, d.khongRo], [[], [], []]); for (const p of ds) { const s = so(p); assert.equal(s.chip, s.nap - s.giu, p.ten); } };
+  assert.ok(app.q('SELECT COUNT(*) n FROM nr_gd').get().n >= 25); assert.equal(app.q('SELECT COUNT(*) n FROM nr_gd g WHERE NOT EXISTS (SELECT 1 FROM nr_xl x WHERE x.gd = g.id)').get().n, 0, 'nhận và cộng là một giao dịch'); khop();
+  for (const p of ds) for (let l = 0; l < 2; l++) for (const x of await Promise.all(p.nap.map(key => gui(p, 'nr/chuyen', { key, tk: 1, tien: 100, nd: p.ten })))) { assert.equal(x.st, 200); if (l) assert.equal(x.j.trung, true); }
+  for (const p of ds) { assert.equal(so(p).nap, 150000); const truoc = so(p).chip; for (const key of p.rut) if (app.q('SELECT 1 FROM nr_rut WHERE pid = ? AND key = ?').get(p.id, key)) assert.equal((await gui(p, 'nr/rut', { ver: 1, key, chip: 10000, nh: 0 })).j.trung, true); assert.equal(so(p).chip, truoc); }
+  khop();
+});
+
+test('trang quản trị: tạo thẻ gửi tỉ giá đang hiện trên màn hình, không phải tỉ giá vừa tự cập nhật ngầm, nên máy chủ từ chối khi tỉ giá đã đổi', async () => {
+  const D = { cau: structuredClone(NR.CAU), hang: NR.HANG, tran: { ngay: 2000 }, quyen: { cs: true, ql: true, chu: true }, dem: {}, doiSoat: {}, tk: [], the: [], vip: [], nv: [], gd: [], rut: [], ttTen: NR.TT, ttRut: NR.TTR, viTen: NR.VI };
+  const o = {}, el = id => o[id] ??= { elements: {} }, gui = [], nut = { dataset: { tab: 'cai' } }; let hen; const cho = () => new Promise(r => setTimeout(r, 5));
+  const c = vm.createContext({ Date, URLSearchParams, location: { pathname: '/qt-naprut.html' }, addEventListener() {}, setInterval: f => { hen = f; }, document: { hidden: false, getElementById: id => ['loc', 'ds', 'tuDong'].includes(id) ? null : el(id), querySelectorAll: s => s === '[data-tab]' ? [nut] : [] },
+    fetch: async (u, b) => { if (b.body) gui.push([u, JSON.parse(b.body)]); return { ok: true, status: 200, json: async () => b.body ? { ds: [] } : structuredClone(D) }; } });
+  vm.runInContext(doc('vanhanh-chung.js') + '\n' + doc('qt-naprut.js'), c); await cho(); nut.onclick(); await cho(); assert.match(o.trang.innerHTML, /name="tiGia" value="10000"/);
+  D.cau.tiGia = 20000; D.cau.tiGiaRut = 20000; hen(); await cho(); assert.match(o.trang.innerHTML, /name="tiGia" value="10000"/, 'ô đang hiện không bị thay');
+  o.bao.scrollIntoView = () => {}; o.the.onsubmit({ preventDefault() {}, target: { elements: { tien: { value: '5' }, n: { value: '2' } } } }); await cho(); assert.deepEqual(gui, [['/api/admin/nr/the', { tiGia: 10000, tien: 500, n: 2 }]]);
 });
 
 test('tiếng Anh: mọi câu người chơi gặp đều dịch được', () => {
