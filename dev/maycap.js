@@ -33,7 +33,7 @@ function ganMay() {
   if (daGan) return; daGan = true;
   const { MAY_BAI, NHIEU, hopLuat } = require('../choi.js');
   hopLuat(`${LUAT}\n;null`);
-  const G = hopLuat('({ capTl, capPm, tlDanh, tlLegal, CAP_GOC, CAP_TH })');
+  const G = hopLuat('({ capTl, capPm, capSmDi, smDem, smSo, smChanDuoc, tlDanh, tlLegal, CAP_GOC, CAP_TH })');
   // Lieng: cap chi la nguong theo cua ba ghe, ghi vao van luc chia; van that chi dem so ban may thang
   const lgGoc = MAY_BAI.lieng;
   MAY_BAI.lieng = () => kho ? kho.cap('lieng') : lgGoc();
@@ -42,7 +42,7 @@ function ganMay() {
     if (ra !== null && !xong && g.done && !g.sap && !g.ep) kho?.vanThat('lieng', g);
     return ra;
   };
-  for (const tro of ['tienlen', 'demla', 'phom']) {
+  for (const tro of ['tienlen', 'demla', 'samloc', 'phom']) {
     const goc = MAY_BAI[tro];
     MAY_BAI[tro] = g => {
       // Kich ban thu (g.cap) va may chu chua mo cong cu: giu cach danh goc
@@ -50,11 +50,11 @@ function ganMay() {
       g.capMay ||= [null, ...kho.cap(tro)];
       const cap = g.capMay[g.turn], th = kho.th(tro, cap);
       if (cap === G.CAP_GOC[tro] && JSON.stringify(th) === JSON.stringify(G.CAP_TH[tro])) return goc(g);
-      return tro === 'phom' ? G.capPm(g, cap, th) : G.tlDanh(g, g.turn, G.capTl(g, g.turn, cap, th));
+      return tro === 'phom' ? G.capPm(g, cap, th) : tro === 'samloc' ? G.capSmDi(g, cap, th) : G.tlDanh(g, g.turn, G.capTl(g, g.turn, cap, th));
     };
     // Thong ke van that: nguoi that chan bao nhieu lan khi chan duoc, may thang bao nhieu van. Van bi ep (kich ban, ep bai) khong tinh
     for (const [viec, f] of Object.entries(NHIEU[tro].viec)) NHIEU[tro].viec[viec] = (g, ...a) => {
-      if (tro !== 'phom' && (viec === 'danh' || viec === 'bo') && !g.done && !g.turn && g.table && G.tlLegal(g.hands[0], g.table, g.must).length) {
+      if (tro !== 'phom' && (viec === 'danh' || viec === 'bo') && !g.done && !g.turn && g.table && (tro === 'samloc' ? G.smChanDuoc(G.smDem(g.hands[0]), G.smSo(g.table)) >= 0 : G.tlLegal(g.hands[0], g.table, g.must).length)) {
         g.hoc ||= [0, 0]; g.hoc[0]++; if (viec === 'danh') g.hoc[1]++;
       }
       const xong = g.done, ra = f(g, ...a);

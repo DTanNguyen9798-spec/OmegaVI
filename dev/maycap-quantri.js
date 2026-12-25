@@ -1,6 +1,6 @@
 // Chi ban DEV: trang "Cấp máy" trong quan tri. Chon cap tung ghe, cho may tu dau, xem da hoc bao nhieu van, dat lai.
 (() => {
-  const TEN = { tienlen: 'Tiến Lên', demla: 'Tiến Lên Đếm Lá', phom: 'Phỏm', lieng: 'Liêng' };
+  const TEN = { tienlen: 'Tiến Lên', demla: 'Tiến Lên Đếm Lá', samloc: 'Sâm Lốc', phom: 'Phỏm', lieng: 'Liêng' };
   const nav = document.createElement('button'); nav.dataset.page = 'maycap'; nav.textContent = 'Cấp máy (DEV)';
   document.querySelector('nav').append(nav);
   let hen;

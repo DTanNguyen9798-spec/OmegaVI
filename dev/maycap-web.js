@@ -8,5 +8,13 @@
   tlNew = (bet, lead, cards) => gan(tlNew0(bet, lead, cards), tlKieu.khoa);
   tlMayDi = (g, p, mau) => khac(g, g.gia ? 'demla' : 'tienlen', p) ? capTl(g, p, g.capMay[p], g.thMay[p]) : tlMayDi0(g, p, mau);
   pmDeal = (bet, first, d) => gan(pmDeal0(bet, first, d), 'phom');
+  // Sam Loc: nguoi di truoc, chia va tra van nhu ban choi; chi nuoc cua ghe may doi theo cap
+  const smTao0 = TL_SAMLOC.tao, smMay0 = TL_SAMLOC.may;
+  TL_SAMLOC.tao = coc => gan(smTao0(coc), 'samloc');
+  TL_SAMLOC.may = g => {
+    const p = g.turn;
+    if (!khac(g, 'samloc', p)) return smMay0(g);
+    if (g.hoi) smTraLoi(capSmDi(g, g.capMay[p], g.thMay[p])); else tlAct(p, capSm(g, p, g.capMay[p], g.thMay[p]));
+  };
   pmBotStep = g => g.turn && khac(g, 'phom', g.turn) ? capPm(g, g.capMay[g.turn], g.thMay[g.turn]) : pmBotStep0(g);
 })();
