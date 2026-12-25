@@ -2547,4 +2547,21 @@ Bạn báo Sâm thành công.|Je Sam-roep is gelukt.
 Bạn chặn được Sâm của @|Je hebt de Sam van @ geblokkeerd
 @ chặn được Sâm của bạn|@ heeft jouw Sam geblokkeerd
 @ chặn được Sâm của @|@ heeft de Sam van @ geblokkeerd
+Chặt!|Gekapt!
+Hoàn tác|Ongedaan maken
+Tìm bàn…|Tafel zoeken…
+Tìm bàn theo tên|Tafel zoeken op naam
+Không có bàn nào khớp.|Geen tafel gevonden.
+Bỏ tìm và lọc|Zoekopdracht en filter wissen
+Lọc theo mức cược|Filteren op inzetniveau
+Mọi mức cược|Alle inzetniveaus
+Mức # chip|Niveau # chips
+Lịch sử đoán|Gokgeschiedenis
+Lá đầu|Eerste kaart
+Bảng hệ số|Vermenigvuldigerstabel
+Hệ số mỗi bước = # × # ÷ số bậc trúng, ít nhất x#.|Vermenigvuldiger per stap = # × # ÷ aantal winnende rangen, minimaal x#.
+Các bước nhân dồn; số chip lấy về làm tròn xuống.|De stappen worden met elkaar vermenigvuldigd; uitbetaalde chips worden naar beneden afgerond.
+Đoán cao từ lá|Hoger gokken vanaf
+Đoán thấp từ lá|Lager gokken vanaf
+Bậc trúng|Winnende rangen
 `);

@@ -2547,4 +2547,21 @@ Bạn báo Sâm thành công.|당신의 삼 선언이 성공했습니다.
 Bạn chặn được Sâm của @|@ 님의 삼을 막았습니다
 @ chặn được Sâm của bạn|@ 님이 당신의 삼을 막았습니다
 @ chặn được Sâm của @|@ 님이 @ 님의 삼을 막았습니다
+Chặt!|자르기!
+Hoàn tác|되돌리기
+Tìm bàn…|테이블 검색…
+Tìm bàn theo tên|이름으로 테이블 검색
+Không có bàn nào khớp.|일치하는 테이블이 없습니다.
+Bỏ tìm và lọc|검색 및 필터 지우기
+Lọc theo mức cược|베팅 단계로 필터
+Mọi mức cược|모든 베팅 단계
+Mức # chip|# 칩 단계
+Lịch sử đoán|예측 기록
+Lá đầu|첫 카드
+Bảng hệ số|배수표
+Hệ số mỗi bước = # × # ÷ số bậc trúng, ít nhất x#.|단계별 배수 = # × # ÷ 당첨 숫자 개수, 최소 x#.
+Các bước nhân dồn; số chip lấy về làm tròn xuống.|각 단계의 배수는 서로 곱해지며, 가져가는 칩은 내림합니다.
+Đoán cao từ lá|높음 예측 기준 카드
+Đoán thấp từ lá|낮음 예측 기준 카드
+Bậc trúng|당첨 숫자 수
 `);

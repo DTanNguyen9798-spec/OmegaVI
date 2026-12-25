@@ -2547,4 +2547,21 @@ Bạn báo Sâm thành công.|Bo Sam a pasa.
 Bạn chặn được Sâm của @|Bo a stòp e Sam di @
 @ chặn được Sâm của bạn|@ a stòp bo Sam
 @ chặn được Sâm của @|@ a stòp e Sam di @
+Chặt!|Korta!
+Hoàn tác|Deshasí
+Tìm bàn…|Buska mesa…
+Tìm bàn theo tên|Buska mesa pa nòmber
+Không có bàn nào khớp.|No tin mesa ku ta kuadra.
+Bỏ tìm và lọc|Kita buskeda i filter
+Lọc theo mức cược|Filtra segun nivel di apuesta
+Mọi mức cược|Tur nivel di apuesta
+Mức # chip|Nivel di # chip
+Lịch sử đoán|Historia di predikshon
+Lá đầu|Promé karta
+Bảng hệ số|Tabel di faktor
+Hệ số mỗi bước = # × # ÷ số bậc trúng, ít nhất x#.|Faktor pa kada paso = # × # ÷ kantidat di rango ganadó, por lo ménos x#.
+Các bước nhân dồn; số chip lấy về làm tròn xuống.|E pasonan ta multipliká ku otro; chipnan ku bo saka ta wòrdu rondá abou.
+Đoán cao từ lá|Mas haltu for di
+Đoán thấp từ lá|Mas abou for di
+Bậc trúng|Rangonan ganadó
 `);

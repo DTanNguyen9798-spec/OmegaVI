@@ -2547,4 +2547,21 @@ Bạn báo Sâm thành công.|O seu Sam deu certo.
 Bạn chặn được Sâm của @|Você barrou o Sam de @
 @ chặn được Sâm của bạn|@ barrou o seu Sam
 @ chặn được Sâm của @|@ barrou o Sam de @
+Chặt!|Corte!
+Hoàn tác|Desfazer
+Tìm bàn…|Buscar mesa…
+Tìm bàn theo tên|Buscar mesa pelo nome
+Không có bàn nào khớp.|Nenhuma mesa corresponde.
+Bỏ tìm và lọc|Limpar busca e filtro
+Lọc theo mức cược|Filtrar por nível de aposta
+Mọi mức cược|Todos os níveis de aposta
+Mức # chip|Nível de # fichas
+Lịch sử đoán|Histórico de palpites
+Lá đầu|Primeira carta
+Bảng hệ số|Tabela de multiplicadores
+Hệ số mỗi bước = # × # ÷ số bậc trúng, ít nhất x#.|Multiplicador por passo = # × # ÷ número de valores vencedores, no mínimo x#.
+Các bước nhân dồn; số chip lấy về làm tròn xuống.|Os passos se multiplicam; as fichas retiradas são arredondadas para baixo.
+Đoán cao từ lá|Palpite maior a partir de
+Đoán thấp từ lá|Palpite menor a partir de
+Bậc trúng|Valores vencedores
 `);

@@ -2547,4 +2547,21 @@ Bạn báo Sâm thành công.|Sam-mu berhasil.
 Bạn chặn được Sâm của @|Kamu menggagalkan Sam dari @
 @ chặn được Sâm của bạn|@ menggagalkan Sam-mu
 @ chặn được Sâm của @|@ menggagalkan Sam dari @
+Chặt!|Tebas!
+Hoàn tác|Urungkan
+Tìm bàn…|Cari meja…
+Tìm bàn theo tên|Cari meja berdasarkan nama
+Không có bàn nào khớp.|Tidak ada meja yang cocok.
+Bỏ tìm và lọc|Hapus pencarian dan filter
+Lọc theo mức cược|Saring menurut tingkat taruhan
+Mọi mức cược|Semua tingkat taruhan
+Mức # chip|Tingkat # chip
+Lịch sử đoán|Riwayat tebakan
+Lá đầu|Kartu pertama
+Bảng hệ số|Tabel pengali
+Hệ số mỗi bước = # × # ÷ số bậc trúng, ít nhất x#.|Pengali tiap langkah = # × # ÷ jumlah peringkat yang menang, paling sedikit x#.
+Các bước nhân dồn; số chip lấy về làm tròn xuống.|Pengali tiap langkah dikalikan; chip yang diambil dibulatkan ke bawah.
+Đoán cao từ lá|Tebak lebih tinggi dari
+Đoán thấp từ lá|Tebak lebih rendah dari
+Bậc trúng|Peringkat menang
 `);

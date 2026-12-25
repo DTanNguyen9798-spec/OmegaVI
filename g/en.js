@@ -2033,6 +2033,23 @@ Bạn báo Sâm thành công.|Your Sam call went through.
 Bạn chặn được Sâm của @|You blocked @'s Sam
 @ chặn được Sâm của bạn|@ blocked your Sam
 @ chặn được Sâm của @|@ blocked @'s Sam
+Chặt!|Chop!
+Hoàn tác|Undo
+Tìm bàn…|Search tables…
+Tìm bàn theo tên|Search tables by name
+Không có bàn nào khớp.|No matching tables.
+Bỏ tìm và lọc|Clear search and filter
+Lọc theo mức cược|Filter by bet level
+Mọi mức cược|All bet levels
+Mức # chip|# chip level
+Lịch sử đoán|Guess history
+Lá đầu|First card
+Bảng hệ số|Multiplier table
+Hệ số mỗi bước = # × # ÷ số bậc trúng, ít nhất x#.|Multiplier per step = # × # ÷ number of winning ranks, at least x#.
+Các bước nhân dồn; số chip lấy về làm tròn xuống.|Steps multiply together; chips cashed out are rounded down.
+Đoán cao từ lá|Higher guess from
+Đoán thấp từ lá|Lower guess from
+Bậc trúng|Winning ranks
 `;
 const NGU_DS = [['vi', 'Tiếng Việt'], ['en', 'English'], ['zhcn', '简体中文', 'zh-Hans'], ['zhtw', '繁體中文', 'zh-Hant'], ['hi', 'हिन्दी'], ['es', 'Español'], ['fr', 'Français'], ['ar', 'العربية'], ['bn', 'বাংলা'], ['pt', 'Português'],
   ['ru', 'Русский'], ['id', 'Bahasa Indonesia'], ['ja', '日本語'], ['de', 'Deutsch'], ['ko', '한국어'], ['th', 'ไทย'], ['nl', 'Nederlands'], ['pap', 'Papiamentu']];

@@ -2547,4 +2547,21 @@ Bạn báo Sâm thành công.|Votre Sam a réussi.
 Bạn chặn được Sâm của @|Vous avez contré le Sam de @
 @ chặn được Sâm của bạn|@ a contré votre Sam
 @ chặn được Sâm của @|@ a contré le Sam de @
+Chặt!|Coupe !
+Hoàn tác|Annuler
+Tìm bàn…|Chercher une table…
+Tìm bàn theo tên|Chercher une table par nom
+Không có bàn nào khớp.|Aucune table ne correspond.
+Bỏ tìm và lọc|Effacer la recherche et le filtre
+Lọc theo mức cược|Filtrer par niveau de mise
+Mọi mức cược|Tous les niveaux de mise
+Mức # chip|Niveau # jetons
+Lịch sử đoán|Historique des paris
+Lá đầu|Première carte
+Bảng hệ số|Tableau des coefficients
+Hệ số mỗi bước = # × # ÷ số bậc trúng, ít nhất x#.|Coefficient par étape = # × # ÷ nombre de rangs gagnants, au minimum x#.
+Các bước nhân dồn; số chip lấy về làm tròn xuống.|Les étapes se multiplient ; les jetons encaissés sont arrondis à l’inférieur.
+Đoán cao từ lá|Plus haut depuis
+Đoán thấp từ lá|Plus bas depuis
+Bậc trúng|Rangs gagnants
 `);

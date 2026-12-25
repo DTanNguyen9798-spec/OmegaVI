@@ -2547,4 +2547,21 @@ Bạn báo Sâm thành công.|你的 Sam 宣告成功。
 Bạn chặn được Sâm của @|你攔下了 @ 的 Sam
 @ chặn được Sâm của bạn|@ 攔下了你的 Sam
 @ chặn được Sâm của @|@ 攔下了 @ 的 Sam
+Chặt!|斬！
+Hoàn tác|復原
+Tìm bàn…|搜尋牌桌…
+Tìm bàn theo tên|依名稱搜尋牌桌
+Không có bàn nào khớp.|沒有符合的牌桌。
+Bỏ tìm và lọc|清除搜尋與篩選
+Lọc theo mức cược|依下注級別篩選
+Mọi mức cược|所有下注級別
+Mức # chip|# 籌碼級別
+Lịch sử đoán|猜測紀錄
+Lá đầu|首張牌
+Bảng hệ số|倍率表
+Hệ số mỗi bước = # × # ÷ số bậc trúng, ít nhất x#.|每步倍率 = # × # ÷ 中獎點數個數，最低 x#。
+Các bước nhân dồn; số chip lấy về làm tròn xuống.|各步倍率累乘；取回的籌碼無條件捨去取整。
+Đoán cao từ lá|猜大時的目前牌
+Đoán thấp từ lá|猜小時的目前牌
+Bậc trúng|中獎點數
 `);

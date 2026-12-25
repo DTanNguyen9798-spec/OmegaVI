@@ -2547,4 +2547,21 @@ Bạn báo Sâm thành công.|あなたのサム宣言が成功しました。
 Bạn chặn được Sâm của @|@ のサムを阻止しました
 @ chặn được Sâm của bạn|@ があなたのサムを阻止
 @ chặn được Sâm của @|@ が @ のサムを阻止
+Chặt!|切り！
+Hoàn tác|元に戻す
+Tìm bàn…|テーブルを検索…
+Tìm bàn theo tên|名前でテーブルを検索
+Không có bàn nào khớp.|該当するテーブルはありません。
+Bỏ tìm và lọc|検索と絞り込みを解除
+Lọc theo mức cược|賭け額レベルで絞り込む
+Mọi mức cược|すべての賭け額レベル
+Mức # chip|# チップレベル
+Lịch sử đoán|予想の履歴
+Lá đầu|最初の札
+Bảng hệ số|倍率表
+Hệ số mỗi bước = # × # ÷ số bậc trúng, ít nhất x#.|1段階の倍率 = # × # ÷ 当たりの数字の数（最低 x#）。
+Các bước nhân dồn; số chip lấy về làm tròn xuống.|各段階の倍率は掛け合わされ、受け取るチップは切り捨てです。
+Đoán cao từ lá|「高い」予想の元の札
+Đoán thấp từ lá|「低い」予想の元の札
+Bậc trúng|当たりの数字の数
 `);

@@ -2547,4 +2547,21 @@ Bạn báo Sâm thành công.|Deine Sam-Ansage ist gelungen.
 Bạn chặn được Sâm của @|Du hast das Sam von @ gestoppt
 @ chặn được Sâm của bạn|@ hat dein Sam gestoppt
 @ chặn được Sâm của @|@ hat das Sam von @ gestoppt
+Chặt!|Geschlagen!
+Hoàn tác|Rückgängig
+Tìm bàn…|Tisch suchen…
+Tìm bàn theo tên|Tisch nach Namen suchen
+Không có bàn nào khớp.|Kein passender Tisch.
+Bỏ tìm và lọc|Suche und Filter löschen
+Lọc theo mức cược|Nach Einsatzstufe filtern
+Mọi mức cược|Alle Einsatzstufen
+Mức # chip|Stufe # Chips
+Lịch sử đoán|Tippverlauf
+Lá đầu|Erste Karte
+Bảng hệ số|Multiplikatortabelle
+Hệ số mỗi bước = # × # ÷ số bậc trúng, ít nhất x#.|Multiplikator je Schritt = # × # ÷ Anzahl der Gewinnränge, mindestens x#.
+Các bước nhân dồn; số chip lấy về làm tròn xuống.|Die Schritte werden miteinander multipliziert; ausgezahlte Chips werden abgerundet.
+Đoán cao từ lá|Höher tippen ab
+Đoán thấp từ lá|Tiefer tippen ab
+Bậc trúng|Gewinnränge
 `);
