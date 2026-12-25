@@ -5,7 +5,7 @@ const PRIZES = [10, 20, 30, 50, 80, 100]; // nhu app.js (test so hai bang)
 const isObj = v => v !== null && typeof v === 'object' && !Array.isArray(v), dung = v => typeof v === 'boolean';
 // Cai dat trinh duyet duoc luu. Khong muc nao dinh toi chip, diem, ket qua hay thong ke
 const CAI = {
-  sound: dung, calm: dung, calmTay: dung, music: dung, txNan: dung, xdNan: dung, bcNan: dung,
+  sound: dung, calm: dung, calmTay: dung, music: dung, txNan: dung, xdNan: dung, bcNan: dung, chiaNhanh: dung,
   vol: v => typeof v === 'number' && v >= 0 && v <= 1,
   fav: v => Array.isArray(v) && v.length <= 100 && v.every(x => typeof x === 'string' && /^[\w-]{1,40}$/.test(x)),
   deo: v => isObj(v) && Object.values(v).every(x => typeof x === 'string' && x.length <= 40), // quantri.js luu() bo mon chua co
