@@ -88,6 +88,7 @@
     const b = await api('GET', 'bienlai/mot?van=' + encodeURIComponent(van)), c = b.congBang, them = (chu, lop) => o.append(tao('div', chu, lop)), dau = n => (n >= 0 ? '+' : '') + vi(n);
     o.textContent = '';
     o.append(ma2('Mã ván', b.van));
+    if (b.phien) o.append(ma2('Phiên bản luật', b.phien)); else them('Ván này không ghi phiên bản luật.', 'mo');
     them(b.hu ? `Đặt ${vi(b.dat)}, nhận ${vi(b.tra)}, trong đó nổ hũ ${vi(b.hu)}.` : `Đặt ${vi(b.dat)}, nhận ${vi(b.tra)}.`);
     them(b.live ? `Lãi lỗ ở ví bàn Live: ${dau(b.lai)}.` : b.soSau === null ? `Sổ cái: ${dau(b.lai)}.` : `Sổ cái: ${dau(b.lai)}, số dư sau ${vi(b.soSau)}.`);
     them(b.live ? (b.khop ? 'Sổ bàn Live khớp với ván.' : 'SỔ BÀN LIVE KHÔNG KHỚP VỚI VÁN.') : b.khop ? 'Sổ cái khớp với ván.' : 'SỔ CÁI KHÔNG KHỚP VỚI VÁN.', b.khop ? 'ok' : 'ep');
@@ -114,6 +115,9 @@
     }
     if (c.huThu && c.rut?.[c.huThu - 1]) them(`Lượt rút nổ hũ của bạn là số thứ ${c.huThu} trong dãy, ra ${c.rut[c.huThu - 1][1]} trong ${vi(c.rut[c.huThu - 1][0])} số tính từ 0. Ra 0 là trúng.`, 'mo');
     o.append(ma2('Cược', b.buoc.map(x => JSON.stringify(x.cuoc)).join('\n')), ma2('Kết quả', JSON.stringify(b.kq)));
+    const kn = tao('button', 'Khiếu nại ván này'); // trang tro giup mo san phieu gan ma van; may chu kiem chu van (hotro.js)
+    kn.onclick = () => location.assign('/hotro.html?van=' + encodeURIComponent(b.van));
+    o.append(kn);
     if (c.trangThai !== 'kiem_duoc') return;
     const nut = tao('button', 'Kiểm lại trên máy này'), ra = tao('div');
     nut.onclick = () => { nut.disabled = true; return Promise.all([kiem(c), tinhLai(b)]).then(([r, tl]) => {

@@ -2565,4 +2565,11 @@ Các bước nhân dồn; số chip lấy về làm tròn xuống.|Les étapes s
 Đoán cao từ lá|Plus haut depuis
 Đoán thấp từ lá|Plus bas depuis
 Bậc trúng|Rangs gagnants
+Phiên bản luật|Version des règles
+Ván này không ghi phiên bản luật.|La version des règles n’est pas enregistrée pour cette manche.
+Khiếu nại ván này|Contester cette manche
+Ván này đã có yêu cầu số #.|Cette manche a déjà la demande numéro #.
+Hãy trả lời thêm trong yêu cầu đó.|Répondez dans cette demande.
+Không có ván này, hoặc ván đã quá hạn giữ.|Cette manche n’existe pas ou sa durée de conservation est dépassée.
+Khiếu nại ván phải chọn loại Khiếu nại ván chơi.|Pour contester une manche, choisissez le type « Contestation d'une partie ».
 `);

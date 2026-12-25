@@ -2565,4 +2565,11 @@ Các bước nhân dồn; số chip lấy về làm tròn xuống.|Los pasos se 
 Đoán cao từ lá|Predecir mayor desde
 Đoán thấp từ lá|Predecir menor desde
 Bậc trúng|Rangos ganadores
+Phiên bản luật|Versión de las reglas
+Ván này không ghi phiên bản luật.|Esta ronda no tiene registrada la versión de las reglas.
+Khiếu nại ván này|Reclamar esta ronda
+Ván này đã có yêu cầu số #.|Esta ronda ya tiene la solicitud número #.
+Hãy trả lời thêm trong yêu cầu đó.|Responde dentro de esa solicitud.
+Không có ván này, hoặc ván đã quá hạn giữ.|No existe esta ronda o ya pasó el plazo de conservación.
+Khiếu nại ván phải chọn loại Khiếu nại ván chơi.|Para reclamar una ronda hay que elegir el tipo «Reclamo sobre una partida».
 `);

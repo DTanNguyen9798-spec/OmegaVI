@@ -2565,4 +2565,11 @@ Các bước nhân dồn; số chip lấy về làm tròn xuống.|各段階の�
 Đoán cao từ lá|「高い」予想の元の札
 Đoán thấp từ lá|「低い」予想の元の札
 Bậc trúng|当たりの数字の数
+Phiên bản luật|ルールのバージョン
+Ván này không ghi phiên bản luật.|このラウンドにはルールのバージョンが記録されていません。
+Khiếu nại ván này|このラウンドに異議を申し立てる
+Ván này đã có yêu cầu số #.|このラウンドにはすでに番号 # のリクエストがあります。
+Hãy trả lời thêm trong yêu cầu đó.|そのリクエスト内で返信してください。
+Không có ván này, hoặc ván đã quá hạn giữ.|このラウンドは存在しないか、保存期間を過ぎています。
+Khiếu nại ván phải chọn loại Khiếu nại ván chơi.|ラウンドの異議申し立てでは、種類「ゲーム結果への異議」を選んでください。
 `);

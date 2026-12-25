@@ -2565,4 +2565,11 @@ Các bước nhân dồn; số chip lấy về làm tròn xuống.|各步倍率�
 Đoán cao từ lá|猜大时的当前牌
 Đoán thấp từ lá|猜小时的当前牌
 Bậc trúng|中奖点数
+Phiên bản luật|规则版本
+Ván này không ghi phiên bản luật.|本局未记录规则版本。
+Khiếu nại ván này|对本局提出申诉
+Ván này đã có yêu cầu số #.|本局已有编号为 # 的请求。
+Hãy trả lời thêm trong yêu cầu đó.|请在该请求中继续回复。
+Không có ván này, hoặc ván đã quá hạn giữ.|没有这一局，或已超过保存期限。
+Khiếu nại ván phải chọn loại Khiếu nại ván chơi.|对局申诉必须选择请求类型“游戏对局申诉”。
 `);

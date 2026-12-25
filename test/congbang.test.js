@@ -380,3 +380,12 @@ test('Casino Live no hu (DEV): moi nguoi moi van mot luot, rut tu hat da cam ket
   const { taoCanSoi } = require('../dev/cansoi.js'); app.tx(() => {}); assert.ok(!(await taoCanSoi({ store: app, Err: Error, admin: x => x, casino: app.casino }).soi()).some(x => /Live/.test(x)));
   const live = await mo(t, require('../server.js').create, {}); assert.equal(live.app.q("SELECT COUNT(*) n FROM pragma_table_info('lv_cuoc') WHERE name IN ('hu', 'huThu')").get().n, 0);
   });
+
+test('Casino Live: so rut tu chuoi hat bam san mot lan giong het soThu (ca van dong nguoi)', () => {
+  const { soDan, soThu } = require('../congbang.js'), crypto = require('node:crypto');
+  const dai = Array.from({ length: 300 }, () => crypto.randomUUID()).join('.');
+  for (const hatKhach of ['', 'a', 'x'.repeat(55), 'x'.repeat(64), dai]) for (const hat of [crypto.randomBytes(32).toString('hex'), 'ngan', 'd'.repeat(100)]) {
+    const so = soDan(hat, hatKhach);
+    for (let i = 0; i < 40; i++) { const n = [2, 6, 37, 1000, 2 ** 47 + 1][i % 5]; assert.equal(so(i, n), soThu(hat, hatKhach, i, n), `${hatKhach.length}/${hat.length}/${i}`); } // 2^47 + 1: gan nua so lan roi vao phan du, k phai tang
+  }
+});

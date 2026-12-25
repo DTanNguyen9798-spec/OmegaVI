@@ -1,4 +1,5 @@
 // Trung tam ho tro (docs/ke-hoach-van-hanh.md muc 5). Chi ban DEV. May chu giu phieu, han, gioi han gui va nhat ky.
+const { vanCua } = require('./dev/bienlai.js');
 const GIO = 36e5, NGAY = 864e5;
 // Loai yeu cau: [ten hien, muc mac dinh]. Muc khan cho duoi 18, mat kiem soat, tai khoan bi chiem
 const LOAI = {
@@ -52,6 +53,9 @@ function gan({ store, Err, player, pub, admin, lim, coSoThe, vip = () => null })
     CREATE INDEX IF NOT EXISTS ht_log_phieu ON ht_log(phieu, id);
     CREATE TABLE IF NOT EXISTS ht_mau(id INTEGER PRIMARY KEY AUTOINCREMENT, ten TEXT NOT NULL, nd TEXT NOT NULL);
     ${['ht_tin', 'ht_log'].map(chiThem).join('\n')}`);
+  // van: ma van bi khieu nai (null voi yeu cau khac). Moi nguoi moi van mot phieu
+  if (!q("SELECT 1 FROM pragma_table_info('ht_phieu') WHERE name = 'van'").get()) db.exec('ALTER TABLE ht_phieu ADD COLUMN van TEXT');
+  db.exec('CREATE UNIQUE INDEX IF NOT EXISTS ht_phieu_van ON ht_phieu(pid, van) WHERE van IS NOT NULL');
   if (!coMau) for (const [t, n] of MAU) q('INSERT INTO ht_mau(ten, nd) VALUES(?, ?)').run(t, n);
 
   const log = (phieu, ai, viec) => q('INSERT INTO ht_log(at, phieu, ai, viec) VALUES(?, ?, ?, ?)').run(Date.now(), phieu, ai, viec);
@@ -72,15 +76,15 @@ function gan({ store, Err, player, pub, admin, lim, coSoThe, vip = () => null })
     for (const p of q("SELECT id FROM ht_phieu WHERE tt = 'cho' AND cho_tu < ?").all(nay - 7 * NGAY)) { q("UPDATE ht_phieu SET tt = 'dong', xong = ?, capnhat = ? WHERE id = ?").run(nay, nay, p.id); log(p.id, '(hệ thống)', 'Đóng vì khách không trả lời sau 7 ngày'); }
   }
   const moLaiDuoc = p => p.tt !== 'xong' && p.tt !== 'dong' || Date.now() - (p.xong ?? p.capnhat) <= 30 * NGAY;
-  function taoPhieu(pid, loai, tieude, noidung, ten, mau = 0) {
+  function taoPhieu(pid, loai, tieude, noidung, ten, mau = 0, van = null) {
     const nay = Date.now(), v = pid && vip(pid), muc = v?.uuTien && LOAI[loai][1] === 'thuong' ? 'cao' : LOAI[loai][1], [h1, hx] = han(muc, loai);
-    const id = Number(q('INSERT INTO ht_phieu(pid, loai, muc, tieude, tt, luc, han1, hanx, capnhat, mau) VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?)').run(pid, loai, muc, tieude, 'moi', nay, nay + h1 * GIO, nay + hx * GIO, nay, mau).lastInsertRowid);
+    const id = Number(q('INSERT INTO ht_phieu(pid, loai, muc, tieude, tt, luc, han1, hanx, capnhat, mau, van) VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)').run(pid, loai, muc, tieude, 'moi', nay, nay + h1 * GIO, nay + hx * GIO, nay, mau, van).lastInsertRowid);
     tin(id, 'khach', ten, noidung); log(id, ten, `Tạo yêu cầu (${LOAI[loai][0]}, mức ${MUC[muc]})`);
     if (v?.nv) { q('UPDATE ht_phieu SET nguoi = ? WHERE id = ?').run(v.nv, id); log(id, '(hệ thống)', `Giao cho nhân viên phụ trách VIP: ${v.nv}`); }
     return q('SELECT * FROM ht_phieu WHERE id = ?').get(id);
   }
   const cuaToi = c => { const p = phieu(c.body.id); if (p.pid !== c.player.id) loi(404, 'Không có yêu cầu này.'); return p; }; // khong lo phieu nguoi khac co ton tai
-  const congKhai = p => ({ id: p.id, loai: LOAI[p.loai][0], tt: p.tt, ttTen: TT[p.tt], tieude: p.tieude, luc: p.luc, han1: p.tra1 ? null : p.han1, sao: p.sao, traLoiDuoc: moLaiDuoc(p),
+  const congKhai = p => ({ id: p.id, loai: LOAI[p.loai][0], tt: p.tt, ttTen: TT[p.tt], tieude: p.tieude, van: p.van, luc: p.luc, han1: p.tra1 ? null : p.han1, sao: p.sao, traLoiDuoc: moLaiDuoc(p),
     tin: q("SELECT at, vai, nd FROM ht_tin WHERE phieu = ? AND vai <> 'noibo' ORDER BY id").all(p.id) }); // khong gui ghi chu noi bo, ten nhan vien
 
   const routes = {
@@ -90,10 +94,17 @@ function gan({ store, Err, player, pub, admin, lim, coSoThe, vip = () => null })
       const pid = c.player.id, { loai } = c.body;
       if (!co(LOAI, loai)) loi(400, 'Chọn loại yêu cầu.');
       const tieude = chu(c.body.tieude, 5, 100, 'Tiêu đề'), noidung = chu(c.body.noidung, 10, 2000, 'Nội dung');
+      const van = c.body.van ?? null;
+      if (van !== null) {
+        if (loai !== 'khieuNai') loi(400, 'Khiếu nại ván phải chọn loại Khiếu nại ván chơi.');
+        if (typeof van !== 'string' || van.length > 100 || !vanCua(q, pid, van)) loi(404, 'Không có ván này, hoặc ván đã quá hạn giữ.'); // cung cau tra loi cho van cua nguoi khac
+        const cu = q('SELECT id FROM ht_phieu WHERE pid = ? AND van = ?').get(pid, van);
+        if (cu) loi(409, `Ván này đã có yêu cầu số ${cu.id}. Hãy trả lời thêm trong yêu cầu đó.`);
+      }
       // Gioi han luu trong co so du lieu nen khoi dong lai may chu khong xoa duoc
       if (q('SELECT COUNT(*) n FROM ht_phieu WHERE pid = ? AND luc > ?').get(pid, Date.now() - NGAY).n >= 5) loi(429, 'Bạn đã gửi 5 yêu cầu trong 24 giờ qua. Hãy trả lời thêm trong yêu cầu đã gửi.');
       if (q("SELECT COUNT(*) n FROM ht_phieu WHERE pid = ? AND tt NOT IN ('xong', 'dong')").get(pid).n >= 5) loi(429, 'Bạn đang có 5 yêu cầu chưa xong. Hãy trả lời thêm trong yêu cầu đã gửi.');
-      const p = taoPhieu(pid, loai, tieude, noidung, `#${pid}`);
+      const p = taoPhieu(pid, loai, tieude, noidung, `#${pid}`, 0, van);
       return { id: p.id, han1: p.han1 };
     }),
     'POST /api/ht/them': player(8192, c => {
@@ -124,7 +135,7 @@ function gan({ store, Err, player, pub, admin, lim, coSoThe, vip = () => null })
       if (f('tt') === 'mo') ds = ds.filter(p => p.tt !== 'xong' && p.tt !== 'dong'); else if (f('tt')) ds = ds.filter(p => p.tt === f('tt'));
       for (const k of ['muc', 'loai', 'nguoi']) if (f(k)) ds = ds.filter(p => p[k] === f(k));
       if (f('tre')) ds = ds.filter(p => p.tre);
-      if (s) ds = ds.filter(p => p.tieude.toLowerCase().includes(s) || p.ten.toLowerCase().includes(s) || String(p.id) === s);
+      if (s) ds = ds.filter(p => p.tieude.toLowerCase().includes(s) || p.ten.toLowerCase().includes(s) || String(p.id) === s || p.van?.toLowerCase() === s);
       // Dang mo len truoc, gap nhat len dau
       const dong = p => +(p.tt === 'xong' || p.tt === 'dong');
       ds.sort((a, b) => dong(a) - dong(b) || (dong(a) ? b.id - a.id : a.hanx - b.hanx));

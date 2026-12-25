@@ -2565,4 +2565,11 @@ Các bước nhân dồn; số chip lấy về làm tròn xuống.|Pengali tiap 
 Đoán cao từ lá|Tebak lebih tinggi dari
 Đoán thấp từ lá|Tebak lebih rendah dari
 Bậc trúng|Peringkat menang
+Phiên bản luật|Versi aturan
+Ván này không ghi phiên bản luật.|Versi aturan tidak tercatat untuk ronde ini.
+Khiếu nại ván này|Ajukan keberatan atas ronde ini
+Ván này đã có yêu cầu số #.|Ronde ini sudah punya permintaan nomor #.
+Hãy trả lời thêm trong yêu cầu đó.|Silakan balas di dalam permintaan itu.
+Không có ván này, hoặc ván đã quá hạn giữ.|Ronde ini tidak ada, atau sudah melewati masa penyimpanan.
+Khiếu nại ván phải chọn loại Khiếu nại ván chơi.|Keberatan atas ronde harus memakai jenis permintaan “Keberatan atas ronde permainan”.
 `);

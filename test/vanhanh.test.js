@@ -251,3 +251,50 @@ test('trang hỗ trợ: vai chỉ xem không có nút trả lời, sửa phiếu
   }
   const { c } = dung(undefined); await c.tai(); let xong; const cho = c.lam(() => new Promise(r => { xong = r; }), 'Đã gửi.'); assert.deepEqual(nut.map(b => b.disabled), [true, true]); xong(); await cho; assert.deepEqual(nut.map(b => b.disabled), [false, false]);
 });
+
+test('khiếu nại ván: biên lai ghi phiên bản luật, chỉ chủ ván gửi được, không gửi đúp, giữ giới hạn sẵn có, hỗ trợ thấy mã ván', async t => {
+  const { PHIEN } = require('../tinhlai.js');
+  const m = await mo(t), a = await m.nguoi('chu_van', 1e6), b = await m.nguoi('nguoi_khac', 1e6), q = await m.quan();
+  a.datChip(1e6);
+  const ver = () => m.app.q('SELECT ver FROM players WHERE id = ?').get(a.id).ver;
+  const dat = async () => { const r = await a.post('choi', { uid: a.id, ver: ver(), ma: khoa(), tro: 'taixiu', cuoc: { cua: 'tai', muc: 100 } }); assert.equal(r.status, 200, r.chu); };
+  await dat(); await dat();
+  const [v1, v2] = (await a.get('bienlai')).j.ds.map(x => x.van);
+  assert.equal((await a.get('bienlai/mot?van=' + v1)).j.phien, PHIEN);
+  // Phien ban la cua luc mo van, khong phai cua may chu luc xem; van bi ep van ghi; van cu khong co thi null
+  m.app.q("UPDATE choi_van SET cb = json_set(cb, '$.luat', 'cu', '$.ap.luat', 'cu', '$.ep', json('true')) WHERE van = ?").run(v2);
+  assert.equal((await a.get('bienlai/mot?van=' + v2)).j.phien, 'cu');
+  m.app.q('UPDATE choi_van SET cb = NULL WHERE van = ?').run(v2);
+  assert.equal((await a.get('bienlai/mot?van=' + v2)).j.phien, null);
+
+  const gui = (ai, them) => ai.post('ht/gui', { loai: 'khieuNai', tieude: 'Khiếu nại ván này', noidung: 'Tôi không đồng ý với kết quả.', ...them });
+  assert.equal((await gui(m.khach(), { van: v1 })).status, 401);
+  assert.equal((await gui(b, { van: v1 })).status, 404, 'ván của người khác');
+  for (const van of ['khong-co', 'live:longho:1', '', 5, [v1], 'x'.repeat(101)]) assert.equal((await gui(a, { van })).status, 404, String(van));
+  assert.equal((await gui(a, { van: v1, loai: 'khac' })).status, 400);
+  assert.equal(m.app.q('SELECT COUNT(*) n FROM ht_phieu').get().n, 0);
+  const kq = await Promise.all([1, 2, 3].map(() => gui(a, { van: v1 })));
+  assert.deepEqual(kq.map(r => r.status).sort(), [200, 409, 409]);
+  const { id } = kq.find(r => r.status === 200).j;
+  assert.ok(kq.find(r => r.status === 409).j.error.includes(`số ${id}.`));
+  assert.equal(m.app.q('SELECT COUNT(*) n FROM ht_phieu').get().n, 1);
+  // Van Live cua minh: nhan; cua nguoi khac: khong
+  m.app.q("INSERT INTO lv_cuoc(van, ban, pid, cua, dat) VALUES(123, 'longho', ?, '{}', 100)").run(a.id);
+  assert.equal((await gui(b, { van: 'live:longho:123' })).status, 404);
+  assert.equal((await gui(a, { van: 'live:longho:123' })).status, 200);
+  for (const van of ['live:longho:0123', 'live:longho:0000000000000123']) assert.equal((await gui(a, { van })).status, 404, 'cách viết khác của cùng ván'); // khong lach duoc mot van mot phieu
+  assert.equal((await gui(a, { van: 'live:longho:123' })).status, 409);
+
+  assert.equal((await a.get('ht/toi')).j.ds.find(p => p.id === id).van, v1);
+  assert.equal((await q.get('admin/ht/phieu?id=' + id)).j.phieu.van, v1);
+  assert.deepEqual((await q.get('admin/ht?q=' + v1)).j.ds.map(p => p.id), [id]);
+  // Gioi han 5 yeu cau cua ho tro tinh ca khieu nai van
+  for (let i = 0; i < 3; i++) assert.equal((await gui(a, { loai: 'khac' })).status, 200);
+  await dat();
+  const v3 = (await a.get('bienlai')).j.ds[0].van;
+  assert.equal((await gui(a, { van: v3 })).status, 429);
+  // Chu moi co ban dich tieng Anh
+  const c = { localStorage: { getItem: () => 'en' }, window: {}, NodeFilter: {}, document: { documentElement: {}, body: {}, createTreeWalker: () => ({ nextNode: () => false }), addEventListener() {} } };
+  vm.createContext(c); vm.runInContext(doc('g/en.js').replace("if (NGU !== 'vi' && typeof document", "if (false && typeof document") + doc('vanhanh-dich.js') + ';this.enDich=enDich', c);
+  for (const s of ['Phiên bản luật:', 'Ván này không ghi phiên bản luật.', 'Khiếu nại ván này', 'Ván này đã có yêu cầu số 7. Hãy trả lời thêm trong yêu cầu đó.', 'Không có ván này, hoặc ván đã quá hạn giữ.', 'Khiếu nại ván phải chọn loại Khiếu nại ván chơi.', 'Mã ván']) assert.doesNotMatch(c.enDich(s), /[ăâđêôơưạ-ỹ]/i, s);
+});

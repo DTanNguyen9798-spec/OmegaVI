@@ -441,7 +441,7 @@ function taoChoi({ store, skTien, Err, player, mine, putW, countPlays, publicCfg
   function ngheMay(pid, tro, san) {
     const m = { tay: false, can: false, di: x => {
       const l = tay?.may(pid, tro, x);
-      if (l) { san = null; if (l !== 'cho') m.tay = true; return l; }
+      if (l) { san = null; if (l !== 'cho') m.tay = x.canThiep = true; return l; } // co len van ngay: nuoc nay co the ket van ngay trong buoc (dev/maycap.js xet luc do)
       if (!nghi?.can(tro, x)) return null;
       if (san?.length) return san.shift();
       m.can = true; return 'cho';

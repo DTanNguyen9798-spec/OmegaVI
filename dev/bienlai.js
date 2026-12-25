@@ -3,17 +3,25 @@
 // Trang thai cong bang: 'ep' van bi sap san (kich ban, ep bai, quan tri ngoi ghe may), 'kiem_duoc' da lo hat, 'dang_choi' chua lo, 'khong_co' van cu.
 const { GOI } = require('../tinhlai.js');
 const DONG = 200; // so buoc nhieu nhat liet ke trong mot bien lai
+const MA_LIVE = /^live:([a-z-]+):([1-9]\d{0,15})$/; // moi van dung MOT cach viet: nhan so 0 dung dau thi mot van khieu nai duoc nhieu lan
+// phien: phien ban ma luat luc mo van (PHIEN cua tinhlai.js), null voi van khong ghi. Doc tu cb ke ca van bi ep
+const phienCua = cbv => cbv?.luat ?? cbv?.ap?.luat ?? null;
+// Chu van con bien lai: hotro.js dung de chi nhan khieu nai van cua chinh nguoi gui
+function vanCua(q, pid, van) {
+  const l = MA_LIVE.exec(van);
+  return !!(l ? q('SELECT 1 FROM lv_cuoc WHERE van = ? AND ban = ? AND pid = ?').get(Number(l[2]), l[1], pid) : q('SELECT 1 FROM choi_van WHERE pid = ? AND van = ? LIMIT 1').get(pid, van));
+}
 function taoBienLai({ store: { db, q }, Err, player, lim = null, cbLive, banThem = {} }) {
   db.exec('CREATE INDEX IF NOT EXISTS so_cai_ma ON so_cai(pid, ma); DROP INDEX IF EXISTS choi_van_van; CREATE INDEX IF NOT EXISTS choi_van_vl ON choi_van(pid, van, luc, ver, dat, tra, hu, kb)');
   const doc = s => s ? JSON.parse(s) : null;
   // Casino Live (live.js): ma 'live:<ban>:<van>'. Tien nam o vi ban Live nen khong co dong so cai tung van; doi chieu voi tong cua van (lv_van)
   function live(pid, van) {
-    const [, ban, so] = /^live:([a-z-]+):(\d{1,16})$/.exec(van) ?? [], c = ban && q('SELECT * FROM lv_cuoc WHERE van = ? AND ban = ? AND pid = ?').get(Number(so), ban, pid);
+    const [, ban, so] = MA_LIVE.exec(van) ?? [], c = ban && q('SELECT * FROM lv_cuoc WHERE van = ? AND ban = ? AND pid = ?').get(Number(so), ban, pid);
     if (!c) return null;
     const t = q('SELECT * FROM lv_van WHERE van = ? AND ban = ?').get(c.van, ban), s = q('SELECT SUM(dat) dat, SUM(tra) tra, COUNT(*) n FROM lv_cuoc WHERE van = ? AND ban = ?').get(c.van, ban);
     const cbv = cbLive?.bienLai(c.van, ban, pid), tra = c.tra ?? 0;
     return {
-      van, tro: banThem[ban] ?? ban, live: true, luc: c.van, dat: c.dat, tra, hu: c.hu ?? 0, lai: c.tra === null ? 0 : tra - c.dat,
+      van, tro: banThem[ban] ?? ban, live: true, phien: phienCua(cbv), luc: c.van, dat: c.dat, tra, hu: c.hu ?? 0, lai: c.tra === null ? 0 : tra - c.dat,
       khop: c.hoan ? tra === c.dat : c.tra === null || !!t && t.dat === s.dat && t.tra === s.tra && t.nguoi === s.n,
       soSau: null, dong: [],
       congBang: { trangThai: c.hoan ? 'hoan' : !cbv ? 'khong_co' : cbv.hat ? 'kiem_duoc' : 'dang_choi', ...cbv, ...(c.huThu && cbv?.hat && { huThu: c.huThu }) },
@@ -26,10 +34,10 @@ function taoBienLai({ store: { db, q }, Err, player, lim = null, cbLive, banThem
     const loc = 'v.pid = ? AND v.van IN (SELECT value FROM json_each(?))', ds = JSON.stringify(vans);
     const tien = new Map(q(`SELECT v.van, SUM(s.so) lai, MAX(s.id) id FROM choi_van v INDEXED BY choi_van_vl CROSS JOIN so_cai s ON s.pid = v.pid AND s.ma = v.ma AND s.dv = 'chip' WHERE ${loc} GROUP BY v.van`).all(pid, ds).map(x => [x.van, x]));
     return new Map(q(`SELECT v.van, MAX(v.ver) ver, v.ma, COUNT(*) n, SUM(v.dat) dat, SUM(v.tra) tra, SUM(v.hu) hu, COUNT(v.kb) ep FROM choi_van v INDEXED BY choi_van_vl WHERE ${loc} GROUP BY v.van`).all(pid, ds).map(v => { // ma: cua dong co ver lon nhat (cach SQLite quy dinh khi chi co mot MAX)
-      const { tro, luc, kq, cb } = q('SELECT tro, luc, kq, cb FROM choi_van WHERE pid = ? AND ma = ?').get(pid, v.ma), cbv = doc(cb), ep = v.ep > 0 || !!cbv?.ep, s = tien.get(v.van), lai = s?.lai ?? 0;
+      const { tro, luc, kq, cb } = q('SELECT tro, luc, kq, cb FROM choi_van WHERE pid = ? AND ma = ?').get(pid, v.ma), cbv = doc(cb), ep = v.ep > 0 || !!cbv?.ep, { luat: _, ...cbRa } = cbv ?? {}, s = tien.get(v.van), lai = s?.lai ?? 0;
       return [v.van, {
-        ra: { van: v.van, tro, luc, dat: v.dat, tra: v.tra, hu: v.hu, lai, khop: lai === v.tra - v.dat, soSau: s ? q('SELECT sau FROM so_cai WHERE id = ?').get(s.id).sau : null }, // khop: so cai va bang van noi cung mot so
-        congBang: { trangThai: ep ? 'ep' : !cbv ? 'khong_co' : cbv.hat ? 'kiem_duoc' : 'dang_choi', ...(cbv && !ep && cbv) }, n: v.n, kq,
+        ra: { van: v.van, tro, phien: phienCua(cbv), luc, dat: v.dat, tra: v.tra, hu: v.hu, lai, khop: lai === v.tra - v.dat, soSau: s ? q('SELECT sau FROM so_cai WHERE id = ?').get(s.id).sau : null }, // khop: so cai va bang van noi cung mot so
+        congBang: { trangThai: ep ? 'ep' : !cbv ? 'khong_co' : cbv.hat ? 'kiem_duoc' : 'dang_choi', ...(cbv && !ep && cbRa) }, n: v.n, kq,
       }];
     }));
   }
@@ -70,4 +78,4 @@ function taoBienLai({ store: { db, q }, Err, player, lim = null, cbLive, banThem
     },
   };
 }
-module.exports = { taoBienLai };
+module.exports = { taoBienLai, vanCua };

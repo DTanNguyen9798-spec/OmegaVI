@@ -2565,4 +2565,11 @@ Các bước nhân dồn; số chip lấy về làm tròn xuống.|Os passos se 
 Đoán cao từ lá|Palpite maior a partir de
 Đoán thấp từ lá|Palpite menor a partir de
 Bậc trúng|Valores vencedores
+Phiên bản luật|Versão das regras
+Ván này không ghi phiên bản luật.|Esta rodada não tem a versão das regras registrada.
+Khiếu nại ván này|Contestar esta rodada
+Ván này đã có yêu cầu số #.|Esta rodada já tem o pedido número #.
+Hãy trả lời thêm trong yêu cầu đó.|Responda dentro desse pedido.
+Không có ván này, hoặc ván đã quá hạn giữ.|Não existe essa rodada, ou o prazo de guarda já passou.
+Khiếu nại ván phải chọn loại Khiếu nại ván chơi.|Para contestar uma rodada é preciso escolher o tipo «Contestar uma partida».
 `);

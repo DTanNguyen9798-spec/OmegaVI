@@ -2565,4 +2565,11 @@ Các bước nhân dồn; số chip lấy về làm tròn xuống.|각 단계의
 Đoán cao từ lá|높음 예측 기준 카드
 Đoán thấp từ lá|낮음 예측 기준 카드
 Bậc trúng|당첨 숫자 수
+Phiên bản luật|규칙 버전
+Ván này không ghi phiên bản luật.|이 판에는 규칙 버전이 기록되어 있지 않습니다.
+Khiếu nại ván này|이 판에 이의 제기
+Ván này đã có yêu cầu số #.|이 판에는 이미 # 번 요청이 있습니다.
+Hãy trả lời thêm trong yêu cầu đó.|해당 요청 안에서 답변해 주세요.
+Không có ván này, hoặc ván đã quá hạn giữ.|해당 판이 없거나 보관 기간이 지났습니다.
+Khiếu nại ván phải chọn loại Khiếu nại ván chơi.|판에 대한 이의는 요청 유형 “게임 판 이의 제기”를 선택해야 합니다.
 `);

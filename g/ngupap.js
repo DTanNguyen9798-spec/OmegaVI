@@ -2565,4 +2565,11 @@ Các bước nhân dồn; số chip lấy về làm tròn xuống.|E pasonan ta 
 Đoán cao từ lá|Mas haltu for di
 Đoán thấp từ lá|Mas abou for di
 Bậc trúng|Rangonan ganadó
+Phiên bản luật|Vershon di reglanan
+Ván này không ghi phiên bản luật.|E ronda aki no tin vershon di reglanan registrá.
+Khiếu nại ván này|Keha tokante e ronda aki
+Ván này đã có yêu cầu số #.|E ronda aki tin kaba e petishon number #.
+Hãy trả lời thêm trong yêu cầu đó.|Por fabor kontestá den e petishon ei.
+Không có ván này, hoặc ván đã quá hạn giữ.|E ronda aki no ta eksistí, òf e periodo di warda a pasa.
+Khiếu nại ván phải chọn loại Khiếu nại ván chơi.|Pa keha tokante un ronda bo mester skohe e tipo “Keho tokante un ronda di wega”.
 `);

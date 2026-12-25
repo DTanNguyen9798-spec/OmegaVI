@@ -2565,4 +2565,11 @@ Các bước nhân dồn; số chip lấy về làm tròn xuống.|De stappen wo
 Đoán cao từ lá|Hoger gokken vanaf
 Đoán thấp từ lá|Lager gokken vanaf
 Bậc trúng|Winnende rangen
+Phiên bản luật|Versie van de regels
+Ván này không ghi phiên bản luật.|Voor deze ronde is geen versie van de regels vastgelegd.
+Khiếu nại ván này|Bezwaar maken tegen deze ronde
+Ván này đã có yêu cầu số #.|Voor deze ronde bestaat al verzoek nummer #.
+Hãy trả lời thêm trong yêu cầu đó.|Reageer binnen dat verzoek.
+Không có ván này, hoặc ván đã quá hạn giữ.|Deze ronde bestaat niet of de bewaartermijn is verstreken.
+Khiếu nại ván phải chọn loại Khiếu nại ván chơi.|Voor bezwaar tegen een ronde kies je het type “Bezwaar tegen een spelronde”.
 `);

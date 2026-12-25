@@ -2565,4 +2565,11 @@ Các bước nhân dồn; số chip lấy về làm tròn xuống.|تتضاعف 
 Đoán cao từ lá|تخمين أعلى من الورقة
 Đoán thấp từ lá|تخمين أدنى من الورقة
 Bậc trúng|الرتب الرابحة
+Phiên bản luật|إصدار القواعد
+Ván này không ghi phiên bản luật.|لم يُسجَّل إصدار القواعد لهذه الجولة.
+Khiếu nại ván này|الاعتراض على هذه الجولة
+Ván này đã có yêu cầu số #.|لهذه الجولة طلب سابق برقم #.
+Hãy trả lời thêm trong yêu cầu đó.|يرجى الرد داخل ذلك الطلب.
+Không có ván này, hoặc ván đã quá hạn giữ.|لا توجد هذه الجولة، أو انتهت مدة الاحتفاظ بها.
+Khiếu nại ván phải chọn loại Khiếu nại ván chơi.|للاعتراض على جولة يجب اختيار نوع الطلب «اعتراض على جولة».
 `);

@@ -2565,4 +2565,11 @@ Các bước nhân dồn; số chip lấy về làm tròn xuống.|Die Schritte 
 Đoán cao từ lá|Höher tippen ab
 Đoán thấp từ lá|Tiefer tippen ab
 Bậc trúng|Gewinnränge
+Phiên bản luật|Regelversion
+Ván này không ghi phiên bản luật.|Für diese Runde ist keine Regelversion gespeichert.
+Khiếu nại ván này|Diese Runde reklamieren
+Ván này đã có yêu cầu số #.|Zu dieser Runde gibt es bereits die Anfrage Nummer #.
+Hãy trả lời thêm trong yêu cầu đó.|Bitte antworten Sie in dieser Anfrage.
+Không có ván này, hoặc ván đã quá hạn giữ.|Diese Runde gibt es nicht, oder die Aufbewahrungsfrist ist abgelaufen.
+Khiếu nại ván phải chọn loại Khiếu nại ván chơi.|Für eine Rundenreklamation muss die Art „Einspruch gegen eine Spielrunde“ gewählt werden.
 `);

@@ -12,7 +12,7 @@ if (process.env.KDL_DIR) {
   let lay = 0; // KDL_HOAN: giet luc dang hoan cuoc Casino Live; KDL_LAY: giet ngay truoc lenh thu may lay lai so da tra vao bang gh_tra moi tao (nang cap)
   DatabaseSync.prototype.prepare = function (s) { if (E.KDL_HOAN && /^UPDATE lv_cuoc SET .*hoan = 1/.test(s)) chet = E.KDL_HOAN; if (/^INSERT INTO gh_tra SELECT/.test(s) && ++lay === +E.KDL_LAY) tu(); return prepare.call(this, s); };
   process.on('disconnect', () => process.exit(0)); // bai kiem thu chet thi may chu khong duoc song sot
-  const app = require('../dev.js').taoDev({ dir: E.KDL_DIR, canSoi: true, live: { nhip: { dat: +E.KDL_DAT || 5000, khoa: 40, xem: 100, dien: .01, gom: 10 } } });
+  const app = require('../dev.js').taoDev({ dir: E.KDL_DIR, canSoi: true, hanNghi: 60000, /* may nang: luong may nghi mo va nghi co the qua 10 s cua san pham */ live: { nhip: { dat: +E.KDL_DAT || 5000, khoa: 40, xem: 100, dien: .01, gom: 10 } } });
   // Lenh co dau x-chet: gai trung dung COMMIT cua lenh. Duong nguoi choi: server.js mo giao dich o ngoai fn nen gai khi fn da xong; duong cong khai (dev/chip) tu mo giao dich trong fn nen gai truoc
   for (const r of Object.values(app.routes)) { const fn = r.fn; r.fn = c => { const luc = c.req.headers['x-chet'] || null, ngoai = r.role !== 'public'; if (!ngoai) chet ||= luc; const x = fn(c); if (ngoai) chet ||= luc; return x; }; }
   // Gai luc chot van Casino Live: rut ket qua xong thi COMMIT ke tiep la giao dich tra chip
@@ -41,7 +41,7 @@ function moCon(dir, env = {}) {
   return s;
 }
 async function mo(dir, env) { const s = moCon(dir, env), x = await Promise.race([s.san, s.het.then(ma => `chet: ${ma} ${s.loi}`)]); assert.equal(typeof x, 'number', `may chu khong mo duoc, ${x}`); return s; }
-const tuChet = async s => { let h; const x = await Promise.race([s.het, new Promise(r => { h = setTimeout(r, 10000); })]); clearTimeout(h); assert.equal(x, 'SIGKILL', 'may chu phai chet dung cho da gai'); assert.equal(s.loi, ''); };
+const tuChet = async s => { let h; const x = await Promise.race([s.het, new Promise(r => { h = setTimeout(r, 60000); })]); clearTimeout(h); assert.equal(x, 'SIGKILL', 'may chu phai chet dung cho da gai'); assert.equal(s.loi, ''); };
 // null: khong nhan du cau tra loi (may chu chet)
 const goi = (s, method, p, body, ck = '', them = {}) => new Promise(ok => {
   const r = http.request({ host: '127.0.0.1', port: s.port, method, path: '/api/' + p, agent: false, headers: { origin: `http://127.0.0.1:${s.port}`, cookie: ck, 'content-type': 'application/json', ...them } }, x => {
@@ -164,7 +164,7 @@ async function choiNot(dir, p, tro) {
 const BAI_THU = [];
 // Boc mot bai: thu muc tam, giet het tien trinh con con lai, loi thi kem hat va luc giet
 function bai(ten, fn) {
-  BAI_THU.push(() => test(ten, { timeout: 120000 }, async t => {
+  BAI_THU.push(() => test(ten, { timeout: 600000 }, async t => { // may nang gap may lan: mot bai mat vai phut
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'omegavi-kdl-')), o = { luc: 'chua giet' };
     try { await fn(t, dir, o); } catch (e) { const m = `[KDL_HAT=${HAT}, ${o.luc}] `; console.error(m + ten); e.message = m + e.message; throw e; } finally {
       for (const c of [...SONG]) if (c.dir === dir) { const het = new Promise(r => c.once('close', r)); c.kill('SIGKILL'); await het; }

@@ -519,6 +519,13 @@ Bằng đúng giá gói|Exactly the package price
 Gói này vừa đổi điều kiện. Xem lại rồi hãy đăng ký.|The terms of this package have just changed. Check them again before signing up.
 Trang đang mở là bản cũ. Tải lại trang rồi đăng ký lại.|The page you have open is out of date. Reload it, then sign up again.
 Hoa hồng chỉ là chip chơi, không đổi ra tiền.|Commission is only play chips and cannot be exchanged for money.
+Phiên bản luật|Rules version
+Ván này không ghi phiên bản luật.|This round has no recorded rules version.
+Khiếu nại ván này|Dispute this round
+Ván này đã có yêu cầu số #.|This round already has request number #.
+Hãy trả lời thêm trong yêu cầu đó.|Please reply inside that request.
+Không có ván này, hoặc ván đã quá hạn giữ.|No such round, or it is past the retention period.
+Khiếu nại ván phải chọn loại Khiếu nại ván chơi.|A round dispute must use the request type Dispute a game round.
 `;
 for (const l of VH_TU.trim().split('\n')) { const i = l.indexOf('|'); if (!enMap.has(l.slice(0, i))) enMap.set(l.slice(0, i), l.slice(i + 1)); } // tep g/ngu<ma>.js co the da nap truoc
 // g/en.js da dich trang truoc khi co cac dong tren: quet lai chu co san (tieng Anh; ngon ngu khac quet sau khi nap xong tep)

@@ -172,3 +172,12 @@ test('vai được xem Sự kiện và Phát chip không thấy mã khuyến mã
   const [ma] = k.j.ds; assert.equal((await con.doi(ma)).status, 200);
   for (const u of ['admin/qt/sukien', 'admin/phat/bc']) { const r = await q.get(u); assert.equal(r.status, 200, u); assert.ok(!r.chu.includes(ma), u); assert.match(r.chu, /km-\*/, u); }
 });
+
+test('trang đại lý: ô chọn hạn mã không cho chọn ngày đã qua', async () => {
+  const fs = require('node:fs'), path = require('node:path'), vm = require('node:vm'), o = {};
+  const d = { daiLy: true, cap: 1, cuaToi: [], ma: [], bo: [{ id: 1, ten: 'Bộ thử', amount: 1, reward: 'chip', daTao: 0, hanMuc: 5, con: 5, luot: 1, den: '2099-12-31' }], baoCao: { tu: '', den: '', hoaHong: 0, maPhat: 0, tong: {}, tang: [], f1: [], capCon: [], theoKy: [] } };
+  const nut = id => o[id] ||= { innerHTML: '', elements: {} };
+  vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../daily-web.js'), 'utf8'), { URLSearchParams, localStorage: { getItem: () => 'du' }, document: { getElementById: nut, querySelectorAll: () => [] }, fetch: async () => ({ ok: true, json: async () => d }) });
+  await new Promise(r => setImmediate(r));
+  assert.match(nut('trang').innerHTML, new RegExp(`name="han" type="date" min="${new Date().toLocaleDateString('sv')}" max="2099-12-31"`));
+});
