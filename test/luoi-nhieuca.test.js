@@ -8,11 +8,11 @@ const chay = than => plain(load('g/luoi.js').run(`(() => { ${BAN} ${than} })()`)
 
 test('san choi: tran ca tang theo dien tich, ca thuc su len tran, boi vao tu ca bon phia', () => {
   const r = chay(`luHud = luNut = luSay = () => {}; const tran = [luTran(220000), luTran(400000), luTran(700000)]; lu.cap = tran[0]; const huong = [0, 0, 0, 0]; let dinh = 0, thay = 0, n = 0; const da = new Set();
-    for (let i = 0; i < 2500; i++) { luStep(.02); for (const f of lu.fish) if (!f.doi && !da.has(f)) { da.add(f); const [a, b] = f.p, [c, d] = f.p.slice(6); huong[f.doc ? (d > b ? 2 : 3) : (c > a ? 0 : 1)]++; }
+    for (let i = 0; i < 7500; i++) { luStep(.02); for (const f of lu.fish) if (!f.doi && !da.has(f)) { da.add(f); const [a, b] = f.p, [c, d] = f.p.slice(6); huong[f.doc ? (d > b ? 2 : 3) : (c > a ? 0 : 1)]++; }
       if (i > 500) { dinh = Math.max(dinh, lu.fish.length); thay += lu.fish.filter(luSong).length; n++; } }
     return { tran, huong, dinh, thay: thay / n };`);
   assert.deepEqual(r.tran, [40, 48, 56]);
-  assert.ok(r.huong.every(v => v > 15), 'du bon huong: ' + r.huong);
+  assert.ok(r.huong.every(v => v > 30), 'du bon huong: ' + r.huong);
   assert.ok(r.dinh <= 40 + 2 + 12, 'khong vuot tran (cong mot doi hinh): ' + r.dinh);
   assert.ok(r.thay > 17, 'so con tren man trung binh ' + r.thay);
 });
@@ -52,5 +52,21 @@ test('bang he so moi vung giu nguyen: lam dong ca chi doi so con moi dan', () =>
   for (const v of ['luoi', 'longcung', 'bangcuc', 'mientay', 'vucsau']) {
     assert.deepEqual(r[v].map(x => x[0]).sort((a, b) => a - b), he[v] || [2, 3, 5, 8, 12, 20, 30, 45, 70, 150], v);
     for (const [m, p] of r[v]) assert.ok(Math.abs(p * m - 955000) < 1e-3, `${v} x${m}: ${p}`);
+  }
+});
+
+test('ca rai deu ca be tu luc moi mo, tung con nhin ro: khong don thanh mot dai giua man', () => {
+  for (const v of ['luoi', 'longcung', 'bangcuc', 'mientay', 'vucsau']) {
+    const r = chay(`luVg = '${v}'; luHud = luNut = luSay = () => {}; const cao = [0, 0, 0], che = [0, 0]; let so = 0;
+      for (let lan = 0; lan < 8; lan++) { Object.assign(lu, { loai: luLoai(), W: 1090, H: 475, s: 1.09, fish: [], bossIn: 99, doiIn: 99, doiBao: null, tha: 0, cap: 56 });
+        for (let i = 0; i < LU_LAP; i++) { lu.filling = true; lu.dau = i < LU_LAP * .6 ? [.08, 1] : [-.5, .05]; luStock(0); } lu.filling = false;
+        for (let i = 0; i <= 540; i++) { luStep(1 / 60); if (i % 180 !== 30) continue;
+          const ds = lu.fish.filter(f => f.x > 0 && f.x < lu.W && f.y > 0 && f.y < lu.H).map(f => luToi(f)[0]); so += ds.length / 24;
+          lu.fish.forEach(f => { if (f.x > 0 && f.x < lu.W && f.y > 0 && f.y < lu.H) cao[Math.min(2, f.y / lu.H * 3 | 0)]++; });
+          ds.forEach((a, k) => { che[0]++; if (ds.some((b, j) => j !== k && luHo(a, b) < .6)) che[1]++; }); } }
+      return { cao: cao.map(n => n / (cao[0] + cao[1] + cao[2])), che: che[1] / che[0], so };`);
+    assert.ok(r.cao.every(c => c > .2 && c < .48), `${v} chieu cao ${r.cao}`);
+    assert.ok(r.che < .22, `${v} so con chong sat nhau ${r.che}`);
+    assert.ok(r.so > 18, `${v} so con ${r.so}`);
   }
 });
