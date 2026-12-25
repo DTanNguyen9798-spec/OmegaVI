@@ -439,6 +439,10 @@ Rút thêm|Tambah
 Dừng|Cukup
 Dừng (#)|Berhenti (#)
 Chia bài|Bagikan
+Chia nhanh|Bagi cepat
+Tổng cược:|Total taruhan:
+Tổng thắng:|Total menang:
+Bỏ qua màn chào|Lewati pembuka
 Chia bài (#)|Bagikan (#)
 Chia (#)|Bagikan (#)
 Gần # hơn thì thắng, quá # là thua.|Paling dekat # menang, lewat # kalah.

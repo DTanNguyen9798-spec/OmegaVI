@@ -439,6 +439,10 @@ Rút thêm|Kaart
 Dừng|Passen
 Dừng (#)|Stop (#)
 Chia bài|Delen
+Chia nhanh|Snel delen
+Tổng cược:|Totale inzet:
+Tổng thắng:|Totale winst:
+Bỏ qua màn chào|Intro overslaan
 Chia bài (#)|Delen (#)
 Chia (#)|Delen (#)
 Gần # hơn thì thắng, quá # là thua.|Het dichtst bij # wint, boven # verlies je.

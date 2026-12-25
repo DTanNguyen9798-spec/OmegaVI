@@ -439,6 +439,10 @@ Rút thêm|Carte
 Dừng|Rester
 Dừng (#)|Arrêter (#)
 Chia bài|Distribuer
+Chia nhanh|Donne rapide
+Tổng cược:|Mise totale :
+Tổng thắng:|Gain total :
+Bỏ qua màn chào|Passer l'intro
 Chia bài (#)|Distribuer (#)
 Chia (#)|Distribuer (#)
 Gần # hơn thì thắng, quá # là thua.|Le plus proche de # gagne, au-delà de # c'est perdu.

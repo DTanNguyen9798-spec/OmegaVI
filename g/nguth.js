@@ -439,6 +439,10 @@ Rút thêm|จั่ว
 Dừng|อยู่
 Dừng (#)|หยุด (#)
 Chia bài|แจก
+Chia nhanh|แจกเร็ว
+Tổng cược:|เดิมพันรวม:
+Tổng thắng:|ชนะรวม:
+Bỏ qua màn chào|ข้ามฉากเปิด
 Chia bài (#)|แจก (#)
 Chia (#)|แจก (#)
 Gần # hơn thì thắng, quá # là thua.|ใกล้ # ที่สุดชนะ เกิน # แพ้

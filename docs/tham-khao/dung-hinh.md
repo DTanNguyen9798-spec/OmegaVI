@@ -275,3 +275,11 @@ Sửa `g/luoi.js`, thêm câu trong `g/en.js`, thêm test trong `test/luoi.test.
 - Chỉ đổi ảnh, giữ tên, cỡ, số khung; không sửa mã. Đừng chạy lại `longho_xuat.py` cho J Q K, hổ hay `baucua_xuat.py` cho nai từ PNG cũ (sẽ đè hình mới).
 - `node --test` trừ `live.test.js`: 427 đạt, 0 trượt. Ảnh trước (trái), sau (phải): `C:\Users\Admin\AppData\Local\Temp\claude\s\494828186870\scratchpad\jqk\truoc-sau-*.png` (thư mục tạm, có thể mất).
 - Còn thiếu: mảng sọc bên má hổ vẫn hơi to; trong bàn Rồng Hổ hổ bị game làm tối khi không thắng; lá rất nhỏ (34 px) chỉ phân biệt nhờ dáng mũ; chưa thử trên điện thoại thật.
+
+## Rồng Hổ: đầu thú cử động, bàn full màn (25/12)
+
+- Script `assets/generated/nguon/longho_dong.py`: rồng (dùng lại `dau_rong`, hạ hàm theo khung) và hổ dựng lại (cam vằn đen, lông sợi thật), mắt chỉ phát sáng. Chạy `python3 longho_dong.py <tạm> ho`, rồi `... rong`, rồi `... xuat`; dòng `LH_DIEM` in ra chép vào `g/ban.js`. Khoảng 2-4 phút mỗi khung trên 4 CPU. Sau đó chạy `longho_o.py` (nền và hai lớp ô sảnh) rồi `sanhnho.py`.
+- `longho_dau.py`, `ho_gon.py` chỉ còn là nền cho script mới; đừng chạy `ho_gon.py`/`longho_xuat.py` nữa (sẽ ghi đè đầu mới bằng đầu cũ).
+- `rongbien/lop/sho.webp` nay là đầu hổ mới; chạy lại `rongbien_hinh.py` sẽ ghi đè bằng mặt đá cũ.
+- Cảnh ô sảnh và băng quảng cáo nằm ở `lhBang` (`g/ban.js`), thay `ssLongHo` lúc trang nạp xong.
+- Ô cược là SVG vẽ thẳng trên nỉ (`BN_BAN`, `bnNi`); cửa phụ Baccarat (`pp`, `pf`, `ep`, `bp`, `tai`, `xiu`) đọc cách ăn từ `BN_PHU`, chưa có hằng này thì ô khóa.

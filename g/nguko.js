@@ -439,6 +439,10 @@ Rút thêm|히트
 Dừng|스탠드
 Dừng (#)|그만 (#)
 Chia bài|돌리기
+Chia nhanh|빠른 딜
+Tổng cược:|총 베팅:
+Tổng thắng:|총 당첨:
+Bỏ qua màn chào|인트로 건너뛰기
 Chia bài (#)|돌리기 (#)
 Chia (#)|돌리기 (#)
 Gần # hơn thì thắng, quá # là thua.|#에 가까우면 승리, #을 넘으면 패배.

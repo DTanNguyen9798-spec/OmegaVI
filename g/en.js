@@ -442,6 +442,10 @@ Rút thêm|Hit
 Dừng|Stand
 Dừng (#)|Stop (#)
 Chia bài|Deal
+Chia nhanh|Fast deal
+Tổng cược:|Total bet:
+Tổng thắng:|Total win:
+Bỏ qua màn chào|Skip intro
 Chia bài (#)|Deal (#)
 Chia (#)|Deal (#)
 Gần # hơn thì thắng, quá # là thua.|Closest to # wins, over # loses.
@@ -2043,7 +2047,7 @@ function mauTra(s) {
 }
 function enDich(s) {
   // Cau tieng Viet khong dau nao: phai ke ten, neu khong se bi coi la chu nuoc ngoai va bo qua
-  if (!DAU.test(s) && !/\b(chip|Con|Cua|Hoa sen|Nai|Quay|Xem)\b|^N\d$|^\s*(?:Chia \(|(?:Chip:?|Tham gia|Cao|Long Cung|Bom|Thanh long|THAY|Thua|xanh|Xanh \d+)\s*$|Ra \d+ xanh|Bi \d+\/)/.test(s)) return s;
+  if (!DAU.test(s) && !/\b(chip|Con|Cua|Hoa sen|Nai|Quay|Xem)\b|^N\d$|^\s*(?:Chia \(|(?:Chip:?|Tham gia|Cao|Long Cung|Bom|Thanh long|THAY|Thua|Chia nhanh|xanh|Xanh \d+)\s*$|Ra \d+ xanh|Bi \d+\/)/.test(s)) return s;
   // Chu da dich co the co dau (Phap, Duc...): khong dich lai, neu khong MutationObserver quay vong
   if (daDich.has(s.trim())) return s;
   const [, a, t, b] = /^(\s*)([\s\S]*?)(\s*)$/.exec(s), gon = t.replace(/\s+/g, ' '), ca = enTra(gon);

@@ -155,18 +155,9 @@ html:lang(ja) #dlg[class^=g-]:has(>.xt-nut:not([hidden])) #body>h2{padding-inlin
 html:lang(ja) #dlg .tl-seat .tl-info b{font-size:9.5px;letter-spacing:-.12em}
 html:not([lang=vi]) .g-xidach .xd-nhan.xi{font-size:15px}
 html:not([lang=vi]) #dlg.g-poker .pays span{font-size:10px;letter-spacing:-.03em}
-html:not([lang=vi]) .bn-cua:not(.bn-hoa) b{font-size:min(7.2cqw,5.6cqh)}
-}
-/* Bàn casino */
-html:not([lang=vi]) .bn-cua.bn-hoa b{font-size:min(7cqw,4cqh)}
-@media(min-aspect-ratio:1/1){
-html:not([lang=vi]) .bn-cua:not(.bn-hoa) b{font-size:min(2.6cqw,6.4cqh)}
-html:not([lang=vi]) .bn-cua.bn-hoa b{font-size:min(1.7cqw,5cqh)}
 }
 @media(max-height:500px) and (orientation:landscape){
 html:not([lang=vi]) #dlg.g-taixiu .txben{font-size:17px}
-html:not([lang=vi]) .bnc .bn-dock .go{font-size:12.5px;padding-inline:8px}
-html:not([lang=vi]) .bnc .bn-dock .chips{flex-wrap:nowrap}
 html:not([lang=vi]) #dlg.g-lieng .lg-may .diem{max-width:100%;padding-inline:3px;font-size:10px;overflow:hidden;text-overflow:ellipsis}
 html:lang(ja) #dlg.g-lieng .lg-may .diem{padding-inline:1px;font-size:8.5px;letter-spacing:-.06em}
 }
@@ -212,6 +203,5 @@ html:not([lang=vi]) #dlg.g-poker .pk-nut .go{font-size:13px;letter-spacing:-.02e
 html:not([lang=vi]) #dlg.g-poker .pk-nut #deal{font-size:15px;letter-spacing:0}
 html:not([lang=vi]) #dlg .qy-btns .qy-spin{font-size:21px;padding-inline:2px}
 html:not([lang=vi]) #dlg #res .row .go{flex:none;white-space:nowrap}
-html:not([lang=vi]) .bn-dong{padding-inline:2px;font-size:11px;letter-spacing:-.03em;overflow-wrap:anywhere}
 html:lang(ja) #dlg.g-phom .pm-seat b{font-size:10px;letter-spacing:-.1em}
 html:lang(pap) header .me{font-size:13px;gap:5px}

@@ -439,6 +439,10 @@ Rút thêm|ヒット
 Dừng|スタンド
 Dừng (#)|やめる(#)
 Chia bài|配る
+Chia nhanh|高速配り
+Tổng cược:|合計ベット：
+Tổng thắng:|合計配当：
+Bỏ qua màn chào|オープニングをスキップ
 Chia bài (#)|配る(#)
 Chia (#)|配る(#)
 Gần # hơn thì thắng, quá # là thua.|# に近い方の勝ち、# を超えると負け。

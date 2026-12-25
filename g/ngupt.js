@@ -439,6 +439,10 @@ Rút thêm|Pedir
 Dừng|Parar
 Dừng (#)|Parar (#)
 Chia bài|Dar cartas
+Chia nhanh|Distribuição rápida
+Tổng cược:|Aposta total:
+Tổng thắng:|Ganho total:
+Bỏ qua màn chào|Pular introdução
 Chia bài (#)|Dar cartas (#)
 Chia (#)|Dar cartas (#)
 Gần # hơn thì thắng, quá # là thua.|Vence quem chegar mais perto de #, passar de # perde.
