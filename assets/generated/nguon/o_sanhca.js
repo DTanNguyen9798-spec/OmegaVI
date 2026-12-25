@@ -1,22 +1,12 @@
-// Lop tinh cho o sanh nam tro ban ca, Tien Len va Xi Dach, ghep tu hinh dang dung trong tro (khong can Blender).
+// Lop tinh cho o sanh Tien Len va Xi Dach (nam tro ban ca: osanh.py), ghep tu hinh dang dung trong tro (khong can Blender).
 // Chay (tu thu muc goc): node assets/generated/nguon/o_sanhca.js . Can Node 22 tro len va Edge/Chrome (doi bang bien BROWSER), chay an.
-// To lai mau ca (mauca.py) thi chay lai tep nay.
 const http = require('http'), fs = require('fs'), path = require('path'), os = require('os'), { spawn } = require('child_process');
 const R = path.join(__dirname, '../../..'), ngu = ms => new Promise(r => setTimeout(r, ms));
-// Phan nay chay trong trang game: dung luon ssImg, ssLa (g/sanhsong.js), luKhung, LU_ANH (g/luoi.js)
+// Phan nay chay trong trang game: dung luon ssImg, ssLa (g/sanhsong.js)
 async function ghep() {
   const tai = async p => { while (!ssImg(p)) await new Promise(r => setTimeout(r, 20)); return ssImg(p); };
   const ra = {}, xuat = (ten, ve, q = .86) => { const e = document.createElement('canvas'); e.width = e.height = 640; ve(e.getContext('2d')); ra[ten] = e.toDataURL('image/webp', q); };
   await document.fonts.load("700 38px 'Baloo 2'");
-  // Ca: o dat tung con [x0, y0, x1, y1] theo thu tu SS_VUNG (con dau la con to)
-  const O = [[40, 40, 610, 500], [300, 404, 636, 628], [10, 396, 320, 612], [16, 36, 232, 204], [424, 30, 636, 196]];
-  for (const [id, ten] of Object.entries(SS_VUNG)) {
-    const thu = LU_VUNG[id].thu;
-    for (let n = 0; n < 5; n++) {
-      const sp = ten[n], im = await tai(`${thu}/${sp}`), m = LU_ANH[sp], [, , x, y, w, h] = m, [a, b, d, e] = O[n], k = Math.min((d - a) / w, (e - b) / h);
-      xuat(`${id}/ca${n + 1}`, c => { c.translate((a + d) / 2 - (x + w / 2) * k, (b + e) / 2 - (y + h / 2) * k); c.shadowColor = '#000b'; c.shadowBlur = 16; c.shadowOffsetY = 8; luKhung(c, im, m, 0, k); });
-    }
-  }
   // Ban va quat bai
   const la = (c, ten, x, y, h, g) => { c.save(); c.translate(x, y); c.rotate(g); c.shadowColor = '#000b'; c.shadowBlur = 16; c.drawImage(ssLa(ten), -h * 5 / 14, -h, h * 5 / 7, h); c.restore(); };
   for (const t of ['J', 'Q', 'K']) for (const m of ['den', 'do']) await tai(`longho/${t.toLowerCase()}${m}`);
@@ -43,7 +33,7 @@ const T = { '.js': 'text/javascript', '.css': 'text/css', '.html': 'text/html; c
     let t; for (let i = 0; i < 60 && !t; i++) { await ngu(200); try { t = (await (await fetch('http://127.0.0.1:9347/json')).json()).find(x => x.type === 'page'); } catch {} }
     await ngu(1000);
     const ws = new WebSocket(t.webSocketDebuggerUrl); await new Promise(r => ws.onopen = r);
-    const kq = await new Promise(r => { ws.onmessage = e => { const m = JSON.parse(e.data); if (m.id === 1) r(m.result); }; ws.send(JSON.stringify({ id: 1, method: 'Runtime.evaluate', params: { expression: `(async()=>{while(typeof ssVe!=="function"||typeof LU_ANH==="undefined")await new Promise(r=>setTimeout(r,200));return (${ghep})()})()`, awaitPromise: true, returnByValue: true } })); });
+    const kq = await new Promise(r => { ws.onmessage = e => { const m = JSON.parse(e.data); if (m.id === 1) r(m.result); }; ws.send(JSON.stringify({ id: 1, method: 'Runtime.evaluate', params: { expression: `(async()=>{while(typeof ssVe!=="function")await new Promise(r=>setTimeout(r,200));return (${ghep})()})()`, awaitPromise: true, returnByValue: true } })); });
     if (kq.exceptionDetails) throw new Error(kq.exceptionDetails.exception.description);
     for (const [ten, v] of Object.entries(kq.result.value)) {
       const b = Buffer.from(v.split(',')[1], 'base64'), [tro, f] = ten.split('/');

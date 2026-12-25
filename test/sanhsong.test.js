@@ -7,26 +7,36 @@ test('moi tro va bang diem danh, vong quay co canh song', () => {
   const bang = js.split('const SS_CANHS = {')[1].split('\n};')[0];
   // tro nam trong tep rieng tu them canh bang SS_CANHS.<ma> = ...
   const rieng = fs.readdirSync(path.join(R, 'g')).filter(f => f.endsWith('.js')).map(f => doc('g/' + f)).join('\n');
-  for (const id of [...IDS, 'checkin', 'spin']) assert.ok(new RegExp(`(\\b${id}:)|'${id}'`).test(bang) || rieng.includes(`SS_CANHS.${id} =`), id);
+  const coVat = Object.keys(new Function(js.match(/const SS_VAT = \{[\s\S]*?\n\};/)[0] + ';return SS_VAT')());
+  assert.match(bang, /Object\.keys\(SS_VAT\)/);
+  for (const id of [...IDS, 'checkin', 'spin']) assert.ok(coVat.includes(id) || new RegExp(`(\\b${id}:)|'${id}'`).test(bang) || rieng.includes(`SS_CANHS.${id} =`), id);
   assert.match(doc('index.html'), /g\/luoi\.js.*g\/sanhsong\.js/s);
 });
 test('hinh trong canh co tep that', () => {
   for (const [, p] of js.matchAll(/'((?:trong|taixiu|baucua|sicbo|hainhip|xocdia|roulette|keno|thabi|thuyen|dieu|khobau|longho|longhoban|ruong|denlong|trungthu|caoboi|movang|xuongkeo|rongbien|dealer|ca)\/[a-z0-9]+)'/g)) if (!/\/(bc|chip|mat|may|sw)$/.test(p)) co(p);
-  const luoi = doc('g/luoi.js');
-  const vung = new Function(js.match(/const SS_VUNG = \{[\s\S]*?\n\};/)[0] + ';return SS_VUNG')();
-  for (const [id, ten] of Object.entries(vung)) {
-    const thu = luoi.match(new RegExp(`\\b${id}: \\{ ten: '[^']+', thu: '(\\w+)'`))[1];
-    for (const t of ten) { co(`${thu}/${t}`); assert.match(luoi, new RegExp(`\\n  ${t}: \\[`), t); }
+});
+test('o sanh vat chu de: du lop va khop khung voi o tinh; ban ca khong con sung hay ca boi quanh', () => {
+  const vat = new Function(js.match(/const SS_VAT = \{[\s\S]*?\n\};/)[0] + ';return SS_VAT')(), anh = new Function(doc('g/anh.js').split('const anh3d')[0] + ';return ANH')();
+  assert.equal(Object.keys(vat).length, 13);
+  for (const [id, v] of Object.entries(vat)) {
+    const lop = Object.keys(v.lop).map(t => 'o_' + t);
+    ['o_canh', ...lop].forEach(t => co(id + '/' + t));
+    assert.deepEqual(anh[id].map(([f]) => f).sort(), ['nen', 'o_canh', ...lop].sort(), id); // anh tinh va canh song cung mot bo hinh
   }
+  assert.doesNotMatch(js.split('function ssVat(')[1].split('\n}\n')[0], /sung|LU_|ca\/(?!lop)/);
+  assert.doesNotMatch(js, /'(caoboi|movang|xuongkeo)\/nv\d'/); // khong con nhan vat o sanh
 });
 test('canh rong dau ho: dau thu, mat, la bai dung hinh trong tro, co tep that, khong dung chip', () => {
   const canh = js.split('function ssLongHo(s) {')[1].split('\n}\n')[0];
-  for (const p of ['longho/nen', 'longho/daurong', 'longho/matrong', 'longho/dauho', 'longho/matho']) { assert.ok(canh.includes(`'${p}'`), p); co(p); }
+  assert.ok(canh.includes("'longho/nen'"));
+  for (const p of ['longho/nen', 'longho/daurong', 'longho/matrong', 'longho/dauho', 'longho/matho']) co(p);
   for (const p of ['lung', 'jden', 'jdo', 'qden', 'qdo', 'kden', 'kdo']) co('longho/' + p);
   assert.match(canh, /'\*Ks'/); // bo bai moi
+  const thu = js.split('function ssDauThu(')[1].split('\n}\n')[0];
+  assert.match(thu, /c\.scale\(-co, co\)/); // hai dau quay lung vao nhau, khong dau nhau
   assert.doesNotMatch(canh, /chip/i);
 });
-test('Tien Len, Xi Dach dung ban va bo bai moi; o sanh ca ve tu dai ca trong tro', () => {
+test('Tien Len, Xi Dach dung ban va bo bai moi; dung bo bai moi', () => {
   for (const id of ['tienlen', 'xidach']) for (const f of ['nen', 'ban_doc', 'ban_ngang']) co(id + '/' + f);
   co('tienlen/den');
   for (const f of ['ssTienLen', 'ssXiDach']) {
@@ -54,10 +64,10 @@ test('man hep dung ban nho; xoay ngang ve tam ban nho toi khi hinh goc xong; ban
   const ma = js.slice(js.indexOf('const SS_GOC'), js.indexOf('const ssK ='));
   const t = new Function('Image', ma + ';return { lay: (p, nho) => { ssNho = nho; ssThieu = 0; return [ssImg(p), ssThieu]; } }')(function () { anh.push(this); this.complete = false; });
   const xong = (i, w) => { i.complete = true; i.naturalWidth = w; };
-  t.lay('ca/map', true); assert.equal(anh[0].src, 'assets/generated/sanh/lop/ca_map.webp'); xong(anh[0], 9);
-  assert.deepEqual(t.lay('ca/map', false), [anh[0], 0]); assert.equal(anh[1].src, 'assets/generated/ca/lop/map.webp'); // dang cho hinh goc
-  xong(anh[1], 20); assert.equal(t.lay('ca/map', false)[0], anh[1]); assert.equal(t.lay('ca/map', true)[0], anh[0]);
-  t.lay('ca/kiem', true); xong(anh[2], 0); t.lay('ca/kiem', true); assert.equal(anh[3].src, 'assets/generated/ca/lop/kiem.webp');
+  t.lay('luoi/o_chu', true); assert.equal(anh[0].src, 'assets/generated/sanh/lop/luoi_o_chu.webp'); xong(anh[0], 9);
+  assert.deepEqual(t.lay('luoi/o_chu', false), [anh[0], 0]); assert.equal(anh[1].src, 'assets/generated/luoi/lop/o_chu.webp'); // dang cho hinh goc
+  xong(anh[1], 20); assert.equal(t.lay('luoi/o_chu', false)[0], anh[1]); assert.equal(t.lay('luoi/o_chu', true)[0], anh[0]);
+  t.lay('mientay/o_chu', true); xong(anh[2], 0); t.lay('mientay/o_chu', true); assert.equal(anh[3].src, 'assets/generated/mientay/lop/o_chu.webp');
   t.lay('ca/he', true); assert.equal(anh[4].src, 'assets/generated/ca/lop/he.webp'); // khong co ban nho
 });
 test('dai xu cat dung khung o ca hai co: 16 cot, 2 hang', () => {

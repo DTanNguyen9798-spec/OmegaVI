@@ -91,4 +91,3 @@ function tmCanh(s, [nen, ...lop]) {
   lop.forEach((p, i) => ssAnh(s.c, p, x, y + Math.sin(s.t * (2.4 + i * .4) + i * 1.9) * h * .022, h * (1 + Math.sin(s.t * 3.1 + i) * .014), Math.sin(s.t * 1.8 + i * 2) * .03));
   ssMua(s, s.rong ? 12 : 5, s.u * .08);
 }
-if (typeof SS_CANHS === 'object') SS_CANHS.thantai = s => tmCanh(s, ['thantai/nen', 'thantai/tuong', 'thantai/vang', 'thantai/coc']);
