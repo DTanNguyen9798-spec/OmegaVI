@@ -157,7 +157,7 @@ test('dòng lệnh: sao lưu, thử khôi phục, kiểm nhật ký, vai trò, t
   let r = chay('--thu-khoi-phuc', f); assert.equal(r.status, 0, r.stderr); assert.match(r.stdout, /Tệp lành.*Nhật ký 1 dòng, liền mạch/);
   const hong = path.join(dir, 'hong.db'); fs.writeFileSync(hong, 'không phải cơ sở dữ liệu, chỉ là chữ '.repeat(50)); assert.equal(chay('--thu-khoi-phuc', hong).status, 1);
   r = chay('--kiem-nhat-ky'); assert.equal(r.status, 0); assert.match(r.stdout, /Dấu cuối: [0-9a-f]{16}/);
-  r = chay('--vai-tro', 'sep', 'hotro'); assert.equal(r.status, 0, r.stderr); assert.equal(chay('--vai-tro', 'sep', 'vua').status, 1); assert.equal(chay('--tat-2lop', 'ai_do').status, 1); assert.equal(chay('--tat-2lop', 'sep').status, 0);
+  r = chay('--vai-tro', 'sep', 'hotro', '--ha-chu-cuoi'); assert.equal(r.status, 0, r.stderr); assert.equal(chay('--vai-tro', 'sep', 'vua').status, 1); assert.equal(chay('--tat-2lop', 'ai_do').status, 1); assert.equal(chay('--tat-2lop', 'sep').status, 0);
   const s = openDb(dir); assert.equal(s.q('SELECT vai FROM admins').get().vai, 'hotro'); assert.equal(s.kiemNhatKy().hong, null); s.db.close();
 });
 

@@ -141,7 +141,7 @@ Số ván|রাউন্ড
 Thưởng|পুরস্কার
 Chưa đủ ván|খেলা চালিয়ে যান
 Chưa đủ điều kiện|এখনো শর্ত পূরণ হয়নি
-Hết suất|সব নেওয়া হয়েছে
+Hết suất|শেষ
 Tham gia|অংশ নিন
 Bắt đầu #/#/#|শুরু #/#/#
 Bắt đầu #/#/# #:#|শুরু #/#/# #:#
@@ -1378,7 +1378,7 @@ Quyền lợi|সুবিধা
 Hoa hồng trên cược|বাজিতে কমিশন
 Hoa hồng trên chip quà|উপহার চিপে কমিশন
 Không có hoa hồng trên cược|বাজিতে কমিশন নেই
-Thưởng quản lý #% hoa hồng của F#|পরিচালনা বোনাস: আপনার F# কমিশনের #%
+Thưởng quản lý #% hoa hồng của F#|পরিচালনা বোনাস: #%, আপনার F# কমিশনের উপর
 F# hoạt động là F# cược hợp lệ từ # chip trong # ngày.|সক্রিয় F# হল সেই F# যার বৈধ বাজি অন্তত # চিপ (# দিনে)।
 Lên cấp ngay khi đủ. Không còn đủ thì được giữ # ngày rồi xuống một bậc.|শর্ত পূরণ হলেই পদোন্নতি। শর্ত না থাকলে # দিন পদ থাকে, তারপর এক ধাপ নামে।
 Thưởng doanh số F# trong tháng, cấp nào cũng được|মাসিক F# বিক্রয় বোনাস, সব পদের জন্য
@@ -2391,4 +2391,12 @@ Phần kiểm lại không loại trừ được việc đó.|পুনরায
 Đã mở hạt: kiểm được một phần|সিড প্রকাশিত: আংশিক যাচাইযোগ্য
 Quá nhiều hạt trong một ván.|এক রাউন্ডে খুব বেশি সিড।
 Đợi ván sau.|পরের রাউন্ডের জন্য অপেক্ষা করুন।
+Đây là trò chơi: chip trả về do máy chủ tạo ra theo bảng có sẵn, không có kinh doanh hay sinh lời nào đứng sau.|এটি একটি খেলা: ফেরত দেওয়া চিপ সার্ভার আগে থেকে ঠিক করা তালিকা অনুযায়ী তৈরি করে। এর পেছনে কোনো ব্যবসা বা আসল লাভ নেই।
+Ngoài đời không có khoản đầu tư nào chắc chắn lời. Ai hứa như vậy thì nên coi là lừa đảo.|বাস্তব জীবনে কোনো বিনিয়োগেই লাভ নিশ্চিত নয়। কেউ এমন প্রতিশ্রুতি দিলে তাকে প্রতারক ধরে নিন।
+Nhiều hơn giá # chip chơi|দামের চেয়ে বেশি খেলার চিপ: #
+Ít hơn giá # chip chơi|দামের চেয়ে কম খেলার চিপ: #
+Bằng đúng giá gói|ঠিক প্যাকেজের দামের সমান
+Gói này vừa đổi điều kiện. Xem lại rồi hãy đăng ký.|এই প্যাকেজের শর্ত এইমাত্র বদলেছে। নেওয়ার আগে আবার দেখে নিন।
+Trang đang mở là bản cũ. Tải lại trang rồi đăng ký lại.|খোলা পাতাটি পুরোনো। আবার লোড করে তারপর প্যাকেজ নিন।
+Hoa hồng chỉ là chip chơi, không đổi ra tiền.|কমিশন শুধু খেলার চিপ, টাকায় বদলানো যায় না।
 `);

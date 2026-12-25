@@ -141,7 +141,7 @@ Số ván|Tours
 Thưởng|Récompense
 Chưa đủ ván|Continuer à jouer
 Chưa đủ điều kiện|Conditions pas encore remplies
-Hết suất|Tout réclamé
+Hết suất|Épuisé
 Tham gia|Participer
 Bắt đầu #/#/#|Commence le #/#/#
 Bắt đầu #/#/# #:#|Commence le #/#/# #:#
@@ -2391,4 +2391,12 @@ Phần kiểm lại không loại trừ được việc đó.|La vérification n
 Đã mở hạt: kiểm được một phần|Graine révélée : vérifiable en partie
 Quá nhiều hạt trong một ván.|Trop de graines dans une manche.
 Đợi ván sau.|Attendez la manche suivante.
+Đây là trò chơi: chip trả về do máy chủ tạo ra theo bảng có sẵn, không có kinh doanh hay sinh lời nào đứng sau.|Ceci est un jeu : les jetons versés sont créés par le serveur selon un barème fixé d'avance. Il n'y a derrière ni activité commerciale ni rendement.
+Ngoài đời không có khoản đầu tư nào chắc chắn lời. Ai hứa như vậy thì nên coi là lừa đảo.|Dans la vraie vie, aucun investissement ne garantit un gain. Si quelqu'un vous le promet, considérez que c'est une arnaque.
+Nhiều hơn giá # chip chơi|Jetons de jeu au-dessus du prix : #
+Ít hơn giá # chip chơi|Jetons de jeu en dessous du prix : #
+Bằng đúng giá gói|Égal au prix de la formule
+Gói này vừa đổi điều kiện. Xem lại rồi hãy đăng ký.|Les conditions de cette formule viennent de changer. Vérifiez-les avant de souscrire.
+Trang đang mở là bản cũ. Tải lại trang rồi đăng ký lại.|La page ouverte n'est plus à jour. Rechargez-la, puis souscrivez à nouveau.
+Hoa hồng chỉ là chip chơi, không đổi ra tiền.|La commission n'est faite que de jetons de jeu, non échangeables contre de l'argent.
 `);

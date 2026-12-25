@@ -144,7 +144,7 @@ Số ván|Rounds
 Thưởng|Reward
 Chưa đủ ván|Keep playing
 Chưa đủ điều kiện|Not eligible yet
-Hết suất|All claimed
+Hết suất|None left
 Tham gia|Join
 Bắt đầu #/#/#|Starts #/#/#
 Bắt đầu #/#/# #:#|Starts #/#/# #:#

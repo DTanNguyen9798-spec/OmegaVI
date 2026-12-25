@@ -141,7 +141,7 @@ Số ván|جولة
 Thưởng|جائزة
 Chưa đủ ván|واصل اللعب
 Chưa đủ điều kiện|الشروط غير مستوفاة
-Hết suất|استُلمت كلها
+Hết suất|نفدت
 Tham gia|شارك
 Bắt đầu #/#/#|تبدأ #/#/#
 Bắt đầu #/#/# #:#|تبدأ #/#/# #:#
@@ -2391,4 +2391,12 @@ Phần kiểm lại không loại trừ được việc đó.|إعادة الت�
 Đã mở hạt: kiểm được một phần|كُشفت البذرة: يمكن التحقق جزئيًا
 Quá nhiều hạt trong một ván.|بذور كثيرة جدًا في جولة واحدة.
 Đợi ván sau.|انتظر الجولة التالية.
+Đây là trò chơi: chip trả về do máy chủ tạo ra theo bảng có sẵn, không có kinh doanh hay sinh lời nào đứng sau.|هذه لعبة: الرقائق المدفوعة ينشئها الخادم وفق جدول محدد مسبقاً، ولا يقف وراءها أي نشاط تجاري أو ربح حقيقي.
+Ngoài đời không có khoản đầu tư nào chắc chắn lời. Ai hứa như vậy thì nên coi là lừa đảo.|في الواقع لا يوجد أي استثمار مضمون الربح. ومن يعدك بذلك فاعتبره محتالاً.
+Nhiều hơn giá # chip chơi|رقائق لعب فوق السعر: #
+Ít hơn giá # chip chơi|رقائق لعب تحت السعر: #
+Bằng đúng giá gói|يساوي سعر الباقة تماماً
+Gói này vừa đổi điều kiện. Xem lại rồi hãy đăng ký.|تغيّرت شروط هذه الباقة للتو. راجعها قبل الاشتراك.
+Trang đang mở là bản cũ. Tải lại trang rồi đăng ký lại.|الصفحة المفتوحة نسخة قديمة. أعد تحميلها ثم اشترك من جديد.
+Hoa hồng chỉ là chip chơi, không đổi ra tiền.|العمولة رقائق لعب فقط ولا تُستبدل بمال.
 `);

@@ -141,7 +141,7 @@ Số ván|दौर
 Thưởng|इनाम
 Chưa đủ ván|खेलते रहें
 Chưa đủ điều kiện|अभी शर्त पूरी नहीं
-Hết suất|सब ले लिए
+Hết suất|ख़त्म
 Tham gia|भाग लें
 Bắt đầu #/#/#|शुरू #/#/#
 Bắt đầu #/#/# #:#|शुरू #/#/# #:#
@@ -1378,7 +1378,7 @@ Quyền lợi|लाभ
 Hoa hồng trên cược|दाँव पर कमीशन
 Hoa hồng trên chip quà|उपहार चिप पर कमीशन
 Không có hoa hồng trên cược|दाँव पर कोई कमीशन नहीं
-Thưởng quản lý #% hoa hồng của F#|प्रबंधन बोनस: आपके F# कमीशन का #%
+Thưởng quản lý #% hoa hồng của F#|प्रबंधन बोनस: #%, आपके F# कमीशन पर
 F# hoạt động là F# cược hợp lệ từ # chip trong # ngày.|सक्रिय F# वह F# है जिसके वैध दाँव कम से कम # चिप हों (# दिन में)।
 Lên cấp ngay khi đủ. Không còn đủ thì được giữ # ngày rồi xuống một bậc.|शर्त पूरी होते ही दर्जा बढ़ता है। शर्त टूटने पर # दिन तक रहता है, फिर एक सीढ़ी घटता है।
 Thưởng doanh số F# trong tháng, cấp nào cũng được|मासिक F# बिक्री बोनस, हर दर्जे के लिए
@@ -2391,4 +2391,12 @@ Phần kiểm lại không loại trừ được việc đó.|दोबारा
 Đã mở hạt: kiểm được một phần|सीड खुला: आंशिक रूप से जाँचने योग्य
 Quá nhiều hạt trong một ván.|एक राउंड में बहुत अधिक सीड।
 Đợi ván sau.|अगले राउंड का इंतज़ार करें।
+Đây là trò chơi: chip trả về do máy chủ tạo ra theo bảng có sẵn, không có kinh doanh hay sinh lời nào đứng sau.|यह एक खेल है: लौटाई जाने वाली चिप सर्वर पहले से तय तालिका के अनुसार बनाता है। इसके पीछे कोई कारोबार या असली मुनाफ़ा नहीं है।
+Ngoài đời không có khoản đầu tư nào chắc chắn lời. Ai hứa như vậy thì nên coi là lừa đảo.|असल ज़िंदगी में किसी भी निवेश में मुनाफ़े की गारंटी नहीं होती। जो ऐसा वादा करे, उसे धोखेबाज़ मानें।
+Nhiều hơn giá # chip chơi|कीमत से ज़्यादा खेल की चिप: #
+Ít hơn giá # chip chơi|कीमत से कम खेल की चिप: #
+Bằng đúng giá gói|पैकेज की कीमत के ठीक बराबर
+Gói này vừa đổi điều kiện. Xem lại rồi hãy đăng ký.|इस पैकेज की शर्तें अभी बदली हैं। लेने से पहले इन्हें दोबारा देखें।
+Trang đang mở là bản cũ. Tải lại trang rồi đăng ký lại.|खुला हुआ पेज पुराना है। इसे दोबारा लोड करें, फिर पैकेज लें।
+Hoa hồng chỉ là chip chơi, không đổi ra tiền.|कमीशन केवल खेल की चिप है, इसे पैसे में नहीं बदला जा सकता।
 `);

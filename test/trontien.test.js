@@ -41,7 +41,7 @@ async function moMay(h) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'tron-')), m = { dir, nghe: new Set(), nguoi: [], qt: [], daNap: new Map(), diem: new Map(), chinh: new Map(), daGui: [], nk: [], thongKe: {}, ngayDaQua: 0 };
   const mo = async () => {
     m.agent = new http.Agent({ keepAlive: true, maxSockets: 32 });
-    m.app = taoDev({ dir, canSoi: true, live: { nhip: NHIP }, limits: { register: 1e6, trung: 1e6, trungNgay: 1e6, code: 1e6, codeIp: 1e6, canDuyet: 200000, hanMuc: 1e9, nghiQt: 1e9, phienChoi: 1e6 } });
+    m.app = taoDev({ dir, canSoi: true, live: { nhip: NHIP }, limits: { register: 1e6, trung: 1e6, trungNgay: 1e6, code: 1e6, codeIp: 1e6, canDuyet: 200000, diemChip: 1, hanMuc: 1e9, nghiQt: 1e9, phienChoi: 1e6 } });
     await new Promise(r => m.app.server.listen(0, '127.0.0.1', r)); m.port = m.app.server.address().port;
   };
   m.goi = (ck, method, duong, body) => new Promise((ok, no) => {
@@ -95,6 +95,7 @@ const cuaTro = (r, tro, v) => tro === 'taixiu' || tro === 'hainhip' ? { cua: cho
 function buocKe(r, tro, g) { // mot nuoc di cho van dang do, van may chu giu
   const c = JSON.stringify(g), hai = l => chon(r, l);
   if (tro === 'tienlen' || tro === 'demla') { if (g.turn) return { viec: 'may' }; const la = r(12) ? hopLuat(`tlBot(tlView(${c}, 0))`) : null; return la ? { viec: 'danh', la: [...la] } : { viec: 'bo' }; }
+  if (tro === 'samloc') { if (g.turn) return { viec: 'may' }; if (g.hoi) return { viec: r(4) ? 'khong' : 'bao' }; const la = r(12) ? hopLuat(`{ const g = ${c}; smMayDi(g, 0, 4); }`) : null; return la ? { viec: 'danh', la: [...la] } : { viec: 'bo' }; }
   if (tro === 'phom') return g.turn ? { viec: 'may' } : g.phase === 'take' ? { viec: hopLuat(`pmEatable(${c})`) && r(2) ? 'an' : 'boc' } : { viec: 'danh', la: hopLuat(`{ const g = ${c}; pmKey(g.hands[0][pmDiscards(g.hands[0], g.eaten[0])[0] ?? 0]) }`) };
   return { xidach: () => ({ viec: hai(['rut', 'dung']) }), caothap: () => ({ viec: hai(['cao', 'thap', 'lay']) }), hainhip: () => r(2) ? { viec: 'xem' } : { viec: 'them', cua: hai(['tai', 'xiu']), muc: hai([10, 100, 5000]) },
     thuyen: () => ({ viec: hai(['song', 'song', 'ben']) }), khobau: () => r(3) ? { viec: 'lat', i: r(25) } : { viec: 'lay' }, pokerdoi: () => ({ viec: 'doi', giu: g.c.map(() => r(2)) }), leothap: () => r(3) ? { viec: 'chon', o: r(3) } : { viec: 'lay' },

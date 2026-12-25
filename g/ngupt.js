@@ -141,7 +141,7 @@ Số ván|Rodadas
 Thưởng|Prêmio
 Chưa đủ ván|Continuar jogando
 Chưa đủ điều kiện|Ainda sem os requisitos
-Hết suất|Tudo resgatado
+Hết suất|Esgotado
 Tham gia|Participar
 Bắt đầu #/#/#|Começa em #/#/#
 Bắt đầu #/#/# #:#|Começa em #/#/# #:#
@@ -2391,4 +2391,12 @@ Phần kiểm lại không loại trừ được việc đó.|A verificação n�
 Đã mở hạt: kiểm được một phần|Semente revelada: verificável em parte
 Quá nhiều hạt trong một ván.|Sementes demais em uma rodada.
 Đợi ván sau.|Aguarde a próxima rodada.
+Đây là trò chơi: chip trả về do máy chủ tạo ra theo bảng có sẵn, không có kinh doanh hay sinh lời nào đứng sau.|Isto é um jogo: as fichas pagas são criadas pelo servidor segundo uma tabela fixa. Não há nenhum negócio nem rendimento por trás.
+Ngoài đời không có khoản đầu tư nào chắc chắn lời. Ai hứa như vậy thì nên coi là lừa đảo.|Na vida real, nenhum investimento tem lucro garantido. Se alguém prometer isso, considere que é fraude.
+Nhiều hơn giá # chip chơi|Fichas de jogo acima do preço: #
+Ít hơn giá # chip chơi|Fichas de jogo abaixo do preço: #
+Bằng đúng giá gói|Igual ao preço do pacote
+Gói này vừa đổi điều kiện. Xem lại rồi hãy đăng ký.|As condições deste pacote acabaram de mudar. Confira antes de subscrever.
+Trang đang mở là bản cũ. Tải lại trang rồi đăng ký lại.|A página aberta está desatualizada. Recarregue-a e subscreva novamente.
+Hoa hồng chỉ là chip chơi, không đổi ra tiền.|A comissão são apenas fichas de jogo e não se troca por dinheiro.
 `);

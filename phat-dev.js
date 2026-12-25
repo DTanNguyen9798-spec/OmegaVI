@@ -138,16 +138,16 @@ function gan({ store, Err, admin, qt, cfg, reason }) {
     return Math.max(...[r, ...cu].flatMap(x => x.muc));
   }
   // Su kien co the phat toi da bao nhieu (phongthu.js phatThem) tinh theo muc cao nhat dang chay HOAC da hen, ke ca khi dang tat: bat lai hay toi gio hen thi khong phai tinh them
-  const { phatThem } = require('./phongthu.js'), cacMuc = khoa => [muc(khoa), ...q('SELECT sau FROM phat_doi WHERE khoa = ? AND tu > ? AND id NOT IN (SELECT doi FROM phat_huy)').all(khoa, Date.now()).map(x => JSON.parse(x.sau))];
+  const { phanThem, giaPhan } = require('./phongthu.js'), cacMuc = khoa => [muc(khoa), ...q('SELECT sau FROM phat_doi WHERE khoa = ? AND tu > ? AND id NOT IN (SELECT doi FROM phat_huy)').all(khoa, Date.now()).map(x => JSON.parse(x.sau))];
   const quayToiDa = () => Math.max(100, ...cacMuc('hd:vongquay').flatMap(m => m.muc));
   function apCao(p) {
     const ds = cacMuc('sk:' + p.id), cao = (i, goc) => Math.max(...ds.map(m => m.muc?.[i] ?? goc));
     return p.moc?.length ? { ...p, moc: p.moc.map((m, i) => ({ ...m, amount: cao(i, m.amount) })) } : { ...p, amount: cao(0, p.amount) };
   }
-  // Tong moi su kien co suat con co the phat. Su kien khong co tran tong (co tu truoc) thi khong tinh duoc nen bo qua
+  // [chip, diem] moi su kien co suat con co the phat. Su kien khong co tran tong (co tu truoc) thi khong tinh duoc nen bo qua
   function conPhat() {
     const quay = quayToiDa();
-    return [(qt.phat.luotKm?.() ?? 0) * quay, ...cfg().promos.filter(p => p.suat).map(p => phatThem(p, null, q('SELECT COUNT(*) n FROM claims WHERE promo = ?').get(p.id).n, quay, apCao))]; // luotKm: luot quay con trong cac bo ma khuyen mai (khuyenmai.js)
+    return [[0, (qt.phat.luotKm?.() ?? 0) * quay], ...cfg().promos.filter(p => p.suat).map(p => phanThem(p, null, q('SELECT COUNT(*) n FROM claims WHERE promo = ?').get(p.id).n, quay, apCao)[0])]; // luotKm: luot quay con trong cac bo ma khuyen mai (khuyenmai.js)
   }
   Object.assign(qt.phat, { duyet, diemDanh, vongQuay, sk, cong, giaiToiDa, quayToiDa, apCao });
 
@@ -227,8 +227,9 @@ function gan({ store, Err, admin, qt, cfg, reason }) {
       q('INSERT INTO phat_doi(at, ai, khoa, tu, truoc, sau, lydo) VALUES(?, ?, ?, ?, ?, ?, ?)').run(bayGio, c.admin.name, k.khoa, tu, JSON.stringify(cu), JSON.stringify(moi), lydo);
       audit(c.admin.name, 'Đổi mức phát chip', `${k.ten} (${k.khoa}): ${chuMuc(cu)} → ${chuMuc(moi)}. Áp từ ${new Date(tu).toLocaleString('vi-VN')}. Lý do: ${lydo}`);
       const muc_ = m => m.muc ?? (k.promo ? skMoc(k.promo).map(x => x.amount) : null), so = m => `${muc_(m)?.map(vi).join('/') ?? 'theo sự kiện'} (${m.capMay === null ? 'không có trần ngày' : `trần ngày ${vi(m.capMay)}`})`;
+      const phan = [...conPhat().map((x, i) => [...x, ...truoc[i]]).filter(([a, b, c2, d]) => a > c2 || b > d), ...(len && moi.capMay ? [[moi.capMay * NGAY_TRAN]] : [])]; // capMay la chip quy doi
       return { tu, khongTran: len && moi.capMay === null, mota: `, ${k.ten}: ${so(cu)} → ${so(moi)}, áp từ ${new Date(tu).toLocaleString('vi-VN')}`,
-        them: conPhat().reduce((s, n, i) => s + Math.max(0, n - truoc[i]), 0) + (len ? (moi.capMay ?? 0) * NGAY_TRAN : 0) }; // them: phongthu.js dem vao han muc va muc can nguoi thu hai duyet, chung voi lenh sua su kien
+        them: giaPhan(phan, 1), phan }; // them: phongthu.js dem vao han muc va muc can nguoi thu hai duyet, chung voi lenh sua su kien
     }),
     'POST /api/admin/phat/huy': admin(c => {
       const x = Number.isSafeInteger(c.body.id) && q('SELECT * FROM phat_doi WHERE id = ? AND tu > ? AND id NOT IN (SELECT doi FROM phat_huy)').get(c.body.id, Date.now());

@@ -91,11 +91,11 @@ test('van nhieu buoc: dang choi chi thay cam ket, xong moi lo hat', async t => {
 
 test('ban bai: bo bai chia ra la do hat', async t => {
   const { app, nguoi } = await mo(t), a = await nguoi('cb_4');
-  for (const tro of ['tienlen', 'demla', 'phom', 'xidach', 'pokerdoi', 'caothap', 'hainhip', 'thuyen', 'leothap', 'dieu']) {
+  for (const tro of ['tienlen', 'demla', 'samloc', 'phom', 'xidach', 'pokerdoi', 'caothap', 'hainhip', 'thuyen', 'leothap', 'dieu']) {
     const k = (await a.goi('GET', `congbang/camket?tro=${tro}`)).json.camKet;
     const r = await a.choi(tro, { viec: 'mo', muc: 100, camKet: k, ...(tro === 'hainhip' && { cua: 'tai' }), ...(['thuyen', 'leothap'].includes(tro) && { lv: tro === 'thuyen' ? Object.keys(hopLuat('TV'))[0] : 'vua' }), ...(tro === 'dieu' && { auto: 0 }) });
     assert.equal(r.status, 200, `${tro} ${r.json.error}`); assert.equal(r.json.cb.camKet, k);
-    if (tro === 'phom' || tro === 'tienlen') {
+    if (tro === 'phom' || tro === 'tienlen' || tro === 'samloc') {
       const g = JSON.parse(app.q('SELECT g FROM choi_do WHERE pid = ? AND tro = ?').get(a.id, tro)?.g ?? '{}');
       if (g.cb) assert.equal(bam(g.cb.hat), k);
     }

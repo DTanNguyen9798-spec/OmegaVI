@@ -141,7 +141,7 @@ Số ván|ラウンド
 Thưởng|報酬
 Chưa đủ ván|プレイを続ける
 Chưa đủ điều kiện|まだ条件を満たしていません
-Hết suất|すべて受取済み
+Hết suất|受付終了
 Tham gia|参加
 Bắt đầu #/#/#|#/#/# 開始
 Bắt đầu #/#/# #:#|#/#/# #:# 開始
@@ -1274,8 +1274,8 @@ Lên Kim Cương|ダイヤモンド昇格まで
 Tầng # (F#)|第#層（F#）
 F# hoạt động|アクティブF#
 Doanh số nhóm|グループ売上
-cần # F# hoạt động (còn thiếu #) và doanh số nhóm # (còn thiếu #).|アクティブF#が#人（あと#人）とグループ売上#（あと#）が必要です。
-F# hoạt động là F# cược hợp lệ từ # chip.|アクティブF#とは有効ベットが#チップ以上のF#です。
+cần # F# hoạt động (còn thiếu #) và doanh số nhóm # (còn thiếu #).|#人のアクティブF#（あと#人）とグループ売上#（あと#）が必要です。
+F# hoạt động là F# cược hợp lệ từ # chip.|アクティブF#とは、F#のうち有効ベットが#チップ以上の人です。
 Bạn đang ở cấp cao nhất.|最高ランクです。
 Cược hợp lệ # ngày|#日間の有効ベット
 Chưa có ai nhập mã của bạn.|まだ誰もあなたのコードを使っていません。
@@ -1371,14 +1371,14 @@ Còn thiếu # F# hoạt động|あと#人のアクティブF#が必要
 Còn thiếu # doanh số nhóm|あとチーム売上#が必要
 Đã đủ điều kiện|条件達成
 Điều kiện|条件
-Từ # F# hoạt động|アクティブF#が#人以上
+Từ # F# hoạt động|#人以上のアクティブF#
 Doanh số nhóm từ #|チーム売上#以上
 Không cần điều kiện|条件なし
 Quyền lợi|特典
 Hoa hồng trên cược|ベットのコミッション
 Hoa hồng trên chip quà|贈呈チップのコミッション
 Không có hoa hồng trên cược|ベットのコミッションなし
-Thưởng quản lý #% hoa hồng của F#|管理ボーナス：F#コミッションの#%
+Thưởng quản lý #% hoa hồng của F#|管理ボーナス：#%（F#コミッションに対して）
 F# hoạt động là F# cược hợp lệ từ # chip trong # ngày.|アクティブF#とは、F#のうち有効ベットが#チップ以上（#日間）の人です。
 Lên cấp ngay khi đủ. Không còn đủ thì được giữ # ngày rồi xuống một bậc.|条件を満たすとすぐ昇格します。満たさなくなると#日間維持した後、1段階下がります。
 Thưởng doanh số F# trong tháng, cấp nào cũng được|月間F#売上ボーナス（全ランク対象）
@@ -2391,4 +2391,12 @@ Phần kiểm lại không loại trừ được việc đó.|再検証ではそ
 Đã mở hạt: kiểm được một phần|シード公開済み：一部検証できます
 Quá nhiều hạt trong một ván.|1ゲームのシードが多すぎます。
 Đợi ván sau.|次のゲームをお待ちください。
+Đây là trò chơi: chip trả về do máy chủ tạo ra theo bảng có sẵn, không có kinh doanh hay sinh lời nào đứng sau.|これはゲームです。払い戻されるチップは、決められた表に従ってサーバーが作り出すものです。背後に事業や収益はありません。
+Ngoài đời không có khoản đầu tư nào chắc chắn lời. Ai hứa như vậy thì nên coi là lừa đảo.|現実には、必ず儲かる投資は存在しません。それを約束する人は詐欺だと考えてください。
+Nhiều hơn giá # chip chơi|価格より多いゲーム用チップ: #
+Ít hơn giá # chip chơi|価格より少ないゲーム用チップ: #
+Bằng đúng giá gói|パック価格と同額
+Gói này vừa đổi điều kiện. Xem lại rồi hãy đăng ký.|このパックの条件が変更されました。もう一度確認してから申し込んでください。
+Trang đang mở là bản cũ. Tải lại trang rồi đăng ký lại.|開いているページは古い版です。再読み込みしてから、もう一度申し込んでください。
+Hoa hồng chỉ là chip chơi, không đổi ra tiền.|コミッションはゲーム用チップのみで、現金には換えられません。
 `);

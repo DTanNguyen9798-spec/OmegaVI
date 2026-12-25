@@ -300,6 +300,7 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
   const tungGiu = !dev && giuChipLuc(q) === false; // da bat roi tat: con tab mo tu luc bat, chi gui cai dat
   const cfg = () => JSON.parse(q('SELECT json FROM config').get().json);
   // DEV: dau cua tung su kien de biet nguoi khac vua sua tu luc mo trang. Khong luu vao cau hinh: cleanPromo bo truong la
+  const cheSk = p => JSON.stringify(p.code ? { ...p, code: '(đã che)' } : p); // nhat ky: ai doc duoc nhat ky cung khong lay duoc ma qua
   const voiDau = k => dev ? { ...k, promos: k.promos.map(p => ({ ...p, cu: PT.dauSk(p) })) } : k;
   const setCfg = c => q('UPDATE config SET json = ?').run(JSON.stringify(c));
   // Su kien het suat: dem lai nhieu nhat 5 giay mot lan, vi moi nguoi hoi cau hinh moi phut
@@ -447,8 +448,8 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
       const x = q('SELECT COUNT(*) n, TOTAL(CASE WHEN luc > ?1 THEN n ELSE 0 END) moi FROM loi_js WHERE cuoi > ?1').get(now - DAY);
       return !x.n ? { muc: 'xanh', chu: 'Không có lỗi nào trong 24 giờ qua.' } : { muc: x.moi >= 100 ? 'do' : 'vang', chu: `${x.n} loại lỗi trong 24 giờ qua${x.moi ? `, lỗi mới gặp ${x.moi.toLocaleString('vi-VN')} lần` : ', đều là lỗi cũ'}.` };
     }],
-    ['canhbao', 'POST pt/xem', () => {
-      const x = q('SELECT COUNT(*) n, TOTAL(nang) nang FROM canh_bao WHERE xem IS NULL').get();
+    ['canhbao', 'POST pt/xem', (now, a) => {
+      const ds = pt.chuaXem(a.vai), x = { n: ds.length, nang: ds.filter(y => y.nang).length };
       return !x.n ? { muc: 'xanh', chu: 'Đã xem hết cảnh báo.' } : { muc: x.nang ? 'do' : 'vang', chu: `${x.n} cảnh báo chưa xem${x.nang ? `, trong đó ${x.nang} nặng` : ''}.` };
     }],
     ['tra', 'GET qt/tile', () => them.map(x => x.denTra?.()).find(Boolean) ?? { muc: 'xam', chu: giuChip ? 'Bản này chưa tự đo tỉ lệ trả.' : 'Bản này chưa tự đo: ván chơi ở trình duyệt nên số gửi về không đủ tin.' }],
@@ -460,7 +461,7 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
     }],
   ];
   // Mot den hong thi chi den do bao, trang tong quan van mo duoc
-  const den = a => DEN.filter(([, duong]) => pt.duocLam(a.vai, duong)).map(([ma, , xem]) => { try { return { ma, ...xem(Date.now()) }; } catch (e) { console.error(e); return { ma, muc: 'vang', chu: 'Không đọc được số liệu này.' }; } });
+  const den = a => DEN.filter(([, duong]) => pt.duocLam(a.vai, duong)).map(([ma, , xem]) => { try { return { ma, ...xem(Date.now(), a) }; } catch (e) { console.error(e); return { ma, muc: 'vang', chu: 'Không đọc được số liệu này.' }; } });
 
   const pub = (max, fn) => ({ role: 'public', max, fn }), player = (max, fn) => ({ role: 'player', max, fn }), admin = fn => ({ role: 'admin', max: 8192, fn });
   const getPlayer = id => { const p = Number.isSafeInteger(id) && q('SELECT * FROM players WHERE id = ?').get(id); if (!p) throw new Err(404, 'Không có người chơi này'); return p; };
@@ -552,12 +553,13 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
       const k = cfg(), p = cleanPromo(c.body.promo, k.promos); if (p.hinh && !q('SELECT 1 FROM qc_hinh WHERE ma = ?').get(p.hinh)) bad('Hình chưa được tải lên.');
       const old = k.promos.find(x => x.id === p.id);
       if (dev && old && c.body.promo.cu != null && c.body.promo.cu !== PT.dauSk(old)) throw new Err(409, 'Sự kiện này vừa được người khác sửa. Tải lại trang rồi làm lại.');
-      const con = cu => PT.phatThem(p, cu, q('SELECT COUNT(*) n FROM claims WHERE promo = ?').get(p.id).n, qt.phat.quayToiDa?.() ?? 100, qt.phat.apCao), them = dev ? con(old) : null; if (Number.isNaN(them)) bad('Nhập Tổng số suất (từ 1 trở lên) để máy chủ tính được sự kiện phát tối đa bao nhiêu.');
+      const con = (cu, tinh = PT.phatThem) => tinh(p, cu, q('SELECT COUNT(*) n FROM claims WHERE promo = ?').get(p.id).n, qt.phat.quayToiDa?.() ?? 100, qt.phat.apCao), chu = c.admin.vai === 'chu'; let them = con(old);
+      if (Number.isNaN(them)) { if (dev) bad('Nhập Tổng số suất (từ 1 trở lên) để máy chủ tính được sự kiện phát tối đa bao nhiêu.'); if (!chu) throw new Err(403, 'Nhập Tổng số suất (từ 1 trở lên) để tính vào hạn mức của bạn. Sự kiện không giới hạn suất thì chỉ Chủ lưu được.'); them = 0; } // LIVE: Chu duoc de trong
       k.promos = old ? k.promos.map(x => x.id === p.id ? p : x) : [p, ...k.promos];
       setCfg(k);
-      const diff = old && Object.keys(p).filter(i => p[i] !== old[i]).map(i => `${i}: ${JSON.stringify(old[i])} → ${JSON.stringify(p[i])}`).join('; ');
-      audit(c.admin.name, old ? 'Sửa khuyến mãi' : 'Tạo khuyến mãi', `${p.title}: ${old ? diff || 'không đổi gì' : JSON.stringify(p)}`);
-      return dev ? { ...voiDau(k), them, tong: p.suat ? con(null) : undefined } : k; // them, tong: phongthu.js dem vao han muc va muc can nguoi thu hai duyet
+      const diff = old && Object.keys(p).filter(i => p[i] !== old[i]).map(i => i === 'code' ? 'code: (đã che)' : `${i}: ${JSON.stringify(old[i])} → ${JSON.stringify(p[i])}`).join('; ');
+      audit(c.admin.name, old ? 'Sửa khuyến mãi' : 'Tạo khuyến mãi', `${p.title}: ${old ? diff || 'không đổi gì' : cheSk(p)}`);
+      return dev ? { ...voiDau(k), them, phan: con(old, PT.phanThem), ...(p.suat && { tong: con(null), phanTong: con(null, PT.phanThem) }) } : { ...k, them }; // them, tong (phan: tach chip va diem): phongthu.js dem vao han muc va muc can nguoi thu hai duyet
     }),
     'POST /api/admin/promo/order': admin(c => {
       const k = cfg(), i = k.promos.findIndex(x => x.id === c.body.id); if (i < 0 || ![1, -1].includes(c.body.huong)) bad();
@@ -569,7 +571,7 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
       const k = cfg(), p = k.promos.find(x => x.id === c.body.id);
       if (!p) throw new Err(404, 'Khuyến mãi này không còn nữa');
       k.promos = k.promos.filter(x => x !== p); setCfg(k);
-      audit(c.admin.name, 'Xóa khuyến mãi', `${p.title}: ${JSON.stringify(p)}`);
+      audit(c.admin.name, 'Xóa khuyến mãi', `${p.title}: ${cheSk(p)}`);
       return voiDau(k);
     }),
     'POST /api/admin/game': admin(c => {
@@ -631,7 +633,7 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
     }),
     'GET /api/admin/nghivan': admin(() => ({ list: docNghi(store) })),
     'GET /api/admin/audit': admin(c => {
-      const l = q('SELECT * FROM audit WHERE id < ? ORDER BY id DESC LIMIT 51').all(parseInt(c.query.get('before')) || Number.MAX_SAFE_INTEGER);
+      const l = pt.docNk(c.admin.vai, parseInt(c.query.get('before')) || Number.MAX_SAFE_INTEGER, 51);
       const ten = x => x.action === PT.XEM_HO_SO ? { ten: q('SELECT name FROM players WHERE id = ?').get(Number(x.detail.slice(1)))?.name } : null; // nhat ky chi giu ma so, ten tra luc xem
       return { more: l.length > 50, list: l.slice(0, 50).map(x => ({ ...x, ...ten(x) })) };
     }),
@@ -830,12 +832,13 @@ async function main([cmd, ...args]) {
     return console.log(nk.hong === null ? `Nhật ký ${nk.so} dòng, liền mạch. Dấu cuối: ${nk.cuoi}\nChép dấu này ra giấy hoặc chỗ khác để sau này đối chiếu.` : `NHẬT KÝ BỊ ĐỨT ở dòng #${nk.hong}: có người sửa thẳng cơ sở dữ liệu, hoặc sai tệp khóa.`);
   }
   if (cmd === '--vai-tro' || cmd === '--tat-2lop') { // ai chay duoc lenh tren may chu thi da co moi quyen; van ghi nhat ky
-    const vaiMoi = args[1], doi = cmd === '--vai-tro'; cach = `Dùng: node server.js --vai-tro <tên> <${Object.keys(PT.VAI).join('|')}, hoặc tên vai trò tự tạo> hoặc --tat-2lop <tên>`; if (args.length !== (doi ? 2 : 1)) throw new Err(400, cach);
+    const vaiMoi = args[1], doi = cmd === '--vai-tro', haCuoi = doi && args[2] === '--ha-chu-cuoi', cach = `Dùng: node server.js --vai-tro <tên> <${Object.keys(PT.VAI).join('|')}, hoặc tên vai trò tự tạo> hoặc --tat-2lop <tên>`; if (args.length !== (doi ? 2 + haCuoi : 1)) throw new Err(400, cach);
     await create({ dir, giuChip: ch.giuChip }).close(); // tao du cot va bang neu day la co so du lieu cu
     const s = openDb(dir);
     try {
       const a = s.q('SELECT * FROM admins WHERE key = ?').get(args[0].normalize('NFKC').trim().toLowerCase()); if (!a) throw new Err(404, 'Không có quản trị này.');
       const vai = doi && PQ.timVai(s.q, vaiMoi); if (doi && !vai) throw new Err(400, `Không có vai trò này. ${cach}`);
+      if (doi && vai !== 'chu' && a.vai === 'chu' && !haCuoi && s.q("SELECT COUNT(*) n FROM admins WHERE vai = 'chu'").get().n < 2) throw new Err(400, `${a.name} là Chủ cuối cùng. Hạ xuống thì không còn ai vào được mục chỉ Chủ, cho tới khi chạy lại lệnh này để đặt một Chủ. Vẫn muốn làm thì thêm --ha-chu-cuoi vào cuối lệnh.`);
       s.tx(() => { if (doi) s.q('UPDATE admins SET vai = ? WHERE id = ?').run(vai, a.id); else s.q('DELETE FROM admin_2lop WHERE aid = ?').run(a.id); s.q("DELETE FROM sessions WHERE kind = 'a' AND uid = ?").run(a.id); s.audit('(dòng lệnh)', doi ? 'Đổi vai trò quản trị' : 'Tắt xác thực hai lớp', `${a.name}${doi ? `: ${PQ.tenVai(s.q, a.vai) ?? 'không rõ'} → ${PQ.tenVai(s.q, vai)}` : ''}`); });
     } finally { s.db.close(); }
     return console.log('Xong. Các phiên của người này đã bị đăng xuất.');

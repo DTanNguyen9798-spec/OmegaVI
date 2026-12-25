@@ -1,6 +1,6 @@
 // Nhan "May" canh ten o ghe may: Tien Len, Dem La, Phom, Lieng. Nguoi choi phai thay ro doi thu khong phai nguoi that.
 const test = require('node:test'), assert = require('node:assert'), fs = require('node:fs'), path = require('node:path'), { load } = require('./load.js');
-const g = load('g/tienlen.js', 'g/phom.js', 'g/demla.js');
+const g = load('g/tienlen.js', 'g/phom.js', 'g/demla.js', 'g/samloc.js');
 const NHAN = '<span class="nhan-may">Máy</span>', dem = s => s.split(NHAN).length - 1;
 
 test('Tiến Lên, Đếm Lá: ba ghế máy và bảng kết ván có nhãn, dòng "Bạn" thì không', () => {
@@ -12,6 +12,11 @@ test('Tiến Lên, Đếm Lá: ba ghế máy và bảng kết ván có nhãn, d�
     assert.equal(dong.length, 4);
     for (const d of dong) assert.equal(dem(d), d.includes('<b>Bạn') ? 0 : 1, d.slice(0, 80));
   }
+});
+test('Sâm Lốc: bảng kết ván và ba ghế máy có nhãn, kể cả lúc hỏi báo Sâm', () => {
+  g.run('tlKieu = TL_SAMLOC; do v = smNew(10, 1, deck().map(tlCode)); while (v.done)');
+  for (const p of [1, 2, 3]) assert.equal(dem(g.run(`tlSeat(v, ${p})`)), 1);
+  assert.equal(dem(g.run('v.done = true; v.win = 2; tlKet(v)')), 3); g.run('tlKieu = TL_THUONG');
 });
 test('Phỏm: ba ghế máy có nhãn trước, trong và sau ván', () => {
   g.run(`var m; do m = pmDeal(10, 0, deck()); while (m.done)`);

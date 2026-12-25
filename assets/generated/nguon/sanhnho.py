@@ -34,6 +34,7 @@ pokerdoi moi:.51 nen:.63
 rongbien nen:.42
 roulette nen:.63
 ruong nen:.63 ruong:.57
+samloc l1:.51 l2:.51 l3:.51 nen:.63
 sicbo nen:.63
 taixiu bat:.26 dia:.32 nen:.69
 thabi bang:.28 nen:.63

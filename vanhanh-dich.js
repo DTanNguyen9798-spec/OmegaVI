@@ -511,6 +511,14 @@ Vì vậy Casino Live chỉ kiểm được một phần.|So Casino Live can onl
 Máy chủ biết trước hạt bí mật, nên có thể tự thêm hạt trước khi khóa cược, hoặc ngắt ván rồi hoàn chip, để chọn kết quả.|The server knows the secret seed in advance, so it could add seeds of its own before betting closes, or abort a round and refund the chips, to choose the result.
 Phần kiểm lại không loại trừ được việc đó.|The check cannot rule that out.
 Đã mở hạt: kiểm được một phần|Seed revealed: partly verifiable
+Đây là trò chơi: chip trả về do máy chủ tạo ra theo bảng có sẵn, không có kinh doanh hay sinh lời nào đứng sau.|This is a game: the chips paid back are created by the server from a preset table. There is no business and no profit-making behind them.
+Ngoài đời không có khoản đầu tư nào chắc chắn lời. Ai hứa như vậy thì nên coi là lừa đảo.|In real life, no investment is guaranteed to make a profit. Treat anyone who promises that as a scammer.
+Nhiều hơn giá # chip chơi|Play chips above the price: #
+Ít hơn giá # chip chơi|Play chips below the price: #
+Bằng đúng giá gói|Exactly the package price
+Gói này vừa đổi điều kiện. Xem lại rồi hãy đăng ký.|The terms of this package have just changed. Check them again before signing up.
+Trang đang mở là bản cũ. Tải lại trang rồi đăng ký lại.|The page you have open is out of date. Reload it, then sign up again.
+Hoa hồng chỉ là chip chơi, không đổi ra tiền.|Commission is only play chips and cannot be exchanged for money.
 `;
 for (const l of VH_TU.trim().split('\n')) { const i = l.indexOf('|'); if (!enMap.has(l.slice(0, i))) enMap.set(l.slice(0, i), l.slice(i + 1)); } // tep g/ngu<ma>.js co the da nap truoc
 // g/en.js da dich trang truoc khi co cac dong tren: quet lai chu co san (tieng Anh; ngon ngu khac quet sau khi nap xong tep)

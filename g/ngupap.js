@@ -141,7 +141,7 @@ Số ván|Rondanan
 Thưởng|Premio
 Chưa đủ ván|Sigui hunga
 Chưa đủ điều kiện|Ainda bo no ta kualifiká
-Hết suất|Tur a wòrdu tumá
+Hết suất|Kaba
 Tham gia|Partisipá
 Bắt đầu #/#/#|Ta kuminsá #/#/#
 Bắt đầu #/#/# #:#|Ta kuminsá #/#/# #:#
@@ -2391,4 +2391,12 @@ Phần kiểm lại không loại trừ được việc đó.|E kontrol no por e
 Đã mở hạt: kiểm được một phần|Simia revelá: por verifiká parsialmente
 Quá nhiều hạt trong một ván.|Demasiado simia den un ronde.
 Đợi ván sau.|Warda e siguiente ronde.
+Đây là trò chơi: chip trả về do máy chủ tạo ra theo bảng có sẵn, không có kinh doanh hay sinh lời nào đứng sau.|Esaki ta un wega: e server ta krea e chipnan ku ta wòrdu pagá segun un tabèl fiho. No tin ningun negoshi ni ganashi real su tras.
+Ngoài đời không có khoản đầu tư nào chắc chắn lời. Ai hứa như vậy thì nên coi là lừa đảo.|Den bida real no tin ningun inversion ku ganashi garantisá. Si un hende primintí esei, konsiderá esei komo un estafa.
+Nhiều hơn giá # chip chơi|Chip di wega riba e preis: #
+Ít hơn giá # chip chơi|Chip di wega bou di e preis: #
+Bằng đúng giá gói|Eksaktamente e preis di e pakèt
+Gói này vừa đổi điều kiện. Xem lại rồi hãy đăng ký.|E kondishonnan di e pakèt aki a kaba di kambia. Kontrolá nan promé ku bo tuma e pakèt.
+Trang đang mở là bản cũ. Tải lại trang rồi đăng ký lại.|E página habrí ta un vershon bieu. Rekargá e página i despues purba tuma e pakèt atrobe.
+Hoa hồng chỉ là chip chơi, không đổi ra tiền.|Komishon ta solamente chip di wega i no por kambia pa plaka.
 `);

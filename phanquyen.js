@@ -45,27 +45,31 @@ const MAC_DINH = {
   ketoan: 'tongquan.xem nguoi.xem nghi.xem mon.xem qc.xem may.xem tile.xem them.xem sanh.xem phao.xem baocao.xem baocao.sua nhatky.xem',
   quanly: 'tongquan.xem nguoi.xem nguoi.sua sodu.sua nghi.xem sukien.xem sukien.sua tro.xem tro.sua mon.xem mon.sua qc.xem qc.sua may.xem may.sua tile.xem them.xem sanh.xem phao.xem baocao.xem nhatky.xem canhbao.xem',
 };
+// Viec nay trong nhat ky chi tra cho Chu: noi ve muc ma vai khac khong xem duoc. Che luc doc, nhat ky van ghi du
+const NHAT_KY_CHU = ['Tạo vai trò', 'Sửa vai trò', 'Đưa vai trò về mặc định', 'Xóa vai trò'];
 const ngan = duong => duong.replace('/api/admin/', '');
 
 // Ten vai tro: vai co san, va vai Chu tu tao (bang vai_tro)
 const tenVai = (q, vai) => Object.hasOwn(VAI, vai) ? VAI[vai] : q('SELECT ten FROM vai_tro WHERE ma = ?').get(vai)?.ten;
 const cacVai = q => ({ ...VAI, ...Object.fromEntries(q('SELECT ma, ten FROM vai_tro ORDER BY id').all().filter(r => !Object.hasOwn(VAI, r.ma)).map(r => [r.ma, r.ten])) });
-const khoaTen = ten => ten.normalize('NFD').replace(/\p{M}/gu, '').replace(/[đĐ]/g, 'd').toLowerCase().replace(/\s+/g, ' '); // bo dau, bo hoa: khong ai dat duoc "Chu" cho giong "Chủ"
-const timVai = (q, s) => Object.hasOwn(VAI, s) ? s : q('SELECT ma FROM vai_tro WHERE ma = ? OR khoa = ?').get(s, khoaTen(s))?.ma; // dong lenh --vai-tro: ma hoac ten vai
+const khoaTen = ten => ten.normalize('NFD').replace(/\p{M}/gu, '').replace(/[đĐ]/g, 'd').toLowerCase().replace(/[^a-z0-9]/g, ''); // chi con chu va so khong dau: "Chu", "Chủ.", "quan ly" deu trung vai co san (ma vai co san cung o dang nay)
+const TEN_VAI = /^[a-zA-ZÀ-ÃÈ-ÊÌÍÒ-ÕÙÚÝà-ãè-êìíò-õùúýĂăĐđĨĩŨũƠơƯưẠ-ỹ0-9 .,()&+/-]{2,30}$/; // chu Viet va vai dau cau: khong the dat ten bang chu trong giong nhu nhung khac ma
+const timVai = (q, s) => Object.hasOwn(VAI, s) ? s : q('SELECT ma, ten FROM vai_tro').all().find(r => r.ma === s || khoaTen(s) && khoaTen(r.ten) === khoaTen(s))?.ma; // dong lenh --vai-tro: ma hoac ten vai
 const taoBang = db => db.exec('CREATE TABLE IF NOT EXISTS vai_tro(id INTEGER PRIMARY KEY AUTOINCREMENT, ma TEXT NOT NULL UNIQUE, ten TEXT NOT NULL, khoa TEXT NOT NULL UNIQUE, quyen TEXT, ver INTEGER NOT NULL, luc INTEGER NOT NULL)'); // quyen NULL: vai co san dang theo mac dinh
 
 // Mot bang quyen: phan LIVE o tren, cong phan cua DEV (dev/phanquyen-dev.js) khi co
-function tao({ MUC: mucThem = [], CHI_CHU: chuThem = [], MAC_DINH: mdThem = {}, THEO_BODY: theoBody = {}, LIEN_KET: lienKetCan = {} } = {}) {
+function tao({ MUC: mucThem = [], AI_CUNG: cungThem = [], NHAT_KY_CHU: nkThem = [], CHI_CHU: chuThem = [], MAC_DINH: mdThem = {}, THEO_BODY: theoBody = {}, LIEN_KET: lienKetCan = {} } = {}) {
   const muc = [...MUC, ...mucThem], chiChu = [...CHI_CHU, ...chuThem], macDinh = Object.fromEntries(Object.entries(MAC_DINH).map(([k, v]) => [k, new Set(`${v} ${mdThem[k] ?? ''}`.trim().split(' '))]));
+  const aiCung = [...AI_CUNG, ...cungThem], nhatKyChu = [...NHAT_KY_CHU, ...nkThem];
   const QUYEN = new Map(), DUONG = new Map(); // 'nguoi.xem' -> muc; 'GET player' -> [quyen nao mo duoc]
   for (const x of muc) for (const [v, [, ...ds]] of Object.entries(x.quyen)) { QUYEN.set(`${x.ma}.${v}`, x); for (const d of ds) DUONG.set(d, [...DUONG.get(d) ?? [], `${x.ma}.${v}`]); }
 
   // ds: bo quyen cua mot vai, null la vai khong co that (khong duoc gi)
   function mo(ds, duong, body) {
-    if (!ds) return false; const d = ngan(duong); if (AI_CUNG.includes(d)) return true;
+    if (!ds) return false; const d = ngan(duong); if (aiCung.includes(d)) return true;
     return !!DUONG.get(d)?.some(k => ds.has(k)) && (!body || !Object.hasOwn(theoBody, d) || ds.has(theoBody[d](body)));
   }
-  const cacDuong = ds => ds ? [...AI_CUNG, ...[...DUONG.keys()].filter(d => mo(ds, d))] : [];
+  const cacDuong = ds => ds ? [...aiCung, ...[...DUONG.keys()].filter(d => mo(ds, d))] : [];
   const goc = vai => Object.hasOwn(macDinh, vai) ? macDinh[vai] : null;
 
   // Doc lai co so du lieu moi lan hoi: Chu vua doi la lenh ke tiep cua phien dang mo theo quyen moi
@@ -79,7 +83,13 @@ function tao({ MUC: mucThem = [], CHI_CHU: chuThem = [], MAC_DINH: mdThem = {}, 
   const duocLam = (q, vai, duong, body) => vai === 'chu' || mo(boQuyen(q, vai), duong, body);
   const quyenCua = (q, vai) => vai === 'chu' ? undefined : cacDuong(boQuyen(q, vai)); // gui cho trang de an nut; quyen that van kiem o phongthu.js truoc()
   const lienKet = (q, vai) => Object.keys(lienKetCan).filter(u => duocLam(q, vai, lienKetCan[u])); // cac trang qt-*.html vai nay mo duoc
-  const nguoiCo = (q, duong) => q('SELECT name, vai FROM admins ORDER BY name').all().filter(a => duocLam(q, a.vai, duong)).map(a => a.name); // ten cac quan tri lam duoc viec nay
+  // Ten cac quan tri lam duoc viec nay. Mot trang co the hoi cho tung nguoi choi: nho lai trong cung mot yeu cau (yeu cau chay lien mot mach nen het mach thi quen)
+  let nhoCo = null;
+  function nguoiCo(q, duong) {
+    if (!nhoCo) { nhoCo = new Map(); queueMicrotask(() => { nhoCo = null; }); }
+    if (!nhoCo.has(q)) nhoCo.set(q, {});
+    return [...nhoCo.get(q)[duong] ??= q('SELECT name, vai FROM admins ORDER BY name').all().filter(a => duocLam(q, a.vai, duong)).map(a => a.name)];
+  }
   const chuQuyen = ds => muc.map(x => [x.ten, Object.keys(x.quyen).filter(v => ds.has(`${x.ma}.${v}`)).map(v => VIEC[v])]).filter(([, v]) => v.length).map(([t, v]) => `${t} (${v.join(', ')})`).join('; ') || 'không có quyền nào';
 
   // Duong cho trang Phan quyen, chi Chu goi duoc (CHI_CHU)
@@ -87,7 +97,7 @@ function tao({ MUC: mucThem = [], CHI_CHU: chuThem = [], MAC_DINH: mdThem = {}, 
     const dong = ma => q('SELECT * FROM vai_tro WHERE ma = ?').get(ma), coSan = ma => Object.hasOwn(macDinh, ma);
     function docTen(v) {
       const ten = typeof v === 'string' ? v.normalize('NFKC').trim().replace(/ +/g, ' ') : '';
-      if (ten.length < 2 || ten.length > 30 || /[\p{C}\p{Zl}\p{Zp}]/u.test(ten)) bad('Tên vai trò từ 2 đến 30 ký tự.'); return ten;
+      if (!TEN_VAI.test(ten) || !/[a-z]/.test(khoaTen(ten))) bad('Tên vai trò từ 2 đến 30 ký tự, chỉ gồm chữ tiếng Việt, số, dấu cách và các dấu . , ( ) & + / -'); return ten;
     }
     function docQuyen(v) {
       if (!Array.isArray(v) || v.length > QUYEN.size || v.some(k => typeof k !== 'string' || !QUYEN.has(k))) bad('Có quyền không hợp lệ hoặc chỉ dành cho Chủ.');
@@ -106,7 +116,7 @@ function tao({ MUC: mucThem = [], CHI_CHU: chuThem = [], MAC_DINH: mdThem = {}, 
     function ghi(c, viec, ma, ten, tenCu, cu, moi, lydo) {
       const them = [...moi].filter(k => !cu.has(k)), bot = [...cu].filter(k => !moi.has(k));
       audit(c.admin.name, viec, `${tenCu !== ten ? `${tenCu} → ` : ''}${ten} (${ma}). Trước: ${chuQuyen(cu)}. Sau: ${chuQuyen(moi)}. Thêm: ${them.length ? chuQuyen(new Set(them)) : 'không'}. Bỏ: ${bot.length ? chuQuyen(new Set(bot)) : 'không'}. Lý do: ${lydo}`);
-      if (them.length) bao(`doi_quyen:${ma}`, false, `${c.admin.name} vừa thêm quyền cho vai trò ${ten}: ${chuQuyen(new Set(them))}.`);
+      if (them.length) bao(`doi_quyen:${ma}:${dong(ma)?.ver ?? 0}`, false, `${c.admin.name} vừa thêm quyền cho vai trò ${ten}: ${chuQuyen(new Set(them))}.`);
     }
     function luu(ma, ten, quyen) {
       q('INSERT INTO vai_tro(ma, ten, khoa, quyen, ver, luc) VALUES(?, ?, ?, ?, 1, ?) ON CONFLICT(ma) DO UPDATE SET ten = excluded.ten, khoa = excluded.khoa, quyen = excluded.quyen, ver = ver + 1, luc = excluded.luc').run(ma, ten, khoaTen(ten), quyen && JSON.stringify([...quyen]), Date.now());
@@ -124,7 +134,7 @@ function tao({ MUC: mucThem = [], CHI_CHU: chuThem = [], MAC_DINH: mdThem = {}, 
       'POST /api/admin/pt/vaitro': admin(c => {
         const moi = c.body.ma === undefined, v = moi ? { ma: `vt_${crypto.randomBytes(6).toString('hex')}`, cu: new Set() } : layVai(c), lydo = reason(c), quyen = docQuyen(c.body.quyen), ten = !moi && coSan(v.ma) ? v.ten : docTen(c.body.ten);
         if (moi && q('SELECT COUNT(*) n FROM vai_tro').get().n >= 50) bad('Đã có quá nhiều vai trò, hãy xóa bớt.');
-        if (!coSan(v.ma) && (Object.values(VAI).some(t => khoaTen(t) === khoaTen(ten)) || q('SELECT 1 FROM vai_tro WHERE khoa = ? AND ma <> ?').get(khoaTen(ten), v.ma))) bad('Đã có vai trò tên này.', 409);
+        if (!coSan(v.ma) && (Object.hasOwn(VAI, khoaTen(ten)) || Object.entries(cacVai(q)).some(([ma, t]) => ma !== v.ma && khoaTen(t) === khoaTen(ten)))) bad('Đã có vai trò tên này.', 409);
         luu(v.ma, ten, quyen); ghi(c, moi ? 'Tạo vai trò' : 'Sửa vai trò', v.ma, ten, v.ten ?? ten, v.cu, quyen, lydo);
         return { ma: v.ma };
       }),
@@ -141,7 +151,7 @@ function tao({ MUC: mucThem = [], CHI_CHU: chuThem = [], MAC_DINH: mdThem = {}, 
     };
     return { routes, vuaSua: vai => q('SELECT luc FROM vai_tro WHERE ma = ?').get(vai)?.luc > Date.now() - 864e5 };
   }
-  return { muc, chiChu, macDinh, QUYEN, DUONG, lienKetCan, mo, goc, cacDuong, duocLam, quyenCua, lienKet, nguoiCo, gan };
+  return { muc, chiChu, aiCung, nhatKyChu, macDinh, QUYEN, DUONG, lienKetCan, mo, goc, cacDuong, duocLam, quyenCua, lienKet, nguoiCo, gan };
 }
 let phanDev = null; const napDev = x => { phanDev = x; }; // dev.js goi, ma LIVE khong tro toi tep DEV nao
 const kho = {}, bang = laDev => { if (laDev && !phanDev) throw new Error('Chưa nạp bảng quyền của bản DEV.'); return kho[+!!laDev] ??= tao(laDev ? phanDev : {}); };

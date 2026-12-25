@@ -141,7 +141,7 @@ Số ván|Runden
 Thưởng|Belohnung
 Chưa đủ ván|Weiterspielen
 Chưa đủ điều kiện|Bedingungen noch nicht erfüllt
-Hết suất|Alles abgeholt
+Hết suất|Vergriffen
 Tham gia|Teilnehmen
 Bắt đầu #/#/#|Beginnt am #/#/#
 Bắt đầu #/#/# #:#|Beginnt am #/#/# #:#
@@ -2391,4 +2391,12 @@ Phần kiểm lại không loại trừ được việc đó.|Die Prüfung kann 
 Đã mở hạt: kiểm được một phần|Seed offengelegt: teilweise prüfbar
 Quá nhiều hạt trong một ván.|Zu viele Seeds in einer Runde.
 Đợi ván sau.|Warte auf die nächste Runde.
+Đây là trò chơi: chip trả về do máy chủ tạo ra theo bảng có sẵn, không có kinh doanh hay sinh lời nào đứng sau.|Dies ist ein Spiel: Die ausgezahlten Chips erzeugt der Server nach einer festen Tabelle. Dahinter steht kein Geschäft und kein echter Gewinn.
+Ngoài đời không có khoản đầu tư nào chắc chắn lời. Ai hứa như vậy thì nên coi là lừa đảo.|Im echten Leben gibt es keine Geldanlage mit garantiertem Gewinn. Wer das verspricht, ist als Betrüger anzusehen.
+Nhiều hơn giá # chip chơi|Spielchips über dem Preis: #
+Ít hơn giá # chip chơi|Spielchips unter dem Preis: #
+Bằng đúng giá gói|Genau der Paketpreis
+Gói này vừa đổi điều kiện. Xem lại rồi hãy đăng ký.|Die Bedingungen dieses Pakets haben sich gerade geändert. Prüfe sie, bevor du buchst.
+Trang đang mở là bản cũ. Tải lại trang rồi đăng ký lại.|Die geöffnete Seite ist veraltet. Lade sie neu und buche dann noch einmal.
+Hoa hồng chỉ là chip chơi, không đổi ra tiền.|Provision besteht nur aus Spielchips und ist nicht gegen Geld tauschbar.
 `);

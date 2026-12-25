@@ -1,6 +1,6 @@
 // Trang Bao ve: xac thuc hai lop, mat khau, vai tro quan tri, canh bao, nhat ky. Nap sau admin.js. May chu: phongthu.js
-// Moi muc, moi lien ket can doc duoc duong nao. Muc khong khai o day thi chi Chu thay. Chi de an nut: quyen that kiem o may chu (phanquyen.js)
-const TRANG_CAN = { overview: 'GET overview', promos: 'GET config', games: 'GET plays', players: 'GET players', tile: 'GET qt/tile', ca: 'GET qt/them', hu: 'GET qt/them', sanh: 'GET qt/sanh', phao: 'GET qt/phao', may: 'GET qt/may', mon: 'GET qt/mon', qc: 'GET qt/qc', baocao: 'GET qt/bc', nghi: 'GET nghivan', audit: 'GET audit', baove: 'GET pt', phat: 'GET phat', loi: 'GET loi', ban: 'GET ban/ds', maycap: 'GET maycap', phanquyen: 'GET pt/quyen' };
+// Moi muc can doc duoc nhung duong nao: phai du het moi hien. Muc khong khai o day thi chi Chu thay. Chi de an nut: quyen that kiem o may chu (phanquyen.js)
+const TRANG_CAN = { overview: 'GET overview', promos: ['GET config', 'GET qt/sukien'], games: ['GET config', 'GET plays'], players: ['GET qt/nguoi', 'GET players'], tile: 'GET qt/tile', ca: 'GET qt/them', hu: 'GET qt/them', sanh: 'GET qt/sanh', phao: 'GET qt/phao', may: 'GET qt/may', mon: 'GET qt/mon', qc: 'GET qt/qc', baocao: 'GET qt/bc', nghi: 'GET nghivan', audit: 'GET audit', baove: 'GET pt', phat: 'GET phat', loi: 'GET loi', ban: 'GET ban/ds', maycap: 'GET maycap', phanquyen: ['GET pt/quyen', 'GET pt'] };
 // Nut, bieu mau ghi va duong may chu no goi: vai khong co duong do thi an bang CSS (dung ca voi phan ve sau)
 const NUT_GHI = [
   ['[data-new], [data-edit], [data-toggle], [data-qt="sksua"], [data-qt="skban"]', 'POST promo'], ['[data-qt="sklen"], [data-qt="skxuong"]', 'POST promo/order'], ['[data-del]', 'POST promo/delete'],
@@ -19,7 +19,7 @@ window.vaoQuanTri = r => {
   const thieu = d => !chu && !r.quyen?.includes(d);
   cssQuyen.textContent = NUT_GHI.filter(([, d]) => thieu(d)).map(([s]) => `:is(${s}) { display: none !important; }`).join('')
     + O_NHAP.filter(([, d]) => thieu(d)).map(([s]) => `:is(${s}) { pointer-events: none; opacity: .65; }`).join('');
-  const an = d => !chu && (!d || thieu(d));
+  const an = d => !chu && (!d || [d].flat().some(thieu));
   document.querySelectorAll('#side [data-page]').forEach(b => { b.hidden = an(TRANG_CAN[b.dataset.page]); });
   document.querySelectorAll('#side a[href^="qt-"]').forEach(a => { a.hidden = !chu && !r.lienKet?.includes(a.getAttribute('href')); }); // chi ban DEV co lien ket va lienKet
   if (r.cai2) page = 'baove';
@@ -54,7 +54,7 @@ pages.phanquyen = async () => {
       <p>${v.quyen ? pqTom(v) : 'Mọi quyền. Không sửa, không xóa được.'}</p>${v.quyen ? `<div class="acts"><button data-pq="sua" data-ma="${esc(v.ma)}">Sửa quyền</button>${v.coSan ? v.macDinh ? '' : `<button data-pq="macdinh" data-ma="${esc(v.ma)}">Về mặc định</button>` : `<button class="del" data-pq="xoa" data-ma="${esc(v.ma)}">Xóa</button>`}</div>` : ''}</div>`).join('')}</div>
     <h3>Ai giữ vai trò nào</h3>${r.nguoi ? bangQt(r) : ''}
     <details><summary>Việc luôn chỉ Chủ làm được</summary><ul style="padding-left:20px">${d.chiChu.map(t => `<li>${esc(t)}</li>`).join('')}</ul></details>
-    <p class="hint">Dù tick quyền gì, người không phải Chủ vẫn bị hạn mức ${num(r.hanMuc)} chip và điểm mỗi ngày${r.nguong ? `, và lệnh từ ${num(r.nguong)} vẫn cần hai người khác nhau` : ''}.</p>`;
+    <p class="hint">Dù tick quyền gì, người không phải Chủ vẫn bị hạn mức ${num(r.hanMuc)} chip và điểm mỗi ngày. Hạn mức gồm: cộng, trừ, chuyển số dư; cấp chip cho máy; phần sự kiện và món đổi thưởng được phép phát thêm (phải khai tổng số suất hoặc tổng chip, để trống thì chỉ Chủ lưu được)${r.nguong ? '; mức phát chip và cộng tay nạp giả lập. Giao đơn chờ của cửa hàng mô phỏng không tính vào hạn mức này' : ''}${r.nguong ? `, và lệnh từ ${num(r.nguong)} vẫn cần hai người khác nhau` : ''}.</p>`;
 };
 function pqForm() {
   const v = pqSua, nhom = [...new Set(pq.muc.map(x => x.nhom))];
@@ -99,6 +99,38 @@ document.addEventListener('click', e => {
     if (reason) act(b, () => api(xoa ? 'pt/vaitro/xoa' : 'pt/vaitro/macdinh', { ma: v.ma, ver: v.ver, reason }), xoa ? 'Đã xóa vai trò.' : 'Đã về quyền mặc định.');
   }
 }, true); // truoc admin.js: bam sang muc khac thi bo phan dang sua roi moi ve
+// Nguong nguoi thu hai duyet (chi DEV): dang dung bao nhieu trong 24 gio, va hai so chi Chu doi duoc. x: r.nguongHe (phongthu.js xemNguong)
+let ptNguong = null;
+function veNguong(x, rieng) {
+  ptNguong = x; const g = x.dung, hon = Math.max(g.rut, g.tu), con = Math.max(0, x.tong - g.tong);
+  return `<h3>Ngưỡng duyệt trong 24 giờ gần nhất</h3><div class="card">
+      <p><b>Cả hệ thống: ${num(g.tong)} / ${num(x.tong)} chip</b></p><progress max="${x.tong}" value="${Math.min(g.tong, x.tong)}" aria-label="Phần ngưỡng cả hệ thống đã dùng" style="width:100%;height:16px;accent-color:${con ? 'var(--gold)' : '#ff6b6b'}"></progress>
+      <p>${con ? `Còn ${num(con)} chip nữa thì mọi lệnh cộng kế tiếp phải có người thứ hai duyệt.` : '<b class="del">Đã chạm ngưỡng.</b> Mọi lệnh cộng đều phải có người thứ hai duyệt, đơn mua và nạp vào hàng chờ xem tay, cho tới khi tổng 24 giờ giảm xuống.'}</p>
+      <p>Phần bạn đã cộng mà chưa qua duyệt: <b>${num(x.toi)}</b> / ${num(rieng)} chip. 1 điểm tính là ${num(x.heSo)} chip.</p>
+      <details><summary>Chia theo nguồn</summary>${table(['Nguồn', 'Chưa qua duyệt', 'Đã duyệt'], [...x.nguon.map(n => `<tr><td>${esc(n.ten)}</td><td>${num(n.chua)}</td><td>${num(n.daDuyet)}</td></tr>`), ...(g.tu ? [`<tr><td>Chip tự vào ví (mua gói, nạp tự cộng)</td><td>${num(g.tu)}</td><td>0</td></tr>`] : [])], 'Chưa có lệnh nào.')}
+        <p class="hint">Mọi số quy ra chip. ${hon ? 'Duyệt rút và chip tự vào ví chỉ tính bên lớn hơn. ' : ''}Sự kiện, mã và mức phát tính theo phần có thể phát lúc đặt, người chơi nhận thì không tính lại.</p></details>
+      ${x.sua ? `<details><summary>Đổi hệ số điểm và ngưỡng</summary><form data-pt-nguong novalidate>
+        <label>1 điểm tính bằng bao nhiêu chip<input name="heSo" required inputmode="numeric" autocomplete="off" maxlength="6" value="${num(x.heSo)}"></label>
+        <label>Ngưỡng cả hệ thống trong 24 giờ (chip)<input name="tong" required inputmode="numeric" autocomplete="off" maxlength="20" value="${num(x.tong)}"></label>
+        <p class="hint">Mặc định: ${num(x.macDinh.heSo)} chip và ${num(x.macDinh.tong)} chip. Lệnh trong 24 giờ qua được tính lại theo hệ số mới.</p>
+        <p data-pt-doi role="status">Chưa đổi số nào.</p><label>Lý do<input name="reason" required minlength="3" maxlength="200" autocomplete="off"></label><p class="err" role="alert"></p><div class="acts"><button class="main">Lưu hai số</button></div></form></details>` : ''}</div>`;
+}
+const ptSo = v => { const s = v.replace(/[\s.,]/g, ''); return /^\d{1,15}$/.test(s) ? +s : NaN; }; // go 50.000.000 hay 50000000 deu duoc
+function ptDoi(f) { // siet hay noi, noi truoc khi bam Luu
+  const h = ptSo(f.elements.heSo.value), t = ptSo(f.elements.tong.value), x = ptNguong; if (!(h > 0 && t > 0)) return ['Nhập số nguyên từ 1 trở lên.'];
+  if (h === x.heSo && t === x.tong) return ['Chưa đổi số nào.'];
+  const noi = h < x.heSo || t > x.tong, so = `${num(x.heSo)} → ${num(h)} chip một điểm, ${num(x.tong)} → ${num(t)} chip cả hệ thống.`;
+  return [`${so} ${noi ? `Có số được nới nên cả lệnh chờ một Chủ khác duyệt.${x.nguoiKhac ? '' : ' Hiện chưa có Chủ nào khác.'}` : 'Siết: áp dụng ngay. Muốn nới lại thì cần một Chủ khác duyệt.'}`, { heSo: h, tong: t, noi }];
+}
+document.addEventListener('input', e => { const f = e.target.closest?.('[data-pt-nguong]'); if (f && e.target.name !== 'reason') f.querySelector('[data-pt-doi]').textContent = ptDoi(f)[0]; });
+document.addEventListener('submit', async e => {
+  const f = e.target; if (!('ptNguong' in f.dataset)) return; e.preventDefault();
+  const b = f.querySelector('button.main'), loi = f.querySelector('.err'), [chu, x] = ptDoi(f), reason = f.elements.reason.value; if (b.disabled) return;
+  if (!x) { loi.textContent = chu; return; } if (reason.trim().length < 3) { loi.textContent = 'Ghi lý do.'; return; }
+  if (!x.noi && !confirm(chu)) return; b.disabled = true;
+  try { await api('pt/nguong', { heSo: x.heSo, tong: x.tong, cu: ptNguong.cu, reason }); note('Đã đổi, có hiệu lực ngay.'); await render(); }
+  catch (y) { if (/#\d+/.test(y.message)) { note(y.message); await render(); } else if (f.isConnected) loi.textContent = y.message; } finally { b.disabled = false; }
+});
 pages.baove = async () => {
   const r = await api('pt'), t = r.toi, mk = (n, nhan, ac) => `<label>${nhan}<input name="${n}" type="password" required maxlength="128" autocomplete="${ac}"></label>`, so = '<label>Mã 6 số<input name="ma" required inputmode="numeric" autocomplete="one-time-code" maxlength="12"></label>', cuoi = nut => `<p class="err" role="alert"></p><div class="acts"><button class="main">${nut}</button></div>`;
   return `<div class="head"><h2>Bảo vệ</h2></div>${t.tenVai ? `<p class="hint">Vai trò của bạn: <b>${esc(t.tenVai)}</b>.</p>` : ''}
@@ -108,7 +140,8 @@ pages.baove = async () => {
       : ptTao ? `<p>1. Mở ứng dụng xác thực trên điện thoại (Google Authenticator, Aegis...), chọn nhập khóa bằng tay, loại theo thời gian.</p><p>Khóa: <b style="overflow-wrap:anywhere">${esc(ptTao.ma.match(/.{1,4}/g).join(' '))}</b></p><p>2. Gõ mã 6 số ứng dụng đang hiện.</p><form data-pt="2lop/bat">${so}${mk('pass', 'Mật khẩu của bạn', 'current-password')}${cuoi('Bật')}</form>`
       : `<p>${r.ep ? '<b>Bắt buộc ở bản này.</b> ' : ''}Lộ mật khẩu thì người khác vẫn không vào được nếu thiếu điện thoại của bạn.</p><div class="acts"><button class="main" data-pt-tao>Cài đặt</button></div>`}</div>
     ${r.canhBao ? `<h3>Cảnh báo</h3>${table(['Lúc', 'Việc', 'Lần', ''], r.canhBao.map(x => `<tr><td class="nw">${when(x.luc)}</td><td class="long">${x.nang ? '<b class="del">Nặng.</b> ' : ''}${esc(x.nd)}</td><td>${num(x.n)}</td><td>${x.xem ? `<small>${esc(x.xem)} đã xem</small>` : `<button data-pt-xem="${x.id}">Đã xem</button>`}</td></tr>`), 'Chưa có cảnh báo nào.')}` : ''}
-    ${r.cho ? `<h3>Lệnh chờ người thứ hai duyệt</h3><p class="hint">Cộng từ ${num(r.nguong)} chip hay điểm trong 24 giờ (một lệnh hoặc nhiều lệnh cộng dồn, tính theo người làm và theo người nhận) phải có người khác duyệt. Lệnh chờ quá 24 giờ thì hết hạn.</p>${r.motMinh ? '<p class="hint"><b class="del">Chưa có người thứ hai.</b> Bạn là người duy nhất duyệt được, nên lệnh lớn của bạn sẽ không ai duyệt. Tạo tài khoản vai trò Chủ hoặc Quản lý cho một người khác ở mục Thêm quản trị bên dưới. Đừng tự giữ cả hai tài khoản: làm vậy thì bước duyệt mất tác dụng.</p>' : ''}${table(['Lúc', 'Người xin', 'Lệnh', ''], r.cho.map(x => `<tr><td class="nw">${when(x.luc)}</td><td>${esc(x.ai)}</td><td class="long">#${x.id} ${esc(x.mota)}</td><td>${x.cuaToi ? '' : `<button data-pt-duyet="${x.id}">Duyệt</button> `}<button data-pt-huy="${x.id}">${x.cuaToi ? 'Rút lại' : 'Từ chối'}</button></td></tr>`), 'Không có lệnh nào.')}` : ''}
+    ${r.cho ? `<h3>Lệnh chờ người thứ hai duyệt</h3><p class="hint">Cộng từ ${num(r.nguong)} chip trong 24 giờ (một lệnh hoặc nhiều lệnh cộng dồn, tính theo người làm và theo người nhận) phải có người khác duyệt.${r.nguongHe ? ` 1 điểm tính là ${num(r.nguongHe.heSo)} chip.` : ''} Lệnh chờ quá 24 giờ thì hết hạn.</p>${r.motMinh ? '<p class="hint"><b class="del">Chưa có người thứ hai.</b> Bạn là người duy nhất duyệt được, nên lệnh lớn của bạn sẽ không ai duyệt. Tạo tài khoản vai trò Chủ hoặc Quản lý cho một người khác ở mục Thêm quản trị bên dưới. Đừng tự giữ cả hai tài khoản: làm vậy thì bước duyệt mất tác dụng.</p>' : ''}${table(['Lúc', 'Người xin', 'Lệnh', ''], r.cho.map(x => `<tr><td class="nw">${when(x.luc)}</td><td>${esc(x.ai)}</td><td class="long">#${x.id} ${esc(x.mota)}</td><td>${x.cuaToi ? '' : `<button data-pt-duyet="${x.id}">Duyệt</button> `}<button data-pt-huy="${x.id}"${x.cuaToi ? ' data-cuatoi' : ''}>${x.cuaToi ? 'Rút lại' : 'Từ chối'}</button></td></tr>`), 'Không có lệnh nào.')}` : ''}
+    ${r.nguongHe ? veNguong(r.nguongHe, r.nguong) : ''}
     ${r.nguoi ? `<h3>Quản trị</h3>${bangQt(r)}
       <p class="hint">Chủ làm được mọi việc. Vai trò khác được làm gì: xem và sửa ở mục Phân quyền. Người không phải Chủ cộng trừ tối đa ${num(r.hanMuc)} chip và điểm mỗi ngày.</p>
       <details><summary>Thêm quản trị</summary><form data-pt="pt/tao"><label>Tên đăng nhập<input name="ten" required minlength="3" maxlength="20" autocomplete="off" autocapitalize="none"></label><label>Mật khẩu cho tài khoản mới (từ 10 ký tự)<input name="pass" type="password" required minlength="10" maxlength="128" autocomplete="new-password"></label><label>Vai trò<select name="vai">${Object.entries(r.vai).map(([k, v]) => `<option value="${esc(k)}" ${k === 'quanly' ? 'selected' : ''}>${esc(v)}</option>`).join('')}</select></label>${mk('cua', 'Mật khẩu của bạn', 'current-password')}${t.hai ? so : ''}${cuoi('Tạo tài khoản')}</form></details>` : ''}
@@ -129,12 +162,23 @@ document.addEventListener('click', e => {
   if (d.page && d.page !== 'baove') ptDu = ptTao = null;
   if ('ptTao' in d) act(b, async () => { ptTao = await api('2lop/tao', {}); });
   else if (d.ptDuyet) { if (confirm(`Duyệt và áp dụng lệnh #${d.ptDuyet}?`)) act(b, () => api('pt/duyet', { id: +d.ptDuyet, ok: true }), 'Đã duyệt, lệnh đã áp dụng.'); }
-  else if (d.ptHuy) act(b, () => api('pt/duyet', { id: +d.ptHuy, ok: false }), 'Đã hủy lệnh chờ.');
+  else if (d.ptHuy) act(b, () => 'cuatoi' in d ? api('pt/rutlai', { id: +d.ptHuy }) : api('pt/duyet', { id: +d.ptHuy, ok: false }), 'Đã hủy lệnh chờ.');
   else if (d.ptXem) act(b, () => api('pt/xem', { id: +d.ptXem }));
   else if (d.ptDuoi) { const reason = prompt(`Đăng xuất ${d.ptDuoi} khỏi mọi máy. Lý do:`); if (reason) act(b, () => api('pt/duoi', { ten: d.ptDuoi, reason }), 'Đã đăng xuất.'); }
 });
+// Nang len Chu: may chu doi lai mat khau, nen dung bieu mau chu khong dung prompt (prompt hien ro mat khau)
+function hoiNangChu(ten) {
+  const h = document.createElement('dialog'); document.body.append(h); h.addEventListener('close', () => { h.remove(); render(); });
+  h.innerHTML = `<form><h2>Nâng ${esc(ten)} lên Chủ</h2><p>Chủ làm được mọi việc, kể cả hạ vai trò của bạn. Chỉ nâng người bạn tin hẳn.</p><label>Lý do<input name="reason" required minlength="3" maxlength="200" autocomplete="off"></label><label>Mật khẩu của bạn<input name="cua" type="password" required maxlength="128" autocomplete="current-password"></label><label>Mã 6 số (nếu bạn đã bật hai lớp)<input name="ma" inputmode="numeric" maxlength="12" autocomplete="one-time-code"></label><p class="err" role="alert"></p><div class="acts"><button type="button" data-close>Hủy</button><button class="main">Nâng lên Chủ</button></div></form>`;
+  const f = h.querySelector('form'); h.showModal();
+  f.onsubmit = async e => {
+    e.preventDefault(); const b = f.querySelector('.main'), x = f.elements; if (b.disabled) return; b.disabled = true;
+    try { await api('pt/vai', { ten, vai: 'chu', reason: x.reason.value, cua: x.cua.value, ma: x.ma.value }); h.close(); note('Đã nâng lên Chủ.'); } catch (y) { f.querySelector('.err').textContent = y.message; } finally { b.disabled = false; }
+  };
+}
 document.addEventListener('change', e => {
   const ten = e.target.dataset?.ptVai; if (!ten) return;
+  if (e.target.value === 'chu') return hoiNangChu(ten);
   const reason = prompt(`Đổi vai trò của ${ten}. Lý do:`); if (!reason) return render();
   act(e.target, () => api('pt/vai', { ten, vai: e.target.value, reason }), 'Đã đổi vai trò.').then(render);
 });

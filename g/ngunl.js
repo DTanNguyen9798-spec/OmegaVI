@@ -141,7 +141,7 @@ Số ván|Rondes
 Thưởng|Beloning
 Chưa đủ ván|Verder spelen
 Chưa đủ điều kiện|Nog niet aan de voorwaarden voldaan
-Hết suất|Alles opgehaald
+Hết suất|Op
 Tham gia|Meedoen
 Bắt đầu #/#/#|Begint op #/#/#
 Bắt đầu #/#/# #:#|Begint op #/#/# #:#
@@ -2391,4 +2391,12 @@ Phần kiểm lại không loại trừ được việc đó.|De controle kan da
 Đã mở hạt: kiểm được một phần|Seed onthuld: deels te controleren
 Quá nhiều hạt trong một ván.|Te veel seeds in één ronde.
 Đợi ván sau.|Wacht op de volgende ronde.
+Đây là trò chơi: chip trả về do máy chủ tạo ra theo bảng có sẵn, không có kinh doanh hay sinh lời nào đứng sau.|Dit is een spel: de uitbetaalde chips worden door de server gemaakt volgens een vaste tabel. Er zit geen bedrijf en geen rendement achter.
+Ngoài đời không có khoản đầu tư nào chắc chắn lời. Ai hứa như vậy thì nên coi là lừa đảo.|In het echte leven geeft geen enkele investering gegarandeerd winst. Beschouw iedereen die dat belooft als een oplichter.
+Nhiều hơn giá # chip chơi|Speelchips boven de prijs: #
+Ít hơn giá # chip chơi|Speelchips onder de prijs: #
+Bằng đúng giá gói|Precies de pakketprijs
+Gói này vừa đổi điều kiện. Xem lại rồi hãy đăng ký.|De voorwaarden van dit pakket zijn net gewijzigd. Bekijk ze opnieuw voordat je het neemt.
+Trang đang mở là bản cũ. Tải lại trang rồi đăng ký lại.|De geopende pagina is verouderd. Laad de pagina opnieuw en neem het pakket daarna opnieuw.
+Hoa hồng chỉ là chip chơi, không đổi ra tiền.|Commissie bestaat alleen uit speelchips en is niet inwisselbaar voor geld.
 `);

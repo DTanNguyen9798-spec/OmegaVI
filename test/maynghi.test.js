@@ -22,6 +22,7 @@ async function mo(t, dir = tam(t), chip = 100000) {
 }
 const nuoc = (tro, g) => { // nuoc cua nguoi choi, chi dung bai cua minh
   const them = { van: g.van, buoc: g.buoc };
+  if (tro === 'samloc') { if (g.hoi) return { ...them, viec: 'khong' }; const m = L('smMayDi')(g, 0, 4); return m ? { ...them, viec: 'danh', la: J(m) } : { ...them, viec: 'bo' }; }
   if (tro !== 'phom') { const m = L('tlBot')(L('tlView')(g, 0)); return m ? { ...them, viec: 'danh', la: J(m) } : { ...them, viec: 'bo' }; }
   return g.phase === 'take' ? { ...them, viec: 'boc' } : { ...them, viec: 'danh', la: L('pmKey')(g.hands[0][L('pmDiscards')(g.hands[0], g.eaten[0])[0]]) };
 };
@@ -29,7 +30,7 @@ const moVan = async (p, tro, x) => { for (;;) { const r = await p.xin({ tro, cuo
 
 test('cung bo bai, cung nuoc nguoi choi: tung nuoc may tu luong phu y het nghi tai cho, ca tien tra; Phom cap 5 cung vay', async t => {
   const m = await mo(t), p = await m.nguoi('so_nuoc'); p.datVi(1e6);
-  const nghiTaiCho = { tienlen: 2, demla: 2, phom: 1 };
+  const nghiTaiCho = { tienlen: 2, demla: 2, samloc: 3, phom: 1 };
   m.app.q("INSERT INTO dev_maycap VALUES('phom', '[5,4,3]')").run();
   for (const [tro, n] of Object.entries(nghiTaiCho)) for (let v = 0; v < n; v++) {
     const truoc = p.do(tro)?.nho, lenh = []; let r = await p.xin({ tro, cuoc: { viec: 'mo', muc: 100 } }); assert.equal(r.st, 200, r.error); lenh.push([null, r]);
@@ -47,7 +48,7 @@ test('cung bo bai, cung nuoc nguoi choi: tung nuoc may tu luong phu y het nghi t
 
 test('gui song song: cung ma, khac ma, hai tab: tru chip mot lan, mot van, mot dong cho moi ma; dang nghi thi lenh khac doi', async t => {
   const m = await mo(t), p = await m.nguoi('song_song'); p.datVi(100000);
-  for (const tro of ['tienlen', 'demla']) {
+  for (const tro of ['tienlen', 'demla', 'samloc']) {
     const chip = p.w().chip, ver = p.hang().ver, a = ma(), coc = tro === 'demla' ? 2600 : 100;
     const goi = [a, a, a, ma(), ma()].map(x => p.xin({ tro, cuoc: { viec: 'mo', muc: 100 } }, { ma: x, ver })), rs = await Promise.all(goi);
     const ok = rs.filter(r => r.st === 200); assert.ok(ok.length >= 3); assert.deepEqual(new Set(ok.map(r => r.kq.live.van)).size, 1); for (const r of rs) if (r.st !== 200) assert.equal(r.st, 409, r.error);
@@ -129,7 +130,7 @@ const denNghi = async (p, tro, cuoc) => { let xong = false; const a = ma(), cho 
 test('tai lai trang luc may dang nghi: thay may dang nghi, bam gi (luc dang nghi hay da xong) cung chi nhan man hinh moi va vi dung, khong 409, khong danh nuoc chon tren man cu', async t => {
   cham(t, 250); const m = await mo(t); m.app.q("INSERT INTO dev_maycap VALUES('phom', '[5,5,5]')").run();
   const p = await m.nguoi('tai_lai');
-  for (const tro of ['tienlen', 'demla', 'phom']) for (const luc of ['dang', 'xong']) for (const o of ['mo', 'di']) {
+  for (const tro of ['tienlen', 'demla', 'samloc', 'phom']) for (const luc of ['dang', 'xong']) for (const o of tro === 'samloc' ? ['di'] : ['mo', 'di']) { // Sam Loc: chia xong thi hoi nguoi choi truoc, may chua phai nghi
     let x;
     for (;;) {
       m.app.q('INSERT OR REPLACE INTO choi_do VALUES(?, ?, ?, ?)').run(p.id, tro, p.hang().created, JSON.stringify({ nho: o === 'mo' ? 2 : 0 })); // ghe di truoc van nay

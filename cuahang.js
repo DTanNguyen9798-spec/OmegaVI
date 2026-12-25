@@ -50,9 +50,8 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, can
   // Chip tu vao vi khong ai duyet (mua giao ngay, nap tu cong) cong don trong 24 gio theo nguoi nhan (cung cua so voi phongthu.js). Toi nguong lenh lon thi phai qua tay nhan vien, noi co luat nguoi thu hai (phongthu.js)
   // daCong: phan quan tri cong cho nguoi do trong 24 gio ma chua qua nguoi thu hai. phongthu.js cung xem tuVao, nen chia ra hai duong khong lach duoc. Don giao tay chi nam o so cua phongthu.js
   let tuThem = () => 0;
-  const tuVao = pid => { const dau = Date.now() - NGAY; return q("SELECT TOTAL(chip) n FROM ch_don WHERE pid = ? AND at >= ? AND dau = 'ok'").get(pid, dau).n + tuThem(pid, dau); };
-  const quaLon = (pid, chip) => chip + tuVao(pid) + daCong(pid) >= canDuyet;
-  khiTuVao(tuVao);
+  const tuVao = pid => { const dau = Date.now() - NGAY; return q("SELECT TOTAL(chip) n FROM ch_don WHERE (?1 IS NULL OR pid = ?1) AND at >= ?2 AND dau = 'ok'").get(pid, dau).n + tuThem(pid, dau); }; // pid null: moi nguoi
+  const chamHe = khiTuVao(tuVao, () => tuVao(null)), quaLon = (pid, chip) => chip + tuVao(pid) + daCong(pid) >= canDuyet || !!chamHe?.(chip); // chamHe: nguong ca he thong trong 24 gio
   const dung = c => { if (c.body.uid !== c.player.id) mine(c); };
   // Cong chip vao vi va ghi vao so nguon de bao cao khop
   function congChip(p, so) {

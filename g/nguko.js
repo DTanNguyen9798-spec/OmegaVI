@@ -141,7 +141,7 @@ Số ván|판수
 Thưởng|보상
 Chưa đủ ván|계속하기
 Chưa đủ điều kiện|아직 조건 미달
-Hết suất|모두 받음
+Hết suất|마감
 Tham gia|참여
 Bắt đầu #/#/#|#/#/# 시작
 Bắt đầu #/#/# #:#|#/#/# #:# 시작
@@ -1274,8 +1274,8 @@ Lên Kim Cương|다이아몬드까지
 Tầng # (F#)|#단계(F#)
 F# hoạt động|활동 F#
 Doanh số nhóm|그룹 실적
-cần # F# hoạt động (còn thiếu #) và doanh số nhóm # (còn thiếu #).|활동 F# #명(#명 부족)과 그룹 실적 #(# 부족)이 필요합니다.
-F# hoạt động là F# cược hợp lệ từ # chip.|활동 F#란 유효 베팅이 #칩 이상인 F#입니다.
+cần # F# hoạt động (còn thiếu #) và doanh số nhóm # (còn thiếu #).|#명의 활동 F#(#명 부족)과 그룹 실적 #(# 부족)이 필요합니다.
+F# hoạt động là F# cược hợp lệ từ # chip.|활동 F#란 F# 중 유효 베팅이 #칩 이상인 사람입니다.
 Bạn đang ở cấp cao nhất.|최고 등급입니다.
 Cược hợp lệ # ngày|#일간 유효 베팅
 Chưa có ai nhập mã của bạn.|아직 내 코드를 사용한 사람이 없습니다.
@@ -1367,18 +1367,18 @@ Tầng #|레벨 #
 Các cấp bậc|전체 등급
 Bạn đang ở cấp này|현재 내 등급
 Bạn đã qua cấp này|이미 지난 등급
-Còn thiếu # F# hoạt động|활동 F# #명 더 필요
+Còn thiếu # F# hoạt động|#명의 활동 F# 더 필요
 Còn thiếu # doanh số nhóm|팀 실적 # 더 필요
 Đã đủ điều kiện|조건 충족
 Điều kiện|조건
-Từ # F# hoạt động|활동 F# #명 이상
+Từ # F# hoạt động|#명 이상의 활동 F#
 Doanh số nhóm từ #|팀 실적 # 이상
 Không cần điều kiện|조건 없음
 Quyền lợi|혜택
 Hoa hồng trên cược|베팅 수수료
 Hoa hồng trên chip quà|증정 칩 수수료
 Không có hoa hồng trên cược|베팅 수수료 없음
-Thưởng quản lý #% hoa hồng của F#|관리 보너스: F# 수수료의 #%
+Thưởng quản lý #% hoa hồng của F#|관리 보너스: #% (F# 수수료 기준)
 F# hoạt động là F# cược hợp lệ từ # chip trong # ngày.|활동 F#란 F# 중 유효 베팅이 #칩 이상(#일 기준)인 사람입니다.
 Lên cấp ngay khi đủ. Không còn đủ thì được giữ # ngày rồi xuống một bậc.|조건을 채우면 바로 승급합니다. 조건이 깨지면 #일 유지 후 한 단계 내려갑니다.
 Thưởng doanh số F# trong tháng, cấp nào cũng được|월간 F# 판매 보너스, 모든 등급
@@ -2391,4 +2391,12 @@ Phần kiểm lại không loại trừ được việc đó.|재검증으로는
 Đã mở hạt: kiểm được một phần|시드 공개됨: 일부 검증 가능
 Quá nhiều hạt trong một ván.|한 라운드에 시드가 너무 많습니다.
 Đợi ván sau.|다음 라운드를 기다리세요.
+Đây là trò chơi: chip trả về do máy chủ tạo ra theo bảng có sẵn, không có kinh doanh hay sinh lời nào đứng sau.|이것은 게임입니다. 지급되는 칩은 정해진 표에 따라 서버가 만들어 내며, 그 뒤에 어떤 사업이나 수익도 없습니다.
+Ngoài đời không có khoản đầu tư nào chắc chắn lời. Ai hứa như vậy thì nên coi là lừa đảo.|현실에는 수익이 보장된 투자가 없습니다. 그런 약속을 하는 사람은 사기꾼으로 보아야 합니다.
+Nhiều hơn giá # chip chơi|가격보다 많은 게임 칩: #
+Ít hơn giá # chip chơi|가격보다 적은 게임 칩: #
+Bằng đúng giá gói|상품 가격과 같음
+Gói này vừa đổi điều kiện. Xem lại rồi hãy đăng ký.|이 상품의 조건이 방금 바뀌었습니다. 다시 확인한 뒤 가입하세요.
+Trang đang mở là bản cũ. Tải lại trang rồi đăng ký lại.|열려 있는 페이지가 이전 버전입니다. 새로고침한 뒤 다시 가입하세요.
+Hoa hồng chỉ là chip chơi, không đổi ra tiền.|수수료는 게임 칩일 뿐이며 현금으로 바꿀 수 없습니다.
 `);

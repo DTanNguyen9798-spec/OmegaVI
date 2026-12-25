@@ -59,7 +59,8 @@ Vài trò mới ở sảnh:
 3. Ở bảng **Ai giữ vai trò nào** ngay bên dưới, chọn vai trò cho từng tài khoản. Người đó làm theo quyền mới ngay, không cần đăng nhập lại.
 
 - Bốn vai trò có sẵn giữ quyền như trước. Sửa được quyền của Quản lý, Kế toán, Hỗ trợ; bấm **Về mặc định** để lấy lại như cũ. Vai trò Chủ luôn có mọi quyền.
-- Vai trò còn người giữ thì không xóa được: đổi vai trò của họ trước. Luôn phải còn ít nhất một Chủ.
+- Vai trò còn người giữ thì không xóa được: đổi vai trò của họ trước. Luôn phải còn ít nhất một Chủ. Nâng ai lên Chủ thì phải nhập lại mật khẩu của bạn.
+- Người không phải Chủ tạo sự kiện phải điền **Tổng số suất**, tạo món đổi chip phải điền **Tổng chip được phát**; phần đó tính vào hạn mức của họ. Chỉ Chủ được để trống (không giới hạn).
 - Một số việc không giao được cho ai, ví dụ đổi tỉ lệ trả, thêm quản trị, đầu tư mô phỏng, cấp máy, ép bài, lỗi trang. Danh sách ở cuối mục Phân quyền.
 - Mọi lần đổi đều ghi vào **Nhật ký**: ai đổi, trước và sau ra sao, lý do.
 
@@ -175,7 +176,8 @@ Chip đã phát và mức phát (chỉ DEV): trang quản trị, mục **Phát c
 - Người chơi mất mã khôi phục thì bấm **Quên mật khẩu?** ở sảnh để gửi yêu cầu. Quản trị vai Chủ duyệt ở **Khôi phục mật khẩu**.
 - **Nhiều tài khoản** (chỉ vai Chủ): xem dấu hiệu một người dùng nhiều tài khoản; khóa thưởng bằng tay.
 - **Cấp máy (DEV):** chọn độ mạnh 1 đến 5 cho máy ở Tiến Lên, Đếm Lá, Phỏm, Liêng.
-- Cộng dồn trong 24 giờ gần nhất từ 10 triệu chip hay điểm thì cần một quản trị thứ hai (Chủ hoặc Quản lý) duyệt. Tính theo cả người cộng lẫn người nhận, bên nào chạm mức cũng phải duyệt.
+- Cộng dồn trong 24 giờ gần nhất từ 10 triệu chip thì cần một quản trị thứ hai (Chủ hoặc Quản lý) duyệt. Tính theo cả người cộng lẫn người nhận, bên nào chạm mức cũng phải duyệt. 1 điểm tính là 10 chip, nên 1 triệu điểm là chạm mức.
+- Cả hệ thống cộng lại từ 50 triệu chip trong 24 giờ thì mọi lệnh cộng kế tiếp cũng cần người thứ hai. Xem đang dùng bao nhiêu, đổi hệ số điểm và ngưỡng này ở mục **Bảo vệ** (chỉ Chủ). Siết thì áp ngay; nới thì cần **một Chủ khác** duyệt, nên đừng siết quá tay khi chỉ có một Chủ.
 
 ## Trợ giúp và cửa hàng chip mô phỏng (chỉ DEV)
 Chạy `node dev.js`. Ở sảnh có hai nút: http://localhost:8130/cuahang.html (không thu tiền, không hỏi số thẻ) và http://localhost:8130/hotro.html. Quản trị: **Hỗ trợ** và **Cửa hàng (mô phỏng)** ở thanh bên. Muốn tập xử lý, vào Hỗ trợ bấm **Nạp 20 phiếu mẫu**. Bản nháp marketing ở `docs/marketing/` (chưa đăng). Bản LIVE không có các mục này.

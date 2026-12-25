@@ -48,7 +48,7 @@ test('khong truyen cuDev: moi tro deu khong ep duoc, gui them kb, sap, bai khong
   const haiBen = async (tro, ca, cb = ca) => { may.hat++; const x = await a.dat({ tro, cuoc: ca }), y = await b.dat({ tro, ...EP_LA, cuoc: { ...EP_LA, ...cb } }); assert.equal(x.status, 200, `${tro} ${x.json.error}`); assert.equal(y.status, 200, `${tro} ${y.json.error}`); assert.equal(x.json.kb, null); assert.equal(y.json.kb, null, tro); return [x, y]; };
   for (const [tro, cuoc] of Object.entries(mot)) for (let i = 0; i < 5; i++) { const [x, y] = await haiBen(tro, cuoc); assert.deepEqual(gon(y), gon(x), tro); }
   for (const [tro, cuoc] of Object.entries(nhieu)) {
-    let [x, y] = await haiBen(tro, cuoc); const bai = ['tienlen', 'demla', 'phom'].includes(tro); // ba tro nay may nghi nuoc bang so rieng: chi so bai cua nguoi choi
+    let [x, y] = await haiBen(tro, cuoc); const bai = ['tienlen', 'demla', 'samloc', 'phom'].includes(tro); // cac tro nay may nghi nuoc bang so rieng: chi so bai cua nguoi choi
     if (!bai) assert.deepEqual(gon(y), gon(x), tro);
     else { const chia = p => { const g = JSON.parse(app.q('SELECT g FROM choi_do WHERE pid = ? AND tro = ?').get(p.id, tro).g); return [g.hands[0], g.deal]; }; assert.deepEqual(chia(b), chia(a), tro); }
     if (BUOC_THU[tro] && !x.json.kq.live.done) { const nay = r => ({ ...BUOC_THU[tro], van: r.json.kq.live.van, buoc: r.json.kq.live.buoc }); [x, y] = await haiBen(tro, nay(x), nay(y)); assert.deepEqual(gon(y), gon(x), tro + ' buoc 2'); }

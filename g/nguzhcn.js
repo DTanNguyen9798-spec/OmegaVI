@@ -141,7 +141,7 @@ Số ván|局数
 Thưởng|奖励
 Chưa đủ ván|继续玩
 Chưa đủ điều kiện|尚未达到条件
-Hết suất|已全部领取
+Hết suất|已无名额
 Tham gia|参加
 Bắt đầu #/#/#|开始于 #/#/#
 Bắt đầu #/#/# #:#|开始于 #/#/# #:#
@@ -1275,7 +1275,7 @@ Tầng # (F#)|第 # 层（F#）
 F# hoạt động|活跃 F#
 Doanh số nhóm|团队业绩
 cần # F# hoạt động (còn thiếu #) và doanh số nhóm # (còn thiếu #).|还需 # 名活跃 F#（还差 #）和团队业绩 #（还差 #）。
-F# hoạt động là F# cược hợp lệ từ # chip.|活跃 F# 指有效投注达 # 筹码以上的 F#。
+F# hoạt động là F# cược hợp lệ từ # chip.|活跃 F# 指 F# 中有效投注达 # 筹码以上的人。
 Bạn đang ở cấp cao nhất.|你已是最高等级。
 Cược hợp lệ # ngày|# 天有效投注
 Chưa có ai nhập mã của bạn.|还没有人使用你的邀请码。
@@ -1378,7 +1378,7 @@ Quyền lợi|权益
 Hoa hồng trên cược|投注佣金
 Hoa hồng trên chip quà|赠送筹码佣金
 Không có hoa hồng trên cược|无投注佣金
-Thưởng quản lý #% hoa hồng của F#|管理奖励：你的 F# 佣金的 #%
+Thưởng quản lý #% hoa hồng của F#|管理奖励：#%（按你的 F# 佣金计）
 F# hoạt động là F# cược hợp lệ từ # chip trong # ngày.|活跃 F# 是指 F# 有效投注至少 # 筹码（# 天内）。
 Lên cấp ngay khi đủ. Không còn đủ thì được giữ # ngày rồi xuống một bậc.|达到条件即升级。若不再达标，等级保留 # 天，之后降一级。
 Thưởng doanh số F# trong tháng, cấp nào cũng được|F# 月度业绩奖励（所有等级）
@@ -2391,4 +2391,12 @@ Phần kiểm lại không loại trừ được việc đó.|重新验证无法
 Đã mở hạt: kiểm được một phần|种子已公开：可部分验证
 Quá nhiều hạt trong một ván.|一局中的种子过多。
 Đợi ván sau.|请等下一局。
+Đây là trò chơi: chip trả về do máy chủ tạo ra theo bảng có sẵn, không có kinh doanh hay sinh lời nào đứng sau.|这是游戏：返还的筹码由服务器按既定表格生成，背后没有任何经营或盈利。
+Ngoài đời không có khoản đầu tư nào chắc chắn lời. Ai hứa như vậy thì nên coi là lừa đảo.|现实中没有任何稳赚不赔的投资。凡是这样承诺的人，都应视为诈骗。
+Nhiều hơn giá # chip chơi|高于价格的游戏筹码：#
+Ít hơn giá # chip chơi|低于价格的游戏筹码：#
+Bằng đúng giá gói|与套餐价格相同
+Gói này vừa đổi điều kiện. Xem lại rồi hãy đăng ký.|此套餐的条件刚刚变更。请重新查看后再订购。
+Trang đang mở là bản cũ. Tải lại trang rồi đăng ký lại.|当前打开的页面是旧版本。请重新加载后再次订购。
+Hoa hồng chỉ là chip chơi, không đổi ra tiền.|佣金只是游戏筹码，不可兑换现金。
 `);
