@@ -47,7 +47,9 @@ function taoCongBangLive({ store: { db, q }, Err }) {
   if (!q("SELECT 1 FROM pragma_table_info('cb_live') WHERE name = 'ap'").get()) db.exec('ALTER TABLE cb_live ADD COLUMN ap TEXT');
   const dong = (van, ban) => q('SELECT * FROM cb_live WHERE van = ? AND ban = ?').get(van, ban);
   const camKet = (van, ban) => { const d = dong(van, ban); return d && bam(d.hat); };
-  const bo = (van, ban, pid) => q('DELETE FROM cb_live_hat WHERE van = ? AND ban = ? AND pid = ?').run(van, ban, pid);
+  // Rut het cuoc: giu danh sach hat (may khac cua nguoi do con nho hat da gui, dat lai thi phai con trong van), chi tinh lai co thay.
+  // thay = 2: da rut, chua dat lai; hang nay khong gop vao van va khong co trong bien lai
+  const bo = (van, ban, pid) => q('UPDATE cb_live_hat SET thay = 2 WHERE van = ? AND ban = ? AND pid = ?').run(van, ban, pid);
   return {
     camKet, bo,
     mo(van, ban, ap) { q('INSERT INTO cb_live(van, ban, hat, ap) VALUES(?, ?, ?, ?)').run(van, ban, crypto.randomBytes(32).toString('hex'), ap ? JSON.stringify(dongAp(ap)) : null); },
@@ -64,7 +66,7 @@ function taoCongBangLive({ store: { db, q }, Err }) {
     // Khoa cuoc xong: so cua van lay tu day. luu(n) chay trong giao dich chot van; van khong ai dat thi bo
     lay(van, ban) {
       const d = dong(van, ban); if (!d) return null;
-      const hatKhach = q("SELECT hat FROM cb_live_hat WHERE van = ? AND ban = ? AND hat <> '' ORDER BY pid").all(van, ban).map(x => x.hat).join('.'), rut = [];
+      const hatKhach = q("SELECT hat FROM cb_live_hat WHERE van = ? AND ban = ? AND hat <> '' AND thay <> 2 ORDER BY pid").all(van, ban).map(x => x.hat).join('.'), rut = [];
       return {
         so: n => { const v = soThu(d.hat, hatKhach, rut.length, n); rut.push([n, v]); return v; }, thu: () => rut.length,
         luu: nguoi => nguoi ? q('UPDATE cb_live SET hatKhach = ?, rut = ? WHERE van = ? AND ban = ?').run(hatKhach, JSON.stringify(rut), van, ban) : q('DELETE FROM cb_live WHERE van = ? AND ban = ?').run(van, ban),
@@ -73,7 +75,7 @@ function taoCongBangLive({ store: { db, q }, Err }) {
     // Phan cong bang cua bien lai: chua rut (dang cho hay van bi ngat) thi khong lo hat
     bienLai(van, ban, pid) {
       const d = dong(van, ban), toi = q('SELECT hat, thay FROM cb_live_hat WHERE van = ? AND ban = ? AND pid = ?').get(van, ban, pid);
-      if (!d || !toi) return null;
+      if (!d || !toi || toi.thay === 2) return null;
       return { camKet: bam(d.hat), hatCuaBan: toi.hat, thay: !!toi.thay, ...(d.ap && { ap: JSON.parse(d.ap) }), ...(d.rut && { hat: d.hat, hatKhach: d.hatKhach, rut: JSON.parse(d.rut) }) };
     },
     don(truoc) { q('DELETE FROM cb_live WHERE van < ?').run(truoc); q('DELETE FROM cb_live_hat WHERE van < ?').run(truoc); },
