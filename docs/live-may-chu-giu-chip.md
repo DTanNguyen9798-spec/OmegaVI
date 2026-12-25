@@ -97,7 +97,7 @@
 - **Tiến Lên và Đếm Lá nặng nhất** (đo trước khi sửa): mở một ván tốn khoảng 150 ms và 123 ms trên luồng chính vì máy tính nước đi (các trò nhiều bước khác 0,6 đến 2,8 ms). **Đã sửa:** máy nghĩ nước ở luồng phụ (`maynghi.js`), bật cờ thì LIVE cũng dùng. Chưa thấy số đo lại dưới tải ở đây.
 
 ## Test cần có
-Đã có ở `test/live-giuchip.test.js` và `test/chuyenvi.test.js`, trừ hai mục: bộ choi, vi, noilai chưa chạy trọn trên LIVE bật cờ; Chromium thật chạy bằng tay, chưa nằm trong bộ test.
+Đã có ở `test/live-giuchip.test.js`, `test/chuyenvi.test.js`, `test/live-giuchip-chaylai.test.js` (chạy lại bộ choi, vi, noilai trên LIVE bật cờ, trừ bài chỉ DEV có) và `test/live-giuchip-trinhduyet.test.js` (Chromium thật, tab mở trước khi bật cờ; máy không có trình duyệt thì bỏ qua).
 
 - **Cờ tắt:** giữ nguyên các bài LIVE trong `vi.test.js` ("LIVE chưa đổi"), `choi.test.js` ("ban LIVE khong co duong nay"), `congbang.test.js` ("LIVE khong co duong cam ket") và `DUONG` trong `tep-live.test.js`; không bảng, không đường mới.
 - **Cờ bật:** danh sách riêng = `DUONG` + `POST choi`, `GET choi/dieu`, `GET congbang/camket`, `POST quay`, `POST doidiem`, `GET admin/socai`, `GET admin/socai/nguoi`. `/dev` và `/api/dev/*` trả 404.
