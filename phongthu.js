@@ -105,7 +105,7 @@ function phatThem(p, cu, daNhan, quay, ap = x => x) {
   return !cu || JSON.stringify(dieuKien(p)) !== JSON.stringify(dieuKien(cu)) ? con(p) : Math.max(0, con(p) - con(cu));
 }
 
-function gan({ store, Err, lim, LIM, pub, admin, day, playerOf, getPlayer, reason, checkPass, cleanPass, hashPass, xepBam, startSession, endSession, can2Lop, inRa = false, guiNgoai = null, blank, qt, duyet = false, layDuong, chanXoa = () => {} }) {
+function gan({ store, Err, lim, LIM, pub, admin, day, playerOf, getPlayer, reason, checkPass, cleanName, cleanPass, hashPass, adminOf, xepBam, startSession, endSession, can2Lop, inRa = false, guiNgoai = null, blank, qt, duyet = false, layDuong, chanXoa = () => {} }) {
   const { db, q, tx, audit, khoa } = store, bad = (m, st = 400, x) => { throw new Err(st, m, x); }, vi = n => n.toLocaleString('vi-VN'), cho = new Map();
   tx(() => {
     if (!q("SELECT 1 FROM pragma_table_info('admins') WHERE name = 'vai'").get()) db.exec("ALTER TABLE admins ADD COLUMN vai TEXT NOT NULL DEFAULT 'chu'");
@@ -337,6 +337,24 @@ function gan({ store, Err, lim, LIM, pub, admin, day, playerOf, getPlayer, reaso
       const a = layAdmin(c.body.ten), { vai } = c.body, r = reason(c); if (typeof vai !== 'string' || !Object.hasOwn(VAI, vai)) bad('Không có vai trò này.');
       if (a.vai === 'chu' && vai !== 'chu' && q("SELECT COUNT(*) n FROM admins WHERE vai = 'chu'").get().n < 2) bad('Phải còn ít nhất một Chủ.');
       q('UPDATE admins SET vai = ? WHERE id = ?').run(vai, a.id); audit(c.admin.name, 'Đổi vai trò quản trị', `${a.name}: ${VAI[a.vai]} → ${VAI[vai]}. Lý do: ${r}`); return {};
+    }),
+    // Tao tai khoan quan tri moi: khong co ten trong QUYEN nen chi Chu goi duoc. Hoi lai mat khau cua Chu de phien bo quen khong de ra duoc tai khoan.
+    // Ten da co thi tu choi: trang nay khong dat lai mat khau cua ai
+    'POST /api/admin/pt/tao': admin(async c => {
+      const { vai } = c.body; if (typeof vai !== 'string' || !Object.hasOwn(VAI, vai)) bad('Không có vai trò này.');
+      const ten = cleanName(c.body.ten), key = ten.toLowerCase(), pass = cleanPass(c.body.pass, 10); if (matKhauYeu(pass, ten)) bad('Mật khẩu này quá dễ đoán. Chọn câu dài hơn.');
+      const chu = await dungMk(c, 'admins', c.admin.id, c.body.cua, `mka:${c.admin.id}`);
+      kiem2(chu, c.body.ma); // Chu da bat hai lop thi phai co ma: khong co dien thoai thi khong de ra duoc tai khoan
+      const salt = crypto.randomBytes(16), hash = await hashPass(pass, salt, xepBam(c, 'a'));
+      tx(() => {
+        // Trong luc bam, Chu co the vua doi mat khau, bi doi vai hay bi dang xuat: dung phien dang goi phai con song
+        const n = adminOf(c); if (n?.id !== chu.id || n.vai !== 'chu' || Buffer.compare(q('SELECT hash FROM admins WHERE id = ?').get(chu.id).hash, chu.hash)) bad('Tài khoản vừa thay đổi, thử lại.', 409);
+        if (q('SELECT 1 FROM admins WHERE key = ?').get(key)) bad('Tên quản trị này đã có.', 409);
+        q('INSERT INTO admins(name, key, salt, hash, vai) VALUES(?, ?, ?, ?, ?)').run(ten, key, salt, hash, vai);
+        audit(chu.name, 'Tạo quản trị', ten); // chi tiet dung bang ten: soiNguoiDuyet do theo do
+        bao(`tao_qt:${key}`, true, `${chu.name} vừa tạo tài khoản quản trị ${ten}, vai trò ${VAI[vai]}.`);
+      });
+      return {};
     }),
     'POST /api/admin/pt/duoi': admin(c => { const a = layAdmin(c.body.ten), r = reason(c); q("DELETE FROM sessions WHERE kind = 'a' AND uid = ?").run(a.id); audit(c.admin.name, 'Đăng xuất mọi máy của quản trị', `${a.name}. Lý do: ${r}`); return {}; }),
     'POST /api/admin/2lop/tao': admin(c => {

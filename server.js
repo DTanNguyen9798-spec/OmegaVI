@@ -646,7 +646,7 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
   Object.assign(routes, casino.routes({ pub, player }));
   const qt = require('./quantri.js').gan({ store, laDev: q('PRAGMA application_id').get().application_id === DAU_DEV, Err, GAMES, blank, day, cfg, setCfg, lim, reason, getPlayer, mine, putW, full, player, pub, playerOf });
   Object.assign(routes, qt.routes);
-  const pt = PT.gan({ store, Err, lim, LIM, pub, admin, day, playerOf, getPlayer, reason, checkPass, cleanPass, hashPass, xepBam, startSession, endSession, can2Lop: !dev && !!bat2Lop, inRa, guiNgoai: dev ? null : guiNgoai, blank, qt, duyet: !!dev, layDuong: duong => routes[duong], chanXoa: pid => them.forEach(x => x.chanXoa?.(pid)) });
+  const pt = PT.gan({ store, Err, lim, LIM, pub, admin, day, playerOf, getPlayer, reason, checkPass, cleanName, cleanPass, hashPass, adminOf, xepBam, startSession, endSession, can2Lop: !dev && !!bat2Lop, inRa, guiNgoai: dev ? null : guiNgoai, blank, qt, duyet: !!dev, layDuong: duong => routes[duong], chanXoa: pid => them.forEach(x => x.chanXoa?.(pid)) });
   Object.assign(routes, pt.routes);
   store.cheDo.khiLech = () => pt.bao('che_do', true, 'Có máy chủ khác đã đổi chế độ giữ chip trên cùng dữ liệu. Máy chủ cũ còn chạy đang từ chối mọi lệnh: hãy tắt nó, chỉ để một máy chủ.');
   Object.assign(routes, require('./nhatloi.js').gan({ store, Err, lim, LIM, pub, admin, playerOf, ban: () => BAN }).routes);
