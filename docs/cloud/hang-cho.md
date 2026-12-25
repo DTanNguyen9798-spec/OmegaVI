@@ -17,7 +17,7 @@ C. Các trò còn lại: đối chiếu đặc tả và dựng hình mới, mỗ
 - Lúc bàn giao, ca `ca-2412-1915` đang chạy; việc của ca đó xem mục "Sẵn sàng".
 - Hai việc mới giao, CHƯA có kết quả, bị dừng khi đóng phiên. Ai rảnh thì làm lại (xem `git log` trước, có thể một phần đã push):
   1. (Đã xong 25/12) Đối chiếu phần chưa đẩy của ba agent bị ngắt, xem "Đã tự chọn".
-  2. Đo bố cục và sửa tràn chữ ở các ngôn ngữ ngoài tiếng Việt.
+  2. (Đã xong 25/12) Đo bố cục 17 ngôn ngữ ở điện thoại dọc 360px, sửa tràn chữ (`g/ngang.css`). Chưa đo máy tính, xoay ngang mới đo vài trò, còn vài chỗ lệch 2-4px.
 
 ## Chủ dự án quyết ngày 25/12 (làm TRƯỚC mục "Sẵn sàng"; việc đụng chip, quyền phải có agent khác review)
 1. Sâm Lốc: đưa vào game, không bỏ. Mức thưởng chỉnh được trên trang quản trị; mức mặc định hạ cho đến khi đo người chơi giỏi thu dưới 100%.
