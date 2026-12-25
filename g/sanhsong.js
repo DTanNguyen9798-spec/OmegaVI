@@ -901,3 +901,8 @@ if (typeof document !== 'undefined' && 'IntersectionObserver' in window) {
   document.fonts?.addEventListener?.('loadingdone', () => { for (const k in SS_LA) delete SS_LA[k]; ssMoi++; });
   DH.vong(vong, () => DH.cfg().song);
 }
+// Co mang lai: bo cac hinh da tai hong de tai lai, khong thi o tro den toi khi tai lai trang
+addEventListener('online', () => {
+  for (const K of [SS_IMG, THU_ANH]) for (const k in K) if (K[k].complete && !K[k].naturalWidth) delete K[k];
+  document.querySelectorAll('.anh img').forEach(i => { if (i.complete && !i.naturalWidth) i.src = i.src; }); ssMoi++;
+});
