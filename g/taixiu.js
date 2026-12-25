@@ -12,6 +12,10 @@
       const n = +c.getAttribute('aria-label'), [x, y] = [1, 2, 3].filter(v => v !== n && v !== 7 - n);
       [n, x, y, 7 - y, 7 - x, 7 - n].forEach((v, i) => { c.firstElementChild.children[i].dataset.n = v; });
     }
+    // Cham thang vao o Tai, Xiu giua ban: goi dung nut ben duoi (mot duong dat chip duy nhat). Nut dang khoa (dang dien, dang nan) thi thoi
+    for (const [o, nut] of [['txt', 'tai'], ['txx', 'xiu']]) {
+      const e = $(o); if (e) e.onclick = () => { const b = $(nut); if (b && !b.disabled && !b.closest?.('[inert]')) b.click(); };
+    }
     const chip = document.querySelector('#body .txben small');
     if (chip && kq) chip.dataset.muc = [500, 100, 50].find(m => kq.bet >= m) || 10;
     // Lich su: moi hat la tong mot van, so am la bo ba

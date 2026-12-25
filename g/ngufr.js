@@ -95,7 +95,7 @@ Chạm lá muốn giữ|Touchez les cartes à garder
 Chưa có bộ|Pas encore de combinaison
 Giữ cả năm lá|Garder les cinq
 Đổi # lá|Changer # cartes
-Đã đặt|Miser
+Đã đặt|Mise
 Chia năm lá.|Cinq cartes sont distribuées.
 Chạm để giữ, rồi đổi các lá còn lại một lần.|Touchez pour garder, puis changez le reste une fois.
 Trả theo năm lá sau khi đổi.|Payé selon les cinq cartes après le change.
@@ -105,16 +105,16 @@ Cóc ngậm tiền|Crapaud à monnaie
 Hồ lô ngọc|Gourde de jade
 Tiền cổ|Pièce ancienne
 Quạt trầm|Éventail de santal
-Thần Tài|Dieu de la Richesse
+Hũ vàng|Pot d'or
 # đường trúng|# lignes gagnantes
 Chưa trúng|Perdu
-# Thần Tài|# Dieux de la Richesse
+# Hũ vàng|# Pots d'or
 # Thỏi vàng|# Lingots d'or
 # Cóc ngậm tiền|# Crapauds à monnaie
 # Hồ lô ngọc|# Gourdes de jade
 # Tiền cổ|# Pièces anciennes
 # Quạt trầm|# Éventails de santal
-Tượng Thần Tài thay được mọi hình, đường có Thần Tài thay hình được nhân đôi.|Le Dieu de la Richesse remplace tout symbole, et la ligne qu'il complète paie double.
+Hũ vàng thay được mọi hình, đường có Hũ vàng thay hình được nhân đôi.|Le Pot d'or remplace tout symbole, et la ligne qu'il complète paie double.
 # cách trúng|# façons de gagner
 Ngọc bích|Disque de jade
 Trống đồng|Tambour de bronze
@@ -141,7 +141,7 @@ Số ván|Tours
 Thưởng|Récompense
 Chưa đủ ván|Continuer à jouer
 Chưa đủ điều kiện|Conditions pas encore remplies
-Hết suất|Tout réclamé
+Hết suất|Épuisé
 Tham gia|Participer
 Bắt đầu #/#/#|Commence le #/#/#
 Bắt đầu #/#/# #:#|Commence le #/#/# #:#
@@ -439,6 +439,10 @@ Rút thêm|Carte
 Dừng|Rester
 Dừng (#)|Arrêter (#)
 Chia bài|Distribuer
+Chia nhanh|Donne rapide
+Tổng cược:|Mise totale :
+Tổng thắng:|Gain total :
+Bỏ qua màn chào|Passer l'intro
 Chia bài (#)|Distribuer (#)
 Chia (#)|Distribuer (#)
 Gần # hơn thì thắng, quá # là thua.|Le plus proche de # gagne, au-delà de # c'est perdu.
@@ -490,7 +494,7 @@ Tứ quý|Carré
 Cù lũ|Full
 Thùng|Couleur
 Sảnh|Suite
-Ba lá|Trois identiques
+Ba lá|Brelan
 Hai đôi|Deux paires
 Đôi J trở lên|Valets ou mieux
 Không có bộ|Aucune main
@@ -585,6 +589,38 @@ Con|Joueur
 Cái|Banque
 Hòa|Égalité
 ăn #:#|paie #:#
+Con đôi|Paire Joueur
+Cái đôi|Paire Banque
+Đôi hoàn hảo|Paire parfaite
+Một bên đôi|Une des paires
+Cửa phụ xét theo lá bài, kể cả khi Hòa.|Les paris annexes dépendent des cartes, même en cas d’égalité.
+Đôi là hai lá đầu của một bên cùng bậc.|Une paire : les deux premières cartes d’un côté ont le même rang.
+Con đôi, Cái đôi xét riêng từng bên, Một bên đôi là Con hoặc Cái có đôi.|Paire Joueur et Paire Banque regardent un seul côté ; Une des paires gagne si le Joueur ou la Banque a une paire.
+Đôi hoàn hảo là đôi cùng chất ở Con hoặc Cái, trả một lần dù cả hai bên đều có.|La Paire parfaite est une paire de même couleur chez le Joueur ou la Banque, payée une seule fois même si les deux en ont.
+Tài là cả ván dùng # hoặc # lá, Xỉu là đúng # lá.|Grand signifie que la manche utilise # ou # cartes, Petit signifie exactement # cartes.
+Tiền thắng cửa phụ làm tròn xuống.|Les gains annexes sont arrondis à l’entier inférieur.
+Hệ số cửa phụ|Cotes des paris annexes
+Con đôi ăn #:#|Paire Joueur paie #:#
+Con đôi nhận x#|Paire Joueur paie x#
+Con đôi #%|Paire Joueur #%
+Cái đôi ăn #:#|Paire Banque paie #:#
+Cái đôi nhận x#|Paire Banque paie x#
+Cái đôi #%|Paire Banque #%
+Đôi hoàn hảo ăn #:#|Paire parfaite paie #:#
+Đôi hoàn hảo nhận x#|Paire parfaite paie x#
+Đôi hoàn hảo #%|Paire parfaite #%
+Một bên đôi ăn #:#|Une des paires paie #:#
+Một bên đôi nhận x#|Une des paires paie x#
+Một bên đôi #%|Une des paires #%
+Tài ăn #:#|Grand paie #:#
+Tài nhận x#|Grand paie x#
+Tài #%|Grand #%
+Xỉu ăn #:#|Petit paie #:#
+Xỉu nhận x#|Petit paie x#
+Xỉu #%|Petit #%
+Xỉu ăn #:#.|Petit paie #:#.
+Xỉu nhận x#.|Petit paie x#.
+Xỉu #%.|Petit #%.
 Hòa #|Égalité #
 Con #|Joueur #
 Cái #|Banque #
@@ -726,6 +762,13 @@ Băng|Geler
 Bom|Bombe
 Mồi|Appât
 Cẩm nang|Guide
+Bảng cá|Tableau des poissons
+Đặc biệt|Spéciaux
+Chọn súng|Choisir le canon
+Thép Xanh|Acier bleu
+Lục Bảo|Émeraude
+Hoàng Kim|Or royal
+Hỏa Long|Dragon de feu
 Trùm|Boss
 Cá lớn|Gros poisson
 Cá vừa|Poisson moyen
@@ -837,14 +880,55 @@ Mật khẩu và tài khoản|Mot de passe et compte
 Mật khẩu hiện tại|Mot de passe actuel
 Mật khẩu mới|Nouveau mot de passe
 Đổi mật khẩu|Changer le mot de passe
-Đổi xong, các máy khác sẽ bị đăng xuất.|Les autres appareils seront déconnectés.
 Đã đổi mật khẩu.|Mot de passe modifié.
 Gõ mật khẩu để xóa tài khoản|Saisissez votre mot de passe pour supprimer le compte
 Xóa là mất hết chip, điểm và tiến độ, không lấy lại được.|Tous les jetons, points et progrès seront perdus. Action irréversible.
 Xóa tài khoản|Supprimer le compte
 Đã xóa tài khoản.|Compte supprimé.
 Tên từ # ký tự, mật khẩu từ # ký tự.|Nom : # caractères ou plus. Mot de passe : # ou plus.
-Hãy nhớ mật khẩu: chưa có cách lấy lại.|Retenez votre mot de passe : il ne peut pas encore être récupéré.
+Mã khôi phục của bạn|Votre code de récupération
+Chỉ hiện một lần này.|Il ne s'affiche que cette fois.
+Chép ra giấy và cất kỹ: quên mật khẩu thì dùng mã này để đặt lại.|Notez-le sur papier et gardez-le en lieu sûr : si vous oubliez votre mot de passe, ce code permet de le réinitialiser.
+Đừng gửi cho ai.|Ne l'envoyez à personne.
+Lỡ mất mã thì tạo mã khác ở Tính năng, mục Mật khẩu và tài khoản.|Si vous perdez le code, créez-en un autre dans Menu, rubrique Mot de passe et compte.
+Chép mã|Copier le code
+Tôi đã cất mã|J'ai noté le code
+Máy này không cho chép tự động.|Cet appareil ne permet pas la copie automatique.
+Mã đã được bôi đen, bạn tự chép nhé.|Le code est sélectionné, copiez-le vous-même.
+Lấy lại mật khẩu|Récupérer le mot de passe
+Mã khôi phục|Code de récupération
+Đổi xong thì mọi máy đang đăng nhập bị thoát và bạn nhận một mã khôi phục mới.|Après le changement, tous les appareils connectés seront déconnectés et vous recevrez un nouveau code de récupération.
+Mất cả mật khẩu lẫn mã khôi phục thì hiện chưa có cách lấy lại tài khoản.|Si vous perdez à la fois le mot de passe et le code de récupération, il n'existe actuellement aucun moyen de récupérer le compte.
+Đặt mật khẩu mới|Définir le mot de passe
+Quay lại đăng nhập|Retour à la connexion
+Không nhìn được hình|Je ne vois pas l'image
+Tạo xong sẽ hiện mã khôi phục đúng một lần: chép lại, quên mật khẩu thì dùng mã đó.|Ensuite, un code de récupération s'affichera une seule fois : notez-le et utilisez-le si vous oubliez votre mot de passe.
+Quên mật khẩu|Mot de passe oublié
+Gõ mật khẩu để tạo mã khôi phục|Saisissez votre mot de passe pour créer un code de récupération
+Mã khôi phục dùng để đặt lại mật khẩu khi quên.|Le code de récupération sert à réinitialiser le mot de passe en cas d'oubli.
+Tạo mã khôi phục|Créer un code de récupération
+Mất kết nối nên chưa biết đã đổi xong chưa.|La connexion a été coupée : impossible de savoir si le changement a abouti.
+Thử đăng nhập bằng mật khẩu mới trước.|Essayez d'abord de vous connecter avec le nouveau mot de passe.
+Đăng nhập bằng mật khẩu mới nhé.|Connectez-vous avec le nouveau mot de passe.
+Bạn không cần nhập mã.|Vous n'avez pas besoin de saisir le code.
+Đợi # giây rồi bấm Tạo tài khoản, máy sẽ báo khi xong.|Attendez # secondes, puis touchez Créer un compte. Vous serez prévenu à la fin de l'attente.
+Đã đợi xong.|L'attente est terminée.
+Bấm Tạo tài khoản nhé.|Touchez Créer un compte.
+Bạn đã có mã khôi phục.|Vous avez déjà un code de récupération.
+Tạo mã mới thì mã cũ hết hiệu lực.|Si vous créez un nouveau code, l'ancien ne fonctionnera plus.
+Bạn chưa có mã khôi phục dùng được.|Vous n'avez pas de code de récupération valide.
+Đổi mật khẩu thì mã cũ cũng hết hiệu lực.|Changer de mot de passe rend aussi l'ancien code inutilisable.
+Hãy tạo mã rồi cất kỹ.|Créez un code et gardez-le en lieu sûr.
+Đang có nhiều tài khoản mới được tạo nên cần thêm một bước.|Beaucoup de comptes sont en cours de création : une étape de plus est nécessaire.
+Nhập mã trong hình rồi bấm lại.|Saisissez le code de l'image, puis touchez à nouveau.
+Lượt đợi đã hết hạn.|Votre attente a expiré.
+Nhập mã trong hình, hoặc đợi lại từ đầu.|Saisissez le code de l'image ou recommencez l'attente.
+Chưa đợi đủ thời gian.|Vous n'avez pas encore attendu assez longtemps.
+Đợi thêm một chút rồi bấm lại.|Attendez encore un peu, puis touchez à nouveau.
+Cách đợi này đang hết lượt.|Cette option d'attente est épuisée pour le moment.
+Thử lại sau, nhờ người khác đọc giúp mã, hoặc liên hệ theo mục # của Điều khoản sử dụng.|Réessayez plus tard, demandez à quelqu'un de vous lire le code ou contactez-nous comme indiqué à la section # des Conditions d'utilisation.
+Không đặt lại được.|Impossible de réinitialiser le mot de passe.
+Kiểm tra tên và mã khôi phục.|Vérifiez le nom et le code de récupération.
 Chuyển tiến độ khách sang tài khoản này|Transférer la progression d'invité vers ce compte
 Tiến độ khách vẫn giữ trên máy này, đăng xuất là thấy lại.|La progression d'invité reste sur cet appareil ; déconnectez-vous pour la revoir.
 Tạo tài khoản|Créer un compte
@@ -952,7 +1036,7 @@ Quân Q gỗ|Q en bois
 Ủng da|Botte en cuir
 Nồi đậu|Pot de haricots
 Ngựa gỗ|Cheval à bascule
-Cảnh trưởng Gấu Mèo|Shérif Raton
+Cặp súng lục|Paire de revolvers
 Huy hiệu x#|Insigne x#
 Tem thư|Lettre timbrée
 Tem thư (ô bất kỳ)|Lettre timbrée (n'importe où)
@@ -961,7 +1045,7 @@ Tem thư (ô bất kỳ)|Lettre timbrée (n'importe où)
 Cuốc|Pioche
 Xe goòng|Wagonnet
 Mũ đèn|Casque à lampe
-Chuột chũi|Taupe
+Bó thuốc nổ|Paquet de dynamite
 Cuốc bạc|Pioches d'argent
 Cục vàng|Pépite d'or
 Quạt lụa|Éventail de soie
@@ -1143,7 +1227,7 @@ Măng cụt|Mangoustan
 Thanh long|Fruit du dragon
 Xoài chín|Mangue mûre
 Dưa hấu|Pastèque
-Ong vàng|Abeille dorée
+Hũ mật vàng|Pot de miel doré
 thay mọi trái|remplace tout fruit
 Hệ số theo lần nổ|Multiplicateur par explosion
 Đủ # trái trên một dây là nổ|# fruits sur une ligne explosent
@@ -1153,7 +1237,7 @@ Nổ # lần, nhận #.|# explosions, reçu #.
 Chip nhận cho một dây ở mức đặt #, với # · # · # trái liền nhau, chưa nhân hệ số.|Jetons payés par ligne avec une mise de #, pour # · # · # fruits d'affilée, avant le multiplicateur.
 # dây cố định, tính từ cột ngoài cùng bên trái.|# lignes fixes, comptées depuis la colonne de gauche.
 Mỗi dây trả một lần, các dây cộng dồn.|Chaque ligne paie une fois ; les lignes s'additionnent.
-Ong vàng chỉ ra ở cột #, #, #.|L'abeille dorée n'apparaît que dans les colonnes #, #, #.
+Hũ mật vàng chỉ ra ở cột #, #, #.|Le pot de miel doré n'apparaît que dans les colonnes #, #, #.
 Trái trúng nổ, trái phía trên rơi xuống và trái mới lấp chỗ trống.|Les fruits gagnants éclatent, ceux du dessus tombent et d'autres comblent les vides.
 Hết dây trúng thì xong ván.|Le tour finit quand aucune ligne ne gagne.
 Hệ số theo từng lần nổ liên tiếp: x#, x#, x#, x#, x#, sau đó giữ x#.|Multiplicateur pour chaque explosion d'affilée : x#, x#, x#, x#, x#, puis reste à x#.
@@ -1600,6 +1684,9 @@ Máy nghĩ nước bị gián đoạn. Ván vẫn giữ nguyên, thử lại sau
 Đang có quá nhiều ván cùng lúc. Đợi vài giây rồi thử lại.|Trop de parties en même temps. Attendez quelques secondes puis réessayez.
 Máy đang nghĩ nước, đợi một chút.|Les bots réfléchissent, patientez un instant.
 Máy chủ đang tắt.|Le serveur est en train de s’arrêter.
+Không cần mã trong hình nữa. Bấm Tạo tài khoản nhé.|Le code de l’image n’est plus nécessaire. Appuyez sur Créer un compte.
+Đổi xong, các máy khác sẽ bị đăng xuất và mã khôi phục cũ hết hiệu lực.|Après le changement, les autres appareils sont déconnectés et l’ancien code de récupération ne marche plus.
+Đã đổi mật khẩu nên mã khôi phục cũ hết hiệu lực. Bấm Tạo mã khôi phục để lấy mã mới.|Le mot de passe a changé, l’ancien code de récupération ne marche donc plus. Appuyez sur Créer un code de récupération pour en obtenir un nouveau.
 Máy|Bot
 Máy #|Bot #
 Máy # +#|Bot # +#
@@ -1786,7 +1873,10 @@ Bắn|Tirer
 Số dư đã tới mức dừng, tự bắn đã tắt|Le solde a atteint votre seuil, tir auto désactivé
 : chọn số viên (mặc định #) và mức số dư để dừng, mỗi viên vẫn trừ chip như thường.| : choisissez le nombre de coups (# par défaut) et le solde d'arrêt ; chaque coup coûte toujours des jetons.
 Xem ngay|Voir maintenant
-Tạo xong sẽ hiện mã khôi phục một lần: chép lại để dùng khi quên mật khẩu.|Un code de récupération s’affichera une seule fois : notez-le en cas d’oubli du mot de passe.
+Mất mã khôi phục: gửi yêu cầu hỗ trợ|Code de récupération perdu : envoyer une demande d'aide
+Tài khoản đang tạm khóa vì có người báo bị chiếm.|Ce compte est temporairement bloqué car quelqu'un a signalé qu'il avait été piraté.
+Vào trang Quên mật khẩu: dùng mã phiếu để đặt mật khẩu mới.|Ouvrez la page Mot de passe oublié : utilisez le code de votre demande pour définir un nouveau mot de passe.
+Nếu bạn không báo việc này, gửi yêu cầu hỗ trợ ở đó ngay.|Si ce signalement ne vient pas de vous, envoyez-y immédiatement une demande d'aide.
 Đua Thú|Course des fauves
 Báo Đốm|Léopard tacheté
 Ngựa Ô|Cheval noir
@@ -2327,7 +2417,6 @@ Bạn đã có món này rồi.|Vous possédez déjà cet article.
 Món này đã phát hết mức.|Cet article est épuisé.
 Bạn còn chip ở bàn Casino Live.|Il vous reste des jetons à une table Casino Live.
 Mang chip về ví rồi xóa.|Rapatriez les jetons dans votre portefeuille, puis supprimez.
-Mật khẩu không đúng.|Mot de passe incorrect.
 Nhập tên tài khoản.|Saisissez le nom du compte.
 Tạm ngừng nhận cược để đối chiếu sổ chip.|Les mises sont suspendues pour vérifier le registre des jetons.
 Ván đang dở vẫn chơi nốt được.|La partie en cours peut être terminée.
@@ -2345,4 +2434,89 @@ Phần kiểm lại không loại trừ được việc đó.|La vérification n
 Đã mở hạt: kiểm được một phần|Graine révélée : vérifiable en partie
 Quá nhiều hạt trong một ván.|Trop de graines dans une manche.
 Đợi ván sau.|Attendez la manche suivante.
+Đây là trò chơi: chip trả về do máy chủ tạo ra theo bảng có sẵn, không có kinh doanh hay sinh lời nào đứng sau.|Ceci est un jeu : les jetons versés sont créés par le serveur selon un barème fixé d'avance. Il n'y a derrière ni activité commerciale ni rendement.
+Ngoài đời không có khoản đầu tư nào chắc chắn lời. Ai hứa như vậy thì nên coi là lừa đảo.|Dans la vraie vie, aucun investissement ne garantit un gain. Si quelqu'un vous le promet, considérez que c'est une arnaque.
+Nhiều hơn giá # chip chơi|Jetons de jeu au-dessus du prix : #
+Ít hơn giá # chip chơi|Jetons de jeu en dessous du prix : #
+Bằng đúng giá gói|Égal au prix de la formule
+Gói này vừa đổi điều kiện. Xem lại rồi hãy đăng ký.|Les conditions de cette formule viennent de changer. Vérifiez-les avant de souscrire.
+Trang đang mở là bản cũ. Tải lại trang rồi đăng ký lại.|La page ouverte n'est plus à jour. Rechargez-la, puis souscrivez à nouveau.
+Hoa hồng chỉ là chip chơi, không đổi ra tiền.|La commission n'est faite que de jetons de jeu, non échangeables contre de l'argent.
+Mậu Binh|Poker chinois
+Chi đầu|Avant
+Chi giữa|Milieu
+Chi cuối|Arrière
+Ăn chi|Gagné
+Thua|Perdu
+Mậu thầu|Carte haute
+Đôi|Paire
+Binh lủng: chi giữa mạnh hơn chi cuối.|Main invalide : le milieu bat l'arrière.
+Binh lủng: chi đầu mạnh hơn chi giữa.|Main invalide : l'avant bat le milieu.
+Đổi lại rồi mới chốt được|Échangez des cartes pour corriger avant de valider
+Xếp xong thì bấm Chốt bài|Rangez vos mains, puis touchez Valider
+Xếp gợi ý|Suggérer
+Chốt bài|Valider
+Ăn # chi|Mains gagnées : #
+Bạn ăn # chi.|Mains gagnées : #.
+Nhà cái ăn cả ba chi.|La banque gagne les trois mains.
+Bạn và nhà cái mỗi bên # lá, xếp thành chi đầu # lá, chi giữa # lá, chi cuối # lá.|Vous et la banque recevez # cartes chacun, à répartir en une main avant de # cartes, une main du milieu de # cartes et une main arrière de # cartes.
+Chạm hai lá để đổi chỗ, hoặc kéo lá này thả lên lá kia.|Touchez deux cartes pour les échanger, ou faites glisser une carte sur une autre.
+Chi cuối không được yếu hơn chi giữa, chi giữa không được yếu hơn chi đầu.|La main arrière ne doit pas être plus faible que celle du milieu, ni celle du milieu plus faible que la main avant.
+Xếp sai là binh lủng: trò báo ngay và không cho chốt.|Un mauvais ordre rend la main invalide : le jeu vous prévient aussitôt et empêche de valider.
+So từng chi với nhà cái, bằng nhau thì nhà cái ăn chi đó.|Chaque main est comparée à celle de la banque ; en cas d'égalité, la banque gagne cette main.
+Hệ số là số chip nhận lại, gồm cả tiền đặt, làm tròn xuống.|Les multiplicateurs indiquent le total rendu, mise comprise, arrondi à l'inférieur.
+Không ăn chi nào thì mất tiền đặt.|Si vous ne gagnez aucune main, vous perdez votre mise.
+Từ nhỏ tới lớn: mậu thầu, đôi, hai đôi, ba lá, sảnh, thùng, cù lũ, tứ quý, thùng phá sảnh.|Du plus faible au plus fort : carte haute, paire, deux paires, brelan, suite, couleur, full, carré, quinte flush.
+Cùng loại thì so lá từ to xuống, không so chất.|À combinaison égale, on compare les cartes de la plus haute à la plus basse ; les couleurs (♠♥♦♣) ne comptent pas.
+A # # # # là sảnh nhỏ nhất.|A # # # # est la plus petite suite.
+Không có thắng trắng.|Il n'y a pas de victoire immédiate.
+Nhà cái chỉ nhìn bài của nó và luôn xếp theo một luật cố định, giống hệt nút Xếp gợi ý: chấm điểm từng chi theo bảng có sẵn, lấy cách xếp có tổng điểm cao nhất.|La banque ne regarde que ses propres cartes et les range toujours selon une règle fixe, exactement comme le bouton Suggérer : elle note chaque main d'après un barème fixe et garde le rangement au total le plus élevé.
+Đo bằng máy: xếp theo gợi ý thu về khoảng #%, xếp giỏi nhất khoảng #% tổng đặt.|Mesuré par ordinateur : suivre la suggestion rend environ #%, et le meilleur jeu possible environ #% du total misé.
+Sâm Lốc|Sam Loc
+SÂM LỐC|SAM LOC
+SÂM!|SAM !
+Mười lá|Dix cartes
+Mỗi nhà # lá.|Chaque joueur reçoit # cartes.
+Không xét chất: cùng bậc thì không chặn được nhau.|Les couleurs ne comptent pas : une carte de même valeur ne peut pas en battre une autre.
+Bộ: rác, đôi, ba, tứ quý, sảnh từ # lá (không chứa #).|Combinaisons : carte seule, paire, brelan, carré, suite de # cartes ou plus (sans #).
+Không có đôi thông.|Il n'y a pas de paires consécutives.
+Chặn bằng bộ cùng loại, cùng số lá, bậc cao hơn.|On bat une combinaison avec une autre de même type et de même taille, mais plus haute.
+Người đi trước rút ngẫu nhiên mỗi ván.|Le premier joueur est tiré au sort à chaque tour.
+Chặt heo: tứ quý chặt # heo hoặc đôi heo.|Coupe : un carré coupe # deux ou une paire de deux.
+Chặt chỉ giành lượt, không phạt thêm chip.|La coupe ne fait que prendre la main ; aucune pénalité de jetons en plus.
+Được về bằng heo, không phạt thối.|Vous pouvez finir sur un deux sans pénalité.
+Tới trắng, thắng ngay: tứ quý heo, sảnh mười lá liền nhau, năm đôi.|Victoire immédiate : quatre deux, une suite des dix cartes, cinq paires.
+Về nhất nhận x# mức đặt, tính cả vốn.|Le premier reçoit x# la mise, mise comprise.
+Thua thì mỗi lá bạn đã ra được hoàn #/# mức đặt.|Si vous perdez, chaque carte jouée rend #/# de la mise.
+Báo Sâm: trước lá đầu, bạn được hỏi trước, sau đó từng máy chỉ nhìn bài của mình mà quyết.|Annoncer Sam : avant la première carte, on vous demande d'abord, puis chaque bot décide en ne regardant que ses propres cartes.
+Người báo đi trước và phải ra hết bài mà không bị ai chặn.|L'annonceur joue en premier et doit poser toutes ses cartes sans jamais être battu.
+Chặn được một lần là ván kết thúc ngay, người chặn thắng và nhận như về nhất.|Il suffit d'être battu une fois pour que le tour s'arrête ; celui qui bat gagne et est payé comme premier.
+Bạn báo Sâm trọn lọt thì nhận x# mức đặt.|Si votre Sam réussit, vous recevez x# la mise.
+Báo hỏng mất cả mức đặt, không được hoàn.|S'il échoue, vous perdez toute la mise, sans aucun retour.
+Đây là trò đối kháng có kỹ năng nên tỉ lệ trả về tùy cách đánh.|C'est un jeu d'adresse contre des adversaires, le retour dépend donc de votre façon de jouer.
+Đo bằng máy chơi thử nhiều ván:|Mesuré par ordinateur sur de nombreux tours :
+Đánh đơn giản, chặn được là chặn: khoảng #%.|Jeu simple, en battant dès que possible : environ #%.
+Đánh và báo Sâm như máy: khoảng #%.|En jouant et en annonçant Sam comme les bots : environ #%.
+Người chơi giỏi nhất đo được: khoảng #%.|Le joueur le plus fort mesuré : environ #%.
+Về nhất nhận # chip, báo Sâm trọn lọt # chip.|Le premier reçoit # jetons, un Sam réussi # jetons.
+Thua thì mỗi lá đã ra được hoàn # chip.|Si vous perdez, chaque carte jouée rend # jetons.
+Báo Sâm|Annoncer Sam
+BÁO SÂM|SAM ANNONCÉ
+Không báo|Ne pas annoncer
+Báo Sâm: đi trước, ra hết bài mà không ai chặn được thì nhận x#, bị chặn là thua.|Annoncer Sam : jouez en premier et, si vous posez toutes vos cartes sans être battu, vous recevez x# ; si vous êtes battu, vous perdez.
+Không báo thì bạn vẫn đi trước.|Sans annonce, vous jouez quand même en premier.
+Không báo thì @ đi trước.|Sans annonce, @ joue en premier.
+Xem bài rồi chọn: báo Sâm hay không?|Regardez vos cartes, puis choisissez : annoncer Sam ou non ?
+Các nhà khác xét báo Sâm…|Les autres joueurs décident s'ils annoncent Sam…
+Về nhất #|Premier #
+Hoàn # chip cho # lá bạn đã ra.|# jetons rendus pour les # cartes que vous avez jouées.
+Bạn báo Sâm|Vous annoncez Sam
+Bạn không báo Sâm|Vous n'annoncez pas Sam
+Bạn báo Sâm thành công.|Votre Sam a réussi.
+@ báo Sâm|@ annonce Sam
+@ không báo Sâm|@ n'annonce pas Sam
+@ báo Sâm thành công|Le Sam de @ a réussi
+Bạn chặn được Sâm của @|Vous avez contré le Sam de @
+@ chặn được Sâm của bạn|@ a contré votre Sam
+@ chặn được Sâm của @|@ a contré le Sam de @
 `);

@@ -5,7 +5,7 @@ const PRIZES = [10, 20, 30, 50, 80, 100]; // nhu app.js (test so hai bang)
 const isObj = v => v !== null && typeof v === 'object' && !Array.isArray(v), dung = v => typeof v === 'boolean';
 // Cai dat trinh duyet duoc luu. Khong muc nao dinh toi chip, diem, ket qua hay thong ke
 const CAI = {
-  sound: dung, calm: dung, calmTay: dung, music: dung, txNan: dung, xdNan: dung, bcNan: dung,
+  sound: dung, calm: dung, calmTay: dung, music: dung, txNan: dung, xdNan: dung, bcNan: dung, chiaNhanh: dung,
   vol: v => typeof v === 'number' && v >= 0 && v <= 1,
   fav: v => Array.isArray(v) && v.length <= 100 && v.every(x => typeof x === 'string' && /^[\w-]{1,40}$/.test(x)),
   deo: v => isObj(v) && Object.values(v).every(x => typeof x === 'string' && x.length <= 40), // quantri.js luu() bo mon chua co
@@ -16,10 +16,11 @@ const BC_CON = ['bau', 'cua', 'tom', 'ca', 'ga', 'nai']; // nhu BC o games.js (t
 const lichSu = hop => (cu, v) => v.done === true && Object.keys(v).length === 2 && Array.isArray(v.ls) && v.ls.length <= 20 && v.ls.every(hop) && !dangGiu({ x: cu }) ? { done: true, ls: v.ls } : cu;
 // Phan chi de ve nam trong w.live: bang cau va cua cu cua ban cuoc, the cao da lat, la danh dau giu
 const VE = {
-  ...Object.fromEntries(['roulette', 'baccarat', 'longho'].map(tro => [tro, (cu, v) => v.done === true && !dangGiu({ x: cu }) && JSON.stringify(v).length < 3000 ? { done: true, hist: Array.isArray(v.hist) ? v.hist : [], last: isObj(v.last) ? v.last : null } : cu])),
+  ...Object.fromEntries(['roulette', 'baccarat', 'longho'].map(tro => [tro, (cu, v) => v.done === true && !dangGiu({ x: cu }) && JSON.stringify(v).length < 3000 ? { done: true, hist: Array.isArray(v.hist) ? v.hist : [], last: isObj(v.last) ? v.last : null, ...(tro === 'baccarat' && Array.isArray(v.la) && { la: v.la }) } : cu])),
   baucua: lichSu(x => Array.isArray(x) && x.length === 3 && x.every(k => BC_CON.includes(k))), // ba con cua mot van
   xocdia: lichSu(n => Number.isInteger(n) && n >= 0 && n <= 4), // so quan do cua mot van
   caothe: (cu, v) => cu && v.mo === true ? { ...cu, mo: true } : cu,
+  maubinh: (cu, v) => cu && !cu.done && Array.isArray(v.xep) && v.xep.length === 13 && new Set(v.xep).size === 13 && v.xep.every(i => Number.isInteger(i) && i >= 0 && i < 13) ? { ...cu, xep: v.xep } : cu,
   pokerdoi: (cu, v) => cu && !cu.done && Array.isArray(v.giu) && v.giu.length === 5 ? { ...cu, giu: v.giu.map(x => x ? 1 : 0) } : cu,
 };
 // Me ca do (g/luoi.js): ban la tru vi ngay, trung la cong vi ngay, nen chi vien con bay (air, nam trong bet) la chua xong.

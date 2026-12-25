@@ -32,6 +32,8 @@ Tắt game: bấm `Ctrl + C` trong cửa sổ đó.
 
 Vài trò mới ở sảnh:
 - **Liêng:** chọn mức, bấm **Chia bài**, xem ba lá của mình rồi chọn **Úp**, **Theo gà** (thêm 1 mức) hoặc **Tố** (thêm 3 mức). Bài cao nhất ăn gà.
+- **Sâm Lốc:** chia xong chọn **Báo Sâm** hoặc **Không báo**, rồi đánh như Tiến Lên (không xét chất). Báo Sâm mà bị chặn một lần là thua.
+- **Mậu Binh:** chạm hai lá để đổi chỗ hoặc kéo thả, xếp ba chi 3, 5, 5 lá từ yếu tới mạnh, rồi bấm **Chốt bài**. Bí thì bấm **Xếp gợi ý**.
 - **Vòng Quay Lộc:** chọn mức, bấm **Quay**.
 - **Lô Tô:** chọn tờ và mức, bấm mua rồi xem rút bi.
 - **Đua Thú:** chọn mức, chạm con thú muốn đặt (đặt được nhiều con), bấm **Đua**. Chạm đường đua để bỏ qua.
@@ -50,7 +52,22 @@ Vài trò mới ở sảnh:
 - **Tài khoản máy, Đổi thưởng, Quảng cáo:** quản lý máy chơi tự động, món đổi và quảng cáo.
 - **Báo cáo, Nghi vấn, Nhật ký:** đối chiếu sổ, dấu hiệu lạ, thao tác quản trị.
 - **Lỗi trang** (chỉ vai Chủ): lỗi trên máy người chơi, lỗi giống nhau gộp một dòng kèm số lần. Không ghi tên, ví hay địa chỉ mạng; 30 ngày không gặp lại thì tự xóa. Có người báo trò bị đứng thì xem ở đây trước.
-- **Bảo vệ:** xác thực hai lớp, đổi mật khẩu, vai trò từng quản trị, cảnh báo.
+- **Bảo vệ:** xác thực hai lớp, đổi mật khẩu, thêm quản trị, chọn vai trò cho từng người, cảnh báo.
+- **Phân quyền** (chỉ Chủ): tạo, sửa, xóa vai trò và tick quyền cho từng mục.
+
+### Phân quyền cho người giúp việc
+1. Mở **Phân quyền**, bấm **Tạo vai trò**, đặt tên (ví dụ "Chăm khách"). Có thể chép quyền từ một vai trò đang có.
+2. Tick quyền ở từng mục: **Xem** (chỉ đọc), **Sửa** (được thay đổi), **Duyệt** (được duyệt việc đang chờ, nếu mục đó có). Dưới mỗi ô có câu nói rõ được làm gì. Ghi lý do, bấm **Lưu vai trò**.
+3. Ở bảng **Ai giữ vai trò nào** ngay bên dưới, chọn vai trò cho từng tài khoản. Người đó làm theo quyền mới ngay, không cần đăng nhập lại.
+
+- Bốn vai trò có sẵn giữ quyền như trước. Sửa được quyền của Quản lý, Kế toán, Hỗ trợ; bấm **Về mặc định** để lấy lại như cũ. Vai trò Chủ luôn có mọi quyền.
+- Vai trò còn người giữ thì không xóa được: đổi vai trò của họ trước. Luôn phải còn ít nhất một Chủ. Nâng ai lên Chủ thì phải nhập lại mật khẩu của bạn.
+- Người không phải Chủ tạo sự kiện phải điền **Tổng số suất**, tạo món đổi chip phải điền **Tổng chip được phát**; phần đó tính vào hạn mức của họ. Chỉ Chủ được để trống (không giới hạn).
+- Một số việc không giao được cho ai, ví dụ đổi tỉ lệ trả, thêm quản trị, đầu tư mô phỏng, cấp máy, ép bài, lỗi trang. Danh sách ở cuối mục Phân quyền.
+- Mọi lần đổi đều ghi vào **Nhật ký**: ai đổi, trước và sau ra sao, lý do.
+
+### Người chơi quên mật khẩu
+Lúc đăng ký, trang hiện **mã khôi phục** đúng một lần. Quên mật khẩu thì bấm **Tính năng**, **Đăng nhập**, **Quên mật khẩu**, gõ mã và mật khẩu mới. Tài khoản có từ trước chưa có mã: đăng nhập, vào **Tính năng**, **Mật khẩu và tài khoản**, gõ lại mật khẩu rồi bấm **Tạo mã khôi phục**. Mất cả mật khẩu lẫn mã thì bản thật chưa có cách lấy lại, nên hãy nhắc người chơi cũ tạo mã.
 
 ## 5. Sao lưu
 Sao lưu tự động **đang tắt sẵn**. Muốn bật, thêm vào tệp `may-chu.env` (tạo cạnh `server.js`) rồi chạy lại máy chủ:
@@ -60,14 +77,48 @@ SAO_LUU_GIO=24
 # số bản tự động được giữ
 SAO_LUU_GIU=14
 ```
-Bản sao tên `tu-dong-...db` nằm trong `data\sao-luu`, mỗi bản được mở thử xong mới tính là đạt. Khi quá số bản, máy xóa bản `tu-dong-` cũ nhất; bản chép tay không bị đụng. Bản mới hỏng, ổ đĩa sắp đầy, hoặc bản cũ có nhiều dữ liệu hơn bản mới thì không xóa và báo ở mục **Bảo vệ**. Máy tắt thì không sao lưu; bật lại, quá hạn là chép ngay. Bản Dev không tự sao lưu.
+Bản sao tên `tu-dong-...db` nằm trong `data\sao-luu`, mỗi bản được mở thử xong mới tính là đạt. Khi quá số bản, máy xóa bản `tu-dong-` cũ nhất; bản chép tay không bị đụng. Bản mới hỏng, ổ đĩa sắp đầy, hoặc bản cũ có nhiều dữ liệu hơn bản mới thì không xóa và báo ở mục **Bảo vệ**. Máy tắt thì không sao lưu; bật lại, quá hạn là chép ngay.
 
+Chép tay một bản, lúc nào cũng được:
 ```
 node server.js --sao-luu
 ```
 Bản sao nằm trong `data\sao-luu`. Chép nó sang ổ khác hoặc USB. Thư mục `data` không lên GitHub, nên mất máy là mất dữ liệu nếu chưa chép.
 
 Thử xem bản sao có dùng được không: `node server.js --thu-khoi-phuc <tệp>`. Cất riêng tệp `data\khoa-bi-mat`: thiếu nó thì phải cài lại xác thực hai lớp.
+
+### Thử trên bản chép rồi mới bật
+Đã thử với dữ liệu giả (5.000 tài khoản, 411 MB) và đạt; chưa thử với dữ liệu thật. Mở một cửa sổ PowerShell **mới**, chạy lần lượt:
+```
+cd D:\Code\OMEGAVI
+node server.js --sao-luu
+mkdir D:\thu-sao-luu
+dir data\sao-luu\omegavi-*.db | sort Name | select -Last 1 | copy -Destination D:\thu-sao-luu\omegavi.db
+copy data\khoa-bi-mat D:\thu-sao-luu\
+$env:OMEGAVI_DATA="D:\thu-sao-luu"; $env:PORT="8124"; $env:SAO_LUU_GIO="24"
+node server.js
+```
+1. Dòng `[LIVE]` phải ghi `D:\thu-sao-luu`. Ghi `data` thì bấm `Ctrl + C` ngay và dừng lại.
+2. Chờ dòng `Đã sao lưu tự động: ...` (vài giây đến vài phút). Vào http://localhost:8124/admin.html: đèn **Sao lưu** ở **Tổng quan** phải xanh.
+3. Bấm `Ctrl + C`, thử bản vừa chép. Phải thấy "Tệp lành", "liền mạch" và đúng số người chơi:
+```
+node server.js --thu-khoi-phuc (dir D:\thu-sao-luu\sao-luu\tu-dong-*.db | sort Name | select -Last 1).FullName
+```
+4. **Đóng cửa sổ này**, rồi xóa thư mục `D:\thu-sao-luu` (trong đó có dữ liệu người chơi).
+
+**Bật thật:** thêm `SAO_LUU_GIO=24` vào `may-chu.env`, tắt máy chủ rồi chạy lại. Ổ đĩa cần trống ít nhất 16 lần cỡ tệp `data\omegavi.db`, thêm 200 MB; thiếu chỗ thì giảm `SAO_LUU_GIU`.
+
+**Tắt lại:** đổi thành `SAO_LUU_GIO=0` rồi chạy lại máy chủ. Các bản đã chép vẫn còn.
+
+**Lấy lại dữ liệu từ một bản sao:** tắt máy chủ, rồi chạy các lệnh dưới, thay `<tên bản sao>`. Dữ liệu đang có được cất sang một thư mục `data\cu-<ngày giờ>`, không bị xóa. Mọi thứ xảy ra sau lúc chép bản đó sẽ mất.
+```
+$cu="data\cu-$(Get-Date -Format yyyyMMdd-HHmmss)"
+mkdir $cu
+move data\omegavi.db* $cu
+copy data\sao-luu\<tên bản sao> data\omegavi.db
+node server.js
+```
+Muốn quay lại như trước: tắt máy chủ, xóa `data\omegavi.db*`, rồi chuyển các tệp `omegavi.db*` trong thư mục `data\cu-...` đó về lại `data`.
 
 ### Gửi cảnh báo ra ngoài (tắt sẵn)
 Mặc định cảnh báo chỉ hiện ở mục **Bảo vệ**. Muốn nhận cả trên điện thoại: tự tạo một webhook ở ứng dụng bạn dùng (Discord, Slack...), thêm `CANH_BAO_URL=https://...` vào `may-chu.env`, chạy `node server.js --thu-canh-bao` để gửi một tin thử, rồi chạy lại máy chủ. Tin gửi đi chỉ có loại cảnh báo, không có tên người, địa chỉ mạng hay số chip. Địa chỉ webhook coi như mật khẩu, đừng đưa lên GitHub. Máy chủ tắt hay sập thì không gửi được gì.
@@ -81,6 +132,8 @@ Muốn vào trang quản trị của bản Dev (http://localhost:8130/admin.html
 Mở http://localhost:8130/dev. Ở đây tạo tài khoản thử, cộng trừ chip, chọn sẵn kết quả ván kế. Dữ liệu thử nằm riêng, không đụng người chơi thật.
 
 Các việc đó cũng làm được bằng dòng lệnh, xem `node dev.js --help`.
+
+Bản Dev **tự sao lưu**: mỗi 24 giờ, giữ 5 bản trong `data\dev\sao-luu`, tách hẳn bản thật. Đổi trước khi chạy: `$env:DEV_SAO_LUU_GIO="6"` (số giờ, `"0"` là tắt), `$env:DEV_SAO_LUU_GIU="3"` (số bản).
 
 **Công bằng và bảo vệ người chơi (chỉ bản Dev).** Người chơi đăng nhập mở http://localhost:8130/toi ("Ván của tôi" ở sảnh):
 - Biên lai từng ván (30 ngày), tiền lấy từ sổ cái. Ván đã xong có nút "Kiểm lại": máy của người chơi tự tính lại số ngẫu nhiên từ hạt đã mở và so với cam kết công bố trước ván. Ván bị sắp sẵn hay ép bài ghi rõ "VÁN BỊ ÉP". Casino Live cũng có: cả bàn chung một cam kết mỗi ván, hạt khách là hạt của những người đặt gộp lại nên bạn chỉ kiểm được hạt của mình có trong đó, không loại trừ được việc máy chủ tự thêm hạt hay ngắt ván để chọn kết quả (trang `/toi` ghi rõ); tiền Live không ghi từng ván vào sổ cái. Ván khách chưa đăng nhập chưa có phần này.
@@ -104,6 +157,13 @@ Bàn bị ép hiện chữ **BÀN ĐANG ÉP BÀI**. Để cả hai cửa sổ hi
 ### Giới thiệu, hoa hồng và đầu tư mô phỏng (chỉ DEV, bằng chip)
 Chạy `node dev.js`. Thành viên: http://localhost:8130/gioithieu.html và http://localhost:8130/dautu.html. Quản trị (đăng nhập ở admin.html trước): **Giới thiệu** và **Đầu tư mô phỏng** ở thanh bên. Cách tính và mức đang đặt: `docs/gioi-thieu-da-cap.md`. Bản LIVE không có hai mục này.
 
+Hai trang quản trị này **chỉ Chủ** mở và sửa được. Chỉ là chip chơi, không nối với nạp, rút hay tiền thật.
+- **Đầu tư mô phỏng:** mỗi gói chỉnh được giá, lãi (-50% đến 100% giá gói), số kỳ, số suất; tắt hoặc xóa gói. Đổi gói chỉ áp cho hợp đồng mua sau, hợp đồng đang chạy giữ điều kiện lúc mua. Đầu trang ghi tổng chip các gói còn có thể sinh ra: chip lời do máy chủ tự tạo, **số suất** là mức chặn.
+- **Giới thiệu:** chỉnh tỉ lệ từng tầng F1 đến F5, cấp bậc, mốc thưởng, trần. Bản mới áp cho cả ngày hôm nay (kể cả phần đã cược từ sáng) và các ngày sau; ngày đã qua giữ mức của ngày đó. Riêng mốc thưởng doanh số tính theo cả tháng.
+- **Trước khi lưu:** bấm **Xem trước chi phí**. Lệnh làm sinh thêm nhiều chip phải có người thứ hai duyệt, cộng chung mức 10 triệu trong 24 giờ với sự kiện và mã khuyến mãi. Gói tính suất còn lại × chip lời; mỗi lần nâng hoa hồng tính trần hệ thống × 30 ngày.
+- **Báo "Tải lại trang":** có người vừa sửa trước bạn, hoặc trang đang mở là bản cũ. Tải lại rồi sửa lại.
+- **Nâng cấp từ bản trước:** gói đang bán được đặt 1.000 suất, gói đang tắt không còn suất nên muốn bán lại phải tăng số suất. Gói có thể sinh quá nhiều chip thì tự tắt và báo ở mục Bảo vệ.
+
 ### Mã khuyến mãi theo đại lý (chỉ DEV)
 
 - Trang quản trị, mục **Mã khuyến mãi đại lý**: tạo **bộ mã** (thưởng, lượt mỗi mã, số mã mỗi đại lý, tổng số mã, hạn), chọn cấp đại lý hoặc nêu tên đại lý được dùng; giao mã xuống cho đại lý hay người chơi; khóa mã, khóa quyền đại lý; xem báo cáo và nhật ký.
@@ -114,11 +174,12 @@ Báo cáo so kỳ và dự báo (chỉ DEV): trang quản trị, **Báo cáo**, 
 
 Chip đã phát và mức phát (chỉ DEV): trang quản trị, mục **Phát chip**. Thẻ **Mức phát** để bật/tắt, đặt mức, trần và hẹn giờ; thẻ **Thống kê và báo cáo** để xem và xuất CSV. Mức mặc định giữ như trước.
 
-### Quên mật khẩu, nhiều tài khoản, cấp máy (chỉ DEV)
-- Người chơi bấm **Quên mật khẩu?** ở sảnh: dùng mã khôi phục, hoặc gửi yêu cầu. Quản trị vai Chủ duyệt ở **Khôi phục mật khẩu**.
+### Yêu cầu lấy lại mật khẩu, nhiều tài khoản, cấp máy (chỉ DEV)
+- Người chơi mất mã khôi phục thì bấm **Quên mật khẩu?** ở sảnh để gửi yêu cầu. Quản trị vai Chủ duyệt ở **Khôi phục mật khẩu**.
 - **Nhiều tài khoản** (chỉ vai Chủ): xem dấu hiệu một người dùng nhiều tài khoản; khóa thưởng bằng tay.
 - **Cấp máy (DEV):** chọn độ mạnh 1 đến 5 cho máy ở Tiến Lên, Đếm Lá, Phỏm, Liêng.
-- Cộng dồn trong 24 giờ gần nhất từ 10 triệu chip hay điểm thì cần một quản trị thứ hai (Chủ hoặc Quản lý) duyệt. Tính theo cả người cộng lẫn người nhận, bên nào chạm mức cũng phải duyệt.
+- Cộng dồn trong 24 giờ gần nhất từ 10 triệu chip thì cần một quản trị thứ hai (Chủ hoặc Quản lý) duyệt. Tính theo cả người cộng lẫn người nhận, bên nào chạm mức cũng phải duyệt. 1 điểm tính là 10 chip, nên 1 triệu điểm là chạm mức.
+- Cả hệ thống cộng lại từ 50 triệu chip trong 24 giờ thì mọi lệnh cộng kế tiếp cũng cần người thứ hai. Xem đang dùng bao nhiêu, đổi hệ số điểm và ngưỡng này ở mục **Bảo vệ** (chỉ Chủ). Siết thì áp ngay; nới thì cần **một Chủ khác** duyệt, nên đừng siết quá tay khi chỉ có một Chủ.
 
 ## Trợ giúp và cửa hàng chip mô phỏng (chỉ DEV)
 Chạy `node dev.js`. Ở sảnh có hai nút: http://localhost:8130/cuahang.html (không thu tiền, không hỏi số thẻ) và http://localhost:8130/hotro.html. Quản trị: **Hỗ trợ** và **Cửa hàng (mô phỏng)** ở thanh bên. Muốn tập xử lý, vào Hỗ trợ bấm **Nạp 20 phiếu mẫu**. Bản nháp marketing ở `docs/marketing/` (chưa đăng). Bản LIVE không có các mục này.
@@ -156,6 +217,7 @@ OMEGAVI_DATA=/srv/omegavi/data
 | `HOST` | Bỏ trống: chỉ phần mềm trên cùng máy gọi được. Đây là cách nên dùng khi có proxy. `0.0.0.0` là mở thẳng ra mạng, không có HTTPS |
 | `PORT` | Cổng, mặc định 8123 |
 | `OMEGAVI_DATA` | Thư mục dữ liệu. Để ngoài thư mục mã, cập nhật mã không đụng dữ liệu |
+| `CAPTCHA_DANG_KY` | Mặc định `1`: hỏi mã trong hình lúc đăng ký, chỉ khi một mạng đã tạo 3 tài khoản trong 24 giờ hoặc cả trang có 30 tài khoản mới trong 10 phút. `0` là không bao giờ hỏi |
 | `TZ` | Múi giờ, để ngày mới bắt đầu đúng 0 giờ. Máy không chạy theo giờ Việt Nam thì lúc mở có dòng CẢNH BÁO |
 
 Các bước:

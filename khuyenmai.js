@@ -107,11 +107,11 @@ function gan({ store, Err, player, admin, getPlayer, reason, cfg, them, qt, bao,
     return Math.max(0, Math.min(chua - Math.max(b.tinh, dung), chua - qua - dung));
   };
   store.tx(() => {
-    const cu = q("SELECT * FROM km_bo WHERE bat = 1 AND (den = '' OR den >= ?)").all(ngayCua(Date.now())).map(b => ({ b, n: conLuot(b) * giaLuot(b) })).sort((x, y) => y.n - x.n);
+    const cu = q("SELECT * FROM km_bo WHERE bat = 1 AND (den = '' OR den >= ?)").all(ngayCua(Date.now())).map(b => { const so = conLuot(b) * giaLuot(b); return { b, so, n: so * (b.reward === 'chip' ? 1 : qt.phat.heSoDiem?.() ?? 1) }; }).sort((x, y) => y.n - x.n); // n: quy ra chip nhu phongthu.js
     let tong = cu.reduce((s, x) => s + x.n, 0);
-    for (const { b, n } of cu) {
+    for (const { b, so, n } of cu) {
       if (tong < canDuyet) break;
-      const nd = `Bộ #${b.id} "${b.ten}" có từ trước, còn có thể phát ${vi(n)} ${b.reward === 'chip' ? 'chip' : 'điểm'} mà chưa ai duyệt${n < canDuyet ? `, cộng các bộ cũ khác là ${vi(tong)},` : ''} nên đã tạm tắt. Bật lại ở trang Mã khuyến mãi thì phải có người thứ hai duyệt.`;
+      const nd = `Bộ #${b.id} "${b.ten}" có từ trước, còn có thể phát ${vi(so)} ${b.reward === 'chip' ? 'chip' : `điểm (tính là ${vi(n)} chip)`} mà chưa ai duyệt${n < canDuyet ? `, cộng các bộ cũ khác là ${vi(tong)},` : ''} nên đã tạm tắt. Bật lại ở trang Mã khuyến mãi thì phải có người thứ hai duyệt.`;
       q('UPDATE km_bo SET bat = 0 WHERE id = ?').run(b.id); nk('qt', '(máy chủ)', 'Tạm tắt bộ mã', b.id, null, nd); audit('(máy chủ)', 'Tạm tắt bộ mã khuyến mãi', nd); bao(`km_cu:${b.id}`, true, nd); tong -= n;
     }
   });
@@ -240,7 +240,7 @@ function gan({ store, Err, player, admin, getPlayer, reason, cfg, them, qt, bao,
       nk('qt', c.admin.name, cu ? 'Sửa bộ mã' : 'Tạo bộ mã', id, null, JSON.stringify(o)); audit(c.admin.name, cu ? 'Sửa bộ mã khuyến mãi' : 'Tạo bộ mã khuyến mãi', `#${id} ${o.ten}: ${JSON.stringify(o)}`);
       // Dang tat thi chua ai tao hay doi duoc: tinh luc bat. Ha roi nang lai trong muc da tinh thi khong tinh them
       const b = dongBo(id), chua = sucChua(b), them = b.bat ? Math.max(0, chua - b.tinh) * giaLuot(b) : 0; if (b.bat && chua > b.tinh) q('UPDATE km_bo SET tinh = ? WHERE id = ?').run(chua, id);
-      return { id, them };
+      return { id, them, laDiem: b.reward !== 'chip' };
     }), ...lenhKm(c => { const b = c.body.bo; return `${b.id != null ? 'Sửa' : 'Tạo'} bộ mã khuyến mãi "${b.ten.trim()}": ${vi(b.amount)} ${DV[b.reward]} × ${vi(b.luot)} lượt × ${vi(b.tong)} mã, phần tăng thêm`; }) },
     'POST /api/admin/km/tao': { ...admin(c => {
       const b = bo(c.body.bo), { so, luot, han = '', chu = '', nhan = '' } = c.body;
@@ -249,7 +249,7 @@ function gan({ store, Err, player, admin, getPlayer, reason, cfg, them, qt, bao,
       const truoc = Math.max(b.tinh, luotMa(b.id)), ds = taoMa(b, { so, luot, han, chu: dl, nhan: ai }), them = Math.max(0, luotMa(b.id) - truoc) * giaLuot(b); // chi bo chua tinh (co tu truoc, hay dang tat) moi con phan them
       if (them) q('UPDATE km_bo SET tinh = ? WHERE id = ?').run(luotMa(b.id), b.id);
       nk('qt', c.admin.name, 'Tạo mã', b.id, null, `${ds.length} mã${dl == null ? '' : `, giao đại lý #${dl}`}${ai == null ? '' : `, cho #${ai}`}: ${ds.join(' ')}`); audit(c.admin.name, 'Tạo mã khuyến mãi', `${b.ten}: ${ds.length} mã`);
-      return { ds, them };
+      return { ds, them, laDiem: b.reward !== 'chip' };
     }), ...lenhKm(c => { const b = bo(c.body.bo); return `Tạo ${vi(c.body.so)} mã trong bộ "${b.ten}", mỗi mã ${vi(c.body.luot)} lượt × ${vi(b.amount)} ${DV[b.reward]}`; }) },
     'GET /api/admin/km/ma': admin(c => {
       const dk = [], ts = [], v = (c.query.get('q') || '').trim(), t = Math.max(0, Math.min(1e6, parseInt(c.query.get('trang')) || 0));

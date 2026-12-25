@@ -105,16 +105,16 @@ Cóc ngậm tiền|銭ガエル
 Hồ lô ngọc|翡翠のひょうたん
 Tiền cổ|古銭
 Quạt trầm|白檀の扇
-Thần Tài|財神
+Hũ vàng|黄金の壺
 # đường trúng|当たりライン # 本
 Chưa trúng|はずれ
-# Thần Tài|財神 # 個
+# Hũ vàng|黄金の壺 # 個
 # Thỏi vàng|金塊 # 個
 # Cóc ngậm tiền|銭ガエル # 匹
 # Hồ lô ngọc|翡翠のひょうたん # 個
 # Tiền cổ|古銭 # 枚
 # Quạt trầm|白檀の扇 # 本
-Tượng Thần Tài thay được mọi hình, đường có Thần Tài thay hình được nhân đôi.|財神はどの絵柄の代わりにもなり、財神で完成したラインは2倍払いです。
+Hũ vàng thay được mọi hình, đường có Hũ vàng thay hình được nhân đôi.|黄金の壺はどの絵柄の代わりにもなり、黄金の壺で完成したラインは2倍払いです。
 # cách trúng|#通りの当たり方
 Ngọc bích|翡翠の円盤
 Trống đồng|銅鼓
@@ -141,7 +141,7 @@ Số ván|ラウンド
 Thưởng|報酬
 Chưa đủ ván|プレイを続ける
 Chưa đủ điều kiện|まだ条件を満たしていません
-Hết suất|すべて受取済み
+Hết suất|受付終了
 Tham gia|参加
 Bắt đầu #/#/#|#/#/# 開始
 Bắt đầu #/#/# #:#|#/#/# #:# 開始
@@ -439,6 +439,10 @@ Rút thêm|ヒット
 Dừng|スタンド
 Dừng (#)|やめる(#)
 Chia bài|配る
+Chia nhanh|高速配り
+Tổng cược:|合計ベット：
+Tổng thắng:|合計配当：
+Bỏ qua màn chào|オープニングをスキップ
 Chia bài (#)|配る(#)
 Chia (#)|配る(#)
 Gần # hơn thì thắng, quá # là thua.|# に近い方の勝ち、# を超えると負け。
@@ -490,7 +494,7 @@ Tứ quý|フォーカード
 Cù lũ|フルハウス
 Thùng|フラッシュ
 Sảnh|ストレート
-Ba lá|3つ揃い
+Ba lá|スリーカード
 Hai đôi|ツーペア
 Đôi J trở lên|J以上のペア
 Không có bộ|役なし
@@ -585,6 +589,38 @@ Con|プレイヤー
 Cái|バンカー
 Hòa|引き分け
 ăn #:#|#:# 払い
+Con đôi|プレイヤーペア
+Cái đôi|バンカーペア
+Đôi hoàn hảo|パーフェクトペア
+Một bên đôi|どちらかのペア
+Cửa phụ xét theo lá bài, kể cả khi Hòa.|サイドベットはタイでもカードで判定します。
+Đôi là hai lá đầu của một bên cùng bậc.|ペアは一方の最初の2枚が同じランクのことです。
+Con đôi, Cái đôi xét riêng từng bên, Một bên đôi là Con hoặc Cái có đôi.|プレイヤーペアとバンカーペアは片側ずつ判定し、どちらかのペアはプレイヤーかバンカーにペアがあれば勝ちです。
+Đôi hoàn hảo là đôi cùng chất ở Con hoặc Cái, trả một lần dù cả hai bên đều có.|パーフェクトペアはプレイヤーかバンカーの同じスートのペアで、両側にあっても支払いは1回です。
+Tài là cả ván dùng # hoặc # lá, Xỉu là đúng # lá.|大は合計#枚か#枚、小はちょうど#枚のラウンドです。
+Tiền thắng cửa phụ làm tròn xuống.|サイドベットの配当は切り捨てです。
+Hệ số cửa phụ|サイドベット配当
+Con đôi ăn #:#|プレイヤーペア #:# 払い
+Con đôi nhận x#|プレイヤーペア x# 払い
+Con đôi #%|プレイヤーペア #%
+Cái đôi ăn #:#|バンカーペア #:# 払い
+Cái đôi nhận x#|バンカーペア x# 払い
+Cái đôi #%|バンカーペア #%
+Đôi hoàn hảo ăn #:#|パーフェクトペア #:# 払い
+Đôi hoàn hảo nhận x#|パーフェクトペア x# 払い
+Đôi hoàn hảo #%|パーフェクトペア #%
+Một bên đôi ăn #:#|どちらかのペア #:# 払い
+Một bên đôi nhận x#|どちらかのペア x# 払い
+Một bên đôi #%|どちらかのペア #%
+Tài ăn #:#|大 #:# 払い
+Tài nhận x#|大 x# 払い
+Tài #%|大 #%
+Xỉu ăn #:#|小 #:# 払い
+Xỉu nhận x#|小 x# 払い
+Xỉu #%|小 #%
+Xỉu ăn #:#.|小 #:# 払い。
+Xỉu nhận x#.|小 x# 払い。
+Xỉu #%.|小 #%。
 Hòa #|引き分け #
 Con #|プレイヤー #
 Cái #|バンカー #
@@ -726,6 +762,13 @@ Băng|フリーズ
 Bom|ボム
 Mồi|エサ
 Cẩm nang|ガイド
+Bảng cá|魚一覧
+Đặc biệt|スペシャル
+Chọn súng|大砲を選ぶ
+Thép Xanh|ブルースチール
+Lục Bảo|エメラルド
+Hoàng Kim|ロイヤルゴールド
+Hỏa Long|ファイアドラゴン
 Trùm|ボス
 Cá lớn|大型魚
 Cá vừa|中型魚
@@ -837,14 +880,55 @@ Mật khẩu và tài khoản|パスワードとアカウント
 Mật khẩu hiện tại|現在のパスワード
 Mật khẩu mới|新しいパスワード
 Đổi mật khẩu|パスワードを変更
-Đổi xong, các máy khác sẽ bị đăng xuất.|他の端末はログアウトされます。
 Đã đổi mật khẩu.|パスワードを変更しました。
 Gõ mật khẩu để xóa tài khoản|アカウントを削除するにはパスワードを入力
 Xóa là mất hết chip, điểm và tiến độ, không lấy lại được.|チップ・ポイント・進行状況はすべて失われ、元に戻せません。
 Xóa tài khoản|アカウントを削除
 Đã xóa tài khoản.|アカウントを削除しました。
 Tên từ # ký tự, mật khẩu từ # ký tự.|名前は # 文字以上。パスワードは # 文字以上。
-Hãy nhớ mật khẩu: chưa có cách lấy lại.|パスワードは忘れないでください。まだ再発行できません。
+Mã khôi phục của bạn|復旧コード
+Chỉ hiện một lần này.|表示されるのは今回だけです。
+Chép ra giấy và cất kỹ: quên mật khẩu thì dùng mã này để đặt lại.|紙に書いて大切に保管してください。パスワードを忘れたときは、このコードで再設定できます。
+Đừng gửi cho ai.|誰にも送らないでください。
+Lỡ mất mã thì tạo mã khác ở Tính năng, mục Mật khẩu và tài khoản.|コードをなくしたら、メニューの「パスワードとアカウント」で別のコードを作成してください。
+Chép mã|コードをコピー
+Tôi đã cất mã|コードを保管しました
+Máy này không cho chép tự động.|この端末では自動コピーができません。
+Mã đã được bôi đen, bạn tự chép nhé.|コードを選択してあるので、ご自分でコピーしてください。
+Lấy lại mật khẩu|パスワードの再設定
+Mã khôi phục|復旧コード
+Đổi xong thì mọi máy đang đăng nhập bị thoát và bạn nhận một mã khôi phục mới.|変更すると、ログイン中のすべての端末がログアウトされ、新しい復旧コードが発行されます。
+Mất cả mật khẩu lẫn mã khôi phục thì hiện chưa có cách lấy lại tài khoản.|パスワードと復旧コードを両方なくすと、現在アカウントを取り戻す方法はありません。
+Đặt mật khẩu mới|新しいパスワードを設定
+Quay lại đăng nhập|ログインに戻る
+Không nhìn được hình|画像が見えない
+Tạo xong sẽ hiện mã khôi phục đúng một lần: chép lại, quên mật khẩu thì dùng mã đó.|登録後に復旧コードが一度だけ表示されます。書き留めて、パスワードを忘れたときに使ってください。
+Quên mật khẩu|パスワードを忘れた
+Gõ mật khẩu để tạo mã khôi phục|復旧コードを作るにはパスワードを入力
+Mã khôi phục dùng để đặt lại mật khẩu khi quên.|復旧コードは、パスワードを忘れたときの再設定に使います。
+Tạo mã khôi phục|復旧コードを作成
+Mất kết nối nên chưa biết đã đổi xong chưa.|接続が切れたため、変更が完了したか確認できません。
+Thử đăng nhập bằng mật khẩu mới trước.|まず新しいパスワードでログインしてみてください。
+Đăng nhập bằng mật khẩu mới nhé.|新しいパスワードでログインしてください。
+Bạn không cần nhập mã.|コードの入力は不要です。
+Đợi # giây rồi bấm Tạo tài khoản, máy sẽ báo khi xong.|# 秒待ってから「アカウント作成」を押してください。時間になったらお知らせします。
+Đã đợi xong.|待ち時間が終わりました。
+Bấm Tạo tài khoản nhé.|「アカウント作成」を押してください。
+Bạn đã có mã khôi phục.|復旧コードはすでにあります。
+Tạo mã mới thì mã cũ hết hiệu lực.|新しいコードを作ると、古いコードは使えなくなります。
+Bạn chưa có mã khôi phục dùng được.|使える復旧コードがありません。
+Đổi mật khẩu thì mã cũ cũng hết hiệu lực.|パスワードを変更したときも、古いコードは使えなくなります。
+Hãy tạo mã rồi cất kỹ.|コードを作成して大切に保管してください。
+Đang có nhiều tài khoản mới được tạo nên cần thêm một bước.|新しいアカウントの作成が集中しているため、もう一つ手順が必要です。
+Nhập mã trong hình rồi bấm lại.|画像のコードを入力して、もう一度押してください。
+Lượt đợi đã hết hạn.|待ち時間の有効期限が切れました。
+Nhập mã trong hình, hoặc đợi lại từ đầu.|画像のコードを入力するか、最初から待ち直してください。
+Chưa đợi đủ thời gian.|待ち時間がまだ足りません。
+Đợi thêm một chút rồi bấm lại.|もう少し待ってから、もう一度押してください。
+Cách đợi này đang hết lượt.|この待つ方法は、今は回数の上限に達しています。
+Thử lại sau, nhờ người khác đọc giúp mã, hoặc liên hệ theo mục # của Điều khoản sử dụng.|後でもう一度試すか、誰かにコードを読んでもらうか、利用規約の第 # 項に従ってご連絡ください。
+Không đặt lại được.|再設定できませんでした。
+Kiểm tra tên và mã khôi phục.|名前と復旧コードを確認してください。
 Chuyển tiến độ khách sang tài khoản này|ゲストの進行状況をこのアカウントに移す
 Tiến độ khách vẫn giữ trên máy này, đăng xuất là thấy lại.|ゲストの進行状況はこの端末に残ります。ログアウトすると再び表示されます。
 Tạo tài khoản|アカウント作成
@@ -952,7 +1036,7 @@ Quân Q gỗ|木の Q
 Ủng da|革のブーツ
 Nồi đậu|豆の鍋
 Ngựa gỗ|木馬
-Cảnh trưởng Gấu Mèo|アライグマ保安官
+Cặp súng lục|二丁拳銃
 Huy hiệu x#|x# バッジ
 Tem thư|切手の手紙
 Tem thư (ô bất kỳ)|切手の手紙(どこでも)
@@ -961,7 +1045,7 @@ Tem thư (ô bất kỳ)|切手の手紙(どこでも)
 Cuốc|つるはし
 Xe goòng|トロッコ
 Mũ đèn|ライト付きヘルメット
-Chuột chũi|モグラ
+Bó thuốc nổ|ダイナマイトの束
 Cuốc bạc|銀のつるはし
 Cục vàng|金塊
 Quạt lụa|絹の扇
@@ -1143,7 +1227,7 @@ Măng cụt|マンゴスチン
 Thanh long|ドラゴンフルーツ
 Xoài chín|完熟マンゴー
 Dưa hấu|スイカ
-Ong vàng|金のミツバチ
+Hũ mật vàng|金のハチミツ壺
 thay mọi trái|どの果物の代わりにもなる
 Hệ số theo lần nổ|消去ごとの倍率
 Đủ # trái trên một dây là nổ|# 個の果物が1ラインで消える
@@ -1153,7 +1237,7 @@ Nổ # lần, nhận #.|# 回消去、# 獲得。
 Chip nhận cho một dây ở mức đặt #, với # · # · # trái liền nhau, chưa nhân hệ số.|賭け金 # のときの1ラインのチップ(# · # · # 個連続、倍率適用前)。
 # dây cố định, tính từ cột ngoài cùng bên trái.|固定 # ライン、左端の列から数えます。
 Mỗi dây trả một lần, các dây cộng dồn.|各ラインは1回支払い、ラインは合算します。
-Ong vàng chỉ ra ở cột #, #, #.|金のミツバチは #、#、# 列目のみ出現します。
+Hũ mật vàng chỉ ra ở cột #, #, #.|金のハチミツ壺は #、#、# 列目のみ出現します。
 Trái trúng nổ, trái phía trên rơi xuống và trái mới lấp chỗ trống.|当たり果物は消え、上が落ちて新しい果物が埋めます。
 Hết dây trúng thì xong ván.|当たりラインがなくなると終了です。
 Hệ số theo từng lần nổ liên tiếp: x#, x#, x#, x#, x#, sau đó giữ x#.|連続消去の倍率:x#、x#、x#、x#、x#、以降は x#。
@@ -1233,8 +1317,8 @@ Lên Kim Cương|ダイヤモンド昇格まで
 Tầng # (F#)|第#層（F#）
 F# hoạt động|アクティブF#
 Doanh số nhóm|グループ売上
-cần # F# hoạt động (còn thiếu #) và doanh số nhóm # (còn thiếu #).|アクティブF#が#人（あと#人）とグループ売上#（あと#）が必要です。
-F# hoạt động là F# cược hợp lệ từ # chip.|アクティブF#とは有効ベットが#チップ以上のF#です。
+cần # F# hoạt động (còn thiếu #) và doanh số nhóm # (còn thiếu #).|#人のアクティブF#（あと#人）とグループ売上#（あと#）が必要です。
+F# hoạt động là F# cược hợp lệ từ # chip.|アクティブF#とは、F#のうち有効ベットが#チップ以上の人です。
 Bạn đang ở cấp cao nhất.|最高ランクです。
 Cược hợp lệ # ngày|#日間の有効ベット
 Chưa có ai nhập mã của bạn.|まだ誰もあなたのコードを使っていません。
@@ -1330,14 +1414,14 @@ Còn thiếu # F# hoạt động|あと#人のアクティブF#が必要
 Còn thiếu # doanh số nhóm|あとチーム売上#が必要
 Đã đủ điều kiện|条件達成
 Điều kiện|条件
-Từ # F# hoạt động|アクティブF#が#人以上
+Từ # F# hoạt động|#人以上のアクティブF#
 Doanh số nhóm từ #|チーム売上#以上
 Không cần điều kiện|条件なし
 Quyền lợi|特典
 Hoa hồng trên cược|ベットのコミッション
 Hoa hồng trên chip quà|贈呈チップのコミッション
 Không có hoa hồng trên cược|ベットのコミッションなし
-Thưởng quản lý #% hoa hồng của F#|管理ボーナス：F#コミッションの#%
+Thưởng quản lý #% hoa hồng của F#|管理ボーナス：#%（F#コミッションに対して）
 F# hoạt động là F# cược hợp lệ từ # chip trong # ngày.|アクティブF#とは、F#のうち有効ベットが#チップ以上（#日間）の人です。
 Lên cấp ngay khi đủ. Không còn đủ thì được giữ # ngày rồi xuống một bậc.|条件を満たすとすぐ昇格します。満たさなくなると#日間維持した後、1段階下がります。
 Thưởng doanh số F# trong tháng, cấp nào cũng được|月間F#売上ボーナス（全ランク対象）
@@ -1600,6 +1684,9 @@ Máy nghĩ nước bị gián đoạn. Ván vẫn giữ nguyên, thử lại sau
 Đang có quá nhiều ván cùng lúc. Đợi vài giây rồi thử lại.|同時に行われているゲームが多すぎます。数秒待ってからお試しください。
 Máy đang nghĩ nước, đợi một chút.|CPUが考え中です。少しお待ちください。
 Máy chủ đang tắt.|サーバーを停止しています。
+Không cần mã trong hình nữa. Bấm Tạo tài khoản nhé.|画像のコードは不要になりました。「アカウント作成」を押してください。
+Đổi xong, các máy khác sẽ bị đăng xuất và mã khôi phục cũ hết hiệu lực.|変更すると、ほかの端末はログアウトされ、古い復旧コードは無効になります。
+Đã đổi mật khẩu nên mã khôi phục cũ hết hiệu lực. Bấm Tạo mã khôi phục để lấy mã mới.|パスワードを変更したため、古い復旧コードは無効です。「復旧コードを作成」を押して新しいコードを取得してください。
 Máy|CPU
 Máy #|CPU#
 Máy # +#|CPU# +#
@@ -1786,7 +1873,10 @@ Bắn|発射
 Số dư đã tới mức dừng, tự bắn đã tắt|残高が停止ラインに達したため、自動射撃をオフにしました
 : chọn số viên (mặc định #) và mức số dư để dừng, mỗi viên vẫn trừ chip như thường.|:発射数(初期値 #)と停止する残高を選びます。1発ごとに通常どおりチップがかかります。
 Xem ngay|今すぐ見る
-Tạo xong sẽ hiện mã khôi phục một lần: chép lại để dùng khi quên mật khẩu.|登録後に復旧コードが一度だけ表示されます。パスワードを忘れたときのために書き留めてください。
+Mất mã khôi phục: gửi yêu cầu hỗ trợ|復旧コードをなくした場合：サポートに申請する
+Tài khoản đang tạm khóa vì có người báo bị chiếm.|乗っ取られたという報告があったため、このアカウントは一時的にロックされています。
+Vào trang Quên mật khẩu: dùng mã phiếu để đặt mật khẩu mới.|「パスワードを忘れた」ページを開き、受付コードで新しいパスワードを設定してください。
+Nếu bạn không báo việc này, gửi yêu cầu hỗ trợ ở đó ngay.|報告したのがあなたでない場合は、すぐにそこからサポートに申請してください。
 Đua Thú|猛獣レース
 Báo Đốm|斑点ヒョウ
 Ngựa Ô|黒馬
@@ -2327,7 +2417,6 @@ Bạn đã có món này rồi.|このアイテムはすでに持っています
 Món này đã phát hết mức.|このアイテムは配布上限に達しました。
 Bạn còn chip ở bàn Casino Live.|Casino Live のテーブルにチップが残っています。
 Mang chip về ví rồi xóa.|チップをウォレットに戻してから削除してください。
-Mật khẩu không đúng.|パスワードが違います。
 Nhập tên tài khoản.|アカウント名を入力してください。
 Tạm ngừng nhận cược để đối chiếu sổ chip.|チップ台帳の照合のためベットを一時停止中です。
 Ván đang dở vẫn chơi nốt được.|進行中のゲームは最後まで遊べます。
@@ -2345,4 +2434,89 @@ Phần kiểm lại không loại trừ được việc đó.|再検証ではそ
 Đã mở hạt: kiểm được một phần|シード公開済み：一部検証できます
 Quá nhiều hạt trong một ván.|1ゲームのシードが多すぎます。
 Đợi ván sau.|次のゲームをお待ちください。
+Đây là trò chơi: chip trả về do máy chủ tạo ra theo bảng có sẵn, không có kinh doanh hay sinh lời nào đứng sau.|これはゲームです。払い戻されるチップは、決められた表に従ってサーバーが作り出すものです。背後に事業や収益はありません。
+Ngoài đời không có khoản đầu tư nào chắc chắn lời. Ai hứa như vậy thì nên coi là lừa đảo.|現実には、必ず儲かる投資は存在しません。それを約束する人は詐欺だと考えてください。
+Nhiều hơn giá # chip chơi|価格より多いゲーム用チップ: #
+Ít hơn giá # chip chơi|価格より少ないゲーム用チップ: #
+Bằng đúng giá gói|パック価格と同額
+Gói này vừa đổi điều kiện. Xem lại rồi hãy đăng ký.|このパックの条件が変更されました。もう一度確認してから申し込んでください。
+Trang đang mở là bản cũ. Tải lại trang rồi đăng ký lại.|開いているページは古い版です。再読み込みしてから、もう一度申し込んでください。
+Hoa hồng chỉ là chip chơi, không đổi ra tiền.|コミッションはゲーム用チップのみで、現金には換えられません。
+Mậu Binh|チャイニーズポーカー
+Chi đầu|フロント
+Chi giữa|ミドル
+Chi cuối|バック
+Ăn chi|勝ち
+Thua|負け
+Mậu thầu|ハイカード
+Đôi|ワンペア
+Binh lủng: chi giữa mạnh hơn chi cuối.|ファウル：ミドルがバックより強いです。
+Binh lủng: chi đầu mạnh hơn chi giữa.|ファウル：フロントがミドルより強いです。
+Đổi lại rồi mới chốt được|カードを入れ替えると確定できます
+Xếp xong thì bấm Chốt bài|並べ終えたら「確定」を押してください
+Xếp gợi ý|おすすめ配置
+Chốt bài|確定
+Ăn # chi|# ハンド勝ち
+Bạn ăn # chi.|# ハンドで勝ちました。
+Nhà cái ăn cả ba chi.|親が3ハンドすべてに勝ちました。
+Bạn và nhà cái mỗi bên # lá, xếp thành chi đầu # lá, chi giữa # lá, chi cuối # lá.|あなたと親に # 枚ずつ配り、フロント # 枚、ミドル # 枚、バック # 枚に分けて並べます。
+Chạm hai lá để đổi chỗ, hoặc kéo lá này thả lên lá kia.|2枚をタップすると入れ替わります。カードを別のカードへドラッグしても入れ替えられます。
+Chi cuối không được yếu hơn chi giữa, chi giữa không được yếu hơn chi đầu.|バックはミドルより弱くできず、ミドルはフロントより弱くできません。
+Xếp sai là binh lủng: trò báo ngay và không cho chốt.|順序が違うとファウルです。すぐに表示され、確定できません。
+So từng chi với nhà cái, bằng nhau thì nhà cái ăn chi đó.|ハンドごとに親と比べ、同じ強さならそのハンドは親の勝ちです。
+Hệ số là số chip nhận lại, gồm cả tiền đặt, làm tròn xuống.|倍率は賭け金を含む払い戻し総額で、端数は切り捨てです。
+Không ăn chi nào thì mất tiền đặt.|1つも勝てなければ賭け金を失います。
+Từ nhỏ tới lớn: mậu thầu, đôi, hai đôi, ba lá, sảnh, thùng, cù lũ, tứ quý, thùng phá sảnh.|弱い順に、ハイカード、ワンペア、ツーペア、スリーカード、ストレート、フラッシュ、フルハウス、フォーカード、ストレートフラッシュ。
+Cùng loại thì so lá từ to xuống, không so chất.|同じ役なら高いカードから順に比べ、マークは比べません。
+A # # # # là sảnh nhỏ nhất.|A # # # # は最も弱いストレートです。
+Không có thắng trắng.|即勝ちはありません。
+Nhà cái chỉ nhìn bài của nó và luôn xếp theo một luật cố định, giống hệt nút Xếp gợi ý: chấm điểm từng chi theo bảng có sẵn, lấy cách xếp có tổng điểm cao nhất.|親は自分のカードだけを見て、常に決まったルールで並べます。「おすすめ配置」ボタンとまったく同じで、決まった表でハンドごとに点数をつけ、合計が最も高い並べ方を選びます。
+Đo bằng máy: xếp theo gợi ý thu về khoảng #%, xếp giỏi nhất khoảng #% tổng đặt.|コンピューター計測：おすすめどおりなら賭け総額の約 #%、最善のプレイなら約 #% が戻ります。
+Sâm Lốc|サムロック
+SÂM LỐC|サムロック
+SÂM!|サム!
+Mười lá|10枚
+Mỗi nhà # lá.|各プレイヤーに # 枚ずつ配ります。
+Không xét chất: cùng bậc thì không chặn được nhau.|スートは関係ありません。同じランクのカードでは上回れません。
+Bộ: rác, đôi, ba, tứ quý, sảnh từ # lá (không chứa #).|役:シングル、ペア、スリーカード、フォーカード、# 枚以上のストレート(# は含めません)。
+Không có đôi thông.|連続ペアはありません。
+Chặn bằng bộ cùng loại, cùng số lá, bậc cao hơn.|同じ種類・同じ枚数で、より高いランクの役を出して上回ります。
+Người đi trước rút ngẫu nhiên mỗi ván.|先手は毎回ランダムに決まります。
+Chặt heo: tứ quý chặt # heo hoặc đôi heo.|2切り:フォーカードは # 1枚か2のペアを切れます。
+Chặt chỉ giành lượt, không phạt thêm chip.|切っても手番を取るだけで、追加のチップ罰はありません。
+Được về bằng heo, không phạt thối.|2で上がってもペナルティはありません。
+Tới trắng, thắng ngay: tứ quý heo, sảnh mười lá liền nhau, năm đôi.|配牌勝ち(即勝利):2が4枚、10枚すべてのストレート、ペア5組。
+Về nhất nhận x# mức đặt, tính cả vốn.|1着は賭け金の x# を受け取ります(元手込み)。
+Thua thì mỗi lá bạn đã ra được hoàn #/# mức đặt.|負けた場合、出したカード1枚につき賭け金の #/# が戻ります。
+Báo Sâm: trước lá đầu, bạn được hỏi trước, sau đó từng máy chỉ nhìn bài của mình mà quyết.|サム宣言:最初の1枚を出す前に、まずあなたに確認し、その後各CPUが自分の手札だけを見て決めます。
+Người báo đi trước và phải ra hết bài mà không bị ai chặn.|宣言者は先手となり、一度も上回られずに全カードを出し切る必要があります。
+Chặn được một lần là ván kết thúc ngay, người chặn thắng và nhận như về nhất.|一度でも上回られるとすぐに終了し、阻止した人の勝ちで1着と同じ配当を受けます。
+Bạn báo Sâm trọn lọt thì nhận x# mức đặt.|あなたのサム宣言が最後まで成功すれば、賭け金の x# を受け取ります。
+Báo hỏng mất cả mức đặt, không được hoàn.|失敗すると賭け金をすべて失い、返金はありません。
+Đây là trò đối kháng có kỹ năng nên tỉ lệ trả về tùy cách đánh.|これは相手と競う実力ゲームなので、還元率は打ち方によって変わります。
+Đo bằng máy chơi thử nhiều ván:|コンピューターで多数の対戦を行って測定:
+Đánh đơn giản, chặn được là chặn: khoảng #%.|単純な打ち方(上回れるなら必ず出す):約 #%。
+Đánh và báo Sâm như máy: khoảng #%.|CPUと同じように打ち、サム宣言する:約 #%。
+Người chơi giỏi nhất đo được: khoảng #%.|測定できた最強のプレイヤー:約 #%。
+Về nhất nhận # chip, báo Sâm trọn lọt # chip.|1着は # チップ、サム宣言の成功は # チップです。
+Thua thì mỗi lá đã ra được hoàn # chip.|負けた場合、出したカード1枚につき # チップが戻ります。
+Báo Sâm|サム宣言
+BÁO SÂM|サム宣言中
+Không báo|宣言しない
+Báo Sâm: đi trước, ra hết bài mà không ai chặn được thì nhận x#, bị chặn là thua.|サム宣言:先手となり、一度も上回られずに出し切れば x# を獲得、上回られると負けです。
+Không báo thì bạn vẫn đi trước.|宣言しなくても、あなたが先手です。
+Không báo thì @ đi trước.|宣言しなければ、@ が先手です。
+Xem bài rồi chọn: báo Sâm hay không?|手札を見て選んでください:サム宣言しますか?
+Các nhà khác xét báo Sâm…|他のプレイヤーがサム宣言を検討中…
+Về nhất #|1着 #
+Hoàn # chip cho # lá bạn đã ra.|# チップ返却(出したカード # 枚分)。
+Bạn báo Sâm|あなたはサム宣言
+Bạn không báo Sâm|あなたはサム宣言しない
+Bạn báo Sâm thành công.|あなたのサム宣言が成功しました。
+@ báo Sâm|@ がサム宣言
+@ không báo Sâm|@ はサム宣言しない
+@ báo Sâm thành công|@ のサム宣言が成功
+Bạn chặn được Sâm của @|@ のサムを阻止しました
+@ chặn được Sâm của bạn|@ があなたのサムを阻止
+@ chặn được Sâm của @|@ が @ のサムを阻止
 `);

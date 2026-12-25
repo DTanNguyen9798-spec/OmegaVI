@@ -1,6 +1,6 @@
 # Trò còn thiếu và thứ tự làm
 
-Đang có 42 trò (`config.js`). Trong 15 trò ở bảng cuối, còn thiếu ba: Sâm Lốc, Mậu Binh, Săn Thủy Quái. Danh sách dưới dựa vào repo và hiểu biết chung, chưa đối chiếu từng trò trên trang tham khảo.
+Đang có 44 trò (`config.js`). Trong 15 trò ở bảng cuối, còn thiếu một: Săn Thủy Quái. Danh sách dưới dựa vào repo và hiểu biết chung, chưa đối chiếu từng trò trên trang tham khảo.
 
 Trang có "cả trăm trò" thường đếm nhiều trò quay và bắn cá chỉ khác chủ đề, do nhiều hãng cung cấp. OmegaVI nên làm ít bộ máy, mỗi bộ máy vài chủ đề.
 
@@ -58,7 +58,7 @@ Bảng này theo hiểu biết chung; trước khi đặt tên trò mới nên t
 | 14 | **(Xong)** Cào Thẻ | Arcade | Dễ | `games.js` (`pay`, `settle`); phần cào làm mới bằng canvas |
 | 15 | **(Xong)** Đua Thú ảo | Arcade | Vừa | cửa đặt từ `g/ban.js`; đường đua làm mới |
 
-Đã xong 12 trò. Còn ba: Săn Thủy Quái (1), Sâm Lốc (6, đã làm thử nhưng chưa đưa vào game vì người chơi giỏi gần hòa với máy, chờ chủ dự án quyết) và Mậu Binh (8). Tổng hiện nay: 42 trò.
+Đã xong 14 trò. Còn Săn Thủy Quái (1). Tổng hiện nay: 44 trò.
 
 ## Mỗi trò mới phải đụng
 - Thêm vào `GAMES` (`config.js`), ảnh ô trò (`ART`), `index.html` nếu có file mới, âm thanh `g/audio.js`, chữ tiếng Anh `g/en.js`.

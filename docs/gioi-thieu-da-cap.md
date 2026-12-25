@@ -105,4 +105,9 @@ Nên làm thêm trước khi mở thật: xác minh số điện thoại mới c
 ## 11. Đã làm thế nào trong mã
 - Chỉ gắn ở bản **DEV**. Bản LIVE không có đường dẫn, không có ô mã, không có trang.
 - Trang thành viên: `/gioithieu.html`. Trang quản trị: `/qt-gioithieu.html` (đăng nhập quản trị Dev).
-- Quản trị: chỉnh tỉ lệ, cấp bậc, mốc thưởng, trần; xem cây, sổ; khóa hoa hồng; gắn người giới thiệu; chốt ngay.
+- Quản trị (**chỉ Chủ**): chỉnh tỉ lệ từng tầng, cấp bậc, mốc thưởng, trần; xem cây, sổ; khóa hoa hồng; gắn người giới thiệu; chốt ngay.
+- Trước khi lưu có **Xem trước chi phí**: tính lại 30 ngày qua theo mức mới và mức đang chạy.
+- Mọi bản cấu hình được giữ lại (bảng `gt_cau_ls`, chỉ thêm). Ngày đã qua luôn chốt theo bản cuối cùng của ngày đó; ngày trước khi có lịch sử thì theo bản đầu tiên ghi được. Nâng mức hôm nay không trả bù ngày cũ.
+- Lưu thì chốt theo bản cũ trước, nên hạ mức không làm mất hoa hồng của phần đã cược. Nâng mức thì áp cho cả ngày hôm nay; mốc thưởng doanh số áp cho cả tháng.
+- Mỗi lần nâng (tỉ lệ, trần, hạ điều kiện cấp hay mốc, bỏ chặn cùng mạng) tính bằng trần hệ thống × 30 ngày vào mức 10 triệu cần người thứ hai duyệt, chung với sự kiện, mã khuyến mãi và gói đầu tư. Hạ thì không cần.
+- Lưu từ trang cũ hoặc duyệt lệnh cũ khi đã có người sửa thì máy chủ từ chối.

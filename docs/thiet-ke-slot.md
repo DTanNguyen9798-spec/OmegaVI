@@ -1,6 +1,6 @@
 # Thiết kế phác 4 trò quay hình mới
 
-Chỉ dùng chip. Tên, nhân vật, hình đều tự làm. Kết quả bốc bằng `rnd` độc lập từng ô, chốt và `settle` một lần trước khi diễn.
+Chỉ dùng chip. Tên, hình đều tự làm; hình là đồ vật, linh thú tả thực, không còn nhân vật hoạt hình. Kết quả bốc bằng `rnd` độc lập từng ô, chốt và `settle` một lần trước khi diễn.
 Tỉ lệ dưới đây là của bản thiết kế, đã kiểm bằng script ở mục 7. Đổi bất kỳ trọng số hay hệ số nào thì phải chạy lại.
 
 | id | Tên | Lưới, cách trả | Điểm riêng | Trả về lý thuyết | Ván có nhận chip | Ván nhận ≥ mức đặt | Độ lệch chuẩn |
@@ -14,16 +14,20 @@ Ba cột cuối đo từ 20 triệu ván mô phỏng, đơn vị độ lệch l�
 
 **Đơn vị trả:** mọi số trong bảng thưởng tính theo `u = mức đặt / 10`. Người chơi chọn chip sẵn (10 · 50 · 100 · 500) hoặc tự đặt số nguyên bất kỳ từ 10. Mức chia hết cho 10 thì tiền luôn nguyên; mức khác thì tổng tiền cả ván được làm tròn một lần (`tronBuoc`, cơ hội đúng bằng phần lẻ) nên tỉ lệ trả không đổi. Trọng số là số phần trong túi bốc của một ô: xác suất = trọng số / tổng túi.
 
+**Vật chủ đề quanh khung** (`vat` trong `QY`): màn rộng từ 1000px (cao từ 560px) có một vật mỗi bên khung; điện thoại dọc chỉ hiện vật đầu, trên khung; màn ngang thấp thì ẩn. Vật thở nhẹ, có lãi thì nhún mừng, vật đầu hiện lại ở màn thắng lớn. `still()` thì đứng yên. Rồng Biển Mây chỉ có một con rồng ở bên trái, màn thắng lớn dùng hình rồng há miệng (`lon`).
+
+**Hai trò quay khác** không nằm trong bản thiết kế này nhưng đã đổi hình cùng đợt, giữ nguyên khóa và số: Vườn Trái Ngọt (`g/vuontrai.js`) có hình thay thế Hũ mật vàng (`ong`), Thần Tài (`g/thantai.js`) có Hũ vàng (`than`).
+
 ## 1. Thị Trấn Bụi Đỏ (`caoboi`)
 
-Nhân vật: cảnh trưởng Gấu Mèo (mũ rộng, khăn đỏ). Cảnh: phố gỗ lúc hoàng hôn, cối xay gió, xương rồng.
+Vật chủ đề: ngôi sao cảnh trưởng với cặp súng lục (trái), nồi đậu trên bếp lửa (phải). Cảnh: phố gỗ lúc hoàng hôn, cối xay gió, xương rồng.
 
 ```
 ┌──────── Thị Trấn Bụi Đỏ ────────┐
 │ Chip 1.200            Thắng 0   │
 │ [bảng gỗ: 243 cách / Miễn phí]  │
-│ ┌───┬───┬───┬───┬───┐  gấu mèo  │  (desktop: nhân vật đứng cạnh khung;
-│ │   │★  │★  │★  │   │  đứng     │   375px: thu thành đầu nhỏ trên bảng)
+│ ┌───┬───┬───┬───┬───┐           │  (màn rộng: sao và súng bên trái, nồi
+│ │   │★  │★  │★  │   │           │   đậu bên phải; 375px: sao trên khung)
 │ │   │   │   │   │   │           │
 │ │   │   │   │   │   │           │
 │ └───┴───┴───┴───┴───┘           │
@@ -43,7 +47,7 @@ Luật: hình giống nhau ở các cột liền nhau từ trái sang, ở hàng
 | Ủng da (`ung`) | 10 | 2 · 4 · 10 |
 | Nồi đậu (`noi`) | 9 | 2 · 5 · 12 |
 | Ngựa gỗ (`ngua`) | 8 | 3 · 6 · 15 |
-| Cảnh trưởng (`chon`) | 7 | 3 · 8 · 30 |
+| Cặp súng lục (`chon`) | 7 | 3 · 8 · 30 |
 | Huy hiệu x2 / x3 (`w2`, `w3`), cột 2-4 | 2 / 1 | thay hình |
 | Tem thư (`tem`) | 3 | ở bất kỳ: 3 → 20u, 4 → 100u, 5+ → 500u |
 
@@ -51,7 +55,7 @@ Tem 3 / 4 / 5+ còn cho 8 / 12 / 20 lượt miễn phí, tiền thắng x2, khô
 
 ## 2. Mỏ Vàng Chuột Chũi (`movang`)
 
-Nhân vật: chú chuột chũi thợ mỏ đội mũ đèn. Cảnh: hầm mỏ, đường ray, đèn dầu, mạch vàng.
+Vật chủ đề: xe goòng đầy vàng (trái), tảng quặng tinh thể (phải). Cảnh: hầm mỏ, đường ray, đèn dầu, mạch vàng.
 
 ```
 ┌────── Mỏ Vàng Chuột Chũi ───────┐
@@ -66,7 +70,7 @@ Nhân vật: chú chuột chũi thợ mỏ đội mũ đèn. Cảnh: hầm mỏ,
 └─────────────────────────────────┘
 ```
 
-10 dòng cố định, trái sang, từ 3 hình. Cuốc chim bạc (`wild`) thay mọi hình trừ cục vàng.
+10 dòng cố định, trái sang, từ 3 hình. Cuốc bạc (`wild`) thay mọi hình trừ cục vàng.
 
 | Hình | Trọng số (tổng 82) | 3 · 4 · 5 (u) |
 |---|---|---|
@@ -75,7 +79,7 @@ Nhân vật: chú chuột chũi thợ mỏ đội mũ đèn. Cảnh: hầm mỏ,
 | Cuốc (`cuoc`) | 13 | 5 · 20 · 60 |
 | Xe goòng (`xe`) | 10 | 10 · 30 · 100 |
 | Mũ đèn (`mu`) | 8 | 10 · 40 · 150 |
-| Chuột chũi (`chui`) | 6 | 20 · 80 · 300 |
+| Bó thuốc nổ (`chui`) | 6 | 20 · 80 · 300 |
 | Cuốc bạc (`wild`) | 3 | 30 · 150 · 800 |
 | Cục vàng (`vang`) | 14 | không trả theo dòng |
 
@@ -85,12 +89,12 @@ Giá trị mỗi cục (u) và trọng số: 5 (400), 10 (300), 20 (180), 30 (10
 
 ## 3. Rồng Biển Mây (`rongbien`)
 
-Nhân vật: rồng con ngọc bích, bờm vàng, ôm quả ngọc. Cảnh: biển mây đêm, núi nổi, cổng đá.
+Vật chủ đề: rồng vảy lục, bờm đỏ, đuổi viên ngọc xanh, ở bên trái khung. Cảnh: biển mây đêm, núi nổi, cổng đá.
 
 ```
 ┌──────── Rồng Biển Mây ──────────┐
 │ Chip                   Thắng    │
-│   ☁ rồng lượn trên đỉnh khung ☁ │
+│ rồng trên khung (màn rộng: trái)│
 │ ┌───┬─🐉─┬───┬───┬───┐          │
 │ │   │ ┃  │   │   │   │          │  ← rồng ra ở cột 2-4 thì
 │ │   │ ┃  │   │   │   │          │     vươn dài phủ cả cột
@@ -117,7 +121,7 @@ Ngọc 3 / 4 / 5+ cho 8 / 12 / 15 lượt miễn phí x2, không cộng thêm l�
 
 ## 4. Xưởng Kẹo Trái Cây (`xuongkeo`)
 
-Nhân vật: cô thợ kẹo Ong Vàng. Cảnh: xưởng kẹo, ống thủy tinh, băng chuyền.
+Vật chủ đề: kẹo mút xoắn với kẹo gói (trái), táo bọc đường (phải). Cảnh: xưởng kẹo, ống thủy tinh, băng chuyền.
 
 ```
 ┌────── Xưởng Kẹo Trái Cây ───────┐
@@ -151,18 +155,18 @@ Một màn mỗi ván, không rơi nối tiếp (khác Đêm Trung Thu). Hình n
 
 Theo nếp hiện có: một script Blender mỗi trò trong `assets/generated/nguon`, vật liệu và đèn từ `lib.py`, xuất webp nền trong suốt.
 
-| Trò | Biểu tượng trong ô (256px) | Nền `lop/nen.webp` | Lớp ô game ở sảnh | Nhân vật |
+| Trò | Biểu tượng trong ô (256px, tệp `s<khóa>.webp`) | Nền `lop/nen.webp` | Lớp ô game ở sảnh | Vật quanh khung |
 |---|---|---|---|---|
-| `caoboi` | 10: a, k, q, ung, noi, ngua, chon, w2, w3, tem | phố hoàng hôn | nhân vật, 2 huy hiệu, bánh cỏ lăn, bụi | gấu mèo: đứng, giơ mũ |
-| `movang` | 8: da, den, cuoc, xe, mu, chui, wild, vang | hầm mỏ | chuột chũi, xe goòng, 3 cục vàng, tia | chuột chũi: đứng, bổ cuốc |
-| `rongbien` | 8: quat, tien, sen, cacanh, ho, phuong, wild, ngoc + 1 rồng dọc 1×3 | biển mây | rồng (đầu, thân, đuôi), ngọc, 2 lớp mây | rồng cuộn |
-| `xuongkeo` | 8: bảy kẹo và sao | xưởng kẹo | lọ kẹo, 4 viên rơi, giọt đường | thợ Ong: đứng, vỗ cánh |
+| `caoboi` | 10: a, k, q, ung, noi, ngua, chon, w2, w3, tem | phố hoàng hôn | `o_canh`, `o_chu` (sao và cặp súng lục) | `o_chu`, `snoi` |
+| `movang` | 8: da, den, cuoc, xe, mu, chui, wild, vang | hầm mỏ | `o_canh`, `o_chu` (xe goòng vàng) | `o_chu`, `sda` |
+| `rongbien` | 8: quat, tien, sen, cacanh, ho, phuong, wild, ngoc + `rongdoc` (rồng dọc 1×3 phủ cột) | biển mây | rồng `nv2`, 2 lớp mây, xu, bụi | `nv1`; thắng lớn `nv2` |
+| `xuongkeo` | 8: bảy kẹo và sao | xưởng kẹo | `o_canh`, `o_chu` (kẹo mút xoắn) | `o_chu`, `stao` |
 
 Hình phải phân biệt được bằng **dáng**, không chỉ bằng màu, ở cỡ 55px (6 cột trên 375px). Số trên cục vàng và trên sao là chữ HTML đè lên, không dựng vào ảnh. Mỗi trò nên dưới 400KB.
 
 ## 6. Hiệu ứng và khung mã dùng chung
 
-**Hiệu ứng chung:** cột dừng lần lượt từ trái sang với nhịp đều; ô trúng nảy sáng, ô khác mờ; đếm số; `celebrate` và màn thắng lớn (≥ 8 lần đặt) có nhân vật.
+**Hiệu ứng chung:** cột dừng lần lượt từ trái sang với nhịp đều; ô trúng nảy sáng, ô khác mờ; đếm số; `celebrate` và màn thắng lớn (lãi ≥ 8 lần đặt) có vật chủ đề.
 
 | Trò | Hiệu ứng riêng (chỉ chạy sau khi điều kiện đã đạt) |
 |---|---|

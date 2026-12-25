@@ -147,7 +147,7 @@ test('hai duong bien lai gioi han so lan goi theo tung nguoi', async t => {
 const MOT = { taixiu: i => ({ cua: i % 2 ? 'tai' : 'xiu', muc: 105 }), baucua: () => ({ cua: { bau: 105, ga: 33 } }), xocdia: () => ({ cua: { chan: 105, do3: 11 } }), longho: () => ({ cua: { d: 105, h: 11 } }), baccarat: () => ({ cua: { p: 105, b: 33, t: 11 } }), sicbo: () => ({ cua: { tai: 105, s1: 11 } }),
   roulette: () => ({ cua: { red: 105, n5: 11, d1: 33 } }), duathu: () => ({ cua: { bao: 105 } }), keno: i => ({ muc: 105, so: [1, 2, 3, 4, 5].slice(0, 1 + i % 5) }), thabi: i => ({ muc: 105, lv: Object.keys(hopLuat('TB'))[i % 3] }), loto: () => ({ muc: 105, to: [[1, 12, 23, 34, 45], [2, 13, 24, 35, 46], [3, 14, 25, 36, 47]] }) };
 const NHIEU_MO = { hainhip: { cua: 'tai' }, thuyen: { lv: Object.keys(hopLuat('TV'))[0] }, khobau: { n: 3 }, leothap: { lv: 'vua' }, dieu: { auto: 0 } };
-const BUOC = { xidach: (g, i, L) => g.me.length < 3 && i % 2 ? { viec: 'rut' } : L('xdDuDan')(g) ? { viec: 'dung' } : { viec: 'rut' }, caothap: (g, i) => g.n >= 2 && i % 2 ? { viec: 'lay' } : { viec: g.c[0] < 8 ? 'cao' : 'thap' }, hainhip: (g, i) => i % 2 ? { viec: 'xem' } : { viec: 'them', cua: 'xiu', muc: 55 },
+const BUOC = { maubinh: (g, i, L) => ({ viec: 'chot', xep: L(`mbGoiY(${JSON.stringify(g.me)})`).flat().map(c => g.me.findIndex(x => x[0] === c[0] && x[1] === c[1])) }), xidach: (g, i, L) => g.me.length < 3 && i % 2 ? { viec: 'rut' } : L('xdDuDan')(g) ? { viec: 'dung' } : { viec: 'rut' }, caothap: (g, i) => g.n >= 2 && i % 2 ? { viec: 'lay' } : { viec: g.c[0] < 8 ? 'cao' : 'thap' }, hainhip: (g, i) => i % 2 ? { viec: 'xem' } : { viec: 'them', cua: 'xiu', muc: 55 },
   thuyen: (g, i) => g.n >= 2 && i % 2 ? { viec: 'ben' } : { viec: 'song' }, khobau: (g, i) => g.open.length >= 3 && i % 2 ? { viec: 'lay' } : { viec: 'lat', i: g.open.length }, pokerdoi: () => ({ viec: 'doi', giu: [1, 0, 1, 0, 0] }), leothap: (g, i) => g.n >= 2 && i % 2 ? { viec: 'lay' } : { viec: 'chon', o: 0 } };
 async function banDo(t) {
   const m = await mo(t), { app, id } = m, goc = JSON.parse(app.q('SELECT json FROM config').get().json), { mot } = taoBienLai({ store: app, Err: Error, player: (_, f) => f });
@@ -223,8 +223,8 @@ test('trang /toi: sua ket qua, tien tra hay no hu trong co so du lieu ma giu hat
   app.q('DELETE FROM choi_van').run();
   let r = await choi('lieng', { viec: 'mo', muc: 100 }); r = await choi('lieng', { viec: 'up', van: r.kq.live.van, buoc: r.kq.live.buoc }); assert.ok(r.kq.live.done);
   chu = await xem(); assert.match(chu, /Chưa tính lại được trò này/); assert.doesNotMatch(chu, KHOPL);
-  for (const tro of ['tienlen', 'demla', 'phom', 'lieng', 'luoi', 'mientay', 'khong-co', 'toString']) assert.equal(tinhLai({ ...bl(r.kq.live.van), tro }).tt, 'chua');
-  assert.deepEqual([...Object.keys(BUOC), 'dieu', 'tienlen', 'demla', 'phom', 'lieng'].sort(), Object.keys(NHIEU).sort(), 'tro moi thi them vao bai thu');
+  for (const tro of ['tienlen', 'demla', 'samloc', 'phom', 'lieng', 'luoi', 'mientay', 'khong-co', 'toString']) assert.equal(tinhLai({ ...bl(r.kq.live.van), tro }).tt, 'chua');
+  assert.deepEqual([...Object.keys(BUOC), 'dieu', 'tienlen', 'demla', 'samloc', 'phom', 'lieng'].sort(), Object.keys(NHIEU).sort(), 'tro moi thi them vao bai thu');
 });
 
 test('Casino Live: tinh lai tung ban theo muc luc mo van; chip le lam tron ngoai day so thi noi ro khoang; sua thi lo', () => {

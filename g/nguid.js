@@ -105,16 +105,16 @@ Cóc ngậm tiền|Kodok uang
 Hồ lô ngọc|Labu giok
 Tiền cổ|Koin kuno
 Quạt trầm|Kipas cendana
-Thần Tài|Dewa Rezeki
+Hũ vàng|Guci emas
 # đường trúng|# garis menang
 Chưa trúng|Tidak menang
-# Thần Tài|# Dewa Rezeki
+# Hũ vàng|# Guci emas
 # Thỏi vàng|# Batangan emas
 # Cóc ngậm tiền|# Kodok uang
 # Hồ lô ngọc|# Labu giok
 # Tiền cổ|# Koin kuno
 # Quạt trầm|# Kipas cendana
-Tượng Thần Tài thay được mọi hình, đường có Thần Tài thay hình được nhân đôi.|Dewa Rezeki menggantikan simbol apa pun, dan garis yang dilengkapinya dibayar dua kali.
+Hũ vàng thay được mọi hình, đường có Hũ vàng thay hình được nhân đôi.|Guci emas menggantikan simbol apa pun, dan garis yang dilengkapinya dibayar dua kali.
 # cách trúng|# cara menang
 Ngọc bích|Cakram giok
 Trống đồng|Genderang perunggu
@@ -141,7 +141,7 @@ Số ván|Ronde
 Thưởng|Hadiah
 Chưa đủ ván|Lanjut bermain
 Chưa đủ điều kiện|Belum memenuhi syarat
-Hết suất|Sudah diambil semua
+Hết suất|Habis
 Tham gia|Ikut
 Bắt đầu #/#/#|Mulai #/#/#
 Bắt đầu #/#/# #:#|Mulai #/#/# #:#
@@ -439,6 +439,10 @@ Rút thêm|Tambah
 Dừng|Cukup
 Dừng (#)|Berhenti (#)
 Chia bài|Bagikan
+Chia nhanh|Bagi cepat
+Tổng cược:|Total taruhan:
+Tổng thắng:|Total menang:
+Bỏ qua màn chào|Lewati pembuka
 Chia bài (#)|Bagikan (#)
 Chia (#)|Bagikan (#)
 Gần # hơn thì thắng, quá # là thua.|Paling dekat # menang, lewat # kalah.
@@ -490,7 +494,7 @@ Tứ quý|Empat sejenis
 Cù lũ|Full house
 Thùng|Flush
 Sảnh|Straight
-Ba lá|Tiga gambar sama
+Ba lá|Tiga sejenis
 Hai đôi|Dua pasang
 Đôi J trở lên|J atau lebih baik
 Không có bộ|Tidak ada kombinasi
@@ -585,6 +589,38 @@ Con|Pemain
 Cái|Bankir
 Hòa|Seri
 ăn #:#|bayar #:#
+Con đôi|Pasangan Pemain
+Cái đôi|Pasangan Bankir
+Đôi hoàn hảo|Pasangan Sempurna
+Một bên đôi|Salah Satu Pasangan
+Cửa phụ xét theo lá bài, kể cả khi Hòa.|Taruhan sampingan ditentukan oleh kartu, juga saat seri.
+Đôi là hai lá đầu của một bên cùng bậc.|Pasangan adalah dua kartu pertama satu pihak dengan angka yang sama.
+Con đôi, Cái đôi xét riêng từng bên, Một bên đôi là Con hoặc Cái có đôi.|Pasangan Pemain dan Pasangan Bankir melihat satu pihak; Salah Satu Pasangan menang jika Pemain atau Bankir punya pasangan.
+Đôi hoàn hảo là đôi cùng chất ở Con hoặc Cái, trả một lần dù cả hai bên đều có.|Pasangan Sempurna adalah pasangan sejenis pada Pemain atau Bankir, dibayar sekali walau keduanya punya.
+Tài là cả ván dùng # hoặc # lá, Xỉu là đúng # lá.|Besar berarti ronde memakai # atau # kartu, Kecil berarti tepat # kartu.
+Tiền thắng cửa phụ làm tròn xuống.|Kemenangan taruhan sampingan dibulatkan ke bawah.
+Hệ số cửa phụ|Bayaran taruhan sampingan
+Con đôi ăn #:#|Pasangan Pemain bayar #:#
+Con đôi nhận x#|Pasangan Pemain bayar x#
+Con đôi #%|Pasangan Pemain #%
+Cái đôi ăn #:#|Pasangan Bankir bayar #:#
+Cái đôi nhận x#|Pasangan Bankir bayar x#
+Cái đôi #%|Pasangan Bankir #%
+Đôi hoàn hảo ăn #:#|Pasangan Sempurna bayar #:#
+Đôi hoàn hảo nhận x#|Pasangan Sempurna bayar x#
+Đôi hoàn hảo #%|Pasangan Sempurna #%
+Một bên đôi ăn #:#|Salah Satu Pasangan bayar #:#
+Một bên đôi nhận x#|Salah Satu Pasangan bayar x#
+Một bên đôi #%|Salah Satu Pasangan #%
+Tài ăn #:#|Besar bayar #:#
+Tài nhận x#|Besar bayar x#
+Tài #%|Besar #%
+Xỉu ăn #:#|Kecil bayar #:#
+Xỉu nhận x#|Kecil bayar x#
+Xỉu #%|Kecil #%
+Xỉu ăn #:#.|Kecil bayar #:#.
+Xỉu nhận x#.|Kecil bayar x#.
+Xỉu #%.|Kecil #%.
 Hòa #|Seri #
 Con #|Pemain #
 Cái #|Bankir #
@@ -726,6 +762,13 @@ Băng|Bekukan
 Bom|Bom
 Mồi|Umpan
 Cẩm nang|Panduan
+Bảng cá|Tabel ikan
+Đặc biệt|Spesial
+Chọn súng|Pilih meriam
+Thép Xanh|Baja Biru
+Lục Bảo|Zamrud
+Hoàng Kim|Emas Kerajaan
+Hỏa Long|Naga Api
 Trùm|Bos
 Cá lớn|Ikan besar
 Cá vừa|Ikan sedang
@@ -837,14 +880,55 @@ Mật khẩu và tài khoản|Kata sandi dan akun
 Mật khẩu hiện tại|Kata sandi saat ini
 Mật khẩu mới|Kata sandi baru
 Đổi mật khẩu|Ganti kata sandi
-Đổi xong, các máy khác sẽ bị đăng xuất.|Perangkat lain akan dikeluarkan.
 Đã đổi mật khẩu.|Kata sandi diganti.
 Gõ mật khẩu để xóa tài khoản|Ketik kata sandi untuk menghapus akun
 Xóa là mất hết chip, điểm và tiến độ, không lấy lại được.|Semua chip, poin, dan kemajuan akan hilang dan tidak bisa dikembalikan.
 Xóa tài khoản|Hapus akun
 Đã xóa tài khoản.|Akun dihapus.
 Tên từ # ký tự, mật khẩu từ # ký tự.|Nama: # karakter atau lebih. Kata sandi: # atau lebih.
-Hãy nhớ mật khẩu: chưa có cách lấy lại.|Ingat kata sandimu: belum bisa dipulihkan.
+Mã khôi phục của bạn|Kode pemulihanmu
+Chỉ hiện một lần này.|Hanya ditampilkan sekali ini.
+Chép ra giấy và cất kỹ: quên mật khẩu thì dùng mã này để đặt lại.|Tulis di kertas dan simpan baik-baik: jika lupa kata sandi, gunakan kode ini untuk mengatur ulang.
+Đừng gửi cho ai.|Jangan kirim ke siapa pun.
+Lỡ mất mã thì tạo mã khác ở Tính năng, mục Mật khẩu và tài khoản.|Jika kode hilang, buat kode lain di Menu, bagian Kata sandi dan akun.
+Chép mã|Salin kode
+Tôi đã cất mã|Kode sudah kusimpan
+Máy này không cho chép tự động.|Perangkat ini tidak mengizinkan penyalinan otomatis.
+Mã đã được bôi đen, bạn tự chép nhé.|Kode sudah dipilih, silakan salin sendiri.
+Lấy lại mật khẩu|Pulihkan kata sandi
+Mã khôi phục|Kode pemulihan
+Đổi xong thì mọi máy đang đăng nhập bị thoát và bạn nhận một mã khôi phục mới.|Setelah diganti, semua perangkat yang masuk akan dikeluarkan dan kamu mendapat kode pemulihan baru.
+Mất cả mật khẩu lẫn mã khôi phục thì hiện chưa có cách lấy lại tài khoản.|Jika kata sandi dan kode pemulihan sama-sama hilang, saat ini belum ada cara untuk mendapatkan akun kembali.
+Đặt mật khẩu mới|Pasang kata sandi baru
+Quay lại đăng nhập|Kembali ke halaman masuk
+Không nhìn được hình|Tidak bisa melihat gambar
+Tạo xong sẽ hiện mã khôi phục đúng một lần: chép lại, quên mật khẩu thì dùng mã đó.|Setelah akun dibuat, kode pemulihan tampil hanya sekali: catat dan gunakan jika lupa kata sandi.
+Quên mật khẩu|Lupa kata sandi
+Gõ mật khẩu để tạo mã khôi phục|Ketik kata sandi untuk membuat kode pemulihan
+Mã khôi phục dùng để đặt lại mật khẩu khi quên.|Kode pemulihan dipakai untuk mengatur ulang kata sandi jika lupa.
+Tạo mã khôi phục|Buat kode pemulihan
+Mất kết nối nên chưa biết đã đổi xong chưa.|Koneksi terputus, jadi belum diketahui apakah penggantian berhasil.
+Thử đăng nhập bằng mật khẩu mới trước.|Coba masuk dengan kata sandi baru dulu.
+Đăng nhập bằng mật khẩu mới nhé.|Silakan masuk dengan kata sandi baru.
+Bạn không cần nhập mã.|Kamu tidak perlu memasukkan kode.
+Đợi # giây rồi bấm Tạo tài khoản, máy sẽ báo khi xong.|Tunggu # detik lalu ketuk Buat akun. Kamu akan diberi tahu saat waktunya selesai.
+Đã đợi xong.|Waktu tunggu selesai.
+Bấm Tạo tài khoản nhé.|Silakan ketuk Buat akun.
+Bạn đã có mã khôi phục.|Kamu sudah punya kode pemulihan.
+Tạo mã mới thì mã cũ hết hiệu lực.|Jika membuat kode baru, kode lama tidak berlaku lagi.
+Bạn chưa có mã khôi phục dùng được.|Kamu belum punya kode pemulihan yang berlaku.
+Đổi mật khẩu thì mã cũ cũng hết hiệu lực.|Jika kata sandi diganti, kode lama juga tidak berlaku lagi.
+Hãy tạo mã rồi cất kỹ.|Buat kode lalu simpan baik-baik.
+Đang có nhiều tài khoản mới được tạo nên cần thêm một bước.|Banyak akun baru sedang dibuat, jadi perlu satu langkah tambahan.
+Nhập mã trong hình rồi bấm lại.|Masukkan kode pada gambar lalu ketuk lagi.
+Lượt đợi đã hết hạn.|Waktu tunggumu sudah kedaluwarsa.
+Nhập mã trong hình, hoặc đợi lại từ đầu.|Masukkan kode pada gambar, atau tunggu lagi dari awal.
+Chưa đợi đủ thời gian.|Waktu tunggu belum cukup.
+Đợi thêm một chút rồi bấm lại.|Tunggu sebentar lagi lalu ketuk lagi.
+Cách đợi này đang hết lượt.|Jatah untuk cara menunggu ini sedang habis.
+Thử lại sau, nhờ người khác đọc giúp mã, hoặc liên hệ theo mục # của Điều khoản sử dụng.|Coba lagi nanti, minta orang lain membacakan kodenya, atau hubungi kami sesuai bagian # Ketentuan penggunaan.
+Không đặt lại được.|Kata sandi tidak bisa diatur ulang.
+Kiểm tra tên và mã khôi phục.|Periksa nama dan kode pemulihan.
 Chuyển tiến độ khách sang tài khoản này|Pindahkan kemajuan tamu ke akun ini
 Tiến độ khách vẫn giữ trên máy này, đăng xuất là thấy lại.|Kemajuan tamu tetap di perangkat ini; keluar untuk melihatnya lagi.
 Tạo tài khoản|Buat akun
@@ -952,7 +1036,7 @@ Quân Q gỗ|Q kayu
 Ủng da|Sepatu bot kulit
 Nồi đậu|Kuali kacang
 Ngựa gỗ|Kuda goyang
-Cảnh trưởng Gấu Mèo|Sheriff Rakun
+Cặp súng lục|Sepasang revolver
 Huy hiệu x#|Lencana x#
 Tem thư|Surat berperangko
 Tem thư (ô bất kỳ)|Surat berperangko (di mana saja)
@@ -961,7 +1045,7 @@ Tem thư (ô bất kỳ)|Surat berperangko (di mana saja)
 Cuốc|Beliung
 Xe goòng|Gerobak tambang
 Mũ đèn|Helm berlampu
-Chuột chũi|Tikus mondok
+Bó thuốc nổ|Seikat dinamit
 Cuốc bạc|Beliung perak
 Cục vàng|Bongkah emas
 Quạt lụa|Kipas sutra
@@ -1143,7 +1227,7 @@ Măng cụt|Manggis
 Thanh long|Buah naga
 Xoài chín|Mangga matang
 Dưa hấu|Semangka
-Ong vàng|Lebah emas
+Hũ mật vàng|Guci madu emas
 thay mọi trái|menggantikan buah apa pun
 Hệ số theo lần nổ|Pengali tiap ledakan
 Đủ # trái trên một dây là nổ|# buah dalam satu garis meledak
@@ -1153,7 +1237,7 @@ Nổ # lần, nhận #.|# ledakan, menerima #.
 Chip nhận cho một dây ở mức đặt #, với # · # · # trái liền nhau, chưa nhân hệ số.|Chip per garis pada taruhan #, untuk # · # · # buah berurutan, sebelum pengali.
 # dây cố định, tính từ cột ngoài cùng bên trái.|# garis tetap, dihitung dari kolom paling kiri.
 Mỗi dây trả một lần, các dây cộng dồn.|Tiap garis dibayar sekali; garis dijumlahkan.
-Ong vàng chỉ ra ở cột #, #, #.|Lebah emas hanya muncul di kolom #, #, #.
+Hũ mật vàng chỉ ra ở cột #, #, #.|Guci madu emas hanya muncul di kolom #, #, #.
 Trái trúng nổ, trái phía trên rơi xuống và trái mới lấp chỗ trống.|Buah menang meledak, buah di atas jatuh dan buah baru mengisi celah.
 Hết dây trúng thì xong ván.|Ronde selesai saat tak ada garis menang.
 Hệ số theo từng lần nổ liên tiếp: x#, x#, x#, x#, x#, sau đó giữ x#.|Pengali tiap ledakan berturut: x#, x#, x#, x#, x#, lalu tetap x#.
@@ -1600,6 +1684,9 @@ Máy nghĩ nước bị gián đoạn. Ván vẫn giữ nguyên, thử lại sau
 Đang có quá nhiều ván cùng lúc. Đợi vài giây rồi thử lại.|Terlalu banyak ronde sekaligus. Tunggu beberapa detik lalu coba lagi.
 Máy đang nghĩ nước, đợi một chút.|Bot sedang berpikir, tunggu sebentar.
 Máy chủ đang tắt.|Server sedang dimatikan.
+Không cần mã trong hình nữa. Bấm Tạo tài khoản nhé.|Kode gambar tidak diperlukan lagi. Tekan Buat akun.
+Đổi xong, các máy khác sẽ bị đăng xuất và mã khôi phục cũ hết hiệu lực.|Setelah diganti, perangkat lain akan keluar dan kode pemulihan lama tidak berlaku.
+Đã đổi mật khẩu nên mã khôi phục cũ hết hiệu lực. Bấm Tạo mã khôi phục để lấy mã mới.|Kata sandi sudah diganti, jadi kode pemulihan lama tidak berlaku. Tekan Buat kode pemulihan untuk mendapat yang baru.
 Máy|Bot
 Máy #|Bot #
 Máy # +#|Bot # +#
@@ -1786,7 +1873,10 @@ Bắn|Tembak
 Số dư đã tới mức dừng, tự bắn đã tắt|Saldo mencapai batas berhenti, tembak otomatis mati
 : chọn số viên (mặc định #) và mức số dư để dừng, mỗi viên vẫn trừ chip như thường.|: pilih jumlah tembakan (bawaan #) dan saldo untuk berhenti; tiap tembakan tetap memakai chip.
 Xem ngay|Lihat sekarang
-Tạo xong sẽ hiện mã khôi phục một lần: chép lại để dùng khi quên mật khẩu.|Setelah akun dibuat, kode pemulihan tampil satu kali: catat untuk dipakai jika lupa kata sandi.
+Mất mã khôi phục: gửi yêu cầu hỗ trợ|Kode pemulihan hilang: kirim permintaan bantuan
+Tài khoản đang tạm khóa vì có người báo bị chiếm.|Akun ini dikunci sementara karena ada yang melaporkan akun diambil alih.
+Vào trang Quên mật khẩu: dùng mã phiếu để đặt mật khẩu mới.|Buka halaman Lupa kata sandi: gunakan kode tiket untuk memasang kata sandi baru.
+Nếu bạn không báo việc này, gửi yêu cầu hỗ trợ ở đó ngay.|Jika bukan kamu yang melapor, segera kirim permintaan bantuan di sana.
 Đua Thú|Balap Satwa
 Báo Đốm|Macan Tutul
 Ngựa Ô|Kuda Hitam
@@ -2327,7 +2417,6 @@ Bạn đã có món này rồi.|Kamu sudah punya barang ini.
 Món này đã phát hết mức.|Barang ini sudah habis dibagikan.
 Bạn còn chip ở bàn Casino Live.|Kamu masih punya chip di meja Casino Live.
 Mang chip về ví rồi xóa.|Pindahkan chip ke dompet, lalu hapus.
-Mật khẩu không đúng.|Kata sandi salah.
 Nhập tên tài khoản.|Masukkan nama akun.
 Tạm ngừng nhận cược để đối chiếu sổ chip.|Taruhan dijeda untuk mencocokkan buku chip.
 Ván đang dở vẫn chơi nốt được.|Ronde yang berjalan tetap bisa diselesaikan.
@@ -2345,4 +2434,89 @@ Phần kiểm lại không loại trừ được việc đó.|Pemeriksaan ulang 
 Đã mở hạt: kiểm được một phần|Seed dibuka: bisa diverifikasi sebagian
 Quá nhiều hạt trong một ván.|Terlalu banyak seed dalam satu ronde.
 Đợi ván sau.|Tunggu ronde berikutnya.
+Đây là trò chơi: chip trả về do máy chủ tạo ra theo bảng có sẵn, không có kinh doanh hay sinh lời nào đứng sau.|Ini permainan: chip yang dibayarkan dibuat oleh server menurut tabel yang sudah ditetapkan. Tidak ada usaha atau keuntungan nyata di baliknya.
+Ngoài đời không có khoản đầu tư nào chắc chắn lời. Ai hứa như vậy thì nên coi là lừa đảo.|Di dunia nyata tidak ada investasi yang pasti untung. Siapa pun yang menjanjikannya patut dianggap penipu.
+Nhiều hơn giá # chip chơi|Chip permainan di atas harga: #
+Ít hơn giá # chip chơi|Chip permainan di bawah harga: #
+Bằng đúng giá gói|Tepat sama dengan harga paket
+Gói này vừa đổi điều kiện. Xem lại rồi hãy đăng ký.|Ketentuan paket ini baru saja berubah. Periksa lagi sebelum mengambilnya.
+Trang đang mở là bản cũ. Tải lại trang rồi đăng ký lại.|Halaman yang terbuka sudah usang. Muat ulang, lalu ambil paketnya lagi.
+Hoa hồng chỉ là chip chơi, không đổi ra tiền.|Komisi hanya berupa chip permainan dan tidak bisa ditukar uang.
+Mậu Binh|Capsa Susun
+Chi đầu|Atas
+Chi giữa|Tengah
+Chi cuối|Bawah
+Ăn chi|Menang
+Thua|Kalah
+Mậu thầu|Kartu tinggi
+Đôi|Satu pasang
+Binh lủng: chi giữa mạnh hơn chi cuối.|Salah susun: tengah lebih kuat dari bawah.
+Binh lủng: chi đầu mạnh hơn chi giữa.|Salah susun: atas lebih kuat dari tengah.
+Đổi lại rồi mới chốt được|Tukar kartu dulu sebelum mengunci
+Xếp xong thì bấm Chốt bài|Susun kartu, lalu tekan Kunci
+Xếp gợi ý|Saran
+Chốt bài|Kunci
+Ăn # chi|Menang # susunan
+Bạn ăn # chi.|Kamu menang # susunan.
+Nhà cái ăn cả ba chi.|Bandar menang di ketiga susunan.
+Bạn và nhà cái mỗi bên # lá, xếp thành chi đầu # lá, chi giữa # lá, chi cuối # lá.|Kamu dan bandar masing-masing mendapat # kartu, disusun menjadi atas # kartu, tengah # kartu, dan bawah # kartu.
+Chạm hai lá để đổi chỗ, hoặc kéo lá này thả lên lá kia.|Ketuk dua kartu untuk menukarnya, atau seret satu kartu ke atas kartu lain.
+Chi cuối không được yếu hơn chi giữa, chi giữa không được yếu hơn chi đầu.|Susunan bawah tidak boleh lebih lemah dari tengah, dan tengah tidak boleh lebih lemah dari atas.
+Xếp sai là binh lủng: trò báo ngay và không cho chốt.|Urutan yang keliru berarti salah susun: permainan langsung memberi tahu dan tidak bisa dikunci.
+So từng chi với nhà cái, bằng nhau thì nhà cái ăn chi đó.|Tiap susunan dibandingkan dengan milik bandar; jika sama, bandar memenangkan susunan itu.
+Hệ số là số chip nhận lại, gồm cả tiền đặt, làm tròn xuống.|Pengali adalah total yang dikembalikan, termasuk taruhan, dibulatkan ke bawah.
+Không ăn chi nào thì mất tiền đặt.|Jika tidak memenangkan satu susunan pun, taruhan hilang.
+Từ nhỏ tới lớn: mậu thầu, đôi, hai đôi, ba lá, sảnh, thùng, cù lũ, tứ quý, thùng phá sảnh.|Dari rendah ke tinggi: kartu tinggi, satu pasang, dua pasang, tiga sejenis, straight, flush, full house, empat sejenis, straight flush.
+Cùng loại thì so lá từ to xuống, không so chất.|Untuk jenis yang sama, kartu dibandingkan dari yang tertinggi ke bawah; jenis kartu (♠♥♦♣) tidak dihitung.
+A # # # # là sảnh nhỏ nhất.|A # # # # adalah straight terendah.
+Không có thắng trắng.|Tidak ada menang instan.
+Nhà cái chỉ nhìn bài của nó và luôn xếp theo một luật cố định, giống hệt nút Xếp gợi ý: chấm điểm từng chi theo bảng có sẵn, lấy cách xếp có tổng điểm cao nhất.|Bandar hanya melihat kartunya sendiri dan selalu menyusun dengan satu aturan tetap, persis seperti tombol Saran: menilai tiap susunan dari tabel tetap lalu mengambil susunan dengan total tertinggi.
+Đo bằng máy: xếp theo gợi ý thu về khoảng #%, xếp giỏi nhất khoảng #% tổng đặt.|Diukur komputer: mengikuti saran mengembalikan sekitar #%, permainan terbaik sekitar #% dari total taruhan.
+Sâm Lốc|Sam Loc
+SÂM LỐC|SAM LOC
+SÂM!|SAM!
+Mười lá|Sepuluh kartu
+Mỗi nhà # lá.|Tiap pemain mendapat # kartu.
+Không xét chất: cùng bậc thì không chặn được nhau.|Jenis kartu tidak dihitung: kartu dengan peringkat sama tidak bisa saling mengalahkan.
+Bộ: rác, đôi, ba, tứ quý, sảnh từ # lá (không chứa #).|Kombinasi: tunggal, pasangan, tripel, empat sejenis, urutan # kartu atau lebih (tanpa #).
+Không có đôi thông.|Tidak ada pasangan berurutan.
+Chặn bằng bộ cùng loại, cùng số lá, bậc cao hơn.|Kalahkan dengan jenis dan jumlah kartu yang sama, tetapi peringkat lebih tinggi.
+Người đi trước rút ngẫu nhiên mỗi ván.|Pemain pertama diundi tiap ronde.
+Chặt heo: tứ quý chặt # heo hoặc đôi heo.|Menebas dua: empat sejenis menebas # dua atau sepasang dua.
+Chặt chỉ giành lượt, không phạt thêm chip.|Tebasan hanya merebut giliran; tidak ada denda chip tambahan.
+Được về bằng heo, không phạt thối.|Kamu boleh habis dengan kartu dua tanpa denda.
+Tới trắng, thắng ngay: tứ quý heo, sảnh mười lá liền nhau, năm đôi.|Menang langsung: empat kartu dua, urutan berisi kesepuluh kartu, lima pasang.
+Về nhất nhận x# mức đặt, tính cả vốn.|Juara pertama mendapat x# taruhan, sudah termasuk modal.
+Thua thì mỗi lá bạn đã ra được hoàn #/# mức đặt.|Jika kalah, tiap kartu yang sudah kamu mainkan mengembalikan #/# taruhan.
+Báo Sâm: trước lá đầu, bạn được hỏi trước, sau đó từng máy chỉ nhìn bài của mình mà quyết.|Menyatakan Sam: sebelum kartu pertama kamu ditanya lebih dulu, lalu tiap bot memutuskan hanya dengan melihat kartunya sendiri.
+Người báo đi trước và phải ra hết bài mà không bị ai chặn.|Penyata Sam jalan pertama dan harus menghabiskan semua kartu tanpa sekali pun dikalahkan.
+Chặn được một lần là ván kết thúc ngay, người chặn thắng và nhận như về nhất.|Sekali dikalahkan, ronde langsung selesai; yang mengalahkan menang dan dibayar seperti juara pertama.
+Bạn báo Sâm trọn lọt thì nhận x# mức đặt.|Jika Sam-mu berhasil, kamu mendapat x# taruhan.
+Báo hỏng mất cả mức đặt, không được hoàn.|Jika gagal, seluruh taruhan hilang tanpa pengembalian.
+Đây là trò đối kháng có kỹ năng nên tỉ lệ trả về tùy cách đánh.|Ini permainan keterampilan melawan pemain lain, jadi pengembaliannya tergantung cara bermain.
+Đo bằng máy chơi thử nhiều ván:|Diukur komputer dalam banyak ronde:
+Đánh đơn giản, chặn được là chặn: khoảng #%.|Main sederhana, selalu mengalahkan jika bisa: sekitar #%.
+Đánh và báo Sâm như máy: khoảng #%.|Bermain dan menyatakan Sam seperti bot: sekitar #%.
+Người chơi giỏi nhất đo được: khoảng #%.|Pemain terkuat yang diukur: sekitar #%.
+Về nhất nhận # chip, báo Sâm trọn lọt # chip.|Juara pertama mendapat # chip, Sam yang berhasil # chip.
+Thua thì mỗi lá đã ra được hoàn # chip.|Jika kalah, tiap kartu yang sudah dimainkan mengembalikan # chip.
+Báo Sâm|Nyatakan Sam
+BÁO SÂM|SAM DINYATAKAN
+Không báo|Tidak menyatakan
+Báo Sâm: đi trước, ra hết bài mà không ai chặn được thì nhận x#, bị chặn là thua.|Nyatakan Sam: kamu jalan pertama, dan jika semua kartu habis tanpa dikalahkan kamu mendapat x#; jika dikalahkan, kamu kalah.
+Không báo thì bạn vẫn đi trước.|Jika tidak menyatakan, kamu tetap jalan pertama.
+Không báo thì @ đi trước.|Jika tidak menyatakan, @ jalan pertama.
+Xem bài rồi chọn: báo Sâm hay không?|Lihat kartumu lalu pilih: nyatakan Sam atau tidak?
+Các nhà khác xét báo Sâm…|Pemain lain sedang mempertimbangkan untuk menyatakan Sam…
+Về nhất #|Juara pertama #
+Hoàn # chip cho # lá bạn đã ra.|# chip dikembalikan untuk # kartu yang sudah kamu mainkan.
+Bạn báo Sâm|Kamu menyatakan Sam
+Bạn không báo Sâm|Kamu tidak menyatakan Sam
+Bạn báo Sâm thành công.|Sam-mu berhasil.
+@ báo Sâm|@ menyatakan Sam
+@ không báo Sâm|@ tidak menyatakan Sam
+@ báo Sâm thành công|Sam dari @ berhasil
+Bạn chặn được Sâm của @|Kamu menggagalkan Sam dari @
+@ chặn được Sâm của bạn|@ menggagalkan Sam-mu
+@ chặn được Sâm của @|@ menggagalkan Sam dari @
 `);

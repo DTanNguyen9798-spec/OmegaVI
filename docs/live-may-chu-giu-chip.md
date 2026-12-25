@@ -35,7 +35,7 @@
 4. **Chuẩn bị trình duyệt** (`g/net.js`, `g/choi.js`), phát trước khi bật cờ. (đã làm)
    - Có `khoaVi` mà thiếu `window.choiTro` thì tự tải lại, mỗi mã bản một lần (nhớ ở `sessionStorage`, khóa `ov_tailai`). Tải rồi vẫn thiếu, hoặc trình duyệt chặn `sessionStorage`, thì chỉ hiện "Có bản mới, tải lại trang" ở sảnh.
    - Tab cũ biết cờ đã bật ở lần hỏi `/api/state` kế tiếp, chậm nhất 60 giây. Trong lúc đó máy chủ phải tự từ chối ví cũ (409 ở bước 7).
-   - Câu mã khôi phục hiện theo `DEV`, không theo `khoa`.
+   - Câu mã khôi phục hiện ở cả hai bản (LIVE có mã khôi phục từ 25/12).
    - Mẻ cá đang dở thì `g/choi.js` không hỏi cam kết; lệnh mở mẻ vẫn hỏi. Nếu tab khác vừa kéo lưới mà tab này chưa biết, mẻ mới có thể mở không kèm cam kết: chip vẫn đúng, biên lai ghi `thay: false` (không được tính là đã thấy cam kết trước).
 5. **Thêm cờ** (`cauhinh.js`, `test/cauhinh.test.js`). (đã làm) `MAY_CHU_GIU_CHIP` nhận 0 hoặc 1, trống là 0, giá trị khác thì báo lỗi; ra `giuChip`. **Chưa nối:** đặt 1 lúc này không có tác dụng gì. Bước 7 nối thì bỏ dòng test cấm `server.js` nhắc tới cờ, và viết vào `HUONG-DAN.md`.
 6. **Sổ cái theo tùy chọn.** (đã làm)

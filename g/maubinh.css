@@ -1,0 +1,65 @@
+/* Mau Binh: ban ni xanh reu vien go, ba chi xep tang; bai ban ben trai, bai nha cai ben phai */
+dialog.g-maubinh{width:min(94vw,560px);padding:12px 10px;border:2px solid #c99a4e;background:radial-gradient(ellipse 90% 60% at 50% 30%,#35213f,#140a1c 70%,#08050c)}
+@media(min-width:760px){dialog.g-maubinh{margin-inline:auto}}
+.g-maubinh h2{color:#f6d58d}
+.g-maubinh #body>h2+p b{color:#ffdf94;font-variant-numeric:tabular-nums}
+.g-maubinh .mb-ban{position:relative;display:flex;flex-direction:column;gap:5px;box-sizing:border-box;max-width:min(620px,calc((100dvh - 330px) * 1.25));min-width:min(100%,290px);margin:4px auto;padding:8px 6px;border-radius:22px;border:4px solid #4a2410;background:radial-gradient(ellipse at 45% 45%,#17705a,#084335 60%,#03211b);box-shadow:0 0 0 2px #e9bd6a,inset 0 8px 24px #000a,0 12px 22px #000a;perspective:900px}
+.g-maubinh .mb-ban.lung{box-shadow:0 0 0 2px #ff7a5c,inset 0 8px 24px #000a,0 12px 22px #000a}
+.g-maubinh .mb-hang{display:grid;grid-template-columns:minmax(0,1fr) 27%;column-gap:8px;row-gap:3px;align-items:center;padding:3px 4px;border-radius:12px}
+.g-maubinh .mb-hang.an{background:#ffd76a26;box-shadow:inset 0 0 0 1px #ffd76a}
+.g-maubinh .mb-hang.kem .mb-toi{opacity:.7}
+/* dang lat bai nha cai: chua lo ket qua */
+.g-maubinh .busy .mb-hang{background:none;box-shadow:none}
+.g-maubinh .busy .mb-hang .mb-toi{opacity:1}
+.g-maubinh .mb-ban p{margin:0}
+.g-maubinh .mb-ten{display:flex;align-items:center;gap:6px;min-width:0;font-size:13px;line-height:18px;color:#fff3d0;white-space:nowrap}
+.g-maubinh .mb-ten b{color:#ffdf94}
+.g-maubinh .mb-ten span{min-width:0;white-space:normal;line-height:1.2;overflow-wrap:break-word;text-align:start} /* ten bai dai (Nhat, Han, Tay Ban Nha, Nga) xuong dong, khong cat */
+.g-maubinh .mb-ten span:lang(ko){word-break:keep-all}
+.g-maubinh .mb-ten em{margin-left:auto;padding:0 8px;border-radius:9px;background:#5a1420;color:#fff;font-style:normal;font-weight:800;font-size:12px}
+.g-maubinh .mb-hang.an em{background:#ffd76a;color:#2a1503}
+.g-maubinh .mb-toi{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.g-maubinh .mb-toi .la{position:relative;display:block;width:100%;min-width:0;min-height:0;margin:0;padding:0;border:0;border-radius:6px;background:none;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;transition:transform .12s}
+.g-maubinh .mb-toi .la:disabled{cursor:default;opacity:1}
+.g-maubinh .mb-toi .la.cam{transform:translateY(-4px);box-shadow:0 0 0 3px #ffd76a,0 0 14px #ffd76a}
+.g-maubinh .mb-toi .la.nhan{box-shadow:0 0 0 3px #7ff0c4}
+.g-maubinh .mb-toi .la.keo{z-index:5;transition:none;cursor:grabbing;filter:drop-shadow(0 10px 10px #000a)}
+.g-maubinh .mb-toi .la:focus-visible{outline:3px solid #fff;outline-offset:1px}
+.g-maubinh .mb-cai{display:flex}
+.g-maubinh .mb-cai .la{flex:0 0 34%;margin:0}
+.g-maubinh .mb-cai .la+.la{margin-left:-17.5%}
+.g-maubinh .la>span{display:block;aspect-ratio:63/88;pointer-events:none}
+.g-maubinh .la .bn-la,.g-maubinh .la .pc,.g-maubinh .mb-lung{display:block;width:100%;height:100%;border-radius:8%/6%;box-shadow:inset 0 0 0 1px #0003,0 3px 6px #0009}
+.g-maubinh .mb-lung{background:url(../assets/generated/longho/lop/lung.webp) 50%/100% 100%}
+.g-maubinh .hopbai{right:10px;top:6px;scale:.4;opacity:0}
+.g-maubinh .msg{margin:6px 0;font-size:16px;color:#ffdc93}
+.g-maubinh .mb-trai:has(.lung)+.mb-phai .msg{color:#ffab94}
+.g-maubinh .chips{margin:10px 0}
+.g-maubinh #deal{display:block;min-width:220px;min-height:48px;margin:0 auto}
+.g-maubinh .mb-coc{display:flex;align-items:center;justify-content:center;gap:6px;margin:4px 0;font-size:14px}
+.g-maubinh .mb-coc img{width:24px}
+.g-maubinh .mb-nut{display:flex;gap:8px;margin:8px 0}
+.g-maubinh .mb-nut button{flex:1;min-width:0;min-height:48px}
+.g-maubinh .mb-nut button:disabled{filter:grayscale(1);opacity:.5}
+.g-maubinh .mb-bang{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0}
+.g-maubinh .mb-bang span{display:flex;flex-wrap:wrap;justify-content:center;column-gap:6px;padding:5px 4px;border-radius:9px;background:#0a0510c0;box-shadow:0 0 0 1px #c99a4e80;font-size:13px;color:#fff3d0}
+.g-maubinh .mb-bang b{color:#ffdf94}
+.g-maubinh .mb-bang .got{background:#ffd76a;color:#2a1503}
+.g-maubinh .mb-bang .got b{color:#2a1503}
+.g-maubinh .busy .mb-bang .got{background:#0a0510c0;color:#fff3d0}
+.g-maubinh .busy .mb-bang .got b{color:#ffdf94}
+.g-maubinh .rule{margin:4px 0;font-size:13px}
+@media(max-height:500px) and (orientation:landscape) and (min-width:600px){
+  dialog.g-maubinh{width:min(96vw,800px);padding:6px 10px}
+  #dlg.g-maubinh #body{display:grid;grid-template-columns:min(46%,calc(70dvh + 60px)) minmax(0,1fr);grid-auto-rows:min-content;column-gap:12px;align-content:start}
+  #dlg.g-maubinh #body>*{grid-column:2;min-width:0}
+  #dlg.g-maubinh #body>.mb-trai{grid-column:1;grid-row:1/span 8;align-self:start}
+  .g-maubinh .mb-ban{max-width:none;margin:46px 2px 2px;padding:3px 6px;gap:0;border-width:3px}
+  .g-maubinh .mb-hang{padding:1px 4px;row-gap:1px}
+  .g-maubinh .mb-ten{line-height:15px;font-size:12px}
+  .g-maubinh h2{font-size:21px;margin:0 40px 2px}
+  .g-maubinh #body>p{margin:2px 0}
+  .g-maubinh .chips{margin:8px 0;gap:8px}
+  .g-maubinh .chips button{width:46px;height:46px;font-size:14px}
+}
+.g-maubinh .mb-toi .la:disabled{touch-action:auto} /* bai da khoa thi vuot de cuon duoc */

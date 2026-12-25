@@ -1,7 +1,7 @@
 # Hinh nho cho sanh (g/anh.js, g/sanhsong.js). Doi hinh goc thi chay lai: python3 assets/generated/nguon/sanhnho.py
 #   sanh/lop/o_<tro>.webp       : cac lop o sanh cua tro ghep san thanh mot tam, hien trong luc cho canh song
 #   sanh/lop/<thumuc>_<ten>.webp: hinh canh song thu nho cho dien thoai doc, ti le = co ve lon nhat do o man rong den 450px (canvas toi da 1,5 px moi don vi) cong 5%.
-#   ca/rong khong co ban nho: bon tro quay va Me Luoi Day dung lai hinh goc sanh da tai
+#   ca/rong khong co ban nho: Me Luoi Day dung lai hinh goc sanh da tai
 # Ghi kem sanhnho.json: ma bam hinh goc, test/anh.test.js so de bao khi hinh goc da doi ma chua chay lai
 import hashlib, io, json, os, re
 from PIL import Image, ImageFilter
@@ -17,40 +17,43 @@ caothe nen:.63 the:.51 xu:.51
 demla l1:.51 l2:.51 l3:.51 l4:.51 nen:.63
 denlong nen:.63
 dieu dv_lang:.44 dv_may0:.44 dv_may1:.47 dv_may2:.46
+duathu o_canh:.62 o_chu:.62
 hainhip nen:.63
 keno nen:.63
 khobau nen:.63
 khongoc do:.51 lam:.51 mat:.51 nen:.63
 leothap nen:.63 nguoi:.51 thap:.51
 lieng b4:.51 b6:.51 nen:.63
+maubinh chi1:.51 chi2:.51 chi3:.51 nen:.63
 linhthu phuong:.55
 longcung o_canh:.62 o_chu:.62
-longho dauho:.49 daurong:.44 jden:.79 jdo:.79 kden:.79 nen:.63 qden:.79 qdo:.79
+longho dauho:.49 daurong:.44 hodong:.58 jden:.79 jdo:.79 kden:.79 nen:.63 qden:.79 qdo:.79 rongdong:.58
 loto bi:.51 to:.51
 luoi o_canh:.62 o_chu:.62
 mientay o_canh:.62 o_chu:.62
 movang o_canh:.62 o_chu:.62
 poker go:.45 khay:.37
 pokerdoi moi:.51 nen:.63
-rongbien nen:.42
+rongbien nen:.42 nv2:.75
 roulette nen:.63
 ruong nen:.63 ruong:.57
+samloc l1:.51 l2:.51 l3:.51 nen:.63
 sicbo nen:.63
 taixiu o_canh:.62 o_x1:.62 o_x2:.62 o_x3:.62
 thabi bang:.28 nen:.63
-thantai coc:.51 nen:.63 tuong:.51 vang:.51
+thantai o_canh:.62 o_chu:.62
 thuyen nen:.63 thuyen:.54
 tienlen ban_doc:.58 ban_ngang:.52 den:.18 nen:.63
 trong dongdo:.21 rvoc:.31 rvsanho:.31 rvsao:.31 rvsong:.31 rvtrai:.31 slbanh:.24 slbanhtt:.27 slbuoi:.27 slca:.30 slcuoi:.27 slhang:.27 sllixi:.30 slquat:.30 slsao:.24 sltim:.30 sltrang:.27 slxanh:.30
 trungthu nen:.63
 vongquay nen:.63 vong:.51
 vucsau o_canh:.62 o_chu:.62
-vuontrai cay:.51 nen:.63 ong:.51 trai:.51
+vuontrai cay:.51 nen:.63 trai:.51
 xidach ban_doc:.59 ban_ngang:.45 nen:.63
 xocdia o_bat:.62 o_canh:.62 o_dia:.62
 xuongkeo o_canh:.62 o_chu:.62
 '''
-LUOI = {'ca/xu': (16, 2), 'linhthu/phuong': (8, 5)} # dai khung: (cot, hang), thu tung o de khung khong lem sang nhau
+LUOI = {'ca/xu': (16, 2), 'linhthu/phuong': (8, 5), 'longho/rongdong': (4, 2), 'longho/hodong': (4, 2)} # dai khung: (cot, hang), thu tung o de khung khong lem sang nhau
 doc = lambda f: open(os.path.join(G, f), encoding='utf8').read()
 CA = {m[1]: (int(m[3]), -(-int(m[2]) // int(m[3]))) for m in re.finditer(r'^  (\w+): \[(\d+), (\d+), -', doc('luoi.js').split('const LU_ANH')[1].split('\n};')[0], re.M)}
 os.makedirs(RA, exist_ok=True); bam = {}; tong = [0, 0]

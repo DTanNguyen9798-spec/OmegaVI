@@ -2,7 +2,7 @@
 // Van bat dau khi pay() tru chip xong ma tro khong co van dang do; luc do hoi may chu (dong bo) va lay kich ban dung mot lan.
 (() => {
   const KB = DEV_KICHBAN;
-  const goc = { rnd, deck, pay, settle, save, leave, tlNew, pmDeal, luFire, luHit, luRefund };
+  const goc = { rnd, deck, pay, settle, save, leave, tlNew, smNew, pmDeal, luFire, luHit, luRefund };
   let van = null; // kich ban cua van dang dung, giu tu pay() toi settle() hoac toi khi van nam trong w.live
   let hien = null; // ket qua dang tren man la cua van sap san nao
   let cho = {}; // { tro: kich ban } dang cho, hoi dinh ky; chi de hien nhan va cho Me Luoi Day
@@ -49,6 +49,7 @@
   };
   deck = () => { const b = van?.bai; if (!b) return goc.deck(); van.bai = null; return b; };
   tlNew = (bet, lead, cards) => { const g = goc.tlNew(bet, van ? van.truoc ?? lead : lead, cards); if (van?.cap) g.cap = van.cap; return g; };
+  smNew = (bet, dau, cards, ...muoi) => { const g = goc.smNew(bet, van?.truoc ?? dau, cards, ...muoi); if (van?.cap) g.cap = van.cap; return g; };
   pmDeal = (bet, first, d) => goc.pmDeal(bet, van?.truoc ?? first, d);
   // Van nhieu buoc: ghi phan con lai cua kich ban vao van dang do, tai lai trang van dung
   save = () => {
@@ -99,7 +100,7 @@
 #devThe{position:fixed;left:0;top:46%;z-index:5;writing-mode:vertical-rl;padding:12px 7px;min-width:32px;border-radius:0 12px 12px 0;background:#ffd23e;color:#2a0a4a;font-weight:800;text-decoration:none;box-shadow:0 2px 8px #000a}`;
   css.textContent += `
 #devBang{position:sticky;top:0;z-index:30;margin:0 44px 8px;text-align:center;font-weight:800;font-size:14px}#devBang:empty{display:none}
-#devBang{pointer-events:none}#devBang>*{pointer-events:auto}\n#dlg:has(#devBang:not(:empty)){--db:58px}
+#devBang{pointer-events:none}#devBang>*{pointer-events:auto}\n#dlg:has(#devBang:not(:empty)){--db:58px}\n#dlg:has(#devBang:not(:empty))>#noHu{top:54px}\n@media(max-height:500px) and (min-width:600px){#dlg:has(#devBang:not(:empty))>#noHu{top:4px;left:calc(50% + 62px);translate:none;max-width:calc(50vw - 124px)}#dlg:has(#devBang:not(:empty))>#noHu strong{font-size:17px}}
 :is(.g-baccarat,.g-longho)[open]:has(#devBang:not(:empty)) #body{height:calc(100dvh - 58px)}
 #devBang button{min-height:44px;margin:3px;padding:6px 12px;border-radius:12px;border:2px solid #ffd23e;background:#1a0745;color:#ffe27a;font:inherit;cursor:pointer}
 #devBang button.chon{background:#ffd23e;color:#2a0a4a}#devBang div{max-height:46vh;overflow:auto;margin-top:4px;padding:8px;border-radius:14px;background:#0d0326f2;border:2px dashed #ffd23e;text-align:left}

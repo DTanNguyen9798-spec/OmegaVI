@@ -59,7 +59,7 @@ test('chỉ tính ván thật của người thật; đủ ván mới hiện s�
   assert.doesNotMatch(chu, /bimat|"(pid|dat|ai|khoa)"/); assert.ok(!/:1234\b/.test(chu), 'số ván phải làm tròn');
   // Tro khong chinh duoc noi dung nhu vay, dung bang KHONG_CHINH cua quan tri
   assert.deepEqual(j.tro.filter(g => !g.chinh).map(g => g.id).sort(), [...require('../quantri.js').KHONG_CHINH].sort()); assert.ok(j.tro.filter(g => !g.chinh).every(g => !g.muc && !g.cua));
-  assert.deepEqual(x.taixiu.muc, [97.22, 97.22]); assert.deepEqual(x.baccarat.muc, [95.16, 98.94]);
+  assert.deepEqual(x.taixiu.muc, [97.22, 97.22]); assert.deepEqual(x.baccarat.muc, [85.64, 98.94]); // cua Hoa va cua phu theo anh mau, ngoai le trong PLAN.md
 });
 
 test('không lộ kết quả của một người: ván cược lớn át cả mẫu, hoặc một người chiếm quá nửa số ván hay tiền cược', async t => {

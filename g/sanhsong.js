@@ -3,7 +3,7 @@
 // Canh ve ca vao anh span .anh (g/anh.js); anh tinh van con do de dung khi chua tai xong.
 const SS_GOC = 'assets/generated/', SS_IMG = {};
 // Hinh co ban nho sanh/lop/<thumuc>_<ten>.webp cho dien thoai doc (assets/generated/nguon/sanhnho.py). Moi nhom: thu muc roi cac ten
-const SS_NHO = new Set('baicao j k nen q; bangcuc o_canh o_chu; baucua o_bau o_canh o_cua; ca xu; caoboi o_canh o_chu; caothap nen nut_cao nut_thap; caothe nen the xu; demla l1 l2 l3 l4 nen; denlong nen; dieu dv_lang dv_may0 dv_may1 dv_may2; hainhip nen; keno nen; khobau nen; khongoc do lam mat nen; leothap nen nguoi thap; lieng b4 b6 nen; linhthu phuong; longcung o_canh o_chu; longho dauho daurong jden jdo kden nen qden qdo; loto bi to; luoi o_canh o_chu; mientay o_canh o_chu; movang o_canh o_chu; poker go khay; pokerdoi moi nen; rongbien nen; roulette nen; ruong nen ruong; sicbo nen; taixiu o_canh o_x1 o_x2 o_x3; thabi bang nen; thantai coc nen tuong vang; thuyen nen thuyen; tienlen ban_doc ban_ngang den nen; trong dongdo rvoc rvsanho rvsao rvsong rvtrai slbanh slbanhtt slbuoi slca slcuoi slhang sllixi slquat slsao sltim sltrang slxanh; trungthu nen; vongquay nen vong; vucsau o_canh o_chu; vuontrai cay nen ong trai; xidach ban_doc ban_ngang nen; xocdia o_bat o_canh o_dia; xuongkeo o_canh o_chu'.split('; ').flatMap(n => { const [d, ...ten] = n.split(' '); return ten.map(x => d + '/' + x); }));
+const SS_NHO = new Set('baicao j k nen q; bangcuc o_canh o_chu; baucua o_bau o_canh o_cua; ca xu; caoboi o_canh o_chu; caothap nen nut_cao nut_thap; caothe nen the xu; demla l1 l2 l3 l4 nen; denlong nen; dieu dv_lang dv_may0 dv_may1 dv_may2; duathu o_canh o_chu; hainhip nen; keno nen; khobau nen; khongoc do lam mat nen; leothap nen nguoi thap; lieng b4 b6 nen; maubinh chi1 chi2 chi3 nen; linhthu phuong; longcung o_canh o_chu; longho dauho daurong hodong jden jdo kden nen qden qdo rongdong; loto bi to; luoi o_canh o_chu; mientay o_canh o_chu; movang o_canh o_chu; poker go khay; pokerdoi moi nen; rongbien nen nv2; roulette nen; ruong nen ruong; samloc l1 l2 l3 nen; sicbo nen; taixiu o_canh o_x1 o_x2 o_x3; thabi bang nen; thantai o_canh o_chu; thuyen nen thuyen; tienlen ban_doc ban_ngang den nen; trong dongdo rvoc rvsanho rvsao rvsong rvtrai slbanh slbanhtt slbuoi slca slcuoi slhang sllixi slquat slsao sltim sltrang slxanh; trungthu nen; vongquay nen vong; vucsau o_canh o_chu; vuontrai cay nen trai; xidach ban_doc ban_ngang nen; xocdia o_bat o_canh o_dia; xuongkeo o_canh o_chu'.split('; ').flatMap(n => { const [d, ...ten] = n.split(' '); return ten.map(x => d + '/' + x); }));
 let ssNho = false; // man hep: ve bang ban nho (ssVe dat)
 let ssMoi = 0; // tang moi khi co hinh tai xong
 let ssThieu = 0; // so hinh khung dang ve con cho tai; hinh hong thi khong cho
@@ -436,7 +436,9 @@ function ssRongBien(s) {
     const i = ssImg('rongbien/may' + (j + 1)), h = Math.max(s.H, s.W / 2), w = h, lech = ((s.t * (j ? 46 : 26)) % w + w) % w;
     if (i) for (let x = -lech; x < s.W; x += w) c.drawImage(i, x, s.H - h, w + 1, h);
   }
-  ssMua(s, s.rong ? 12 : 5, s.u * .08); ssRongPhuong(s);
+  ssMua(s, s.rong ? 12 : 5, s.u * .08);
+  const h = s.rong ? s.H * 1.3 : s.u * 1.16; // rong that cua tro, bay luon nhe
+  ssAnh(c, 'rongbien/nv2', s.cx + Math.sin(s.t * .8) * s.u * .03, s.H * (s.rong ? .5 : .45) + Math.sin(s.t * 1.5) * s.u * .03, h * (1 + .03 * Math.sin(s.t * 2.1)), Math.sin(s.t * 1.1) * .06);
 }
 function ssVinh(s) { ssCanh(s, 'ruong/nen', .1); ssMua(s, s.rong ? 22 : 8, s.u * .09, .24); ssRongPhuong(s); if (s.rong) ssRuongMo(s, s.B.x + s.B.w * .65, s.H * .83, s.H * .5); }
 
@@ -454,6 +456,8 @@ const SS_VAT = {
   caoboi: { vien: '#4a0d04', hat: '#ffe9a0', lop: { chu: [.5, .4] } },
   movang: { vien: '#1d0c02', hat: '#fff2b0', lop: { chu: [.5, .41] } },
   xuongkeo: { vien: '#3c0650', hat: '#ffd9f2', lop: { chu: [.5, .41] } },
+  duathu: { vien: '#04123e', hat: '#d8f0ff', lop: { chu: [.5, .4] } },
+  thantai: { vien: '#4a0010', hat: '#ffd66a', lop: { chu: [.5, .41] } },
 };
 function ssLap(c, x, y, r, a) { // diem lap lanh bon canh
   if (a <= 0) return;
@@ -467,13 +471,11 @@ function ssVong(c, x, y, r, p, mau) { // song gam lan ra
   c.restore();
 }
 const ssNhip = (t, chu, tu, dai) => { const p = (t % chu - tu) / dai; return p > 0 && p < 1 ? p : 0; };
-// O sanh tro dat cua co dai so (g/cuaso.js): ten len dinh, dai so che day, hinh phai thu vao khoang giua
-const ssDai = s => !s.rong && !!s.cv.closest?.('.play')?.querySelector(':scope>.cs-o');
 function ssVat(s, id) {
   const c = s.c, v = SS_VAT[id], t = s.t, rong = s.rong;
-  const dai = ssDai(s), ngang = !rong && s.W > s.H * 1.3, d = rong ? s.H * 1.06 : dai ? Math.min(s.W, s.H * .72) : Math.min(s.W, s.H * (ngang ? 1.02 : 1)), x0 = s.cx - d / 2, y0 = rong ? -s.H * (id === 'taixiu' || id === 'baucua' || id === 'xocdia' ? 0 : .03) : dai ? s.H * (ngang ? -.02 : .12) : ngang ? 0 : (s.H - d) / 2;
+  const ngang = !rong && s.W > s.H * 1.3, d = rong ? s.H * 1.06 : Math.min(s.W, s.H * (ngang ? 1.02 : 1)), x0 = s.cx - d / 2, y0 = rong ? -s.H * (id === 'taixiu' || id === 'baucua' || id === 'xocdia' ? 0 : .03) : ngang ? 0 : (s.H - d) / 2;
   const tx = x0 + d * .5, ty = y0 + d * .41;
-  ssNen(s, 'v' + id + (dai ? 'd' : ''), k => {
+  ssNen(s, 'v' + id, k => {
     k.fillStyle = v.vien; k.fillRect(0, 0, s.W, s.H);
     const i = ssImg(id + '/o_canh'), w = rong ? 2 * Math.max(tx, s.W - tx) : Math.max(s.W, s.H);
     if (i) k.drawImage(i, tx - w / 2, ty - w * .41, w, w);
@@ -521,6 +523,7 @@ function ssVat(s, id) {
       const q = (t + tre) % 1.6, a = q < .2 ? 1 - q / .2 : 0, x = x0 + d * (.5 + ben * .38), y = y0 + d * .09;
       if (a) { ssSang(c, x, y, d * .18 * (1 + q * 2), '#ffd060', a); ssLap(c, x, y, d * .13, a); }
     }
+    if (id === 'thantai') no(ssNhip(t, 3, .3, 1.2), .5, .2, .26, 13);
     if (id === 'movang') no(ssNhip(t, 2.6, .2, 1.2), .5, .34, .28, 11);
   }
   for (let i = 0; i < 9; i++) {
@@ -725,15 +728,15 @@ function ssDauThu(s, loai, x, y, h, lech) { // mot dau thu quay ra ngoai: tho ph
 function ssLongHo(s) { // o sanh va bang quang cao: rong vang va ho bac lech cheo, quay lung vao nhau (khong dau dau), bang them hai la bai
   ssCanh(s, 'longho/nen', .42);
   const c = s.c, rong = s.rong, u = rong ? s.H * 1.05 : s.u, T = 3.2, v = s.t % T, n = Math.floor(s.t / T);
-  const dai = ssDai(s), cx = rong ? s.B.x + s.B.w * .56 : s.cx, h = u * (rong ? .74 : dai ? .43 : .59);
-  ssDauThu(s, 'rong', cx - u * (rong ? .42 : .2), s.H * (rong ? .46 : dai ? .32 : .26), h, 0);
-  ssDauThu(s, 'ho', cx + u * (rong ? .42 : .2), s.H * (dai ? .42 : .5), h, 1.8);
+  const cx = rong ? s.B.x + s.B.w * .5 : s.cx, h = u * (rong ? .66 : .59), dx = rong ? Math.min(u * .42, s.W - cx - h * .46) : u * .2; // bang hep: khong de dau ho tran mep
+  ssDauThu(s, 'rong', cx - dx, s.H * (rong ? .46 : .26), h, 0);
+  ssDauThu(s, 'ho', cx + dx, s.H * .5, h, 1.8);
   if (!rong) return;
   const lh = s.H * .34, ra = ssEm(ssTron(v, T - .4, .4)), la = [['*Ks', '*9h'], ['*4d', '*Qs'], ['*Jh', '*7c']][n % 3];
   [-1, 1].forEach((ben, i) => ssBay(c, la[i], [cx, s.H + lh], [cx + ben * u * .09, s.H * .72 + ra * s.H * .4], lh, ssTron(v, .15 + i * .15, .35), ssTron(v, .8 + i * .45, .3), ben * .09));
 }
 const SS_CANHS = {
-  vuontrai: s => tmCanh(s, ['vuontrai/nen', 'vuontrai/cay', 'vuontrai/trai', 'vuontrai/ong']),
+  vuontrai: s => tmCanh(s, ['vuontrai/nen', 'vuontrai/cay', 'vuontrai/trai']),
   tienlen: ssTienLen, phom: ssPhom, poker: ssPoker, xidach: ssXiDach, baccarat: ssBaccarat, caothap: ssCaoThap,
   sicbo: ssSicbo, hainhip: ssHaiNhip,
   denlong: ssDenLong, trungthu: ssTrungThu, ruong: ssRuong, rongbien: ssRongBien,

@@ -17,7 +17,7 @@ test('hinh trong canh co tep that', () => {
 });
 test('o sanh vat chu de: du lop va khop khung voi o tinh; ban ca khong con sung hay ca boi quanh', () => {
   const vat = new Function(js.match(/const SS_VAT = \{[\s\S]*?\n\};/)[0] + ';return SS_VAT')(), anh = new Function(doc('g/anh.js').split('const anh3d')[0] + ';return ANH')();
-  assert.equal(Object.keys(vat).length, 11);
+  assert.equal(Object.keys(vat).length, 13);
   for (const [id, v] of Object.entries(vat)) {
     const lop = Object.keys(v.lop).map(t => 'o_' + t);
     ['o_canh', ...lop].forEach(t => co(id + '/' + t));

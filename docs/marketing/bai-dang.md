@@ -3,7 +3,7 @@
 Mỗi bài kèm một hình trong `hinh/`. Đặt đối tượng 18+, chọn đúng nước đã duyệt.
 
 ## 1. Giới thiệu
-**VI:** 18+ · Chip ảo, không đổi ra tiền. OmegaVI gom 42 trò giải trí cho người lớn: bài, xúc xắc, vòng quay, bắn cá. Vào chơi để thư giãn, không phải để kiếm tiền.
+**VI:** 18+ · Chip ảo, không đổi ra tiền. OmegaVI gom 44 trò giải trí cho người lớn: bài, xúc xắc, vòng quay, bắn cá. Vào chơi để thư giãn, không phải để kiếm tiền.
 **EN:** 18+ · Virtual chips, no cash value. OmegaVI brings 42 games for grown-ups into one place: cards, dice, wheels and fishing. Play to unwind, not to earn.
 
 ## 2. Trò bài

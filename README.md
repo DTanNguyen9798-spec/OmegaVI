@@ -23,12 +23,12 @@ Lệnh khác của `server.js`: `--vai-tro <tên> <chu|quanly|ketoan|hotro>`, `-
 - `node dev.js doichieu`: so sổ cái với ví.
 - Xem đủ lệnh: `node dev.js --help`.
 
-Chỉ bản Dev có: ví khóa (chỉ máy chủ đổi chip) và sổ cái; "Ván của tôi" ở `/toi` (biên lai, tự kiểm kết quả, giới hạn chơi); lấy lại mật khẩu; giới thiệu, đại lý, đầu tư mô phỏng; cửa hàng chip mô phỏng và trợ giúp; nạp, rút giả lập và bàn VIP; phát hiện nhiều tài khoản; cấp máy 5 bậc; phát chip. Cách dùng: `HUONG-DAN.md`.
+Chỉ bản Dev có: ví khóa (chỉ máy chủ đổi chip) và sổ cái (bản thật có sẵn mã nhưng cờ `MAY_CHU_GIU_CHIP` đang tắt); "Ván của tôi" ở `/toi` (biên lai, tự kiểm kết quả, giới hạn chơi); yêu cầu hỗ trợ khi mất cả mã khôi phục; giới thiệu, đại lý, đầu tư mô phỏng; cửa hàng chip mô phỏng và trợ giúp; nạp, rút giả lập và bàn VIP; phát hiện nhiều tài khoản; cấp máy 5 bậc; phát chip. Cách dùng: `HUONG-DAN.md`.
 
 ## Trò chơi
-42 trò, khai trong `config.js`:
+44 trò, khai trong `config.js`:
 - Xúc xắc: Tài Xỉu, Bầu Cua, Xóc Đĩa, Tài Xỉu Hai Nhịp, Sicbo.
-- Bài lá: Xì Dách, Cao Thấp, Tiến Lên, Tiến Lên Đếm Lá, Phỏm, Liêng, Bài Cào, Poker Năm Lá, Poker Đổi Bài.
+- Bài lá: Xì Dách, Cao Thấp, Tiến Lên, Tiến Lên Đếm Lá, Sâm Lốc, Phỏm, Liêng, Mậu Binh, Bài Cào, Poker Năm Lá, Poker Đổi Bài.
 - Quay hình: Phố Đèn Lồng, Thị Trấn Bụi Đỏ, Mỏ Vàng Chuột Chũi, Rồng Biển Mây, Xưởng Kẹo Trái Cây, Rương Vịnh Biếc, Đêm Trung Thu, Thần Tài 3x3, Kho Ngọc Cổ, Vườn Trái Ngọt.
 - Bàn chơi: Lô Tô, Vòng Quay Lộc, Bánh Xe Vịnh, Baccarat, Rồng Hổ, Keno, Đua Thú.
 - Giải trí: Mẻ Lưới Đầy, Sông Nước Miền Tây, Vực Sâu, Long Cung, Biển Băng, Diều Gặp Gió, Thả Bi, Thuyền Vượt Sóng, Leo Tháp, Cào Thẻ, Đảo Kho Báu.
@@ -37,6 +37,8 @@ Tài Xỉu có **Nặn bát** và lịch sử các ván gần đây. Xóc Đĩa 
 
 Vài trò mới (mức trả là mức gốc, quản trị chỉnh được):
 - **Liêng:** ba lá, đấu ba máy. Đặt gà, xem bài rồi úp, theo hoặc tố. Sáp > Liêng > Ảnh > điểm. Người thắng nhận 95% cả gà. Người chơi giỏi nhất thu về khoảng 93,8% ở cấp máy đang chạy (đo mô phỏng, `node test/lieng-do.js`); mức trả không chỉnh được.
+- **Sâm Lốc:** mười lá, đấu ba máy, không xét chất, có báo Sâm. Về nhất nhận x2,1, báo Sâm trọn lọt x2,3, thua thì mỗi lá đã ra được hoàn 1/10 mức. Người mô phỏng giỏi nhất thu khoảng 95% (sai số ±1,5), đo bằng `node test/samloc-do.js`.
+- **Mậu Binh:** 13 lá xếp ba chi, so với nhà cái. Ăn 1, 2, 3 chi nhận x0,6, x1,2, x2,1. Người xếp giỏi nhất thu về khoảng 96,8%, bấm Xếp gợi ý khoảng 93% (`node test/maubinh-do.js`); mức trả không chỉnh được.
 - **Lô Tô:** tờ 3 hàng 5 số, rút tối đa 60 bi trong 90, kinh càng sớm thưởng càng lớn. Trả về 96,39%.
 - **Đua Thú:** sáu con thú, đặt con về nhất (đặt được nhiều con), hệ số x3,2 đến x19,2. Trả về 95,2% đến 96% tùy con.
 - **Vòng Quay Lộc:** bánh xe 24 ô bằng nhau, hệ số từ x0 đến x8. Trả về 95,83%.
@@ -67,7 +69,7 @@ Năm bàn chung (Rồng Hổ, Baccarat, Roulette, Sicbo, Xóc Đĩa) ở đầu 
 - `tep-live.js` (danh sách tệp bản thật được phát), `dong-goi.js` (đóng gói).
 - `socai.js`, `vi.js`: sổ cái và ví khóa (đang dùng ở Dev).
 - `gioithieu*`, `daily*`, `dautu*`, `khuyenmai*`, `cuahang*`, `hotro*`, `naprut*`, `nganhang*`, `banvip*`, `vanhanh*`, `khoiphuc*`, `datk.js`, `phat-*`, `baocao-dev.js`: tính năng chỉ có ở Dev.
-- `dev.js`, `dev/`: công cụ Dev. `choi.js`, `g/choi.js` (máy chủ rút ván), `congbang.js`, `congbang-tinh.js`, `tinhlai.js` (cam kết băm, tính lại ván), `dangky.js` (captcha đăng ký): hiện chỉ bản Dev dùng.
+- `dev.js`, `dev/`: công cụ Dev. `choi.js`, `g/choi.js`, `maynghi.js`, `vi.js`, `socai.js`, `congbang.js`, `congbang-tinh.js`, `tinhlai.js` (máy chủ rút ván, giữ chip, cam kết băm): bản Dev dùng, bản thật chỉ dùng khi bật `MAY_CHU_GIU_CHIP`. `captcha.js`, `makhoiphuc.js` (captcha đăng ký, mã khôi phục): cả hai bản dùng. `dangky.js`, `khoiphuc.js`: phần riêng của Dev.
 - `test/`: kiểm thử (`node --test`). `tai/`: đo tải. `node tai/do-soi.js` đo bộ soi gian lận bắt được bao nhiêu.
 
 ## Giới hạn hiện tại

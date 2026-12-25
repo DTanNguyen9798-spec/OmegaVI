@@ -95,7 +95,7 @@ Chạm lá muốn giữ|Primi riba e kartanan ku bo ke wanta
 Chưa có bộ|Ainda no tin kombinashon
 Giữ cả năm lá|Wanta tur sinku
 Đổi # lá|Kambia # karta
-Đã đặt|Apostá
+Đã đặt|Apuesta
 Chia năm lá.|Ta parti sinku karta.
 Chạm để giữ, rồi đổi các lá còn lại một lần.|Primi pa wanta, despues kambia e restu un biaha.
 Trả theo năm lá sau khi đổi.|Ta paga segun e sinku kartanan despues di kambio.
@@ -105,16 +105,16 @@ Cóc ngậm tiền|Sapo di plaka
 Hồ lô ngọc|Kalbas di jade
 Tiền cổ|Moneda bieu
 Quạt trầm|Wairu di sándalo
-Thần Tài|Dios di Rikesa
+Hũ vàng|Pòchi di oro
 # đường trúng|# liña ganador
 Chưa trúng|No a gana
-# Thần Tài|# Dios di Rikesa
+# Hũ vàng|# Pòchi di oro
 # Thỏi vàng|# Staf di oro
 # Cóc ngậm tiền|# Sapo di plaka
 # Hồ lô ngọc|# Kalbas di jade
 # Tiền cổ|# Moneda bieu
 # Quạt trầm|# Wairu di sándalo
-Tượng Thần Tài thay được mọi hình, đường có Thần Tài thay hình được nhân đôi.|Dios di Rikesa ta remplasá kualke símbolo, i e liña ku e kompletá ta paga dòbel.
+Hũ vàng thay được mọi hình, đường có Hũ vàng thay hình được nhân đôi.|E Pòchi di oro ta remplasá kualke símbolo, i e liña ku e kompletá ta paga dòbel.
 # cách trúng|# manera di gana
 Ngọc bích|Disko di jade
 Trống đồng|Tambú di brons
@@ -141,7 +141,7 @@ Số ván|Rondanan
 Thưởng|Premio
 Chưa đủ ván|Sigui hunga
 Chưa đủ điều kiện|Ainda bo no ta kualifiká
-Hết suất|Tur a wòrdu tumá
+Hết suất|Kaba
 Tham gia|Partisipá
 Bắt đầu #/#/#|Ta kuminsá #/#/#
 Bắt đầu #/#/# #:#|Ta kuminsá #/#/# #:#
@@ -439,6 +439,10 @@ Rút thêm|Karta
 Dừng|Keda
 Dừng (#)|Stòp (#)
 Chia bài|Parti
+Chia nhanh|Reparti lihé
+Tổng cược:|Apuesta total:
+Tổng thắng:|Ganashi total:
+Bỏ qua màn chào|Salta introdukshon
 Chia bài (#)|Parti (#)
 Chia (#)|Parti (#)
 Gần # hơn thì thắng, quá # là thua.|Esun mas serka di # ta gana, mas ku # ta pèrdè.
@@ -585,6 +589,38 @@ Con|Hungadó
 Cái|Banka
 Hòa|Empate
 ăn #:#|ta paga #:#
+Con đôi|Par di Hungadó
+Cái đôi|Par di Banka
+Đôi hoàn hảo|Par perfekto
+Một bên đôi|Un di e dos parnan
+Cửa phụ xét theo lá bài, kể cả khi Hòa.|E apuestanan banda ta bai segun e kartanan, tambe ora ta empate.
+Đôi là hai lá đầu của một bên cùng bậc.|Un par ta e promé dos kartanan di un banda ku mesun balor.
+Con đôi, Cái đôi xét riêng từng bên, Một bên đôi là Con hoặc Cái có đôi.|Par di Hungadó i Par di Banka ta wak un banda; Un di e dos parnan ta gana si Hungadó òf Banka tin par.
+Đôi hoàn hảo là đôi cùng chất ở Con hoặc Cái, trả một lần dù cả hai bên đều có.|Par perfekto ta un par di mesun sorto serka Hungadó òf Banka, paga un biaha so asta si tur dos tin.
+Tài là cả ván dùng # hoặc # lá, Xỉu là đúng # lá.|Grandi ta nifiká ku e ronda ta usa # òf # karta, Chikí ta nifiká eksaktamente # karta.
+Tiền thắng cửa phụ làm tròn xuống.|Ganashi di apuesta banda ta wòrdu rondó pa abou.
+Hệ số cửa phụ|Pago di apuestanan banda
+Con đôi ăn #:#|Par di Hungadó ta paga #:#
+Con đôi nhận x#|Par di Hungadó ta paga x#
+Con đôi #%|Par di Hungadó #%
+Cái đôi ăn #:#|Par di Banka ta paga #:#
+Cái đôi nhận x#|Par di Banka ta paga x#
+Cái đôi #%|Par di Banka #%
+Đôi hoàn hảo ăn #:#|Par perfekto ta paga #:#
+Đôi hoàn hảo nhận x#|Par perfekto ta paga x#
+Đôi hoàn hảo #%|Par perfekto #%
+Một bên đôi ăn #:#|Un di e dos parnan ta paga #:#
+Một bên đôi nhận x#|Un di e dos parnan ta paga x#
+Một bên đôi #%|Un di e dos parnan #%
+Tài ăn #:#|Grandi ta paga #:#
+Tài nhận x#|Grandi ta paga x#
+Tài #%|Grandi #%
+Xỉu ăn #:#|Chikí ta paga #:#
+Xỉu nhận x#|Chikí ta paga x#
+Xỉu #%|Chikí #%
+Xỉu ăn #:#.|Chikí ta paga #:#.
+Xỉu nhận x#.|Chikí ta paga x#.
+Xỉu #%.|Chikí #%.
 Hòa #|Empate #
 Con #|Hungadó #
 Cái #|Banka #
@@ -726,6 +762,13 @@ Băng|Frisa
 Bom|Bòm
 Mồi|Azina
 Cẩm nang|Guia
+Bảng cá|Tabel di piska
+Đặc biệt|Spesial
+Chọn súng|Skohe kañon
+Thép Xanh|Staal Blou
+Lục Bảo|Smaragdo
+Hoàng Kim|Oro Real
+Hỏa Long|Dragon di Kandela
 Trùm|Boss
 Cá lớn|Piská grandi
 Cá vừa|Piská mediano
@@ -837,14 +880,55 @@ Mật khẩu và tài khoản|Kontraseña i kuenta
 Mật khẩu hiện tại|Kontraseña aktual
 Mật khẩu mới|Kontraseña nobo
 Đổi mật khẩu|Kambia kontraseña
-Đổi xong, các máy khác sẽ bị đăng xuất.|E otro aparatonan lo sali for di e kuenta.
 Đã đổi mật khẩu.|Kontraseña a kambia.
 Gõ mật khẩu để xóa tài khoản|Skirbi bo kontraseña pa kita e kuenta
 Xóa là mất hết chip, điểm và tiến độ, không lấy lại được.|Tur chip, punto i progreso lo pèrdè i no por haña nan bèk.
 Xóa tài khoản|Kita kuenta
 Đã xóa tài khoản.|Kuenta a wòrdu kitá.
 Tên từ # ký tự, mật khẩu từ # ký tự.|Nòmber: # lèter òf mas. Kontraseña: # òf mas.
-Hãy nhớ mật khẩu: chưa có cách lấy lại.|Kòrda bo kontraseña: ainda no por rekuper'é.
+Mã khôi phục của bạn|Bo kódigo di rekuperashon
+Chỉ hiện một lần này.|E ta aparesé solamente e biaha aki.
+Chép ra giấy và cất kỹ: quên mật khẩu thì dùng mã này để đặt lại.|Skirbié riba papel i ward'é bon: si bo lubidá bo kontraseña, usa e kódigo aki pa pone un nobo.
+Đừng gửi cho ai.|No mand'é pa niun hende.
+Lỡ mất mã thì tạo mã khác ở Tính năng, mục Mật khẩu và tài khoản.|Si bo pèrdè e kódigo, krea un otro den Menú, bou di Kontraseña i kuenta.
+Chép mã|Kopia kódigo
+Tôi đã cất mã|Mi a warda e kódigo
+Máy này không cho chép tự động.|E aparato aki no ta pèrmití kopia outomátiko.
+Mã đã được bôi đen, bạn tự chép nhé.|E kódigo ta selektá; kopi'é bo mes.
+Lấy lại mật khẩu|Rekuperá kontraseña
+Mã khôi phục|Kódigo di rekuperashon
+Đổi xong thì mọi máy đang đăng nhập bị thoát và bạn nhận một mã khôi phục mới.|Despues di e kambio, tur aparato konektá lo sali for di e kuenta i bo ta haña un kódigo di rekuperashon nobo.
+Mất cả mật khẩu lẫn mã khôi phục thì hiện chưa có cách lấy lại tài khoản.|Si bo pèrdè tantu bo kontraseña komo bo kódigo di rekuperashon, na e momentu aki no tin manera pa rekuperá e kuenta.
+Đặt mật khẩu mới|Pone kontraseña nobo
+Quay lại đăng nhập|Bèk pa drenta
+Không nhìn được hình|Mi no por mira e imágen
+Tạo xong sẽ hiện mã khôi phục đúng một lần: chép lại, quên mật khẩu thì dùng mã đó.|Despues, un kódigo di rekuperashon ta aparesé un solo biaha: skirbié i us'é si bo lubidá bo kontraseña.
+Quên mật khẩu|Mi a lubidá mi kontraseña
+Gõ mật khẩu để tạo mã khôi phục|Skirbi bo kontraseña pa krea un kódigo di rekuperashon
+Mã khôi phục dùng để đặt lại mật khẩu khi quên.|Ku e kódigo di rekuperashon bo por pone un kontraseña nobo si bo lubid'é.
+Tạo mã khôi phục|Krea kódigo di rekuperashon
+Mất kết nối nên chưa biết đã đổi xong chưa.|E konekshon a kai, pues nos no sa si e kambio a pasa.
+Thử đăng nhập bằng mật khẩu mới trước.|Purba drenta ku e kontraseña nobo promé.
+Đăng nhập bằng mật khẩu mới nhé.|Drenta ku e kontraseña nobo.
+Bạn không cần nhập mã.|Bo no mester skirbi e kódigo.
+Đợi # giây rồi bấm Tạo tài khoản, máy sẽ báo khi xong.|Warda # sekònde i despues primi Krea kuenta. Bo lo haña un aviso ora e tempu pasa.
+Đã đợi xong.|E tempu di warda a pasa.
+Bấm Tạo tài khoản nhé.|Primi Krea kuenta awor.
+Bạn đã có mã khôi phục.|Bo tin un kódigo di rekuperashon kaba.
+Tạo mã mới thì mã cũ hết hiệu lực.|Si bo krea un kódigo nobo, esun bieu no ta bale mas.
+Bạn chưa có mã khôi phục dùng được.|Bo no tin un kódigo di rekuperashon ku ta bale.
+Đổi mật khẩu thì mã cũ cũng hết hiệu lực.|Si bo kambia bo kontraseña, e kódigo bieu tampoko no ta bale mas.
+Hãy tạo mã rồi cất kỹ.|Krea un kódigo i ward'é bon.
+Đang có nhiều tài khoản mới được tạo nên cần thêm một bước.|Hopi kuenta nobo ta wòrdu kreá, p'esei mester di un paso mas.
+Nhập mã trong hình rồi bấm lại.|Skirbi e kódigo di e imágen i primi atrobe.
+Lượt đợi đã hết hạn.|Bo tempu di warda a vense.
+Nhập mã trong hình, hoặc đợi lại từ đầu.|Skirbi e kódigo di e imágen, òf kuminsá warda di nobo.
+Chưa đợi đủ thời gian.|Bo no a warda sufisiente ainda.
+Đợi thêm một chút rồi bấm lại.|Warda un tiki mas i primi atrobe.
+Cách đợi này đang hết lượt.|E opshon di warda aki a kaba pa awor.
+Thử lại sau, nhờ người khác đọc giúp mã, hoặc liên hệ theo mục # của Điều khoản sử dụng.|Purba atrobe mas lat, pidi un hende lesa e kódigo pa bo, òf tuma kontakto manera ta pará den sekshon # di e Kondishonnan di uso.
+Không đặt lại được.|No por a pone un kontraseña nobo.
+Kiểm tra tên và mã khôi phục.|Kontrolá e nòmber i e kódigo di rekuperashon.
 Chuyển tiến độ khách sang tài khoản này|Pasa progreso di bishitante na e kuenta aki
 Tiến độ khách vẫn giữ trên máy này, đăng xuất là thấy lại.|Progreso di bishitante ta keda riba e aparato aki; sali pa mir'é atrobe.
 Tạo tài khoản|Krea kuenta
@@ -952,7 +1036,7 @@ Quân Q gỗ|Q di palu
 Ủng da|Bota di kueru
 Nồi đậu|Wea di bonchi
 Ngựa gỗ|Kabai di zoya
-Cảnh trưởng Gấu Mèo|Sheriff Mapache
+Cặp súng lục|Dos revòlver
 Huy hiệu x#|Plachi x#
 Tem thư|Karta ku stèmpel
 Tem thư (ô bất kỳ)|Karta ku stèmpel (unda ku ta)
@@ -961,7 +1045,7 @@ Tem thư (ô bất kỳ)|Karta ku stèmpel (unda ku ta)
 Cuốc|Piki
 Xe goòng|Garoshi di mina
 Mũ đèn|Hèlm ku lus
-Chuột chũi|Mòl
+Bó thuốc nổ|Pakete di dinamita
 Cuốc bạc|Piki di plata
 Cục vàng|Pida oro
 Quạt lụa|Wairu di seda
@@ -1143,7 +1227,7 @@ Măng cụt|Mangostan
 Thanh long|Fruta di draak
 Xoài chín|Manggo hechu
 Dưa hấu|Patia
-Ong vàng|Abeha di oro
+Hũ mật vàng|Pòchi di honing di oro
 thay mọi trái|ta remplasá kualke fruta
 Hệ số theo lần nổ|Multiplikador pa eksploshon
 Đủ # trái trên một dây là nổ|# fruta riba un liña ta bòm
@@ -1153,7 +1237,7 @@ Nổ # lần, nhận #.|# eksploshon, a risibí #.
 Chip nhận cho một dây ở mức đặt #, với # · # · # trái liền nhau, chưa nhân hệ số.|Chip pa liña na apuesta #, pa # · # · # fruta siguí, promé ku multiplikador.
 # dây cố định, tính từ cột ngoài cùng bên trái.|# liña fiho, kontá for di e kolom mas robes.
 Mỗi dây trả một lần, các dây cộng dồn.|Kada liña ta paga un biaha; liñanan ta suma.
-Ong vàng chỉ ra ở cột #, #, #.|E abeha di oro ta sali den kolom #, #, # so.
+Hũ mật vàng chỉ ra ở cột #, #, #.|E pòchi di honing di oro ta sali den kolom #, #, # so.
 Trái trúng nổ, trái phía trên rơi xuống và trái mới lấp chỗ trống.|Fruta ganador ta bòm, fruta ariba ta kai i fruta nobo ta yena e habrínan.
 Hết dây trúng thì xong ván.|E ronda ta kaba ora niun liña no gana.
 Hệ số theo từng lần nổ liên tiếp: x#, x#, x#, x#, x#, sau đó giữ x#.|Multiplikador pa kada eksploshon siguí: x#, x#, x#, x#, x#, despues ta keda x#.
@@ -1600,6 +1684,9 @@ Máy nghĩ nước bị gián đoạn. Ván vẫn giữ nguyên, thử lại sau
 Đang có quá nhiều ván cùng lúc. Đợi vài giây rồi thử lại.|Tin demasiado ronda na mes momentu. Warda un par di sekònde i purba atrobe.
 Máy đang nghĩ nước, đợi một chút.|E bòtnan ta pensa, warda un ratu.
 Máy chủ đang tắt.|E server ta serando.
+Không cần mã trong hình nữa. Bấm Tạo tài khoản nhé.|E kódigo den e imágen no ta nesesario mas. Primi Krea kuenta.
+Đổi xong, các máy khác sẽ bị đăng xuất và mã khôi phục cũ hết hiệu lực.|Despues di e kambio, e otro aparatonan ta sali for di e kuenta i e kódigo di rekuperashon bieu no ta bal mas.
+Đã đổi mật khẩu nên mã khôi phục cũ hết hiệu lực. Bấm Tạo mã khôi phục để lấy mã mới.|Bo a kambia bo password, pues e kódigo di rekuperashon bieu no ta bal mas. Primi Krea kódigo di rekuperashon pa haña un nobo.
 Máy|Bot
 Máy #|Bot #
 Máy # +#|Bot # +#
@@ -1786,7 +1873,10 @@ Số dư đã tới mức dừng, tự bắn đã tắt|Saldo a yega bo límite,
 Quên mật khẩu?|Bo a lubidá bo kontraseña?
 Có yêu cầu đặt lại mật khẩu tài khoản của bạn.|Tin un petishon pa reset e kontraseña di bo kuenta.
 Xem ngay|Wak awor
-Tạo xong sẽ hiện mã khôi phục một lần: chép lại để dùng khi quên mật khẩu.|Despues lo mira un kódigo di rekuperashon un biaha so: skirbié pa ora bo lubidá bo kontraseña.
+Mất mã khôi phục: gửi yêu cầu hỗ trợ|Mi a pèrdè e kódigo di rekuperashon: manda un petishon pa yudansa
+Tài khoản đang tạm khóa vì có người báo bị chiếm.|E kuenta aki ta será temporalmente pasobra un hende a rapòrtá ku otro a tuma e kuenta over.
+Vào trang Quên mật khẩu: dùng mã phiếu để đặt mật khẩu mới.|Bai na e página Mi a lubidá mi kontraseña: usa e kódigo di bo petishon pa pone un kontraseña nobo.
+Nếu bạn không báo việc này, gửi yêu cầu hỗ trợ ở đó ngay.|Si no ta bo a rapòrtá esaki, manda un petishon pa yudansa einan mesora.
 Đua Thú|Kareda di bestia
 Báo Đốm|Leopardo manchá
 Ngựa Ô|Kabai pretu
@@ -2327,7 +2417,6 @@ Bạn đã có món này rồi.|Bo tin e artíkulo aki kaba.
 Món này đã phát hết mức.|E artíkulo aki a kaba.
 Bạn còn chip ở bàn Casino Live.|Bo tin chip ainda na un mesa di Casino Live.
 Mang chip về ví rồi xóa.|Hiba e chipnan bek na bo portamoneda i despues kita.
-Mật khẩu không đúng.|Kontraseña robes.
 Nhập tên tài khoản.|Yena e nòmber di kuenta.
 Tạm ngừng nhận cược để đối chiếu sổ chip.|Apuesta ta pará pa kontrolá e buki di chip.
 Ván đang dở vẫn chơi nốt được.|Bo por kaba e rònde ku ta andando.
@@ -2345,4 +2434,89 @@ Phần kiểm lại không loại trừ được việc đó.|E kontrol no por e
 Đã mở hạt: kiểm được một phần|Simia revelá: por verifiká parsialmente
 Quá nhiều hạt trong một ván.|Demasiado simia den un ronde.
 Đợi ván sau.|Warda e siguiente ronde.
+Đây là trò chơi: chip trả về do máy chủ tạo ra theo bảng có sẵn, không có kinh doanh hay sinh lời nào đứng sau.|Esaki ta un wega: e server ta krea e chipnan ku ta wòrdu pagá segun un tabèl fiho. No tin ningun negoshi ni ganashi real su tras.
+Ngoài đời không có khoản đầu tư nào chắc chắn lời. Ai hứa như vậy thì nên coi là lừa đảo.|Den bida real no tin ningun inversion ku ganashi garantisá. Si un hende primintí esei, konsiderá esei komo un estafa.
+Nhiều hơn giá # chip chơi|Chip di wega riba e preis: #
+Ít hơn giá # chip chơi|Chip di wega bou di e preis: #
+Bằng đúng giá gói|Eksaktamente e preis di e pakèt
+Gói này vừa đổi điều kiện. Xem lại rồi hãy đăng ký.|E kondishonnan di e pakèt aki a kaba di kambia. Kontrolá nan promé ku bo tuma e pakèt.
+Trang đang mở là bản cũ. Tải lại trang rồi đăng ký lại.|E página habrí ta un vershon bieu. Rekargá e página i despues purba tuma e pakèt atrobe.
+Hoa hồng chỉ là chip chơi, không đổi ra tiền.|Komishon ta solamente chip di wega i no por kambia pa plaka.
+Mậu Binh|Poker chines
+Chi đầu|Dilanti
+Chi giữa|Meimei
+Chi cuối|Patras
+Ăn chi|Gana
+Thua|Pèrdè
+Mậu thầu|Karta haltu
+Đôi|Un par
+Binh lủng: chi giữa mạnh hơn chi cuối.|Man inválido: esun di meimei ta mas fuerte ku esun patras.
+Binh lủng: chi đầu mạnh hơn chi giữa.|Man inválido: esun dilanti ta mas fuerte ku esun di meimei.
+Đổi lại rồi mới chốt được|Kambia karta pa drecha promé ku konfirmá
+Xếp xong thì bấm Chốt bài|Ordená bo mannan i primi Konfirmá
+Xếp gợi ý|Sugerí
+Chốt bài|Konfirmá
+Ăn # chi|Man ganá: #
+Bạn ăn # chi.|Man ku bo a gana: #.
+Nhà cái ăn cả ba chi.|E banka a gana tur tres man.
+Bạn và nhà cái mỗi bên # lá, xếp thành chi đầu # lá, chi giữa # lá, chi cuối # lá.|Abo i e banka ta haña # karta kada un, pa forma un man dilanti di # karta, un di meimei di # karta i un patras di # karta.
+Chạm hai lá để đổi chỗ, hoặc kéo lá này thả lên lá kia.|Primi dos karta pa kambia nan di lugá, òf lastra un karta riba un otro.
+Chi cuối không được yếu hơn chi giữa, chi giữa không được yếu hơn chi đầu.|E man patras no por ta mas suak ku esun di meimei, i esun di meimei no por ta mas suak ku esun dilanti.
+Xếp sai là binh lủng: trò báo ngay và không cho chốt.|Un órden robes ta un man inválido: e wega ta avisá bo mesora i no ta laga bo konfirmá.
+So từng chi với nhà cái, bằng nhau thì nhà cái ăn chi đó.|Kada man ta wòrdu kompará ku esun di e banka; si nan ta igual, e banka ta gana e man ei.
+Hệ số là số chip nhận lại, gồm cả tiền đặt, làm tròn xuống.|E multiplikadornan ta e total ku ta bolbe, inkluso apuesta, rondoná pa abou.
+Không ăn chi nào thì mất tiền đặt.|Si bo no gana ningun man, bo ta pèrdè bo apuesta.
+Từ nhỏ tới lớn: mậu thầu, đôi, hai đôi, ba lá, sảnh, thùng, cù lũ, tứ quý, thùng phá sảnh.|Di abou pa haltu: karta haltu, un par, dos par, tres meskos, skalera, flush, full house, kuater meskos, straight flush.
+Cùng loại thì so lá từ to xuống, không so chất.|Ku e mesun tipo di man, e kartanan ta wòrdu kompará di haltu pa abou; e tipo di karta (♠♥♦♣) no ta konta.
+A # # # # là sảnh nhỏ nhất.|A # # # # ta e skalera di mas abou.
+Không có thắng trắng.|No tin viktoria instantáneo.
+Nhà cái chỉ nhìn bài của nó và luôn xếp theo một luật cố định, giống hệt nút Xếp gợi ý: chấm điểm từng chi theo bảng có sẵn, lấy cách xếp có tổng điểm cao nhất.|E banka ta wak su mes kartanan so i semper ta ordená nan ku un regla fiho, meskos ku e boton Sugerí: e ta duna kada man punto segun un tabèl fiho i ta skohe e ordenashon ku e total mas haltu.
+Đo bằng máy: xếp theo gợi ý thu về khoảng #%, xếp giỏi nhất khoảng #% tổng đặt.|Midí ku kòmpiuter: sigui e sugerensia ta duna bèk rònt di #%, i e mihó wega posibel rònt di #% di e total apostá.
+Sâm Lốc|Sam Loc
+SÂM LỐC|SAM LOC
+SÂM!|SAM!
+Mười lá|Dies karta
+Mỗi nhà # lá.|Kada hungadó ta haña # karta.
+Không xét chất: cùng bậc thì không chặn được nhau.|Palo no ta konta: un karta di e mesun balor no por bati e otro.
+Bộ: rác, đôi, ba, tứ quý, sảnh từ # lá (không chứa #).|Kombinashon: karta so, par, tres meskos, kuater meskos, skalera di # karta òf mas (sin #).
+Không có đôi thông.|No tin pareanan konsekutivo.
+Chặn bằng bộ cùng loại, cùng số lá, bậc cao hơn.|Bati ku un kombinashon di e mesun tipo i kantidat di karta, pero ku balor mas haltu.
+Người đi trước rút ngẫu nhiên mỗi ván.|E promé hungadó ta wòrdu lotá kada ronda.
+Chặt heo: tứ quý chặt # heo hoặc đôi heo.|Korte: kuater meskos ta korta # dos òf un par di dos.
+Chặt chỉ giành lượt, không phạt thêm chip.|E korte ta gana e turno so; no tin kastigu èkstra di chip.
+Được về bằng heo, không phạt thối.|Bo por sali ku un dos sin kastigu.
+Tới trắng, thắng ngay: tứ quý heo, sảnh mười lá liền nhau, năm đôi.|Victoria direkto: kuater dos, un skalera di tur dies karta, sinku par.
+Về nhất nhận x# mức đặt, tính cả vốn.|E promé ta haña x# e apuesta, inkluso apuesta.
+Thua thì mỗi lá bạn đã ra được hoàn #/# mức đặt.|Si bo pèrdè, kada karta ku bo a hunga ta duna #/# di e apuesta bèk.
+Báo Sâm: trước lá đầu, bạn được hỏi trước, sau đó từng máy chỉ nhìn bài của mình mà quyết.|Yama Sam: promé ku e promé karta ta puntra bo promé, despues kada bot ta disidí wak su mes kartanan so.
+Người báo đi trước và phải ra hết bài mà không bị ai chặn.|Esun ku yama ta hunga promé i mester hunga tur su kartanan sin ku ningun hende bati nan.
+Chặn được một lần là ván kết thúc ngay, người chặn thắng và nhận như về nhất.|Un biaha ku un hende bati, e ronda ta kaba mes ora; esun ku bati ta gana i ta haña pago komo promé.
+Bạn báo Sâm trọn lọt thì nhận x# mức đặt.|Si bo Sam pasa, bo ta haña x# e apuesta.
+Báo hỏng mất cả mức đặt, không được hoàn.|Si e faya, bo ta pèrdè henter e apuesta sin haña nada bèk.
+Đây là trò đối kháng có kỹ năng nên tỉ lệ trả về tùy cách đánh.|Esaki ta un wega di abilidat kontra otro hungadó, p'esei e retorno ta dependé di kon bo ta hunga.
+Đo bằng máy chơi thử nhiều ván:|Midí pa kòmpiuter riba hopi ronda:
+Đánh đơn giản, chặn được là chặn: khoảng #%.|Hunga simpel, bati semper ku por: rònt di #%.
+Đánh và báo Sâm như máy: khoảng #%.|Hunga i yama Sam manera e botnan: rònt di #%.
+Người chơi giỏi nhất đo được: khoảng #%.|E hungadó mas fuerte midí: rònt di #%.
+Về nhất nhận # chip, báo Sâm trọn lọt # chip.|E promé ta haña # chip, un Sam ku pasa # chip.
+Thua thì mỗi lá đã ra được hoàn # chip.|Si bo pèrdè, kada karta hungá ta duna # chip bèk.
+Báo Sâm|Yama Sam
+BÁO SÂM|SAM YAMÁ
+Không báo|No yama
+Báo Sâm: đi trước, ra hết bài mà không ai chặn được thì nhận x#, bị chặn là thua.|Yama Sam: hunga promé, i si bo hunga tur karta sin ku ningun hende bati, bo ta haña x#; si un hende bati, bo ta pèrdè.
+Không báo thì bạn vẫn đi trước.|Si bo no yama, toch bo ta hunga promé.
+Không báo thì @ đi trước.|Si bo no yama, @ ta hunga promé.
+Xem bài rồi chọn: báo Sâm hay không?|Wak bo kartanan i skohe: yama Sam òf no?
+Các nhà khác xét báo Sâm…|E otro hungadónan ta disidiendo si nan ta yama Sam…
+Về nhất #|Promé #
+Hoàn # chip cho # lá bạn đã ra.|# chip bèk pa e # kartanan ku bo a hunga.
+Bạn báo Sâm|Bo ta yama Sam
+Bạn không báo Sâm|Bo no ta yama Sam
+Bạn báo Sâm thành công.|Bo Sam a pasa.
+@ báo Sâm|@ ta yama Sam
+@ không báo Sâm|@ no ta yama Sam
+@ báo Sâm thành công|Sam di @ a pasa
+Bạn chặn được Sâm của @|Bo a stòp e Sam di @
+@ chặn được Sâm của bạn|@ a stòp bo Sam
+@ chặn được Sâm của @|@ a stòp e Sam di @
 `);

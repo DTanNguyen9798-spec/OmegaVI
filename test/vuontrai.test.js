@@ -7,7 +7,7 @@ const HAT = 'const hat = s => n => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s
 // Luoi khong day nao trung: moi cot mot loai trai
 const XEP = "['man', 'chom', 'khe', 'mang', 'thanh'].map(k => Array(4).fill(k))";
 
-test('một dây: tính từ cột trái, đủ 3 mới trả, Ong vàng thay được', () => {
+test('một dây: tính từ cột trái, đủ 3 mới trả, Hũ mật vàng thay được', () => {
   const { run } = tao();
   const n = l => run(`VT.line(${JSON.stringify(l)})`);
   assert.equal(n(['man', 'man', 'khe', 'man', 'man']), 0);

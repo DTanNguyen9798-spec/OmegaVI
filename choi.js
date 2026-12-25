@@ -13,7 +13,7 @@ let nguon = n => crypto.randomInt(n); // voiNguon() doi tam sang so cua van (cam
 const tron = x => { const n = Math.round(x); return Math.abs(x - n) < 1e-6 ? n : Math.floor(x) + (nguon(2 ** 32) / 2 ** 32 < x - Math.floor(x)); };
 // Dung lai dung luat va bang tra cua ban choi o trinh duyet: nap ca bo tro nhu sanh (maychoi.js), nhu live.js
 const L = nap();
-const { BC, XD, SB, bnShoe, bnBacPlay, bnBacBack, bnLhWin, bnLhBack, sbBack } = L('({ BC, XD, SB, bnShoe, bnBacPlay, bnBacBack, bnLhWin, bnLhBack, sbBack })');
+const { BC, XD, SB, bnShoe, bnBacPlay, bnBacBack, BN_BAC_CUA, bnLhWin, bnLhBack, sbBack } = L('({ BC, XD, SB, bnShoe, bnBacPlay, bnBacBack, BN_BAC_CUA, bnLhWin, bnLhBack, sbBack })');
 const { BN_WHEEL, BN_OUT, PK, pkRank, RV_BAG, RV_LINES, rvLine, TB, knMul } = L('({ BN_WHEEL, BN_OUT, PK, pkRank, RV_BAG, RV_LINES, rvLine, TB, knMul })');
 // Bo 416 la cua Baccarat, Rong Ho giu thu tu tu van truoc: xep lai nhu moi de ket qua chi phu thuoc so cua van
 const SHOE_MOI = L('BN_SHOE.slice()');
@@ -82,7 +82,7 @@ const LUAT = {
   xocdia: nhieuCua('xocdia', Object.keys(XD), r => [1, 2, 3, 4].map(() => r(2)),
     (b, kq) => Object.entries(b).reduce((s, [k, v]) => s + (XD[k][2](tong(kq)) ? tron(v * XD[k][1]) : 0), 0)),
   longho: nhieuCua('longho', ['d', 't', 'h'], (r, bai) => { const [d, t] = bai ?? bnShoe(2, r); return { d, t, win: bnLhWin(d, t) }; }, (b, kq) => bnLhBack(b, kq.win)),
-  baccarat: nhieuCua('baccarat', ['p', 'b', 't'], (r, bai) => { const l = bai ?? bnShoe(6, r); let i = 0; return bnBacPlay(() => l[i++]); }, (b, kq) => bnBacBack(b, kq.win)),
+  baccarat: nhieuCua('baccarat', BN_BAC_CUA, (r, bai) => { const l = bai ?? bnShoe(6, r); let i = 0; return bnBacPlay(() => l[i++]); }, (b, kq) => bnBacBack(b, kq)),
   sicbo: nhieuCua('sicbo', Object.keys(SB), r => [r(6) + 1, r(6) + 1, r(6) + 1], (b, kq) => sbBack(b, kq)),
   // r(37) la vi tri o tren banh xe, khong phai so (kich ban DEV cung tinh theo vi tri)
   roulette: nhieuCua('roulette', [...Array.from({ length: 37 }, (_, i) => 'n' + i), ...Object.keys(BN_OUT)], r => ({ n: BN_WHEEL[r(37)] }), (b, kq) => L('TILE.ban')('roulette', b, kq)),
@@ -242,6 +242,7 @@ function theoCa(tro, cfg, tinh) {
 // Bai doi khang: may chu chia, giu bai ba may va noc, danh luon cac nuoc cua may sau moi nuoc cua nguoi choi.
 // g.di: [[nuoc, ban nguoi choi thay sau nuoc do], ...] gui kem cau tra loi de trinh duyet dien lai, khong luu. nho(g): ghe di truoc van sau
 const { tlNew, tlDanh, tlMayDi, tlCode, tlPrize, DL_TOIDA, dlTra } = L('({ tlNew, tlDanh, tlMayDi, tlCode, tlPrize, DL_TOIDA, dlTra })');
+const { smNew, smBao, smDanh, smMay, smTra } = L('({ smNew, smBao, smDanh, smMay, smTra })');
 const { pmDeal, pmTake, pmDiscard, pmBotStep, pmKey, pmPrize } = L('({ pmDeal, pmTake, pmDiscard, pmBotStep, pmKey, pmPrize })');
 const up = l => l.map(() => null), cheTay = g => g.hands.map((h, p) => p && !g.done ? up(h) : h); // bai cua may chi con so la khi van chua xong
 // nguoi(g): ban DEV co quan tri ngoi ghe may thi tra ve nuoc quan tri chon { viec, la }, hoac 'cho' de dung van lai doi (dev/ban-may-chu.js); null thi may tu di
@@ -256,7 +257,7 @@ function doiKhang({ mo, viec, may, thay, tra, xem, nho }) {
     return g.done ? tra(g) : undefined;
   };
   return {
-    mo: { dat: mo.dat, lam: (c, r, bai, truoc, nguoi, cap) => { const g = mo.lam(c, bai ? [...bai] : xaoBai(r), truoc); if (cap) g.cap = cap; ghi(g, { deal: 1 }); toi(g, nguoi); return g; } },
+    mo: { dat: mo.dat, lam: (c, r, bai, truoc, nguoi, cap) => { const g = mo.lam(c, bai ? [...bai] : xaoBai(r), truoc, r); if (cap) g.cap = cap; ghi(g, { deal: 1 }); toi(g, nguoi); return g; } },
     xong: g => g.done ? tra(g) : undefined,
     viec: {
       ...Object.fromEntries(Object.entries(viec).map(([k, f]) => [k, (g, c, r, nguoi) => { const nuoc = g.turn ? null : f(g, c); if (!nuoc) return null; ghi(g, nuoc); return toi(g, nguoi); }])),
@@ -266,7 +267,7 @@ function doiKhang({ mo, viec, may, thay, tra, xem, nho }) {
   };
 }
 // Cach danh cua ba ghe may, goi khi toi luot may: nhan ca van, tu danh mot nuoc cho ghe g.turn roi tra ve nuoc do. Doi cach nghi cua may thi doi o day
-const MAY_BAI = { tienlen: g => tlDanh(g, g.turn, tlMayDi(g, g.turn)), demla: g => tlDanh(g, g.turn, tlMayDi(g, g.turn)), phom: pmBotStep };
+const MAY_BAI = { tienlen: g => tlDanh(g, g.turn, tlMayDi(g, g.turn)), demla: g => tlDanh(g, g.turn, tlMayDi(g, g.turn)), samloc: g => smMay(g), phom: pmBotStep };
 const tienLen = (id, dat, lam, tra) => doiKhang({
   mo: { dat, lam: (c, bai, truoc) => lam(c, bai.map(tlCode), truoc ?? null) }, tra, nho: g => g.win,
   may: g => MAY_BAI[id](g), thay: (g, l) => tlDanh(g, g.turn, l.viec === 'bo' ? null : l.la.map(tlCode)),
@@ -276,6 +277,14 @@ const tienLen = (id, dat, lam, tra) => doiKhang({
 NHIEU.tienlen = tienLen('tienlen', mucHop, (c, bai, truoc) => tlNew(c.muc, truoc, bai), g => g.win === 0 ? tlPrize(g.bet) : 0);
 // Dem La: muc la gia mot la, giu truoc 26 la la so thua nhieu nhat nen vi khong bao gio am; bo ngang thi chip giu truoc van nam trong van do
 NHIEU.demla = tienLen('demla', c => mucHop(c) && DL_TOIDA * c.muc <= 1e7 ? DL_TOIDA * c.muc : 0, (c, bai, truoc) => Object.assign(tlNew(DL_TOIDA * c.muc, truoc, bai), { gia: c.muc }), dlTra);
+// Sam Loc: nguoi di truoc rut bang so cua van. Tra loi bao Sam cung la mot nuoc: nguoi choi (turn 0) truoc, roi tung may. he: he so luc chia. muoi (so rieng cho may nghi) khong gui ra
+const smNuocCua = (g, l) => g.hoi ? ['bao', 'khong'].includes(l.viec) ? smBao(g, g.turn, l.viec === 'bao') : null : ['danh', 'bo'].includes(l.viec) ? smDanh(g, g.turn, l.viec === 'bo' ? null : l.la) : null;
+NHIEU.samloc = doiKhang({
+  mo: { dat: mucHop, lam: (c, bai, truoc, r) => smNew(c.muc, truoc ?? r(4), bai.map(tlCode), r(2 ** 31)) }, tra: g => smTra(g, tron),
+  may: g => MAY_BAI.samloc(g), thay: (g, l) => smNuocCua(g, { viec: l.viec, la: l.la && l.la.map(tlCode) }),
+  viec: { danh: (g, c) => Array.isArray(c.la) && c.la.length <= 10 && c.la.every(Number.isInteger) ? smNuocCua(g, { viec: 'danh', la: [...c.la] }) : null, bo: g => smNuocCua(g, { viec: 'bo' }), bao: g => smNuocCua(g, { viec: 'bao' }), khong: g => smNuocCua(g, { viec: 'khong' }) },
+  xem: g => ({ bet: g.bet, he: g.he, hands: cheTay(g), dau: g.dau, turn: g.turn, hoi: g.hoi, sam: g.sam, table: g.table, by: g.by, prev: g.prev, ra: g.ra, passed: g.passed, bq: g.bq, say: g.say, done: g.done, ...(g.done && { win: g.win, white: g.white, chan: g.chan, back: g.back }) }),
+});
 // Mot nuoc Phom cua ghe g.turn. got chi gui cho chinh nguoi choi (ghe 0), la may boc thi khong lo
 function phomDi(g, viec, la) {
   const p = g.turn, c = viec === 'boc' ? g.stock.at(-1) : viec === 'an' ? g.last?.c : null;
@@ -297,6 +306,13 @@ NHIEU.lieng = {
   them: { theo: c => hopCuoc(c.muc) ? c.muc : 0, to: c => hopCuoc(c.muc) && c.muc <= LG_TRAN ? 3 * c.muc : 0 },
   // Bai cua may chi con so la khi van chua xong
   xem: g => ({ bet: g.bet, muc: g.muc, me: g.me, tay: g.done ? g.tay : g.tay.map(h => h.map(() => null)), ...(g.done && { nuoc: g.nuoc, theo: g.theo, win: g.win, back: g.back }) }),
+};
+// Mau Binh: nha cai xep bang luat co dinh luc chot, chi nhin bai cua no. Bai nha cai chi gui khi van da xong; binh lung thi tu choi, van con nguyen
+const { mbMoi, mbChot } = L('({ mbMoi, mbChot })');
+NHIEU.maubinh = {
+  mo: { dat: mucHop, lam: (c, r, bai) => mbMoi(c.muc, bai ? [...bai] : xaoBai(r)) },
+  viec: { chot: (g, c) => mbChot(g, c.xep) },
+  xem: g => ({ bet: g.bet, me: g.me, xep: g.xep, cai: g.done ? g.cai : g.cai.map(() => null), done: !!g.done, ...(g.done && { caiChi: g.caiChi, an: g.an, back: g.back }) }),
 };
 const tongDat = (luat, g) => luat.tong ? luat.tong(g) : g.bet;
 const xemVan = (luat, g) => ({ ...luat.xem(g), van: g.van, buoc: g.buoc, may: 1, ...(g.done && { done: true, ...(g.sap?.kb === 'epbai' && { ep: 1 }) }), ...(g.tile !== undefined && { tile: g.tile }) });
@@ -536,7 +552,7 @@ function taoChoi({ store, skTien, Err, player, mine, putW, countPlays, publicCfg
     if (xong) {
       if (!s) { w.played++; w.log = [[tro, tra + hu - tong], ...w.log].slice(0, 20); skTien(w.prog, cfg.promos, tro); countPlays(truoc, w); }
       if (s) epSo(p.id, tra - tong); else { const so = w.so?.[tro] || [0, 0, 0]; w.so = { ...w.so, [tro]: [so[0] + tong, so[1] + tra + hu, so[2] + 1] }; }
-      if (luat.nho) q('INSERT OR REPLACE INTO choi_do VALUES(?, ?, ?, ?)').run(p.id, tro, p.created, JSON.stringify({ nho: luat.nho(g), ...(nghiVer && { nghiVer }) })); else q('DELETE FROM choi_do WHERE pid = ? AND tro = ?').run(p.id, tro);
+      if (luat.nho || nghiVer) q('INSERT OR REPLACE INTO choi_do VALUES(?, ?, ?, ?)').run(p.id, tro, p.created, JSON.stringify({ nho: luat.nho?.(g) ?? null, /* null: tro rut lai nguoi di truoc */ ...(nghiVer && { nghiVer }) })); else q('DELETE FROM choi_do WHERE pid = ? AND tro = ?').run(p.id, tro);
     } else q('INSERT OR REPLACE INTO choi_do VALUES(?, ?, ?, ?)').run(p.id, tro, p.created, JSON.stringify(nghiVer ? { ...g, nghiVer } : g));
     chot(p, vi0, w);
     const kq = (nghiVer ? ghiThem : ghiVan)(p, ma, tro, cuoc, them, tra, w, { nhieu: 1, live, tong }, s?.kb ?? null, hu, { cbv, van: g.van });

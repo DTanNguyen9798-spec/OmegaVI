@@ -1,7 +1,8 @@
-# Hinh o sanh: moi tro mot vat chu de to (Tai Xiu, Bau Cua, Xoc Dia, nam bai ban ca, Bui Do, Mo Vang, Xuong Keo).
+# Hinh o sanh: moi tro mot vat chu de to (Tai Xiu, Bau Cua, Xoc Dia, nam bai ban ca, Bui Do, Mo Vang, Xuong Keo, Dua Thu, Than Tai).
 # python3 osanh.py <thu muc tam ngoai repo> [ten,ten | het]        NHANH=.5 dung thu nho
 # python3 osanh.py <thu muc tam> xuat [ten,ten]                    nen webp vao ../<tro>/lop (o_canh = nen mau, o_*.webp = vat)
 # xuat ten 'dau': o Rong Ho va hinh o ho cua Rong Bien May, ghep tu longho/lop/daurong, dauho (longho_dau.py).
+# xuat ten 'bt': bieu tuong tren cuon cua Bui Do, Mo Vang, Vuon Trai, Than Tai.
 # Canh song ve cac lop nay: ssVat trong g/sanhsong.js. Xong chay lai sanhnho.py. Can bpy, numpy, pillow, scipy, scikit-image.
 import os, sys, math, random
 import numpy as np
@@ -16,13 +17,17 @@ LOP = {
     'taixiu': ['x1', 'x2', 'x3'], 'baucua': ['bau', 'cua'], 'xocdia': ['dia', 'bat'],
     'luoi': ['chu'], 'longcung': ['chu'], 'mientay': ['chu'], 'vucsau': ['chu'], 'bangcuc': ['chu'],
     'caoboi': ['chu'], 'movang': ['chu'], 'xuongkeo': ['chu'],
+    'duathu': ['chu'], 'thantai': ['chu'],
 }
+# bieu tuong: (tro, ten tep, hinh da dung, canh). Hu vang Than Tai lay lai hinh o sanh
+BT = [('caoboi', 'schon', 'bt-sung', 256), ('movang', 'schui', 'bt-thuocno', 256), ('vuontrai', 's_ong', 'bt-humat', 240), ('thantai', 's_than', 'thantai-chu', 256)]
 # nen: mau tam, mau ria, mau tia, tam sang (ti le)
 NEN = {
     'taixiu': ('#ff3a24', '#3a0006', '#ffd257', .40), 'baucua': ('#1fc96a', '#012a18', '#e9ff7a', .40), 'xocdia': ('#7b4dff', '#0d0438', '#63e8ff', .40),
     'luoi': ('#ff9a2a', '#041a5c', '#fff0a8', .42), 'longcung': ('#22e0c0', '#022c3c', '#fff6b0', .42), 'mientay': ('#ffd02a', '#0c3a12', '#fff7a0', .40),
     'vucsau': ('#b02cff', '#05010f', '#ff66e0', .42), 'bangcuc': ('#bff6ff', '#063a78', '#ffffff', .42),
     'caoboi': ('#ffb038', '#4a0d04', '#ffe9a0', .42), 'movang': ('#ffcf3a', '#1d0c02', '#fff2b0', .44), 'xuongkeo': ('#ff62c0', '#3c0650', '#ffd9f2', .42),
+    'duathu': ('#3f9cff', '#04123e', '#d8f0ff', .42), 'thantai': ('#ff5a2a', '#4a0010', '#ffd66a', .42),
 }
 
 
@@ -64,6 +69,7 @@ CHO = {
     'luoi': {'chu': (.50, .41, .97)}, 'longcung': {'chu': (.50, .40, .95)}, 'mientay': {'chu': (.50, .41, .92)},
     'vucsau': {'chu': (.50, .41, .95)}, 'bangcuc': {'chu': (.50, .41, .97)},
     'caoboi': {'chu': (.50, .40, .84)}, 'movang': {'chu': (.50, .41, .90)}, 'xuongkeo': {'chu': (.50, .41, .90)},
+    'duathu': {'chu': (.50, .40, .84)}, 'thantai': {'chu': (.50, .41, .88)},
 }
 KHUNG = 480
 
@@ -134,12 +140,22 @@ def xuat_dau():  # o Rong Ho: hai dau quay lung vao nhau, lech cheo; va o ho tro
     luu(v, os.path.join(A, 'rongbien', 'lop', 'sho.webp'), 82)
 
 
+def xuat_bt():  # bieu tuong tren cuon
+    from PIL import Image
+    for tro, ten, hinh, px in BT:
+        im = Image.open(os.path.join(OUT, hinh + '.png')).convert('RGBA').resize((px, px), Image.LANCZOS)
+        luu(vien_toi(im), os.path.join(HERE, '..', tro, 'lop', ten + '.webp'), 80)
+
+
 def xuat(ds):
     from PIL import Image
     A = os.path.join(HERE, '..')
     for tro in ds:
         if tro == 'dau':
             xuat_dau()
+            continue
+        if tro == 'bt':
+            xuat_bt()
             continue
         lop = os.path.join(A, tro, 'lop')
         luu(nen_mau(tro, KHUNG), os.path.join(lop, 'o_canh.webp'), 70)
@@ -149,7 +165,7 @@ def xuat(ds):
 
 
 if len(sys.argv) > 2 and sys.argv[2] == 'xuat':
-    xuat(sys.argv[3].split(',') if len(sys.argv) > 3 else list(LOP) + ['dau'])
+    xuat(sys.argv[3].split(',') if len(sys.argv) > 3 else list(LOP) + ['dau', 'bt'])
     sys.exit()
 
 # ---------------- dung hinh (Blender) ----------------
@@ -1086,11 +1102,212 @@ def xuong_keo():
     vua_khung(le=.01)
 
 
+# ================= DUA THU: cup vang trong mong ngua, hai co ca ro =================
+def co_ca_ro(s):
+    den_, trang = men('#0c0e16', .3), men('#f6f4ee', .3)
+    go = kim('#ffc23a', .2)
+    M = Matrix.Rotation(s * math.radians(34), 4, 'Y')
+    ds = [ong([(0, .9, -3.0), (0, .9, 3.1)], [.075, .075], go, N=12, M=2), cau(.16, (0, .9, 3.15), go)]
+    cot, hang, w, h = 6, 5, 2.1, 1.75
+    f = lambda u, v: (s * (.05 + u * w), .9 + .16 * math.sin(u * 7) * (.3 + u), 2.9 - v * h - .1 * math.sin(u * 6))
+    for m, le in ((den_, 0), (trang, 1)):
+        bm = bmesh.new()
+        n = 4
+        for i in range(cot):
+            for j in range(hang):
+                if (i + j) % 2 != le:
+                    continue
+                for a in range(n):
+                    q = [bm.verts.new(f((i + x / n) / cot, (j + y) / hang)) for x, y in ((a, 0), (a + 1, 0), (a + 1, 1), (a, 1))]
+                    bm.faces.new(q)
+        ds.append(tu_bm(bm, m))
+    for o in ds:
+        o.data.transform(o.matrix_world)
+        o.matrix_world = Matrix()
+        o.data.transform(M)
+
+
+def dua_thu():
+    moi()
+    den((.5, .75, 1), (1, .5, .15))
+    vang, sang, thep = kim('#ffb82a', .17), kim('#ffe08a', .12), mat(col('#aeb9cc'), 1, .2)
+    co_ca_ro(-1)
+    co_ca_ro(1)
+    # mong ngua: thanh det uon cong ho phia tren
+    bm = bmesh.new()
+    vong = []
+    for i in range(61):
+        a = math.radians(-228 + 276 * i / 60)
+        r = 1.95
+        x, z = r * .93 * math.cos(a), r * 1.08 * math.sin(a) - .1
+        nx, nz = math.cos(a), math.sin(a)
+        b = .46 - .1 * abs(i - 30) / 30
+        vong.append([bm.verts.new((x + nx * b * u, .35 + v, z + nz * b * u)) for u, v in ((-1, .16), (-1, -.1), (-.8, -.2), (.8, -.2), (1, -.1), (1, .16))])
+    for p, q in zip(vong, vong[1:]):
+        for j in range(6):
+            bm.faces.new((p[j], p[(j + 1) % 6], q[(j + 1) % 6], q[j]))
+    bm.faces.new(vong[0])
+    bm.faces.new(vong[-1][::-1])
+    tu_bm(bm, thep, muot=False)
+    for i in (5, 12, 19, 41, 48, 55):
+        a = math.radians(-228 + 276 * i / 60)
+        cau(.13, (1.95 * .93 * math.cos(a), .14, 1.95 * 1.08 * math.sin(a) - .1), vang, (1, .5, 1))
+    # cup
+    prof = [(0, -2.3), (.95, -2.3), (1.0, -2.18), (.95, -2.02), (.62, -1.9), (.3, -1.62), (.2, -1.25), (.34, -1.08), (.2, -.92), (.42, -.7), (.95, -.3), (1.2, .35), (1.3, 1.15), (1.42, 1.32), (1.34, 1.38), (1.2, 1.2), (1.05, .4), (0, -.2)]
+    lathe(prof, vang, loc=(0, -.9, 0))
+    for z, r in ((.95, 1.27), (.1, 1.12)):
+        lathe([(r + .055 * math.sin(a), z + .055 * math.cos(a)) for a in np.linspace(0, 2 * PI, 13)], sang, loc=(0, -.9, 0))
+    for s in (-1, 1):
+        ong([(s * 1.22, -.9, 1.0), (s * 1.95, -.9, 1.05), (s * 1.95, -.9, .3), (s * 1.35, -.9, -.12), (s * .8, -.9, -.38)], [.1, .13, .13, .11, .07], sang)
+    lathe([(0, -2.75), (1.2, -2.75), (1.25, -2.65), (1.12, -2.3), (0, -2.3)], men('#5a0c14', .12), loc=(0, -.9, 0))
+    sao = sao_vien(.52, .22, .12, mat(col('#ff2a2a'), .35, .08, Coat_Weight=1, Emission_Color=(*col('#ff1a1a'), 1), Emission_Strength=.5))
+    sao.location = (0, -2.16, .5)
+    vua_khung(le=.01)
+
+
+# ================= THAN TAI: hu do vien vang day thoi vang, xu lo vuong =================
+def thoi(p, k, rot, m, m2):  # thoi vang: long thuyen, hai dau cong, giua go tron
+    bm = bmesh.new()
+    n, q = 32, 14
+    v = []
+    for i in range(n + 1):
+        t = -1 + 2 * i / n
+        h, r = .5 * abs(t) ** 2.2, .66 * math.sqrt(max(0, 1 - .93 * abs(t) ** 3.2))
+        v.append([bm.verts.new((1.35 * t, r * math.cos(a), h + (.14 if math.sin(a) > 0 else .66 * (1 - .62 * t * t)) * math.sin(a))) for a in (j * 2 * PI / q for j in range(q))])
+    for a, b in zip(v, v[1:]):
+        for j in range(q):
+            bm.faces.new((a[j], a[(j + 1) % q], b[(j + 1) % q], b[j]))
+    bm.faces.new(v[0])
+    bm.faces.new(v[-1])
+    M = Matrix.Translation(p) @ Euler(rot).to_matrix().to_4x4() @ Matrix.Scale(k, 4)
+    for o in (tu_bm(bm, m), cau(.52, (0, 0, .2), m2, (1.05, .85, .82))):
+        o.data.transform(M @ o.matrix_world)
+        o.matrix_world = Matrix()
+
+
+def xu_vuong(p, r, rot, m):  # dong xu lo vuong, vien noi
+    bm = bmesh.new()
+    n = 48
+    lop = [(.27, -.05, 1), (.27, .05, 1), (.36, .09, 1), (.4, .05, 0), (.82, .05, 0), (.86, .1, 0), (1, .1, 0), (1, -.1, 0), (.86, -.1, 0), (.82, -.05, 0), (.4, -.05, 0), (.36, -.09, 1)]
+    vs = []
+    for d, y, vuong in lop:
+        g = []
+        for i in range(n):
+            a = (i + .5) * 2 * PI / n
+            k = 1 / max(abs(math.cos(a)), abs(math.sin(a))) * .8 if vuong else 1
+            g.append(bm.verts.new((d * k * math.cos(a), y, d * k * math.sin(a))))
+        vs.append(g)
+    for a, b in zip(vs, vs[1:] + vs[:1]):
+        for i in range(n):
+            bm.faces.new((a[i], a[(i + 1) % n], b[(i + 1) % n], b[i]))
+    o = tu_bm(bm, m, muot=False)
+    o.data.transform(Matrix.Translation(p) @ Euler(rot).to_matrix().to_4x4() @ Matrix.Scale(r, 4))
+
+
+def than_tai():
+    moi()
+    den((1, .5, .3), (1, .7, .25), 1.05)
+    vang, sang = kim('#ffb526', .2), kim('#ffd968', .13)
+    do = men('#c4061a', .08)
+    prof = [(0, -2.5), (1.1, -2.5), (1.25, -2.35), (1.75, -1.7), (1.95, -.95), (1.75, -.25), (1.35, .15), (1.4, .4), (1.2, .4), (1.2, .1), (0, .1)]
+    lathe(prof, do)
+    for z, r, d in ((.4, 1.42, .13), (.1, 1.38, .07), (-2.42, 1.22, .12), (-1.95, 1.62, .05)):
+        lathe([(r + d * math.sin(a), z + d * math.cos(a)) for a in np.linspace(0, 2 * PI, 17)], vang)
+    xu_vuong((0, -2.02, -.95), .92, (-.3, 0, 0), kim('#ffc94a', .36))
+    area((0, -7, 3.5), 90, 3, (1, .9, .7), (0, -2, -.9))
+    for s in (-1, 1):
+        ong([(s * 1.55, -.3, -.05), (s * 2.2, -.3, .1), (s * 2.35, -.3, -.55), (s * 1.93, -.3, -.95)], [.1, .13, .13, .09], vang)
+    rd = random.Random(5)
+    for i in range(26):  # xu lap mieng hu
+        a, r = rd.uniform(0, 2 * PI), rd.uniform(.1, 1.0)
+        xu_vuong((r * math.cos(a), r * math.sin(a), .55 + rd.uniform(0, .3)), .42, (rd.uniform(.9, 2.2), rd.uniform(0, 3), rd.uniform(-.6, .6)), vang if i % 2 else sang)
+    thoi((-.78, -.35, 1.0), .82, (.25, .42, .1), vang, sang)
+    thoi((.8, -.3, 1.0), .82, (.25, -.42, -.1), vang, sang)
+    thoi((0, -.65, 1.75), 1.12, (.3, 0, 0), vang, sang)
+    thoi((-1.75, -1.5, -2.35), .72, (.25, 0, .3), vang, sang)
+    thoi((1.75, -1.5, -2.35), .72, (.25, 0, -.3), vang, sang)
+    for x, z, r, g in ((-2.45, 1.2, .5, .5), (2.4, 1.45, .55, -.6), (-1.75, 2.65, .38, -.5), (1.85, 2.75, .34, .5)):
+        xu_vuong((x, -.4, z), r, (.25, g * .4, g), sang)
+    vua_khung(le=.01)
+
+
+# ================= BIEU TUONG TREN CUON thay cho nhan vat cu (256px): cap sung luc, bo thuoc no, hu mat =================
+def bt_sung():
+    moi(512)
+    den((1, .5, .2), (.4, .7, 1), 1.1)
+    sung(-1)
+    sung(1)
+    vang, dong = kim('#ffc23a', .18), kim('#d0662a', .22)
+    for i in (-1, 0, 1):  # ba vien dan
+        x, z = i * .62, 2.35 - .28 * abs(i)
+        lathe([(0, -.55), (.24, -.55), (.24, -.47), (.19, -.44), (.21, -.4), (.21, .2), (.19, .26), (0, .26)], vang, N=32, loc=(x, -.5, z), rot=(0, i * .22, 0))
+        lathe([(.185, .24), (.17, .42), (.11, .6), (0, .7)], dong, N=32, loc=(x, -.5, z), rot=(0, i * .22, 0))
+    vua_khung(le=.02)
+
+
+def bt_thuoc_no():
+    moi(512)
+    den((1, .6, .25), (.5, .6, 1), 1.1)
+    do, giay, vang = men('#d4141c', .28, coat=.6), men('#f0d9a8', .5, coat=.1), kim('#ffc23a', .2)
+    for x, y, h in ((-.95, .25, 0), (.95, .25, 0), (0, .75, .28), (0, -.35, -.12)):
+        lathe([(0, -2.0), (.46, -2.0), (.52, -1.92), (.52, 1.72), (.46, 1.8), (0, 1.8)], do, N=48, loc=(x, y, h - .35))
+        lathe([(0, 1.79), (.43, 1.79), (.43, 1.84), (0, 1.86)], giay, N=40, loc=(x, y, h - .35))
+    for z in (-1.35, .55):  # dai buoc
+        ong([(1.58 * math.cos(a), .2 + 1.12 * math.sin(a), z) for a in np.linspace(0, 2 * PI, 25)], [.13, .13], vang, N=10, M=72)
+        ong([(1.58 * math.cos(a), .2 + 1.12 * math.sin(a), z + .2) for a in np.linspace(0, 2 * PI, 25)], [.07, .07], vang, N=10, M=72)
+    lathe([(0, -.16), (.55, -.16), (.6, -.08), (.6, .08), (.55, .16), (0, .16)], vang, N=48, loc=(0, -1.12, -.4), rot=(PI / 2, 0, 0))
+    lathe([(0, -.2), (.42, -.2), (.42, .2), (0, .2)], men('#1a0a08', .15), N=48, loc=(0, -1.14, -.4), rot=(PI / 2, 0, 0))
+    sao_vien(.34, .15, .1, vang, y=-1.45).location = (0, 0, -.4)
+    day = [(0, -.35, 1.3), (.1, -.4, 1.9), (.6, -.4, 2.25), (1.15, -.4, 2.0), (1.6, -.4, 2.35)]
+    ong(day, [.085, .085], giay, N=10, M=40)
+    cau(.17, day[-1], phat('#fff2b0', 9))
+    rd = random.Random(3)
+    for i in range(11):
+        a, r = i * 2 * PI / 11, rd.uniform(.45, .8)
+        non((day[-1][0], -.4, day[-1][2]), (day[-1][0] + r * math.cos(a), -.45, day[-1][2] + r * math.sin(a)), .085, phat('#ffb020', 5))
+    bpy.context.view_layer.update()
+    for o in C.objects:
+        if o.type == 'MESH':
+            o.data.transform(o.matrix_world)
+            o.matrix_world = Matrix()
+            o.data.transform(Matrix.Rotation(math.radians(12), 4, 'X') @ Matrix.Rotation(math.radians(-7), 4, 'Y'))
+    vua_khung(le=.02)
+
+
+def bt_hu_mat():
+    moi(512)
+    den((1, .75, .3), (1, .6, .15), 1.05)
+    mat_ong = mat(col('#e87a00'), 0, .08, Coat_Weight=1, Emission_Color=(*col('#ff7a00'), 1), Emission_Strength=.07)
+    vang, go = kim('#ffcf4a', .16), men('#a8602a', .35, coat=.4)
+    P = [(1.2, -2.2), (1.6, -2.05), (1.85, -1.4), (1.85, -.3), (1.6, .45), (1.3, .75), (1.3, 1.0)]
+    lathe([(0, -2.2)] + [tuple(cr(P, i / 60)) for i in range(61)] + [(0, 1.0)], mat_ong, N=120)
+    for z, r, d in ((1.02, 1.36, .16), (.72, 1.36, .07), (-2.12, 1.52, .11)):
+        lathe([(r + d * math.sin(a), z + d * math.cos(a)) for a in np.linspace(0, 2 * PI, 17)], vang)
+    for x, l in ((-1.05, 1.5), (-.62, .75), (.95, 1.1)):  # mat chay tran
+        y = -math.sqrt(1.42 ** 2 - x * x)
+        ong([(x, y * .95, 1.12), (x * 1.08, y * 1.12, .7), (x * 1.22, y * 1.26, .1), (x * 1.24, y * 1.28, 1.0 - l)], [.17, .15, .15, .2], mat_ong, N=16)
+    lathe([(0, .98), (1.25, .98), (1.1, 1.12), (0, 1.18)], mat_ong)
+    for q, (dx, dz) in enumerate([(0, 0)] + [(math.cos(i * PI / 3 + PI / 6), math.sin(i * PI / 3 + PI / 6)) for i in range(6)]):  # to ong vang noi mat hu
+        lathe([(.2, -.07), (.3, -.07), (.32, 0), (.3, .07), (.2, .07), (.2, -.07)], vang, N=6, loc=(dx * .56, -1.93, -.85 + dz * .56), rot=(PI / 2, 0, 0), muot=False)
+    # que mat
+    ds = [ong([(0, 0, 0), (0, 0, 1.7)], [.13, .15], go, N=16, M=3), cau(.24, (0, 0, 1.75), go)]
+    for i in range(5):
+        ds.append(lathe([(0, -.11), (.42 - .05 * abs(i - 2), -.08), (.46 - .05 * abs(i - 2), 0), (.42 - .05 * abs(i - 2), .08), (0, .11)], go, N=40, loc=(0, 0, -.1 - i * .22)))
+    bpy.context.view_layer.update()
+    for o in ds:
+        o.data.transform(o.matrix_world)
+        o.matrix_world = Matrix()
+        o.data.transform(Matrix.Translation((.2, -.1, 1.35)) @ Matrix.Rotation(math.radians(30), 4, 'Y'))
+    vua_khung(le=.02)
+
+
 VE = {
     'taixiu-x1': lambda: xuc_xac(1, (-.55, .42, -.62)), 'taixiu-x2': lambda: xuc_xac(2, (.45, -.5, .72)), 'taixiu-x3': lambda: xuc_xac(3, (-.3, -.66, .3)),
     'baucua-bau': bau, 'baucua-cua': cua, 'xocdia-dia': dia, 'xocdia-bat': bat,
     'luoi-chu': ca_map, 'mientay-chu': ca_sau, 'longcung-chu': bach_tuoc, 'vucsau-chu': long_den, 'bangcuc-chu': sat_thu,
     'caoboi-chu': bui_do, 'movang-chu': mo_vang, 'xuongkeo-chu': xuong_keo,
+    'duathu-chu': dua_thu, 'thantai-chu': than_tai,
+    'bt-sung': bt_sung, 'bt-thuocno': bt_thuoc_no, 'bt-humat': bt_hu_mat,
 }
 
 if __name__ == '__main__':

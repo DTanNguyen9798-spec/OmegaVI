@@ -164,6 +164,7 @@ const CHOI = {
   // Poker Doi Bai: chia roi doi ca nam la (khong giu la nao)
   pokerdoi: Object.fromEntries([['nho', 100, /Đôi J trở lên\./], ['haidoi', 200, /Hai đôi\./], ['culu', 700, /Cù lũ\./], ['sanhrong', 80000, /Sảnh rồng\./], ['truot', 0, /Không có bộ\./]].map(([k, tra, re]) => [k, [g => { g.bam('pdChia'); g.bam('pdDoi'); }, 100, tra, re]])),
   caothe: Object.fromEntries([['vuongmien', 10000, /Ba vương miện/], ['lon', 1000, /Ba chuông vàng/], ['nho', 200, /Ba cỏ bốn lá/], ['truot', 0, /Không trúng/]].map(([kb, tra, chu]) => [kb, [g => { g.bam('ctMua'); g.bam('ctMoHet'); }, 100, tra, chu]])),
+  maubinh: Object.fromEntries([['thang', 210], ['nho', 120], ['thua', 0]].map(([k, tra]) => [k, [g => { g.bam('deal'); g.bam('mbGoi'); g.bam('mbChot'); }, 100, tra]])),
   lieng: Object.fromEntries([['thang', 760], ['thua', 0]].map(([k, tra]) => [k, [g => { g.bam('deal'); g.bam('lgTheo'); }, 200, tra]])),
   duathu: { nho: [g => { dat('dt', 'bao', 'ho')(g); g.bam('dtGo'); }, 200, 320, /Về nhất: Báo Đốm/], lon: [g => { dat('dt', 'bao', 'ho')(g); g.bam('dtGo'); }, 200, 1060, /Về nhất: Hổ Vằn/], truot: [g => { dat('dt', 'bao')(g); g.bam('dtGo'); }, 100, 0], suyt: [g => { dat('dt', 'ho')(g); g.bam('dtGo'); }, 100, 0] },
   loto: { kinhsom: [g => g.bam('loDo'), 100, 10000, /bi thứ 5!/], nho: [g => g.bam('loDo'), 100, 200, /bi thứ 50!/], hoanvon: [g => g.bam('loDo'), 100, 100, /bi thứ 55!/], truot: [g => g.bam('loDo'), 100, 0, /Chưa kinh/] },
@@ -177,6 +178,7 @@ const CHOI = {
       assert.equal(g.run('tlRank(w.live.tienlen.table[0])'), 12); assert.equal(g.json('w.live.tienlen.table').length, 1); g.run('tlAct(0, [16, 17, 18, 19])'); assert.match(g.json('w.live.tienlen.say'), /CHẶT HEO/); assert.match(g.nhan(), /VÁN SẮP SẴN: Chặt heo/);
       while (!g.json('w.live.tienlen.done')) { g.run('tlAct(0, tlBot(tlView(w.live.tienlen, 0)))'); may(); } }, 100, 380, /Bạn về nhất/] },
   // Giu truoc 26 x 100; toi trang thu 3 x 13 x 100 tru 5%
+  samloc: { toitrang: [g => g.bam('tl-deal'), 100, 210, /Sảnh mười lá! Bạn về nhất/], sam: [g => { g.bam('tl-deal'); g.run('smHoi(true); for (const la of [[48, 49, 50], [44, 45, 46], [40, 41, 42], [0]]) { tlAct(0, la); { const v = w.live.samloc; while (!v.done && v.turn) tlKieu.may(v); } }'); }, 100, 230, /Bạn báo Sâm thành công/] },
   demla: { toitrang: [g => g.bam('tl-deal'), 2600, 2600 + 3900 - 195, /Sảnh rồng! Bạn về nhất/] },
   phom: { u: [g => g.bam('pm-deal'), 100, 380, /Bạn ù!/], mayu: [g => g.bam('pm-deal'), 100, 0, /Tuyết Lan ù!/] },
   poker: { sanhrong: [g => g.bam('deal'), 100, 100000, /Sảnh rồng\. /], tuquy: [g => g.bam('deal'), 100, 15000, /Tứ quý\. /], sanhnho: [g => g.bam('deal'), 100, 1500, /Sảnh\. /] },
@@ -206,13 +208,14 @@ const CHOI = {
   // 3 bay: he so 0.96 * C(25,3) = 0.96 * 2300 khi mo het 22 o
   khobau: { hangdau: [g => { g.bam('kbGo'); for (let i = 24; i > 2; i--) g.cham('kb:' + i); }, 100, 220800, /22 viên ngọc/], giua: [g => { g.bam('kbGo'); g.cham('kb:12'); }, 100, 0, /Trúng bẫy/] },
   roulette: { so0: [g => { dat('bn', 'n0', 'red', 'even')(g); g.bam('bnGo'); }, 300, 3600, /Ra 0 xanh/], trungso: [g => { dat('bn', 'n8', 'n23', 'n23', 'red', 'red', 'red')(g); g.bam('bnGo'); }, 600, 7200 + 600, /Ra 23 đỏ/] },
-  baccarat: { hoa: [g => { dat('bn', 't', 'p')(g); g.bam('bnGo'); }, 200, 1100, /Con 9, Cái 9: Hòa/], laba: [g => { dat('bn', 'b', 'p')(g); g.bam('bnGo'); }, 200, 195, /Con 7, Cái 8: Cái thắng/], hoalaba: [g => { dat('bn', 't')(g); g.bam('bnGo'); }, 100, 1000, /Con 9, Cái 9: Hòa/] },
+  baccarat: { hoa: [g => { dat('bn', 't', 'p')(g); g.bam('bnGo'); }, 200, 1000, /Con 9, Cái 9: Hòa/], laba: [g => { dat('bn', 'b', 'p')(g); g.bam('bnGo'); }, 200, 195, /Con 7, Cái 8: Cái thắng/], hoalaba: [g => { dat('bn', 't')(g); g.bam('bnGo'); }, 100, 900, /Con 9, Cái 9: Hòa/] },
   longho: { hoa: [g => { dat('bn', 'h', 'd')(g); g.bam('bnGo'); }, 200, 1350, /Rồng K, Hổ K: Hòa/], rong: [g => { dat('bn', 'd')(g); g.bam('bnGo'); }, 100, 200, /Rồng K, Hổ A: Rồng thắng/] },
   sicbo: { boba: [g => { dat('sb', 'tai', 'chan', 'any')(g); g.bam('sbshake'); }, 300, 3500, /bộ ba 6/], tong4: [g => { g.cham('tabsb:tong'); g.cham('sb:t4'); g.bam('sbshake'); }, 100, 7000, /4 điểm/] },
   keno: { trunghet: [g => { dat('kn', 3, 17, 40, 8, 22)(g); g.bam('knspin'); }, 100, 35000, /Trúng 5\/5 số/], truothet: [g => { dat('kn', 3, 17, 40)(g); g.bam('knspin'); }, 100, 0, /Trúng 0\/3 số/] },
 };
 // Suyt trung: van thua (hoac chi tra phan da trung that theo bang), khong duoc tu cong them gi
 const SUYT = {
+  maubinh: [g => { g.bam('deal'); g.bam('mbGoi'); g.bam('mbChot'); }, 100, 0, /Nhà cái ăn cả ba chi/],
   lieng: [g => { g.bam('deal'); g.bam('lgTheo'); }, 200, 0, /Máy thắng ván/],
   duathu: [g => { dat('dt', 'ho')(g); g.bam('dtGo'); }, 100, 0],
   loto: [g => g.bam('loDo'), 100, 0, /Chưa kinh/],
@@ -230,6 +233,7 @@ const SUYT = {
   keno: [g => { dat('kn', 3, 17, 40, 8, 22)(g); g.bam('knspin'); }, 100, 2800, /Trúng 4\/5 số/],
   xocdia: [g => { dat('xd', 'do4')(g); g.bam('shake'); }, 100, 0, /3 đỏ 1 trắng/],
   tienlen: [g => { g.bam('tl-deal'); assert.equal(g.run('tlWhite(w.live.tienlen.hands[0])'), null); }, 100, 0, /Tứ quý heo! Bảy Phong về nhất/],
+  samloc: [g => g.bam('tl-deal'), 100, 0, /Tứ quý heo! Bảy Phong về nhất/],
   demla: [g => g.bam('tl-deal'), 2600, 1300, /Bạn 13 lá/],
   phom: [g => { g.bam('pm-deal'); assert.equal(g.run('pmBest(w.live.phom.hands[0]).rest.length'), 3); assert.ok(g.run('!!pmU([...w.live.phom.hands[0], [11, 2]])')); }, 100, 0, /Tuyết Lan ù!/],
   // 3 bay o 22-24: mo 21 o ngoc dau roi giam bay

@@ -11,7 +11,7 @@ const http = require('node:http'), fs = require('node:fs'), path = require('node
 const crypto = require('node:crypto'), { promisify } = require('node:util'), { DatabaseSync } = require('node:sqlite');
 const { soi, giu } = require('./soi.js');
 const { taoLive } = require('./live.js'); // ban choi chung do may chu dieu khien
-const PT = require('./phongthu.js'), { TRANG, G, GIU_CHIP } = require('./tep-live.js'), SL = require('./saoluu.js'), CB = require('./canhbao.js');
+const PT = require('./phongthu.js'), PQ = require('./phanquyen.js'), { TRANG, G, GIU_CHIP } = require('./tep-live.js'), SL = require('./saoluu.js'), CB = require('./canhbao.js'), { taoCaptcha, canhDangKy } = require('./captcha.js');
 const ROOT = __dirname, scrypt = promisify(crypto.scrypt);
 const DAY = 864e5, MAX = Number.MAX_SAFE_INTEGER; // co tro tra ca ty chip mot van
 
@@ -289,7 +289,7 @@ function limiter() {
   };
 }
 
-function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limits = {}, dev = null, noHu = false, live: caiLive = {}, proxy = false, bat2Lop = https, inRa = false, guiNgoai = null, saoLuuGio = 0, giuChip = false } = {}) { // dev: chi dev.js truyen vao. giuChip: LIVE may chu giu chip (MAY_CHU_GIU_CHIP), mac dinh tat
+function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limits = {}, dev = null, noHu = false, live: caiLive = {}, proxy = false, bat2Lop = https, inRa = false, guiNgoai = null, saoLuuGio = 0, giuChip = false, captcha = false } = {}) { // dev: chi dev.js truyen vao. captcha: LIVE hoi captcha luc dang ky khi can (CAPTCHA_DANG_KY); ban DEV co cong tac rieng o dev.js. giuChip: LIVE may chu giu chip (MAY_CHU_GIU_CHIP), mac dinh tat
   if (giuChip && dev) throw new Err(400, 'giuChip chỉ dành cho bản LIVE: bản DEV đã giữ chip ở máy chủ.');
   const store = openDb(dir, dev ? { laDev: true } : { giuChip: !!giuChip, ...(giuChip && { soCai: require('./socai.js').moSoCai }) }), { q, tx, audit } = store, lim = limiter();
   const LIM = { register: 10, login: 5, loginIp: 30, loginName: 50, code: 10, codeIp: 40, hai: 8, ip: dev ? Infinity : 6000, nguoi: dev ? Infinity : 900, bamMang: dev ? Infinity : 30, phienChoi: 10, nghiQt: 60, hanMuc: 2e6, canDuyet: 1e7, sucKhoe: 30, baoChinh: 1e7, baoThang: 1e7, baoSai: 200, baoDangKy: 8, trung: 5, trungNgay: 15, loi: 20, loiChung: 300, loiDong: 500, ...limits }; // loi, loiChung: so loi trang nhan moi phut cua mot mang, cua ca may chu; loiDong: tran so dong (nhatloi.js); ip, nguoi: so lenh API moi phut; nghiQt: phut; sucKhoe: so lan goi /api/suckhoe moi phut cua mot mang; bamMang: so lan bam mat khau cung cho cua mot mang khi co mang khac cung cho (taoHang)
@@ -300,6 +300,7 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
   const tungGiu = !dev && giuChipLuc(q) === false; // da bat roi tat: con tab mo tu luc bat, chi gui cai dat
   const cfg = () => JSON.parse(q('SELECT json FROM config').get().json);
   // DEV: dau cua tung su kien de biet nguoi khac vua sua tu luc mo trang. Khong luu vao cau hinh: cleanPromo bo truong la
+  const cheSk = p => JSON.stringify(p.code ? { ...p, code: '(đã che)' } : p); // nhat ky: ai doc duoc nhat ky cung khong lay duoc ma qua
   const voiDau = k => dev ? { ...k, promos: k.promos.map(p => ({ ...p, cu: PT.dauSk(p) })) } : k;
   const setCfg = c => q('UPDATE config SET json = ?').run(JSON.stringify(c));
   // Su kien het suat: dem lai nhieu nhat 5 giay mot lan, vi moi nguoi hoi cau hinh moi phut
@@ -436,7 +437,7 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
       return n.nguoi ? { muc: 'vang', chu: `${n.nguoi} người chơi có ví khác sổ. Lọc "Lệch sổ" ở mục Người chơi.` } : { muc: 'xanh', chu: 'Ví của mọi tài khoản khớp sổ.' };
     }],
     ['saoluu', 'POST pt/xem', now => {
-      if (dev) return { muc: 'xam', chu: 'Bản DEV không sao lưu, chỉ có dữ liệu thử.' };
+      if (dev && !saoLuuGio) return { muc: 'xam', chu: 'Bản DEV không sao lưu, chỉ có dữ liệu thử.' };
       const t = banSao(), gio = (now - t) / 36e5, lau = gio < 1 ? 'chưa tới 1 giờ' : gio < 48 ? `${Math.floor(gio)} giờ` : `${Math.floor(gio / 24)} ngày`, tat = saoLuuGio ? '' : ' Sao lưu tự động đang tắt.';
       if (!t) return { muc: 'do', chu: `Chưa có bản sao lưu nào.${tat}` };
       if (gio > (saoLuuGio ? 3 * saoLuuGio : 7 * 24)) return { muc: 'do', chu: `Bản mới nhất đã ${lau} trước.${tat}` };
@@ -447,8 +448,8 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
       const x = q('SELECT COUNT(*) n, TOTAL(CASE WHEN luc > ?1 THEN n ELSE 0 END) moi FROM loi_js WHERE cuoi > ?1').get(now - DAY);
       return !x.n ? { muc: 'xanh', chu: 'Không có lỗi nào trong 24 giờ qua.' } : { muc: x.moi >= 100 ? 'do' : 'vang', chu: `${x.n} loại lỗi trong 24 giờ qua${x.moi ? `, lỗi mới gặp ${x.moi.toLocaleString('vi-VN')} lần` : ', đều là lỗi cũ'}.` };
     }],
-    ['canhbao', 'POST pt/xem', () => {
-      const x = q('SELECT COUNT(*) n, TOTAL(nang) nang FROM canh_bao WHERE xem IS NULL').get();
+    ['canhbao', 'POST pt/xem', (now, a) => {
+      const ds = pt.chuaXem(a.vai), x = { n: ds.length, nang: ds.filter(y => y.nang).length };
       return !x.n ? { muc: 'xanh', chu: 'Đã xem hết cảnh báo.' } : { muc: x.nang ? 'do' : 'vang', chu: `${x.n} cảnh báo chưa xem${x.nang ? `, trong đó ${x.nang} nặng` : ''}.` };
     }],
     ['tra', 'GET qt/tile', () => them.map(x => x.denTra?.()).find(Boolean) ?? { muc: 'xam', chu: giuChip ? 'Bản này chưa tự đo tỉ lệ trả.' : 'Bản này chưa tự đo: ván chơi ở trình duyệt nên số gửi về không đủ tin.' }],
@@ -460,7 +461,7 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
     }],
   ];
   // Mot den hong thi chi den do bao, trang tong quan van mo duoc
-  const den = a => DEN.filter(([, duong]) => PT.duocLam(a.vai, duong)).map(([ma, , xem]) => { try { return { ma, ...xem(Date.now()) }; } catch (e) { console.error(e); return { ma, muc: 'vang', chu: 'Không đọc được số liệu này.' }; } });
+  const den = a => DEN.filter(([, duong]) => pt.duocLam(a.vai, duong)).map(([ma, , xem]) => { try { return { ma, ...xem(Date.now(), a) }; } catch (e) { console.error(e); return { ma, muc: 'vang', chu: 'Không đọc được số liệu này.' }; } });
 
   const pub = (max, fn) => ({ role: 'public', max, fn }), player = (max, fn) => ({ role: 'player', max, fn }), admin = fn => ({ role: 'admin', max: 8192, fn });
   const getPlayer = id => { const p = Number.isSafeInteger(id) && q('SELECT * FROM players WHERE id = ?').get(id); if (!p) throw new Err(404, 'Không có người chơi này'); return p; };
@@ -489,27 +490,29 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
       const bam = xepBam(c, 'dk');
       lim.take(`r:${PT.mang(c.ip)}`, LIM.register, 3600000);
       const key = name.toLowerCase(), taken = () => { if (q('SELECT 1 FROM players WHERE key = ?').get(key)) throw new Err(409, 'Tên này đã có người dùng.'); };
-      // DEV: kiem captcha TRUOC khi noi ten con hay het (neu sau thi ten con trong duoc hoan luot, do ten khong ton gi).
-      // Moi mang chi duoc nghe "da co nguoi dung" vai lan; het luot thi ten nao cung bi tu choi nhu nhau
-      if (dev?.kiemDangKy) try { dev.kiemDangKy(c); } catch (e) { lim.refund(`r:${PT.mang(c.ip)}`); throw e; }
-      const dem = dev ? [[`rt:${PT.mang(c.ip)}`, LIM.trung, 3600000], [`rtn:${PT.mang(c.ip)}`, LIM.trungNgay, DAY]] : [];
-      dem.forEach(a => lim.take(...a)); taken(); dem.forEach(([k]) => lim.refund(k));
-      them.forEach(x => x.kiemMa?.(c));
-      const salt = crypto.randomBytes(16), hash = await hashPass(pass, salt, bam);
-      return tx(() => {
-        taken();
-        // Qua khach da nhan thi khong nhan lai lan nua sau khi dang ky
-        const promos = cfg().promos, now = Date.now(); delete w.deo;
-        // Chuoi diem danh cua khach nam o trinh duyet, khai bao nhieu cung duoc: chi tinh toi da 1 ngay. Giu ngay da nhan de khong diem danh hai lan trong ngay
-        w.streak = w.day === day() || w.day === day(1) ? Math.min(w.streak, 1) : 0;
-        w.claims = Object.fromEntries(Object.entries(w.claims).filter(([id]) => promos.some(p => p.type !== 'code' && skMoc(p).some(m => m.ma === id))));
-        const id = Number(q('INSERT INTO players(name, key, salt, hash, w, created, seen) VALUES(?, ?, ?, ?, ?, ?, ?)').run(name, key, salt, hash, JSON.stringify(w), now, now).lastInsertRowid);
-        for (const [pr, d] of Object.entries(w.claims)) q('INSERT INTO claims VALUES(?, ?, ?, ?)').run(id, ...(() => { const p = promos.find(x => skMoc(x).some(m => m.ma === pr)); return [p.id, p.type === 'daily' ? d : pr.slice(p.id.length)]; })(), d);
-        // Vi cua khach nam o trinh duyet nen khong kiem duoc; mang theo nhieu thi ghi lai de quan tri xem
-        if (w.chip >= 100000 || w.paid || w.locked) ghiNghi(store, id, [{ ma: 'dang_ky', nd: `Đăng ký mang theo ${w.chip.toLocaleString('vi-VN')} chip, ${w.paid + w.locked} điểm mua hoặc khóa, ${w.played} ván`, chip: w.chip }]);
-        countPlays(0, w); startSession(c, 'p', id); qt.moSo(id, w); pt.nguoiMoi(c); const kem = them.map(x => x.dangKy?.(c, id)); // them co the gui kem vai muc (DEV: ma khoi phuc, hien mot lan)
-        return Object.assign(full(getPlayer(id)), ...kem);
-      });
+      // Kiem captcha TRUOC khi noi ten con hay het (neu sau thi ten con trong duoc hoan luot, do ten khong ton gi).
+      // DEV: moi mang chi duoc nghe "da co nguoi dung" vai lan; het luot thi ten nao cung bi tu choi nhu nhau
+      let nha; try { nha = hoiMa(c); } catch (e) { lim.refund(`r:${PT.mang(c.ip)}`); throw e; }
+      try {
+        const dem = dev ? [[`rt:${PT.mang(c.ip)}`, LIM.trung, 3600000], [`rtn:${PT.mang(c.ip)}`, LIM.trungNgay, DAY]] : [];
+        dem.forEach(a => lim.take(...a)); taken(); dem.forEach(([k]) => lim.refund(k));
+        them.forEach(x => x.kiemMa?.(c));
+        const salt = crypto.randomBytes(16), hash = await hashPass(pass, salt, bam);
+        return tx(() => {
+          taken();
+          // Qua khach da nhan thi khong nhan lai lan nua sau khi dang ky
+          const promos = cfg().promos, now = Date.now(); delete w.deo;
+          // Chuoi diem danh cua khach nam o trinh duyet, khai bao nhieu cung duoc: chi tinh toi da 1 ngay. Giu ngay da nhan de khong diem danh hai lan trong ngay
+          w.streak = w.day === day() || w.day === day(1) ? Math.min(w.streak, 1) : 0;
+          w.claims = Object.fromEntries(Object.entries(w.claims).filter(([id]) => promos.some(p => p.type !== 'code' && skMoc(p).some(m => m.ma === id))));
+          const id = Number(q('INSERT INTO players(name, key, salt, hash, w, created, seen) VALUES(?, ?, ?, ?, ?, ?, ?)').run(name, key, salt, hash, JSON.stringify(w), now, now).lastInsertRowid);
+          for (const [pr, d] of Object.entries(w.claims)) q('INSERT INTO claims VALUES(?, ?, ?, ?)').run(id, ...(() => { const p = promos.find(x => skMoc(x).some(m => m.ma === pr)); return [p.id, p.type === 'daily' ? d : pr.slice(p.id.length)]; })(), d);
+          // Vi cua khach nam o trinh duyet nen khong kiem duoc; mang theo nhieu thi ghi lai de quan tri xem
+          if (w.chip >= 100000 || w.paid || w.locked) ghiNghi(store, id, [{ ma: 'dang_ky', nd: `Đăng ký mang theo ${w.chip.toLocaleString('vi-VN')} chip, ${w.paid + w.locked} điểm mua hoặc khóa, ${w.played} ván`, chip: w.chip }]);
+          countPlays(0, w); startSession(c, 'p', id); qt.moSo(id, w); pt.nguoiMoi(c); const kem = them.map(x => x.dangKy?.(c, id)); // them co the gui kem vai muc (ma khoi phuc, hien mot lan)
+          return Object.assign(full(getPlayer(id)), ...kem);
+        });
+      } catch (e) { nha(); throw e; } // khong tao duoc tai khoan thi khong tinh vao so dem cua captcha
     }),
     'POST /api/login': pub(4096, async c => { const p = await login(c, 'p'); q('UPDATE players SET seen = ? WHERE id = ?').run(Date.now(), p.id); them.forEach(x => x.thay?.(c, p.id)); return full(p); }),
     'POST /api/logout': pub(1024, c => { endSession(c, 'p'); return {}; }),
@@ -542,20 +545,21 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
       return { ver: putW(c.player, w), day: w.day, streak: w.streak, reward: 'point', amount: so };
     }),
 
-    'GET /api/admin/me': pub(0, c => { const a = adminOf(c); return { admin: a?.name ?? null, moiTruong: MOI, ...(a && { vai: a.vai, quyen: PT.quyenCua(a.vai), cai2: pt.thieu2(a) || undefined }) }; }),
-    'POST /api/admin/login': pub(4096, async c => { const a = await login(c, 'a'); audit(a.name, 'Đăng nhập', `Từ ${c.ip}`); quenQt.set(PT.mang(c.ip), Date.now()); return { admin: a.name, vai: a.vai, quyen: PT.quyenCua(a.vai), cai2: pt.thieu2(a) || undefined }; }),
+    'GET /api/admin/me': pub(0, c => { const a = adminOf(c); return { admin: a?.name ?? null, moiTruong: MOI, ...(a && { ...pt.choTrang(a.vai), cai2: pt.thieu2(a) || undefined }) }; }),
+    'POST /api/admin/login': pub(4096, async c => { const a = await login(c, 'a'); audit(a.name, 'Đăng nhập', `Từ ${c.ip}`); quenQt.set(PT.mang(c.ip), Date.now()); return { admin: a.name, ...pt.choTrang(a.vai), cai2: pt.thieu2(a) || undefined }; }),
     'POST /api/admin/logout': admin(c => { endSession(c, 'a'); audit(c.admin.name, 'Đăng xuất', ''); return {}; }),
     'GET /api/admin/config': admin(() => voiDau(cfg())),
     'POST /api/admin/promo': admin(c => {
       const k = cfg(), p = cleanPromo(c.body.promo, k.promos); if (p.hinh && !q('SELECT 1 FROM qc_hinh WHERE ma = ?').get(p.hinh)) bad('Hình chưa được tải lên.');
       const old = k.promos.find(x => x.id === p.id);
       if (dev && old && c.body.promo.cu != null && c.body.promo.cu !== PT.dauSk(old)) throw new Err(409, 'Sự kiện này vừa được người khác sửa. Tải lại trang rồi làm lại.');
-      const con = cu => PT.phatThem(p, cu, q('SELECT COUNT(*) n FROM claims WHERE promo = ?').get(p.id).n, qt.phat.quayToiDa?.() ?? 100, qt.phat.apCao), them = dev ? con(old) : null; if (Number.isNaN(them)) bad('Nhập Tổng số suất (từ 1 trở lên) để máy chủ tính được sự kiện phát tối đa bao nhiêu.');
+      const con = (cu, tinh = PT.phatThem) => tinh(p, cu, q('SELECT COUNT(*) n FROM claims WHERE promo = ?').get(p.id).n, qt.phat.quayToiDa?.() ?? 100, qt.phat.apCao), chu = c.admin.vai === 'chu'; let them = con(old);
+      if (Number.isNaN(them)) { if (dev) bad('Nhập Tổng số suất (từ 1 trở lên) để máy chủ tính được sự kiện phát tối đa bao nhiêu.'); if (!chu) throw new Err(403, 'Nhập Tổng số suất (từ 1 trở lên) để tính vào hạn mức của bạn. Sự kiện không giới hạn suất thì chỉ Chủ lưu được.'); them = 0; } // LIVE: Chu duoc de trong
       k.promos = old ? k.promos.map(x => x.id === p.id ? p : x) : [p, ...k.promos];
       setCfg(k);
-      const diff = old && Object.keys(p).filter(i => p[i] !== old[i]).map(i => `${i}: ${JSON.stringify(old[i])} → ${JSON.stringify(p[i])}`).join('; ');
-      audit(c.admin.name, old ? 'Sửa khuyến mãi' : 'Tạo khuyến mãi', `${p.title}: ${old ? diff || 'không đổi gì' : JSON.stringify(p)}`);
-      return dev ? { ...voiDau(k), them, tong: p.suat ? con(null) : undefined } : k; // them, tong: phongthu.js dem vao han muc va muc can nguoi thu hai duyet
+      const diff = old && Object.keys(p).filter(i => p[i] !== old[i]).map(i => i === 'code' ? 'code: (đã che)' : `${i}: ${JSON.stringify(old[i])} → ${JSON.stringify(p[i])}`).join('; ');
+      audit(c.admin.name, old ? 'Sửa khuyến mãi' : 'Tạo khuyến mãi', `${p.title}: ${old ? diff || 'không đổi gì' : cheSk(p)}`);
+      return dev ? { ...voiDau(k), them, phan: con(old, PT.phanThem), ...(p.suat && { tong: con(null), phanTong: con(null, PT.phanThem) }) } : { ...k, them }; // them, tong (phan: tach chip va diem): phongthu.js dem vao han muc va muc can nguoi thu hai duyet
     }),
     'POST /api/admin/promo/order': admin(c => {
       const k = cfg(), i = k.promos.findIndex(x => x.id === c.body.id); if (i < 0 || ![1, -1].includes(c.body.huong)) bad();
@@ -567,7 +571,7 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
       const k = cfg(), p = k.promos.find(x => x.id === c.body.id);
       if (!p) throw new Err(404, 'Khuyến mãi này không còn nữa');
       k.promos = k.promos.filter(x => x !== p); setCfg(k);
-      audit(c.admin.name, 'Xóa khuyến mãi', `${p.title}: ${JSON.stringify(p)}`);
+      audit(c.admin.name, 'Xóa khuyến mãi', `${p.title}: ${cheSk(p)}`);
       return voiDau(k);
     }),
     'POST /api/admin/game': admin(c => {
@@ -629,7 +633,7 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
     }),
     'GET /api/admin/nghivan': admin(() => ({ list: docNghi(store) })),
     'GET /api/admin/audit': admin(c => {
-      const l = q('SELECT * FROM audit WHERE id < ? ORDER BY id DESC LIMIT 51').all(parseInt(c.query.get('before')) || Number.MAX_SAFE_INTEGER);
+      const l = pt.docNk(c.admin.vai, parseInt(c.query.get('before')) || Number.MAX_SAFE_INTEGER, 51);
       const ten = x => x.action === PT.XEM_HO_SO ? { ten: q('SELECT name FROM players WHERE id = ?').get(Number(x.detail.slice(1)))?.name } : null; // nhat ky chi giu ma so, ten tra luc xem
       return { more: l.length > 50, list: l.slice(0, 50).map(x => ({ ...x, ...ten(x) })) };
     }),
@@ -657,8 +661,11 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
     Object.assign(routes, V.gan({ ...chung, admin, getPlayer, day, phat: qt.phat, tuChoi: full }).routes,
       require('./choi.js').taoChoi({ ...chung, skTien, countPlays, publicCfg, lim, nghi, cb: require('./congbang.js').taoCongBang({ store, Err }), onHu: (ten, tro, chip) => setImmediate(phatNoHu, { ten, tro, chip }) }).routes);
   }
-  // Phan them chi co o ban DEV: danh sach nam o dev.js (THEM), nen goi LIVE khong nhac toi tep nao cua no. Tung tep tu lo duong, tep tinh va html cua minh
-  const them = [];
+  // Phan them: LIVE chi co ma khoi phuc. DEV: danh sach nam o dev.js (THEM), nen goi LIVE khong nhac toi tep nao cua no. Tung tep tu lo duong, tep tinh va html cua minh
+  const them = [], canhDk = canhDangKy({ lim, LIM, bao: pt.bao }), capLive = dev ? null : taoCaptcha({ lim, LIM, Err, pub, can: c => captcha && canhDk.can(c) });
+  // Goi truoc khi noi ten con hay het. Tra ve ham nha cho khi dang ky khong thanh. LIVE dem ngay luc nay nen gui song song khong lot
+  const hoiMa = c => { if (dev) return dev.kiemDangKy(c); const a = capLive.kiem(c), b = canhDk.giu(c); return () => { a(); b(); }; };
+  if (capLive) { Object.assign(routes, capLive.routes); them.push(require('./makhoiphuc.js').gan({ store, Err, player, pub, lim, playerOf, checkPass, cleanPass, hashPass, xepBam, LIM })); }
   if (dev) for (const m of dev.them) them.push(m.gan({ store, Err, mine, putW, player, pub, admin, getPlayer, reason, lim, qt, cfg, them, playerOf, checkPass, cleanPass, hashPass, xepBam, LIM, bao: pt.bao, canDuyet: LIM.canDuyet, daCong: pt.daCong, khiTuVao: pt.khiTuVao })); // khuyenmai.js doc cac phan truoc no qua them
   for (const x of them) Object.assign(routes, x.routes);
 
@@ -743,7 +750,7 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
       if (r.role === 'player') lim.take(`u:${c.player.id}`, LIM.nguoi, 60000);
       if (r.role === 'admin' && !(c.admin = adminOf(c))) throw new Err(401, 'Hãy đăng nhập quản trị.');
       if (!['public', 'player', 'admin'].includes(r.role)) throw new Err(403, 'Không có quyền');
-      const duong = `${req.method} ${p}`; if (r.role === 'admin') pt.truoc(c, duong, r.vai);
+      const duong = `${req.method} ${p}`; if (r.role === 'admin') pt.truoc(c, duong);
       const ra = r.fn(c); if (r.role === 'admin') pt.sau(c, duong, ra, r);
       return ra;
     };
@@ -774,7 +781,7 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
   });
   // Goi thang listen('0.0.0.0') voi ban DEV cung bi dong lai
   if (dev) server.on('listening', () => { const d = server.address()?.address; if (!PT.tuMayNay(d)) { server.close(); server.emit('error', new Err(403, `Bản DEV chỉ được nghe trên máy này (127.0.0.1), không được mở ra ${d}.`)); } });
-  return { ...store, server, routes, phatNoHu, qt, casino, pt, nghi, close: async () => { await nghi?.dong(); if (store.soCai) await store.soCai.dong(); pt.dong(); casino.dong(); them.forEach(x => x.dong()); await qt.dong(); return new Promise(r => { server.close(() => { store.db.close(); r(); }); server.closeAllConnections(); }); } };
+  return { ...store, server, routes, captcha: capLive, maCaptcha: id => capLive?._ma(id), phatNoHu, qt, casino, pt, nghi, close: async () => { await Promise.all([nghi?.dong(), capLive?.dong(), dev?.dong?.()]); if (store.soCai) await store.soCai.dong(); pt.dong(); casino.dong(); them.forEach(x => x.dong()); await qt.dong(); return new Promise(r => { server.close(() => { store.db.close(); r(); }); server.closeAllConnections(); }); } };
 }
 
 // ---- Dong lenh ----
@@ -825,12 +832,14 @@ async function main([cmd, ...args]) {
     return console.log(nk.hong === null ? `Nhật ký ${nk.so} dòng, liền mạch. Dấu cuối: ${nk.cuoi}\nChép dấu này ra giấy hoặc chỗ khác để sau này đối chiếu.` : `NHẬT KÝ BỊ ĐỨT ở dòng #${nk.hong}: có người sửa thẳng cơ sở dữ liệu, hoặc sai tệp khóa.`);
   }
   if (cmd === '--vai-tro' || cmd === '--tat-2lop') { // ai chay duoc lenh tren may chu thi da co moi quyen; van ghi nhat ky
-    const vaiMoi = args[1], doi = cmd === '--vai-tro'; if (args.length !== (doi ? 2 : 1) || (doi && !Object.hasOwn(PT.VAI, vaiMoi))) throw new Err(400, `Dùng: node server.js --vai-tro <tên> <${Object.keys(PT.VAI).join('|')}> hoặc --tat-2lop <tên>`);
+    const vaiMoi = args[1], doi = cmd === '--vai-tro', haCuoi = doi && args[2] === '--ha-chu-cuoi', cach = `Dùng: node server.js --vai-tro <tên> <${Object.keys(PT.VAI).join('|')}, hoặc tên vai trò tự tạo> hoặc --tat-2lop <tên>`; if (args.length !== (doi ? 2 + haCuoi : 1)) throw new Err(400, cach);
     await create({ dir, giuChip: ch.giuChip }).close(); // tao du cot va bang neu day la co so du lieu cu
     const s = openDb(dir);
     try {
       const a = s.q('SELECT * FROM admins WHERE key = ?').get(args[0].normalize('NFKC').trim().toLowerCase()); if (!a) throw new Err(404, 'Không có quản trị này.');
-      s.tx(() => { if (doi) s.q('UPDATE admins SET vai = ? WHERE id = ?').run(vaiMoi, a.id); else s.q('DELETE FROM admin_2lop WHERE aid = ?').run(a.id); s.q("DELETE FROM sessions WHERE kind = 'a' AND uid = ?").run(a.id); s.audit('(dòng lệnh)', doi ? 'Đổi vai trò quản trị' : 'Tắt xác thực hai lớp', `${a.name}${doi ? `: ${PT.VAI[vaiMoi]}` : ''}`); });
+      const vai = doi && PQ.timVai(s.q, vaiMoi); if (doi && !vai) throw new Err(400, `Không có vai trò này. ${cach}`);
+      if (doi && vai !== 'chu' && a.vai === 'chu' && !haCuoi && s.q("SELECT COUNT(*) n FROM admins WHERE vai = 'chu'").get().n < 2) throw new Err(400, `${a.name} là Chủ cuối cùng. Hạ xuống thì không còn ai vào được mục chỉ Chủ, cho tới khi chạy lại lệnh này để đặt một Chủ. Vẫn muốn làm thì thêm --ha-chu-cuoi vào cuối lệnh.`);
+      s.tx(() => { if (doi) s.q('UPDATE admins SET vai = ? WHERE id = ?').run(vai, a.id); else s.q('DELETE FROM admin_2lop WHERE aid = ?').run(a.id); s.q("DELETE FROM sessions WHERE kind = 'a' AND uid = ?").run(a.id); s.audit('(dòng lệnh)', doi ? 'Đổi vai trò quản trị' : 'Tắt xác thực hai lớp', `${a.name}${doi ? `: ${PQ.tenVai(s.q, a.vai) ?? 'không rõ'} → ${PQ.tenVai(s.q, vai)}` : ''}`); });
     } finally { s.db.close(); }
     return console.log('Xong. Các phiên của người này đã bị đăng xuất.');
   }
@@ -841,7 +850,7 @@ async function main([cmd, ...args]) {
       const r = await require('./chuyenvi.js').chuyen({ dir, bat: ch.giuChip, create, openDb, Err, ghiNghi, saoLuu: SL.saoLuu });
       console.log(`Đã chuyển sang chế độ ${ch.giuChip ? 'máy chủ' : 'trình duyệt'} giữ chip: đóng ${r.van} ván dở, hoàn ${r.chip.toLocaleString('vi-VN')} chip${r.ket ? `, ${r.ket} ván không hoàn được (xem Nghi vấn)` : ''}. Bản sao trước khi chuyển: ${r.tep}`);
     } }
-  const app = create({ dir, giuChip: ch.giuChip, https, proxy, inRa: true, hosts, guiNgoai: CB.taoGui(ch.canhBaoUrl), saoLuuGio: ch.saoLuuGio });
+  const app = create({ dir, giuChip: ch.giuChip, captcha: ch.captcha, https, proxy, inRa: true, hosts, guiNgoai: CB.taoGui(ch.canhBaoUrl), saoLuuGio: ch.saoLuuGio });
   let dungLich = () => {};
   app.server.on('error', e => { console.error(e.code === 'EADDRINUSE' ? `Cổng ${port} đang có chương trình khác dùng. Đổi cổng bằng biến PORT.` : e.message); process.exit(1); });
   app.server.listen(port, host, () => {

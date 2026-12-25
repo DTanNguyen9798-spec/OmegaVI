@@ -18,6 +18,8 @@ const DEV_BAN = (() => {
   };
   const tuQuy = con => chon(cacBac.map(r => bac(con, r, 4)).filter(Boolean));
   const doRong = con => { const l = cacBac.map(r => bac(con, r, 1)); return l.every(Boolean) ? l.flat() : null; };
+  const sanh10 = con => { for (const a of xao([3, 4, 5])) { const l = Array.from({ length: 10 }, (_, i) => bac(con, a + i, 1)); if (l.every(Boolean)) return l.flat(); } return null; }; // Sam Loc
+  const namDoi = con => { const l = xao(cacBac).map(r => bac(con, r, 2)).filter(Boolean); return l.length >= 5 ? l.slice(0, 5).flat() : null; };
   const sauDoi = con => { const l = xao(cacBac).map(r => bac(con, r, 2)).filter(Boolean); return l.length >= 6 ? l.slice(0, 6).flat() : null; };
   // Phom: A la 1. Mot phom la ba la cung bac hoac day ba la cung chat
   const boBa = con => chon([
@@ -54,6 +56,8 @@ const DEV_BAN = (() => {
   const TRO = {
     tienlen: { ten: 'Tiến Lên', may: [1, 2, 3], ghe: ['Người chơi', ...MAY3], la: [13, 13, 13, 13], mau: TL, danh: true },
     demla: { ten: 'Đếm Lá', may: [1, 2, 3], ghe: ['Người chơi', ...MAY3], la: [13, 13, 13, 13], mau: TL, danh: true },
+    samloc: { ten: 'Sâm Lốc', may: [1, 2, 3], ghe: ['Người chơi', ...MAY3], la: [10, 10, 10, 10], danh: true,
+      mau: { tuquy: TL.tuquy, '3heo': TL['3heo'], '4heo': TL['4heo'], sanh10: ['Sảnh mười lá', sanh10], '5doi': ['Năm đôi', namDoi] } },
     phom: { ten: 'Phỏm', may: [1, 2, 3], ghe: ['Người chơi', 'Tuyết Lan', 'Tám Nghĩa', 'Hai Thành'], la: [9, 9, 9, 9], rut: 'Lá bốc kế tiếp từ nọc', danh: true,
       mau: { u: ['Ù (ba phỏm sẵn)', phom(3)], ganu: ['Gần ù (hai phỏm và một đôi)', ganU] } },
     xidach: { ten: 'Xì Dách', may: [1], ghe: ['Người chơi', 'Nhà cái'], la: [2, 2], rut: 'Lá rút kế tiếp',
@@ -67,7 +71,6 @@ const DEV_BAN = (() => {
     poker: { ten: 'Poker', may: [1], ghe: ['Người chơi', 'Người chia'], la: [5, 0], mau: {} },
     pokerdoi: { ten: 'Poker Đổi Bài', may: [1], ghe: ['Người chơi', 'Người chia'], la: [5, 0], rut: 'Lá đổi kế tiếp', mau: {} },
     caothap: { ten: 'Cao Thấp', may: [1], ghe: ['Người chơi', 'Người chia'], la: [0, 0], rut: 'Lá lật kế tiếp', mau: {} },
-    // Cho Sam Loc: nhanh nay chua co tro. Gop xong thi them mot dong nhu tienlen va moc chia bai, luot may o dev/ban.js
   };
 
   const laDung = c => Array.isArray(c) && c.length === 2 && Number.isInteger(c[0]) && c[0] >= 2 && c[0] <= 14 && Number.isInteger(c[1]) && c[1] >= 0 && c[1] <= 3;
@@ -115,6 +118,7 @@ const DEV_BAN = (() => {
     const tay = t.ghe.map((_, i) => (ghe[i] || []).slice(0, soLa(i)));
     tay.forEach((l, i) => { while (l.length < soLa(i)) l.push(con.shift()); });
     if (tro === 'tienlen' || tro === 'demla') return tay.flat(); // ghe i nhan 13 la lien tiep
+    if (tro === 'samloc') return [...tay.flat(), ...con]; // ghe i nhan 10 la lien tiep, 12 la khong dung
     if (tro === 'phom') return [...con, ...tay.slice().reverse().flat()]; // ghe 0 lay tu cuoi bo truoc
     if (tro === 'poker' || tro === 'pokerdoi') return [...tay[0], ...con]; // nam la dau bo
     if (tro === 'xidach') { const [[m0, m1], [c0, c1]] = tay; return [...con, c1, c0, m1, m0]; } // rut tu cuoi: nguoi choi truoc

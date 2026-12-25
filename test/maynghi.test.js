@@ -5,7 +5,7 @@ const ROOT = path.join(__dirname, '..'), J = x => JSON.parse(JSON.stringify(x)),
 const tam = t => { const d = fs.mkdtempSync(path.join(os.tmpdir(), 'omegavi-nghi-')); t.after(() => fs.rmSync(d, { recursive: true, force: true })); return d; };
 
 async function mo(t, dir = tam(t), chip = 100000) {
-  const app = taoDev({ dir, limits: { register: 1000 } }); await new Promise(r => app.server.listen(0, '127.0.0.1', r));
+  const app = taoDev({ dir, hanNghi: 60000, limits: { register: 1000 } }); await new Promise(r => app.server.listen(0, '127.0.0.1', r));
   let tat = false; const dong = async () => { if (!tat) { tat = true; await app.close(); } }; t.after(dong);
   const goc = `http://127.0.0.1:${app.server.address().port}`;
   const goi = async (m, p, b, ck = '') => { const r = await fetch(`${goc}/api/${p}`, { method: m, headers: { cookie: ck, origin: goc, 'content-type': 'application/json' }, body: m === 'GET' ? undefined : JSON.stringify(b ?? {}) }); return { st: r.status, ck: r.headers.getSetCookie().at(-1)?.split(';')[0], ...await r.json() }; };
@@ -22,6 +22,7 @@ async function mo(t, dir = tam(t), chip = 100000) {
 }
 const nuoc = (tro, g) => { // nuoc cua nguoi choi, chi dung bai cua minh
   const them = { van: g.van, buoc: g.buoc };
+  if (tro === 'samloc') { if (g.hoi) return { ...them, viec: 'khong' }; const m = L('smMayDi')(g, 0, 4); return m ? { ...them, viec: 'danh', la: J(m) } : { ...them, viec: 'bo' }; }
   if (tro !== 'phom') { const m = L('tlBot')(L('tlView')(g, 0)); return m ? { ...them, viec: 'danh', la: J(m) } : { ...them, viec: 'bo' }; }
   return g.phase === 'take' ? { ...them, viec: 'boc' } : { ...them, viec: 'danh', la: L('pmKey')(g.hands[0][L('pmDiscards')(g.hands[0], g.eaten[0])[0]]) };
 };
@@ -29,7 +30,7 @@ const moVan = async (p, tro, x) => { for (;;) { const r = await p.xin({ tro, cuo
 
 test('cung bo bai, cung nuoc nguoi choi: tung nuoc may tu luong phu y het nghi tai cho, ca tien tra; Phom cap 5 cung vay', async t => {
   const m = await mo(t), p = await m.nguoi('so_nuoc'); p.datVi(1e6);
-  const nghiTaiCho = { tienlen: 2, demla: 2, phom: 1 };
+  const nghiTaiCho = { tienlen: 2, demla: 2, samloc: 3, phom: 1 };
   m.app.q("INSERT INTO dev_maycap VALUES('phom', '[5,4,3]')").run();
   for (const [tro, n] of Object.entries(nghiTaiCho)) for (let v = 0; v < n; v++) {
     const truoc = p.do(tro)?.nho, lenh = []; let r = await p.xin({ tro, cuoc: { viec: 'mo', muc: 100 } }); assert.equal(r.st, 200, r.error); lenh.push([null, r]);
@@ -47,7 +48,7 @@ test('cung bo bai, cung nuoc nguoi choi: tung nuoc may tu luong phu y het nghi t
 
 test('gui song song: cung ma, khac ma, hai tab: tru chip mot lan, mot van, mot dong cho moi ma; dang nghi thi lenh khac doi', async t => {
   const m = await mo(t), p = await m.nguoi('song_song'); p.datVi(100000);
-  for (const tro of ['tienlen', 'demla']) {
+  for (const tro of ['tienlen', 'demla', 'samloc']) {
     const chip = p.w().chip, ver = p.hang().ver, a = ma(), coc = tro === 'demla' ? 2600 : 100;
     const goi = [a, a, a, ma(), ma()].map(x => p.xin({ tro, cuoc: { viec: 'mo', muc: 100 } }, { ma: x, ver })), rs = await Promise.all(goi);
     const ok = rs.filter(r => r.st === 200); assert.ok(ok.length >= 3); assert.deepEqual(new Set(ok.map(r => r.kq.live.van)).size, 1); for (const r of rs) if (r.st !== 200) assert.equal(r.st, 409, r.error);
@@ -129,7 +130,7 @@ const denNghi = async (p, tro, cuoc) => { let xong = false; const a = ma(), cho 
 test('tai lai trang luc may dang nghi: thay may dang nghi, bam gi (luc dang nghi hay da xong) cung chi nhan man hinh moi va vi dung, khong 409, khong danh nuoc chon tren man cu', async t => {
   cham(t, 250); const m = await mo(t); m.app.q("INSERT INTO dev_maycap VALUES('phom', '[5,5,5]')").run();
   const p = await m.nguoi('tai_lai');
-  for (const tro of ['tienlen', 'demla', 'phom']) for (const luc of ['dang', 'xong']) for (const o of ['mo', 'di']) {
+  for (const tro of ['tienlen', 'demla', 'samloc', 'phom']) for (const luc of ['dang', 'xong']) for (const o of tro === 'samloc' ? ['di'] : ['mo', 'di']) { // Sam Loc: chia xong thi hoi nguoi choi truoc, may chua phai nghi
     let x;
     for (;;) {
       m.app.q('INSERT OR REPLACE INTO choi_do VALUES(?, ?, ?, ?)').run(p.id, tro, p.hang().created, JSON.stringify({ nho: o === 'mo' ? 2 : 0 })); // ghe di truoc van nay
@@ -149,6 +150,20 @@ test('tai lai trang luc may dang nghi: thay may dang nghi, bam gi (luc dang nghi
     assert.equal((await m.goi('POST', 'choi', { uid: p.id, ver: s.ver, ma: ma(), tro, cuoc: c2 }, p.ck)).st, 409);
   }
   m.khop();
+});
+
+test('Sam Loc: tai lai luc may nghi nuoc ket thuc van thi van nhan dung ket qua, khong 409; van sau chia binh thuong', async t => {
+  cham(t, 120); const m = await mo(t), p = await m.nguoi('sam_xong'); let gap = 0;
+  for (let i = 0; i < 25 && !gap; i++) {
+    p.datVi(1e6); let g = (await p.xin({ tro: 'samloc', cuoc: { viec: 'mo', muc: 100 } })).kq.live;
+    while (!g.done) {
+      const x = await denNghi(p, 'samloc', nuoc('samloc', g)); if (!x.cho) { g = x.r.kq.live; continue; }
+      const s = await m.goi('GET', 'state', null, p.ck), L0 = s.w.live.samloc, goc = await x.cho; g = goc.kq.live; if (!g.done) continue;
+      const r = await m.goi('POST', 'choi', { uid: p.id, ver: s.ver, ma: ma(), tro: 'samloc', cuoc: { viec: 'may', van: L0.van, buoc: L0.buoc } }, p.ck);
+      assert.equal(r.st, 200, r.error); assert.equal(r.kq.lai, 1); assert.equal(r.kq.vi.chip, p.w().chip); gap++;
+    }
+  }
+  assert.ok(gap); m.khop();
 });
 
 test('gui lai cung ma nhung khac tro luc may dang nghi: tra dung ket qua cua ma do', async t => {

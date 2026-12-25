@@ -77,15 +77,25 @@ const lgSo = {
     return { win, theo, lai: win ? -g.bet : Math.floor((g.bet * (1 + vao) + g.muc * (3 - vao)) * 19 / 20) - g.bet };
   },
 };
+// Mau Binh: tinh lai van bang chinh phan luat cua g/maubinh.js (nap mot lan, khong giao dien)
+let mbLuat;
+const mbSoi = () => mbLuat ??= require('node:vm').runInNewContext(`${require('node:fs').readFileSync(require('node:path').join(__dirname, 'g/maubinh.js'), 'utf8')};({ mbChot, mbXepDung })`, { PLAY: {}, ART: {} });
+const mbLa = l => Array.isArray(l) && l.length === 13 && l.every(c => Array.isArray(c) && c.length === 2 && Number.isInteger(c[0]) && c[0] > 1 && c[0] < 15 && Number.isInteger(c[1]) && c[1] >= 0 && c[1] < 4); // van do trinh duyet gui: la hong thi khong dua vao ham xet
+const mbLai = g => { if (!mbLa(g.me) || !mbLa(g.cai)) return null; const x = { bet: g.bet, me: g.me, cai: g.cai, done: false }; return mbSoi().mbChot(x, g.xep) === null ? null : x; };
 // Tien tra le lam tron len hoac xuong: nhan so trong van neu lech duoi 1 chip so voi muc x he so
 const lech1 = (back, dung) => Math.abs(back - dung) < 1 ? back : Math.floor(dung);
+const SM_HE = [2.1, 2.3]; // Sam Loc: ve nhat, bao Sam tron lot (SM_GOC o g/samloc.js); thua duoc hoan 1/10 muc cho moi la da ra
+// Van do giu he so luc chia: chi nhan cap he so ma mot muc quan tri hop le sinh ra duoc (hai so le, cung ti le voi goc, muc 85 den 98). Khac thi tinh theo goc
+const smBang = he => Array.isArray(he) && he.length === 2 && he.every(x => Number.isFinite(x) && Math.abs(x * 100 - Math.round(x * 100)) < 1e-6) && he[0] >= 1.7 && he[0] <= 2.3 && Math.abs(he[1] - he[0] * SM_HE[1] / SM_HE[0]) < .0115 ? he : SM_HE;
+const smLuat = he => [he[1], TRAN, [0, .1, .2, .3, .4, .5, .6, .7, .8, .9, ...he]];
+const smTrang = h => { const c = Array(13).fill(0); for (const x of h) c[x >> 2]++; return c[12] === 4 ? 'Tứ quý heo' : c.slice(0, 12).map(x => x ? 1 : 0).join('').includes('1111111111') ? 'Sảnh mười lá' : c.reduce((t, x) => t + (x >> 1), 0) >= 5 ? 'Năm đôi' : null; };
 const LUAT = {
-  taixiu: [2, TRAN, [0, 2]], baucua: [4], xidach: [4, TRAN, [0, 1, 1.9, 2.5, 3, 4]], caothap: [MAT, TRAN], baicao: [3, TRAN, [0, 1, 1.9, 3]], lieng: [3.8, TRAN], vongquay: [8, TRAN, [0, .5, 1, 1.5, 2, 3, 8]], loto: [100, TRAN, [0, 1, 2, 4, 9, 25, 100]], duathu: [20], pokerdoi: [800, TRAN, [0, 1, 2, 3, 4, 5, 7, 25, 50, 800]], xocdia: [15], leothap: [6298.56, TRAN, LT_HE], caothe: [100, TRAN, [0, ...CT_HE]],
-  demla: [3.85, TRAN], tienlen: [3.8, TRAN, [0, 3.8]], phom: [3.8, TRAN, [0, 3.8]], poker: [1000, TRAN, [0, 2, 6, 9, 15, 25, 45, 150, 400, 1000]],
+  taixiu: [2, TRAN, [0, 2]], baucua: [4], xidach: [4, TRAN, [0, 1, 1.9, 2.5, 3, 4]], caothap: [MAT, TRAN], baicao: [3, TRAN, [0, 1, 1.9, 3]], lieng: [3.8, TRAN], maubinh: [2.1, TRAN, [0, .6, 1.2, 2.1]], vongquay: [8, TRAN, [0, .5, 1, 1.5, 2, 3, 8]], loto: [100, TRAN, [0, 1, 2, 4, 9, 25, 100]], duathu: [20], pokerdoi: [800, TRAN, [0, 1, 2, 3, 4, 5, 7, 25, 50, 800]], xocdia: [15], leothap: [6298.56, TRAN, LT_HE], caothe: [100, TRAN, [0, ...CT_HE]],
+  samloc: smLuat(SM_HE), demla: [3.85, TRAN], tienlen: [3.8, TRAN, [0, 3.8]], phom: [3.8, TRAN, [0, 3.8]], poker: [1000, TRAN, [0, 2, 6, 9, 15, 25, 45, 150, 400, 1000]],
   denlong: [48050, TRAN], caoboi: [MAT * 10, TRAN], movang: [1975, TRAN], rongbien: [9300, TRAN], xuongkeo: [8400, TRAN], trungthu: [MAT, TRAN], vuontrai: [MAT, TRAN],
   thantai: [500, TRAN], khongoc: [2500, TRAN], ruong: [100, TRAN], luoi: [150], longcung: [150], bangcuc: [150], mientay: [150], vucsau: [150], dieu: [1000, TRAN],
   thabi: [29, TRAN, [.1, .3, .6, .7, .9, 1.1, 1.3, 1.4, 2, 2.8, 4, 5, 13, 29]], hainhip: [5.82, TRAN * 2], thuyen: [159, TRAN], khobau: [3138010, TRAN],
-  roulette: [36], baccarat: [10], longho: [13], sicbo: [210], keno: [10000, TRAN],
+  roulette: [36], baccarat: [26], longho: [13], sicbo: [210], keno: [10000, TRAN],
 };
 // Xi Dach doi sang luat Viet: van moi mang luat = 2. Van chia truoc do khong co dau nay, choi not theo luat va bang cu
 const XD_CU = [2.5, TRAN, [0, 1, 2, 2.5]];
@@ -129,8 +139,10 @@ const TINH = {
   },
   tienlen: g => g.win === 0 ? g.bet * 4 - Math.floor(g.bet / 5) - g.bet : -g.bet,
   demla(g) { const la = p => p === g.win ? 0 : g.white ? 13 : g.hands[p].length === 13 ? 26 : Math.min(26, g.hands[p].length + 2 * g.hands[p].filter(c => c >= 48).length); const thu = (la(0) + la(1) + la(2) + la(3)) * g.gia; return g.win === 0 ? thu - Math.floor(thu / 20) : -la(0) * g.gia; },
+  samloc: (g, he = SM_HE) => lech1(g.back, g.bet * (g.win ? g.sam === 0 ? 0 : (10 - g.hands[0].length) / 10 : he[+(g.sam === 0)])) - g.bet,
   phom: g => g.winner === 0 ? Math.floor(g.bet * 3.8) - g.bet : -g.bet,
   lieng: g => lgSo.du(g) ? lgSo.tinh(g).lai : g.win === 0 ? Math.floor((g.bet * (1 + g.theo.filter(Boolean).length) + g.muc * (3 - g.theo.filter(Boolean).length)) * 19 / 20) - g.bet : -g.bet,
+  maubinh: g => { const x = mbLai(g); return x ? x.back - g.bet : NaN; },
   pokerdoi: (g, he = PD_HE) => lech1(g.back, g.bet * (he[pdBac(g.c)] || 0)) - g.bet,
   leothap(g) { if (g.fell) return -g.bet; const r = { de: 4 / 3, vua: 3 / 2, kho: 2, ac: 3 }[g.lv]; return lech1(g.back, g.bet * (Math.round(9600 * r ** g.n) / 1e4)) - g.bet; },
   caothe(g) { const k = CT_HE.findIndex((_, i) => g.o.filter(x => x === i).length === 3); return lech1(g.back, g.bet * (CT_HE[k] || 0)) - g.bet; },
@@ -140,15 +152,27 @@ const RL_DO = new Set([1, 3, 5, 7, 9, 12, 14, 16, 18, 19, 21, 23, 25, 27, 30, 32
   low: n => n && n < 19 ? 2 : 0, high: n => n > 18 ? 2 : 0, even: n => n && n % 2 === 0 ? 2 : 0, odd: n => n % 2 ? 2 : 0, red: n => RL_DO.has(n) ? 2 : 0, black: n => n && !RL_DO.has(n) ? 2 : 0,
   d1: n => n && n < 13 ? 3 : 0, d2: n => n > 12 && n < 25 ? 3 : 0, d3: n => n > 24 ? 3 : 0, c1: n => n % 3 === 1 ? 3 : 0, c2: n => n % 3 === 2 ? 3 : 0, c3: n => n && n % 3 === 0 ? 3 : 0,
 };
+// Cua phu Baccarat: tong nhan lai tren 100 chip theo la hai ben (0 la thua), viet rieng voi g/ban.js de doi chieu
+const doi = h => h[0][0] === h[1][0], hao = h => doi(h) && h[0][1] === h[1][1], soLa = ([p, b]) => p.length + b.length;
+const BC_PHU = { pp: ([p]) => doi(p) ? 1200 : 0, bp: ([, b]) => doi(b) ? 1200 : 0, ep: ([p, b]) => doi(p) || doi(b) ? 600 : 0, pf: ([p, b]) => hao(p) || hao(b) ? 2600 : 0, tai: l => soLa(l) > 4 ? 154 : 0, xiu: l => soLa(l) === 4 ? 250 : 0 };
 const BAN = {
   longho: { cua: k => ['d', 't', 'h'].includes(k), tra: ({ d = 0, t = 0, h = 0 }, k) => ({ d: d * 2, t: t * 2, h: h * 13 + Math.floor(d / 2) + Math.floor(t / 2) })[k] },
-  baccarat: { cua: k => ['p', 'b', 't'].includes(k), tra: ({ p = 0, b = 0, t = 0 }, k) => ({ p: p * 2, b: b + Math.floor(b * 19 / 20), t: t * 10 + p + b })[k] },
+  // la: la hai ben cua van gan nhat ([Con, Cai]), chi can khi co dat cua phu; phai ra dung ket qua ghi o bang cau
+  baccarat: { cua: k => ['p', 'b', 't'].includes(k) || Object.hasOwn(BC_PHU, k), tra({ p = 0, b = 0, t = 0, ...phu }, k, la) {
+    const chinh = { p: p * 2, b: b + Math.floor(b * 19 / 20), t: t * 9 + p + b }[k];
+    if (chinh === undefined || !Object.keys(phu).length) return chinh;
+    if (!Array.isArray(la) || la.length !== 2 || !la.every(h => Array.isArray(h) && (h.length === 2 || h.length === 3) && h.every(c => Array.isArray(c) && c.length === 2 && Number.isInteger(c[0]) && c[0] >= 2 && c[0] <= 14 && Number.isInteger(c[1]) && c[1] >= 0 && c[1] <= 3))) return undefined;
+    const diem = h => h.reduce((s, [r]) => s + (r === 14 ? 1 : r >= 10 ? 0 : r), 0) % 10, [x, y] = la.map(diem);
+    if (k !== (x > y ? 'p' : y > x ? 'b' : 't')) return undefined;
+    return chinh + tong(Object.entries(phu).map(([c, v]) => Math.floor(v * BC_PHU[c](la) / 100)));
+  } },
   roulette: { cua: k => Object.hasOwn(RL, k) || /^n([0-9]|[12][0-9]|3[0-6])$/.test(k), tra: (o, n) => Number.isInteger(n) && n >= 0 && n <= 36 ? tong(Object.entries(o).map(([k, v]) => v * (Object.hasOwn(RL, k) ? RL[k](n) : k === 'n' + n ? 36 : 0))) : undefined },
 };
 // Van do luc truoc (a) va chinh van do luc sau (b): nhung gi luat khong cho doi. Tra ve cau mo ta, '' la on
 const dau = (a, b) => bang(b.slice(0, a.length), a);
 const DO = {
   lieng: (a, b) => a.muc !== b.muc || !bang(a.me, b.me) || !bang(a.tay, b.tay) || !bang(a.capMay, b.capMay) ? 'bài đã chia hoặc cấp máy bị đổi' : '',
+  maubinh: (a, b) => !bang(a.me, b.me) || !bang(a.cai, b.cai) ? 'bài đã chia bị đổi' : '',
   xidach(a, b) { if (a.luat !== b.luat) return 'dấu luật của ván bị đổi'; const r = a.d.slice(b.d.length).reverse(), them = [...b.me.slice(a.me.length), ...b.b.slice(a.b.length)]; return !dau(a.me, b.me) || !dau(a.b, b.b) || !dau(b.d, a.d) || !bang(r, them) ? 'lá bài đã chia bị đổi' : ''; },
   caothap: (a, b) => b.n < a.n || (b.n === a.n && !b.done && (b.pot !== a.pot || !bang(a.c, b.c))) ? 'lá đang mở hoặc số bước bị đổi' : b.pot > a.pot * 12.48 ** (b.n - a.n) * 1.000001 ? 'số chip đang giữ tăng quá luật' : '',
   hainhip: (a, b) => a.d[0] !== b.d[0] || !bang(a.bets[0], b.bets[0]) ? 'viên đầu hoặc cửa đặt đầu bị đổi' : '',
@@ -157,6 +181,7 @@ const DO = {
   khobau: (a, b) => a.n !== b.n || !bang(a.traps, b.traps) || !dau(a.open, b.open) ? 'vị trí bẫy hoặc ô đã mở bị đổi' : '',
   tienlen: (a, b) => b.hands.some((h, p) => { const co = new Set(a.hands[p]); return h.some(c => !co.has(c)); }) ? 'bài trên tay có lá lạ' : '',
   demla: (a, b) => a.gia !== b.gia ? 'giá một lá bị đổi' : b.hands.some((h, p) => { const co = new Set(a.hands[p]); return h.some(c => !co.has(c)); }) ? 'bài trên tay có lá lạ' : '',
+  samloc: (a, b) => !bang(a.he, b.he) || a.dau !== b.dau ? 'hệ số trả hoặc người đi trước bị đổi' : !a.hoi && (b.hoi || b.sam !== a.sam) ? 'việc báo Sâm bị đổi' : b.hands.some((h, p) => { const co = new Set(a.hands[p]); return h.some(c => !co.has(c)); }) ? 'bài trên tay có lá lạ' : a.ra.some((c, i) => b.ra[i] !== c) || a.hands.some((h, p) => h.some(c => !b.hands[p].includes(c) && !b.ra.includes(c, a.ra.length))) ? 'lá rời tay mà không ra bàn' : '',
   pokerdoi: (a, b) => !bang(a.he, b.he) || a.c.some((x, i) => (!b.done || b.giu[i]) && !bang(x, b.c[i])) ? 'bài đã chia hoặc bảng trả bị đổi' : '',
   leothap: (a, b) => a.lv !== b.lv || b.n < a.n || !dau(a.h, b.h) ? 'độ khó hoặc các tầng đã leo bị đổi' : '',
   phom: (a, b) => !dau(b.stock, a.stock) || a.first !== b.first ? 'bài nọc bị đổi' : '',
@@ -173,10 +198,17 @@ const TU = {
     if (!g.done) return '';
     const x = lgSo.tinh(g); return g.win !== x.win || !bang(g.theo, x.theo) ? `người thắng ghi ${g.win}, tính lại từ bốn tay bài là ${x.win}, hoặc máy theo, úp không đúng` : '';
   },
+  maubinh(g) {
+    const la = [...g.me, ...g.cai]; if (g.me.length !== 13 || g.cai.length !== 13 || new Set(la.map(String)).size !== 26 || !la.every(([b, c, ...du]) => !du.length && Number.isInteger(b) && b >= 2 && b <= 14 && Number.isInteger(c) && c >= 0 && c <= 3)) return 'hai mươi sáu lá không hợp lệ';
+    if (!mbSoi().mbXepDung(g.xep)) return 'cách xếp không đủ mười ba lá';
+    if (!g.done) return '';
+    const x = mbLai(g); return !x ? 'binh lủng mà vẫn chốt' : !bang(x.an, g.an) || !bang(x.caiChi, g.caiChi) || x.back !== g.back ? 'số chi ăn hoặc bài nhà cái không khớp cách xếp' : '';
+  },
   // a la van do cu dang choi (neu b chinh la van do): chi van do moi duoc mang luat cu
   xidach: (g, a, tiep) => g.luat ? g.luat !== 2 ? 'dấu luật lạ' : g.done ? xdSo.sai(g) : '' : tiep ? '' : 'ván mới chia theo luật cũ (trang mở từ trước khi đổi luật, hoặc dữ liệu bị sửa)',
   pokerdoi: g => g.c.length !== 5 || new Set(g.c.map(String)).size !== 5 || !g.c.every(([b, c]) => b >= 2 && b <= 14 && c >= 0 && c <= 3) ? 'năm lá không hợp lệ' : '',
   demla: g => g.gia * 26 !== g.bet ? 'giá một lá không khớp số chip giữ trước' : g.done && !g.white && g.hands[g.win].length ? 'người thắng vẫn còn bài' : '',
+  samloc: g => g.hands.length !== 4 || g.hands.some(h => h.length > 10) || g.hands.flat().length + g.ra.length !== 40 || new Set([...g.hands.flat(), ...g.ra]).size !== 40 ? 'số lá không hợp lệ' : g.white ? g.ra.length || smTrang(g.hands[g.win]) !== g.white ? 'tới trắng không đúng bài' : '' : !g.done ? '' : g.chan ? g.sam == null || g.win === g.sam || g.by !== g.win || g.ra.length < 2 ? 'bị chặn Sâm mà không có người báo hay nước chặn' : '' : g.hands[g.win].length ? 'người thắng vẫn còn bài' : g.sam != null && g.win !== g.sam ? 'có người báo Sâm nhưng người khác ra hết bài' : '',
   dieu: g => g.done && g.out > g.c ? 'thu dây ở hệ số cao hơn điểm đứt' : '',
   khobau: g => { const t = new Set(g.traps); return g.open.some(i => t.has(i)) ? 'mở trúng bẫy mà vẫn tính là ngọc' : ''; },
   tienlen: g => g.done && !g.white && g.hands[g.win].length ? 'người thắng vẫn còn bài' : '',
@@ -226,13 +258,15 @@ function soiVan(cu, moi, them, { bu, now, du, van, chinh, sanh, giaPhao, dev }) 
   // Tung van: khong thang qua muc cao nhat cua tro, khong dat qua so chip dang co
   // Poker Doi Bai: van do giu bang tra luc chia, ke ca khi quan tri da tra muc ve mac dinh tu lau. Chi dong cu nhat (ket qua cua chinh van do do) duoc tinh theo bang cu
   let pdCu = mo(cu.live.pokerdoi) ? pdBang(cu.live.pokerdoi.he) : PD_HE; const pdHe = pdCu;
+  let smCu = mo(cu.live.samloc) ? smBang(cu.live.samloc.he) : SM_HE; const smHe = smCu; // Sam Loc cung vay
   // Xi Dach: dong cu nhat la ket qua cua van do chia theo luat cu
   let xdCu = mo(cu.live.xidach) && !cu.live.xidach.luat;
   let co = cu.chip + doCu + Math.max(0, bu) + 10 * Math.max(0, tieu) + 1000 * luot;
   for (const [g, net] of [...them].reverse()) {
-    const [cao, tran = Infinity, he] = chinh.has(g) ? [Infinity, LUAT[g]?.[1]] : g === 'pokerdoi' ? [pdCu[0], TRAN, [0, ...pdCu]] : g === 'xidach' && xdCu ? XD_CU : LUAT[g] || [Infinity], dat = Math.min(co, tran);
+    const [cao, tran = Infinity, he] = chinh.has(g) ? [Infinity, LUAT[g]?.[1]] : g === 'pokerdoi' ? [pdCu[0], TRAN, [0, ...pdCu]] : g === 'samloc' ? smLuat(smCu) : g === 'xidach' && xdCu ? XD_CU : LUAT[g] || [Infinity], dat = Math.min(co, tran);
     if (g === 'xidach') xdCu = false;
     if (g === 'pokerdoi') pdCu = PD_HE;
+    if (g === 'samloc') smCu = SM_HE;
     if (-net > dat) ra.push(['dat_qua', `${g}: thua ${vi(-net)} trong khi chỉ đặt được tối đa ${vi(dat)}`, net]);
     else if (net > dat * (cao - 1) + .999) ra.push(['thang_qua', `${g}: thắng ${vi(net)}, cao nhất theo luật là ${vi(Math.floor(dat * (cao - 1)))}`, net]);
     else if (he && !he.some(h => khopHe(net, h, dat))) ra.push(['so_la', `${g}: lãi lỗ ${vi(net)} không khớp mức đặt và hệ số nào`, net]);
@@ -283,17 +317,18 @@ function soiVan(cu, moi, them, { bu, now, du, van, chinh, sanh, giaPhao, dev }) 
     const moiNhat = them.find(l => l[0] === id);
     // Van vua chia khi bang goc dang chay thi phai mang bang goc: ghi ngay luc chia, vi luc xong se tinh theo bang nay
     if (id === 'pokerdoi' && mo(b) && !chinh.has(id) && (moiNhat || !mo(cu.live[id])) && !bang(b.he, PD_HE)) ra.push(['van_do', `${id}: ván mới chia mang bảng trả khác bảng đang chạy`]);
+    if (id === 'samloc' && !chinh.has(id) && (mo(b) ? moiNhat || !mo(cu.live[id]) : moiNhat && (!mo(cu.live[id]) || them.filter(l => l[0] === id).length > 1)) && !bang(b.he, SM_HE)) ra.push(['van_do', `${id}: ván mới chia mang hệ số khác hệ số đang chạy`]);
     // Baccarat khong co van do, chi giu cua dat cua van gan nhat (last). Chi xet khi lan luu nay co van moi: "van truoc" cu nam yen thi khong tinh
-    if (id === 'baccarat' && sanh[id] && moiNhat && isObj(b.last)) { const la = ['p', 'b', 't'].filter(k => k in b.last && !ghepMuc(b.last[k], sanh[id])); if (la.length) ra.push(['dat_la', `${id}: đặt ${la.map(k => vi(+b.last[k] || 0)).join(', ')} không ghép được từ các mức của sảnh`]); }
+    if (id === 'baccarat' && sanh[id] && moiNhat && isObj(b.last)) { const la = Object.keys(b.last).filter(k => BAN.baccarat.cua(k) && !ghepMuc(b.last[k], sanh[id])); if (la.length) ra.push(['dat_la', `${id}: đặt ${la.map(k => vi(+b.last[k] || 0)).join(', ')} không ghép được từ các mức của sảnh`]); }
     // Cao Thap: thua mat muc dat, dung thi lay so dang giu lam tron xuong. La mo khong luu lai het nen khong biet van nao dang ra phai thua
     if (id === 'caothap' && b.done && moiNhat && !chinh.has(id) && moiNhat[1] !== -b.bet && !(b.n > 0 && moiNhat[1] === Math.floor(b.pot) - b.bet)) ra.push(['sai_ket_qua', `${id}: đang giữ ${vi(Math.floor(b.pot))}, đặt ${vi(b.bet)} nhưng lịch sử ghi ${vi(moiNhat[1])}`, moiNhat[1] + b.bet]);
     if (BAN[id] && moiNhat && !chinh.has(id)) {
-      const l = isObj(b.last) && Object.entries(b.last), hop = l && l.length && l.every(([k, v]) => BAN[id].cua(k) && nat(v)), kq = hop ? BAN[id].tra(b.last, Array.isArray(b.hist) ? b.hist.at(-1) : undefined) : undefined;
+      const l = isObj(b.last) && Object.entries(b.last), hop = l && l.length && l.every(([k, v]) => BAN[id].cua(k) && nat(v)), kq = hop ? BAN[id].tra(b.last, Array.isArray(b.hist) ? b.hist.at(-1) : undefined, b.la) : undefined;
       if (kq === undefined) ra.push(['van_do', `${id}: cửa đặt hoặc kết quả của ván gần nhất không đọc được`]);
       else { const net = kq - tong(l.map(x => x[1])); if (net !== moiNhat[1]) ra.push(['sai_ket_qua', `${id}: ván ra ${vi(net)} nhưng lịch sử ghi ${vi(moiNhat[1])}`, moiNhat[1] - net]); }
     }
     if (b.done && moiNhat && TINH[id] && !chinh.has(id)) {
-      const kq = id === 'pokerdoi' && them.filter(l => l[0] === id).length === 1 ? TINH[id](b, pdHe) : TINH[id](b);
+      const mot = them.filter(l => l[0] === id).length === 1, kq = id === 'pokerdoi' && mot ? TINH[id](b, pdHe) : id === 'samloc' && mot ? TINH[id](b, smHe) : TINH[id](b);
       if (kq !== moiNhat[1]) ra.push(['sai_ket_qua', `${id}: ván ra ${vi(kq)} nhưng lịch sử ghi ${vi(moiNhat[1])}`, moiNhat[1] - kq]);
     }
   }
@@ -318,4 +353,4 @@ function giu(cu, moi, { now = Date.now(), thay = now } = {}) {
   if (moi.locked !== cu.locked) { ra.push({ ma: 'diem', nd: `Điểm khóa đổi từ ${vi(cu.locked)} thành ${vi(moi.locked)}: máy chủ giữ số cũ`, chip: 0 }); moi.locked = cu.locked; }
   return ra;
 }
-module.exports = { soi, giu, LUAT, hopCuoc, lgSo };
+module.exports = { soi, giu, LUAT, hopCuoc, lgSo, BAN };

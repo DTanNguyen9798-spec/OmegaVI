@@ -41,7 +41,7 @@ async function moMay(h) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'tron-')), m = { dir, nghe: new Set(), nguoi: [], qt: [], daNap: new Map(), diem: new Map(), chinh: new Map(), daGui: [], nk: [], thongKe: {}, ngayDaQua: 0 };
   const mo = async () => {
     m.agent = new http.Agent({ keepAlive: true, maxSockets: 32 });
-    m.app = taoDev({ dir, canSoi: true, live: { nhip: NHIP }, limits: { register: 1e6, trung: 1e6, trungNgay: 1e6, code: 1e6, codeIp: 1e6, canDuyet: 200000, hanMuc: 1e9, nghiQt: 1e9, phienChoi: 1e6 } });
+    m.app = taoDev({ dir, canSoi: true, live: { nhip: NHIP }, limits: { register: 1e6, trung: 1e6, trungNgay: 1e6, code: 1e6, codeIp: 1e6, canDuyet: 200000, diemChip: 1, hanMuc: 1e9, nghiQt: 1e9, phienChoi: 1e6 } });
     await new Promise(r => m.app.server.listen(0, '127.0.0.1', r)); m.port = m.app.server.address().port;
   };
   m.goi = (ck, method, duong, body) => new Promise((ok, no) => {
@@ -95,10 +95,11 @@ const cuaTro = (r, tro, v) => tro === 'taixiu' || tro === 'hainhip' ? { cua: cho
 function buocKe(r, tro, g) { // mot nuoc di cho van dang do, van may chu giu
   const c = JSON.stringify(g), hai = l => chon(r, l);
   if (tro === 'tienlen' || tro === 'demla') { if (g.turn) return { viec: 'may' }; const la = r(12) ? hopLuat(`tlBot(tlView(${c}, 0))`) : null; return la ? { viec: 'danh', la: [...la] } : { viec: 'bo' }; }
+  if (tro === 'samloc') { if (g.turn) return { viec: 'may' }; if (g.hoi) return { viec: r(4) ? 'khong' : 'bao' }; const la = r(12) ? hopLuat(`{ const g = ${c}; smMayDi(g, 0, 4); }`) : null; return la ? { viec: 'danh', la: [...la] } : { viec: 'bo' }; }
   if (tro === 'phom') return g.turn ? { viec: 'may' } : g.phase === 'take' ? { viec: hopLuat(`pmEatable(${c})`) && r(2) ? 'an' : 'boc' } : { viec: 'danh', la: hopLuat(`{ const g = ${c}; pmKey(g.hands[0][pmDiscards(g.hands[0], g.eaten[0])[0] ?? 0]) }`) };
   return { xidach: () => ({ viec: hai(['rut', 'dung']) }), caothap: () => ({ viec: hai(['cao', 'thap', 'lay']) }), hainhip: () => r(2) ? { viec: 'xem' } : { viec: 'them', cua: hai(['tai', 'xiu']), muc: hai([10, 100, 5000]) },
     thuyen: () => ({ viec: hai(['song', 'song', 'ben']) }), khobau: () => r(3) ? { viec: 'lat', i: r(25) } : { viec: 'lay' }, pokerdoi: () => ({ viec: 'doi', giu: g.c.map(() => r(2)) }), leothap: () => r(3) ? { viec: 'chon', o: r(3) } : { viec: 'lay' },
-    dieu: () => ({ viec: hai(['xem', 'lay']) }), lieng: () => ({ viec: hai(['up', 'theo', 'to']), muc: g.muc }) }[tro]();
+    dieu: () => ({ viec: hai(['xem', 'lay']) }), lieng: () => ({ viec: hai(['up', 'theo', 'to']), muc: g.muc }), maubinh: () => ({ viec: 'chot', xep: (me => hopLuat(`mbGoiY(${JSON.stringify(me)})`).flat().map(c => me.findIndex(x => x[0] === c[0] && x[1] === c[1])))(g.me) }) }[tro]();
 }
 const caHien = (cfg, tro) => J(theoCa(tro, cfg, () => ({ ti: hopLuat('luLoai().map(luChet)'), hu: hopLuat(`(h => h ? { n: h.n, x: h.x } : null)(TILE.hu.${tro})`) })));
 const ng = (p, d, b, them) => (m => ({ ai: p, d, b: { uid: p.id, ver: m.hang(p.id).ver, ...b }, ...them })), khoa = () => crypto.randomUUID();
@@ -145,7 +146,7 @@ const TAO = {
   doithuong: [5, (m, r, p) => ng(p, 'doithuong', { id: 1 + r(2), key: khoa() })(m)],
   'gt.chot': [3, (m, r) => quan(m, r, 'gt/chot', {}, { sep: 1 })], 'gt.nhan': [5, (m, r) => ng(m.nguoi[r(4) ? 0 : 1], 'gt/nhan', {})(m)],
   // ----- dau tu, cua hang, nap rut gia lap -----
-  'dt.mua': [5, (m, r, p) => ng(p, 'dt/mua', { goi: chon(r, ['mam', 'mam', 'choi', 'cay', 'la']), key: khoa() })(m)], 'dt.nhan': [5, (m, r, p) => ng(p, 'dt/nhan', {})(m)],
+  'dt.mua': [5, (m, r, p) => { const goi = chon(r, ['mam', 'mam', 'choi', 'cay', 'la']), D = require('../dautu.js'), g = D.MAC_DINH.goi.find(x => x.id === goi); return ng(p, 'dt/mua', { goi, dau: g ? D.dauGoi(g) : 'la', key: khoa() })(m); }], 'dt.nhan': [5, (m, r, p) => ng(p, 'dt/nhan', {})(m)],
   'ch.mua': [6, (m, r, p) => ng(p, 'ch/mua', { goi: chon(r, ['nho', 'nho', 'vua', 'lon', 'lonnhat']), kichban: chon(r, ['ok', 'ok', 'cho', 'cho', 'huy', 'loi']), lan2: !!r(5), key: khoa() })(m)],
   'ch.cho': [5, (m, r) => quan(m, r, 'ch/cho', { don: cheo(r, uuTien(m, r, "SELECT id FROM ch_don d WHERE dau = 'cho'", 'NOT EXISTS (SELECT 1 FROM ch_xl x WHERE x.don = d.id)')?.id ?? 1), duyet: !!r(4) })],
   'ch.hoan': [4, (m, r) => quan(m, r, 'ch/hoan', { don: cheo(r, uuTien(m, r, 'SELECT id FROM ch_don d WHERE 1', "dau = 'ok' AND NOT EXISTS (SELECT 1 FROM ch_hoan x WHERE x.don = d.id)")?.id ?? 1), ly: chon(r, ['nham', 'trung', 'khac']) })],

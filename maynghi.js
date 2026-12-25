@@ -11,7 +11,7 @@ if (!isMainThread && workerData?.mayNghi) {
   const { MAY_BAI, hopLuat } = require('./choi.js'), tlPair = hopLuat('tlPair'), VIEC = { draw: 'boc', eat: 'an', out: 'danh' };
   const phu = workerData.phu && require(workerData.phu); // DEV: may chia cap
   // Doi nuoc may vua di ve dang thay() cua choi.js nhan
-  const lenh = n => 'type' in n ? { viec: VIEC[n.type], la: n.type === 'out' ? [n.c] : null } : { viec: n.cards ? 'danh' : 'bo', la: n.cards && n.cards.map(tlPair) };
+  const lenh = n => 'bao' in n ? { viec: n.bao ? 'bao' : 'khong', la: null } : 'type' in n ? { viec: VIEC[n.type], la: n.type === 'out' ? [n.c] : null } : { viec: n.cards ? 'danh' : 'bo', la: n.cards && n.cards.map(tlPair) };
   parentPort.removeAllListeners('message'); // maychoi.js (choi.js nap) thay minh o luong phu nen cung dang nghe viec cua no
   parentPort.on('message', ({ tro, g, cap }) => {
     try {
@@ -67,8 +67,8 @@ function taoMayNghi({ Err, luong = Math.min(3, Math.max(1, require('node:os').av
     }
   }
   return {
-    // Tien Len, Dem La luc nao cung nang; g.cap: kich ban DEV dung cach danh don gian. Phom goc duoi 2 ms moi buoc nen de o luong chinh
-    can: (tro, g) => (tro === 'tienlen' || tro === 'demla') && !g?.cap,
+    // Tien Len, Dem La, Sam Loc luc nao cung nang; g.cap: kich ban DEV dung cach danh don gian. Phom goc duoi 2 ms moi buoc nen de o luong chinh
+    can: (tro, g) => ['tienlen', 'demla', 'samloc'].includes(tro) && !g?.cap,
     xem(pid) {
       if (dong) throw new Err(503, 'Máy chủ đang tắt.');
       if (hong >= 3 && Date.now() < moLai) throw new Err(503, HONG, { cho: 5 });
