@@ -342,7 +342,7 @@ const bnTiger = () => `${mir(`<circle cx="-29" cy="-27" r="14" ${rg('#ffc25a', '
 const bnBeast = (draw, x, y, k = 1) => `<g transform="translate(${x} ${y}) scale(${k})"><g class="mas">${draw()}</g></g>`;
 // ===== Rong Ho: hai dau thu cu dong (dai 8 khung cua assets/generated/nguon/longho_dong.py: ham khep -> gam, mom nhan, bom bay).
 // Canvas: tho, phong to thu nho, dinh ky gam nhe nanh; mat phat sang thuan. Dung chung cho ban, man chao va bang quang cao.
-const LH_DIEM = {"rong":{"mat":[[[0.497,0.504,0.03]],[[0.497,0.503,0.03]],[[0.496,0.503,0.03]],[[0.496,0.502,0.03]],[[0.495,0.502,0.03]],[[0.495,0.501,0.03]],[[0.494,0.5,0.03]],[[0.494,0.5,0.03]]],"mom":[[0.709,0.667],[0.71,0.671],[0.712,0.676],[0.713,0.68],[0.715,0.684],[0.717,0.688],[0.72,0.692],[0.722,0.696]]},"ho":{"mat":[[[0.334,0.357,0.036],[0.544,0.366,0.036]],[[0.333,0.363,0.036],[0.542,0.372,0.036]],[[0.332,0.369,0.036],[0.541,0.378,0.036]],[[0.33,0.375,0.036],[0.54,0.384,0.036]],[[0.329,0.381,0.036],[0.539,0.39,0.036]],[[0.328,0.388,0.036],[0.537,0.396,0.036]],[[0.327,0.394,0.036],[0.536,0.402,0.036]],[[0.326,0.4,0.036],[0.535,0.409,0.036]]],"mom":[[0.397,0.619],[0.399,0.654],[0.402,0.688],[0.407,0.721],[0.413,0.752],[0.42,0.782],[0.429,0.81],[0.439,0.835]]}}; // toa do mat, mom tung khung theo ti le khung hinh (longho_dong.py xuat)
+const LH_DIEM = {"rong":{"mat":[[[0.497,0.504,0.03]],[[0.497,0.503,0.03]],[[0.496,0.503,0.03]],[[0.496,0.502,0.03]],[[0.495,0.502,0.03]],[[0.495,0.501,0.03]],[[0.494,0.5,0.03]],[[0.494,0.5,0.03]]],"mom":[[0.709,0.667],[0.71,0.671],[0.712,0.676],[0.713,0.68],[0.715,0.684],[0.717,0.688],[0.72,0.692],[0.722,0.696]]},"ho":{"mat":[[[0.377,0.391,0.04],[0.621,0.391,0.04]],[[0.377,0.394,0.04],[0.621,0.394,0.04]],[[0.377,0.398,0.04],[0.621,0.398,0.04]],[[0.377,0.401,0.04],[0.621,0.401,0.04]],[[0.377,0.405,0.04],[0.621,0.405,0.04]],[[0.377,0.408,0.04],[0.621,0.408,0.04]],[[0.377,0.412,0.04],[0.621,0.412,0.04]],[[0.377,0.415,0.04],[0.621,0.415,0.04]]],"mom":[[0.499,0.673],[0.499,0.685],[0.499,0.696],[0.499,0.708],[0.499,0.719],[0.499,0.73],[0.499,0.741],[0.499,0.752]]}}; // toa do mat, mom tung khung theo ti le khung hinh (longho_dong.py xuat)
 const LH_COT = 4, LH_SO = 8, LH_ANH = {};
 const lhAnh = ten => LH_ANH[ten] || (LH_ANH[ten] = Object.assign(new Image(), { src: `assets/generated/longho/lop/${ten}dong.webp` }));
 const lhEm = p => { p = Math.min(1, Math.max(0, p)); return p * p * (3 - 2 * p); };
@@ -353,7 +353,7 @@ function lhVeThu(c, anh, ten, t, x, y, h, gam, sang = 0) {
   if (!anh?.naturalWidth) return false;
   const tre = ten === 'ho' ? 1.7 : 0, tho = Math.sin(t * 2.3 + tre);
   const f = Math.min(LH_SO - 1, Math.max(0, (.9 + .9 * tho) * (1 - gam) + gam * (LH_SO - 1.5 + .5 * Math.sin(t * 34))));
-  const k = 1 + .035 * tho + .17 * gam, rung = gam * gam * h * .007, huong = ten === 'rong' ? 1 : -1;
+  const k = 1 + .035 * tho + .17 * gam, rung = gam * gam * h * .007, huong = ten === 'rong' ? 1 : 0; // ho nhin thang: khong lao ngang, hoi phun xuong
   const cx = x + huong * gam * h * .025 + Math.sin(t * 77 + tre) * rung, cy = y + Math.sin(t * 1.15 + tre) * h * .014 + Math.cos(t * 63) * rung;
   const s = h * k, a = Math.floor(f), pha = f - a, o = anh.naturalWidth / LH_COT, x0 = cx - s / 2, y0 = cy - s / 2;
   const nen = c.globalAlpha, khung = i => c.drawImage(anh, i % LH_COT * o, Math.floor(i / LH_COT) * o, o, o, x0, y0, s, s);
@@ -371,9 +371,9 @@ function lhVeThu(c, anh, ten, t, x, y, h, gam, sang = 0) {
     if (gam > .25) { // hoi gam phun ra tu mom
       const [mx, my] = d.mom[i], px = x0 + mx * s, py = y0 + my * s;
       for (let j = 0; j < 7; j++) {
-        const p = (t * 1.9 + j / 7) % 1, r = s * (.02 + .09 * p), qx = px + huong * s * .3 * p, qy = py + s * (.06 * p + .1 * p * Math.sin(j * 2.4));
-        const g = c.createRadialGradient(qx, qy, 0, qx, qy, r); g.addColorStop(0, `rgba(${ten === 'rong' ? '255,160,60' : '190,225,255'},${.22 * gam * (1 - p)})`); g.addColorStop(1, 'rgba(0,0,0,0)');
-        c.fillStyle = g; c.fillRect(qx - r, qy - r, 2 * r, 2 * r);
+        const p = (t * 1.9 + j / 7) % 1, r = s * (.02 + .09 * p), qx = px + huong * s * .3 * p, qy = py + s * (.06 * p + .1 * p * Math.sin(j * 2.4)) + (huong ? 0 : s * .12 * p), ngang = huong ? 0 : s * .18 * p * Math.sin(j * 2.4);
+        const g = c.createRadialGradient(qx + ngang, qy, 0, qx + ngang, qy, r); g.addColorStop(0, `rgba(${ten === 'rong' ? '255,160,60' : '190,225,255'},${.22 * gam * (1 - p)})`); g.addColorStop(1, 'rgba(0,0,0,0)');
+        c.fillStyle = g; c.fillRect(qx + ngang - r, qy - r, 2 * r, 2 * r);
       }
     }
   }
