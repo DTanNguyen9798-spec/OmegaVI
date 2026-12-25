@@ -91,10 +91,11 @@ const luCur = () => w.live[luVg] && !w.live[luVg].done ? w.live[luVg] : null;
 const luChip = () => window.luChipMay?.() ?? w.chip; // chip con ban duoc: may chu giu chip thi bo ra cac vien dang bay, dang cho rut (g/choi.js)
 // Ban mot vien: tru chip ngay, ghi vao me dang do
 function luShoot(bet) {
-  if (w.chip < bet) return false;
+  if (!Number.isSafeInteger(bet) || w.chip < bet) return false;
   const L = luCur() || (w.live[luVg] = luFresh());
   L.bet += bet; L.shots++; L.air += bet; L.airN++;
-  return pay(bet);
+  if (pay(bet)) return true;
+  L.bet -= bet; L.shots--; L.air -= bet; L.airN--; return false; // khong tru duoc chip thi khong co vien nao bay de hoan hay trung
 }
 // Con vien dang bay de tinh khong: vien da trung, da hoan hay da keo luoi thi goi lai khong duoc cong chip lan nua
 const luBay = (L, tra, n = 1) => L.airN >= n && L.air >= tra;

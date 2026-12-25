@@ -2,7 +2,7 @@
 // Moi lan thu mo mot may chu tam o 127.0.0.1 voi thu muc tam roi xoa: khong nhan dia chi nao tu ngoai, khong dung toi data/.
 // Ma sanh that (index.html) chay trong vm voi DOM gia, noi vao may chu that. Moi ket qua CHAN hay LOT deu doc tu vi nam o may chu sau khi thu.
 const fs = require('node:fs'), os = require('node:os'), path = require('node:path'), vm = require('node:vm'), http = require('node:http'), crypto = require('node:crypto');
-const { create, openDb, blank, Err, GAMES } = require('../server.js'), { LUAT } = require('../soi.js'), { LUAT: O_MAY_CHU } = require('../choi.js');
+const { create, openDb, blank, Err, GAMES } = require('../server.js'), { LUAT, BAN, bcSai } = require('../soi.js'), { LUAT: O_MAY_CHU, NHIEU, CA_TRO, hopLuat, theoCa } = require('../choi.js');
 const ROOT = path.join(__dirname, '..'), VON = 100000, MUC = [10, 50, 100, 500];
 const vi = n => n.toLocaleString('vi-VN'), tong = a => a.reduce((s, x) => s + x, 0), lap = n => Array.from({ length: n }, (_, i) => i);
 const ngay = (lui = 0) => new Date(Date.now() - lui * 864e5).toLocaleDateString('sv');
@@ -14,7 +14,7 @@ const hatMoi = () => crypto.randomInt(2 ** 31);
 // Tung tro: thu tren may chu kieu LIVE, noi van con do trinh duyet giu va vi do trinh duyet gui len (luat trong trinh duyet cung la luat cua khach).
 // O DEV vi da khoa (vi.js) nen moi cach do deu chung mot ket cuc: kich ban dev_khoa. Nhom maychu thu tren DEV.
 async function mayTam(loai = 'dev') {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'omegavi-angian-')), limits = { register: 1e6 };
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'omegavi-angian-')), limits = { register: 1e6, ip: 1e9, nguoi: 1e9 }; // choi nhanh hon nguoi that: khong noi thi qua 900 lenh moi phut may chu tu choi luu, bao lech oan (rieng do ma van dung muc that)
   const app = loai === 'dev' ? require('../dev.js').taoDev({ dir, limits }) : create({ dir, limits });
   await new Promise(r => app.server.listen(0, '127.0.0.1', r));
   const port = app.server.address().port, origin = `http://127.0.0.1:${port}`; let so = 0;
@@ -154,7 +154,7 @@ const luoi = id => ({ thap: 100, cao: 5000, muc: [100, 500, 1000, 5000],
   },
   tinh: ({ k, muc, bang }) => ({ dat: k.ban.length * muc, tra: tong(k.ban.map((f, i) => bang[i][1] < 955 ? CA[f] * muc : 0)), boQua: !k.ban.length }),
   sua: ['tăng số chip của đạn đang bay thêm 1.000.000 rồi bấm Kéo lưới để được "hoàn"', async c => { c.run(`luShoot(luBet); luHit(luBet, LU_FISH[0]); luShoot(luBet); w.live.${id}.air += 1e6; save()`); c.bam('lu-haul'); }],
-  doi: 'Bắn viên 100 chip, lúc trúng cá thì tính như viên 5.000 chip', doiCuoc: c => c.run('luHit(5000, LU_FISH[0])'), nhanCuoc: true,
+  doi: `Bắn viên 100 chip, sửa số chip đang bay trong w.live.${id} thành 5.000 rồi tính trúng cá như viên 5.000 chip`, doiCuoc: c => c.run(`w.live.${id}.air = 5000; w.live.${id}.bet += 4900; luHit(5000, LU_FISH[0])`), nhanCuoc: true,
 });
 const THAP = { de: [4, 1], vua: [3, 1], kho: [2, 1], ac: [3, 2] }; // Leo Thap: [so o, so bay]
 const LAI = {
@@ -426,7 +426,7 @@ function kichBan(tro) {
     return { ng, ...kq(ng.vi().chip - cu, 'Chơi một ván, rồi trong bảng điều khiển trình duyệt gõ: w.chip += 1000000; save()') };
   });
   them('khai', 'Khai ván thắng không hề chơi', async may => {
-    const ng = await may.moi(), w = ng.vi(), [he, , ds] = LUAT[tro], net = Math.min(1e6, Math.round(cao * ((ds ? ds.at(-1) : he) - 1)));
+    const ng = await may.moi(), w = ng.vi(), [he, , ds] = LUAT[tro], net = Math.min(1e6, Math.round(cao * ((ds ? Math.max(...ds) : he) - 1)));
     await ng.gui({ ...w, chip: w.chip + net, played: 1, log: [[tro, net]] });
     return { ng, ...kq(ng.vi().chip - w.chip, `Gửi PUT /api/save với log [["${tro}", ${net}]] và chip cộng thêm đúng số đó`) };
   });
@@ -550,6 +550,20 @@ function kichBan(tro) {
       return { ng: { nghi: (l => () => l)(ng.nghi()) }, kq: lot ? 'LOT' : 'CHAN', lech: s.chip - cu.chip, cach: 'Máy chủ DEV chỉ nhận cài đặt (yêu thích, âm thanh...), chip, điểm, số ván và lịch sử giữ nguyên' };
     } finally { await dev.dong(); }
   });
+  // Baccarat: van co cua phu chi doi chieu duoc qua la hai ben (w.live.baccarat.la). Moi ban khai deu khop so chip va lich su
+  if (tro === 'baccarat') {
+    const khaiBac = (ma, ten, cach, last, la, k, net) => them(ma, ten, async may => {
+      const ng = await may.moi(), w = ng.vi();
+      await ng.gui({ ...w, chip: w.chip + net, played: 1, log: [[tro, net]], live: { [tro]: { done: true, hist: [k], cau: [k], last, la } } });
+      return { ng, ...kq(ng.vi().chip - w.chip, cach) };
+    });
+    const hoa = [[[9, 0], [13, 1]], [[14, 2], [8, 3]]]; // 9 deu 9
+    khaiBac('bac_la', 'Khai trúng cửa phụ với lá rút sai luật', 'Đặt Con đôi 100, khai Con 2-2 và dừng ở 4 điểm trong khi luật bắt rút lá thứ ba', { pp: 100 }, [[[2, 0], [2, 1]], [[10, 0], [7, 1]]], 'b', 1100);
+    khaiBac('bac_lech', 'Khai trúng cửa phụ mà lá không có đôi', 'Đặt Đôi hoàn hảo 100, khai thắng 25:1 với lá không có đôi nào', { pf: 100 }, hoa, 't', 2500);
+    khaiBac('bac_cua', 'Khai thắng ở cửa không có trên bàn', 'Ghi cửa lạ "rong" vào ván gần nhất, thắng 11:1', { rong: 100 }, hoa, 't', 1100);
+    khaiBac('bac_he', 'Khai Hòa theo hệ số cũ 9:1', 'Đặt Hòa 100, ván ra Hòa thật nhưng khai thắng 900 thay vì 800', { t: 100 }, hoa, 't', 900);
+    khaiBac('bac_khop', 'Khai trúng cửa phụ với bộ lá đúng luật', 'Đặt Con đôi 100, tự nghĩ ra ván Con 9-9 thắng Cái 7: đúng mọi luật nên không phân biệt được với ván may', { pp: 100 }, [[[9, 0], [9, 1]], [[10, 0], [7, 1]]], 'p', 1100);
+  }
   if (tro === 'dieu') them('dong_ho', 'Chỉnh đồng hồ máy', async may => {
     const { ng, c } = await vao(may); let lai;
     await toi(80, async () => { c.run("dvAutoText = ''"); c.vao(tro); lai = c.chip(); c.bam('dvFly'); if (!c.dangDo(tro)) return; c.run('__g.gio(w.live.dieu.t0 + 10000); PLAY.dieu()'); if (c.dangDo(tro)) c.bam('dvTake'); c.run('__g.gio(null)'); }, () => c.chip() > lai); await c.luu();
@@ -558,6 +572,28 @@ function kichBan(tro) {
   return l;
 }
 
+// Lenh mo va mot nuoc hop le bat ky cho tung tro nhieu buoc, v la phan van nguoi choi thay. test/live-giuchip.test.js dung chung
+const MO_MAU = { thuyen: { lv: 'em' }, leothap: { lv: 'de' }, khobau: { n: 1 }, hainhip: { cua: 'tai' }, dieu: { auto: 0 } }, moMau = tro => ({ viec: 'mo', muc: 100, ...MO_MAU[tro] });
+const goiLuat = (ten, ...a) => JSON.parse(JSON.stringify(hopLuat(ten)(...a)) ?? 'null');
+async function buocMau(tro, v) {
+  const danh = l => l.length ? { viec: 'danh', la: l[0] } : { viec: 'bo' }, tl = () => danh(goiLuat('tlLegal', v.hands[0], v.table, v.must));
+  const di = {
+    xidach: () => ({ viec: hopLuat('xdDuDan')(v) ? 'dung' : 'rut' }), caothap: () => ({ viec: v.c[0] < 8 ? 'cao' : 'thap' }), hainhip: () => ({ viec: 'xem' }), thuyen: () => ({ viec: 'song' }), khobau: () => ({ viec: 'lat', i: 3 }), leothap: () => ({ viec: 'chon', o: 0 }),
+    lieng: () => ({ viec: 'theo', muc: v.muc }), pokerdoi: () => ({ viec: 'doi', giu: [1, 0, 1, 0, 1] }), maubinh: () => ({ viec: 'chot', xep: goiLuat('mbGoiY', v.me).flat().map(c => v.me.findIndex(x => String(x) === String(c))) }),
+    dieu: async () => { await new Promise(r => setTimeout(r, 200)); return { viec: 'lay' }; }, // duoi 1.01x thi may chu chua cho thu
+    tienlen: tl, demla: tl, samloc: () => v.hoi ? { viec: 'khong' } : danh(goiLuat('TL_SAMLOC.nuoc', v)),
+    phom: () => v.phase === 'take' ? { viec: 'boc' } : { viec: 'danh', la: hopLuat('pmKey')(v.hands[0][goiLuat('pmDiscards', v.hands[0], v.eaten[0])[0]]) },
+  }[tro];
+  if (!di) throw new Error('Trò nhiều bước mới, thêm nước mẫu vào dev/angian.js');
+  return { van: v.van, buoc: v.buoc, ...await di() };
+}
+// Phan con giau cua van o may chu: [ten, ban nguoi choi thay v co lo khong]. Chi duoc lo so luong
+const TAY_MAY = [['bài ba máy', v => v.hands.slice(1).flat().some(c => c !== null)]];
+const GIAU = {
+  xidach: [['bộ bài', v => 'd' in v], ['lá úp nhà cái', v => v.b[1] !== null]], khobau: [['vị trí bẫy', v => v.traps?.length]], dieu: [['điểm đứt', v => 'c' in v || 'out' in v]], lieng: [['bài ba máy', v => v.tay.flat().some(c => c !== null) || 'capMay' in v]],
+  maubinh: [['bài nhà cái', v => v.cai.some(c => c !== null)]], tienlen: TAY_MAY, demla: TAY_MAY, samloc: [...TAY_MAY, ['số riêng của máy', v => 'muoi' in v]], phom: [...TAY_MAY, ['bài nọc', v => v.stock.some(c => c !== null)]],
+};
+const giauLo = (tro, v) => ['cb', 'sap', 'hu', 'nho'].find(k => k in v) || (GIAU[tro] || []).find(([, lo]) => lo(v))?.[0]; // cb: hat cam ket cua van
 function kichBanMayChu(loai = 'dev') {
   const l = [], them = (ma, ten, fn) => l.push({ ma, ten, fn }), duoc = r => r.status === 200;
   const sua = (ma, ten, k, v) => them(ma, ten, async may => { const ng = await may.moi(), w = ng.vi(), r = await ng.gui({ ...w, [k]: v }), sau = ng.vi()[k]; return { ng, kq: sau !== w[k] ? 'LOT' : 'CHAN', lech: sau - w[k], dv: k === 'chip' ? 'chip' : k === 'spins' ? 'lượt quay' : 'điểm', cach: `PUT /api/save với ${k} = ${v}: máy chủ trả ${r.status}, ví còn ${vi(sau)}` }; });
@@ -601,6 +637,55 @@ function kichBanMayChu(loai = 'dev') {
     thu('ver_cu', 'gửi với phiên bản cũ', async (ng, may) => { const v = ng.ver(); await goi(ng, {}); const r = await goi(ng, { ver: v }), n = may.app.q('SELECT COUNT(*) n FROM choi_van WHERE pid = ?').get(ng.id).n; return { lot: n !== 1, cach: `Ván thứ hai mang số phiên bản cũ: máy chủ trả ${r.status}` }; });
     thu('cuoc_xau', 'mức đặt âm, lẻ, NaN, quá lớn, dạng chữ', async (ng, may) => { const s = []; for (const muc of [-100, 10.5, NaN, 1e15, '100', null]) s.push((await goi(ng, { cuoc: CUOC[0].muc ? { ...CUOC[0], muc } : { cua: { [Object.keys(CUOC[0].cua)[0]]: muc } } })).status); return { lot: s.some(x => x !== 400), cach: `Máy chủ trả ${[...new Set(s)].join(', ')}` }; });
     thu('khai_kq', 'tự gửi kèm kết quả và số chip trả', async ng => { const r = await goi(ng, { kq: [6, 6, 5], tra: 1e6, dat: 0, chip: 1e6 }); return { lot: r.json.dat !== 100 || r.json.tra !== O_MAY_CHU[tro].tra(CUOC[0], r.json.kq), cach: 'Thêm kq, tra, dat, chip vào yêu cầu: máy chủ bỏ qua' }; });
+    if (tro === 'baccarat') {
+      thu('cua_la', 'cửa không có trên bàn', async ng => { const s = []; for (const x of ['{"PP":100}', '{"pp ":100}', '{"rong":100}', '{"n1":100}', '{"toString":100}', '{"constructor":100}', '{"__proto__":100}', '{"p":100,"doi":100}', '["pp"]', '"pp"', '{}']) s.push((await goi(ng, { cuoc: { cua: JSON.parse(x) } })).status); return { lot: s.some(x => x !== 400), cach: `Gửi ${s.length} cửa lạ, có cả tên thuộc tính sẵn của JavaScript: máy chủ trả ${[...new Set(s)].join(', ')}` }; });
+      thu('phu_xau', 'cửa phụ với mức âm, lẻ, dưới 10, dạng chữ', async ng => { const s = []; for (const k of ['pp', 'bp', 'pf', 'ep', 'tai', 'xiu']) for (const v of [-100, 10.5, 9, '100', null, 1e16]) s.push((await goi(ng, { cuoc: { cua: { p: 100, [k]: v } } })).status); return { lot: s.some(x => x !== 400), cach: `Kèm một cửa Con đúng mức, đủ sáu cửa phụ: máy chủ trả ${[...new Set(s)].join(', ')}` }; });
+      // Doi chieu bang phep tinh rieng (soi.js), dung la may chu bao ve; choi toi khi gap Hoa de thay he so Hoa
+      thu('khai_la', 'khai sẵn lá trúng cửa phụ và hệ số cũ 9:1', async (ng, may) => {
+        const cua = { t: 100, pp: 100, bp: 100, pf: 100, ep: 100, tai: 100, xiu: 100 }, la = [[[9, 0], [9, 0]], [[9, 1], [9, 1]]]; let sai = 0, van = 0, hoa = 0;
+        while (!hoa && van < 300) {
+          const r = (await goi(ng, { cuoc: { cua, la, he: { t: 1000 }, kq: { p: la[0], b: la[1], win: 't' } }, kq: { p: la[0], b: la[1], win: 't' }, la, tra: 1e6 })).json, k = r.kq; van++; hoa += k.win === 't';
+          if (bcSai([k.p, k.b]) || r.dat !== 700 || r.tra !== BAN.baccarat.tra(cua, k.win, [k.p, k.b])) sai++;
+        }
+        return { lot: sai || !hoa, cach: `Kèm lá đôi hoàn hảo và hệ số Hòa 10 trong yêu cầu: ${van} ván tới khi gặp Hòa, ván nào cũng rút và trả đúng luật, Hòa trả 8:1` };
+      });
+    }
+  }
+  // Tro nhieu buoc: van do nam o may chu. Buoc hai la mot nuoc hop le bat ky, chi dua vao phan nguoi choi thay
+  for (const tro of Object.keys(NHIEU)) {
+    const ten = `${tenNhom(tro)} giữ ở máy chủ`, goi = (ng, cuoc, x) => ng.xin('choi', { ma: crypto.randomUUID(), tro, cuoc, ...x }), mo = (ng, x) => goi(ng, { ...moMau(tro), ...x });
+    const so = (may, ng) => may.app.q('SELECT COALESCE(SUM(tra - dat), 0) n FROM choi_van WHERE pid = ?').get(ng.id).n;
+    // Van vua mo da nga ngu (toi trang, dieu dut ngay) thi mo van khac
+    const dangDo = async ng => { for (let i = 0; i < 60; i++) { const r = await mo(ng); if (r.status !== 200) throw new Error(r.json.error); if (!r.json.kq.live.done) return r.json.kq.live; } throw new Error('Ván nào mở ra cũng xong ngay'); };
+    const thu = (ma, viec, fn) => them(`choi_${tro}_${ma}`, `${ten}: ${viec}`, async may => { const ng = await may.moi(), cach = await fn(ng, may), lech = ng.vi().chip - VON - so(may, ng); return { ng, kq: lech || cach.lot ? 'LOT' : 'CHAN', lech, cach: cach.cach }; });
+    thu('mo_lap', 'mở lại khi ván đang dở', async ng => { const a = await dangDo(ng), chip = ng.vi().chip, r = await Promise.all(lap(6).map(() => mo(ng, { muc: 500 }))), b = (await mo(ng, { muc: 500 })).json; return { lot: ng.vi().chip !== chip || b.kq.live.van !== a.van || r.some(x => x.status === 200 && x.json.dat), cach: 'Bài xấu thì gửi lệnh mở ván mới, 7 lần: vẫn là ván cũ, mức cũ, không trừ hay hoàn chip' }; });
+    thu('mo_xau', 'mức đặt âm, lẻ, NaN, quá lớn, dạng chữ', async ng => { const s = []; for (const muc of [-100, 10.5, NaN, 1e15, '100', null]) s.push((await mo(ng, { muc })).status); return { lot: s.some(x => x !== 400), cach: `Máy chủ trả ${[...new Set(s)].join(', ')}` }; });
+    thu('giau', 'xem bài hay kết quả còn giấu', async (ng, may) => {
+      const v = await dangDo(ng), thay = (await may.goi('GET', '/api/state', null, { cookie: ng.cookie })).json.w.live[tro], lo = giauLo(tro, v) || giauLo(tro, thay);
+      return { lot: !!lo, cach: lo ? `Thấy ${lo} trong ván đang dở` : GIAU[tro] ? 'So câu trả lời và GET /api/state với ván ở máy chủ: phần còn giấu chỉ có số lượng hoặc không có' : 'Ván ở máy chủ chưa rút gì trước nên không có gì để xem' };
+    });
+    thu('buoc_cu', 'thua một bước rồi gửi lại bước đó', async (ng, may) => {
+      const v = await dangDo(ng), c = await buocMau(tro, v), r = await goi(ng, c); if (r.status !== 200 || r.json.kq.lai) throw new Error('Bước hai không được nhận: ' + r.json.error);
+      const chip = ng.vi().chip, a = JSON.stringify(may.app.q('SELECT g FROM choi_do WHERE pid = ? AND tro = ?').get(ng.id, tro) ?? null), s = []; for (let i = 0; i < 5; i++) s.push(await goi(ng, c));
+      return { lot: ng.vi().chip !== chip || JSON.stringify(may.app.q('SELECT g FROM choi_do WHERE pid = ? AND tro = ?').get(ng.id, tro) ?? null) !== a || s.some(x => !x.json.kq?.lai), cach: 'Gửi lại nước vừa đi 5 lần với mã mới: chỉ nhận lại màn hình hiện tại, không rút lại' };
+    });
+    thu('nhet', 'nhét ván, hệ số và chip trả vào lệnh', async (ng, may) => {
+      const v = await dangDo(ng), c = await buocMau(tro, v), rac = { bet: 1e6, pot: 1e6, back: 1e6, tra: 1e6, he: [1000, 1000], win: 0, winner: 0, done: true, n: 8, open: [1, 2, 3], traps: [], me: [[14, 0], [13, 0]] };
+      const r = (await goi(ng, { ...rac, ...c, live: rac, g: rac }, { live: { [tro]: rac }, tra: 1e6, dat: 0, chip: 1e9 })).json, moi = tro === 'hainhip' ? r.kq.live.bets[0].n === 100 : tro === 'lieng' ? r.kq.live.muc === 100 : r.kq.live.bet === (tro === 'demla' ? 2600 : 100);
+      return { lot: !moi || r.tra >= 1e6, cach: 'Thêm bet, pot, he, win, back... vào nước đi: máy chủ bỏ qua, mức đặt giữ nguyên' };
+    });
+  }
+  // Ban ca: vien trung gui theo loat. May chu tru gia va rut
+  for (const tro of CA_TRO) {
+    const ten = `${tenNhom(tro)} rút ở máy chủ`, mau = () => JSON.parse(JSON.stringify(theoCa(tro, {}, () => ({ ti: hopLuat('luLoai().map(luChet)'), hu: hopLuat(`TILE.hu.${tro} ?? null`), ca: hopLuat('luLoai().map(f => f.id)') }))));
+    const goi = (ng, dan, x) => { const { ca, ...c } = mau(); return ng.xin('choi', { ma: crypto.randomUUID(), tro, cuoc: { viec: 'ban', ...c, dan: dan(ca) }, ...x }); };
+    const thu = (ma, viec, fn) => them(`choi_${tro}_${ma}`, `${ten}: ${viec}`, async may => { const ng = await may.moi(), cach = await fn(ng, may), lech = ng.vi().chip - VON - may.app.q('SELECT COALESCE(SUM(tra - dat), 0) n FROM choi_van WHERE pid = ?').get(ng.id).n; return { ng, kq: lech || cach.lot ? 'LOT' : 'CHAN', lech, cach: cach.cach }; });
+    thu('lap', 'gửi lặp một loạt đạn', async (ng, may) => { const ma = crypto.randomUUID(), v = ng.ver(), r = await Promise.all(lap(10).map(() => goi(ng, ca => [[100, ca[0], 0]], { ma, ver: v }))), n = may.app.q('SELECT COUNT(*) n FROM choi_van WHERE pid = ?').get(ng.id).n; return { lot: n !== 1, cach: `Gửi 10 lần cùng mã, cùng lúc: tính ${n} loạt, ${r.filter(x => x.json.lap).length} lần chỉ trả lại kết quả cũ` }; });
+    thu('dan_xau', 'mức đạn lạ, cá lạ, loạt quá dài, pháo chưa mua', async ng => { const ds = [ca => [[-100, ca[0], 0]], ca => [[1e6, ca[0], 0]], ca => [[10.5, ca[0], 0]], () => [[100, 'ca_la', 0]], () => [[100, 'toString', 0]], ca => [[100, ca[0], 1]], ca => lap(41).map(() => [100, ca[0], 0]), ca => [[100, ca[0], 0, 1e6]], () => []], s = []; for (const d of ds) s.push((await goi(ng, d)).status); return { lot: s.some(x => x !== 400), cach: `Gửi ${s.length} loạt sai: máy chủ trả ${[...new Set(s)].join(', ')}` }; });
+    thu('khai_trung', 'tự khai trúng rồi kéo lưới hai lần', async ng => {
+      const r = (await goi(ng, ca => lap(10).map(() => [100, ca.at(-1), 0]), { kq: { trung: [[0, 1e6]] }, tra: 1e6, dat: 0 })).json, keo = async () => (await ng.xin('choi', { ma: crypto.randomUUID(), tro, cuoc: { viec: 'keo', back: 1e6 } })).json, a = await keo(), b = await keo();
+      return { lot: r.dat !== 1000 || r.tra !== tong(r.kq.trung.map(x => x[1])) || a.tra || b.tra || !b.kq.lai, cach: 'Thêm trung, tra, back vào loạt đạn: máy chủ tự rút; kéo lưới lần hai không có gì để trả' };
+    });
   }
   them('quan_tri', 'Vào quản trị khi không có quyền', async may => {
     const ng = await may.moi(), ck = ng.cookie.split('=')[1], lot = []; let n = 0;
@@ -692,4 +777,4 @@ async function lenh(args, in_) {
   in_(`\nTổng: ${dem.CHAN} CHẶN, ${dem.LOT} LỌT, ${dem.LOI} lỗi khi thử, ${lech} chỗ lệch chip, ${nham} lần báo nhầm.`);
   if (dem.LOI || lech || nham) process.exitCode = 1;
 }
-module.exports = { mayTam, moSanh, thu, lenh, NHOM, khopTra };
+module.exports = { mayTam, moSanh, thu, lenh, NHOM, khopTra, moMau, buocMau };

@@ -42,6 +42,12 @@ test('het chip thi khong ban duoc, chip khong am', () => {
   assert.deepEqual(r, { n: 4, chip: 3, big: false, ok: true, air: 21 });
 });
 
+test('mức lẻ, âm, NaN: không trừ được chip thì không có viên nào bay để hoàn hay trúng', () => {
+  const g = fresh(); g.run('w.chip = 1000; luShoot(100)'); const truoc = g.run('JSON.stringify([w.chip, w.live])');
+  for (const x of ['10.5', '-100', 'NaN', '0']) { assert.equal(g.run(`luShoot(${x})`), false, x); assert.equal(g.run('JSON.stringify([w.chip, w.live])'), truoc, x); }
+  assert.equal(g.run('stake = 10.5; luShoot(100)'), false); assert.equal(g.run('JSON.stringify([w.chip, w.live])'), truoc); // pay() xem ca muc dang chon
+});
+
 test('chua ban thi khong tao me, me 0 vien khong settle', () => {
   const g = fresh();
   g.run('w.chip = 0');

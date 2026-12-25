@@ -1,6 +1,6 @@
 // LIVE bat MAY_CHU_GIU_CHIP: dung danh sach duong, khong cong cu DEV, vi chi doi o may chu. Va goi dong that (dong-goi.js) chay voi co tat, bat, tat
 const test = require('node:test'), assert = require('node:assert'), fs = require('node:fs'), os = require('node:os'), path = require('node:path'), http = require('node:http'), net = require('node:net'), crypto = require('node:crypto'), { spawn, spawnSync } = require('node:child_process');
-const { create, openDb, setAdmin, blank } = require('../server.js'), { taoDev } = require('../dev.js'), { LUAT, NHIEU, CA_TRO, hopLuat: L, theoCa } = require('../choi.js'), { TRANG, G, GIU_CHIP } = require('../tep-live.js'), ROOT = path.join(__dirname, '..');
+const { create, openDb, setAdmin, blank } = require('../server.js'), { taoDev } = require('../dev.js'), { LUAT, NHIEU, CA_TRO, hopLuat: L, theoCa } = require('../choi.js'), { TRANG, G, GIU_CHIP } = require('../tep-live.js'), { moMau, buocMau } = require('../dev/angian.js'), ROOT = path.join(__dirname, '..');
 const J = x => JSON.parse(JSON.stringify(x)), ma = () => crypto.randomUUID(), MAX = Number.MAX_SAFE_INTEGER, MK = 'mat-khau-thu-1';
 const tam = t => { const d = fs.mkdtempSync(path.join(os.tmpdir(), 'gc-')); t.after(() => fs.rmSync(d, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 })); return d; };
 const { chuyen } = require('../chuyenvi.js'), bat = dir => chuyen({ dir, bat: true, create, openDb, Err: Error, ghiNghi() {}, saoLuu: require('../saoluu.js').saoLuu });
@@ -46,8 +46,13 @@ test('chơi được mọi trò, không ai ép được kết quả; ví, sổ c
     const r = await choi(tro, { ...c, kb: 'thang', sap: [1], bai: [[2, 0]] }, { kb: 'thang', sap: { q: [0] } }); if (r.st !== 200) { dem[tro] = r.j.error; break; } assert.equal(r.j.kb, null, tro); assert.equal(r.j.chip, p.w().chip); dem[tro] = 'ok';
   }
   assert.deepEqual(Object.entries(dem).filter(([, v]) => v !== 'ok'), []);
-  const MO = { thuyen: { lv: 'em' }, leothap: { lv: 'de' }, khobau: { n: 1 }, hainhip: { cua: 'tai' } }, DI = { xidach: 'dung', caothap: 'cao', hainhip: 'xem', thuyen: 'song', khobau: 'lat', lieng: 'theo', pokerdoi: 'doi', leothap: 'chon', dieu: 'lay', tienlen: 'bo', samloc: 'khong', maubinh: 'chot', demla: 'bo', phom: 'boc' };
-  for (const tro of Object.keys(NHIEU)) { const r = await choi(tro, { viec: 'mo', muc: 100, ...(tro === 'dieu' && { auto: 0 }), ...MO[tro] }); assert.equal(r.st, 200, tro + r.s); const v = r.j.kq.live; if (!v.done) { const k = await choi(tro, { viec: DI[tro], van: v.van, buoc: v.buoc, muc: 100, i: 3, o: 0, giu: [1, 0, 1, 0, 1], ...(tro === 'maubinh' && { xep: L(`mbGoiY(${JSON.stringify(v.me)})`).flat().map(c => v.me.findIndex(x => String(x) === String(c))) }) }); assert.ok([200, 400].includes(k.st), tro + k.s); if (tro === 'maubinh') { assert.equal(k.st, 200, k.s); assert.equal(k.j.kq.live.done, true); } } khop(m.app); }
+  // Buoc hai cua moi tro nhieu buoc phai duoc nhan va tinh that (200, khong phai chi ve lai man hinh). Van vua mo da nga ngu (toi trang, xi dach, dieu dut ngay) thi mo van khac.
+  // Khong tro nao duoc mien; Dieu phai cho qua 1,01x (200 ms, trong buocMau) vi duoi muc do may chu chua cho thu
+  for (const tro of Object.keys(NHIEU)) {
+    let v; for (let i = 0; i < 60 && (!v || v.done); i++) { const r = await choi(tro, moMau(tro)); assert.equal(r.st, 200, tro + r.s); v = r.j.kq.live; khop(m.app); } assert.ok(!v.done, `${tro}: 60 ván đều xong ngay khi mở`);
+    const k = await choi(tro, await buocMau(tro, v)); assert.equal(k.st, 200, tro + k.s); assert.ok(!k.j.kq.lai, `${tro}: bước hai không được tính`); const s = k.j.kq.live; assert.equal(s.van, v.van); assert.ok(s.done || s.buoc === v.buoc + 1, tro); assert.equal(k.j.chip, p.w().chip); khop(m.app);
+    if (['maubinh', 'pokerdoi', 'lieng', 'hainhip', 'dieu'].includes(tro)) assert.equal(s.done, true, tro);
+  }
   for (const tro of CA_TRO) { const c = J(theoCa(tro, {}, () => ({ ti: L('luLoai().map(luChet)'), hu: L(`TILE.hu.${tro} ?? null`) }))); assert.equal((await choi(tro, { viec: 'ban', ...c, dan: Array.from({ length: 20 }, () => [100, L(`luVg = '${tro}'; luLoai()[0].id`), 0]) })).st, 200, tro); assert.equal((await choi(tro, { viec: 'keo' })).st, 200); }
   khop(m.app); assert.equal(m.app.q('SELECT COUNT(*) n FROM choi_van WHERE kb IS NOT NULL').get().n, 0);
 });

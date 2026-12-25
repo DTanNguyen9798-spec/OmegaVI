@@ -1,6 +1,6 @@
 // Cua phu Baccarat (he so theo anh mau chu du an chot 25/12): liet ke het to hop giay 8 bo bang CHINH ham cua game, tra thuong, lam tron, gui lech.
 const test = require('node:test'), assert = require('node:assert'), { load } = require('./load.js');
-const { BAN } = require('../soi.js');
+const { BAN, bcSai, soi } = require('../soi.js');
 const g = load('g/ban.js');
 const j = code => JSON.parse(g.run(`JSON.stringify(${code})`));
 const PHU = ['pp', 'bp', 'pf', 'ep', 'tai', 'xiu'], HE = { p: 2, b: 1.95, t: 9, pp: 12, bp: 12, pf: 26, ep: 6, tai: 1.54, xiu: 2.5 };
@@ -68,11 +68,37 @@ test('cửa phụ: soi.js tính lại độc lập khớp game, sửa lá hay k�
   for (let i = 0; i < 3000; i++) {
     const x = j('(() => { const c = bnShoe(6, __r); let i = 0; return bnBacPlay(() => c[i++]); })()');
     assert.equal(BAN.baccarat.tra(bets, x.win, [x.p, x.b]), g.run(`bnBacBack(${JSON.stringify(bets)}, ${JSON.stringify(x)})`), JSON.stringify(x));
+    assert.equal(bcSai([x.p, x.b]), '');
   }
   const la = [[[9, 0], [9, 1]], [[8, 0], [13, 1]]];
   assert.equal(BAN.baccarat.tra({ pp: 10 }, 't', la), 120);
   for (const hu of [undefined, null, [], [la[0]], [la[0], 'x'], [[[9, 0]], la[1]]]) assert.equal(BAN.baccarat.tra({ pp: 10 }, 't', hu), undefined);
   assert.equal(BAN.baccarat.tra({ pp: 10 }, 'p', la), undefined, 'bảng cầu khác lá');
+});
+
+test('soi.js: luật rút lá thứ ba viết riêng khớp game ở mọi tổ hợp điểm; mỗi bốn lá đầu chỉ một cách rút được nhận', () => {
+  const choi = g.run('bnBacPlay'), la = d => [d === 0 ? 13 : d === 1 ? 14 : d, 0], l = Array(6); let n = 0;
+  for (let i = 0; i < 1e6; i++) {
+    for (let k = 0, x = i; k < 6; k++, x = x / 10 | 0) l[k] = la(x % 10);
+    let u = 0; const r = choi(() => l[u++]);
+    if (bcSai([r.p, r.b]) !== '') assert.fail(JSON.stringify(r));
+    if (i % 7) continue; // ba cach rut con lai cua cung sau la: deu phai bi bat
+    const p = [l[0], l[2]], b = [l[1], l[3]];
+    for (const [x, y] of [[[], []], [[l[4]], []], [[], [l[4]]], [[l[4]], [l[5]]]]) if ((p.length + x.length !== r.p.length || b.length + y.length !== r.b.length)) { n++; if (!bcSai([[...p, ...x], [...b, ...y]])) assert.fail(JSON.stringify([p, x, b, y])); }
+  }
+  assert.ok(n > 4e5);
+  for (const hu of [null, 'x', [], [[[9, 0], [9, 0]]], [[[9, 0], [9, 0]], [[1, 0], [9, 0]]], [[[9, 0], [9, 4]], [[2, 0], [9, 0]]]]) assert.ok(bcSai(hu));
+});
+
+test('soi: lá sai luật rút hay khác bảng cầu thì ghi, kể cả chỉ đặt cửa chính; thiếu lá hoặc lá ván trước còn nguyên (tab bản cũ) thì im', () => {
+  const chan = { free: 0, paid: 0, locked: 0, spins: 0, spun: '', prog: {} }, tot = [[[9, 0], [9, 1]], [[10, 0], [7, 1]]], truoc = { done: true, hist: ['b'], cau: ['b'], last: { b: 100 }, la: [[[2, 0], [5, 1]], [[9, 0], [10, 1]]] };
+  const xet = (last, k, net, la, o) => soi({ ...chan, chip: 1000, played: 1, log: [['baccarat', 95]], live: { baccarat: truoc } }, { ...chan, chip: 1000 + net, played: 2, log: [['baccarat', net], ['baccarat', 95]], live: { baccarat: { done: true, hist: ['b', k], cau: ['b', k], last, la } } }, o).map(x => x.ma);
+  assert.deepEqual(xet({ p: 100 }, 'p', 100, tot), []); assert.deepEqual(xet({ pp: 100 }, 'p', 1100, tot), []);
+  assert.deepEqual(xet({ p: 100 }, 'p', 100, undefined), []); assert.deepEqual(xet({ p: 100 }, 'p', 100, truoc.la), []);
+  const it = [[[2, 0], [2, 1]], [[10, 0], [3, 1]]]; // Con 4 diem ma khong rut
+  assert.ok(xet({ p: 100 }, 'p', 100, it).includes('van_do')); assert.ok(xet({ pp: 100 }, 'p', 1100, it).includes('van_do')); assert.ok(xet({ p: 100 }, 'p', 100, it, { chinh: new Set(['baccarat']) }).includes('van_do'), 'đổi mức trả không đổi luật rút');
+  assert.ok(xet({ b: 100 }, 'b', 95, tot).includes('van_do'), 'lá ra Con mà bảng cầu ghi Cái');
+  assert.ok(xet({ pp: 100 }, 'p', 1100, undefined).includes('van_do')); assert.ok(xet({ t: 100 }, 't', 900, [[[9, 0], [13, 1]], [[14, 2], [8, 3]]]).includes('sai_ket_qua'), 'Hòa trả 8:1, khai theo 9:1');
 });
 
 test('mọi cửa dưới 100% ở mức mặc định và mọi mức quản trị đặt được (85 đến 99, bước 0,5), tính theo hệ số đã làm tròn', () => {
