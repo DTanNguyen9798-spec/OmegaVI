@@ -5,7 +5,7 @@ const ROOT = path.join(__dirname, '..'), J = x => JSON.parse(JSON.stringify(x)),
 const tam = t => { const d = fs.mkdtempSync(path.join(os.tmpdir(), 'omegavi-nghi-')); t.after(() => fs.rmSync(d, { recursive: true, force: true })); return d; };
 
 async function mo(t, dir = tam(t), chip = 100000) {
-  const app = taoDev({ dir, limits: { register: 1000 } }); await new Promise(r => app.server.listen(0, '127.0.0.1', r));
+  const app = taoDev({ dir, hanNghi: 60000, limits: { register: 1000 } }); await new Promise(r => app.server.listen(0, '127.0.0.1', r));
   let tat = false; const dong = async () => { if (!tat) { tat = true; await app.close(); } }; t.after(dong);
   const goc = `http://127.0.0.1:${app.server.address().port}`;
   const goi = async (m, p, b, ck = '') => { const r = await fetch(`${goc}/api/${p}`, { method: m, headers: { cookie: ck, origin: goc, 'content-type': 'application/json' }, body: m === 'GET' ? undefined : JSON.stringify(b ?? {}) }); return { st: r.status, ck: r.headers.getSetCookie().at(-1)?.split(';')[0], ...await r.json() }; };
