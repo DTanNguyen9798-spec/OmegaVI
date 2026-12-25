@@ -726,6 +726,13 @@ Băng|Geler
 Bom|Bombe
 Mồi|Appât
 Cẩm nang|Guide
+Bảng cá|Tableau des poissons
+Đặc biệt|Spéciaux
+Chọn súng|Choisir le canon
+Thép Xanh|Acier bleu
+Lục Bảo|Émeraude
+Hoàng Kim|Or royal
+Hỏa Long|Dragon de feu
 Trùm|Boss
 Cá lớn|Gros poisson
 Cá vừa|Poisson moyen

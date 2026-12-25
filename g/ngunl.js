@@ -726,6 +726,13 @@ Băng|Bevriezen
 Bom|Bom
 Mồi|Aas
 Cẩm nang|Uitleg
+Bảng cá|Vissentabel
+Đặc biệt|Speciaal
+Chọn súng|Kanon kiezen
+Thép Xanh|Blauw staal
+Lục Bảo|Smaragd
+Hoàng Kim|Koningsgoud
+Hỏa Long|Vuurdraak
 Trùm|Baas
 Cá lớn|Grote vis
 Cá vừa|Middelgrote vis

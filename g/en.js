@@ -729,6 +729,13 @@ Băng|Freeze
 Bom|Bomb
 Mồi|Bait
 Cẩm nang|Guide
+Bảng cá|Fish chart
+Đặc biệt|Special
+Chọn súng|Choose cannon
+Thép Xanh|Blue Steel
+Lục Bảo|Emerald
+Hoàng Kim|Royal Gold
+Hỏa Long|Fire Dragon
 Trùm|Boss
 Cá lớn|Big fish
 Cá vừa|Medium fish

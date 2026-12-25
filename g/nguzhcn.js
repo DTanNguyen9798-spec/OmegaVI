@@ -726,6 +726,13 @@ Băng|冰冻
 Bom|炸弹
 Mồi|鱼饵
 Cẩm nang|指南
+Bảng cá|鱼类图鉴
+Đặc biệt|特殊
+Chọn súng|选择炮台
+Thép Xanh|蓝钢
+Lục Bảo|翡翠
+Hoàng Kim|黄金
+Hỏa Long|火龙
 Trùm|首领
 Cá lớn|大鱼
 Cá vừa|中鱼

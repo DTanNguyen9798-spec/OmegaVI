@@ -726,6 +726,13 @@ Băng|Congelar
 Bom|Bomba
 Mồi|Cebo
 Cẩm nang|Guía
+Bảng cá|Tabla de peces
+Đặc biệt|Especiales
+Chọn súng|Elegir cañón
+Thép Xanh|Acero azul
+Lục Bảo|Esmeralda
+Hoàng Kim|Oro real
+Hỏa Long|Dragón de fuego
 Trùm|Jefe
 Cá lớn|Pez grande
 Cá vừa|Pez mediano
