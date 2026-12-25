@@ -3,7 +3,7 @@
 // Ca van quyet bang rnd truoc, settle mot lan roi moi dien. Math.random chi dung cho hinh.
 
 // ===================== Toan =====================
-// w: trong so moi o (doc lap); Ong vang (ong) chi co o cot 2, 3, 4. p: tra cho 3 / 4 / 5 trai tren mot duong, theo phan muoi muc dat.
+// w: trong so moi o (doc lap); Hu mat vang (ong) chi co o cot 2, 3, 4. p: tra cho 3 / 4 / 5 trai tren mot duong, theo phan muoi muc dat.
 // Tong tra ly thuyet 95,13% (mo phong 15 ti van, sai so chuan 0,003%): test/vuontrai.test.js
 const VT = {
   cols: 5, rows: 4,
@@ -17,7 +17,7 @@ const VT = {
     const bag = wild => Object.entries(this.w).flatMap(([k, n]) => k === 'ong' && !wild ? [] : Array(n).fill(k));
     return this.tui ||= Array.from({ length: this.cols }, (_, c) => bag(c > 0 && c < this.cols - 1));
   },
-  // Trai cua mot duong: so o dau lien nhau giong o cot 1 (Ong vang thay duoc); duoi 3 thi khong trung
+  // Trai cua mot duong: so o dau lien nhau giong o cot 1 (Hu mat vang thay duoc); duoi 3 thi khong trung
   line(cells) {
     let n = 1;
     while (n < cells.length && (cells[n] === cells[0] || cells[n] === 'ong')) n++;
@@ -64,7 +64,7 @@ const VT_SYM = {
   thanh: ['Thanh long', '#0d2c46', vtHinh('thanh')],
   xoai: ['Xoài chín', '#241642', vtHinh('xoai')],
   dua: ['Dưa hấu', '#3c0a16', vtHinh('dua')],
-  ong: ['Ong vàng', '#4a3204', vtHinh('ong')],
+  ong: ['Hũ mật vàng', '#4a3204', vtHinh('ong')],
 };
 const vtIcon = k => `<svg class="vt-i" viewBox="0 0 100 100" role="img" aria-label="${VT_SYM[k][0]}"><rect x="1" y="1" width="98" height="98" rx="18" fill="${VT_SYM[k][1]}"/>${VT_SYM[k][2]}</svg>`;
 
@@ -117,7 +117,7 @@ function vtPaytable() {
   return `<p class="rule">Chip nhận cho một dây ở mức đặt ${stake}, với 3 · 4 · 5 trái liền nhau, chưa nhân hệ số.</p>
     <div class="vt-pays"><div class="vt-head"><span></span><span></span><span>3</span><span>4</span><span>5</span></div>${Object.keys(VT.p).reverse().map(row).join('')}
       <div>${vtIcon('ong')}<em>${VT_SYM.ong[0]}</em><span>thay mọi trái</span></div></div>
-    <p class="rule">10 dây cố định, tính từ cột ngoài cùng bên trái. Mỗi dây trả một lần, các dây cộng dồn. Ong vàng chỉ ra ở cột 2, 3, 4.</p>
+    <p class="rule">10 dây cố định, tính từ cột ngoài cùng bên trái. Mỗi dây trả một lần, các dây cộng dồn. Hũ mật vàng chỉ ra ở cột 2, 3, 4.</p>
     <div class="vt-mini">${VT.lines.map((l, i) => `<span>${mini(l)}${i + 1}</span>`).join('')}</div>
     <p class="rule">Trái trúng nổ, trái phía trên rơi xuống và trái mới lấp chỗ trống. Hết dây trúng thì xong ván.</p>
     <p class="rule">Hệ số theo từng lần nổ liên tiếp: x${VT.mul.join(', x')}, sau đó giữ x${VT.mul.at(-1)}.</p>

@@ -105,16 +105,16 @@ Cóc ngậm tiền|銭ガエル
 Hồ lô ngọc|翡翠のひょうたん
 Tiền cổ|古銭
 Quạt trầm|白檀の扇
-Thần Tài|財神
+Hũ vàng|黄金の壺
 # đường trúng|当たりライン # 本
 Chưa trúng|はずれ
-# Thần Tài|財神 # 個
+# Hũ vàng|黄金の壺 # 個
 # Thỏi vàng|金塊 # 個
 # Cóc ngậm tiền|銭ガエル # 匹
 # Hồ lô ngọc|翡翠のひょうたん # 個
 # Tiền cổ|古銭 # 枚
 # Quạt trầm|白檀の扇 # 本
-Tượng Thần Tài thay được mọi hình, đường có Thần Tài thay hình được nhân đôi.|財神はどの絵柄の代わりにもなり、財神で完成したラインは2倍払いです。
+Hũ vàng thay được mọi hình, đường có Hũ vàng thay hình được nhân đôi.|黄金の壺はどの絵柄の代わりにもなり、黄金の壺で完成したラインは2倍払いです。
 # cách trúng|#通りの当たり方
 Ngọc bích|翡翠の円盤
 Trống đồng|銅鼓
@@ -993,7 +993,7 @@ Quân Q gỗ|木の Q
 Ủng da|革のブーツ
 Nồi đậu|豆の鍋
 Ngựa gỗ|木馬
-Cảnh trưởng Gấu Mèo|アライグマ保安官
+Cặp súng lục|二丁拳銃
 Huy hiệu x#|x# バッジ
 Tem thư|切手の手紙
 Tem thư (ô bất kỳ)|切手の手紙(どこでも)
@@ -1002,7 +1002,7 @@ Tem thư (ô bất kỳ)|切手の手紙(どこでも)
 Cuốc|つるはし
 Xe goòng|トロッコ
 Mũ đèn|ライト付きヘルメット
-Chuột chũi|モグラ
+Bó thuốc nổ|ダイナマイトの束
 Cuốc bạc|銀のつるはし
 Cục vàng|金塊
 Quạt lụa|絹の扇
@@ -1184,7 +1184,7 @@ Măng cụt|マンゴスチン
 Thanh long|ドラゴンフルーツ
 Xoài chín|完熟マンゴー
 Dưa hấu|スイカ
-Ong vàng|金のミツバチ
+Hũ mật vàng|金のハチミツ壺
 thay mọi trái|どの果物の代わりにもなる
 Hệ số theo lần nổ|消去ごとの倍率
 Đủ # trái trên một dây là nổ|# 個の果物が1ラインで消える
@@ -1194,7 +1194,7 @@ Nổ # lần, nhận #.|# 回消去、# 獲得。
 Chip nhận cho một dây ở mức đặt #, với # · # · # trái liền nhau, chưa nhân hệ số.|賭け金 # のときの1ラインのチップ(# · # · # 個連続、倍率適用前)。
 # dây cố định, tính từ cột ngoài cùng bên trái.|固定 # ライン、左端の列から数えます。
 Mỗi dây trả một lần, các dây cộng dồn.|各ラインは1回支払い、ラインは合算します。
-Ong vàng chỉ ra ở cột #, #, #.|金のミツバチは #、#、# 列目のみ出現します。
+Hũ mật vàng chỉ ra ở cột #, #, #.|金のハチミツ壺は #、#、# 列目のみ出現します。
 Trái trúng nổ, trái phía trên rơi xuống và trái mới lấp chỗ trống.|当たり果物は消え、上が落ちて新しい果物が埋めます。
 Hết dây trúng thì xong ván.|当たりラインがなくなると終了です。
 Hệ số theo từng lần nổ liên tiếp: x#, x#, x#, x#, x#, sau đó giữ x#.|連続消去の倍率:x#、x#、x#、x#、x#、以降は x#。

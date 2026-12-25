@@ -105,16 +105,16 @@ Cóc ngậm tiền|金蟾
 Hồ lô ngọc|玉葫芦
 Tiền cổ|古钱
 Quạt trầm|檀香扇
-Thần Tài|财神
+Hũ vàng|聚宝金罐
 # đường trúng|# 条中奖线
 Chưa trúng|未中奖
-# Thần Tài|# 个财神
+# Hũ vàng|# 个聚宝金罐
 # Thỏi vàng|# 个金元宝
 # Cóc ngậm tiền|# 只金蟾
 # Hồ lô ngọc|# 个玉葫芦
 # Tiền cổ|# 枚古钱
 # Quạt trầm|# 把檀香扇
-Tượng Thần Tài thay được mọi hình, đường có Thần Tài thay hình được nhân đôi.|财神可代替任意图案,由它补成的线赔付加倍。
+Hũ vàng thay được mọi hình, đường có Hũ vàng thay hình được nhân đôi.|聚宝金罐可代替任意图案,由它补成的线赔付加倍。
 # cách trúng|# 种中奖方式
 Ngọc bích|玉璧
 Trống đồng|铜鼓
@@ -993,7 +993,7 @@ Quân Q gỗ|木制 Q
 Ủng da|皮靴
 Nồi đậu|豆罐
 Ngựa gỗ|摇摇马
-Cảnh trưởng Gấu Mèo|浣熊警长
+Cặp súng lục|双枪
 Huy hiệu x#|x# 徽章
 Tem thư|盖章信件
 Tem thư (ô bất kỳ)|盖章信件(任意位置)
@@ -1002,7 +1002,7 @@ Tem thư (ô bất kỳ)|盖章信件(任意位置)
 Cuốc|镐
 Xe goòng|矿车
 Mũ đèn|头灯盔
-Chuột chũi|地鼠
+Bó thuốc nổ|炸药捆
 Cuốc bạc|银镐
 Cục vàng|金块
 Quạt lụa|丝扇
@@ -1184,7 +1184,7 @@ Măng cụt|山竹
 Thanh long|火龙果
 Xoài chín|熟芒果
 Dưa hấu|西瓜
-Ong vàng|金蜜蜂
+Hũ mật vàng|金蜂蜜罐
 thay mọi trái|代替任意水果
 Hệ số theo lần nổ|每次爆开的倍数
 Đủ # trái trên một dây là nổ|# 个水果连成一线爆开
@@ -1194,7 +1194,7 @@ Nổ # lần, nhận #.|# 次爆开,获得 #。
 Chip nhận cho một dây ở mức đặt #, với # · # · # trái liền nhau, chưa nhân hệ số.|下注 # 时每线赔付筹码,分别为连续 # · # · # 个水果,乘倍数之前。
 # dây cố định, tính từ cột ngoài cùng bên trái.|# 条固定线,从最左列起算。
 Mỗi dây trả một lần, các dây cộng dồn.|每条线赔一次;各线累加。
-Ong vàng chỉ ra ở cột #, #, #.|金蜜蜂只出现在第 #、#、# 列。
+Hũ mật vàng chỉ ra ở cột #, #, #.|金蜂蜜罐只出现在第 #、#、# 列。
 Trái trúng nổ, trái phía trên rơi xuống và trái mới lấp chỗ trống.|中奖水果爆开,上方水果下落,新水果补位。
 Hết dây trúng thì xong ván.|没有线中奖时本局结束。
 Hệ số theo từng lần nổ liên tiếp: x#, x#, x#, x#, x#, sau đó giữ x#.|连续爆开的倍数:x#、x#、x#、x#、x#,之后保持 x#。

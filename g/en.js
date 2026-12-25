@@ -108,16 +108,16 @@ Cóc ngậm tiền|Money toad
 Hồ lô ngọc|Jade gourd
 Tiền cổ|Old coin
 Quạt trầm|Sandalwood fan
-Thần Tài|Wealth God
+Hũ vàng|Pot of gold
 # đường trúng|# winning lines
 Chưa trúng|No win
-# Thần Tài|# Wealth Gods
+# Hũ vàng|# Pots of gold
 # Thỏi vàng|# Gold ingots
 # Cóc ngậm tiền|# Money toads
 # Hồ lô ngọc|# Jade gourds
 # Tiền cổ|# Old coins
 # Quạt trầm|# Sandalwood fans
-Tượng Thần Tài thay được mọi hình, đường có Thần Tài thay hình được nhân đôi.|The Wealth God stands in for any symbol, and a line it completes pays double.
+Hũ vàng thay được mọi hình, đường có Hũ vàng thay hình được nhân đôi.|The Pot of gold stands in for any symbol, and a line it completes pays double.
 # cách trúng|# ways to win
 Ngọc bích|Jade disc
 Trống đồng|Bronze drum
@@ -996,7 +996,7 @@ Quân Q gỗ|Wooden Q
 Ủng da|Leather boot
 Nồi đậu|Bean pot
 Ngựa gỗ|Rocking horse
-Cảnh trưởng Gấu Mèo|Sheriff Raccoon
+Cặp súng lục|Twin revolvers
 Huy hiệu x#|x# badge
 Tem thư|Stamped letter
 Tem thư (ô bất kỳ)|Stamped letter (anywhere)
@@ -1005,7 +1005,7 @@ Tem thư (ô bất kỳ)|Stamped letter (anywhere)
 Cuốc|Pickaxe
 Xe goòng|Mine cart
 Mũ đèn|Lamp helmet
-Chuột chũi|Mole
+Bó thuốc nổ|Dynamite bundle
 Cuốc bạc|Silver pickaxes
 Cục vàng|Gold nugget
 Quạt lụa|Silk fan
@@ -1191,7 +1191,7 @@ Măng cụt|Mangosteen
 Thanh long|Dragon fruit
 Xoài chín|Ripe mango
 Dưa hấu|Watermelon
-Ong vàng|Golden bee
+Hũ mật vàng|Golden honey jar
 thay mọi trái|replaces any fruit
 Hệ số theo lần nổ|Multiplier per burst
 Đủ # trái trên một dây là nổ|# fruits on one line burst
@@ -1201,7 +1201,7 @@ Nổ # lần, nhận #.|# bursts, received #.
 Chip nhận cho một dây ở mức đặt #, với # · # · # trái liền nhau, chưa nhân hệ số.|Chips paid per line at a bet of #, for # · # · # fruits in a row, before the multiplier.
 # dây cố định, tính từ cột ngoài cùng bên trái.|# fixed lines, counted from the leftmost column.
 Mỗi dây trả một lần, các dây cộng dồn.|Each line pays once; lines add up.
-Ong vàng chỉ ra ở cột #, #, #.|The golden bee appears only in columns #, #, #.
+Hũ mật vàng chỉ ra ở cột #, #, #.|The golden honey jar appears only in columns #, #, #.
 # cột|# reels
 hệ số nhân #|multiplier #
 (làm tròn)|(rounded)
