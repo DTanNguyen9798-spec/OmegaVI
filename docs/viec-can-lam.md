@@ -68,7 +68,7 @@ Xong: tỉ lệ chết từng con ở 5 trò bắn cá và hũ cho từng trò (
 
 ## Làm sau
 - Dựng lại 12 bộ symbol và nhân vật theo thứ tự trong `danh-gia-giao-dien.md`; bỏ mắt to, thú bông, tên "Khỉ Tí", "Mèo Mun".
-- Trò mới theo `tro-moi.md`. Trong 15 trò làm trước còn phần thêm cho bắn cá (Săn Thủy Quái).
+- Trò mới theo `tro-moi.md`. 15 trò làm trước đã đủ.
 - Thử trên điện thoại thật: độ mượt và âm thanh.
 - Chờ chủ dự án quyết: thuê họa sĩ cho nhân vật và logo; đổi đề tài Xưởng Kẹo; đổi tên Mỏ Vàng Chuột Chũi.
 

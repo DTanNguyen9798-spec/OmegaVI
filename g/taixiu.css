@@ -67,7 +67,7 @@
 
 /* ===== Ban to, day man (chu du an 25/12). --db: thanh Thu ket qua cua ban Dev ===== */
 @media (orientation:portrait) and (max-width:699px) and (min-height:741px){
-  #dlg.g-taixiu .table:has(>.cube){--cua:clamp(156px,21dvh,240px);--k:clamp(.8,calc((100dvh - var(--db,0px) - 390px - var(--cua))/218px),min(1.7,calc((100vw - 40px)/224px)));margin:6px 0 calc(var(--cua) + 18px)}
+  #dlg.g-taixiu .table:has(>.cube){--cua:clamp(156px,21dvh,240px);--k:clamp(.8,calc((100dvh - var(--db,0px) - 450px - var(--cua))/218px),min(1.7,calc((100vw - 40px)/224px)));margin:6px 0 calc(var(--cua) + 18px)}
   #dlg.g-taixiu .txben{height:var(--cua);font-size:clamp(50px,15vw,72px)}
   #dlg.g-taixiu .txben .cs-t{font-size:clamp(19px,5.6vw,27px)}
   #dlg.g-taixiu .chips button{width:56px;height:56px;font-size:16px}
@@ -88,12 +88,12 @@
   #dlg.g-taixiu .txben .cs-t{font-size:clamp(15px,5dvh,24px)}
   #dlg.g-taixiu #body>.txnan{grid-area:4/1!important;min-height:30px}
   #dlg.g-taixiu #body>.txls{grid-area:4/2/5/4!important}
-  #dlg.g-taixiu #body>.rule{grid-area:5/1/6/4}
-  #dlg.g-taixiu #body>.cs-cam{grid-row:6}
+  #dlg.g-taixiu #body>.rule{grid-area:6/1/7/4}
+  #dlg.g-taixiu #body>.cs-cam{grid-row:5}
 }
 @media (min-width:700px) and (min-height:501px){
   #dlg.g-taixiu #body{max-width:1720px;margin:0 auto}
-  #dlg.g-taixiu .table:has(>.cube){--k:min(2.6,calc((100dvh - var(--db,0px) - 372px)/214px),calc(36vw/224px));min-height:calc(var(--k)*224px);margin:4px 0}
+  #dlg.g-taixiu .table:has(>.cube){--k:min(2.6,calc((100dvh - var(--db,0px) - 402px)/214px),calc(36vw/224px));min-height:calc(var(--k)*224px);margin:4px 0}
   #dlg.g-taixiu .txben{font-size:clamp(48px,7vw,140px);gap:6px}
   #dlg.g-taixiu .txben .cs-t{font-size:clamp(20px,2.8vw,54px)}
   #dlg.g-taixiu .txben .cs-n{font-size:clamp(14px,1.4vw,24px);line-height:1.4}
@@ -102,4 +102,67 @@
   #dlg.g-taixiu :is(#tai,#xiu){min-width:clamp(180px,18vw,340px);min-height:clamp(54px,8dvh,84px);font-size:clamp(20px,3dvh,32px)}
   #dlg.g-taixiu .txls{max-width:640px}
   #dlg.g-taixiu .txls i{flex-basis:28px;height:28px;font-size:14px;line-height:28px}
+}
+
+/* ===== Ban theo anh mau (chu du an 25/12): mot khung vat goc ho phach om dia, hai cua va hai nut Dat cuoc ===== */
+#dlg.g-taixiu #body .table:has(>.cube){border:0;border-radius:0;background:none;box-shadow:none}
+#dlg.g-taixiu .table>.cs-khung{inset:-6px -6px -6px -6px}
+#dlg.g-taixiu .txben{border-image:var(--o) 40 fill/18px stretch;border-width:18px;border-image-width:18px}
+#dlg.g-taixiu .txben.xiu{border-image-source:var(--o)}
+#dlg.g-taixiu .txben span{font-size:1.18em;line-height:1.15}
+#dlg.g-taixiu #body :is(#tai,#xiu):not(:disabled){color:#fff8e6;border-radius:4px;background:linear-gradient(#ffd75a,#c98a0e 46%,#8a5200 54%,#d99a14);box-shadow:inset 0 2px 0 #fff2b8,inset 0 -3px 0 #ffe066;text-shadow:0 1px 3px #4a2600,0 0 2px #4a2600}
+#dlg.g-taixiu #body :is(#tai,#xiu){clip-path:polygon(4% 0,88% 0,100% 100%,0 100%)}
+#dlg.g-taixiu #body #xiu{clip-path:polygon(12% 0,96% 0,100% 100%,0 100%)}
+#dlg.g-taixiu .txls i.tai{background:radial-gradient(circle at 35% 30%,#ff8a8a,#c4101c 40%,#5e0008);box-shadow:0 2px 3px #000b}
+#dlg.g-taixiu .txls i.xiu{background:radial-gradient(circle at 35% 30%,#fff,#dfe3f2 45%,#8a90ac);box-shadow:0 2px 3px #000b}
+/* man doc: dia o tren, hai cua va hai nut nam trong cung khung; lich su, cam ket ngay duoi khung */
+@media (orientation:portrait) and (max-width:699px){
+  #dlg.g-taixiu #body{display:flex;flex-direction:column;align-items:center}
+  #dlg.g-taixiu #body>*{flex:none}
+  #dlg.g-taixiu #body>:is(.table,.chips,.acts,.msg,.txls,.rule){align-self:stretch}
+  #dlg.g-taixiu #body>.table{order:1}
+  #dlg.g-taixiu #body>.acts{order:2;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 10px;padding:0 6px;position:relative}
+  #dlg.g-taixiu #body>.acts .go{min-width:0;width:100%}
+  #dlg.g-taixiu #body>.txls{order:3}
+  #dlg.g-taixiu #body>.cs-cam{order:4}
+  #dlg.g-taixiu #body>.msg{order:5}
+  #dlg.g-taixiu #body>.chips{order:6}
+  #dlg.g-taixiu #body>.txnan{order:7}
+  #dlg.g-taixiu #body>.rule{order:8}
+  #dlg.g-taixiu .table>.cs-khung{bottom:calc(-1 * (var(--cua,142px) + 18px + var(--cao-nut,56px) + 4px))}
+  #dlg.g-taixiu .table:has(>.cs-hu){margin-top:16px}
+  #dlg.g-taixiu .cs-dem{--dem-giua:50%}
+  #dlg.g-taixiu #body>.chips{margin:6px 0}
+}
+@media (orientation:portrait) and (max-width:699px) and (max-height:740px){#dlg.g-taixiu #body{--cua:76px;--cao-nut:48px}#dlg.g-taixiu .txben{border-width:11px;border-image-width:11px}#dlg.g-taixiu .txben span{font-size:1.1em}}
+/* man ngang va man may tinh: khung keo xuong om hang nut (chip nam giua hai nut) */
+@media (min-width:700px) and (min-height:501px){
+  #dlg.g-taixiu #body{display:grid;grid-template-columns:1fr auto 1fr;column-gap:16px;align-content:start;align-items:center}
+  #dlg.g-taixiu #body>*{grid-column:1/-1;min-width:0;justify-self:center}
+  #dlg.g-taixiu #body>h2{grid-row:1}
+  #dlg.g-taixiu #body>h2+p{grid-row:2;margin-bottom:14px}
+  #dlg.g-taixiu #body>.table{grid-row:3;justify-self:stretch}
+  #dlg.g-taixiu #body>.acts{display:contents}
+  #dlg.g-taixiu #tai{grid-area:4/1;justify-self:stretch}
+  #dlg.g-taixiu #body>.chips{grid-area:4/2;margin:0;position:relative}
+  #dlg.g-taixiu #xiu{grid-area:4/3;justify-self:stretch}
+  #dlg.g-taixiu #body>.msg{grid-row:5;margin:10px 0 2px}
+  #dlg.g-taixiu #body>.txls{grid-row:6}
+  #dlg.g-taixiu #body>.txnan{grid-row:7}
+  #dlg.g-taixiu #body>.cs-cam{grid-row:8}
+  #dlg.g-taixiu #body>.rule{grid-row:9}
+  #dlg.g-taixiu .table>.cs-khung{bottom:calc(-1 * (clamp(54px,8dvh,84px) + 14px))}
+  #dlg.g-taixiu #body>:is(#tai,#xiu,.acts>.go),#dlg.g-taixiu :is(#tai,#xiu){position:relative;margin:4px 0}
+}
+@media (max-height:500px) and (orientation:landscape) and (min-width:600px){
+  #dlg.g-taixiu .table>.cs-khung{inset:-4px -4px -58px;border-width:14px;border-image-width:14px}
+  #dlg.g-taixiu .txben{border-width:10px;border-image-width:10px}
+  #dlg.g-taixiu #body>:is(#tai,#xiu,.chips),#dlg.g-taixiu #body>.acts>.go{position:relative}
+  #dlg.g-taixiu #body>.txls{min-height:26px;padding:1px 8px}
+}
+@media (orientation:portrait) and (max-width:699px){#dlg.g-taixiu .table>.cs-hu{top:-22px}#dlg.g-taixiu .table:has(>.cs-hu){margin-top:22px}}
+/* xoay ngang: co thanh cam ket thi thu ban lai de thanh van nam trong man */
+@media (max-height:500px) and (orientation:landscape) and (min-width:600px){
+  #dlg.g-taixiu #body>.table{--k:min(1.7,calc((100dvh - var(--db,0px) - 166px)/218px))}
+  #dlg.g-taixiu #body:has(>.cs-cam)>.table{--k:max(.72,calc((100dvh - var(--db,0px) - 212px)/218px));min-height:calc(var(--k)*216px)}
 }

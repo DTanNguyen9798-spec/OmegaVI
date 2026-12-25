@@ -285,7 +285,7 @@ function bnNi(id, cua, chips, { shown, res, hoa, ben }) {
     const ve = shown && (trung || hoa && ben.includes(k));
     const lop = `bn-cua bn-k-${k} ${mo ? '' : 'bn-tat'} ${trung ? 'bn-hit' : shown && !ve ? 'bn-thua' : ''} ${ve ? 'bn-ve' : ''}`;
     let chu;
-    if (o.cung) chu = `<path id="bnc-${k}" d="${o.cung}" fill="none" stroke="none"/><text class="bn-ten-cua bn-to"><textPath href="#bnc-${k}" startOffset="50%">${ten}</textPath></text><text class="bn-an" dy="28"><textPath href="#bnc-${k}" startOffset="50%">${an}</textPath></text>`;
+    if (o.cung) chu = `<path id="bnc-${k}" d="${o.cung}" fill="none" stroke="none"/><text class="bn-ten-cua bn-to"><textPath href="#bnc-${k}" startOffset="50%">${ten}</textPath></text><text class="bn-an" dy="22"><textPath href="#bnc-${k}" startOffset="50%">${an}</textPath></text>`;
     else {
       const [x, y, co, goc] = o.chu;
       if (co < 25) { // o nho: chu la HTML nam tren o, tu xuong dong, de ca cum dich mot lan

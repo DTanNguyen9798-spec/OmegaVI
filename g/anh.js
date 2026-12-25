@@ -39,6 +39,7 @@ const ANH = {
   mientay: [['nen', 'nen'], ['o_canh', 'nen'], ['o_chu', 'noi']],
   bangcuc: [['nen', 'nen'], ['o_canh', 'nen'], ['o_chu', 'noi']],
   vucsau: [['nen', 'nen'], ['o_canh', 'nen'], ['o_chu', 'noi']],
+  sanquai: [['nen', 'nen'], ['o_canh', 'nen'], ['o_chu', 'noi']],
   caoboi: [['nen', 'nen'], ['o_canh', 'nen'], ['o_chu', 'noi']],
   movang: [['nen', 'nen'], ['o_canh', 'nen'], ['o_chu', 'noi']],
   rongbien: [['nen', 'nen'], ['may1', 'song'], ['nv2', 'luon', '50% 85%'], ['may2', 'song'], ['xu', 'mua'], ['bui', 'lap']],

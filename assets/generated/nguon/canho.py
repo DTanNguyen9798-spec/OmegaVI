@@ -12,7 +12,7 @@ os.makedirs(RA, exist_ok=True); bam = {}; tong = {}
 thu = lambda im, s: im if im.size == s else im.convert('RGBa').resize(s, Image.LANCZOS).convert('RGBA')
 for ten, (n, c) in CA.items():
     if ten == 'rong': continue
-    d = next(d for d in ('ca', 'longcung', 'bangcuc', 'mientay', 'vucsau') if os.path.exists(f'{A}/{d}/lop/{ten}b.webp'))
+    d = next(d for d in ('ca', 'longcung', 'bangcuc', 'mientay', 'vucsau', 'sanquai') if os.path.exists(f'{A}/{d}/lop/{ten}b.webp'))
     for duoi, q, qa in (('', 58, 30), ('b', 30, 30), ('q', 60, 70)): # chat luong nhu ghep.py
         p = f'{A}/{d}/lop/{ten}{duoi}.webp'
         if not os.path.exists(p): continue

@@ -1,7 +1,7 @@
 # Hinh nho cho sanh (g/anh.js, g/sanhsong.js). Doi hinh goc thi chay lai: python3 assets/generated/nguon/sanhnho.py
 #   sanh/lop/o_<tro>.webp       : cac lop o sanh cua tro ghep san thanh mot tam, hien trong luc cho canh song
 #   sanh/lop/<thumuc>_<ten>.webp: hinh canh song thu nho cho dien thoai doc, ti le = co ve lon nhat do o man rong den 450px (canvas toi da 1,5 px moi don vi) cong 5%.
-#   ca/rong khong co ban nho: Me Luoi Day dung lai hinh goc sanh da tai
+#   ca/rong: ban nho chi cho canh sanh; Me Luoi Day van dung hinh goc
 # Ghi kem sanhnho.json: ma bam hinh goc, test/anh.test.js so de bao khi hinh goc da doi ma chua chay lai
 import hashlib, io, json, os, re
 from PIL import Image, ImageFilter
@@ -10,7 +10,7 @@ TI_LE = '''
 baicao j:.51 k:.51 nen:.63 q:.51
 bangcuc o_canh:.62 o_chu:.62
 baucua o_bau:.62 o_canh:.62 o_cua:.62
-ca xu:.76
+ca rong:.55 xu:.76
 caoboi o_canh:.62 o_chu:.62
 caothap nen:.69 nut_cao:.34 nut_thap:.34
 caothe nen:.63 the:.51 xu:.51
@@ -48,12 +48,13 @@ trong dongdo:.21 rvoc:.31 rvsanho:.31 rvsao:.31 rvsong:.31 rvtrai:.31 slbanh:.24
 trungthu nen:.63
 vongquay nen:.63 vong:.51
 vucsau o_canh:.62 o_chu:.62
+sanquai o_canh:.62 o_chu:.62
 vuontrai cay:.51 nen:.63 trai:.51
 xidach ban_doc:.59 ban_ngang:.45 nen:.63
 xocdia o_bat:.62 o_canh:.62 o_dia:.62
 xuongkeo o_canh:.62 o_chu:.62
 '''
-LUOI = {'ca/xu': (16, 2), 'linhthu/phuong': (8, 5), 'longho/rongdong': (4, 2), 'longho/hodong': (4, 2)} # dai khung: (cot, hang), thu tung o de khung khong lem sang nhau
+LUOI = {'ca/xu': (16, 2), 'ca/rong': (5, 8), 'linhthu/phuong': (8, 5), 'longho/rongdong': (4, 2), 'longho/hodong': (4, 2)} # dai khung: (cot, hang), thu tung o de khung khong lem sang nhau
 doc = lambda f: open(os.path.join(G, f), encoding='utf8').read()
 CA = {m[1]: (int(m[3]), -(-int(m[2]) // int(m[3]))) for m in re.finditer(r'^  (\w+): \[(\d+), (\d+), -', doc('luoi.js').split('const LU_ANH')[1].split('\n};')[0], re.M)}
 os.makedirs(RA, exist_ok=True); bam = {}; tong = [0, 0]
@@ -69,7 +70,7 @@ for dong in TI_LE.strip().split('\n'):
     d, *ds = dong.split()
     for x in ds:
         t, k = x.split(':'); p = f'{d}/{t}'; im, cu = mo(p); k = float(k)
-        c, h = LUOI.get(p) or (CA.get(t) if d in ('ca', 'mientay', 'longcung', 'bangcuc', 'vucsau') else None) or (1, 1)
+        c, h = LUOI.get(p) or (CA.get(t) if d in ('ca', 'mientay', 'longcung', 'bangcuc', 'vucsau', 'sanquai') else None) or (1, 1)
         a, b = im.width // c, im.height // h; a2, b2 = round(a * k), round(b * k)
         S = Image.new('RGBA', (a2 * c, b2 * h))
         for i in range(c * h): u, v = i % c, i // c; S.paste(thu(im.crop((u * a, v * b, u * a + a, v * b + b)), (a2, b2)), (u * a2, v * b2))

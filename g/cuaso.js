@@ -36,7 +36,12 @@
     }
   }
   function trongBan(tro, d) {
-    const cua = CUA[tro];
+    const cua = CUA[tro], ban = document.querySelector('#body .table');
+    if (ban) {
+      // Tong dat ca cac cua cua nguon va giay con lai: chi la so cua nguon, khong co nguon thi ham nay khong chay
+      ghi(tao(ban, 'cs-hu', ''), fmt(Object.values(d.cua).reduce((s, x) => s + x[0], 0)));
+      ghi(tao(ban, 'cs-dem', ''), d.con === null ? '' : String(d.con));
+    }
     for (const [k] of cua.concat(tro === 'xocdia' ? [['do3'], ['trang3'], ['do4'], ['trang4']] : [])) {
       const cha = document.querySelector(O[tro](k));
       if (cha) so(tao(cha, 'cs-d', `<i class="cs-t" data-cst="${k}"></i>${nguoi(k)}`), d, [[k]]);

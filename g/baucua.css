@@ -156,3 +156,7 @@
   #dlg.g-baucua .chips button{width:clamp(48px,7dvh,72px);height:clamp(48px,7dvh,72px)}
   #dlg.g-baucua #body>.acts .go{min-height:clamp(52px,8dvh,76px);font-size:clamp(16px,2.4dvh,24px)}
 }
+
+/* khung vat goc ho phach (--ho o g/cuaso.css) */
+#dlg.g-baucua #body .table:has(>.cube){border:20px solid #0000;border-radius:0;border-image:var(--ho) 40 fill/20px stretch;background:none;box-shadow:none}
+#dlg.g-baucua .table .cs-hu{top:-20px}

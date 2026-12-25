@@ -25,7 +25,7 @@ test('mỗi trò: khoảng đúng từ mức công bố; trò tự quyết và b
   try {
     const x = Object.fromEntries(MB.tinh(app.q, require('../maychoi.js').nap()).tro.map(g => [g.id, CD.khoang(g)]));
     assert.deepEqual(Object.keys(x).filter(id => !x[id]).sort(), [...require('../quantri.js').KHONG_CHINH].sort());
-    assert.deepEqual(Object.keys(x).filter(id => x[id]?.thap === null).sort(), ['bangcuc', 'caothap', 'dieu', 'khobau', 'leothap', 'longcung', 'luoi', 'mientay', 'pokerdoi', 'thuyen', 'vucsau'], 'trò mới: thêm vào DAO_DONG, hoặc vào đây nếu người chơi tự quyết');
+    assert.deepEqual(Object.keys(x).filter(id => x[id]?.thap === null).sort(), ['bangcuc', 'caothap', 'dieu', 'khobau', 'leothap', 'longcung', 'luoi', 'mientay', 'pokerdoi', 'sanquai', 'thuyen', 'vucsau'], 'trò mới: thêm vào DAO_DONG, hoặc vào đây nếu người chơi tự quyết');
     assert.ok(Math.abs(x.taixiu.thap - .9722) < 1e-9 && x.taixiu.cao === x.taixiu.thap); assert.ok(x.baccarat.thap < .952 && x.baccarat.cao > .989); assert.equal(x.pokerdoi.cao, .9615);
     const g = { id: 'taixiu', muc: [97.22, 97.22], hu: { them: .5 } }; assert.equal(CD.khoang(g).thap, .9722); assert.ok(Math.abs(CD.khoang(g).cao - .9772) < 1e-9, 'hũ chỉ cộng vào đầu cao');
   } finally { return app.close().then(() => fs.rmSync(dir, { recursive: true, force: true })); }

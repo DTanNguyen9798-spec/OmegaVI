@@ -7,7 +7,7 @@
   // Chot an toan: khong phai goi DEV thi khong lam gi
   if (!(window.DEV_TINH || document.documentElement?.dataset?.moi === 'DEV') || typeof DEV_KICHBAN !== 'object') return;
   const KB = DEV_KICHBAN, KHO = 'omegavi_thu', HU = 'omegavi_thu_hu';
-  const CA = ['mientay', 'vucsau', 'longcung', 'bangcuc']; // ban ca dung chung may voi Me Luoi Day
+  const CA = ['mientay', 'vucsau', 'sanquai', 'longcung', 'bangcuc']; // ban ca dung chung may voi Me Luoi Day
 
   // ----- Kho van cho: cho = { tro: kich ban }, lap = { tro: true } -----
   const doc = () => { let d; try { d = JSON.parse(localStorage.getItem(KHO)); } catch {} return { cho: { ...d?.cho }, lap: { ...d?.lap } }; };
@@ -133,7 +133,7 @@
     caothap: N('thua', 'thang', 'thang', 'leo'), xocdia: N('thua', 'nho', 'lon', 'bondo'), tienlen: N('suyt', 'toitrang', null, null), demla: N('suyt', 'toitrang', null, null), samloc: N('suyt', 'toitrang', 'sam', null),
     lieng: N('thua', 'thang', null, null), maubinh: N('thua', 'nho', 'thang', null), baicao: N('thua', 'thang', 'batay', null), vongquay: N('truot', 'nho', 'lon', null), caothe: N('truot', 'nho', 'lon', 'vuongmien'), pokerdoi: N('truot', 'haidoi', 'culu', 'sanhrong'), phom: N('mayu', 'u', null, null), poker: N('thua', 'nho', 'sanhnho', 'sanhrong'), denlong: N('thua', 'nho', 'lon', 'denthan'),
     caoboi: N('truot', 'nho', 'lon', 'canhtruong'), movang: N('thua', 'nho', 'lon', 'cuocbac'), rongbien: N('truot', 'nho', 'lon', 'barong'),
-    xuongkeo: N('truot', 'nho', 'lon', 'timsao'), loto: N('truot', 'nho', 'kinhsom', 'kinhsom'), duathu: N('truot', 'nho', 'lon', null), ruong: N('truot', 'nho', 'lon', 'ngoc'), luoi: ca, mientay: ca, vucsau: ca, longcung: ca, bangcuc: ca,
+    xuongkeo: N('truot', 'nho', 'lon', 'timsao'), loto: N('truot', 'nho', 'kinhsom', 'kinhsom'), duathu: N('truot', 'nho', 'lon', null), ruong: N('truot', 'nho', 'lon', 'ngoc'), luoi: ca, mientay: ca, vucsau: ca, sanquai: ca, longcung: ca, bangcuc: ca,
     dieu: N('dutngay', 'nho', 'bay10', 'tran'), thabi: N('giua', 'nho', 'trai', 'trai'), hainhip: N('thua', 'thang', 'latkeo', null),
     leothap: N('roi', 'dinh', 'dinh', 'dinh'),
     thuyen: N('lat', 'quahet', 'quahet', 'quahet'), trungthu: N('truot', 'nho', 'lon', 'trang30'), vuontrai: N('truot', 'nho', 'lon', 'duahau'), khobau: N('giua', 'hangdau', 'hangdau', 'hangdau'),

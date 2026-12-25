@@ -752,6 +752,34 @@ Cá kiếm vàng|Espadon doré
 Tàu ngầm vàng|Sous-marin doré
 Thủy quái|Monstre marin
 Thủy quái vực sâu trỗi dậy!|Le monstre des profondeurs surgit !
+Săn Thủy Quái|Chasse aux monstres
+Cá quỷ răng|Poisson-ogre
+Lươn điện|Anguille électrique
+Cá mao quỷ|Rascasse démon
+Bọ giáp biển|Trilobite géant
+Cá mập búa|Requin-marteau
+Rùa gai|Tortue à piques
+Mực ma|Calmar fantôme
+Thằn lằn biển|Mosasaure
+Cá giáp cổ|Poisson cuirassé
+Rắn biển ba đầu|Serpent de mer à trois têtes
+Rắn biển ba đầu trồi lên!|Le serpent de mer à trois têtes surgit !
+Nghĩa địa thủy quái.|Cimetière des monstres.
+Lao Săn|Harpon de chasse
+Đại Bác|Grand canon
+Pháo Xoay|Canon rotatif
+Pháo Diệt Quái|Canon tueur de monstres
+Săn Thủy Quái dùng giàn pháo săn quái|Chasse aux monstres utilise la batterie chasse-monstres
+bắn lao thép và đạn nổ|tire des harpons d'acier et des obus explosifs
+bắn lao thép và đạn nổ.|tire des harpons d'acier et des obus explosifs.
+kỹ năng Xích neo|compétences : Chaînes d'ancre
+Xích neo|Chaînes d'ancre
+Bom chìm|Grenade sous-marine
+Mồi máu|Appât sanglant
+Giàn pháo săn quái|Batterie chasse-monstres
+Kéo vùng nổ tới bầy quái rồi thả tay|Glissez la zone d'explosion vers les monstres puis relâchez
+thả bom chìm nổ trong một vòng rộng.|largue des grenades sous-marines qui explosent dans un large cercle.
+thả mồi máu gọi thêm quái cỡ lớn|jette un appât sanglant qui attire plus de gros monstres
 Sân Long Cung.|Cour du palais du dragon.
 Đáy biển băng.|Fond de la mer gelée.
 Khúc sông miền Tây.|Coude de la rivière de l'Ouest.

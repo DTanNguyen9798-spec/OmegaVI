@@ -752,6 +752,34 @@ Cá kiếm vàng|Gouden zwaardvis
 Tàu ngầm vàng|Gouden onderzeeër
 Thủy quái|Zeemonster
 Thủy quái vực sâu trỗi dậy!|Het diepzeemonster rijst op!
+Săn Thủy Quái|Monsterjacht
+Cá quỷ răng|Slagtandvis
+Lươn điện|Sidderaal
+Cá mao quỷ|Demonische koraalduivel
+Bọ giáp biển|Reuzentrilobiet
+Cá mập búa|Hamerhaai
+Rùa gai|Stekelschildpad
+Mực ma|Spookinktvis
+Thằn lằn biển|Mosasaurus
+Cá giáp cổ|Pantservis
+Rắn biển ba đầu|Driekoppige zeeslang
+Rắn biển ba đầu trồi lên!|De driekoppige zeeslang duikt op!
+Nghĩa địa thủy quái.|Monsterkerkhof.
+Lao Săn|Jachtharpoen
+Đại Bác|Groot kanon
+Pháo Xoay|Draaikanon
+Pháo Diệt Quái|Monsterdoder
+Săn Thủy Quái dùng giàn pháo săn quái|Monsterjacht gebruikt de monsterjagersbatterij
+bắn lao thép và đạn nổ|vuurt stalen harpoenen en explosieve granaten af
+bắn lao thép và đạn nổ.|vuurt stalen harpoenen en explosieve granaten af.
+kỹ năng Xích neo|vaardigheden: Ankerkettingen
+Xích neo|Ankerkettingen
+Bom chìm|Dieptebom
+Mồi máu|Bloedaas
+Giàn pháo săn quái|Monsterjagersbatterij
+Kéo vùng nổ tới bầy quái rồi thả tay|Sleep de explosiezone naar de monsters en laat los
+thả bom chìm nổ trong một vòng rộng.|gooit dieptebommen die in een wijde cirkel ontploffen.
+thả mồi máu gọi thêm quái cỡ lớn|strooit bloedaas dat meer grote monsters lokt
 Sân Long Cung.|Hof van het drakenpaleis.
 Đáy biển băng.|Bodem van de ijszee.
 Khúc sông miền Tây.|Westelijke rivierbocht.

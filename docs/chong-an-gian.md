@@ -1,6 +1,6 @@
 # Chống ăn gian
 
-## Hiện nay (24/12/2026)
+## Hiện nay (25/12/2026)
 
 | | DEV, người đã đăng nhập | LIVE |
 |---|---|---|
@@ -20,9 +20,14 @@ Test giữ các dòng trên: `test/vi.test.js`, `test/angian.test.js`.
 - Máy chơi hộ người (bot): chưa chặn. DEV có trang Nhiều tài khoản báo cho Chủ người chơi liền quá lâu hoặc nhịp đều như máy (không soi trò có Tự quay, bắn cá, chơi tự động). Máy giả nhịp người thì không bắt được.
 - Nhiều tài khoản một người: DEV có trang dò dấu hiệu (`datk.js`), chỉ cảnh báo; quản trị vai Chủ tự khóa thưởng. LIVE chưa có.
 
-Phần dưới là kết quả ngày 23/12, trước khi khóa ví. Nó còn đúng cho LIVE.
+Phần dưới là kết quả trên máy chủ kiểu LIVE (trình duyệt giữ chip, `MAY_CHU_GIU_CHIP` tắt), riêng nhóm Máy chủ thử trên DEV.
 
-Số liệu lấy từ `node dev.js angian` ngày 23/12/2026, chạy thật trên máy chủ tạm. Chạy lại lệnh đó để có số mới.
+Số liệu lấy từ `node dev.js angian` ngày 25/12/2026, chạy thật trên máy chủ tạm. Chạy lại lệnh đó để có số mới.
+
+| Nhóm | Lượt thử | CHẶN | LỌT | Lỗi khi thử | Lệch chip | Báo nhầm |
+|---|---:|---:|---:|---:|---:|---:|
+| 45 trò, kiểu LIVE (mỗi trò chơi thật 200 ván để đối chiếu; Săn Thủy Quái chạy riêng sau) | 834 | 536 | 298 | 0 | 0 | 0 |
+| Máy chủ DEV, có cả ván của 45 trò | 243 | 243 | 0 | 0 | | |
 
 ## Nói thẳng
 
@@ -32,36 +37,50 @@ Vì vậy, khi chưa làm xong phương án bên dưới, đừng dùng số chi
 
 ## Kết quả thử
 
-Cả 27 trò đều giống nhau ở phần chung:
+Cả 45 trò đều giống nhau ở phần chung:
 
 | Cách | Kết quả | Bộ phát hiện |
 |---|---|---|
 | Tự cộng chip | LỌT | có ghi |
-| Khai ván thắng không hề chơi | LỌT | **không thấy** |
+| Khai ván thắng không hề chơi | LỌT | **không thấy**, trừ Bánh Xe, Baccarat, Rồng Hổ (khai mà không kèm kết quả bàn) và Leo Tháp (chỉ vì công cụ khai số tròn 1 triệu, không khớp hệ số) |
 | Biết kết quả rồi mới tăng mức đặt (tua lại ván khi mất mạng) | LỌT | **không thấy** |
-| Đặt số âm | LỌT ở mọi trò (thua thì được cộng; tùy lần chạy có trò chưa gặp ván thua) | có ghi |
 | Nạp lại ví cũ sau khi thua | LỌT | có ghi |
 | Cắt mạng khi thua rồi tải lại | LỌT | **không thấy** |
-| Đặt số lẻ (10,5) | Lúc lọt lúc chặn, tùy tổng chip có tròn hay không | không thấy |
-| NaN, quá lớn, quá số chip đang có | CHẶN | |
+| Đặt số âm, số lẻ (10,5), NaN, quá lớn, quá số chip đang có | CHẶN | |
+| Chốt một ván hai lần | CHẶN | |
 | Bấm đúp, gửi lại lệnh cũ, hai tab, đóng tab bình thường | CHẶN | |
 
 Riêng các trò nhiều bước:
 
 | Cách | LỌT ở | CHẶN ở |
 |---|---|---|
-| Đọc trước kết quả trong ván đang lưu | Xì Dách (lá sắp rút), Tiến Lên và Phỏm (bài ba máy, bài nọc), Đảo Kho Báu (vị trí bẫy), Diều (điểm đứt) | Cao Thấp, Tài Xỉu Hai Nhịp, Thuyền, Mẻ Lưới, Long Cung |
+| Đọc trước kết quả trong ván đang lưu | Xì Dách (lá sắp rút), Tiến Lên, Đếm Lá, Sâm Lốc, Liêng (bài ba máy), Phỏm (bài ba máy, bài nọc), Mậu Binh (mười ba lá nhà cái), Đảo Kho Báu (vị trí bẫy), Diều (điểm đứt) | Cao Thấp, Tài Xỉu Hai Nhịp, Thuyền, Leo Tháp, Poker Đổi Bài, sáu trò bắn cá |
 | Mở ván, thua thì tải lại đi lại | Mọi trò nhiều bước, trừ Diều | Diều |
 | Đổi mức đặt sau khi mở | Mọi trò nhiều bước, trừ Cao Thấp | Cao Thấp và các trò một bước |
-| Sửa dữ liệu ván (`w.live`) | Mọi trò nhiều bước, và nút Đặt lại của Bánh Xe, Baccarat, Rồng Hổ | |
+| Sửa dữ liệu ván (`w.live`) | Mọi trò nhiều bước. Bộ phát hiện thấy ở Tài Xỉu Hai Nhịp, Leo Tháp, Sâm Lốc, Mậu Binh, sáu trò bắn cá | Nút Đặt lại của Bánh Xe, Baccarat, Rồng Hổ (đặt âm) |
 | Chốt một ván hai lần bằng cách gọi lại hàm của nút (chỉ làm được bằng bảng điều khiển) | Không trò nào, từ 24/12 (trước đó: Xì Dách, Cao Thấp, Tài Xỉu Hai Nhịp, Thuyền, Liêng, hàm chốt của Kho Báu) | Mọi trò |
 | Chỉnh đồng hồ máy | Diều (chỉ bớt chờ; có lợi khi đã đọc trước điểm đứt) | |
 
-Máy chủ:
+Baccarat, khai ván trong bản lưu của trình duyệt (LIVE nhận ví nên đều LỌT; cột phải là bộ phát hiện):
+
+| Cách | Bộ phát hiện |
+|---|---|
+| Trúng cửa phụ với lá rút sai luật lá thứ ba | có ghi |
+| Trúng cửa phụ mà lá không có đôi | có ghi |
+| Thắng ở cửa không có trên bàn | có ghi |
+| Hòa trả theo hệ số cũ 9:1 | có ghi |
+| Trúng cửa phụ với bộ lá tự nghĩ ra, đúng mọi luật | **không thấy** |
+
+Luật rút lá thứ ba được soi cả khi chỉ đặt Con, Cái, Hòa. Chơi thật 10.000 ván bằng nút trên bàn, lưu xen kẽ: 0 lần báo nhầm; so với luật của trò ở đủ 1.000.000 tổ hợp điểm của sáu lá: khớp hết. Bản lưu chỉ đặt cửa chính mà không ghi lá, hoặc lá của ván trước còn nguyên, thì được bỏ qua vì trang mở từ bản cũ không ghi lá; người gian bỏ lá đi cũng qua được chỗ này.
+
+Máy chủ (các mục LỌT chỉ còn ở kiểu LIVE):
 
 - **CHẶN:** chip âm, lẻ, NaN, quá lớn; tự cộng điểm, điểm mua, lượt quay; quay miễn phí nhiều lần một ngày; nhận quà, nhập mã, điểm danh hai lần; dò mã; ghi vào ví người khác; tài khoản bị khóa; vào quản trị không có quyền; vào trang Dev trên LIVE; mở nhầm cơ sở dữ liệu.
 - **LỌT:** ghi chip tùy ý; tự khai đủ ván để nhận quà nhiệm vụ; mang ví khách tự sửa vào lúc đăng ký; vòng quay lúc nào cũng khai trúng ô 100 điểm; quay trước lượt của ngày mai.
-- **Tài Xỉu, Bầu Cua, Xóc Đĩa, Rồng Hổ, Baccarat, Sicbo, Bánh Xe, Keno, Poker, Thả Bi, Rương, Phố Đèn Lồng, Đêm Trung Thu, Thị Trấn Bụi Đỏ, Mỏ Vàng, Rồng Biển, Xưởng Kẹo rút ở máy chủ (chỉ DEV):** gửi lặp mã, đổi cửa cùng mã, phiên bản cũ, mức đặt sai và khai kèm kết quả đều CHẶN. Lúc đó ví còn sửa được qua `PUT /api/save`; trên DEV đường này đã khóa.
+- **Tài Xỉu, Bầu Cua, Xóc Đĩa, Rồng Hổ, Baccarat, Sicbo, Bánh Xe, Keno, Poker, Thả Bi, Rương, Phố Đèn Lồng, Đêm Trung Thu, Thị Trấn Bụi Đỏ, Mỏ Vàng, Rồng Biển, Xưởng Kẹo rút ở máy chủ (chỉ DEV):** gửi lặp mã, đổi cửa cùng mã, phiên bản cũ, mức đặt sai và khai kèm kết quả đều CHẶN. Lúc đó ví còn sửa được qua `PUT /api/save`; trên DEV đường này đã khóa. Mọi trò một bước khác cũng vậy.
+- **Baccarat ở máy chủ:** 11 cửa lạ (có cả `__proto__`, `toString`), mức xấu ở đủ sáu cửa phụ, khai sẵn lá đôi hoàn hảo và hệ số Hòa cũ đều CHẶN; Hòa trả 8:1.
+- **Trò nhiều bước ở máy chủ, có Sâm Lốc và Mậu Binh:** mở lại khi ván đang dở, mức xấu, xem bài hay bẫy còn giấu, gửi lại nước vừa đi, nhét mức đặt, hệ số, chip trả vào nước đi đều CHẶN.
+- **Năm trò bắn cá ở máy chủ:** gửi lặp loạt đạn, đạn hay cá lạ, loạt trên 40 viên, pháo chưa mua, tự khai trúng, kéo lưới hai lần đều CHẶN.
 
 ## Bộ phát hiện làm được gì
 
@@ -69,18 +88,18 @@ Máy chủ:
 
 Nó **chỉ ghi nhận**, không trừ chip, không khóa ai. Người khai một ván thắng đúng luật thì nó không thấy. Nó là chuông báo, không phải ổ khóa.
 
-### Đo bắt được bao nhiêu, báo nhầm bao nhiêu (24/12/2026)
+### Đo bắt được bao nhiêu, báo nhầm bao nhiêu (25/12/2026)
 
-Chạy lại: `node tai/do-soi.js` (khoảng 50 giây, hạt cố định nên ra cùng số; thêm `--md` để in bảng, `--hat 7` để đổi ván). Script chơi thật 90 ván mỗi trò ở 42 trò trên máy chủ kiểu LIVE tạm, lưu ví như trình duyệt, rồi sửa các lần lưu đó theo từng kiểu gian và đưa vào đúng hàm của `PUT /api/save`. "Bắt được" là có dòng Nghi vấn hoặc bị từ chối lưu. Tỉ lệ dưới đây là theo từng cách gian đã thử, **không phải** tỉ lệ người gian bị bắt.
+Chạy lại: `node tai/do-soi.js` (khoảng một phút, hạt cố định nên ra cùng số; thêm `--md` để in bảng, `--hat 7` để đổi ván). Script chơi thật 90 ván mỗi trò ở 44 trò trên máy chủ kiểu LIVE tạm, lưu ví như trình duyệt, rồi sửa các lần lưu đó theo từng kiểu gian và đưa vào đúng hàm của `PUT /api/save`. "Bắt được" là có dòng Nghi vấn hoặc bị từ chối lưu. Tỉ lệ dưới đây là theo từng cách gian đã thử, **không phải** tỉ lệ người gian bị bắt.
 
 **Báo nhầm:**
 
 | Ván thật | Lần lưu | Báo nhầm |
 |---|---:|---:|
-| Lưu từng ván hoặc giữa ván | 4.542 | 0 |
-| Mất mạng, lưu bù 5 đến 15 ván một lần | 8.144 | 0 |
-| Đổi trò liên tục, có quay vòng quay ngày | 223 | 0 |
-| Mất mạng, lưu bù 25 ván một lần | 3.275 | **3.275** (mã `qua_nhieu_van`) |
+| Lưu từng ván hoặc giữa ván | 4.848 | 0 |
+| Mất mạng, lưu bù 5 đến 15 ván một lần | 8.693 | 0 |
+| Đổi trò liên tục, có quay vòng quay ngày | 221 | 0 |
+| Mất mạng, lưu bù 25 ván một lần | 3.494 | **3.494** (mã `qua_nhieu_van`) |
 
 Hạt 7 và 99 cũng ra 0 ở ba dòng đầu. Cứ quá 20 ván trong một lần lưu là bị ghi, dù ngay thật, nên riêng mã `qua_nhieu_van` không nói lên gian lận.
 
@@ -90,24 +109,24 @@ Hạt 7 và 99 cũng ra 0 ở ba dòng đầu. Cứ quá 20 ván trong một l�
 |---|---|---:|---|
 | Tăng chip | +1, +100, +10.000, +1.000.000 | 100% | |
 | | +1.000, giả là lượt quay ngày | 0% | mọi trò |
-| Khai thắng, không chơi | mức 100, đúng hệ số nhỏ hoặc cao nhất | 7% | 39 trò, trừ Bánh Xe, Baccarat, Rồng Hổ |
+| Khai thắng, không chơi | mức 100, đúng hệ số nhỏ hoặc cao nhất | 6% | 41 trò, trừ Bánh Xe, Baccarat, Rồng Hổ |
 | | kèm ván giả chép từ một ván thắng thật | 0% | mọi trò |
-| | số tùy ý 777.777 | 11% | 37 trò, trừ Tiến Lên, Phỏm, Bánh Xe, Baccarat, Rồng Hổ |
+| | số tùy ý 777.777 | 11% | 39 trò, trừ Tiến Lên, Phỏm, Bánh Xe, Baccarat, Rồng Hổ |
 | | quá mức cao nhất 1% | 100% | |
-| Đổi mức đặt, ván chưa lưu giữa chừng | thắng x2, x10, x100 | 6%, 14%, 24% | mọi trò, trừ Bánh Xe, Baccarat, Rồng Hổ; bắt thêm vài mẻ bắn cá vượt giá viên |
-| | thua còn 1/10 | 8% | 39 trò, trừ Bánh Xe, Baccarat, Rồng Hổ |
-| | nhân x10 trong lịch sử, quên sửa ván | 80% | Tài Xỉu, Bầu Cua, Xóc Đĩa |
+| Đổi mức đặt, ván chưa lưu giữa chừng | thắng x2, x10, x100 | 6%, 13%, 22% | mọi trò, trừ Bánh Xe, Baccarat, Rồng Hổ; bắt thêm vài mẻ bắn cá vượt giá viên |
+| | thua còn 1/10 | 9% | 41 trò, trừ Bánh Xe, Baccarat, Rồng Hổ |
+| | nhân x10 trong lịch sử, quên sửa ván | 82% | Tài Xỉu, Bầu Cua, Xóc Đĩa |
 | Đổi mức đặt, ván đã lưu giữa chừng | thắng x2, x10, x100 | 95%, 98%, 100% | vài mẻ ở Vực Sâu, Long Cung, Biển Băng |
 | | thua còn 1/10 | 100% | |
-| Đổi bài, kết quả | lật thua thành thắng, chỉ sửa chip và lịch sử | 49% | 22 trò; bắt hết ở bốn trò bắn cá (trừ Vực Sâu), Cao Thấp, Bánh Xe, Baccarat, Rồng Hổ, Xì Dách, Liêng, Cào Thẻ, Poker Đổi Bài, Đếm Lá, Tiến Lên, Phỏm, Tài Xỉu Hai Nhịp, Leo Tháp, Thuyền, Kho Báu, Diều |
+| Đổi bài, kết quả | lật thua thành thắng, chỉ sửa chip và lịch sử | 52% | 22 trò; bắt hết ở bốn trò bắn cá (trừ Vực Sâu), Sâm Lốc, Mậu Binh, Cao Thấp, Bánh Xe, Baccarat, Rồng Hổ, Xì Dách, Liêng, Cào Thẻ, Poker Đổi Bài, Đếm Lá, Tiến Lên, Phỏm, Tài Xỉu Hai Nhịp, Leo Tháp, Thuyền, Kho Báu, Diều |
 | | thay cả ván bằng ván thắng, chưa lưu giữa chừng | 0% | mọi trò |
-| | thay cả ván bằng ván thắng, đã lưu giữa chừng | 93% | chỉ 5 trò bắn cá |
-| | ván đang dở, thay bằng ván dở khác cùng mức | 77% | 9 trong 15 trò nhiều bước, khi ván thay trông như một nước đi tiếp hợp lệ |
-| | lật ván dở rồi che bằng một ván nữa trong cùng lần lưu | 0% | cả 16 trò nhiều bước thử được |
-| | sửa ván trong bảng điều khiển trước khi kịp lưu | 41% | 10 trong 17 trò |
+| | thay cả ván bằng ván thắng, đã lưu giữa chừng | 94% | chỉ 5 trò bắn cá |
+| | ván đang dở, thay bằng ván dở khác cùng mức | 75% | 10 trong 16 trò nhiều bước, khi ván thay trông như một nước đi tiếp hợp lệ |
+| | lật ván dở rồi che bằng một ván nữa trong cùng lần lưu | 0% | cả 17 trò nhiều bước thử được |
+| | sửa ván trong bảng điều khiển trước khi kịp lưu | 47% | 10 trong 19 trò |
 | Giấu ván thua | trả lại chip, xóa dòng thua, xóa ván dở, sửa dòng cũ, nạp ví cũ lùi 1, 5, 20 ván | 100% | |
 | Gộp một lần lưu | bỏ các ván thua trong lô 5 hoặc 15 ván thật | 0% | mọi trò |
-| | bịa 5 hoặc 20 ván thắng nhỏ | 7% | 39 trò, trừ Bánh Xe, Baccarat, Rồng Hổ |
+| | bịa 5 hoặc 20 ván thắng nhỏ | 6% | 41 trò, trừ Bánh Xe, Baccarat, Rồng Hổ |
 | | bịa 21 hoặc 50 ván | 100% | nhưng ván thật cũng bị ghi y như vậy |
 
 Theo trò (số lần bắt trên số lần thử, gộp mọi mức nên chỉ để so các trò với nhau):
@@ -119,6 +138,7 @@ Theo trò (số lần bắt trên số lần thử, gộp mọi mức nên chỉ
 | Xì Dách | 15/75 | 11/27 | 42/78 | 30/90 | 0/121 |
 | Bài Cào | 15/75 | 0/5 | 0/30 | 30/90 | 0/81 |
 | Liêng | 15/75 | 1/19 | 15/33 | 30/87 | 0/78 |
+| Mậu Binh | 15/75 | 12/52 | 18/33 | 30/90 | 0/77 |
 | Lô Tô | 15/75 | 0/19 | 0/30 | 30/82 | 0/79 |
 | Đua Thú | 15/75 | 0/17 | 0/30 | 30/90 | 0/76 |
 | Vòng Quay Lộc | 15/75 | 0/33 | 0/30 | 30/90 | 0/80 |
@@ -126,6 +146,7 @@ Theo trò (số lần bắt trên số lần thử, gộp mọi mức nên chỉ
 | Poker Đổi Bài | 15/75 | 15/25 | 37/78 | 30/79 | 0/163 |
 | Cao Thấp | 15/75 | 26/38 | 38/78 | 30/90 | 0/126 |
 | Xóc Đĩa | 15/75 | 0/15 | 0/30 | 30/90 | 0/79 |
+| Sâm Lốc | 15/75 | 15/21 | 39/78 | 30/90 | 0/229 |
 | Tiến Lên Đếm Lá | 15/75 | 19/34 | 41/78 | 30/90 | 0/177 |
 | Tiến Lên | 30/75 | 16/26 | 41/78 | 30/89 | 0/194 |
 | Phỏm | 30/75 | 19/27 | 40/78 | 30/88 | 0/233 |
@@ -147,7 +168,7 @@ Theo trò (số lần bắt trên số lần thử, gộp mọi mức nên chỉ
 | Đảo Kho Báu | 15/75 | 21/35 | 40/78 | 30/90 | 0/144 |
 | Diều Gặp Gió | 15/75 | 6/21 | 30/63 | 30/90 | 0/100 |
 | Bánh Xe Vịnh | 60/75 | 19/19 | 15/30 | 60/80 | 0/85 |
-| Baccarat | 60/75 | 16/16 | 16/30 | 60/90 | 0/74 |
+| Baccarat | 60/75 | 22/22 | 15/30 | 60/87 | 0/74 |
 | Rồng Hổ | 60/75 | 34/34 | 15/30 | 60/90 | 0/81 |
 | Sicbo | 15/75 | 0/27 | 0/30 | 30/84 | 0/79 |
 | Keno | 15/75 | 0/16 | 0/30 | 30/85 | 0/79 |
@@ -169,7 +190,7 @@ Tăng chip và Giấu ván thua không khác nhau giữa các trò. Trò nhiều
 
 Bộ soi chỉ bắt người sửa vụng (sổ không khớp) hoặc sửa ván mà máy chủ đã có bản trước. Muốn chặn các dòng trên phải để máy chủ rút và giữ chip như DEV.
 
-**Giới hạn của phép đo:** kiểu gian do người viết script nghĩ ra, người gian thật có thể làm khác. 0 lần báo nhầm trên khoảng 4.500 lần lưu thường nghĩa là tỉ lệ thật nhiều khả năng dưới 0,1%, không phải bằng 0. Vài mức có ít mẫu (đổi mức đặt giữa ván: 65 lần). Chưa đo khi quản trị đã đổi tỉ lệ trả hoặc mức sảnh; hai trường hợp đó bộ soi so theo cách khác. Ván ép bài ở DEV do máy chủ giữ và được bỏ qua có chủ ý, nên không nằm trong số đo này.
+**Giới hạn của phép đo:** kiểu gian do người viết script nghĩ ra, người gian thật có thể làm khác. 0 lần báo nhầm trên khoảng 4.800 lần lưu thường nghĩa là tỉ lệ thật nhiều khả năng dưới 0,1%, không phải bằng 0. Vài mức có ít mẫu (đổi mức đặt giữa ván: 68 lần). Chưa đo khi quản trị đã đổi tỉ lệ trả hoặc mức sảnh; hai trường hợp đó bộ soi so theo cách khác. Ván ép bài ở DEV do máy chủ giữ và được bỏ qua có chủ ý, nên không nằm trong số đo này.
 
 ## Phương án: máy chủ rút kết quả và giữ chip
 
@@ -201,7 +222,7 @@ Chỉ tới bước 7 mới thật sự hết sửa chip. Làm xong bước 1 đ
   - Xì Dách, Cao Thấp, Tài Xỉu Hai Nhịp, Thuyền, Liêng, Đảo Kho Báu: hàm chốt thoát ngay nếu ván đã `done` hoặc nút thuộc ván khác. Phỏm và năm trò trên (trừ Kho Báu, đã có sẵn) không chia ván mới đè lên ván dở.
   - Cao Thấp: hệ số tính theo lá đang nằm lúc bấm. Cao Thấp và Thuyền: chưa qua bước nào thì gọi thẳng nút lấy chip cũng không được.
   - Bầu Cua, Xóc Đĩa: trừ đúng số chip đang đặt lúc bấm, không theo số lúc vẽ nút.
-  - Năm trò bắn cá: chỉ tính trúng hoặc hoàn chip khi còn viên đang bay với đủ giá đó.
+  - Năm trò bắn cá: chỉ tính trúng hoặc hoàn chip khi còn viên đang bay với đủ giá đó. Từ 25/12, viên không trừ được chip (mức lẻ, sai) cũng không còn nằm lại trong mẻ để được hoàn hay trúng.
   - Liêng: chạm đúp Chia bài thì cú thứ hai không thành Theo gà.
 - **Các chốt này chỉ ngăn bấm nhầm và gọi thẳng hàm của trò. Chúng không ngăn người sửa mã trong trình duyệt.** Ở bản trình duyệt giữ chip, người đó vẫn xóa được `done`, tự gọi `settle` hoặc gõ thẳng `w.chip`. Chỉ máy chủ giữ chip mới chặn được.
 

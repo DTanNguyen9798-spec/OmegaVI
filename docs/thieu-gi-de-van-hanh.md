@@ -83,7 +83,7 @@ Hai bản phải tách hẳn: chip đã phát ở đường A không bao giờ �
 | Quay hình | Phố Đèn Lồng, Thị Trấn Bụi Đỏ, Mỏ Vàng Chuột Chũi, Rồng Biển Mây, Xưởng Kẹo Trái Cây, Đêm Trung Thu, Thần Tài 3x3, Kho Ngọc Cổ, Vườn Trái Ngọt | Trình duyệt |
 | Nhiều bước | Cao Thấp, Xì Dách, Poker Đổi Bài, Tài Xỉu Hai Nhịp, Thuyền Vượt Sóng, Leo Tháp, Đảo Kho Báu, Diều Gặp Gió | Trình duyệt. Có trò đọc trước được lá sắp rút hoặc chỗ có bẫy |
 | Đánh bài với máy | Tiến Lên, Tiến Lên Đếm Lá, Phỏm | Trình duyệt. Đọc được bài của ba máy |
-| Bắn cá | Mẻ Lưới Đầy, Sông Nước Miền Tây, Vực Sâu, Long Cung, Biển Băng | Trình duyệt |
+| Bắn cá | Mẻ Lưới Đầy, Sông Nước Miền Tây, Vực Sâu, Săn Thủy Quái, Long Cung, Biển Băng | Trình duyệt |
 
 Số ngẫu nhiên của ván chơi đã dùng loại mạnh (`rnd()` trong `app.js`, `crypto.randomInt` ở máy chủ), chia đều đúng cách. Vấn đề là **nơi** rút, không phải cách rút.
 

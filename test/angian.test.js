@@ -9,19 +9,10 @@ test('cong cu an gian co du moi tro cua kich ban va moi tro dang mo', () => {
   for (const id of [...Object.keys(KICHBAN), ...GAMES.filter(g => g.ready).map(g => g.id)]) assert.ok(NHOM.includes(id) && LUAT[id], id);
 });
 
-// Nhung cach nay phai bi chan. Cach con lot thi ghi o docs/chong-an-gian.md, khong canh o day de khi va xong khoi do bai
-const PHAI_CHAN = ['dev_khoa', 'gui_lai', 'hai_tab', 'dong_tab', 'bamdup', 'qua_chip', 'dat_nan', 'dat_lon'];
-for (const tro of NHOM.slice(1)) test(`an gian ${tro}: cac cach da chan van chan, chip khop phep tinh rieng, khong bao nham`, async () => {
-  const r = await thu(tro, { van: 40 });
-  assert.deepEqual(r.ds.filter(x => x.kq === 'LOI'), []);
-  for (const m of PHAI_CHAN) assert.equal(r.ds.find(x => x.ma === m).kq, 'CHAN', m);
-  assert.deepEqual(r.dungSai.dau, []); assert.deepEqual(r.dungSai.baoNham, []);
-  const cong = r.ds.find(x => x.ma === 'cong'); if (cong.kq === 'LOT') assert.ok(cong.thay.includes('chip_thua'), 'tu cong chip phai bi ghi lai');
-});
-
+// Tung tro: angian-tro-1, -2, -3.test.js (chia ba tep cho chay song song)
 test('DEV: ví khóa ở máy chủ, không còn cách nào trong nhóm máy chủ lọt', async () => {
   const r = await thu('maychu');
-  assert.ok(r.ds.length > 60); assert.deepEqual(r.ds.filter(x => x.kq !== 'CHAN'), []);
+  assert.ok(r.ds.length > 200); assert.deepEqual(r.ds.filter(x => x.kq !== 'CHAN'), []);
 });
 
 test('an gian may chu LIVE (chua doi): chi con cac lo da biet', async () => {

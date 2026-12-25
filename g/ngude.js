@@ -752,6 +752,34 @@ Cá kiếm vàng|Goldener Schwertfisch
 Tàu ngầm vàng|Goldenes U-Boot
 Thủy quái|Seeungeheuer
 Thủy quái vực sâu trỗi dậy!|Das Tiefseemonster erhebt sich!
+Săn Thủy Quái|Monsterjagd
+Cá quỷ răng|Fangzahnfisch
+Lươn điện|Zitteraal
+Cá mao quỷ|Dämonen-Feuerfisch
+Bọ giáp biển|Riesentrilobit
+Cá mập búa|Hammerhai
+Rùa gai|Stachelschildkröte
+Mực ma|Geisterkalmar
+Thằn lằn biển|Mosasaurier
+Cá giáp cổ|Panzerfisch
+Rắn biển ba đầu|Dreiköpfige Seeschlange
+Rắn biển ba đầu trồi lên!|Die dreiköpfige Seeschlange taucht auf!
+Nghĩa địa thủy quái.|Monsterfriedhof.
+Lao Săn|Jagdharpune
+Đại Bác|Große Kanone
+Pháo Xoay|Drehkanone
+Pháo Diệt Quái|Monstertöter
+Săn Thủy Quái dùng giàn pháo săn quái|Monsterjagd nutzt die Monsterjäger-Batterie
+bắn lao thép và đạn nổ|verschießt Stahlharpunen und Sprenggranaten
+bắn lao thép và đạn nổ.|verschießt Stahlharpunen und Sprenggranaten.
+kỹ năng Xích neo|Fähigkeiten: Ankerketten
+Xích neo|Ankerketten
+Bom chìm|Wasserbombe
+Mồi máu|Blutköder
+Giàn pháo săn quái|Monsterjäger-Batterie
+Kéo vùng nổ tới bầy quái rồi thả tay|Ziehe die Sprengzone auf die Monster und lass los
+thả bom chìm nổ trong một vòng rộng.|wirft Wasserbomben ab, die in einem weiten Kreis explodieren.
+thả mồi máu gọi thêm quái cỡ lớn|wirft Blutköder aus, die mehr große Monster anlocken
 Sân Long Cung.|Hof des Drachenpalasts.
 Đáy biển băng.|Grund des Eismeers.
 Khúc sông miền Tây.|Westliche Flussbiegung.

@@ -11,9 +11,9 @@ test('san choi: tran ca tang theo dien tich, ca thuc su len tran, boi vao tu ca 
     for (let i = 0; i < 7500; i++) { luStep(.02); for (const f of lu.fish) if (!f.doi && !da.has(f)) { da.add(f); const [a, b] = f.p, [c, d] = f.p.slice(6); huong[f.doc ? (d > b ? 2 : 3) : (c > a ? 0 : 1)]++; }
       if (i > 500) { dinh = Math.max(dinh, lu.fish.length); thay += lu.fish.filter(luSong).length; n++; } }
     return { tran, huong, dinh, thay: thay / n };`);
-  assert.deepEqual(r.tran, [40, 48, 56]);
+  assert.deepEqual(r.tran, [46, 56, 66]);
   assert.ok(r.huong.every(v => v > 30), 'du bon huong: ' + r.huong);
-  assert.ok(r.dinh <= 40 + 2 + 12, 'khong vuot tran (cong mot doi hinh): ' + r.dinh);
+  assert.ok(r.dinh <= 46 + 2 + 12, 'khong vuot tran (cong mot doi hinh): ' + r.dinh);
   assert.ok(r.thay > 17, 'so con tren man trung binh ' + r.thay);
 });
 
@@ -49,16 +49,16 @@ test('bang chon sung: di qua moi muc dan cua cac sanh, doi sanh khi can, khong d
 test('bang he so moi vung giu nguyen: lam dong ca chi doi so con moi dan', () => {
   const r = chay(`return Object.fromEntries(Object.keys(LU_VUNG).map(v => [v, luLoai(v).map(f => [f.m, luChet(f)])]));`);
   const he = { luoi: [2, 2, 3, 3, 5, 8, 12, 20, 30, 45, 70, 150] };
-  for (const v of ['luoi', 'longcung', 'bangcuc', 'mientay', 'vucsau']) {
+  for (const v of ['luoi', 'longcung', 'bangcuc', 'mientay', 'vucsau', 'sanquai']) {
     assert.deepEqual(r[v].map(x => x[0]).sort((a, b) => a - b), he[v] || [2, 3, 5, 8, 12, 20, 30, 45, 70, 150], v);
     for (const [m, p] of r[v]) assert.ok(Math.abs(p * m - 955000) < 1e-3, `${v} x${m}: ${p}`);
   }
 });
 
 test('ca rai deu ca be tu luc moi mo, tung con nhin ro: khong don thanh mot dai giua man', () => {
-  for (const v of ['luoi', 'longcung', 'bangcuc', 'mientay', 'vucsau']) {
+  for (const v of ['luoi', 'longcung', 'bangcuc', 'mientay', 'vucsau', 'sanquai']) {
     const r = chay(`luVg = '${v}'; luHud = luNut = luSay = () => {}; const cao = [0, 0, 0], che = [0, 0]; let so = 0;
-      for (let lan = 0; lan < 8; lan++) { Object.assign(lu, { loai: luLoai(), W: 1090, H: 475, s: 1.09, fish: [], bossIn: 99, doiIn: 99, doiBao: null, tha: 0, cap: 56 });
+      for (let lan = 0; lan < 8; lan++) { Object.assign(lu, { loai: luLoai(), W: 1090, H: 475, s: 1.09, fish: [], bossIn: 99, doiIn: 99, doiBao: null, tha: 0, cap: luTran(1090 * 475) });
         for (let i = 0; i < LU_LAP; i++) { lu.filling = true; lu.dau = i < LU_LAP * .6 ? [.08, 1] : [-.5, .05]; luStock(0); } lu.filling = false;
         for (let i = 0; i <= 540; i++) { luStep(1 / 60); if (i % 180 !== 30) continue;
           const ds = lu.fish.filter(f => f.x > 0 && f.x < lu.W && f.y > 0 && f.y < lu.H).map(f => luToi(f)[0]); so += ds.length / 24;
@@ -67,6 +67,14 @@ test('ca rai deu ca be tu luc moi mo, tung con nhin ro: khong don thanh mot dai 
       return { cao: cao.map(n => n / (cao[0] + cao[1] + cao[2])), che: che[1] / che[0], so };`);
     assert.ok(r.cao.every(c => c > .2 && c < .48), `${v} chieu cao ${r.cao}`);
     assert.ok(r.che < .22, `${v} so con chong sat nhau ${r.che}`);
-    assert.ok(r.so > 18, `${v} so con ${r.so}`);
+    assert.ok(v === 'sanquai' ? r.so > 9 && r.so < 24 : r.so > 18, `${v} so con ${r.so}`); // san quai: it con, con to
   }
+});
+
+test('sung nguoi choi giua day (co may hay khong), mot dan noi duoi tren cung mot duong boi', () => {
+  const r = chay(`const gx = [true, false].map(co => { lu.coMay = co; lu.may = null; luBan(); return luGun().x / lu.W; });
+    const dan = luDan(lu.loai[0], 0, 6); return { gx, duong: new Set(dan.map(f => JSON.stringify(f.p))).size, u: dan.map(f => f.u) };`);
+  assert.deepEqual(r.gx, [.5, .5]);
+  assert.equal(r.duong, 1);
+  assert.ok(r.u.every((u, i) => !i || u < r.u[i - 1]), 'con sau di sau con truoc: ' + r.u);
 });

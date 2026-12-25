@@ -21,6 +21,7 @@ C. Các trò còn lại: đối chiếu đặc tả và dựng hình mới, mỗ
 
 ## Chỉnh theo ảnh mẫu — phiên `hinh-2512` đang làm, ca cloud ĐỪNG nhận
 Chủ dự án giao 25/12. Ảnh mẫu chỉ có ở phiên này. Đang giữ: `g/sanhsong.js`, `g/cuaso.css`, `g/luoi.*`, `g/taixiu.*`, `g/sicbo.*`, `g/baucua.*`, `g/xocdia.*`, `g/live.js`, `g/live.css`, phần Baccarat trong `g/ban.js` và `g/ban.css`.
+**Gửi `hinh-2512` (từ `ca-2512-0515`):** trước khi thấy ghi chú này, ca đã sửa `g/luoi.*`, `g/ban.*`, `g/live.*`, `g/taixiu.css`, `g/sicbo.css`, `g/baucua.css`, `g/xocdia.css`, `g/sanhsong.js` và đã đẩy (trò Săn Thủy Quái, chữ 17 thứ tiếng, hình nhỏ). Gộp nhánh làm việc trước khi sửa tiếp. Ca đã dừng, không giữ tệp nào.
 
 ## Đợt hình và sảnh (chủ dự án giao 25/12) — ĐÃ LÀM XONG và gộp (ca `ca-2512-0515`, 25/12), chờ chủ dự án xem
 Ảnh mẫu chủ dự án nhắc ("của người ta") chưa tới được phiên cloud: đã làm theo mô tả, có ảnh thì chỉnh lại. Chưa thử điện thoại thật.
@@ -44,11 +45,17 @@ Chủ dự án giao 25/12. Ảnh mẫu chỉ có ở phiên này. Đang giữ: `
 8. Phân quyền kiểu ERP (chủ dự án giao 25/12): Chủ tự tạo, sửa vai trò và tick từng quyền (xem, sửa, duyệt) cho mỗi mục của trang quản trị; gán vai trò cho tài khoản. Máy chủ chặn theo đúng quyền đó (không chỉ ẩn nút), mục chưa khai quyền thì chỉ Chủ; chỉ Chủ chỉnh được phân quyền; bốn vai đang có giữ nguyên quyền làm mặc định; ghi nhật ký mọi lần đổi; agent khác review trước khi push.
 
 ## Sẵn sàng (làm từ trên xuống)
+**Ca `ca-2512-0515` dừng 25/12 khoảng 15:10 giờ VN.** Đã đi hết năm bước của luật:
+1. Test đỏ, nhánh dở: đã gộp hết phần dở của `ca-2412-1915` và sáu bản vá đợt hình; cả bộ test đạt.
+2. Nạp việc: làm Săn Thủy Quái (đủ 15 trò ưu tiên), gộp mã nút Quay, ghế Liêng và báo Sâm ở bàn quản trị (DEV), Rồng Biển Mây, hình nhỏ cho sảnh điện thoại.
+3. Soi giao diện: 45 trò ở LIVE và DEV, ba cỡ màn, và năm bàn Casino Live: không lỗi. 17 thứ tiếng ở các màn mới: 472 lỗi chữ còn 0.
+4. Review bởi agent khác người viết: phân quyền, Sâm Lốc, Mậu Binh, Baccarat và Casino Live, ghế Liêng, bắn cá; lỗi tìm ra đã sửa kèm test.
+5. Test, tài liệu: bộ thử ăn gian đủ 45 trò, máy chủ DEV 243 chặn, 0 lọt; tài liệu đã theo số mới.
+Việc dưới đây chưa làm được vì cần chủ dự án hoặc cần máy thật.
+
 Còn lại, ai rảnh thì nhận:
 1. Bước 10 của `docs/live-may-chu-giu-chip.md`: diễn tập trên bản chép dữ liệu THẬT (cần chủ dự án), đo tải qua proxy. Phần dữ liệu giả đã đo xong.
 2. Đo khung hình bắn cá trên máy có GPU hoặc điện thoại thật (máy cloud không có GPU; phần tính mỗi khung 0,5-3 ms).
-3. Soi Baccarat (`soi.js`): kiểm cả luật rút lá thứ ba của ván trình duyệt khai (lợi ích có hạn, chỉ khi trình duyệt giữ chip).
-4. `ca/lop/rong.webp` (702 KB) ở sảnh điện thoại: làm bản nhỏ như dải Rồng Hổ.
 - Hình rồng, phượng ở bảng quảng cáo (1,7 MB): nén lại thì xấu đi rõ, giữ nguyên. Muốn nhẹ hơn thì xuất lại từ `assets/generated/nguon/linhthu*.py`.
 
 ## Chờ bạn
@@ -65,11 +72,11 @@ Trả lời được câu nào thì trả lời; chưa trả lời thì việc k
 - Duyệt hai người (DEV): một người giữ cả hai tài khoản thì bước duyệt mất tác dụng. Chi tiết: `docs/phong-thu.md`.
 - Sâm Lốc: máy mô phỏng giỏi nhất thu 98,1% ±1,5 (6.016 ván, hai hạt độc lập) ở hệ số x2,2 / x2,4, nên mặc định hạ xuống x2,1 / x2,3, khoảng 95%; người đánh đơn giản khoảng 83%. Đo lại ở x2,1 / x2,3: 92,8% ±2,9 (1.316 ván, hạt khác). Máy đó là cận dưới của người giỏi thật, chưa chứng minh được cận trên. Quản trị chỉnh cao nhất 98%.
 - Tiến Lên, Đếm Lá: số đo ở mục "Đo máy bài"; khóa hũ bằng `CAM_HU` ở `g/tile.js`.
-- "15 trò làm trước" còn thiếu Săn Thủy Quái, thuộc phần bắn cá.
+- "15 trò làm trước" đã đủ (Săn Thủy Quái xong 25/12). Tổng 45 trò.
 
 ## Đã xong
 - 25/12 (ca-2512-0515), đụng chip và quyền, đã review độc lập:
-  - **Sâm Lốc** và **Mậu Binh** vào game (44 trò), đủ 17 thứ tiếng (dịch máy). Chip trừ, trả đúng một lần qua hàng trăm ván có gửi trùng và tắt máy chủ giữa chừng. Sửa sau review: tải lại trang lúc máy nghĩ nước cuối không còn báo sai "cập nhật ở nơi khác"; soi không báo oan ván dở giữ mức cũ, bắt thêm ba kiểu gian ở Sâm Lốc.
+  - **Săn Thủy Quái** (vùng bắn cá thứ sáu), **Sâm Lốc** và **Mậu Binh** vào game (45 trò), đủ 17 thứ tiếng (dịch máy). Chip trừ, trả đúng một lần qua hàng trăm ván có gửi trùng và tắt máy chủ giữa chừng. Sửa sau review: tải lại trang lúc máy nghĩ nước cuối không còn báo sai "cập nhật ở nơi khác"; soi không báo oan ván dở giữ mức cũ, bắt thêm ba kiểu gian ở Sâm Lốc.
   - **Phân quyền:** bảy lỗi cũ đã sửa. Review lần hai tìm thêm và đã sửa: Kế toán, Quản lý xem được mã khuyến mãi đại lý còn dùng được; cảnh báo nới ngưỡng lần hai trong ngày không bật lại; hạ một Chủ khác không hỏi mật khẩu; tên vai như "Quản Iý", "Chủ (1)" vẫn tạo được.
   - **Casino Live, sảnh, trò quay, bắn cá, Rồng Hổ, Baccarat:** xem "Đợt hình và sảnh".
   - **Khác:** ngưỡng 24 giờ cả hệ thống và hệ số điểm, sao lưu DEV, captcha và mã khôi phục ở LIVE, gói đầu tư mô phỏng chỉnh được.

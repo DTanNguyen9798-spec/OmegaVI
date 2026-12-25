@@ -93,7 +93,7 @@ const LUAT = {
   taixiu: [2, TRAN, [0, 2]], baucua: [4], xidach: [4, TRAN, [0, 1, 1.9, 2.5, 3, 4]], caothap: [MAT, TRAN], baicao: [3, TRAN, [0, 1, 1.9, 3]], lieng: [3.8, TRAN], maubinh: [2.1, TRAN, [0, .6, 1.2, 2.1]], vongquay: [8, TRAN, [0, .5, 1, 1.5, 2, 3, 8]], loto: [100, TRAN, [0, 1, 2, 4, 9, 25, 100]], duathu: [20], pokerdoi: [800, TRAN, [0, 1, 2, 3, 4, 5, 7, 25, 50, 800]], xocdia: [15], leothap: [6298.56, TRAN, LT_HE], caothe: [100, TRAN, [0, ...CT_HE]],
   samloc: smLuat(SM_HE), demla: [3.85, TRAN], tienlen: [3.8, TRAN, [0, 3.8]], phom: [3.8, TRAN, [0, 3.8]], poker: [1000, TRAN, [0, 2, 6, 9, 15, 25, 45, 150, 400, 1000]],
   denlong: [48050, TRAN], caoboi: [MAT * 10, TRAN], movang: [1975, TRAN], rongbien: [9300, TRAN], xuongkeo: [8400, TRAN], trungthu: [MAT, TRAN], vuontrai: [MAT, TRAN],
-  thantai: [500, TRAN], khongoc: [2500, TRAN], ruong: [100, TRAN], luoi: [150], longcung: [150], bangcuc: [150], mientay: [150], vucsau: [150], dieu: [1000, TRAN],
+  thantai: [500, TRAN], khongoc: [2500, TRAN], ruong: [100, TRAN], luoi: [150], longcung: [150], bangcuc: [150], mientay: [150], vucsau: [150], sanquai: [150], dieu: [1000, TRAN],
   thabi: [29, TRAN, [.1, .3, .6, .7, .9, 1.1, 1.3, 1.4, 2, 2.8, 4, 5, 13, 29]], hainhip: [5.82, TRAN * 2], thuyen: [159, TRAN], khobau: [3138010, TRAN],
   roulette: [36], baccarat: [26], longho: [13], sicbo: [210], keno: [10000, TRAN],
 };
@@ -155,15 +155,26 @@ const RL_DO = new Set([1, 3, 5, 7, 9, 12, 14, 16, 18, 19, 21, 23, 25, 27, 30, 32
 // Cua phu Baccarat: tong nhan lai tren 100 chip theo la hai ben (0 la thua), viet rieng voi g/ban.js de doi chieu
 const doi = h => h[0][0] === h[1][0], hao = h => doi(h) && h[0][1] === h[1][1], soLa = ([p, b]) => p.length + b.length;
 const BC_PHU = { pp: ([p]) => doi(p) ? 1200 : 0, bp: ([, b]) => doi(b) ? 1200 : 0, ep: ([p, b]) => doi(p) || doi(b) ? 600 : 0, pf: ([p, b]) => hao(p) || hao(b) ? 2600 : 0, tai: l => soLa(l) > 4 ? 154 : 0, xiu: l => soLa(l) === 4 ? 250 : 0 };
+// Hai ben cua mot van Baccarat ([Con, Cai]) co rut dung luat khong, viet rieng voi g/ban.js. '' la dung.
+// Hai la dau co ben 8, 9 diem thi dung; Con rut khi 0-5; Con dung thi Cai rut khi 0-5, Con rut thi Cai nhin la thu ba cua Con
+const bcDiem = h => tong(h.map(([r]) => r === 14 ? 1 : r >= 10 ? 0 : r)) % 10;
+const bcKq = la => { const [x, y] = la.map(bcDiem); return x > y ? 'p' : y > x ? 'b' : 't'; };
+const bcLaDung = la => Array.isArray(la) && la.length === 2 && la.every(h => Array.isArray(h) && (h.length === 2 || h.length === 3) && h.every(c => Array.isArray(c) && c.length === 2 && Number.isInteger(c[0]) && c[0] >= 2 && c[0] <= 14 && Number.isInteger(c[1]) && c[1] >= 0 && c[1] <= 3));
+const BC_CAI = ['0123456789', '0123456789', '0123456789', '012345679', '234567', '4567', '67', '']; // diem Cai 0..7: rut khi la thu ba cua Con co diem nay
+function bcSai(la) {
+  if (!bcLaDung(la)) return 'lá hai bên không hợp lệ';
+  const [p, b] = la, x = bcDiem(p.slice(0, 2)), y = bcDiem(b.slice(0, 2)), du = x > 7 || y > 7, con = !du && x < 6;
+  if (con !== (p.length === 3)) return `Con ${x} điểm, Cái ${y} điểm ở hai lá đầu mà Con ${con ? 'không rút' : 'rút'} lá thứ ba`;
+  const cai = !du && (con ? BC_CAI[y].includes(bcDiem([p[2]])) : y < 6);
+  return cai === (b.length === 3) ? '' : `Cái ${y} điểm${con ? `, lá thứ ba của Con ${bcDiem([p[2]])} điểm,` : ''} mà ${cai ? 'không rút' : 'rút'} lá thứ ba`;
+}
 const BAN = {
   longho: { cua: k => ['d', 't', 'h'].includes(k), tra: ({ d = 0, t = 0, h = 0 }, k) => ({ d: d * 2, t: t * 2, h: h * 13 + Math.floor(d / 2) + Math.floor(t / 2) })[k] },
   // la: la hai ben cua van gan nhat ([Con, Cai]), chi can khi co dat cua phu; phai ra dung ket qua ghi o bang cau
   baccarat: { cua: k => ['p', 'b', 't'].includes(k) || Object.hasOwn(BC_PHU, k), tra({ p = 0, b = 0, t = 0, ...phu }, k, la) {
     const chinh = { p: p * 2, b: b + Math.floor(b * 19 / 20), t: t * 9 + p + b }[k];
     if (chinh === undefined || !Object.keys(phu).length) return chinh;
-    if (!Array.isArray(la) || la.length !== 2 || !la.every(h => Array.isArray(h) && (h.length === 2 || h.length === 3) && h.every(c => Array.isArray(c) && c.length === 2 && Number.isInteger(c[0]) && c[0] >= 2 && c[0] <= 14 && Number.isInteger(c[1]) && c[1] >= 0 && c[1] <= 3))) return undefined;
-    const diem = h => h.reduce((s, [r]) => s + (r === 14 ? 1 : r >= 10 ? 0 : r), 0) % 10, [x, y] = la.map(diem);
-    if (k !== (x > y ? 'p' : y > x ? 'b' : 't')) return undefined;
+    if (!bcLaDung(la) || k !== bcKq(la)) return undefined;
     return chinh + tong(Object.entries(phu).map(([c, v]) => Math.floor(v * BC_PHU[c](la) / 100)));
   } },
   roulette: { cua: k => Object.hasOwn(RL, k) || /^n([0-9]|[12][0-9]|3[0-6])$/.test(k), tra: (o, n) => Number.isInteger(n) && n >= 0 && n <= 36 ? tong(Object.entries(o).map(([k, v]) => v * (Object.hasOwn(RL, k) ? RL[k](n) : k === 'n' + n ? 36 : 0))) : undefined },
@@ -215,6 +226,8 @@ const TU = {
   hainhip: g => g.bets.some(b => b.m > 5.82) ? 'hệ số cao hơn bảng' : '',
   leothap: g => g.n > 8 || g.n !== g.h.length - (g.fell ? 1 : 0) || g.h.slice(0, g.n).some(x => x.b.includes(x.c)) ? 'số tầng đã qua không khớp các ô đã chọn' : '',
   thuyen: g => g.n > 10 ? 'quá 10 sóng' : '',
+  // Van chi dat cua chinh cung ghi la. Tab mo tu ban cu khong biet ghi la: thieu la, hay la cua van truoc con nguyen, thi bo qua (dat cua phu ma thieu la thi BAN.baccarat.tra van bat)
+  baccarat: (g, a) => g.la === undefined || bang(g.la, a?.la) ? '' : bcSai(g.la) || (g.hist.at(-1) !== bcKq(g.la) ? 'lá hai bên không ra kết quả ghi ở bảng cầu' : ''),
   caothe: g => { const n = CT_HE.map((_, i) => g.o.filter(x => x === i).length); return g.o.length !== 9 || tong(n) !== 9 || n.some(x => x > 3) || n.filter(x => x === 3).length > 1 ? 'thẻ xếp sai luật' : ''; },
 };
 
@@ -353,4 +366,4 @@ function giu(cu, moi, { now = Date.now(), thay = now } = {}) {
   if (moi.locked !== cu.locked) { ra.push({ ma: 'diem', nd: `Điểm khóa đổi từ ${vi(cu.locked)} thành ${vi(moi.locked)}: máy chủ giữ số cũ`, chip: 0 }); moi.locked = cu.locked; }
   return ra;
 }
-module.exports = { soi, giu, LUAT, hopCuoc, lgSo, BAN };
+module.exports = { soi, giu, LUAT, hopCuoc, lgSo, BAN, bcSai };

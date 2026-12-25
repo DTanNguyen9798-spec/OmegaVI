@@ -752,6 +752,34 @@ Cá kiếm vàng|Piská spada di oro
 Tàu ngầm vàng|Submarino di oro
 Thủy quái|Monster di laman
 Thủy quái vực sâu trỗi dậy!|E monster di laman hundu ta lanta!
+Săn Thủy Quái|Yag di Monster
+Cá quỷ răng|Piská djente largu
+Lươn điện|Palu eléktriko
+Cá mao quỷ|Piská leon demoño
+Bọ giáp biển|Trilobit gigante
+Cá mập búa|Tribon martín
+Rùa gai|Turtuga ku sumpiña
+Mực ma|Inktvis fantasma
+Thằn lằn biển|Lagadishi di laman
+Cá giáp cổ|Piská armá antiguo
+Rắn biển ba đầu|Kolebra di laman ku tres kabes
+Rắn biển ba đầu trồi lên!|E kolebra di laman ku tres kabes ta subi!
+Nghĩa địa thủy quái.|Santana di monster.
+Lao Săn|Harpun di Yag
+Đại Bác|Kañon Grandi
+Pháo Xoay|Kañon Rotativo
+Pháo Diệt Quái|Kañon Mata Monster
+Săn Thủy Quái dùng giàn pháo săn quái|Yag di Monster ta usa e bateria di yag monster
+bắn lao thép và đạn nổ|ta tira harpun di staal i bala eksplosivo
+bắn lao thép và đạn nổ.|ta tira harpun di staal i bala eksplosivo.
+kỹ năng Xích neo|abilidat: Kadena di anker
+Xích neo|Kadena di anker
+Bom chìm|Bom di profundidat
+Mồi máu|Aas di sanger
+Giàn pháo săn quái|Bateria di yag monster
+Kéo vùng nổ tới bầy quái rồi thả tay|Lastra e zona di eksploshon riba e monsternan i laga lòs
+thả bom chìm nổ trong một vòng rộng.|ta tira bom di profundidat ku ta eksplotá den un sirkulo hanchu.
+thả mồi máu gọi thêm quái cỡ lớn|ta tira aas di sanger pa yama mas monster grandi
 Sân Long Cung.|Kurá di Palasio di Draak.
 Đáy biển băng.|Fondo di laman frisá.
 Khúc sông miền Tây.|Bòkt di riu di wèst.

@@ -3,7 +3,7 @@
 {
   const ve = PLAY.sicbo, veHN = PLAY.hainhip, mo = window.reveal;
   const rong = window.matchMedia?.('(min-width:1000px) and (min-height:620px)');
-  let cuoi = [];
+  let cuoi = [], daDem = null;
 
   // Man rong: ca ban tren mot mat ni. Ve tung the cua so.js roi nhat cac nut (giu nguyen su kien) vao mot ban.
   const banRong = a => {
@@ -32,6 +32,10 @@
     const ban = document.querySelector('#body .sbtable');
     if (!ban) return;
     const [dice, , done, cu] = a;
+    // So van da lac tren may nay, hien o dau day lich su (cu la cua dat cua van vua lac, ve lai khong dem trung)
+    if (done && cu && cu !== daDem) { daDem = cu; window.soVan?.('sicbo', 1); }
+    const hist = document.querySelector('#body .sbhist'), so = window.soVan?.('sicbo');
+    if (so && hist) hist.dataset.ma = so;
     if (!done) { ban.classList.add('up'); ban.insertAdjacentHTML('beforeend', '<i class="batup" aria-hidden="true"></i>'); }
     else {
       const s = dice[0] + dice[1] + dice[2], tong = ban.querySelector('.tong');

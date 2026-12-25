@@ -1,6 +1,6 @@
 # Trò còn thiếu và thứ tự làm
 
-Đang có 44 trò (`config.js`). Trong 15 trò ở bảng cuối, còn thiếu một: Săn Thủy Quái. Danh sách dưới dựa vào repo và hiểu biết chung, chưa đối chiếu từng trò trên trang tham khảo.
+Đang có 45 trò (`config.js`), đủ cả 15 trò ở bảng cuối. Danh sách dưới dựa vào repo và hiểu biết chung, chưa đối chiếu từng trò trên trang tham khảo.
 
 Trang có "cả trăm trò" thường đếm nhiều trò quay và bắn cá chỉ khác chủ đề, do nhiều hãng cung cấp. OmegaVI nên làm ít bộ máy, mỗi bộ máy vài chủ đề.
 
@@ -42,7 +42,7 @@ Bảng này theo hiểu biết chung; trước khi đặt tên trò mới nên t
 
 | # | Trò (tên tạm) | Nhóm | Độ khó | Tái dùng |
 |---|---|---|---|---|
-| 1 | Săn Thủy Quái: cá to, trùm, nâng cấp súng | Bắn cá | Vừa | `g/luoi.js/.css` (`LU_FISH`, `luCannon`, `LU_BETS`) |
+| 1 | **(Xong)** Săn Thủy Quái: cá to, trùm, nâng cấp súng | Bắn cá | Vừa | `g/luoi.js/.css` (`LU_FISH`, `luCannon`, `LU_BETS`) |
 | 2 | **(Xong)** Thần Tài 3x3 | Quay hình | Dễ | `PLAY.ruong` trong `mini.js` |
 | 3 | **(Xong)** Vườn Trái Ngọt (nổ dây) | Quay hình | Vừa | `g/slot.js` (`SL_TT`, `slTtRound`, `slDrop`) |
 | 4 | **(Xong)** Kho Ngọc Cổ (5x3) | Quay hình | Dễ | `g/slot.js` (`SL_DL`, `slDlRound`) |
@@ -58,7 +58,7 @@ Bảng này theo hiểu biết chung; trước khi đặt tên trò mới nên t
 | 14 | **(Xong)** Cào Thẻ | Arcade | Dễ | `games.js` (`pay`, `settle`); phần cào làm mới bằng canvas |
 | 15 | **(Xong)** Đua Thú ảo | Arcade | Vừa | cửa đặt từ `g/ban.js`; đường đua làm mới |
 
-Đã xong 14 trò. Còn Săn Thủy Quái (1). Tổng hiện nay: 44 trò.
+Đã xong cả 15 trò. Tổng hiện nay: 45 trò.
 
 ## Mỗi trò mới phải đụng
 - Thêm vào `GAMES` (`config.js`), ảnh ô trò (`ART`), `index.html` nếu có file mới, âm thanh `g/audio.js`, chữ tiếng Anh `g/en.js`.
