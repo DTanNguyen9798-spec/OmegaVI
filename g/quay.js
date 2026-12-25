@@ -221,14 +221,11 @@ function qyCount(to, ms) {
 }
 const qySetWin = n => { clearInterval(qyCountT); qyCount.v = n; $('qyWin').textContent = fmt(n); };
 
-function qyControls() {
-  qyEls('#body [data-stake]').forEach(b => { b.disabled = qyBusy || qyAuto > 0; b.setAttribute('aria-pressed', +b.dataset.stake === stake); });
-  $('act').disabled = qyBusy || qyAuto > 0;
-  $('qyFast').setAttribute('aria-pressed', qyFast);
-  $('qyAuto').textContent = qyAuto ? `Dừng (${qyAuto})` : 'Tự quay';
-  $('qyAuto').setAttribute('aria-pressed', qyAuto > 0);
-  tqCauChay(!qyBusy && !qyAuto);
-}
+const qyMay = {
+  p: 'qy', get tok() { return qyTok; }, get ban() { return qyBusy; }, get nhanh() { return qyFast; }, set nhanh(x) { qyFast = x; }, get auto() { return qyAuto; }, set auto(x) { qyAuto = x; }, get dau() { return qyDau; }, set dau(x) { qyDau = x; },
+  ve: () => qyControls(), bao: t => qyMsg(t), cho: ms => qyWait(ms), quay: () => qySpin(),
+};
+function qyControls() { tqNutVe(qyMay); tqCauChay(!qyBusy && !qyAuto); }
 function qyStop() {
   qyTok++; qyBusy = false; qyAuto = 0; qyLuot = false; qyCho.clear(); tqCauDung();
   qyTimers.forEach(t => { clearTimeout(t); clearInterval(t); }); qyTimers = [];
@@ -250,8 +247,7 @@ function qyOpen(id) {
       <div class="qy-frame"><div class="qy-grid">${Array.from({ length: g.cols }, (_, c) => `<div class="qy-col" id="qy-col${c}">${Array.from({ length: g.rows }, (_, r) => `<div class="qy-c" id="qy-${c}-${r}"></div>`).join('')}</div>`).join('')}</div>
       <svg class="qy-lines" id="qyLines" viewBox="0 0 500 300" preserveAspectRatio="none" aria-hidden="true"></svg></div></div>
     <p class="msg" id="qyMsg" aria-live="polite">${g.start}</p>${chipsRow()}
-    <div class="qy-btns"><button class="go alt" id="qyFast">Quay nhanh</button><button class="go qy-spin" id="act">Quay</button><button class="go alt" id="qyAuto">Tự quay</button></div>
-    <div class="tq" id="qyTq" popover="manual" role="group" aria-label="Tự quay" hidden></div><p class="tq-tinh" id="qyTinh"></p>${tqCauVe(g.cau)}
+    ${tqNut('qy')}<p class="tq-tinh" id="qyTinh"></p>${tqCauVe(g.cau)}
     <details class="qy-help"><summary>Bảng trả thưởng và luật</summary><div id="qyPay"></div></details></div>`;
   qyPaint(qyLast[id]); qyCount.v = 0;
   // Muc dat khong chia het cho 10 thi co chip le (tile.js da tu ghi cau nay khi quan tri doi ti le)
@@ -259,15 +255,7 @@ function qyOpen(id) {
   const bang = () => { $('qyPay').innerHTML = QY[id].paytable() + le() + qyRule(`Tổng trả về lý thuyết ${g.rtp}%.`, 'Mỗi ô bốc ngẫu nhiên độc lập.'); };
   bang();
   onStake(() => { tqDong($('qyTq')); qyControls(); bang(); }); // bang Tu quay ghi muc lo theo muc dat cu nen phai dong
-  $('act').onclick = () => { if (!qyBusy) qySpin(); };
-  $('qyFast').onclick = () => { qyFast = !qyFast; qyControls(); };
-  $('qyAuto').onclick = () => {
-    if (qyAuto) { qyAuto = 0; return qyControls(); }
-    tqMo($('qyTq'), id !== 'xuongkeo', () => {
-      qyAuto = tq.n; qyDau = w.chip;
-      if (qyBusy) qyControls(); else qySpin();
-    });
-  };
+  tqNutGan(qyMay, id !== 'xuongkeo');
   // Cham vao khung khi dang quay: hien ket qua ngay. Chip da chot tu truoc nen chi bo phan dien
   $('qyBoard').onclick = () => { if (!qyBusy || qyLuot) return; qyLuot = true; [...qyCho].forEach(f => f()); };
   qyControls(); qyThu();
@@ -304,15 +292,7 @@ async function qyDienVan(id, res, bet, tok) {
   if (net >= bet * 8) { await qyBig(res.total, bet, tok); if (tok !== qyTok) return; }
   else celebrate(net, bet);
   qyBusy = false;
-  if (qyAuto && w.chip < stake) { qyAuto = 0; qyMsg(need); }
-  const ly = qyAuto ? tqDung({ bet, net, bonus: res.free > 0 || res.steps.some(s => s.kind), chip: w.chip, dau: qyDau }) : '';
-  if (ly) { qyAuto = 0; $('qyMsg').insertAdjacentHTML('beforeend', ` <span>${ly}</span>`); }
-  qyControls();
-  if (qyAuto) {
-    await qyWait(still() ? 900 : net > 0 ? 1500 : 650);
-    await tqCho(() => tok === qyTok && qyAuto && !qyBusy, qyWait, qyMsg);
-    if (tok === qyTok && qyAuto && !qyBusy) qySpin();
-  }
+  return tqTiep(qyMay, { bet, net, bonus: res.free > 0 || res.steps.some(s => s.kind), tok });
 }
 const qyThu = () => { if (typeof thuChay === 'function') thuChay(); }; // g/thu.js: rong dong
 const qyVui = on => qyEls('.qy-nv').forEach(e => e.classList.toggle('vui', on));
