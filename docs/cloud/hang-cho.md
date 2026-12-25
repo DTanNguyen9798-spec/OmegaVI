@@ -30,7 +30,14 @@ C. Các trò còn lại: đối chiếu đặc tả và dựng hình mới, mỗ
 - E. Trò đặt cửa: ô sảnh và trong bàn hiện tổng cược, số người mỗi cửa tự nhảy; thông báo nổ hũ. Số mô phỏng chỉ ở bản DEV (`dev/`), bản LIVE chỉ hiện số thật hoặc ẩn (theo luật "LIVE bỏ mọi thứ gian lận" chủ dự án chốt 24/12).
 
 ## Chủ dự án quyết ngày 25/12 (làm TRƯỚC mục "Sẵn sàng"; việc đụng chip, quyền phải có agent khác review)
-**Ca `ca-2412-1915` đang làm việc 1, 2, 4, 8 (việc 3 xong, chờ đẩy). Phiên khác đừng làm trùng.** Đã DỪNG vẽ nhân vật ba trò quay theo yêu cầu mới, trả lại các tệp hình, `g/quay.*`, `g/sanhsong.js` cho phiên `hinh-2512`. Tệp đang giữ: `phongthu.js`, `phanquyen.js`, `admin*.js`, `dautu.js`, `gioithieu.js`, `qt-dautu.*`, `captcha.js`, `makhoiphuc.js`, `g/samloc.*`, `g/tienlen.*`, `g/maubinh.*`; `g/tile.js`, `choi.js`, `config.js` chỉ thêm dòng cho hai trò mới Sâm Lốc, Mậu Binh. Cũng đang có: captcha và mã khôi phục cho bản thật (chờ review), trò Mậu Binh (đang đo).
+**Ca `ca-2412-1915` TẠM DỪNG 25/12 khoảng 09:45 giờ VN theo yêu cầu chủ dự án; không còn giữ tệp nào.** Phần dở ở nhánh `claude/elegant-edison-c1wcy9`, CHƯA gộp vào nhánh làm việc hay `main`:
+- Tới commit `9715f0e`: sao lưu DEV (việc 3), captcha và mã khôi phục cho bản thật, gói đầu tư và hoa hồng (việc 2), phân quyền (việc 8). Captcha, mã khôi phục và đầu tư đã review, đã sửa, nhưng các bản sửa chưa review lại. Phân quyền đã review, CÒN 7 lỗi chưa sửa xong. Test cả bộ ở `df91fa5` chỉ đỏ một bài, bài đó đã đạt ở `9715f0e`; chưa chạy lại cả bộ ở `9715f0e`.
+- Commit cuối `7680110` là phần dở, chưa test đủ, chưa review: Sâm Lốc (việc 1), sửa 7 lỗi phân quyền, ngưỡng duyệt và hệ số điểm (việc 4), dịch chữ trang đầu tư.
+  - Sâm Lốc: đã chơi thử được ở LIVE và DEV. Bản dở đặt về nhất x2,2, thua được hoàn 10% mỗi lá đã ra; theo số trong `g/samloc.js` người giỏi nhất thu khoảng 96%, chưa có khoảng tin cậy chốt. Phải đo lại bằng `test/samloc-do.js` trước khi gộp.
+  - 7 lỗi phân quyền: (1) LIVE: sửa sự kiện, món đổi thưởng không tính vào hạn mức chip của người không phải Chủ; (2) nhật ký để lộ mã quà và việc của mục chỉ Chủ; (3) DEV: người xin không rút lại được lệnh của mình; (4) cảnh báo đổi quyền đã xem thì không bật lại khi có thay đổi mới; (5) nâng người khác lên Chủ không hỏi lại mật khẩu; (6) hiện mục mà vai không mở được trọn; (7) tên vai nhìn giống "Chủ" vẫn tạo được.
+- Mậu Binh (trò mới): bản vá `docs/dang-do/maubinh.patch` trong nhánh đó, áp lên commit `8019059`. Hai phép đo độc lập: người xếp giỏi nhất thu khoảng 96,9%, cận trên khoảng 97%. Đã review và sửa 3 lỗi; còn thiếu bản dịch, chưa chạy cả bộ test sau khi sửa.
+- Việc 5 (nhân vật ba trò quay) đã dừng theo yêu cầu mới, không có gì trong nhánh.
+
 1. Sâm Lốc: đưa vào game, không bỏ. Mức thưởng chỉnh được trên trang quản trị; mức mặc định hạ cho đến khi đo người chơi giỏi thu dưới 100%.
 2. Đầu tư mô phỏng và hoa hồng nhiều tầng: làm tiếp. Giá trị và lãi từng gói chỉnh trên trang quản trị, mục này chỉ Chủ thấy (máy chủ cũng chỉ cho Chủ). CHỈ chip chơi: không nối với nạp, rút hay tiền thật.
 3. Sao lưu: bản DEV cũng có sao lưu tự động. Bản thật: thử trên bản chép dữ liệu, ổn mới bật.
