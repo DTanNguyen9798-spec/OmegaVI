@@ -30,9 +30,9 @@ test('DEV: số điện thoại phải đăng nhập, chỉ trả số đã che,
   assert.deepEqual((await goi('POST', 'sdt', { so: '+84 912 345 678', xacminh: true })).json, { sdt: '091****678', xacminh: false });
   assert.equal(chuanSo('0912.345.678'), '0912345678');
 });
-test('LIVE chưa có captcha và số điện thoại', async t => {
+test('LIVE không có số điện thoại; captcha tắt thì không bao giờ hỏi', async t => {
   const { goi } = await mo(t, create);
-  assert.equal((await goi('GET', 'captcha')).status, 404); assert.equal((await goi('GET', 'sdt')).status, 404);
+  assert.deepEqual((await goi('GET', 'captcha')).json, { tat: true }); assert.equal((await goi('GET', 'sdt')).status, 404);
   assert.equal((await goi('POST', 'register', { name: 'nguoi_1', pass: PASS })).status, 200);
 });
 
@@ -54,7 +54,54 @@ test('LIVE giữ nguyên cách đăng ký: tên trùng vẫn báo 409, không c�
   for (let i = 0; i < 20; i++) assert.equal((await goi('POST', 'register', { name: 'nan_nhan', pass: PASS })).status, 409);
 });
 
-test('form đăng ký: DEV nói có mã khôi phục, LIVE vẫn nói chưa có cách lấy lại', () => {
+test('form đăng ký: nói có mã khôi phục, không còn câu chưa có cách lấy lại; form đăng nhập có đường tới Quên mật khẩu', () => {
   const d = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'g/net.js'), 'utf8');
-  assert.match(d, /\$\{DEV \? 'Tạo xong sẽ hiện mã khôi phục một lần[^']*' : 'Hãy nhớ mật khẩu: chưa có cách lấy lại\.'\}/);
+  assert.match(d, /Tạo xong sẽ hiện mã khôi phục đúng một lần/); assert.doesNotMatch(d, /chưa có cách lấy lại\./); assert.match(d, /class="quen">Quên mật khẩu</);
+});
+
+// ---- LIVE: captcha chi hoi khi can ----
+const http = require('node:http');
+// Goi tu dia chi 127.0.0.x khac nhau de gia lam nhieu mang
+async function live(t, limits, o) {
+  const { app } = await mo(t, x => create({ ...x, captcha: true, limits: { register: 100, ...limits }, ...o })), goc = `http://127.0.0.1:${app.server.address().port}`;
+  const goi = (so, method, p, b) => new Promise((ok, loi) => { const r = http.request(`${goc}/api/${p}`, { method, localAddress: `127.0.0.${so}`, headers: { origin: goc, 'content-type': 'application/json' } }, x => { let s = ''; x.on('data', d => s += d); x.on('end', () => ok({ status: x.statusCode, json: JSON.parse(s) })); }); r.on('error', loi); r.end(b && JSON.stringify(b)); });
+  const dk = (so, name, them) => goi(so, 'POST', 'register', { name, pass: PASS, ...them }), hinh = async so => { const h = (await goi(so, 'GET', 'captcha')).json; return { captcha: h.id, ma: app.maCaptcha(h.id) }; };
+  return { app, goi, dk, hinh };
+}
+test('LIVE: ba tài khoản đầu của một mạng không bị hỏi, từ tài khoản thứ tư phải đúng captcha; mạng khác không bị ảnh hưởng', async t => {
+  const { goi, dk, hinh } = await live(t);
+  for (let i = 0; i < 3; i++) { assert.deepEqual((await goi(2, 'GET', 'captcha')).json, { tat: true }); assert.equal((await dk(2, `nha_a_${i}`)).status, 200); }
+  const r = await dk(2, 'nha_a_3'); assert.deepEqual([r.status, r.json.captcha], [400, true]);
+  // Can captcha thi khong noi ten nao da co
+  assert.deepEqual((await dk(2, 'nha_a_0')).json, r.json);
+  assert.equal((await dk(3, 'nha_b_0')).status, 200); assert.deepEqual((await goi(3, 'GET', 'captcha')).json, { tat: true });
+  const a = await hinh(2); assert.equal((await dk(2, 'nha_a_3', { ...a, ma: '00000' })).status, 400); assert.equal((await dk(2, 'nha_a_3', a)).status, 400, 'gõ sai thì mã đó bỏ');
+  const b = await hinh(2); assert.equal((await dk(2, 'nha_a_3', b)).status, 200); assert.equal((await dk(2, 'nha_a_4', b)).status, 400, 'mỗi mã một lần');
+  for (const x of [{ captcha: ['x'] }, { captcha: 1, ma: 2 }, { captcha: 'khong-co', ma: null }]) assert.equal((await dk(2, 'nha_a_4', x)).json.captcha, true);
+});
+test('LIVE: gửi song song không lọt quá ngưỡng; đăng ký hỏng không bị tính', async t => {
+  const { app, dk } = await live(t);
+  await dk(9, 'da_co'); for (let i = 0; i < 6; i++) assert.equal((await dk(2, 'da_co')).status, 409);
+  const r = await Promise.all(Array.from({ length: 12 }, (_, i) => dk(2, `ao_${i}`)));
+  assert.equal(r.filter(x => x.status === 200).length, 3); assert.equal(r.filter(x => x.json.captcha).length, 9);
+  assert.equal(app.q("SELECT COUNT(*) n FROM players WHERE key LIKE 'ao%'").get().n, 3);
+});
+test('LIVE: cả máy chủ bị đăng ký dồn dập từ nhiều mạng thì mọi mạng đều phải qua captcha, có cảnh báo', async t => {
+  const { app, dk, hinh } = await live(t, { capChung: 5 });
+  const r = await Promise.all(Array.from({ length: 8 }, (_, i) => dk(10 + i, `bay_${i}`)));
+  assert.equal(r.filter(x => x.status === 200).length, 5); assert.equal((await dk(50, 'nguoi_moi')).json.captcha, true);
+  assert.equal((await dk(50, 'nguoi_moi', await hinh(50))).status, 200);
+  assert.match(app.q("SELECT nd FROM canh_bao WHERE khoa LIKE '%dang_ky:don'").get().nd, /5 tài khoản mới trong 10 phút/);
+});
+test('LIVE: không nhìn được hình thì đợi thay cho gõ mã; phải đợi đủ, đúng mạng, một lần, có hạn mức', async t => {
+  const { goi, dk } = await live(t, { capMang: 1, capCho: 400, capDoi: 3 });
+  assert.deepEqual((await goi(2, 'POST', 'captcha/doi', {})).json, { tat: true }); assert.equal((await dk(2, 'a_1')).status, 200); assert.equal((await dk(3, 'b_1')).status, 200);
+  const x = (await goi(2, 'POST', 'captcha/doi', {})).json; assert.equal(typeof x.giay, 'number');
+  const som = await dk(2, 'a_2', { captcha: x.id }); assert.deepEqual([som.status, som.json.captcha, som.json.doi], [400, true, true]);
+  await new Promise(r => setTimeout(r, 450));
+  assert.equal((await dk(3, 'b_2', { captcha: x.id })).status, 400, 'mạng khác không dùng được');
+  assert.equal((await dk(2, 'a_1', { captcha: x.id })).status, 409); // ten da co thi khong mat luot doi
+  const s = await Promise.all(['a_2', 'a_3', 'a_4'].map(n => dk(2, n, { captcha: x.id }))); assert.equal(s.filter(r => r.status === 200).length, 1, 'gửi song song chỉ được một');
+  for (let i = 0; i < 2; i++) assert.equal((await goi(2, 'POST', 'captcha/doi', {})).status, 200);
+  const het = await goi(2, 'POST', 'captcha/doi', {}); assert.equal(het.status, 429); assert.match(het.json.error, /liên hệ/);
 });

@@ -52,6 +52,9 @@ Vài trò mới ở sảnh:
 - **Lỗi trang** (chỉ vai Chủ): lỗi trên máy người chơi, lỗi giống nhau gộp một dòng kèm số lần. Không ghi tên, ví hay địa chỉ mạng; 30 ngày không gặp lại thì tự xóa. Có người báo trò bị đứng thì xem ở đây trước.
 - **Bảo vệ:** xác thực hai lớp, đổi mật khẩu, vai trò từng quản trị, cảnh báo.
 
+### Người chơi quên mật khẩu
+Lúc đăng ký, trang hiện **mã khôi phục** đúng một lần. Quên mật khẩu thì bấm **Tính năng**, **Đăng nhập**, **Quên mật khẩu**, gõ mã và mật khẩu mới. Tài khoản có từ trước chưa có mã: đăng nhập, vào **Tính năng**, **Mật khẩu và tài khoản**, gõ lại mật khẩu rồi bấm **Tạo mã khôi phục**. Mất cả mật khẩu lẫn mã thì bản thật chưa có cách lấy lại, nên hãy nhắc người chơi cũ tạo mã.
+
 ## 5. Sao lưu
 Sao lưu tự động **đang tắt sẵn**. Muốn bật, thêm vào tệp `may-chu.env` (tạo cạnh `server.js`) rồi chạy lại máy chủ:
 ```
@@ -114,8 +117,8 @@ Báo cáo so kỳ và dự báo (chỉ DEV): trang quản trị, **Báo cáo**, 
 
 Chip đã phát và mức phát (chỉ DEV): trang quản trị, mục **Phát chip**. Thẻ **Mức phát** để bật/tắt, đặt mức, trần và hẹn giờ; thẻ **Thống kê và báo cáo** để xem và xuất CSV. Mức mặc định giữ như trước.
 
-### Quên mật khẩu, nhiều tài khoản, cấp máy (chỉ DEV)
-- Người chơi bấm **Quên mật khẩu?** ở sảnh: dùng mã khôi phục, hoặc gửi yêu cầu. Quản trị vai Chủ duyệt ở **Khôi phục mật khẩu**.
+### Yêu cầu lấy lại mật khẩu, nhiều tài khoản, cấp máy (chỉ DEV)
+- Người chơi mất mã khôi phục thì bấm **Quên mật khẩu?** ở sảnh để gửi yêu cầu. Quản trị vai Chủ duyệt ở **Khôi phục mật khẩu**.
 - **Nhiều tài khoản** (chỉ vai Chủ): xem dấu hiệu một người dùng nhiều tài khoản; khóa thưởng bằng tay.
 - **Cấp máy (DEV):** chọn độ mạnh 1 đến 5 cho máy ở Tiến Lên, Đếm Lá, Phỏm, Liêng.
 - Cộng dồn trong 24 giờ gần nhất từ 10 triệu chip hay điểm thì cần một quản trị thứ hai (Chủ hoặc Quản lý) duyệt. Tính theo cả người cộng lẫn người nhận, bên nào chạm mức cũng phải duyệt.
@@ -156,6 +159,7 @@ OMEGAVI_DATA=/srv/omegavi/data
 | `HOST` | Bỏ trống: chỉ phần mềm trên cùng máy gọi được. Đây là cách nên dùng khi có proxy. `0.0.0.0` là mở thẳng ra mạng, không có HTTPS |
 | `PORT` | Cổng, mặc định 8123 |
 | `OMEGAVI_DATA` | Thư mục dữ liệu. Để ngoài thư mục mã, cập nhật mã không đụng dữ liệu |
+| `CAPTCHA_DANG_KY` | Mặc định `1`: hỏi mã trong hình lúc đăng ký, chỉ khi một mạng đã tạo 3 tài khoản trong 24 giờ hoặc cả trang có 30 tài khoản mới trong 10 phút. `0` là không bao giờ hỏi |
 | `TZ` | Múi giờ, để ngày mới bắt đầu đúng 0 giờ. Máy không chạy theo giờ Việt Nam thì lúc mở có dòng CẢNH BÁO |
 
 Các bước:

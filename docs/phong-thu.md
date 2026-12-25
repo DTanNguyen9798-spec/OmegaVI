@@ -23,9 +23,9 @@ Viết ngày 24/12/2026 cho người không phải lập trình viên. **Không 
 |---|---|---|---|---|
 | Sửa chip | Chip vô hạn, bảng xếp hạng và hoa hồng thành vô nghĩa | Bộ soi (`soi.js`) ghi dấu hiệu lạ, không chặn. Cảnh báo khi thắng quá 10 triệu một ngày | Lệnh lưu ví và ví khách lúc đăng ký vẫn được tin. Chip giả nạp được sang bàn Live | Đỏ |
 | Gửi lại lệnh cũ | Nhận thưởng hai lần | Mỗi lần lưu có số thứ tự, lệnh cũ bị từ chối. Cược Live và lệnh cộng trừ của quản trị có mã riêng | Không thấy | Xanh |
-| Tài khoản ảo, cày giới thiệu và khuyến mãi | Phát chip cho một người nhiều lần | Tối đa 10 lần đăng ký mỗi địa chỉ mạng trong một giờ, cảnh báo khi quá 8. Captcha 5 số (chỉ bản DEV) | Đổi mạng là qua. Captcha số chỉ chặn bot đơn giản, LIVE chưa có. Số điện thoại chưa xác minh | Vàng |
+| Tài khoản ảo, cày giới thiệu và khuyến mãi | Phát chip cho một người nhiều lần | Tối đa 10 lần đăng ký mỗi địa chỉ mạng trong một giờ, cảnh báo khi quá 8. Captcha 5 số tự vẽ: DEV luôn hỏi; LIVE chỉ hỏi khi một mạng đã tạo 3 tài khoản trong 24 giờ, hoặc cả trang có 30 tài khoản mới trong 10 phút | Đổi mạng là qua, trừ lúc cả trang đang bị dồn dập. Captcha số chỉ chặn bot đơn giản. Số điện thoại chưa xác minh | Vàng |
 | Thông đồng | Hai nick đặt hai cửa đối nhau, lấy hoa hồng gần như không mất gì | Chưa có gì chặn hẳn | Xem "Yêu cầu cho phần khác" | Đỏ trước khi đưa hoa hồng lên LIVE |
-| Dò mật khẩu | Chiếm tài khoản | Sai 5 lần thì khóa 15 phút, giới hạn theo mạng và theo tên. Từ chối mật khẩu quá dễ đoán. Mật khẩu lưu dạng băm | Chưa so với danh sách mật khẩu đã lộ. Người chơi chưa có hai lớp. Lấy lại mật khẩu mới có trên DEV | Vàng |
+| Dò mật khẩu | Chiếm tài khoản | Sai 5 lần thì khóa 15 phút, giới hạn theo mạng và theo tên. Từ chối mật khẩu quá dễ đoán. Mật khẩu lưu dạng băm | Chưa so với danh sách mật khẩu đã lộ. Người chơi chưa có hai lớp. Mất cả mật khẩu lẫn mã khôi phục thì LIVE chưa có cách lấy lại | Vàng |
 | Chiếm phiên đăng nhập | Dùng tài khoản không cần mật khẩu | Cookie trang web không đọc được, chỉ gửi trong trang mình, chỉ qua HTTPS khi `HTTPS=1`. Đổi mật khẩu thì các máy khác bị đăng xuất. Quản trị bỏ quên 60 phút thì hết phiên | Máy người dùng nhiễm mã độc thì không chặn được | Xanh |
 | XSS (chèn mã vào trang) | Điều khiển trình duyệt người khác | Tên chỉ nhận chữ, số, gạch dưới. Chữ của người dùng được khử trước khi hiện. CSP chỉ cho chạy mã của trang | Hơn 200 chỗ dựng giao diện bằng chuỗi, mới rà bằng mắt chứ chưa có công cụ. Kiểu chữ viết thẳng trong trang vẫn được phép | Vàng |
 | CSRF (trang lạ bấm hộ) | Đổi dữ liệu khi bạn đang đăng nhập | Lệnh từ trang khác hoặc không rõ nguồn đều bị từ chối | Không thấy | Xanh |
@@ -112,13 +112,23 @@ Thử lại bất cứ lúc nào: `node --test test/phongthu.test.js` và `node 
 - **Cảnh báo** hiện ở mục Bảo vệ và cửa sổ máy chủ. Gửi ra ngoài được qua webhook (`CANH_BAO_URL`), tắt sẵn, xem HUONG-DAN mục 5.
 - **Người chơi** đổi mật khẩu và xóa tài khoản trong menu. Xóa là bỏ tên, số điện thoại, chip; dòng sổ và nhật ký cũ vẫn giữ để đối chiếu, trong đó còn tên cũ.
 
-## Lấy lại mật khẩu (chỉ DEV)
-Không cần email hay SMS. LIVE chưa có.
-- **Mã khôi phục** 20 ký tự, hiện một lần lúc đăng ký, máy chủ chỉ giữ dạng băm, dùng xong đổi mã khác. Đổi mật khẩu thì mã cũ hết hiệu lực; cấp lại ở trang **Quên mật khẩu** (phải gõ mật khẩu).
+## Captcha lúc đăng ký trên LIVE
+- Bật sẵn, tắt bằng `CAPTCHA_DANG_KY=0` trong `may-chu.env`. Tự vẽ, không gọi dịch vụ ngoài.
+- Chỉ hỏi khi một mạng đã tạo 3 tài khoản trong 24 giờ, hoặc cả trang có 30 tài khoản mới trong 10 phút (lúc đó mục Bảo vệ có cảnh báo). Người thường không thấy.
+- **Không nhìn được hình:** bấm **Không nhìn được hình**, đợi 60 giây rồi đăng ký, không phải gõ mã. Mỗi mạng 3 lượt mỗi 24 giờ, cả trang 30 lượt mỗi giờ. Hết lượt thì trang chỉ sang mục liên hệ trong Điều khoản, **mà mục đó bạn chưa điền**.
+- Hở: bot đọc được chữ số thì qua; kẻ phá dùng hết 30 lượt đợi thì người khiếm thị phải chờ. Số đếm nằm trong bộ nhớ, mở lại máy chủ là đếm lại từ đầu. Đứng sau proxy mà chưa bật `PROXY=1` thì mọi khách bị tính chung một mạng.
+
+## Lấy lại mật khẩu
+Không cần email hay SMS. **LIVE chỉ có mã khôi phục.** Phần yêu cầu hỗ trợ (mất mã, bị chiếm, số điện thoại) chỉ có ở DEV.
+- **Mã khôi phục** 20 ký tự, hiện một lần lúc đăng ký, máy chủ chỉ giữ dạng băm như mật khẩu, dùng xong đổi mã khác. Đổi mật khẩu thì mã cũ hết hiệu lực. Tài khoản cũ, hoặc mất mã mà còn nhớ mật khẩu: vào Tính năng, **Mật khẩu và tài khoản**, gõ mật khẩu rồi bấm **Tạo mã khôi phục**.
+- **Dùng mã:** Tính năng, Đăng nhập, **Quên mật khẩu**. Xong thì mọi máy bị đăng xuất, nhật ký ghi một dòng, khách nhận mã mới. Trong 15 phút, mỗi mạng thử được 5 lần cho một tên và 30 lần tất cả. Tên không có, bị khóa, chưa có mã hay mã sai đều trả lời như nhau.
+- **LIVE, mất cả mật khẩu lẫn mã:** chưa có cách lấy lại, kể cả với quản trị.
+
+Các dòng dưới đây chỉ có ở DEV:
 - **Mất mã:** khách gửi yêu cầu và giữ mã phiếu. Chỉ **Chủ** duyệt (trang quản trị, **Khôi phục mật khẩu**). Phải chờ 24 giờ; chủ tài khoản thấy báo, hủy được, còn đăng nhập, chơi (kể cả Casino Live), đổi mật khẩu hay cấp mã mới thì phiếu không dùng được. 
 - **Bị chiếm:** Chủ duyệt thì mọi máy bị đăng xuất, mật khẩu cũ và mã khôi phục không dùng được, không ai hủy phiếu được, cho tới khi khách đặt mật khẩu mới bằng mã phiếu. Phiếu hết hạn vẫn khóa: khách gửi yêu cầu mới.
 - **Chống báo giả để khóa người khác:** gửi yêu cầu thôi thì không khóa gì. Phiếu chỉ khỏi chờ 24 giờ khi khách khai đúng số điện thoại đã lưu từ 7 ngày trước. Ai gõ đúng mật khẩu cũ được báo là đang khóa và cách lên tiếng. Sau khi khách lấy lại tài khoản bằng phiếu không khớp số điện thoại, số đang lưu không còn được tin (có thể của kẻ chiếm) cho tới khi khách lưu lại số và qua 7 ngày. Báo giả thì Chủ bấm **Báo giả: mở lại mật khẩu cũ**; phiếu của người báo bị thu hồi. Bấm **Thu hồi** ở phiếu thì không mở khóa.
-- Trang khôi phục trả lời giống nhau dù tên có hay không. Ô đăng ký vẫn báo "Tên này đã có người dùng", nhưng trên DEV phải đúng captcha trước và mỗi mạng chỉ được nghe câu đó 5 lần một giờ, 15 lần một ngày; hết lượt thì tên nào cũng bị từ chối như nhau. Đổi nhiều mạng thì vẫn dò được. LIVE chưa có phần này.
+- Trang khôi phục trả lời giống nhau dù tên có hay không. Ô đăng ký vẫn báo "Tên này đã có người dùng", nhưng trên DEV phải đúng captcha trước và mỗi mạng chỉ được nghe câu đó 5 lần một giờ, 15 lần một ngày; hết lượt thì tên nào cũng bị từ chối như nhau. Đổi nhiều mạng thì vẫn dò được. LIVE chỉ có giới hạn 10 lần đăng ký một giờ mỗi mạng.
 - Hở: Chủ duyệt nhầm là mất tài khoản; chủ thật gửi yêu cầu mới thì phiếu báo giả đã duyệt **không tự dừng**, Chủ phải bấm **Báo giả** trước khi hết 24 giờ; khách không đăng nhập trong 24 giờ thì không biết có người gửi yêu cầu giả. Chủ bị lừa duyệt "bị chiếm" thì chủ thật không vào được cho tới khi Chủ mở lại; số điện thoại chưa xác minh nên khớp số chỉ là dấu hiệu. Chủ bị lừa bấm mở lại thì kẻ chiếm vào lại được.
 
 ## Yêu cầu cho phần khác

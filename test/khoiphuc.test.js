@@ -272,12 +272,76 @@ test('phá: dò sai từ nhiều mạng không chặn được chủ thật dùn
   assert.equal((await khach().post('kp/yeucau', { name: 'khong_co_ai', noidung: 'Tôi mất mật khẩu, giúp tôi với' })).status, 503);
 });
 
-test('LIVE không có khôi phục mật khẩu', async t => {
-  const { goc, khach } = await mo(t, create), k = khach(), r = await k.post('register', { name: 'nguoi_1', pass: PASS });
-  assert.equal(r.status, 200); assert.ok(!('maKhoiPhuc' in r.json));
-  for (const p of ['kp/dat', 'kp/yeucau', 'kp/dat-phieu', 'kp/cap']) assert.equal((await k.post(p, {})).status, 404);
-  assert.equal((await k.post('admin/kp/mo', {})).status, 404);
-  for (const p of ['kp/toi', 'admin/kp']) assert.equal((await k.get(p)).status, 404);
-  for (const f of ['khoiphuc.html', 'khoiphuc.js', 'khoiphuc-web.js', 'khoiphuc-sanh.js', 'qt-khoiphuc.html', 'qt-khoiphuc.js']) assert.equal((await fetch(`${goc}/${f}`)).status, 404, f);
+// ---- LIVE: chi co ma khoi phuc, khong co yeu cau ho tro va so dien thoai. Ca hai che do giu chip ----
+async function moLive(t, giuChip, o = {}) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'omegavi-kpl-'));
+  if (giuChip) await require('../chuyenvi.js').chuyen({ dir, bat: true, create, openDb: require('../server.js').openDb, Err: Error, ghiNghi() {}, saoLuu: require('../saoluu.js').saoLuu });
+  return mo(t, () => create({ dir, giuChip, limits: { register: 100 }, ...o }));
+}
+test('LIVE không có yêu cầu hỗ trợ và số điện thoại', async t => {
+  const { app, goc, khach } = await mo(t, create), k = khach(), r = await k.post('register', { name: 'nguoi_1', pass: PASS });
+  assert.equal(r.status, 200); assert.match(r.json.maKhoiPhuc, /^[A-Z2-7]{5}(-[A-Z2-7]{5}){3}$/);
+  for (const p of ['kp/yeucau', 'kp/dat-phieu', 'kp/huy', 'sdt', 'admin/kp/xu', 'admin/kp/mo']) assert.equal((await k.post(p, {})).status, 404, p);
+  assert.equal((await k.get('admin/kp')).status, 404); assert.deepEqual(Object.keys((await k.get('kp/toi')).json), ['uid', 'maLuc']);
+  for (const f of ['makhoiphuc.js', 'captcha.js', 'khoiphuc.html', 'khoiphuc.js', 'khoiphuc-web.js', 'khoiphuc-sanh.js', 'qt-khoiphuc.html', 'qt-khoiphuc.js']) assert.equal((await fetch(`${goc}/${f}`)).status, 404, f);
   assert.doesNotMatch(await (await fetch(goc)).text(), /khoiphuc/);
+  assert.deepEqual(app.q("SELECT name FROM sqlite_master WHERE name LIKE 'kp%' OR name = 'sdt'").all().map(x => x.name), ['kp_ma']);
+});
+for (const giuChip of [false, true]) {
+  const ten = `LIVE ${giuChip ? 'máy chủ' : 'trình duyệt'} giữ chip`;
+  test(`${ten}: mã lưu dạng băm scrypt, đặt lại xong thoát mọi phiên, ghi nhật ký, giữ nguyên ví, dùng hai lần không được`, async t => {
+    const { app, khach, tk } = await moLive(t, giuChip), { k, ma, id } = await tk(), k2 = khach(), la = khach();
+    assert.equal(await vao(k2, 'nan_nhan', PASS), 200);
+    const { bam } = app.q('SELECT bam FROM kp_ma WHERE pid = ?').get(id), [salt, hash] = bam.split('.'), tho = ma.replaceAll('-', '');
+    assert.equal(require('node:crypto').scryptSync(tho, Buffer.from(salt, 'hex'), 32, { N: 32768, r: 8, p: 1, maxmem: 128 * 1024 * 1024 }).toString('hex'), hash); assert.ok(!bam.includes(tho));
+    const vi = app.q('SELECT w FROM players WHERE id = ?').get(id).w, r = await la.post('kp/dat', { name: ' Nan_Nhan ', ma: tho.toLowerCase(), moi: MOI });
+    assert.equal(r.status, 200); assert.equal(app.q('SELECT w FROM players WHERE id = ?').get(id).w, vi);
+    for (const x of [k, k2]) assert.equal((await x.get('kp/toi')).status, 401);
+    assert.equal(app.q("SELECT COUNT(*) n FROM sessions WHERE kind = 'p' AND uid = ?").get(id).n, 0);
+    assert.equal(await vao(la, 'nan_nhan', PASS), 401); assert.equal((await la.post('kp/dat', { name: 'nan_nhan', ma, moi: 'mat-khau-khac-3' })).status, 400);
+    assert.equal(await vao(la, 'nan_nhan', MOI), 200);
+    const nk = app.q("SELECT detail FROM audit WHERE action = 'Đặt lại mật khẩu'").all(); assert.deepEqual(nk.map(x => x.detail), [`#${id} bằng mã khôi phục`]);
+    assert.equal(app.kiemNhatKy().hong, null); if (giuChip) { const d = app.soCai.doiChieu(); assert.deepEqual([d.lech, d.dut, d.khongRo], [[], [], []]); }
+  });
+  test(`${ten}: gửi song song cùng một mã chỉ một lệnh được`, async t => {
+    const { app, khach, tk } = await moLive(t, giuChip), { ma } = await tk();
+    const r = await Promise.all([1, 2, 3, 4].map(i => khach().post('kp/dat', { name: 'nan_nhan', ma, moi: `mat-khau-song-${i}` })));
+    assert.deepEqual(r.map(x => x.status).sort(), [200, 400, 400, 400]);
+    const i = r.findIndex(x => x.status === 200) + 1; assert.equal(await vao(khach(), 'nan_nhan', `mat-khau-song-${i}`), 200);
+    assert.equal(app.q("SELECT COUNT(*) n FROM audit WHERE action = 'Đặt lại mật khẩu'").get().n, 1);
+    // Ma moi tra ve cho lenh thang la ma dang dung duoc
+    assert.equal((await khach().post('kp/dat', { name: 'nan_nhan', ma: r[i - 1].json.ma, moi: MOI })).status, 200);
+  });
+  test(`${ten}: tài khoản cũ chưa có mã tạo mã sau khi gõ lại mật khẩu; đổi mật khẩu thì mã chết; xóa tài khoản thì xóa mã`, async t => {
+    const { app, khach, tk } = await moLive(t, giuChip), { k, id } = await tk(); app.q('DELETE FROM kp_ma').run();
+    assert.deepEqual((await k.get('kp/toi')).json, { uid: id, maLuc: null });
+    assert.equal((await khach().post('kp/cap', { uid: id, pass: PASS })).status, 401); assert.equal((await k.post('kp/cap', { uid: id + 1, pass: PASS })).status, 409);
+    for (const pass of ['sai-mat-khau', undefined, 5]) assert.equal((await k.post('kp/cap', { uid: id, pass })).status, 400);
+    const r = await k.post('kp/cap', { uid: id, pass: PASS }); assert.equal(r.status, 200); assert.ok((await k.get('kp/toi')).json.maLuc > 0);
+    assert.equal((await k.post('matkhau', { uid: id, cu: PASS, moi: MOI })).status, 200); assert.equal((await k.get('kp/toi')).json.maLuc, null);
+    assert.equal((await khach().post('kp/dat', { name: 'nan_nhan', ma: r.json.ma, moi: 'mat-khau-khac-3' })).status, 400);
+    assert.equal((await k.post('kp/cap', { uid: id, pass: MOI })).status, 200);
+    assert.equal((await k.post('xoataikhoan', { uid: id, pass: MOI })).status, 200); assert.equal(app.q('SELECT COUNT(*) n FROM kp_ma').get().n, 0);
+  });
+}
+test('LIVE dò mã: tên không có, bị khóa, chưa có mã, mã sai đều trả lời y hệt; giới hạn theo mạng và tên, gửi song song không lách được', async t => {
+  const { app, khach, tk } = await moLive(t, false), { ma } = await tk(); await tk('bi_khoa'); app.q("UPDATE players SET locked = 1 WHERE key = 'bi_khoa'").run();
+  const c = await tk('chua_ma'); app.q('DELETE FROM kp_ma WHERE pid = ?').run(c.id);
+  const thu = async name => (await Promise.all(Array.from({ length: 7 }, () => khach().post('kp/dat', { name, ma: 'A'.repeat(20), moi: MOI })))).map(r => `${r.status} ${r.json.error.replace(/\d+ phút/, 'N phút')}`).sort();
+  const co = await thu('nan_nhan'); assert.deepEqual(co.map(x => x.slice(0, 3)), ['400', '400', '400', '400', '400', '429', '429']);
+  for (const n of ['khong_co_ai', 'bi_khoa', 'chua_ma']) assert.deepEqual(await thu(n), co, n);
+  assert.equal((await khach().post('kp/dat', { name: 'nan_nhan', ma, moi: MOI })).status, 429);
+  // Mat khau moi khong hop le: bao truoc, khong mat luot, khong phu thuoc ten
+  for (const moi of ['ngan', '12345678', undefined]) assert.deepEqual(await khach().post('kp/dat', { name: 'nan_nhan', ma, moi }), await khach().post('kp/dat', { name: 'khong_co_ai', ma, moi }));
+  // Ca mang: 30 lan moi 15 phut du doi ten lien tuc. Tren kia da het 29, ke ca lan bi chan theo ten
+  const ra = []; for (let i = 0; i < 12; i++) ra.push((await khach().post('kp/dat', { name: `ten_${i}`, ma, moi: MOI })).status); assert.deepEqual(ra, [400, ...Array(11).fill(429)]);
+});
+test('LIVE dữ liệu cũ chưa có bảng mã: mở lên tự thêm, mở lại nhiều lần được, bản sao cũ vẫn khôi phục thử được, tài khoản cũ vẫn vào được', async t => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'omegavi-kpc-')), { openDb } = require('../server.js'), { kiemBanSao } = require('../saoluu.js'); t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const cu = await mo(t, () => create({ dir: path.join(dir, 'a') })), { id } = await cu.tk('nguoi_cu'); cu.app.db.exec('DROP TABLE kp_ma'); const sao = path.join(dir, 'cu.db'); cu.app.q('VACUUM INTO ?').run(sao);
+  const k = kiemBanSao(openDb, sao, path.join(dir, 'a')); assert.deepEqual([k.ok, k.nguoi, k.nk.hong], ['ok', 1, null]);
+  fs.mkdirSync(path.join(dir, 'b')); fs.copyFileSync(sao, path.join(dir, 'b', 'omegavi.db')); fs.copyFileSync(path.join(dir, 'a', 'khoa-bi-mat'), path.join(dir, 'b', 'khoa-bi-mat'));
+  for (let i = 0; i < 2; i++) await create({ dir: path.join(dir, 'b') }).close();
+  const m = await mo(t, () => create({ dir: path.join(dir, 'b') })), a = m.khach(); assert.equal(await vao(a, 'nguoi_cu', PASS), 200);
+  const { ma } = (await a.post('kp/cap', { uid: id, pass: PASS })).json; assert.equal((await m.khach().post('kp/dat', { name: 'nguoi_cu', ma, moi: MOI })).status, 200); assert.equal(await vao(m.khach(), 'nguoi_cu', MOI), 200);
 });

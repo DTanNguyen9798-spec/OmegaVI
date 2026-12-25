@@ -30,6 +30,7 @@
 <h2>4. Lưu trên máy chủ khi bạn có tài khoản</h2>
 <ul>
 <li>Tên, mật khẩu đã băm (không lưu mật khẩu gốc), ngày tạo và lần dùng gần nhất.</li>
+<li>Mã khôi phục đã băm (không lưu mã gốc) và lúc tạo mã.</li>
 <li class="live">Lúc đăng ký, ví và tiến độ đang có trong trình duyệt được chép vào tài khoản mới.</li>
 <li>Chip, điểm, lượt quay, chuỗi điểm danh, trò yêu thích, cài đặt, ván đang dở và 20 ván gần nhất.</li>
 <li>Quà, mã và món đổi thưởng đã nhận; tổng đặt, trả và số ván theo ngày của từng trò; các lần quản trị chỉnh số dư.</li>
@@ -40,9 +41,9 @@
 
 <h2>5. Địa chỉ IP và nhật ký</h2>
 <ul>
-<li>Máy chủ dùng địa chỉ IP để chặn dò mật khẩu và gửi yêu cầu dồn dập. Các bộ đếm này nằm trong bộ nhớ, mất khi máy chủ khởi động lại.</li>
+<li>Máy chủ dùng địa chỉ IP để chặn dò mật khẩu, dò mã khôi phục và gửi yêu cầu dồn dập, và để đếm số tài khoản mới của một mạng trong ngày: nhiều quá thì hỏi thêm mã trong hình. Các bộ đếm này nằm trong bộ nhớ, mất khi máy chủ khởi động lại.</li>
 <li>Khi có nhiều tài khoản mới trong ngày từ cùng một mạng, máy chủ lưu một cảnh báo có địa chỉ mạng đó.</li>
-<li>Nhật ký quản trị ghi việc quản trị làm, có thể có tên người chơi liên quan. Phần mềm không cho sửa hay xóa nhật ký này.</li>
+<li>Nhật ký quản trị ghi việc quản trị làm, có thể có tên người chơi liên quan, và lúc một tài khoản (ghi bằng mã số) được đặt lại mật khẩu hay tự xóa. Phần mềm không cho sửa hay xóa nhật ký này.</li>
 <li>Khi trang gặp lỗi, trình duyệt gửi câu báo lỗi, vị trí lỗi trong mã, tên trò, loại trình duyệt và hệ máy. Không lưu tên hay IP trong báo lỗi; máy chủ còn lọc bớt email và dãy số.</li>
 <li>Phần mềm OmegaVI không ghi lại từng lượt mở trang. Nhà cung cấp máy chủ hoặc proxy có thể tự ghi: <mark class="trong">[CẦN ĐIỀN: có ghi không, giữ bao lâu]</mark>.</li>
 </ul>
@@ -59,7 +60,7 @@
 <h2 id="xoa">7. Khi bạn xóa tài khoản</h2>
 <p>Vào Tính năng, rồi Mật khẩu và tài khoản, gõ mật khẩu để xóa. Nếu còn chip hay cược ở bàn Casino Live thì phải mang về ví trước.</p>
 <ul>
-<li>Xóa ngay: tên và mật khẩu của tài khoản, ví, tiến độ, ván gần đây và mọi phiên đăng nhập kèm IP.</li>
+<li>Xóa ngay: tên, mật khẩu và mã khôi phục của tài khoản, ví, tiến độ, ván gần đây và mọi phiên đăng nhập kèm IP.</li>
 <li>Còn giữ, gắn với một mã số thay cho tên: ngày tạo, lần dùng gần nhất, sổ thống kê, quà đã nhận, lịch sử chỉnh số dư và dấu hiệu bất thường.</li>
 <li>Tên cũ có thể vẫn còn trong nhật ký quản trị, cảnh báo và bản sao lưu có từ trước.</li>
 <li>Dữ liệu trong trình duyệt không bị xóa theo. Bạn xóa ở phần cài đặt của trình duyệt.</li>
@@ -81,7 +82,7 @@
 <ul>
 <li>Cookie <code>ov_choi_dev</code> (đăng nhập) và <code>ov_may_dev</code> (số ngẫu nhiên để nhận ra nhiều tài khoản trên một máy), mỗi cái 30 ngày. Dấu thiết bị và dấu mạng lưu ở dạng mã băm, giữ 30 ngày.</li>
 <li><code>ov_camket</code> trong trình duyệt: cam kết và biên lai các ván máy chủ rút.</li>
-<li>Số điện thoại nếu bạn nhập; mã khôi phục đã băm; phiếu hỗ trợ; quan hệ giới thiệu; đơn thử của mục nạp, rút, mua và đầu tư; giới hạn chơi bạn tự đặt; sổ các ván.</li>
+<li>Số điện thoại nếu bạn nhập; phiếu hỗ trợ; quan hệ giới thiệu; đơn thử của mục nạp, rút, mua và đầu tư; giới hạn chơi bạn tự đặt; sổ các ván.</li>
 </ul>
-<p>Xóa tài khoản thì số điện thoại, mã khôi phục và dấu thiết bị bị xóa. Phiếu hỗ trợ và các đơn thử còn giữ.</p></section>
+<p>Xóa tài khoản thì số điện thoại và dấu thiết bị bị xóa. Phiếu hỗ trợ và các đơn thử còn giữ.</p></section>
 </main></body></html>
