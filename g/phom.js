@@ -255,6 +255,7 @@ function pmHandView(g) {
 function pmMessage(g, fx) {
   if (g.done) return `${g.u !== undefined ? `${PM_WHO[g.u][0]} ù! ` : `${PM_WHO[g.winner][0]} về nhất. `}${outcome(g.winner === 0 ? pmPrize(g.bet) - g.bet : -g.bet)}`;
   const said = fx?.p && fx.type ? `${PM_WHO[fx.p][0]} ${fx.type === 'eat' ? `ăn ${pmName(fx.c)}` : fx.type === 'draw' ? 'bốc nọc' : `đánh ${pmName(fx.c)}${fx.lay ? ' và hạ bài' : ''}`}` : '';
+  if (g.nghi) return 'Máy đang nghĩ nước, đợi một chút.'; // trang tai lai giua luc may chu nghi (g/choi.js)
   if (g.turn !== 0) return said || `${PM_WHO[g.turn][0]} đang tính…`;
   if (g.phase === 'take') return `${said ? said + '. ' : ''}Đến lượt bạn: ${pmEatable(g) ? 'ăn được đấy!' : 'bốc nọc'}`;
   return g.turns[0] === 3 ? 'Lượt cuối: đánh 1 lá, phỏm tự hạ và gửi' : 'Chọn 1 lá rồi bấm Đánh';
@@ -302,6 +303,7 @@ function pmDraw(fx, msg) {
     $('pm-eat').onclick = () => pmMyTake(true);
     $('pm-sort').onclick = () => { pmSort = (pmSort + 1) % 3; pmDraw(); };
     $('pm-out').onclick = () => pmOut();
+    if (g.nghi) return; // cho may chu, trinh duyet khong tu di
     if (g.turn !== 0) pmDue ||= Date.now() + 600 + Math.random() * 300;
     if (g.turn !== 0) pmTimer = setTimeout(() => {
       if (!$('dlg').open || pmState() !== g || g.done) return;

@@ -1,6 +1,6 @@
 // May nghi nuoc o luong phu (maynghi.js, choi.js): cung nuoc nhu nghi tai cho, khong tru chip hai lan, khong huy duoc van da chia, luong chet hay may chu tat ngang van choi tiep
 const test = require('node:test'), assert = require('node:assert'), fs = require('node:fs'), os = require('node:os'), path = require('node:path'), crypto = require('node:crypto'), { spawnSync } = require('node:child_process');
-const { taoDev } = require('../dev.js'), { Err } = require('../server.js'), { NHIEU, hopLuat: L } = require('../choi.js'), { taoMayNghi } = require('../maynghi.js');
+const { taoDev } = require('../dev.js'), { Err, setAdmin } = require('../server.js'), { NHIEU, hopLuat: L } = require('../choi.js'), { taoMayNghi } = require('../maynghi.js');
 const ROOT = path.join(__dirname, '..'), J = x => JSON.parse(JSON.stringify(x)), ma = () => crypto.randomUUID(), doi = ms => new Promise(r => setTimeout(r, ms));
 const tam = t => { const d = fs.mkdtempSync(path.join(os.tmpdir(), 'omegavi-nghi-')); t.after(() => fs.rmSync(d, { recursive: true, force: true })); return d; };
 
@@ -62,13 +62,13 @@ test('gui song song: cung ma, khac ma, hai tab: tru chip mot lan, mot van, mot d
 });
 
 test('van da chia thi khong rut lai duoc: doi vi, tieu het chip, mo lenh khac trong luc may nghi deu khong bo duoc van hay chia lai', async t => {
-  const m = await mo(t), p = await m.nguoi('doi_y'); p.datVi(1000);
+  cham(t, 300); const m = await mo(t), p = await m.nguoi('doi_y'); p.datVi(1000);
   let gap = 0;
   for (let i = 0; i < 12 && gap < 3; i++) {
     p.datVi(1000); const a = ma(), cho = p.xin({ tro: 'tienlen', cuoc: { viec: 'mo', muc: 1000 } }, { ma: a });
     let g; for (let k = 0; k < 400 && !(g = p.do('tienlen')?.nghi && p.do('tienlen')); k++) await doi(1);
     if (g) {
-      gap++; assert.equal(p.w().chip, 0, 'chip tru ngay luc chia'); assert.equal(p.w().live.tienlen.turn, 0); assert.ok(p.w().live.tienlen.hands[1].every(c => c === null));
+      gap++; assert.equal(p.w().chip, 0, 'chip tru ngay luc chia'); assert.equal(p.w().live.tienlen.nghi, 1); assert.notEqual(p.w().live.tienlen.turn, 0); assert.ok(p.w().live.tienlen.hands[1].every(c => c === null));
       const khac = await p.xin({ tro: 'taixiu', cuoc: { cua: 'tai', muc: 100 } }); assert.equal(khac.st, 400); assert.ok(khac.thieu);
       m.app.q('UPDATE players SET ver = ver + 1 WHERE id = ?').run(p.id); // tab khac vua luu
       const r2 = await p.xin({ tro: 'tienlen', cuoc: { viec: 'mo', muc: 10, hatKhach: 'khac' } }); assert.ok(r2.st === 409 || r2.kq.lai, 'khong mo duoc van moi');
@@ -87,7 +87,7 @@ test('may chu tat luc may dang nghi: mo lai thi gui lai cung ma hay bam nut khac
     m = await mo(t, dir); p = await m.nguoi('mat_dien', p.ck); m.khop();
     assert.equal(p.do(tro).nghi.ma, a, 'van con nguyen trong co so du lieu'); assert.equal(p.w().chip, chip - (tro === 'demla' ? 2600 : 100));
     if (cach === 'cungMa') { const r = await p.xin({ tro, cuoc: { viec: 'mo', muc: 100 } }, { ma: a }); assert.equal(r.st, 200, r.error); assert.equal(r.lap, true); assert.equal(r.kq.live.van, g.van); assert.equal(r.dat, 100); }
-    else { let r = await p.xin({ tro, cuoc: { viec: 'mo', muc: 100 } }); assert.equal(r.st, 409); r = await p.xin({ tro, cuoc: { viec: 'mo', muc: 100 } }); assert.equal(r.st, 200, r.error); assert.equal(r.kq.lai, 1); assert.equal(r.kq.live.van, g.van); }
+    else { const r = await p.xin({ tro, cuoc: { viec: 'mo', muc: 100 } }); assert.equal(r.st, 200, r.error); assert.equal(r.kq.lai, 1); assert.equal(r.kq.live.van, g.van); }
     assert.equal(p.do(tro).nghi, undefined); assert.deepEqual(p.do(tro).hands[0], g.hands[0]); assert.equal(p.w().chip, chip - (tro === 'demla' ? 2600 : 100));
     let l = p.w().live[tro]; while (!l.done) { const r = await p.xin({ tro, cuoc: nuoc(tro, l) }); assert.equal(r.st, 200, r.error); l = r.kq.live; } m.khop();
   }
@@ -122,6 +122,53 @@ test('vi sat tran: chip tra lai cua van Dem La khong chua noi thi giu trong van,
   assert.ok(gap); m.khop();
 });
 
+// Lam cham luot nghi de chen lenh vao giua
+const cham = (t, ms) => { const M = require('../maynghi.js'), goc = M.taoMayNghi; M.taoMayNghi = o => { const n = goc(o); return { ...n, hoi: async (...a) => { const [kq] = await Promise.all([n.hoi(...a), doi(ms)]); return kq; } }; }; t.after(() => { M.taoMayNghi = goc; }); };
+const denNghi = async (p, tro, cuoc) => { let xong = false; const a = ma(), cho = p.xin({ tro, cuoc }, { ma: a }).then(r => { xong = true; return r; }); while (!xong) { if (p.do(tro)?.nghi) return { a, cho }; await doi(1); } return { a, cho: null, r: await cho }; };
+
+test('tai lai trang luc may dang nghi: thay may dang nghi, bam gi (luc dang nghi hay da xong) cung chi nhan man hinh moi va vi dung, khong 409, khong danh nuoc chon tren man cu', async t => {
+  cham(t, 250); const m = await mo(t); m.app.q("INSERT INTO dev_maycap VALUES('phom', '[5,5,5]')").run();
+  const p = await m.nguoi('tai_lai');
+  for (const tro of ['tienlen', 'demla', 'phom']) for (const luc of ['dang', 'xong']) for (const o of ['mo', 'di']) {
+    let x;
+    for (;;) {
+      m.app.q('INSERT OR REPLACE INTO choi_do VALUES(?, ?, ?, ?)').run(p.id, tro, p.hang().created, JSON.stringify({ nho: o === 'mo' ? 2 : 0 })); // ghe di truoc van nay
+      m.app.q("UPDATE players SET w = json_set(w, '$.live', json('{}')), ver = ver + 1 WHERE id = ?").run(p.id); p.datVi(1e6); let c = { viec: 'mo', muc: 100 };
+      if (o === 'di') { let g = (await moVan(p, tro)).kq.live; if (tro === 'phom' && g.phase === 'take') g = (await p.xin({ tro, cuoc: nuoc(tro, g) })).kq.live; if (g.done) continue; c = nuoc(tro, g); }
+      x = await denNghi(p, tro, c); if (x.cho) break;
+    }
+    const s = await m.goi('GET', 'state', null, p.ck), L0 = s.w.live[tro]; assert.equal(L0.nghi, 1, tro); assert.notEqual(L0.turn, 0); assert.ok(L0.hands[1].every(c => c === null));
+    if (luc === 'xong') await x.cho;
+    const viec = luc === 'xong' && tro !== 'phom' ? { viec: 'danh', la: [L0.hands[0][0]] } : { viec: 'may' };
+    const [r, goc] = [await m.goi('POST', 'choi', { uid: p.id, ver: s.ver, ma: ma(), tro, cuoc: { ...viec, van: L0.van, buoc: L0.buoc } }, p.ck), await x.cho];
+    assert.equal(r.st, 200, `${tro} ${luc} ${o}: ${r.error}`); assert.equal(r.kq.lai, 1); assert.equal(goc.st, 200, goc.error);
+    assert.deepEqual(r.kq.live, goc.kq.live, 'dung van may chu dang giu, khong danh them'); assert.equal(r.kq.live.nghi, undefined);
+    const w = p.w(); assert.equal(r.ver, p.hang().ver); assert.equal(r.kq.vi.chip, w.chip); assert.deepEqual([r.kq.vi.so, r.kq.vi.log, r.kq.vi.played], [w.so, w.log, w.played]);
+    const c2 = r.kq.live.done ? { viec: 'mo', muc: 100 } : nuoc(tro, r.kq.live), n = await p.xin({ tro, cuoc: c2 }); assert.equal(n.st, 200, n.error); assert.ok(!n.kq.lai);
+    // Phien ban lech vi viec khac thi van 409
+    assert.equal((await m.goi('POST', 'choi', { uid: p.id, ver: s.ver, ma: ma(), tro, cuoc: c2 }, p.ck)).st, 409);
+  }
+  m.khop();
+});
+
+test('gui lai cung ma nhung khac tro luc may dang nghi: tra dung ket qua cua ma do', async t => {
+  cham(t, 200); const m = await mo(t), p = await m.nguoi('khac_tro'); p.datVi(1e6); let x; while (!(x = await denNghi(p, 'tienlen', { viec: 'mo', muc: 100 })).cho) m.app.q('DELETE FROM choi_do').run();
+  const chip = p.w().chip, r = await p.xin({ tro: 'taixiu', cuoc: { cua: 'tai', muc: 100 } }, { ma: x.a }), goc = await x.cho; assert.equal(r.st, 200, r.error); assert.equal(r.lap, true); assert.equal(r.tro, 'tienlen'); assert.equal(r.kq.live.van, goc.kq.live.van); assert.equal(p.w().chip, chip); m.khop();
+});
+
+test('DEV: quan tri cam lai ghe may luc may dang nghi thi van dung lai cho quan tri, khong loi', async t => {
+  cham(t, 200); const m = await mo(t); await setAdmin(m.app, 'quan_tri', 'mat-khau-quan-tri-1'); const ck = (await m.goi('POST', 'admin/login', { name: 'quan_tri', pass: 'mat-khau-quan-tri-1' })).ck;
+  const p = await m.nguoi('cam_ghe'), tro = 'tienlen', ban = 'may00001-' + tro, nhip = () => m.goi('POST', 'dev/ban/nhip', { ban, tro, tt: {}, may: true, nguoi: 'x' }, p.ck), qt = (v, b = {}) => m.goi('POST', 'admin/ban/' + v, { ban, ...b }, ck);
+  p.datVi(1e6); await nhip(); let gap = false;
+  for (let i = 0; i < 60 && !gap; i++) {
+    await qt('vao'); await qt('che', { tu: true }); let g = p.w().live[tro]; g = (await p.xin({ tro, cuoc: !g || g.done ? { viec: 'mo', muc: 100 } : g.turn ? { viec: 'may', van: g.van, buoc: g.buoc } : nuoc(tro, g) })).kq.live; if (g.done || !g.turn) continue;
+    await qt('che', { tu: false }); await nhip(); const x = await denNghi(p, tro, { viec: 'may', van: g.van, buoc: g.buoc }); if (!x.cho) continue;
+    await qt('che', { tu: true }); const r = await x.cho; assert.equal(r.st, 200, r.error); assert.equal(r.kq.live.turn, g.turn); assert.equal(r.kq.di, undefined); assert.equal(p.do(tro).nghi, undefined); gap = true;
+    await qt('che', { tu: false }); await nhip(); assert.equal((await p.xin({ tro, cuoc: { viec: 'may', van: g.van, buoc: r.kq.live.buoc } })).st, 200);
+  }
+  assert.ok(gap); m.khop();
+});
+
 // Luong gia: tra loi sau g.ms; g.chet thi tu tat
 const GIA = `const { parentPort } = require('node:worker_threads'); parentPort.on('message', x => { if (x.g.chet) process.exit(1); if (x.g.treo) for (;;); setTimeout(() => parentPort.postMessage({ kq: { di: [], ten: x.g.ten } }), x.g.ms); });`;
 test('hang cho: moi nguoi mot viec mot luc, xoay vong, day thi tu choi ngay; treo thi cat; hong lien tuc thi nghi roi tu mo lai; dong thi sach luong', async t => {
@@ -138,7 +185,7 @@ test('hang cho: moi nguoi mot viec mot luc, xoay vong, day thi tu choi ngay; tre
 test('LIVE tat co: khong nap maynghi.js, khong co luong phu nao; bat co thi luong chi mo khi can va close() don sach', async t => {
   const chay = ma => { const r = spawnSync(process.execPath, ['-e', ma], { cwd: ROOT, encoding: 'utf8' }); assert.equal(r.status, 0, r.stderr); return JSON.parse(r.stdout.trim().split('\n').at(-1)); };
   const dem = "process.getActiveResourcesInfo().filter(x => /Worker|MessagePort/.test(x)).length";
-  assert.deepEqual(chay(`const a = require('./server.js').create({ dir: ${JSON.stringify(tam(t))} }); const x = [a.nghi, Object.keys(require.cache).some(f => /maynghi/.test(f)), ${dem}]; a.close().then(() => console.log(JSON.stringify(x)))`), [null, false, 0]);
+  assert.deepEqual(chay(`const a = require('./server.js').create({ dir: ${JSON.stringify(tam(t))} }); const x = [a.nghi, Object.keys(require.cache).some(f => /[\\\\/]maynghi\\.js$/.test(f)), ${dem}]; a.close().then(() => console.log(JSON.stringify(x)))`), [null, false, 0]);
   const m = await mo(t), p = await m.nguoi('don_luong'); assert.equal(m.app.nghi.tinhTrang().luong, 0); p.datVi(1e5);
   while (!m.app.nghi.tinhTrang().luong) { await p.xin({ tro: 'tienlen', cuoc: { viec: 'mo', muc: 100 } }); m.app.q('DELETE FROM choi_do').run(); }
   const l = m.app.nghi.tinhTrang().luongPhu, tat = Promise.all(l.map(w => new Promise(r => w.once('exit', r)))); await m.dong(); await tat; assert.equal(m.app.nghi.tinhTrang().luong, 0);

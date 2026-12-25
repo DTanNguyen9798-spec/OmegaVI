@@ -19,7 +19,9 @@
         if (r.camKet) cuoc = { ...cuoc, camKet: r.camKet, hatKhach: Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, '0')).join('') };
       } catch { } // mat mang: may chu van cam ket, chi la may nay khong gop hat
     }
-    return datGoc(tro, cuoc, uid, ai);
+    const r = await datGoc(tro, cuoc, uid, ai);
+    if (r.ok && r.kq?.vi && window.taiKhoan?.nguoi?.()?.id === ai) { Object.assign(w, r.kq.vi); save(); } // van may chu lam not luc trang nay vua tai lai: lay luon phan vi van do da doi
+    return r;
   };
   // Casino Live (g/live.js dung chung voi LIVE nen khong sua o do): lenh dat kem cam ket cua van va hat cua may nay, moi van mot hat
   // Ghi cam ket va hat da gui vao may nay de trang /toi doi chieu voi bien lai: may chu doi hat sau van thi lo ra. Khoa: ma van (tro nhieu buoc: ma cua lenh mo van); banvip-web.js ghi cung kho
@@ -256,6 +258,15 @@
   const pmGui = (ten, viec, them) => (...a) => { if (!giu('phom')) return gocBai[ten](...a); if (!pmPhat) return buoc('phom', viec(...a), them(), 0, dienBai('phom', pmNhan)); };
   pmOut = pmGui('pmOut', () => 'danh', () => ({ la: pmSel }));
   pmMyTake = pmGui('pmMyTake', an => an ? 'an' : 'boc', () => ({}));
+
+  // Trang tai lai (hay may chu tat ngang) luc may dang nghi: van mang dau nghi. Tu gui viec 'may': may chu tra loi khi may nghi xong, roi ve lai. Hong thi thu lai cham dan
+  let henMay = 0, lanMay = 0;
+  const hoiMay = tro => {
+    clearTimeout(henMay);
+    if (!w.live[tro]?.nghi) { lanMay = 0; return; }
+    henMay = setTimeout(() => { if ($('dlg').open && $('dlg').classList.contains('g-' + tro) && w.live[tro]?.nghi && giu(tro)) buoc(tro, 'may', {}, 0, () => PLAY[tro]()); }, lanMay++ && Math.min(15000, 1000 * 2 ** lanMay));
+  };
+  for (const tro of ['tienlen', 'demla', 'phom']) { const goc = PLAY[tro]; PLAY[tro] = (...a) => { goc(...a); hoiMay(tro); }; }
 
   // Ghe quan tri ngoi (dev/ban.js) lam van dung lai o luot may: goi khi may chu bao di tiep duoc
   window.choiMayTiep = tro => { const g = w.live[tro]; if (g?.may && !g.done && g.turn && !tlPhat && !pmPhat) return buoc(tro, 'may', {}, 0, dienBai(tro, tro === 'phom' ? pmNhan : tlNhan)); };
