@@ -19,15 +19,14 @@ C. Các trò còn lại: đối chiếu đặc tả và dựng hình mới, mỗ
   1. (Đã xong 25/12) Đối chiếu phần chưa đẩy của ba agent bị ngắt, xem "Đã tự chọn".
   2. (Đã xong 25/12) Đo bố cục 17 ngôn ngữ ở điện thoại dọc 360px, sửa tràn chữ (`g/ngang.css`). Chưa đo máy tính, xoay ngang mới đo vài trò, còn vài chỗ lệch 2-4px.
 
-## Đợt hình và sảnh (chủ dự án giao 25/12, cho làm lại sáng 25/12) — ca `ca-2512-0515` đang làm (phiên `hinh-2512` im hơn 2 giờ), phiên khác đừng làm trùng
-**Gửi ca `ca-2412-1915`:** chủ dự án bảo bỏ hẳn hình người và nhân vật xấu. Đừng vẽ nhân vật mới cho Bụi Đỏ, Mỏ Vàng, Xưởng Kẹo (mục 5 bên dưới); phần đó chuyển sang đợt này. Tệp phiên này giữ: `g/sanhsong.js`, `g/live.js`, `g/live.css`, `g/luoi.js`, `g/longho.css`, phần Rồng Hổ trong `g/ban.js`, `g/quangcao.*`, `g/taixiu.*`, `g/sicbo.*`, `g/baucua.*`, `g/xocdia.*`.
-
-Ảnh mẫu chủ dự án nhắc ("của người ta") chưa tới được phiên cloud: làm theo mô tả, có ảnh thì chỉnh lại. Hình, tên tự làm, không chép của hãng khác. Phong cách người lớn, ngầu, tả thực.
-- A. Ô sảnh: Tài Xỉu, Bầu Cua, Xóc Đĩa phải khác hẳn nhau; bắn cá chỉ một con chủ đề thật ngầu (cá mập...), bỏ súng và cá chạy vòng; bỏ chồn, chuột chũi, ong, thay bằng vật chủ đề.
-- B. Casino Live: bỏ hình người chia bài, mỗi bàn một hình chủ đề riêng.
-- C. Rồng Hổ: bỏ cảnh hai đầu đấu nhau; phóng to thu nhỏ, gầm gừ nhe nanh, mắt phát sáng không cần con ngươi. Sửa con hổ nhìn kỳ (kể cả ở Rồng Biển Mây).
-- D. Bắn cá: nhiều cá hơn hẳn, bơi từ cả bốn phía, không đổi tỉ lệ trả; súng mức cao khác hẳn súng mức thấp; bảng mô tả cá đẹp hơn.
-- E. Trò đặt cửa: ô sảnh và trong bàn hiện tổng cược, số người mỗi cửa tự nhảy; thông báo nổ hũ. Số mô phỏng chỉ ở bản DEV (`dev/`), bản LIVE chỉ hiện số thật hoặc ẩn (theo luật "LIVE bỏ mọi thứ gian lận" chủ dự án chốt 24/12).
+## Đợt hình và sảnh (chủ dự án giao 25/12) — ĐÃ LÀM XONG và gộp (ca `ca-2512-0515`, 25/12), chờ chủ dự án xem
+Ảnh mẫu chủ dự án nhắc ("của người ta") chưa tới được phiên cloud: đã làm theo mô tả, có ảnh thì chỉnh lại. Chưa thử điện thoại thật.
+- A. Ô sảnh: Tài Xỉu, Bầu Cua, Xóc Đĩa khác hẳn nhau; bắn cá mỗi ô một con chủ đề; bỏ chồn, chuột chũi, ong. Trong Bụi Đỏ, Mỏ Vàng, Xưởng Kẹo, Vườn Trái Ngọt, Thần Tài cũng thay nhân vật bằng vật chủ đề. Hình tải ở sảnh giảm khoảng một nửa.
+- B. Casino Live: bàn toàn màn, bấm thẳng vào ô trên bàn, mỗi bàn một nền và vật chủ đề. Có người chia bài áo kín (theo lời dặn mới hơn trong `dang-do/README.md`).
+- C. Rồng Hổ, Baccarat chơi với máy: bàn toàn màn; đầu rồng, hổ gầm nhe nanh, mắt sáng không con ngươi; đổi con hổ cũ ở mọi chỗ, kể cả Rồng Biển Mây.
+- D. Bắn cá: cá vào từ bốn phía, tản đều cả bể, 21-41 con trên màn; bốn bậc súng khác hẳn nhau; bảng cá mới. Luật, tỉ lệ trả giữ nguyên.
+- E. Bàn đặt cửa: ô to, số người và tổng cược mỗi cửa (chỉ DEV), biển nổ hũ. Baccarat thêm sáu cửa phụ và Hòa 8:1 theo hệ số trong ảnh (tỉ lệ trả từng cửa ghi ở `PLAN.md`).
+- Các bản vá ở `docs/cloud/dang-do/` đều đã gộp, chỉ còn để tra lại.
 
 ## Chủ dự án quyết ngày 25/12 (làm TRƯỚC mục "Sẵn sàng"; việc đụng chip, quyền phải có agent khác review)
 **Phần dở của `ca-2412-1915` đã làm xong và gộp (ca `ca-2512-0515`, 25/12).** Việc 1, 2, 3, 4, 8 và trò Mậu Binh: đã test, ba agent khác người viết đã review, lỗi tìm ra đã sửa kèm test. Chi tiết ở "Đã xong". Việc 5 (nhân vật ba trò quay) bỏ theo yêu cầu mới.
@@ -46,7 +45,9 @@ Còn lại, ai rảnh thì nhận:
 1. Bước 10 của `docs/live-may-chu-giu-chip.md`: diễn tập trên bản chép dữ liệu THẬT (cần chủ dự án), đo tải qua proxy. Phần dữ liệu giả đã đo xong.
 2. Gộp chung mã nút Quay, Tự quay của các trò quay (`g/slot.js`, `g/quay.js`, `g/vuontrai.js`, `g/thantai.js`, `g/khongoc.js`).
 3. Tự đánh cho ghế Liêng ở bàn bài quản trị (DEV).
-4. Khẩu súng ở ô sảnh Bụi Đỏ (`ssSungLuc` trong `g/sanhsong.js`) còn vẽ phẳng.
+4. Rồng Biển Mây: con rồng cạnh khung và ở màn thắng lớn còn kiểu hoạt hình, kém con rồng mới ở ô sảnh.
+5. Cảnh Rồng Hổ ở sảnh tải hai dải hình khoảng 280 và 310 KB: làm bản nhỏ cho điện thoại.
+6. `docs/thiet-ke-slot.md` còn tả nhân vật cũ của các trò quay.
 - Hình rồng, phượng ở bảng quảng cáo (1,7 MB): nén lại thì xấu đi rõ, giữ nguyên. Muốn nhẹ hơn thì xuất lại từ `assets/generated/nguon/linhthu*.py`.
 
 ## Chờ bạn
@@ -54,6 +55,9 @@ Trả lời được câu nào thì trả lời; chưa trả lời thì việc k
 
 1. Tạo tài khoản quản trị cho người duyệt (trang quản trị, mục Bảo vệ, "Thêm quản trị").
 2. Gửi văn bản của luật sư về tiền thật trước khi làm thanh toán.
+3. Trò "Mỏ Vàng Chuột Chũi" không còn chuột chũi: muốn đổi tên gì (vd. "Mỏ Vàng")?
+4. Bàn Rồng Hổ, Baccarat chơi với máy hiện không có người chia bài (chỉ Casino Live có). Có muốn thêm không?
+5. Mặt người chia bài lấy từ ảnh bạn gửi: nếu là ảnh người thật thì cần có quyền dùng trước khi đưa game lên mạng.
 
 ## Ghi chú kỹ thuật (không cần trả lời)
 - Công bằng và giới hạn chưa phủ: Casino Live (người chơi chỉ kiểm được hạt của mình nằm trong hạt chung của bàn, không kiểm được hạt người khác là thật, nên chưa loại được việc máy chủ tự thêm hạt để chọn kết quả; muốn loại phải dùng nguồn ngẫu nhiên công khai bên ngoài), ván khách chưa đăng nhập (rút ở trình duyệt, không bị chặn). Hạt bí mật nằm trong cơ sở dữ liệu nên ai mở được tệp đó thì đọc được; muốn giấu cả với quản trị phải tách dịch vụ rút số.

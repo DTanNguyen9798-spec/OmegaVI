@@ -1,6 +1,6 @@
 # Đợt hình và sảnh: phần dở dang (chủ dự án bảo tạm dừng 25/12)
 
-CHƯA GỘP, CHƯA REVIEW. Chỉ làm tiếp khi chủ dự án bảo. Mỗi tệp là `git diff --binary`, áp bằng `git apply --3way docs/cloud/dang-do/<tệp>` trên nhánh làm việc.
+ĐÃ GỘP HẾT vào nhánh làm việc ngày 25/12 (ca `ca-2512-0515`), đừng áp lại. Dưới đây chỉ để tra. Mỗi tệp là `git diff --binary`, áp bằng `git apply --3way docs/cloud/dang-do/<tệp>` trên nhánh làm việc.
 
 | Tệp | Nội dung | Trạng thái |
 |---|---|---|
