@@ -162,3 +162,6 @@ Các đường quản trị này cộng gộp cả lịch sử, chỉ chạy khi
 
 Muốn giảm tiếp cần đưa nốt sang luồng phụ hoặc giữ sẵn số tổng theo ngày; thêm chỉ mục không giúp nhiều vì phải đọc gần hết bảng.
 Quy mô 5000 người: xem mục "Tải máy chủ đo lại" ở trên.
+
+## Đã thử nhưng không áp dụng: tải muộn ảnh rồng, phượng (25/12/2026)
+Hai ảnh `ca_rong.webp`, `linhthu_phuong.webp` thuộc trang đầu của bảng quảng cáo. Thử chỉ tải khi trang sắp hiện lại: mạng 1,6 Mbit/s không bớt byte nào lúc tải xong (2,06 MB), mạng không bóp bớt 0,7 đến 1,8 MB trong 20 giây đầu, đổi lại lần hiện đầu tiên không có rồng phượng. Giữ như cũ vì mất hình ở trang đầu.
