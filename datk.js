@@ -104,7 +104,7 @@ function soiHet(db, run, luc = Date.now()) {
   let nguoi = 0, van = 0, soThu = 0;
   for (const { id } of q("SELECT id FROM players WHERE loai = 'nguoi' AND name NOT LIKE 'da\\_xoa\\_%' ESCAPE '\\'").all()) {
     let n = 0; const dem = function* (l) { for (const x of l) { n++; yield x; } };
-    const r = soiNguoi(dem(doc.iterate(id, tu)), coLive ? dem(loc(docLive.iterate(id, tu))) : [], luat, ep.get(id));
+    const r = soiNguoi(dem(doc.all(id, tu)), coLive ? dem(loc(docLive.all(id, tu))) : [], luat, ep.get(id)); // all() nhanh hon iterate() gan nua
     if (n) nguoi++; van += n; soThu += r.thu.length;
     if (r.may.length) may.push({ id, dau: r.may });
     for (const g of r.thu) if (g.ln > 4) hen.push({ id, g }); // duoi 4 thi khong bao gio dat nguong (can it nhat ln(PHEP / NGHI_MAY) = 9)

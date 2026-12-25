@@ -85,6 +85,7 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, lim, qt
     CREATE INDEX IF NOT EXISTS gt_so_pid_tu ON gt_so(pid, tu, tang, so);
     CREATE INDEX IF NOT EXISTS gt_so_ngay ON gt_so(ngay, loai, tu);
     CREATE INDEX IF NOT EXISTS gt_so_ngay_pid ON gt_so(ngay, pid, loai, so);
+    CREATE INDEX IF NOT EXISTS gt_so_ds ON gt_so(khoa, pid, so) WHERE loai = 'doanhso';
     CREATE TABLE IF NOT EXISTS gt_nhan(id INTEGER PRIMARY KEY AUTOINCREMENT, at INTEGER NOT NULL, pid INTEGER NOT NULL, so INTEGER NOT NULL, den INTEGER NOT NULL);
     CREATE INDEX IF NOT EXISTS gt_nhan_pid ON gt_nhan(pid, id);
     CREATE TABLE IF NOT EXISTS gt_cau(id INTEGER PRIMARY KEY CHECK(id = 1), json TEXT NOT NULL);
@@ -104,9 +105,10 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, lim, qt
 
   // ---- Gan cay ----
   // Chuoi tren cua pid, gan truoc; dung neu du lieu lo bi vong
-  function chuoi(pid, toiDaTang = 1000) {
+  const chaCua = pid => q('SELECT cha FROM gt_tv WHERE pid = ?').get(pid)?.cha;
+  function chuoi(pid, toiDaTang = 1000, cha = chaCua) {
     const ds = [], thay = new Set([pid]);
-    for (let x = q('SELECT cha FROM gt_tv WHERE pid = ?').get(pid)?.cha; x != null && !thay.has(x) && ds.length < toiDaTang; x = q('SELECT cha FROM gt_tv WHERE pid = ?').get(x)?.cha) { ds.push(x); thay.add(x); }
+    for (let x = cha(pid); x != null && !thay.has(x) && ds.length < toiDaTang; x = cha(x)) { ds.push(x); thay.add(x); }
     return ds;
   }
   function ganCha(con, cha) {
@@ -151,71 +153,93 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, lim, qt
         END) n FROM choi_van WHERE kb IS NULL AND luc >= ? AND luc < ? GROUP BY pid`).all(a, b)) mot(x.pid).ds += x.n;
     if (coBang('sk_nhan')) for (const x of q("SELECT pid, SUM(amount) n FROM sk_nhan WHERE reward = 'chip' AND at >= ? AND at < ? GROUP BY pid").all(a, b)) mot(x.pid).nhan += x.n;
     // Bang van cu bi don sau 30 ngay: chi tang, khong ghi de bang so nho hon
-    for (const [pid, x] of o) q('INSERT INTO gt_ds VALUES(?, ?, ?, ?) ON CONFLICT DO UPDATE SET ds = MAX(ds, excluded.ds), nhan = MAX(nhan, excluded.nhan)').run(d, pid, x.ds, x.nhan);
+    for (const [pid, x] of o) q('INSERT INTO gt_ds VALUES(?, ?, ?, ?) ON CONFLICT DO UPDATE SET ds = MAX(ds, excluded.ds), nhan = MAX(nhan, excluded.nhan) WHERE excluded.ds > ds OR excluded.nhan > nhan').run(d, pid, x.ds, x.nhan);
   }
   const ds1 = (pid, tu, den) => q('SELECT TOTAL(ds) n FROM gt_ds WHERE pid = ? AND ngay BETWEEN ? AND ?').get(pid, tu, den).n;
   const conCua = pid => q('SELECT pid FROM gt_tv WHERE cha = ? AND nghi = 0').all(pid).map(x => x.pid);
+  // Khoang 30 ngay ket thuc o gio nay. Nho lan truoc: doi gio ra ngay ton, ma xet cap goi hang nghin lan cung mot gio
+  let ky = {};
+  const bamNgay = nay => { if (ky.nay !== nay) { const den = ngayCua(nay); ky = { nay, khoang: [lui(den, 29), den] }; } return ky.khoang; };
   // F1 hoat dong va doanh so nhom trong 30 ngay
-  function thanhTich(pid, tang, nay = Date.now(), c = cau()) {
-    const den = ngayCua(nay), tu = lui(den, 29), thay = new Set([pid]); let f1 = 0, nhom = 0, lop = [pid];
+  function thanhTich(pid, tang, nay = Date.now(), c = cau(), cac = conCua, tong = ds1) {
+    const [tu, den] = bamNgay(nay), thay = new Set([pid]); let f1 = 0, nhom = 0, lop = [pid];
     for (let t = 0; t < tang && lop.length; t++) {
       const sau = [];
-      for (const x of lop) for (const y of conCua(x)) {
+      for (const x of lop) for (const y of cac(x)) {
         if (thay.has(y)) continue; thay.add(y); sau.push(y);
-        const d = ds1(y, tu, den); nhom += d; if (!t && d >= Math.max(1, c.f1Toi)) f1++;
+        const d = tong(y, tu, den); nhom += d; if (!t && d >= Math.max(1, c.f1Toi)) f1++;
       }
       lop = sau;
     }
     return { f1, nhom };
   }
-  const bacDu = (pid, c, nay = Date.now()) => { const t = thanhTich(pid, c.tyLe.length, nay, c); return c.cap.findLastIndex(k => t.f1 >= k.f1 && t.nhom >= k.nhom); };
+  const bacDu = (pid, c, nay = Date.now(), cac, tong) => { const t = thanhTich(pid, c.tyLe.length, nay, c, cac, tong); return c.cap.findLastIndex(k => t.f1 >= k.f1 && t.nhom >= k.nhom); };
+  // ---- Bo nho cua MOT luot chot: chot hoi tung nguoi hang tram nghin cau (lan dau co nguoi mo trang phai cho 2 s), nen doc gon mot lan ----
+  // Doanh so mot nguoi trong mot khoang ngay, hoi mot lan roi nho. Mot bo nho chi dung cho mot khoang
+  const dsNho = () => { const m = new Map(); return (pid, tu, den) => { let n = m.get(pid); if (n === undefined) m.set(pid, n = ds1(pid, tu, den)); return n; }; };
+  function cay() {
+    const nguoi = new Map(), con = new Map();
+    for (const m of q('SELECT pid, cha, khoa, cap, cap_luc, nghi FROM gt_tv ORDER BY pid').all()) {
+      nguoi.set(m.pid, m);
+      if (m.cha != null && !m.nghi) (con.get(m.cha) ?? con.set(m.cha, []).get(m.cha)).push(m.pid);
+    }
+    return { nguoi, con: pid => con.get(pid) ?? [], ds30: dsNho() };
+  }
   // Len ngay khi du; khong du thi giu them giuNgay roi moi xuong mot bac
-  function xetCap(nay = Date.now()) {
+  function xetCap(nay, { nguoi, con, ds30 }) {
     const c = cau();
     for (const m of q('SELECT pid, cap, cap_luc FROM gt_tv WHERE cap > 0 OR pid IN (SELECT cha FROM gt_tv WHERE cha IS NOT NULL)').all()) {
-      const du = bacDu(m.pid, c, nay);
+      const du = bacDu(m.pid, c, nay, con, ds30);
       let moi = Math.min(m.cap, c.cap.length - 1), luc = m.cap_luc;
       if (du >= moi) { moi = du; luc = nay; }
       else if (nay - luc >= c.giuNgay * NGAY) { moi = Math.max(du, moi - 1); luc = nay; }
-      if (moi !== m.cap || luc !== m.cap_luc) q('UPDATE gt_tv SET cap = ?, cap_luc = ? WHERE pid = ?').run(moi, luc, m.pid);
+      if (moi !== m.cap || luc !== m.cap_luc) { q('UPDATE gt_tv SET cap = ?, cap_luc = ? WHERE pid = ?').run(moi, luc, m.pid); Object.assign(nguoi.get(m.pid), { cap: moi, cap_luc: luc }); }
     }
   }
 
   // ---- Chot. Goi trong giao dich ----
   function chot(d, nay = Date.now()) {
     const nayC = cau(), c = cauNgay(d); if (!nayC.bat || !c.bat || d > ngayCua(nay)) return 0; // tat la ngung moi ngay, ke ca ngay da qua
-    gomNgay(d); xetCap(nay);
+    gomNgay(d); const bo = cay(), { con, ds30 } = bo; xetCap(nay, bo);
+    const tvCua = pid => bo.nguoi.get(pid) ?? bo.nguoi.set(pid, tv(pid)).get(pid), chaNho = pid => bo.nguoi.get(pid)?.cha;
+    const tk = new Map(q('SELECT id, locked, loai FROM players').all().map(p => [p.id, p]));
     // Bac luu trong gt_tv theo ban DANG chay. Ngay cu dung ban khac thi xet bac rieng theo ban do, khong luu
-    const cungBan = JSON.stringify(c) === JSON.stringify(nayC), bac = new Map(), bacCua = pid => { if (cungBan) return Math.min(tv(pid).cap, c.cap.length - 1); if (!bac.has(pid)) bac.set(pid, bacDu(pid, c, nay)); return bac.get(pid); };
-    let them = 0;
-    const tong = (dk, ...a) => q(`SELECT TOTAL(so) n FROM gt_so WHERE ${dk}`).get(...a).n;
-    let caNgay = tong('ngay = ?', d); // da ghi ca he thong trong ngay: doc mot lan roi cong don, doc lai moi lan thi cham theo binh phuong
+    const cungBan = JSON.stringify(c) === JSON.stringify(nayC), bac = new Map(), bacCua = pid => { if (cungBan) return Math.min(tvCua(pid).cap, c.cap.length - 1); if (!bac.has(pid)) bac.set(pid, bacDu(pid, c, nay, con, ds30)); return bac.get(pid); };
+    let them = 0, caNgay = 0; // caNgay: da ghi ca he thong trong ngay
+    // Cac tong cua so ngay d (theo nguoi, theo nguon): doc mot lan roi cong don khi ghi
+    const theoNguoi = new Map(), theoNguon = new Map(), tuCuoc = new Map(), quanLy = new Map();
+    const cong = (m, k, so) => m.set(k, (m.get(k) ?? 0) + so), doc = (m, k) => m.get(k) ?? 0;
+    const vaoSo = (pid, loai, tu, tang, so) => {
+      caNgay += so; cong(theoNguoi, pid, so); cong(theoNguon, `${loai} ${tu} ${tang}`, so);
+      if (loai === 'cuoc' || loai === 'nhan') cong(tuCuoc, pid, so); else if (loai === 'quanly') cong(quanLy, pid, so);
+    };
+    for (const x of q('SELECT pid, loai, tu, tang, so FROM gt_so WHERE ngay = ?').all(d)) vaoSo(x.pid, x.loai, x.tu, x.tang, x.so);
+    const thang = d.slice(0, 7), dsThang = dsNho(), daThuong = new Map(q("SELECT pid, TOTAL(so) n FROM gt_so WHERE loai = 'doanhso' AND khoa = ? GROUP BY pid").all(thang).map(x => [x.pid, x.n]));
     // daCo: so da ghi cho cung mot nguon; chi bu phan thieu, roi cat theo tran nguoi va tran he thong cua ngay
     const ghi = (pid, loai, tu, tang, khoa, goc, muon, daCo) => {
-      const so = Math.floor(Math.min(muon - daCo, c.tran.nguoiNgay - tong('ngay = ? AND pid = ?', d, pid), c.tran.heThongNgay - caNgay));
-      if (so > 0) { q('INSERT INTO gt_so(at, ngay, pid, loai, tu, tang, khoa, goc, so) VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?)').run(nay, d, pid, loai, tu, tang, khoa, goc, so); them += so; caNgay += so; }
+      const so = Math.floor(Math.min(muon - daCo, c.tran.nguoiNgay - doc(theoNguoi, pid), c.tran.heThongNgay - caNgay));
+      if (so > 0) { q('INSERT INTO gt_so(at, ngay, pid, loai, tu, tang, khoa, goc, so) VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?)').run(nay, d, pid, loai, tu, tang, khoa, goc, so); them += so; vaoSo(pid, loai, tu, tang, so); if (loai === 'doanhso') cong(daThuong, pid, so); }
     };
-    const nhanDuoc = pid => { const p = chuTk(pid), m = tv(pid); return duocNhan(p) && !m.khoa ? c.cap[bacCua(pid)] : null; };
+    const nhanDuoc = pid => { const p = tk.get(pid), m = tvCua(pid); return duocNhan(p) && !m.khoa ? c.cap[bacCua(pid)] : null; };
     for (const x of q('SELECT g.pid, g.ds, g.nhan, t.nghi FROM gt_ds g JOIN gt_tv t ON t.pid = g.pid JOIN players p ON p.id = g.pid WHERE g.ngay = ? AND p.loai = \'nguoi\' AND t.cha IS NOT NULL ORDER BY g.pid').all(d)) {
       if (x.nghi && c.chanCungMang) continue;
-      chuoi(x.pid, 5).forEach((nguoi, t) => {
+      chuoi(x.pid, 5, chaNho).forEach((nguoi, t) => {
         const k = nhanDuoc(nguoi); if (!k || t >= k.tang) return;
         for (const [loai, goc, ty] of [['cuoc', x.ds, c.tyLe[t]], ['nhan', x.nhan, c.tyLeNhan[t]]]) {
           // Moi (ngay, nguon, tang) chi tra mot lan, du sau do nguoi gioi thieu co bi doi
-          if (goc && ty) ghi(nguoi, loai, x.pid, t + 1, '', goc, goc * ty / 100 * k.heSo, tong('ngay = ? AND loai = ? AND tu = ? AND tang = ?', d, loai, x.pid, t + 1));
+          if (goc && ty) ghi(nguoi, loai, x.pid, t + 1, '', goc, goc * ty / 100 * k.heSo, doc(theoNguon, `${loai} ${x.pid} ${t + 1}`));
         }
       });
     }
-    const thang = d.slice(0, 7);
     for (const m of q('SELECT DISTINCT cha pid FROM gt_tv WHERE cha IS NOT NULL ORDER BY cha').all()) {
       const k = nhanDuoc(m.pid); if (!k) continue;
-      const f1 = conCua(m.pid);
+      const f1 = con(m.pid);
       if (k.ql) {
-        const goc = f1.reduce((s, y) => s + tong("ngay = ? AND pid = ? AND loai IN ('cuoc', 'nhan')", d, y), 0);
-        if (goc) ghi(m.pid, 'quanly', 0, 0, '', goc, goc * k.ql / 100, tong("ngay = ? AND pid = ? AND loai = 'quanly'", d, m.pid));
+        const goc = f1.reduce((s, y) => s + doc(tuCuoc, y), 0);
+        if (goc) ghi(m.pid, 'quanly', 0, 0, '', goc, goc * k.ql / 100, doc(quanLy, m.pid));
       }
-      const ds = f1.reduce((s, y) => s + ds1(y, thang + '-01', d), 0), moc = c.mocDs.filter(x => ds >= x.ds).at(-1);
-      if (moc) ghi(m.pid, 'doanhso', 0, 0, thang, ds, moc.thuong, tong("pid = ? AND loai = 'doanhso' AND khoa = ?", m.pid, thang));
+      const ds = f1.reduce((s, y) => s + dsThang(y, thang + '-01', d), 0), moc = c.mocDs.filter(x => ds >= x.ds).at(-1);
+      if (moc) ghi(m.pid, 'doanhso', 0, 0, thang, ds, moc.thuong, doc(daThuong, m.pid));
     }
     return them;
   }
@@ -300,7 +324,8 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, lim, qt
         cau: c, phienBan: bam(c), toiDa: toiDa(c), canDuyet: Number.isFinite(canDuyet) ? canDuyet : null,
         lichSu: q("SELECT at, admin, detail FROM audit WHERE action = 'Đổi cấu hình giới thiệu' ORDER BY id DESC LIMIT 20").all(),
         tong: { thanhVien: q('SELECT COUNT(*) n FROM gt_tv').get().n, coCha: q('SELECT COUNT(*) n FROM gt_tv WHERE cha IS NOT NULL').get().n, nghi: q('SELECT COUNT(*) n FROM gt_tv WHERE nghi = 1').get().n, homNay: t('ngay = ?', nay), ba_muoi: t('ngay >= ?', lui(nay, 29)), tatCa: t('1'), daNhan: q('SELECT TOTAL(so) n FROM gt_nhan').get().n, doanhSo30: q('SELECT TOTAL(ds) n FROM gt_ds WHERE ngay >= ?').get(lui(nay, 29)).n },
-        dau: q('SELECT s.pid id, p.name ten, TOTAL(s.so) so FROM gt_so s JOIN players p ON p.id = s.pid WHERE s.ngay >= ? GROUP BY s.pid ORDER BY so DESC, s.pid LIMIT 20').all(lui(nay, 29)),
+        // Cong truoc roi moi noi ten. +pid: de SQLite doc theo ngay tren chi muc phu (ngay, pid) thay vi do tung dong so theo pid
+        dau: q('SELECT s.pid id, p.name ten, s.so FROM (SELECT pid, TOTAL(so) so FROM gt_so WHERE ngay >= ? GROUP BY +pid) s JOIN players p ON p.id = s.pid ORDER BY s.so DESC, s.pid LIMIT 20').all(lui(nay, 29)),
       };
     }),
     // Chi tinh, khong luu

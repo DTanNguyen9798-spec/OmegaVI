@@ -181,3 +181,18 @@ Hai ảnh `ca_rong.webp`, `linhthu_phuong.webp` thuộc trang đầu của bản
 - Kết quả: `/api/dl` (15 lần hỏi), `qt/bc` (5) và `/api/minhbach` của bản cũ và mới giống nhau từng byte (trừ giờ tính `luc`), trên dữ liệu 5000 người đã thêm ván nhiều bước, tài khoản máy, tiền trả khác nhau. Có test `test/hieunang.test.js`.
 - `tai/lon.js`: in thêm thời gian lần gọi đầu; 6 đường trước đây 404 vì thiếu tham số nay gọi đúng. Dữ liệu giả của nó để `choi_van.van` trống, nên số `minhbach` ở bảng trên chủ yếu là phần Casino Live (điền `van` vào thì 10,9 s còn 1,5 s).
 - Thấy khi đo, chưa sửa: `/api/gt/toi` lần đầu 2,1 s, `/api/admin/datk/nghi` lần đầu 0,9 s, `/api/admin/gt` 0,33 s.
+
+## Cây giới thiệu và soi máy ở 5000 người (25/12/2026, đợt sau)
+`node tai/lon.js 5000` (DEV), máy 4 nhân, load average 1-4, chạy xen kẽ mã cũ và mới, mỗi bản 2 lượt.
+
+| Việc | trước | sau |
+|---|---|---|
+| `GET /api/gt/toi` lần đầu (có chốt) | 1,6-1,7 s | 0,39-0,45 s |
+| `GET /api/admin/gt` | 260-290 ms | 80 ms |
+| `GET /api/admin/datk/nghi` lần đầu (luồng phụ) | 0,73-0,78 s | 0,64-0,71 s |
+| `POST /api/admin/gt/chot` | 1,6-1,7 s | 0,3 s |
+| Mở máy chủ (chốt bù 7 ngày) | 7,2-7,5 s | 2,3-2,6 s |
+
+- `gioithieu.js`: mỗi lượt chốt đọc gọn một lần (cây, tài khoản, tổng sổ của ngày, thưởng doanh số của tháng) và nhớ doanh số từng người, thay cho vài trăm nghìn câu hỏi lẻ. Không ghi lại dòng `gt_ds` không đổi. Thêm chỉ mục phần `gt_so_ds` (chỉ dòng thưởng doanh số). Bảng "người nhận nhiều nhất" cộng theo ngày trước rồi mới nối tên.
+- `datk.js`: đọc ván bằng `all()` thay `iterate()`. Phần còn lại chủ yếu là nạp trò, tính tỉ lệ trả và đọc ván Casino Live; muốn giảm nữa phải thêm chỉ mục trên bảng đặt cược, chưa làm.
+- Kết quả giống từng byte: `test/gioithieu-nhanh.test.js` (mã băm lấy từ mã cũ, 3 bộ cấu hình). Đã so thêm cũ/mới một lần trên 5000 người (4 kịch bản: khóa, nghi, trần chạm, đổi cấu hình), gồm cả kết quả soi máy.
