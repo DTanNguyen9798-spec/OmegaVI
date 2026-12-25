@@ -105,16 +105,16 @@ Cóc ngậm tiền|Sapo di plaka
 Hồ lô ngọc|Kalbas di jade
 Tiền cổ|Moneda bieu
 Quạt trầm|Wairu di sándalo
-Thần Tài|Dios di Rikesa
+Hũ vàng|Pòchi di oro
 # đường trúng|# liña ganador
 Chưa trúng|No a gana
-# Thần Tài|# Dios di Rikesa
+# Hũ vàng|# Pòchi di oro
 # Thỏi vàng|# Staf di oro
 # Cóc ngậm tiền|# Sapo di plaka
 # Hồ lô ngọc|# Kalbas di jade
 # Tiền cổ|# Moneda bieu
 # Quạt trầm|# Wairu di sándalo
-Tượng Thần Tài thay được mọi hình, đường có Thần Tài thay hình được nhân đôi.|Dios di Rikesa ta remplasá kualke símbolo, i e liña ku e kompletá ta paga dòbel.
+Hũ vàng thay được mọi hình, đường có Hũ vàng thay hình được nhân đôi.|E Pòchi di oro ta remplasá kualke símbolo, i e liña ku e kompletá ta paga dòbel.
 # cách trúng|# manera di gana
 Ngọc bích|Disko di jade
 Trống đồng|Tambú di brons
@@ -997,7 +997,7 @@ Quân Q gỗ|Q di palu
 Ủng da|Bota di kueru
 Nồi đậu|Wea di bonchi
 Ngựa gỗ|Kabai di zoya
-Cảnh trưởng Gấu Mèo|Sheriff Mapache
+Cặp súng lục|Dos revòlver
 Huy hiệu x#|Plachi x#
 Tem thư|Karta ku stèmpel
 Tem thư (ô bất kỳ)|Karta ku stèmpel (unda ku ta)
@@ -1006,7 +1006,7 @@ Tem thư (ô bất kỳ)|Karta ku stèmpel (unda ku ta)
 Cuốc|Piki
 Xe goòng|Garoshi di mina
 Mũ đèn|Hèlm ku lus
-Chuột chũi|Mòl
+Bó thuốc nổ|Pakete di dinamita
 Cuốc bạc|Piki di plata
 Cục vàng|Pida oro
 Quạt lụa|Wairu di seda
@@ -1188,7 +1188,7 @@ Măng cụt|Mangostan
 Thanh long|Fruta di draak
 Xoài chín|Manggo hechu
 Dưa hấu|Patia
-Ong vàng|Abeha di oro
+Hũ mật vàng|Pòchi di honing di oro
 thay mọi trái|ta remplasá kualke fruta
 Hệ số theo lần nổ|Multiplikador pa eksploshon
 Đủ # trái trên một dây là nổ|# fruta riba un liña ta bòm
@@ -1198,7 +1198,7 @@ Nổ # lần, nhận #.|# eksploshon, a risibí #.
 Chip nhận cho một dây ở mức đặt #, với # · # · # trái liền nhau, chưa nhân hệ số.|Chip pa liña na apuesta #, pa # · # · # fruta siguí, promé ku multiplikador.
 # dây cố định, tính từ cột ngoài cùng bên trái.|# liña fiho, kontá for di e kolom mas robes.
 Mỗi dây trả một lần, các dây cộng dồn.|Kada liña ta paga un biaha; liñanan ta suma.
-Ong vàng chỉ ra ở cột #, #, #.|E abeha di oro ta sali den kolom #, #, # so.
+Hũ mật vàng chỉ ra ở cột #, #, #.|E pòchi di honing di oro ta sali den kolom #, #, # so.
 Trái trúng nổ, trái phía trên rơi xuống và trái mới lấp chỗ trống.|Fruta ganador ta bòm, fruta ariba ta kai i fruta nobo ta yena e habrínan.
 Hết dây trúng thì xong ván.|E ronda ta kaba ora niun liña no gana.
 Hệ số theo từng lần nổ liên tiếp: x#, x#, x#, x#, x#, sau đó giữ x#.|Multiplikador pa kada eksploshon siguí: x#, x#, x#, x#, x#, despues ta keda x#.

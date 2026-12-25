@@ -105,16 +105,16 @@ Cóc ngậm tiền|Geldpad
 Hồ lô ngọc|Jadekalebas
 Tiền cổ|Oude munt
 Quạt trầm|Sandelhouten waaier
-Thần Tài|God van de Rijkdom
+Hũ vàng|Pot met goud
 # đường trúng|# winlijnen
 Chưa trúng|Geen prijs
-# Thần Tài|# Goden van de Rijkdom
+# Hũ vàng|# Potten met goud
 # Thỏi vàng|# Goudstaven
 # Cóc ngậm tiền|# Geldpadden
 # Hồ lô ngọc|# Jadekalebassen
 # Tiền cổ|# Oude munten
 # Quạt trầm|# Sandelhouten waaiers
-Tượng Thần Tài thay được mọi hình, đường có Thần Tài thay hình được nhân đôi.|De God van de Rijkdom vervangt elk symbool, en een lijn die hij afmaakt betaalt dubbel.
+Hũ vàng thay được mọi hình, đường có Hũ vàng thay hình được nhân đôi.|De Pot met goud vervangt elk symbool, en een lijn die hij afmaakt betaalt dubbel.
 # cách trúng|# manieren om te winnen
 Ngọc bích|Jadeschijf
 Trống đồng|Bronzen trom
@@ -997,7 +997,7 @@ Quân Q gỗ|Houten Q
 Ủng da|Leren laars
 Nồi đậu|Bonenpot
 Ngựa gỗ|Hobbelpaard
-Cảnh trưởng Gấu Mèo|Sheriff Wasbeer
+Cặp súng lục|Twee revolvers
 Huy hiệu x#|Penning x#
 Tem thư|Gefrankeerde brief
 Tem thư (ô bất kỳ)|Gefrankeerde brief (overal)
@@ -1006,7 +1006,7 @@ Tem thư (ô bất kỳ)|Gefrankeerde brief (overal)
 Cuốc|Houweel
 Xe goòng|Mijnkar
 Mũ đèn|Lamphelm
-Chuột chũi|Mol
+Bó thuốc nổ|Bundel dynamiet
 Cuốc bạc|Zilveren houwelen
 Cục vàng|Goudklomp
 Quạt lụa|Zijden waaier
@@ -1188,7 +1188,7 @@ Măng cụt|Mangistan
 Thanh long|Drakenfruit
 Xoài chín|Rijpe mango
 Dưa hấu|Watermeloen
-Ong vàng|Gouden bij
+Hũ mật vàng|Gouden honingpot
 thay mọi trái|vervangt elke vrucht
 Hệ số theo lần nổ|Vermenigvuldiger per barst
 Đủ # trái trên một dây là nổ|# vruchten op één lijn barsten
@@ -1198,7 +1198,7 @@ Nổ # lần, nhận #.|# keer gebarsten, # ontvangen.
 Chip nhận cho một dây ở mức đặt #, với # · # · # trái liền nhau, chưa nhân hệ số.|Chips per lijn bij inzet #, voor # · # · # vruchten op rij, vóór de vermenigvuldiger.
 # dây cố định, tính từ cột ngoài cùng bên trái.|# vaste lijnen, geteld vanaf de linkerkolom.
 Mỗi dây trả một lần, các dây cộng dồn.|Elke lijn betaalt één keer; lijnen tellen op.
-Ong vàng chỉ ra ở cột #, #, #.|De gouden bij verschijnt alleen in kolommen #, #, #.
+Hũ mật vàng chỉ ra ở cột #, #, #.|De gouden honingpot verschijnt alleen in kolommen #, #, #.
 Trái trúng nổ, trái phía trên rơi xuống và trái mới lấp chỗ trống.|Winnend fruit barst, fruit erboven valt en nieuw fruit vult de gaten.
 Hết dây trúng thì xong ván.|De ronde eindigt als geen lijn wint.
 Hệ số theo từng lần nổ liên tiếp: x#, x#, x#, x#, x#, sau đó giữ x#.|Vermenigvuldiger per barst op rij: x#, x#, x#, x#, x#, daarna blijft x#.

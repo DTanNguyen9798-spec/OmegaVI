@@ -125,9 +125,9 @@ const qyScat = (g, k) => qyRow(k, `${g.sym[k][0]} (ô bất kỳ)`, [3, 4, 5].ma
 // sym: khoa: [ten, cap quy 0..3, kieu cu dong khi trung]
 const QY = {
   caoboi: {
-    name: 'Thị Trấn Bụi Đỏ', cols: 5, rows: 3, T: QY_CB, rtp: '96,63', tag: '243 cách', start: 'Chọn mức rồi quay',
+    name: 'Thị Trấn Bụi Đỏ', vat: ['o_chu', 'snoi'], cols: 5, rows: 3, T: QY_CB, rtp: '96,63', tag: '243 cách', start: 'Chọn mức rồi quay',
     cau: ['Hình giống nhau ở cột 1, 2 và 3 là trúng.', 'Số cách bằng tích số ô khớp của từng cột.', 'Huy hiệu x2 tính là 2 ô, x3 tính là 3 ô.', TQ_CAU_CHUNG],
-    sym: { a: ['Quân A gỗ', 0, 'lac'], k: ['Quân K gỗ', 0, 'lac'], q: ['Quân Q gỗ', 0, 'lac'], ung: ['Ủng da', 1, 'nhun'], noi: ['Nồi đậu', 1, 'nhun'], ngua: ['Ngựa gỗ', 2, 'dua'], chon: ['Cảnh trưởng Gấu Mèo', 3, 'nhay'], w2: ['Huy hiệu x2', 3, 'xoay'], w3: ['Huy hiệu x3', 3, 'xoay'], tem: ['Tem thư', 3, 'lac'] },
+    sym: { a: ['Quân A gỗ', 0, 'lac'], k: ['Quân K gỗ', 0, 'lac'], q: ['Quân Q gỗ', 0, 'lac'], ung: ['Ủng da', 1, 'nhun'], noi: ['Nồi đậu', 1, 'nhun'], ngua: ['Ngựa gỗ', 2, 'dua'], chon: ['Cặp súng lục', 3, 'nhay'], w2: ['Huy hiệu x2', 3, 'xoay'], w3: ['Huy hiệu x3', 3, 'xoay'], tem: ['Tem thư', 3, 'lac'] },
     round: (bet, r = rnd) => qyFreeRound(QY_CB, qyCbSpin, bet, r),
     note: s => s.ways.map(x => `${QY.caoboi.sym[x.sym][0]} ${x.x} cách`),
     paytable() {
@@ -136,9 +136,9 @@ const QY = {
     },
   },
   movang: {
-    name: 'Mỏ Vàng Chuột Chũi', cols: 5, rows: 3, T: QY_MV, rtp: '95,97', tag: '10 dòng', start: 'Chọn mức rồi quay',
+    name: 'Mỏ Vàng Chuột Chũi', vat: ['o_chu', 'sda'], cols: 5, rows: 3, T: QY_MV, rtp: '95,97', tag: '10 dòng', start: 'Chọn mức rồi quay',
     cau: ['Dòng trúng cần từ 3 hình giống nhau, liền từ cột 1.', 'Cuốc bạc thay mọi hình trừ Cục vàng.', `Cục vàng không tính dòng; đủ ${QY_MV.du} cục thì vào Giữ Vàng.`, TQ_CAU_CHUNG],
-    sym: { da: ['Đá quặng', 0, 'lac'], den: ['Đèn dầu', 0, 'dua'], cuoc: ['Cuốc', 1, 'dua'], xe: ['Xe goòng', 1, 'nhun'], mu: ['Mũ đèn', 2, 'nhun'], chui: ['Chuột chũi', 3, 'nhay'], wild: ['Cuốc bạc', 3, 'xoay'], vang: ['Cục vàng', 3, 'nhun'] },
+    sym: { da: ['Đá quặng', 0, 'lac'], den: ['Đèn dầu', 0, 'dua'], cuoc: ['Cuốc', 1, 'dua'], xe: ['Xe goòng', 1, 'nhun'], mu: ['Mũ đèn', 2, 'nhun'], chui: ['Bó thuốc nổ', 3, 'nhay'], wild: ['Cuốc bạc', 3, 'xoay'], vang: ['Cục vàng', 3, 'nhun'] },
     round: (bet, r = rnd) => qyMvRound(bet, r),
     note: s => [`${s.lines.length} dòng trúng`],
     paytable() {
@@ -159,7 +159,7 @@ const QY = {
     },
   },
   xuongkeo: {
-    name: 'Xưởng Kẹo Trái Cây', cols: 6, rows: 4, T: QY_XK, rtp: '95,19', tag: 'Hệ số x1', start: 'Đủ 6 hình giống nhau là trúng', roi: 1,
+    name: 'Xưởng Kẹo Trái Cây', vat: ['o_chu', 'stao'], cols: 6, rows: 4, T: QY_XK, rtp: '95,19', tag: 'Hệ số x1', start: 'Đủ 6 hình giống nhau là trúng', roi: 1,
     cau: ['Đủ 6 hình giống nhau ở ô bất kỳ là trúng.', 'Kẹo sao không tính hình trúng, chỉ cộng vào hệ số.', 'Khi có trúng, chip nhân với tổng số trên Kẹo sao.', TQ_CAU_CHUNG],
     sym: { chanh: ['Kẹo chanh', 0, 'lac'], nho: ['Kẹo nho', 0, 'dua'], dau: ['Kẹo dâu', 0, 'nhun'], cam: ['Kẹo cam', 1, 'xoay'], dua: ['Kẹo dứa', 1, 'lac'], tao: ['Táo bọc đường', 2, 'nhun'], tim: ['Tim thạch', 3, 'nhun'], sao: ['Kẹo sao', 3, 'xoay'] },
     round: (bet, r = rnd) => qyXkRound(bet, r),
@@ -235,14 +235,17 @@ function qyStop() {
   clearInterval(qyCountT);
   qyEls('.qy-big,.qy-banner').forEach(e => e.remove());
 }
+// Vat chu de quanh khung (vat: [ben trai, ben phai]; dien thoai chi hien hinh dau, tren khung). Rong Bien May: rong dong
+const qyVat = f => `<img src="${qySrc(f)}" alt="" draggable="false">`;
+const qyNv = g => g.vat ? g.vat.map((f, i) => `<div class="qy-nv${i ? ' phai' : ''}" aria-hidden="true">${qyVat(f)}</div>`).join('') : '<div class="qy-nv" aria-hidden="true"><canvas data-thu="rong"></canvas></div>';
 function qyOpen(id) {
   qyStop(); qyId = id;
   const g = QY[id];
   Object.keys(g.sym).forEach(k => { if (window.Image) new Image().src = qySrc('s' + k); }); // nap truoc, vong quay dau khong trong o
   qyLast[id] ||= Array.from({ length: g.cols }, () => Array.from({ length: g.rows }, () => qyMo(g)));
-  $('body').innerHTML = `<div class="qy ${g.roi ? 'qy6' : 'qy5'}"><h2>${g.name}</h2><p class="qy-bal"><span>Chip: <b id="qyChip">${fmt(w.chip)}</b></span><span>Thắng: <b id="qyWin">0</b></span></p>
+  $('body').innerHTML = `<div class="qy ${g.roi ? 'qy6' : 'qy5'}${g.vat ? ' qy-hai' : ''}"><h2>${g.name}</h2><p class="qy-bal"><span>Chip: <b id="qyChip">${fmt(w.chip)}</b></span><span>Thắng: <b id="qyWin">0</b></span></p>
     <div class="qy-bay" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-    <div class="qy-board" id="qyBoard"><div class="qy-nv" id="qyNv" aria-hidden="true"><canvas data-thu="rong"></canvas></div>
+    <div class="qy-board" id="qyBoard">${qyNv(g)}
       <div class="qy-tag" id="qyTag">${g.tag}</div>
       <div class="qy-frame"><div class="qy-grid">${Array.from({ length: g.cols }, (_, c) => `<div class="qy-col" id="qy-col${c}">${Array.from({ length: g.rows }, (_, r) => `<div class="qy-c" id="qy-${c}-${r}"></div>`).join('')}</div>`).join('')}</div>
       <svg class="qy-lines" id="qyLines" viewBox="0 0 500 300" preserveAspectRatio="none" aria-hidden="true"></svg></div></div>
@@ -312,7 +315,7 @@ async function qyDienVan(id, res, bet, tok) {
   }
 }
 const qyThu = () => { if (typeof thuChay === 'function') thuChay(); }; // g/thu.js: rong dong
-const qyVui = on => $('qyNv').classList.toggle('vui', on);
+const qyVui = on => qyEls('.qy-nv').forEach(e => e.classList.toggle('vui', on));
 const qyClear = () => { $('qyLines').innerHTML = ''; qyEls('.qy-rong').forEach(e => e.remove()); qyEls('.qy-grid .qy-c').forEach(e => e.classList.remove('got', 'hit', 'dim')); };
 // party: ca van co lai thi o trung nay sang; khong lai thi chi vien, khong an mung
 function qyMarks(marks, party, lines) {
@@ -474,7 +477,7 @@ function qyBig(total, bet, tok) {
   return new Promise(ok => {
     const e = document.createElement('div');
     e.className = 'qy-big'; e.setAttribute('role', 'button');
-    e.innerHTML = `<div class="qy-sun"></div><canvas class="qy-hero" data-thu="rong"></canvas><strong>${title}</strong><b>${fmt(still() ? total : 0)}</b><small>Chạm để tiếp tục</small>`; qyThu();
+    e.innerHTML = `<div class="qy-sun"></div>${QY[qyId].vat ? `<div class="qy-hero">${qyVat(QY[qyId].vat[0])}</div>` : '<canvas class="qy-hero" data-thu="rong"></canvas>'}<strong>${title}</strong><b>${fmt(still() ? total : 0)}</b><small>Chạm để tiếp tục</small>`; qyThu();
     $('dlg').append(e);
     const num = e.querySelector('b'), ms = still() ? 0 : total >= bet * 25 ? 3600 : 2400, t0 = performance.now();
     let done = !ms;
@@ -495,5 +498,5 @@ function qyBig(total, bet, tok) {
 for (const id in QY) {
   PLAY[id] = () => qyOpen(id);
   // Sanh dung hinh 3D trong g/anh.js; day la hinh du phong
-  ART[id] = () => halo(80, 66, 76) + `<image href="${qySrc('nv1', id)}" x="16" y="4" width="128" height="128"/>` + coin(40, 118, 13) + coin(120, 116, 12, 12) + spark(26, 24, 9);
+  ART[id] = () => halo(80, 66, 76) + `<image href="${qySrc(QY[id].vat?.[0] || 'nv1', id)}" x="16" y="4" width="128" height="128"/>` + coin(40, 118, 13) + coin(120, 116, 12, 12) + spark(26, 24, 9);
 }

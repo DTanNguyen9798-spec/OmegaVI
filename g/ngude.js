@@ -105,16 +105,16 @@ Cóc ngậm tiền|Geldkröte
 Hồ lô ngọc|Jadekalebasse
 Tiền cổ|Alte Münze
 Quạt trầm|Sandelholzfächer
-Thần Tài|Gott des Reichtums
+Hũ vàng|Goldtopf
 # đường trúng|# Gewinnlinien
 Chưa trúng|Kein Gewinn
-# Thần Tài|# Götter des Reichtums
+# Hũ vàng|# Goldtöpfe
 # Thỏi vàng|# Goldbarren
 # Cóc ngậm tiền|# Geldkröten
 # Hồ lô ngọc|# Jadekalebassen
 # Tiền cổ|# Alte Münzen
 # Quạt trầm|# Sandelholzfächer
-Tượng Thần Tài thay được mọi hình, đường có Thần Tài thay hình được nhân đôi.|Der Gott des Reichtums ersetzt jedes Symbol, und eine von ihm vervollständigte Linie zahlt doppelt.
+Hũ vàng thay được mọi hình, đường có Hũ vàng thay hình được nhân đôi.|Der Goldtopf ersetzt jedes Symbol, und eine von ihm vervollständigte Linie zahlt doppelt.
 # cách trúng|# Gewinnwege
 Ngọc bích|Jadescheibe
 Trống đồng|Bronzetrommel
@@ -997,7 +997,7 @@ Quân Q gỗ|Holz-Q
 Ủng da|Lederstiefel
 Nồi đậu|Bohnentopf
 Ngựa gỗ|Schaukelpferd
-Cảnh trưởng Gấu Mèo|Sheriff Waschbär
+Cặp súng lục|Zwei Revolver
 Huy hiệu x#|Abzeichen x#
 Tem thư|Gestempelter Brief
 Tem thư (ô bất kỳ)|Gestempelter Brief (überall)
@@ -1006,7 +1006,7 @@ Tem thư (ô bất kỳ)|Gestempelter Brief (überall)
 Cuốc|Spitzhacke
 Xe goòng|Lore
 Mũ đèn|Grubenhelm
-Chuột chũi|Maulwurf
+Bó thuốc nổ|Dynamitbündel
 Cuốc bạc|Silberhacken
 Cục vàng|Goldnugget
 Quạt lụa|Seidenfächer
@@ -1188,7 +1188,7 @@ Măng cụt|Mangostane
 Thanh long|Drachenfrucht
 Xoài chín|Reife Mango
 Dưa hấu|Wassermelone
-Ong vàng|Goldene Biene
+Hũ mật vàng|Goldener Honigtopf
 thay mọi trái|ersetzt jede Frucht
 Hệ số theo lần nổ|Multiplikator je Platzen
 Đủ # trái trên một dây là nổ|# Früchte auf einer Linie platzen
@@ -1198,7 +1198,7 @@ Nổ # lần, nhận #.|# Mal geplatzt, # erhalten.
 Chip nhận cho một dây ở mức đặt #, với # · # · # trái liền nhau, chưa nhân hệ số.|Chips je Linie bei Einsatz #, für # · # · # Früchte in Folge, vor dem Multiplikator.
 # dây cố định, tính từ cột ngoài cùng bên trái.|# feste Linien, gezählt ab der linken Spalte.
 Mỗi dây trả một lần, các dây cộng dồn.|Jede Linie zahlt einmal; Linien werden addiert.
-Ong vàng chỉ ra ở cột #, #, #.|Die goldene Biene erscheint nur in den Spalten #, #, #.
+Hũ mật vàng chỉ ra ở cột #, #, #.|Der goldene Honigtopf erscheint nur in den Spalten #, #, #.
 Trái trúng nổ, trái phía trên rơi xuống và trái mới lấp chỗ trống.|Gewinnfrüchte platzen, die oberen fallen nach und neue füllen die Lücken.
 Hết dây trúng thì xong ván.|Die Runde endet, wenn keine Linie gewinnt.
 Hệ số theo từng lần nổ liên tiếp: x#, x#, x#, x#, x#, sau đó giữ x#.|Multiplikator je Platzen in Folge: x#, x#, x#, x#, x#, dann bleibt x#.

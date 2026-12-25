@@ -105,16 +105,16 @@ Cóc ngậm tiền|돈 두꺼비
 Hồ lô ngọc|옥 조롱박
 Tiền cổ|옛 동전
 Quạt trầm|백단 부채
-Thần Tài|재물신
+Hũ vàng|황금 항아리
 # đường trúng|당첨 라인 # 개
 Chưa trúng|꽝
-# Thần Tài|재물신 # 개
+# Hũ vàng|황금 항아리 # 개
 # Thỏi vàng|금괴 # 개
 # Cóc ngậm tiền|돈 두꺼비 # 개
 # Hồ lô ngọc|옥 조롱박 # 개
 # Tiền cổ|옛 동전 # 개
 # Quạt trầm|백단 부채 # 개
-Tượng Thần Tài thay được mọi hình, đường có Thần Tài thay hình được nhân đôi.|재물신은 모든 그림을 대신하며, 재물신이 완성한 라인은 2배를 지급합니다.
+Hũ vàng thay được mọi hình, đường có Hũ vàng thay hình được nhân đôi.|황금 항아리는 모든 그림을 대신하며, 황금 항아리가 완성한 라인은 2배를 지급합니다.
 # cách trúng|#가지 당첨 방식
 Ngọc bích|옥 원반
 Trống đồng|청동 북
@@ -997,7 +997,7 @@ Quân Q gỗ|나무 Q
 Ủng da|가죽 부츠
 Nồi đậu|콩 냄비
 Ngựa gỗ|흔들 목마
-Cảnh trưởng Gấu Mèo|너구리 보안관
+Cặp súng lục|쌍권총
 Huy hiệu x#|x# 배지
 Tem thư|우표 편지
 Tem thư (ô bất kỳ)|우표 편지 (어디든)
@@ -1006,7 +1006,7 @@ Tem thư (ô bất kỳ)|우표 편지 (어디든)
 Cuốc|곡괭이
 Xe goòng|광차
 Mũ đèn|전등 헬멧
-Chuột chũi|두더지
+Bó thuốc nổ|다이너마이트 묶음
 Cuốc bạc|은 곡괭이
 Cục vàng|금덩이
 Quạt lụa|비단 부채
@@ -1188,7 +1188,7 @@ Măng cụt|망고스틴
 Thanh long|용과
 Xoài chín|익은 망고
 Dưa hấu|수박
-Ong vàng|황금 벌
+Hũ mật vàng|황금 꿀단지
 thay mọi trái|모든 과일을 대신
 Hệ số theo lần nổ|터짐마다 배수
 Đủ # trái trên một dây là nổ|과일 # 개가 한 줄에서 터짐
@@ -1198,7 +1198,7 @@ Nổ # lần, nhận #.|# 번 터짐, # 획득.
 Chip nhận cho một dây ở mức đặt #, với # · # · # trái liền nhau, chưa nhân hệ số.|베팅 # 일 때 라인당 칩 (과일 # · # · # 개 연속, 배수 적용 전).
 # dây cố định, tính từ cột ngoài cùng bên trái.|고정 # 라인, 가장 왼쪽 열부터 셉니다.
 Mỗi dây trả một lần, các dây cộng dồn.|각 라인은 한 번 지급하며 라인은 합산합니다.
-Ong vàng chỉ ra ở cột #, #, #.|황금 벌은 #, #, # 열에만 나옵니다.
+Hũ mật vàng chỉ ra ở cột #, #, #.|황금 꿀단지는 #, #, # 열에만 나옵니다.
 Trái trúng nổ, trái phía trên rơi xuống và trái mới lấp chỗ trống.|당첨 과일이 터지고 위의 과일이 내려오며 새 과일이 채웁니다.
 Hết dây trúng thì xong ván.|당첨 라인이 없으면 판이 끝납니다.
 Hệ số theo từng lần nổ liên tiếp: x#, x#, x#, x#, x#, sau đó giữ x#.|연속 터짐 배수: x#, x#, x#, x#, x#, 이후 x# 유지.

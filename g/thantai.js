@@ -1,7 +1,7 @@
 // Than Tai 3x3 (thantai): 9 o boc doc lap, 5 duong (3 ngang, 2 cheo), muc dat chia deu 5 duong.
-// Tuong Than Tai thay moi hinh; duong co tuong thay hinh khac duoc nhan doi. Van chot bang rnd truoc khi dien.
+// Hu vang (than) thay moi hinh; duong co hu thay hinh khac duoc nhan doi. Van chot bang rnd truoc khi dien.
 const TN = { // [ten, trong so, he so cua mot duong]
-  than: ['Thần Tài', 2, 200], nen: ['Thỏi vàng', 4, 36], coc: ['Cóc ngậm tiền', 5, 18], holo: ['Hồ lô ngọc', 7, 9], tien: ['Tiền cổ', 9, 5], quat: ['Quạt trầm', 11, 3],
+  than: ['Hũ vàng', 2, 200], nen: ['Thỏi vàng', 4, 36], coc: ['Cóc ngậm tiền', 5, 18], holo: ['Hồ lô ngọc', 7, 9], tien: ['Tiền cổ', 9, 5], quat: ['Quạt trầm', 11, 3],
 };
 const TN_GOC = Object.fromEntries(Object.entries(TN).map(([k, v]) => [k, v[2]]));
 const TN_X2 = 2;
@@ -43,7 +43,7 @@ PLAY.thantai = (msg = 'Chọn mức rồi quay', duong = []) => {
       <svg class="tn-duong" viewBox="0 0 300 300" preserveAspectRatio="none" aria-hidden="true">${duong.map(i => { const l = TN_DUONG[i]; return `<path pathLength="1" d="M${[l[0], l[2]].map(o => `${o % 3 * 100 + 50} ${Math.floor(o / 3) * 100 + 50}`).join('L')}"/>`; }).join('')}</svg></div>
     <p class="msg" role="status">${msg}</p>${chipsRow()}<button class="go" id="act">Quay</button>
     <div class="pays">${keys.map(k => `<span><em>${tnIcon(k)}3 ${TN[k][0]}</em><b>x${tnSo(TN[k][2])}</b></span>`).join('')}</div>
-    <p class="rule">Năm đường: ba hàng ngang và hai đường chéo. Mức đặt chia đều cho năm đường. Tượng Thần Tài thay được mọi hình, đường có Thần Tài thay hình được nhân đôi.</p><p class="rule">${tnLuat()}</p>`;
+    <p class="rule">Năm đường: ba hàng ngang và hai đường chéo. Mức đặt chia đều cho năm đường. Hũ vàng thay được mọi hình, đường có Hũ vàng thay hình được nhân đôi.</p><p class="rule">${tnLuat()}</p>`;
   onStake(() => PLAY.thantai(msg, duong));
   $('act').onclick = () => {
     if (!pay(stake)) return PLAY.thantai(need);

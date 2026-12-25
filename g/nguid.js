@@ -105,16 +105,16 @@ Cóc ngậm tiền|Kodok uang
 Hồ lô ngọc|Labu giok
 Tiền cổ|Koin kuno
 Quạt trầm|Kipas cendana
-Thần Tài|Dewa Rezeki
+Hũ vàng|Guci emas
 # đường trúng|# garis menang
 Chưa trúng|Tidak menang
-# Thần Tài|# Dewa Rezeki
+# Hũ vàng|# Guci emas
 # Thỏi vàng|# Batangan emas
 # Cóc ngậm tiền|# Kodok uang
 # Hồ lô ngọc|# Labu giok
 # Tiền cổ|# Koin kuno
 # Quạt trầm|# Kipas cendana
-Tượng Thần Tài thay được mọi hình, đường có Thần Tài thay hình được nhân đôi.|Dewa Rezeki menggantikan simbol apa pun, dan garis yang dilengkapinya dibayar dua kali.
+Hũ vàng thay được mọi hình, đường có Hũ vàng thay hình được nhân đôi.|Guci emas menggantikan simbol apa pun, dan garis yang dilengkapinya dibayar dua kali.
 # cách trúng|# cara menang
 Ngọc bích|Cakram giok
 Trống đồng|Genderang perunggu
@@ -997,7 +997,7 @@ Quân Q gỗ|Q kayu
 Ủng da|Sepatu bot kulit
 Nồi đậu|Kuali kacang
 Ngựa gỗ|Kuda goyang
-Cảnh trưởng Gấu Mèo|Sheriff Rakun
+Cặp súng lục|Sepasang revolver
 Huy hiệu x#|Lencana x#
 Tem thư|Surat berperangko
 Tem thư (ô bất kỳ)|Surat berperangko (di mana saja)
@@ -1006,7 +1006,7 @@ Tem thư (ô bất kỳ)|Surat berperangko (di mana saja)
 Cuốc|Beliung
 Xe goòng|Gerobak tambang
 Mũ đèn|Helm berlampu
-Chuột chũi|Tikus mondok
+Bó thuốc nổ|Seikat dinamit
 Cuốc bạc|Beliung perak
 Cục vàng|Bongkah emas
 Quạt lụa|Kipas sutra
@@ -1188,7 +1188,7 @@ Măng cụt|Manggis
 Thanh long|Buah naga
 Xoài chín|Mangga matang
 Dưa hấu|Semangka
-Ong vàng|Lebah emas
+Hũ mật vàng|Guci madu emas
 thay mọi trái|menggantikan buah apa pun
 Hệ số theo lần nổ|Pengali tiap ledakan
 Đủ # trái trên một dây là nổ|# buah dalam satu garis meledak
@@ -1198,7 +1198,7 @@ Nổ # lần, nhận #.|# ledakan, menerima #.
 Chip nhận cho một dây ở mức đặt #, với # · # · # trái liền nhau, chưa nhân hệ số.|Chip per garis pada taruhan #, untuk # · # · # buah berurutan, sebelum pengali.
 # dây cố định, tính từ cột ngoài cùng bên trái.|# garis tetap, dihitung dari kolom paling kiri.
 Mỗi dây trả một lần, các dây cộng dồn.|Tiap garis dibayar sekali; garis dijumlahkan.
-Ong vàng chỉ ra ở cột #, #, #.|Lebah emas hanya muncul di kolom #, #, #.
+Hũ mật vàng chỉ ra ở cột #, #, #.|Guci madu emas hanya muncul di kolom #, #, #.
 Trái trúng nổ, trái phía trên rơi xuống và trái mới lấp chỗ trống.|Buah menang meledak, buah di atas jatuh dan buah baru mengisi celah.
 Hết dây trúng thì xong ván.|Ronde selesai saat tak ada garis menang.
 Hệ số theo từng lần nổ liên tiếp: x#, x#, x#, x#, x#, sau đó giữ x#.|Pengali tiap ledakan berturut: x#, x#, x#, x#, x#, lalu tetap x#.

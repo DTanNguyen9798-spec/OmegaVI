@@ -105,16 +105,16 @@ Cóc ngậm tiền|Sapo do dinheiro
 Hồ lô ngọc|Cabaça de jade
 Tiền cổ|Moeda antiga
 Quạt trầm|Leque de sândalo
-Thần Tài|Deus da Riqueza
+Hũ vàng|Pote de ouro
 # đường trúng|# linhas premiadas
 Chưa trúng|Sem prêmio
-# Thần Tài|# Deuses da Riqueza
+# Hũ vàng|# Potes de ouro
 # Thỏi vàng|# Lingotes de ouro
 # Cóc ngậm tiền|# Sapos do dinheiro
 # Hồ lô ngọc|# Cabaças de jade
 # Tiền cổ|# Moedas antigas
 # Quạt trầm|# Leques de sândalo
-Tượng Thần Tài thay được mọi hình, đường có Thần Tài thay hình được nhân đôi.|O Deus da Riqueza substitui qualquer símbolo, e a linha que ele completa paga em dobro.
+Hũ vàng thay được mọi hình, đường có Hũ vàng thay hình được nhân đôi.|O Pote de ouro substitui qualquer símbolo, e a linha que ele completa paga em dobro.
 # cách trúng|# formas de ganhar
 Ngọc bích|Disco de jade
 Trống đồng|Tambor de bronze
@@ -997,7 +997,7 @@ Quân Q gỗ|Q de madeira
 Ủng da|Bota de couro
 Nồi đậu|Pote de feijão
 Ngựa gỗ|Cavalo de balanço
-Cảnh trưởng Gấu Mèo|Xerife Guaxinim
+Cặp súng lục|Par de revólveres
 Huy hiệu x#|Distintivo x#
 Tem thư|Carta selada
 Tem thư (ô bất kỳ)|Carta selada (em qualquer lugar)
@@ -1006,7 +1006,7 @@ Tem thư (ô bất kỳ)|Carta selada (em qualquer lugar)
 Cuốc|Picareta
 Xe goòng|Vagonete
 Mũ đèn|Capacete com luz
-Chuột chũi|Toupeira
+Bó thuốc nổ|Feixe de dinamite
 Cuốc bạc|Picaretas de prata
 Cục vàng|Pepita de ouro
 Quạt lụa|Leque de seda
@@ -1188,7 +1188,7 @@ Măng cụt|Mangostão
 Thanh long|Pitaia
 Xoài chín|Manga madura
 Dưa hấu|Melancia
-Ong vàng|Abelha dourada
+Hũ mật vàng|Pote de mel dourado
 thay mọi trái|substitui qualquer fruta
 Hệ số theo lần nổ|Multiplicador por estouro
 Đủ # trái trên một dây là nổ|# frutas numa linha estouram
@@ -1198,7 +1198,7 @@ Nổ # lần, nhận #.|# estouros, recebeu #.
 Chip nhận cho một dây ở mức đặt #, với # · # · # trái liền nhau, chưa nhân hệ số.|Fichas pagas por linha com aposta de #, para # · # · # frutas seguidas, antes do multiplicador.
 # dây cố định, tính từ cột ngoài cùng bên trái.|# linhas fixas, contadas a partir da coluna da esquerda.
 Mỗi dây trả một lần, các dây cộng dồn.|Cada linha paga uma vez; as linhas somam.
-Ong vàng chỉ ra ở cột #, #, #.|A abelha dourada só aparece nas colunas #, #, #.
+Hũ mật vàng chỉ ra ở cột #, #, #.|O pote de mel dourado só aparece nas colunas #, #, #.
 Trái trúng nổ, trái phía trên rơi xuống và trái mới lấp chỗ trống.|As frutas vencedoras estouram, as de cima caem e novas preenchem os vazios.
 Hết dây trúng thì xong ván.|A rodada acaba quando nenhuma linha ganha.
 Hệ số theo từng lần nổ liên tiếp: x#, x#, x#, x#, x#, sau đó giữ x#.|Multiplicador a cada estouro seguido: x#, x#, x#, x#, x#, depois fica em x#.

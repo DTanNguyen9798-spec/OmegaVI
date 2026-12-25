@@ -169,7 +169,7 @@ const DEV_KICHBAN = (() => {
       suyt: kb('Suýt: 2 lì xì', 'Hai lì xì, thiếu một để vào lượt miễn phí, không dòng nào trúng', () => den(['lixi', 'xanh', 'xanh', 'tim', 'tim', 'tim', 'quat', 'quat', 'quat', 'lixi', 'banh', 'banh', 'trong', 'trong', 'trong'])),
     },
     caoboi: {
-      canhtruong: hu('Toàn Cảnh trưởng', 'Hai cột ngoài là Cảnh trưởng, ba cột giữa toàn huy hiệu x3: 6.561 cách x30', () => quay('caoboi', [0, 1, 2, 3, 4].flatMap(c => lap(3, c % 4 ? 'w3' : 'chon')))),
+      canhtruong: hu('Toàn Cặp súng lục', 'Hai cột ngoài là Cặp súng lục, ba cột giữa toàn huy hiệu x3: 6.561 cách x30', () => quay('caoboi', [0, 1, 2, 3, 4].flatMap(c => lap(3, c % 4 ? 'w3' : 'chon')))),
       tem5: hu('5 tem thư', 'Năm tem: 20 lượt miễn phí. Các lượt miễn phí ngẫu nhiên', () => quay('caoboi', ['a', 'k', 'q', 'ung', 'noi'].flatMap(k => ['tem', k, k]))),
       truot: kb('Không trúng', 'Không hình nào nối đủ 3 cột', () => quay('caoboi', ['a', 'k', 'q', 'ung', 'noi'].flatMap(k => lap(3, k)))),
       suyt: kb('Suýt: 2 tem thư', 'Hai tem, thiếu một để vào lượt miễn phí, không trúng', () => quay('caoboi', ['tem', 'a', 'a', 'k', 'k', 'k', 'q', 'q', 'q', 'tem', 'ung', 'ung', 'noi', 'noi', 'noi'])),
@@ -198,7 +198,7 @@ const DEV_KICHBAN = (() => {
       suyt: kb('Suýt: hai sao biển', 'Hàng đầu có hai Sao biển, ô thứ ba trượt', () => ({ q: ['sao', 'sao', 'oc', 'oc', 'song', 'oc', 'song', 'oc', 'song'].map(k => RV_BAG.indexOf(k)) })),
     },
     thantai: {
-      than: hu('5 đường Thần Tài', 'Cả 9 ô là tượng Thần Tài', () => ({ q: lap(9, TN_TUI.indexOf('than')) })),
+      than: hu('5 đường Hũ vàng', 'Cả 9 ô là Hũ vàng', () => ({ q: lap(9, TN_TUI.indexOf('than')) })),
       truot: kb('Không đường nào', 'Cả 5 đường đều trượt', () => ({ q: ['nen', 'coc', 'nen', 'coc', 'nen', 'coc', 'coc', 'nen', 'coc'].map(k => TN_TUI.indexOf(k)) })),
       suyt: kb('Suýt: hai thỏi vàng', 'Hàng đầu có hai Thỏi vàng, ô thứ ba trượt', () => ({ q: ['nen', 'nen', 'coc', 'coc', 'holo', 'coc', 'holo', 'coc', 'holo'].map(k => TN_TUI.indexOf(k)) })),
     },
