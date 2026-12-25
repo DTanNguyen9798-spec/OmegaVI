@@ -196,5 +196,7 @@ test('chốt chung: giữ Enter chỉ tính một lần, các nút cần nhanh k
   }
   // Bi tu choi vi thieu chip thi khong tinh la vua dat
   h.run('moiVi(); datLuc = -1e9; w.chip = 5'); assert.equal(h.run('pay(100)'), false); assert.equal(h.run('datLuc'), -1e9);
-  h.phat('devVan', {}); assert.ok(h.run('performance.now() - datLuc') < 350, 'máy chủ vừa nhận lệnh cũng tính'); // g/choi.js phat devVan
+  // Van may chu giu (g/choi.js phat devVan luc may chu tra loi): tinh tu luc bam, nen bam deu binh thuong khong bi nuot du mang cham
+  const bam = luc => { const e = { isTrusted: true, timeStamp: luc, target: { closest: () => ({ id: 'tai' }) } }; return h.phat('click', e); };
+  h.run('datLuc = -1e9'); assert.ok(bam(1000)); h.phat('devVan', {}); assert.equal(h.run('datLuc'), 1000); assert.ok(!bam(1120), 'bấm đúp'); assert.ok(bam(1400), 'cú sau 400 ms vẫn nhận');
 });
