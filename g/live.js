@@ -24,10 +24,16 @@
 
   // ===== Khu Casino Live o sanh =====
   // loi: cau bao khi lan hoi gan nhat khong duoc; loc: vien loc dang chon, giu khi vao ban roi quay lai
-  let tin = null, hoiLuc = 0, lanHoi = 0, loi = '', loc = 'all';
+  let tin = null, hoiLuc = 0, lanHoi = 0, loi = '', loc = 'all', tim = '', muc = 0; // tim: chu dang go o o tim ban; muc: muc cuoc dang loc, 0 la moi muc
   const DATL = [10, 1e9]; // IT_NHAT moi cua va TOI_DA moi van trong live.js o goc; test/live-sanh.test.js canh hai so nay
   const LOCL = { all: 'Tất cả', bai: 'Bài lá', xuc: 'Xúc xắc, xóc đĩa', banh: 'Bánh xe', yeu: '★ Yêu thích', gan: 'Chơi gần đây' };
   const LOAIL = { longho: 'bai', baccarat: 'bai', roulette: 'banh', sicbo: 'xuc', xocdia: 'xuc' };
+  const MUCL = [10, 100, 1000, 10000, 100000]; // cac muc de chon; ban hien khi muc nam trong khoang no nhan (BANL[id].muc, khong khai thi DATL)
+  const khongDau = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase().replace(/\s+/g, ' ').trim();
+  // Tim theo ten ban va ten dang hien (da dich), khong can dau, khong can khoang trang
+  const hopTim = id => { const q = khongDau(tim).replaceAll(' ', ''), t = BANL[id].ten; return !q || [t, typeof enDich === 'function' && NGU !== 'vi' ? enDich(t) : ''].some(x => khongDau(x).replaceAll(' ', '').includes(q)); };
+  const hopMuc = id => { const [a, b] = BANL[id].muc ?? DATL; return !muc || (muc >= a && muc <= b); };
+  const coMuc = () => new Set(Object.values(BANL).map(b => String(b.muc ?? DATL))).size > 1; // moi ban cung mot khoang thi loc muc vo nghia, an o chon
   const RONGL = { yeu: 'Chưa có bàn nào. Bấm ★ trên ô bàn để thêm vào yêu thích.', gan: 'Bạn chưa vào bàn nào trên máy này.' };
   // Ban yeu thich, ban vua vao: chi nho o may nay, rieng tung tai khoan. Kho bi chan hay day thi nho tam trong trang
   const KHOL = 'omegavi_live'; let khoTam = null;
@@ -51,17 +57,20 @@
   const cauSanh = id => veCau(id, tinBan(id)?.cau ?? [], true);
   const cong1 = id => { const b = BANL[id]; return `<div class="lvc-o ${lopO(id)}" data-lvo="${id}"><button class="lvc" data-live="${id}"><img class="lvc-nen" src="${hinhL(id, 'nen')}" alt="" loading="lazy"><img class="lvc-ng" src="${hinhL(id, 'nguoi')}" alt="" loading="lazy"><img class="lvc-vat" src="${hinhL(id, 'vat')}" alt="" loading="lazy"><span class="lvc-cau" data-lvk="${id}" aria-hidden="true">${cauSanh(id)}</span><span class="lvc-gio" data-lvg="${id}" aria-hidden="true">${gioSanh(id)}</span><b>${b.ten}</b><span class="lvc-muc">${gon(DATL[0])} - ${gon(DATL[1])} chip</span><small data-lvt="${id}">${trangThai(id)}</small></button><button class="lvc-sao" data-lvsao="${id}" aria-label="Yêu thích ${b.ten}" aria-pressed="${nho('yeu').includes(id)}">★</button></div>`; };
   const dsBan = () => loc === 'yeu' || loc === 'gan' ? nho(loc) : Object.keys(BANL).filter(id => loc === 'all' || LOAIL[id] === loc);
-  const dayBan = () => dsBan().map(cong1).join('') || `<p class="lvc-rong">${RONGL[loc]}</p>`;
+  const dayBan = () => { const l = dsBan(), k = l.filter(id => hopTim(id) && hopMuc(id)); return k.map(cong1).join('') || (l.length || !RONGL[loc] ? '<div class="lvc-rong"><p>Không có bàn nào khớp.</p><button type="button" data-lvbo>Bỏ tìm và lọc</button></div>' : `<p class="lvc-rong">${RONGL[loc]}</p>`); };
+  const oTim = () => `<div class="lvc-tim"><input type="search" id="lvTim" value="${esc(tim)}" placeholder="Tìm bàn…" aria-label="Tìm bàn theo tên" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" maxlength="30">${coMuc() ? `<select id="lvMuc" aria-label="Lọc theo mức cược"><option value="0">Mọi mức cược</option>${MUCL.map(v => `<option value="${v}" ${v === muc ? 'selected' : ''}>Mức ${fmt(v)} chip</option>`).join('')}</select>` : ''}</div>`;
   const vienLoc = () => Object.entries(LOCL).map(([k, t]) => `<button data-lvloc="${k}" aria-pressed="${k === loc}">${t}</button>`).join('');
   const baoLoi = () => loi ? `<span>${loi}</span><button class="go" data-lvthu>Thử lại</button>` : '';
   const giu = () => tin?.toi?.chip && nguoi() ? `<div class="lv-giu"><span>Bạn còn <b>${fmt(tin.toi.chip)}</b> chip ở bàn Live</span><button class="go" id="lvVe">Mang về ví</button></div>` : '';
   const sanh0 = lobby;
   lobby = () => {
     const cuon = ['.lvc-loc', '.lvc-day'].map(x => [x, document.querySelector(x)?.scrollLeft]);
+    const go = document.activeElement?.id === 'lvTim' && [document.activeElement.selectionStart, document.activeElement.selectionEnd]; // ve lai sanh giua chung thi giu cho dang go
     sanh0();
     if (tab !== 'game' || cat !== 'all' || onlyFav) return;
-    $('lobby').insertAdjacentHTML('afterbegin', `<section class="lvs"><h2 class="sec"><span>Casino Live</span></h2><p class="lv-chu">Bàn chung, mọi người cùng xem một kết quả. Người chia là hình minh họa.</p><div class="lvc-loc" role="group" aria-label="Lọc bàn">${vienLoc()}</div><div class="lvs-loi" id="lvLoi" role="status">${baoLoi()}</div><div class="lvc-day">${dayBan()}</div>${COMAY ? '<p class="lv-nhac">Kết quả trước không ảnh hưởng ván sau</p>' : ''}<div id="lvGiu">${giu()}</div></section>`);
+    $('lobby').insertAdjacentHTML('afterbegin', `<section class="lvs"><h2 class="sec"><span>Casino Live</span></h2><p class="lv-chu">Bàn chung, mọi người cùng xem một kết quả. Người chia là hình minh họa.</p><div class="lvc-loc" role="group" aria-label="Lọc bàn">${vienLoc()}</div>${oTim()}<div class="lvs-loi" id="lvLoi" role="status">${baoLoi()}</div><div class="lvc-day">${dayBan()}</div>${COMAY ? '<p class="lv-nhac">Kết quả trước không ảnh hưởng ván sau</p>' : ''}<div id="lvGiu">${giu()}</div></section>`);
     for (const [x, v] of cuon) if (v) document.querySelector(x).scrollLeft = v;
+    if (go) { const o = $('lvTim'); o.focus({ preventScroll: true }); o.setSelectionRange(...go); }
     noiVe(); hoi();
   };
   const noiVe = () => { const b = $('lvVe'); if (b) b.onclick = async () => { b.disabled = true; const r = await taiKhoan.chuyen('live/rut', {}); hoiLuc = 0; if (r.ok) hoi(); else { b.disabled = false; $('lvGiu').firstChild.firstChild.textContent = r.error; } }; };
@@ -100,14 +109,18 @@
     if (id && !loi && !dongCua(id)) moBan(id); else if (id) b.closest('#body').querySelector('.msg').textContent = loi || 'Bàn này đang tạm đóng.';
   }
   const veDay = () => { document.querySelector('.lvc-day').innerHTML = dayBan(); veGioSanh(); };
+  const locLai = () => { veDay(); document.querySelector('.lvc-day').scrollLeft = 0; };
+  document.addEventListener('input', e => { if (e.target.id === 'lvTim') { tim = e.target.value; locLai(); } });
+  document.addEventListener('change', e => { if (e.target.id === 'lvMuc') { muc = +e.target.value; locLai(); } });
   document.addEventListener('click', e => {
-    const b = e.target.closest?.('[data-live],[data-lvsao],[data-lvloc],[data-lvthu]'); if (!b) return;
+    const b = e.target.closest?.('[data-live],[data-lvsao],[data-lvloc],[data-lvthu],[data-lvbo]'); if (!b) return;
     const { live, lvsao, lvloc, lvthu } = b.dataset;
-    if (live) moBan(live);
+    if (b.dataset.lvbo !== undefined) { tim = ''; muc = 0; $('lvTim').value = ''; if ($('lvMuc')) $('lvMuc').value = '0'; locLai(); $('lvTim').focus({ preventScroll: true }); }
+    else if (live) moBan(live);
     else if (lvthu !== undefined) thuLai(b);
     else if (lvloc) {
       loc = lvloc; document.querySelectorAll('[data-lvloc]').forEach(x => x.setAttribute('aria-pressed', x === b));
-      veDay(); document.querySelector('.lvc-day').scrollLeft = 0;
+      locLai();
     } else {
       const l = nho('yeu'), bo = l.includes(lvsao); ghiNho('yeu', bo ? l.filter(x => x !== lvsao) : [...l, lvsao]); b.setAttribute('aria-pressed', !bo);
       if (loc === 'yeu') { veDay(); document.querySelector('[data-lvloc=yeu]').focus({ preventScroll: true }); }

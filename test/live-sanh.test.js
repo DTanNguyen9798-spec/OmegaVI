@@ -5,8 +5,8 @@ const doc = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8'), cho = (
 const BAN = ['longho', 'baccarat', 'roulette', 'sicbo', 'xocdia'];
 
 // Sanh gia: nho phan tu theo ma va bo chon, bam bang chinh ham nghe click cua g/live.js
-async function mo({ ban = {}, kho = {}, hong = '', nguoi = { id: 7, name: 'An' } } = {}) {
-  const g = load('g/ban.js', 'g/so.js'), n = { gio: 1000, hoi: 0, kho, loi: null, hen: [], hopTin: { textContent: '' }, nguoi, tin: ban }, pt = {}, nghe = [];
+async function mo({ ban = {}, kho = {}, hong = '', nguoi = { id: 7, name: 'An' }, sua = s => s } = {}) {
+  const g = load('g/ban.js', 'g/so.js'), n = { gio: 1000, hoi: 0, kho, loi: null, hen: [], hopTin: { textContent: '' }, nguoi, tin: ban }, pt = {}, nghe = [], nghe2 = {};
   const o = k => pt[k] ??= { innerHTML: '', textContent: '', dataset: {}, style: { removeProperty() {} }, open: false, setAttribute() {}, focus() {}, querySelector: () => n.hopTin, showModal() { this.open = true; }, insertAdjacentHTML(_, h) { n.html = h; o('.lvc-day').innerHTML = ''; } };
   n.o = o;
   Object.assign(g.ctx, {
@@ -15,12 +15,16 @@ async function mo({ ban = {}, kho = {}, hong = '', nguoi = { id: 7, name: 'An' }
     localStorage: { getItem: k => { if (hong.includes('doc')) throw new Error('chan'); return n.kho[k] ?? null; }, setItem: (k, v) => { if (hong.includes('ghi')) throw new Error('day'); n.kho[k] = v; } },
     taiKhoan: { nguoi: () => n.nguoi }, EventSource: class { addEventListener() {} close() {} },
   });
-  Object.assign(g.ctx.document, { documentElement: { dataset: { api: '' } }, getElementById: o, querySelector: s => s === '.lvs' ? {} : o(s), addEventListener: (t, f) => { if (t === 'click') nghe.push(f); } });
+  Object.assign(g.ctx.document, { documentElement: { dataset: { api: '' } }, getElementById: o, activeElement: null, querySelector: s => s === '.lvs' ? {} : o(s), addEventListener: (t, f) => { if (t === 'click') nghe.push(f); else if (t === 'input' || t === 'change') nghe2[t] = f; } });
   // vao(): man hinh ban khong thuoc bai nay, thay bang ghi lai ma ban
   n.vao = []; g.ctx.vaoThu = id => n.vao.push(id);
   g.run('var tab = "game", cat = "all", onlyFav = false, lobby = () => {}, leave = () => {}');
-  g.run(doc('g/live.js').replaceAll("$('", "lay('").replace('  function vao(id) {', '  function vao(id) { return vaoThu(id);'));
+  g.run(sua(doc('g/live.js')).replaceAll("$('", "lay('").replace('  function vao(id) {', '  function vao(id) { return vaoThu(id);'));
   n.bam = async (k, v = '') => { const b = { dataset: { [k]: v }, isConnected: true, setAttribute(t, x) { this[t] = x; }, closest: () => o('body') }; nghe[0]({ target: { closest: () => b } }); await cho(); return b; };
+  n.go = v => nghe2.input({ target: { id: 'lvTim', value: v } });
+  n.muc = v => nghe2.change({ target: { id: 'lvMuc', value: String(v) } });
+  n.day = () => n.cac(n.o('.lvc-day').innerHTML);
+  n.sua = null;
   n.ve = async () => { g.run('lobby()'); await cho(); g.run('lobby()'); return n.html; };
   n.cac = (h = n.html) => [...h.matchAll(/data-lvo="(\w+)"/g)].map(x => x[1]);
   n.thu = (h, thuoc, id) => new RegExp(`data-${thuoc}="${id}"[^>]*>(.*?)</`).exec(h)[1];
@@ -91,4 +95,32 @@ test('localStorage bi chan, day hay co du lieu hong: sanh van chay, van nho tron
     const n = await mo({ kho: { omegavi_live: v } }); assert.equal(n.cac().length, 5, v);
     await n.bam('lvsao', 'sicbo'); await n.bam('lvloc', 'yeu'); await n.ve(); assert.deepEqual(n.cac(), ['sicbo'], v);
   }
+});
+
+test('tim ban: khong can dau, hoa thuong, khoang trang; hop voi vien loc va yeu thich; giu khi ve lai', async () => {
+  const n = await mo();
+  for (const [q, l] of [['rong ho', ['longho']], ['RỒNG', ['longho']], ['xocdia', ['xocdia']], ['  Xoc  Dia ', ['xocdia']], ['c', ['baccarat', 'sicbo', 'xocdia']], ['', BAN]]) { n.go(q); assert.deepEqual(n.day(), l, q); }
+  n.go('c'); await n.bam('lvloc', 'xuc'); assert.deepEqual(n.day(), ['sicbo', 'xocdia']);
+  await n.ve(); assert.deepEqual(n.cac(), ['sicbo', 'xocdia']); assert.match(n.html, /id="lvTim" value="c"/);
+  await n.bam('lvsao', 'sicbo'); await n.bam('lvloc', 'yeu'); assert.deepEqual(n.day(), ['sicbo']);
+  n.go('rong'); assert.match(n.o('.lvc-day').innerHTML, /Không có bàn nào khớp.*data-lvbo/);
+  await n.bam('lvbo'); assert.deepEqual(n.day(), ['sicbo']); assert.equal(n.o('lvTim').value, '');
+  await n.bam('lvsao', 'sicbo'); n.go('rong'); assert.match(n.o('.lvc-day').innerHTML, /Chưa có bàn nào/);
+  assert.equal(n.hoi, 1, 'tim va loc khong hoi may chu');
+  n.go('"><img>'); await n.ve(); assert.match(n.html, /value="&#34;&#62;&#60;img&#62;"/);
+});
+
+test('moi ban cung mot khoang muc thi an o loc muc', async () => {
+  const n = await mo(); assert.match(n.html, /id="lvTim"/); assert.doesNotMatch(n.html, /lvMuc|Mọi mức cược/);
+});
+
+test('loc theo muc cuoc: ban nhan muc do moi hien, hop voi tim va loai, giu khi ve lai', async () => {
+  const n = await mo({ sua: s => s.replace("longho: { ten: 'Rồng Hổ',", "longho: { muc: [1000, 5000], ten: 'Rồng Hổ',") });
+  n.muc(100); assert.deepEqual(n.day(), BAN.slice(1));
+  n.muc(1000); assert.deepEqual(n.day(), BAN);
+  assert.match(n.html, /id="lvMuc"/);
+  n.muc(10000); await n.bam('lvloc', 'bai'); assert.deepEqual(n.day(), ['baccarat']);
+  await n.ve(); assert.deepEqual(n.cac(), ['baccarat']); assert.match(n.html, /value="10000" selected/);
+  n.go('rong'); assert.match(n.o('.lvc-day').innerHTML, /data-lvbo/);
+  await n.bam('lvbo'); assert.deepEqual(n.day(), ['longho', 'baccarat']); assert.equal(n.o('lvMuc').value, '0');
 });

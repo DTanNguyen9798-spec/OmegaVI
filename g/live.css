@@ -31,9 +31,15 @@
 .lvc-loc{display:flex;justify-content:center;gap:7px;margin:0 0 9px}
 .lvc-loc button{flex:none;height:40px;padding:0 13px;border-radius:20px;border:1px solid #d9b36a88;background:#170d08d9;color:#f0dfbd;font-size:13.5px;font-weight:700;white-space:nowrap}
 .lvc-loc [aria-pressed=true]{background:linear-gradient(#f9e3ab,#c98f35);color:#241405;border-color:#f9e3ab}
+.lvc-tim{display:flex;justify-content:center;gap:7px;margin:0 0 9px}
+.lvc-tim :is(input,select){box-sizing:border-box;height:40px;min-width:0;margin:0;padding:0 14px;border-radius:20px;border:1px solid #d9b36a88;background-color:#170d08d9;color:#f0dfbd;font:700 16px/1.2 inherit;font-family:inherit}
+.lvc-tim input{flex:1;width:0;max-width:340px}.lvc-tim input::placeholder{color:#f0dfbdaa}
+.lvc-tim select{flex:none;width:auto;max-width:52%;padding:0 8px 0 12px;font-size:14px;color-scheme:dark}
+.lvc-tim :is(input,select):focus-visible{outline:2px solid #f9e3ab;outline-offset:1px}
 .lvs-loi:not(:empty){display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 9px;padding:7px 12px;border-radius:12px;border:1px solid #ff8a6a;background:#3a120ce8;color:#ffe0d4;font-size:14px;font-weight:700}
 .lvs-loi .go{flex:none;min-height:40px;padding:6px 14px;font-size:15px}
 .lvc-day:has(.lvc-rong){display:block}
+.lvc-rong button{height:40px;margin-top:10px;padding:0 16px;border-radius:20px;border:1px solid #d9b36a;background:#170d08d9;color:#f0dfbd;font-weight:700}
 .lvc-rong{padding:26px 12px;text-align:center;font-size:14px;color:#ffe9c0;border:1px dashed #d9b36a88;border-radius:14px;background:#170d08a6}
 .lvc-cau{position:absolute;inset:6px 6px auto;height:17px;overflow:hidden;display:flex;flex-flow:row-reverse wrap;justify-content:center;gap:2px}
 .lvc-cau i{box-sizing:border-box;min-width:17px;height:17px;padding:0 3px;border-radius:9px;background:var(--k);box-shadow:inset 0 0 0 1px #fff6;color:#fff;font:800 10px/17px 'Baloo 2',sans-serif}
