@@ -185,6 +185,9 @@ dialog.g-tienlen .msg.tl-luot{width:fit-content;max-width:100%;margin-inline:aut
   .g-tienlen .tl-acts .go{min-height:40px;padding:4px 2px}
   .g-tienlen .chips{margin:4px 0}
   .g-tienlen .rule{margin:2px 0}
+  /* Ban LIVE khong co thanh Thu ket qua day #body xuong: ten tro va so chip nam chung mot hang tren ban ni, khong de ban che */
+  dialog.g-tienlen:not(:has(>#devBang:not(:empty))) #body>h2{position:static;display:inline-block;vertical-align:middle;margin:0 10px 0 0;line-height:24px}
+  dialog.g-tienlen:not(:has(>#devBang:not(:empty))) #body>h2+p{position:static;display:inline-block;vertical-align:middle;margin:0;line-height:24px}
 }
 .g-tienlen .tl-ket.tl-cu{animation:none}
 @keyframes tl-hien{from{opacity:0;scale:.92}}

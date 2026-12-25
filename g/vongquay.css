@@ -36,6 +36,8 @@ dialog.g-vongquay{width:min(94vw,520px);padding:12px 14px;border:2px solid #c99a
 .g-vongquay .vq-bang small{color:#fff;font-size:11px;text-shadow:0 1px 2px #000}
 .g-vongquay .vq-bang span:first-child :is(b,small){color:#4a1200;text-shadow:none}
 .g-vongquay .rule{margin:4px 0;font-size:13px}
+/* Dang quay: nut Bo qua noi o day man hinh, an dong luat de khong chong chu */
+.g-vongquay #body.busy .rule{visibility:hidden}
 @media(max-width:400px){.g-vongquay h2{font-size:21px;margin-bottom:2px}.g-vongquay .chips{gap:6px;margin:8px 0}.g-vongquay .chips button{width:48px;height:48px;font-size:14px}}
 @media(max-height:500px) and (orientation:landscape) and (min-width:600px){
   dialog.g-vongquay{width:min(96vw,800px);padding:8px 12px}
@@ -47,4 +49,7 @@ dialog.g-vongquay{width:min(94vw,520px);padding:12px 14px;border:2px solid #c99a
   .g-vongquay #body>p{margin:2px 0}
   .g-vongquay .chips{margin:12px 0 10px;gap:8px}
   .g-vongquay .chips button{width:46px;height:46px;font-size:14px}
+  /* nut Bo qua nam duoi cot phai, khong de len banh xe; bang he so tam an cho no */
+  .g-vongquay #body.busy .vq-bang{visibility:hidden}
+  #dlg.g-vongquay>.boqua{left:calc(50% + 155px);white-space:nowrap}
 }
