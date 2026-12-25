@@ -307,7 +307,7 @@ Mỗi ô rút độc lập theo trọng số. Cả ván (kể cả nổ, lượt
 - **Luật:** 6 cột × 5 hàng; đủ 8 hình giống nhau ở ô bất kỳ là trúng, hình trúng nổ, hình mới rơi xuống. Hệ số các lần nổ liên tiếp x1, x2, x3, x5, rồi giữ x8.
 - **Trọng số:** bưởi 19, cá 18, sao 16, bánh trung thu 14, thỏ 12, cuội 10, hằng 7, trăng 4.
 - **Bảng trả** (8–9 · 10–11 · 12+, đơn vị = mức đặt / 10): bưởi 2·4·10 · cá 2·5·12 · sao 3·6·15 · bánh 4·10·25 · thỏ 5·12·30 · cuội 8·18·50 · hằng 12·30·80 · trăng 30·80·250.
-- **Tỉ lệ:** khoảng 95,25% (MP 2 tỉ ván, mô phỏng viết lại bằng C theo `slTtRound`: 95,249% ±0,006 sai số chuẩn; đối chiếu 36 triệu ván bằng chính mã trò: 95,28% ±0,05). Trong trò ghi "khoảng 95,25%". `g/tile.js` còn lấy 95,36% (số đo 25 triệu ván cũ) làm mức gốc khi quản trị đổi mức trả, nên mức đổi ra thấp hơn mức đặt khoảng 0,1 điểm phần trăm; chưa sửa vì đụng cách trả.
+- **Tỉ lệ:** 95,2544% (tính chính xác: duyệt đủ 48,9 triệu trạng thái theo `slTtRound`; khớp mô phỏng 2 tỉ ván 95,249% ±0,006). Trong trò ghi "khoảng 95,25%". `g/tile.js` dùng cùng số này làm mức gốc khi quản trị đổi mức trả.
 - **Mã:** `g/slot.js`, `choi.js`. **Test:** `slot.test.js` (chỉ kiểm 93–97%).
 
 ### 6.3. Thị Trấn Bụi Đỏ (`caoboi`)
