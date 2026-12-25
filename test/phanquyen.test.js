@@ -244,7 +244,7 @@ test('nhật ký không lộ mã quà, kể cả dòng cũ; dòng của mục ch
     await a('POST', 'admin/pt/xem', { id: q.id }); assert.equal((await chu('GET', 'admin/pt')).j.canhBao.find(x => x.id === q.id).xem, null);
   }
   // Mo dun chi Chu ghi viec gi vao nhat ky cung phai co ten trong danh sach che
-  const sot = []; for (const f of ['dautu.js', 'gioithieu.js', 'khuyenmai.js', 'khoiphuc.js', 'datk.js', 'dev/ban-may-chu.js', 'dev/cansoi.js', 'dev/maycap.js']) for (const x of doc(f).matchAll(/audit\((?:c\.admin\.name|ai|'\(máy chủ\)'), *(?:[^,']{0,60}\? *)?'([^']+)'(?: *: *'([^']+)')?/g)) for (const v of [x[1], x[2]]) if (v && !DEV.nhatKyChu.includes(v)) sot.push(`${f}: ${v}`); assert.deepEqual(sot, [], 'khai ở NHAT_KY_CHU (dev/phanquyen-dev.js)');
+  const sot = []; for (const f of ['dautu.js', 'gioithieu.js', 'khuyenmai.js', 'khoiphuc.js', 'datk.js', 'dev/ban-may-chu.js', 'dev/cansoi.js', 'dev/caudao.js', 'dev/maycap.js']) for (const x of doc(f).matchAll(/audit\((?:c\.admin\.name|ai|'\(máy chủ\)'), *(?:[^,']{0,60}\? *)?'([^']+)'(?: *: *'([^']+)')?/g)) for (const v of [x[1], x[2]]) if (v && !DEV.nhatKyChu.includes(v)) sot.push(`${f}: ${v}`); assert.deepEqual(sot, [], 'khai ở NHAT_KY_CHU (dev/phanquyen-dev.js)');
 });
 
 test('DEV: người xin rút lại được lệnh của mình dù không có quyền duyệt; không rút được lệnh người khác', async t => {

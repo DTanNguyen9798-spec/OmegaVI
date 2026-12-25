@@ -306,9 +306,10 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
   // Su kien het suat: dem lai nhieu nhat 5 giay mot lan, vi moi nguoi hoi cau hinh moi phut
   let hetSk = { luc: 0, ds: {} };
   const het = p => { if (!p.suat) return false; if (Date.now() - hetSk.luc > 5000) hetSk = { luc: Date.now(), ds: {} }; return hetSk.ds[p.id] ??= q('SELECT COUNT(*) n FROM claims WHERE promo = ?').get(p.id).n >= p.suat; };
+  const dongTro = (c = cfg()) => dev ? [...new Set([...c.off, ...them.flatMap(x => x.ngungTro?.() ?? [])])] : c.off; // DEV: ca tro tu ngung vi tra lech (dev/caudao.js)
   const publicCfg = () => {
     const c = cfg();
-    const ra = { off: c.off, feat: c.feat || [], promos: c.promos.filter(p => live(p) && p.type !== 'code').map(p => het(p) ? { ...p, het: true } : p), ...qt.cong() };
+    const ra = { off: dongTro(c), feat: c.feat || [], promos: c.promos.filter(p => live(p) && p.type !== 'code').map(p => het(p) ? { ...p, het: true } : p), ...qt.cong() };
     return qt.phat.cong ? qt.phat.cong(ra) : ra; // DEV: muc phat do quan tri dat (phat-dev.js)
   };
 
@@ -454,7 +455,7 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
     }],
     ['tra', 'GET qt/tile', () => them.map(x => x.denTra?.()).find(Boolean) ?? { muc: 'xam', chu: giuChip ? 'Bản này chưa tự đo tỉ lệ trả.' : 'Bản này chưa tự đo: ván chơi ở trình duyệt nên số gửi về không đủ tin.' }],
     ['live', 'GET overview', now => {
-      const l = Object.values(casino.ban), dung = l.filter(b => b.pha !== 'nghi' && now - b.den > 15000).length, dong = cfg().off, tam = l.filter(b => dong.includes(b.goc)).length; // tre hen 15 giay la van khong tu chay tiep
+      const l = Object.values(casino.ban), dung = l.filter(b => b.pha !== 'nghi' && now - b.den > 15000).length, dong = dongTro(), tam = l.filter(b => dong.includes(b.goc)).length; // tre hen 15 giay la van khong tu chay tiep
       const treo = q('SELECT COUNT(*) n FROM lv_cuoc WHERE tra IS NULL AND van < ?').get(now - 10 * 60000).n; // van la luc mo van
       if (dung || treo) return { muc: 'do', chu: [dung && `${dung} bàn đang đứng`, treo && `${treo} cược quá 10 phút chưa trả`].filter(Boolean).join(', ') + '.' };
       return { muc: tam ? 'vang' : 'xanh', chu: tam ? `${tam}/${l.length} bàn đang tạm đóng.` : `${l.length} bàn chạy bình thường, ${l.reduce((s, b) => s + b.ngoi.size, 0)} chỗ đang ngồi.` };
@@ -646,7 +647,7 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
 
   // May nghi nuoc bai o luong phu (maynghi.js): chi khi may chu giu van; luong mo luc co viec dau tien
   const nghi = dev || giuChip ? require('./maynghi.js').taoMayNghi({ Err, ...dev?.mayNghi }) : null;
-  const casino = taoLive({ store, Err, playerOf, mine, putW, tat: id => cfg().off.includes(id), tile: id => cfg().tile?.[id], chan: dev?.chan, nha: dev?.nha, traVe: dev?.traVe, hu: dev && (id => dev.hu(cfg(), id)), onHu: phatNoHu, cb: dev?.cbLive?.(store), banThem: dev?.banThem, vaoBan: (id, pid) => them.some(x => x.vaoBan?.(id, pid)), ...caiLive });
+  const casino = taoLive({ store, Err, playerOf, mine, putW, tat: id => dongTro().includes(id), tile: id => cfg().tile?.[id], chan: dev?.chan, nha: dev?.nha, traVe: dev?.traVe, hu: dev && (id => dev.hu(cfg(), id)), onHu: phatNoHu, cb: dev?.cbLive?.(store), banThem: dev?.banThem, vaoBan: (id, pid) => them.some(x => x.vaoBan?.(id, pid)), ...caiLive });
   Object.assign(routes, casino.routes({ pub, player }));
   const qt = require('./quantri.js').gan({ store, laDev: q('PRAGMA application_id').get().application_id === DAU_DEV, Err, GAMES, blank, day, cfg, setCfg, lim, reason, getPlayer, mine, putW, full, player, pub, playerOf });
   Object.assign(routes, qt.routes);

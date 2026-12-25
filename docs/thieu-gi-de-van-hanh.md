@@ -94,7 +94,7 @@ Số ngẫu nhiên của ván chơi đã dùng loại mạnh (`rnd()` trong `app
 
 ### 2.2. Kiểm định số ngẫu nhiên và tỉ lệ trả
 - **Đang có:** nhiều trò có bài kiểm thử tỉ lệ trả (`test/`); trang quản trị tính và mô phỏng tỉ lệ (`g/tile.js`, `maychoi.js`); mức chỉnh từ 85% đến 99%, áp chung mọi người, có lịch sử (`quantri.js`).
-- **Thiếu:** chứng nhận của phòng kiểm định độc lập; tài liệu luật và toán cho từng trò; số phiên bản gắn với từng ván; quy trình "đổi mã trò thì kiểm lại". **[Xong DEV]** Cảnh báo khi tỉ lệ trả đo được lệch xa công bố (`dev/caudao.js`).
+- **Thiếu:** chứng nhận của phòng kiểm định độc lập; tài liệu luật và toán cho từng trò; số phiên bản riêng từng trò (DEV đã ghi một mã chung của mọi luật vào biên lai); quy trình "đổi mã trò thì kiểm lại". **[Xong DEV]** Cảnh báo khi tỉ lệ trả đo được lệch xa công bố (`dev/caudao.js`).
 - **Yêu cầu:** CGA có chế độ công nhận phòng kiểm định, đòi chứng chỉ ISO/IEC 17025 ([mẫu đơn CGA](https://portal.cga.cw/uploads/forms/Gaming%20Test%20House%20Application%20Form%20V250525.pdf)) [G]; phạm vi gồm số ngẫu nhiên, tỉ lệ trả, tính công bằng ([4H Agency](https://4h.agency/everything-else/tpost/jrp67dk5p1-curaao-gaming-authority-opens-recognitio)) [P]. Hạn chót và cách áp cho trò tự làm: [?].
 - **Giá tham khảo:** 5.000 đến 25.000 USD mỗi trò mỗi nước ([SourceCodeLab](https://sourcecodelab.co/rng-certification-for-gaming-compliance-guide-2026/), [Tech Insider](https://tech-insider.org/?p=8898)) [P]. Đây là số của bên bán dịch vụ và blog, phải xin báo giá.
 - **Cách rẻ nhất:** một bộ rút số dùng chung cho mọi trò, chỉ đem kiểm 5 trò luật đơn giản. Ứng viên: Baccarat, Rồng Hổ, Roulette, Sicbo, Tài Xỉu. Bắn cá để sau cùng vì khó chứng minh nhất.
@@ -268,7 +268,7 @@ Quy tắc chung: tính năng thưởng phải có trần chi, do máy chủ tín
 | Ý tưởng | Lợi ích | Chi phí | Rủi ro và cách giữ |
 |---|---|---|---|
 | **1. [Xong DEV] Tự kiểm kết quả ("provably fair").** Trước ván, máy chủ công bố dấu niêm phong của số bí mật. Người chơi góp thêm số của mình. Sau đó mở số bí mật, ai cũng tính lại được kết quả | Khác biệt rõ nhất; không cần tin lời nhà cái | Vừa, tự làm, không phí bản quyền ([cách hoạt động](https://chain.link/article/provably-fair-randomness)) | Chỉ chứng minh kết quả không bị đổi sau khi niêm phong. **Không thay** kiểm định, không chứng minh tỉ lệ trả tốt. Phải giấu số bí mật với cả quản trị |
-| **2. [Xong DEV] Biên lai từng ván** (chưa có nút khiếu nại)**.** Mã ván, giờ, cược, kết quả, phiên bản trò, nút kiểm lại, nút khiếu nại | Giảm tranh cãi, hỗ trợ nhanh, dùng luôn cho báo cáo | Nhỏ sau khi có sổ cái | Không để lộ ván của người khác |
+| **2. [Xong DEV] Biên lai từng ván** (kèm khiếu nại gắn mã ván)**.** Mã ván, giờ, cược, kết quả, phiên bản trò, nút kiểm lại, nút khiếu nại | Giảm tranh cãi, hỗ trợ nhanh, dùng luôn cho báo cáo | Nhỏ sau khi có sổ cái | Không để lộ ván của người khác |
 | **3. Bảng minh bạch công khai.** [Xong DEV 24/12, `minhbach.js`] Tỉ lệ trả công bố cạnh tỉ lệ đo được, số ván, lịch sử đổi tỉ lệ | Tạo lòng tin, tự phát hiện lỗi trò | Nhỏ, số liệu gần như có sẵn | Ít ván thì số nhảy mạnh, phải ghi sai số. Không gợi ý "trò đang tới lúc trả" |
 | **4. [Xong DEV] Bảng điều khiển của tôi** (trang `/toi`)**.** Đã chơi bao lâu, thắng thua ròng, đặt giới hạn, tạm nghỉ, tự loại trừ, tất cả ở một chỗ | Bắt buộc theo luật, lại thành điểm bán: "nhà cái cho bạn thấy số thật" | Vừa | Doanh thu ngắn hạn giảm. Chấp nhận |
 | **5. Giải đấu cùng bài.** Mọi người nhận đúng một bộ bài, so ai đánh hay hơn. Hợp với Tiến Lên, Phỏm | Bớt may rủi, rất hợp người chơi bài Việt, ít nơi có | Vừa | Người chơi trước mách bài: chơi cùng khung giờ, mở bài sau khi hết giải. Có phí vào và giải tiền thì có thể vẫn là cờ bạc |
@@ -288,7 +288,7 @@ Quy tắc chung: tính năng thưởng phải có trần chi, do máy chủ tín
 | Ý tưởng | Lợi ích | Chi phí | Rủi ro và cách giữ |
 |---|---|---|---|
 | **13. Phòng thử gian lận.** Lấy công cụ ép bài trên DEV tạo ván gian mẫu, đo bộ soi bắt được bao nhiêu phần trăm | Biến công cụ rủi ro thành công cụ bảo vệ | Vừa | Chỉ trên DEV, dữ liệu giả, không đóng gói vào LIVE |
-| **14. [Một phần, DEV] Cầu dao tự động** (sổ không khớp: tự ngừng nhận cược, `dev/cansoi.js`; tỉ lệ trả lệch: mới chỉ cảnh báo, không dừng trò, `dev/caudao.js`, số liệu ở dưới bảng)**.** Trò trả lệch xa mức công bố hoặc sổ không khớp thì tự ngừng nhận cược mới và báo người trực | Chặn mất tiền lúc không ai canh | Nhỏ | Có thể dừng nhầm. Ván đang chơi vẫn trả đủ. Không được dùng để dừng khi khách đang thắng hợp lệ |
+| **14. [Xong DEV] Cầu dao tự động** (sổ không khớp: tự ngừng nhận cược, `dev/cansoi.js`; tỉ lệ trả lệch: cảnh báo, và tự ngừng riêng trò đó nếu Chủ bật, mặc định tắt, `dev/caudao.js`, số liệu ở dưới bảng)**.** Trò trả lệch xa mức công bố hoặc sổ không khớp thì tự ngừng nhận cược mới và báo người trực | Chặn mất tiền lúc không ai canh | Nhỏ | Có thể dừng nhầm. Ván đang chơi vẫn trả đủ. Không được dùng để dừng khi khách đang thắng hợp lệ |
 | **15. Trợ lý AI cho hỗ trợ.** Soạn nháp trả lời, tra sổ ván, tóm tắt ca nghi vấn | Một người làm được việc nhiều người | Vừa, trả theo lượt dùng | Người thật quyết khóa tài khoản, tiền, tự loại trừ. Che dữ liệu cá nhân |
 | **16. Thưởng cho người tìm lỗi.** Mở DEV sạch cho người tin cậy, thưởng khi tìm ra lỗ | Rẻ hơn thuê thử xâm nhập nhiều lần | Nhỏ | Có luật rõ, không đụng dữ liệu thật |
 
@@ -309,7 +309,16 @@ Quy tắc chung: tính năng thưởng phải có trần chi, do máy chủ tín
 | Mỏ Vàng | 4 đến 6 triệu | 9 triệu |
 
 - **Giới hạn:** cược to nhỏ lẫn lộn thì cần thêm khoảng 4 đến 7 lần số ván. Trước đó đã có 100.000 ván bình thường thì Tài Xỉu cần khoảng 69.000 ván thay vì 25.000. Số ván phải nằm trong 28 ngày, nên trò dao động mạnh mà ít người chơi thì không bắt được mức lệch 3 điểm, chỉ bắt được lỗi lớn (trò không bao giờ trả: Tài Xỉu 2.000 ván, Mỏ Vàng khoảng 6.000 ván). Trò có nhiều cửa so với mức thấp nhất và cao nhất, nên một cửa lệch nhẹ có thể lọt. Sửa xong lỗi mà không đổi tỉ lệ thì ván cũ còn trong 28 ngày, đợt báo hết chậm.
-- **Chưa làm:** tự ngừng nhận cược khi tỉ lệ lệch.
+
+**Tự ngừng trò trả lệch (ý 14, `dev/caudao.js`, chỉ DEV, 25/12).**
+- **Mặc định tắt.** Chủ bật ở mục "Tự ngừng trò" của trang quản trị. Chỉ Chủ bật, tắt, mở lại trò, đều phải ghi lý do và vào Nhật ký. Tắt công tắc không mở các trò đang ngừng.
+- **Ngừng khi** đủ cả ba: từ 5.000 ván quy đổi theo mức cược; lệch quá 6 lần sai số chuẩn; lệch quá 2 điểm phần trăm. Sai số lấy số lớn hơn giữa sai số của mẫu và độ dao động biết trước của trò chia căn số ván, nên giải lớn chưa ra không làm mẫu trông êm giả. Trò người chơi tự quyết và bắn cá chỉ ngừng khi trả cao; năm trò đối kháng không xét, như phần cảnh báo.
+- **Ngừng oan, tính theo phân phối chuẩn:** một lần xét vượt 6 sai số là khoảng 1 trên 1 tỉ. 26 trò hai chiều và 12 trò một chiều là 64 phép xét, 8 lần đo mỗi ngày, vậy cả sảnh dưới 0,0002 lần mỗi năm (cận trên, coi các lần đo là độc lập).
+- **Ngừng oan, mô phỏng:** 0 lần trong 3.300 năm-trò (8 trò rút bằng luật thật và 3 kiểu chơi tự quyết; 720 và 7.200 ván mỗi ngày; cửa sổ 28 ngày). Lệch lớn nhất gặp phải là 4,4 sai số. Riêng mô phỏng chỉ đủ nói dưới khoảng 0,04 lần mỗi năm cho cả sảnh (mức tin 95%).
+- **Số ván để ngừng (trường hợp giữa, cược đều tay):** lệch 3 điểm: Tài Xỉu khoảng 40.000, Thả Bi 280.000, Poker Năm Lá 700.000. Lệch 10 điểm: 5.000, 27.000, 70.000. Lệch 30 điểm: 5.000 đến 9.000.
+- **Khi ngừng:** trò hiện là tạm đóng, không mở ván mới. Ván đang dở chơi nốt và trả đủ, kể cả cược thêm trong ván; mẻ cá chỉ còn kéo lưới. Casino Live vẫn nhận cược tới hết giờ đặt của ván đang mở rồi mới nghỉ. Người có quyền đóng mở trò không mở được. Giữ qua lần mở máy.
+- **Mở lại:** chỉ xét các ván từ lúc mở lại, nên ván cũ trong 28 ngày không làm trò ngừng lại ngay. Còn lệch thì đủ 5.000 ván mới lại ngừng.
+- **Giới hạn:** đo 3 giờ một lần nên có thể chậm tới 3 giờ. Tài khoản máy vẫn tự chơi ở trò đang ngừng.
 
 **Năm việc đáng làm nhất:** 1, 2, 4, 5 và 14. Ba việc đầu dùng chung nền máy chủ và sổ cái đang làm.
 

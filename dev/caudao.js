@@ -1,10 +1,14 @@
-// Chi ban DEV (dev.js THEM): ti le tra do duoc cua mot tro lech xa muc cong bo thi bao quan tri (muc Canh bao). CHI BAO: khong dung tro, khong dung toi chip.
+// Chi ban DEV (dev.js THEM): ti le tra do duoc cua mot tro lech xa muc cong bo thi bao quan tri (muc Canh bao). Khong dung toi chip.
+// Chu bat cong tac (mac dinh TAT) thi tro lech qua nguong NGUNG, chat hon nguong bao, tu ngung nhan cuoc: khong mo van moi, van dang do choi not va tra dung nhu khi quan tri tam dong tro.
+// Ngung bang cach them tro vao danh sach dong cua server.js (dongTro), khong ghi vao cau hinh: ai co quyen dong mo tro cung khong mo duoc, chi Chu mo o muc "Tự ngừng trò" (dev/caudao-quantri.js).
 // So do lay nguyen tu minhbach.js (van that cua nguoi that trong 28 ngay, tinh tu lan doi ti le gan nhat); o day chi so voi muc cong bo.
 // Khong can du so nguoi nhu trang cong khai: mot nguoi tim ra lo cung phai thay. Canh bao chi co ten tro, so do, so van.
 // Nguong va so lieu mo phong: docs/thieu-gi-de-van-hanh.md muc 4.3 y 14.
-const { uocLuong } = require('../minhbach.js');
+const { uocLuong } = require('../minhbach.js'), { GAMES } = require('../server.js');
 const Z = 5, Z_VE = 3; // bao khi lech qua 5 sai so chuan (kiem hon 40 tro, 8 lan moi ngay); da bao thi doi ve trong 3 moi het dot, khoi bao di bao lai quanh nguong
 const LECH = .01, LECH_VE = .005; // lech duoi 1 diem phan tram thi khong bao du mau lon toi dau
+// Tu ngung: 6 sai so chuan (phan phoi chuan: 1 tren 1 ti moi lan xet; 64 phep xet x 2.920 lan do moi nam thi duoi 0,0002 lan ngung oan moi nam), lech tu 2 diem, tu 5.000 van quy doi. Mo phong: docs/thieu-gi-de-van-hanh.md
+const NGUNG = { z: 6, lech: .02, van: 5000 };
 const VAN_IT = 2000; // so van quy doi theo muc cuoc (vai van cuoc lon khong tinh la nhieu van)
 const NHIP = 3 * 36e5, DAU = 2 * 60000;
 // Do lech chuan mot van (lan muc cuoc) o cua dao dong manh nhat cua tung tro, lam tron len; tinh tu bang tra hoac choi thu bang maychoi.js.
@@ -29,28 +33,70 @@ function xet(s, { thap, cao, dao, le }, dang = 0) {
   if (qua(tiLe - cao, 1, se)) return 1;
   return thap !== null && qua(thap - (le ? s.n / s.d : 0) - tiLe, -1, van < (NGHIENG * dao) ** 2 ? Math.max(se, dao / Math.sqrt(van)) : se) ? -1 : 0;
 }
+// Co phai ngung tro khong: 1 tra cao, -1 tra thap, 0 khong. Sai so lay so LON hon giua sai so cua mau va dao dong biet truoc cua tro, ca hai chieu va o moi co mau
+function phaiNgung(s, { thap, cao, dao, le }) {
+  const van = s.d > 0 ? s.d * s.d / s.dd : 0; if (van < NGUNG.van) return 0;
+  const { tiLe, sai } = uocLuong(s), se = Math.max((sai ?? 0) / 1.96, dao ? dao / Math.sqrt(van) : 0), qua = lech => lech > Math.max(NGUNG.z * se, NGUNG.lech);
+  return qua(tiLe - cao) ? 1 : thap !== null && qua(thap - (le ? s.n / s.d : 0) - tiLe) ? -1 : 0;
+}
 
-function gan({ store, them, bao }, { nhip = NHIP, dau = DAU } = {}) {
-  const { db, q, tx } = store, pt = v => `${(v * 100).toLocaleString('vi-VN', { maximumFractionDigits: 2 })}%`;
+function gan({ store, them, bao, Err, admin, reason }, { nhip = NHIP, dau = DAU } = {}) {
+  const { db, q, tx, audit } = store, pt = v => `${(v * 100).toLocaleString('vi-VN', { maximumFractionDigits: 2 })}%`;
   db.exec('CREATE TABLE IF NOT EXISTS cau_dao(tro TEXT PRIMARY KEY, chieu INTEGER NOT NULL, luc INTEGER NOT NULL)'); // cac dot lech dang mo, giu qua lan mo may
+  // co: ly do dang ngung, NULL la dang nhan cuoc. mo: lan Chu mo lai gan nhat, tu do chi xet cac van sau luc ay (khong thi van cu trong 28 ngay lam ngung lai ngay)
+  db.exec('CREATE TABLE IF NOT EXISTS ngung_tro(tro TEXT PRIMARY KEY, co TEXT, luc INTEGER, mo INTEGER NOT NULL DEFAULT 0); CREATE TABLE IF NOT EXISTS ngung_tro_bat(id INTEGER PRIMARY KEY CHECK(id = 1), bat INTEGER NOT NULL); INSERT OR IGNORE INTO ngung_tro_bat VALUES(1, 0)');
+  const bat = () => !!q('SELECT bat FROM ngung_tro_bat').get().bat, ngungTro = () => q('SELECT tro FROM ngung_tro WHERE co IS NOT NULL').all().map(x => x.tro), tenTro = id => GAMES.find(g => g.id === id)?.name ?? id;
+  // Cau noi so do, dung chung cho canh bao va ly do ngung
+  const cauDo = (s, k) => { const { tiLe, sai } = uocLuong(s); return `đo được ${pt(tiLe)}${sai === null ? '' : ` (sai số ${pt(sai)})`} qua ${s.n.toLocaleString('vi-VN')} ván, mức công bố ${k.thap === null ? 'cao nhất ' : k.thap === k.cao ? '' : `${pt(k.thap)} đến `}${pt(k.cao)}`; };
+  // Goi trong giao dich cua soi()
+  function xetNgung(x, k, s, luc) {
+    const cu = q('SELECT co, mo FROM ngung_tro WHERE tro = ?').get(x.id);
+    if (cu?.co != null || luc <= (cu?.mo ?? 0)) return; // so do chup truoc luc mo lai thi bo
+    const do_ = s.lai ?? s, chieu = phaiNgung(do_, k); if (!chieu) return;
+    const nd = `đang trả ${chieu > 0 ? 'cao' : 'thấp'} hơn mức công bố: ${cauDo(do_, k)}`;
+    q('INSERT INTO ngung_tro(tro, co, luc) VALUES(?, ?, ?) ON CONFLICT(tro) DO UPDATE SET co = excluded.co, luc = excluded.luc').run(x.id, nd, Date.now());
+    audit('(máy chủ)', 'Tự ngừng nhận cược một trò', `${x.ten} ${nd}`);
+    bao(`lech_so_tra:${x.id}`, true, `Đã tự ngừng nhận cược ở ${x.ten} vì ${nd}. Ván đang dở vẫn chơi nốt được. Chỉ Chủ mở lại được, ở mục Tự ngừng trò.`); // ma bat dau bang lech_so: ngung lan nua trong ngay thi hien lai la chua xem (phongthu.js)
+  }
   let dong = false;
   async function soi() {
     const kq = await them.find(x => x.soDo).soDo(); if (dong) return;
     tx(() => {
+      const tuNgung = bat();
       for (const x of kq.tro) {
         const k = khoang(x), s = kq.tho[x.id]; if (!k) continue;
+        if (tuNgung) xetNgung(x, k, s, kq.luc);
         let cu = q('SELECT chieu, luc FROM cau_dao WHERE tro = ?').get(x.id);
         if (cu && s.doi > cu.luc) { q('DELETE FROM cau_dao WHERE tro = ?').run(x.id); cu = null; } // vua doi ti le: do lai tu dau, dot cu khong con nghia
         const moi = xet(s, k, cu?.chieu); if (moi === null || moi === (cu?.chieu ?? 0)) continue;
-        const { tiLe, sai } = uocLuong(s), so = `đo được ${pt(tiLe)}${sai === null ? '' : ` (sai số ${pt(sai)})`} qua ${s.n.toLocaleString('vi-VN')} ván, mức công bố ${k.thap === null ? 'cao nhất ' : k.thap === k.cao ? '' : `${pt(k.thap)} đến `}${pt(k.cao)}`;
+        const so = cauDo(s, k);
         if (!moi) { q('DELETE FROM cau_dao WHERE tro = ?').run(x.id); bao(`tra_ve:${x.id}`, false, `Tỉ lệ trả của ${x.ten} đã về gần mức công bố: ${so}.`); continue; }
         q('INSERT INTO cau_dao VALUES(?, ?, ?) ON CONFLICT(tro) DO UPDATE SET chieu = excluded.chieu, luc = excluded.luc').run(x.id, moi, Date.now());
-        bao(`tra_lech:${x.id}`, true, `${x.ten} đang trả ${moi > 0 ? 'cao' : 'thấp'} hơn mức công bố: ${so}. Trò vẫn chạy bình thường, hãy kiểm tra luật và bảng trả.`);
+        bao(`tra_lech:${x.id}`, true, `${x.ten} đang trả ${moi > 0 ? 'cao' : 'thấp'} hơn mức công bố: ${so}. ${ngungTro().includes(x.id) ? 'Trò đã ngừng nhận cược' : 'Trò vẫn chạy bình thường'}, hãy kiểm tra luật và bảng trả.`);
       }
     });
   }
   const chay = () => soi().catch(e => { if (!dong && e.status !== 503) console.error(e); }); // 503: minhbach.js da tu ghi loi, nhip sau do lai
   const mot = setTimeout(chay, dau), hen = setInterval(chay, nhip); mot.unref(); hen.unref();
-  return { routes: {}, file: () => null, html: (f, d) => d, soi, dong: () => { dong = true; clearTimeout(mot); clearInterval(hen); } };
+  const xem = () => ({ bat: bat(), nguong: NGUNG, ngung: q('SELECT tro, co, luc FROM ngung_tro WHERE co IS NOT NULL ORDER BY luc').all().map(x => ({ tro: x.tro, ten: tenTro(x.tro), nd: x.co, luc: x.luc })) });
+  const routes = admin ? { // chi Chu: CHI_CHU o dev/phanquyen-dev.js
+    'GET /api/admin/caudao': admin(xem),
+    // Tat cong tac khong mo cac tro dang ngung: moi tro phai mo rieng, co ly do
+    'POST /api/admin/caudao/bat': admin(c => {
+      const r = reason(c), moi = c.body.bat; if (typeof moi !== 'boolean') throw new Err(400, 'Dữ liệu không hợp lệ.');
+      if (moi === bat()) return xem();
+      q('UPDATE ngung_tro_bat SET bat = ?').run(+moi); audit(c.admin.name, moi ? 'Bật tự ngừng trò trả lệch' : 'Tắt tự ngừng trò trả lệch', `Lý do: ${r}`);
+      if (moi) setImmediate(chay); // xet ngay, khong doi nhip sau
+      return xem();
+    }),
+    'POST /api/admin/caudao/mo': admin(c => {
+      const r = reason(c), { tro } = c.body, cu = typeof tro === 'string' && q('SELECT co FROM ngung_tro WHERE tro = ? AND co IS NOT NULL').get(tro);
+      if (!cu) throw new Err(400, 'Trò này không bị tự ngừng.');
+      q('UPDATE ngung_tro SET co = NULL, luc = NULL, mo = ? WHERE tro = ?').run(Date.now(), tro);
+      audit(c.admin.name, 'Mở lại nhận cược một trò', `${tenTro(tro)} (${cu.co}). Lý do: ${r}`);
+      return xem();
+    }),
+  } : {};
+  return { routes, ngungTro, file: p => p === '/dev/caudao-quantri.js' ? 'dev/caudao-quantri.js' : null, html: (f, d) => f === 'admin.html' ? d.replace('</body>', '<script src="/dev/caudao-quantri.js"></script></body>') : d, soi, dong: () => { dong = true; clearTimeout(mot); clearInterval(hen); } };
 }
-module.exports = { gan, khoang, xet };
+module.exports = { gan, khoang, xet, phaiNgung, NGUNG };

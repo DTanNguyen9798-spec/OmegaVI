@@ -80,9 +80,12 @@ function tinh(q, run, { banThem = {}, luc = Date.now() } = {}) {
   const dau = luc - CUA_SO * NGAY;
   for (const { id } of tro) { su[id]?.sort((a, b) => b.at - a.at); moc[id] = Math.max(dau, ...(su[id] || []).slice(0, 1).map(x => x.at)); }
   const so = doVan(q, moc, banThem);
+  // Tro Chu vua mo lai sau khi tu ngung: do rieng cac van tu luc mo lai, chi cho dev/caudao.js. So tren trang cong khai khong doi, van gom ca van cu
+  const mocLai = q("SELECT 1 FROM sqlite_master WHERE name = 'ngung_tro'").get() ? Object.fromEntries(q('SELECT tro, mo FROM ngung_tro').all().filter(x => x.mo > moc[x.tro]).map(x => [x.tro, x.mo])) : {};
+  const soLai = Object.keys(mocLai).length ? doVan(q, mocLai, banThem) : {}, gop = ({ n = 0, d = 0, t = 0, dd = 0, tt = 0, dt = 0 } = {}) => ({ n, d, t, dd, tt, dt });
 
   // tho: tong gop chua lam tron va luc doi ti le gan nhat, chi cho dev/caudao.js o may chu; gui() bo di truoc khi tra ra trang
-  const tho = Object.fromEntries(tro.map(({ id }) => { const { n = 0, d = 0, t = 0, dd = 0, tt = 0, dt = 0 } = so[id] || {}; return [id, { n, d, t, dd, tt, dt, doi: su[id]?.[0].at ?? 0 }]; }));
+  const tho = Object.fromEntries(tro.map(({ id }) => [id, { ...gop(so[id]), doi: su[id]?.[0].at ?? 0, ...(mocLai[id] && { lai: gop(soLai[id]) }) }]));
   return { luc, tho, khoa: khoaCua(cfg), nguong: VAN_IT, ngay: CUA_SO, tro: tro.map(({ id, ten }) => {
     const c = nay[id], o = { id, ten, chinh: !!c, do: gonDo(so[id], moc[id]), suN: su[id]?.length || 0, su: (su[id] || []).slice(0, DONG_SU).map(({ at: _, ...x }) => x) };
     if (c) Object.assign(o, { muc: hep(c), macDinh: hep(goc[id]), cua: c.map(([t, v]) => [t, phanTram(v)]) });
@@ -119,7 +122,9 @@ function gan({ store, Err, pub, cfg }, { giu = GIU, han = HAN } = {}) {
   // Den ti le tra o trang tong quan quan tri: chi doc ket qua da co (dev/caudao.js cho do 2 phut sau khi mo may roi 3 gio mot lan), khong bao gio tu tinh lai.
   // Tro dang lech la dung cac dot canh bao dang mo; nguong, cach chong bao nham o dev/caudao.js
   function denTra() {
-    const tro = store.q("SELECT 1 FROM sqlite_master WHERE name = 'cau_dao'").get() ? store.q('SELECT tro FROM cau_dao ORDER BY luc').all().map(x => x.tro) : [];
+    const co = t => store.q('SELECT 1 FROM sqlite_master WHERE name = ?').get(t), ngung = co('ngung_tro') ? store.q('SELECT tro FROM ngung_tro WHERE co IS NOT NULL ORDER BY luc').all().map(x => x.tro) : [];
+    if (ngung.length) return { muc: 'do', chu: `${ngung.length} trò đã tự ngừng nhận cược vì trả lệch xa mức công bố:`, tro: ngung };
+    const tro = co('cau_dao') ? store.q('SELECT tro FROM cau_dao ORDER BY luc').all().map(x => x.tro) : [];
     if (tro.length) return { muc: 'do', chu: `${tro.length} trò trả lệch xa mức công bố:`, tro };
     if (!nho) return { muc: 'xam', chu: 'Chưa đo xong từ lúc mở máy chủ. Lần đo đầu bắt đầu sau khoảng 2 phút.' };
     if (nho.khoa !== khoaCua(cfg())) return { muc: 'xam', chu: 'Tỉ lệ vừa đổi, chờ lần đo sau.' };
