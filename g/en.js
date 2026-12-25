@@ -1003,7 +1003,7 @@ Mỗi người đánh # lượt; lượt cuối tự hạ phỏm và gửi lá v
 Ít điểm lá lẻ nhất thắng, bằng điểm thì ai hạ trước thắng.|Fewest loose points wins; on a tie, whoever melded first wins.
 Không có phỏm là móm (cả bốn cùng móm thì so điểm).|No meld ranks last (if nobody has one, points decide).
 Ù khi không còn lá lẻ, thắng ngay.|A full meld with no loose cards wins at once.
-Tiền bàn giản lược: mỗi người góp mức cược, người nhất nhận # phần trừ #% phế (làm tròn xuống).|Simple pot: everyone puts in the bet and the winner takes # shares minus a #% fee, rounded down.
+Tiền bàn giản lược: mỗi người góp mức cược, người nhất nhận # phần trừ #% phế, tiền nhận được làm tròn xuống.|Simple pot: everyone puts in the bet and the winner takes # shares minus a #% fee; the amount received is rounded down.
 Không tính ăn chốt, không đền.|No extra payments or penalties.
 Bàn đã sẵn, chọn mức rồi chia bài|The table is ready: pick a bet and deal
 Nọc #|Deck #
@@ -1851,6 +1851,7 @@ Dằn|Stand
 Đủ # điểm mới được dằn|You need # points to stand
 Cùng bậc hoặc bằng điểm thì hoàn chip.|Same rank or same score: your bet is returned.
 Xì bàng là hai lá A, xì dách là A với #, J, Q hoặc K, ngũ linh là # lá không quá #.|Double Aces is two aces, a Natural 21 is an ace with #, J, Q or K, a five-card hand is # cards not over #.
+Hai lá đầu, bạn hoặc nhà cái có xì dách hay xì bàng thì ván xong ngay, không được rút thêm.|If either you or the dealer has Double Aces or a Natural 21 in the first two cards, the round ends at once and you cannot draw.
 Xếp từ lớn xuống: xì bàng, xì dách, ngũ linh, rồi tới điểm.|Highest first: Double Aces, Natural 21, five-card hand, then points.
 A tính #, # hoặc #.|An ace counts as #, # or #.
 Đủ # điểm mới được dằn, nhà cái dằn từ #.|You need # points to stand; the dealer stands from #.

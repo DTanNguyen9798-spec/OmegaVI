@@ -1000,7 +1000,7 @@ Mỗi người đánh # lượt; lượt cuối tự hạ phỏm và gửi lá v
 Ít điểm lá lẻ nhất thắng, bằng điểm thì ai hạ trước thắng.|散牌點數最少者勝;相同則先亮牌組者勝。
 Không có phỏm là móm (cả bốn cùng móm thì so điểm).|沒有牌組者排最後(若無人有牌組,按點數決定)。
 Ù khi không còn lá lẻ, thắng ngay.|全部成組無散牌即刻勝出。
-Tiền bàn giản lược: mỗi người góp mức cược, người nhất nhận # phần trừ #% phế (làm tròn xuống).|簡單彩池:每人投入下注額,贏家拿 # 份減 #% 手續費,向下取整。
+Tiền bàn giản lược: mỗi người góp mức cược, người nhất nhận # phần trừ #% phế, tiền nhận được làm tròn xuống.|簡單彩池:每人投入下注額,贏家拿 # 份減 #% 手續費,到手金額向下取整。
 Không tính ăn chốt, không đền.|沒有額外支付或罰款。
 Bàn đã sẵn, chọn mức rồi chia bài|牌桌就緒:選擇下注額後發牌
 Nọc #|牌堆 #
@@ -2203,6 +2203,7 @@ Dằn|停牌
 Đủ # điểm mới được dằn|滿 # 點才能停牌
 Cùng bậc hoặc bằng điểm thì hoàn chip.|牌型相同或點數相同時退還籌碼。
 Xì bàng là hai lá A, xì dách là A với #, J, Q hoặc K, ngũ linh là # lá không quá #.|雙A是兩張 A，天生二十一點是 A 配 #、J、Q 或 K，五小龍是 # 張牌且不超過 # 點。
+Hai lá đầu, bạn hoặc nhà cái có xì dách hay xì bàng thì ván xong ngay, không được rút thêm.|前兩張牌中，你或莊家拿到雙A或天生二十一點，本局立即結束，不能再要牌。
 Xếp từ lớn xuống: xì bàng, xì dách, ngũ linh, rồi tới điểm.|從大到小：雙A、天生二十一點、五小龍，然後比點數。
 A tính #, # hoặc #.|A 算 #、# 或 #。
 Đủ # điểm mới được dằn, nhà cái dằn từ #.|滿 # 點才能停牌，莊家從 # 點起停牌。

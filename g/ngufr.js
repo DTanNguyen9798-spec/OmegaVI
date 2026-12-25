@@ -1000,7 +1000,7 @@ Mỗi người đánh # lượt; lượt cuối tự hạ phỏm và gửi lá v
 Ít điểm lá lẻ nhất thắng, bằng điểm thì ai hạ trước thắng.|Le moins de points isolés gagne ; à égalité, le premier à avoir posé.
 Không có phỏm là móm (cả bốn cùng móm thì so điểm).|Sans combinaison, on finit dernier (si personne n'en a, les points décident).
 Ù khi không còn lá lẻ, thắng ngay.|Tout combiner sans carte isolée gagne aussitôt.
-Tiền bàn giản lược: mỗi người góp mức cược, người nhất nhận # phần trừ #% phế (làm tròn xuống).|Pot simple : chacun met la mise et le vainqueur prend # parts moins #% de commission, arrondi à l'inférieur.
+Tiền bàn giản lược: mỗi người góp mức cược, người nhất nhận # phần trừ #% phế, tiền nhận được làm tròn xuống.|Pot simple : chacun met la mise et le vainqueur prend # parts moins #% de commission ; la somme reçue est arrondie à l'inférieur.
 Không tính ăn chốt, không đền.|Aucun paiement ni pénalité en plus.
 Bàn đã sẵn, chọn mức rồi chia bài|La table est prête : choisissez une mise et distribuez
 Nọc #|Pioche #
@@ -2203,6 +2203,7 @@ Dằn|Rester
 Đủ # điểm mới được dằn|Il faut # points pour rester
 Cùng bậc hoặc bằng điểm thì hoàn chip.|À rang égal ou à points égaux, les jetons sont rendus.
 Xì bàng là hai lá A, xì dách là A với #, J, Q hoặc K, ngũ linh là # lá không quá #.|Le double as, ce sont deux as ; le blackjack naturel, un as avec #, J, Q ou K ; la main de cinq cartes, # cartes sans dépasser #.
+Hai lá đầu, bạn hoặc nhà cái có xì dách hay xì bàng thì ván xong ngay, không được rút thêm.|Si vous ou le croupier avez un double as ou un blackjack naturel avec les deux premières cartes, la manche se termine aussitôt et vous ne pouvez pas tirer.
 Xếp từ lớn xuống: xì bàng, xì dách, ngũ linh, rồi tới điểm.|Du plus fort au plus faible : double as, blackjack naturel, main de cinq cartes, puis les points.
 A tính #, # hoặc #.|L'as vaut #, # ou #.
 Đủ # điểm mới được dằn, nhà cái dằn từ #.|Il faut # points pour rester ; la banque reste à partir de #.

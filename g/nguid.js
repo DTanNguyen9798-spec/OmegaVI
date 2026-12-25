@@ -1000,7 +1000,7 @@ Mỗi người đánh # lượt; lượt cuối tự hạ phỏm và gửi lá v
 Ít điểm lá lẻ nhất thắng, bằng điểm thì ai hạ trước thắng.|Poin sisa paling sedikit menang; jika seri, yang lebih dulu turun.
 Không có phỏm là móm (cả bốn cùng móm thì so điểm).|Tanpa kombinasi berada di urutan akhir (bila tak ada yang punya, poin menentukan).
 Ù khi không còn lá lẻ, thắng ngay.|Semua terkombinasi tanpa sisa langsung menang.
-Tiền bàn giản lược: mỗi người góp mức cược, người nhất nhận # phần trừ #% phế (làm tròn xuống).|Pot sederhana: semua memasang taruhan, pemenang mengambil # bagian dikurangi potongan #%, dibulatkan ke bawah.
+Tiền bàn giản lược: mỗi người góp mức cược, người nhất nhận # phần trừ #% phế, tiền nhận được làm tròn xuống.|Pot sederhana: semua memasang taruhan, pemenang mengambil # bagian dikurangi potongan #%; jumlah yang diterima dibulatkan ke bawah.
 Không tính ăn chốt, không đền.|Tanpa bayaran atau denda tambahan.
 Bàn đã sẵn, chọn mức rồi chia bài|Meja siap: pilih taruhan lalu bagikan
 Nọc #|Tumpukan #
@@ -2203,6 +2203,7 @@ Dằn|Cukup
 Đủ # điểm mới được dằn|Perlu # poin untuk berhenti
 Cùng bậc hoặc bằng điểm thì hoàn chip.|Peringkat sama atau poin sama: chip dikembalikan.
 Xì bàng là hai lá A, xì dách là A với #, J, Q hoặc K, ngũ linh là # lá không quá #.|Dua As adalah dua kartu A, Blackjack alami adalah A dengan #, J, Q atau K, Lima kartu adalah # kartu tidak lebih dari #.
+Hai lá đầu, bạn hoặc nhà cái có xì dách hay xì bàng thì ván xong ngay, không được rút thêm.|Jika kamu atau bandar mendapat Dua As atau Blackjack alami dari dua kartu pertama, ronde langsung selesai dan kamu tidak bisa menarik kartu.
 Xếp từ lớn xuống: xì bàng, xì dách, ngũ linh, rồi tới điểm.|Dari yang tertinggi: Dua As, Blackjack alami, Lima kartu, lalu poin.
 A tính #, # hoặc #.|A bernilai #, # atau #.
 Đủ # điểm mới được dằn, nhà cái dằn từ #.|Perlu # poin untuk berhenti; bandar berhenti mulai #.

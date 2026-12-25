@@ -1000,7 +1000,7 @@ Mỗi người đánh # lượt; lượt cuối tự hạ phỏm và gửi lá v
 Ít điểm lá lẻ nhất thắng, bằng điểm thì ai hạ trước thắng.|De minste losse punten wint; bij gelijkspel wie het eerst uitlegde.
 Không có phỏm là móm (cả bốn cùng móm thì so điểm).|Zonder combinatie eindig je laatst (heeft niemand er een, dan beslissen de punten).
 Ù khi không còn lá lẻ, thắng ngay.|Alles combineren zonder losse kaarten wint meteen.
-Tiền bàn giản lược: mỗi người góp mức cược, người nhất nhận # phần trừ #% phế (làm tròn xuống).|Eenvoudige pot: iedereen zet in en de winnaar krijgt # delen min #% commissie, naar beneden afgerond.
+Tiền bàn giản lược: mỗi người góp mức cược, người nhất nhận # phần trừ #% phế, tiền nhận được làm tròn xuống.|Eenvoudige pot: iedereen zet in en de winnaar krijgt # delen min #% commissie; het ontvangen bedrag wordt naar beneden afgerond.
 Không tính ăn chốt, không đền.|Geen extra betalingen of straffen.
 Bàn đã sẵn, chọn mức rồi chia bài|De tafel is klaar: kies een inzet en deel
 Nọc #|Stapel #
@@ -2203,6 +2203,7 @@ Dằn|Passen
 Đủ # điểm mới được dằn|Je hebt # punten nodig om te passen
 Cùng bậc hoặc bằng điểm thì hoàn chip.|Bij gelijke rang of gelijke punten krijg je de chips terug.
 Xì bàng là hai lá A, xì dách là A với #, J, Q hoặc K, ngũ linh là # lá không quá #.|Dubbele aas is twee azen, een natuurlijke blackjack is een aas met #, J, Q of K, een vijfkaartenhand is # kaarten van samen hoogstens #.
+Hai lá đầu, bạn hoặc nhà cái có xì dách hay xì bàng thì ván xong ngay, không được rút thêm.|Heb jij of de deler met de eerste twee kaarten een dubbele aas of een natuurlijke blackjack, dan eindigt de ronde meteen en kun je niet meer trekken.
 Xếp từ lớn xuống: xì bàng, xì dách, ngũ linh, rồi tới điểm.|Van hoog naar laag: dubbele aas, natuurlijke blackjack, vijfkaartenhand, daarna punten.
 A tính #, # hoặc #.|Een aas telt #, # of #.
 Đủ # điểm mới được dằn, nhà cái dằn từ #.|Je hebt # punten nodig om te passen; de bank past vanaf #.

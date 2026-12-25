@@ -292,7 +292,7 @@ function slPaytable() {
   return `<p class="rule">Chip nhận ở mức đặt ${stake} khi có 8-9 · 10-11 · từ 12 hình giống nhau ở ô bất kỳ, chưa nhân hệ số.</p>
     <div class="sl-pays">${head(['8-9', '10-11', '12+'])}${rows(SL_TT.p, Object.keys(SL_TT.p).reverse(), stake / 10)}</div>
     <p class="rule">Hình trúng nổ tung, hình phía trên rơi xuống và hình mới lấp chỗ trống. Hệ số theo từng lần trúng liên tiếp: x${SL_TT.mul.join(', x')}, sau đó giữ x${SL_TT.mul.at(-1)}.</p>
-    <p class="rule">Tổng trả về lý thuyết khoảng 95,2%. Mỗi ô bốc ngẫu nhiên độc lập.</p>`;
+    <p class="rule">Tổng trả về lý thuyết khoảng 95,25%. Mỗi ô bốc ngẫu nhiên độc lập.</p>`;
 }
 
 const slMay = {

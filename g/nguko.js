@@ -1000,7 +1000,7 @@ Mỗi người đánh # lượt; lượt cuối tự hạ phỏm và gửi lá v
 Ít điểm lá lẻ nhất thắng, bằng điểm thì ai hạ trước thắng.|남는 점수가 가장 적으면 승리, 같으면 먼저 내려놓은 사람이 승리합니다.
 Không có phỏm là móm (cả bốn cùng móm thì so điểm).|조합이 없으면 꼴찌입니다(아무도 없으면 점수로 결정).
 Ù khi không còn lá lẻ, thắng ngay.|남는 카드 없이 모두 조합하면 즉시 승리합니다.
-Tiền bàn giản lược: mỗi người góp mức cược, người nhất nhận # phần trừ #% phế (làm tròn xuống).|단순 판돈: 모두 베팅하고 승자가 # 몫에서 수수료 #%를 뺀 금액을 받습니다(내림).
+Tiền bàn giản lược: mỗi người góp mức cược, người nhất nhận # phần trừ #% phế, tiền nhận được làm tròn xuống.|단순 판돈: 모두 베팅하고 승자가 # 몫에서 수수료 #%를 뺀 금액을 받습니다. 받는 금액은 내림합니다.
 Không tính ăn chốt, không đền.|추가 지불이나 벌칙은 없습니다.
 Bàn đã sẵn, chọn mức rồi chia bài|테이블 준비 완료: 베팅액을 고르고 돌리세요
 Nọc #|더미 #
@@ -2203,6 +2203,7 @@ Dằn|스탠드
 Đủ # điểm mới được dằn|# 점 이상이어야 스탠드할 수 있습니다
 Cùng bậc hoặc bằng điểm thì hoàn chip.|같은 족보이거나 점수가 같으면 칩을 돌려줍니다.
 Xì bàng là hai lá A, xì dách là A với #, J, Q hoặc K, ngũ linh là # lá không quá #.|더블 에이스는 A 두 장, 내추럴 블랙잭은 A와 #, J, Q, K 중 하나, 파이브 카드는 # 장으로 #을 넘지 않는 패입니다.
+Hai lá đầu, bạn hoặc nhà cái có xì dách hay xì bàng thì ván xong ngay, không được rút thêm.|처음 두 장에서 당신이나 딜러가 더블 에이스 또는 내추럴 블랙잭이면 판이 바로 끝나며 카드를 더 받을 수 없습니다.
 Xếp từ lớn xuống: xì bàng, xì dách, ngũ linh, rồi tới điểm.|높은 순서: 더블 에이스, 내추럴 블랙잭, 파이브 카드, 그다음 점수.
 A tính #, # hoặc #.|A는 #, # 또는 #로 셉니다.
 Đủ # điểm mới được dằn, nhà cái dằn từ #.|# 점 이상이어야 스탠드할 수 있고, 딜러는 #부터 스탠드합니다.

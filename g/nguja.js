@@ -1000,7 +1000,7 @@ Mỗi người đánh # lượt; lượt cuối tự hạ phỏm và gửi lá v
 Ít điểm lá lẻ nhất thắng, bằng điểm thì ai hạ trước thắng.|余り札の点が少ない人の勝ち。同点は先に公開した人の勝ち。
 Không có phỏm là móm (cả bốn cùng móm thì so điểm).|役がない人は最下位(全員ない場合は点数で決定)。
 Ù khi không còn lá lẻ, thắng ngay.|余りなくすべて役にすると即勝ちです。
-Tiền bàn giản lược: mỗi người góp mức cược, người nhất nhận # phần trừ #% phế (làm tròn xuống).|シンプルポット:全員が賭け、勝者は # 口分から手数料 #% を引いて受け取ります(切り捨て)。
+Tiền bàn giản lược: mỗi người góp mức cược, người nhất nhận # phần trừ #% phế, tiền nhận được làm tròn xuống.|シンプルポット:全員が賭け、勝者は # 口分から手数料 #% を引いて受け取ります。受取額は切り捨てです。
 Không tính ăn chốt, không đền.|追加の支払いや罰はありません。
 Bàn đã sẵn, chọn mức rồi chia bài|準備完了:賭け金を選んで配る
 Nọc #|山札 #
@@ -2203,6 +2203,7 @@ Dằn|スタンド
 Đủ # điểm mới được dằn|# 点以上でスタンドできます
 Cùng bậc hoặc bằng điểm thì hoàn chip.|同じ役または同点ならチップを返します。
 Xì bàng là hai lá A, xì dách là A với #, J, Q hoặc K, ngũ linh là # lá không quá #.|ダブルエースは A 2枚、ナチュラルブラックジャックは A と #、J、Q、K のいずれか、ファイブカードは # 枚で # 以下です。
+Hai lá đầu, bạn hoặc nhà cái có xì dách hay xì bàng thì ván xong ngay, không được rút thêm.|最初の2枚で、あなたか親がダブルエースかナチュラルブラックジャックなら、その場で勝負が終わり、カードは引けません。
 Xếp từ lớn xuống: xì bàng, xì dách, ngũ linh, rồi tới điểm.|強い順に、ダブルエース、ナチュラルブラックジャック、ファイブカード、その次が点数です。
 A tính #, # hoặc #.|A は #、#、# のいずれかで数えます。
 Đủ # điểm mới được dằn, nhà cái dằn từ #.|# 点以上でスタンドできます。親は # からスタンドします。

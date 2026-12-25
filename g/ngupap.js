@@ -1000,7 +1000,7 @@ Mỗi người đánh # lượt; lượt cuối tự hạ phỏm và gửi lá v
 Ít điểm lá lẻ nhất thắng, bằng điểm thì ai hạ trước thắng.|Ménos punto lòs ta gana; ku empate, esun ku a baha promé.
 Không có phỏm là móm (cả bốn cùng móm thì so điểm).|Sin kombinashon ta keda último (si ningun hende tin, punto ta disidí).
 Ù khi không còn lá lẻ, thắng ngay.|Kombiná tur sin karta lòs ta gana mes ora.
-Tiền bàn giản lược: mỗi người góp mức cược, người nhất nhận # phần trừ #% phế (làm tròn xuống).|Pòt simpel: tur hende ta pone apuesta i e ganadó ta tuma # parti menos #% komishon, rondá abou.
+Tiền bàn giản lược: mỗi người góp mức cược, người nhất nhận # phần trừ #% phế, tiền nhận được làm tròn xuống.|Pòt simpel: tur hende ta pone apuesta i e ganadó ta tuma # parti menos #% komishon; e suma risibí ta wòrdu rondá abou.
 Không tính ăn chốt, không đền.|No tin pago òf but èkstra.
 Bàn đã sẵn, chọn mức rồi chia bài|E mesa ta kla: skohe apuesta i parti
 Nọc #|Stapel #
@@ -2203,6 +2203,7 @@ Dằn|Keda
 Đủ # điểm mới được dằn|Bo mester di # punto pa keda
 Cùng bậc hoặc bằng điểm thì hoàn chip.|Si e rango òf e puntonan ta igual, e chipnan ta bèk pa bo.
 Xì bàng là hai lá A, xì dách là A với #, J, Q hoặc K, ngũ linh là # lá không quá #.|Dos as ta dos karta A, blackjack natural ta un A ku #, J, Q òf K, man di sinku karta ta # karta ku no ta pasa #.
+Hai lá đầu, bạn hoặc nhà cái có xì dách hay xì bàng thì ván xong ngay, không được rút thêm.|Si abo òf e dealer tin dos as òf blackjack natural ku e promé dos kartanan, e ronda ta kaba mesora i bo no por saka karta.
 Xếp từ lớn xuống: xì bàng, xì dách, ngũ linh, rồi tới điểm.|Di haltu pa abou: dos as, blackjack natural, man di sinku karta, despues punto.
 A tính #, # hoặc #.|Un A ta konta #, # òf #.
 Đủ # điểm mới được dằn, nhà cái dằn từ #.|Bo mester di # punto pa keda; e banka ta keda for di #.

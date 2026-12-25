@@ -76,7 +76,7 @@ Mỗi mục trò bên dưới ghi "**TD / MC**": rút ở trình duyệt hoặc 
 | 33 | Thuyền Vượt Sóng (`thuyen`) | 95,17% đến 96% | CX |
 | 34 | Leo Tháp (`leothap`) | 96% | CX |
 | 35 | Cào Thẻ (`caothe`) | 96% | CX |
-| 36 | Đêm Trung Thu (`trungthu`) | khoảng 95,36% | MP |
+| 36 | Đêm Trung Thu (`trungthu`) | khoảng 95,25% | MP |
 | 37 | Vườn Trái Ngọt (`vuontrai`) | 95,13% | MP |
 | 38 | Đảo Kho Báu (`khobau`) | 95,48% đến 96% | CX |
 | 39 | Bánh Xe Vịnh (`roulette`) | 97,30% | CX |
@@ -143,7 +143,7 @@ Số CX của các trò bảng và quay được tính lại bằng chính mã t
 Bộ 52 lá xáo mới mỗi ván (Fisher–Yates), trừ khi ghi khác.
 
 ### 3.1. Xì Dách (`xidach`)
-- **Luật:** hai lá mỗi bên. A tính 1, 10 hoặc 11. Đủ 16 mới được dằn, nhà cái dằn từ 17. Xì bàng (A A) > xì dách (A + 10/J/Q/K) > ngũ linh (5 lá không quá 21) > điểm. Hai lá đầu có bài đặc biệt (của một trong hai bên) thì ván xong ngay.
+- **Luật:** hai lá mỗi bên. A tính 1, 10 hoặc 11. Đủ 16 mới được dằn, nhà cái dằn từ 17. Xì bàng (A A) > xì dách (A + 10/J/Q/K) > ngũ linh (5 lá không quá 21) > điểm. Hai lá đầu có bài đặc biệt (của một trong hai bên, kể cả nhà cái) thì ván xong ngay, người chơi không được rút.
 - **Trả:** thắng thường x1,9 · ngũ linh x3 · xì dách x2,5 · xì bàng x4 · cùng bậc hoặc bằng điểm hoàn x1.
 - **Tỉ lệ:** 96,298% khi đánh tối ưu (CX bằng quy hoạch động, `test/xidach.test.js`; test còn đối chiếu 250.000 ván mô phỏng). Đánh khác thì thấp hơn, mức cụ thể chưa đo.
 - **TD / MC.** **Mã:** `games.js`, `choi.js`, `tai/do-xidach.js`. **Test:** `xidach.test.js`.
@@ -307,7 +307,7 @@ Mỗi ô rút độc lập theo trọng số. Cả ván (kể cả nổ, lượt
 - **Luật:** 6 cột × 5 hàng; đủ 8 hình giống nhau ở ô bất kỳ là trúng, hình trúng nổ, hình mới rơi xuống. Hệ số các lần nổ liên tiếp x1, x2, x3, x5, rồi giữ x8.
 - **Trọng số:** bưởi 19, cá 18, sao 16, bánh trung thu 14, thỏ 12, cuội 10, hằng 7, trăng 4.
 - **Bảng trả** (8–9 · 10–11 · 12+, đơn vị = mức đặt / 10): bưởi 2·4·10 · cá 2·5·12 · sao 3·6·15 · bánh 4·10·25 · thỏ 5·12·30 · cuội 8·18·50 · hằng 12·30·80 · trăng 30·80·250.
-- **Tỉ lệ:** khoảng 95,36% (MP 25 triệu ván, sai số 0,1%, ghi ở `g/tile.js`). Chạy lại 1,13 triệu ván khi soạn: 95,35% ±0,50, khớp. Trong trò đang ghi "khoảng 95,2%".
+- **Tỉ lệ:** khoảng 95,25% (MP 2 tỉ ván, mô phỏng viết lại bằng C theo `slTtRound`: 95,249% ±0,006 sai số chuẩn; đối chiếu 36 triệu ván bằng chính mã trò: 95,28% ±0,05). Trong trò ghi "khoảng 95,25%". `g/tile.js` còn lấy 95,36% (số đo 25 triệu ván cũ) làm mức gốc khi quản trị đổi mức trả, nên mức đổi ra thấp hơn mức đặt khoảng 0,1 điểm phần trăm; chưa sửa vì đụng cách trả.
 - **Mã:** `g/slot.js`, `choi.js`. **Test:** `slot.test.js` (chỉ kiểm 93–97%).
 
 ### 6.3. Thị Trấn Bụi Đỏ (`caoboi`)

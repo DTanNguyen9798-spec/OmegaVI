@@ -383,6 +383,7 @@ PLAY.xidach = (msg = '', moi = {}) => {
     ${cu ? '<p class="rule">Gần 21 hơn thì thắng, quá 21 là thua. Nhà cái rút tới 17. Hai lá đầu được 21 ăn 3:2.</p>' : `<ul class="xd-an">${[['Xì bàng', 3], ['Xì dách', 2], ['Ngũ linh', 1], ['Thắng thường', 0]].map(([t, i]) => `<li><span>${t}</span> <b>x${String(XD_HE[i]).replace('.', ',')}</b></li>`).join('')}</ul>
     <p class="rule">Hệ số là số chip nhận lại, gồm cả tiền đặt. Cùng bậc hoặc bằng điểm thì hoàn chip.</p>
     <p class="rule">Xì bàng là hai lá A, xì dách là A với 10, J, Q hoặc K, ngũ linh là 5 lá không quá 21. Xếp từ lớn xuống: xì bàng, xì dách, ngũ linh, rồi tới điểm.</p>
+    <p class="rule">Hai lá đầu, bạn hoặc nhà cái có xì dách hay xì bàng thì ván xong ngay, không được rút thêm.</p>
     <p class="rule">Gần 21 hơn thì thắng, quá 21 là thua. A tính 1, 10 hoặc 11. Đủ 16 điểm mới được dằn, nhà cái dằn từ 17.</p>`}`;
   onStake(() => PLAY.xidach(msg));
   const finish = tu => {

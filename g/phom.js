@@ -264,7 +264,7 @@ function pmMessage(g, fx) {
 const PM_RULE = `<details class="pm-rules"><summary>Luật chơi</summary>
   <p class="rule">Người đi đầu 10 lá, còn lại 9 lá. Đến lượt: bốc nọc, hoặc ăn lá người trước vừa đánh nếu ghép được phỏm, rồi đánh 1 lá. Phỏm là 3 hoặc 4 lá cùng bậc, hoặc dây cùng chất từ 3 lá (A là 1, nhỏ nhất).</p>
   <p class="rule">Lá đã ăn phải nằm trong phỏm, không được đánh ra. Mỗi người đánh 4 lượt; lượt cuối tự hạ phỏm và gửi lá vào phỏm đã hạ. Ít điểm lá lẻ nhất thắng, bằng điểm thì ai hạ trước thắng. Không có phỏm là móm (cả bốn cùng móm thì so điểm). Ù khi không còn lá lẻ, thắng ngay.</p>
-  <p class="rule">Tiền bàn giản lược: mỗi người góp mức cược, người nhất nhận 4 phần trừ 5% phế (làm tròn xuống). Không tính ăn chốt, không đền.</p></details>`;
+  <p class="rule">Tiền bàn giản lược: mỗi người góp mức cược, người nhất nhận 4 phần trừ 5% phế, tiền nhận được làm tròn xuống. Không tính ăn chốt, không đền.</p></details>`;
 
 function pmDraw(fx, msg) {
   clearTimeout(pmTimer);
