@@ -58,7 +58,7 @@ const timVai = (q, s) => Object.hasOwn(VAI, s) ? s : q('SELECT ma, ten FROM vai_
 const taoBang = db => db.exec('CREATE TABLE IF NOT EXISTS vai_tro(id INTEGER PRIMARY KEY AUTOINCREMENT, ma TEXT NOT NULL UNIQUE, ten TEXT NOT NULL, khoa TEXT NOT NULL UNIQUE, quyen TEXT, ver INTEGER NOT NULL, luc INTEGER NOT NULL)'); // quyen NULL: vai co san dang theo mac dinh
 
 // Mot bang quyen: phan LIVE o tren, cong phan cua DEV (dev/phanquyen-dev.js) khi co
-function tao({ MUC: mucThem = [], AI_CUNG: cungThem = [], NHAT_KY_CHU: nkThem = [], CHI_CHU: chuThem = [], MAC_DINH: mdThem = {}, THEO_BODY: theoBody = {}, LIEN_KET: lienKetCan = {} } = {}) {
+function tao({ MUC: mucThem = [], AI_CUNG: cungThem = [], NHAT_KY_CHU: nkThem = [], CHI_CHU: chuThem = [], MAC_DINH: mdThem = {}, THEO_BODY: theoBody = {}, LIEN_KET: lienKetCan = {}, HAN_MUC_THEM: hanMucThem = '' } = {}) {
   const muc = [...MUC, ...mucThem], chiChu = [...CHI_CHU, ...chuThem], macDinh = Object.fromEntries(Object.entries(MAC_DINH).map(([k, v]) => [k, new Set(`${v} ${mdThem[k] ?? ''}`.trim().split(' '))]));
   const aiCung = [...AI_CUNG, ...cungThem], nhatKyChu = [...NHAT_KY_CHU, ...nkThem];
   const QUYEN = new Map(), DUONG = new Map(); // 'nguoi.xem' -> muc; 'GET player' -> [quyen nao mo duoc]
@@ -151,7 +151,7 @@ function tao({ MUC: mucThem = [], AI_CUNG: cungThem = [], NHAT_KY_CHU: nkThem = 
     };
     return { routes, vuaSua: vai => q('SELECT luc FROM vai_tro WHERE ma = ?').get(vai)?.luc > Date.now() - 864e5 };
   }
-  return { muc, chiChu, aiCung, nhatKyChu, macDinh, QUYEN, DUONG, lienKetCan, mo, goc, cacDuong, duocLam, quyenCua, lienKet, nguoiCo, gan };
+  return { hanMucThem, muc, chiChu, aiCung, nhatKyChu, macDinh, QUYEN, DUONG, lienKetCan, mo, goc, cacDuong, duocLam, quyenCua, lienKet, nguoiCo, gan };
 }
 let phanDev = null; const napDev = x => { phanDev = x; }; // dev.js goi, ma LIVE khong tro toi tep DEV nao
 const kho = {}, bang = laDev => { if (laDev && !phanDev) throw new Error('Chưa nạp bảng quyền của bản DEV.'); return kho[+!!laDev] ??= tao(laDev ? phanDev : {}); };

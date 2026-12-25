@@ -33,7 +33,7 @@ test('máy chủ giả chạy choi.js cho mọi trò; ví khớp, ván dở còn
   const C = { taixiu: { cua: 'tai', muc: 100 }, baucua: { cua: { bau: 100 } }, xocdia: { cua: { chan: 100 } }, longho: { cua: { d: 100 } }, baccarat: { cua: { p: 100 } }, sicbo: { cua: { tai: 100 } }, roulette: { cua: { red: 100 } }, duathu: { cua: { bao: 100 } }, keno: { muc: 100, so: [1, 2, 3] }, thabi: { muc: 100, lv: g.L('Object.keys(TB)[0]') } };
   C.loto = { muc: 100, to: JSON.parse(g.L('JSON.stringify(loTaoTo())')) };
   for (const id of ['poker', 'ruong', 'baicao', 'vongquay', 'thantai', 'khongoc', 'caothe', 'vuontrai', 'denlong', 'trungthu', 'caoboi', 'movang', 'rongbien', 'xuongkeo']) C[id] = mot;
-  const M = { xidach: mot, caothap: mot, hainhip: { muc: 100, cua: 'tai' }, thuyen: { muc: 100, lv: g.L('Object.keys(TV)[0]') }, khobau: { muc: 100, n: g.L('KB_TRAPS[0]') }, pokerdoi: mot, leothap: { muc: 100, lv: g.L('Object.keys(LT)[0]') }, dieu: { muc: 100, auto: 0 }, tienlen: mot, samloc: mot, demla: mot, phom: mot, lieng: mot };
+  const M = { xidach: mot, caothap: mot, hainhip: { muc: 100, cua: 'tai' }, thuyen: { muc: 100, lv: g.L('Object.keys(TV)[0]') }, khobau: { muc: 100, n: g.L('KB_TRAPS[0]') }, pokerdoi: mot, leothap: { muc: 100, lv: g.L('Object.keys(LT)[0]') }, dieu: { muc: 100, auto: 0 }, tienlen: mot, samloc: mot, demla: mot, phom: mot, lieng: mot, maubinh: mot };
   for (const [tro, c] of Object.entries(C)) {
     const truoc = g.w.chip, r = await g.dat(tro, c);
     assert.ok(r.ok, `${tro}: ${r.error}`); assert.equal(g.w.chip, truoc - r.dat + r.tra + (r.hu || 0), tro);

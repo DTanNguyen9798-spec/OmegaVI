@@ -77,11 +77,16 @@ const lgSo = {
     return { win, theo, lai: win ? -g.bet : Math.floor((g.bet * (1 + vao) + g.muc * (3 - vao)) * 19 / 20) - g.bet };
   },
 };
+// Mau Binh: tinh lai van bang chinh phan luat cua g/maubinh.js (nap mot lan, khong giao dien)
+let mbLuat;
+const mbSoi = () => mbLuat ??= require('node:vm').runInNewContext(`${require('node:fs').readFileSync(require('node:path').join(__dirname, 'g/maubinh.js'), 'utf8')};({ mbChot, mbXepDung })`, { PLAY: {}, ART: {} });
+const mbLa = l => Array.isArray(l) && l.length === 13 && l.every(c => Array.isArray(c) && Number.isInteger(c[0]) && c[0] > 1 && c[0] < 15 && Number.isInteger(c[1]) && c[1] >= 0 && c[1] < 4); // van do trinh duyet gui: la hong thi khong dua vao ham xet
+const mbLai = g => { if (!mbLa(g.me) || !mbLa(g.cai)) return null; const x = { bet: g.bet, me: g.me, cai: g.cai, done: false }; return mbSoi().mbChot(x, g.xep) === null ? null : x; };
 // Tien tra le lam tron len hoac xuong: nhan so trong van neu lech duoi 1 chip so voi muc x he so
 const lech1 = (back, dung) => Math.abs(back - dung) < 1 ? back : Math.floor(dung);
 const SM_HE = [2.2, 2.4]; // Sam Loc: ve nhat, bao Sam tron lot (SM_GOC o g/samloc.js); thua duoc hoan 1/10 muc cho moi la da ra
 const LUAT = {
-  taixiu: [2, TRAN, [0, 2]], baucua: [4], xidach: [4, TRAN, [0, 1, 1.9, 2.5, 3, 4]], caothap: [MAT, TRAN], baicao: [3, TRAN, [0, 1, 1.9, 3]], lieng: [3.8, TRAN], vongquay: [8, TRAN, [0, .5, 1, 1.5, 2, 3, 8]], loto: [100, TRAN, [0, 1, 2, 4, 9, 25, 100]], duathu: [20], pokerdoi: [800, TRAN, [0, 1, 2, 3, 4, 5, 7, 25, 50, 800]], xocdia: [15], leothap: [6298.56, TRAN, LT_HE], caothe: [100, TRAN, [0, ...CT_HE]],
+  taixiu: [2, TRAN, [0, 2]], baucua: [4], xidach: [4, TRAN, [0, 1, 1.9, 2.5, 3, 4]], caothap: [MAT, TRAN], baicao: [3, TRAN, [0, 1, 1.9, 3]], lieng: [3.8, TRAN], maubinh: [2.1, TRAN, [0, .6, 1.2, 2.1]], vongquay: [8, TRAN, [0, .5, 1, 1.5, 2, 3, 8]], loto: [100, TRAN, [0, 1, 2, 4, 9, 25, 100]], duathu: [20], pokerdoi: [800, TRAN, [0, 1, 2, 3, 4, 5, 7, 25, 50, 800]], xocdia: [15], leothap: [6298.56, TRAN, LT_HE], caothe: [100, TRAN, [0, ...CT_HE]],
   samloc: [SM_HE[1], TRAN, [0, .1, .2, .3, .4, .5, .6, .7, .8, .9, ...SM_HE]], demla: [3.85, TRAN], tienlen: [3.8, TRAN, [0, 3.8]], phom: [3.8, TRAN, [0, 3.8]], poker: [1000, TRAN, [0, 2, 6, 9, 15, 25, 45, 150, 400, 1000]],
   denlong: [48050, TRAN], caoboi: [MAT * 10, TRAN], movang: [1975, TRAN], rongbien: [9300, TRAN], xuongkeo: [8400, TRAN], trungthu: [MAT, TRAN], vuontrai: [MAT, TRAN],
   thantai: [500, TRAN], khongoc: [2500, TRAN], ruong: [100, TRAN], luoi: [150], longcung: [150], bangcuc: [150], mientay: [150], vucsau: [150], dieu: [1000, TRAN],
@@ -133,6 +138,7 @@ const TINH = {
   samloc: g => lech1(g.back, g.bet * (g.win ? g.sam === 0 ? 0 : (10 - g.hands[0].length) / 10 : SM_HE[+(g.sam === 0)])) - g.bet,
   phom: g => g.winner === 0 ? Math.floor(g.bet * 3.8) - g.bet : -g.bet,
   lieng: g => lgSo.du(g) ? lgSo.tinh(g).lai : g.win === 0 ? Math.floor((g.bet * (1 + g.theo.filter(Boolean).length) + g.muc * (3 - g.theo.filter(Boolean).length)) * 19 / 20) - g.bet : -g.bet,
+  maubinh: g => { const x = mbLai(g); return x ? x.back - g.bet : NaN; },
   pokerdoi: (g, he = PD_HE) => lech1(g.back, g.bet * (he[pdBac(g.c)] || 0)) - g.bet,
   leothap(g) { if (g.fell) return -g.bet; const r = { de: 4 / 3, vua: 3 / 2, kho: 2, ac: 3 }[g.lv]; return lech1(g.back, g.bet * (Math.round(9600 * r ** g.n) / 1e4)) - g.bet; },
   caothe(g) { const k = CT_HE.findIndex((_, i) => g.o.filter(x => x === i).length === 3); return lech1(g.back, g.bet * (CT_HE[k] || 0)) - g.bet; },
@@ -151,6 +157,7 @@ const BAN = {
 const dau = (a, b) => bang(b.slice(0, a.length), a);
 const DO = {
   lieng: (a, b) => a.muc !== b.muc || !bang(a.me, b.me) || !bang(a.tay, b.tay) || !bang(a.capMay, b.capMay) ? 'bài đã chia hoặc cấp máy bị đổi' : '',
+  maubinh: (a, b) => !bang(a.me, b.me) || !bang(a.cai, b.cai) ? 'bài đã chia bị đổi' : '',
   xidach(a, b) { if (a.luat !== b.luat) return 'dấu luật của ván bị đổi'; const r = a.d.slice(b.d.length).reverse(), them = [...b.me.slice(a.me.length), ...b.b.slice(a.b.length)]; return !dau(a.me, b.me) || !dau(a.b, b.b) || !dau(b.d, a.d) || !bang(r, them) ? 'lá bài đã chia bị đổi' : ''; },
   caothap: (a, b) => b.n < a.n || (b.n === a.n && !b.done && (b.pot !== a.pot || !bang(a.c, b.c))) ? 'lá đang mở hoặc số bước bị đổi' : b.pot > a.pot * 12.48 ** (b.n - a.n) * 1.000001 ? 'số chip đang giữ tăng quá luật' : '',
   hainhip: (a, b) => a.d[0] !== b.d[0] || !bang(a.bets[0], b.bets[0]) ? 'viên đầu hoặc cửa đặt đầu bị đổi' : '',
@@ -175,6 +182,12 @@ const TU = {
     const la = [g.me, ...g.tay].flat(); if (new Set(la.map(String)).size !== 12 || !la.every(([b, c]) => Number.isInteger(b) && b >= 2 && b <= 14 && Number.isInteger(c) && c >= 0 && c <= 3)) return 'mười hai lá không hợp lệ';
     if (!g.done) return '';
     const x = lgSo.tinh(g); return g.win !== x.win || !bang(g.theo, x.theo) ? `người thắng ghi ${g.win}, tính lại từ bốn tay bài là ${x.win}, hoặc máy theo, úp không đúng` : '';
+  },
+  maubinh(g) {
+    const la = [...g.me, ...g.cai]; if (g.me.length !== 13 || g.cai.length !== 13 || new Set(la.map(String)).size !== 26 || !la.every(([b, c]) => Number.isInteger(b) && b >= 2 && b <= 14 && Number.isInteger(c) && c >= 0 && c <= 3)) return 'hai mươi sáu lá không hợp lệ';
+    if (!mbSoi().mbXepDung(g.xep)) return 'cách xếp không đủ mười ba lá';
+    if (!g.done) return '';
+    const x = mbLai(g); return !x ? 'binh lủng mà vẫn chốt' : !bang(x.an, g.an) || !bang(x.caiChi, g.caiChi) || x.back !== g.back ? 'số chi ăn hoặc bài nhà cái không khớp cách xếp' : '';
   },
   // a la van do cu dang choi (neu b chinh la van do): chi van do moi duoc mang luat cu
   xidach: (g, a, tiep) => g.luat ? g.luat !== 2 ? 'dấu luật lạ' : g.done ? xdSo.sai(g) : '' : tiep ? '' : 'ván mới chia theo luật cũ (trang mở từ trước khi đổi luật, hoặc dữ liệu bị sửa)',

@@ -3,7 +3,7 @@
 // So du nguoi that do trinh duyet gui len (PUT /api/save), nen so nay chi dang tin toi muc do; phan khong giai thich duoc hien thanh "lech".
 const crypto = require('node:crypto'), { moLuong } = require('./maychoi.js'), BC = require('./baocao-tinh.js'), PT = require('./phongthu.js');
 const { SANH, SANH_NOI, kiemSanh, PHAO_GOC, coPhao, kiemPhao, tiLePhao, phaoLo, phaoVuot, PHAO_VUOT } = require('node:vm').runInNewContext(require('node:fs').readFileSync(require('node:path').join(__dirname, 'config.js'), 'utf8') + ';({ SANH, SANH_NOI, kiemSanh, PHAO_GOC, coPhao, kiemPhao, tiLePhao, phaoLo, phaoVuot, PHAO_VUOT })', { structuredClone, localStorage: { getItem: () => null } });
-const KHONG_CHINH = ['xidach', 'lieng', 'tienlen', 'demla', 'phom'], MUC = { min: 85, max: 99, buoc: .5 };
+const KHONG_CHINH = ['xidach', 'lieng', 'maubinh', 'tienlen', 'demla', 'phom'], MUC = { min: 85, max: 99, buoc: .5 };
 const NGUON = { dau: 'Số dư lúc mở sổ', qua: 'Quà sự kiện', ma: 'Mã quà', diemdanh: 'Điểm danh', vongquay: 'Vòng quay', doidiem: 'Đổi điểm lấy chip', quantri: 'Quản trị cộng trừ', chuyen: 'Chuyển giữa tài khoản', doithuong: 'Đổi thưởng', capmay: 'Cấp cho máy', lech: 'Lệch đã xác nhận', dev: 'Công cụ Dev', xoa: 'Xóa tài khoản chưa chơi', gioithieu: 'Hoa hồng giới thiệu', khuyenmai: 'Mã khuyến mãi theo cấp', dautu: 'Đầu tư mô phỏng', epbai: 'Ván thử bị ép kết quả (DEV)', cuahang: 'Cửa hàng chip (mô phỏng)' };
 const KHUNG = { vang: 'Khung vàng', ngoc: 'Khung ngọc', lua: 'Khung lửa', bang: 'Khung băng', sen: 'Khung sen', saobang: 'Khung sao băng' };
 // Anh dai dien co san (assets/generated/avatar/lop, ten hien o g/sanhqt.js); nguoi choi khong tai anh len duoc

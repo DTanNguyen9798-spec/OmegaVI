@@ -99,7 +99,7 @@ function buocKe(r, tro, g) { // mot nuoc di cho van dang do, van may chu giu
   if (tro === 'phom') return g.turn ? { viec: 'may' } : g.phase === 'take' ? { viec: hopLuat(`pmEatable(${c})`) && r(2) ? 'an' : 'boc' } : { viec: 'danh', la: hopLuat(`{ const g = ${c}; pmKey(g.hands[0][pmDiscards(g.hands[0], g.eaten[0])[0] ?? 0]) }`) };
   return { xidach: () => ({ viec: hai(['rut', 'dung']) }), caothap: () => ({ viec: hai(['cao', 'thap', 'lay']) }), hainhip: () => r(2) ? { viec: 'xem' } : { viec: 'them', cua: hai(['tai', 'xiu']), muc: hai([10, 100, 5000]) },
     thuyen: () => ({ viec: hai(['song', 'song', 'ben']) }), khobau: () => r(3) ? { viec: 'lat', i: r(25) } : { viec: 'lay' }, pokerdoi: () => ({ viec: 'doi', giu: g.c.map(() => r(2)) }), leothap: () => r(3) ? { viec: 'chon', o: r(3) } : { viec: 'lay' },
-    dieu: () => ({ viec: hai(['xem', 'lay']) }), lieng: () => ({ viec: hai(['up', 'theo', 'to']), muc: g.muc }) }[tro]();
+    dieu: () => ({ viec: hai(['xem', 'lay']) }), lieng: () => ({ viec: hai(['up', 'theo', 'to']), muc: g.muc }), maubinh: () => ({ viec: 'chot', xep: (me => hopLuat(`mbGoiY(${JSON.stringify(me)})`).flat().map(c => me.findIndex(x => x[0] === c[0] && x[1] === c[1])))(g.me) }) }[tro]();
 }
 const caHien = (cfg, tro) => J(theoCa(tro, cfg, () => ({ ti: hopLuat('luLoai().map(luChet)'), hu: hopLuat(`(h => h ? { n: h.n, x: h.x } : null)(TILE.hu.${tro})`) })));
 const ng = (p, d, b, them) => (m => ({ ai: p, d, b: { uid: p.id, ver: m.hang(p.id).ver, ...b }, ...them })), khoa = () => crypto.randomUUID();

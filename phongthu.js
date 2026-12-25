@@ -396,7 +396,7 @@ function gan({ store, Err, lim, LIM, pub, admin, day, playerOf, getPlayer, reaso
 
     'GET /api/admin/pt': admin(c => {
       const chu = c.admin.vai === 'chu' && !thieu2(c.admin), rong = coQuyen(c.admin.vai, 'POST pt/xem') && !thieu2(c.admin);
-      return { toi: { ten: c.admin.name, vai: c.admin.vai, tenVai: tenVai(c.admin.vai), hai: co2(c.admin.id) }, ep: can2Lop, vai: chu ? PQ.cacVai(q) : VAI, hanMuc: LIM.hanMuc,
+      return { toi: { ten: c.admin.name, vai: c.admin.vai, tenVai: tenVai(c.admin.vai), hai: co2(c.admin.id) }, ep: can2Lop, vai: chu ? PQ.cacVai(q) : VAI, hanMuc: LIM.hanMuc, hanMucThem: B.hanMucThem,
         nguoi: chu ? q("SELECT a.name ten, a.vai, (SELECT COUNT(*) FROM admin_2lop h WHERE h.aid = a.id) hai, (SELECT COUNT(*) FROM sessions s WHERE s.kind = 'a' AND s.uid = a.id AND s.expires > ?) phien FROM admins a ORDER BY a.id").all(Date.now()) : null,
         canhBao: rong ? q('SELECT id, khoa, luc, nang, nd, n, xem FROM canh_bao ORDER BY xem IS NOT NULL, luc DESC, id DESC LIMIT 500').all().filter(x => thayCb(c.admin.vai, x.khoa)).slice(0, 100).map(({ khoa, ...x }) => x) : null, nhatKy: chu ? store.kiemNhatKy() : null, ...(duyet && !thieu2(c.admin) && { cho: dsCho(c.admin), nguong: LIM.canDuyet, ...(coQuyen(c.admin.vai, 'POST pt/duyet') && { nguongHe: xemNguong(c.admin) }), motMinh: coQuyen(c.admin.vai, 'POST pt/duyet') && !nguoiDuyet(c.admin.id, 'POST pt/duyet') }) };
     }),

@@ -307,6 +307,13 @@ NHIEU.lieng = {
   // Bai cua may chi con so la khi van chua xong
   xem: g => ({ bet: g.bet, muc: g.muc, me: g.me, tay: g.done ? g.tay : g.tay.map(h => h.map(() => null)), ...(g.done && { nuoc: g.nuoc, theo: g.theo, win: g.win, back: g.back }) }),
 };
+// Mau Binh: nha cai xep bang luat co dinh luc chot, chi nhin bai cua no. Bai nha cai chi gui khi van da xong; binh lung thi tu choi, van con nguyen
+const { mbMoi, mbChot } = L('({ mbMoi, mbChot })');
+NHIEU.maubinh = {
+  mo: { dat: mucHop, lam: (c, r, bai) => mbMoi(c.muc, bai ? [...bai] : xaoBai(r)) },
+  viec: { chot: (g, c) => mbChot(g, c.xep) },
+  xem: g => ({ bet: g.bet, me: g.me, xep: g.xep, cai: g.done ? g.cai : g.cai.map(() => null), done: !!g.done, ...(g.done && { caiChi: g.caiChi, an: g.an, back: g.back }) }),
+};
 const tongDat = (luat, g) => luat.tong ? luat.tong(g) : g.bet;
 const xemVan = (luat, g) => ({ ...luat.xem(g), van: g.van, buoc: g.buoc, may: 1, ...(g.done && { done: true, ...(g.sap?.kb === 'epbai' && { ep: 1 }) }), ...(g.tile !== undefined && { tile: g.tile }) });
 

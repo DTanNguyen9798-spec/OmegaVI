@@ -2,7 +2,7 @@
 // Khach chua dang nhap khong co vi o may chu nen van choi nhu cu.
 (() => {
   // Cac tro may chu dang rut (test/choi.test.js doi chieu voi choi.js): g/bay.js dua vao de ghi luat
-  window.choiTro = ['taixiu', 'baucua', 'xocdia', 'longho', 'baccarat', 'sicbo', 'roulette', 'keno', 'poker', 'thabi', 'denlong', 'trungthu', 'caoboi', 'movang', 'rongbien', 'xuongkeo', 'ruong', 'baicao', 'lieng', 'vongquay', 'loto', 'duathu', 'thantai', 'khongoc', 'vuontrai', 'caothe', 'xidach', 'caothap', 'hainhip', 'thuyen', 'khobau', 'pokerdoi', 'leothap', 'dieu', 'luoi', 'longcung', 'bangcuc', 'mientay', 'vucsau', 'tienlen', 'samloc', 'demla', 'phom'];
+  window.choiTro = ['taixiu', 'baucua', 'xocdia', 'longho', 'baccarat', 'sicbo', 'roulette', 'keno', 'poker', 'thabi', 'denlong', 'trungthu', 'caoboi', 'movang', 'rongbien', 'xuongkeo', 'ruong', 'baicao', 'lieng', 'maubinh', 'vongquay', 'loto', 'duathu', 'thantai', 'khongoc', 'vuontrai', 'caothe', 'xidach', 'caothap', 'hainhip', 'thuyen', 'khobau', 'pokerdoi', 'leothap', 'dieu', 'luoi', 'longcung', 'bangcuc', 'mientay', 'vucsau', 'tienlen', 'samloc', 'demla', 'phom'];
   let dang = ''; // tro dang cho may chu: chan bam hai lan va doi cua giua chung
   const khoa = tro => { if (dang === tro) document.querySelectorAll('#body button').forEach(b => { b.disabled = true; }); };
   const cong = o => Object.values(o).reduce((a, b) => a + b, 0);
@@ -214,6 +214,7 @@
 
   const lg = nuoc => (b, _, e) => { if (lgChamDoi(e)) return; const g = w.live.lieng, them = { up: 0, theo: 1, to: 3 }[nuoc] * g.muc; return buoc('lieng', nuoc, nuoc === 'up' ? {} : { muc: g.muc }, them, g2 => lgDien(g2)); };
   ganNhieu('lieng', [['#deal', () => buoc('lieng', 'mo', { muc: stake }, muc(), () => lgChia())], ['#lgUp', lg('up')], ['#lgTheo', lg('theo')], ['#lgTo', lg('to')]]);
+  ganNhieu('maubinh', [['#deal', () => buoc('maubinh', 'mo', { muc: stake }, muc(), () => mbChia())], ['#mbChot', (b, g, e) => mbChamDoi(e) ? undefined : buoc('maubinh', 'chot', { xep: [...g.xep] }, 0, g2 => mbDien(g2))]]);
   const pdMoi = (b, g, e) => (g && !g.done) || pdChamDoi(e) ? undefined : buoc('pokerdoi', 'mo', { muc: stake }, muc(), () => { pdLuc = performance.now(); pdDienChia(); }); // may chu tra loi cham: cu bam thu hai tinh tu luc bai hien ra
   ganNhieu('pokerdoi', [
     ['#pdChia', pdMoi],

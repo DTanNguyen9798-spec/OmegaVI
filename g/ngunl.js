@@ -95,7 +95,7 @@ Chạm lá muốn giữ|Tik op de kaarten die je houdt
 Chưa có bộ|Nog geen combinatie
 Giữ cả năm lá|Alle vijf houden
 Đổi # lá|# kaarten ruilen
-Đã đặt|Inzetten
+Đã đặt|Inzet
 Chia năm lá.|Er worden vijf kaarten gedeeld.
 Chạm để giữ, rồi đổi các lá còn lại một lần.|Tik om te houden en ruil de rest één keer.
 Trả theo năm lá sau khi đổi.|Uitbetaald op de vijf kaarten na het ruilen.
@@ -490,7 +490,7 @@ Tứ quý|Vier gelijke
 Cù lũ|Full house
 Thùng|Flush
 Sảnh|Straat
-Ba lá|Drie dezelfde
+Ba lá|Drie gelijke
 Hai đôi|Twee paar
 Đôi J trở lên|Boeren of beter
 Không có bộ|Geen combinatie
@@ -2399,4 +2399,81 @@ Bằng đúng giá gói|Precies de pakketprijs
 Gói này vừa đổi điều kiện. Xem lại rồi hãy đăng ký.|De voorwaarden van dit pakket zijn net gewijzigd. Bekijk ze opnieuw voordat je het neemt.
 Trang đang mở là bản cũ. Tải lại trang rồi đăng ký lại.|De geopende pagina is verouderd. Laad de pagina opnieuw en neem het pakket daarna opnieuw.
 Hoa hồng chỉ là chip chơi, không đổi ra tiền.|Commissie bestaat alleen uit speelchips en is niet inwisselbaar voor geld.
+Mậu Binh|Chinees poker
+Chi đầu|Voor
+Chi giữa|Midden
+Chi cuối|Achter
+Ăn chi|Winst
+Thua|Verlies
+Mậu thầu|Hoge kaart
+Đôi|Eén paar
+Binh lủng: chi giữa mạnh hơn chi cuối.|Ongeldig: de middelste hand verslaat de achterste.
+Binh lủng: chi đầu mạnh hơn chi giữa.|Ongeldig: de voorste hand verslaat de middelste.
+Đổi lại rồi mới chốt được|Wissel kaarten om te kunnen bevestigen
+Xếp xong thì bấm Chốt bài|Leg je handen en tik op Bevestigen
+Xếp gợi ý|Voorstel
+Chốt bài|Bevestigen
+Ăn # chi|Gewonnen handen: #
+Bạn ăn # chi.|Gewonnen handen: #.
+Nhà cái ăn cả ba chi.|De bank wint alle drie de handen.
+Bạn và nhà cái mỗi bên # lá, xếp thành chi đầu # lá, chi giữa # lá, chi cuối # lá.|Jij en de bank krijgen elk # kaarten, verdeeld in een voorste hand van # kaarten, een middelste van # kaarten en een achterste van # kaarten.
+Chạm hai lá để đổi chỗ, hoặc kéo lá này thả lên lá kia.|Tik op twee kaarten om ze te wisselen, of sleep een kaart op een andere.
+Chi cuối không được yếu hơn chi giữa, chi giữa không được yếu hơn chi đầu.|De achterste hand mag niet zwakker zijn dan de middelste, en de middelste niet zwakker dan de voorste.
+Xếp sai là binh lủng: trò báo ngay và không cho chốt.|Een verkeerde volgorde is ongeldig: het spel meldt het meteen en je kunt niet bevestigen.
+So từng chi với nhà cái, bằng nhau thì nhà cái ăn chi đó.|Elke hand wordt vergeleken met die van de bank; bij gelijkspel wint de bank die hand.
+Hệ số là số chip nhận lại, gồm cả tiền đặt, làm tròn xuống.|Vermenigvuldigers zijn het totaal dat je terugkrijgt, inzet inbegrepen, naar beneden afgerond.
+Không ăn chi nào thì mất tiền đặt.|Win je geen enkele hand, dan verlies je je inzet.
+Từ nhỏ tới lớn: mậu thầu, đôi, hai đôi, ba lá, sảnh, thùng, cù lũ, tứ quý, thùng phá sảnh.|Van laag naar hoog: hoge kaart, één paar, twee paar, drie gelijke, straat, flush, full house, vier gelijke, straight flush.
+Cùng loại thì so lá từ to xuống, không so chất.|Bij dezelfde soort worden de kaarten van hoog naar laag vergeleken; kleuren tellen niet.
+A # # # # là sảnh nhỏ nhất.|A # # # # is de laagste straat.
+Không có thắng trắng.|Er is geen directe winst.
+Nhà cái chỉ nhìn bài của nó và luôn xếp theo một luật cố định, giống hệt nút Xếp gợi ý: chấm điểm từng chi theo bảng có sẵn, lấy cách xếp có tổng điểm cao nhất.|De bank kijkt alleen naar haar eigen kaarten en legt ze altijd volgens één vaste regel, precies zoals de knop Voorstel: elke hand krijgt punten uit een vaste tabel en de indeling met het hoogste totaal wordt gekozen.
+Đo bằng máy: xếp theo gợi ý thu về khoảng #%, xếp giỏi nhất khoảng #% tổng đặt.|Gemeten met de computer: het voorstel volgen geeft ongeveer #% terug, het best mogelijke spel ongeveer #% van de totale inzet.
+Sâm Lốc|Sam Loc
+SÂM LỐC|SAM LOC
+SÂM!|SAM!
+Mười lá|Tien kaarten
+Mỗi nhà # lá.|Elke speler krijgt # kaarten.
+Không xét chất: cùng bậc thì không chặn được nhau.|Kleuren tellen niet: een kaart van dezelfde rang kan niet overtroeven.
+Bộ: rác, đôi, ba, tứ quý, sảnh từ # lá (không chứa #).|Combinaties: enkele kaart, paar, trio, vier gelijke, straat van # kaarten of meer (zonder #).
+Không có đôi thông.|Paren op rij bestaan niet.
+Chặn bằng bộ cùng loại, cùng số lá, bậc cao hơn.|Overtroef met dezelfde soort en hetzelfde aantal, maar een hogere rang.
+Người đi trước rút ngẫu nhiên mỗi ván.|Wie begint, wordt elke ronde geloot.
+Chặt heo: tứ quý chặt # heo hoặc đôi heo.|Tweeën kappen: vier gelijke kappen # twee of een paar tweeën.
+Chặt chỉ giành lượt, không phạt thêm chip.|Kappen levert alleen de beurt op; het kost geen extra chips.
+Được về bằng heo, không phạt thối.|Je mag zonder straf uitgaan met een twee.
+Tới trắng, thắng ngay: tứ quý heo, sảnh mười lá liền nhau, năm đôi.|Directe winst: vier tweeën, een straat van alle tien kaarten, vijf paren.
+Về nhất nhận x# mức đặt, tính cả vốn.|De eerste plaats krijgt x# de inzet, inclusief je inzet.
+Thua thì mỗi lá bạn đã ra được hoàn #/# mức đặt.|Als je verliest, levert elke gespeelde kaart #/# van de inzet terug.
+Báo Sâm: trước lá đầu, bạn được hỏi trước, sau đó từng máy chỉ nhìn bài của mình mà quyết.|Sam roepen: vóór de eerste kaart wordt het eerst aan jou gevraagd, daarna beslist elke bot alleen op basis van de eigen kaarten.
+Người báo đi trước và phải ra hết bài mà không bị ai chặn.|De roeper begint en moet alle kaarten uitspelen zonder ook maar één keer overtroefd te worden.
+Chặn được một lần là ván kết thúc ngay, người chặn thắng và nhận như về nhất.|Eén keer overtroeven beëindigt de ronde meteen; wie overtroeft wint en wordt betaald als eerste plaats.
+Bạn báo Sâm trọn lọt thì nhận x# mức đặt.|Als je Sam-roep lukt, krijg je x# de inzet.
+Báo hỏng mất cả mức đặt, không được hoàn.|Mislukt die, dan verlies je de hele inzet en krijg je niets terug.
+Đây là trò đối kháng có kỹ năng nên tỉ lệ trả về tùy cách đánh.|Dit is een behendigheidsspel tegen tegenstanders, dus de uitkering hangt af van hoe je speelt.
+Đo bằng máy chơi thử nhiều ván:|Door de computer gemeten over veel rondes:
+Đánh đơn giản, chặn được là chặn: khoảng #%.|Eenvoudig spel, altijd overtroeven als het kan: ongeveer #%.
+Đánh và báo Sâm như máy: khoảng #%.|Spelen en Sam roepen zoals de bots: ongeveer #%.
+Người chơi giỏi nhất đo được: khoảng #%.|De sterkste gemeten speler: ongeveer #%.
+Về nhất nhận # chip, báo Sâm trọn lọt # chip.|De eerste plaats krijgt # chips, een geslaagde Sam-roep # chips.
+Thua thì mỗi lá đã ra được hoàn # chip.|Als je verliest, levert elke gespeelde kaart # chips terug.
+Báo Sâm|Sam roepen
+BÁO SÂM|SAM GEROEPEN
+Không báo|Niet roepen
+Báo Sâm: đi trước, ra hết bài mà không ai chặn được thì nhận x#, bị chặn là thua.|Sam roepen: je begint, en speel je alle kaarten uit zonder overtroefd te worden, dan krijg je x#; word je overtroefd, dan verlies je.
+Không báo thì bạn vẫn đi trước.|Als je niet roept, begin je toch.
+Không báo thì @ đi trước.|Als je niet roept, begint @.
+Xem bài rồi chọn: báo Sâm hay không?|Bekijk je kaarten en kies: Sam roepen of niet?
+Các nhà khác xét báo Sâm…|De andere spelers beslissen of ze Sam roepen…
+Về nhất #|Eerste plaats #
+Hoàn # chip cho # lá bạn đã ra.|# chips terug voor de # kaarten die je hebt gespeeld.
+Bạn báo Sâm|Jij roept Sam
+Bạn không báo Sâm|Jij roept geen Sam
+Bạn báo Sâm thành công.|Je Sam-roep is gelukt.
+@ báo Sâm|@ roept Sam
+@ không báo Sâm|@ roept geen Sam
+@ báo Sâm thành công|De Sam-roep van @ is gelukt
+Bạn chặn được Sâm của @|Je hebt de Sam van @ geblokkeerd
+@ chặn được Sâm của bạn|@ heeft jouw Sam geblokkeerd
+@ chặn được Sâm của @|@ heeft de Sam van @ geblokkeerd
 `);

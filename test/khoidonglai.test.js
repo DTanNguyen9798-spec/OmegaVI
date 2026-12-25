@@ -98,10 +98,10 @@ function kiemHat(cb, camKet, hatKhach) {
 const phat = cb => { let i = 0; return n => { assert.equal(cb.rut[i][0], n, 'thu tu rut'); return cb.rut[i++][1]; }; };
 const gon = x => JSON.parse(JSON.stringify(x));
 // Choi lai ca van tu hat: cung ket qua voi man hinh cuoi. dong: cac dong choi_van cua van theo thu tu
-const CHOI_LAI = ['khobau', 'xidach', 'leothap', 'caothap', 'thuyen', 'hainhip', 'pokerdoi'], BAI = ['tienlen', 'demla', 'samloc', 'phom', 'lieng'];
+const CHOI_LAI = ['khobau', 'xidach', 'leothap', 'caothap', 'thuyen', 'hainhip', 'pokerdoi'], BAI = ['tienlen', 'demla', 'samloc', 'phom', 'lieng', 'maubinh'];
 function choiLai(tro, cb, dong) {
   const r = phat(cb), cuoi = JSON.parse(dong.at(-1).kq).live, cuoc = dong.map(x => JSON.parse(x.cuoc));
-  if (BAI.includes(tro)) { const dau = JSON.parse(dong[0].kq).live, g = NHIEU[tro].mo.lam(cuoc[0], r, undefined, dau.first), [a, b] = tro === 'lieng' ? [g.me, dau.me] : [g.hands[0], dau.hands[0]]; assert.deepEqual(gon(a), b, `${tro}: bai chia`); return; }
+  if (BAI.includes(tro)) { const dau = JSON.parse(dong[0].kq).live, g = NHIEU[tro].mo.lam(cuoc[0], r, undefined, dau.first), [a, b] = ['lieng', 'maubinh'].includes(tro) ? [g.me, dau.me] : [g.hands[0], dau.hands[0]]; assert.deepEqual(gon(a), b, `${tro}: bai chia`); return; }
   if (tro === 'dieu') return assert.equal(NHIEU.dieu.mo.lam(cuoc[0], r).c, cuoi.c, 'dieu: diem dut');
   if (!CHOI_LAI.includes(tro)) return;
   const g = NHIEU[tro].mo.lam(cuoc[0], r); for (const c of cuoc.slice(1)) NHIEU[tro].viec[c.viec](g, c, r);
@@ -135,13 +135,13 @@ const nua = (g, viec, them) => ({ viec, van: g.van, buoc: g.buoc, ...them });
 const banCa = () => ({ viec: 'ban', ti: L('luLoai().map(luChet)'), hu: null, dan: Array(3).fill([L('luSanhDs()[0].muc[0]'), L('luLoai()[0].id'), 0]) });
 
 // Cuoc mo van va cac nuoc thu lan luot (nuoc bi tu choi thi thu nuoc ke) de choi not mot van
-const MO = { khobau: { n: 3 }, xidach: {}, leothap: { lv: 'vua' }, caothap: {}, pokerdoi: {}, thuyen: { lv: Object.keys(L('TV'))[0] }, hainhip: { cua: 'tai' }, lieng: {}, dieu: { auto: 0 }, tienlen: {}, demla: {}, samloc: {}, phom: {} };
+const MO = { khobau: { n: 3 }, xidach: {}, leothap: { lv: 'vua' }, caothap: {}, pokerdoi: {}, thuyen: { lv: Object.keys(L('TV'))[0] }, hainhip: { cua: 'tai' }, lieng: {}, maubinh: {}, dieu: { auto: 0 }, tienlen: {}, demla: {}, samloc: {}, phom: {} };
 const danh = g => g.hands[0].map(c => ({ viec: 'danh', la: [c] }));
 const NUOC = {
   khobau: g => g.open.length > 2 ? [{ viec: 'lay' }] : [{ viec: 'lat', i: [...Array(25).keys()].find(i => !g.open.includes(i)) }],
   xidach: () => [{ viec: 'dung' }, { viec: 'rut' }], leothap: g => [g.n > 2 ? { viec: 'lay' } : { viec: 'chon', o: 0 }],
   caothap: g => [g.n > 1 ? { viec: 'lay' } : { viec: g.c[0] < 8 ? 'cao' : 'thap' }], pokerdoi: () => [{ viec: 'doi', giu: [1, 0, 0, 1, 0] }],
-  thuyen: g => [{ viec: g.n > 1 ? 'ben' : 'song' }], hainhip: () => [{ viec: 'xem' }], lieng: g => [{ viec: 'theo', muc: g.muc }], dieu: () => [{ viec: 'lay' }],
+  thuyen: g => [{ viec: g.n > 1 ? 'ben' : 'song' }], hainhip: () => [{ viec: 'xem' }], lieng: g => [{ viec: 'theo', muc: g.muc }], maubinh: g => [{ viec: 'chot', xep: L(`mbGoiY(${JSON.stringify(g.me)})`).flat().map(c => g.me.findIndex(x => x[0] === c[0] && x[1] === c[1])) }], dieu: () => [{ viec: 'lay' }],
   tienlen: g => [...(g.table ? [{ viec: 'bo' }] : []), ...danh(g)], demla: g => [...(g.table ? [{ viec: 'bo' }] : []), ...danh(g)],
   samloc: g => g.hoi ? [{ viec: 'khong' }] : [...(g.table ? [{ viec: 'bo' }] : []), ...danh(g)],
   phom: g => [{ viec: 'boc' }, ...g.hands[0].map(c => ({ viec: 'danh', la: L('pmKey')(c) }))],
@@ -220,7 +220,7 @@ bai('moi tro nhieu buoc dang do: mo lai thay nguyen van, choi not duoc, hat mo r
   assert.deepEqual(Object.keys(MO).sort(), Object.keys(NHIEU).sort(), 'tro nhieu buoc moi thi them vao bai nay');
   for (const tro of Object.keys(MO)) for (let i = 0; ; i++) {
     assert.ok(i < 60, tro); const r = await p.moVan(tro, { viec: 'mo', muc: 100, ...MO[tro] }); assert.equal(r.status, 200, `${tro}: ${r.json.error}`);
-    if (r.json.kq.live.done) continue; if (['pokerdoi', 'hainhip', 'dieu', 'lieng'].includes(tro)) break; // tro xong ngay o buoc ke
+    if (r.json.kq.live.done) continue; if (['pokerdoi', 'hainhip', 'dieu', 'lieng', 'maubinh'].includes(tro)) break; // tro xong ngay o buoc ke
     let x; for (const n of NUOC[tro](r.json.kq.live)) { x = await p.choi(tro, nua(r.json.kq.live, n.viec, n)); if (x.status === 200) break; }
     if (!x.json.kq?.live.done) break; // di mot nuoc roi moi giet
   }

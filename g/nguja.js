@@ -490,7 +490,7 @@ Tứ quý|フォーカード
 Cù lũ|フルハウス
 Thùng|フラッシュ
 Sảnh|ストレート
-Ba lá|3つ揃い
+Ba lá|スリーカード
 Hai đôi|ツーペア
 Đôi J trở lên|J以上のペア
 Không có bộ|役なし
@@ -2399,4 +2399,81 @@ Bằng đúng giá gói|パック価格と同額
 Gói này vừa đổi điều kiện. Xem lại rồi hãy đăng ký.|このパックの条件が変更されました。もう一度確認してから申し込んでください。
 Trang đang mở là bản cũ. Tải lại trang rồi đăng ký lại.|開いているページは古い版です。再読み込みしてから、もう一度申し込んでください。
 Hoa hồng chỉ là chip chơi, không đổi ra tiền.|コミッションはゲーム用チップのみで、現金には換えられません。
+Mậu Binh|チャイニーズポーカー
+Chi đầu|フロント
+Chi giữa|ミドル
+Chi cuối|バック
+Ăn chi|勝ち
+Thua|負け
+Mậu thầu|ハイカード
+Đôi|ワンペア
+Binh lủng: chi giữa mạnh hơn chi cuối.|ファウル：ミドルがバックより強いです。
+Binh lủng: chi đầu mạnh hơn chi giữa.|ファウル：フロントがミドルより強いです。
+Đổi lại rồi mới chốt được|カードを入れ替えると確定できます
+Xếp xong thì bấm Chốt bài|並べ終えたら「確定」を押してください
+Xếp gợi ý|おすすめ配置
+Chốt bài|確定
+Ăn # chi|# ハンド勝ち
+Bạn ăn # chi.|# ハンドで勝ちました。
+Nhà cái ăn cả ba chi.|親が3ハンドすべてに勝ちました。
+Bạn và nhà cái mỗi bên # lá, xếp thành chi đầu # lá, chi giữa # lá, chi cuối # lá.|あなたと親に # 枚ずつ配り、フロント # 枚、ミドル # 枚、バック # 枚に分けて並べます。
+Chạm hai lá để đổi chỗ, hoặc kéo lá này thả lên lá kia.|2枚をタップすると入れ替わります。カードを別のカードへドラッグしても入れ替えられます。
+Chi cuối không được yếu hơn chi giữa, chi giữa không được yếu hơn chi đầu.|バックはミドルより弱くできず、ミドルはフロントより弱くできません。
+Xếp sai là binh lủng: trò báo ngay và không cho chốt.|順序が違うとファウルです。すぐに表示され、確定できません。
+So từng chi với nhà cái, bằng nhau thì nhà cái ăn chi đó.|ハンドごとに親と比べ、同じ強さならそのハンドは親の勝ちです。
+Hệ số là số chip nhận lại, gồm cả tiền đặt, làm tròn xuống.|倍率は賭け金を含む払い戻し総額で、端数は切り捨てです。
+Không ăn chi nào thì mất tiền đặt.|1つも勝てなければ賭け金を失います。
+Từ nhỏ tới lớn: mậu thầu, đôi, hai đôi, ba lá, sảnh, thùng, cù lũ, tứ quý, thùng phá sảnh.|弱い順に、ハイカード、ワンペア、ツーペア、スリーカード、ストレート、フラッシュ、フルハウス、フォーカード、ストレートフラッシュ。
+Cùng loại thì so lá từ to xuống, không so chất.|同じ役なら高いカードから順に比べ、マークは比べません。
+A # # # # là sảnh nhỏ nhất.|A # # # # は最も弱いストレートです。
+Không có thắng trắng.|即勝ちはありません。
+Nhà cái chỉ nhìn bài của nó và luôn xếp theo một luật cố định, giống hệt nút Xếp gợi ý: chấm điểm từng chi theo bảng có sẵn, lấy cách xếp có tổng điểm cao nhất.|親は自分のカードだけを見て、常に決まったルールで並べます。「おすすめ配置」ボタンとまったく同じで、決まった表でハンドごとに点数をつけ、合計が最も高い並べ方を選びます。
+Đo bằng máy: xếp theo gợi ý thu về khoảng #%, xếp giỏi nhất khoảng #% tổng đặt.|コンピューター計測：おすすめどおりなら賭け総額の約 #%、最善のプレイなら約 #% が戻ります。
+Sâm Lốc|サムロック
+SÂM LỐC|サムロック
+SÂM!|サム!
+Mười lá|10枚
+Mỗi nhà # lá.|各プレイヤーに # 枚ずつ配ります。
+Không xét chất: cùng bậc thì không chặn được nhau.|スートは関係ありません。同じランクのカードでは上回れません。
+Bộ: rác, đôi, ba, tứ quý, sảnh từ # lá (không chứa #).|役:シングル、ペア、スリーカード、フォーカード、# 枚以上のストレート(# は含めません)。
+Không có đôi thông.|連続ペアはありません。
+Chặn bằng bộ cùng loại, cùng số lá, bậc cao hơn.|同じ種類・同じ枚数で、より高いランクの役を出して上回ります。
+Người đi trước rút ngẫu nhiên mỗi ván.|先手は毎回ランダムに決まります。
+Chặt heo: tứ quý chặt # heo hoặc đôi heo.|2切り:フォーカードは # 1枚か2のペアを切れます。
+Chặt chỉ giành lượt, không phạt thêm chip.|切っても手番を取るだけで、追加のチップ罰はありません。
+Được về bằng heo, không phạt thối.|2で上がってもペナルティはありません。
+Tới trắng, thắng ngay: tứ quý heo, sảnh mười lá liền nhau, năm đôi.|配牌勝ち(即勝利):2が4枚、10枚すべてのストレート、ペア5組。
+Về nhất nhận x# mức đặt, tính cả vốn.|1着は賭け金の x# を受け取ります(元手込み)。
+Thua thì mỗi lá bạn đã ra được hoàn #/# mức đặt.|負けた場合、出したカード1枚につき賭け金の #/# が戻ります。
+Báo Sâm: trước lá đầu, bạn được hỏi trước, sau đó từng máy chỉ nhìn bài của mình mà quyết.|サム宣言:最初の1枚を出す前に、まずあなたに確認し、その後各CPUが自分の手札だけを見て決めます。
+Người báo đi trước và phải ra hết bài mà không bị ai chặn.|宣言者は先手となり、一度も上回られずに全カードを出し切る必要があります。
+Chặn được một lần là ván kết thúc ngay, người chặn thắng và nhận như về nhất.|一度でも上回られるとすぐに終了し、阻止した人の勝ちで1着と同じ配当を受けます。
+Bạn báo Sâm trọn lọt thì nhận x# mức đặt.|あなたのサム宣言が最後まで成功すれば、賭け金の x# を受け取ります。
+Báo hỏng mất cả mức đặt, không được hoàn.|失敗すると賭け金をすべて失い、返金はありません。
+Đây là trò đối kháng có kỹ năng nên tỉ lệ trả về tùy cách đánh.|これは相手と競う実力ゲームなので、還元率は打ち方によって変わります。
+Đo bằng máy chơi thử nhiều ván:|コンピューターで多数の対戦を行って測定:
+Đánh đơn giản, chặn được là chặn: khoảng #%.|単純な打ち方(上回れるなら必ず出す):約 #%。
+Đánh và báo Sâm như máy: khoảng #%.|CPUと同じように打ち、サム宣言する:約 #%。
+Người chơi giỏi nhất đo được: khoảng #%.|測定できた最強のプレイヤー:約 #%。
+Về nhất nhận # chip, báo Sâm trọn lọt # chip.|1着は # チップ、サム宣言の成功は # チップです。
+Thua thì mỗi lá đã ra được hoàn # chip.|負けた場合、出したカード1枚につき # チップが戻ります。
+Báo Sâm|サム宣言
+BÁO SÂM|サム宣言中
+Không báo|宣言しない
+Báo Sâm: đi trước, ra hết bài mà không ai chặn được thì nhận x#, bị chặn là thua.|サム宣言:先手となり、一度も上回られずに出し切れば x# を獲得、上回られると負けです。
+Không báo thì bạn vẫn đi trước.|宣言しなくても、あなたが先手です。
+Không báo thì @ đi trước.|宣言しなければ、@ が先手です。
+Xem bài rồi chọn: báo Sâm hay không?|手札を見て選んでください:サム宣言しますか?
+Các nhà khác xét báo Sâm…|他のプレイヤーがサム宣言を検討中…
+Về nhất #|1着 #
+Hoàn # chip cho # lá bạn đã ra.|# チップ返却(出したカード # 枚分)。
+Bạn báo Sâm|あなたはサム宣言
+Bạn không báo Sâm|あなたはサム宣言しない
+Bạn báo Sâm thành công.|あなたのサム宣言が成功しました。
+@ báo Sâm|@ がサム宣言
+@ không báo Sâm|@ はサム宣言しない
+@ báo Sâm thành công|@ のサム宣言が成功
+Bạn chặn được Sâm của @|@ のサムを阻止しました
+@ chặn được Sâm của bạn|@ があなたのサムを阻止
+@ chặn được Sâm của @|@ が @ のサムを阻止
 `);

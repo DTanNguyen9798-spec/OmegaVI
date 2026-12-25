@@ -95,7 +95,7 @@ Chạm lá muốn giữ|点击要保留的牌
 Chưa có bộ|还没有牌型
 Giữ cả năm lá|五张全留
 Đổi # lá|换 # 张牌
-Đã đặt|下注
+Đã đặt|已下注
 Chia năm lá.|发五张牌。
 Chạm để giữ, rồi đổi các lá còn lại một lần.|点击保留,其余换一次。
 Trả theo năm lá sau khi đổi.|按换牌后的五张牌赔付。
@@ -490,7 +490,7 @@ Tứ quý|四条
 Cù lũ|葫芦
 Thùng|同花
 Sảnh|顺子
-Ba lá|三个相同图案
+Ba lá|三条
 Hai đôi|两对
 Đôi J trở lên|J 对及以上
 Không có bộ|无牌型
@@ -2399,4 +2399,81 @@ Bằng đúng giá gói|与套餐价格相同
 Gói này vừa đổi điều kiện. Xem lại rồi hãy đăng ký.|此套餐的条件刚刚变更。请重新查看后再订购。
 Trang đang mở là bản cũ. Tải lại trang rồi đăng ký lại.|当前打开的页面是旧版本。请重新加载后再次订购。
 Hoa hồng chỉ là chip chơi, không đổi ra tiền.|佣金只是游戏筹码，不可兑换现金。
+Mậu Binh|十三张
+Chi đầu|头道
+Chi giữa|中道
+Chi cuối|尾道
+Ăn chi|赢
+Thua|输
+Mậu thầu|高牌
+Đôi|一对
+Binh lủng: chi giữa mạnh hơn chi cuối.|倒水：中道大于尾道。
+Binh lủng: chi đầu mạnh hơn chi giữa.|倒水：头道大于中道。
+Đổi lại rồi mới chốt được|请先调整，才能定牌
+Xếp xong thì bấm Chốt bài|理好牌后点“定牌”
+Xếp gợi ý|推荐理牌
+Chốt bài|定牌
+Ăn # chi|赢 # 道
+Bạn ăn # chi.|你赢了 # 道。
+Nhà cái ăn cả ba chi.|庄家赢下全部三道。
+Bạn và nhà cái mỗi bên # lá, xếp thành chi đầu # lá, chi giữa # lá, chi cuối # lá.|你和庄家各发 # 张牌，分成头道 # 张、中道 # 张、尾道 # 张。
+Chạm hai lá để đổi chỗ, hoặc kéo lá này thả lên lá kia.|点两张牌即可互换，也可以把一张牌拖到另一张上。
+Chi cuối không được yếu hơn chi giữa, chi giữa không được yếu hơn chi đầu.|尾道不能小于中道，中道不能小于头道。
+Xếp sai là binh lủng: trò báo ngay và không cho chốt.|摆错就是倒水：游戏会立即提示，并且不能定牌。
+So từng chi với nhà cái, bằng nhau thì nhà cái ăn chi đó.|每一道分别与庄家比较，相同则该道算庄家赢。
+Hệ số là số chip nhận lại, gồm cả tiền đặt, làm tròn xuống.|倍数为返还总额，含下注本金，向下取整。
+Không ăn chi nào thì mất tiền đặt.|一道都没赢则输掉下注。
+Từ nhỏ tới lớn: mậu thầu, đôi, hai đôi, ba lá, sảnh, thùng, cù lũ, tứ quý, thùng phá sảnh.|从小到大：高牌、一对、两对、三条、顺子、同花、葫芦、四条、同花顺。
+Cùng loại thì so lá từ to xuống, không so chất.|牌型相同时从大到小逐张比牌，不比花色。
+A # # # # là sảnh nhỏ nhất.|A # # # # 是最小的顺子。
+Không có thắng trắng.|没有特殊牌型直接获胜。
+Nhà cái chỉ nhìn bài của nó và luôn xếp theo một luật cố định, giống hệt nút Xếp gợi ý: chấm điểm từng chi theo bảng có sẵn, lấy cách xếp có tổng điểm cao nhất.|庄家只看自己的牌，并始终按一套固定规则理牌，与“推荐理牌”按钮完全相同：按固定表格给每一道打分，取总分最高的摆法。
+Đo bằng máy: xếp theo gợi ý thu về khoảng #%, xếp giỏi nhất khoảng #% tổng đặt.|电脑测算：按推荐理牌约返还总下注的 #%，最佳打法约返还 #%。
+Sâm Lốc|Sam Loc
+SÂM LỐC|SAM LOC
+SÂM!|SAM!
+Mười lá|十张牌
+Mỗi nhà # lá.|每家发 # 张牌。
+Không xét chất: cùng bậc thì không chặn được nhau.|不比花色:点数相同的牌不能互压。
+Bộ: rác, đôi, ba, tứ quý, sảnh từ # lá (không chứa #).|牌型:单张、对子、三条、四条、# 张及以上的顺子(不含 #)。
+Không có đôi thông.|没有连对。
+Chặn bằng bộ cùng loại, cùng số lá, bậc cao hơn.|用同类型、同张数且点数更大的牌型压过对方。
+Người đi trước rút ngẫu nhiên mỗi ván.|每局随机抽取先出牌的人。
+Chặt heo: tứ quý chặt # heo hoặc đôi heo.|斩二:四条可斩 # 个二或一对二。
+Chặt chỉ giành lượt, không phạt thêm chip.|斩牌只夺得出牌权,不额外罚筹码。
+Được về bằng heo, không phạt thối.|可以用二作为最后一手出完,不受罚。
+Tới trắng, thắng ngay: tứ quý heo, sảnh mười lá liền nhau, năm đôi.|天胡,立即获胜:四个二、十张牌连成顺子、五个对子。
+Về nhất nhận x# mức đặt, tính cả vốn.|第一名获得下注额的 x#,含本金。
+Thua thì mỗi lá bạn đã ra được hoàn #/# mức đặt.|输了的话,你每打出一张牌返还下注额的 #/#。
+Báo Sâm: trước lá đầu, bạn được hỏi trước, sau đó từng máy chỉ nhìn bài của mình mà quyết.|宣告 Sam:出第一张牌前先问你,然后各电脑只看自己的手牌来决定。
+Người báo đi trước và phải ra hết bài mà không bị ai chặn.|宣告者先出牌,必须在不被任何人压过的情况下出完所有牌。
+Chặn được một lần là ván kết thúc ngay, người chặn thắng và nhận như về nhất.|只要被压一次,本局立即结束,压牌者获胜并按第一名领奖。
+Bạn báo Sâm trọn lọt thì nhận x# mức đặt.|你宣告 Sam 全程成功,可获得下注额的 x#。
+Báo hỏng mất cả mức đặt, không được hoàn.|宣告失败则输掉全部下注额,不予返还。
+Đây là trò đối kháng có kỹ năng nên tỉ lệ trả về tùy cách đánh.|这是与对手较量的技巧游戏,返还率取决于你的打法。
+Đo bằng máy chơi thử nhiều ván:|由电脑模拟大量牌局测得:
+Đánh đơn giản, chặn được là chặn: khoảng #%.|简单打法,能压就压:约 #%。
+Đánh và báo Sâm như máy: khoảng #%.|像电脑一样出牌和宣告 Sam:约 #%。
+Người chơi giỏi nhất đo được: khoảng #%.|测得的最强玩家:约 #%。
+Về nhất nhận # chip, báo Sâm trọn lọt # chip.|第一名获得 # 筹码,宣告 Sam 全程成功获得 # 筹码。
+Thua thì mỗi lá đã ra được hoàn # chip.|输了的话,每打出一张牌返还 # 筹码。
+Báo Sâm|宣告 Sam
+BÁO SÂM|已宣告 SAM
+Không báo|不宣告
+Báo Sâm: đi trước, ra hết bài mà không ai chặn được thì nhận x#, bị chặn là thua.|宣告 Sam:你先出牌,若无人压过并出完所有牌,可获得 x#;被压过则判负。
+Không báo thì bạn vẫn đi trước.|不宣告的话,仍由你先出牌。
+Không báo thì @ đi trước.|不宣告的话,由 @ 先出牌。
+Xem bài rồi chọn: báo Sâm hay không?|看好手牌后选择:是否宣告 Sam?
+Các nhà khác xét báo Sâm…|其他玩家正在考虑是否宣告 Sam…
+Về nhất #|第一名 #
+Hoàn # chip cho # lá bạn đã ra.|返还 # 筹码,对应你打出的 # 张牌。
+Bạn báo Sâm|你宣告 Sam
+Bạn không báo Sâm|你不宣告 Sam
+Bạn báo Sâm thành công.|你的 Sam 宣告成功。
+@ báo Sâm|@ 宣告 Sam
+@ không báo Sâm|@ 不宣告 Sam
+@ báo Sâm thành công|@ 宣告 Sam 成功
+Bạn chặn được Sâm của @|你拦下了 @ 的 Sam
+@ chặn được Sâm của bạn|@ 拦下了你的 Sam
+@ chặn được Sâm của @|@ 拦下了 @ 的 Sam
 `);

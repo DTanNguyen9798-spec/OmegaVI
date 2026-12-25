@@ -23,6 +23,7 @@ khobau nen:.63
 khongoc do:.51 lam:.51 mat:.51 nen:.63
 leothap nen:.63 nguoi:.51 thap:.51
 lieng b4:.51 b6:.51 nen:.63
+maubinh chi1:.51 chi2:.51 chi3:.51 nen:.63
 linhthu phuong:.55
 longcung nendoc:.17 nenngang:.45
 longho dauho:.49 daurong:.44 jden:.79 jdo:.79 kden:.79 nen:.63 qden:.79 qdo:.79

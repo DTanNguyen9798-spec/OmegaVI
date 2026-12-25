@@ -20,6 +20,7 @@ const VE = {
   baucua: lichSu(x => Array.isArray(x) && x.length === 3 && x.every(k => BC_CON.includes(k))), // ba con cua mot van
   xocdia: lichSu(n => Number.isInteger(n) && n >= 0 && n <= 4), // so quan do cua mot van
   caothe: (cu, v) => cu && v.mo === true ? { ...cu, mo: true } : cu,
+  maubinh: (cu, v) => cu && !cu.done && Array.isArray(v.xep) && v.xep.length === 13 && new Set(v.xep).size === 13 && v.xep.every(i => Number.isInteger(i) && i >= 0 && i < 13) ? { ...cu, xep: v.xep } : cu,
   pokerdoi: (cu, v) => cu && !cu.done && Array.isArray(v.giu) && v.giu.length === 5 ? { ...cu, giu: v.giu.map(x => x ? 1 : 0) } : cu,
 };
 // Me ca do (g/luoi.js): ban la tru vi ngay, trung la cong vi ngay, nen chi vien con bay (air, nam trong bet) la chua xong.

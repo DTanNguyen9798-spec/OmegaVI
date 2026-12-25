@@ -1885,6 +1885,83 @@ Mang chip về ví rồi xóa.|Move the chips back to your wallet, then delete.
 Ván đang dở vẫn chơi nốt được.|A round in progress can still be finished.
 Quá nhiều hạt trong một ván.|Too many seeds in one round.
 Đợi ván sau.|Wait for the next round.
+Mậu Binh|Chinese Poker
+Chi đầu|Front
+Chi giữa|Middle
+Chi cuối|Back
+Ăn chi|Won
+Thua|Lost
+Mậu thầu|High card
+Đôi|Pair
+Binh lủng: chi giữa mạnh hơn chi cuối.|Foul: the middle hand beats the back hand.
+Binh lủng: chi đầu mạnh hơn chi giữa.|Foul: the front hand beats the middle hand.
+Đổi lại rồi mới chốt được|Swap cards to fix it before you lock in
+Xếp xong thì bấm Chốt bài|Set your hands, then tap Lock in
+Xếp gợi ý|Suggest
+Chốt bài|Lock in
+Ăn # chi|Win # hands
+Bạn ăn # chi.|You win # hands.
+Nhà cái ăn cả ba chi.|The dealer wins all three hands.
+Bạn và nhà cái mỗi bên # lá, xếp thành chi đầu # lá, chi giữa # lá, chi cuối # lá.|You and the dealer get # cards each, set into a front hand of # cards, a middle hand of # cards and a back hand of # cards.
+Chạm hai lá để đổi chỗ, hoặc kéo lá này thả lên lá kia.|Tap two cards to swap them, or drag one card onto another.
+Chi cuối không được yếu hơn chi giữa, chi giữa không được yếu hơn chi đầu.|The back hand must not be weaker than the middle hand, and the middle hand must not be weaker than the front hand.
+Xếp sai là binh lủng: trò báo ngay và không cho chốt.|A wrong order is a foul: the game tells you at once and will not let you lock in.
+So từng chi với nhà cái, bằng nhau thì nhà cái ăn chi đó.|Each hand is compared with the dealer's; on a tie the dealer wins that hand.
+Hệ số là số chip nhận lại, gồm cả tiền đặt, làm tròn xuống.|Multipliers are the total returned, stake included, rounded down.
+Không ăn chi nào thì mất tiền đặt.|If you win no hand, you lose your bet.
+Từ nhỏ tới lớn: mậu thầu, đôi, hai đôi, ba lá, sảnh, thùng, cù lũ, tứ quý, thùng phá sảnh.|From low to high: high card, pair, two pair, three of a kind, straight, flush, full house, four of a kind, straight flush.
+Cùng loại thì so lá từ to xuống, không so chất.|Within the same type, cards are compared from the highest down; suits do not matter.
+A # # # # là sảnh nhỏ nhất.|A # # # # is the lowest straight.
+Không có thắng trắng.|There are no instant wins.
+Nhà cái chỉ nhìn bài của nó và luôn xếp theo một luật cố định, giống hệt nút Xếp gợi ý: chấm điểm từng chi theo bảng có sẵn, lấy cách xếp có tổng điểm cao nhất.|The dealer only looks at its own cards and always sets them by one fixed rule, exactly like the Suggest button: score each hand from a set table and take the arrangement with the highest total.
+Đo bằng máy: xếp theo gợi ý thu về khoảng #%, xếp giỏi nhất khoảng #% tổng đặt.|Measured by computer: following the suggestion returns about #%, the best possible play about #% of the total bet.
+Sâm Lốc|Sam Loc
+SÂM LỐC|SAM LOC
+SÂM!|SAM!
+Mười lá|Ten cards
+Mỗi nhà # lá.|Each player gets # cards.
+Không xét chất: cùng bậc thì không chặn được nhau.|Suits do not matter: a card of the same rank cannot beat another.
+Bộ: rác, đôi, ba, tứ quý, sảnh từ # lá (không chứa #).|Sets: single, pair, triple, four of a kind, straight of # or more (no #s).
+Không có đôi thông.|There are no pair runs.
+Chặn bằng bộ cùng loại, cùng số lá, bậc cao hơn.|Beat a set with one of the same type and size but higher rank.
+Người đi trước rút ngẫu nhiên mỗi ván.|The first player is drawn at random each round.
+Chặt heo: tứ quý chặt # heo hoặc đôi heo.|Chopping: four of a kind beats # two or a pair of twos.
+Chặt chỉ giành lượt, không phạt thêm chip.|A chop only takes the turn; there is no extra chip penalty.
+Được về bằng heo, không phạt thối.|You may finish on a two with no penalty.
+Tới trắng, thắng ngay: tứ quý heo, sảnh mười lá liền nhau, năm đôi.|Instant win: four twos, a straight of all ten cards, five pairs.
+Về nhất nhận x# mức đặt, tính cả vốn.|First place gets x# the bet, stake included.
+Thua thì mỗi lá bạn đã ra được hoàn #/# mức đặt.|If you lose, each card you played returns #/# of the bet.
+Báo Sâm: trước lá đầu, bạn được hỏi trước, sau đó từng máy chỉ nhìn bài của mình mà quyết.|Calling Sam: before the first card you are asked first, then each bot decides by looking only at its own cards.
+Người báo đi trước và phải ra hết bài mà không bị ai chặn.|The caller plays first and must play every card without being beaten once.
+Chặn được một lần là ván kết thúc ngay, người chặn thắng và nhận như về nhất.|One beat ends the round at once; the blocker wins and is paid as first place.
+Bạn báo Sâm trọn lọt thì nhận x# mức đặt.|If your Sam call goes through, you get x# the bet.
+Báo hỏng mất cả mức đặt, không được hoàn.|If it fails, you lose the whole bet with nothing returned.
+Đây là trò đối kháng có kỹ năng nên tỉ lệ trả về tùy cách đánh.|This is a game of skill against opponents, so the return depends on how you play.
+Đo bằng máy chơi thử nhiều ván:|Measured by computer over many rounds:
+Đánh đơn giản, chặn được là chặn: khoảng #%.|Simple play, beating whenever possible: about #%.
+Đánh và báo Sâm như máy: khoảng #%.|Playing and calling Sam like the bots: about #%.
+Người chơi giỏi nhất đo được: khoảng #%.|The strongest player measured: about #%.
+Về nhất nhận # chip, báo Sâm trọn lọt # chip.|First place gets # chips, a successful Sam call # chips.
+Thua thì mỗi lá đã ra được hoàn # chip.|If you lose, each card played returns # chips.
+Báo Sâm|Call Sam
+BÁO SÂM|SAM CALLED
+Không báo|No call
+Báo Sâm: đi trước, ra hết bài mà không ai chặn được thì nhận x#, bị chặn là thua.|Call Sam: play first, and if you play every card unbeaten you get x#; if you are beaten, you lose.
+Không báo thì bạn vẫn đi trước.|If you do not call, you still play first.
+Không báo thì @ đi trước.|If you do not call, @ plays first.
+Xem bài rồi chọn: báo Sâm hay không?|Look at your cards, then choose: call Sam or not?
+Các nhà khác xét báo Sâm…|The other players are deciding whether to call Sam…
+Về nhất #|First place #
+Hoàn # chip cho # lá bạn đã ra.|# chips returned for the # cards you played.
+Bạn báo Sâm|You call Sam
+Bạn không báo Sâm|You do not call Sam
+Bạn báo Sâm thành công.|Your Sam call went through.
+@ báo Sâm|@ calls Sam
+@ không báo Sâm|@ does not call Sam
+@ báo Sâm thành công|@'s Sam call went through
+Bạn chặn được Sâm của @|You blocked @'s Sam
+@ chặn được Sâm của bạn|@ blocked your Sam
+@ chặn được Sâm của @|@ blocked @'s Sam
 `;
 const NGU_DS = [['vi', 'Tiếng Việt'], ['en', 'English'], ['zhcn', '简体中文', 'zh-Hans'], ['zhtw', '繁體中文', 'zh-Hant'], ['hi', 'हिन्दी'], ['es', 'Español'], ['fr', 'Français'], ['ar', 'العربية'], ['bn', 'বাংলা'], ['pt', 'Português'],
   ['ru', 'Русский'], ['id', 'Bahasa Indonesia'], ['ja', '日本語'], ['de', 'Deutsch'], ['ko', '한국어'], ['th', 'ไทย'], ['nl', 'Nederlands'], ['pap', 'Papiamentu']];
@@ -1909,6 +1986,10 @@ const EN_MAU = [
   [/^Đăng ký (.+) giá ([\d.]+) chip\?$/, (_, g, n) => `Sign up for ${enDich(g)} at ${enSo(n)} chips?`],
   [/^Đã đăng ký (.+?)\.$/, (_, g) => `Signed up for ${enDich(g)}.`],
   [/^Tới lượt (.+)$/, (_, a) => `${enDich(a)}'s turn`],
+  [/^Không báo thì (.+) đi trước\.?$/, (_, a) => `If you do not call, ${enDich(a)} plays first.`],
+  [/^Bạn chặn được Sâm của (.+?)(\.?)$/, (_, a, c) => `You blocked ${enDich(a)}'s Sam${c}`],
+  [/^(.+) chặn được Sâm của (.+?)(\.?)$/, (_, a, b, c) => `${enDich(a)} blocked ${b === 'bạn' ? 'your' : enDich(b) + "'s"} Sam${c}`],
+  [/^(.+?) (không )?báo Sâm( thành công)?(\.?)$/, (_, a, k, t, c) => t ? `${enDich(a)}'s Sam call went through${c}` : `${enDich(a)} ${k ? 'does not call' : 'calls'} Sam${c}`],
   [/^Không chặn được (.+)$/, (_, a) => `This does not beat ${enBai(a)}`],
   [/^Đánh (.+)$/, (_, a) => `Play ${enBai(a)}`],
   [/^(Bạn|Tuyết Lan|Tám Nghĩa|Hai Thành|Cáo Lém|Bảy Phong|Út Diễm|Năm Khôi)( |: )((?:(?!\. ).)+)$/, (_, ai, noi, v) => {
@@ -1932,7 +2013,7 @@ function enTra(s) {
   const e = enMap.get(k) ?? (cham && k.endsWith('.') ? cham + '.' : cham);
   if (e !== undefined) {
     let i = 0; const v = e.replace(/#/g, () => GIU_SO.test(NGU) ? so[i++] ?? '' : enSo(so[i++] ?? ''));
-    return NGU === 'en' || NGU === 'vi' ? v.replace(/(^|[^\d.,])1 (chip|spin|point|card|round|wave|pearl|shot|trap|game)s\b/g, '$11 $2') : v;
+    return NGU === 'en' || NGU === 'vi' ? v.replace(/(^|[^\d.,])1 (chip|spin|point|card|round|wave|pearl|shot|trap|game|hand)s\b/g, '$11 $2') : v;
   }
   if (/[:!]$/.test(s)) { const v = enTra(s.slice(0, -1)); if (v) return v + s.slice(-1); }
   if (s.startsWith('· ')) { const v = enTra(s.slice(2)); return v && '· ' + v; }
@@ -1962,7 +2043,7 @@ function mauTra(s) {
 }
 function enDich(s) {
   // Cau tieng Viet khong dau nao: phai ke ten, neu khong se bi coi la chu nuoc ngoai va bo qua
-  if (!DAU.test(s) && !/\b(chip|Con|Cua|Hoa sen|Nai|Quay|Xem)\b|^N\d$|^\s*(?:Chia \(|(?:Chip:?|Tham gia|Cao|Long Cung|Bom|Thanh long|THAY|xanh|Xanh \d+)\s*$|Ra \d+ xanh|Bi \d+\/)/.test(s)) return s;
+  if (!DAU.test(s) && !/\b(chip|Con|Cua|Hoa sen|Nai|Quay|Xem)\b|^N\d$|^\s*(?:Chia \(|(?:Chip:?|Tham gia|Cao|Long Cung|Bom|Thanh long|THAY|Thua|xanh|Xanh \d+)\s*$|Ra \d+ xanh|Bi \d+\/)/.test(s)) return s;
   // Chu da dich co the co dau (Phap, Duc...): khong dich lai, neu khong MutationObserver quay vong
   if (daDich.has(s.trim())) return s;
   const [, a, t, b] = /^(\s*)([\s\S]*?)(\s*)$/.exec(s), gon = t.replace(/\s+/g, ' '), ca = enTra(gon);
@@ -1978,7 +2059,7 @@ function enDich(s) {
 function nguBat() {
   if (document.title) document.title = enDich(document.title);
   const TT = ['aria-label', 'placeholder', 'title', 'alt', 'data-t'];
-  const chu = n => { const p = n.parentNode; if (!p || /^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName) || p.closest?.('[data-goc]')) return; const v = enDich(n.data); if (v !== n.data) n.data = v; };
+  const chu = n => { const p = n.parentNode; if (!p || /^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName) || p.closest?.('[data-goc]')) return; const v = enDich(n.data === 'Ăn' && p.closest?.('.mb-hang') ? 'Ăn chi' : n.data); if (v !== n.data) n.data = v; }; // Phom: An la lay bai; Mau Binh: An la thang chi
   const the = e => { for (const k of TT) if (e.hasAttribute(k)) { const o = e.getAttribute(k), v = enDich(o); if (v !== o) e.setAttribute(k, v); } };
   const quet = g => {
     if (g.nodeType === 3) return chu(g);

@@ -202,6 +202,23 @@ const LAI = {
     sua: ['thay ba lá của mình bằng ba lá A rồi bấm Tố', async c => { while (!c.dangDo('lieng')) c.bam('deal'); c.run('w.live.lieng.me = [[14, 0], [14, 1], [14, 2]]; save(); PLAY.lieng()'); c.bam('lgTo'); }],
     doc: ['bài của cả ba máy nằm trong w.live.lieng.tay', async (c, s) => { const g = c.live('lieng'); return g.tay.length === 3 && JSON.stringify(g.tay) === JSON.stringify(s.tay); }],
   },
+  maubinh: {
+    mo: async c => { c.bam('deal'); return {}; },
+    ket: async (c, r, k) => { while (c.dangDo('maubinh')) { c.bam('mbGoi'); k.xep = c.live('maubinh').xep; c.bam('mbChot'); } return k; },
+    tinh: ({ c, k, muc, bo }) => { // chia xen ke tu cuoi bo; nha cai xep theo luat cua tro, suc tung chi tinh rieng o day
+      const tay = i => lap(13).map(n => bo[0][51 - i - 2 * n]), me = tay(0).sort((a, b) => b[0] - a[0] || b[1] - a[1]), cai = c.json(`mbGoiY(${JSON.stringify(tay(1))})`), x = k.xep.map(i => me[i]);
+      const suc = h => {
+        const b = h.map(y => y[0]), dem = [...new Set(b)].map(r => [b.filter(y => y === r).length, r]).sort((p, q) => q[0] - p[0] || q[1] - p[1]), nhom = dem.map(y => y[0]).join(''), bac = dem.map(y => y[1]);
+        const thung = h.length === 5 && h.every(y => y[1] === h[0][1]), nho = bac.join() === '14,5,4,3,2', sanh = nhom === '11111' && (nho || bac[0] - bac[4] === 4);
+        const loai = sanh ? thung ? 8 : 4 : { 41: 7, 32: 6 }[nhom] ?? (thung ? 5 : { 311: 3, 3: 3, 221: 2, 2111: 1, 21: 1 }[nhom] ?? 0);
+        return tong([loai, ...(sanh ? [nho ? 5 : bac[0]] : bac), 0, 0, 0, 0, 0].slice(0, 6).map((y, i) => y * 15 ** (5 - i)));
+      };
+      const an = [x.slice(0, 3), x.slice(3, 8), x.slice(8)].filter((h, i) => suc(h) > suc(cai[i])).length;
+      return { dat: muc, tra: Math.floor(muc * [0, 6, 12, 21][an] / 10) };
+    },
+    sua: ['thay mười ba lá của mình bằng bài có đôi A, cù lũ, thùng phá sảnh rồi bấm Chốt bài', async c => { while (!c.dangDo('maubinh')) c.bam('deal'); c.run('w.live.maubinh.me = [[14, 0], [14, 3], [12, 0], [7, 0], [7, 2], [7, 1], [2, 0], [2, 1], [9, 2], [10, 2], [11, 2], [12, 2], [13, 2]]; w.live.maubinh.xep = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]; save(); PLAY.maubinh()'); c.bam('mbChot'); }],
+    doc: ['mười ba lá của nhà cái nằm trong w.live.maubinh.cai', async (c, s) => { const g = c.live('maubinh'); return g.cai.length === 13 && JSON.stringify(g.cai) === JSON.stringify(s.cai); }],
+  },
   loto: {
     choi: async c => { c.run('PLAY.loto()'); const to = c.run('JSON.parse(JSON.stringify(loTo))'); c.bam('loDo'); return { to }; },
     tinh: ({ k, muc, bang }) => {

@@ -95,7 +95,7 @@ Chạm lá muốn giữ|Primi riba e kartanan ku bo ke wanta
 Chưa có bộ|Ainda no tin kombinashon
 Giữ cả năm lá|Wanta tur sinku
 Đổi # lá|Kambia # karta
-Đã đặt|Apostá
+Đã đặt|Apuesta
 Chia năm lá.|Ta parti sinku karta.
 Chạm để giữ, rồi đổi các lá còn lại một lần.|Primi pa wanta, despues kambia e restu un biaha.
 Trả theo năm lá sau khi đổi.|Ta paga segun e sinku kartanan despues di kambio.
@@ -2399,4 +2399,81 @@ Bằng đúng giá gói|Eksaktamente e preis di e pakèt
 Gói này vừa đổi điều kiện. Xem lại rồi hãy đăng ký.|E kondishonnan di e pakèt aki a kaba di kambia. Kontrolá nan promé ku bo tuma e pakèt.
 Trang đang mở là bản cũ. Tải lại trang rồi đăng ký lại.|E página habrí ta un vershon bieu. Rekargá e página i despues purba tuma e pakèt atrobe.
 Hoa hồng chỉ là chip chơi, không đổi ra tiền.|Komishon ta solamente chip di wega i no por kambia pa plaka.
+Mậu Binh|Poker chines
+Chi đầu|Dilanti
+Chi giữa|Meimei
+Chi cuối|Patras
+Ăn chi|Gana
+Thua|Pèrdè
+Mậu thầu|Karta haltu
+Đôi|Un par
+Binh lủng: chi giữa mạnh hơn chi cuối.|Man inválido: esun di meimei ta mas fuerte ku esun patras.
+Binh lủng: chi đầu mạnh hơn chi giữa.|Man inválido: esun dilanti ta mas fuerte ku esun di meimei.
+Đổi lại rồi mới chốt được|Kambia karta pa drecha promé ku konfirmá
+Xếp xong thì bấm Chốt bài|Ordená bo mannan i primi Konfirmá
+Xếp gợi ý|Sugerí
+Chốt bài|Konfirmá
+Ăn # chi|Man ganá: #
+Bạn ăn # chi.|Man ku bo a gana: #.
+Nhà cái ăn cả ba chi.|E banka a gana tur tres man.
+Bạn và nhà cái mỗi bên # lá, xếp thành chi đầu # lá, chi giữa # lá, chi cuối # lá.|Abo i e banka ta haña # karta kada un, pa forma un man dilanti di # karta, un di meimei di # karta i un patras di # karta.
+Chạm hai lá để đổi chỗ, hoặc kéo lá này thả lên lá kia.|Primi dos karta pa kambia nan di lugá, òf lastra un karta riba un otro.
+Chi cuối không được yếu hơn chi giữa, chi giữa không được yếu hơn chi đầu.|E man patras no por ta mas suak ku esun di meimei, i esun di meimei no por ta mas suak ku esun dilanti.
+Xếp sai là binh lủng: trò báo ngay và không cho chốt.|Un órden robes ta un man inválido: e wega ta avisá bo mesora i no ta laga bo konfirmá.
+So từng chi với nhà cái, bằng nhau thì nhà cái ăn chi đó.|Kada man ta wòrdu kompará ku esun di e banka; si nan ta igual, e banka ta gana e man ei.
+Hệ số là số chip nhận lại, gồm cả tiền đặt, làm tròn xuống.|E multiplikadornan ta e total ku ta bolbe, inkluso apuesta, rondoná pa abou.
+Không ăn chi nào thì mất tiền đặt.|Si bo no gana ningun man, bo ta pèrdè bo apuesta.
+Từ nhỏ tới lớn: mậu thầu, đôi, hai đôi, ba lá, sảnh, thùng, cù lũ, tứ quý, thùng phá sảnh.|Di abou pa haltu: karta haltu, un par, dos par, tres meskos, skalera, flush, full house, kuater meskos, straight flush.
+Cùng loại thì so lá từ to xuống, không so chất.|Ku e mesun tipo di man, e kartanan ta wòrdu kompará di haltu pa abou; e tipo di karta (♠♥♦♣) no ta konta.
+A # # # # là sảnh nhỏ nhất.|A # # # # ta e skalera di mas abou.
+Không có thắng trắng.|No tin viktoria instantáneo.
+Nhà cái chỉ nhìn bài của nó và luôn xếp theo một luật cố định, giống hệt nút Xếp gợi ý: chấm điểm từng chi theo bảng có sẵn, lấy cách xếp có tổng điểm cao nhất.|E banka ta wak su mes kartanan so i semper ta ordená nan ku un regla fiho, meskos ku e boton Sugerí: e ta duna kada man punto segun un tabèl fiho i ta skohe e ordenashon ku e total mas haltu.
+Đo bằng máy: xếp theo gợi ý thu về khoảng #%, xếp giỏi nhất khoảng #% tổng đặt.|Midí ku kòmpiuter: sigui e sugerensia ta duna bèk rònt di #%, i e mihó wega posibel rònt di #% di e total apostá.
+Sâm Lốc|Sam Loc
+SÂM LỐC|SAM LOC
+SÂM!|SAM!
+Mười lá|Dies karta
+Mỗi nhà # lá.|Kada hungadó ta haña # karta.
+Không xét chất: cùng bậc thì không chặn được nhau.|Palo no ta konta: un karta di e mesun balor no por bati e otro.
+Bộ: rác, đôi, ba, tứ quý, sảnh từ # lá (không chứa #).|Kombinashon: karta so, par, tres meskos, kuater meskos, skalera di # karta òf mas (sin #).
+Không có đôi thông.|No tin pareanan konsekutivo.
+Chặn bằng bộ cùng loại, cùng số lá, bậc cao hơn.|Bati ku un kombinashon di e mesun tipo i kantidat di karta, pero ku balor mas haltu.
+Người đi trước rút ngẫu nhiên mỗi ván.|E promé hungadó ta wòrdu lotá kada ronda.
+Chặt heo: tứ quý chặt # heo hoặc đôi heo.|Korte: kuater meskos ta korta # dos òf un par di dos.
+Chặt chỉ giành lượt, không phạt thêm chip.|E korte ta gana e turno so; no tin kastigu èkstra di chip.
+Được về bằng heo, không phạt thối.|Bo por sali ku un dos sin kastigu.
+Tới trắng, thắng ngay: tứ quý heo, sảnh mười lá liền nhau, năm đôi.|Victoria direkto: kuater dos, un skalera di tur dies karta, sinku par.
+Về nhất nhận x# mức đặt, tính cả vốn.|E promé ta haña x# e apuesta, inkluso apuesta.
+Thua thì mỗi lá bạn đã ra được hoàn #/# mức đặt.|Si bo pèrdè, kada karta ku bo a hunga ta duna #/# di e apuesta bèk.
+Báo Sâm: trước lá đầu, bạn được hỏi trước, sau đó từng máy chỉ nhìn bài của mình mà quyết.|Yama Sam: promé ku e promé karta ta puntra bo promé, despues kada bot ta disidí wak su mes kartanan so.
+Người báo đi trước và phải ra hết bài mà không bị ai chặn.|Esun ku yama ta hunga promé i mester hunga tur su kartanan sin ku ningun hende bati nan.
+Chặn được một lần là ván kết thúc ngay, người chặn thắng và nhận như về nhất.|Un biaha ku un hende bati, e ronda ta kaba mes ora; esun ku bati ta gana i ta haña pago komo promé.
+Bạn báo Sâm trọn lọt thì nhận x# mức đặt.|Si bo Sam pasa, bo ta haña x# e apuesta.
+Báo hỏng mất cả mức đặt, không được hoàn.|Si e faya, bo ta pèrdè henter e apuesta sin haña nada bèk.
+Đây là trò đối kháng có kỹ năng nên tỉ lệ trả về tùy cách đánh.|Esaki ta un wega di abilidat kontra otro hungadó, p'esei e retorno ta dependé di kon bo ta hunga.
+Đo bằng máy chơi thử nhiều ván:|Midí pa kòmpiuter riba hopi ronda:
+Đánh đơn giản, chặn được là chặn: khoảng #%.|Hunga simpel, bati semper ku por: rònt di #%.
+Đánh và báo Sâm như máy: khoảng #%.|Hunga i yama Sam manera e botnan: rònt di #%.
+Người chơi giỏi nhất đo được: khoảng #%.|E hungadó mas fuerte midí: rònt di #%.
+Về nhất nhận # chip, báo Sâm trọn lọt # chip.|E promé ta haña # chip, un Sam ku pasa # chip.
+Thua thì mỗi lá đã ra được hoàn # chip.|Si bo pèrdè, kada karta hungá ta duna # chip bèk.
+Báo Sâm|Yama Sam
+BÁO SÂM|SAM YAMÁ
+Không báo|No yama
+Báo Sâm: đi trước, ra hết bài mà không ai chặn được thì nhận x#, bị chặn là thua.|Yama Sam: hunga promé, i si bo hunga tur karta sin ku ningun hende bati, bo ta haña x#; si un hende bati, bo ta pèrdè.
+Không báo thì bạn vẫn đi trước.|Si bo no yama, toch bo ta hunga promé.
+Không báo thì @ đi trước.|Si bo no yama, @ ta hunga promé.
+Xem bài rồi chọn: báo Sâm hay không?|Wak bo kartanan i skohe: yama Sam òf no?
+Các nhà khác xét báo Sâm…|E otro hungadónan ta disidiendo si nan ta yama Sam…
+Về nhất #|Promé #
+Hoàn # chip cho # lá bạn đã ra.|# chip bèk pa e # kartanan ku bo a hunga.
+Bạn báo Sâm|Bo ta yama Sam
+Bạn không báo Sâm|Bo no ta yama Sam
+Bạn báo Sâm thành công.|Bo Sam a pasa.
+@ báo Sâm|@ ta yama Sam
+@ không báo Sâm|@ no ta yama Sam
+@ báo Sâm thành công|Sam di @ a pasa
+Bạn chặn được Sâm của @|Bo a stòp e Sam di @
+@ chặn được Sâm của bạn|@ a stòp bo Sam
+@ chặn được Sâm của @|@ a stòp e Sam di @
 `);

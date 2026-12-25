@@ -6,7 +6,7 @@ const ANH = 'JSON.stringify([XD, PK, TB, SB_SINGLE, SB_TABS, KN_PAY, BN_OUT, SL_
 
 test('mọi trò: chỉnh được hoặc nói rõ lý do không', () => {
   assert.deepEqual([...IDS, ...J('Object.keys(TILE.KHONG)')].sort(), J('GAMES.map(g => g.id)').sort());
-  assert.deepEqual(J('Object.keys(TILE.KHONG)').sort(), ['demla', 'lieng', 'phom', 'tienlen', 'xidach']);
+  assert.deepEqual(J('Object.keys(TILE.KHONG)').sort(), ['demla', 'lieng', 'maubinh', 'phom', 'tienlen', 'xidach']);
 });
 test('đặt rồi về mặc định thì mọi bảng trả y như cũ', () => {
   const cu = run(ANH); tatCa(88); assert.notEqual(run(ANH), cu); tatCa(97.5); run('TILE.ap({})'); assert.equal(run(ANH), cu);

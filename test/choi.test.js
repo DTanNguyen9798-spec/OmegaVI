@@ -854,7 +854,7 @@ test('lo to: may chu kiem to, rut bi, tra dung luat; to sai khong mat chip; gui 
 });
 
 // ---- Muc cuoc cua sanh do quan tri dat: may chu ap ca khi goi thang /api/choi ----
-const MUC_THU = { tienlen: [50, 200], samloc: [50, 200], demla: [50, 200], phom: [50, 200], xidach: [50, 200], caothap: [50, 200], pokerdoi: [50, 200], baicao: [50, 200], lieng: [50, 200], poker: [50, 200], baccarat: [50, 200] };
+const MUC_THU = { tienlen: [50, 200], samloc: [50, 200], demla: [50, 200], phom: [50, 200], xidach: [50, 200], caothap: [50, 200], pokerdoi: [50, 200], baicao: [50, 200], lieng: [50, 200], maubinh: [50, 200], poker: [50, 200], baccarat: [50, 200] };
 const cuocThu = (tro, muc) => tro === 'baccarat' ? { cua: { p: muc } } : Object.hasOwn(NHIEU, tro) ? { viec: 'mo', muc } : { muc };
 const docNghi = app => app.q('SELECT pid, ma, n, nd FROM nghi_van').all();
 
@@ -913,7 +913,7 @@ test('muc sanh: Baccarat 300 o sanh 200/500 khong ghep duoc tu chip nao nen bi t
 
 test('muc sanh o trinh duyet: man ve tu truoc khi doi muc thi bao va ve lai voi muc moi, khong gui nen khong bi nghi oan; van do choi not', async t => {
   const { app, goi, nguoi } = await mo(t), DAU = { chinh: [50, 100] }, SAU = { chinh: [200, 500] }, cho = () => new Promise(r => setTimeout(r, 200));
-  const NUT = { baicao: "$('deal').onclick()", poker: "$('deal').onclick()", tienlen: 'tlDeal()', samloc: 'tlDeal()', demla: 'tlDeal()', phom: 'pmMo()' }, NHIEU_NUT = { xidach: '#deal', caothap: '#start', pokerdoi: '#pdChia', lieng: '#deal' };
+  const NUT = { baicao: "$('deal').onclick()", poker: "$('deal').onclick()", tienlen: 'tlDeal()', samloc: 'tlDeal()', demla: 'tlDeal()', phom: 'pmMo()' }, NHIEU_NUT = { xidach: '#deal', caothap: '#start', pokerdoi: '#pdChia', lieng: '#deal', maubinh: '#deal' };
   assert.deepEqual([...Object.keys(NUT), ...Object.keys(NHIEU_NUT), 'baccarat'].sort(), Object.keys(MUC_THU).sort(), 'tro moi co sanh thi them vao day');
   for (const tro of [...Object.keys(NUT), ...Object.keys(NHIEU_NUT)]) {
     const a = await nguoi('ve_' + tro, 1e6), { L, viec } = await trinhDuyet(goi, a, {}, s => s.replaceAll("!$('dlg').classList.contains('g-' + tro)", 'false'));

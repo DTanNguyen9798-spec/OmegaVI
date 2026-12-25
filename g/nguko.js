@@ -490,7 +490,7 @@ Tứ quý|포카드
 Cù lũ|풀하우스
 Thùng|플러시
 Sảnh|스트레이트
-Ba lá|같은 것 셋
+Ba lá|트리플
 Hai đôi|투 페어
 Đôi J trở lên|J 페어 이상
 Không có bộ|족보 없음
@@ -2399,4 +2399,81 @@ Bằng đúng giá gói|상품 가격과 같음
 Gói này vừa đổi điều kiện. Xem lại rồi hãy đăng ký.|이 상품의 조건이 방금 바뀌었습니다. 다시 확인한 뒤 가입하세요.
 Trang đang mở là bản cũ. Tải lại trang rồi đăng ký lại.|열려 있는 페이지가 이전 버전입니다. 새로고침한 뒤 다시 가입하세요.
 Hoa hồng chỉ là chip chơi, không đổi ra tiền.|수수료는 게임 칩일 뿐이며 현금으로 바꿀 수 없습니다.
+Mậu Binh|차이니즈 포커
+Chi đầu|프런트
+Chi giữa|미들
+Chi cuối|백
+Ăn chi|승
+Thua|패
+Mậu thầu|하이 카드
+Đôi|원 페어
+Binh lủng: chi giữa mạnh hơn chi cuối.|파울: 미들이 백보다 강합니다.
+Binh lủng: chi đầu mạnh hơn chi giữa.|파울: 프런트가 미들보다 강합니다.
+Đổi lại rồi mới chốt được|카드를 바꿔 바로잡아야 확정할 수 있습니다
+Xếp xong thì bấm Chốt bài|카드를 다 놓았으면 확정을 누르세요
+Xếp gợi ý|추천 배치
+Chốt bài|확정
+Ăn # chi|# 핸드 승리
+Bạn ăn # chi.|# 핸드를 이겼습니다.
+Nhà cái ăn cả ba chi.|딜러가 세 핸드를 모두 이겼습니다.
+Bạn và nhà cái mỗi bên # lá, xếp thành chi đầu # lá, chi giữa # lá, chi cuối # lá.|나와 딜러가 카드 # 장씩 받아 프런트 # 장, 미들 # 장, 백 # 장으로 나눕니다.
+Chạm hai lá để đổi chỗ, hoặc kéo lá này thả lên lá kia.|카드 두 장을 누르면 자리가 바뀌고, 한 장을 다른 카드 위로 끌어다 놓아도 됩니다.
+Chi cuối không được yếu hơn chi giữa, chi giữa không được yếu hơn chi đầu.|백은 미들보다 약하면 안 되고, 미들은 프런트보다 약하면 안 됩니다.
+Xếp sai là binh lủng: trò báo ngay và không cho chốt.|순서가 틀리면 파울입니다: 바로 알려 주며 확정할 수 없습니다.
+So từng chi với nhà cái, bằng nhau thì nhà cái ăn chi đó.|핸드마다 딜러와 비교하며, 같으면 그 핸드는 딜러가 이깁니다.
+Hệ số là số chip nhận lại, gồm cả tiền đặt, làm tròn xuống.|배수는 베팅액을 포함한 총 환급액이며 소수점 아래는 버립니다.
+Không ăn chi nào thì mất tiền đặt.|한 핸드도 이기지 못하면 베팅액을 잃습니다.
+Từ nhỏ tới lớn: mậu thầu, đôi, hai đôi, ba lá, sảnh, thùng, cù lũ, tứ quý, thùng phá sảnh.|낮은 순서: 하이 카드, 원 페어, 투 페어, 트리플, 스트레이트, 플러시, 풀하우스, 포카드, 스트레이트 플러시.
+Cùng loại thì so lá từ to xuống, không so chất.|같은 족보면 높은 카드부터 차례로 비교하며 무늬는 따지지 않습니다.
+A # # # # là sảnh nhỏ nhất.|A # # # # 는 가장 낮은 스트레이트입니다.
+Không có thắng trắng.|즉시 승리는 없습니다.
+Nhà cái chỉ nhìn bài của nó và luôn xếp theo một luật cố định, giống hệt nút Xếp gợi ý: chấm điểm từng chi theo bảng có sẵn, lấy cách xếp có tổng điểm cao nhất.|딜러는 자기 카드만 보고 항상 정해진 규칙대로 배치합니다. 추천 배치 버튼과 똑같이, 정해진 표로 핸드마다 점수를 매겨 합계가 가장 높은 배치를 고릅니다.
+Đo bằng máy: xếp theo gợi ý thu về khoảng #%, xếp giỏi nhất khoảng #% tổng đặt.|컴퓨터 측정: 추천대로 하면 총 베팅의 약 #%, 최선으로 플레이하면 약 #%가 돌아옵니다.
+Sâm Lốc|삼록
+SÂM LỐC|삼록
+SÂM!|삼!
+Mười lá|열 장
+Mỗi nhà # lá.|각 플레이어는 카드 # 장을 받습니다.
+Không xét chất: cùng bậc thì không chặn được nhau.|무늬는 따지지 않습니다. 같은 숫자의 카드로는 이길 수 없습니다.
+Bộ: rác, đôi, ba, tứ quý, sảnh từ # lá (không chứa #).|족보: 싱글, 페어, 트리플, 포카드, # 장 이상의 스트레이트(# 제외).
+Không có đôi thông.|연속 페어는 없습니다.
+Chặn bằng bộ cùng loại, cùng số lá, bậc cao hơn.|같은 종류, 같은 장수에 더 높은 숫자의 족보로 이깁니다.
+Người đi trước rút ngẫu nhiên mỗi ván.|매 판 선을 무작위로 정합니다.
+Chặt heo: tứ quý chặt # heo hoặc đôi heo.|2 자르기: 포카드는 # 한 장 또는 2 페어를 자를 수 있습니다.
+Chặt chỉ giành lượt, không phạt thêm chip.|자르면 차례만 가져오며 추가 칩 벌칙은 없습니다.
+Được về bằng heo, không phạt thối.|2로 끝내도 벌칙이 없습니다.
+Tới trắng, thắng ngay: tứ quý heo, sảnh mười lá liền nhau, năm đôi.|즉시 승리: 2 네 장, 열 장 전체 스트레이트, 페어 다섯 개.
+Về nhất nhận x# mức đặt, tính cả vốn.|1등은 베팅액의 x#를 받습니다(원금 포함).
+Thua thì mỗi lá bạn đã ra được hoàn #/# mức đặt.|지면 낸 카드 한 장마다 베팅액의 #/#를 돌려받습니다.
+Báo Sâm: trước lá đầu, bạn được hỏi trước, sau đó từng máy chỉ nhìn bài của mình mà quyết.|삼 선언: 첫 카드를 내기 전에 먼저 당신에게 묻고, 그다음 각 컴퓨터가 자기 패만 보고 결정합니다.
+Người báo đi trước và phải ra hết bài mà không bị ai chặn.|선언한 사람이 선을 잡으며, 한 번도 막히지 않고 모든 카드를 내야 합니다.
+Chặn được một lần là ván kết thúc ngay, người chặn thắng và nhận như về nhất.|한 번이라도 막히면 판이 바로 끝나고, 막은 사람이 이겨 1등과 같은 상금을 받습니다.
+Bạn báo Sâm trọn lọt thì nhận x# mức đặt.|당신의 삼 선언이 끝까지 성공하면 베팅액의 x#를 받습니다.
+Báo hỏng mất cả mức đặt, không được hoàn.|실패하면 베팅액을 모두 잃으며 돌려받지 못합니다.
+Đây là trò đối kháng có kỹ năng nên tỉ lệ trả về tùy cách đánh.|상대와 겨루는 실력 게임이므로 환급률은 플레이 방식에 따라 달라집니다.
+Đo bằng máy chơi thử nhiều ván:|컴퓨터로 여러 판을 시험해 측정한 결과:
+Đánh đơn giản, chặn được là chặn: khoảng #%.|단순 플레이(이길 수 있으면 항상 냄): 약 #%.
+Đánh và báo Sâm như máy: khoảng #%.|컴퓨터처럼 플레이하고 삼 선언: 약 #%.
+Người chơi giỏi nhất đo được: khoảng #%.|측정된 가장 강한 플레이어: 약 #%.
+Về nhất nhận # chip, báo Sâm trọn lọt # chip.|1등은 # 칩, 삼 선언 성공은 # 칩을 받습니다.
+Thua thì mỗi lá đã ra được hoàn # chip.|지면 낸 카드 한 장마다 # 칩을 돌려받습니다.
+Báo Sâm|삼 선언
+BÁO SÂM|삼 선언됨
+Không báo|선언 안 함
+Báo Sâm: đi trước, ra hết bài mà không ai chặn được thì nhận x#, bị chặn là thua.|삼 선언: 선을 잡고 한 번도 막히지 않고 모두 내면 x#를 받고, 막히면 집니다.
+Không báo thì bạn vẫn đi trước.|선언하지 않아도 당신이 선입니다.
+Không báo thì @ đi trước.|선언하지 않으면 @ 님이 선입니다.
+Xem bài rồi chọn: báo Sâm hay không?|패를 보고 선택하세요: 삼을 선언할까요?
+Các nhà khác xét báo Sâm…|다른 플레이어가 삼 선언을 고민 중…
+Về nhất #|1등 #
+Hoàn # chip cho # lá bạn đã ra.|# 칩 반환 (당신이 낸 카드 # 장).
+Bạn báo Sâm|당신이 삼 선언
+Bạn không báo Sâm|당신은 삼 선언 안 함
+Bạn báo Sâm thành công.|당신의 삼 선언이 성공했습니다.
+@ báo Sâm|@ 님이 삼 선언
+@ không báo Sâm|@ 님은 삼 선언 안 함
+@ báo Sâm thành công|@ 님의 삼 선언 성공
+Bạn chặn được Sâm của @|@ 님의 삼을 막았습니다
+@ chặn được Sâm của bạn|@ 님이 당신의 삼을 막았습니다
+@ chặn được Sâm của @|@ 님이 @ 님의 삼을 막았습니다
 `);

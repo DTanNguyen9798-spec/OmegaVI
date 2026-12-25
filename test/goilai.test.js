@@ -20,7 +20,7 @@ const TRO = J('GAMES.filter(g => g.ready).map(g => g.id)'), CA = J('Object.keys(
 const soKhop = (id, luc) => { const k = J('khop()'); assert.equal(k.dat, k.bet, `${id}, ${luc}: tổng đặt phải bằng tổng đã chốt`); assert.equal(k.chip, k.dung, `${id}, ${luc}: chip lệch sổ`); };
 
 // Tro choi bang nut: BUOC co van do (w.live), MOT chot ngay trong mot lenh
-const BUOC = ['xidach', 'caothap', 'hainhip', 'thuyen', 'lieng', 'pokerdoi', 'leothap'];
+const BUOC = ['xidach', 'caothap', 'hainhip', 'thuyen', 'lieng', 'maubinh', 'pokerdoi', 'leothap'];
 const MOT = ['taixiu', 'baucua', 'xocdia', 'poker', 'loto', 'duathu', 'thantai', 'khongoc', 'ruong', 'baicao', 'vongquay', 'thabi', 'caothe'];
 const NUT_QUAY = { denlong: 'slBusy', trungthu: 'slBusy', caoboi: 'qyBusy', movang: 'qyBusy', rongbien: 'qyBusy', xuongkeo: 'qyBusy', vuontrai: 'vtBusy' };
 const BAN = { roulette: "bnBets.roulette = { n5: 100 }", baccarat: 'bnBets.baccarat = { p: 100 }', longho: 'bnBets.longho = { d: 100 }', sicbo: 'sbBets = { [Object.keys(SB)[0]]: 100 }', keno: 'knPicks = [1, 2, 3]' };
@@ -169,7 +169,7 @@ function hopBam() {
     enter: (id, repeat, key = 'Enter') => phat('keydown', { isTrusted: true, repeat, key, target: dich(id) }),
   };
 }
-const NUT_MO = { taixiu: 'tai', baucua: 'shake', xocdia: 'shake', xidach: 'deal', caothap: 'start', hainhip: 'tai', thuyen: 'sail', lieng: 'deal', baicao: 'deal', poker: 'deal', pokerdoi: 'pdChia', leothap: 'ltGo', khobau: 'kbGo', dieu: 'dvFly', caothe: 'ctMua', ruong: 'act', thantai: 'act', khongoc: 'act', thabi: 'act', vongquay: 'vqQuay', loto: 'loDo', duathu: 'dtGo', sicbo: 'sbshake', keno: 'knspin', baccarat: 'bnGo', longho: 'bnGo', roulette: 'bnGo', phom: 'pm-deal', tienlen: 'tl-deal', samloc: 'tl-deal', demla: 'tl-deal', ...Object.fromEntries(Object.keys(NUT_QUAY).map(id => [id, 'act'])) };
+const NUT_MO = { taixiu: 'tai', baucua: 'shake', xocdia: 'shake', xidach: 'deal', caothap: 'start', hainhip: 'tai', thuyen: 'sail', lieng: 'deal', maubinh: 'deal', baicao: 'deal', poker: 'deal', pokerdoi: 'pdChia', leothap: 'ltGo', khobau: 'kbGo', dieu: 'dvFly', caothe: 'ctMua', ruong: 'act', thantai: 'act', khongoc: 'act', thabi: 'act', vongquay: 'vqQuay', loto: 'loDo', duathu: 'dtGo', sicbo: 'sbshake', keno: 'knspin', baccarat: 'bnGo', longho: 'bnGo', roulette: 'bnGo', phom: 'pm-deal', tienlen: 'tl-deal', samloc: 'tl-deal', demla: 'tl-deal', ...Object.fromEntries(Object.keys(NUT_QUAY).map(id => [id, 'act'])) };
 const CUA = { ...BAN, baucua: 'bets = { bau: 100 }', xocdia: 'xdBets = { chan: 100 }', duathu: 'dtBets = { [DT[0][0]]: 100 }' };
 
 for (const calm of [false, true]) test(`chốt chung, ${calm ? 'bật' : 'tắt'} Giảm chuyển động: cú bấm thứ hai trong 350 ms không đặt thêm`, () => {

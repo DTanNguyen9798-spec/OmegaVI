@@ -490,7 +490,7 @@ Tứ quý|Empat sejenis
 Cù lũ|Full house
 Thùng|Flush
 Sảnh|Straight
-Ba lá|Tiga gambar sama
+Ba lá|Tiga sejenis
 Hai đôi|Dua pasang
 Đôi J trở lên|J atau lebih baik
 Không có bộ|Tidak ada kombinasi
@@ -2399,4 +2399,81 @@ Bằng đúng giá gói|Tepat sama dengan harga paket
 Gói này vừa đổi điều kiện. Xem lại rồi hãy đăng ký.|Ketentuan paket ini baru saja berubah. Periksa lagi sebelum mengambilnya.
 Trang đang mở là bản cũ. Tải lại trang rồi đăng ký lại.|Halaman yang terbuka sudah usang. Muat ulang, lalu ambil paketnya lagi.
 Hoa hồng chỉ là chip chơi, không đổi ra tiền.|Komisi hanya berupa chip permainan dan tidak bisa ditukar uang.
+Mậu Binh|Capsa Susun
+Chi đầu|Atas
+Chi giữa|Tengah
+Chi cuối|Bawah
+Ăn chi|Menang
+Thua|Kalah
+Mậu thầu|Kartu tinggi
+Đôi|Satu pasang
+Binh lủng: chi giữa mạnh hơn chi cuối.|Salah susun: tengah lebih kuat dari bawah.
+Binh lủng: chi đầu mạnh hơn chi giữa.|Salah susun: atas lebih kuat dari tengah.
+Đổi lại rồi mới chốt được|Tukar kartu dulu sebelum mengunci
+Xếp xong thì bấm Chốt bài|Susun kartu, lalu tekan Kunci
+Xếp gợi ý|Saran
+Chốt bài|Kunci
+Ăn # chi|Menang # susunan
+Bạn ăn # chi.|Kamu menang # susunan.
+Nhà cái ăn cả ba chi.|Bandar menang di ketiga susunan.
+Bạn và nhà cái mỗi bên # lá, xếp thành chi đầu # lá, chi giữa # lá, chi cuối # lá.|Kamu dan bandar masing-masing mendapat # kartu, disusun menjadi atas # kartu, tengah # kartu, dan bawah # kartu.
+Chạm hai lá để đổi chỗ, hoặc kéo lá này thả lên lá kia.|Ketuk dua kartu untuk menukarnya, atau seret satu kartu ke atas kartu lain.
+Chi cuối không được yếu hơn chi giữa, chi giữa không được yếu hơn chi đầu.|Susunan bawah tidak boleh lebih lemah dari tengah, dan tengah tidak boleh lebih lemah dari atas.
+Xếp sai là binh lủng: trò báo ngay và không cho chốt.|Urutan yang keliru berarti salah susun: permainan langsung memberi tahu dan tidak bisa dikunci.
+So từng chi với nhà cái, bằng nhau thì nhà cái ăn chi đó.|Tiap susunan dibandingkan dengan milik bandar; jika sama, bandar memenangkan susunan itu.
+Hệ số là số chip nhận lại, gồm cả tiền đặt, làm tròn xuống.|Pengali adalah total yang dikembalikan, termasuk taruhan, dibulatkan ke bawah.
+Không ăn chi nào thì mất tiền đặt.|Jika tidak memenangkan satu susunan pun, taruhan hilang.
+Từ nhỏ tới lớn: mậu thầu, đôi, hai đôi, ba lá, sảnh, thùng, cù lũ, tứ quý, thùng phá sảnh.|Dari rendah ke tinggi: kartu tinggi, satu pasang, dua pasang, tiga sejenis, straight, flush, full house, empat sejenis, straight flush.
+Cùng loại thì so lá từ to xuống, không so chất.|Untuk jenis yang sama, kartu dibandingkan dari yang tertinggi ke bawah; jenis kartu (♠♥♦♣) tidak dihitung.
+A # # # # là sảnh nhỏ nhất.|A # # # # adalah straight terendah.
+Không có thắng trắng.|Tidak ada menang instan.
+Nhà cái chỉ nhìn bài của nó và luôn xếp theo một luật cố định, giống hệt nút Xếp gợi ý: chấm điểm từng chi theo bảng có sẵn, lấy cách xếp có tổng điểm cao nhất.|Bandar hanya melihat kartunya sendiri dan selalu menyusun dengan satu aturan tetap, persis seperti tombol Saran: menilai tiap susunan dari tabel tetap lalu mengambil susunan dengan total tertinggi.
+Đo bằng máy: xếp theo gợi ý thu về khoảng #%, xếp giỏi nhất khoảng #% tổng đặt.|Diukur komputer: mengikuti saran mengembalikan sekitar #%, permainan terbaik sekitar #% dari total taruhan.
+Sâm Lốc|Sam Loc
+SÂM LỐC|SAM LOC
+SÂM!|SAM!
+Mười lá|Sepuluh kartu
+Mỗi nhà # lá.|Tiap pemain mendapat # kartu.
+Không xét chất: cùng bậc thì không chặn được nhau.|Jenis kartu tidak dihitung: kartu dengan peringkat sama tidak bisa saling mengalahkan.
+Bộ: rác, đôi, ba, tứ quý, sảnh từ # lá (không chứa #).|Kombinasi: tunggal, pasangan, tripel, empat sejenis, urutan # kartu atau lebih (tanpa #).
+Không có đôi thông.|Tidak ada pasangan berurutan.
+Chặn bằng bộ cùng loại, cùng số lá, bậc cao hơn.|Kalahkan dengan jenis dan jumlah kartu yang sama, tetapi peringkat lebih tinggi.
+Người đi trước rút ngẫu nhiên mỗi ván.|Pemain pertama diundi tiap ronde.
+Chặt heo: tứ quý chặt # heo hoặc đôi heo.|Menebas dua: empat sejenis menebas # dua atau sepasang dua.
+Chặt chỉ giành lượt, không phạt thêm chip.|Tebasan hanya merebut giliran; tidak ada denda chip tambahan.
+Được về bằng heo, không phạt thối.|Kamu boleh habis dengan kartu dua tanpa denda.
+Tới trắng, thắng ngay: tứ quý heo, sảnh mười lá liền nhau, năm đôi.|Menang langsung: empat kartu dua, urutan berisi kesepuluh kartu, lima pasang.
+Về nhất nhận x# mức đặt, tính cả vốn.|Juara pertama mendapat x# taruhan, sudah termasuk modal.
+Thua thì mỗi lá bạn đã ra được hoàn #/# mức đặt.|Jika kalah, tiap kartu yang sudah kamu mainkan mengembalikan #/# taruhan.
+Báo Sâm: trước lá đầu, bạn được hỏi trước, sau đó từng máy chỉ nhìn bài của mình mà quyết.|Menyatakan Sam: sebelum kartu pertama kamu ditanya lebih dulu, lalu tiap bot memutuskan hanya dengan melihat kartunya sendiri.
+Người báo đi trước và phải ra hết bài mà không bị ai chặn.|Penyata Sam jalan pertama dan harus menghabiskan semua kartu tanpa sekali pun dikalahkan.
+Chặn được một lần là ván kết thúc ngay, người chặn thắng và nhận như về nhất.|Sekali dikalahkan, ronde langsung selesai; yang mengalahkan menang dan dibayar seperti juara pertama.
+Bạn báo Sâm trọn lọt thì nhận x# mức đặt.|Jika Sam-mu berhasil, kamu mendapat x# taruhan.
+Báo hỏng mất cả mức đặt, không được hoàn.|Jika gagal, seluruh taruhan hilang tanpa pengembalian.
+Đây là trò đối kháng có kỹ năng nên tỉ lệ trả về tùy cách đánh.|Ini permainan keterampilan melawan pemain lain, jadi pengembaliannya tergantung cara bermain.
+Đo bằng máy chơi thử nhiều ván:|Diukur komputer dalam banyak ronde:
+Đánh đơn giản, chặn được là chặn: khoảng #%.|Main sederhana, selalu mengalahkan jika bisa: sekitar #%.
+Đánh và báo Sâm như máy: khoảng #%.|Bermain dan menyatakan Sam seperti bot: sekitar #%.
+Người chơi giỏi nhất đo được: khoảng #%.|Pemain terkuat yang diukur: sekitar #%.
+Về nhất nhận # chip, báo Sâm trọn lọt # chip.|Juara pertama mendapat # chip, Sam yang berhasil # chip.
+Thua thì mỗi lá đã ra được hoàn # chip.|Jika kalah, tiap kartu yang sudah dimainkan mengembalikan # chip.
+Báo Sâm|Nyatakan Sam
+BÁO SÂM|SAM DINYATAKAN
+Không báo|Tidak menyatakan
+Báo Sâm: đi trước, ra hết bài mà không ai chặn được thì nhận x#, bị chặn là thua.|Nyatakan Sam: kamu jalan pertama, dan jika semua kartu habis tanpa dikalahkan kamu mendapat x#; jika dikalahkan, kamu kalah.
+Không báo thì bạn vẫn đi trước.|Jika tidak menyatakan, kamu tetap jalan pertama.
+Không báo thì @ đi trước.|Jika tidak menyatakan, @ jalan pertama.
+Xem bài rồi chọn: báo Sâm hay không?|Lihat kartumu lalu pilih: nyatakan Sam atau tidak?
+Các nhà khác xét báo Sâm…|Pemain lain sedang mempertimbangkan untuk menyatakan Sam…
+Về nhất #|Juara pertama #
+Hoàn # chip cho # lá bạn đã ra.|# chip dikembalikan untuk # kartu yang sudah kamu mainkan.
+Bạn báo Sâm|Kamu menyatakan Sam
+Bạn không báo Sâm|Kamu tidak menyatakan Sam
+Bạn báo Sâm thành công.|Sam-mu berhasil.
+@ báo Sâm|@ menyatakan Sam
+@ không báo Sâm|@ tidak menyatakan Sam
+@ báo Sâm thành công|Sam dari @ berhasil
+Bạn chặn được Sâm của @|Kamu menggagalkan Sam dari @
+@ chặn được Sâm của bạn|@ menggagalkan Sam-mu
+@ chặn được Sâm của @|@ menggagalkan Sam dari @
 `);

@@ -164,6 +164,7 @@ const CHOI = {
   // Poker Doi Bai: chia roi doi ca nam la (khong giu la nao)
   pokerdoi: Object.fromEntries([['nho', 100, /Đôi J trở lên\./], ['haidoi', 200, /Hai đôi\./], ['culu', 700, /Cù lũ\./], ['sanhrong', 80000, /Sảnh rồng\./], ['truot', 0, /Không có bộ\./]].map(([k, tra, re]) => [k, [g => { g.bam('pdChia'); g.bam('pdDoi'); }, 100, tra, re]])),
   caothe: Object.fromEntries([['vuongmien', 10000, /Ba vương miện/], ['lon', 1000, /Ba chuông vàng/], ['nho', 200, /Ba cỏ bốn lá/], ['truot', 0, /Không trúng/]].map(([kb, tra, chu]) => [kb, [g => { g.bam('ctMua'); g.bam('ctMoHet'); }, 100, tra, chu]])),
+  maubinh: Object.fromEntries([['thang', 210], ['nho', 120], ['thua', 0]].map(([k, tra]) => [k, [g => { g.bam('deal'); g.bam('mbGoi'); g.bam('mbChot'); }, 100, tra]])),
   lieng: Object.fromEntries([['thang', 760], ['thua', 0]].map(([k, tra]) => [k, [g => { g.bam('deal'); g.bam('lgTheo'); }, 200, tra]])),
   duathu: { nho: [g => { dat('dt', 'bao', 'ho')(g); g.bam('dtGo'); }, 200, 320, /Về nhất: Báo Đốm/], lon: [g => { dat('dt', 'bao', 'ho')(g); g.bam('dtGo'); }, 200, 1060, /Về nhất: Hổ Vằn/], truot: [g => { dat('dt', 'bao')(g); g.bam('dtGo'); }, 100, 0], suyt: [g => { dat('dt', 'ho')(g); g.bam('dtGo'); }, 100, 0] },
   loto: { kinhsom: [g => g.bam('loDo'), 100, 10000, /bi thứ 5!/], nho: [g => g.bam('loDo'), 100, 200, /bi thứ 50!/], hoanvon: [g => g.bam('loDo'), 100, 100, /bi thứ 55!/], truot: [g => g.bam('loDo'), 100, 0, /Chưa kinh/] },
@@ -214,6 +215,7 @@ const CHOI = {
 };
 // Suyt trung: van thua (hoac chi tra phan da trung that theo bang), khong duoc tu cong them gi
 const SUYT = {
+  maubinh: [g => { g.bam('deal'); g.bam('mbGoi'); g.bam('mbChot'); }, 100, 0, /Nhà cái ăn cả ba chi/],
   lieng: [g => { g.bam('deal'); g.bam('lgTheo'); }, 200, 0, /Máy thắng ván/],
   duathu: [g => { dat('dt', 'ho')(g); g.bam('dtGo'); }, 100, 0],
   loto: [g => g.bam('loDo'), 100, 0, /Chưa kinh/],

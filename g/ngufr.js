@@ -95,7 +95,7 @@ Chạm lá muốn giữ|Touchez les cartes à garder
 Chưa có bộ|Pas encore de combinaison
 Giữ cả năm lá|Garder les cinq
 Đổi # lá|Changer # cartes
-Đã đặt|Miser
+Đã đặt|Mise
 Chia năm lá.|Cinq cartes sont distribuées.
 Chạm để giữ, rồi đổi các lá còn lại một lần.|Touchez pour garder, puis changez le reste une fois.
 Trả theo năm lá sau khi đổi.|Payé selon les cinq cartes après le change.
@@ -490,7 +490,7 @@ Tứ quý|Carré
 Cù lũ|Full
 Thùng|Couleur
 Sảnh|Suite
-Ba lá|Trois identiques
+Ba lá|Brelan
 Hai đôi|Deux paires
 Đôi J trở lên|Valets ou mieux
 Không có bộ|Aucune main
@@ -2399,4 +2399,81 @@ Bằng đúng giá gói|Égal au prix de la formule
 Gói này vừa đổi điều kiện. Xem lại rồi hãy đăng ký.|Les conditions de cette formule viennent de changer. Vérifiez-les avant de souscrire.
 Trang đang mở là bản cũ. Tải lại trang rồi đăng ký lại.|La page ouverte n'est plus à jour. Rechargez-la, puis souscrivez à nouveau.
 Hoa hồng chỉ là chip chơi, không đổi ra tiền.|La commission n'est faite que de jetons de jeu, non échangeables contre de l'argent.
+Mậu Binh|Poker chinois
+Chi đầu|Avant
+Chi giữa|Milieu
+Chi cuối|Arrière
+Ăn chi|Gagné
+Thua|Perdu
+Mậu thầu|Carte haute
+Đôi|Paire
+Binh lủng: chi giữa mạnh hơn chi cuối.|Main invalide : le milieu bat l'arrière.
+Binh lủng: chi đầu mạnh hơn chi giữa.|Main invalide : l'avant bat le milieu.
+Đổi lại rồi mới chốt được|Échangez des cartes pour corriger avant de valider
+Xếp xong thì bấm Chốt bài|Rangez vos mains, puis touchez Valider
+Xếp gợi ý|Suggérer
+Chốt bài|Valider
+Ăn # chi|Mains gagnées : #
+Bạn ăn # chi.|Mains gagnées : #.
+Nhà cái ăn cả ba chi.|La banque gagne les trois mains.
+Bạn và nhà cái mỗi bên # lá, xếp thành chi đầu # lá, chi giữa # lá, chi cuối # lá.|Vous et la banque recevez # cartes chacun, à répartir en une main avant de # cartes, une main du milieu de # cartes et une main arrière de # cartes.
+Chạm hai lá để đổi chỗ, hoặc kéo lá này thả lên lá kia.|Touchez deux cartes pour les échanger, ou faites glisser une carte sur une autre.
+Chi cuối không được yếu hơn chi giữa, chi giữa không được yếu hơn chi đầu.|La main arrière ne doit pas être plus faible que celle du milieu, ni celle du milieu plus faible que la main avant.
+Xếp sai là binh lủng: trò báo ngay và không cho chốt.|Un mauvais ordre rend la main invalide : le jeu vous prévient aussitôt et empêche de valider.
+So từng chi với nhà cái, bằng nhau thì nhà cái ăn chi đó.|Chaque main est comparée à celle de la banque ; en cas d'égalité, la banque gagne cette main.
+Hệ số là số chip nhận lại, gồm cả tiền đặt, làm tròn xuống.|Les multiplicateurs indiquent le total rendu, mise comprise, arrondi à l'inférieur.
+Không ăn chi nào thì mất tiền đặt.|Si vous ne gagnez aucune main, vous perdez votre mise.
+Từ nhỏ tới lớn: mậu thầu, đôi, hai đôi, ba lá, sảnh, thùng, cù lũ, tứ quý, thùng phá sảnh.|Du plus faible au plus fort : carte haute, paire, deux paires, brelan, suite, couleur, full, carré, quinte flush.
+Cùng loại thì so lá từ to xuống, không so chất.|À combinaison égale, on compare les cartes de la plus haute à la plus basse ; les couleurs (♠♥♦♣) ne comptent pas.
+A # # # # là sảnh nhỏ nhất.|A # # # # est la plus petite suite.
+Không có thắng trắng.|Il n'y a pas de victoire immédiate.
+Nhà cái chỉ nhìn bài của nó và luôn xếp theo một luật cố định, giống hệt nút Xếp gợi ý: chấm điểm từng chi theo bảng có sẵn, lấy cách xếp có tổng điểm cao nhất.|La banque ne regarde que ses propres cartes et les range toujours selon une règle fixe, exactement comme le bouton Suggérer : elle note chaque main d'après un barème fixe et garde le rangement au total le plus élevé.
+Đo bằng máy: xếp theo gợi ý thu về khoảng #%, xếp giỏi nhất khoảng #% tổng đặt.|Mesuré par ordinateur : suivre la suggestion rend environ #%, et le meilleur jeu possible environ #% du total misé.
+Sâm Lốc|Sam Loc
+SÂM LỐC|SAM LOC
+SÂM!|SAM !
+Mười lá|Dix cartes
+Mỗi nhà # lá.|Chaque joueur reçoit # cartes.
+Không xét chất: cùng bậc thì không chặn được nhau.|Les couleurs ne comptent pas : une carte de même valeur ne peut pas en battre une autre.
+Bộ: rác, đôi, ba, tứ quý, sảnh từ # lá (không chứa #).|Combinaisons : carte seule, paire, brelan, carré, suite de # cartes ou plus (sans #).
+Không có đôi thông.|Il n'y a pas de paires consécutives.
+Chặn bằng bộ cùng loại, cùng số lá, bậc cao hơn.|On bat une combinaison avec une autre de même type et de même taille, mais plus haute.
+Người đi trước rút ngẫu nhiên mỗi ván.|Le premier joueur est tiré au sort à chaque tour.
+Chặt heo: tứ quý chặt # heo hoặc đôi heo.|Coupe : un carré coupe # deux ou une paire de deux.
+Chặt chỉ giành lượt, không phạt thêm chip.|La coupe ne fait que prendre la main ; aucune pénalité de jetons en plus.
+Được về bằng heo, không phạt thối.|Vous pouvez finir sur un deux sans pénalité.
+Tới trắng, thắng ngay: tứ quý heo, sảnh mười lá liền nhau, năm đôi.|Victoire immédiate : quatre deux, une suite des dix cartes, cinq paires.
+Về nhất nhận x# mức đặt, tính cả vốn.|Le premier reçoit x# la mise, mise comprise.
+Thua thì mỗi lá bạn đã ra được hoàn #/# mức đặt.|Si vous perdez, chaque carte jouée rend #/# de la mise.
+Báo Sâm: trước lá đầu, bạn được hỏi trước, sau đó từng máy chỉ nhìn bài của mình mà quyết.|Annoncer Sam : avant la première carte, on vous demande d'abord, puis chaque bot décide en ne regardant que ses propres cartes.
+Người báo đi trước và phải ra hết bài mà không bị ai chặn.|L'annonceur joue en premier et doit poser toutes ses cartes sans jamais être battu.
+Chặn được một lần là ván kết thúc ngay, người chặn thắng và nhận như về nhất.|Il suffit d'être battu une fois pour que le tour s'arrête ; celui qui bat gagne et est payé comme premier.
+Bạn báo Sâm trọn lọt thì nhận x# mức đặt.|Si votre Sam réussit, vous recevez x# la mise.
+Báo hỏng mất cả mức đặt, không được hoàn.|S'il échoue, vous perdez toute la mise, sans aucun retour.
+Đây là trò đối kháng có kỹ năng nên tỉ lệ trả về tùy cách đánh.|C'est un jeu d'adresse contre des adversaires, le retour dépend donc de votre façon de jouer.
+Đo bằng máy chơi thử nhiều ván:|Mesuré par ordinateur sur de nombreux tours :
+Đánh đơn giản, chặn được là chặn: khoảng #%.|Jeu simple, en battant dès que possible : environ #%.
+Đánh và báo Sâm như máy: khoảng #%.|En jouant et en annonçant Sam comme les bots : environ #%.
+Người chơi giỏi nhất đo được: khoảng #%.|Le joueur le plus fort mesuré : environ #%.
+Về nhất nhận # chip, báo Sâm trọn lọt # chip.|Le premier reçoit # jetons, un Sam réussi # jetons.
+Thua thì mỗi lá đã ra được hoàn # chip.|Si vous perdez, chaque carte jouée rend # jetons.
+Báo Sâm|Annoncer Sam
+BÁO SÂM|SAM ANNONCÉ
+Không báo|Ne pas annoncer
+Báo Sâm: đi trước, ra hết bài mà không ai chặn được thì nhận x#, bị chặn là thua.|Annoncer Sam : jouez en premier et, si vous posez toutes vos cartes sans être battu, vous recevez x# ; si vous êtes battu, vous perdez.
+Không báo thì bạn vẫn đi trước.|Sans annonce, vous jouez quand même en premier.
+Không báo thì @ đi trước.|Sans annonce, @ joue en premier.
+Xem bài rồi chọn: báo Sâm hay không?|Regardez vos cartes, puis choisissez : annoncer Sam ou non ?
+Các nhà khác xét báo Sâm…|Les autres joueurs décident s'ils annoncent Sam…
+Về nhất #|Premier #
+Hoàn # chip cho # lá bạn đã ra.|# jetons rendus pour les # cartes que vous avez jouées.
+Bạn báo Sâm|Vous annoncez Sam
+Bạn không báo Sâm|Vous n'annoncez pas Sam
+Bạn báo Sâm thành công.|Votre Sam a réussi.
+@ báo Sâm|@ annonce Sam
+@ không báo Sâm|@ n'annonce pas Sam
+@ báo Sâm thành công|Le Sam de @ a réussi
+Bạn chặn được Sâm của @|Vous avez contré le Sam de @
+@ chặn được Sâm của bạn|@ a contré votre Sam
+@ chặn được Sâm của @|@ a contré le Sam de @
 `);

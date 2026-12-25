@@ -14,6 +14,11 @@ const DEV_KICHBAN = (() => {
     for (let r = 2; r < 15; r++) for (let s = 0; s < 4; s++) con.push([r, s]);
     return { bai: [...dau, ...tru(deck(), dau)], q: muon.map((c, i) => tru(con, [...dau, ...muon.slice(0, i)]).findIndex(x => khoa(x) === khoa(c))) };
   };
+  // Mau Binh: muoi ba la cua ban, muoi ba la cua nha cai
+  const mb = (me, cai) => ({ bai: bo([], me.flatMap((c, i) => [c, cai[i]])) });
+  const MB_TO = [[14, 0], [14, 3], [12, 0], [7, 0], [7, 2], [7, 1], [2, 0], [2, 1], [9, 2], [10, 2], [11, 2], [12, 2], [13, 2]], MB_NHO = [[2, 3], [3, 2], [4, 0], [3, 1], [3, 3], [5, 3], [6, 0], [8, 1], [4, 1], [4, 3], [6, 2], [8, 0], [10, 3]];
+  const MB_VUA = [[14, 2], [14, 1], [2, 0], [11, 2], [11, 0], [9, 2], [5, 3], [5, 0], [10, 2], [9, 3], [8, 1], [7, 3], [6, 2]], MB_CUOI = [[14, 0], [3, 2], [2, 2], [12, 3], [12, 0], [8, 2], [6, 0], [4, 1], [13, 2], [13, 1], [13, 0], [7, 2], [7, 1]];
+  const MB_NGANG = [[14, 1], [13, 0], [12, 2], [9, 2], [9, 3], [8, 3], [5, 1], [5, 2], [10, 3], [11, 1], [12, 0], [13, 2], [14, 3]];
   // Cao thap: moi la la rnd(13) roi rnd(4)
   const la = (...bac) => ({ q: bac.flatMap((r, i) => [r - 2, i % 4]) });
   // Giay bai 8 bo giu nguyen giua cac van nen phai tim la luc rut
@@ -46,6 +51,13 @@ const DEV_KICHBAN = (() => {
       thang: kb('Sáp Át', 'Bạn ba lá A, ba máy đều Ảnh: bấm Theo gà hay Tố đều thắng cả gà', () => ({ bai: bo([], [[14, 3], [11, 0], [11, 1], [11, 2], [14, 2], [12, 0], [12, 1], [12, 2], [14, 1], [13, 0], [13, 1], [13, 2]]) })),
       thua: kb('Máy có Sáp', 'Bạn 1 điểm, Tuyết Lan ba lá A: theo là thua', () => ({ bai: bo([], [[2, 0], [14, 3], [11, 1], [11, 2], [3, 0], [14, 2], [12, 1], [12, 2], [6, 1], [14, 1], [13, 1], [13, 2]]) })),
       suyt: kb('Suýt: 9 điểm thua Ảnh', 'Bạn 9 điểm, ba máy đều Ảnh', () => ({ bai: bo([], [[2, 0], [11, 0], [11, 1], [11, 2], [3, 0], [12, 0], [12, 1], [12, 2], [4, 1], [13, 0], [13, 1], [13, 2]]) })),
+    },
+    // Mau Binh chia xen ke tu cuoi bo: ban, nha cai. Bam Xep goi y roi Chot
+    maubinh: {
+      thang: kb('Ăn cả ba chi', 'Bấm Xếp gợi ý rồi Chốt: đôi A, cù lũ 7, thùng phá sảnh, x2,1', () => mb(MB_TO, MB_NHO)),
+      nho: kb('Ăn hai chi', 'Bấm Xếp gợi ý rồi Chốt: thua chi cuối, x1,2', () => mb(MB_VUA, MB_CUOI)),
+      thua: kb('Nhà cái ăn cả ba chi', 'Nhà cái có đôi A, cù lũ 7, thùng phá sảnh', () => mb(MB_NHO, MB_TO)),
+      suyt: kb('Suýt: bằng bài cả ba chi', 'Hai bên cùng bậc bài, bằng nhau thì nhà cái ăn', () => mb(MB_NGANG, MB_NGANG.map(([r, s]) => [r, (s + 2) % 4]))),
     },
     duathu: {
       nho: kb('Con đặt về nhất, lời ít nhất', 'Con bạn đặt có mức trả nhỏ nhất mà vẫn lời về nhất', () => dtDau(dtXep().find(k => dtTraCon(k) > Object.values(dtBets).reduce((a, b) => a + b, 0)) ?? dtXep().at(-1))),
