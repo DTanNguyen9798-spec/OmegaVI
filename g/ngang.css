@@ -205,3 +205,44 @@ html:not([lang=vi]) #dlg .qy-btns .qy-spin{font-size:21px;padding-inline:2px}
 html:not([lang=vi]) #dlg #res .row .go{flex:none;white-space:nowrap}
 html:lang(ja) #dlg.g-phom .pm-seat b{font-size:10px;letter-spacing:-.1em}
 html:lang(pap) header .me{font-size:13px;gap:5px}
+html:not([lang=vi]) .lvr .lv-tin{height:auto;min-height:1.9em;line-height:1.15;display:grid;align-content:center;padding-block:2px;white-space:normal;text-wrap:balance}
+/* Baccarat, Rồng Hổ: thanh số dư, cụm đếm cầu và dải kết quả với chữ dài */
+@media(max-width:560px){html:not([lang=vi]) .bn-thanh{font-size:11px;letter-spacing:-.02em;gap:5px;padding-inline:6px}}
+@media(min-aspect-ratio:1/1) and (max-height:619px){html:not([lang=vi]) .bn-thanh{padding-left:200px;gap:20px}}
+html:is([lang=ru],[lang=es]) .bn-chu b{font-size:.84em;letter-spacing:-.02em}
+html:not([lang=vi]) .g-baccarat .bn-xong .bn-san>.msg{padding-block:7px 10px;font-size:12px;line-height:1.2;text-wrap:balance}
+html:not([lang=vi]) .g-baccarat .bn-san>.msg .bn-ten{font-size:max(17px,3vh);letter-spacing:.03em}
+@media(max-aspect-ratio:1/1){
+.g-longho .bn-xong .bn-san:has(>.msg small) .bn-tay{translate:0 -20px}
+html:not([lang=vi]) :is(.g-baccarat,.g-longho) .bn-xong .bn-tay{translate:0 -16px}
+html:not([lang=vi]) .g-longho .bn-xong .bn-san>.msg{font-size:13.5px;line-height:1.2;text-wrap:balance}
+html:not([lang=vi]) .g-longho .bn-xong .bn-san:has(>.msg small) .bn-tay{translate:0 -46px}
+}
+/* Sâm Lốc, Tiến Lên: bốn nút, bảng xếp hạng cuối ván, nhãn giữa bàn */
+html:not([lang=vi]) #dlg.g-tienlen .tl-acts{grid-template-columns:repeat(4,minmax(0,1fr))}
+html:not([lang=vi]) #dlg.g-tienlen .tl-acts.sm-hoi{grid-template-columns:repeat(2,minmax(0,1fr))}
+html:not([lang=vi]) #dlg.g-tienlen .tl-acts .go{white-space:normal;line-height:1.1;letter-spacing:-.02em}
+html:not([lang=vi]) .g-tienlen .tl-ket li{grid-template-columns:72px minmax(0,1fr) minmax(40px,max-content)}
+html:not([lang=vi]) .g-tienlen .tl-ket em{font-size:11px;letter-spacing:-.02em}
+@media(max-width:560px){html:not([lang=vi]) #dlg.g-tienlen .tl-acts:not(.sm-hoi) .go{font-size:12.5px;padding-inline:2px}html:not([lang=vi]) .g-tienlen .tl-tag{margin-bottom:26px}}
+html:lang(ru) .g-baccarat .bn-san>.msg .bn-ten{font-size:max(15px,2.6vh);letter-spacing:0}
+/* Bầu Cua, Xóc Đĩa, Sicbo, bảng cá: chữ dài */
+@media(max-height:500px) and (orientation:landscape){
+html:not([lang=vi]) #dlg.g-baucua #body>.chips{flex-wrap:nowrap;gap:1px}
+html:not([lang=vi]) #dlg.g-baucua #body>.chips button{width:33px;height:33px;min-width:0;flex:none;font-size:10.5px}
+html:not([lang=vi]) #dlg.g-sicbo #body>.msg{padding-right:46px;font-size:12px;line-height:1.15}
+html:not([lang=vi]) #dlg.g-tienlen #tl-msg{line-height:1.2;font-size:12.5px;margin-bottom:9px}
+}
+html:is([lang=de],[lang=nl]) #dlg#dlg.g-xocdia #body .bc button:is([data-xd=chan],[data-xd=le]) b{font-size:clamp(22px,min(7.4vw,6.4dvh),70px)}
+html:not([lang=vi]) .lu-pays figcaption{font-size:11px;overflow-wrap:anywhere}
+@media(max-height:500px) and (orientation:landscape){html:not([lang=vi]) #dlg :is(.qy-bal,.sl-bal,.vt-bal){padding-right:46px;font-size:13px}}
+/* Casino Live: cửa dài, bảng luật dài, mã ván cạnh nhãn Con */
+html:is([lang=ru],[lang=id],[lang=ja],[lang=de],[lang=nl],[lang=pap]) .lvr .lvb-bac :is(.hoanhao,.motdoi) .lvo-t{letter-spacing:-.04em;font-size:clamp(9px,calc(var(--u)*2.4),22px);line-height:1}
+html:is([lang=es],[lang=pt],[lang=pap]) .lvr .lvb-bac :is(.con,.cai) .lvo-t{letter-spacing:-.04em}
+html:not([lang=vi]) .lvr .lv-luat p{box-sizing:border-box}
+.lvr .lv-luat p{max-height:calc(100dvh - 54px);overflow:auto}
+@media(max-width:560px){html:not([lang=vi]) .lvr.lv-baccarat .lv-ma{font-size:9px;letter-spacing:-.05em}html:not([lang=vi]) .lvr .lv-tren h2{letter-spacing:-.03em}html:not([lang=vi]) .lvr .lv-hinh{flex:0 1 auto;min-width:0;padding:0 6px;font-size:10.5px}html:lang(pt) .lvr .lv-tren h2{font-size:15px}}
+[dir=rtl] .win{direction:ltr}
+html:not([lang=vi]) .g-tienlen .tl-felt:has(.tl-tag:not(:empty)) .tl-in small{visibility:hidden}
+@media(min-width:561px){html:lang(ja) #dlg.g-tienlen .tl-seat .tl-info b{font-size:10px;letter-spacing:-.1em}html:lang(nl) #dlg.g-khongoc #body>h2{font-size:18px;letter-spacing:-.02em}html:lang(ru) #dlg.g-sicbo.sbrong .sbh1 .sbben b{letter-spacing:-.02em;font-size:clamp(26px,2.7vw,54px)}}
+@media(max-width:560px){html:lang(pap) .lvr .lvb-bac .con .lvo-t{font-size:16px}}

@@ -2081,6 +2081,7 @@ function mauTra(s) {
   const h = /^(\d+) (\D+)$/.exec(s), c = /^(\D+) (\d+) cột × ([\d.,]+)(\.?)$/.exec(s);
   if (h && enMap.has(h[2])) return `${h[1]} × ${enMap.get(h[2])}`;
   if (c && enMap.has(c[1])) return `${enMap.get(c[1])} ${enTra(c[2] + ' cột ×') ?? c[2] + ' ×'} ${c[3]}${c[4]}`;
+  const rh = /^(Rồng|Hổ) ([AJQK])$/.exec(s); if (rh) return `${enDich(rh[1])} ${rh[2]}`;
   const n = /^(Tuyết Lan|Tám Nghĩa|Hai Thành|Cáo Lém|Bảy Phong|Út Diễm|Năm Khôi|Bạn): (.+)$/.exec(s), x = n && enTra(n[2]);
   return x ? `${enDich(n[1])}: ${x}` : null;
 }
