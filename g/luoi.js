@@ -57,12 +57,12 @@ const luDang = id => LU_DANG[id] || {};
 const LU_VUNG = {
   luoi: { ten: 'Mẻ Lưới Đầy', thu: 'ca', canh: 'Vịnh cá', trum: 'Rồng biển xuất hiện!', nuoc: '#0b4a86', song: .32, nhuom: '#2a9ac830', kinh: ['#d8f4ff', '#2ab0ff', 13, 'giot'] },
   // kinh: kinh nut khi bat trum [mau vet nut, mau quang, so tia, kieu nhanh], xem luKinh
-  // nhuom: lop mau phu nhe len nen, toi: hai mau toi dan ra mep, mang: mau vet nang, dai: khoang cao ca duoc boi, no: kieu no rieng, luoi: mau luoi bung
+  // nhuom: lop mau phu nhe len nen, toi: hai mau toi dan ra mep, mang: mau vet nang, no: kieu no rieng, luoi: mau luoi bung
   longcung: { ten: 'Long Cung', thu: 'longcung', canh: 'Sân Long Cung', trum: 'Rùa rồng thức giấc!', nuoc: '#02303a', song: .28, nhuom: '#0a504c50', toi: ['#02202850', '#010e14e0'], mang: [120, 255, 214], no: 'xu', luoi: '#4affc8', kinh: ['#ffe9a0', '#10c890', 12, 'ngoc'],
     loai: [['cavang', 'Cá vàng', 78], ['koi', 'Cá chép hoa', 104], ['tien', 'Cá tiên', 104], ['haima', 'Hải mã ngọc', 118], ['cua', 'Cua giáp', 132], ['ocanh', 'Ốc anh vũ', 156], ['bachtuoc', 'Bạch tuộc đỏ', 184], ['carong', 'Cá rồng vàng', 236], ['nghe', 'Nghê biển', 268], ['quy', 'Rùa rồng', 350]] },
   bangcuc: { ten: 'Biển Băng', thu: 'bangcuc', canh: 'Đáy biển băng', trum: 'Cá voi lưng gù ngoi lên!', nuoc: '#24465a', song: .27, nhuom: '#ffffff18', toi: ['#1c405800', '#0a2038c8'], mang: [225, 246, 255], no: 'bot', luoi: '#ff9a3a', kinh: ['#ffffff', '#a8eaff', 18, 'bang'],
     loai: [['tuyet', 'Cá tuyết con', 70], ['krill', 'Tôm hồng', 82], ['cobang', 'Cá cờ băng', 104], ['canhcut', 'Chim cánh cụt', 118], ['haicau', 'Hải cẩu đốm', 160], ['cuatuyet', 'Cua tuyết', 158], ['kylanbien', 'Kỳ lân biển', 196], ['voitrang', 'Cá voi trắng', 240], ['satthu', 'Cá voi sát thủ', 292], ['lunggu', 'Cá voi lưng gù', 350]] },
-  mientay: { ten: 'Sông Nước Miền Tây', thu: 'mientay', canh: 'Khúc sông miền Tây', trum: 'Cá sấu chúa nổi lên!', nuoc: '#0a5aa8', song: .3, nhuom: '#fff2c010', toi: ['#04142a70', '#020a16f0'], mang: [210, 240, 255], dai: [.25, .7], no: 'lua', luoi: '#38c8ff',
+  mientay: { ten: 'Sông Nước Miền Tây', thu: 'mientay', canh: 'Khúc sông miền Tây', trum: 'Cá sấu chúa nổi lên!', nuoc: '#0a5aa8', song: .3, nhuom: '#fff2c010', toi: ['#04142a70', '#020a16f0'], mang: [210, 240, 255], no: 'lua', luoi: '#38c8ff',
     loai: [['ocbuou', 'Ốc bươu', 104], ['ech', 'Ếch đồng', 122], ['tomcang', 'Tôm càng xanh', 128], ['cuadong', 'Cua đồng', 138], ['caloc', 'Cá lóc', 150], ['raica', 'Rái cá', 158], ['trau', 'Trâu nước', 178], ['ran', 'Rắn hổ mây', 194], ['baba', 'Ba ba núi', 220], ['casau', 'Cá sấu chúa', 330]] },
   vucsau: { ten: 'Vực Sâu', thu: 'vucsau', canh: 'Hội đèn dưới vực', trum: 'Thủy quái vực sâu trỗi dậy!', nuoc: '#0c0e44', song: .3, nhuom: '#4a2aff28', toi: ['#08083000', '#030318d8'], mang: [170, 120, 255], no: 'vang', luoi: '#c86aff', dom: '#d88aff', kinh: ['#e8c8ff', '#8a2aff', 11, 'set'],
     loai: [['denlong', 'Cá đèn lồng', 74], ['dailua', 'Cá dải lụa', 94], ['mamlua', 'Cá mâm lửa', 106], ['suaden', 'Sứa đèn', 116], ['canden', 'Cá cần câu', 146], ['ruapha', 'Rùa pha lê', 160], ['muclua', 'Mực lửa', 206], ['kiemvang', 'Cá kiếm vàng', 300], ['taungam', 'Tàu ngầm vàng', 270], ['thuyquai', 'Thủy quái', 380]] },
@@ -465,15 +465,14 @@ function luBez(p, u) {
 // Vi tri (px) cua ca tai tham so u: duong cong Bezier cong them luon song (ca boi doc thi luon ngang)
 function luPos(f, u) {
   if (f.doi) return luDoiPos(f.doi, u);
-  const [x, y] = luBez(f.p, u), song = Math.sin(u * f.waves + f.ph) * f.amp * lu.s;
+  const [x, y] = luBez(f.p, u), song = Math.sin(u * f.waves + (f.pd ?? f.ph)) * f.amp * lu.s; // pd: pha chung cua ca dan
   return f.doc ? [x * lu.W + song, y * lu.H] : [x * lu.W, y * lu.H + song];
 }
 // Huong boi: 0 trai sang phai, 1 phai sang trai, 2 tren xuong, 3 duoi len. Diem vao, ra o hai canh doi nhau, khoang 4/10 so duong di cheo
-function luPath(f, dir, y0) {
-  const doc = dir > 1, margin = .02 + f.sp.len * lu.s / (doc ? lu.H : lu.W) * .68; // than rong keo sau dau nen chi can tinh dau
-  const D = !doc && LU_VUNG[luVg].dai, y = () => D ? rand(...D) : doc ? rand(.08, .92) : rand(.07, .84), giua = () => D ? rand(D[0] - .04, D[1] + .04) : rand(-.04, .96);
-  let c0 = y0 ?? y(), c1 = giua(), c2 = giua(), c3 = y();
-  if (!D && y0 === undefined && Math.random() < .4) { const len = Math.random() < .5; c0 = len ? rand(.04, .3) : rand(.64, .9); c3 = len ? rand(.64, .92) : rand(.06, .3); c1 = c0 + (c3 - c0) * .33 + rand(-.1, .1); c2 = c0 + (c3 - c0) * .67 + rand(-.1, .1); }
+function luPath(f, dir) {
+  const doc = dir > 1, margin = .02 + f.sp.len * lu.s / (doc ? lu.H : lu.W) * .68, day = doc ? .94 : .9; // than rong keo sau dau nen chi can tinh dau
+  // nua so duong giu nguyen tang nuoc, nua kia cat cheo sang tang khac: rai deu tu mat nuoc toi day, khong duong nao bi keo ve giua
+  const c0 = rand(.06, day), c3 = Math.random() < .5 ? luClamp(c0 + rand(-.18, .18), .06, day) : rand(.06, day), c1 = c0 + (c3 - c0) * .33 + rand(-.09, .09), c2 = c0 + (c3 - c0) * .67 + rand(-.09, .09);
   const t = [-margin, rand(.2, .42), rand(.58, .8), 1 + margin].map(v => dir % 2 ? 1 - v : v), c = [c0, c1, c2, c3];
   f.doc = doc; f.p = t.flatMap((v, i) => doc ? [c[i], v] : [v, c[i]]);
   let L = 0, q = [f.p[0] * lu.W, f.p[1] * lu.H];
@@ -485,20 +484,61 @@ function luHuong(sp) {
   const d = luDang(sp.id), doc = !d.trum && !d.dung && Math.random() < luClamp(lu.H / (lu.W + lu.H), .35, .65);
   return (doc ? 2 : 0) + (Math.random() < .5 ? 1 : 0);
 }
-function luSpawn(sp, u = 0) {
-  const dir = luHuong(sp), n = sp.n > 1 ? sp.n - (Math.random() * (sp.n > 4 ? 3 : 2) | 0) : 1;
-  let base = null;
-  const cho = lu.fish.filter(f => f.tre > 0).length; // con da bat dang cho no khong chiem cho cua ca moi
-  for (let i = 0; i < n && lu.fish.length - cho < lu.cap + 1; i++) {
-    const f = { sp, u: u - i * sp.len * .72 * lu.s / (dir > 1 ? lu.H : lu.W), ph: rand(0, 6), t: rand(0, 9), hit: 0, dead: 0, waves: rand(3, 6), amp: luDang(sp.id).trum ? 20 : rand(4, 14), x: -999, y: -999, a: 0, pha: rand(0, 1), nhip: rand(.9, 1.12), cho: luDang(sp.id).trum ? null : rand(1, 7) };
-    if (base) { const lech = (i % 2 ? 1 : -1) * Math.ceil(i / 2) * .011; f.p = base.p.map((v, j) => j % 2 === (base.doc ? 0 : 1) ? v + lech : v); f.doc = base.doc; f.L = base.L; f.waves = base.waves; f.amp = base.amp; } // dan noi duoi nhau
-    else { luPath(f, dir); base = f; }
+// Khung than ca (px): rong, cao
+const luThan = sp => { const m = LU_ANH[sp.id] || [0, 0, 0, 0, 100, 60], k = sp.len * lu.s / 100; return [m[4] * k, m[5] * k]; };
+// Mot dan: hai hang so le, moi con cach con truoc du mot than de nhin ra tung con. Con to thi dan it con
+function luDan(sp, u, n) {
+  const dir = luHuong(sp), trum = luDang(sp.id).trum, [w, h] = luThan(sp), dan = [];
+  const pd = rand(0, 6), t = rand(0, 9), cho = trum ? null : rand(1, 7), waves = rand(3, 6), amp = trum ? 20 : rand(4, 14);
+  const dau = { sp }; luPath(dau, dir);
+  for (let i = 0; i < n; i++) {
+    const f = { sp, u, ph: rand(0, 6), pd, t, hit: 0, dead: 0, waves, amp, x: -999, y: -999, a: 0, pha: rand(0, 1), nhip: rand(.9, 1.12), cho, doc: dau.doc, L: dau.L };
+    const lech = n > 1 ? (i % 2 ? .5 : -.5) * h * 1.08 / (dau.doc ? lu.W : lu.H) : 0;
+    f.p = dau.p.map((v, j) => j % 2 === (dau.doc ? 0 : 1) ? v + lech : v);
     f.rate = sp.spd * lu.s * (still() ? .8 : 1) / f.L;
-    luPlace(f);
-    lu.fish.push(f);
+    luPlace(f); dan.push(f); u -= w * .58 / f.dai;
   }
-  lu.fish.sort((a, b) => b.sp.len - a.sp.len); // ca to nam phia sau
+  return dan;
 }
+// Cho cua ca o vai giay toi: [x, y, cos, sin, nua rong, nua cao]; ngoai man thi null
+const LU_TOI = [0, 1.2, 2.5, 4, 6, 8];
+function luToi(f) {
+  const [w, h] = luThan(f.sp), dung = luDang(f.sp.id).dung;
+  return LU_TOI.map(g => {
+    const u = f.u + g * LU_NHANH * f.rate * f.L / (f.doi ? f.L : f.dai || f.L), [x, y] = luPos(f, u);
+    if (u > 1.2 || x < -w * .3 || x > lu.W + w * .3 || y < -h * .3 || y > lu.H + h * .3) return null;
+    const [x1, y1] = luPos(f, u + .01), a = dung ? 0 : Math.atan2(y1 - y, x1 - x); return [x, y, Math.cos(a), Math.sin(a), w * .46, h * .42];
+  });
+}
+// Khoang cach hai con so voi tong hai than: duoi 1 la che nhau
+function luHo(a, b) {
+  const x = b[0] - a[0], y = b[1] - a[1], xa = 2 * (Math.max(a[4], a[5]) + Math.max(b[4], b[5])), d2 = x * x + y * y || 1;
+  if (d2 > xa * xa) return 2; // xa han thi khoi tinh
+  const r = q => { const u = (x * q[2] + y * q[3]) * q[4], v = (y * q[2] - x * q[3]) * q[5]; return Math.sqrt(u * u + v * v); };
+  return d2 / (r(a) + r(b));
+}
+// Tha mot dan: thu vai duong boi, lay duong it che ca khac nhat trong 8 giay toi. thoang: chat qua thi thoi, tra ve false
+function luSpawn(sp, u = 0, thoang = false) {
+  const [w, h] = luThan(sp), cho = lu.fish.filter(f => f.tre > 0).length; // con da bat dang cho no khong chiem cho cua ca moi
+  const n = Math.min(sp.n > 1 ? sp.n - (Math.random() * (sp.n > 4 ? 3 : 2) | 0) : 1, Math.max(1, Math.round(lu.W * lu.H * .1 / (w * h))), lu.cap + 1 - lu.fish.length + cho);
+  if (n < 1) return false;
+  // con nho luot qua truoc con khong lo thi van ro hinh nen tinh nhe hon
+  const co = lu.fish.filter(f => !f.dead).map(luToi); let tot = null, it = 1e9;
+  for (let k = thoang && !lu.filling ? 7 : 14; k--;) { // dang choi thi thu it hon moi lan cho nhe, chua duoc thi lan sau thu tiep
+    const dan = luDan(sp, typeof u === 'function' ? u() : u, n), moi = dan.map(luToi); let diem = 0, so = 0;
+    moi.forEach((m, i) => m.forEach((a, g) => {
+      if (!a) return;
+      so++;
+      for (const q of co) if (q[g]) { const v = luHo(a, q[g]); if (v < 1) diem += (1 - v) * (q[g][4] > a[4] * 2.2 ? .7 : 2); if (v < 2) diem += (2 - v) * .02; }
+      for (let j = 0; j < i; j++) if (moi[j][g]) { const v = luHo(a, moi[j][g]); if (v < .8) diem += .8 - v; }
+    }));
+    diem /= so || 1; if (diem < it) { it = diem; tot = dan; }
+  }
+  if (thoang && it > LU_CHAT) return false;
+  lu.fish.push(...tot); lu.fish.sort((a, b) => b.sp.len - a.sp.len); // ca to nam phia sau
+  return true;
+}
+const LU_CHAT = .25, LU_LAP = 130; // muc che nhau con chiu duoc khi tha them ca; so lan thu lap day be luc moi mo (phan dau rai khap be, phan sau la cac dan sap boi vao)
 // Huong lay theo day cung dai bang than nen doi huong em; hieu huong nua truoc va nua sau cho do cong than
 function luPlace(f) {
   const s = lu.s, k = f.sp.len * s / 100, h = 45 * k / f.L, a = luPos(f, f.u), b = luPos(f, f.u + h), z = luPos(f, f.u - h);
@@ -522,15 +562,15 @@ function luDoiPos(d, u) {
 function luDoi(kieu) {
   const { W, H, s } = lu, nho = lu.loai.filter(f => f.wt && f.m <= 8), lay = () => nho[Math.random() * nho.length | 0];
   const n = luTiet() > 1 ? 7 : W * H < 250000 ? 9 : 12, sp = lay(), sp2 = kieu === 'hang' ? lay() : sp; // muc Nhe: it con hon
-  const gx = Math.max(sp.len, sp2.len) * s, huong = Math.random() < .5 ? 1 : -1, m = gx * .7 + 8;
+  const gx = Math.max(luThan(sp)[0], luThan(sp2)[0]), huong = Math.random() < .5 ? 1 : -1, m = gx * .7 + 8;
   const doc = H > W && Math.random() < .5 && !luDang(sp.id).dung && !luDang(sp2.id).dung, A = doc ? H : W, B = doc ? W : H;
-  const r = luClamp(n * gx * .8 / 6.2832, 60 * s, B * .28), hai = Math.ceil(n / 2), canh = Math.ceil((n - 1) / 2), ds = [];
+  const r = luClamp(n * gx * .85 / 6.2832, 60 * s, B * .34), hai = Math.ceil(n / 2), canh = Math.ceil((n - 1) / 2), ds = [];
   for (let i = 0; i < n; i++) {
     const d = { huong, m, b: 0, y: doc ? .5 : .42, oy: 0, doc };
     if (kieu === 'vong') Object.assign(d, { r, b: r, a: i * 6.2832 / n, xoay: still() ? 0 : 3.77 });
-    else if (kieu === 'chuv') { const k = Math.ceil(i / 2); d.b = k * gx * .7; d.oy = (i % 2 ? 1 : -1) * k * Math.min(gx * .55, B * .3 / canh); }
+    else if (kieu === 'chuv') { const k = Math.ceil(i / 2); d.b = k * gx * .8; d.oy = (i % 2 ? 1 : -1) * k * Math.min(gx * .55, B * .3 / canh); }
     else if (kieu === 'hang') { const duoi = i >= hai; d.b = i % hai * gx * 1.1; d.y = duoi ? .6 : .24; if (duoi) d.huong = -huong; }
-    else { d.b = i * gx * .85; d.uon = .2; }
+    else { d.b = i * gx * .95; d.uon = .2; }
     ds.push({ sp: i < hai ? sp : sp2, doi: d });
   }
   const D = kieu === 'vong' ? 2 * r : Math.max(...ds.map(x => x.doi.b)), L = A + D + 2 * m, toc = 62 * s * (still() ? .8 : 1);
@@ -563,12 +603,13 @@ function luStock(dt) {
     lu.bossIn = rand(30, 48); luSpawn(lu.loai[lu.loai.length - 1]); lu.note = { t: 2.8, s: LU_VUNG[luVg].trum }; luSfx('push');
   }
   const doi = luDoiHen(dt, live); // dang bao thi ngung tha ca; dang co doi thi tha thua hon cho ro hinh
+  if ((lu.tha = (lu.tha || 0) - dt) > 0) return; // vua thu ma chat: doi chut cho ca boi ra
   if (doi === 1 || live.length >= (doi ? lu.cap * .8 | 0 : lu.cap)) return;
   const day = Math.max(1, lu.cap / 22); // man dong hon thi tran moi loai tang theo, ca lon (x45 tro len) giu nguyen
   const ok = lu.loai.filter(s => s.wt && live.filter(f => f.sp === s).length < (s.m >= 45 ? s.max : Math.ceil(s.max * day)));
   let r = rand(0, ok.reduce((a, s) => a + s.wt, 0));
   const sp = ok.find(s => (r -= s.wt) <= 0) || ok[0];
-  if (sp) luSpawn(sp, lu.filling ? rand(.12, .8) : 0);
+  if (sp && !luSpawn(sp, lu.filling ? () => rand(...(lu.dau || [.08, 1])) : 0, true) && !lu.filling) lu.tha = .1;
 }
 // Cac hinh tron / elip de va cham
 const LU_VONG = [[83, -45, 32], [33, -14, 18], [17, 27, 22], [-14, 32, 17], [-46, -5, 17], [-80, 6, 19], [-121, 25, 15], [-146, 1, 12], [17, 63, 17], [-83, 41, 14]];
@@ -824,13 +865,13 @@ function luStep(dt0) {
   luMayBuoc(dt);
   for (const f of lu.fish) {
     f.t += dt * (f.hit > 0 ? 3 : 1); f.hit -= dt;
-    // luc nhanh luc cham nhu ca that, con nho thinh thoang lao vut; bi trung dan thi khung lai roi vot di
+    // luc nhanh luc cham nhu ca that (ca dan cung nhip cho khoi don vao nhau), con nho thinh thoang lao vut; bi trung dan thi khung lai roi vot di
     if (f.cho != null) {
       f.lao = Math.max(0, (f.lao || 0) - dt);
       if (f.hit > 0) f.lao = .9;
-      else if ((f.cho -= dt) <= 0) { f.cho = rand(4, 11); if (f.sp.len < 200) f.lao = rand(.7, 1.3); }
+      else if ((f.cho -= dt) <= 0) { f.cho = 4 + 7 * Math.abs(Math.sin((f.pd ?? f.ph) * 91 + (f.lan = (f.lan || 0) + 1) * 2.7)); if (f.sp.len < 200) f.lao = rand(.7, 1.3); }
     }
-    const da = f.doi ? 1 : f.hit > 0 ? .3 : (1 + .28 * Math.sin(f.t * .8 + f.ph)) * (f.lao > 0 ? 2.1 : 1);
+    const da = f.doi ? 1 : f.hit > 0 ? .3 : (1 + .28 * Math.sin(f.t * .8 + (f.pd ?? f.ph))) * (f.lao > 0 ? 2.1 : 1);
     if (!f.dead && !luDang(f.sp.id).trum) { // hut: ca don ve tam, het thi tra ve duong boi
       const h = lu.hut;
       if (h) { const k = Math.min(1, dt0 * 1.6), goc = f.ph * 7; f.kx = (f.kx || 0) + (h.x + Math.cos(goc) * 170 * s - f.x) * k; f.ky = (f.ky || 0) + (h.y + Math.sin(goc) * 105 * s - f.y) * k; }
@@ -1954,7 +1995,7 @@ function luFrame(t) {
   const dt = Math.min(.05, Math.max(0, (t - lu.prev) / 1000)); lu.prev = t;
   luSize();
   if (!lu.W) return;
-  if (lu.filling) { for (let i = 0; i < 40 && lu.fish.length < lu.cap; i++) luStock(0); lu.filling = false; }
+  if (lu.filling) { for (let i = 0; i < LU_LAP && lu.fish.length < lu.cap; i++) { lu.dau = i < LU_LAP * .6 ? [.08, 1] : [-.5, .05]; luStock(0); } lu.filling = false; }
   luStep(dt); luDraw(); luHoiVe();
   const g = luTieuBuoc(t); if (g !== undefined) $('lu-giay').textContent = fmt(g);
 }
