@@ -51,11 +51,11 @@ dialog.g-maubinh{width:min(94vw,560px);padding:12px 10px;border:2px solid #c99a4
 .g-maubinh .rule{margin:4px 0;font-size:13px}
 @media(max-height:500px) and (orientation:landscape) and (min-width:600px){
   dialog.g-maubinh{width:min(96vw,800px);padding:6px 10px}
-  #dlg.g-maubinh #body{display:grid;grid-template-columns:min(46%,calc(70dvh + 60px)) minmax(0,1fr);grid-auto-rows:min-content;column-gap:12px;align-content:start}
+  #dlg.g-maubinh #body{display:grid;grid-template-columns:min(52%,calc(70dvh + 90px)) minmax(0,1fr);grid-auto-rows:min-content;column-gap:12px;align-content:start}
   #dlg.g-maubinh #body>*{grid-column:2;min-width:0}
   #dlg.g-maubinh #body>.mb-trai{grid-column:1;grid-row:1/span 8;align-self:start}
   .g-maubinh .mb-ban{max-width:none;margin:46px 2px 2px;padding:3px 6px;gap:0;border-width:3px}
-  .g-maubinh .mb-hang{padding:1px 4px;row-gap:1px}
+  .g-maubinh .mb-hang{padding:1px 4px;row-gap:1px;grid-template-columns:minmax(0,1fr) 22%} /* la cua minh rong tu 40px */
   .g-maubinh .mb-ten{line-height:15px;font-size:12px}
   .g-maubinh h2{font-size:21px;margin:0 40px 2px}
   .g-maubinh #body>p{margin:2px 0}

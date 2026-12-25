@@ -1,7 +1,7 @@
 /* Leo Thap: troi dem, tuong thap xep da, moi o la mot khoi da co cua (hinh: assets/generated/nguon/catleo.py) */
 dialog.g-leothap{background:linear-gradient(#0d083066,#0d0830c0 40%,#0b0618 75%),url(../assets/generated/leothap/lop/nen.webp) top/100% auto no-repeat #0b0618}
 .g-leothap #body{user-select:none}
-.g-leothap .lt-thap{position:relative;isolation:isolate;display:grid;gap:3px;--h:clamp(30px,5.1dvh,40px);--x:70px;--le:0px;margin:4px 0;padding-top:12px}
+.g-leothap .lt-thap{position:relative;isolation:isolate;display:grid;gap:3px;--h:clamp(40px,5.1dvh,44px);--x:70px;--le:0px;margin:4px 0;padding-top:12px}
 .g-leothap .lt-thap:before{content:'';position:absolute;z-index:-1;inset:12px 0 0 calc(var(--x) + var(--le));border-radius:4px 4px 10px 10px;background:linear-gradient(90deg,#0009,#0000 12%,#ffc06a1c 40%,#0000 80%,#000a),linear-gradient(#0005,#0005),url(../assets/generated/leothap/lop/tuong.webp) center/cover;box-shadow:0 0 0 1px #1a0d06,0 10px 18px #000b}
 .g-leothap .lt-dinh{position:absolute;z-index:-1;top:0;left:calc(var(--x) + var(--le) - 4px);right:-4px;height:16px;border-radius:3px;background:url(../assets/generated/leothap/lop/da.webp) 0 0/34px 20px round;filter:brightness(.85);-webkit-mask:linear-gradient(#000 0 0) 0 100%/100% 6px no-repeat,linear-gradient(90deg,#0000 18%,#000 0 82%,#0000 0) 0 0/34px 100% round;mask:linear-gradient(#000 0 0) 0 100%/100% 6px no-repeat,linear-gradient(90deg,#0000 18%,#000 0 82%,#0000 0) 0 0/34px 100% round}
 .g-leothap .lt-tang{display:grid;grid-template-columns:64px minmax(0,1fr);gap:6px;align-items:center}
@@ -41,7 +41,7 @@ dialog.g-leothap{background:linear-gradient(#0d083066,#0d0830c0 40%,#0b0618 75%)
   #dlg.g-leothap #body>*{grid-column:2;min-width:0}
   #dlg.g-leothap #body>h2{font-size:21px;margin:4px 38px}
   #dlg.g-leothap #body>h2+p{margin:0}
-  #dlg.g-leothap #body>.lt-thap{grid-column:1;grid-row:1/4;align-self:start;margin:0;--h:clamp(26px,calc((100dvh - 64px)/9),50px)}
+  #dlg.g-leothap #body>.lt-thap{grid-column:1;grid-row:1/4;align-self:start;margin:0;--h:clamp(40px,calc((100dvh - 64px)/9),50px)}
 }
 @media(orientation:landscape) and (min-width:600px){
   dialog.g-leothap{margin-inline:auto}
@@ -49,4 +49,13 @@ dialog.g-leothap{background:linear-gradient(#0d083066,#0d0830c0 40%,#0b0618 75%)
   #dlg.g-leothap .lt-thap{--x:66px}
   #dlg.g-leothap .lt-tang{grid-template-columns:60px minmax(0,1fr)}
   #dlg.g-leothap .lt-tang.dang>b{font-size:13px}
+}
+/* Dien thoai ngang: 8 tang cao 40px phai nam tron man, nen xep sat nhau, bo dinh thap, chan thap ep mong */
+@media(orientation:landscape) and (min-width:600px) and (max-height:430px){
+  dialog.g-leothap{padding-block:4px;max-height:100dvh}
+  #dlg.g-leothap #body>.lt-thap{gap:1px;padding-top:0}
+  #dlg.g-leothap .lt-dinh{display:none}
+  #dlg.g-leothap .lt-thap:before{top:0}
+  #dlg.g-leothap .lt-chan{height:22px;border-width:4px;border-image-width:4px}
+  #dlg.g-leothap .lt-chan .lt-nguoi{width:28px;height:28px;margin:-8px 0 -4px}
 }

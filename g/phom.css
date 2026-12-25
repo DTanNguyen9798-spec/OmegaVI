@@ -137,9 +137,10 @@ dialog.g-phom .pm-felt{position:relative;isolation:isolate;margin:6px 0 10px;pad
   .g-phom .pm-mid .pc{width:40px;margin-bottom:6px}
   .g-phom .pm-last i{width:40px;height:56px}
   .g-phom .pm-hello{margin:4px 8px;padding:14px 4px}
-  /* la tren tay chi rong 30px: nhan AN xuong day la de khong che so */
+  /* mot hang thi moi la chi rong 30px: xep hai hang 5 la cho de cham */
+  .g-phom .pm-hand{display:grid;grid-template-columns:repeat(5,clamp(44px,calc(100dvh - 330px),50px));justify-content:center;gap:5px 8px;min-height:0;padding:6px 0 3px}
+  .g-phom .pm-card{width:100%}
   .g-phom .pm-card.meld:before{margin:0 5px 2px;height:3px}
-  .g-phom .pm-card.ate:after{place-self:end center;margin:0 0 -8px}
   /* het van: bai con lai xep chong, bang diem hai cot */
   .g-phom .pm-res{display:grid;grid-template-columns:1fr 1fr;gap:3px 6px;max-width:none;margin:3px 0}
   .g-phom .pm-res li{margin:0;padding:0 8px;font-size:12px;white-space:nowrap}
