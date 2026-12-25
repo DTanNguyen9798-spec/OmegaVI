@@ -31,8 +31,10 @@ Tắt game: bấm `Ctrl + C` trong cửa sổ đó.
 **Hộp hỏi 18 tuổi:** lần đầu vào sảnh phải bấm **Tôi đã đủ 18 tuổi** mới chơi được. Đây là tự khai, không phải kiểm tuổi. Câu trả lời chỉ lưu trong trình duyệt đó, không gửi lên máy chủ; bấm nhầm thì chọn **Tôi bấm nhầm, trả lời lại**. Đổi trình duyệt hay xóa dữ liệu trình duyệt thì bị hỏi lại.
 
 Vài trò mới ở sảnh:
+- **Săn Thủy Quái:** vùng bắn cá thứ sáu, cá to và trùm ra dày hơn; đổi bậc súng là đổi mức đặt.
+- **Baccarat:** ngoài Con, Cái, Hòa còn đặt được sáu cửa phụ (đôi, Tài, Xỉu); hệ số ghi trong luật của bàn.
 - **Liêng:** chọn mức, bấm **Chia bài**, xem ba lá của mình rồi chọn **Úp**, **Theo gà** (thêm 1 mức) hoặc **Tố** (thêm 3 mức). Bài cao nhất ăn gà.
-- **Sâm Lốc:** chia xong chọn **Báo Sâm** hoặc **Không báo**, rồi đánh như Tiến Lên (không xét chất). Báo Sâm mà bị chặn một lần là thua.
+- **Sâm Lốc:** chia xong chọn **Báo Sâm** hoặc **Không báo**, rồi đánh như Tiến Lên (không xét chất). Báo Sâm mà bị chặn một lần là thua. Mức thưởng chỉnh ở quản trị, mục **Tỉ lệ trả thưởng**.
 - **Mậu Binh:** chạm hai lá để đổi chỗ hoặc kéo thả, xếp ba chi 3, 5, 5 lá từ yếu tới mạnh, rồi bấm **Chốt bài**. Bí thì bấm **Xếp gợi ý**.
 - **Vòng Quay Lộc:** chọn mức, bấm **Quay**.
 - **Lô Tô:** chọn tờ và mức, bấm mua rồi xem rút bi.
@@ -41,6 +43,10 @@ Vài trò mới ở sảnh:
 - **Leo Tháp:** chọn độ khó, bấm **Vào tháp**, chọn ô từng tầng. Bấm **Dừng, lấy** để nhận thưởng.
 - **Cào Thẻ:** bấm **Mua thẻ**, rồi cào hoặc bấm **Mở hết**.
 - **Vườn Trái Ngọt:** chọn mức, bấm **Quay**. Chạm vào vườn để xem kết quả ngay.
+
+**Casino Live** (đầu sảnh): năm bàn chung Rồng Hổ, Baccarat, Roulette, Sicbo, Xóc Đĩa. Phải đăng nhập; máy chủ giữ kết quả và chip.
+
+Cuối sảnh có **Điều khoản sử dụng** và **Chính sách riêng tư**.
 
 ## 4. Trang quản trị làm được gì
 - **Tổng quan:** số liệu chung.
