@@ -187,3 +187,7 @@ test('nhan he so: con dang khoa, con duoi con tro, con tren duong dan khi ngam b
     lu.tro = { x: a.x, y: a.y }; ra.push(ai()); lu.tro = { x: 5, y: 5 }; ra.push(ai()); lu.khoa = true; lu.muc = b; ra.push(ai()); lu.ngam = { x: 0, y: 0 }; ra.push(ai());
     lu.ngam = lu.tro = null; lu.khoa = false; lu.phim = true; luAim(a.x, a.y); ra.push(ai()); a.dead = .1; ra.push(ai()); return ra;`), [-1, 0, -1, 1, -1, 0, -1]);
 });
+test('bom khong tru duoc chip thi dung lai, khong tieu vien dang bay cua sung', () => {
+  assert.deepEqual(ban(`w.chip = 1e6; for (let i = 0; i < 3; i++) luShoot(500); const L = w.live.luoi, truoc = [w.chip, L.air, L.airN, L.shots]; lu.fish = [ca(), ca(), ca()]; lu.fish.forEach(luPlace); lu.hoi.bom = 0; stake = luBet = 10.5;
+    luBom(lu.fish[0].x, lu.fish[0].y); return JSON.stringify(truoc) === JSON.stringify([w.chip, L.air, L.airN, L.shots]);`), true);
+});

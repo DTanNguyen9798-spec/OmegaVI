@@ -750,7 +750,7 @@ function luBom(x, y) {
   if (luChip() < ds.length * luBet) { luSay(luThieu(ds.length * luBet)); return 0; }
   lu.hoi.bom = k.hoi; luSay('');
   lu.fx.push({ k: k.kieu, t: 0, song: k.kieu === 'dai' ? 1.3 : 1.1, x, y, r: (k.r || 0) * lu.s, mau: k.mau, p: ds.map(f => [f.x, f.y]) }); if (!still()) lu.rung = .4;
-  for (const f of ds) { if (luShoot(luBet)) luTieu(luBet); const win = luHit(luBet, f.sp, undefined, f); f.hit = .35; lu.nets.push({ x: f.x, y: f.y, t: -.12, r: [34, 50, 68, 86][luCap(luBet)] * lu.s, q: luCap(luBet), got: win > 0, bet: luBet }); if (win) luCatch(f, { bet: luBet }, win); }
+  for (const f of ds) { if (!luShoot(luBet)) break; luTieu(luBet); const win = luHit(luBet, f.sp, undefined, f); f.hit = .35; lu.nets.push({ x: f.x, y: f.y, t: -.12, r: [34, 50, 68, 86][luCap(luBet)] * lu.s, q: luCap(luBet), got: win > 0, bet: luBet }); if (win) luCatch(f, { bet: luBet }, win); }
   luSfx('push'); luHud(); luNut(); return ds.length;
 }
 // ----- May choi cung: chi de vui mat. Khong goi luShoot, luHit nen khong dung toi chip, me hay lich su cua nguoi choi -----
@@ -2142,7 +2142,7 @@ function luMo(id) {
   luMucNut(); $('lu-sanh').onchange = e => luDoiSanh(e.target.value);
   document.querySelectorAll('[data-doi]').forEach(b => b.onclick = () => {
     const m = v.bac ? luMoiMuc() : luSanh().muc, i = m.indexOf(luBet) + +b.dataset.doi;
-    if (v.bac) { if (m[i] != null) { luChonMuc(m[i]); luSay(`${luTenSung(luCap(m[i]))}: đạn ${fmt(m[i])} chip`); luSfx('push'); } return; }
+    if (v.bac) { if (m[i] != null) { luChonMuc(m[i]); luSay(`${luTenSung(luCap(m[i]))}: ${lu.phao ? 'mỗi viên' : 'đạn'} ${fmt(lu.phao ? luGia(m[i], lu.phao) : m[i])} chip`); luSfx('push'); } return; }
     if (m[i] != null) document.querySelector(`[data-lu="${m[i]}"]`).onclick();
   });
   $('lu-hoi').onclick = () => { luNha(); luCamNang(); };
