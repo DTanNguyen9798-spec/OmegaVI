@@ -439,6 +439,10 @@ Rút thêm|Karta
 Dừng|Keda
 Dừng (#)|Stòp (#)
 Chia bài|Parti
+Chia nhanh|Reparti lihé
+Tổng cược:|Apuesta total:
+Tổng thắng:|Ganashi total:
+Bỏ qua màn chào|Salta introdukshon
 Chia bài (#)|Parti (#)
 Chia (#)|Parti (#)
 Gần # hơn thì thắng, quá # là thua.|Esun mas serka di # ta gana, mas ku # ta pèrdè.

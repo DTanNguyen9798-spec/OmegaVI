@@ -439,6 +439,10 @@ Rút thêm|Pedir
 Dừng|Plantarse
 Dừng (#)|Parar (#)
 Chia bài|Repartir
+Chia nhanh|Reparto rápido
+Tổng cược:|Apuesta total:
+Tổng thắng:|Ganancia total:
+Bỏ qua màn chào|Saltar introducción
 Chia bài (#)|Repartir (#)
 Chia (#)|Repartir (#)
 Gần # hơn thì thắng, quá # là thua.|Gana quien se acerque más a #, pasarse de # pierde.

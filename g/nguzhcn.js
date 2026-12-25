@@ -439,6 +439,10 @@ Rút thêm|要牌
 Dừng|停牌
 Dừng (#)|停(#)
 Chia bài|发牌
+Chia nhanh|快速发牌
+Tổng cược:|总下注：
+Tổng thắng:|总赢：
+Bỏ qua màn chào|跳过开场
 Chia bài (#)|发牌(#)
 Chia (#)|发牌(#)
 Gần # hơn thì thắng, quá # là thua.|最接近 # 者胜,超过 # 则输。

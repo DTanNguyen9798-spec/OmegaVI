@@ -439,6 +439,10 @@ Rút thêm|Karte
 Dừng|Halten
 Dừng (#)|Aufhören (#)
 Chia bài|Geben
+Chia nhanh|Schnell geben
+Tổng cược:|Gesamteinsatz:
+Tổng thắng:|Gesamtgewinn:
+Bỏ qua màn chào|Intro überspringen
 Chia bài (#)|Geben (#)
 Chia (#)|Geben (#)
 Gần # hơn thì thắng, quá # là thua.|Am nächsten an # gewinnt, über # verliert.
