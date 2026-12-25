@@ -1969,6 +1969,7 @@ Hủy lệnh|取消申请
 Rút giả lập, không có tiền nào được chuyển.|模拟提现，不会转出任何钱。
 Giữ lại # chip.|将冻结 # 筹码。
 Đã gửi lệnh rút, chip đang được giữ.|提现申请已提交，筹码冻结中。
+Lệnh rút này đã gửi từ trước, không giữ thêm chip.|该提现申请此前已提交，不会再冻结筹码。
 Đã hủy, chip đã về ví.|已取消，筹码已退回钱包。
 Tổng nạp giả lập|模拟充值总额
 Bạn đã có nhân viên phụ trách riêng.|您已有专属客户经理。

@@ -48,7 +48,7 @@ function ve() {
     if (!confirm(dich(`Rút giả lập, không có tiền nào được chuyển.\nGiữ lại ${fmt(chip)} chip.`))) return;
     // Mat mang roi bam lai cung so chip: dung lai khoa cu nen khong giu chip hai lan
     const nd = `${chip}|${nh}`; if (khoaRut?.nd !== nd) khoaRut = { nd, key: crypto.randomUUID() };
-    lam(async () => { const s = await api('nr'); try { const r = await api('nr/rut', { uid: s.uid, ver: s.ver, key: khoaRut.key, chip, nh }); khoaRut = null; return r; } catch (x) { if (x.status) khoaRut = null; throw x; } }, 'Đã gửi lệnh rút, chip đang được giữ.');
+    lam(async () => { const s = await api('nr'); try { const r = await api('nr/rut', { uid: s.uid, ver: s.ver, key: khoaRut.key, chip, nh }); khoaRut = null; return r; } catch (x) { if (x.status) khoaRut = null; throw x; } }, r => r.trung ? 'Lệnh rút này đã gửi từ trước, không giữ thêm chip.' : 'Đã gửi lệnh rút, chip đang được giữ.');
   };
 }
 async function tai(het) {

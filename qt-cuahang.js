@@ -7,7 +7,7 @@ const lyDo = () => prompt('Lý do (ít nhất 3 ký tự):');
 async function tai() {
   try {
     quyen = (await api('admin/me')).quyen;
-    const d = await api2('?' + new URLSearchParams(loc)), t = d.tong, ql = lamDuoc('POST ch/hoan'), khoa = lamDuoc('POST ch/khoa');
+    const d = await api2('?' + new URLSearchParams(loc)), t = d.tong, ql = lamDuoc('POST ch/hoan'), khoa = d.khoaDuoc; // khoa va mo khoa chung mot duong, may chu noi vai nay co khoa duoc khong
     const nhom = (ten, ds) => `<h2>${ten}</h2>${bang(['Nhóm', 'Đơn', 'Đã giao', 'Đang chờ', 'Đã hoàn', 'Gộp (USD giả lập)', 'Hoàn (USD giả lập)', 'Chip giao', 'Chip thu lại'], ds.map(x => [esc(x.ten), fmt(x.don), fmt(x.giao), fmt(x.cho), fmt(x.hoan), usd(x.gop), usd(x.hoanTien), fmt(x.chip), fmt(x.thu)]), 'Chưa có đơn.')}`;
     $('trang').innerHTML = `<form id="loc" class="hang"><label>Từ <input type="date" name="tu" value="${esc(loc.tu ?? '')}"></label><label>Đến <input type="date" name="den" value="${esc(loc.den ?? '')}"></label><select name="tt"><option value="">Mọi trạng thái</option>${Object.entries(d.ttTen).map(([k, v]) => `<option value="${k}" ${loc.tt === k ? 'selected' : ''}>${esc(v)}</option>`).join('')}</select><input name="q" placeholder="Tên hoặc số đơn" value="${esc(loc.q ?? '')}"><button>Lọc</button></form>
       <div class="card so">${[['Gộp (USD giả lập)', usd(t.gop)], ['Hoàn (USD giả lập)', usd(t.hoanTien)], ['Còn lại (USD giả lập)', usd(t.gop - t.hoanTien)], ['Số đơn đã giao', fmt(t.giao)], ['Người có đơn chưa hoàn', fmt(t.nguoi)], ['Chip giao', fmt(t.chip)], ['Chip thu lại', fmt(t.thu)], ['Chip không thu được', fmt(t.thieu)]].map(([a, b]) => `<div><span>${a}</span><b>${b}</b></div>`).join('')}</div>

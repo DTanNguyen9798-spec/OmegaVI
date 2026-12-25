@@ -76,8 +76,8 @@ const pages = {
     // Xep tro nhieu nguoi choi len dau
     const list = [...GAMES].sort((a, b) => (plays[b.id] || 0) - (plays[a.id] || 0)), top = list.slice(0, 3).filter(g => plays[g.id]).map(g => g.id);
     return `<div class="head"><h2>Trò chơi</h2></div><p class="hint">Đang đề xuất ${feat.length}/8 trò${feat.length ? '' : ' (chưa chọn thì sảnh dùng danh sách mặc định)'}. Trò đề xuất hiện trên banner và mục Đề xuất ở sảnh. Số ván chỉ tính người có tài khoản.</p>${table(['Tên', 'Thể loại', 'Số ván', 'Đề xuất', 'Trạng thái', ''], list.map(g => {
-      const off = CFG.off.includes(g.id), on = feat.includes(g.id);
-      return `<tr><td><b>${g.name}</b>${top.includes(g.id) ? '<small>Nhiều người chơi</small>' : ''}</td><td>${CATS[g.cat]}</td><td>${num(plays[g.id] || 0)}</td><td>${g.ready ? `<button data-feat="${g.id}" aria-pressed="${on}" class="${on ? 'main' : ''}">${on ? '★ Đang đề xuất' : '☆ Đề xuất'}</button>` : ''}</td><td><span class="st ${g.ready && !off ? 'live' : ''}">${!g.ready ? 'Chưa làm xong' : off ? 'Tạm đóng' : 'Đang mở'}</span></td><td>${g.ready ? `<button data-game="${g.id}">${off ? 'Mở lại' : 'Tạm đóng'}</button>` : ''}</td></tr>`;
+      const off = CFG.off.includes(g.id), ngung = CFG.tuNgung?.includes(g.id), on = feat.includes(g.id);
+      return `<tr><td><b>${g.name}</b>${top.includes(g.id) ? '<small>Nhiều người chơi</small>' : ''}</td><td>${CATS[g.cat]}</td><td>${num(plays[g.id] || 0)}</td><td>${g.ready ? `<button data-feat="${g.id}" aria-pressed="${on}" class="${on ? 'main' : ''}">${on ? '★ Đang đề xuất' : '☆ Đề xuất'}</button>` : ''}</td><td><span class="st ${g.ready && !off && !ngung ? 'live' : ''}">${!g.ready ? 'Chưa làm xong' : off ? 'Tạm đóng' : ngung ? 'Tự ngừng' : 'Đang mở'}</span></td><td>${g.ready ? `<button data-game="${g.id}">${off ? 'Mở lại' : 'Tạm đóng'}</button>` : ''}</td></tr>`;
     }))}`;
   },
   async players() {

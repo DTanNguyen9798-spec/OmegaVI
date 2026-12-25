@@ -1969,6 +1969,7 @@ Hủy lệnh|Annuler la demande
 Rút giả lập, không có tiền nào được chuyển.|Retrait simulé, aucun argent n'est envoyé.
 Giữ lại # chip.|# jetons seront bloqués.
 Đã gửi lệnh rút, chip đang được giữ.|Retrait envoyé, les jetons sont bloqués.
+Lệnh rút này đã gửi từ trước, không giữ thêm chip.|Ce retrait avait déjà été envoyé ; aucun jeton supplémentaire n’est bloqué.
 Đã hủy, chip đã về ví.|Annulé, les jetons sont revenus au portefeuille.
 Tổng nạp giả lập|Total des dépôts simulés
 Bạn đã có nhân viên phụ trách riêng.|Vous avez un conseiller personnel.

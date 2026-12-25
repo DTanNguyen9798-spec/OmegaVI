@@ -1969,6 +1969,7 @@ Hủy lệnh|Auftrag stornieren
 Rút giả lập, không có tiền nào được chuyển.|Simulierte Auszahlung, es wird kein Geld überwiesen.
 Giữ lại # chip.|# Chips werden zurückgehalten.
 Đã gửi lệnh rút, chip đang được giữ.|Auszahlung gesendet; die Chips werden zurückgehalten.
+Lệnh rút này đã gửi từ trước, không giữ thêm chip.|Diese Auszahlung wurde bereits gesendet; es werden keine weiteren Chips zurückgehalten.
 Đã hủy, chip đã về ví.|Storniert; die Chips sind wieder in deiner Geldbörse.
 Tổng nạp giả lập|Simulierte Einzahlungen gesamt
 Bạn đã có nhân viên phụ trách riêng.|Du hast einen persönlichen Betreuer.

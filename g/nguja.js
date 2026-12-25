@@ -1969,6 +1969,7 @@ Hủy lệnh|申請を取消
 Rút giả lập, không có tiền nào được chuyển.|模擬出金です。お金は送金されません。
 Giữ lại # chip.|# チップを保留します。
 Đã gửi lệnh rút, chip đang được giữ.|出金を申請しました。チップは保留中です。
+Lệnh rút này đã gửi từ trước, không giữ thêm chip.|この出金はすでに申請済みです。追加のチップは保留されません。
 Đã hủy, chip đã về ví.|キャンセルしました。チップはウォレットに戻りました。
 Tổng nạp giả lập|模擬入金の合計
 Bạn đã có nhân viên phụ trách riêng.|専任の担当者がつきました。

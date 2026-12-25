@@ -549,7 +549,7 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
     'GET /api/admin/me': pub(0, c => { const a = adminOf(c); return { admin: a?.name ?? null, moiTruong: MOI, ...(a && { ...pt.choTrang(a.vai), cai2: pt.thieu2(a) || undefined }) }; }),
     'POST /api/admin/login': pub(4096, async c => { const a = await login(c, 'a'); audit(a.name, 'Đăng nhập', `Từ ${c.ip}`); quenQt.set(PT.mang(c.ip), Date.now()); return { admin: a.name, ...pt.choTrang(a.vai), cai2: pt.thieu2(a) || undefined }; }),
     'POST /api/admin/logout': admin(c => { endSession(c, 'a'); audit(c.admin.name, 'Đăng xuất', ''); return {}; }),
-    'GET /api/admin/config': admin(() => voiDau(cfg())),
+    'GET /api/admin/config': admin(() => dev ? { ...voiDau(cfg()), tuNgung: them.flatMap(x => x.ngungTro?.() ?? []) } : cfg()), // tuNgung: tro tu ngung, trang Tro choi ghi nhan
     'POST /api/admin/promo': admin(c => {
       const k = cfg(), p = cleanPromo(c.body.promo, k.promos); if (p.hinh && !q('SELECT 1 FROM qc_hinh WHERE ma = ?').get(p.hinh)) bad('Hình chưa được tải lên.');
       const old = k.promos.find(x => x.id === p.id);
@@ -649,7 +649,7 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
   const nghi = dev || giuChip ? require('./maynghi.js').taoMayNghi({ Err, ...dev?.mayNghi }) : null;
   const casino = taoLive({ store, Err, playerOf, mine, putW, tat: id => dongTro().includes(id), tile: id => cfg().tile?.[id], chan: dev?.chan, nha: dev?.nha, traVe: dev?.traVe, hu: dev && (id => dev.hu(cfg(), id)), onHu: phatNoHu, cb: dev?.cbLive?.(store), banThem: dev?.banThem, vaoBan: (id, pid) => them.some(x => x.vaoBan?.(id, pid)), ...caiLive });
   Object.assign(routes, casino.routes({ pub, player }));
-  const qt = require('./quantri.js').gan({ store, laDev: q('PRAGMA application_id').get().application_id === DAU_DEV, Err, GAMES, blank, day, cfg, setCfg, lim, reason, getPlayer, mine, putW, full, player, pub, playerOf });
+  const qt = require('./quantri.js').gan({ store, laDev: q('PRAGMA application_id').get().application_id === DAU_DEV, Err, GAMES, blank, day, cfg, setCfg, lim, reason, getPlayer, mine, putW, full, player, pub, playerOf, dongTro });
   Object.assign(routes, qt.routes);
   const pt = PT.gan({ store, Err, lim, LIM, pub, admin, day, playerOf, getPlayer, reason, checkPass, cleanName, cleanPass, hashPass, adminOf, xepBam, startSession, endSession, can2Lop: !dev && !!bat2Lop, inRa, guiNgoai: dev ? null : guiNgoai, blank, qt, duyet: !!dev, layDuong: duong => routes[duong], chanXoa: pid => them.forEach(x => x.chanXoa?.(pid)) });
   Object.assign(routes, pt.routes);
@@ -813,7 +813,10 @@ async function main([cmd, ...args]) {
     fs.mkdirSync(out, { recursive: true });
     const f = path.join(out, `omegavi-${new Date().toISOString().replace(/[:.]/g, '-')}.db`);
     s.q('VACUUM INTO ?').run(f); s.db.close(); try { fs.chmodSync(f, 0o600); } catch {}
-    return console.log(`Đã sao lưu: ${f}\nChép tệp này sang máy khác. Chép riêng một lần tệp ${path.join(dir, PT.TEP_KHOA)} và cất chỗ khác: thiếu nó thì xác thực hai lớp phải cài lại và nhật ký không kiểm được.`);
+    console.log(`Đã sao lưu: ${f}\nChép tệp này sang máy khác. Chép riêng một lần tệp ${path.join(dir, PT.TEP_KHOA)} và cất chỗ khác: thiếu nó thì xác thực hai lớp phải cài lại và nhật ký không kiểm được.`);
+    // Chep tay cung sang noi thu hai. Khong dua giu: chep tay khong bo ban nao o do
+    if (ch.saoLuuThuHai) try { console.log(`Đã chép sang thư mục thứ hai: ${SL.chepThuHai({ dir, tep: f, dich: ch.saoLuuThuHai }).tep}`); } catch (e) { console.error(`Chép sang thư mục thứ hai thất bại: ${e.message} Bản ở ${out} vẫn còn.`); process.exitCode = 1; }
+    return;
   }
   if (cmd === '--thu-khoi-phuc') { // mo mot ban CHEP cua ban sao luu trong thu muc tam, khong dung toi du lieu dang chay
     if (args.length !== 1 || !fs.existsSync(args[0])) throw new Err(400, 'Dùng: node server.js --thu-khoi-phuc <tệp sao lưu .db>');
@@ -860,6 +863,7 @@ async function main([cmd, ...args]) {
     if (!PT.tuMayNay(app.server.address().address) && !https) console.warn('CẢNH BÁO: máy chủ đang mở ra mạng mà không có HTTPS. Người cùng mạng đọc được mật khẩu. Xem docs/phong-thu.md, mục đưa lên mạng.');
     if (new Date().getTimezoneOffset() !== -420) console.warn('CẢNH BÁO: máy chủ không chạy theo giờ Việt Nam, ngày mới (điểm danh, vòng quay, sự kiện) sẽ sai giờ. Thêm TZ=Asia/Ho_Chi_Minh vào may-chu.env rồi chạy lại.');
     if (https && !hosts.length) console.warn('CẢNH BÁO: HTTPS=1 nhưng chưa khai TEN_MIEN, người vào bằng tên miền sẽ bị từ chối.');
+    if (ch.saoLuuThuHai && !ch.saoLuuGio) console.warn('CẢNH BÁO: đã đặt SAO_LUU_THU_HAI nhưng chưa đặt SAO_LUU_GIO nên KHÔNG có sao lưu tự động: thư mục thứ hai chỉ nhận bản khi chạy tay node server.js --sao-luu. Bật: thêm SAO_LUU_GIO=24 vào may-chu.env.');
     try { app.pt.quet(); } catch (e) { console.error(e); }
     console.log(ch.saoLuuGio ? `Sao lưu tự động mỗi ${ch.saoLuuGio} giờ, giữ ${ch.saoLuuGiu} bản trong ${path.join(dir, 'sao-luu')}.${ch.saoLuuThuHai ? ` Chép thêm sang ${ch.saoLuuThuHai}.` : ''}` : 'Sao lưu tự động đang tắt. Bật: thêm SAO_LUU_GIO=24 vào may-chu.env. Chép tay: node server.js --sao-luu');
     dungLich = SL.lenLich({ store: app, openDb, dir, gio: ch.saoLuuGio, giu: ch.saoLuuGiu, bao: app.pt.bao, lam: SL.saoLuuPhu, thuHai: ch.saoLuuThuHai });

@@ -1,6 +1,6 @@
 // Sao luu tu dong co so du lieu va kiem ban sao mo lai duoc. LIVE (server.js): TAT mac dinh, chi chay khi may-chu.env co SAO_LUU_GIO. DEV (dev.js): bat san, chinh bang DEV_SAO_LUU_GIO.
 // SAO_LUU_THU_HAI (tat san): ban da dat duoc chep them sang thu muc thu hai, o mot tien trinh rieng.
-// CHI xoa ban do chinh lich nay tao (tu-dong-*.db) trong thu muc sao-luu va thu muc thu hai; ban chep tay (--sao-luu) va du lieu dang chay khong bi dong toi.
+// CHI xoa ban do chinh lich nay tao (tu-dong-*.db) trong thu muc sao-luu va thu muc thu hai; ban chep tay (--sao-luu, cung chep sang thu muc thu hai) va du lieu dang chay khong bi dong toi.
 const fs = require('node:fs'), path = require('node:path'), os = require('node:os'), { fork } = require('node:child_process'), { DatabaseSync } = require('node:sqlite'), { Worker, isMainThread, workerData, parentPort } = require('node:worker_threads');
 const { TEP_KHOA } = require('./phongthu.js');
 const TU_DONG = /^tu-dong-(\d{4}-\d\d-\d\d)T(\d\d)-(\d\d)-(\d\d)-(\d{3})Z\.db$/;
@@ -63,7 +63,7 @@ function chepThuHai({ dir, tep, dich, giu, laDev = false, hong = null, trong = c
     if (ok !== 'ok') throw new Error(`Bản chép sang bị hỏng (${ok}), đã bỏ. Các bản cũ ở đó còn nguyên.`);
     fs.renameSync(tam, f);
   } finally { fs.rmSync(tam, { force: true }); }
-  return { tep: f, ...boCu(dich, ten, giu, laDev, hong) };
+  return { tep: f, ...(giu ? boCu(dich, ten, giu, laDev, hong) : { xoa: [], giuLai: [] }) }; // khong dua giu (chep tay): khong bo ban nao
 }
 
 // Mot lan sao luu: chep -> khoi phuc thu -> doi ten -> bo ban cu. Ban moi khong dat thi giu nguyen moi ban cu

@@ -131,6 +131,7 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, can
       return {
         tong: tong(trong), theoGoi: theo(d => d.ten), theoNgay: theo(d => d.n).sort((a, b) => a.ten < b.ten ? 1 : -1), doiSoat: { don: t.chip - t.thu, so, lech: t.chip - t.thu - so },
         don: trong.filter(d => (!f('tt') || d.tt === f('tt')) && (!s || (d.nguoi || '').toLowerCase().includes(s) || String(d.id) === s)).slice(0, 200), goi: goiDs(), ly: LY, ttTen: TT,
+        khoaDuoc: c.admin.co('POST ch/khoa', { khoa: true }), // mot duong hai quyen (dev/phanquyen-dev.js THEO_BODY): nut chi hien khi khoa duoc
         khoa: q('SELECT n.pid id, p.name ten, n.khoa_den khoaDen, n.khoa_qt khoaQt FROM ch_nguoi n JOIN players p ON p.id = n.pid WHERE n.khoa_qt = 1 OR n.khoa_den > ?').all(Date.now()),
       };
     }),

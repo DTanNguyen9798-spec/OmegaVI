@@ -1969,6 +1969,7 @@ Hủy lệnh|Batalkan permintaan
 Rút giả lập, không có tiền nào được chuyển.|Penarikan simulasi, tidak ada uang yang dikirim.
 Giữ lại # chip.|# chip akan ditahan.
 Đã gửi lệnh rút, chip đang được giữ.|Permintaan tarik terkirim; chip sedang ditahan.
+Lệnh rút này đã gửi từ trước, không giữ thêm chip.|Permintaan tarik ini sudah terkirim sebelumnya; tidak ada chip tambahan yang ditahan.
 Đã hủy, chip đã về ví.|Dibatalkan; chip sudah kembali ke dompet.
 Tổng nạp giả lập|Total setoran simulasi
 Bạn đã có nhân viên phụ trách riêng.|Kamu punya manajer akun pribadi.

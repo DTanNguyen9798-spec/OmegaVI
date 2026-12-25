@@ -61,7 +61,7 @@ function tinh(q, { tu, den, loai }) {
   };
 }
 
-function gan({ store, laDev, Err, GAMES, blank, day, cfg, setCfg, lim, reason, getPlayer, mine, putW, full, player, pub, playerOf }) {
+function gan({ store, laDev, Err, GAMES, blank, day, cfg, setCfg, lim, reason, getPlayer, mine, putW, full, player, pub, playerOf, dongTro }) {
   const { db, q, tx, audit } = store, bad = m => { throw new Err(400, m); }, vi = n => n.toLocaleString('vi-VN');
   const ten = Object.fromEntries(GAMES.map(g => [g.id, g.name]).concat([['ngoai', 'Casino ngoài']])), CHINH = GAMES.map(g => g.id).filter(id => !KHONG_CHINH.includes(id));
   const chiThem = b => `CREATE TRIGGER IF NOT EXISTS ${b}_upd BEFORE UPDATE ON ${b} BEGIN SELECT RAISE(ABORT, 'so chi them'); END; CREATE TRIGGER IF NOT EXISTS ${b}_del BEFORE DELETE ON ${b} BEGIN SELECT RAISE(ABORT, 'so chi them'); END;`;
@@ -243,7 +243,7 @@ function gan({ store, laDev, Err, GAMES, blank, day, cfg, setCfg, lim, reason, g
     try {
       const ds = q('SELECT p.id, p.ver, p.w FROM may m JOIN players p ON p.id = m.pid JOIN so_du s ON s.pid = m.pid WHERE m.bat = 1 AND p.locked = 0 AND s.chip >= 10 ORDER BY m.lan LIMIT ?').all(k.moi), c = cfg();
       if (!ds.length) return 0;
-      const tro = GAMES.filter(g => g.ready && !c.off.includes(g.id)).map(g => g.id); if (!tro.length) return 0;
+      const ngung = dongTro(c), tro = GAMES.filter(g => g.ready && !ngung.includes(g.id)).map(g => g.id); if (!tro.length) return 0; // ngung: ke ca tro tu ngung
       const kq = await luong.goi('choi', { tile: c.tile || {}, tro, n: k.van, ds: ds.map(p => [p.id, p.ver, p.w]) });
       if (dong) return 0;
       tx(() => { for (const [id, ver, s] of kq) { const p = q('SELECT * FROM players WHERE id = ?').get(id); if (!p || p.ver !== ver || p.locked) continue; const w = JSON.parse(s), cu = JSON.parse(p.w); store.lyDo?.(id, 'chip', w.chip - cu.chip, 'van:may'); luu(p, cu, w); putW(p, w); q('UPDATE may SET lan = ? WHERE pid = ?').run(Date.now(), id); } });

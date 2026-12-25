@@ -204,6 +204,7 @@ Hủy lệnh|Cancel request
 Rút giả lập, không có tiền nào được chuyển.|Simulated withdrawal, no money is sent.
 Giữ lại # chip.|# chips will be held.
 Đã gửi lệnh rút, chip đang được giữ.|Withdrawal sent; the chips are on hold.
+Lệnh rút này đã gửi từ trước, không giữ thêm chip.|This withdrawal was already sent; no more chips are held.
 Đã hủy, chip đã về ví.|Cancelled; the chips are back in your wallet.
 Tổng nạp giả lập|Total simulated deposits
 Bạn đã có nhân viên phụ trách riêng.|You have your own account manager.

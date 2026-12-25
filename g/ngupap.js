@@ -1969,6 +1969,7 @@ Hủy lệnh|Kanselá petishon
 Rút giả lập, không có tiền nào được chuyển.|Retiro simulá, no ta manda plaka.
 Giữ lại # chip.|# chip lo keda retené.
 Đã gửi lệnh rút, chip đang được giữ.|Retiro mandá; e chipnan ta retené.
+Lệnh rút này đã gửi từ trước, không giữ thêm chip.|E retiro aki a wòrdu mandá kaba; no ta retené mas chip.
 Đã hủy, chip đã về ví.|Kanselá; e chipnan a bai bèk den bo wallet.
 Tổng nạp giả lập|Total di depósito simulá
 Bạn đã có nhân viên phụ trách riêng.|Bo tin un enkargado personal.

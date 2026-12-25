@@ -1969,6 +1969,7 @@ Hủy lệnh|요청 취소
 Rút giả lập, không có tiền nào được chuyển.|모의 출금이며 돈은 송금되지 않습니다.
 Giữ lại # chip.|# 칩이 보류됩니다.
 Đã gửi lệnh rút, chip đang được giữ.|출금 요청을 보냈습니다. 칩은 보류 중입니다.
+Lệnh rút này đã gửi từ trước, không giữ thêm chip.|이 출금 요청은 이미 보냈습니다. 칩을 추가로 보류하지 않습니다.
 Đã hủy, chip đã về ví.|취소했습니다. 칩이 지갑으로 돌아왔습니다.
 Tổng nạp giả lập|모의 입금 총액
 Bạn đã có nhân viên phụ trách riêng.|전담 매니저가 배정되었습니다.

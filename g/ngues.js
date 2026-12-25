@@ -1969,6 +1969,7 @@ Hủy lệnh|Cancelar solicitud
 Rút giả lập, không có tiền nào được chuyển.|Retiro simulado, no se envía dinero.
 Giữ lại # chip.|Se retendrán # fichas.
 Đã gửi lệnh rút, chip đang được giữ.|Retiro enviado; las fichas están retenidas.
+Lệnh rút này đã gửi từ trước, không giữ thêm chip.|Este retiro ya se había enviado; no se retienen más fichas.
 Đã hủy, chip đã về ví.|Cancelado; las fichas volvieron a tu monedero.
 Tổng nạp giả lập|Total de depósitos simulados
 Bạn đã có nhân viên phụ trách riêng.|Ya tienes un gestor personal.

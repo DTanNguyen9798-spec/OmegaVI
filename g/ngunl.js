@@ -1969,6 +1969,7 @@ Hủy lệnh|Aanvraag annuleren
 Rút giả lập, không có tiền nào được chuyển.|Gesimuleerde opname, er wordt geen geld overgemaakt.
 Giữ lại # chip.|# chips worden vastgehouden.
 Đã gửi lệnh rút, chip đang được giữ.|Opname verstuurd; de chips worden vastgehouden.
+Lệnh rút này đã gửi từ trước, không giữ thêm chip.|Deze opname was al verstuurd; er worden geen extra chips vastgehouden.
 Đã hủy, chip đã về ví.|Geannuleerd; de chips zijn terug in je portemonnee.
 Tổng nạp giả lập|Totaal gesimuleerd gestort
 Bạn đã có nhân viên phụ trách riêng.|Je hebt een eigen accountmanager.

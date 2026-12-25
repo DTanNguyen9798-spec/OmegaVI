@@ -523,6 +523,7 @@ SAO_LUU_THU_HAI=E:\omegavi-sao-luu
 ```
 - Ghi đường dẫn đầy đủ tới một thư mục **đã tạo sẵn**, dành riêng cho một máy chủ, ở ổ đĩa khác hoặc máy khác. Máy chủ không tự tạo thư mục. Trên Linux hãy tạo một thư mục con **trên ổ đó** rồi ghi thư mục con, đừng ghi chính điểm gắn ổ: ổ chưa gắn thì điểm gắn vẫn còn, bản sao sẽ rơi vào ổ chính mà không báo. Không chỉnh được từ trang web.
 - Chỉ chép sau khi bản chính đã mở thử đạt. Nơi thứ hai giữ cùng số bản (`SAO_LUU_GIU`), chỉ xóa tệp `tu-dong-*.db`.
+- `node server.js --sao-luu` cũng chép bản chép tay sang nơi thứ hai và không xóa bản nào ở đó. Đặt `SAO_LUU_THU_HAI` mà thiếu `SAO_LUU_GIO` thì máy chủ cảnh báo khi mở: không có sao lưu tự động.
 - Chép không được (không thấy thư mục, đĩa đầy, trùng thư mục dữ liệu) thì máy chủ vẫn chạy và ghi cảnh báo "sao lưu". Lần sao lưu sau mới chép lại, chỉ chép bản mới; bản bị lỡ thì chép tay.
 - Tệp `khoa-bi-mat` không được chép theo: chép tay một lần và cất riêng. Bản sao chứa dữ liệu người chơi và không được mã hóa, nên nơi thứ hai phải là chỗ chỉ bạn mở được.
 

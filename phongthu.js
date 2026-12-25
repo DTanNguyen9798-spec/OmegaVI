@@ -192,7 +192,7 @@ function gan({ store, Err, lim, LIM, pub, admin, day, playerOf, getPlayer, reaso
 
   // ---- Quyen: goi trong ham dieu phoi, truoc va sau khi chay lenh ----
   const thieu2 = a => can2Lop && !co2(a.id);
-  const ganCo = a => { a.co = duong => coQuyen(a.vai, duong); return a; }; // cho phan them cua DEV hoi quyen: c.admin.co('POST nr/cong')
+  const ganCo = a => { a.co = (duong, body) => coQuyen(a.vai, duong, body); return a; }; // cho phan them cua DEV hoi quyen: c.admin.co('POST nr/cong')
   function truoc(c, duong) {
     ganCo(c.admin); if (!coQuyen(c.admin.vai, duong, c.body ?? {})) bad(`Vai trò ${PQ.tenVai(q, c.admin.vai) ?? 'này'} không có quyền làm việc này.`, 403);
     if (thieu2(c.admin) && !KHI_CHUA_2LOP.has(duong.replace('/api/admin/', ''))) bad('Cần bật xác thực hai lớp trước: vào mục Bảo vệ.', 403, { cai2: true });
