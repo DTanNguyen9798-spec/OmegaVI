@@ -96,7 +96,7 @@ dialog.g-live[open] #body{max-width:none;height:100%}
 .lv-gio .v{stroke:#3fcf83;stroke-dasharray:100;stroke-linecap:round;stroke-dashoffset:100}
 .lv-gio.gap .v{stroke:#ff6a4a}.lv-gio.gap b{color:#ff9a80}
 .lv-gio b{font-size:clamp(20px,calc(var(--u)*6.5),52px);line-height:1;margin-top:-18%}.lv-gio b:empty{display:none}
-.lv-gio small{position:absolute;inset:auto 0 15%;font-size:clamp(8.5px,calc(var(--u)*2),15px);line-height:1;font-weight:700;color:#e9dcc0}
+.lv-gio small{position:absolute;inset:auto 7% 15%;font-size:clamp(8px,calc(var(--u)*2),15px);line-height:1;font-weight:700;color:#e9dcc0;text-align:center;text-wrap:balance}
 .lv-gio b:empty+small{inset:0;display:grid;place-items:center;font-size:clamp(10px,calc(var(--u)*3),22px);line-height:1.1;padding:0 6px}
 .lv-gio:not([data-pha=dat]) .v{stroke:#e2553f;stroke-dashoffset:0;opacity:.9}
 .lv-gio[data-pha=mo]{opacity:0}
