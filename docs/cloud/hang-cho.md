@@ -56,7 +56,15 @@ C. Các trò còn lại: đối chiếu đặc tả và dựng hình mới, mỗ
 - Chip, đã review độc lập: hoàn đơn khi chip còn trong ván dở hoặc gói đầu tư; sửa sự kiện nhiều mức thì nhận thưởng hai lần; đổi người giới thiệu thì thưởng mốc trả hai lần; bộ soi ghi oan ván nhiều bước; sổ cái qua nửa đêm; form sửa sự kiện cũ làm mất các mức.
 - Bảo mật, đã review độc lập: hai đường làm máy chủ đứng (bộ soi ván Sâm và ván bắn cá, ghi lỗi trang), thiếu lọc ở Bàn bài, lộ tên ở hai mục quản trị.
 
-Còn lại cần chủ dự án hoặc máy thật: "Chờ bạn", tiền thật, đưa lên mạng, diễn tập trên dữ liệu thật, điện thoại thật. Còn làm được, ít gấp: cho `tai/nguoi300.js` trỏ tới máy chủ ở địa chỉ khác; số phiên bản riêng từng trò; nhóm người chơi và đo khuyến mãi (`thieu-gi-de-van-hanh.md` 2.11).
+Năm bước của luật trước khi dừng:
+1. Test, nhánh dở: cả bộ 1.459/1.459 đạt; không có nhánh bàn giao mới.
+2. Nạp việc: đối chiếu tài liệu với mã; làm Mậu Binh ở Bàn bài, test LIVE bật cờ, đo tải (`live-may-chu-giu-chip.md`).
+3. Giao diện: soi 45 trò LIVE và DEV ở ba cỡ màn, 17 thứ tiếng ở máy tính và điện thoại ngang, bàn Casino Live.
+4. Review bởi agent khác người viết cho mọi phần đụng chip, quyền, bảo mật; rà thêm đường chip và mọi đường API.
+5. Thêm test chỗ thiếu; tài liệu theo mã.
+Chưa làm: tính năng mới chỉ nằm trong đề xuất (nhóm người chơi, thử hai nhóm ở `thieu-gi-de-van-hanh.md` 2.11; số phiên bản riêng từng trò ở 2.2), chờ chủ dự án muốn thì làm. DEV điện thoại ngang: thanh "Thử kết quả" đẩy hàng nút Tiến Lên xuống, phải cuộn.
+
+Còn lại cần chủ dự án hoặc máy thật: "Chờ bạn", tiền thật, đưa lên mạng, diễn tập trên dữ liệu thật, điện thoại thật. 
 
 ## Kế hoạch tới hạn 03/01/2027
 - 26-27/12: hết việc A-F, chạy cả bộ test, soi 45 trò ở ba cỡ màn.
