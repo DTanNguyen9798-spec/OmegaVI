@@ -20,8 +20,38 @@
 .cs-o .cs-luoi img{width:min(9.5cqw,20px);height:min(9.5cqw,20px)}
 .cs-o .cs-luoi .cs-t{font-size:min(7.3cqw,13px);letter-spacing:-.2px}
 .cs-o .cs-dau .cs-ca{margin-left:auto}
-.tile .play:has(>.cs-o) b{bottom:auto;top:0;padding:4px 36px 0;font-size:clamp(11px,3vw,16px)}
-.tile .play[data-game=taixiu]:has(>.cs-o) b{opacity:0}
+/* o sanh: ten tro kieu logo noi (co chu do ssTen_o, g/sanhsong.js). --m: mau chu, --v: mau vien */
+.tile .play>b{--m:linear-gradient(#fffbe0 12%,#ffd42a 50%,#ff7600 88%);--v:#4a0800;bottom:4px;padding:2px 4px 0;line-height:1.08;white-space:nowrap;letter-spacing:0;text-wrap:balance;background:var(--m);-webkit-background-clip:text;background-clip:text;rotate:-3deg;
+  filter:drop-shadow(1.3px 0 0 var(--v)) drop-shadow(-1.3px 0 0 var(--v)) drop-shadow(0 -1.3px 0 var(--v)) drop-shadow(0 2.5px 0 var(--v)) drop-shadow(0 3px 4px #000c)}
+.tile .play>b.hai{white-space:normal}
+.tile .play:is([data-game=luoi],[data-game=bangcuc],[data-game=vucsau],[data-game=longcung],[data-game=thuyen],[data-game=khobau],[data-game=dieu])>b{--m:linear-gradient(#fff 15%,#9df4ff 50%,#1c8dff 88%);--v:#03104a}
+.tile .play:is([data-game=xuongkeo],[data-game=trungthu],[data-game=denlong],[data-game=keno],[data-game=sicbo],[data-game=hainhip],[data-game=vongquay])>b{--m:linear-gradient(#fff 15%,#ffc4f2 48%,#ff3fae 88%);--v:#35033c}
+.tile .play:is([data-game=mientay],[data-game=vuontrai],[data-game=baucua],[data-game=khongoc],[data-game=leothap])>b{--m:linear-gradient(#fdffd8 15%,#d2ff3c 50%,#2fb400 88%);--v:#052a08}
+.tile .play:is([data-game=tienlen],[data-game=samloc],[data-game=demla],[data-game=phom],[data-game=poker],[data-game=pokerdoi],[data-game=lieng],[data-game=maubinh],[data-game=baicao],[data-game=xidach],[data-game=baccarat],[data-game=caothap])>b{--m:linear-gradient(#fff 30%,#ffe596 55%,#e79a10 90%);--v:#52041c}
+/* o co dai so: ten len dinh giua ngoi sao va nhan */
+.tile .play:has(>.cs-o)>b{bottom:auto!important;top:2px;padding-inline:2px;margin-inline:20px}
+.tile:has(.cs-o)>.tag:not(.soon){display:none}
+/* o doi: ten to ben trai, vat ben phai, hai cua nam ngang o day */
+.mixa .tile:is(:nth-child(1),:nth-child(4)) .play:has(>.cs-o)>b{top:30%;left:2%;right:auto;width:40%;margin:0;line-height:1.02;rotate:-6deg}
+.mixa .tile:is(:nth-child(1),:nth-child(4)) .cs-o{display:grid;grid-template-columns:1fr 1fr}
+.mixa .tile:is(:nth-child(1),:nth-child(4)) .cs-o>.cs-dau,.mixa .tile:is(:nth-child(1),:nth-child(4)) .cs-o>.cs-luoi{grid-column:1/-1}
+.mixa .tile:is(:nth-child(1),:nth-child(4)) .cs-o>.cs-luoi{grid-template-columns:repeat(3,1fr)}
+.mixa .tile:is(:nth-child(1),:nth-child(4)) .cs-o .cs-h{justify-content:center;gap:1.5cqw;padding-inline:1cqw;font-size:min(7cqw,21px)}
+.mixa .tile:is(:nth-child(1),:nth-child(4)) .cs-o .cs-t{font-size:min(5.4cqw,18px)}
+.mixa .tile:is(:nth-child(1),:nth-child(4)) .cs-o .cs-dau{font-size:min(4.6cqw,13px)}
+/* o nho (dien thoai): bo so nguoi, dong ho nho noi tren dai */
+@container (max-width:150px){
+  .cs-o .cs-dau .cs-n{display:none}
+  .cs-o .cs-dau{height:0;justify-content:flex-end;padding:0}
+  .cs-o .cs-gio{position:absolute;top:-13px;right:3px;font-size:10px;line-height:13px}
+  .cs-o .cs-h{font-size:13.5px;line-height:1.08}
+  .cs-o .cs-t{font-size:11.5px}
+  .cs-o[data-tro=longho] .cs-h,.cs-o[data-tro=longho] .cs-h:last-child{font-size:11.5px}
+  .cs-o[data-tro=longho] .cs-t,.cs-o[data-tro=longho] .cs-h:last-child .cs-t{font-size:10.5px}
+  .cs-o .cs-luoi{gap:0 1px;padding:0 2px}
+  .cs-o .cs-luoi img{width:11px;height:11px}
+  .cs-o .cs-luoi .cs-t{font-size:8.6px;letter-spacing:-.3px;line-height:12px}
+}
 
 /* Tai Xiu: so nguoi tren chu cua, tong tien duoi */
 #dlg.g-taixiu .txben>.cs-d{order:1;display:contents}
@@ -63,10 +93,6 @@
 #dlg .cs-cam button{flex:none;min-height:32px;padding:0 12px;border:1px solid #ffd98a;border-radius:18px;background:linear-gradient(#7a4a10,#3a1c04);color:#ffe9b0;font:800 12px 'Baloo 2',sans-serif}
 #dlg.g-xocdia #body>.cs-cam{grid-row:20}
 #dlg:is(.g-taixiu,.g-baucua) #body>.cs-cam{grid-column:1/-1!important}
-/* o rong ma thap (o doi o dau sanh): chua cho ngoi sao va ten o hai goc */
-.mixa .tile:is(:nth-child(1),:nth-child(4)) .cs-o .cs-dau{padding-inline:44px}
-.mixa .tile:is(:nth-child(1),:nth-child(4)) .play:has(>.cs-o) b{opacity:0}
-
 /* dien thoai doc thap: so them vao o nao thi thu dia lai bay nhieu, de chip va nut van nam trong man */
 @media(orientation:portrait) and (max-width:699px){
   #dlg:is(.g-baucua,.g-xocdia,.g-sicbo) .cs-d{flex-direction:row;justify-content:center;align-items:baseline;gap:6px}
