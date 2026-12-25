@@ -27,6 +27,7 @@ C. Các trò còn lại: đối chiếu đặc tả và dựng hình mới, mỗ
 5. Theo đề xuất: khóa hũ Tiến Lên, Đếm Lá; vẽ nhân vật mới cho Bụi Đỏ, Mỏ Vàng, Xưởng Kẹo; không làm "cân cửa"; chưa làm mã tin nhắn; chưa đưa game lên mạng; không tự dừng phiếu "bị chiếm"; giữ tên trong nhật ký cũ; không bù hạn mã khuyến mãi.
 6. Tiền thật: chủ dự án cho biết luật sư đã trả lời bằng văn bản là được dùng tiền thật ở Curaçao. Văn bản chưa có trong kho, phạm vi (giấy phép nào, nhận người ở đâu) chưa kiểm được. Chưa làm thanh toán thật; giữ chip chơi.
 7. Thêm quản trị ngay trên trang (mục Bảo vệ, chỉ Chủ): XONG 25/12. Còn để ý: một Chủ tự tạo tài khoản thứ hai để duyệt lệnh của mình thì chỉ có cảnh báo, không chặn.
+8. Phân quyền kiểu ERP (chủ dự án giao 25/12): Chủ tự tạo, sửa vai trò và tick từng quyền (xem, sửa, duyệt) cho mỗi mục của trang quản trị; gán vai trò cho tài khoản. Máy chủ chặn theo đúng quyền đó (không chỉ ẩn nút), mục chưa khai quyền thì chỉ Chủ; chỉ Chủ chỉnh được phân quyền; bốn vai đang có giữ nguyên quyền làm mặc định; ghi nhật ký mọi lần đổi; agent khác review trước khi push.
 
 ## Sẵn sàng (làm từ trên xuống)
 Cập nhật 25/12, 07:15 giờ VN (ca-2412-1915). Có phiên khác cùng làm: gộp nhánh làm việc trước khi đẩy, đừng sửa trùng tệp đang ghi dưới đây.
