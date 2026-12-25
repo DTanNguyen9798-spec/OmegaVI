@@ -94,7 +94,42 @@
 
 - Trần 6.000 lệnh/phút của một mạng chặn trước khi máy chủ mệt: đủ cho khoảng 25 người bắn liên tục. Quán hay nhà mạng dùng chung địa chỉ sẽ chạm. Bị chặn thì loạt đó không trừ chip. Cần quyết có nâng trần khi bật cờ hay không.
 - Mỗi loạt chiếm khoảng 700 byte (`choi_van`, `so_cai`). 60 người bắn liên tục là khoảng 560 MB mỗi giờ; `choi_van` giữ 30 ngày, `so_cai` không xóa.
-- **Tiến Lên và Đếm Lá nặng nhất** (đo trước khi sửa): mở một ván tốn khoảng 150 ms và 123 ms trên luồng chính vì máy tính nước đi (các trò nhiều bước khác 0,6 đến 2,8 ms). **Đã sửa:** máy nghĩ nước ở luồng phụ (`maynghi.js`), bật cờ thì LIVE cũng dùng. Chưa thấy số đo lại dưới tải ở đây.
+- **Tiến Lên và Đếm Lá nặng nhất** (đo trước khi sửa): mở một ván tốn khoảng 150 ms và 123 ms trên luồng chính vì máy tính nước đi (các trò nhiều bước khác 0,6 đến 2,8 ms). **Đã sửa:** máy nghĩ nước ở luồng phụ (`maynghi.js`), bật cờ thì LIVE cũng dùng. Số đo lại ở "Đo lại ngày 26/12".
+Công cụ: `tai/do-giu-chip.js`.
+
+### Đo lại ngày 26/12 (máy cloud 4 nhân, dữ liệu giả)
+Công cụ: `tai/do-giu-chip.js`.
+Sau khi máy Tiến Lên, Đếm Lá sang luồng phụ và `soi.js` được vá. Máy chủ ở tiến trình riêng, cờ bật, chỉ `127.0.0.1`, không HTTPS hay proxy thật. Máy gửi chạy cùng máy, và máy còn đang chạy Chromium của việc khác (khoảng một nhân), nên lần đo cách nhau lệch nhiều.
+
+**Tiến Lên và Đếm Lá chia đôi, khoảng 60 giây mỗi lần.** Mỗi người một mạng. "Nghỉ" là thời gian nghĩ trung bình giữa hai lệnh. Độ trễ tính cho lệnh đánh hoặc bỏ lượt được nhận (lệnh mở ván tương tự, trừ hai lần 200 người: p50 0,4 đến 0,5 giây).
+
+| Người | Nghỉ | p50 / p95 / lâu nhất (ms) | Bị từ chối 503 | CPU (một nhân) |
+|---|---|---|---|---|
+| 10 (20 giây) | 1,5 giây | 60 / 270 / 350 | 0 | 58% |
+| 30 | 1,5 giây | 65 / 320 / 720 | 0 | 141% |
+| 50 | 1,5 giây | 215 / 1.100 / 1.960 | 0 | 211% |
+| 100 (hai lần) | 1,5 giây | 1.600–2.000 / 5.300–7.300 / 8.200 | 0 | 194–241% |
+| 100 | 4 giây | 120 / 1.270 / 1.800 | 0 | 175% |
+| 200 (hai lần) | 6 giây | 2.600–7.200 / 6.300–10.600 / 11.200 | 0 và 98 | 159–216% |
+| 300 | 1,5 giây | 4.300 / 6.400 / 7.000 | 2.831 | 275% |
+| 600 | 1,5 giây | 6.000 / 8.000 / 9.000 | 9.383 | 266% |
+| 30 (hai lần) | không nghỉ | 830–1.160 / 1.270–2.000 / 3.800 | 0 | 230–275% |
+
+- Không có lỗi nào ngoài 503 "Đang có quá nhiều ván cùng lúc". Sau mỗi lần, sổ cái không có `lech`, `dut`, `khong_ro`, số dư khớp.
+- Luồng chính không nghẽn: lệnh nhẹ (`GET /api/state`) p95 dưới 8 ms, lâu nhất 19 ms; vòng lặp trễ lâu nhất 62 ms; bận 3 đến 18%.
+- **Nghẽn ở máy nghĩ.** Cả máy chủ làm được khoảng 13 đến 34 lệnh bài mỗi giây, mỗi lệnh tốn khoảng 80 ms CPU trở lên. Vượt mức đó thì lệnh xếp hàng: khoảng 50 người đánh liên tục (nghỉ 1,5 giây) đã có p95 hơn 1 giây, 100 người hơn 5 giây. Nguyên nhân: chỉ tối đa 3 luồng phụ (`maynghi.js:58`), mỗi nước máy thử nhiều ván (`g/tienlen.js:226` `tlKhon`, gọi từ `choi.js:270`); luồng phụ còn hạ ưu tiên (`maynghi.js:12`) nên máy bận việc khác thì chậm thêm.
+- Hàng đầy (120 việc, `maynghi.js:58`, từ chối ở `maynghi.js:91`) thì người chơi phải bấm lại. Chip không đổi.
+
+**Bắn cá, mọi người chung một mạng**, cùng cách đo như bảng trên:
+
+| Số người | Trần mạng | Loạt nhận | Bị 429 | p50 / p95 / p99 / lâu nhất (ms) | CPU một nhân | Dữ liệu tăng |
+|---|---|---|---|---|---|---|
+| 12 | 6.000 | 2.748 | 0 | 2,6 / 10,2 / 15,8 / 25 | 8% | 5,1 MB/phút |
+| 30 | 6.000 | 6.000 | 450, từ giây 51 | 2,3 / 10,8 / 16,1 / 54 | 15% | 5,7 MB/phút |
+| 60 | 6.000 | 6.000 | 3.902, từ giây 25 | 2,4 / 13,0 / 34,9 / 153 | 17% | 4,3 MB/phút |
+| 60 | bỏ trần, 25 giây | 5.933 | 0 | 2,4 / 13,1 / 24,8 / 107 | 31% | 9,8 MB/phút |
+
+Máy đo lần này đợi 500 ms sau một loạt bị chặn rồi mới gửi lại, nên đừng so số bị 429 với hôm 24/12. "Dữ liệu tăng" tính cả tệp WAL, nên đừng so trực tiếp với bảng trên. Diễn tập chuyển 5.000 tài khoản không đo lại.
 
 ## Test cần có
 Đã có ở `test/live-giuchip.test.js`, `test/chuyenvi.test.js`, `test/live-giuchip-chaylai.test.js` (chạy lại bộ choi, vi, noilai trên LIVE bật cờ, trừ bài chỉ DEV có) và `test/live-giuchip-trinhduyet.test.js` (Chromium thật, tab mở trước khi bật cờ; máy không có trình duyệt thì bỏ qua).
@@ -109,7 +144,8 @@
 ## Rủi ro
 - **Cao:** bước 7 và 8 đụng ví thật; chỉ bật sau diễn tập.
 - **Vừa:** tải bắn cá. Sau bước 4, mỗi 250 ms còn một lệnh, khoảng 240 lệnh/phút/người (đã đo). Trần mỗi người là 900 lệnh/phút, riêng bắn cá 600; trần một mạng 6.000 (`LIM` trong `server.js`) đủ khoảng 25 người bắn cá liên tục chung mạng, xem "Số đo".
-- **Vừa:** Tiến Lên, Đếm Lá tốn CPU ở luồng phụ; hàng đầy thì người chơi bị từ chối lượt đó (`maynghi.js`), cần đo tải.
+- **Vừa:** Tiến Lên, Đếm Lá tốn CPU ở luồng phụ; hàng đầy thì người chơi bị từ chối lượt đó (`maynghi.js`). Đã đo 26/12: nghẽn từ khoảng 50 người đánh liên tục, xem "Đo lại ngày 26/12".
+Công cụ: `tai/do-giu-chip.js`.
 - **Vừa:** `choi_van` và `so_cai` làm dữ liệu lớn nhanh, cần theo dõi ổ đĩa và sao lưu.
 - **Thấp:** đổi mã luật làm đổi phiên bản luật trên biên lai DEV.
 

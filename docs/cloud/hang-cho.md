@@ -74,6 +74,7 @@ Trả lời được câu nào thì trả lời; chưa trả lời thì việc k
 5. Tiền thưởng có cần điều kiện cược và trần rút không (`docs/thieu-gi-de-van-hanh.md` mục 2.8)? Đụng chip nên chưa tự làm.
 6. Có hỏi ngày sinh và chặn theo nước không (mục 2.5)? Đang chỉ tự khai đủ 18.
 7. Trang Điều khoản và Riêng tư chỉ có tiếng Việt. Có muốn dịch máy văn bản pháp lý không?
+8. Đo tải 26/12: Tiến Lên, Đếm Lá nghẽn ở máy nghĩ nước (khoảng 13-34 nước mỗi giây cả máy chủ 4 nhân; từ 100 người đánh dồn là chờ vài giây, 300 người thì báo bận). Cách rẻ là cho máy thử ít ván hơn lúc đông, nhưng máy yếu đi là người chơi thu về nhiều hơn. Muốn vậy, hay thêm nhân máy chủ?
 
 ## Ghi chú kỹ thuật (không cần trả lời)
 - Công bằng và giới hạn chưa phủ: Casino Live (người chơi chỉ kiểm được hạt của mình nằm trong hạt chung của bàn, không kiểm được hạt người khác là thật, nên chưa loại được việc máy chủ tự thêm hạt để chọn kết quả; muốn loại phải dùng nguồn ngẫu nhiên công khai bên ngoài), ván khách chưa đăng nhập (rút ở trình duyệt, không bị chặn). Hạt bí mật nằm trong cơ sở dữ liệu nên ai mở được tệp đó thì đọc được; muốn giấu cả với quản trị phải tách dịch vụ rút số.
