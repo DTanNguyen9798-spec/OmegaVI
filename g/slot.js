@@ -183,6 +183,44 @@ function tqCauDoi() {
 }
 const tqCauChay = cho => { if (!cho) tqCauDung(); else tqCauHen ||= setInterval(tqCauDoi, 5000); };
 
+// ===================== Hang nut Quay nhanh / Quay / Tu quay (g/quay.js, g/vuontrai.js dung chung) =====================
+// m: may cua mot tep, doc va ghi thang bien cua tep do (g/choi.js, g/xemthu.js, dev/ cung dung cac bien ay).
+// { p: tien to id, tok, ban: dang quay, nhanh, auto: so luot con, dau: chip luc bat dau, ve(): ve lai nut, bao(chu), cho(ms), quay() }
+// quay phai goi qua ten ham (() => slSpin()), khong giu ham: g/choi.js thay slSpin / qySpin / vtSpin khi may chu giu chip
+const tqNut = p => `<div class="${p}-btns"><button class="go alt" id="${p}Fast">Quay nhanh</button><button class="go ${p}-spin" id="act">Quay</button><button class="go alt" id="${p}Auto">Tự quay</button></div>
+    <div class="tq" id="${p}Tq" popover="manual" role="group" aria-label="Tự quay" hidden></div>`;
+function tqNutVe(m) {
+  const { p, auto } = m, khoa = m.ban || auto > 0;
+  document.querySelectorAll('#body [data-stake]').forEach(b => { b.disabled = khoa; b.setAttribute('aria-pressed', +b.dataset.stake === stake); });
+  $('act').disabled = khoa;
+  $(p + 'Fast').setAttribute('aria-pressed', m.nhanh);
+  $(p + 'Auto').textContent = auto ? `Dừng (${auto})` : 'Tự quay';
+  $(p + 'Auto').setAttribute('aria-pressed', auto > 0);
+}
+function tqNutGan(m, coThuong) {
+  $('act').onclick = () => { if (!m.ban) m.quay(); };
+  $(m.p + 'Fast').onclick = () => { m.nhanh = !m.nhanh; m.ve(); };
+  $(m.p + 'Auto').onclick = () => {
+    if (m.auto) { m.auto = 0; return m.ve(); }
+    tqMo($(m.p + 'Tq'), coThuong, () => {
+      m.auto = tq.n; m.dau = w.chip;
+      if (m.ban) m.ve(); else m.quay();
+    });
+  };
+}
+// Sau khi dien xong mot van (m.ban da ve false): het chip hay cham muc dung thi thoi, con lai thi cho roi quay tiep
+async function tqTiep(m, { bet, net, bonus, tok }) {
+  if (m.auto && w.chip < stake) { m.auto = 0; m.bao(need); }
+  const ly = m.auto ? tqDung({ bet, net, bonus, chip: w.chip, dau: m.dau }) : '';
+  if (ly) { m.auto = 0; $(m.p + 'Msg').insertAdjacentHTML('beforeend', ` <span>${ly}</span>`); }
+  m.ve();
+  if (!m.auto) return;
+  const con = () => tok === m.tok && m.auto && !m.ban;
+  await m.cho(still() ? 900 : net > 0 ? 1500 : 650);
+  await tqCho(con, m.cho, m.bao);
+  if (con()) m.quay();
+}
+
 // Phep tinh cua mot man Pho Den Long (co lines) hoac mot lan trung Dem Trung Thu (co hits)
 function slTinh(s) {
   const mul = s.mul ?? s.mult ?? 1, ten = (n, k) => tqChu(`${n} ${SL_SYM[k][0]}`);
@@ -257,14 +295,11 @@ function slPaytable() {
     <p class="rule">Tổng trả về lý thuyết khoảng 95,2%. Mỗi ô bốc ngẫu nhiên độc lập.</p>`;
 }
 
-function slControls() {
-  slEls('#body [data-stake]').forEach(b => { b.disabled = slBusy || slAuto > 0; b.setAttribute('aria-pressed', +b.dataset.stake === stake); });
-  $('act').disabled = slBusy || slAuto > 0;
-  $('slFast').setAttribute('aria-pressed', slFast);
-  $('slAuto').textContent = slAuto ? `Dừng (${slAuto})` : 'Tự quay';
-  $('slAuto').setAttribute('aria-pressed', slAuto > 0);
-  tqCauChay(!slBusy && !slAuto);
-}
+const slMay = {
+  p: 'sl', get tok() { return slTok; }, get ban() { return slBusy; }, get nhanh() { return slFast; }, set nhanh(x) { slFast = x; }, get auto() { return slAuto; }, set auto(x) { slAuto = x; }, get dau() { return slDau; }, set dau(x) { slDau = x; },
+  ve: () => slControls(), bao: t => slMsg(t), cho: ms => slWait(ms), quay: () => slSpin(),
+};
+function slControls() { tqNutVe(slMay); tqCauChay(!slBusy && !slAuto); }
 
 function slStopAll() {
   slTok++; slBusy = false; slAuto = 0; slLuot = false; slCho.clear(); hdDon(); tqCauDung();
@@ -283,23 +318,14 @@ function slOpen(id) {
       <div class="sl-frame"><div class="sl-grid">${Array.from({ length: g.cols }, (_, c) => `<div class="sl-col" id="sl-col${c}">${Array.from({ length: g.rows }, (_, r) => `<div class="sl-c" id="sl-${c}-${r}"></div>`).join('')}</div>`).join('')}</div>
       ${reel ? '<svg class="sl-lines" id="slLines" viewBox="0 0 500 300" preserveAspectRatio="none" aria-hidden="true"></svg>' : ''}</div></div>
     <p class="msg" id="slMsg">${g.start}</p>${chipsRow()}
-    <div class="sl-btns"><button class="go alt" id="slFast">Quay nhanh</button><button class="go sl-spin" id="act">Quay</button><button class="go alt" id="slAuto">Tự quay</button></div>
-    <div class="tq" id="slTq" popover="manual" role="group" aria-label="Tự quay" hidden></div><p class="tq-tinh" id="slTinh"></p>${tqCauVe(g.cau)}
+    ${tqNut('sl')}<p class="tq-tinh" id="slTinh"></p>${tqCauVe(g.cau)}
     <details class="sl-help"><summary>Bảng trả thưởng và luật</summary><div id="slPay"></div></details>`;
   slPaint(slLast[id]);
   $('slPay').innerHTML = slPaytable();
   onStake(() => { tqDong($('slTq')); slControls(); $('slPay').innerHTML = slPaytable(); });
-  $('act').onclick = () => { if (!slBusy) slSpin(); };
+  tqNutGan(slMay, id === 'denlong');
   // Cham vao khung khi dang quay: hien ket qua ngay
   $('slBoard').onclick = () => { if (!slBusy || slLuot) return; slLuot = true; hdDon(); [...slCho].forEach(f => f()); };
-  $('slFast').onclick = () => { slFast = !slFast; slControls(); };
-  $('slAuto').onclick = () => {
-    if (slAuto) { slAuto = 0; return slControls(); }
-    tqMo($('slTq'), id === 'denlong', () => {
-      slAuto = tq.n; slDau = w.chip;
-      if (slBusy) slControls(); else slSpin();
-    });
-  };
   slControls();
   onLeave = slStopAll;
 }
@@ -338,16 +364,7 @@ async function slDienVan(id, res, bet, tok) {
   if (net >= bet * 8) { await slBigWin(res.total, bet, tok); if (tok !== slTok) return; }
   else { celebrate(net, bet); if (net > 0) { hdNay('#slWin', 1.5); hdChip('#slBoard', '#slChip', { n: 8 }); } }
   slBusy = false;
-  const broke = slAuto && w.chip < stake;
-  if (broke) { slAuto = 0; slMsg(need); }
-  const ly = slAuto ? tqDung({ bet, net, bonus: res.free > 0, chip: w.chip, dau: slDau }) : '';
-  if (ly) { slAuto = 0; $('slMsg').insertAdjacentHTML('beforeend', ` <span>${ly}</span>`); }
-  slControls();
-  if (slAuto) {
-    await slWait(still() ? 900 : net > 0 ? 1500 : 650);
-    await tqCho(() => tok === slTok && slAuto && !slBusy, slWait, slMsg);
-    if (tok === slTok && slAuto && !slBusy) slSpin();
-  }
+  return tqTiep(slMay, { bet, net, bonus: res.free > 0, tok });
 }
 
 function slShowStill(res) {
