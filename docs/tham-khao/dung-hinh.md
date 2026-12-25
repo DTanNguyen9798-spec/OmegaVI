@@ -280,5 +280,5 @@ Sửa `g/luoi.js`, thêm câu trong `g/en.js`, thêm test trong `test/luoi.test.
 - Script: `nguon/rong_moi.py`, `nguon/rong_moi_khoi.py`. Chạy: `D:\Code\OMEGAVI-bl\Scripts\python.exe rong_moi.py <thư mục ra> --px 1100 --mau 24` (`--cat u0,u1,v0,v1` để soi một vùng, `--pha 0..1` cho chuyển động).
 - Ảnh thử trên máy: `D:\Code\OMEGAVI-thamkhao\thu-dung\rong-moi\rong_x.png`, bản cũ `cu.png`.
 - Hướng: lưng ngọc lục viền vàng, bụng tấm ngà, bờm và chùm đuôi lọn lửa đỏ sang vàng, đầu cùng họ rồng Rồng Hổ, mặt quay phải. Mẫu tham khảo chỉ học dáng, không chép.
-- Chưa làm: chủ dự án chưa duyệt. Còn nên sửa: mảng vảy nhọn ở đùi sau xòe rời khỏi chân; gai lưng quá dài và rối ở sau vai; chân trước phía xa mảnh; râu dưới thẳng, thô. Chưa xem ở 200 px và trên nền sáng.
+- Chủ dự án xem ảnh thử 25/12, khen "đẹp rồi": GIỮ dáng và màu này, không đổi hướng. Chỉ còn sửa chi tiết: mảng vảy nhọn ở đùi sau xòe rời khỏi chân; gai lưng quá dài và rối ở sau vai; chân trước phía xa mảnh; râu dưới thẳng, thô. Chưa xem ở 200 px và trên nền sáng.
 - Sau khi duyệt: dựng 40 khung lặp, râu và đuôi trễ hơn thân, thay `ca/lop/rong.webp`, giữ số khung và số cột trong `g/thu.js`; đo dung lượng (bản cũ 0,7 MB).
