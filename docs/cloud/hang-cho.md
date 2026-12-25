@@ -20,6 +20,7 @@ C. Các trò còn lại: đối chiếu đặc tả và dựng hình mới, mỗ
   2. (Đã xong 25/12) Đo bố cục 17 ngôn ngữ ở điện thoại dọc 360px, sửa tràn chữ (`g/ngang.css`). Chưa đo máy tính, xoay ngang mới đo vài trò, còn vài chỗ lệch 2-4px.
 
 ## Chủ dự án quyết ngày 25/12 (làm TRƯỚC mục "Sẵn sàng"; việc đụng chip, quyền phải có agent khác review)
+**Ca `ca-2412-1915` đang làm việc 1, 2, 3, 4, 5, 8 (nhận lúc 08:00 giờ VN 25/12). Phiên khác đừng làm trùng.** Tệp đang giữ: `phongthu.js`, `admin-pt.js`, `dautu.js`, `gioithieu.js`, `qt-dautu.*`, `saoluu.js`, `g/samloc.*`, hình `caoboi`, `movang`, `xuongkeo`. Cũng đang có: captcha và mã khôi phục cho bản thật (chờ review), trò Mậu Binh (đang đo).
 1. Sâm Lốc: đưa vào game, không bỏ. Mức thưởng chỉnh được trên trang quản trị; mức mặc định hạ cho đến khi đo người chơi giỏi thu dưới 100%.
 2. Đầu tư mô phỏng và hoa hồng nhiều tầng: làm tiếp. Giá trị và lãi từng gói chỉnh trên trang quản trị, mục này chỉ Chủ thấy (máy chủ cũng chỉ cho Chủ). CHỈ chip chơi: không nối với nạp, rút hay tiền thật.
 3. Sao lưu: bản DEV cũng có sao lưu tự động. Bản thật: thử trên bản chép dữ liệu, ổn mới bật.
