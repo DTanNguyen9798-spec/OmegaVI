@@ -1,4 +1,80 @@
-# Hiệu năng máy chủ (đo cục bộ)
+# Tốc độ tải trang và tải máy chủ (đo cục bộ)
+
+## Tốc độ tải trang trên điện thoại giả lập (25/12/2026)
+
+### Điều kiện đo
+- Chromium của Playwright, màn 390x844, DPR 3, cảm ứng. Gói LIVE đóng bằng `dong-goi.js` ra thư mục tạm, chạy `node server.js` trên 127.0.0.1, dữ liệu trống ở thư mục tạm.
+- Mạng giả lập bằng DevTools: **mạng A** 1,6 Mbit/s xuống, 750 kbit/s lên, trễ 150 ms; **mạng B** (chậm hơn) 1,44 Mbit/s, trễ 562,5 ms. **Không bóp CPU.**
+- Máy 4 nhân, nhiều agent khác chạy song song: load average 9-80 lúc đo sảnh, 4-29 lúc đo trò. Sảnh chủ yếu chờ mạng nên lặp lại khá sát dù load đổi nhiều (xem khoảng). Thời gian phụ thuộc CPU (khung hình đầu sau khi bấm) thì dao động lớn.
+- Bốn bản đo cùng một cách, xen kẽ nhau: trước giảm ảnh = `a4edddf^`; trước gộp = `7ca52c7`; sau gộp = `bd4386a`; hiện tại = `6081b24` (45 trò, ba bản kia 42).
+- Số cũ ("7,9 MB còn 3,5 MB", "4,74 còn 3,47 giây") không ghi điều kiện mạng, nên chỉ so xu hướng, không so từng số.
+
+### Sảnh, người mới vào (chưa có gì trong bộ nhớ đệm, đang ở hộp hỏi 18 tuổi nếu bản đó có)
+Trung vị 8 lần, trong ngoặc là thấp nhất - cao nhất. "Bấm được" = `DOMContentLoaded`. "Tải xong" = byte cuối trước khi mạng yên 3 giây (không tính `/api/`), chưa cuộn.
+
+| Mạng A | hình đầu (FCP) | bấm được | tải xong | dung lượng | số tệp |
+|---|---|---|---|---|---|
+| Trước giảm ảnh | 1,8 s | 4,2 s (4,0-5,6) | 45 s | 8,6 MB | 360 |
+| Trước gộp JS, CSS | 1,8 s | 4,3 s (4,2-4,9) | 28 s | 3,9 MB | 215 |
+| Sau gộp | 1,4 s | 3,5 s (3,2-4,5) | 27 s | 3,5 MB | 122 |
+| Hiện tại | 1,4 s | 3,9 s (3,4-4,5) | 22 s | 2,1 MB (tới 2,8) | 79 |
+
+| Mạng B | hình đầu | bấm được | tải xong |
+|---|---|---|---|
+| Trước giảm ảnh | 5,5 s | 10,6 s | 72 s |
+| Trước gộp | 5,5 s | 10,7 s | 39 s |
+| Sau gộp | 2,2 s | 4,6 s | 29 s |
+| Hiện tại | 2,3 s | 4,8 s (4,5-5,5) | 24 s |
+
+- Xu hướng cũ đúng: gộp tệp làm "bấm được" sớm hơn khoảng 0,8 s (mạng A) và 6 s (mạng B); dung lượng sảnh giảm hơn một nửa.
+- Cuộn hết sảnh (một lần mỗi lượt đo, mạng không bóp): tổng 14,9 MB, 9,1 MB, 8,9 MB, hiện tại 4,1-4,8 MB.
+- Hiện tại "bấm được" trên mạng A chậm hơn bản sau gộp khoảng 0,4 s, nhưng hai khoảng chồng lên nhau, chưa kết luận được.
+- Vào lại lần hai (một lần đo, mạng không bóp): chỉ tải khoảng 9 KB, còn lại lấy từ bộ nhớ đệm hoặc 304.
+- Tệp nặng nhất khi mở sảnh (đã nén): `sanh/lop/linhthu_phuong.webp` 399 KB, `g/gopma.js` 302 KB, `sanh/lop/ca_rong.webp` 294 KB, `giaodien/lop/vinh.webp` 91 KB, `g/gopma.css` 78 KB.
+
+### Mở trò từ sảnh (mạng A, đã qua hộp 18 tuổi, sảnh đã tải xong)
+Trung vị 3-5 lần. "Xong" = từ lúc bấm tới byte cuối.
+
+| Trò | tải thêm | xong |
+|---|---|---|
+| Long Cung (bắn cá) | 1,8 MB | 9,5 s |
+| Mẻ Lưới Đầy (bắn cá) | 2,1 MB | 11,2 s |
+| Săn Thủy Quái (bắn cá) | 2,2 MB | 11,5 s |
+| Mỏ Vàng, Rồng Biển Mây | 0,34 MB | 2,0-2,1 s |
+| Bầu Cua | 0,31 MB | 1,8 s |
+| Xóc Đĩa | 0,25 MB | 1,5 s |
+| Tài Xỉu | 0,09 MB | 0,7 s |
+| Bàn Rồng Hổ Live (tài khoản mới) | 0,02 MB (ảnh đã tải ở sảnh) | 0,7 s |
+
+So trước đợt ảnh nhẹ (`7ca52c7`): Long Cung 3,4 MB, 17,5 s (một lượt 1,7 MB, 13,9 s), nay nhanh gần gấp đôi; Mẻ Lưới Đầy 2,4 MB, 12,5 s, chỉ nhanh hơn khoảng 10%.
+
+### Chưa đo
+Điện thoại thật, 4G thật, CPU yếu (không bóp CPU vì máy đo đã quá tải), khung hình và giật khi chơi, pin, HTTPS/HTTP2 qua proxy (đo bằng HTTP/1.1 tại chỗ, giả lập trễ theo từng yêu cầu, không tính bắt tay TCP/TLS), máy tính bảng, 37 trò còn lại, bản DEV.
+
+## Tải máy chủ đo lại (25/12/2026)
+Cùng máy, load average 7-12 (nhẹ hơn các lần đo 24/12, nên số nhanh hơn không phải do sửa mã). Máy khách giả chạy chung máy.
+
+- `node tai/nguoi300.js`: đăng ký 300 người cùng lúc xong trong 32 s (p50 chờ 18 s, p99 32 s; vòng lặp bị giữ lâu nhất 31 ms). Sau đó `PUT /api/save` p99 13 ms, `GET /api/state` p99 19 ms, không lỗi, bộ nhớ 114 MB.
+- `node tai/live.js 300 4`: đặt cược p50 1,3 ms, p99 10 ms; nhận kết quả p99 18 ms; vào bàn p99 322 ms; CPU 5,5% một nhân, đỉnh 106 MB, chip khớp. Ngang lần đo 24/12.
+- Phát tệp tĩnh từ máy chủ gói LIVE, 50 yêu cầu song song trong 10 s mỗi tệp: `/` 5.700 lệnh/s, `g/gopma.js` (br, 309 KB) 3.400 lệnh/s, `g/gopma.css` 6.100 lệnh/s, một ảnh 8 KB 2.600 lệnh/s; p99 19-36 ms, không lỗi, bộ nhớ 121 MB. Máy khách chung máy nên đây chưa phải trần của máy chủ, và chưa qua băng thông thật.
+- `node tai/lon.js 2000` và `5000`, không lỗi:
+
+| Việc (DEV) | 2000 người | 5000 người |
+|---|---|---|
+| Mở máy chủ (chốt bù 7 ngày) | 2,8 s | 13 s |
+| `POST /api/admin/gt/chot` | 0,9 s | 2,4 s |
+| `/api/admin/socai` (luồng phụ) | 1,7 s | 3,5 s |
+| `/api/admin/qt/bc/kytinh` (luồng phụ) | 0,9 s | 1,7 s |
+| `/api/admin/phat/bc` (luồng phụ) | 0,8 s | 1,7 s |
+| `/api/admin/qt/bc` | 0,34 s | 0,62 s |
+| `/api/dl` | 0,28 s | 0,49 s |
+| `/api/minhbach` lần đầu (luồng phụ, giữ 5 phút) | không tách được (chỉ in trung vị, 1 ms) | 16 s |
+| 200 người lưu ví và hỏi trạng thái: p99 | 0,47 s | 0,34 s |
+
+LIVE ở 5000 người không có đường GET nào quá 100 ms; tải đồng thời p99 0,24 s, khoảng 1.400 lệnh/s cả hai loại.
+Chưa đo: qua mạng và proxy thật, trên máy chủ sẽ chạy thật, chạy kéo dài nhiều giờ, trên 5000 người.
+
+# Hiệu năng máy chủ (đo cục bộ, 24/12)
 
 ## Cách đo
 `node tai/lon.js [số người=5000] [--sql]`: máy chủ DEV và LIVE tạm trong thư mục tạm của hệ điều hành, chỉ 127.0.0.1, xóa khi xong. Không dùng `data/`.
@@ -85,4 +161,4 @@ Các đường quản trị này cộng gộp cả lịch sử, chỉ chạy khi
 - `/api/dl` của đại lý có 2000 người trong nhánh: 0,5 s (hỏi từng người).
 
 Muốn giảm tiếp cần đưa nốt sang luồng phụ hoặc giữ sẵn số tổng theo ngày; thêm chỉ mục không giúp nhiều vì phải đọc gần hết bảng.
-Chưa đo quy mô 5000 người trở lên.
+Quy mô 5000 người: xem mục "Tải máy chủ đo lại" ở trên.
