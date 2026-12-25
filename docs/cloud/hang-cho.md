@@ -19,6 +19,9 @@ C. Các trò còn lại: đối chiếu đặc tả và dựng hình mới, mỗ
   1. (Đã xong 25/12) Đối chiếu phần chưa đẩy của ba agent bị ngắt, xem "Đã tự chọn".
   2. (Đã xong 25/12) Đo bố cục 17 ngôn ngữ ở điện thoại dọc 360px, sửa tràn chữ (`g/ngang.css`). Chưa đo máy tính, xoay ngang mới đo vài trò, còn vài chỗ lệch 2-4px.
 
+## Chỉnh theo ảnh mẫu — phiên `hinh-2512` đang làm, ca cloud ĐỪNG nhận
+Chủ dự án giao 25/12. Ảnh mẫu chỉ có ở phiên này. Đang giữ: `g/sanhsong.js`, `g/cuaso.css`, `g/luoi.*`, `g/taixiu.*`, `g/sicbo.*`, `g/baucua.*`, `g/xocdia.*`, `g/live.js`, `g/live.css`, phần Baccarat trong `g/ban.js` và `g/ban.css`.
+
 ## Đợt hình và sảnh (chủ dự án giao 25/12) — ĐÃ LÀM XONG và gộp (ca `ca-2512-0515`, 25/12), chờ chủ dự án xem
 Ảnh mẫu chủ dự án nhắc ("của người ta") chưa tới được phiên cloud: đã làm theo mô tả, có ảnh thì chỉnh lại. Chưa thử điện thoại thật.
 - A. Ô sảnh: Tài Xỉu, Bầu Cua, Xóc Đĩa khác hẳn nhau; bắn cá mỗi ô một con chủ đề; bỏ chồn, chuột chũi, ong. Trong Bụi Đỏ, Mỏ Vàng, Xưởng Kẹo, Vườn Trái Ngọt, Thần Tài cũng thay nhân vật bằng vật chủ đề. Hình tải ở sảnh giảm khoảng một nửa.

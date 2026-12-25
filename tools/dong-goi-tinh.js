@@ -61,7 +61,7 @@ function dongGoi(ra) {
   for (const f of fs.readdirSync(path.join(ROOT, 'g'))) if (/^ngu\w+\.js$/.test(f)) chep('g/' + f); // tep ngon ngu: tai khi nguoi choi chon
   for (const f of ['dieukhoan.html', 'riengtu.html', 'dieukhoan.css']) ghi(f, doc(f)); // lien ket o chan sanh
   for (const f of fs.readdirSync(path.join(ROOT, 'assets/phong'))) ghi('assets/phong/' + f, fs.readFileSync(path.join(ROOT, 'assets/phong', f))); // phong.js goi
-  const dev = ['khongmaychu', 'kichban', 'thu', 'sanh'], may = ['quantri-tinh', 'may', 'may-cau', 'may-chat']; // may-chat phai sau may va may-cau
+  const dev = ['khongmaychu', 'kichban', 'thu', 'sanh', 'cuaso-gialap'], may = ['quantri-tinh', 'may', 'may-cau', 'may-chat']; // may-chat phai sau may va may-cau
   for (const f of [...dev, ...may, 'may-gia', 'bc-gialap']) chep(`dev/${f}.js`);
   ghi('dev/choi.js', doc('g/choi.js')); // giu duong dan cu trong goi
   ghi('dev/luat-goi.js', luatGoi());
