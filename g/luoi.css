@@ -55,8 +55,8 @@ dialog.lu-tro{width:min(98vw,1120px);max-width:98vw;max-height:96dvh;padding:10p
   .lu-tro .lu-bar .go{min-height:40px;padding:5px 12px}
 }
 .lu-tro .lu-doi{position:absolute;bottom:calc(20px*var(--s,1));left:var(--gx,50%);z-index:2;width:50px;height:50px;padding:0;border-radius:50%;border:3px solid #ffe08a;font:800 32px/1 'Baloo 2',sans-serif;color:#5a2000;background:radial-gradient(circle at 50% 22%,#fff8c8,#ffc82e 45%,#e07a00 88%);box-shadow:0 0 0 2px #5a2800,inset 0 -4px 5px #a04800aa,0 5px 10px #000a;text-shadow:0 1px 0 #fff6d0;touch-action:manipulation}
-.lu-tro .lu-doi.tru{margin-left:calc(-54px - 92px*var(--s,1))}
-.lu-tro .lu-doi.cong{margin-left:calc(4px + 92px*var(--s,1))}
+.lu-tro .lu-doi.tru{margin-left:calc(-54px - 102px*var(--s,1))}
+.lu-tro .lu-doi.cong{margin-left:calc(4px + 102px*var(--s,1))}
 .lu-tro .lu-doi:active{transform:translateY(2px) scale(.94)}
 /* Mau rieng cua tung vung nuoc: --nc nen bang, --ng ngoc o goc khung */
 .lu-tro[data-vung=longcung]{--nen:url(../assets/generated/longcung/lop/nen.webp);--nc:#04464a;--ng:#2affb0}
@@ -90,34 +90,56 @@ dialog.lu-tro{width:min(98vw,1120px);max-width:98vw;max-height:96dvh;padding:10p
 .lu-tro .lu-cam ul{margin:0;padding-left:18px}
 /* Bang ca: chon sung o tren, bon nhom the lon nen toi vien vang */
 .lu-tro .lu-cam h3{text-align:center;text-transform:uppercase;letter-spacing:.5px}
-.lu-tro .lu-chon-sung{--v:#5f8ab0;max-width:420px;margin:10px auto;padding:4px 10px 10px;text-align:center;border-radius:16px;border:2px solid #e0a028;background:radial-gradient(ellipse at 50% 45%,#1c1440,#05040f 75%);box-shadow:0 0 0 1px #4a2400,inset 0 0 22px #000,0 0 14px -2px var(--v)}
+.lu-tro .lu-chon-sung{--v:#5f8ab0;padding:2px 8px 8px;text-align:center;border-radius:14px;border:2px solid #e0a028;background:radial-gradient(ellipse at 50% 45%,#1c1440,#05040f 75%);box-shadow:0 0 0 1px #4a2400,inset 0 0 22px #000,0 0 14px -2px var(--v)}
 .lu-tro .lu-chon-sung[data-q="1"]{--v:#12d86a}.lu-tro .lu-chon-sung[data-q="2"]{--v:#ffa800}.lu-tro .lu-chon-sung[data-q="3"]{--v:#ff1e6a;border-color:#ffe08a}
 .lu-tro .lu-chon-sung h3{margin:4px 0 0}
-.lu-tro .lu-chon-sung canvas{display:block;width:100%;max-width:300px;height:auto;margin:0 auto}
-.lu-tro .lu-chon-sung>b{display:block;font-size:19px;color:var(--v);text-shadow:0 0 10px var(--v),0 1px 2px #000}
-.lu-tro .lu-chon-sung div{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:4px}
-.lu-tro .lu-chon-sung div button{width:52px;height:44px;padding:0;border-radius:12px;border:2px solid #ffe08a;font:800 28px/1 'Baloo 2',sans-serif;color:#5a2000;background:linear-gradient(#fff3b0,#ffc82e 45%,#e07a00)}
+.lu-tro .lu-chon-sung canvas{display:block;width:100%;max-width:220px;height:auto;margin:0 auto}
+.lu-tro .lu-sung-nut>b{display:block;font-size:15px;line-height:1.2;color:var(--v);text-shadow:0 0 10px var(--v),0 1px 2px #000}
+.lu-tro .lu-sung-nut div{display:flex;justify-content:center;align-items:center;gap:6px;margin-top:3px}
+.lu-tro .lu-chon-sung div button{flex:none;width:44px;height:40px;padding:0;border-radius:11px;border:2px solid #ffe08a;font:800 26px/1 'Baloo 2',sans-serif;color:#5a2000;background:linear-gradient(#fff3b0,#ffc82e 45%,#e07a00)}
 .lu-tro .lu-chon-sung div button:disabled{opacity:.35}
-.lu-tro .lu-chon-sung output{min-width:120px;padding:4px 10px;border-radius:12px;border:2px solid #e0a028;background:#04030c;font:800 24px/1.3 'Baloo 2',sans-serif;color:#ffe27a;font-variant-numeric:tabular-nums}
-.lu-tro .lu-nhom{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:10px;align-items:start}
-.lu-tro .lu-nhom section{padding:0 6px 8px;border-radius:16px;border:1.5px solid #e0a02880;background:#05040fcc}
-.lu-tro .lu-nhom h3{margin:8px 0 6px}
-.lu-tro .lu-ds{display:flex;flex-wrap:wrap;justify-content:center;gap:7px}
-.lu-tro .lu-ds button{position:relative;flex:1 1 104px;max-width:150px;display:flex;flex-direction:column;align-items:center;gap:1px;min-width:0;padding:4px 4px 6px;color:#fff;border-radius:12px;border:2px solid #b8862a;background:radial-gradient(ellipse at 50% 30%,#2a2462,#07061a 72%);box-shadow:inset 0 0 0 1px #000,inset 0 0 12px #000a}
+.lu-tro .lu-chon-sung output{min-width:80px;padding:3px 8px;border-radius:11px;border:2px solid #e0a028;background:#04030c;font:800 21px/1.3 'Baloo 2',sans-serif;color:#ffe27a;font-variant-numeric:tabular-nums}
+/* Bang ca: nhom ca be, vua, lon nam mot hang; hang duoi la nhom dac biet va o chon sung. Moi the chi co hinh, ten va he so */
+.lu-tro .lu-bang{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;align-items:stretch}
+.lu-tro .lu-nhom{padding:0 5px 6px;border-radius:14px;border:1.5px solid #e0a02880;background:#05040fcc}
+.lu-tro .lu-nhom.n3{grid-column:span 2}
+.lu-tro .lu-bang h3{margin:4px 0;font-size:14px}
+.lu-tro .lu-ds{display:grid;grid-template-columns:repeat(auto-fit,minmax(58px,1fr));gap:5px}
+.lu-tro .lu-ds button{position:relative;display:flex;flex-direction:column;align-items:center;min-width:0;min-height:44px;padding:2px 2px 3px;color:#fff;border-radius:10px;border:2px solid #b8862a;background:radial-gradient(ellipse at 50% 30%,#2a2462,#07061a 72%);box-shadow:inset 0 0 0 1px #000,inset 0 0 12px #000a}
 .lu-tro .lu-ds .h1{border-color:#e8b838;background:radial-gradient(ellipse at 50% 30%,#10508a,#06091e 72%)}
 .lu-tro .lu-ds .h2{border-color:#ffd860;background:radial-gradient(ellipse at 50% 30%,#8a2a10,#14040a 72%);box-shadow:inset 0 0 0 1px #000,0 0 9px #ff8a20a0}
 .lu-tro .lu-ds .h3{border-color:#fff0b0;background:radial-gradient(ellipse at 50% 30%,#7a10a8,#10021c 72%);box-shadow:inset 0 0 0 1px #000,0 0 12px #ffc83a}
 .lu-tro .lu-ds [aria-pressed=true]{outline:3px solid #ff5a4a;outline-offset:1px}
 .lu-tro .lu-ds i{display:block;width:100%}
-.lu-tro .lu-ds canvas{display:block;width:100%;max-width:112px;height:auto;margin:0 auto}
-.lu-tro .lu-ds b{font-size:13px;line-height:1.2;text-align:center}
-.lu-tro .lu-ds em{font:800 26px/1.05 'Baloo 2',sans-serif;font-style:normal}
-.lu-tro .lu-ds small{font-size:11px;line-height:1.25;text-align:center;color:#d8ccf8}
-/* Man rong: o chon sung dung ben trai, dung yen khi cuon bang ca. Dien thoai: hinh sung nho lai cho thay ca ngay */
-.lu-tro .lu-chon-sung p{font-size:12.5px}
-@media(min-width:700px){.lu-tro .lu-bang{display:grid;grid-template-columns:minmax(200px,280px) 1fr;gap:12px;align-items:start}.lu-tro .lu-bang .lu-chon-sung{position:sticky;top:58px;width:100%;margin:0}}
-@media(max-width:560px),(max-height:520px){.lu-tro .lu-chon-sung canvas{max-width:190px}}
-@media(max-height:520px){.lu-tro .lu-bang .lu-chon-sung{position:static}.lu-tro .lu-chon-sung canvas{max-width:110px}.lu-tro .lu-chon-sung h3{display:none}.lu-tro .lu-chon-sung>b{font-size:15px;line-height:1.2}}
+.lu-tro .lu-ds canvas{display:block;width:100%;max-width:92px;height:auto;margin:0 auto}
+.lu-tro .lu-ds b{font-size:10.5px;font-weight:600;line-height:1.15;text-align:center;color:#d8ccf8}
+.lu-tro .lu-ds em,.lu-tro .lu-tile em{font:800 19px/1.05 'Baloo 2',sans-serif;font-style:normal}
+.lu-tro .lu-cam .lu-tile{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:4px 12px}
+.lu-tro .lu-cam .lu-tile small{display:block;font-size:12px;color:#d8ccf8}
+/* Dien thoai dung: moi nhom mot hang, o chon sung nam tren cung, hinh sung ben trai nut */
+@media(max-width:560px){
+  .lu-tro .lu-bang{grid-template-columns:minmax(0,1fr)}
+  .lu-tro .lu-nhom.n3{grid-column:auto}
+  .lu-tro .lu-chon-sung{order:-1;display:flex;align-items:center;justify-content:center;gap:6px}
+  .lu-tro .lu-chon-sung h3{display:none}
+  .lu-tro .lu-chon-sung canvas{margin:0;width:42%;max-width:150px}
+}
+@media(max-height:520px){
+  .lu-tro .lu-cam{padding:0 8px 10px}
+  .lu-tro .lu-cam-dau{padding:3px 14px;margin:0 -8px 4px}
+  .lu-tro .lu-cam-dau .go{min-height:34px;padding:3px 14px}
+  .lu-tro .lu-bang{gap:5px}
+  .lu-tro .lu-bang h3{margin:2px 0;font-size:12px}
+  .lu-tro .lu-ds button{min-height:40px;padding:1px}
+  .lu-tro .lu-ds canvas{max-width:56px}
+  .lu-tro .lu-ds b{display:none}
+  .lu-tro .lu-ds em{font-size:15px}
+  .lu-tro .lu-chon-sung{display:flex;align-items:center;justify-content:center;gap:4px;padding:2px 4px}
+  .lu-tro .lu-chon-sung h3,.lu-tro .lu-sung-nut>b{display:none}
+  .lu-tro .lu-chon-sung canvas{margin:0;width:34%;max-width:104px}
+  .lu-tro .lu-chon-sung div button{width:40px}
+  .lu-tro .lu-chon-sung output{min-width:62px;padding:2px 4px;font-size:18px}
+}
 /* Nut muc dan: vien theo bac sung */
 .lu-tro .lu-bets button[data-q="1"]{outline:2px solid #12d86a}.lu-tro .lu-bets button[data-q="2"]{outline:2px solid #ffa800}.lu-tro .lu-bets button[data-q="3"]{outline:3px solid #ff1e6a;outline-offset:1px}
 @media(max-width:560px){.lu-tro .lu-kn{right:5px;gap:6px}.lu-tro .lu-kn button,.lu-tro .lu-hoi{width:46px;height:46px}.lu-tro .lu-kn svg{left:10px;top:4px}.lu-tro .lu-hoi{left:5px}}

@@ -11,9 +11,9 @@ test('san choi: tran ca tang theo dien tich, ca thuc su len tran, boi vao tu ca 
     for (let i = 0; i < 7500; i++) { luStep(.02); for (const f of lu.fish) if (!f.doi && !da.has(f)) { da.add(f); const [a, b] = f.p, [c, d] = f.p.slice(6); huong[f.doc ? (d > b ? 2 : 3) : (c > a ? 0 : 1)]++; }
       if (i > 500) { dinh = Math.max(dinh, lu.fish.length); thay += lu.fish.filter(luSong).length; n++; } }
     return { tran, huong, dinh, thay: thay / n };`);
-  assert.deepEqual(r.tran, [40, 48, 56]);
+  assert.deepEqual(r.tran, [46, 56, 66]);
   assert.ok(r.huong.every(v => v > 30), 'du bon huong: ' + r.huong);
-  assert.ok(r.dinh <= 40 + 2 + 12, 'khong vuot tran (cong mot doi hinh): ' + r.dinh);
+  assert.ok(r.dinh <= 46 + 2 + 12, 'khong vuot tran (cong mot doi hinh): ' + r.dinh);
   assert.ok(r.thay > 17, 'so con tren man trung binh ' + r.thay);
 });
 
@@ -69,4 +69,12 @@ test('ca rai deu ca be tu luc moi mo, tung con nhin ro: khong don thanh mot dai 
     assert.ok(r.che < .22, `${v} so con chong sat nhau ${r.che}`);
     assert.ok(r.so > 18, `${v} so con ${r.so}`);
   }
+});
+
+test('sung nguoi choi giua day (co may hay khong), mot dan noi duoi tren cung mot duong boi', () => {
+  const r = chay(`const gx = [true, false].map(co => { lu.coMay = co; lu.may = null; luBan(); return luGun().x / lu.W; });
+    const dan = luDan(lu.loai[0], 0, 6); return { gx, duong: new Set(dan.map(f => JSON.stringify(f.p))).size, u: dan.map(f => f.u) };`);
+  assert.deepEqual(r.gx, [.5, .5]);
+  assert.equal(r.duong, 1);
+  assert.ok(r.u.every((u, i) => !i || u < r.u[i - 1]), 'con sau di sau con truoc: ' + r.u);
 });
