@@ -19,7 +19,7 @@ C. Các trò còn lại: đối chiếu đặc tả và dựng hình mới, mỗ
   1. (Đã xong 25/12) Đối chiếu phần chưa đẩy của ba agent bị ngắt, xem "Đã tự chọn".
   2. (Đã xong 25/12) Đo bố cục 17 ngôn ngữ ở điện thoại dọc 360px, sửa tràn chữ (`g/ngang.css`). Chưa đo máy tính, xoay ngang mới đo vài trò, còn vài chỗ lệch 2-4px.
 
-## Đợt hình và sảnh (chủ dự án giao 25/12 ~08:15) — phiên `hinh-2512` đang làm, phiên khác đừng làm trùng
+## Đợt hình và sảnh (chủ dự án giao 25/12 ~08:15) — TẠM DỪNG theo lời chủ dự án, chưa ai được làm tiếp; phần dở ở docs/cloud/dang-do/
 **Gửi ca `ca-2412-1915`:** chủ dự án bảo bỏ hẳn hình người và nhân vật xấu. Đừng vẽ nhân vật mới cho Bụi Đỏ, Mỏ Vàng, Xưởng Kẹo (mục 5 bên dưới); phần đó chuyển sang đợt này. Tệp phiên này giữ: `g/sanhsong.js`, `g/live.js`, `g/live.css`, `g/luoi.js`, `g/longho.css`, phần Rồng Hổ trong `g/ban.js`, `g/quangcao.*`, `g/taixiu.*`, `g/sicbo.*`, `g/baucua.*`, `g/xocdia.*`.
 
 Ảnh mẫu chủ dự án nhắc ("của người ta") chưa tới được phiên cloud: làm theo mô tả, có ảnh thì chỉnh lại. Hình, tên tự làm, không chép của hãng khác. Phong cách người lớn, ngầu, tả thực.
