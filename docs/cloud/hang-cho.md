@@ -45,9 +45,7 @@ Còn lại, ai rảnh thì nhận:
 1. Bước 10 của `docs/live-may-chu-giu-chip.md`: diễn tập trên bản chép dữ liệu THẬT (cần chủ dự án), đo tải qua proxy. Phần dữ liệu giả đã đo xong.
 2. Gộp chung mã nút Quay, Tự quay của các trò quay (`g/slot.js`, `g/quay.js`, `g/vuontrai.js`, `g/thantai.js`, `g/khongoc.js`).
 3. Tự đánh cho ghế Liêng ở bàn bài quản trị (DEV).
-4. Rồng Biển Mây: con rồng cạnh khung và ở màn thắng lớn còn kiểu hoạt hình, kém con rồng mới ở ô sảnh.
-5. Cảnh Rồng Hổ ở sảnh tải hai dải hình khoảng 280 và 310 KB: làm bản nhỏ cho điện thoại.
-6. `docs/thiet-ke-slot.md` còn tả nhân vật cũ của các trò quay.
+4. `ca/lop/rong.webp` (702 KB) ở sảnh điện thoại: làm bản nhỏ như dải Rồng Hổ.
 - Hình rồng, phượng ở bảng quảng cáo (1,7 MB): nén lại thì xấu đi rõ, giữ nguyên. Muốn nhẹ hơn thì xuất lại từ `assets/generated/nguon/linhthu*.py`.
 
 ## Chờ bạn
