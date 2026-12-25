@@ -136,7 +136,7 @@ function tao({ MUC: mucThem = [], AI_CUNG: cungThem = [], NHAT_KY_CHU: nkThem = 
         const moi = c.body.ma === undefined, v = moi ? { ma: `vt_${crypto.randomBytes(6).toString('hex')}`, cu: new Set() } : layVai(c), lydo = reason(c), quyen = docQuyen(c.body.quyen), ten = !moi && coSan(v.ma) ? v.ten : docTen(c.body.ten);
         if (moi && q('SELECT COUNT(*) n FROM vai_tro').get().n >= 50) bad('Đã có quá nhiều vai trò, hãy xóa bớt.');
         if (!coSan(v.ma) && ([...Object.keys(VAI), ...Object.entries(cacVai(q)).filter(([ma]) => ma !== v.ma).map(([, t]) => t)].some(t => nhinTen(t) === nhinTen(ten)))) bad('Đã có vai trò tên này.', 409);
-        if (!coSan(v.ma) && /^chu(?![a-z])/.test(ten.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase())) bad('Tên vai trò không được bắt đầu bằng chữ Chủ.', 409);
+        if (!coSan(v.ma) && /(^|[^a-z])chu(?![a-z])/.test(ten.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase())) bad('Tên vai trò không được có chữ Chủ.', 409);
         luu(v.ma, ten, quyen); ghi(c, moi ? 'Tạo vai trò' : 'Sửa vai trò', v.ma, ten, v.ten ?? ten, v.cu, quyen, lydo);
         return { ma: v.ma };
       }),

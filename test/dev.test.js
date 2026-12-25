@@ -178,7 +178,7 @@ const CHOI = {
       assert.equal(g.run('tlRank(w.live.tienlen.table[0])'), 12); assert.equal(g.json('w.live.tienlen.table').length, 1); g.run('tlAct(0, [16, 17, 18, 19])'); assert.match(g.json('w.live.tienlen.say'), /CHẶT HEO/); assert.match(g.nhan(), /VÁN SẮP SẴN: Chặt heo/);
       while (!g.json('w.live.tienlen.done')) { g.run('tlAct(0, tlBot(tlView(w.live.tienlen, 0)))'); may(); } }, 100, 380, /Bạn về nhất/] },
   // Giu truoc 26 x 100; toi trang thu 3 x 13 x 100 tru 5%
-  samloc: { toitrang: [g => g.bam('tl-deal'), 100, 220, /Sảnh mười lá! Bạn về nhất/], sam: [g => { g.bam('tl-deal'); g.run('smHoi(true); for (const la of [[48, 49, 50], [44, 45, 46], [40, 41, 42], [0]]) { tlAct(0, la); { const v = w.live.samloc; while (!v.done && v.turn) tlKieu.may(v); } }'); }, 100, 240, /Bạn báo Sâm thành công/] },
+  samloc: { toitrang: [g => g.bam('tl-deal'), 100, 210, /Sảnh mười lá! Bạn về nhất/], sam: [g => { g.bam('tl-deal'); g.run('smHoi(true); for (const la of [[48, 49, 50], [44, 45, 46], [40, 41, 42], [0]]) { tlAct(0, la); { const v = w.live.samloc; while (!v.done && v.turn) tlKieu.may(v); } }'); }, 100, 230, /Bạn báo Sâm thành công/] },
   demla: { toitrang: [g => g.bam('tl-deal'), 2600, 2600 + 3900 - 195, /Sảnh rồng! Bạn về nhất/] },
   phom: { u: [g => g.bam('pm-deal'), 100, 380, /Bạn ù!/], mayu: [g => g.bam('pm-deal'), 100, 0, /Tuyết Lan ù!/] },
   poker: { sanhrong: [g => g.bam('deal'), 100, 100000, /Sảnh rồng\. /], tuquy: [g => g.bam('deal'), 100, 15000, /Tứ quý\. /], sanhnho: [g => g.bam('deal'), 100, 1500, /Sảnh\. /] },

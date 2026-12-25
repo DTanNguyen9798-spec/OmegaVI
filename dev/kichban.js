@@ -7,6 +7,8 @@ const DEV_KICHBAN = (() => {
   const tru = (bo, bot) => { const s = new Set(bot.map(khoa)); return bo.filter(c => !s.has(khoa(c))); };
   // Bo bai du 52 la: dau o dau bo, rut lay tu cuoi bo theo dung thu tu ghi, phan con lai ngau nhien
   const bo = (dau, rut = []) => [...dau, ...tru(deck(), [...dau, ...rut]), ...rut.slice().reverse()];
+  // Sam Loc: phan con lai ngau nhien khong duoc cho may toi trang, neu khong kich ban hong
+  const boSam = dau => { for (;;) { const b = bo(dau); if (![1, 2, 3].some(p => smWhite(b.slice(p * 10, p * 10 + 10).map(tlCode)))) return b; } };
   const nhieuNhat = o => Object.entries(o).sort((a, b) => b[1] - a[1])[0]?.[0];
   // Poker Doi Bai: chia nam la roi (khong dung toi nam la muon ra), khi doi ca nam thi rnd chon dung cac la do
   const doi = muon => {
@@ -137,8 +139,8 @@ const DEV_KICHBAN = (() => {
       suyt: kb('Suýt: tới trắng thiếu lá A', 'Bạn có đủ từ 3 tới K, thiếu A mới thành sảnh rồng. Bảy Phong có bốn con 2 và tới trắng', () => ({ bai: bo([...[3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13].map((r, i) => [r, i % 4]), [3, 1], [4, 2], ...[0, 1, 2, 3].map(s => [2, s])]) })),
     },
     samloc: {
-      toitrang: kb('Tới trắng sảnh mười lá', 'Bạn có đủ 3 tới Q, thắng ngay', () => ({ bai: bo([3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((r, i) => [r, i % 4])), truoc: 0 })),
-      sam: kb('Bài báo Sâm chắc thắng', 'Bạn có ba con 2, ba con A, ba con K và một lá 3: báo Sâm rồi ra 2, A, K trước, lá 3 sau cùng', () => ({ bai: bo([[2, 0], [2, 1], [2, 2], [14, 0], [14, 1], [14, 2], [13, 0], [13, 1], [13, 2], [3, 0]]) })),
+      toitrang: kb('Tới trắng sảnh mười lá', 'Bạn có đủ 3 tới Q, thắng ngay', () => ({ bai: boSam([3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((r, i) => [r, i % 4])), truoc: 0 })),
+      sam: kb('Bài báo Sâm chắc thắng', 'Bạn có ba con 2, ba con A, ba con K và một lá 3: báo Sâm rồi ra 2, A, K trước, lá 3 sau cùng', () => ({ bai: boSam([[2, 0], [2, 1], [2, 2], [14, 0], [14, 1], [14, 2], [13, 0], [13, 1], [13, 2], [3, 0]]) })),
       suyt: kb('Suýt: tới trắng thiếu một lá', 'Bạn có 3 tới J, lá thứ mười là K nên không thành sảnh. Bảy Phong có bốn con 2 và tới trắng', () => ({ bai: bo([...[3, 4, 5, 6, 7, 8, 9, 10, 11, 13].map((r, i) => [r, i % 4]), ...[0, 1, 2, 3].map(s => [2, s])]) })),
     },
     demla: {

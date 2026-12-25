@@ -107,8 +107,8 @@ test('tên vai trò: thoát HTML, không trùng, không giả tên có sẵn, kh
   const m = await mo(t), chu = await m.quan('sep'), tao = ten => chu('POST', 'admin/pt/vaitro', { ten, quyen: [], reason: LY }).then(r => r.st);
   for (const x of ['Chủ', 'chu', ' CHỦ ', 'Quản  lý', 'ho tro']) assert.equal(await tao(x), 409, x); for (const x of ['', 'a', 'x'.repeat(31), 'a\nb', 'Ch\u200bủ', 'a\u202eb', 5, null, {}]) assert.equal(await tao(x), 400, String(x));
   for (const x of ['<img src=x onerror=1>', 'Сhủ', 'Ƈhủ', 'ᴄhủ', 'Chủ\u115f', 'Chủ\u3164', '\u3164\u3164', '\u2800\u2800', 'Chủ\u034f', '管理', '12', '..', 'a"b', 'a`b', '😀 vui']) assert.equal(await tao(x), 400, JSON.stringify(x));
-  for (const x of ['quanly', 'QuanLy', 'ketoan', 'ho-tro', 'Chủ.', 'C h ủ', 'Ｃhủ', 'chù']) assert.equal(await tao(x), 409, JSON.stringify(x));
-  assert.equal(await tao('Chăm khách (ca 2)'), 200); assert.equal(await tao('cham khach, ca 2'), 409); assert.equal(await tao('Trưởng nhóm Đêm & Ngày'), 200);
+  for (const x of ['quanly', 'QuanLy', 'ketoan', 'ho-tro', 'Chủ.', 'C h ủ', 'Ｃhủ', 'chù', 'Chủ (1)', 'Đồng Chủ', 'Quản 1ý', 'Quản Iý']) assert.equal(await tao(x), 409, JSON.stringify(x));
+  assert.equal(await tao('Chăm khách (ca 2)'), 200); assert.equal(await tao('Chuyên viên'), 200); assert.equal(await tao('cham khach, ca 2'), 409); assert.equal(await tao('Trưởng nhóm Đêm & Ngày'), 200);
   // Tren trang: moi cho hien ten vai deu qua esc
   const js = doc('admin-pt.js').split('\n').filter(l => !l.includes('prompt(')).join('\n'); // prompt hien chu tho, khong phai HTML
   assert.doesNotMatch(js, /\$\{(?:v|x|t)\.(?:ten|tenVai)\}/); assert.doesNotMatch(js, /Object\.entries\(r\.vai\)[^`]*`<option[^`]*>\$\{v\}/);

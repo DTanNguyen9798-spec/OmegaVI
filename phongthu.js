@@ -157,7 +157,7 @@ function gan({ store, Err, lim, LIM, pub, admin, day, playerOf, getPlayer, reaso
   // ---- Canh bao: moi loai, moi doi tuong, moi ngay mot dong ----
   function bao(ma, nang, nd) {
     const k = `${day()}|${ma}`, cu = q('SELECT 1 FROM canh_bao WHERE khoa = ?').get(k);
-    q('INSERT INTO canh_bao(khoa, luc, nang, nd) VALUES(?, ?, ?, ?) ON CONFLICT(khoa) DO UPDATE SET n = n + 1, luc = excluded.luc, nd = excluded.nd' + (/^(chinh_lon|tat_2lop|hai_sai|doi_nguong)/.test(ma) ? ', xem = NULL' : '')).run(k, Date.now(), +nang, nd.slice(0, 300));
+    q('INSERT INTO canh_bao(khoa, luc, nang, nd) VALUES(?, ?, ?, ?) ON CONFLICT(khoa) DO UPDATE SET n = n + 1, luc = excluded.luc, nd = excluded.nd' + (/^(chinh_lon|tat_2lop|hai_sai|doi_nguong|lech_so|do_qt)/.test(ma) ? ', xem = NULL' : '')).run(k, Date.now(), +nang, nd.slice(0, 300));
     if (inRa && !cu) console.warn(`[CẢNH BÁO] ${nd}`);
     // Gui ra ngoai sau khi giao dich dang chay da xong: lenh bi huy thi dong canh bao mat, khong gui
     if (guiNgoai && !cu) setImmediate(() => { try { if (q('SELECT 1 FROM canh_bao WHERE khoa = ?').get(k)) guiNgoai(ma, nang); } catch {} });
@@ -377,7 +377,7 @@ function gan({ store, Err, lim, LIM, pub, admin, day, playerOf, getPlayer, reaso
   // Nhat ky, canh bao cho nguoi khong phai Chu: bo dong noi ve muc chi Chu, va lenh cho duyet cua viec nguoi do khong lam duoc
   const lenhCua = (vai, id) => { const x = duyet && q('SELECT duong FROM pt_duyet WHERE id = ?').get(id); return !!x && coQuyen(vai, x.duong); };
   const thayNk = (vai, x) => vai === 'chu' || !B.nhatKyChu.includes(x.action) && (!/ lệnh lớn$/.test(x.action) || lenhCua(vai, Number(/^#(\d+)/.exec(x.detail)?.[1] ?? 0)));
-  const thayCb = (vai, khoa) => { const [, loai, id] = khoa.split(/[|:]/); return vai === 'chu' || !['doi_quyen', 'doi_nguong', 'dt_cu', 'km_cu'].includes(loai) && (!['cho_duyet', 'duyet_moi'].includes(loai) || lenhCua(vai, Number(id))); };
+  const thayCb = (vai, khoa) => { const [, loai, id] = khoa.split(/[|:]/); return vai === 'chu' || !['doi_quyen', 'doi_nguong', 'doi_vai', 'tao_qt', 'dt_cu', 'km_cu'].includes(loai) && (!['cho_duyet', 'duyet_moi'].includes(loai) || lenhCua(vai, Number(id))); };
   // Dong cu con ghi nguyen ma qua (nhat ky khong sua duoc) nen che luc tra ra
   const cheMa = s => s.replace(/"code":"[^"]+"/g, '"code":"(đã che)"').replace(/\bcode: "[^"]*" → "[^"]*"/g, 'code: (đã che)');
   function docNk(vai, truoc, n) {
