@@ -52,13 +52,16 @@ function ganMay() {
       if (cap === G.CAP_GOC[tro] && JSON.stringify(th) === JSON.stringify(G.CAP_TH[tro])) return goc(g);
       return tro === 'phom' ? G.capPm(g, cap, th) : tro === 'samloc' ? G.capSmDi(g, cap, th) : G.tlDanh(g, g.turn, G.capTl(g, g.turn, cap, th));
     };
-    // Thong ke van that: nguoi that chan bao nhieu lan khi chan duoc, may thang bao nhieu van. Van bi ep (kich ban, ep bai) khong tinh
+    // Cap cua ba ghe ghi vao van ngay luc chia: quan tri doi cap thi van sau moi theo, ke ca khi may chua di nuoc nao
+    const mo = NHIEU[tro].mo, chia = mo.lam;
+    mo.lam = (...a) => { const g = chia(...a); if (kho && !g.cap) g.capMay ||= [null, ...kho.cap(tro)]; return g; };
+    // Thong ke van that: nguoi that chan bao nhieu lan khi chan duoc, may thang bao nhieu van. Van bi ep (kich ban, ep bai, quan tri danh thay ghe may) khong tinh
     for (const [viec, f] of Object.entries(NHIEU[tro].viec)) NHIEU[tro].viec[viec] = (g, ...a) => {
       if (tro !== 'phom' && (viec === 'danh' || viec === 'bo') && !g.done && !g.turn && g.table && (tro === 'samloc' ? G.smChanDuoc(G.smDem(g.hands[0]), G.smSo(g.table)) >= 0 : G.tlLegal(g.hands[0], g.table, g.must).length)) {
         g.hoc ||= [0, 0]; g.hoc[0]++; if (viec === 'danh') g.hoc[1]++;
       }
       const xong = g.done, ra = f(g, ...a);
-      if (ra !== null && !xong && g.done && !g.sap && !g.ep && !g.cap) kho?.vanThat(tro, g);
+      if (ra !== null && !xong && g.done && !g.sap && !g.ep && !g.canThiep && !g.cap) kho?.vanThat(tro, g);
       return ra;
     };
   }

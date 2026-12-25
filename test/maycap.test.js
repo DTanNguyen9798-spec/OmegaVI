@@ -2,7 +2,7 @@
 const test = require('node:test'), assert = require('node:assert'), fs = require('node:fs'), path = require('node:path');
 const http = require('node:http'), os = require('node:os'), crypto = require('node:crypto');
 const { nap } = require('../maychoi.js'), { tuHoc } = require('../dev/maycap.js');
-const { taoDev } = require('../dev.js'), { setAdmin } = require('../server.js'), { hopLuat } = require('../choi.js');
+const { taoDev } = require('../dev.js'), { setAdmin } = require('../server.js'), { hopLuat, NHIEU } = require('../choi.js');
 const run = nap();
 run(fs.readFileSync(path.join(__dirname, '../dev/maycap-luat.js'), 'utf8'));
 run(`var xao = () => { const d = capBo(); for (let i = 51; i; i--) { const j = rnd(i + 1); [d[i], d[j]] = [d[j], d[i]]; } return d; };
@@ -102,14 +102,26 @@ test('quản trị chỉnh cấp từng ghế; ván thật được cộng vào 
   const sam = async () => (await goi('GET', 'admin/maycap', null, qt)).json.tro.find(x => x.tro === 'samloc');
   assert.deepEqual((await sam()).ghe, [5, 5, 5]);
   assert.equal((await goi('POST', 'admin/maycap/dat', { tro: 'samloc', ghe: [1, 2, 3] }, qt)).status, 200);
-  for (let v = 0; v < 20 && !(await sam()).hoc.some(h => h.that); v++) {
-    let r = await choi('samloc', { viec: 'mo', muc: 100 });
+  const choiSam = async r => {
     for (let i = 0; !r.kq.live.done && i < 60; i++) {
       const g = r.kq.live, to = { van: g.van, buoc: g.buoc };
       const l = g.hoi || !g.table ? null : run.tlLegal(g.hands[0], g.table, null).find(c => run.smBeats(run.smType(c), run.smType(g.table)));
       r = await choi('samloc', g.hoi ? { viec: 'khong', ...to } : !g.table ? { viec: 'danh', ...to, la: [Math.min(...g.hands[0])] } : l ? { viec: 'danh', ...to, la: [...l] } : { viec: 'bo', ...to });
     }
     assert.ok(r.kq.live.done);
-  }
+  };
+  for (let v = 0; v < 20 && !(await sam()).hoc.some(h => h.that); v++) await choiSam(await choi('samloc', { viec: 'mo', muc: 100 }));
   assert.deepEqual((await sam()).hoc.map(h => h.that), [1, 1, 1, 0, 0]);
+  // Đổi cấp khi ván đã chia mà máy chưa đi nước nào: ván đang dở giữ cấp lúc chia, ván sau mới theo cấp mới
+  let r; do { r = await choi('samloc', { viec: 'mo', muc: 100 }); } while (r.kq.live.done);
+  assert.equal(r.kq.live.hoi, 1); assert.equal(r.kq.live.capMay, undefined);
+  assert.equal((await goi('POST', 'admin/maycap/dat', { tro: 'samloc', ghe: [2, 2, 2] }, qt)).status, 200);
+  await choiSam(r);
+  assert.deepEqual((await sam()).hoc.map(h => h.that), [2, 2, 2, 0, 0]);
+  // Ván có quản trị ngồi ghế máy đánh thay (choi.js ghi canThiep) không tính vào thống kê
+  const vanCuoi = them => ({ ...hopLuat('smNew')(100, 0, [...Array(52).keys()], 1), done: false, white: undefined, hoi: 0, turn: 0, hands: [[0], [4], [8], [12]], capMay: [null, 2, 2, 2], ...them });
+  assert.notEqual(NHIEU.samloc.viec.danh(vanCuoi({ canThiep: true }), { la: [0] }), null);
+  assert.deepEqual((await sam()).hoc.map(h => h.that), [2, 2, 2, 0, 0]);
+  assert.notEqual(NHIEU.samloc.viec.danh(vanCuoi(), { la: [0] }), null);
+  assert.deepEqual((await sam()).hoc.map(h => h.that), [2, 5, 2, 0, 0]);
 });
