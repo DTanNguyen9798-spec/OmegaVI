@@ -48,7 +48,6 @@ Trả lời được câu nào thì trả lời; chưa trả lời thì việc k
 
 1. Tạo tài khoản quản trị cho người duyệt (trang quản trị, mục Bảo vệ, "Thêm quản trị").
 2. Gửi văn bản của luật sư về tiền thật trước khi làm thanh toán.
-3. Có gộp nhánh làm việc vào `main` không?
 
 ## Ghi chú kỹ thuật (không cần trả lời)
 - Công bằng và giới hạn chưa phủ: Casino Live (người chơi chỉ kiểm được hạt của mình nằm trong hạt chung của bàn, không kiểm được hạt người khác là thật, nên chưa loại được việc máy chủ tự thêm hạt để chọn kết quả; muốn loại phải dùng nguồn ngẫu nhiên công khai bên ngoài), ván khách chưa đăng nhập (rút ở trình duyệt, không bị chặn). Hạt bí mật nằm trong cơ sở dữ liệu nên ai mở được tệp đó thì đọc được; muốn giấu cả với quản trị phải tách dịch vụ rút số.
