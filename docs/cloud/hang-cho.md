@@ -10,6 +10,15 @@ A. Rồng Hổ: dựng cỡ đầy đủ bằng `longho_dau.py`, `longho_bai.py`
 B. Tài Xỉu còn thiếu: nặn bát, lịch sử ván, biển thắng lớn, ô sảnh dùng xúc xắc mới. "Cân cửa" và "hũ" chờ chủ dự án.
 C. Các trò còn lại: đối chiếu đặc tả và dựng hình mới, mỗi lần một trò. Hình tự làm, không chép của trang tham khảo.
 
+## Bàn giao (25/12, khoảng 06:50 giờ VN) — phiên điều phối cũ đóng theo yêu cầu chủ dự án
+
+- Luật chạy và số agent: `docs/cloud/LUAT.md` (đến hết 03/01/2027 càng nhiều agent càng tốt, từ 04/01 tối đa 4). Đã chạm hạn mức 5 giờ một lần đêm 24/12, 5 agent bị ngắt.
+- Lịch cloud đang bật: OmegaVI phút 15 và 45, OTA phút 45 và 15 mỗi giờ; "Gom hình OmegaVI mỗi giờ".
+- Lúc bàn giao, ca `ca-2412-1915` đang chạy; việc của ca đó xem mục "Sẵn sàng".
+- Hai việc mới giao, CHƯA có kết quả, bị dừng khi đóng phiên. Ai rảnh thì làm lại (xem `git log` trước, có thể một phần đã push):
+  1. (Đã xong 25/12) Đối chiếu phần chưa đẩy của ba agent bị ngắt, xem "Đã tự chọn".
+  2. Đo bố cục và sửa tràn chữ ở các ngôn ngữ ngoài tiếng Việt.
+
 ## Sẵn sàng (làm từ trên xuống)
 Cập nhật 25/12, 04:00 giờ VN (ca-2412-1915). Mỗi việc một nhóm file riêng nên giao song song được. Việc đụng chip, quyền: một agent sửa mỗi lúc, agent khác review trước khi push. Chữ mới gộp vào `g/en.js`, `g/ngu*.js` một lần ở cuối.
 
@@ -105,6 +114,7 @@ Trả lời được câu nào thì trả lời; chưa trả lời thì việc k
 - 25/12 rạng sáng, test mới: tắt ngang máy chủ giữa ván (`khoidonglai`), trộn ngẫu nhiên mọi đường chip (`trontien`, đã chạy hơn 82.000 lệnh không lệch).
 
 ## Đã tự chọn
+- Đối chiếu ba nhánh bị ngắt (25/12): hạn mức duyệt đã được làm lại đủ ở bản mới, riêng "1 điểm tính 10 chip" vẫn chờ chủ dự án (mục "Chờ bạn"). Cam kết Casino Live (DEV): hai máy cùng tài khoản đặt một ván thì giữ hạt của cả hai (tối đa 8), trước đây máy đặt trước bị báo oan "không khớp"; trang `/toi` nói rõ Live chỉ kiểm được một phần. Dịch câu báo của máy chủ ra 17 thứ tiếng (dịch máy, chưa có người bản ngữ đọc). CHƯA có agent khác review.
 - 25/12: hộp 18+ nhớ câu trả lời ở máy người chơi, không gửi lên máy chủ; chọn "chưa đủ" thì không vào được sảnh nhưng cho trả lời lại nếu bấm nhầm. Trang riêng như bàn VIP (DEV) chưa hỏi.
 - 25/12: lỗi trang giữ tối đa 500 dòng, 30 ngày, chỉ Chủ xem, không kèm tên, ví, địa chỉ mạng.
 - 25/12, đụng chip (DEV): mẻ bắn cá cũ còn dở từ trước khi khóa ví chỉ được hoàn đạn đang bay; trước đó máy hoàn cả phần đã thua. Chip đã hoàn dư trước đây không thu lại.

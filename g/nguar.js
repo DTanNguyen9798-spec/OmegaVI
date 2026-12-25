@@ -2304,4 +2304,45 @@ Tuần bắt đầu thứ Hai, tháng tính theo lịch, theo giờ máy chủ.|
 Số thua là chip đã đặt trừ chip các ván trả lại, tính vào ngày mở ván.|الخسارة هي ما راهنت به مطروحًا منه ما أعادته الجولات، وتُحسب في يوم بدء الجولة.
 Cam kết vừa đổi. Đặt lại.|تغيّر الالتزام للتو. ضع رهانك مرة أخرى.
 Mất kết nối|انقطع الاتصال
+Dữ liệu gửi lên quá lớn|البيانات المرسلة كبيرة جدًا
+Sai tên máy chủ|اسم الخادم غير صحيح
+Không hỗ trợ|غير مدعوم
+Yêu cầu không đến từ trang này|الطلب لم يأتِ من هذه الصفحة
+Cần gửi JSON|يجب الإرسال بصيغة JSON
+Mật khẩu từ # đến # ký tự.|كلمة المرور من # إلى # حرفًا.
+Tên này dễ nhầm với nhân viên của trang.|قد يُخلط هذا الاسم بموظفي الموقع.
+Chọn tên khác.|اختر اسمًا آخر.
+Mật khẩu này quá dễ đoán.|كلمة المرور هذه سهلة التخمين.
+Chọn câu dài hơn.|اختر عبارة أطول.
+Mật khẩu hiện tại không đúng.|كلمة المرور الحالية غير صحيحة.
+Mật khẩu mới phải khác mật khẩu cũ.|يجب أن تختلف كلمة المرور الجديدة عن القديمة.
+Tài khoản vừa thay đổi, thử lại.|تغيّر الحساب للتو، حاول مجددًا.
+Bản lưu sai|بيانات الحفظ غير صالحة
+Bản lưu sai ở mục @|بيانات الحفظ غير صالحة في الحقل @
+Cần ít nhất # điểm|يلزم # نقطة على الأقل
+Không có món này|لا يوجد هذا العنصر
+Khóa này đã dùng cho món khác.|استُخدم مفتاح الطلب هذا لعنصر آخر.
+Món này đang tạm dừng.|هذا العنصر متوقف مؤقتًا.
+Bạn đã có món này rồi.|لديك هذا العنصر بالفعل.
+Món này đã phát hết mức.|نفدت كمية هذا العنصر.
+Bạn còn chip ở bàn Casino Live.|لا تزال لديك رقائق على طاولة Casino Live.
+Mang chip về ví rồi xóa.|أعد الرقائق إلى محفظتك ثم احذف.
+Mật khẩu không đúng.|كلمة المرور غير صحيحة.
+Nhập tên tài khoản.|أدخل اسم الحساب.
+Tạm ngừng nhận cược để đối chiếu sổ chip.|الرهان متوقف مؤقتًا لمطابقة سجل الرقائق.
+Ván đang dở vẫn chơi nốt được.|يمكنك إنهاء الجولة الجارية.
+Phần thưởng của tài khoản này đang bị khóa.|مكافآت هذا الحساب مقفلة.
+Liên hệ hỗ trợ.|تواصل مع الدعم.
+Phần thưởng này đang tạm dừng.|هذه المكافأة متوقفة مؤقتًا.
+Hôm nay bạn đã nhận đủ mức của phần thưởng này.|بلغت حدّك اليومي لهذه المكافأة.
+Hôm nay phần thưởng này đã phát hết mức, mai quay lại nhé.|نفدت هذه المكافأة اليوم، عد غدًا.
+Giới hạn là số nguyên từ # trở lên, hoặc để trống.|الحد عدد صحيح من # فأكثر، أو اتركه فارغًا.
+Chọn thời gian khóa và xác nhận.|اختر مدة القفل وأكّد.
+Không thấy người chơi @.|لم يُعثر على اللاعب @.
+Vì vậy Casino Live chỉ kiểm được một phần.|لذلك لا يمكن التحقق من Casino Live إلا جزئيًا.
+Máy chủ biết trước hạt bí mật, nên có thể tự thêm hạt trước khi khóa cược, hoặc ngắt ván rồi hoàn chip, để chọn kết quả.|يعرف الخادم البذرة السرية مسبقًا، لذا يمكنه إضافة بذور من عنده قبل إغلاق الرهان، أو قطع الجولة وإعادة الرقائق، لاختيار النتيجة.
+Phần kiểm lại không loại trừ được việc đó.|إعادة التحقق لا تستبعد ذلك.
+Đã mở hạt: kiểm được một phần|كُشفت البذرة: يمكن التحقق جزئيًا
+Quá nhiều hạt trong một ván.|بذور كثيرة جدًا في جولة واحدة.
+Đợi ván sau.|انتظر الجولة التالية.
 `);

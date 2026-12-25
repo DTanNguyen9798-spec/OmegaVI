@@ -2304,4 +2304,45 @@ Tuần bắt đầu thứ Hai, tháng tính theo lịch, theo giờ máy chủ.|
 Số thua là chip đã đặt trừ chip các ván trả lại, tính vào ngày mở ván.|Verlies is wat je inzette min wat de rondes teruggaven, geteld op de dag dat de ronde begon.
 Cam kết vừa đổi. Đặt lại.|De vastlegging is net gewijzigd. Zet opnieuw in.
 Mất kết nối|Offline
+Dữ liệu gửi lên quá lớn|De verzonden gegevens zijn te groot
+Sai tên máy chủ|Verkeerde servernaam
+Không hỗ trợ|Niet ondersteund
+Yêu cầu không đến từ trang này|Het verzoek komt niet van deze pagina
+Cần gửi JSON|JSON is vereist
+Mật khẩu từ # đến # ký tự.|Een wachtwoord heeft # tot # tekens.
+Tên này dễ nhầm với nhân viên của trang.|Deze naam kan voor een medewerker van de site worden aangezien.
+Chọn tên khác.|Kies een andere naam.
+Mật khẩu này quá dễ đoán.|Dit wachtwoord is te makkelijk te raden.
+Chọn câu dài hơn.|Kies een langere zin.
+Mật khẩu hiện tại không đúng.|Het huidige wachtwoord klopt niet.
+Mật khẩu mới phải khác mật khẩu cũ.|Het nieuwe wachtwoord moet anders zijn dan het oude.
+Tài khoản vừa thay đổi, thử lại.|Het account is net gewijzigd, probeer opnieuw.
+Bản lưu sai|Ongeldige opslaggegevens
+Bản lưu sai ở mục @|Ongeldige opslaggegevens in veld @
+Cần ít nhất # điểm|Minstens # punten nodig
+Không có món này|Dit item bestaat niet
+Khóa này đã dùng cho món khác.|Deze aanvraagsleutel is al voor een ander item gebruikt.
+Món này đang tạm dừng.|Dit item is gepauzeerd.
+Bạn đã có món này rồi.|Je hebt dit item al.
+Món này đã phát hết mức.|Dit item is op.
+Bạn còn chip ở bàn Casino Live.|Je hebt nog fiches aan een Casino Live-tafel.
+Mang chip về ví rồi xóa.|Haal de fiches terug naar je portemonnee en verwijder daarna.
+Mật khẩu không đúng.|Verkeerd wachtwoord.
+Nhập tên tài khoản.|Voer de accountnaam in.
+Tạm ngừng nhận cược để đối chiếu sổ chip.|Inzetten gepauzeerd om de fichesadministratie te controleren.
+Ván đang dở vẫn chơi nốt được.|Een lopende ronde kun je afmaken.
+Phần thưởng của tài khoản này đang bị khóa.|De beloningen van dit account zijn geblokkeerd.
+Liên hệ hỗ trợ.|Neem contact op met de klantenservice.
+Phần thưởng này đang tạm dừng.|Deze beloning is gepauzeerd.
+Hôm nay bạn đã nhận đủ mức của phần thưởng này.|Je hebt vandaag het maximum van deze beloning bereikt.
+Hôm nay phần thưởng này đã phát hết mức, mai quay lại nhé.|Deze beloning is voor vandaag op, kom morgen terug.
+Giới hạn là số nguyên từ # trở lên, hoặc để trống.|Een limiet is een geheel getal vanaf #, of laat leeg.
+Chọn thời gian khóa và xác nhận.|Kies een blokkeerperiode en bevestig.
+Không thấy người chơi @.|Speler @ niet gevonden.
+Vì vậy Casino Live chỉ kiểm được một phần.|Casino Live is dus maar deels te controleren.
+Máy chủ biết trước hạt bí mật, nên có thể tự thêm hạt trước khi khóa cược, hoặc ngắt ván rồi hoàn chip, để chọn kết quả.|De server kent de geheime seed vooraf en kan dus zelf seeds toevoegen voordat de inzet sluit, of een ronde afbreken en de chips terugbetalen, om de uitslag te kiezen.
+Phần kiểm lại không loại trừ được việc đó.|De controle kan dat niet uitsluiten.
+Đã mở hạt: kiểm được một phần|Seed onthuld: deels te controleren
+Quá nhiều hạt trong một ván.|Te veel seeds in één ronde.
+Đợi ván sau.|Wacht op de volgende ronde.
 `);

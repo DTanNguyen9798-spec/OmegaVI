@@ -2304,4 +2304,45 @@ Tuần bắt đầu thứ Hai, tháng tính theo lịch, theo giờ máy chủ.|
 Số thua là chip đã đặt trừ chip các ván trả lại, tính vào ngày mở ván.|ยอดเสียคือชิปที่เดิมพันลบชิปที่แต่ละตาคืน นับในวันที่ตานั้นเริ่ม
 Cam kết vừa đổi. Đặt lại.|ค่าผูกมัดเพิ่งเปลี่ยน วางเดิมพันอีกครั้ง
 Mất kết nối|การเชื่อมต่อหลุด
+Dữ liệu gửi lên quá lớn|ข้อมูลที่ส่งมีขนาดใหญ่เกินไป
+Sai tên máy chủ|ชื่อเซิร์ฟเวอร์ไม่ถูกต้อง
+Không hỗ trợ|ไม่รองรับ
+Yêu cầu không đến từ trang này|คำขอไม่ได้มาจากหน้านี้
+Cần gửi JSON|ต้องส่งเป็น JSON
+Mật khẩu từ # đến # ký tự.|รหัสผ่านต้องมี # ถึง # ตัวอักษร
+Tên này dễ nhầm với nhân viên của trang.|ชื่อนี้อาจทำให้เข้าใจผิดว่าเป็นพนักงานของเว็บ
+Chọn tên khác.|กรุณาเลือกชื่ออื่น
+Mật khẩu này quá dễ đoán.|รหัสผ่านนี้เดาง่ายเกินไป
+Chọn câu dài hơn.|ใช้วลีที่ยาวกว่านี้
+Mật khẩu hiện tại không đúng.|รหัสผ่านปัจจุบันไม่ถูกต้อง
+Mật khẩu mới phải khác mật khẩu cũ.|รหัสผ่านใหม่ต้องไม่ซ้ำกับรหัสเดิม
+Tài khoản vừa thay đổi, thử lại.|บัญชีเพิ่งเปลี่ยนแปลง กรุณาลองใหม่
+Bản lưu sai|ข้อมูลบันทึกไม่ถูกต้อง
+Bản lưu sai ở mục @|ข้อมูลบันทึกไม่ถูกต้องที่ช่อง @
+Cần ít nhất # điểm|ต้องมีอย่างน้อย # แต้ม
+Không có món này|ไม่มีรายการนี้
+Khóa này đã dùng cho món khác.|รหัสคำขอนี้ใช้กับรายการอื่นไปแล้ว
+Món này đang tạm dừng.|รายการนี้หยุดชั่วคราว
+Bạn đã có món này rồi.|คุณมีรายการนี้แล้ว
+Món này đã phát hết mức.|รายการนี้แจกครบแล้ว
+Bạn còn chip ở bàn Casino Live.|คุณยังมีชิปอยู่ที่โต๊ะ Casino Live
+Mang chip về ví rồi xóa.|ย้ายชิปกลับกระเป๋าก่อนแล้วจึงลบ
+Mật khẩu không đúng.|รหัสผ่านไม่ถูกต้อง
+Nhập tên tài khoản.|กรอกชื่อบัญชี
+Tạm ngừng nhận cược để đối chiếu sổ chip.|หยุดรับเดิมพันชั่วคราวเพื่อกระทบยอดบัญชีชิป
+Ván đang dở vẫn chơi nốt được.|เล่นตาที่ค้างให้จบได้
+Phần thưởng của tài khoản này đang bị khóa.|รางวัลของบัญชีนี้ถูกล็อก
+Liên hệ hỗ trợ.|ติดต่อฝ่ายช่วยเหลือ
+Phần thưởng này đang tạm dừng.|รางวัลนี้หยุดชั่วคราว
+Hôm nay bạn đã nhận đủ mức của phần thưởng này.|วันนี้คุณรับรางวัลนี้ครบแล้ว
+Hôm nay phần thưởng này đã phát hết mức, mai quay lại nhé.|รางวัลวันนี้หมดแล้ว พรุ่งนี้มาใหม่นะ
+Giới hạn là số nguyên từ # trở lên, hoặc để trống.|ขีดจำกัดต้องเป็นจำนวนเต็มตั้งแต่ # ขึ้นไป หรือเว้นว่าง
+Chọn thời gian khóa và xác nhận.|เลือกระยะเวลาล็อกและยืนยัน
+Không thấy người chơi @.|ไม่พบผู้เล่น @
+Vì vậy Casino Live chỉ kiểm được một phần.|ดังนั้น Casino Live จึงตรวจสอบได้เพียงบางส่วน
+Máy chủ biết trước hạt bí mật, nên có thể tự thêm hạt trước khi khóa cược, hoặc ngắt ván rồi hoàn chip, để chọn kết quả.|เซิร์ฟเวอร์รู้ซีดลับล่วงหน้า จึงอาจเพิ่มซีดเองก่อนปิดรับเดิมพัน หรือยกเลิกรอบแล้วคืนชิป เพื่อเลือกผลลัพธ์ได้
+Phần kiểm lại không loại trừ được việc đó.|การตรวจซ้ำไม่สามารถตัดความเป็นไปได้นั้นออก
+Đã mở hạt: kiểm được một phần|เปิดเผยซีดแล้ว: ตรวจสอบได้บางส่วน
+Quá nhiều hạt trong một ván.|มีซีดมากเกินไปในหนึ่งรอบ
+Đợi ván sau.|โปรดรอรอบถัดไป
 `);

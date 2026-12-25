@@ -2304,4 +2304,45 @@ Tuần bắt đầu thứ Hai, tháng tính theo lịch, theo giờ máy chủ.|
 Số thua là chip đã đặt trừ chip các ván trả lại, tính vào ngày mở ván.|হার হলো বাজির চিপ থেকে রাউন্ডের ফেরত চিপ বাদ, রাউন্ড শুরুর দিনে ধরা হয়।
 Cam kết vừa đổi. Đặt lại.|প্রতিশ্রুতি এইমাত্র বদলেছে। আবার বাজি ধরুন।
 Mất kết nối|সংযোগ বিচ্ছিন্ন
+Dữ liệu gửi lên quá lớn|পাঠানো ডেটা অনেক বড়
+Sai tên máy chủ|সার্ভারের নাম ভুল
+Không hỗ trợ|সমর্থিত নয়
+Yêu cầu không đến từ trang này|অনুরোধটি এই পেজ থেকে আসেনি
+Cần gửi JSON|JSON পাঠাতে হবে
+Mật khẩu từ # đến # ký tự.|পাসওয়ার্ড # থেকে # অক্ষরের হতে হবে।
+Tên này dễ nhầm với nhân viên của trang.|এই নাম সাইটের কর্মী বলে ভুল হতে পারে।
+Chọn tên khác.|অন্য নাম বেছে নিন।
+Mật khẩu này quá dễ đoán.|এই পাসওয়ার্ড সহজেই অনুমান করা যায়।
+Chọn câu dài hơn.|আরও লম্বা বাক্যাংশ বেছে নিন।
+Mật khẩu hiện tại không đúng.|বর্তমান পাসওয়ার্ড ভুল।
+Mật khẩu mới phải khác mật khẩu cũ.|নতুন পাসওয়ার্ড পুরনো থেকে আলাদা হতে হবে।
+Tài khoản vừa thay đổi, thử lại.|অ্যাকাউন্টটি এইমাত্র বদলেছে, আবার চেষ্টা করুন।
+Bản lưu sai|সেভ ডেটা অবৈধ
+Bản lưu sai ở mục @|সেভ ডেটার @ অংশে ত্রুটি
+Cần ít nhất # điểm|কমপক্ষে # পয়েন্ট দরকার
+Không có món này|এমন কোনো আইটেম নেই
+Khóa này đã dùng cho món khác.|এই অনুরোধ কী অন্য আইটেমে ব্যবহৃত হয়েছে।
+Món này đang tạm dừng.|এই আইটেম আপাতত বন্ধ।
+Bạn đã có món này rồi.|এই আইটেম আপনার কাছে আগেই আছে।
+Món này đã phát hết mức.|এই আইটেম সব বিলি হয়ে গেছে।
+Bạn còn chip ở bàn Casino Live.|Casino Live টেবিলে আপনার চিপ রয়ে গেছে।
+Mang chip về ví rồi xóa.|চিপ ওয়ালেটে ফিরিয়ে তারপর মুছুন।
+Mật khẩu không đúng.|ভুল পাসওয়ার্ড।
+Nhập tên tài khoản.|অ্যাকাউন্টের নাম লিখুন।
+Tạm ngừng nhận cược để đối chiếu sổ chip.|চিপ খাতা মেলাতে বাজি সাময়িক বন্ধ।
+Ván đang dở vẫn chơi nốt được.|চলমান রাউন্ড শেষ করা যায়।
+Phần thưởng của tài khoản này đang bị khóa.|এই অ্যাকাউন্টের পুরস্কার লক করা।
+Liên hệ hỗ trợ.|সহায়তার সঙ্গে যোগাযোগ করুন।
+Phần thưởng này đang tạm dừng.|এই পুরস্কার আপাতত বন্ধ।
+Hôm nay bạn đã nhận đủ mức của phần thưởng này.|আজ এই পুরস্কারে আপনার সীমা পূর্ণ।
+Hôm nay phần thưởng này đã phát hết mức, mai quay lại nhé.|আজকের পুরস্কার শেষ, কাল আসুন।
+Giới hạn là số nguyên từ # trở lên, hoặc để trống.|সীমা # বা তার বেশি পূর্ণসংখ্যা, নয়তো ফাঁকা রাখুন।
+Chọn thời gian khóa và xác nhận.|লকের মেয়াদ বেছে নিশ্চিত করুন।
+Không thấy người chơi @.|খেলোয়াড় @ পাওয়া যায়নি।
+Vì vậy Casino Live chỉ kiểm được một phần.|তাই Casino Live শুধু আংশিক যাচাই করা যায়।
+Máy chủ biết trước hạt bí mật, nên có thể tự thêm hạt trước khi khóa cược, hoặc ngắt ván rồi hoàn chip, để chọn kết quả.|সার্ভার গোপন সিড আগে থেকেই জানে, তাই ফল বেছে নিতে বাজি বন্ধের আগে নিজে সিড যোগ করতে পারে, বা রাউন্ড থামিয়ে চিপ ফেরত দিতে পারে।
+Phần kiểm lại không loại trừ được việc đó.|পুনরায় যাচাই এটি নাকচ করতে পারে না।
+Đã mở hạt: kiểm được một phần|সিড প্রকাশিত: আংশিক যাচাইযোগ্য
+Quá nhiều hạt trong một ván.|এক রাউন্ডে খুব বেশি সিড।
+Đợi ván sau.|পরের রাউন্ডের জন্য অপেক্ষা করুন।
 `);

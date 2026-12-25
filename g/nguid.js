@@ -2304,4 +2304,45 @@ Tuần bắt đầu thứ Hai, tháng tính theo lịch, theo giờ máy chủ.|
 Số thua là chip đã đặt trừ chip các ván trả lại, tính vào ngày mở ván.|Kekalahan adalah chip yang dipasang dikurangi chip yang dikembalikan ronde, dihitung pada hari ronde dibuka.
 Cam kết vừa đổi. Đặt lại.|Komitmen baru saja berubah. Pasang taruhan lagi.
 Mất kết nối|Koneksi terputus
+Dữ liệu gửi lên quá lớn|Data yang dikirim terlalu besar
+Sai tên máy chủ|Nama server salah
+Không hỗ trợ|Tidak didukung
+Yêu cầu không đến từ trang này|Permintaan tidak berasal dari halaman ini
+Cần gửi JSON|Harus mengirim JSON
+Mật khẩu từ # đến # ký tự.|Kata sandi # sampai # karakter.
+Tên này dễ nhầm với nhân viên của trang.|Nama ini mudah dikira staf situs.
+Chọn tên khác.|Pilih nama lain.
+Mật khẩu này quá dễ đoán.|Kata sandi ini terlalu mudah ditebak.
+Chọn câu dài hơn.|Pilih frasa yang lebih panjang.
+Mật khẩu hiện tại không đúng.|Kata sandi saat ini salah.
+Mật khẩu mới phải khác mật khẩu cũ.|Kata sandi baru harus berbeda dari yang lama.
+Tài khoản vừa thay đổi, thử lại.|Akun baru saja berubah, coba lagi.
+Bản lưu sai|Data simpanan tidak valid
+Bản lưu sai ở mục @|Data simpanan tidak valid pada bagian @
+Cần ít nhất # điểm|Butuh minimal # poin
+Không có món này|Barang itu tidak ada
+Khóa này đã dùng cho món khác.|Kunci permintaan ini sudah dipakai untuk barang lain.
+Món này đang tạm dừng.|Barang ini sedang dijeda.
+Bạn đã có món này rồi.|Kamu sudah punya barang ini.
+Món này đã phát hết mức.|Barang ini sudah habis dibagikan.
+Bạn còn chip ở bàn Casino Live.|Kamu masih punya chip di meja Casino Live.
+Mang chip về ví rồi xóa.|Pindahkan chip ke dompet, lalu hapus.
+Mật khẩu không đúng.|Kata sandi salah.
+Nhập tên tài khoản.|Masukkan nama akun.
+Tạm ngừng nhận cược để đối chiếu sổ chip.|Taruhan dijeda untuk mencocokkan buku chip.
+Ván đang dở vẫn chơi nốt được.|Ronde yang berjalan tetap bisa diselesaikan.
+Phần thưởng của tài khoản này đang bị khóa.|Hadiah akun ini terkunci.
+Liên hệ hỗ trợ.|Hubungi dukungan.
+Phần thưởng này đang tạm dừng.|Hadiah ini sedang dijeda.
+Hôm nay bạn đã nhận đủ mức của phần thưởng này.|Kamu sudah mencapai batas hadiah ini hari ini.
+Hôm nay phần thưởng này đã phát hết mức, mai quay lại nhé.|Hadiah ini sudah habis hari ini, kembali besok.
+Giới hạn là số nguyên từ # trở lên, hoặc để trống.|Batas berupa bilangan bulat mulai #, atau kosongkan.
+Chọn thời gian khóa và xác nhận.|Pilih lama kunci dan konfirmasi.
+Không thấy người chơi @.|Pemain @ tidak ditemukan.
+Vì vậy Casino Live chỉ kiểm được một phần.|Karena itu Casino Live hanya bisa diverifikasi sebagian.
+Máy chủ biết trước hạt bí mật, nên có thể tự thêm hạt trước khi khóa cược, hoặc ngắt ván rồi hoàn chip, để chọn kết quả.|Server sudah tahu seed rahasia sebelumnya, jadi bisa menambahkan seed sendiri sebelum taruhan ditutup, atau menghentikan ronde lalu mengembalikan chip, untuk memilih hasil.
+Phần kiểm lại không loại trừ được việc đó.|Pemeriksaan ulang tidak dapat menyingkirkan kemungkinan itu.
+Đã mở hạt: kiểm được một phần|Seed dibuka: bisa diverifikasi sebagian
+Quá nhiều hạt trong một ván.|Terlalu banyak seed dalam satu ronde.
+Đợi ván sau.|Tunggu ronde berikutnya.
 `);

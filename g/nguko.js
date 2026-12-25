@@ -2304,4 +2304,45 @@ Tuần bắt đầu thứ Hai, tháng tính theo lịch, theo giờ máy chủ.|
 Số thua là chip đã đặt trừ chip các ván trả lại, tính vào ngày mở ván.|손실은 베팅한 칩에서 각 판이 돌려준 칩을 뺀 값이며, 판이 시작된 날에 계산합니다.
 Cam kết vừa đổi. Đặt lại.|커밋이 방금 바뀌었습니다. 다시 베팅하세요.
 Mất kết nối|연결이 끊겼습니다
+Dữ liệu gửi lên quá lớn|전송한 데이터가 너무 큽니다
+Sai tên máy chủ|서버 이름이 잘못되었습니다
+Không hỗ trợ|지원되지 않습니다
+Yêu cầu không đến từ trang này|이 페이지에서 보낸 요청이 아닙니다
+Cần gửi JSON|JSON 형식으로 보내야 합니다
+Mật khẩu từ # đến # ký tự.|비밀번호는 #~#자입니다.
+Tên này dễ nhầm với nhân viên của trang.|이 이름은 사이트 직원으로 오해할 수 있습니다.
+Chọn tên khác.|다른 이름을 선택하세요.
+Mật khẩu này quá dễ đoán.|이 비밀번호는 너무 쉽게 추측됩니다.
+Chọn câu dài hơn.|더 긴 문구를 사용하세요.
+Mật khẩu hiện tại không đúng.|현재 비밀번호가 틀렸습니다.
+Mật khẩu mới phải khác mật khẩu cũ.|새 비밀번호는 이전 것과 달라야 합니다.
+Tài khoản vừa thay đổi, thử lại.|계정이 방금 변경되었습니다. 다시 시도하세요.
+Bản lưu sai|저장 데이터가 잘못되었습니다
+Bản lưu sai ở mục @|저장 데이터의 @ 항목이 잘못되었습니다
+Cần ít nhất # điểm|최소 # 포인트가 필요합니다
+Không có món này|그런 아이템이 없습니다
+Khóa này đã dùng cho món khác.|이 요청 키는 다른 아이템에 이미 사용되었습니다.
+Món này đang tạm dừng.|이 아이템은 일시 중지되었습니다.
+Bạn đã có món này rồi.|이미 보유한 아이템입니다.
+Món này đã phát hết mức.|이 아이템은 모두 소진되었습니다.
+Bạn còn chip ở bàn Casino Live.|Casino Live 테이블에 칩이 남아 있습니다.
+Mang chip về ví rồi xóa.|칩을 지갑으로 옮긴 뒤 삭제하세요.
+Mật khẩu không đúng.|비밀번호가 틀렸습니다.
+Nhập tên tài khoản.|계정 이름을 입력하세요.
+Tạm ngừng nhận cược để đối chiếu sổ chip.|칩 장부 대조를 위해 베팅을 잠시 중단합니다.
+Ván đang dở vẫn chơi nốt được.|진행 중인 게임은 마칠 수 있습니다.
+Phần thưởng của tài khoản này đang bị khóa.|이 계정의 보상이 잠겨 있습니다.
+Liên hệ hỗ trợ.|고객 지원에 문의하세요.
+Phần thưởng này đang tạm dừng.|이 보상은 일시 중지되었습니다.
+Hôm nay bạn đã nhận đủ mức của phần thưởng này.|오늘 이 보상의 한도에 도달했습니다.
+Hôm nay phần thưởng này đã phát hết mức, mai quay lại nhé.|오늘 분량이 모두 소진되었습니다. 내일 다시 오세요.
+Giới hạn là số nguyên từ # trở lên, hoặc để trống.|한도는 # 이상의 정수이거나 비워 두세요.
+Chọn thời gian khóa và xác nhận.|차단 기간을 선택하고 확인하세요.
+Không thấy người chơi @.|플레이어 @ 을(를) 찾을 수 없습니다.
+Vì vậy Casino Live chỉ kiểm được một phần.|그래서 Casino Live는 일부만 검증할 수 있습니다.
+Máy chủ biết trước hạt bí mật, nên có thể tự thêm hạt trước khi khóa cược, hoặc ngắt ván rồi hoàn chip, để chọn kết quả.|서버는 비밀 시드를 미리 알고 있으므로 베팅 마감 전에 직접 시드를 추가하거나 라운드를 중단하고 칩을 환불해 결과를 고를 수 있습니다.
+Phần kiểm lại không loại trừ được việc đó.|재검증으로는 이를 배제할 수 없습니다.
+Đã mở hạt: kiểm được một phần|시드 공개됨: 일부 검증 가능
+Quá nhiều hạt trong một ván.|한 라운드에 시드가 너무 많습니다.
+Đợi ván sau.|다음 라운드를 기다리세요.
 `);

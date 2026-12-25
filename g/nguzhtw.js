@@ -2304,4 +2304,45 @@ Tuần bắt đầu thứ Hai, tháng tính theo lịch, theo giờ máy chủ.|
 Số thua là chip đã đặt trừ chip các ván trả lại, tính vào ngày mở ván.|虧損為下注的籌碼減去各局返還的籌碼，計入開局當天。
 Cam kết vừa đổi. Đặt lại.|承諾值剛有變動，請重新下注。
 Mất kết nối|連線已中斷
+Dữ liệu gửi lên quá lớn|送出的資料過大
+Sai tên máy chủ|伺服器名稱錯誤
+Không hỗ trợ|不支援
+Yêu cầu không đến từ trang này|請求並非來自本頁面
+Cần gửi JSON|需要傳送 JSON
+Mật khẩu từ # đến # ký tự.|密碼長度為 # 到 # 個字元。
+Tên này dễ nhầm với nhân viên của trang.|此名稱容易與網站工作人員混淆。
+Chọn tên khác.|請換一個名稱。
+Mật khẩu này quá dễ đoán.|這組密碼太容易被猜到。
+Chọn câu dài hơn.|請使用更長的詞句。
+Mật khẩu hiện tại không đúng.|目前的密碼不正確。
+Mật khẩu mới phải khác mật khẩu cũ.|新密碼必須與舊密碼不同。
+Tài khoản vừa thay đổi, thử lại.|帳戶剛剛有變動，請重試。
+Bản lưu sai|存檔資料無效
+Bản lưu sai ở mục @|存檔資料在欄位 @ 處無效
+Cần ít nhất # điểm|至少需要 # 積分
+Không có món này|沒有這件物品
+Khóa này đã dùng cho món khác.|此請求識別碼已用於另一件物品。
+Món này đang tạm dừng.|此物品暫停兌換。
+Bạn đã có món này rồi.|你已經擁有此物品。
+Món này đã phát hết mức.|此物品已發放完畢。
+Bạn còn chip ở bàn Casino Live.|你在真人娛樂桌上還有籌碼。
+Mang chip về ví rồi xóa.|請先將籌碼轉回錢包再刪除。
+Mật khẩu không đúng.|密碼錯誤。
+Nhập tên tài khoản.|請輸入帳戶名稱。
+Tạm ngừng nhận cược để đối chiếu sổ chip.|暫停投注，正在核對籌碼帳目。
+Ván đang dở vẫn chơi nốt được.|進行中的牌局仍可打完。
+Phần thưởng của tài khoản này đang bị khóa.|此帳戶的獎勵已被鎖定。
+Liên hệ hỗ trợ.|請聯絡客服。
+Phần thưởng này đang tạm dừng.|此獎勵暫停發放。
+Hôm nay bạn đã nhận đủ mức của phần thưởng này.|你今天領取此獎勵已達上限。
+Hôm nay phần thưởng này đã phát hết mức, mai quay lại nhé.|此獎勵今天已發完，請明天再來。
+Giới hạn là số nguyên từ # trở lên, hoặc để trống.|限額須為不小於 # 的整數，或留空。
+Chọn thời gian khóa và xác nhận.|請選擇鎖定時長並確認。
+Không thấy người chơi @.|找不到玩家 @。
+Vì vậy Casino Live chỉ kiểm được một phần.|因此 Casino Live 只能部分驗證。
+Máy chủ biết trước hạt bí mật, nên có thể tự thêm hạt trước khi khóa cược, hoặc ngắt ván rồi hoàn chip, để chọn kết quả.|伺服器事先知道秘密種子，因此可以在封盤前自行加入種子，或中斷該局並退還籌碼，藉此選擇結果。
+Phần kiểm lại không loại trừ được việc đó.|重新驗證無法排除這種情況。
+Đã mở hạt: kiểm được một phần|種子已公開：可部分驗證
+Quá nhiều hạt trong một ván.|一局中的種子過多。
+Đợi ván sau.|請等下一局。
 `);

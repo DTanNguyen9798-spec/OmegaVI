@@ -494,6 +494,21 @@ Tuần này: số thua chỉ tính từ ngày #/#/#, các ngày trước máy ch
 Tháng này: số thua chỉ tính từ ngày #/#/#, các ngày trước máy chủ chưa ghi đủ.|This month: losses are only counted from #/#/#; the server has no full record of earlier days.
 Tuần bắt đầu thứ Hai, tháng tính theo lịch, theo giờ máy chủ.|Weeks start on Monday and months follow the calendar, in server time.
 Số thua là chip đã đặt trừ chip các ván trả lại, tính vào ngày mở ván.|Loss is the chips you bet minus the chips rounds paid back, counted on the day the round opened.
+Mật khẩu không đúng.|Wrong password.
+Nhập tên tài khoản.|Enter the account name.
+Tạm ngừng nhận cược để đối chiếu sổ chip.|Betting is paused to reconcile the chip ledger.
+Phần thưởng của tài khoản này đang bị khóa.|Rewards for this account are locked.
+Liên hệ hỗ trợ.|Contact support.
+Phần thưởng này đang tạm dừng.|This reward is paused.
+Hôm nay bạn đã nhận đủ mức của phần thưởng này.|You have reached today's limit for this reward.
+Hôm nay phần thưởng này đã phát hết mức, mai quay lại nhé.|Today's budget for this reward is used up, come back tomorrow.
+Giới hạn là số nguyên từ # trở lên, hoặc để trống.|A limit is a whole number of # or more, or leave it blank.
+Chọn thời gian khóa và xác nhận.|Choose a lock period and confirm.
+Không thấy người chơi @.|Player @ not found.
+Vì vậy Casino Live chỉ kiểm được một phần.|So Casino Live can only be partly verified.
+Máy chủ biết trước hạt bí mật, nên có thể tự thêm hạt trước khi khóa cược, hoặc ngắt ván rồi hoàn chip, để chọn kết quả.|The server knows the secret seed in advance, so it could add seeds of its own before betting closes, or abort a round and refund the chips, to choose the result.
+Phần kiểm lại không loại trừ được việc đó.|The check cannot rule that out.
+Đã mở hạt: kiểm được một phần|Seed revealed: partly verifiable
 `;
 for (const l of VH_TU.trim().split('\n')) { const i = l.indexOf('|'); if (!enMap.has(l.slice(0, i))) enMap.set(l.slice(0, i), l.slice(i + 1)); } // tep g/ngu<ma>.js co the da nap truoc
 // g/en.js da dich trang truoc khi co cac dong tren: quet lai chu co san (tieng Anh; ngon ngu khac quet sau khi nap xong tep)

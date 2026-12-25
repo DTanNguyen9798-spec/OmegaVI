@@ -4,6 +4,7 @@
 // Gioi han: hat nam trong co so du lieu, ai mo duoc tep do thi doc duoc. Cach nay chi chung minh so khong bi doi sau khi cam ket.
 const crypto = require('node:crypto');
 const T = require('./congbang-tinh.js'), { PHIEN } = require('./tinhlai.js');
+const HAT_TOI_DA = 8; // Casino Live: so hat khac nhau nhieu nhat cua mot nguoi trong mot van
 const GIU_SO = 5000; // so lan rut nhieu nhat ghi lai (me ca dai)
 
 // ap: { tile, hu } muc tra va muc hu ap luc mo van, ghi vao bien lai de trang /toi tinh lai tien tra. luat: phien ban ma tro luc do
@@ -54,8 +55,11 @@ function taoCongBangLive({ store: { db, q }, Err }) {
     gop(van, ban, pid, cuoc) {
       const ck = camKet(van, ban), k = cuoc.hatKhach;
       if (cuoc.camKet !== undefined && cuoc.camKet !== ck) throw new Err(400, 'Cam kết vừa đổi. Đặt lại.');
-      q(`INSERT INTO cb_live_hat VALUES(?, ?, ?, ?, ?) ON CONFLICT DO UPDATE SET thay = MIN(thay, excluded.thay), hat = CASE WHEN excluded.hat = '' THEN hat ELSE excluded.hat END`)
-        .run(van, ban, pid, typeof k === 'string' && /^[\w-]{1,64}$/.test(k) ? k : '', cuoc.camKet === ck ? 1 : 0);
+      // Hai may, hai tab dat cung van thi giu MOI hat (noi bang dau cham): hat gui sau de len hat truoc thi may gui truoc bi /toi bao oan la khong khop
+      const cu = q('SELECT hat, thay FROM cb_live_hat WHERE van = ? AND ban = ? AND pid = ?').get(van, ban, pid), l = cu?.hat ? cu.hat.split('.') : [];
+      if (typeof k === 'string' && /^[\w-]{1,64}$/.test(k) && !l.includes(k)) l.push(k);
+      if (l.length > HAT_TOI_DA) throw new Err(400, 'Quá nhiều hạt trong một ván. Đợi ván sau.');
+      q('INSERT OR REPLACE INTO cb_live_hat VALUES(?, ?, ?, ?, ?)').run(van, ban, pid, l.join('.'), cuoc.camKet === ck && cu?.thay !== 0 ? 1 : 0);
     },
     // Khoa cuoc xong: so cua van lay tu day. luu(n) chay trong giao dich chot van; van khong ai dat thi bo
     lay(van, ban) {
