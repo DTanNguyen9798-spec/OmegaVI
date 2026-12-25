@@ -53,7 +53,7 @@ test('bản HTTPS bắt buộc hai lớp: chưa cài thì chỉ mở được m�
 
 test('vai trò: đường không khai thì chỉ Chủ làm được; hạn mức cộng chip; luôn còn một Chủ', async t => {
   const m = await mo(t, { limits: { hanMuc: 1000, baoChinh: 5000 } }), p = await m.nguoi('khach_a'), chu = await m.quan('sep'), ql = await m.quan('quanly1', 'quanly'), kt = await m.quan('ketoan1', 'ketoan'), ht = await m.quan('hotro1', 'hotro');
-  const CHI_CHU = ['POST /api/admin/qt/tile', 'POST /api/admin/qt/them', 'POST /api/admin/pt/vai', 'POST /api/admin/pt/duoi', 'POST /api/admin/qt/may/tao', 'POST /api/admin/qt/may/cai', 'POST /api/admin/qt/lech'];
+  const CHI_CHU = ['POST /api/admin/qt/tile', 'POST /api/admin/qt/them', 'POST /api/admin/pt/vai', 'POST /api/admin/pt/duoi', 'POST /api/admin/pt/tao', 'POST /api/admin/qt/may/tao', 'POST /api/admin/qt/may/cai', 'POST /api/admin/qt/lech'];
   for (const k of CHI_CHU) { const [g, d] = k.split(' '); for (const c of [ql, kt, ht]) assert.equal((await c(g, d.slice(5))).st, 403, k); assert.notEqual((await chu(g, d.slice(5))).st, 403, k); }
   for (const k of Object.keys(m.app.routes).filter(k => m.app.routes[k].role === 'admin')) for (const v of ['ketoan', 'hotro']) if (/chinh|chuyen|adjust|promo|game|feature|tile|them|may\/|pt\/|mon$/.test(k) && k.startsWith('POST')) assert.equal(PT.duocLam(v, k), false, `${v} ${k}`);
   for (const v of ['quanly', 'ketoan', 'hotro', 'la', undefined]) assert.equal(PT.duocLam(v, 'POST /api/admin/duong-moi'), false); assert.equal(PT.duocLam('hotro', 'GET /api/admin/config'), false, 'config có mã quà');
@@ -159,4 +159,42 @@ test('dòng lệnh: sao lưu, thử khôi phục, kiểm nhật ký, vai trò, t
   r = chay('--kiem-nhat-ky'); assert.equal(r.status, 0); assert.match(r.stdout, /Dấu cuối: [0-9a-f]{16}/);
   r = chay('--vai-tro', 'sep', 'hotro'); assert.equal(r.status, 0, r.stderr); assert.equal(chay('--vai-tro', 'sep', 'vua').status, 1); assert.equal(chay('--tat-2lop', 'ai_do').status, 1); assert.equal(chay('--tat-2lop', 'sep').status, 0);
   const s = openDb(dir); assert.equal(s.q('SELECT vai FROM admins').get().vai, 'hotro'); assert.equal(s.kiemNhatKy().hong, null); s.db.close();
+});
+
+test('thêm quản trị trên trang: chỉ Chủ, phải gõ lại mật khẩu, không đè tài khoản đã có', async t => {
+  const m = await mo(t), chu = await m.quan('sep'), ql = await m.quan('quanly1', 'quanly');
+  const tao = (c, o) => c('POST', 'admin/pt/tao', { ten: 'phuta', pass: 'cau-mat-khau-dai-9', vai: 'quanly', cua: MK, ...o });
+  assert.equal((await tao(ql)).st, 403);
+  assert.equal((await tao(m.khach())).st, 401);
+  assert.equal((await tao(chu, { cua: 'sai-mat-khau-ne' })).st, 400);
+  assert.equal((await tao(chu, { vai: 'vua' })).st, 400);
+  assert.equal((await tao(chu, { pass: 'ngan' })).st, 400);
+  assert.equal((await tao(chu, { ten: 'SEP' })).st, 409);
+  assert.equal(m.app.q('SELECT COUNT(*) n FROM admins').get().n, 2);
+  assert.equal((await tao(chu)).st, 200);
+  assert.equal((await tao(chu)).st, 409);
+  const moi = await m.khach()('POST', 'admin/login', { name: 'phuta', pass: 'cau-mat-khau-dai-9' }); assert.equal(moi.st, 200); assert.equal(moi.j.vai, 'quanly');
+  assert.equal((await m.khach()('POST', 'admin/login', { name: 'sep', pass: MK })).st, 200);
+  assert.equal(m.app.q("SELECT detail FROM audit WHERE action = 'Tạo quản trị' ORDER BY id DESC LIMIT 1").get().detail, 'phuta');
+  assert.equal(m.canh('tao_qt:phuta').length, 1);
+});
+
+test('thêm quản trị: đã bật hai lớp thì thiếu mã là không tạo được', async t => {
+  const m = await mo(t), a = await m.quan('sep');
+  const { ma: khoa } = (await a('POST', 'admin/2lop/tao')).j;
+  const bi = Buffer.from([...khoa].map(c => 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567'.indexOf(c).toString(2).padStart(5, '0')).join('').match(/.{8}/g).map(x => parseInt(x, 2)));
+  const du = (await a('POST', 'admin/2lop/bat', { ma: PT.maTotp(bi, PT.buocNay() - 1), pass: MK })).j.du;
+  const o = { ten: 'phuta', pass: 'cau-mat-khau-dai-9', vai: 'chu', cua: MK };
+  assert.equal((await a('POST', 'admin/pt/tao', o)).st, 401);
+  assert.equal(m.app.q('SELECT COUNT(*) n FROM admins').get().n, 1);
+  assert.equal((await a('POST', 'admin/pt/tao', { ...o, ma: du[0] })).st, 200);
+});
+
+test('thêm quản trị: đổi mật khẩu cùng lúc thì phiên cũ không tạo được tài khoản', async t => {
+  const m = await mo(t), a = await m.quan('sep'), cu = m.khach(); await cu('POST', 'admin/login', { name: 'sep', pass: MK });
+  const [doi, tao] = await Promise.all([a('POST', 'admin/matkhau', { cu: MK, moi: 'cau-mat-khau-moi-7' }), cu('POST', 'admin/pt/tao', { ten: 'phuta', pass: 'cau-mat-khau-dai-9', vai: 'chu', cua: MK })]);
+  assert.equal(doi.st, 200);
+  // Tao xong truoc khi doi mat khau xong thi la lenh hop le cua phien con song; xong sau thi phai bi tu choi
+  const l = m.app.q("SELECT action FROM audit WHERE action IN ('Đổi mật khẩu', 'Tạo quản trị') ORDER BY id").all().map(x => x.action);
+  assert.ok(!l.slice(l.indexOf('Đổi mật khẩu') + 1).includes('Tạo quản trị'), `tạo quản trị sau khi đổi mật khẩu (trả ${tao.st})`);
 });

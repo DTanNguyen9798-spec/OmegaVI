@@ -25,11 +25,12 @@
   };
   // Casino Live (g/live.js dung chung voi LIVE nen khong sua o do): lenh dat kem cam ket cua van va hat cua may nay, moi van mot hat
   // Ghi cam ket va hat da gui vao may nay de trang /toi doi chieu voi bien lai: may chu doi hat sau van thi lo ra. Khoa: ma van (tro nhieu buoc: ma cua lenh mo van); banvip-web.js ghi cung kho
+  // moi = null: bo muc do
   const luuCamKet = (ma, moi) => {
     try {
       let kho; try { kho = JSON.parse(localStorage.getItem('ov_camket')); } catch { }
       const { [ma]: cu, ...con } = kho ?? {};
-      localStorage.setItem('ov_camket', JSON.stringify(Object.fromEntries([...Object.entries(con), [ma, moi]].slice(-300))));
+      localStorage.setItem('ov_camket', JSON.stringify(Object.fromEntries([...Object.entries(con), ...(moi ? [[ma, moi]] : [])].slice(-300))));
       return cu;
     } catch { } // het cho hay bi chan: van dat binh thuong, /toi bao khong doi chieu duoc
   };
@@ -40,19 +41,25 @@
       if (cuoc.camKet && !(['ban', 'phao'].includes(cuoc.viec) && me?.may && !me.done)) luuCamKet(ma, { c: cuoc.camKet, h: cuoc.hatKhach }); // me ca dang do dung hat cua lenh mo me, khong phai cam ket vua lay
     } catch { }
     if (url !== '/api/live/dat' || document.documentElement?.dataset?.moi === 'LIVE') return layGoc(url, o); // LIVE chua co cam ket cho Casino Live
-    let ma, cu, lenh;
+    let ma, cu, lenh, k;
     try {
       const b = JSON.parse(o.body), truoc = daGui.get(lenh = b.ma);
       // Gui lai cung ma: may chu chi tinh lan dau, nen than phai y het lan dau. Kem cam ket moi lay thi may nay luu mot hat ma may chu khong he nhan, /toi bao oan
-      if (truoc) { o = { ...o, body: truoc.body }; ({ ma, cu } = truoc); }
-      else if (live[b.ban]?.van !== b.van) live[b.ban] = { ...await (await layGoc(`/api/congbang/live?ban=${b.ban}`, han())).json(), hat: Array.from(crypto.getRandomValues(new Uint8Array(16)), x => x.toString(16).padStart(2, '0')).join('') };
-      const k = !truoc && live[b.ban];
-      if (k && k.van === b.van) o = { ...o, body: JSON.stringify({ ...b, camKet: k.camKet, hatKhach: k.hat }) };
-      if (k && k.van === b.van && k.camKet) cu = luuCamKet(ma = `live:${b.ban}:${b.van}`, { c: k.camKet, h: k.hat });
+      if (truoc) { o = { ...o, body: truoc.body }; ({ ma, cu, k } = truoc); }
+      else { // hai lenh cung luc dung chung mot lan hoi, chung mot hat
+        const x = live[b.ban]?.van === b.van ? live[b.ban] : live[b.ban] = { van: b.van, hoi: (async () => ({ ...await (await layGoc(`/api/congbang/live?ban=${b.ban}`, han())).json(), hat: Array.from(crypto.getRandomValues(new Uint8Array(16)), x => x.toString(16).padStart(2, '0')).join('') }))() };
+        try { k = await x.hoi; } finally { if (k?.van !== b.van) { k = undefined; if (live[b.ban] === x) delete live[b.ban]; } } // hong hay lech van: lan sau hoi lai
+      }
+      if (!truoc && k) o = { ...o, body: JSON.stringify({ ...b, camKet: k.camKet, hatKhach: k.hat }) };
+      if (!truoc && k?.camKet) cu = luuCamKet(ma = `live:${b.ban}:${b.van}`, { c: k.camKet, h: k.hat });
     } catch { } // mat mang hay het 4 giay (lenh dat tu het gio sau 6 giay): may chu van cam ket, chi la may nay khong gop hat
-    if (lenh) { daGui.set(lenh, { body: o.body, ma, cu }); if (daGui.size > 50) daGui.delete(daGui.keys().next().value); }
+    if (lenh) { daGui.set(lenh, { body: o.body, ma, cu, k }); if (daGui.size > 50) daGui.delete(daGui.keys().next().value); }
     const r = await layGoc(url, o);
-    if (cu && r.status >= 400 && r.status < 500) luuCamKet(ma, cu); // lenh them bi tu choi: may chu con giu hat cua lenh truoc
+    if (ma && r.status < 300) { k.nhan = true; luuCamKet(ma, { c: k.camKet, h: k.hat }); } // ghi lai: lenh khac vua bi tu choi co the da bo muc nay
+    if (ma && r.status >= 400 && r.status < 500) {
+      if (cu && (cu.h !== k.hat || k.nhan)) luuCamKet(ma, cu); // lenh them bi tu choi: may chu con giu hat cua lenh truoc
+      else if (!k.nhan) { const nay = luuCamKet(ma, null); if (nay && nay.h !== k.hat) luuCamKet(ma, nay); } // may chu khong nhan hat nay: bo, tru khi tab khac da ghi hat cua no
+    }
     return r;
   };
   // Muc tra va muc hu man choi dang hien: may chu tu choi neu quan tri vua doi

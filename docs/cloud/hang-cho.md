@@ -17,7 +17,17 @@ C. Các trò còn lại: đối chiếu đặc tả và dựng hình mới, mỗ
 - Lúc bàn giao, ca `ca-2412-1915` đang chạy; việc của ca đó xem mục "Sẵn sàng".
 - Hai việc mới giao, CHƯA có kết quả, bị dừng khi đóng phiên. Ai rảnh thì làm lại (xem `git log` trước, có thể một phần đã push):
   1. (Đã xong 25/12) Đối chiếu phần chưa đẩy của ba agent bị ngắt, xem "Đã tự chọn".
-  2. Đo bố cục và sửa tràn chữ ở các ngôn ngữ ngoài tiếng Việt.
+  2. (Đã xong 25/12) Đo bố cục 17 ngôn ngữ ở điện thoại dọc 360px, sửa tràn chữ (`g/ngang.css`). Chưa đo máy tính, xoay ngang mới đo vài trò, còn vài chỗ lệch 2-4px.
+
+## Chủ dự án quyết ngày 25/12 (làm TRƯỚC mục "Sẵn sàng"; việc đụng chip, quyền phải có agent khác review)
+1. Sâm Lốc: đưa vào game, không bỏ. Mức thưởng chỉnh được trên trang quản trị; mức mặc định hạ cho đến khi đo người chơi giỏi thu dưới 100%.
+2. Đầu tư mô phỏng và hoa hồng nhiều tầng: làm tiếp. Giá trị và lãi từng gói chỉnh trên trang quản trị, mục này chỉ Chủ thấy (máy chủ cũng chỉ cho Chủ). CHỈ chip chơi: không nối với nạp, rút hay tiền thật.
+3. Sao lưu: bản DEV cũng có sao lưu tự động. Bản thật: thử trên bản chép dữ liệu, ổn mới bật.
+4. Ngưỡng 10 triệu: hệ số đếm điểm chỉnh được trên trang quản trị (mặc định 10); thêm ngưỡng tổng cả hệ thống mỗi 24 giờ.
+5. Theo đề xuất: khóa hũ Tiến Lên, Đếm Lá; vẽ nhân vật mới cho Bụi Đỏ, Mỏ Vàng, Xưởng Kẹo; không làm "cân cửa"; chưa làm mã tin nhắn; chưa đưa game lên mạng; không tự dừng phiếu "bị chiếm"; giữ tên trong nhật ký cũ; không bù hạn mã khuyến mãi.
+6. Tiền thật: chủ dự án cho biết luật sư đã trả lời bằng văn bản là được dùng tiền thật ở Curaçao. Văn bản chưa có trong kho, phạm vi (giấy phép nào, nhận người ở đâu) chưa kiểm được. Chưa làm thanh toán thật; giữ chip chơi.
+7. Thêm quản trị ngay trên trang (mục Bảo vệ, chỉ Chủ): XONG 25/12. Còn để ý: một Chủ tự tạo tài khoản thứ hai để duyệt lệnh của mình thì chỉ có cảnh báo, không chặn.
+8. Phân quyền kiểu ERP (chủ dự án giao 25/12): Chủ tự tạo, sửa vai trò và tick từng quyền (xem, sửa, duyệt) cho mỗi mục của trang quản trị; gán vai trò cho tài khoản. Máy chủ chặn theo đúng quyền đó (không chỉ ẩn nút), mục chưa khai quyền thì chỉ Chủ; chỉ Chủ chỉnh được phân quyền; bốn vai đang có giữ nguyên quyền làm mặc định; ghi nhật ký mọi lần đổi; agent khác review trước khi push.
 
 ## Sẵn sàng (làm từ trên xuống)
 Cập nhật 25/12, 07:15 giờ VN (ca-2412-1915). Có phiên khác cùng làm: gộp nhánh làm việc trước khi đẩy, đừng sửa trùng tệp đang ghi dưới đây.
@@ -36,21 +46,8 @@ Còn lại, ai rảnh thì nhận:
 ## Chờ bạn
 Trả lời được câu nào thì trả lời; chưa trả lời thì việc khác vẫn chạy.
 
-1. **Thêm người duyệt:** hãy tạo tài khoản quản trị cho một người khác bạn (`node dev.js tao-admin <tên>`). Chỉ có một quản trị thì lệnh cộng từ 10 triệu chip không ai duyệt được.
-2. **Sâm Lốc** (chưa đưa vào game): người chơi giỏi gần hòa với máy, có thể thắng nhiều hơn thua. Hạ mức thưởng, dạy máy thêm, hay bỏ trò?
-3. **Hũ của Tiến Lên và Đếm Lá** đang khóa vì chưa chứng minh được người giỏi không ăn lời được. Đề xuất: cứ khóa. Bạn đồng ý không?
-4. **Nhân vật ba trò quay** (Bụi Đỏ, Mỏ Vàng, Xưởng Kẹo) đang dùng tạm con rồng. Làm nhân vật mới, lấy lại hình cũ (kiểu mắt to), hay giữ rồng?
-5. **Tài Xỉu "cân cửa"** (trả lại phần cược chênh giữa Tài và Xỉu): có làm không? Đề xuất: không.
-6. **Đầu tư mô phỏng và hoa hồng nhiều tầng:** có đưa lên bản thật không? Hiện ba gói đầu tư đều chắc chắn lời.
-7. **Mã xác minh qua tin nhắn:** có muốn làm không? Phải trả phí cho nhà gửi tin.
-8. **Đưa game lên mạng:** cần thuê máy chủ, mua tên miền (tốn tiền). Muốn mở lúc nào?
-9. **Tiền thật, giấy phép:** cần bạn hỏi luật sư trước; hiện chỉ dùng chip chơi.
-10. **Báo giả "bị chiếm" (bản DEV):** chủ thật gửi yêu cầu mới thì phiếu của người báo giả vẫn chạy hết 24 giờ, bạn phải tự bấm "Báo giả". Có muốn máy tự dừng phiếu đó không? Đề xuất: không, vì kẻ phá cũng dùng cách đó chặn được chủ thật mãi.
-11. **Sao lưu tự động ở bản thật** đang tắt, vì có xóa bản cũ mà bạn chưa thử. Bật không? Bật bằng dòng `SAO_LUU_GIO=24` trong `may-chu.env`; nên thử trước với một bản chép dữ liệu. Chưa bật thì tự chạy `node server.js --sao-luu`.
-- **Tên người đã xóa tài khoản trong dữ liệu cũ (DEV):** nhật ký ghi trước bản sửa, nội dung tự gõ trong phiếu hỗ trợ và nhật ký quản trị vẫn còn tên. Giữ, hay cho phép xóa tên?
-- **Ngưỡng 10 triệu chip (DEV):** tính theo từng người nhận và từng quản trị, nên chia nhỏ ra nhiều tài khoản và nhiều quản trị vẫn qua. Có thêm ngưỡng tổng cả hệ thống mỗi 24 giờ không?
-- **Điểm trong ngưỡng 10 triệu (DEV):** điểm đang được đếm ngang chip, nhưng 10 điểm đổi được 100 chip, nên 10 triệu điểm thật ra là 100 triệu chip. Đếm điểm gấp 10 không? Đề xuất: có.
-- **Mã khuyến mãi hết hạn trong lúc người chơi tự khóa:** có bù hạn không? Đề xuất: không, vì khóa ngắn có thể bị dùng để làm sống lại mã cũ.
+1. Tạo tài khoản quản trị cho người duyệt (trang quản trị, mục Bảo vệ, "Thêm quản trị").
+2. Gửi văn bản của luật sư về tiền thật trước khi làm thanh toán.
 
 ## Ghi chú kỹ thuật (không cần trả lời)
 - Công bằng và giới hạn chưa phủ: Casino Live (người chơi chỉ kiểm được hạt của mình nằm trong hạt chung của bàn, không kiểm được hạt người khác là thật, nên chưa loại được việc máy chủ tự thêm hạt để chọn kết quả; muốn loại phải dùng nguồn ngẫu nhiên công khai bên ngoài), ván khách chưa đăng nhập (rút ở trình duyệt, không bị chặn). Hạt bí mật nằm trong cơ sở dữ liệu nên ai mở được tệp đó thì đọc được; muốn giấu cả với quản trị phải tách dịch vụ rút số.
