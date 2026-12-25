@@ -44,6 +44,17 @@ test('tro mot lenh: ep bai va la thu ba ap o may chu, van ep khong vao bao cao, 
   await khop(m);
 });
 
+test('mau binh: ep bai o may chu, quan tri xem bai nha cai con nguoi choi khong thay, van ep ngoai so lieu va co nhan', async t => {
+  const m = await mo(t), dem = () => m.app.q("SELECT COALESCE(SUM(van), 0) n FROM tro_ngay WHERE tro = 'maubinh'").get().n;
+  const chot = () => { const g = m.w().live.maubinh, { mbGoiY } = hopLuat('({ mbGoiY })'); return m.buoc('maubinh', 'chot', { xep: mbGoiY(g.me).flat().map(c => g.me.findIndex(x => String(x) === String(c))) }); };
+  await m.vao('maubinh'); await m.qt('dat', 'maubinh', { ghe: { 1: { mau: 'tps' } } }); assert.equal((await m.nhip('maubinh')).ep, true);
+  let r = await m.choi('maubinh', { viec: 'mo', muc: 100 }); assert.equal(r.kb, 'epbai'); assert.ok(r.kq.live.cai.every(c => c === null));
+  let x = await m.xem('maubinh'); assert.equal(x.ep, true); assert.equal(x.dat, null); assert.equal(x.tt.xong, false); assert.equal(x.tt.bai[1].length, 13); assert.deepEqual(x.tt.bai[0], r.kq.live.me);
+  r = await chot(); assert.equal(r.status, 200); assert.equal(r.kb, 'epbai'); assert.equal(r.kq.live.ep, 1); assert.deepEqual(r.kq.live.cai, x.tt.bai[1]); assert.equal((await m.nhip('maubinh')).ep, true);
+  assert.equal(m.w().played, 0); assert.equal(m.w().so?.maubinh, undefined); assert.equal(dem(), 0);
+  r = await m.choi('maubinh', { viec: 'mo', muc: 100 }); assert.equal(r.kb, null); assert.equal((await m.xem('maubinh')).ep, false); r = await chot(); assert.equal(r.kq.live.ep, undefined); assert.equal(dem(), 1); assert.equal(m.w().played, 1); await khop(m);
+});
+
 test('lieng: ep bai o may chu, quan tri xem du bon tay, nguoi choi khong thay bai may; van ep dung ngoai so lieu, van thuong van vao', async t => {
   const m = await mo(t), mo1 = () => m.choi('lieng', { viec: 'mo', muc: 100 }), dem = () => m.app.q("SELECT COALESCE(SUM(van), 0) n FROM tro_ngay WHERE tro = 'lieng'").get().n;
   const A = [[14, 0], [14, 1], [14, 2]], thap = [[2, 0], [3, 1], [5, 2]];

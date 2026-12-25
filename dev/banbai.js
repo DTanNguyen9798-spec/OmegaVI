@@ -44,6 +44,10 @@ const DEV_BAN = (() => {
   const lgLieng = con => { for (const a of xao([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12])) { const l = [0, 1, 2].map(i => bac(con, a + i === 1 ? 14 : a + i, 1)); if (l.every(Boolean)) return l.flat(); } return null; };
   const lgBac = l => l.map(c => c[0]).sort((a, b) => a - b), lgAnh = con => tim(con.filter(c => tay.includes(c[0])), 3, l => { const r = lgBac(l); return r[0] !== r[2] && (r[0] === r[1] || r[1] === r[2]); });
   const lgChin = con => tim(con, 3, l => { const [a, b, c] = lgBac(l); return [a, b, c].reduce((s, r) => s + (r === 14 ? 1 : r <= 9 ? r : 0), 0) % 10 === 9 && a !== c && !(b === a + 1 && c === b + 1); });
+  // Mau Binh: cac mau chi la mot phan cua 13 la, phan con lai van ngau nhien
+  const mbBac = [2, ...cacBac];
+  const mbTps = con => { for (const s of xao([0, 1, 2, 3])) for (const a of xao([2, 3, 4, 5, 6, 7, 8, 9, 10])) { const l = [0, 1, 2, 3, 4].map(i => con.find(c => c[0] === a + i && c[1] === s)); if (l.every(Boolean)) return l; } return null; };
+  const mbQuy = n => con => { const l = xao(mbBac).map(r => bac(con, r, 4)).filter(Boolean); return l.length >= n ? l.slice(0, n).flat() : null; };
   // Dong dien bien cua van Lieng; van da xong thi co nuoc, theo, win
   const lgNoi = g => { const t = TRO.lieng.ghe; return !g.done ? 'Chia bài, chờ người chơi' : g.nuoc === 'up' ? 'Người chơi úp' : `Người chơi ${g.nuoc === 'to' ? 'tố' : 'theo'}; ${g.theo.map((x, i) => `${t[i + 1]} ${x ? 'theo' : 'úp'}`).join(', ')}; ${t[g.win]} thắng`; };
 
@@ -63,6 +67,8 @@ const DEV_BAN = (() => {
     xidach: { ten: 'Xì Dách', may: [1], ghe: ['Người chơi', 'Nhà cái'], la: [2, 2], rut: 'Lá rút kế tiếp',
       mau: { xidach: ['Xì dách (A và 10, J, Q, K)', theoBac([14], muoi)], xiban: ['Xì bàng (hai lá A)', theoBac([14], [14])], hai0: ['20 điểm', theoBac(muoi, muoi)] } },
     baicao: { ten: 'Bài Cào', may: [1], ghe: ['Người chơi', 'Nhà cái'], la: [3, 3], mau: { batay: ['Ba tây', theoBac(tay, tay, tay)], chin: ['9 nút', chinNut] } },
+    // Mau Binh: nha cai xep bang luat co dinh luc chot nen khong danh tay; chi xem bai va ep bai
+    maubinh: { ten: 'Mậu Binh', may: [1], ghe: ['Người chơi', 'Nhà cái'], la: [13, 13], mau: { tps: ['Thùng phá sảnh', mbTps], tuquy: ['Tứ quý', mbQuy(1)], haiquy: ['Hai tứ quý', mbQuy(2)] } },
     // Lieng: ba may quyet cung luc ngay sau nuoc cua nguoi choi nen khong co luot de nhuong: quan tri chon san theo hay up cho tung truong hop
     // (nguoi choi theo, nguoi choi to); chua chon thi may cua ghe quyet theo nguong cua cap (g/lieng.js)
     lieng: { ten: 'Liêng', may: [1, 2, 3], ghe: ['Người chơi', 'Tuyết Lan', 'Tám Nghĩa', 'Hai Thành'], la: [3, 3, 3, 3], danh: true, datTruoc: true,
@@ -124,6 +130,7 @@ const DEV_BAN = (() => {
     if (tro === 'poker' || tro === 'pokerdoi') return [...tay[0], ...con]; // nam la dau bo
     if (tro === 'xidach') { const [[m0, m1], [c0, c1]] = tay; return [...con, c1, c0, m1, m0]; } // rut tu cuoi: nguoi choi truoc
     if (tro === 'baicao') { const [m, c] = tay; return [...con, c[2], m[2], c[1], m[1], c[0], m[0]]; } // rut xen ke tu cuoi
+    if (tro === 'maubinh') { const [m, c] = tay; return [...con, ...m.map((_, i) => [c[i], m[i]]).reverse().flat()]; } // rut xen ke tu cuoi: nguoi choi truoc
     if (tro === 'lieng') return [...con, ...[2, 1, 0].flatMap(i => [3, 2, 1, 0].map(p => tay[p][i]))]; // rut xen ke tu cuoi: nguoi choi, may 1, 2, 3
     if (tro === 'baccarat') { const [p, b] = tay; return [p[0], b[0], p[1], b[1], ...[0, 1].map(i => ke[i] || con.shift())]; }
     if (tro === 'longho') return [tay[0][0], tay[1][0]];

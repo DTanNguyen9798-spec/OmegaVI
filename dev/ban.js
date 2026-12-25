@@ -146,6 +146,7 @@
   });
   bocTro('baicao', () => chiaVan('baicao', 'deal'));
   bocTro('lieng', () => chiaVan('lieng', 'deal'));
+  bocTro('maubinh', () => chiaVan('maubinh', 'deal'));
   // Lieng: ghe may khong co luot; lay nuoc quan tri chon san dung luc nguoi choi theo hay to. Da dang nhap ma con van cu do trinh duyet giu: van do gui len
   // may chu va soi.js tinh lai nuoc cua may, nen khong ap
   const maLg = g => [g.me, ...g.tay].flat().map(B.khoa).join('.');
@@ -210,6 +211,7 @@
     } else if (tro === 'xidach') { if (g?.me) Object.assign(o, { xong: !!g.done, bai: [g.me, g.b], ke: g.done ? [] : g.d.slice(-6).reverse() }); }
     else if (tro === 'baicao') { if (bcCu) Object.assign(o, { bai: [bcCu.me, bcCu.cai] }); }
     else if (tro === 'lieng') { if (g?.me) Object.assign(o, { xong: !!g.done, bai: [g.me, ...g.tay], noi: B.lgNoi(g), ...(!g.done && { ma: maLg(g), mayTheo: g.tay.map((h, i) => ['theo', 'to'].map(n => lgMayTheo(h, g.capMay[i + 1], n))) }) }); }
+    else if (tro === 'maubinh') { if (g?.me) Object.assign(o, { xong: !!g.done, bai: [g.me, g.cai] }); }
     else if (tro === 'poker') { if (xemBai.poker) o.bai = [xemBai.poker, []]; }
     else if (tro === 'pokerdoi') { if (g?.c) Object.assign(o, { xong: !!g.done, bai: [g.c, []], giu: g.giu }); }
     else if (tro === 'caothap') { if (g?.c) Object.assign(o, { xong: !!g.done, bai: [[g.c], []] }); }

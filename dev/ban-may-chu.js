@@ -117,6 +117,7 @@ function taoBan({ audit, Err, pub, nay = Date.now, playerOf = () => null, vanDo 
         daDanh: g.discards, phom: g.melds, giua: g.last ? [g.last.c] : [], noi: g.last ? `${B.TRO.phom.ghe[g.last.p]} đánh ${B.ten(g.last.c)}` : '',
         an: pmEatable(g), duocDanh: !g.done && g.phase === 'discard' ? pmDiscards(g.hands[g.turn], g.eaten[g.turn]).map(i => g.hands[g.turn][i]) : [] });
     } else if (tro === 'xidach') { if (g?.me) Object.assign(o, { xong: !!g.done, bai: [g.me, g.b], ke: g.done ? [] : g.d.slice(-6).reverse() }); }
+    else if (tro === 'maubinh') { if (g?.cai) Object.assign(o, { xong: !!g.done, bai: [g.me, g.cai] }); }
     else if (tro === 'pokerdoi') { if (g?.c) Object.assign(o, { xong: !!g.done, bai: [g.c, []], giu: g.giu }); }
     else if (tro === 'caothap') { if (g?.c) Object.assign(o, { xong: !!g.done, bai: [[g.c], []] }); }
     else if (tro === 'lieng') { if (g?.me) Object.assign(o, { xong: !!g.done, bai: [g.me, ...g.tay], noi: B.lgNoi(g), ...(!g.done && { ma: maVan(g), mayTheo: g.tay.map((h, i) => ['theo', 'to'].map(n => lgMayTheo(h, g.capMay[i + 1], n))) }) }); }
