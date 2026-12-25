@@ -730,6 +730,13 @@ Băng|Bekukan
 Bom|Bom
 Mồi|Umpan
 Cẩm nang|Panduan
+Bảng cá|Tabel ikan
+Đặc biệt|Spesial
+Chọn súng|Pilih meriam
+Thép Xanh|Baja Biru
+Lục Bảo|Zamrud
+Hoàng Kim|Emas Kerajaan
+Hỏa Long|Naga Api
 Trùm|Bos
 Cá lớn|Ikan besar
 Cá vừa|Ikan sedang

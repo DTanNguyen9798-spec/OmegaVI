@@ -730,6 +730,13 @@ Băng|フリーズ
 Bom|ボム
 Mồi|エサ
 Cẩm nang|ガイド
+Bảng cá|魚一覧
+Đặc biệt|スペシャル
+Chọn súng|大砲を選ぶ
+Thép Xanh|ブルースチール
+Lục Bảo|エメラルド
+Hoàng Kim|ロイヤルゴールド
+Hỏa Long|ファイアドラゴン
 Trùm|ボス
 Cá lớn|大型魚
 Cá vừa|中型魚

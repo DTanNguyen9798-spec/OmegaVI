@@ -730,6 +730,13 @@ Băng|얼리기
 Bom|폭탄
 Mồi|미끼
 Cẩm nang|안내
+Bảng cá|물고기 도감
+Đặc biệt|특수
+Chọn súng|대포 선택
+Thép Xanh|푸른 강철
+Lục Bảo|에메랄드
+Hoàng Kim|로열 골드
+Hỏa Long|화룡
 Trùm|보스
 Cá lớn|큰 물고기
 Cá vừa|중간 물고기

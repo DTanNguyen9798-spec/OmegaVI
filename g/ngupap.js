@@ -730,6 +730,13 @@ Băng|Frisa
 Bom|Bòm
 Mồi|Azina
 Cẩm nang|Guia
+Bảng cá|Tabel di piska
+Đặc biệt|Spesial
+Chọn súng|Skohe kañon
+Thép Xanh|Staal Blou
+Lục Bảo|Smaragdo
+Hoàng Kim|Oro Real
+Hỏa Long|Dragon di Kandela
 Trùm|Boss
 Cá lớn|Piská grandi
 Cá vừa|Piská mediano

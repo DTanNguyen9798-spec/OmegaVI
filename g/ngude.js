@@ -730,6 +730,13 @@ Băng|Einfrieren
 Bom|Bombe
 Mồi|Köder
 Cẩm nang|Anleitung
+Bảng cá|Fischtabelle
+Đặc biệt|Spezial
+Chọn súng|Kanone wählen
+Thép Xanh|Blaustahl
+Lục Bảo|Smaragd
+Hoàng Kim|Königsgold
+Hỏa Long|Feuerdrache
 Trùm|Boss
 Cá lớn|Großer Fisch
 Cá vừa|Mittlerer Fisch
