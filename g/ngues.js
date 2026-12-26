@@ -2754,4 +2754,27 @@ Số chip còn lại ít hơn khoản nạp nên khoản này không nhận khuy
 Đang có khuyến mãi nạp: mỗi ván đặt nhiều nhất # chip.|Hay una promoción de depósito activa: máximo # fichas por ronda.
 Đang có khuyến mãi nạp chưa xong: lúc này rút được nhiều nhất # chip.|Hay una promoción de depósito sin terminar: ahora puedes retirar hasta # fichas.
 Phần còn lại rút được khi xong hết điều kiện.|El resto se puede retirar al cumplir todos los requisitos.
+Máy này đã đủ # người nhận khuyến mãi.|Ya hay # personas que aceptaron promociones en este dispositivo.
+Khuyến mãi này đã được nhận trên máy này hoặc bằng số này.|Esta promoción ya se aceptó en este dispositivo o con este número.
+Đã xin gửi mã quá nhiều lần.|Se pidieron demasiados códigos.
+Đã thử quá nhiều số điện thoại.|Se probaron demasiados números de teléfono.
+Thử lại sẽ bị cảnh cáo, lần # khóa tài khoản.|Si lo intentas de nuevo recibirás una advertencia; la número # bloquea la cuenta.
+Cảnh cáo lần # trên #.|Advertencia # de #.
+Tài khoản bị khóa vì lạm dụng khuyến mãi.|Cuenta bloqueada por abuso de promociones.
+Thưởng đã bị bỏ vì bào khuyến mãi.|El bono se canceló por abuso de promociones.
+Lần # khóa tài khoản.|La advertencia # bloquea la cuenta.
+Khuyến mãi chưa mở vì chưa có dịch vụ gửi mã xác minh.|Las promociones aún no están abiertas porque no hay servicio para enviar códigos de verificación.
+Cần xác minh số điện thoại trước khi nhận khuyến mãi.|Verifica tu número de teléfono antes de aceptar promociones.
+Đợi # giây rồi xin mã khác.|Espera # segundos para pedir otro código.
+Số này đã nhận quá nhiều mã hôm nay.|Este número ya recibió demasiados códigos hoy.
+Thử lại ngày mai.|Inténtalo mañana.
+Chưa gửi được mã.|No se pudo enviar el código.
+Mã không đúng hoặc đã hết hạn.|El código es incorrecto o ha caducado.
+Số này đang dùng cho tài khoản khác.|Este número lo usa otra cuenta.
+Gửi mã|Enviar código
+Mã xác minh|Código de verificación
+Xác minh|Verificar
+Đã gửi mã.|Código enviado.
+Mã giả lập, không gửi tin nhắn nào|Código simulado, no se envía ningún mensaje
+Đã xác minh số điện thoại.|Número de teléfono verificado.
 `);

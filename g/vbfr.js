@@ -120,11 +120,12 @@ Aucun système n’est totalement sûr. Utilisez un mot de passe propre à ce si
 @dev
 ## Version DEV uniquement
 Cette version d’essai conserve en plus :
-- Les cookies \`ov_choi_dev\` (connexion) et \`ov_may_dev\` (nombre aléatoire pour repérer plusieurs comptes sur un appareil), 30 jours chacun. Les empreintes d’appareil et de réseau sont hachées et gardées 30 jours.
+- Les cookies \`ov_choi_dev\` (connexion) et \`ov_may_dev\` (nombre aléatoire pour repérer plusieurs comptes sur un appareil) : 30 jours pour le premier, un an pour le second. Les empreintes d’appareil et de réseau sont hachées et gardées 30 jours.
 - L’empreinte de réseau de l’inscription, hachée, est gardée jusqu’à la suppression du compte. Ensuite, un hachage de l’ancien nom subsiste.
 - \`ov_camket\` dans le navigateur : engagements et reçus des manches tirées par le serveur.
 - \`ov_nhacgio\` dans le navigateur : rappels de temps de jeu déjà affichés.
 - Le numéro de téléphone si vous le saisissez ; tickets d’assistance ; liens de parrainage ; commandes d’essai de dépôt, retrait, achat et investissement ; vos limites ; le registre des manches.
-La suppression du compte efface le téléphone et l’empreinte d’appareil. Les tickets et commandes d’essai sont conservés.`,
+- Quand vous prenez ou tentez de prendre une promotion de dépôt : l’empreinte hachée de l’appareil, les promotions prises et les avertissements pour abus de promotions, gardés un an. Si un téléphone est vérifié pour une promotion, seuls son hachage et ses trois derniers chiffres sont conservés.
+La suppression du compte efface le téléphone saisi et l’empreinte d’appareil, sauf si vous avez pris ou tenté de prendre une promotion de dépôt : le hachage de l’appareil (et du numéro vérifié) est alors gardé jusqu’à un an, sans votre nom, pour empêcher de reprendre une promotion sur le même appareil. Les tickets et commandes d’essai sont conservés.`,
   },
 });

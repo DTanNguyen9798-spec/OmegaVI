@@ -187,6 +187,7 @@ Trả lời được câu nào thì trả lời; chưa trả lời thì việc k
 - 25/12 sáng, "LIVE máy chủ giữ chip" làm xong bước 1 đến 9, cờ `MAY_CHU_GIU_CHIP` mặc định TẮT; review so 184 mục khi cờ tắt, chỉ khác những chỗ cố ý đổi (trang pháp lý, giữ kết nối 65 giây). CHƯA nên bật.
 
 ## Đã tự chọn
+- 26/12, khuyến mãi nạp (DEV): lần vượt hạn mức đầu tiên chỉ nhắc, sau đó mới cảnh cáo 1, 2, 3; hai lần cách nhau ít nhất 5 phút; dấu máy và cảnh cáo giữ một năm, cookie nhận ra máy cũng một năm; hai tài khoản đầu trên cùng máy không còn bị đưa vào hàng nghi; bào cố tình là nút riêng, nút xác nhận thường không đếm. Chi tiết: `docs/chong-bao-khuyen-mai.md`.
 - 26/12, chủ dự án chấp nhận ngưỡng bắt cặp đối nhau hiện tại (bắt gần hết với 5 người cùng bàn, bắt nhầm khoảng 3% người thường với 60 người); không siết thêm.
 - 26/12, Điều khoản và Riêng tư: bản lưu sau cùng đã tới ngày hiệu lực thì thắng bản hẹn trước; không hứa số ngày trả lời khiếu nại, ghi "trong thời hạn pháp luật quy định"; ngày hiệu lực mặc định 25/12/2026, đổi thành ngày đưa lên mạng. Chưa có luật sư duyệt; tên đơn vị, địa chỉ, liên hệ ở LIVE còn trống.
 - 26/12, điều kiện cược (DEV): thưởng thường hệ số 5, chip quản trị cộng hệ số 0; trần rút 2 triệu mỗi tuần, 5 triệu mỗi tháng.

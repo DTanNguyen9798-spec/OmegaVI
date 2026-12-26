@@ -120,11 +120,12 @@ Tidak ada sistem yang sepenuhnya aman. Pakai kata sandi khusus untuk situs ini. 
 @dev
 ## Khusus versi DEV
 Versi uji ini juga menyimpan:
-- Cookie \`ov_choi_dev\` (masuk) dan \`ov_may_dev\` (angka acak untuk mengenali banyak akun di satu perangkat), masing-masing 30 hari. Tanda perangkat dan jaringan disimpan sebagai hash selama 30 hari.
+- Cookie \`ov_choi_dev\` (masuk) dan \`ov_may_dev\` (angka acak untuk mengenali banyak akun di satu perangkat): yang pertama 30 hari, yang kedua satu tahun. Tanda perangkat dan jaringan disimpan sebagai hash selama 30 hari.
 - Tanda jaringan saat pendaftaran, berupa hash, disimpan sampai akun dihapus. Setelah itu tersisa hash nama lama.
 - \`ov_camket\` di browser: komitmen dan tanda terima ronde yang diundi server.
 - \`ov_nhacgio\` di browser: pengingat waktu bermain yang sudah ditampilkan.
 - Nomor telepon bila diisi; tiket bantuan; hubungan rujukan; pesanan uji setoran, penarikan, pembelian, dan investasi; batas yang Anda pasang; buku ronde.
-Menghapus akun menghapus nomor telepon dan tanda perangkat. Tiket dan pesanan uji tetap disimpan.`,
+- Saat Anda mengambil atau mencoba mengambil promo setoran: hash tanda perangkat, promo yang diambil, dan peringatan penyalahgunaan promo, disimpan satu tahun. Jika nomor telepon diverifikasi untuk promo, hanya hash dan tiga angka terakhirnya yang disimpan.
+Menghapus akun menghapus nomor telepon yang Anda isi dan tanda perangkat, kecuali jika Anda pernah mengambil atau mencoba mengambil promo setoran: hash perangkat (dan nomor terverifikasi) disimpan hingga satu tahun, tanpa nama Anda, agar promo tidak diambil lagi di perangkat yang sama. Tiket dan pesanan uji tetap disimpan.`,
   },
 });

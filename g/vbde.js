@@ -120,11 +120,12 @@ Kein System ist vollkommen sicher. Nutze ein eigenes Passwort für diese Website
 @dev
 ## Nur DEV-Version
 Diese Testfassung speichert zusätzlich:
-- Cookies \`ov_choi_dev\` (Anmeldung) und \`ov_may_dev\` (Zufallszahl zum Erkennen mehrerer Konten auf einem Gerät), je 30 Tage. Geräte- und Netzmerkmale werden gehasht 30 Tage gespeichert.
+- Cookies \`ov_choi_dev\` (Anmeldung) und \`ov_may_dev\` (Zufallszahl zum Erkennen mehrerer Konten auf einem Gerät): das erste 30 Tage, das zweite ein Jahr. Geräte- und Netzmerkmale werden gehasht 30 Tage gespeichert.
 - Das Netzmerkmal der Registrierung bleibt gehasht bis zur Kontolöschung gespeichert. Danach bleibt ein Hash des alten Namens.
 - \`ov_camket\` im Browser: Festlegungen und Belege der vom Server gezogenen Runden.
 - \`ov_nhacgio\` im Browser: welche Spielzeit-Hinweise schon angezeigt wurden.
 - Telefonnummer, falls eingegeben; Supporttickets; Empfehlungsbeziehungen; Testaufträge für Einzahlung, Auszahlung, Kauf und Investment; eigene Limits; das Rundenbuch.
-Beim Löschen des Kontos werden Telefonnummer und Gerätemerkmal gelöscht. Tickets und Testaufträge bleiben.`,
+- Wenn Sie eine Einzahlungsaktion annehmen oder es versuchen: gehashtes Gerätemerkmal, angenommene Aktionen und Verwarnungen wegen Missbrauchs von Aktionen, ein Jahr lang. Wird für eine Aktion eine Telefonnummer bestätigt, werden nur ihr Hash und die letzten drei Ziffern gespeichert.
+Beim Löschen des Kontos werden die eingegebene Telefonnummer und das Gerätemerkmal gelöscht, außer Sie haben eine Einzahlungsaktion angenommen oder es versucht: Dann bleibt der Hash des Geräts (und der bestätigten Nummer) bis zu ein Jahr ohne Ihren Namen gespeichert, damit Aktionen auf demselben Gerät nicht erneut angenommen werden. Tickets und Testaufträge bleiben.`,
   },
 });

@@ -120,11 +120,12 @@ Ningun sistema no ta kompletamente sigur. Usa un contraseña apart pa e sitio ak
 @dev
 ## Solamente vershon DEV
 E vershon di prueba aki ta warda tambe:
-- Cookie \`ov_choi_dev\` (login) i \`ov_may_dev\` (number na suerte pa rekonosé hopi kuenta riba un aparato), 30 dia kada un. Marka di aparato i ret ta wardá hash pa 30 dia.
+- Cookie \`ov_choi_dev\` (login) i \`ov_may_dev\` (number na suerte pa rekonosé hopi kuenta riba un aparato): e promé 30 dia, e di dos un aña. Marka di aparato i ret ta wardá hash pa 30 dia.
 - E marka di ret di registrashon, hash, ta wòrdu wardá te ora kita e kuenta. Despues ta keda un hash di e nòmber bieu.
 - \`ov_camket\` den browser: komitmentu i resibu di rondanan ku server a saka.
 - \`ov_nhacgio\` den browser: kua rekordatorio di tempu di wega a wòrdu mustrá kaba.
 - Number di telefòn si bo pone; tiket di yudansa; relashon di rekomendashon; òrder di prueba di depósito, retiro, kompra i invershon; límite ku bo pone; buki di ronda.
-Kita kuenta ta kita number di telefòn i marka di aparato. Tiket i òrder di prueba ta keda.`,
+- Ora bo tuma òf purba tuma un promoshon di depósito: marka di aparato hash, e promoshonnan tumá i spièrtamentunan pa abusu di promoshon, wardá pa un aña. Si un number di telefòn keda verifiká pa un promoshon, solamente su hash i e último tres sifranan ta wardá.
+Kita kuenta ta kita e number di telefòn ku bo a yena i marka di aparato, ménos si bo a tuma òf purba tuma un promoshon di depósito: e ora ei e hash di e aparato (i di e number verifiká) ta keda wardá te ku un aña, sin bo nòmber, pa no tuma promoshon atrobe riba e mesun aparato. Tiket i òrder di prueba ta keda.`,
   },
 });

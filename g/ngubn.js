@@ -2754,4 +2754,27 @@ Số chip còn lại ít hơn khoản nạp nên khoản này không nhận khuy
 Đang có khuyến mãi nạp: mỗi ván đặt nhiều nhất # chip.|জমার অফার চলছে: প্রতি রাউন্ডে সর্বোচ্চ # চিপ।
 Đang có khuyến mãi nạp chưa xong: lúc này rút được nhiều nhất # chip.|জমার অফার শেষ হয়নি: এখন সর্বোচ্চ # চিপ তুলতে পারবেন।
 Phần còn lại rút được khi xong hết điều kiện.|সব শর্ত পূরণ হলে বাকিটা তোলা যাবে।
+Máy này đã đủ # người nhận khuyến mãi.|এই ডিভাইসে ইতিমধ্যে # জন অফার নিয়েছেন।
+Khuyến mãi này đã được nhận trên máy này hoặc bằng số này.|এই অফারটি এই ডিভাইসে বা এই নম্বরে আগেই নেওয়া হয়েছে।
+Đã xin gửi mã quá nhiều lần.|অনেকবার কোড চাওয়া হয়েছে।
+Đã thử quá nhiều số điện thoại.|অনেকগুলো ফোন নম্বর চেষ্টা করা হয়েছে।
+Thử lại sẽ bị cảnh cáo, lần # khóa tài khoản.|আবার চেষ্টা করলে সতর্কতা দেওয়া হবে, # নম্বর সতর্কতায় অ্যাকাউন্ট লক হবে।
+Cảnh cáo lần # trên #.|সতর্কতা # / #।
+Tài khoản bị khóa vì lạm dụng khuyến mãi.|অফারের অপব্যবহারের জন্য অ্যাকাউন্ট লক করা হয়েছে।
+Thưởng đã bị bỏ vì bào khuyến mãi.|অফারের অপব্যবহারের জন্য বোনাস বাতিল করা হয়েছে।
+Lần # khóa tài khoản.|# নম্বর সতর্কতায় অ্যাকাউন্ট লক হবে।
+Khuyến mãi chưa mở vì chưa có dịch vụ gửi mã xác minh.|যাচাই কোড পাঠানোর সেবা না থাকায় অফার এখনও চালু হয়নি।
+Cần xác minh số điện thoại trước khi nhận khuyến mãi.|অফার নেওয়ার আগে ফোন নম্বর যাচাই করুন।
+Đợi # giây rồi xin mã khác.|আরেকটি কোড চাওয়ার আগে # সেকেন্ড অপেক্ষা করুন।
+Số này đã nhận quá nhiều mã hôm nay.|এই নম্বরে আজ অনেক বেশি কোড গেছে।
+Thử lại ngày mai.|আগামীকাল আবার চেষ্টা করুন।
+Chưa gửi được mã.|কোড পাঠানো যায়নি।
+Mã không đúng hoặc đã hết hạn.|কোডটি ভুল বা মেয়াদ শেষ।
+Số này đang dùng cho tài khoản khác.|এই নম্বরটি অন্য অ্যাকাউন্টে ব্যবহৃত হচ্ছে।
+Gửi mã|কোড পাঠান
+Mã xác minh|যাচাই কোড
+Xác minh|যাচাই করুন
+Đã gửi mã.|কোড পাঠানো হয়েছে।
+Mã giả lập, không gửi tin nhắn nào|নকল কোড, কোনো বার্তা পাঠানো হয় না
+Đã xác minh số điện thoại.|ফোন নম্বর যাচাই হয়েছে।
 `);

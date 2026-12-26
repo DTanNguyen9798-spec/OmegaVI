@@ -2754,4 +2754,27 @@ Số chip còn lại ít hơn khoản nạp nên khoản này không nhận khuy
 Đang có khuyến mãi nạp: mỗi ván đặt nhiều nhất # chip.|충전 프로모션 진행 중: 라운드당 최대 # 칩.
 Đang có khuyến mãi nạp chưa xong: lúc này rút được nhiều nhất # chip.|충전 프로모션이 끝나지 않아 지금은 최대 # 칩까지 출금할 수 있습니다.
 Phần còn lại rút được khi xong hết điều kiện.|나머지는 모든 조건을 완료하면 출금할 수 있습니다.
+Máy này đã đủ # người nhận khuyến mãi.|이 기기에서 이미 #명이 프로모션을 받았습니다.
+Khuyến mãi này đã được nhận trên máy này hoặc bằng số này.|이 프로모션은 이 기기 또는 이 번호로 이미 받았습니다.
+Đã xin gửi mã quá nhiều lần.|코드를 너무 많이 요청했습니다.
+Đã thử quá nhiều số điện thoại.|너무 많은 전화번호를 시도했습니다.
+Thử lại sẽ bị cảnh cáo, lần # khóa tài khoản.|다시 시도하면 경고를 받으며, 경고 #회째에 계정이 잠깁니다.
+Cảnh cáo lần # trên #.|경고 #회 (총 #회).
+Tài khoản bị khóa vì lạm dụng khuyến mãi.|프로모션 악용으로 계정이 잠겼습니다.
+Thưởng đã bị bỏ vì bào khuyến mãi.|프로모션 악용으로 보너스가 취소되었습니다.
+Lần # khóa tài khoản.|경고 #회째에 계정이 잠깁니다.
+Khuyến mãi chưa mở vì chưa có dịch vụ gửi mã xác minh.|인증 코드를 보내는 서비스가 아직 없어 프로모션이 열리지 않았습니다.
+Cần xác minh số điện thoại trước khi nhận khuyến mãi.|프로모션을 받기 전에 전화번호를 인증해야 합니다.
+Đợi # giây rồi xin mã khác.|#초 후에 다른 코드를 요청하세요.
+Số này đã nhận quá nhiều mã hôm nay.|이 번호는 오늘 코드를 너무 많이 받았습니다.
+Thử lại ngày mai.|내일 다시 시도하세요.
+Chưa gửi được mã.|코드를 보내지 못했습니다.
+Mã không đúng hoặc đã hết hạn.|코드가 틀렸거나 만료되었습니다.
+Số này đang dùng cho tài khoản khác.|이 번호는 다른 계정에서 사용 중입니다.
+Gửi mã|코드 보내기
+Mã xác minh|인증 코드
+Xác minh|인증하기
+Đã gửi mã.|코드를 보냈습니다.
+Mã giả lập, không gửi tin nhắn nào|모의 코드, 메시지는 전송되지 않습니다
+Đã xác minh số điện thoại.|전화번호가 인증되었습니다.
 `);

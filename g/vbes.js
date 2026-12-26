@@ -120,11 +120,12 @@ Ningún sistema es totalmente seguro. Usa una contraseña exclusiva para este si
 @dev
 ## Solo la versión DEV
 Esta versión de prueba guarda además:
-- Las cookies \`ov_choi_dev\` (sesión) y \`ov_may_dev\` (número aleatorio para detectar varias cuentas en un equipo), 30 días cada una. Las huellas de dispositivo y red se guardan con hash durante 30 días.
+- Las cookies \`ov_choi_dev\` (sesión) y \`ov_may_dev\` (número aleatorio para detectar varias cuentas en un equipo): 30 días la primera y un año la segunda. Las huellas de dispositivo y red se guardan con hash durante 30 días.
 - La huella de red del registro, con hash, se guarda hasta borrar la cuenta. Después queda un hash del nombre antiguo.
 - \`ov_camket\` en el navegador: compromisos y recibos de las rondas sorteadas por el servidor.
 - \`ov_nhacgio\` en el navegador: qué avisos de tiempo de juego ya se mostraron.
 - El teléfono si lo introduces; tiques de soporte; vínculos de referidos; pedidos de prueba de depósito, retiro, compra e inversión; límites que fijes; el libro de rondas.
-Al borrar la cuenta se borran el teléfono y la huella del dispositivo. Los tiques y pedidos de prueba se conservan.`,
+- Cuando aceptas o intentas aceptar una promoción de depósito: la huella del dispositivo con hash, las promociones aceptadas y las advertencias por abuso de promociones, durante un año. Si se verifica un teléfono para una promoción, solo se guardan su hash y las tres últimas cifras.
+Al borrar la cuenta se borran el teléfono que indicaste y la huella del dispositivo, salvo si aceptaste o intentaste aceptar una promoción de depósito: entonces el hash del dispositivo (y del número verificado) se conserva hasta un año, sin tu nombre, para que no se repitan promociones en el mismo dispositivo. Los tiques y pedidos de prueba se conservan.`,
   },
 });
