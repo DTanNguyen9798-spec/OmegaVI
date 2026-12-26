@@ -2714,4 +2714,44 @@ Tuần này đã rút # / # chip|Retiré cette semaine : # / # jetons
 Tháng này đã rút # / # chip|Retiré ce mois-ci : # / # jetons
 Mỗi tuần rút tối đa # chip.|Vous pouvez retirer au maximum # jetons par semaine.
 Mỗi tháng rút tối đa # chip.|Vous pouvez retirer au maximum # jetons par mois.
+Khuyến mãi nạp|Promotions de dépôt
+Khoản nạp # chip nhận được khuyến mãi|Votre dépôt de # jetons donne droit à des promotions
+Không nhận thì khoản nạp này không có điều kiện cược.|Si vous les refusez, ce dépôt n'a aucune condition de mise.
+Nhận khuyến mãi|Prendre les promotions
+Được cộng dồn|Cumulable
+Thưởng # chip|Bonus : # jetons
+Tổng phải cược # chip|Total à miser : # jetons
+Thưởng #%, nhiều nhất # chip|Bonus de #%, jusqu'à # jetons
+Nạp từ # chip|Dépôt à partir de # jetons
+Đến hết ngày|Jusqu'au
+Nạp xong thì chọn khuyến mãi ngay ở trang này, trong # giờ.|Après le dépôt, choisissez vos promotions sur cette page sous # heures.
+Khuyến mãi của bạn đang được xem xét.|Vos promotions sont en cours d'examen.
+Tiền cược tạm chưa tính, lệnh rút chờ người duyệt.|Les mises ne comptent pas pour l'instant et les retraits attendent une validation humaine.
+Đã cược # / # chip|Misé : # / # jetons
+Lúc này rút được nhiều nhất # chip|Vous pouvez retirer jusqu'à # jetons pour l'instant
+Thưởng cao nhất tính trước.|Le bonus le plus élevé compte en premier.
+Xong cái nào thì thưởng vào ví và rút được ngay.|Chaque bonus terminé va dans votre portefeuille et peut être retiré aussitôt.
+Tiền nạp rút được khi xong hết.|Le dépôt peut être retiré une fois tout terminé.
+Thắng hay thua đều tính.|Les gains comme les pertes comptent.
+Đặt hai cửa đối nhau chỉ tính phần chênh.|Pour des mises opposées, seule la différence compte.
+Hòa và hoàn cược không tính.|Les égalités et les mises remboursées ne comptent pas.
+Mỗi ván đặt nhiều nhất # chip khi còn điều kiện|Au plus # jetons par manche tant que la condition est en cours
+Trò không tính|Jeux qui ne comptent pas
+Trò chỉ tính một phần|Jeux comptés en partie
+Đã trả thưởng|Bonus versé
+Đã bỏ thưởng|Bonus annulé
+Đã nhận khuyến mãi.|Promotions prises.
+Xem tiến độ ở mục Rút.|Suivez la progression dans l'onglet Retrait.
+Chọn ít nhất một khuyến mãi.|Choisissez au moins une promotion.
+Không có khoản nạp này.|Ce dépôt n'existe pas.
+Khoản nạp này đã nhận khuyến mãi rồi.|Des promotions ont déjà été prises pour ce dépôt.
+Khuyến mãi này không còn nhận được.|Cette promotion n'est plus disponible.
+Chỉ nhận khuyến mãi trong # giờ sau khi nạp.|Les promotions se prennent dans les # heures suivant le dépôt.
+Bạn đang tự khóa đặt cược nên không nhận khuyến mãi được.|Vous avez bloqué vos mises, vous ne pouvez donc pas prendre de promotions.
+Khuyến mãi của bạn đang được xem xét, chưa nhận thêm được.|Vos promotions sont en cours d'examen, impossible d'en prendre d'autres pour l'instant.
+Đã rút chip sau khi nạp nên khoản này không nhận khuyến mãi được.|Des jetons ont été retirés après ce dépôt, il ne peut donc pas recevoir de promotion.
+Số chip còn lại ít hơn khoản nạp nên khoản này không nhận khuyến mãi được.|Il vous reste moins de jetons que ce dépôt, il ne peut donc pas recevoir de promotion.
+Đang có khuyến mãi nạp: mỗi ván đặt nhiều nhất # chip.|Une promotion de dépôt est en cours : au plus # jetons par manche.
+Đang có khuyến mãi nạp chưa xong: lúc này rút được nhiều nhất # chip.|Une promotion de dépôt n'est pas terminée : vous pouvez retirer jusqu'à # jetons.
+Phần còn lại rút được khi xong hết điều kiện.|Le reste pourra être retiré une fois toutes les conditions remplies.
 `);

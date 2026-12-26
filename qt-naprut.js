@@ -1,7 +1,7 @@
 // Quan tri nap, rut, VIP gia lap. Quyen that kiem o may chu (naprut.js); trang chi an nut khong dung duoc
 let tab = 'nap', loc = {}, D = null, cuoi = '', dong = Date.now();
 const api2 = (p, b) => api('admin/nr' + p, b), NGHI = 10 * 60000;
-async function lam(fn, xong) { try { const r = await fn(); await tai(true); bao(typeof xong === 'function' ? xong(r) : xong); } catch (e) { if (tab !== 'cai') await tai(true); bao(e.message, true); } } // o tab cai dat: loi thi giu nguyen o dang nhap
+async function lam(fn, xong) { try { const r = await fn(); await tai(true); bao(typeof xong === 'function' ? xong(r) : xong); } catch (e) { if (tab !== 'cai' && tab !== 'km') await tai(true); bao(e.message, true); } } // o tab cai dat: loi thi giu nguyen o dang nhap
 const lyDo = viec => prompt(`${viec}\nLý do (ít nhất 3 ký tự):`);
 const nguoi = x => `${esc(x.nguoi ?? (x.pid ? '#' + x.pid : 'Chưa rõ'))}${x.hang ? ` <span class="huy">VIP ${esc(x.hang)}</span>` : ''}`;
 const o = (ten, v, nhan, them = 'type="number" step="1" min="1"') => `<label>${nhan}<input name="${ten}" value="${esc(v)}" ${them} required></label>`;
@@ -32,6 +32,44 @@ function cai() {
     ${D.the ? `<h2>Thẻ cào giả lập</h2><form id="the" class="card hang"><label>Mệnh giá (USD)<input name="tien" type="number" step="0.01" min="0.01" value="5" required></label><label>Số thẻ<input name="n" type="number" min="1" max="50" value="5" required></label><button class="main">Tạo thẻ</button></form>${bang(['Seri', 'Mã', 'USD giả lập', 'Chip', 'Tạo lúc', 'Trạng thái'], D.the.map(t => [t.seri, esc(t.ma), usd(t.tien), fmt(t.chip), gio(t.at), t.nguoi ? `Đã dùng: ${esc(t.nguoi)}` : 'Chưa dùng']), 'Chưa có thẻ nào.')}` : ''}`;
 }
 const vipHtml = () => `<p class="mo">Hạng theo tổng nạp giả lập đã cộng. Hạng không đổi tỉ lệ trả, không tặng chip, không nới hạn mức.</p>${bang(['Người chơi', 'Hạng', 'Tổng nạp (USD giả lập)', 'Nhân viên phụ trách'], D.vip.map(v => [esc(v.ten), esc(v.hang), usd(v.tong), D.quyen.ql && v.hang === D.hang.at(-1).ten ? `<select data-nv="${v.id}"><option value="">(chưa có)</option>${D.nv.map(n => `<option ${n === v.nv ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select>` : esc(v.nv ?? '-')]), 'Chưa có ai đạt hạng.')}`;
+// ===== Khuyen mai nap va nghi bao khuyen mai (khuyennap.js) =====
+let K = null; const canK = () => D.thayKm && tab === 'km', phan = v => Math.round(v * 100) + '%';
+const soO = (ten, v, nhan, min, max, step = 1) => o(ten, v, nhan, `type="number" step="${step}" min="${min}" max="${max}"`);
+const formKm = x => `<form class="card" data-km="${x.id ?? ''}" data-cu="${x.cu ?? ''}"><fieldset ${K.sua ? '' : 'disabled'} style="border:0">${x.id ? `<p class="mo">#${x.id} · đã nhận ${fmt(x.nhan)} / ${fmt(x.suat)} suất · đang cược ${fmt(x.dang)} · đã trả ${fmt(x.tra)} chip</p>` : ''}
+  <div class="kmO">${o('ten', x.ten ?? '', 'Tên', 'maxlength="60"')}${soO('pt', x.pt ?? 100, 'Thưởng (% tiền nạp)', 1, 500)}${soO('tran', x.tran ?? 100000, 'Trần thưởng (chip)', 1, 1e10)}${soO('min', x.min ?? 10000, 'Nạp tối thiểu (chip)', 1, 1e10)}
+    <label>Từ ngày<input type="date" name="tu" value="${esc(x.tu ?? '')}"></label><label>Đến hết ngày<input type="date" name="den" value="${esc(x.den ?? '')}"></label>${soO('tile', x.tile ?? 1, 'Tỉ lệ cược (số lần)', .1, 100, .1)}
+    <label>Cách tính mức cược<select name="tinh"><option value="ca" ${x.tinh !== 'thuong' ? 'selected' : ''}>(Tiền nạp + thưởng) × tỉ lệ</option><option value="thuong" ${x.tinh === 'thuong' ? 'selected' : ''}>Chỉ thưởng × tỉ lệ</option></select></label>${soO('lan', x.lan ?? 1, 'Mỗi người nhận mấy lần', 1, 1000)}${soO('suat', x.suat ?? 100, 'Tổng số suất', 1, 1e6)}</div>
+  <label class="hang"><input type="checkbox" name="don" ${x.don ? 'checked' : ''}>Được cộng dồn (có tác dụng khi bật cộng dồn ở dưới)</label><label class="hang"><input type="checkbox" name="bat" ${x.bat ?? 1 ? 'checked' : ''}>Đang chạy</label><div class="hang"><button class="main">${x.id ? 'Lưu' : 'Tạo khuyến mãi'}</button></div></fieldset></form>`;
+const CUA = { d: 'Rồng', t: 'Hổ', h: 'Hòa', p: 'Con', b: 'Cái', tai: 'Tài', xiu: 'Xỉu', chan: 'Chẵn', le: 'Lẻ', red: 'Đỏ', black: 'Đen', even: 'Chẵn', odd: 'Lẻ', low: '1 đến 18', high: '19 đến 36' };
+function chungCu(n) {
+  const x = n.nd, t = p => n.tv.find(v => v.pid === p)?.ten ?? '#' + p, dong = [];
+  if (x.doi !== undefined && x.phan !== undefined) dong.push(`Ngồi chung ${fmt(x.n)} ván, ${fmt(x.doi)} ván đặt đối nhau; ${phan(x.phan)} chip ở các ván chung nằm đối nhau`);
+  if (x.che !== undefined) dong.push(`Bên kia bù được ${phan(x.che)} tiền cược của ${esc(t(x.goc))}; tổng cược hai bên cân nhau ${phan(x.can)}`);
+  if (x.sot !== undefined) dong.push(`Cộng cả nhóm lại chỉ còn ${phan(x.sot)} rủi ro trong ${fmt(x.n)} ván`);
+  if (x.chung !== undefined) dong.push(`Cùng vào cùng ra: ${phan(x.chung)} số ván trong lúc chơi là ván chung`);
+  if (x.bang !== undefined) dong.push(`${phan(x.bang)} ván đối nhau có mức cược gần bằng nhau`);
+  if (x.ln !== undefined) dong.push(`Nếu hai bên chọn cửa độc lập, khả năng trùng hợp như vậy dưới ${(100 * Math.exp(Math.min(0, x.ln))).toPrecision(2)}%`);
+  for (const d of x.dau ?? []) { const l = [d.may && 'cùng thiết bị', d.mang && 'cùng mạng', d.gioiThieu && 'có quan hệ giới thiệu', d.chungKm && `cùng nhận ${d.chungKm} khuyến mãi`].filter(Boolean); if (l.length) dong.push(`${esc(t(d.pid))} với ${esc(t(x.goc))}: ${l.join(', ')}`); }
+  return `<ul>${dong.map(d => `<li>${d}</li>`).join('')}</ul>${x.mau?.length ? `<details><summary>${x.mau.length} ván gần nhất làm bằng chứng</summary>${bang(['Ván lúc', 'Bàn', 'Ai đặt gì'], x.mau.map(v => [gio(v.van), esc(K.tro.find(t => t.id === v.ban)?.ten ?? v.ban), v.ai.map(a => `${esc(t(a.pid))}: ${Object.entries(a.cua).map(([c, s]) => `${esc(CUA[c] ?? c)} ${fmt(s)}`).join(', ')}`).join('<br>')]), '')}</details>` : ''}`;
+}
+const veNghi = n => `<div class="card" data-vu="${n.id}"><div class="dong"><b>Vụ #${n.id}: ${esc(n.ten)}</b><span class="tt ${n.tt === 'cho' ? 'xem' : n.tt === 'dung' ? 'tuchoi' : 'cong'}">${esc(n.ttTen)}</span></div><p class="mo">${gio(n.luc)}</p>${chungCu(n)}
+  ${n.tv.map(v => `<div class="dong"><label class="hang">${n.tt === 'cho' && v.dang.length ? `<input type="checkbox" value="${v.pid}" checked>` : ''}<span><b>${esc(v.ten)}</b> #${v.pid}</span></label><span class="mo">${v.dang.map(d => `${esc(d.ten)}: ${fmt(d.da)} / ${fmt(d.can)}, thưởng ${fmt(d.thuong)}`).join('; ') || 'Không có khuyến mãi đang dở'}${v.giu ? ` · giữ ${fmt(v.giu)} ván chưa tính` : ''}${v.rut ? ` · chờ rút ${fmt(v.rut)} chip` : ''}</span></div>`).join('')}
+  ${n.tt !== 'cho' ? `<p class="mo">${esc(n.ai)} · ${gio(n.xong)} · ${esc(n.lydo)}</p>` : K.duyet ? `<p class="mo">Bỏ nghi: tính lại đủ các ván đã giữ. Xác nhận: bỏ thưởng chưa trả của người được tích; tiền nạp và chip trong ví giữ nguyên.</p><div class="hang"><button class="main" data-bonghi="${n.id}">Bỏ nghi</button><button data-xacnhan="${n.id}">Xác nhận bào, bỏ thưởng</button></div>` : ''}</div>`;
+const NGHI_TEN = { van: 'Số ván đối nhau ít nhất', doi: 'Phần chip đối nhau ở ván chung (%)', che: 'Phần cược được bên kia bù (%)', chung: 'Cùng vào cùng ra (%)', saiSo: 'Mức trùng hợp cho phép (phần nghìn)' };
+function kmHtml() {
+  if (!K) return '<p class="mo">Đang tải…</p>'; const k = K.cau, cho = K.nghi.filter(n => n.tt === 'cho'), cu = K.nghi.filter(n => n.tt !== 'cho');
+  return `<h2>Nghi bào khuyến mãi (${cho.length})</h2><p class="mo">Vụ nghi chỉ ngừng tính cược và giữ lệnh rút. Người chơi thường cũng có lúc bị nghi, hãy xem bằng chứng rồi quyết định.</p>${cho.map(veNghi).join('') || '<p class="mo">Không có vụ nào chờ xem.</p>'}${cu.length ? `<details><summary>${cu.length} vụ đã xử lý</summary>${cu.map(veNghi).join('')}</details>` : ''}
+    <h2>Khuyến mãi nạp</h2>${K.ds.map(x => `<details><summary>${x.bat ? '' : '[tắt] '}${esc(x.ten)}: ${x.pt}%, tối đa ${fmt(x.tran)} chip${x.don ? ', được cộng dồn' : ''}</summary>${formKm(x)}</details>`).join('') || '<p class="mo">Chưa có khuyến mãi nào.</p>'}${K.sua ? `<details><summary>Tạo khuyến mãi mới</summary>${formKm({})}</details>` : ''}
+    <h2>Luật tính cược và ngưỡng nghi vấn</h2><form id="kmcau" class="card"><fieldset ${K.sua ? '' : 'disabled'} style="border:0"><label class="hang"><input type="checkbox" name="congDon" ${k.congDon ? 'checked' : ''}>Bật cộng dồn: các khuyến mãi được phép dùng chung một lần tiền nạp</label><p class="mo">Tắt: nạp 10 triệu nhận thưởng 5, 3, 1 triệu phải cược 15 + 13 + 11 = 39 triệu. Bật: 10 + 9 = 19 triệu. Chỉ áp cho lần nhận từ nay.</p>
+      <div class="kmO">${soO('tranPt', k.tranPt, 'Trần cược mỗi ván (% mức phải cược)', 1, 100)}${soO('tranChip', k.tranChip, 'Trần cược mỗi ván (chip, 0 là không đặt)', 0, 1e10)}</div><details><summary>Tỉ lệ tính cược từng trò (%)</summary><div class="kmO">${K.tro.map(t => soO('tl_' + t.id, k.tyLe[t.id], esc(t.ten), 0, 100)).join('')}</div></details>
+      <details><summary>Ngưỡng nghi vấn</summary><p class="mo">Hạ ngưỡng thì bắt được nhiều hơn nhưng giữ nhầm người chơi thường nhiều hơn.</p><div class="kmO">${Object.entries(NGHI_TEN).map(([i, t]) => soO('ng_' + i, k.nghi[i], t, ...K.han[i])).join('')}</div></details><div class="hang"><button class="main">Lưu luật</button></div></fieldset></form>`;
+}
+function noiKm() {
+  const xuLy = (id, dung) => { const huy = dung ? [...document.querySelectorAll(`[data-vu="${id}"] input:checked`)].map(x => +x.value) : [], reason = lyDo(dung ? 'Xác nhận bào khuyến mãi, bỏ thưởng chưa trả.' : 'Bỏ nghi, tính lại các ván đã giữ.'); if (reason !== null) lam(() => api2('/kmnghi', { id, dung, huy, reason }), dung ? 'Đã xác nhận.' : 'Đã bỏ nghi.'); };
+  document.querySelectorAll('[data-bonghi]').forEach(b => { b.onclick = () => xuLy(+b.dataset.bonghi, false); }); document.querySelectorAll('[data-xacnhan]').forEach(b => { b.onclick = () => xuLy(+b.dataset.xacnhan, true); });
+  document.querySelectorAll('[data-km]').forEach(x => { x.onsubmit = e => { e.preventDefault(); const f = x.elements, n = i => Number(f[i].value); lam(() => api2('/km', { ...(x.dataset.km ? { id: +x.dataset.km, cu: x.dataset.cu } : {}), ten: f.ten.value, pt: n('pt'), tran: n('tran'), min: n('min'), tu: f.tu.value, den: f.den.value, tile: n('tile'), tinh: f.tinh.value, don: f.don.checked, lan: n('lan'), suat: n('suat'), bat: f.bat.checked }), 'Đã lưu khuyến mãi.'); }; });
+  if ($('kmcau')) $('kmcau').onsubmit = e => { e.preventDefault(); const f = e.target.elements, reason = lyDo('Đổi luật khuyến mãi nạp.'); if (reason !== null) lam(() => api2('/kmcau', { reason, congDon: f.congDon.checked, tranPt: +f.tranPt.value, tranChip: +f.tranChip.value, tyLe: Object.fromEntries(K.tro.map(t => [t.id, +f['tl_' + t.id].value])), nghi: Object.fromEntries(Object.keys(NGHI_TEN).map(i => [i, +f['ng_' + i].value])) }), 'Đã lưu luật.'); };
+}
 const ds = () => tab === 'nap' ? bangNap() : bangRut();
 function noi() {
   const nut = (ten, fn) => document.querySelectorAll(`[data-${ten}]`).forEach(b => { b.onclick = () => fn(+b.dataset[ten], b); }), hoi = (viec, fn) => { const reason = lyDo(viec); if (reason !== null) fn(reason); };
@@ -42,10 +80,10 @@ function noi() {
   nut('tra', id => hoi('Từ chối lệnh rút và trả chip.', reason => lam(() => api2('/rut', { id, duyet: false, reason }), 'Đã từ chối, chip đã trả về ví.')));
 }
 function ve() {
-  $('trang').innerHTML = `<div id="tren">${tren()}</div><div class="tab">${[['nap', 'Giao dịch nạp'], ['rut', 'Lệnh rút'], ['vip', 'VIP'], ['cai', 'Tài khoản và mức']].map(([k, t]) => `<button data-tab="${k}" aria-pressed="${k === tab}">${t}</button>`).join('')}</div>
-    ${tab === 'nap' ? locHtml('tt', D.ttTen, true) : tab === 'rut' ? locHtml('ttRut', D.ttRut) : ''}${tab === 'vip' ? vipHtml() : tab === 'cai' ? cai() : `<div id="ds">${ds()}</div>`}`;
+  $('trang').innerHTML = `<div id="tren">${tren()}</div><div class="tab">${[['nap', 'Giao dịch nạp'], ['rut', 'Lệnh rút'], ['vip', 'VIP'], ...(D.thayKm ? [['km', 'Khuyến mãi']] : []), ['cai', 'Tài khoản và mức']].map(([k, t]) => `<button data-tab="${k}" aria-pressed="${k === tab}">${t}</button>`).join('')}</div>
+    ${tab === 'nap' ? locHtml('tt', D.ttTen, true) : tab === 'rut' ? locHtml('ttRut', D.ttRut) : ''}${tab === 'vip' ? vipHtml() : tab === 'cai' ? cai() : tab === 'km' ? kmHtml() : `<div id="ds">${ds()}</div>`}`;
   document.querySelectorAll('[data-tab]').forEach(b => { b.onclick = () => { tab = b.dataset.tab; loc = {}; bao(''); tai(true); }; });
-  noi();
+  noi(); noiKm();
   if ($('loc')) $('loc').onsubmit = e => { e.preventDefault(); loc = Object.fromEntries([...new FormData(e.target)].filter(([, v]) => v)); tai(true); };
   document.querySelectorAll('[data-tk]').forEach(x => { x.onsubmit = e => { e.preventDefault(); const f = x.elements; lam(() => api2('/tk', { ...(x.dataset.tk ? { id: +x.dataset.tk } : {}), ten: f.ten.value, so: f.so.value, bat: f.bat.checked }), 'Đã lưu tài khoản nhận giả.'); }; });
   document.querySelectorAll('[data-xoatk]').forEach(b => { b.onclick = () => { if (confirm('Xóa tài khoản nhận giả này?')) lam(() => api2('/tk', { id: +b.dataset.xoatk, xoa: true }), 'Đã xóa.'); }; });
@@ -59,7 +97,7 @@ function ve() {
 async function tai(het) {
   try {
     const d = await api2('?' + new URLSearchParams(loc)), chu = JSON.stringify(d); if (chu === cuoi && !het) return; D = d; cuoi = chu;
-    if (het) return ve();
+    if (het) { if (canK()) K = await api2('/km'); return ve(); }
     $('tren').innerHTML = tren(); if ($('ds')) { $('ds').innerHTML = ds(); noi(); } // tu cap nhat: khong dung toi o loc va bieu mau
   } catch (e) { if (het || e.status === 401) loiTrang(e, true); }
 }

@@ -2714,4 +2714,44 @@ Tuần này đã rút # / # chip|이번 주 출금: # / # 칩
 Tháng này đã rút # / # chip|이번 달 출금: # / # 칩
 Mỗi tuần rút tối đa # chip.|주당 최대 # 칩까지 출금할 수 있습니다.
 Mỗi tháng rút tối đa # chip.|월 최대 # 칩까지 출금할 수 있습니다.
+Khuyến mãi nạp|충전 프로모션
+Khoản nạp # chip nhận được khuyến mãi|# 칩 충전으로 프로모션을 받을 수 있습니다
+Không nhận thì khoản nạp này không có điều kiện cược.|받지 않으면 이 충전에는 베팅 조건이 없습니다.
+Nhận khuyến mãi|프로모션 받기
+Được cộng dồn|중복 적용 가능
+Thưởng # chip|보너스 # 칩
+Tổng phải cược # chip|총 베팅 필요 # 칩
+Thưởng #%, nhiều nhất # chip|보너스 #%, 최대 # 칩
+Nạp từ # chip|# 칩 이상 충전
+Đến hết ngày|종료일
+Nạp xong thì chọn khuyến mãi ngay ở trang này, trong # giờ.|충전 후 # 시간 안에 이 페이지에서 프로모션을 고르세요.
+Khuyến mãi của bạn đang được xem xét.|프로모션을 검토 중입니다.
+Tiền cược tạm chưa tính, lệnh rút chờ người duyệt.|베팅은 당분간 집계되지 않으며 출금은 담당자 승인을 기다립니다.
+Đã cược # / # chip|베팅 # / # 칩
+Lúc này rút được nhiều nhất # chip|지금은 최대 # 칩까지 출금할 수 있습니다
+Thưởng cao nhất tính trước.|가장 큰 보너스부터 집계합니다.
+Xong cái nào thì thưởng vào ví và rút được ngay.|완료된 보너스는 지갑에 들어오며 바로 출금할 수 있습니다.
+Tiền nạp rút được khi xong hết.|충전 금액은 모두 완료한 뒤 출금할 수 있습니다.
+Thắng hay thua đều tính.|이기든 지든 집계됩니다.
+Đặt hai cửa đối nhau chỉ tính phần chênh.|양쪽에 반대로 걸면 차액만 집계됩니다.
+Hòa và hoàn cược không tính.|무승부와 환불된 베팅은 집계되지 않습니다.
+Mỗi ván đặt nhiều nhất # chip khi còn điều kiện|조건이 남아 있는 동안 라운드당 최대 # 칩
+Trò không tính|집계되지 않는 게임
+Trò chỉ tính một phần|일부만 집계되는 게임
+Đã trả thưởng|보너스 지급됨
+Đã bỏ thưởng|보너스 취소됨
+Đã nhận khuyến mãi.|프로모션을 받았습니다.
+Xem tiến độ ở mục Rút.|진행 상황은 출금 탭에서 확인하세요.
+Chọn ít nhất một khuyến mãi.|프로모션을 하나 이상 고르세요.
+Không có khoản nạp này.|해당 충전 내역이 없습니다.
+Khoản nạp này đã nhận khuyến mãi rồi.|이 충전은 이미 프로모션을 받았습니다.
+Khuyến mãi này không còn nhận được.|이 프로모션은 더 이상 받을 수 없습니다.
+Chỉ nhận khuyến mãi trong # giờ sau khi nạp.|충전 후 # 시간 안에만 받을 수 있습니다.
+Bạn đang tự khóa đặt cược nên không nhận khuyến mãi được.|스스로 베팅을 잠가 프로모션을 받을 수 없습니다.
+Khuyến mãi của bạn đang được xem xét, chưa nhận thêm được.|프로모션 검토 중이라 아직 더 받을 수 없습니다.
+Đã rút chip sau khi nạp nên khoản này không nhận khuyến mãi được.|충전 후 출금하여 이 충전으로는 프로모션을 받을 수 없습니다.
+Số chip còn lại ít hơn khoản nạp nên khoản này không nhận khuyến mãi được.|남은 칩이 충전액보다 적어 프로모션을 받을 수 없습니다.
+Đang có khuyến mãi nạp: mỗi ván đặt nhiều nhất # chip.|충전 프로모션 진행 중: 라운드당 최대 # 칩.
+Đang có khuyến mãi nạp chưa xong: lúc này rút được nhiều nhất # chip.|충전 프로모션이 끝나지 않아 지금은 최대 # 칩까지 출금할 수 있습니다.
+Phần còn lại rút được khi xong hết điều kiện.|나머지는 모든 조건을 완료하면 출금할 수 있습니다.
 `);
