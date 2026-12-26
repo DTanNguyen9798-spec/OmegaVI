@@ -885,14 +885,14 @@ function luStep(dt0) {
   if (lu.khoa && luMuc() && !lu.hold) luAim(lu.muc.x, lu.muc.y);
   luMayBuoc(dt);
   for (const f of lu.fish) {
-    f.t += dt * (f.hit > 0 ? 3 : 1); f.hit -= dt;
+    f.t += dt; f.hit -= dt; // trung dan khong doi nhip boi: cá giữ nguyên tốc độ và nhịp đuôi
     // luc nhanh luc cham nhu ca that (ca dan cung nhip cho khoi don vao nhau), con nho thinh thoang lao vut; bi trung dan thi khung lai roi vot di
     if (f.cho != null) {
       f.lao = Math.max(0, (f.lao || 0) - dt);
-      if (f.hit > 0) f.lao = .9;
-      else if ((f.cho -= dt) <= 0) { f.cho = 4 + 7 * Math.abs(Math.sin((f.pd ?? f.ph) * 91 + (f.lan = (f.lan || 0) + 1) * 2.7)); if (f.sp.len < 200) f.lao = rand(.7, 1.3); }
+      // trung dan khong lao vut: toc do giu nguyen
+      if ((f.cho -= dt) <= 0) { f.cho = 4 + 7 * Math.abs(Math.sin((f.pd ?? f.ph) * 91 + (f.lan = (f.lan || 0) + 1) * 2.7)); if (f.sp.len < 200) f.lao = rand(.7, 1.3); }
     }
-    const da = f.doi ? 1 : f.hit > 0 ? .3 : (1 + .28 * Math.sin(f.t * .8 + (f.pd ?? f.ph))) * (f.lao > 0 ? 2.1 : 1);
+    const da = f.doi ? 1 : (1 + .28 * Math.sin(f.t * .8 + (f.pd ?? f.ph))) * (f.lao > 0 ? 2.1 : 1);
     if (!f.dead && !luDang(f.sp.id).trum) { // hut: ca don ve tam, het thi tra ve duong boi
       const h = lu.hut;
       if (h) { const k = Math.min(1, dt0 * 1.6), goc = f.ph * 7; f.kx = (f.kx || 0) + (h.x + Math.cos(goc) * 170 * s - f.x) * k; f.ky = (f.ky || 0) + (h.y + Math.sin(goc) * 105 * s - f.y) * k; }
@@ -903,7 +903,7 @@ function luStep(dt0) {
     f.v = (f.v ?? 1) + (da - (f.v ?? 1)) * Math.min(1, dt * (da > (f.v ?? 1) ? 3.2 : 1.8)); // tang toc dut khoat, giam toc troi dai
     const buoc = f.dead ? 0 : f.rate * f.v * cham * f.L; // px moi don vi dt
     // nhip duoi theo quang duong boi: moi nhip di duoc khoang 3/4 than, them chut khua nhe khi dung troi
-    const dang = luDang(f.sp.id), vong = dang.trum ? 1.5 * (dang.nhip || 1) * (.45 + .55 * f.v) * cham : Math.min(2, .3 * (dang.nhip || 1) * cham + buoc / (f.sp.len * s * .75)) * (f.hit > 0 ? 1.8 : 1);
+    const dang = luDang(f.sp.id), vong = dang.trum ? 1.5 * (dang.nhip || 1) * (.45 + .55 * f.v) * cham : Math.min(2, .3 * (dang.nhip || 1) * cham + buoc / (f.sp.len * s * .75));
     const nhip = f.dead ? 2.5 * 1.5 * (dang.nhip || 1) : vong * (f.nhip || 1);
     f.pha = (f.pha || 0) + dt * nhip; f.hz = nhip * LU_NHANH;
     if (f.dead) { if (f.tre > 0) f.tre -= dt; else f.dead += dt; continue; } // tre: da bat, dung giay cho toi luot no
@@ -1094,7 +1094,7 @@ function luFish3d(c, f, img) {
   }
   const co = 1 - gone * .55; c.scale(co, co);
   const vay = g3.dung || still() ? 0 : m[5] * (g3.uon === 0 ? 0 : g3.tren ? .06 : .11) * luClamp(.35 + .65 * (f.v ?? 1), .5, 1.6); // boi nhanh quat manh, troi thi nhe
-  const tron = !g3.trum && sp.m >= 12 && f.hz * luSoKhung(img, m) < 40 && !luTiet(); // ca nho dong dan: khung ke nhau lech duoi 1px, khoi hoa hai khung
+  const tron = !g3.trum && sp.m >= 12 && f.hz * luSoKhung(img, m) < 60 && !luTiet(); // ca nho dong dan: khung ke nhau lech duoi 1px, khoi hoa hai khung (nguong 60: them khung hinh mượt)
   if (g3.dung) uon = 0; else uon *= g3.uon ?? 1;
   const bong = LU_CA[ten + 'b'], q = LU_CA[ten + 'q'];
   if (bong?.naturalWidth && !luTiet()) { // bong do lech xuong duoi ben phai man hinh, doi nguoc ve truc cua ca
