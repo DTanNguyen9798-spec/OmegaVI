@@ -22,7 +22,7 @@ function phien(ban, so, bao, T = 300) {
 function soi(van, ai) {
   const cua = new Map(); for (const v of van) for (const x of v.l) (cua.get(x.pid) ?? cua.set(x.pid, []).get(x.pid)).push(v);
   const l = (cua.get(ai) ?? []).map(v => ({ van: v.van, ban: v.ban, cua: v.l.find(x => x.pid === ai).cua, khac: v.l.filter(x => x.pid !== ai) }));
-  for (let n = NG.van; n <= l.length; n += 3) { const den = l[n - 1].van, r = D.soiDoi({ van: l.slice(0, n), ng: NG, lucCua: p => new Map((cua.get(p) ?? []).filter(v => v.van <= den).map(v => [v.van + v.ban, v.van])) }); if (r) return { n, kieu: r.kieu }; }
+  for (let n = NG.van; n <= l.length; n += 3) { const den = l[n - 1].van, r = D.soiDoi({ van: l.slice(0, n), ng: NG, lucCua: p => new Map((cua.get(p) ?? []).filter(v => v.van <= den).map(v => [v.van + v.ban, { van: v.van, ban: v.ban, cua: v.l.find(x => x.pid === p).cua }])) }); if (r) return { n, kieu: r.kieu }; }
   return null;
 }
 const xao = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(R() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }, hai = (a, x, b, y) => [{ pid: 'A', cua: { [a]: x } }, { pid: 'B', cua: { [b]: y } }];
@@ -49,6 +49,14 @@ test('bắt được từng cách bào trên bàn Live có người chơi thư�
     const N = 20 * LAN, so = []; for (let i = 0; i < N; i++) { const r = soi(phien(chon(Object.keys(CUA)), dong, tao(), 60), 'A'); if (r) so.push(r.n); }
     if (LAN > 1) console.log(`| ${ten} | ${dong} | ${so.length}/${N} (${(100 * so.length / N).toFixed(1)}%) | ${so.length ? giua(so) : '-'} |`);
     if (toi) assert.ok(so.length >= toi * N, `${ten}, ${dong} người thường: ${so.length}/${N}`);
+  }
+});
+// Che bang van nho: A va B moi nguoi them mot van 10 chip o ban khac sau moi van doi nhau
+test('thêm ván vài chip ở bàn khác không che được', () => {
+  for (const [ten, tao] of [BAO[0], BAO[1], BAO[5], BAO[8]]) for (const dong of [5, 30]) {
+    const N = 20 * LAN; let n = 0; for (let i = 0; i < N; i++) {
+      const v = phien('longho', dong, tao(), 60), them = v.flatMap(x => [x, ...x.l.filter(y => typeof y.pid === 'string').map((y, j) => ({ van: x.van + 1 + j, ban: 'baccarat', l: [{ pid: y.pid, cua: { p: 10 } }] }))]); if (soi(them, 'A')) n++; }
+    if (LAN > 1) console.log(`| ${ten}, thêm ván 10 chip ở bàn khác | ${dong} | ${n}/${N} (${(100 * n / N).toFixed(1)}%) | |`); assert.ok(n >= .85 * N, `${ten}, ${dong}: ${n}/${N}`);
   }
 });
 test('ít giữ nhầm người chơi thường', () => {

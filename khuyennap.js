@@ -11,8 +11,9 @@ const DC = require('./doicua.js'), { NGUON } = require('./quantri.js'), { dangKh
 const { LUAT, NHIEU, CA_TRO } = require('./choi.js'), crypto = require('node:crypto');
 Object.assign(NGUON, { kmnap: 'Khuyến mãi nạp (giả lập)' });
 const NGAY = 864e5, HAN_NHAN = NGAY, CUA_SO = 30 * NGAY, VAN_MAX = 400, TRAN_MAX = 1e10;
-// Rut giua chung o he so sat 1 gan nhu khong mat gi: chi tinh phan thang thua that, thua sach thi tinh du ca cuoc
-const RUT_SOM = ['caothap', 'thuyen', 'khobau', 'leothap', 'dieu', 'ngoai'];
+// Rut giua chung o he so sat 1 gan nhu khong mat gi: chi tinh phan thang thua that, thua sach thi tinh du ca cuoc.
+// Hai Nhip cung vay: thay vien dau roi dat them cua nguoc lai la om ca hai ben
+const RUT_SOM = ['hainhip', 'caothap', 'thuyen', 'khobau', 'leothap', 'dieu', 'ngoai'];
 const TRO = [...Object.keys(LUAT), ...Object.keys(NHIEU), ...CA_TRO, 'ngoai'];
 // Ti le tinh cuoc tung tro (%), tro khong co ten la 100. Tien Len, Dem La: choi gioi thi khong mat gi nen mac dinh khong tinh; cac tro bai con lai tinh thap
 const TY_LE = { tienlen: 0, demla: 0, phom: 10, samloc: 10, lieng: 10, maubinh: 10, xidach: 50, pokerdoi: 50 };
@@ -21,12 +22,13 @@ const CAU = { congDon: false, tranPt: 5, tranChip: 0, tyLe: TY_LE, nghi: { van: 
 const NGHI_HAN = { van: [4, 100], doi: [60, 100], che: [30, 100], chung: [30, 100], saiSo: [1, 100] };
 const KIEU = { cap: 'Hai tài khoản đặt hai cửa đối nhau', nhom: 'Nhóm tài khoản ngồi cùng nhau, cộng lại gần như không có rủi ro', xoay: 'Nhiều tài khoản thay nhau đặt cửa đối diện', may: 'Nhiều tài khoản chung thiết bị cùng nhận một khuyến mãi' };
 const COT = ['ten', 'pt', 'tran', 'min', 'tu', 'den', 'tile', 'tinh', 'don', 'lan', 'suat', 'bat'];
+const nhanLe = (n, tile) => n * Math.round(tile * 10) / 10; // ti le le mot chu so: nhan so nguyen roi moi chia, 15tr x 1,1 khong thanh 16.500.001
 const thuongCua = (ct, nap) => Math.min(ct.tran, Math.floor(nap * ct.pt / 100));
 // Muc cuoc phai dat cua tung khuyen mai khi nhan cung mot khoan nap. ds: [{ thuong, tile, tinh, don }]
 function tinhCan(ds, nap, congDon) {
   const xep = ds.map((x, i) => ({ ...x, i })).sort((a, b) => b.thuong - a.thuong || a.i - b.i), don = congDon ? xep.filter(x => x.don) : [], can = [];
   const chung = Math.max(0, ...don.filter(x => x.tinh === 'ca').map(x => x.tile)); // tien nap tinh mot lan, theo ti le cao nhat, gan vao khuyen mai thuong cao nhat
-  for (const x of xep) can[x.i] = Math.max(1, Math.ceil(don.includes(x) ? x.thuong * x.tile + (x === don[0] ? nap * chung : 0) : (x.thuong + (x.tinh === 'ca' ? nap : 0)) * x.tile));
+  for (const x of xep) can[x.i] = Math.max(1, Math.ceil(don.includes(x) ? (x.thuong * Math.round(x.tile * 10) + (x === don[0] ? nap * Math.round(chung * 10) : 0)) / 10 : nhanLe(x.thuong + (x.tinh === 'ca' ? nap : 0), x.tile)));
   return can;
 }
 
@@ -61,13 +63,15 @@ function gan({ store, Err, lim, player, admin, reason, getPlayer, qt, bao, dung,
     if (nghiCua(pid)) return false;
     const hang = q('SELECT * FROM nr_km_cho WHERE pid = ? ORDER BY id').all(pid), k = cau(), ds = dangCua(pid); let doi = false;
     if (!hang.length && !ds.some(x => x.da >= x.can)) return false;
-    const tran = tranVan(ds, k), them = hang.reduce((s, r) => s + Math.min(tran ?? 0, tinhVan(r, k)), 0), gan = Math.min(...ds.map(x => x.can - x.da));
+    const them = hang.reduce((s, r) => s + tinhVan(r, k), 0), gan = Math.min(...ds.map(x => x.can - x.da));
     if (ds.length && soi(pid, them >= gan)) return false; // luon soi truoc khi mot khuyen mai kip xong
     for (const r of hang) {
       const mo = ds.filter(x => x.da < x.can), hop = mo.filter(x => !r.van || r.van >= x.tu); // van Live mo truoc luc nhan thi khong tinh
-      const t = hop.length ? Math.min(tran, tinhVan(r, k)) : 0; let con = t;
-      for (const x of hop) { const n = Math.min(con, x.can - x.da); x.da += n; x.doi = true; con -= n; if (!con) break; }
-      if (!hop.length) cuTinh(r, 1); else if (con) cuTinh(r, con / t);
+      const t = hop.length ? Math.min(k.tranChip || Infinity, tinhVan(r, k)) : 0; let con = t, tiep = false;
+      // Moi khuyen mai nhan tu mot van nhieu nhat theo tran cua CHINH no, khong thi cai phai cuoc it xong trong vai van nho tran cua cai phai cuoc nhieu.
+      // Phan qua tran chuyen sang cai sau. tiep: van nay vua lam xong cai truoc, phan du vao cai sau khong xet tran
+      for (const x of hop) { const n = Math.min(con, x.can - x.da, tiep ? Infinity : tranVan([x], k)); x.da += n; x.doi = true; con -= n; if (x.da >= x.can) tiep = true; if (!con) break; }
+      if (!hop.length) cuTinh(r, 1); else if (con && hop.every(x => x.da >= x.can)) cuTinh(r, con / t);
       q('DELETE FROM nr_km_cho WHERE id = ?').run(r.id);
     }
     for (const x of ds) {
@@ -96,7 +100,7 @@ function gan({ store, Err, lim, player, admin, reason, getPlayer, qt, bao, dung,
     const tu = tuLuc(pid); if (tu === null || !co('lv_cuoc')) return null;
     const cuaToi = q('SELECT van, ban, cua FROM lv_cuoc WHERE pid = ? AND van >= ? AND tra IS NOT NULL AND hoan = 0 ORDER BY van DESC LIMIT ?').all(pid, tu, VAN_MAX).reverse(); if (cuaToi.length < 4) return null;
     const van = cuaToi.map(v => ({ ...v, ban: DC.gocTro(v.ban), phong: v.ban, cua: JSON.parse(v.cua), khac: q('SELECT pid, cua FROM lv_cuoc WHERE van = ? AND ban = ? AND pid <> ? AND tra IS NOT NULL AND hoan = 0').all(v.van, v.ban, pid).map(o => ({ pid: o.pid, cua: JSON.parse(o.cua) })) }));
-    const lucCua = b => new Map(q('SELECT van, ban FROM lv_cuoc WHERE pid = ? AND van BETWEEN ? AND ? AND tra IS NOT NULL AND hoan = 0').all(b, van[0].van - 9e5, van.at(-1).van + 9e5).map(x => [x.van + DC.gocTro(x.ban), x.van]));
+    const lucCua = b => new Map(q('SELECT van, ban, cua FROM lv_cuoc WHERE pid = ? AND van BETWEEN ? AND ? AND tra IS NOT NULL AND hoan = 0').all(b, van[0].van - 9e5, van.at(-1).van + 9e5).map(x => [x.van + x.ban, { van: x.van, ban: x.ban, cua: JSON.parse(x.cua) }]));
     const r = DC.soiDoi({ van, lucCua, quen: b => quen(pid, b), ng: cau().nghi }); if (!r) return null;
     const trong = new Set(r.ds), mau = van.filter(v => v.khac.some(o => trong.has(o.pid))).slice(-12).reverse().map(v => ({ van: v.van, ban: v.phong, ai: [{ pid, cua: v.cua }, ...v.khac.filter(o => trong.has(o.pid))] }));
     const chiaKm = b => q('SELECT DISTINCT a.km FROM nr_km a JOIN nr_km b ON b.km = a.km WHERE a.pid = ? AND b.pid = ?').all(pid, b).length;
@@ -126,6 +130,7 @@ function gan({ store, Err, lim, player, admin, reason, getPlayer, qt, bao, dung,
     if (nghiCua(p.id)) return 'Khuyến mãi của bạn đang được xem xét, chưa nhận thêm được.';
     if (q("SELECT 1 FROM nr_rut r LEFT JOIN nr_rut_xl x ON x.rut = r.id WHERE r.pid = ? AND r.at >= ? AND COALESCE(x.kq, 'duyet') = 'duyet'").get(p.id, x.at)) return 'Đã rút chip sau khi nạp nên khoản này không nhận khuyến mãi được.';
     if (tongChip(p) < x.chip) return 'Số chip còn lại ít hơn khoản nạp nên khoản này không nhận khuyến mãi được.';
+    if (co('choi_do') && q("SELECT 1 FROM choi_do WHERE pid = ? AND tao = ? AND json_extract(g, '$.van') IS NOT NULL").get(p.id, p.created)) return 'Còn ván đang dở'; // van nhieu buoc, me ca: xong moi vao so nen cuoc truoc luc nhan se bi tinh cho khuyen mai
     return null;
   }
   const khoanNap = (pid, gd) => q("SELECT gd, at, chip FROM nr_xl WHERE gd = ? AND pid = ? AND kq = 'cong'").get(gd, pid);
@@ -186,6 +191,8 @@ function gan({ store, Err, lim, player, admin, reason, getPlayer, qt, bao, dung,
       const v = vuongNap(p, x); if (v) loi(400, v);
       const nap = Math.floor(x.chip), ct = ds.map(motCt); for (const y of ct) if (!hopLe(y, p.id, nap, x.at)) loi(409, 'Khuyến mãi này không còn nhận được.');
       xuLy(p.id); // van da xong truoc luc nhan thuoc ve khuyen mai cu
+      // Lan doc do vua mo vu nghi: hang con nguyen, nhan luc nay thi van cu se tinh cho khuyen mai moi. Loi o day lui ca vu nghi nen ghi lai o giao dich sau
+      if (nghiCua(p.id)) { setImmediate(() => { try { store.tx(() => soi(p.id, true)); } catch {} }); loi(400, 'Khuyến mãi của bạn đang được xem xét, chưa nhận thêm được.'); }
       const luc = Date.now(), k = cau(), th = ct.map(y => thuongCua(y, nap)), can = tinhCan(ct.map((y, i) => ({ thuong: th[i], tile: y.tile, tinh: y.tinh, don: !!y.don })), nap, k.congDon);
       const dot = duocRut(p.id), con = Math.max(0, (dot ?? tongChip(getPlayer(p.id))) - nap); q('INSERT INTO nr_km_dot VALUES(?, ?) ON CONFLICT(pid) DO UPDATE SET duoc = excluded.duoc').run(p.id, con);
       ct.forEach((y, i) => q("INSERT INTO nr_km(gd, pid, km, nap, thuong, can, da, tt, tu) VALUES(?, ?, ?, ?, ?, ?, 0, 'dang', ?)").run(gd, p.id, y.id, nap, th[i], can[i], luc));

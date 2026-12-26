@@ -73,7 +73,7 @@ test('ví dụ của chủ dự án: nạp 10 triệu, ba khuyến mãi, phải 
   assert.deepEqual(p.dong().map(x => [x.da, x.tt]), [[15 * tr, 'tra'], [0, 'dang'], [0, 'dang']]); assert.equal(p.chip(), 15 * tr);
   r = await p.rut(5 * tr + 1); assert.equal(r.status, 400); assert.match(r.j.error, /5\.000\.000/); r = await p.rut(5 * tr); assert.equal(r.status, 200, JSON.stringify(r.j)); assert.equal((await p.rut(10000)).status, 400, 'tiền nạp còn giữ');
   assert.equal((await p.post('nr/rut/huy', { uid: p.id, id: r.j.id })).status, 200); assert.equal((await p.km()).duoc, 5 * tr, 'hủy lệnh thì rút lại được');
-  for (let i = 0; i < 40; i++) p.van('taixiu', 600000); await m.xong(); assert.deepEqual(p.dong().map(x => x.tt), ['tra', 'tra', 'tra']); assert.equal(p.chip(), 19 * tr); assert.equal((await p.km()).duoc, null);
+  for (let i = 0; i < 42; i++) p.van('taixiu', i < 22 ? 600000 : 550000); await m.xong(); assert.deepEqual(p.dong().map(x => x.tt), ['tra', 'tra', 'tra']); assert.equal(p.chip(), 19 * tr); assert.equal((await p.km()).duoc, null);
   assert.equal((await p.rut(19 * tr)).status, 200, 'xong hết thì rút được cả tiền nạp');
   assert.equal(m.q("SELECT TOTAL(vao) n FROM nguon_nguoi WHERE pid = ? AND nguon = 'kmnap'").get(p.id).n, 9 * tr); assert.equal(m.q('SELECT COUNT(*) n FROM nr_dk WHERE pid = ? AND can > da').get(p.id).n, 0, 'thưởng nạp không bị nhân hệ số 5 nữa');
 });
@@ -162,4 +162,47 @@ test('Casino Live thật qua máy chủ: tính tiền cược thật một lần
   const dat = cua => p.post('live/dat', { uid: p.id, ma: khoa(), ban: 'longho', van: b.van, cua }); let r = await dat({ d: 10001 }); assert.equal(r.status, 403, JSON.stringify(r.j)); assert.match(r.j.error, /nhiều nhất 10\.000 chip/);
   const v = b.van; assert.equal((await dat({ d: 7000, t: 3000 })).status, 200); for (let i = 0; i < 400 && m.q('SELECT tra FROM lv_cuoc WHERE van = ? AND pid = ?').get(v, p.id)?.tra == null; i++) await cho(); await m.xong();
   const { dat: d, tra } = m.q('SELECT dat, tra FROM lv_cuoc WHERE van = ? AND pid = ?').get(v, p.id); assert.equal(p.dong()[0].da, tra === d ? 0 : 4000);
+});
+
+// ===== Loi tim ra khi review doc lap 26/12 =====
+test('review: mức phải cược không dư chip vì phép nhân số lẻ', () => {
+  for (const [nap, thuong, tile, can] of [[10 * tr, 5 * tr, 1.1, 16500000], [50, 50, 1.1, 110], [70, 30, 2.3, 230], [1, 2, 1.1, 4]]) assert.deepEqual(KN.tinhCan([{ thuong, tile, tinh: 'ca', don: false }], nap, false), [can], `${nap} + ${thuong} x ${tile}`);
+  assert.deepEqual(KN.tinhCan([{ thuong: 5 * tr, tile: 1.1, tinh: 'ca', don: true }, { thuong: 3 * tr, tile: 1, tinh: 'ca', don: true }], 10 * tr, true), [16500000, 3 * tr]);
+});
+
+test('review: Hai Nhịp đặt Tài rồi thêm Xỉu chỉ tính phần thắng thua thật', async t => {
+  const m = await mo(t), a = await m.quan(), id = await a.ct({ pt: 100 }), p = await m.nguoi('hai_nhip'); await p.nhan(await a.nap(p, 1 * tr), [id]);
+  let phai = 0; for (let i = 0; i < 12; i++) {
+    let r = await p.choi('hainhip', { viec: 'mo', cua: 'tai', muc: 1000 }); assert.equal(r.status, 200, JSON.stringify(r.j)); const g = r.j.kq.live;
+    r = await p.choi('hainhip', { viec: 'them', cua: 'xiu', muc: 1000, van: g.van, buoc: g.buoc }); assert.equal(r.status, 200, JSON.stringify(r.j)); phai += Math.min(2000, Math.abs(r.j.tra + (r.j.hu ?? 0) - 2000));
+  }
+  await m.xong(); assert.equal(p.dong()[0].da, phai); assert.ok(phai < 24000, 'không được tính đủ 24.000');
+});
+
+test('review: còn ván hay mẻ cá đang dở thì chưa nhận được, để cược trước lúc nhận không lọt vào tiến độ', async t => {
+  const m = await mo(t), a = await m.quan(), id = await a.ct(), p = await m.nguoi('van_do'), gd = await a.nap(p, 1 * tr);
+  const r = await p.choi('hainhip', { viec: 'mo', cua: 'tai', muc: 1000 }); assert.equal(r.status, 200); await a.nap(p, 5000);
+  const n = await p.nhan(gd, [id]); assert.equal(n.status, 400, JSON.stringify(n.j)); assert.match(n.j.error, /ván đang dở/); assert.match((await p.km()).cho[0].vuong, /ván đang dở/);
+  assert.equal((await p.choi('hainhip', { viec: 'xem', van: r.j.kq.live.van, buoc: r.j.kq.live.buoc })).status, 200); assert.equal((await p.nhan(gd, [id])).status, 200); await m.xong(); assert.equal(p.dong()[0].da, 0);
+});
+
+test('review: khuyến mãi phải cược ít không xong trong vài ván nhờ trần của khuyến mãi phải cược nhiều', async t => {
+  const m = await mo(t), a = await m.quan(), nang = await a.ct({ ten: 'Tỉ lệ cao', pt: 50, tile: 5 }), nhe = await a.ct({ ten: 'Tỉ lệ thấp', pt: 100, tile: 1 }), p = await m.nguoi('tran_rieng');
+  await p.nhan(await a.nap(p, 200000), [nang]); await p.nhan(await a.nap(p, 110000), [nhe]); assert.deepEqual(p.dong().map(x => [x.thuong, x.can]), [[110000, 220000], [100000, 1500000]]); assert.equal((await p.km()).tranVan, 75000);
+  for (let i = 0; i < 3; i++) p.van('taixiu', 75000); await m.xong(); assert.deepEqual(p.dong().map(x => [x.da, x.tt]), [[33000, 'dang'], [192000, 'dang']], 'phần quá trần riêng chuyển sang cái sau, không mất');
+  for (let i = 0; i < 17; i++) p.van('taixiu', 75000); await m.xong(); assert.deepEqual(p.dong().map(x => [x.da, x.tt]), [[220000, 'tra'], [1280000, 'dang']]); assert.equal(p.dong().reduce((s, x) => s + x.da, 0), 20 * 75000, 'mỗi chip cược tính đúng một lần');
+});
+
+test('review: máy vừa thấy vụ nghi đúng lúc bấm nhận thì không cho nhận, ván cũ không tính cho khuyến mãi mới', async t => {
+  const m = await mo(t), a = await m.quan(), nho = await a.ct({ ten: 'Nhỏ', pt: 10 }), lon = await a.ct({ ten: 'Lớn', pt: 200 }), x = await m.nguoi('nghi_a'), y = await m.nguoi('nghi_b'); await a.cau({ tranPt: 10 });
+  await x.nhan(await a.nap(x, 1 * tr), [nho]); await a.nap(y, 1 * tr); const gd = await a.nap(x, 1 * tr); m.lui();
+  for (let i = 0; i < 12; i++) m.live('longho', [[x, { d: 110000 }], [y, { t: 110000 }]]); // chua kip doc hang: bam nhan ngay
+  const r = await x.nhan(gd, [lon]); assert.equal(r.status, 400, JSON.stringify(r.j)); assert.match(r.j.error, /đang được xem xét/); for (let i = 0; i < 200 && !m.q('SELECT 1 FROM nr_km_nghi').get(); i++) await cho();
+  assert.equal(m.q('SELECT COUNT(*) n FROM nr_km_nghi').get().n, 1); assert.equal(x.dong().length, 1);
+});
+
+test('review: thêm ván vài chip ở bàn khác không che được hai người đặt đối nhau', async t => {
+  const m = await mo(t), a = await m.quan(), id = await a.ct(), x = await m.nguoi('dem_a'), y = await m.nguoi('dem_b'); await x.nhan(await a.nap(x, 1 * tr), [id]); await a.nap(y, 1 * tr); m.lui();
+  for (let i = 0; i < 14; i++) { m.live('longho', [[x, { d: 50000 }], [y, { t: 50000 }]]); m.live('baccarat', [[x, { p: 10 }]]); m.live('sicbo', [[y, { tai: 10 }]]); }
+  for (let i = 0; i < 300 && !m.q('SELECT 1 FROM nr_km_nghi').get(); i++) await cho(); assert.equal(m.q('SELECT COUNT(*) n FROM nr_km_nghi').get().n, 1);
 });
