@@ -33,7 +33,7 @@ function ganMay() {
   if (daGan) return; daGan = true;
   const { MAY_BAI, NHIEU, hopLuat } = require('../choi.js');
   hopLuat(`${LUAT}\n;null`);
-  const G = hopLuat('({ capTl, capPm, capSmDi, smDem, smSo, smChanDuoc, tlDanh, tlLegal, CAP_GOC, CAP_TH })');
+  const G = hopLuat('({ capTl, capPm, capSmDi, smDem, smSo, smChanDuoc, tlDanh, tlLegal, tlMayDi, smMay, CAP_GOC, CAP_TH })');
   // Lieng: cap chi la nguong theo cua ba ghe, ghi vao van luc chia; van that chi dem so ban may thang
   const lgGoc = MAY_BAI.lieng;
   MAY_BAI.lieng = () => kho ? kho.cap('lieng') : lgGoc();
@@ -49,12 +49,19 @@ function ganMay() {
       if (!kho || g.cap) return goc(g);
       g.capMay ||= [null, ...kho.cap(tro)];
       const cap = g.capMay[g.turn], th = kho.th(tro, cap);
-      if (cap === G.CAP_GOC[tro] && JSON.stringify(th) === JSON.stringify(G.CAP_TH[tro])) return goc(g);
+      if (cap === G.CAP_GOC[tro] && JSON.stringify(th) === JSON.stringify(G.CAP_TH[tro])) {
+        if (!g.mau || tro === 'phom') return goc(g);
+        return tro === 'samloc' ? G.smMay(g, g.mau) : G.tlDanh(g, g.turn, G.tlMayDi(g, g.turn, g.mau)); // cap goc nhung nghi it van hon
+      }
       return tro === 'phom' ? G.capPm(g, cap, th) : tro === 'samloc' ? G.capSmDi(g, cap, th) : G.tlDanh(g, g.turn, G.capTl(g, g.turn, cap, th));
     };
     // Cap cua ba ghe ghi vao van ngay luc chia: quan tri doi cap thi van sau moi theo, ke ca khi may chua di nuoc nao
     const mo = NHIEU[tro].mo, chia = mo.lam;
-    mo.lam = (...a) => { const g = chia(...a); if (kho && !g.cap) g.capMay ||= [null, ...kho.cap(tro)]; return g; };
+    mo.lam = (...a) => {
+      const g = chia(...a);
+      if (kho && !g.cap) { g.capMay ||= [null, ...kho.cap(tro)]; const m = kho.mau?.(tro); if (m) g.mau = m; } // ca so van thu cung chot luc chia
+      return g;
+    };
     // Thong ke van that: nguoi that chan bao nhieu lan khi chan duoc, may thang bao nhieu van. Van bi ep (kich ban, ep bai, quan tri danh thay ghe may) khong tinh
     for (const [viec, f] of Object.entries(NHIEU[tro].viec)) NHIEU[tro].viec[viec] = (g, ...a) => {
       if (tro !== 'phom' && (viec === 'danh' || viec === 'bo') && !g.done && !g.turn && g.table && (tro === 'samloc' ? G.smChanDuoc(G.smDem(g.hands[0]), G.smSo(g.table)) >= 0 : G.tlLegal(g.hands[0], g.table, g.must).length)) {
@@ -67,7 +74,7 @@ function ganMay() {
   }
 }
 
-function taoMayCap({ store, pub, Err, audit }) {
+function taoMayCap({ store, pub, Err, audit, mau = null }) { // mau(tro): so van thu moi nuoc cho van sap chia, undefined la nhu ban choi
   const { db, q } = store;
   db.exec(`CREATE TABLE IF NOT EXISTS dev_maycap(tro TEXT PRIMARY KEY, ghe TEXT NOT NULL) WITHOUT ROWID;
     CREATE TABLE IF NOT EXISTS dev_mayhoc(tro TEXT NOT NULL, cap INTEGER NOT NULL, th TEXT, tudau INTEGER NOT NULL DEFAULT 0, doi INTEGER NOT NULL DEFAULT 0, that INTEGER NOT NULL DEFAULT 0, maythang INTEGER NOT NULL DEFAULT 0, PRIMARY KEY(tro, cap)) WITHOUT ROWID;
@@ -86,7 +93,7 @@ function taoMayCap({ store, pub, Err, audit }) {
     for (const i of [1, 2, 3]) { const c = g.capMay?.[i] ?? CAP_GOC[tro]; co(tro, c); q('UPDATE dev_mayhoc SET that = that + 1, maythang = maythang + ? WHERE tro = ? AND cap = ?').run(+(thang === i), tro, c); }
     if (g.hoc) q('INSERT INTO dev_maychan VALUES(?, ?, ?) ON CONFLICT(tro) DO UPDATE SET co = co + excluded.co, chan = chan + excluded.chan').run(tro, g.hoc[0], g.hoc[1]);
   }
-  kho = { cap, th, vanThat };
+  kho = { cap, th, vanThat, mau };
 
   const bang = () => ({ ten: CAP_TEN.slice(1), tro: TRO.map(tro => ({ tro, goc: CAP_GOC[tro], ghe: cap(tro), chan: chan(tro),
     hoc: [1, 2, 3, 4, 5].map(c => { const h = hang(tro, c); return { cap: c, tudau: h?.tudau ?? 0, doi: h?.doi ?? 0, that: h?.that ?? 0, maythang: h?.maythang ?? 0, th: th(tro, c), dang: dang.has(`${tro}|${c}`) }; }) })) });
