@@ -74,7 +74,8 @@ function taoMayNghi({ Err, luong = Math.min(3, Math.max(1, require('node:os').av
     xem(pid) {
       if (dong) throw new Err(503, 'Máy chủ đang tắt.');
       if (hong >= 3 && Date.now() < moLai) throw new Err(503, HONG, { cho: 5 });
-      if ((dem.get(pid) ?? 0) >= moiNguoi || tong >= hangDai) { bao({ tuChoi: true }); throw new Err(503, DONG, { cho: 3 }); }
+      const day = tong >= hangDai; // mot nguoi gui don qua phan cua minh khong phai la may chu ban: khong ghi vao so do
+      if (day || (dem.get(pid) ?? 0) >= moiNguoi) { if (day) bao({ tuChoi: true }); throw new Err(503, DONG, { cho: 3 }); }
     },
     hoi: (pid, x) => new Promise((ok, no) => {
       if (dong) return no(new Err(503, 'Máy chủ đang tắt.'));

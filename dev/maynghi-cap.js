@@ -13,6 +13,7 @@ const MUC = [
 const TRO = ['tienlen', 'demla', 'samloc'];
 // nhe, nang: khi hang doi hoac p95 60 giay gan nhat toi nguong thi van moi dung muc ghi o do (khong bao gio cao hon muc co dinh)
 const MAC_DINH = { che: 'codinh', muc: 'day', nhe: { hang: 6, p95: 1000, muc: 'tu' }, nang: { hang: 20, p95: 3000, muc: 'tam' }, canhP95: 1000, canhHang: 10 };
+const IT_NHAT = 20; // so lenh it nhat trong 60 giay de tin p95
 const phanVi = (l, q) => l.length ? l[Math.min(l.length - 1, Math.floor(l.length * q))] : null; // l da xep tang
 
 // So do cua may nghi trong mot gio gan nhat, giu trong bo nho (tat may chu la mat)
@@ -72,10 +73,12 @@ function taoMayNghiQt({ store, Err, admin, bao = () => {}, nghi = null, so }) {
   db.exec('CREATE TABLE IF NOT EXISTS dev_maynghi(id INTEGER PRIMARY KEY CHECK(id = 1), cfg TEXT NOT NULL)');
   const cfg = () => { const h = q('SELECT cfg FROM dev_maynghi WHERE id = 1').get(); return h ? { ...MAC_DINH, ...JSON.parse(h.cfg) } : MAC_DINH; };
   const hang = () => nghi?.tinhTrang().doi ?? 0;
+  // It hon IT_NHAT lenh trong 60 giay thi p95 chi la mot hai lenh cham (vd luong vua mo): khong dung de ha cap ca trang. Dong that ma it lenh xong thi hang doi da bao
+  const taiLuc = (s = so.tom(6e4)) => ({ hang: hang(), p95: s.n >= IT_NHAT ? s.p95 : 0 });
   const loi = m => { throw new Err(400, m); };
   const mau = tro => {
     if (!TRO.includes(tro)) return;
-    const c = cfg(), m = chonMuc(c, c.che === 'tu' ? { hang: hang(), p95: so.tom(6e4).p95 ?? 0 } : { hang: 0, p95: 0 });
+    const c = cfg(), m = chonMuc(c, c.che === 'tu' ? taiLuc() : { hang: 0, p95: 0 });
     return m.ma === 'day' ? undefined : m[tro];
   };
 
@@ -86,7 +89,7 @@ function taoMayNghiQt({ store, Err, admin, bao = () => {}, nghi = null, so }) {
     xet = Date.now();
     setImmediate(() => {
       try {
-        const s = so.tom(6e4), c = cfg(), h = hang(), cham = s.n >= 20 && s.p95 >= c.canhP95;
+        const s = so.tom(6e4), c = cfg(), h = hang(), cham = s.n >= IT_NHAT && s.p95 >= c.canhP95;
         if (!s.tuChoi && !cham && h < c.canhHang) return;
         bao(s.tuChoi ? 'may_nghi_ban' : 'may_nghi', !!s.tuChoi, `Máy nghĩ bài đang nghẽn: chờ p95 ${Math.round(s.p95 ?? 0)} ms, ${h} lệnh đang đợi, ${s.tuChoi} lần báo bận trong 60 giây. Xem mục "Máy nghĩ (DEV)" để chọn cấp.`);
       } catch (e) { if (db.isOpen !== false) console.error(e); }
@@ -101,7 +104,7 @@ function taoMayNghiQt({ store, Err, admin, bao = () => {}, nghi = null, so }) {
   const bang = c => {
     const conf = cfg(), t = nghi?.tinhTrang(), s5 = so.tom(3e5), s1 = so.tom(6e4), luong = t?.toiDa ?? 1, do_ = docDo(), ngay = Math.min(365, Math.max(1, parseInt(c?.query.get('ngay'), 10) || 30));
     return {
-      muc: MUC, cfg: conf, dangDung: chonMuc(conf, { hang: hang(), p95: s1.p95 ?? 0 }).ma,
+      muc: MUC, cfg: conf, dangDung: chonMuc(conf, taiLuc(s1)).ma,
       song: { luong, viec: t?.viec ?? 0, hang: hang(), phut1: s1, phut5: s5, chuoi: so.phut() },
       khuyenNghi: khuyenNghi(do_, s5, luong), do: do_, ngay, cuoc: cuoc(ngay),
     };

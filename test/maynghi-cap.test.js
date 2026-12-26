@@ -1,7 +1,7 @@
 // Cap nghi cua may bai (DEV): mac dinh khong doi gi, chot luc chia, tu ha khi dong, chi Chu chinh, ghi nhat ky, khong nhin bai nguoi khac, do hang cho
 const test = require('node:test'), assert = require('node:assert'), fs = require('node:fs'), os = require('node:os'), path = require('node:path'), crypto = require('node:crypto');
 const { taoDev } = require('../dev.js'), { setAdmin } = require('../server.js'), { MAY_BAI, hopLuat: L } = require('../choi.js'), { taoMayNghi } = require('../maynghi.js');
-const { MUC, MAC_DINH, chonMuc, khuyenNghi, taoSoNghi } = require('../dev/maynghi-cap.js');
+const { MUC, MAC_DINH, chonMuc, khuyenNghi, taoSoNghi, taoMayNghiQt } = require('../dev/maynghi-cap.js');
 const J = x => JSON.parse(JSON.stringify(x));
 
 test('chọn mức: cố định; tự hạ theo hàng chờ hoặc p95, không bao giờ nâng quá mức cố định', () => {
@@ -31,7 +31,7 @@ test('số đo một giờ và khuyến nghị', () => {
 });
 
 test('maynghi báo thời gian chờ và lần từ chối; không truyền ghi thì như cũ', async () => {
-  const su = [], m = taoMayNghi({ Err: class extends Error {}, luong: 1, moiNguoi: 1, ghi: e => su.push(e) });
+  const su = [], m = taoMayNghi({ Err: class extends Error {}, luong: 1, hangDai: 1, ghi: e => su.push(e) });
   const g = L('tlNew')(100, 1, Array.from({ length: 52 }, (_, i) => i * 37 % 52));
   const p = m.hoi(7, { tro: 'tienlen', g: J(g) });
   assert.throws(() => m.xem(7));
@@ -39,6 +39,29 @@ test('maynghi báo thời gian chờ và lần từ chối; không truyền ghi 
   assert.ok(r.di.length);
   assert.equal(su.filter(e => e.tuChoi).length, 1);
   const x = su.find(e => !e.tuChoi); assert.ok(x.tong >= x.chay && x.chay > 0 && !x.loi);
+});
+
+test('một người gửi dồn quá phần của mình không bị ghi là máy chủ báo bận', async () => {
+  const su = [], m = taoMayNghi({ Err: class extends Error {}, luong: 1, moiNguoi: 1, ghi: e => su.push(e) });
+  const p = m.hoi(7, { tro: 'tienlen', g: J(L('tlNew')(100, 1, Array.from({ length: 52 }, (_, i) => i * 37 % 52))) });
+  assert.throws(() => m.xem(7)); m.xem(8);
+  await p; await m.dong();
+  assert.equal(su.filter(e => e.tuChoi).length, 0);
+});
+
+test('tự hạ: vài lệnh chậm lẻ loi không hạ cấp cả trang, đủ lệnh chậm hay hàng dài mới hạ', () => {
+  const db = new (require('node:sqlite').DatabaseSync)(':memory:'), so = taoSoNghi(); let doi = 0;
+  db.exec('CREATE TABLE players(id, loai); CREATE TABLE choi_van(pid, tro, dat, tra, kb, luc)'); // bảng trang quản trị đọc tổng cược
+  const m = taoMayNghiQt({ store: { db, q: s => db.prepare(s), audit() {} }, Err: Error, admin: f => f, nghi: { tinhTrang: () => ({ doi, viec: doi, toiDa: 3 }) }, so });
+  const muc = () => m.routes['GET /api/admin/maynghi']().dangDung;
+  for (let i = 0; i < 30; i++) so.ghi({ tong: 9000, chay: 9000 });
+  assert.equal(m.mau('tienlen'), undefined, 'mặc định cố định: tải cao cũng không đổi máy');
+  db.prepare('INSERT INTO dev_maynghi VALUES(1, ?)').run(JSON.stringify({ ...MAC_DINH, che: 'tu' }));
+  assert.equal(m.mau('tienlen'), 30); assert.equal(m.mau('phom'), undefined);
+  const so2 = taoSoNghi(), m2 = taoMayNghiQt({ store: { db, q: s => db.prepare(s), audit() {} }, Err: Error, admin: f => f, nghi: { tinhTrang: () => ({ doi }) }, so: so2 });
+  so2.ghi({ tong: 9000, chay: 9000 });
+  assert.equal(m2.mau('tienlen'), undefined, 'một lệnh chậm'); assert.equal(m2.routes['GET /api/admin/maynghi']().dangDung, 'day');
+  doi = 6; assert.equal(m2.mau('tienlen'), 60, 'hàng dài'); assert.equal(muc(), 'tam');
 });
 
 test('mức nghĩ thấp vẫn đi đúng luật và không nhìn bài người khác; mức đầy đủ y bản chơi', () => {
