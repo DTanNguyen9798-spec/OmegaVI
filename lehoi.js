@@ -63,7 +63,7 @@ function gan({ store, Err, admin, pub, playerOf }) {
     }),
     'GET /api/le/tep': pub(0, c => kho.phat(c)),
     'POST /api/lh/bam': pub(256, c => {
-      const k = c.body.khoa, m = typeof k === 'string' && /^qc(\d{1,9})$/.exec(k), x = m ? q('SELECT * FROM le_qc WHERE id = ?').get(+m[1]) : Object.hasOwn(LE, k) ? doc(hom()).find(y => y.ma === k) : null;
+      const k = c.body.khoa, m = typeof k === 'string' && /^qc(\d{1,9})$/.exec(k), x = m ? q('SELECT * FROM le_qc WHERE id = ?').get(+m[1]) : typeof k === 'string' && Object.hasOwn(LE, k) ? doc(hom()).find(y => y.ma === k) : null;
       if (!x || !(m ? qcDangChay(x, hom()) : x.dangHien)) return { n: 0 };
       const n = Date.now(), ai = crypto.createHmac('sha256', muoi ??= crypto.randomBytes(16)).update(`${k}|${playerOf(c)?.id ?? `${c.ip}|${c.req.headers['user-agent']}`}`).digest('base64url').slice(0, 16);
       if (daBam.size > 1e5) daBam.clear(); if (daBam.get(ai) > n) return { n: 0 }; daBam.set(ai, n + 36e5);
@@ -108,7 +108,7 @@ function gan({ store, Err, admin, pub, playerOf }) {
       const x = { ten: chu(b.ten, 2, 60, 'Tiêu đề'), loi: chu(b.loi, 2, 240, 'Lời'), hinh: coTep(b.hinh), bia: coBia(b.bia), lienket: coLienKet(b.lienket), nut: chuNut(b.nut),
         cho: typeof b.cho === 'string' && Object.hasOwn(CHO, b.cho) ? b.cho : bad('Chọn chỗ hiện.'), tu: ngay(b.tu), den: ngay(b.den), thutu: nguyen(b.thutu, 0, 999, 'Thứ tự ưu tiên'), moiNgay: nguyen(b.moiNgay, 1, 10, 'Số lần popup mỗi ngày'), bat: +b.bat };
       if (x.tu && x.den && x.den < x.tu) bad('Ngày kết thúc phải từ ngày bắt đầu.');
-      const loiNd = loiNoiDung(`${x.ten}\n${x.loi}`); if (loiNd) bad(loiNd); // cung bo loc voi marketing: khong nham nguoi duoi 18, khong hua tien
+      const loiNd = loiNoiDung(`${x.ten}\n${x.loi}\n${x.nut}`); if (loiNd) bad(loiNd); // cung bo loc voi marketing: khong nham nguoi duoi 18, khong hua tien
       const k = Object.keys(x), v = Object.values(x);
       if (cu) q(`UPDATE le_qc SET ${k.map(n => n + ' = ?').join(', ')} WHERE id = ?`).run(...v, cu.id);
       else { if (q('SELECT COUNT(*) n FROM le_qc').get().n >= QC_TOI_DA) bad(`Tối đa ${QC_TOI_DA} quảng cáo.`); q(`INSERT INTO le_qc(${k.join(', ')}) VALUES(${k.map(() => '?').join(', ')})`).run(...v); }

@@ -44,25 +44,27 @@ function taoKho({ store, Err }) {
     const tam = path.join(dir, `${crypto.randomBytes(12).toString('hex')}.tam`);
     try {
       const s = await fs.promises.statfs(dir); if (s.bavail * s.bsize < (dai || toiDa) + CAU_HINH.duTru) loi('Ổ đĩa máy chủ sắp đầy, không nhận thêm tệp.', 507);
-      const bam = crypto.createHash('sha256'), dau = []; let byte = 0, coDau = 0, han = toiDa;
+      const bam = crypto.createHash('sha256'), dau = []; let byte = 0, coDau = 0, han = 0;
       await new Promise((ok, hong) => {
         const w = fs.createWriteStream(tam, { flags: 'wx' }); let xong = false;
         const dung = e => { if (xong) return; xong = true; req.off('data', them); req.resume(); w.once('close', () => hong(e)); w.destroy(); }; // phan con lai doc bo
         const them = x => {
           byte += x.length; bam.update(x);
-          if (coDau < DAU) { dau.push(x); coDau += x.length; if (coDau >= 16) han = laVideo(Buffer.concat(dau).subarray(0, 16)) ? t.video : Math.max(t.anh, t.dong); }
-          if (byte > han) return dung(new Err(413, `Tệp vượt mức ${mb(han)}.`));
+          if (coDau < DAU) { dau.push(x); coDau += x.length; if (!han && coDau >= 16) han = laVideo(Buffer.concat(dau)) ? t.video : Math.max(t.anh, t.dong); } // xet mot lan: than che thanh mau 1 byte ma ghep lai moi mau thi treo may chu
+          if (han && byte > han) return dung(new Err(413, `Tệp vượt mức ${mb(han)}.`));
           if (!w.write(x)) { req.pause(); w.once('drain', () => req.resume()); }
         };
         w.on('error', dung);
-        req.on('data', them); req.once('end', () => { if (!xong) { xong = true; w.end(() => ok()); } });
-        req.once('close', () => { if (!req.complete) dung(new Err(400, 'Tải lên bị ngắt giữa chừng.')); });
-        if (req.destroyed && !req.complete) dung(new Err(400, 'Tải lên bị ngắt giữa chừng.'));
+        req.on('data', them); req.once('end', () => { if (!xong) { xong = true; w.end(e => e ? hong(e) : ok()); } }); // loi ghi luc ket thuc (dia day) cung goi ham nay
+        // Khong xet req.complete: than da toi du ma khach ngat truoc khi doc het thi 'end' khong bao gio toi, luot tai bi giu mai. Xong binh thuong thi dung() khong lam gi
+        req.once('close', () => { dung(new Err(400, 'Tải lên bị ngắt giữa chừng.')); });
+        if (req.destroyed) dung(new Err(400, 'Tải lên bị ngắt giữa chừng.'));
       });
       const h = xet(Buffer.concat(dau).subarray(0, DAU));
       if (!h) loi('Chỉ nhận PNG, JPG, WebP, GIF, MP4 hoặc WebM.');
       if (byte > t[h.loai]) loi(`${TEN[h.loai]} tối đa ${mb(t[h.loai])}.`, 413);
       if (h.loai !== 'video' && (h.r < 200 || h.c < 50 || h.r > 4096 || h.c > 4096)) loi(`Hình ${h.r} x ${h.c} điểm. Cần rộng 200 đến 4.096, cao 50 đến 4.096.`);
+      c.kiemLai(); // tai co the mat ca phut: phien bi huy hay vai bi ha giua chung thi khong nhan tep
       const ma = bam.digest('hex').slice(0, 40);
       if (!q('SELECT 1 FROM le_tep WHERE ma = ?').get(ma) && tong() + byte > t.kho) loi('Kho tệp đã đầy. Dọn tệp không dùng rồi tải lại.', 413);
       await fs.promises.rename(tam, path.join(dir, ma));

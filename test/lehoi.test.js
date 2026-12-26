@@ -181,3 +181,67 @@ test('quảng cáo của trang: chỉ Chủ, liên kết trong trang, ngày ch�
   assert.ok(app.q("SELECT COUNT(*) n FROM audit WHERE action LIKE '%quảng cáo của trang'").get().n >= 6);
   assert.match((await k('GET', '/admin.html')).text, /lehoi-qc-quantri\.js/);
 });
+
+// ---- Review bao mat: luot tai hong khong duoc chiem cho mai mai hay de lai tep hong ----
+const cho = async f => { for (let i = 0; i < 200 && !f(); i++) await new Promise(r => setTimeout(r, 20)); assert.ok(f()); };
+const tep = app => fs.readdirSync(thuMuc(app));
+// Mo mot yeu cau tai tep, chua ket thuc
+const moTai = (app, c, h = {}) => { const g = `http://127.0.0.1:${app.server.address().port}`, q = http.request(g + '/api/admin/lh/tep', { method: 'POST', headers: { cookie: c.ck(), origin: g, 'content-type': 'application/octet-stream', ...h } }); q.on('error', () => {}); return q; };
+
+test('khách ngắt ngay sau khi gửi đủ thân: lượt tải được trả lại, không để tệp dở', async t => {
+  const { app, quan } = await mo(t, taoDev), chu = await quan('chu', 'chu'), goc = fs.promises.statfs;
+  t.after(() => { fs.promises.statfs = goc; });
+  for (let i = 0; i < CAU_HINH.cungLuc; i++) {
+    let dong; const daDong = new Promise(ok => { dong = ok; }), b = mp4(100); let q;
+    app.server.once('request', req => req.once('close', dong));
+    // Than da toi du ma chua ai doc, khach ngat luc may chu con dang hoi cho trong tren dia
+    fs.promises.statfs = async d => { await cho(() => q.writableFinished); await new Promise(r => setTimeout(r, 50)); q.destroy(); await daDong; return goc(d); };
+    q = moTai(app, chu, { 'content-length': b.length }); q.end(b); await daDong;
+    await new Promise(r => setTimeout(r, 100));
+  }
+  fs.promises.statfs = goc;
+  assert.equal((await gui(chu)(mp4(5))).st, 200);
+  assert.ok(!tep(app).some(x => x.endsWith('.tam')));
+});
+
+test('ổ đĩa lỗi lúc ghi đoạn cuối: báo lỗi, không nhận tệp cụt', async t => {
+  const { app, quan } = await mo(t, taoDev), chu = await quan('chu', 'chu'), goc = fs.createWriteStream;
+  t.after(() => { fs.createWriteStream = goc; });
+  t.mock.method(console, 'error', () => {});
+  fs.createWriteStream = (f, o) => goc(f, { ...o, fs: { open: fs.open, close: fs.close, write: (fd, b, tu, dai, vt, cb) => setTimeout(cb, 100, Object.assign(new Error('ENOSPC'), { code: 'ENOSPC' })) } });
+  assert.equal((await gui(chu)(mp4(100))).st, 500);
+  fs.createWriteStream = goc;
+  assert.deepEqual(tep(app), []); assert.equal(app.q('SELECT COUNT(*) n FROM le_tep').get().n, 0);
+  assert.equal((await gui(chu)(mp4(100))).st, 200);
+});
+
+test('thân bị chẻ thành mẩu rất nhỏ: không chép lại phần đầu theo từng mẩu', async t => {
+  const { app, quan } = await mo(t, taoDev), chu = await quan('chu', 'chu'), b = mp4(20000), goc = Buffer.concat; let chep = 0;
+  t.after(() => { Buffer.concat = goc; });
+  // http.request gop cac mau lai nen gui thang qua socket, moi byte mot khoi chunked
+  const { port } = app.server.address(), s = require('node:net').connect(port, '127.0.0.1');
+  const xong = new Promise((ok, no) => { s.on('error', no); s.once('data', d => ok(+String(d).split(' ')[1])); });
+  const than = goc([...Array.from(b, x => Buffer.from([0x31, 13, 10, x, 13, 10])), Buffer.from('0\r\n\r\n')]);
+  Buffer.concat = (l, n) => { const x = goc(l, n); chep += x.length; return x; };
+  s.write(`POST /api/admin/lh/tep HTTP/1.1\r\nHost: 127.0.0.1:${port}\r\nOrigin: http://127.0.0.1:${port}\r\nCookie: ${chu.ck()}\r\nContent-Type: application/octet-stream\r\nTransfer-Encoding: chunked\r\nConnection: close\r\n\r\n`); s.write(than);
+  assert.equal(await xong, 200); Buffer.concat = goc;
+  assert.ok(chep < 20 * b.length, `đã chép ${chep} byte cho tệp ${b.length} byte`);
+});
+
+test('phiên bị hủy trong lúc đang tải: tệp không được nhận', async t => {
+  const { app, quan } = await mo(t, taoDev), chu = await quan('chu', 'chu'), b = mp4(100), q = moTai(app, chu, { 'content-length': b.length });
+  const st = new Promise(ok => q.on('response', r => { r.resume(); ok(r.statusCode); }));
+  q.write(b.subarray(0, 50)); await cho(() => tep(app).length === 1);
+  app.q("DELETE FROM sessions WHERE kind = 'a'").run(); q.end(b.subarray(50));
+  assert.equal(await st, 401); await cho(() => !tep(app).length);
+  assert.equal(app.q('SELECT COUNT(*) n FROM le_tep').get().n, 0);
+});
+
+test('chữ trên nút cũng qua bộ lọc nội dung; mã bấm lạ không làm máy chủ lỗi', async t => {
+  const { quan, khach } = await mo(t, taoDev), chu = await quan('chu', 'chu');
+  const x = { ten: 'Đêm hội', loi: 'Mời xem.', hinh: '', bia: '', lienket: '', nut: 'Kiếm tiền thật', cho: 'ca', tu: '', den: '', thutu: 5, moiNgay: 1, bat: true };
+  assert.equal((await chu('POST', '/api/admin/qct', x)).st, 400);
+  assert.equal((await chu('POST', '/api/admin/qct', { ...x, nut: 'Vào xem' })).st, 200);
+  t.mock.method(console, 'error', () => {});
+  for (const khoa of [{ toString: 1, valueOf: 1 }, ['noel'], null]) assert.equal((await khach()('POST', '/api/lh/bam', { khoa })).st, 200, JSON.stringify(khoa));
+});
