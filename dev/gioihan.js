@@ -21,7 +21,9 @@ function taoGioiHan({ store: { db, q, tx }, Err, player, day, nay = Date.now }) 
     CREATE TABLE IF NOT EXISTS gh_moc(ten TEXT PRIMARY KEY, ngay TEXT NOT NULL) WITHOUT ROWID;`);
   const homNayTu = () => new Date(`${day()}T00:00:00`).getTime(), docMoc = ten => q('SELECT ngay FROM gh_moc WHERE ten = ?').get(ten)?.ngay, ghiMoc = (ten, ngay) => q('INSERT OR REPLACE INTO gh_moc VALUES(?, ?)').run(ten, ngay);
   // Lan dau: lay lai phan da dat, da tra hom nay tu so van, khong thi moi nguoi bi tinh la dang thua (hay dang loi) oan. Tao bang va lay lai trong mot giao dich: chet giua chung thi lan mo sau lam lai tu dau
-  const laySo = vao => { for (const [bang, tra, luc] of [['choi_van', 'tra - hu', 'luc'], ['lv_cuoc', 'tra', 'van']]) if (coBang(q, bang)) vao(bang, tra, luc); };
+  // choi_van cu chua co cot hu (choi.js them sau, khi ham nay da chay): chua co cot thi chua van nao no hu
+  const coHu = () => q('PRAGMA table_info(choi_van)').all().some(x => x.name === 'hu');
+  const laySo = vao => { for (const [bang, tra, luc] of [['choi_van', coHu() ? 'tra - hu' : 'tra', 'luc'], ['lv_cuoc', 'tra', 'van']]) if (coBang(q, bang)) vao(bang, tra, luc); };
   tx(() => {
     if (!coBang(q, 'gh_ngay')) {
       db.exec('CREATE TABLE gh_ngay(pid INTEGER NOT NULL, ngay TEXT NOT NULL, dat INTEGER NOT NULL, ms INTEGER NOT NULL, cuoi INTEGER NOT NULL, PRIMARY KEY(pid, ngay)) WITHOUT ROWID');

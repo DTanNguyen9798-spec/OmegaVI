@@ -293,6 +293,13 @@ test('nang cap giua ngay tu kho chua co bang gioi han nao: lay lai ca so dat lan
   const m2 = await mo2(), d = (await m2.goi('GET', 'gioihan', null, a.ck)).json; assert.deepEqual([d.homNay.dat, d.homNay.lo, d.thang.lo], [500, truoc.lo, truoc.lo]);
 });
 
+test('nang cap kho co choi_van chua co cot hu: may mo duoc, lay lai dung so dat va so tra hom nay', async t => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'omegavi-gh6-')); xoaSau(t, dir); const mo2 = async () => { const m = await mo(t, o => taoDev({ ...o, dir })), dong = m.app.close; let p; m.app.close = () => p ??= dong(); return m; };
+  const m = await mo2(), a = await m.nguoi('gh_46'); for (let i = 0; i < 5; i++) assert.equal((await a.tx(100)).status, 200);
+  const truoc = (await xemGh(a)).homNay; for (const b of ['gh_ngay', 'gh_tra', 'gh_moc']) m.app.q(`DROP TABLE ${b}`).run(); m.app.db.exec('DROP INDEX IF EXISTS choi_van_vl; ALTER TABLE choi_van DROP COLUMN hu'); await m.app.close();
+  const m2 = await mo2(), d = (await m2.goi('GET', 'gioihan', null, a.ck)).json; assert.deepEqual([d.homNay.dat, d.homNay.lo], [500, truoc.lo]);
+});
+
 test('gioi han tuan, thang o Casino Live gui song song: khong lenh nao lot qua muc, dung muc van duoc', async t => {
   const toi = dongHo(t); toi('2026-12-24T12:00:00'); const { nguoi, app } = await mo(t, taoDev, { live: { nhip: { dat: 60000 } } });
   for (const [i, k] of ['moiTuan', 'moiThang', 'thuaTuan', 'thuaThang'].entries()) {

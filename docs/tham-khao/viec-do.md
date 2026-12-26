@@ -1,5 +1,9 @@
 # Việc dở (chốt lúc chủ dự án "sắp off", 23/12/2026)
 
+## DEV không khởi động trên kho cũ: đã sửa 26/12
+- `dev/gioihan.js`: `choi_van` cũ chưa có cột `hu` thì không trừ nổ hũ (có test, agent Opus review đạt).
+- Còn lại, rủi ro nhỏ có từ trước: `laySo` lấy `lv_cuoc.tra` gồm cả nổ hũ, `live.js` thì không tính; chỉ lệch khi mất `gh_tra` mà đã có ván Live nổ hũ. Nên trừ `hu` khi có cột.
+
 ## VIỆC MỚI cho cloud (chủ dự án chốt 26/12): Bầu Cua tự lắc
 - Yêu cầu nguyên văn: "bầu cua cho vài giây là lắc đi, đâu cho phép người chơi tự lắc đâu". Máy (nhà cái) lắc theo đồng hồ; bỏ nút Lắc của người chơi.
 - Phiên trên máy CHƯA sửa mã nào. Chỗ cần xem: `games.js` `PLAY.baucua` (nút `#shake`, câu "Đặt thêm hoặc bấm Lắc"), `g/baucua.js` (bọc `PLAY.baucua`), `g/choi.js` `gan('baucua', ['shake'])` (chế độ máy chủ giữ chip), `dev/angian.js`, `dev/thu.js`; test đang bấm `shake`: `dev`, `goilai`, `live-giuchip-chaylai`, `thu`, `vi`.
