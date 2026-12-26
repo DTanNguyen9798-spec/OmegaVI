@@ -1901,6 +1901,8 @@ Bắn|发射
 Số dư đã tới mức dừng, tự bắn đã tắt|余额已到停止线,自动射击已关闭
 : chọn số viên (mặc định #) và mức số dư để dừng, mỗi viên vẫn trừ chip như thường.|:选择发数(默认 #)和停止余额;每发仍照常扣筹码。
 Xem ngay|立即查看
+Bật tiếng|开启声音
+Tắt tiếng|关闭声音
 Mất mã khôi phục: gửi yêu cầu hỗ trợ|恢复码丢失：提交支持请求
 Tài khoản đang tạm khóa vì có người báo bị chiếm.|有人报告此账户被盗，因此账户已暂时锁定。
 Vào trang Quên mật khẩu: dùng mã phiếu để đặt mật khẩu mới.|请前往“忘记密码”页面：用工单码设置新密码。
@@ -2778,4 +2780,20 @@ Xác minh|验证
 Đã gửi mã.|验证码已发送。
 Mã giả lập, không gửi tin nhắn nào|模拟验证码，不会发送任何短信
 Đã xác minh số điện thoại.|手机号已验证。
+Xem chi tiết|查看详情
+Từ #/#/# đến #/#/#|从 #/#/# 到 #/#/#
+Tết Tây|元旦
+Chúc mừng năm mới! Chúc bạn một năm bình an và nhiều niềm vui.|新年快乐！祝您新的一年平安喜乐。
+Tết Nguyên Đán|春节
+Cung chúc tân xuân! Chúc bạn và gia đình an khang thịnh vượng.|恭贺新春！祝您和家人安康兴旺。
+Ngày Thống nhất #/#|统一日 #/#
+Mừng ngày Thống nhất. Chúc bạn kỳ nghỉ lễ thư thái.|统一日快乐。祝您假期舒心。
+Quốc tế Lao động #/#|劳动节 #/#
+Mừng ngày Quốc tế Lao động. Nghỉ ngơi xứng đáng nhé.|国际劳动节快乐。好好休息一下吧。
+Quốc khánh #/#|国庆节 #/#
+Mừng Quốc khánh. Chúc bạn một kỳ nghỉ rực rỡ.|国庆快乐。祝您假期精彩。
+Tết Trung Thu|中秋节
+Trăng tròn đêm hội. Chúc bạn một mùa Trung Thu ấm áp.|月圆佳节。祝您度过温馨的中秋。
+Giáng Sinh|圣诞节
+Giáng Sinh an lành! Chúc bạn một đêm đông ấm cúng.|圣诞快乐！祝您冬夜温暖。
 `);

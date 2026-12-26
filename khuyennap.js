@@ -137,12 +137,12 @@ function gan({ store, Err, lim, player, admin, reason, getPlayer, qt, bao, dung,
   }
   const khoanNap = (pid, gd) => q("SELECT gd, at, chip FROM nr_xl WHERE gd = ? AND pid = ? AND kq = 'cong'").get(gd, pid);
   const ctCong = ct => ({ id: ct.id, ten: ct.ten, pt: ct.pt, tran: ct.tran, min: ct.min, tu: ct.tu, den: ct.den, tile: ct.tile, tinh: ct.tinh, don: !!ct.don });
-  function cuaNguoi(p) {
+  function cuaNguoi(p, req) {
     const conLuot = x => xm.luot(p.id, x.id) < x.lan; // da nhan bang tai khoan da xoa thi khong hien nua
     const k = cau(), ct = ctDs().filter(x => x.bat && (!x.den || ngayCua(Date.now()) <= x.den)), ds = dangCua(p.id);
     const nap = q("SELECT gd, at, chip FROM nr_xl WHERE pid = ? AND kq = 'cong' AND at > ? AND NOT EXISTS (SELECT 1 FROM nr_km k WHERE k.gd = nr_xl.gd) ORDER BY gd DESC LIMIT 5").all(p.id, Date.now() - HAN_NHAN);
     return {
-      congDon: k.congDon, xm: xm.cua(p.id), ct: ct.filter(x => coHan(x) && conLuot(x) && daNhan(x.id) < x.suat).map(ctCong),
+      congDon: k.congDon, xm: xm.cua(p.id, req), ct: ct.filter(x => coHan(x) && conLuot(x) && daNhan(x.id) < x.suat).map(ctCong),
       cho: nap.map(x => ({ gd: x.gd, at: x.at, chip: Math.floor(x.chip), vuong: vuongNap(p, x), ds: ct.filter(c => hopLe(c, p.id, x.chip, x.at) && conLuot(c)).map(c => ({ ...ctCong(c), thuong: thuongCua(c, x.chip) })).sort((a, b) => b.thuong - a.thuong) })).filter(x => x.ds.length),
       dang: ds.map(x => ({ id: x.id, ten: x.ten, thuong: x.thuong, nap: x.nap, can: x.can, da: x.da })), tranVan: tranVan(ds, k), duoc: duocRut(p.id), nghi: !!nghiCua(p.id),
       xong: q("SELECT k.id, c.ten, k.thuong, k.tt, k.xong FROM nr_km k JOIN nr_km_ct c ON c.id = k.km WHERE k.pid = ? AND k.tt <> 'dang' ORDER BY k.xong DESC, k.id DESC LIMIT 10").all(p.id),

@@ -1901,6 +1901,8 @@ Bắn|발사
 Số dư đã tới mức dừng, tự bắn đã tắt|잔액이 정지 기준에 도달해 자동 발사가 꺼졌습니다
 : chọn số viên (mặc định #) và mức số dư để dừng, mỗi viên vẫn trừ chip như thường.|: 발사 수(기본 #)와 멈출 잔액을 고르세요. 발마다 평소처럼 칩이 듭니다.
 Xem ngay|지금 보기
+Bật tiếng|소리 켜기
+Tắt tiếng|소리 끄기
 Mất mã khôi phục: gửi yêu cầu hỗ trợ|복구 코드를 잃어버렸다면: 지원 요청 보내기
 Tài khoản đang tạm khóa vì có người báo bị chiếm.|계정을 빼앗겼다는 신고가 있어 이 계정이 일시적으로 잠겼습니다.
 Vào trang Quên mật khẩu: dùng mã phiếu để đặt mật khẩu mới.|"비밀번호 찾기" 페이지에서 접수 코드로 새 비밀번호를 설정하세요.
@@ -2778,4 +2780,20 @@ Xác minh|인증하기
 Đã gửi mã.|코드를 보냈습니다.
 Mã giả lập, không gửi tin nhắn nào|모의 코드, 메시지는 전송되지 않습니다
 Đã xác minh số điện thoại.|전화번호가 인증되었습니다.
+Xem chi tiết|자세히 보기
+Từ #/#/# đến #/#/#|#/#/#부터 #/#/#까지
+Tết Tây|새해 첫날
+Chúc mừng năm mới! Chúc bạn một năm bình an và nhiều niềm vui.|새해 복 많이 받으세요! 평안하고 즐거운 한 해 되세요.
+Tết Nguyên Đán|음력설
+Cung chúc tân xuân! Chúc bạn và gia đình an khang thịnh vượng.|설날을 축하합니다! 가족 모두 건강하고 번창하세요.
+Ngày Thống nhất #/#|통일 기념일 #/#
+Mừng ngày Thống nhất. Chúc bạn kỳ nghỉ lễ thư thái.|통일 기념일을 축하합니다. 편안한 휴일 보내세요.
+Quốc tế Lao động #/#|노동절 #/#
+Mừng ngày Quốc tế Lao động. Nghỉ ngơi xứng đáng nhé.|노동절을 축하합니다. 푹 쉬세요.
+Quốc khánh #/#|국경일 #/#
+Mừng Quốc khánh. Chúc bạn một kỳ nghỉ rực rỡ.|국경일을 축하합니다. 빛나는 휴일 보내세요.
+Tết Trung Thu|추석
+Trăng tròn đêm hội. Chúc bạn một mùa Trung Thu ấm áp.|보름달이 뜨는 명절 밤. 따뜻한 추석 보내세요.
+Giáng Sinh|크리스마스
+Giáng Sinh an lành! Chúc bạn một đêm đông ấm cúng.|메리 크리스마스! 포근한 겨울밤 되세요.
 `);

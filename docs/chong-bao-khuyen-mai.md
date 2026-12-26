@@ -40,7 +40,8 @@ Khi nghi: ngừng tính cược (ván vẫn giữ lại), không duyệt đượ
   - `DEV_XAC_MINH_SDT=1 node dev.js`: bật thử, mã hiện ngay trên trang, không gửi tin nào.
   - Thêm `DEV_GUI_MA=chua`: thử lúc chưa có nhà cung cấp.
   - Có nhà cung cấp thật thì thêm một mục vào `NHA` trong `guima.js` và cho `cauGui` chọn nó khi không phải DEV.
-- **Một máy hai người** (bật cờ thì là hai số), tính cả tài khoản đã xóa. Bật cờ thì cùng một số không nhận lại được, kể cả ở máy khác.
+- **Một máy hai người** (bật cờ thì là hai số), tính cả tài khoản đã xóa. Chỉ tính máy đang dùng và người đã nhận ở máy đó; mới đăng nhập ở máy khác thì không mất chỗ của máy ấy. Yêu cầu không kèm cookie máy thì xét mọi máy tài khoản từng dùng. Máy đủ người thì trang ẩn nút nhận. Bật cờ thì cùng một số không nhận lại được, kể cả ở máy khác.
+- **Máy có hai tài khoản đang bị khóa vì bào cố tình** thì không ai nhận thêm được ở máy đó; mới một tài khoản bị khóa thì vẫn nhận được. Từ chối kiểu này không bị cảnh cáo.
 - **Lạm dụng**: cố nhận khi máy đã đủ hai người, nhận lại khuyến mãi đã nhận, xin quá 5 mã một ngày, thử hơn 3 số trong 30 ngày (một máy là 5 số). Lần đầu nhắc và ghi nghi vấn; sau đó cảnh cáo lần 1, lần 2, lần 3 khóa. Đếm theo tài khoản và theo máy, lấy số lớn hơn. Hai lần cách nhau ít nhất 5 phút nên bấm dồn không bị khóa oan.
 - **Bào cố tình**: quản trị bấm "Xác nhận bào CỐ TÌNH" thì ngoài việc bỏ thưởng chưa trả còn đếm một lần, đủ ba lần thì khóa. Nhiều vụ mở trước lần xác nhận gần nhất là cùng một đợt, chỉ đếm một.
 - Khóa thì chip trong tài khoản giữ nguyên, nhưng người bị khóa không đăng nhập để rút được cho tới khi quản trị gỡ; lệnh rút gửi từ trước khi khóa cũng không duyệt được. Gỡ ở tab Khuyến mãi của trang quản trị Nạp, rút, có ghi nhật ký; tài khoản do quản trị khóa tay thì không tự mở.

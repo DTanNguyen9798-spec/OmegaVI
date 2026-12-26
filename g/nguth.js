@@ -2027,6 +2027,8 @@ Dùng mã khôi phục được cấp lúc tạo tài khoản, hoặc gửi yêu
 Quên mật khẩu?|ลืมรหัสผ่าน?
 Có yêu cầu đặt lại mật khẩu tài khoản của bạn.|มีคำขอรีเซ็ตรหัสผ่านบัญชีของคุณ
 Xem ngay|ดูเลย
+Bật tiếng|เปิดเสียง
+Tắt tiếng|ปิดเสียง
 Mất mã khôi phục: gửi yêu cầu hỗ trợ|รหัสกู้คืนหาย: ส่งคำขอความช่วยเหลือ
 Tài khoản đang tạm khóa vì có người báo bị chiếm.|บัญชีนี้ถูกล็อกชั่วคราวเพราะมีผู้แจ้งว่าบัญชีถูกยึด
 Vào trang Quên mật khẩu: dùng mã phiếu để đặt mật khẩu mới.|ไปที่หน้า "ลืมรหัสผ่าน": ใช้รหัสคำขอเพื่อตั้งรหัสผ่านใหม่
@@ -2778,4 +2780,20 @@ Xác minh|ยืนยัน
 Đã gửi mã.|ส่งรหัสแล้ว
 Mã giả lập, không gửi tin nhắn nào|รหัสจำลอง ไม่มีการส่งข้อความ
 Đã xác minh số điện thoại.|ยืนยันหมายเลขโทรศัพท์แล้ว
+Xem chi tiết|ดูรายละเอียด
+Từ #/#/# đến #/#/#|ตั้งแต่ #/#/# ถึง #/#/#
+Tết Tây|วันปีใหม่
+Chúc mừng năm mới! Chúc bạn một năm bình an và nhiều niềm vui.|สวัสดีปีใหม่! ขอให้เป็นปีที่สงบสุขและเต็มไปด้วยความยินดี
+Tết Nguyên Đán|ตรุษจีน
+Cung chúc tân xuân! Chúc bạn và gia đình an khang thịnh vượng.|สุขสันต์วันตรุษจีน! ขอให้คุณและครอบครัวแข็งแรงและรุ่งเรือง
+Ngày Thống nhất #/#|วันรวมชาติ #/#
+Mừng ngày Thống nhất. Chúc bạn kỳ nghỉ lễ thư thái.|สุขสันต์วันรวมชาติ ขอให้พักผ่อนอย่างสบาย
+Quốc tế Lao động #/#|วันแรงงาน #/#
+Mừng ngày Quốc tế Lao động. Nghỉ ngơi xứng đáng nhé.|สุขสันต์วันแรงงานสากล พักผ่อนให้เต็มที่นะ
+Quốc khánh #/#|วันชาติ #/#
+Mừng Quốc khánh. Chúc bạn một kỳ nghỉ rực rỡ.|สุขสันต์วันชาติ ขอให้วันหยุดสดใส
+Tết Trung Thu|เทศกาลไหว้พระจันทร์
+Trăng tròn đêm hội. Chúc bạn một mùa Trung Thu ấm áp.|พระจันทร์เต็มดวงคืนเทศกาล ขอให้อบอุ่นตลอดเทศกาล
+Giáng Sinh|คริสต์มาส
+Giáng Sinh an lành! Chúc bạn một đêm đông ấm cúng.|สุขสันต์วันคริสต์มาส! ขอให้คืนฤดูหนาวอบอุ่น
 `);

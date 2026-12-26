@@ -1901,6 +1901,8 @@ Bắn|Tirer
 Số dư đã tới mức dừng, tự bắn đã tắt|Le solde a atteint votre seuil, tir auto désactivé
 : chọn số viên (mặc định #) và mức số dư để dừng, mỗi viên vẫn trừ chip như thường.| : choisissez le nombre de coups (# par défaut) et le solde d'arrêt ; chaque coup coûte toujours des jetons.
 Xem ngay|Voir maintenant
+Bật tiếng|Activer le son
+Tắt tiếng|Couper le son
 Mất mã khôi phục: gửi yêu cầu hỗ trợ|Code de récupération perdu : envoyer une demande d'aide
 Tài khoản đang tạm khóa vì có người báo bị chiếm.|Ce compte est temporairement bloqué car quelqu'un a signalé qu'il avait été piraté.
 Vào trang Quên mật khẩu: dùng mã phiếu để đặt mật khẩu mới.|Ouvrez la page Mot de passe oublié : utilisez le code de votre demande pour définir un nouveau mot de passe.
@@ -2778,4 +2780,20 @@ Xác minh|Vérifier
 Đã gửi mã.|Code envoyé.
 Mã giả lập, không gửi tin nhắn nào|Code simulé, aucun message n'est envoyé
 Đã xác minh số điện thoại.|Numéro de téléphone vérifié.
+Xem chi tiết|Voir les détails
+Từ #/#/# đến #/#/#|Du #/#/# au #/#/#
+Tết Tây|Nouvel An
+Chúc mừng năm mới! Chúc bạn một năm bình an và nhiều niềm vui.|Bonne année ! Une année paisible et pleine de joie à vous.
+Tết Nguyên Đán|Nouvel An lunaire
+Cung chúc tân xuân! Chúc bạn và gia đình an khang thịnh vượng.|Bon Nouvel An lunaire ! Santé et prospérité à vous et aux vôtres.
+Ngày Thống nhất #/#|Jour de la Réunification #/#
+Mừng ngày Thống nhất. Chúc bạn kỳ nghỉ lễ thư thái.|Bon Jour de la Réunification. Profitez d’un congé reposant.
+Quốc tế Lao động #/#|Fête du Travail #/#
+Mừng ngày Quốc tế Lao động. Nghỉ ngơi xứng đáng nhé.|Bonne Fête du Travail. Vous avez bien mérité ce repos.
+Quốc khánh #/#|Fête nationale #/#
+Mừng Quốc khánh. Chúc bạn một kỳ nghỉ rực rỡ.|Bonne Fête nationale. Passez un congé éclatant.
+Tết Trung Thu|Fête de la Mi-Automne
+Trăng tròn đêm hội. Chúc bạn một mùa Trung Thu ấm áp.|Pleine lune de fête. Une chaleureuse Mi-Automne à vous.
+Giáng Sinh|Noël
+Giáng Sinh an lành! Chúc bạn một đêm đông ấm cúng.|Joyeux Noël ! Passez une douce nuit d’hiver.
 `);

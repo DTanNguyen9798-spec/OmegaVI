@@ -2027,6 +2027,8 @@ Dùng mã khôi phục được cấp lúc tạo tài khoản, hoặc gửi yêu
 Quên mật khẩu?|पासवर्ड भूल गए?
 Có yêu cầu đặt lại mật khẩu tài khoản của bạn.|आपके खाते का पासवर्ड रीसेट करने का अनुरोध आया है।
 Xem ngay|अभी देखें
+Bật tiếng|आवाज़ चालू करें
+Tắt tiếng|आवाज़ बंद करें
 Mất mã khôi phục: gửi yêu cầu hỗ trợ|रिकवरी कोड खो गया: मदद का अनुरोध भेजें
 Tài khoản đang tạm khóa vì có người báo bị chiếm.|यह खाता कुछ समय के लिए लॉक है, क्योंकि किसी ने इस पर कब्ज़ा होने की सूचना दी है।
 Vào trang Quên mật khẩu: dùng mã phiếu để đặt mật khẩu mới.|"पासवर्ड भूल गए" पेज पर जाएँ: अनुरोध कोड से नया पासवर्ड सेट करें।
@@ -2778,4 +2780,20 @@ Xác minh|सत्यापित करें
 Đã gửi mã.|कोड भेज दिया गया।
 Mã giả lập, không gửi tin nhắn nào|नकली कोड, कोई संदेश नहीं भेजा जाता
 Đã xác minh số điện thoại.|फ़ोन नंबर सत्यापित हो गया।
+Xem chi tiết|विवरण देखें
+Từ #/#/# đến #/#/#|#/#/# से #/#/# तक
+Tết Tây|नव वर्ष
+Chúc mừng năm mới! Chúc bạn một năm bình an và nhiều niềm vui.|नव वर्ष की शुभकामनाएँ! आपका साल शांति और खुशियों से भरा रहे।
+Tết Nguyên Đán|चंद्र नव वर्ष
+Cung chúc tân xuân! Chúc bạn và gia đình an khang thịnh vượng.|चंद्र नव वर्ष मुबारक! आपको और आपके परिवार को स्वास्थ्य और समृद्धि मिले।
+Ngày Thống nhất #/#|एकीकरण दिवस #/#
+Mừng ngày Thống nhất. Chúc bạn kỳ nghỉ lễ thư thái.|एकीकरण दिवस की शुभकामनाएँ। आपकी छुट्टी सुकून भरी हो।
+Quốc tế Lao động #/#|श्रम दिवस #/#
+Mừng ngày Quốc tế Lao động. Nghỉ ngơi xứng đáng nhé.|अंतरराष्ट्रीय श्रम दिवस की शुभकामनाएँ। आराम के आप हकदार हैं।
+Quốc khánh #/#|राष्ट्रीय दिवस #/#
+Mừng Quốc khánh. Chúc bạn một kỳ nghỉ rực rỡ.|राष्ट्रीय दिवस की शुभकामनाएँ। आपकी छुट्टी शानदार हो।
+Tết Trung Thu|मध्य-शरद उत्सव
+Trăng tròn đêm hội. Chúc bạn một mùa Trung Thu ấm áp.|उत्सव की रात पूरा चाँद। आपका मध्य-शरद उत्सव गर्मजोशी भरा हो।
+Giáng Sinh|क्रिसमस
+Giáng Sinh an lành! Chúc bạn một đêm đông ấm cúng.|मेरी क्रिसमस! आपकी सर्दियों की रात सुखद हो।
 `);

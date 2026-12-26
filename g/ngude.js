@@ -1901,6 +1901,8 @@ Số dư đã tới mức dừng, tự bắn đã tắt|Guthaben hat die Stoppgr
 Quên mật khẩu?|Passwort vergessen?
 Có yêu cầu đặt lại mật khẩu tài khoản của bạn.|Es gibt eine Anfrage, das Passwort deines Kontos zurückzusetzen.
 Xem ngay|Jetzt ansehen
+Bật tiếng|Ton einschalten
+Tắt tiếng|Ton ausschalten
 Mất mã khôi phục: gửi yêu cầu hỗ trợ|Wiederherstellungscode verloren: Supportanfrage senden
 Tài khoản đang tạm khóa vì có người báo bị chiếm.|Dieses Konto ist vorübergehend gesperrt, weil jemand gemeldet hat, dass es übernommen wurde.
 Vào trang Quên mật khẩu: dùng mã phiếu để đặt mật khẩu mới.|Öffne die Seite „Passwort vergessen“: Lege mit deinem Ticketcode ein neues Passwort fest.
@@ -2778,4 +2780,20 @@ Xác minh|Bestätigen
 Đã gửi mã.|Code gesendet.
 Mã giả lập, không gửi tin nhắn nào|Simulierter Code, es wird keine Nachricht gesendet
 Đã xác minh số điện thoại.|Telefonnummer bestätigt.
+Xem chi tiết|Details ansehen
+Từ #/#/# đến #/#/#|Vom #/#/# bis #/#/#
+Tết Tây|Neujahr
+Chúc mừng năm mới! Chúc bạn một năm bình an và nhiều niềm vui.|Frohes neues Jahr! Wir wünschen ein friedliches, freudiges Jahr.
+Tết Nguyên Đán|Mondneujahr
+Cung chúc tân xuân! Chúc bạn và gia đình an khang thịnh vượng.|Frohes Mondneujahr! Gesundheit und Wohlstand für dich und deine Familie.
+Ngày Thống nhất #/#|Tag der Wiedervereinigung #/#
+Mừng ngày Thống nhất. Chúc bạn kỳ nghỉ lễ thư thái.|Alles Gute zum Tag der Wiedervereinigung. Genieße erholsame Feiertage.
+Quốc tế Lao động #/#|Tag der Arbeit #/#
+Mừng ngày Quốc tế Lao động. Nghỉ ngơi xứng đáng nhé.|Schönen Tag der Arbeit. Die Pause hast du dir verdient.
+Quốc khánh #/#|Nationalfeiertag #/#
+Mừng Quốc khánh. Chúc bạn một kỳ nghỉ rực rỡ.|Schönen Nationalfeiertag. Hab glanzvolle freie Tage.
+Tết Trung Thu|Mittherbstfest
+Trăng tròn đêm hội. Chúc bạn một mùa Trung Thu ấm áp.|Vollmond zum Fest. Ein warmes Mittherbstfest für dich.
+Giáng Sinh|Weihnachten
+Giáng Sinh an lành! Chúc bạn một đêm đông ấm cúng.|Frohe Weihnachten! Eine gemütliche Winternacht für dich.
 `);

@@ -56,10 +56,10 @@ test('hang day: bi tu choi thi khong mat luot dang ky hay luot dang nhap, thu la
 
 test('tran lien tuc tu nhieu mang vao dang nhap thuong khong khoa duoc quan tri; tran vao dang nhap quan tri khong khoa nguoi choi, va dia chi quan tri da tung vao van vao duoc, ke ca khi ke pha go dung ten quan tri', async t => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'xh2-')); xoaSau(t, dir); const { setAdmin } = require('../server.js'), pass = 'mat-khau-thu-1';
-  const chay = async f => { const app = create({ dir, proxy: true }); await new Promise(r => app.server.listen(0, '127.0.0.1', r)); const port = app.server.address().port, origin = `http://127.0.0.1:${port}`, ag = new http.Agent({ keepAlive: true, maxSockets: 2000 });
+  const chay = async f => { const app = create({ dir, proxy: true }); await new Promise(r => app.server.listen(0, '127.0.0.1', r)); const port = app.server.address().port, origin = `http://127.0.0.1:${port}`, ag = new http.Agent({ keepAlive: true, maxSockets: 3000 });
     const goi = (p, body, ip) => new Promise(ok => { const t0 = performance.now(), r = http.request({ host: '127.0.0.1', port, method: 'POST', path: '/api/' + p, agent: ag, headers: { origin, 'content-type': 'application/json', 'x-forwarded-for': ip } }, s => { let d = ''; s.on('data', x => d += x); s.on('end', () => ok({ st: s.statusCode, j: JSON.parse(d), ms: performance.now() - t0 })); s.on('close', () => ok({ st: 0 })); }); r.on('error', () => ok({ st: 0 })); r.end(JSON.stringify(body)); });
-    let k = 0, dang = true; const ngap = async (p, ten) => { // giu hang luon day tu nhieu mang; tra ve ham dung
-      let day = 0; const l = Array.from({ length: 1000 }, async (_, z) => { while (dang) { const i = k++, r = await goi(p, { name: ten && z % 2 ? ten : 'k' + i, pass: 'sai-mat-khau' }, `2001:db8:${(i >> 16).toString(16)}:${(i & 65535).toString(16)}::1`); if (r.st === 503) day++; if (r.st !== 401) await nghi(150); } });
+    let k = 0, dang = true; const ngap = async (p, ten) => { // giu hang luon day tu nhieu mang; tra ve ham dung. 2500 khach: hang day khi uoc cho qua 25 giay, may nhanh thi 1000 khach khong du
+      let day = 0; const l = Array.from({ length: 2500 }, async (_, z) => { while (dang) { const i = k++, r = await goi(p, { name: ten && z % 2 ? ten : 'k' + i, pass: 'sai-mat-khau' }, `2001:db8:${(i >> 16).toString(16)}:${(i & 65535).toString(16)}::1`); if (r.st === 503) day++; if (r.st !== 401) await nghi(150); } });
       for (let i = 0; i < 1500 && day < 50; i++) await nghi(10); assert.ok(day >= 50, 'hàng chưa đầy'); return () => { dang = false; ag.destroy(); return Promise.all(l); };
     };
     try { await f({ app, goi, ngap }); } finally { dang = false; ag.destroy(); await app.close(); } };

@@ -1901,6 +1901,8 @@ Bắn|Tembak
 Số dư đã tới mức dừng, tự bắn đã tắt|Saldo mencapai batas berhenti, tembak otomatis mati
 : chọn số viên (mặc định #) và mức số dư để dừng, mỗi viên vẫn trừ chip như thường.|: pilih jumlah tembakan (bawaan #) dan saldo untuk berhenti; tiap tembakan tetap memakai chip.
 Xem ngay|Lihat sekarang
+Bật tiếng|Nyalakan suara
+Tắt tiếng|Matikan suara
 Mất mã khôi phục: gửi yêu cầu hỗ trợ|Kode pemulihan hilang: kirim permintaan bantuan
 Tài khoản đang tạm khóa vì có người báo bị chiếm.|Akun ini dikunci sementara karena ada yang melaporkan akun diambil alih.
 Vào trang Quên mật khẩu: dùng mã phiếu để đặt mật khẩu mới.|Buka halaman Lupa kata sandi: gunakan kode tiket untuk memasang kata sandi baru.
@@ -2778,4 +2780,20 @@ Xác minh|Verifikasi
 Đã gửi mã.|Kode terkirim.
 Mã giả lập, không gửi tin nhắn nào|Kode simulasi, tidak ada pesan yang dikirim
 Đã xác minh số điện thoại.|Nomor telepon terverifikasi.
+Xem chi tiết|Lihat rincian
+Từ #/#/# đến #/#/#|Dari #/#/# sampai #/#/#
+Tết Tây|Tahun Baru
+Chúc mừng năm mới! Chúc bạn một năm bình an và nhiều niềm vui.|Selamat Tahun Baru! Semoga tahun Anda damai dan penuh sukacita.
+Tết Nguyên Đán|Tahun Baru Imlek
+Cung chúc tân xuân! Chúc bạn và gia đình an khang thịnh vượng.|Selamat Tahun Baru Imlek! Semoga Anda dan keluarga sehat dan sejahtera.
+Ngày Thống nhất #/#|Hari Reunifikasi #/#
+Mừng ngày Thống nhất. Chúc bạn kỳ nghỉ lễ thư thái.|Selamat Hari Reunifikasi. Selamat menikmati liburan yang tenang.
+Quốc tế Lao động #/#|Hari Buruh #/#
+Mừng ngày Quốc tế Lao động. Nghỉ ngơi xứng đáng nhé.|Selamat Hari Buruh. Anda pantas beristirahat.
+Quốc khánh #/#|Hari Nasional #/#
+Mừng Quốc khánh. Chúc bạn một kỳ nghỉ rực rỡ.|Selamat Hari Nasional. Semoga liburan Anda gemilang.
+Tết Trung Thu|Festival Pertengahan Musim Gugur
+Trăng tròn đêm hội. Chúc bạn một mùa Trung Thu ấm áp.|Bulan purnama di malam pesta. Semoga festival Anda hangat.
+Giáng Sinh|Natal
+Giáng Sinh an lành! Chúc bạn một đêm đông ấm cúng.|Selamat Natal! Semoga malam musim dingin Anda hangat.
 `);
