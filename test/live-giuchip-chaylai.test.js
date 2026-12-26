@@ -58,7 +58,8 @@ test('cờ bật: sổ cái ghi đúng lý do cho mọi nguồn đổi chip củ
   const ma = JSON.parse(m.app.q('SELECT json FROM config').get().json).promos.find(x => x.type === 'code').code;
   for (const [d, b] of [['checkin'], ['claim', { id: 'chao' }], ['code', { code: ma }], ['quay'], ['doidiem'], ['live/nap', { so: 100 }], ['live/rut']]) { const r = await p.xin(d, b); assert.equal(r.status, 200, d + r.text); }
   for (let i = 0; i < 5; i++) assert.equal((await p.xin('choi', { ma: key(), tro: 'taixiu', cuoc: { cua: 'tai', muc: 100 } })).status, 200);
-  assert.equal((await p.xin('choi', { ma: key(), tro: 'xidach', cuoc: { viec: 'mo', muc: 100 } })).status, 200);
+  // Hoa ngay luc chia (hai ben cung xi dach) thi vi khong doi nen so cai khong co dong nao: mo van khac
+  for (let i = 0, hoa = true; hoa && i < 20; i++) { const r = await p.xin('choi', { ma: key(), tro: 'xidach', cuoc: { viec: 'mo', muc: 100 } }); assert.equal(r.status, 200, r.text); const x = JSON.parse(r.text); hoa = !!x.kq.live.done && x.tra === x.dat; }
   const dong = (await quan('GET', `admin/socai/nguoi?id=${p.id}`)).json.dong, co = new Set(dong.map(x => x.lydo)); for (const l of ['quantri', 'diemdanh', 'qua', 'ma', 'vongquay', 'doidiem', 'live', 'van:taixiu', 'van:xidach']) assert.ok(co.has(l), l + ' thiếu trong ' + [...co]);
   assert.equal(dong.find(x => x.dv === 'chip').sau, p.vi().chip); const r = (await quan('GET', 'admin/socai')).json; assert.deepEqual([r.lech, r.dut, r.khongRo], [[], [], []]); khop(m.app);
   assert.throws(() => m.app.q('DELETE FROM so_cai').run(), /chi them/); assert.throws(() => m.app.q('UPDATE so_cai SET so = 1').run(), /chi them/);
