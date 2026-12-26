@@ -74,7 +74,7 @@ for dong in TI_LE.strip().split('\n'):
         a, b = im.width // c, im.height // h; a2, b2 = round(a * k), round(b * k)
         S = Image.new('RGBA', (a2 * c, b2 * h))
         for i in range(c * h): u, v = i % c, i // c; S.paste(thu(im.crop((u * a, v * b, u * a + a, v * b + b)), (a2, b2)), (u * a2, v * b2))
-        moi = ghi(S, f'{d}_{t}', 55 if c * h > 1 else 76, 35 if c * h > 1 else 80); tong[0] += cu; tong[1] += moi
+        moi = ghi(S, f'{d}_{t}', *((22, 15) if p == 'ca/rong' else (55, 35) if c * h > 1 else (76, 80))); tong[0] += cu; tong[1] += moi
         if moi > cu * .75: print('it loi:', p, cu // 1024, '->', moi // 1024, 'KB')
 print('canh song', tong[0] // 1024, '->', tong[1] // 1024, 'KB')
 
@@ -89,7 +89,8 @@ for m in re.finditer(r"^  (\w+): (\[\[.*\]\]),$", doc('anh.js'), re.M):
     for f, kieu, tam in re.findall(r"\['(\w+)', '(\w+)'(?:, '([^']+)')?", m[2]):
         im, cu = mo(f'{tro}/{f}'); tong[0] += cu
         w, h = (640, round(640 * im.height / im.width)); im = thu(im, (w, h))
-        if f.startswith('nv'):
+        if tro == 'rongbien' and f == 'nv2': L = Image.new('RGBA', (w, h)); L.paste(im, (0, round(-.04 * h))); im = L # rong dai: giu nguyen con
+        elif f.startswith('nv'):
             x, y = [float(v.strip('%')) / 100 for v in (tam or '50% 50%').split()]; im2 = thu(im, (round(w * 1.42), round(h * 1.42))); L = Image.new('RGBA', (w, h))
             dx, dy = round(w * x * -.42), round(h * y * -.42 + h * .13); L.paste(im2, (dx, dy)); im = L
         if kieu == 'xoe': # drop-shadow(-1px 2px 2px #1a0008b0), o rong chung 160px

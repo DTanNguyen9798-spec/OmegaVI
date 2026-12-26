@@ -1,4 +1,5 @@
 // Nhac thoi gian choi moi 60 phut (dev/nhac-gio.js): so phut lay tu may chu that, trang la DOM gia, dong ho gia
+const { xoaSau } = require('./win.js');
 const test = require('node:test'), assert = require('node:assert'), fs = require('node:fs'), os = require('node:os'), path = require('node:path'), vm = require('node:vm');
 const { create } = require('../server.js'), { taoDev } = require('../dev.js'), { FAQ } = require('../hotro.js'), { TRANG, G, MAYCHU } = require('../tep-live.js'), { dongGoi } = require('../dong-goi.js');
 const doc = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8'), PHUT = 60000;
@@ -46,7 +47,7 @@ test('chỉ có ở DEV: LIVE không có tệp, không gọi tới; câu trợ g
   const cau = FAQ.find(x => x[0] === 'Tôi muốn hạn chế hoặc dừng chơi?')[1]; assert.match(cau, /\/toi\b/); assert.match(cau, /giới hạn cược/); assert.match(cau, /tự khóa đặt cược/); assert.equal((await lay(dev, '/toi'))[0], 200);
   assert.ok(![...TRANG, ...G, ...MAYCHU].includes('hotro.js'));
   // Goi LIVE that: tu dien nguon co ca cau cua DEV, dong-goi.js phai loc bo
-  const ra = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'omegavi-ng-')), 'goi'); t.after(() => fs.rmSync(path.dirname(ra), { recursive: true, force: true }));
+  const ra = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'omegavi-ng-')), 'goi'); xoaSau(t, path.dirname(ra));
   const { ds } = dongGoi(ra); for (const f of ds.filter(f => /\.(js|html|css)$/.test(f))) assert.doesNotMatch(fs.readFileSync(path.join(ra, f), 'utf8'), /["'(（]\/toi\b|nhac-gio/, f);
 });
 

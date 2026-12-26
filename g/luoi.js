@@ -338,7 +338,7 @@ const LU_ANH = {
   muc: [68, 5, -73.33, -29.05, 145.24, 61.9],
   kiem: [56, 6, -63.54, -48.97, 135.09, 88.65],
   map: [68, 7, -64.9, -43.33, 125.84, 88.09],
-  rong: [40, 5, -160.97, -99.73, 305.8, 199.47],
+  rong: [40, 5, -144.00, -108.63, 288.00, 217.25],
   bachtuoc: [68, 7, -63.84, -37.71, 121.21, 78.11],
   carong: [56, 6, -65.9, -34.82, 123.42, 70.52],
   cavang: [56, 7, -80.0, -50.67, 126.67, 100.0],
@@ -629,7 +629,7 @@ function luStock(dt) {
   if (sp && !luSpawn(sp, lu.filling ? () => rand(...(lu.dau || [.08, 1])) : 0, true) && !lu.filling) lu.tha = .1;
 }
 // Cac hinh tron / elip de va cham
-const LU_VONG = [[83, -45, 32], [33, -14, 18], [17, 27, 22], [-14, 32, 17], [-46, -5, 17], [-80, 6, 19], [-121, 25, 15], [-146, 1, 12], [17, 63, 17], [-83, 41, 14]];
+const LU_VONG = [[68, -57, 23], [56, 23, 23], [-64, 23, 23], [12, 19, 23], [-12, -25, 23], [76, -17, 21], [-52, -17, 19], [-100, 27, 15]]; // rong 26/12/2026: tong dien tich bang con cu, chi doi cho theo than moi
 function luTouch(f, x, y) {
   const s = lu.s;
   if (luDang(f.sp.id).trum) { // rong: chuoi vong tron theo dang chu S trong khung hinh (don vi 1/100 chieu dai, mat quay phai)

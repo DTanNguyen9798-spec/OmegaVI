@@ -1,8 +1,9 @@
 // LIVE bat MAY_CHU_GIU_CHIP: dung danh sach duong, khong cong cu DEV, vi chi doi o may chu. Va goi dong that (dong-goi.js) chay voi co tat, bat, tat
+const { xoaSau } = require('./win.js');
 const test = require('node:test'), assert = require('node:assert'), fs = require('node:fs'), os = require('node:os'), path = require('node:path'), http = require('node:http'), net = require('node:net'), crypto = require('node:crypto'), { spawn, spawnSync } = require('node:child_process');
 const { create, openDb, setAdmin, blank } = require('../server.js'), { taoDev } = require('../dev.js'), { LUAT, NHIEU, CA_TRO, hopLuat: L, theoCa } = require('../choi.js'), { TRANG, G, GIU_CHIP } = require('../tep-live.js'), { moMau, buocMau } = require('../dev/angian.js'), ROOT = path.join(__dirname, '..');
 const J = x => JSON.parse(JSON.stringify(x)), ma = () => crypto.randomUUID(), MAX = Number.MAX_SAFE_INTEGER, MK = 'mat-khau-thu-1';
-const tam = t => { const d = fs.mkdtempSync(path.join(os.tmpdir(), 'gc-')); t.after(() => fs.rmSync(d, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 })); return d; };
+const tam = t => { const d = fs.mkdtempSync(path.join(os.tmpdir(), 'gc-')); xoaSau(t, d); return d; };
 const { chuyen } = require('../chuyenvi.js'), bat = dir => chuyen({ dir, bat: true, create, openDb, Err: Error, ghiNghi() {}, saoLuu: require('../saoluu.js').saoLuu });
 async function mo(t, giuChip = true) {
   const dir = tam(t); if (giuChip) await bat(dir); const app = create({ dir, giuChip, limits: { register: 1e5 }, live: { nhip: { dat: 60000 } } }); await new Promise(r => app.server.listen(0, '127.0.0.1', r)); t.after(() => app.close());

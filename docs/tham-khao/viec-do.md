@@ -1,5 +1,20 @@
 # Việc dở (chốt lúc chủ dự án "sắp off", 23/12/2026)
 
+## Máy đã gộp cloud tới 54846dd (26/12)
+- Thêm `.gitattributes` (`eol=lf`): trên Windows, tệp xuống dòng CRLF làm không đóng được gói LIVE.
+- Sửa test: `dkcuoc`, `khuyennap` dọn thư mục tạm bằng `test/win.js`; `dieukhoan` còn tìm chân trang đã bỏ ở 54846dd, nay tìm liên kết trong `app.js`.
+- Chạy đủ bộ trên máy còn 2 mục chập chờn, chạy riêng thì đạt: `dkcuoc` "Casino Live: trả xong mới tính" (409, có vẻ hết giờ đặt khi máy bận) và `xephang` "tran lien tuc tu nhieu mang" (rớt kết nối khi tràn). Nên nới để khỏi phụ thuộc tốc độ máy.
+
+## DEV không khởi động trên kho cũ: đã sửa 26/12
+- `dev/gioihan.js`: `choi_van` cũ chưa có cột `hu` thì không trừ nổ hũ (có test, agent Opus review đạt).
+- Còn lại, rủi ro nhỏ có từ trước: `laySo` lấy `lv_cuoc.tra` gồm cả nổ hũ, `live.js` thì không tính; chỉ lệch khi mất `gh_tra` mà đã có ván Live nổ hũ. Nên trừ `hu` khi có cột.
+
+## VIỆC MỚI cho cloud (chủ dự án chốt 26/12): Bầu Cua tự lắc
+- Yêu cầu nguyên văn: "bầu cua cho vài giây là lắc đi, đâu cho phép người chơi tự lắc đâu". Máy (nhà cái) lắc theo đồng hồ; bỏ nút Lắc của người chơi.
+- Phiên trên máy CHƯA sửa mã nào. Chỗ cần xem: `games.js` `PLAY.baucua` (nút `#shake`, câu "Đặt thêm hoặc bấm Lắc"), `g/baucua.js` (bọc `PLAY.baucua`), `g/choi.js` `gan('baucua', ['shake'])` (chế độ máy chủ giữ chip), `dev/angian.js`, `dev/thu.js`; test đang bấm `shake`: `dev`, `goilai`, `live-giuchip-chaylai`, `thu`, `vi`.
+- Chủ dự án chưa nói rõ, đề xuất: đếm ngược khoảng 10 giây, hiện số giây, khóa đặt khi đang lắc; hết giờ mà chưa đặt thì không trừ chip; đóng trò thì dừng đồng hồ, không trừ; đồng hồ không được làm chip bị trừ hai lần khi máy chủ đang xử lý. Thêm câu mới thì đủ từ điển. Đụng chip nên agent Opus review.
+- Chỉ Bầu Cua. Xóc Đĩa, Sicbo có đổi theo không thì hỏi chủ dự án.
+
 ## Xong (claude/dung-hinh-local, đã ghép game bản DEV)
 - Tài Xỉu đợt A, Rồng Hổ, Xóc Đĩa Mini, 4 con bắn cá, Bầu Cua, Mini Poker, Cao Thấp, Thả Bi, Sicbo, Tài Xỉu Hai Nhịp.
 - Opus review đạt: Bầu Cua (Cược lại, Gấp đôi), Mini Poker.
@@ -135,6 +150,8 @@ Chờ chủ dự án, đừng tự chọn:
 Đã chốt, đừng hỏi lại: chip quà vẫn rút được (giả lập); hạng VIP không trừ phần đã rút; khôi phục tài khoản "bị chiếm" giữ như cũ.
 Nạp, rút chỉ ở DEV và là giả lập; không đưa lên LIVE khi chủ dự án chưa xem xét.
 
-## Rồng mới: DỞ, phiên trên máy làm tiếp (25/12)
-- Chủ dự án bảo tạm dừng 25/12, hôm sau làm tiếp. Cloud ĐỪNG làm trùng việc này (cả việc 3 "nén hình rồng" ở trên: chờ rồng mới; phượng thì vẫn làm được).
-- Đã có script dựng ảnh tĩnh, chưa ghép game, chưa đổi ảnh nào trong `assets/`. Chi tiết: `dung-hinh.md`, mục "Rồng nguyên con mới".
+## Rồng mới: XONG, đã vào game (26/12)
+- Thay ở sảnh (băng Ghé vịnh, ô Rồng Biển Mây), trò Rồng Biển Mây, trùm Mẻ Lưới Đầy. Chỉ đổi hình. Chi tiết: `dung-hinh.md`, mục "Rồng nguyên con mới".
+- Chưa thử điện thoại thật. Việc 3 ở trên nay chỉ còn phượng.
+- Test chạy được cả Windows (26/12), không còn treo. Test mới có thư mục tạm hay tiến trình con tự giết thì dùng `test/win.js`: `xoaSau(t, dir)`, `xoa(dir)`, `tuGiet`, `maChet`. So chuỗi mã nguồn thì bỏ CRLF trước.
+- `test/xephang.test.js` bài "doi mat khau, xoa tai khoan khi hang day" thỉnh thoảng hỏng khi máy bận ("chưa gặp 503"): chỉ chờ 15 ms cho hàng đầy. Chạy lại riêng 6 lần đều đạt. Chưa sửa.

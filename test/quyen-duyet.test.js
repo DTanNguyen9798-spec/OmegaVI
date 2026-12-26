@@ -1,4 +1,5 @@
 // Quyen tung vai tren trang ho tro, cua hang mo phong, phat chip; lenh cong lon phai co nguoi thu hai duyet (chi DEV)
+const { xoaSau } = require('./win.js');
 const test = require('node:test'), assert = require('node:assert'), fs = require('node:fs'), os = require('node:os'), path = require('node:path');
 const { create, setAdmin, blank } = require('../server.js'), { taoDev } = require('../dev.js'), PT = require('../phongthu.js');
 const MK = 'mat-khau-thu-1';
@@ -180,7 +181,7 @@ test('DEV: món đổi thưởng: hai quản trị đếm chung; bản sửa cũ
 });
 
 test('DEV: cơ sở dữ liệu cũ đếm theo ngày: hôm qua và hôm nay vẫn được tính sau khi nâng cấp, mở lại không nhân đôi', async t => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'qd-')); t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'qd-')); xoaSau(t, dir);
   let app = taoDev({ dir }); const ngay = n => new Date(Date.now() - n * 864e5).toLocaleDateString('sv');
   app.db.exec('DROP TABLE pt_tu; CREATE TABLE pt_tu(ai TEXT NOT NULL, day TEXT NOT NULL, so INTEGER NOT NULL, PRIMARY KEY(ai, day)) WITHOUT ROWID');
   for (const [n, so] of [[0, 300], [1, 400], [5, 9999]]) for (const x of ['pt_tu', 'pt_chip']) app.q(`INSERT INTO ${x} VALUES('sep', ?, ?)`).run(ngay(n), so); await app.close();
@@ -243,7 +244,7 @@ test('DEV: món đổi thưởng cho chip có mức phát, tính vào hạn mứ
 });
 
 test('DEV: món chip có từ trước chưa đặt mức thì không đổi được, vẫn tắt được; đặt mức thì tính cả phần còn lại', async t => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'qd-')); t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'qd-')); xoaSau(t, dir);
   let app = taoDev({ dir }); app.q("INSERT INTO mon(ten, loai, gia, giatri, bat) VALUES('Món cũ', 'chip', 1, '5000', 1)").run();
   app.q("INSERT INTO mon_doi(at, pid, mon, ten, loai, gia, giatri, key) VALUES(1, 1, 1, 'Món cũ', 'chip', 1, '5000', 'k')").run(); app.q('ALTER TABLE mon DROP COLUMN tran').run(); app.q('ALTER TABLE mon DROP COLUMN da').run(); await app.close();
   const m = await mo(t, o => taoDev({ ...o, dir }), { canDuyet: 6000 }), p = await m.nguoi('khach_a'), a = await m.quan('sep'), goc = { id: 1, ten: 'Món cũ', loai: 'chip', gia: 1, giatri: 5000, bat: true, thutu: 0 };
@@ -377,7 +378,7 @@ test('DEV: bộ mã khuyến mãi: sức chứa tính vào hạn mức và mức
 });
 
 test('DEV nâng cấp: bộ mã cũ vượt mức cần duyệt bị tạm tắt, ghi nhật ký, báo quản trị, bật lại phải qua duyệt; bộ nhỏ, bộ đã tắt, bộ đã dùng hết giữ nguyên', async t => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'qd-')); t.after(() => fs.rmSync(dir, { recursive: true, force: true })); const lim = { canDuyet: 100000 }, app = taoDev({ dir, limits: lim }), them = (ten, luot, tong, x = {}) => Number(app.q("INSERT INTO km_bo(ten, reward, amount, luot, moiDaiLy, tong, moiNguoi, tu, den, chiNhanh, bat, caps, dl, at) VALUES(?, ?, 100, ?, 5, ?, 1, '', '', 0, ?, '[]', '[]', 1)").run(ten, x.reward || 'chip', luot, tong, x.bat ?? 1).lastInsertRowid);
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'qd-')); xoaSau(t, dir); const lim = { canDuyet: 100000 }, app = taoDev({ dir, limits: lim }), them = (ten, luot, tong, x = {}) => Number(app.q("INSERT INTO km_bo(ten, reward, amount, luot, moiDaiLy, tong, moiNguoi, tu, den, chiNhanh, bat, caps, dl, at) VALUES(?, ?, 100, ?, 5, ?, 1, '', '', 0, ?, '[]', '[]', 1)").run(ten, x.reward || 'chip', luot, tong, x.bat ?? 1).lastInsertRowid);
   const lon = them('Lớn', 100, 10), nho = them('Nhỏ', 10, 10), tat = them('Tắt', 1000, 10, { bat: 0 }), quay = them('Quay', 10, 1, { reward: 'spin' }), het = them('Hết', 1000, 1);
   app.q("INSERT INTO km_ma(ma, bo, luot, han, at) VALUES('HETROI2222', ?, 1000, '', 1)").run(het); for (let i = 0; i < 1000; i++) app.q("INSERT INTO km_dung(at, pid, ma, bo, reward, amount) VALUES(1, ?, 'HETROI2222', ?, 'chip', 100)").run(i, het);
   app.q('ALTER TABLE km_bo DROP COLUMN tinh').run(); await app.close();
@@ -390,14 +391,14 @@ test('DEV nâng cấp: bộ mã cũ vượt mức cần duyệt bị tạm tắt
 });
 
 test('DEV nâng cấp: nhiều bộ mã cũ nhỏ cộng lại vượt mức thì tắt từ bộ lớn nhất cho tới khi dưới mức; bộ hết hạn không tính; mở máy lại không tắt thêm', async t => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'qd-')); t.after(() => fs.rmSync(dir, { recursive: true, force: true })); const mo2 = () => taoDev({ dir, limits: { canDuyet: 100000 } }); let app = mo2();
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'qd-')); xoaSau(t, dir); const mo2 = () => taoDev({ dir, limits: { canDuyet: 100000 } }); let app = mo2();
   const them = (ten, luot, den = '', tinh = 0) => app.q("INSERT INTO km_bo(ten, reward, amount, luot, moiDaiLy, tong, moiNguoi, tu, den, chiNhanh, bat, caps, dl, at, tinh) VALUES(?, 'chip', 100, ?, 5, 1, 1, '', ?, 0, 1, '[]', '[]', 1, ?)").run(ten, luot, den, tinh);
   for (const [i, luot] of [400, 990, 300, 500, 200].entries()) them('Bộ ' + i, luot); them('Hết hạn', 5000, '2026-01-01'); them('Đã duyệt', 5000, '', 5000); await app.close();
   for (let lan = 0; lan < 3; lan++) { app = mo2(); assert.deepEqual(app.q('SELECT ten FROM km_bo WHERE bat = 0 ORDER BY id').all().map(x => x.ten), ['Bộ 1', 'Bộ 3']); assert.equal(app.q("SELECT COUNT(*) n FROM audit WHERE action = 'Tạm tắt bộ mã khuyến mãi'").get().n, 2); await app.close(); }
 });
 
 test('DEV nâng cấp: lượt của mã đã quá hạn không tính vào tổng, nên không tắt nhầm bộ đang chạy; mã bị khóa vẫn tính', async t => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'qd-')); t.after(() => fs.rmSync(dir, { recursive: true, force: true })); const mo2 = () => taoDev({ dir, limits: { canDuyet: 100000 } }); let app = mo2();
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'qd-')); xoaSau(t, dir); const mo2 = () => taoDev({ dir, limits: { canDuyet: 100000 } }); let app = mo2();
   const them = (ten, luot, han, khoa = 0) => { const id = +app.q("INSERT INTO km_bo(ten, reward, amount, luot, moiDaiLy, tong, moiNguoi, tu, den, chiNhanh, bat, caps, dl, at, tinh) VALUES(?, 'chip', 100, ?, 5, 1, 1, '', '', 0, 1, '[]', '[]', 1, 0)").run(ten, luot).lastInsertRowid; app.q('INSERT INTO km_ma(ma, bo, luot, han, khoa, at) VALUES(?, ?, ?, ?, ?, 1)').run('MA' + id, id, luot, han, khoa); };
   const tat = () => app.q('SELECT ten FROM km_bo WHERE bat = 0 ORDER BY id').all().map(x => x.ten);
   them('Đang chạy', 600, ''); them('Mã quá hạn', 500, '2026-01-01'); await app.close();

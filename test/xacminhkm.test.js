@@ -1,6 +1,7 @@
 // Ai duoc nhan khuyen mai nap (xacminhkm.js, guima.js): nho may khi xoa tai khoan, xac minh so, hai nguoi mot may, canh cao, khoa. Chi ban DEV
 const test = require('node:test'), assert = require('node:assert'), fs = require('node:fs'), os = require('node:os'), path = require('node:path'), crypto = require('node:crypto'), { DatabaseSync } = require('node:sqlite');
 const { create, setAdmin, blank } = require('../server.js'), { taoDev } = require('../dev.js'), { cauGui, guiMa, NHA } = require('../guima.js'), XM = require('../xacminhkm.js');
+const { xoa } = require('./win.js');
 const MK = 'mat-khau-thu-1', khoa = () => crypto.randomUUID(), MAY = /ov_may_dev=[\w-]+/;
 
 // env: co DEV_XAC_MINH_SDT, DEV_GUI_MA doc mot lan luc mo may
@@ -8,7 +9,7 @@ async function mo(t, env = {}, { dir = fs.mkdtempSync(path.join(os.tmpdir(), 'xm
   const cu = {}; for (const k of ['DEV_XAC_MINH_SDT', 'DEV_GUI_MA']) { cu[k] = process.env[k]; delete process.env[k]; } Object.assign(process.env, env);
   let app; try { app = tao({ dir, limits: { register: 1e5, canDuyet: 1e13 } }); } finally { for (const k in cu) if (cu[k] === undefined) delete process.env[k]; else process.env[k] = cu[k]; }
   await new Promise(r => app.server.listen(0, '127.0.0.1', r)); const o = `http://127.0.0.1:${app.server.address().port}`, q = app.q;
-  let tat = false; const dong = async () => { if (!tat) { tat = true; await app.close(); } }; t.after(async () => { await dong(); fs.rmSync(dir, { recursive: true, force: true }); });
+  let tat = false; const dong = async () => { if (!tat) { tat = true; await app.close(); } }; t.after(async () => { await dong(); xoa(dir); });
   const khach = (ck = '') => { const g = async (m, p, b) => { const r = await fetch(`${o}/api/${p}`, { method: m, headers: { cookie: ck, origin: o, 'content-type': 'application/json' }, body: m === 'GET' ? undefined : JSON.stringify(b ?? {}) }), h = new Map(ck.split('; ').filter(Boolean).map(x => x.split('=')));
     for (const x of r.headers.getSetCookie()) { const [k, v] = x.split(';')[0].split('='); if (/Max-Age=0/.test(x)) h.delete(k); else h.set(k, v); } ck = [...h].map(x => x.join('=')).join('; '); return { status: r.status, j: await r.json().catch(() => null) }; }; return { get: p => g('GET', p), post: (p, b) => g('POST', p, b), may: () => MAY.exec(ck)?.[0] ?? '', bo: () => { ck = ck.split('; ').filter(x => !MAY.test(x)).join('; '); } }; };
   // may: cookie may cua nguoi khac, tuc la ngoi cung trinh duyet

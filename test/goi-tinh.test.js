@@ -1,8 +1,9 @@
 // Goi DEV tinh (tools/dong-goi-tinh.js): dong duoc, du tep, va may chu gia (dev/may-gia.js) chay dung choi.js cho moi tro.
+const { xoaSau } = require('./win.js');
 const test = require('node:test'), assert = require('node:assert'), fs = require('node:fs'), os = require('node:os'), path = require('node:path'), vm = require('node:vm');
 const { webcrypto } = require('node:crypto');
 const { dongGoi } = require('../tools/dong-goi-tinh.js');
-const tam = t => { const d = fs.mkdtempSync(path.join(os.tmpdir(), 'goi-tinh-')); t.after(() => fs.rmSync(d, { recursive: true, force: true })); return d; };
+const tam = t => { const d = fs.mkdtempSync(path.join(os.tmpdir(), 'goi-tinh-')); xoaSau(t, d); return d; };
 
 // Trang gia: chi nhung gi may-gia.js hoi o man choi; khung an la mot hop vm rieng
 function trang(ra, kho = new Map(), kb = {}) {

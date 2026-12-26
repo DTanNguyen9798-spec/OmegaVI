@@ -1,8 +1,9 @@
 // He so dem diem va nguong ca he thong trong 24 gio cua lenh can nguoi thu hai duyet (chi DEV). Luat: docs/phong-thu.md
+const { xoaSau } = require('./win.js');
 const test = require('node:test'), assert = require('node:assert'), fs = require('node:fs'), os = require('node:os'), path = require('node:path');
 const { create, setAdmin, blank } = require('../server.js'), { taoDev } = require('../dev.js'), PT = require('../phongthu.js');
 const MK = 'mat-khau-thu-1';
-let so = 0; const khoa = () => `khoa-nguong-${++so}`, tam = t => { const d = fs.mkdtempSync(path.join(os.tmpdir(), 'ng-')); t.after(() => fs.rmSync(d, { recursive: true, force: true })); return d; };
+let so = 0; const khoa = () => `khoa-nguong-${++so}`, tam = t => { const d = fs.mkdtempSync(path.join(os.tmpdir(), 'ng-')); xoaSau(t, d); return d; };
 
 async function mo(t, limits = {}, { tao = taoDev, dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ng-')) } = {}) {
   const app = tao({ dir, limits: { register: 1000, ...limits } });

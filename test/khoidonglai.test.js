@@ -1,13 +1,14 @@
 // May chu DEV bi giet ngang (SIGKILL) roi mo lai tren cung thu muc du lieu: chip, so cai, van do, lenh da tra loi va cam ket cong bang phai con nguyen.
 // Chay lai dung hat da in khi hong: KDL_HAT=<hat> node --test test/khoidonglai.test.js
 // Hat chon thu tu lenh va luc giet; may nhanh cham khac nhau nen luc giet lech vai phan nghin giay. Bai "sat COMMIT" thi giet dung mot cho, lan nao cung vay.
+const { tuGiet, maChet } = require('./win.js');
 const http = require('node:http'), fs = require('node:fs'), os = require('node:os'), path = require('node:path'), crypto = require('node:crypto');
 
 // ===== Tien trinh con: may chu. Tep nay tu goi lai chinh no =====
 if (process.env.KDL_DIR) {
   const { DatabaseSync } = require('node:sqlite'), { exec, prepare } = DatabaseSync.prototype, E = process.env;
   let chet = null; // 'truoc' hay 'sau': tu giet ngay truoc hay ngay sau COMMIT ke tiep
-  const tu = () => { process.kill(process.pid, 'SIGKILL'); for (;;); };
+  const tu = tuGiet;
   DatabaseSync.prototype.exec = function (s) { if (s !== 'COMMIT' || !chet) return exec.call(this, s); if (chet === 'truoc') tu(); exec.call(this, s); tu(); };
   let lay = 0; // KDL_HOAN: giet luc dang hoan cuoc Casino Live; KDL_LAY: giet ngay truoc lenh thu may lay lai so da tra vao bang gh_tra moi tao (nang cap)
   DatabaseSync.prototype.prepare = function (s) { if (E.KDL_HOAN && /^UPDATE lv_cuoc SET .*hoan = 1/.test(s)) chet = E.KDL_HOAN; if (/^INSERT INTO gh_tra SELECT/.test(s) && ++lay === +E.KDL_LAY) tu(); return prepare.call(this, s); };
@@ -34,7 +35,7 @@ function moCon(dir, env = {}) {
   const { NODE_TEST_CONTEXT: _, ...goc } = process.env;
   const con = fork(__filename, [], { env: { ...goc, KDL_DIR: dir, ...env }, execArgv: ['--no-warnings'], stdio: ['ignore', 'ignore', 'pipe', 'ipc'] }), s = { con, loi: '' };
   con.dir = dir; SONG.add(con); con.stderr.on('data', x => { s.loi += x; }); con.on('error', () => {});
-  s.het = new Promise(r => con.once('close', (ma, tin) => { SONG.delete(con); r(tin ?? ma); }));
+  s.het = new Promise(r => con.once('close', (ma, tin) => { SONG.delete(con); r(maChet(con.pid, ma, tin)); }));
   s.san = new Promise(r => con.once('message', m => r(s.port = m.port)));
   s.giet = async () => { con.kill('SIGKILL'); assert.equal(await s.het, 'SIGKILL'); assert.equal(s.loi, '', 'may chu bao loi'); };
   s.gai = luc => new Promise(r => { con.once('message', r); con.send({ chetVan: luc }); });

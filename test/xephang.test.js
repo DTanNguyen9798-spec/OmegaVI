@@ -1,4 +1,5 @@
 // Hang doi bam mat khau (server.js taoHang): nhieu nguoi dang ky cung luc thi xep hang, dang nhap duoc uu tien, mot mang khong chiem het hang
+const { xoaSau } = require('./win.js');
 const test = require('node:test'), assert = require('node:assert'), http = require('node:http'), fs = require('node:fs'), os = require('node:os'), path = require('node:path'), { EventEmitter } = require('node:events');
 const { create, taoHang } = require('../server.js'), nghi = ms => new Promise(r => setTimeout(r, ms));
 
@@ -54,7 +55,7 @@ test('hang day: bi tu choi thi khong mat luot dang ky hay luot dang nhap, thu la
 });
 
 test('tran lien tuc tu nhieu mang vao dang nhap thuong khong khoa duoc quan tri; tran vao dang nhap quan tri khong khoa nguoi choi, va dia chi quan tri da tung vao van vao duoc, ke ca khi ke pha go dung ten quan tri', async t => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'xh2-')); t.after(() => fs.rmSync(dir, { recursive: true, force: true })); const { setAdmin } = require('../server.js'), pass = 'mat-khau-thu-1';
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'xh2-')); xoaSau(t, dir); const { setAdmin } = require('../server.js'), pass = 'mat-khau-thu-1';
   const chay = async f => { const app = create({ dir, proxy: true }); await new Promise(r => app.server.listen(0, '127.0.0.1', r)); const port = app.server.address().port, origin = `http://127.0.0.1:${port}`, ag = new http.Agent({ keepAlive: true, maxSockets: 2000 });
     const goi = (p, body, ip) => new Promise(ok => { const t0 = performance.now(), r = http.request({ host: '127.0.0.1', port, method: 'POST', path: '/api/' + p, agent: ag, headers: { origin, 'content-type': 'application/json', 'x-forwarded-for': ip } }, s => { let d = ''; s.on('data', x => d += x); s.on('end', () => ok({ st: s.statusCode, j: JSON.parse(d), ms: performance.now() - t0 })); s.on('close', () => ok({ st: 0 })); }); r.on('error', () => ok({ st: 0 })); r.end(JSON.stringify(body)); });
     let k = 0, dang = true; const ngap = async (p, ten) => { // giu hang luon day tu nhieu mang; tra ve ham dung

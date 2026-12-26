@@ -1,8 +1,9 @@
 // Lenh "node server.js --thu-canh-bao" va viec doc kich thuoc hinh WebP khi quan tri tai hinh len
+const { xoaSau } = require('./win.js');
 const test = require('node:test'), assert = require('node:assert'), fs = require('node:fs'), os = require('node:os'), path = require('node:path'), http = require('node:http'), { spawn } = require('node:child_process');
 const { create, setAdmin } = require('../server.js'), { docHinh } = require('../quantri.js');
 const MK = 'mat-khau-thu-1';
-const tam = t => { const d = fs.mkdtempSync(path.join(os.tmpdir(), 'tcb-')); t.after(() => fs.rmSync(d, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 })); return d; };
+const tam = t => { const d = fs.mkdtempSync(path.join(os.tmpdir(), 'tcb-')); xoaSau(t, d); return d; };
 
 test('--thu-canh-bao: chưa khai URL thì báo tắt; gửi được, gửi hỏng đều nói đúng; không in URL (có khóa) ra màn hình', async t => {
   let ma = 200; const nhan = [], s = http.createServer((q, r) => { let b = ''; q.on('data', d => b += d); q.on('end', () => { nhan.push({ duong: q.url, than: JSON.parse(b) }); r.writeHead(ma); r.end(); }); });

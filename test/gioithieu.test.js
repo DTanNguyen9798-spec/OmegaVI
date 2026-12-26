@@ -1,4 +1,5 @@
 // Ma gioi thieu, cap bac, hoa hong (gioithieu.js). Chi ban DEV
+const { xoa, xoaSau } = require('./win.js');
 const test = require('node:test'), assert = require('node:assert'), fs = require('node:fs'), os = require('node:os'), path = require('node:path'), crypto = require('node:crypto');
 const { create, setAdmin, blank } = require('../server.js'), { taoDev } = require('../dev.js'), { MAC_DINH, nangHon } = require('../gioithieu.js');
 const MK = 'mat-khau-thu-1', HOM_NAY = new Date().toLocaleDateString('sv');
@@ -8,7 +9,7 @@ async function mo(t, dev = true, limits = {}, dir = fs.mkdtempSync(path.join(os.
   await new Promise(r => app.server.listen(0, '127.0.0.1', r));
   const o = `http://127.0.0.1:${app.server.address().port}`;
   let tat; const dong = () => tat ??= app.close(); // test tu dong de mo lai cung kho
-  t.after(async () => { await dong(); fs.rmSync(dir, { recursive: true, force: true }); });
+  t.after(async () => { await dong(); xoa(dir); });
   const khach = () => { let ck = ''; const g = async (m, p, b) => { const r = await fetch(`${o}/${p}`, { method: m, headers: { cookie: ck, origin: o, ...(m === 'GET' ? {} : { 'content-type': 'application/json' }) }, body: m === 'GET' ? undefined : JSON.stringify(b ?? {}) }); const s = r.headers.getSetCookie().map(x => x.split(';')[0]); if (s.length) ck = s.join('; '); const chu = await r.text(); let j = null; try { j = JSON.parse(chu); } catch {} return { status: r.status, j, chu }; }; const get = p => g('GET', 'api/' + p), tho = (p, b) => g('POST', 'api/' + p, b);
     // Như trang thật: gửi kèm bản đang thấy (cu). Thử thiếu cu thì dùng tho
     return { raw: p => g('GET', p), get, tho, post: async (p, b) => tho(p, p === 'admin/gt/cau' && !(b && 'cu' in b) ? { ...b, cu: (await get('admin/gt')).j?.phienBan } : b) }; };
@@ -290,7 +291,7 @@ test('đổi tỉ lệ không tính lại ngày đã qua; phần cược trướ
 });
 
 test('kho cũ vừa nâng cấp: nâng hoa hồng không trả bù cho ngày đã qua, kể cả sau khi mở lại máy', async t => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'gt-cu-')); t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'gt-cu-')); xoaSau(t, dir);
   let m = await mo(t, true, {}, dir); const a = await m.nguoi('ong_a'), b = await m.nguoi('ong_b', a.ma);
   for (let i = 7; i >= 1; i--) { const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() - i); m.app.q('INSERT INTO gt_ds VALUES(?, ?, 500000, 0)').run(d.toLocaleDateString('sv'), b.id); }
   m.app.db.exec('DROP TABLE gt_cau_ls'); await m.dong(); // kho cu chua co lich su

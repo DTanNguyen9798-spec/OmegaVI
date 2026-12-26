@@ -1,11 +1,12 @@
 // Tong cuoc tung cua: so mo phong va no hu gia chi co o ban DEV; goi LIVE khong chua; so khong dung toi ket qua hay chip
+const { xoaSau } = require('./win.js');
 const test = require('node:test'), assert = require('node:assert'), fs = require('node:fs'), os = require('node:os'), path = require('node:path'), vm = require('node:vm');
 const { dongGoi } = require('../dong-goi.js');
 const ROOT = path.join(__dirname, '..'), doc = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
 
 test('gói LIVE có lớp vẽ nhưng không có số mô phỏng hay nổ hũ giả', t => {
   const d = fs.mkdtempSync(path.join(os.tmpdir(), 'cs-')), ra = path.join(d, 'goi');
-  t.after(() => fs.rmSync(d, { recursive: true, force: true }));
+  xoaSau(t, d);
   const { ds } = dongGoi(ra);
   assert.ok(ds.includes('g/cuaso.js') && ds.includes('g/cuaso.css'));
   assert.ok(!ds.some(f => /gialap/.test(f)), ds.filter(f => /gialap/.test(f)).join());

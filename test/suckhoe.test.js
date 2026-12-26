@@ -1,7 +1,8 @@
 // Ma ban cho cau bao "co ban moi", duong kiem suc khoe, canh bao mui gio, mau tep systemd
+const { xoaSau } = require('./win.js');
 const test = require('node:test'), assert = require('node:assert'), fs = require('node:fs'), os = require('node:os'), path = require('node:path'), net = require('node:net'), { spawn } = require('node:child_process');
 const { create } = require('../server.js'), { taoDev } = require('../dev.js'), { dongGoi } = require('../dong-goi.js');
-const ROOT = path.join(__dirname, '..'), tam = t => { const d = fs.mkdtempSync(path.join(os.tmpdir(), 'sk-')); t.after(() => fs.rmSync(d, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 })); return d; };
+const ROOT = path.join(__dirname, '..'), tam = t => { const d = fs.mkdtempSync(path.join(os.tmpdir(), 'sk-')); xoaSau(t, d); return d; };
 async function mo(t, tao, o = {}) { const app = tao({ dir: tam(t), ...o }); await new Promise(r => app.server.listen(0, '127.0.0.1', r)); t.after(() => app.close()); return { app, lay: p => fetch(`http://127.0.0.1:${app.server.address().port}${p}`) }; }
 // Chay server.js that trong thu muc ra; tra ve ma ban va moi chu no in ra
 async function chay(t, ra, env = {}) {

@@ -1,5 +1,6 @@
 // Khuyen mai nap va chong bao khuyen mai (khuyennap.js, doicua.js, trigger nr_dk_km_* trong dkcuoc.js): chi ban DEV
 const test = require('node:test'), assert = require('node:assert'), fs = require('node:fs'), os = require('node:os'), path = require('node:path'), crypto = require('node:crypto');
+const { xoa } = require('./win.js');
 const { create, setAdmin, blank } = require('../server.js'), { taoDev } = require('../dev.js'), KN = require('../khuyennap.js'), DC = require('../doicua.js'), { dongGoi } = require('../dong-goi.js');
 const MK = 'mat-khau-thu-1', khoa = () => crypto.randomUUID(), cho = ms => new Promise(r => setTimeout(r, ms ?? 10)), tr = 1e6;
 
@@ -8,7 +9,7 @@ async function mo(t, tuy = {}) {
   await new Promise(r => app.server.listen(0, '127.0.0.1', r));
   const o = `http://127.0.0.1:${app.server.address().port}`, q = app.q;
   let tat = false; const dong = async () => { if (!tat) { tat = true; await app.close(); } };
-  t.after(async () => { await dong(); fs.rmSync(dir, { recursive: true, force: true }); });
+  t.after(async () => { await dong(); xoa(dir); });
   const khach = (ck = '') => { const g = async (m, p, b) => { const r = await fetch(`${o}/api/${p}`, { method: m, headers: { cookie: ck, origin: o, 'content-type': 'application/json' }, body: m === 'GET' ? undefined : JSON.stringify(b ?? {}) }); const s = r.headers.getSetCookie().map(x => x.split(';')[0]); if (s.length) ck = s.join('; '); return { status: r.status, j: await r.json().catch(() => null) }; }; return { get: p => g('GET', p), post: (p, b) => g('POST', p, b), ck: () => ck }; };
   const dangCho = () => { const n = app.q('SELECT COUNT(*) n FROM nr_km_cho').get().n; return n; };
   const nguoiCua = (c, id, ten) => {

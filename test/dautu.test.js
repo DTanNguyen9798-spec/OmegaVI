@@ -1,4 +1,5 @@
 // "Dau tu cung chung toi": tro mo phong bang chip (dautu.js). Chi ban DEV
+const { xoaSau } = require('./win.js');
 const test = require('node:test'), assert = require('node:assert'), fs = require('node:fs'), os = require('node:os'), path = require('node:path'), crypto = require('node:crypto');
 const { create, setAdmin, blank } = require('../server.js'), { taoDev } = require('../dev.js'), { MAC_DINH } = require('../dautu.js');
 const MK = 'mat-khau-thu-1', khoa = () => crypto.randomUUID();
@@ -212,7 +213,7 @@ test('nhiều ngày giả: mua, nhận, đổi gói xen kẽ; mỗi hợp đồn
 });
 
 test('kho cũ chưa có số suất: hợp đồng giữ nguyên, gói nhỏ bán tiếp, gói quá ngưỡng bị tắt và báo; mở lại máy không đổi nữa', async t => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'dt-cu-')); t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'dt-cu-')); xoaSau(t, dir);
   const cu = taoDev({ dir }), cauCu = structuredClone(MAC_DINH); cauCu.goi.forEach(g => { delete g.suat; }); cauCu.goi[1].bat = false; cauCu.goi[2].moiKy = 600; // Cay: lai 13.000 moi hop dong
   cu.q('INSERT INTO dt_cau VALUES(1, ?)').run(JSON.stringify(cauCu)); cu.db.exec('DROP INDEX dt_mua_goi');
   cu.q("INSERT INTO dt_mua(pid, key, goi, ten, gia, ky, phut, moiKy, cuoi, at) VALUES(1, 'khoa-cu-1', 'cay', 'Gói Cây', 20000, 30, 1440, 600, 15000, ?)").run(Date.now() - 2 * NGAY); await cu.close();
@@ -235,7 +236,7 @@ test('thiếu bản đang thấy thì từ chối: lưu gói, mở bán, mua; t�
 });
 
 test('gói cũ ngoài giới hạn mới (lỗ quá nửa, dài hơn 365 ngày) không chặn việc sửa gói khác; đổi chính nó thì phải theo giới hạn', async t => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'dt-lo-')); t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'dt-lo-')); xoaSau(t, dir);
   const cu = taoDev({ dir }), c0 = structuredClone(MAC_DINH); c0.goi.push({ id: 'lo', ten: 'Gói Lỗ', gia: 1000, ky: 1, phut: 1440, moiKy: 300, cuoi: 0, toiDa: 1, bat: true }, { id: 'dai', ten: 'Gói Dài', gia: 1000, ky: 100, phut: 10080, moiKy: 10, cuoi: 10, toiDa: 1, bat: true });
   c0.goi.forEach(g => { delete g.suat; }); cu.q('INSERT INTO dt_cau VALUES(1, ?)').run(JSON.stringify(c0)); await cu.close();
   const m = await mo(t, true, {}, dir), q = await m.quan(), d = (await q.get('admin/dt')).j;

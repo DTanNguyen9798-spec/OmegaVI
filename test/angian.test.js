@@ -1,7 +1,8 @@
+const { xoaSau } = require('./win.js');
 const test = require('node:test'), assert = require('node:assert'), fs = require('node:fs'), os = require('node:os'), path = require('node:path');
 const { create, openDb, blank } = require('../server.js'), { taoDev, KICHBAN } = require('../dev.js'), { soi, giu, LUAT } = require('../soi.js'), { thu, NHOM } = require('../dev/angian.js');
 const ROOT = path.join(__dirname, '..'), doc = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
-const tam = t => { const d = fs.mkdtempSync(path.join(os.tmpdir(), 'omegavi-ag-')); t.after(() => fs.rmSync(d, { recursive: true, force: true })); return d; };
+const tam = t => { const d = fs.mkdtempSync(path.join(os.tmpdir(), 'omegavi-ag-')); xoaSau(t, d); return d; };
 const w = x => ({ ...blank(), chip: 1000, ...x }), ma = l => l.map(x => x.ma);
 
 test('cong cu an gian co du moi tro cua kich ban va moi tro dang mo', () => {
@@ -82,7 +83,7 @@ test('co moi truong va dau rieng cua hai co so du lieu', async t => {
 
 test('Live khong nap va khong phuc vu ma dev', () => {
   // Cho duy nhat server.js duoc goi choi.js: trong nhanh if (giuChip), co MAY_CHU_GIU_CHIP, mac dinh tat (test/live-giuchip.test.js: co tat thi khong nap)
-  const CHO = "require('./choi.js')", sv = doc('server.js'), nhanh = sv.slice(sv.indexOf('  if (giuChip) {\n')); assert.equal(sv.split(CHO).length, 2); assert.ok(nhanh.slice(0, nhanh.indexOf('\n  }\n')).includes(CHO));
+  const CHO = "require('./choi.js')", sv = doc('server.js').replaceAll('\r\n', '\n'), nhanh = sv.slice(sv.indexOf('  if (giuChip) {\n')); assert.equal(sv.split(CHO).length, 2); assert.ok(nhanh.slice(0, nhanh.indexOf('\n  }\n')).includes(CHO));
   for (const f of ['server.js', 'soi.js']) assert.ok(!/require\(['"][^'"]*(dev|angian|kichban|choi)[^'"]*['"]\)|DEV_KICHBAN|api\/dev/.test(doc(f).replace(f === 'server.js' ? CHO : '', '')), f);
   for (const f of ['admin.html', 'admin.js', ...[...doc('index.html').matchAll(/src="([^"]+\.js)"/g)].map(m => m[1])]) assert.ok(!/angian|DEV_KICHBAN|DEV_TINH|api\/dev/.test(doc(f)), f);
 });

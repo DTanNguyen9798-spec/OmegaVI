@@ -1,8 +1,9 @@
 // Phong chu phat tu may chu minh: du bo chu, dung MIME, giu lau, khong con goi ra ngoai, co trong ca hai goi
+const { xoaSau } = require('./win.js');
 const test = require('node:test'), assert = require('node:assert'), fs = require('node:fs'), os = require('node:os'), path = require('node:path');
 const { create } = require('../server.js'), { taoDev } = require('../dev.js'), { TRANG } = require('../tep-live.js');
 const ROOT = path.join(__dirname, '..'), doc = f => fs.readFileSync(path.join(ROOT, f), 'utf8'), P = 'assets/phong/';
-const tam = t => { const d = fs.mkdtempSync(path.join(os.tmpdir(), 'phong-')); t.after(() => fs.rmSync(d, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 })); return d; };
+const tam = t => { const d = fs.mkdtempSync(path.join(os.tmpdir(), 'phong-')); xoaSau(t, d); return d; };
 async function mo(t, tao) { const app = tao({ dir: tam(t) }); await new Promise(r => app.server.listen(0, '127.0.0.1', r)); t.after(() => app.close()); return (p, h) => fetch(`http://127.0.0.1:${app.server.address().port}/${p}`, { headers: h }); }
 const mat = [...doc(P + 'phong.css').matchAll(/@font-face \{([^}]+)\}/g)].map(([, s]) => ({ ten: /font-family: '([^']+)'/.exec(s)[1], nang: /font-weight: ([\d ]+)/.exec(s)[1], tep: /url\(([^)]+)\)/.exec(s)[1], swap: /font-display: swap/.test(s),
   vung: /unicode-range: ([^;]+)/.exec(s)[1].split(/,\s*/).map(x => x.slice(2).split('-').map(y => parseInt(y, 16))).map(([a, b = a]) => [a, b]) }));

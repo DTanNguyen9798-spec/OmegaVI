@@ -1,4 +1,5 @@
 // Nap, rut gia lap va VIP (naprut.js): chi ban DEV. Muc 8 cua dac ta trong docs/tham-khao/viec-do.md
+const { xoaSau } = require('./win.js');
 const test = require('node:test'), assert = require('node:assert'), fs = require('node:fs'), os = require('node:os'), path = require('node:path'), vm = require('node:vm'), crypto = require('node:crypto'), { spawn } = require('node:child_process');
 const { create, setAdmin, blank } = require('../server.js'), { taoDev } = require('../dev.js'), { dongGoi } = require('../dong-goi.js'), NR = require('../naprut.js');
 const ROOT = path.join(__dirname, '..'), MK = 'mat-khau-thu-1', khoa = () => crypto.randomUUID(), doc = f => fs.readFileSync(path.join(ROOT, f), 'utf8').replace(/\r/g, '');
@@ -35,7 +36,7 @@ test('LIVE: không đường API, không trang, không bảng, không bàn riên
   for (const u of ['index.html', 'admin.html']) assert.doesNotMatch((await p.raw(u)).chu, /naprut|nganhang|banvip|giả lập/i, u);
   assert.doesNotMatch((await p.raw('index.html')).h.get('content-security-policy'), /manifest/);
   assert.equal((await p.get('live')).j.ban.length, 5);
-  const ra = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'nr-goi-')), 'goi'); t.after(() => fs.rmSync(path.dirname(ra), { recursive: true, force: true }));
+  const ra = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'nr-goi-')), 'goi'); xoaSau(t, path.dirname(ra));
   dongGoi(ra);
   const ds = fs.readdirSync(ra, { recursive: true }).map(String); assert.deepEqual(ds.filter(f => /naprut|nganhang|banvip|cuahang|vanhanh/.test(f)), []);
   for (const f of ds.filter(f => /\.(js|html|css)$/.test(f))) assert.doesNotMatch(fs.readFileSync(path.join(ra, f), 'utf8'), /naprut|nr_gd|nr_rut|napgia|rutgia|GIA-|longho-vip|api\/nr/, f);
@@ -517,7 +518,7 @@ test('khớp với phần mới: DEV không gửi cảnh báo ra ngoài, Hỗ tr
   await new Promise(x => setTimeout(x, 20)); assert.ok(m.app.q("SELECT 1 FROM canh_bao WHERE khoa LIKE '%cho_duyet%'").get(), 'vẫn báo trong máy'); assert.deepEqual(gui, []);
   for (const ai of [ht, ql]) assert.equal((await ai.post('admin/kp/xu', { id: 1, duyet: true, reason: 'thử nghiệm' })).status, 403);
   const id = (await p.rut(10000)).j.id; await p.huy(id); const s = (await q.get('admin/socai')).j; assert.deepEqual([s.lech, s.dut, s.khongRo], [[], [], []]); assert.ok(s.lyDo.some(x => x.lydo === 'rutgia') && s.lyDo.some(x => x.lydo === 'napgia')); await m.khop(q);
-  const ra = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'nr-tinh-')), 'goi'); t.after(() => fs.rmSync(path.dirname(ra), { recursive: true, force: true })); const { ds } = require('../tools/dong-goi-tinh.js').dongGoi(ra); assert.deepEqual(ds.filter(f => /naprut|nganhang|banvip|cuahang/.test(f)), []);
+  const ra = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'nr-tinh-')), 'goi'); xoaSau(t, path.dirname(ra)); const { ds } = require('../tools/dong-goi-tinh.js').dongGoi(ra); assert.deepEqual(ds.filter(f => /naprut|nganhang|banvip|cuahang/.test(f)), []);
   for (const f of ds.filter(f => /\.(js|html)$/.test(f) && !/goi-anh|^g\/ngu/.test(f))) assert.doesNotMatch(fs.readFileSync(path.join(ra, f), 'utf8'), /naprut|api\/nr|napgia|longho-vip/, f);
 });
 
@@ -528,7 +529,7 @@ test('tài khoản đã xóa rồi bị mở khóa nhầm: nội dung chuyển k
 });
 
 test('máy chủ bị giết giữa lúc nạp, rút, hủy: mở lại không lệch sổ; gửi lại mọi lệnh cùng khóa thì chip vẫn chỉ cộng, trừ một lần', async t => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'nr-chet-')); t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'nr-chet-')); xoaSau(t, dir);
   // Chay o tien trinh rieng de SIGKILL that: khong co buoc dong co so du lieu
   const ma0 = `const { taoDev } = require('./dev.js'), a = taoDev({ live: { mucBan: {} }, dir: process.argv[1], limits: { register: 1e5 } }); a.server.listen(0, '127.0.0.1', () => console.log('CONG ' + a.server.address().port));`;
   const con = spawn(process.execPath, ['-e', ma0, dir], { cwd: ROOT, stdio: ['ignore', 'pipe', 'ignore'] }); t.after(() => con.kill('SIGKILL'));

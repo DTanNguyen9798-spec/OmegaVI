@@ -1,4 +1,5 @@
 // Chuyen LIVE giua "trinh duyet khai vi" va "may chu giu chip" (chuyenvi.js): tong chip khong doi, so cai sach, chet giua chung mo lai khong hoan hai lan
+const { xoaSau, tuGiet, maChet } = require('./win.js');
 const fs = require('node:fs'), os = require('node:os'), path = require('node:path'), http = require('node:http'), crypto = require('node:crypto'), { DatabaseSync } = require('node:sqlite');
 const SV = require('../server.js'), SL = require('../saoluu.js'), CV = require('../chuyenvi.js');
 const ghiNghi = ({ q }, pid, ds) => { for (const x of ds) q("INSERT INTO nghi_van VALUES(?, ?, 'thu', 1, 0, 0, ?, ?)").run(pid, x.ma, x.nd, x.chip); };
@@ -6,7 +7,7 @@ const chuyen = (dir, bat, them) => CV.chuyen({ dir, bat, create: SV.create, open
 
 // Tien trinh con: chuyen roi tu giet (SIGKILL) dung cho. giua: ngay sau dong trang thai, truoc COMMIT; truoc, sau: sat hai ben COMMIT cua giao dich chuyen
 if (process.env.CV_CHET) {
-  const { exec, prepare } = DatabaseSync.prototype, E = process.env, chet = () => { process.kill(process.pid, 'SIGKILL'); for (;;); }; let toi = false;
+  const { exec, prepare } = DatabaseSync.prototype, E = process.env, chet = tuGiet; let toi = false;
   DatabaseSync.prototype.prepare = function (s) { const x = prepare.call(this, s); if (/^INSERT INTO giu_chip/.test(s)) { toi = true; if (E.CV_CHET === 'giua') { x.setReadBigInts(true); x.run(+(E.CV_BAT === '1'), 1); chet(); } } return x; };
   DatabaseSync.prototype.exec = function (s) { if (s !== 'COMMIT' || !toi) return exec.call(this, s); if (E.CV_CHET === 'truoc') chet(); exec.call(this, s); chet(); };
   chuyen(E.CV_DIR, E.CV_BAT === '1').then(() => process.exit(5), e => { console.error(e); process.exit(6); });
@@ -15,7 +16,7 @@ if (process.env.CV_CHET) {
 
 const test = require('node:test'), assert = require('node:assert'), { spawnSync } = require('node:child_process');
 const { NHIEU, CA_TRO, hopLuat: L, theoCa } = require('../choi.js'), J = x => JSON.parse(JSON.stringify(x)), khoa = () => crypto.randomUUID();
-const tam = t => { const d = fs.mkdtempSync(path.join(os.tmpdir(), 'cv-')); t.after(() => fs.rmSync(d, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 })); return d; };
+const tam = t => { const d = fs.mkdtempSync(path.join(os.tmpdir(), 'cv-')); xoaSau(t, d); return d; };
 async function mo(t, dir, giuChip) {
   const app = SV.create({ dir, giuChip, limits: { register: 1e5 }, live: { nhip: { dat: 60000 } } }), nghe = []; await new Promise(r => app.server.listen(0, '127.0.0.1', r)); let dong = false;
   const tat = async () => { if (!dong) { dong = true; nghe.forEach(x => x.destroy()); await app.close(); } }; t.after(tat);
@@ -101,7 +102,7 @@ test('bị giết (SIGKILL) giữa lúc chuyển: dữ liệu còn nguyên chế
     const dir = tam(t); let m = await mo(t, dir, false); const r = await m.goi('', 'POST', 'register', { name: 'nguoi_chet', pass: 'mat-khau-thu-1', w: { ...SV.blank(), chip: 5000 } }), p = { id: r.j.user.id, ck: r.ck };
     if (bat) { const w = m.w(p.id); assert.equal((await m.goi(p.ck, 'PUT', 'save', { uid: p.id, ver: r.j.ver, w: { ...w, chip: 4700, live: { xidach: { bet: 200 }, luoi: caDo({ bet: 100, air: 100, airN: 1 }) } } })).st, 200); await m.tat(); }
     else { await m.tat(); await chuyen(dir, true); m = await mo(t, dir, true); let k; do k = await m.xin(p, 'choi', { ma: khoa(), tro: 'leothap', cuoc: { viec: 'mo', muc: 300, lv: 'de' } }); while (k.st !== 200 || k.j.kq.live.done); assert.equal(m.w(p.id).chip, 4700); await m.tat(); }
-    const { NODE_TEST_CONTEXT: _, ...env } = process.env, k = spawnSync(process.execPath, ['--no-warnings', __filename], { env: { ...env, CV_CHET: cho, CV_DIR: dir, CV_BAT: bat ? '1' : '0' }, encoding: 'utf8' }); assert.equal(k.signal, 'SIGKILL', k.stderr);
+    const { NODE_TEST_CONTEXT: _, ...env } = process.env, k = spawnSync(process.execPath, ['--no-warnings', __filename], { env: { ...env, CV_CHET: cho, CV_DIR: dir, CV_BAT: bat ? '1' : '0' }, encoding: 'utf8' }); assert.equal(maChet(k.pid, k.status, k.signal), 'SIGKILL', k.stderr);
     const xong = cho === 'sau', db = new DatabaseSync(path.join(dir, 'omegavi.db')), w = JSON.parse(db.prepare('SELECT w FROM players').get().w), co = db.prepare("SELECT 1 FROM sqlite_master WHERE name = 'giu_chip'").get() && db.prepare('SELECT bat FROM giu_chip').get().bat; db.close();
     assert.equal(!!co, xong === bat); assert.equal(w.chip, xong ? 5000 : 4700);
     if (!xong) { assert.throws(() => SV.create({ dir, giuChip: bat }), /MAY_CHU_GIU_CHIP/); await chuyen(dir, bat); }

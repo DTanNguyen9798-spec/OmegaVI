@@ -86,8 +86,10 @@ def lon(G,P,w,det=.4,mat_=(0,-1,0),mau=LUA,ran=5,N=30,M=36,nhon=.8,goc_=.55,xoan
     G.them(Vt,o_luoi(M,N,True),c.reshape(-1,3),np.repeat(kim,N),.36,go)
 DO_=[(0,(.02,.0,.001),.2),(.3,(.10,.001,.004),.3),(.62,(.34,.010,.006),.4),(.86,(.72,.09,.012),.6),(1,(1.,.42,.08),.95)]
 CAM_=[(0,(.10,.012,.002),.6),(.3,(.42,.10,.010),.8),(.6,(.86,.36,.05),.95),(1,(1.,.72,.28),1.)]
+DONG=[False]
 def day_lua(p0,d,L,cong=(0,0,0),lech=(0,0,1),song=.12,pha=0.,ph=0.,n=6,vong=1.05):  # diem dieu khien cua mot lon: thang o goc, cong dan, dap dan theo pha
-    t=np.linspace(0,1,n)[:,None]; d=dv(d); return np.asarray(p0,float)+d*L*t+np.asarray(cong,float)*L*t**2+dv(lech)*L*song*np.sin(TAU*(t*vong-pha)+ph)*t**1.1
+    t=np.linspace(0,1,n)[:,None]; d=dv(d); P=np.asarray(p0,float)+d*L*t+np.asarray(cong,float)*L*t**2+dv(lech)*L*song*np.sin(TAU*(t*vong-pha)+ph)*t**1.1
+    return P+V(0,0,1)*L*.06*t**2*np.sin(TAU*(pha-.25*t)) if DONG[0] else P  # nhun tre them khi co chuyen dong
 def ong_(G,P,R,mau,kim=1.,nham=.24,N=12,M=60):  # ong tron tron tru: rau, mong
     Q,L=catmull(np.c_[np.asarray(P,float),R],M); r=np.maximum(Q[:,3],.002); Q=Q[:,:3]; T=dv(np.gradient(Q,axis=0)); a=np.zeros_like(Q); v=dv(np.cross(T[0],(.13,.9,.4)))
     for i in range(M): v=dv(v-T[i]*(v@T[i])); a[i]=v
