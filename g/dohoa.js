@@ -57,6 +57,7 @@
     // Tro tu goi requestAnimationFrame: true thi bo qua khung nay cho dung so khung/giay cua muc dang chon
     nghiKhung(ten, t) { const m = giam(); if (!m) return false; if (t - (luc[ten] ?? -1e9) < 1000 / m.tro - 6) return true; luc[ten] = t; return false; },
     // Nut Do hoa trong thanh thong tin cua moi tro. Tro ve lai #body thi gan lai dung nut do. Bo tro ban ca (lu-tro) co nut rieng
+    dangTrongTro: () => trongTro, // nut Do hoa chi hien o DEV (dev/sanh.js goi batTrongTro)
     batTrongTro() {
       const dlg = document.getElementById('dlg'), than = document.getElementById('body');
       if (trongTro || !window.MutationObserver || !dlg || !than) return;
