@@ -103,16 +103,17 @@ Còn lại cần chủ dự án hoặc máy thật: "Chờ bạn", tiền thật
 - Ngoài hạn, chờ chủ dự án: tiền thật (ý kiến luật sư có chữ ký, tên công ty, số giấy phép CGA); đưa game lên mạng.
 
 ## Chờ bạn
-Trả lời được câu nào thì trả lời; chưa trả lời thì việc khác vẫn chạy.
+Đã trả lời (sáng 26/12), không cần hỏi lại:
+- Tài khoản duyệt: làm theo hướng dẫn trong quản trị, mục Bảo vệ; giữ ở người khác, không tự giữ cả hai.
+- Văn bản luật sư: cần ý kiến có chữ ký, chi tiết theo danh sách đã gửi. Để bạn tự hỏi luật sư.
+- Tên "Mỏ Vàng Chuột Chũi": không đổi.
+- Mức cược Casino Live: đặt riêng từng bàn, chỉnh trong quản trị.
+- Điều kiện cược và trần rút tiền thưởng: có, chỉnh trong quản trị.
+- Ngày sinh: không hỏi; chặn theo nước và bật/tắt hỏi ngày sinh đều làm trong quản trị.
+- Dịch Điều khoản, Riêng tư: có, chỉnh trong quản trị.
+- Đo tải máy nghĩ: cần biểu đồ, đo chuyên nghiệp, nhiều cấp, cảnh báo quản trị và ước tính doanh thu giảm để bạn chọn; không tự quyết.
 
-1. Tạo tài khoản quản trị cho người duyệt (trang quản trị, mục Bảo vệ, "Thêm quản trị").
-2. Gửi văn bản của luật sư về tiền thật trước khi làm thanh toán.
-3. Trò "Mỏ Vàng Chuột Chũi" không còn chuột chũi: muốn đổi tên gì (vd. "Mỏ Vàng")?
-4. Năm bàn Casino Live đang chung một khoảng cược (10 đến 1 tỷ) nên bộ lọc mức cược ở sảnh đang ẩn. Muốn mỗi bàn một mức riêng thì cho biết mức. (26/12: đã chốt đặt riêng, xem mục giao thêm.)
-5. Tiền thưởng có cần điều kiện cược và trần rút không (`docs/thieu-gi-de-van-hanh.md` mục 2.8)? Đụng chip nên chưa tự làm.
-6. Có hỏi ngày sinh và chặn theo nước không (mục 2.5)? Đang chỉ tự khai đủ 18.
-7. Trang Điều khoản và Riêng tư chỉ có tiếng Việt. Có muốn dịch máy văn bản pháp lý không?
-8. Đo tải 26/12: Tiến Lên, Đếm Lá nghẽn ở máy nghĩ nước (khoảng 13-34 nước mỗi giây cả máy chủ 4 nhân; từ 100 người đánh dồn là chờ vài giây, 300 người thì báo bận). Cách rẻ là cho máy thử ít ván hơn lúc đông, nhưng máy yếu đi là người chơi thu về nhiều hơn. Muốn vậy, hay thêm nhân máy chủ?
+Còn lại, chờ bạn lúc làm đến nơi: diễn tập trên dữ liệu thật, điện thoại thật, và mọi việc LIVE.
 
 ## Ghi chú kỹ thuật (không cần trả lời)
 - Công bằng và giới hạn chưa phủ: Casino Live (người chơi chỉ kiểm được hạt của mình nằm trong hạt chung của bàn, không kiểm được hạt người khác là thật, nên chưa loại được việc máy chủ tự thêm hạt để chọn kết quả; muốn loại phải dùng nguồn ngẫu nhiên công khai bên ngoài), ván khách chưa đăng nhập (rút ở trình duyệt, không bị chặn). Hạt bí mật nằm trong cơ sở dữ liệu nên ai mở được tệp đó thì đọc được; muốn giấu cả với quản trị phải tách dịch vụ rút số.
