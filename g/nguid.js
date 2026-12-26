@@ -422,6 +422,9 @@ Xóa đặt|Hapus taruhan
 Xóa|Hapus
 Ra #, #, # con thì ăn #, #, # lần tiền đặt.|#, # atau # yang cocok dibayar #, # atau # kali taruhan.
 Đặt thêm hoặc bấm Lắc|Tambah taruhan atau ketuk Kocok
+Đặt thêm, hết giờ nhà cái tự lắc|Tambah taruhan; bandar mengocok saat waktu habis
+Lắc sau # giây|Kocok dalam # dtk
+Đang lắc|Mengocok
 Đặt thêm hoặc bấm Xóc|Tambah taruhan atau ketuk Kocok
 Bầu|Labu
 Cua|Kepiting
@@ -797,7 +800,6 @@ Thép Xanh|Baja Biru
 Lục Bảo|Zamrud
 Hoàng Kim|Emas Kerajaan
 Hỏa Long|Naga Api
-Trùm|Bos
 Cá lớn|Ikan besar
 Cá vừa|Ikan sedang
 Cá nhỏ|Ikan kecil
@@ -810,16 +812,10 @@ Tỉ lệ bắt #%|Peluang tangkap #%
 Bắt được nhận #|Tangkapan bayar #
 Chạm vào cá để khóa|Ketuk ikan untuk membidik
 Tự bắn đã hết lượt, bấm lại để bắn tiếp|Tembak otomatis selesai, ketuk lagi untuk lanjut
-Vòng nổ chưa có cá, không tốn chip|Tidak ada ikan dalam ledakan, chip tidak terpakai
-Kéo vòng nổ tới đàn cá rồi thả tay|Seret lingkaran ledakan ke ikan lalu lepas
 : đạn đuổi theo đúng con đã chọn, bỏ qua con khác.|: tembakan mengejar ikan pilihan dan melewati yang lain.
 Chạm vào cá để đổi con.|Ketuk ikan lain untuk ganti.
-: bắn liên tục tối đa # viên rồi tắt, mỗi viên vẫn trừ chip như thường.|: menembak sampai # kali lalu berhenti; tiap tembakan tetap memakai chip.
 Tắt khi đổi súng, hết chip hoặc rời trò.|Berhenti saat ganti meriam, chip habis atau keluar.
 : cá đứng yên # giây, miễn phí, hồi # giây.|: ikan diam # detik, gratis, jeda # detik.
-: kéo vòng tròn tới chỗ muốn rồi thả tay.|: seret lingkaran ke tempat yang diinginkan lalu lepas.
-Mỗi con trong vòng tính là một viên, tối đa # con; số chip trừ hiện trên vòng trước khi thả.|Tiap ikan di dalamnya dihitung satu tembakan, sampai # ikan; biaya terlihat di lingkaran sebelum dilepas.
-: gọi thêm một đàn cá, miễn phí, hồi # giây.|: memanggil lebih banyak ikan, gratis, jeda # detik.
 Kỹ năng không đổi tỉ lệ bắt: mỗi viên trúng cá luôn trả về lý thuyết #%.|Jurus tidak mengubah peluang: tiap kena secara teori mengembalikan #%.
 Ba súng còn lại do máy điều khiển, không phải người thật.|Tiga meriam lainnya adalah bot, bukan orang asli.
 Điểm của máy chỉ để xem, không lấy và không cộng chip của bạn.|Poin bot hanya hiasan; tidak mengambil atau menambah chipmu.
@@ -829,18 +825,14 @@ Khóa mục tiêu và kỹ năng|Bidikan dan jurus
 Cẩm nang: danh sách cá, hệ số và kỹ năng|Panduan: daftar ikan, pengali dan jurus
 Hoàn|Pengembalian
 Kéo lưới|Angkat jaring
-Kéo lưới: # viên, bắn #|Diangkat: # tembakan, # terpakai
 Viên|Tembakan
 Lãi lỗ|Jaring
 Chip mỗi viên|Chip per tembakan
 Luật và hệ số|Aturan dan peluang
 Vịnh cá.|Teluk ikan.
-Chạm hoặc giữ để bắn lưới; phím mũi tên xoay súng, phím cách để bắn|Ketuk atau tahan untuk menembak jaring; tombol panah membidik, spasi menembak
 Chạm vào đâu súng bắn về đó, giữ tay để bắn liên tục.|Ketuk untuk menembak ke sana, tahan untuk menembak terus.
-Mỗi viên tốn đúng mức đã chọn.|Tiap tembakan seharga jumlah yang kamu pilih.
 Viên trúng cá có tỉ lệ bắt bằng #% chia cho hệ số của cá; bắt được thì nhận mức đạn nhân hệ số.|Kena menangkap dengan peluang #% dibagi pengali ikan; tangkapan membayar tembakan kali pengali itu.
 Trả về lý thuyết #% trên mỗi viên trúng cá, không phụ thuộc người chơi hay các viên trước.|Pengembalian teoretis #% tiap kena, siapa pun yang main dan apa pun sebelumnya.
-Mỗi viên chỉ tính một con, lưới bung chỉ là hình.|Tiap tembakan hanya dihitung satu ikan; mekarnya jaring hanya gambar.
 Đạn nảy tường, không trúng con nào thì được hoàn chip.|Tembakan memantul di dinding; tembakan yang tidak kena apa-apa dikembalikan.
 Bấm Kéo lưới hoặc đóng trò để ghi mẻ vào lịch sử.|Ketuk Angkat jaring atau tutup permainan untuk mencatat tangkapan.
 Mẻ dở vẫn còn, bắn tiếp hoặc bấm Kéo lưới|Tangkapanmu masih terbuka: terus menembak atau ketuk Angkat jaring
@@ -1298,7 +1290,6 @@ tứ quý @|empat @
 sảnh @|urutan @
 đôi thông @|pasangan berurutan @
 # đôi thông|# pasang berurutan
-vừa nổ hũ ở|meraih jackpot di
 , nhận|, menang
 NỔ HŨ|JACKPOT
 Quảng cáo|Iklan
@@ -1337,29 +1328,18 @@ Thành viên|Anggota
 Bạc|Perak
 Vàng|Emas
 Kim Cương|Berlian
-Lên Đồng|Naik ke Perunggu
-Lên Bạc|Naik ke Perak
-Lên Vàng|Naik ke Emas
-Lên Kim Cương|Naik ke Berlian
-Đội của bạn (# ngày)|Tim Anda (# hari)
 Tầng # (F#)|Lapis # (F#)
 F# hoạt động|F# aktif
 Doanh số nhóm|Omzet grup
-cần # F# hoạt động (còn thiếu #) và doanh số nhóm # (còn thiếu #).|butuh # F# aktif (kurang #) dan omzet grup # (kurang #).
 F# hoạt động là F# cược hợp lệ từ # chip.|F# aktif adalah F# dengan taruhan sah minimal # chip.
-Bạn đang ở cấp cao nhất.|Anda di peringkat tertinggi.
 Cược hợp lệ # ngày|Taruhan sah, # hari
 Chưa có ai nhập mã của bạn.|Belum ada yang memakai kode Anda.
-Các cấp và mức hưởng|Peringkat dan imbalan
 Hệ số|Faktor
 Nhận tới|Menerima sampai
 Quản lý|Pengelolaan
-Trên cược hợp lệ|Dari taruhan sah
-Trên chip nhận từ sự kiện|Dari chip hasil event
 không có|tidak ada
 Thưởng doanh số F# trong tháng|Bonus omzet F# bulanan
 Tối đa # chip mỗi ngày.|Maksimal # chip per hari.
-Chỉ tính bàn do máy chủ rút kết quả (Casino Live).|Hanya menghitung meja yang hasilnya diundi server (Live Casino).
 Sổ hoa hồng|Buku komisi
 Ngày|Tanggal
 Khoản|Pos
@@ -1559,7 +1539,6 @@ Chip chỉ để chơi, không đổi ra tiền, quà hay hàng hóa, không chu
 Cửa hàng chip có thu tiền thật không?|Apakah toko chip menarik uang asli?
 Cửa hàng là bản mô phỏng, không thu tiền và không hỏi số thẻ.|Toko hanya simulasi, tidak menarik biaya dan tidak meminta nomor kartu.
 Tôi quên mật khẩu thì làm sao?|Bagaimana jika lupa kata sandi?
-Hãy liên hệ người quản lý game.|Hubungi pengelola game.
 Ai được chơi?|Siapa boleh bermain?
 Chỉ người từ # tuổi.|Hanya usia # tahun ke atas.
 Tôi muốn hạn chế hoặc dừng chơi?|Saya ingin membatasi atau berhenti bermain
@@ -2449,7 +2428,6 @@ Bạn đã có món này rồi.|Kamu sudah punya barang ini.
 Món này đã phát hết mức.|Barang ini sudah habis dibagikan.
 Bạn còn chip ở bàn Casino Live.|Kamu masih punya chip di meja Casino Live.
 Mang chip về ví rồi xóa.|Pindahkan chip ke dompet, lalu hapus.
-Nhập tên tài khoản.|Masukkan nama akun.
 Tạm ngừng nhận cược để đối chiếu sổ chip.|Taruhan dijeda untuk mencocokkan buku chip.
 Ván đang dở vẫn chơi nốt được.|Ronde yang berjalan tetap bisa diselesaikan.
 Phần thưởng của tài khoản này đang bị khóa.|Hadiah akun ini terkunci.
@@ -2757,7 +2735,7 @@ Số chip còn lại ít hơn khoản nạp nên khoản này không nhận khuy
 Đang có khuyến mãi nạp chưa xong: lúc này rút được nhiều nhất # chip.|Promo deposit belum selesai: saat ini bisa menarik maksimal # chip.
 Phần còn lại rút được khi xong hết điều kiện.|Sisanya bisa ditarik setelah semua syarat terpenuhi.
 Máy này đã đủ # người nhận khuyến mãi.|Sudah ada # orang yang mengambil promo di perangkat ini.
-Máy này đã đủ hai người nhận khuyến mãi, nên không nhận thêm được.|This device already has two people who claimed promotions, so no more can be claimed.
+Máy này đã đủ hai người nhận khuyến mãi, nên không nhận thêm được.|Sudah ada dua orang yang mengambil promo di perangkat ini, jadi tidak bisa mengambil lagi.
 Khuyến mãi này đã được nhận trên máy này hoặc bằng số này.|Promo ini sudah diambil di perangkat ini atau dengan nomor ini.
 Đã xin gửi mã quá nhiều lần.|Terlalu banyak meminta kode.
 Đã thử quá nhiều số điện thoại.|Terlalu banyak nomor telepon yang dicoba.
@@ -2801,4 +2779,29 @@ Chỉ dùng để xét đủ # tuổi, không lưu lại.|Hanya dipakai untuk me
 Nhập ngày sinh của bạn để đăng ký.|Masukkan tanggal lahirmu untuk mendaftar.
 Bạn chưa đủ # tuổi nên chưa đăng ký được.|Usiamu belum # tahun, jadi belum bisa mendaftar.
 Trang chưa phục vụ ở nước của bạn.|Situs ini belum tersedia di negaramu.
+#tr|# juta
+# chip|# chip
+# - # chip|# - # chip
+Ván trước|Ronde terakhir
+Rồng, Hổ nhận lại x#, Hòa x#.|Naga dan Harimau mengembalikan x#, Seri x#.
+Ra #, #, # con thì nhận lại x#, x#, x# tiền đặt.|#, # atau # yang cocok mengembalikan x#, x# atau x# taruhan.
+Ra #, #, # con|#, # atau # yang cocok
+Đặt cược Tài #-#|Taruhan Besar #-#
+Đặt cược Xỉu #-#|Taruhan Kecil #-#
+Kéo lưới: # viên, bắn #, thu # chip.|Diangkat: # tembakan, # terpakai, # chip didapat.
+Bàn này dành riêng.|Meja ini privat.
+Xung EMP|Denyut EMP
+# - #k chip|# - # ribu chip
+# - #tr chip|# - # juta chip
+#k - #k chip|# ribu - # ribu chip
+#k - #tr chip|# ribu - # juta chip
+#k - #tỷ chip|# ribu - # miliar chip
+#tr - #tr chip|# juta - # juta chip
+#tr - #tỷ chip|# juta - # miliar chip
+Lý do|Alasan
+-# USD giả lập|-# USD simulasi
+Cam kết ván tới|Komitmen ronde berikutnya
+Không chép được|Gagal menyalin
+Máy này đã có hai tài khoản bị khóa vì bào khuyến mãi, nên không nhận được khuyến mãi.|Dua akun di perangkat ini dikunci karena penyalahgunaan promo, jadi promo tidak bisa diambil.
+Bản này đang tắt xác minh số điện thoại.|Verifikasi nomor telepon dinonaktifkan di versi ini.
 `);

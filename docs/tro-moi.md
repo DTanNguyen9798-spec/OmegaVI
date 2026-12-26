@@ -13,7 +13,7 @@ Trang có "cả trăm trò" thường đếm nhiều trò quay và bắn cá ch�
 ## Còn thiếu theo nhóm (dân gian/chung)
 | Nhóm | Trò còn thiếu |
 |---|---|
-| Bài lá | Mậu Binh (Xập Xám), Sâm Lốc, Cát Tê, Poker Texas, Solitaire |
+| Bài lá | Cát Tê, Poker Texas, Solitaire |
 | Xúc xắc | Đổ xí ngầu 5 viên, Craps, Cờ Cá Ngựa, Ba Xúc Xắc đoán mặt kiểu khác |
 | Quay hình | Gom cụm, giữ biểu tượng quay lại |
 | Bắn cá | Phòng boss, biển sâu, săn theo nhiệm vụ, đấu điểm |
@@ -47,9 +47,9 @@ Bảng này theo hiểu biết chung; trước khi đặt tên trò mới nên t
 | 3 | **(Xong)** Vườn Trái Ngọt (nổ dây) | Quay hình | Vừa | `g/slot.js` (`SL_TT`, `slTtRound`, `slDrop`) |
 | 4 | **(Xong)** Kho Ngọc Cổ (5x3) | Quay hình | Dễ | `g/slot.js` (`SL_DL`, `slDlRound`) |
 | 5 | **(Xong)** Tiến Lên đếm lá | Bài lá | Dễ | `g/tienlen.js` |
-| 6 | Sâm Lốc | Bài lá | Vừa | `g/tienlen.js` (`tlType`, `tlBeats`, máy chơi) |
+| 6 | **(Xong)** Sâm Lốc | Bài lá | Vừa | `g/tienlen.js` (`tlType`, `tlBeats`, máy chơi) |
 | 7 | **(Xong)** Bài Cào | Bài lá | Dễ | `games.js` (`deck`, `cardSvg`) |
-| 8 | Mậu Binh | Bài lá | Khó | `mini.js` (`pkRank`), bàn 4 người từ `g/phom.js` |
+| 8 | **(Xong)** Mậu Binh | Bài lá | Khó | `mini.js` (`pkRank`), bàn 4 người từ `g/phom.js` |
 | 9 | **(Xong)** Liêng | Bài lá | Khó | `games.js` (`deck`), máy chơi từ `g/phom.js` |
 | 10 | **(Xong)** Vòng Quay May Mắn | Bánh xe | Dễ | `g/ban.js` (`bnWheelSvg`, `bnBind`) |
 | 11 | **(Xong)** Lô Tô | Xổ số | Vừa | `g/so.js` (phần Keno: `knDraw`, lồng cầu) |

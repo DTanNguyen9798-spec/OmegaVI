@@ -24,7 +24,7 @@ Viết ngày 24/12/2026 cho người không phải lập trình viên. **Không 
 | Sửa chip | Chip vô hạn, bảng xếp hạng và hoa hồng thành vô nghĩa | Bộ soi (`soi.js`) ghi dấu hiệu lạ, không chặn. Cảnh báo khi thắng quá 10 triệu một ngày | Lệnh lưu ví và ví khách lúc đăng ký vẫn được tin. Chip giả nạp được sang bàn Live | Đỏ |
 | Gửi lại lệnh cũ | Nhận thưởng hai lần | Mỗi lần lưu có số thứ tự, lệnh cũ bị từ chối. Cược Live và lệnh cộng trừ của quản trị có mã riêng | Không thấy | Xanh |
 | Tài khoản ảo, cày giới thiệu và khuyến mãi | Phát chip cho một người nhiều lần | Tối đa 10 lần đăng ký mỗi địa chỉ mạng trong một giờ, cảnh báo khi quá 8. Captcha 5 số tự vẽ: DEV luôn hỏi; LIVE chỉ hỏi khi một mạng đã tạo 3 tài khoản trong 24 giờ, hoặc cả trang có 30 tài khoản mới trong 10 phút | Đổi mạng là qua, trừ lúc cả trang đang bị dồn dập. Captcha số chỉ chặn bot đơn giản. Số điện thoại chưa xác minh | Vàng |
-| Thông đồng | Hai nick đặt hai cửa đối nhau, lấy hoa hồng gần như không mất gì | Chưa có gì chặn hẳn | Xem "Yêu cầu cho phần khác" | Đỏ trước khi đưa hoa hồng lên LIVE |
+| Thông đồng | Hai nick đặt hai cửa đối nhau, lấy hoa hồng gần như không mất gì | Chưa có gì chặn hẳn. DEV: cảnh báo cặp đối nhau (`datk.js`); người đang có khuyến mãi nạp thì ngừng tính cược và giữ lệnh rút (`chong-bao-khuyen-mai.md`) | Xem "Yêu cầu cho phần khác" | Đỏ trước khi đưa hoa hồng lên LIVE |
 | Dò mật khẩu | Chiếm tài khoản | Sai 5 lần thì khóa 15 phút, giới hạn theo mạng và theo tên. Từ chối mật khẩu quá dễ đoán. Mật khẩu lưu dạng băm | Chưa so với danh sách mật khẩu đã lộ. Người chơi chưa có hai lớp. Mất cả mật khẩu lẫn mã khôi phục thì LIVE chưa có cách lấy lại | Vàng |
 | Chiếm phiên đăng nhập | Dùng tài khoản không cần mật khẩu | Cookie trang web không đọc được, chỉ gửi trong trang mình, chỉ qua HTTPS khi `HTTPS=1`. Đổi mật khẩu thì các máy khác bị đăng xuất. Quản trị bỏ quên 60 phút thì hết phiên | Máy người dùng nhiễm mã độc thì không chặn được | Xanh |
 | XSS (chèn mã vào trang) | Điều khiển trình duyệt người khác | Tên chỉ nhận chữ, số, gạch dưới. Chữ của người dùng được khử trước khi hiện. CSP chỉ cho chạy mã của trang | Hơn 200 chỗ dựng giao diện bằng chuỗi, mới rà bằng mắt chứ chưa có công cụ. Kiểu chữ viết thẳng trong trang vẫn được phép | Vàng |
@@ -91,6 +91,9 @@ Thử lại bất cứ lúc nào: `node --test test/phongthu.test.js` và `node 
   | Đổi gói chip | không | không | không | có |
   | Xem mức phát chip và báo cáo, ước tính | không | có | có | có |
   | Đổi, hủy hẹn mức phát chip | không | không | có | có |
+  | Khuyến mãi nạp, điều kiện cược; mức cược bàn Live; sự kiện lễ, popup và bảng quảng cáo của trang; Điều khoản; chặn nước, ngày sinh | không | không | không | có |
+
+  Các mục ở dòng cuối, Chủ giao thêm được ở **Phân quyền**; riêng đổi mức cược bàn Live chỉ Chủ làm.
 
 - **Người thứ hai duyệt (chỉ DEV):** một quản trị cộng từ 10.000.000 chip trong 24 giờ (điểm quy ra chip, mặc định 1 điểm = 10 chip), **hoặc một người nhận được mọi quản trị cộng tới mức đó trong 24 giờ** (một lệnh hoặc cộng dồn) thì lệnh làm tổng chạm mức đó không được áp dụng mà nằm chờ ở mục **Bảo vệ**. Người khác (Chủ hoặc Quản lý có quyền làm chính lệnh đó) bấm Duyệt thì mới áp dụng; người xin chỉ rút lại được. Chờ quá 24 giờ thì hết hạn. Tính cả: cộng, chuyển số dư, cấp chip cho máy, tạo tài khoản máy, giao chip đơn chờ, tổng chip món đổi thưởng được phát thêm, tổng chip và điểm sự kiện được phát thêm, cộng tay một giao dịch nạp giả lập, duyệt lệnh rút giả lập, tạo thẻ cào giả lập (mọi thẻ cộng chung), sức chứa của bộ mã khuyến mãi. Chưa tính: sửa gói chip, công cụ Dev.
   - **Hệ số điểm:** 10 điểm đổi được 100 chip nên 1 điểm tính là 10 chip khi so với các ngưỡng duyệt; điểm và chip cộng chung một mức. Vậy cộng 1.000.000 điểm là đã cần người thứ hai. Hạn mức 2 triệu của người không phải Chủ vẫn đếm 1 điểm là 1. Đổi hệ số thì mọi lệnh trong 24 giờ qua được tính lại ngay.
@@ -119,7 +122,7 @@ Thử lại bất cứ lúc nào: `node --test test/phongthu.test.js` và `node 
     - Kẻ phá ở **cùng mạng** với bạn (chung wifi, chung địa chỉ 4G) thì cũng dùng chung lối đó và chung giới hạn của mạng, nên vẫn làm bạn phải chờ hoặc bị chặn 15 phút. Cách xử: đổi sang mạng khác bạn từng dùng.
     - **Mạng chưa từng vào** thì chưa có lối riêng: đúng lúc bị tràn vẫn có thể phải chờ. Nên đăng nhập trước một lần ở mỗi nơi hay làm việc.
   - Vẫn hở: kẻ có rất nhiều mạng tràn vào đăng nhập của người chơi thì người chơi vẫn có thể bị báo đông.
-- **Giới hạn người chơi tự đặt (chỉ DEV, trang Ván của tôi):** cược mỗi ván, cược mỗi ngày, **thua mỗi ngày**, thời gian chơi, tự khóa. Siết có hiệu lực ngay, nới hoặc bỏ chờ 7 ngày.
+- **Giới hạn người chơi tự đặt (chỉ DEV, trang Ván của tôi):** cược mỗi ván, cược mỗi ngày, **thua mỗi ngày**, cược và thua theo tuần, tháng, thời gian chơi, tự khóa. Siết có hiệu lực ngay, nới hoặc bỏ chờ 7 ngày.
   - Số thua trong ngày = chip đã đặt − chip các ván trả lại, tính chung mọi trò, bắn cá, Casino Live và bàn VIP. Lệnh đặt nào thua hết mà vượt mức thì bị từ chối, kèm số còn được thua. Chip trong ván đang dở tính như đã thua cho tới khi ván xong. Đang lời thì được thua cả phần lời.
   - Nổ hũ, quà, mã và gói đầu tư không tính là thắng. Ván mở trước nửa đêm thì tiền trả tính cho hôm trước, nên không làm hôm nay được thua thêm.
   - Ván đang dở vẫn chơi nốt; riêng nước phải đặt thêm (theo, tố ở Liêng, nhịp hai) thì vẫn xét giới hạn.

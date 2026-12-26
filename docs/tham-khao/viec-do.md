@@ -9,7 +9,7 @@
 - `dev/gioihan.js`: `choi_van` cũ chưa có cột `hu` thì không trừ nổ hũ (có test, agent Opus review đạt).
 - Còn lại, rủi ro nhỏ có từ trước: `laySo` lấy `lv_cuoc.tra` gồm cả nổ hũ, `live.js` thì không tính; chỉ lệch khi mất `gh_tra` mà đã có ván Live nổ hũ. Nên trừ `hu` khi có cột.
 
-## VIỆC MỚI cho cloud (chủ dự án chốt 26/12): Bầu Cua tự lắc
+## VIỆC MỚI cho cloud (chủ dự án chốt 26/12): Bầu Cua tự lắc (XONG ở DEV, ca ca-2612-1115)
 - Yêu cầu nguyên văn: "bầu cua cho vài giây là lắc đi, đâu cho phép người chơi tự lắc đâu". Máy (nhà cái) lắc theo đồng hồ; bỏ nút Lắc của người chơi.
 - Phiên trên máy CHƯA sửa mã nào. Chỗ cần xem: `games.js` `PLAY.baucua` (nút `#shake`, câu "Đặt thêm hoặc bấm Lắc"), `g/baucua.js` (bọc `PLAY.baucua`), `g/choi.js` `gan('baucua', ['shake'])` (chế độ máy chủ giữ chip), `dev/angian.js`, `dev/thu.js`; test đang bấm `shake`: `dev`, `goilai`, `live-giuchip-chaylai`, `thu`, `vi`.
 - Chủ dự án chưa nói rõ, đề xuất: đếm ngược khoảng 10 giây, hiện số giây, khóa đặt khi đang lắc; hết giờ mà chưa đặt thì không trừ chip; đóng trò thì dừng đồng hồ, không trừ; đồng hồ không được làm chip bị trừ hai lần khi máy chủ đang xử lý. Thêm câu mới thì đủ từ điển. Đụng chip nên agent Opus review.

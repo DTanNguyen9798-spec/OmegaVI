@@ -201,6 +201,13 @@ Chip đã phát và mức phát (chỉ DEV): trang quản trị, mục **Phát c
 - Cộng dồn trong 24 giờ gần nhất từ 10 triệu chip thì cần một quản trị thứ hai (Chủ hoặc Quản lý) duyệt. Tính theo cả người cộng lẫn người nhận, bên nào chạm mức cũng phải duyệt. 1 điểm tính là 10 chip, nên 1 triệu điểm là chạm mức.
 - Cả hệ thống cộng lại từ 50 triệu chip trong 24 giờ thì mọi lệnh cộng kế tiếp cũng cần người thứ hai. Xem đang dùng bao nhiêu, đổi hệ số điểm và ngưỡng này ở mục **Bảo vệ** (chỉ Chủ). Siết thì áp ngay; nới thì cần **một Chủ khác** duyệt, nên đừng siết quá tay khi chỉ có một Chủ.
 
+### Mục quản trị thêm ngày 26/12 (chỉ DEV)
+- **Mức cược Live (DEV):** mức ít nhất mỗi cửa và tối đa mỗi ván của từng bàn Casino Live. Chỉ Chủ đổi; ván đang nhận cược giữ mức cũ. Bản LIVE mọi bàn vẫn nhận 10 đến 1 tỷ.
+- **Sự kiện lễ:** bật bảy ngày lễ, sửa lời, ngày, hình; mặc định tắt. Popup và bảng quảng cáo của trang nằm ở mục **Quảng cáo**. Chỉ để trang trí, không phát chip.
+- **Chặn nước, ngày sinh:** mặc định tắt cả hai. Ngày sinh do người chơi tự khai, không lưu lại. Chặn nước cần proxy báo nước (`CF-IPCountry`) nên chưa có tác dụng khi chạy `node dev.js`.
+- **Điều khoản, Riêng tư:** sửa hai văn bản, đặt ngày hiệu lực.
+- **Nạp, rút, VIP**, thẻ **Khuyến mãi:** tạo khuyến mãi nạp, xem vụ nghi bào (`docs/chong-bao-khuyen-mai.md`). Điều kiện cược và trần rút cũng chỉnh ở trang này.
+
 ## Trợ giúp và cửa hàng chip mô phỏng (chỉ DEV)
 Chạy `node dev.js`. Ở sảnh có hai nút: http://localhost:8130/cuahang.html (không thu tiền, không hỏi số thẻ) và http://localhost:8130/hotro.html. Quản trị: **Hỗ trợ** và **Cửa hàng (mô phỏng)** ở thanh bên. Muốn tập xử lý, vào Hỗ trợ bấm **Nạp 20 phiếu mẫu**. Bản nháp marketing ở `docs/marketing/` (chưa đăng). Bản LIVE không có các mục này.
 
@@ -284,10 +291,10 @@ Mỗi trò có một thư mục ở `assets/generated/<tên trò>/lop`. Mỗi t�
 
 Hình bên trong trò (chip, mặt bàn, biểu tượng) nằm ở `assets/generated/trong/lop`, hình giao diện ở `assets/generated/giaodien/lop`.
 
-Máy yếu hoặc chóng mặt: vào Tính năng, bật **Giảm chuyển động**. Máy nào đã tắt hiệu ứng trong cài đặt hệ thống thì game tự bật sẵn mục này.
+Máy yếu: vào Tính năng, mục **Đồ hoạ** chọn Tự động, Cao, Vừa hoặc Nhẹ (bản Dev có thêm nút **Đồ hoạ** ngay trong từng trò). Chóng mặt: bật **Giảm chuyển động**. Máy nào đã tắt hiệu ứng trong cài đặt hệ thống thì game tự bật sẵn mục này.
 
 ## Ngôn ngữ
-Mặc định là tiếng Việt. Có 18 thứ tiếng: vào Tính năng, mục **Ngôn ngữ** để chọn (hộp hỏi 18 tuổi cũng có chỗ chọn). Các bản dịch là dịch máy, chưa có người bản xứ đọc lại. Thêm chữ mới vào game thì thêm một dòng vào `g/en.js` và cả 16 tệp `g/ngu*.js`; thiếu tệp nào thì `node --test` báo. Trang quản trị chỉ có tiếng Việt.
+Mặc định là tiếng Việt. Có 18 thứ tiếng: vào Tính năng, mục **Ngôn ngữ** để chọn (hộp hỏi 18 tuổi cũng có chỗ chọn). Các bản dịch là dịch máy, chưa có người bản xứ đọc lại. Thêm chữ mới vào game thì thêm một dòng vào `g/en.js` (chữ chỉ bản Dev có thì vào `vanhanh-dich.js`) và cả 16 tệp `g/ngu*.js`; thiếu tệp nào thì `node --test` báo. Trang quản trị chỉ có tiếng Việt.
 
 ## 8. Gặp lỗi
 - **Cổng 8123 đang bận:** đã có một cửa sổ khác đang chạy game, tắt nó đi.

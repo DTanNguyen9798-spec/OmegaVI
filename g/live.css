@@ -339,6 +339,8 @@ dialog.g-live[open] #body{max-width:none;height:100%}
   .lvr .lvb-sb .lvn .lvo{min-height:calc(var(--u)*8.5)}
   .lvr .lvb-sb .lvo-t i{display:inline;margin-left:.35em}
   .lv-sicbo .lv-tin,.lv-xocdia .lv-tin,.lv-roulette .lv-tin{left:80%;bottom:50%;translate:-50% 50%;max-width:38cqw}
+  /* cau ket qua dai hon khung thi xuong dong, khong cat mat so chip thang thua */
+  .lvr:is(.lv-sicbo,.lv-xocdia,.lv-roulette) .lv-tin:is(.kq,.an){height:auto;line-height:1.25;padding-block:3px;white-space:normal;text-wrap:balance}
   /* Hai bang cau da o tren nen bo dai cau nho, nhuong cho cho bai va o cuoc */
   .lvr .lv-dai{display:none}.lvr:not(.dien) .lvdia{--d:min(96cqh,40cqw)}.lvr .lv-gio{width:min(100cqh,clamp(46px,calc(var(--u)*15),120px))}
   .lv-tin{font-size:clamp(13px,calc(var(--u)*2.5),27px)}.lv-baccarat .lv-ma{left:0;top:auto;bottom:0;font-size:max(10px,calc(var(--u)*1.7))}

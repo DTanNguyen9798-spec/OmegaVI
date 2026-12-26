@@ -1,6 +1,8 @@
 // Bon tro choi bang chip. Chip bi tru khi dat, tra lai khi co ket qua.
 // Muc dat: cac chip co san hoac so nguyen tu dat trong [CUOC_MIN, CUOC_MAX] va khong qua so chip dang co
 const STAKES = [10, 50, 100, 500], CUOC_MIN = 10, CUOC_MAX = 1e7;
+// Ban DEV: dev.js ghi data-moi, goi tinh DEV khong co thi tep chi DEV dat window.goiDev. LIVE khong co ca hai. Hoi luc dung, khong hoi luc nap
+const laDev = () => window.goiDev === true || document.documentElement?.dataset?.moi === 'DEV';
 const hopCuoc = n => Number.isSafeInteger(n) && n >= CUOC_MIN && n <= CUOC_MAX;
 let stake = 10;
 try { const m = +localStorage.getItem('omegavi_muc'); if (hopCuoc(m)) stake = m; } catch {}
@@ -11,11 +13,11 @@ const chipsRow = () => `<div class="chips">${STAKES.map(s => `<button data-stake
 // Chuoi nguoi nhap -> so chip; chi nhan chu so (cho phep cham hay cach ngan nghin). Sai thi NaN
 const docMuc = s => /^(\d+|\d{1,3}([. ]\d{3})+)$/.test(String(s).trim()) ? Number(String(s).replace(/[. ]/g, '')) : NaN;
 // Hop nhap so chip (dung chung voi Casino Live). co: so chip dang dung duoc; xong(n) chi nhan so hop le
-function hoiCuoc(dau, co, xong, toiThieu = CUOC_MIN, toiDa = CUOC_MAX) { // toiThieu, toiDa: khoang cuoc cua ban (Live), khong ra ngoai CUOC_MIN..CUOC_MAX
-  const lo = Math.max(CUOC_MIN, toiThieu), d = document.createElement('dialog'), tran = Math.min(CUOC_MAX, toiDa), max = Math.min(co, tran);
+function hoiCuoc(dau, co, xong, toiThieu = CUOC_MIN, toiDa = CUOC_MAX) { // toiThieu, toiDa: khoang cuoc cua ban (Live), khong ra ngoai CUOC_MIN..CUOC_MAX. Rieng ban DEV: ban Live nhan tren CUOC_MAX thi theo muc cua ban
+  const lo = Math.max(CUOC_MIN, toiThieu), d = document.createElement('dialog'), tran = laDev() ? toiDa : Math.min(CUOC_MAX, toiDa), max = Math.min(co, tran);
   if (!d.showModal) return;
   d.className = 'cuoc-hop';
-  d.innerHTML = `<form novalidate><h3>Tự đặt số chip</h3><p>Từ ${fmt(lo)} đến ${fmt(tran)}, đang có <b>${fmt(co)}</b></p><input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="10" aria-label="Số chip muốn đặt" value="${hopCuoc(dau) && dau >= lo ? dau : lo}">
+  d.innerHTML = `<form novalidate><h3>Tự đặt số chip</h3><p>Từ ${fmt(lo)} đến ${fmt(tran)}, đang có <b>${fmt(co)}</b></p><input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="${tran > CUOC_MAX ? 13 : 10}" aria-label="Số chip muốn đặt" value="${(hopCuoc(dau) || (Number.isSafeInteger(dau) && dau <= tran)) && dau >= lo ? dau : lo}">
     <div class="cuoc-nhanh"><button type="button" data-nhanh="nua">½</button><button type="button" data-nhanh="doi">x2</button><button type="button" data-nhanh="het">Tất tay</button></div><p class="cuoc-loi" role="alert"></p>
     <div class="cuoc-nut"><button type="button" data-nhanh="thoi">Đóng</button><button class="cuoc-ok">Đặt mức này</button></div></form>`;
   $('dlg').append(d);
@@ -29,7 +31,7 @@ function hoiCuoc(dau, co, xong, toiThieu = CUOC_MIN, toiDa = CUOC_MAX) { // toiT
   d.querySelector('form').onsubmit = e => {
     e.preventDefault();
     const n = docMuc(o.value);
-    if (!hopCuoc(n) || n > max || n < lo) { loi.textContent = co < lo ? 'Không đủ chip.' : `Nhập số nguyên từ ${fmt(lo)} đến ${fmt(max)}`; return; }
+    if (!Number.isSafeInteger(n) || n > max || n < lo) { loi.textContent = co < lo ? 'Không đủ chip.' : `Nhập số nguyên từ ${fmt(lo)} đến ${fmt(max)}`; return; }
     dong(); xong(n);
   };
   d.showModal(); o.select?.();

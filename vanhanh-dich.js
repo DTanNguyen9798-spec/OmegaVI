@@ -30,7 +30,6 @@ Có yêu cầu đặt lại mật khẩu tài khoản của bạn.|Someone asked
 Xem ngay|Check now
 Bật tiếng|Unmute
 Tắt tiếng|Mute
-Hãy liên hệ người quản lý game.|Please contact the game operator.
 Ai được chơi?|Who may play?
 Chỉ người từ # tuổi.|Only people aged # and over.
 Tôi muốn hạn chế hoặc dừng chơi?|I want to limit or stop playing
@@ -500,7 +499,6 @@ Tuần này: số thua chỉ tính từ ngày #/#/#, các ngày trước máy ch
 Tháng này: số thua chỉ tính từ ngày #/#/#, các ngày trước máy chủ chưa ghi đủ.|This month: losses are only counted from #/#/#; the server has no full record of earlier days.
 Tuần bắt đầu thứ Hai, tháng tính theo lịch, theo giờ máy chủ.|Weeks start on Monday and months follow the calendar, in server time.
 Số thua là chip đã đặt trừ chip các ván trả lại, tính vào ngày mở ván.|Loss is the chips you bet minus the chips rounds paid back, counted on the day the round opened.
-Nhập tên tài khoản.|Enter the account name.
 Tạm ngừng nhận cược để đối chiếu sổ chip.|Betting is paused to reconcile the chip ledger.
 Phần thưởng của tài khoản này đang bị khóa.|Rewards for this account are locked.
 Liên hệ hỗ trợ.|Contact support.
@@ -712,6 +710,18 @@ Chỉ dùng để xét đủ # tuổi, không lưu lại.|Only used to check tha
 Nhập ngày sinh của bạn để đăng ký.|Enter your date of birth to sign up.
 Bạn chưa đủ # tuổi nên chưa đăng ký được.|You are not yet #, so you cannot sign up.
 Trang chưa phục vụ ở nước của bạn.|This site is not yet available in your country.
+# - #k chip|# - #k chips
+# - #tr chip|# - #M chips
+#k - #k chip|#k - #k chips
+#k - #tr chip|#k - #M chips
+#k - #tỷ chip|#k - #B chips
+#tr - #tr chip|#M - #M chips
+#tr - #tỷ chip|#M - #B chips
+-# USD giả lập|-# simulated USD
+Cam kết ván tới|Next round's commitment
+Không chép được|Could not copy
+Máy này đã có hai tài khoản bị khóa vì bào khuyến mãi, nên không nhận được khuyến mãi.|Two accounts on this device have been locked for promotion abuse, so promotions cannot be claimed on it.
+Bản này đang tắt xác minh số điện thoại.|Phone verification is turned off in this version.
 `;
 for (const l of VH_TU.trim().split('\n')) { const i = l.indexOf('|'); if (!enMap.has(l.slice(0, i))) enMap.set(l.slice(0, i), l.slice(i + 1)); } // tep g/ngu<ma>.js co the da nap truoc
 // g/en.js da dich trang truoc khi co cac dong tren: quet lai chu co san (tieng Anh; ngon ngu khac quet sau khi nap xong tep)

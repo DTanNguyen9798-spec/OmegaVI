@@ -47,3 +47,26 @@ test('bố cục: thanh Thử kết quả, nút Đồ hoạ, chip đặt không 
   assert.match(sic, /#dlg\.g-sicbo #body\{grid-template-columns:minmax\(0,1fr\) minmax\(348px,1\.05fr\)\}/, 'Sicbo nằm ngang: ba nút rộng từ 40px');
   assert.doesNotMatch(cs, /g-xocdia \.bc button:has\(\.cs-d\) small:not\(:empty\)\{right:-2px;left:auto;top:-4px\}/, 'Xóc Đĩa: số chip đặt không che tên cửa');
 });
+test('bố cục: Bánh Xe và Sicbo trên điện thoại, câu kết quả bàn Live nằm ngang, thẻ BẢN DEV', () => {
+  const ngang = doc('g/ngang.css'), sic = doc('g/sicbo.css'), live = doc('g/live.css');
+  assert.match(ngang, /@media \(max-height:500px\) and \(orientation:landscape\) and \(min-width:600px\)\{\n#dlg\.g-roulette \.bn-board\{grid-template-columns:repeat\(14,/, 'Bánh Xe 667x375: bàn 14 cột nằm cạnh vòng quay, không rơi xuống dưới màn');
+  assert.match(sic, /\.sbgrid:is\(\.two,\.one\) \.sbdoor:not\(:has\(\.sbdice\)\)\{flex-flow:row wrap/, 'Sicbo 375x667: Ba bất kỳ không chui dưới thanh chip');
+  assert.match(live, /\.lvr:is\(\.lv-sicbo,\.lv-xocdia,\.lv-roulette\) \.lv-tin:is\(\.kq,\.an\)\{height:auto;[^}]*white-space:normal/, 'bàn Live nằm ngang: không cắt mất số chip thắng thua');
+  assert.match(doc('dev/sanh.js'), /@media\(max-width:819px\)\{#devThe\{position:static/, 'màn hẹp: thẻ BẢN DEV không nổi đè nút');
+});
+// vanhanh-sanh.js, khoiphuc-sanh.js chay that tren trang gia: khach khong hoi, dang nhap thi hoi mot lan, tra loi cua nguoi truoc bi bo
+test('sảnh DEV: khách không hỏi hạng VIP hay yêu cầu mật khẩu; đăng nhập thì hiện, đăng xuất thì gỡ', async () => {
+  const goi = [], phan = {}, o = {}, lay = k => o[k] ||= { style: {}, insertAdjacentHTML() {}, after(e) { this.sau = e; } }; let ai = null;
+  const ctx = vm.createContext({ lobby() {}, taiKhoan: { nguoi: () => ai }, document: { getElementById: lay, querySelector: lay, createElement: () => ({ style: {}, remove() { this.go = true; } }) },
+    fetch: u => { goi.push(u); return new Promise(r => { phan[u] = j => r({ ok: true, json: async () => j }); }); } });
+  ctx.window = ctx; for (const f of ['vanhanh-sanh.js', 'khoiphuc-sanh.js']) vm.runInContext(doc(f), ctx);
+  const cho = () => new Promise(r => setTimeout(r, 5)), kp = lay('kpLink'), VIP = '/api/nr/vip', KP = '/api/kp/toi';
+  ctx.lobby(); assert.deepEqual(goi, [], 'khách'); assert.equal(kp.textContent, 'Quên mật khẩu?');
+  ai = { id: 1 }; ctx.lobby(); ctx.lobby(); assert.deepEqual(goi, [VIP, KP]);
+  const cu = { ...phan }; ai = { id: 2 }; ctx.lobby(); assert.equal(goi.length, 4);
+  cu[VIP]({ vip: { ma: 'dong', ten: 'Đồng' } }); cu[KP]({ yeuCau: [1] }); await cho();
+  assert.equal(lay('lv').sau, undefined, 'câu trả lời của người trước'); assert.equal(kp.className, '');
+  phan[VIP]({ vip: { ma: 'vang', ten: 'Vàng' } }); phan[KP]({ yeuCau: [1] }); await cho();
+  assert.equal(lay('lv').sau.textContent, 'Vàng'); assert.ok(lay('.me .ava').style.boxShadow); assert.equal(kp.className, 'go');
+  ai = null; ctx.lobby(); assert.ok(lay('lv').sau.go); assert.equal(lay('.me .ava').style.boxShadow, ''); assert.equal(kp.textContent, 'Quên mật khẩu?'); assert.equal(goi.length, 4);
+});

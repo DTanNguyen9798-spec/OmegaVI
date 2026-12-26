@@ -76,7 +76,16 @@
 #dlg.g-sicbo .table.sbtable{--k:.56}
 #dlg.g-sicbo .sbdoor{min-height:44px;padding:2px}
 #dlg.g-sicbo .sbgrid.two .sbdoor{min-height:52px}
+/* the Chinh: he so va chip nam ngang canh ten cua, de o Ba bat ky khong chui duoi thanh chip */
+#dlg.g-sicbo .sbgrid:is(.two,.one) .sbdoor:not(:has(.sbdice)){flex-flow:row wrap;column-gap:6px;align-content:center;line-height:1.15}
+#dlg.g-sicbo .sbgrid:is(.two,.one) .sbdoor:not(:has(.sbdice)) small:empty{display:none}
+#dlg.g-sicbo .sbgrid+.sbgrid{margin-top:4px}
+/* ban Dev: thanh Thu ket qua chiem them mot hang */
+#dlg.g-sicbo:has(>#devBang:not(:empty)) .table.sbtable{--k:.45}
+#dlg.g-sicbo:has(>#devBang:not(:empty)) .sbgrid.two .sbdoor{min-height:48px}
 }
+/* o Tai, Xiu co so dang dat ca ban (cs-d): chip minh dat nam goc o, khong day so ay xuong dong lam o cao them */
+@media(max-width:699px) and (max-height:720px) and (orientation:portrait),(max-height:500px) and (orientation:landscape){#dlg.g-sicbo .sbdoor:has(.cs-d) small:not(:empty){position:absolute;right:-3px;top:-11px;z-index:2}}
 
 /* ===== Tai Xiu Hai Nhip ===== */
 .g-hainhip .hnbuoc{display:flex;justify-content:center;gap:6px;margin:0 0 6px;padding:0;list-style:none;counter-reset:b}

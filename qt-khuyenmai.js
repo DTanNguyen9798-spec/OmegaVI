@@ -34,6 +34,14 @@ function danhGia(b, t) {
   ];
 }
 const nhomBang = (dau, ds, ten) => bang([dau, 'Lượt', 'Người', 'Chip phát', 'Điểm', 'Lượt quay', 'Cược 7 ngày sau'], ds.map(x => [ten(x), fmt(x.luot), fmt(x.nguoi), fmt(x.chip), fmt(x.point), fmt(x.spin), fmt(x.cuocSau)]), 'Chưa có.');
+// Moi lan may chu dua 50 dong, dong cu hon tinh tu dong cuoi dang co
+function nhatKy(ds, more) {
+  $('nk').innerHTML = `${bang(['Lúc', 'Ai', 'Việc', 'Nội dung'], ds.map(x => [new Date(x.at).toLocaleString('vi-VN'), `${x.vai === 'qt' ? 'Quản trị' : x.vai === 'dl' ? 'Đại lý' : 'Người chơi'} ${esc(x.ai)}`, esc(x.viec) + (x.ma ? ` ${esc(x.ma)}` : ''), `<span style="overflow-wrap:anywhere">${esc(x.nd.slice(0, 300))}</span>`]), 'Chưa có.')}${more ? '<div class="hang"><button id="nkThem">Xem thêm</button></div>' : ''}`;
+  if (more) $('nkThem').onclick = async e => {
+    const nut = e.currentTarget; nut.disabled = true;
+    try { const r = await api('km/nk?truoc=' + ds.at(-1).id); if (nut.isConnected) nhatKy([...ds, ...r.list], r.more); } catch (x) { bao(x.message, true); nut.disabled = false; }
+  };
+}
 async function tai() {
   try {
     const q = new URLSearchParams(Object.entries(loc).filter(([, v]) => v));
@@ -61,7 +69,8 @@ async function tai() {
       <h2>Theo đại lý</h2>${nhomBang('Đại lý', b.theoDaiLy, x => esc(x.ten))}
       <h2>Theo ngày</h2>${nhomBang('Ngày', b.theoNgay, x => x.ngay)}
       <h2>Mã sự kiện chung (mục Sự kiện ở trang quản trị)</h2>${bang(['Sự kiện', 'Mã', 'Lượt đổi', 'Tổng thưởng'], b.suKien.map(x => [esc(x.ten), esc(x.ma), fmt(x.luot), fmt(x.so)]), 'Chưa có.')}
-      <h2>Nhật ký mã (50 việc mới nhất)</h2>${bang(['Lúc', 'Ai', 'Việc', 'Nội dung'], nk.list.map(x => [new Date(x.at).toLocaleString('vi-VN'), `${x.vai === 'qt' ? 'Quản trị' : x.vai === 'dl' ? 'Đại lý' : 'Người chơi'} ${esc(x.ai)}`, esc(x.viec) + (x.ma ? ` ${esc(x.ma)}` : ''), `<span style="overflow-wrap:anywhere">${esc(x.nd.slice(0, 300))}</span>`]), 'Chưa có.')}`;
+      <h2>Nhật ký mã</h2><div id="nk"></div>`;
+    nhatKy(nk.list, nk.more);
     const moi = (id, f) => { for (const x of document.querySelectorAll(`[data-${id}]`)) x.onclick = () => f(x.dataset); };
     moi('sua', x => { sua = d.bo.find(y => y.id === +x.sua); tai(); });
     moi('tao', x => {

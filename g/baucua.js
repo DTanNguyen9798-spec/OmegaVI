@@ -1,13 +1,55 @@
 // Ban Bau Cua: xuc xac nga kham phap lam, dia va bat son mai, ti le ghi trong o, nhan x1 x2 x3, Cuoc lai va Gap doi
 // (hinh: assets/generated/nguon/baucua_xx.py, baucua_xuat.py). Khong dung toi ket qua, so du hay muc tra: hai nut moi chi
-// xep lai cua dat truoc khi lac, chip van chi tru khi bam Lac. Nap sau games.js, truoc g/choi.js.
+// xep lai cua dat truoc khi lac, chip van chi tru luc lac. Ban DEV: nha cai tu lac theo dong ho, LIVE giu nut Lac. Nap sau games.js, truoc g/choi.js.
 {
   const ve = PLAY.baucua, HINH = 'assets/generated/baucua/lop/', tongCuoc = b => Object.values(b).reduce((a, x) => a + x, 0);
   let truoc = {}; // cua dat cua van vua lac
   const LS = 20; // so van giu lai de ve dai lich su va dem
   let daGhi = null; // cuoc cua van da ghi, de ve lai ban khong ghi trung
 
+  // ----- Nha cai tu lac (chi ban DEV, chu du an chot 26/12): dem nguoc GIAY giay, het gio ma da dat thi lac, chua dat thi dem lai -----
+  const GIAY = 10, THEM = 'Đặt thêm hoặc bấm Lắc';
+  let hen = 0, het = 0, luc = 0, daGhiSo = '', mat; // hen: dong ho dang chay; het: moc lac; luc: nhip truoc; mat: mat xuc xac dang ve
+  const trongTro = () => $('dlg').open && $('dlg').classList.contains('g-baucua');
+  const dangLac = () => $('body').inert || $('body').classList.contains('busy') || !!window.choiDangGui?.();
+  const cat = () => { if (tongCuoc(bets)) truoc = { ...bets }; bets = {}; }; // cat cua dat: Cuoc lai van lay lai duoc
+  // Lac ngay (dong ho goi; test va cong cu thu goi thang). Cua dat duoc cat ngay sau khi gui: lenh hong, mang cham hay mo lai tro thi
+  // dong ho khong tu dat lai lan nua, nguoi choi phai tu dat
+  window.bcLac = () => {
+    if (!laDev() || !tongCuoc(bets) || dangLac() || !$('shake')) return false;
+    if (tongCuoc(bets) > w.chip) { cat(); PLAY.baucua(mat, need); return false; }
+    const cua = bets;
+    $('shake').onclick();
+    if (bets === cua) cat();
+    return true;
+  };
+  const dung = () => { clearInterval(hen); hen = 0; cat(); }; // roi tro: khong lac, khong tru; mo lai cung khong tu dat cua cu
+  const veGio = () => {
+    const o = document.querySelector('#body .bcdh'), lac = dangLac(), con = Math.min(GIAY, Math.max(1, Math.ceil((het - performance.now()) / 1000)));
+    const chu = $('body').classList.contains('nan') ? 'Kéo bát để mở' : lac ? 'Đang lắc' : `Lắc sau ${con} giây`;
+    if (!o || (o.dataset.co && chu === daGhiSo)) return;
+    o.dataset.co = 1; daGhiSo = chu; o.firstChild.textContent = chu; o.classList.toggle('gap', !lac && con <= 3);
+  };
+  const nhip = () => {
+    if (!trongTro()) return dung();
+    const t = performance.now(), qua = t - luc; luc = t;
+    // Dang lac, dang nan, cho may chu, the bi an hay may vua ngu day: dem lai tu dau. Dang mo hop khac (tu dat so chip): dung yen
+    if (dangLac() || document.hidden || qua > 3000) het = t + GIAY * 1000;
+    else if (document.querySelector('dialog[open]:not(#dlg)')) het += qua;
+    if (t >= het) { het = t + GIAY * 1000; bcLac(); }
+    veGio();
+  };
+  const batGio = () => {
+    const nut = $('shake'), o = document.createElement('span'), t = tongCuoc(bets);
+    nut.hidden = true; o.className = 'bcdh'; o.setAttribute('role', 'timer'); o.innerHTML = `<b></b><small>${t ? `Đặt ${fmt(t)}` : ''}</small>`;
+    nut.before(o);
+    if (!hen) { luc = performance.now(); het = luc + GIAY * 1000; hen = setInterval(nhip, 200); }
+    onLeave = dung; veGio();
+  };
+
   PLAY.baucua = (res = ['bau', 'cua', 'ca'], msg, out = [], cu = {}) => {
+    mat = res;
+    if (laDev() && msg === THEM) msg = 'Đặt thêm, hết giờ nhà cái tự lắc';
     ve(res, msg, out, cu);
     const acts = document.querySelector('#body .acts');
     if (!acts) return;
@@ -37,8 +79,9 @@
       if (tongCuoc(moi) > w.chip) return PLAY.baucua(res, need);
       bets = moi; PLAY.baucua(res, loi);
     };
-    them('bclai', 'Cược lại', !tongCuoc(truoc), () => dat({ ...truoc }, 'Đặt thêm hoặc bấm Lắc'));
-    them('bcdoi', 'Gấp đôi', !tongCuoc(bets), () => dat(Object.fromEntries(Object.entries(bets).map(([k, v]) => [k, v * 2])), 'Đặt thêm hoặc bấm Lắc'));
+    them('bclai', 'Cược lại', !tongCuoc(truoc), () => dat({ ...truoc }, THEM));
+    them('bcdoi', 'Gấp đôi', !tongCuoc(bets), () => dat(Object.fromEntries(Object.entries(bets).map(([k, v]) => [k, v * 2])), THEM));
+    if (laDev()) batGio();
   };
 
   // Dai cuoi ban (dung chung voi Xoc Dia): o tick Nan bat, ket qua cac van (moi nhat o cuoi), so dem.
@@ -69,11 +112,13 @@
   const moCu = window.reveal;
   window.reveal = (ms, kind, net, bet) => {
     moCu(ms, kind, net, bet);
+    if (hen) nhip();
     // Giam chuyen dong thi ket qua da hien ngay, khong co gi de nan
     if (!w.bcNan || still() || kind !== 'roll bat' || !$('dlg').classList.contains('g-baucua')) return;
     const bat = document.querySelector('#body .batup');
     if (!bat) return;
     clearTimeout(rvT); clearInterval(rvTick);
     nanBat(bat, () => dien.ket?.());
+    if (hen) nhip();
   };
 }

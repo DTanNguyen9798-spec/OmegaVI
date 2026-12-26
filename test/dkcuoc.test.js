@@ -3,6 +3,7 @@ const test = require('node:test'), assert = require('node:assert'), fs = require
 const { xoa } = require('./win.js');
 const { create, setAdmin, blank } = require('../server.js'), { taoDev } = require('../dev.js'), NR = require('../naprut.js'), DK = require('../dkcuoc.js'), { dongGoi } = require('../dong-goi.js');
 const MK = 'mat-khau-thu-1', khoa = () => crypto.randomUUID(), cho = () => new Promise(r => setTimeout(r, 10));
+const toiKhi = async (xet, ten) => { for (const het = Date.now() + 20000; !xet();) { assert.ok(Date.now() < het, 'chờ quá lâu: ' + ten); await cho(); } };
 
 async function mo(t, tuy = {}) {
   const dir = tuy.dir ?? fs.mkdtempSync(path.join(os.tmpdir(), 'dk-')), app = (tuy.tao ?? taoDev)({ dir, limits: { register: 1e5 }, live: { mucBan: {}, nhip: { dat: 400, khoa: 20, xem: 20, dien: 0, gom: 5 } } });
@@ -28,7 +29,7 @@ async function mo(t, tuy = {}) {
   const h = pid => ({ can: 0, da: 0, ...app.q('SELECT can, da FROM nr_dk WHERE pid = ?').get(pid) });
   return { app, dir, nguoi, quan, khach, nguoiCua, h, dong };
 }
-const banSe = async (t, p, m, ban) => { const dung = new AbortController(), sse = await fetch(`${p.o}/api/live/nghe?ban=${ban}`, { headers: { cookie: p.ck() }, signal: dung.signal }); assert.equal(sse.status, 200); sse.body.pipeTo(new WritableStream()).catch(() => {}); t.after(() => dung.abort()); const b = m.app.casino.ban[ban]; for (let i = 0; i < 200 && b.pha !== 'dat'; i++) await cho(); return { b, ngat: () => dung.abort() }; };
+const banSe = async (t, p, m, ban) => { const dung = new AbortController(), sse = await fetch(`${p.o}/api/live/nghe?ban=${ban}`, { headers: { cookie: p.ck() }, signal: dung.signal }); assert.equal(sse.status, 200); sse.body.pipeTo(new WritableStream()).catch(() => {}); t.after(() => dung.abort()); const b = m.app.casino.ban[ban]; await toiKhi(() => b.pha === 'dat', 'mở ván'); return { b, ngat: () => dung.abort() }; };
 
 test('LIVE: không bảng, không trigger, không đường; gói không chứa mã này', async t => {
   const m = await mo(t, { tao: create });
@@ -95,16 +96,20 @@ test('Casino Live: trả xong mới tính, phần thắng thua thật; xóa cư�
   let m = await mo(t); const p = await m.nguoi('ban_live'), q = await m.quan(); await p.nap(); await p.nhan(await q.qua(100000));
   assert.equal((await p.post('live/nap', { uid: p.id, ver: p.ver(), so: 10000 })).status, 200);
   let { b, ngat } = await banSe(t, p, m, 'longho');
-  const dat = cua => p.post('live/dat', { uid: p.id, ma: khoa(), ban: 'longho', van: b.van, cua });
-  assert.equal((await dat({ d: 1000 })).status, 200); // mot cua: thang, thua hay hoa deu co phan chenh, tinh hai lan la lo ngay
-  const van = b.van, cuoc = v => m.app.q("SELECT dat, tra, hoan FROM lv_cuoc WHERE van = ? AND pid = ?").get(v, p.id);
-  for (let i = 0; i < 300 && cuoc(van).tra === null; i++) await cho();
+  // May ban thi lenh co the toi sau luc khoa cuoc (409): lam lai ca nhom lenh o van sau
+  const dat = (van, cua) => p.post('live/dat', { uid: p.id, ma: khoa(), ban: 'longho', van, cua }), cuoc = v => m.app.q("SELECT dat, tra, hoan FROM lv_cuoc WHERE van = ? AND pid = ?").get(v, p.id);
+  const trongVan = async (...lenh) => { for (const het = Date.now() + 20000; Date.now() < het;) { await toiKhi(() => b.pha === 'dat', 'mở ván'); const van = b.van; let r; for (const l of lenh) if ((r = await l(van)).status !== 200) break; if (r.status === 200) return van; assert.equal(r.status, 409, JSON.stringify(r.j)); await toiKhi(() => b.van !== van, 'ván sau'); } assert.fail('không kịp đặt ở ván nào'); };
+  // Phan thang thua cua moi van da tra: thuong chi co mot van, them khi nhom lenh phai lam lai
+  const tong = () => m.app.q("SELECT TOTAL(MIN(dat, ABS(tra - dat))) s FROM lv_cuoc WHERE pid = ? AND tra IS NOT NULL AND hoan = 0").get(p.id).s;
+  const van = await trongVan(v => dat(v, { d: 1000 })); // mot cua: thang, thua hay hoa deu co phan chenh, tinh hai lan la lo ngay
+  await toiKhi(() => cuoc(van).tra !== null, 'trả ván');
   const x = cuoc(van), mong = Math.min(x.dat, Math.abs(x.tra - x.dat)); assert.ok(mong > 0); assert.equal(m.h(p.id).da, mong, 'một ván Live chỉ tính một lần');
-  for (let i = 0; i < 300 && !(b.pha === 'dat' && b.van !== van); i++) await cho();
-  assert.equal((await dat({ d: 500 })).status, 200); assert.equal((await p.post('live/xoa', { uid: p.id, ban: 'longho', van: b.van })).status, 200);
-  assert.equal((await dat({ d: 700 })).status, 200); const do_ = b.van; ngat(); const dir = m.dir; await m.dong();
+  let do_, lan = 0; do { // dung dong ho ban ngay khi van con nhan cuoc (app.close() lam viec khac truoc roi moi dung ban)
+    assert.ok(lan++ < 20, 'không dừng kịp trong ván'); do_ = await trongVan(v => dat(v, { d: 500 }), v => p.post('live/xoa', { uid: p.id, ban: 'longho', van: v }), v => dat(v, { d: 700 }));
+  } while (b.van !== do_ || b.pha !== 'dat');
+  m.app.casino.dong(); const daTra = tong(); ngat(); const dir = m.dir; await m.dong();
   m = await mo(t, { dir }); const c = cuoc(do_);
-  assert.equal(c.hoan, 1); assert.equal(c.tra, 700); assert.equal(m.h(p.id).da, mong, 'ván hoàn không tính');
+  assert.equal(c.hoan, 1); assert.equal(c.tra, 700); assert.equal(m.h(p.id).da, daTra, 'ván hoàn, cược đã xóa không tính');
 });
 
 test('đổi điểm ra chip cũng là thưởng; hệ số theo loại chốt lúc nhận; quản trị cộng mặc định không tính; tắt thì không chặn', async t => {

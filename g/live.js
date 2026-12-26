@@ -200,7 +200,7 @@
         <div class="lv-cau lv-dai" id="lvDai" aria-hidden="true"></div>
         <ul class="lv-ghe" id="lvGhe" data-goc></ul></div>
       <div class="lv-duoi"><button class="lv-vi" id="lvVi" aria-label="Chip ở bàn, bấm để mang thêm hoặc mang về"><img src="${anhDuong(w.deo?.anh)}" alt=""><span data-goc>${esc(nguoi()?.name ?? '')}</span><b id="lvChip">…</b><i>+</i></button>
-        <div class="lv-dock"><button class="lv-cuon" data-cuon="-1" aria-hidden="true" tabindex="-1">‹</button><div class="lv-chip">${CHIPL.map(n => `<button data-lvchip="${n}" style="--k:${{ 10: '#c4183c', 50: '#1768c4', 100: '#0c8a5a', 500: '#6a2fc8', 1000: '#1a1a1f', 5000: '#b87a10' }[n]}" aria-pressed="${n === chipL}">${n >= 1000 ? n / 1000 + 'k' : n}</button>`).join('')}<button data-lvchip="${CHIPL.includes(chipL) ? 0 : chipL}" data-tu style="--k:#8a5a10" aria-pressed="${!CHIPL.includes(chipL)}" aria-label="Tự đặt số chip">${CHIPL.includes(chipL) ? 'Khác' : gonMuc(chipL)}</button></div><button class="lv-cuon" data-cuon="1" aria-hidden="true" tabindex="-1">›</button></div>
+        <div class="lv-dock"><button class="lv-cuon" data-cuon="-1" aria-hidden="true" tabindex="-1">‹</button><div class="lv-chip">${CHIPL.map(n => `<button data-lvchip="${n}" style="--k:${{ 10: '#c4183c', 50: '#1768c4', 100: '#0c8a5a', 500: '#6a2fc8', 1000: '#1a1a1f', 5000: '#b87a10' }[n]}" aria-pressed="${n === chipL}">${n >= 1000 ? n / 1000 + 'k' : n}</button>`).join('')}<button data-lvchip="${CHIPL.includes(chipL) ? 0 : chipL}" data-tu style="--k:#8a5a10" aria-pressed="${!CHIPL.includes(chipL)}" aria-label="Tự đặt số chip">${CHIPL.includes(chipL) ? 'Khác' : gon(chipL)}</button></div><button class="lv-cuon" data-cuon="1" aria-hidden="true" tabindex="-1">›</button></div>
         <div class="lv-nut"><span id="lvTong">Đặt 0</span><button id="lvLai">Đặt lại</button><button id="lvXoa">Xóa</button></div>
         <button class="lv-xem" id="lvXem" aria-expanded="false" aria-controls="lvBang"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21c0-5 4-8 8-8s8 3 8 8z"/><circle cx="4" cy="10" r="2.5"/><circle cx="20" cy="10" r="2.5"/></svg><b id="lvDem" data-goc></b></button></div>
       <div class="lv-ds" id="lvBang" hidden><h3 id="lvN">Đang nối…</h3><ul id="lvDs" data-goc></ul></div>
@@ -215,7 +215,7 @@
       if (x.dataset.tu === undefined) return chon(+x.dataset.lvchip);
       // Tran la so chip o ban; chua mang chip vao thi mo o mang chip
       if (conChip() < CUOC_MIN) { tinNhan('Không đủ chip ở bàn'); return moNap(); }
-      hoiCuoc(chipL, conChip(), n => { x.dataset.lvchip = n; x.textContent = gonMuc(n); chon(n); if (S && (n < S.muc[0] || n > S.muc[1])) apMuc(S.muc); }, S.muc[0], S.muc[1]); // muc vua doi luc hop con mo thi kep lai
+      hoiCuoc(chipL, conChip(), n => { x.dataset.lvchip = n; x.textContent = gon(n); chon(n); if (S && (n < S.muc[0] || n > S.muc[1])) apMuc(S.muc); }, S.muc[0], S.muc[1]); // muc vua doi luc hop con mo thi kep lai
     }; });
     const tabs = document.querySelectorAll('.lvr [data-lvtab]'), chonTab = k => { el('.lvb-sb').dataset.tab = k; tabs.forEach(x => x.setAttribute('aria-selected', x.dataset.lvtab === k)); };
     tabs.forEach(x => { x.onclick = () => chonTab(x.dataset.lvtab); }); if (tabs.length) chonTab('chinh');
@@ -237,7 +237,7 @@
     document.querySelectorAll('.lvr [data-lvchip]').forEach(x => {
       const tu = x.dataset.tu !== undefined, n = +x.dataset.lvchip;
       x.disabled = !tu && !hop(n);
-      if (tu && !san) { x.dataset.lvchip = chipL; x.textContent = gonMuc(chipL); }
+      if (tu && !san) { x.dataset.lvchip = chipL; x.textContent = gon(chipL); }
       else if (tu && n && !hop(n)) { x.dataset.lvchip = 0; x.textContent = 'Khác'; }
       x.setAttribute('aria-pressed', String(tu ? !san : n === chipL));
     });

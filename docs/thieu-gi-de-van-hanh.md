@@ -17,7 +17,7 @@ Tài liệu này so OmegaVI với **một nhà vận hành có giấy phép, thu
 ## Tóm tắt
 1. **Chưa thể nhận tiền thật.** Trên nhánh chính, cả 39 trò chơi đơn ở bản LIVE đều rút kết quả trong trình duyệt của người chơi, và người chơi tự ghi được số chip của mình. Với tiền thật, ai rành máy tính cũng rút sạch quỹ.
 2. **[Xong DEV] Lỗ này đã bịt trên DEV:** mọi trò (nay 45) do máy chủ rút, đường ghi chip đã khóa, có sổ cái. **LIVE vẫn hở** như điểm 1: mã đã có sau cờ `MAY_CHU_GIU_CHIP` nhưng đang tắt.
-3. **Tám mảng gần như chưa có gì** (công cụ tự giới hạn: **[Xong DEV]**)**:** thanh toán, xác minh danh tính (KYC), chống rửa tiền, công cụ tự giới hạn, kiểm định trò chơi, chặn theo nước, báo cáo cho cơ quan cấp phép, điều khoản.
+3. **Tám mảng gần như chưa có gì** (công cụ tự giới hạn, chặn theo nước: **[Xong DEV]**; điều khoản: đã có bản nháp)**:** thanh toán, xác minh danh tính (KYC), chống rửa tiền, công cụ tự giới hạn, kiểm định trò chơi, chặn theo nước, báo cáo cho cơ quan cấp phép, điều khoản.
 4. **Chỗ tiết kiệm lớn nhất là số trò, không phải máy chủ.** Kiểm định được báo khoảng 5.000 đến 25.000 USD mỗi trò [P]. Đem cả 39 trò đi là khoảng 195.000 đến 975.000 USD; đem 5 trò là 25.000 đến 125.000 USD.
 5. **Năm đầu có giấy phép tốn khoảng 130.000 đến 380.000 USD** theo ước tính thô ở mục 3.2, chưa gồm quảng cáo và quỹ trả thưởng. Vì vậy nên làm bản không đổi thưởng trước.
 6. **Hai điều có thể chặn cả kế hoạch, phải hỏi luật sư trước khi chi:** giấy phép Curaçao có vẻ không cho nhận người sống ở Curaçao; và ở Việt Nam, tổ chức đánh bạc trên mạng không phép là tội hình sự.
@@ -56,7 +56,7 @@ Hai bản phải tách hẳn: chip đã phát ở đường A không bao giờ �
 | 2.2 | Kiểm định, tỉ lệ trả | Có tự đo | 1 | Lớn, chờ bên ngoài | Tự làm hồ sơ, thuê kiểm ít trò |
 | 2.3 | Ví và sổ cái | **[Xong DEV]** cho chip | 0 | Vừa | Tự làm |
 | 2.4 | Thanh toán | Chưa (DEV chỉ có giả lập) | 1 | Lớn | Thuê |
-| 2.5 | Danh tính, tuổi, chặn theo nước | Chỉ có nhãn 18+ | 0 và 1 | Vừa | Thuê theo lượt |
+| 2.5 | Danh tính, tuổi, chặn theo nước | Hộp tự khai 18+; **[Xong DEV]** hỏi ngày sinh, chặn theo nước | 0 và 1 | Vừa | Thuê theo lượt |
 | 2.6 | Chống rửa tiền | Chưa | 1 | Lớn | Thuê người phụ trách, tự viết luật cảnh báo |
 | 2.7 | Chơi có trách nhiệm | **[Xong DEV]** phần chính | 0 | Vừa | Tự làm |
 | 2.8 | Chống gian lận | Một phần | 0 và 1 | Vừa | Tự làm |
@@ -65,7 +65,7 @@ Hai bản phải tách hẳn: chip đã phát ở đường A không bao giờ �
 | 2.11 | CRM, giữ chân | Khá | 2 | Vừa | Tự làm trên dữ liệu sẵn có |
 | 2.12 | Hỗ trợ khách | **[Xong DEV]** | 1 | Nhỏ | Mã nguồn mở |
 | 2.13 | Báo cáo cho cơ quan cấp phép | Chưa | 1 | Vừa | Tự làm, sau khi có mẫu |
-| 2.14 | Pháp lý, điều khoản | Mới nghiên cứu | 0 và 1 | Lớn, chờ bên ngoài | Thuê luật sư |
+| 2.14 | Pháp lý, điều khoản | Có bản nháp điều khoản, chưa luật sư duyệt | 0 và 1 | Lớn, chờ bên ngoài | Thuê luật sư |
 
 ### 2.1. Kết quả do máy chủ rút (lỗ lớn nhất)
 **[Xong DEV]** Mọi trò rút ở máy chủ, `PUT /api/save` không đổi được chip, vòng quay và nhiệm vụ do máy chủ tính (`choi.js`, `vi.js`, `test/choi.test.js`, `test/vi.test.js`). `node dev.js angian maychu` ngày 24/12: 152 CHẶN, 0 LỌT. **Còn:** LIVE đã có mã sau cờ `MAY_CHU_GIU_CHIP` (đang tắt), cần diễn tập rồi bật. Phần dưới, kể cả bảng, là lúc viết; cột "Trình duyệt" nay chỉ còn đúng với LIVE và khách chưa đăng nhập.
@@ -116,6 +116,7 @@ Số ngẫu nhiên của ván chơi đã dùng loại mạnh (`rnd()` trong `app
 - **Cách rẻ nhất:** thuê **một** cổng nhận ngành này, một loại tiền, một nước. Không tự giữ số thẻ. Tiền rút trả về đúng nguồn đã nạp. Không dùng tài khoản cá nhân, không khai sai ngành.
 
 ### 2.5. Danh tính, tuổi và chặn theo nước
+- **[Xong]** Hộp hỏi đủ 18 tuổi trước khi vào sảnh (tự khai, không phải kiểm tuổi). **[Xong DEV, 26/12]** Hỏi ngày sinh lúc đăng ký và chặn theo nước ở máy chủ, mặc định tắt (`vungtuoi.js`, `test/vungtuoi.test.js`). Nước lấy từ header `CF-IPCountry` của proxy nên chưa có tác dụng khi chạy thật; VPN qua được. Phần dưới là lúc viết.
 - **Đang có:** nhãn 18+ ở `index.html`, không chặn ai. DEV có captcha và ô số điện thoại chưa xác minh, chỉ nhận số Việt Nam (`dangky.js`).
 - **Thiếu, mức 0:** hỏi ngày sinh, chặn theo nước ở máy chủ, một người một tài khoản.
 - **Thiếu, mức 1:** giấy tờ, ảnh khuôn mặt, địa chỉ, lọc danh sách trừng phạt và người có chức vụ, xét lại định kỳ.
@@ -141,7 +142,7 @@ Số ngẫu nhiên của ván chơi đã dùng loại mạnh (`rnd()` trong `app
 - **[Xong DEV]** Phát hiện nhiều tài khoản và hai người thông đồng, chỉ cảnh báo, Chủ khóa thưởng bằng tay (`datk.js`, `test/datk.test.js`).
 - **Đang có:** công cụ thử ăn gian (`dev/angian.js`), sổ nghi vấn (`soi.js`), chặn nhận quà hai lần, giới hạn đăng ký và dò mã theo IP (`server.js`).
 - **Thiếu:** phát hiện nhiều tài khoản của một người (thiết bị, thẻ, mạng), phát hiện hai người thông đồng, bot chơi hộ, trang xử lý từng ca có người duyệt. Bộ soi không thấy ván "thắng đúng luật" bịa ra; chỉ hết khi xong mục 2.1.
-- **[Xong DEV]** Điều kiện cược cho chip thưởng (mặc định 5 lần) và trần rút tuần, tháng; chỉnh ở trang Nạp, rút quản trị (`dkcuoc.js`, `test/dkcuoc.test.js`). Còn hở: hai tài khoản đặt đối nhau ở bàn Live; điều kiện không tự hết khi thua sạch chip thưởng.
+- **[Xong DEV]** Điều kiện cược cho chip thưởng (mặc định 5 lần) và trần rút tuần, tháng; chỉnh ở trang Nạp, rút quản trị (`dkcuoc.js`, `test/dkcuoc.test.js`). Điều kiện không tự hết khi thua sạch chip thưởng (chủ dự án chốt 26/12). Hai tài khoản đặt đối nhau ở bàn Live: có máy soi cho người đang có khuyến mãi nạp, vẫn còn cách lọt (`chong-bao-khuyen-mai.md`).
 - **Mốc nên theo:** Anh giới hạn điều kiện cược tối đa 10 lần tiền thưởng ([UKGC](https://www.gamblingcommission.gov.uk/news/article/gambling-promotions-to-be-safer-and-simpler)) [G]. Không áp cho Curaçao, nhưng là mức công bằng để học theo.
 - **Cách rẻ nhất:** tự làm theo luật đơn giản. Dịch vụ chống gian lận trả phí để mức 2.
 
@@ -176,6 +177,7 @@ Số ngẫu nhiên của ván chơi đã dùng loại mạnh (`rnd()` trong `app
 - **Cách rẻ nhất:** ghi đủ dữ liệu gốc từ đầu, làm mẫu báo cáo sau khi luật sư đưa mẫu thật.
 
 ### 2.14. Pháp lý và điều khoản
+- **[Xong]** Trang Điều khoản và Riêng tư (`dieukhoan.html`, `riengtu.html`, dịch máy 17 thứ tiếng); DEV sửa được trong quản trị (`vanban-qt.js`). Chưa luật sư duyệt; ở LIVE còn trống tên đơn vị, địa chỉ, liên hệ.
 - **Đang có:** bản nghiên cứu. Chưa có điều khoản, chính sách riêng tư, luật thưởng, trang chơi có trách nhiệm.
 - **Phí Curaçao:** nộp hồ sơ khoảng 4.592 euro, thêm 150 euro mỗi chủ sở hữu; hằng năm khoảng 47.450 euro. Có nguồn nói đã bỏ một phần phí hằng năm, nên phải xem biểu phí bản 2.0 tháng 10/2025 ([CGA](https://portal.gamingcontrolcuracao.org/uploads/publications/MMeV2KOBW5JjIq4rQG9uHzioIV3xbdTL3HVUuJku.pdf), [AGB](https://agbrief.com/news/world/03/11/2025/curacao-gaming-authority-updates-fee-policy-under-new-lok-framework/)) [P].
 - **Công ty:** lập ở Curaçao, có giám đốc cư trú; ít nhất một nhân sự chủ chốt đăng ký tại đảo trong bốn năm đầu, ba người từ năm thứ năm ([Legal500](https://www.legal500.com/guides/chapter/curacao-gambling-law/?export-pdf)) [P].
@@ -241,7 +243,7 @@ Nguồn giá: [Symphony](https://symphony-solutions.com/insights/no-revshare-and
 1. **[Xong DEV, còn LIVE] Khóa chip.** Gộp `may-chu-giu-chip`, sổ cái từng dòng, khóa `PUT /api/save`. Chưa xong thì chưa thêm tính năng mới.
 2. **Hỏi luật sư** Việt Nam và Curaçao, song song với bước 1. Câu trả lời quyết định có bước 6 hay không.
 3. **An toàn nền** (đã có phân vai, hai bước, đổi mật khẩu; sao lưu tự động có mã nhưng đang tắt; chưa có HTTPS, tên miền)**:** phân vai, hai bước, HTTPS, sao lưu tự động và khôi phục thử, báo động, đổi mật khẩu.
-4. **Bảo vệ người chơi** (DEV đã có giới hạn, tự khóa)**:** hỏi tuổi, chặn theo nước, giới hạn, tự loại trừ, điều khoản.
+4. **Bảo vệ người chơi** (DEV đã có giới hạn, tự khóa, hỏi ngày sinh, chặn theo nước)**:** hỏi tuổi, chặn theo nước, giới hạn, tự loại trừ, điều khoản.
 5. **Mở đường A** nhỏ, miễn phí, theo `ke-hoach-van-hanh.md`. Đo xem có người quay lại không.
 6. **Chỉ khi có đủ hai điều kiện ở mục 1:** lập công ty, nộp hồ sơ, kiểm định 5 trò, KYC, chống rửa tiền, thanh toán, thử xâm nhập, rồi mở một nước.
 
@@ -296,7 +298,7 @@ Quy tắc chung: tính năng thưởng phải có trần chi, do máy chủ tín
 **Cảnh báo tỉ lệ trả lệch (ý 14, `dev/caudao.js`, chỉ DEV, 24/12).**
 - **Đo:** dùng số của trang minh bạch (`minhbach.js`): ván thật của người thật trong 28 ngày, tính từ lần đổi tỉ lệ gần nhất. Đo 2 phút sau khi mở máy rồi 3 giờ một lần.
 - **Báo khi:** có từ 2.000 ván quy đổi theo mức cược, lệch quá 5 lần sai số chuẩn và quá 1 điểm phần trăm. Hiện ở mục Cảnh báo của trang quản trị, gồm tên trò, số đo, số ván. Một đợt báo một lần; lệch còn dưới 3 lần sai số chuẩn (hoặc dưới 0,5 điểm) thì hết đợt.
-- **Báo cả hai chiều:** 26 trò. **Chỉ báo khi trả cao hơn mức cao nhất:** Poker Đổi Bài, Cao Thấp, Leo Tháp, Thuyền Vượt Sóng, Diều Gặp Gió, Đảo Kho Báu (người chơi tự quyết) và năm trò bắn cá (phí đổi pháo làm tỉ lệ đo thấp xuống). **Không xét:** Liêng, Xì Dách, Tiến Lên, Đếm Lá, Phỏm, vì không có mức công bố.
+- **Báo cả hai chiều:** 26 trò. **Chỉ báo khi trả cao hơn mức cao nhất:** Poker Đổi Bài, Cao Thấp, Leo Tháp, Thuyền Vượt Sóng, Diều Gặp Gió, Đảo Kho Báu, Sâm Lốc (người chơi tự quyết) và sáu trò bắn cá (phí đổi pháo làm tỉ lệ đo thấp xuống). **Không xét:** Liêng, Mậu Binh, Xì Dách, Tiến Lên, Đếm Lá, Phỏm, vì không có mức công bố.
 - **Báo nhầm (mô phỏng):** 0 lần trong khoảng 5.600 năm-trò. Thử 13 kiểu chơi hay gặp giải lớn, 720 và 7.200 ván mỗi ngày, mức cược từ 10 đến 5.000. Suy ra cả sảnh báo nhầm dưới khoảng 0,02 lần mỗi năm (mức tin 95%). Chỉ dùng sai số của mẫu như bản nháp đầu thì riêng Mỏ Vàng báo nhầm hơn một lần mỗi năm, vì giải lớn chưa ra làm mẫu trông êm hơn thật.
 - **Bắt một trò trả lệch 3 điểm:** mô phỏng cược đều tay, đo từ lúc bắt đầu lệch.
 
@@ -313,8 +315,8 @@ Quy tắc chung: tính năng thưởng phải có trần chi, do máy chủ tín
 
 **Tự ngừng trò trả lệch (ý 14, `dev/caudao.js`, chỉ DEV, 25/12).**
 - **Mặc định tắt.** Chủ bật ở mục "Tự ngừng trò" của trang quản trị. Chỉ Chủ bật, tắt, mở lại trò, đều phải ghi lý do và vào Nhật ký. Tắt công tắc không mở các trò đang ngừng.
-- **Ngừng khi** đủ cả ba: từ 5.000 ván quy đổi theo mức cược; lệch quá 6 lần sai số chuẩn; lệch quá 2 điểm phần trăm. Sai số lấy số lớn hơn giữa sai số của mẫu và độ dao động biết trước của trò chia căn số ván, nên giải lớn chưa ra không làm mẫu trông êm giả. Trò người chơi tự quyết và bắn cá chỉ ngừng khi trả cao; năm trò đối kháng không xét, như phần cảnh báo.
-- **Ngừng oan, tính theo phân phối chuẩn:** một lần xét vượt 6 sai số là khoảng 1 trên 1 tỉ. 26 trò hai chiều và 12 trò một chiều là 64 phép xét, 8 lần đo mỗi ngày, vậy cả sảnh dưới 0,0002 lần mỗi năm (cận trên, coi các lần đo là độc lập).
+- **Ngừng khi** đủ cả ba: từ 5.000 ván quy đổi theo mức cược; lệch quá 6 lần sai số chuẩn; lệch quá 2 điểm phần trăm. Sai số lấy số lớn hơn giữa sai số của mẫu và độ dao động biết trước của trò chia căn số ván, nên giải lớn chưa ra không làm mẫu trông êm giả. Trò người chơi tự quyết và bắn cá chỉ ngừng khi trả cao; sáu trò không có mức công bố thì không xét, như phần cảnh báo.
+- **Ngừng oan, tính theo phân phối chuẩn:** một lần xét vượt 6 sai số là khoảng 1 trên 1 tỉ. 26 trò hai chiều và 13 trò một chiều là 65 phép xét, 8 lần đo mỗi ngày, vậy cả sảnh dưới 0,0002 lần mỗi năm (cận trên, coi các lần đo là độc lập).
 - **Ngừng oan, mô phỏng:** 0 lần trong 3.300 năm-trò (8 trò rút bằng luật thật và 3 kiểu chơi tự quyết; 720 và 7.200 ván mỗi ngày; cửa sổ 28 ngày). Lệch lớn nhất gặp phải là 4,4 sai số. Riêng mô phỏng chỉ đủ nói dưới khoảng 0,04 lần mỗi năm cho cả sảnh (mức tin 95%).
 - **Số ván để ngừng (trường hợp giữa, cược đều tay):** lệch 3 điểm: Tài Xỉu khoảng 40.000, Thả Bi 280.000, Poker Năm Lá 700.000. Lệch 10 điểm: 5.000, 27.000, 70.000. Lệch 30 điểm: 5.000 đến 9.000.
 - **Khi ngừng:** trò hiện là tạm đóng, không mở ván mới. Ván đang dở chơi nốt và trả đủ, kể cả cược thêm trong ván; mẻ cá chỉ còn kéo lưới. Casino Live vẫn nhận cược tới hết giờ đặt của ván đang mở rồi mới nghỉ. Người có quyền đóng mở trò không mở được. Giữ qua lần mở máy.

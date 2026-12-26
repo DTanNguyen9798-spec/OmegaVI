@@ -422,6 +422,9 @@ Xóa đặt|ベット取消
 Xóa|取消
 Ra #, #, # con thì ăn #, #, # lần tiền đặt.|#・#・# 個一致で賭け金の #・#・# 倍。
 Đặt thêm hoặc bấm Lắc|ベットを追加するか「振る」を押してください
+Đặt thêm, hết giờ nhà cái tự lắc|ベットを追加できます。時間になるとディーラーが振ります
+Lắc sau # giây|あと#秒で振ります
+Đang lắc|振っています
 Đặt thêm hoặc bấm Xóc|ベットを追加するか「振る」を押してください
 Bầu|ひょうたん
 Cua|カニ
@@ -797,7 +800,6 @@ Thép Xanh|ブルースチール
 Lục Bảo|エメラルド
 Hoàng Kim|ロイヤルゴールド
 Hỏa Long|ファイアドラゴン
-Trùm|ボス
 Cá lớn|大型魚
 Cá vừa|中型魚
 Cá nhỏ|小型魚
@@ -810,16 +812,10 @@ Tỉ lệ bắt #%|捕獲確率 #%
 Bắt được nhận #|捕獲で # 払い
 Chạm vào cá để khóa|魚をタップしてロック
 Tự bắn đã hết lượt, bấm lại để bắn tiếp|自動射撃が終了しました。もう一度タップで再開
-Vòng nổ chưa có cá, không tốn chip|爆発範囲に魚がいないため、チップは使われていません
-Kéo vòng nổ tới đàn cá rồi thả tay|爆発リングを魚の上へドラッグして離す
 : đạn đuổi theo đúng con đã chọn, bỏ qua con khác.|:弾は選んだ魚を追い、他の魚を通り抜けます。
 Chạm vào cá để đổi con.|別の魚をタップすると切り替えます。
-: bắn liên tục tối đa # viên rồi tắt, mỗi viên vẫn trừ chip như thường.|:最大 # 発撃って停止。1発ごとにチップがかかります。
 Tắt khi đổi súng, hết chip hoặc rời trò.|砲の変更、チップ切れ、退出で停止します。
 : cá đứng yên # giây, miễn phí, hồi # giây.|:魚が # 秒停止。無料、クールダウン # 秒。
-: kéo vòng tròn tới chỗ muốn rồi thả tay.|:リングを好きな場所へドラッグして離します。
-Mỗi con trong vòng tính là một viên, tối đa # con; số chip trừ hiện trên vòng trước khi thả.|範囲内の魚1匹が1発分(最大 # 匹)。費用は離す前にリングに表示されます。
-: gọi thêm một đàn cá, miễn phí, hồi # giây.|:魚を呼び寄せます。無料、クールダウン # 秒。
 Kỹ năng không đổi tỉ lệ bắt: mỗi viên trúng cá luôn trả về lý thuyết #%.|スキルは確率を変えません:命中ごとの理論還元は #% です。
 Ba súng còn lại do máy điều khiển, không phải người thật.|他の3門はボットで、実在の人ではありません。
 Điểm của máy chỉ để xem, không lấy và không cộng chip của bạn.|ボットの点数は演出で、あなたのチップは増減しません。
@@ -829,18 +825,14 @@ Khóa mục tiêu và kỹ năng|ロックとスキル
 Cẩm nang: danh sách cá, hệ số và kỹ năng|ガイド:魚一覧・倍率・スキル
 Hoàn|返金
 Kéo lưới|網を引き上げる
-Kéo lưới: # viên, bắn #|引き上げ:# 発、# 消費
 Viên|発射数
 Lãi lỗ|網
 Chip mỗi viên|1発のチップ
 Luật và hệ số|ルールと確率
 Vịnh cá.|魚の湾。
-Chạm hoặc giữ để bắn lưới; phím mũi tên xoay súng, phím cách để bắn|タップか長押しで網を発射。矢印キーで照準、スペースで発射
 Chạm vào đâu súng bắn về đó, giữ tay để bắn liên tục.|タップした場所へ発射、長押しで連射。
-Mỗi viên tốn đúng mức đã chọn.|1発ごとに選んだ額がかかります。
 Viên trúng cá có tỉ lệ bắt bằng #% chia cho hệ số của cá; bắt được thì nhận mức đạn nhân hệ số.|命中時の捕獲確率は #% を魚の倍率で割った値。捕獲すると1発の額×倍率を支払います。
 Trả về lý thuyết #% trên mỗi viên trúng cá, không phụ thuộc người chơi hay các viên trước.|理論還元率は命中ごとに #%。誰が遊んでも、直前に何があっても同じです。
-Mỗi viên chỉ tính một con, lưới bung chỉ là hình.|1発で数える魚は1匹だけ。網が広がるのは演出です。
 Đạn nảy tường, không trúng con nào thì được hoàn chip.|弾は壁で跳ね返ります。何にも当たらない弾は返金されます。
 Bấm Kéo lưới hoặc đóng trò để ghi mẻ vào lịch sử.|「網を引き上げる」を押すかゲームを閉じると漁獲が記録されます。
 Mẻ dở vẫn còn, bắn tiếp hoặc bấm Kéo lưới|漁獲は未確定です:撃ち続けるか「網を引き上げる」を押してください
@@ -1298,7 +1290,6 @@ tứ quý @|@ の4枚組
 sảnh @|階段 @
 đôi thông @|連続ペア @
 # đôi thông|連続ペア # 組
-vừa nổ hũ ở|さんがジャックポット獲得:
 , nhận|、獲得
 NỔ HŨ|ジャックポット
 Quảng cáo|広告
@@ -1337,29 +1328,18 @@ Thành viên|メンバー
 Bạc|シルバー
 Vàng|ゴールド
 Kim Cương|ダイヤモンド
-Lên Đồng|ブロンズ昇格まで
-Lên Bạc|シルバー昇格まで
-Lên Vàng|ゴールド昇格まで
-Lên Kim Cương|ダイヤモンド昇格まで
-Đội của bạn (# ngày)|あなたのチーム（#日間）
 Tầng # (F#)|第#層（F#）
 F# hoạt động|アクティブF#
 Doanh số nhóm|グループ売上
-cần # F# hoạt động (còn thiếu #) và doanh số nhóm # (còn thiếu #).|#人のアクティブF#（あと#人）とグループ売上#（あと#）が必要です。
 F# hoạt động là F# cược hợp lệ từ # chip.|アクティブF#とは、F#のうち有効ベットが#チップ以上の人です。
-Bạn đang ở cấp cao nhất.|最高ランクです。
 Cược hợp lệ # ngày|#日間の有効ベット
 Chưa có ai nhập mã của bạn.|まだ誰もあなたのコードを使っていません。
-Các cấp và mức hưởng|ランクと特典
 Hệ số|倍率
 Nhận tới|受取階層
 Quản lý|管理
-Trên cược hợp lệ|有効ベットに対して
-Trên chip nhận từ sự kiện|イベント受取チップに対して
 không có|なし
 Thưởng doanh số F# trong tháng|月間F#売上ボーナス
 Tối đa # chip mỗi ngày.|1日最大#チップ。
-Chỉ tính bàn do máy chủ rút kết quả (Casino Live).|サーバーが結果を抽選するテーブルのみ対象です（ライブカジノ）。
 Sổ hoa hồng|コミッション履歴
 Ngày|日付
 Khoản|項目
@@ -1559,7 +1539,6 @@ Chip chỉ để chơi, không đổi ra tiền, quà hay hàng hóa, không chu
 Cửa hàng chip có thu tiền thật không?|チップショップは実際にお金を取りますか？
 Cửa hàng là bản mô phỏng, không thu tiền và không hỏi số thẻ.|ショップはシミュレーションです。料金はかからず、カード番号も聞きません。
 Tôi quên mật khẩu thì làm sao?|パスワードを忘れたら？
-Hãy liên hệ người quản lý game.|ゲーム管理者にご連絡ください。
 Ai được chơi?|誰が遊べますか？
 Chỉ người từ # tuổi.|#歳以上の方のみです。
 Tôi muốn hạn chế hoặc dừng chơi?|プレイを制限またはやめたい
@@ -2449,7 +2428,6 @@ Bạn đã có món này rồi.|このアイテムはすでに持っています
 Món này đã phát hết mức.|このアイテムは配布上限に達しました。
 Bạn còn chip ở bàn Casino Live.|Casino Live のテーブルにチップが残っています。
 Mang chip về ví rồi xóa.|チップをウォレットに戻してから削除してください。
-Nhập tên tài khoản.|アカウント名を入力してください。
 Tạm ngừng nhận cược để đối chiếu sổ chip.|チップ台帳の照合のためベットを一時停止中です。
 Ván đang dở vẫn chơi nốt được.|進行中のゲームは最後まで遊べます。
 Phần thưởng của tài khoản này đang bị khóa.|このアカウントの報酬はロックされています。
@@ -2757,7 +2735,7 @@ Số chip còn lại ít hơn khoản nạp nên khoản này không nhận khuy
 Đang có khuyến mãi nạp chưa xong: lúc này rút được nhiều nhất # chip.|入金プロモーションが未達成です。現在の出金上限は # チップです。
 Phần còn lại rút được khi xong hết điều kiện.|残りはすべての条件達成後に出金できます。
 Máy này đã đủ # người nhận khuyến mãi.|この端末ではすでに # 人がプロモーションを受け取っています。
-Máy này đã đủ hai người nhận khuyến mãi, nên không nhận thêm được.|This device already has two people who claimed promotions, so no more can be claimed.
+Máy này đã đủ hai người nhận khuyến mãi, nên không nhận thêm được.|この端末ではすでに2人がプロモーションを受け取っているため、これ以上受け取れません。
 Khuyến mãi này đã được nhận trên máy này hoặc bằng số này.|このプロモーションは、この端末またはこの番号ですでに受け取り済みです。
 Đã xin gửi mã quá nhiều lần.|コードの請求回数が多すぎます。
 Đã thử quá nhiều số điện thoại.|試した電話番号が多すぎます。
@@ -2801,4 +2779,29 @@ Chỉ dùng để xét đủ # tuổi, không lưu lại.|#歳以上かどうか
 Nhập ngày sinh của bạn để đăng ký.|登録するには生年月日を入力してください。
 Bạn chưa đủ # tuổi nên chưa đăng ký được.|#歳未満のため、登録できません。
 Trang chưa phục vụ ở nước của bạn.|このサイトはお住まいの国ではまだご利用いただけません。
+#tr|#百万
+# chip|# チップ
+# - # chip|# - # チップ
+Ván trước|前のラウンド
+Rồng, Hổ nhận lại x#, Hòa x#.|ドラゴンとタイガーは x#、引き分けは x#。
+Ra #, #, # con thì nhận lại x#, x#, x# tiền đặt.|#・#・# 個一致で賭け金の x#・x#・x# が戻ります。
+Ra #, #, # con|#・#・# 個一致
+Đặt cược Tài #-#|大にベット #-#
+Đặt cược Xỉu #-#|小にベット #-#
+Kéo lưới: # viên, bắn #, thu # chip.|引き上げ：# 発、# 消費、# チップ獲得。
+Bàn này dành riêng.|このテーブルは専用です。
+Xung EMP|EMPパルス
+# - #k chip|# - #千 チップ
+# - #tr chip|# - #百万 チップ
+#k - #k chip|#千 - #千 チップ
+#k - #tr chip|#千 - #百万 チップ
+#k - #tỷ chip|#千 - #0億 チップ
+#tr - #tr chip|#百万 - #百万 チップ
+#tr - #tỷ chip|#百万 - #0億 チップ
+Lý do|理由
+-# USD giả lập|模擬米ドル-#
+Cam kết ván tới|次の回のコミットメント
+Không chép được|コピーできませんでした
+Máy này đã có hai tài khoản bị khóa vì bào khuyến mãi, nên không nhận được khuyến mãi.|この端末では2つのアカウントがプロモーションの不正利用でロックされているため、プロモーションを受け取れません。
+Bản này đang tắt xác minh số điện thoại.|このバージョンでは電話番号認証が無効です。
 `);

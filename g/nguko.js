@@ -422,6 +422,9 @@ Xóa đặt|베팅 지우기
 Xóa|지우기
 Ra #, #, # con thì ăn #, #, # lần tiền đặt.|#, #, # 개 일치 시 베팅액의 #, #, # 배 지급.
 Đặt thêm hoặc bấm Lắc|베팅을 추가하거나 '흔들기'를 누르세요
+Đặt thêm, hết giờ nhà cái tự lắc|베팅을 추가하세요. 시간이 끝나면 딜러가 흔듭니다
+Lắc sau # giây|#초 후 흔들기
+Đang lắc|흔드는 중
 Đặt thêm hoặc bấm Xóc|베팅을 추가하거나 '흔들기'를 누르세요
 Bầu|호리병
 Cua|게
@@ -797,7 +800,6 @@ Thép Xanh|푸른 강철
 Lục Bảo|에메랄드
 Hoàng Kim|로열 골드
 Hỏa Long|화룡
-Trùm|보스
 Cá lớn|큰 물고기
 Cá vừa|중간 물고기
 Cá nhỏ|작은 물고기
@@ -810,16 +812,10 @@ Tỉ lệ bắt #%|포획 확률 #%
 Bắt được nhận #|포획 시 # 지급
 Chạm vào cá để khóa|물고기를 눌러 조준
 Tự bắn đã hết lượt, bấm lại để bắn tiếp|자동 발사가 끝났습니다. 다시 누르면 계속
-Vòng nổ chưa có cá, không tốn chip|폭발 범위에 물고기가 없어 칩을 쓰지 않았습니다
-Kéo vòng nổ tới đàn cá rồi thả tay|폭발 고리를 물고기 위로 끌어다 놓으세요
 : đạn đuổi theo đúng con đã chọn, bỏ qua con khác.|: 선택한 물고기를 쫓고 다른 물고기는 지나칩니다.
 Chạm vào cá để đổi con.|다른 물고기를 누르면 바뀝니다.
-: bắn liên tục tối đa # viên rồi tắt, mỗi viên vẫn trừ chip như thường.|: 최대 # 발 쏘고 멈추며, 발마다 칩이 듭니다.
 Tắt khi đổi súng, hết chip hoặc rời trò.|포를 바꾸거나 칩이 떨어지거나 나가면 멈춥니다.
 : cá đứng yên # giây, miễn phí, hồi # giây.|: 물고기가 # 초 멈춤, 무료, 대기 # 초.
-: kéo vòng tròn tới chỗ muốn rồi thả tay.|: 고리를 원하는 곳에 끌어다 놓으세요.
-Mỗi con trong vòng tính là một viên, tối đa # con; số chip trừ hiện trên vòng trước khi thả.|안의 물고기 한 마리가 한 발이며 최대 # 마리입니다. 비용은 놓기 전에 고리에 표시됩니다.
-: gọi thêm một đàn cá, miễn phí, hồi # giây.|: 물고기를 더 부릅니다. 무료, 대기 # 초.
 Kỹ năng không đổi tỉ lệ bắt: mỗi viên trúng cá luôn trả về lý thuyết #%.|기술은 확률을 바꾸지 않습니다: 명중마다 이론 환급률은 #%입니다.
 Ba súng còn lại do máy điều khiển, không phải người thật.|나머지 세 포는 실제 사람이 아닌 봇입니다.
 Điểm của máy chỉ để xem, không lấy và không cộng chip của bạn.|봇 점수는 보여주기용이며 내 칩을 가져가거나 더하지 않습니다.
@@ -829,18 +825,14 @@ Khóa mục tiêu và kỹ năng|조준과 기술
 Cẩm nang: danh sách cá, hệ số và kỹ năng|안내: 물고기 목록, 배수, 기술
 Hoàn|환불
 Kéo lưới|그물 걷기
-Kéo lưới: # viên, bắn #|걷음: # 발, # 사용
 Viên|발사 수
 Lãi lỗ|그물
 Chip mỗi viên|발당 칩
 Luật và hệ số|규칙과 확률
 Vịnh cá.|물고기 만.
-Chạm hoặc giữ để bắn lưới; phím mũi tên xoay súng, phím cách để bắn|누르거나 길게 눌러 그물을 쏩니다. 화살표 키로 조준, 스페이스로 발사
 Chạm vào đâu súng bắn về đó, giữ tay để bắn liên tục.|눌러서 그곳으로 쏘고, 길게 누르면 연사합니다.
-Mỗi viên tốn đúng mức đã chọn.|발마다 고른 금액이 듭니다.
 Viên trúng cá có tỉ lệ bắt bằng #% chia cho hệ số của cá; bắt được thì nhận mức đạn nhân hệ số.|명중 시 포획 확률은 #%를 물고기 배수로 나눈 값이며, 잡으면 발 금액 × 배수를 지급합니다.
 Trả về lý thuyết #% trên mỗi viên trúng cá, không phụ thuộc người chơi hay các viên trước.|이론 환급률은 명중당 #%이며, 누가 하든 이전에 무슨 일이 있었든 같습니다.
-Mỗi viên chỉ tính một con, lưới bung chỉ là hình.|한 발은 물고기 한 마리만 셉니다. 그물이 퍼지는 것은 그림일 뿐입니다.
 Đạn nảy tường, không trúng con nào thì được hoàn chip.|탄은 벽에 튕기며, 아무것도 맞히지 못하면 환불됩니다.
 Bấm Kéo lưới hoặc đóng trò để ghi mẻ vào lịch sử.|'그물 걷기'를 누르거나 게임을 닫으면 어획이 기록됩니다.
 Mẻ dở vẫn còn, bắn tiếp hoặc bấm Kéo lưới|어획이 아직 열려 있습니다: 계속 쏘거나 '그물 걷기'를 누르세요
@@ -1298,7 +1290,6 @@ tứ quý @|@ 포카드
 sảnh @|스트레이트 @
 đôi thông @|연속 페어 @
 # đôi thông|연속 페어 # 쌍
-vừa nổ hũ ở|님 잭팟 당첨:
 , nhận|, 획득
 NỔ HŨ|잭팟
 Quảng cáo|광고
@@ -1337,29 +1328,18 @@ Thành viên|회원
 Bạc|실버
 Vàng|골드
 Kim Cương|다이아몬드
-Lên Đồng|브론즈까지
-Lên Bạc|실버까지
-Lên Vàng|골드까지
-Lên Kim Cương|다이아몬드까지
-Đội của bạn (# ngày)|내 팀(#일)
 Tầng # (F#)|#단계(F#)
 F# hoạt động|활동 F#
 Doanh số nhóm|그룹 실적
-cần # F# hoạt động (còn thiếu #) và doanh số nhóm # (còn thiếu #).|#명의 활동 F#(#명 부족)과 그룹 실적 #(# 부족)이 필요합니다.
 F# hoạt động là F# cược hợp lệ từ # chip.|활동 F#란 F# 중 유효 베팅이 #칩 이상인 사람입니다.
-Bạn đang ở cấp cao nhất.|최고 등급입니다.
 Cược hợp lệ # ngày|#일간 유효 베팅
 Chưa có ai nhập mã của bạn.|아직 내 코드를 사용한 사람이 없습니다.
-Các cấp và mức hưởng|등급과 혜택
 Hệ số|배수
 Nhận tới|수령 단계
 Quản lý|관리
-Trên cược hợp lệ|유효 베팅 기준
-Trên chip nhận từ sự kiện|이벤트로 받은 칩 기준
 không có|없음
 Thưởng doanh số F# trong tháng|월간 F# 실적 보너스
 Tối đa # chip mỗi ngày.|하루 최대 #칩.
-Chỉ tính bàn do máy chủ rút kết quả (Casino Live).|서버가 결과를 추첨하는 테이블만 인정됩니다(라이브 카지노).
 Sổ hoa hồng|수수료 내역
 Ngày|날짜
 Khoản|항목
@@ -1559,7 +1539,6 @@ Chip chỉ để chơi, không đổi ra tiền, quà hay hàng hóa, không chu
 Cửa hàng chip có thu tiền thật không?|칩 상점은 실제 돈을 받나요?
 Cửa hàng là bản mô phỏng, không thu tiền và không hỏi số thẻ.|상점은 모의이며 요금이 없고 카드 번호를 묻지 않습니다.
 Tôi quên mật khẩu thì làm sao?|비밀번호를 잊으면 어떻게 하나요?
-Hãy liên hệ người quản lý game.|게임 운영자에게 문의하세요.
 Ai được chơi?|누가 할 수 있나요?
 Chỉ người từ # tuổi.|#세 이상만 가능합니다.
 Tôi muốn hạn chế hoặc dừng chơi?|게임을 제한하거나 그만하고 싶어요
@@ -2449,7 +2428,6 @@ Bạn đã có món này rồi.|이미 보유한 아이템입니다.
 Món này đã phát hết mức.|이 아이템은 모두 소진되었습니다.
 Bạn còn chip ở bàn Casino Live.|Casino Live 테이블에 칩이 남아 있습니다.
 Mang chip về ví rồi xóa.|칩을 지갑으로 옮긴 뒤 삭제하세요.
-Nhập tên tài khoản.|계정 이름을 입력하세요.
 Tạm ngừng nhận cược để đối chiếu sổ chip.|칩 장부 대조를 위해 베팅을 잠시 중단합니다.
 Ván đang dở vẫn chơi nốt được.|진행 중인 게임은 마칠 수 있습니다.
 Phần thưởng của tài khoản này đang bị khóa.|이 계정의 보상이 잠겨 있습니다.
@@ -2757,7 +2735,7 @@ Số chip còn lại ít hơn khoản nạp nên khoản này không nhận khuy
 Đang có khuyến mãi nạp chưa xong: lúc này rút được nhiều nhất # chip.|충전 프로모션이 끝나지 않아 지금은 최대 # 칩까지 출금할 수 있습니다.
 Phần còn lại rút được khi xong hết điều kiện.|나머지는 모든 조건을 완료하면 출금할 수 있습니다.
 Máy này đã đủ # người nhận khuyến mãi.|이 기기에서 이미 #명이 프로모션을 받았습니다.
-Máy này đã đủ hai người nhận khuyến mãi, nên không nhận thêm được.|This device already has two people who claimed promotions, so no more can be claimed.
+Máy này đã đủ hai người nhận khuyến mãi, nên không nhận thêm được.|이 기기에서 이미 두 명이 프로모션을 받아 더 받을 수 없습니다.
 Khuyến mãi này đã được nhận trên máy này hoặc bằng số này.|이 프로모션은 이 기기 또는 이 번호로 이미 받았습니다.
 Đã xin gửi mã quá nhiều lần.|코드를 너무 많이 요청했습니다.
 Đã thử quá nhiều số điện thoại.|너무 많은 전화번호를 시도했습니다.
@@ -2801,4 +2779,29 @@ Chỉ dùng để xét đủ # tuổi, không lưu lại.|만 #세 이상인지 
 Nhập ngày sinh của bạn để đăng ký.|가입하려면 생년월일을 입력하세요.
 Bạn chưa đủ # tuổi nên chưa đăng ký được.|만 #세 미만이므로 가입할 수 없습니다.
 Trang chưa phục vụ ở nước của bạn.|이 사이트는 아직 거주 국가에서 이용할 수 없습니다.
+#tr|#백만
+# chip|# 칩
+# - # chip|# - # 칩
+Ván trước|지난 판
+Rồng, Hổ nhận lại x#, Hòa x#.|용과 호랑이는 x#, 무승부는 x#.
+Ra #, #, # con thì nhận lại x#, x#, x# tiền đặt.|#, #, # 개 일치 시 베팅액의 x#, x#, x#를 돌려받습니다.
+Ra #, #, # con|#, #, # 개 일치
+Đặt cược Tài #-#|대에 베팅 #-#
+Đặt cược Xỉu #-#|소에 베팅 #-#
+Kéo lưới: # viên, bắn #, thu # chip.|걷음: # 발, # 사용, # 칩 획득.
+Bàn này dành riêng.|이 테이블은 전용입니다.
+Xung EMP|EMP 파동
+# - #k chip|# - #천 칩
+# - #tr chip|# - #백만 칩
+#k - #k chip|#천 - #천 칩
+#k - #tr chip|#천 - #백만 칩
+#k - #tỷ chip|#천 - #0억 칩
+#tr - #tr chip|#백만 - #백만 칩
+#tr - #tỷ chip|#백만 - #0억 칩
+Lý do|사유
+-# USD giả lập|-#모의 USD
+Cam kết ván tới|다음 판의 커밋 값
+Không chép được|복사하지 못했습니다
+Máy này đã có hai tài khoản bị khóa vì bào khuyến mãi, nên không nhận được khuyến mãi.|이 기기에서 두 계정이 프로모션 악용으로 잠겨 프로모션을 받을 수 없습니다.
+Bản này đang tắt xác minh số điện thoại.|이 버전에서는 전화번호 인증이 꺼져 있습니다.
 `);

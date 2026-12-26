@@ -422,6 +422,9 @@ Xóa đặt|امسح الرهانات
 Xóa|امسح
 Ra #, #, # con thì ăn #, #, # lần tiền đặt.|تطابق # أو # أو # يدفع # أو # أو # أضعاف رهانك.
 Đặt thêm hoặc bấm Lắc|أضف رهاناً أو اضغط "رجّ"
+Đặt thêm, hết giờ nhà cái tự lắc|أضف رهاناً، وعند انتهاء الوقت يرجّ الموزّع
+Lắc sau # giây|الرجّ بعد # ث
+Đang lắc|جارٍ الرجّ
 Đặt thêm hoặc bấm Xóc|أضف رهاناً أو اضغط "رجّ"
 Bầu|قرعة
 Cua|سلطعون
@@ -797,7 +800,6 @@ Thép Xanh|الفولاذ الأزرق
 Lục Bảo|الزمرد
 Hoàng Kim|الذهب الملكي
 Hỏa Long|تنين النار
-Trùm|الزعيم
 Cá lớn|سمكة كبيرة
 Cá vừa|سمكة متوسطة
 Cá nhỏ|سمكة صغيرة
@@ -810,16 +812,10 @@ Tỉ lệ bắt #%|احتمال الصيد #%
 Bắt được nhận #|الصيد يدفع #
 Chạm vào cá để khóa|اضغط سمكة لتثبيت الهدف
 Tự bắn đã hết lượt, bấm lại để bắn tiếp|انتهى الإطلاق التلقائي، اضغط مرة أخرى للمتابعة
-Vòng nổ chưa có cá, không tốn chip|لا سمك في مدى الانفجار، لم تُصرف رقائق
-Kéo vòng nổ tới đàn cá rồi thả tay|اسحب دائرة الانفجار فوق السمك ثم أفلت
 : đạn đuổi theo đúng con đã chọn, bỏ qua con khác.|: تطارد الرصاصات السمكة المختارة وتمر عبر غيرها.
 Chạm vào cá để đổi con.|اضغط سمكة أخرى للتغيير.
-: bắn liên tục tối đa # viên rồi tắt, mỗi viên vẫn trừ chip như thường.|: يطلق حتى # طلقة ثم يتوقف؛ وكل طلقة تكلف رقائق.
 Tắt khi đổi súng, hết chip hoặc rời trò.|يتوقف عند تغيير المدفع أو نفاد الرقائق أو الخروج.
 : cá đứng yên # giây, miễn phí, hồi # giây.|: يتوقف السمك # ثوانٍ، مجاناً، ومهلة إعادة # ثانية.
-: kéo vòng tròn tới chỗ muốn rồi thả tay.|: اسحب الدائرة إلى المكان المطلوب ثم أفلت.
-Mỗi con trong vòng tính là một viên, tối đa # con; số chip trừ hiện trên vòng trước khi thả.|كل سمكة داخلها تُعدّ طلقة، بحد أقصى # سمكة؛ وتظهر التكلفة على الدائرة قبل الإفلات.
-: gọi thêm một đàn cá, miễn phí, hồi # giây.|: يستدعي مزيداً من السمك، مجاناً، ومهلة إعادة # ثانية.
 Kỹ năng không đổi tỉ lệ bắt: mỗi viên trúng cá luôn trả về lý thuyết #%.|المهارات لا تغيّر الاحتمالات: كل إصابة تعيد نظرياً #%.
 Ba súng còn lại do máy điều khiển, không phải người thật.|المدافع الثلاثة الأخرى روبوتات وليست أشخاصاً حقيقيين.
 Điểm của máy chỉ để xem, không lấy và không cộng chip của bạn.|نقاط الروبوتات للعرض فقط؛ لا تخصم رقائقك ولا تضيف إليها.
@@ -829,18 +825,14 @@ Khóa mục tiêu và kỹ năng|تثبيت الهدف والمهارات
 Cẩm nang: danh sách cá, hệ số và kỹ năng|الدليل: قائمة السمك والمضاعفات والمهارات
 Hoàn|استرداد
 Kéo lưới|اسحب الشبكة
-Kéo lưới: # viên, bắn #|سُحب: # طلقة، صُرف #
 Viên|الطلقات
 Lãi lỗ|الشبكة
 Chip mỗi viên|رقائق لكل طلقة
 Luật và hệ số|القواعد والاحتمالات
 Vịnh cá.|خليج السمك.
-Chạm hoặc giữ để bắn lưới; phím mũi tên xoay súng, phím cách để bắn|اضغط أو استمر بالضغط لإطلاق الشبكة؛ الأسهم للتصويب والمسافة للإطلاق
 Chạm vào đâu súng bắn về đó, giữ tay để bắn liên tục.|اضغط للإطلاق على ذلك الموضع، واستمر بالضغط للإطلاق المتواصل.
-Mỗi viên tốn đúng mức đã chọn.|ثمن كل طلقة هو المبلغ الذي تختاره.
 Viên trúng cá có tỉ lệ bắt bằng #% chia cho hệ số của cá; bắt được thì nhận mức đạn nhân hệ số.|عند الإصابة يكون احتمال الصيد #% مقسوماً على مضاعف السمكة؛ وعند الصيد تحصل على الطلقة × ذلك المضاعف.
 Trả về lý thuyết #% trên mỗi viên trúng cá, không phụ thuộc người chơi hay các viên trước.|العائد النظري #% لكل إصابة، أياً كان اللاعب ومهما حدث من قبل.
-Mỗi viên chỉ tính một con, lưới bung chỉ là hình.|كل طلقة تحتسب سمكة واحدة؛ وانتشار الشبكة مجرد رسم.
 Đạn nảy tường, không trúng con nào thì được hoàn chip.|ترتد الطلقات عن الجدران؛ والطلقة التي لا تصيب شيئاً تُعاد رقائقها.
 Bấm Kéo lưới hoặc đóng trò để ghi mẻ vào lịch sử.|اضغط "اسحب الشبكة" أو أغلق اللعبة لتسجيل صيدك.
 Mẻ dở vẫn còn, bắn tiếp hoặc bấm Kéo lưới|صيدك لم يُحسم بعد: واصل الإطلاق أو اضغط "اسحب الشبكة"
@@ -1298,7 +1290,6 @@ tứ quý @|رباعي @
 sảnh @|تسلسل @
 đôi thông @|أزواج متتالية @
 # đôi thông|# أزواج متتالية
-vừa nổ hũ ở|ربح الجائزة الكبرى في
 , nhận|، وحصل على
 NỔ HŨ|الجائزة الكبرى
 Quảng cáo|إعلان
@@ -1337,29 +1328,18 @@ Thành viên|عضو
 Bạc|فضي
 Vàng|ذهبي
 Kim Cương|ماسي
-Lên Đồng|للترقية إلى البرونزي
-Lên Bạc|للترقية إلى الفضي
-Lên Vàng|للترقية إلى الذهبي
-Lên Kim Cương|للترقية إلى الماسي
-Đội của bạn (# ngày)|فريقك (# يوماً)
 Tầng # (F#)|المستوى # (F#)
 F# hoạt động|F# النشطون
 Doanh số nhóm|حجم المجموعة
-cần # F# hoạt động (còn thiếu #) và doanh số nhóm # (còn thiếu #).|تحتاج إلى # من F# النشطين (ينقصك #) وحجم مجموعة # (ينقصك #).
 F# hoạt động là F# cược hợp lệ từ # chip.|F# النشط هو F# بلغت رهاناته الصحيحة # رقاقة على الأقل.
-Bạn đang ở cấp cao nhất.|أنت في أعلى رتبة.
 Cược hợp lệ # ngày|الرهانات الصحيحة، # يوماً
 Chưa có ai nhập mã của bạn.|لم يستخدم أحد رمزك بعد.
-Các cấp và mức hưởng|الرتب والمكافآت
 Hệ số|المعامل
 Nhận tới|يربح حتى
 Quản lý|الإدارة
-Trên cược hợp lệ|على الرهانات الصحيحة
-Trên chip nhận từ sự kiện|على رقائق الفعاليات
 không có|لا شيء
 Thưởng doanh số F# trong tháng|مكافأة حجم F# الشهرية
 Tối đa # chip mỗi ngày.|بحد أقصى # رقاقة يومياً.
-Chỉ tính bàn do máy chủ rút kết quả (Casino Live).|تُحتسب فقط الطاولات التي يسحب الخادم نتيجتها (الكازينو المباشر).
 Sổ hoa hồng|سجل العمولات
 Ngày|التاريخ
 Khoản|البند
@@ -1559,7 +1539,6 @@ Chip chỉ để chơi, không đổi ra tiền, quà hay hàng hóa, không chu
 Cửa hàng chip có thu tiền thật không?|هل يأخذ متجر الرقائق مالًا حقيقيًا؟
 Cửa hàng là bản mô phỏng, không thu tiền và không hỏi số thẻ.|المتجر محاكاة. لا يحصّل شيئًا ولا يطلب رقم بطاقة.
 Tôi quên mật khẩu thì làm sao?|ماذا لو نسيت كلمة المرور؟
-Hãy liên hệ người quản lý game.|يرجى التواصل مع مشرف اللعبة.
 Ai được chơi?|من يمكنه اللعب؟
 Chỉ người từ # tuổi.|من بلغ # عامًا فأكثر فقط.
 Tôi muốn hạn chế hoặc dừng chơi?|أريد تقييد اللعب أو التوقف
@@ -2449,7 +2428,6 @@ Bạn đã có món này rồi.|لديك هذا العنصر بالفعل.
 Món này đã phát hết mức.|نفدت كمية هذا العنصر.
 Bạn còn chip ở bàn Casino Live.|لا تزال لديك رقائق على طاولة Casino Live.
 Mang chip về ví rồi xóa.|أعد الرقائق إلى محفظتك ثم احذف.
-Nhập tên tài khoản.|أدخل اسم الحساب.
 Tạm ngừng nhận cược để đối chiếu sổ chip.|الرهان متوقف مؤقتًا لمطابقة سجل الرقائق.
 Ván đang dở vẫn chơi nốt được.|يمكنك إنهاء الجولة الجارية.
 Phần thưởng của tài khoản này đang bị khóa.|مكافآت هذا الحساب مقفلة.
@@ -2757,7 +2735,7 @@ Số chip còn lại ít hơn khoản nạp nên khoản này không nhận khuy
 Đang có khuyến mãi nạp chưa xong: lúc này rút được nhiều nhất # chip.|يوجد عرض إيداع غير مكتمل: يمكنك الآن سحب # رقاقة كحد أقصى.
 Phần còn lại rút được khi xong hết điều kiện.|يمكن سحب الباقي عند استيفاء كل الشروط.
 Máy này đã đủ # người nhận khuyến mãi.|حصل # أشخاص بالفعل على عروض من هذا الجهاز.
-Máy này đã đủ hai người nhận khuyến mãi, nên không nhận thêm được.|This device already has two people who claimed promotions, so no more can be claimed.
+Máy này đã đủ hai người nhận khuyến mãi, nên không nhận thêm được.|حصل شخصان بالفعل على عروض من هذا الجهاز، لذا لا يمكن الحصول على المزيد.
 Khuyến mãi này đã được nhận trên máy này hoặc bằng số này.|تم الحصول على هذا العرض من قبل على هذا الجهاز أو بهذا الرقم.
 Đã xin gửi mã quá nhiều lần.|طُلبت رموز كثيرة جدًا.
 Đã thử quá nhiều số điện thoại.|جُرّبت أرقام هواتف كثيرة جدًا.
@@ -2801,4 +2779,29 @@ Chỉ dùng để xét đủ # tuổi, không lưu lại.|يُستخدم فقط 
 Nhập ngày sinh của bạn để đăng ký.|أدخل تاريخ ميلادك للتسجيل.
 Bạn chưa đủ # tuổi nên chưa đăng ký được.|لم تبلغ # سنة بعد، لذا لا يمكنك التسجيل.
 Trang chưa phục vụ ở nước của bạn.|هذا الموقع غير متاح في بلدك حتى الآن.
+#tr|# مليون
+# chip|# رقاقة
+# - # chip|# - # رقاقة
+Ván trước|الجولة السابقة
+Rồng, Hổ nhận lại x#, Hòa x#.|التنين والنمر يعيدان x#، والتعادل x#.
+Ra #, #, # con thì nhận lại x#, x#, x# tiền đặt.|تطابق # أو # أو # يعيد x# أو x# أو x# من رهانك.
+Ra #, #, # con|تطابق # أو # أو #
+Đặt cược Tài #-#|راهن على كبير #-#
+Đặt cược Xỉu #-#|راهن على صغير #-#
+Kéo lưới: # viên, bắn #, thu # chip.|سُحب: # طلقة، صُرف #، وعاد # رقاقة.
+Bàn này dành riêng.|هذه الطاولة خاصة.
+Xung EMP|نبضة EMP
+# - #k chip|# - # ألف رقاقة
+# - #tr chip|# - # مليون رقاقة
+#k - #k chip|# ألف - # ألف رقاقة
+#k - #tr chip|# ألف - # مليون رقاقة
+#k - #tỷ chip|# ألف - # مليار رقاقة
+#tr - #tr chip|# مليون - # مليون رقاقة
+#tr - #tỷ chip|# مليون - # مليار رقاقة
+Lý do|السبب
+-# USD giả lập|-# دولار وهمي
+Cam kết ván tới|التزام الجولة القادمة
+Không chép được|تعذّر النسخ
+Máy này đã có hai tài khoản bị khóa vì bào khuyến mãi, nên không nhận được khuyến mãi.|قُفل حسابان على هذا الجهاز بسبب إساءة استخدام العروض، لذا لا يمكن الحصول على العروض منه.
+Bản này đang tắt xác minh số điện thoại.|التحقق من رقم الهاتف متوقف في هذه النسخة.
 `);

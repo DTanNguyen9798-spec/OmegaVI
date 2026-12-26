@@ -24,7 +24,7 @@ Lệnh khác của `server.js`: `--vai-tro <tên> <chu|quanly|ketoan|hotro>`, `-
 - Xem đủ lệnh: `node dev.js --help`.
 - `node tools/dong-goi-tinh.js [thư-mục]`: đóng gói bản Dev tĩnh (không có máy chủ, chỉ để xem thử), mặc định ra `dist/tinh-dev`.
 
-Chỉ bản Dev có (ví khóa và sổ cái thì bản thật đã có mã, nhưng chỉ chạy khi bật `MAY_CHU_GIU_CHIP`, đang tắt): "Ván của tôi" ở `/toi` (biên lai, tự kiểm kết quả, giới hạn chơi); yêu cầu hỗ trợ khi mất cả mã khôi phục; giới thiệu, đại lý, đầu tư mô phỏng; cửa hàng chip mô phỏng và trợ giúp; nạp, rút giả lập và bàn VIP; phát hiện nhiều tài khoản; cấp máy 5 bậc (Tiến Lên, Đếm Lá, Sâm Lốc, Phỏm, Liêng); phát chip; bảng minh bạch tỉ lệ trả (`/minhbach.html`) và cảnh báo khi tỉ lệ đo được lệch. Cách dùng: `HUONG-DAN.md`.
+Chỉ bản Dev có (ví khóa và sổ cái thì bản thật đã có mã, nhưng chỉ chạy khi bật `MAY_CHU_GIU_CHIP`, đang tắt): "Ván của tôi" ở `/toi` (biên lai, tự kiểm kết quả, giới hạn chơi); yêu cầu hỗ trợ khi mất cả mã khôi phục; giới thiệu, đại lý, đầu tư mô phỏng; cửa hàng chip mô phỏng và trợ giúp; nạp, rút giả lập và bàn VIP; khuyến mãi nạp, điều kiện cược, trần rút; mức cược riêng từng bàn Casino Live; sự kiện lễ và popup quảng cáo của trang; chặn theo nước và hỏi ngày sinh; sửa Điều khoản, Riêng tư; nút Đồ hoạ trong từng trò; phát hiện nhiều tài khoản; cấp máy 5 bậc (Tiến Lên, Đếm Lá, Sâm Lốc, Phỏm, Liêng); phát chip; bảng minh bạch tỉ lệ trả (`/minhbach.html`) và cảnh báo khi tỉ lệ đo được lệch. Cách dùng: `HUONG-DAN.md`.
 
 ## Trò chơi
 45 trò, khai trong `config.js`:
@@ -73,8 +73,9 @@ Năm bàn chung (Rồng Hổ, Baccarat, Roulette, Sicbo, Xóc Đĩa) ở đầu 
 - `phanquyen.js`, `admin-pt.js`: vai trò và quyền từng mục; `nhatloi.js`: gom lỗi trang trên máy người chơi.
 - `tep-live.js` (danh sách tệp bản thật được phát), `dong-goi.js` (đóng gói).
 - `socai.js`, `vi.js`: sổ cái và ví khóa (đang dùng ở Dev).
-- `gioithieu*`, `daily*`, `dautu*`, `khuyenmai*`, `cuahang*`, `hotro*`, `naprut*`, `nganhang*`, `banvip*`, `vanhanh*`, `khoiphuc*`, `datk.js`, `phat-*`, `baocao-dev.js`: tính năng chỉ có ở Dev.
+- `gioithieu*`, `daily*`, `dautu*`, `khuyenmai*`, `cuahang*`, `hotro*`, `naprut*`, `nganhang*`, `banvip*`, `vanhanh*`, `khoiphuc*`, `datk.js`, `phat-*`, `baocao-dev*.js`, `baocao-kytinh.js`, `khuyennap.js`, `dkcuoc.js`, `doicua.js`, `xacminhkm.js`, `guima.js`, `lehoi*`, `vungtuoi*`, `vanban-qt.js`, `minhbach*`, `marketing.js`, các trang `qt-*`: tính năng chỉ có ở Dev.
 - `dev.js`, `dev/`: công cụ Dev. `choi.js`, `g/choi.js`, `maynghi.js`, `vi.js`, `socai.js`, `congbang.js`, `congbang-tinh.js`, `tinhlai.js` (máy chủ rút ván, giữ chip, cam kết băm), `chuyenvi.js` (chuyển dữ liệu khi bật, tắt): bản Dev dùng, bản thật chỉ dùng khi bật `MAY_CHU_GIU_CHIP` (`chuyenvi.js` chỉ bản thật). `captcha.js`, `makhoiphuc.js` (captcha đăng ký, mã khôi phục): cả hai bản dùng. `dangky.js`, `khoiphuc.js`: phần riêng của Dev.
+- `g/en.js` (tiếng Anh), `g/ngu*.js` (16 thứ tiếng), `g/vb*.js` (Điều khoản, Riêng tư đã dịch), `vanhanh-dich.js` (chữ chỉ bản Dev có).
 - `test/`: kiểm thử (`node --test`). `tai/`: đo tải. `node tai/do-soi.js` đo bộ soi gian lận bắt được bao nhiêu.
 
 ## Giới hạn hiện tại

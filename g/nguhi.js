@@ -422,6 +422,9 @@ Xóa đặt|दाँव हटाएँ
 Xóa|हटाएँ
 Ra #, #, # con thì ăn #, #, # lần tiền đặt.|#, # या # मिलान पर दाँव का #, # या # गुना।
 Đặt thêm hoặc bấm Lắc|दाँव जोड़ें या "हिलाएँ" दबाएँ
+Đặt thêm, hết giờ nhà cái tự lắc|दाँव जोड़ें, समय खत्म होते ही डीलर हिलाएगा
+Lắc sau # giây|# सेकंड में हिलेगा
+Đang lắc|हिला रहे हैं
 Đặt thêm hoặc bấm Xóc|दाँव जोड़ें या "हिलाएँ" दबाएँ
 Bầu|लौकी
 Cua|केकड़ा
@@ -797,7 +800,6 @@ Thép Xanh|नीला इस्पात
 Lục Bảo|पन्ना
 Hoàng Kim|शाही सोना
 Hỏa Long|अग्नि ड्रैगन
-Trùm|बॉस
 Cá lớn|बड़ी मछली
 Cá vừa|मध्यम मछली
 Cá nhỏ|छोटी मछली
@@ -810,16 +812,10 @@ Tỉ lệ bắt #%|पकड़ने की संभावना #%
 Bắt được nhận #|पकड़ने पर #
 Chạm vào cá để khóa|निशाना लॉक करने के लिए मछली छुएँ
 Tự bắn đã hết lượt, bấm lại để bắn tiếp|ऑटो फ़ायर ख़त्म, जारी रखने के लिए फिर छुएँ
-Vòng nổ chưa có cá, không tốn chip|धमाके में कोई मछली नहीं, चिप ख़र्च नहीं हुई
-Kéo vòng nổ tới đàn cá rồi thả tay|धमाके का घेरा मछलियों पर खींचकर छोड़ें
 : đạn đuổi theo đúng con đã chọn, bỏ qua con khác.|: गोलियाँ चुनी हुई मछली का पीछा करती हैं और बाकी के पार निकलती हैं।
 Chạm vào cá để đổi con.|बदलने के लिए दूसरी मछली छुएँ।
-: bắn liên tục tối đa # viên rồi tắt, mỗi viên vẫn trừ chip như thường.|: अधिकतम # गोलियाँ चलाकर रुकता है; हर गोली पर चिप लगती है।
 Tắt khi đổi súng, hết chip hoặc rời trò.|तोप बदलने, चिप ख़त्म होने या बाहर जाने पर रुकता है।
 : cá đứng yên # giây, miễn phí, hồi # giây.|: मछलियाँ # सेकंड रुकती हैं, मुफ़्त, # सेकंड कूलडाउन।
-: kéo vòng tròn tới chỗ muốn rồi thả tay.|: घेरा जहाँ चाहें खींचें, फिर छोड़ें।
-Mỗi con trong vòng tính là một viên, tối đa # con; số chip trừ hiện trên vòng trước khi thả.|अंदर की हर मछली एक गोली गिनी जाती है, अधिकतम # मछलियाँ; छोड़ने से पहले घेरे पर लागत दिखती है।
-: gọi thêm một đàn cá, miễn phí, hồi # giây.|: और मछलियाँ बुलाता है, मुफ़्त, # सेकंड कूलडाउन।
 Kỹ năng không đổi tỉ lệ bắt: mỗi viên trúng cá luôn trả về lý thuyết #%.|कौशल संभावना नहीं बदलते: हर निशाना सैद्धांतिक रूप से #% लौटाता है।
 Ba súng còn lại do máy điều khiển, không phải người thật.|बाकी तीन तोपें बॉट हैं, असली लोग नहीं।
 Điểm của máy chỉ để xem, không lấy và không cộng chip của bạn.|बॉट के अंक सिर्फ़ दिखावे के हैं; वे आपकी चिप न घटाते हैं न बढ़ाते हैं।
@@ -829,18 +825,14 @@ Khóa mục tiêu và kỹ năng|निशाना लॉक और कौश�
 Cẩm nang: danh sách cá, hệ số và kỹ năng|गाइड: मछली सूची, गुणक और कौशल
 Hoàn|रिफ़ंड
 Kéo lưới|जाल खींचें
-Kéo lưới: # viên, bắn #|खींचा: # गोलियाँ, # ख़र्च
 Viên|गोलियाँ
 Lãi lỗ|जाल
 Chip mỗi viên|प्रति गोली चिप
 Luật và hệ số|नियम और संभावनाएँ
 Vịnh cá.|मछली खाड़ी।
-Chạm hoặc giữ để bắn lưới; phím mũi tên xoay súng, phím cách để bắn|जाल दागने के लिए छुएँ या दबाए रखें; तीर कुंजियाँ निशाना लगाती हैं, स्पेस दागता है
 Chạm vào đâu súng bắn về đó, giữ tay để bắn liên tục.|वहाँ दागने के लिए छुएँ, लगातार के लिए दबाए रखें।
-Mỗi viên tốn đúng mức đã chọn.|हर गोली की कीमत आपकी चुनी रकम है।
 Viên trúng cá có tỉ lệ bắt bằng #% chia cho hệ số của cá; bắt được thì nhận mức đạn nhân hệ số.|निशाना लगने पर पकड़ने की संभावना #% भाग मछली का गुणक है; पकड़ने पर गोली × गुणक मिलता है।
 Trả về lý thuyết #% trên mỗi viên trúng cá, không phụ thuộc người chơi hay các viên trước.|सैद्धांतिक वापसी प्रति निशाना #% है, चाहे कोई भी खेले और पहले कुछ भी हुआ हो।
-Mỗi viên chỉ tính một con, lưới bung chỉ là hình.|हर गोली एक ही मछली गिनती है; जाल का फैलना सिर्फ़ चित्र है।
 Đạn nảy tường, không trúng con nào thì được hoàn chip.|गोलियाँ दीवारों से टकराकर लौटती हैं; कुछ न लगने वाली गोली की चिप लौटती है।
 Bấm Kéo lưới hoặc đóng trò để ghi mẻ vào lịch sử.|पकड़ दर्ज करने के लिए "जाल खींचें" दबाएँ या खेल बंद करें।
 Mẻ dở vẫn còn, bắn tiếp hoặc bấm Kéo lưới|आपकी पकड़ अभी खुली है: दागते रहें या "जाल खींचें" दबाएँ
@@ -1298,7 +1290,6 @@ tứ quý @|@ की चौकड़ी
 sảnh @|कड़ी @
 đôi thông @|लगातार जोड़े @
 # đôi thông|# लगातार जोड़े
-vừa nổ hũ ở|ने जैकपॉट जीता
 , nhận|, जीते
 NỔ HŨ|जैकपॉट
 Quảng cáo|विज्ञापन
@@ -1337,29 +1328,18 @@ Thành viên|सदस्य
 Bạc|रजत
 Vàng|स्वर्ण
 Kim Cương|हीरा
-Lên Đồng|कांस्य तक पहुँचने के लिए
-Lên Bạc|रजत तक पहुँचने के लिए
-Lên Vàng|स्वर्ण तक पहुँचने के लिए
-Lên Kim Cương|हीरा तक पहुँचने के लिए
-Đội của bạn (# ngày)|आपकी टीम (# दिन)
 Tầng # (F#)|स्तर # (F#)
 F# hoạt động|सक्रिय F#
 Doanh số nhóm|समूह कारोबार
-cần # F# hoạt động (còn thiếu #) và doanh số nhóm # (còn thiếu #).|# सक्रिय F# चाहिए (# और) और समूह कारोबार # (# और)।
 F# hoạt động là F# cược hợp lệ từ # chip.|सक्रिय F# वह F# है जिसके वैध दाँव कम से कम # चिप हों।
-Bạn đang ở cấp cao nhất.|आप सबसे ऊँचे दर्जे पर हैं।
 Cược hợp lệ # ngày|वैध दाँव, # दिन
 Chưa có ai nhập mã của bạn.|अभी तक किसी ने आपका कोड नहीं डाला।
-Các cấp và mức hưởng|दर्जे और लाभ
 Hệ số|गुणांक
 Nhận tới|कहाँ तक मिलता है
 Quản lý|प्रबंधन
-Trên cược hợp lệ|वैध दाँव पर
-Trên chip nhận từ sự kiện|इवेंट से मिली चिप पर
 không có|कोई नहीं
 Thưởng doanh số F# trong tháng|मासिक F# कारोबार बोनस
 Tối đa # chip mỗi ngày.|रोज़ अधिकतम # चिप।
-Chỉ tính bàn do máy chủ rút kết quả (Casino Live).|केवल वे मेज़ें गिनी जाती हैं जिनका नतीजा सर्वर निकालता है (लाइव कसीनो)।
 Sổ hoa hồng|कमीशन बही
 Ngày|तारीख़
 Khoản|मद
@@ -1559,7 +1539,6 @@ Chip chỉ để chơi, không đổi ra tiền, quà hay hàng hóa, không chu
 Cửa hàng chip có thu tiền thật không?|क्या चिप दुकान असली पैसा लेती है?
 Cửa hàng là bản mô phỏng, không thu tiền và không hỏi số thẻ.|दुकान एक सिमुलेशन है। यह कुछ नहीं लेती और कार्ड नंबर नहीं पूछती।
 Tôi quên mật khẩu thì làm sao?|पासवर्ड भूल जाऊँ तो?
-Hãy liên hệ người quản lý game.|खेल के प्रबंधक से संपर्क करें।
 Ai được chơi?|कौन खेल सकता है?
 Chỉ người từ # tuổi.|केवल # वर्ष या अधिक के लोग।
 Tôi muốn hạn chế hoặc dừng chơi?|मैं खेल सीमित करना या रोकना चाहता/चाहती हूँ
@@ -2449,7 +2428,6 @@ Bạn đã có món này rồi.|यह वस्तु आपके पास �
 Món này đã phát hết mức.|यह वस्तु पूरी बाँटी जा चुकी है।
 Bạn còn chip ở bàn Casino Live.|Casino Live टेबल पर आपके चिप अभी बाकी हैं।
 Mang chip về ví rồi xóa.|पहले चिप वॉलेट में लाएँ, फिर हटाएँ।
-Nhập tên tài khoản.|खाते का नाम लिखें।
 Tạm ngừng nhận cược để đối chiếu sổ chip.|चिप बही मिलान के लिए दाँव रोके गए हैं।
 Ván đang dở vẫn chơi nốt được.|चल रही बाज़ी पूरी की जा सकती है।
 Phần thưởng của tài khoản này đang bị khóa.|इस खाते के इनाम लॉक हैं।
@@ -2757,7 +2735,7 @@ Số chip còn lại ít hơn khoản nạp nên khoản này không nhận khuy
 Đang có khuyến mãi nạp chưa xong: lúc này rút được nhiều nhất # chip.|जमा ऑफ़र अधूरा है: अभी अधिकतम # चिप निकाल सकते हैं।
 Phần còn lại rút được khi xong hết điều kiện.|बाकी सभी शर्तें पूरी होने पर निकाल सकते हैं।
 Máy này đã đủ # người nhận khuyến mãi.|इस डिवाइस पर # लोग पहले ही ऑफ़र ले चुके हैं।
-Máy này đã đủ hai người nhận khuyến mãi, nên không nhận thêm được.|This device already has two people who claimed promotions, so no more can be claimed.
+Máy này đã đủ hai người nhận khuyến mãi, nên không nhận thêm được.|इस डिवाइस पर दो लोग पहले ही ऑफ़र ले चुके हैं, इसलिए और नहीं लिए जा सकते।
 Khuyến mãi này đã được nhận trên máy này hoặc bằng số này.|यह ऑफ़र इस डिवाइस पर या इस नंबर से पहले ही लिया जा चुका है।
 Đã xin gửi mã quá nhiều lần.|बहुत बार कोड माँगा गया।
 Đã thử quá nhiều số điện thoại.|बहुत सारे फ़ोन नंबर आज़माए गए।
@@ -2801,4 +2779,29 @@ Chỉ dùng để xét đủ # tuổi, không lưu lại.|केवल यह �
 Nhập ngày sinh của bạn để đăng ký.|पंजीकरण के लिए अपनी जन्म तिथि दर्ज करें।
 Bạn chưa đủ # tuổi nên chưa đăng ký được.|आपकी आयु # वर्ष से कम है, इसलिए आप अभी पंजीकरण नहीं कर सकते।
 Trang chưa phục vụ ở nước của bạn.|यह साइट अभी आपके देश में उपलब्ध नहीं है।
+#tr|# मिलियन
+# chip|# चिप
+# - # chip|# - # चिप
+Ván trước|पिछला दौर
+Rồng, Hổ nhận lại x#, Hòa x#.|ड्रैगन और टाइगर x# लौटाते हैं, टाई x#।
+Ra #, #, # con thì nhận lại x#, x#, x# tiền đặt.|#, # या # मिलान पर दाँव का x#, x# या x# लौटता है।
+Ra #, #, # con|#, # या # मिलान
+Đặt cược Tài #-#|बड़ा पर दाँव #-#
+Đặt cược Xỉu #-#|छोटा पर दाँव #-#
+Kéo lưới: # viên, bắn #, thu # chip.|खींचा: # गोलियाँ, # ख़र्च, # चिप मिले।
+Bàn này dành riêng.|यह टेबल निजी है।
+Xung EMP|EMP तरंग
+# - #k chip|# - # हज़ार चिप
+# - #tr chip|# - # मिलियन चिप
+#k - #k chip|# हज़ार - # हज़ार चिप
+#k - #tr chip|# हज़ार - # मिलियन चिप
+#k - #tỷ chip|# हज़ार - # अरब चिप
+#tr - #tr chip|# मिलियन - # मिलियन चिप
+#tr - #tỷ chip|# मिलियन - # अरब चिप
+Lý do|कारण
+-# USD giả lập|-# नकली USD
+Cam kết ván tới|अगले दौर की प्रतिबद्धता
+Không chép được|कॉपी नहीं हुआ
+Máy này đã có hai tài khoản bị khóa vì bào khuyến mãi, nên không nhận được khuyến mãi.|इस डिवाइस के दो खाते ऑफ़र के दुरुपयोग के कारण लॉक हैं, इसलिए यहाँ ऑफ़र नहीं लिए जा सकते।
+Bản này đang tắt xác minh số điện thoại.|इस संस्करण में फ़ोन नंबर सत्यापन बंद है।
 `);

@@ -33,3 +33,9 @@ test('cột quay, Cao Thấp, Keno: câu ghép không sót tiếng Việt', () =
 test('tên mọi trò và khuyến mãi mẫu đều có tiếng Anh', () => {
   for (const [, t] of doc('config.js').matchAll(/(?:name|title|sub|desc): ?'([^']+)'/g)) assert.doesNotMatch(c.enDich(t), /[ăâđêôơưạ-ỹ]/i, t);
 });
+test('khóa không dấu, tên người kèm số lá, tên bàn Live: không bị bỏ qua', () => {
+  const thu = { 'Casino Live': 'Live Casino', Heo: 'Pig', Voi: 'Elephant', 'Xung EMP': 'EMP pulse', 'Ra 1, 2, 3 con': '1, 2 or 3 matches', '10tr': '10M', '1,5tr': '1.5M', '20.000 chip': '20,000 chips', '1 chip': '1 chip', 'Rồng Hổ Live': `${c.enDich('Rồng Hổ')} Live`, 'Xóc Đĩa Live': `${c.enDich('Xóc Đĩa')} Live`,
+    'Tám Nghĩa 5 lá, Hai Thành 13 lá, Út Diễm 2 lá.': 'Tam Nghia 5 cards, Hai Thanh 13 cards, Ut Diem 2 cards.', 'Kéo lưới: 5 viên, bắn 50, thu 120 chip. Thắng 70 chip': 'Hauled in: 5 shots, 50 spent, 120 chips won. Won 70 chips',
+    'Ra 1, 2, 3 con thì nhận lại x1,9, x2,9, x3,9 tiền đặt.': '1, 2 or 3 matches return x1.9, x2.9 or x3.9 your bet.', 'Rồng, Hổ nhận lại x1,95, Hòa x9.': 'Dragon and Tiger return x1.95, Tie x9.', 'Ván trước: Thắng 100 chip': 'Last round: Won 100 chips' };
+  for (const [vi, en] of Object.entries(thu)) assert.equal(c.enDich(vi), en);
+});

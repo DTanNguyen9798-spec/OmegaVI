@@ -422,6 +422,9 @@ Xóa đặt|Limpar apostas
 Xóa|Limpar
 Ra #, #, # con thì ăn #, #, # lần tiền đặt.|#, # ou # acertos pagam #, # ou # vezes a aposta.
 Đặt thêm hoặc bấm Lắc|Adicione uma aposta ou toque em Sacudir
+Đặt thêm, hết giờ nhà cái tự lắc|Adicione uma aposta; o crupiê sacode quando o tempo acabar
+Lắc sau # giây|Sacode em # s
+Đang lắc|Sacudindo
 Đặt thêm hoặc bấm Xóc|Adicione uma aposta ou toque em Sacudir
 Bầu|Cabaça
 Cua|Caranguejo
@@ -797,7 +800,6 @@ Thép Xanh|Aço azul
 Lục Bảo|Esmeralda
 Hoàng Kim|Ouro real
 Hỏa Long|Dragão de fogo
-Trùm|Chefe
 Cá lớn|Peixe grande
 Cá vừa|Peixe médio
 Cá nhỏ|Peixe pequeno
@@ -810,16 +812,10 @@ Tỉ lệ bắt #%|Chance de captura #%
 Bắt được nhận #|A captura paga #
 Chạm vào cá để khóa|Toque num peixe para travar
 Tự bắn đã hết lượt, bấm lại để bắn tiếp|Tiro automático encerrado, toque de novo para continuar
-Vòng nổ chưa có cá, không tốn chip|Nenhum peixe na explosão, nenhuma ficha gasta
-Kéo vòng nổ tới đàn cá rồi thả tay|Arraste o anel da bomba até os peixes e solte
 : đạn đuổi theo đúng con đã chọn, bỏ qua con khác.|: os tiros perseguem o peixe escolhido e passam pelos outros.
 Chạm vào cá để đổi con.|Toque em outro peixe para trocar.
-: bắn liên tục tối đa # viên rồi tắt, mỗi viên vẫn trừ chip như thường.|: dispara até # tiros e para; cada tiro continua custando fichas.
 Tắt khi đổi súng, hết chip hoặc rời trò.|Para se trocar de canhão, ficar sem fichas ou sair.
 : cá đứng yên # giây, miễn phí, hồi # giây.|: peixes parados por # segundos, grátis, # segundos de recarga.
-: kéo vòng tròn tới chỗ muốn rồi thả tay.|: arraste o anel para onde quiser e solte.
-Mỗi con trong vòng tính là một viên, tối đa # con; số chip trừ hiện trên vòng trước khi thả.|Cada peixe dentro conta como um tiro, até # peixes; o custo aparece no anel antes de soltar.
-: gọi thêm một đàn cá, miễn phí, hồi # giây.|: chama mais peixes, grátis, # segundos de recarga.
 Kỹ năng không đổi tỉ lệ bắt: mỗi viên trúng cá luôn trả về lý thuyết #%.|As habilidades não mudam as chances: cada acerto devolve em teoria #%.
 Ba súng còn lại do máy điều khiển, không phải người thật.|Os outros três canhões são bots, não pessoas reais.
 Điểm của máy chỉ để xem, không lấy và không cộng chip của bạn.|Os pontos dos bots são só enfeite; nunca tiram nem somam suas fichas.
@@ -829,18 +825,14 @@ Khóa mục tiêu và kỹ năng|Mira e habilidades
 Cẩm nang: danh sách cá, hệ số và kỹ năng|Guia: lista de peixes, multiplicadores e habilidades
 Hoàn|Reembolso
 Kéo lưới|Recolher rede
-Kéo lưới: # viên, bắn #|Recolhido: # tiros, # gastos
 Viên|Tiros
 Lãi lỗ|Rede
 Chip mỗi viên|Fichas por tiro
 Luật và hệ số|Regras e chances
 Vịnh cá.|Baía dos peixes.
-Chạm hoặc giữ để bắn lưới; phím mũi tên xoay súng, phím cách để bắn|Toque ou segure para lançar redes; setas miram, espaço atira
 Chạm vào đâu súng bắn về đó, giữ tay để bắn liên tục.|Toque para atirar ali, segure para continuar.
-Mỗi viên tốn đúng mức đã chọn.|Cada tiro custa o valor escolhido.
 Viên trúng cá có tỉ lệ bắt bằng #% chia cho hệ số của cá; bắt được thì nhận mức đạn nhân hệ số.|Um acerto captura com chance de #% dividida pelo multiplicador do peixe; a captura paga o tiro vezes esse multiplicador.
 Trả về lý thuyết #% trên mỗi viên trúng cá, không phụ thuộc người chơi hay các viên trước.|O retorno teórico é de #% por acerto, seja quem for o jogador e o que veio antes.
-Mỗi viên chỉ tính một con, lưới bung chỉ là hình.|Cada tiro conta só um peixe; a explosão da rede é só desenho.
 Đạn nảy tường, không trúng con nào thì được hoàn chip.|Os tiros ricocheteiam nas paredes; um tiro que não acerta nada é reembolsado.
 Bấm Kéo lưới hoặc đóng trò để ghi mẻ vào lịch sử.|Toque em Recolher rede ou feche o jogo para registrar a pesca.
 Mẻ dở vẫn còn, bắn tiếp hoặc bấm Kéo lưới|Sua pesca continua aberta: siga atirando ou toque em Recolher rede
@@ -1298,7 +1290,6 @@ tứ quý @|quadra de @
 sảnh @|sequência @
 đôi thông @|pares seguidos @
 # đôi thông|sequência de # pares
-vừa nổ hũ ở|tirou o prêmio máximo em
 , nhận|, ganhando
 NỔ HŨ|PRÊMIO MÁXIMO
 Quảng cáo|Anúncio
@@ -1337,29 +1328,18 @@ Thành viên|Membro
 Bạc|Prata
 Vàng|Ouro
 Kim Cương|Diamante
-Lên Đồng|Para chegar a Bronze
-Lên Bạc|Para chegar a Prata
-Lên Vàng|Para chegar a Ouro
-Lên Kim Cương|Para chegar a Diamante
-Đội của bạn (# ngày)|A sua equipa (# dias)
 Tầng # (F#)|Escalão # (F#)
 F# hoạt động|F# ativos
 Doanh số nhóm|Volume do grupo
-cần # F# hoạt động (còn thiếu #) và doanh số nhóm # (còn thiếu #).|precisa de # F# ativos (faltam #) e de um volume de grupo de # (faltam #).
 F# hoạt động là F# cược hợp lệ từ # chip.|Um F# ativo é um F# com apostas válidas de pelo menos # fichas.
-Bạn đang ở cấp cao nhất.|Está no nível mais alto.
 Cược hợp lệ # ngày|Apostas válidas, # dias
 Chưa có ai nhập mã của bạn.|Ainda ninguém usou o seu código.
-Các cấp và mức hưởng|Níveis e recompensas
 Hệ số|Fator
 Nhận tới|Recebe até
 Quản lý|Gestão
-Trên cược hợp lệ|Sobre apostas válidas
-Trên chip nhận từ sự kiện|Sobre fichas recebidas de eventos
 không có|nenhum
 Thưởng doanh số F# trong tháng|Bónus mensal de volume F#
 Tối đa # chip mỗi ngày.|Até # fichas por dia.
-Chỉ tính bàn do máy chủ rút kết quả (Casino Live).|Só contam as mesas em que o servidor sorteia o resultado (Casino ao Vivo).
 Sổ hoa hồng|Registo de comissões
 Ngày|Data
 Khoản|Item
@@ -1559,7 +1539,6 @@ Chip chỉ để chơi, không đổi ra tiền, quà hay hàng hóa, không chu
 Cửa hàng chip có thu tiền thật không?|A loja de fichas cobra dinheiro de verdade?
 Cửa hàng là bản mô phỏng, không thu tiền và không hỏi số thẻ.|A loja é uma simulação. Não cobra nada nem pede número de cartão.
 Tôi quên mật khẩu thì làm sao?|E se eu esquecer a senha?
-Hãy liên hệ người quản lý game.|Fale com o responsável pelo jogo.
 Ai được chơi?|Quem pode jogar?
 Chỉ người từ # tuổi.|Somente maiores de # anos.
 Tôi muốn hạn chế hoặc dừng chơi?|Quero limitar ou parar de jogar
@@ -2449,7 +2428,6 @@ Bạn đã có món này rồi.|Você já tem este item.
 Món này đã phát hết mức.|Este item já se esgotou.
 Bạn còn chip ở bàn Casino Live.|Você ainda tem fichas numa mesa do Casino Live.
 Mang chip về ví rồi xóa.|Leve as fichas para a carteira e depois exclua.
-Nhập tên tài khoản.|Digite o nome da conta.
 Tạm ngừng nhận cược để đối chiếu sổ chip.|Apostas pausadas para conciliar o registro de fichas.
 Ván đang dở vẫn chơi nốt được.|A rodada em andamento pode ser concluída.
 Phần thưởng của tài khoản này đang bị khóa.|As recompensas desta conta estão bloqueadas.
@@ -2757,7 +2735,7 @@ Số chip còn lại ít hơn khoản nạp nên khoản này không nhận khuy
 Đang có khuyến mãi nạp chưa xong: lúc này rút được nhiều nhất # chip.|Há uma promoção de depósito por concluir: pode levantar até # fichas.
 Phần còn lại rút được khi xong hết điều kiện.|O restante pode ser levantado quando cumprir todos os requisitos.
 Máy này đã đủ # người nhận khuyến mãi.|Já há # pessoas que aceitaram promoções neste dispositivo.
-Máy này đã đủ hai người nhận khuyến mãi, nên không nhận thêm được.|This device already has two people who claimed promotions, so no more can be claimed.
+Máy này đã đủ hai người nhận khuyến mãi, nên không nhận thêm được.|Já há duas pessoas que aceitaram promoções neste dispositivo, por isso não é possível aceitar mais.
 Khuyến mãi này đã được nhận trên máy này hoặc bằng số này.|Esta promoção já foi aceite neste dispositivo ou com este número.
 Đã xin gửi mã quá nhiều lần.|Foram pedidos demasiados códigos.
 Đã thử quá nhiều số điện thoại.|Foram tentados demasiados números de telefone.
@@ -2801,4 +2779,29 @@ Chỉ dùng để xét đủ # tuổi, không lưu lại.|Usada apenas para veri
 Nhập ngày sinh của bạn để đăng ký.|Informe sua data de nascimento para se cadastrar.
 Bạn chưa đủ # tuổi nên chưa đăng ký được.|Você ainda não tem # anos, por isso não pode se cadastrar.
 Trang chưa phục vụ ở nước của bạn.|Este site ainda não está disponível no seu país.
+#tr|# mi
+# chip|# fichas
+# - # chip|# - # fichas
+Ván trước|Última rodada
+Rồng, Hổ nhận lại x#, Hòa x#.|Dragão e Tigre devolvem x#, Empate x#.
+Ra #, #, # con thì nhận lại x#, x#, x# tiền đặt.|#, # ou # acertos devolvem x#, x# ou x# a aposta.
+Ra #, #, # con|#, # ou # acertos
+Đặt cược Tài #-#|Apostar no Grande #-#
+Đặt cược Xỉu #-#|Apostar no Pequeno #-#
+Kéo lưới: # viên, bắn #, thu # chip.|Recolhido: # tiros, # gastos, # fichas ganhas.
+Bàn này dành riêng.|Esta mesa é privada.
+Xung EMP|Pulso EMP
+# - #k chip|# - # mil fichas
+# - #tr chip|# - # mi fichas
+#k - #k chip|# mil - # mil fichas
+#k - #tr chip|# mil - # mi fichas
+#k - #tỷ chip|# mil - # bi fichas
+#tr - #tr chip|# mi - # mi fichas
+#tr - #tỷ chip|# mi - # bi fichas
+Lý do|Motivo
+-# USD giả lập|-# USD simulados
+Cam kết ván tới|Compromisso da próxima rodada
+Không chép được|Não foi possível copiar
+Máy này đã có hai tài khoản bị khóa vì bào khuyến mãi, nên không nhận được khuyến mãi.|Há duas contas bloqueadas por abuso de promoções neste dispositivo, por isso não é possível aceitar promoções.
+Bản này đang tắt xác minh số điện thoại.|A verificação por telefone está desativada nesta versão.
 `);

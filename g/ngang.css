@@ -83,8 +83,10 @@ dialog.sk .sk-nd .sk-mot{margin:4px 0;padding:5px 12px}
 .banner .sl.sks{padding-right:112px}
 }
 
-/* bánh xe: vòng quay bên trái, bàn đặt và chip bên phải (bàn 14 cột cần rộng từ 760px) */
-@media (max-height:500px) and (orientation:landscape) and (min-width:720px){
+/* bánh xe: vòng quay bên trái, bàn đặt và chip bên phải (bàn xếp 14 cột như màn rộng) */
+@media (max-height:500px) and (orientation:landscape) and (min-width:600px){
+#dlg.g-roulette .bn-board{grid-template-columns:repeat(14,minmax(0,1fr))}
+#dlg.g-roulette .bn-board button{grid-area:var(--h)}
 #dlg.g-roulette{padding:8px 12px;scroll-padding-bottom:64px}
 #dlg.g-roulette #body{display:grid;grid-template-columns:200px minmax(0,1fr);grid-template-rows:repeat(5,auto) 1fr;column-gap:12px;align-content:start}
 #dlg.g-roulette #body>*{grid-column:1;min-width:0}
@@ -94,13 +96,25 @@ dialog.sk .sk-nd .sk-mot{margin:4px 0;padding:5px 12px}
 #dlg.g-roulette #body>p.rule{grid-row:6}
 #dlg.g-roulette .bn-wheelbox{width:150px;margin:2px auto}
 #dlg.g-roulette .bn-top .msg{font-size:13px;margin:2px 0}
-#dlg.g-roulette #body>.bn-board{grid-column:2;grid-row:1/-1;margin:46px 0 64px;grid-auto-rows:40px;align-self:start}
+#dlg.g-roulette #body>.bn-board{grid-column:2;grid-row:1/-1;margin:max(0px,46px - var(--db,0px)) 0 64px;grid-auto-rows:40px;align-self:start}
 #dlg.g-roulette .bn-board button{line-height:1.05;font-size:13px;padding:0}
 #dlg.g-roulette .bn-board small{font-size:8px;line-height:1}
 #dlg.g-roulette #body>.bn-dock{grid-column:2;grid-row:1/-1;position:sticky;bottom:-8px;z-index:3;margin:0;padding:2px 4px;display:flex;justify-content:center;align-items:center;gap:12px;align-self:end}
 #dlg.g-roulette .bn-dock .chips{margin:6px 0;gap:6px}
 #dlg.g-roulette .bn-dock .chips button{width:40px;height:40px;font-size:12px}
 #dlg.g-roulette .bn-dock .go{font-size:13px;padding:4px 8px;min-height:40px}
+}
+/* điện thoại ngang hẹp: cột vòng quay và thanh chip gọn lại, nhường bề ngang cho bàn 14 cột */
+@media (max-height:500px) and (orientation:landscape) and (min-width:600px) and (max-width:759px){
+#dlg.g-roulette #body{grid-template-columns:140px minmax(0,1fr);column-gap:8px}
+#dlg.g-roulette .bn-wheelbox{width:136px}
+#dlg.g-roulette #body p>.dh-nut small{display:none}
+#dlg.g-roulette #body>.bn-board{padding:5px;gap:2px}
+#dlg.g-roulette #body>.bn-dock{gap:8px;padding:2px}
+#dlg.g-roulette .bn-dock .chips{gap:4px;flex:none;flex-wrap:nowrap}
+#dlg.g-roulette .bn-dock .chips button{width:38px;height:38px;flex:none}
+#dlg.g-roulette .bn-dock .acts{gap:4px;min-width:0}
+#dlg.g-roulette .bn-dock .go{min-width:0;padding:2px 6px;line-height:1.1;white-space:normal}
 }
 
 /* bánh xe trên máy tính màn thấp: thu vòng quay và ô để hàng cược ngoài không bị thanh chip che */

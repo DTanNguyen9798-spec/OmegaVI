@@ -123,6 +123,28 @@ Năm bước của luật:
 
 Còn lại: chờ bạn (tiền thật, nhà cung cấp SMS, điện thoại thật, diễn tập dữ liệu thật); hộp tự đặt chip dừng ở 10 triệu; phần sự kiện lễ của phiên khác ca này chưa review lại.
 
+## Ca `ca-2612-1115` (26/12, từ 11:15 UTC)
+Đã làm (DEV, chip chơi, trừ chỗ ghi LIVE):
+- **Bầu Cua tự lắc** (việc chủ dự án chốt 26/12, ghi ở `viec-do.md` nên bị sót khỏi hàng chờ): nhà cái lắc sau 10 giây, bỏ nút Lắc; chưa đặt thì không trừ. LIVE giữ nút Lắc.
+- Khuyến mãi nạp, review độc lập: thua sạch rồi nhận quà hay nạp thêm không rút được phần đang giữ; nạp hai lần phải còn đủ chip cho khoản đang nhận; đổi số điện thoại không trốn được lần bào.
+- Điều khoản, Riêng tư: sửa được bản dịch từng tiếng trong quản trị. Sửa bản tiếng Việt thì bản dịch cũ hơn không đưa ra, phải lưu lại từng tiếng.
+- Nạp rút giả lập, sự kiện lễ, quảng cáo, mức cược Live, trang quản trị: review, sửa lỗi nhỏ (bấm lưu hai lần gửi hai lệnh, ngày kết thúc lễ, đếm lượt bấm). Nhật ký mã khuyến mãi có "Xem thêm".
+- Hộp tự đặt chip Casino Live nhận tới mức tối đa của bàn (DEV).
+- Bố cục (có cả LIVE): Sicbo, Hai Nhịp, Xóc Đĩa, Bánh Xe, Kho Ngọc, câu kết quả Casino Live ở điện thoại ngang.
+- Bản dịch: thêm 25 câu thiếu, bỏ câu thừa (máy dịch).
+
+Đã tự chọn: người chơi tự hủy lệnh rút thì sổ ghi "(người chơi)" thay cho tên, dòng cũ giữ nguyên; đồng hồ Bầu Cua 10 giây, đếm lại khi thẻ ẩn hoặc đang chờ máy chủ, không tự lặp cược; khách chưa đăng nhập bấm quảng cáo tối đa tính 10 lượt mỗi giờ mỗi mạng.
+
+Năm bước của luật:
+1. Test, nhánh dở: cả bộ 1.646/1.646 đạt; sau đó chỉ sửa thêm `datk.js` (nhịp đồng hồ Bầu Cua không bị báo nhầm là máy chơi hộ), chạy lại các test liên quan đều đạt. Không có nhánh bàn giao mới.
+2. Nạp việc: đối chiếu mọi `yeu-cau-*.md` và mục chủ dự án giao với mã; ra Bầu Cua, bản dịch văn bản, hộp chip, nhật ký, đã làm hết.
+3. Giao diện: 45 trò và mọi trang quản trị ở ba cỡ màn; Casino Live chơi hết ván 20 lượt, LIVE và DEV, chip khớp.
+4. Review bởi agent khác người viết cho mọi phần đụng chip.
+5. Thêm test cho từng lỗi; sửa hai test phụ thuộc tốc độ máy; tài liệu theo mã.
+
+Để ý: lạm dụng nhiều tài khoản được nhắc một lần rồi mới cảnh cáo hai lần, khóa ở lần ba (tức lần vi phạm thứ tư). Nếu muốn bỏ lần nhắc đầu thì báo.
+Còn lại: chờ bạn (tiền thật, SMS, điện thoại thật, dữ liệu thật; Xóc Đĩa, Sicbo có tự lắc như Bầu Cua không); máy nghĩ chưa đo Phỏm cấp 4-5 và Liêng.
+
 ## Sẵn sàng (làm từ trên xuống)
 **Ca `ca-2612-0115` (rạng sáng 26/12), đã push:**
 - Ô Keno, lá Phỏm và Mậu Binh, ô Leo Tháp chạm được từ 40px. Mậu Binh vào "Bàn bài" DEV. 132 chuỗi dịch còn thiếu (máy dịch). Chữ tràn ở máy tính, điện thoại ngang.

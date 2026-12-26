@@ -422,6 +422,9 @@ Xóa đặt|বাজি মুছুন
 Xóa|মুছুন
 Ra #, #, # con thì ăn #, #, # lần tiền đặt.|#, # বা # মিল হলে বাজির #, # বা # গুণ।
 Đặt thêm hoặc bấm Lắc|বাজি যোগ করুন বা "ঝাঁকান" চাপুন
+Đặt thêm, hết giờ nhà cái tự lắc|বাজি যোগ করুন, সময় শেষে ডিলার ঝাঁকাবে
+Lắc sau # giây|# সেকেন্ডে ঝাঁকানো
+Đang lắc|ঝাঁকানো হচ্ছে
 Đặt thêm hoặc bấm Xóc|বাজি যোগ করুন বা "ঝাঁকান" চাপুন
 Bầu|লাউ
 Cua|কাঁকড়া
@@ -797,7 +800,6 @@ Thép Xanh|নীল ইস্পাত
 Lục Bảo|পান্না
 Hoàng Kim|রাজকীয় সোনা
 Hỏa Long|অগ্নি ড্রাগন
-Trùm|বস
 Cá lớn|বড় মাছ
 Cá vừa|মাঝারি মাছ
 Cá nhỏ|ছোট মাছ
@@ -810,16 +812,10 @@ Tỉ lệ bắt #%|ধরার সম্ভাবনা #%
 Bắt được nhận #|ধরলে # দেয়
 Chạm vào cá để khóa|লক্ষ্য লক করতে মাছে চাপ দিন
 Tự bắn đã hết lượt, bấm lại để bắn tiếp|অটো গুলি শেষ, চালাতে আবার চাপ দিন
-Vòng nổ chưa có cá, không tốn chip|বিস্ফোরণে কোনো মাছ নেই, চিপ খরচ হয়নি
-Kéo vòng nổ tới đàn cá rồi thả tay|বিস্ফোরণ বৃত্ত মাছের উপর টেনে ছেড়ে দিন
 : đạn đuổi theo đúng con đã chọn, bỏ qua con khác.|: গুলি বাছা মাছকে তাড়া করে, অন্যদের পেরিয়ে যায়।
 Chạm vào cá để đổi con.|বদলাতে অন্য মাছে চাপ দিন।
-: bắn liên tục tối đa # viên rồi tắt, mỗi viên vẫn trừ chip như thường.|: সর্বোচ্চ # গুলি ছুড়ে থামে; প্রতিটি গুলিতে চিপ লাগে।
 Tắt khi đổi súng, hết chip hoặc rời trò.|কামান বদলালে, চিপ ফুরালে বা বেরিয়ে গেলে থামে।
 : cá đứng yên # giây, miễn phí, hồi # giây.|: মাছ # সেকেন্ড থমকে থাকে, বিনামূল্যে, # সেকেন্ড বিরতি।
-: kéo vòng tròn tới chỗ muốn rồi thả tay.|: বৃত্ত যেখানে চান টেনে ছেড়ে দিন।
-Mỗi con trong vòng tính là một viên, tối đa # con; số chip trừ hiện trên vòng trước khi thả.|ভেতরের প্রতিটি মাছ একটি গুলি, সর্বোচ্চ # মাছ; ছাড়ার আগে বৃত্তে খরচ দেখায়।
-: gọi thêm một đàn cá, miễn phí, hồi # giây.|: আরও মাছ ডাকে, বিনামূল্যে, # সেকেন্ড বিরতি।
 Kỹ năng không đổi tỉ lệ bắt: mỗi viên trúng cá luôn trả về lý thuyết #%.|দক্ষতা সম্ভাবনা বদলায় না: প্রতিটি আঘাত তাত্ত্বিকভাবে #% ফেরত দেয়।
 Ba súng còn lại do máy điều khiển, không phải người thật.|বাকি তিনটি কামান বট, আসল মানুষ নয়।
 Điểm của máy chỉ để xem, không lấy và không cộng chip của bạn.|বটের পয়েন্ট শুধু দেখানোর; তা আপনার চিপ নেয় না, বাড়ায়ও না।
@@ -829,18 +825,14 @@ Khóa mục tiêu và kỹ năng|লক্ষ্য লক ও দক্ষত�
 Cẩm nang: danh sách cá, hệ số và kỹ năng|নির্দেশিকা: মাছের তালিকা, গুণক ও দক্ষতা
 Hoàn|ফেরত
 Kéo lưới|জাল তুলুন
-Kéo lưới: # viên, bắn #|তোলা হয়েছে: # গুলি, # খরচ
 Viên|গুলি
 Lãi lỗ|জাল
 Chip mỗi viên|প্রতি গুলিতে চিপ
 Luật và hệ số|নিয়ম ও সম্ভাবনা
 Vịnh cá.|মাছের উপসাগর।
-Chạm hoặc giữ để bắn lưới; phím mũi tên xoay súng, phím cách để bắn|জাল ছুড়তে চাপ দিন বা ধরে রাখুন; তীর কী দিয়ে নিশানা, স্পেস দিয়ে গুলি
 Chạm vào đâu súng bắn về đó, giữ tay để bắn liên tục.|সেখানে গুলি করতে চাপ দিন, টানা গুলিতে ধরে রাখুন।
-Mỗi viên tốn đúng mức đã chọn.|প্রতিটি গুলির দাম আপনার বাছা পরিমাণ।
 Viên trúng cá có tỉ lệ bắt bằng #% chia cho hệ số của cá; bắt được thì nhận mức đạn nhân hệ số.|আঘাত লাগলে ধরার সম্ভাবনা #% ভাগ মাছের গুণক; ধরলে গুলি × গুণক মেলে।
 Trả về lý thuyết #% trên mỗi viên trúng cá, không phụ thuộc người chơi hay các viên trước.|তাত্ত্বিক ফেরত প্রতি আঘাতে #%, যেই খেলুক আর আগে যাই ঘটুক।
-Mỗi viên chỉ tính một con, lưới bung chỉ là hình.|প্রতি গুলি একটি মাছই গোনে; জাল ছড়ানো শুধু ছবি।
 Đạn nảy tường, không trúng con nào thì được hoàn chip.|গুলি দেয়ালে লেগে ফেরে; কিছুতে না লাগা গুলির চিপ ফেরত।
 Bấm Kéo lưới hoặc đóng trò để ghi mẻ vào lịch sử.|ধরা মাছ লিপিবদ্ধ করতে "জাল তুলুন" চাপুন বা খেলা বন্ধ করুন।
 Mẻ dở vẫn còn, bắn tiếp hoặc bấm Kéo lưới|আপনার শিকার এখনো খোলা: গুলি চালান বা "জাল তুলুন" চাপুন
@@ -1298,7 +1290,6 @@ tứ quý @|চারটি @
 sảnh @|ক্রম @
 đôi thông @|পরপর জোড়া @
 # đôi thông|# পরপর জোড়া
-vừa nổ hũ ở|জ্যাকপট জিতেছেন
 , nhận|, পেয়েছেন
 NỔ HŨ|জ্যাকপট
 Quảng cáo|বিজ্ঞাপন
@@ -1337,29 +1328,18 @@ Thành viên|সদস্য
 Bạc|রুপো
 Vàng|সোনা
 Kim Cương|হীরা
-Lên Đồng|ব্রোঞ্জে উঠতে
-Lên Bạc|রুপোতে উঠতে
-Lên Vàng|সোনায় উঠতে
-Lên Kim Cương|হীরায় উঠতে
-Đội của bạn (# ngày)|আপনার দল (# দিন)
 Tầng # (F#)|স্তর # (F#)
 F# hoạt động|সক্রিয় F#
 Doanh số nhóm|দলের লেনদেন
-cần # F# hoạt động (còn thiếu #) và doanh số nhóm # (còn thiếu #).|# জন সক্রিয় F# দরকার (আরও #) এবং দলের লেনদেন # (আরও #)।
 F# hoạt động là F# cược hợp lệ từ # chip.|সক্রিয় F# হল সেই F# যার বৈধ বাজি অন্তত # চিপ।
-Bạn đang ở cấp cao nhất.|আপনি সর্বোচ্চ পদে আছেন।
 Cược hợp lệ # ngày|বৈধ বাজি, # দিন
 Chưa có ai nhập mã của bạn.|এখনো কেউ আপনার কোড ব্যবহার করেনি।
-Các cấp và mức hưởng|পদ ও সুবিধা
 Hệ số|গুণাঙ্ক
 Nhận tới|কত স্তর পর্যন্ত
 Quản lý|পরিচালনা
-Trên cược hợp lệ|বৈধ বাজির উপর
-Trên chip nhận từ sự kiện|ইভেন্টে পাওয়া চিপের উপর
 không có|নেই
 Thưởng doanh số F# trong tháng|মাসিক F# লেনদেন বোনাস
 Tối đa # chip mỗi ngày.|দিনে সর্বোচ্চ # চিপ।
-Chỉ tính bàn do máy chủ rút kết quả (Casino Live).|শুধু সেই টেবিল গোনা হয় যার ফল সার্ভার তোলে (লাইভ ক্যাসিনো)।
 Sổ hoa hồng|কমিশনের খাতা
 Ngày|তারিখ
 Khoản|খাত
@@ -1559,7 +1539,6 @@ Chip chỉ để chơi, không đổi ra tiền, quà hay hàng hóa, không chu
 Cửa hàng chip có thu tiền thật không?|চিপের দোকান কি আসল টাকা নেয়?
 Cửa hàng là bản mô phỏng, không thu tiền và không hỏi số thẻ.|দোকানটি সিমুলেশন। কিছু নেয় না এবং কার্ড নম্বর চায় না।
 Tôi quên mật khẩu thì làm sao?|পাসওয়ার্ড ভুলে গেলে কী করব?
-Hãy liên hệ người quản lý game.|গেম পরিচালকের সাথে যোগাযোগ করুন।
 Ai được chơi?|কে খেলতে পারে?
 Chỉ người từ # tuổi.|শুধু # বছর বা তার বেশি বয়সীরা।
 Tôi muốn hạn chế hoặc dừng chơi?|আমি খেলা সীমিত বা বন্ধ করতে চাই
@@ -2449,7 +2428,6 @@ Bạn đã có món này rồi.|এই আইটেম আপনার কাছ
 Món này đã phát hết mức.|এই আইটেম সব বিলি হয়ে গেছে।
 Bạn còn chip ở bàn Casino Live.|Casino Live টেবিলে আপনার চিপ রয়ে গেছে।
 Mang chip về ví rồi xóa.|চিপ ওয়ালেটে ফিরিয়ে তারপর মুছুন।
-Nhập tên tài khoản.|অ্যাকাউন্টের নাম লিখুন।
 Tạm ngừng nhận cược để đối chiếu sổ chip.|চিপ খাতা মেলাতে বাজি সাময়িক বন্ধ।
 Ván đang dở vẫn chơi nốt được.|চলমান রাউন্ড শেষ করা যায়।
 Phần thưởng của tài khoản này đang bị khóa.|এই অ্যাকাউন্টের পুরস্কার লক করা।
@@ -2757,7 +2735,7 @@ Số chip còn lại ít hơn khoản nạp nên khoản này không nhận khuy
 Đang có khuyến mãi nạp chưa xong: lúc này rút được nhiều nhất # chip.|জমার অফার শেষ হয়নি: এখন সর্বোচ্চ # চিপ তুলতে পারবেন।
 Phần còn lại rút được khi xong hết điều kiện.|সব শর্ত পূরণ হলে বাকিটা তোলা যাবে।
 Máy này đã đủ # người nhận khuyến mãi.|এই ডিভাইসে ইতিমধ্যে # জন অফার নিয়েছেন।
-Máy này đã đủ hai người nhận khuyến mãi, nên không nhận thêm được.|This device already has two people who claimed promotions, so no more can be claimed.
+Máy này đã đủ hai người nhận khuyến mãi, nên không nhận thêm được.|এই ডিভাইসে ইতিমধ্যে দুজন অফার নিয়েছেন, তাই আর নেওয়া যাবে না।
 Khuyến mãi này đã được nhận trên máy này hoặc bằng số này.|এই অফারটি এই ডিভাইসে বা এই নম্বরে আগেই নেওয়া হয়েছে।
 Đã xin gửi mã quá nhiều lần.|অনেকবার কোড চাওয়া হয়েছে।
 Đã thử quá nhiều số điện thoại.|অনেকগুলো ফোন নম্বর চেষ্টা করা হয়েছে।
@@ -2801,4 +2779,29 @@ Chỉ dùng để xét đủ # tuổi, không lưu lại.|শুধু আপন
 Nhập ngày sinh của bạn để đăng ký.|নিবন্ধন করতে আপনার জন্ম তারিখ লিখুন।
 Bạn chưa đủ # tuổi nên chưa đăng ký được.|আপনার বয়স এখনও # বছর হয়নি, তাই নিবন্ধন করা যাবে না।
 Trang chưa phục vụ ở nước của bạn.|এই সাইটটি এখনও আপনার দেশে উপলব্ধ নয়।
+#tr|# মিলিয়ন
+# chip|# চিপ
+# - # chip|# - # চিপ
+Ván trước|আগের রাউন্ড
+Rồng, Hổ nhận lại x#, Hòa x#.|ড্রাগন ও টাইগারে x# ফেরত, টাইয়ে x#।
+Ra #, #, # con thì nhận lại x#, x#, x# tiền đặt.|#, # বা # মিল হলে বাজির x#, x# বা x# ফেরত।
+Ra #, #, # con|#, # বা # মিল
+Đặt cược Tài #-#|বড়তে বাজি #-#
+Đặt cược Xỉu #-#|ছোটতে বাজি #-#
+Kéo lưới: # viên, bắn #, thu # chip.|তোলা হয়েছে: # গুলি, # খরচ, # চিপ পাওয়া গেছে।
+Bàn này dành riêng.|এই টেবিলটি ব্যক্তিগত।
+Xung EMP|EMP তরঙ্গ
+# - #k chip|# - # হাজার চিপ
+# - #tr chip|# - # মিলিয়ন চিপ
+#k - #k chip|# হাজার - # হাজার চিপ
+#k - #tr chip|# হাজার - # মিলিয়ন চিপ
+#k - #tỷ chip|# হাজার - #00 কোটি চিপ
+#tr - #tr chip|# মিলিয়ন - # মিলিয়ন চিপ
+#tr - #tỷ chip|# মিলিয়ন - #00 কোটি চিপ
+Lý do|কারণ
+-# USD giả lập|-# নকল USD
+Cam kết ván tới|পরের রাউন্ডের প্রতিশ্রুতি
+Không chép được|কপি করা যায়নি
+Máy này đã có hai tài khoản bị khóa vì bào khuyến mãi, nên không nhận được khuyến mãi.|অফারের অপব্যবহারের জন্য এই ডিভাইসের দুটি অ্যাকাউন্ট লক করা হয়েছে, তাই এখানে অফার নেওয়া যাবে না।
+Bản này đang tắt xác minh số điện thoại.|এই সংস্করণে ফোন নম্বর যাচাই বন্ধ আছে।
 `);

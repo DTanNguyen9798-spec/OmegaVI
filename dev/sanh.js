@@ -97,7 +97,8 @@
   const css = document.createElement('style');
   css.textContent = `#devNhan{margin:0 44px 6px;text-align:center;font-weight:800;font-size:14px;line-height:1.3}#devNhan:empty{display:none}#devNhan b,#devNhan i{display:inline-block;margin:2px;padding:3px 12px;border-radius:12px;font-style:normal}
 #devNhan b{background:#ffd23e;color:#2a0a4a;border:2px dashed #c3103f}#devNhan i{background:#1a0745;color:#ffe27a;border:2px dashed #ffd23e}
-#devThe{position:fixed;left:0;top:46%;z-index:5;writing-mode:vertical-rl;padding:12px 7px;min-width:32px;border-radius:0 12px 12px 0;background:#ffd23e;color:#2a0a4a;font-weight:800;text-decoration:none;box-shadow:0 2px 8px #000a}`;
+#devThe{position:fixed;left:0;top:46%;z-index:5;writing-mode:vertical-rl;padding:12px 7px;min-width:32px;border-radius:0 12px 12px 0;background:#ffd23e;color:#2a0a4a;font-weight:800;text-decoration:none;box-shadow:0 2px 8px #000a}
+@media(max-width:819px){#devThe{position:static;display:block;writing-mode:horizontal-tb;margin:0 0 8px;padding:3px 7px;border-radius:12px;text-align:center}}`;
   css.textContent += `
 #devBang{position:sticky;top:0;z-index:30;margin:0 44px 8px;text-align:center;font-weight:800;font-size:14px}#devBang:empty{display:none}
 #devBang{pointer-events:none}#devBang>*{pointer-events:auto}\n#dlg:has(#devBang:not(:empty)){--db:58px}\n#dlg:has(#devBang:not(:empty))>#noHu{top:54px}\n@media(max-height:500px) and (min-width:600px){#dlg:has(#devBang:not(:empty))>#noHu{top:4px;left:calc(50% + 62px);translate:none;max-width:calc(50vw - 124px)}#dlg:has(#devBang:not(:empty))>#noHu strong{font-size:17px}}
@@ -127,7 +128,7 @@
     ve(); veBang();
   };
   const the = document.createElement('a'); the.id = 'devThe'; if (!window.DEV_TINH) the.href = '/dev'; the.textContent = 'BẢN DEV';
-  document.body.append(the);
+  (document.querySelector('main') || document.body).prepend(the); // màn hẹp: thẻ là một hàng đầu trang, không nổi đè lên nút
   let daVe = '';
   function ve() {
     const id = tro(), ten = k => KB[id]?.[k]?.ten ?? k, g = id && w.live[id];

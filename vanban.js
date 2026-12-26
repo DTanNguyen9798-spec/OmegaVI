@@ -36,6 +36,9 @@
     document.title = `OmegaVI · ${d[ten]}`;
     const t = document.querySelector('time'), ngay = new Date(t.dateTime + 'T12:00:00');
     try { t.textContent = ngay.toLocaleDateString(ngu === 'pap' ? 'nl' : goc.lang, { dateStyle: 'long' }); } catch {}
+    // template: ban dich quan tri da sua (chi ban DEV co), may chu da thoat html
+    const sua = document.querySelector(`template[data-ngu="${ngu}"]`);
+    if (sua) { bai.replaceChildren(sua.content); document.querySelector('[data-k="may"]').textContent = sua.dataset.bao; return; }
     // data-tuy: ban DEV dang hien noi dung quan tri da sua, ban may dich khong con khop: giu tieng Viet va noi ro
     if (bai.dataset.tuy !== undefined) { bai.lang = 'vi'; bai.dir = 'ltr'; document.querySelector('[data-k="may"]').textContent = d.cu; return; }
     ve(bai, d.noi[ten]);

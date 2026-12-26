@@ -1,6 +1,9 @@
 // Hang doi bam mat khau (server.js taoHang): nhieu nguoi dang ky cung luc thi xep hang, dang nhap duoc uu tien, mot mang khong chiem het hang
 const { xoaSau } = require('./win.js');
 const test = require('node:test'), assert = require('node:assert'), http = require('node:http'), fs = require('node:fs'), os = require('node:os'), path = require('node:path'), { EventEmitter } = require('node:events');
+// Giu bam: khi giu la mang thi lan bam mat khau xong van chua bao xong, nen hang doi dung yen cho toi khi nha(). Phai gan truoc khi nap server.js
+const crypto = require('node:crypto'), scryptGoc = crypto.scrypt; let giu = null; const nha = () => { const l = giu ?? []; giu = null; l.forEach(f => f()); };
+crypto.scrypt = (...a) => { const xong = a.pop(); return scryptGoc(...a, (...kq) => giu ? giu.push(() => xong(...kq)) : xong(...kq)); };
 const { create, taoHang } = require('../server.js'), nghi = ms => new Promise(r => setTimeout(r, ms));
 
 // Viec gia: chay(ten) dung cho toi khi goi xong(); chay ghi lai thu tu bat dau
@@ -76,11 +79,15 @@ test('tran lien tuc tu nhieu mang vao dang nhap thuong khong khoa duoc quan tri;
 });
 test('doi mat khau, xoa tai khoan khi hang day: 503 thi khong mat luot thu, theo dung mang cua khach', async t => {
   const m = await mo(t, { bamMang: 1, login: 2 }), pass = 'mat-khau-thu-1', ip = '5.5.5.5'; const r0 = await m.goi('register', { name: 'doi_mk', pass }, ip); assert.equal(r0.st, 200);
-  let tu = 0; for (let i = 0; i < 4; i++) { // 1 dang cho cung mang + mang khac cho -> lenh doi mat khau cua mang nay bi 503
-    const nen = Array.from({ length: 12 }, (_, k) => m.goi('login', { name: 'khong_co_' + k, pass }, k === 11 ? ip : `4.4.${k}.4`)); await nghi(15);
-    const r = await m.goi('matkhau', { uid: r0.j.user.id, cu: 'sai-mat-khau-1', moi: 'mat-khau-moi-22' }, ip, r0.ck); if (r.st === 503) tu++; await Promise.all(nen); if (r.st !== 503) break;
-  }
-  assert.ok(tu > 0, 'chưa gặp 503'); const d = await m.goi('matkhau', { uid: r0.j.user.id, cu: pass, moi: 'mat-khau-moi-22' }, ip, r0.ck); assert.equal(d.st, 200, JSON.stringify(d.j));
+  // Hang dung yen; mang khac dang cho thi mang nay chi duoc 1 cho. Gui dang nhap tu mang nay toi khi co lenh bi 503: hang chac chan da day va con day toi luc nha()
+  // Lenh lot vao hang thi se cho mai: 30 giay la tu nha, de test hong chu khong treo
+  giu = []; const hen = setTimeout(nha, 30000); t.after(() => { clearTimeout(hen); nha(); }); const nen = Array.from({ length: 11 }, (_, k) => m.goi('login', { name: 'khong_co_' + k, pass }, `4.4.${k}.4`)); let day = false;
+  for (let k = 0, het = Date.now() + 20000; !day && Date.now() < het; k++) { nen.push(m.goi('login', { name: 'cung_mang_' + k, pass }, ip).then(r => { day ||= r.st === 503; })); await nghi(20); }
+  assert.ok(day, 'hàng chưa đầy');
+  // Qua so lan thu (login: 2) ma van chi la 503, khong phai 429
+  for (let i = 0; i < 4; i++) { const r = await m.goi('matkhau', { uid: r0.j.user.id, cu: 'sai-mat-khau-1', moi: 'mat-khau-moi-22' }, ip, r0.ck); assert.equal(r.st, 503, JSON.stringify(r.j)); }
+  nha(); await Promise.all(nen);
+  const d = await m.goi('matkhau', { uid: r0.j.user.id, cu: pass, moi: 'mat-khau-moi-22' }, ip, r0.ck); assert.equal(d.st, 200, JSON.stringify(d.j));
 });
 
 test('60 nguoi dang nhap DUNG cung luc tu mot IPv4: khong ai bi bao doi 15 phut, thu lai theo so giay thi ai cung vao; do mat khau song song van chi duoc 30 lan moi mang', async t => {

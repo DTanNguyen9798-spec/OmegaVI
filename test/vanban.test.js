@@ -1,6 +1,6 @@
 // Ban may dich cua Dieu khoan, Rieng tu (vanban.js, g/vb*.js) va viec sua noi dung o trang quan tri DEV (vanban-qt.js)
 const test = require('node:test'), assert = require('node:assert'), fs = require('node:fs'), os = require('node:os'), path = require('node:path'), vm = require('node:vm');
-const { create, setAdmin } = require('../server.js'), { taoDev } = require('../dev.js'), { dangChu, thanhHtml } = require('../vanban-qt.js'), { TRANG, G } = require('../tep-live.js'), { dongGoi } = require('../dong-goi.js');
+const { create, setAdmin } = require('../server.js'), { taoDev } = require('../dev.js'), { dangChu, thanhHtml, NGU, baoGoc } = require('../vanban-qt.js'), { TRANG, G } = require('../tep-live.js'), { dongGoi } = require('../dong-goi.js');
 const doc = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8'), PASS = 'mat-khau-thu-1';
 const hom = (cong = 0) => new Date(Date.now() + cong * 864e5).toLocaleDateString('sv');
 const MA = 'en zhcn zhtw hi es fr ar bn pt ru id ja de ko th nl pap'.split(' ');
@@ -29,8 +29,8 @@ test('dạng chữ thành HTML luôn thoát thẻ', () => {
   assert.doesNotMatch(h, /<img|<script|<\/article/); assert.match(h, /<h2>&lt;img/); assert.match(h, /<ul>\n<li>&quot;a&quot; &amp; <code>&lt;script&gt;<\/code><\/li>\n<\/ul>/);
 });
 
-async function mo(t, dev = true) {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'vb-')), app = (dev ? taoDev : create)({ dir });
+async function mo(t, dev = true, dir = fs.mkdtempSync(path.join(os.tmpdir(), 'vb-'))) {
+  const app = (dev ? taoDev : create)({ dir });
   await new Promise(r => app.server.listen(0, '127.0.0.1', r));
   const o = `http://127.0.0.1:${app.server.address().port}`;
   t.after(async () => { await app.close(); fs.rmSync(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 }); });
@@ -100,13 +100,57 @@ test('trang sửa: lưu một form không làm mất chữ đang gõ ở form kh
   const trang = { set innerHTML(_) { form = [taoForm(null, [o('ten', ''), o('reason', '')]), ...['dieukhoan', 'riengtu'].map(m => taoForm(m, [o('noidung', 'gốc ' + lan), o('hieuluc', '2030-01-01'), o('reason', '')]))]; } };
   const ctx = vm.createContext({ esc: String, fmt: String, goc: String, gio: String, bang: () => '', bao() {}, loiTrang(e) { throw e; }, confirm: () => true, $: id => id === 'trang' ? trang : form[0],
     document: { querySelectorAll: s => s === '[data-nap]' ? [] : s.startsWith('#donvi') ? form : form.slice(1) },
-    api: async (p, b) => { if (b) return gui.push(b); lan++; return { homNay: '2030-01-01', dai: [50, 30000], verDonVi: lan, truong: { ten: '' }, truongTen: { ten: { ten: 'Tên', max: 9 } }, van: ['dieukhoan', 'riengtu'].map(muc => ({ muc, ten: muc, ver: lan * 10, dang: null, macDinh: '', lichSu: [] })) }; } });
+    api: async (p, b) => { if (b) return gui.push(b); lan++; return { homNay: '2030-01-01', dai: [50, 30000], verDonVi: lan, ngu: 'vi', nguTen: { vi: 'Tiếng Việt' }, truong: { ten: '' }, truongTen: { ten: { ten: 'Tên', max: 9 } }, van: ['dieukhoan', 'riengtu'].map(muc => ({ muc, ten: muc, ver: lan * 10, verVi: lan * 10, dang: null, macDinh: '', lichSu: [], moc: ['2030-01-01'], tinh: {}, vi: [] })) }; } });
   const cho = () => new Promise(r => setImmediate(r)); vm.runInContext(doc('qt-vanban.js'), ctx); await cho();
   const nop = f => f.onsubmit({ preventDefault() {}, target: f });
   form[1].elements.noidung.value = 'đang gõ dở'; form[0].elements.ten.value = 'Tên mới'; nop(form[0]); await cho();
   assert.equal(gui[0].truong.ten, 'Tên mới'); assert.equal(form[1].elements.noidung.value, 'đang gõ dở'); assert.equal(form[2].elements.noidung.value, 'gốc 2'); assert.equal(form[0].elements.ten.value, '');
   nop(form[1]); await cho(); assert.equal(gui[1].ver, 10); assert.equal(gui[1].noidung, 'đang gõ dở');
   assert.equal(form[1].elements.noidung.value, 'gốc 3'); nop(form[2]); await cho(); assert.equal(gui[2].ver, 30);
+});
+test('bản dịch sửa ở quản trị: lưu riêng từng tiếng, báo thiếu và cũ, tiếng chưa sửa giữ cách cũ, thoát HTML, ghi nhật ký', async t => {
+  assert.deepEqual(Object.keys(NGU), MA); for (const m of MA) { let d; vm.runInNewContext(doc(`g/vb${m}.js`), { napVanBan: x => { d = x; } }); assert.ok(baoGoc(m).length > 10 && d.may.endsWith(baoGoc(m)) && baoGoc(m) !== d.may, m); }
+  const m = await mo(t), chu = await m.quan(), k = m.khach(), xem = async (f = 'dieukhoan') => (await k.raw(f + '.html')).chu, goc = await xem();
+  const lay = async (ngu = 'vi') => { const r = await chu.get('admin/vanban?ngu=' + ngu); assert.equal(r.status, 200, r.chu); return r.j.van[0]; }, tinh = async n => (await lay()).tinh[n].join();
+  const EN = '## 1. New <script>x</script>\n- one $& line\nA paragraph long enough to pass the minimum length.', dich = async (ngu, x = {}) => { const v = await lay(ngu); return gui(chu, { ngu, ver: v.ver, verVi: v.verVi, noidung: EN, ...x }); };
+  const v = await lay('en'); assert.match(v.macDinh, /^By using OmegaVI/); assert.doesNotMatch(v.macDinh, /^[~^@]/m); assert.match(v.vi[0], /^Dùng OmegaVI/); assert.equal(await tinh('en'), 'may');
+
+  // Tieng Viet con mac dinh: chi them ban tieng Anh, phan con lai cua trang nguyen ven
+  assert.equal((await dich('en')).status, 200); let s = await xem();
+  const mau = /<template data-ngu="en" data-bao="The Vietnamese version is the original and prevails\.">\n([^]*?)<\/template>\n/; assert.match(mau.exec(s)[1], /<h2>1\. New &lt;script&gt;x&lt;\/script&gt;<\/h2>\n<ul>\n<li>one \$&amp; line/);
+  assert.equal(s.replace(mau, ''), goc); assert.doesNotMatch(await xem('riengtu'), /<template/); assert.equal(await tinh('en'), 'sua'); assert.equal(await tinh('fr'), 'may');
+  assert.match(m.app.q("SELECT detail FROM audit WHERE action = 'Sửa văn bản'").get().detail, /^Điều khoản sử dụng \(Tiếng Anh\), phiên bản #1/);
+
+  // Sua tieng Viet: ban tieng Anh thanh cu, khong dua ra nua; luu lai ban dich thi hien
+  const lucCu = await lay('en'); assert.equal((await gui(chu)).status, 200); s = await xem(); assert.match(s, /data-tuy/); assert.doesNotMatch(s, /<template/); assert.equal(await tinh('en'), 'cu'); assert.equal(await tinh('fr'), 'thieu');
+  assert.equal((await dich('en', { verVi: lucCu.verVi })).status, 409, 'tiếng Việt đổi sau lúc mở trang'); assert.equal((await dich('en', { ver: 0 })).status, 409);
+  assert.equal((await dich('en')).status, 200); assert.equal((await dich('fr')).status, 200); s = await xem(); assert.match(s, mau); assert.match(s, /<template data-ngu="fr"/); assert.equal(await tinh('en'), 'sua');
+
+  // Hen ngay: ban dich cho ngay toi la dich tu ban tieng Viet cua ngay do, hien dung ngay
+  assert.equal((await gui(chu, { ver: (await lay()).ver, hieuluc: hom(3), noidung: CHU.replace('Mục mới', 'Bản hẹn') })).status, 200); assert.deepEqual((await lay()).moc, [hom(), hom(3)]); assert.equal(await tinh('en'), 'sua,cu'); assert.equal((await lay('en')).vi.length, 2);
+  assert.equal((await dich('en', { hieuluc: hom(3), noidung: EN.replace('New', 'Later') })).status, 200); assert.equal(await tinh('en'), 'sua,sua'); assert.match(await xem(), /1\. New/); assert.doesNotMatch(await xem(), /Later/);
+  m.app.q("UPDATE vanban SET hieuluc = date(hieuluc, '-3 days')").run(); s = await xem(); assert.match(s, /1\. Later/); assert.doesNotMatch(s, /data-ngu="fr"/); assert.equal(await tinh('fr'), 'cu');
+
+  // Ve ban may dich
+  const x = await lay('en'); assert.equal((await chu.post('admin/vanban/macdinh', { muc: 'dieukhoan', ngu: 'en', ver: x.ver, verVi: x.verVi, hieuluc: hom(), reason: 'bỏ bản dịch' })).status, 200); assert.equal(await tinh('en'), 'thieu'); assert.doesNotMatch(await xem(), /<template/);
+  for (const ngu of ['xx', '__proto__', 5, null]) assert.equal((await gui(chu, { ngu })).status, 400); assert.equal((await chu.get('admin/vanban?ngu=xx')).status, 400);
+  assert.equal((await (await m.quan('quanly')).post('admin/vanban', { muc: 'dieukhoan', ngu: 'en' })).status, 403);
+});
+test('kho có từ trước khi sửa được bản dịch: mở được, bản tiếng Việt đã sửa còn nguyên', async t => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'vbcu-')); let app = taoDev({ dir });
+  app.q('DROP TABLE vanban').run(); app.q('CREATE TABLE vanban(id INTEGER PRIMARY KEY AUTOINCREMENT, muc TEXT NOT NULL, luc INTEGER NOT NULL, admin TEXT NOT NULL, hieuluc TEXT NOT NULL, noidung TEXT, lydo TEXT NOT NULL)').run();
+  app.q("INSERT INTO vanban(muc, luc, admin, hieuluc, noidung, lydo) VALUES('dieukhoan', 1, 'cu', '2026-01-01', ?, 'cũ')").run(CHU); await app.close();
+  const m = await mo(t, true, dir), chu = await m.quan(); assert.match((await m.khach().raw('dieukhoan.html')).chu, /data-tuy>\n<h2>1\. Mục mới/);
+  const v = (await chu.get('admin/vanban?ngu=en')).j.van[0]; assert.equal(v.verVi, 1); assert.deepEqual(v.tinh.en, ['thieu']); assert.equal((await gui(chu, { ngu: 'en', verVi: 1 })).status, 200);
+});
+test('trang người xem: có bản dịch đã sửa thì hiện nó, không có thì như cũ', () => {
+  const chay = (sua, tuy) => {
+    const e = () => ({ children: [], append() {}, dataset: {}, set textContent(v) { this.chu = v; }, get textContent() { return this.chu ?? ''; } }), may = e(), bai = { dataset: tuy ? { tuy: '' } : {}, replaceChildren(...x) { this.co = x; }, append() { this.ve = true; } }, chon = e(), gio = Object.assign(e(), { dateTime: '2026-12-25' });
+    const c = { localStorage: { getItem: () => 'en' }, Option: function () {}, location: { hash: '' }, document: { title: '', documentElement: {}, body: { dataset: { vb: 'dieukhoan' } }, head: e(), createElement: e, getElementById: id => id === 'vb' ? bai : chon, querySelectorAll: () => [], querySelector: s => s === 'time' ? gio : s === '[data-k="may"]' ? may : s === 'template[data-ngu="en"]' && sua ? { content: 'BAN SUA', dataset: { bao: 'goc' } } : null } };
+    c.window = c; vm.runInNewContext(doc('vanban.js'), c); vm.runInNewContext(doc('g/vben.js'), c); return { bai, may };
+  };
+  for (const tuy of [false, true]) { const { bai, may } = chay(true, tuy); assert.deepEqual([...bai.co], ['BAN SUA']); assert.equal(may.chu, 'goc'); assert.ok(!bai.lang); }
+  assert.equal(chay(false, false).bai.ve, true); const x = chay(false, true); assert.equal(x.bai.lang, 'vi'); assert.match(x.may.chu, /no translation yet/); assert.ok(!x.bai.co);
 });
 test('từ chối dữ liệu sai; thông tin đơn vị được thoát HTML và giới hạn độ dài', async t => {
   const m = await mo(t), chu = await m.quan(), k = m.khach();
