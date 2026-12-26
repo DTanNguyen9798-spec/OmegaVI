@@ -135,6 +135,7 @@ Chờ chủ dự án, đừng tự chọn:
 Đã chốt, đừng hỏi lại: chip quà vẫn rút được (giả lập); hạng VIP không trừ phần đã rút; khôi phục tài khoản "bị chiếm" giữ như cũ.
 Nạp, rút chỉ ở DEV và là giả lập; không đưa lên LIVE khi chủ dự án chưa xem xét.
 
-## Rồng mới: DỞ, phiên trên máy làm tiếp (25/12)
-- Chủ dự án bảo tạm dừng 25/12, hôm sau làm tiếp. Cloud ĐỪNG làm trùng việc này (cả việc 3 "nén hình rồng" ở trên: chờ rồng mới; phượng thì vẫn làm được).
-- Đã có script dựng ảnh tĩnh, chưa ghép game, chưa đổi ảnh nào trong `assets/`. Chi tiết: `dung-hinh.md`, mục "Rồng nguyên con mới".
+## Rồng mới: XONG, đã vào game (26/12)
+- Thay ở sảnh (băng Ghé vịnh, ô Rồng Biển Mây), trò Rồng Biển Mây, trùm Mẻ Lưới Đầy. Chỉ đổi hình. Chi tiết: `dung-hinh.md`, mục "Rồng nguyên con mới".
+- Chưa thử điện thoại thật. Việc 3 ở trên nay chỉ còn phượng.
+- Test của cloud chạy trên Windows: một số test trong `angian`, `chuyenvi`, `dautu`, `gioihan`, `gop`, `khoidonglai`, `khoiphuc` hỏng vì Windows không trả tín hiệu SIGKILL và không xóa được thư mục tạm khi tệp SQLite còn mở (EPERM); `angian`, `gop` hỏng vì so chuỗi theo `\n` trong khi tệp trên máy là CRLF. Đã so với `62f7b80` chưa có rồng: danh sách hỏng giống hệt. Test hỏng còn để lại tiến trình nên cả bộ treo; chạy kèm `--test-force-exit`. Cloud nên sửa test cho chạy được cả hai hệ.

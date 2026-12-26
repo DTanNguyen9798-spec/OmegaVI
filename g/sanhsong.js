@@ -417,7 +417,7 @@ function ssRongPhuong(s) {
   const rong = s.rong, W = rong ? s.B.w : s.W, x0 = rong ? s.B.x : 0, H = s.H, lac = (a, p) => Math.sin(s.t * a + p) * H * .025;
   if (rong) {
     ssPhuong(s, x0 + W * .79 + lac(.7, 2), H * .47 + lac(1.3, 1), Math.min(H * .98, W * .46), true);
-    ssRong(s, x0 + W * .36 + lac(.5, 0) * 2, H * .53 + lac(1.1, 0), Math.min(H * 1.62, W * .72));
+    ssRong(s, x0 + W * .36 + lac(.5, 0) * 2, H * .53 + lac(1.1, 0), Math.min(H * 1.42, W * .66));
   } else {
     ssPhuong(s, W * .29 + lac(.7, 2), H * .25 + lac(1.3, 1), Math.min(H * .66, W * .5));
     ssRong(s, W * .5 + lac(.5, 0), H * .62 + lac(1.1, 0), Math.min(H * 1.5, W * .96));
@@ -557,7 +557,7 @@ function ssVat(s, id) {
 // hinh, hop bao vat trong khung hinh, mau sang, mau vien
 const SS_HERO = {
   denlong: ['trong/sllan', [.04, .02, .96, 1], '#ffb81e', '#6a0410'], trungthu: ['trong/sltho', [.03, .02, .96, 1], '#5a9cff', '#140a4a'],
-  ruong: ['ruong/ruong', [.15, .23, .85, .84], '#28e0ff', '#032a4a'], rongbien: ['rongbien/nv2', [.14, .17, .94, .83], '#ff5a2a', '#1a0430'],
+  ruong: ['ruong/ruong', [.15, .23, .85, .84], '#28e0ff', '#032a4a'], rongbien: ['rongbien/nv2', [.05, .13, .98, .87], '#ff5a2a', '#1a0430'],
   // tro bai: quat bai to (canh chia bai co luc trong o, khong hop lam anh sanh)
   tienlen: [['*2s', '*2c', '*2d', '*2h'], null, '#19e08a', '#022a1c'], xidach: [['*Ks', '*Ah'], null, '#ff4a3a', '#3c0208'],
   phom: [['*5h', '*6h', '*7h', '*8h', '*9h'], null, '#22d8d0', '#032436'], baccarat: [['*9h', '*Ks', '*8d'], null, '#b05cff', '#1c0440'],

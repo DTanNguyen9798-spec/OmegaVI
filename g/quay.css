@@ -167,6 +167,7 @@ div.qy-hero{width:min(86vw,50vh);aspect-ratio:1;margin-bottom:-3vh}
 
 /* O sanh: nhan vat to tran mep, ten tro hai dong hai mau (1lh la chieu cao mot dong) */
 .tile .anh img[src*="/nv"]{scale:1.42;translate:0 13%}
+.tile .anh img[src*="rongbien/lop/nv"]{scale:1;translate:0 -4%}
 .tile:has(:is([data-game=caoboi],[data-game=movang],[data-game=rongbien],[data-game=xuongkeo])){--t1:#fffbe0,#ffd21f 45%,#ff7a00;--t2:#ffffff,#bfefff 45%,#2f9dff}
 .tile:has([data-game=caoboi]){--t2:#fff,#ffc0a0 40%,#ff3a1a}
 .tile:has([data-game=rongbien]){--t2:#fff,#a8ffe8 45%,#00c8a8}
