@@ -10,6 +10,8 @@
 const crypto = require('node:crypto');
 const { nap: napTro } = require('./maychoi.js');
 const MAX = Number.MAX_SAFE_INTEGER, TOI_DA = 1e9, IT_NHAT = 10; // moi cua it nhat 10 chip, so nguyen tuy y
+// Muc cuoc tung ban (chu du an chot 26/12): [it nhat moi cua, toi da moi van]. Khoang nay khong vuot IT_NHAT, TOI_DA; g/live.js BANL.muc phai khop (test/live-sanh.test.js)
+const MUC_BAN = { longho: [1000, 1e7], baccarat: [1e4, 1e9], roulette: [100, 1e6], sicbo: [100, 5e5], xocdia: [10, 1e5] };
 const NGAY = 864e5, GIU = 30 * NGAY;
 
 // Dung lai dung cong thuc cua ban choi don: nap ca bo tro nhu sanh (maychoi.js), chi lay phan luat
@@ -43,7 +45,7 @@ const BANG = `
   CREATE TABLE IF NOT EXISTS lv_ngoai(ma TEXT PRIMARY KEY, pid INTEGER NOT NULL, dat INTEGER NOT NULL, tra INTEGER, huy INTEGER NOT NULL DEFAULT 0, luc INTEGER NOT NULL) WITHOUT ROWID;`;
 
 // nhip: { dat, khoa, xem } mili giay, dien la he so hoat canh; rnd: chi bai kiem thu moi doi. Mac dinh la crypto.randomInt
-function taoLive({ store, Err, playerOf, mine, putW, tat = () => false, tile = () => undefined, nhip = {}, rnd = n => crypto.randomInt(n), env = process.env, chan = () => {}, nha = () => {}, traVe = () => {}, hu: hu0 = null, onHu = () => {}, cb = null, banThem = {}, vaoBan = () => false }) { // chan(pid, them, van), nha(pid, so, van), traVe(pid, so, luc), hu(id): { n, x } hay null la muc no hu dang bat, cb (cam ket bam, congbang.js): chi ban DEV truyen vao. banThem: { ma ban: ma tro }, ban rieng cung luat va muc tra voi tro do; ai vao duoc do vaoBan(ma, pid) quyet
+function taoLive({ store, Err, playerOf, mine, putW, tat = () => false, tile = () => undefined, nhip = {}, rnd = n => crypto.randomInt(n), env = process.env, chan = () => {}, nha = () => {}, traVe = () => {}, hu: hu0 = null, onHu = () => {}, cb = null, banThem = {}, vaoBan = () => false, mucBan = MUC_BAN }) { // chan(pid, them, van), nha(pid, so, van), traVe(pid, so, luc), hu(id): { n, x } hay null la muc no hu dang bat, cb (cam ket bam, congbang.js): chi ban DEV truyen vao. banThem: { ma ban: ma tro }, ban rieng cung luat va muc tra voi tro do; ai vao duoc do vaoBan(ma, pid) quyet
   const { db, q, tx } = store, N = { dat: 15000, khoa: 1200, xem: 4000, dien: 1, gom: 400, ...nhip };
   const loi = (st, m, them) => { throw new Err(st, m, them); };
   db.exec(BANG);
@@ -203,10 +205,11 @@ function taoLive({ store, Err, playerOf, mine, putW, tat = () => false, tile = (
     moCuoc(b, van);
     if ('tile' in c.body && c.body.tile !== (b.tile ?? null)) loi(400, 'Tỉ lệ trả vừa đổi. Đóng bàn rồi mở lại, hoặc đợi ván sau.');
     const l = cua !== null && typeof cua === 'object' && !Array.isArray(cua) ? Object.entries(cua) : [];
-    if (!l.length || !l.every(([k, v]) => b.luat.cua.has(k) && Number.isSafeInteger(v) && v >= IT_NHAT && v <= TOI_DA)) loi(400, `Cửa hoặc số chip không hợp lệ. Mỗi cửa đặt số nguyên từ ${IT_NHAT} chip.`);
+    const [mucMin, mucMax] = mucBan[b.goc] ?? [IT_NHAT, TOI_DA]; // mucBan {} thi chi giu muc chung cua ca sanh (test)
+    if (!l.length || !l.every(([k, v]) => b.luat.cua.has(k) && Number.isSafeInteger(v) && v >= mucMin && v <= TOI_DA)) loi(400, `Cửa hoặc số chip không hợp lệ. Mỗi cửa đặt số nguyên từ ${mucMin.toLocaleString('vi-VN')} chip.`);
     const lan = (b.lenh.get(pid) ?? 0) + 1; if (lan > 200) loi(429, 'Đặt quá nhiều lần trong một ván.');
     const cu = b.cuoc.get(pid), them = tong(cua), moi = { ...cu?.cua }, dat = (cu?.dat ?? 0) + them;
-    if (dat > TOI_DA) loi(400, 'Mỗi ván đặt tối đa 1.000.000.000 chip.');
+    if (dat > mucMax) loi(400, `Mỗi ván đặt tối đa ${mucMax.toLocaleString('vi-VN')} chip.`);
     for (const [k, v] of l) moi[k] = (moi[k] ?? 0) + v;
     cb?.gop(b.van, b.id, pid, c.body); // sai cam ket thi ca lenh huy
     chan(pid, them, dat, b.van); // b.van: luc mo van, cuoc tinh vao ngay do nhu luc rut va luc tra
@@ -300,4 +303,4 @@ function congNgoai({ store: { q, tx }, vi, tru, cong, hoanTra, loi, env, chan, n
     }),
   };
 }
-module.exports = { traTheo, taoLive, LUAT, xepLaiShoe, NHA_CUNG_CAP };
+module.exports = { traTheo, taoLive, LUAT, xepLaiShoe, NHA_CUNG_CAP, MUC_BAN };

@@ -4,7 +4,7 @@ const { taoDev } = require('../dev.js'), { taoBienLai } = require('../dev/bienla
 const doc = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
 
 async function mo(t, them) {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'omegavi-tk-')), app = taoDev({ dir, limits: { register: 1000 }, ...them });
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'omegavi-tk-')), app = taoDev({ live: { mucBan: {} }, dir, limits: { register: 1000 }, ...them });
   await new Promise(r => app.server.listen(0, '127.0.0.1', r));
   const port = app.server.address().port, origin = `http://127.0.0.1:${port}`;
   t.after(async () => { await app.close(); fs.rmSync(dir, { recursive: true, force: true }); });
@@ -111,7 +111,7 @@ test('Casino Live: luu theo live:<ban>:<van>; lenh them bi tu choi thi tra lai b
 
 // Ban Long Ho that: moi nguoi co chip o ban va mot kenh nghe; dat(may, nguoi) dat o van dang nhan cuoc
 async function banLive(t) {
-  const m = await mo(t, { live: { nhip: { dat: 4000, khoa: 10, xem: 60, dien: .05, gom: 10 } } }), b = m.app.casino.ban.longho, cho = ms => new Promise(r => setTimeout(r, ms));
+  const m = await mo(t, { live: { mucBan: {}, nhip: { dat: 4000, khoa: 10, xem: 60, dien: .05, gom: 10 } } }), b = m.app.casino.ban.longho, cho = ms => new Promise(r => setTimeout(r, ms));
   const vao = async p => {
     m.app.q('INSERT INTO lv_vi(pid, chip, nap) VALUES(?, 10000, 10000)').run(p.id);
     await new Promise(ok => { const r = http.get({ host: '127.0.0.1', port: m.port, path: '/api/live/nghe?ban=longho', agent: false, headers: { cookie: p.ck } }, s => { s.on('data', ok); s.on('error', () => {}); }); r.on('error', () => {}); t.after(() => r.destroy()); });

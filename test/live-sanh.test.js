@@ -34,7 +34,8 @@ async function mo({ ban = {}, kho = {}, hong = '', nguoi = { id: 7, name: 'An' }
 test('muc cuoc tren o dung bang muc may chu nhan', async () => {
   const g = doc('g/live.js').match(/DATL = \[(\S+), (\S+)\]/).slice(1).map(Number), m = doc('live.js');
   assert.deepEqual(g, [Number(m.match(/IT_NHAT = (\w+)/)[1]), Number(m.match(/TOI_DA = (\w+)/)[1])]);
-  const n = await mo(); assert.equal(n.html.match(/class="lvc-muc">10 - 1tỷ chip</g).length, 5);
+  const n = await mo(), muc = [...n.html.matchAll(/data-lvo="(\w+)"[\s\S]*?class="lvc-muc">([^<]*)</g)].map(x => x[1] + ':' + x[2]);
+  assert.deepEqual(muc, ['longho:1000 - 10tr chip', 'baccarat:10k - 1tỷ chip', 'roulette:100 - 1tr chip', 'sicbo:100 - 500k chip', 'xocdia:10 - 100k chip']);
 });
 
 test('giay con nhan cuoc: dem theo con cua may chu, het gio thi bao dang mo; may chu khong gui thi de trong', async () => {
@@ -111,16 +112,24 @@ test('tim ban: khong can dau, hoa thuong, khoang trang; hop voi vien loc va yeu 
 });
 
 test('moi ban cung mot khoang muc thi an o loc muc', async () => {
-  const n = await mo(); assert.match(n.html, /id="lvTim"/); assert.doesNotMatch(n.html, /lvMuc|Mọi mức cược/);
+  const n = await mo({ sua: s => s.replace(/muc: \[[^\]]*\], /g, '') }); assert.match(n.html, /id="lvTim"/); assert.doesNotMatch(n.html, /lvMuc|Mọi mức cược/);
 });
 
 test('loc theo muc cuoc: ban nhan muc do moi hien, hop voi tim va loai, giu khi ve lai', async () => {
-  const n = await mo({ sua: s => s.replace("longho: { ten: 'Rồng Hổ',", "longho: { muc: [1000, 5000], ten: 'Rồng Hổ',") });
-  n.muc(100); assert.deepEqual(n.day(), BAN.slice(1));
-  n.muc(1000); assert.deepEqual(n.day(), BAN);
+  const n = await mo({ sua: s => s.replace('muc: [1000, 1e7], ', 'muc: [1000, 5000], ') });
+  n.muc(100); assert.deepEqual(n.day(), ['roulette', 'sicbo', 'xocdia']);
+  n.muc(1000); assert.deepEqual(n.day(), ['longho', 'roulette', 'sicbo', 'xocdia']);
   assert.match(n.html, /id="lvMuc"/);
   n.muc(10000); await n.bam('lvloc', 'bai'); assert.deepEqual(n.day(), ['baccarat']);
   await n.ve(); assert.deepEqual(n.cac(), ['baccarat']); assert.match(n.html, /value="10000" selected/);
   n.go('rong'); assert.match(n.o('.lvc-day').innerHTML, /data-lvbo/);
   await n.bam('lvbo'); assert.deepEqual(n.day(), ['longho', 'baccarat']); assert.equal(n.o('lvMuc').value, '0');
+});
+
+test('muc cuoc tung ban khop giua may chu va giao dien', () => {
+  const m = doc('live.js'), g = doc('g/live.js');
+  const may = new Function(`return ${m.match(/const MUC_BAN = (\{[^;]*\});/)[1]}`)();
+  const giao = Object.fromEntries([...g.matchAll(/(\w+): \{ ten: '[^']*', mau: '[^']*', muc: (\[[^\]]*\]),/g)].map(x => [x[1], new Function(`return ${x[2]}`)()]));
+  assert.deepEqual(Object.keys(giao).sort(), Object.keys(may).sort());
+  for (const k of Object.keys(may)) assert.deepEqual(giao[k], may[k], k);
 });

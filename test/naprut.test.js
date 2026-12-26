@@ -6,7 +6,7 @@ const TEP = ['naprut.html', 'naprut-web.js', 'naprut.css', 'qt-naprut.html', 'qt
 const DUONG = ['POST nr/km/nhan', 'POST nr/km/ma', 'POST nr/km/xacnhan', 'GET admin/nr/km', ...['km', 'kmcau', 'kmnghi', 'kmgo'].map(x => 'POST admin/nr/' + x), 'GET nr', 'GET nr/vip', 'GET nr/nganhang', 'POST nr/chuyen', 'POST nr/the', 'POST nr/rut', 'POST nr/rut/huy', 'GET admin/nr', ...['gan', 'cong', 'tuchoi', 'rut', 'tk', 'vip', 'cau', 'the', 'dkc'].map(x => 'POST admin/nr/' + x)];
 
 async function mo(t, dev = true, them = {}) {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'nr-')), app = (dev ? taoDev : create)({ dir, limits: { register: 1e5 }, ...them });
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'nr-')), app = (dev ? taoDev : create)({ dir, limits: { register: 1e5 }, live: { mucBan: {} }, ...them });
   await new Promise(r => app.server.listen(0, '127.0.0.1', r));
   const o = `http://127.0.0.1:${app.server.address().port}`;
   t.after(async () => { await app.close(); fs.rmSync(dir, { recursive: true, force: true }); });
@@ -176,7 +176,7 @@ test('tài khoản nhận giả: bắt buộc tiền tố GIA- và chữ giả l
 });
 
 test('VIP: hạng theo tổng nạp đã cộng, ưu tiên hỗ trợ, nhân viên phụ trách, bàn riêng cùng luật; không tặng chip, không nới trần', async t => {
-  const m = await mo(t, true, { live: { nhip: { dat: 400, khoa: 20, xem: 20, dien: 0, gom: 5 } } }), p = await m.nguoi('khach_vip'), r = await m.nguoi('khach_thuong'), q = await m.quan(), hang = async () => (await p.get('nr/vip')).j.vip;
+  const m = await mo(t, true, { live: { mucBan: {}, nhip: { dat: 400, khoa: 20, xem: 20, dien: 0, gom: 5 } } }), p = await m.nguoi('khach_vip'), r = await m.nguoi('khach_thuong'), q = await m.quan(), hang = async () => (await p.get('nr/vip')).j.vip;
   const gui = async (ai, loai) => (await ai.post('ht/gui', { loai, tieude: 'Cần giúp một việc', noidung: 'Nội dung cần giúp đỡ.' })).j.id, phieu = id => m.app.q('SELECT muc, nguoi FROM ht_phieu WHERE id = ?').get(id);
   assert.equal(await hang(), null); await p.chuyen('khach_vip', 999); assert.equal(await hang(), null); await p.chuyen('khach_vip', 100); assert.equal((await hang()).ma, 'dong'); assert.equal(p.chip(), 109900, 'đúng tỉ giá, không cộng thêm');
   assert.equal((await q.lam('vip', { id: p.id, nv: 'quan_ly' })).status, 400, 'chưa đủ hạng'); assert.equal((await p.get('live/nghe?ban=longho-vip')).status, 403);
@@ -322,7 +322,7 @@ test('tự khóa đặt cược: chặn chuyển khoản, thẻ cào, cộng tay
 });
 
 test('bàn VIP: tự khóa, giới hạn ván, ngày và thời gian chặn y như bàn Rồng Hổ thường, tính chung một sổ', async t => {
-  const m = await mo(t, true, { live: { nhip: { dat: 20000, khoa: 20, xem: 20, dien: 0, gom: 5 } } }), p = await m.nguoi('khach_vip'), q = await m.quan();
+  const m = await mo(t, true, { live: { mucBan: {}, nhip: { dat: 20000, khoa: 20, xem: 20, dien: 0, gom: 5 } } }), p = await m.nguoi('khach_vip'), q = await m.quan();
   await q.cau({ vip: { dong: 100, bac: 200, vang: 300, kimcuong: 400 } }); await p.chuyen('khach_vip', 500); await p.post('live/nap', { uid: p.id, ver: m.app.q('SELECT ver FROM players WHERE id = ?').get(p.id).ver, so: 5000 });
   const vip = await layBan(t, m, p, 'longho-vip'), thuong = await layBan(t, m, p, 'longho'), han = muc => p.post('gioihan', { uid: p.id, muc }), so = () => m.app.q('SELECT dat FROM gh_ngay WHERE pid = ?').get(p.id).dat;
   const chan = async re => { const l = [await vip(100), await thuong(100)]; for (const r of l) { assert.equal(r.status, 403, r.chu); assert.match(r.chu, re); assert.equal(r.j.gioiHan, true); } assert.equal(l[0].j.error, l[1].j.error); };
@@ -428,7 +428,7 @@ test('liên kết trang nạp, rút ở quản trị khai đúng các vai đọc
 });
 
 test('bàn VIP với phần của cloud: cam kết băm chỉ cho người vào được bàn, biên lai mở được; canh sổ không ngừng nhầm vì nạp, rút giả lập', async t => {
-  const m = await mo(t, true, { canSoi: true, live: { nhip: { dat: 400, khoa: 20, xem: 20, dien: 0, gom: 5 } } }), p = await m.nguoi('khach_vip'), r = await m.nguoi('khach_thuong'), q = await m.quan(), ver = () => m.app.q('SELECT ver FROM players WHERE id = ?').get(p.id).ver;
+  const m = await mo(t, true, { canSoi: true, live: { mucBan: {}, nhip: { dat: 400, khoa: 20, xem: 20, dien: 0, gom: 5 } } }), p = await m.nguoi('khach_vip'), r = await m.nguoi('khach_thuong'), q = await m.quan(), ver = () => m.app.q('SELECT ver FROM players WHERE id = ?').get(p.id).ver;
   await q.cau({ vip: { dong: 100, bac: 200, vang: 300, kimcuong: 400 } }); await p.chuyen('khach_vip', 500); const rut = (await p.rut(10000)).j.id; await p.huy(rut); await q.lam('rut', { id: (await p.rut(10000)).j.id, duyet: true });
   assert.equal((await r.get('congbang/live?ban=longho-vip')).status, 403); await p.post('live/nap', { uid: p.id, ver: ver(), so: 1000 });
   const dat = await layBan(t, m, p, 'longho-vip'), k = (await p.get('congbang/live?ban=longho-vip')).j; assert.match(k.camKet, /^[0-9a-f]{64}$/); const x = await dat(100); assert.equal(x.status, 200, x.chu);
@@ -497,7 +497,7 @@ test('hạ tỉ giá rút: đơn cửa hàng đang chờ đã chốt giá tốt 
 });
 
 test('mất hạng VIP giữa chừng: ván sau bị mời ra khỏi bàn riêng, không nhận sự kiện nữa; người còn hạng và bàn thường không bị', async t => {
-  const m = await mo(t, true, { live: { nhip: { dat: 150, khoa: 20, xem: 20, dien: 0, gom: 5 } } }), p = await m.nguoi('khach_vip'), r = await m.nguoi('khach_lon'), q = await m.quan(), vip = x => q.cau({ vip: x });
+  const m = await mo(t, true, { live: { mucBan: {}, nhip: { dat: 150, khoa: 20, xem: 20, dien: 0, gom: 5 } } }), p = await m.nguoi('khach_vip'), r = await m.nguoi('khach_lon'), q = await m.quan(), vip = x => q.cau({ vip: x });
   await vip({ dong: 100, bac: 200, vang: 300, kimcuong: 400 }); await p.chuyen(p.ten, 300); await r.chuyen(r.ten, 2000);
   const nghe = async (x, ban) => { const ac = new AbortController(), s = await fetch(`${x.o}/api/live/nghe?ban=${ban}`, { headers: { cookie: x.ck() }, signal: ac.signal }), o = { st: s.status, chu: '', het: false }; t.after(() => ac.abort()); (async () => { try { for await (const b of s.body) o.chu += Buffer.from(b); o.het = true; } catch {} })(); return o; };
   const a = await nghe(p, 'longho-vip'), b = await nghe(r, 'longho-vip'), c = await nghe(p, 'longho'), doi = async f => { for (let i = 0; i < 300 && !f(); i++) await new Promise(x => setTimeout(x, 10)); return f(); }; assert.deepEqual([a.st, b.st, c.st], [200, 200, 200]); assert.ok(await doi(() => /event:van/.test(a.chu)));
@@ -530,7 +530,7 @@ test('tài khoản đã xóa rồi bị mở khóa nhầm: nội dung chuyển k
 test('máy chủ bị giết giữa lúc nạp, rút, hủy: mở lại không lệch sổ; gửi lại mọi lệnh cùng khóa thì chip vẫn chỉ cộng, trừ một lần', async t => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'nr-chet-')); t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
   // Chay o tien trinh rieng de SIGKILL that: khong co buoc dong co so du lieu
-  const ma0 = `const { taoDev } = require('./dev.js'), a = taoDev({ dir: process.argv[1], limits: { register: 1e5 } }); a.server.listen(0, '127.0.0.1', () => console.log('CONG ' + a.server.address().port));`;
+  const ma0 = `const { taoDev } = require('./dev.js'), a = taoDev({ live: { mucBan: {} }, dir: process.argv[1], limits: { register: 1e5 } }); a.server.listen(0, '127.0.0.1', () => console.log('CONG ' + a.server.address().port));`;
   const con = spawn(process.execPath, ['-e', ma0, dir], { cwd: ROOT, stdio: ['ignore', 'pipe', 'ignore'] }); t.after(() => con.kill('SIGKILL'));
   const cong = await new Promise((r, e) => { let s = ''; con.stdout.on('data', d => { s += d; const x = /CONG (\d+)/.exec(s); if (x) r(x[1]); }); con.on('exit', () => e(new Error('máy chủ con không mở được'))); });
   const goi = async (ck, p, b) => { const o = `http://127.0.0.1:${cong}`, r = await fetch(`${o}/api/${p}`, { method: b ? 'POST' : 'GET', headers: { cookie: ck, origin: o, 'content-type': 'application/json' }, body: b && JSON.stringify(b) }); return { st: r.status, j: await r.json(), ck: r.headers.getSetCookie().map(x => x.split(';')[0]).join('; ') }; };
@@ -541,7 +541,7 @@ test('máy chủ bị giết giữa lúc nạp, rút, hủy: mở lại không l
     (async () => { for (;;) { const s = (await goi(p.ck, 'nr')).j; if (s.chip < 10000) continue; const key = khoa(); p.rut.push(key); const r = await goi(p.ck, 'nr/rut', { uid: p.id, ver: s.ver, key, chip: 10000, nh: 0 }); if (r.st === 200 && p.rut.length % 2) await goi(p.ck, 'nr/rut/huy', { uid: p.id, id: r.j.id }); } })(),
   ]);
   await Promise.allSettled(chay); await chet;
-  const app = taoDev({ dir, limits: { register: 1e5 } }); await new Promise(r => app.server.listen(0, '127.0.0.1', r)); t.after(() => app.close());
+  const app = taoDev({ live: { mucBan: {} }, dir, limits: { register: 1e5 } }); await new Promise(r => app.server.listen(0, '127.0.0.1', r)); t.after(() => app.close());
   const o = `http://127.0.0.1:${app.server.address().port}`, gui = async (p, d, b) => { const r = await fetch(`${o}/api/${d}`, { method: 'POST', headers: { cookie: p.ck, origin: o, 'content-type': 'application/json' }, body: JSON.stringify({ uid: p.id, ...b }) }); return { st: r.status, j: await r.json() }; };
   const so = p => ({ chip: JSON.parse(app.q('SELECT w FROM players WHERE id = ?').get(p.id).w).chip, nap: app.q("SELECT TOTAL(chip) n FROM nr_xl WHERE pid = ? AND kq = 'cong'").get(p.id).n, giu: app.q("SELECT TOTAL(chip) n FROM nr_rut r WHERE pid = ? AND NOT EXISTS (SELECT 1 FROM nr_rut_xl x WHERE x.rut = r.id AND x.kq <> 'duyet')").get(p.id).n });
   const khop = () => { const d = app.soCai.doiChieu(); assert.deepEqual([d.lech, d.dut, d.khongRo], [[], [], []]); for (const p of ds) { const s = so(p); assert.equal(s.chip, s.nap - s.giu, p.ten); } };

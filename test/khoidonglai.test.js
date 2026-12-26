@@ -12,7 +12,7 @@ if (process.env.KDL_DIR) {
   let lay = 0; // KDL_HOAN: giet luc dang hoan cuoc Casino Live; KDL_LAY: giet ngay truoc lenh thu may lay lai so da tra vao bang gh_tra moi tao (nang cap)
   DatabaseSync.prototype.prepare = function (s) { if (E.KDL_HOAN && /^UPDATE lv_cuoc SET .*hoan = 1/.test(s)) chet = E.KDL_HOAN; if (/^INSERT INTO gh_tra SELECT/.test(s) && ++lay === +E.KDL_LAY) tu(); return prepare.call(this, s); };
   process.on('disconnect', () => process.exit(0)); // bai kiem thu chet thi may chu khong duoc song sot
-  const app = require('../dev.js').taoDev({ dir: E.KDL_DIR, canSoi: true, hanNghi: 60000, /* may nang: luong may nghi mo va nghi co the qua 10 s cua san pham */ live: { nhip: { dat: +E.KDL_DAT || 5000, khoa: 40, xem: 100, dien: .01, gom: 10 } } });
+  const app = require('../dev.js').taoDev({ dir: E.KDL_DIR, canSoi: true, hanNghi: 60000, /* may nang: luong may nghi mo va nghi co the qua 10 s cua san pham */ live: { mucBan: {}, nhip: { dat: +E.KDL_DAT || 5000, khoa: 40, xem: 100, dien: .01, gom: 10 } } });
   // Lenh co dau x-chet: gai trung dung COMMIT cua lenh. Duong nguoi choi: server.js mo giao dich o ngoai fn nen gai khi fn da xong; duong cong khai (dev/chip) tu mo giao dich trong fn nen gai truoc
   for (const r of Object.values(app.routes)) { const fn = r.fn; r.fn = c => { const luc = c.req.headers['x-chet'] || null, ngoai = r.role !== 'public'; if (!ngoai) chet ||= luc; const x = fn(c); if (ngoai) chet ||= luc; return x; }; }
   // Gai luc chot van Casino Live: rut ket qua xong thi COMMIT ke tiep la giao dich tra chip
