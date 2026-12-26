@@ -1,6 +1,7 @@
 /* Bo tro ban ca: moi tro mot vung nuoc (data-vung), chi khac mau */
 dialog.lu-tro{width:min(98vw,1120px);max-width:98vw;max-height:96dvh;padding:10px}
 .lu-tro h2{margin:2px 44px 4px;font-size:24px}
+.lu-tro .lu-dh{display:inline-flex;align-items:center;gap:4px;font-size:13px}.lu-tro .lu-dh select{font-size:13px;padding:2px 4px;border-radius:12px}
 .lu-tro .lu-hud{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-bottom:6px;font-size:13px}
 .lu-tro .lu-hud span{padding:2px 10px;border-radius:20px;background:linear-gradient(#0003,#0009),var(--nc,#0a4a9a);border:2px solid #e0a028;box-shadow:0 0 0 1px #4a2400,inset 0 1px 0 #fff6,0 2px 4px #0008;white-space:nowrap;font-weight:700}
 /* Chu so vang nhu tren canvas: chuyen mau tu kem xuong cam, vien nau dam, deu be ngang */
