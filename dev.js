@@ -161,7 +161,7 @@ const TEP = { '/dev': 'dev/index.html', '/dev/': 'dev/index.html', '/dev/dev.css
   '/toi': 'dev/toi.html', '/dev/toi.css': 'dev/toi.css', '/dev/toi.js': 'dev/toi.js', '/dev/toi-gioihan.js': 'dev/toi-gioihan.js', '/dev/congbang-tinh.js': 'congbang-tinh.js', '/congbang-tinh.js': 'congbang-tinh.js', '/dev/tinhlai-tho.js': 'dev/tinhlai-tho.js',
   '/dev/cansoi-quantri.js': 'dev/cansoi-quantri.js', '/dev/maycap-luat.js': 'dev/maycap-luat.js', '/dev/maycap-web.js': 'dev/maycap-web.js', '/dev/maycap-quantri.js': 'dev/maycap-quantri.js' };
 // Phan chi co o DEV, moi tep co ham gan(). server.js chi biet dev.them, goi LIVE khong co tep nao trong so nay
-const THEM = ['./gioithieu.js', './dautu.js', './baocao-dev.js', './phat-dev.js', './khuyenmai.js', './vanhanh.js', './khoiphuc.js', './datk.js', './minhbach.js', './marketing.js', './dev/caudao.js'];
+const THEM = ['./gioithieu.js', './dautu.js', './baocao-dev.js', './phat-dev.js', './khuyenmai.js', './vanhanh.js', './khoiphuc.js', './datk.js', './minhbach.js', './marketing.js', './vanban-qt.js', './dev/caudao.js'];
 function gan(captcha, canSoi, hanNghi) { // canSoi: tu ngung nhan cuoc khi so chip lech
   let dk, chanDat = () => {}, nhaDat = () => {}, cbl, traDat = () => {};
   return {
@@ -184,7 +184,7 @@ function gan(captcha, canSoi, hanNghi) { // canSoi: tu ngung nhan cuoc khi so ch
     routes({ store, pub, player, playerOf, mine, putW, countPlays, publicCfg, startSession, phatNoHu, lim, chot, skTien, nguon, admin, getPlayer, ghiNghi, day, phat, bao, casino, nghi }) {
       dk = taoDangKy({ store, lim, Err, pub, player, captcha });
       const gh = taoGioiHan({ store, Err, player, day }), cs = canSoi ? taoCanSoi({ store, Err, admin, bao, casino }) : null;
-      chanDat = (...a) => { cs?.chan(); gh.chan(...a); }; // lech so thi ngung truoc, roi moi toi gioi han cua nguoi choi
+      chanDat = (...a) => { cs?.chan(); store.kmChan?.(a[0], a[2] ?? a[1]); gh.chan(...a); }; // lech so thi ngung truoc, roi moi toi gioi han cua nguoi choi
       nhaDat = gh.nha; traDat = gh.traVe;
       const cc = congCu(store), trong = congCu({ ...store, tx: fn => fn() }); // trong: goi khi da o trong giao dich cua van
       // Van may chu dang giu, du ca bai up; van da xong thi bai nam trong vi. ep: van vua xong co bi ep khong

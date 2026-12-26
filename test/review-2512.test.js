@@ -43,7 +43,7 @@ test('DEV: trò tự ngừng có trong cấu hình quản trị, tài khoản m�
 test('gửi lại lệnh rút máy chủ nhận ra trùng thì trang không báo "Đã gửi lệnh rút"', async () => {
   let trung = false, bay = [], xong; const nut = {};
   const ctx = vm.createContext({ $: id => nut[id] ??= { ...el(), elements: { chip: { value: '20000' }, nh: { value: '0' } } }, document: { querySelectorAll: () => [], hidden: false }, setInterval() {}, crypto: require('node:crypto'), confirm: () => true, dich: String, fmt: String, usd: String, esc: String, goc: String, gio: String, loiTrang(e) { throw e; }, bao: m => { bay.push(m); xong?.(); },
-    api: async p => p === 'nr/rut' ? { trung } : { tuoi: true, uid: 1, ver: 1, chip: 0, gd: [], rut: [], hang: [], muc: { ds: [], tiGiaRut: 1, rutMin: 1, rutNgay: 1, rutDa: 0 }, tk: [], nhan: [] } });
+    api: async p => p === 'nr/rut' ? { trung } : { tuoi: true, uid: 1, ver: 1, chip: 0, gd: [], rut: [], hang: [], muc: { ds: [], tiGiaRut: 1, rutMin: 1, rutNgay: 1, rutDa: 0 }, dk: { con: 0 }, tk: [], nhan: [] } });
   vm.runInContext(doc('naprut-web.js'), ctx);
   vm.runInContext("tab = 'rut'; ", ctx);
   await new Promise(r => setImmediate(r));

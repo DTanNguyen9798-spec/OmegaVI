@@ -2705,4 +2705,53 @@ Cao thủ|Jago
 Ngân hàng Sao Biển (giả lập) GIA-#|Bank Bintang Laut (simulasi) GIA-#
 Ngân hàng Trăng Vịnh (giả lập) GIA-#|Bank Bulan Teluk (simulasi) GIA-#
 Ví Đom Đóm (giả lập) GIA-#|Dompet Kunang-kunang (simulasi) GIA-#
+Còn phải cược # chip tiền thưởng nữa mới rút được.|Anda harus bertaruh # chip bonus lagi sebelum bisa menarik.
+Đã cược # / # chip theo điều kiện thưởng|Sudah bertaruh # / # chip untuk syarat bonus
+Mỗi ván chỉ tính phần chip thắng hoặc thua thật, tối đa bằng tiền cược.|Tiap ronde hanya menghitung chip yang benar-benar dimenangkan atau hilang, paling banyak sebesar taruhan.
+Hòa vốn thì không tính.|Ronde impas tidak dihitung.
+Riêng bắn cá tính theo tiền đạn.|Permainan memancing menghitung biaya tembakan.
+Tuần này đã rút # / # chip|Ditarik minggu ini: # / # chip
+Tháng này đã rút # / # chip|Ditarik bulan ini: # / # chip
+Mỗi tuần rút tối đa # chip.|Anda bisa menarik paling banyak # chip per minggu.
+Mỗi tháng rút tối đa # chip.|Anda bisa menarik paling banyak # chip per bulan.
+Khuyến mãi nạp|Promo deposit
+Khoản nạp # chip nhận được khuyến mãi|Deposit # chip Anda berhak atas promo
+Không nhận thì khoản nạp này không có điều kiện cược.|Jika tidak diambil, deposit ini tanpa syarat taruhan.
+Nhận khuyến mãi|Ambil promo
+Được cộng dồn|Bisa digabung
+Thưởng # chip|Bonus # chip
+Tổng phải cược # chip|Total taruhan wajib # chip
+Thưởng #%, nhiều nhất # chip|Bonus #%, maksimal # chip
+Nạp từ # chip|Deposit mulai # chip
+Đến hết ngày|Sampai akhir tanggal
+Nạp xong thì chọn khuyến mãi ngay ở trang này, trong # giờ.|Setelah deposit, pilih promo di halaman ini dalam # jam.
+Khuyến mãi của bạn đang được xem xét.|Promo Anda sedang ditinjau.
+Tiền cược tạm chưa tính, lệnh rút chờ người duyệt.|Taruhan sementara tidak dihitung, penarikan menunggu persetujuan petugas.
+Đã cược # / # chip|Sudah bertaruh # / # chip
+Lúc này rút được nhiều nhất # chip|Saat ini bisa menarik maksimal # chip
+Thưởng cao nhất tính trước.|Bonus terbesar dihitung lebih dulu.
+Xong cái nào thì thưởng vào ví và rút được ngay.|Setiap bonus yang selesai masuk dompet dan langsung bisa ditarik.
+Tiền nạp rút được khi xong hết.|Deposit bisa ditarik setelah semuanya selesai.
+Thắng hay thua đều tính.|Menang maupun kalah tetap dihitung.
+Đặt hai cửa đối nhau chỉ tính phần chênh.|Taruhan di dua sisi berlawanan hanya dihitung selisihnya.
+Hòa và hoàn cược không tính.|Seri dan taruhan yang dikembalikan tidak dihitung.
+Mỗi ván đặt nhiều nhất # chip khi còn điều kiện|Maksimal # chip per ronde selama syarat belum selesai
+Trò không tính|Game yang tidak dihitung
+Trò chỉ tính một phần|Game yang dihitung sebagian
+Đã trả thưởng|Bonus dibayar
+Đã bỏ thưởng|Bonus dibatalkan
+Đã nhận khuyến mãi.|Promo diambil.
+Xem tiến độ ở mục Rút.|Lihat progres di tab Tarik.
+Chọn ít nhất một khuyến mãi.|Pilih setidaknya satu promo.
+Không có khoản nạp này.|Deposit ini tidak ada.
+Khoản nạp này đã nhận khuyến mãi rồi.|Deposit ini sudah mengambil promo.
+Khuyến mãi này không còn nhận được.|Promo ini tidak tersedia lagi.
+Chỉ nhận khuyến mãi trong # giờ sau khi nạp.|Promo hanya bisa diambil dalam # jam setelah deposit.
+Bạn đang tự khóa đặt cược nên không nhận khuyến mãi được.|Anda mengunci taruhan sendiri, jadi promo tidak bisa diambil.
+Khuyến mãi của bạn đang được xem xét, chưa nhận thêm được.|Promo Anda sedang ditinjau, belum bisa mengambil lagi.
+Đã rút chip sau khi nạp nên khoản này không nhận khuyến mãi được.|Chip sudah ditarik setelah deposit ini, jadi tidak bisa mendapat promo.
+Số chip còn lại ít hơn khoản nạp nên khoản này không nhận khuyến mãi được.|Sisa chip kurang dari deposit ini, jadi tidak bisa mendapat promo.
+Đang có khuyến mãi nạp: mỗi ván đặt nhiều nhất # chip.|Promo deposit sedang aktif: maksimal # chip per ronde.
+Đang có khuyến mãi nạp chưa xong: lúc này rút được nhiều nhất # chip.|Promo deposit belum selesai: saat ini bisa menarik maksimal # chip.
+Phần còn lại rút được khi xong hết điều kiện.|Sisanya bisa ditarik setelah semua syarat terpenuhi.
 `);

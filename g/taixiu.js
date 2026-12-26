@@ -12,7 +12,8 @@
     ve(...a);
     const [dice, , kq] = a;
     // Khung vat goc om ca ban lan hai nut; nut duoi hai cua ghi "Dat cuoc" (ten cua da ghi to tren o)
-    document.querySelector('#body .table')?.insertAdjacentHTML?.('afterbegin', '<span class="cs-khung" aria-hidden="true"></span>');
+    // Cuoi ban, khong dau ban: CSS gan vi xuc xac theo nth-of-type (dien.css), chen truoc se lech so thu tu
+    document.querySelector('#body .table')?.insertAdjacentHTML?.('beforeend', '<span class="cs-khung" aria-hidden="true"></span>');
     for (const id of ['tai', 'xiu']) { const b = $(id); if (b?.setAttribute) { b.setAttribute('aria-label', 'Đặt cược ' + b.textContent); b.textContent = 'Đặt cược'; } }
     // Danh so sau mat de CSS gan hinh: mat dau la ket qua, hai mat doi nhau cong lai bang 7
     for (const c of document.querySelectorAll('#body .table .cube')) {

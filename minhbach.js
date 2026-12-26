@@ -135,7 +135,7 @@ function gan({ store, Err, pub, cfg }, { giu = GIU, han = HAN } = {}) {
   return {
     soDo, denTra, routes: { 'GET /api/minhbach': pub(0, xem) },
     file: p => Object.hasOwn(TEP, p) ? TEP[p] : null,
-    html: (f, d) => f === 'index.html' ? d.replace('<section id="lobby">', '<p style="margin:10px 0"><a class="go" href="minhbach.html" style="display:block;text-align:center;text-decoration:none">Tỉ lệ trả công khai</a></p><section id="lobby">') : d,
+    html: (f, d) => d, // khong con chen nut tren sanh
     dong: () => { dong = true; luong?.terminate(); },
   };
 }

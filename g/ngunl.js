@@ -2705,4 +2705,53 @@ Cao thủ|Meester
 Ngân hàng Sao Biển (giả lập) GIA-#|Zeesterbank (gesimuleerd) GIA-#
 Ngân hàng Trăng Vịnh (giả lập) GIA-#|Baaimaanbank (gesimuleerd) GIA-#
 Ví Đom Đóm (giả lập) GIA-#|Vuurvliegwallet (gesimuleerd) GIA-#
+Còn phải cược # chip tiền thưởng nữa mới rút được.|Je moet nog # bonuschips inzetten voordat je kunt opnemen.
+Đã cược # / # chip theo điều kiện thưởng|# / # chips ingezet voor de bonusvoorwaarde
+Mỗi ván chỉ tính phần chip thắng hoặc thua thật, tối đa bằng tiền cược.|Elke ronde telt alleen de werkelijk gewonnen of verloren chips, tot het ingezette bedrag.
+Hòa vốn thì không tính.|Rondes zonder winst of verlies tellen niet.
+Riêng bắn cá tính theo tiền đạn.|Bij visspellen tellen de kosten van de schoten.
+Tuần này đã rút # / # chip|Deze week opgenomen: # / # chips
+Tháng này đã rút # / # chip|Deze maand opgenomen: # / # chips
+Mỗi tuần rút tối đa # chip.|Je kunt maximaal # chips per week opnemen.
+Mỗi tháng rút tối đa # chip.|Je kunt maximaal # chips per maand opnemen.
+Khuyến mãi nạp|Stortingsacties
+Khoản nạp # chip nhận được khuyến mãi|Uw storting van # chips komt in aanmerking voor acties
+Không nhận thì khoản nạp này không có điều kiện cược.|Zonder actie heeft deze storting geen inzetvoorwaarde.
+Nhận khuyến mãi|Acties claimen
+Được cộng dồn|Combineerbaar
+Thưởng # chip|Bonus: # chips
+Tổng phải cược # chip|Totaal in te zetten: # chips
+Thưởng #%, nhiều nhất # chip|#% bonus, maximaal # chips
+Nạp từ # chip|Storting vanaf # chips
+Đến hết ngày|Tot en met
+Nạp xong thì chọn khuyến mãi ngay ở trang này, trong # giờ.|Kies na het storten binnen # uur uw acties op deze pagina.
+Khuyến mãi của bạn đang được xem xét.|Uw acties worden beoordeeld.
+Tiền cược tạm chưa tính, lệnh rút chờ người duyệt.|Inzetten tellen voorlopig niet en opnames wachten op goedkeuring door een medewerker.
+Đã cược # / # chip|Ingezet: # / # chips
+Lúc này rút được nhiều nhất # chip|U kunt nu maximaal # chips opnemen
+Thưởng cao nhất tính trước.|De hoogste bonus telt eerst.
+Xong cái nào thì thưởng vào ví và rút được ngay.|Elke voltooide bonus gaat naar uw portemonnee en is direct opneembaar.
+Tiền nạp rút được khi xong hết.|De storting is opneembaar zodra alles is voltooid.
+Thắng hay thua đều tính.|Winst en verlies tellen allebei.
+Đặt hai cửa đối nhau chỉ tính phần chênh.|Bij tegengestelde inzetten telt alleen het verschil.
+Hòa và hoàn cược không tính.|Gelijkspel en terugbetaalde inzetten tellen niet.
+Mỗi ván đặt nhiều nhất # chip khi còn điều kiện|Maximaal # chips per ronde zolang de voorwaarde openstaat
+Trò không tính|Spellen die niet tellen
+Trò chỉ tính một phần|Spellen die deels tellen
+Đã trả thưởng|Bonus uitbetaald
+Đã bỏ thưởng|Bonus geannuleerd
+Đã nhận khuyến mãi.|Acties geclaimd.
+Xem tiến độ ở mục Rút.|Bekijk de voortgang op het tabblad Opnemen.
+Chọn ít nhất một khuyến mãi.|Kies minstens één actie.
+Không có khoản nạp này.|Deze storting bestaat niet.
+Khoản nạp này đã nhận khuyến mãi rồi.|Voor deze storting zijn al acties geclaimd.
+Khuyến mãi này không còn nhận được.|Deze actie is niet meer beschikbaar.
+Chỉ nhận khuyến mãi trong # giờ sau khi nạp.|Acties zijn alleen binnen # uur na de storting te claimen.
+Bạn đang tự khóa đặt cược nên không nhận khuyến mãi được.|U hebt inzetten zelf geblokkeerd en kunt geen acties claimen.
+Khuyến mãi của bạn đang được xem xét, chưa nhận thêm được.|Uw acties worden beoordeeld; u kunt er nog geen bij claimen.
+Đã rút chip sau khi nạp nên khoản này không nhận khuyến mãi được.|Er zijn chips opgenomen na deze storting, dus acties zijn niet mogelijk.
+Số chip còn lại ít hơn khoản nạp nên khoản này không nhận khuyến mãi được.|U hebt minder chips over dan deze storting, dus acties zijn niet mogelijk.
+Đang có khuyến mãi nạp: mỗi ván đặt nhiều nhất # chip.|Er loopt een stortingsactie: maximaal # chips per ronde.
+Đang có khuyến mãi nạp chưa xong: lúc này rút được nhiều nhất # chip.|Een stortingsactie is niet voltooid: u kunt nu maximaal # chips opnemen.
+Phần còn lại rút được khi xong hết điều kiện.|De rest is opneembaar zodra aan alle voorwaarden is voldaan.
 `);

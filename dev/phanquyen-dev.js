@@ -8,7 +8,11 @@ const MUC = [
   m('htmau', 'Bản DEV', 'Mẫu trả lời hỗ trợ', { sua: ['Sửa mẫu trả lời, nạp phiếu mẫu.', 'POST ht/mau', 'POST ht/phieumau'] }, { can: ['hotro.xem'] }),
   m('cuahang', 'Bản DEV', 'Cửa hàng (mô phỏng)', { xem: ['Sổ đơn và đối soát.', 'GET ch'], sua: ['Khóa mua của người chơi. Không mở khóa được.', 'POST ch/khoa'], duyet: ['Giao hoặc hủy đơn chờ, hoàn đơn, mở khóa mua.', 'POST ch/cho', 'POST ch/hoan', 'POST ch/khoa'] }, { chu: 'Đổi gói chip' }),
   m('naprut', 'Bản DEV', 'Nạp, rút, VIP (giả lập)', { xem: ['Giao dịch nạp, lệnh rút, hạng VIP.', 'GET nr'], sua: ['Tài khoản nhận giả, nhân viên phụ trách VIP.', 'POST nr/tk', 'POST nr/vip'], duyet: ['Gán, cộng tay, từ chối giao dịch nạp; duyệt lệnh rút.', 'POST nr/gan', 'POST nr/cong', 'POST nr/tuchoi', 'POST nr/rut'] }, { chu: 'Đổi tỉ giá và mức, tạo thẻ cào' }),
+  m('dkcuoc', 'Bản DEV', 'Điều kiện cược, trần rút', { sua: ['Bật tắt điều kiện cược cho chip thưởng, đổi hệ số và trần rút tuần, tháng.', 'POST nr/dkc'] }, { can: ['naprut.xem'] }),
+  m('khuyennap', 'Bản DEV', 'Khuyến mãi nạp, nghi bào khuyến mãi', { xem: ['Danh sách khuyến mãi nạp, luật tính cược, các vụ nghi và bằng chứng.', 'GET nr/km'], sua: ['Tạo, sửa khuyến mãi nạp; bật cộng dồn, tỉ lệ tính cược từng trò, trần cược mỗi ván, ngưỡng nghi vấn.', 'POST nr/km', 'POST nr/kmcau'], duyet: ['Bỏ nghi hoặc xác nhận bào khuyến mãi.', 'POST nr/kmnghi'] }, { can: ['naprut.xem'] }),
   m('marketing', 'Bản DEV', 'Marketing (mô phỏng)', { xem: ['Chiến dịch, nước được duyệt, số theo ngày.', 'GET mk'], sua: ['Tạo, bật tắt, xóa chiến dịch, nhập số, bỏ duyệt nước.', 'POST mk/cd', 'POST mk/bat', 'POST mk/xoa', 'POST mk/ngay', 'POST mk/mau', 'POST mk/nuoc'] }, { chu: 'Duyệt nước được chạy' }),
+  // Khong vai nao co san: mac dinh chi Chu, Chu giao them o trang Phan quyen
+  m('vanban', 'Bản DEV', 'Điều khoản và Riêng tư', { xem: ['Nội dung, lịch sử phiên bản, thông tin đơn vị vận hành.', 'GET vanban'], sua: ['Sửa, đặt ngày hiệu lực, đưa về mặc định.', 'POST vanban', 'POST vanban/macdinh'] }),
 ];
 const CHI_CHU = [
   ['Hệ số điểm và ngưỡng cả hệ thống của lệnh cần người thứ hai duyệt', 'POST pt/nguong'],
@@ -30,7 +34,8 @@ const NHAT_KY_CHU = ['Thêm số suất cho gói đầu tư', 'Tạm tắt gói 
   'Tạm tắt bộ mã khuyến mãi', 'Sửa bộ mã khuyến mãi', 'Tạo bộ mã khuyến mãi', 'Tạo mã khuyến mãi', 'Khóa mã khuyến mãi', 'Mở mã khuyến mãi', 'Đổi quyền đại lý',
   'Duyệt đặt lại mật khẩu', 'Từ chối đặt lại mật khẩu', 'Mở lại mật khẩu cũ', 'Khóa thưởng', 'Mở khóa thưởng',
   'Vào bàn (DEV)', 'Bỏ ép bài (DEV)', 'Ép bài ván sau (DEV)', 'Chọn lá sắp ra (DEV)', 'Chỉnh cấp máy (DEV)', 'Máy tự đấu (DEV)', 'Đặt lại việc học của máy (DEV)',
-  'Tự ngừng nhận cược', 'Mở lại nhận cược', 'Tự ngừng nhận cược một trò', 'Mở lại nhận cược một trò', 'Bật tự ngừng trò trả lệch', 'Tắt tự ngừng trò trả lệch', 'Đổi ngưỡng duyệt', 'Đổi gói chip (mô phỏng)', 'Đổi cấu hình nạp, rút, VIP (giả lập)', 'Tạo thẻ cào giả lập'];
+  'Tự ngừng nhận cược', 'Mở lại nhận cược', 'Tự ngừng nhận cược một trò', 'Mở lại nhận cược một trò', 'Bật tự ngừng trò trả lệch', 'Tắt tự ngừng trò trả lệch', 'Đổi ngưỡng duyệt', 'Đổi gói chip (mô phỏng)', 'Đổi cấu hình nạp, rút, VIP (giả lập)', 'Đổi điều kiện cược, trần rút (giả lập)', 'Tạo thẻ cào giả lập',
+  'Tạo khuyến mãi nạp', 'Sửa khuyến mãi nạp', 'Đổi luật khuyến mãi nạp', 'Nghi bào khuyến mãi', 'Xác nhận bào khuyến mãi', 'Bỏ nghi bào khuyến mãi'];
 const MAC_DINH = {
   hotro: 'hotro.xem hotro.sua cuahang.xem cuahang.sua naprut.xem naprut.duyet',
   ketoan: 'phat.xem cuahang.xem naprut.xem marketing.xem',
@@ -39,7 +44,7 @@ const MAC_DINH = {
 // Mot duong lam hai viec khac quyen nhau: xem them noi dung lenh
 const THEO_BODY = { 'POST ch/khoa': b => b.khoa === false ? 'cuahang.duyet' : 'cuahang.sua' };
 // Lien ket qt-*.html o trang quan tri: hien cho ai doc duoc duong nay
-const LIEN_KET = { 'qt-hotro.html': 'GET ht', 'qt-cuahang.html': 'GET ch', 'qt-naprut.html': 'GET nr', 'qt-marketing.html': 'GET mk', 'qt-khoiphuc.html': 'GET kp', 'qt-datk.html': 'GET datk', 'qt-dautu.html': 'GET dt', 'qt-gioithieu.html': 'GET gt', 'qt-khuyenmai.html': 'GET km' };
+const LIEN_KET = { 'qt-hotro.html': 'GET ht', 'qt-cuahang.html': 'GET ch', 'qt-naprut.html': 'GET nr', 'qt-marketing.html': 'GET mk', 'qt-khoiphuc.html': 'GET kp', 'qt-datk.html': 'GET datk', 'qt-dautu.html': 'GET dt', 'qt-gioithieu.html': 'GET gt', 'qt-khuyenmai.html': 'GET km', 'qt-vanban.html': 'GET vanban' };
 // Noi vao cau giai thich han muc o muc Phan quyen (admin-pt.js)
 const HAN_MUC_THEM = '; mức phát chip và cộng tay nạp giả lập. Giao đơn chờ của cửa hàng mô phỏng không tính vào hạn mức này';
 module.exports = { HAN_MUC_THEM, MUC, AI_CUNG, NHAT_KY_CHU, CHI_CHU, MAC_DINH, THEO_BODY, LIEN_KET };

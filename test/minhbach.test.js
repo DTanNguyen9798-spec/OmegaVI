@@ -116,10 +116,10 @@ test('gọi dồn dập chỉ tính một lần; quá hạn thì trả số cũ 
   const h = gan({ store: app, Err, pub, cfg }, { han: 1 }), n2 = dem.mo; for (let i = 0; i < 5; i++) await assert.rejects(async () => h.routes['GET /api/minhbach'](), { status: 503 }); assert.equal(dem.mo - n2, 1); h.dong();
 });
 
-test('DEV có trang và lối vào ở sảnh, khách xem được; LIVE không có trang, đường hay lối vào', async t => {
+test('DEV có trang, khách xem được nhưng sảnh không có lối vào; LIVE không có trang, đường hay lối vào', async t => {
   const d = await mo(t), l = await mo(t, false);
   for (const f of ['minhbach.html', 'minhbach-web.js']) { assert.equal((await d.goi(f)).status, 200); assert.equal((await l.goi(f)).status, 404); }
-  assert.equal((await d.goi('minhbach.js')).status, 404); assert.equal((await l.goi('api/minhbach')).status, 404); assert.match((await d.goi('')).chu, /href="minhbach\.html"/); assert.doesNotMatch((await l.goi('')).chu, /minhbach/);
+  assert.equal((await d.goi('minhbach.js')).status, 404); assert.equal((await l.goi('api/minhbach')).status, 404); assert.doesNotMatch((await d.goi('')).chu, /minhbach/); assert.doesNotMatch((await l.goi('')).chu, /minhbach/);
   const html = (await d.goi('minhbach.html')).chu; assert.match(html, /<script src="phong\.js" async>/); assert.doesNotMatch(html, /fonts\.googleapis/); assert.match(html, /trung bình dài hạn/);
   for (const f of [...require('../tep-live.js').TRANG, ...require('../tep-live.js').MAYCHU]) assert.doesNotMatch(f, /minhbach/);
 });

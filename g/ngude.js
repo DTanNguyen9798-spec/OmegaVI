@@ -2705,4 +2705,53 @@ Cao thủ|Meister
 Ngân hàng Sao Biển (giả lập) GIA-#|Seestern-Bank (simuliert) GIA-#
 Ngân hàng Trăng Vịnh (giả lập) GIA-#|Buchtmond-Bank (simuliert) GIA-#
 Ví Đom Đóm (giả lập) GIA-#|Glühwürmchen-Wallet (simuliert) GIA-#
+Còn phải cược # chip tiền thưởng nữa mới rút được.|Vor der Auszahlung müssen Sie noch # Bonus-Chips setzen.
+Đã cược # / # chip theo điều kiện thưởng|# / # Chips der Bonusbedingung gesetzt
+Mỗi ván chỉ tính phần chip thắng hoặc thua thật, tối đa bằng tiền cược.|Jede Runde zählt nur die tatsächlich gewonnenen oder verlorenen Chips, höchstens den Einsatz.
+Hòa vốn thì không tính.|Runden ohne Gewinn und Verlust zählen nicht.
+Riêng bắn cá tính theo tiền đạn.|Bei Angelspielen zählen die Kosten der Schüsse.
+Tuần này đã rút # / # chip|Diese Woche ausgezahlt: # / # Chips
+Tháng này đã rút # / # chip|Diesen Monat ausgezahlt: # / # Chips
+Mỗi tuần rút tối đa # chip.|Sie können höchstens # Chips pro Woche auszahlen.
+Mỗi tháng rút tối đa # chip.|Sie können höchstens # Chips pro Monat auszahlen.
+Khuyến mãi nạp|Einzahlungsaktionen
+Khoản nạp # chip nhận được khuyến mãi|Ihre Einzahlung von # Chips berechtigt zu Aktionen
+Không nhận thì khoản nạp này không có điều kiện cược.|Ohne Aktion hat diese Einzahlung keine Umsatzbedingung.
+Nhận khuyến mãi|Aktionen annehmen
+Được cộng dồn|Kombinierbar
+Thưởng # chip|Bonus: # Chips
+Tổng phải cược # chip|Insgesamt zu setzen: # Chips
+Thưởng #%, nhiều nhất # chip|#% Bonus, höchstens # Chips
+Nạp từ # chip|Einzahlung ab # Chips
+Đến hết ngày|Bis einschließlich
+Nạp xong thì chọn khuyến mãi ngay ở trang này, trong # giờ.|Wählen Sie nach der Einzahlung binnen # Stunden Ihre Aktionen auf dieser Seite.
+Khuyến mãi của bạn đang được xem xét.|Ihre Aktionen werden geprüft.
+Tiền cược tạm chưa tính, lệnh rút chờ người duyệt.|Einsätze zählen vorerst nicht, Auszahlungen warten auf eine manuelle Freigabe.
+Đã cược # / # chip|Gesetzt: # / # Chips
+Lúc này rút được nhiều nhất # chip|Derzeit können Sie höchstens # Chips auszahlen
+Thưởng cao nhất tính trước.|Der höchste Bonus zählt zuerst.
+Xong cái nào thì thưởng vào ví và rút được ngay.|Jeder erfüllte Bonus kommt in Ihre Wallet und ist sofort auszahlbar.
+Tiền nạp rút được khi xong hết.|Die Einzahlung ist auszahlbar, wenn alles erfüllt ist.
+Thắng hay thua đều tính.|Gewonnene und verlorene Runden zählen.
+Đặt hai cửa đối nhau chỉ tính phần chênh.|Bei gegensätzlichen Wetten zählt nur die Differenz.
+Hòa và hoàn cược không tính.|Unentschieden und erstattete Einsätze zählen nicht.
+Mỗi ván đặt nhiều nhất # chip khi còn điều kiện|Höchstens # Chips pro Runde, solange die Bedingung offen ist
+Trò không tính|Spiele, die nicht zählen
+Trò chỉ tính một phần|Spiele, die teilweise zählen
+Đã trả thưởng|Bonus ausgezahlt
+Đã bỏ thưởng|Bonus gestrichen
+Đã nhận khuyến mãi.|Aktionen angenommen.
+Xem tiến độ ở mục Rút.|Den Fortschritt sehen Sie im Reiter Auszahlen.
+Chọn ít nhất một khuyến mãi.|Wählen Sie mindestens eine Aktion.
+Không có khoản nạp này.|Diese Einzahlung gibt es nicht.
+Khoản nạp này đã nhận khuyến mãi rồi.|Für diese Einzahlung wurden bereits Aktionen angenommen.
+Khuyến mãi này không còn nhận được.|Diese Aktion ist nicht mehr verfügbar.
+Chỉ nhận khuyến mãi trong # giờ sau khi nạp.|Aktionen gelten nur binnen # Stunden nach der Einzahlung.
+Bạn đang tự khóa đặt cược nên không nhận khuyến mãi được.|Sie haben das Setzen selbst gesperrt und können keine Aktionen annehmen.
+Khuyến mãi của bạn đang được xem xét, chưa nhận thêm được.|Ihre Aktionen werden geprüft, weitere sind noch nicht möglich.
+Đã rút chip sau khi nạp nên khoản này không nhận khuyến mãi được.|Nach dieser Einzahlung wurden Chips ausgezahlt, daher sind keine Aktionen möglich.
+Số chip còn lại ít hơn khoản nạp nên khoản này không nhận khuyến mãi được.|Sie haben weniger Chips übrig als eingezahlt, daher sind keine Aktionen möglich.
+Đang có khuyến mãi nạp: mỗi ván đặt nhiều nhất # chip.|Eine Einzahlungsaktion läuft: höchstens # Chips pro Runde.
+Đang có khuyến mãi nạp chưa xong: lúc này rút được nhiều nhất # chip.|Eine Einzahlungsaktion ist offen: derzeit höchstens # Chips auszahlbar.
+Phần còn lại rút được khi xong hết điều kiện.|Der Rest ist auszahlbar, wenn alle Bedingungen erfüllt sind.
 `);

@@ -54,8 +54,27 @@ C. Các trò còn lại: đối chiếu đặc tả và dựng hình mới, mỗ
 - Casino Live: mỗi bàn một mức cược riêng (chủ dự án chốt). Làm ở DEV, chỉnh được trong quản trị, LIVE giữ nguyên. Mức mặc định tự chọn, mỗi cửa: Xóc Đĩa 10-100.000; Sicbo 100-500.000; Roulette 100-1 triệu; Rồng Hổ 1.000-10 triệu; Baccarat 10.000-1 tỷ. Máy chủ chặn đúng mức, bộ lọc mức ở sảnh hiện lại. Làm sau khi xong điều kiện cược (cùng đụng chip).
 - Điều kiện cược và trần rút chỉnh trong quản trị; chặn theo nước và bật/tắt hỏi ngày sinh trong quản trị; Điều khoản, Riêng tư dịch và sửa được; đo tải máy nghĩ có biểu đồ, nhiều cấp, cảnh báo, ước tính doanh thu.
 - Chủ dự án chốt (26/12): thua sạch chip vẫn GIỮ điều kiện cược còn lại, không tự xóa.
-- Chủ dự án chốt (26/12) khuyến mãi nạp: nhận khuyến mãi thì phải cược đủ (tiền nạp + tiền thưởng) mới rút được, ván thắng hay thua đều tính. Mặc định không cộng dồn khuyến mãi. Quản trị chỉnh được tỉ lệ và cách tính, có nút cho cộng dồn và chọn khuyến mãi nào được cộng dồn. Làm sau khi review xong điều kiện cược (commit 38fb7dd). Đã báo chủ dự án: đặt hai cửa đối nhau sẽ lách được cách tính này.
+- Khuyến mãi nạp, luật chủ dự án chốt lại (26/12, thay mọi cách hiểu trước). Làm sau khi review xong điều kiện cược (commit 38fb7dd):
+  - Một lần nạp thỏa nhiều khuyến mãi thì người chơi nhận được tất cả. Điều kiện mỗi khuyến mãi = (tiền nạp + tiền thưởng của nó) x tỉ lệ (mặc định 1), ván thắng hay thua đều tính.
+  - KHÔNG cộng dồn (mặc định): mỗi chip cược chỉ tính cho một khuyến mãi, nên tổng phải cược = tổng điều kiện của các khuyến mãi. Ví dụ nạp 10tr, thưởng 5tr, 3tr, 1tr: 15 + 13 + 11 = 39tr. Cược tính trước cho khuyến mãi có thưởng cao nhất; xong cái nào thì trả thưởng cái đó, rút được phần thưởng đó. Tiền nạp chỉ rút được khi xong hết.
+  - CỘNG DỒN (quản trị bật và chọn khuyến mãi nào): chủ dự án chốt 26/12: tiền nạp tính một lần, cộng tổng tiền thưởng, ví dụ trên là 10 + 9 = 19tr.
+  - Quản trị chỉnh tỉ lệ, cách tính, bật cộng dồn, chọn nhóm. Nạp không nhận khuyến mãi thì không có điều kiện này.
+  - Chống bào khuyến mãi (chủ dự án yêu cầu rào mọi trường hợp):
+    a. Một người đặt hai cửa đối nhau hay phủ gần hết cửa (roulette, sicbo, xóc đĩa...): chỉ tính phần thật sự chịu rủi ro.
+    b. Nhiều tài khoản cùng ván đặt đối nhau, kể cả khác vùng, khác mạng, khác thiết bị, và kể cả lệch 30-70 rồi 70-30: soi gộp nhiều ván theo cặp và theo nhóm (tổng hai bên bù nhau, tỉ lệ ván chung đối nhau, cùng khuyến mãi), không chỉ từng ván. Nghi thì tạm không tính cược, giữ lệnh rút cho người duyệt, cảnh báo quản trị; không tự tịch thu vì người lạ có thể trùng ngẫu nhiên.
+    c. Rút sớm ở hệ số sát 1, trò người giỏi thu trên 100% (Tiến Lên, Đếm Lá): tỉ lệ tính cược riêng từng trò, quản trị chỉnh.
+    d. Trần cược mỗi ván khi còn điều kiện; nhiều tài khoản cùng nhận một khuyến mãi; nạp rồi hủy, hoàn; chuyển chip giữa tài khoản.
+    e. Có test mô phỏng từng cách bào và đo cả tỉ lệ bắt nhầm người chơi thường. Agent khác review.
 - Sự kiện lễ (26/12): Tết Tây, Tết Ta, Trung Thu, Noel, 30/4, 1/5, 2/9; quản trị thêm hình; hiện ở sảnh, popup, bảng quảng cáo, hàng chữ chạy trên đầu.
+- Quảng cáo và popup chung cho trang (26/12): nhận hình động, video ngắn, gắn link; chọn hiện ở bảng, popup hay cả hai. Đang làm cùng phần sự kiện lễ.
+
+## Chủ dự án chốt ngày 26/12 (khuyến mãi nạp, làm TRƯỚC mục "Sẵn sàng")
+1. Nhớ thiết bị ngay cả khi xóa tài khoản (không cho nhận lại khuyến mãi). Người nhận khuyến mãi phải xác minh bằng số điện thoại. Cùng máy được dùng hai số điện thoại; lạm dụng thì cảnh cáo hai lần, lần ba khóa tài khoản.
+2. Tỉ lệ 1 bị lợi dụng: tăng tỉ lệ thua trong các trò (nhà cái lời nhiều hơn), không giảm thưởng. Cần lưu ý tỉ lệ trả công khai trên trang phải được cập nhật cho đúng.
+3. Chip nhận giữa lúc đang dở khuyến mãi (mua cửa hàng, quà): giữ đến khi xong hết. Đồng ý.
+4. "Xác nhận bào": tiền nạp và tiền đã thắng rút được ngay, chỉ bỏ phần thưởng chưa trả. Cố tình làm ba lần thì khóa tài khoản.
+Chủ dự án chốt tiếp (26/12): làm khung xác minh SĐT trên DEV; trên DEV tạm TẮT xác minh SĐT để test (có cờ, mặc định bật ở LIVE, LIVE chưa có nhà cung cấp thì khuyến mãi không mở); xác minh SĐT chỉ áp cho người NHẬN khuyến mãi, không áp cho mọi người chơi.
+Chờ chủ dự án: nhà cung cấp SMS (tốn tiền, cần tài khoản dịch vụ, không tự làm), và phạm vi "tăng tỉ lệ thua" (toàn bộ trò hay chỉ người nhận khuyến mãi).
 
 ## Sẵn sàng (làm từ trên xuống)
 **Ca `ca-2612-0115` (rạng sáng 26/12), đã push:**
@@ -168,6 +187,9 @@ Trả lời được câu nào thì trả lời; chưa trả lời thì việc k
 - 25/12 sáng, "LIVE máy chủ giữ chip" làm xong bước 1 đến 9, cờ `MAY_CHU_GIU_CHIP` mặc định TẮT; review so 184 mục khi cờ tắt, chỉ khác những chỗ cố ý đổi (trang pháp lý, giữ kết nối 65 giây). CHƯA nên bật.
 
 ## Đã tự chọn
+- 26/12, chủ dự án chấp nhận ngưỡng bắt cặp đối nhau hiện tại (bắt gần hết với 5 người cùng bàn, bắt nhầm khoảng 3% người thường với 60 người); không siết thêm.
+- 26/12, Điều khoản và Riêng tư: bản lưu sau cùng đã tới ngày hiệu lực thì thắng bản hẹn trước; không hứa số ngày trả lời khiếu nại, ghi "trong thời hạn pháp luật quy định"; ngày hiệu lực mặc định 25/12/2026, đổi thành ngày đưa lên mạng. Chưa có luật sư duyệt; tên đơn vị, địa chỉ, liên hệ ở LIVE còn trống.
+- 26/12, điều kiện cược (DEV): thưởng thường hệ số 5, chip quản trị cộng hệ số 0; trần rút 2 triệu mỗi tuần, 5 triệu mỗi tháng.
 - 26/12, đụng chip: quản trị không hoàn được đơn (trừ lý do dưới 18, ngân hàng) khi khách còn chip trong ván dở hoặc gói đầu tư chưa trả hết; tài khoản đã khóa hay xóa thì không chặn.
 - 26/12: ván dở gửi lên lớn hơn 8.192 ký tự (ván thật lớn nhất đo được 787) thì bộ soi bỏ qua và ghi nghi vấn.
 - 26/12: đổi người giới thiệu thì chốt ngay trước khi đổi; cha mới chỉ tính doanh số từ lúc gắn; gỡ rồi gắn lại đúng cha cũ thì nối tiếp.

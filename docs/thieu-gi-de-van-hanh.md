@@ -140,7 +140,8 @@ Số ngẫu nhiên của ván chơi đã dùng loại mạnh (`rnd()` trong `app
 ### 2.8. Chống gian lận và lạm dụng khuyến mãi
 - **[Xong DEV]** Phát hiện nhiều tài khoản và hai người thông đồng, chỉ cảnh báo, Chủ khóa thưởng bằng tay (`datk.js`, `test/datk.test.js`).
 - **Đang có:** công cụ thử ăn gian (`dev/angian.js`), sổ nghi vấn (`soi.js`), chặn nhận quà hai lần, giới hạn đăng ký và dò mã theo IP (`server.js`).
-- **Thiếu:** phát hiện nhiều tài khoản của một người (thiết bị, thẻ, mạng), điều kiện cược cho tiền thưởng, trần rút từ thưởng, phát hiện hai người thông đồng, bot chơi hộ, trang xử lý từng ca có người duyệt. Bộ soi không thấy ván "thắng đúng luật" bịa ra; chỉ hết khi xong mục 2.1.
+- **Thiếu:** phát hiện nhiều tài khoản của một người (thiết bị, thẻ, mạng), phát hiện hai người thông đồng, bot chơi hộ, trang xử lý từng ca có người duyệt. Bộ soi không thấy ván "thắng đúng luật" bịa ra; chỉ hết khi xong mục 2.1.
+- **[Xong DEV]** Điều kiện cược cho chip thưởng (mặc định 5 lần) và trần rút tuần, tháng; chỉnh ở trang Nạp, rút quản trị (`dkcuoc.js`, `test/dkcuoc.test.js`). Còn hở: hai tài khoản đặt đối nhau ở bàn Live; điều kiện không tự hết khi thua sạch chip thưởng.
 - **Mốc nên theo:** Anh giới hạn điều kiện cược tối đa 10 lần tiền thưởng ([UKGC](https://www.gamblingcommission.gov.uk/news/article/gambling-promotions-to-be-safer-and-simpler)) [G]. Không áp cho Curaçao, nhưng là mức công bằng để học theo.
 - **Cách rẻ nhất:** tự làm theo luật đơn giản. Dịch vụ chống gian lận trả phí để mức 2.
 

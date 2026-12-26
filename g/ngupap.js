@@ -2705,4 +2705,53 @@ Cao thủ|Maestro
 Ngân hàng Sao Biển (giả lập) GIA-#|Banko Strea di Laman (simulá) GIA-#
 Ngân hàng Trăng Vịnh (giả lập) GIA-#|Banko Luna di Baai (simulá) GIA-#
 Ví Đom Đóm (giả lập) GIA-#|Karter Kokolishi di Kandela (simulá) GIA-#
+Còn phải cược # chip tiền thưởng nữa mới rút được.|Bo mester pusta # chip di bono mas promé ku bo por saka.
+Đã cược # / # chip theo điều kiện thưởng|Pustá # / # chip di e kondishon di bono
+Mỗi ván chỉ tính phần chip thắng hoặc thua thật, tối đa bằng tiền cược.|Kada ronda ta konta solamente e chipnan realmente ganá òf pèrdí, te na e montante pustá.
+Hòa vốn thì không tính.|Rondanan sin ganashi ni pèrdida no ta konta.
+Riêng bắn cá tính theo tiền đạn.|Den weganan di piska ta konta e kosto di e tirunan.
+Tuần này đã rút # / # chip|Sakí e siman aki: # / # chip
+Tháng này đã rút # / # chip|Sakí e luna aki: # / # chip
+Mỗi tuần rút tối đa # chip.|Bo por saka máksimo # chip pa siman.
+Mỗi tháng rút tối đa # chip.|Bo por saka máksimo # chip pa luna.
+Khuyến mãi nạp|Promoshon di depósito
+Khoản nạp # chip nhận được khuyến mãi|Bo depósito di # chip ta kualifiká pa promoshon
+Không nhận thì khoản nạp này không có điều kiện cược.|Si bo no tuma nan, e depósito aki no tin kondishon di apuesta.
+Nhận khuyến mãi|Tuma promoshon
+Được cộng dồn|Por kombiná
+Thưởng # chip|Bono: # chip
+Tổng phải cược # chip|Total pa apostá: # chip
+Thưởng #%, nhiều nhất # chip|Bono di #%, te ku # chip
+Nạp từ # chip|Depositá for di # chip
+Đến hết ngày|Te ku fin di
+Nạp xong thì chọn khuyến mãi ngay ở trang này, trong # giờ.|Despues di depositá, skohe bo promoshon riba e página aki den # ora.
+Khuyến mãi của bạn đang được xem xét.|Bo promoshonnan ta den revishon.
+Tiền cược tạm chưa tính, lệnh rút chờ người duyệt.|Apuesta no ta konta pa awor i retiro ta warda aprobashon di un persona.
+Đã cược # / # chip|Apostá: # / # chip
+Lúc này rút được nhiều nhất # chip|Na e momento aki bo por retirá máksimo # chip
+Thưởng cao nhất tính trước.|E bono mas haltu ta konta promé.
+Xong cái nào thì thưởng vào ví và rút được ngay.|Kada bono kompletá ta bai den bo wallet i por wòrdu retirá mesora.
+Tiền nạp rút được khi xong hết.|E depósito por wòrdu retirá ora tur kos ta kla.
+Thắng hay thua đều tính.|Tantu gana komo pèrdè ta konta.
+Đặt hai cửa đối nhau chỉ tính phần chênh.|Apuesta riba dos banda kontrali ta konta solamente e diferensia.
+Hòa và hoàn cược không tính.|Empate i apuesta debolbé no ta konta.
+Mỗi ván đặt nhiều nhất # chip khi còn điều kiện|Máksimo # chip pa ronde tanten ku e kondishon ta habrí
+Trò không tính|Wega ku no ta konta
+Trò chỉ tính một phần|Wega ku ta konta parsialmente
+Đã trả thưởng|Bono pagá
+Đã bỏ thưởng|Bono kanselá
+Đã nhận khuyến mãi.|Promoshon tumá.
+Xem tiến độ ở mục Rút.|Mira e progreso den e tab Retiro.
+Chọn ít nhất một khuyến mãi.|Skohe por lo ménos un promoshon.
+Không có khoản nạp này.|E depósito aki no ta eksistí.
+Khoản nạp này đã nhận khuyến mãi rồi.|Promoshon a wòrdu tumá kaba pa e depósito aki.
+Khuyến mãi này không còn nhận được.|E promoshon aki no ta disponibel mas.
+Chỉ nhận khuyến mãi trong # giờ sau khi nạp.|Bo por tuma promoshon solamente den # ora despues di e depósito.
+Bạn đang tự khóa đặt cược nên không nhận khuyến mãi được.|Bo mes a blòkia apuesta, pues bo no por tuma promoshon.
+Khuyến mãi của bạn đang được xem xét, chưa nhận thêm được.|Bo promoshonnan ta den revishon, ainda bo no por tuma mas.
+Đã rút chip sau khi nạp nên khoản này không nhận khuyến mãi được.|Chip a wòrdu retirá despues di e depósito aki, pues e no por haña promoshon.
+Số chip còn lại ít hơn khoản nạp nên khoản này không nhận khuyến mãi được.|Bo tin ménos chip ku e depósito aki, pues e no por haña promoshon.
+Đang có khuyến mãi nạp: mỗi ván đặt nhiều nhất # chip.|Tin un promoshon di depósito aktivo: máksimo # chip pa ronde.
+Đang có khuyến mãi nạp chưa xong: lúc này rút được nhiều nhất # chip.|Un promoshon di depósito no ta kla: awor bo por retirá máksimo # chip.
+Phần còn lại rút được khi xong hết điều kiện.|E resto por wòrdu retirá ora tur kondishon ta kumplí.
 `);

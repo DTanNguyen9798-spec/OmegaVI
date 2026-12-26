@@ -2705,4 +2705,53 @@ Cao thủ|高手
 Ngân hàng Sao Biển (giả lập) GIA-#|海星銀行（模擬） GIA-#
 Ngân hàng Trăng Vịnh (giả lập) GIA-#|灣月銀行（模擬） GIA-#
 Ví Đom Đóm (giả lập) GIA-#|螢火蟲錢包（模擬） GIA-#
+Còn phải cược # chip tiền thưởng nữa mới rút được.|還需投注 # 獎勵籌碼才能提領。
+Đã cược # / # chip theo điều kiện thưởng|獎勵條件已投注 # / # 籌碼
+Mỗi ván chỉ tính phần chip thắng hoặc thua thật, tối đa bằng tiền cược.|每局只計實際輸贏的籌碼，最多為下注額。
+Hòa vốn thì không tính.|不輸不贏的局不計。
+Riêng bắn cá tính theo tiền đạn.|捕魚按子彈費用計算。
+Tuần này đã rút # / # chip|本週已提領 # / # 籌碼
+Tháng này đã rút # / # chip|本月已提領 # / # 籌碼
+Mỗi tuần rút tối đa # chip.|每週最多提領 # 籌碼。
+Mỗi tháng rút tối đa # chip.|每月最多提領 # 籌碼。
+Khuyến mãi nạp|儲值優惠
+Khoản nạp # chip nhận được khuyến mãi|您儲值的 # 籌碼可享優惠
+Không nhận thì khoản nạp này không có điều kiện cược.|不領取則該筆儲值沒有投注要求。
+Nhận khuyến mãi|領取優惠
+Được cộng dồn|可疊加
+Thưởng # chip|獎勵 # 籌碼
+Tổng phải cược # chip|共需投注 # 籌碼
+Thưởng #%, nhiều nhất # chip|獎勵 #%，最多 # 籌碼
+Nạp từ # chip|儲值 # 籌碼起
+Đến hết ngày|截止日期
+Nạp xong thì chọn khuyến mãi ngay ở trang này, trong # giờ.|儲值後請在 # 小時內在本頁選擇優惠。
+Khuyến mãi của bạn đang được xem xét.|您的優惠正在審核。
+Tiền cược tạm chưa tính, lệnh rút chờ người duyệt.|投注暫不計入，提領需等待人工審核。
+Đã cược # / # chip|已投注 # / # 籌碼
+Lúc này rút được nhiều nhất # chip|目前最多可提領 # 籌碼
+Thưởng cao nhất tính trước.|先計算最高獎勵。
+Xong cái nào thì thưởng vào ví và rút được ngay.|每完成一項，獎勵即入錢包並可立即提領。
+Tiền nạp rút được khi xong hết.|全部完成後可提領儲值部分。
+Thắng hay thua đều tính.|輸贏都計入。
+Đặt hai cửa đối nhau chỉ tính phần chênh.|對押兩邊只計差額。
+Hòa và hoàn cược không tính.|平局和退注不計。
+Mỗi ván đặt nhiều nhất # chip khi còn điều kiện|未完成要求時每局最多投注 # 籌碼
+Trò không tính|不計入的遊戲
+Trò chỉ tính một phần|部分計入的遊戲
+Đã trả thưởng|獎勵已發放
+Đã bỏ thưởng|獎勵已取消
+Đã nhận khuyến mãi.|已領取優惠。
+Xem tiến độ ở mục Rút.|請在提領欄查看進度。
+Chọn ít nhất một khuyến mãi.|請至少選擇一項優惠。
+Không có khoản nạp này.|沒有這筆儲值。
+Khoản nạp này đã nhận khuyến mãi rồi.|該筆儲值已領取過優惠。
+Khuyến mãi này không còn nhận được.|該優惠已無法領取。
+Chỉ nhận khuyến mãi trong # giờ sau khi nạp.|僅可在儲值後 # 小時內領取優惠。
+Bạn đang tự khóa đặt cược nên không nhận khuyến mãi được.|您已自行鎖定投注，無法領取優惠。
+Khuyến mãi của bạn đang được xem xét, chưa nhận thêm được.|您的優惠正在審核，暫不能再領取。
+Đã rút chip sau khi nạp nên khoản này không nhận khuyến mãi được.|儲值後已提領，該筆無法領取優惠。
+Số chip còn lại ít hơn khoản nạp nên khoản này không nhận khuyến mãi được.|剩餘籌碼少於該筆儲值，無法領取優惠。
+Đang có khuyến mãi nạp: mỗi ván đặt nhiều nhất # chip.|儲值優惠進行中：每局最多投注 # 籌碼。
+Đang có khuyến mãi nạp chưa xong: lúc này rút được nhiều nhất # chip.|儲值優惠未完成：目前最多可提領 # 籌碼。
+Phần còn lại rút được khi xong hết điều kiện.|其餘部分在完成全部要求後可提領。
 `);

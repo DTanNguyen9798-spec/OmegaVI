@@ -2705,4 +2705,53 @@ Cao thủ|Mestre
 Ngân hàng Sao Biển (giả lập) GIA-#|Banco Estrela-do-mar (simulado) GIA-#
 Ngân hàng Trăng Vịnh (giả lập) GIA-#|Banco Lua da Baía (simulado) GIA-#
 Ví Đom Đóm (giả lập) GIA-#|Carteira Vaga-lume (simulada) GIA-#
+Còn phải cược # chip tiền thưởng nữa mới rút được.|Você precisa apostar mais # fichas de bônus antes de sacar.
+Đã cược # / # chip theo điều kiện thưởng|Apostadas # / # fichas da exigência do bônus
+Mỗi ván chỉ tính phần chip thắng hoặc thua thật, tối đa bằng tiền cược.|Cada rodada conta apenas as fichas realmente ganhas ou perdidas, até o valor apostado.
+Hòa vốn thì không tính.|Rodadas sem ganho nem perda não contam.
+Riêng bắn cá tính theo tiền đạn.|Nos jogos de pesca conta o custo dos tiros.
+Tuần này đã rút # / # chip|Sacado nesta semana: # / # fichas
+Tháng này đã rút # / # chip|Sacado neste mês: # / # fichas
+Mỗi tuần rút tối đa # chip.|Você pode sacar no máximo # fichas por semana.
+Mỗi tháng rút tối đa # chip.|Você pode sacar no máximo # fichas por mês.
+Khuyến mãi nạp|Promoções de depósito
+Khoản nạp # chip nhận được khuyến mãi|O seu depósito de # fichas dá direito a promoções
+Không nhận thì khoản nạp này không có điều kiện cược.|Se não aceitar, este depósito não tem requisito de aposta.
+Nhận khuyến mãi|Aceitar promoções
+Được cộng dồn|Acumulável
+Thưởng # chip|Bónus: # fichas
+Tổng phải cược # chip|Total a apostar: # fichas
+Thưởng #%, nhiều nhất # chip|Bónus de #%, até # fichas
+Nạp từ # chip|Deposite a partir de # fichas
+Đến hết ngày|Até
+Nạp xong thì chọn khuyến mãi ngay ở trang này, trong # giờ.|Depois de depositar, escolha as promoções nesta página em até # horas.
+Khuyến mãi của bạn đang được xem xét.|As suas promoções estão em análise.
+Tiền cược tạm chưa tính, lệnh rút chờ người duyệt.|Por agora as apostas não contam e os levantamentos aguardam aprovação de uma pessoa.
+Đã cược # / # chip|Apostado: # / # fichas
+Lúc này rút được nhiều nhất # chip|Neste momento pode levantar até # fichas
+Thưởng cao nhất tính trước.|O maior bónus conta primeiro.
+Xong cái nào thì thưởng vào ví và rút được ngay.|Cada bónus concluído vai para a carteira e pode ser levantado de imediato.
+Tiền nạp rút được khi xong hết.|O depósito pode ser levantado quando tudo estiver concluído.
+Thắng hay thua đều tính.|Contam tanto vitórias como derrotas.
+Đặt hai cửa đối nhau chỉ tính phần chênh.|Em apostas opostas conta apenas a diferença.
+Hòa và hoàn cược không tính.|Empates e apostas devolvidas não contam.
+Mỗi ván đặt nhiều nhất # chip khi còn điều kiện|No máximo # fichas por ronda enquanto houver requisito
+Trò không tính|Jogos que não contam
+Trò chỉ tính một phần|Jogos que contam em parte
+Đã trả thưởng|Bónus pago
+Đã bỏ thưởng|Bónus cancelado
+Đã nhận khuyến mãi.|Promoções aceites.
+Xem tiến độ ở mục Rút.|Veja o progresso no separador Levantar.
+Chọn ít nhất một khuyến mãi.|Escolha pelo menos uma promoção.
+Không có khoản nạp này.|Este depósito não existe.
+Khoản nạp này đã nhận khuyến mãi rồi.|Este depósito já recebeu promoções.
+Khuyến mãi này không còn nhận được.|Esta promoção já não está disponível.
+Chỉ nhận khuyến mãi trong # giờ sau khi nạp.|Só pode aceitar promoções até # horas após o depósito.
+Bạn đang tự khóa đặt cược nên không nhận khuyến mãi được.|Bloqueou as suas apostas, por isso não pode aceitar promoções.
+Khuyến mãi của bạn đang được xem xét, chưa nhận thêm được.|As suas promoções estão em análise; ainda não pode aceitar mais.
+Đã rút chip sau khi nạp nên khoản này không nhận khuyến mãi được.|Levantou fichas depois deste depósito, por isso não pode receber promoções.
+Số chip còn lại ít hơn khoản nạp nên khoản này không nhận khuyến mãi được.|Tem menos fichas do que este depósito, por isso não pode receber promoções.
+Đang có khuyến mãi nạp: mỗi ván đặt nhiều nhất # chip.|Há uma promoção de depósito ativa: no máximo # fichas por ronda.
+Đang có khuyến mãi nạp chưa xong: lúc này rút được nhiều nhất # chip.|Há uma promoção de depósito por concluir: pode levantar até # fichas.
+Phần còn lại rút được khi xong hết điều kiện.|O restante pode ser levantado quando cumprir todos os requisitos.
 `);

@@ -23,3 +23,11 @@ body.nh .mo,body.nh .chep small{color:#b7ddd8}body.nh select option{background:#
 .ban3 small{display:block;font-weight:500;min-height:1.4em}.ban3 .thang{border-color:#ffd23e;box-shadow:0 0 16px #ffd23e88}
 .la{display:flex;justify-content:center;gap:28px;text-align:center;margin:10px 0}.la b{display:grid;place-items:center;width:64px;height:90px;border-radius:10px;background:#fff;color:#1a1036;font-size:28px;margin-top:4px}.la b.do{color:#c3202e}
 .cau{display:flex;gap:4px;flex-wrap:wrap}.cau i{font-style:normal;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;background:#12804a}.cau .d{background:#c3202e}.cau .t{background:#1c62bd}
+
+#dk progress { width: 100%; accent-color: #ffd23f; }
+
+/* Khuyen mai nap */
+#kmDo progress{width:100%;height:12px;accent-color:#ffd23f}.kmDo{padding:6px 0;border-bottom:1px solid #6d52b855}.kmDo .dong{border:0;padding:4px 0}.kmDo p{margin:2px 0}
+.kmNhan{border-color:#ffd23e}.kmChon{display:flex!important;gap:12px;align-items:center;min-height:48px;padding:6px 0;cursor:pointer}.kmChon input{flex:none;width:24px;height:24px}.kmChon b{overflow-wrap:anywhere}
+.kmO{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:10px}.kmO input,.kmO select{width:100%}[data-vu] ul{margin:6px 0;padding-left:20px}
+@media(orientation:landscape) and (max-height:520px){#kmDo .kmDo{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;align-items:center}#kmDo .kmDo progress{grid-column:1/-1}}

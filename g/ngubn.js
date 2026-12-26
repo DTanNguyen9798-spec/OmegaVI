@@ -2705,4 +2705,53 @@ Cao thủ|ওস্তাদ
 Ngân hàng Sao Biển (giả lập) GIA-#|তারামাছ ব্যাংক (সিমুলেটেড) GIA-#
 Ngân hàng Trăng Vịnh (giả lập) GIA-#|উপসাগর চাঁদ ব্যাংক (সিমুলেটেড) GIA-#
 Ví Đom Đóm (giả lập) GIA-#|জোনাকি ওয়ালেট (সিমুলেটেড) GIA-#
+Còn phải cược # chip tiền thưởng nữa mới rút được.|তোলার আগে আপনাকে আরও # বোনাস চিপ বাজি ধরতে হবে।
+Đã cược # / # chip theo điều kiện thưởng|বোনাস শর্তে # / # চিপ বাজি ধরা হয়েছে
+Mỗi ván chỉ tính phần chip thắng hoặc thua thật, tối đa bằng tiền cược.|প্রতি রাউন্ডে শুধু প্রকৃতপক্ষে জেতা বা হারা চিপ গোনা হয়, সর্বোচ্চ বাজির পরিমাণ পর্যন্ত।
+Hòa vốn thì không tính.|লাভ-ক্ষতিহীন রাউন্ড গোনা হয় না।
+Riêng bắn cá tính theo tiền đạn.|মাছ ধরার খেলায় গুলির খরচ গোনা হয়।
+Tuần này đã rút # / # chip|এই সপ্তাহে তোলা: # / # চিপ
+Tháng này đã rút # / # chip|এই মাসে তোলা: # / # চিপ
+Mỗi tuần rút tối đa # chip.|আপনি সপ্তাহে সর্বোচ্চ # চিপ তুলতে পারবেন।
+Mỗi tháng rút tối đa # chip.|আপনি মাসে সর্বোচ্চ # চিপ তুলতে পারবেন।
+Khuyến mãi nạp|জমার অফার
+Khoản nạp # chip nhận được khuyến mãi|আপনার # চিপ জমায় অফার পাওয়া যাবে
+Không nhận thì khoản nạp này không có điều kiện cược.|না নিলে এই জমায় বাজির কোনো শর্ত নেই।
+Nhận khuyến mãi|অফার নিন
+Được cộng dồn|একসঙ্গে নেওয়া যায়
+Thưởng # chip|বোনাস # চিপ
+Tổng phải cược # chip|মোট বাজি ধরতে হবে # চিপ
+Thưởng #%, nhiều nhất # chip|#% বোনাস, সর্বোচ্চ # চিপ
+Nạp từ # chip|কমপক্ষে # চিপ জমা দিন
+Đến hết ngày|এই দিন পর্যন্ত
+Nạp xong thì chọn khuyến mãi ngay ở trang này, trong # giờ.|জমার পর # ঘণ্টার মধ্যে এই পাতায় অফার বেছে নিন।
+Khuyến mãi của bạn đang được xem xét.|আপনার অফার পর্যালোচনায় আছে।
+Tiền cược tạm chưa tính, lệnh rút chờ người duyệt.|আপাতত বাজি গণনা হচ্ছে না, উত্তোলন অনুমোদনের অপেক্ষায়।
+Đã cược # / # chip|বাজি ধরা হয়েছে # / # চিপ
+Lúc này rút được nhiều nhất # chip|এখন সর্বোচ্চ # চিপ তুলতে পারবেন
+Thưởng cao nhất tính trước.|সবচেয়ে বড় বোনাস আগে গণনা হয়।
+Xong cái nào thì thưởng vào ví và rút được ngay.|প্রতিটি বোনাস পূর্ণ হলেই ওয়ালেটে আসে এবং সঙ্গে সঙ্গে তোলা যায়।
+Tiền nạp rút được khi xong hết.|সব পূর্ণ হলে জমার চিপ তোলা যায়।
+Thắng hay thua đều tính.|জয় ও হার দুটিই গণনা হয়।
+Đặt hai cửa đối nhau chỉ tính phần chênh.|বিপরীত দুই পাশে বাজিতে শুধু পার্থক্য গণনা হয়।
+Hòa và hoàn cược không tính.|ড্র ও ফেরত দেওয়া বাজি গণনা হয় না।
+Mỗi ván đặt nhiều nhất # chip khi còn điều kiện|শর্ত বাকি থাকলে প্রতি রাউন্ডে সর্বোচ্চ # চিপ
+Trò không tính|যেসব খেলা গণনা হয় না
+Trò chỉ tính một phần|আংশিক গণনা হওয়া খেলা
+Đã trả thưởng|বোনাস দেওয়া হয়েছে
+Đã bỏ thưởng|বোনাস বাতিল
+Đã nhận khuyến mãi.|অফার নেওয়া হয়েছে।
+Xem tiến độ ở mục Rút.|উত্তোলন ট্যাবে অগ্রগতি দেখুন।
+Chọn ít nhất một khuyến mãi.|অন্তত একটি অফার বেছে নিন।
+Không có khoản nạp này.|এই জমা নেই।
+Khoản nạp này đã nhận khuyến mãi rồi.|এই জমায় আগেই অফার নেওয়া হয়েছে।
+Khuyến mãi này không còn nhận được.|এই অফার আর পাওয়া যাচ্ছে না।
+Chỉ nhận khuyến mãi trong # giờ sau khi nạp.|জমার # ঘণ্টার মধ্যেই অফার নেওয়া যায়।
+Bạn đang tự khóa đặt cược nên không nhận khuyến mãi được.|আপনি নিজে বাজি বন্ধ রেখেছেন, তাই অফার নেওয়া যাবে না।
+Khuyến mãi của bạn đang được xem xét, chưa nhận thêm được.|আপনার অফার পর্যালোচনায় আছে, এখন আর নেওয়া যাবে না।
+Đã rút chip sau khi nạp nên khoản này không nhận khuyến mãi được.|এই জমার পর চিপ তোলা হয়েছে, তাই অফার পাওয়া যাবে না।
+Số chip còn lại ít hơn khoản nạp nên khoản này không nhận khuyến mãi được.|বাকি চিপ এই জমার চেয়ে কম, তাই অফার পাওয়া যাবে না।
+Đang có khuyến mãi nạp: mỗi ván đặt nhiều nhất # chip.|জমার অফার চলছে: প্রতি রাউন্ডে সর্বোচ্চ # চিপ।
+Đang có khuyến mãi nạp chưa xong: lúc này rút được nhiều nhất # chip.|জমার অফার শেষ হয়নি: এখন সর্বোচ্চ # চিপ তুলতে পারবেন।
+Phần còn lại rút được khi xong hết điều kiện.|সব শর্ত পূরণ হলে বাকিটা তোলা যাবে।
 `);

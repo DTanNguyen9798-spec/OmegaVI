@@ -3,7 +3,7 @@
 // tiet: bo bot lop ve trong san ban ca (0 du, 1 bo bong do va mot lop tia sang, 2 bo them quang, sao, than uon)
 (() => {
   const MUC = {
-    cao: { ten: 'Cao', dpr: 1.5, dprNen: 1, nen: 30, song: 30, tro: 60, hat: 1, tiet: 0 },
+    cao: { ten: 'Cao', dpr: 1.5, dprNen: 1, nen: 60, song: 60, tro: 60, hat: 1, tiet: 0 }, // Cao uu tien khung hinh muot: nen va song 60 khung/giay
     vua: { ten: 'Vừa', dpr: 1, dprNen: .75, nen: 15, song: 20, tro: 30, hat: .6, tiet: 1 },
     nhe: { ten: 'Nhẹ', dpr: .75, dprNen: .5, nen: 0, song: 10, tro: 30, hat: .35, tiet: 2 }, // nen 0: ve mot lan roi dung yen
   };

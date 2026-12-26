@@ -1,6 +1,6 @@
 // Dieu khoan, Chinh sach rieng tu: cau chu phai khop voi viec ma that su lam. Cuoi tep: cua 18+ cua trang mo rieng (vanhanh-chung.js)
 const test = require('node:test'), assert = require('node:assert'), fs = require('node:fs'), os = require('node:os'), path = require('node:path'), vm = require('node:vm');
-const { create } = require('../server.js'), { TRANG, G } = require('../tep-live.js');
+const { create, setAdmin } = require('../server.js'), { TRANG, G } = require('../tep-live.js');
 const doc = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8'), DK = doc('dieukhoan.html'), RT = doc('riengtu.html');
 // Phan nguoi choi LIVE thay: bo cac khoi chi hien o DEV
 const live = s => s.replace(/<(section|p) class="dev">[^]*?<\/\1>/g, '');
@@ -10,16 +10,15 @@ const mo = async t => {
   const goc = `http://127.0.0.1:${app.server.address().port}`; return { app, goc, goi: (duong, b, cookie = '') => fetch(`${goc}/api/${duong}`, { method: 'POST', headers: { 'Content-Type': 'application/json', Origin: goc, cookie }, body: JSON.stringify(b) }) };
 };
 
-test('hai trang ghi rõ bản nháp ở đầu, chỗ chưa biết để ô trống, không bịa liên hệ', () => {
+test('hai trang viết đủ, ghi bản gốc, không còn ô chờ điền, không bịa liên hệ hay giấy phép', () => {
   for (const [f, s] of [['dieukhoan', DK], ['riengtu', RT]]) {
-    assert.ok(s.indexOf('Bản nháp, chưa có luật sư duyệt') > 0 && s.indexOf('Bản nháp, chưa có luật sư duyệt') < s.indexOf('<h2>'), f);
-    for (const x of ['tên đơn vị', 'liên hệ', 'ngày hiệu lực']) assert.match(s, new RegExp(`<mark class="trong">\\[CẦN ĐIỀN: [^<]*${x}`), `${f}: ${x}`);
-    assert.equal((s.match(/CẦN ĐIỀN/g)).length, (s.match(/<mark class="trong">\[CẦN ĐIỀN: [^\]<]+\]<\/mark>/g)).length, f);
-    assert.doesNotMatch(s, /[\w.]+@[\w.]+|https?:|\d{9,}/, f);
+    assert.match(s, /Bản tiếng Việt này là bản gốc/, f); assert.match(s, /<time datetime="\d{4}-\d\d-\d\d">/, f);
+    assert.doesNotMatch(s, /CẦN ĐIỀN|class="trong"|Bản nháp|bản nháp/, f);
+    assert.doesNotMatch(s, /[\w.]+@[\w.]+|https?:|\d{9,}|được cấp phép|giấy phép số/, f);
   }
 });
-test('chân sảnh dẫn tới hai trang, LIVE phục vụ được cùng mọi tệp chúng gọi', async t => {
-  const chan = /<footer>[^]*<\/footer>/.exec(doc('index.html'))[0], { goc } = await mo(t);
+test('mục Tính năng dẫn tới hai trang, LIVE phục vụ được cùng mọi tệp chúng gọi', async t => {
+  const chan = doc('app.js'), { goc } = await mo(t);
   for (const f of ['dieukhoan.html', 'riengtu.html']) {
     assert.ok(chan.includes(`href="${f}"`), f); const r = await fetch(`${goc}/${f}`), s = await r.text(); assert.equal(r.status, 200); assert.match(s, /<html data-api data-moi="LIVE"/);
     for (const [, u] of s.matchAll(/(?:src|href)="([^"#]+)/g)) assert.equal((await fetch(`${goc}/${u}`)).status, 200, `${f} gọi ${u}`);
@@ -27,12 +26,19 @@ test('chân sảnh dẫn tới hai trang, LIVE phục vụ được cùng mọi 
   assert.match(doc('dieukhoan.css'), /html:not\(\[data-moi=DEV\]\) \.dev,html\[data-moi=DEV\] \.live\{display:none\}/);
 });
 test('riêng tư: kể đủ mọi khóa trình duyệt mà LIVE ghi, đúng cookie và các hạn 30 ngày', () => {
-  const khoa = new Set(); for (const f of [...TRANG, ...G.map(x => 'g/' + x)].filter(f => f.endsWith('.js'))) for (const [, k] of doc(f).matchAll(/['"](omegavi(?:_[a-z]+)?|ov_[a-z]+)['"]/g)) khoa.add(k);
+  const khoa = new Set(); for (const f of [...TRANG, ...G.map(x => 'g/' + x)].filter(f => f.endsWith('.js'))) for (const [, k] of doc(f).matchAll(/['"](omegavi(?:_[a-z]+|\.[a-z]+\.)?|ov_[a-z]+)['"]/g)) khoa.add(k.endsWith('.') ? k + '*' : k);
   khoa.delete('omegavi_admin'); // trang chi doc, khong ghi
-  assert.ok(khoa.size >= 5); assert.deepEqual([...khoa].filter(k => !live(RT).includes(`<code>${k}</code>`)), []);
+  assert.ok(khoa.has('omegavi.van.*')); assert.ok(khoa.size >= 5); assert.deepEqual([...khoa].filter(k => !live(RT).includes(`<code>${k}</code>`)), []);
   assert.ok(![...TRANG, ...G.map(x => 'g/' + x)].filter(f => f.endsWith('.js')).some(f => /setItem\(['"]omegavi_admin/.test(doc(f))));
   assert.match(doc('server.js'), /p: \['ov_choi' \+ DUOI, '\/api', 30 \* DAY\]/); assert.match(live(RT), /<code>ov_choi<\/code>[^<]*30 ngày/);
   assert.match(doc('nhatloi.js'), /GIU = 30 \* 864e5/); assert.match(doc('live.js'), /GIU = 30 \* NGAY/); assert.match(doc('server.js'), /phienChoi: 10,/);
+});
+test('riêng tư: nói đúng IP đăng nhập quản trị trong nhật ký và hạn giữ khi máy chủ giữ chip; không hứa số ngày trả lời', async t => {
+  const { app, goi } = await mo(t); await setAdmin(app, 'chu_thu', 'mat khau dai 9x'); assert.equal((await goi('admin/login', { name: 'chu_thu', pass: 'sai' })).status, 401);
+  assert.match(app.q("SELECT detail FROM audit WHERE action = 'Đăng nhập sai'").get().detail, /^Từ [\d.:]+$/); assert.match(live(RT), /ghi địa chỉ IP mỗi lần đăng nhập trang quản trị[^<]*kể cả lần gõ sai/);
+  assert.match(doc('choi.js'), /GIU = 30 \* 864e5/); assert.doesNotMatch(doc('socai.js'), /DELETE FROM so_cai\b/); assert.match(live(RT), /chi tiết từng ván 30 ngày; sổ ghi từng lần chip thay đổi thì không tự xóa/); assert.match(live(RT), /Cũng còn giữ theo mã số đó: cược Casino Live/);
+  for (const s of [DK, RT]) assert.doesNotMatch(s, /trả lời trong \d+ ngày/);
+  assert.match(doc('dev/nhac-gio.js'), /KHO = 'ov_nhacgio'/); assert.match(RT, /<code>ov_nhacgio<\/code>/); assert.doesNotMatch(live(RT), /ov_nhacgio/);
 });
 test('riêng tư: xóa tài khoản thì mất và còn đúng như đã viết', async t => {
   const { app: { q }, goi } = await mo(t), r = await goi('register', { name: 'nguoithu', pass: 'mat khau dai 9' }), d = await r.json(); assert.equal(r.status, 200, d.error);

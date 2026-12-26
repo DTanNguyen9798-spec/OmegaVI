@@ -1,5 +1,10 @@
 # Việc dở (chốt lúc chủ dự án "sắp off", 23/12/2026)
 
+## Máy đã gộp cloud tới 54846dd (26/12)
+- Thêm `.gitattributes` (`eol=lf`): trên Windows, tệp xuống dòng CRLF làm không đóng được gói LIVE.
+- Sửa test: `dkcuoc`, `khuyennap` dọn thư mục tạm bằng `test/win.js`; `dieukhoan` còn tìm chân trang đã bỏ ở 54846dd, nay tìm liên kết trong `app.js`.
+- Chạy đủ bộ trên máy còn 2 mục chập chờn, chạy riêng thì đạt: `dkcuoc` "Casino Live: trả xong mới tính" (409, có vẻ hết giờ đặt khi máy bận) và `xephang` "tran lien tuc tu nhieu mang" (rớt kết nối khi tràn). Nên nới để khỏi phụ thuộc tốc độ máy.
+
 ## DEV không khởi động trên kho cũ: đã sửa 26/12
 - `dev/gioihan.js`: `choi_van` cũ chưa có cột `hu` thì không trừ nổ hũ (có test, agent Opus review đạt).
 - Còn lại, rủi ro nhỏ có từ trước: `laySo` lấy `lv_cuoc.tra` gồm cả nổ hũ, `live.js` thì không tính; chỉ lệch khi mất `gh_tra` mà đã có ván Live nổ hũ. Nên trừ `hu` khi có cột.
