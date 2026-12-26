@@ -8,6 +8,7 @@ const MAC_DINH = { anh: 10 * MB, dong: 20 * MB, video: 60 * MB, kho: 3072 * MB }
 const TRAN = { anh: 25 * MB, dong: 50 * MB, video: 200 * MB, kho: 20480 * MB }; // tran cung, quan tri khong nang qua duoc
 const TEN = { anh: 'Hình tĩnh', dong: 'Hình động', video: 'Video', kho: 'Tổng kho' };
 const CAU_HINH = { cungLuc: 2, duTru: 500 * MB }; // so luot tai cung luc; cho trong phai con lai tren dia
+const GIU_THUA = 30 * 864e5; // tep khong co dong trong co so du lieu nam o le-tep-thua/ bay nhieu lau roi moi xoa
 const DAU = MB; // phan dau tep giu lai de xet chu ky va kich thuoc
 const MP4 = ['isom', 'iso2', 'iso4', 'iso5', 'iso6', 'mp41', 'mp42', 'avc1', 'M4V ', 'MSNV', 'dash'];
 
@@ -64,8 +65,18 @@ function taoKho({ store, Err }) {
   fs.mkdirSync(dir, { recursive: true });
   db.exec(`CREATE TABLE IF NOT EXISTS le_tep(ma TEXT PRIMARY KEY, kieu TEXT NOT NULL, loai TEXT NOT NULL, byte INTEGER NOT NULL, at INTEGER NOT NULL);
     CREATE TABLE IF NOT EXISTS le_cauhinh(k TEXT PRIMARY KEY, v INTEGER NOT NULL)`);
-  // Don khi mo may: tep do cua lan chay truoc va tep khong co dong nao trong co so du lieu (vd. vua khoi phuc ban cu; ban chep o sao-luu/ van con)
-  for (const f of fs.readdirSync(dir)) if (f.endsWith('.tam') || /^[a-f0-9]{40}$/.test(f) && !q('SELECT 1 FROM le_tep WHERE ma = ?').get(f)) fs.rmSync(path.join(dir, f), { force: true });
+  // Don khi mo may. Tep do cua lan chay truoc thi xoa. Tep khong co dong nao trong co so du lieu thi CHI doi sang le-tep-thua/: co the dang mo nham
+  // co so du lieu trong hay ban cu, ma tep tai sau lan sao luu cuoi khong con ban nao khac. Mo lai dung co so du lieu thi tep tu ve cho.
+  const thua = path.join(path.dirname(dir), 'le-tep-thua'), laMa = f => /^[a-f0-9]{40}$/.test(f), biet = f => !!q('SELECT 1 FROM le_tep WHERE ma = ?').get(f);
+  for (const f of fs.readdirSync(dir)) {
+    if (f.endsWith('.tam')) fs.rmSync(path.join(dir, f), { force: true });
+    else if (laMa(f) && !biet(f)) { fs.mkdirSync(thua, { recursive: true, mode: 0o700 }); const den = path.join(thua, f); fs.renameSync(path.join(dir, f), den); fs.utimesSync(den, new Date(), new Date()); }
+  }
+  if (fs.existsSync(thua)) for (const f of fs.readdirSync(thua)) if (laMa(f)) {
+    const t = path.join(thua, f);
+    if (biet(f) && !fs.existsSync(path.join(dir, f))) fs.renameSync(t, path.join(dir, f));
+    else if (Date.now() - fs.statSync(t).mtimeMs > GIU_THUA) fs.rmSync(t, { force: true });
+  }
   const that = ma => fs.statSync(path.join(dir, ma), { throwIfNoEntry: false })?.size; // co tren dia bao nhieu byte; undefined la khong con
   const lay = ma => { const x = typeof ma === 'string' && ma && q('SELECT loai FROM le_tep WHERE ma = ?').get(ma), byte = x ? that(ma) : undefined; return byte === undefined ? undefined : { loai: x.loai, byte }; };
   const tran = () => ({ ...MAC_DINH, ...Object.fromEntries(q('SELECT k, v FROM le_cauhinh').all().map(x => [x.k, x.v])) });

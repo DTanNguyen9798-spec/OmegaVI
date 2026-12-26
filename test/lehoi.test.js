@@ -275,7 +275,7 @@ test('sao lưu DEV chép kèm le-tep/; khôi phục theo HUONG-DAN thì hình, v
   fs.rmSync(dich, { recursive: true }); fs.writeFileSync(dich, ''); await assert.rejects(kemTep(Promise.resolve(1), dir), /Cơ sở dữ liệu đã sao lưu/);
 });
 
-test('cột bảng sự kiện lễ, quảng cáo đổi thì dữ liệu DEV cũ tự xóa; cột không đổi thì giữ', async t => {
+test('cột bảng sự kiện lễ, quảng cáo đổi thì tạo bảng mới; cột không đổi thì giữ', async t => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'le-cu-')); t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
   let app = taoDev({ dir });
   app.q('DROP TABLE le_sk').run(); app.q('DROP TABLE le_qc').run();
@@ -329,4 +329,25 @@ test('tệp mất khỏi đĩa thì coi như không có, dung lượng theo tệ
   m = await chay();
   assert.deepEqual(fs.readdirSync(path.join(dir, 'le-tep')).sort(), [video, bia, khac].sort());
   await m.app.close();
+});
+
+// ---- Review doc lap 8f682ec: mo nham co so du lieu hay ban ma khac khong duoc mat du lieu ----
+test('mở cơ sở dữ liệu trống cạnh kho tệp cũ: tệp không mất, mở lại cơ sở dữ liệu đúng thì hình hiện lại; quá 30 ngày mới xóa', async t => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'le-trong-')), db = path.join(dir, 'omegavi.db'), kho = path.join(dir, 'le-tep'), thua = path.join(dir, 'le-tep-thua'), ma = 'a'.repeat(40); t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const chay = async f => { const app = taoDev({ dir }); try { return f?.(app); } finally { await app.close(); } };
+  await chay(app => { app.q("INSERT INTO le_tep VALUES(?, 'video/mp4', 'video', 3, 0)").run(ma); fs.writeFileSync(path.join(kho, ma), 'abc'); });
+  const lui = new Date(Date.now() - 90 * 864e5); fs.utimesSync(path.join(kho, ma), lui, lui); // tep tai len da lau: 30 ngay tinh tu luc doi di
+  fs.renameSync(db, db + '.cat'); for (const d of ['-wal', '-shm']) fs.rmSync(db + d, { force: true });
+  await chay(); await chay(); assert.deepEqual([fs.existsSync(path.join(kho, ma)), fs.existsSync(path.join(thua, ma))], [false, true]);
+  for (const d of ['', '-wal', '-shm']) fs.rmSync(db + d, { force: true }); fs.renameSync(db + '.cat', db);
+  await chay(); assert.equal(fs.readFileSync(path.join(kho, ma), 'utf8'), 'abc'); assert.equal(fs.existsSync(path.join(thua, ma)), false);
+  await chay(app => app.q('DELETE FROM le_tep').run()); await chay(); assert.ok(fs.existsSync(path.join(thua, ma)));
+  const cu = new Date(Date.now() - 31 * 864e5); fs.utimesSync(path.join(thua, ma), cu, cu); await chay(); assert.equal(fs.existsSync(path.join(thua, ma)), false);
+});
+
+test('bảng sự kiện lễ, quảng cáo đổi cột: dòng cũ được giữ ở bảng đổi tên, không xóa', async t => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'le-giu-')); t.after(() => fs.rmSync(dir, { recursive: true, force: true })); t.mock.method(console, 'log', () => {});
+  let app = taoDev({ dir }); app.q("INSERT INTO le_qc(ten, loi, hinh, lienket, cho, tu, den, thutu, moiNgay, bat, bia, nut) VALUES('Đêm hội', 'b', '', '', 'ca', '', '', 1, 1, 0, '', '')").run(); app.q('ALTER TABLE le_qc ADD COLUMN them TEXT').run(); app.q('ALTER TABLE le_sk ADD COLUMN them TEXT').run(); await app.close();
+  app = taoDev({ dir }); const cu = app.q("SELECT name FROM sqlite_master WHERE name LIKE 'le!___!_cu!_%' ESCAPE '!'").all().map(x => x.name);
+  assert.equal(cu.length, 1); assert.match(cu[0], /^le_qc_cu_\d+$/); assert.equal(app.q(`SELECT ten FROM ${cu[0]}`).get().ten, 'Đêm hội'); assert.equal(app.q('SELECT COUNT(*) n FROM le_qc').get().n, 0); await app.close();
 });

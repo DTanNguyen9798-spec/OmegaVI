@@ -147,9 +147,9 @@ Hình và video của quảng cáo, sự kiện lễ không nằm trong tệp c�
 1. Cất `data\dev\omegavi.db` đang dùng ra chỗ khác; xóa `omegavi.db-wal` và `omegavi.db-shm` nếu có. Giữ nguyên các tệp còn lại trong `data\dev`.
 2. Chép bản muốn dùng, ví dụ `data\dev\sao-luu\tu-dong-<ngày giờ>.db`, thành `data\dev\omegavi.db`.
 3. Chép mọi tệp trong `data\dev\sao-luu\le-tep` vào `data\dev\le-tep` (tạo thư mục nếu chưa có; tệp trùng tên thì ghi đè được, vì tên là mã băm nội dung).
-4. Chạy lại `node dev.js`. Thiếu bước 3 thì quảng cáo vẫn còn nhưng hình, video không hiện. Lúc mở máy, tệp trong `data\dev\le-tep` mà cơ sở dữ liệu đang dùng không biết tới sẽ bị xóa khỏi thư mục đó (bản chép trong `sao-luu\le-tep` không bị đụng ở bước này).
+4. Chạy lại `node dev.js`. Thiếu bước 3 thì quảng cáo vẫn còn nhưng hình, video không hiện. Lúc mở máy, tệp trong `data\dev\le-tep` mà cơ sở dữ liệu đang dùng không biết tới được dời sang `data\dev\le-tep-thua`, 30 ngày sau mới xóa; mở lại đúng cơ sở dữ liệu cũ thì tệp tự về chỗ.
 
-Bản Dev mới đổi cấu trúc bảng sự kiện lễ hay quảng cáo thì tự xóa dữ liệu thử cũ của hai bảng đó và tạo lại, khi đó nhập lại sự kiện, quảng cáo.
+Bản Dev mới đổi cấu trúc bảng sự kiện lễ hay quảng cáo thì tạo bảng mới, khi đó nhập lại sự kiện, quảng cáo. Dữ liệu cũ không bị xóa mà nằm ở bảng `le_sk_cu_<số>`, `le_qc_cu_<số>` trong cùng tệp cơ sở dữ liệu.
 
 **Công bằng và bảo vệ người chơi (chỉ bản Dev).** Người chơi đăng nhập mở http://localhost:8130/toi ("Ván của tôi" ở sảnh):
 - Biên lai từng ván (30 ngày), tiền lấy từ sổ cái. Ván đã xong có nút "Kiểm lại": máy của người chơi tự tính lại số ngẫu nhiên từ hạt đã mở và so với cam kết công bố trước ván. Ván bị sắp sẵn hay ép bài ghi rõ "VÁN BỊ ÉP". Casino Live cũng có: cả bàn chung một cam kết mỗi ván, hạt khách là hạt của những người đặt gộp lại nên bạn chỉ kiểm được hạt của mình có trong đó, không loại trừ được việc máy chủ tự thêm hạt hay ngắt ván để chọn kết quả (trang `/toi` ghi rõ); tiền Live không ghi từng ván vào sổ cái. Ván khách chưa đăng nhập chưa có phần này.

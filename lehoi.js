@@ -13,11 +13,13 @@ const CHO = { bang: 'Bảng quảng cáo ở sảnh', popup: 'Popup', ca: 'Cả 
 function gan({ store, Err, admin, pub, playerOf }) {
   const { GAMES } = require('./server.js'), lienKet = { ...MUC_SANH, ...TRANG_TRONG, ...Object.fromEntries(GAMES.map(g => [`game:${g.id}`, `Trò: ${g.name}`])) };
   const { db, q, audit } = store, bad = m => { throw new Err(400, m); }, hom = () => new Date().toLocaleDateString('sv');
-  // Du lieu DEV la du lieu thu: cot khac voi ma dang chay thi bo bang cu va tao lai, khoi phai DROP TABLE bang tay.
-  // Sua danh sach cot duoi day la xoa su kien, quang cao da nhap o may DEV (tep trong kho con lai, don duoc o trang quan tri).
+  // Cot khac voi ma dang chay (ke ca khi mo bang ban ma cu) thi tao bang moi. Bang cu con dong thi doi ten de giu lai, khong xoa: xem o <ten>_cu_<luc>.
   const bang = (ten, cot) => {
     const co = q('SELECT name FROM pragma_table_info(?)').all(ten).map(x => x.name);
-    if (co.length && co.join() !== cot.map(c => c.split(' ')[0]).join()) { db.exec(`DROP TABLE ${ten}`); console.log(`[DEV] Bảng ${ten} đổi cột: đã xóa dữ liệu thử cũ và tạo lại.`); }
+    if (co.length && co.join() !== cot.map(c => c.split(' ')[0]).join()) {
+      const giu = q(`SELECT 1 FROM ${ten} LIMIT 1`).get() && `${ten}_cu_${Date.now()}`; db.exec(giu ? `ALTER TABLE ${ten} RENAME TO ${giu}` : `DROP TABLE ${ten}`);
+      console.log(`[DEV] Bảng ${ten} đổi cột: đã tạo lại.${giu ? ` Dữ liệu cũ giữ ở bảng ${giu}.` : ''}`);
+    }
     db.exec(`CREATE TABLE IF NOT EXISTS ${ten}(${cot.join(', ')})`);
   };
   const chu_ = 'TEXT NOT NULL', so_ = 'INTEGER NOT NULL';
