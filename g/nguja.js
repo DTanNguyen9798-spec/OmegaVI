@@ -1901,6 +1901,8 @@ Bắn|発射
 Số dư đã tới mức dừng, tự bắn đã tắt|残高が停止ラインに達したため、自動射撃をオフにしました
 : chọn số viên (mặc định #) và mức số dư để dừng, mỗi viên vẫn trừ chip như thường.|:発射数(初期値 #)と停止する残高を選びます。1発ごとに通常どおりチップがかかります。
 Xem ngay|今すぐ見る
+Bật tiếng|音声をオン
+Tắt tiếng|音声をオフ
 Mất mã khôi phục: gửi yêu cầu hỗ trợ|復旧コードをなくした場合：サポートに申請する
 Tài khoản đang tạm khóa vì có người báo bị chiếm.|乗っ取られたという報告があったため、このアカウントは一時的にロックされています。
 Vào trang Quên mật khẩu: dùng mã phiếu để đặt mật khẩu mới.|「パスワードを忘れた」ページを開き、受付コードで新しいパスワードを設定してください。
@@ -2778,4 +2780,20 @@ Xác minh|認証する
 Đã gửi mã.|コードを送信しました。
 Mã giả lập, không gửi tin nhắn nào|模擬コード、メッセージは送信されません
 Đã xác minh số điện thoại.|電話番号を認証しました。
+Xem chi tiết|詳細を見る
+Từ #/#/# đến #/#/#|#/#/# から #/#/# まで
+Tết Tây|お正月
+Chúc mừng năm mới! Chúc bạn một năm bình an và nhiều niềm vui.|明けましておめでとうございます！穏やかで喜び多い一年になりますように。
+Tết Nguyên Đán|旧正月
+Cung chúc tân xuân! Chúc bạn và gia đình an khang thịnh vượng.|旧正月おめでとうございます！ご家族の健康と繁栄をお祈りします。
+Ngày Thống nhất #/#|統一記念日 #/#
+Mừng ngày Thống nhất. Chúc bạn kỳ nghỉ lễ thư thái.|統一記念日おめでとうございます。ゆったりした休日をお過ごしください。
+Quốc tế Lao động #/#|メーデー #/#
+Mừng ngày Quốc tế Lao động. Nghỉ ngơi xứng đáng nhé.|メーデーおめでとうございます。ゆっくり休んでください。
+Quốc khánh #/#|建国記念日 #/#
+Mừng Quốc khánh. Chúc bạn một kỳ nghỉ rực rỡ.|建国記念日おめでとうございます。素敵な休日を。
+Tết Trung Thu|中秋節
+Trăng tròn đêm hội. Chúc bạn một mùa Trung Thu ấm áp.|祭りの夜の満月。温かい中秋をお過ごしください。
+Giáng Sinh|クリスマス
+Giáng Sinh an lành! Chúc bạn một đêm đông ấm cúng.|メリークリスマス！心温まる冬の夜を。
 `);

@@ -1901,6 +1901,8 @@ Số dư đã tới mức dừng, tự bắn đã tắt|Saldo heeft je stopgrens
 Quên mật khẩu?|Wachtwoord vergeten?
 Có yêu cầu đặt lại mật khẩu tài khoản của bạn.|Er is een verzoek om het wachtwoord van je account opnieuw in te stellen.
 Xem ngay|Nu bekijken
+Bật tiếng|Geluid aanzetten
+Tắt tiếng|Geluid uitzetten
 Mất mã khôi phục: gửi yêu cầu hỗ trợ|Herstelcode kwijt: hulpverzoek sturen
 Tài khoản đang tạm khóa vì có người báo bị chiếm.|Dit account is tijdelijk vergrendeld omdat iemand heeft gemeld dat het is overgenomen.
 Vào trang Quên mật khẩu: dùng mã phiếu để đặt mật khẩu mới.|Ga naar de pagina Wachtwoord vergeten: stel met je ticketcode een nieuw wachtwoord in.
@@ -2778,4 +2780,20 @@ Xác minh|Verifiëren
 Đã gửi mã.|Code verstuurd.
 Mã giả lập, không gửi tin nhắn nào|Gesimuleerde code, er wordt geen bericht verstuurd
 Đã xác minh số điện thoại.|Telefoonnummer geverifieerd.
+Xem chi tiết|Details bekijken
+Từ #/#/# đến #/#/#|Van #/#/# tot #/#/#
+Tết Tây|Nieuwjaar
+Chúc mừng năm mới! Chúc bạn một năm bình an và nhiều niềm vui.|Gelukkig nieuwjaar! Een vredig en vreugdevol jaar gewenst.
+Tết Nguyên Đán|Maannieuwjaar
+Cung chúc tân xuân! Chúc bạn và gia đình an khang thịnh vượng.|Gelukkig maannieuwjaar! Gezondheid en voorspoed voor jou en je familie.
+Ngày Thống nhất #/#|Herenigingsdag #/#
+Mừng ngày Thống nhất. Chúc bạn kỳ nghỉ lễ thư thái.|Fijne Herenigingsdag. Geniet van een rustige vrije tijd.
+Quốc tế Lao động #/#|Dag van de Arbeid #/#
+Mừng ngày Quốc tế Lao động. Nghỉ ngơi xứng đáng nhé.|Fijne Dag van de Arbeid. Je hebt je rust verdiend.
+Quốc khánh #/#|Nationale feestdag #/#
+Mừng Quốc khánh. Chúc bạn một kỳ nghỉ rực rỡ.|Fijne nationale feestdag. Een schitterende vrije dag gewenst.
+Tết Trung Thu|Midherfstfestival
+Trăng tròn đêm hội. Chúc bạn một mùa Trung Thu ấm áp.|Volle maan op de feestavond. Een warm Midherfstfeest gewenst.
+Giáng Sinh|Kerstmis
+Giáng Sinh an lành! Chúc bạn một đêm đông ấm cúng.|Vrolijk kerstfeest! Een knusse winteravond gewenst.
 `);

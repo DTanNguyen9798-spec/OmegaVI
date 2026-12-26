@@ -1901,6 +1901,8 @@ Bắn|أطلق
 Số dư đã tới mức dừng, tự bắn đã tắt|بلغ الرصيد حد التوقف، توقف الإطلاق التلقائي
 : chọn số viên (mặc định #) và mức số dư để dừng, mỗi viên vẫn trừ chip như thường.|: اختر عدد الطلقات (الافتراضي #) ورصيد التوقف؛ وكل طلقة تكلف رقائق كالمعتاد.
 Xem ngay|عرض الآن
+Bật tiếng|تشغيل الصوت
+Tắt tiếng|كتم الصوت
 Mất mã khôi phục: gửi yêu cầu hỗ trợ|فقدت رمز الاسترداد: أرسل طلب دعم
 Tài khoản đang tạm khóa vì có người báo bị chiếm.|هذا الحساب مقفل مؤقتًا لأن شخصًا أبلغ عن الاستيلاء عليه.
 Vào trang Quên mật khẩu: dùng mã phiếu để đặt mật khẩu mới.|افتح صفحة «نسيت كلمة المرور»: استخدم رمز الطلب لتعيين كلمة مرور جديدة.
@@ -2778,4 +2780,20 @@ Xác minh|تحقق
 Đã gửi mã.|تم إرسال الرمز.
 Mã giả lập, không gửi tin nhắn nào|رمز تجريبي، لا تُرسل أي رسالة
 Đã xác minh số điện thoại.|تم التحقق من رقم الهاتف.
+Xem chi tiết|عرض التفاصيل
+Từ #/#/# đến #/#/#|من #/#/# إلى #/#/#
+Tết Tây|رأس السنة
+Chúc mừng năm mới! Chúc bạn một năm bình an và nhiều niềm vui.|سنة جديدة سعيدة! نتمنى لك عامًا من السلام والفرح.
+Tết Nguyên Đán|رأس السنة القمرية
+Cung chúc tân xuân! Chúc bạn và gia đình an khang thịnh vượng.|سنة قمرية سعيدة! دوام الصحة والازدهار لك ولعائلتك.
+Ngày Thống nhất #/#|يوم إعادة التوحيد #/#
+Mừng ngày Thống nhất. Chúc bạn kỳ nghỉ lễ thư thái.|يوم توحيد سعيد. نتمنى لك عطلة هادئة.
+Quốc tế Lao động #/#|عيد العمال #/#
+Mừng ngày Quốc tế Lao động. Nghỉ ngơi xứng đáng nhé.|عيد عمال سعيد. راحة تستحقها.
+Quốc khánh #/#|اليوم الوطني #/#
+Mừng Quốc khánh. Chúc bạn một kỳ nghỉ rực rỡ.|يوم وطني سعيد. عطلة رائعة لك.
+Tết Trung Thu|عيد منتصف الخريف
+Trăng tròn đêm hội. Chúc bạn một mùa Trung Thu ấm áp.|بدر ليلة العيد. نتمنى لك موسم خريف دافئًا.
+Giáng Sinh|عيد الميلاد
+Giáng Sinh an lành! Chúc bạn một đêm đông ấm cúng.|ميلاد مجيد! نتمنى لك ليلة شتاء دافئة.
 `);

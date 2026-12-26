@@ -1901,6 +1901,8 @@ Số dư đã tới mức dừng, tự bắn đã tắt|O saldo chegou ao seu li
 Quên mật khẩu?|Esqueceu a senha?
 Có yêu cầu đặt lại mật khẩu tài khoản của bạn.|Há um pedido para redefinir a senha da sua conta.
 Xem ngay|Ver agora
+Bật tiếng|Ativar som
+Tắt tiếng|Silenciar
 Mất mã khôi phục: gửi yêu cầu hỗ trợ|Perdi o código de recuperação: enviar pedido de ajuda
 Tài khoản đang tạm khóa vì có người báo bị chiếm.|Esta conta está temporariamente bloqueada porque alguém comunicou que foi invadida.
 Vào trang Quên mật khẩu: dùng mã phiếu để đặt mật khẩu mới.|Abra a página Esqueci a senha: use o código do pedido para definir uma nova senha.
@@ -2778,4 +2780,20 @@ Xác minh|Verificar
 Đã gửi mã.|Código enviado.
 Mã giả lập, không gửi tin nhắn nào|Código simulado, nenhuma mensagem é enviada
 Đã xác minh số điện thoại.|Número de telefone verificado.
+Xem chi tiết|Ver detalhes
+Từ #/#/# đến #/#/#|De #/#/# a #/#/#
+Tết Tây|Ano Novo
+Chúc mừng năm mới! Chúc bạn một năm bình an và nhiều niềm vui.|Feliz Ano Novo! Desejamos um ano de paz e muitas alegrias.
+Tết Nguyên Đán|Ano Novo Lunar
+Cung chúc tân xuân! Chúc bạn và gia đình an khang thịnh vượng.|Feliz Ano Novo Lunar! Saúde e prosperidade para você e sua família.
+Ngày Thống nhất #/#|Dia da Reunificação #/#
+Mừng ngày Thống nhất. Chúc bạn kỳ nghỉ lễ thư thái.|Feliz Dia da Reunificação. Aproveite um descanso tranquilo.
+Quốc tế Lao động #/#|Dia do Trabalho #/#
+Mừng ngày Quốc tế Lao động. Nghỉ ngơi xứng đáng nhé.|Feliz Dia do Trabalho. Você merece esse descanso.
+Quốc khánh #/#|Dia Nacional #/#
+Mừng Quốc khánh. Chúc bạn một kỳ nghỉ rực rỡ.|Feliz Dia Nacional. Tenha um feriado esplêndido.
+Tết Trung Thu|Festival do Meio Outono
+Trăng tròn đêm hội. Chúc bạn một mùa Trung Thu ấm áp.|Lua cheia de festa. Um caloroso Meio Outono para você.
+Giáng Sinh|Natal
+Giáng Sinh an lành! Chúc bạn một đêm đông ấm cúng.|Feliz Natal! Tenha uma aconchegante noite de inverno.
 `);
