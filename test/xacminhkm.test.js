@@ -223,3 +223,28 @@ test('hai tài khoản bị khóa vì bào từng nhận ở hai máy: cả hai 
   for (const p of [x, y]) { for (let i = 0; i < 2; i++) m.q("INSERT INTO nr_km_vp(luc, pid, so, loai, viec) VALUES(?, ?, 'tk:x', 'bao', 'bao')").run(Date.now() - 1000, p.id); assert.equal((await a.lam('kmnghi', { id: vuCho(m, p), dung: true, huy: [p.id], coTinh: true })).status, 200); assert.equal(p.khoa(), true); }
   for (const [ten, may] of [['hm_3', x.may()], ['hm_4', hai.may()]]) { const z = await m.nguoi(ten, may), r = await z.nhan(await a.nap(z), [id]); assert.equal(r.status, 403); assert.match(r.j.error, /hai tài khoản bị khóa vì bào/, ten); assert.deepEqual(m.vp(z.id), []); }
 });
+
+test('cờ bật: nhận xong đổi số, xóa tài khoản, đăng ký lại bằng số vừa đổi thì không nhận lại được', async t => {
+  const m = await mo(t, SDT), a = await m.quan(), id = await a.ct(), p = await m.nguoi('doi_so'); await p.xacMinh('0912345671'); assert.equal((await p.nhan(await a.nap(p), [id])).status, 200); await p.xacMinh('0912345672'); const may = p.may(); assert.equal((await p.xoa()).status, 200);
+  const y = await m.nguoi('doi_so_hai', may); await y.xacMinh('0912345672'); const r = await y.nhan(await a.nap(y), [id]); assert.equal(r.status, 403, JSON.stringify(r.j)); assert.match(r.j.error, /đã được nhận/);
+});
+
+test('cờ bật: bị báo bào cố tình rồi đổi số, xóa tài khoản, đăng ký lại thì số lần vẫn theo, bằng số mới hay số cũ', async t => {
+  const m = await mo(t, SDT), a = await m.quan(), id = await a.ct({ lan: 50 }), so = i => '09123456' + (10 + i), lanCua = async p => /Cảnh cáo lần (\d)/.exec((await p.km()).xm.nhac.join(' '))?.[1] ?? '0';
+  const bao = async p => { const r = await p.nhan(await a.nap(p), [id]); assert.equal(r.status, 200, JSON.stringify(r.j)); m.q('UPDATE nr_km_vp SET luc = luc - 1000').run(); assert.equal((await a.lam('kmnghi', { id: vuCho(m, p), dung: true, huy: [p.id], coTinh: true })).status, 200); };
+  const p = await m.nguoi('bao_1'); await p.xacMinh(so(1)); await bao(p); await p.xacMinh(so(2)); assert.equal(await lanCua(p), '1'); await p.xoa();
+  const y = await m.nguoi('bao_2'); await y.xacMinh(so(2)); assert.equal(await lanCua(y), '1', 'số mới'); await y.xacMinh(so(3)); assert.equal(await lanCua(y), '1', 'đổi số lần nữa'); await bao(y); assert.equal(await lanCua(y), '2'); await y.xoa();
+  for (const [ten, s] of [['bao_3', 2], ['bao_4', 3]]) { const z = await m.nguoi(ten); await z.xacMinh(so(s)); assert.equal(await lanCua(z), '2', 'số ' + s); if (s === 2) await z.xoa(); else { await bao(z); assert.equal(z.khoa(), true, 'lần ba khóa'); } }
+  const la = await m.nguoi('nguoi_la'); await la.xacMinh('0987654321'); assert.equal(await lanCua(la), '0', 'người khác không dính'); assert.equal(m.q('SELECT COUNT(*) n FROM nr_km_vp').get().n, 3, 'mỗi lần báo vẫn là một dòng');
+});
+
+test('cờ bật: đổi số, xóa tài khoản lúc vụ nghi còn chờ xem thì lần bào ghi cho cả hai số, rồi bỏ mã tài khoản', async t => {
+  const m = await mo(t, SDT), a = await m.quan(), p = await m.nguoi('cho_xem'); await p.xacMinh('0912345671'); await p.xacMinh('0912345672'); const v = vuCho(m, p); await p.xoa();
+  assert.equal((await a.lam('kmnghi', { id: v, dung: true, huy: [p.id], coTinh: true })).status, 200); assert.equal(m.q('SELECT COUNT(*) n FROM nr_km_ma WHERE pid = ?').get(p.id).n, 0); assert.equal(m.q('SELECT COUNT(*) n FROM nr_km_treo').get().n, 0);
+  for (const s of [1, 2]) { const y = await m.nguoi('lai_' + s); await y.xacMinh('091234567' + s); assert.match((await y.km()).xm.nhac.join(' '), /Cảnh cáo lần 1/, 'số ' + s); }
+});
+
+test('cờ bật: lần bào của người khác từng dùng chung máy không theo số của mình', async t => {
+  const m = await mo(t, SDT), may = (await m.nguoi('mo_may')).may(), p = await m.nguoi('chung_may', may), dau = m.q("SELECT dau FROM dtk_dau WHERE pid = ? AND loai = 't'").get(p.id)?.dau; assert.ok(dau);
+  m.q("INSERT INTO nr_km_vp(luc, pid, may, so, loai, viec) VALUES(?, NULL, ?, 'tk:x', 'bao', 'bao')").run(Date.now(), dau); await p.xacMinh('0912345671'); await p.xacMinh('0912345672'); assert.equal(m.q('SELECT COUNT(*) n FROM nr_km_vpso').get().n, 0);
+});

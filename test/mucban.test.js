@@ -107,11 +107,11 @@ const doc = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
 function sanh(tin) {
   const g = load('g/ban.js', 'g/so.js'), pt = {}, nghe2 = {};
   const o = k => pt[k] ??= { innerHTML: '', textContent: '', dataset: {}, style: { removeProperty() {} }, setAttribute() {}, focus() {}, insertAdjacentHTML(_, h) { this.html = h; o('.lvc-day').innerHTML = h; } };
-  Object.assign(g.ctx, { AbortController, setInterval() {}, lay: o, fetch: async () => ({ ok: true, status: 200, json: async () => ({ ban: Object.keys(MUC_BAN).map(id => ({ id, pha: 'nghi', n: 0, cau: [], muc: tin.muc[id] })), toi: null }) }), localStorage: { getItem: () => null, setItem() {} }, taiKhoan: { nguoi: () => null } });
+  Object.assign(g.ctx, { AbortController, setInterval() {}, addEventListener: (ten, f) => { nghe2[ten] = f; }, lay: o, fetch: async () => ({ ok: true, status: 200, json: async () => ({ ban: Object.keys(MUC_BAN).map(id => ({ id, pha: 'nghi', n: 0, cau: [], muc: tin.muc[id] })), toi: null }) }), localStorage: { getItem: () => null, setItem() {} }, taiKhoan: { nguoi: () => null } });
   Object.assign(g.ctx.document, { documentElement: { dataset: { api: '' } }, getElementById: o, activeElement: null, querySelector: o, addEventListener: (ten, f) => { nghe2[ten] = f; } });
   g.run('var tab = "game", cat = "all", onlyFav = false, lobby = () => {}, leave = () => {}');
   g.run(doc('g/live.js').replaceAll("$('", "lay('"));
-  return { ve: async () => { g.run('lobby()'); await cho(5); }, day: () => o('.lvc-day').innerHTML, loc: v => nghe2.change({ target: { id: 'lvMuc', value: String(v) } }) };
+  return { ve: async () => { g.run('lobby()'); await cho(5); }, day: () => o('.lvc-day').innerHTML, o, hoi: async () => { nghe2.online(); await cho(5); }, loc: v => nghe2.change({ target: { id: 'lvMuc', value: String(v) } }) };
 }
 
 test('sảnh: ô bàn và bộ lọc mức theo số máy chủ gửi, đổi mức thì vẽ lại', async () => {
@@ -119,6 +119,14 @@ test('sảnh: ô bàn và bộ lọc mức theo số máy chủ gửi, đổi m�
   await s.ve(); assert.match(s.day(), /data-lvo="longho"[\s\S]*?500 - 2000 chip/);
   s.loc(1000); assert.match(s.day(), /data-lvo="longho"/);
   s.loc(10000); assert.doesNotMatch(s.day(), /data-lvo="longho"/);
+});
+
+test('sảnh: mọi bàn về cùng mức thì bỏ lọc, ô chọn cũng về "Mọi mức cược"', async () => {
+  const tin = { muc: { ...MUC_BAN } }, s = sanh(tin); await s.ve();
+  s.o('lvMuc').value = '10000'; s.loc(10000); assert.match(s.day(), /data-lvo="longho"/);
+  for (const k in tin.muc) tin.muc[k] = [10, 1000];
+  await s.hoi(); assert.equal(s.o('lvMuc').hidden, true); assert.match(s.day(), /data-lvo="longho"/);
+  assert.equal(String(s.o('lvMuc').value), '0', 'ô chọn còn ghi mức cũ trong khi không lọc');
 });
 
 // Man ban chay that (vao, apMuc, dat, moNap) tren DOM gia; so lieu sanh va goi chup lay tu may chu that
@@ -186,6 +194,15 @@ test('DEV: mức tối đa khóa chip lớn hơn, kẹp chip, chặn đặt và 
   b.o('lvLai').onclick(); assert.equal(b.tong(), 'Đặt 0'); assert.match(b.tin(), /từ 200 chip/);
 });
 
+test('DEV: hộp tự đặt mở từ ván trước, ván mới nâng mức thì số cũ không được giữ làm chip đang chọn', async t => {
+  const m = await tuMayChu(t, taoDev, 'xocdia', { xocdia: [50, 5000] }), b = await ban('xocdia', m.sanh, m.chup);
+  b.vao(); b.luc().tu.onclick(); const xong = b.hop.at(-1)[2];
+  b.gui('van', { van: m.chup.van + 1, con: 9000, lau: 9000, n: 1, roi: [], muc: [200, 5000] });
+  xong(60); const x = b.luc(), chon = [...x.chip.filter(c => c[2] === 'true').map(c => c[0]), ...(String(x.tu['aria-pressed']) === 'true' ? [+x.tu.dataset.lvchip] : [])];
+  assert.deepEqual(chon, [500]);
+  b.cua('chan'); assert.equal(b.tong(), 'Đặt 500');
+});
+
 test('DEV: ô mang chip vào bàn gợi ý ít nhất bằng mức tối thiểu khi ví đủ', async t => {
   const m = await tuMayChu(t, taoDev, 'baccarat');
   for (const [vi, goiY] of [[1e8, 10000], [500, 500]]) {
@@ -210,6 +227,10 @@ test('DEV: bàn VIP lấy mức từ máy chủ, không còn gửi 100 hay 10 b�
   nutD.onclick(); await cho(10); assert.deepEqual(gui.map(x => x.cua), [{ d: 1000 }]);
   mucNut[2].onclick(); nutD.onclick(); await cho(10); mucNut[2].onclick(); nutD.onclick(); await cho(10);
   assert.equal(gui.length, 2); assert.equal(bao.at(-1), 'Mỗi ván đặt tối đa 150000 chip.');
+  // Muc it nhat doi 1.000 thanh 3.000 luc dang chon 10.000: khong con nut 10.000 thi ve 3.000, khong dat tiep muc cu
+  mucNut[1].onclick(); sk.van({ data: JSON.stringify({ van: 2, con: 9000, muc: [3000, 150000] }) }); await cho(10);
+  assert.deepEqual(mucNut.map(b => +b.dataset.muc), [3000, 30000, 300000, 3000000]); nutD.onclick(); await cho(10); assert.deepEqual({ ...gui.at(-1).cua }, { d: 3000 });
+  mucNut[1].onclick(); sk.van({ data: JSON.stringify({ van: 3, con: 9000, muc: [3000, 150000] }) }); await cho(10); nutD.onclick(); await cho(10); assert.deepEqual({ ...gui.at(-1).cua }, { d: 30000 }, 'mức còn nút thì giữ');
 });
 
 test('trang quản trị (DEV): vẽ bảng, chỉ gửi bàn đã đổi, số bằng mặc định thì xóa mức riêng, chặn min > max', async t => {

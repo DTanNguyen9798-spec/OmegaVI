@@ -46,7 +46,12 @@ async function tai() {
         <div id="xem"></div><div class="hang"><button type="button" id="xemTruoc">Xem trước chi phí</button><button class="main">Lưu gói</button></div></form>
       <h2>Lịch sử đổi gói</h2>${bang(['Lúc', 'Ai', 'Việc', 'Trước → sau'], d.lichSu.map(x => [gio(x.at), esc(x.admin), esc(x.action), `<div class="nk">${esc(x.detail)}</div>`]), 'Chưa đổi lần nào.')}
       <h2>Hợp đồng đang chạy</h2>${bang(['Người', 'Gói', 'Giá', 'Kỳ đã trả', 'Đã trả', 'Còn nợ', 'Kỳ tới'], d.hd.map(h => [esc(h.nguoi), esc(h.ten), fmt(h.gia), `${h.daKy}/${h.ky}`, fmt(h.daTra), fmt(h.conNo), gio(h.ke)]), 'Không có.')}`;
-    const lam = async (fn, xong) => { try { await fn(); await tai(); bao(xong); } catch (e) { bao(e.message, true); } }; // loi thi giu nguyen o dang nhap
+    // Khoa nut trong luc gui: bam hai lan khong gui hai lenh. Loi thi giu nguyen o dang nhap
+    const lam = async (fn, xong) => {
+      const nut = [...document.querySelectorAll('button:not(:disabled)')]; nut.forEach(b => { b.disabled = true; });
+      try { await fn(); await tai(); bao(xong); } catch (e) { bao(e.message, true); }
+      nut.forEach(b => { b.disabled = false; });
+    };
     const f = $('cau'), chac = () => !ban || confirm('Có chỗ sửa chưa lưu, làm tiếp thì mất chỗ sửa đó. Tiếp tục?');
     document.querySelectorAll('[data-day]').forEach(x => x.onclick = () => chac() && lam(() => api('dt/day', { so: +x.dataset.day }), 'Đã đẩy đồ thị.'));
     document.querySelectorAll('[data-goi]').forEach(x => x.onclick = () => chac() && lam(() => api('dt/goi', { id: x.dataset.goi, bat: !!x.dataset.bat, cu: d.dau }), x.dataset.bat ? 'Đã mở bán.' : 'Đã tắt gói. Hợp đồng đã mua vẫn trả đủ.'));

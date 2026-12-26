@@ -3,7 +3,7 @@
 const fs = require('node:fs'), path = require('node:path'), crypto = require('node:crypto'), vm = require('node:vm');
 const { TRANG, G, MAYCHU } = require('./tep-live.js');
 const ROOT = __dirname, KIEM = 'kiem-tra.txt';
-const CAM = /(^|\/)(dev|test|docs|data)(\/|$)|(^|\/)dev\.js$|dautu|gioithieu|baocao-dev|phat-|khuyenmai|khuyennap|xacminhkm|guima|doicua|dkcuoc|vanhanh|hotro|cuahang|naprut|nganhang|banvip|daily|dangky|marketing|vanban-qt|qt-vanban|lehoi|vungtuoi|\.db|khoa-bi-mat|\.env/; // nho khai nham vao danh sach thi dung lai
+const CAM = /(^|\/)(dev|test|docs|data)(\/|$)|(^|\/)dev\.js$|dautu|gioithieu|baocao-(dev|them|kytinh)|(^|\/)(qt-|khoiphuc|dong-goi)|minhbach|datk|phat-|khuyenmai|khuyennap|xacminhkm|guima|doicua|dkcuoc|vanhanh|hotro|cuahang|naprut|nganhang|banvip|daily|dangky|marketing|vanban-qt|qt-vanban|lehoi|vungtuoi|\.db|khoa-bi-mat|\.env/; // nho khai nham vao danh sach thi dung lai
 
 function hinh() {
   const goc = path.join(ROOT, 'assets/generated');
@@ -77,5 +77,5 @@ function dongGoi(ra) {
   fs.writeFileSync(path.join(ra, KIEM), dong.join('\n') + '\n'); // tren may chu: sha256sum -c kiem-tra.txt
   return { ra, ds };
 }
-module.exports = { dongGoi, gop };
+module.exports = { dongGoi, gop, CAM };
 if (require.main === module) try { const { ra, ds } = dongGoi(process.argv[2] || path.join(ROOT, 'dist/live')); console.log(`Đã đóng gói ${ds.length} tệp vào ${ra}\nKiểm trên máy chủ: sha256sum -c ${KIEM}`); } catch (e) { console.error(e.message); process.exit(1); }

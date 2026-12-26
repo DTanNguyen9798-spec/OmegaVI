@@ -37,7 +37,7 @@
   const bia = (x, cat) => x.bia ? `<img class="dle-anh" src="${url(x.bia)}" alt="" draggable="false">` : veLe(x.hinhMa || x.ma, cat);
   // nho: chi hinh tinh (the o sanh khong phat video)
   const anh = (x, cat, nho) => {
-    if (!x.hinh) return veLe(x.hinhMa || x.ma, cat);
+    if (!x.hinh) return bia(x, cat);
     if (nho && x.loai !== 'anh' || x.loai !== 'anh' && tinh()) return bia(x, cat);
     const khung = trong => `<span class="dle-tep">${bia(x, cat)}${trong}</span>`;
     if (x.loai !== 'video') return khung(`<img class="dle-anh dle-cho${x.loai === 'dong' ? ' dle-gif' : ''}" data-src="${url(x.hinh)}" alt="" draggable="false">`);
@@ -45,7 +45,7 @@
   };
   // Chi phat khi dang that su thay: trang dang mo, trong man hinh, slide dang hien, khong bi cua so khac che
   const thay = new WeakSet();
-  const datTieng = v => { const b = v.parentElement?.querySelector('.dle-tieng'); if (b) { b.textContent = v.muted ? '🔇' : '🔊'; b.setAttribute('aria-pressed', !v.muted); b.setAttribute('aria-label', v.muted ? 'Bật tiếng' : 'Tắt tiếng'); } };
+  const datTieng = v => { const b = v.parentElement?.querySelector('.dle-tieng'); if (b) { b.textContent = v.muted ? '🔇' : '🔊'; b.setAttribute('aria-pressed', !v.muted); b.setAttribute('aria-label', v.muted ? 'Bật tiếng' : 'Tắt tiếng'); } if (v.closest('.sl')) v.muted ? runSlides() : clearInterval(slideTimer); }; // nghe tieng thi slide dung chuyen, tat tieng thi chay lai
   function capNhat() {
     const cua = document.querySelector('dialog[open]');
     for (const v of document.querySelectorAll('.dle-cho')) {
@@ -114,7 +114,7 @@
     // Bam ra ngoai popup thi dong (van lam viec cua cho vua bam)
     if (!pop.hidden && !pop.contains(e.target)) dongPop();
     const b = e.target.closest?.('button, a'); if (!b) return;
-    if (b.classList.contains('dle-tieng')) { e.preventDefault(); e.stopPropagation(); const v = b.parentElement.querySelector('video'); v.muted = !v.muted; datTieng(v); if (!v.muted) { clearInterval(slideTimer); v.play()?.catch(() => {}); } return; } // nghe tieng thi slide dung chuyen
+    if (b.classList.contains('dle-tieng')) { e.preventDefault(); e.stopPropagation(); const v = b.parentElement.querySelector('video'); v.muted = !v.muted; datTieng(v); if (!v.muted) v.play()?.catch(() => {}); return; }
     if (b.dataset.dleBam) fetch('/api/lh/bam', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ khoa: b.dataset.dleBam }), keepalive: true }).catch(() => {});
     if (b.dataset.dle !== undefined) { dongPop(); mo(b.dataset.dle); }
     else if (b.dataset.dleTrang) location.href = b.dataset.dleTrang;

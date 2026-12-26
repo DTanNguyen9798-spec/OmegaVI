@@ -54,7 +54,12 @@ async function tai() {
       : bang(['Tài khoản gốc', 'Số F1', ''], cay.goc.map(x => [esc(x.ten), fmt(x.con), `<button data-xem="#${x.id}">Xem</button>`]), 'Chưa có ai.')}
       <h2>Người nhận nhiều nhất (30 ngày)</h2>${bang(['Tên', 'Chip'], d.dau.map(x => [esc(x.ten), fmt(x.so)]), 'Chưa có.')}
       <h2>Sổ hoa hồng (50 dòng mới nhất)</h2>${bang(['Ngày', 'Người nhận', 'Khoản', 'Từ', 'Tính trên', 'Chip'], s.list.map(x => [x.ngay, esc(x.ten ?? '#' + x.pid), LOAI[x.loai], x.tang ? `F${x.tang} ${esc(x.tuTen ?? '')}` : '', fmt(x.goc), fmt(x.so)]), 'Sổ trống.')}`;
-    const lam = async (fn, xong) => { try { const r = await fn(); await tai(); bao(typeof xong === 'function' ? xong(r) : xong); } catch (e) { bao(e.message, true); } };
+    // Khoa nut trong luc gui: bam hai lan khong gui hai lenh
+    const lam = async (fn, xong) => {
+      const nut = [...document.querySelectorAll('button:not(:disabled)')]; nut.forEach(b => { b.disabled = true; });
+      try { const r = await fn(); await tai(); bao(typeof xong === 'function' ? xong(r) : xong); } catch (e) { bao(e.message, true); }
+      nut.forEach(b => { b.disabled = false; });
+    };
     const f = $('cau'), chac = () => !ban || confirm('Có chỗ sửa chưa lưu, làm tiếp thì mất chỗ sửa đó. Tiếp tục?');
     f.oninput = () => { ban = true; $('xem').innerHTML = ''; };
     $('chot').onclick = () => chac() && lam(() => api('gt/chot', {}), r => `Đã chốt, thêm ${fmt(r.them)} chip vào sổ.`);

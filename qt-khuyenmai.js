@@ -13,7 +13,12 @@ async function api(path, body) {
   if (!r.ok) throw Object.assign(new Error(d.error), { status: r.status }); return d;
 }
 const bao = (t, loi) => { $('bao').textContent = t; $('bao').className = loi ? 'loi' : 'canh'; if (t) $('bao').scrollIntoView({ block: 'nearest' }); };
-const lam = async (path, body, t) => { try { const r = await api(path, body); bao(t(r)); tai(); } catch (e) { bao(e.message, true); } };
+// Khoa nut trong luc gui: bam hai lan khong gui hai lenh. Bo ma moi khong co khoa chong trung nen gui hai lan la thanh hai bo
+const lam = async (path, body, t) => {
+  const nut = [...document.querySelectorAll('button:not(:disabled)')]; nut.forEach(b => { b.disabled = true; });
+  try { const r = await api(path, body); bao(t(r)); await tai(); } catch (e) { bao(e.message, true); }
+  nut.forEach(b => { b.disabled = false; });
+};
 const o = (name, v, w = 100, kieu = 'text') => `<input name="${name}" type="${kieu}" value="${esc(v ?? '')}" style="width:${w}px">`;
 const pt = (a, b) => b ? `${(a / b * 100).toFixed(1).replace('.', ',')}%` : '—';
 const doi = (a, b) => b ? `${a >= b ? '+' : ''}${((a - b) / b * 100).toFixed(0)}%` : 'kỳ trước không có';

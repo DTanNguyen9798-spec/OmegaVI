@@ -51,10 +51,13 @@ const LE = {
   trungthu: { ngay: y => amSangDuong(15, 8, y), truoc: 7, sau: 1, ten: 'Tết Trung Thu', loi: 'Trăng tròn đêm hội. Chúc bạn một mùa Trung Thu ấm áp.' },
   noel: { ngay: duong('12-25'), truoc: 7, sau: 1, ten: 'Giáng Sinh', loi: 'Giáng Sinh an lành! Chúc bạn một đêm đông ấm cúng.' },
 };
-// Khoang hien cua dip ma o ngay homNay: khoang dang chay, khong co thi khoang sap toi. tu, den do Chu dat thi dung cho toi het ngay den, sau do tu tinh lai
+// Khoang hien cua dip ma o ngay homNay: khoang dang chay, khong co thi khoang sap toi. tu, den do Chu dat thi dung cho toi het ngay den, sau do tu tinh lai;
+// khoang tu tinh giao voi ngay rieng la chinh dip da dat rieng: bo qua, neu khong ngay ket thuc som lai hien tiep
 function khoang(ma, homNay, x = {}) {
   const l = LE[ma], truoc = x.truoc ?? l.truoc, sau = x.sau ?? l.sau, y = +homNay.slice(0, 4);
   if (x.tu && x.den && homNay <= x.den) return { tu: x.tu, den: x.den, rieng: true };
-  for (const n of [y - 1, y, y + 1, y + 2]) { const ngay = l.ngay(n), den = cong(ngay, sau); if (den >= homNay) return { ngay, tu: cong(ngay, -truoc), den, rieng: false }; }
+  for (const n of [y - 1, y, y + 1, y + 2]) { const ngay = l.ngay(n), den = cong(ngay, sau), tu = cong(ngay, -truoc);
+    if (den >= homNay && !(x.tu && x.den && tu <= x.den && x.tu <= den)) return { ngay, tu, den, rieng: false };
+  }
 }
 module.exports = { LE, amSangDuong, khoang, cong };

@@ -25,7 +25,7 @@
       <div class="acts">${D.chuKho ? '<button class="main">Lưu mức</button>' : ''}${D.sua && k.thua ? '<button type="button" data-qctdon>Dọn tệp không dùng</button>' : ''}</div></form>`;
   };
   const khoi = () => `<div id="qct"><div class="head"><h2>Popup và bảng quảng cáo của trang (DEV)</h2></div>
-    <p class="luu-y">Quảng cáo của chính trang, liên kết chỉ tới mục trong trang. Mỗi lần mở trang hiện tối đa một popup, xếp chung với sự kiện lễ theo số ưu tiên (lễ mặc định 10). Không hiện khi đang chơi hay đang tự khóa cược.</p>
+    <p class="luu-y">Quảng cáo của chính trang, liên kết tới mục trong trang hoặc link https bên ngoài. Mỗi lần mở trang hiện tối đa một popup, xếp chung với sự kiện lễ theo số ưu tiên (lễ mặc định 10). Không hiện khi đang chơi hay đang tự khóa cược.</p>
     ${khoTep()}
     <div class="dsqc">${D.ds.map(the).join('')}${D.sua ? the({ ten: '', loi: '', hinh: '', lienket: '', cho: 'ca', tu: '', den: '', thutu: 20, moiNgay: 1, bat: false, bia: '', nut: '', loai: '' }) : ''}</div></div>`;
   const goc = pages.qc;

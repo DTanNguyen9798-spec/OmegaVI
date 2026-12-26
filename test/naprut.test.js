@@ -562,6 +562,37 @@ test('trang quản trị: tạo thẻ gửi tỉ giá đang hiện trên màn h�
   o.bao.scrollIntoView = () => {}; o.the.onsubmit({ preventDefault() {}, target: { elements: { tien: { value: '5' }, n: { value: '2' } } } }); await cho(); assert.deepEqual(gui, [['/api/admin/nr/the', { tiGia: 10000, tien: 500, n: 2 }]]);
 });
 
+test('tự hủy lệnh rút không chép tên người chơi vào sổ chỉ ghi thêm; dòng cũ giữ nguyên (chủ dự án chốt 25/12)', async t => {
+  const m = await mo(t), p = await m.nguoi('ten_rieng'), q = await m.quan(), xl = app => app.q('SELECT ai, kq FROM nr_rut_xl ORDER BY rut').all().map(x => ({ ...x })); await p.chuyen('ten_rieng', 500);
+  await p.huy((await p.rut(20000)).j.id); await q.lam('rut', { id: (await p.rut(20000)).j.id, duyet: false }); const dung = [{ ai: '(người chơi)', kq: 'huy' }, { ai: 'quan_ly', kq: 'tuchoi' }]; assert.deepEqual(xl(m.app), dung);
+  assert.equal((await p.post('xoataikhoan', { uid: p.id, pass: MK })).status, 200); assert.doesNotMatch(JSON.stringify((await q.xem()).rut), /ten_rieng/); await m.khop(q);
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'nr-ten-')); m.app.db.exec(`VACUUM INTO '${path.join(dir, 'x.db').replace(/'/g, "''")}'`);
+  const { DatabaseSync } = require('node:sqlite'), db = new DatabaseSync(path.join(dir, 'x.db')), qq = s => db.prepare(s); t.after(() => { db.close(); fs.rmSync(dir, { recursive: true, force: true }); });
+  db.exec("DROP TRIGGER nr_rut_xl_upd; UPDATE nr_rut_xl SET ai = 'ten_rieng' WHERE kq = 'huy'");
+  NR.gan({ store: { db, q: qq, audit() {}, tx: fn => fn() }, admin: fn => ({ fn }), player: (max, fn) => ({ fn }), qt: { tenTro: {} }, cuaHang: { goiDs: () => [], tinhThem() {}, tinhTuCong() {}, khiDoiGoi() {}, khiHoan() {} } });
+  assert.equal(xl({ q: qq })[0].ai, 'ten_rieng'); assert.throws(() => db.exec("UPDATE nr_rut_xl SET ai = 'x'"), /chi them/);
+});
+
+// Trang chay trong hop gia: gui: cac lenh da gui, dang bi giu lai toi khi goi tha()
+const hopTrang = (tep, D, nutDau = []) => {
+  const o = {}, nut = { disabled: false }, el = id => o[id] ??= { elements: {}, scrollIntoView() {}, querySelector: () => nut }, gui = []; let hen, tha = () => {};
+  const c = vm.createContext({ Date, URLSearchParams, crypto, confirm: () => true, location: { pathname: '/' }, addEventListener() {}, setInterval: f => { hen = f; }, document: { hidden: false, activeElement: null, getElementById: id => ['the', 'xmSo', 'xmMa', 'kmNap', 'kmDo', 'loc', 'tuDong'].includes(id) && !(tep === 'qt-naprut.js' && id === 'the') ? null : el(id), querySelectorAll: s => s === '#trang button' ? [nut, ...nutDau] : s === '[data-tab]' ? o.tab ?? [] : [] },
+    fetch: async (u, b) => { if (b.body) { gui.push([u, JSON.parse(b.body)]); if (await new Promise(r => { tha = r; })) return { ok: false, status: 400, json: async () => ({ error: 'Lỗi thử' }) }; } return { ok: true, status: 200, json: async () => b.body ? { ds: [], trung: false } : structuredClone(D) }; } });
+  o.tab = [{ dataset: { tab: tep === 'qt-naprut.js' ? 'cai' : 'rut' } }]; vm.runInContext(doc('vanhanh-chung.js') + '\n' + doc(tep), c);
+  return { o, nut, gui, nhip: () => hen(), tha: loi => tha(loi), cho: () => new Promise(r => setTimeout(r, 5)) };
+};
+test('trang quản trị: bấm Tạo thẻ hai lần liền chỉ gửi một lệnh, xong thì tạo tiếp được', async () => {
+  const h = hopTrang('qt-naprut.js', { cau: structuredClone(NR.CAU), hang: NR.HANG, tran: { ngay: 2000 }, quyen: { cs: true, ql: true, chu: true }, dem: {}, doiSoat: {}, tk: [], the: [], vip: [], nv: [], gd: [], rut: [], dk: require('../dkcuoc.js').CAU, dkLoai: require('../dkcuoc.js').LOAI, ttTen: NR.TT, ttRut: NR.TTR, viTen: NR.VI });
+  await h.cho(); h.o.tab[0].onclick(); await h.cho(); const bam = () => h.o.the.onsubmit({ preventDefault() {}, target: { elements: { tien: { value: '5' }, n: { value: '2' } } } });
+  bam(); bam(); await h.cho(); assert.equal(h.gui.length, 1); h.tha(); await h.cho(); bam(); await h.cho(); assert.equal(h.gui.length, 2); h.tha();
+});
+test('trang người chơi: đang gửi lệnh rút mà trang tự cập nhật thì nút vẫn khóa; lỗi thì không mở nút vốn đang khóa', async () => {
+  const D = { ten: 'a', uid: 1, ver: 1, chip: 50000, tuoi: true, gd: [], rut: [], tk: [], nhan: [], hang: [], vip: null, daMua: { ngay: 0, thang: 0 }, han: { ngay: 2000, thang: 10000 }, muc: { ...NR.CAU, ds: NR.CAU.muc, rutDa: 0 }, dk: { con: 0 }, km: null };
+  const khoaSan = { disabled: true }, h = hopTrang('naprut-web.js', D, [khoaSan]); await h.cho(); h.o.tab[0].onclick(); h.o.rut.onsubmit({ preventDefault() {}, target: { elements: { chip: { value: '10000' }, nh: { value: '0' } } } }); await h.cho();
+  assert.equal(h.gui.length, 1); assert.equal(h.nut.disabled, true); D.chip = 40000; h.nhip(); await h.cho(); assert.equal(h.nut.disabled, true, 'nút Gửi lệnh rút bị mở lại giữa chừng');
+  h.tha(true); await h.cho(); assert.equal(h.o.bao.textContent, 'Lỗi thử'); assert.deepEqual([h.nut.disabled, khoaSan.disabled], [false, true]);
+});
+
 test('tiếng Anh: mọi câu người chơi gặp đều dịch được', () => {
   const c = { localStorage: { getItem: () => 'vi' }, window: {} }; vm.createContext(c); vm.runInContext(doc('g/en.js') + '\n' + doc('vanhanh-dich.js') + ';this.enDich = enDich;', c);
   const chu = s => [...s.matchAll(/'([^'\n]*[ăâđêôơưạ-ỹ][^'\n]*)'/gi)].map(x => x[1]).filter(x => !/[<>$]/.test(x)), the = s => [...s.matchAll(/>([^<>${}`]*[ăâđêôơưạ-ỹ][^<>${}`]*)</gi)].map(x => x[1]);

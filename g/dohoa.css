@@ -48,12 +48,21 @@ dialog[class^=g-] :is(.qy-bal,.sl-bal,.vt-bal):has(.dh-nut){position:relative;z-
   #dlg :is(.bn-tren,.lv-tren)>.dh-nut select{top:-3px}
 }
 @media(max-width:560px){.g-baccarat .bn-tren:has(.dh-nut)>h2{position:static;translate:none;margin-right:auto;font-size:16px}}
-@media(max-height:500px){ /* Tai Xiu nam ngang: khung Chip hep, dung dang gon de khong rot dong */
-  #dlg.g-taixiu p>.dh-nut{display:inline-grid;grid-template-columns:auto auto;justify-content:center;gap:1px 3px;height:42px;margin:-8px 0 -8px 6px;padding:1px 3px 2px;border-radius:13px}
-  #dlg.g-taixiu p>.dh-nut svg{width:13px;height:13px;align-self:center;justify-self:end}
-  #dlg.g-taixiu p>.dh-nut small{justify-self:start;font-size:11px;line-height:14px}
-  #dlg.g-taixiu p>.dh-nut .dh-muc{grid-column:1/-1;justify-content:center;height:20px;padding:0 6px;font-size:12px;border-radius:9px}
-  #dlg.g-taixiu p>.dh-nut select{top:-3px}
+/* Dien thoai nam ngang: nut mot hang, thap, khong de len dong chu duoi no. Tai Xiu, Bau Cua: khung Chip hep, bo chu "Do hoa" cho vua mot hang */
+@media(max-height:500px) and (orientation:landscape){
+  #dlg #body p>.dh-nut:not(#_),#dlg :is(.qy-bal,.sl-bal,.vt-bal)>.dh-nut:not(#_){display:inline-flex;gap:5px;height:28px;margin-block:-3px;padding:0 3px 0 8px;border-radius:15px}
+  #dlg #body p>.dh-nut:not(#_) .dh-muc,#dlg :is(.qy-bal,.sl-bal,.vt-bal)>.dh-nut:not(#_) .dh-muc{height:20px;font-size:12px}
+  #dlg #body p>.dh-nut:not(#_) select,#dlg :is(.qy-bal,.sl-bal,.vt-bal)>.dh-nut:not(#_) select{top:-10px}
+  #dlg:is(.g-taixiu,.g-baucua,.g-xidach,.g-hainhip) #body>h2+p:has(.dh-nut){padding:0 4px 0 10px;white-space:nowrap}
+  #dlg:is(.g-taixiu,.g-baucua,.g-xidach,.g-hainhip) #body p>.dh-nut small{display:none}
+  #dlg.g-taixiu #body>h2+p:has(.dh-nut){justify-self:start}
+  /* Ban ca: nut Xem thu gon lai, khong che o Chip */
+  #dlg.lu-tro:has(.dh-nut)>.xt-nut{left:8px;width:44px;padding:2px;border-radius:12px;font-size:12px;line-height:1.15}
+}
+/* Baccarat nam ngang hep: nut Do hoa xuong duoi nut Luat choi, khong day no de len chu CAI */
+@media(max-height:500px) and (max-width:740px) and (orientation:landscape){
+  #dlg.g-baccarat .bn-tren>.dh-nut{position:absolute;right:12px;top:58px;margin:0}
+  #dlg.g-baccarat .bn-tren:has(.dh-nut)>h2{font-size:19px}
 }
 
 /* Trong tro (html.dh-tro). Vua: bo tia sang xoay va luot sang tren nut. Nhe: bo them nhip trang tri lap lai.

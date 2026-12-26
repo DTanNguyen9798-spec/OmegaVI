@@ -96,7 +96,7 @@
     if (r.ok) { tin = r; for (const b of r.ban) b.den = performance.now() + b.con; }
     if (dauMuc() !== mucVe && document.querySelector('.lvc-day')) { // muc vua doi: ve lai o ban, an hay hien o loc muc
       if (!coMuc()) muc = 0;
-      if ($('lvMuc')) $('lvMuc').hidden = !coMuc();
+      if ($('lvMuc')) { $('lvMuc').hidden = !coMuc(); $('lvMuc').value = String(muc); }
       veDay();
     }
     veSanh();
@@ -215,7 +215,7 @@
       if (x.dataset.tu === undefined) return chon(+x.dataset.lvchip);
       // Tran la so chip o ban; chua mang chip vao thi mo o mang chip
       if (conChip() < CUOC_MIN) { tinNhan('Không đủ chip ở bàn'); return moNap(); }
-      hoiCuoc(chipL, conChip(), n => { x.dataset.lvchip = n; x.textContent = gonMuc(n); chon(n); }, S.muc[0], S.muc[1]);
+      hoiCuoc(chipL, conChip(), n => { x.dataset.lvchip = n; x.textContent = gonMuc(n); chon(n); if (S && (n < S.muc[0] || n > S.muc[1])) apMuc(S.muc); }, S.muc[0], S.muc[1]); // muc vua doi luc hop con mo thi kep lai
     }; });
     const tabs = document.querySelectorAll('.lvr [data-lvtab]'), chonTab = k => { el('.lvb-sb').dataset.tab = k; tabs.forEach(x => x.setAttribute('aria-selected', x.dataset.lvtab === k)); };
     tabs.forEach(x => { x.onclick = () => chonTab(x.dataset.lvtab); }); if (tabs.length) chonTab('chinh');

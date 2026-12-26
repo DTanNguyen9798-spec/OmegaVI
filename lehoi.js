@@ -1,8 +1,8 @@
 // Su kien le (Tet Tay, Tet Ta, 30/4, 1/5, 2/9, Trung Thu, Giang Sinh): hinh, loi chuc, hien o sanh, popup, bang quang cao va hang chu chay. CHI ban DEV.
-// Kem quang cao cua chinh trang (popup, bang o sanh), khac quang cao doi tac o quantri.js: khong link ra ngoai, khong tinh tien, khong dem nguoi xem.
+// Kem quang cao cua chinh trang (popup, bang o sanh), khac quang cao doi tac o quantri.js: khong tinh tien, chi dem luot bam.
 // Chi trang tri va thong bao: KHONG phat chip, diem hay luot quay, khong dung toi vi. Phan thuong cua su kien van o muc Su kien san co (CFG.promos).
 // Hinh, hinh dong, video tai len: lehoi-tep.js. Lien ket: muc trong trang hoac https ben ngoai.
-const crypto = require('node:crypto'), { LE, khoang } = require('./lehoi-lich.js'), { taoKho, MB } = require('./lehoi-tep.js'), { dangKhoa } = require('./dev/gioihan.js'), { loiNoiDung } = require('./marketing.js');
+const crypto = require('node:crypto'), { LE, khoang } = require('./lehoi-lich.js'), { taoKho, MB } = require('./lehoi-tep.js'), { dangKhoa } = require('./dev/gioihan.js'), { loiNoiDung } = require('./marketing.js'), PT = require('./phongthu.js');
 const TEP = Object.fromEntries(['lehoi-web.js', 'lehoi.css', 'lehoi-truong.js', 'lehoi-qc-quantri.js', 'qt-lehoi.html', 'qt-lehoi.js'].map(f => ['/' + f, f]));
 const QC_TOI_DA = 100, BIA_TOI_DA = MB; // hinh bia tai truoc nen phai nhe
 // Lien ket trong trang ma quang cao duoc tro toi: danh sach co dinh, khong nhan dia chi tu go
@@ -58,7 +58,8 @@ function gan({ store, Err, admin, pub, playerOf }) {
   const raSk = x => kem({ ma: x.ma, ten: x.ten, loi: x.loi, hinh: x.hinh, bia: x.bia, lienket: x.lienket, nut: x.nut, thutu: x.thutu, tenRieng: x.ten !== x.tenMau, loiRieng: x.loi !== x.loiMau, tu: x.chay.tu, den: x.chay.den });
   const raQc = ({ bat, bam, ...x }) => kem(x);
   // Dem bam: nhu quang cao doi tac, moi nguoi xem tinh mot lan moi gio cho moi muc; dau nguoi xem bam voi muoi ngau nhien, chi nam trong bo nho
-  const daBam = new Map(); let muoi; // muoi sinh khi can: rut so ngau nhien luc dung may chu lam lech day so cua bo thu (test/trontien.test.js)
+  // Khach chua dang nhap doi User-Agent la thanh nguoi moi: them tran 10 luot moi gio cho moi mang
+  const daBam = new Map(), tranMang = new Map(); let muoi; // muoi sinh khi can: rut so ngau nhien luc dung may chu lam lech day so cua bo thu (test/trontien.test.js)
   const tep = { role: 'admin', max: 0, luong: true, fn: c => kho.nhan(c) };
   const routes = {
     // Nguoi choi: chi dip dang bat va dang trong khoang ngay. Nguoi dang tu khoa cuoc khong nhan loi moi nao
@@ -74,10 +75,12 @@ function gan({ store, Err, admin, pub, playerOf }) {
     }),
     'GET /api/le/tep': pub(0, c => kho.phat(c)),
     'POST /api/lh/bam': pub(256, c => {
-      const k = c.body.khoa, m = typeof k === 'string' && /^qc(\d{1,9})$/.exec(k), x = m ? q('SELECT * FROM le_qc WHERE id = ?').get(+m[1]) : typeof k === 'string' && Object.hasOwn(LE, k) ? doc(hom()).find(y => y.ma === k) : null;
+      const k = c.body.khoa, m = typeof k === 'string' && /^qc([1-9]\d{0,8})$/.exec(k), x = m ? q('SELECT * FROM le_qc WHERE id = ?').get(+m[1]) : typeof k === 'string' && Object.hasOwn(LE, k) ? doc(hom()).find(y => y.ma === k) : null;
       if (!x || !(m ? qcDangChay(x, hom()) : x.dangHien)) return { n: 0 };
-      const n = Date.now(), ai = crypto.createHmac('sha256', muoi ??= crypto.randomBytes(16)).update(`${k}|${playerOf(c)?.id ?? `${c.ip}|${c.req.headers['user-agent']}`}`).digest('base64url').slice(0, 16);
-      if (daBam.size > 1e5) daBam.clear(); if (daBam.get(ai) > n) return { n: 0 }; daBam.set(ai, n + 36e5);
+      const n = Date.now(), pid = playerOf(c)?.id, mang = PT.mang(c.ip), dau = s => crypto.createHmac('sha256', muoi ??= crypto.randomBytes(16)).update(`${k}|${s}`).digest('base64url').slice(0, 16), ai = dau(pid ?? `${mang}|${c.req.headers['user-agent']}`);
+      if (daBam.size > 1e5) daBam.clear(); if (tranMang.size > 1e5) tranMang.clear(); if (daBam.get(ai) > n) return { n: 0 };
+      if (pid == null) { const nha = dau(mang); let t = tranMang.get(nha); if (!t || t.het <= n) tranMang.set(nha, t = { n: 0, het: n + 36e5 }); if (t.n >= 10) return { n: 0 }; t.n++; }
+      daBam.set(ai, n + 36e5);
       if (m) q('UPDATE le_qc SET bam = bam + 1 WHERE id = ?').run(x.id); else q('UPDATE le_sk SET bam = bam + 1 WHERE ma = ?').run(k);
       return { n: 1 };
     }),

@@ -49,6 +49,7 @@ function nhoTenXoa(store, ten, pid) { // goi truoc khi ten mat: nho ca dau may c
   const { db, q, khoa } = store; if (!coBangNr(q)) return; nhoMayXoa(store, pid);
   db.exec(BANG_AN); q('INSERT INTO nr_an VALUES(?, ?) ON CONFLICT(bam) DO UPDATE SET luc = excluded.luc').run(bamTen(khoa, chuan(ten)), Date.now());
 }
+const NGUOI_HUY = '(người chơi)'; // so chi ghi them: khong chep ten vao, tai khoan xoa roi thi ten khong xoa duoc nua
 const NGAYCUA = t => new Date(t).toLocaleDateString('sv');
 
 function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, lim, coSoThe, cuaHang, bao }) {
@@ -272,7 +273,7 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, lim
     }),
     'POST /api/nr/rut/huy': player(256, c => {
       dung(c); const r = motRut(c.body.id); if (r.pid !== c.player.id) loi(404, 'Không có lệnh rút này.');
-      return xongRut(r, 'huy', c.player.name, 'Người chơi hủy', c.player);
+      return xongRut(r, 'huy', NGUOI_HUY, 'Người chơi hủy', c.player);
     }),
 
     // ---------- Quan tri va cham soc khach hang ----------

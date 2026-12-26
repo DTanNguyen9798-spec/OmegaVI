@@ -30,7 +30,8 @@ dialog.g-khongoc{width:min(94vw,600px)}
   #dlg.g-khongoc #body{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);column-gap:12px;align-content:start}
   #dlg.g-khongoc #body>*{grid-column:2}
   #dlg.g-khongoc #body>.nc-may{grid-column:1;grid-row:1/10;width:min(100%,calc((100dvh - 110px)*1.5));margin:42px 0 0;align-self:start}
-  #dlg.g-khongoc .chips button{width:44px;height:44px;font-size:13px}
+  #dlg.g-khongoc .chips{gap:6px;flex-wrap:nowrap}
+  #dlg.g-khongoc .chips button{flex:none;width:44px;height:44px;font-size:13px}
 }
 .g-khongoc{--nen:url(../assets/generated/khongoc/lop/nen.webp)}
 @media(min-width:760px){dialog.g-khongoc{margin-inline:auto}}

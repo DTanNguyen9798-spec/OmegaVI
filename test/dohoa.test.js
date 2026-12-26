@@ -34,3 +34,16 @@ test('chỉ bản DEV bật nút trong trò', () => {
   for (const f of [...TRANG, ...G.map(x => 'g/' + x), ...MAYCHU]) if (/\.(js|html)$/.test(f) && fs.existsSync(path.join(__dirname, '..', f))) assert.ok(!/DH\??\.batTrongTro\??\.?\(\);/.test(doc(f)), f);
   assert.match(doc('dev/sanh.js'), /DH\?\.batTrongTro\?\.\(\)/);
 });
+// Bo cuc sau dot 26/12 (soi 45 tro ban DEV o 375x667, 667x375, 1366x768)
+test('bố cục: thanh Thử kết quả, nút Đồ hoạ, chip đặt không đẩy hay che nút và chữ', () => {
+  const ngang = doc('g/ngang.css'), dh = doc('g/dohoa.css'), sic = doc('g/sicbo.css'), cs = doc('g/cuaso.css'), tl = doc('g/tienlen.css'), kn = doc('g/khongoc.css');
+  assert.match(ngang, /@media\(min-width:561px\)\{\n#dlg\.g-tienlen:has\(>#devBang:not\(:empty\)\)\{--db:0px\}\n#dlg\.g-tienlen>#devBang\{height:0;/, 'họ Tiến Lên: thanh Thử kết quả không chiếm hàng');
+  assert.match(ngang, /\.g-keno\)>#devBang\{height:0;/, 'Keno: hàng chip và nút Quay bóng nằm trong màn');
+  assert.doesNotMatch(tl, /devBang/, 'Tiến Lên nằm ngang: DEV và LIVE chung một hàng tên trò');
+  assert.match(dh, /#dlg\.lu-tro:has\(\.dh-nut\)>\.xt-nut\{left:8px;width:44px/, 'bắn cá nằm ngang: Xem thử không che ô Chip');
+  assert.match(dh, /#dlg\.g-baccarat \.bn-tren>\.dh-nut\{position:absolute/, 'Baccarat nằm ngang: Luật chơi không đè chữ CÁI');
+  assert.match(kn, /#dlg\.g-khongoc \.chips\{gap:6px;flex-wrap:nowrap\}/, 'Kho Ngọc nằm ngang: ô Khác không chui dưới nút Quay');
+  assert.doesNotMatch(sic, /@media\(max-width:699px\)( and \(max-height:\d+px\))?\{/, 'Hai Nhịp: luật màn dọc không áp cho điện thoại ngang 600-699px (đĩa bị ép mất)');
+  assert.match(sic, /#dlg\.g-sicbo #body\{grid-template-columns:minmax\(0,1fr\) minmax\(348px,1\.05fr\)\}/, 'Sicbo nằm ngang: ba nút rộng từ 40px');
+  assert.doesNotMatch(cs, /g-xocdia \.bc button:has\(\.cs-d\) small:not\(:empty\)\{right:-2px;left:auto;top:-4px\}/, 'Xóc Đĩa: số chip đặt không che tên cửa');
+});

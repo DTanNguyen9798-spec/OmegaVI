@@ -45,6 +45,9 @@ function gan({ store, Err, lim, player, admin, reason, getPlayer, qt, bao, dung,
   const xm = XM.gan({ store, Err, lim, player, viec, reason, bao, dung, tenNg }); // nho thiet bi, xac minh so dien thoai, canh cao, khoa
   const tongChip = p => JSON.parse(p.w).chip + (q('SELECT live FROM so_du WHERE pid = ?').get(p.id)?.live ?? 0);
 
+  // Chip chua bi khuyen mai nao giu. duoc khong giam khi thua, nen phai lay so nho hon: thua het roi nap lai thi phan cu khong con de rut
+  const conCua = (p, goi = 0) => Math.min(duocRut(p.id) ?? Infinity, tongChip(p) + goi);
+
   // ===== Tien cuoc duoc tinh cua mot van =====
   function tinhVan(r, k) {
     const tro = DC.gocTro(r.tro), cua = r.cua && JSON.parse(r.cua); let v;
@@ -131,8 +134,9 @@ function gan({ store, Err, lim, player, admin, reason, getPlayer, qt, bao, dung,
     if (co('dtk_khoa') && q('SELECT 1 FROM dtk_khoa WHERE pid = ?').get(p.id)) return 'Phần thưởng của tài khoản này đang bị khóa. Liên hệ hỗ trợ.';
     if (nghiCua(p.id)) return 'Khuyến mãi của bạn đang được xem xét, chưa nhận thêm được.';
     if (q("SELECT 1 FROM nr_rut r LEFT JOIN nr_rut_xl x ON x.rut = r.id WHERE r.pid = ? AND r.at >= ? AND COALESCE(x.kq, 'duyet') = 'duyet'").get(p.id, x.at)) return 'Đã rút chip sau khi nạp nên khoản này không nhận khuyến mãi được.';
-    if (tongChip(p) < x.chip) return 'Số chip còn lại ít hơn khoản nạp nên khoản này không nhận khuyến mãi được.';
+    if (conCua(p) < Math.floor(x.chip)) return 'Số chip còn lại ít hơn khoản nạp nên khoản này không nhận khuyến mãi được.';
     if (co('choi_do') && q("SELECT 1 FROM choi_do WHERE pid = ? AND tao = ? AND json_extract(g, '$.van') IS NOT NULL").get(p.id, p.created)) return 'Còn ván đang dở'; // van nhieu buoc, me ca: xong moi vao so nen cuoc truoc luc nhan se bi tinh cho khuyen mai
+    if (co('lv_ngoai') && q('SELECT 1 FROM lv_ngoai WHERE pid = ? AND tra IS NULL AND huy = 0 AND dat > 0').get(p.id)) return 'Còn ván đang dở'; // casino ngoai: hang cho khong biet cuoc dat luc nao
     return null;
   }
   const khoanNap = (pid, gd) => q("SELECT gd, at, chip FROM nr_xl WHERE gd = ? AND pid = ? AND kq = 'cong'").get(gd, pid);
@@ -198,7 +202,8 @@ function gan({ store, Err, lim, player, admin, reason, getPlayer, qt, bao, dung,
       // Lan doc do vua mo vu nghi: hang con nguyen, nhan luc nay thi van cu se tinh cho khuyen mai moi. Loi o day lui ca vu nghi nen ghi lai o giao dich sau
       if (nghiCua(p.id)) { setImmediate(() => { try { store.tx(() => soi(p.id, true)); } catch {} }); loi(400, 'Khuyến mãi của bạn đang được xem xét, chưa nhận thêm được.'); }
       const luc = Date.now(), k = cau(), th = ct.map(y => thuongCua(y, nap)), can = tinhCan(ct.map((y, i) => ({ thuong: th[i], tile: y.tile, tinh: y.tinh, don: !!y.don })), nap, k.congDon);
-      const dot = duocRut(p.id), con = Math.max(0, (dot ?? tongChip(getPlayer(p.id))) - nap); q('INSERT INTO nr_km_dot VALUES(?, ?) ON CONFLICT(pid) DO UPDATE SET duoc = excluded.duoc').run(p.id, con);
+      const goi = q(`SELECT ${vonGoi('?1')} n`).get(p.id).n, con = Math.max(0, conCua(getPlayer(p.id), goi) - nap); // von trong goi dau tu la chip cua minh, se quay ve vi
+      q('INSERT INTO nr_km_dot VALUES(?, ?) ON CONFLICT(pid) DO UPDATE SET duoc = excluded.duoc').run(p.id, con);
       ct.forEach((y, i) => q("INSERT INTO nr_km(gd, pid, km, nap, thuong, can, da, tt, tu) VALUES(?, ?, ?, ?, ?, ?, 0, 'dang', ?)").run(gd, p.id, y.id, nap, th[i], can[i], luc));
       xm.ghiNhan(p.id, may, ds); kiemMang(p.id, ds, luc); Object.assign(p, getPlayer(p.id));
       return { trung: false, can: can.reduce((a, b) => a + b, 0) };
@@ -269,6 +274,8 @@ function gan({ store, Err, lim, player, admin, reason, getPlayer, qt, bao, dung,
     dong() { clearInterval(hen); xm.dong(); try { docHet(); } catch {} },
   };
 }
+// Von con nam trong cac goi dau tu cua mot nguoi (dautu.js), khong tinh lai; goi lo thi chi tinh phan se tra ve
+const vonGoi = pid => `COALESCE((SELECT SUM(MAX(0, MIN(m.gia, m.ky * m.moiKy + m.cuoi) - COALESCE((SELECT SUM(t.so) FROM dt_tra t WHERE t.mua = m.id), 0))) FROM dt_mua m WHERE m.pid = ${pid}), 0)`;
 // Bang tao o day, dkcuoc.js goi truoc khi tao trigger
 const taoBang = db => db.exec(`CREATE TABLE IF NOT EXISTS nr_km_ct(id INTEGER PRIMARY KEY AUTOINCREMENT, ten TEXT NOT NULL, pt INTEGER NOT NULL, tran INTEGER NOT NULL, min INTEGER NOT NULL, tu TEXT NOT NULL, den TEXT NOT NULL, tile REAL NOT NULL, tinh TEXT NOT NULL, don INTEGER NOT NULL, lan INTEGER NOT NULL, suat INTEGER NOT NULL, bat INTEGER NOT NULL, phat INTEGER NOT NULL DEFAULT 0, at INTEGER NOT NULL);
   CREATE TABLE IF NOT EXISTS nr_km_cau(id INTEGER PRIMARY KEY CHECK(id = 1), json TEXT NOT NULL);
@@ -281,4 +288,4 @@ const taoBang = db => db.exec(`CREATE TABLE IF NOT EXISTS nr_km_ct(id INTEGER PR
   CREATE TABLE IF NOT EXISTS nr_km_nghi(id INTEGER PRIMARY KEY AUTOINCREMENT, luc INTEGER NOT NULL, kieu TEXT NOT NULL, nd TEXT NOT NULL, tt TEXT NOT NULL, ai TEXT, xong INTEGER, lydo TEXT);
   CREATE TABLE IF NOT EXISTS nr_km_tv(nghi INTEGER NOT NULL, pid INTEGER NOT NULL, PRIMARY KEY(nghi, pid));
   CREATE INDEX IF NOT EXISTS nr_km_tv_pid ON nr_km_tv(pid);`);
-module.exports = { gan, taoBang, tinhCan, thuongCua, CAU, TY_LE, TRO, KIEU, RUT_SOM };
+module.exports = { gan, taoBang, vonGoi, tinhCan, thuongCua, CAU, TY_LE, TRO, KIEU, RUT_SOM };

@@ -1,7 +1,8 @@
 // Quan tri nap, rut, VIP gia lap. Quyen that kiem o may chu (naprut.js); trang chi an nut khong dung duoc
 let tab = 'nap', loc = {}, D = null, cuoi = '', dong = Date.now();
 const api2 = (p, b) => api('admin/nr' + p, b), NGHI = 10 * 60000;
-async function lam(fn, xong) { try { const r = await fn(); await tai(true); bao(typeof xong === 'function' ? xong(r) : xong); } catch (e) { if (tab !== 'cai' && tab !== 'km') await tai(true); bao(e.message, true); } } // o tab cai dat: loi thi giu nguyen o dang nhap
+let dangGui = false; // bam hai lan lien: tao the, tao khuyen mai khong co khoa chong gui trung nen chi gui mot lenh mot luc
+async function lam(fn, xong) { if (dangGui) return bao('Đang gửi lệnh trước, xong rồi hãy bấm lại.', true); dangGui = true; try { const r = await fn(); await tai(true); bao(typeof xong === 'function' ? xong(r) : xong); } catch (e) { if (tab !== 'cai' && tab !== 'km') await tai(true); bao(e.message, true); } finally { dangGui = false; } } // o tab cai dat: loi thi giu nguyen o dang nhap
 const lyDo = viec => prompt(`${viec}\nLý do (ít nhất 3 ký tự):`);
 const nguoi = x => `${esc(x.nguoi ?? (x.pid ? '#' + x.pid : 'Chưa rõ'))}${x.hang ? ` <span class="huy">VIP ${esc(x.hang)}</span>` : ''}`;
 const o = (ten, v, nhan, them = 'type="number" step="1" min="1"') => `<label>${nhan}<input name="${ten}" value="${esc(v)}" ${them} required></label>`;

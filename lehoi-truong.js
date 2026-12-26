@@ -46,12 +46,12 @@ const LeTruong = (() => {
       v.src = u;
     }).finally(() => setTimeout(() => URL.revokeObjectURL(u), 15000));
   }
-  // Hinh bia tu khung dau: thu nho con rong toi da 1280
+  // Hinh bia tu khung dau: thu nho con canh dai toi da 1280
   async function khungDau(f) {
     try {
       const v = await moTep(f);
       if (v.tagName === 'VIDEO') await new Promise(ok => { v.onseeked = ok; v.currentTime = Math.min(.1, v.duration || 0); setTimeout(ok, 2000); });
-      const r = v.videoWidth || v.naturalWidth, c = v.videoHeight || v.naturalHeight, k = Math.min(1, 1280 / r), ve = document.createElement('canvas'); ve.width = Math.round(r * k); ve.height = Math.round(c * k);
+      const r = v.videoWidth || v.naturalWidth, c = v.videoHeight || v.naturalHeight, k = Math.min(1, 1280 / Math.max(r, c)), ve = document.createElement('canvas'); ve.width = Math.round(r * k); ve.height = Math.round(c * k);
       ve.getContext('2d').drawImage(v, 0, 0, ve.width, ve.height);
       return await new Promise(ok => ve.toBlob(ok, 'image/jpeg', .8));
     } catch { return null; }
@@ -66,13 +66,17 @@ const LeTruong = (() => {
     let hinh = bo ? '' : cu.hinh, bia = bo ? '' : cu.bia;
     if (t) {
       const tai = await gui(duong, t); hinh = tai.ma; bia = '';
-      if (!tb && (tai.loai !== 'anh' || t.size > 300 * 1024)) { const k = await khungDau(t); if (k) bia = (await gui(duong, k)).ma; }
+      if (!tb && (tai.loai !== 'anh' || t.size > 300 * 1024)) { const k = await khungDau(t); if (k && k.size <= MB) bia = await gui(duong, k).then(x => x.ma, () => ''); } // bia tu lay khong dat (hinh qua det, qua nho) thi thoi, van luu tep chinh
     }
     if (tb) bia = (await gui(duong, tb)).ma;
     return { hinh, bia, lienket: x.ngoai.value.trim() || x.lienket.value, nut: x.nut.value };
   }
   document.addEventListener('change', async ev => {
-    const o = ev.target; if (o.name !== 'tep' || !o.form) return;
+    const o = ev.target; if (!o.form) return;
+    // Link ngoai va muc trong trang chi dung mot: chon cai nay thi bo cai kia
+    if (o.name === 'lienket' && o.form.elements.ngoai) o.form.elements.ngoai.value = '';
+    if (o.name === 'ngoai' && o.value.trim() && o.form.elements.lienket) o.form.elements.lienket.value = '';
+    if (o.name !== 'tep') return;
     const f = o.files[0], cho = o.form.querySelector('[data-canh]'); cho.textContent = '';
     if (!f) return;
     const t = { byte: f.size, loai: loaiTep(f) }; cho.textContent = canhBao(t);

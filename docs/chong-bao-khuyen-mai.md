@@ -101,3 +101,12 @@ Tỉ lệ này tính trên người đang bị soi trong một phiên. Chơi nhi
 - Chỉ soi được bàn Casino Live của trang, nơi nhiều người chung một ván. Casino ngoài không cho biết ai đặt cửa nào.
 - Hai người đặt đối nhau ở hai bàn khác nhau thì kết quả độc lập, không bù rủi ro được cho nhau nên không soi.
 - Bằng chứng ván Live chỉ giữ 30 ngày; mỗi lần soi xem tối đa 400 ván gần nhất.
+
+## Sửa đổi ngày 26/12/2026 (review lại phần tính chip rút được)
+
+- **Thua hết rồi nạp lại, nhận khuyến mãi mới**: phần rút được cũ không còn tính là còn đó; tiền nạp mới bị giữ đủ. Nạp hai lần mà đã thua mất một lần thì chỉ nhận được khuyến mãi cho một khoản.
+- **Nhận chip giữa lúc dở khuyến mãi** (quà, mua cửa hàng, quản trị cộng): phần rút được không vượt số chip còn lại trước lúc nhận. Còn đủ chip thì phần của mình không đổi. Tính cả chip ở bàn Live, trong ván dở và vốn trong gói đầu tư.
+- Hệ quả cần biết: đã thua lẹm vào phần của mình rồi nhận quà thì phần rút được hạ theo; thắng lại cũng không tự tăng, chờ tới khi xong khuyến mãi.
+- **Còn cược ở casino ngoài chưa trả** thì chưa nhận được khuyến mãi.
+- **Đổi số điện thoại** (khi bật xác minh): khuyến mãi đã nhận và số lần bào cố tình đi theo sang số mới. Lần bào bị ghi sau khi đổi số thì tính cho cả các số cũ đã xác minh trong 30 ngày, kể cả khi đã xóa tài khoản lúc vụ nghi còn chờ xem; khi đó mã tài khoản được giữ tới lúc xử lý xong vụ. Lần bào của người khác dùng chung máy không theo sang số của mình.
+- Vẫn hở: đăng ký lại bằng một số chưa từng gắn với tài khoản cũ thì được tính là người mới, theo luật một máy hai số.

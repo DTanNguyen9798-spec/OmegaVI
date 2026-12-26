@@ -25,6 +25,8 @@ function gan({ db, q, tx }) {
   const THUONG = `NEW.dv = 'chip' AND NEW.nguon IN (${ds([...Object.keys(LOAI), 'chuyen'])})`;
   const DANG = "EXISTS (SELECT 1 FROM nr_km WHERE pid = NEW.pid AND tt = 'dang')", CUA = ds([...CUA_TRO, ...Object.keys(require('./naprut.js').BAN)]);
   const vaoHang = (tro, van, cua, dat, tra) => `INSERT INTO nr_km_cho(pid, tro, van, cua, dat, tra) VALUES(NEW.pid, ${tro}, ${van}, ${cua}, ${dat}, ${tra});`;
+  const NHAN = "NEW.dv = 'chip' AND NEW.nguon NOT IN ('napgia', 'rutgia', 'kmnap', 'dautu', 'epbai', 'lech', 'dau')"; // nap, rut bi tra, thuong da xong: khuyennap.js tu cong vao duoc; dautu la chip cua minh quay ve
+  const giuLai = `UPDATE nr_km_dot SET duoc = MIN(duoc, MAX(0, (SELECT so_chip FROM so_du WHERE pid = NEW.pid)) + ${KN.vonGoi('NEW.pid')}) WHERE pid = NEW.pid;`; // von dang nam trong goi dau tu van la chip cua minh
   const TRIGGER = {
     nr_dk_thuong: `AFTER INSERT ON nguon_nguoi WHEN ${THUONG} AND NEW.vao > 0 BEGIN ${themCan('NEW.vao')} END`,
     nr_dk_thuong2: `AFTER UPDATE OF vao ON nguon_nguoi WHEN ${THUONG} AND NEW.vao > OLD.vao BEGIN ${themCan('NEW.vao - OLD.vao')} END`,
@@ -34,6 +36,10 @@ function gan({ db, q, tx }) {
     nr_dk_km_van2: `AFTER UPDATE OF dat, tra ON tro_nguoi WHEN NEW.dat > OLD.dat AND NEW.tro NOT IN (${CUA}) AND ${DANG} BEGIN ${vaoHang('NEW.tro', 'NULL', 'NULL', 'NEW.dat - OLD.dat', 'NEW.tra - OLD.tra')} END`,
     nr_dk_km_cua: `AFTER INSERT ON choi_van WHEN NEW.kb IS NULL AND NEW.dat > 0 AND NEW.tro IN (${CUA}) AND ${DANG} BEGIN ${vaoHang('NEW.tro', 'NULL', "json_extract(NEW.cuoc, '$.cua')", 'NEW.dat', 'NEW.tra')} END`,
     nr_dk_km_live: `AFTER UPDATE OF tra ON lv_cuoc WHEN OLD.tra IS NULL AND NEW.tra IS NOT NULL AND NEW.hoan = 0 AND ${DANG} BEGIN ${vaoHang('NEW.ban', 'NEW.van', 'NEW.cua', 'NEW.dat', 'NEW.tra')} END`,
+    // Dang giu khuyen mai nap ma nhan them chip (qua, cua hang, quan tri...): phan rut duoc khong vuot so chip con truoc luc nhan, de chip moi bi giu toi khi xong.
+    // duoc khong giam khi thua nen thieu buoc nay thi thua sach roi nhan qua la rut duoc qua. so_chip: ca chip trong van do va ban Live; quantri.js cong so_chip SAU nguon_nguoi
+    nr_dk_giu: `AFTER INSERT ON nguon_nguoi WHEN ${NHAN} AND NEW.vao > 0 BEGIN ${giuLai} END`,
+    nr_dk_giu2: `AFTER UPDATE OF vao ON nguon_nguoi WHEN ${NHAN} AND NEW.vao > OLD.vao BEGIN ${giuLai} END`,
     nr_dk_xoa: `AFTER DELETE ON players BEGIN ${['nr_dk', 'nr_km', 'nr_km_dot', 'nr_km_cho', 'nr_km_tv'].map(b => `DELETE FROM ${b} WHERE pid = OLD.id;`).join(' ')} END`, // ma so co the duoc dung lai
   };
   db.exec(`CREATE TABLE IF NOT EXISTS nr_dk(pid INTEGER PRIMARY KEY, can INTEGER NOT NULL, da INTEGER NOT NULL);

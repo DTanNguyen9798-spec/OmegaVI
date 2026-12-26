@@ -53,7 +53,7 @@ async function tai() {
     $('loc').onsubmit = e => { e.preventDefault(); loc.tu = e.target.elements.tu.value; loc.den = e.target.elements.den.value; bao(''); tai(); };
   } catch (e) {
     if (e.status === 401) $('trang').innerHTML = '<p class="card">Hãy đăng nhập ở sảnh, mục Tính năng, rồi mở lại trang này.</p>';
-    else bao(e.message, true);
+    else { if ($('trang').textContent === 'Đang tải…') $('trang').textContent = ''; bao(e.message, true); } // khong de chu Dang tai dung mai duoi cau bao loi
   }
 }
 tai();

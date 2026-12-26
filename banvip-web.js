@@ -2,7 +2,8 @@
 const BAN = 'longho-vip', CUA = { d: 'Rồng', h: 'Hòa', t: 'Hổ' }, CHAT = ['♠', '♥', '♣', '♦'];
 let S = { pha: 'noi', van: 0, den: 0, kq: null, cau: [], toi: { chip: 0, cua: {}, dat: 0 } }, muc = 100, khoang = [10, 1e9], uid = 0, es = null;
 // Muc cuoc cua ban may chu gui kem van (chot luc mo van): [it nhat moi cua, toi da moi van], khong gui thi khoang chung
-const apKhoang = m => { khoang = m ?? [10, 1e9]; if (muc < khoang[0] || muc > khoang[1]) muc = khoang[0]; };
+// Muc dang chon khong con la nut nao (nut di theo muc it nhat) thi ve muc it nhat, khong thi khong nut nao sang ma van dat muc cu
+const apKhoang = m => { khoang = m ?? [10, 1e9]; if (!nutMuc().includes(muc) || muc > khoang[1]) muc = khoang[0]; };
 const nutMuc = () => [1, 10, 100, 1000].map(k => khoang[0] * k);
 const la = c => c ? `<b class="${c[1] % 2 ? 'do' : ''}" data-goc>${{ 11: 'J', 12: 'Q', 13: 'K', 14: 'A' }[c[0]] ?? c[0]}${CHAT[c[1]]}</b>` : '<b>?</b>';
 // Cam ket bam cua van dang nhan cuoc (congbang.js), nhu g/choi.js lam cho ban chung: hien truoc, gui kem lenh dat cung hat cua may nay, moi van mot hat.
@@ -56,7 +57,8 @@ function ve() {
   document.querySelectorAll('[data-muc]').forEach((b, i) => { const v = nutMuc()[i]; b.hidden = v > khoang[1]; b.dataset.muc = v; b.textContent = fmt(v); b.classList.toggle('main', v === muc); });
 }
 async function gui(duong, b) { try { const t = await api(duong, { uid, ...b }); if (t.van === S.van) S.toi = t; bao(''); ve(); return true; } catch (e) { bao(e.message, true); } } // tra loi cua van cu toi muon thi bo
-async function chuyen(duong, b) { try { const s = await api('state'); const r = await api(duong, { uid: s.user.id, ver: s.ver, ...b }); S.toi.chip = r.live; bao(r.chip < 0 ? 'Đã mang chip vào bàn.' : 'Đã mang chip về ví.'); ve(); } catch (e) { bao(e.message, true); } }
+// Khoa hai nut trong luc gui: bam hai lan khong mang chip hai lan
+async function chuyen(duong, b) { const nut = [...document.querySelectorAll('#nap button')]; nut.forEach(x => { x.disabled = true; }); try { const s = await api('state'); const r = await api(duong, { uid: s.user.id, ver: s.ver, ...b }); S.toi.chip = r.live; bao(r.chip < 0 ? 'Đã mang chip vào bàn.' : 'Đã mang chip về ví.'); ve(); } catch (e) { bao(e.message, true); } nut.forEach(x => { x.disabled = false; }); }
 function noi() {
   es = new EventSource('/api/live/nghe?ban=' + BAN);
   const nghe = (ten, fn) => es.addEventListener(ten, e => { fn(JSON.parse(e.data)); ve(); }), pha = (p, g) => { S.pha = p; S.van = g.van ?? S.van; S.den = Date.now() + (g.con ?? 0); };

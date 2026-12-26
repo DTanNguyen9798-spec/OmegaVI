@@ -133,10 +133,12 @@
   #dlg:is(.g-baucua,.g-xocdia) .bc button:has(.cs-d){position:relative}
   #dlg:is(.g-baucua,.g-xocdia) .bc button:has(.cs-d) small:not(:empty){position:absolute;z-index:2;top:1px;width:auto;min-height:0;margin:0;padding:0 7px;line-height:18px;font-size:12px}
   #dlg.g-baucua .bc button:has(.cs-d) small:not(:empty){left:2px;right:auto}
-  #dlg.g-xocdia .bc button:has(.cs-d) small:not(:empty){right:-2px;left:auto;top:-4px}
+  /* Xoc Dia: canh dong he so, ben phai con trong; de goc tren thi che ten cua */
+  #dlg.g-xocdia .bc button:has(.cs-d) small:not(:empty){right:-2px;left:auto;top:50%;translate:0 -50%}
   #dlg.g-taixiu .txben:has(.cs-t) small{position:absolute;top:2px;right:-4px;margin:0}
   #dlg.g-sicbo .sbfoot .go{line-height:1.15}
 }
+@media(max-height:500px) and (orientation:landscape){#dlg.g-xocdia .bc button:is([data-xd=chan],[data-xd=le]):has(.cs-d) small:not(:empty){top:63%}}
 /* man ngang thap, khong co thanh Thu ket qua (ban LIVE): chua hang dau cho nut Xem thu va nut Dong */
 @media(max-height:500px) and (orientation:landscape) and (min-width:600px){
   #dlg:is(.g-taixiu,.g-baucua,.g-xocdia):not(:has(#devBang:not(:empty))){--db:18px}

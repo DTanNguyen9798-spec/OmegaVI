@@ -72,6 +72,19 @@ test('hỏi ngày sinh: thiếu hay dưới 18 thì không tạo tài khoản, n
   assert.match((await k('GET', '/')).chu, /src="\/vungtuoi-sanh\.js"/);
 });
 
+// vungtuoi-sanh.js chay that tren form gia: xem() la mot lan form doi; cau bao khong doi thi khong hoi may chu them
+test('sảnh: hỏi hụt hay quản trị bật sau khi mở form thì lần báo lỗi kế tiếp vẫn hiện ô ngày sinh', async () => {
+  const chay = async tra => {
+    let xem, lan = 0, o = 0; const msg = { textContent: '' }, f = { dataset: {}, elements: { pass: { autocomplete: 'new-password' } }, querySelector: s => s === '.msg' ? msg : { insertAdjacentHTML() { o++; f.elements.ns = {}; } } };
+    require('node:vm').runInNewContext(fs.readFileSync(path.join(__dirname, '../vungtuoi-sanh.js'), 'utf8'), { document: { getElementById: () => ({ querySelector: () => f }) }, MutationObserver: class { constructor(g) { xem = g; } observe() {} },
+      fetch: async () => { const x = tra[Math.min(lan++, tra.length - 1)]; if (x === null) throw new Error('rớt mạng'); return { ok: true, json: async () => ({ hoi: x }) }; } });
+    await xem(); await xem(); const dau = [o, lan]; msg.textContent = 'Nhập ngày sinh của bạn để đăng ký.'; await Promise.all([xem(), xem()]); await xem(); return [...dau, o, lan];
+  };
+  assert.deepEqual(await chay([null, true]), [0, 1, 1, 2]);
+  assert.deepEqual(await chay([false, true]), [0, 1, 1, 2]);
+  assert.deepEqual(await chay([true]), [1, 1, 1, 1]);
+});
+
 test('quyền, kiểm dữ liệu, hai người sửa cùng lúc, nhật ký mỗi lần đổi', async t => {
   const m = await mo(t), chu = await m.quan(), ql = await m.quan('quanly');
   assert.equal((await m.khach()('GET', '/api/admin/vungtuoi')).st, 401);

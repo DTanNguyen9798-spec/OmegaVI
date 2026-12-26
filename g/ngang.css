@@ -268,3 +268,74 @@ html:not([lang=vi]) #dlg.g-roulette .bn-dock .chips button{width:36px;height:36p
 @media(max-height:500px) and (orientation:landscape){html:lang(ja) #dlg.g-tienlen>.xt-nut{padding-inline:8px;letter-spacing:-.05em}}
 /* Bánh xe máy tính màn thấp, tiếng Nhật: ô Cột "コラム 3 · 2:1" nằm gọn trong ô */
 @media(min-width:760px) and (min-height:501px) and (max-height:900px){html:lang(ja) #dlg.g-roulette .bn-board button:has(small){font-size:11px;letter-spacing:-.1em;line-height:1;white-space:nowrap}}
+
+/* Bản DEV, trò chật chiều cao: thanh "Thử kết quả" thu thành nút hai dòng ở góc trái, nhãn "Ván sắp sẵn" thay chỗ tên trò; cả hai không chiếm hàng nên không đẩy nút chơi khỏi màn hình.
+   Họ Tiến Lên lúc chưa chia bài còn nút Xem thử và tên trò nằm giữa: màn dọc giữ thanh như cũ */
+#dlg:is(.g-tienlen:not(:has(>.xt-nut:not([hidden]))),.g-keno):has(>#devBang:not(:empty)){--db:0px}
+#dlg:is(.g-tienlen:not(:has(>.xt-nut:not([hidden]))),.g-keno)>#devBang{height:0;margin:0 44px 0 0;text-align:start}
+#dlg:is(.g-tienlen:not(:has(>.xt-nut:not([hidden]))),.g-keno)>#devBang>button{width:74px;margin:0;padding:2px 4px;font-size:13px;line-height:1.15}
+#dlg:is(.g-tienlen:not(:has(>.xt-nut:not([hidden]))),.g-keno)>#devNhan:not(:empty){position:absolute;z-index:31;top:7px;left:138px;right:58px;margin:0;font-size:12px;line-height:18px;pointer-events:none}
+#dlg:is(.g-tienlen:not(:has(>.xt-nut:not([hidden]))),.g-keno)>#devNhan>*{max-width:100%;box-sizing:border-box;margin:1px 0;padding:0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:top}
+#dlg:is(.g-tienlen:not(:has(>.xt-nut:not([hidden]))),.g-keno):has(>#devNhan:not(:empty)) #body>h2{visibility:hidden}
+#dlg.g-keno:has(>.xt-nut:not([hidden]))>#devBang>button{margin-left:86px}
+@media(max-width:560px){
+#dlg.g-keno:has(>.xt-nut:not([hidden]))>#devBang>button{margin-left:46px}
+#dlg.g-taixiu:has(>#devBang:not(:empty)){--db:0px}
+#dlg.g-taixiu>#devBang{height:0;margin:0 44px 0 0;text-align:start}
+#dlg.g-taixiu>#devBang>button{width:74px;margin:0;padding:2px 4px;font-size:13px;line-height:1.15}
+#dlg.g-taixiu>#devNhan:not(:empty){position:absolute;z-index:31;top:7px;left:138px;right:58px;margin:0;font-size:12px;line-height:18px;pointer-events:none}
+#dlg.g-taixiu>#devNhan>*{max-width:100%;box-sizing:border-box;margin:1px 0;padding:0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:top}
+#dlg.g-taixiu:has(>#devNhan:not(:empty)) #body>h2{visibility:hidden}
+#dlg.g-taixiu:has(>.xt-nut:not([hidden]))>#devBang>button{margin-left:46px}
+#dlg.g-xuongkeo>#devBang{margin:-8px 44px 0}
+}
+@media(min-width:561px){
+#dlg.g-tienlen:has(>#devBang:not(:empty)){--db:0px}
+#dlg.g-tienlen>#devBang{height:0;margin:0 44px 0 0;text-align:start}
+#dlg.g-tienlen>#devBang>button{width:74px;margin:0;padding:2px 4px;font-size:13px;line-height:1.15}
+#dlg.g-tienlen>#devNhan:not(:empty){position:absolute;z-index:31;top:7px;left:138px;right:58px;margin:0;font-size:12px;line-height:18px;pointer-events:none}
+#dlg.g-tienlen>#devNhan>*{max-width:100%;box-sizing:border-box;margin:1px 0;padding:0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:top}
+#dlg.g-tienlen:has(>#devNhan:not(:empty)) #body>h2{visibility:hidden}
+#dlg.g-tienlen:has(>.xt-nut:not([hidden]))>#devBang>button{margin-left:86px}
+}
+@media(max-height:500px) and (orientation:landscape){
+#dlg.g-tienlen:has(>#devBang:not(:empty))>.xt-nut{width:44px;padding:2px;border-radius:12px;font-size:12px;line-height:1.15}
+#dlg.g-tienlen:has(>.xt-nut:not([hidden]))>#devBang>button{margin-left:48px}
+#dlg.g-tienlen:has(>#devBang:not(:empty)) #body>h2{margin-left:70px}
+#dlg.g-tienlen:has(>#devNhan:not(:empty)) #body>h2{display:none}
+#dlg.g-tienlen:has(>#devNhan:not(:empty)) #body>h2+p{margin-left:225px}
+#dlg.g-tienlen>#devNhan:not(:empty){right:auto;width:180px}
+#dlg.g-keno>#devNhan:not(:empty){top:56px;left:14px;right:auto;width:196px}
+}
+/* Đảo Kho Báu, Leo Tháp: nút Lên đảo, hàng chip, tầng 1 nằm trong màn; tên trò nhích phải nhường chỗ */
+@media(max-width:560px){
+#dlg:is(.g-khobau,.g-leothap):has(>#devBang:not(:empty)){--db:0px}
+#dlg:is(.g-khobau,.g-leothap)>#devBang{height:0;margin:0 44px 0 0;text-align:start}
+#dlg:is(.g-khobau,.g-leothap)>#devBang>button{width:74px;margin:0;padding:2px 4px;font-size:13px;line-height:1.15}
+#dlg:is(.g-khobau,.g-leothap)>#devNhan:not(:empty){position:absolute;z-index:31;top:7px;left:138px;right:58px;margin:0;font-size:12px;line-height:18px;pointer-events:none}
+#dlg:is(.g-khobau,.g-leothap)>#devNhan>*{max-width:100%;box-sizing:border-box;margin:1px 0;padding:0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:top}
+#dlg:is(.g-khobau,.g-leothap):has(>#devNhan:not(:empty)) #body>h2{visibility:hidden}
+#dlg:is(.g-khobau,.g-leothap):has(>.xt-nut:not([hidden]))>#devBang>button{margin-left:46px}
+#dlg:is(.g-khobau,.g-leothap):has(>#devBang:not(:empty)) #body>h2{margin-left:84px;font-size:22px}
+}
+@media(min-width:561px) and (min-height:501px){
+#dlg.g-khobau:has(>#devBang:not(:empty)){--db:0px}
+#dlg.g-khobau>#devBang{height:0;margin:0 44px 0 0;text-align:start}
+#dlg.g-khobau>#devBang>button{width:74px;margin:0;padding:2px 4px;font-size:13px;line-height:1.15}
+#dlg.g-khobau>#devNhan:not(:empty){position:absolute;z-index:31;top:7px;left:138px;right:58px;margin:0;font-size:12px;line-height:18px;pointer-events:none}
+#dlg.g-khobau>#devNhan>*{max-width:100%;box-sizing:border-box;margin:1px 0;padding:0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:top}
+#dlg.g-khobau:has(>#devNhan:not(:empty)) #body>h2{visibility:hidden}
+#dlg.g-khobau:has(>.xt-nut:not([hidden]))>#devBang>button{margin-left:86px}
+}
+@media(max-height:500px) and (orientation:landscape) and (min-width:600px){
+#dlg.g-leothap:has(>#devBang:not(:empty)){--db:0px}
+#dlg.g-leothap>#devBang{height:0;margin:0 44px 0 0;text-align:start}
+#dlg.g-leothap>#devBang>button{width:74px;margin:0;padding:2px 4px;font-size:13px;line-height:1.15}
+#dlg.g-leothap>#devNhan:not(:empty){position:absolute;z-index:31;top:7px;left:138px;right:58px;margin:0;font-size:12px;line-height:18px;pointer-events:none}
+#dlg.g-leothap>#devNhan>*{max-width:100%;box-sizing:border-box;margin:1px 0;padding:0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:top}
+#dlg.g-leothap:has(>#devNhan:not(:empty)) #body>h2{visibility:hidden}
+#dlg.g-leothap>#devBang>button{margin-left:calc(50% + 14px)}
+#dlg.g-leothap>#devNhan:not(:empty){left:calc(50% + 100px)}
+#dlg.g-leothap:has(>#devBang:not(:empty)) #body>h2{margin-left:46px}
+}
+#dlg>#devBang button.chon small{color:#4a2206}

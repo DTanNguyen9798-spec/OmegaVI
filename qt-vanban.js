@@ -1,7 +1,12 @@
 // Sua Dieu khoan va Rieng tu (vanban-qt.js). Quyen va kiem du lieu o may chu; moi chu cua nguoi dung deu qua esc
 let D;
 const ngayVn = d => d.split('-').reverse().join('/');
-async function lam(fn, xong, f) { try { await fn(); await tai(f); bao(xong); } catch (e) { bao(e.message, true); } } // loi thi giu nguyen chu dang go
+// Khoa nut trong luc gui: bam hai lan khong gui hai lenh. Loi thi giu nguyen chu dang go
+async function lam(fn, xong, f) {
+  const nut = [...document.querySelectorAll('button:not(:disabled)')]; nut.forEach(b => { b.disabled = true; });
+  try { await fn(); await tai(f); bao(xong); } catch (e) { bao(e.message, true); }
+  nut.forEach(b => { b.disabled = false; });
+}
 const vanHtml = v => {
   const dang = v.lichSu.find(x => x.id === v.dang), chu = dang?.noidung ?? v.macDinh;
   return `<h2>${esc(v.ten)}</h2><p class="mo">Đang hiện: ${dang?.noidung != null ? `phiên bản #${dang.id}, hiệu lực ${ngayVn(dang.hieuluc)}` : 'bản mặc định'}. <a href="${v.muc}.html">Xem trang</a></p>

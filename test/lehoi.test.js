@@ -351,3 +351,48 @@ test('bảng sự kiện lễ, quảng cáo đổi cột: dòng cũ được gi�
   app = taoDev({ dir }); const cu = app.q("SELECT name FROM sqlite_master WHERE name LIKE 'le!___!_cu!_%' ESCAPE '!'").all().map(x => x.name);
   assert.equal(cu.length, 1); assert.match(cu[0], /^le_qc_cu_\d+$/); assert.equal(app.q(`SELECT ten FROM ${cu[0]}`).get().ten, 'Đêm hội'); assert.equal(app.q('SELECT COUNT(*) n FROM le_qc').get().n, 0); await app.close();
 });
+
+// ---- Review doc lap 26/12 ----
+test('ngày riêng kết thúc sớm hơn khoảng tự tính: hết ngày riêng là thôi, không hiện tiếp tới hết khoảng tự tính', () => {
+  const x = { truoc: 7, sau: 6, tu: '2027-01-25', den: '2027-02-07' }; // tu tinh: 30/01 den 12/02/2027
+  assert.equal(khoang('tetta', '2027-02-07', x).rieng, true);
+  assert.deepEqual(khoang('tetta', '2027-02-08', x), { ngay: '2028-01-26', tu: '2028-01-19', den: '2028-02-01', rieng: false });
+  assert.equal(khoang('tettay', '2026-12-29', { tu: '2026-12-27', den: '2026-12-28' }).ngay, '2028-01-01');
+  // ngay rieng o xa dip le thi dip le van tu tinh
+  assert.equal(khoang('tetta', '2027-01-10', { tu: '2027-01-02', den: '2027-01-05' }).ngay, '2027-02-06');
+});
+
+test('lượt bấm: mã qc01, qc001 không đếm lại; khách đổi User-Agent tối đa 10 lượt một giờ', async t => {
+  const { quan, khach } = await mo(t, taoDev), chu = await quan('chu', 'chu'), k = khach();
+  const x = { ten: 'Đêm hội', loi: 'Mời xem.', hinh: '', bia: '', lienket: '', nut: '', cho: 'ca', tu: '', den: '', thutu: 5, moiNgay: 1, bat: true };
+  assert.equal((await chu('POST', '/api/admin/qct', x)).st, 200); const dem = async () => (await chu('GET', '/api/admin/qct')).j.ds[0].bam;
+  for (const khoa of ['qc1', 'qc01', 'qc001', 'qc000000001']) await k('POST', '/api/lh/bam', { khoa });
+  assert.equal(await dem(), 1);
+  for (let i = 0; i < 15; i++) await k('POST', '/api/lh/bam', { khoa: 'qc1' }, { 'user-agent': `may-${i}` });
+  assert.equal(await dem(), 10);
+});
+
+// Bieu mau chung cua hai trang quan tri, chay ngoai trinh duyet
+function truong({ bia = { size: 1000 }, tra = () => ({ st: 200, j: { ma: 'b'.repeat(40), loai: 'anh' } }) } = {}) {
+  const nghe = {}, ve = {}, gui = [];
+  const document = { addEventListener: (l, f) => { nghe[l] = f; }, createElement: ten => ten === 'canvas' ? Object.assign(ve, { getContext: () => ({ drawImage() {} }), toBlob: ok => ok(bia) }) : { tagName: 'IMG', naturalWidth: 1000, naturalHeight: 4000, set src(_) { setImmediate(() => this.onload()); } } };
+  const fetch = async (u, o) => { gui.push(o.body); const r = tra(gui.length, o.body); return { ok: r.st === 200, json: async () => r.j }; };
+  const L = require('node:vm').runInNewContext(fs.readFileSync(path.join(__dirname, '../lehoi-truong.js'), 'utf8') + ';LeTruong', { document, fetch, URL: { createObjectURL: () => 'blob:x', revokeObjectURL() {} }, setTimeout: (f, n) => setTimeout(f, n).unref() });
+  const form = (o = {}) => ({ elements: { tep: { files: [] }, tepbia: { files: [] }, lienket: { value: '' }, ngoai: { value: '' }, nut: { value: '' }, ...o } });
+  return { L, nghe, ve, gui, form };
+}
+test('hình bìa máy tự lấy: hình đứng thu theo cạnh dài; bìa quá nặng hay bị từ chối thì vẫn lưu tệp chính', async () => {
+  const f = { type: 'image/jpeg', size: 5e6 }, cu = { hinh: '', bia: '' }, chon = { tep: { files: [f] } };
+  let m = truong(); const tot = await m.L.doc(m.form(chon), cu, 'qct/tep');
+  assert.deepEqual([m.ve.width, m.ve.height, tot.bia], [320, 1280, 'b'.repeat(40)]);
+  m = truong({ bia: { size: 2 * 1024 * 1024 } }); assert.deepEqual([(await m.L.doc(m.form(chon), cu, 'qct/tep')).bia, m.gui.length], ['', 1]);
+  m = truong({ tra: n => n === 1 ? { st: 200, j: { ma: 'a'.repeat(40), loai: 'anh' } } : { st: 400, j: { error: 'Hình 1280 x 20 điểm.' } } });
+  const kq = await m.L.doc(m.form(chon), cu, 'qct/tep'); assert.deepEqual([kq.hinh, kq.bia], ['a'.repeat(40), '']);
+  // tu chon bia ma bi tu choi thi phai bao
+  await assert.rejects(m.L.doc(m.form({ ...chon, tepbia: { files: [f] } }), cu, 'qct/tep'));
+});
+test('đang có link ngoài mà chọn mục trong trang thì mục vừa chọn được lưu, và ngược lại', async () => {
+  const m = truong(), f = m.form({ lienket: { name: 'lienket', value: 'open:spin' }, ngoai: { name: 'ngoai', value: 'https://vi.du/a' } }), x = f.elements; x.lienket.form = x.ngoai.form = f;
+  await m.nghe.change({ target: x.lienket }); assert.equal((await m.L.doc(f, { hinh: '', bia: '' }, 'x')).lienket, 'open:spin');
+  x.ngoai.value = 'https://vi.du/b'; await m.nghe.change({ target: x.ngoai }); assert.equal(x.lienket.value, ''); assert.equal((await m.L.doc(f, { hinh: '', bia: '' }, 'x')).lienket, 'https://vi.du/b');
+});

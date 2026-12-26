@@ -1,9 +1,12 @@
 // Nap, rut gia lap va hang VIP cua nguoi choi. May chu giu moi con so va moi quyen (naprut.js)
 let tab = 'nap', kieu = 'nganhang', D = null, cuoi = '', khoaRut = null;
 const TAB = [['nap', 'Nạp'], ['rut', 'Rút'], ['vip', 'Hạng VIP']];
+let dangGui = false; // dang gui thi thoi tu cap nhat (ve lai se mo nut giua chung) va khong gui them
 async function lam(fn, xong) {
-  const nut = document.querySelectorAll('#trang button'); nut.forEach(b => { b.disabled = true; });
+  if (dangGui) return; dangGui = true;
+  const nut = [...document.querySelectorAll('#trang button')].filter(b => !b.disabled); nut.forEach(b => { b.disabled = true; });
   try { const r = await fn(); await tai(true); bao(typeof xong === 'function' ? xong(r) : xong); } catch (e) { nut.forEach(b => { b.disabled = false; }); await tai(); if ($('rut') && D.dk.con) $('rut').querySelector('button').disabled = true; bao(e.message, true); } // loi: chi thay so du va lich su, giu chu dang go
+  finally { dangGui = false; }
 }
 const chep = (ten, v) => `<div class="chep"><div><small>${ten}</small><b data-goc>${esc(v)}</b></div><button type="button" data-chep="${esc(v)}">Chép</button></div>`;
 const huy = v => v ? `<span class="huy" data-vip="${v.ma}">${esc(v.ten)}</span>` : '<span class="mo">Chưa có hạng</span>';
@@ -104,4 +107,4 @@ async function tai(het) {
     if (!het && cu?.tuoi && $('ds')) { $('dau').innerHTML = dauTrang(); $('ds').innerHTML = lichSu(); noiLichSu(); if (JSON.stringify(cu.km) !== JSON.stringify(D.km) || cu.chip !== D.chip) veKm(); if ($('dk')) { $('dk').innerHTML = khungDk(); $('rut').querySelector('button').disabled = !!D.dk.con; } } else ve();
   } catch (e) { if (het || e.status === 401) { cuoi = ''; loiTrang(e); } } // xoa cuoi de lan tu cap nhat sau ve lai trang
 }
-tai(true); setInterval(() => { if (!document.hidden && D) tai(); }, 3000);
+tai(true); setInterval(() => { if (!document.hidden && D && !dangGui) tai(); }, 3000);

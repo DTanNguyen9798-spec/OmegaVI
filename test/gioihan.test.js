@@ -146,7 +146,7 @@ test('trang /toi: dang cho noi thi go lai muc cu hoac bam huy deu huy duoc; chi 
   const yen = async () => { await xong; await new Promise(r => setImmediate(r)); }, cho = async () => (await a.goi('GET', 'gioihan')).json.cho.moiVan?.gt;
   const go = (i, v) => { const n = o.tim(x => x.ten === 'form').con.filter(x => x.ten === 'label')[i].tim(x => x.ten === 'input'); n.value = v; n.oninput(); }, luu = async () => { o.tim(x => x.ten === 'form').onsubmit({ preventDefault() {} }); await yen(); };
   await yen(); await luu(); assert.equal(gui, 0); assert.equal(await cho(), 5000);
-  go(1, '9000'); await luu(); assert.equal(gui, 1); assert.equal(await cho(), 5000);
+  go(1, '9000'); o.tim(x => x.ten === 'form').onsubmit({ preventDefault() {} }); await luu(); assert.equal(gui, 1, 'bấm hai lần chỉ gửi một lệnh'); assert.equal(await cho(), 5000);
   go(0, '1000'); await luu(); assert.equal(gui, 2); assert.equal(await cho(), undefined);
   await a.dat({ moiVan: null }); await nghe.toiSanSang({ detail: { uid: a.id, api, tao, vi: String, gio: String, loi: e => loi.push(e) } }); await yen(); assert.equal(await cho(), null);
   o.tim(x => x.chu?.startsWith?.('Hủy yêu cầu')).onclick(); await yen();

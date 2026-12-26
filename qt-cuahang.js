@@ -2,7 +2,12 @@
 let loc = {}, quyen; // quyen: cac duong vai nay goi duoc, Chu thi khong co (goi duoc het)
 const lamDuoc = d => !quyen || quyen.includes(d); // chi de an nut, quyen that kiem o may chu (phongthu.js)
 const api2 = (p, b) => api('admin/ch' + p, b);
-async function lam(fn, xong) { try { const r = await fn(); await tai(); bao(typeof xong === 'function' ? xong(r) : xong); } catch (e) { bao(e.message, true); } }
+// Khoa nut trong luc gui: bam hai lan khong gui hai lenh. Loi thi giu nguyen o dang nhap
+async function lam(fn, xong) {
+  const nut = [...document.querySelectorAll('button:not(:disabled)')]; nut.forEach(b => { b.disabled = true; });
+  try { const r = await fn(); await tai(); bao(typeof xong === 'function' ? xong(r) : xong); } catch (e) { bao(e.message, true); }
+  nut.forEach(b => { b.disabled = false; });
+}
 const lyDo = () => prompt('Lý do (ít nhất 3 ký tự):');
 async function tai() {
   try {

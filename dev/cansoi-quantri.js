@@ -17,5 +17,8 @@
     if (!r.ok) return alert((await r.json()).error);
     hoi();
   };
+  // Bang do nam o day man hinh: chua cho de khong che thanh luu va cau bao
+  const kieu = document.head.appendChild(document.createElement('style'));
+  new ResizeObserver(() => { const h = o.offsetHeight; kieu.textContent = h ? `body{padding-bottom:${h}px}.thanhluu{bottom:${h}px}#note{bottom:${h + 16}px}` : ''; }).observe(o);
   setInterval(hoi, 15000);
 })();
