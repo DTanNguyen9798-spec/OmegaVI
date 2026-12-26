@@ -80,6 +80,14 @@ Chờ chủ dự án: nhà cung cấp SMS (tốn tiền, cần tài khoản dị
 - Người bị khóa vì bào cố tình: GIỮ chip, KHÔNG rút được cho đến khi quản trị gỡ khóa. (Không làm kiểu "rút ngay".)
 - Nhà cung cấp SMS: để chủ dự án tự xử khi lên LIVE; ở DEV mọi việc vẫn làm theo khung hiện có, không chọn nhà cung cấp.
 
+## Ca `ca-2612-0515` (26/12, từ 05:15 UTC): ghi trước khi dừng
+- Bước 1 (test): cả bộ 1.535/1.535 đạt ở commit 3e355d5.
+- Bước 2 (nạp việc): làm mức cược Casino Live theo "Chủ dự án giao thêm ngày 26/12" ở DEV (máy chủ + giao diện + khóa chip dưới mức). Chưa làm: ô chỉnh mức từng bàn trong quản trị; hộp chip nhập tay chưa kiểm mức; test giao diện cho khóa chip.
+- Bước 3 (giao diện): chưa soi ảnh chụp ở 3 cỡ màn; khóa chip chỉ có kiểm tra cú pháp và bộ test.
+- Bước 4 (review độc lập): CHƯA. Mức cược đụng chip ở DEV, cần agent khác người viết review trước khi gộp.
+- Bước 5 (test thiếu): đã thêm test máy chủ (`muc cuoc tung ban`) và test giao diện khớp máy chủ; chưa test khóa chip ở giao diện.
+- Dừng vì hết lượt chạy của ca này, không vì bị chặn. Ca sau làm tiếp: review mức cược, ô quản trị, hộp chip nhập tay.
+
 ## Sẵn sàng (làm từ trên xuống)
 **Ca `ca-2612-0115` (rạng sáng 26/12), đã push:**
 - Ô Keno, lá Phỏm và Mậu Binh, ô Leo Tháp chạm được từ 40px. Mậu Binh vào "Bàn bài" DEV. 132 chuỗi dịch còn thiếu (máy dịch). Chữ tràn ở máy tính, điện thoại ngang.
