@@ -1181,6 +1181,8 @@ Tứ quý heo|四個二
 Tứ quý heo!|四個二!
 Sáu đôi|六對
 Sáu đôi!|六對!
+Năm đôi|五對
+Con không chỉnh riêng|未單獨設定的魚
 CHẶT CHỒNG!|連斬!
 CHẶT HEO!|斬了二!
 Bạn về nhất.|你第一個出完。

@@ -204,3 +204,5 @@
 @media(max-height:500px) and (orientation:landscape) and (min-width:600px){#dlg.g-sicbo #body>.sbpanel{border-width:8px;border-image-width:8px}#dlg.g-sicbo .sbpanel .sbdoor{min-height:40px}}
 #dlg.g-sicbo .table .cs-hu{top:-20px}
 #dlg.g-sicbo .sbhist:not(:empty){align-items:center}
+/* Bản DEV, điện thoại nằm ngang: kéo bàn lên sát thanh Thử kết quả để cửa Ba bất kỳ không chui dưới hàng chip */
+@media(max-height:500px) and (orientation:landscape) and (min-width:600px){#dlg.g-sicbo:has(>#devBang:not(:empty)){--db:44px}#dlg.g-sicbo>#devBang:not(:empty){margin-bottom:-6px}}

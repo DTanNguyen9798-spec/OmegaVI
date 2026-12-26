@@ -1181,6 +1181,8 @@ Tứ quý heo|Empat kartu dua
 Tứ quý heo!|Empat kartu dua!
 Sáu đôi|Enam pasang
 Sáu đôi!|Enam pasang!
+Năm đôi|Lima pasang
+Con không chỉnh riêng|Ikan tanpa setelan sendiri
 CHẶT CHỒNG!|TEBAS GANDA!
 CHẶT HEO!|KARTU DUA DITEBAS!
 Bạn về nhất.|Kamu keluar pertama.

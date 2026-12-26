@@ -321,16 +321,17 @@ html:not([lang=vi]) #dlg.g-roulette .bn-dock .chips button{width:36px;height:36p
 #dlg.g-tienlen>#devNhan:not(:empty){right:auto;width:180px}
 #dlg.g-keno>#devNhan:not(:empty){top:56px;left:14px;right:auto;width:196px}
 }
-/* Đảo Kho Báu, Leo Tháp: nút Lên đảo, hàng chip, tầng 1 nằm trong màn; tên trò nhích phải nhường chỗ */
+/* Đảo Kho Báu, Leo Tháp, Phỏm: nút Lên đảo, hàng nút Bốc Ăn Đánh, hàng chip, tầng 1 nằm trong màn; tên trò nhích phải nhường chỗ */
 @media(max-width:560px){
-#dlg:is(.g-khobau,.g-leothap):has(>#devBang:not(:empty)){--db:0px}
-#dlg:is(.g-khobau,.g-leothap)>#devBang{height:0;margin:0 44px 0 0;text-align:start}
-#dlg:is(.g-khobau,.g-leothap)>#devBang>button{width:74px;margin:0;padding:2px 4px;font-size:13px;line-height:1.15}
-#dlg:is(.g-khobau,.g-leothap)>#devNhan:not(:empty){position:absolute;z-index:31;top:7px;left:138px;right:58px;margin:0;font-size:12px;line-height:18px;pointer-events:none}
-#dlg:is(.g-khobau,.g-leothap)>#devNhan>*{max-width:100%;box-sizing:border-box;margin:1px 0;padding:0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:top}
-#dlg:is(.g-khobau,.g-leothap):has(>#devNhan:not(:empty)) #body>h2{visibility:hidden}
-#dlg:is(.g-khobau,.g-leothap):has(>.xt-nut:not([hidden]))>#devBang>button{margin-left:46px}
-#dlg:is(.g-khobau,.g-leothap):has(>#devBang:not(:empty)) #body>h2{margin-left:84px;font-size:22px}
+#dlg:is(.g-khobau,.g-leothap,.g-phom):has(>#devBang:not(:empty)){--db:0px}
+#dlg:is(.g-khobau,.g-leothap,.g-phom)>#devBang{height:0;margin:0 44px 0 0;text-align:start}
+#dlg:is(.g-khobau,.g-leothap,.g-phom)>#devBang>button{width:74px;margin:0;padding:2px 4px;font-size:13px;line-height:1.15}
+#dlg:is(.g-khobau,.g-leothap,.g-phom)>#devNhan:not(:empty){position:absolute;z-index:31;top:7px;left:138px;right:58px;margin:0;font-size:12px;line-height:18px;pointer-events:none}
+#dlg:is(.g-khobau,.g-leothap,.g-phom)>#devNhan>*{max-width:100%;box-sizing:border-box;margin:1px 0;padding:0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:top}
+#dlg:is(.g-khobau,.g-leothap,.g-phom):has(>#devNhan:not(:empty)) #body>h2{visibility:hidden}
+#dlg:is(.g-khobau,.g-leothap,.g-phom):has(>.xt-nut:not([hidden]))>#devBang>button{margin-left:46px}
+#dlg:is(.g-khobau,.g-leothap,.g-phom):has(>#devBang:not(:empty)) #body>h2{margin-left:84px;font-size:22px}
+#dlg.g-phom:has(>#devBang:not(:empty)) #body>h2{margin-bottom:12px}
 }
 @media(min-width:561px) and (min-height:501px){
 #dlg.g-khobau:has(>#devBang:not(:empty)){--db:0px}

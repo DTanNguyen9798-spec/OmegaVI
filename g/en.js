@@ -1188,6 +1188,8 @@ Tứ quý heo|Four twos
 Tứ quý heo!|Four twos!
 Sáu đôi|Six pairs
 Sáu đôi!|Six pairs!
+Năm đôi|Five pairs
+Con không chỉnh riêng|Fish without their own rate
 CHẶT CHỒNG!|DOUBLE CHOP!
 CHẶT HEO!|TWO CHOPPED!
 Bạn về nhất.|You came first.

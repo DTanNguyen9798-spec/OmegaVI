@@ -40,6 +40,10 @@ function gan({ db, q, tx }) {
     // duoc khong giam khi thua nen thieu buoc nay thi thua sach roi nhan qua la rut duoc qua. so_chip: ca chip trong van do va ban Live; quantri.js cong so_chip SAU nguon_nguoi
     nr_dk_giu: `AFTER INSERT ON nguon_nguoi WHEN ${NHAN} AND NEW.vao > 0 BEGIN ${giuLai} END`,
     nr_dk_giu2: `AFTER UPDATE OF vao ON nguon_nguoi WHEN ${NHAN} AND NEW.vao > OLD.vao BEGIN ${giuLai} END`,
+    // Hoan don cua hang (cuahang.js) mua TRUOC khi nhan khuyen mai: chip do nam trong phan rut duoc, thu lai thi phan do giam theo, khong thi rut sang tien nap dang giu.
+    // Don mua luc dang do khuyen mai da bi giu san (nr_dk_giu) nen khong tru
+    nr_dk_hoan: `AFTER INSERT ON ch_hoan WHEN NEW.thu > 0 BEGIN UPDATE nr_km_dot SET duoc = MAX(0, duoc - NEW.thu) WHERE pid = (SELECT pid FROM ch_don WHERE id = NEW.don)
+      AND (SELECT COALESCE(x.at, d.at) FROM ch_don d LEFT JOIN ch_xl x ON x.don = d.id WHERE d.id = NEW.don) < (SELECT MIN(tu) FROM nr_km WHERE pid = nr_km_dot.pid AND tt = 'dang'); END`,
     nr_dk_xoa: `AFTER DELETE ON players BEGIN ${['nr_dk', 'nr_km', 'nr_km_dot', 'nr_km_cho', 'nr_km_tv'].map(b => `DELETE FROM ${b} WHERE pid = OLD.id;`).join(' ')} END`, // ma so co the duoc dung lai
   };
   db.exec(`CREATE TABLE IF NOT EXISTS nr_dk(pid INTEGER PRIMARY KEY, can INTEGER NOT NULL, da INTEGER NOT NULL);

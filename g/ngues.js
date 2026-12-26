@@ -1181,6 +1181,8 @@ Tứ quý heo|Cuatro doses
 Tứ quý heo!|¡Cuatro doses!
 Sáu đôi|Seis parejas
 Sáu đôi!|¡Seis parejas!
+Năm đôi|Cinco parejas
+Con không chỉnh riêng|Peces sin ajuste propio
 CHẶT CHỒNG!|¡DOBLE CORTE!
 CHẶT HEO!|¡DOS CORTADO!
 Bạn về nhất.|Terminaste primero.

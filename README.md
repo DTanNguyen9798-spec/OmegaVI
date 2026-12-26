@@ -24,7 +24,7 @@ Lệnh khác của `server.js`: `--vai-tro <tên> <chu|quanly|ketoan|hotro>`, `-
 - Xem đủ lệnh: `node dev.js --help`.
 - `node tools/dong-goi-tinh.js [thư-mục]`: đóng gói bản Dev tĩnh (không có máy chủ, chỉ để xem thử), mặc định ra `dist/tinh-dev`.
 
-Chỉ bản Dev có (ví khóa và sổ cái thì bản thật đã có mã, nhưng chỉ chạy khi bật `MAY_CHU_GIU_CHIP`, đang tắt): "Ván của tôi" ở `/toi` (biên lai, tự kiểm kết quả, giới hạn chơi); yêu cầu hỗ trợ khi mất cả mã khôi phục; giới thiệu, đại lý, đầu tư mô phỏng; cửa hàng chip mô phỏng và trợ giúp; nạp, rút giả lập và bàn VIP; khuyến mãi nạp, điều kiện cược, trần rút; mức cược riêng từng bàn Casino Live; sự kiện lễ và popup quảng cáo của trang; chặn theo nước và hỏi ngày sinh; sửa Điều khoản, Riêng tư; nút Đồ hoạ trong từng trò; phát hiện nhiều tài khoản; cấp máy 5 bậc (Tiến Lên, Đếm Lá, Sâm Lốc, Phỏm, Liêng); phát chip; bảng minh bạch tỉ lệ trả (`/minhbach.html`) và cảnh báo khi tỉ lệ đo được lệch. Cách dùng: `HUONG-DAN.md`.
+Chỉ bản Dev có (ví khóa và sổ cái thì bản thật đã có mã, nhưng chỉ chạy khi bật `MAY_CHU_GIU_CHIP`, đang tắt): "Ván của tôi" ở `/toi` (biên lai, tự kiểm kết quả, giới hạn chơi); yêu cầu hỗ trợ khi mất cả mã khôi phục; giới thiệu, đại lý, đầu tư mô phỏng; cửa hàng chip mô phỏng và trợ giúp; nạp, rút giả lập và bàn VIP; khuyến mãi nạp, điều kiện cược, trần rút; mức cược riêng từng bàn Casino Live; Bầu Cua tự lắc; sự kiện lễ và popup quảng cáo của trang; chặn theo nước và hỏi ngày sinh; sửa Điều khoản, Riêng tư; nút Đồ hoạ trong từng trò; phát hiện nhiều tài khoản; cấp máy 5 bậc (Tiến Lên, Đếm Lá, Sâm Lốc, Phỏm, Liêng); phát chip; bảng minh bạch tỉ lệ trả (`/minhbach.html`) và cảnh báo khi tỉ lệ đo được lệch. Cách dùng: `HUONG-DAN.md`.
 
 ## Trò chơi
 45 trò, khai trong `config.js`:
@@ -34,11 +34,11 @@ Chỉ bản Dev có (ví khóa và sổ cái thì bản thật đã có mã, nh�
 - Bàn chơi: Lô Tô, Vòng Quay Lộc, Bánh Xe Vịnh, Baccarat, Rồng Hổ, Keno, Đua Thú.
 - Giải trí: Mẻ Lưới Đầy, Sông Nước Miền Tây, Vực Sâu, Săn Thủy Quái, Long Cung, Biển Băng, Diều Gặp Gió, Thả Bi, Thuyền Vượt Sóng, Leo Tháp, Cào Thẻ, Đảo Kho Báu.
 
-Tài Xỉu có **Nặn bát** và lịch sử các ván gần đây. Xóc Đĩa và Bầu Cua có **Cược lại**, **Gấp đôi**.
+Tài Xỉu có **Nặn bát** và lịch sử các ván gần đây. Xóc Đĩa và Bầu Cua có **Cược lại**, **Gấp đôi**. Ở bản Dev, Bầu Cua do nhà cái tự lắc sau mỗi 10 giây; bản thật người chơi bấm **Lắc**.
 
 Vài trò mới (mức trả là mức gốc, quản trị chỉnh được):
 - **Săn Thủy Quái:** vùng bắn cá thứ sáu, cùng bảng hệ số và tỉ lệ trả mỗi viên (95,5%) với năm vùng kia. Ít cá nhỏ, nhiều con to, trùm ra dày hơn. Bốn bậc súng khác hẳn hình; nâng súng chỉ là đổi mức đặt.
-- **Liêng:** ba lá, đấu ba máy. Đặt gà, xem bài rồi úp, theo hoặc tố. Sáp > Liêng > Ảnh > điểm. Người thắng nhận 95% cả gà. Người chơi giỏi nhất thu về khoảng 93,8% ở cấp máy đang chạy (đo mô phỏng, `node test/lieng-do.js`); mức trả không chỉnh được.
+- **Liêng:** ba lá, đấu ba máy. Đặt gà, xem bài rồi úp, theo hoặc tố. Sáp > Liêng > Ảnh > điểm. Người thắng nhận 95% cả gà. Người chơi giỏi nhất thu về khoảng 93,7% ở cấp máy đang chạy (đo mô phỏng, `node test/lieng-do.js`); mức trả không chỉnh được.
 - **Sâm Lốc:** mười lá, đấu ba máy, không xét chất, có báo Sâm. Mức gốc: về nhất nhận x2,1, báo Sâm trọn lọt x2,3 (quản trị chỉnh được); thua thì mỗi lá đã ra được hoàn 1/10 mức. Người mô phỏng giỏi nhất thu khoảng 95% (sai số ±1,5), đo bằng `node test/samloc-do.js`.
 - **Mậu Binh:** 13 lá xếp ba chi, so với nhà cái. Ăn 1, 2, 3 chi nhận x0,6, x1,2, x2,1. Người xếp giỏi nhất thu về khoảng 96,8%, bấm Xếp gợi ý khoảng 93% (`node test/maubinh-do.js`); mức trả không chỉnh được.
 - **Lô Tô:** tờ 3 hàng 5 số, rút tối đa 60 bi trong 90, kinh càng sớm thưởng càng lớn. Trả về 96,39%.

@@ -240,3 +240,12 @@ test('review: chip đang nằm trong gói đầu tư vẫn là chip của mình,
   const y = await m.nguoi('dau_tu_hai'); await a.nap(y, gia); await mua(y); assert.equal((await y.nhan(await a.nap(y, gia), [id])).status, 200); assert.equal((await y.km()).duoc, gia, 'nhận khuyến mãi khi vốn đang trong gói');
   assert.equal((await y.nhan(await a.nap(y, gia), [id])).status, 200); assert.equal((await y.km()).duoc, gia, 'nhận thêm lần nữa');
 });
+
+test('review: hoàn đơn cửa hàng mua trước khi nhận khuyến mãi thì phần rút được giảm theo, không rút sang tiền nạp đang giữ', async t => {
+  const m = await mo(t), a = await m.quan(), id = await a.ct(), p = await m.nguoi('hoan_don');
+  const mua = async () => { assert.equal((await p.post('ch/mua', { uid: p.id, ver: p.ver(), goi: 'nho', key: khoa(), lan2: true })).status, 200); return { ...m.q('SELECT id, chip FROM ch_don WHERE pid = ? ORDER BY id DESC').get(p.id) }; };
+  const hoan = async d => { const r = await a.post('admin/ch/hoan', { don: d.id, ly: 'nham', reason: 'thử nghiệm' }); assert.equal(r.status, 200, JSON.stringify(r.j)); };
+  const truoc = await mua(); await cho(5); assert.equal((await p.nhan(await a.nap(p, 100000), [id])).status, 200); assert.equal((await p.km()).duoc, truoc.chip); await cho(5);
+  const sau = await mua(); assert.equal((await p.km()).duoc, truoc.chip, 'mua giữa chừng thì chip bị giữ'); await hoan(sau); assert.equal((await p.km()).duoc, truoc.chip, 'hoàn đơn đang bị giữ: phần của mình không đổi');
+  await hoan(truoc); assert.equal(p.chip(), 100000); assert.equal((await p.km()).duoc, 0); assert.match((await p.rut(10000)).j.error, /nhiều nhất 0 chip/);
+});

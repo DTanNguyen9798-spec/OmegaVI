@@ -46,7 +46,7 @@ const HEADERS = {
   'Content-Security-Policy': "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'",
   'X-Content-Type-Options': 'nosniff', 'X-Frame-Options': 'DENY', 'Referrer-Policy': 'same-origin',
   'Cross-Origin-Resource-Policy': 'same-origin', 'Cross-Origin-Opener-Policy': 'same-origin', 'X-Permitted-Cross-Domain-Policies': 'none',
-  'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), payment=(), usb=(), serial=(), bluetooth=(), midi=()',
+  'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), payment=(), usb=(), serial=(), midi=()',
 };
 
 class Err extends Error { constructor(status, msg, extra) { super(msg); this.status = status; this.extra = extra; } }
@@ -846,7 +846,8 @@ async function main([cmd, ...args]) {
   }
   if (cmd === '--thu-khoi-phuc') { // mo mot ban CHEP cua ban sao luu trong thu muc tam, khong dung toi du lieu dang chay
     if (args.length !== 1 || !fs.existsSync(args[0])) throw new Err(400, 'Dùng: node server.js --thu-khoi-phuc <tệp sao lưu .db>');
-    const { ok, nguoi, lanCuoi, nk } = SL.kiemBanSao(openDb, args[0], dir);
+    let kq; try { kq = SL.kiemBanSao(openDb, args[0], dir); } catch (e) { throw new Err(400, `Bản sao này KHÔNG dùng được, có thể bị hỏng, chép thiếu hoặc không phải của OmegaVI. Thử bản khác. (${e.message})`); }
+    const { ok, nguoi, lanCuoi, nk } = kq;
     console.log(`Tệp ${ok === 'ok' ? 'lành' : 'HỎNG: ' + ok}. ${nguoi} người chơi, lần chơi cuối ${lanCuoi ? new Date(lanCuoi).toLocaleString('vi-VN') : 'chưa có'}. Nhật ký ${nk.so} dòng, ${nk.hong === null ? 'liền mạch' : `đứt ở dòng #${nk.hong}`}.`);
     if (ok !== 'ok' || nk.hong !== null) process.exitCode = 1;
     return;

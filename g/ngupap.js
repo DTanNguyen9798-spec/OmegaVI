@@ -1181,6 +1181,8 @@ Tứ quý heo|Kuater dos
 Tứ quý heo!|Kuater dos!
 Sáu đôi|Seis par
 Sáu đôi!|Seis par!
+Năm đôi|Sinku par
+Con không chỉnh riêng|Piská sin tarifa propio
 CHẶT CHỒNG!|KÒRTA DÒBEL!
 CHẶT HEO!|DOS A WÒRDU KÒRTÁ!
 Bạn về nhất.|Bo a sali promé.

@@ -1181,6 +1181,8 @@ Tứ quý heo|2が4枚
 Tứ quý heo!|2が4枚!
 Sáu đôi|6ペア
 Sáu đôi!|6ペア!
+Năm đôi|5ペア
+Con không chỉnh riêng|個別設定のない魚
 CHẶT CHỒNG!|ダブルカット!
 CHẶT HEO!|2を斬った!
 Bạn về nhất.|あなたが1着です。

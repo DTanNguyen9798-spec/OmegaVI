@@ -54,7 +54,7 @@ Mục tiêu: khách vào nhanh, chơi không khựng, không mất chip. Làm th
 ## Tài khoản, sự kiện (chủ dự án yêu cầu 23/12/2026, làm trên DEV)
 - [x] **Đăng ký**: tên tài khoản, mật khẩu, captcha 5 số tự vẽ (`dangky.js`, `captcha.js`). DEV luôn hỏi; LIVE chỉ hỏi khi đăng ký dồn dập (`CAPTCHA_DANG_KY`, mặc định bật). Khi lên online nên cân nhắc Cloudflare Turnstile vì captcha chữ số chỉ chặn được bot đơn giản.
 - [x] **Số điện thoại**: lưu ở bảng `sdt`, chỉ trả về số đã che, luôn là "chưa xác minh".
-- [ ] **Gửi OTP xác minh số**: cần chọn nhà gửi tin. Khi có OTP thì mới chặn một số dùng cho nhiều tài khoản.
+- [ ] **Gửi OTP xác minh số**: DEV có khung cho người nhận khuyến mãi nạp (`xacminhkm.js`, `guima.js`, mặc định tắt). Nhà gửi tin do chủ dự án chọn khi lên LIVE (chốt 26/12). Khi có OTP thì mới chặn một số dùng cho nhiều tài khoản.
 - [x] **Popup sự kiện và bảng quảng cáo khi đăng nhập** (`g/sukien.js`, trang quản trị mục Sự kiện). Dữ liệu nằm chung danh sách khuyến mãi. Sự kiện mẫu chỉ có ở DEV. Giờ bắt đầu, kết thúc theo giờ của máy chủ: khi lên online phải chạy với `TZ=Asia/Ho_Chi_Minh`.
 - [ ] **Cài đặt tài khoản**: lịch sử. Đã có ảnh đại diện (15 hình có sẵn), đổi mật khẩu, đăng xuất máy khác, xóa tài khoản.
 - [ ] **Bảo mật còn lại** (`docs/phong-thu.md`). Xong trên DEV: người thứ hai duyệt lệnh lớn, lấy lại mật khẩu (LIVE mới có mã khôi phục). Có mã nhưng đang tắt: gửi cảnh báo ra ngoài (`CANH_BAO_URL`), sao lưu tự động. Còn: đưa phần DEV sang LIVE.
@@ -70,7 +70,8 @@ Xong: tỉ lệ chết từng con ở 5 trò bắn cá và hũ cho từng trò (
 - Dựng lại 12 bộ symbol và nhân vật theo thứ tự trong `danh-gia-giao-dien.md`; bỏ mắt to, thú bông, tên "Khỉ Tí", "Mèo Mun".
 - Trò mới theo `tro-moi.md`. 15 trò làm trước đã đủ.
 - Thử trên điện thoại thật: độ mượt và âm thanh.
-- Chờ chủ dự án quyết: thuê họa sĩ cho nhân vật và logo; đổi đề tài Xưởng Kẹo; đổi tên Mỏ Vàng Chuột Chũi.
+- Đã quyết: nhân vật Bụi Đỏ, Mỏ Vàng, Xưởng Kẹo thay bằng vật chủ đề (25/12, đã làm); tên Mỏ Vàng Chuột Chũi giữ nguyên (26/12).
+- Chờ chủ dự án quyết: nhịp bắn cá chung; có thuê họa sĩ vẽ logo không.
 
 ## Hai trang thử riêng (chỉ chủ dự án xem)
 LIVE: https://claude.ai/artifact/TvcRmg8DvufUmx6BWTaSUY

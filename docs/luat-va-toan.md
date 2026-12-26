@@ -1,6 +1,6 @@
 # Luật và toán của 45 trò
 
-Phục vụ mục 2.2 của `thieu-gi-de-van-hanh.md`. Số lấy từ mã và test trong kho, ngày 25/12/2026. Đây **không phải** chứng nhận kiểm định. Đổi mã, bảng trả hay cách máy đánh thì phải tính lại và sửa tệp này.
+Phục vụ mục 2.2 của `thieu-gi-de-van-hanh.md`. Số lấy từ mã và test trong kho, ngày 25/12/2026, tỉ lệ và bảng trả đối chiếu lại với mã ngày 26/12/2026. Đây **không phải** chứng nhận kiểm định. Đổi mã, bảng trả hay cách máy đánh thì phải tính lại và sửa tệp này.
 
 ## 0. Phần chung
 
@@ -37,6 +37,7 @@ Mỗi mục trò bên dưới ghi "**TD / MC**": rút ở trình duyệt hoặc 
 ### 0.4. Quy tắc chung
 
 - Mức đặt: số nguyên 10 đến 10.000.000 (`hopCuoc`, `games.js`). Quản trị có thể đặt mức riêng theo sảnh (`config.js`).
+- Mức đặt ở Casino Live (`live.js`): bản LIVE mọi bàn ít nhất 10 mỗi cửa, tối đa 1 tỷ mỗi người mỗi ván. Bản DEV mỗi bàn một mức (`MUC_BAN`, ít nhất mỗi cửa đến tối đa mỗi ván): Xóc Đĩa 10 đến 100.000 · Sicbo 100 đến 500.000 · Roulette 100 đến 1 triệu · Rồng Hổ 1.000 đến 10 triệu · Baccarat 10.000 đến 1 tỷ; Chủ chỉnh được (`dev/mucban.js`).
 - Chip lẻ: `tron()` làm tròn lên hoặc xuống ngẫu nhiên, xác suất bằng phần lẻ, nên không đổi tỉ lệ trả. Chỗ nào làm tròn **xuống** thì ghi rõ ở trò đó; mức đặt nhỏ sẽ trả thấp hơn số công bố.
 - Quản trị đổi mức trả 85% đến 99% (bước 0,5), áp chung mọi người (`g/tile.js`, `test/tile.test.js`). Sâm Lốc tối đa 98%. Không đổi được: Xì Dách, Liêng, Mậu Binh, Tiến Lên, Đếm Lá, Phỏm.
 - Nổ hũ: mặc định tắt. Bật thì mỗi ván có cơ hội 1/N nhận thêm X lần chip đặt, rút sau kết quả; tổng tỉ lệ phải trong 85% đến 99%. Khóa ở Tiến Lên, Đếm Lá, Liêng, Sâm Lốc, Mậu Binh.
@@ -76,7 +77,7 @@ Mỗi mục trò bên dưới ghi "**TD / MC**": rút ở trình duyệt hoặc 
 | 33 | Thuyền Vượt Sóng (`thuyen`) | 95,17% đến 96% | CX |
 | 34 | Leo Tháp (`leothap`) | 96% | CX |
 | 35 | Cào Thẻ (`caothe`) | 96% | CX |
-| 36 | Đêm Trung Thu (`trungthu`) | khoảng 95,25% | MP |
+| 36 | Đêm Trung Thu (`trungthu`) | 95,254% | CX |
 | 37 | Vườn Trái Ngọt (`vuontrai`) | 95,13% | MP |
 | 38 | Đảo Kho Báu (`khobau`) | 95,48% đến 96% | CX |
 | 39 | Bánh Xe Vịnh (`roulette`) | 97,30% | CX |
@@ -98,7 +99,7 @@ Số CX của các trò bảng và quay được tính lại bằng chính mã t
 - **Ngẫu nhiên, chip:** TD / MC. **Mã:** `games.js`, `choi.js`. **Test:** `choi.test.js`, `tile.test.js`.
 
 ### 2.2. Bầu Cua (`baucua`)
-- **Luật:** ba viên, mỗi viên sáu con; đặt một hay nhiều con.
+- **Luật:** ba viên, mỗi viên sáu con; đặt một hay nhiều con. Bản DEV nhà cái tự lắc sau 10 giây, bản LIVE người chơi bấm Lắc; không đổi tỉ lệ.
 - **Trả:** ra 1 / 2 / 3 con thì x2 / x3 / x4.
 - **Tỉ lệ:** (75×2 + 15×3 + 1×4)/216 = 92,13% (CX).
 - **TD / MC.** **Mã:** `games.js`, `choi.js`. **Test:** `choi.test.js`, `tile.test.js`.
@@ -180,7 +181,7 @@ Bộ 52 lá xáo mới mỗi ván (Fisher–Yates), trừ khi ghi khác.
 
 ## 4. Bài đối kháng với ba máy
 
-Tỉ lệ phụ thuộc cách đánh nên **không có một con số**. Mọi số dưới đây là MP với một số kiểu người chơi; không chứng minh được cận trên. Số lấy từ `docs/cloud/hang-cho.md` và chú thích trong mã; **không chạy lại** khi soạn tài liệu này. Cả bốn trò: **TD / MC**.
+Tỉ lệ phụ thuộc cách đánh nên **không có một con số**. Mọi số dưới đây là MP với một số kiểu người chơi; không chứng minh được cận trên. Số lấy từ `docs/cloud/hang-cho.md` và chú thích trong mã; **không chạy lại** khi soạn tài liệu này. Cả năm trò: **TD / MC**.
 
 ### 4.1. Tiến Lên (`tienlen`)
 - **Luật:** 13 lá, miền Nam. 3 nhỏ nhất, 2 lớn nhất; chất ♠<♣<♦<♥. Bộ: rác, đôi, ba, tứ quý, sảnh từ 3 lá, đôi thông. 3 đôi thông chặt 1 heo; tứ quý chặt heo, đôi heo; 4 đôi thông chặt thêm tứ quý. Ván đầu người giữ 3♠ đi trước. Tới trắng: tứ quý heo, sảnh rồng, sáu đôi. Không phạt thối.

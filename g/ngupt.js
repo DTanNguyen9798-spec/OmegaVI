@@ -1181,6 +1181,8 @@ Tứ quý heo|Quatro dois
 Tứ quý heo!|Quatro dois!
 Sáu đôi|Seis pares
 Sáu đôi!|Seis pares!
+Năm đôi|Cinco pares
+Con không chỉnh riêng|Peixes sem ajuste próprio
 CHẶT CHỒNG!|CORTE DUPLO!
 CHẶT HEO!|DOIS CORTADO!
 Bạn về nhất.|Você saiu primeiro.

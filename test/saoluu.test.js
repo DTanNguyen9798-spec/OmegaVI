@@ -24,6 +24,13 @@ test('sao lưu: tệp hỏng hay rỗng không qua được khôi phục thử',
   for (const nd of ['', 'không phải cơ sở dữ liệu '.repeat(100)]) { fs.writeFileSync(f, nd); assert.throws(() => kiemBanSao(openDb, f, dir)); }
 });
 
+test('--thu-khoi-phuc: tệp chép thiếu, rỗng hay lạ thì mã 1 và một câu dễ hiểu, không in vết lỗi của Node', t => {
+  const dir = tam(t), store = mo(t, dir); store.audit('sep', 'Thử', ''); const { tep } = saoLuu({ store, openDb, dir, giu: 1, now: T }), f = path.join(dir, 'thieu.db'), nd = fs.readFileSync(tep);
+  const thu = b => { fs.writeFileSync(f, b); return spawnSync(process.execPath, ['server.js', '--thu-khoi-phuc', f], { cwd: path.join(__dirname, '..'), env: { ...process.env, OMEGAVI_DATA: dir }, encoding: 'utf8' }); };
+  assert.equal(thu(nd).status, 0);
+  for (const b of [nd.subarray(0, nd.length >> 1), '', 'không phải cơ sở dữ liệu '.repeat(100)]) { const r = thu(b); assert.equal(r.status, 1); assert.match(r.stderr, /Bản sao này KHÔNG dùng được/); assert.doesNotMatch(r.stderr, /\n\s+at /); }
+});
+
 test('sao lưu: bản mới không đạt thì giữ nguyên bản cũ; nhật ký đứt thì không bỏ bản nào', t => {
   const dir = tam(t), store = mo(t, dir); store.audit('sep', 'Thử', '');
   saoLuu({ store, openDb, dir, giu: 1, now: T }); const cu = ds(dir);

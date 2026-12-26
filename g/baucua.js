@@ -33,9 +33,9 @@
   const nhip = () => {
     if (!trongTro()) return dung();
     const t = performance.now(), qua = t - luc; luc = t;
-    // Dang lac, dang nan, cho may chu, the bi an hay may vua ngu day: dem lai tu dau. Dang mo hop khac (tu dat so chip): dung yen
+    // Dang lac, dang nan, cho may chu, the bi an hay may vua ngu day: dem lai tu dau. Dang mo hop khac (tu dat so chip) hay canh Xem thu che kin man (g/xemthu.js): dung yen, khong lac luc nguoi choi khong thay ban
     if (dangLac() || document.hidden || qua > 3000) het = t + GIAY * 1000;
-    else if (document.querySelector('dialog[open]:not(#dlg)')) het += qua;
+    else if (document.querySelector('dialog[open]:not(#dlg),#dlg>.xt')) het += qua;
     if (t >= het) { het = t + GIAY * 1000; bcLac(); }
     veGio();
   };

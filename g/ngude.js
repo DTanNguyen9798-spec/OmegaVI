@@ -1181,6 +1181,8 @@ Tứ quý heo|Vier Zweien
 Tứ quý heo!|Vier Zweien!
 Sáu đôi|Sechs Paare
 Sáu đôi!|Sechs Paare!
+Năm đôi|Fünf Paare
+Con không chỉnh riêng|Fische ohne eigenen Wert
 CHẶT CHỒNG!|DOPPELSCHLAG!
 CHẶT HEO!|ZWEI GESCHLAGEN!
 Bạn về nhất.|Du bist Erster.

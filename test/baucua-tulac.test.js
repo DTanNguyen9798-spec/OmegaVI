@@ -16,7 +16,7 @@ function mo(moi, { may, calm = true, nan = false } = {}) {
     setTimeout: (f, ms = 0) => dat(f, ms), clearTimeout: k => hen.delete(k), setInterval: (f, ms) => dat(f, ms, ms), clearInterval: k => hen.delete(k), requestAnimationFrame: () => 0, cancelAnimationFrame() {},
     localStorage: { getItem: () => null, setItem() {} }, fetch: async () => ({ json: async () => ({}) }), chipsRow: () => '',
     document: { hidden: false, documentElement: { dataset: { moi } }, getElementById: $, createElement: the, addEventListener() {}, dispatchEvent() {},
-      querySelector: s => s === '#body .acts' ? acts : s === '#body .bcdh' ? nhan.at(-1) ?? null : s === '#body .batup' ? bat : s.startsWith('dialog') ? tam.hop ? the() : null : s === '#body .vls input' ? the() : null,
+      querySelector: s => s === '#body .acts' ? acts : s === '#body .bcdh' ? nhan.at(-1) ?? null : s === '#body .batup' ? bat : s.startsWith('dialog') ? tam.hop || tam.xemThu && s.split(',').includes('#dlg>.xt') ? the() : null : s === '#body .vls input' ? the() : null,
       querySelectorAll: s => s === '[data-bc]' ? ['nai', 'bau', 'ga', 'ca', 'cua', 'tom'].map(k => nut[k] = Object.assign(the(), { dataset: { bc: k } })) : s === '#body button' ? Object.values(els).filter(e => e.id) : [] } });
   ctx.window = ctx;
   const run = c => vm.runInContext(c, ctx);
@@ -78,6 +78,11 @@ test('DEV: thẻ bị ẩn hay máy ngủ thì không lắc, quay lại đếm �
   g.ctx.document.hidden = false; await g.chay(9500); assert.equal(g.chip(), 1000); await g.chay(900); assert.equal(g.chip(), 990);
   g.cham('bau'); await g.chay(5000); await g.chay(60000, 60000); assert.equal(g.chip(), 990, 'nhịp cách nhau quá xa'); await g.chay(10500); assert.equal(g.chip(), 980);
   g.cham('bau'); await g.chay(5000); g.tam.hop = true; await g.chay(30000); assert.equal(g.chip(), 980); g.tam.hop = false; await g.chay(5600); assert.equal(g.chip(), 970);
+});
+test('DEV: cảnh Xem thử che kín màn thì đồng hồ đứng, không lắc lúc người chơi không thấy bàn', async () => {
+  const g = mo('DEV'); g.cham('bau'); await g.chay(8000); g.tam.xemThu = true; await g.chay(5500); assert.equal(g.chip(), 1000); assert.equal(g.van(), 0); assert.equal(g.cua().bau, 10);
+  g.tam.xemThu = false; await g.chay(2600); assert.equal(g.chip(), 990); assert.equal(g.van(), 1);
+  assert.match(doc('g/xemthu.js'), /e\.className = 'xt'[^]*\$\('dlg'\)\.append\(e\)/, 'cảnh Xem thử nằm ngay trong #dlg, lớp xt');
 });
 test('DEV: đang lắc thì khóa, nặn bát thì chờ mở rồi mới đếm lại', async () => {
   const g = mo('DEV', { calm: false }); g.cham('bau'); await g.chay(10200); assert.equal(g.chu(), 'Đang lắc'); assert.equal(g.$('body').inert, true);

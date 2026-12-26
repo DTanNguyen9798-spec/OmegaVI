@@ -1181,6 +1181,8 @@ Tứ quý heo|2 네 장
 Tứ quý heo!|2 네 장!
 Sáu đôi|여섯 쌍
 Sáu đôi!|여섯 쌍!
+Năm đôi|다섯 쌍
+Con không chỉnh riêng|개별 설정이 없는 물고기
 CHẶT CHỒNG!|더블 컷!
 CHẶT HEO!|2를 잘랐다!
 Bạn về nhất.|당신이 1등입니다.

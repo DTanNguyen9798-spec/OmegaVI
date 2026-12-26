@@ -1181,6 +1181,8 @@ Tứ quý heo|Quatre deux
 Tứ quý heo!|Quatre deux !
 Sáu đôi|Six paires
 Sáu đôi!|Six paires !
+Năm đôi|Cinq paires
+Con không chỉnh riêng|Poissons sans réglage propre
 CHẶT CHỒNG!|DOUBLE COUPE !
 CHẶT HEO!|DEUX COUPÉ !
 Bạn về nhất.|Vous avez fini premier.

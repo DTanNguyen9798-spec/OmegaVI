@@ -31,6 +31,7 @@ Tắt game: bấm `Ctrl + C` trong cửa sổ đó.
 **Hộp hỏi 18 tuổi:** lần đầu vào sảnh phải bấm **Tôi đã đủ 18 tuổi** mới chơi được. Đây là tự khai, không phải kiểm tuổi. Câu trả lời chỉ lưu trong trình duyệt đó, không gửi lên máy chủ; bấm nhầm thì chọn **Tôi bấm nhầm, trả lời lại**. Đổi trình duyệt hay xóa dữ liệu trình duyệt thì bị hỏi lại.
 
 Vài trò mới ở sảnh:
+- **Bầu Cua (chỉ bản Dev):** không còn nút Lắc. Đặt cửa trong 10 giây, hết giờ nhà cái tự lắc; chưa đặt thì không trừ chip. Bản thật vẫn bấm **Lắc**.
 - **Săn Thủy Quái:** vùng bắn cá thứ sáu, cá to và trùm ra dày hơn; đổi bậc súng là đổi mức đặt.
 - **Baccarat:** ngoài Con, Cái, Hòa còn đặt được sáu cửa phụ (đôi, Tài, Xỉu); hệ số ghi trong luật của bàn.
 - **Liêng:** chọn mức, bấm **Chia bài**, xem ba lá của mình rồi chọn **Úp**, **Theo gà** (thêm 1 mức) hoặc **Tố** (thêm 3 mức). Bài cao nhất ăn gà.
@@ -205,7 +206,7 @@ Chip đã phát và mức phát (chỉ DEV): trang quản trị, mục **Phát c
 - **Mức cược Live (DEV):** mức ít nhất mỗi cửa và tối đa mỗi ván của từng bàn Casino Live. Chỉ Chủ đổi; ván đang nhận cược giữ mức cũ. Bản LIVE mọi bàn vẫn nhận 10 đến 1 tỷ.
 - **Sự kiện lễ:** bật bảy ngày lễ, sửa lời, ngày, hình; mặc định tắt. Popup và bảng quảng cáo của trang nằm ở mục **Quảng cáo**. Chỉ để trang trí, không phát chip.
 - **Chặn nước, ngày sinh:** mặc định tắt cả hai. Ngày sinh do người chơi tự khai, không lưu lại. Chặn nước cần proxy báo nước (`CF-IPCountry`) nên chưa có tác dụng khi chạy `node dev.js`.
-- **Điều khoản, Riêng tư:** sửa hai văn bản, đặt ngày hiệu lực.
+- **Điều khoản, Riêng tư:** sửa hai văn bản và bản dịch từng thứ tiếng, đặt ngày hiệu lực. Sửa bản tiếng Việt thì bản dịch cũ hơn không hiện ra nữa, phải lưu lại từng tiếng.
 - **Nạp, rút, VIP**, thẻ **Khuyến mãi:** tạo khuyến mãi nạp, xem vụ nghi bào (`docs/chong-bao-khuyen-mai.md`). Điều kiện cược và trần rút cũng chỉnh ở trang này.
 
 ## Trợ giúp và cửa hàng chip mô phỏng (chỉ DEV)

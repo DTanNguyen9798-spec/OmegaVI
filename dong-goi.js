@@ -22,6 +22,14 @@ function boPhanDev(f, s) {
   if (m === s || /\bDEV\b|@dev|_dev\b|class="dev"/.test(m)) throw new Error(`Không bỏ hết được phần riêng của bản DEV trong ${f}.`);
   return m;
 }
+// Ma ep bai, sap ket qua (chi DEV) trong choi.js, quantri.js: /*{DEV*/ ma DEV /*LIVE: ma thay the}*/. Goi LIVE bo han, khong chi tat (docs/yeu-cau-may-choi.md, phan B). Con sot thi dung lai
+function boEpBai(f, s) {
+  if (!s.includes('/*{DEV*/')) { if (f === 'choi.js') throw new Error('choi.js mất dấu /*{DEV*/ nên không bỏ được mã ép bài.'); return s; }
+  const m = s.replace(/\/\*\{DEV\*\/[^]*?\/\*LIVE:([^]*?)\}\*\//g, (_, thay) => thay).replace(/\bbai \? \[\.\.\.bai\] : |\bbai \?\? /g, '');
+  if (/\{DEV\*|\/\*LIVE:|\bcuDev\b|\bepSo\b|\bepTu\b|\bxong_\b|\bdevBu\b|\bcanThiep\b|epbai|\bsap\(|\.sap\b|\bme\.dev\b|\btay\?\./.test(m)) throw new Error(`Không bỏ hết được mã ép bài trong ${f}.`);
+  try { new vm.Script(`(function (require, module, exports) {${m.replace(/^#!.*/, '')}\n})`, { filename: f }); } catch (e) { throw new Error(`Bỏ mã ép bài làm hỏng ${f}: ${e.message}`); }
+  return m;
+}
 // Gop JS va CSS cua index.html: tra ve noi dung moi cua bon tep, cac tep khac chep nguyen (ban du phong ?roi=1 va trang quan tri van goi tung tep).
 // Script noi nguyen van trong cung mot pham vi. Khac voi nap rieng: ham duoc nang len dau ca khoi va const co ten tu dau. Cho nao khac nghia vi the thi dung lai o day
 function gop(doc = f => fs.readFileSync(path.join(ROOT, f), 'utf8')) {
@@ -71,6 +79,7 @@ function dongGoi(ra) {
     let b = moi[f] ? Buffer.from(moi[f]) : fs.readFileSync(path.join(ROOT, f)); const den = path.join(ra, f);
     if (/^g\/ngu\w+\.js$/.test(f)) b = Buffer.from(b.toString('utf8').split('\n').filter(l => !l.includes('|') || !bo.has(l.slice(0, l.indexOf('|')))).join('\n'));
     if (!moi[f] && /\.(js|html)$/.test(f)) { const s = b.toString('utf8'), m = boPhanDev(f, s); if (m !== s) b = Buffer.from(m); }
+    if (MAYCHU.includes(f) && f.endsWith('.js')) { const s = b.toString('utf8'), m = boEpBai(f, s); if (m !== s) b = Buffer.from(m); }
     fs.mkdirSync(path.dirname(den), { recursive: true }); fs.writeFileSync(den, b);
     dong.push(`${crypto.createHash('sha256').update(b).digest('hex')}  ${f}`);
   }

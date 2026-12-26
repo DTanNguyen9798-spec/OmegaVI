@@ -1181,6 +1181,8 @@ Tứ quý heo|Vier tweeën
 Tứ quý heo!|Vier tweeën!
 Sáu đôi|Zes paren
 Sáu đôi!|Zes paren!
+Năm đôi|Vijf paren
+Con không chỉnh riêng|Vissen zonder eigen instelling
 CHẶT CHỒNG!|DUBBELE KAP!
 CHẶT HEO!|TWEE GEKAPT!
 Bạn về nhất.|Jij bent eerste.

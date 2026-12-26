@@ -70,3 +70,11 @@ test('sảnh DEV: khách không hỏi hạng VIP hay yêu cầu mật khẩu; đ
   assert.equal(lay('lv').sau.textContent, 'Vàng'); assert.ok(lay('.me .ava').style.boxShadow); assert.equal(kp.className, 'go');
   ai = null; ctx.lobby(); assert.ok(lay('lv').sau.go); assert.equal(lay('.me .ava').style.boxShadow, ''); assert.equal(kp.textContent, 'Quên mật khẩu?'); assert.equal(goi.length, 4);
 });
+test('bố cục 26/12: chấm bảng ảnh, Lô Tô, Thuyền Vượt Sóng, Phỏm, Sicbo không che hay đẩy nút chính', () => {
+  assert.match(doc('g/anh.css'), /\n\.banner\{isolation:isolate\}/, 'sảnh nằm ngang: chấm chuyển ảnh không nổi đè nút Vòng quay, Đổi chip');
+  assert.match(doc('g/loto.css'), /#body>\.lo-nut\{grid-row:4\}/, 'Lô Tô 740x360: nút Dò số nằm trong màn');
+  assert.match(doc('g/loto.css'), /#body>\.msg\{grid-area:3\/2/, 'Lô Tô 740x360: câu kết quả nằm trong màn');
+  assert.match(doc('g/hanhdong.css'), /\.g-thuyen \.sea\{max-width:calc\(\(100dvh - var\(--db,0px\) - 352px\)\*28\/13\)/, 'Thuyền 1280x720: nút Ra khơi nằm trong màn');
+  assert.match(doc('g/ngang.css'), /@media\(max-width:560px\)\{\n#dlg:is\(\.g-khobau,\.g-leothap,\.g-phom\):has\(>#devBang:not\(:empty\)\)\{--db:0px\}/, 'Phỏm 375x667 bản DEV: hàng nút Bốc, Ăn, Đánh nằm trong màn');
+  assert.match(doc('g/sicbo.css'), /#dlg\.g-sicbo>#devBang:not\(:empty\)\{margin-bottom:-6px\}/, 'Sicbo 740x360 bản DEV: Ba bất kỳ không chui dưới hàng chip');
+});
