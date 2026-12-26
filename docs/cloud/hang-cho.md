@@ -54,6 +54,8 @@ C. Các trò còn lại: đối chiếu đặc tả và dựng hình mới, mỗ
 - Casino Live: mỗi bàn một mức cược riêng (chủ dự án chốt). Làm ở DEV, chỉnh được trong quản trị, LIVE giữ nguyên. Mức mặc định tự chọn, mỗi cửa: Xóc Đĩa 10-100.000; Sicbo 100-500.000; Roulette 100-1 triệu; Rồng Hổ 1.000-10 triệu; Baccarat 10.000-1 tỷ. Máy chủ chặn đúng mức, bộ lọc mức ở sảnh hiện lại. Làm sau khi xong điều kiện cược (cùng đụng chip).
 - Điều kiện cược và trần rút chỉnh trong quản trị; chặn theo nước và bật/tắt hỏi ngày sinh trong quản trị; Điều khoản, Riêng tư dịch và sửa được; đo tải máy nghĩ có biểu đồ, nhiều cấp, cảnh báo, ước tính doanh thu.
 - Chủ dự án chốt (26/12): thua sạch chip vẫn GIỮ điều kiện cược còn lại, không tự xóa.
+- Chủ dự án chốt (26/12) khuyến mãi nạp: nhận khuyến mãi thì phải cược đủ (tiền nạp + tiền thưởng) mới rút được, ván thắng hay thua đều tính. Mặc định không cộng dồn khuyến mãi. Quản trị chỉnh được tỉ lệ và cách tính, có nút cho cộng dồn và chọn khuyến mãi nào được cộng dồn. Làm sau khi review xong điều kiện cược (commit 38fb7dd). Đã báo chủ dự án: đặt hai cửa đối nhau sẽ lách được cách tính này.
+- Sự kiện lễ (26/12): Tết Tây, Tết Ta, Trung Thu, Noel, 30/4, 1/5, 2/9; quản trị thêm hình; hiện ở sảnh, popup, bảng quảng cáo, hàng chữ chạy trên đầu.
 
 ## Sẵn sàng (làm từ trên xuống)
 **Ca `ca-2612-0115` (rạng sáng 26/12), đã push:**
