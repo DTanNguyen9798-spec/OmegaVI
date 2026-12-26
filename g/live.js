@@ -198,6 +198,9 @@
     const nutXem = $('lvXem'); nutXem.onclick = () => { const p = $('lvBang'); p.hidden = !p.hidden; nutXem.setAttribute('aria-expanded', !p.hidden); };
     document.querySelectorAll('.lvr [data-cuon]').forEach(x => { x.onclick = () => el('.lv-chip').scrollBy({ left: +x.dataset.cuon * 140, behavior: 'smooth' }); });
     S = { id, van: 0, pha: 'noi', den: 0, lau: 0, ds: new Map(), n: 0, toi: { chip: 0, cua: {}, dat: 0 }, cho: {}, bay: null, kq: null, cau: [], ra: [], dien: false, hen: [], cu: undefined, truoc: null, datVan: 0, daBao: 0, lan: 0 };
+    // Muc cuoc cua ban: chip duoi muc thi khoa, va chon chip hien tai lai neu no duoi muc (may chu tu choi, khong de ban bam loi)
+    const mucMin = (b.muc ?? DATL)[0]; if (chipL < mucMin) chipL = CHIPL.find(n => n >= mucMin) ?? mucMin;
+    document.querySelectorAll('.lvr [data-lvchip]').forEach(x => { const n = +x.dataset.lvchip; x.disabled = n < mucMin; x.setAttribute('aria-pressed', String(n === chipL)); });
     document.querySelectorAll('.lvr [data-cua]').forEach(x => { x.onclick = () => dat(x.dataset.cua); });
     document.querySelectorAll('.lvr [data-lvchip]').forEach(x => { x.onclick = () => {
       const chon = n => { chipL = n; document.querySelectorAll('.lvr [data-lvchip]').forEach(y => y.setAttribute('aria-pressed', y === x)); };
