@@ -207,7 +207,7 @@
       if (x.dataset.tu === undefined) return chon(+x.dataset.lvchip);
       // Tran la so chip o ban; chua mang chip vao thi mo o mang chip
       if (conChip() < CUOC_MIN) { tinNhan('Không đủ chip ở bàn'); return moNap(); }
-      hoiCuoc(chipL, conChip(), n => { x.dataset.lvchip = n; x.textContent = gonMuc(n); chon(n); });
+      hoiCuoc(chipL, conChip(), n => { x.dataset.lvchip = n; x.textContent = gonMuc(n); chon(n); }, mucMin);
     }; });
     const tabs = document.querySelectorAll('.lvr [data-lvtab]'), chonTab = k => { el('.lvb-sb').dataset.tab = k; tabs.forEach(x => x.setAttribute('aria-selected', x.dataset.lvtab === k)); };
     tabs.forEach(x => { x.onclick = () => chonTab(x.dataset.lvtab); }); if (tabs.length) chonTab('chinh');
