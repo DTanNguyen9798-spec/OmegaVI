@@ -1,7 +1,7 @@
 // Su kien le (lehoi.js, chi DEV): ngay am lich tung nam, mac dinh tat, phan quyen, tai hinh, LIVE khong co gi
 const test = require('node:test'), assert = require('node:assert'), fs = require('node:fs'), os = require('node:os'), path = require('node:path'), crypto = require('node:crypto');
 const http = require('node:http');
-const { create, setAdmin, blank } = require('../server.js'), { xet, CAU_HINH } = require('../lehoi-tep.js'), { taoDev } = require('../dev.js');
+const { create, setAdmin, blank } = require('../server.js'), { xet, CAU_HINH, saoLuuTep, kemTep } = require('../lehoi-tep.js'), { taoDev } = require('../dev.js');
 const { amSangDuong, khoang, LE } = require('../lehoi-lich.js'), { TRANG, G, MAYCHU } = require('../tep-live.js');
 const MK = 'mat-khau-thu-1';
 
@@ -244,4 +244,89 @@ test('chữ trên nút cũng qua bộ lọc nội dung; mã bấm lạ không l�
   assert.equal((await chu('POST', '/api/admin/qct', { ...x, nut: 'Vào xem' })).st, 200);
   t.mock.method(console, 'error', () => {});
   for (const khoa of [{ toString: 1, valueOf: 1 }, ['noel'], null]) assert.equal((await khach()('POST', '/api/lh/bam', { khoa })).st, 200, JSON.stringify(khoa));
+});
+
+test('sao lưu DEV chép kèm le-tep/; khôi phục theo HUONG-DAN thì hình, video còn đủ; tệp hết bản nào cần mới bỏ', async t => {
+  const { app, quan } = await mo(t, taoDev), chu = await quan('chu', 'chu'), tai = gui(chu, 'qct/tep'), dir = path.dirname(thuMuc(app));
+  assert.deepEqual(await saoLuuTep(dir), { chep: 0, xoa: 0 });
+  const video = (await tai(mp4(10))).j.ma, b = fs.readFileSync(path.join(thuMuc(app), video));
+  const ban = path.join(dir, 'sao-luu', 'tu-dong-2026-01-01T00-00-00-000Z.db'), dich = path.join(dir, 'sao-luu', 'le-tep');
+  fs.mkdirSync(path.join(dir, 'sao-luu'), { recursive: true }); app.q('VACUUM INTO ?').run(ban);
+  assert.deepEqual(await saoLuuTep(dir), { chep: 1, xoa: 0 });
+  assert.ok(fs.readFileSync(path.join(dich, video)).equals(b));
+  assert.deepEqual(await saoLuuTep(dir), { chep: 0, xoa: 0 });
+  app.q('UPDATE le_tep SET at = 0').run();
+  assert.equal((await chu('POST', '/api/admin/qct/don', {})).j.so, 1);
+  assert.deepEqual(await saoLuuTep(dir), { chep: 0, xoa: 0 }); // ban cu con tro toi
+  // khoi phuc: ban .db + sao-luu/le-tep vao thu muc moi
+  const moi = fs.mkdtempSync(path.join(os.tmpdir(), 'le-kp-'));
+  fs.copyFileSync(ban, path.join(moi, 'omegavi.db')); fs.cpSync(dich, path.join(moi, 'le-tep'), { recursive: true });
+  const kp = taoDev({ dir: moi }); t.after(async () => { await kp.close(); fs.rmSync(moi, { recursive: true, force: true }); });
+  await new Promise(r => kp.server.listen(0, '127.0.0.1', r));
+  const r = await fetch(`http://127.0.0.1:${kp.server.address().port}/api/le/tep?ma=${video}`);
+  assert.equal(r.status, 200); assert.ok(Buffer.from(await r.arrayBuffer()).equals(b));
+  fs.writeFileSync(path.join(dir, 'sao-luu', 'hong.db'), 'khong phai co so du lieu');
+  fs.rmSync(ban);
+  assert.deepEqual(await saoLuuTep(dir), { chep: 0, xoa: 0 }); // con ban khong doc duoc: giu het
+  fs.rmSync(path.join(dir, 'sao-luu', 'hong.db')); app.q('VACUUM INTO ?').run(ban);
+  assert.deepEqual(await saoLuuTep(dir), { chep: 0, xoa: 1 });
+  // noi sau lan sao luu co so du lieu: giu p.dung, loi chep tep thi bao ro
+  const p = Promise.resolve('xong'); p.dung = () => 'dung'; const q = kemTep(p, dir); assert.equal(q.dung(), 'dung'); assert.equal(await q, 'xong');
+  fs.rmSync(dich, { recursive: true }); fs.writeFileSync(dich, ''); await assert.rejects(kemTep(Promise.resolve(1), dir), /Cơ sở dữ liệu đã sao lưu/);
+});
+
+test('cột bảng sự kiện lễ, quảng cáo đổi thì dữ liệu DEV cũ tự xóa; cột không đổi thì giữ', async t => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'le-cu-')); t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  let app = taoDev({ dir });
+  app.q('DROP TABLE le_sk').run(); app.q('DROP TABLE le_qc').run();
+  app.q('CREATE TABLE le_sk(ma TEXT PRIMARY KEY, bat INTEGER NOT NULL, hinh TEXT NOT NULL)').run();
+  app.q("INSERT INTO le_sk VALUES('noel', 1, '')").run();
+  app.q('CREATE TABLE le_qc(id INTEGER PRIMARY KEY AUTOINCREMENT, ten TEXT NOT NULL)').run();
+  await app.close();
+  app = taoDev({ dir });
+  assert.equal(app.q('SELECT COUNT(*) n FROM le_sk').get().n, 0);
+  assert.ok(app.q("SELECT name FROM pragma_table_info('le_qc')").all().some(x => x.name === 'nut'));
+  app.q("INSERT INTO le_qc(ten, loi, hinh, lienket, cho, tu, den, thutu, moiNgay, bat, bia, nut) VALUES('a','b','','','ca','','',1,1,0,'','')").run();
+  await app.close();
+  app = taoDev({ dir });
+  assert.equal(app.q('SELECT COUNT(*) n FROM le_qc').get().n, 1);
+  await app.close();
+});
+
+test('sự kiện lễ: tên, lời, chữ nút cũng qua bộ lọc nội dung; lời mẫu của bảy sự kiện lưu được', async t => {
+  const { quan } = await mo(t, taoDev), chu = await quan('chu', 'chu'), ds = (await chu('GET', '/api/admin/lh')).j.ds;
+  const gui_ = x => ({ ma: x.ma, bat: false, ten: x.ten, loi: x.loi, tu: '', den: '', truoc: x.truoc, sau: x.sau, thutu: x.thutu, hinh: '', bia: '', lienket: '', nut: '' });
+  for (const x of ds) assert.equal((await chu('POST', '/api/admin/lh', gui_(x))).st, 200, x.ma);
+  for (const sai of [{ ten: 'Kiếm tiền thật' }, { loi: 'Chơi là kiếm tiền thật' }, { loi: 'Mời các bạn 16 tuổi' }, { nut: 'Kiếm tiền thật' }]) assert.equal((await chu('POST', '/api/admin/lh', { ...gui_(ds[0]), ...sai })).st, 400, JSON.stringify(sai));
+  assert.equal((await chu('POST', '/api/admin/lh', { ...gui_(ds[0]), nut: 'Vào xem' })).st, 200);
+});
+
+test('tệp mất khỏi đĩa thì coi như không có, dung lượng theo tệp thật; tệp không có dòng DB được dọn khi mở máy', async t => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'le-mat-')); t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const chay = async () => {
+    const app = taoDev({ dir }); await new Promise(r => app.server.listen(0, '127.0.0.1', r));
+    const g = `http://127.0.0.1:${app.server.address().port}`;
+    const l = await fetch(g + '/api/admin/login', { method: 'POST', headers: { origin: g, 'content-type': 'application/json' }, body: JSON.stringify({ name: 'chu', pass: MK }) });
+    const ck = l.headers.getSetCookie().map(x => x.split(';')[0]).filter(x => !x.endsWith('=')).join('; ');
+    const goi = async (p, b, tho) => { const r = await fetch(g + p, { method: b ? 'POST' : 'GET', headers: { cookie: ck, ...(b && { origin: g, 'content-type': tho ? 'application/octet-stream' : 'application/json' }) }, body: b && (tho ? b : JSON.stringify(b)) }); return { st: r.status, j: await r.json() }; };
+    return { app, goi };
+  };
+  let app = taoDev({ dir }); await setAdmin(app, 'chu', MK); app.q("UPDATE admins SET vai = 'chu'").run(); await app.close();
+  let m = await chay();
+  const video = (await m.goi('/api/admin/qct/tep', mp4(10), true)).j.ma, bia = (await m.goi('/api/admin/qct/tep', png(640, 240), true)).j.ma;
+  const x = { ten: 'Đêm hội', loi: 'Mời xem.', hinh: video, bia, lienket: '', nut: '', cho: 'ca', tu: '', den: '', thutu: 5, moiNgay: 1, bat: true };
+  assert.equal((await m.goi('/api/admin/qct', x)).st, 200);
+  const day = (await m.goi('/api/admin/qct')).j.kho.dung; assert.equal(day, mp4(10).length + png(640, 240).length);
+  fs.rmSync(path.join(dir, 'le-tep', video));
+  assert.equal((await m.goi('/api/admin/qct')).j.kho.dung, png(640, 240).length);
+  assert.equal((await m.goi('/api/admin/qct', x)).st, 400); // khong gan lai duoc tep da mat
+  const thay = (await m.goi('/api/lh')).j.qc[0]; assert.deepEqual([thay.hinh, thay.loai, thay.bia], ['', '', bia]);
+  assert.equal((await m.goi('/api/admin/qct/tep', mp4(10), true)).st, 200); // tai lai thi dung duoc
+  assert.equal((await m.goi('/api/lh')).j.qc[0].hinh, video);
+  await m.app.close();
+  const mo_coi = 'f'.repeat(40), khac = 'ghi-chu.txt';
+  for (const f of [mo_coi, 'a.tam', khac]) fs.writeFileSync(path.join(dir, 'le-tep', f), 'x');
+  m = await chay();
+  assert.deepEqual(fs.readdirSync(path.join(dir, 'le-tep')).sort(), [video, bia, khac].sort());
+  await m.app.close();
 });
