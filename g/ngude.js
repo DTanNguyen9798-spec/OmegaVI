@@ -2796,4 +2796,9 @@ Tết Trung Thu|Mittherbstfest
 Trăng tròn đêm hội. Chúc bạn một mùa Trung Thu ấm áp.|Vollmond zum Fest. Ein warmes Mittherbstfest für dich.
 Giáng Sinh|Weihnachten
 Giáng Sinh an lành! Chúc bạn một đêm đông ấm cúng.|Frohe Weihnachten! Eine gemütliche Winternacht für dich.
+Ngày sinh|Geburtsdatum
+Chỉ dùng để xét đủ # tuổi, không lưu lại.|Dient nur zur Prüfung, ob du mindestens # Jahre alt bist; es wird nicht gespeichert.
+Nhập ngày sinh của bạn để đăng ký.|Gib zur Registrierung dein Geburtsdatum ein.
+Bạn chưa đủ # tuổi nên chưa đăng ký được.|Du bist noch keine # Jahre alt und kannst dich daher nicht registrieren.
+Trang chưa phục vụ ở nước của bạn.|Diese Seite ist in deinem Land noch nicht verfügbar.
 `);

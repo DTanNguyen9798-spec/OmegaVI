@@ -2796,4 +2796,9 @@ Tết Trung Thu|Festival do Meio Outono
 Trăng tròn đêm hội. Chúc bạn một mùa Trung Thu ấm áp.|Lua cheia de festa. Um caloroso Meio Outono para você.
 Giáng Sinh|Natal
 Giáng Sinh an lành! Chúc bạn một đêm đông ấm cúng.|Feliz Natal! Tenha uma aconchegante noite de inverno.
+Ngày sinh|Data de nascimento
+Chỉ dùng để xét đủ # tuổi, không lưu lại.|Usada apenas para verificar se você tem # anos ou mais; não é salva.
+Nhập ngày sinh của bạn để đăng ký.|Informe sua data de nascimento para se cadastrar.
+Bạn chưa đủ # tuổi nên chưa đăng ký được.|Você ainda não tem # anos, por isso não pode se cadastrar.
+Trang chưa phục vụ ở nước của bạn.|Este site ainda não está disponível no seu país.
 `);

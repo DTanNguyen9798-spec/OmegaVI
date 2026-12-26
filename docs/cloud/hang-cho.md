@@ -112,7 +112,16 @@ Cần bạn biết:
 
 Đã tự chọn: mức cược chốt lúc mở ván, ô tối thiểu 10 đến 10 triệu, tối đa không quá 1 tỷ; chặn nước đọc `CF-IPCountry` và trả 451, ngưỡng 18 tuổi, không lưu ngày sinh; tự hạ cấp máy mặc định mức nhẹ nhất và chỉ khi tải cao liên tục 60 giây.
 
-Còn nhỏ, chưa làm: header nước viết thường hoặc gửi hai lần thì không chặn; bảng đo máy nghĩ nhớ cả kết quả rỗng tới khi khởi động lại; chữ mới ở ô ngày sinh chưa dịch; hộp tự đặt chip dừng ở 10 triệu; chưa thử trang quản trị mới trên trình duyệt.
+Đã làm thêm cuối ca: header nước viết thường hoặc gửi hai lần vẫn chặn; bảng đo máy nghĩ không nhớ kết quả rỗng; dịch chữ ô ngày sinh, chặn nước (máy dịch); sửa hai lỗi bố cục (ô tối đa ở trang mức cược, chip đang chọn khuất ở Baccarat 375px).
+
+Năm bước của luật:
+1. Test, nhánh dở: đã gộp `dung-hinh-local` và nhánh làm việc; cả bộ đạt.
+2. Nạp việc: làm mức cược trong quản trị, chặn nước, ngày sinh theo việc chủ dự án giao 26/12; sự kiện lễ do phiên khác làm.
+3. Giao diện: soi Casino Live ba cỡ màn, đồ họa và 45 trò, trang quản trị mới.
+4. Review bởi agent khác người viết: mức cược, máy nghĩ, đồ họa, chặn nước; không còn lỗi nặng.
+5. Thêm test cho khóa chip, mức cược, chặn nước, máy nghĩ.
+
+Còn lại: chờ bạn (tiền thật, nhà cung cấp SMS, điện thoại thật, diễn tập dữ liệu thật); hộp tự đặt chip dừng ở 10 triệu; phần sự kiện lễ của phiên khác ca này chưa review lại.
 
 ## Sẵn sàng (làm từ trên xuống)
 **Ca `ca-2612-0115` (rạng sáng 26/12), đã push:**

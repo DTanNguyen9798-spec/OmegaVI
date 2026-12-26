@@ -132,19 +132,18 @@ function taoMayNghiQt({ store, Err, admin, bao = () => {}, nghi = null, so, gio 
   // Tong cuoc that trong so: nguoi that (khong tinh tai khoan may), khong tinh van ep, sap san
   // Quet ca so la viec dong bo tren luong chinh: chi muc phu (tao luc dung lan dau) va nho dem vai phut
   const NHO = 3e5, nhoCuoc = new Map(), LOC = `kb IS NULL AND tro IN ('tienlen', 'demla', 'samloc')`;
-  let chiMuc = false;
   function cuoc(ngay) {
     const h = nhoCuoc.get(ngay);
     if (h && gio() - h.luc < NHO) return h.kq;
-    if (!chiMuc) { db.exec(`CREATE INDEX IF NOT EXISTS choi_van_mn ON choi_van(luc, tro, pid, dat, tra, kb) WHERE ${LOC}`); chiMuc = true; }
+    db.exec(`CREATE INDEX IF NOT EXISTS choi_van_mn ON choi_van(luc, tro, pid, dat, tra, kb) WHERE ${LOC}`);
     // Cong theo tro va nguoi ngay tren chi muc, roi moi tra bang players mot lan cho moi nguoi
     const l = q(`SELECT v.tro, TOTAL(v.dat) dat, TOTAL(v.tra) tra, TOTAL(v.van) van FROM (SELECT tro, pid, SUM(dat) dat, SUM(tra) tra, SUM(dat > 0) van FROM choi_van INDEXED BY choi_van_mn WHERE ${LOC} AND luc > ? GROUP BY tro, pid) v JOIN players p ON p.id = v.pid WHERE p.loai = 'nguoi' GROUP BY v.tro`).all(gio() - ngay * 864e5);
     const kq = Object.fromEntries(TRO.map(t => { const x = l.find(r => r.tro === t); return [t, { dat: x?.dat ?? 0, tra: x?.tra ?? 0, van: x?.van ?? 0 }]; }));
     nhoCuoc.set(ngay, { luc: gio(), kq });
     return kq;
   }
-  let doSo; // tep so do chi doc mot lan
-  const bangDo = () => doSo === undefined ? (doSo = docDo()) : doSo;
+  let doSo; // tep so do doc duoc roi thi giu; chua co hay hong thi lan sau doc lai
+  const bangDo = () => doSo ??= docDo();
   // Phan trang tu lam moi moi 5 giay: chi tai that, khong dung toi so
   const nong = () => {
     const conf = cfg(), t = nghi?.tinhTrang(), s5 = so.tom(3e5), luong = t?.toiDa ?? 1;

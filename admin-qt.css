@@ -34,6 +34,7 @@ summary{cursor:pointer;min-height:40px;padding:6px 0;font-weight:700;font-size:1
 dialog.rong{width:min(96vw,860px)}
 .muc{display:flex;gap:6px;align-items:center}
 .muc input{width:122px!important;text-align:right}
+.muc input[data-mb]{width:150px!important} /* muc ban Live toi 10 chu so */
 .xem{margin-top:6px;font-size:14px;color:var(--soft)}
 .xem b{color:#fff}
 tr.doi td:first-child{box-shadow:inset 4px 0 var(--gold)}

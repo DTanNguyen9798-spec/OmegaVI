@@ -2796,4 +2796,9 @@ Tết Trung Thu|中秋節
 Trăng tròn đêm hội. Chúc bạn một mùa Trung Thu ấm áp.|祭りの夜の満月。温かい中秋をお過ごしください。
 Giáng Sinh|クリスマス
 Giáng Sinh an lành! Chúc bạn một đêm đông ấm cúng.|メリークリスマス！心温まる冬の夜を。
+Ngày sinh|生年月日
+Chỉ dùng để xét đủ # tuổi, không lưu lại.|#歳以上かどうかの確認にのみ使い、保存しません。
+Nhập ngày sinh của bạn để đăng ký.|登録するには生年月日を入力してください。
+Bạn chưa đủ # tuổi nên chưa đăng ký được.|#歳未満のため、登録できません。
+Trang chưa phục vụ ở nước của bạn.|このサイトはお住まいの国ではまだご利用いただけません。
 `);

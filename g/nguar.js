@@ -2796,4 +2796,9 @@ Tết Trung Thu|عيد منتصف الخريف
 Trăng tròn đêm hội. Chúc bạn một mùa Trung Thu ấm áp.|بدر ليلة العيد. نتمنى لك موسم خريف دافئًا.
 Giáng Sinh|عيد الميلاد
 Giáng Sinh an lành! Chúc bạn một đêm đông ấm cúng.|ميلاد مجيد! نتمنى لك ليلة شتاء دافئة.
+Ngày sinh|تاريخ الميلاد
+Chỉ dùng để xét đủ # tuổi, không lưu lại.|يُستخدم فقط للتحقق من أن عمرك # سنة أو أكثر، ولا يتم حفظه.
+Nhập ngày sinh của bạn để đăng ký.|أدخل تاريخ ميلادك للتسجيل.
+Bạn chưa đủ # tuổi nên chưa đăng ký được.|لم تبلغ # سنة بعد، لذا لا يمكنك التسجيل.
+Trang chưa phục vụ ở nước của bạn.|هذا الموقع غير متاح في بلدك حتى الآن.
 `);

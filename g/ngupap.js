@@ -2796,4 +2796,9 @@ Tết Trung Thu|Fiesta di Mitar Otoño
 Trăng tròn đêm hội. Chúc bạn một mùa Trung Thu ấm áp.|Luna yen den anochi di fiesta. Un Mitar Otoño kayente pa bo.
 Giáng Sinh|Pasku
 Giáng Sinh an lành! Chúc bạn một đêm đông ấm cúng.|Bon Pasku! Pasa un anochi di invierno agradabel.
+Ngày sinh|Fecha di nasementu
+Chỉ dùng để xét đủ # tuổi, không lưu lại.|Ta usá solamente pa kontrolá ku bo tin # aña òf mas; no ta warda.
+Nhập ngày sinh của bạn để đăng ký.|Yena bo fecha di nasementu pa registrá.
+Bạn chưa đủ # tuổi nên chưa đăng ký được.|Bo no tin # aña ainda, pues bo no por registrá.
+Trang chưa phục vụ ở nước của bạn.|E sitio aki no ta disponibel ainda den bo pais.
 `);

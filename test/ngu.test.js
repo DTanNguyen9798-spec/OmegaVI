@@ -47,6 +47,12 @@ test('nạp bảng rồi dịch được câu ghép, giữ đúng số', () => {
     assert.doesNotMatch(c.enDich('Hai Thành đánh 9♠'), /đánh|[#@]/, m);
   }
 });
+test('ô ngày sinh, câu chặn nước hay tuổi, mức tối đa bàn Live đều có bản dịch', () => {
+  const c = nap('vi');
+  vm.runInContext(doc('vanhanh-dich.js'), c);
+  for (const s of ['Ngày sinh', 'Chỉ dùng để xét đủ 18 tuổi, không lưu lại.', 'Nhập ngày sinh của bạn để đăng ký.', 'Bạn chưa đủ 18 tuổi nên chưa đăng ký được.', 'Trang chưa phục vụ ở nước của bạn.', 'Mỗi ván đặt tối đa 1.000 chip.'])
+    assert.doesNotMatch(c.enDich(s), /[ăâđêôơưạ-ỹ]/i, s);
+});
 test('LIVE phục vụ và đóng gói đủ tệp ngôn ngữ', () => {
   const { G } = require('../tep-live.js');
   for (const m of ma) assert.ok(G.includes(`ngu${m}.js`), m);

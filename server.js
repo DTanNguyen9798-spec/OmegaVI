@@ -733,7 +733,9 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
     if (!hostOk(req.headers.host)) throw new Err(421, 'Sai tên máy chủ');
     const [p, qs = ''] = req.url.split('?', 2);
     // Nuoc cua khach: chi tin header do proxy cung may dat, va chi khi bat PROXY. DEV: chan theo nuoc (vungtuoi.js); LIVE khong phan nao chan
-    const nuoc = proxy && PT.tuMayNay(req.socket.remoteAddress) && /^[A-Z]{2}$/.test(req.headers['cf-ipcountry']) && req.headers['cf-ipcountry'] !== 'XX' ? req.headers['cf-ipcountry'] : null;
+    // Gui hai lan thi Node noi bang dau phay: lay muc cuoi (do proxy ghi), viet hoa roi moi xet
+    const cf = String(req.headers['cf-ipcountry'] ?? '').split(',').pop().trim().toUpperCase();
+    const nuoc = proxy && PT.tuMayNay(req.socket.remoteAddress) && /^[A-Z]{2}$/.test(cf) && cf !== 'XX' ? cf : null;
     for (const x of them) { const chan = x.chanNuoc?.(p, nuoc); if (chan) throw new Err(451, chan); }
     if (!p.startsWith('/api/')) {
       const f = tepCua(p);

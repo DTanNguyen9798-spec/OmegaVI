@@ -707,6 +707,11 @@ Tết Trung Thu|Mid-Autumn Festival
 Trăng tròn đêm hội. Chúc bạn một mùa Trung Thu ấm áp.|A full moon for the festival. Wishing you a warm Mid-Autumn.
 Giáng Sinh|Christmas
 Giáng Sinh an lành! Chúc bạn một đêm đông ấm cúng.|Merry Christmas! Wishing you a cosy winter night.
+Ngày sinh|Date of birth
+Chỉ dùng để xét đủ # tuổi, không lưu lại.|Only used to check that you are # or older; it is not saved.
+Nhập ngày sinh của bạn để đăng ký.|Enter your date of birth to sign up.
+Bạn chưa đủ # tuổi nên chưa đăng ký được.|You are not yet #, so you cannot sign up.
+Trang chưa phục vụ ở nước của bạn.|This site is not yet available in your country.
 `;
 for (const l of VH_TU.trim().split('\n')) { const i = l.indexOf('|'); if (!enMap.has(l.slice(0, i))) enMap.set(l.slice(0, i), l.slice(i + 1)); } // tep g/ngu<ma>.js co the da nap truoc
 // g/en.js da dich trang truoc khi co cac dong tren: quet lai chu co san (tieng Anh; ngon ngu khac quet sau khi nap xong tep)

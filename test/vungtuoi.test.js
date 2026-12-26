@@ -44,7 +44,8 @@ test('chặn nước: chặn người chơi, không bao giờ chặn quản tr�
   for (const p of ['/admin.html', '/admin.js', '/qt-vungtuoi.html', '/qt-vungtuoi.js', '/riengtu.html', '/api/state', '/api/admin/me', '/api/admin/overview']) assert.equal((await chu('GET', p)).st, 200, p);
   await m.quan('quanly', 'VN'); // dang nhap quan tri tu nuoc bi chan van duoc
   assert.equal((await chu('GET', '/api/admin/vungtuoi')).j.nuocCuaBan, 'VN');
-  for (const n of ['US', 'XX', 'vn', undefined]) assert.equal((await m.khach(n)('GET', '/')).st, 200, String(n));
+  for (const n of ['vn', 'US, VN', 'us, vn']) assert.equal((await m.khach(n)('GET', '/')).st, 451, n);
+  for (const n of ['US', 'XX', 'xx', 'VN, US', 'VN,', 'VNM', undefined]) assert.equal((await m.khach(n)('GET', '/')).st, 200, String(n));
   assert.equal((await luu(chu, { ver: 1, nuoc: [] })).st, 200);
   assert.equal((await k('GET', '/')).st, 200);
 });

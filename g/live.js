@@ -241,6 +241,15 @@
       else if (tu && n && !hop(n)) { x.dataset.lvchip = 0; x.textContent = 'Khác'; }
       x.setAttribute('aria-pressed', String(tu ? !san : n === chipL));
     });
+    loChip();
+  }
+  // Dien thoai hep: hang chip cuon ngang, chip dang chon co the nam ngoai khung (ban muc cao). Chi cuon khi chip chon doi, khong giat tay nguoi dang cuon
+  function loChip() {
+    const h = el('.lv-chip'), x = el('.lv-chip [aria-pressed=true]'); if (!h?.getBoundingClientRect || !x?.getBoundingClientRect || S.chipLo === chipL) return;
+    const a = x.getBoundingClientRect(), k = h.getBoundingClientRect(); if (!a.width) return;
+    S.chipLo = chipL;
+    const lech = a.right > k.right ? a.right - k.right + 8 : a.left < k.left ? a.left - k.left - 8 : 0;
+    if (lech) h.scrollLeft += lech;
   }
   // Them "them" chip vao cuoc dang dat thi co qua muc toi da moi van khong
   const quaMuc = them => tongO(dangDat()) + them > S.muc[1] && `Mỗi ván đặt tối đa ${fmt(S.muc[1])} chip.`;

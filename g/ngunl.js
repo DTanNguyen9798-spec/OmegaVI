@@ -2796,4 +2796,9 @@ Tết Trung Thu|Midherfstfestival
 Trăng tròn đêm hội. Chúc bạn một mùa Trung Thu ấm áp.|Volle maan op de feestavond. Een warm Midherfstfeest gewenst.
 Giáng Sinh|Kerstmis
 Giáng Sinh an lành! Chúc bạn một đêm đông ấm cúng.|Vrolijk kerstfeest! Een knusse winteravond gewenst.
+Ngày sinh|Geboortedatum
+Chỉ dùng để xét đủ # tuổi, không lưu lại.|Wordt alleen gebruikt om te controleren of je # jaar of ouder bent; het wordt niet bewaard.
+Nhập ngày sinh của bạn để đăng ký.|Vul je geboortedatum in om je te registreren.
+Bạn chưa đủ # tuổi nên chưa đăng ký được.|Je bent nog geen # jaar en kunt je daarom niet registreren.
+Trang chưa phục vụ ở nước của bạn.|Deze site is nog niet beschikbaar in jouw land.
 `);

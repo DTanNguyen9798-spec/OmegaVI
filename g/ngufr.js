@@ -2796,4 +2796,9 @@ Tết Trung Thu|Fête de la Mi-Automne
 Trăng tròn đêm hội. Chúc bạn một mùa Trung Thu ấm áp.|Pleine lune de fête. Une chaleureuse Mi-Automne à vous.
 Giáng Sinh|Noël
 Giáng Sinh an lành! Chúc bạn một đêm đông ấm cúng.|Joyeux Noël ! Passez une douce nuit d’hiver.
+Ngày sinh|Date de naissance
+Chỉ dùng để xét đủ # tuổi, không lưu lại.|Sert uniquement à vérifier que vous avez # ans ou plus ; elle n’est pas conservée.
+Nhập ngày sinh của bạn để đăng ký.|Saisissez votre date de naissance pour vous inscrire.
+Bạn chưa đủ # tuổi nên chưa đăng ký được.|Vous n’avez pas encore # ans et ne pouvez donc pas vous inscrire.
+Trang chưa phục vụ ở nước của bạn.|Ce site n’est pas encore disponible dans votre pays.
 `);

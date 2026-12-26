@@ -123,6 +123,17 @@ test('trang quản trị: đường 5 giây không đụng sổ; cược nhớ �
   assert.match(ke, /COVERING INDEX choi_van_mn/);
 });
 
+test('chưa đọc được tệp số đo thì không nhớ; mất chỉ mục phủ thì tạo lại', t => {
+  const a = gia(), doc = fs.readFileSync;
+  let co = false;
+  t.mock.method(fs, 'readFileSync', (f, ...r) => { if (!String(f).endsWith('maynghi-so.json')) return doc.call(fs, f, ...r); if (!co) throw new Error('chưa có'); return '{"cpu":null}'; });
+  assert.equal(a.get().do, null);
+  co = true; assert.deepEqual(a.get().do, { cpu: null });
+  a.db.exec('DROP INDEX choi_van_mn'); a.dong.t += 6 * 6e4;
+  assert.doesNotThrow(() => a.get());
+  assert.equal(a.db.prepare("SELECT COUNT(*) n FROM sqlite_master WHERE name = 'choi_van_mn'").get().n, 1);
+});
+
 test('trang tự làm mới ngừng khi tab ẩn hoặc hết phiên', async () => {
   const hen = [], nghe = {}, goi = [], gate = [];
   let tra = 200;

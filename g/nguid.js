@@ -2796,4 +2796,9 @@ Tết Trung Thu|Festival Pertengahan Musim Gugur
 Trăng tròn đêm hội. Chúc bạn một mùa Trung Thu ấm áp.|Bulan purnama di malam pesta. Semoga festival Anda hangat.
 Giáng Sinh|Natal
 Giáng Sinh an lành! Chúc bạn một đêm đông ấm cúng.|Selamat Natal! Semoga malam musim dingin Anda hangat.
+Ngày sinh|Tanggal lahir
+Chỉ dùng để xét đủ # tuổi, không lưu lại.|Hanya dipakai untuk memastikan usiamu # tahun atau lebih; tidak disimpan.
+Nhập ngày sinh của bạn để đăng ký.|Masukkan tanggal lahirmu untuk mendaftar.
+Bạn chưa đủ # tuổi nên chưa đăng ký được.|Usiamu belum # tahun, jadi belum bisa mendaftar.
+Trang chưa phục vụ ở nước của bạn.|Situs ini belum tersedia di negaramu.
 `);

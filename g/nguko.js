@@ -2796,4 +2796,9 @@ Tết Trung Thu|추석
 Trăng tròn đêm hội. Chúc bạn một mùa Trung Thu ấm áp.|보름달이 뜨는 명절 밤. 따뜻한 추석 보내세요.
 Giáng Sinh|크리스마스
 Giáng Sinh an lành! Chúc bạn một đêm đông ấm cúng.|메리 크리스마스! 포근한 겨울밤 되세요.
+Ngày sinh|생년월일
+Chỉ dùng để xét đủ # tuổi, không lưu lại.|만 #세 이상인지 확인하는 데만 사용하며 저장하지 않습니다.
+Nhập ngày sinh của bạn để đăng ký.|가입하려면 생년월일을 입력하세요.
+Bạn chưa đủ # tuổi nên chưa đăng ký được.|만 #세 미만이므로 가입할 수 없습니다.
+Trang chưa phục vụ ở nước của bạn.|이 사이트는 아직 거주 국가에서 이용할 수 없습니다.
 `);
