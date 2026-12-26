@@ -88,6 +88,14 @@ Chờ chủ dự án: nhà cung cấp SMS (tốn tiền, cần tài khoản dị
 - Bước 5 (test thiếu): đã thêm test máy chủ (`muc cuoc tung ban`) và test giao diện khớp máy chủ; chưa test khóa chip ở giao diện.
 - Dừng vì hết lượt chạy của ca này, không vì bị chặn. Ca sau làm tiếp: review mức cược, ô quản trị, hộp chip nhập tay.
 
+## Ca `ca-2612-0615` (26/12, từ 06:15 UTC): ghi trước khi dừng
+- Bước 1 (test): `node --test` 1.535/1.535 đạt trên nhánh có 26c3100.
+- Bước 2 (nạp việc): làm hộp "Tự đặt số chip" Casino Live nhận mức tối thiểu của bàn (26c3100). Chưa làm: ô chỉnh mức từng bàn trong quản trị; test giao diện khóa chip.
+- Bước 3 (giao diện): chưa soi ảnh ở 3 cỡ màn (thay đổi chỉ là thông báo lỗi và số mặc định trong hộp).
+- Bước 4 (review độc lập): CHƯA. Thay đổi chỉ ở giao diện, máy chủ vẫn chặn mức (`MUC_BAN`); cần agent khác review trước khi gộp vào `main`.
+- Bước 5 (test thiếu): thêm `test/live-hopcuoc.test.js` (kiểm mã nguồn, không chạy trình duyệt).
+- Dừng vì hết lượt chạy của ca này, không vì bị chặn. Ca sau: ô quản trị chỉnh mức từng bàn, test khóa chip ở giao diện, review 26c3100.
+
 ## Sẵn sàng (làm từ trên xuống)
 **Ca `ca-2612-0115` (rạng sáng 26/12), đã push:**
 - Ô Keno, lá Phỏm và Mậu Binh, ô Leo Tháp chạm được từ 40px. Mậu Binh vào "Bàn bài" DEV. 132 chuỗi dịch còn thiếu (máy dịch). Chữ tràn ở máy tính, điện thoại ngang.
