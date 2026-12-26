@@ -2754,4 +2754,27 @@ Số chip còn lại ít hơn khoản nạp nên khoản này không nhận khuy
 Đang có khuyến mãi nạp: mỗi ván đặt nhiều nhất # chip.|มีโปรโมชันฝากอยู่: เดิมพันสูงสุด # ชิปต่อรอบ
 Đang có khuyến mãi nạp chưa xong: lúc này rút được nhiều nhất # chip.|โปรโมชันฝากยังไม่ครบ: ตอนนี้ถอนได้สูงสุด # ชิป
 Phần còn lại rút được khi xong hết điều kiện.|ส่วนที่เหลือถอนได้เมื่อครบทุกเงื่อนไข
+Máy này đã đủ # người nhận khuyến mãi.|เครื่องนี้มีผู้รับโปรโมชันครบ # คนแล้ว
+Khuyến mãi này đã được nhận trên máy này hoặc bằng số này.|โปรโมชันนี้ถูกรับไปแล้วบนเครื่องนี้หรือด้วยหมายเลขนี้
+Đã xin gửi mã quá nhiều lần.|ขอรหัสบ่อยเกินไป
+Đã thử quá nhiều số điện thoại.|ลองหมายเลขโทรศัพท์มากเกินไป
+Thử lại sẽ bị cảnh cáo, lần # khóa tài khoản.|ลองอีกจะถูกเตือน และการเตือนครั้งที่ # จะล็อกบัญชี
+Cảnh cáo lần # trên #.|คำเตือนครั้งที่ # จาก #
+Tài khoản bị khóa vì lạm dụng khuyến mãi.|บัญชีถูกล็อกเพราะใช้โปรโมชันในทางที่ผิด
+Thưởng đã bị bỏ vì bào khuyến mãi.|โบนัสถูกยกเลิกเพราะใช้โปรโมชันในทางที่ผิด
+Lần # khóa tài khoản.|การเตือนครั้งที่ # จะล็อกบัญชี
+Khuyến mãi chưa mở vì chưa có dịch vụ gửi mã xác minh.|โปรโมชันยังไม่เปิดเพราะยังไม่มีบริการส่งรหัสยืนยัน
+Cần xác minh số điện thoại trước khi nhận khuyến mãi.|ต้องยืนยันหมายเลขโทรศัพท์ก่อนรับโปรโมชัน
+Đợi # giây rồi xin mã khác.|รอ # วินาทีแล้วค่อยขอรหัสใหม่
+Số này đã nhận quá nhiều mã hôm nay.|หมายเลขนี้ได้รับรหัสมากเกินไปแล้ววันนี้
+Thử lại ngày mai.|ลองใหม่พรุ่งนี้
+Chưa gửi được mã.|ส่งรหัสไม่สำเร็จ
+Mã không đúng hoặc đã hết hạn.|รหัสไม่ถูกต้องหรือหมดอายุแล้ว
+Số này đang dùng cho tài khoản khác.|หมายเลขนี้ถูกใช้กับบัญชีอื่นอยู่
+Gửi mã|ส่งรหัส
+Mã xác minh|รหัสยืนยัน
+Xác minh|ยืนยัน
+Đã gửi mã.|ส่งรหัสแล้ว
+Mã giả lập, không gửi tin nhắn nào|รหัสจำลอง ไม่มีการส่งข้อความ
+Đã xác minh số điện thoại.|ยืนยันหมายเลขโทรศัพท์แล้ว
 `);

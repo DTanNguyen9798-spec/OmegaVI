@@ -41,7 +41,7 @@ test('LIVE: không bảng, không đường, gói không chứa mã này', async
   const m = await mo(t, { tao: create });
   assert.equal(m.q("SELECT COUNT(*) n FROM sqlite_master WHERE name LIKE 'nr!_%' ESCAPE '!'").get().n, 0); assert.deepEqual(Object.keys(m.app.routes).filter(k => /nr\//.test(k)), []);
   const ra = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'kn-goi-')), 'goi'); t.after(() => fs.rmSync(path.dirname(ra), { recursive: true, force: true })); dongGoi(ra);
-  for (const f of fs.readdirSync(ra, { recursive: true }).map(String)) { assert.doesNotMatch(f, /khuyennap|doicua|dkcuoc/); if (/\.(js|html)$/.test(f)) assert.doesNotMatch(fs.readFileSync(path.join(ra, f), 'utf8'), /khuyennap|doicua|nr_km|kmnap|kmChan/, f); }
+  for (const f of fs.readdirSync(ra, { recursive: true }).map(String)) { assert.doesNotMatch(f, /khuyennap|xacminhkm|guima|doicua|dkcuoc/); if (/\.(js|html)$/.test(f)) assert.doesNotMatch(fs.readFileSync(path.join(ra, f), 'utf8'), /khuyennap|xacminhkm|guima|XAC_MINH_SDT|doicua|nr_km|kmnap|kmChan/, f); }
 });
 
 test('rủi ro thật của một ván nhiều cửa', () => {
@@ -137,9 +137,9 @@ test('lệnh rút của người đang nghi không duyệt được, kể cả k
   const v = (await a.xem()).nghi[0]; assert.equal(v.tt, 'cho'); assert.equal(v.tv.find(p => p.pid === x.id).rut, 20000); const l = m.q('SELECT id FROM nr_rut').get().id; assert.equal((await a.lam('rut', { id: l, duyet: true })).status, 409); assert.equal((await a.lam('kmnghi', { id: v.id, dung: false })).status, 200); assert.equal((await a.lam('rut', { id: l, duyet: true })).status, 200);
 });
 
-test('cùng thiết bị nhận cùng khuyến mãi: vào hàng nghi ngay; chuyển chip giữa tài khoản không lọt phần còn điều kiện', async t => {
+test('cùng thiết bị: hai người đầu nhận được, không bị nghi; chuyển chip giữa tài khoản không lọt phần còn điều kiện', async t => {
   const m = await mo(t), a = await m.quan(), id = await a.ct(), x = await m.nguoi('may_mot'), y = await m.nguoi('may_hai'); for (const p of [x, y]) { m.q("DELETE FROM dtk_dau WHERE pid = ?").run(p.id); m.q("INSERT INTO dtk_dau VALUES(?, 't', 'dau-chung', ?)").run(p.id, new Date().toLocaleDateString('sv')); }
-  await x.nhan(await a.nap(x, 100000), [id]); assert.equal(m.q('SELECT COUNT(*) n FROM nr_km_nghi').get().n, 0); assert.equal((await y.nhan(await a.nap(y, 100000), [id])).status, 200); assert.equal((await a.xem()).nghi[0].kieu, 'may');
+  await x.nhan(await a.nap(x, 100000), [id]); assert.equal(m.q('SELECT COUNT(*) n FROM nr_km_nghi').get().n, 0); assert.equal((await y.nhan(await a.nap(y, 100000), [id])).status, 200); assert.equal((await a.xem()).nghi.length, 0);
   const g = so => a.post('admin/qt/chuyen', { tu: x.id, den: y.id, dv: 'chip', so, reason: 'thử nghiệm', key: khoa() }); let r = await g(50000); assert.equal(r.status, 400, JSON.stringify(r.j)); assert.match(r.j.error, /chỉ chuyển được 0 chip/); assert.equal(x.chip(), 100000); await a.nap(x, 30000); assert.equal((await g(20000)).status, 200); assert.equal((await x.km()).duoc, 10000);
 });
 

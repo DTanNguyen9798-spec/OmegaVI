@@ -3,7 +3,7 @@ const test = require('node:test'), assert = require('node:assert'), fs = require
 const { create, setAdmin, blank } = require('../server.js'), { taoDev } = require('../dev.js'), { dongGoi } = require('../dong-goi.js'), NR = require('../naprut.js');
 const ROOT = path.join(__dirname, '..'), MK = 'mat-khau-thu-1', khoa = () => crypto.randomUUID(), doc = f => fs.readFileSync(path.join(ROOT, f), 'utf8').replace(/\r/g, '');
 const TEP = ['naprut.html', 'naprut-web.js', 'naprut.css', 'qt-naprut.html', 'qt-naprut.js', 'nganhang.html', 'nganhang-web.js', 'nganhang.webmanifest', 'nganhang.svg', 'banvip.html', 'banvip-web.js', 'banvip-ten.js'];
-const DUONG = ['POST nr/km/nhan', 'GET admin/nr/km', ...['km', 'kmcau', 'kmnghi'].map(x => 'POST admin/nr/' + x), 'GET nr', 'GET nr/vip', 'GET nr/nganhang', 'POST nr/chuyen', 'POST nr/the', 'POST nr/rut', 'POST nr/rut/huy', 'GET admin/nr', ...['gan', 'cong', 'tuchoi', 'rut', 'tk', 'vip', 'cau', 'the', 'dkc'].map(x => 'POST admin/nr/' + x)];
+const DUONG = ['POST nr/km/nhan', 'POST nr/km/ma', 'POST nr/km/xacnhan', 'GET admin/nr/km', ...['km', 'kmcau', 'kmnghi', 'kmgo'].map(x => 'POST admin/nr/' + x), 'GET nr', 'GET nr/vip', 'GET nr/nganhang', 'POST nr/chuyen', 'POST nr/the', 'POST nr/rut', 'POST nr/rut/huy', 'GET admin/nr', ...['gan', 'cong', 'tuchoi', 'rut', 'tk', 'vip', 'cau', 'the', 'dkc'].map(x => 'POST admin/nr/' + x)];
 
 async function mo(t, dev = true, them = {}) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'nr-')), app = (dev ? taoDev : create)({ dir, limits: { register: 1e5 }, ...them });

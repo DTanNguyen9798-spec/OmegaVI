@@ -32,11 +32,20 @@ function canXem(ds, nap) {
   return ds.reduce((s, x) => s + (don.includes(x) ? x.thuong * x.tile : (x.thuong + (x.tinh === 'ca' ? nap : 0)) * x.tile), nap * chung);
 }
 const tenKm = x => `<b data-goc>${esc(x.ten)}</b>${D.km.congDon && x.don ? ' <span class="tt cong">Được cộng dồn</span>' : ''}`;
+// Xac minh so dien thoai (xacminhkm.js): chi hien cho nguoi dang co khoan nap nhan duoc khuyen mai, khi may chu bat co
+let xmSo = '', xmMa = null; // so dang go; xmMa: null chua gui, '' da gui, chuoi la ma cua ban gia lap
+function khungXm(k) {
+  const x = k.xm, nhac = x.nhac.map(t => `<p class="canh">${esc(t)}</p>`).join(''); if (!x.can || x.duoi || !k.cho.length) return nhac && `<div class="card">${nhac}</div>`;
+  if (!x.san) return `<div class="card">${nhac}<p class="canh">Khuyến mãi chưa mở vì chưa có dịch vụ gửi mã xác minh.</p></div>`;
+  return `<div class="card">${nhac}<p>Cần xác minh số điện thoại trước khi nhận khuyến mãi.</p><form id="xmSo" class="hang"><label>Số điện thoại<input id="xmO" name="so" type="tel" required maxlength="20" autocomplete="tel" value="${esc(xmSo)}"></label><button class="main">Gửi mã</button></form>
+    ${xmMa === null ? '' : `${xmMa ? `<p class="mo"><span>Mã giả lập, không gửi tin nhắn nào</span>: <b data-goc>${esc(xmMa)}</b></p>` : ''}<form id="xmMa" class="hang"><label>Mã xác minh<input id="xmO2" name="ma" required inputmode="numeric" maxlength="6" autocomplete="one-time-code"></label><button class="main">Xác minh</button></form>`}</div>`;
+}
+const chanXm = k => k.xm.can && !k.xm.duoi;
 function khungKmNap() {
   const k = D.km; if (!k) return '';
-  return k.cho.map(n => { const bo = boChon.get(n.gd) ?? new Set(), chon = n.ds.filter(x => !bo.has(x.id)); return `<form class="card kmNhan" data-kmnhan="${n.gd}"><h2>Khoản nạp ${fmt(n.chip)} chip nhận được khuyến mãi</h2>${n.vuong ? `<p class="canh">${esc(n.vuong)}</p>` : ''}
+  return khungXm(k) + k.cho.map(n => { const bo = boChon.get(n.gd) ?? new Set(), chon = n.ds.filter(x => !bo.has(x.id)); return `<form class="card kmNhan" data-kmnhan="${n.gd}"><h2>Khoản nạp ${fmt(n.chip)} chip nhận được khuyến mãi</h2>${n.vuong ? `<p class="canh">${esc(n.vuong)}</p>` : ''}
       ${n.ds.map(x => `<label class="kmChon"><input type="checkbox" value="${x.id}" ${bo.has(x.id) ? '' : 'checked'} ${n.vuong ? 'disabled' : ''}><span>${tenKm(x)}<br>Thưởng ${fmt(x.thuong)} chip</span></label>`).join('')}
-      <p>Tổng phải cược ${fmt(Math.ceil(+canXem(chon, n.chip).toFixed(3)))} chip</p><p class="mo">Không nhận thì khoản nạp này không có điều kiện cược.</p><div class="hang"><button class="main" ${chon.length && !n.vuong ? '' : 'disabled'}>Nhận khuyến mãi</button></div></form>`; }).join('')
+      <p>Tổng phải cược ${fmt(Math.ceil(+canXem(chon, n.chip).toFixed(3)))} chip</p><p class="mo">Không nhận thì khoản nạp này không có điều kiện cược.</p><div class="hang"><button class="main" ${chon.length && !n.vuong && !chanXm(k) ? '' : 'disabled'}>Nhận khuyến mãi</button></div></form>`; }).join('')
     + (k.ct.length ? `<div class="card"><h2>Khuyến mãi nạp</h2>${k.ct.map(x => `<div class="dong"><div>${tenKm(x)}<p>Thưởng ${x.pt}%, nhiều nhất ${fmt(x.tran)} chip</p><p class="mo">Nạp từ ${fmt(x.min)} chip</p></div>${x.den ? `<span class="mo"><span>Đến hết ngày</span> ${goc(x.den.split('-').reverse().join('/'))}</span>` : ''}</div>`).join('')}<p class="mo">Nạp xong thì chọn khuyến mãi ngay ở trang này, trong 24 giờ.</p></div>` : '');
 }
 function khungKmDo() {
@@ -47,13 +56,15 @@ function khungKmDo() {
     ${k.xong.map(x => `<div class="dong"><div><b data-goc>${esc(x.ten)}</b><p class="mo">Thưởng ${fmt(x.thuong)} chip</p></div><span class="tt ${x.tt === 'tra' ? 'cong' : 'tuchoi'}">${x.tt === 'tra' ? 'Đã trả thưởng' : 'Đã bỏ thưởng'}</span></div>`).join('')}`;
 }
 function noiKm() {
+  if ($('xmSo')) { $('xmO').oninput = () => { xmSo = $('xmO').value; }; $('xmSo').onsubmit = e => { e.preventDefault(); lam(async () => { const r = await api('nr/km/ma', { uid: D.uid, so: xmSo }); xmMa = r.xong ? null : r.maGia ?? ''; }, 'Đã gửi mã.').then(veKm); }; }
+  if ($('xmMa')) $('xmMa').onsubmit = e => { e.preventDefault(); lam(async () => { await api('nr/km/xacnhan', { uid: D.uid, ma: $('xmO2').value }); xmMa = null; xmSo = ''; }, 'Đã xác minh số điện thoại.'); };
   gan('[data-kmnhan]', f => {
     const gd = +f.dataset.kmnhan;
     f.onchange = () => { boChon.set(gd, new Set([...f.querySelectorAll('input')].filter(x => !x.checked).map(x => +x.value))); veKm(); };
     f.onsubmit = e => { e.preventDefault(); const ds = [...f.querySelectorAll('input:checked')].map(x => +x.value); lam(() => api('nr/km/nhan', { uid: D.uid, gd, ds }), 'Đã nhận khuyến mãi. Xem tiến độ ở mục Rút.'); };
   });
 }
-function veKm() { if ($('kmNap')) { const dang = document.activeElement?.closest?.('#kmNap')?.id && document.activeElement.value; $('kmNap').innerHTML = khungKmNap(); noiKm(); if (dang) $('kmNap').querySelector(`input[value="${dang}"]`)?.focus(); } if ($('kmDo')) { $('kmDo').innerHTML = khungKmDo(); $('kmDo').hidden = !$('kmDo').innerHTML; } }
+function veKm() { if ($('kmNap')) { const dang = document.activeElement?.type === 'checkbox' && document.activeElement.closest('#kmNap') && document.activeElement.value; $('kmNap').innerHTML = khungKmNap(); noiKm(); if (dang) $('kmNap').querySelector(`input[value="${dang}"]`)?.focus(); } if ($('kmDo')) { $('kmDo').innerHTML = khungKmDo(); $('kmDo').hidden = !$('kmDo').innerHTML; } }
 function khungDk() {
   const d = D.dk;
   return `${d.con ? `<p class="canh">Còn phải cược ${fmt(d.con)} chip tiền thưởng nữa mới rút được.</p><p>Đã cược ${fmt(d.da)} / ${fmt(d.can)} chip theo điều kiện thưởng</p><progress max="${d.can}" value="${d.da}"></progress><p class="mo">Mỗi ván chỉ tính phần chip thắng hoặc thua thật, tối đa bằng tiền cược. Hòa vốn thì không tính. Riêng bắn cá tính theo tiền đạn.</p>` : ''}<p class="mo">Hôm nay đã rút ${fmt(D.muc.rutDa)} / ${fmt(D.muc.rutNgay)} chip</p>${d.rutTuan ? `<p class="mo">Tuần này đã rút ${fmt(d.daTuan)} / ${fmt(d.rutTuan)} chip</p>` : ''}${d.rutThang ? `<p class="mo">Tháng này đã rút ${fmt(d.daThang)} / ${fmt(d.rutThang)} chip</p>` : ''}`;

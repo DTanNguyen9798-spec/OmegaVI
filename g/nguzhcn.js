@@ -2754,4 +2754,27 @@ Số chip còn lại ít hơn khoản nạp nên khoản này không nhận khuy
 Đang có khuyến mãi nạp: mỗi ván đặt nhiều nhất # chip.|充值优惠进行中：每局最多投注 # 筹码。
 Đang có khuyến mãi nạp chưa xong: lúc này rút được nhiều nhất # chip.|充值优惠未完成：目前最多可提现 # 筹码。
 Phần còn lại rút được khi xong hết điều kiện.|其余部分在完成全部要求后可提现。
+Máy này đã đủ # người nhận khuyến mãi.|此设备已有 # 人领取优惠。
+Khuyến mãi này đã được nhận trên máy này hoặc bằng số này.|此优惠已在此设备上或用此号码领取过。
+Đã xin gửi mã quá nhiều lần.|请求验证码次数过多。
+Đã thử quá nhiều số điện thoại.|尝试的手机号过多。
+Thử lại sẽ bị cảnh cáo, lần # khóa tài khoản.|再试将收到警告，第 # 次警告将锁定账户。
+Cảnh cáo lần # trên #.|警告：第 # 次，共 # 次。
+Tài khoản bị khóa vì lạm dụng khuyến mãi.|账户因滥用优惠已被锁定。
+Thưởng đã bị bỏ vì bào khuyến mãi.|因滥用优惠，奖励已取消。
+Lần # khóa tài khoản.|第 # 次警告将锁定账户。
+Khuyến mãi chưa mở vì chưa có dịch vụ gửi mã xác minh.|优惠尚未开放，因为还没有发送验证码的服务。
+Cần xác minh số điện thoại trước khi nhận khuyến mãi.|领取优惠前需要验证手机号。
+Đợi # giây rồi xin mã khác.|请等待 # 秒后再请求验证码。
+Số này đã nhận quá nhiều mã hôm nay.|此号码今天收到的验证码过多。
+Thử lại ngày mai.|请明天再试。
+Chưa gửi được mã.|验证码未能发送。
+Mã không đúng hoặc đã hết hạn.|验证码错误或已过期。
+Số này đang dùng cho tài khoản khác.|此号码正被另一个账户使用。
+Gửi mã|发送验证码
+Mã xác minh|验证码
+Xác minh|验证
+Đã gửi mã.|验证码已发送。
+Mã giả lập, không gửi tin nhắn nào|模拟验证码，不会发送任何短信
+Đã xác minh số điện thoại.|手机号已验证。
 `);

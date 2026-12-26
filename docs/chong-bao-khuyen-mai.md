@@ -25,12 +25,25 @@ Chỉ bản DEV, chip chơi, nạp rút giả lập. Mã: `khuyennap.js` (luật
 | Cược sẵn trong ván nhiều bước hay mẻ cá rồi mới nhận khuyến mãi | Còn ván đang dở thì chưa cho nhận |
 | Thêm ván vài chip ở bàn khác để trông như không ngồi cùng nhau | Cân theo số chip cược, không đếm đầu ván |
 | Nhiều tài khoản ôm hai bên trên bàn Live | Soi gộp nhiều ván theo cặp, nhóm và người thay nhau, số đo ở dưới |
-| Một thiết bị, nhiều tài khoản nhận cùng khuyến mãi | Vào hàng nghi ngay. Cùng mạng từ 3 tài khoản thì chỉ báo |
+| Một thiết bị, nhiều tài khoản nhận khuyến mãi | Nhiều nhất hai người một máy, người thứ ba không nhận được và bị ghi nghi vấn. Cùng mạng từ 3 tài khoản thì chỉ báo |
+| Xóa tài khoản rồi đăng ký lại cùng máy | Máy còn nhớ khuyến mãi đã nhận, không cho nhận lại |
 | Chuyển chip sang tài khoản khác | Quản trị chỉ chuyển được phần đã rút được |
 | Nhận khuyến mãi sau khi đã rút hoặc đã thua bớt tiền nạp | Không cho nhận |
 | Nạp rồi đòi hoàn | Giao dịch nạp giả lập đã cộng thì không có đường hoàn |
 
 Khi nghi: ngừng tính cược (ván vẫn giữ lại), không duyệt được lệnh rút, báo quản trị kèm bằng chứng. Bỏ nghi thì tính lại đủ. Xác nhận thì bỏ thưởng **chưa trả** của người được chọn; tiền nạp và chip trong ví giữ nguyên. Máy không tự tịch thu.
+
+## Ai được nhận (`xacminhkm.js`, `guima.js`, test `test/xacminhkm.test.js`)
+
+- **Nhớ máy.** Lúc nhận khuyến mãi và lúc xóa tài khoản, máy chủ giữ mã băm có khóa của thiết bị kèm khuyến mãi đã nhận, một năm. Không kèm tên hay mã tài khoản. Ai chưa nhận khuyến mãi nào thì xóa tài khoản là xóa hết dấu. Cookie nhận ra máy (`ov_may_dev`) nay sống một năm thay vì 30 ngày.
+- **Xác minh số điện thoại** chỉ hỏi người nhận khuyến mãi, chỉ lưu mã băm và ba số cuối. Ở DEV cờ mặc định **tắt**: bỏ qua bước này, mỗi tài khoản tính là một người. Ngoài DEV cờ luôn bật; chưa có nhà cung cấp thì không ai nhận được khuyến mãi.
+  - `DEV_XAC_MINH_SDT=1 node dev.js`: bật thử, mã hiện ngay trên trang, không gửi tin nào.
+  - Thêm `DEV_GUI_MA=chua`: thử lúc chưa có nhà cung cấp.
+  - Có nhà cung cấp thật thì thêm một mục vào `NHA` trong `guima.js` và cho `cauGui` chọn nó khi không phải DEV.
+- **Một máy hai người** (bật cờ thì là hai số), tính cả tài khoản đã xóa. Bật cờ thì cùng một số không nhận lại được, kể cả ở máy khác.
+- **Lạm dụng**: cố nhận khi máy đã đủ hai người, nhận lại khuyến mãi đã nhận, xin quá 5 mã một ngày, thử hơn 3 số trong 30 ngày (một máy là 5 số). Lần đầu nhắc và ghi nghi vấn; sau đó cảnh cáo lần 1, lần 2, lần 3 khóa. Đếm theo tài khoản và theo máy, lấy số lớn hơn. Hai lần cách nhau ít nhất 5 phút nên bấm dồn không bị khóa oan.
+- **Bào cố tình**: quản trị bấm "Xác nhận bào CỐ TÌNH" thì ngoài việc bỏ thưởng chưa trả còn đếm một lần, đủ ba lần thì khóa. Nhiều vụ mở trước lần xác nhận gần nhất là cùng một đợt, chỉ đếm một.
+- Khóa thì chip trong tài khoản giữ nguyên, nhưng người bị khóa không đăng nhập để rút được cho tới khi quản trị gỡ. Gỡ ở tab Khuyến mãi của trang quản trị Nạp, rút, có ghi nhật ký; tài khoản do quản trị khóa tay thì không tự mở.
 
 ## Máy soi thế nào
 
@@ -82,7 +95,8 @@ Tỉ lệ này tính trên người đang bị soi trong một phiên. Chơi nhi
 - Dưới 10 ván đối nhau thì chưa nghi. Trần 5% làm khuyến mãi lớn nhất cần ít nhất 20 ván; nếu nâng trần quá 10% thì có thể xong thưởng trước khi máy kịp thấy.
 - Người luôn theo cầu và người luôn bẻ cầu ngồi cùng bàn, cùng lúc, cùng mức thì nhìn dữ liệu giống hệt hai người thông đồng. Phải có người xem.
 - Ngưỡng được chỉnh trên cùng kiểu mô phỏng này nên số thật có thể kém hơn. Nên đo lại khi có người chơi thật.
-- Tự xóa tài khoản thì dấu thiết bị cũng bị xóa (quyền riêng tư), nên đăng ký lại trên cùng máy và nhận lại khuyến mãi thì máy không thấy.
+- Máy được nhận ra bằng cookie. Xóa cookie, dùng cửa sổ ẩn danh hay trình duyệt khác thì thành máy mới; chỉ xác minh số điện thoại mới chặn được. Khi cờ xác minh còn tắt thì chỗ này hở.
+- Hai người dùng chung một máy mà người thứ ba cũng là người thật thì vẫn không nhận được. Quản trị gỡ được cảnh cáo nhưng chưa có nút nới hạn hai người.
 - Chỉ soi được bàn Casino Live của trang, nơi nhiều người chung một ván. Casino ngoài không cho biết ai đặt cửa nào.
 - Hai người đặt đối nhau ở hai bàn khác nhau thì kết quả độc lập, không bù rủi ro được cho nhau nên không soi.
 - Bằng chứng ván Live chỉ giữ 30 ngày; mỗi lần soi xem tối đa 400 ván gần nhất.

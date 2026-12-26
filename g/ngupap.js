@@ -2754,4 +2754,27 @@ Số chip còn lại ít hơn khoản nạp nên khoản này không nhận khuy
 Đang có khuyến mãi nạp: mỗi ván đặt nhiều nhất # chip.|Tin un promoshon di depósito aktivo: máksimo # chip pa ronde.
 Đang có khuyến mãi nạp chưa xong: lúc này rút được nhiều nhất # chip.|Un promoshon di depósito no ta kla: awor bo por retirá máksimo # chip.
 Phần còn lại rút được khi xong hết điều kiện.|E resto por wòrdu retirá ora tur kondishon ta kumplí.
+Máy này đã đủ # người nhận khuyến mãi.|# persona a tuma promoshon kaba riba e aparato aki.
+Khuyến mãi này đã được nhận trên máy này hoặc bằng số này.|E promoshon aki a keda tumá kaba riba e aparato aki òf ku e number aki.
+Đã xin gửi mã quá nhiều lần.|A pidi demasiado kódigo.
+Đã thử quá nhiều số điện thoại.|A purba demasiado number di telefòn.
+Thử lại sẽ bị cảnh cáo, lần # khóa tài khoản.|Si bo purba atrobe bo ta haña un spièrtamentu; spièrtamentu # ta sera e kuenta.
+Cảnh cáo lần # trên #.|Spièrtamentu # di #.
+Tài khoản bị khóa vì lạm dụng khuyến mãi.|Kuenta será pa abusu di promoshon.
+Thưởng đã bị bỏ vì bào khuyến mãi.|E bònùs a keda kanselá pa abusu di promoshon.
+Lần # khóa tài khoản.|Spièrtamentu # ta sera e kuenta.
+Khuyến mãi chưa mở vì chưa có dịch vụ gửi mã xác minh.|Promoshonnan no ta habrí ainda pasobra no tin servisio pa manda kódigo di verifikashon.
+Cần xác minh số điện thoại trước khi nhận khuyến mãi.|Verifiká bo number di telefòn promé ku tuma promoshon.
+Đợi # giây rồi xin mã khác.|Warda # sekònde promé ku pidi un otro kódigo.
+Số này đã nhận quá nhiều mã hôm nay.|E number aki a risibí demasiado kódigo awe.
+Thử lại ngày mai.|Purba atrobe mañan.
+Chưa gửi được mã.|No por a manda e kódigo.
+Mã không đúng hoặc đã hết hạn.|E kódigo ta robes òf a kaduká.
+Số này đang dùng cho tài khoản khác.|Un otro kuenta ta usa e number aki.
+Gửi mã|Manda kódigo
+Mã xác minh|Kódigo di verifikashon
+Xác minh|Verifiká
+Đã gửi mã.|Kódigo mandá.
+Mã giả lập, không gửi tin nhắn nào|Kódigo simulá, ningun mensahe ta wòrdu mandá
+Đã xác minh số điện thoại.|Number di telefòn verifiká.
 `);

@@ -120,11 +120,12 @@ No system is completely secure. Use a password only for this site. The site is n
 @dev
 ## DEV version only
 This test build also stores:
-- Cookies \`ov_choi_dev\` (login) and \`ov_may_dev\` (a random number to spot many accounts on one device), 30 days each. Device and network fingerprints are stored hashed and kept 30 days.
+- Cookies \`ov_choi_dev\` (login) and \`ov_may_dev\` (a random number to spot many accounts on one device): 30 days for the first, one year for the second. Device and network fingerprints are stored hashed and kept 30 days.
 - The network fingerprint from registration, hashed, is kept until the account is deleted. After that, a hash of the old name remains.
 - \`ov_camket\` in the browser: commitments and receipts for rounds drawn by the server.
 - \`ov_nhacgio\` in the browser: which play-time reminders were already shown.
 - Phone number if you enter one; support tickets; referral links; test orders for deposits, withdrawals, purchases and investment; limits you set; the ledger of rounds.
-Deleting the account deletes the phone number and device fingerprint. Support tickets and test orders are kept.`,
+- When you claim or try to claim a deposit promotion: a hashed device fingerprint, the promotions claimed and any promotion abuse warnings, kept for one year. If a phone number is verified for a promotion, only its hash and last three digits are stored.
+Deleting the account deletes the phone number you entered and the device fingerprint, unless you claimed or tried to claim a deposit promotion: then the hash of the device (and of a verified number) is kept for up to one year, without your name, so promotions cannot be claimed again on the same device. Support tickets and test orders are kept.`,
   },
 });
