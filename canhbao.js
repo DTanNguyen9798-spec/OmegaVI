@@ -1,6 +1,6 @@
 // Gui canh bao ra ngoai qua webhook. TAT mac dinh: chi gui khi may-chu.env co CANH_BAO_URL. server.js noi vao pt.bao().
 // Chi gui LOAI canh bao va muc do. Ten nguoi choi, ten quan tri, IP, so chip o lai trong may chu (xem o muc Bao ve).
-const LOAI = { do_mat_khau: 'Có thể đang bị dò mật khẩu', dang_ky: 'Đăng ký mới bất thường', thang: 'Có người thắng lớn bất thường', nhat_ky: 'Nhật ký quản trị bị đứt', du_phong: 'Quản trị dùng mã dự phòng', hai_sai: 'Sai mã xác thực quản trị', ip_moi: 'Quản trị đăng nhập từ địa chỉ lạ', do_qt: 'Có người dò tài khoản quản trị', chinh_lon: 'Lệnh cộng trừ chip lớn', tat_2lop: 'Xác thực hai lớp vừa bị tắt', tao_qt: 'Vừa có tài khoản quản trị mới', sao_luu: 'Sao lưu có vấn đề', thu: 'Tin thử' };
+const LOAI = { do_mat_khau: 'Có thể đang bị dò mật khẩu', dang_ky: 'Đăng ký mới bất thường', thang: 'Có người thắng lớn bất thường', nhat_ky: 'Nhật ký quản trị bị đứt', du_phong: 'Quản trị dùng mã dự phòng', hai_sai: 'Sai mã xác thực quản trị', ip_moi: 'Quản trị đăng nhập từ địa chỉ lạ', do_qt: 'Có người dò tài khoản quản trị', chinh_lon: 'Lệnh cộng trừ chip lớn', tat_2lop: 'Xác thực hai lớp vừa bị tắt', tao_qt: 'Vừa có tài khoản quản trị mới', sao_luu: 'Sao lưu có vấn đề', may_nghi: 'Máy nghĩ bài đang chậm', may_nghi_ban: 'Máy nghĩ bài đang từ chối lượt', thu: 'Tin thử' };
 
 // Chi https; http chi cho may nay (de thu). Sai thi nem loi ngay luc khoi dong
 function kiemUrl(url) {

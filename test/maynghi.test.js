@@ -198,6 +198,20 @@ test('hang cho: moi nguoi mot viec mot luc, xoay vong, day thi tu choi ngay; tre
   const cuoi = hoi(1, 'cuoi', { ms: 5000 }), doiCuoi = assert.rejects(cuoi, /đang tắt/); await n.dong(); await doiCuoi; assert.equal(n.tinhTrang().luong, 0); assert.throws(() => n.xem(1), /đang tắt/); await assert.rejects(n.hoi(1, {}), /đang tắt/);
 });
 
+test('so do: chi dem nguoi that su doi luong; thoi gian cho tinh tu luc viec du dieu kien chay', async t => {
+  const tep = path.join(tam(t), 'gia.js'); fs.writeFileSync(tep, GIA);
+  const su = [], n = taoMayNghi({ Err, luong: 3, moiNguoi: 3, tep, ghi: e => su.push(e) }); t.after(() => n.dong());
+  const hoi = (pid, ms) => n.hoi(pid, { tro: 'x', g: { ms } });
+  await Promise.all([1, 2, 3].map(p => hoi(p, 10))); su.length = 0; // nong may
+  const ds = []; for (const p of [1, 2, 3]) for (let i = 0; i < 3; i++) ds.push(hoi(p, 150));
+  assert.equal(n.tinhTrang().viec, 9); assert.equal(n.tinhTrang().doi, 0, 'viec xep sau viec cua chinh minh khong phai hang cho');
+  ds.push(hoi(4, 10), hoi(5, 10), hoi(5, 10)); assert.equal(n.tinhTrang().doi, 2);
+  await Promise.all(ds);
+  const cua = p => su.filter(e => e.pid === p);
+  for (const p of [1, 2, 3]) for (const e of cua(p)) assert.ok(e.tong - e.chay < 100, `nguoi ${p}: khong tinh thoi gian cho viec cua chinh minh (${e.tong - e.chay})`);
+  assert.ok(cua(4)[0].tong - cua(4)[0].chay > 100, 'nguoi that su doi luong thi tinh');
+});
+
 test('LIVE tat co: khong nap maynghi.js, khong co luong phu nao; bat co thi luong chi mo khi can va close() don sach', async t => {
   const chay = ma => { const r = spawnSync(process.execPath, ['-e', ma], { cwd: ROOT, encoding: 'utf8' }); assert.equal(r.status, 0, r.stderr); return JSON.parse(r.stdout.trim().split('\n').at(-1)); };
   const dem = "process.getActiveResourcesInfo().filter(x => /Worker|MessagePort/.test(x)).length";

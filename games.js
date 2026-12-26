@@ -11,11 +11,11 @@ const chipsRow = () => `<div class="chips">${STAKES.map(s => `<button data-stake
 // Chuoi nguoi nhap -> so chip; chi nhan chu so (cho phep cham hay cach ngan nghin). Sai thi NaN
 const docMuc = s => /^(\d+|\d{1,3}([. ]\d{3})+)$/.test(String(s).trim()) ? Number(String(s).replace(/[. ]/g, '')) : NaN;
 // Hop nhap so chip (dung chung voi Casino Live). co: so chip dang dung duoc; xong(n) chi nhan so hop le
-function hoiCuoc(dau, co, xong, toiThieu = CUOC_MIN) { // toiThieu: muc cuoc nho nhat cua ban (Live), khong thap hon CUOC_MIN
-  const lo = Math.max(CUOC_MIN, toiThieu), d = document.createElement('dialog'), max = Math.min(co, CUOC_MAX);
+function hoiCuoc(dau, co, xong, toiThieu = CUOC_MIN, toiDa = CUOC_MAX) { // toiThieu, toiDa: khoang cuoc cua ban (Live), khong ra ngoai CUOC_MIN..CUOC_MAX
+  const lo = Math.max(CUOC_MIN, toiThieu), d = document.createElement('dialog'), tran = Math.min(CUOC_MAX, toiDa), max = Math.min(co, tran);
   if (!d.showModal) return;
   d.className = 'cuoc-hop';
-  d.innerHTML = `<form novalidate><h3>Tự đặt số chip</h3><p>Từ ${fmt(lo)} đến ${fmt(CUOC_MAX)}, đang có <b>${fmt(co)}</b></p><input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="10" aria-label="Số chip muốn đặt" value="${hopCuoc(dau) && dau >= lo ? dau : lo}">
+  d.innerHTML = `<form novalidate><h3>Tự đặt số chip</h3><p>Từ ${fmt(lo)} đến ${fmt(tran)}, đang có <b>${fmt(co)}</b></p><input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="10" aria-label="Số chip muốn đặt" value="${hopCuoc(dau) && dau >= lo ? dau : lo}">
     <div class="cuoc-nhanh"><button type="button" data-nhanh="nua">½</button><button type="button" data-nhanh="doi">x2</button><button type="button" data-nhanh="het">Tất tay</button></div><p class="cuoc-loi" role="alert"></p>
     <div class="cuoc-nut"><button type="button" data-nhanh="thoi">Đóng</button><button class="cuoc-ok">Đặt mức này</button></div></form>`;
   $('dlg').append(d);
@@ -29,7 +29,7 @@ function hoiCuoc(dau, co, xong, toiThieu = CUOC_MIN) { // toiThieu: muc cuoc nho
   d.querySelector('form').onsubmit = e => {
     e.preventDefault();
     const n = docMuc(o.value);
-    if (!hopCuoc(n) || n > co || n < lo) { loi.textContent = co < lo ? 'Không đủ chip.' : `Nhập số nguyên từ ${fmt(lo)} đến ${fmt(max)}`; return; }
+    if (!hopCuoc(n) || n > max || n < lo) { loi.textContent = co < lo ? 'Không đủ chip.' : `Nhập số nguyên từ ${fmt(lo)} đến ${fmt(max)}`; return; }
     dong(); xong(n);
   };
   d.showModal(); o.select?.();

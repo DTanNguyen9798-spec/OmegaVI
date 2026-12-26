@@ -22,6 +22,15 @@ html[data-dohoa=nhe] .ticker span{padding-left:0}
 #dlg .dh-nut select{position:absolute;left:0;top:-7px;width:100%;height:44px;min-height:0;max-width:none;margin:0;padding:0;border:0;opacity:0;font-size:16px;cursor:pointer}
 #dlg .dh-nut option{background:#2a1204;color:#ffe9b0}
 #dlg .lu-hud>.dh-nut{margin:0}
+/* Ban ca dien thoai dung: thanh thong tin xep 2x2, nut dung cot thu ba cao hai hang de khong them hang */
+@media(max-width:560px) and (min-height:521px){
+  #dlg.lu-tro .lu-hud:has(>.dh-nut){grid-template-columns:repeat(2,minmax(0,max-content)) auto}
+  #dlg.lu-tro .lu-hud>.dh-nut{grid-column:3;grid-row:1/span 2;align-self:center;display:inline-grid;grid-template-columns:auto auto;justify-content:center;gap:1px 3px;height:42px;padding:1px 3px 2px;border-radius:13px}
+  #dlg.lu-tro .lu-hud>.dh-nut svg{width:13px;height:13px;align-self:center;justify-self:end}
+  #dlg.lu-tro .lu-hud>.dh-nut small{justify-self:start;font-size:11px;line-height:14px}
+  #dlg.lu-tro .lu-hud>.dh-nut .dh-muc{grid-column:1/-1;justify-content:center;height:20px;padding:0 6px;font-size:12px;border-radius:9px}
+  #dlg.lu-tro .lu-hud>.dh-nut select{top:-3px}
+}
 #dlg .dh-nut:hover{filter:brightness(1.1);box-shadow:0 0 0 1px #3a1c04,0 0 12px #ffcf4a,inset 0 1px 0 #fffbe0}
 #dlg .dh-nut:focus-within{box-shadow:0 0 0 1px #3a1c04,0 0 0 3px #fff3c4,0 0 14px #ffcf4a}
 /* Thanh chat (tro quay hinh da co o Thang; ban Baccarat, Rong Ho, Casino Live o man hep): chu nam tren, muc nam duoi */

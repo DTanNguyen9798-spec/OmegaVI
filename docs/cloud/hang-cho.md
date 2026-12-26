@@ -96,6 +96,24 @@ Chờ chủ dự án: nhà cung cấp SMS (tốn tiền, cần tài khoản dị
 - Bước 5 (test thiếu): thêm `test/live-hopcuoc.test.js` (kiểm mã nguồn, không chạy trình duyệt).
 - Dừng vì hết lượt chạy của ca này, không vì bị chặn. Ca sau: ô quản trị chỉnh mức từng bàn, test khóa chip ở giao diện, review 26c3100.
 
+## Ca `ca-2612-0815` (26/12, từ 08:15 UTC)
+Đã làm (DEV, chip chơi):
+- Gộp `dung-hinh-local` (rồng mới, test chạy trên Windows) và các commit sự kiện lễ, quảng cáo video, khuyến mãi mà phiên khác đẩy lên trong lúc ca đang chạy.
+- Mức cược Casino Live chỉnh trong quản trị (mục "Mức cược Live", chỉ Chủ đổi). Sửa ba lỗi giao diện khóa chip do review tìm ra.
+- Chặn theo nước và bật/tắt hỏi ngày sinh trong quản trị (mặc định tắt cả hai).
+- Sửa hai lỗi đo tải máy nghĩ: ba tài khoản gửi dồn làm hạ cấp máy cả trang; mở trang quản trị quét sổ làm đứng máy chủ.
+- Nút Đồ hoạ ở bắn cá điện thoại dọc không còn thêm hàng.
+
+Cần bạn biết:
+- LIVE đổi một chỗ hiển thị: sảnh Casino Live hiện "10 - 1tỷ" và không khóa chip, khớp đúng máy chủ LIVE (trước đó giao diện lấy nhầm mức của DEV).
+- Lá J Q K mới (không hình người) nằm trong `assets/`, nên lần đóng gói LIVE kế tiếp sẽ mang theo, dù chỉ định làm ở DEV.
+- Có phiên khác đẩy lên nhánh làm việc mà không ghi trạng thái, làm ca này giao trùng việc sự kiện lễ (đã dừng agent trùng). Phiên làm tay nên ghi `trang-thai.sh`.
+- Chặn nước chưa có tác dụng khi chạy thật (LIVE chưa có phần này, `dev.js` không chạy sau proxy).
+
+Đã tự chọn: mức cược chốt lúc mở ván, ô tối thiểu 10 đến 10 triệu, tối đa không quá 1 tỷ; chặn nước đọc `CF-IPCountry` và trả 451, ngưỡng 18 tuổi, không lưu ngày sinh; tự hạ cấp máy mặc định mức nhẹ nhất và chỉ khi tải cao liên tục 60 giây.
+
+Còn nhỏ, chưa làm: header nước viết thường hoặc gửi hai lần thì không chặn; bảng đo máy nghĩ nhớ cả kết quả rỗng tới khi khởi động lại; chữ mới ở ô ngày sinh chưa dịch; hộp tự đặt chip dừng ở 10 triệu; chưa thử trang quản trị mới trên trình duyệt.
+
 ## Sẵn sàng (làm từ trên xuống)
 **Ca `ca-2612-0115` (rạng sáng 26/12), đã push:**
 - Ô Keno, lá Phỏm và Mậu Binh, ô Leo Tháp chạm được từ 40px. Mậu Binh vào "Bàn bài" DEV. 132 chuỗi dịch còn thiếu (máy dịch). Chữ tràn ở máy tính, điện thoại ngang.

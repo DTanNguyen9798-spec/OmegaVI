@@ -458,7 +458,7 @@
       ok.disabled = dangGui = true;
       const { name: n, pass, carry } = f.elements, moved = reg && !!carry?.checked;
       await queue(async () => {
-        const goi = { name: n.value, pass: pass.value, ...(capId ? { captcha: capId, ma: f.elements.ma.value } : {}), ...(f.elements.ma_gt?.value ? { gt: f.elements.ma_gt.value } : {}), ...(moved ? { w } : {}) };
+        const goi = { name: n.value, pass: pass.value, ...(capId ? { captcha: capId, ma: f.elements.ma.value } : {}), ...(f.elements.ma_gt?.value ? { gt: f.elements.ma_gt.value } : {}), ...(f.elements.ns?.value ? { ns: f.elements.ns.value } : {}), ...(moved ? { w } : {}) };
         // Dong nguoi: may chu xep hang toi da khoang 25 giay, hang day thi tra 503 kem so giay (cho), chua tru luot hay ma captcha nao, nen tu thu lai duoc
         const bao = t => { if (f.isConnected) f.querySelector('.msg').textContent = t; }, CHO = 'Đang có nhiều người cùng vào. Bạn đang trong hàng chờ, đừng đóng trang.', hen = setTimeout(bao, 2500, CHO);
         let r; for (let i = 0; ; i++) { r = await api('POST', reg ? 'register' : 'login', goi, 45000); if (r.status !== 503 || !r.cho || i >= 8 || !f.isConnected) break; bao(CHO); await new Promise(x => setTimeout(x, r.cho * (700 + Math.random() * 600))); }

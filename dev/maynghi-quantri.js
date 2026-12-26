@@ -105,19 +105,19 @@
   }
   function song() {
     const s = d.song, moc = s.chuoi.map(p => new Date(p.luc).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })), p = s.phut5;
-    return `<div class="stats">${[['Đang đợi', s.hang], ['Đang tính + đợi', s.viec], ['Lệnh 5 phút', p.n], ['Chờ p50', ms(p.p50)], ['Chờ p95', ms(p.p95)], ['Báo bận 5 phút', p.tuChoi]].map(([a, b]) => `<div class="card"><span>${a}</span><b>${b}</b></div>`).join('')}</div>
+    return `<div class="stats">${[['Người đang đợi', s.hang], ['Đang tính + đợi', s.viec], ['Lệnh 5 phút', p.n], ['Chờ p50', ms(p.p50)], ['Chờ p95', ms(p.p95)], ['Báo bận 5 phút', p.tuChoi]].map(([a, b]) => `<div class="card"><span>${a}</span><b>${b}</b></div>`).join('')}</div>
       <div class="mn-luoi">${khung('Chờ p95 mỗi phút, 60 phút qua', duong('Chờ p95 theo phút', moc, [{ ten: 'p95', mau: MOT, v: s.chuoi.map(x => x.p95) }]))}${khung('Số lệnh bài mỗi phút', duong('Số lệnh theo phút', moc, [{ ten: 'lệnh', mau: MOT, v: s.chuoi.map(x => x.n) }], { dv: v => so(v) }))}</div>`;
   }
   function chon() {
     const c = d.cfg, op = v => d.muc.map(m => `<option value="${m.ma}"${m.ma === v ? ' selected' : ''}>${esc(m.ten)} (${m.tienlen} ván)</option>`).join('');
-    const bac = (k, nhan) => `<p>${nhan}: từ <input type="number" name="${k}Hang" min="1" max="120" value="${c[k].hang}"> lệnh đợi hoặc p95 từ <input type="number" name="${k}P95" min="1" max="60000" value="${c[k].p95}"> ms thì dùng <select name="${k}Muc">${op(c[k].muc)}</select></p>`;
+    const bac = (k, nhan) => `<p>${nhan}: từ <input type="number" name="${k}Hang" min="1" max="120" value="${c[k].hang}"> người đợi hoặc p95 từ <input type="number" name="${k}P95" min="1" max="60000" value="${c[k].p95}"> ms thì dùng <select name="${k}Muc">${op(c[k].muc)}</select></p>`;
     return `<form class="card mn-form" id="mnForm"><p><label><input type="radio" name="che" value="codinh"${c.che === 'codinh' ? ' checked' : ''}> Cố định một mức</label> <label><input type="radio" name="che" value="tu"${c.che === 'tu' ? ' checked' : ''}> Tự hạ khi đông</label></p>
-      <p>Mức lúc bình thường: <select name="muc">${op(c.muc)}</select></p>${bac('nhe', 'Đông')}${bac('nang', 'Rất đông')}<p class="hint">p95 chỉ xét khi có từ 20 lệnh trong 60 giây.</p>
-      <p>Cảnh báo Chủ khi p95 từ <input type="number" name="canhP95" min="1" max="60000" value="${c.canhP95}"> ms, hàng chờ từ <input type="number" name="canhHang" min="1" max="120" value="${c.canhHang}"> lệnh, hoặc có lần báo bận.</p>
+      <p>Mức lúc bình thường: <select name="muc">${op(c.muc)}</select></p>${bac('nhe', 'Đông')}${bac('nang', 'Rất đông')}<p class="hint">Chỉ hạ khi đông liên tục khoảng 60 giây. p95 chỉ xét khi có từ 20 lệnh trong 20 giây, mỗi người góp tối đa 5 lệnh.</p>
+      <p>Cảnh báo Chủ khi p95 từ <input type="number" name="canhP95" min="1" max="60000" value="${c.canhP95}"> ms, hàng chờ từ <input type="number" name="canhHang" min="1" max="120" value="${c.canhHang}"> người, hoặc có lần báo bận.</p>
       <p><button class="main">Lưu</button> <span>Đang áp cho ván mới: <b>${esc(ten(d.dangDung))}</b>. Ván đang chơi giữ mức cũ.</span></p></form>`;
   }
   function baoDong() {
-    const s = d.song.phut5, c = d.cfg, nang = s.tuChoi > 0, canh = nang || (s.n >= 20 && s.p95 >= c.canhP95) || d.song.hang >= c.canhHang;
+    const s = d.song.phut5, c = d.cfg, nang = s.tuChoi > 0, canh = nang || (s.nTin >= 20 && s.p95 >= c.canhP95) || d.song.hang >= c.canhHang;
     return `<div class="mn-bao ${nang ? 'do' : canh ? '' : 'ok'}" role="status"><b>${nang ? '■ Cảnh báo: máy chủ đang từ chối lượt.' : canh ? '▲ Cảnh báo: người chơi đang phải chờ lâu.' : '● Chưa vượt ngưỡng.'}</b><br>${esc(d.khuyenNghi.chu)}</div>`;
   }
   const phanDau = () => `${baoDong()}<h3>Tải thật lúc này</h3>${song()}`;
@@ -134,15 +134,22 @@
       <form class="card mn-form" id="mnCuoc"><p>${Object.keys(TEN).map(t => `<label>${TEN[t]} <input type="number" min="0" step="1" name="${t}" value="${Math.round(nhap[t] ?? cu[t].dat * 30 / d.ngay)}"></label><small>sổ: ${so(cu[t].dat)} chip, ${so(cu[t].van)} ván</small>`).join(' ')}</p><p><button>Tính</button> <button type="button" data-mnso>Dùng số trong sổ</button></p></form>
       <div id="mnThu">${doanhThu()}</div>`;
   }
-  // Tai that lam moi moi 5 giay; phan con lai giu nguyen de khong mat o dang go
+  // Tai that lam moi moi 5 giay (duong rieng, khong dung toi so); phan con lai giu nguyen de khong mat o dang go. Tab an hay het phien thi ngung
   function lamMoi() {
     clearTimeout(hen);
+    if (document.hidden) return;
     hen = setTimeout(async () => {
-      if (!document.getElementById('mnSong')) return;
-      try { d = await api('maynghi'); const o = document.getElementById('mnSong'); if (o) o.innerHTML = phanDau(); } catch {}
+      if (!document.getElementById('mnSong') || document.hidden) return;
+      try {
+        const r = await fetch('/api/admin/maynghi/song');
+        if (r.status === 401) return gate((await r.json()).error);
+        if (r.status === 403) return lamMoiQuyen();
+        if (r.ok) { Object.assign(d, await r.json()); const o = document.getElementById('mnSong'); if (o) o.innerHTML = phanDau(); }
+      } catch {}
       lamMoi();
     }, 5000);
   }
+  document.addEventListener('visibilitychange', () => { if (document.hidden) clearTimeout(hen); else if (document.getElementById('mnSong')) lamMoi(); });
   pages.maynghi = async () => { d = await api('maynghi'); lamMoi(); return veTrang(); };
   const tip = document.body.appendChild(document.createElement('div')); tip.className = 'mn-tip'; tip.hidden = true;
   const chi = e => { const t = e.target.closest?.('[data-mn]'); tip.hidden = !t; if (t) { tip.textContent = t.dataset.mn; tip.style.left = `${Math.max(4, Math.min(e.clientX + 12, innerWidth - 270))}px`; tip.style.top = `${e.clientY + 14}px`; } };

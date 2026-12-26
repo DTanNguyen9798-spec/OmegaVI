@@ -6,7 +6,8 @@ Máy đo: Intel Xeon 2,3 GHz, 4 nhân, Node 22.24. Máy dùng chung, lúc đo CP
 
 ## Kết luận
 - **Giữ mức đầy đủ, chưa nên giới hạn.** Chưa có người chơi thật nào để tạo tải. Theo mô phỏng, mức đầy đủ chịu được khoảng 100 người nếu mỗi người 5 giây mới đánh một nước (p95 khoảng 0,2 giây); 300 người thì p95 khoảng 1,6 giây, và nếu đánh dồn (1,5 giây) thì khoảng 40% lệnh bị báo bận.
-- **Khi đông thật:** bật "tự hạ khi đông" (mặc định đang tắt) với mức "Một phần tư" (60 ván): giờ CPU còn khoảng một phần tư đến một phần ba. Cái giá: người chơi thu về nhiều hơn (bảng dưới).
+- **Khi đông thật:** bật "tự hạ khi đông" (mặc định đang tắt). Mức tự hạ mặc định là "Một nửa": giờ CPU còn khoảng hai phần ba. "Một phần tư" (60 ván) nhẹ hơn nữa nhưng người đánh giỏi ở Tiến Lên thu trung bình trên 100%, trang quản trị không khuyên mức đó.
+- Tự hạ chỉ khi đông liên tục khoảng 60 giây. "Hàng chờ" là số người đang đợi luồng (không tính việc xếp sau việc của chính họ); p95 tính từ lúc việc đủ điều kiện chạy, mỗi người góp tối đa 5 lệnh.
 - **Không nên để "Tối thiểu" hay "Một phần tám" thường trực.** Người đánh giỏi ở Tiến Lên đang thu khoảng 92% (±10); ở mức tối thiểu đo được khoảng 122% (±11), tức nhà cái lỗ.
 
 ## Giờ CPU (một luồng)

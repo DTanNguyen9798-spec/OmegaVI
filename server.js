@@ -10,7 +10,7 @@
 const http = require('node:http'), fs = require('node:fs'), path = require('node:path'), vm = require('node:vm'), net = require('node:net'), zlib = require('node:zlib');
 const crypto = require('node:crypto'), { promisify } = require('node:util'), { DatabaseSync } = require('node:sqlite');
 const { soi, giu } = require('./soi.js');
-const { taoLive, MUC_BAN } = require('./live.js'); // ban choi chung do may chu dieu khien
+const { taoLive } = require('./live.js'); // ban choi chung do may chu dieu khien
 const PT = require('./phongthu.js'), PQ = require('./phanquyen.js'), { TRANG, G, GIU_CHIP } = require('./tep-live.js'), SL = require('./saoluu.js'), CB = require('./canhbao.js'), { taoCaptcha, canhDangKy } = require('./captcha.js');
 const ROOT = __dirname, scrypt = promisify(crypto.scrypt);
 const DAY = 864e5, MAX = Number.MAX_SAFE_INTEGER; // co tro tra ca ty chip mot van
@@ -661,7 +661,7 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
 
   // May nghi nuoc bai o luong phu (maynghi.js): chi khi may chu giu van; luong mo luc co viec dau tien
   const nghi = dev || giuChip ? require('./maynghi.js').taoMayNghi({ Err, ...dev?.mayNghi }) : null;
-  const casino = taoLive({ store, Err, playerOf, mine, putW, tat: id => dongTro().includes(id), tile: id => cfg().tile?.[id], chan: dev?.chan, nha: dev?.nha, traVe: dev?.traVe, hu: dev && (id => dev.hu(cfg(), id)), onHu: phatNoHu, cb: dev?.cbLive?.(store), banThem: dev?.banThem, vaoBan: (id, pid) => them.some(x => x.vaoBan?.(id, pid)), mucBan: dev ? MUC_BAN : {}, ...caiLive });
+  const casino = taoLive({ store, Err, playerOf, mine, putW, tat: id => dongTro().includes(id), tile: id => cfg().tile?.[id], chan: dev?.chan, nha: dev?.nha, traVe: dev?.traVe, hu: dev && (id => dev.hu(cfg(), id)), onHu: phatNoHu, cb: dev?.cbLive?.(store), banThem: dev?.banThem, vaoBan: (id, pid) => them.some(x => x.vaoBan?.(id, pid)), mucBan: dev ? dev.mucBan(store) : {}, ...caiLive });
   Object.assign(routes, casino.routes({ pub, player }));
   const qt = require('./quantri.js').gan({ store, laDev: q('PRAGMA application_id').get().application_id === DAU_DEV, Err, GAMES, blank, day, cfg, setCfg, lim, reason, getPlayer, mine, putW, full, player, pub, playerOf, dongTro });
   Object.assign(routes, qt.routes);
@@ -732,6 +732,9 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
     if (dev && PT.devBiMo(req)) throw new Err(403, 'Bản DEV chỉ mở trên chính máy đang chạy nó, không cho đi qua mạng, proxy hay đường hầm.');
     if (!hostOk(req.headers.host)) throw new Err(421, 'Sai tên máy chủ');
     const [p, qs = ''] = req.url.split('?', 2);
+    // Nuoc cua khach: chi tin header do proxy cung may dat, va chi khi bat PROXY. DEV: chan theo nuoc (vungtuoi.js); LIVE khong phan nao chan
+    const nuoc = proxy && PT.tuMayNay(req.socket.remoteAddress) && /^[A-Z]{2}$/.test(req.headers['cf-ipcountry']) && req.headers['cf-ipcountry'] !== 'XX' ? req.headers['cf-ipcountry'] : null;
+    for (const x of them) { const chan = x.chanNuoc?.(p, nuoc); if (chan) throw new Err(451, chan); }
     if (!p.startsWith('/api/')) {
       const f = tepCua(p);
       if (!f) throw new Err(404, 'Không tìm thấy');
@@ -752,7 +755,7 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
     if (proxy && (ip === '127.0.0.1' || ip === '::1')) ip = String(req.headers['x-forwarded-for'] || '').split(',').pop().trim() || ip;
     else if (!dev && !proxy && !nhacProxy && 'x-forwarded-for' in req.headers && PT.tuMayNay(ip)) { nhacProxy = true; pt.bao('proxy', true, 'Trang đang đứng sau proxy nhưng chưa bật PROXY=1: mọi khách bị coi là một địa chỉ, giới hạn dò mật khẩu và đăng ký không còn đúng.'); }
     lim.take(`ip:${PT.mang(ip)}`, LIM.ip, 60000);
-    const c = { req, res, query: new URLSearchParams(qs), ip, body: {} };
+    const c = { req, res, query: new URLSearchParams(qs), ip, nuoc, body: {} };
     if (req.method !== 'GET') {
       const site = req.headers['sec-fetch-site'];
       if (req.headers.origin !== `http${https ? 's' : ''}://${req.headers.host}` || (site && site !== 'same-origin')) throw new Err(403, 'Yêu cầu không đến từ trang này');

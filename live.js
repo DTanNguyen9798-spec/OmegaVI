@@ -10,7 +10,7 @@
 const crypto = require('node:crypto');
 const { nap: napTro } = require('./maychoi.js');
 const MAX = Number.MAX_SAFE_INTEGER, TOI_DA = 1e9, IT_NHAT = 10; // moi cua it nhat 10 chip, so nguyen tuy y
-// Muc cuoc tung ban (chu du an chot 26/12): [it nhat moi cua, toi da moi van]. Khoang nay khong vuot IT_NHAT, TOI_DA; g/live.js BANL.muc phai khop (test/live-sanh.test.js)
+// Muc cuoc tung ban (chu du an chot 26/12): [it nhat moi cua, toi da moi van]. Khoang nay khong vuot IT_NHAT, TOI_DA. Giao dien khong khai lai: lay muc tu goi may chu gui
 const MUC_BAN = { longho: [1000, 1e7], baccarat: [1e4, 1e9], roulette: [100, 1e6], sicbo: [100, 5e5], xocdia: [10, 1e5] };
 const NGAY = 864e5, GIU = 30 * NGAY;
 
@@ -45,10 +45,12 @@ const BANG = `
   CREATE TABLE IF NOT EXISTS lv_ngoai(ma TEXT PRIMARY KEY, pid INTEGER NOT NULL, dat INTEGER NOT NULL, tra INTEGER, huy INTEGER NOT NULL DEFAULT 0, luc INTEGER NOT NULL) WITHOUT ROWID;`;
 
 // nhip: { dat, khoa, xem } mili giay, dien la he so hoat canh; rnd: chi bai kiem thu moi doi. Mac dinh la crypto.randomInt
-function taoLive({ store, Err, playerOf, mine, putW, tat = () => false, tile = () => undefined, nhip = {}, rnd = n => crypto.randomInt(n), env = process.env, chan = () => {}, nha = () => {}, traVe = () => {}, hu: hu0 = null, onHu = () => {}, cb = null, banThem = {}, vaoBan = () => false, mucBan = MUC_BAN }) { // chan(pid, them, van), nha(pid, so, van), traVe(pid, so, luc), hu(id): { n, x } hay null la muc no hu dang bat, cb (cam ket bam, congbang.js): chi ban DEV truyen vao. banThem: { ma ban: ma tro }, ban rieng cung luat va muc tra voi tro do; ai vao duoc do vaoBan(ma, pid) quyet
+function taoLive({ store, Err, playerOf, mine, putW, tat = () => false, tile = () => undefined, nhip = {}, rnd = n => crypto.randomInt(n), env = process.env, chan = () => {}, nha = () => {}, traVe = () => {}, hu: hu0 = null, onHu = () => {}, cb = null, banThem = {}, vaoBan = () => false, mucBan = MUC_BAN }) { // mucBan: bang { ma tro: [it, nhieu] } hay ham (ma tro) -> [it, nhieu] (ban DEV chinh duoc o quan tri). chan(pid, them, van), nha(pid, so, van), traVe(pid, so, luc), hu(id): { n, x } hay null la muc no hu dang bat, cb (cam ket bam, congbang.js): chi ban DEV truyen vao. banThem: { ma ban: ma tro }, ban rieng cung luat va muc tra voi tro do; ai vao duoc do vaoBan(ma, pid) quyet
   const { db, q, tx } = store, N = { dat: 15000, khoa: 1200, xem: 4000, dien: 1, gom: 400, ...nhip };
   const loi = (st, m, them) => { throw new Err(st, m, them); };
   db.exec(BANG);
+  const mucCua = tro => { const m = typeof mucBan === 'function' ? mucBan(tro) : mucBan[tro]; return m && [m[0], m[1]]; }; // khong co muc rieng thi undefined, goi gui di khong co muc
+  const kemMuc = m => m && { muc: m };
   // No hu (chi DEV): so rut tu hat da cam ket cua van nen phai co cb. hu: phan no hu nam trong cot tra; huThu: so thu may trong day so cua van la luot rut hu cua nguoi do
   const coHu = !!(hu0 && cb), hu = coHu ? hu0 : () => null;
   if (coHu) for (const k of ['hu', 'huThu']) if (!q("SELECT 1 FROM pragma_table_info('lv_cuoc') WHERE name = ?").get(k)) db.exec(`ALTER TABLE lv_cuoc ADD COLUMN ${k} INTEGER NOT NULL DEFAULT 0`);
@@ -115,12 +117,12 @@ function taoLive({ store, Err, playerOf, mine, putW, tat = () => false, tile = (
     const roi = [...b.cuoc].filter(([pid]) => !b.ngoi.has(pid)).map(([, c]) => c.ten); // da roi ban nhung con cuoc o van vua xong
     b.cuoc.clear(); b.lenh.clear(); b.kq = null; b.ra = [];
     const tam = tat(b.goc);
-    if (tam || !b.ngoi.size) { vaoPha(b, 'nghi', 0); phat(b, goi('nghi', { tam, roi })); if (b.ngoi.size) hen(b, 5000, moVan); return; }
+    if (tam || !b.ngoi.size) { vaoPha(b, 'nghi', 0); phat(b, goi('nghi', { tam, roi, ...kemMuc(mucCua(b.goc)) })); if (b.ngoi.size) hen(b, 5000, moVan); return; }
     b.van = vanCuoi = Math.max(vanCuoi + 1, Date.now());
-    b.hu = hu(b.goc); b.tile = tile(b.goc); // van nay tra theo muc luc mo van
+    b.hu = hu(b.goc); b.tile = tile(b.goc); b.muc = mucCua(b.goc); // van nay tra theo muc tra va nhan theo muc cuoc luc mo van
     cb?.mo(b.van, b.id, { tile: b.tile ?? null, hu: b.hu }); // cam ket truoc khi nhan cuoc dau tien
     vaoPha(b, 'dat', N.dat); hen(b, N.dat, khoa);
-    phat(b, goi('van', { van: b.van, con: N.dat, lau: N.dat, n: b.ngoi.size, roi, ...(coHu && { hu: b.hu }) }), pid => goi('toi', toi(b, pid)));
+    phat(b, goi('van', { van: b.van, con: N.dat, lau: N.dat, n: b.ngoi.size, roi, ...(coHu && { hu: b.hu }), ...kemMuc(b.muc) }), pid => goi('toi', toi(b, pid)));
   }
   function khoa(b) {
     vaoPha(b, 'khoa', N.khoa); xa(b); hen(b, N.khoa, mo);
@@ -166,7 +168,7 @@ function taoLive({ store, Err, playerOf, mine, putW, tat = () => false, tile = (
   // ---- Noi (SSE) ----
   function chup(b) {
     const ds = [...new Set([...b.ngoi.keys(), ...b.cuoc.keys()])].map(pid => dong1(b, pid));
-    return { ban: b.id, van: b.van, pha: b.pha, tam: b.pha === 'nghi' && tat(b.goc), con: con(b), lau: b.lau, dien: b.dien, n: b.ngoi.size, ds, kq: b.kq, ra: b.ra, cau: b.cau, ...(coHu && { hu: b.pha === 'nghi' ? hu(b.goc) : b.hu }) };
+    return { ban: b.id, van: b.van, pha: b.pha, tam: b.pha === 'nghi' && tat(b.goc), con: con(b), lau: b.lau, dien: b.dien, n: b.ngoi.size, ds, kq: b.kq, ra: b.ra, cau: b.cau, ...(coHu && { hu: b.pha === 'nghi' ? hu(b.goc) : b.hu }), ...kemMuc(b.pha === 'nghi' ? mucCua(b.goc) : b.muc) };
   }
   function roi(b, k) {
     if (!k.song) return; k.song = false; noi--; clearInterval(k.nhip);
@@ -205,7 +207,7 @@ function taoLive({ store, Err, playerOf, mine, putW, tat = () => false, tile = (
     moCuoc(b, van);
     if ('tile' in c.body && c.body.tile !== (b.tile ?? null)) loi(400, 'Tỉ lệ trả vừa đổi. Đóng bàn rồi mở lại, hoặc đợi ván sau.');
     const l = cua !== null && typeof cua === 'object' && !Array.isArray(cua) ? Object.entries(cua) : [];
-    const [mucMin, mucMax] = mucBan[b.goc] ?? [IT_NHAT, TOI_DA]; // mucBan {} thi chi giu muc chung cua ca sanh (test)
+    const [mucMin, mucMax] = b.muc ?? [IT_NHAT, TOI_DA]; // muc chot luc mo van; khong co muc rieng thi chi giu muc chung cua ca sanh
     if (!l.length || !l.every(([k, v]) => b.luat.cua.has(k) && Number.isSafeInteger(v) && v >= mucMin && v <= TOI_DA)) loi(400, `Cửa hoặc số chip không hợp lệ. Mỗi cửa đặt số nguyên từ ${mucMin.toLocaleString('vi-VN')} chip.`);
     const lan = (b.lenh.get(pid) ?? 0) + 1; if (lan > 200) loi(429, 'Đặt quá nhiều lần trong một ván.');
     const cu = b.cuoc.get(pid), them = tong(cua), moi = { ...cu?.cua }, dat = (cu?.dat ?? 0) + them;
@@ -241,7 +243,7 @@ function taoLive({ store, Err, playerOf, mine, putW, tat = () => false, tile = (
   }
   const sanh = c => {
     const p = playerOf(c);
-    return { ban: Object.values(ban).filter(b => b.id === b.goc).map(b => ({ id: b.id, pha: tat(b.id) ? 'dong' : b.pha, con: con(b), n: b.ngoi.size, cau: b.pha === 'mo' ? b.cau.slice(0, -1).slice(-8) : b.cau.slice(-8) })), toi: p ? { chip: vi(p.id), treo: treo(p.id) } : null };
+    return { ban: Object.values(ban).filter(b => b.id === b.goc).map(b => ({ id: b.id, pha: tat(b.id) ? 'dong' : b.pha, con: con(b), n: b.ngoi.size, cau: b.pha === 'mo' ? b.cau.slice(0, -1).slice(-8) : b.cau.slice(-8), ...kemMuc(mucCua(b.id)) })), toi: p ? { chip: vi(p.id), treo: treo(p.id) } : null };
   };
 
   // Cam ket cua van dang nhan cuoc: trinh duyet DEV hoi truoc khi dat
@@ -303,4 +305,4 @@ function congNgoai({ store: { q, tx }, vi, tru, cong, hoanTra, loi, env, chan, n
     }),
   };
 }
-module.exports = { traTheo, taoLive, LUAT, xepLaiShoe, NHA_CUNG_CAP, MUC_BAN };
+module.exports = { traTheo, taoLive, LUAT, xepLaiShoe, NHA_CUNG_CAP, MUC_BAN, IT_NHAT, TOI_DA };

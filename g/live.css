@@ -271,6 +271,7 @@ dialog.g-live[open] #body{max-width:none;height:100%}
 #dlg .lvr .lv-chip button{flex:none;width:clamp(40px,calc(var(--u)*13),104px);height:clamp(40px,calc(var(--u)*13),104px);font-size:clamp(12px,calc(var(--u)*3.6),28px);border-radius:50%;font-weight:800;color:#1c1009;box-shadow:0 4px 8px #000b;transition:transform .15s}
 #dlg .lvr .lv-chip button:not([data-tu]){background:radial-gradient(#fffaf0 0 50%,#d9b36a 51% 55%,#0000 56%),repeating-conic-gradient(var(--k) 0 32deg,#fff 32deg 45deg)}
 #dlg .lvr .lv-chip button[data-tu]{color:#ffe9a6;text-shadow:0 1px 2px #000}
+#dlg .lvr .lv-chip button:disabled{opacity:.35;filter:grayscale(1);box-shadow:none;cursor:default}
 #dlg .lvr .lv-chip [aria-pressed=true]{transform:translateY(-5px) scale(1.08);outline:3px solid #ffe08a;outline-offset:1px;box-shadow:0 0 16px #ffd65c}
 .lv-nut{grid-area:nut;display:flex;justify-content:center;align-items:center;gap:8px;min-width:0}
 .lv-nut span{display:none}

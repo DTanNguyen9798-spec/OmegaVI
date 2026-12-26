@@ -7,7 +7,7 @@ const J = x => JSON.parse(JSON.stringify(x));
 test('chọn mức: cố định; tự hạ theo hàng chờ hoặc p95, không bao giờ nâng quá mức cố định', () => {
   assert.equal(MAC_DINH.che, 'codinh'); assert.equal(MAC_DINH.muc, 'day');
   assert.equal(chonMuc(MAC_DINH, { hang: 99, p95: 99999 }).ma, 'day');
-  const tu = { ...MAC_DINH, che: 'tu' };
+  const tu = { ...MAC_DINH, che: 'tu', nhe: { hang: 6, p95: 1000, muc: 'tu' }, nang: { hang: 20, p95: 3000, muc: 'tam' } };
   assert.equal(chonMuc(tu, { hang: 0, p95: 0 }).ma, 'day');
   assert.equal(chonMuc(tu, { hang: 6, p95: 0 }).ma, 'tu');
   assert.equal(chonMuc(tu, { hang: 0, p95: 3000 }).ma, 'tam');
@@ -49,19 +49,101 @@ test('một người gửi dồn quá phần của mình không bị ghi là má
   assert.equal(su.filter(e => e.tuChoi).length, 0);
 });
 
-test('tự hạ: vài lệnh chậm lẻ loi không hạ cấp cả trang, đủ lệnh chậm hay hàng dài mới hạ', () => {
-  const db = new (require('node:sqlite').DatabaseSync)(':memory:'), so = taoSoNghi(); let doi = 0;
-  db.exec('CREATE TABLE players(id, loai); CREATE TABLE choi_van(pid, tro, dat, tra, kb, luc)'); // bảng trang quản trị đọc tổng cược
-  const m = taoMayNghiQt({ store: { db, q: s => db.prepare(s), audit() {} }, Err: Error, admin: f => f, nghi: { tinhTrang: () => ({ doi, viec: doi, toiDa: 3 }) }, so });
-  const muc = () => m.routes['GET /api/admin/maynghi']().dangDung;
-  for (let i = 0; i < 30; i++) so.ghi({ tong: 9000, chay: 9000 });
-  assert.equal(m.mau('tienlen'), undefined, 'mặc định cố định: tải cao cũng không đổi máy');
-  db.prepare('INSERT INTO dev_maynghi VALUES(1, ?)').run(JSON.stringify({ ...MAC_DINH, che: 'tu' }));
-  assert.equal(m.mau('tienlen'), 30); assert.equal(m.mau('phom'), undefined);
-  const so2 = taoSoNghi(), m2 = taoMayNghiQt({ store: { db, q: s => db.prepare(s), audit() {} }, Err: Error, admin: f => f, nghi: { tinhTrang: () => ({ doi }) }, so: so2 });
-  so2.ghi({ tong: 9000, chay: 9000 });
-  assert.equal(m2.mau('tienlen'), undefined, 'một lệnh chậm'); assert.equal(m2.routes['GET /api/admin/maynghi']().dangDung, 'day');
-  doi = 6; assert.equal(m2.mau('tienlen'), 60, 'hàng dài'); assert.equal(muc(), 'tam');
+// Trang quản trị trên kho trong bộ nhớ, đồng hồ giả
+function gia({ tai = {}, cfg } = {}) {
+  const db = new (require('node:sqlite').DatabaseSync)(':memory:'), dong = { t: 1e9 }, so = taoSoNghi({ gio: () => dong.t }), sql = [];
+  db.exec('CREATE TABLE players(id INTEGER PRIMARY KEY, loai); CREATE TABLE choi_van(pid, tro, dat, tra, kb, luc)'); // bảng trang quản trị đọc tổng cược
+  const m = taoMayNghiQt({ store: { db, q: s => { sql.push(s); return db.prepare(s); }, audit() {} }, Err: Error, admin: f => f, nghi: { tinhTrang: () => ({ doi: tai.doi ?? 0, viec: 0, toiDa: 3 }) }, so, gio: () => dong.t });
+  if (cfg) db.prepare('INSERT INTO dev_maynghi VALUES(1, ?)').run(JSON.stringify(cfg));
+  // Mỗi 5 giây có n người (mỗi người một lệnh) chờ tong ms
+  const chay = (giay, n, tong) => { for (let i = 0; i < giay; i += 5) { dong.t += 5000; for (let p = 0; p < n; p++) so.ghi({ pid: p, tong, chay: tong }); } };
+  return { db, m, so, dong, chay, sql, get: (q = '') => m.routes['GET /api/admin/maynghi']({ query: new URLSearchParams(q) }), nong: () => m.routes['GET /api/admin/maynghi/song']() };
+}
+
+test('tự hạ: chỉ khi đông liên tục khoảng 60 giây, mức mặc định là một nửa', () => {
+  assert.deepEqual([MAC_DINH.nhe.muc, MAC_DINH.nang.muc], ['nua', 'nua']);
+  const codinh = gia(); codinh.chay(90, 30, 9000);
+  assert.equal(codinh.m.mau('tienlen'), undefined, 'mặc định cố định: tải cao cũng không đổi máy');
+  const a = gia({ cfg: { ...MAC_DINH, che: 'tu' } });
+  a.chay(55, 8, 9000);
+  assert.equal(a.m.mau('tienlen'), undefined, 'mới đông chưa đủ 60 giây');
+  a.chay(30, 8, 9000); // 20 giây đầu chưa đủ 20 lệnh để tin p95
+  assert.equal(a.m.mau('tienlen'), 120); assert.equal(a.m.mau('phom'), undefined); assert.equal(a.nong().dangDung, 'nua');
+  a.chay(25, 8, 10);
+  assert.equal(a.m.mau('tienlen'), undefined, 'hết chậm thì về mức đầy đủ');
+  a.chay(30, 8, 9000);
+  assert.equal(a.m.mau('tienlen'), undefined, 'đếm lại từ đầu');
+  // Hai đợt cách nhau một khoảng im lặng không được cộng dồn
+  const b = gia({ cfg: { ...MAC_DINH, che: 'tu' } }); b.chay(40, 8, 9000); b.dong.t += 30000; b.chay(30, 8, 9000);
+  assert.equal(b.m.mau('tienlen'), undefined);
+  // Hàng người đợi dài liên tục
+  const tai = { doi: 6 }, c = gia({ tai, cfg: { ...MAC_DINH, che: 'tu' } });
+  c.chay(30, 1, 10); assert.equal(c.m.mau('tienlen'), undefined); c.chay(40, 1, 10); assert.equal(c.m.mau('tienlen'), 120);
+});
+
+test('vài tài khoản chậm không tự kéo được p95: mỗi người góp tối đa 5 lệnh', () => {
+  const a = gia({ cfg: { ...MAC_DINH, che: 'tu' } });
+  for (let i = 0; i < 24; i++) { a.dong.t += 5000; for (let p = 0; p < 3; p++) for (let k = 0; k < 10; k++) a.so.ghi({ pid: p, tong: 9000, chay: 9000 }); }
+  const s = a.so.tom(6e4);
+  assert.deepEqual([s.n, s.nTin, a.so.phut().at(-2).n > 15], [360, 15, true]);
+  assert.equal(a.m.mau('tienlen'), undefined);
+  // Một người bắn nhiều lệnh chậm không lấn được lệnh nhanh của người khác
+  const b = taoSoNghi();
+  for (let i = 0; i < 200; i++) b.ghi({ pid: 1, tong: 9000, chay: 1 });
+  for (let p = 2; p < 102; p++) b.ghi({ pid: p, tong: 10, chay: 1 });
+  assert.equal(b.tom(6e4).p95, 10);
+});
+
+test('khuyến nghị: chậm mà máy nghĩ rảnh thì giữ đầy đủ; không khuyên mức thu lại từ 100%, in phần thu', () => {
+  const cpu = Object.fromEntries(MUC.map((m, i) => [m.ma, { lenh: { tienlen: { tb: 64 / 2 ** i }, demla: { tb: 64 / 2 ** i } } }]));
+  const muc = v => Object.fromEntries(MUC.map((m, i) => [m.ma, { tb: v[i] }]));
+  const do_ = { cpu, thu: { tienlen: { don: { muc: muc([84, 87, 90, 95, 95]) }, gioi: { muc: muc([92, 98.6, 103.4, 109, 122]) } } } };
+  const cham = khuyenNghi(do_, { n: 600, tuChoi: 3, p95: 4000, giay: 300 }, 3);
+  assert.equal(cham.muc, 'day'); assert.match(cham.chu, /không do cấp nghĩ/);
+  const ha = khuyenNghi(do_, { n: 18000, tuChoi: 0, p95: 4000, giay: 300 }, 3);
+  assert.equal(ha.muc, 'nua'); assert.match(ha.chu, /Tiến Lên 87% \/ 98,6%/);
+  const qua = khuyenNghi(do_, { n: 60000, tuChoi: 9, p95: 4000, giay: 300 }, 3); // chỉ các mức lỗ mới đủ nhẹ
+  assert.equal(qua.muc, null); assert.match(qua.chu, /Cần thêm nhân/);
+});
+
+test('trang quản trị: đường 5 giây không đụng sổ; cược nhớ đệm, có chỉ mục phủ, ngày tối đa 30', () => {
+  const a = gia(), ngay = 864e5;
+  a.db.exec("INSERT INTO players VALUES(1, 'nguoi'), (2, 'may')");
+  const them = a.db.prepare('INSERT INTO choi_van VALUES(?, ?, ?, ?, ?, ?)');
+  them.run(1, 'tienlen', 100, 50, null, a.dong.t - 1); them.run(1, 'tienlen', 0, 30, null, a.dong.t - 1); them.run(2, 'tienlen', 999, 0, null, a.dong.t - 1);
+  them.run(1, 'tienlen', 500, 0, 'ep', a.dong.t - 1); them.run(1, 'demla', 70, 0, null, a.dong.t - 31 * ngay);
+  const coSo = () => a.sql.filter(s => /choi_van/.test(s)).length;
+  for (let i = 0; i < 5; i++) assert.equal(a.nong().cuoc, undefined);
+  assert.equal(coSo(), 0);
+  const d = a.get('ngay=365');
+  assert.equal(d.ngay, 30); assert.deepEqual(d.cuoc.tienlen, { dat: 100, tra: 80, van: 1 }); assert.equal(d.cuoc.demla.dat, 0);
+  assert.equal(a.get().do, d.do, 'tệp số đo chỉ đọc một lần'); assert.equal(coSo(), 1, 'nhớ đệm');
+  a.dong.t += 6 * 6e4; a.get(); assert.equal(coSo(), 2, 'quá vài phút thì tính lại');
+  const ke = a.db.prepare('EXPLAIN QUERY PLAN ' + a.sql.find(s => /choi_van INDEXED/.test(s))).all(0).map(x => x.detail).join('; ');
+  assert.match(ke, /COVERING INDEX choi_van_mn/);
+});
+
+test('trang tự làm mới ngừng khi tab ẩn hoặc hết phiên', async () => {
+  const hen = [], nghe = {}, goi = [], gate = [];
+  let tra = 200;
+  const el = () => ({ dataset: {}, style: {}, append() {}, appendChild: x => x });
+  const document = { hidden: false, createElement: el, querySelector: el, head: el(), body: el(), getElementById: () => ({}), addEventListener: (k, f) => { (nghe[k] ??= []).push(f); } };
+  const so = { n: 0, tuChoi: 0 }, d = { muc: [], cfg: { nhe: {}, nang: {} }, song: { chuoi: [], phut5: so }, khuyenNghi: { chu: '' }, cuoc: { tienlen: {}, demla: {}, samloc: {} }, ngay: 30 };
+  const pages = {}, ctx = { document, pages, api: async () => JSON.parse(JSON.stringify(d)), esc: String, table: () => '', gate: e => gate.push(e), lamMoiQuyen() {},
+    setTimeout: f => hen.push(f), clearTimeout: () => { hen.length = 0; }, fetch: async p => { goi.push(p); return { status: tra, ok: tra === 200, json: async () => tra === 200 ? {} : { error: 'het' } }; } };
+  require('node:vm').runInNewContext(fs.readFileSync(path.join(__dirname, '../dev/maynghi-quantri.js'), 'utf8'), ctx);
+  const nhip = async () => { const f = hen.shift(); await f?.(); };
+  await pages.maynghi().catch(() => {});
+  assert.equal(hen.length, 1);
+  await nhip(); assert.deepEqual(goi, ['/api/admin/maynghi/song']); assert.equal(hen.length, 1);
+  document.hidden = true; for (const f of nghe.visibilitychange) f(); assert.equal(hen.length, 0, 'ẩn thì hủy hẹn');
+  document.hidden = false; for (const f of nghe.visibilitychange) f(); assert.equal(hen.length, 1, 'hiện lại thì chạy tiếp');
+  tra = 401; await nhip(); assert.equal(hen.length, 0, '401 thì ngừng'); assert.deepEqual(gate, ['het']);
+});
+
+test('cảnh báo ra ngoài có tên riêng cho máy nghĩ', () => {
+  const { LOAI } = require('../canhbao.js');
+  assert.ok(LOAI.may_nghi && LOAI.may_nghi_ban);
 });
 
 test('mức nghĩ thấp vẫn đi đúng luật và không nhìn bài người khác; mức đầy đủ y bản chơi', () => {
@@ -130,4 +212,7 @@ test('chỉ Chủ đổi mức, ghi nhật ký, có hiệu lực từ ván sau; 
   const so = app.q("SELECT TOTAL(dat) dat, TOTAL(tra) tra FROM choi_van WHERE tro = 'tienlen' AND kb IS NULL").get();
   assert.ok(so.dat >= 200); assert.deepEqual([b.cuoc.tienlen.dat, b.cuoc.tienlen.tra], [so.dat, so.tra]); assert.equal(b.cuoc.demla.dat, 0);
   assert.ok(b.song.phut5.n > 0, 'đo được lệnh thật');
+  const nong = await goi('GET', 'admin/maynghi/song', null, chu);
+  assert.equal(nong.st, 200, nong.error); assert.ok(nong.song.phut5.n > 0); assert.equal(nong.cuoc, undefined);
+  assert.equal((await goi('GET', 'admin/maynghi/song', null, ql)).st, 403);
 });

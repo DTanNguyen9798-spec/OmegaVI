@@ -14,11 +14,14 @@ const MUC = [
   m('qctrang', 'Bản DEV', 'Popup và bảng quảng cáo của trang', { xem: ['Quảng cáo của chính trang: popup và bảng ở sảnh.', 'GET qct', 'GET qct/xem'], sua: ['Thêm, sửa, bật tắt, xóa, tải hình và video, dọn tệp không dùng.', 'POST qct', 'POST qct/xoa', 'POST qct/tep', 'POST qct/don'] }),
   m('marketing', 'Bản DEV', 'Marketing (mô phỏng)', { xem: ['Chiến dịch, nước được duyệt, số theo ngày.', 'GET mk'], sua: ['Tạo, bật tắt, xóa chiến dịch, nhập số, bỏ duyệt nước.', 'POST mk/cd', 'POST mk/bat', 'POST mk/xoa', 'POST mk/ngay', 'POST mk/mau', 'POST mk/nuoc'] }, { chu: 'Duyệt nước được chạy' }),
   // Khong vai nao co san: mac dinh chi Chu, Chu giao them o trang Phan quyen
+  m('mucban', 'Bản DEV', 'Mức cược Casino Live', { xem: ['Mức cược từng bàn Casino Live.', 'GET mucban'] }, { chu: 'Đổi mức cược từng bàn' }),
   m('vanban', 'Bản DEV', 'Điều khoản và Riêng tư', { xem: ['Nội dung, lịch sử phiên bản, thông tin đơn vị vận hành.', 'GET vanban'], sua: ['Sửa, đặt ngày hiệu lực, đưa về mặc định.', 'POST vanban', 'POST vanban/macdinh'] }),
+  m('vungtuoi', 'Bản DEV', 'Chặn nước, hỏi ngày sinh', { xem: ['Nước đang chặn và có hỏi ngày sinh hay không.', 'GET vungtuoi'], sua: ['Đổi danh sách nước chặn, bật tắt hỏi ngày sinh.', 'POST vungtuoi'] }),
 ];
 const CHI_CHU = [
   ['Hệ số điểm và ngưỡng cả hệ thống của lệnh cần người thứ hai duyệt', 'POST pt/nguong'],
   ['Trần dung lượng tệp quảng cáo của trang', 'POST qct/tran'],
+  ['Đổi mức cược bàn Casino Live', 'POST mucban'],
   ['Đầu tư mô phỏng', 'GET dt', 'POST dt/cau', 'POST dt/day', 'POST dt/goi', 'POST dt/xem'],
   ['Giới thiệu và hoa hồng', 'GET gt', 'GET gt/cay', 'GET gt/so', 'POST gt/cau', 'POST gt/chot', 'POST gt/gan', 'POST gt/khoa', 'POST gt/xem'],
   ['Mã khuyến mãi đại lý', 'GET km', 'GET km/ma', 'GET km/nk', 'POST km/bo', 'POST km/daily', 'POST km/khoa', 'POST km/tao'],
@@ -26,7 +29,7 @@ const CHI_CHU = [
   ['Nhiều tài khoản', 'GET datk', 'GET datk/nghi', 'POST datk/khoa'],
   ['Bàn bài và ép bài', 'GET ban/ds', 'GET ban/xem', 'POST ban/che', 'POST ban/dat', 'POST ban/nuoc', 'POST ban/ra', 'POST ban/rut', 'POST ban/vao'],
   ['Cấp máy', 'GET maycap', 'POST maycap/dat', 'POST maycap/datlai', 'POST maycap/hoc'],
-  ['Máy nghĩ: đo tải và cấp nghĩ', 'GET maynghi', 'POST maynghi/dat'],
+  ['Máy nghĩ: đo tải và cấp nghĩ', 'GET maynghi', 'GET maynghi/song', 'POST maynghi/dat'],
   ['Mở lại nhận cược, so kỳ và dự báo', 'GET dungcuoc', 'POST dungcuoc/mo', 'GET qt/bc/kytinh'],
   ['Tự ngừng trò trả lệch: bật tắt, mở lại trò', 'GET caudao', 'POST caudao/bat', 'POST caudao/mo'],
   ['Gói chip, tỉ giá và thẻ cào giả lập', 'POST ch/goi', 'POST nr/cau', 'POST nr/the'],
@@ -48,7 +51,7 @@ const MAC_DINH = {
 // Mot duong lam hai viec khac quyen nhau: xem them noi dung lenh
 const THEO_BODY = { 'POST ch/khoa': b => b.khoa === false ? 'cuahang.duyet' : 'cuahang.sua' };
 // Lien ket qt-*.html o trang quan tri: hien cho ai doc duoc duong nay
-const LIEN_KET = { 'qt-hotro.html': 'GET ht', 'qt-cuahang.html': 'GET ch', 'qt-naprut.html': 'GET nr', 'qt-marketing.html': 'GET mk', 'qt-lehoi.html': 'GET lh', 'qt-khoiphuc.html': 'GET kp', 'qt-datk.html': 'GET datk', 'qt-dautu.html': 'GET dt', 'qt-gioithieu.html': 'GET gt', 'qt-khuyenmai.html': 'GET km', 'qt-vanban.html': 'GET vanban' };
+const LIEN_KET = { 'qt-hotro.html': 'GET ht', 'qt-cuahang.html': 'GET ch', 'qt-naprut.html': 'GET nr', 'qt-marketing.html': 'GET mk', 'qt-lehoi.html': 'GET lh', 'qt-khoiphuc.html': 'GET kp', 'qt-datk.html': 'GET datk', 'qt-dautu.html': 'GET dt', 'qt-gioithieu.html': 'GET gt', 'qt-khuyenmai.html': 'GET km', 'qt-vanban.html': 'GET vanban', 'qt-vungtuoi.html': 'GET vungtuoi' };
 // Noi vao cau giai thich han muc o muc Phan quyen (admin-pt.js)
 const HAN_MUC_THEM = '; mức phát chip và cộng tay nạp giả lập. Giao đơn chờ của cửa hàng mô phỏng không tính vào hạn mức này';
 module.exports = { HAN_MUC_THEM, MUC, AI_CUNG, NHAT_KY_CHU, CHI_CHU, MAC_DINH, THEO_BODY, LIEN_KET };
