@@ -12,6 +12,8 @@
   const KHOA = 'omegavi_dohoa', viec = new Map(), nghe = [], goc = document.documentElement || { dataset: {}, classList: { toggle() {} } };
   let chon = MUC[doc('localStorage', KHOA)] ? doc('localStorage', KHOA) : 'auto';
   let muc = chon !== 'auto' ? chon : MUC[doc('sessionStorage', KHOA)] ? doc('sessionStorage', KHOA) : 'cao';
+  let trongTro = false; // nut Do hoa va muc giam trong tung tro: chi bat khi goi DH.batTrongTro() (hien chi ban DEV goi, o dev/sanh.js)
+  const luc = {};
   let so = 0, raf = 0, truoc = 0, cho = 0, tong = 0, n = 0;
   const hoan = () => { cho = performance.now() + 2000; tong = n = 0; }; // vua mo trang, doi muc, mo tro: chua do
   const hen = () => { if (!raf && viec.size && !document.hidden) raf = requestAnimationFrame(chay); };
@@ -30,7 +32,17 @@
     }
     hen();
   }
-  function ap() { goc.dataset.dohoa = muc; hoan(); nghe.forEach(f => f()); }
+  const o = (v, t) => `<option value="${v}" ${chon === v ? 'selected' : ''}>${t}</option>`;
+  // Nut Do hoa trong tro: hinh va chu do trang tri, o <select> trong suot phu len ca nut nen cham dau cung mo
+  const vietNut = nut => { const s = nut.querySelector('select'); if (!s) return; s.innerHTML = luaChon(true); nut.querySelector('.dh-muc').textContent = chon === 'auto' ? 'Tự động' : MUC[chon].ten; };
+  const napNut = (nut, id) => {
+    nut.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" d="M2 6h9M18 6h4M2 12h2M11 12h11M2 18h10M19 18h3"/><circle cx="14.5" cy="6" r="2.6"/><circle cx="7.5" cy="12" r="2.6"/><circle cx="15.5" cy="18" r="2.6"/></svg><small aria-hidden="true">Đồ hoạ</small><i class="dh-muc" aria-hidden="true"></i><select ${id ? `id="${id}" ` : ''}aria-label="Đồ hoạ"></select>`;
+    nut.querySelector('select').onchange = e => window.DH.chon(e.target.value); vietNut(nut);
+  };
+  const luaChon = gon => o('auto', chon === 'auto' && !gon ? `Tự động (${MUC[muc].ten})` : 'Tự động') + Object.entries(MUC).map(([k, m]) => o(k, m.ten)).join('');
+  // Muc dang ap cho hoat canh rieng cua tung tro; null: giu nguyen nhu truoc (muc Cao, hoac chua bat)
+  const giam = () => trongTro && muc !== 'cao' ? MUC[muc] : null;
+  function ap() { goc.dataset.dohoa = muc; hoan(); nghe.forEach(f => f()); document.querySelectorAll?.('.dh-nut').forEach(vietNut); }
   window.DH = {
     cfg: () => MUC[muc],
     chonHien: () => chon, // Tu dong hoac ten muc da chon tay
@@ -40,6 +52,23 @@
     vong(f, hz) { viec.set(++so, { f, hz, luc: -1e9 }); hen(); return so; },
     thoi(id) { viec.delete(id); },
     khiDoi(f) { nghe.push(f); },
+    giam, napNut,
+    dprTro: k => Math.min(k, giam()?.dpr ?? k), // do net canvas cua tro tu ve bang requestAnimationFrame
+    // Tro tu goi requestAnimationFrame: true thi bo qua khung nay cho dung so khung/giay cua muc dang chon
+    nghiKhung(ten, t) { const m = giam(); if (!m) return false; if (t - (luc[ten] ?? -1e9) < 1000 / m.tro - 6) return true; luc[ten] = t; return false; },
+    // Nut Do hoa trong thanh thong tin cua moi tro. Tro ve lai #body thi gan lai dung nut do. Bo tro ban ca (lu-tro) co nut rieng
+    batTrongTro() {
+      const dlg = document.getElementById('dlg'), than = document.getElementById('body');
+      if (trongTro || !window.MutationObserver || !dlg || !than) return;
+      trongTro = true; goc.classList.add('dh-tro');
+      const nut = document.createElement('label'); nut.className = 'dh-nut'; napNut(nut);
+      const gan = () => {
+        if (nut.isConnected || !/(^| )g-/.test(dlg.className) || dlg.classList.contains('lu-tro')) return;
+        const cho = than.querySelector('.lv-tren,.bn-tren,h2+p'); if (cho) { vietNut(nut); cho.append(nut); }
+      };
+      gan();
+      new MutationObserver(gan).observe(than, { childList: true, subtree: true });
+    },
     chon(v) {
       chon = MUC[v] ? v : 'auto'; muc = MUC[chon] ? chon : 'cao';
       ghi('localStorage', KHOA, chon); ghi('sessionStorage', KHOA, muc); ap();
@@ -53,8 +82,7 @@
   const menu = views.menu;
   views.menu = () => {
     menu();
-    const o = (v, t) => `<option value="${v}" ${chon === v ? 'selected' : ''}>${t}</option>`;
-    document.getElementById('calm').closest('label').insertAdjacentHTML('beforebegin', `<label class="row">Đồ hoạ<select id="dohoa">${o('auto', chon === 'auto' ? `Tự động (${MUC[muc].ten})` : 'Tự động')}${Object.entries(MUC).map(([k, m]) => o(k, m.ten)).join('')}</select></label>`);
+    document.getElementById('calm').closest('label').insertAdjacentHTML('beforebegin', `<label class="row">Đồ hoạ<select id="dohoa">${luaChon()}</select></label>`);
     document.getElementById('dohoa').onchange = e => window.DH.chon(e.target.value);
   };
 })();

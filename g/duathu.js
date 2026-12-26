@@ -232,7 +232,7 @@ function dtVeSan(c, W, H, cuon) {
   for (let i = 0; i < 70; i++) { const y = tr + 3 + (i * 37) % (H - tr - 4), sau = (y - tr) / (H - tr), x = ((i * 91.7 - cuon * (.6 + sau)) % (W + 30) + W + 30) % (W + 30) - 15; c.fillRect(x, y, 4 + sau * 9, 1.2); }
 }
 function dtKich(cv) { // co canvas that theo co hien tren man, toi da 2 diem anh
-  const k = Math.min(2, window.devicePixelRatio || 1), W = cv.clientWidth || 340, H = cv.clientHeight || 230;
+  const k0 = Math.min(2, window.devicePixelRatio || 1), k = window.DH?.dprTro?.(k0) ?? k0, W = cv.clientWidth || 340, H = cv.clientHeight || 230;
   if (cv.width !== Math.round(W * k) || cv.height !== Math.round(H * k)) { cv.width = Math.round(W * k); cv.height = Math.round(H * k); }
   const c = cv.getContext('2d'); c.setTransform(k, 0, 0, k, 0, 0);
   return [c, W, H];
@@ -277,6 +277,7 @@ function dtChay(bat) {
   const buoc = now => {
     const cv = $('dtSan');
     if (tok !== dtTok || !cv?.getContext || cv.isConnected === false) return;
+    if (window.DH?.nghiKhung?.('duathu', now)) { dtKhung = requestAnimationFrame(buoc); return; }
     const t = bat === undefined ? (dtVan ? dtVan.het : null) : Math.max(0, (now - bat) / 1000);
     if (bat !== undefined && t >= dtVan.het) return dtXong?.();
     dtVeDua(cv, dtVan, t, now);
