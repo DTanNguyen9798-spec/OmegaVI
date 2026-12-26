@@ -68,6 +68,13 @@ C. Các trò còn lại: đối chiếu đặc tả và dựng hình mới, mỗ
 - Sự kiện lễ (26/12): Tết Tây, Tết Ta, Trung Thu, Noel, 30/4, 1/5, 2/9; quản trị thêm hình; hiện ở sảnh, popup, bảng quảng cáo, hàng chữ chạy trên đầu.
 - Quảng cáo và popup chung cho trang (26/12): nhận hình động, video ngắn, gắn link; chọn hiện ở bảng, popup hay cả hai. Đang làm cùng phần sự kiện lễ.
 
+## Chủ dự án chốt ngày 26/12 (khuyến mãi nạp, làm TRƯỚC mục "Sẵn sàng")
+1. Nhớ thiết bị ngay cả khi xóa tài khoản (không cho nhận lại khuyến mãi). Người nhận khuyến mãi phải xác minh bằng số điện thoại. Cùng máy được dùng hai số điện thoại; lạm dụng thì cảnh cáo hai lần, lần ba khóa tài khoản.
+2. Tỉ lệ 1 bị lợi dụng: tăng tỉ lệ thua trong các trò (nhà cái lời nhiều hơn), không giảm thưởng. Cần lưu ý tỉ lệ trả công khai trên trang phải được cập nhật cho đúng.
+3. Chip nhận giữa lúc đang dở khuyến mãi (mua cửa hàng, quà): giữ đến khi xong hết. Đồng ý.
+4. "Xác nhận bào": tiền nạp và tiền đã thắng rút được ngay, chỉ bỏ phần thưởng chưa trả. Cố tình làm ba lần thì khóa tài khoản.
+Chờ chủ dự án: nhà cung cấp SMS (tốn tiền, cần tài khoản dịch vụ, không tự làm), và phạm vi "tăng tỉ lệ thua" (toàn bộ trò hay chỉ người nhận khuyến mãi).
+
 ## Sẵn sàng (làm từ trên xuống)
 **Ca `ca-2612-0115` (rạng sáng 26/12), đã push:**
 - Ô Keno, lá Phỏm và Mậu Binh, ô Leo Tháp chạm được từ 40px. Mậu Binh vào "Bàn bài" DEV. 132 chuỗi dịch còn thiếu (máy dịch). Chữ tràn ở máy tính, điện thoại ngang.
