@@ -2754,4 +2754,28 @@ Số chip còn lại ít hơn khoản nạp nên khoản này không nhận khuy
 Đang có khuyến mãi nạp: mỗi ván đặt nhiều nhất # chip.|Une promotion de dépôt est en cours : au plus # jetons par manche.
 Đang có khuyến mãi nạp chưa xong: lúc này rút được nhiều nhất # chip.|Une promotion de dépôt n'est pas terminée : vous pouvez retirer jusqu'à # jetons.
 Phần còn lại rút được khi xong hết điều kiện.|Le reste pourra être retiré une fois toutes les conditions remplies.
+Máy này đã đủ # người nhận khuyến mãi.|# personnes ont déjà pris des promotions sur cet appareil.
+Máy này đã đủ hai người nhận khuyến mãi, nên không nhận thêm được.|This device already has two people who claimed promotions, so no more can be claimed.
+Khuyến mãi này đã được nhận trên máy này hoặc bằng số này.|Cette promotion a déjà été prise sur cet appareil ou avec ce numéro.
+Đã xin gửi mã quá nhiều lần.|Trop de codes demandés.
+Đã thử quá nhiều số điện thoại.|Trop de numéros de téléphone essayés.
+Thử lại sẽ bị cảnh cáo, lần # khóa tài khoản.|Réessayer entraîne un avertissement ; le numéro # verrouille le compte.
+Cảnh cáo lần # trên #.|Avertissement # sur #.
+Tài khoản bị khóa vì lạm dụng khuyến mãi.|Compte verrouillé pour abus de promotions.
+Thưởng đã bị bỏ vì bào khuyến mãi.|Le bonus a été annulé pour abus de promotions.
+Lần # khóa tài khoản.|L'avertissement # verrouille le compte.
+Khuyến mãi chưa mở vì chưa có dịch vụ gửi mã xác minh.|Les promotions ne sont pas encore ouvertes, faute de service d'envoi des codes de vérification.
+Cần xác minh số điện thoại trước khi nhận khuyến mãi.|Vérifiez votre numéro de téléphone avant de prendre des promotions.
+Đợi # giây rồi xin mã khác.|Attendez # secondes avant de demander un autre code.
+Số này đã nhận quá nhiều mã hôm nay.|Ce numéro a reçu trop de codes aujourd'hui.
+Thử lại ngày mai.|Réessayez demain.
+Chưa gửi được mã.|Le code n'a pas pu être envoyé.
+Mã không đúng hoặc đã hết hạn.|Le code est incorrect ou a expiré.
+Số này đang dùng cho tài khoản khác.|Ce numéro est utilisé par un autre compte.
+Gửi mã|Envoyer le code
+Mã xác minh|Code de vérification
+Xác minh|Vérifier
+Đã gửi mã.|Code envoyé.
+Mã giả lập, không gửi tin nhắn nào|Code simulé, aucun message n'est envoyé
+Đã xác minh số điện thoại.|Numéro de téléphone vérifié.
 `);

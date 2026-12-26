@@ -93,12 +93,13 @@
 <section class="dev"><h2>Riêng bản DEV</h2>
 <p>Bản thử này lưu thêm:</p>
 <ul>
-<li>Cookie <code>ov_choi_dev</code> (đăng nhập) và <code>ov_may_dev</code> (số ngẫu nhiên để nhận ra nhiều tài khoản trên một máy), mỗi cái 30 ngày. Dấu thiết bị và dấu mạng lưu ở dạng mã băm, giữ 30 ngày.</li>
+<li>Cookie <code>ov_choi_dev</code> (đăng nhập) và <code>ov_may_dev</code> (số ngẫu nhiên để nhận ra nhiều tài khoản trên một máy): cái đầu 30 ngày, cái sau một năm. Dấu thiết bị và dấu mạng lưu ở dạng mã băm, giữ 30 ngày.</li>
 <li>Dấu mạng lúc đăng ký, dạng mã băm, giữ tới khi xóa tài khoản. Xóa rồi thì còn mã băm của tên cũ.</li>
 <li><code>ov_camket</code> trong trình duyệt: cam kết và biên lai các ván máy chủ rút.</li>
 <li><code>ov_nhacgio</code> trong trình duyệt: mốc giờ chơi đã nhắc.</li>
 <li>Số điện thoại nếu bạn nhập; phiếu hỗ trợ; quan hệ giới thiệu; đơn thử của mục nạp, rút, mua và đầu tư; giới hạn chơi bạn tự đặt; sổ các ván.</li>
+<li>Khi bạn nhận hoặc xin nhận khuyến mãi nạp: dấu thiết bị dạng mã băm, khuyến mãi đã nhận và cảnh cáo lạm dụng khuyến mãi, giữ một năm. Nếu có xác minh số điện thoại để nhận khuyến mãi thì chỉ lưu mã băm và ba số cuối của số đó.</li>
 </ul>
-<p>Xóa tài khoản thì số điện thoại và dấu thiết bị bị xóa. Phiếu hỗ trợ và các đơn thử còn giữ.</p></section>
+<p>Xóa tài khoản thì số điện thoại bạn đã nhập và dấu thiết bị bị xóa, trừ khi bạn đã nhận hoặc xin nhận khuyến mãi nạp: khi đó mã băm của thiết bị (và của số đã xác minh) còn giữ tới một năm, không kèm tên, để không nhận lại khuyến mãi trên cùng máy. Phiếu hỗ trợ và các đơn thử còn giữ.</p></section>
 </article>
 </main><script src="vanban.js"></script></body></html>

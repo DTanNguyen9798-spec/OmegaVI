@@ -2754,4 +2754,28 @@ Số chip còn lại ít hơn khoản nạp nên khoản này không nhận khuy
 Đang có khuyến mãi nạp: mỗi ván đặt nhiều nhất # chip.|Há uma promoção de depósito ativa: no máximo # fichas por ronda.
 Đang có khuyến mãi nạp chưa xong: lúc này rút được nhiều nhất # chip.|Há uma promoção de depósito por concluir: pode levantar até # fichas.
 Phần còn lại rút được khi xong hết điều kiện.|O restante pode ser levantado quando cumprir todos os requisitos.
+Máy này đã đủ # người nhận khuyến mãi.|Já há # pessoas que aceitaram promoções neste dispositivo.
+Máy này đã đủ hai người nhận khuyến mãi, nên không nhận thêm được.|This device already has two people who claimed promotions, so no more can be claimed.
+Khuyến mãi này đã được nhận trên máy này hoặc bằng số này.|Esta promoção já foi aceite neste dispositivo ou com este número.
+Đã xin gửi mã quá nhiều lần.|Foram pedidos demasiados códigos.
+Đã thử quá nhiều số điện thoại.|Foram tentados demasiados números de telefone.
+Thử lại sẽ bị cảnh cáo, lần # khóa tài khoản.|Tentar de novo dá um aviso; o aviso # bloqueia a conta.
+Cảnh cáo lần # trên #.|Aviso # de #.
+Tài khoản bị khóa vì lạm dụng khuyến mãi.|Conta bloqueada por abuso de promoções.
+Thưởng đã bị bỏ vì bào khuyến mãi.|O bónus foi cancelado por abuso de promoções.
+Lần # khóa tài khoản.|O aviso # bloqueia a conta.
+Khuyến mãi chưa mở vì chưa có dịch vụ gửi mã xác minh.|As promoções ainda não abriram porque não há serviço para enviar códigos de verificação.
+Cần xác minh số điện thoại trước khi nhận khuyến mãi.|Verifique o seu número de telefone antes de aceitar promoções.
+Đợi # giây rồi xin mã khác.|Aguarde # segundos antes de pedir outro código.
+Số này đã nhận quá nhiều mã hôm nay.|Este número já recebeu demasiados códigos hoje.
+Thử lại ngày mai.|Tente de novo amanhã.
+Chưa gửi được mã.|Não foi possível enviar o código.
+Mã không đúng hoặc đã hết hạn.|O código está errado ou expirou.
+Số này đang dùng cho tài khoản khác.|Este número está a ser usado por outra conta.
+Gửi mã|Enviar código
+Mã xác minh|Código de verificação
+Xác minh|Verificar
+Đã gửi mã.|Código enviado.
+Mã giả lập, không gửi tin nhắn nào|Código simulado, nenhuma mensagem é enviada
+Đã xác minh số điện thoại.|Número de telefone verificado.
 `);

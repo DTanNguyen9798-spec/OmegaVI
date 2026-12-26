@@ -2754,4 +2754,28 @@ Số chip còn lại ít hơn khoản nạp nên khoản này không nhận khuy
 Đang có khuyến mãi nạp: mỗi ván đặt nhiều nhất # chip.|Eine Einzahlungsaktion läuft: höchstens # Chips pro Runde.
 Đang có khuyến mãi nạp chưa xong: lúc này rút được nhiều nhất # chip.|Eine Einzahlungsaktion ist offen: derzeit höchstens # Chips auszahlbar.
 Phần còn lại rút được khi xong hết điều kiện.|Der Rest ist auszahlbar, wenn alle Bedingungen erfüllt sind.
+Máy này đã đủ # người nhận khuyến mãi.|Auf diesem Gerät haben bereits # Personen Aktionen angenommen.
+Máy này đã đủ hai người nhận khuyến mãi, nên không nhận thêm được.|This device already has two people who claimed promotions, so no more can be claimed.
+Khuyến mãi này đã được nhận trên máy này hoặc bằng số này.|Diese Aktion wurde auf diesem Gerät oder mit dieser Nummer bereits angenommen.
+Đã xin gửi mã quá nhiều lần.|Zu viele Codes angefordert.
+Đã thử quá nhiều số điện thoại.|Zu viele Telefonnummern ausprobiert.
+Thử lại sẽ bị cảnh cáo, lần # khóa tài khoản.|Ein weiterer Versuch führt zu einer Verwarnung; Verwarnung # sperrt das Konto.
+Cảnh cáo lần # trên #.|Verwarnung # von #.
+Tài khoản bị khóa vì lạm dụng khuyến mãi.|Konto wegen Missbrauchs von Aktionen gesperrt.
+Thưởng đã bị bỏ vì bào khuyến mãi.|Der Bonus wurde wegen Missbrauchs von Aktionen gestrichen.
+Lần # khóa tài khoản.|Verwarnung # sperrt das Konto.
+Khuyến mãi chưa mở vì chưa có dịch vụ gửi mã xác minh.|Aktionen sind noch nicht geöffnet, weil es keinen Dienst für Bestätigungscodes gibt.
+Cần xác minh số điện thoại trước khi nhận khuyến mãi.|Bestätigen Sie Ihre Telefonnummer, bevor Sie Aktionen annehmen.
+Đợi # giây rồi xin mã khác.|Warten Sie # Sekunden, bevor Sie einen neuen Code anfordern.
+Số này đã nhận quá nhiều mã hôm nay.|Diese Nummer hat heute zu viele Codes erhalten.
+Thử lại ngày mai.|Versuchen Sie es morgen wieder.
+Chưa gửi được mã.|Der Code konnte nicht gesendet werden.
+Mã không đúng hoặc đã hết hạn.|Der Code ist falsch oder abgelaufen.
+Số này đang dùng cho tài khoản khác.|Diese Nummer wird von einem anderen Konto verwendet.
+Gửi mã|Code senden
+Mã xác minh|Bestätigungscode
+Xác minh|Bestätigen
+Đã gửi mã.|Code gesendet.
+Mã giả lập, không gửi tin nhắn nào|Simulierter Code, es wird keine Nachricht gesendet
+Đã xác minh số điện thoại.|Telefonnummer bestätigt.
 `);

@@ -133,9 +133,9 @@ test('Casino Live: mang chip vao ban mat cau tra loi thi khong nap hai lan; lenh
   const r = await nap(500); assert.equal(r.ok, true, r.error); assert.equal(ban(), 1500); assert.equal(n.chip(), 98500);
   const b = s.app.casino.ban.longho, ngoi = http.get({ host: '127.0.0.1', port: s.app.server.address().port, path: '/api/live/nghe?ban=longho', headers: { cookie: s.ck }, agent: false }, x => x.resume()); ngoi.on('error', () => {}); t.after(() => ngoi.destroy());
   await doi(() => b.pha === 'dat', 'ban khong mo van');
-  const lenh = { uid: s.id, ban: b.id, van: b.van, ma: 'lenh-thu-0001', cua: { d: 100 } };
+  const lenh = { uid: s.id, ban: b.id, van: b.van, ma: 'lenh-thu-0001', cua: { d: 1000 } }; // Rong Ho: muc toi thieu 1.000 chip moi cua
   for (let i = 0; i < 3; i++) { const x = await s.goi('POST', 'live/dat', lenh); assert.equal(x.status, 200, JSON.stringify(x.json)); }
-  assert.equal(ban(), 1400);
+  assert.equal(ban(), 500);
 });
 
 test('lan luu mat cau tra loi: khong coi la noi khac sua, khong dong tro; noi khac sua that thi van nap ban moi', async t => {
@@ -159,7 +159,7 @@ test('lay cam ket hay hoi dieu ma mang im lang: het gio thi van di tiep, nut kho
   n.L('dhThu += 5000'); await co('dvHoi', n.L('dvHoi(w.live.dieu)')); assert.equal(hoi, 2, 'tu hoi lai duoc'); assert.equal(n.mang.gui.length, gui);
   // Casino Live: cam ket im lang thi lenh dat van toi may chu, truoc khi chinh lenh dat het gio
   const g0 = n.mang.gui.length; n.mang.hong = p => p.includes('congbang/live') ? 'treo' : null;
-  await co('live', n.L("window.fetch('/api/live/dat', { method: 'POST', signal: AbortSignal.timeout(10000), body: JSON.stringify({ uid: 1, ban: 'longho', van: 1, ma: 'lenh-thu-0009', cua: { d: 100 } }) })"));
+  await co('live', n.L("window.fetch('/api/live/dat', { method: 'POST', signal: AbortSignal.timeout(10000), body: JSON.stringify({ uid: 1, ban: 'longho', van: 1, ma: 'lenh-thu-0009', cua: { d: 1000 } }) })"));
   assert.deepEqual(n.mang.gui.slice(g0).map(([p, b]) => [p, b.camKet]), [['/api/live/dat', undefined]]);
 });
 
@@ -238,7 +238,7 @@ test('Cao The: mat cau tra loi thi ve lai the chua cao, khong noi truoc thang th
 
 test('Casino Live: gui lai cung ma thi gui dung than lenh lan dau, /toi khong bao oan la khong khop', async t => {
   const s = await mo(t), n = await s.sanh(), T = require('../congbang-tinh.js'), kho = {}; n.L('globalThis').localStorage = { getItem: k => kho[k] ?? null, setItem: (k, v) => { kho[k] = v; } };
-  const luu = () => JSON.parse(kho.ov_camket ?? '{}'), gui = (ma, van = 7) => n.L(`window.fetch('/api/live/dat', { method: 'POST', signal: AbortSignal.timeout(10000), body: JSON.stringify({ uid: 1, ban: 'longho', van: ${van}, ma: '${ma}', cua: { d: 100 } }) })`);
+  const luu = () => JSON.parse(kho.ov_camket ?? '{}'), gui = (ma, van = 7) => n.L(`window.fetch('/api/live/dat', { method: 'POST', signal: AbortSignal.timeout(10000), body: JSON.stringify({ uid: 1, ban: 'longho', van: ${van}, ma: '${ma}', cua: { d: 1000 } }) })`);
   let hoi = 0;
   n.mang.hong = p => p.includes('congbang/live') ? (hoi++, hoi === 1 ? 'treo' : null) : null;
   // Lan 1: hoi cam ket treo, lenh toi noi khong kem cam ket. Lan 2 cung ma: than phai y het, khong ghi cam ket vao may

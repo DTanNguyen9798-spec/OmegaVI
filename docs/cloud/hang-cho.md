@@ -51,7 +51,7 @@ C. Các trò còn lại: đối chiếu đặc tả và dựng hình mới, mỗ
 8. Phân quyền kiểu ERP (chủ dự án giao 25/12): Chủ tự tạo, sửa vai trò và tick từng quyền (xem, sửa, duyệt) cho mỗi mục của trang quản trị; gán vai trò cho tài khoản. Máy chủ chặn theo đúng quyền đó (không chỉ ẩn nút), mục chưa khai quyền thì chỉ Chủ; chỉ Chủ chỉnh được phân quyền; bốn vai đang có giữ nguyên quyền làm mặc định; ghi nhật ký mọi lần đổi; agent khác review trước khi push.
 
 ## Chủ dự án giao thêm ngày 26/12 (làm TRƯỚC mục "Sẵn sàng")
-- Casino Live: mỗi bàn một mức cược riêng (chủ dự án chốt). Làm ở DEV, chỉnh được trong quản trị, LIVE giữ nguyên. Mức mặc định tự chọn, mỗi cửa: Xóc Đĩa 10-100.000; Sicbo 100-500.000; Roulette 100-1 triệu; Rồng Hổ 1.000-10 triệu; Baccarat 10.000-1 tỷ. Máy chủ chặn đúng mức, bộ lọc mức ở sảnh hiện lại. Làm sau khi xong điều kiện cược (cùng đụng chip).
+- Casino Live: mỗi bàn một mức cược riêng (chủ dự án chốt). LÀM XONG DEV (ca `ca-2612-0515`, commit 1167ca7 và sau đó): máy chủ (`MUC_BAN` trong `live.js`, chỉ DEV truyền vào qua `server.js`) và giao diện (`BANL.muc` trong `g/live.js`) khớp, có test; chip dưới mức bàn bị khóa, chip hiện tại tự nhảy lên mức tối thiểu. CÒN: ô chỉnh mức từng bàn trong quản trị (hiện mức là hằng số), test giao diện cho việc khóa chip. (Hộp nhập tay đã kiểm mức tối thiểu, ca 0615.) Làm ở DEV, chỉnh được trong quản trị, LIVE giữ nguyên. Mức mặc định tự chọn, mỗi cửa: Xóc Đĩa 10-100.000; Sicbo 100-500.000; Roulette 100-1 triệu; Rồng Hổ 1.000-10 triệu; Baccarat 10.000-1 tỷ. Máy chủ chặn đúng mức, bộ lọc mức ở sảnh hiện lại. Làm sau khi xong điều kiện cược (cùng đụng chip).
 - Điều kiện cược và trần rút chỉnh trong quản trị; chặn theo nước và bật/tắt hỏi ngày sinh trong quản trị; Điều khoản, Riêng tư dịch và sửa được; đo tải máy nghĩ có biểu đồ, nhiều cấp, cảnh báo, ước tính doanh thu.
 - Chủ dự án chốt (26/12): thua sạch chip vẫn GIỮ điều kiện cược còn lại, không tự xóa.
 - Khuyến mãi nạp, luật chủ dự án chốt lại (26/12, thay mọi cách hiểu trước). Làm sau khi review xong điều kiện cược (commit 38fb7dd):
@@ -76,6 +76,18 @@ C. Các trò còn lại: đối chiếu đặc tả và dựng hình mới, mỗ
 Chủ dự án chốt tiếp (26/12): làm khung xác minh SĐT trên DEV; trên DEV tạm TẮT xác minh SĐT để test (có cờ, mặc định bật ở LIVE, LIVE chưa có nhà cung cấp thì khuyến mãi không mở); xác minh SĐT chỉ áp cho người NHẬN khuyến mãi, không áp cho mọi người chơi.
 Chờ chủ dự án: nhà cung cấp SMS (tốn tiền, cần tài khoản dịch vụ, không tự làm), và phạm vi "tăng tỉ lệ thua" (toàn bộ trò hay chỉ người nhận khuyến mãi).
 
+## Chủ dự án chốt (26/12, sau báo cáo cb849a1)
+- Người bị khóa vì bào cố tình: GIỮ chip, KHÔNG rút được cho đến khi quản trị gỡ khóa. (Không làm kiểu "rút ngay".)
+- Nhà cung cấp SMS: để chủ dự án tự xử khi lên LIVE; ở DEV mọi việc vẫn làm theo khung hiện có, không chọn nhà cung cấp.
+
+## Ca `ca-2612-0515` (26/12, từ 05:15 UTC): ghi trước khi dừng
+- Bước 1 (test): cả bộ 1.535/1.535 đạt ở commit 3e355d5.
+- Bước 2 (nạp việc): làm mức cược Casino Live theo "Chủ dự án giao thêm ngày 26/12" ở DEV (máy chủ + giao diện + khóa chip dưới mức). Chưa làm: ô chỉnh mức từng bàn trong quản trị; hộp chip nhập tay chưa kiểm mức; test giao diện cho khóa chip.
+- Bước 3 (giao diện): chưa soi ảnh chụp ở 3 cỡ màn; khóa chip chỉ có kiểm tra cú pháp và bộ test.
+- Bước 4 (review độc lập): CHƯA. Mức cược đụng chip ở DEV, cần agent khác người viết review trước khi gộp.
+- Bước 5 (test thiếu): đã thêm test máy chủ (`muc cuoc tung ban`) và test giao diện khớp máy chủ; chưa test khóa chip ở giao diện.
+- Dừng vì hết lượt chạy của ca này, không vì bị chặn. Ca sau làm tiếp: review mức cược, ô quản trị, hộp chip nhập tay.
+
 ## Sẵn sàng (làm từ trên xuống)
 **Ca `ca-2612-0115` (rạng sáng 26/12), đã push:**
 - Ô Keno, lá Phỏm và Mậu Binh, ô Leo Tháp chạm được từ 40px. Mậu Binh vào "Bàn bài" DEV. 132 chuỗi dịch còn thiếu (máy dịch). Chữ tràn ở máy tính, điện thoại ngang.
@@ -99,16 +111,17 @@ Còn lại cần chủ dự án hoặc máy thật: "Chờ bạn", tiền thật
 - Ngoài hạn, chờ chủ dự án: tiền thật (ý kiến luật sư có chữ ký, tên công ty, số giấy phép CGA); đưa game lên mạng.
 
 ## Chờ bạn
-Trả lời được câu nào thì trả lời; chưa trả lời thì việc khác vẫn chạy.
+Đã trả lời (sáng 26/12), không cần hỏi lại:
+- Tài khoản duyệt: làm theo hướng dẫn trong quản trị, mục Bảo vệ; giữ ở người khác, không tự giữ cả hai.
+- Văn bản luật sư: cần ý kiến có chữ ký, chi tiết theo danh sách đã gửi. Để bạn tự hỏi luật sư.
+- Tên "Mỏ Vàng Chuột Chũi": không đổi.
+- Mức cược Casino Live: đặt riêng từng bàn, chỉnh trong quản trị.
+- Điều kiện cược và trần rút tiền thưởng: có, chỉnh trong quản trị.
+- Ngày sinh: không hỏi; chặn theo nước và bật/tắt hỏi ngày sinh đều làm trong quản trị.
+- Dịch Điều khoản, Riêng tư: có, chỉnh trong quản trị.
+- Đo tải máy nghĩ: cần biểu đồ, đo chuyên nghiệp, nhiều cấp, cảnh báo quản trị và ước tính doanh thu giảm để bạn chọn; không tự quyết.
 
-1. Tạo tài khoản quản trị cho người duyệt (trang quản trị, mục Bảo vệ, "Thêm quản trị").
-2. Gửi văn bản của luật sư về tiền thật trước khi làm thanh toán.
-3. Trò "Mỏ Vàng Chuột Chũi" không còn chuột chũi: muốn đổi tên gì (vd. "Mỏ Vàng")?
-4. Năm bàn Casino Live đang chung một khoảng cược (10 đến 1 tỷ) nên bộ lọc mức cược ở sảnh đang ẩn. Muốn mỗi bàn một mức riêng thì cho biết mức. (26/12: đã chốt đặt riêng, xem mục giao thêm.)
-5. Tiền thưởng có cần điều kiện cược và trần rút không (`docs/thieu-gi-de-van-hanh.md` mục 2.8)? Đụng chip nên chưa tự làm.
-6. Có hỏi ngày sinh và chặn theo nước không (mục 2.5)? Đang chỉ tự khai đủ 18.
-7. Trang Điều khoản và Riêng tư chỉ có tiếng Việt. Có muốn dịch máy văn bản pháp lý không?
-8. Đo tải 26/12: Tiến Lên, Đếm Lá nghẽn ở máy nghĩ nước (khoảng 13-34 nước mỗi giây cả máy chủ 4 nhân; từ 100 người đánh dồn là chờ vài giây, 300 người thì báo bận). Cách rẻ là cho máy thử ít ván hơn lúc đông, nhưng máy yếu đi là người chơi thu về nhiều hơn. Muốn vậy, hay thêm nhân máy chủ?
+Còn lại, chờ bạn lúc làm đến nơi: diễn tập trên dữ liệu thật, điện thoại thật, và mọi việc LIVE.
 
 ## Ghi chú kỹ thuật (không cần trả lời)
 - Công bằng và giới hạn chưa phủ: Casino Live (người chơi chỉ kiểm được hạt của mình nằm trong hạt chung của bàn, không kiểm được hạt người khác là thật, nên chưa loại được việc máy chủ tự thêm hạt để chọn kết quả; muốn loại phải dùng nguồn ngẫu nhiên công khai bên ngoài), ván khách chưa đăng nhập (rút ở trình duyệt, không bị chặn). Hạt bí mật nằm trong cơ sở dữ liệu nên ai mở được tệp đó thì đọc được; muốn giấu cả với quản trị phải tách dịch vụ rút số.
@@ -187,6 +200,9 @@ Trả lời được câu nào thì trả lời; chưa trả lời thì việc k
 - 25/12 sáng, "LIVE máy chủ giữ chip" làm xong bước 1 đến 9, cờ `MAY_CHU_GIU_CHIP` mặc định TẮT; review so 184 mục khi cờ tắt, chỉ khác những chỗ cố ý đổi (trang pháp lý, giữ kết nối 65 giây). CHƯA nên bật.
 
 ## Đã tự chọn
+- 26/12 (ca `ca-2612-0615`), hộp "Tự đặt số chip" ở Casino Live không nhận số dưới mức tối thiểu của bàn: `hoiCuoc` (games.js) nhận thêm tham số mức, mặc định vẫn 10 nên các trò khác không đổi. Kiểm qua mã nguồn (`test/live-hopcuoc.test.js`), chưa chạy giao diện thật.
+- 26/12, mức cược Casino Live (DEV): mức tối thiểu áp cho MỖI CỬA, mức tối đa áp cho TỔNG cược một ván của người đó ở bàn (không phải mỗi cửa). Chọn vậy để khớp dòng "10 - 1tỷ chip" đang hiện ở sảnh. Test máy chủ dùng `mucBan: {}` để giữ cơ chế chung; muc tung ban có test riêng.
+- 26/12, khuyến mãi nạp (DEV): lần vượt hạn mức đầu tiên chỉ nhắc, sau đó mới cảnh cáo 1, 2, 3; hai lần cách nhau ít nhất 5 phút; dấu máy và cảnh cáo giữ một năm, cookie nhận ra máy cũng một năm; hai tài khoản đầu trên cùng máy không còn bị đưa vào hàng nghi; bào cố tình là nút riêng, nút xác nhận thường không đếm. Chi tiết: `docs/chong-bao-khuyen-mai.md`.
 - 26/12, chủ dự án chấp nhận ngưỡng bắt cặp đối nhau hiện tại (bắt gần hết với 5 người cùng bàn, bắt nhầm khoảng 3% người thường với 60 người); không siết thêm.
 - 26/12, Điều khoản và Riêng tư: bản lưu sau cùng đã tới ngày hiệu lực thì thắng bản hẹn trước; không hứa số ngày trả lời khiếu nại, ghi "trong thời hạn pháp luật quy định"; ngày hiệu lực mặc định 25/12/2026, đổi thành ngày đưa lên mạng. Chưa có luật sư duyệt; tên đơn vị, địa chỉ, liên hệ ở LIVE còn trống.
 - 26/12, điều kiện cược (DEV): thưởng thường hệ số 5, chip quản trị cộng hệ số 0; trần rút 2 triệu mỗi tuần, 5 triệu mỗi tháng.

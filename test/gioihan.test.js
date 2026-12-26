@@ -89,7 +89,7 @@ test('tu khoa: chan moi cach dat them, van dang do van choi not, khong rut ngan 
 });
 
 test('Casino Live: dat cuoc bi chan boi gioi han', async t => {
-  const { nguoi, app, goi } = await mo(t, taoDev, { live: { nhip: { dat: 60000 } } }), a = await nguoi('gh_5');
+  const { nguoi, app, goi } = await mo(t, taoDev, { live: { mucBan: {}, nhip: { dat: 60000 } } }), a = await nguoi('gh_5');
   await a.goi('POST', 'live/nap', { uid: a.id, ver: a.ver, so: 1000 });
   await a.dat({ moiVan: 50 });
   const c = new AbortController(); t.after(() => c.abort());
@@ -116,7 +116,7 @@ test('ban ca: gioi han moi van tinh ca me luoi, chia nho loat dan khong lach duo
 });
 
 test('Casino Live: xoa cuoc truoc khi khoa thi khong tinh vao tong cuoc ngay; van mo tu hom truoc thi khong tru', async t => {
-  const { nguoi, app } = await mo(t, taoDev, { live: { nhip: { dat: 60000 } } }), a = await nguoi('gh_7');
+  const { nguoi, app } = await mo(t, taoDev, { live: { mucBan: {}, nhip: { dat: 60000 } } }), a = await nguoi('gh_7');
   await a.goi('POST', 'live/nap', { uid: a.id, ver: a.ver, so: 1000 });
   await a.dat({ moiNgay: 100 });
   const c = new AbortController(); t.after(() => c.abort());
@@ -203,7 +203,7 @@ test('gioi han thua o Casino Live: cong chung voi tro khac, rut cuoc thi nha, va
 });
 
 test('nang cap dung luc con cuoc Live bi ngat: phan hoan chi tinh la da tra mot lan', async t => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'omegavi-gh3-')); xoaSau(t, dir); const mo2 = async () => { const m = await mo(t, o => taoDev({ ...o, dir }), { live: { nhip: { dat: 60000 } } }), dong = m.app.close; let p; m.app.close = () => p ??= dong(); return m; };
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'omegavi-gh3-')); xoaSau(t, dir); const mo2 = async () => { const m = await mo(t, o => taoDev({ ...o, dir }), { live: { mucBan: {}, nhip: { dat: 60000 } } }), dong = m.app.close; let p; m.app.close = () => p ??= dong(); return m; };
   const { nguoi, app } = await mo2(), a = await nguoi('gh_31'), c = new AbortController(); t.after(() => c.abort());
   assert.equal((await a.goi('POST', 'live/nap', { uid: a.id, ver: app.q('SELECT ver FROM players WHERE id = ?').get(a.id).ver, so: 5000 })).status, 200);
   await fetch(`http://127.0.0.1:${app.server.address().port}/api/live/nghe?ban=sicbo`, { headers: { cookie: a.ck }, signal: c.signal }); const b = app.casino.ban.sicbo; for (let i = 0; i < 200 && b.pha !== 'dat'; i++) await new Promise(r => setTimeout(r, 10));
@@ -287,7 +287,7 @@ test('nang cap kho cu: thieu so tra cac ngay truoc thi khong tinh thua oan, bao 
 });
 
 test('nang cap giua ngay tu kho chua co bang gioi han nao: lay lai ca so dat lan so tra hom nay, khong thanh dang loi oan', async t => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'omegavi-gh5-')); xoaSau(t, dir); const mo2 = async () => { const m = await mo(t, o => taoDev({ ...o, dir })), dong = m.app.close; let p; m.app.close = () => p ??= dong(); return m; };
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'omegavi-gh5-')); xoaSau(t, dir); const mo2 = async () => { const m = await mo(t, o => taoDev({ live: { mucBan: {} }, ...o, dir })), dong = m.app.close; let p; m.app.close = () => p ??= dong(); return m; };
   const m = await mo2(), a = await m.nguoi('gh_41'); for (let i = 0; i < 5; i++) assert.equal((await a.tx(100)).status, 200);
   const truoc = (await xemGh(a)).homNay; for (const b of ['gh_ngay', 'gh_tra', 'gh_moc']) m.app.q(`DROP TABLE ${b}`).run(); await m.app.close();
   const m2 = await mo2(), d = (await m2.goi('GET', 'gioihan', null, a.ck)).json; assert.deepEqual([d.homNay.dat, d.homNay.lo, d.thang.lo], [500, truoc.lo, truoc.lo]);
@@ -301,7 +301,7 @@ test('nang cap kho co choi_van chua co cot hu: may mo duoc, lay lai dung so dat 
 });
 
 test('gioi han tuan, thang o Casino Live gui song song: khong lenh nao lot qua muc, dung muc van duoc', async t => {
-  const toi = dongHo(t); toi('2026-12-24T12:00:00'); const { nguoi, app } = await mo(t, taoDev, { live: { nhip: { dat: 60000 } } });
+  const toi = dongHo(t); toi('2026-12-24T12:00:00'); const { nguoi, app } = await mo(t, taoDev, { live: { mucBan: {}, nhip: { dat: 60000 } } });
   for (const [i, k] of ['moiTuan', 'moiThang', 'thuaTuan', 'thuaThang'].entries()) {
     const a = await nguoi('gh_5' + i), c = new AbortController(); t.after(() => c.abort()); await a.goi('POST', 'live/nap', { uid: a.id, ver: a.ver, so: 1000 }); await a.dat({ [k]: 120 });
     app.q("INSERT INTO gh_ngay VALUES(?, '2026-12-23', 40, 0, 0)").run(a.id); // hom qua

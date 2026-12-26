@@ -2754,4 +2754,28 @@ Số chip còn lại ít hơn khoản nạp nên khoản này không nhận khuy
 Đang có khuyến mãi nạp: mỗi ván đặt nhiều nhất # chip.|Promo deposit sedang aktif: maksimal # chip per ronde.
 Đang có khuyến mãi nạp chưa xong: lúc này rút được nhiều nhất # chip.|Promo deposit belum selesai: saat ini bisa menarik maksimal # chip.
 Phần còn lại rút được khi xong hết điều kiện.|Sisanya bisa ditarik setelah semua syarat terpenuhi.
+Máy này đã đủ # người nhận khuyến mãi.|Sudah ada # orang yang mengambil promo di perangkat ini.
+Máy này đã đủ hai người nhận khuyến mãi, nên không nhận thêm được.|This device already has two people who claimed promotions, so no more can be claimed.
+Khuyến mãi này đã được nhận trên máy này hoặc bằng số này.|Promo ini sudah diambil di perangkat ini atau dengan nomor ini.
+Đã xin gửi mã quá nhiều lần.|Terlalu banyak meminta kode.
+Đã thử quá nhiều số điện thoại.|Terlalu banyak nomor telepon yang dicoba.
+Thử lại sẽ bị cảnh cáo, lần # khóa tài khoản.|Mencoba lagi akan mendapat peringatan, peringatan ke-# mengunci akun.
+Cảnh cáo lần # trên #.|Peringatan # dari #.
+Tài khoản bị khóa vì lạm dụng khuyến mãi.|Akun dikunci karena penyalahgunaan promo.
+Thưởng đã bị bỏ vì bào khuyến mãi.|Bonus dibatalkan karena penyalahgunaan promo.
+Lần # khóa tài khoản.|Peringatan ke-# mengunci akun.
+Khuyến mãi chưa mở vì chưa có dịch vụ gửi mã xác minh.|Promo belum dibuka karena belum ada layanan pengirim kode verifikasi.
+Cần xác minh số điện thoại trước khi nhận khuyến mãi.|Verifikasi nomor telepon sebelum mengambil promo.
+Đợi # giây rồi xin mã khác.|Tunggu # detik sebelum meminta kode lagi.
+Số này đã nhận quá nhiều mã hôm nay.|Nomor ini sudah menerima terlalu banyak kode hari ini.
+Thử lại ngày mai.|Coba lagi besok.
+Chưa gửi được mã.|Kode belum bisa dikirim.
+Mã không đúng hoặc đã hết hạn.|Kode salah atau sudah kedaluwarsa.
+Số này đang dùng cho tài khoản khác.|Nomor ini sedang dipakai akun lain.
+Gửi mã|Kirim kode
+Mã xác minh|Kode verifikasi
+Xác minh|Verifikasi
+Đã gửi mã.|Kode terkirim.
+Mã giả lập, không gửi tin nhắn nào|Kode simulasi, tidak ada pesan yang dikirim
+Đã xác minh số điện thoại.|Nomor telepon terverifikasi.
 `);

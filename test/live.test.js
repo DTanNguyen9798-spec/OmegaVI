@@ -4,8 +4,8 @@ const PASS = 'mat-khau-thu-1', NHANH = { dat: 500, khoa: 40, xem: 60, dien: .01,
 const cho = ms => new Promise(r => setTimeout(r, ms));
 const ma = () => crypto.randomUUID(), DANG_MO = new Map();
 
-async function mo(t, { dir = fs.mkdtempSync(path.join(os.tmpdir(), 'omegavi-live-')), nhip = {}, rnd } = {}) {
-  const app = create({ dir, limits: { register: 1000 }, live: { nhip: { ...NHANH, ...nhip }, ...(rnd && { rnd }) } });
+async function mo(t, { dir = fs.mkdtempSync(path.join(os.tmpdir(), 'omegavi-live-')), nhip = {}, rnd, mucBan = {} } = {}) {
+  const app = create({ dir, limits: { register: 1000 }, live: { nhip: { ...NHANH, ...nhip }, mucBan, ...(rnd && { rnd }) } }); // mucBan {}: chi test muc chung cua ca sanh; muc tung ban test rieng ben duoi
   await new Promise(r => app.server.listen(0, '127.0.0.1', r));
   const port = app.server.address().port, origin = `http://127.0.0.1:${port}`; let tat = false;
   const dong = async () => { if (!tat) { tat = true; await app.close(); } };
@@ -202,4 +202,15 @@ test('baccarat cua phu: ban Live nhan dat, tra theo la bai cua van, dung mot lan
   const m = await tab.cho('mo', x => x.van === van), g = load('g/ban.js'), tra = g.run(`bnBacBack(${JSON.stringify(cua)}, ${JSON.stringify(m.kq)})`);
   assert.deepEqual(m.ra.map(x => x.slice(1, 3)), [[70, tra]]);
   assert.equal(chipO(a.uid), 2000 - 70 + tra);
+});
+
+test('muc cuoc tung ban: cua duoi muc thi bi tu choi, tren muc toi da thi bi tu choi, dung muc thi nhan', async t => {
+  const { MUC_BAN } = require('../live.js'), { app, nguoi } = await mo(t, { mucBan: MUC_BAN }), a = await nguoi('Lan', 2000000, 2000000);
+  const rong = await a.nghe('longho'), vr = await vanMoi(rong);
+  assert.equal((await a.dat('longho', vr.van, { d: 100 })).status, 400, 'Rong Ho duoi 1.000 bi tu choi');
+  assert.equal((await a.dat('longho', vr.van, { d: 1000, t: 1000 })).status, 200, 'Rong Ho dung muc thi nhan');
+  const xd = await a.nghe('xocdia'), vx = await vanMoi(xd);
+  assert.equal((await a.dat('xocdia', vx.van, { chan: 5 })).status, 400, 'Xoc Dia duoi 10 bi tu choi');
+  assert.equal((await a.dat('xocdia', vx.van, { chan: 100000, le: 10 })).status, 400, 'Xoc Dia vuot 100.000 mot van bi tu choi');
+  assert.equal((await a.dat('xocdia', vx.van, { chan: 100000 })).status, 200, 'Xoc Dia dung trần van thi nhan');
 });

@@ -120,11 +120,12 @@ Geen systeem is volledig veilig. Gebruik een eigen wachtwoord voor deze site. De
 @dev
 ## Alleen de DEV-versie
 Deze testversie bewaart ook:
-- Cookies \`ov_choi_dev\` (inloggen) en \`ov_may_dev\` (willekeurig getal om meerdere accounts op één apparaat te herkennen), elk 30 dagen. Apparaat- en netwerkkenmerken worden gehasht 30 dagen bewaard.
+- Cookies \`ov_choi_dev\` (inloggen) en \`ov_may_dev\` (willekeurig getal om meerdere accounts op één apparaat te herkennen): de eerste 30 dagen, de tweede een jaar. Apparaat- en netwerkkenmerken worden gehasht 30 dagen bewaard.
 - Het netwerkkenmerk van de registratie blijft gehasht bewaard tot het account is verwijderd. Daarna blijft een hash van de oude naam.
 - \`ov_camket\` in de browser: vastleggingen en bonnen van door de server getrokken rondes.
 - \`ov_nhacgio\` in de browser: welke speeltijdmeldingen al zijn getoond.
 - Telefoonnummer als je dat invult; supporttickets; verwijzingen; testorders voor storten, opnemen, kopen en investeren; eigen limieten; het rondeboek.
-Account verwijderen wist telefoonnummer en apparaatkenmerk. Tickets en testorders blijven.`,
+- Wanneer u een stortingsactie claimt of dat probeert: het gehashte apparaatkenmerk, de geclaimde acties en waarschuwingen wegens misbruik van acties, een jaar lang. Wordt voor een actie een telefoonnummer geverifieerd, dan bewaren we alleen de hash en de laatste drie cijfers.
+Account verwijderen wist het ingevulde telefoonnummer en het apparaatkenmerk, tenzij u een stortingsactie hebt geclaimd of dat hebt geprobeerd: dan blijft de hash van het apparaat (en van het geverifieerde nummer) tot een jaar bewaard, zonder uw naam, zodat acties niet opnieuw op hetzelfde apparaat worden geclaimd. Tickets en testorders blijven.`,
   },
 });

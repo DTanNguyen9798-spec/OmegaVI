@@ -9,7 +9,7 @@ const MUC = [
   m('cuahang', 'Bản DEV', 'Cửa hàng (mô phỏng)', { xem: ['Sổ đơn và đối soát.', 'GET ch'], sua: ['Khóa mua của người chơi. Không mở khóa được.', 'POST ch/khoa'], duyet: ['Giao hoặc hủy đơn chờ, hoàn đơn, mở khóa mua.', 'POST ch/cho', 'POST ch/hoan', 'POST ch/khoa'] }, { chu: 'Đổi gói chip' }),
   m('naprut', 'Bản DEV', 'Nạp, rút, VIP (giả lập)', { xem: ['Giao dịch nạp, lệnh rút, hạng VIP.', 'GET nr'], sua: ['Tài khoản nhận giả, nhân viên phụ trách VIP.', 'POST nr/tk', 'POST nr/vip'], duyet: ['Gán, cộng tay, từ chối giao dịch nạp; duyệt lệnh rút.', 'POST nr/gan', 'POST nr/cong', 'POST nr/tuchoi', 'POST nr/rut'] }, { chu: 'Đổi tỉ giá và mức, tạo thẻ cào' }),
   m('dkcuoc', 'Bản DEV', 'Điều kiện cược, trần rút', { sua: ['Bật tắt điều kiện cược cho chip thưởng, đổi hệ số và trần rút tuần, tháng.', 'POST nr/dkc'] }, { can: ['naprut.xem'] }),
-  m('khuyennap', 'Bản DEV', 'Khuyến mãi nạp, nghi bào khuyến mãi', { xem: ['Danh sách khuyến mãi nạp, luật tính cược, các vụ nghi và bằng chứng.', 'GET nr/km'], sua: ['Tạo, sửa khuyến mãi nạp; bật cộng dồn, tỉ lệ tính cược từng trò, trần cược mỗi ván, ngưỡng nghi vấn.', 'POST nr/km', 'POST nr/kmcau'], duyet: ['Bỏ nghi hoặc xác nhận bào khuyến mãi.', 'POST nr/kmnghi'] }, { can: ['naprut.xem'] }),
+  m('khuyennap', 'Bản DEV', 'Khuyến mãi nạp, nghi bào khuyến mãi', { xem: ['Danh sách khuyến mãi nạp, luật tính cược, các vụ nghi và bằng chứng.', 'GET nr/km'], sua: ['Tạo, sửa khuyến mãi nạp; bật cộng dồn, tỉ lệ tính cược từng trò, trần cược mỗi ván, ngưỡng nghi vấn.', 'POST nr/km', 'POST nr/kmcau'], duyet: ['Bỏ nghi hoặc xác nhận bào khuyến mãi; gỡ cảnh cáo, mở tài khoản bị máy khóa vì lạm dụng khuyến mãi.', 'POST nr/kmnghi', 'POST nr/kmgo'] }, { can: ['naprut.xem'] }),
   m('marketing', 'Bản DEV', 'Marketing (mô phỏng)', { xem: ['Chiến dịch, nước được duyệt, số theo ngày.', 'GET mk'], sua: ['Tạo, bật tắt, xóa chiến dịch, nhập số, bỏ duyệt nước.', 'POST mk/cd', 'POST mk/bat', 'POST mk/xoa', 'POST mk/ngay', 'POST mk/mau', 'POST mk/nuoc'] }, { chu: 'Duyệt nước được chạy' }),
   // Khong vai nao co san: mac dinh chi Chu, Chu giao them o trang Phan quyen
   m('vanban', 'Bản DEV', 'Điều khoản và Riêng tư', { xem: ['Nội dung, lịch sử phiên bản, thông tin đơn vị vận hành.', 'GET vanban'], sua: ['Sửa, đặt ngày hiệu lực, đưa về mặc định.', 'POST vanban', 'POST vanban/macdinh'] }),
@@ -23,6 +23,7 @@ const CHI_CHU = [
   ['Nhiều tài khoản', 'GET datk', 'GET datk/nghi', 'POST datk/khoa'],
   ['Bàn bài và ép bài', 'GET ban/ds', 'GET ban/xem', 'POST ban/che', 'POST ban/dat', 'POST ban/nuoc', 'POST ban/ra', 'POST ban/rut', 'POST ban/vao'],
   ['Cấp máy', 'GET maycap', 'POST maycap/dat', 'POST maycap/datlai', 'POST maycap/hoc'],
+  ['Máy nghĩ: đo tải và cấp nghĩ', 'GET maynghi', 'POST maynghi/dat'],
   ['Mở lại nhận cược, so kỳ và dự báo', 'GET dungcuoc', 'POST dungcuoc/mo', 'GET qt/bc/kytinh'],
   ['Tự ngừng trò trả lệch: bật tắt, mở lại trò', 'GET caudao', 'POST caudao/bat', 'POST caudao/mo'],
   ['Gói chip, tỉ giá và thẻ cào giả lập', 'POST ch/goi', 'POST nr/cau', 'POST nr/the'],
@@ -33,7 +34,7 @@ const NHAT_KY_CHU = ['Thêm số suất cho gói đầu tư', 'Tạm tắt gói 
   'Đổi cấu hình giới thiệu', 'Khóa hoa hồng', 'Mở khóa hoa hồng', 'Gắn người giới thiệu', 'Chốt hoa hồng',
   'Tạm tắt bộ mã khuyến mãi', 'Sửa bộ mã khuyến mãi', 'Tạo bộ mã khuyến mãi', 'Tạo mã khuyến mãi', 'Khóa mã khuyến mãi', 'Mở mã khuyến mãi', 'Đổi quyền đại lý',
   'Duyệt đặt lại mật khẩu', 'Từ chối đặt lại mật khẩu', 'Mở lại mật khẩu cũ', 'Khóa thưởng', 'Mở khóa thưởng',
-  'Vào bàn (DEV)', 'Bỏ ép bài (DEV)', 'Ép bài ván sau (DEV)', 'Chọn lá sắp ra (DEV)', 'Chỉnh cấp máy (DEV)', 'Máy tự đấu (DEV)', 'Đặt lại việc học của máy (DEV)',
+  'Vào bàn (DEV)', 'Bỏ ép bài (DEV)', 'Ép bài ván sau (DEV)', 'Chọn lá sắp ra (DEV)', 'Chỉnh cấp máy (DEV)', 'Máy tự đấu (DEV)', 'Đặt lại việc học của máy (DEV)', 'Đổi cấp nghĩ của máy (DEV)',
   'Tự ngừng nhận cược', 'Mở lại nhận cược', 'Tự ngừng nhận cược một trò', 'Mở lại nhận cược một trò', 'Bật tự ngừng trò trả lệch', 'Tắt tự ngừng trò trả lệch', 'Đổi ngưỡng duyệt', 'Đổi gói chip (mô phỏng)', 'Đổi cấu hình nạp, rút, VIP (giả lập)', 'Đổi điều kiện cược, trần rút (giả lập)', 'Tạo thẻ cào giả lập',
   'Tạo khuyến mãi nạp', 'Sửa khuyến mãi nạp', 'Đổi luật khuyến mãi nạp', 'Nghi bào khuyến mãi', 'Xác nhận bào khuyến mãi', 'Bỏ nghi bào khuyến mãi'];
 const MAC_DINH = {

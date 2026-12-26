@@ -4,11 +4,11 @@
   const COMAY = document.documentElement?.dataset?.api !== undefined;
   const ANHL = 'assets/generated/', hinhL = (id, lop) => `${ANHL}live/lop/${id}_${lop}.webp`; // moi ban: nen, vat chu de, nguoi chia (hinh minh hoa) mac ao mau ban
   const BANL = {
-    longho: { ten: 'Rồng Hổ', mau: 'xanh', luat: 'Mỗi bên một lá từ giày 8 bộ, trộn lại mỗi ván. A nhỏ nhất, K lớn nhất. Hòa thì cửa Rồng, Hổ được hoàn một nửa. Rồng, Hổ ăn 1:1, Hòa ăn 12:1.' },
-    baccarat: { ten: 'Baccarat', mau: 'tim', luat: 'Giày 8 bộ, trộn lại mỗi ván. Rút lá thứ ba theo luật chuẩn. Con ăn 1:1, Cái ăn 0,95:1 làm tròn xuống, Hòa ăn 8:1. Hòa thì cửa Con, Cái được hoàn chip.' },
-    roulette: { ten: 'Roulette', mau: 'xanh', luat: 'Bánh xe một số 0, 37 ô. Số đơn ăn 35:1. Đỏ/Đen, Chẵn/Lẻ, 1-18/19-36 ăn 1:1. Tá và Cột ăn 2:1. Ra số 0 thì mọi cửa ngoài đều thua.' },
-    sicbo: { ten: 'Sicbo', mau: 'tim', luat: 'Số x là tổng chip nhận lại cho mỗi chip đặt ở cửa đó, đã gồm chip đặt. Ra bộ ba thì Tài, Xỉu, Chẵn, Lẻ đều thua.' },
-    xocdia: { ten: 'Xóc Đĩa', mau: 'xanh', luat: 'Bốn đồng, mỗi đồng ra đỏ hoặc trắng. Chẵn hay Lẻ tính theo số mặt đỏ, 0 đỏ là Chẵn. Số x là tổng chip nhận lại, đã gồm chip đặt.' },
+    longho: { ten: 'Rồng Hổ', mau: 'xanh', muc: [1000, 1e7], luat: 'Mỗi bên một lá từ giày 8 bộ, trộn lại mỗi ván. A nhỏ nhất, K lớn nhất. Hòa thì cửa Rồng, Hổ được hoàn một nửa. Rồng, Hổ ăn 1:1, Hòa ăn 12:1.' },
+    baccarat: { ten: 'Baccarat', mau: 'tim', muc: [1e4, 1e9], luat: 'Giày 8 bộ, trộn lại mỗi ván. Rút lá thứ ba theo luật chuẩn. Con ăn 1:1, Cái ăn 0,95:1 làm tròn xuống, Hòa ăn 8:1. Hòa thì cửa Con, Cái được hoàn chip.' },
+    roulette: { ten: 'Roulette', mau: 'xanh', muc: [100, 1e6], luat: 'Bánh xe một số 0, 37 ô. Số đơn ăn 35:1. Đỏ/Đen, Chẵn/Lẻ, 1-18/19-36 ăn 1:1. Tá và Cột ăn 2:1. Ra số 0 thì mọi cửa ngoài đều thua.' },
+    sicbo: { ten: 'Sicbo', mau: 'tim', muc: [100, 5e5], luat: 'Số x là tổng chip nhận lại cho mỗi chip đặt ở cửa đó, đã gồm chip đặt. Ra bộ ba thì Tài, Xỉu, Chẵn, Lẻ đều thua.' },
+    xocdia: { ten: 'Xóc Đĩa', mau: 'xanh', muc: [10, 1e5], luat: 'Bốn đồng, mỗi đồng ra đỏ hoặc trắng. Chẵn hay Lẻ tính theo số mặt đỏ, 0 đỏ là Chẵn. Số x là tổng chip nhận lại, đã gồm chip đặt.' },
   };
   const CHIPL = [10, 50, 100, 500, 1000, 5000];
   const tongO = o => Object.values(o).reduce((a, b) => a + b, 0), cong = (...l) => { const r = {}; for (const o of l) for (const k in o) r[k] = (r[k] || 0) + o[k]; return r; };
@@ -25,7 +25,7 @@
   // ===== Khu Casino Live o sanh =====
   // loi: cau bao khi lan hoi gan nhat khong duoc; loc: vien loc dang chon, giu khi vao ban roi quay lai
   let tin = null, hoiLuc = 0, lanHoi = 0, loi = '', loc = 'all', tim = '', muc = 0; // tim: chu dang go o o tim ban; muc: muc cuoc dang loc, 0 la moi muc
-  const DATL = [10, 1e9]; // IT_NHAT moi cua va TOI_DA moi van trong live.js o goc; test/live-sanh.test.js canh hai so nay
+  const DATL = [10, 1e9]; // IT_NHAT moi cua va TOI_DA moi van trong live.js o goc; test/live-sanh.test.js canh hai so nay. Ban nao khong khai muc thi dung khoang nay; khai thi phai khop MUC_BAN trong live.js
   const LOCL = { all: 'Tất cả', bai: 'Bài lá', xuc: 'Xúc xắc, xóc đĩa', banh: 'Bánh xe', yeu: '★ Yêu thích', gan: 'Chơi gần đây' };
   const LOAIL = { longho: 'bai', baccarat: 'bai', roulette: 'banh', sicbo: 'xuc', xocdia: 'xuc' };
   const MUCL = [10, 100, 1000, 10000, 100000]; // cac muc de chon; ban hien khi muc nam trong khoang no nhan (BANL[id].muc, khong khai thi DATL)
@@ -55,7 +55,7 @@
   const lopO = id => loi || !COMAY ? 'xam' : dongCua(id) ? 'xam khoa' : '';
   // May chu gui toi da 8 van, da bo van dang dien. Xep nguoc de van moi nhat nam ben phai, o hep thi van cu bi che
   const cauSanh = id => veCau(id, tinBan(id)?.cau ?? [], true);
-  const cong1 = id => { const b = BANL[id]; return `<div class="lvc-o ${lopO(id)}" data-lvo="${id}"><button class="lvc" data-live="${id}"><img class="lvc-nen" src="${hinhL(id, 'nen')}" alt="" loading="lazy"><img class="lvc-ng" src="${hinhL(id, 'nguoi')}" alt="" loading="lazy"><img class="lvc-vat" src="${hinhL(id, 'vat')}" alt="" loading="lazy"><span class="lvc-cau" data-lvk="${id}" aria-hidden="true">${cauSanh(id)}</span><span class="lvc-gio" data-lvg="${id}" aria-hidden="true">${gioSanh(id)}</span><b>${b.ten}</b><span class="lvc-muc">${gon(DATL[0])} - ${gon(DATL[1])} chip</span><small data-lvt="${id}">${trangThai(id)}</small></button><button class="lvc-sao" data-lvsao="${id}" aria-label="Yêu thích ${b.ten}" aria-pressed="${nho('yeu').includes(id)}">★</button></div>`; };
+  const cong1 = id => { const b = BANL[id]; return `<div class="lvc-o ${lopO(id)}" data-lvo="${id}"><button class="lvc" data-live="${id}"><img class="lvc-nen" src="${hinhL(id, 'nen')}" alt="" loading="lazy"><img class="lvc-ng" src="${hinhL(id, 'nguoi')}" alt="" loading="lazy"><img class="lvc-vat" src="${hinhL(id, 'vat')}" alt="" loading="lazy"><span class="lvc-cau" data-lvk="${id}" aria-hidden="true">${cauSanh(id)}</span><span class="lvc-gio" data-lvg="${id}" aria-hidden="true">${gioSanh(id)}</span><b>${b.ten}</b><span class="lvc-muc">${gon((b.muc ?? DATL)[0])} - ${gon((b.muc ?? DATL)[1])} chip</span><small data-lvt="${id}">${trangThai(id)}</small></button><button class="lvc-sao" data-lvsao="${id}" aria-label="Yêu thích ${b.ten}" aria-pressed="${nho('yeu').includes(id)}">★</button></div>`; };
   const dsBan = () => loc === 'yeu' || loc === 'gan' ? nho(loc) : Object.keys(BANL).filter(id => loc === 'all' || LOAIL[id] === loc);
   const dayBan = () => { const l = dsBan(), k = l.filter(id => hopTim(id) && hopMuc(id)); return k.map(cong1).join('') || (l.length || !RONGL[loc] ? '<div class="lvc-rong"><p>Không có bàn nào khớp.</p><button type="button" data-lvbo>Bỏ tìm và lọc</button></div>' : `<p class="lvc-rong">${RONGL[loc]}</p>`); };
   const oTim = () => `<div class="lvc-tim"><input type="search" id="lvTim" value="${esc(tim)}" placeholder="Tìm bàn…" aria-label="Tìm bàn theo tên" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" maxlength="30">${coMuc() ? `<select id="lvMuc" aria-label="Lọc theo mức cược"><option value="0">Mọi mức cược</option>${MUCL.map(v => `<option value="${v}" ${v === muc ? 'selected' : ''}>Mức ${fmt(v)} chip</option>`).join('')}</select>` : ''}</div>`;
@@ -198,13 +198,16 @@
     const nutXem = $('lvXem'); nutXem.onclick = () => { const p = $('lvBang'); p.hidden = !p.hidden; nutXem.setAttribute('aria-expanded', !p.hidden); };
     document.querySelectorAll('.lvr [data-cuon]').forEach(x => { x.onclick = () => el('.lv-chip').scrollBy({ left: +x.dataset.cuon * 140, behavior: 'smooth' }); });
     S = { id, van: 0, pha: 'noi', den: 0, lau: 0, ds: new Map(), n: 0, toi: { chip: 0, cua: {}, dat: 0 }, cho: {}, bay: null, kq: null, cau: [], ra: [], dien: false, hen: [], cu: undefined, truoc: null, datVan: 0, daBao: 0, lan: 0 };
+    // Muc cuoc cua ban: chip duoi muc thi khoa, va chon chip hien tai lai neu no duoi muc (may chu tu choi, khong de ban bam loi)
+    const mucMin = (b.muc ?? DATL)[0]; if (chipL < mucMin) chipL = CHIPL.find(n => n >= mucMin) ?? mucMin;
+    document.querySelectorAll('.lvr [data-lvchip]').forEach(x => { const n = +x.dataset.lvchip; x.disabled = n < mucMin; x.setAttribute('aria-pressed', String(n === chipL)); });
     document.querySelectorAll('.lvr [data-cua]').forEach(x => { x.onclick = () => dat(x.dataset.cua); });
     document.querySelectorAll('.lvr [data-lvchip]').forEach(x => { x.onclick = () => {
       const chon = n => { chipL = n; document.querySelectorAll('.lvr [data-lvchip]').forEach(y => y.setAttribute('aria-pressed', y === x)); };
       if (x.dataset.tu === undefined) return chon(+x.dataset.lvchip);
       // Tran la so chip o ban; chua mang chip vao thi mo o mang chip
       if (conChip() < CUOC_MIN) { tinNhan('Không đủ chip ở bàn'); return moNap(); }
-      hoiCuoc(chipL, conChip(), n => { x.dataset.lvchip = n; x.textContent = gonMuc(n); chon(n); });
+      hoiCuoc(chipL, conChip(), n => { x.dataset.lvchip = n; x.textContent = gonMuc(n); chon(n); }, mucMin);
     }; });
     const tabs = document.querySelectorAll('.lvr [data-lvtab]'), chonTab = k => { el('.lvb-sb').dataset.tab = k; tabs.forEach(x => x.setAttribute('aria-selected', x.dataset.lvtab === k)); };
     tabs.forEach(x => { x.onclick = () => chonTab(x.dataset.lvtab); }); if (tabs.length) chonTab('chinh');

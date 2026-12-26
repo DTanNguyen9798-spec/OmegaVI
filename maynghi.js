@@ -23,10 +23,12 @@ if (!isMainThread && workerData?.mayNghi) {
 }
 
 const HONG = 'Máy nghĩ nước bị gián đoạn. Ván vẫn giữ nguyên, thử lại sau vài giây.', DONG = 'Đang có quá nhiều ván cùng lúc. Đợi vài giây rồi thử lại.';
-function taoMayNghi({ Err, luong = Math.min(3, Math.max(1, require('node:os').availableParallelism() - 1)), hangDai = 120, moiNguoi = 3, han = 10000, nghiHong = 10000, phu = null, tep = __filename } = {}) {
+function taoMayNghi({ Err, luong = Math.min(3, Math.max(1, require('node:os').availableParallelism() - 1)), hangDai = 120, moiNguoi = 3, han = 10000, nghiHong = 10000, phu = null, tep = __filename, ghi = null } = {}) { // ghi(su kien): DEV do thoi gian cho (dev/maynghi-cap.js); LIVE khong truyen
   const cho = new Map(), dem = new Map(), chay = new Set(), ds = new Set(); // cho: pid -> cac viec dang doi; dem: so viec chua xong moi nguoi; chay: nguoi dang co viec chay
   let tong = 0, hong = 0, moLai = 0, dong = false; // hong: so lan luong chet lien nhau
+  const bao = e => { try { ghi?.(e); } catch (l) { console.error(l); } };
   function xong(v, loi, kq) {
+    if (ghi && !dong) { const t = performance.now(); bao({ tong: t - v.vao, chay: v.bd ? t - v.bd : 0, loi: !!loi }); }
     clearTimeout(v.hen); tong--; const n = dem.get(v.pid) - 1; if (n) dem.set(v.pid, n); else dem.delete(v.pid);
     if (loi) v.no(loi); else v.ok(kq);
   }
@@ -63,7 +65,7 @@ function taoMayNghi({ Err, luong = Math.min(3, Math.max(1, require('node:os').av
       const hang = cho.get(pid), v = hang.shift(); cho.delete(pid); if (hang.length) cho.set(pid, hang); // xep nguoi nay xuong cuoi
       try { l ||= moLuong(); l.w.postMessage(v.x); l.w.ref(); }
       catch (e) { console.error(e); if (++hong >= 3) moLai = Date.now() + nghiHong; xong(v, new Err(503, HONG)); continue; }
-      l.v = v; chay.add(pid); v.hen = setTimeout(() => { console.error('Máy nghĩ quá lâu, dừng luồng'); l.w.terminate(); }, han); v.hen.unref();
+      l.v = v; chay.add(pid); v.bd = performance.now(); v.hen = setTimeout(() => { console.error('Máy nghĩ quá lâu, dừng luồng'); l.w.terminate(); }, han); v.hen.unref();
     }
   }
   return {
@@ -72,14 +74,15 @@ function taoMayNghi({ Err, luong = Math.min(3, Math.max(1, require('node:os').av
     xem(pid) {
       if (dong) throw new Err(503, 'Máy chủ đang tắt.');
       if (hong >= 3 && Date.now() < moLai) throw new Err(503, HONG, { cho: 5 });
-      if ((dem.get(pid) ?? 0) >= moiNguoi || tong >= hangDai) throw new Err(503, DONG, { cho: 3 });
+      const day = tong >= hangDai; // mot nguoi gui don qua phan cua minh khong phai la may chu ban: khong ghi vao so do
+      if (day || (dem.get(pid) ?? 0) >= moiNguoi) { if (day) bao({ tuChoi: true }); throw new Err(503, DONG, { cho: 3 }); }
     },
     hoi: (pid, x) => new Promise((ok, no) => {
       if (dong) return no(new Err(503, 'Máy chủ đang tắt.'));
       tong++; dem.set(pid, (dem.get(pid) ?? 0) + 1);
-      if (!cho.has(pid)) cho.set(pid, []); cho.get(pid).push({ pid, x, ok, no, lan: 0 }); tiep();
+      if (!cho.has(pid)) cho.set(pid, []); cho.get(pid).push({ pid, x, ok, no, lan: 0, vao: performance.now() }); tiep();
     }),
-    tinhTrang: () => ({ luong: ds.size, viec: tong, luongPhu: [...ds].map(l => l.w) }),
+    tinhTrang: () => ({ luong: ds.size, toiDa: luong, viec: tong, doi: tong - chay.size, luongPhu: [...ds].map(l => l.w) }),
     async dong() {
       dong = true; const l = [...ds], v = [...l.map(x => x.v).filter(Boolean), ...[...cho.values()].flat()]; cho.clear(); chay.clear();
       for (const x of l) x.v = null;

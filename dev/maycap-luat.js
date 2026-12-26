@@ -23,7 +23,7 @@ function capTl(g, p, cap, th = CAP_TH.tienlen) {
   if (cap === 1) m = v.table && rd() < .5 ? null : moves[rd() * moves.length | 0]; // tap su: danh bua
   else if (cap === 2) m = v.table ? nho(moves) : moves.slice().sort((a, b) => Math.min(...a) - Math.min(...b) || b.length - a.length)[0]; // de: la nho ra truoc, chan duoc la chan
   else if (cap === 3) m = tlBot(v);
-  else m = tlKhon({ ...v, by: g.by, passed: g.passed.slice(), ra: (g.ra || []).slice(), dem: !!g.gia }, cap === 4 ? 60 : undefined);
+  else m = tlKhon({ ...v, by: g.by, passed: g.passed.slice(), ra: (g.ra || []).slice(), dem: !!g.gia }, cap === 4 ? Math.min(60, g.mau || 60) : g.mau); // g.mau: cap nghi Chu chon luc chia (maynghi-cap.js)
   if (cap > 1 && v.table) {
     const gap = Math.min(...v.left.filter((x, i) => i !== p));
     if (!m) { if (rd() < th.chan) m = nho(moves); }
@@ -53,7 +53,7 @@ function capSm(g, p, cap, th = CAP_TH.samloc, thu) {
   if (cap === 1) m = v.on >= 0 && rd() < .5 ? -1 : l[rd() * l.length | 0];
   else if (cap === 2) m = v.on >= 0 ? smChanDuoc(v.h, v.on) : l.reduce((a, b) => (b & 15) < (a & 15) || ((b & 15) === (a & 15) && (b >> 4 & 15) > (a >> 4 & 15)) ? b : a);
   else if (cap === 3) m = smNhanh({ h: [v.h, ...[1, 2, 3].map(i => ({ n: v.n[i] }))], p: [null], on: v.on, sam: v.sam }, 0, rd);
-  else m = smNghi(v, thu ?? (cap === 4 ? 12 : undefined));
+  else m = smNghi(v, thu ?? (cap === 4 ? Math.min(12, g.mau || 12) : g.mau));
   if (cap > 1 && v.on >= 0) {
     const gap = Math.min(...v.n.slice(1));
     if (m < 0) { if (rd() < th.chan) m = smChanDuoc(v.h, v.on); }

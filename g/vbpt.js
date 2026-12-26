@@ -120,11 +120,12 @@ Nenhum sistema é totalmente seguro. Use uma senha só para este site. O site n�
 @dev
 ## Somente a versão DEV
 Esta versão de teste também guarda:
-- Os cookies \`ov_choi_dev\` (login) e \`ov_may_dev\` (número aleatório para notar várias contas num aparelho), 30 dias cada. Marcas do aparelho e da rede ficam em hash por 30 dias.
+- Os cookies \`ov_choi_dev\` (login) e \`ov_may_dev\` (número aleatório para notar várias contas num aparelho): 30 dias o primeiro e um ano o segundo. Marcas do aparelho e da rede ficam em hash por 30 dias.
 - A marca de rede do cadastro, em hash, fica até a exclusão da conta. Depois disso, resta um hash do nome antigo.
 - \`ov_camket\` no navegador: compromissos e recibos das rodadas sorteadas pelo servidor.
 - \`ov_nhacgio\` no navegador: quais lembretes de tempo de jogo já foram mostrados.
 - O telefone, se informado; chamados de suporte; vínculos de indicação; pedidos de teste de depósito, saque, compra e investimento; limites que você definir; o livro de rodadas.
-Excluir a conta apaga o telefone e a marca do aparelho. Chamados e pedidos de teste são mantidos.`,
+- Quando aceita ou tenta aceitar uma promoção de depósito: a marca do aparelho em hash, as promoções aceites e os avisos por abuso de promoções, durante um ano. Se um telefone for verificado para uma promoção, só se guardam o hash e os três últimos dígitos.
+Excluir a conta apaga o telefone que indicou e a marca do aparelho, exceto se aceitou ou tentou aceitar uma promoção de depósito: nesse caso o hash do aparelho (e do número verificado) fica guardado até um ano, sem o seu nome, para que as promoções não sejam aceites de novo no mesmo aparelho. Chamados e pedidos de teste são mantidos.`,
   },
 });

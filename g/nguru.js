@@ -2754,4 +2754,28 @@ Số chip còn lại ít hơn khoản nạp nên khoản này không nhận khuy
 Đang có khuyến mãi nạp: mỗi ván đặt nhiều nhất # chip.|Действует акция на пополнение: не более # фишек за раунд.
 Đang có khuyến mãi nạp chưa xong: lúc này rút được nhiều nhất # chip.|Акция на пополнение не завершена: сейчас можно вывести до # фишек.
 Phần còn lại rút được khi xong hết điều kiện.|Остальное можно вывести после выполнения всех условий.
+Máy này đã đủ # người nhận khuyến mãi.|На этом устройстве акции уже получили # человека.
+Máy này đã đủ hai người nhận khuyến mãi, nên không nhận thêm được.|This device already has two people who claimed promotions, so no more can be claimed.
+Khuyến mãi này đã được nhận trên máy này hoặc bằng số này.|Эта акция уже получена на этом устройстве или с этим номером.
+Đã xin gửi mã quá nhiều lần.|Запрошено слишком много кодов.
+Đã thử quá nhiều số điện thoại.|Испробовано слишком много номеров телефона.
+Thử lại sẽ bị cảnh cáo, lần # khóa tài khoản.|Повторная попытка приведёт к предупреждению, предупреждение # блокирует аккаунт.
+Cảnh cáo lần # trên #.|Предупреждение # из #.
+Tài khoản bị khóa vì lạm dụng khuyến mãi.|Аккаунт заблокирован за злоупотребление акциями.
+Thưởng đã bị bỏ vì bào khuyến mãi.|Бонус отменён за злоупотребление акциями.
+Lần # khóa tài khoản.|Предупреждение # блокирует аккаунт.
+Khuyến mãi chưa mở vì chưa có dịch vụ gửi mã xác minh.|Акции пока не открыты: нет сервиса для отправки кодов подтверждения.
+Cần xác minh số điện thoại trước khi nhận khuyến mãi.|Подтвердите номер телефона, прежде чем получать акции.
+Đợi # giây rồi xin mã khác.|Подождите # секунд, прежде чем запросить новый код.
+Số này đã nhận quá nhiều mã hôm nay.|На этот номер сегодня отправлено слишком много кодов.
+Thử lại ngày mai.|Попробуйте завтра.
+Chưa gửi được mã.|Не удалось отправить код.
+Mã không đúng hoặc đã hết hạn.|Код неверный или устарел.
+Số này đang dùng cho tài khoản khác.|Этот номер используется другим аккаунтом.
+Gửi mã|Отправить код
+Mã xác minh|Код подтверждения
+Xác minh|Подтвердить
+Đã gửi mã.|Код отправлен.
+Mã giả lập, không gửi tin nhắn nào|Имитация кода, сообщения не отправляются
+Đã xác minh số điện thoại.|Номер телефона подтверждён.
 `);

@@ -2754,4 +2754,28 @@ Số chip còn lại ít hơn khoản nạp nên khoản này không nhận khuy
 Đang có khuyến mãi nạp: mỗi ván đặt nhiều nhất # chip.|يوجد عرض إيداع نشط: # رقاقة كحد أقصى لكل جولة.
 Đang có khuyến mãi nạp chưa xong: lúc này rút được nhiều nhất # chip.|يوجد عرض إيداع غير مكتمل: يمكنك الآن سحب # رقاقة كحد أقصى.
 Phần còn lại rút được khi xong hết điều kiện.|يمكن سحب الباقي عند استيفاء كل الشروط.
+Máy này đã đủ # người nhận khuyến mãi.|حصل # أشخاص بالفعل على عروض من هذا الجهاز.
+Máy này đã đủ hai người nhận khuyến mãi, nên không nhận thêm được.|This device already has two people who claimed promotions, so no more can be claimed.
+Khuyến mãi này đã được nhận trên máy này hoặc bằng số này.|تم الحصول على هذا العرض من قبل على هذا الجهاز أو بهذا الرقم.
+Đã xin gửi mã quá nhiều lần.|طُلبت رموز كثيرة جدًا.
+Đã thử quá nhiều số điện thoại.|جُرّبت أرقام هواتف كثيرة جدًا.
+Thử lại sẽ bị cảnh cáo, lần # khóa tài khoản.|المحاولة مجددًا تؤدي إلى إنذار، والإنذار رقم # يقفل الحساب.
+Cảnh cáo lần # trên #.|الإنذار # من #.
+Tài khoản bị khóa vì lạm dụng khuyến mãi.|قُفل الحساب بسبب إساءة استخدام العروض.
+Thưởng đã bị bỏ vì bào khuyến mãi.|أُلغيت المكافأة بسبب إساءة استخدام العروض.
+Lần # khóa tài khoản.|الإنذار رقم # يقفل الحساب.
+Khuyến mãi chưa mở vì chưa có dịch vụ gửi mã xác minh.|العروض غير مفتوحة بعد لعدم وجود خدمة لإرسال رموز التحقق.
+Cần xác minh số điện thoại trước khi nhận khuyến mãi.|يجب التحقق من رقم الهاتف قبل الحصول على العروض.
+Đợi # giây rồi xin mã khác.|انتظر # ثانية قبل طلب رمز آخر.
+Số này đã nhận quá nhiều mã hôm nay.|تلقى هذا الرقم رموزًا كثيرة جدًا اليوم.
+Thử lại ngày mai.|حاول مجددًا غدًا.
+Chưa gửi được mã.|تعذر إرسال الرمز.
+Mã không đúng hoặc đã hết hạn.|الرمز غير صحيح أو انتهت صلاحيته.
+Số này đang dùng cho tài khoản khác.|هذا الرقم مستخدم في حساب آخر.
+Gửi mã|إرسال الرمز
+Mã xác minh|رمز التحقق
+Xác minh|تحقق
+Đã gửi mã.|تم إرسال الرمز.
+Mã giả lập, không gửi tin nhắn nào|رمز تجريبي، لا تُرسل أي رسالة
+Đã xác minh số điện thoại.|تم التحقق من رقم الهاتف.
 `);

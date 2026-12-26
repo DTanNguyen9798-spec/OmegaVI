@@ -3,7 +3,7 @@
 // Khong luu dia chi mang, trinh duyet hay gio. Chi canh bao va khoa thuong khi quan tri bam; khong tu tru chip, khong tu khoa.
 const { Worker, isMainThread, workerData, parentPort } = require('node:worker_threads'), { DatabaseSync } = require('node:sqlite');
 const crypto = require('node:crypto'), PT = require('./phongthu.js'), { BAN } = require('./naprut.js'); // BAN: ban VIP theo luat cua ban nao
-const NGAY = 864e5, GIU = 30, COOKIE = 'ov_may_dev';
+const XM = require('./xacminhkm.js'), NGAY = 864e5, GIU = 30; // cookie may song mot nam (XM.cookieMay) de xoa tai khoan roi cho qua thang van nhan ra; dau trong dtk_dau van chi 30 ngay
 const TEP = { '/qt-datk.html': 'qt-datk.html', '/qt-datk.js': 'qt-datk.js', '/gioithieu.css': 'gioithieu.css' };
 // Cac cap cua doi nhau tren ban Live: hai tai khoan om hai ben thi gan nhu khong mat gi ma van tinh doanh so
 const DOI = { baccarat: [['p', 'b'], ['tai', 'xiu']], longho: [['d', 't']], sicbo: [['tai', 'xiu'], ['chan', 'le']], xocdia: [['chan', 'le']], roulette: [['red', 'black'], ['even', 'odd'], ['low', 'high']] };
@@ -120,7 +120,7 @@ function gan({ store, Err, admin, getPlayer, reason, qt, bao }) {
     CREATE INDEX IF NOT EXISTS dtk_dau_dau ON dtk_dau(loai, dau);
     CREATE TABLE IF NOT EXISTS dtk_khoa(pid INTEGER PRIMARY KEY, at INTEGER NOT NULL, ai TEXT NOT NULL, lydo TEXT NOT NULL);`);
   const co = t => !!q('SELECT 1 FROM sqlite_master WHERE name = ?').get(t);
-  const bam = (loai, v) => crypto.createHmac('sha256', khoaMat).update(`dtk|${loai}|${v}`).digest('hex').slice(0, 24);
+  const bam = (loai, v) => XM.bamDau(khoaMat, loai, v);
   // Xoa dau qua 30 ngay, dau cua tai khoan da xoa, va canh bao "dung chung thiet bi" cu (no cung noi hai tai khoan voi nhau).
   // Chay luc mo may va moi gio: khong ai dang nhap hay mo trang thi van het han
   const don = () => {
@@ -134,10 +134,10 @@ function gan({ store, Err, admin, getPlayer, reason, qt, bao }) {
 
   // ---- Ghi dau: luc dang ky, dang nhap, nhan qua ----
   function thay(c, pid) {
-    let may = (c.req.headers.cookie || '').match(new RegExp(`(?:^|;\\s*)${COOKIE}=([\\w-]{22})(?:;|$)`))?.[1];
+    let may = XM.docMay(c.req);
     // Chi dat cookie khi may chu dang dat cookie phien (dang ky, dang nhap)
     const phien = c.res.getHeader('Set-Cookie');
-    if (phien) { may ??= crypto.randomBytes(16).toString('base64url'); c.res.setHeader('Set-Cookie', [].concat(`${COOKIE}=${may}; Path=/api; Max-Age=${GIU * 86400}; HttpOnly; SameSite=Strict`, phien)); } // cookie phien dung cuoi
+    if (phien) { may ??= XM.maMayMoi(); c.res.setHeader('Set-Cookie', [].concat(XM.cookieMay(may), phien)); } // cookie phien dung cuoi
     don();
     const ghi = (loai, v) => q('INSERT INTO dtk_dau VALUES(?, ?, ?, ?) ON CONFLICT DO UPDATE SET ngay = excluded.ngay').run(pid, loai, bam(loai, v), ngayCua(Date.now()));
     if (!noiBo(c.ip)) ghi('m', PT.mang(c.ip)); // may chay DEV: moi nguoi cung mot dia chi, khong noi len gi

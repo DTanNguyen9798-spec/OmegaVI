@@ -2754,4 +2754,28 @@ Số chip còn lại ít hơn khoản nạp nên khoản này không nhận khuy
 Đang có khuyến mãi nạp: mỗi ván đặt nhiều nhất # chip.|Er loopt een stortingsactie: maximaal # chips per ronde.
 Đang có khuyến mãi nạp chưa xong: lúc này rút được nhiều nhất # chip.|Een stortingsactie is niet voltooid: u kunt nu maximaal # chips opnemen.
 Phần còn lại rút được khi xong hết điều kiện.|De rest is opneembaar zodra aan alle voorwaarden is voldaan.
+Máy này đã đủ # người nhận khuyến mãi.|Op dit apparaat hebben al # mensen acties geclaimd.
+Máy này đã đủ hai người nhận khuyến mãi, nên không nhận thêm được.|This device already has two people who claimed promotions, so no more can be claimed.
+Khuyến mãi này đã được nhận trên máy này hoặc bằng số này.|Deze actie is al geclaimd op dit apparaat of met dit nummer.
+Đã xin gửi mã quá nhiều lần.|Te veel codes aangevraagd.
+Đã thử quá nhiều số điện thoại.|Te veel telefoonnummers geprobeerd.
+Thử lại sẽ bị cảnh cáo, lần # khóa tài khoản.|Opnieuw proberen geeft een waarschuwing; waarschuwing # vergrendelt het account.
+Cảnh cáo lần # trên #.|Waarschuwing # van #.
+Tài khoản bị khóa vì lạm dụng khuyến mãi.|Account vergrendeld wegens misbruik van acties.
+Thưởng đã bị bỏ vì bào khuyến mãi.|De bonus is geschrapt wegens misbruik van acties.
+Lần # khóa tài khoản.|Waarschuwing # vergrendelt het account.
+Khuyến mãi chưa mở vì chưa có dịch vụ gửi mã xác minh.|Acties zijn nog niet open omdat er geen dienst is om verificatiecodes te sturen.
+Cần xác minh số điện thoại trước khi nhận khuyến mãi.|Verifieer uw telefoonnummer voordat u acties claimt.
+Đợi # giây rồi xin mã khác.|Wacht # seconden voordat u een nieuwe code aanvraagt.
+Số này đã nhận quá nhiều mã hôm nay.|Dit nummer heeft vandaag te veel codes ontvangen.
+Thử lại ngày mai.|Probeer het morgen opnieuw.
+Chưa gửi được mã.|De code kon niet worden verstuurd.
+Mã không đúng hoặc đã hết hạn.|De code is onjuist of verlopen.
+Số này đang dùng cho tài khoản khác.|Dit nummer wordt door een ander account gebruikt.
+Gửi mã|Code versturen
+Mã xác minh|Verificatiecode
+Xác minh|Verifiëren
+Đã gửi mã.|Code verstuurd.
+Mã giả lập, không gửi tin nhắn nào|Gesimuleerde code, er wordt geen bericht verstuurd
+Đã xác minh số điện thoại.|Telefoonnummer geverifieerd.
 `);

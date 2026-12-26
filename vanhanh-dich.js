@@ -665,6 +665,30 @@ Số chip còn lại ít hơn khoản nạp nên khoản này không nhận khuy
 Đang có khuyến mãi nạp: mỗi ván đặt nhiều nhất # chip.|A deposit promotion is active: at most # chips per round.
 Đang có khuyến mãi nạp chưa xong: lúc này rút được nhiều nhất # chip.|A deposit promotion is not finished: you can withdraw up to # chips right now.
 Phần còn lại rút được khi xong hết điều kiện.|The rest can be withdrawn once every requirement is met.
+Máy này đã đủ # người nhận khuyến mãi.|# people have already claimed promotions on this device.
+Máy này đã đủ hai người nhận khuyến mãi, nên không nhận thêm được.|This device already has two people who claimed promotions, so no more can be claimed.
+Khuyến mãi này đã được nhận trên máy này hoặc bằng số này.|This promotion was already claimed on this device or with this number.
+Đã xin gửi mã quá nhiều lần.|Too many codes requested.
+Đã thử quá nhiều số điện thoại.|Too many phone numbers tried.
+Thử lại sẽ bị cảnh cáo, lần # khóa tài khoản.|Trying again earns a warning; warning # locks the account.
+Cảnh cáo lần # trên #.|Warning # of #.
+Tài khoản bị khóa vì lạm dụng khuyến mãi.|Account locked for promotion abuse.
+Thưởng đã bị bỏ vì bào khuyến mãi.|The bonus was cancelled for promotion abuse.
+Lần # khóa tài khoản.|Warning # locks the account.
+Khuyến mãi chưa mở vì chưa có dịch vụ gửi mã xác minh.|Promotions are not open yet because there is no service to send verification codes.
+Cần xác minh số điện thoại trước khi nhận khuyến mãi.|Verify your phone number before claiming promotions.
+Đợi # giây rồi xin mã khác.|Wait # seconds before requesting another code.
+Số này đã nhận quá nhiều mã hôm nay.|This number has received too many codes today.
+Thử lại ngày mai.|Try again tomorrow.
+Chưa gửi được mã.|The code could not be sent.
+Mã không đúng hoặc đã hết hạn.|The code is wrong or has expired.
+Số này đang dùng cho tài khoản khác.|This number is in use by another account.
+Gửi mã|Send code
+Mã xác minh|Verification code
+Xác minh|Verify
+Đã gửi mã.|Code sent.
+Mã giả lập, không gửi tin nhắn nào|Simulated code, no message is sent
+Đã xác minh số điện thoại.|Phone number verified.
 `;
 for (const l of VH_TU.trim().split('\n')) { const i = l.indexOf('|'); if (!enMap.has(l.slice(0, i))) enMap.set(l.slice(0, i), l.slice(i + 1)); } // tep g/ngu<ma>.js co the da nap truoc
 // g/en.js da dich trang truoc khi co cac dong tren: quet lai chu co san (tieng Anh; ngon ngu khac quet sau khi nap xong tep)

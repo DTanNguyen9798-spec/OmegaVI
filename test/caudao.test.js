@@ -21,7 +21,7 @@ test('ngưỡng: báo cả hai chiều, cần đủ ván, đã báo thì chỉ h
 });
 
 test('mỗi trò: khoảng đúng từ mức công bố; trò tự quyết và bắn cá chỉ có mức cao nhất; trò đối kháng thì không xét', () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'cd-')), app = taoDev({ dir });
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'cd-')), app = taoDev({ live: { mucBan: {} }, dir });
   try {
     const x = Object.fromEntries(MB.tinh(app.q, require('../maychoi.js').nap()).tro.map(g => [g.id, CD.khoang(g)]));
     assert.deepEqual(Object.keys(x).filter(id => !x[id]).sort(), [...require('../quantri.js').KHONG_CHINH].sort());
@@ -32,7 +32,7 @@ test('mỗi trò: khoảng đúng từ mức công bố; trò tự quyết và b
 });
 
 test('báo ở mục Cảnh báo một lần cho một đợt, giữ qua lần mở máy, tự hết; không nêu người chơi, không dừng trò, trang công khai không lộ số thô', async t => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'cd-')), app = taoDev({ dir, canSoi: true }); t.after(async () => { await app.close(); fs.rmSync(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 }); });
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'cd-')), app = taoDev({ live: { mucBan: {} }, dir, canSoi: true }); t.after(async () => { await app.close(); fs.rmSync(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 }); });
   await new Promise(r => app.server.listen(0, '127.0.0.1', r)); const o = `http://127.0.0.1:${app.server.address().port}`, { q, tx } = app; let ck = '';
   const goi = async (p, b) => { const r = await fetch(`${o}/api/${p}`, { method: b ? 'POST' : 'GET', headers: { cookie: ck, origin: o, 'content-type': 'application/json' }, ...(b && { body: JSON.stringify(b) }) }), s = r.headers.getSetCookie(); if (s.length) ck = s[0].split(';')[0]; return r.json(); };
   await setAdmin(app, 'sep', 'mat-khau-thu-1'); await goi('admin/login', { name: 'sep', pass: 'mat-khau-thu-1' });
@@ -77,7 +77,7 @@ test('ngưỡng tự ngừng chặt hơn ngưỡng báo: đủ 5.000 ván quy đ
 });
 
 test('tự ngừng: tắt sẵn, chỉ Chủ bật và mở lại; ngừng đúng một trò, ván đang dở chơi nốt, chip đủ, có nhật ký; mở lại thì chỉ xét ván mới', async t => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'cd-')); let app = taoDev({ dir, canSoi: true, limits: { register: 1000 } }), o; t.after(async () => { await app.close(); fs.rmSync(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 }); });
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'cd-')); let app = taoDev({ live: { mucBan: {} }, dir, canSoi: true, limits: { register: 1000 } }), o; t.after(async () => { await app.close(); fs.rmSync(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 }); });
   const nghe = async () => { await new Promise(r => app.server.listen(0, '127.0.0.1', r)); o = `http://127.0.0.1:${app.server.address().port}`; }; await nghe(); const q = s => app.q(s);
   const khach = () => { let ck = ''; return async (p, b) => { const r = await fetch(`${o}/api/${p}`, { method: b ? 'POST' : 'GET', headers: { cookie: ck, origin: o, 'content-type': 'application/json' }, ...(b && { body: JSON.stringify(b) }) }), s = r.headers.getSetCookie(); if (s.length) ck = s.at(-1).split(';')[0]; return { st: r.status, j: await r.json() }; }; };
   const quan = async (ten, vai) => { await setAdmin(app, ten, 'mat-khau-thu-1'); if (vai) q('UPDATE admins SET vai = ? WHERE key = ?').run(vai, ten); const g = khach(); assert.equal((await g('admin/login', { name: ten, pass: 'mat-khau-thu-1' })).st, 200); return g; };
@@ -104,7 +104,7 @@ test('tự ngừng: tắt sẵn, chỉ Chủ bật và mở lại; ngừng đún
   // Tro khac van choi; nguoi co quyen dong mo tro khong mo duoc
   assert.equal((await txi()).st, 200); assert.equal((await ql('admin/game', { id: 'khobau', off: false })).st, 200); assert.deepEqual(await off(), ['khobau']);
   // Giu qua lan mo may; van do choi not, tra dung; van moi bi tu choi va khong mat chip
-  await app.close(); app = taoDev({ dir, canSoi: true, limits: { register: 1000 } }); await nghe();
+  await app.close(); app = taoDev({ live: { mucBan: {} }, dir, canSoi: true, limits: { register: 1000 } }); await nghe();
   const bay = JSON.parse(q("SELECT g FROM choi_do WHERE pid = ? AND tro = 'khobau'").get(id).g).traps, i = [0, 1, 2, 3].find(x => !bay.includes(x)), c0 = chip();
   let r = await choi('khobau', { viec: 'lat', i, van, buoc }); assert.equal(r.st, 200); r = await choi('khobau', { viec: 'lay', van, buoc: r.j.kq.live.buoc }); assert.equal(r.st, 200); assert.ok(r.j.kq.live.done && r.j.kq.live.back > 0); assert.equal(chip() - c0, r.j.kq.live.back + (r.j.hu ?? 0)); khop();
   const c1 = chip(); r = await choi('khobau', { viec: 'mo', muc: 100, n: 3 }); assert.equal(r.st, 403); assert.match(r.j.error, /tạm đóng/); assert.equal(chip(), c1); khop();
@@ -119,7 +119,7 @@ test('tự ngừng: tắt sẵn, chỉ Chủ bật và mở lại; ngừng đún
 });
 
 test('bắn cá và Casino Live: ngừng giữa mẻ, giữa ván thì mẻ và ván đó vẫn chốt đủ, không nhận cái mới', async t => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'cd-')), app = taoDev({ dir, limits: { register: 1000 }, live: { nhip: { dat: 700, khoa: 50, xem: 100, dien: 0 } } }), { q } = app; t.after(async () => { await app.close(); fs.rmSync(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 }); });
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'cd-')), app = taoDev({ dir, limits: { register: 1000 }, live: { mucBan: {}, nhip: { dat: 700, khoa: 50, xem: 100, dien: 0 } } }), { q } = app; t.after(async () => { await app.close(); fs.rmSync(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 }); });
   await new Promise(r => app.server.listen(0, '127.0.0.1', r)); const o = `http://127.0.0.1:${app.server.address().port}`; let ck = '';
   const goi = async (p, b) => { const r = await fetch(`${o}/api/${p}`, { method: b ? 'POST' : 'GET', headers: { cookie: ck, origin: o, 'content-type': 'application/json' }, ...(b && { body: JSON.stringify(b) }) }), s = r.headers.getSetCookie(); if (s.length) ck = s.at(-1).split(';')[0]; return { st: r.status, j: await r.json() }; };
   const id = (await goi('register', { name: 'cd_b', pass: 'mat-khau-thu-1' })).j.user.id; await goi('dev/chip', { viec: 'set', pid: id, loai: 'chip', so: 1e6, key: 'cap-chip-cd-b' });

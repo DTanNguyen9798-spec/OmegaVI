@@ -162,7 +162,7 @@ test('trang Van cua toi: co o DEV, khong co o LIVE', async t => {
 });
 
 test('Casino Live: cam ket truoc khi dat, mo hat sau van, hat khach cua ca ban, bien lai tung van', async t => {
-  const { app, goi, nguoi } = await mo(t, taoDev, { live: { nhip: { dat: 1500, khoa: 40, xem: 60, dien: .01, gom: 10 } } }), a = await nguoi('cbl_1'), b = await nguoi('cbl_2');
+  const { app, goi, nguoi } = await mo(t, taoDev, { live: { mucBan: {}, nhip: { dat: 1500, khoa: 40, xem: 60, dien: .01, gom: 10 } } }), a = await nguoi('cbl_1'), b = await nguoi('cbl_2');
   const port = app.server.address().port, tabs = [];
   t.after(() => tabs.forEach(r => r.destroy()));
   const ngoi = (ai, ban) => new Promise((ok, no) => { const r = http.get({ host: '127.0.0.1', port, path: '/api/live/nghe?ban=' + ban, agent: false, headers: { cookie: ai.ck } }, s => { s.on('data', () => ok()); s.on('error', () => {}); }); r.on('error', no); tabs.push(r); });
@@ -219,7 +219,7 @@ function trangVip(goi) {
 const CHUP = { pha: 'dat', van: 1, con: 9000, kq: null, cau: [] };
 
 test('ban VIP: trang gui kem cam ket dang hien va hat, bien lai ghi da nhan cam ket, may nho dung ma van', async t => {
-  const { app, goi, nguoi } = await mo(t, taoDev, { live: { nhip: { dat: 1500, khoa: 40, xem: 60, dien: .01, gom: 10 } } }), a = await nguoi('cbv_1'), NR = require('../naprut.js');
+  const { app, goi, nguoi } = await mo(t, taoDev, { live: { mucBan: {}, nhip: { dat: 1500, khoa: 40, xem: 60, dien: .01, gom: 10 } } }), a = await nguoi('cbv_1'), NR = require('../naprut.js');
   await require('../server.js').setAdmin(app, 'quan_ly', 'mat-khau-thu-1');
   const q = await goi('POST', 'admin/login', { name: 'quan_ly', pass: 'mat-khau-thu-1' });
   const cau = await goi('POST', 'admin/nr/cau', { reason: 'thử nghiệm', ...structuredClone(NR.CAU), vip: { dong: 100, bac: 200, vang: 300, kimcuong: 400 } }, q.ck); assert.equal(cau.status, 200, cau.json.error);
@@ -299,7 +299,7 @@ test('Casino Live: rut het cuoc thi giu hat de dat lai, khong dat lai thi hat kh
 
 // Bo boc fetch that cua g/choi.js noi vao duong /api/live/dat that; moi() la mot may (kho rieng)
 test('DEV: qua /api/live/dat, hai may xoa cuoc roi dat lai, may bi tu choi: /toi khong bao oan, chip dung', async t => {
-  const { app, goi, nguoi } = await mo(t, taoDev, { live: { nhip: { dat: 4000, khoa: 10, xem: 60, dien: .05, gom: 10 } } }), T = require('../congbang-tinh.js'), port = app.server.address().port, b = app.casino.ban.longho, cho = ms => new Promise(r => setTimeout(r, ms));
+  const { app, goi, nguoi } = await mo(t, taoDev, { live: { mucBan: {}, nhip: { dat: 4000, khoa: 10, xem: 60, dien: .05, gom: 10 } } }), T = require('../congbang-tinh.js'), port = app.server.address().port, b = app.casino.ban.longho, cho = ms => new Promise(r => setTimeout(r, ms));
   const p = await nguoi('hai_may'), tabs = []; t.after(() => tabs.forEach(r => r.destroy()));
   app.q('INSERT INTO lv_vi(pid, chip, nap) VALUES(?, 10000, 10000)').run(p.id);
   await new Promise(ok => { const r = http.get({ host: '127.0.0.1', port, path: '/api/live/nghe?ban=longho', agent: false, headers: { cookie: p.ck } }, s => { s.on('data', ok); s.on('error', () => {}); }); r.on('error', () => {}); tabs.push(r); });
@@ -324,7 +324,7 @@ test('DEV: qua /api/live/dat, hai may xoa cuoc roi dat lai, may bi tu choi: /toi
 });
 
 test('Casino Live: mat hat da cam ket giua van thi hoan chip, khong rut bang so khac', async t => {
-  const { app, nguoi } = await mo(t, taoDev, { live: { nhip: { dat: 1500, khoa: 10, xem: 60, dien: .05, gom: 10 } } }), port = app.server.address().port, b = app.casino.ban.roulette, p = await nguoi('mat_hat'), cho = ms => new Promise(r => setTimeout(r, ms));
+  const { app, nguoi } = await mo(t, taoDev, { live: { mucBan: {}, nhip: { dat: 1500, khoa: 10, xem: 60, dien: .05, gom: 10 } } }), port = app.server.address().port, b = app.casino.ban.roulette, p = await nguoi('mat_hat'), cho = ms => new Promise(r => setTimeout(r, ms));
   app.q('INSERT INTO lv_vi(pid, chip, nap) VALUES(?, 1000, 1000)').run(p.id); t.mock.method(console, 'error', () => {});
   await new Promise(ok => { const r = http.get({ host: '127.0.0.1', port, path: '/api/live/nghe?ban=roulette', agent: false, headers: { cookie: p.ck } }, s => { s.on('data', ok); s.on('error', () => {}); }); r.on('error', () => {}); t.after(() => r.destroy()); });
   for (let i = 0; i < 1000 && !(b.pha === 'dat' && b.den - Date.now() > 1000); i++) await cho(10); const van = b.van;
@@ -353,7 +353,7 @@ test('ban VIP: mat hang giua chung hay mo trang khi da mat hang thi noi ro va ch
 });
 
 test('Casino Live no hu (DEV): moi nguoi moi van mot luot, rut tu hat da cam ket, vao so, bien lai, bao cao; mac dinh tat; LIVE khong doi', async t => {
-  const { app, goi, nguoi } = await mo(t, taoDev, { live: { nhip: { dat: 250, khoa: 10, xem: 60, dien: .05, gom: 10 } } }), ds = [], tabs = []; t.after(() => tabs.forEach(r => r.destroy()));
+  const { app, goi, nguoi } = await mo(t, taoDev, { live: { mucBan: {}, nhip: { dat: 250, khoa: 10, xem: 60, dien: .05, gom: 10 } } }), ds = [], tabs = []; t.after(() => tabs.forEach(r => r.destroy()));
   const port = app.server.address().port, b = app.casino.ban.longho, cho = ms => new Promise(r => setTimeout(r, ms)), goc = JSON.parse(app.q('SELECT json FROM config').get().json), LV = require('../live.js');
   const bat = tile => app.q('UPDATE config SET json = ?').run(JSON.stringify({ ...goc, tile })), nghe = ai => new Promise(ok => { const r = http.get({ host: '127.0.0.1', port, path: '/api/live/nghe?ban=longho', agent: false, headers: { cookie: ai.ck } }, s => { ai.sse = ''; s.on('data', d => { ai.sse += d; ok(); }); s.on('error', () => {}); }); r.on('error', () => {}); tabs.push(r); });
   for (const ten of ['cbh_1', 'cbh_2', 'cbh_3']) { const x = await nguoi(ten); assert.equal((await x.goi('POST', 'live/nap', { uid: x.id, ver: app.q('SELECT ver FROM players WHERE id = ?').get(x.id).ver, so: 50000 })).status, 200); ds.push(x); } for (const x of ds) await nghe(x);
