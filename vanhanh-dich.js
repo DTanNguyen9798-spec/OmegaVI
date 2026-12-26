@@ -625,6 +625,46 @@ Tuần này đã rút # / # chip|Withdrawn this week: # / # chips
 Tháng này đã rút # / # chip|Withdrawn this month: # / # chips
 Mỗi tuần rút tối đa # chip.|You can withdraw at most # chips a week.
 Mỗi tháng rút tối đa # chip.|You can withdraw at most # chips a month.
+Khuyến mãi nạp|Deposit promotions
+Khoản nạp # chip nhận được khuyến mãi|Your # chip deposit qualifies for promotions
+Không nhận thì khoản nạp này không có điều kiện cược.|If you skip them, this deposit has no wagering requirement.
+Nhận khuyến mãi|Claim promotions
+Được cộng dồn|Can be combined
+Thưởng # chip|Bonus: # chips
+Tổng phải cược # chip|Total to wager: # chips
+Thưởng #%, nhiều nhất # chip|#% bonus, up to # chips
+Nạp từ # chip|Deposit at least # chips
+Đến hết ngày|Until the end of
+Nạp xong thì chọn khuyến mãi ngay ở trang này, trong # giờ.|After depositing, choose your promotions on this page within # hours.
+Khuyến mãi của bạn đang được xem xét.|Your promotions are under review.
+Tiền cược tạm chưa tính, lệnh rút chờ người duyệt.|Bets are not counted for now and withdrawals wait for a person to approve them.
+Đã cược # / # chip|Wagered # / # chips
+Lúc này rút được nhiều nhất # chip|You can withdraw up to # chips right now
+Thưởng cao nhất tính trước.|The largest bonus is counted first.
+Xong cái nào thì thưởng vào ví và rút được ngay.|Each bonus goes to your wallet once completed and can be withdrawn right away.
+Tiền nạp rút được khi xong hết.|The deposit can be withdrawn once everything is completed.
+Thắng hay thua đều tính.|Wins and losses both count.
+Đặt hai cửa đối nhau chỉ tính phần chênh.|Betting on opposite sides counts only the difference.
+Hòa và hoàn cược không tính.|Ties and refunded bets do not count.
+Mỗi ván đặt nhiều nhất # chip khi còn điều kiện|At most # chips per round while the requirement is open
+Trò không tính|Games that do not count
+Trò chỉ tính một phần|Games that count in part
+Đã trả thưởng|Bonus paid
+Đã bỏ thưởng|Bonus cancelled
+Đã nhận khuyến mãi.|Promotions claimed.
+Xem tiến độ ở mục Rút.|See your progress in the Withdraw tab.
+Chọn ít nhất một khuyến mãi.|Choose at least one promotion.
+Không có khoản nạp này.|This deposit does not exist.
+Khoản nạp này đã nhận khuyến mãi rồi.|Promotions were already claimed for this deposit.
+Khuyến mãi này không còn nhận được.|This promotion is no longer available.
+Chỉ nhận khuyến mãi trong # giờ sau khi nạp.|Promotions can only be claimed within # hours of the deposit.
+Bạn đang tự khóa đặt cược nên không nhận khuyến mãi được.|You have locked betting yourself, so promotions cannot be claimed.
+Khuyến mãi của bạn đang được xem xét, chưa nhận thêm được.|Your promotions are under review, so no more can be claimed yet.
+Đã rút chip sau khi nạp nên khoản này không nhận khuyến mãi được.|Chips were withdrawn after this deposit, so it cannot receive promotions.
+Số chip còn lại ít hơn khoản nạp nên khoản này không nhận khuyến mãi được.|You have fewer chips left than this deposit, so it cannot receive promotions.
+Đang có khuyến mãi nạp: mỗi ván đặt nhiều nhất # chip.|A deposit promotion is active: at most # chips per round.
+Đang có khuyến mãi nạp chưa xong: lúc này rút được nhiều nhất # chip.|A deposit promotion is not finished: you can withdraw up to # chips right now.
+Phần còn lại rút được khi xong hết điều kiện.|The rest can be withdrawn once every requirement is met.
 `;
 for (const l of VH_TU.trim().split('\n')) { const i = l.indexOf('|'); if (!enMap.has(l.slice(0, i))) enMap.set(l.slice(0, i), l.slice(i + 1)); } // tep g/ngu<ma>.js co the da nap truoc
 // g/en.js da dich trang truoc khi co cac dong tren: quet lai chu co san (tieng Anh; ngon ngu khac quet sau khi nap xong tep)

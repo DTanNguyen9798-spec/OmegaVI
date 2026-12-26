@@ -171,7 +171,7 @@ test('loại thưởng mới thêm vào mã: cấu hình đã lưu từ trước
 });
 
 test('mọi nguồn chip đều đã xếp loại thưởng hay không thưởng: thêm nguồn mới phải quyết ở đây', () => {
-  const KHONG = ['dau', 'diemdanh', 'vongquay', 'capmay', 'lech', 'dev', 'xoa', 'dautu', 'epbai', 'cuahang', 'napgia', 'rutgia']; // diemdanh, vongquay chi ra diem: tinh luc doi diem
+  const KHONG = ['dau', 'diemdanh', 'vongquay', 'capmay', 'lech', 'dev', 'xoa', 'dautu', 'epbai', 'cuahang', 'napgia', 'rutgia', 'kmnap']; // kmnap: da cuoc du moi vao vi (khuyennap.js); diemdanh, vongquay chi ra diem: tinh luc doi diem
   assert.deepEqual(Object.keys(require('../quantri.js').NGUON).sort(), [...KHONG, ...Object.keys(DK.LOAI), 'chuyen'].sort());
 });
 

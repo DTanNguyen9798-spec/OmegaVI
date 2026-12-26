@@ -2714,4 +2714,44 @@ Tuần này đã rút # / # chip|Retirado esta semana: # / # fichas
 Tháng này đã rút # / # chip|Retirado este mes: # / # fichas
 Mỗi tuần rút tối đa # chip.|Puedes retirar como máximo # fichas por semana.
 Mỗi tháng rút tối đa # chip.|Puedes retirar como máximo # fichas al mes.
+Khuyến mãi nạp|Promociones de depósito
+Khoản nạp # chip nhận được khuyến mãi|Tu depósito de # fichas puede recibir promociones
+Không nhận thì khoản nạp này không có điều kiện cược.|Si no las aceptas, este depósito no tiene requisito de apuesta.
+Nhận khuyến mãi|Aceptar promociones
+Được cộng dồn|Combinable
+Thưởng # chip|Bono: # fichas
+Tổng phải cược # chip|Total a apostar: # fichas
+Thưởng #%, nhiều nhất # chip|Bono del #%, hasta # fichas
+Nạp từ # chip|Deposita desde # fichas
+Đến hết ngày|Hasta el
+Nạp xong thì chọn khuyến mãi ngay ở trang này, trong # giờ.|Tras depositar, elige tus promociones en esta página en un plazo de # horas.
+Khuyến mãi của bạn đang được xem xét.|Tus promociones están en revisión.
+Tiền cược tạm chưa tính, lệnh rút chờ người duyệt.|Por ahora las apuestas no cuentan y los retiros esperan aprobación de una persona.
+Đã cược # / # chip|Apostado: # / # fichas
+Lúc này rút được nhiều nhất # chip|Ahora puedes retirar hasta # fichas
+Thưởng cao nhất tính trước.|Primero cuenta el bono más alto.
+Xong cái nào thì thưởng vào ví và rút được ngay.|Cada bono completado pasa a tu cartera y se puede retirar al momento.
+Tiền nạp rút được khi xong hết.|El depósito se puede retirar cuando todo esté completo.
+Thắng hay thua đều tính.|Cuentan tanto las ganadas como las perdidas.
+Đặt hai cửa đối nhau chỉ tính phần chênh.|Si apuestas a lados opuestos solo cuenta la diferencia.
+Hòa và hoàn cược không tính.|Los empates y las apuestas devueltas no cuentan.
+Mỗi ván đặt nhiều nhất # chip khi còn điều kiện|Máximo # fichas por ronda mientras quede requisito
+Trò không tính|Juegos que no cuentan
+Trò chỉ tính một phần|Juegos que cuentan en parte
+Đã trả thưởng|Bono pagado
+Đã bỏ thưởng|Bono cancelado
+Đã nhận khuyến mãi.|Promociones aceptadas.
+Xem tiến độ ở mục Rút.|Mira el progreso en la pestaña Retirar.
+Chọn ít nhất một khuyến mãi.|Elige al menos una promoción.
+Không có khoản nạp này.|Ese depósito no existe.
+Khoản nạp này đã nhận khuyến mãi rồi.|Este depósito ya recibió promociones.
+Khuyến mãi này không còn nhận được.|Esta promoción ya no está disponible.
+Chỉ nhận khuyến mãi trong # giờ sau khi nạp.|Solo se aceptan promociones en las # horas posteriores al depósito.
+Bạn đang tự khóa đặt cược nên không nhận khuyến mãi được.|Has bloqueado tus apuestas, así que no puedes aceptar promociones.
+Khuyến mãi của bạn đang được xem xét, chưa nhận thêm được.|Tus promociones están en revisión; aún no puedes aceptar más.
+Đã rút chip sau khi nạp nên khoản này không nhận khuyến mãi được.|Retiraste fichas después de este depósito, así que no puede recibir promociones.
+Số chip còn lại ít hơn khoản nạp nên khoản này không nhận khuyến mãi được.|Te quedan menos fichas que este depósito, así que no puede recibir promociones.
+Đang có khuyến mãi nạp: mỗi ván đặt nhiều nhất # chip.|Hay una promoción de depósito activa: máximo # fichas por ronda.
+Đang có khuyến mãi nạp chưa xong: lúc này rút được nhiều nhất # chip.|Hay una promoción de depósito sin terminar: ahora puedes retirar hasta # fichas.
+Phần còn lại rút được khi xong hết điều kiện.|El resto se puede retirar al cumplir todos los requisitos.
 `);

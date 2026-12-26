@@ -12,6 +12,7 @@ const HD = {
   vongquay: { ten: 'Vòng quay mỗi ngày (6 ô)', dv: 'diem', muc: [10, 20, 30, 50, 80, 100], tran: true },
   quachao: { ten: 'Quà chào', tran: true }, maqua: { ten: 'Mã quà', tran: true }, nhiemvu: { ten: 'Nhiệm vụ', tran: true }, sukien: { ten: 'Sự kiện khác', tran: true },
   gioithieu: { ten: 'Hoa hồng giới thiệu', tran: true, dv: 'chip', ghi: 'tỉ lệ đặt ở trang Giới thiệu' }, khuyenmai: { ten: 'Mã khuyến mãi theo cấp', tran: true, dv: 'chip', ghi: 'mức theo từng mã' },
+  kmnap: { ten: 'Khuyến mãi nạp (giả lập)', tran: true, dv: 'chip', ghi: 'mức theo từng khuyến mãi ở trang Nạp, rút' },
 };
 const hoatDong = p => !p ? 'sukien' : p.id.startsWith('km-') ? 'khuyenmai' : p.id === 'chao' ? 'quachao' : p.type === 'code' ? 'maqua' : p.type === 'mission' ? 'nhiemvu' : 'sukien';
 const TOI_DA = 1e6, TRAN_MAX = 1e12;
@@ -52,7 +53,7 @@ function tinh(q, { tu, den, nhom, nguonTen }) {
   const nguon = gop(so.ngay).map(x => { const n = x.nguon === 'rutgia' ? 0 : nhan.get(x.nguon + '|' + x.loai)?.ai.size || 0; return { ...x, ten: nguonTen[x.nguon] ?? (x.nguon === 'khong_ro' ? 'Đổi ví không rõ nguồn' : x.nguon), nguoi: n, tb: n ? Math.round((x.chip + quyChip('diem', x.diem)) / n) : null }; }).sort((a, b) => b.phat - a.phat);
   const hang = m => [...m].map(([k, o]) => ({ k, chip: o.chip, diem: o.diem, luot: o.luot, quy: o.quy, lan: o.lan, nguoi: o.ai.size, tb: Math.round(o.quy / o.ai.size) })).sort((a, b) => b.quy - a.quy);
   const theoLoai = (l, khoa) => nguoiNhan(l, x => x.loai === null ? null : `${khoa(x)}|${x.loai}`);
-  const khac = so.nguoi.filter(x => x.vao && ['diemdanh', 'vongquay', 'gioithieu', 'khuyenmai'].includes(x.nguon));
+  const khac = so.nguoi.filter(x => x.vao && ['diemdanh', 'vongquay', 'gioithieu', 'khuyenmai', 'kmnap'].includes(x.nguon));
   const hd = hang(new Map([...theoLoai(khac, x => x.nguon), ...theoLoai(so.sk, x => hoatDong(promos.find(p => p.id === x.promo) ?? { id: x.promo }))])).map(x => { const [id, loai] = x.k.split('|'); return { ...x, id, loai, ten: HD[id]?.ten ?? id }; });
   const suKien = hang(theoLoai(so.sk, x => x.promo.startsWith('km-') ? 'km-*' : x.promo)).map(x => { const [id, loai] = x.k.split('|'); return { ...x, id, loai, ten: id === 'km-*' ? 'Mã khuyến mãi đại lý' : promos.find(p => p.id === id)?.title ?? `Sự kiện đã xóa (${id})` }; });
   // Cuoc va thang cuoc. Van DEV bi ep khong vao tro_ngay: may chu ghi lai lo cua no vao so nguon 'epbai'

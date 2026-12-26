@@ -2714,4 +2714,44 @@ Tuần này đã rút # / # chip|المسحوب هذا الأسبوع: # / # ر�
 Tháng này đã rút # / # chip|المسحوب هذا الشهر: # / # رقاقة
 Mỗi tuần rút tối đa # chip.|يمكنك سحب # رقاقة كحد أقصى أسبوعياً.
 Mỗi tháng rút tối đa # chip.|يمكنك سحب # رقاقة كحد أقصى شهرياً.
+Khuyến mãi nạp|عروض الإيداع
+Khoản nạp # chip nhận được khuyến mãi|إيداعك البالغ # رقاقة مؤهل للعروض
+Không nhận thì khoản nạp này không có điều kiện cược.|إن لم تأخذها فلا شرط رهان على هذا الإيداع.
+Nhận khuyến mãi|احصل على العروض
+Được cộng dồn|قابل للجمع
+Thưởng # chip|مكافأة # رقاقة
+Tổng phải cược # chip|إجمالي الرهان المطلوب: # رقاقة
+Thưởng #%, nhiều nhất # chip|مكافأة #% حتى # رقاقة
+Nạp từ # chip|أودع # رقاقة على الأقل
+Đến hết ngày|حتى نهاية يوم
+Nạp xong thì chọn khuyến mãi ngay ở trang này, trong # giờ.|بعد الإيداع اختر عروضك في هذه الصفحة خلال # ساعة.
+Khuyến mãi của bạn đang được xem xét.|عروضك قيد المراجعة.
+Tiền cược tạm chưa tính, lệnh rút chờ người duyệt.|لا تُحتسب الرهانات مؤقتًا، وطلبات السحب بانتظار موافقة شخص.
+Đã cược # / # chip|تم الرهان: # / # رقاقة
+Lúc này rút được nhiều nhất # chip|يمكنك الآن سحب # رقاقة كحد أقصى
+Thưởng cao nhất tính trước.|تُحتسب المكافأة الأعلى أولًا.
+Xong cái nào thì thưởng vào ví và rút được ngay.|كل مكافأة تكتمل تدخل محفظتك ويمكن سحبها فورًا.
+Tiền nạp rút được khi xong hết.|يمكن سحب الإيداع عند إكمال الكل.
+Thắng hay thua đều tính.|يُحتسب الفوز والخسارة معًا.
+Đặt hai cửa đối nhau chỉ tính phần chênh.|عند الرهان على جهتين متعاكستين يُحتسب الفرق فقط.
+Hòa và hoàn cược không tính.|لا يُحتسب التعادل ولا الرهانات المُعادة.
+Mỗi ván đặt nhiều nhất # chip khi còn điều kiện|# رقاقة كحد أقصى لكل جولة ما دام الشرط قائمًا
+Trò không tính|ألعاب لا تُحتسب
+Trò chỉ tính một phần|ألعاب تُحتسب جزئيًا
+Đã trả thưởng|دُفعت المكافأة
+Đã bỏ thưởng|أُلغيت المكافأة
+Đã nhận khuyến mãi.|تم الحصول على العروض.
+Xem tiến độ ở mục Rút.|تابع التقدم في تبويب السحب.
+Chọn ít nhất một khuyến mãi.|اختر عرضًا واحدًا على الأقل.
+Không có khoản nạp này.|هذا الإيداع غير موجود.
+Khoản nạp này đã nhận khuyến mãi rồi.|سبق الحصول على عروض لهذا الإيداع.
+Khuyến mãi này không còn nhận được.|هذا العرض لم يعد متاحًا.
+Chỉ nhận khuyến mãi trong # giờ sau khi nạp.|يمكن أخذ العروض خلال # ساعة من الإيداع فقط.
+Bạn đang tự khóa đặt cược nên không nhận khuyến mãi được.|لقد أوقفت الرهان بنفسك، لذا لا يمكن أخذ العروض.
+Khuyến mãi của bạn đang được xem xét, chưa nhận thêm được.|عروضك قيد المراجعة، ولا يمكن أخذ المزيد الآن.
+Đã rút chip sau khi nạp nên khoản này không nhận khuyến mãi được.|تم سحب رقاقات بعد هذا الإيداع، لذا لا يمكنه الحصول على عروض.
+Số chip còn lại ít hơn khoản nạp nên khoản này không nhận khuyến mãi được.|رقاقاتك المتبقية أقل من هذا الإيداع، لذا لا يمكنه الحصول على عروض.
+Đang có khuyến mãi nạp: mỗi ván đặt nhiều nhất # chip.|يوجد عرض إيداع نشط: # رقاقة كحد أقصى لكل جولة.
+Đang có khuyến mãi nạp chưa xong: lúc này rút được nhiều nhất # chip.|يوجد عرض إيداع غير مكتمل: يمكنك الآن سحب # رقاقة كحد أقصى.
+Phần còn lại rút được khi xong hết điều kiện.|يمكن سحب الباقي عند استيفاء كل الشروط.
 `);

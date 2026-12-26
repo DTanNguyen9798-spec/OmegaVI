@@ -2714,4 +2714,44 @@ Tuần này đã rút # / # chip|ถอนในสัปดาห์นี้: 
 Tháng này đã rút # / # chip|ถอนในเดือนนี้: # / # ชิป
 Mỗi tuần rút tối đa # chip.|ถอนได้สูงสุด # ชิปต่อสัปดาห์
 Mỗi tháng rút tối đa # chip.|ถอนได้สูงสุด # ชิปต่อเดือน
+Khuyến mãi nạp|โปรโมชันฝาก
+Khoản nạp # chip nhận được khuyến mãi|ยอดฝาก # ชิปรับโปรโมชันได้
+Không nhận thì khoản nạp này không có điều kiện cược.|หากไม่รับ ยอดฝากนี้ไม่มีเงื่อนไขเดิมพัน
+Nhận khuyến mãi|รับโปรโมชัน
+Được cộng dồn|ใช้ร่วมกันได้
+Thưởng # chip|โบนัส # ชิป
+Tổng phải cược # chip|ต้องเดิมพันรวม # ชิป
+Thưởng #%, nhiều nhất # chip|โบนัส #% สูงสุด # ชิป
+Nạp từ # chip|ฝากตั้งแต่ # ชิป
+Đến hết ngày|ถึงสิ้นวันที่
+Nạp xong thì chọn khuyến mãi ngay ở trang này, trong # giờ.|ฝากแล้วเลือกโปรโมชันในหน้านี้ภายใน # ชั่วโมง
+Khuyến mãi của bạn đang được xem xét.|โปรโมชันของคุณกำลังถูกตรวจสอบ
+Tiền cược tạm chưa tính, lệnh rút chờ người duyệt.|ยังไม่นับยอดเดิมพันชั่วคราว คำขอถอนรอเจ้าหน้าที่อนุมัติ
+Đã cược # / # chip|เดิมพันแล้ว # / # ชิป
+Lúc này rút được nhiều nhất # chip|ตอนนี้ถอนได้สูงสุด # ชิป
+Thưởng cao nhất tính trước.|นับโบนัสสูงสุดก่อน
+Xong cái nào thì thưởng vào ví và rút được ngay.|โบนัสที่ครบแล้วเข้ากระเป๋าและถอนได้ทันที
+Tiền nạp rút được khi xong hết.|ยอดฝากถอนได้เมื่อครบทั้งหมด
+Thắng hay thua đều tính.|นับทั้งชนะและแพ้
+Đặt hai cửa đối nhau chỉ tính phần chênh.|เดิมพันสองฝั่งตรงข้ามนับเฉพาะส่วนต่าง
+Hòa và hoàn cược không tính.|เสมอและเดิมพันที่คืนไม่นับ
+Mỗi ván đặt nhiều nhất # chip khi còn điều kiện|เดิมพันสูงสุด # ชิปต่อรอบขณะยังมีเงื่อนไข
+Trò không tính|เกมที่ไม่นับ
+Trò chỉ tính một phần|เกมที่นับบางส่วน
+Đã trả thưởng|จ่ายโบนัสแล้ว
+Đã bỏ thưởng|ยกเลิกโบนัสแล้ว
+Đã nhận khuyến mãi.|รับโปรโมชันแล้ว
+Xem tiến độ ở mục Rút.|ดูความคืบหน้าในแท็บถอน
+Chọn ít nhất một khuyến mãi.|เลือกโปรโมชันอย่างน้อยหนึ่งรายการ
+Không có khoản nạp này.|ไม่มีรายการฝากนี้
+Khoản nạp này đã nhận khuyến mãi rồi.|ยอดฝากนี้รับโปรโมชันไปแล้ว
+Khuyến mãi này không còn nhận được.|โปรโมชันนี้รับไม่ได้แล้ว
+Chỉ nhận khuyến mãi trong # giờ sau khi nạp.|รับโปรโมชันได้ภายใน # ชั่วโมงหลังฝากเท่านั้น
+Bạn đang tự khóa đặt cược nên không nhận khuyến mãi được.|คุณล็อกการเดิมพันเองอยู่ จึงรับโปรโมชันไม่ได้
+Khuyến mãi của bạn đang được xem xét, chưa nhận thêm được.|โปรโมชันกำลังถูกตรวจสอบ ยังรับเพิ่มไม่ได้
+Đã rút chip sau khi nạp nên khoản này không nhận khuyến mãi được.|มีการถอนชิปหลังฝาก ยอดนี้จึงรับโปรโมชันไม่ได้
+Số chip còn lại ít hơn khoản nạp nên khoản này không nhận khuyến mãi được.|ชิปที่เหลือน้อยกว่ายอดฝาก จึงรับโปรโมชันไม่ได้
+Đang có khuyến mãi nạp: mỗi ván đặt nhiều nhất # chip.|มีโปรโมชันฝากอยู่: เดิมพันสูงสุด # ชิปต่อรอบ
+Đang có khuyến mãi nạp chưa xong: lúc này rút được nhiều nhất # chip.|โปรโมชันฝากยังไม่ครบ: ตอนนี้ถอนได้สูงสุด # ชิป
+Phần còn lại rút được khi xong hết điều kiện.|ส่วนที่เหลือถอนได้เมื่อครบทุกเงื่อนไข
 `);

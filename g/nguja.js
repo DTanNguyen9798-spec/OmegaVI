@@ -2714,4 +2714,44 @@ Tuần này đã rút # / # chip|今週の出金: # / # チップ
 Tháng này đã rút # / # chip|今月の出金: # / # チップ
 Mỗi tuần rút tối đa # chip.|出金は週に最大 # チップです。
 Mỗi tháng rút tối đa # chip.|出金は月に最大 # チップです。
+Khuyến mãi nạp|入金プロモーション
+Khoản nạp # chip nhận được khuyến mãi|# チップの入金はプロモーションの対象です
+Không nhận thì khoản nạp này không có điều kiện cược.|受け取らない場合、この入金に賭け条件はありません。
+Nhận khuyến mãi|プロモーションを受け取る
+Được cộng dồn|併用可
+Thưởng # chip|ボーナス # チップ
+Tổng phải cược # chip|必要な賭け合計 # チップ
+Thưởng #%, nhiều nhất # chip|ボーナス #%、最大 # チップ
+Nạp từ # chip|# チップ以上の入金
+Đến hết ngày|終了日
+Nạp xong thì chọn khuyến mãi ngay ở trang này, trong # giờ.|入金後 # 時間以内にこのページで選んでください。
+Khuyến mãi của bạn đang được xem xét.|プロモーションを確認中です。
+Tiền cược tạm chưa tính, lệnh rút chờ người duyệt.|賭けは一時的に集計されず、出金は担当者の承認待ちです。
+Đã cược # / # chip|賭け済み # / # チップ
+Lúc này rút được nhiều nhất # chip|現在の出金上限は # チップ
+Thưởng cao nhất tính trước.|最も高いボーナスから集計します。
+Xong cái nào thì thưởng vào ví và rút được ngay.|達成したボーナスはすぐ財布に入り、出金できます。
+Tiền nạp rút được khi xong hết.|入金分はすべて達成後に出金できます。
+Thắng hay thua đều tính.|勝ち負けどちらも集計します。
+Đặt hai cửa đối nhau chỉ tính phần chênh.|反対同士の賭けは差額だけ集計します。
+Hòa và hoàn cược không tính.|引き分けと返金された賭けは数えません。
+Mỗi ván đặt nhiều nhất # chip khi còn điều kiện|条件達成までは1ラウンド最大 # チップ
+Trò không tính|対象外のゲーム
+Trò chỉ tính một phần|一部だけ集計するゲーム
+Đã trả thưởng|ボーナス支払済み
+Đã bỏ thưởng|ボーナス取消
+Đã nhận khuyến mãi.|プロモーションを受け取りました。
+Xem tiến độ ở mục Rút.|進捗は出金タブで確認できます。
+Chọn ít nhất một khuyến mãi.|1つ以上選んでください。
+Không có khoản nạp này.|この入金はありません。
+Khoản nạp này đã nhận khuyến mãi rồi.|この入金では受け取り済みです。
+Khuyến mãi này không còn nhận được.|このプロモーションは受け取れません。
+Chỉ nhận khuyến mãi trong # giờ sau khi nạp.|入金後 # 時間以内のみ受け取れます。
+Bạn đang tự khóa đặt cược nên không nhận khuyến mãi được.|ご自身で賭けを停止中のため受け取れません。
+Khuyến mãi của bạn đang được xem xét, chưa nhận thêm được.|確認中のため、まだ追加で受け取れません。
+Đã rút chip sau khi nạp nên khoản này không nhận khuyến mãi được.|入金後に出金したため、この入金では受け取れません。
+Số chip còn lại ít hơn khoản nạp nên khoản này không nhận khuyến mãi được.|残りのチップが入金額より少ないため受け取れません。
+Đang có khuyến mãi nạp: mỗi ván đặt nhiều nhất # chip.|入金プロモーション中は1ラウンド最大 # チップです。
+Đang có khuyến mãi nạp chưa xong: lúc này rút được nhiều nhất # chip.|入金プロモーションが未達成です。現在の出金上限は # チップです。
+Phần còn lại rút được khi xong hết điều kiện.|残りはすべての条件達成後に出金できます。
 `);

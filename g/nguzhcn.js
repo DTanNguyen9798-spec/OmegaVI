@@ -2714,4 +2714,44 @@ Tuần này đã rút # / # chip|本周已提现 # / # 筹码
 Tháng này đã rút # / # chip|本月已提现 # / # 筹码
 Mỗi tuần rút tối đa # chip.|每周最多提现 # 筹码。
 Mỗi tháng rút tối đa # chip.|每月最多提现 # 筹码。
+Khuyến mãi nạp|充值优惠
+Khoản nạp # chip nhận được khuyến mãi|您充值的 # 筹码可享优惠
+Không nhận thì khoản nạp này không có điều kiện cược.|不领取则该笔充值没有投注要求。
+Nhận khuyến mãi|领取优惠
+Được cộng dồn|可叠加
+Thưởng # chip|奖励 # 筹码
+Tổng phải cược # chip|共需投注 # 筹码
+Thưởng #%, nhiều nhất # chip|奖励 #%，最多 # 筹码
+Nạp từ # chip|充值 # 筹码起
+Đến hết ngày|截止日期
+Nạp xong thì chọn khuyến mãi ngay ở trang này, trong # giờ.|充值后请在 # 小时内在本页选择优惠。
+Khuyến mãi của bạn đang được xem xét.|您的优惠正在审核。
+Tiền cược tạm chưa tính, lệnh rút chờ người duyệt.|投注暂不计入，提现需等待人工审核。
+Đã cược # / # chip|已投注 # / # 筹码
+Lúc này rút được nhiều nhất # chip|目前最多可提现 # 筹码
+Thưởng cao nhất tính trước.|先计算最高奖励。
+Xong cái nào thì thưởng vào ví và rút được ngay.|每完成一项，奖励即入钱包并可立即提现。
+Tiền nạp rút được khi xong hết.|全部完成后可提现充值部分。
+Thắng hay thua đều tính.|输赢都计入。
+Đặt hai cửa đối nhau chỉ tính phần chênh.|对押两边只计差额。
+Hòa và hoàn cược không tính.|平局和退注不计。
+Mỗi ván đặt nhiều nhất # chip khi còn điều kiện|未完成要求时每局最多投注 # 筹码
+Trò không tính|不计入的游戏
+Trò chỉ tính một phần|部分计入的游戏
+Đã trả thưởng|奖励已发放
+Đã bỏ thưởng|奖励已取消
+Đã nhận khuyến mãi.|已领取优惠。
+Xem tiến độ ở mục Rút.|请在提现栏查看进度。
+Chọn ít nhất một khuyến mãi.|请至少选择一项优惠。
+Không có khoản nạp này.|没有这笔充值。
+Khoản nạp này đã nhận khuyến mãi rồi.|该笔充值已领取过优惠。
+Khuyến mãi này không còn nhận được.|该优惠已无法领取。
+Chỉ nhận khuyến mãi trong # giờ sau khi nạp.|仅可在充值后 # 小时内领取优惠。
+Bạn đang tự khóa đặt cược nên không nhận khuyến mãi được.|您已自行锁定投注，无法领取优惠。
+Khuyến mãi của bạn đang được xem xét, chưa nhận thêm được.|您的优惠正在审核，暂不能再领取。
+Đã rút chip sau khi nạp nên khoản này không nhận khuyến mãi được.|充值后已提现，该笔无法领取优惠。
+Số chip còn lại ít hơn khoản nạp nên khoản này không nhận khuyến mãi được.|剩余筹码少于该笔充值，无法领取优惠。
+Đang có khuyến mãi nạp: mỗi ván đặt nhiều nhất # chip.|充值优惠进行中：每局最多投注 # 筹码。
+Đang có khuyến mãi nạp chưa xong: lúc này rút được nhiều nhất # chip.|充值优惠未完成：目前最多可提现 # 筹码。
+Phần còn lại rút được khi xong hết điều kiện.|其余部分在完成全部要求后可提现。
 `);
