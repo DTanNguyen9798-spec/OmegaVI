@@ -54,7 +54,17 @@ C. Các trò còn lại: đối chiếu đặc tả và dựng hình mới, mỗ
 - Casino Live: mỗi bàn một mức cược riêng (chủ dự án chốt). Làm ở DEV, chỉnh được trong quản trị, LIVE giữ nguyên. Mức mặc định tự chọn, mỗi cửa: Xóc Đĩa 10-100.000; Sicbo 100-500.000; Roulette 100-1 triệu; Rồng Hổ 1.000-10 triệu; Baccarat 10.000-1 tỷ. Máy chủ chặn đúng mức, bộ lọc mức ở sảnh hiện lại. Làm sau khi xong điều kiện cược (cùng đụng chip).
 - Điều kiện cược và trần rút chỉnh trong quản trị; chặn theo nước và bật/tắt hỏi ngày sinh trong quản trị; Điều khoản, Riêng tư dịch và sửa được; đo tải máy nghĩ có biểu đồ, nhiều cấp, cảnh báo, ước tính doanh thu.
 - Chủ dự án chốt (26/12): thua sạch chip vẫn GIỮ điều kiện cược còn lại, không tự xóa.
-- Chủ dự án chốt (26/12) khuyến mãi nạp: nhận khuyến mãi thì phải cược đủ (tiền nạp + tiền thưởng) mới rút được, ván thắng hay thua đều tính. Mặc định không cộng dồn khuyến mãi. Quản trị chỉnh được tỉ lệ và cách tính, có nút cho cộng dồn và chọn khuyến mãi nào được cộng dồn. Làm sau khi review xong điều kiện cược (commit 38fb7dd). Đã báo chủ dự án: đặt hai cửa đối nhau sẽ lách được cách tính này.
+- Khuyến mãi nạp, luật chủ dự án chốt lại (26/12, thay mọi cách hiểu trước). Làm sau khi review xong điều kiện cược (commit 38fb7dd):
+  - Một lần nạp thỏa nhiều khuyến mãi thì người chơi nhận được tất cả. Điều kiện mỗi khuyến mãi = (tiền nạp + tiền thưởng của nó) x tỉ lệ (mặc định 1), ván thắng hay thua đều tính.
+  - KHÔNG cộng dồn (mặc định): mỗi chip cược chỉ tính cho một khuyến mãi, nên tổng phải cược = tổng điều kiện của các khuyến mãi. Ví dụ nạp 10tr, thưởng 5tr, 3tr, 1tr: 15 + 13 + 11 = 39tr. Cược tính trước cho khuyến mãi có thưởng cao nhất; xong cái nào thì trả thưởng cái đó, rút được phần thưởng đó. Tiền nạp chỉ rút được khi xong hết.
+  - CỘNG DỒN (quản trị bật và chọn khuyến mãi nào): cách hiểu của phiên chính, chờ chủ dự án xác nhận: tiền nạp tính một lần, ví dụ trên là 10 + 9 = 19tr.
+  - Quản trị chỉnh tỉ lệ, cách tính, bật cộng dồn, chọn nhóm. Nạp không nhận khuyến mãi thì không có điều kiện này.
+  - Chống bào khuyến mãi (chủ dự án yêu cầu rào mọi trường hợp):
+    a. Một người đặt hai cửa đối nhau hay phủ gần hết cửa (roulette, sicbo, xóc đĩa...): chỉ tính phần thật sự chịu rủi ro.
+    b. Nhiều tài khoản cùng ván đặt đối nhau, kể cả khác vùng, khác mạng, khác thiết bị, và kể cả lệch 30-70 rồi 70-30: soi gộp nhiều ván theo cặp và theo nhóm (tổng hai bên bù nhau, tỉ lệ ván chung đối nhau, cùng khuyến mãi), không chỉ từng ván. Nghi thì tạm không tính cược, giữ lệnh rút cho người duyệt, cảnh báo quản trị; không tự tịch thu vì người lạ có thể trùng ngẫu nhiên.
+    c. Rút sớm ở hệ số sát 1, trò người giỏi thu trên 100% (Tiến Lên, Đếm Lá): tỉ lệ tính cược riêng từng trò, quản trị chỉnh.
+    d. Trần cược mỗi ván khi còn điều kiện; nhiều tài khoản cùng nhận một khuyến mãi; nạp rồi hủy, hoàn; chuyển chip giữa tài khoản.
+    e. Có test mô phỏng từng cách bào và đo cả tỉ lệ bắt nhầm người chơi thường. Agent khác review.
 - Sự kiện lễ (26/12): Tết Tây, Tết Ta, Trung Thu, Noel, 30/4, 1/5, 2/9; quản trị thêm hình; hiện ở sảnh, popup, bảng quảng cáo, hàng chữ chạy trên đầu.
 
 ## Sẵn sàng (làm từ trên xuống)
