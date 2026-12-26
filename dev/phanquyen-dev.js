@@ -1,0 +1,45 @@
+// Phan quyen cac muc chi co o ban DEV, noi them vao phanquyen.js (doc cach khai o do). Goi LIVE khong chep tep nay.
+const { m } = require('../phanquyen.js');
+const MUC = [
+  m('duyetlon', 'Số liệu và an toàn', 'Lệnh lớn chờ duyệt', { duyet: ['Duyệt lệnh lớn do người khác xin. Phải có cả quyền làm chính lệnh đó, và không ai tự duyệt lệnh của mình.', 'POST pt/duyet'] }),
+
+  m('phat', 'Bản DEV', 'Phát chip', { xem: ['Mức phát, thống kê, ước tính.', 'GET phat', 'GET phat/bc', 'POST phat/uoc'], sua: ['Đổi mức phát, hủy hẹn đổi mức.', 'POST phat', 'POST phat/huy'] }),
+  m('hotro', 'Bản DEV', 'Hỗ trợ', { xem: ['Phiếu của người chơi, mẫu trả lời, báo cáo.', 'GET ht', 'GET ht/phieu', 'GET ht/mau', 'GET ht/baocao'], sua: ['Trả lời, giao việc, đổi trạng thái phiếu.', 'POST ht/traloi', 'POST ht/sua'] }),
+  m('htmau', 'Bản DEV', 'Mẫu trả lời hỗ trợ', { sua: ['Sửa mẫu trả lời, nạp phiếu mẫu.', 'POST ht/mau', 'POST ht/phieumau'] }, { can: ['hotro.xem'] }),
+  m('cuahang', 'Bản DEV', 'Cửa hàng (mô phỏng)', { xem: ['Sổ đơn và đối soát.', 'GET ch'], sua: ['Khóa mua của người chơi. Không mở khóa được.', 'POST ch/khoa'], duyet: ['Giao hoặc hủy đơn chờ, hoàn đơn, mở khóa mua.', 'POST ch/cho', 'POST ch/hoan', 'POST ch/khoa'] }, { chu: 'Đổi gói chip' }),
+  m('naprut', 'Bản DEV', 'Nạp, rút, VIP (giả lập)', { xem: ['Giao dịch nạp, lệnh rút, hạng VIP.', 'GET nr'], sua: ['Tài khoản nhận giả, nhân viên phụ trách VIP.', 'POST nr/tk', 'POST nr/vip'], duyet: ['Gán, cộng tay, từ chối giao dịch nạp; duyệt lệnh rút.', 'POST nr/gan', 'POST nr/cong', 'POST nr/tuchoi', 'POST nr/rut'] }, { chu: 'Đổi tỉ giá và mức, tạo thẻ cào' }),
+  m('marketing', 'Bản DEV', 'Marketing (mô phỏng)', { xem: ['Chiến dịch, nước được duyệt, số theo ngày.', 'GET mk'], sua: ['Tạo, bật tắt, xóa chiến dịch, nhập số, bỏ duyệt nước.', 'POST mk/cd', 'POST mk/bat', 'POST mk/xoa', 'POST mk/ngay', 'POST mk/mau', 'POST mk/nuoc'] }, { chu: 'Duyệt nước được chạy' }),
+];
+const CHI_CHU = [
+  ['Hệ số điểm và ngưỡng cả hệ thống của lệnh cần người thứ hai duyệt', 'POST pt/nguong'],
+  ['Đầu tư mô phỏng', 'GET dt', 'POST dt/cau', 'POST dt/day', 'POST dt/goi', 'POST dt/xem'],
+  ['Giới thiệu và hoa hồng', 'GET gt', 'GET gt/cay', 'GET gt/so', 'POST gt/cau', 'POST gt/chot', 'POST gt/gan', 'POST gt/khoa', 'POST gt/xem'],
+  ['Mã khuyến mãi đại lý', 'GET km', 'GET km/ma', 'GET km/nk', 'POST km/bo', 'POST km/daily', 'POST km/khoa', 'POST km/tao'],
+  ['Khôi phục mật khẩu của người chơi', 'GET kp', 'POST kp/mo', 'POST kp/xu'],
+  ['Nhiều tài khoản', 'GET datk', 'GET datk/nghi', 'POST datk/khoa'],
+  ['Bàn bài và ép bài', 'GET ban/ds', 'GET ban/xem', 'POST ban/che', 'POST ban/dat', 'POST ban/nuoc', 'POST ban/ra', 'POST ban/rut', 'POST ban/vao'],
+  ['Cấp máy', 'GET maycap', 'POST maycap/dat', 'POST maycap/datlai', 'POST maycap/hoc'],
+  ['Mở lại nhận cược, so kỳ và dự báo', 'GET dungcuoc', 'POST dungcuoc/mo', 'GET qt/bc/kytinh'],
+  ['Tự ngừng trò trả lệch: bật tắt, mở lại trò', 'GET caudao', 'POST caudao/bat', 'POST caudao/mo'],
+  ['Gói chip, tỉ giá và thẻ cào giả lập', 'POST ch/goi', 'POST nr/cau', 'POST nr/the'],
+];
+// Moi quan tri deu lam duoc: rut lenh cho duyet do chinh minh xin
+const AI_CUNG = ['POST pt/rutlai'];
+const NHAT_KY_CHU = ['Thêm số suất cho gói đầu tư', 'Tạm tắt gói đầu tư', 'Đổi gói đầu tư mô phỏng', 'Mở bán gói đầu tư', 'Tạm dừng gói đầu tư', 'Đẩy đồ thị đầu tư',
+  'Đổi cấu hình giới thiệu', 'Khóa hoa hồng', 'Mở khóa hoa hồng', 'Gắn người giới thiệu', 'Chốt hoa hồng',
+  'Tạm tắt bộ mã khuyến mãi', 'Sửa bộ mã khuyến mãi', 'Tạo bộ mã khuyến mãi', 'Tạo mã khuyến mãi', 'Khóa mã khuyến mãi', 'Mở mã khuyến mãi', 'Đổi quyền đại lý',
+  'Duyệt đặt lại mật khẩu', 'Từ chối đặt lại mật khẩu', 'Mở lại mật khẩu cũ', 'Khóa thưởng', 'Mở khóa thưởng',
+  'Vào bàn (DEV)', 'Bỏ ép bài (DEV)', 'Ép bài ván sau (DEV)', 'Chọn lá sắp ra (DEV)', 'Chỉnh cấp máy (DEV)', 'Máy tự đấu (DEV)', 'Đặt lại việc học của máy (DEV)',
+  'Tự ngừng nhận cược', 'Mở lại nhận cược', 'Tự ngừng nhận cược một trò', 'Mở lại nhận cược một trò', 'Bật tự ngừng trò trả lệch', 'Tắt tự ngừng trò trả lệch', 'Đổi ngưỡng duyệt', 'Đổi gói chip (mô phỏng)', 'Đổi cấu hình nạp, rút, VIP (giả lập)', 'Tạo thẻ cào giả lập'];
+const MAC_DINH = {
+  hotro: 'hotro.xem hotro.sua cuahang.xem cuahang.sua naprut.xem naprut.duyet',
+  ketoan: 'phat.xem cuahang.xem naprut.xem marketing.xem',
+  quanly: 'duyetlon.duyet phat.xem phat.sua hotro.xem hotro.sua htmau.sua cuahang.xem cuahang.sua cuahang.duyet naprut.xem naprut.sua naprut.duyet marketing.xem marketing.sua',
+};
+// Mot duong lam hai viec khac quyen nhau: xem them noi dung lenh
+const THEO_BODY = { 'POST ch/khoa': b => b.khoa === false ? 'cuahang.duyet' : 'cuahang.sua' };
+// Lien ket qt-*.html o trang quan tri: hien cho ai doc duoc duong nay
+const LIEN_KET = { 'qt-hotro.html': 'GET ht', 'qt-cuahang.html': 'GET ch', 'qt-naprut.html': 'GET nr', 'qt-marketing.html': 'GET mk', 'qt-khoiphuc.html': 'GET kp', 'qt-datk.html': 'GET datk', 'qt-dautu.html': 'GET dt', 'qt-gioithieu.html': 'GET gt', 'qt-khuyenmai.html': 'GET km' };
+// Noi vao cau giai thich han muc o muc Phan quyen (admin-pt.js)
+const HAN_MUC_THEM = '; mức phát chip và cộng tay nạp giả lập. Giao đơn chờ của cửa hàng mô phỏng không tính vào hạn mức này';
+module.exports = { HAN_MUC_THEM, MUC, AI_CUNG, NHAT_KY_CHU, CHI_CHU, MAC_DINH, THEO_BODY, LIEN_KET };

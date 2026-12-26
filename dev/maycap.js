@@ -33,8 +33,16 @@ function ganMay() {
   if (daGan) return; daGan = true;
   const { MAY_BAI, NHIEU, hopLuat } = require('../choi.js');
   hopLuat(`${LUAT}\n;null`);
-  const G = hopLuat('({ capTl, capPm, tlDanh, tlLegal, CAP_GOC, CAP_TH })');
-  for (const tro of ['tienlen', 'demla', 'phom']) {
+  const G = hopLuat('({ capTl, capPm, capSmDi, smDem, smSo, smChanDuoc, tlDanh, tlLegal, CAP_GOC, CAP_TH })');
+  // Lieng: cap chi la nguong theo cua ba ghe, ghi vao van luc chia; van that chi dem so ban may thang
+  const lgGoc = MAY_BAI.lieng;
+  MAY_BAI.lieng = () => kho ? kho.cap('lieng') : lgGoc();
+  for (const [viec, f] of Object.entries(NHIEU.lieng.viec)) NHIEU.lieng.viec[viec] = (g, ...a) => {
+    const xong = g.done, ra = f(g, ...a);
+    if (ra !== null && !xong && g.done && !g.sap && !g.ep) kho?.vanThat('lieng', g);
+    return ra;
+  };
+  for (const tro of ['tienlen', 'demla', 'samloc', 'phom']) {
     const goc = MAY_BAI[tro];
     MAY_BAI[tro] = g => {
       // Kich ban thu (g.cap) va may chu chua mo cong cu: giu cach danh goc
@@ -42,15 +50,18 @@ function ganMay() {
       g.capMay ||= [null, ...kho.cap(tro)];
       const cap = g.capMay[g.turn], th = kho.th(tro, cap);
       if (cap === G.CAP_GOC[tro] && JSON.stringify(th) === JSON.stringify(G.CAP_TH[tro])) return goc(g);
-      return tro === 'phom' ? G.capPm(g, cap, th) : G.tlDanh(g, g.turn, G.capTl(g, g.turn, cap, th));
+      return tro === 'phom' ? G.capPm(g, cap, th) : tro === 'samloc' ? G.capSmDi(g, cap, th) : G.tlDanh(g, g.turn, G.capTl(g, g.turn, cap, th));
     };
-    // Thong ke van that: nguoi that chan bao nhieu lan khi chan duoc, may thang bao nhieu van. Van bi ep (kich ban, ep bai) khong tinh
+    // Cap cua ba ghe ghi vao van ngay luc chia: quan tri doi cap thi van sau moi theo, ke ca khi may chua di nuoc nao
+    const mo = NHIEU[tro].mo, chia = mo.lam;
+    mo.lam = (...a) => { const g = chia(...a); if (kho && !g.cap) g.capMay ||= [null, ...kho.cap(tro)]; return g; };
+    // Thong ke van that: nguoi that chan bao nhieu lan khi chan duoc, may thang bao nhieu van. Van bi ep (kich ban, ep bai, quan tri danh thay ghe may) khong tinh
     for (const [viec, f] of Object.entries(NHIEU[tro].viec)) NHIEU[tro].viec[viec] = (g, ...a) => {
-      if (tro !== 'phom' && (viec === 'danh' || viec === 'bo') && !g.done && !g.turn && g.table && G.tlLegal(g.hands[0], g.table, g.must).length) {
+      if (tro !== 'phom' && (viec === 'danh' || viec === 'bo') && !g.done && !g.turn && g.table && (tro === 'samloc' ? G.smChanDuoc(G.smDem(g.hands[0]), G.smSo(g.table)) >= 0 : G.tlLegal(g.hands[0], g.table, g.must).length)) {
         g.hoc ||= [0, 0]; g.hoc[0]++; if (viec === 'danh') g.hoc[1]++;
       }
       const xong = g.done, ra = f(g, ...a);
-      if (ra !== null && !xong && g.done && !g.sap && !g.ep && !g.cap) kho?.vanThat(tro, g);
+      if (ra !== null && !xong && g.done && !g.sap && !g.ep && !g.canThiep && !g.cap) kho?.vanThat(tro, g);
       return ra;
     };
   }
@@ -71,7 +82,7 @@ function taoMayCap({ store, pub, Err, audit }) {
   const co = (tro, c) => q('INSERT OR IGNORE INTO dev_mayhoc(tro, cap) VALUES(?, ?)').run(tro, c);
   const chan = tro => { const h = q('SELECT co, chan FROM dev_maychan WHERE tro = ?').get(tro); return h && h.co >= 50 ? h.chan / h.co : null; };
   function vanThat(tro, g) {
-    const thang = tro === 'phom' ? g.winner : g.win;
+    const thang = tro === 'phom' ? g.winner : g.win; // lieng: g.win la ghe thang, -1 la nguoi up
     for (const i of [1, 2, 3]) { const c = g.capMay?.[i] ?? CAP_GOC[tro]; co(tro, c); q('UPDATE dev_mayhoc SET that = that + 1, maythang = maythang + ? WHERE tro = ? AND cap = ?').run(+(thang === i), tro, c); }
     if (g.hoc) q('INSERT INTO dev_maychan VALUES(?, ?, ?) ON CONFLICT(tro) DO UPDATE SET co = co + excluded.co, chan = chan + excluded.chan').run(tro, g.hoc[0], g.hoc[1]);
   }
@@ -91,6 +102,7 @@ function taoMayCap({ store, pub, Err, audit }) {
   // Tu dau chay o luong phu, moi (tro, cap) mot luot. Cap 1 danh bua nen khong co gi de hoc
   function hoc(c) {
     const tro = hopTro(c.body.tro), cp = hopCap(c.body.cap), van = c.body.van, k = `${tro}|${cp}`;
+    if (tro === 'lieng') loi('Liêng giữ nguyên ngưỡng đã đo, không tự đấu.');
     if (cp === 1) loi('Cấp Tập sự đánh bừa, không học.');
     const toiDa = cp >= 4 ? 2000 : 20000;
     if (!Number.isInteger(van) || van < 20 || van > toiDa) loi(`Số ván tự đấu từ 20 đến ${toiDa}.`);

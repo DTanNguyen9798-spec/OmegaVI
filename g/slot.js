@@ -170,6 +170,57 @@ function tqPhep(ve, mul, win) {
 // Ca van nhieu buoc: tong tung phan, vd "Luot dau 40 + 8 luot mien phi 720 = 760"
 const tqCong = phan => !phan.length ? '' : `${phan.map(([chu, v]) => `${tqChu(chu)} ${tqSo(v)}`).join(' + ')} = ${tqSo(phan.reduce((s, x) => s + x[1], 0))}`;
 
+// ===================== Cau day luat luc cho (g/quay.js dung chung) =====================
+// Doi cau moi 5 giay khi khong quay; Giam chuyen dong thi dung yen o cau dang hien. Cac cau xep chong mot cho nen doi cau khong day bo cuc
+const TQ_CAU_CHUNG = 'Mỗi ván bốc ngẫu nhiên, không theo ván trước.';
+let tqCauHen = 0;
+const tqCauVe = cau => `<p class="tq-cau">${cau.map((c, i) => `<span class="${i ? '' : 'on'}">${c}</span>`).join('')}</p>`;
+const tqCauDung = () => { clearInterval(tqCauHen); tqCauHen = 0; };
+function tqCauDoi() {
+  const l = still() ? [] : Array.from(document.querySelectorAll('.tq-cau span')), i = l.findIndex(e => e.classList.contains('on'));
+  if (l.length < 2) return;
+  l[i]?.classList.remove('on'); l[(i + 1) % l.length].classList.add('on');
+}
+const tqCauChay = cho => { if (!cho) tqCauDung(); else tqCauHen ||= setInterval(tqCauDoi, 5000); };
+
+// ===================== Hang nut Quay nhanh / Quay / Tu quay (g/quay.js, g/vuontrai.js dung chung) =====================
+// m: may cua mot tep, doc va ghi thang bien cua tep do (g/choi.js, g/xemthu.js, dev/ cung dung cac bien ay).
+// { p: tien to id, tok, ban: dang quay, nhanh, auto: so luot con, dau: chip luc bat dau, ve(): ve lai nut, bao(chu), cho(ms), quay() }
+// quay phai goi qua ten ham (() => slSpin()), khong giu ham: g/choi.js thay slSpin / qySpin / vtSpin khi may chu giu chip
+const tqNut = p => `<div class="${p}-btns"><button class="go alt" id="${p}Fast">Quay nhanh</button><button class="go ${p}-spin" id="act">Quay</button><button class="go alt" id="${p}Auto">Tự quay</button></div>
+    <div class="tq" id="${p}Tq" popover="manual" role="group" aria-label="Tự quay" hidden></div>`;
+function tqNutVe(m) {
+  const { p, auto } = m, khoa = m.ban || auto > 0;
+  document.querySelectorAll('#body [data-stake]').forEach(b => { b.disabled = khoa; b.setAttribute('aria-pressed', +b.dataset.stake === stake); });
+  $('act').disabled = khoa;
+  $(p + 'Fast').setAttribute('aria-pressed', m.nhanh);
+  $(p + 'Auto').textContent = auto ? `Dừng (${auto})` : 'Tự quay';
+  $(p + 'Auto').setAttribute('aria-pressed', auto > 0);
+}
+function tqNutGan(m, coThuong) {
+  $('act').onclick = () => { if (!m.ban) m.quay(); };
+  $(m.p + 'Fast').onclick = () => { m.nhanh = !m.nhanh; m.ve(); };
+  $(m.p + 'Auto').onclick = () => {
+    if (m.auto) { m.auto = 0; return m.ve(); }
+    tqMo($(m.p + 'Tq'), coThuong, () => {
+      m.auto = tq.n; m.dau = w.chip;
+      if (m.ban) m.ve(); else m.quay();
+    });
+  };
+}
+// Sau khi dien xong mot van (m.ban da ve false): het chip hay cham muc dung thi thoi, con lai thi cho roi quay tiep
+async function tqTiep(m, { bet, net, bonus, tok }) {
+  if (m.auto && w.chip < stake) { m.auto = 0; m.bao(need); }
+  const ly = m.auto ? tqDung({ bet, net, bonus, chip: w.chip, dau: m.dau }) : '';
+  if (ly) { m.auto = 0; $(m.p + 'Msg').insertAdjacentHTML('beforeend', ` <span>${ly}</span>`); }
+  m.ve();
+  if (!m.auto) return;
+  const con = () => tok === m.tok && m.auto && !m.ban;
+  await m.cho(still() ? 900 : net > 0 ? 1500 : 650);
+  await tqCho(con, m.cho, m.bao);
+  if (con()) m.quay();
+}
+
 // Phep tinh cua mot man Pho Den Long (co lines) hoac mot lan trung Dem Trung Thu (co hits)
 function slTinh(s) {
   const mul = s.mul ?? s.mult ?? 1, ten = (n, k) => tqChu(`${n} ${SL_SYM[k][0]}`);
@@ -189,8 +240,10 @@ const slCalc = t => { $('slTinh').innerHTML = t; };
 
 // ===================== Engine dien =====================
 const SL_GAME = {
-  denlong: { name: 'Phố Đèn Lồng', cols: 5, rows: 3, w: SL_DL.w, round: slDlRound, start: 'Chọn mức rồi quay', hero: 'lan' },
-  trungthu: { name: 'Đêm Trung Thu', cols: 6, rows: 5, w: SL_TT.w, round: slTtRound, start: 'Đủ 8 hình giống nhau là trúng', hero: 'hang' },
+  denlong: { name: 'Phố Đèn Lồng', cols: 5, rows: 3, w: SL_DL.w, round: slDlRound, start: 'Chọn mức rồi quay', hero: 'lan',
+    cau: ['Dòng trúng cần từ 3 hình giống nhau, liền từ cột 1.', 'Đèn thần thay mọi hình trừ Lì xì.', `3 · 4 · 5 lì xì trở lên được ${[3, 4, 5].map(n => SL_DL.free[n]).join(' · ')} lượt miễn phí.`, TQ_CAU_CHUNG] },
+  trungthu: { name: 'Đêm Trung Thu', cols: 6, rows: 5, w: SL_TT.w, round: slTtRound, start: 'Đủ 8 hình giống nhau là trúng', hero: 'hang',
+    cau: ['Đủ 8 hình giống nhau ở ô bất kỳ là trúng.', 'Hình trúng nổ, hình trên rơi xuống, hình mới bù vào.', `Trúng nối tiếp: hệ số ${SL_TT.mul.slice(0, -1).map(m => 'x' + m).join(', ')}, rồi giữ x${SL_TT.mul.at(-1)}.`, TQ_CAU_CHUNG] },
 };
 let slLuot = false; // nguoi choi da cham de bo qua phan dien
 let slId = 'denlong', slTok = 0, slBusy = false, slFast = false, slAuto = 0, slDau = 0, slTimers = [], slCountT;
@@ -239,19 +292,17 @@ function slPaytable() {
   return `<p class="rule">Chip nhận ở mức đặt ${stake} khi có 8-9 · 10-11 · từ 12 hình giống nhau ở ô bất kỳ, chưa nhân hệ số.</p>
     <div class="sl-pays">${head(['8-9', '10-11', '12+'])}${rows(SL_TT.p, Object.keys(SL_TT.p).reverse(), stake / 10)}</div>
     <p class="rule">Hình trúng nổ tung, hình phía trên rơi xuống và hình mới lấp chỗ trống. Hệ số theo từng lần trúng liên tiếp: x${SL_TT.mul.join(', x')}, sau đó giữ x${SL_TT.mul.at(-1)}.</p>
-    <p class="rule">Tổng trả về lý thuyết khoảng 95,2%. Mỗi ô bốc ngẫu nhiên độc lập.</p>`;
+    <p class="rule">Tổng trả về lý thuyết khoảng 95,25%. Mỗi ô bốc ngẫu nhiên độc lập.</p>`;
 }
 
-function slControls() {
-  slEls('#body [data-stake]').forEach(b => { b.disabled = slBusy || slAuto > 0; b.setAttribute('aria-pressed', +b.dataset.stake === stake); });
-  $('act').disabled = slBusy || slAuto > 0;
-  $('slFast').setAttribute('aria-pressed', slFast);
-  $('slAuto').textContent = slAuto ? `Dừng (${slAuto})` : 'Tự quay';
-  $('slAuto').setAttribute('aria-pressed', slAuto > 0);
-}
+const slMay = {
+  p: 'sl', get tok() { return slTok; }, get ban() { return slBusy; }, get nhanh() { return slFast; }, set nhanh(x) { slFast = x; }, get auto() { return slAuto; }, set auto(x) { slAuto = x; }, get dau() { return slDau; }, set dau(x) { slDau = x; },
+  ve: () => slControls(), bao: t => slMsg(t), cho: ms => slWait(ms), quay: () => slSpin(),
+};
+function slControls() { tqNutVe(slMay); tqCauChay(!slBusy && !slAuto); }
 
 function slStopAll() {
-  slTok++; slBusy = false; slAuto = 0; slLuot = false; slCho.clear(); hdDon();
+  slTok++; slBusy = false; slAuto = 0; slLuot = false; slCho.clear(); hdDon(); tqCauDung();
   slTimers.forEach(t => { clearTimeout(t); clearInterval(t); }); slTimers = [];
   clearInterval(slCountT);
   slEls('.sl-big,.sl-banner').forEach(e => e.remove());
@@ -267,23 +318,14 @@ function slOpen(id) {
       <div class="sl-frame"><div class="sl-grid">${Array.from({ length: g.cols }, (_, c) => `<div class="sl-col" id="sl-col${c}">${Array.from({ length: g.rows }, (_, r) => `<div class="sl-c" id="sl-${c}-${r}"></div>`).join('')}</div>`).join('')}</div>
       ${reel ? '<svg class="sl-lines" id="slLines" viewBox="0 0 500 300" preserveAspectRatio="none" aria-hidden="true"></svg>' : ''}</div></div>
     <p class="msg" id="slMsg">${g.start}</p>${chipsRow()}
-    <div class="sl-btns"><button class="go alt" id="slFast">Quay nhanh</button><button class="go sl-spin" id="act">Quay</button><button class="go alt" id="slAuto">Tự quay</button></div>
-    <div class="tq" id="slTq" popover="manual" role="group" aria-label="Tự quay" hidden></div><p class="tq-tinh" id="slTinh"></p>
+    ${tqNut('sl')}<p class="tq-tinh" id="slTinh"></p>${tqCauVe(g.cau)}
     <details class="sl-help"><summary>Bảng trả thưởng và luật</summary><div id="slPay"></div></details>`;
   slPaint(slLast[id]);
   $('slPay').innerHTML = slPaytable();
   onStake(() => { tqDong($('slTq')); slControls(); $('slPay').innerHTML = slPaytable(); });
-  $('act').onclick = () => { if (!slBusy) slSpin(); };
+  tqNutGan(slMay, id === 'denlong');
   // Cham vao khung khi dang quay: hien ket qua ngay
   $('slBoard').onclick = () => { if (!slBusy || slLuot) return; slLuot = true; hdDon(); [...slCho].forEach(f => f()); };
-  $('slFast').onclick = () => { slFast = !slFast; slControls(); };
-  $('slAuto').onclick = () => {
-    if (slAuto) { slAuto = 0; return slControls(); }
-    tqMo($('slTq'), id === 'denlong', () => {
-      slAuto = tq.n; slDau = w.chip;
-      if (slBusy) slControls(); else slSpin();
-    });
-  };
   slControls();
   onLeave = slStopAll;
 }
@@ -297,7 +339,7 @@ async function slSpin() {
   settle(id, bet, res.total);
   return slDienVan(id, res, bet, tok);
 }
-// Dien mot van da chot: dung chung voi van do may chu rut (dev/choi.js)
+// Dien mot van da chot: dung chung voi van do may chu rut (g/choi.js)
 async function slDienVan(id, res, bet, tok) {
   const net = res.total - bet;
   slTimers = []; tqDong($('slTq')); slCalc('');
@@ -322,16 +364,7 @@ async function slDienVan(id, res, bet, tok) {
   if (net >= bet * 8) { await slBigWin(res.total, bet, tok); if (tok !== slTok) return; }
   else { celebrate(net, bet); if (net > 0) { hdNay('#slWin', 1.5); hdChip('#slBoard', '#slChip', { n: 8 }); } }
   slBusy = false;
-  const broke = slAuto && w.chip < stake;
-  if (broke) { slAuto = 0; slMsg(need); }
-  const ly = slAuto ? tqDung({ bet, net, bonus: res.free > 0, chip: w.chip, dau: slDau }) : '';
-  if (ly) { slAuto = 0; $('slMsg').insertAdjacentHTML('beforeend', ` <span>${ly}</span>`); }
-  slControls();
-  if (slAuto) {
-    await slWait(still() ? 900 : net > 0 ? 1500 : 650);
-    await tqCho(() => tok === slTok && slAuto && !slBusy, slWait, slMsg);
-    if (tok === slTok && slAuto && !slBusy) slSpin();
-  }
+  return tqTiep(slMay, { bet, net, bonus: res.free > 0, tok });
 }
 
 function slShowStill(res) {
@@ -504,7 +537,7 @@ function slBigWin(total, bet, tok) {
     slTimers.push(tick);
     const close = () => { clearInterval(tick); e.remove(); ok(); };
     e.onclick = () => done ? close() : finish();
-    slSfx('bigwin'); rain(130);
+    slSfx('bigwin'); rain(130); if (typeof rung === 'function') rung(); // may choi va test khong nap fx.js
     slTimers.push(setTimeout(() => e.isConnected && close(), ms + 2600));
   });
 }

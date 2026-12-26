@@ -1,7 +1,7 @@
 // Quan tri nap, rut, VIP gia lap. Quyen that kiem o may chu (naprut.js); trang chi an nut khong dung duoc
 let tab = 'nap', loc = {}, D = null, cuoi = '', dong = Date.now();
 const api2 = (p, b) => api('admin/nr' + p, b), NGHI = 10 * 60000;
-async function lam(fn, xong) { try { const r = await fn(); await tai(true); bao(typeof xong === 'function' ? xong(r) : xong); } catch (e) { await tai(true); bao(e.message, true); } }
+async function lam(fn, xong) { try { const r = await fn(); await tai(true); bao(typeof xong === 'function' ? xong(r) : xong); } catch (e) { if (tab !== 'cai') await tai(true); bao(e.message, true); } } // o tab cai dat: loi thi giu nguyen o dang nhap
 const lyDo = viec => prompt(`${viec}\nLý do (ít nhất 3 ký tự):`);
 const nguoi = x => `${esc(x.nguoi ?? (x.pid ? '#' + x.pid : 'Chưa rõ'))}${x.hang ? ` <span class="huy">VIP ${esc(x.hang)}</span>` : ''}`;
 const o = (ten, v, nhan, them = 'type="number" step="1" min="1"') => `<label>${nhan}<input name="${ten}" value="${esc(v)}" ${them} required></label>`;
@@ -47,7 +47,8 @@ function ve() {
   document.querySelectorAll('[data-nv]').forEach(x => { x.onchange = () => lam(() => api2('/vip', { id: +x.dataset.nv, nv: x.value }), 'Đã đổi nhân viên phụ trách.'); });
   const xu = v => Math.round(Number(v) * 100);
   if ($('cau')) $('cau').onsubmit = e => { e.preventDefault(); const f = e.target.elements; lam(() => api2('/cau', { tuDong: f.tuDong.checked, tiGia: +f.tiGia.value, tiGiaRut: +f.tiGiaRut.value, toiThieu: xu(f.toiThieu.value), toiDa: xu(f.toiDa.value), muc: f.muc.value.trim().split(/\s+/).map(v => xu(v.replace(',', '.'))), rutMin: +f.rutMin.value, rutNgay: +f.rutNgay.value, vip: Object.fromEntries(D.hang.map(h => [h.ma, xu(f['vip_' + h.ma].value)])) }), 'Đã lưu mức.'); };
-  if ($('the')) $('the').onsubmit = e => { e.preventDefault(); const f = e.target.elements; lam(() => api2('/the', { tiGia: D.cau.tiGia, tien: xu(f.tien.value), n: +f.n.value }), r => `Đã tạo ${r.ds.length} thẻ.`); };
+  const { tiGia } = D.cau; // ti gia dang hien tren man hinh. Tu cap nhat thay D ma khong ve lai o nay, nen gui D luc bam thi may chu khong biet nguoi tao dang thay so cu
+  if ($('the')) $('the').onsubmit = e => { e.preventDefault(); const f = e.target.elements; lam(() => api2('/the', { tiGia, tien: xu(f.tien.value), n: +f.n.value }), r => `Đã tạo ${r.ds.length} thẻ.`); };
 }
 async function tai(het) {
   try {

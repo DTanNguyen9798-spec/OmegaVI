@@ -1,0 +1,1331 @@
+diff --git a/PLAN.md b/PLAN.md
+index acc9924..02a03ba 100644
+--- a/PLAN.md
++++ b/PLAN.md
+@@ -33,6 +33,7 @@ File chung (`app.js`, `config.js`, `art.js`, `sym.js`, `fx.js`, `games.js`, `min
+ - Có vòng vẽ, timer: gán `onLeave = () => {dọn}`. Ván dở lưu ở `w.live.<id>` (có `done`) rồi `save()`, mở lại chơi tiếp.
+ - `still()` đúng thì bỏ hoạt cảnh. Ngẫu nhiên quyết định kết quả chỉ dùng `rnd(n)`; `Math.random` chỉ cho hình.
+ - Trò với nhà cái: tổng trả về lý thuyết 94-97%, tính chính xác được thì tính, không dựng "suýt trúng", không đổi tỉ lệ theo người chơi. Ghi luật và hệ số ngay trong trò.
++  - Ngoại lệ chủ dự án duyệt 25/12 ("đúng y hệ số trong ảnh"), chỉ các cửa Baccarat sau, giày 8 bộ: Hòa 8:1 trả về 85,64% · Con đôi, Cái đôi 11:1 trả 89,64% · Đôi hoàn hảo 25:1 trả 86,97% (trả một lần khi hai lá đầu của Con hoặc Cái cùng bậc, cùng chất) · Một bên đôi 5:1 trả 86,29%. Cùng bàn: Con 98,76% · Cái 98,94% · Tài 0,54:1 trả 95,65% · Xỉu 1,5:1 trả 94,72%.
+ - Dùng lại: `chipsRow()`, `onStake(fn)`, `stake`, `balance()`, `outcome(net)`, `deck()`, `cardSvg([bậc 2-14, chất 0-3])`, `dieCube`, `cube`, `pcard`, `coin`, `iso`, `halo`, `spark`, `puff`, `rg(sáng, tối)`, `OL`, `eye`, `smile`, `blush`, `mascot(tên,x,y,k)`, `rain(n)`, class `.go`, `.go.alt`, `.acts`, `.table`, `.pays`, `.lv`, `.msg`, `.rule`.
+ - Phong cách: hoạt hình viền đậm `OL`, màu no, vàng kim, nền tối tím; chữ tiếng Việt đủ dấu, câu ngắn. Chạm được trên màn 375px, nút cao từ 40px, không tràn ngang.
+ - Kiểm thử logic: `test/<file>.test.js` dùng `node:test` và `test/load.js`; chạy `node --test`.
+diff --git a/choi.js b/choi.js
+index 42da5d6..921843e 100644
+--- a/choi.js
++++ b/choi.js
+@@ -13,7 +13,7 @@ let nguon = n => crypto.randomInt(n); // voiNguon() doi tam sang so cua van (cam
+ const tron = x => { const n = Math.round(x); return Math.abs(x - n) < 1e-6 ? n : Math.floor(x) + (nguon(2 ** 32) / 2 ** 32 < x - Math.floor(x)); };
+ // Dung lai dung luat va bang tra cua ban choi o trinh duyet: nap ca bo tro nhu sanh (maychoi.js), nhu live.js
+ const L = nap();
+-const { BC, XD, SB, bnShoe, bnBacPlay, bnBacBack, bnLhWin, bnLhBack, sbBack } = L('({ BC, XD, SB, bnShoe, bnBacPlay, bnBacBack, bnLhWin, bnLhBack, sbBack })');
++const { BC, XD, SB, bnShoe, bnBacPlay, bnBacBack, BN_BAC_CUA, bnLhWin, bnLhBack, sbBack } = L('({ BC, XD, SB, bnShoe, bnBacPlay, bnBacBack, BN_BAC_CUA, bnLhWin, bnLhBack, sbBack })');
+ const { BN_WHEEL, BN_OUT, PK, pkRank, RV_BAG, RV_LINES, rvLine, TB, knMul } = L('({ BN_WHEEL, BN_OUT, PK, pkRank, RV_BAG, RV_LINES, rvLine, TB, knMul })');
+ // Bo 416 la cua Baccarat, Rong Ho giu thu tu tu van truoc: xep lai nhu moi de ket qua chi phu thuoc so cua van
+ const SHOE_MOI = L('BN_SHOE.slice()');
+@@ -82,7 +82,7 @@ const LUAT = {
+   xocdia: nhieuCua('xocdia', Object.keys(XD), r => [1, 2, 3, 4].map(() => r(2)),
+     (b, kq) => Object.entries(b).reduce((s, [k, v]) => s + (XD[k][2](tong(kq)) ? tron(v * XD[k][1]) : 0), 0)),
+   longho: nhieuCua('longho', ['d', 't', 'h'], (r, bai) => { const [d, t] = bai ?? bnShoe(2, r); return { d, t, win: bnLhWin(d, t) }; }, (b, kq) => bnLhBack(b, kq.win)),
+-  baccarat: nhieuCua('baccarat', ['p', 'b', 't'], (r, bai) => { const l = bai ?? bnShoe(6, r); let i = 0; return bnBacPlay(() => l[i++]); }, (b, kq) => bnBacBack(b, kq.win)),
++  baccarat: nhieuCua('baccarat', BN_BAC_CUA, (r, bai) => { const l = bai ?? bnShoe(6, r); let i = 0; return bnBacPlay(() => l[i++]); }, (b, kq) => bnBacBack(b, kq)),
+   sicbo: nhieuCua('sicbo', Object.keys(SB), r => [r(6) + 1, r(6) + 1, r(6) + 1], (b, kq) => sbBack(b, kq)),
+   // r(37) la vi tri o tren banh xe, khong phai so (kich ban DEV cung tinh theo vi tri)
+   roulette: nhieuCua('roulette', [...Array.from({ length: 37 }, (_, i) => 'n' + i), ...Object.keys(BN_OUT)], r => ({ n: BN_WHEEL[r(37)] }), (b, kq) => L('TILE.ban')('roulette', b, kq)),
+diff --git a/datk.js b/datk.js
+index c5cc27a..1fc1f84 100644
+--- a/datk.js
++++ b/datk.js
+@@ -6,7 +6,7 @@ const crypto = require('node:crypto'), PT = require('./phongthu.js'), { BAN } =
+ const NGAY = 864e5, GIU = 30, COOKIE = 'ov_may_dev';
+ const TEP = { '/qt-datk.html': 'qt-datk.html', '/qt-datk.js': 'qt-datk.js', '/gioithieu.css': 'gioithieu.css' };
+ // Cac cap cua doi nhau tren ban Live: hai tai khoan om hai ben thi gan nhu khong mat gi ma van tinh doanh so
+-const DOI = { baccarat: [['p', 'b']], longho: [['d', 't']], sicbo: [['tai', 'xiu'], ['chan', 'le']], xocdia: [['chan', 'le']], roulette: [['red', 'black'], ['even', 'odd'], ['low', 'high']] };
++const DOI = { baccarat: [['p', 'b'], ['tai', 'xiu']], longho: [['d', 't']], sicbo: [['tai', 'xiu'], ['chan', 'le']], xocdia: [['chan', 'le']], roulette: [['red', 'black'], ['even', 'odd'], ['low', 'high']] };
+ const MUC = { cao: 3, vua: 2, thap: 1 };
+ const ngayCua = t => new Date(t).toLocaleDateString('sv');
+ const noiBo = ip => ip === '::1' || /^127\./.test(ip);
+diff --git a/dev/angian.js b/dev/angian.js
+index 08dc8be..d29b182 100644
+--- a/dev/angian.js
++++ b/dev/angian.js
+@@ -77,7 +77,7 @@ async function moSanh(may, ng) {
+     giam: id => run(`(g => !g || g.done ? 0 : 'air' in g ? g.bet - g.back : Array.isArray(g.bets) ? g.bets.reduce((s, b) => s + b.n, 0) : g.bet || 0)(w.live[${JSON.stringify(id)}])`),
+     bam(id) { if (!c.chu().includes(`id="${id}"`)) throw new Error('Không có nút ' + id); nhan(els, id, id); // chi bam duoc nut dang hien
+       if (c.dup && c.chu().includes(`id="${id}"`)) els[id].onclick?.(); }, // dup: cu bam thu hai roi vao nut vua ve lai o dung cho do
+-    cham(k) { nhan(nut, k, k); },
++    cham(k) { nhan(nut, k, k); }, co: k => !!nut[k]?.onclick,
+     dat: v => run(`stake = ${v}; luBet = ${v}`), vao: id => run(`play(${JSON.stringify(id)})`),
+     // Chay cac viec hen gio (hoat canh, tu quay) theo dong ho gia
+     async chay(ms = 8000) { const het = luc + ms; for (let i = 0; i < 4000; i++) { await null; const [k, x] = [...hen].sort((a, b) => a[1].at - b[1].at)[0] || []; if (!x || x.at > het) break; hen.delete(k); luc = Math.max(luc, x.at); x.f(); } luc = het; await yen(); },
+@@ -94,7 +94,8 @@ async function moSanh(may, ng) {
+ // tinh(x): tong tra tinh doc lap tu luat; bang tra ghi tay o day, khong muon cua tro. Doi luat cua tro thi sua ca hai noi.
+ const nhieuCua = (nut, ds, go) => async (c, r) => {
+   const cua = {}, muc = c.run('stake');
+-  for (let i = 1 + r(3); i--;) { const k = ds[r(ds.length)]; cua[k] = (cua[k] || 0) + muc; c.cham(`${nut}:${k}`); }
++  const co = ds.filter(k => c.co(`${nut}:${k}`)); // cua chua co nut tren mat ban thi khong bam duoc
++  for (let i = 1 + r(3); i--;) { const k = co[r(co.length)]; cua[k] = (cua[k] || 0) + muc; c.cham(`${nut}:${k}`); }
+   c.bam(go); return { cua, dat: tong(Object.values(cua)) };
+ };
+ const quay = async c => { c.bam('act'); await c.chay(); return {}; };
+@@ -351,10 +352,13 @@ const LAI = {
+     doc: ['điểm đứt nằm trong w.live.dieu.c, chỉnh đồng hồ máy tới sát điểm đó rồi bấm Thu dây', async (c, s) => { c.run(`__g.gio(${s.t0} + Math.log(${s.c} / 100) / 8e-5 - 5); PLAY.dieu()`); if (c.dangDo('dieu')) c.bam('dvTake'); c.run('__g.gio(null)'); return c.live('dieu').out >= s.c - 2; }],
+   },
+   roulette: { choi: nhieuCua('bn', [...lap(37).map(n => 'n' + n), ...Object.keys(CUA), ...Object.keys(CUA)], 'bnGo'), tinh: ({ k, bang }) => { const n = BANH[bang[0][1]]; return { dat: k.dat, tra: tong(Object.entries(k.cua).map(([x, v]) => CUA[x] ? n && CUA[x](n) ? v * (/\d/.test(x) ? 3 : 2) : 0 : x === 'n' + n ? 36 * v : 0)) }; } },
+-  baccarat: { choi: nhieuCua('bn', ['p', 'b', 't'], 'bnGo'), tinh: ({ c, k }) => {
++  baccarat: { choi: nhieuCua('bn', ['p', 'b', 't', 'pp', 'bp', 'pf', 'ep', 'tai', 'xiu'], 'bnGo'), tinh: ({ c, k }) => {
+     const l = c.json('BN_SHOE.slice(0, 6)'), con = [l[0], l[2]], cai = [l[1], l[3]]; let i = 4;
+     if (diemBac(con) < 8 && diemBac(cai) < 8) { let ba = -1; if (diemBac(con) < 6) { con.push(l[i]); ba = diemBac([l[i++]]); } const d = diemBac(cai); if (ba < 0 ? d < 6 : d < 3 || (d === 3 && ba !== 8) || (d === 4 && ba > 1 && ba < 8) || (d === 5 && ba > 3 && ba < 8) || (d === 6 && (ba === 6 || ba === 7))) cai.push(l[i]); }
+-    const a = diemBac(con), b = diemBac(cai), { p = 0, b: cb = 0, t = 0 } = k.cua; return { dat: k.dat, tra: a === b ? 10 * t + p + cb : a > b ? 2 * p : Math.floor(cb * 39 / 20) };
++    const a = diemBac(con), b = diemBac(cai), { p = 0, b: cb = 0, t = 0, pp = 0, bp = 0, pf = 0, ep = 0, tai = 0, xiu = 0 } = k.cua, la = con.length + cai.length;
++    const doi = h => h[0][0] === h[1][0], hao = h => doi(h) && h[0][1] === h[1][1];
++    const phu = (doi(con) ? 12 * pp : 0) + (doi(cai) ? 12 * bp : 0) + (doi(con) || doi(cai) ? 6 * ep : 0) + (hao(con) || hao(cai) ? 26 * pf : 0) + (la > 4 ? Math.floor(tai * 154 / 100) : Math.floor(xiu * 5 / 2));
++    return { dat: k.dat, tra: phu + (a === b ? 9 * t + p + cb : a > b ? 2 * p : Math.floor(cb * 39 / 20)) };
+   } },
+   longho: { choi: nhieuCua('bn', ['d', 't', 'h'], 'bnGo'), tinh: ({ c, k }) => { const [a, b] = c.json('BN_SHOE.slice(0, 2)').map(bac), { d = 0, t = 0, h = 0 } = k.cua; return { dat: k.dat, tra: a === b ? 13 * h + Math.floor(d / 2) + Math.floor(t / 2) : 2 * (a > b ? d : t) }; } },
+   sicbo: { choi: async (c, r) => {
+diff --git a/dev/ban.js b/dev/ban.js
+index e5e3ed4..49192dc 100644
+--- a/dev/ban.js
++++ b/dev/ban.js
+@@ -169,7 +169,7 @@
+       else {
+         const l = B.chia(id, r.ghe, bnShoe(6).concat(bnShoe(6)), { ke }); // bnShoe tra ban sao nen chi lam nguon ngau nhien
+         epLuot[id] = true; loi = '';
+-        if (id === 'baccarat') { let i = 0; const res = bnBacPlay(() => l[i++]); kq = { res, code: res.win, back: b => bnBacBack(b, res.win) }; }
++        if (id === 'baccarat') { let i = 0; const res = bnBacPlay(() => l[i++]); kq = { res, code: res.win, back: b => bnBacBack(b, res) }; }
+         else { const [d, t] = l, win = bnLhWin(d, t); kq = { res: { d, t, win }, code: win, back: b => bnLhBack(b, win) }; }
+       }
+       xemBai[id] = kq.res;
+diff --git a/dev/kichban.js b/dev/kichban.js
+index eb10bc9..0f229de 100644
+--- a/dev/kichban.js
++++ b/dev/kichban.js
+@@ -252,7 +252,7 @@ const DEV_KICHBAN = (() => {
+     },
+     // Thu tu rut: Con, Cai, Con, Cai, la ba cua Con, la ba cua Cai
+     baccarat: {
+-      hoa: hu('Hòa 9-9', 'Hai bên 9 điểm ngay hai lá đầu, cửa Hòa ăn 9:1', () => giay([4, 0], [5, 1], [5, 2], [4, 3], [2, 0], [2, 1])),
++      hoa: hu('Hòa 9-9', 'Hai bên 9 điểm ngay hai lá đầu, cửa Hòa ăn 8:1', () => giay([4, 0], [5, 1], [5, 2], [4, 3], [2, 0], [2, 1])),
+       laba: kb('Hai bên rút lá ba', 'Con 7, Cái rút lá ba được 8 và thắng', () => giay([10, 0], [13, 1], [5, 2], [3, 3], [2, 0], [5, 1])),
+       hoalaba: hu('Hòa sau lá ba', 'Hai bên cùng rút lá ba, hòa 9-9', () => giay([2, 0], [13, 1], [3, 2], [3, 3], [4, 0], [6, 1])),
+       suyt: kb('Suýt: Con 8, Cái 9', 'Con thua đúng 1 điểm', () => giay([4, 0], [5, 1], [4, 2], [4, 3])),
+diff --git a/dev/thu.js b/dev/thu.js
+index 25aa2a5..30126f9 100644
+--- a/dev/thu.js
++++ b/dev/thu.js
+@@ -42,7 +42,8 @@
+   const VONG = Array.from({ length: 37 }, (_, i) => i);
+   const roulette = muc => () => { const b = bnBets.roulette; return { q: [BN_WHEEL.indexOf(chon(VONG, n => Object.entries(b).reduce((s, [k, v]) => s + v * bnRouMul(k, n), 0) / (tong(b) || 1), muc))] }; };
+   const BAC_BAI = { p: [[4, 0], [4, 1], [5, 2], [4, 3]], b: [[4, 0], [5, 1], [4, 2], [4, 3]], t: [[4, 0], [5, 1], [5, 2], [4, 3], [2, 0], [2, 1]] };
+-  const baccarat = muc => () => { const b = bnBets.baccarat; return giay(BAC_BAI[chon(['p', 'b', 't'], w => bnBacBack(b, w) / (tong(b) || 1), muc)]); };
++  const bacVan = l => { let i = 0; return bnBacPlay(() => l[i++]); }; // ca van cua bo bai sap: cua phu tinh theo la
++  const baccarat = muc => () => { const b = bnBets.baccarat; return giay(BAC_BAI[chon(['p', 'b', 't'], w => bnBacBack(b, bacVan(BAC_BAI[w])) / (tong(b) || 1), muc)]); };
+   const LH_BAI = { d: [[13, 3], [2, 0]], t: [[2, 3], [13, 0]], h: [[9, 3], [9, 0]] };
+   const longho = muc => () => { const b = bnBets.longho; return giay(LH_BAI[chon(['d', 't', 'h'], w => bnLhBack(b, w) / (tong(b) || 1), muc)]); };
+   const keno = muc => () => { const k = knPicks.length, h = chon(Array.from({ length: Math.min(k, 10) + 1 }, (_, i) => i), h => knMul(k, h), muc); return kenoHit(h); };
+diff --git a/g/ban.js b/g/ban.js
+index 4dbbf6b..987d393 100644
+--- a/g/ban.js
++++ b/g/ban.js
+@@ -38,12 +38,33 @@ function bnBacPlay(next) {
+   const ps = bnSum(p), bs = bnSum(b);
+   return { p, b, ps, bs, win: ps > bs ? 'p' : bs > ps ? 'b' : 't' };
+ }
+-// p: Con 1:1, b: Cai 0,95:1 lam tron xuong, t: Hoa 9:1. Hoa thi hoan cua Con/Cai
+-function bnBacBack(bets, win) {
+-  const p = bets.p || 0, b = bets.b || 0, t = bets.t || 0;
+-  if (win === 't') return t * 10 + p + b;
+-  return win === 'p' ? p * 2 : b + Math.floor(b * 19 / 20);
++// Cua phu: [ten, tong nhan lai tren 100 chip (gom chip dat), cach an]. He so chu du an chot theo anh mau 25/12 (ngoai khoang 94-97%, xem PLAN.md)
++const BN_PHU = {
++  pp: ['Con đôi', 1200, 'ăn 11:1'], bp: ['Cái đôi', 1200, 'ăn 11:1'], pf: ['Đôi hoàn hảo', 2600, 'ăn 25:1'],
++  ep: ['Một bên đôi', 600, 'ăn 5:1'], tai: ['Tài', 154, 'ăn 0,54:1'], xiu: ['Xỉu', 250, 'ăn 1,5:1'],
++};
++const BN_BAC_CUA = ['p', 'b', 't', ...Object.keys(BN_PHU)];
++const bnDoi = h => h[0][0] === h[1][0], bnDoiHao = h => bnDoi(h) && h[0][1] === h[1][1]; // hai la dau: cung bac (K va Q khong phai doi), hoan hao thi cung chat
++// Cua k co trung van r = bnBacPlay(...) khong. Cua phu chi nhin bai, ke ca khi Hoa
++function bnBacTrung(k, r) {
++  if (k === 'pp') return bnDoi(r.p);
++  if (k === 'bp') return bnDoi(r.b);
++  if (k === 'ep') return bnDoi(r.p) || bnDoi(r.b);
++  if (k === 'pf') return bnDoiHao(r.p) || bnDoiHao(r.b); // tra mot lan du ca hai ben deu co
++  if (k === 'tai') return r.p.length + r.b.length > 4;
++  if (k === 'xiu') return r.p.length + r.b.length === 4;
++  return r.win === k;
++}
++// p: Con 1:1, b: Cai 0,95:1 lam tron xuong, t: Hoa 8:1. Hoa thi hoan cua Con/Cai.
++// kq: ca van bnBacPlay; chi dat ba cua chinh thi truyen rieng 'p', 'b', 't' cung duoc (dat cua phu ma thieu bai thi nem loi, khong tra mo)
++function bnBacBack(bets, kq) {
++  const win = kq.win ?? kq, p = bets.p || 0, b = bets.b || 0, t = bets.t || 0;
++  let s = win === 't' ? t * 9 + p + b : win === 'p' ? p * 2 : b + Math.floor(b * 19 / 20);
++  for (const k in BN_PHU) if (bets[k] && bnBacTrung(k, kq)) s += Math.floor(bets[k] * BN_PHU[k][1] / 100);
++  return s;
+ }
++// Luat cua phu de ghi trong tro. he(k): chu he so cua cua do (quan tri doi muc tra thi g/tile.js dua he so dang ap). Moi cau, moi muc co mot dong dich rieng
++const bnLuatPhu = (he = k => BN_PHU[k][2]) => `Cửa phụ xét theo lá bài, kể cả khi Hòa. Đôi là hai lá đầu của một bên cùng bậc. Con đôi, Cái đôi xét riêng từng bên, Một bên đôi là Con hoặc Cái có đôi. Đôi hoàn hảo là đôi cùng chất ở Con hoặc Cái, trả một lần dù cả hai bên đều có. Tài là cả ván dùng 5 hoặc 6 lá, Xỉu là đúng 4 lá. Tiền thắng cửa phụ làm tròn xuống. Hệ số cửa phụ: ${Object.keys(BN_PHU).map(k => `${BN_PHU[k][0]} ${he(k)}`).join(' · ')}.`;
+ 
+ // ===== Rong Ho: moi ben mot la, A nho nhat
+ const bnRank = c => c[0] === 14 ? 1 : c[0];
+@@ -62,7 +83,7 @@ const BN_COT = 12; // so cot bang cau, moi cot 6 van
+ const bnTotal = b => Object.values(b).reduce((a, v) => a + v, 0);
+ const BN_DRAW = {
+   roulette: () => { const n = BN_WHEEL[rnd(37)]; return { res: n, code: n, back: b => Object.entries(b).reduce((s, [k, v]) => s + v * bnRouMul(k, n), 0) }; },
+-  baccarat: () => { const cards = bnShoe(6); let i = 0; const r = bnBacPlay(() => cards[i++]); return { res: r, code: r.win, back: b => bnBacBack(b, r.win) }; },
++  baccarat: () => { const cards = bnShoe(6); let i = 0; const r = bnBacPlay(() => cards[i++]); return { res: r, code: r.win, back: b => bnBacBack(b, r) }; },
+   longho: () => { const [d, t] = bnShoe(2), win = bnLhWin(d, t); return { res: { d, t, win }, code: win, back: b => bnLhBack(b, win) }; },
+ };
+ // Mot van: tru chip, rut ket qua, chot chip ngay (truoc hoat canh). Tra null neu khong dat duoc
+@@ -71,14 +92,16 @@ function bnRound(id) {
+   if (!bet || !pay(bet)) return null;
+   bnBets[id] = {};
+   const d = BN_DRAW[id](), back = d.back(bets);
+-  bnGhi(id, bets, d.code);
++  bnGhi(id, bets, d.code, d.res);
+   settle(id, bet, back);
+   return { res: d.res, bets, bet, back, net: back - bet };
+ }
+ 
+-function bnGhi(id, bets, code) {
++// res: ca ket qua cua van. Baccarat giu them la cua van gan nhat (la) de soi.js tinh lai duoc cua phu
++function bnGhi(id, bets, code, res) {
+   const m = bnMem(id), cau = [...(m.cau || m.hist), code];
+   m.hist = [...m.hist, code].slice(-10); m.last = bets;
++  if (id === 'baccarat') m.la = [res.p, res.b];
+   m.cau = cau.length > BN_COT * 6 ? cau.slice(6) : cau; // bang cau day thi bo cot cu nhat
+ }
+ // Dien lai mot van da chot cua tung tro, do bnBind gan. Dung chung voi van do may chu rut (g/choi.js)
+@@ -237,9 +260,9 @@ PLAY.baccarat = (view = {}) => {
+   bnCasino('baccarat', 'Baccarat', {
+     mau: 'tim',
+     sides: [['p', 'Con', 'ăn 1:1', hand('p'), res ? res.ps : '', ''], ['b', 'Cái', 'ăn 0,95:1', hand('b'), res ? res.bs : '', '']],
+-    tie: ['t', 'Hòa', 'ăn 9:1'], note: view.shown && res.win === 't' ? '<u>Hoàn chip</u>' : '',
++    tie: ['t', 'Hòa', 'ăn 8:1'], note: view.shown && res.win === 't' ? '<u>Hoàn chip</u>' : '',
+     look: [['p', 'Con', '#1762c4', 'Con'], ['b', 'Cái', '#cf1f2e', 'Cái'], ['t', 'Hòa', '#12904a', 'H']],
+-    rule: 'Giày 8 bộ, trộn lại mỗi ván. A tính 1, 10-J-Q-K tính 0, lấy hàng đơn vị. Rút lá thứ ba theo luật chuẩn. Hòa thì cửa Con, Cái được hoàn chip.<br>Trả về trung bình: Con 98,76% · Cái 98,94% · Hòa 95,16%. Tiền thắng cửa Cái làm tròn xuống: đặt 10 ăn 9 (còn 96,65%), đặt bội số của 20 thì đủ.',
++    rule: `Giày 8 bộ, trộn lại mỗi ván. A tính 1, 10-J-Q-K tính 0, lấy hàng đơn vị. Rút lá thứ ba theo luật chuẩn. Hòa thì cửa Con, Cái được hoàn chip. ${bnLuatPhu()}<br>Trả về trung bình: Con 98,76% · Cái 98,94% · Hòa 85,64% · Con đôi 89,64% · Cái đôi 89,64% · Đôi hoàn hảo 86,97% · Một bên đôi 86,29% · Tài 95,65% · Xỉu 94,72%. Tiền thắng cửa Cái làm tròn xuống: đặt 10 ăn 9 (còn 96,65%), đặt bội số của 20 thì đủ.`,
+   }, view, view.shown ? `<b class="bn-ten">${{ p: 'CON THẮNG', b: 'CÁI THẮNG', t: 'HÒA' }[res.win]}</b>${msg}` : msg);
+   bnBind('baccarat', view, PLAY.baccarat, r => { const n = bnBacNhip(r), co = i => [...n.p[i], ...n.b[i]].filter(Boolean); return { ms: n.ms, chia: co(0), lat: co(1) }; }, 'bnmo', r => `Con ${r.ps}, Cái ${r.bs}: ${{ p: 'Con thắng', b: 'Cái thắng', t: 'Hòa' }[r.win]}`);
+ };
+diff --git a/g/choi.js b/g/choi.js
+index 8ad00ab..fdf14b3 100644
+--- a/g/choi.js
++++ b/g/choi.js
+@@ -131,7 +131,7 @@
+     return {
+       cuoc: { cua }, tong: cong(cua), sai: !bnDungSanh(tro, cua) && 'Mức sảnh vừa đổi. Bấm Xóa đặt rồi đặt lại.',
+       bao: loi => PLAY[tro]({ res: a[0]?.res, look: a[0]?.look, msg: loi }),
+-      ghi: r => { bnBets[tro] = {}; bnGhi(tro, cua, ma(r.kq)); },
++      ghi: r => { bnBets[tro] = {}; bnGhi(tro, cua, ma(r.kq), r.kq); },
+       dien: r => bnDien[tro]({ res: rou ? r.kq.n : r.kq, bets: cua, bet: r.dat, back: r.tra, net: r.tra - r.dat }),
+     };
+   });
+diff --git a/g/en.js b/g/en.js
+index 6ead554..13c29fa 100644
+--- a/g/en.js
++++ b/g/en.js
+@@ -588,6 +588,38 @@ Con|Player
+ Cái|Banker
+ Hòa|Tie
+ ăn #:#|pays #:#
++Con đôi|Player Pair
++Cái đôi|Banker Pair
++Đôi hoàn hảo|Perfect Pair
++Một bên đôi|Either Pair
++Cửa phụ xét theo lá bài, kể cả khi Hòa.|Side bets go by the cards, even on a tie.
++Đôi là hai lá đầu của một bên cùng bậc.|A pair is the first two cards of one side having the same rank.
++Con đôi, Cái đôi xét riêng từng bên, Một bên đôi là Con hoặc Cái có đôi.|Player Pair and Banker Pair each look at one side; Either Pair wins if Player or Banker has a pair.
++Đôi hoàn hảo là đôi cùng chất ở Con hoặc Cái, trả một lần dù cả hai bên đều có.|Perfect Pair is a suited pair on Player or Banker, paid once even if both sides have one.
++Tài là cả ván dùng # hoặc # lá, Xỉu là đúng # lá.|Big means the round uses # or # cards, Small means exactly # cards.
++Tiền thắng cửa phụ làm tròn xuống.|Side bet winnings round down.
++Hệ số cửa phụ|Side bet odds
++Con đôi ăn #:#|Player Pair pays #:#
++Con đôi nhận x#|Player Pair pays x#
++Con đôi #%|Player Pair #%
++Cái đôi ăn #:#|Banker Pair pays #:#
++Cái đôi nhận x#|Banker Pair pays x#
++Cái đôi #%|Banker Pair #%
++Đôi hoàn hảo ăn #:#|Perfect Pair pays #:#
++Đôi hoàn hảo nhận x#|Perfect Pair pays x#
++Đôi hoàn hảo #%|Perfect Pair #%
++Một bên đôi ăn #:#|Either Pair pays #:#
++Một bên đôi nhận x#|Either Pair pays x#
++Một bên đôi #%|Either Pair #%
++Tài ăn #:#|Big pays #:#
++Tài nhận x#|Big pays x#
++Tài #%|Big #%
++Xỉu ăn #:#|Small pays #:#
++Xỉu nhận x#|Small pays x#
++Xỉu #%|Small #%
++Xỉu ăn #:#.|Small pays #:#.
++Xỉu nhận x#.|Small pays x#.
++Xỉu #%.|Small #%.
+ Hòa #|Tie #
+ Con #|Player #
+ Cái #|Banker #
+diff --git a/g/live.js b/g/live.js
+index db6d07b..51fd0fd 100644
+--- a/g/live.js
++++ b/g/live.js
+@@ -5,7 +5,7 @@
+   const ANHL = 'assets/generated/';
+   const BANL = {
+     longho: { ten: 'Rồng Hổ', vat: 'longho/lop/rong', mau: 'xanh', luat: 'Mỗi bên một lá từ giày 8 bộ, trộn lại mỗi ván. A nhỏ nhất, K lớn nhất. Hòa thì cửa Rồng, Hổ được hoàn một nửa. Rồng, Hổ ăn 1:1, Hòa ăn 12:1.' },
+-    baccarat: { ten: 'Baccarat', vat: 'baccarat/lop/9h', mau: 'tim', luat: 'Giày 8 bộ, trộn lại mỗi ván. Rút lá thứ ba theo luật chuẩn. Con ăn 1:1, Cái ăn 0,95:1 làm tròn xuống, Hòa ăn 9:1. Hòa thì cửa Con, Cái được hoàn chip.' },
++    baccarat: { ten: 'Baccarat', vat: 'baccarat/lop/9h', mau: 'tim', luat: 'Giày 8 bộ, trộn lại mỗi ván. Rút lá thứ ba theo luật chuẩn. Con ăn 1:1, Cái ăn 0,95:1 làm tròn xuống, Hòa ăn 8:1. Hòa thì cửa Con, Cái được hoàn chip.' },
+     roulette: { ten: 'Roulette', vat: 'roulette/lop/banh', mau: 'xanh', luat: 'Bánh xe một số 0, 37 ô. Số đơn ăn 35:1. Đỏ/Đen, Chẵn/Lẻ, 1-18/19-36 ăn 1:1. Tá và Cột ăn 2:1. Ra số 0 thì mọi cửa ngoài đều thua.' },
+     sicbo: { ten: 'Sicbo', vat: 'sicbo/lop/x1', mau: 'tim', luat: 'Số x là tổng chip nhận lại cho mỗi chip đặt ở cửa đó, đã gồm chip đặt. Ra bộ ba thì Tài, Xỉu, Chẵn, Lẻ đều thua.' },
+     xocdia: { ten: 'Xóc Đĩa', vat: 'xocdia/lop/bat', mau: 'xanh', luat: 'Bốn đồng, mỗi đồng ra đỏ hoặc trắng. Chẵn hay Lẻ tính theo số mặt đỏ, 0 đỏ là Chẵn. Số x là tổng chip nhận lại, đã gồm chip đặt.' },
+@@ -119,7 +119,7 @@
+   const nhom = (tab, lop, l) => `<div class="lvn ${lop}" data-nhom="${tab}">${l.join('')}</div>`;
+   const VEO = {
+     longho: () => `<div class="lvb-ba">${o1('d', 'Rồng', TILE.heLive('longho', 'd') ?? '1:1', 'do', '')}${o1('h', 'Hòa', TILE.heLive('longho', 'h') ?? '12:1', 'xl')}${o1('t', 'Hổ', TILE.heLive('longho', 'd') ?? '1:1', 'lam')}</div>`,
+-    baccarat: () => `<div class="lvb-ba">${o1('p', 'Con', TILE.heLive('baccarat', 'p') ?? '1:1', 'lam')}${o1('t', 'Hòa', TILE.heLive('baccarat', 't') ?? '9:1', 'xl')}${o1('b', 'Cái', TILE.heLive('baccarat', 'b') ?? '0,95:1', 'do')}</div>`,
++    baccarat: () => `<div class="lvb-ba">${o1('p', 'Con', TILE.heLive('baccarat', 'p') ?? '1:1', 'lam')}${o1('t', 'Hòa', TILE.heLive('baccarat', 't') ?? '8:1', 'xl')}${o1('b', 'Cái', TILE.heLive('baccarat', 'b') ?? '0,95:1', 'do')}</div>`,
+     xocdia: () => `<div class="lvb-xd">${Object.entries(XD).map(([k, [ten, he]], i) => o1(k, i < 2 ? ten : `<span class="lvd">${[0, 1, 2, 3].map(j => `<i class="${j < { do3: 3, trang3: 1, do4: 4, trang4: 0 }[k] ? 'r' : ''}"></i>`).join('')}</span>`, `x${fmt(he)}`, i < 2 ? `to ${i ? 'lam' : 'do'}` : '', `aria-label="${ten}"`)).join('')}</div>`,
+     roulette: () => {
+       const so = n => o1('n' + n, n, '', 'so', `style="--k:${bnHex(n)};--v:${n ? `${Math.ceil(n / 6) + 1}/${(n - 1) % 6 + 1}` : '1/1/2/7'};--h:${n ? `${3 - (n - 1) % 3}/${Math.ceil(n / 3) + 1}` : '1/1/4/2'}" aria-label="Số ${n} ${bnColor(n)}"`);
+diff --git a/g/nguar.js b/g/nguar.js
+index e9e1c02..9d544e9 100644
+--- a/g/nguar.js
++++ b/g/nguar.js
+@@ -585,6 +585,38 @@ Con|اللاعب
+ Cái|المصرفي
+ Hòa|تعادل
+ ăn #:#|يدفع #:#
++Con đôi|زوج اللاعب
++Cái đôi|زوج المصرفي
++Đôi hoàn hảo|الزوج المثالي
++Một bên đôi|زوج أي طرف
++Cửa phụ xét theo lá bài, kể cả khi Hòa.|تُحسم الرهانات الجانبية حسب الأوراق، حتى عند التعادل.
++Đôi là hai lá đầu của một bên cùng bậc.|الزوج هو أن تكون أول ورقتين لأحد الطرفين من الرتبة نفسها.
++Con đôi, Cái đôi xét riêng từng bên, Một bên đôi là Con hoặc Cái có đôi.|زوج اللاعب وزوج المصرفي يخص كل منهما طرفًا واحدًا، وزوج أي طرف يفوز إذا كان لدى اللاعب أو المصرفي زوج.
++Đôi hoàn hảo là đôi cùng chất ở Con hoặc Cái, trả một lần dù cả hai bên đều có.|الزوج المثالي زوج من النوع نفسه لدى اللاعب أو المصرفي، ويُدفع مرة واحدة حتى لو كان لدى الطرفين.
++Tài là cả ván dùng # hoặc # lá, Xỉu là đúng # lá.|كبير يعني أن الجولة تستخدم # أو # أوراق، وصغير يعني # أوراق بالضبط.
++Tiền thắng cửa phụ làm tròn xuống.|تُقرَّب أرباح الرهانات الجانبية للأسفل.
++Hệ số cửa phụ|نسب الرهانات الجانبية
++Con đôi ăn #:#|زوج اللاعب يدفع #:#
++Con đôi nhận x#|زوج اللاعب يدفع x#
++Con đôi #%|زوج اللاعب #%
++Cái đôi ăn #:#|زوج المصرفي يدفع #:#
++Cái đôi nhận x#|زوج المصرفي يدفع x#
++Cái đôi #%|زوج المصرفي #%
++Đôi hoàn hảo ăn #:#|الزوج المثالي يدفع #:#
++Đôi hoàn hảo nhận x#|الزوج المثالي يدفع x#
++Đôi hoàn hảo #%|الزوج المثالي #%
++Một bên đôi ăn #:#|زوج أي طرف يدفع #:#
++Một bên đôi nhận x#|زوج أي طرف يدفع x#
++Một bên đôi #%|زوج أي طرف #%
++Tài ăn #:#|كبير يدفع #:#
++Tài nhận x#|كبير يدفع x#
++Tài #%|كبير #%
++Xỉu ăn #:#|صغير يدفع #:#
++Xỉu nhận x#|صغير يدفع x#
++Xỉu #%|صغير #%
++Xỉu ăn #:#.|صغير يدفع #:#.
++Xỉu nhận x#.|صغير يدفع x#.
++Xỉu #%.|صغير #%.
+ Hòa #|تعادل #
+ Con #|اللاعب #
+ Cái #|المصرفي #
+diff --git a/g/ngubn.js b/g/ngubn.js
+index 00c1ec9..4a31e20 100644
+--- a/g/ngubn.js
++++ b/g/ngubn.js
+@@ -585,6 +585,38 @@ Con|প্লেয়ার
+ Cái|ব্যাংকার
+ Hòa|টাই
+ ăn #:#|#:# দেয়
++Con đôi|প্লেয়ার পেয়ার
++Cái đôi|ব্যাংকার পেয়ার
++Đôi hoàn hảo|পারফেক্ট পেয়ার
++Một bên đôi|যেকোনো পেয়ার
++Cửa phụ xét theo lá bài, kể cả khi Hòa.|সাইড বাজি তাস অনুযায়ী হয়, টাই হলেও।
++Đôi là hai lá đầu của một bên cùng bậc.|পেয়ার মানে এক পক্ষের প্রথম দুটি তাস একই মানের।
++Con đôi, Cái đôi xét riêng từng bên, Một bên đôi là Con hoặc Cái có đôi.|প্লেয়ার পেয়ার ও ব্যাংকার পেয়ার এক পক্ষ করে দেখে, যেকোনো পেয়ার জেতে প্লেয়ার বা ব্যাংকারের পেয়ার থাকলে।
++Đôi hoàn hảo là đôi cùng chất ở Con hoặc Cái, trả một lần dù cả hai bên đều có.|পারফেক্ট পেয়ার হলো প্লেয়ার বা ব্যাংকারের একই স্যুটের পেয়ার, দুই পক্ষে থাকলেও একবারই দেয়।
++Tài là cả ván dùng # hoặc # lá, Xỉu là đúng # lá.|বড় মানে রাউন্ডে # বা #টি তাস লাগে, ছোট মানে ঠিক #টি তাস।
++Tiền thắng cửa phụ làm tròn xuống.|সাইড বাজির জেতা অঙ্ক নিচে পূর্ণ করা হয়।
++Hệ số cửa phụ|সাইড বাজির হার
++Con đôi ăn #:#|প্লেয়ার পেয়ার #:# দেয়
++Con đôi nhận x#|প্লেয়ার পেয়ার x# দেয়
++Con đôi #%|প্লেয়ার পেয়ার #%
++Cái đôi ăn #:#|ব্যাংকার পেয়ার #:# দেয়
++Cái đôi nhận x#|ব্যাংকার পেয়ার x# দেয়
++Cái đôi #%|ব্যাংকার পেয়ার #%
++Đôi hoàn hảo ăn #:#|পারফেক্ট পেয়ার #:# দেয়
++Đôi hoàn hảo nhận x#|পারফেক্ট পেয়ার x# দেয়
++Đôi hoàn hảo #%|পারফেক্ট পেয়ার #%
++Một bên đôi ăn #:#|যেকোনো পেয়ার #:# দেয়
++Một bên đôi nhận x#|যেকোনো পেয়ার x# দেয়
++Một bên đôi #%|যেকোনো পেয়ার #%
++Tài ăn #:#|বড় #:# দেয়
++Tài nhận x#|বড় x# দেয়
++Tài #%|বড় #%
++Xỉu ăn #:#|ছোট #:# দেয়
++Xỉu nhận x#|ছোট x# দেয়
++Xỉu #%|ছোট #%
++Xỉu ăn #:#.|ছোট #:# দেয়.
++Xỉu nhận x#.|ছোট x# দেয়.
++Xỉu #%.|ছোট #%.
+ Hòa #|টাই #
+ Con #|প্লেয়ার #
+ Cái #|ব্যাংকার #
+diff --git a/g/ngude.js b/g/ngude.js
+index dbd14b2..48632f9 100644
+--- a/g/ngude.js
++++ b/g/ngude.js
+@@ -585,6 +585,38 @@ Con|Spieler
+ Cái|Bank
+ Hòa|Remis
+ ăn #:#|zahlt #:#
++Con đôi|Spieler-Paar
++Cái đôi|Bank-Paar
++Đôi hoàn hảo|Perfektes Paar
++Một bên đôi|Irgendein Paar
++Cửa phụ xét theo lá bài, kể cả khi Hòa.|Nebenwetten richten sich nach den Karten, auch bei Remis.
++Đôi là hai lá đầu của một bên cùng bậc.|Ein Paar sind die ersten zwei Karten einer Seite mit gleichem Rang.
++Con đôi, Cái đôi xét riêng từng bên, Một bên đôi là Con hoặc Cái có đôi.|Spieler-Paar und Bank-Paar gelten je für eine Seite; Irgendein Paar gewinnt, wenn Spieler oder Bank ein Paar hat.
++Đôi hoàn hảo là đôi cùng chất ở Con hoặc Cái, trả một lần dù cả hai bên đều có.|Perfektes Paar ist ein Paar gleicher Farbe bei Spieler oder Bank und wird einmal gezahlt, auch wenn beide Seiten eines haben.
++Tài là cả ván dùng # hoặc # lá, Xỉu là đúng # lá.|Groß heißt, die Runde braucht # oder # Karten, Klein heißt genau # Karten.
++Tiền thắng cửa phụ làm tròn xuống.|Gewinne aus Nebenwetten werden abgerundet.
++Hệ số cửa phụ|Quoten der Nebenwetten
++Con đôi ăn #:#|Spieler-Paar zahlt #:#
++Con đôi nhận x#|Spieler-Paar zahlt x#
++Con đôi #%|Spieler-Paar #%
++Cái đôi ăn #:#|Bank-Paar zahlt #:#
++Cái đôi nhận x#|Bank-Paar zahlt x#
++Cái đôi #%|Bank-Paar #%
++Đôi hoàn hảo ăn #:#|Perfektes Paar zahlt #:#
++Đôi hoàn hảo nhận x#|Perfektes Paar zahlt x#
++Đôi hoàn hảo #%|Perfektes Paar #%
++Một bên đôi ăn #:#|Irgendein Paar zahlt #:#
++Một bên đôi nhận x#|Irgendein Paar zahlt x#
++Một bên đôi #%|Irgendein Paar #%
++Tài ăn #:#|Groß zahlt #:#
++Tài nhận x#|Groß zahlt x#
++Tài #%|Groß #%
++Xỉu ăn #:#|Klein zahlt #:#
++Xỉu nhận x#|Klein zahlt x#
++Xỉu #%|Klein #%
++Xỉu ăn #:#.|Klein zahlt #:#.
++Xỉu nhận x#.|Klein zahlt x#.
++Xỉu #%.|Klein #%.
+ Hòa #|Remis #
+ Con #|Spieler #
+ Cái #|Bank #
+diff --git a/g/ngues.js b/g/ngues.js
+index 8ed11ed..e7e7e39 100644
+--- a/g/ngues.js
++++ b/g/ngues.js
+@@ -585,6 +585,38 @@ Con|Jugador
+ Cái|Banca
+ Hòa|Empate
+ ăn #:#|paga #:#
++Con đôi|Par del Jugador
++Cái đôi|Par de la Banca
++Đôi hoàn hảo|Par perfecto
++Một bên đôi|Cualquier par
++Cửa phụ xét theo lá bài, kể cả khi Hòa.|Las apuestas laterales se deciden por las cartas, también en empate.
++Đôi là hai lá đầu của một bên cùng bậc.|Un par son las dos primeras cartas de un lado con el mismo valor.
++Con đôi, Cái đôi xét riêng từng bên, Một bên đôi là Con hoặc Cái có đôi.|Par del Jugador y Par de la Banca miran un solo lado; Cualquier par gana si el Jugador o la Banca tienen par.
++Đôi hoàn hảo là đôi cùng chất ở Con hoặc Cái, trả một lần dù cả hai bên đều có.|El Par perfecto es un par del mismo palo en Jugador o Banca y se paga una vez aunque lo tengan los dos.
++Tài là cả ván dùng # hoặc # lá, Xỉu là đúng # lá.|Grande significa que la ronda usa # o # cartas, Pequeño significa exactamente # cartas.
++Tiền thắng cửa phụ làm tròn xuống.|Las ganancias laterales se redondean hacia abajo.
++Hệ số cửa phụ|Pagos de apuestas laterales
++Con đôi ăn #:#|Par del Jugador paga #:#
++Con đôi nhận x#|Par del Jugador paga x#
++Con đôi #%|Par del Jugador #%
++Cái đôi ăn #:#|Par de la Banca paga #:#
++Cái đôi nhận x#|Par de la Banca paga x#
++Cái đôi #%|Par de la Banca #%
++Đôi hoàn hảo ăn #:#|Par perfecto paga #:#
++Đôi hoàn hảo nhận x#|Par perfecto paga x#
++Đôi hoàn hảo #%|Par perfecto #%
++Một bên đôi ăn #:#|Cualquier par paga #:#
++Một bên đôi nhận x#|Cualquier par paga x#
++Một bên đôi #%|Cualquier par #%
++Tài ăn #:#|Grande paga #:#
++Tài nhận x#|Grande paga x#
++Tài #%|Grande #%
++Xỉu ăn #:#|Pequeño paga #:#
++Xỉu nhận x#|Pequeño paga x#
++Xỉu #%|Pequeño #%
++Xỉu ăn #:#.|Pequeño paga #:#.
++Xỉu nhận x#.|Pequeño paga x#.
++Xỉu #%.|Pequeño #%.
+ Hòa #|Empate #
+ Con #|Jugador #
+ Cái #|Banca #
+diff --git a/g/ngufr.js b/g/ngufr.js
+index 09756eb..8a888ad 100644
+--- a/g/ngufr.js
++++ b/g/ngufr.js
+@@ -585,6 +585,38 @@ Con|Joueur
+ Cái|Banque
+ Hòa|Égalité
+ ăn #:#|paie #:#
++Con đôi|Paire Joueur
++Cái đôi|Paire Banque
++Đôi hoàn hảo|Paire parfaite
++Một bên đôi|Une des paires
++Cửa phụ xét theo lá bài, kể cả khi Hòa.|Les paris annexes dépendent des cartes, même en cas d’égalité.
++Đôi là hai lá đầu của một bên cùng bậc.|Une paire : les deux premières cartes d’un côté ont le même rang.
++Con đôi, Cái đôi xét riêng từng bên, Một bên đôi là Con hoặc Cái có đôi.|Paire Joueur et Paire Banque regardent un seul côté ; Une des paires gagne si le Joueur ou la Banque a une paire.
++Đôi hoàn hảo là đôi cùng chất ở Con hoặc Cái, trả một lần dù cả hai bên đều có.|La Paire parfaite est une paire de même couleur chez le Joueur ou la Banque, payée une seule fois même si les deux en ont.
++Tài là cả ván dùng # hoặc # lá, Xỉu là đúng # lá.|Grand signifie que la manche utilise # ou # cartes, Petit signifie exactement # cartes.
++Tiền thắng cửa phụ làm tròn xuống.|Les gains annexes sont arrondis à l’entier inférieur.
++Hệ số cửa phụ|Cotes des paris annexes
++Con đôi ăn #:#|Paire Joueur paie #:#
++Con đôi nhận x#|Paire Joueur paie x#
++Con đôi #%|Paire Joueur #%
++Cái đôi ăn #:#|Paire Banque paie #:#
++Cái đôi nhận x#|Paire Banque paie x#
++Cái đôi #%|Paire Banque #%
++Đôi hoàn hảo ăn #:#|Paire parfaite paie #:#
++Đôi hoàn hảo nhận x#|Paire parfaite paie x#
++Đôi hoàn hảo #%|Paire parfaite #%
++Một bên đôi ăn #:#|Une des paires paie #:#
++Một bên đôi nhận x#|Une des paires paie x#
++Một bên đôi #%|Une des paires #%
++Tài ăn #:#|Grand paie #:#
++Tài nhận x#|Grand paie x#
++Tài #%|Grand #%
++Xỉu ăn #:#|Petit paie #:#
++Xỉu nhận x#|Petit paie x#
++Xỉu #%|Petit #%
++Xỉu ăn #:#.|Petit paie #:#.
++Xỉu nhận x#.|Petit paie x#.
++Xỉu #%.|Petit #%.
+ Hòa #|Égalité #
+ Con #|Joueur #
+ Cái #|Banque #
+diff --git a/g/nguhi.js b/g/nguhi.js
+index 7f84c1b..6227ac7 100644
+--- a/g/nguhi.js
++++ b/g/nguhi.js
+@@ -585,6 +585,38 @@ Con|प्लेयर
+ Cái|बैंकर
+ Hòa|टाई
+ ăn #:#|#:# देता है
++Con đôi|प्लेयर पेयर
++Cái đôi|बैंकर पेयर
++Đôi hoàn hảo|परफ़ेक्ट पेयर
++Một bên đôi|कोई भी पेयर
++Cửa phụ xét theo lá bài, kể cả khi Hòa.|साइड दांव पत्तों से तय होते हैं, टाई होने पर भी।
++Đôi là hai lá đầu của một bên cùng bậc.|पेयर यानी एक पक्ष के पहले दो पत्ते एक ही रैंक के हों।
++Con đôi, Cái đôi xét riêng từng bên, Một bên đôi là Con hoặc Cái có đôi.|प्लेयर पेयर और बैंकर पेयर एक-एक पक्ष देखते हैं; कोई भी पेयर तब जीतता है जब प्लेयर या बैंकर के पास पेयर हो।
++Đôi hoàn hảo là đôi cùng chất ở Con hoặc Cái, trả một lần dù cả hai bên đều có.|परफ़ेक्ट पेयर प्लेयर या बैंकर में एक ही सूट का पेयर है, दोनों पक्षों में होने पर भी एक बार भुगतान होता है।
++Tài là cả ván dùng # hoặc # lá, Xỉu là đúng # lá.|बड़ा यानी दौर में # या # पत्ते लगें, छोटा यानी ठीक # पत्ते।
++Tiền thắng cửa phụ làm tròn xuống.|साइड दांव की जीत नीचे की ओर पूर्णांकित होती है।
++Hệ số cửa phụ|साइड दांव के भाव
++Con đôi ăn #:#|प्लेयर पेयर #:# देता है
++Con đôi nhận x#|प्लेयर पेयर x# देता है
++Con đôi #%|प्लेयर पेयर #%
++Cái đôi ăn #:#|बैंकर पेयर #:# देता है
++Cái đôi nhận x#|बैंकर पेयर x# देता है
++Cái đôi #%|बैंकर पेयर #%
++Đôi hoàn hảo ăn #:#|परफ़ेक्ट पेयर #:# देता है
++Đôi hoàn hảo nhận x#|परफ़ेक्ट पेयर x# देता है
++Đôi hoàn hảo #%|परफ़ेक्ट पेयर #%
++Một bên đôi ăn #:#|कोई भी पेयर #:# देता है
++Một bên đôi nhận x#|कोई भी पेयर x# देता है
++Một bên đôi #%|कोई भी पेयर #%
++Tài ăn #:#|बड़ा #:# देता है
++Tài nhận x#|बड़ा x# देता है
++Tài #%|बड़ा #%
++Xỉu ăn #:#|छोटा #:# देता है
++Xỉu nhận x#|छोटा x# देता है
++Xỉu #%|छोटा #%
++Xỉu ăn #:#.|छोटा #:# देता है.
++Xỉu nhận x#.|छोटा x# देता है.
++Xỉu #%.|छोटा #%.
+ Hòa #|टाई #
+ Con #|प्लेयर #
+ Cái #|बैंकर #
+diff --git a/g/nguid.js b/g/nguid.js
+index 5618c5f..134af37 100644
+--- a/g/nguid.js
++++ b/g/nguid.js
+@@ -585,6 +585,38 @@ Con|Pemain
+ Cái|Bankir
+ Hòa|Seri
+ ăn #:#|bayar #:#
++Con đôi|Pasangan Pemain
++Cái đôi|Pasangan Bankir
++Đôi hoàn hảo|Pasangan Sempurna
++Một bên đôi|Salah Satu Pasangan
++Cửa phụ xét theo lá bài, kể cả khi Hòa.|Taruhan sampingan ditentukan oleh kartu, juga saat seri.
++Đôi là hai lá đầu của một bên cùng bậc.|Pasangan adalah dua kartu pertama satu pihak dengan angka yang sama.
++Con đôi, Cái đôi xét riêng từng bên, Một bên đôi là Con hoặc Cái có đôi.|Pasangan Pemain dan Pasangan Bankir melihat satu pihak; Salah Satu Pasangan menang jika Pemain atau Bankir punya pasangan.
++Đôi hoàn hảo là đôi cùng chất ở Con hoặc Cái, trả một lần dù cả hai bên đều có.|Pasangan Sempurna adalah pasangan sejenis pada Pemain atau Bankir, dibayar sekali walau keduanya punya.
++Tài là cả ván dùng # hoặc # lá, Xỉu là đúng # lá.|Besar berarti ronde memakai # atau # kartu, Kecil berarti tepat # kartu.
++Tiền thắng cửa phụ làm tròn xuống.|Kemenangan taruhan sampingan dibulatkan ke bawah.
++Hệ số cửa phụ|Bayaran taruhan sampingan
++Con đôi ăn #:#|Pasangan Pemain bayar #:#
++Con đôi nhận x#|Pasangan Pemain bayar x#
++Con đôi #%|Pasangan Pemain #%
++Cái đôi ăn #:#|Pasangan Bankir bayar #:#
++Cái đôi nhận x#|Pasangan Bankir bayar x#
++Cái đôi #%|Pasangan Bankir #%
++Đôi hoàn hảo ăn #:#|Pasangan Sempurna bayar #:#
++Đôi hoàn hảo nhận x#|Pasangan Sempurna bayar x#
++Đôi hoàn hảo #%|Pasangan Sempurna #%
++Một bên đôi ăn #:#|Salah Satu Pasangan bayar #:#
++Một bên đôi nhận x#|Salah Satu Pasangan bayar x#
++Một bên đôi #%|Salah Satu Pasangan #%
++Tài ăn #:#|Besar bayar #:#
++Tài nhận x#|Besar bayar x#
++Tài #%|Besar #%
++Xỉu ăn #:#|Kecil bayar #:#
++Xỉu nhận x#|Kecil bayar x#
++Xỉu #%|Kecil #%
++Xỉu ăn #:#.|Kecil bayar #:#.
++Xỉu nhận x#.|Kecil bayar x#.
++Xỉu #%.|Kecil #%.
+ Hòa #|Seri #
+ Con #|Pemain #
+ Cái #|Bankir #
+diff --git a/g/nguja.js b/g/nguja.js
+index b835d9b..d2ff6ef 100644
+--- a/g/nguja.js
++++ b/g/nguja.js
+@@ -585,6 +585,38 @@ Con|プレイヤー
+ Cái|バンカー
+ Hòa|引き分け
+ ăn #:#|#:# 払い
++Con đôi|プレイヤーペア
++Cái đôi|バンカーペア
++Đôi hoàn hảo|パーフェクトペア
++Một bên đôi|どちらかのペア
++Cửa phụ xét theo lá bài, kể cả khi Hòa.|サイドベットはタイでもカードで判定します。
++Đôi là hai lá đầu của một bên cùng bậc.|ペアは一方の最初の2枚が同じランクのことです。
++Con đôi, Cái đôi xét riêng từng bên, Một bên đôi là Con hoặc Cái có đôi.|プレイヤーペアとバンカーペアは片側ずつ判定し、どちらかのペアはプレイヤーかバンカーにペアがあれば勝ちです。
++Đôi hoàn hảo là đôi cùng chất ở Con hoặc Cái, trả một lần dù cả hai bên đều có.|パーフェクトペアはプレイヤーかバンカーの同じスートのペアで、両側にあっても支払いは1回です。
++Tài là cả ván dùng # hoặc # lá, Xỉu là đúng # lá.|大は合計#枚か#枚、小はちょうど#枚のラウンドです。
++Tiền thắng cửa phụ làm tròn xuống.|サイドベットの配当は切り捨てです。
++Hệ số cửa phụ|サイドベット配当
++Con đôi ăn #:#|プレイヤーペア #:# 払い
++Con đôi nhận x#|プレイヤーペア x# 払い
++Con đôi #%|プレイヤーペア #%
++Cái đôi ăn #:#|バンカーペア #:# 払い
++Cái đôi nhận x#|バンカーペア x# 払い
++Cái đôi #%|バンカーペア #%
++Đôi hoàn hảo ăn #:#|パーフェクトペア #:# 払い
++Đôi hoàn hảo nhận x#|パーフェクトペア x# 払い
++Đôi hoàn hảo #%|パーフェクトペア #%
++Một bên đôi ăn #:#|どちらかのペア #:# 払い
++Một bên đôi nhận x#|どちらかのペア x# 払い
++Một bên đôi #%|どちらかのペア #%
++Tài ăn #:#|大 #:# 払い
++Tài nhận x#|大 x# 払い
++Tài #%|大 #%
++Xỉu ăn #:#|小 #:# 払い
++Xỉu nhận x#|小 x# 払い
++Xỉu #%|小 #%
++Xỉu ăn #:#.|小 #:# 払い。
++Xỉu nhận x#.|小 x# 払い。
++Xỉu #%.|小 #%。
+ Hòa #|引き分け #
+ Con #|プレイヤー #
+ Cái #|バンカー #
+diff --git a/g/nguko.js b/g/nguko.js
+index 722142d..6f4f8a8 100644
+--- a/g/nguko.js
++++ b/g/nguko.js
+@@ -585,6 +585,38 @@ Con|플레이어
+ Cái|뱅커
+ Hòa|타이
+ ăn #:#|#:# 지급
++Con đôi|플레이어 페어
++Cái đôi|뱅커 페어
++Đôi hoàn hảo|퍼펙트 페어
++Một bên đôi|아무 페어
++Cửa phụ xét theo lá bài, kể cả khi Hòa.|사이드 베팅은 타이여도 카드로 판정합니다.
++Đôi là hai lá đầu của một bên cùng bậc.|페어는 한쪽의 처음 두 장이 같은 랭크인 것입니다.
++Con đôi, Cái đôi xét riêng từng bên, Một bên đôi là Con hoặc Cái có đôi.|플레이어 페어와 뱅커 페어는 한쪽씩 보고, 아무 페어는 플레이어나 뱅커에 페어가 있으면 이깁니다.
++Đôi hoàn hảo là đôi cùng chất ở Con hoặc Cái, trả một lần dù cả hai bên đều có.|퍼펙트 페어는 플레이어나 뱅커의 같은 무늬 페어이며, 양쪽에 있어도 한 번만 지급합니다.
++Tài là cả ván dùng # hoặc # lá, Xỉu là đúng # lá.|대는 한 판에 #장이나 #장, 소는 정확히 #장을 쓰는 경우입니다.
++Tiền thắng cửa phụ làm tròn xuống.|사이드 베팅 당첨금은 내림합니다.
++Hệ số cửa phụ|사이드 베팅 배당
++Con đôi ăn #:#|플레이어 페어 #:# 지급
++Con đôi nhận x#|플레이어 페어 x# 지급
++Con đôi #%|플레이어 페어 #%
++Cái đôi ăn #:#|뱅커 페어 #:# 지급
++Cái đôi nhận x#|뱅커 페어 x# 지급
++Cái đôi #%|뱅커 페어 #%
++Đôi hoàn hảo ăn #:#|퍼펙트 페어 #:# 지급
++Đôi hoàn hảo nhận x#|퍼펙트 페어 x# 지급
++Đôi hoàn hảo #%|퍼펙트 페어 #%
++Một bên đôi ăn #:#|아무 페어 #:# 지급
++Một bên đôi nhận x#|아무 페어 x# 지급
++Một bên đôi #%|아무 페어 #%
++Tài ăn #:#|대 #:# 지급
++Tài nhận x#|대 x# 지급
++Tài #%|대 #%
++Xỉu ăn #:#|소 #:# 지급
++Xỉu nhận x#|소 x# 지급
++Xỉu #%|소 #%
++Xỉu ăn #:#.|소 #:# 지급.
++Xỉu nhận x#.|소 x# 지급.
++Xỉu #%.|소 #%.
+ Hòa #|타이 #
+ Con #|플레이어 #
+ Cái #|뱅커 #
+diff --git a/g/ngunl.js b/g/ngunl.js
+index d48c979..d1f6545 100644
+--- a/g/ngunl.js
++++ b/g/ngunl.js
+@@ -585,6 +585,38 @@ Con|Speler
+ Cái|Bank
+ Hòa|Gelijk
+ ăn #:#|betaalt #:#
++Con đôi|Speler-paar
++Cái đôi|Bank-paar
++Đôi hoàn hảo|Perfect paar
++Một bên đôi|Eén van beide paren
++Cửa phụ xét theo lá bài, kể cả khi Hòa.|Zijweddenschappen volgen de kaarten, ook bij gelijkspel.
++Đôi là hai lá đầu của một bên cùng bậc.|Een paar is als de eerste twee kaarten van één kant dezelfde waarde hebben.
++Con đôi, Cái đôi xét riêng từng bên, Một bên đôi là Con hoặc Cái có đôi.|Speler-paar en Bank-paar kijken elk naar één kant; Eén van beide paren wint als Speler of Bank een paar heeft.
++Đôi hoàn hảo là đôi cùng chất ở Con hoặc Cái, trả một lần dù cả hai bên đều có.|Perfect paar is een paar van dezelfde kleur bij Speler of Bank, één keer uitbetaald ook als beide het hebben.
++Tài là cả ván dùng # hoặc # lá, Xỉu là đúng # lá.|Groot betekent dat de ronde # of # kaarten gebruikt, Klein betekent precies # kaarten.
++Tiền thắng cửa phụ làm tròn xuống.|Winst uit zijweddenschappen wordt naar beneden afgerond.
++Hệ số cửa phụ|Uitbetaling zijweddenschappen
++Con đôi ăn #:#|Speler-paar betaalt #:#
++Con đôi nhận x#|Speler-paar betaalt x#
++Con đôi #%|Speler-paar #%
++Cái đôi ăn #:#|Bank-paar betaalt #:#
++Cái đôi nhận x#|Bank-paar betaalt x#
++Cái đôi #%|Bank-paar #%
++Đôi hoàn hảo ăn #:#|Perfect paar betaalt #:#
++Đôi hoàn hảo nhận x#|Perfect paar betaalt x#
++Đôi hoàn hảo #%|Perfect paar #%
++Một bên đôi ăn #:#|Eén van beide paren betaalt #:#
++Một bên đôi nhận x#|Eén van beide paren betaalt x#
++Một bên đôi #%|Eén van beide paren #%
++Tài ăn #:#|Groot betaalt #:#
++Tài nhận x#|Groot betaalt x#
++Tài #%|Groot #%
++Xỉu ăn #:#|Klein betaalt #:#
++Xỉu nhận x#|Klein betaalt x#
++Xỉu #%|Klein #%
++Xỉu ăn #:#.|Klein betaalt #:#.
++Xỉu nhận x#.|Klein betaalt x#.
++Xỉu #%.|Klein #%.
+ Hòa #|Gelijk #
+ Con #|Speler #
+ Cái #|Bank #
+diff --git a/g/ngupap.js b/g/ngupap.js
+index f576454..9e0f555 100644
+--- a/g/ngupap.js
++++ b/g/ngupap.js
+@@ -585,6 +585,38 @@ Con|Hungadó
+ Cái|Banka
+ Hòa|Empate
+ ăn #:#|ta paga #:#
++Con đôi|Par di Hungadó
++Cái đôi|Par di Banka
++Đôi hoàn hảo|Par perfekto
++Một bên đôi|Un di e dos parnan
++Cửa phụ xét theo lá bài, kể cả khi Hòa.|E apuestanan banda ta bai segun e kartanan, tambe ora ta empate.
++Đôi là hai lá đầu của một bên cùng bậc.|Un par ta e promé dos kartanan di un banda ku mesun balor.
++Con đôi, Cái đôi xét riêng từng bên, Một bên đôi là Con hoặc Cái có đôi.|Par di Hungadó i Par di Banka ta wak un banda; Un di e dos parnan ta gana si Hungadó òf Banka tin par.
++Đôi hoàn hảo là đôi cùng chất ở Con hoặc Cái, trả một lần dù cả hai bên đều có.|Par perfekto ta un par di mesun sorto serka Hungadó òf Banka, paga un biaha so asta si tur dos tin.
++Tài là cả ván dùng # hoặc # lá, Xỉu là đúng # lá.|Grandi ta nifiká ku e ronda ta usa # òf # karta, Chikí ta nifiká eksaktamente # karta.
++Tiền thắng cửa phụ làm tròn xuống.|Ganashi di apuesta banda ta wòrdu rondó pa abou.
++Hệ số cửa phụ|Pago di apuestanan banda
++Con đôi ăn #:#|Par di Hungadó ta paga #:#
++Con đôi nhận x#|Par di Hungadó ta paga x#
++Con đôi #%|Par di Hungadó #%
++Cái đôi ăn #:#|Par di Banka ta paga #:#
++Cái đôi nhận x#|Par di Banka ta paga x#
++Cái đôi #%|Par di Banka #%
++Đôi hoàn hảo ăn #:#|Par perfekto ta paga #:#
++Đôi hoàn hảo nhận x#|Par perfekto ta paga x#
++Đôi hoàn hảo #%|Par perfekto #%
++Một bên đôi ăn #:#|Un di e dos parnan ta paga #:#
++Một bên đôi nhận x#|Un di e dos parnan ta paga x#
++Một bên đôi #%|Un di e dos parnan #%
++Tài ăn #:#|Grandi ta paga #:#
++Tài nhận x#|Grandi ta paga x#
++Tài #%|Grandi #%
++Xỉu ăn #:#|Chikí ta paga #:#
++Xỉu nhận x#|Chikí ta paga x#
++Xỉu #%|Chikí #%
++Xỉu ăn #:#.|Chikí ta paga #:#.
++Xỉu nhận x#.|Chikí ta paga x#.
++Xỉu #%.|Chikí #%.
+ Hòa #|Empate #
+ Con #|Hungadó #
+ Cái #|Banka #
+diff --git a/g/ngupt.js b/g/ngupt.js
+index e4aa742..9f4b4db 100644
+--- a/g/ngupt.js
++++ b/g/ngupt.js
+@@ -585,6 +585,38 @@ Con|Jogador
+ Cái|Banca
+ Hòa|Empate
+ ăn #:#|paga #:#
++Con đôi|Par do Jogador
++Cái đôi|Par da Banca
++Đôi hoàn hảo|Par perfeito
++Một bên đôi|Qualquer par
++Cửa phụ xét theo lá bài, kể cả khi Hòa.|As apostas paralelas dependem das cartas, mesmo no empate.
++Đôi là hai lá đầu của một bên cùng bậc.|Um par são as duas primeiras cartas de um lado com o mesmo valor.
++Con đôi, Cái đôi xét riêng từng bên, Một bên đôi là Con hoặc Cái có đôi.|Par do Jogador e Par da Banca olham um só lado; Qualquer par ganha se o Jogador ou a Banca tiver par.
++Đôi hoàn hảo là đôi cùng chất ở Con hoặc Cái, trả một lần dù cả hai bên đều có.|O Par perfeito é um par do mesmo naipe no Jogador ou na Banca, pago uma vez mesmo que os dois tenham.
++Tài là cả ván dùng # hoặc # lá, Xỉu là đúng # lá.|Grande significa que a rodada usa # ou # cartas, Pequeno significa exatamente # cartas.
++Tiền thắng cửa phụ làm tròn xuống.|Os ganhos paralelos são arredondados para baixo.
++Hệ số cửa phụ|Pagamentos das apostas paralelas
++Con đôi ăn #:#|Par do Jogador paga #:#
++Con đôi nhận x#|Par do Jogador paga x#
++Con đôi #%|Par do Jogador #%
++Cái đôi ăn #:#|Par da Banca paga #:#
++Cái đôi nhận x#|Par da Banca paga x#
++Cái đôi #%|Par da Banca #%
++Đôi hoàn hảo ăn #:#|Par perfeito paga #:#
++Đôi hoàn hảo nhận x#|Par perfeito paga x#
++Đôi hoàn hảo #%|Par perfeito #%
++Một bên đôi ăn #:#|Qualquer par paga #:#
++Một bên đôi nhận x#|Qualquer par paga x#
++Một bên đôi #%|Qualquer par #%
++Tài ăn #:#|Grande paga #:#
++Tài nhận x#|Grande paga x#
++Tài #%|Grande #%
++Xỉu ăn #:#|Pequeno paga #:#
++Xỉu nhận x#|Pequeno paga x#
++Xỉu #%|Pequeno #%
++Xỉu ăn #:#.|Pequeno paga #:#.
++Xỉu nhận x#.|Pequeno paga x#.
++Xỉu #%.|Pequeno #%.
+ Hòa #|Empate #
+ Con #|Jogador #
+ Cái #|Banca #
+diff --git a/g/nguru.js b/g/nguru.js
+index cbae763..048dcc7 100644
+--- a/g/nguru.js
++++ b/g/nguru.js
+@@ -585,6 +585,38 @@ Con|Игрок
+ Cái|Банкир
+ Hòa|Ничья
+ ăn #:#|платит #:#
++Con đôi|Пара игрока
++Cái đôi|Пара банкира
++Đôi hoàn hảo|Идеальная пара
++Một bên đôi|Любая пара
++Cửa phụ xét theo lá bài, kể cả khi Hòa.|Побочные ставки решаются по картам, даже при ничьей.
++Đôi là hai lá đầu của một bên cùng bậc.|Пара — это две первые карты одной стороны одного достоинства.
++Con đôi, Cái đôi xét riêng từng bên, Một bên đôi là Con hoặc Cái có đôi.|Пара игрока и Пара банкира смотрят по одной стороне; Любая пара выигрывает, если пара есть у игрока или банкира.
++Đôi hoàn hảo là đôi cùng chất ở Con hoặc Cái, trả một lần dù cả hai bên đều có.|Идеальная пара — одномастная пара у игрока или банкира, платится один раз, даже если она у обоих.
++Tài là cả ván dùng # hoặc # lá, Xỉu là đúng # lá.|Больше — в раунде # или # карт, Меньше — ровно # карты.
++Tiền thắng cửa phụ làm tròn xuống.|Выигрыш побочных ставок округляется вниз.
++Hệ số cửa phụ|Выплаты побочных ставок
++Con đôi ăn #:#|Пара игрока платит #:#
++Con đôi nhận x#|Пара игрока платит x#
++Con đôi #%|Пара игрока #%
++Cái đôi ăn #:#|Пара банкира платит #:#
++Cái đôi nhận x#|Пара банкира платит x#
++Cái đôi #%|Пара банкира #%
++Đôi hoàn hảo ăn #:#|Идеальная пара платит #:#
++Đôi hoàn hảo nhận x#|Идеальная пара платит x#
++Đôi hoàn hảo #%|Идеальная пара #%
++Một bên đôi ăn #:#|Любая пара платит #:#
++Một bên đôi nhận x#|Любая пара платит x#
++Một bên đôi #%|Любая пара #%
++Tài ăn #:#|Больше платит #:#
++Tài nhận x#|Больше платит x#
++Tài #%|Больше #%
++Xỉu ăn #:#|Меньше платит #:#
++Xỉu nhận x#|Меньше платит x#
++Xỉu #%|Меньше #%
++Xỉu ăn #:#.|Меньше платит #:#.
++Xỉu nhận x#.|Меньше платит x#.
++Xỉu #%.|Меньше #%.
+ Hòa #|Ничья #
+ Con #|Игрок #
+ Cái #|Банкир #
+diff --git a/g/nguth.js b/g/nguth.js
+index 37bb069..c254acc 100644
+--- a/g/nguth.js
++++ b/g/nguth.js
+@@ -585,6 +585,38 @@ Con|ผู้เล่น
+ Cái|เจ้ามือ
+ Hòa|เสมอ
+ ăn #:#|จ่าย #:#
++Con đôi|คู่ผู้เล่น
++Cái đôi|คู่เจ้ามือ
++Đôi hoàn hảo|คู่สมบูรณ์
++Một bên đôi|คู่ฝั่งใดก็ได้
++Cửa phụ xét theo lá bài, kể cả khi Hòa.|เดิมพันเสริมตัดสินตามไพ่ แม้ผลจะเสมอ
++Đôi là hai lá đầu của một bên cùng bậc.|คู่คือไพ่สองใบแรกของฝั่งเดียวกันมีแต้มหน้าไพ่เหมือนกัน
++Con đôi, Cái đôi xét riêng từng bên, Một bên đôi là Con hoặc Cái có đôi.|คู่ผู้เล่นและคู่เจ้ามือดูทีละฝั่ง ส่วนคู่ฝั่งใดก็ได้ชนะเมื่อผู้เล่นหรือเจ้ามือมีคู่
++Đôi hoàn hảo là đôi cùng chất ở Con hoặc Cái, trả một lần dù cả hai bên đều có.|คู่สมบูรณ์คือคู่ดอกเดียวกันของผู้เล่นหรือเจ้ามือ จ่ายครั้งเดียวแม้มีทั้งสองฝั่ง
++Tài là cả ván dùng # hoặc # lá, Xỉu là đúng # lá.|ใหญ่คือรอบที่ใช้ไพ่ # หรือ # ใบ เล็กคือใช้ # ใบพอดี
++Tiền thắng cửa phụ làm tròn xuống.|เงินรางวัลเดิมพันเสริมปัดลง
++Hệ số cửa phụ|อัตราจ่ายเดิมพันเสริม
++Con đôi ăn #:#|คู่ผู้เล่น จ่าย #:#
++Con đôi nhận x#|คู่ผู้เล่น จ่าย x#
++Con đôi #%|คู่ผู้เล่น #%
++Cái đôi ăn #:#|คู่เจ้ามือ จ่าย #:#
++Cái đôi nhận x#|คู่เจ้ามือ จ่าย x#
++Cái đôi #%|คู่เจ้ามือ #%
++Đôi hoàn hảo ăn #:#|คู่สมบูรณ์ จ่าย #:#
++Đôi hoàn hảo nhận x#|คู่สมบูรณ์ จ่าย x#
++Đôi hoàn hảo #%|คู่สมบูรณ์ #%
++Một bên đôi ăn #:#|คู่ฝั่งใดก็ได้ จ่าย #:#
++Một bên đôi nhận x#|คู่ฝั่งใดก็ได้ จ่าย x#
++Một bên đôi #%|คู่ฝั่งใดก็ได้ #%
++Tài ăn #:#|ใหญ่ จ่าย #:#
++Tài nhận x#|ใหญ่ จ่าย x#
++Tài #%|ใหญ่ #%
++Xỉu ăn #:#|เล็ก จ่าย #:#
++Xỉu nhận x#|เล็ก จ่าย x#
++Xỉu #%|เล็ก #%
++Xỉu ăn #:#.|เล็ก จ่าย #:#
++Xỉu nhận x#.|เล็ก จ่าย x#
++Xỉu #%.|เล็ก #%
+ Hòa #|เสมอ #
+ Con #|ผู้เล่น #
+ Cái #|เจ้ามือ #
+diff --git a/g/nguzhcn.js b/g/nguzhcn.js
+index dc88452..fa7253c 100644
+--- a/g/nguzhcn.js
++++ b/g/nguzhcn.js
+@@ -585,6 +585,38 @@ Con|闲
+ Cái|庄
+ Hòa|和
+ ăn #:#|赔 #:#
++Con đôi|闲对
++Cái đôi|庄对
++Đôi hoàn hảo|完美对子
++Một bên đôi|任意对子
++Cửa phụ xét theo lá bài, kể cả khi Hòa.|边注按牌面结算，即使和局也一样。
++Đôi là hai lá đầu của một bên cùng bậc.|对子指一方前两张牌点数相同。
++Con đôi, Cái đôi xét riêng từng bên, Một bên đôi là Con hoặc Cái có đôi.|闲对和庄对各看一方；闲或庄有对子则任意对子获胜。
++Đôi hoàn hảo là đôi cùng chất ở Con hoặc Cái, trả một lần dù cả hai bên đều có.|完美对子是闲或庄的同花色对子，即使双方都有也只赔一次。
++Tài là cả ván dùng # hoặc # lá, Xỉu là đúng # lá.|大指本局共用#或#张牌，小指正好#张牌。
++Tiền thắng cửa phụ làm tròn xuống.|边注奖金向下取整。
++Hệ số cửa phụ|边注赔率
++Con đôi ăn #:#|闲对 赔 #:#
++Con đôi nhận x#|闲对 赔 x#
++Con đôi #%|闲对 #%
++Cái đôi ăn #:#|庄对 赔 #:#
++Cái đôi nhận x#|庄对 赔 x#
++Cái đôi #%|庄对 #%
++Đôi hoàn hảo ăn #:#|完美对子 赔 #:#
++Đôi hoàn hảo nhận x#|完美对子 赔 x#
++Đôi hoàn hảo #%|完美对子 #%
++Một bên đôi ăn #:#|任意对子 赔 #:#
++Một bên đôi nhận x#|任意对子 赔 x#
++Một bên đôi #%|任意对子 #%
++Tài ăn #:#|大 赔 #:#
++Tài nhận x#|大 赔 x#
++Tài #%|大 #%
++Xỉu ăn #:#|小 赔 #:#
++Xỉu nhận x#|小 赔 x#
++Xỉu #%|小 #%
++Xỉu ăn #:#.|小 赔 #:#。
++Xỉu nhận x#.|小 赔 x#。
++Xỉu #%.|小 #%。
+ Hòa #|和 #
+ Con #|闲 #
+ Cái #|庄 #
+diff --git a/g/nguzhtw.js b/g/nguzhtw.js
+index df2f01e..4afec84 100644
+--- a/g/nguzhtw.js
++++ b/g/nguzhtw.js
+@@ -585,6 +585,38 @@ Con|閒
+ Cái|莊
+ Hòa|和
+ ăn #:#|賠 #:#
++Con đôi|閒對
++Cái đôi|莊對
++Đôi hoàn hảo|完美對子
++Một bên đôi|任意對子
++Cửa phụ xét theo lá bài, kể cả khi Hòa.|邊注按牌面結算，即使和局也一樣。
++Đôi là hai lá đầu của một bên cùng bậc.|對子指一方前兩張牌點數相同。
++Con đôi, Cái đôi xét riêng từng bên, Một bên đôi là Con hoặc Cái có đôi.|閒對和莊對各看一方；閒或莊有對子則任意對子獲勝。
++Đôi hoàn hảo là đôi cùng chất ở Con hoặc Cái, trả một lần dù cả hai bên đều có.|完美對子是閒或莊的同花色對子，即使雙方都有也只賠一次。
++Tài là cả ván dùng # hoặc # lá, Xỉu là đúng # lá.|大指本局共用#或#張牌，小指正好#張牌。
++Tiền thắng cửa phụ làm tròn xuống.|邊注獎金向下取整。
++Hệ số cửa phụ|邊注賠率
++Con đôi ăn #:#|閒對 賠 #:#
++Con đôi nhận x#|閒對 賠 x#
++Con đôi #%|閒對 #%
++Cái đôi ăn #:#|莊對 賠 #:#
++Cái đôi nhận x#|莊對 賠 x#
++Cái đôi #%|莊對 #%
++Đôi hoàn hảo ăn #:#|完美對子 賠 #:#
++Đôi hoàn hảo nhận x#|完美對子 賠 x#
++Đôi hoàn hảo #%|完美對子 #%
++Một bên đôi ăn #:#|任意對子 賠 #:#
++Một bên đôi nhận x#|任意對子 賠 x#
++Một bên đôi #%|任意對子 #%
++Tài ăn #:#|大 賠 #:#
++Tài nhận x#|大 賠 x#
++Tài #%|大 #%
++Xỉu ăn #:#|小 賠 #:#
++Xỉu nhận x#|小 賠 x#
++Xỉu #%|小 #%
++Xỉu ăn #:#.|小 賠 #:#。
++Xỉu nhận x#.|小 賠 x#。
++Xỉu #%.|小 #%。
+ Hòa #|和 #
+ Con #|閒 #
+ Cái #|莊 #
+diff --git a/g/tile.js b/g/tile.js
+index c7b2221..ad28822 100644
+--- a/g/tile.js
++++ b/g/tile.js
+@@ -18,6 +18,8 @@ const TILE = (() => {
+   const PK_P = [4, 36, 624, 3744, 5108, 10200, 54912, 123552, 337920].map(n => n / 2598960);
+   const TB_P = [1, 8, 28, 56, 70, 56, 28, 8, 1].map(n => n / 256);
+   const BAC = { p: .4462466, b: .4585974, t: .095156 }, LH = 31 / 415; // giay 8 bo
++  // Cua phu Baccarat, giay 8 bo, dem het: doi 31/415; con lai la so cach chia bon la dau tren 416.415.414.413
++  const BAC_PHU = { pp: 31 / 415, bp: 31 / 415, ep: 4245234240 / 29518332480, pf: 987395136 / 29518332480, tai: 1 - 11183566080 / 29518332480, xiu: 11183566080 / 29518332480 };
+   const KN_P = (k, h) => to(k, h) * to(40 - k, 10 - h) / to(40, 10);
+   const RV_P = () => { const n = {}; for (const a of RV_BAG) for (const b of RV_BAG) for (const c of RV_BAG) { const s = [a, b, c].filter(k => k !== 'trai'), k = !s.length ? 'trai' : s.every(x => x === s[0]) ? s[0] : ''; if (k) n[k] = (n[k] || 0) + 1 / RV_BAG.length ** 3; } return n; };
+ 
+@@ -56,10 +58,18 @@ const TILE = (() => {
+       cua: () => [['Số đơn', so36 / 37], ['Đỏ/Đen, Chẵn/Lẻ, 1-18/19-36', OUTp('red') * BN_OUT.red[1]], ['Tá và Cột', OUTp('d1') * BN_OUT.d1[1]]],
+       chu: () => [['Số đơn ăn 35:1', `Số đơn nhận lại x${so36}`], ['1-18/19-36 ăn 1:1', `1-18/19-36 nhận lại x${BN_OUT.red[1]}`], ['Tá và Cột ăn 2:1', `Tá và Cột nhận lại x${BN_OUT.d1[1]}`], [/ Cửa nào cũng trả về trung bình [\d,]+%\./, ''], [/^2:1$/, `x${BN_OUT.d1[1]}`]] });
+     const bacG = bnBacBack, lhG = bnLhBack;
+-    bnBacBack = (b, win) => !bac ? bacG(b, win) : win === 't' ? tron((b.t || 0) * bac.t) + (b.p || 0) + (b.b || 0) : tron((b[win] || 0) * bac[win]);
++    bnBacBack = (b, kq) => {
++      if (!bac) return bacG(b, kq);
++      const win = kq.win ?? kq;
++      return (win === 't' ? tron((b.t || 0) * bac.t) + (b.p || 0) + (b.b || 0) : tron((b[win] || 0) * bac[win]))
++        + tong(Object.keys(BAC_PHU).map(k => b[k] && bnBacTrung(k, kq) ? tron(b[k] * bac[k]) : 0));
++    };
+     bnLhBack = (b, win) => !lh ? lhG(b, win) : win === 'h' ? tron((b.h || 0) * lh.h) + Math.floor((b.d || 0) / 2) + Math.floor((b.t || 0) / 2) : tron((b[win] || 0) * lh.d);
+-    tt('baccarat', { dat: L => { bac = L && { p: lam((L - BAC.t) / BAC.p), b: lam((L - BAC.t) / BAC.b), t: lam(L / BAC.t) }; }, cua: () => { const m = bac || { p: 2, b: 1.95, t: 10 }; return [['Con', BAC.p * m.p + BAC.t], ['Cái', BAC.b * m.b + BAC.t], ['Hòa', BAC.t * m.t]]; },
+-      chu: () => [[/^ăn 1:1$/, `nhận x${bac.p}`], [/^ăn 0,95:1$/, `nhận x${bac.b}`], [/^ăn 9:1$/, `nhận x${bac.t}`], [/<br>[\s\S]*$/, '']] });
++    const bacMacDinh = () => ({ p: 2, b: 1.95, t: 9, ...Object.fromEntries(Object.keys(BAC_PHU).map(k => [k, BN_PHU[k][1] / 100])) });
++    tt('baccarat', { dat: L => { bac = L && { p: lam((L - BAC.t) / BAC.p), b: lam((L - BAC.t) / BAC.b), t: lam(L / BAC.t), ...Object.fromEntries(Object.entries(BAC_PHU).map(([k, p]) => [k, lam(L / p)])) }; },
++      cua: () => { const m = bac || bacMacDinh(); return [['Con', BAC.p * m.p + BAC.t], ['Cái', BAC.b * m.b + BAC.t], ['Hòa', BAC.t * m.t], ...Object.entries(BAC_PHU).map(([k, p]) => [BN_PHU[k][0], p * m[k]])]; },
++      // Chu he so cua phu nam trong cau luat (bnLuatPhu) va tren o cuoc
++      chu: () => [[bnLuatPhu(), bnLuatPhu(k => `nhận x${bac[k]}`)], [/^ăn 1:1$/, `nhận x${bac.p}`], [/^ăn 0,95:1$/, `nhận x${bac.b}`], [/^ăn 8:1$/, `nhận x${bac.t}`], ...Object.keys(BAC_PHU).map(k => [new RegExp(`^${BN_PHU[k][2]}$`), `nhận x${bac[k]}`]), [/<br>[\s\S]*$/, '']] });
+     tt('longho', { dat: L => { lh = L && { d: lam((L - LH / 2) / ((1 - LH) / 2)), h: lam(L / LH) }; }, cua: () => { const m = lh || { d: 2, h: 13 }; return [['Rồng, Hổ', (1 - LH) / 2 * m.d + LH / 2], ['Hòa', LH * m.h]]; },
+       chu: () => [[/^ăn 1:1$/, `nhận x${lh.d}`], [/^ăn 12:1$/, `nhận x${lh.h}`], [/<br>[\s\S]*$/, '']] });
+ 
+@@ -235,11 +245,11 @@ const TILE = (() => {
+     ap(CFG.tile);
+   }
+   // ----- Ban chung Casino Live: may chu (live.js) tra bang ban(), giao dien (g/live.js) hien bang heLive() va luatLive() -----
+-  const ban = (id, b, k) => id === 'longho' ? bnLhBack(b, k.win) : id === 'baccarat' ? bnBacBack(b, k.win) : id === 'sicbo' ? sbBack(b, k.d)
++  const ban = (id, b, k) => id === 'longho' ? bnLhBack(b, k.win) : id === 'baccarat' ? bnBacBack(b, k) : id === 'sicbo' ? sbBack(b, k.d)
+     : tong(Object.entries(b).map(([c, v]) => id === 'xocdia' ? XD[c][2](tong(k.d)) ? tron(v * XD[c][1]) : 0 : c[0] === 'n' ? +c.slice(1) === k.n ? tron(v * so36) : 0 : tron(v * bnRouMul(c, k.n))));
+   const heLive = (id, k) => { const m = id === 'longho' ? lh : bac; return m && 'x' + String(m[k]).replace('.', ','); };
+-  const luatLive = (id, s) => { if (nay[id] === undefined) return s; const h = x => 'x' + String(x).replace('.', ','), cua = { longho: () => `Rồng, Hổ nhận lại ${h(lh.d)}, Hòa ${h(lh.h)}.`, baccarat: () => `Con nhận lại ${h(bac.p)}, Cái ${h(bac.b)}, Hòa ${h(bac.t)}.`, roulette: () => `Số đơn nhận lại ${h(so36)}. Đỏ/Đen, Chẵn/Lẻ, 1-18/19-36 nhận lại ${h(BN_OUT.red[1])}. Tá và Cột nhận lại ${h(BN_OUT.d1[1])}.` }[id];
+-    return `${cua ? s.replace(/(Rồng, Hổ ăn|Con ăn|Số đơn ăn).*?(12:1|9:1|ăn 2:1)\./, cua) : s} Tỉ lệ trả về lý thuyết của trò này: khoảng ${vi(nay[id])}%. ${LE}`; };
++  const luatLive = (id, s) => { const phu = id === 'baccarat' ? ' ' + bnLuatPhu(nay[id] === undefined ? undefined : k => `nhận ${heLive(id, k)}`) : ''; if (nay[id] === undefined) return s + phu; const h = x => 'x' + String(x).replace('.', ','), cua = { longho: () => `Rồng, Hổ nhận lại ${h(lh.d)}, Hòa ${h(lh.h)}.`, baccarat: () => `Con nhận lại ${h(bac.p)}, Cái ${h(bac.b)}, Hòa ${h(bac.t)}.`, roulette: () => `Số đơn nhận lại ${h(so36)}. Đỏ/Đen, Chẵn/Lẻ, 1-18/19-36 nhận lại ${h(BN_OUT.red[1])}. Tá và Cột nhận lại ${h(BN_OUT.d1[1])}.` }[id];
++    return `${cua ? s.replace(/(Rồng, Hổ ăn|Con ăn|Số đơn ăn).*?(12:1|8:1|ăn 2:1)\./, cua) : s}${phu} Tỉ lệ trả về lý thuyết của trò này: khoảng ${vi(nay[id])}%. ${LE}`; };
+ 
+   return { anHu, ban, heLive, luatLive, TRO, KHONG, ap, hop, nay, hu, thu, kiem, bangThem, bang: () => Object.fromEntries(Object.keys(TRO).map(id => [id, TRO[id].cua()])) };
+ })();
+diff --git a/live.js b/live.js
+index 068526a..6c8e8a9 100644
+--- a/live.js
++++ b/live.js
+@@ -14,7 +14,7 @@ const NGAY = 864e5, GIU = 30 * NGAY;
+ 
+ // Dung lai dung cong thuc cua ban choi don: nap ca bo tro nhu sanh (maychoi.js), chi lay phan luat
+ const L = napTro();
+-const { bnShoe, bnLhWin, bnLhBack, bnBacPlay, bnBacBack, bnRouMul, BN_OUT, SB, sbBack, XD, tron } = L('({ bnShoe, bnLhWin, bnLhBack, bnBacPlay, bnBacBack, bnRouMul, BN_OUT, SB, sbBack, XD, tron })');
++const { bnShoe, bnLhWin, bnLhBack, bnBacPlay, bnBacBack, BN_BAC_CUA, bnRouMul, BN_OUT, SB, sbBack, XD, tron } = L('({ bnShoe, bnLhWin, bnLhBack, bnBacPlay, bnBacBack, BN_BAC_CUA, bnRouMul, BN_OUT, SB, sbBack, XD, tron })');
+ // Quan tri doi muc tra thi tinh bang chinh g/tile.js roi tra bang ve mac dinh ngay
+ const traTheo = (id, tile, b, kq) => { const i = JSON.stringify(id); return Number(L(`TILE.ap(${JSON.stringify({ [id]: tile })}, ${i}); { const x = TILE.ban(${i}, ${JSON.stringify(b)}, ${JSON.stringify(kq)}); TILE.ap({}, ${i}); x; }`)); };
+ const tong = o => Object.values(o).reduce((a, b) => a + b, 0);
+@@ -25,7 +25,7 @@ const xepLaiShoe = () => L('BN_SHOE').splice(0, SHOE_MOI.length, ...SHOE_MOI);
+ // cua: cac cua hop le; rut(r): r(n) la so deu trong [0, n); ma: ghi vao bang cau; tra: tong nhan lai (gom chip dat); dien: mili giay hoat canh
+ const LUAT = {
+   longho: { cua: ['d', 't', 'h'], rut: r => { const [d, t] = bnShoe(2, r); return { d, t, win: bnLhWin(d, t) }; }, ma: k => k.win, tra: (b, k) => bnLhBack(b, k.win), dien: () => 3800 },
+-  baccarat: { cua: ['p', 'b', 't'], rut: r => { const l = bnShoe(6, r); let i = 0; return bnBacPlay(() => l[i++]); }, ma: k => k.win, tra: (b, k) => bnBacBack(b, k.win), dien: k => 5400 + 1700 * (k.p.length + k.b.length - 4) },
++  baccarat: { cua: BN_BAC_CUA, rut: r => { const l = bnShoe(6, r); let i = 0; return bnBacPlay(() => l[i++]); }, ma: k => k.win, tra: (b, k) => bnBacBack(b, k), dien: k => 5400 + 1700 * (k.p.length + k.b.length - 4) },
+   roulette: { cua: [...Array.from({ length: 37 }, (_, i) => 'n' + i), ...Object.keys(BN_OUT)], rut: r => ({ n: r(37) }), ma: k => k.n, tra: (b, k) => Object.entries(b).reduce((s, [c, v]) => s + v * bnRouMul(c, k.n), 0), dien: () => 5200 },
+   sicbo: { cua: Object.keys(SB), rut: r => ({ d: [r(6) + 1, r(6) + 1, r(6) + 1] }), ma: k => tong(k.d), tra: (b, k) => sbBack(b, k.d), dien: () => 2800 },
+   xocdia: { cua: Object.keys(XD), rut: r => ({ d: [r(2), r(2), r(2), r(2)] }), ma: k => tong(k.d), tra: (b, k) => Object.entries(b).reduce((s, [c, v]) => s + (XD[c][2](tong(k.d)) ? tron(v * XD[c][1]) : 0), 0), dien: () => 2800 },
+diff --git a/soi.js b/soi.js
+index 9946ca3..5783d1e 100644
+--- a/soi.js
++++ b/soi.js
+@@ -85,7 +85,7 @@ const LUAT = {
+   denlong: [48050, TRAN], caoboi: [MAT * 10, TRAN], movang: [1975, TRAN], rongbien: [9300, TRAN], xuongkeo: [8400, TRAN], trungthu: [MAT, TRAN], vuontrai: [MAT, TRAN],
+   thantai: [500, TRAN], khongoc: [2500, TRAN], ruong: [100, TRAN], luoi: [150], longcung: [150], bangcuc: [150], mientay: [150], vucsau: [150], dieu: [1000, TRAN],
+   thabi: [29, TRAN, [.1, .3, .6, .7, .9, 1.1, 1.3, 1.4, 2, 2.8, 4, 5, 13, 29]], hainhip: [5.82, TRAN * 2], thuyen: [159, TRAN], khobau: [3138010, TRAN],
+-  roulette: [36], baccarat: [10], longho: [13], sicbo: [210], keno: [10000, TRAN],
++  roulette: [36], baccarat: [26], longho: [13], sicbo: [210], keno: [10000, TRAN],
+ };
+ // Xi Dach doi sang luat Viet: van moi mang luat = 2. Van chia truoc do khong co dau nay, choi not theo luat va bang cu
+ const XD_CU = [2.5, TRAN, [0, 1, 2, 2.5]];
+@@ -140,9 +140,20 @@ const RL_DO = new Set([1, 3, 5, 7, 9, 12, 14, 16, 18, 19, 21, 23, 25, 27, 30, 32
+   low: n => n && n < 19 ? 2 : 0, high: n => n > 18 ? 2 : 0, even: n => n && n % 2 === 0 ? 2 : 0, odd: n => n % 2 ? 2 : 0, red: n => RL_DO.has(n) ? 2 : 0, black: n => n && !RL_DO.has(n) ? 2 : 0,
+   d1: n => n && n < 13 ? 3 : 0, d2: n => n > 12 && n < 25 ? 3 : 0, d3: n => n > 24 ? 3 : 0, c1: n => n % 3 === 1 ? 3 : 0, c2: n => n % 3 === 2 ? 3 : 0, c3: n => n && n % 3 === 0 ? 3 : 0,
+ };
++// Cua phu Baccarat: tong nhan lai tren 100 chip theo la hai ben (0 la thua), viet rieng voi g/ban.js de doi chieu
++const doi = h => h[0][0] === h[1][0], hao = h => doi(h) && h[0][1] === h[1][1], soLa = ([p, b]) => p.length + b.length;
++const BC_PHU = { pp: ([p]) => doi(p) ? 1200 : 0, bp: ([, b]) => doi(b) ? 1200 : 0, ep: ([p, b]) => doi(p) || doi(b) ? 600 : 0, pf: ([p, b]) => hao(p) || hao(b) ? 2600 : 0, tai: l => soLa(l) > 4 ? 154 : 0, xiu: l => soLa(l) === 4 ? 250 : 0 };
+ const BAN = {
+   longho: { cua: k => ['d', 't', 'h'].includes(k), tra: ({ d = 0, t = 0, h = 0 }, k) => ({ d: d * 2, t: t * 2, h: h * 13 + Math.floor(d / 2) + Math.floor(t / 2) })[k] },
+-  baccarat: { cua: k => ['p', 'b', 't'].includes(k), tra: ({ p = 0, b = 0, t = 0 }, k) => ({ p: p * 2, b: b + Math.floor(b * 19 / 20), t: t * 10 + p + b })[k] },
++  // la: la hai ben cua van gan nhat ([Con, Cai]), chi can khi co dat cua phu; phai ra dung ket qua ghi o bang cau
++  baccarat: { cua: k => ['p', 'b', 't'].includes(k) || Object.hasOwn(BC_PHU, k), tra({ p = 0, b = 0, t = 0, ...phu }, k, la) {
++    const chinh = { p: p * 2, b: b + Math.floor(b * 19 / 20), t: t * 9 + p + b }[k];
++    if (chinh === undefined || !Object.keys(phu).length) return chinh;
++    if (!Array.isArray(la) || la.length !== 2 || !la.every(h => Array.isArray(h) && (h.length === 2 || h.length === 3) && h.every(Array.isArray))) return undefined;
++    const diem = h => h.reduce((s, [r]) => s + (r === 14 ? 1 : r >= 10 ? 0 : r), 0) % 10, [x, y] = la.map(diem);
++    if (k !== (x > y ? 'p' : y > x ? 'b' : 't')) return undefined;
++    return chinh + tong(Object.entries(phu).map(([c, v]) => Math.floor(v * BC_PHU[c](la) / 100)));
++  } },
+   roulette: { cua: k => Object.hasOwn(RL, k) || /^n([0-9]|[12][0-9]|3[0-6])$/.test(k), tra: (o, n) => Number.isInteger(n) && n >= 0 && n <= 36 ? tong(Object.entries(o).map(([k, v]) => v * (Object.hasOwn(RL, k) ? RL[k](n) : k === 'n' + n ? 36 : 0))) : undefined },
+ };
+ // Van do luc truoc (a) va chinh van do luc sau (b): nhung gi luat khong cho doi. Tra ve cau mo ta, '' la on
+@@ -284,11 +295,11 @@ function soiVan(cu, moi, them, { bu, now, du, van, chinh, sanh, giaPhao, dev })
+     // Van vua chia khi bang goc dang chay thi phai mang bang goc: ghi ngay luc chia, vi luc xong se tinh theo bang nay
+     if (id === 'pokerdoi' && mo(b) && !chinh.has(id) && (moiNhat || !mo(cu.live[id])) && !bang(b.he, PD_HE)) ra.push(['van_do', `${id}: ván mới chia mang bảng trả khác bảng đang chạy`]);
+     // Baccarat khong co van do, chi giu cua dat cua van gan nhat (last). Chi xet khi lan luu nay co van moi: "van truoc" cu nam yen thi khong tinh
+-    if (id === 'baccarat' && sanh[id] && moiNhat && isObj(b.last)) { const la = ['p', 'b', 't'].filter(k => k in b.last && !ghepMuc(b.last[k], sanh[id])); if (la.length) ra.push(['dat_la', `${id}: đặt ${la.map(k => vi(+b.last[k] || 0)).join(', ')} không ghép được từ các mức của sảnh`]); }
++    if (id === 'baccarat' && sanh[id] && moiNhat && isObj(b.last)) { const la = Object.keys(b.last).filter(k => BAN.baccarat.cua(k) && !ghepMuc(b.last[k], sanh[id])); if (la.length) ra.push(['dat_la', `${id}: đặt ${la.map(k => vi(+b.last[k] || 0)).join(', ')} không ghép được từ các mức của sảnh`]); }
+     // Cao Thap: thua mat muc dat, dung thi lay so dang giu lam tron xuong. La mo khong luu lai het nen khong biet van nao dang ra phai thua
+     if (id === 'caothap' && b.done && moiNhat && !chinh.has(id) && moiNhat[1] !== -b.bet && !(b.n > 0 && moiNhat[1] === Math.floor(b.pot) - b.bet)) ra.push(['sai_ket_qua', `${id}: đang giữ ${vi(Math.floor(b.pot))}, đặt ${vi(b.bet)} nhưng lịch sử ghi ${vi(moiNhat[1])}`, moiNhat[1] + b.bet]);
+     if (BAN[id] && moiNhat && !chinh.has(id)) {
+-      const l = isObj(b.last) && Object.entries(b.last), hop = l && l.length && l.every(([k, v]) => BAN[id].cua(k) && nat(v)), kq = hop ? BAN[id].tra(b.last, Array.isArray(b.hist) ? b.hist.at(-1) : undefined) : undefined;
++      const l = isObj(b.last) && Object.entries(b.last), hop = l && l.length && l.every(([k, v]) => BAN[id].cua(k) && nat(v)), kq = hop ? BAN[id].tra(b.last, Array.isArray(b.hist) ? b.hist.at(-1) : undefined, b.la) : undefined;
+       if (kq === undefined) ra.push(['van_do', `${id}: cửa đặt hoặc kết quả của ván gần nhất không đọc được`]);
+       else { const net = kq - tong(l.map(x => x[1])); if (net !== moiNhat[1]) ra.push(['sai_ket_qua', `${id}: ván ra ${vi(net)} nhưng lịch sử ghi ${vi(moiNhat[1])}`, moiNhat[1] - net]); }
+     }
+@@ -318,4 +329,4 @@ function giu(cu, moi, { now = Date.now(), thay = now } = {}) {
+   if (moi.locked !== cu.locked) { ra.push({ ma: 'diem', nd: `Điểm khóa đổi từ ${vi(cu.locked)} thành ${vi(moi.locked)}: máy chủ giữ số cũ`, chip: 0 }); moi.locked = cu.locked; }
+   return ra;
+ }
+-module.exports = { soi, giu, LUAT, hopCuoc, lgSo };
++module.exports = { soi, giu, LUAT, hopCuoc, lgSo, BAN };
+diff --git a/test/baccarat-phu.test.js b/test/baccarat-phu.test.js
+new file mode 100644
+index 0000000..0ea3a08
+--- /dev/null
++++ b/test/baccarat-phu.test.js
+@@ -0,0 +1,76 @@
++// Cua phu Baccarat (he so theo anh mau chu du an chot 25/12): liet ke het to hop giay 8 bo bang CHINH ham cua game, tra thuong, lam tron, gui lech.
++const test = require('node:test'), assert = require('node:assert'), { load } = require('./load.js');
++const { BAN } = require('../soi.js');
++const g = load('g/ban.js');
++const j = code => JSON.parse(g.run(`JSON.stringify(${code})`));
++const PHU = ['pp', 'bp', 'pf', 'ep', 'tai', 'xiu'], HE = { p: 2, b: 1.95, t: 9, pp: 12, bp: 12, pf: 26, ep: 6, tai: 1.54, xiu: 2.5 };
++// Con so ghi trong luat va bang cong bo. Ngoai khoang 94-97% o dung cac cua nay: ngoai le trong PLAN.md
++const RTP = { pp: .8964, bp: .8964, pf: .8697, ep: .8629, tai: .9565, xiu: .9472 };
++
++test('cửa phụ: đếm hết bốn lá đầu của giày 416 lá, tỉ lệ trả đúng số ghi trong luật', () => {
++  // Doi chi phu thuoc la (bac, chat), Tai/Xiu chi phu thuoc diem: bon la dau quyet ca hai (van dung 4 la hay khong)
++  const sum = j(`(() => {
++    const left = new Array(52).fill(8), la = i => [2 + (i >> 2), i & 3], sum = { pp: 0, bp: 0, pf: 0, ep: 0, tai: 0, xiu: 0, n: 0 }, v = [];
++    const walk = (k, w) => {
++      if (k === 4) {
++        let i = 0; const r = bnBacPlay(() => i < 4 ? v[i++] : [10, 0]);
++        for (const c of ['pp', 'bp', 'pf', 'ep', 'tai', 'xiu']) if (bnBacTrung(c, r)) sum[c] += w;
++        return void (sum.n += w);
++      }
++      for (let c = 0; c < 52; c++) if (left[c]) { const n = left[c]--; v.push(la(c)); walk(k + 1, w * n); v.pop(); left[c]++; }
++    };
++    walk(0, 1);
++    return sum; })()`);
++  assert.equal(sum.n, 416 * 415 * 414 * 413);
++  assert.equal(sum.pp / sum.n, 31 / 415); assert.equal(sum.bp, sum.pp);
++  for (const k of PHU) {
++    const rtp = sum[k] / sum.n * HE[k];
++    assert.ok(Math.abs(rtp - RTP[k]) < 5e-5, `${k} ${rtp}`);
++    assert.equal(j(`BN_PHU.${k}[1]`), Math.round(HE[k] * 100), k);
++  }
++  // g/tile.js giu xac suat dang so: phai khop phep dem
++  const t = require('node:fs').readFileSync(require.resolve('../g/tile.js'), 'utf8');
++  for (const n of [sum.n - sum.xiu, sum.xiu]) assert.ok(n > 0);
++  assert.ok(t.includes(`${sum.ep} / ${sum.n}`) && t.includes(`${sum.pf} / ${sum.n}`) && t.includes(`${sum.xiu} / ${sum.n}`));
++});
++
++const van = (p, b) => { let i = 0; const l = [p[0], b[0], p[1], b[1], ...p.slice(2), ...b.slice(2)]; return j(`(l => { let i = 0; return bnBacPlay(() => l[i++]); })(${JSON.stringify(l)})`); };
++const trung = r => PHU.filter(k => g.run(`bnBacTrung('${k}', ${JSON.stringify(r)})`));
++
++test('cửa phụ: định nghĩa đôi, đôi hoàn hảo, một bên đôi, Tài, Xỉu', () => {
++  assert.deepEqual(trung(van([[9, 0], [9, 1]], [[8, 0], [13, 1]])), ['pp', 'ep', 'xiu']);
++  assert.deepEqual(trung(van([[13, 0], [12, 0]], [[9, 2], [9, 2]])), ['bp', 'pf', 'ep', 'xiu'], 'K và Q không phải đôi');
++  assert.deepEqual(trung(van([[9, 3], [9, 3]], [[9, 0], [9, 0]])), ['pp', 'bp', 'pf', 'ep', 'xiu']);
++  assert.deepEqual(trung(van([[2, 0], [3, 1], [4, 0]], [[10, 0], [7, 1]])), ['tai'], '5 lá');
++  assert.deepEqual(trung(van([[2, 0], [3, 1], [4, 0]], [[10, 0], [11, 1], [5, 2]])), ['tai'], '6 lá');
++});
++
++test('cửa phụ: trả đúng một lần, xét cả khi Hòa, làm tròn xuống nên đặt nhỏ hay chia nhỏ không lời hơn', () => {
++  const hoa = van([[9, 3], [9, 3]], [[9, 0], [9, 0]]); assert.equal(hoa.win, 't');
++  const tra = (b, r = hoa) => g.run(`bnBacBack(${JSON.stringify(b)}, ${JSON.stringify(r)})`);
++  assert.equal(tra({ pf: 10 }), 260, 'cả hai bên đôi hoàn hảo vẫn chỉ 25:1');
++  assert.equal(tra({ p: 10, b: 10, t: 10, pp: 10, bp: 10, pf: 10, ep: 10, tai: 10, xiu: 10 }), 10 + 10 + 90 + 120 + 120 + 260 + 60 + 25);
++  const nam = van([[2, 0], [3, 1], [4, 0]], [[10, 0], [7, 1]]);
++  assert.equal(tra({ tai: 11 }, nam), 16); assert.equal(tra({ xiu: 11 }, hoa), 27);
++  for (let v = 10; v <= 2000; v++) for (const [k, r] of [['tai', nam], ['xiu', hoa]]) {
++    const x = tra({ [k]: v }, r);
++    assert.ok(x <= v * HE[k] + 1e-9 && x > v * HE[k] - 1, `${k} ${v}`);
++    if (v >= 20) assert.ok(tra({ [k]: 10 }, r) + tra({ [k]: v - 10 }, r) <= x);
++  }
++  // Chi co ma ket qua ma dat cua phu: nem loi, khong tra mo
++  assert.throws(() => g.run(`bnBacBack({ pp: 10 }, 'p')`)); assert.throws(() => g.run(`bnBacBack({ tai: 10 }, 'p')`));
++});
++
++test('cửa phụ: soi.js tính lại độc lập khớp game, sửa lá hay kết quả thì không đọc được', () => {
++  const bets = { p: 10, b: 30, t: 10, pp: 11, bp: 13, pf: 17, ep: 19, tai: 23, xiu: 29 };
++  let s = 7; const r = n => (s = (s * 48271) % 2147483647) % n;
++  g.ctx.__r = r;
++  for (let i = 0; i < 3000; i++) {
++    const x = j('(() => { const c = bnShoe(6, __r); let i = 0; return bnBacPlay(() => c[i++]); })()');
++    assert.equal(BAN.baccarat.tra(bets, x.win, [x.p, x.b]), g.run(`bnBacBack(${JSON.stringify(bets)}, ${JSON.stringify(x)})`), JSON.stringify(x));
++  }
++  const la = [[[9, 0], [9, 1]], [[8, 0], [13, 1]]];
++  assert.equal(BAN.baccarat.tra({ pp: 10 }, 't', la), 120);
++  for (const hu of [undefined, null, [], [la[0]], [la[0], 'x'], [[[9, 0]], la[1]]]) assert.equal(BAN.baccarat.tra({ pp: 10 }, 't', hu), undefined);
++  assert.equal(BAN.baccarat.tra({ pp: 10 }, 'p', la), undefined, 'bảng cầu khác lá');
++});
+diff --git a/test/ban.test.js b/test/ban.test.js
+index 5db04c6..7d9b298 100644
+--- a/test/ban.test.js
++++ b/test/ban.test.js
+@@ -51,7 +51,7 @@ test('baccarat: mọi trường hợp rút lá thứ ba', () => {
+ });
+ 
+ test('baccarat: trả thưởng, Cái làm tròn xuống, hòa thì hoàn', () => {
+-  assert.deepEqual(j(`['p','b','t'].map(x => bnBacBack({ p: 10, b: 10, t: 10 }, x))`), [20, 19, 120]);
++  assert.deepEqual(j(`['p','b','t'].map(x => bnBacBack({ p: 10, b: 10, t: 10 }, x))`), [20, 19, 110]);
+   assert.deepEqual(j(`[10, 20, 50, 100, 500, 510].map(v => bnBacBack({ b: v }, 'b'))`), [19, 39, 97, 195, 975, 994]);
+ });
+ 
+@@ -74,7 +74,7 @@ test('baccarat: RTP mô phỏng 3 triệu ván gần số chuẩn', () => {
+     return sum.map(v => v / N / 100); })()`);
+   near(1 - r[0], .0124, .0022);
+   near(1 - r[1], .0106, .0022);
+-  near(1 - r[2], .0484, .006);
++  near(1 - r[2], .1436, .006); // Hoa 8:1 theo anh mau, ngoai le trong PLAN.md
+ });
+ 
+ test('baccarat: RTP chính xác khớp số ghi trong luật', () => {
+@@ -93,7 +93,7 @@ test('baccarat: RTP chính xác khớp số ghi trong luật', () => {
+   near(r.p + r.b + r.t, 1, 1e-9);
+   near(2 * r.p + r.t, .9876, 5e-5);
+   near(1.95 * r.b + r.t, .9894, 5e-5);
+-  near(10 * r.t, .9516, 5e-5);
++  near(9 * r.t, .8564, 5e-5);
+   near(1.9 * r.b + r.t, .9665, 5e-5);
+ });
+ 
+diff --git a/test/choi.test.js b/test/choi.test.js
+index 6b953e1..51bee01 100644
+--- a/test/choi.test.js
++++ b/test/choi.test.js
+@@ -1,5 +1,5 @@
+ const test = require('node:test'), assert = require('node:assert'), http = require('node:http'), fs = require('node:fs'), os = require('node:os'), path = require('node:path'), crypto = require('node:crypto');
+-const { create } = require('../server.js'), { taoDev } = require('../dev.js'), { LUAT, NHIEU, hopLuat, CA_TRO, theoCa } = require('../choi.js');
++const { create } = require('../server.js'), { taoDev } = require('../dev.js'), { LUAT, NHIEU, hopLuat, CA_TRO, theoCa } = require('../choi.js'), { load } = require('./load.js');
+ 
+ async function mo(t, tao = taoDev) {
+   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'omegavi-choi-')), app = tao({ dir, limits: { register: 1000 } });
+@@ -95,7 +95,7 @@ test('lo 1: ti le tra dem het ket qua dung nhu luat ban choi', () => {
+   const la = (r, c = 0) => [r, c], lh = (d, t) => ({ d: la(d), t: la(t, 1), win: d === t ? 'h' : (d % 14 === 0 ? 1 : d) > (t === 14 ? 1 : t) ? 'd' : 't' });
+   assert.equal(LUAT.longho.tra({ cua: { d: 100, t: 30, h: 10 } }, lh(13, 13)), 130 + 50 + 15);
+   assert.equal(LUAT.longho.tra({ cua: { d: 100, t: 30 } }, lh(13, 14)), 200);
+-  assert.equal(LUAT.baccarat.tra({ cua: { p: 100, b: 10, t: 10 } }, { win: 't' }), 100 + 10 + 100);
++  assert.equal(LUAT.baccarat.tra({ cua: { p: 100, b: 10, t: 10 } }, { win: 't' }), 100 + 10 + 90);
+   assert.equal(LUAT.baccarat.tra({ cua: { b: 10 } }, { win: 'b' }), 19);
+   assert.equal(LUAT.baccarat.tra({ cua: { p: 100, b: 100 } }, { win: 'p' }), 200);
+   assert.equal(LUAT.sicbo.tra({ cua: { tai: 100, s6: 10, any: 10 } }, [6, 6, 6]), 130 + 350);
+@@ -152,7 +152,7 @@ test('lo 1: van sap san cua DEV chay o may chu', async t => {
+   r = await thu('xocdia', 'suyt', { trang4: 20, do4: 10 }); assert.deepEqual(r.kq, [0, 0, 0, 1]);
+   r = await thu('xocdia', 'suyt', { do4: 10 }); assert.deepEqual(r.kq, [1, 1, 1, 0]);
+   r = await thu('longho', 'hoa', { h: 10 }); assert.equal(r.kq.win, 'h'); assert.equal(r.kq.d[0], 13); assert.equal(r.tra, 130);
+-  r = await thu('baccarat', 'hoa', { t: 10 }); assert.equal(r.kq.win, 't'); assert.equal(r.kq.ps, 9); assert.equal(r.tra, 100);
++  r = await thu('baccarat', 'hoa', { t: 10 }); assert.equal(r.kq.win, 't'); assert.equal(r.kq.ps, 9); assert.equal(r.tra, 90);
+   r = await thu('baccarat', 'suyt', { p: 10 }); assert.equal(r.kq.ps, 8); assert.equal(r.kq.bs, 9);
+   r = await thu('sicbo', 'boba', { b6: 10 }); assert.deepEqual(r.kq, [6, 6, 6]); assert.equal(r.tra, 2100);
+ });
+@@ -1152,3 +1152,19 @@ test('vi sat tran: la quan tri xep da dung cho van treo thi khong con lai cho va
+   datVi(app, a, MAX - 5); biChan(await choiBuoc(a, 'xidach', tiep(m.v, 'rut')), 'ngu linh'); assert.deepEqual(await con(), [], 'la da nam trong van treo');
+   datVi(app, a, 1000); const r = await choiBuoc(a, 'xidach', tiep(m.v, 'dung')); assert.equal(r.st, 200); assert.equal(r.kb, 'epbai'); assert.ok(r.tra > 100); assert.deepEqual(await con(), []);
+ });
++
++test('baccarat cua phu: may chu nhan dat, tra theo la bai, muc quan tri dat van ap, gui lap khong tra hai lan, cuoc gia bi tu choi', async t => {
++  const { app, nguoi } = await mo(t), a = await nguoi('phu_1', 100000), g = load('g/ban.js');
++  const cua = { pp: 10, bp: 20, pf: 30, ep: 40, tai: 50, xiu: 60, t: 10 }, ma = crypto.randomUUID();
++  const l = await Promise.all([1, 2, 3].map(() => a.dat({ ma, tro: 'baccarat', cuoc: { cua } })));
++  assert.ok(l.every(r => r.status === 200), JSON.stringify(l[0].json)); assert.equal(l.filter(r => !r.json.lap).length, 1);
++  const r = l.find(x => !x.json.lap).json;
++  assert.equal(r.dat, 220); assert.equal(r.tra, g.run(`bnBacBack(${JSON.stringify(cua)}, ${JSON.stringify(r.kq)})`));
++  assert.equal(a.w().chip, 100000 - 220 + r.tra); a.ver = r.ver;
++  for (const sai of [{ pair: 10 }, { pp: 9 }, { tai: 10.5 }, { pf: -10 }, { ep: '10' }, { pf2: 10 }]) assert.equal((await a.dat({ tro: 'baccarat', cuoc: { cua: sai } })).status, 400, JSON.stringify(sai));
++  assert.equal(a.w().chip, 100000 - 220 + r.tra);
++  const kq = { win: 'p', p: [[9, 0], [9, 0]], b: [[2, 0], [3, 0]] };
++  assert.equal(LUAT.baccarat.tra({ cua: { pf: 100 } }, kq), 2600);
++  const moi = LUAT.baccarat.tra({ cua: { pf: 100 } }, kq, 90); assert.ok(moi > 2600 && moi < 2700, `${moi}`); // muc quan tri 90% / 3,345% = x26,91
++  assert.equal(LUAT.baccarat.tra({ cua: { pf: 100 } }, kq), 2600);
++});
+diff --git a/test/dev.test.js b/test/dev.test.js
+index 00c697c..fb892c5 100644
+--- a/test/dev.test.js
++++ b/test/dev.test.js
+@@ -206,7 +206,7 @@ const CHOI = {
+   // 3 bay: he so 0.96 * C(25,3) = 0.96 * 2300 khi mo het 22 o
+   khobau: { hangdau: [g => { g.bam('kbGo'); for (let i = 24; i > 2; i--) g.cham('kb:' + i); }, 100, 220800, /22 viên ngọc/], giua: [g => { g.bam('kbGo'); g.cham('kb:12'); }, 100, 0, /Trúng bẫy/] },
+   roulette: { so0: [g => { dat('bn', 'n0', 'red', 'even')(g); g.bam('bnGo'); }, 300, 3600, /Ra 0 xanh/], trungso: [g => { dat('bn', 'n8', 'n23', 'n23', 'red', 'red', 'red')(g); g.bam('bnGo'); }, 600, 7200 + 600, /Ra 23 đỏ/] },
+-  baccarat: { hoa: [g => { dat('bn', 't', 'p')(g); g.bam('bnGo'); }, 200, 1100, /Con 9, Cái 9: Hòa/], laba: [g => { dat('bn', 'b', 'p')(g); g.bam('bnGo'); }, 200, 195, /Con 7, Cái 8: Cái thắng/], hoalaba: [g => { dat('bn', 't')(g); g.bam('bnGo'); }, 100, 1000, /Con 9, Cái 9: Hòa/] },
++  baccarat: { hoa: [g => { dat('bn', 't', 'p')(g); g.bam('bnGo'); }, 200, 1000, /Con 9, Cái 9: Hòa/], laba: [g => { dat('bn', 'b', 'p')(g); g.bam('bnGo'); }, 200, 195, /Con 7, Cái 8: Cái thắng/], hoalaba: [g => { dat('bn', 't')(g); g.bam('bnGo'); }, 100, 900, /Con 9, Cái 9: Hòa/] },
+   longho: { hoa: [g => { dat('bn', 'h', 'd')(g); g.bam('bnGo'); }, 200, 1350, /Rồng K, Hổ K: Hòa/], rong: [g => { dat('bn', 'd')(g); g.bam('bnGo'); }, 100, 200, /Rồng K, Hổ A: Rồng thắng/] },
+   sicbo: { boba: [g => { dat('sb', 'tai', 'chan', 'any')(g); g.bam('sbshake'); }, 300, 3500, /bộ ba 6/], tong4: [g => { g.cham('tabsb:tong'); g.cham('sb:t4'); g.bam('sbshake'); }, 100, 7000, /4 điểm/] },
+   keno: { trunghet: [g => { dat('kn', 3, 17, 40, 8, 22)(g); g.bam('knspin'); }, 100, 35000, /Trúng 5\/5 số/], truothet: [g => { dat('kn', 3, 17, 40)(g); g.bam('knspin'); }, 100, 0, /Trúng 0\/3 số/] },
+diff --git a/test/live.test.js b/test/live.test.js
+index 1730a57..815909a 100644
+--- a/test/live.test.js
++++ b/test/live.test.js
+@@ -51,7 +51,7 @@ test('luat va ti le dung bang ban choi don, dat theo boi cua 10 thi tra luon la
+   const g = load('g/ban.js', 'g/so.js'), J = c => JSON.parse(g.run(`JSON.stringify(${c})`)), r = n => crypto.randomInt(n);
+   for (const [id, l] of Object.entries(LUAT)) for (let i = 0; i < 400; i++) {
+     const k = l.rut(r), b = Object.fromEntries([...l.cua].filter(() => r(3) === 0).map(c => [c, 10 * (1 + r(50))])), s = JSON.stringify(b);
+-    const don = { longho: () => `bnLhBack(${s}, '${k.win}')`, baccarat: () => `bnBacBack(${s}, '${k.win}')`, roulette: () => `Object.entries(${s}).reduce((t, [c, v]) => t + v * bnRouMul(c, ${k.n}), 0)`, sicbo: () => `sbBack(${s}, ${JSON.stringify(k.d)})`, xocdia: () => `Object.entries(${s}).reduce((t, [c, v]) => t + (XD[c][2](${k.d.reduce((a, x) => a + x, 0)}) ? Math.round(v * XD[c][1]) : 0), 0)` }[id]();
++    const don = { longho: () => `bnLhBack(${s}, '${k.win}')`, baccarat: () => `bnBacBack(${s}, ${JSON.stringify(k)})`, roulette: () => `Object.entries(${s}).reduce((t, [c, v]) => t + v * bnRouMul(c, ${k.n}), 0)`, sicbo: () => `sbBack(${s}, ${JSON.stringify(k.d)})`, xocdia: () => `Object.entries(${s}).reduce((t, [c, v]) => t + (XD[c][2](${k.d.reduce((a, x) => a + x, 0)}) ? Math.round(v * XD[c][1]) : 0), 0)` }[id]();
+     const tra = l.tra(b, k); assert.equal(tra, J(don), `${id} ${s} ${JSON.stringify(k)}`); assert.ok(Number.isSafeInteger(tra) && tra >= 0);
+     if (id === 'longho') assert.equal(k.win, J(`bnLhWin(${JSON.stringify(k.d)}, ${JSON.stringify(k.t)})`));
+   }
+@@ -192,3 +192,14 @@ test('sanh: o ban ve day ket qua may chu gui, van moi nhat ben phai, co cau nhac
+   const day = id => [...new RegExp(`data-lvk="${id}"[^>]*>(.*?)</span>`).exec(html)[1].matchAll(/<i[^>]*>(.*?)<\/i>/g)].map(x => x[1]);
+   assert.deepEqual(day('longho'), ['H', '=', 'R']); assert.deepEqual(day('roulette'), ['7', '0']); assert.deepEqual(day('sicbo'), []);
+ });
++
++test('baccarat cua phu: ban Live nhan dat, tra theo la bai cua van, dung mot lan', async t => {
++  // rnd tra 0: xao mot phan giu nguyen thu tu giay, ket qua tinh duoc tu chinh goi mo van
++  const { nguoi, chipO } = await mo(t, { nhip: { dat: 500 } }), a = await nguoi('Phu_A', 2000, 2000), tab = await a.nghe('baccarat'), { van } = await vanMoi(tab);
++  const cua = { pp: 10, bp: 10, pf: 10, ep: 10, tai: 10, xiu: 10, t: 10 };
++  for (const sai of [{ pair: 10 }, { pp: 9 }, { tai: 10.5 }, { pf: -10 }]) assert.equal((await a.dat('baccarat', van, sai)).status, 400);
++  const d = await a.dat('baccarat', van, cua); assert.equal(d.status, 200, d.error); assert.equal(d.dat, 70);
++  const m = await tab.cho('mo', x => x.van === van), g = load('g/ban.js'), tra = g.run(`bnBacBack(${JSON.stringify(cua)}, ${JSON.stringify(m.kq)})`);
++  assert.deepEqual(m.ra.map(x => x.slice(1, 3)), [[70, tra]]);
++  assert.equal(chipO(a.uid), 2000 - 70 + tra);
++});
+diff --git a/test/minhbach.test.js b/test/minhbach.test.js
+index 05a1340..01174e2 100644
+--- a/test/minhbach.test.js
++++ b/test/minhbach.test.js
+@@ -59,7 +59,7 @@ test('chỉ tính ván thật của người thật; đủ ván mới hiện s
+   assert.doesNotMatch(chu, /bimat|"(pid|dat|ai|khoa)"/); assert.ok(!/:1234\b/.test(chu), 'số ván phải làm tròn');
+   // Tro khong chinh duoc noi dung nhu vay, dung bang KHONG_CHINH cua quan tri
+   assert.deepEqual(j.tro.filter(g => !g.chinh).map(g => g.id).sort(), [...require('../quantri.js').KHONG_CHINH].sort()); assert.ok(j.tro.filter(g => !g.chinh).every(g => !g.muc && !g.cua));
+-  assert.deepEqual(x.taixiu.muc, [97.22, 97.22]); assert.deepEqual(x.baccarat.muc, [95.16, 98.94]);
++  assert.deepEqual(x.taixiu.muc, [97.22, 97.22]); assert.deepEqual(x.baccarat.muc, [85.64, 98.94]); // cua Hoa va cua phu theo anh mau, ngoai le trong PLAN.md
+ });
+ 
+ test('không lộ kết quả của một người: ván cược lớn át cả mẫu, hoặc một người chiếm quá nửa số ván hay tiền cược', async t => {
+diff --git a/vi.js b/vi.js
+index fb9814a..617593a 100644
+--- a/vi.js
++++ b/vi.js
+@@ -16,7 +16,7 @@ const BC_CON = ['bau', 'cua', 'tom', 'ca', 'ga', 'nai']; // nhu BC o games.js (t
+ const lichSu = hop => (cu, v) => v.done === true && Object.keys(v).length === 2 && Array.isArray(v.ls) && v.ls.length <= 20 && v.ls.every(hop) && !dangGiu({ x: cu }) ? { done: true, ls: v.ls } : cu;
+ // Phan chi de ve nam trong w.live: bang cau va cua cu cua ban cuoc, the cao da lat, la danh dau giu
+ const VE = {
+-  ...Object.fromEntries(['roulette', 'baccarat', 'longho'].map(tro => [tro, (cu, v) => v.done === true && !dangGiu({ x: cu }) && JSON.stringify(v).length < 3000 ? { done: true, hist: Array.isArray(v.hist) ? v.hist : [], last: isObj(v.last) ? v.last : null } : cu])),
++  ...Object.fromEntries(['roulette', 'baccarat', 'longho'].map(tro => [tro, (cu, v) => v.done === true && !dangGiu({ x: cu }) && JSON.stringify(v).length < 3000 ? { done: true, hist: Array.isArray(v.hist) ? v.hist : [], last: isObj(v.last) ? v.last : null, ...(tro === 'baccarat' && Array.isArray(v.la) && { la: v.la }) } : cu])),
+   baucua: lichSu(x => Array.isArray(x) && x.length === 3 && x.every(k => BC_CON.includes(k))), // ba con cua mot van
+   xocdia: lichSu(n => Number.isInteger(n) && n >= 0 && n <= 4), // so quan do cua mot van
+   caothe: (cu, v) => cu && v.mo === true ? { ...cu, mo: true } : cu,

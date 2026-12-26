@@ -3,7 +3,7 @@
 // Ca van quyet bang rnd truoc, settle mot lan roi moi dien. Math.random chi dung cho hinh.
 
 // ===================== Toan =====================
-// w: trong so moi o (doc lap); Ong vang (ong) chi co o cot 2, 3, 4. p: tra cho 3 / 4 / 5 trai tren mot duong, theo phan muoi muc dat.
+// w: trong so moi o (doc lap); Hu mat vang (ong) chi co o cot 2, 3, 4. p: tra cho 3 / 4 / 5 trai tren mot duong, theo phan muoi muc dat.
 // Tong tra ly thuyet 95,13% (mo phong 15 ti van, sai so chuan 0,003%): test/vuontrai.test.js
 const VT = {
   cols: 5, rows: 4,
@@ -17,7 +17,7 @@ const VT = {
     const bag = wild => Object.entries(this.w).flatMap(([k, n]) => k === 'ong' && !wild ? [] : Array(n).fill(k));
     return this.tui ||= Array.from({ length: this.cols }, (_, c) => bag(c > 0 && c < this.cols - 1));
   },
-  // Trai cua mot duong: so o dau lien nhau giong o cot 1 (Ong vang thay duoc); duoi 3 thi khong trung
+  // Trai cua mot duong: so o dau lien nhau giong o cot 1 (Hu mat vang thay duoc); duoi 3 thi khong trung
   line(cells) {
     let n = 1;
     while (n < cells.length && (cells[n] === cells[0] || cells[n] === 'ong')) n++;
@@ -64,12 +64,12 @@ const VT_SYM = {
   thanh: ['Thanh long', '#0d2c46', vtHinh('thanh')],
   xoai: ['Xoài chín', '#241642', vtHinh('xoai')],
   dua: ['Dưa hấu', '#3c0a16', vtHinh('dua')],
-  ong: ['Ong vàng', '#4a3204', vtHinh('ong')],
+  ong: ['Hũ mật vàng', '#4a3204', vtHinh('ong')],
 };
 const vtIcon = k => `<svg class="vt-i" viewBox="0 0 100 100" role="img" aria-label="${VT_SYM[k][0]}"><rect x="1" y="1" width="98" height="98" rx="18" fill="${VT_SYM[k][1]}"/>${VT_SYM[k][2]}</svg>`;
 
 // ===================== Dien =====================
-let vtTok = 0, vtBusy = false, vtFast = false, vtAuto = 0, vtSkip = false, vtLast = null, vtCountT;
+let vtTok = 0, vtBusy = false, vtFast = false, vtAuto = 0, vtDau = 0, vtSkip = false, vtLast = null, vtCountT;
 const vtCho = new Set(); // cac lan cho dang treo: cham vao vuon thi xong ngay
 let vtTimers = [];
 const vtMs = ms => vtSkip ? 0 : ms * (vtFast ? .4 : 1);
@@ -117,7 +117,7 @@ function vtPaytable() {
   return `<p class="rule">Chip nhận cho một dây ở mức đặt ${stake}, với 3 · 4 · 5 trái liền nhau, chưa nhân hệ số.</p>
     <div class="vt-pays"><div class="vt-head"><span></span><span></span><span>3</span><span>4</span><span>5</span></div>${Object.keys(VT.p).reverse().map(row).join('')}
       <div>${vtIcon('ong')}<em>${VT_SYM.ong[0]}</em><span>thay mọi trái</span></div></div>
-    <p class="rule">10 dây cố định, tính từ cột ngoài cùng bên trái. Mỗi dây trả một lần, các dây cộng dồn. Ong vàng chỉ ra ở cột 2, 3, 4.</p>
+    <p class="rule">10 dây cố định, tính từ cột ngoài cùng bên trái. Mỗi dây trả một lần, các dây cộng dồn. Hũ mật vàng chỉ ra ở cột 2, 3, 4.</p>
     <div class="vt-mini">${VT.lines.map((l, i) => `<span>${mini(l)}${i + 1}</span>`).join('')}</div>
     <p class="rule">Trái trúng nổ, trái phía trên rơi xuống và trái mới lấp chỗ trống. Hết dây trúng thì xong ván.</p>
     <p class="rule">Hệ số theo từng lần nổ liên tiếp: x${VT.mul.join(', x')}, sau đó giữ x${VT.mul.at(-1)}.</p>
@@ -125,13 +125,11 @@ function vtPaytable() {
     <p class="rule">Tổng trả về lý thuyết khoảng ${L === undefined ? '95,1' : String(L).replace('.', ',')}%. Mỗi ô bốc ngẫu nhiên độc lập.</p>`;
 }
 
-function vtControls() {
-  vtEls('#body [data-stake]').forEach(b => { b.disabled = vtBusy || vtAuto > 0; b.setAttribute('aria-pressed', +b.dataset.stake === stake); });
-  $('act').disabled = vtBusy || vtAuto > 0;
-  $('vtFast').setAttribute('aria-pressed', vtFast);
-  $('vtAuto').textContent = vtAuto ? `Dừng (${vtAuto})` : 'Tự quay 10';
-  $('vtAuto').setAttribute('aria-pressed', vtAuto > 0);
-}
+const vtMay = {
+  p: 'vt', get tok() { return vtTok; }, get ban() { return vtBusy; }, get nhanh() { return vtFast; }, set nhanh(x) { vtFast = x; }, get auto() { return vtAuto; }, set auto(x) { vtAuto = x; }, get dau() { return vtDau; }, set dau(x) { vtDau = x; },
+  ve: () => vtControls(), bao: t => vtMsg(t), cho: ms => vtWait(ms), quay: () => vtSpin(),
+};
+function vtControls() { tqNutVe(vtMay); }
 
 function vtStop() {
   vtTok++; vtBusy = false; vtAuto = 0; vtSkip = false; vtCho.clear(); hdDon();
@@ -150,20 +148,14 @@ PLAY.vuontrai = () => {
       <div class="vt-frame"><div class="vt-grid">${Array.from({ length: VT.cols }, (_, c) => `<div class="vt-col">${Array.from({ length: VT.rows }, (_, r) => `<div class="vt-c" id="vt-${c}-${r}"></div>`).join('')}</div>`).join('')}</div>
       <svg class="vt-lines" id="vtLines" viewBox="0 0 500 400" preserveAspectRatio="none" aria-hidden="true"></svg></div></div>
     <p class="msg" id="vtMsg" role="status">Đủ 3 trái trên một dây là nổ</p>${chipsRow()}
-    <div class="vt-btns"><button class="go alt" id="vtFast">Quay nhanh</button><button class="go vt-spin" id="act">Quay</button><button class="go alt" id="vtAuto">Tự quay 10</button></div>
+    ${tqNut('vt')}
     <details class="vt-help"><summary>Bảng trả thưởng và luật</summary><div id="vtPay"></div></details>`;
   vtPaint(vtLast);
   $('vtPay').innerHTML = vtPaytable();
-  onStake(() => { vtControls(); $('vtPay').innerHTML = vtPaytable(); });
-  $('act').onclick = () => { if (!vtBusy) vtSpin(); };
+  onStake(() => { tqDong($('vtTq')); vtControls(); $('vtPay').innerHTML = vtPaytable(); }); // bang Tu quay ghi muc lo theo muc dat cu nen phai dong
+  tqNutGan(vtMay, false);
   // Cham vao vuon khi dang dien: hien ket qua ngay
   $('vtBoard').onclick = () => { if (!vtBusy || vtSkip) return; vtSkip = true; hdDon(); [...vtCho].forEach(f => f()); };
-  $('vtFast').onclick = () => { vtFast = !vtFast; vtControls(); };
-  $('vtAuto').onclick = () => {
-    if (vtAuto) { vtAuto = 0; return vtControls(); }
-    vtAuto = 10;
-    if (vtBusy) vtControls(); else vtSpin();
-  };
   vtControls();
   onLeave = vtStop;
 };
@@ -178,13 +170,13 @@ async function vtSpin() {
   return vtDien(res, bet, tok);
 }
 
-// Dien mot van da chot: dung chung voi van do may chu rut (dev/choi.js)
+// Dien mot van da chot: dung chung voi van do may chu rut (g/choi.js)
 async function vtDien(res, bet, tok) {
   const net = res.total - bet, no = res.steps.length - 1;
   vtSkip = false;
   vtTimers = [];
   vtLast = res.steps.at(-1).grid;
-  vtBusy = true;
+  vtBusy = true; tqDong($('vtTq'));
   if (vtAuto) vtAuto--;
   $('vtChip').textContent = fmt(w.chip - res.total);
   clearInterval(vtCountT); $('vtWin').textContent = '0'; $('vtWin').dataset.so = 0;
@@ -203,13 +195,7 @@ async function vtDien(res, bet, tok) {
   celebrate(net, bet);
   if (net > 0) { hdNay('#vtWin', 1.5); hdChip('#vtBoard', '#vtChip', { n: 8 }); }
   vtBusy = false;
-  if (vtAuto && w.chip < stake) { vtAuto = 0; vtMsg(need); }
-  vtControls();
-  if (vtAuto) {
-    await vtWait(still() ? 900 : net > 0 ? 1500 : 650);
-    await tqCho(() => tok === vtTok && vtAuto && !vtBusy, vtWait, vtMsg);
-    if (tok === vtTok && vtAuto && !vtBusy) vtSpin();
-  }
+  return tqTiep(vtMay, { bet, net, bonus: false, tok });
 }
 
 async function vtShow(res, tok) {

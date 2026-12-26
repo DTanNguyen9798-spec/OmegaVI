@@ -1,35 +1,44 @@
 // Quan tri ho tro. Moi quyen o may chu (hotro.js)
-let loc = { tt: 'mo' }, mo = 0, tab = 'hop';
+let loc = { tt: 'mo' }, mo = 0, tab = 'hop', quyen; // quyen: cac duong vai nay goi duoc, Chu thi khong co (goi duoc het)
+const lamDuoc = d => !quyen || quyen.includes(d); // chi de an nut, quyen that kiem o may chu (phongthu.js)
 const api2 = (p, b) => api('admin/ht' + p, b);
-async function lam(fn, xong) { try { await fn(); await tai(); bao(xong); } catch (e) { bao(e.message, true); } }
+// Khoa nut trong luc gui: bam hai lan khong gui khach hai tin giong nhau. Loi thi giu nguyen chu dang go
+async function lam(fn, xong) {
+  const nut = [...document.querySelectorAll('button:not(:disabled)')]; nut.forEach(b => { b.disabled = true; });
+  try { await fn(); await tai(); bao(xong); } catch (e) { bao(e.message, true); }
+  nut.forEach(b => { b.disabled = false; });
+}
 const chon = (ten, o, v, trong) => `<select name="${ten}">${trong === undefined ? '' : `<option value="">${trong}</option>`}${o.map(([k, t]) => `<option value="${esc(k)}" ${k === v ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select>`;
 const so = v => v === null ? 'chưa đủ số liệu' : v.toLocaleString('vi-VN', { maximumFractionDigits: 1 });
 const pt = v => v === null ? 'chưa đủ số liệu' : so(v) + '%';
 async function hop() {
   const d = await api2('?' + new URLSearchParams(loc)), mau = (await api2('/mau')).ds;
-  const loai = Object.entries(d.loai).map(([k, v]) => [k, v[0]]), muc = Object.entries(d.muc), tt = Object.entries(d.tt), nguoi = (d.admin.length ? d.admin : [d.toi]).map(a => [a, a]), suaMau = d.suaMau; // Ho tro khong sua mau, khong nap phieu mau
+  const loai = Object.entries(d.loai).map(([k, v]) => [k, v[0]]), muc = Object.entries(d.muc), tt = Object.entries(d.tt), nguoi = (d.admin.length ? d.admin : [d.toi]).map(a => [a, a]), suaMau = d.suaMau, suaPhieu = lamDuoc('POST ht/sua'), traLoi = lamDuoc('POST ht/traloi'); // Ho tro khong sua mau, khong nap phieu mau
   let ct = '';
   if (mo) {
     const x = await api2('/phieu?id=' + mo), p = x.phieu;
     ct = `<div class="card"><p><b>#${p.id} ${esc(p.tieude)}</b>${p.tre ? ' <span class="loi">QUÁ HẠN</span>' : ''}</p>
       <p class="mo">${x.khach ? `${esc(x.khach.name)} (#${x.khach.id})${x.khach.locked ? ', đang bị khóa' : ''}` : p.mau ? 'Khách mẫu' : 'Tài khoản đã xóa'} · tạo ${gio(p.luc)} · hạn trả lời ${gio(p.han1)}${p.tra1 ? ' (đã trả ' + gio(p.tra1) + ')' : ''} · hạn xử lý ${gio(p.hanx)}${p.sao ? ` · khách chấm ${p.sao} sao` : ''}</p>
-      <form id="sua" class="hang">${chon('tt', tt, p.tt)}${chon('muc', muc, p.muc)}${chon('loai', loai, p.loai)}${chon('nguoi', !p.nguoi || nguoi.some(([a]) => a === p.nguoi) ? nguoi : [...nguoi, [p.nguoi, p.nguoi]], p.nguoi, '(chưa giao)')}<button>Lưu</button><button type="button" id="nhan">Tôi nhận</button></form>
+      ${p.van ? `<p>Mã ván: <b>${esc(p.van)}</b></p>` : ''}
+      ${suaPhieu ? `<form id="sua" class="hang">${chon('tt', tt, p.tt)}${chon('muc', muc, p.muc)}${chon('loai', loai, p.loai)}${chon('nguoi', !p.nguoi || nguoi.some(([a]) => a === p.nguoi) ? nguoi : [...nguoi, [p.nguoi, p.nguoi]], p.nguoi, '(chưa giao)')}<button>Lưu</button><button type="button" id="nhan">Tôi nhận</button></form>` : ''}
       ${x.tin.map(m => `<div class="tin ${m.vai === 'khach' ? '' : m.vai}"><p class="mo">${m.vai === 'noibo' ? 'Ghi chú nội bộ · ' : ''}${esc(m.ai)} · ${gio(m.at)}</p>${esc(m.nd)}</div>`).join('')}
-      <form id="tl"><label>Mẫu trả lời ${chon('mau', mau.map(m => [String(m.id), m.ten]), '', '(chọn mẫu)')}</label><textarea name="noidung" required minlength="2" maxlength="2000"></textarea>
-        <div class="hang"><label>Sau khi trả lời ${chon('sau', tt.filter(([k]) => k !== 'moi'), 'cho')}</label><button class="main" name="gui" value="khach">Gửi cho khách</button><button name="gui" value="noibo">Lưu ghi chú nội bộ</button></div></form>
+      ${traLoi ? `<form id="tl"><label>Mẫu trả lời ${chon('mau', mau.map(m => [String(m.id), m.ten]), '', '(chọn mẫu)')}</label><textarea name="noidung" required minlength="2" maxlength="2000"></textarea>
+        <div class="hang"><label>Sau khi trả lời ${chon('sau', tt.filter(([k]) => k !== 'moi'), 'cho')}</label><button class="main" name="gui" value="khach">Gửi cho khách</button><button name="gui" value="noibo">Lưu ghi chú nội bộ</button></div></form>` : ''}
       <details><summary>Nhật ký phiếu</summary>${bang(['Lúc', 'Ai', 'Việc'], x.log.map(l => [gio(l.at), esc(l.ai), esc(l.viec)]), '')}</details></div>`;
   }
   $('noi').innerHTML = `<div class="card so"><div><span>Đang mở</span><b>${fmt(d.dem.mo)}</b></div><div><span>Quá hạn</span><b>${fmt(d.dem.tre)}</b></div><div><span>Chưa ai nhận</span><b>${fmt(d.dem.chuaNhan)}</b></div></div>
-    <form id="loc" class="hang">${chon('tt', [['mo', 'Đang mở'], ...tt], loc.tt, 'Mọi trạng thái')}${chon('muc', muc, loc.muc, 'Mọi mức')}${chon('loai', loai, loc.loai, 'Mọi loại')}${chon('nguoi', nguoi, loc.nguoi, 'Mọi người nhận')}<label><input type="checkbox" name="tre" value="1" ${loc.tre ? 'checked' : ''}> Quá hạn</label><input name="q" placeholder="Tìm tên, tiêu đề, số" value="${esc(loc.q ?? '')}"><button>Lọc</button>${suaMau ? '<button type="button" id="mauPhieu">Nạp 20 phiếu mẫu</button>' : ''}</form>
+    <form id="loc" class="hang">${chon('tt', [['mo', 'Đang mở'], ...tt], loc.tt, 'Mọi trạng thái')}${chon('muc', muc, loc.muc, 'Mọi mức')}${chon('loai', loai, loc.loai, 'Mọi loại')}${chon('nguoi', nguoi, loc.nguoi, 'Mọi người nhận')}<label><input type="checkbox" name="tre" value="1" ${loc.tre ? 'checked' : ''}> Quá hạn</label><input name="q" placeholder="Tìm tên, tiêu đề, số, mã ván" value="${esc(loc.q ?? '')}"><button>Lọc</button>${suaMau ? '<button type="button" id="mauPhieu">Nạp 20 phiếu mẫu</button>' : ''}</form>
     ${ct}
-    ${bang(['Số', 'Khách', 'Loại', 'Tiêu đề', 'Mức', 'Trạng thái', 'Người nhận', 'Hạn xử lý', ''], d.ds.map(p => [`#${p.id}`, `${esc(p.ten)}${p.vip ? ` <span class="huy">VIP ${esc(p.vip)}</span>` : ''}`, esc(d.loai[p.loai][0]), esc(p.tieude), esc(d.muc[p.muc]), esc(d.tt[p.tt]), esc(p.nguoi || '-'), `${gio(p.hanx)}${p.tre ? ' <span class="loi">trễ</span>' : ''}`, `<button data-mo="${p.id}">Mở</button>`]), 'Không có yêu cầu nào.')}${d.tong > d.ds.length ? `<p class="mo">Đang hiện ${d.ds.length}/${d.tong}, hãy lọc thêm.</p>` : ''}
+    ${bang(['Số', 'Khách', 'Loại', 'Tiêu đề', 'Mức', 'Trạng thái', 'Người nhận', 'Hạn xử lý', ''], d.ds.map(p => [`#${p.id}`, `${esc(p.ten)}${p.vip ? ` <span class="huy">VIP ${esc(p.vip)}</span>` : ''}`, esc(d.loai[p.loai][0]), esc(p.tieude) + (p.van ? `<br><span class="mo">Ván ${esc(p.van)}</span>` : ''), esc(d.muc[p.muc]), esc(d.tt[p.tt]), esc(p.nguoi || '-'), `${gio(p.hanx)}${p.tre ? ' <span class="loi">trễ</span>' : ''}`, `<button data-mo="${p.id}">Mở</button>`]), 'Không có yêu cầu nào.')}${d.tong > d.ds.length ? `<p class="mo">Đang hiện ${d.ds.length}/${d.tong}, hãy lọc thêm.</p>` : ''}
     ${!suaMau ? '' : `<h2>Mẫu trả lời</h2><form id="mauMoi" class="card">${chon('id', mau.map(m => [String(m.id), m.ten]), '', '(mẫu mới)')}<input name="ten" placeholder="Tên mẫu" required maxlength="60"><textarea name="noidung" required maxlength="2000"></textarea><div class="hang"><button class="main">Lưu mẫu</button><button type="button" id="xoaMau">Xóa mẫu đang chọn</button></div></form>`}`;
   $('loc').onsubmit = e => { e.preventDefault(); loc = Object.fromEntries([...new FormData(e.target)].filter(([, v]) => v)); tai(); };
   if (suaMau) $('mauPhieu').onclick = () => lam(() => api2('/phieumau', {}), 'Đã nạp 20 phiếu mẫu.');
   document.querySelectorAll('[data-mo]').forEach(b => b.onclick = () => { mo = +b.dataset.mo; tai(); });
-  if (mo) {
+  if (mo && suaPhieu) {
     $('sua').onsubmit = e => { e.preventDefault(); const f = e.target.elements; lam(() => api2('/sua', { id: mo, tt: f.tt.value, muc: f.muc.value, loai: f.loai.value, nguoi: f.nguoi.value }), 'Đã lưu.'); };
     $('nhan').onclick = () => lam(() => api2('/sua', { id: mo, nguoi: d.toi }), 'Đã nhận phiếu.');
+  }
+  if (mo && traLoi) {
     const tl = $('tl');
     tl.elements.mau.onchange = e => { const m = mau.find(x => String(x.id) === e.target.value); if (m) tl.elements.noidung.value = m.nd; };
     tl.onsubmit = e => { e.preventDefault(); const noibo = e.submitter?.value === 'noibo'; lam(() => api2('/traloi', { id: mo, noidung: tl.elements.noidung.value, noibo, ...(noibo ? {} : { tt: tl.elements.sau.value }) }), noibo ? 'Đã ghi chú.' : 'Đã gửi.'); };
@@ -55,6 +64,7 @@ async function tai() {
       $('trang').innerHTML = '<div class="hang"><button data-tab="hop">Hộp xử lý</button><button data-tab="bc">Báo cáo</button></div><div id="noi"></div>';
       document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; bao(''); tai(); });
     }
+    quyen = (await api('admin/me')).quyen;
     await (tab === 'bc' ? baoCao() : hop());
   } catch (e) { loiTrang(e, true); }
 }

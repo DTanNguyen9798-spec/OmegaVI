@@ -51,7 +51,7 @@ test('baccarat: mọi trường hợp rút lá thứ ba', () => {
 });
 
 test('baccarat: trả thưởng, Cái làm tròn xuống, hòa thì hoàn', () => {
-  assert.deepEqual(j(`['p','b','t'].map(x => bnBacBack({ p: 10, b: 10, t: 10 }, x))`), [20, 19, 120]);
+  assert.deepEqual(j(`['p','b','t'].map(x => bnBacBack({ p: 10, b: 10, t: 10 }, x))`), [20, 19, 110]);
   assert.deepEqual(j(`[10, 20, 50, 100, 500, 510].map(v => bnBacBack({ b: v }, 'b'))`), [19, 39, 97, 195, 975, 994]);
 });
 
@@ -74,7 +74,7 @@ test('baccarat: RTP mô phỏng 3 triệu ván gần số chuẩn', () => {
     return sum.map(v => v / N / 100); })()`);
   near(1 - r[0], .0124, .0022);
   near(1 - r[1], .0106, .0022);
-  near(1 - r[2], .0484, .006);
+  near(1 - r[2], .1436, .006); // Hoa 8:1 theo anh mau, ngoai le trong PLAN.md
 });
 
 test('baccarat: RTP chính xác khớp số ghi trong luật', () => {
@@ -93,7 +93,7 @@ test('baccarat: RTP chính xác khớp số ghi trong luật', () => {
   near(r.p + r.b + r.t, 1, 1e-9);
   near(2 * r.p + r.t, .9876, 5e-5);
   near(1.95 * r.b + r.t, .9894, 5e-5);
-  near(10 * r.t, .9516, 5e-5);
+  near(9 * r.t, .8564, 5e-5);
   near(1.9 * r.b + r.t, .9665, 5e-5);
 });
 
@@ -164,4 +164,46 @@ test('baccarat hiển thị: lá thứ ba nằm ngang, điểm hai lá đầu hi
   assert.match(ba, /<output style="--tl:2s;--t3:5.5s">/);
   const hai = g.run(`bnTay([[[9,0],.1,1],[[13,1],.7,2]], 9, 'phai', 'thua')`);
   assert.ok(/bn-thua/.test(hai) && !/bn-ngang|bn-truoc|--t3/.test(hai));
+});
+
+test('cầu lớn Baccarat: lúc đang mở bài vẽ bỏ ván cuối, ván Hòa không lộ qua vạch trên ô ván trước', () => {
+  const look = `[['p','Con','#1','Con'],['b','Cái','#2','Cái'],['t','Hòa','#3','H']]`;
+  const ve = h => g.run(`bnMem('baccarat').cau = ${JSON.stringify(h)}; bnCau('baccarat', ${look})`);
+  const ban = (s, lop) => s.split(`class="${lop}">`)[1].split('</b>')[0];
+  const hoa = ve(['p', 'b', 't']);
+  assert.equal(ban(hoa, 'bn-lon-du').match(/class="hoa"/g).length, 1);
+  assert.doesNotMatch(ban(hoa, 'bn-lon-cho'), /hoa/);
+  assert.equal(ban(hoa, 'bn-lon-cho').match(/<i /g).length, 2, 'ô ván trước vẫn còn');
+  // đủ 18 cột: bản chờ không chứa ván cuối, bản đủ có
+  const dai = Array.from({ length: 19 }, (_, i) => i % 2 ? 'b' : 'p'), day = ve(dai);
+  assert.equal(ban(day, 'bn-lon-du').match(/<i /g).length, 18);
+  assert.equal(ban(day, 'bn-lon-cho').match(/<i /g).length, 18);
+  assert.match(ban(day, 'bn-lon-du'), /--k:#1;grid-area:1\/18/);
+  assert.match(ban(day, 'bn-lon-cho'), /--k:#2;grid-area:1\/18/);
+  g.run("delete bnMem('baccarat').cau");
+});
+
+test('cửa hiếm: chỉ nhận khi đặt đúng cửa đó và cả ván có lãi, không nhận khi thua hay suýt trúng', () => {
+  const cua = (...a) => j(`bnHiemCua(${a.map(x => JSON.stringify(x)).join()})`);
+  assert.equal(cua('baccarat', { win: 't' }, { t: 10 }, 90), 't');
+  assert.equal(cua('baccarat', { win: 't' }, { p: 10 }, 0), null); // hoàn chip, không đặt Hòa
+  assert.equal(cua('baccarat', { win: 'p' }, { p: 100, t: 10 }, 90), null);
+  assert.equal(cua('longho', { win: 'h' }, { h: 10, d: 500 }, -130), null); // trúng Hòa mà cả ván lỗ
+  assert.equal(cua('longho', { win: 'h' }, { h: 10, d: 10 }, 115), 'h');
+  assert.equal(cua('roulette', 0, { n0: 10 }, 350), 'n0');
+  assert.equal(cua('roulette', 17, { n17: 10, n4: 350 }, 0), null);
+  for (let n = 0; n <= 36; n++) if (n !== 17) assert.equal(cua('roulette', n, { n17: 10, red: 10 }, 10), null); // kể cả ô sát bên
+  assert.equal(cua('xocdia', [1, 1, 1, 1], { do4: 10 }, 140), 'do4');
+  assert.equal(cua('xocdia', [0, 0, 0, 0], { trang4: 10, chan: 10 }, 149), 'trang4');
+  assert.equal(cua('xocdia', [0, 0, 0, 0], { do4: 10, chan: 100 }, 80), null);
+  assert.equal(cua('xocdia', [1, 1, 1, 0], { do4: 10, le: 100 }, 80), null);
+  assert.equal(cua('taixiu', [6, 6, 6], { any: 10 }, 10), null);
+});
+
+test('cửa hiếm: tắt khi giảm chuyển động, hình vẽ đủ mọi kết quả', () => {
+  g.run(`bnHiemDat('roulette', 5, { n5: 10 }, 350, 10)`);
+  assert.equal(g.run('bnHiemCho'), null);
+  assert.ok(g.run('BN_HIEM_MS') < 2000);
+  const ve = [...Array.from({ length: 37 }, (_, n) => `BN_HIEM.roulette(${n})`), 'BN_HIEM.baccarat({ ps: 0, bs: 0 })', 'BN_HIEM.longho({ d: [10, 1], t: [10, 2] })', 'BN_HIEM.xocdia([1, 1, 1, 1])', 'BN_HIEM.xocdia([0, 0, 0, 0])'];
+  for (const v of ve) assert.doesNotMatch(g.run(v), /undefined|NaN/, v);
 });

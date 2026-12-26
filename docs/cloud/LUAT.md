@@ -35,12 +35,12 @@ Một ca đã bắt đầu thì làm liên tục, bất kể ngày hay đêm.
 
 **Chỉ được dừng khi:** đã đi hết 1-5 mà không ra việc; chạm hạn mức (hẹn chạy lại nếu có công cụ); có cờ `tam-dung`; hoặc phiên khác đang làm (chỉ xét lúc mở phiên).
 
-**Báo còn sống:** ít nhất 30 phút một lần ghi trạng thái `dang-lam` và push phần đã đạt, để ca sau không chạy chồng.
+**Báo còn sống (chủ dự án chốt 24/12/2026):** ít nhất 10 phút một lần ghi trạng thái `dang-lam`, kể cả khi đang chờ agent hay chạy test dài (ghi trước khi chạy lệnh dài), và push phần đã đạt. Quá 25 phút không có dấu hiệu thì ca khác được vào thay.
 
 ## Tự chạy (chủ dự án chốt 23/12/2026)
 - Việc lấy từ `docs/cloud/hang-cho.md` trên `main`, làm từ trên xuống; xong một việc làm ngay việc kế, không chờ hỏi. Việc đã ghi "Đã xong" trên nhánh làm việc thì bỏ qua.
 - Nhánh làm việc: `claude/omegavi-ban-local-kiayj2`. Commit và push nhánh này sau mỗi bước, khi `node --test` đạt.
-- Mỗi lúc một phiên: nhánh làm việc có commit mới trong 45 phút (không tính commit bắt đầu bằng "Ban giao") thì có phiên khác đang làm, kết thúc ngay.
+- Mỗi lúc một phiên: nhánh làm việc có commit mới trong 25 phút (không tính commit bắt đầu bằng "Ban giao") thì có phiên khác đang làm, kết thúc ngay.
 - Không tự làm: gộp vào `main` (kể cả hàng chờ và file này), đưa trang lên mạng, tạo tài khoản dịch vụ hay quản trị, tốn tiền, xoá dữ liệu, force push, đụng dự án khác, đụng nhánh `claude/omegavi-dung-hinh`.
 - Chỉ dùng chip/điểm: không nạp, rút, đổi thưởng, cược thể thao thật. Hình, tên, âm thanh tự làm, không chép của hãng khác.
 - Cần chủ dự án quyết: ghi vào mục "Chờ bạn" của hàng chờ trên nhánh làm việc, rồi làm việc khác.

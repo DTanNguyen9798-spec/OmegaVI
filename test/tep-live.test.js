@@ -12,10 +12,10 @@ const donCu = () => { for (const f of fs.readdirSync(path.join(ROOT, 'g'))) { co
 function tepThu(t) { donCu(); const f = path.join(ROOT, 'g', `thutep${process.pid}.js`), don = () => xoaThu(f); process.once('exit', don); t.after(() => { don(); process.off('exit', don); }); fs.writeFileSync(f, '1'); }
 
 // Duong API da duyet cho LIVE. Them duong moi: hoi "nguoi choi that co can khong", roi them vao day
-const DUONG = `GET /api/state|GET /api/nohu|POST /api/register|POST /api/login|POST /api/logout|PUT /api/save|POST /api/claim|POST /api/code|POST /api/checkin|POST /api/matkhau|POST /api/xoataikhoan|POST /api/thoathet
+const DUONG = `GET /api/state|GET /api/suckhoe|GET /api/nohu|POST /api/loi|POST /api/register|POST /api/login|POST /api/logout|PUT /api/save|POST /api/claim|POST /api/code|POST /api/checkin|POST /api/matkhau|POST /api/xoataikhoan|POST /api/thoathet|GET /api/captcha|POST /api/captcha/doi|GET /api/kp/toi|POST /api/kp/cap|POST /api/kp/dat
 GET /api/live|GET /api/live/nghe|POST /api/live/dat|POST /api/live/xoa|POST /api/live/nap|POST /api/live/rut|GET /api/bxh|GET /api/doithuong|POST /api/doithuong|GET /api/qc/hinh|POST /api/qc/dem
-GET /api/admin/me|POST /api/admin/login|POST /api/admin/logout|GET /api/admin/config|POST /api/admin/promo|POST /api/admin/promo/order|POST /api/admin/promo/delete|POST /api/admin/game|POST /api/admin/feature|GET /api/admin/plays|GET /api/admin/players|GET /api/admin/player|POST /api/admin/player/lock|POST /api/admin/player/adjust|GET /api/admin/nghivan|GET /api/admin/audit|GET /api/admin/overview
-GET /api/admin/pt|POST /api/admin/pt/xem|POST /api/admin/pt/vai|POST /api/admin/pt/duoi|POST /api/admin/2lop/tao|POST /api/admin/2lop/bat|POST /api/admin/2lop/tat|POST /api/admin/matkhau
+GET /api/admin/me|POST /api/admin/login|POST /api/admin/logout|GET /api/admin/config|POST /api/admin/promo|POST /api/admin/promo/order|POST /api/admin/promo/delete|POST /api/admin/game|POST /api/admin/feature|GET /api/admin/plays|GET /api/admin/players|GET /api/admin/player|POST /api/admin/player/lock|POST /api/admin/player/adjust|GET /api/admin/nghivan|GET /api/admin/audit|GET /api/admin/overview|GET /api/admin/loi
+GET /api/admin/pt|POST /api/admin/pt/xem|POST /api/admin/pt/vai|POST /api/admin/pt/tao|POST /api/admin/pt/duoi|GET /api/admin/pt/quyen|POST /api/admin/pt/vaitro|POST /api/admin/pt/vaitro/macdinh|POST /api/admin/pt/vaitro/xoa|POST /api/admin/2lop/tao|POST /api/admin/2lop/bat|POST /api/admin/2lop/tat|POST /api/admin/matkhau
 GET /api/admin/qt/nguoi|GET /api/admin/qt/chitiet|POST /api/admin/qt/chinh|POST /api/admin/qt/chuyen|POST /api/admin/qt/lech|GET /api/admin/qt/tile|POST /api/admin/qt/tile/bang|POST /api/admin/qt/tile/xem|POST /api/admin/qt/tile|GET /api/admin/qt/them|POST /api/admin/qt/them|GET /api/admin/qt/may|POST /api/admin/qt/may/tao|POST /api/admin/qt/may/cai|POST /api/admin/qt/may/bat|POST /api/admin/qt/may/cap|GET /api/admin/qt/mon|POST /api/admin/qt/mon
 GET /api/admin/qt/sanh|POST /api/admin/qt/sanh|GET /api/admin/qt/phao|POST /api/admin/qt/phao|GET /api/admin/qt/qc|POST /api/admin/qt/qc/hinh|POST /api/admin/qt/qc|GET /api/admin/qt/sukien|GET /api/admin/qt/sukien/nhan|GET /api/admin/qt/bc|POST /api/admin/qt/phi|POST /api/admin/qt/phi/xoa|GET /api/admin/qt/baocao|GET /api/admin/qt/baocao/nguoi|GET /api/admin/qt/baocao/csv`.split(/[|\n]/);
 
@@ -26,11 +26,25 @@ test('LIVE chỉ có đúng các đường API đã duyệt', async t => {
 });
 test('LIVE chỉ phục vụ tệp trong danh sách; tệp nào khác trong kho mã đều 404', async t => {
   const { lay } = await mo(t), cho = new Set([...TRANG, ...G.map(f => 'g/' + f)]);
-  for (const f of ['index.html', 'admin.html']) for (const [, u] of fs.readFileSync(path.join(ROOT, f), 'utf8').matchAll(/(?:src|href)="(?!http)([^"]+)"/g)) assert.ok(cho.has(u), `${f} gọi ${u} nhưng tep-live.js chưa khai`);
+  for (const f of TRANG.filter(f => f.endsWith('.html'))) for (const [, u] of fs.readFileSync(path.join(ROOT, f), 'utf8').matchAll(/(?:src|href)="(?!http|#)([^"#]+)/g)) assert.ok(cho.has(u), `${f} gọi ${u} nhưng tep-live.js chưa khai`);
   tepThu(t);
   if (process.env.THU_LOI === 'nem') throw new Error('thu'); if (process.env.THU_LOI === 'thoat') process.exit(3); if (process.env.THU_LOI === 'giet') process.kill(process.pid, 'SIGKILL');
   const moi = [...fs.readdirSync(ROOT).filter(f => fs.statSync(path.join(ROOT, f)).isFile()), ...['g', 'dev', 'docs', 'test'].flatMap(d => fs.readdirSync(path.join(ROOT, d)).map(f => `${d}/${f}`))];
   for (const f of moi) assert.equal((await lay('/' + f))[0], cho.has(f) ? 200 : 404, f);
+});
+// index.html chi goi tep lop ngoai; CSS con goi tiep bang @import, url(), JS nap them bang ten 'g/...'. Thieu trong danh sach thi LIVE 404 ma khong ai thay
+test('mọi tệp mà CSS, JS của LIVE gọi tiếp đều mở được trên LIVE', async t => {
+  const { lay } = await mo(t), goi = new Map(), them = (u, f) => { if (!/^(?:data:|https?:|#|%23)/.test(u)) /* %23: tro trong chinh hinh SVG nhung */ goi.set(new URL(u, `http://x/${f}`).pathname, f); };
+  for (const f of [...TRANG, ...G.map(x => 'g/' + x)]) {
+    const s = fs.readFileSync(path.join(ROOT, f), 'utf8');
+    if (f.endsWith('.css')) for (const m of s.replace(/\/\*[^]*?\*\//g, '').matchAll(/@import\s+["']([^"']+)|url\(\s*["']?([^"')]+)/g)) them(m[1] ?? m[2], f);
+    else for (const [, u] of s.matchAll(/["'`]((?:g\/[\w-]+\.(?:js|css))|(?:assets\/generated\/\w+\/lop\/\w+\.webp))["'`]/g)) them('/' + u, f); // JS: duong dan tinh theo trang
+  }
+  assert.equal(goi.get('/g/dien.css'), 'g/so.css'); assert.ok(goi.size > 50, 'bộ dò không còn thấy gì');
+  const thieu = []; for (const [u, f] of goi) if ((await lay(u))[0] !== 200) thieu.push(`${f} gọi ${u}`);
+  assert.deepEqual(thieu, [], 'thiếu trong tep-live.js hoặc không có tệp');
+  // Ban dich nap theo ma ngon ngu: tep nao co trong g/ cung phai khai
+  assert.deepEqual(fs.readdirSync(path.join(ROOT, 'g')).filter(f => /^ngu[a-z]+\.js$/.test(f) && !G.includes(f)), []);
 });
 test('tệp thử của bài trên luôn được dọn, kể cả khi lỗi hay thoát giữa chừng', async t => {
   const con = () => fs.readdirSync(path.join(ROOT, 'g')).filter(f => /^thutep/.test(f)); assert.deepEqual(con(), [], 'tệp rác trong g/');
@@ -55,6 +69,19 @@ test('gói LIVE: đúng danh sách, không có mã DEV, tự chạy được; kh
   dongGoi(ra); // ghi de goi cu thi duoc
   const khac = tam(t); fs.writeFileSync(path.join(khac, 'quan-trong.txt'), 'x'); assert.throws(() => dongGoi(khac), /đang có thứ khác/); assert.ok(fs.existsSync(path.join(khac, 'quan-trong.txt')));
   fs.mkdirSync(path.join(ra, 'data')); assert.equal(spawnSync(process.execPath, [path.join(ROOT, 'dong-goi.js'), ra]).status, 1, 'không xóa thư mục đang có dữ liệu');
+});
+test('gói LIVE chạy thật: tài khoản thứ tư cùng mạng bị hỏi captcha, CAPTCHA_DANG_KY=0 thì không; mã khôi phục dùng được ở cả hai chế độ giữ chip', async t => {
+  const ra = path.join(tam(t), 'goi'); dongGoi(ra);
+  for (const [cap, giu] of [['', ''], ['0', '1']]) {
+    const cong = await new Promise(r => { const s = net.createServer().listen(0, '127.0.0.1', () => { const { port } = s.address(); s.close(() => r(port)); }); }), goc = `http://127.0.0.1:${cong}`;
+    const p = spawn(process.execPath, ['server.js'], { cwd: ra, env: { ...process.env, PORT: String(cong), HOST: '', OMEGAVI_DATA: tam(t), CAPTCHA_DANG_KY: cap, MAY_CHU_GIU_CHIP: giu } }); let loi = ''; p.stderr.on('data', d => loi += d); t.after(() => p.kill());
+    const goi = (u, b) => fetch(`${goc}/api/${u}`, b && { method: 'POST', headers: { origin: goc, 'content-type': 'application/json' }, body: JSON.stringify(b) }).then(async r => ({ st: r.status, ...await r.json() }), () => null);
+    let s; for (let i = 0; i < 100 && !s; i++) { await new Promise(r => setTimeout(r, 200)); s = await goi('state'); } assert.equal(!!s?.khoaVi, giu === '1', loi);
+    const dk = []; for (let i = 0; i < 4; i++) dk.push(await goi('register', { name: `nguoi_${i}`, pass: 'mat-khau-thu-1' })); assert.deepEqual(dk.map(x => x.st), [200, 200, 200, cap === '0' ? 200 : 400]); assert.equal(!!dk[3].captcha, cap !== '0');
+    const h = await goi('captcha'); if (cap === '0') assert.equal(h.tat, true); else assert.match(h.hinh, /^data:image\/png/);
+    assert.equal((await goi('kp/dat', { name: 'nguoi_0', ma: dk[1].maKhoiPhuc, moi: 'mat-khau-moi-2' })).st, 400); assert.equal((await goi('kp/dat', { name: 'nguoi_0', ma: dk[0].maKhoiPhuc, moi: 'mat-khau-moi-2' })).st, 200); assert.equal((await goi('login', { name: 'nguoi_0', pass: 'mat-khau-moi-2' })).st, 200);
+    p.kill(); await new Promise(r => p.exitCode === null && p.signalCode === null ? p.once('exit', r) : r());
+  }
 });
 test('gói LIVE: từ điển bỏ câu chỉ có ở trang DEV, giữ đủ câu LIVE dùng ở 16 ngôn ngữ, mã băm đúng tệp đã lọc', t => {
   const doc = f => fs.readFileSync(f, 'utf8'), dong = s => s.trim().split(/\r?\n/), khoa = l => l.slice(0, l.indexOf('|')), bam = b => crypto.createHash('sha256').update(b).digest('hex');

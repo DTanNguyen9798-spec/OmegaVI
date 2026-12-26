@@ -6,6 +6,27 @@
 
 | Ngày | Quyết định | Lý do | Đổi lại |
 |---|---|---|---|
+| 24/12 | DEV: duyệt "tài khoản bị chiếm" thì khóa mật khẩu cũ và mã khôi phục tới khi đặt lại bằng phiếu; phiếu vẫn chờ 24 giờ, trừ khi khai đúng số điện thoại đã lưu từ 7 ngày trước | Kẻ biết mật khẩu không vào lại được; chống báo giả | Được |
+| 24/12 | Lịch cloud kiểm 30 phút một lần (OmegaVI: phút 15 và 45 mỗi giờ). Phiên đang làm ghi trạng thái ít nhất 10 phút một lần; im quá 25 phút thì ca khác vào thay | Chủ dự án yêu cầu: không để trống quá 20-30 phút | Được |
+| 24/12 | Số agent phụ: đến hết 03/01/2027 càng nhiều càng tốt (từ 12 trở lên khi đủ việc không đụng cùng file); từ 04/01 tối đa 4 | Chủ dự án chốt: chạy kịp hạn 03/01 | Được |
+| 24/12 | DEV: món đổi thưởng ra chip có tổng mức được phát, hết thì tự ẩn; tính vào hạn mức ngày 2 triệu và mức 10 triệu cần người thứ hai duyệt | Trước đó Quản lý tạo được món 1 điểm đổi rất nhiều chip | Được |
+| 24/12 | DEV: cộng từ 10 triệu chip hay điểm một ngày cần người thứ hai duyệt; chia quyền Hỗ trợ, Kế toán, Quản lý (đổi gói chip chỉ Chủ) | Một tài khoản quản trị bị chiếm không tự phát được số lớn | Được |
+| 24/12 | DEV: công bằng: mỗi người, mỗi trò một hạt cam kết (bắn cá một hạt cho cả mẻ); xếp lại giày Baccarat, Rồng Hổ mỗi ván | Người chơi tự kiểm được kết quả chỉ từ hạt đã mở | Được |
+| 24/12 | DEV: giới hạn tự đặt: nới hoặc bỏ chờ 7 ngày; tự khóa 24 giờ tới vĩnh viễn; giờ chơi tính các lần cược cách nhau không quá 5 phút | Siết thì áp ngay, nới thì phải chờ, tránh đổi ý lúc nóng | Được |
+| 24/12 | DEV: sổ chip lệch thì máy chủ tự ngừng nhận cược (tắt trong test) | Chặn thiệt hại lan khi có lỗi chip | Được |
+| 24/12 | Chốt hoa hồng cộng dồn tổng ngày thay vì cộng lại từng dòng, thêm chỉ mục | Nhanh hơn với cây lớn; đã so sổ cũ và mới giống nhau, đã review | Được |
+| 24/12 | DEV: phát hiện nhiều tài khoản chỉ cảnh báo (lưu mã băm mạng và cookie 30 ngày), Chủ khóa thưởng bằng tay, không tự trừ chip; ngưỡng nghi 3 ván và 70% (có liên hệ), 10 ván và 80% (người lạ) | Tránh phạt oan người chung mạng | Được |
+| 24/12 | Sao lưu tự động chỉ ở LIVE, **tắt sẵn** (sửa sau review: trước đó mặc định 24 giờ), bật thì giữ 14 bản; cảnh báo ra ngoài tắt sẵn | Có xóa bản cũ mà chủ dự án chưa thử; không xóa bản chép tay, không gửi dữ liệu người chơi ra ngoài | Được |
+| 24/12 | DEV: thống kê chip phát, thu đọc từ sổ cái; đối chiếu sổ chạy ở luồng phụ, vẫn kiểm cả sổ | Máy chủ không đứng khi sổ lớn; dòng cũ bị sửa vẫn lộ | Được |
+| 24/12 | DEV: máy chủ chỉ nhận đúng mức cược quản trị đặt cho sảnh, sai thì từ chối và ghi nghi vấn (mức vừa đổi trong 1 giờ thì không ghi) | Chặn sửa mức ở trình duyệt, không báo oan bàn đang mở | Được |
+| 24/12 | DEV lấy lại mật khẩu: vá 4 lỗi phiếu và đua đổi mật khẩu; ô đăng ký giới hạn báo "tên đã có" 5 lần một giờ, 15 lần một ngày | Chặn chiếm tài khoản và dò tên | Được |
+| 24/12 | Chặn mã của đại lý bị khóa; so địa chỉ người giới thiệu cả kiểu băm cũ; đếm dò mã theo dải IPv6 /64 | Bít đường lách kiểm cùng mạng | Được |
+| 24/12 | Lô Tô: tờ 3 hàng 5 số, rút tối đa 60 bi trong 90, thưởng x100 tới x1 theo bi kinh, trả về 96,39% | Tỉ lệ tính chính xác được | Được |
+| 24/12 | Vườn Trái Ngọt: lưới 5×4, 10 dây, nổ liên tiếp x1 tới x10, trả về khoảng 95,13% (mô phỏng), không lượt miễn phí, hình tự vẽ | Theo `docs/tro-moi.md`; chưa tra nhãn hiệu cho tên | Được |
+| 24/12 | Leo Tháp 8 tầng, 4 độ khó, hệ số 0,96 / xác suất; bẫy chỉ rút lúc bấm ô | Trả về 96% ở mọi điểm dừng; không đọc trước được | Được |
+| 24/12 | Cào Thẻ: ba hình giống nhau trên 9 ô, x1 tới x100, trả về 96%; cào khoảng 60% thì mở hết | Kết quả chốt lúc mua, cào chỉ để xem | Được |
+| 24/12 | Poker Đổi Bài: bảng 800 tới 1 (Đôi J hoàn chip), lá thay chỉ rút lúc bấm Đổi, đổi mức thì ván dở giữ bảng lúc chia | Không đọc trước được lá; ván dở không bị đổi luật | Được |
+| 24/12 | Diều Gặp Gió: bỏ qua bấm nhầm ngay sau khi thả (350ms) và ngay sau khi hết ván (500ms) | Hai nút cùng chỗ | Được |
 | 24/12 | Dùng nhánh `claude/may-chu-giu-chip` làm nền giữ chip, không viết lại | Phiên trên máy chủ dự án đã làm gần hết các trò | Được |
 | 24/12 | Trên DEV: giữ chip đang có khi khóa ví; khách không mang chip vào tài khoản mới, nhận quà chào | Dữ liệu thử, không cần đặt lại; chặn khách tự sửa ví rồi đăng ký | Được |
 | 24/12 | Không chặn IP Việt Nam trong code | Chủ dự án nói rõ; mở công khai thì xem lại | Được |

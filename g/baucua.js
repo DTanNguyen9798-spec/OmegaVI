@@ -1,6 +1,6 @@
 // Ban Bau Cua: xuc xac nga kham phap lam, dia va bat son mai, ti le ghi trong o, nhan x1 x2 x3, Cuoc lai va Gap doi
 // (hinh: assets/generated/nguon/baucua_xx.py, baucua_xuat.py). Khong dung toi ket qua, so du hay muc tra: hai nut moi chi
-// xep lai cua dat truoc khi lac, chip van chi tru khi bam Lac. Nap sau games.js, truoc dev/choi.js.
+// xep lai cua dat truoc khi lac, chip van chi tru khi bam Lac. Nap sau games.js, truoc g/choi.js.
 {
   const ve = PLAY.baucua, HINH = 'assets/generated/baucua/lop/', tongCuoc = b => Object.values(b).reduce((a, x) => a + x, 0);
   let truoc = {}; // cua dat cua van vua lac
@@ -13,10 +13,10 @@
     if (!acts) return;
     if (tongCuoc(cu)) truoc = { ...cu };
     const m = w.live.baucua ||= { done: true, ls: [] };
-    if (out.length && tongCuoc(cu) && cu !== daGhi) { daGhi = cu; m.ls = [...(m.ls || []), [...out]].slice(-LS); save(); }
+    if (out.length && tongCuoc(cu) && cu !== daGhi) { daGhi = cu; window.soVan?.('baucua', 1); m.ls = [...(m.ls || []), [...out]].slice(-LS); save(); }
     const ls = m.ls || [], con = k => `<img src="${HINH}con${k}.webp" alt="${BC[k][0]}">`;
     veLichSu(acts, 'bcNan', ls.slice(-8).map(v => `<i>${v.map(con).join('')}</i>`).join(''), ls.length,
-      Object.keys(BC).map(k => `<span>${con(k)}${ls.flat().filter(x => x === k).length}</span>`).join(''));
+      Object.keys(BC).map(k => `<span>${con(k)}${ls.flat().filter(x => x === k).length}</span>`).join(''), window.soVan?.('baucua'));
     // Sau mat cua moi vien: mat dau la ket qua (cung thu tu voi bcCube), CSS gan hinh theo data-con
     document.querySelectorAll('#body .table .cube').forEach((c, i) => {
       [res[i], ...Object.keys(BC).filter(k => k !== res[i])].forEach((k, j) => { c.firstElementChild.children[j].dataset.con = k; });
@@ -43,8 +43,8 @@
 
   // Dai cuoi ban (dung chung voi Xoc Dia): o tick Nan bat, ket qua cac van (moi nhat o cuoi), so dem.
   // Dang lac hay nan thi CSS giau van moi nhat va ca so dem, khong de lo truoc khi mo.
-  window.veLichSu = (sau, khoa, dai, n, dem) => {
-    sau.insertAdjacentHTML('afterend', `<div class="vls"><label><input type="checkbox" ${w[khoa] ? 'checked' : ''}>Nặn bát</label><div class="dai" aria-label="Các ván gần đây">${dai}</div>${n ? `<div class="tk"><b>${n} ván gần nhất:</b>${dem}</div>` : ''}</div>`);
+  window.veLichSu = (sau, khoa, dai, n, dem, ma) => {
+    sau.insertAdjacentHTML('afterend', `<div class="vls"><label><input type="checkbox" ${w[khoa] ? 'checked' : ''}>Nặn bát</label><div class="dai" aria-label="Các ván gần đây"${ma ? ` data-ma="${ma}"` : ''}>${dai}</div>${n ? `<div class="tk"><b>${n} ván gần nhất:</b>${dem}</div>` : ''}</div>`);
     const o = document.querySelector('#body .vls input');
     if (o) o.onchange = () => { w[khoa] = o.checked; save(); };
   };

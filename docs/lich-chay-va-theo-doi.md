@@ -2,6 +2,8 @@
 
 Viết 24/12/2026, giờ Việt Nam. Đây là đề xuất: chưa tạo, sửa hay xoá lịch nào.
 
+**Luật chủ dự án chốt sau đó (24/12, `docs/cloud/LUAT.md`):** phiên đang làm báo ít nhất **10 phút** một lần; quá **25 phút** không có dấu hiệu thì ca khác được vào. Tài liệu này đã sửa theo. `tools/theo_doi.py` cũng đã dùng mốc 25 phút.
+
 **Làm gì trước**
 1. Tạo lại lịch cho OTA (mục 1). Lúc 13:52 hôm nay danh sách lịch **không còn lịch nào mở ca OTA**; phiên OTA đang chạy mà dừng thì không có gì mở lại.
 2. Thêm "API trigger" cho hai lịch cloud, để app có nút bấm (mục 3).
@@ -15,11 +17,11 @@ Viết 24/12/2026, giờ Việt Nam. Đây là đề xuất: chưa tạo, sửa 
 
 | Lịch | Cron | Chạy lúc | Việc cần làm |
 |---|---|---|---|
-| OmegaVI mỗi tiếng | `15 * * * *` | phút 15 mỗi giờ, cả ngày đêm | Đang có, giữ giờ. Thay lời giao việc bằng mẫu dưới |
-| OTA mỗi tiếng | `45 * * * *` | phút 45 mỗi giờ, cả ngày đêm | **Tạo mới** |
+| OmegaVI, 30 phút một lần | `15 * * * *` và `45 * * * *` | phút 15 và 45 mỗi giờ, cả ngày đêm | Chủ dự án chốt 24/12 (`nhat-ky-quyet-dinh.md`). Phải là hai lịch. Dùng lời giao việc mẫu dưới |
+| OTA mỗi tiếng | `35 * * * *` | phút 35 mỗi giờ, cả ngày đêm | **Tạo mới** nếu chưa có |
 | Gom hình OmegaVI | `23 * * * *` | phút 23 mỗi giờ | Giữ. Nó tự tắt khi nhánh hình 24 giờ không có commit mới; có hình lại thì phải bật tay |
 
-- Một lịch không được chạy dày hơn 1 giờ một lần. Hai dự án lệch nhau 30 phút để không cùng mở phiên một lúc. Tránh phút 0 vì tài liệu nói giờ chẵn hay bị trễ vài phút.
+- Một lịch không được chạy dày hơn 1 giờ một lần. Muốn 30 phút một lần thì tạo hai lịch. Các lịch lệch phút nhau để không cùng mở phiên một lúc. Tránh phút 0 vì tài liệu nói giờ chẵn hay bị trễ vài phút.
 - Lịch chỉ là "gõ cửa": thấy có phiên đang làm thì nghỉ ngay, không có thì mở ca và làm tới hết việc.
 - Tạo lịch OTA trên claude.ai/code/routines và **chọn sẵn kho OTA** ở ô Repository, phiên khỏi phải tự thêm kho. Lịch tự tạo trên web thì phiên Claude không sửa hộ được.
 - Các lời hẹn một lần "Kiểm ca..." chỉ đọc và báo cáo, không giữ cho cloud chạy. Khi app đã báo dừng được thì xoá cho đỡ tốn. "Morning brief" và "Heartbeat" không liên quan hai dự án.
@@ -32,9 +34,9 @@ Trả lời tiếng Việt, ngắn.
 
 KIỂM TRƯỚC, gặp điều nào thì trả lời một dòng rồi dừng:
 1. git fetch origin. Có docs/cloud/tam-dung trên origin/main: dừng.
-2. Trên nhánh origin/claude/trang-thai có phiên khác ghi "dang-lam" hoặc "xong" trong 60 phút qua: dừng.
-3. Trên <nhánh làm việc> có commit mới trong 45 phút, mà không có phiên nào ghi "dung" sau commit đó: dừng.
-   Không tính commit "Ban giao" và commit chỉ sửa tài liệu.
+2. Trên nhánh origin/claude/trang-thai có phiên khác ghi "dang-lam" hoặc "xong" trong 25 phút qua: dừng.
+3. Trên <nhánh làm việc> có commit mới trong 25 phút, mà không có phiên nào ghi "dung" sau commit đó: dừng.
+   Không tính commit bắt đầu bằng "Ban giao".
 4. Phiên gần nhất ghi "dung" với câu bắt đầu bằng "HET VIEC", chưa quá 4 giờ, và từ đó origin/main không có
    commit mới: dừng.
 
@@ -43,7 +45,7 @@ fetch rồi đọc lại nhánh trạng thái. Có phiên khác cũng vừa ghi 
 trước theo bảng chữ cái): ghi "dung" với câu "Nhuong phien khac" rồi dừng.
 
 LÀM VIỆC: đọc CLAUDE.md, docs/cloud/LUAT.md, docs/cloud/hang-cho.md rồi làm theo luật tới khi hết việc.
-Cứ 20 đến 30 phút ghi lại "dang-lam" một lần, kể cả khi đang chờ agent phụ.
+Ít nhất 10 phút ghi lại "dang-lam" một lần, kể cả khi chờ agent phụ; ghi trước khi chạy lệnh dài.
 Khi dừng, câu ghi kèm "dung" bắt đầu bằng một trong: "HET VIEC:", "TAM DUNG:", "BI CHAN:".
 ```
 
@@ -53,14 +55,14 @@ Nhánh làm việc: OmegaVI là `claude/omegavi-ban-local-kiayj2`. OTA mỗi vi�
 
 ### Chống chạy chồng, phát hiện phiên chết
 - **Chạy chồng:** ba điều kiểm đầu và bước giành chỗ. Đây là quy ước, không phải khoá tuyệt đối; hai phiên vẫn có thể trùng trong trường hợp hiếm. Git không cho đẩy đè nên không mất code.
-- **Phiên chết:** phiên bị ngắt không kịp ghi gì, nên dấu hiệu là "đang làm" mà **im quá 60 phút**. Ví dụ thật: `ca-2412-sang` của OmegaVI ghi "đang làm" lúc 07:15 rồi không ghi gì nữa.
-- **Nối lại:** phiên chết thì chậm nhất khoảng 2 giờ sau có phiên mới (60 phút im, cộng tối đa 1 giờ chờ lịch). Bấm nút trong app thì còn khoảng 60 phút.
+- **Phiên chết:** phiên bị ngắt không kịp ghi gì, nên dấu hiệu là "đang làm" mà **im quá 25 phút**. Ví dụ thật: `ca-2412-sang` của OmegaVI ghi "đang làm" lúc 07:15 rồi không ghi gì nữa.
+- **Nối lại:** phiên chết thì chậm nhất khoảng 1 giờ sau có phiên mới (25 phút im, cộng tối đa 30 phút chờ lịch; dự án chỉ có lịch mỗi giờ thì khoảng 1 giờ rưỡi). Bấm nút trong app thì còn khoảng 25 phút.
 - Dấu "Succeeded" ở trang lịch chỉ nghĩa là phiên kết thúc không báo lỗi, không nghĩa là việc đã xong.
 
 ### Tốn hạn mức
-- Lượt "gõ cửa rồi nghỉ" rẻ: lượt gom hình lúc 13:23 hôm nay không có việc, xong trong 34 giây. Ba lịch là tối đa 72 lượt mở phiên mỗi ngày, xa mức trần 100 lượt mỗi giờ của tài khoản.
+- Lượt "gõ cửa rồi nghỉ" rẻ: lượt gom hình lúc 13:23 hôm nay không có việc, xong trong 34 giây. Bốn lịch là tối đa 96 lượt mở phiên mỗi ngày, xa mức trần 100 lượt mỗi giờ của tài khoản.
 - Phần tốn thật là ca làm việc, nhất là agent phụ chạy song song. **Chưa đo được bằng số.** Ghi chú của app hôm 17/12, lúc máy tự chạy OTA và Poker: 08:20 sáng đã dùng 93% hạn mức 5 giờ và 69% hạn mức tuần. Vậy chạy hai dự án ở cả hai nơi ngày đêm rất dễ hết hạn mức tuần.
-- Khuyến nghị: 2 ngày đầu mỗi ca tối đa 4 agent phụ cùng lúc, xem claude.ai/settings/usage rồi mới tăng. Luật hiện ghi "càng nhiều càng tốt", nên muốn giới hạn thì bạn nói để sửa luật.
+- Số agent phụ (chủ dự án chốt 24/12): đến hết 03/01/2027 càng nhiều càng tốt, từ 12 trở lên khi đủ việc; từ 04/01/2027 tối đa 4. Nên xem claude.ai/settings/usage mỗi ngày.
 - "Usage credits" cho chạy tiếp khi hết hạn mức nhưng **tốn thêm tiền**. Tôi không khuyên bật.
 
 ## 2. Máy Windows
@@ -100,9 +102,9 @@ App `D:\Code\TheoDoiTuDong` là cửa sổ PowerShell (`bang-dieu-khien.ps1`, `t
 
 | Đèn | Cloud | Nút hiện ra |
 |---|---|---|
-| Xanh: đang chạy | Có phiên báo trong 60 phút | Tạm dừng, Nhắn phiên |
-| Vàng: có thể đang chạy | Không báo, nhưng có commit trong 45 phút | Mở trang phiên |
-| Đỏ: mất tín hiệu | Báo "đang làm" rồi im quá 60 phút | **Chạy lại cloud** |
+| Xanh: đang chạy | Có phiên báo trong 25 phút | Tạm dừng, Nhắn phiên |
+| Vàng: có thể đang chạy | Không báo, nhưng có commit trong 25 phút | Mở trang phiên |
+| Đỏ: mất tín hiệu | Báo "đang làm" rồi im quá 25 phút | **Chạy lại cloud** |
 | Xám: đã nghỉ | Phiên cuối ghi "dung", hiện kèm lý do | **Chạy lại cloud** |
 | Cam: tạm dừng | Có cờ `tam-dung` trên `main` | Cho chạy tiếp |
 
@@ -130,7 +132,7 @@ Lưu ý khi bấm **Chạy lại cloud**:
 - Không có app thì vẫn bấm được: claude.ai/code/routines, mở lịch, **Run now**. Bấm trên điện thoại cũng được.
 
 ### Phần đã viết sẵn
-`tools/theo_doi.py`: `xem` cho ra màu đèn cloud, `chay-lai` gọi lịch và chặn khi đang tạm dừng hoặc đang có phiên. Đã thử 5 test đạt, và `xem` chạy đúng trên hai kho thật lúc 13:52. **Chưa gọi lịch thật lần nào** vì chưa có khoá, và chưa chạy trên Windows.
+`tools/theo_doi.py`: `xem` cho ra màu đèn cloud, `chay-lai` gọi lịch và chặn khi đang tạm dừng hoặc đang có phiên. Đã thử 5 test đạt, và `xem` chạy đúng trên hai kho thật lúc 13:52. Mốc `HAN_PHUT` và `HAN_COMMIT_PHUT` là 25 phút, khớp luật (sửa 24/12). **Chưa gọi lịch thật lần nào** vì chưa có khoá, và chưa chạy trên Windows.
 
 ### Lấy khoá cho nút Chạy lại cloud (bạn làm, mỗi lịch một lần)
 1. Vào claude.ai/code/routines, mở lịch, chọn **Edit**.
@@ -161,7 +163,7 @@ GIỮ AN TOÀN
 - Không tạo cờ tam-dung, không gọi lịch cloud thật và không bật tác vụ Windows khi tôi chưa đồng ý.
 
 LÀM LẦN LƯỢT, xong bước nào thử bước đó
-1. Đèn cloud: đưa phần "xem" của theo_doi.py vào cloud.py, hiện đèn, số phút im và lý do dừng cho từng dự án.
+1. Đèn cloud: đưa phần "xem" của theo_doi.py vào cloud.py (HAN_PHUT và HAN_COMMIT_PHUT phải là 25), hiện đèn, số phút im và lý do dừng cho từng dự án.
 2. Nút "Chạy lại cloud": dùng phần "chay-lai". Thêm ô cài đặt để dán Fire URL và khoá của từng dự án; khoá lưu dạng
    mã hoá theo tài khoản Windows (DPAPI), không ghi vào cai-dat.json, nhật ký hay dòng lệnh. Bấm xong khoá nút
    5 phút, lưu mã phiên trả về cho ô "Nhắn phiên". Lỗi thì hiện câu lỗi, không tự gọi lại.

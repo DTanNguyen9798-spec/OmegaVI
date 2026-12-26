@@ -1,7 +1,7 @@
 // Bao cao toan trang: so ky, nhieu chieu, du bao. server.js chi gan o ban DEV; LIVE khong co duong nao.
 // Mo rong trang Bao cao san co (admin-bc.js): baocao-them.js them mot the "So ky va du bao". Phep tinh o baocao-kytinh.js.
-// Chi DOC so cua quantri.js, khong ghi gi. Du lieu mau sinh trong bo nho luc hoi, khong bao gio vao co so du lieu.
-const BC = require('./baocao-tinh.js'), KT = require('./baocao-kytinh.js'), { NGUON } = require('./quantri.js');
+// Chi DOC so cua quantri.js, khong ghi gi; tinh() chay o luong phu (baocao-dev-luong.js). Du lieu mau sinh trong bo nho luc hoi, khong bao gio vao co so du lieu.
+const BC = require('./baocao-tinh.js'), KT = require('./baocao-kytinh.js'), { hangCua } = require('./baocao-dev-luong.js');
 const TEP = { '/baocao-them.js': 'baocao-them.js', '/baocao-them.css': 'baocao-them.css' };
 const BUOC = { ngay: 89, tuan: 181, thang: 364, quy: 729, nam: 1825 }; // khoang mac dinh cua duong xu huong (so ngay lui)
 
@@ -21,6 +21,9 @@ function docSo(q, loai) {
     moi: q(`SELECT date(created / 1000, 'unixepoch', 'localtime') day, id pid FROM players WHERE 1 ${dk}`).all(...ts).filter(x => batDau && x.day >= batDau),
   };
 }
+
+// Tai khoan thu do cong cu Dev tao (dev_tk), va tai khoan da xoa bang cong cu do (dev_xoa: xoa xong thi khong con trong dev_tk)
+const maThu = q => new Set(q('SELECT pid FROM dev_tk UNION SELECT pid FROM dev_xoa').all().map(x => x.pid));
 
 // Du lieu mau: co dinh theo ngay hom nay, 800 ngay, 60 nguoi, co xu huong tang va nhip cuoi tuan
 function duLieuMau(homNay, soNgay = 800) {
@@ -47,10 +50,19 @@ function duLieuMau(homNay, soNgay = 800) {
   return { batDau: dau, ten, nguoi, tro: [...tro.values()], nguon, gio: [...gio.values()], moi };
 }
 
+// Chay o luong phu nen khong nap quantri.js o dau tep: maychoi.js trong do cung nghe lenh cua luong phu
+function tinh(q, { mau, loai, buoc, xt, xd, gt, gd, homNay, o, nguonTen }) {
+  const data = mau ? duLieuMau(homNay) : docSo(q, loai);
+  // Giu chan luon chi tinh nguoi that, du dang loc loai tai khoan nao
+  const giuChan = { tu: gt, den: gd, ...KT.giuChan(mau || loai === 'nguoi' ? data : docSo(q, 'nguoi'), gt, gd, homNay, mau ? undefined : maThu(q)) };
+  return { mau, loai, buoc, xt, xd, homNay, batDau: data.batDau, o, nguonTen, so: KT.soKy(data, o, homNay), xuHuong: KT.xuHuong(data, buoc, xt, xd, homNay), duBao: KT.duBaoHet(data, homNay), giuChan };
+}
+
 function gan({ store, Err, admin }) {
-  const { q } = store, bad = m => { throw new Err(400, m); };
+  const { NGUON } = require('./quantri.js'), hang = hangCua(store, Err), bad = m => { throw new Err(400, m); };
+  store.bcNen = o => hang.hoi('bc', o); // phan doc nang cua qt/bc (quantri.js) cung chay o luong nay
   const hom = () => new Date().toLocaleDateString('sv'); // theo gio may chu, cung cach voi so
-  function tinh(c) {
+  function hoi(c) {
     const g = k => c.query.get(k) || '', homNay = hom();
     const ngay = (k, md) => { const v = g(k); if (!v) return md; if (!/^\d{4}-\d\d-\d\d$/.test(v) || isNaN(Date.parse(v)) || new Date(v).toISOString().slice(0, 10) !== v || v < '2000-01-01' || v > '2100-01-01') bad('Ngày không hợp lệ.'); return v; };
     const mot = (k, ds, md) => { const v = g(k) || md; if (!ds.includes(v)) bad('Dữ liệu không hợp lệ'); return v; };
@@ -63,14 +75,15 @@ function gan({ store, Err, admin }) {
     const loai = mot('loai', ['nguoi', 'may', 'tatca'], 'nguoi'), buoc = mot('buoc', Object.keys(BUOC), 'thang');
     const xd = ngay('xd', homNay), xt = ngay('xt', BC.cong(xd, -BUOC[buoc]));
     if (xt > xd) bad('Ngày bắt đầu phải trước ngày kết thúc.');
-    const mau = g('mau') === '1', data = mau ? duLieuMau(homNay) : docSo(q, loai);
-    return { mau, loai, buoc, xt, xd, homNay, batDau: data.batDau, o, nguonTen: NGUON, so: KT.soKy(data, o, homNay), xuHuong: KT.xuHuong(data, buoc, xt, xd, homNay), duBao: KT.duBaoHet(data, homNay) };
+    const gd = ngay('gd', homNay), gt = ngay('gt', BC.cong(gd, -59));
+    if (gt > gd) bad('Ngày bắt đầu phải trước ngày kết thúc.'); if (BC.soNgay(gt, gd) > 731) bad('Mỗi kỳ tối đa 731 ngày.');
+    return hang.hoi('kytinh', { mau: g('mau') === '1', loai, buoc, xt, xd, gt, gd, homNay, o, nguonTen: NGUON });
   }
   return {
-    routes: { 'GET /api/admin/qt/bc/kytinh': admin(tinh) },
+    routes: { 'GET /api/admin/qt/bc/kytinh': admin(hoi) },
     file: p => Object.hasOwn(TEP, p) ? TEP[p] : null,
     html: (f, d) => f === 'admin.html' ? d.replace('</head>', '<link rel="stylesheet" href="baocao-them.css"></head>').replace('</body>', '<script src="baocao-them.js"></script></body>') : d,
-    dong() {},
+    dong: () => hang.dong(),
   };
 }
-module.exports = { gan, docSo, duLieuMau };
+module.exports = { gan, tinh, docSo, duLieuMau };

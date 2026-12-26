@@ -35,10 +35,12 @@
     get: (a, b, c) => {
       if (sql.startsWith('SELECT g FROM choi_do')) { const h = van[b]; return h && h[0] === c ? { g: h[1] } : undefined; }
       if (sql.startsWith('SELECT * FROM choi_van')) return lichSu.get(b);
+      if (sql.startsWith('SELECT luc FROM choi_van')) return { luc: Date.now() }; // ngay mo van, chi de tinh gioi han thua: goi tinh khong co
       return la(sql);
     },
     run: (...a) => {
       if (sql.startsWith('INSERT OR REPLACE INTO choi_do')) van[a[1]] = [a[2], a[3]];
+      else if (sql.startsWith('UPDATE choi_do SET g')) { if (van[a[2]]?.[1] === a[3]) van[a[2]][1] = a[0]; }
       else if (sql.startsWith('DELETE FROM choi_do')) delete van[a[1]];
       else if (sql.startsWith('INSERT INTO choi_van')) {
         const [, ma, tro, , cuoc, dat, tra, chip, ver, kq, kb, hu, cb] = a;
@@ -53,7 +55,7 @@
   const goiDev = (duong, body) => { try { const x = new XMLHttpRequest(); x.open('POST', '/api/dev/' + duong, false); x.setRequestHeader('Content-Type', 'application/json'); x.send(JSON.stringify(body)); return JSON.parse(x.responseText); } catch { return null; } };
   // Ham tao() cua kich ban doc cua dang dat, muc dat, van dang choi: chep sang khung luat truoc khi goi
   function datBien(tro, cuoc, live) {
-    const bien = { baucua: ['bets', cuoc.cua], xocdia: ['xdBets', cuoc.cua], sicbo: ['sbBets', cuoc.cua], roulette: ['bnBets.roulette', cuoc.cua], baccarat: ['bnBets.baccarat', cuoc.cua], longho: ['bnBets.longho', cuoc.cua], keno: ['knPicks', cuoc.so], khobau: ['kbN', cuoc.n], leothap: ['ltLv', cuoc.lv], thabi: ['tbLv', cuoc.lv], loto: ['loTo', cuoc.to] }[tro];
+    const bien = { baucua: ['bets', cuoc.cua], duathu: ['dtBets', cuoc.cua], xocdia: ['xdBets', cuoc.cua], sicbo: ['sbBets', cuoc.cua], roulette: ['bnBets.roulette', cuoc.cua], baccarat: ['bnBets.baccarat', cuoc.cua], longho: ['bnBets.longho', cuoc.cua], keno: ['knPicks', cuoc.so], khobau: ['kbN', cuoc.n], leothap: ['ltLv', cuoc.lv], thabi: ['tbLv', cuoc.lv], loto: ['loTo', cuoc.to] }[tro];
     if (bien && bien[1] !== undefined) L(`${bien[0]} = ${JSON.stringify(bien[1])}`);
     if (cuoc.muc !== undefined) L(`stake = ${JSON.stringify(cuoc.muc)}`);
     L(`w.live = ${JSON.stringify(live ?? {})}`);
@@ -85,7 +87,7 @@
     mine: c => JSON.parse(c.player.w), putW: (ng, moi) => { ng.moi = JSON.stringify(moi); return ng.ver + 1; },
     skTien: (prog, promos, id) => skTien(prog, promos, id), countPlays() {},
     publicCfg: () => ({ off: CFG.off || [], promos: activePromos(), tile: CFG.tile, sanh: CFG.sanh, phao: CFG.phao }),
-    sap, tay, xong: (s, dat, tra) => { fetch('/api/dev/chot', { method: 'POST', body: JSON.stringify({ id: s.id, bet: dat, back: tra }) }).catch(() => {}); },
+    cuDev: { sap, tay, xong: (s, dat, tra) => { fetch('/api/dev/chot', { method: 'POST', body: JSON.stringify({ id: s.id, bet: dat, back: tra }) }).catch(() => {}); } },
   });
   const nguoi = () => ({ id: 1, created: 1, name: 'Khách', ver: 1, w: JSON.stringify(w) });
 
@@ -96,7 +98,7 @@
       p = nguoi();
       let r;
       try { r = JSON.parse(JSON.stringify(routes['POST /api/choi']({ player: p, body: { uid: 1, ver: 1, ma: crypto.randomUUID(), tro, cuoc } }))); }
-      catch (e) { van = JSON.parse(truoc); if (!(e instanceof MayErr)) console.error(e); return { ok: false, status: e.status || 500, error: e.message, ...e.them }; }
+      catch (e) { van = JSON.parse(truoc); if (e.sau) { e.sau(); luu(); } if (!(e instanceof MayErr)) console.error(e); return { ok: false, status: e.status || 500, error: e.message, ...e.them }; }
       luu();
       const moi = JSON.parse(p.moi);
       for (const k of ['chip', 'live', 'so', 'log', 'played', 'prog', 'devBu']) if (moi[k] !== undefined) w[k] = moi[k];
@@ -105,7 +107,7 @@
       return { ...r, ok: true, status: 200 };
     },
   };
-  // Hai duong GET cua may chu ma dev/choi.js goi. Goi tinh khong co cam ket bam
+  // Hai duong GET cua may chu ma g/choi.js goi. Goi tinh khong co cam ket bam
   const f0 = window.fetch;
   window.fetch = (u, o) => {
     const tra = d => Promise.resolve(new Response(JSON.stringify(d)));

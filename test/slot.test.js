@@ -131,3 +131,42 @@ test('doi muc dat thi dong bang Tu quay, khong de muc lo ghi theo muc cu', () =>
   assert.equal(g.run(`(() => { const o = { hidden: true }; let doi; new Function('$', 'onStake', 'return ' + slOpen)(k => k === 'slTq' ? o : $(k), f => doi = f)('denlong'); o.hidden = false; doi(); return o.hidden; })()`), true);
   g.run('onLeave()');
 });
+// Dong ho gia: ghi lai hen gio dang chay de xem doi cau, dung va don
+const cauDo = t => {
+  const hen = new Map(); let so = 0;
+  Object.assign(t.ctx, { setInterval: (f, ms) => (hen.set(++so, { f, ms }), so), clearInterval: id => hen.delete(id) });
+  return () => [...hen.values()].filter(x => x.f === t.run('tqCauDoi')).map(x => x.ms);
+};
+test('cau day luat: cho thi doi moi 5 giay, quay hoac tu quay thi dung, dong tro thi don', () => {
+  const t = load('g/slot.js'), hen = cauDo(t);
+  t.run('PLAY.denlong()'); assert.deepEqual(hen(), [5000]);
+  t.run('slControls()'); assert.deepEqual(hen(), [5000]); // ve lai nut khong chong them hen gio
+  t.run('slBusy = true; slControls()'); assert.deepEqual(hen(), []);
+  t.run('slBusy = false; slAuto = 3; slControls()'); assert.deepEqual(hen(), []);
+  t.run('slAuto = 0; slControls()'); assert.deepEqual(hen(), [5000]);
+  t.run('PLAY.trungthu()'); assert.deepEqual(hen(), [5000]);
+  t.run('onLeave()'); assert.deepEqual(hen(), []);
+});
+test('cau day luat: doi vong tron tung cau, giam chuyen dong thi dung yen', () => {
+  const t = load('g/slot.js'), doi = calm => t.run(`(() => { const l = [1, 0, 0].map(x => { const s = new Set(x ? ['on'] : []); return { classList: { add: k => s.add(k), remove: k => s.delete(k), contains: k => s.has(k) } }; });
+    const f = new Function('still', 'document', 'return ' + tqCauDoi)(() => ${calm}, { querySelectorAll: () => l });
+    return Array.from({ length: 4 }, () => (f(), l.map(e => +e.classList.contains('on')).join(''))).join(' '); })()`);
+  assert.equal(doi(false), '010 001 100 010'); assert.equal(doi(true), '100 100 100 100');
+});
+test('cau day luat: 3-4 cau ngan, dung voi luat trong ma', () => {
+  for (const id of ['denlong', 'trungthu']) {
+    const c = get(`SL_GAME.${id}.cau`); assert.ok(c.length >= 3 && c.length <= 4);
+    for (const x of c) { assert.ok(x.length <= 56, x); assert.doesNotMatch(x, /undefined|NaN|sắp|suýt|gần trúng|may mắn|thử lại|quay tiếp|chơi thêm/i); }
+  }
+  const [d] = [get('SL_GAME.denlong.cau')], t = get('SL_GAME.trungthu.cau');
+  assert.match(d[0], /từ 3 hình.*cột 1/); assert.deepEqual(get(`[['lan','lan','xanh','tim','tim'], ['lan','lan','lan','tim','tim'], ['tim','lan','lan','lan','xanh']].map(x => slLine(x).pay > 0)`), [false, true, false]);
+  assert.ok(get(`Object.keys(SL_DL.p).filter(k => k !== 'wild').every(k => slLine(['wild', k, k, 'lixi', 'lixi']).sym === k)`)); assert.equal(g.run(`slLine(['lixi', 'wild', 'wild', 'wild', 'wild']).pay`), 0);
+  assert.equal(d[2], '3 · 4 · 5 lì xì trở lên được 8 · 12 · 15 lượt miễn phí.'); assert.deepEqual(get('SL_DL.free'), { 3: 8, 4: 12, 5: 15 });
+  assert.match(t[0], /^Đủ 8 hình/); assert.equal(t[2], 'Trúng nối tiếp: hệ số x1, x2, x3, x5, rồi giữ x8.');
+  assert.equal(g.run(`(() => { const r = slSeed(21); for (let i = 0; i < 2000; i++) for (const s of slTtRound(10, r).steps) { const dem = {}; s.grid.flat().forEach(k => dem[k] = (dem[k] || 0) + 1); if (Object.keys(dem).some(k => (dem[k] >= 8) !== s.hits.some(h => h.sym === k))) return 'sai'; } return 'ok'; })()`), 'ok');
+});
+test('man thang lon: rung dung mot lan', () => {
+  const t = load('g/slot.js', 'g/quay.js');
+  t.run('var soRung = 0; function rung() { soRung++; } PLAY.denlong(); slBigWin(1000, 10, slTok)'); assert.equal(t.run('soRung'), 1);
+  t.run('PLAY.caoboi(); qyBig(1000, 10, qyTok)'); assert.equal(t.run('soRung'), 2);
+});

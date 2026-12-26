@@ -38,6 +38,15 @@ if (document.createElementNS) {
     svg.insertAdjacentHTML('beforeend', `<text class="tb-noi ${m < 1 ? 'lo' : ''}" x="${Math.max(22, Math.min(258, x))}" y="192">x${m}</text>`);
     if (m >= 10) svg.querySelectorAll('.peg').forEach(p => { p.style.animationDelay = `${(226 - +p.getAttribute('y')) * 2}ms`; p.classList.add('tb-song'); });
   }
+  // Canh thang: noi cac dinh sao bi vua cham thanh chom sao; lai vua them sao bang; lai lon thi qua cau pha le moc giua troi dem, co vanh dai va he so
+  window.tbCanh = (bac, p, m) => {
+    const diem = p.map((k, r) => [140 + (k - r / 2) * 30, r < 8 ? 18 + r * 22 : 200]), to = bac === 3;
+    const bang = (x, y, d, i) => `<path class="tb-bang2" style="--i:${i}" d="M${x} ${y}l${-d} ${d * .55}l${d + 1.6} ${-d * .55 + 1.6}Z" fill="#dff3ff"/>`;
+    canhVao('#pegs', `<g class="canh tb-canh b${bac}">${CANH_MAU}${to ? '<rect class="canh-man" width="280" height="226" fill="#030a1c"/>' : ''}
+      <path class="tb-chom" pathLength="1" d="M${diem.map(q => q.join(' ')).join('L')}"/>${diem.slice(0, 8).map(([x, y], i) => canhSao(x, y, to ? 11 : 9, i)).join('')}
+      ${bac > 1 ? [[250, 14, 46], [96, 10, 34], [190, 40, 40], [60, 64, 30], [268, 84, 38], [130, 22, 28]].slice(0, to ? 6 : 3).map(([x, y, d], i) => bang(x, y, d, i)).join('') : ''}
+      ${to ? `${canhTia(140, 100, 150, 18)}<circle class="canh-hien" cx="140" cy="100" r="86" fill="url(#canhQ)"/><g class="tb-cau" style="--x:${diem[8][0] - 140}px"><path d="M66 112A76 17 -12 0 1 214 88" class="tb-vanh"/><image href="${HINH}bi.webp" x="96" y="56" width="88" height="88"/><path d="M66 112A76 17 -12 0 0 214 88" class="tb-vanh"/></g>${canhChu('x' + m, 140, 182, 44)}` : ''}</g>`);
+  };
   // Duong roi theo day re da chot: hang dau 0,13 s, nhanh dan toi 0,09 s; dinh bi cham loe sang; bi keo duoi sang
   window.tbRoi = (pts, p, xong) => {
     const bi = $('tbBi'), svg = $('pegs'), t0 = performance.now(), moc = [120];

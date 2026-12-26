@@ -7,6 +7,8 @@ const DEV_KICHBAN = (() => {
   const tru = (bo, bot) => { const s = new Set(bot.map(khoa)); return bo.filter(c => !s.has(khoa(c))); };
   // Bo bai du 52 la: dau o dau bo, rut lay tu cuoi bo theo dung thu tu ghi, phan con lai ngau nhien
   const bo = (dau, rut = []) => [...dau, ...tru(deck(), [...dau, ...rut]), ...rut.slice().reverse()];
+  // Sam Loc: phan con lai ngau nhien khong duoc cho may toi trang, neu khong kich ban hong
+  const boSam = dau => { for (;;) { const b = bo(dau); if (![1, 2, 3].some(p => smWhite(b.slice(p * 10, p * 10 + 10).map(tlCode)))) return b; } };
   const nhieuNhat = o => Object.entries(o).sort((a, b) => b[1] - a[1])[0]?.[0];
   // Poker Doi Bai: chia nam la roi (khong dung toi nam la muon ra), khi doi ca nam thi rnd chon dung cac la do
   const doi = muon => {
@@ -14,6 +16,11 @@ const DEV_KICHBAN = (() => {
     for (let r = 2; r < 15; r++) for (let s = 0; s < 4; s++) con.push([r, s]);
     return { bai: [...dau, ...tru(deck(), dau)], q: muon.map((c, i) => tru(con, [...dau, ...muon.slice(0, i)]).findIndex(x => khoa(x) === khoa(c))) };
   };
+  // Mau Binh: muoi ba la cua ban, muoi ba la cua nha cai
+  const mb = (me, cai) => ({ bai: bo([], me.flatMap((c, i) => [c, cai[i]])) });
+  const MB_TO = [[14, 0], [14, 3], [12, 0], [7, 0], [7, 2], [7, 1], [2, 0], [2, 1], [9, 2], [10, 2], [11, 2], [12, 2], [13, 2]], MB_NHO = [[2, 3], [3, 2], [4, 0], [3, 1], [3, 3], [5, 3], [6, 0], [8, 1], [4, 1], [4, 3], [6, 2], [8, 0], [10, 3]];
+  const MB_VUA = [[14, 2], [14, 1], [2, 0], [11, 2], [11, 0], [9, 2], [5, 3], [5, 0], [10, 2], [9, 3], [8, 1], [7, 3], [6, 2]], MB_CUOI = [[14, 0], [3, 2], [2, 2], [12, 3], [12, 0], [8, 2], [6, 0], [4, 1], [13, 2], [13, 1], [13, 0], [7, 2], [7, 1]];
+  const MB_NGANG = [[14, 1], [13, 0], [12, 2], [9, 2], [9, 3], [8, 3], [5, 1], [5, 2], [10, 3], [11, 1], [12, 0], [13, 2], [14, 3]];
   // Cao thap: moi la la rnd(13) roi rnd(4)
   const la = (...bac) => ({ q: bac.flatMap((r, i) => [r - 2, i % 4]) });
   // Giay bai 8 bo giu nguyen giua cac van nen phai tim la luc rut
@@ -35,7 +42,31 @@ const DEV_KICHBAN = (() => {
   // Lo To: thu tu bi muon ra, di theo cach xao cua loRut; to dang cam la loTo
   const biLoto = muon => { const a = Array.from({ length: 90 }, (_, i) => i + 1); return { q: muon.map((t, i) => { const j = a.indexOf(t); [a[i], a[j]] = [a[j], a[i]]; return j - i; }) }; };
   const ngoaiTo = () => Array.from({ length: 90 }, (_, i) => i + 1).filter(n => !loTo.flat().includes(n)).map(n => [rnd(1e6), n]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
+  // Dua Thu: ep ca thu hang theo cach rut cua dtRut (moi lan lay mot con trong cac con con lai)
+  const dtEp = thu => { const con = DT.map(x => [x[0], x[2]]); return { q: thu.map(k => { const i = con.findIndex(c => c[0] === k), v = con.slice(0, i).reduce((s, c) => s + c[1], 0); con.splice(i, 1); return v; }) }; };
+  const dtDau = (...dau) => dtEp([...dau, ...DT.map(x => x[0]).filter(k => !dau.includes(k))]);
+  const dtTraCon = k => (dtBets[k] || 0) * DT_HE[k], dtXep = () => DT.map(x => x[0]).sort((a, b) => dtTraCon(a) - dtTraCon(b));
+  const dtKhac = () => dtXep()[0]; // con khong dat (hoac dat tra it nhat)
   return {
+    // Lieng chia xen ke tu cuoi bo: ban, may 1, 2, 3. Ba may trong ca ba van deu du manh de theo o moi cap
+    lieng: {
+      thang: kb('Sáp Át', 'Bạn ba lá A, ba máy đều Ảnh: bấm Theo gà hay Tố đều thắng cả gà', () => ({ bai: bo([], [[14, 3], [11, 0], [11, 1], [11, 2], [14, 2], [12, 0], [12, 1], [12, 2], [14, 1], [13, 0], [13, 1], [13, 2]]) })),
+      thua: kb('Máy có Sáp', 'Bạn 1 điểm, Tuyết Lan ba lá A: theo là thua', () => ({ bai: bo([], [[2, 0], [14, 3], [11, 1], [11, 2], [3, 0], [14, 2], [12, 1], [12, 2], [6, 1], [14, 1], [13, 1], [13, 2]]) })),
+      suyt: kb('Suýt: 9 điểm thua Ảnh', 'Bạn 9 điểm, ba máy đều Ảnh', () => ({ bai: bo([], [[2, 0], [11, 0], [11, 1], [11, 2], [3, 0], [12, 0], [12, 1], [12, 2], [4, 1], [13, 0], [13, 1], [13, 2]]) })),
+    },
+    // Mau Binh chia xen ke tu cuoi bo: ban, nha cai. Bam Xep goi y roi Chot
+    maubinh: {
+      thang: kb('Ăn cả ba chi', 'Bấm Xếp gợi ý rồi Chốt: đôi A, cù lũ 7, thùng phá sảnh, x2,1', () => mb(MB_TO, MB_NHO)),
+      nho: kb('Ăn hai chi', 'Bấm Xếp gợi ý rồi Chốt: thua chi cuối, x1,2', () => mb(MB_VUA, MB_CUOI)),
+      thua: kb('Nhà cái ăn cả ba chi', 'Nhà cái có đôi A, cù lũ 7, thùng phá sảnh', () => mb(MB_NHO, MB_TO)),
+      suyt: kb('Suýt: bằng bài cả ba chi', 'Hai bên cùng bậc bài, bằng nhau thì nhà cái ăn', () => mb(MB_NGANG, MB_NGANG.map(([r, s]) => [r, (s + 2) % 4]))),
+    },
+    duathu: {
+      nho: kb('Con đặt về nhất, lời ít nhất', 'Con bạn đặt có mức trả nhỏ nhất mà vẫn lời về nhất', () => dtDau(dtXep().find(k => dtTraCon(k) > Object.values(dtBets).reduce((a, b) => a + b, 0)) ?? dtXep().at(-1))),
+      lon: kb('Con đặt trả cao nhất về nhất', 'Con bạn đặt trả nhiều nhất về nhất', () => dtDau(dtXep().at(-1))),
+      truot: kb('Con bạn không đặt về nhất', 'Đặt cả sáu con thì con trả ít nhất về nhất', () => dtDau(dtKhac())),
+      suyt: kb('Suýt: con đặt về nhì', 'Con bạn đặt trả nhiều nhất về sát sau con khác', () => { const a = dtXep().at(-1); return dtDau(dtXep().find(k => k !== a), a); }),
+    },
     loto: {
       kinhsom: hu('Kinh ở bi thứ 5', 'Hàng đầu đủ ngay 5 bi đầu', () => biLoto([...loTo[0], ...ngoaiTo()].slice(0, 60))),
       nho: kb('Kinh ở bi thứ 50: x2', 'Hàng đầu đủ ở bi thứ 50', () => { const k = ngoaiTo(); return biLoto([...loTo[0].slice(0, 4), ...k.slice(0, 45), loTo[0][4], ...k.slice(45, 55)]); }),
@@ -55,10 +86,10 @@ const DEV_KICHBAN = (() => {
       suyt: kb('Suýt: hai con, thiếu một', 'Hai viên ra con bạn đặt nhiều nhất, viên cuối ra con bạn đặt ít nhất. Vẫn trả cho hai viên trúng', () => { const k = Object.keys(BC), a = k.indexOf(nhieuNhat(bets)); return { q: [a, a, k.indexOf(k.filter((x, i) => i !== a).sort((x, y) => (bets[x] || 0) - (bets[y] || 0))[0])] }; }),
     },
     xidach: {
-      xidach: kb('Xì dách', 'Hai lá đầu A và K: 21 điểm, ăn 3:2', () => ({ bai: bo([], [[14, 0], [13, 3], [9, 0], [7, 3]]) })),
-      xiban: kb('Xì bàn', 'Hai lá đầu là A A, rút thêm được 21. Luật hiện tại tính A A là 12 điểm, không thưởng riêng', () => ({ bai: bo([], [[14, 0], [14, 3], [13, 0], [6, 1], [9, 2], [13, 1]]) })),
-      ngulinh: kb('Ngũ linh', 'Rút ba lần được năm lá 20 điểm, rồi bấm Dừng. Luật hiện tại không thưởng riêng, thắng 1:1', () => ({ bai: bo([], [[2, 0], [3, 1], [10, 2], [7, 3], [4, 0], [5, 1], [6, 2]]) })),
-      nhacai: kb('Nhà cái xì dách', 'Bạn 19 điểm, nhà cái có A và K', () => ({ bai: bo([], [[10, 0], [9, 3], [14, 1], [13, 2]]) })),
+      xidach: kb('Xì dách', 'Hai lá đầu A và K: trả x2,5, kết thúc ngay', () => ({ bai: bo([], [[14, 0], [13, 3], [9, 0], [7, 3]]) })),
+      xiban: kb('Xì bàng', 'Hai lá đầu là A A: trả x4, kết thúc ngay', () => ({ bai: bo([], [[14, 0], [14, 3], [13, 0], [6, 1]]) })),
+      ngulinh: kb('Ngũ linh', 'Rút ba lần được năm lá 20 điểm: tự hết lượt, trả x3', () => ({ bai: bo([], [[2, 0], [3, 1], [10, 2], [7, 3], [4, 0], [5, 1], [6, 2]]) })),
+      nhacai: kb('Nhà cái xì dách', 'Bạn 19 điểm, nhà cái có A và K: thua ngay, chỉ mất tiền cược', () => ({ bai: bo([], [[10, 0], [9, 3], [14, 1], [13, 2]]) })),
       suyt: kb('Suýt: rút thành 22', 'Bạn 16 điểm, bấm Rút ra 6 thành 22', () => ({ bai: bo([], [[10, 0], [6, 3], [9, 1], [8, 2], [6, 0]]) })),
     },
     // Bai Cao rut xen ke: ban, cai, ban, cai, ban, cai
@@ -107,17 +138,22 @@ const DEV_KICHBAN = (() => {
       chatheo: kb('Chặt heo', 'Máy đánh heo ngay trước lượt đầu của bạn, bạn có tứ quý để chặt', () => ({ bai: DEV_CHATHEO.map(tlPair), truoc: 1, cap: 1 })),
       suyt: kb('Suýt: tới trắng thiếu lá A', 'Bạn có đủ từ 3 tới K, thiếu A mới thành sảnh rồng. Bảy Phong có bốn con 2 và tới trắng', () => ({ bai: bo([...[3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13].map((r, i) => [r, i % 4]), [3, 1], [4, 2], ...[0, 1, 2, 3].map(s => [2, s])]) })),
     },
+    samloc: {
+      toitrang: kb('Tới trắng sảnh mười lá', 'Bạn có đủ 3 tới Q, thắng ngay', () => ({ bai: boSam([3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((r, i) => [r, i % 4])), truoc: 0 })),
+      sam: kb('Bài báo Sâm chắc thắng', 'Bạn có ba con 2, ba con A, ba con K và một lá 3: báo Sâm rồi ra 2, A, K trước, lá 3 sau cùng', () => ({ bai: boSam([[2, 0], [2, 1], [2, 2], [14, 0], [14, 1], [14, 2], [13, 0], [13, 1], [13, 2], [3, 0]]) })),
+      suyt: kb('Suýt: tới trắng thiếu một lá', 'Bạn có 3 tới J, lá thứ mười là K nên không thành sảnh. Bảy Phong có bốn con 2 và tới trắng', () => ({ bai: bo([...[3, 4, 5, 6, 7, 8, 9, 10, 11, 13].map((r, i) => [r, i % 4]), ...[0, 1, 2, 3].map(s => [2, s])]) })),
+    },
     demla: {
       toitrang: kb('Tới trắng sảnh rồng', 'Bạn có đủ 3 tới A, ba nhà còn lại trả mỗi nhà 13 lá', () => ({ bai: bo([3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 2].map((r, i) => [r, i % 4])), truoc: 0 })),
       suyt: kb('Suýt: tới trắng thiếu lá A', 'Bạn thiếu A mới thành sảnh rồng. Bảy Phong có bốn con 2 và tới trắng, bạn trả 13 lá', () => ({ bai: bo([...[3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13].map((r, i) => [r, i % 4]), [3, 1], [4, 2], ...[0, 1, 2, 3].map(s => [2, s])]) })),
     },
     phom: {
       u: kb('Ù ngay', 'Bạn đi đầu với ba phỏm và một lá lẻ, ù khi vừa chia', () => ({ bai: bo([], [[3, 0], [3, 1], [3, 2], [9, 0], [9, 1], [9, 3], [5, 3], [6, 3], [7, 3], [13, 0]]), truoc: 0 })),
-      mayu: kb('Máy ù ngay', 'Mèo Mun đi đầu và ù khi vừa chia, bạn thua', () => {
+      mayu: kb('Máy ù ngay', 'Tuyết Lan đi đầu và ù khi vừa chia, bạn thua', () => {
         const u = [[4, 0], [4, 1], [4, 2], [10, 0], [10, 1], [10, 3], [6, 2], [7, 2], [8, 2], [13, 0]], b = tru(deck(), u);
         return { bai: [...b.slice(9), ...u, ...b.slice(0, 9)], truoc: 1 };
       }),
-      suyt: kb('Suýt: ù thiếu một lá', 'Bạn có hai phỏm và đôi J, thêm một lá J là ù. Mèo Mun đi đầu và ù trước', () => {
+      suyt: kb('Suýt: ù thiếu một lá', 'Bạn có hai phỏm và đôi J, thêm một lá J là ù. Tuyết Lan đi đầu và ù trước', () => {
         const u = [[4, 0], [4, 1], [4, 2], [10, 0], [10, 1], [10, 3], [6, 2], [7, 2], [8, 2], [13, 0]];
         const ban = [[3, 0], [3, 1], [3, 3], [9, 0], [9, 1], [9, 3], [11, 0], [11, 1], [5, 3]];
         return { bai: [...tru(deck(), [...u, ...ban]), ...u, ...ban], truoc: 1 };
@@ -135,7 +171,7 @@ const DEV_KICHBAN = (() => {
       suyt: kb('Suýt: 2 lì xì', 'Hai lì xì, thiếu một để vào lượt miễn phí, không dòng nào trúng', () => den(['lixi', 'xanh', 'xanh', 'tim', 'tim', 'tim', 'quat', 'quat', 'quat', 'lixi', 'banh', 'banh', 'trong', 'trong', 'trong'])),
     },
     caoboi: {
-      canhtruong: hu('Toàn Cảnh trưởng', 'Hai cột ngoài là Cảnh trưởng, ba cột giữa toàn huy hiệu x3: 6.561 cách x30', () => quay('caoboi', [0, 1, 2, 3, 4].flatMap(c => lap(3, c % 4 ? 'w3' : 'chon')))),
+      canhtruong: hu('Toàn Cặp súng lục', 'Hai cột ngoài là Cặp súng lục, ba cột giữa toàn huy hiệu x3: 6.561 cách x30', () => quay('caoboi', [0, 1, 2, 3, 4].flatMap(c => lap(3, c % 4 ? 'w3' : 'chon')))),
       tem5: hu('5 tem thư', 'Năm tem: 20 lượt miễn phí. Các lượt miễn phí ngẫu nhiên', () => quay('caoboi', ['a', 'k', 'q', 'ung', 'noi'].flatMap(k => ['tem', k, k]))),
       truot: kb('Không trúng', 'Không hình nào nối đủ 3 cột', () => quay('caoboi', ['a', 'k', 'q', 'ung', 'noi'].flatMap(k => lap(3, k)))),
       suyt: kb('Suýt: 2 tem thư', 'Hai tem, thiếu một để vào lượt miễn phí, không trúng', () => quay('caoboi', ['tem', 'a', 'a', 'k', 'k', 'k', 'q', 'q', 'q', 'tem', 'ung', 'ung', 'noi', 'noi', 'noi'])),
@@ -164,7 +200,7 @@ const DEV_KICHBAN = (() => {
       suyt: kb('Suýt: hai sao biển', 'Hàng đầu có hai Sao biển, ô thứ ba trượt', () => ({ q: ['sao', 'sao', 'oc', 'oc', 'song', 'oc', 'song', 'oc', 'song'].map(k => RV_BAG.indexOf(k)) })),
     },
     thantai: {
-      than: hu('5 đường Thần Tài', 'Cả 9 ô là tượng Thần Tài', () => ({ q: lap(9, TN_TUI.indexOf('than')) })),
+      than: hu('5 đường Hũ vàng', 'Cả 9 ô là Hũ vàng', () => ({ q: lap(9, TN_TUI.indexOf('than')) })),
       truot: kb('Không đường nào', 'Cả 5 đường đều trượt', () => ({ q: ['nen', 'coc', 'nen', 'coc', 'nen', 'coc', 'coc', 'nen', 'coc'].map(k => TN_TUI.indexOf(k)) })),
       suyt: kb('Suýt: hai thỏi vàng', 'Hàng đầu có hai Thỏi vàng, ô thứ ba trượt', () => ({ q: ['nen', 'nen', 'coc', 'coc', 'holo', 'coc', 'holo', 'coc', 'holo'].map(k => TN_TUI.indexOf(k)) })),
     },
@@ -235,7 +271,7 @@ const DEV_KICHBAN = (() => {
     },
     // Thu tu rut: Con, Cai, Con, Cai, la ba cua Con, la ba cua Cai
     baccarat: {
-      hoa: hu('Hòa 9-9', 'Hai bên 9 điểm ngay hai lá đầu, cửa Hòa ăn 9:1', () => giay([4, 0], [5, 1], [5, 2], [4, 3], [2, 0], [2, 1])),
+      hoa: hu('Hòa 9-9', 'Hai bên 9 điểm ngay hai lá đầu, cửa Hòa ăn 8:1', () => giay([4, 0], [5, 1], [5, 2], [4, 3], [2, 0], [2, 1])),
       laba: kb('Hai bên rút lá ba', 'Con 7, Cái rút lá ba được 8 và thắng', () => giay([10, 0], [13, 1], [5, 2], [3, 3], [2, 0], [5, 1])),
       hoalaba: hu('Hòa sau lá ba', 'Hai bên cùng rút lá ba, hòa 9-9', () => giay([2, 0], [13, 1], [3, 2], [3, 3], [4, 0], [6, 1])),
       suyt: kb('Suýt: Con 8, Cái 9', 'Con thua đúng 1 điểm', () => giay([4, 0], [5, 1], [4, 2], [4, 3])),

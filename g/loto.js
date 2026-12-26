@@ -67,8 +67,8 @@ function loBang() {
 PLAY.loto = (msg = 'Chọn mức rồi dò số') => {
   loTo ||= loTaoTo();
   const p = typeof TILE === 'object' ? TILE.nay.loto : undefined, khoa = loBan ? ' disabled' : '';
-  $('body').innerHTML = `<h2>Lô Tô</h2>${balance(loBan ? w.chip - loVan.back : w.chip)}
-    <div class="lo-to" id="loTo">${loToHtml()}</div>
+  $('body').innerHTML = `<h2>Lô Tô</h2>${balance(loBan ? w.chip - loVan.che : w.chip)}
+    <div class="lo-to" id="loTo" aria-busy="${loBan}">${loToHtml()}</div>
     <div class="lo-keu"><button class="go alt" id="loDoi"${khoa}>Đổi tờ</button><span class="lo-bi" id="loBi">?</span><small id="loDem"></small></div>
     <p class="msg" id="loMsg" role="status">${msg}</p>${chipsRow()}
     <div class="lo-nut"><button class="go alt" id="loNhanh" aria-pressed="${loNhanh}">Dò nhanh</button><button class="go" id="loDo"${khoa}>Dò số</button></div>
@@ -85,18 +85,19 @@ PLAY.loto = (msg = 'Chọn mức rồi dò số') => {
   $('loDo').onclick = () => {
     if (loBan) return;
     if (!pay(stake)) return PLAY.loto(need);
-    const bi = loRut(), bet = stake, back = tron(bet * loXet(loTo, bi).he);
+    const bi = loRut(), bet = stake, back = tron(bet * loXet(loTo, bi).he), truoc = w.chip;
     settle('loto', bet, back);
-    loDien(bi, loTo, bet, back);
+    loDien(bi, loTo, bet, back, w.chip - truoc); // settle co the cong them no hu
   };
   onLeave = loStop;
 };
-// Dien lai mot van da chot: dung chung voi van do may chu rut (dev/choi.js). Nhip keu khong phu thuoc ket qua
-function loDien(bi, to, bet, back) {
+// Dien lai mot van da chot: dung chung voi van do may chu rut (g/choi.js). Nhip keu khong phu thuoc ket qua.
+// che: chip da vao vi (tien tra va no hu), chua cho thay khi dang keu so
+function loDien(bi, to, bet, back, che = back) {
   loStop();
   loTo = to;
   const kq = loXet(to, bi), net = back - bet, het = kq.k || LO_BI, tok = loTok;
-  loVan = { bi, kq, back };
+  loVan = { bi, kq, back, che };
   const xong = () => {
     loBan = false;
     PLAY.loto(`${kq.k ? `Kinh ở bi thứ ${kq.k}!` : 'Chưa kinh.'} ${outcome(net)}`);

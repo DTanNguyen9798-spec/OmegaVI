@@ -21,7 +21,10 @@ Cửa hàng là bản mô phỏng, không thu tiền và không hỏi số thẻ
 Tôi quên mật khẩu thì làm sao?|What if I forget my password?
 Bấm Quên mật khẩu ở sảnh.|Tap "Forgot password" in the lobby.
 Dùng mã khôi phục được cấp lúc tạo tài khoản, hoặc gửi yêu cầu để người quản lý duyệt.|Use the recovery code issued when the account was created, or send a request for an administrator to approve.
-Tạo xong sẽ hiện mã khôi phục một lần: chép lại để dùng khi quên mật khẩu.|A recovery code is shown once after sign-up: write it down in case you forget your password.
+Mất mã khôi phục: gửi yêu cầu hỗ trợ|Lost your recovery code: send a support request
+Tài khoản đang tạm khóa vì có người báo bị chiếm.|This account is temporarily locked because someone reported it as taken over.
+Vào trang Quên mật khẩu: dùng mã phiếu để đặt mật khẩu mới.|Go to the Forgot password page: use your ticket code to set a new password.
+Nếu bạn không báo việc này, gửi yêu cầu hỗ trợ ở đó ngay.|If you did not report this, send a support request there right away.
 Quên mật khẩu?|Forgot password?
 Có yêu cầu đặt lại mật khẩu tài khoản của bạn.|Someone asked to reset the password of your account.
 Xem ngay|Check now
@@ -111,8 +114,6 @@ Xác nhận nâng mức từ|Confirm the increase from
 Lưu hạn mức|Save limits
 Tự khóa mua|Lock my purchases
 Đã khóa thì không mở sớm được.|A lock cannot be lifted early.
-# giờ|# hours
-# ngày|# days
 Vĩnh viễn|Permanent
 Lịch sử đơn|Order history
 Đơn|Order
@@ -146,7 +147,6 @@ Mức nâng sẽ chờ # giờ.|The increase will wait # hours.
 Đã lưu hạn mức.|Limits saved.
 Đã khóa mua.|Purchases locked.
 Cửa hàng mô phỏng không nhận thông tin thanh toán hay dữ liệu lạ.|The simulated shop accepts no payment details or unknown data.
-Thiếu khóa chống gửi trùng.|Missing duplicate-protection key.
 Khóa này đã dùng cho gói khác.|This key was already used for another pack.
 Hãy xác nhận bạn từ # tuổi trước khi mua.|Confirm you are # or older before buying.
 Gói này đang tạm ngừng.|This pack is currently unavailable.
@@ -204,6 +204,7 @@ Hủy lệnh|Cancel request
 Rút giả lập, không có tiền nào được chuyển.|Simulated withdrawal, no money is sent.
 Giữ lại # chip.|# chips will be held.
 Đã gửi lệnh rút, chip đang được giữ.|Withdrawal sent; the chips are on hold.
+Lệnh rút này đã gửi từ trước, không giữ thêm chip.|This withdrawal was already sent; no more chips are held.
 Đã hủy, chip đã về ví.|Cancelled; the chips are back in your wallet.
 Tổng nạp giả lập|Total simulated deposits
 Bạn đã có nhân viên phụ trách riêng.|You have your own account manager.
@@ -256,7 +257,6 @@ Nhận từ lệnh rút|Received from a withdrawal
 Trang giả lập không nhận thông tin thanh toán hay dữ liệu lạ.|The simulated pages accept no payment details or unknown data.
 Số tiền từ # đến # USD giả lập.|The amount must be # to # simulated USD.
 Nội dung tối đa # ký tự.|The note can have at most # characters.
-Khóa này đã dùng cho lệnh khác, không áp dụng.|This key was already used for another request; nothing was applied.
 Chỉ nhận mã thẻ cào giả lập có tiền tố GIA-.|Only simulated card codes starting with GIA- are accepted.
 Mã thẻ giả lập không đúng hoặc đã dùng.|The simulated card code is wrong or already used.
 Chọn tài khoản nhận giả.|Choose a fake receiving account.
@@ -271,6 +271,11 @@ Bàn riêng Rồng Hổ|Private Dragon Tiger table
 Cùng luật, cùng tỉ lệ trả và cùng cách rút kết quả với bàn Rồng Hổ chung.|Same rules, same payouts and same way of drawing results as the public Dragon Tiger table.
 Bàn riêng mở từ hạng Vàng.|The private table opens from the Gold tier.
 Bàn Rồng Hổ chung có cùng luật và tỉ lệ trả.|The public Dragon Tiger table has the same rules and payouts.
+Hạng của bạn đã đổi nên bạn không còn vào được bàn riêng.|Your tier has changed, so you can no longer enter the private table.
+Chip này vẫn là của bạn.|These chips are still yours.
+Bấm nút dưới đây để lấy về, hoặc dùng ở các bàn Casino Live chung.|Press the button below to take them back, or use them at the public Casino Live tables.
+Bạn còn cược đang chờ kết quả.|You still have a bet waiting for its result.
+Thắng hay hoàn thì chip về đây khi ván xong.|Winnings or refunds will arrive here when the round ends.
 Mở kết quả|Revealing the result
 Xóa cược|Clear bets
 Số chip mang vào bàn|Chips to bring to the table
@@ -283,6 +288,334 @@ Khi rút, # chip đổi # USD giả lập.|When you withdraw, # chips equal # si
 Số tiền quá nhỏ, chưa đổi được chip nào.|The amount is too small for even one chip.
 Nội dung có dãy số dài giống số tài khoản hay số điện thoại. Hãy xóa dãy số đó, chỉ ghi tên tài khoản.|The note has a long number that looks like an account or phone number. Remove it and write only the account name.
 Tài khoản còn lệnh rút giả lập đang chờ. Hủy lệnh đó trong trang Nạp, rút và VIP rồi xóa.|This account still has a pending simulated withdrawal. Cancel it on the Deposit, withdraw and VIP page, then delete.
+Cam kết ván này|This round's commitment
+Đang lấy cam kết…|Getting the commitment…
+Chưa lấy được cam kết. Vẫn đặt được, biên lai sẽ ghi bạn chưa nhận cam kết.|Could not get the commitment. You can still bet; the receipt will say you had not received it.
+Máy chủ đã khóa hạt của ván bằng mã này trước khi bạn đặt.|The server locked this round's seed with this code before you bet.
+Xem biên lai|View receipts
+Tài khoản này đã bị xóa.|This account has been deleted.
+Mở trang Ván của tôi ở sảnh (/toi) để đặt giới hạn cược, giới hạn thời gian chơi hoặc tự khóa đặt cược.|Open My rounds in the lobby (/toi) to set betting limits, play time limits or lock your betting.
+Giới hạn chơi|Play limits
+Hôm nay bạn đã chơi # giờ.|You have played # h today.
+Hôm nay bạn đã chơi # giờ # phút.|You have played # h # min today.
+Tỉ lệ trả công khai|Published payout rates
+Tỉ lệ trả là trung bình dài hạn của rất nhiều ván, không phải lời hứa cho ván sắp tới.|The payout rate is a long-run average over a great many rounds, not a promise about the next one.
+Ván sau không bù cho ván trước.|Later rounds do not make up for earlier ones.
+Cách đọc các con số|How to read these numbers
+Đang công bố|Published
+mức tính bằng công thức từ luật và bảng trả của trò, áp dụng như nhau cho mọi người.|calculated from the game's rules and paytable, the same for everyone.
+Trò có nhiều cửa thì ghi mức thấp nhất và cao nhất.|Games with several bets show the lowest and highest rate.
+Đo được|Measured
+tổng chip trả chia tổng chip đặt của các ván đã xong trong # ngày gần nhất, kể từ lần đổi tỉ lệ gần nhất.|total chips paid divided by total chips bet over finished rounds in the last # days, counted from the latest rate change.
+Khoảng sai số #%|#% margin of error
+tính từ độ chênh thật giữa các ván.|calculated from the actual spread between rounds.
+Khoảng rộng nghĩa là số đo còn dao động nhiều.|A wide range means the measurement still varies a lot.
+Trò có giải lớn hiếm gặp thì sai số thật có thể rộng hơn.|For games with rare big prizes the true error may be wider.
+Cứ khoảng # trò thì có # trò mà tỉ lệ thật nằm ngoài khoảng, chỉ do ngẫu nhiên.|In about every # games, # will have a true rate outside the range purely by chance.
+Đo được cao hay thấp không cho biết ván tới thắng hay thua.|A high or low measurement does not tell you whether the next round wins or loses.
+Số ván làm tròn xuống hàng trăm.|Round counts are rounded down to the nearest hundred.
+Không tính tài khoản máy, tài khoản thử và ván bị ép kết quả.|Bot accounts, test accounts and rounds with a forced result are not counted.
+Ở Casino Live, mỗi ván của bàn tính là một ván.|In Casino Live, each table round counts as one round.
+Số liệu lúc|Figures as of
+Tìm trò|Find a game
+Không tìm thấy trò nào.|No games found.
+Chưa đủ ván để công bố|Not enough rounds to publish
+Chưa đủ người chơi để công bố|Not enough players to publish
+Không có mức công bố|No published rate
+Trò này không chỉnh được tỉ lệ trả.|The payout rate of this game cannot be adjusted.
+Kết quả phụ thuộc lúc bạn rút hay dừng nên không có một con số chung.|The result depends on when you draw or stand, so there is no single figure.
+Bài đối kháng: kết quả do lá bài và cách đánh.|Player-versus-player cards: the result depends on the cards and how they are played.
+Phế #% tính trên số chip người nhất thu được.|A #% fee is taken from the chips the first-place player collects.
+Đo từ ngày|Measured since
+Mức công bố tính cho từng bước.|The published rate is per step.
+Ván đi nhiều bước thì tỉ lệ của cả ván thấp hơn.|Over several steps, the rate for the whole round is lower.
+Mức công bố từng cửa|Published rate for each bet
+Cửa|Bet type
+Tỉ lệ trả|Payout rate
+Lịch sử đổi tỉ lệ|Rate change history
+Chưa đổi tỉ lệ lần nào.|The rate has never been changed.
+Chỉ hiện # lần đổi gần nhất.|Only the latest # changes are shown.
+Mục|Item
+Cũ|Old
+Mức chung|Overall rate
+Mặc định|Default
+Theo mức chung|Follows the overall rate
+Tắt|Off
+Giá|Price
+Bắt|Catch
+Phí|Fee
+# lần, cơ hội #/#|# times, chance #/#
+Nổ hũ: cơ hội #/# nhận thêm # lần số chip đã đặt.|Jackpot: a #/# chance to receive an extra # times the chips bet.
+Trung bình cộng thêm #%, chưa nằm trong mức công bố nhưng có trong số đo được.|On average this adds #%, which is not in the published rate but is in the measured one.
+chưa trừ phí đổi # chip.|before the # chip switching fee.
+Phí này tính vào chip đặt nên tỉ lệ đo được có thể thấp hơn mức công bố.|The fee counts as chips bet, so the measured rate can be lower than the published one.
+Mức Êm|Calm level
+Mức Gắt|Wild level
+Không tính được: các ván trả y như nhau.|Cannot be calculated: every round paid the same.
+Dưới # ván, hoặc tiền cược dồn vào quá ít ván, thì ghi chưa đủ ván.|Below # rounds, or when the bets are concentrated in too few rounds, we say there are not enough rounds.
+Dưới # người chơi, hoặc một người chiếm quá nửa số ván hay tiền cược, thì ghi chưa đủ người chơi.|With fewer than # players, or when one player accounts for more than half of the rounds or the chips bet, we say there are not enough players.
+Nổ hũ: bạn nhận thêm # chip.|Jackpot: you got # extra chips.
+Bàn Casino Live cùng tên áp cùng mức nổ hũ này.|The Live Casino table of the same name uses this same jackpot.
+Vượt giới hạn thua mỗi ngày bạn đã đặt: # chip.|Over the daily loss limit you set: # chips.
+Hôm nay bạn còn được thua # chip, lệnh này có thể thua #.|You can still lose # chips today; this bet could lose #.
+Lỗi #|Error #
+Trình duyệt chỉ cho tính khi mở bằng localhost hoặc HTTPS.|The browser only allows this calculation over localhost or HTTPS.
+Đã mở hạt: kiểm được|Seed revealed: can be checked
+VÁN BỊ ÉP: kết quả do quản trị sắp, không phải ngẫu nhiên|FORCED ROUND: the result was set by an administrator, not random
+Đang chơi: hạt chưa mở|In progress: seed not revealed yet
+Ván cũ, không có cam kết|Old round, no commitment
+Ván bị ngắt: đã hoàn chip, không rút kết quả|Round interrupted: chips refunded, no result drawn
+Cam kết và hạt của bạn khớp với bản máy này lưu lúc đặt.|The commitment and your seed match the copy this device saved when you bet.
+KHÔNG KHỚP VỚI BẢN MÁY NÀY LƯU LÚC ĐẶT: cam kết hoặc hạt trong biên lai đã khác lúc bạn đặt.|DOES NOT MATCH THE COPY SAVED ON THIS DEVICE: the commitment or seed in the receipt differs from when you bet.
+Đừng tin kết quả kiểm lại của ván này.|Do not trust the re-check of this round.
+Không đối chiếu được: máy này không có bản lưu cam kết của ván (đặt ở máy khác, ván đã cũ, hoặc đã xóa dữ liệu trang).|Cannot compare: this device has no saved commitment for the round (bet on another device, old round, or site data cleared).
+Nếu máy chủ đổi hạt sau ván thì trang này không phát hiện được.|If the server changed the seed after the round, this page cannot detect it.
+Kết quả tính lại khác kết quả ghi trong biên lai.|The recalculated result differs from the one on the receipt.
+Tiền trả: tính lại ra #, biên lai ghi #.|Payout: recalculated #, receipt says #.
+Nổ hũ: tính lại ra #, biên lai ghi #.|Jackpot: recalculated #, receipt says #.
+Tiền đặt: tính lại ra #, biên lai ghi #.|Bet: recalculated #, receipt says #.
+Mức trả ghi trong biên lai khác mức màn chơi gửi lúc đặt, hoặc không hợp lệ.|The payout level on the receipt differs from the one the game screen sent with the bet, or is invalid.
+Dãy số không đúng thứ tự hoặc số lượng mà luật trò cần.|The numbers do not have the order or count the game rules need.
+Lệnh hoặc kết quả trong biên lai không chạy được theo luật trò.|The moves or the result on the receipt cannot be played under the game rules.
+Chưa tính lại được trò này: kết quả và tiền trả chưa được kiểm.|This game cannot be recalculated yet: the result and payout have not been checked.
+Không đủ dữ liệu để tính lại: biên lai chỉ ghi phần đầu của ván dài.|Not enough data to recalculate: the receipt only holds the first part of a long round.
+Không đủ dữ liệu để tính lại: biên lai của ván này không ghi mức trả lúc mở ván.|Not enough data to recalculate: this receipt does not record the payout level when the round opened.
+Không chạy được phần tính lại trên máy này: kết quả và tiền trả chưa được kiểm.|The recalculation could not run on this device: the result and payout have not been checked.
+KHÔNG KHỚP: tính lại theo luật trò thì khác biên lai.|MISMATCH: recalculating with the game rules differs from the receipt.
+Kết quả tính lại|Recalculated result
+Mã trò trên máy chủ đã đổi từ lúc mở ván này, nên chỗ khác có thể do luật đổi.|The game code on the server has changed since this round opened, so the difference may come from a rule change.
+Hạt hoặc dãy số sai nên phần tính lại theo luật trò không có giá trị.|The seed or the numbers are wrong, so recalculating with the game rules proves nothing.
+Tính lại theo luật trò: kết quả và nổ hũ khớp, tiền trả nằm trong khoảng cho phép.|Recalculated with the game rules: result and jackpot match, payout is within the allowed range.
+Tính lại theo luật trò: kết quả, tiền trả và nổ hũ đều khớp với biên lai.|Recalculated with the game rules: result, payout and jackpot all match the receipt.
+Bàn Live làm tròn chip lẻ ngoài dãy số: tiền trả đúng từ # đến #.|Live tables round fractional chips outside the number sequence: the correct payout is from # to #.
+Lúc thu dây tính theo đồng hồ máy chủ, trang này không kiểm được.|The cash-out moment uses the server clock, which this page cannot check.
+Phần tính lại dùng cược ghi trong biên lai: hãy xem đó có đúng là cược bạn đã đặt.|The recalculation uses the bet on the receipt: check that it is really the bet you placed.
+Bảng trả áp cho ván này (tỉ lệ trả trung bình)|Payout table for this round (average return)
+Mã ván|Round ID
+Đặt #, nhận #, trong đó nổ hũ #.|Bet #, received #, including a jackpot of #.
+Đặt #, nhận #.|Bet #, received #.
+Đặt #, lãi #.|Bet #, won #.
+Đặt #, lỗ #.|Bet #, lost #.
+Lãi lỗ ở ví bàn Live: +#.|Net in the Live table wallet: +#.
+Lãi lỗ ở ví bàn Live: -#.|Net in the Live table wallet: -#.
+Sổ cái: +#.|Ledger: +#.
+Sổ cái: -#.|Ledger: -#.
+Sổ cái: +#, số dư sau #.|Ledger: +#, balance after #.
+Sổ cái: -#, số dư sau #.|Ledger: -#, balance after #.
+Sổ bàn Live khớp với ván.|The Live table ledger matches the round.
+SỔ BÀN LIVE KHÔNG KHỚP VỚI VÁN.|THE LIVE TABLE LEDGER DOES NOT MATCH THE ROUND.
+Sổ cái khớp với ván.|The ledger matches the round.
+SỔ CÁI KHÔNG KHỚP VỚI VÁN.|THE LEDGER DOES NOT MATCH THE ROUND.
+Casino Live giữ chip ở ví bàn, không ghi từng ván vào sổ cái.|Live Casino keeps chips in the table wallet and does not write each round to the ledger.
+Không có dòng sổ: ván hoà vốn, số dư không đổi.|No ledger entry: the round broke even and the balance did not change.
+Ván dài # lượt: phần sổ cái và phần cược chỉ liệt kê # lượt đầu.|Long round of # moves: the ledger and bet lists only show the first #.
+Tổng tiền ở trên tính đủ cả ván.|The totals above cover the whole round.
+Cam kết máy này đã lưu lúc đặt|Commitment this device saved when you bet
+Hạt máy này đã lưu lúc đặt|Seed this device saved when you bet
+Cam kết|Commitment
+Hạt máy chủ|Server seed
+Hạt máy chủ: chưa mở.|Server seed: not revealed yet.
+Hạt của bạn|Your seed
+Hạt của bạn: không góp.|Your seed: none added.
+Hạt của cả bàn|Whole table's seed
+Hạt của cả bàn: không ai góp.|Whole table's seed: nobody added one.
+Hạt của cả bàn: chưa mở.|Whole table's seed: not revealed yet.
+Bạn nhận cam kết trước khi đặt: có.|You received the commitment before betting: yes.
+Bạn nhận cam kết trước khi đặt: không.|You received the commitment before betting: no.
+Mức trả lúc mở ván: mặc định của trò.|Payout level when the round opened: the game's default.
+Mức trả lúc mở ván: quản trị đặt #%.|Payout level when the round opened: set to #% by an administrator.
+Nổ hũ lúc mở ván: cơ hội #/#, thưởng # lần tiền đặt.|Jackpot when the round opened: #/# chance, pays # times the bet.
+Nổ hũ lúc mở ván: tắt.|Jackpot when the round opened: off.
+Lượt rút nổ hũ của bạn là số thứ # trong dãy, ra # trong # số tính từ #.|Your jackpot draw is number # in the sequence; it came out # of # numbers counted from #.
+Ra # là trúng.|Drawing # wins.
+Kiểm lại trên máy này|Re-check on this device
+Hạt đúng với cam kết ghi trong biên lai.|The seed matches the commitment on the receipt.
+HẠT KHÔNG ĐÚNG VỚI CAM KẾT GHI TRONG BIÊN LAI.|THE SEED DOES NOT MATCH THE COMMITMENT ON THE RECEIPT.
+# số KHÔNG khớp.|Numbers that do NOT match: #.
+# số ngẫu nhiên tính lại đều khớp (mẻ dài, chỉ ghi phần đầu).|Random numbers recalculated, all match: # (long net, only the first part is recorded).
+# số ngẫu nhiên tính lại đều khớp.|Random numbers recalculated, all match: #.
+HẠT CỦA BẠN KHÔNG CÓ TRONG HẠT CỦA VÁN.|YOUR SEED IS NOT PART OF THE ROUND'S SEED.
+Hạt của bạn có trong hạt của ván.|Your seed is part of the round's seed.
+Hạt của người khác bạn không kiểm được.|You cannot check other players' seeds.
+Các số theo thứ tự rút (số trong khoảng # tới n−#)|Numbers in draw order (each from # to n−#)
+Bộ bài sau khi xáo (máy chủ chia từ bộ này)|Deck after shuffling (the server deals from this deck)
+Hãy đăng nhập ở sảnh rồi mở lại trang này.|Log in from the lobby, then reopen this page.
+Cược tối đa mỗi ván (chip)|Maximum bet per round (chips)
+Tổng cược tối đa mỗi ngày (chip)|Maximum total bets per day (chips)
+Thua tối đa mỗi ngày (chip)|Maximum loss per day (chips)
+Thời gian chơi tối đa mỗi ngày (phút)|Maximum play time per day (minutes)
+Giới hạn của tôi|My limits
+Hôm nay: đã cược # chip, đang lời # chip, chơi khoảng # phút.|Today: bet # chips, up # chips, played about # minutes.
+Hôm nay: đã cược # chip, đang thua # chip, chơi khoảng # phút.|Today: bet # chips, down # chips, played about # minutes.
+Siết giới hạn áp ngay; nới hoặc bỏ phải chờ # ngày.|Tighter limits apply at once; loosening or removing one takes # days.
+Máy chủ chặn đặt thêm, ván đang dở vẫn chơi nốt được.|The server blocks new bets, but you can finish a round in progress.
+Thời gian tính giữa các lần cược cách nhau không quá # phút.|Time counts between bets no more than # minutes apart.
+Chip trong ván đang dở tính như đã thua cho tới khi ván xong.|Chips in an unfinished round count as lost until the round ends.
+Nổ hũ, quà và mã không tính là thắng.|Jackpots, gifts and codes do not count as winnings.
+không giới hạn|no limit
+Đang chờ: #, áp từ #:#:# #/#/#|Pending: #, applies from #:#:# #/#/#
+Đang chờ: bỏ giới hạn, áp từ #:#:# #/#/#|Pending: remove the limit, applies from #:#:# #/#/#
+Hủy yêu cầu này, giữ mức đang áp|Cancel this request, keep the current limit
+Lưu giới hạn|Save limits
+Tự khóa đặt cược|Self-exclusion from betting
+Đang khóa tới #:#:# #/#/#.|Locked until #:#:# #/#/#.
+# tháng|# months
+# năm|# year
+Tự khóa|Lock myself out
+Đã khóa thì không ai mở sớm được, kể cả quản trị.|Once locked, nobody can unlock it early, not even an administrator.
+Khóa?|Lock?
+Ván của tôi (DEV)|My rounds (DEV)
+← Về sảnh|← Back to lobby
+Ván của tôi|My rounds
+Biên lai từng ván|Receipt for each round
+Tiền lấy từ sổ cái.|Amounts come from the ledger.
+Giữ # ngày.|Kept for # days.
+Trước ván máy chủ công bố cam kết, là SHA-# của hạt bí mật.|Before the round the server publishes a commitment, the SHA-# of a secret seed.
+Trình duyệt góp thêm hạt của bạn, xong ván máy chủ mới mở hạt.|Your browser adds your own seed, and the server reveals its seed only after the round.
+Ở Casino Live cả bàn chung một hạt máy chủ, hạt khách là hạt của mọi người đặt gộp lại: bạn chỉ kiểm được hạt của mình có trong đó.|In Live Casino the whole table shares one server seed, and the client seed joins the seeds of everyone who bet: you can only check that yours is in it.
+Nút Kiểm lại tính ngay trên máy bạn: dãy số từ hạt, rồi kết quả, tiền trả và nổ hũ theo đúng luật của trò.|The Re-check button calculates on your own device: the numbers from the seed, then the result, payout and jackpot under the game's own rules.
+Trò chưa tính lại được thì trang ghi rõ.|If a game cannot be recalculated yet, the page says so.
+Phần này không chứng minh tỉ lệ trả tốt và không thay được kiểm định.|This does not prove the payout rate is good and does not replace certified testing.
+Xem thêm|Show more
+Không có biên lai này.|No such receipt.
+Vượt giới hạn cược trong tuần bạn đã đặt: # chip, tuần này đã cược #.|Over the weekly betting limit you set: # chips; bet this week: #.
+Vượt giới hạn cược trong tháng bạn đã đặt: # chip, tháng này đã cược #.|Over the monthly betting limit you set: # chips; bet this month: #.
+Vượt giới hạn thua mỗi tuần bạn đã đặt: # chip.|Over the weekly loss limit you set: # chips.
+Vượt giới hạn thua mỗi tháng bạn đã đặt: # chip.|Over the monthly loss limit you set: # chips.
+Tuần này bạn còn được thua # chip, lệnh này có thể thua #.|You can still lose # chips this week; this bet could lose #.
+Tháng này bạn còn được thua # chip, lệnh này có thể thua #.|You can still lose # chips this month; this bet could lose #.
+Tổng cược tối đa mỗi tuần (chip)|Maximum total bet per week (chips)
+Tổng cược tối đa mỗi tháng (chip)|Maximum total bet per month (chips)
+Thua tối đa mỗi tuần (chip)|Maximum loss per week (chips)
+Thua tối đa mỗi tháng (chip)|Maximum loss per month (chips)
+Tuần này (từ #/#/#): đã cược # chip, đang lời # chip.|This week (from #/#/#): bet # chips, up # chips.
+Tháng này (từ #/#/#): đã cược # chip, đang lời # chip.|This month (from #/#/#): bet # chips, up # chips.
+Tuần này (từ #/#/#): đã cược # chip, đang thua # chip.|This week (from #/#/#): bet # chips, down # chips.
+Tháng này (từ #/#/#): đã cược # chip, đang thua # chip.|This month (from #/#/#): bet # chips, down # chips.
+Tuần này: số cược chỉ có từ ngày #/#/#, các ngày trước không được tính.|This week: bets are only on record from #/#/#; earlier days are not counted.
+Tháng này: số cược chỉ có từ ngày #/#/#, các ngày trước không được tính.|This month: bets are only on record from #/#/#; earlier days are not counted.
+Tuần này: số thua chỉ tính từ ngày #/#/#, các ngày trước máy chủ chưa ghi đủ.|This week: losses are only counted from #/#/#; the server has no full record of earlier days.
+Tháng này: số thua chỉ tính từ ngày #/#/#, các ngày trước máy chủ chưa ghi đủ.|This month: losses are only counted from #/#/#; the server has no full record of earlier days.
+Tuần bắt đầu thứ Hai, tháng tính theo lịch, theo giờ máy chủ.|Weeks start on Monday and months follow the calendar, in server time.
+Số thua là chip đã đặt trừ chip các ván trả lại, tính vào ngày mở ván.|Loss is the chips you bet minus the chips rounds paid back, counted on the day the round opened.
+Nhập tên tài khoản.|Enter the account name.
+Tạm ngừng nhận cược để đối chiếu sổ chip.|Betting is paused to reconcile the chip ledger.
+Phần thưởng của tài khoản này đang bị khóa.|Rewards for this account are locked.
+Liên hệ hỗ trợ.|Contact support.
+Phần thưởng này đang tạm dừng.|This reward is paused.
+Hôm nay bạn đã nhận đủ mức của phần thưởng này.|You have reached today's limit for this reward.
+Hôm nay phần thưởng này đã phát hết mức, mai quay lại nhé.|Today's budget for this reward is used up, come back tomorrow.
+Giới hạn là số nguyên từ # trở lên, hoặc để trống.|A limit is a whole number of # or more, or leave it blank.
+Chọn thời gian khóa và xác nhận.|Choose a lock period and confirm.
+Không thấy người chơi @.|Player @ not found.
+Vì vậy Casino Live chỉ kiểm được một phần.|So Casino Live can only be partly verified.
+Máy chủ biết trước hạt bí mật, nên có thể tự thêm hạt trước khi khóa cược, hoặc ngắt ván rồi hoàn chip, để chọn kết quả.|The server knows the secret seed in advance, so it could add seeds of its own before betting closes, or abort a round and refund the chips, to choose the result.
+Phần kiểm lại không loại trừ được việc đó.|The check cannot rule that out.
+Đã mở hạt: kiểm được một phần|Seed revealed: partly verifiable
+Gói này vừa đổi điều kiện. Xem lại rồi hãy đăng ký.|The terms of this package have just changed. Check them again before signing up.
+Trang đang mở là bản cũ. Tải lại trang rồi đăng ký lại.|The page you have open is out of date. Reload it, then sign up again.
+Phiên bản luật|Rules version
+Ván này không ghi phiên bản luật.|This round has no recorded rules version.
+Khiếu nại ván này|Dispute this round
+Ván này đã có yêu cầu số #.|This round already has request number #.
+Hãy trả lời thêm trong yêu cầu đó.|Please reply inside that request.
+Không có ván này, hoặc ván đã quá hạn giữ.|No such round, or it is past the retention period.
+Khiếu nại ván phải chọn loại Khiếu nại ván chơi.|A round dispute must use the request type Dispute a game round.
+Lãi lỗ ở ví bàn Live|Live table wallet profit or loss
+số dư sau #.|balance after #.
+Hôm nay (từ #/#/#)|Today (since #/#/#)
+Tuần này (từ #/#/#)|This week (since #/#/#)
+Tháng này (từ #/#/#)|This month (since #/#/#)
+đã cược # chip|bet # chips
+đang lời # chip.|up # chips.
+đang thua # chip.|down # chips.
+đang lời # chip|up # chips
+đang thua # chip|down # chips
+chơi khoảng # phút.|played about # minutes.
+số cược chỉ có từ ngày #/#/#, các ngày trước không được tính.|bet amounts exist only from #/#/#; earlier days are not counted.
+số thua chỉ tính từ ngày #/#/#, các ngày trước máy chủ chưa ghi đủ.|losses are counted only from #/#/#; the server did not record earlier days fully.
+áp từ #:#:# #/#/#|applies from #:#:# #/#/#
+bỏ giới hạn|remove the limit
+Đây là mã khôi phục MỚI, chỉ hiện một lần: hãy chép lại.|This is your NEW recovery code, shown only once: write it down.
+Giờ bạn đăng nhập ở sảnh.|You can now log in from the lobby.
+Mã phiếu|Ticket code
+Chỉ hiện một lần: hãy chép lại.|Shown only once: write it down.
+Khi được duyệt, dùng mã này ở ô bên dưới.|Once approved, use this code in the box below.
+Nếu tên không đúng thì yêu cầu sẽ không được duyệt.|If the name is wrong the request will not be approved.
+Mã khôi phục mới|New recovery code
+Gõ mật khẩu để cấp mã mới|Type your password to issue a new code
+Cấp mã mới|Issue new code
+Đang có # yêu cầu đặt lại mật khẩu cho tài khoản của bạn.|There are # password reset requests for your account.
+Không phải bạn gửi thì hủy ngay.|If you did not send it, cancel it now.
+Hủy yêu cầu|Cancel request
+Mã khôi phục cấp lúc|Recovery code issued at
+Đổi mật khẩu thì mã hết hiệu lực, hãy cấp mã mới.|Changing the password voids the code; issue a new one.
+Bạn chưa có mã khôi phục.|You have no recovery code yet.
+Chỉ hiện một lần: hãy chép lại và cất nơi an toàn.|Shown only once: write it down and keep it safe.
+Chúng tôi không bao giờ hỏi mật khẩu hay mã khôi phục của bạn.|We never ask for your password or recovery code.
+Tôi còn mã khôi phục|I still have my recovery code
+Tên tài khoản|Account name
+Tôi mất mã: gửi yêu cầu hỗ trợ|I lost my code: send a support request
+Người quản lý xem xét rồi mới duyệt.|A manager reviews it before approving.
+Sau khi duyệt còn phải chờ một thời gian.|After approval there is still a waiting period.
+Nếu trong lúc đó tài khoản vẫn có người chơi, yêu cầu bị bỏ.|If the account is still being played meanwhile, the request is dropped.
+Số điện thoại đã lưu (nếu có)|Saved phone number (if any)
+Điều gì chứng tỏ tài khoản là của bạn?|What shows the account is yours?
+(tạo khi nào, hay chơi trò gì, số chip khoảng bao nhiêu)|(when it was created, which games you play, roughly how many chips)
+Đã được duyệt: dùng mã phiếu|Approved: use your ticket code
+Đã hủy.|Cancelled.
+Chưa dùng được: yêu cầu chưa được duyệt, còn trong thời gian chờ, đã hết hạn, hoặc thông tin không đúng.|Not usable yet: the request is not approved, still in the waiting period, expired, or the details are wrong.
+Mô tả từ # đến # ký tự.|The description must be # to # characters.
+Đang có quá nhiều yêu cầu, thử lại sau.|Too many requests are pending, try again later.
+Tài khoản đang bị khóa. Mở khóa trước.|The account is locked. Unlock it first.
+Đang tính số liệu, đợi một lát rồi tải lại trang.|Calculating the figures; wait a moment and reload.
+Trang minh bạch tính quá giờ|The transparency page timed out
+# trò đã tự ngừng nhận cược vì trả lệch xa mức công bố:|# games stopped taking bets because payouts are far from the published rate:
+# trò trả lệch xa mức công bố:|# games pay far from the published rate:
+Chưa đo xong từ lúc mở máy chủ.|Not measured yet since the server started.
+Lần đo đầu bắt đầu sau khoảng # phút.|The first measurement starts in about # minutes.
+Tỉ lệ vừa đổi, chờ lần đo sau.|The rate just changed; wait for the next measurement.
+Đã hơn # giờ chưa đo lại được.|Not re-measured for over # hours.
+#/# trò đã đủ ván để xét, không trò nào lệch xa mức công bố.|#/# games have enough rounds to judge; none is far from the published rate.
+Chưa trò nào đủ ván để kết luận.|No game has enough rounds to conclude yet.
+Nạp giả lập|Simulated deposit
+Rút giả lập|Simulated withdrawal
+rút giả lập|simulated withdrawal
+Nạp, rút giả lập|Simulated deposit and withdrawal
+Ngân hàng giả lập (DEV)|Simulated bank (DEV)
+Ngân hàng Sao Biển (giả lập)|Starfish Bank (simulated)
+Ngân hàng Trăng Vịnh (giả lập)|Bay Moon Bank (simulated)
+Ví Đom Đóm (giả lập)|Firefly Wallet (simulated)
+Người chơi hủy|Cancelled by player
+Giao dịch này đã xử lý rồi.|This transaction has already been processed.
+chưa rõ|unknown
+Bàn riêng VIP|VIP private table
+Rồng Hổ bàn VIP|Dragon Tiger VIP table
+Đóng vì khách không trả lời sau # ngày|Closed: no reply from the customer after # days
+(hệ thống)|(system)
+Bàn này không còn nữa.|This table no longer exists.
+Bạn chưa ngồi ở bàn này.|You are not seated at this table.
+Không đánh được lá đó (đang nằm trong phỏm đã ăn)|You cannot discard that card (it is in a meld made with a taken card)
+Không ăn được lá này|You cannot take this card
+Chưa bốc được lúc này|You cannot draw right now
+Nước đó không hợp lệ theo luật|That move is not allowed by the rules
+Chưa tới lượt ghế của bạn, hoặc lượt đã qua.|It is not your seat's turn yet, or the turn has passed.
+Ghế đang để máy tự chơi.|This seat is on auto-play.
+Bật "Tự đánh" trước.|Turn on "Auto play" first.
+Ván này đã xong.|This round is over.
+Chờ người chơi chia ván mới.|Wait for a player to deal a new round.
+Các máy trong phòng đã đầy.|All machines in the room are taken.
+(tự đánh)|(auto play)
+Vào bàn (DEV)|Join table (DEV)
+(điểm danh đang tạm dừng)|(check-in is paused)
+Điểm danh đang tạm dừng|Check-in is paused
+Vòng quay đang tạm dừng|The spin wheel is paused
+Tập sự|Novice
+Giỏi|Strong
+Cao thủ|Master
+Ngân hàng Sao Biển (giả lập) GIA-#|Starfish Bank (simulated) GIA-#
+Ngân hàng Trăng Vịnh (giả lập) GIA-#|Bay Moon Bank (simulated) GIA-#
+Ví Đom Đóm (giả lập) GIA-#|Firefly Wallet (simulated) GIA-#
 `;
 for (const l of VH_TU.trim().split('\n')) { const i = l.indexOf('|'); if (!enMap.has(l.slice(0, i))) enMap.set(l.slice(0, i), l.slice(i + 1)); } // tep g/ngu<ma>.js co the da nap truoc
 // g/en.js da dich trang truoc khi co cac dong tren: quet lai chu co san (tieng Anh; ngon ngu khac quet sau khi nap xong tep)

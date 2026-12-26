@@ -1,22 +1,23 @@
-/* Cao The: nen tim, the vien vang */
-dialog.g-caothe{width:min(94vw,500px);padding:12px 14px;border:2px solid #c99a4e;background:radial-gradient(ellipse 90% 60% at 50% 30%,#4a1a6a,#1d0a30 70%,#0c0416)}
+/* Cao The: the vien vang (khung.webp: vien 4,8%, khe 2%, o 28,8%, khop catleo.py) */
+dialog.g-caothe{width:min(94vw,500px);padding:12px 14px;border:2px solid #c99a4e;background:linear-gradient(#1d0a3055,#1d0a30d0 45%,#140620 70%),url(../assets/generated/caothe/lop/nen.webp) top/100% auto no-repeat #140620}
 dialog.g-caothe{margin-inline:auto}
 .g-caothe #body{user-select:none;-webkit-user-select:none}
 .g-caothe h2{color:#f6d58d}
-.g-caothe .ct-khung{position:relative;width:min(100%,34dvh,300px);aspect-ratio:1;margin:6px auto;padding:8px;box-sizing:border-box;border-radius:16px;background:linear-gradient(#f0d494,#a56e22);box-shadow:0 8px 16px #0009}
-.g-caothe .ct-the{display:grid;grid-template:repeat(3,minmax(0,1fr))/repeat(3,minmax(0,1fr));gap:4px;height:100%}
-.g-caothe .ct-the span{display:flex;align-items:center;justify-content:center;min-height:0;border-radius:8px;background:#2a0f40}
-.g-caothe .ct-the svg{width:74%;height:74%}
-.g-caothe .ct-the .trong{color:#8a6aa8;font-weight:800;font-size:24px}
-.g-caothe .ct-the .trung{background:#7a5200;box-shadow:inset 0 0 0 3px #ffd65c}
-.g-caothe #ctCao{position:absolute;left:8px;top:8px;width:calc(100% - 16px);height:calc(100% - 16px);border-radius:8px;background:#c99a4e;touch-action:none;cursor:crosshair}
+.g-caothe .ct-khung{position:relative;width:min(100%,34dvh,300px);aspect-ratio:1;margin:6px auto;background:url(../assets/generated/caothe/lop/khung.webp) center/100% 100% no-repeat;filter:drop-shadow(0 8px 10px #000a)}
+.g-caothe .ct-the{position:absolute;inset:4.8%;display:grid;grid-template:repeat(3,minmax(0,1fr))/repeat(3,minmax(0,1fr));gap:2.2124%}
+.g-caothe .ct-the span{display:flex;align-items:center;justify-content:center;min-height:0;border-radius:8%}
+.g-caothe .ct-the svg{width:90%;height:90%;filter:drop-shadow(0 3px 3px #0009)}
+.g-caothe .ct-the .trong{color:#b48ad8;font-weight:800;font-size:28px;text-shadow:0 -1px 0 #0a0214,0 1px 0 #e0b8ff66}
+.g-caothe .ct-the .trung{background:radial-gradient(#fff0b0,#ffbe2e 45%,#a85a00);box-shadow:inset 0 0 0 2px #fff0b0,0 0 14px #ffc62e}
+.g-caothe .ct-the:has(.trung) span:not(.trung) svg{filter:brightness(.76) drop-shadow(0 3px 3px #0009)}
+.g-caothe #ctCao{position:absolute;left:4.8%;top:4.8%;width:90.4%;height:90.4%;border-radius:8px;background:#b9bac6;filter:drop-shadow(0 1px 0 #fff9) drop-shadow(0 2px 2px #000b);touch-action:none;cursor:crosshair}
 .g-caothe .msg{margin:4px 0;font-size:16px;color:#ffdc93}
 .g-caothe .ct-nut{display:block;min-width:220px;min-height:46px;margin:0 auto}
 .g-caothe .chips{margin:10px 0 6px}
 .g-caothe .ct-bang{width:100%;border-collapse:collapse;margin:10px 0 4px;font-size:13px}
 .g-caothe .ct-bang :is(td,th){padding:2px 4px;border-bottom:1px solid #f0c46a33;text-align:right;white-space:nowrap}
 .g-caothe .ct-bang :is(td,th):first-child{text-align:left;white-space:normal}
-.g-caothe .ct-bang i{display:inline-block;width:22px;height:22px;margin-right:6px;vertical-align:middle}
+.g-caothe .ct-bang i{display:inline-block;width:28px;height:28px;margin:-2px 6px -2px 0;vertical-align:middle}
 .g-caothe .ct-bang svg{width:100%;height:100%}
 .g-caothe .rule{margin:4px 0;font-size:13px}
 @media(max-width:400px){.g-caothe h2{font-size:21px;margin-bottom:2px}.g-caothe .chips{gap:6px;margin:8px 0}.g-caothe .chips button{width:48px;height:48px;font-size:14px}}

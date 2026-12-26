@@ -24,7 +24,9 @@ class KetLuan(unittest.TestCase):
         self.thu("dang-chay", [p("dang-lam", 10)])
         self.thu("dang-chay", [p("xong", 10)])
         self.thu("dang-chay", [p("dung", 1), p("dang-lam", 20)])  # phiên kia nhường, phiên này còn làm
-        self.thu("mat-tin-hieu", [p("dang-lam", 61)])
+        self.thu("dang-chay", [p("dang-lam", 24)])
+        self.thu("mat-tin-hieu", [p("dang-lam", 26)])
+        self.thu("mat-tin-hieu", [p("dang-lam", 61)], commit=26)
         self.thu("co-the-dang-chay", [p("dang-lam", 61)], commit=5)
         self.thu("da-dung", [p("dung", 5)], commit=6)
         self.thu("co-the-dang-chay", [p("dung", 30)], commit=5)

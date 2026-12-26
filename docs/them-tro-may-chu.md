@@ -33,7 +33,7 @@ Nhiều bước:
 2. `config.js`, `index.html`, `maychoi.js` (danh sách `TEP`), `tep-live.js` (danh sách tệp LIVE), `soi.js` (mức thắng tối đa).
 3. `g/tile.js`: tỉ lệ trả quản trị chỉnh được.
 4. `choi.js`: luật như bảng trên.
-5. `dev/choi.js`: thêm tên vào `window.choiTro` và nối nút bằng `gan`, `motMuc` hoặc `ganNhieu`.
+5. `g/choi.js`: thêm tên vào `window.choiTro` và nối nút bằng `gan`, `motMuc` hoặc `ganNhieu`.
 6. `dev/kichban.js`, `dev/thu.js`: kịch bản Thử kết quả. Trò bài thì thêm `dev/banbai.js`, `dev/ban-may-chu.js` để ép bài.
 7. `dev/angian.js`: cược mẫu trong `CUOC` (trò một lệnh). Thiếu thì bộ thử báo lỗi.
 8. Chữ mới trên màn hình: `g/en.js` và đủ các tệp `g/ngu*.js`.

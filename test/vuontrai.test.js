@@ -7,7 +7,7 @@ const HAT = 'const hat = s => n => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s
 // Luoi khong day nao trung: moi cot mot loai trai
 const XEP = "['man', 'chom', 'khe', 'mang', 'thanh'].map(k => Array(4).fill(k))";
 
-test('một dây: tính từ cột trái, đủ 3 mới trả, Ong vàng thay được', () => {
+test('một dây: tính từ cột trái, đủ 3 mới trả, Hũ mật vàng thay được', () => {
   const { run } = tao();
   const n = l => run(`VT.line(${JSON.stringify(l)})`);
   assert.equal(n(['man', 'man', 'khe', 'man', 'man']), 0);
@@ -93,4 +93,59 @@ test('nhiều ván với máy chơi: chip khớp sổ; lưới không trúng th�
   run('for (let i = 0; i < 3000; i++) MAY.CHOI.vuontrai()');
   assert.ok(run('ds.length === 3000 && w.chip === 1e9 + ds.reduce((s, x) => s + x[2] - x[1], 0)'));
   assert.equal(run(`VT.wins(${XEP}, 100, 1).length`), 0);
+});
+
+// ----- Tu quay: bam that tren bang chon chung (g/slot.js), hen gio chay tay, van ep san tong tra -----
+const tuQuay = (tra = 0) => {
+  const { run, J } = tao();
+  run(`var hen = [], ghi = '', tra = ${JSON.stringify(tra)}; setTimeout = f => hen.push(f); clearTimeout = () => {};
+    VT.round = bet => ({ steps: [{ grid: ${XEP}, wins: [], mult: 1, win: 0 }], total: Array.isArray(tra) ? tra.shift() ?? 0 : tra });
+    PLAY.vuontrai(); $('vtMsg').insertAdjacentHTML = (_, t) => { ghi = t; };
+    var chon = (k, v) => $('vtTq').onclick({ target: { closest: () => ({ dataset: { tq: k, v } }) } });
+    var batDau = (n, lo) => { $('vtAuto').onclick(); chon('n', n); chon('lo', lo); chon('go'); };`);
+  const nghi = () => new Promise(ok => setImmediate(ok));
+  // Chay het cac hen gio dang treo, toi da n luot
+  const chay = async (n = 200) => { await nghi(); while (n-- > 0 && run('hen.length')) { run('hen.splice(0).forEach(f => f())'); await nghi(); } };
+  return { run, J, chay };
+};
+
+test('tự quay: bấm mở bảng chọn, chưa trừ chip; bắt đầu thì chạy đúng số lượt đã chọn', async () => {
+  for (const n of [10, 30, 50]) {
+    const { run, chay } = tuQuay();
+    run("$('vtAuto').onclick()"); assert.equal(run("$('vtTq').hidden"), false); await chay();
+    assert.equal(run('ds.length'), 0, 'mới mở bảng thì chưa quay');
+    run("chon('dong')"); assert.equal(run("$('vtTq').hidden"), true); assert.equal(run('ds.length'), 0);
+    run(`batDau(${n}, 0)`); assert.equal(run('vtAuto'), n - 1); assert.equal(run("$('vtTq').hidden"), true);
+    await chay();
+    assert.equal(run('ds.length'), n); assert.equal(run('vtAuto'), 0); assert.equal(run('w.chip'), 1e9 - n * 100);
+    assert.equal(run('ghi'), '', 'hết lượt thì không báo lý do dừng');
+  }
+});
+
+test('tự quay: dừng khi chạm mức lỗ, không lỗ quá mức; tiền thắng được tính bù; dừng khi thắng lớn', async () => {
+  const lo = tuQuay(); lo.run('batDau(50, 10)'); await lo.chay();
+  assert.equal(lo.run('ds.length'), 10); assert.equal(lo.run('w.chip'), 1e9 - 1000); assert.match(lo.run('ghi'), /chạm mức lỗ/); assert.equal(lo.run('vtAuto'), 0);
+  const bu = tuQuay([0, 0, 300]); bu.run('batDau(50, 10)'); await bu.chay();
+  assert.equal(bu.run('ds.length'), 13); assert.equal(bu.run('w.chip'), 1e9 - 1000);
+  // Lan bat dau sau tinh lo lai tu dau
+  bu.run('batDau(50, 10)'); await bu.chay(); assert.equal(bu.run('ds.length'), 23);
+  const lon = tuQuay([0, 900]); lon.run("$('vtAuto').onclick(); chon('lon'); chon('dong'); batDau(10, 0)"); await lon.chay();
+  assert.equal(lon.run('ds.length'), 2); assert.match(lon.run('ghi'), /thắng lớn/);
+});
+
+test('tự quay: thiếu chip thì dừng và báo; bấm Dừng, đóng trò hay mở lại giữa chừng thì không quay thêm', async () => {
+  const het = tuQuay(); het.run('w.chip = 350; batDau(10, 0)'); await het.chay();
+  assert.equal(het.run('ds.length'), 3); assert.equal(het.run('w.chip'), 50); assert.equal(het.run('vtAuto'), 0); assert.equal(het.run("$('vtMsg').innerHTML === need"), true);
+  const khong = tuQuay(); khong.run('w.chip = 50; batDau(10, 0)'); await khong.chay();
+  assert.equal(khong.run('ds.length'), 0); assert.equal(khong.run('w.chip'), 50); assert.equal(khong.run('vtAuto'), 0);
+  for (const thoi of ["$('vtAuto').onclick()", 'onLeave()', 'PLAY.vuontrai()']) {
+    const { run, chay } = tuQuay(); run('batDau(10, 0)'); await chay(2); assert.equal(run('ds.length'), 3);
+    run(thoi); await chay(); assert.equal(run('ds.length'), 3, thoi); assert.equal(run('vtAuto'), 0); assert.equal(run('w.chip'), 1e9 - 300);
+  }
+});
+
+test('đổi mức đặt thì đóng bảng Tự quay, không để mức lỗ ghi theo mức cũ', () => {
+  const { run } = tao();
+  run("var nut = { dataset: { stake: '50' }, setAttribute() {} }; document.querySelectorAll = s => s === '[data-stake]' ? [nut] : []; PLAY.vuontrai(); $('vtAuto').onclick()");
+  assert.equal(run("$('vtTq').hidden"), false); run('nut.onclick()'); assert.equal(run('stake'), 50); assert.equal(run("$('vtTq').hidden"), true);
 });

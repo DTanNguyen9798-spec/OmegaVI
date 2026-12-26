@@ -2,9 +2,9 @@
 const test = require('node:test'), assert = require('node:assert'), fs = require('node:fs'), os = require('node:os'), path = require('node:path'), crypto = require('node:crypto');
 const { nap } = require('../maychoi.js'), { create, setAdmin, blank } = require('../server.js');
 const run = nap(), J = c => JSON.parse(run(`JSON.stringify(${c})`)), ap = c => run(`TILE.ap(${JSON.stringify(c)})`), kiem = c => run(`TILE.kiem(${JSON.stringify(c)})`);
-const CA = ['luoi', 'longcung', 'bangcuc', 'mientay', 'vucsau'];
+const CA = ['luoi', 'longcung', 'bangcuc', 'mientay', 'vucsau', 'sanquai'];
 
-test('năm trò bắn cá, mỗi con một dòng, mặc định y như cũ', () => {
+test('sáu trò bắn cá, mỗi con một dòng, mặc định y như cũ', () => {
   const t = J('TILE.bangThem({})'); assert.deepEqual(Object.keys(t.ca).sort(), [...CA].sort());
   for (const id of CA) {
     assert.deepEqual(t.ca[id].ds.map(f => f.id), J(`luLoai('${id}').map(f => f.id)`));
@@ -39,8 +39,8 @@ test('hũ: mặc định tắt, tổng tỉ lệ phải trong khoảng, rút kh�
   assert.equal(kiem({ taixiu: 88, 'hu:taixiu': { n: 1000, x: 100, bat: true } }), '');
   assert.match(kiem({ 'hu:taixiu': { n: 5, x: 1, bat: true } }), /N từ 10/);
   ap({ 'hu:taixiu': { n: 1000, x: 100, bat: true } }); assert.deepEqual(J('TILE.hu'), {}, 'vượt khoảng thì không rút');
-  for (const id of J('GAMES.map(g => g.id)')) assert.equal(kiem({ [`hu:${id}`]: { n: 100000, x: 100, bat: true } }) === '' || ['baccarat', 'tienlen', 'demla'].includes(id), true, id);
-  for (const id of ['tienlen', 'demla']) {
+  for (const id of J('GAMES.map(g => g.id)')) assert.equal(kiem({ [`hu:${id}`]: { n: 100000, x: 100, bat: true } }) === '' || ['baccarat', 'tienlen', 'demla', 'lieng', 'samloc', 'maubinh'].includes(id), true, id);
+  for (const id of ['tienlen', 'demla', 'lieng', 'samloc', 'maubinh']) {
     const c = { [`hu:${id}`]: { n: 100000, x: 100, bat: true } };
     assert.match(kiem(c), /tạm không bật hũ/); ap(c); assert.equal(J(`TILE.hu.${id} ?? null`), null, 'không rút hũ'); ap({});
     assert.equal(kiem({ [`hu:${id}`]: { n: 100000, x: 100, bat: false } }), '');

@@ -1,0 +1,62 @@
+// Dieu khoan, Chinh sach rieng tu: cau chu phai khop voi viec ma that su lam. Cuoi tep: cua 18+ cua trang mo rieng (vanhanh-chung.js)
+const test = require('node:test'), assert = require('node:assert'), fs = require('node:fs'), os = require('node:os'), path = require('node:path'), vm = require('node:vm');
+const { create } = require('../server.js'), { TRANG, G } = require('../tep-live.js');
+const doc = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8'), DK = doc('dieukhoan.html'), RT = doc('riengtu.html');
+// Phan nguoi choi LIVE thay: bo cac khoi chi hien o DEV
+const live = s => s.replace(/<(section|p) class="dev">[^]*?<\/\1>/g, '');
+const mo = async t => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'dk-')), app = create({ dir }); await new Promise(r => app.server.listen(0, '127.0.0.1', r));
+  t.after(async () => { await app.close(); fs.rmSync(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 }); });
+  const goc = `http://127.0.0.1:${app.server.address().port}`; return { app, goc, goi: (duong, b, cookie = '') => fetch(`${goc}/api/${duong}`, { method: 'POST', headers: { 'Content-Type': 'application/json', Origin: goc, cookie }, body: JSON.stringify(b) }) };
+};
+
+test('hai trang ghi rõ bản nháp ở đầu, chỗ chưa biết để ô trống, không bịa liên hệ', () => {
+  for (const [f, s] of [['dieukhoan', DK], ['riengtu', RT]]) {
+    assert.ok(s.indexOf('Bản nháp, chưa có luật sư duyệt') > 0 && s.indexOf('Bản nháp, chưa có luật sư duyệt') < s.indexOf('<h2>'), f);
+    for (const x of ['tên đơn vị', 'liên hệ', 'ngày hiệu lực']) assert.match(s, new RegExp(`<mark class="trong">\\[CẦN ĐIỀN: [^<]*${x}`), `${f}: ${x}`);
+    assert.equal((s.match(/CẦN ĐIỀN/g)).length, (s.match(/<mark class="trong">\[CẦN ĐIỀN: [^\]<]+\]<\/mark>/g)).length, f);
+    assert.doesNotMatch(s, /[\w.]+@[\w.]+|https?:|\d{9,}/, f);
+  }
+});
+test('chân sảnh dẫn tới hai trang, LIVE phục vụ được cùng mọi tệp chúng gọi', async t => {
+  const chan = /<footer>[^]*<\/footer>/.exec(doc('index.html'))[0], { goc } = await mo(t);
+  for (const f of ['dieukhoan.html', 'riengtu.html']) {
+    assert.ok(chan.includes(`href="${f}"`), f); const r = await fetch(`${goc}/${f}`), s = await r.text(); assert.equal(r.status, 200); assert.match(s, /<html data-api data-moi="LIVE"/);
+    for (const [, u] of s.matchAll(/(?:src|href)="([^"#]+)/g)) assert.equal((await fetch(`${goc}/${u}`)).status, 200, `${f} gọi ${u}`);
+  }
+  assert.match(doc('dieukhoan.css'), /html:not\(\[data-moi=DEV\]\) \.dev,html\[data-moi=DEV\] \.live\{display:none\}/);
+});
+test('riêng tư: kể đủ mọi khóa trình duyệt mà LIVE ghi, đúng cookie và các hạn 30 ngày', () => {
+  const khoa = new Set(); for (const f of [...TRANG, ...G.map(x => 'g/' + x)].filter(f => f.endsWith('.js'))) for (const [, k] of doc(f).matchAll(/['"](omegavi(?:_[a-z]+)?|ov_[a-z]+)['"]/g)) khoa.add(k);
+  khoa.delete('omegavi_admin'); // trang chi doc, khong ghi
+  assert.ok(khoa.size >= 5); assert.deepEqual([...khoa].filter(k => !live(RT).includes(`<code>${k}</code>`)), []);
+  assert.ok(![...TRANG, ...G.map(x => 'g/' + x)].filter(f => f.endsWith('.js')).some(f => /setItem\(['"]omegavi_admin/.test(doc(f))));
+  assert.match(doc('server.js'), /p: \['ov_choi' \+ DUOI, '\/api', 30 \* DAY\]/); assert.match(live(RT), /<code>ov_choi<\/code>[^<]*30 ngày/);
+  assert.match(doc('nhatloi.js'), /GIU = 30 \* 864e5/); assert.match(doc('live.js'), /GIU = 30 \* NGAY/); assert.match(doc('server.js'), /phienChoi: 10,/);
+});
+test('riêng tư: xóa tài khoản thì mất và còn đúng như đã viết', async t => {
+  const { app: { q }, goi } = await mo(t), r = await goi('register', { name: 'nguoithu', pass: 'mat khau dai 9' }), d = await r.json(); assert.equal(r.status, 200, d.error);
+  const ck = r.headers.get('set-cookie').split(';')[0], truoc = q('SELECT * FROM players').get(); assert.ok(q('SELECT ip FROM sessions').get().ip);
+  assert.equal((await goi('xoataikhoan', { uid: d.user.id, pass: 'mat khau dai 9' }, ck)).status, 200);
+  const sau = q('SELECT * FROM players').get(); assert.equal(sau.name, `da_xoa_${truoc.id}`); assert.notDeepEqual(sau.hash, truoc.hash); assert.equal(sau.created, truoc.created); assert.equal(sau.seen, truoc.seen);
+  assert.equal(q('SELECT COUNT(*) n FROM sessions').get().n, 0); assert.match(RT, /Còn giữ, gắn với một mã số thay cho tên: ngày tạo, lần dùng gần nhất/);
+});
+test('giới hạn tự đặt: chỉ nói có ở DEV, đúng như LIVE không có đường đó', async t => {
+  const { app } = await mo(t); assert.ok(!Object.keys(app.routes).some(k => /gioihan|\/sdt|khoiphuc|\/nr\/|\/ch\//.test(k)));
+  assert.match(live(DK), /chưa có chức năng tự đặt giới hạn/); assert.doesNotMatch(live(DK), /phải chờ 7 ngày/); assert.match(DK, /phải chờ 7 ngày/); assert.match(doc('dev/gioihan.js'), /CHO = 7 \* 864e5/);
+});
+
+// ---- Cua 18+ ----
+function chay(pathname, tuoi) { // tuoi: gia tri dang nho, null la chua tra loi, 'chan' la localStorage bi chan
+  const di = [], goi = [], ctx = vm.createContext({ location: { pathname, replace: u => di.push(u) }, document: { documentElement: { hidden: false } }, fetch: async u => { goi.push(u); return { ok: true, json: async () => ({}) }; },
+    localStorage: { getItem: k => { if (tuoi === 'chan') throw new Error('SecurityError'); return k === 'omegavi_tuoi' ? tuoi : null; } } });
+  vm.runInContext(doc('vanhanh-chung.js') + ';api("x");', ctx); return { di, goi, an: ctx.document.documentElement.hidden };
+}
+test('bàn riêng VIP: chưa trả lời đủ 18 thì về sảnh, không gọi máy chủ; đã trả lời thì vào thẳng', () => {
+  for (const v of [null, 'chua', '', '1', 'chan']) assert.deepEqual(chay('/banvip.html', v), { di: ['index.html'], goi: [], an: true }, String(v));
+  assert.deepEqual(chay('/banvip.html', 'du'), { di: [], goi: ['/api/x'], an: false });
+});
+test('trang quản trị, trợ giúp, khôi phục dùng chung tệp thì không bị đưa đi; sảnh không đưa ngược lại', () => {
+  for (const p of ['/qt-hotro.html', '/qt-naprut.html', '/qt-cuahang.html', '/qt-khoiphuc.html', '/qt-marketing.html', '/hotro.html', '/khoiphuc.html']) assert.deepEqual(chay(p, null), { di: [], goi: ['/api/x'], an: false }, p);
+  assert.doesNotMatch(doc('app.js'), /location\.(replace|assign|href)/);
+});

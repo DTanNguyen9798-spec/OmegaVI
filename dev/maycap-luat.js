@@ -1,9 +1,9 @@
-// Chi ban DEV: nam cap may cho Tien Len, Dem La, Phom. Chay trong hop luat cua may chu (dev/maycap.js) va trong trinh duyet Dev (dev/maycap-web.js).
+// Chi ban DEV: nam cap may cho Tien Len, Dem La, Sam Loc, Phom. Chay trong hop luat cua may chu (dev/maycap.js) va trong trinh duyet Dev (dev/maycap-web.js).
 // May chi nhan bai cua minh va thong tin ca ban deu thay. th: ba tham so tu hoc cua mot cap, deu 0 (hoac mac dinh) thi dung y cach danh goc cua cap.
 const CAP_TEN = [null, 'Tập sự', 'Dễ', 'Khá', 'Giỏi', 'Cao thủ'];
-const CAP_GOC = { tienlen: 5, demla: 5, phom: 3 }; // cap dang chay khi chua ai chinh: dung cach may cua ban choi
-const CAP_TH = { tienlen: { chan: 0, bo: 0, heo: 0 }, phom: { trien: 1.6, mom: 30, khongAn: 0 } };
-CAP_TH.demla = CAP_TH.tienlen;
+const CAP_GOC = { tienlen: 5, demla: 5, samloc: 5, phom: 3, lieng: 3 }; // cap dang chay khi chua ai chinh: dung cach may cua ban choi
+const CAP_TH = { tienlen: { chan: 0, bo: 0, heo: 0 }, phom: { trien: 1.6, mom: 30, khongAn: 0 }, lieng: {} }; // lieng khong tu hoc: nguong cua tung cap da do (g/lieng.js)
+CAP_TH.demla = CAP_TH.samloc = CAP_TH.tienlen;
 // Bo sinh so lay hat tu cac thong tin may duoc thay: cung the bai thi cung nuoc di
 function capSo(a) {
   let h = 2166136261;
@@ -31,6 +31,38 @@ function capTl(g, p, cap, th = CAP_TH.tienlen) {
   }
   return m && tlSort(m);
 }
+
+// ----- Sam Loc -----
+// Cap 5 la cach danh cua ban choi (g/samloc.js); cap 4 cung cach nghi nhung it van choi thu; cap 3 chia bai thanh bo roi theo quy tac; cap 2 la nho ra truoc;
+// cap 1 danh bua. Tat ca chi nhin smView: bai minh va nhung gi ca ban deu thay. thu: so van choi thu (tu dau dung it hon cho nhanh)
+const capSmHat = (v, cap) => smBoSo(Math.imul(smHat(v), 31) + cap);
+function capSmBao(g, p, cap, thu) {
+  const v = smView(g, p);
+  if (cap === 1) return capSmHat(v, cap)() < .1;
+  if (cap === 2) return false;
+  if (cap === 3) return smChia(v.h).bo.length <= 2;
+  return smNenBao(v, thu ?? (cap === 4 ? 30 : undefined));
+}
+function capSm(g, p, cap, th = CAP_TH.samloc, thu) {
+  const v = smView(g, p), l = smNuoc(v.h, v.on);
+  if (!l.length) return null;
+  const het = l.find(m => (m >> 4 & 15) === v.h.n);
+  if (het !== undefined) return smLaBai(g.hands[p], het);
+  const rd = capSmHat(v, cap);
+  let m;
+  if (cap === 1) m = v.on >= 0 && rd() < .5 ? -1 : l[rd() * l.length | 0];
+  else if (cap === 2) m = v.on >= 0 ? smChanDuoc(v.h, v.on) : l.reduce((a, b) => (b & 15) < (a & 15) || ((b & 15) === (a & 15) && (b >> 4 & 15) > (a >> 4 & 15)) ? b : a);
+  else if (cap === 3) m = smNhanh({ h: [v.h, ...[1, 2, 3].map(i => ({ n: v.n[i] }))], p: [null], on: v.on, sam: v.sam }, 0, rd);
+  else m = smNghi(v, thu ?? (cap === 4 ? 12 : undefined));
+  if (cap > 1 && v.on >= 0) {
+    const gap = Math.min(...v.n.slice(1));
+    if (m < 0) { if (rd() < th.chan) m = smChanDuoc(v.h, v.on); }
+    else if (rd() < th.bo || (gap > 5 && (m & 15) === 12 && rd() < th.heo)) m = -1;
+  }
+  return smLaBai(g.hands[p], m);
+}
+// Mot viec cua ghe dang toi luot (tra loi bao Sam hay danh), nhu smMay
+const capSmDi = (g, cap, th, thu) => g.hoi ? smBao(g, g.turn, capSmBao(g, g.turn, cap, thu)) : smDanh(g, g.turn, capSm(g, g.turn, cap, th, thu));
 
 // ----- Phom -----
 const capPhomGia = (v, i, th) => {
@@ -109,6 +141,15 @@ function capDau(tro, cap, thK, thKia, hat, k, chan) {
     return g.winner === k ? 1 : 0;
   }
   const d = [...Array(52).keys()]; for (let i = 51; i; i--) { const j = rd() * (i + 1) | 0, t = d[i]; d[i] = d[j]; d[j] = t; }
+  if (tro === 'samloc') {
+    const g = smNew(100, hat % 4, d, hat), thu = cap === 4 ? 4 : cap === 5 ? 12 : undefined;
+    for (let i = 0; !g.done && i < 1000; i++) {
+      const p = g.turn;
+      if (p === 0 && k && chan !== null && g.table && !g.hoi) { const m = smChanDuoc(smDem(g.hands[0]), smSo(g.table)); if (!smDanh(g, 0, m >= 0 && rd() < chan ? smLaBai(g.hands[0], m) : null)) throw new Error('nuoc loi'); }
+      else if (!capSmDi(g, cap, p === k ? thK : thKia, thu)) throw new Error('nuoc loi');
+    }
+    return g.win === k ? 1 : 0;
+  }
   const g = tlNew(100, hat % 4, d);
   for (let i = 0; !g.done && i < 1000; i++) {
     const p = g.turn;

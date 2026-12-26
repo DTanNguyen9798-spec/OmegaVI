@@ -31,7 +31,7 @@ async function tai() {
         <label>Hạn mức tháng (USD giả lập)<input name="thang" type="number" min="0" max="${d.tran.thang / 100}" step="0.01" value="${d.han.thang / 100}" required></label>
         <p class="mo">Hạ mức có tác dụng ngay. Nâng mức phải chờ 24 giờ rồi bấm lưu lại để xác nhận.</p>${d.cho ? `<p class="mo"><span>Xác nhận nâng mức từ</span> ${gio(d.cho.luc)}</p>` : ''}<div class="hang"><button>Lưu hạn mức</button></div></form>
       <h2>Tự khóa mua</h2><div class="card"><p class="mo">Đã khóa thì không mở sớm được.</p><div class="hang">${[['24h', '24 giờ'], ['7d', '7 ngày'], ['30d', '30 ngày'], ['mai', 'Vĩnh viễn']].map(([v, t]) => `<button data-khoa="${v}">${t}</button>`).join('')}</div></div>
-      <h2>Lịch sử đơn</h2>${bang(['Đơn', 'Lúc', 'Gói chip', 'Chip', 'USD giả lập', 'Trạng thái', ''], d.don.map(x => [`#${x.id}`, gio(x.at), esc(x.ten), fmt(x.chip), usd(x.gia), x.tt === 'hoan' ? `<span>${esc(x.ttTen)}</span> <span>(thu ${fmt(x.thu)} chip)</span>` : esc(x.ttTen), x.tt === 'ok' ? `<a href="hotro.html?loai=hoanTien&amp;don=${x.id}">Yêu cầu hoàn</a>` : '']), 'Chưa có đơn nào.')}
+      <h2>Lịch sử đơn</h2>${bang(['Đơn', 'Lúc', 'Gói chip', 'Chip', 'USD giả lập', 'Trạng thái'], d.don.map(x => [`#${x.id}`, gio(x.at), esc(x.ten), fmt(x.chip), usd(x.gia), x.tt === 'hoan' ? `<span>${esc(x.ttTen)}</span> <span>(thu ${fmt(x.thu)} chip)</span>` : x.tt === 'ok' ? `<span>${esc(x.ttTen)}</span><br><a href="hotro.html?loai=hoanTien&amp;don=${x.id}">Yêu cầu hoàn</a>` : esc(x.ttTen)]), 'Chưa có đơn nào.')}
       <p><a href="hotro.html">Trung tâm hỗ trợ</a></p>`;
     $('kb').onchange = e => { kichban = e.target.value; };
     document.querySelectorAll('[data-mua]').forEach(b => b.onclick = () => {

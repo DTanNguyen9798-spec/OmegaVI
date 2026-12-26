@@ -108,16 +108,16 @@ Cóc ngậm tiền|Money toad
 Hồ lô ngọc|Jade gourd
 Tiền cổ|Old coin
 Quạt trầm|Sandalwood fan
-Thần Tài|Wealth God
+Hũ vàng|Pot of gold
 # đường trúng|# winning lines
 Chưa trúng|No win
-# Thần Tài|# Wealth Gods
+# Hũ vàng|# Pots of gold
 # Thỏi vàng|# Gold ingots
 # Cóc ngậm tiền|# Money toads
 # Hồ lô ngọc|# Jade gourds
 # Tiền cổ|# Old coins
 # Quạt trầm|# Sandalwood fans
-Tượng Thần Tài thay được mọi hình, đường có Thần Tài thay hình được nhân đôi.|The Wealth God stands in for any symbol, and a line it completes pays double.
+Hũ vàng thay được mọi hình, đường có Hũ vàng thay hình được nhân đôi.|The Pot of gold stands in for any symbol, and a line it completes pays double.
 # cách trúng|# ways to win
 Ngọc bích|Jade disc
 Trống đồng|Bronze drum
@@ -144,7 +144,7 @@ Số ván|Rounds
 Thưởng|Reward
 Chưa đủ ván|Keep playing
 Chưa đủ điều kiện|Not eligible yet
-Hết suất|All claimed
+Hết suất|None left
 Tham gia|Join
 Bắt đầu #/#/#|Starts #/#/#
 Bắt đầu #/#/# #:#|Starts #/#/# #:#
@@ -209,9 +209,9 @@ Casino Live|Live Casino
 Bàn chung, mọi người cùng xem một kết quả. Người chia là hình minh họa.|Shared tables, everyone sees the same result. The dealer is an illustration.
 Cần máy chủ|Server required
 Đang nối…|Connecting…
-Bàn trống, mời vào|Empty table, take a seat
+Bàn trống, mời vào|Open table
 # người đang ngồi|# seated
-Mang về ví|Return to wallet
+Mang về ví|Move to wallet
 Bạn còn|You have
 chip ở bàn Live|chips at the live tables
 Bàn chung|Shared table
@@ -442,6 +442,10 @@ Rút thêm|Hit
 Dừng|Stand
 Dừng (#)|Stop (#)
 Chia bài|Deal
+Chia nhanh|Fast deal
+Tổng cược:|Total bet:
+Tổng thắng:|Total win:
+Bỏ qua màn chào|Skip intro
 Chia bài (#)|Deal (#)
 Chia (#)|Deal (#)
 Gần # hơn thì thắng, quá # là thua.|Closest to # wins, over # loses.
@@ -536,7 +540,7 @@ Qua đủ # sóng tự cập bến.|After # waves it docks by itself.
 Cập bến sau # sóng.|Docked after # waves.
 Sóng đánh lật thuyền.|A wave tipped the boat.
 Thắng lớn|Big win
-Xem thử|Preview
+Xem thử|Demo
 Minh họa|Demo
 Chạm để tắt|Tap to close
 Thắng Lớn|Big Win
@@ -555,7 +559,7 @@ Sóng|Wave
 # Sóng|# Waves
 Tá #-#|Dozen #-#
 Tá #-# đang đặt #|Dozen #-#, # bet
-Cột #|Column #
+Cột #|Col. #
 Cột # đang đặt #|Column #, # bet
 #-# đang đặt #|#-#, # bet
 Chưa có ván nào|No rounds yet
@@ -588,6 +592,38 @@ Con|Player
 Cái|Banker
 Hòa|Tie
 ăn #:#|pays #:#
+Con đôi|Player Pair
+Cái đôi|Banker Pair
+Đôi hoàn hảo|Perfect Pair
+Một bên đôi|Either Pair
+Cửa phụ xét theo lá bài, kể cả khi Hòa.|Side bets go by the cards, even on a tie.
+Đôi là hai lá đầu của một bên cùng bậc.|A pair is the first two cards of one side having the same rank.
+Con đôi, Cái đôi xét riêng từng bên, Một bên đôi là Con hoặc Cái có đôi.|Player Pair and Banker Pair each look at one side; Either Pair wins if Player or Banker has a pair.
+Đôi hoàn hảo là đôi cùng chất ở Con hoặc Cái, trả một lần dù cả hai bên đều có.|Perfect Pair is a suited pair on Player or Banker, paid once even if both sides have one.
+Tài là cả ván dùng # hoặc # lá, Xỉu là đúng # lá.|Big means the round uses # or # cards, Small means exactly # cards.
+Tiền thắng cửa phụ làm tròn xuống.|Side bet winnings round down.
+Hệ số cửa phụ|Side bet odds
+Con đôi ăn #:#|Player Pair pays #:#
+Con đôi nhận x#|Player Pair pays x#
+Con đôi #%|Player Pair #%
+Cái đôi ăn #:#|Banker Pair pays #:#
+Cái đôi nhận x#|Banker Pair pays x#
+Cái đôi #%|Banker Pair #%
+Đôi hoàn hảo ăn #:#|Perfect Pair pays #:#
+Đôi hoàn hảo nhận x#|Perfect Pair pays x#
+Đôi hoàn hảo #%|Perfect Pair #%
+Một bên đôi ăn #:#|Either Pair pays #:#
+Một bên đôi nhận x#|Either Pair pays x#
+Một bên đôi #%|Either Pair #%
+Tài ăn #:#|Big pays #:#
+Tài nhận x#|Big pays x#
+Tài #%|Big #%
+Xỉu ăn #:#|Small pays #:#
+Xỉu nhận x#|Small pays x#
+Xỉu #%|Small #%
+Xỉu ăn #:#.|Small pays #:#.
+Xỉu nhận x#.|Small pays x#.
+Xỉu #%.|Small #%.
 Hòa #|Tie #
 Con #|Player #
 Cái #|Banker #
@@ -719,6 +755,34 @@ Cá kiếm vàng|Golden swordfish
 Tàu ngầm vàng|Golden submarine
 Thủy quái|Sea monster
 Thủy quái vực sâu trỗi dậy!|The deep monster rises!
+Săn Thủy Quái|Monster Hunt
+Cá quỷ răng|Fangtooth
+Lươn điện|Electric eel
+Cá mao quỷ|Demon lionfish
+Bọ giáp biển|Giant trilobite
+Cá mập búa|Hammerhead shark
+Rùa gai|Spiked turtle
+Mực ma|Ghost squid
+Thằn lằn biển|Mosasaur
+Cá giáp cổ|Armored fish
+Rắn biển ba đầu|Three-headed sea serpent
+Rắn biển ba đầu trồi lên!|The three-headed sea serpent rises!
+Nghĩa địa thủy quái.|Monster graveyard.
+Lao Săn|Hunting Harpoon
+Đại Bác|Great Cannon
+Pháo Xoay|Rotary Cannon
+Pháo Diệt Quái|Monster Slayer
+Săn Thủy Quái dùng giàn pháo săn quái|Monster Hunt uses the monster-hunting battery
+bắn lao thép và đạn nổ|fires steel harpoons and explosive shells
+bắn lao thép và đạn nổ.|fires steel harpoons and explosive shells.
+kỹ năng Xích neo|skills: Anchor chains
+Xích neo|Anchor chains
+Bom chìm|Depth charge
+Mồi máu|Blood bait
+Giàn pháo săn quái|Monster-hunting battery
+Kéo vùng nổ tới bầy quái rồi thả tay|Drag the blast zone onto the monsters and release
+thả bom chìm nổ trong một vòng rộng.|drops depth charges that blast a wide circle.
+thả mồi máu gọi thêm quái cỡ lớn|drops blood bait that calls more big monsters
 Sân Long Cung.|Dragon Palace court.
 Đáy biển băng.|Ice sea floor.
 Khúc sông miền Tây.|Western river bend.
@@ -729,6 +793,13 @@ Băng|Freeze
 Bom|Bomb
 Mồi|Bait
 Cẩm nang|Guide
+Bảng cá|Fish chart
+Đặc biệt|Special
+Chọn súng|Choose cannon
+Thép Xanh|Blue Steel
+Lục Bảo|Emerald
+Hoàng Kim|Royal Gold
+Hỏa Long|Fire Dragon
 Trùm|Boss
 Cá lớn|Big fish
 Cá vừa|Medium fish
@@ -840,14 +911,55 @@ Mật khẩu và tài khoản|Password and account
 Mật khẩu hiện tại|Current password
 Mật khẩu mới|New password
 Đổi mật khẩu|Change password
-Đổi xong, các máy khác sẽ bị đăng xuất.|Other devices will be signed out.
 Đã đổi mật khẩu.|Password changed.
 Gõ mật khẩu để xóa tài khoản|Enter your password to delete the account
 Xóa là mất hết chip, điểm và tiến độ, không lấy lại được.|All chips, points and progress will be lost. This cannot be undone.
 Xóa tài khoản|Delete account
 Đã xóa tài khoản.|Account deleted.
 Tên từ # ký tự, mật khẩu từ # ký tự.|Name: # characters or more. Password: # or more.
-Hãy nhớ mật khẩu: chưa có cách lấy lại.|Remember your password: it cannot be recovered yet.
+Mã khôi phục của bạn|Your recovery code
+Chỉ hiện một lần này.|This is the only time it will be shown.
+Chép ra giấy và cất kỹ: quên mật khẩu thì dùng mã này để đặt lại.|Write it down on paper and keep it safe: if you forget your password, use this code to reset it.
+Đừng gửi cho ai.|Do not send it to anyone.
+Lỡ mất mã thì tạo mã khác ở Tính năng, mục Mật khẩu và tài khoản.|If you lose the code, create another one in Menu, under Password and account.
+Chép mã|Copy code
+Tôi đã cất mã|I have saved the code
+Máy này không cho chép tự động.|This device does not allow automatic copying.
+Mã đã được bôi đen, bạn tự chép nhé.|The code is selected; please copy it yourself.
+Lấy lại mật khẩu|Recover your password
+Mã khôi phục|Recovery code
+Đổi xong thì mọi máy đang đăng nhập bị thoát và bạn nhận một mã khôi phục mới.|After the change, every logged-in device is logged out and you get a new recovery code.
+Mất cả mật khẩu lẫn mã khôi phục thì hiện chưa có cách lấy lại tài khoản.|If you lose both your password and your recovery code, there is currently no way to get the account back.
+Đặt mật khẩu mới|Set new password
+Quay lại đăng nhập|Back to log in
+Không nhìn được hình|I can't see the picture
+Tạo xong sẽ hiện mã khôi phục đúng một lần: chép lại, quên mật khẩu thì dùng mã đó.|After sign-up, a recovery code is shown only once: write it down and use it if you forget your password.
+Quên mật khẩu|Forgot password
+Gõ mật khẩu để tạo mã khôi phục|Enter your password to create a recovery code
+Mã khôi phục dùng để đặt lại mật khẩu khi quên.|The recovery code lets you reset your password if you forget it.
+Tạo mã khôi phục|Create recovery code
+Mất kết nối nên chưa biết đã đổi xong chưa.|The connection was lost, so we do not know whether the change went through.
+Thử đăng nhập bằng mật khẩu mới trước.|Try logging in with the new password first.
+Đăng nhập bằng mật khẩu mới nhé.|Please log in with the new password.
+Bạn không cần nhập mã.|You do not need to enter the code.
+Đợi # giây rồi bấm Tạo tài khoản, máy sẽ báo khi xong.|Wait # seconds, then tap Create account. You will be told when the wait is over.
+Đã đợi xong.|The wait is over.
+Bấm Tạo tài khoản nhé.|Tap Create account now.
+Bạn đã có mã khôi phục.|You already have a recovery code.
+Tạo mã mới thì mã cũ hết hiệu lực.|Creating a new code makes the old one stop working.
+Bạn chưa có mã khôi phục dùng được.|You do not have a working recovery code.
+Đổi mật khẩu thì mã cũ cũng hết hiệu lực.|Changing your password also makes the old code stop working.
+Hãy tạo mã rồi cất kỹ.|Create a code and keep it safe.
+Đang có nhiều tài khoản mới được tạo nên cần thêm một bước.|Many new accounts are being created, so one more step is needed.
+Nhập mã trong hình rồi bấm lại.|Enter the code in the picture and tap again.
+Lượt đợi đã hết hạn.|Your wait has expired.
+Nhập mã trong hình, hoặc đợi lại từ đầu.|Enter the code in the picture, or start the wait again.
+Chưa đợi đủ thời gian.|You have not waited long enough yet.
+Đợi thêm một chút rồi bấm lại.|Wait a little longer and tap again.
+Cách đợi này đang hết lượt.|This waiting option is used up for now.
+Thử lại sau, nhờ người khác đọc giúp mã, hoặc liên hệ theo mục # của Điều khoản sử dụng.|Try again later, ask someone to read the code for you, or contact us as described in section # of the Terms of Use.
+Không đặt lại được.|The password could not be reset.
+Kiểm tra tên và mã khôi phục.|Check the name and the recovery code.
 Chuyển tiến độ khách sang tài khoản này|Move guest progress to this account
 Tiến độ khách vẫn giữ trên máy này, đăng xuất là thấy lại.|Guest progress stays on this device; log out to see it again.
 Tạo tài khoản|Create account
@@ -869,10 +981,9 @@ Hôm nay bạn đã điểm danh rồi|You already checked in today
 Chip chơi kiểu khách ở lại máy này, không chuyển sang tài khoản. Tài khoản mới có quà chào riêng.|Guest chips stay on this device and do not move to the account. New accounts get their own welcome gift.
 Hôm nay bạn đã hết lượt quay|You have no spins left today
 Cần ít nhất 10 điểm|You need at least 10 points
-Mèo Mun|Black Cat
-Bác Cú|Uncle Owl
-Khỉ Tếu|Jolly Monkey
-Khỉ Tí|Tiny Monkey
+Tuyết Lan|Tuyet Lan
+Tám Nghĩa|Tam Nghia
+Hai Thành|Hai Thanh
 Cáo Lém|Sly Fox
 Ù!|Full meld!
 Thua ù|Lost to full meld
@@ -892,7 +1003,7 @@ Mỗi người đánh # lượt; lượt cuối tự hạ phỏm và gửi lá v
 Ít điểm lá lẻ nhất thắng, bằng điểm thì ai hạ trước thắng.|Fewest loose points wins; on a tie, whoever melded first wins.
 Không có phỏm là móm (cả bốn cùng móm thì so điểm).|No meld ranks last (if nobody has one, points decide).
 Ù khi không còn lá lẻ, thắng ngay.|A full meld with no loose cards wins at once.
-Tiền bàn giản lược: mỗi người góp mức cược, người nhất nhận # phần trừ #% phế (làm tròn xuống).|Simple pot: everyone puts in the bet and the winner takes # shares minus a #% fee, rounded down.
+Tiền bàn giản lược: mỗi người góp mức cược, người nhất nhận # phần trừ #% phế, tiền nhận được làm tròn xuống.|Simple pot: everyone puts in the bet and the winner takes # shares minus a #% fee; the amount received is rounded down.
 Không tính ăn chốt, không đền.|No extra payments or penalties.
 Bàn đã sẵn, chọn mức rồi chia bài|The table is ready: pick a bet and deal
 Nọc #|Deck #
@@ -956,7 +1067,7 @@ Quân Q gỗ|Wooden Q
 Ủng da|Leather boot
 Nồi đậu|Bean pot
 Ngựa gỗ|Rocking horse
-Cảnh trưởng Gấu Mèo|Sheriff Raccoon
+Cặp súng lục|Twin revolvers
 Huy hiệu x#|x# badge
 Tem thư|Stamped letter
 Tem thư (ô bất kỳ)|Stamped letter (anywhere)
@@ -965,7 +1076,7 @@ Tem thư (ô bất kỳ)|Stamped letter (anywhere)
 Cuốc|Pickaxe
 Xe goòng|Mine cart
 Mũ đèn|Lamp helmet
-Chuột chũi|Mole
+Bó thuốc nổ|Dynamite bundle
 Cuốc bạc|Silver pickaxes
 Cục vàng|Gold nugget
 Quạt lụa|Silk fan
@@ -1122,7 +1233,7 @@ Chỉ tính nhất, không phạt thối heo.|Only first place counts; no penalt
 Máy đếm bài đã ra, giả định nhiều cách chia các lá còn ẩn rồi chơi thử để chọn nước. Máy không nhìn bài của bạn, không can thiệp chia bài hay kết quả.|Bots count the cards already played, imagine many ways the hidden cards may be split and play them out to pick a move. They cannot see your hand and never touch the deal or the result.
 Không chặn được, hãy bỏ lượt|You cannot beat this, so pass
 Chặn được, nhưng nên giữ bài|You could beat this, but better to hold
-Khác|Custom
+Khác|Other
 Tự đặt số chip|Custom bet amount
 Số chip muốn đặt|Chips to bet
 Từ # đến #, đang có|From # to #, you have
@@ -1151,7 +1262,7 @@ Măng cụt|Mangosteen
 Thanh long|Dragon fruit
 Xoài chín|Ripe mango
 Dưa hấu|Watermelon
-Ong vàng|Golden bee
+Hũ mật vàng|Golden honey jar
 thay mọi trái|replaces any fruit
 Hệ số theo lần nổ|Multiplier per burst
 Đủ # trái trên một dây là nổ|# fruits on one line burst
@@ -1161,7 +1272,7 @@ Nổ # lần, nhận #.|# bursts, received #.
 Chip nhận cho một dây ở mức đặt #, với # · # · # trái liền nhau, chưa nhân hệ số.|Chips paid per line at a bet of #, for # · # · # fruits in a row, before the multiplier.
 # dây cố định, tính từ cột ngoài cùng bên trái.|# fixed lines, counted from the leftmost column.
 Mỗi dây trả một lần, các dây cộng dồn.|Each line pays once; lines add up.
-Ong vàng chỉ ra ở cột #, #, #.|The golden bee appears only in columns #, #, #.
+Hũ mật vàng chỉ ra ở cột #, #, #.|The golden honey jar appears only in columns #, #, #.
 # cột|# reels
 hệ số nhân #|multiplier #
 (làm tròn)|(rounded)
@@ -1459,7 +1570,47 @@ Tờ có # hàng, mỗi hàng # số.|A card has # rows of # numbers each.
 Mỗi ván rút tối đa # bi trong # số, hàng nào đủ # số trước là Kinh.|Up to # of # balls are drawn each round; the first row with all # numbers wins.
 Kinh càng sớm hệ số càng cao; tờ nào cũng có cơ hội như nhau.|The earlier the line, the higher the multiplier; every card has the same chance.
 Các bi đã ra|Balls drawn
+Đua Thú|Beast Race
+Báo Đốm|Spotted Leopard
+Ngựa Ô|Black Horse
+Sói Xám|Grey Wolf
+Hươu Sừng|Antlered Stag
+Hổ Vằn|Striped Tiger
+Bò Tót|Fighting Bull
+Đặt thêm hoặc bấm Đua|Add more or tap Race
+Đua (#)|Race (#)
+Đua nhanh|Quick race
+Đang đua|Racing
+Đường đua|Race track
+Về nhất|Winner
+Sáu con đua, chọn con về nhất; đặt được nhiều con.|Six beasts race; pick the winner, and you may back several.
+Hệ số là số chip nhận lại khi con đó về nhất, gồm cả tiền đặt.|The multiplier is the chips returned when that beast wins, stake included.
+Thứ hạng được chốt lúc bấm Đua, đường đua chỉ diễn lại.|The finishing order is fixed when you tap Race; the track only replays it.
+Tổng trả về lý thuyết từ #% đến #% tùy con.|Theoretical total return ranges from #% to #% depending on the beast.
 Ván của tôi: biên lai, tự kiểm, giới hạn chơi|My rounds: receipts, self-check, play limits
+Ảnh đại diện|Avatar
+Đổi ảnh đại diện|Change avatar
+Chọn là đổi ngay. Người khác thấy ảnh này ở bảng xếp hạng.|Your pick applies right away. Others see this picture on the leaderboard.
+Trâu|Buffalo
+Mèo|Cat
+Chó|Dog
+Thỏ|Rabbit
+Heo|Pig
+Gà trống|Rooster
+Vịt đội nón|Duck in a hat
+Ếch|Frog
+Voi|Elephant
+Khỉ|Monkey
+Cú mèo|Owl
+Rùa|Turtle
+Máy nghĩ nước bị gián đoạn. Ván vẫn giữ nguyên, thử lại sau vài giây.|The bots were interrupted. Your round is safe, try again in a few seconds.
+Đang có quá nhiều ván cùng lúc. Đợi vài giây rồi thử lại.|Too many rounds at once. Wait a few seconds and try again.
+Máy đang nghĩ nước, đợi một chút.|The bots are thinking, please wait.
+Máy chủ đang tắt.|The server is shutting down.
+Không cần mã trong hình nữa. Bấm Tạo tài khoản nhé.|The picture code is no longer needed. Press Create account.
+Đổi xong, các máy khác sẽ bị đăng xuất và mã khôi phục cũ hết hiệu lực.|After the change, other devices are signed out and the old recovery code stops working.
+Đã đổi mật khẩu nên mã khôi phục cũ hết hiệu lực. Bấm Tạo mã khôi phục để lấy mã mới.|Your password changed, so the old recovery code no longer works. Press Create recovery code to get a new one.
+Máy|Bot
 Máy #|Bot #
 Máy # +#|Bot # +#
 Mẻ Lưới Đầy dùng pháo lưới hải quân|Full Net uses the navy net cannon
@@ -1614,6 +1765,335 @@ Không có người chơi này|No such player
 Không có quyền|Not allowed
 Đại lý|Agents
 Súng và đạn|Guns and ammo
+Liêng|Lieng
+Úp|Fold
+Theo gà|Call
+Tố|Raise
+Theo gà #|Call #
+Tố #|Raise #
+Gà #|Pot #
+Ba lá đấu ba máy|Three cards against three bots
+Đến lượt bạn: úp, theo hay tố|Your turn: fold, call or raise
+Bạn úp bài|You fold
+Máy thắng ván|A bot wins the hand
+Bạn thắng ván|You win the hand
+Sáp|Three of a kind
+Ảnh|Face cards
+Bạn và ba máy mỗi bên ba lá. Đặt gà một mức, xem bài rồi chọn úp, theo (thêm # mức) hoặc tố (thêm # mức).|You and three bots get three cards each. Ante one bet, look at your cards, then fold, call (add # bet) or raise (add # bets).
+Sáp (ba lá cùng số) lớn nhất, rồi Liêng (ba lá liên tiếp, Q K A lớn nhất, A # # nhỏ nhất), rồi Ảnh (ba lá J, Q, K), cuối cùng tính điểm hàng đơn vị.|Three of a kind is highest, then Lieng (three in a row, Q K A highest, A # # lowest), then three face cards (J, Q, K), otherwise the last digit of the total points.
+Bằng nhau thì so lá to nhất, rồi chất: cơ, rô, chuồn, bích.|Ties go to the highest card, then suit: hearts, diamonds, clubs, spades.
+Máy theo thì góp bằng bạn, máy úp mất phần gà. Máy chỉ nhìn bài của nó và nước của bạn.|A bot that calls puts in as much as you; a bot that folds loses its ante. Bots only see their own cards and your move.
+Người thắng nhận #% cả gà, làm tròn xuống.|The winner gets #% of the pot, rounded down.
+Chip/giây|Chips/sec
+Không tạo được mã riêng cho người này: không thuộc nhánh của bạn hoặc không đủ điều kiện nhận mã.|Can't create a personal code for this person: they are not in your branch or not eligible for codes.
+Người này đang tự khóa đặt cược, không gán mã khuyến mãi riêng được.|This person has self-excluded from betting, so a personal promo code can't be assigned.
+Kết quả trước không ảnh hưởng ván sau|Past results do not affect the next round
+Mỗi ván bốc ngẫu nhiên, không theo ván trước.|Every round is random and does not follow the last one.
+Dòng trúng cần từ # hình giống nhau, liền từ cột #.|A winning line needs # or more matching symbols in a row from reel #.
+Đủ # hình giống nhau ở ô bất kỳ là trúng.|# matching symbols anywhere win.
+Hình trúng nổ, hình trên rơi xuống, hình mới bù vào.|Winning symbols burst, those above fall, new ones fill in.
+Trúng nối tiếp: hệ số x#, x#, x#, x#, rồi giữ x#.|Wins in a row: multiplier x#, x#, x#, x#, then stays at x#.
+Hình giống nhau ở cột #, # và # là trúng.|Matching symbols on reels #, # and # win.
+Huy hiệu x# tính là # ô, x# tính là # ô.|An x# badge counts as # cells, x# as # cells.
+Cục vàng không tính dòng; đủ # cục thì vào Giữ Vàng.|Nuggets do not pay on lines; # of them start Hold the Gold.
+Rồng phủ kín cột và thay mọi hình trừ Ngọc rồng.|The dragon fills its reel and stands in for anything but the pearl.
+Kẹo sao không tính hình trúng, chỉ cộng vào hệ số.|Star candies are not winning symbols; they only add to the multiplier.
+Khi có trúng, chip nhân với tổng số trên Kẹo sao.|On a win, chips are multiplied by the sum of the star candy numbers.
+Ví đã quá lớn.|Your wallet is too large.
+Mỗi ván Liêng đặt tối đa # chip, mà tố là # lần mức, nên mức cao nhất là # chip.|Lieng allows at most # chips per round and a raise costs # times the bet, so the highest bet is # chips.
+Liêng cần ít nhất # lần mức để còn theo được: # chip.|Lieng needs at least # times the bet so you can still call: # chips.
+Chọn mức nhỏ hơn.|Choose a smaller bet.
+Phải có ít nhất # lần mức mới chia bài, để còn theo được. Mức cao nhất # chip.|You need at least # times the bet to deal, so you can still call. The highest bet is # chips.
+Trò này cần # lần mức mới chơi tiếp được.|This game needs # times the bet to play on.
+Còn cược chưa mở thì chip ở lại bàn, lấy về bằng nút Mang về ví ở sảnh.|If a bet is still open, your chips stay at the table. Get them back with the Move to wallet button in the lobby.
+Người thắng nhận #% tổng cược.|The winner receives #% of the pot.
+Nổ hũ|Jackpot
+Tài hoặc Xỉu|Big or Small
+Mỗi con vật|Each animal
+Mỗi đường|Per line
+Mỗi viên trúng cá|Per shot that hits a fish
+Còn # bậc thắng, mỗi bước|# winning ranks left, per step
+Thu ở x#|Collect at x#
+Nhịp #|Beat #
+Nhịp #, viên đầu #, cửa Tài|Beat #, first die #, Big
+dừng sau # sóng|stop after # waves
+dừng ở tầng #|stop at floor #
+dừng sau # ô|stop after # tiles
+Số đơn|Single number
+Tá và Cột|Dozens and Columns
+Chọn # số|Pick # numbers
+Mất kết nối, đang thử lại…|Connection lost, retrying…
+Đã có mạng lại.|You are back online.
+Ván vừa rồi đã được tính.|Your last round was counted.
+Máy chủ chưa nhận lệnh vừa rồi.|The server did not receive your last action.
+Ván đang dở vẫn còn, bạn chơi tiếp được.|Your unfinished round is still there, you can keep playing.
+Số chip đã khớp với máy chủ.|Your chips now match the server.
+Danh sách mã đang tạm ẩn trong thời gian bạn tự khóa đặt cược và sẽ hiện lại khi hết khóa. Mã không bị hủy, hạn dùng giữ nguyên.|Your code list is hidden while you are self-excluded from betting and will reappear when the exclusion ends. Codes are not cancelled, and their expiry dates stay the same.
+Nổ hũ: mỗi ván chơi xong có cơ hội #/# nhận thêm # lần số chip đã đặt trong ván đó.|Jackpot: each finished round has a #/# chance to receive an extra # times the chips bet in that round.
+Nổ hũ: mỗi mẻ lưới chơi xong có cơ hội #/# nhận thêm # lần số chip đã đặt trong mẻ đó.|Jackpot: each finished net haul has a #/# chance to receive an extra # times the chips bet in that haul.
+Máy rút ngẫu nhiên sau kết quả, như nhau cho mọi người.|It is drawn at random after the result, the same for everyone.
+Tính cả hũ, tỉ lệ trả về lý thuyết khoảng #%.|With the jackpot, the theoretical return is about #%.
+Tính cả hũ, tỉ lệ trả về lý thuyết từ #% đến #%.|With the jackpot, the theoretical return is from #% to #%.
+Tính cả hũ, tỉ lệ trả về lý thuyết ước tính khoảng #%.|With the jackpot, the estimated theoretical return is about #%.
+Tính cả hũ, tỉ lệ trả về lý thuyết ước tính từ #% đến #%.|With the jackpot, the estimated theoretical return is from #% to #%.
+Tỉ lệ trả về lý thuyết của trò này: khoảng #% (chưa tính hũ).|Theoretical return for this game: about #% (jackpot not included).
+Tỉ lệ trả về lý thuyết của trò này: khoảng #% mỗi bước (chưa tính hũ).|Theoretical return for this game: about #% per step (jackpot not included).
+Bạn đã tự khóa đặt cược tới #:#:# #/#/#, chưa mua gói mới được. Gói đang có vẫn chạy và nhận được.|You have locked your own betting until #:#:# #/#/#, so you cannot buy a new package yet. Your current packages keep running and can still be claimed.
+Đổi hình|New picture
+Mã trong hình|Picture code
+Mã gồm # chữ số|#-digit code
+Xì bàng|Double Aces
+Xì dách|Natural 21
+Ngũ linh|Five-card hand
+Thắng thường|Regular win
+Quắc|Bust
+Dằn|Stand
+Đủ # điểm mới được dằn|You need # points to stand
+Cùng bậc hoặc bằng điểm thì hoàn chip.|Same rank or same score: your bet is returned.
+Xì bàng là hai lá A, xì dách là A với #, J, Q hoặc K, ngũ linh là # lá không quá #.|Double Aces is two aces, a Natural 21 is an ace with #, J, Q or K, a five-card hand is # cards not over #.
+Hai lá đầu, bạn hoặc nhà cái có xì dách hay xì bàng thì ván xong ngay, không được rút thêm.|If either you or the dealer has Double Aces or a Natural 21 in the first two cards, the round ends at once and you cannot draw.
+Xếp từ lớn xuống: xì bàng, xì dách, ngũ linh, rồi tới điểm.|Highest first: Double Aces, Natural 21, five-card hand, then points.
+A tính #, # hoặc #.|An ace counts as #, # or #.
+Đủ # điểm mới được dằn, nhà cái dằn từ #.|You need # points to stand; the dealer stands from #.
+Đang có nhiều người cùng vào. Đợi vài giây rồi thử lại.|Many people are joining right now. Wait a few seconds and try again.
+Đang có nhiều người cùng vào. Bạn đang trong hàng chờ, đừng đóng trang.|Many people are joining right now. You are in the queue, please keep this page open.
+Nước ròng|Ebb tide
+Trấn Hải|Sea Seal
+Bão tuyết|Blizzard
+Giảm súng|Lower cannon
+Tăng súng|Raise cannon
+Người chia là hình minh họa, kết quả do máy chủ rút sau khi khóa cược|The dealer is an illustration; the server draws the result after bets close
+Chip ở bàn, bấm để mang thêm hoặc mang về|Chips at the table, tap to add or take back
+Người chia, hình minh họa|Dealer, illustration
+Kết quả các ván gần đây, mới nhất ở cuối|Recent results, newest last
+A nhỏ nhất, K lớn nhất.|A is lowest, K is highest.
+Hòa thì cửa Rồng, Hổ được hoàn một nửa.|On a tie, Dragon and Tiger bets get half back.
+Rồng, Hổ ăn #:#, Hòa ăn #:#.|Dragon and Tiger pay #:#, Tie pays #:#.
+Con ăn #:#, Cái ăn #:# làm tròn xuống, Hòa ăn #:#.|Player pays #:#, Banker pays #:# rounded down, Tie pays #:#.
+Kết quả do máy chủ rút ngẫu nhiên sau khi khóa cược.|The server draws the result at random after bets close.
+Người chia là hình minh họa, không phải quay trực tiếp.|The dealer is an illustration, not a live video.
+Chip chỉ để chơi.|Chips are for play only.
+Số x là tổng chip nhận lại, đã gồm chip đặt.|The x number is the chips returned, bet included.
+Đặt #|Bet #
+Chờ|Wait
+Kim chỉ ô x#|The pointer lands on x#
+Nổ hũ: mỗi ván bạn có đặt có cơ hội #/# nhận thêm # lần số chip đã đặt.|Jackpot: each round you bet on has a #/# chance of # times your bet on top.
+Máy chủ rút sau kết quả, mỗi người một lượt.|The server draws after the result, one draw per player.
+Trong đó nổ hũ # chip|Including a jackpot of # chips
+Không tìm thấy|Not found
+Thiếu khóa chống gửi trùng.|Missing duplicate-protection key.
+# ngày|# days
+Khóa này đã dùng cho lệnh khác, không áp dụng.|This key was already used for another request; nothing was applied.
+# giờ|# hours
+Có bản mới, tải lại trang|New version available, reload the page
+Tải lại|Reload
+Bạn đã đủ # tuổi chưa?|Are you # or older?
+OmegaVI chỉ dành cho người từ # tuổi trở lên.|OmegaVI is only for people aged # and over.
+Trả lời xong mới vào được sảnh.|Please answer before entering the lobby.
+Tôi đã đủ # tuổi|I am # or older
+Tôi chưa đủ # tuổi|I am under #
+Hẹn gặp bạn khi đủ # tuổi|See you when you turn #
+Cảm ơn bạn đã trả lời thật.|Thank you for answering honestly.
+Sảnh chỉ mở cho người từ # tuổi trở lên nên bạn chưa vào được.|The lobby is only open to people aged # and over, so you cannot enter yet.
+Tôi bấm nhầm, trả lời lại|I tapped the wrong button, answer again
+Đây là bạn tự khai, không phải kiểm tuổi.|This is your own declaration, not an age check.
+Câu trả lời chỉ lưu trên máy này, không gửi lên máy chủ.|Your answer is saved only on this device and is not sent to the server.
+Chơi nhanh|Fast play
+Tự chia|Auto deal
+Tự thả|Auto drop
+Số bi|Balls
+Bắt đầu|Start
+Dừng loạt|Stop run
+Còn #/# ván|#/# rounds left
+Loạt này:|This run:
+Đã chơi #/# ván.|Played #/# rounds.
+Mỗi lần đặt thêm tối đa # chip một cửa|Each tap can add at most # chips per spot
+# - #tỷ chip|# - #B chips
+Đang mở|Result
+Lọc bàn|Filter tables
+Xúc xắc, xóc đĩa|Dice and coins
+Chơi gần đây|Recently played
+Thử lại|Try again
+Chưa có bàn nào.|No tables yet.
+Bấm ★ trên ô bàn để thêm vào yêu thích.|Tap ★ on a table to add it to your favorites.
+Bạn chưa vào bàn nào trên máy này.|You have not joined any table on this device.
+Điều khoản sử dụng|Terms of use
+Chính sách riêng tư|Privacy policy
+Đã dừng: đủ số ván.|Stopped: all rounds played.
+Đã dừng: không đủ chip.|Stopped: not enough chips.
+Đã dừng: bạn bấm Dừng.|Stopped: you tapped Stop.
+Đã dừng: trang đang ẩn.|Stopped: the page is hidden.
+Đã dừng: mất mạng.|Stopped: you are offline.
+Đã dừng: mất kết nối máy chủ.|Stopped: lost the server connection.
+Đã dừng: mức đặt vừa đổi.|Stopped: the bet has changed.
+Đã dừng: chạm mức lỗ đã chọn.|Stopped: loss limit reached.
+Đã dừng: thắng lớn.|Stopped: big win.
+Đã dừng: ván không đặt được.|Stopped: the bet was not accepted.
+Mất kết nối|Connection lost
+Cam kết vừa đổi. Đặt lại.|The commitment just changed. Place your bet again.
+Dữ liệu gửi lên quá lớn|The data sent is too large
+Sai tên máy chủ|Wrong server name
+Không hỗ trợ|Not supported
+Yêu cầu không đến từ trang này|The request did not come from this page
+Cần gửi JSON|JSON is required
+Mật khẩu từ # đến # ký tự.|Passwords are # to # characters.
+Tên này dễ nhầm với nhân viên của trang.|This name could be mistaken for site staff.
+Chọn tên khác.|Pick another name.
+Mật khẩu này quá dễ đoán.|This password is too easy to guess.
+Chọn câu dài hơn.|Choose a longer phrase.
+Mật khẩu hiện tại không đúng.|The current password is wrong.
+Mật khẩu mới phải khác mật khẩu cũ.|The new password must differ from the old one.
+Tài khoản vừa thay đổi, thử lại.|The account just changed, try again.
+Bản lưu sai|Invalid save data
+Bản lưu sai ở mục @|Invalid save data in field @
+Cần ít nhất # điểm|At least # points are needed
+Không có món này|No such item
+Khóa này đã dùng cho món khác.|This request key was already used for another item.
+Món này đang tạm dừng.|This item is paused.
+Bạn đã có món này rồi.|You already own this item.
+Món này đã phát hết mức.|This item has been fully given out.
+Bạn còn chip ở bàn Casino Live.|You still have chips at a Casino Live table.
+Mang chip về ví rồi xóa.|Move the chips back to your wallet, then delete.
+Ván đang dở vẫn chơi nốt được.|A round in progress can still be finished.
+Quá nhiều hạt trong một ván.|Too many seeds in one round.
+Đợi ván sau.|Wait for the next round.
+Mậu Binh|Chinese Poker
+Chi đầu|Front
+Chi giữa|Middle
+Chi cuối|Back
+Ăn chi|Won
+Thua|Lost
+Mậu thầu|High card
+Đôi|Pair
+Binh lủng: chi giữa mạnh hơn chi cuối.|Foul: the middle hand beats the back hand.
+Binh lủng: chi đầu mạnh hơn chi giữa.|Foul: the front hand beats the middle hand.
+Đổi lại rồi mới chốt được|Swap cards to fix it before you lock in
+Xếp xong thì bấm Chốt bài|Set your hands, then tap Lock in
+Xếp gợi ý|Suggest
+Chốt bài|Lock in
+Ăn # chi|Win # hands
+Bạn ăn # chi.|You win # hands.
+Nhà cái ăn cả ba chi.|The dealer wins all three hands.
+Bạn và nhà cái mỗi bên # lá, xếp thành chi đầu # lá, chi giữa # lá, chi cuối # lá.|You and the dealer get # cards each, set into a front hand of # cards, a middle hand of # cards and a back hand of # cards.
+Chạm hai lá để đổi chỗ, hoặc kéo lá này thả lên lá kia.|Tap two cards to swap them, or drag one card onto another.
+Chi cuối không được yếu hơn chi giữa, chi giữa không được yếu hơn chi đầu.|The back hand must not be weaker than the middle hand, and the middle hand must not be weaker than the front hand.
+Xếp sai là binh lủng: trò báo ngay và không cho chốt.|A wrong order is a foul: the game tells you at once and will not let you lock in.
+So từng chi với nhà cái, bằng nhau thì nhà cái ăn chi đó.|Each hand is compared with the dealer's; on a tie the dealer wins that hand.
+Hệ số là số chip nhận lại, gồm cả tiền đặt, làm tròn xuống.|Multipliers are the total returned, stake included, rounded down.
+Không ăn chi nào thì mất tiền đặt.|If you win no hand, you lose your bet.
+Từ nhỏ tới lớn: mậu thầu, đôi, hai đôi, ba lá, sảnh, thùng, cù lũ, tứ quý, thùng phá sảnh.|From low to high: high card, pair, two pair, three of a kind, straight, flush, full house, four of a kind, straight flush.
+Cùng loại thì so lá từ to xuống, không so chất.|Within the same type, cards are compared from the highest down; suits do not matter.
+A # # # # là sảnh nhỏ nhất.|A # # # # is the lowest straight.
+Không có thắng trắng.|There are no instant wins.
+Nhà cái chỉ nhìn bài của nó và luôn xếp theo một luật cố định, giống hệt nút Xếp gợi ý: chấm điểm từng chi theo bảng có sẵn, lấy cách xếp có tổng điểm cao nhất.|The dealer only looks at its own cards and always sets them by one fixed rule, exactly like the Suggest button: score each hand from a set table and take the arrangement with the highest total.
+Đo bằng máy: xếp theo gợi ý thu về khoảng #%, xếp giỏi nhất khoảng #% tổng đặt.|Measured by computer: following the suggestion returns about #%, the best possible play about #% of the total bet.
+Sâm Lốc|Sam Loc
+SÂM LỐC|SAM LOC
+SÂM!|SAM!
+Mười lá|Ten cards
+Mỗi nhà # lá.|Each player gets # cards.
+Không xét chất: cùng bậc thì không chặn được nhau.|Suits do not matter: a card of the same rank cannot beat another.
+Bộ: rác, đôi, ba, tứ quý, sảnh từ # lá (không chứa #).|Sets: single, pair, triple, four of a kind, straight of # or more (no #s).
+Không có đôi thông.|There are no pair runs.
+Chặn bằng bộ cùng loại, cùng số lá, bậc cao hơn.|Beat a set with one of the same type and size but higher rank.
+Người đi trước rút ngẫu nhiên mỗi ván.|The first player is drawn at random each round.
+Chặt heo: tứ quý chặt # heo hoặc đôi heo.|Chopping: four of a kind beats # two or a pair of twos.
+Chặt chỉ giành lượt, không phạt thêm chip.|A chop only takes the turn; there is no extra chip penalty.
+Được về bằng heo, không phạt thối.|You may finish on a two with no penalty.
+Tới trắng, thắng ngay: tứ quý heo, sảnh mười lá liền nhau, năm đôi.|Instant win: four twos, a straight of all ten cards, five pairs.
+Về nhất nhận x# mức đặt, tính cả vốn.|First place gets x# the bet, stake included.
+Thua thì mỗi lá bạn đã ra được hoàn #/# mức đặt.|If you lose, each card you played returns #/# of the bet.
+Báo Sâm: trước lá đầu, bạn được hỏi trước, sau đó từng máy chỉ nhìn bài của mình mà quyết.|Calling Sam: before the first card you are asked first, then each bot decides by looking only at its own cards.
+Người báo đi trước và phải ra hết bài mà không bị ai chặn.|The caller plays first and must play every card without being beaten once.
+Chặn được một lần là ván kết thúc ngay, người chặn thắng và nhận như về nhất.|One beat ends the round at once; the blocker wins and is paid as first place.
+Bạn báo Sâm trọn lọt thì nhận x# mức đặt.|If your Sam call goes through, you get x# the bet.
+Báo hỏng mất cả mức đặt, không được hoàn.|If it fails, you lose the whole bet with nothing returned.
+Đây là trò đối kháng có kỹ năng nên tỉ lệ trả về tùy cách đánh.|This is a game of skill against opponents, so the return depends on how you play.
+Đo bằng máy chơi thử nhiều ván:|Measured by computer over many rounds:
+Đánh đơn giản, chặn được là chặn: khoảng #%.|Simple play, beating whenever possible: about #%.
+Đánh và báo Sâm như máy: khoảng #%.|Playing and calling Sam like the bots: about #%.
+Người chơi giỏi nhất đo được: khoảng #%.|The strongest player measured: about #%.
+Về nhất nhận # chip, báo Sâm trọn lọt # chip.|First place gets # chips, a successful Sam call # chips.
+Thua thì mỗi lá đã ra được hoàn # chip.|If you lose, each card played returns # chips.
+Báo Sâm|Call Sam
+BÁO SÂM|SAM CALLED
+Không báo|No call
+Báo Sâm: đi trước, ra hết bài mà không ai chặn được thì nhận x#, bị chặn là thua.|Call Sam: play first, and if you play every card unbeaten you get x#; if you are beaten, you lose.
+Không báo thì bạn vẫn đi trước.|If you do not call, you still play first.
+Không báo thì @ đi trước.|If you do not call, @ plays first.
+Xem bài rồi chọn: báo Sâm hay không?|Look at your cards, then choose: call Sam or not?
+Các nhà khác xét báo Sâm…|The other players are deciding whether to call Sam…
+Về nhất #|First place #
+Hoàn # chip cho # lá bạn đã ra.|# chips returned for the # cards you played.
+Bạn báo Sâm|You call Sam
+Bạn không báo Sâm|You do not call Sam
+Bạn báo Sâm thành công.|Your Sam call went through.
+@ báo Sâm|@ calls Sam
+@ không báo Sâm|@ does not call Sam
+@ báo Sâm thành công|@'s Sam call went through
+Bạn chặn được Sâm của @|You blocked @'s Sam
+@ chặn được Sâm của bạn|@ blocked your Sam
+@ chặn được Sâm của @|@ blocked @'s Sam
+Chặt!|Chop!
+Hoàn tác|Undo
+Tìm bàn…|Search tables…
+Tìm bàn theo tên|Search tables by name
+Không có bàn nào khớp.|No matching tables.
+Bỏ tìm và lọc|Clear search and filter
+Lọc theo mức cược|Filter by bet level
+Mọi mức cược|All bet levels
+Mức # chip|# chip level
+Lịch sử đoán|Guess history
+Lá đầu|First card
+Bảng hệ số|Multiplier table
+Hệ số mỗi bước = # × # ÷ số bậc trúng, ít nhất x#.|Multiplier per step = # × # ÷ number of winning ranks, at least x#.
+Các bước nhân dồn; số chip lấy về làm tròn xuống.|Steps multiply together; chips cashed out are rounded down.
+Đoán cao từ lá|Higher guess from
+Đoán thấp từ lá|Lower guess from
+Bậc trúng|Winning ranks
+Không đủ chip: cần #, bạn còn #.|Not enough chips: you need #, you have #.
+Chọn mức đạn nhỏ hơn hoặc|Choose a smaller shot value or
+Mức nhỏ nhất là # chip.|The smallest level is # chips.
+Mức dừng phải là số nguyên, ví dụ # hoặc #|The stop value must be a whole number, e.g. # or #
+Ván vừa rồi trả x# theo bảng lúc chia.|The last round paid x# under the table in force when dealt.
+Bảng đang hiện áp dụng cho ván sau.|The table shown applies from the next round.
+Nhập từ # đến # chip|Enter # to # chips
+Đặt cao hơn thì người chơi giỏi có thể thu về từ #% trở lên.|Any higher and a skilled player could get back #% or more.
+THẤP|LOW
+CAO|HIGH
+Bộ ba|Triple
+Bộ ba # x#|Triple # x#
+Lẻ đều thua|Odd all lose
+vừa nhận|just received
+Sảnh mười lá|Ten-card straight
+tổng #|total #
+Báo #|# left!
+@ đang tính…|@ is thinking…
+Về nhất x#, Sâm x#.|First place x#, Sam x#.
+Đánh đơn giản, chặn được là chặn|Simple play: beat whenever you can
+Đánh và báo Sâm như máy|Play and call Sam like the bots
+Người chơi giỏi nhất đo được|Strongest player measured
+Máy chủ gặp lỗi, thử lại sau|Server error, try again later
+Sổ chip lệch, máy chủ đang ngừng nhận cược.|The chip ledger does not match; the server has stopped taking bets.
+Mã giao dịch không hợp lệ.|Invalid transaction code.
+Mã giao dịch đã dùng hoặc đã hủy.|This transaction code was already used or cancelled.
+Không có lệnh đặt này.|There is no such bet order.
+Lệnh đặt này đã hủy hoặc đã trả số khác.|This bet order was cancelled or paid a different amount.
+Lệnh đặt này đã trả, không hủy được.|This bet order is already paid and cannot be cancelled.
+Ngoài đời không có khoản đầu tư nào chắc chắn lời.|In real life no investment is guaranteed to profit.
+Ai hứa như vậy thì nên coi là lừa đảo.|Treat anyone who promises that as a scammer.
+Mỗi người giữ tối đa # hợp đồng Gói Mầm cùng lúc.|Each person may hold at most # Sprout Plan contracts at once.
+Mỗi người giữ tối đa # hợp đồng Gói Chồi cùng lúc.|Each person may hold at most # Bud Plan contracts at once.
+Mỗi người giữ tối đa # hợp đồng Gói Cây cùng lúc.|Each person may hold at most # Tree Plan contracts at once.
+Bạn đã tự khóa đặt cược tới #:#:# #/#/#, chưa mua gói mới được.|You locked your own betting until #:#:# #/#/#, so you cannot buy a new plan yet.
+Gói đang có vẫn chạy và nhận được.|Plans you already hold keep running and can still be collected.
+Sổ cái|Ledger
+Đây là trò chơi: chip trả về do máy chủ tạo ra theo bảng có sẵn, không có kinh doanh hay sinh lời nào đứng sau.|This is a game: the chips paid back are created by the server from a preset table. There is no business and no profit-making behind them.
+Ngoài đời không có khoản đầu tư nào chắc chắn lời. Ai hứa như vậy thì nên coi là lừa đảo.|In real life, no investment is guaranteed to make a profit. Treat anyone who promises that as a scammer.
+Nhiều hơn giá # chip chơi|Play chips above the price: #
+Ít hơn giá # chip chơi|Play chips below the price: #
+Bằng đúng giá gói|Exactly the package price
+Hoa hồng chỉ là chip chơi, không đổi ra tiền.|Commission is only play chips and cannot be exchanged for money.
 `;
 const NGU_DS = [['vi', 'Tiếng Việt'], ['en', 'English'], ['zhcn', '简体中文', 'zh-Hans'], ['zhtw', '繁體中文', 'zh-Hant'], ['hi', 'हिन्दी'], ['es', 'Español'], ['fr', 'Français'], ['ar', 'العربية'], ['bn', 'বাংলা'], ['pt', 'Português'],
   ['ru', 'Русский'], ['id', 'Bahasa Indonesia'], ['ja', '日本語'], ['de', 'Deutsch'], ['ko', '한국어'], ['th', 'ไทย'], ['nl', 'Nederlands'], ['pap', 'Papiamentu']];
@@ -1628,17 +2108,24 @@ const EN_MAU = [
   // Cot quay: "9 Thỏ ngọc", "Ủng da 2 cách" (ten hinh da co trong tu dien)
   [/^(\d+) (\D+)$/, (_, n, a) => enMap.has(a) ? `${n} × ${enMap.get(a)}` : null],
   [/^(\D+) (\d+) cách$/, (_, a, n) => enMap.has(a) ? `${enMap.get(a)}: ${n} ${n === '1' ? 'way' : 'ways'}` : null],
+  [/^(\D+) (\d+) cột × ([\d.,]+)(\.?)$/, (_, a, n, m, c) => enMap.has(a) ? `${enMap.get(a)}: ${n} ${n === '1' ? 'reel' : 'reels'} × ${m}${c}` : null],
   [/^N(\d)$/, (_, a) => 'D' + a],
   [/^(Rồng|Hổ) ([AJQK])$/, (_, a, b) => `${enDich(a)} ${b}`],
   [/^Yêu thích (.+)$/, (_, a) => `Favorite ${enDich(a)}`],
   [/^Đến (\d\d)-(\d\d)-(\d{4})$/, (_, d, m, y) => `Until ${y}-${m}-${d}`],
+  [/^Bản lưu sai ở mục (\S+)$/, (_, a) => `Invalid save data in field ${a}`],
+  [/^Không thấy người chơi (.+)\.$/, (_, a) => `Player ${a} not found.`],
   [/^Chào (.+)$/, (_, a) => `Hello ${a}`],
   [/^Đăng ký (.+) giá ([\d.]+) chip\?$/, (_, g, n) => `Sign up for ${enDich(g)} at ${enSo(n)} chips?`],
   [/^Đã đăng ký (.+?)\.$/, (_, g) => `Signed up for ${enDich(g)}.`],
   [/^Tới lượt (.+)$/, (_, a) => `${enDich(a)}'s turn`],
+  [/^Không báo thì (.+) đi trước\.?$/, (_, a) => `If you do not call, ${enDich(a)} plays first.`],
+  [/^Bạn chặn được Sâm của (.+?)(\.?)$/, (_, a, c) => `You blocked ${enDich(a)}'s Sam${c}`],
+  [/^(.+) chặn được Sâm của (.+?)(\.?)$/, (_, a, b, c) => `${enDich(a)} blocked ${b === 'bạn' ? 'your' : enDich(b) + "'s"} Sam${c}`],
+  [/^(.+?) (không )?báo Sâm( thành công)?(\.?)$/, (_, a, k, t, c) => t ? `${enDich(a)}'s Sam call went through${c}` : `${enDich(a)} ${k ? 'does not call' : 'calls'} Sam${c}`],
   [/^Không chặn được (.+)$/, (_, a) => `This does not beat ${enBai(a)}`],
   [/^Đánh (.+)$/, (_, a) => `Play ${enBai(a)}`],
-  [/^(Bạn|Mèo Mun|Bác Cú|Khỉ Tếu|Khỉ Tí|Cáo Lém|Bảy Phong|Út Diễm|Năm Khôi)( |: )((?:(?!\. ).)+)$/, (_, ai, noi, v) => {
+  [/^(Bạn|Tuyết Lan|Tám Nghĩa|Hai Thành|Cáo Lém|Bảy Phong|Út Diễm|Năm Khôi)( |: )((?:(?!\. ).)+)$/, (_, ai, noi, v) => {
     const ban = ai === 'Bạn', t = enDich(ai), s = ban ? '' : 's';
     if (noi === ': ') { const x = enTra(v) ?? enBai(v); return DAU.test(x) ? null : `${t}: ${x}`; } // null: enDich tach o dau ': ' va dich tung ve
     if (/^bỏ lượt/.test(v)) return `${t} pass${ban ? '' : 'es'}${v.endsWith('.') ? '.' : ''}`;
@@ -1659,20 +2146,22 @@ function enTra(s) {
   const e = enMap.get(k) ?? (cham && k.endsWith('.') ? cham + '.' : cham);
   if (e !== undefined) {
     let i = 0; const v = e.replace(/#/g, () => GIU_SO.test(NGU) ? so[i++] ?? '' : enSo(so[i++] ?? ''));
-    return NGU === 'en' || NGU === 'vi' ? v.replace(/(^|[^\d.,])1 (chip|spin|point|card|round|wave|pearl|shot|trap|game)s\b/g, '$11 $2') : v;
+    return NGU === 'en' || NGU === 'vi' ? v.replace(/(^|[^\d.,])1 (chip|spin|point|card|round|wave|pearl|shot|trap|game|hand)s\b/g, '$11 $2') : v;
   }
   if (/[:!]$/.test(s)) { const v = enTra(s.slice(0, -1)); if (v) return v + s.slice(-1); }
   if (s.startsWith('· ')) { const v = enTra(s.slice(2)); return v && '· ' + v; }
-  if (NGU !== 'en' && NGU !== 'vi') return mauTra(s);
+  if (NGU !== 'en' && NGU !== 'vi') return mauTra(s) ?? tenSo(s);
   for (const [r, f] of EN_MAU) { const m = r.exec(s), v = m && f(...m); if (v) return v; }
-  return null;
+  return tenSo(s);
 }
+// Ten da co trong bang kem so: "Mực ống x30", "Trấn Hải 12" (ca, ky nang o cac vung ban ca)
+function tenSo(s) { const m = /^(\D+?) ([x×]?\d[\d.,]*)$/.exec(s); return m && enMap.has(m[1]) ? `${enMap.get(m[1])} ${m[2]}` : null; }
 // Ngon ngu khac tieng Anh: cau co ten, la bai tra theo cac khoa co @ trong bang (khoa cu the hon xet truoc)
 let mauDs;
 function mauTra(s) {
   mauDs ??= [...enMap].filter(([k]) => k.includes('@')).sort((a, b) => b[0].replace(/@/g, '').length - a[0].replace(/@/g, '').length).map(([k, v]) => {
     const p = k.split('@').map(x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
-    const dau = k.startsWith('@ ') ? '(Mèo Mun|Bác Cú|Khỉ Tếu|Khỉ Tí|Cáo Lém|Bảy Phong|Út Diễm|Năm Khôi)' : null;
+    const dau = k.startsWith('@ ') ? '(Tuyết Lan|Tám Nghĩa|Hai Thành|Cáo Lém|Bảy Phong|Út Diễm|Năm Khôi)' : null;
     return [new RegExp('^' + p.map((x, i) => i ? (i === 1 && dau ? dau : '((?:(?![.!?:] ).)+?)') + x : x).join('') + '(\\.?)$'), v];
   });
   const la = /^(đôi thông|đôi|ba con|tứ quý|sảnh) /;
@@ -1680,16 +2169,23 @@ function mauTra(s) {
     const m = r.exec(s);
     if (m) { let i = 1; return v.replace(/@/g, () => { const x = m[i++]; return la.test(x) ? mauTra(x) ?? x : enDich(x); }) + m[m.length - 1]; }
   }
-  const n = /^(Mèo Mun|Bác Cú|Khỉ Tếu|Khỉ Tí|Cáo Lém|Bảy Phong|Út Diễm|Năm Khôi|Bạn): (.+)$/.exec(s), x = n && enTra(n[2]);
+  // "9 Thỏ ngọc", "Hồng ngọc 3 cột × 1": ten hinh da co trong bang
+  const h = /^(\d+) (\D+)$/.exec(s), c = /^(\D+) (\d+) cột × ([\d.,]+)(\.?)$/.exec(s);
+  if (h && enMap.has(h[2])) return `${h[1]} × ${enMap.get(h[2])}`;
+  if (c && enMap.has(c[1])) return `${enMap.get(c[1])} ${enTra(c[2] + ' cột ×') ?? c[2] + ' ×'} ${c[3]}${c[4]}`;
+  const ca = /^(\D+) (\d+) cách$/.exec(s); if (ca && enMap.has(ca[1])) return `${enMap.get(ca[1])}: ${enTra(ca[2] + ' cách') ?? ca[2]}`;
+  const rh = /^(Rồng|Hổ) ([AJQK])$/.exec(s); if (rh) return `${enDich(rh[1])} ${rh[2]}`;
+  const n = /^(Tuyết Lan|Tám Nghĩa|Hai Thành|Cáo Lém|Bảy Phong|Út Diễm|Năm Khôi|Bạn): (.+)$/.exec(s), x = n && enTra(n[2]);
   return x ? `${enDich(n[1])}: ${x}` : null;
 }
 function enDich(s) {
-  if (!DAU.test(s) && !/\b(chip|Con|Cua|Hoa sen|Nai|Quay|Xem)\b|^N\d$/.test(s)) return s;
+  // Cau tieng Viet khong dau nao: phai ke ten, neu khong se bi coi la chu nuoc ngoai va bo qua
+  if (!DAU.test(s) && !/\b(chip|Con|Cua|Hoa sen|Nai|Quay|Xem)\b|^N\d$|^\s*(?:Chia \(|(?:Chip:?|Tham gia|Cao|CAO|Long Cung|Bom|Thanh long|THAY|Thua|Chia nhanh|xanh|Xanh \d+)\s*$|Ra \d+ xanh|Bi \d+\/)/.test(s)) return s;
   // Chu da dich co the co dau (Phap, Duc...): khong dich lai, neu khong MutationObserver quay vong
   if (daDich.has(s.trim())) return s;
   const [, a, t, b] = /^(\s*)([\s\S]*?)(\s*)$/.exec(s), gon = t.replace(/\s+/g, ' '), ca = enTra(gon);
   if (ca !== null) { if (NGU !== 'en') daDich.add(ca.trim()); return a + ca + b; }
-  for (const cat of [' · ', /(?<=[.!?]) (?=\S)/, ': ', ', ']) {
+  for (const cat of [/(?<=[.!?]) (?=\S)/, ' · ', ': ', ', ']) {
     const p = gon.split(cat);
     if (p.length > 1) return a + p.map(enDich).join(typeof cat === 'string' ? cat : ' ') + b;
   }
@@ -1699,13 +2195,13 @@ function enDich(s) {
 // Dich ca trang roi canh moi thay doi
 function nguBat() {
   if (document.title) document.title = enDich(document.title);
-  const TT = ['aria-label', 'placeholder', 'title', 'data-t'];
-  const chu = n => { const p = n.parentNode; if (!p || /^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName) || p.closest?.('[data-goc]')) return; const v = enDich(n.data); if (v !== n.data) n.data = v; };
+  const TT = ['aria-label', 'placeholder', 'title', 'alt', 'data-t'];
+  const chu = n => { const p = n.parentNode; if (!p || /^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName) || p.closest?.('[data-goc]')) return; const v = enDich(n.data === 'Ăn' && p.closest?.('.mb-hang') ? 'Ăn chi' : n.data); if (v !== n.data) n.data = v; }; // Phom: An la lay bai; Mau Binh: An la thang chi
   const the = e => { for (const k of TT) if (e.hasAttribute(k)) { const o = e.getAttribute(k), v = enDich(o); if (v !== o) e.setAttribute(k, v); } };
   const quet = g => {
     if (g.nodeType === 3) return chu(g);
     if (g.nodeType !== 1) return;
-    the(g); g.querySelectorAll('[aria-label],[placeholder],[title],[data-t]').forEach(the);
+    the(g); g.querySelectorAll('[aria-label],[placeholder],[title],[alt],[data-t]').forEach(the);
     const d = document.createTreeWalker(g, NodeFilter.SHOW_TEXT); while (d.nextNode()) chu(d.currentNode);
   };
   quet(document.body);
@@ -1733,7 +2229,9 @@ if (NGU !== 'vi' && typeof document !== 'undefined') {
       document.head.append(kieu);
     }
     const tep = document.createElement('script');
-    tep.src = `g/ngu${NGU}.js`; tep.onload = nguBat;
+    // Tep ve sau trang: hop hoi 18 tuoi (index.html) an chu toi khi dich xong, de khong loe tieng Viet. Tai hong thi van hien, khong giu nguoi choi lai
+    de.dataset.choNgu = ''; const hien = () => delete de.dataset.choNgu;
+    tep.src = `g/ngu${NGU}.js`; tep.onload = () => { try { nguBat(); } finally { hien(); } }; tep.onerror = hien;
     document.head.append(tep);
   }
 }

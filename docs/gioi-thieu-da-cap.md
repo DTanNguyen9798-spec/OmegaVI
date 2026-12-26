@@ -6,7 +6,7 @@ Bản này viết cho chủ dự án. Mọi con số dưới đây là **mức t
 - Nên trả hoa hồng theo **chip cược hợp lệ**, tổng mọi loại chi **thấp hơn phần nhà cái thu được** (thấp nhất khoảng 1,06% ở Baccarat). Vượt mức đó thì chip tự đẻ ra, phần thưởng và bảng xếp hạng mất giá trị.
 - Mức mặc định đề xuất chi tối đa khoảng 0,95% doanh số, thực tế khoảng 0,35%.
 - Cây 3 tầng là đủ. Càng sâu càng tốn chip mà người ở tầng trên gần như không có công.
-- Chỉ Casino Live (và Tài Xỉu trên DEV) là số máy chủ tự biết. Các trò khác trình duyệt tự tính, sửa được, **không** được dùng để trả hoa hồng.
+- Trên DEV, máy chủ rút kết quả mọi trò của người có tài khoản nên cược ở đâu cũng tính được. Ở LIVE chỉ Casino Live là số máy chủ tự biết; các trò khác trình duyệt tự tính, sửa được, **không** được dùng để trả hoa hồng.
 - Gắn với tiền thật thì mô hình này có rủi ro pháp lý rất lớn (mục 10).
 
 ## 2. Cây giới thiệu
@@ -20,13 +20,14 @@ Bản này viết cho chủ dự án. Mọi con số dưới đây là **mức t
 | Nguồn | Tin được? | Dùng tính hoa hồng |
 |---|---|---|
 | Cược ở bàn Casino Live (máy chủ rút kết quả) | Có | Có |
-| Tài Xỉu máy chủ rút trên DEV | Có (bỏ ván quản trị sắp sẵn) | Có |
+| Mọi trò khác trên DEV (máy chủ rút) | Có (bỏ ván quản trị sắp sẵn) | Có |
 | Chip nhận từ sự kiện, mã quà (máy chủ tự cộng) | Có | Có, mức riêng |
-| Các trò chơi ở trình duyệt, đổi điểm lấy chip | Không, sửa được | Không |
+| Ván của khách chưa đăng nhập, ván ở LIVE ngoài Casino Live | Không, sửa được | Không |
+| Đổi điểm lấy chip | Trên DEV có (máy chủ tự đổi) | Không |
 | Chip quản trị cộng, chuyển, đổi thưởng | Do người quản trị | Không (tránh tự cộng rồi tự ăn) |
 | Tài khoản máy | | Không tính, không nhận |
 
-**Điểm yếu phải biết:** ví chip hiện do trình duyệt gửi lên, người rành máy có thể tự sửa số chip rồi mang vào bàn Live cược. Hoa hồng tính đúng số đã cược, nhưng số chip đem cược có thể là giả. Vì vậy **trần chi** (mục 7) là chốt chặn thật sự. Muốn chắc hơn thì phải chuyển việc giữ ví về máy chủ.
+**Điểm yếu phải biết:** trên DEV, nơi chạy phần hoa hồng này, ví đã do máy chủ giữ nên người chơi không tự sửa chip được. LIVE thì ví vẫn do trình duyệt gửi lên: chip đem cược có thể là giả. Vì vậy phải chuyển việc giữ ví sang LIVE trước khi mở hoa hồng ở đó, và vẫn giữ **trần chi** (mục 7).
 
 **Cược hợp lệ** = số nhỏ hơn giữa *chip đặt* và *chip thật sự thắng hoặc thua* của ván. Đặt Con 100, Cái 100 để "quay vòng" thì chỉ được tính khoảng 5 chip, không phải 200. Ván hòa hoàn tiền tính 0. Trò nhiều bước (và mẻ lưới bắn cá) tính một lần cho cả ván lúc ván chốt: tổng đã đặt so với tổng nhận về.
 
@@ -104,4 +105,9 @@ Nên làm thêm trước khi mở thật: xác minh số điện thoại mới c
 ## 11. Đã làm thế nào trong mã
 - Chỉ gắn ở bản **DEV**. Bản LIVE không có đường dẫn, không có ô mã, không có trang.
 - Trang thành viên: `/gioithieu.html`. Trang quản trị: `/qt-gioithieu.html` (đăng nhập quản trị Dev).
-- Quản trị: chỉnh tỉ lệ, cấp bậc, mốc thưởng, trần; xem cây, sổ; khóa hoa hồng; gắn người giới thiệu; chốt ngay.
+- Quản trị (**chỉ Chủ**): chỉnh tỉ lệ từng tầng, cấp bậc, mốc thưởng, trần; xem cây, sổ; khóa hoa hồng; gắn người giới thiệu; chốt ngay.
+- Trước khi lưu có **Xem trước chi phí**: tính lại 30 ngày qua theo mức mới và mức đang chạy.
+- Mọi bản cấu hình được giữ lại (bảng `gt_cau_ls`, chỉ thêm). Ngày đã qua luôn chốt theo bản cuối cùng của ngày đó; ngày trước khi có lịch sử thì theo bản đầu tiên ghi được. Nâng mức hôm nay không trả bù ngày cũ.
+- Lưu thì chốt theo bản cũ trước, nên hạ mức không làm mất hoa hồng của phần đã cược. Nâng mức thì áp cho cả ngày hôm nay; mốc thưởng doanh số áp cho cả tháng.
+- Mỗi lần nâng (tỉ lệ, trần, hạ điều kiện cấp hay mốc, bỏ chặn cùng mạng) tính bằng trần hệ thống × 30 ngày vào mức 10 triệu cần người thứ hai duyệt, chung với sự kiện, mã khuyến mãi và gói đầu tư. Hạ thì không cần.
+- Lưu từ trang cũ hoặc duyệt lệnh cũ khi đã có người sửa thì máy chủ từ chối.

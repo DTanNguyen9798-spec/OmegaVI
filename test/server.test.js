@@ -250,3 +250,17 @@ test('net.js: save() don dap van gui deu, moi luc mot yeu cau, dang xuat tra lai
   await tick(4000); assert.equal(puts.at(-1)[1], 101, 'ban cuoi cung phai len'); assert.equal(ver, puts.length + 1, 'khong co 409');
   assert.equal(JSON.parse(store.omegavi).chip, 5, 'may nay chi giu ban khach');
 });
+
+for (const [ten, dev] of [['LIVE', false], ['DEV', true]]) test(`cong tru so du (${ten}): gui lai cung khoa khong ap lan nua; khoa dung cho lenh khac thi tu choi; thieu khoa thi chan lenh y het lien nhau`, async t => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'omegavi-adj-')), app = (dev ? require('../dev.js').taoDev : create)({ dir, limits: { register: 1000 } });
+  await new Promise(r => app.server.listen(0, '127.0.0.1', r)); t.after(async () => { await app.close(); fs.rmSync(dir, { recursive: true, force: true }); });
+  const o = `http://127.0.0.1:${app.server.address().port}`, goi = async (p, b, ck = '') => { const r = await fetch(`${o}/api/${p}`, { method: 'POST', headers: { origin: o, cookie: ck, 'content-type': 'application/json' }, body: JSON.stringify(b) }); return { st: r.status, j: await r.json(), ck: r.headers.getSetCookie().at(-1)?.split(';')[0] }; };
+  await setAdmin(app, 'sep', PASS); const { ck } = await goi('admin/login', { name: 'sep', pass: PASS }), id = (await goi('register', { name: 'nhan_chip', pass: PASS })).j.user.id;
+  const chip = () => JSON.parse(app.q('SELECT w FROM players WHERE id = ?').get(id).w).chip, adj = b => goi('admin/player/adjust', { id, field: 'chip', amount: 50, reason: 'thu gui lai', ...b }, ck), dau = chip();
+  const l = await Promise.all([1, 2, 3, 4].map(() => adj({ key: 'khoa-cong-1' }))); assert.deepEqual(l.map(x => x.st), [200, 200, 200, 200]); assert.equal(l.filter(x => !x.j.trung).length, 1); assert.equal(chip(), dau + 50);
+  assert.equal(app.q("SELECT so FROM pt_chip WHERE ai = 'sep'").get().so, 50, 'gui lai khong tinh vao han muc'); assert.equal(app.q("SELECT COUNT(*) n FROM audit WHERE action = 'Chỉnh số dư'").get().n, 1);
+  assert.equal((await adj({ key: 'khoa-cong-1', amount: 60 })).st, 409); for (const key of ['ngan', 5, null, '', 'co dau cach']) assert.equal((await adj({ key })).st, 400, String(key));
+  assert.equal((await adj({ key: 'khoa-cong-2' })).st, 200, 'khoa moi la lenh moi'); assert.equal(chip(), dau + 100);
+  assert.equal((await adj({ amount: 7 })).st, 200, 'trang cu chua gui khoa van dung duoc'); assert.equal((await adj({ amount: 7 })).st, 409); assert.equal((await adj({ amount: 8 })).st, 200); assert.equal(chip(), dau + 115);
+  app.db.exec('DROP TRIGGER lenh_upd'); app.q('UPDATE lenh SET at = at - 61000').run(); assert.equal((await adj({ amount: 7 })).st, 200, 'qua mot phut thi la lenh moi');
+});

@@ -1,6 +1,6 @@
 // Chi ban DEV: trang "Cấp máy" trong quan tri. Chon cap tung ghe, cho may tu dau, xem da hoc bao nhieu van, dat lai.
 (() => {
-  const TEN = { tienlen: 'Tiến Lên', demla: 'Tiến Lên Đếm Lá', phom: 'Phỏm' };
+  const TEN = { tienlen: 'Tiến Lên', demla: 'Tiến Lên Đếm Lá', samloc: 'Sâm Lốc', phom: 'Phỏm', lieng: 'Liêng' };
   const nav = document.createElement('button'); nav.dataset.page = 'maycap'; nav.textContent = 'Cấp máy (DEV)';
   document.querySelector('nav').append(nav);
   let hen;
@@ -9,7 +9,7 @@
     return d.tro.map(t => `<div class="card"><h3>${TEN[t.tro]}</h3><p>${t.ghe.map((c, i) => chon(t.tro, i, c)).join(' ')}</p>
       <p class="hint">Cấp gốc của bản chơi: ${t.goc}. Đổi cấp có hiệu lực từ ván sau.${t.chan === null ? '' : ` Người thật chặn ${Math.round(t.chan * 100)}% số lần chặn được.`}</p>
       ${table(['Cấp', 'Tự đấu', 'Số lần đổi cách đánh', 'Ván với người thật', 'Máy thắng', 'Tham số', ''], t.hoc.map(h => `<tr><td>${h.cap}. ${esc(d.ten[h.cap - 1])}</td><td>${h.tudau} ván</td><td>${h.doi}</td><td>${h.that}</td><td>${h.that ? Math.round(h.maythang / h.that * 100) + '%' : ''}</td>
-        <td><small>${Object.entries(h.th).map(([k, v]) => `${k} ${+v.toFixed(2)}`).join(', ')}</small></td><td>${h.cap === 1 ? '' : `<button data-mchoc="${t.tro}" data-cap="${h.cap}" ${h.dang ? 'disabled' : ''}>${h.dang ? 'Đang tự đấu…' : 'Tự đấu'}</button>`}</td></tr>`), '')}
+        <td><small>${Object.entries(h.th).map(([k, v]) => `${k} ${+v.toFixed(2)}`).join(', ')}</small></td><td>${h.cap === 1 || t.tro === 'lieng' ? '' : `<button data-mchoc="${t.tro}" data-cap="${h.cap}" ${h.dang ? 'disabled' : ''}>${h.dang ? 'Đang tự đấu…' : 'Tự đấu'}</button>`}</td></tr>`), '')}
       <p><button data-mclai="${t.tro}">Đặt lại việc học</button></p></div>`).join('');
   }
   const hienTai = d => {

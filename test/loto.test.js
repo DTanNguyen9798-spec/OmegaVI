@@ -51,6 +51,29 @@ test('bấm nút thật: chip trừ và trả một lần; đang kêu số thì 
   assert.match(r.giua.html, /Chip: <b>999\D?900</);
   assert.deepEqual(r.mo, { ban: false, chip: 1e6 + 9900, n: 1 }); assert.deepEqual(r.thieu, [99, 1]);
 });
+test('nổ hũ khi đang kêu số: số dư chưa cộng, bàn báo đang diễn, tin và biển thắng đợi kêu xong', () => {
+  const r = JSON.parse(nap()(`JSON.stringify((() => {
+    w = { chip: 1e6, live: {}, log: [], prog: {}, played: 0, calm: true }; stake = 100;
+    const hen = [], tin = [], mung = [], rutCu = loRut, dienCu = loDien, henCu = setTimeout, rndCu = rnd, timCu = document.querySelector;
+    window.noHu = x => tin.push(x.chip); window.celebrate = (...a) => mung.push(a); setTimeout = (f, ms = 0, ...a) => { hen.push([f, a]); return hen.length; };
+    document.querySelector = s => s.includes('aria-busy=true') && $('body').innerHTML.includes('aria-busy="true"') ? {} : null;
+    const chayHen = () => hen.splice(0).forEach(([f, a]) => f(...a));
+    $('body').inert = false; loRut = () => Array.from({ length: 60 }, (_, i) => i + 1); PLAY.loto(); loTo = [[1, 2, 3, 4, 85], [16, 17, 18, 19, 90], [31, 32, 33, 34, 80]]; rnd = () => 0;
+    try {
+      TILE.ap({ loto: 85, 'hu:loto': { n: 10, x: 1, bat: true } });
+      loDien = eval('(' + dienCu.toString().replace('still()', 'false') + ')');
+      PLAY.loto(); $('loDo').onclick();
+      for (let i = 0; i < 5; i++) chayHen();
+      const giua = { ban: loBan, html: $('body').innerHTML, chip: w.chip, mung: mung.length };
+      for (let i = 0; i < 70; i++) chayHen();
+      return { giua, html: $('body').innerHTML, tin, mung };
+    } finally { TILE.ap({}); loRut = rutCu; loDien = dienCu; setTimeout = henCu; rnd = rndCu; document.querySelector = timCu; delete window.noHu; loStop(); }
+  })())`));
+  assert.equal(r.giua.ban, true); assert.equal(r.giua.chip, 1e6); assert.equal(r.giua.mung, 0);
+  assert.match(r.giua.html, /Chip: <b>999\D?900</); assert.match(r.giua.html, /aria-busy="true"/);
+  assert.match(r.html, /Chip: <b>1\D?000\D?000</); assert.match(r.html, /aria-busy="false"/);
+  assert.deepEqual(r.tin, [100]); assert.ok(r.mung.some(x => x[0] === 100));
+});
 test('soi.js dùng đúng bảng hệ số của trò', () => {
   const { soi } = require('../soi.js'), w = x => ({ chip: 1000, free: 0, paid: 0, locked: 0, spins: 0, spun: '', played: 0, log: [], prog: {}, live: {}, ...x });
   const thu = he => soi(w({}), w({ chip: 900 + 100 * he, played: 1, log: [['loto', 100 * he - 100]] })).map(x => x.ma);

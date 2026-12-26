@@ -95,7 +95,7 @@ Chạm lá muốn giữ|點選要保留的牌
 Chưa có bộ|還沒有牌型
 Giữ cả năm lá|五張全留
 Đổi # lá|換 # 張牌
-Đã đặt|下注
+Đã đặt|已下注
 Chia năm lá.|發五張牌。
 Chạm để giữ, rồi đổi các lá còn lại một lần.|點選保留,其餘換一次。
 Trả theo năm lá sau khi đổi.|按換牌後的五張牌賠付。
@@ -105,16 +105,16 @@ Cóc ngậm tiền|金蟾
 Hồ lô ngọc|玉葫蘆
 Tiền cổ|古錢
 Quạt trầm|檀香扇
-Thần Tài|財神
+Hũ vàng|聚寶金罐
 # đường trúng|# 條中獎線
 Chưa trúng|未中獎
-# Thần Tài|# 個財神
+# Hũ vàng|# 個聚寶金罐
 # Thỏi vàng|# 個金元寶
 # Cóc ngậm tiền|# 只金蟾
 # Hồ lô ngọc|# 個玉葫蘆
 # Tiền cổ|# 枚古錢
 # Quạt trầm|# 把檀香扇
-Tượng Thần Tài thay được mọi hình, đường có Thần Tài thay hình được nhân đôi.|財神可代替任意圖案,由它補成的線賠付加倍。
+Hũ vàng thay được mọi hình, đường có Hũ vàng thay hình được nhân đôi.|聚寶金罐可代替任意圖案,由它補成的線賠付加倍。
 # cách trúng|# 種中獎方式
 Ngọc bích|玉璧
 Trống đồng|銅鼓
@@ -141,7 +141,7 @@ Số ván|局數
 Thưởng|獎勵
 Chưa đủ ván|繼續玩
 Chưa đủ điều kiện|尚未達到條件
-Hết suất|已全部領取
+Hết suất|已無名額
 Tham gia|參加
 Bắt đầu #/#/#|開始於 #/#/#
 Bắt đầu #/#/# #:#|開始於 #/#/# #:#
@@ -208,14 +208,14 @@ Cần máy chủ|需要伺服器
 Đang nối…|連線中…
 Bàn trống, mời vào|空桌,請入座
 # người đang ngồi|# 人在座
-Mang về ví|返回錢包
+Mang về ví|籌碼退回錢包
 Bạn còn|你有
 chip ở bàn Live|籌碼在真人桌上
 Bàn chung|公共桌
 Hình minh họa|插畫示意
 Luật|規則
 Khóa cược|停止下注
-Mở|開放中
+Mở|打開
 Đang nối|正在連線
 Mời đặt cược|請下注
 Đã khóa cược|下注已截止
@@ -439,6 +439,10 @@ Rút thêm|要牌
 Dừng|停牌
 Dừng (#)|停(#)
 Chia bài|發牌
+Chia nhanh|快速發牌
+Tổng cược:|總下注：
+Tổng thắng:|總贏：
+Bỏ qua màn chào|跳過開場
 Chia bài (#)|發牌(#)
 Chia (#)|發牌(#)
 Gần # hơn thì thắng, quá # là thua.|最接近 # 者勝,超過 # 則輸。
@@ -490,7 +494,7 @@ Tứ quý|四條
 Cù lũ|葫蘆
 Thùng|同花
 Sảnh|順子
-Ba lá|三個相同圖案
+Ba lá|三條
 Hai đôi|兩對
 Đôi J trở lên|J 對及以上
 Không có bộ|無牌型
@@ -504,12 +508,12 @@ Ngọc trai thay được mọi hình.|珍珠可代替任意圖案。
 # đường trúng.|# 條中獎線。
 Êm|平穩
 Vừa|中等
-Gắt|百搭
+Gắt|狂野
 Chọn mức rồi thả bi|選擇下注額後放球
 Thả bi|放球
 Bi chạm chốt thì rẽ trái hoặc phải, cơ hội như nhau.|球碰到每根釘子時左右機率相等。
 Rơi ô nào nhận mức đặt nhân số trên ô.|落入的格子倍數乘以你的下注額。
-Mức Gắt có ô lớn hơn nhưng dễ thua hơn.|"百搭"模式格子倍數更大但輸得更多。
+Mức Gắt có ô lớn hơn nhưng dễ thua hơn.|"狂野"模式格子倍數更大但輸得更多。
 Bi đang rơi...|球正在下落...
 Ô x#.|落入 x# 格。
 Biển êm|風平浪靜
@@ -585,6 +589,38 @@ Con|閒
 Cái|莊
 Hòa|和
 ăn #:#|賠 #:#
+Con đôi|閒對
+Cái đôi|莊對
+Đôi hoàn hảo|完美對子
+Một bên đôi|任意對子
+Cửa phụ xét theo lá bài, kể cả khi Hòa.|邊注按牌面結算，即使和局也一樣。
+Đôi là hai lá đầu của một bên cùng bậc.|對子指一方前兩張牌點數相同。
+Con đôi, Cái đôi xét riêng từng bên, Một bên đôi là Con hoặc Cái có đôi.|閒對和莊對各看一方；閒或莊有對子則任意對子獲勝。
+Đôi hoàn hảo là đôi cùng chất ở Con hoặc Cái, trả một lần dù cả hai bên đều có.|完美對子是閒或莊的同花色對子，即使雙方都有也只賠一次。
+Tài là cả ván dùng # hoặc # lá, Xỉu là đúng # lá.|大指本局共用#或#張牌，小指正好#張牌。
+Tiền thắng cửa phụ làm tròn xuống.|邊注獎金向下取整。
+Hệ số cửa phụ|邊注賠率
+Con đôi ăn #:#|閒對 賠 #:#
+Con đôi nhận x#|閒對 賠 x#
+Con đôi #%|閒對 #%
+Cái đôi ăn #:#|莊對 賠 #:#
+Cái đôi nhận x#|莊對 賠 x#
+Cái đôi #%|莊對 #%
+Đôi hoàn hảo ăn #:#|完美對子 賠 #:#
+Đôi hoàn hảo nhận x#|完美對子 賠 x#
+Đôi hoàn hảo #%|完美對子 #%
+Một bên đôi ăn #:#|任意對子 賠 #:#
+Một bên đôi nhận x#|任意對子 賠 x#
+Một bên đôi #%|任意對子 #%
+Tài ăn #:#|大 賠 #:#
+Tài nhận x#|大 賠 x#
+Tài #%|大 #%
+Xỉu ăn #:#|小 賠 #:#
+Xỉu nhận x#|小 賠 x#
+Xỉu #%|小 #%
+Xỉu ăn #:#.|小 賠 #:#。
+Xỉu nhận x#.|小 賠 x#。
+Xỉu #%.|小 #%。
 Hòa #|和 #
 Con #|閒 #
 Cái #|莊 #
@@ -716,6 +752,34 @@ Cá kiếm vàng|黃金劍魚
 Tàu ngầm vàng|黃金潛艇
 Thủy quái|海怪
 Thủy quái vực sâu trỗi dậy!|深海巨獸浮現!
+Săn Thủy Quái|獵殺海怪
+Cá quỷ răng|尖牙魚
+Lươn điện|電鰻
+Cá mao quỷ|惡魔獅子魚
+Bọ giáp biển|巨型三葉蟲
+Cá mập búa|錘頭鯊
+Rùa gai|棘刺龜
+Mực ma|幽靈魷魚
+Thằn lằn biển|滄龍
+Cá giáp cổ|遠古甲冑魚
+Rắn biển ba đầu|三頭海蛇
+Rắn biển ba đầu trồi lên!|三頭海蛇浮出水面！
+Nghĩa địa thủy quái.|海怪墓場。
+Lao Săn|狩獵魚叉
+Đại Bác|巨砲
+Pháo Xoay|旋轉砲
+Pháo Diệt Quái|滅怪砲
+Săn Thủy Quái dùng giàn pháo săn quái|獵殺海怪使用獵怪砲組
+bắn lao thép và đạn nổ|發射鋼叉和爆破彈
+bắn lao thép và đạn nổ.|發射鋼叉和爆破彈。
+kỹ năng Xích neo|技能：錨鏈
+Xích neo|錨鏈
+Bom chìm|深水炸彈
+Mồi máu|血餌
+Giàn pháo săn quái|獵怪砲組
+Kéo vùng nổ tới bầy quái rồi thả tay|把爆炸區拖到怪群上再放開
+thả bom chìm nổ trong một vòng rộng.|投下深水炸彈，在大圓範圍內爆炸。
+thả mồi máu gọi thêm quái cỡ lớn|投放血餌，引來更多大型海怪
 Sân Long Cung.|龍宮庭院。
 Đáy biển băng.|冰海海底。
 Khúc sông miền Tây.|西域河灣。
@@ -726,6 +790,13 @@ Băng|冰凍
 Bom|炸彈
 Mồi|魚餌
 Cẩm nang|指南
+Bảng cá|魚類圖鑑
+Đặc biệt|特殊
+Chọn súng|選擇砲台
+Thép Xanh|藍鋼
+Lục Bảo|翡翠
+Hoàng Kim|黃金
+Hỏa Long|火龍
 Trùm|首領
 Cá lớn|大魚
 Cá vừa|中魚
@@ -837,14 +908,55 @@ Mật khẩu và tài khoản|密碼與賬戶
 Mật khẩu hiện tại|當前密碼
 Mật khẩu mới|新密碼
 Đổi mật khẩu|修改密碼
-Đổi xong, các máy khác sẽ bị đăng xuất.|其他裝置將退出登入。
 Đã đổi mật khẩu.|密碼已修改。
 Gõ mật khẩu để xóa tài khoản|輸入密碼以刪除賬戶
 Xóa là mất hết chip, điểm và tiến độ, không lấy lại được.|所有籌碼、積分和進度都會丟失，且無法恢復。
 Xóa tài khoản|刪除賬戶
 Đã xóa tài khoản.|賬戶已刪除。
 Tên từ # ký tự, mật khẩu từ # ký tự.|名稱至少 # 個字元。密碼至少 # 個字元。
-Hãy nhớ mật khẩu: chưa có cách lấy lại.|請記住密碼:目前無法找回。
+Mã khôi phục của bạn|你的復原碼
+Chỉ hiện một lần này.|僅顯示這一次。
+Chép ra giấy và cất kỹ: quên mật khẩu thì dùng mã này để đặt lại.|請抄在紙上並妥善保管：忘記密碼時，用此碼重設密碼。
+Đừng gửi cho ai.|不要傳給任何人。
+Lỡ mất mã thì tạo mã khác ở Tính năng, mục Mật khẩu và tài khoản.|如果遺失復原碼，可在「功能」的「密碼與賬戶」中重新產生。
+Chép mã|複製復原碼
+Tôi đã cất mã|我已保存復原碼
+Máy này không cho chép tự động.|此裝置不允許自動複製。
+Mã đã được bôi đen, bạn tự chép nhé.|復原碼已選取，請自行複製。
+Lấy lại mật khẩu|找回密碼
+Mã khôi phục|復原碼
+Đổi xong thì mọi máy đang đăng nhập bị thoát và bạn nhận một mã khôi phục mới.|修改後，所有已登入的裝置都會登出，你會得到一個新的復原碼。
+Mất cả mật khẩu lẫn mã khôi phục thì hiện chưa có cách lấy lại tài khoản.|如果密碼和復原碼都遺失，目前沒有辦法找回賬戶。
+Đặt mật khẩu mới|設定新密碼
+Quay lại đăng nhập|返回登入
+Không nhìn được hình|看不到圖片
+Tạo xong sẽ hiện mã khôi phục đúng một lần: chép lại, quên mật khẩu thì dùng mã đó.|註冊完成後，復原碼只顯示一次：請抄下來，忘記密碼時使用。
+Quên mật khẩu|忘記密碼
+Gõ mật khẩu để tạo mã khôi phục|輸入密碼以產生復原碼
+Mã khôi phục dùng để đặt lại mật khẩu khi quên.|復原碼用於在忘記密碼時重設密碼。
+Tạo mã khôi phục|產生復原碼
+Mất kết nối nên chưa biết đã đổi xong chưa.|連線已中斷，無法確定是否修改成功。
+Thử đăng nhập bằng mật khẩu mới trước.|請先嘗試用新密碼登入。
+Đăng nhập bằng mật khẩu mới nhé.|請用新密碼登入。
+Bạn không cần nhập mã.|你不需要輸入驗證碼。
+Đợi # giây rồi bấm Tạo tài khoản, máy sẽ báo khi xong.|等待 # 秒後點擊「建立賬號」，時間到了會提示你。
+Đã đợi xong.|等待已完成。
+Bấm Tạo tài khoản nhé.|請點擊「建立賬號」。
+Bạn đã có mã khôi phục.|你已有復原碼。
+Tạo mã mới thì mã cũ hết hiệu lực.|產生新復原碼後，舊復原碼將失效。
+Bạn chưa có mã khôi phục dùng được.|你沒有可用的復原碼。
+Đổi mật khẩu thì mã cũ cũng hết hiệu lực.|修改密碼後，舊復原碼也會失效。
+Hãy tạo mã rồi cất kỹ.|請產生復原碼並妥善保管。
+Đang có nhiều tài khoản mới được tạo nên cần thêm một bước.|目前有大量新賬號正在註冊，因此需要多一個步驟。
+Nhập mã trong hình rồi bấm lại.|請輸入圖中的驗證碼，然後再點一次。
+Lượt đợi đã hết hạn.|你的等待已過期。
+Nhập mã trong hình, hoặc đợi lại từ đầu.|請輸入圖中的驗證碼，或重新開始等待。
+Chưa đợi đủ thời gian.|等待時間還不夠。
+Đợi thêm một chút rồi bấm lại.|請再等一會兒，然後重試。
+Cách đợi này đang hết lượt.|等待方式的次數目前已用完。
+Thử lại sau, nhờ người khác đọc giúp mã, hoặc liên hệ theo mục # của Điều khoản sử dụng.|請稍後再試，請別人幫你讀出驗證碼，或依使用條款第 # 條聯絡我們。
+Không đặt lại được.|無法重設密碼。
+Kiểm tra tên và mã khôi phục.|請檢查名稱和復原碼。
 Chuyển tiến độ khách sang tài khoản này|將遊客進度轉到此賬號
 Tiến độ khách vẫn giữ trên máy này, đăng xuất là thấy lại.|遊客進度保留在本裝置上;退出登入即可再次看到。
 Tạo tài khoản|建立賬號
@@ -866,10 +978,9 @@ Hôm nay bạn đã điểm danh rồi|你今天已經簽到過了
 Chip chơi kiểu khách ở lại máy này, không chuyển sang tài khoản. Tài khoản mới có quà chào riêng.|訪客籌碼留在本裝置，不會轉入帳號。新帳號有單獨的歡迎禮。
 Hôm nay bạn đã hết lượt quay|你今天的轉盤次數已用完
 Cần ít nhất 10 điểm|至少需要 10 點
-Mèo Mun|黑貓
-Bác Cú|貓頭鷹伯伯
-Khỉ Tếu|開心猴
-Khỉ Tí|小猴子
+Tuyết Lan|雪蘭
+Tám Nghĩa|八義
+Hai Thành|二誠
 Cáo Lém|機靈狐
 Ù!|胡牌!
 Thua ù|輸給胡牌
@@ -889,7 +1000,7 @@ Mỗi người đánh # lượt; lượt cuối tự hạ phỏm và gửi lá v
 Ít điểm lá lẻ nhất thắng, bằng điểm thì ai hạ trước thắng.|散牌點數最少者勝;相同則先亮牌組者勝。
 Không có phỏm là móm (cả bốn cùng móm thì so điểm).|沒有牌組者排最後(若無人有牌組,按點數決定)。
 Ù khi không còn lá lẻ, thắng ngay.|全部成組無散牌即刻勝出。
-Tiền bàn giản lược: mỗi người góp mức cược, người nhất nhận # phần trừ #% phế (làm tròn xuống).|簡單彩池:每人投入下注額,贏家拿 # 份減 #% 手續費,向下取整。
+Tiền bàn giản lược: mỗi người góp mức cược, người nhất nhận # phần trừ #% phế, tiền nhận được làm tròn xuống.|簡單彩池:每人投入下注額,贏家拿 # 份減 #% 手續費,到手金額向下取整。
 Không tính ăn chốt, không đền.|沒有額外支付或罰款。
 Bàn đã sẵn, chọn mức rồi chia bài|牌桌就緒:選擇下注額後發牌
 Nọc #|牌堆 #
@@ -899,7 +1010,7 @@ Chưa có lá|沒有牌了
 Lượt #/#|第 #/# 輪
 Bốc|摸牌
 Ăn|吃牌
-Đánh|開始玩
+Đánh|出牌
 Xếp bài|理牌
 Ván mới|新一局
 Ván mới (#)|新一局(#)
@@ -953,7 +1064,7 @@ Quân Q gỗ|木製 Q
 Ủng da|皮靴
 Nồi đậu|豆罐
 Ngựa gỗ|搖搖馬
-Cảnh trưởng Gấu Mèo|浣熊警長
+Cặp súng lục|雙槍
 Huy hiệu x#|x# 徽章
 Tem thư|蓋章信件
 Tem thư (ô bất kỳ)|蓋章信件(任意位置)
@@ -962,7 +1073,7 @@ Tem thư (ô bất kỳ)|蓋章信件(任意位置)
 Cuốc|鎬
 Xe goòng|礦車
 Mũ đèn|頭燈盔
-Chuột chũi|地鼠
+Bó thuốc nổ|炸藥捆
 Cuốc bạc|銀鎬
 Cục vàng|金塊
 Quạt lụa|絲扇
@@ -1115,7 +1226,7 @@ Chỉ tính nhất, không phạt thối heo.|只算第一名;手中剩二不罰
 Máy đếm bài đã ra, giả định nhiều cách chia các lá còn ẩn rồi chơi thử để chọn nước. Máy không nhìn bài của bạn, không can thiệp chia bài hay kết quả.|電腦會記住已出的牌，假設未知牌的多種分配方式並試打後再決定出牌。電腦看不到你的手牌，也不干預發牌和結果。
 Không chặn được, hãy bỏ lượt|你壓不過,選擇不出
 Chặn được, nhưng nên giữ bài|你能壓過,但最好留著
-Khác|自定義
+Khác|其他
 Tự đặt số chip|自定義下注額
 Số chip muốn đặt|下注籌碼
 Từ # đến #, đang có|從 # 到 #,你有
@@ -1144,7 +1255,7 @@ Măng cụt|山竹
 Thanh long|火龍果
 Xoài chín|熟芒果
 Dưa hấu|西瓜
-Ong vàng|金蜜蜂
+Hũ mật vàng|金蜂蜜罐
 thay mọi trái|代替任意水果
 Hệ số theo lần nổ|每次爆開的倍數
 Đủ # trái trên một dây là nổ|# 個水果連成一線爆開
@@ -1154,7 +1265,7 @@ Nổ # lần, nhận #.|# 次爆開,獲得 #。
 Chip nhận cho một dây ở mức đặt #, với # · # · # trái liền nhau, chưa nhân hệ số.|下注 # 時每線賠付籌碼,分別為連續 # · # · # 個水果,乘倍數之前。
 # dây cố định, tính từ cột ngoài cùng bên trái.|# 條固定線,從最左列起算。
 Mỗi dây trả một lần, các dây cộng dồn.|每條線賠一次;各線累加。
-Ong vàng chỉ ra ở cột #, #, #.|金蜜蜂只出現在第 #、#、# 列。
+Hũ mật vàng chỉ ra ở cột #, #, #.|金蜂蜜罐只出現在第 #、#、# 列。
 Trái trúng nổ, trái phía trên rơi xuống và trái mới lấp chỗ trống.|中獎水果爆開,上方水果下落,新水果補位。
 Hết dây trúng thì xong ván.|沒有線中獎時本局結束。
 Hệ số theo từng lần nổ liên tiếp: x#, x#, x#, x#, x#, sau đó giữ x#.|連續爆開的倍數:x#、x#、x#、x#、x#,之後保持 x#。
@@ -1235,7 +1346,7 @@ Tầng # (F#)|第 # 層（F#）
 F# hoạt động|活躍 F#
 Doanh số nhóm|團隊業績
 cần # F# hoạt động (còn thiếu #) và doanh số nhóm # (còn thiếu #).|還需 # 名活躍 F#（還差 #）和團隊業績 #（還差 #）。
-F# hoạt động là F# cược hợp lệ từ # chip.|活躍 F# 指有效投注達 # 籌碼以上的 F#。
+F# hoạt động là F# cược hợp lệ từ # chip.|活躍 F# 指 F# 中有效投注達 # 籌碼以上的人。
 Bạn đang ở cấp cao nhất.|你已是最高等級。
 Cược hợp lệ # ngày|# 天有效投注
 Chưa có ai nhập mã của bạn.|還沒有人使用你的邀請碼。
@@ -1338,7 +1449,7 @@ Quyền lợi|權益
 Hoa hồng trên cược|投注佣金
 Hoa hồng trên chip quà|贈送籌碼佣金
 Không có hoa hồng trên cược|無投注佣金
-Thưởng quản lý #% hoa hồng của F#|管理獎勵：你的 F# 佣金的 #%
+Thưởng quản lý #% hoa hồng của F#|管理獎勵：#%（按你的 F# 佣金計）
 F# hoạt động là F# cược hợp lệ từ # chip trong # ngày.|活躍 F# 是指 F# 有效投注至少 # 籌碼（# 天內）。
 Lên cấp ngay khi đủ. Không còn đủ thì được giữ # ngày rồi xuống một bậc.|達到條件即升級。若不再達標，等級保留 # 天，之後降一級。
 Thưởng doanh số F# trong tháng, cấp nào cũng được|F# 月度業績獎勵（所有等級）
@@ -1582,6 +1693,29 @@ Dữ liệu không hợp lệ|資料無效
 Không có đơn này.|沒有此訂單。
 Ví đã quá lớn.|錢包餘額過大。
 Ván của tôi: biên lai, tự kiểm, giới hạn chơi|我的牌局：憑證、自行核驗、遊戲限制
+Ảnh đại diện|頭像
+Đổi ảnh đại diện|更換頭像
+Chọn là đổi ngay. Người khác thấy ảnh này ở bảng xếp hạng.|選擇後立即生效。其他人會在排行榜看到此頭像。
+Trâu|水牛
+Mèo|貓
+Chó|狗
+Thỏ|兔子
+Heo|豬
+Gà trống|公雞
+Vịt đội nón|戴斗笠的鴨子
+Ếch|青蛙
+Voi|大象
+Khỉ|猴子
+Cú mèo|貓頭鷹
+Rùa|烏龜
+Máy nghĩ nước bị gián đoạn. Ván vẫn giữ nguyên, thử lại sau vài giây.|電腦思考被中斷。本局仍保留，請幾秒後重試。
+Đang có quá nhiều ván cùng lúc. Đợi vài giây rồi thử lại.|同時進行的牌局過多，請等幾秒再試。
+Máy đang nghĩ nước, đợi một chút.|電腦正在思考，請稍候。
+Máy chủ đang tắt.|伺服器正在關閉。
+Không cần mã trong hình nữa. Bấm Tạo tài khoản nhé.|不再需要圖中驗證碼。請點擊建立帳號。
+Đổi xong, các máy khác sẽ bị đăng xuất và mã khôi phục cũ hết hiệu lực.|更改後，其他裝置會被登出，舊復原碼失效。
+Đã đổi mật khẩu nên mã khôi phục cũ hết hiệu lực. Bấm Tạo mã khôi phục để lấy mã mới.|密碼已更改，舊復原碼已失效。請點擊建立復原碼取得新的。
+Máy|電腦
 Máy #|電腦#
 Máy # +#|電腦# +#
 Mẻ Lưới Đầy dùng pháo lưới hải quân|滿載漁網使用海軍網砲
@@ -1767,7 +1901,27 @@ Bắn|發射
 Số dư đã tới mức dừng, tự bắn đã tắt|餘額已到停止線,自動射擊已關閉
 : chọn số viên (mặc định #) và mức số dư để dừng, mỗi viên vẫn trừ chip như thường.|:選擇發數(預設 #)和停止餘額;每發仍照常扣籌碼。
 Xem ngay|立即查看
-Tạo xong sẽ hiện mã khôi phục một lần: chép lại để dùng khi quên mật khẩu.|註冊完成後復原碼只顯示一次:請抄下來,忘記密碼時使用。
+Mất mã khôi phục: gửi yêu cầu hỗ trợ|復原碼遺失：提交支援請求
+Tài khoản đang tạm khóa vì có người báo bị chiếm.|有人回報此賬戶遭盜用，因此賬戶已暫時鎖定。
+Vào trang Quên mật khẩu: dùng mã phiếu để đặt mật khẩu mới.|請前往「忘記密碼」頁面：用工單碼設定新密碼。
+Nếu bạn không báo việc này, gửi yêu cầu hỗ trợ ở đó ngay.|如果不是你回報的，請立即在那裡提交支援請求。
+Đua Thú|猛獸競速
+Báo Đốm|斑點豹
+Ngựa Ô|黑駿馬
+Sói Xám|灰狼
+Hươu Sừng|雄鹿
+Hổ Vằn|斑紋虎
+Bò Tót|鬥牛
+Đặt thêm hoặc bấm Đua|繼續下注或點開賽
+Đua (#)|開賽 (#)
+Đua nhanh|快速比賽
+Đang đua|比賽中
+Đường đua|賽道
+Về nhất|第一名
+Sáu con đua, chọn con về nhất; đặt được nhiều con.|六隻動物賽跑，選第一名；可押多隻。
+Hệ số là số chip nhận lại khi con đó về nhất, gồm cả tiền đặt.|倍數是該動物獲勝時返還的籌碼，含本金。
+Thứ hạng được chốt lúc bấm Đua, đường đua chỉ diễn lại.|名次在點開賽時已定，賽道只是重現。
+Tổng trả về lý thuyết từ #% đến #% tùy con.|理論總返還率因動物而異，從 #% 到 #%。
 Nạp, rút, VIP (giả lập)|儲值、提領、VIP（模擬）
 Nạp, rút và VIP|儲值、提領與VIP
 GIẢ LẬP, KHÔNG CÓ TIỀN THẬT.|模擬環境，不涉及真錢。
@@ -1815,6 +1969,7 @@ Hủy lệnh|取消申請
 Rút giả lập, không có tiền nào được chuyển.|模擬提領，不會匯出任何款項。
 Giữ lại # chip.|將凍結 # 籌碼。
 Đã gửi lệnh rút, chip đang được giữ.|提領申請已送出，籌碼凍結中。
+Lệnh rút này đã gửi từ trước, không giữ thêm chip.|這筆提領申請先前已送出，不會再凍結籌碼。
 Đã hủy, chip đã về ví.|已取消，籌碼已退回錢包。
 Tổng nạp giả lập|模擬儲值總額
 Bạn đã có nhân viên phụ trách riêng.|您已有專屬客戶經理。
@@ -1893,4 +2048,661 @@ Khi rút, # chip đổi # USD giả lập.|提領時，# 籌碼兌換 # 模擬US
 Số tiền quá nhỏ, chưa đổi được chip nào.|金額過小，無法兌換任何籌碼。
 Nội dung có dãy số dài giống số tài khoản hay số điện thoại. Hãy xóa dãy số đó, chỉ ghi tên tài khoản.|附言中含有類似帳號或電話號碼的長串數字。請刪除，只填寫帳戶名稱。
 Tài khoản còn lệnh rút giả lập đang chờ. Hủy lệnh đó trong trang Nạp, rút và VIP rồi xóa.|此帳戶仍有待處理的模擬提領。請先在「儲值、提領與VIP」頁面取消，再刪除帳戶。
+Liêng|越南三張
+Úp|棄牌
+Theo gà|跟注
+Tố|加注
+Theo gà #|跟注 #
+Tố #|加注 #
+Gà #|底池 #
+Ba lá đấu ba máy|三張牌對三個電腦
+Đến lượt bạn: úp, theo hay tố|輪到你：棄牌、跟注或加注
+Bạn úp bài|你棄牌
+Máy thắng ván|電腦贏了本局
+Bạn thắng ván|你贏了本局
+Sáp|三條
+Ảnh|三公
+Bạn và ba máy mỗi bên ba lá. Đặt gà một mức, xem bài rồi chọn úp, theo (thêm # mức) hoặc tố (thêm # mức).|你和三個電腦各發三張牌。先下一注底注，看牌後選擇棄牌、跟注（再加 # 注）或加注（再加 # 注）。
+Sáp (ba lá cùng số) lớn nhất, rồi Liêng (ba lá liên tiếp, Q K A lớn nhất, A # # nhỏ nhất), rồi Ảnh (ba lá J, Q, K), cuối cùng tính điểm hàng đơn vị.|三條最大，其次是順子（三張連續，Q K A 最大，A # # 最小），再次是三公（三張 J、Q、K），最後比點數個位。
+Bằng nhau thì so lá to nhất, rồi chất: cơ, rô, chuồn, bích.|牌型相同則比最大的牌，再比花色：紅心、方塊、梅花、黑桃。
+Máy theo thì góp bằng bạn, máy úp mất phần gà. Máy chỉ nhìn bài của nó và nước của bạn.|電腦跟注時投入與你相同，棄牌則失去底注。電腦只能看到自己的牌和你的行動。
+Người thắng nhận #% cả gà, làm tròn xuống.|贏家獲得底池的 #%，向下取整。
+Chip/giây|籌碼/秒
+Không tạo được mã riêng cho người này: không thuộc nhánh của bạn hoặc không đủ điều kiện nhận mã.|無法為此人建立專屬兌換碼：不在你的分支內或不符合領取條件。
+Người này đang tự khóa đặt cược, không gán mã khuyến mãi riêng được.|此人已自行鎖定下注，無法指派專屬優惠碼。
+Kết quả trước không ảnh hưởng ván sau|過往結果不影響下一局
+Mỗi ván bốc ngẫu nhiên, không theo ván trước.|每局都隨機抽取，與上一局無關。
+Dòng trúng cần từ # hình giống nhau, liền từ cột #.|中獎線需有 # 個或以上相同圖案，從第 # 個轉軸起相連。
+Đủ # hình giống nhau ở ô bất kỳ là trúng.|任意位置湊齊 # 個相同圖案即中獎。
+Hình trúng nổ, hình trên rơi xuống, hình mới bù vào.|中獎圖案爆開，上方圖案落下，新圖案補入。
+Trúng nối tiếp: hệ số x#, x#, x#, x#, rồi giữ x#.|連續中獎：倍數 x#、x#、x#、x#，之後保持 x#。
+Hình giống nhau ở cột #, # và # là trúng.|第 #、#、# 個轉軸出現相同圖案即中獎。
+Huy hiệu x# tính là # ô, x# tính là # ô.|x# 徽章算作 # 格，x# 算作 # 格。
+Cục vàng không tính dòng; đủ # cục thì vào Giữ Vàng.|金塊不計入中獎線；集滿 # 個即進入「守金」。
+Rồng phủ kín cột và thay mọi hình trừ Ngọc rồng.|龍會鋪滿整個轉軸，可代替龍珠以外的任意圖案。
+Kẹo sao không tính hình trúng, chỉ cộng vào hệ số.|星星糖不算中獎圖案，只累加到倍數。
+Khi có trúng, chip nhân với tổng số trên Kẹo sao.|中獎時，籌碼乘以星星糖上數字之和。
+Cam kết ván này|本局承諾值
+Đang lấy cam kết…|正在取得承諾值…
+Chưa lấy được cam kết. Vẫn đặt được, biên lai sẽ ghi bạn chưa nhận cam kết.|未能取得承諾值。您仍可下注，憑證會註明您未收到承諾值。
+Máy chủ đã khóa hạt của ván bằng mã này trước khi bạn đặt.|伺服器在您下注前已用此代碼鎖定本局的種子。
+Xem biên lai|查看憑證
+Tài khoản này đã bị xóa.|此帳號已被刪除。
+Mỗi ván Liêng đặt tối đa # chip, mà tố là # lần mức, nên mức cao nhất là # chip.|越南三張每局最多下注 # 籌碼，而加注為注額的 # 倍，因此注額最高為 # 籌碼。
+Liêng cần ít nhất # lần mức để còn theo được: # chip.|越南三張至少需要注額的 # 倍才能跟注：# 籌碼。
+Chọn mức nhỏ hơn.|請選擇較小的注額。
+Phải có ít nhất # lần mức mới chia bài, để còn theo được. Mức cao nhất # chip.|至少要有注額 # 倍的籌碼才能發牌，以便之後還能跟注。最高注額 # 籌碼。
+Trò này cần # lần mức mới chơi tiếp được.|此遊戲需要注額的 # 倍才能繼續玩。
+Mở trang Ván của tôi ở sảnh (/toi) để đặt giới hạn cược, giới hạn thời gian chơi hoặc tự khóa đặt cược.|在大廳開啟「我的牌局」頁面（/toi），可設定下注上限、遊戲時間限制或自行鎖定下注。
+Giới hạn chơi|遊戲限制
+Hôm nay bạn đã chơi # giờ.|您今天已玩 # 小時。
+Hôm nay bạn đã chơi # giờ # phút.|您今天已玩 # 小時 # 分鐘。
+Còn cược chưa mở thì chip ở lại bàn, lấy về bằng nút Mang về ví ở sảnh.|若還有未開的下注，籌碼會留在桌上。請在大廳點「籌碼退回錢包」取回。
+Tỉ lệ trả công khai|公開返還率
+Tỉ lệ trả là trung bình dài hạn của rất nhiều ván, không phải lời hứa cho ván sắp tới.|返還率是大量牌局的長期平均值，不是對下一局的承諾。
+Ván sau không bù cho ván trước.|後面的牌局不會補償之前的牌局。
+Cách đọc các con số|如何解讀這些數字
+Đang công bố|公布值
+mức tính bằng công thức từ luật và bảng trả của trò, áp dụng như nhau cho mọi người.|依遊戲規則與賠付表用公式計算，對所有人一視同仁。
+Trò có nhiều cửa thì ghi mức thấp nhất và cao nhất.|有多種下注的遊戲會列出最低和最高值。
+Đo được|實測值
+tổng chip trả chia tổng chip đặt của các ván đã xong trong # ngày gần nhất, kể từ lần đổi tỉ lệ gần nhất.|最近 # 天內已結束牌局的總返還籌碼除以總下注籌碼，從最近一次調整返還率算起。
+Khoảng sai số #%|#% 誤差範圍
+tính từ độ chênh thật giữa các ván.|依各局之間的實際差異計算。
+Khoảng rộng nghĩa là số đo còn dao động nhiều.|範圍較寬表示實測值仍有較大波動。
+Trò có giải lớn hiếm gặp thì sai số thật có thể rộng hơn.|有罕見大獎的遊戲，實際誤差可能更大。
+Cứ khoảng # trò thì có # trò mà tỉ lệ thật nằm ngoài khoảng, chỉ do ngẫu nhiên.|大約每 # 個遊戲中就有 # 個的真實返還率落在範圍之外，純屬隨機。
+Đo được cao hay thấp không cho biết ván tới thắng hay thua.|實測值高低並不能說明下一局是贏是輸。
+Số ván làm tròn xuống hàng trăm.|局數向下取整到百位。
+Không tính tài khoản máy, tài khoản thử và ván bị ép kết quả.|不計入電腦帳號、測試帳號和被強制指定結果的牌局。
+Ở Casino Live, mỗi ván của bàn tính là một ván.|在真人娛樂場，牌桌的每一局算作一局。
+Số liệu lúc|資料時間
+Tìm trò|尋找遊戲
+Không tìm thấy trò nào.|找不到遊戲。
+Chưa đủ ván để công bố|局數不足，暫不公布
+Chưa đủ người chơi để công bố|玩家人數不足，暫不公布
+Không có mức công bố|沒有公布值
+Trò này không chỉnh được tỉ lệ trả.|此遊戲的返還率不可調整。
+Kết quả phụ thuộc lúc bạn rút hay dừng nên không có một con số chung.|結果取決於您何時要牌或停牌，因此沒有統一的數字。
+Bài đối kháng: kết quả do lá bài và cách đánh.|對戰牌局：結果取決於牌和打法。
+Người thắng nhận #% tổng cược.|贏家獲得總下注的 #%。
+Phế #% tính trên số chip người nhất thu được.|按第一名所得籌碼抽取 #% 的抽水。
+Đo từ ngày|實測起始日期
+Mức công bố tính cho từng bước.|公布值按每一步計算。
+Ván đi nhiều bước thì tỉ lệ của cả ván thấp hơn.|走多步時，整局的返還率會更低。
+Mức công bố từng cửa|各下注的公布值
+Cửa|下注項
+Tỉ lệ trả|返還率
+Lịch sử đổi tỉ lệ|返還率調整紀錄
+Chưa đổi tỉ lệ lần nào.|從未調整過返還率。
+Chỉ hiện # lần đổi gần nhất.|僅顯示最近 # 次調整。
+Mục|項目
+Cũ|舊值
+Mức chung|總體返還率
+Mặc định|預設
+Theo mức chung|跟隨總體返還率
+Nổ hũ|頭獎
+Tắt|關閉
+Giá|價格
+Bắt|捕獲
+Phí|費用
+# lần, cơ hội #/#|# 倍，機會 #/#
+Nổ hũ: cơ hội #/# nhận thêm # lần số chip đã đặt.|頭獎：有 #/# 的機會額外獲得下注籌碼的 # 倍。
+Trung bình cộng thêm #%, chưa nằm trong mức công bố nhưng có trong số đo được.|平均增加 #%，未計入公布值，但包含在實測值中。
+chưa trừ phí đổi # chip.|未扣除 # 籌碼的換炮費。
+Phí này tính vào chip đặt nên tỉ lệ đo được có thể thấp hơn mức công bố.|該費用計入下注籌碼，因此實測返還率可能低於公布值。
+Tài hoặc Xỉu|大或小
+Mỗi con vật|每種動物
+Mỗi đường|每條線
+Mỗi viên trúng cá|每發命中魚的炮彈
+Còn # bậc thắng, mỗi bước|剩餘 # 個獲勝點數，每步
+Thu ở x#|在 x# 收取
+Mức Êm|平穩難度
+Mức Gắt|狂野難度
+Nhịp #|第 # 輪
+Nhịp #, viên đầu #, cửa Tài|第 # 輪，首顆骰子 #，押大
+dừng sau # sóng|過 # 個浪後停止
+dừng ở tầng #|在第 # 層停止
+dừng sau # ô|翻 # 格後停止
+Số đơn|單個號碼
+Tá và Cột|打和列
+Chọn # số|選 # 個號碼
+Hạng của bạn đã đổi nên bạn không còn vào được bàn riêng.|您的等級已變更，因此不能再進入私人牌桌。
+Chip này vẫn là của bạn.|這些籌碼仍然屬於您。
+Bấm nút dưới đây để lấy về, hoặc dùng ở các bàn Casino Live chung.|點擊下方按鈕取回，或在公共真人娛樂場牌桌使用。
+Bạn còn cược đang chờ kết quả.|您還有下注在等待結果。
+Thắng hay hoàn thì chip về đây khi ván xong.|贏得或退還的籌碼會在本局結束後到這裡。
+Mất kết nối, đang thử lại…|連線已中斷，正在重試…
+Đã có mạng lại.|網路已恢復。
+Ván vừa rồi đã được tính.|你的上一局已計入。
+Máy chủ chưa nhận lệnh vừa rồi.|伺服器沒有收到你剛才的操作。
+Ván đang dở vẫn còn, bạn chơi tiếp được.|未完成的一局仍保留，你可以繼續玩。
+Số chip đã khớp với máy chủ.|籌碼數已與伺服器一致。
+Danh sách mã đang tạm ẩn trong thời gian bạn tự khóa đặt cược và sẽ hiện lại khi hết khóa. Mã không bị hủy, hạn dùng giữ nguyên.|您自行鎖定下注期間，兌換碼清單暫時隱藏，鎖定結束後會重新顯示。兌換碼不會作廢，有效期限不變。
+Không tính được: các ván trả y như nhau.|無法計算：每局返還都相同。
+Dưới # ván, hoặc tiền cược dồn vào quá ít ván, thì ghi chưa đủ ván.|不足 # 局，或下注集中在太少的牌局時，會註明局數不足。
+Dưới # người chơi, hoặc một người chiếm quá nửa số ván hay tiền cược, thì ghi chưa đủ người chơi.|不足 # 名玩家，或一名玩家占牌局數或下注額過半時，會註明玩家人數不足。
+Nổ hũ: mỗi ván chơi xong có cơ hội #/# nhận thêm # lần số chip đã đặt trong ván đó.|頭獎：每局結束後有 #/# 的機會額外獲得該局下注籌碼的 # 倍。
+Nổ hũ: mỗi mẻ lưới chơi xong có cơ hội #/# nhận thêm # lần số chip đã đặt trong mẻ đó.|頭獎：每網結束後有 #/# 的機會額外獲得該網下注籌碼的 # 倍。
+Máy rút ngẫu nhiên sau kết quả, như nhau cho mọi người.|系統在結果出來後隨機抽取，對所有人一視同仁。
+Tính cả hũ, tỉ lệ trả về lý thuyết khoảng #%.|計入頭獎，理論返還率約 #%。
+Tính cả hũ, tỉ lệ trả về lý thuyết từ #% đến #%.|計入頭獎，理論返還率為 #% 至 #%。
+Tính cả hũ, tỉ lệ trả về lý thuyết ước tính khoảng #%.|計入頭獎，理論返還率估計約 #%。
+Tính cả hũ, tỉ lệ trả về lý thuyết ước tính từ #% đến #%.|計入頭獎，理論返還率估計為 #% 至 #%。
+Tỉ lệ trả về lý thuyết của trò này: khoảng #% (chưa tính hũ).|本遊戲理論返還率:約 #%（未計頭獎）。
+Tỉ lệ trả về lý thuyết của trò này: khoảng #% mỗi bước (chưa tính hũ).|本遊戲理論返還率:每步約 #%（未計頭獎）。
+Bạn đã tự khóa đặt cược tới #:#:# #/#/#, chưa mua gói mới được. Gói đang có vẫn chạy và nhận được.|您已自行鎖定下注至 #:#:# #/#/#，暫時不能購買新套餐。現有套餐照常運行，仍可領取。
+Đổi hình|換一張
+Mã trong hình|圖形驗證碼
+Mã gồm # chữ số|# 位數字驗證碼
+Xì bàng|雙A
+Xì dách|天生二十一點
+Ngũ linh|五小龍
+Thắng thường|普通獲勝
+Quắc|爆牌
+Dằn|停牌
+Đủ # điểm mới được dằn|滿 # 點才能停牌
+Cùng bậc hoặc bằng điểm thì hoàn chip.|牌型相同或點數相同時退還籌碼。
+Xì bàng là hai lá A, xì dách là A với #, J, Q hoặc K, ngũ linh là # lá không quá #.|雙A是兩張 A，天生二十一點是 A 配 #、J、Q 或 K，五小龍是 # 張牌且不超過 # 點。
+Hai lá đầu, bạn hoặc nhà cái có xì dách hay xì bàng thì ván xong ngay, không được rút thêm.|前兩張牌中，你或莊家拿到雙A或天生二十一點，本局立即結束，不能再要牌。
+Xếp từ lớn xuống: xì bàng, xì dách, ngũ linh, rồi tới điểm.|從大到小：雙A、天生二十一點、五小龍，然後比點數。
+A tính #, # hoặc #.|A 算 #、# 或 #。
+Đủ # điểm mới được dằn, nhà cái dằn từ #.|滿 # 點才能停牌，莊家從 # 點起停牌。
+Đang có nhiều người cùng vào. Đợi vài giây rồi thử lại.|現在進入的人很多。請等幾秒再試。
+Đang có nhiều người cùng vào. Bạn đang trong hàng chờ, đừng đóng trang.|現在進入的人很多。您正在排隊，請不要關閉頁面。
+Nước ròng|退潮
+Trấn Hải|鎮海
+Bão tuyết|暴風雪
+Giảm súng|降低砲值
+Tăng súng|提高砲值
+Người chia là hình minh họa, kết quả do máy chủ rút sau khi khóa cược|荷官為插圖，停止下注後由伺服器抽取結果
+Chip ở bàn, bấm để mang thêm hoặc mang về|桌上籌碼，點按可加入或取回
+Người chia, hình minh họa|荷官（插圖）
+Kết quả các ván gần đây, mới nhất ở cuối|近期結果，最新的在最後
+A nhỏ nhất, K lớn nhất.|A 最小，K 最大。
+Hòa thì cửa Rồng, Hổ được hoàn một nửa.|和局時，龍、虎下注退回一半。
+Rồng, Hổ ăn #:#, Hòa ăn #:#.|龍、虎賠 #:#，和賠 #:#。
+Con ăn #:#, Cái ăn #:# làm tròn xuống, Hòa ăn #:#.|閒賠 #:#，莊賠 #:#（向下取整），和賠 #:#。
+Kết quả do máy chủ rút ngẫu nhiên sau khi khóa cược.|停止下注後由伺服器隨機抽取結果。
+Người chia là hình minh họa, không phải quay trực tiếp.|荷官為插圖，並非真人直播。
+Chip chỉ để chơi.|籌碼僅供娛樂。
+Số x là tổng chip nhận lại, đã gồm chip đặt.|x 數字為返還的籌碼總數，已含下注。
+Đặt #|下注 #
+Chờ|等待
+Kim chỉ ô x#|指針指向 x#
+Nổ hũ: mỗi ván bạn có đặt có cơ hội #/# nhận thêm # lần số chip đã đặt.|頭獎：您下注的每局有 #/# 的機會額外獲得下注籌碼的 # 倍。
+Máy chủ rút sau kết quả, mỗi người một lượt.|伺服器在結果出來後抽取，每人一次。
+Trong đó nổ hũ # chip|其中頭獎 # 籌碼
+Nổ hũ: bạn nhận thêm # chip.|頭獎：您額外獲得 # 籌碼。
+Bàn Casino Live cùng tên áp cùng mức nổ hũ này.|同名的真人娛樂場牌桌使用相同的頭獎。
+Vượt giới hạn thua mỗi ngày bạn đã đặt: # chip.|超過您設定的每日虧損上限：# 籌碼。
+Hôm nay bạn còn được thua # chip, lệnh này có thể thua #.|今天您還可虧損 # 籌碼，此注可能虧損 #。
+Lỗi #|錯誤 #
+Trình duyệt chỉ cho tính khi mở bằng localhost hoặc HTTPS.|瀏覽器僅允許在 localhost 或 HTTPS 下進行此計算。
+Đã mở hạt: kiểm được|種子已公開：可以核驗
+VÁN BỊ ÉP: kết quả do quản trị sắp, không phải ngẫu nhiên|強制結果局：結果由管理員安排，並非隨機
+Đang chơi: hạt chưa mở|進行中：種子尚未公開
+Ván cũ, không có cam kết|舊局，沒有承諾值
+Ván bị ngắt: đã hoàn chip, không rút kết quả|本局中斷：已退回籌碼，未抽取結果
+Cam kết và hạt của bạn khớp với bản máy này lưu lúc đặt.|承諾值和您的種子與本機下注時儲存的一致。
+KHÔNG KHỚP VỚI BẢN MÁY NÀY LƯU LÚC ĐẶT: cam kết hoặc hạt trong biên lai đã khác lúc bạn đặt.|與本機下注時儲存的不一致：憑證中的承諾值或種子與您下注時不同。
+Đừng tin kết quả kiểm lại của ván này.|請勿相信本局的複核結果。
+Không đối chiếu được: máy này không có bản lưu cam kết của ván (đặt ở máy khác, ván đã cũ, hoặc đã xóa dữ liệu trang).|無法比對：本機沒有儲存本局的承諾值（在其他裝置下注、舊局，或已清除網站資料）。
+Nếu máy chủ đổi hạt sau ván thì trang này không phát hiện được.|如果伺服器在局後更換種子，本頁無法發現。
+Kết quả tính lại khác kết quả ghi trong biên lai.|重新計算的結果與憑證記錄不同。
+Tiền trả: tính lại ra #, biên lai ghi #.|派彩：重新計算為 #，憑證記錄為 #。
+Nổ hũ: tính lại ra #, biên lai ghi #.|頭獎：重新計算為 #，憑證記錄為 #。
+Tiền đặt: tính lại ra #, biên lai ghi #.|下注：重新計算為 #，憑證記錄為 #。
+Mức trả ghi trong biên lai khác mức màn chơi gửi lúc đặt, hoặc không hợp lệ.|憑證中的派彩等級與遊戲畫面下注時傳送的不同，或無效。
+Dãy số không đúng thứ tự hoặc số lượng mà luật trò cần.|數字的順序或數量不符合遊戲規則的要求。
+Lệnh hoặc kết quả trong biên lai không chạy được theo luật trò.|憑證中的操作或結果按遊戲規則無法執行。
+Chưa tính lại được trò này: kết quả và tiền trả chưa được kiểm.|此遊戲暫時無法重新計算：結果和派彩未經核驗。
+Không đủ dữ liệu để tính lại: biên lai chỉ ghi phần đầu của ván dài.|資料不足，無法重新計算：憑證只記錄了長局的開頭部分。
+Không đủ dữ liệu để tính lại: biên lai của ván này không ghi mức trả lúc mở ván.|資料不足，無法重新計算：本局憑證沒有記錄開局時的派彩等級。
+Không chạy được phần tính lại trên máy này: kết quả và tiền trả chưa được kiểm.|本機無法執行重新計算：結果和派彩未經核驗。
+KHÔNG KHỚP: tính lại theo luật trò thì khác biên lai.|不一致：按遊戲規則重新計算與憑證不同。
+Kết quả tính lại|重新計算結果
+Mã trò trên máy chủ đã đổi từ lúc mở ván này, nên chỗ khác có thể do luật đổi.|本局開局後伺服器上的遊戲程式碼已更改，因此差異可能來自規則變動。
+Hạt hoặc dãy số sai nên phần tính lại theo luật trò không có giá trị.|種子或數字有誤，因此按遊戲規則重新計算沒有意義。
+Tính lại theo luật trò: kết quả và nổ hũ khớp, tiền trả nằm trong khoảng cho phép.|按遊戲規則重新計算：結果和頭獎一致，派彩在允許範圍內。
+Tính lại theo luật trò: kết quả, tiền trả và nổ hũ đều khớp với biên lai.|按遊戲規則重新計算：結果、派彩和頭獎均與憑證一致。
+Bàn Live làm tròn chip lẻ ngoài dãy số: tiền trả đúng từ # đến #.|真人桌在數字序列之外對零碎籌碼取整：正確派彩為 # 至 #。
+Lúc thu dây tính theo đồng hồ máy chủ, trang này không kiểm được.|收線時刻按伺服器時鐘計算，本頁無法核驗。
+Phần tính lại dùng cược ghi trong biên lai: hãy xem đó có đúng là cược bạn đã đặt.|重新計算使用憑證中的下注：請確認這確實是您下的注。
+Bảng trả áp cho ván này (tỉ lệ trả trung bình)|本局適用的派彩表（平均返還率）
+Mã ván|局號
+Đặt #, nhận #, trong đó nổ hũ #.|下注 #，收回 #，其中頭獎 #。
+Đặt #, nhận #.|下注 #，收回 #。
+Đặt #, lãi #.|下注 #，盈利 #。
+Đặt #, lỗ #.|下注 #，虧損 #。
+Lãi lỗ ở ví bàn Live: +#.|真人桌錢包盈虧：+#。
+Lãi lỗ ở ví bàn Live: -#.|真人桌錢包盈虧：-#。
+Sổ cái: +#.|帳本：+#。
+Sổ cái: -#.|帳本：-#。
+Sổ cái: +#, số dư sau #.|帳本：+#，之後餘額 #。
+Sổ cái: -#, số dư sau #.|帳本：-#，之後餘額 #。
+Sổ bàn Live khớp với ván.|真人桌帳本與本局一致。
+SỔ BÀN LIVE KHÔNG KHỚP VỚI VÁN.|真人桌帳本與本局不一致。
+Sổ cái khớp với ván.|帳本與本局一致。
+SỔ CÁI KHÔNG KHỚP VỚI VÁN.|帳本與本局不一致。
+Casino Live giữ chip ở ví bàn, không ghi từng ván vào sổ cái.|真人娛樂場的籌碼存於牌桌錢包，不會逐局寫入帳本。
+Không có dòng sổ: ván hoà vốn, số dư không đổi.|沒有帳本記錄：本局不賺不賠，餘額不變。
+Ván dài # lượt: phần sổ cái và phần cược chỉ liệt kê # lượt đầu.|長局共 # 手：帳本和下注部分只列出前 # 手。
+Tổng tiền ở trên tính đủ cả ván.|以上總額涵蓋整局。
+Cam kết máy này đã lưu lúc đặt|本機下注時儲存的承諾值
+Hạt máy này đã lưu lúc đặt|本機下注時儲存的種子
+Cam kết|承諾值
+Hạt máy chủ|伺服器種子
+Hạt máy chủ: chưa mở.|伺服器種子：尚未公開。
+Hạt của bạn|您的種子
+Hạt của bạn: không góp.|您的種子：未提供。
+Hạt của cả bàn|全桌種子
+Hạt của cả bàn: không ai góp.|全桌種子：無人提供。
+Hạt của cả bàn: chưa mở.|全桌種子：尚未公開。
+Bạn nhận cam kết trước khi đặt: có.|下注前已收到承諾值：是。
+Bạn nhận cam kết trước khi đặt: không.|下注前已收到承諾值：否。
+Mức trả lúc mở ván: mặc định của trò.|開局時的派彩等級：遊戲預設。
+Mức trả lúc mở ván: quản trị đặt #%.|開局時的派彩等級：管理員設為 #%。
+Nổ hũ lúc mở ván: cơ hội #/#, thưởng # lần tiền đặt.|開局時的頭獎：機會 #/#，獎勵下注的 # 倍。
+Nổ hũ lúc mở ván: tắt.|開局時的頭獎：關閉。
+Lượt rút nổ hũ của bạn là số thứ # trong dãy, ra # trong # số tính từ #.|您的頭獎抽取是序列中的第 # 個數，抽到 #，共 # 個數，從 # 數起。
+Ra # là trúng.|抽到 # 即中獎。
+Kiểm lại trên máy này|在本機複核
+Hạt đúng với cam kết ghi trong biên lai.|種子與憑證中的承諾值相符。
+HẠT KHÔNG ĐÚNG VỚI CAM KẾT GHI TRONG BIÊN LAI.|種子與憑證中的承諾值不符。
+# số KHÔNG khớp.|# 個數字不一致。
+# số ngẫu nhiên tính lại đều khớp (mẻ dài, chỉ ghi phần đầu).|重新計算 # 個隨機數，全部一致（長網，只記錄開頭部分）。
+# số ngẫu nhiên tính lại đều khớp.|重新計算 # 個隨機數，全部一致。
+HẠT CỦA BẠN KHÔNG CÓ TRONG HẠT CỦA VÁN.|您的種子不在本局的種子中。
+Hạt của bạn có trong hạt của ván.|您的種子包含在本局的種子中。
+Hạt của người khác bạn không kiểm được.|您無法核驗其他人的種子。
+Các số theo thứ tự rút (số trong khoảng # tới n−#)|按抽取順序排列的數字（每個從 # 到 n−#）
+Bộ bài sau khi xáo (máy chủ chia từ bộ này)|洗牌後的牌組（伺服器從此牌組發牌）
+Hãy đăng nhập ở sảnh rồi mở lại trang này.|請在大廳登入，然後重新開啟本頁。
+Cược tối đa mỗi ván (chip)|每局最高下注（籌碼）
+Tổng cược tối đa mỗi ngày (chip)|每日最高下注總額（籌碼）
+Thua tối đa mỗi ngày (chip)|每日最高虧損（籌碼）
+Thời gian chơi tối đa mỗi ngày (phút)|每日最長遊戲時間（分鐘）
+Giới hạn của tôi|我的限額
+Hôm nay: đã cược # chip, đang lời # chip, chơi khoảng # phút.|今天：已下注 # 籌碼，盈利 # 籌碼，約玩了 # 分鐘。
+Hôm nay: đã cược # chip, đang thua # chip, chơi khoảng # phút.|今天：已下注 # 籌碼，虧損 # 籌碼，約玩了 # 分鐘。
+Siết giới hạn áp ngay; nới hoặc bỏ phải chờ # ngày.|收緊限額立即生效；放寬或取消需等待 # 天。
+Máy chủ chặn đặt thêm, ván đang dở vẫn chơi nốt được.|伺服器會阻止新的下注，進行中的局仍可玩完。
+Thời gian tính giữa các lần cược cách nhau không quá # phút.|時間按間隔不超過 # 分鐘的下注計算。
+Chip trong ván đang dở tính như đã thua cho tới khi ván xong.|未完成局中的籌碼在結束前按虧損計算。
+Nổ hũ, quà và mã không tính là thắng.|頭獎、禮物和禮品碼不算盈利。
+không giới hạn|無限額
+Đang chờ: #, áp từ #:#:# #/#/#|等待中：#，自 #:#:# #/#/# 起生效
+Đang chờ: bỏ giới hạn, áp từ #:#:# #/#/#|等待中：取消限額，自 #:#:# #/#/# 起生效
+Hủy yêu cầu này, giữ mức đang áp|取消此請求，保留目前限額
+Lưu giới hạn|儲存限額
+Tự khóa đặt cược|自我鎖定下注
+Đang khóa tới #:#:# #/#/#.|鎖定至 #:#:# #/#/#。
+# tháng|# 個月
+# năm|# 年
+Tự khóa|鎖定
+Đã khóa thì không ai mở sớm được, kể cả quản trị.|鎖定後任何人都不能提前解鎖，包括管理員。
+Khóa?|鎖定？
+Ván của tôi (DEV)|我的牌局 (DEV)
+← Về sảnh|← 返回大廳
+Ván của tôi|我的牌局
+Biên lai từng ván|每局憑證
+Tiền lấy từ sổ cái.|金額取自帳本。
+Giữ # ngày.|保留 # 天。
+Trước ván máy chủ công bố cam kết, là SHA-# của hạt bí mật.|每局開始前，伺服器公布承諾值，即秘密種子的 SHA-#。
+Trình duyệt góp thêm hạt của bạn, xong ván máy chủ mới mở hạt.|瀏覽器會加入您自己的種子，局後伺服器才公開其種子。
+Ở Casino Live cả bàn chung một hạt máy chủ, hạt khách là hạt của mọi người đặt gộp lại: bạn chỉ kiểm được hạt của mình có trong đó.|真人娛樂場全桌共用一個伺服器種子，客戶種子由所有下注者的種子合併而成：您只能核驗自己的種子在其中。
+Nút Kiểm lại tính ngay trên máy bạn: dãy số từ hạt, rồi kết quả, tiền trả và nổ hũ theo đúng luật của trò.|「複核」按鈕直接在您的裝置上計算：由種子得出數字，再按遊戲規則得出結果、派彩和頭獎。
+Trò chưa tính lại được thì trang ghi rõ.|如果某遊戲暫時無法重新計算，頁面會註明。
+Phần này không chứng minh tỉ lệ trả tốt và không thay được kiểm định.|這不能證明返還率良好，也不能代替正式檢測。
+Xem thêm|查看更多
+Không tìm thấy|未找到
+Không có biên lai này.|沒有此憑證。
+Có bản mới, tải lại trang|有新版本，請重新載入頁面
+Tải lại|重新載入
+Bạn đã đủ # tuổi chưa?|您是否已年滿 # 歲？
+OmegaVI chỉ dành cho người từ # tuổi trở lên.|OmegaVI 僅限年滿 # 歲者使用。
+Trả lời xong mới vào được sảnh.|回答後才能進入大廳。
+Tôi đã đủ # tuổi|我已年滿 # 歲
+Tôi chưa đủ # tuổi|我未滿 # 歲
+Hẹn gặp bạn khi đủ # tuổi|期待您年滿 # 歲後再來
+Cảm ơn bạn đã trả lời thật.|感謝您如實回答。
+Sảnh chỉ mở cho người từ # tuổi trở lên nên bạn chưa vào được.|大廳僅對年滿 # 歲者開放，因此您暫時無法進入。
+Tôi bấm nhầm, trả lời lại|我按錯了，重新回答
+Đây là bạn tự khai, không phải kiểm tuổi.|這是您的自行聲明，並非年齡查驗。
+Câu trả lời chỉ lưu trên máy này, không gửi lên máy chủ.|您的回答僅儲存在本裝置上，不會傳送到伺服器。
+Chơi nhanh|快速玩
+Tự chia|自動發牌
+Tự thả|自動放球
+Số bi|球數
+Bắt đầu|開始
+Dừng loạt|停止連玩
+Còn #/# ván|剩 #/# 局
+Loạt này:|本輪:
+Đã chơi #/# ván.|已玩 #/# 局。
+Mỗi lần đặt thêm tối đa # chip một cửa|每次加注每門最多 # 籌碼
+# - #tỷ chip|# - #0億 籌碼
+Đang mở|開獎中
+Lọc bàn|篩選牌桌
+Xúc xắc, xóc đĩa|骰子和色碟
+Chơi gần đây|最近玩過
+Thử lại|重試
+Chưa có bàn nào.|還沒有牌桌。
+Bấm ★ trên ô bàn để thêm vào yêu thích.|點牌桌上的 ★ 即可加入收藏。
+Bạn chưa vào bàn nào trên máy này.|您在此裝置上還沒有進過任何牌桌。
+Điều khoản sử dụng|使用條款
+Chính sách riêng tư|隱私權政策
+Đã dừng: đủ số ván.|已停止：局數已滿。
+Đã dừng: không đủ chip.|已停止：籌碼不足。
+Đã dừng: bạn bấm Dừng.|已停止：您點了停止。
+Đã dừng: trang đang ẩn.|已停止：頁面已隱藏。
+Đã dừng: mất mạng.|已停止：網路已中斷。
+Đã dừng: mất kết nối máy chủ.|已停止：與伺服器的連線已中斷。
+Đã dừng: mức đặt vừa đổi.|已停止：下注額剛有變動。
+Đã dừng: chạm mức lỗ đã chọn.|已停止：達到所選虧損上限。
+Đã dừng: thắng lớn.|已停止：大贏。
+Đã dừng: ván không đặt được.|已停止：本局未能下注。
+Vượt giới hạn cược trong tuần bạn đã đặt: # chip, tuần này đã cược #.|超過您設定的每週下注上限：# 籌碼，本週已下注 #。
+Vượt giới hạn cược trong tháng bạn đã đặt: # chip, tháng này đã cược #.|超過您設定的每月下注上限：# 籌碼，本月已下注 #。
+Vượt giới hạn thua mỗi tuần bạn đã đặt: # chip.|超過您設定的每週虧損上限：# 籌碼。
+Vượt giới hạn thua mỗi tháng bạn đã đặt: # chip.|超過您設定的每月虧損上限：# 籌碼。
+Tuần này bạn còn được thua # chip, lệnh này có thể thua #.|本週您還可虧損 # 籌碼，此注可能虧損 #。
+Tháng này bạn còn được thua # chip, lệnh này có thể thua #.|本月您還可虧損 # 籌碼，此注可能虧損 #。
+Tổng cược tối đa mỗi tuần (chip)|每週最高下注總額（籌碼）
+Tổng cược tối đa mỗi tháng (chip)|每月最高下注總額（籌碼）
+Thua tối đa mỗi tuần (chip)|每週最高虧損（籌碼）
+Thua tối đa mỗi tháng (chip)|每月最高虧損（籌碼）
+Tuần này (từ #/#/#): đã cược # chip, đang lời # chip.|本週（從 #/#/# 起）：已下注 # 籌碼，盈利 # 籌碼。
+Tháng này (từ #/#/#): đã cược # chip, đang lời # chip.|本月（從 #/#/# 起）：已下注 # 籌碼，盈利 # 籌碼。
+Tuần này (từ #/#/#): đã cược # chip, đang thua # chip.|本週（從 #/#/# 起）：已下注 # 籌碼，虧損 # 籌碼。
+Tháng này (từ #/#/#): đã cược # chip, đang thua # chip.|本月（從 #/#/# 起）：已下注 # 籌碼，虧損 # 籌碼。
+Tuần này: số cược chỉ có từ ngày #/#/#, các ngày trước không được tính.|本週：下注額只從 #/#/# 起有記錄，之前的日子不計入。
+Tháng này: số cược chỉ có từ ngày #/#/#, các ngày trước không được tính.|本月：下注額只從 #/#/# 起有記錄，之前的日子不計入。
+Tuần này: số thua chỉ tính từ ngày #/#/#, các ngày trước máy chủ chưa ghi đủ.|本週：虧損只從 #/#/# 起計算，之前的日子伺服器記錄不全。
+Tháng này: số thua chỉ tính từ ngày #/#/#, các ngày trước máy chủ chưa ghi đủ.|本月：虧損只從 #/#/# 起計算，之前的日子伺服器記錄不全。
+Tuần bắt đầu thứ Hai, tháng tính theo lịch, theo giờ máy chủ.|每週從星期一開始，每月按日曆計算，以伺服器時間為準。
+Số thua là chip đã đặt trừ chip các ván trả lại, tính vào ngày mở ván.|虧損為下注的籌碼減去各局返還的籌碼，計入開局當天。
+Cam kết vừa đổi. Đặt lại.|承諾值剛有變動，請重新下注。
+Mất kết nối|連線已中斷
+Dữ liệu gửi lên quá lớn|送出的資料過大
+Sai tên máy chủ|伺服器名稱錯誤
+Không hỗ trợ|不支援
+Yêu cầu không đến từ trang này|請求並非來自本頁面
+Cần gửi JSON|需要傳送 JSON
+Mật khẩu từ # đến # ký tự.|密碼長度為 # 到 # 個字元。
+Tên này dễ nhầm với nhân viên của trang.|此名稱容易與網站工作人員混淆。
+Chọn tên khác.|請換一個名稱。
+Mật khẩu này quá dễ đoán.|這組密碼太容易被猜到。
+Chọn câu dài hơn.|請使用更長的詞句。
+Mật khẩu hiện tại không đúng.|目前的密碼不正確。
+Mật khẩu mới phải khác mật khẩu cũ.|新密碼必須與舊密碼不同。
+Tài khoản vừa thay đổi, thử lại.|帳戶剛剛有變動，請重試。
+Bản lưu sai|存檔資料無效
+Bản lưu sai ở mục @|存檔資料在欄位 @ 處無效
+Cần ít nhất # điểm|至少需要 # 積分
+Không có món này|沒有這件物品
+Khóa này đã dùng cho món khác.|此請求識別碼已用於另一件物品。
+Món này đang tạm dừng.|此物品暫停兌換。
+Bạn đã có món này rồi.|你已經擁有此物品。
+Món này đã phát hết mức.|此物品已發放完畢。
+Bạn còn chip ở bàn Casino Live.|你在真人娛樂桌上還有籌碼。
+Mang chip về ví rồi xóa.|請先將籌碼轉回錢包再刪除。
+Nhập tên tài khoản.|請輸入帳戶名稱。
+Tạm ngừng nhận cược để đối chiếu sổ chip.|暫停投注，正在核對籌碼帳目。
+Ván đang dở vẫn chơi nốt được.|進行中的牌局仍可打完。
+Phần thưởng của tài khoản này đang bị khóa.|此帳戶的獎勵已被鎖定。
+Liên hệ hỗ trợ.|請聯絡客服。
+Phần thưởng này đang tạm dừng.|此獎勵暫停發放。
+Hôm nay bạn đã nhận đủ mức của phần thưởng này.|你今天領取此獎勵已達上限。
+Hôm nay phần thưởng này đã phát hết mức, mai quay lại nhé.|此獎勵今天已發完，請明天再來。
+Giới hạn là số nguyên từ # trở lên, hoặc để trống.|限額須為不小於 # 的整數，或留空。
+Chọn thời gian khóa và xác nhận.|請選擇鎖定時長並確認。
+Không thấy người chơi @.|找不到玩家 @。
+Vì vậy Casino Live chỉ kiểm được một phần.|因此 Casino Live 只能部分驗證。
+Máy chủ biết trước hạt bí mật, nên có thể tự thêm hạt trước khi khóa cược, hoặc ngắt ván rồi hoàn chip, để chọn kết quả.|伺服器事先知道秘密種子，因此可以在封盤前自行加入種子，或中斷該局並退還籌碼，藉此選擇結果。
+Phần kiểm lại không loại trừ được việc đó.|重新驗證無法排除這種情況。
+Đã mở hạt: kiểm được một phần|種子已公開：可部分驗證
+Quá nhiều hạt trong một ván.|一局中的種子過多。
+Đợi ván sau.|請等下一局。
+Đây là trò chơi: chip trả về do máy chủ tạo ra theo bảng có sẵn, không có kinh doanh hay sinh lời nào đứng sau.|這是遊戲：返還的籌碼由伺服器按既定表格產生，背後沒有任何經營或獲利。
+Ngoài đời không có khoản đầu tư nào chắc chắn lời. Ai hứa như vậy thì nên coi là lừa đảo.|現實中沒有任何穩賺不賠的投資。凡是這樣承諾的人，都應視為詐騙。
+Nhiều hơn giá # chip chơi|高於價格的遊戲籌碼：#
+Ít hơn giá # chip chơi|低於價格的遊戲籌碼：#
+Bằng đúng giá gói|與套餐價格相同
+Gói này vừa đổi điều kiện. Xem lại rồi hãy đăng ký.|此套餐的條件剛剛變更。請重新查看後再訂購。
+Trang đang mở là bản cũ. Tải lại trang rồi đăng ký lại.|目前開啟的頁面是舊版本。請重新載入後再次訂購。
+Hoa hồng chỉ là chip chơi, không đổi ra tiền.|佣金只是遊戲籌碼，不可兌換現金。
+Mậu Binh|十三支
+Chi đầu|頭道
+Chi giữa|中道
+Chi cuối|尾道
+Ăn chi|贏
+Thua|輸
+Mậu thầu|高牌
+Đôi|一對
+Binh lủng: chi giữa mạnh hơn chi cuối.|倒水：中道大於尾道。
+Binh lủng: chi đầu mạnh hơn chi giữa.|倒水：頭道大於中道。
+Đổi lại rồi mới chốt được|請先調整，才能定牌
+Xếp xong thì bấm Chốt bài|理好牌後點「定牌」
+Xếp gợi ý|推薦理牌
+Chốt bài|定牌
+Ăn # chi|贏 # 道
+Bạn ăn # chi.|你贏了 # 道。
+Nhà cái ăn cả ba chi.|莊家贏下全部三道。
+Bạn và nhà cái mỗi bên # lá, xếp thành chi đầu # lá, chi giữa # lá, chi cuối # lá.|你和莊家各發 # 張牌，分成頭道 # 張、中道 # 張、尾道 # 張。
+Chạm hai lá để đổi chỗ, hoặc kéo lá này thả lên lá kia.|點兩張牌即可互換，也可以把一張牌拖到另一張上。
+Chi cuối không được yếu hơn chi giữa, chi giữa không được yếu hơn chi đầu.|尾道不能小於中道，中道不能小於頭道。
+Xếp sai là binh lủng: trò báo ngay và không cho chốt.|擺錯就是倒水：遊戲會立即提示，並且不能定牌。
+So từng chi với nhà cái, bằng nhau thì nhà cái ăn chi đó.|每一道分別與莊家比較，相同則該道算莊家贏。
+Hệ số là số chip nhận lại, gồm cả tiền đặt, làm tròn xuống.|倍數為返還總額，含下注本金，向下取整。
+Không ăn chi nào thì mất tiền đặt.|一道都沒贏則輸掉下注。
+Từ nhỏ tới lớn: mậu thầu, đôi, hai đôi, ba lá, sảnh, thùng, cù lũ, tứ quý, thùng phá sảnh.|從小到大：高牌、一對、兩對、三條、順子、同花、葫蘆、四條、同花順。
+Cùng loại thì so lá từ to xuống, không so chất.|牌型相同時從大到小逐張比牌，不比花色。
+A # # # # là sảnh nhỏ nhất.|A # # # # 是最小的順子。
+Không có thắng trắng.|沒有特殊牌型直接獲勝。
+Nhà cái chỉ nhìn bài của nó và luôn xếp theo một luật cố định, giống hệt nút Xếp gợi ý: chấm điểm từng chi theo bảng có sẵn, lấy cách xếp có tổng điểm cao nhất.|莊家只看自己的牌，並始終按一套固定規則理牌，與「推薦理牌」按鈕完全相同：按固定表格給每一道打分，取總分最高的擺法。
+Đo bằng máy: xếp theo gợi ý thu về khoảng #%, xếp giỏi nhất khoảng #% tổng đặt.|電腦測算：按推薦理牌約返還總下注的 #%，最佳打法約返還 #%。
+Sâm Lốc|Sam Loc
+SÂM LỐC|SAM LOC
+SÂM!|SAM!
+Mười lá|十張牌
+Mỗi nhà # lá.|每家發 # 張牌。
+Không xét chất: cùng bậc thì không chặn được nhau.|不比花色:點數相同的牌不能互壓。
+Bộ: rác, đôi, ba, tứ quý, sảnh từ # lá (không chứa #).|牌型:單張、對子、三條、四條、# 張及以上的順子(不含 #)。
+Không có đôi thông.|沒有連對。
+Chặn bằng bộ cùng loại, cùng số lá, bậc cao hơn.|用同類型、同張數且點數更大的牌型壓過對方。
+Người đi trước rút ngẫu nhiên mỗi ván.|每局隨機抽取先出牌的人。
+Chặt heo: tứ quý chặt # heo hoặc đôi heo.|斬二:四條可斬 # 個二或一對二。
+Chặt chỉ giành lượt, không phạt thêm chip.|斬牌只奪得出牌權,不額外罰籌碼。
+Được về bằng heo, không phạt thối.|可以用二作為最後一手出完,不受罰。
+Tới trắng, thắng ngay: tứ quý heo, sảnh mười lá liền nhau, năm đôi.|天胡,立即獲勝:四個二、十張牌連成順子、五個對子。
+Về nhất nhận x# mức đặt, tính cả vốn.|第一名獲得下注額的 x#,含本金。
+Thua thì mỗi lá bạn đã ra được hoàn #/# mức đặt.|輸了的話,你每打出一張牌返還下注額的 #/#。
+Báo Sâm: trước lá đầu, bạn được hỏi trước, sau đó từng máy chỉ nhìn bài của mình mà quyết.|宣告 Sam:出第一張牌前先問你,然後各電腦只看自己的手牌來決定。
+Người báo đi trước và phải ra hết bài mà không bị ai chặn.|宣告者先出牌,必須在不被任何人壓過的情況下出完所有牌。
+Chặn được một lần là ván kết thúc ngay, người chặn thắng và nhận như về nhất.|只要被壓一次,本局立即結束,壓牌者獲勝並按第一名領獎。
+Bạn báo Sâm trọn lọt thì nhận x# mức đặt.|你宣告 Sam 全程成功,可獲得下注額的 x#。
+Báo hỏng mất cả mức đặt, không được hoàn.|宣告失敗則輸掉全部下注額,不予返還。
+Đây là trò đối kháng có kỹ năng nên tỉ lệ trả về tùy cách đánh.|這是與對手較量的技巧遊戲,返還率取決於你的打法。
+Đo bằng máy chơi thử nhiều ván:|由電腦模擬大量牌局測得:
+Đánh đơn giản, chặn được là chặn: khoảng #%.|簡單打法,能壓就壓:約 #%。
+Đánh và báo Sâm như máy: khoảng #%.|像電腦一樣出牌和宣告 Sam:約 #%。
+Người chơi giỏi nhất đo được: khoảng #%.|測得的最強玩家:約 #%。
+Về nhất nhận # chip, báo Sâm trọn lọt # chip.|第一名獲得 # 籌碼,宣告 Sam 全程成功獲得 # 籌碼。
+Thua thì mỗi lá đã ra được hoàn # chip.|輸了的話,每打出一張牌返還 # 籌碼。
+Báo Sâm|宣告 Sam
+BÁO SÂM|已宣告 SAM
+Không báo|不宣告
+Báo Sâm: đi trước, ra hết bài mà không ai chặn được thì nhận x#, bị chặn là thua.|宣告 Sam:你先出牌,若無人壓過並出完所有牌,可獲得 x#;被壓過則判負。
+Không báo thì bạn vẫn đi trước.|不宣告的話,仍由你先出牌。
+Không báo thì @ đi trước.|不宣告的話,由 @ 先出牌。
+Xem bài rồi chọn: báo Sâm hay không?|看好手牌後選擇:是否宣告 Sam?
+Các nhà khác xét báo Sâm…|其他玩家正在考慮是否宣告 Sam…
+Về nhất #|第一名 #
+Hoàn # chip cho # lá bạn đã ra.|返還 # 籌碼,對應你打出的 # 張牌。
+Bạn báo Sâm|你宣告 Sam
+Bạn không báo Sâm|你不宣告 Sam
+Bạn báo Sâm thành công.|你的 Sam 宣告成功。
+@ báo Sâm|@ 宣告 Sam
+@ không báo Sâm|@ 不宣告 Sam
+@ báo Sâm thành công|@ 宣告 Sam 成功
+Bạn chặn được Sâm của @|你攔下了 @ 的 Sam
+@ chặn được Sâm của bạn|@ 攔下了你的 Sam
+@ chặn được Sâm của @|@ 攔下了 @ 的 Sam
+Chặt!|斬！
+Hoàn tác|復原
+Tìm bàn…|搜尋牌桌…
+Tìm bàn theo tên|依名稱搜尋牌桌
+Không có bàn nào khớp.|沒有符合的牌桌。
+Bỏ tìm và lọc|清除搜尋與篩選
+Lọc theo mức cược|依下注級別篩選
+Mọi mức cược|所有下注級別
+Mức # chip|# 籌碼級別
+Lịch sử đoán|猜測紀錄
+Lá đầu|首張牌
+Bảng hệ số|倍率表
+Hệ số mỗi bước = # × # ÷ số bậc trúng, ít nhất x#.|每步倍率 = # × # ÷ 中獎點數個數，最低 x#。
+Các bước nhân dồn; số chip lấy về làm tròn xuống.|各步倍率累乘；取回的籌碼無條件捨去取整。
+Đoán cao từ lá|猜大時的目前牌
+Đoán thấp từ lá|猜小時的目前牌
+Bậc trúng|中獎點數
+Phiên bản luật|規則版本
+Ván này không ghi phiên bản luật.|本局未記錄規則版本。
+Khiếu nại ván này|對本局提出申訴
+Ván này đã có yêu cầu số #.|本局已有編號為 # 的請求。
+Hãy trả lời thêm trong yêu cầu đó.|請在該請求中繼續回覆。
+Không có ván này, hoặc ván đã quá hạn giữ.|沒有這一局，或已超過保存期限。
+Khiếu nại ván phải chọn loại Khiếu nại ván chơi.|對局申訴必須選擇請求類型「遊戲牌局申訴」。
+Không đủ chip: cần #, bạn còn #.|籌碼不足：需要 #，你還有 #。
+Chọn mức đạn nhỏ hơn hoặc|請選擇更小的砲彈面值，或者
+Mức nhỏ nhất là # chip.|最低檔位是 # 籌碼。
+Mức dừng phải là số nguyên, ví dụ # hoặc #|停止值必須是整數，例如 # 或 #
+Ván vừa rồi trả x# theo bảng lúc chia.|上一局按發牌時的賠付表支付了 x#。
+Bảng đang hiện áp dụng cho ván sau.|目前顯示的賠付表自下一局起生效。
+Nhập từ # đến # chip|請輸入 # 至 # 籌碼
+Đặt cao hơn thì người chơi giỏi có thể thu về từ #% trở lên.|若再調高，高手可能收回 #% 或更多。
+THẤP|低
+CAO|高
+Bộ ba|圍骰
+Bộ ba # x#|圍骰 # x#
+Lẻ đều thua|單全部輸
+vừa nhận|剛剛獲得
+Sảnh mười lá|十張順子
+tổng #|總點 #
+Báo #|報 #
+@ đang tính…|@ 正在思考…
+Về nhất x#, Sâm x#.|第一名 x#，Sam x#。
+Đánh đơn giản, chặn được là chặn|簡單打法：能壓就壓
+Đánh và báo Sâm như máy|像電腦一樣出牌和報 Sam
+Người chơi giỏi nhất đo được|實測最強玩家
+Máy chủ gặp lỗi, thử lại sau|伺服器發生錯誤，請稍後再試
+Sổ chip lệch, máy chủ đang ngừng nhận cược.|籌碼帳目不符，伺服器暫停接受下注。
+Mã giao dịch không hợp lệ.|交易編號無效。
+Mã giao dịch đã dùng hoặc đã hủy.|該交易編號已使用或已取消。
+Không có lệnh đặt này.|沒有這筆下注指令。
+Lệnh đặt này đã hủy hoặc đã trả số khác.|該下注指令已取消或已按其他金額結算。
+Lệnh đặt này đã trả, không hủy được.|該下注指令已結算，無法取消。
+Ngoài đời không có khoản đầu tư nào chắc chắn lời.|現實中沒有穩賺不賠的投資。
+Ai hứa như vậy thì nên coi là lừa đảo.|誰這樣承諾，就應當視為詐騙。
+Mỗi người giữ tối đa # hợp đồng Gói Mầm cùng lúc.|每人最多同時持有 # 份嫩芽方案合約。
+Mỗi người giữ tối đa # hợp đồng Gói Chồi cùng lúc.|每人最多同時持有 # 份新枝方案合約。
+Mỗi người giữ tối đa # hợp đồng Gói Cây cùng lúc.|每人最多同時持有 # 份大樹方案合約。
+Bạn đã tự khóa đặt cược tới #:#:# #/#/#, chưa mua gói mới được.|你已自行鎖定下注至 #:#:# #/#/#，暫時不能購買新方案。
+Gói đang có vẫn chạy và nhận được.|已持有的方案照常運作並可領取。
+Lãi lỗ ở ví bàn Live|Live 桌錢包盈虧
+Sổ cái|總帳
+số dư sau #.|變動後餘額 #。
+Hôm nay (từ #/#/#)|今天（自 #/#/#）
+Tuần này (từ #/#/#)|本週（自 #/#/#）
+Tháng này (từ #/#/#)|本月（自 #/#/#）
+đã cược # chip|已下注 # 籌碼
+đang lời # chip.|目前獲利 # 籌碼。
+đang thua # chip.|目前虧損 # 籌碼。
+đang lời # chip|目前獲利 # 籌碼
+đang thua # chip|目前虧損 # 籌碼
+chơi khoảng # phút.|遊戲約 # 分鐘。
+số cược chỉ có từ ngày #/#/#, các ngày trước không được tính.|下注金額僅自 #/#/# 起記錄，之前的日期不計入。
+số thua chỉ tính từ ngày #/#/#, các ngày trước máy chủ chưa ghi đủ.|虧損僅自 #/#/# 起計算，之前伺服器記錄不全。
+áp từ #:#:# #/#/#|自 #:#:# #/#/# 起生效
+bỏ giới hạn|取消上限
+Đây là mã khôi phục MỚI, chỉ hiện một lần: hãy chép lại.|這是新的復原碼，只顯示一次：請抄下。
+Giờ bạn đăng nhập ở sảnh.|現在可在大廳登入。
+Mã phiếu|工單碼
+Chỉ hiện một lần: hãy chép lại.|只顯示一次：請抄下。
+Khi được duyệt, dùng mã này ở ô bên dưới.|獲批後，在下方輸入框使用此碼。
+Nếu tên không đúng thì yêu cầu sẽ không được duyệt.|如果使用者名稱不對，申請不會獲批。
+Mã khôi phục mới|新復原碼
+Gõ mật khẩu để cấp mã mới|輸入密碼以產生新碼
+Cấp mã mới|產生新碼
+Đang có # yêu cầu đặt lại mật khẩu cho tài khoản của bạn.|你的帳號有 # 個重設密碼申請。
+Không phải bạn gửi thì hủy ngay.|如果不是你提交的，請立即取消。
+Hủy yêu cầu|取消申請
+Mã khôi phục cấp lúc|復原碼產生時間
+Đổi mật khẩu thì mã hết hiệu lực, hãy cấp mã mới.|更改密碼後該碼失效，請產生新碼。
+Bạn chưa có mã khôi phục.|你還沒有復原碼。
+Chỉ hiện một lần: hãy chép lại và cất nơi an toàn.|只顯示一次：請抄下並妥善保存。
+Chúng tôi không bao giờ hỏi mật khẩu hay mã khôi phục của bạn.|我們絕不會索取你的密碼或復原碼。
+Tôi còn mã khôi phục|我還有復原碼
+Tên tài khoản|使用者名稱
+Tôi mất mã: gửi yêu cầu hỗ trợ|我弄丟了復原碼：提交支援申請
+Người quản lý xem xét rồi mới duyệt.|管理員審核後才會批准。
+Sau khi duyệt còn phải chờ một thời gian.|獲批後還需等待一段時間。
+Nếu trong lúc đó tài khoản vẫn có người chơi, yêu cầu bị bỏ.|若期間帳號仍有人遊玩，申請將作廢。
+Số điện thoại đã lưu (nếu có)|已儲存的手機號碼（如有）
+Điều gì chứng tỏ tài khoản là của bạn?|有什麼能證明帳號是你的？
+(tạo khi nào, hay chơi trò gì, số chip khoảng bao nhiêu)|（何時註冊、常玩什麼、大約多少籌碼）
+Đã được duyệt: dùng mã phiếu|已獲批：使用工單碼
+Đã hủy.|已取消。
+Chưa dùng được: yêu cầu chưa được duyệt, còn trong thời gian chờ, đã hết hạn, hoặc thông tin không đúng.|暫不可用：申請未獲批、仍在等待期、已過期，或資料有誤。
+Mô tả từ # đến # ký tự.|描述需為 # 到 # 個字元。
+Đang có quá nhiều yêu cầu, thử lại sau.|目前申請過多，請稍後再試。
+Tài khoản đang bị khóa. Mở khóa trước.|帳號已鎖定。請先解鎖。
+Đang tính số liệu, đợi một lát rồi tải lại trang.|正在計算資料，請稍候重新整理頁面。
+Trang minh bạch tính quá giờ|透明度頁面計算逾時
+# trò đã tự ngừng nhận cược vì trả lệch xa mức công bố:|# 個遊戲因返還率與公布值偏差過大已自動停止接受下注：
+# trò trả lệch xa mức công bố:|# 個遊戲的返還率與公布值偏差過大：
+Chưa đo xong từ lúc mở máy chủ.|伺服器啟動後尚未完成測量。
+Lần đo đầu bắt đầu sau khoảng # phút.|首次測量約 # 分鐘後開始。
+Tỉ lệ vừa đổi, chờ lần đo sau.|比率剛剛更改，請等下次測量。
+Đã hơn # giờ chưa đo lại được.|已超過 # 小時未能重新測量。
+#/# trò đã đủ ván để xét, không trò nào lệch xa mức công bố.|#/# 個遊戲局數已足夠評估，沒有偏離公布值過大的。
+Chưa trò nào đủ ván để kết luận.|尚無遊戲局數足以得出結論。
+Nạp giả lập|模擬儲值
+Rút giả lập|模擬提領
+rút giả lập|模擬提領
+Nạp, rút giả lập|模擬儲值與提領
+Ngân hàng giả lập (DEV)|模擬銀行（DEV）
+Ngân hàng Sao Biển (giả lập)|海星銀行（模擬）
+Ngân hàng Trăng Vịnh (giả lập)|灣月銀行（模擬）
+Ví Đom Đóm (giả lập)|螢火蟲錢包（模擬）
+Người chơi hủy|玩家取消
+Giao dịch này đã xử lý rồi.|該交易已處理過。
+chưa rõ|未知
+Bàn riêng VIP|VIP 專屬桌
+Rồng Hổ bàn VIP|龍虎 VIP 桌
+Đóng vì khách không trả lời sau # ngày|因客戶 # 天未回覆而關閉
+(hệ thống)|（系統）
+Bàn này không còn nữa.|該桌已不存在。
+Bạn chưa ngồi ở bàn này.|你尚未在這張桌就座。
+Không đánh được lá đó (đang nằm trong phỏm đã ăn)|不能打出這張牌（它在已吃牌的組合裡）
+Không ăn được lá này|不能吃這張牌
+Chưa bốc được lúc này|現在還不能摸牌
+Nước đó không hợp lệ theo luật|該操作不符合規則
+Chưa tới lượt ghế của bạn, hoặc lượt đã qua.|還沒輪到你的座位，或回合已過。
+Ghế đang để máy tự chơi.|該座位正在由電腦代打。
+Bật "Tự đánh" trước.|請先開啟「自動出牌」。
+Ván này đã xong.|本局已結束。
+Chờ người chơi chia ván mới.|請等待玩家發新一局。
+Các máy trong phòng đã đầy.|房間內的電腦座位已滿。
+(tự đánh)|（自動出牌）
+Vào bàn (DEV)|入座（DEV）
+(điểm danh đang tạm dừng)|（簽到已暫停）
+Điểm danh đang tạm dừng|簽到已暫停
+Vòng quay đang tạm dừng|轉盤已暫停
+Tập sự|新手
+Giỏi|熟練
+Cao thủ|高手
+Ngân hàng Sao Biển (giả lập) GIA-#|海星銀行（模擬） GIA-#
+Ngân hàng Trăng Vịnh (giả lập) GIA-#|灣月銀行（模擬） GIA-#
+Ví Đom Đóm (giả lập) GIA-#|螢火蟲錢包（模擬） GIA-#
 `);

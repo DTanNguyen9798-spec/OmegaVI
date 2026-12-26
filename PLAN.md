@@ -33,6 +33,7 @@ File chung (`app.js`, `config.js`, `art.js`, `sym.js`, `fx.js`, `games.js`, `min
 - Có vòng vẽ, timer: gán `onLeave = () => {dọn}`. Ván dở lưu ở `w.live.<id>` (có `done`) rồi `save()`, mở lại chơi tiếp.
 - `still()` đúng thì bỏ hoạt cảnh. Ngẫu nhiên quyết định kết quả chỉ dùng `rnd(n)`; `Math.random` chỉ cho hình.
 - Trò với nhà cái: tổng trả về lý thuyết 94-97%, tính chính xác được thì tính, không dựng "suýt trúng", không đổi tỉ lệ theo người chơi. Ghi luật và hệ số ngay trong trò.
+  - Ngoại lệ chủ dự án duyệt 25/12 ("đúng y hệ số trong ảnh"), chỉ các cửa Baccarat sau, giày 8 bộ: Hòa 8:1 trả về 85,64% · Con đôi, Cái đôi 11:1 trả 89,64% · Đôi hoàn hảo 25:1 trả 86,97% (trả một lần khi hai lá đầu của Con hoặc Cái cùng bậc, cùng chất) · Một bên đôi 5:1 trả 86,29%. Cùng bàn: Con 98,76% · Cái 98,94% · Tài 0,54:1 trả 95,65% · Xỉu 1,5:1 trả 94,72%.
 - Dùng lại: `chipsRow()`, `onStake(fn)`, `stake`, `balance()`, `outcome(net)`, `deck()`, `cardSvg([bậc 2-14, chất 0-3])`, `dieCube`, `cube`, `pcard`, `coin`, `iso`, `halo`, `spark`, `puff`, `rg(sáng, tối)`, `OL`, `eye`, `smile`, `blush`, `mascot(tên,x,y,k)`, `rain(n)`, class `.go`, `.go.alt`, `.acts`, `.table`, `.pays`, `.lv`, `.msg`, `.rule`.
 - Phong cách: hoạt hình viền đậm `OL`, màu no, vàng kim, nền tối tím; chữ tiếng Việt đủ dấu, câu ngắn. Chạm được trên màn 375px, nút cao từ 40px, không tràn ngang.
 - Kiểm thử logic: `test/<file>.test.js` dùng `node:test` và `test/load.js`; chạy `node --test`.
@@ -42,7 +43,7 @@ File chung (`app.js`, `config.js`, `art.js`, `sym.js`, `fx.js`, `games.js`, `min
 2. Âm thanh xong: nối vào các trò mới.
 3. Máy chủ xong: rà bảo mật, áp thay đổi cần ở file chung.
 4. Sau máy chủ: công cụ Dev riêng cho OmegaVI, chỉ chạy local (tài khoản thử, cộng/trừ chip chống trùng, sắp sẵn ván kế).
-5. Đủ các phần: chạy thử cả 22 trò từ đầu tới cuối, tinh chỉnh hình, viết hướng dẫn chạy.
+5. Đủ các phần: chạy thử mọi trò (nay 42) từ đầu tới cuối, tinh chỉnh hình, viết hướng dẫn chạy.
 
 Dừng lại hỏi khi: tốn tiền, tạo tài khoản dịch vụ, đưa trang lên mạng, gộp vào `main`, xóa dữ liệu, hoặc đụng dự án khác.
 
@@ -53,4 +54,4 @@ Dừng lại hỏi khi: tốn tiền, tạo tài khoản dịch vụ, đưa tran
 4. Tiếng Anh cho khách nước ngoài: công tắc ngôn ngữ, mặc định vẫn là tiếng Việt.
 5. Chạy thử toàn bộ lần cuối trên cỡ điện thoại dọc, ngang và desktop; viết `HUONG-DAN.md`.
 
-Làm trên nhánh `claude/omegavi-ban-local`, commit và push nhánh này được. Để lại chờ người dùng: gộp vào `main`, đưa trang lên mạng, tạo tài khoản quản trị.
+Làm trên nhánh `claude/omegavi-ban-local-kiayj2` (nhánh cũ `claude/omegavi-ban-local` không dùng nữa), commit và push nhánh này được. Để lại chờ người dùng: gộp vào `main`, đưa trang lên mạng, tạo tài khoản quản trị.

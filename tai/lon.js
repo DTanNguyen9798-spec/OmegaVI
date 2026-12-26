@@ -1,6 +1,6 @@
 // Do tai voi du lieu lon tren may chu DEV va LIVE tam (chi 127.0.0.1, thu muc tam, xoa khi xong; khong dung toi data/).
 //   node tai/lon.js [so nguoi=5000] [--sql]   --sql: in them cac cau SQL ton nhieu thoi gian nhat
-// In: mo may chu, chot hoa hong, tung duong GET (ms, trung vi 3 lan) va tai dong thoi. Ket qua: docs/hieu-nang.md
+// In: mo may chu, chot hoa hong, tung duong GET (ms: lan goi dau, trung vi 3 lan) va tai dong thoi. Ket qua: docs/hieu-nang.md
 const http = require('node:http'), fs = require('node:fs'), os = require('node:os'), path = require('node:path'), crypto = require('node:crypto'), { performance } = require('node:perf_hooks'), sqlite = require('node:sqlite');
 const N = +(process.argv.slice(2).find(x => /^\d+$/.test(x)) ?? 5000), SQL = new Map();
 const goc = sqlite.DatabaseSync.prototype.prepare;
@@ -66,12 +66,20 @@ async function do1(dev) {
     const duong = ['/api/state', '/api/bxh', '/api/admin/overview', '/api/admin/players?q=tai_12', '/api/admin/audit', '/api/admin/plays', '/api/admin/player?id=2'];
     if (dev) duong.push('/api/gt/toi', '/api/gt/toi#2', '/api/dl', '/api/dt', '/api/admin/gt', '/api/admin/gt/cay', '/api/admin/gt/cay?q=tai_1', '/api/admin/gt/so', '/api/admin/gt/so?q=tai_2', '/api/admin/km',
       '/api/admin/qt/nguoi', '/api/admin/qt/nguoi?xep=chip&tt=lech', '/api/admin/qt/chitiet?id=2', '/api/admin/qt/baocao', '/api/admin/qt/baocao/nguoi', '/api/admin/qt/bc', '/api/admin/qt/bc/kytinh', '/api/admin/qt/sukien', '/api/admin/qt/sukien/nhan?id=mau-diemdanh', '/api/admin/qt/may', '/api/admin/qt/baocao/csv?bang=nguoi');
+    // cac duong can tham so (goi tran thi 404)
+    if (dev) {
+      duong.push('/api/congbang/live?ban=longho', '/api/congbang/camket?tro=taixiu', '/api/tinhlai?tep=nen', '/api/admin/socai/nguoi?id=2');
+      const van = app.q('SELECT ban, van FROM lv_cuoc WHERE pid = 1 LIMIT 1').get(); duong.push(`/api/bienlai/mot?van=live:${van.ban}:${van.van}`);
+      // Xem ban can quan tri dang ngoi: mo mot ban thu roi vao ghe (ghe tu nha sau 15 giay, ban/xem duoc goi ngay dau danh sach)
+      await GOI(port, 'POST', '/api/dev/ban/nhip', ng(1), { ban: 'tai-ban-01', tro: 'tienlen', tt: { xong: false, luot: 1, ma: 'x1', bai: [[], [], [], []] } });
+      await GOI(port, 'POST', '/api/admin/ban/vao', qt, { ban: 'tai-ban-01' }); duong.unshift('/api/admin/ban/xem?ban=tai-ban-01');
+    }
     // cac GET con lai (tu dong), de duong moi khong bi sot; bo duong can tham so hoac giu ket noi
     for (const k of Object.keys(app.routes)) { const [m, p] = k.split(' '); if (m === 'GET' && !duong.some(x => x.split(/[?#]/)[0] === p) && !/nghe|hinh|chitiet|player$|phieu|csv/.test(p)) duong.push(p); }
     for (const p of duong) {
       const [u, ai] = p.split('#'), l = []; let st;
       for (let i = 0; i < 3; i++) { const r = await GOI(port, 'GET', u, u.startsWith('/api/admin') ? qt : ng(+(ai ?? 1))); l.push(r.ms); st = r.status; if (r.ms > 5000) break; }
-      l.sort((a, b) => a - b); console.log(`GET ${p.padEnd(52)} ${ms(l[l.length >> 1]).padStart(6)} ms${st === 200 ? '' : '  [' + st + ']'}`);
+      const dau = l[0]; l.sort((a, b) => a - b); console.log(`GET ${p.padEnd(52)} đầu ${ms(dau).padStart(6)} ms, giữa ${ms(l[l.length >> 1]).padStart(6)} ms${st === 200 ? '' : '  [' + st + ']'}`);
     }
     if (dev) { const r = await GOI(port, 'POST', '/api/admin/gt/chot', qt, {}); console.log(`POST /api/admin/gt/chot: ${ms(r.ms)} ms${r.status === 200 ? '' : ' [' + r.status + ']'}`); }
     // Tai dong thoi: 200 nguoi hoi trang thai va luu vi trong 10 giay

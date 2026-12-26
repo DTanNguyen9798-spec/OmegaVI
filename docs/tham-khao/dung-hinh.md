@@ -36,7 +36,7 @@ Chưa đạt: hổ nhìn gần thì viền hàm dưới còn hơi giống ống,
 Commit `3b72dab` (đã có trên `origin/claude/dung-hinh-local`).
 
 - Xong: 6 mặt xúc xắc ngà (mặt đối cộng bằng 7), đĩa sơn mài viền đồng, bát úp mở mỗi ván, hai thẻ cửa (dọc: nằm dưới đĩa), số tổng to hơn, chip ở cửa đã đặt. Script `assets/generated/nguon/taixiu_ban.py`, phần ghép `g/taixiu.js`, `g/taixiu.css`.
-- Không sửa số dư, trả chip, tỉ lệ, luật (`games.js`, `choi.js`, `dev/choi.js` giữ nguyên). Chip đặt dùng lại hình `trong/lop/chip*.webp`.
+- Không sửa số dư, trả chip, tỉ lệ, luật (`games.js`, `choi.js`, `g/choi.js` giữ nguyên). Chip đặt dùng lại hình `trong/lop/chip*.webp`.
 - `node --test` trừ `live.test.js`: 224 đạt, 5 trượt, y hệt bản gốc `f3476ca`. `live.test.js`: 11 đạt, 1 trượt rồi treo, cũng trên bản gốc.
 - Còn thiếu: nặn bát (B), lịch sử ván (B), biển thắng lớn (C), cân cửa và hũ (C, chờ chủ dự án), bản MD5, ô sảnh Tài Xỉu vẫn dùng xúc xắc đỏ cũ, chưa thử trên điện thoại thật.
 
@@ -286,3 +286,18 @@ Sửa `g/luoi.js`, thêm câu trong `g/en.js`, thêm test trong `test/luoi.test.
 - Điều cần giữ: da, vảy, bụng, móng dựng MỘT lần ở thế nghỉ rồi uốn theo xương (`Buoc.keo`); mỗi mảnh gán cứng vào thân hoặc một khúc chân (`gan`), gán theo khoảng cách sẽ rách ở khuỷu và móng. Đừng rải lại vảy từng khung, sẽ trượt và nhấp nháy. Bờm, râu, gai dựng lại mỗi khung từ hạt cố định.
 - Chỉnh chuyển động: sóng thân ở `_xuong`, góc khớp chân ở `goc_chan`, hàm và đầu ở đầu `dau_rong`, độ trễ lọn ở `day_lua`. Đổi biên độ thì đo lại `HOP` bản động bằng `--mau 0`.
 - Ghép game: thay `ca/lop/rong.webp`, giữ số khung và số cột trong `g/thu.js`; đo dung lượng (bản cũ 0,7 MB). Tỉ lệ khung mới 1,44:1, khác bản cũ nên phải tính lại dòng `LU_ANH.rong`; bóng `rongb.webp` cũng phải làm lại.
+
+## Rồng Hổ: đầu thú cử động, bàn full màn (25/12)
+
+- Script `assets/generated/nguon/longho_dong.py`: rồng (dùng lại `dau_rong`, hạ hàm theo khung) và hổ dựng lại (cam vằn đen, lông sợi thật), mắt chỉ phát sáng. Chạy `python3 longho_dong.py <tạm> ho`, rồi `... rong`, rồi `... xuat`; dòng `LH_DIEM` in ra chép vào `g/ban.js`. Khoảng 2-4 phút mỗi khung trên 4 CPU. Sau đó chạy `longho_o.py` (nền và hai lớp ô sảnh) rồi `sanhnho.py`.
+- `longho_dau.py`, `ho_gon.py` chỉ còn là nền cho script mới; đừng chạy `ho_gon.py`/`longho_xuat.py` nữa (sẽ ghi đè đầu mới bằng đầu cũ).
+- `rongbien/lop/sho.webp` nay là đầu hổ mới; chạy lại `rongbien_hinh.py` sẽ ghi đè bằng mặt đá cũ.
+- Cảnh ô sảnh và băng quảng cáo nằm ở `lhBang` (`g/ban.js`), thay `ssLongHo` lúc trang nạp xong.
+- Ô cược là SVG vẽ thẳng trên nỉ (`BN_BAN`, `bnNi`); cửa phụ Baccarat (`pp`, `pf`, `ep`, `bp`, `tai`, `xiu`) đọc cách ăn từ `BN_PHU`, chưa có hằng này thì ô khóa.
+
+## Rồng nguyên con mới (viet-script, 25/12/2026): DỞ, mới có ảnh tĩnh thử
+- Script: `nguon/rong_moi.py`, `nguon/rong_moi_khoi.py`. Chạy: `D:\Code\OMEGAVI-bl\Scripts\python.exe rong_moi.py <thư mục ra> --px 1100 --mau 24` (`--cat u0,u1,v0,v1` để soi một vùng, `--pha 0..1` cho chuyển động).
+- Ảnh thử trên máy: `D:\Code\OMEGAVI-thamkhao\thu-dung\rong-moi\rong_x.png`, bản cũ `cu.png`.
+- Hướng: lưng ngọc lục viền vàng, bụng tấm ngà, bờm và chùm đuôi lọn lửa đỏ sang vàng, đầu cùng họ rồng Rồng Hổ, mặt quay phải. Mẫu tham khảo chỉ học dáng, không chép.
+- Chủ dự án xem ảnh thử 25/12, khen "đẹp rồi": GIỮ dáng và màu này, không đổi hướng. Chỉ còn sửa chi tiết: mảng vảy nhọn ở đùi sau xòe rời khỏi chân; gai lưng quá dài và rối ở sau vai; chân trước phía xa mảnh; râu dưới thẳng, thô. Chưa xem ở 200 px và trên nền sáng.
+- Sau khi duyệt: dựng 40 khung lặp, râu và đuôi trễ hơn thân, thay `ca/lop/rong.webp`, giữ số khung và số cột trong `g/thu.js`; đo dung lượng (bản cũ 0,7 MB).

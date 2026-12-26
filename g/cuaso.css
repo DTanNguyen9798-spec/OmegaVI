@@ -1,0 +1,146 @@
+/* Tong cuoc, so nguoi tung cua (g/cuaso.js). Chi hien khi co nguon so */
+.cs-t,.cs-n,.cs-c,.cs-gio{font-style:normal;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cs-n:not(:empty):before{content:'';display:inline-block;width:.95em;height:.95em;margin-right:.2em;vertical-align:-.1em;background:currentColor;-webkit-mask:var(--nguoi) 50%/contain no-repeat;mask:var(--nguoi) 50%/contain no-repeat}
+.cs-o,.cs-d{--nguoi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='4.5' r='3.5'/%3E%3Cpath d='M1.5 15c0-4 3-6 6.5-6s6.5 2 6.5 6z'/%3E%3C/svg%3E")}
+.cs-c{font:400 1em/1 'Paytone One','Baloo 2',sans-serif;text-transform:uppercase;color:#ffd257;text-shadow:0 1px 0 #6a2a00,0 2px 3px #000}
+.cs-k-xiu .cs-c,.cs-k-le .cs-c{color:#e6eef6;text-shadow:0 1px 0 #43546a,0 2px 3px #000}
+/* Rong Ho: moi cua mot mau */
+.cs-o[data-tro=longho] .cs-k-d .cs-c{color:#ff7a5c}.cs-o[data-tro=longho] .cs-k-t .cs-c{color:#ffb54a}.cs-o[data-tro=longho] .cs-k-h .cs-c{color:#7fe3a0}
+
+/* o sanh: dai so o day o, chu cua to ben trai, tong tien ben phai */
+.play>.cs-o{position:absolute;inset:auto 0 0;z-index:2;container-type:inline-size;display:block;padding:1px 0 2px;background:linear-gradient(#0b001000,#0b0010e6 14px);pointer-events:none;text-align:left}
+.cs-o .cs-dau{display:flex;justify-content:space-between;align-items:center;padding:0 5cqw;font:700 min(8.5cqw,13px)/1.3 'Baloo 2',sans-serif;color:#f1e2c2;text-shadow:0 1px 2px #000}
+.cs-o .cs-gio{padding:0 5cqw;border-radius:8px;background:#8d1020;color:#fff}
+.cs-o .cs-h{display:flex;justify-content:space-between;align-items:center;gap:2px;padding:0 3.5cqw;font-size:min(11.8cqw,19px);line-height:1.12;border-top:1px solid #ffffff1f}
+.cs-o .cs-t{font:800 min(10cqw,17px)/1.2 'Baloo 2',sans-serif;color:#fff;text-shadow:0 1px 2px #000}
+.cs-o[data-tro=longho] .cs-h:last-child{font-size:min(10.5cqw,14px)}
+.cs-o[data-tro=longho] .cs-h:last-child .cs-t{font-size:min(9.5cqw,13px)}
+.cs-o .cs-luoi{display:grid;grid-template-columns:1fr 1fr;gap:0 2cqw;padding:0 1.5cqw}
+.cs-o .cs-luoi span{display:flex;align-items:center;justify-content:space-between;min-width:0}
+.cs-o .cs-luoi img{width:min(9.5cqw,20px);height:min(9.5cqw,20px)}
+.cs-o .cs-luoi .cs-t{font-size:min(7.3cqw,13px);letter-spacing:-.2px}
+.cs-o .cs-dau .cs-ca{margin-left:auto}
+/* o sanh: ten tro kieu logo noi (co chu do ssTen_o, g/sanhsong.js). --m: mau chu, --v: mau vien */
+.tile .play>b{--m:linear-gradient(#fffbe0 12%,#ffd42a 50%,#ff7600 88%);--v:#4a0800;bottom:4px;padding:.3em 4px 0;line-height:1.08;white-space:nowrap;letter-spacing:0;text-wrap:balance;background:var(--m);-webkit-background-clip:text;background-clip:text;rotate:-3deg;
+  filter:drop-shadow(1.3px 0 0 var(--v)) drop-shadow(-1.3px 0 0 var(--v)) drop-shadow(0 -1.3px 0 var(--v)) drop-shadow(0 2.5px 0 var(--v)) drop-shadow(0 3px 4px #000c)}
+.tile .play>b.hai{white-space:normal}
+.tile .play:is([data-game=luoi],[data-game=bangcuc],[data-game=vucsau],[data-game=longcung],[data-game=thuyen],[data-game=khobau],[data-game=dieu])>b{--m:linear-gradient(#fff 15%,#9df4ff 50%,#1c8dff 88%);--v:#03104a}
+.tile .play:is([data-game=xuongkeo],[data-game=trungthu],[data-game=denlong],[data-game=keno],[data-game=sicbo],[data-game=hainhip],[data-game=vongquay])>b{--m:linear-gradient(#fff 15%,#ffc4f2 48%,#ff3fae 88%);--v:#35033c}
+.tile .play:is([data-game=mientay],[data-game=vuontrai],[data-game=baucua],[data-game=khongoc],[data-game=leothap])>b{--m:linear-gradient(#fdffd8 15%,#d2ff3c 50%,#2fb400 88%);--v:#052a08}
+.tile .play:is([data-game=tienlen],[data-game=samloc],[data-game=demla],[data-game=phom],[data-game=poker],[data-game=pokerdoi],[data-game=lieng],[data-game=maubinh],[data-game=baicao],[data-game=xidach],[data-game=baccarat],[data-game=caothap])>b{--m:linear-gradient(#fff 30%,#ffe596 55%,#e79a10 90%);--v:#52041c}
+/* o co dai so: ten len dinh giua ngoi sao va nhan */
+.tile .play:has(>.cs-o)>b{bottom:auto!important;top:2px;padding-inline:2px;margin-inline:20px}
+.tile:has(.cs-o)>.tag:not(.soon){display:none}
+.tile:has(.cs-o)>.star{z-index:4}
+/* o doi: ten to ben trai, vat ben phai, hai cua nam ngang o day */
+.mixa .tile:is(:nth-child(1),:nth-child(4)) .play:has(>.cs-o)>b{top:30%;left:2%;right:auto;width:40%;margin:0;line-height:1.02;rotate:-6deg}
+.mixa .tile:is(:nth-child(1),:nth-child(4)) .cs-o{display:grid;grid-template-columns:1fr 1fr}
+.mixa .tile:is(:nth-child(1),:nth-child(4)) .cs-o>.cs-dau,.mixa .tile:is(:nth-child(1),:nth-child(4)) .cs-o>.cs-luoi{grid-column:1/-1}
+.mixa .tile:is(:nth-child(1),:nth-child(4)) .cs-o>.cs-luoi{grid-template-columns:repeat(3,1fr)}
+.mixa .tile:is(:nth-child(1),:nth-child(4)) .cs-o .cs-h{justify-content:center;gap:1.5cqw;padding-inline:1cqw;font-size:min(7cqw,21px)}
+.mixa .tile:is(:nth-child(1),:nth-child(4)) .cs-o .cs-t{font-size:min(5.4cqw,18px)}
+.mixa .tile:is(:nth-child(1),:nth-child(4)) .cs-o .cs-dau{font-size:min(4.6cqw,13px)}
+/* o nho (dien thoai): bo so nguoi, dong ho nho noi tren dai */
+@container (max-width:150px){
+  .cs-o .cs-dau .cs-n{display:none}
+  .cs-o .cs-dau{height:0;justify-content:flex-end;padding:0}
+  .cs-o .cs-gio{position:absolute;top:-13px;right:3px;font-size:10px;line-height:13px}
+  .cs-o .cs-h{font-size:13.5px;line-height:1.08}
+  .cs-o .cs-t{font-size:11.5px}
+  .cs-o[data-tro=longho] .cs-h,.cs-o[data-tro=longho] .cs-h:last-child{font-size:11.5px}
+  .cs-o[data-tro=longho] .cs-t,.cs-o[data-tro=longho] .cs-h:last-child .cs-t{font-size:10.5px}
+  .cs-o .cs-luoi{gap:0 1px;padding:0 2px}
+  .cs-o .cs-luoi img{width:11px;height:11px}
+  .cs-o .cs-luoi .cs-t{font-size:8.6px;letter-spacing:-.3px;line-height:12px}
+}
+
+/* Tai Xiu: so nguoi tren chu cua, tong tien duoi */
+#dlg.g-taixiu .txben>.cs-d{order:1;display:contents}
+#dlg.g-taixiu .txben .cs-t{order:2;font:800 clamp(15px,2vw,27px)/1.25 'Baloo 2',sans-serif;letter-spacing:0;color:#fff;text-shadow:0 2px 3px #000}
+#dlg.g-taixiu .txben .cs-n{order:-1;font:700 13px/17px 'Baloo 2',sans-serif;letter-spacing:0;color:#f1dcae}
+#dlg.g-taixiu .txben small{order:3}
+
+/* Bau Cua, Xoc Dia: trong tung o cua */
+#dlg:is(.g-baucua,.g-xocdia) .cs-d{display:flex;flex-direction:column;align-items:center;line-height:1.15;pointer-events:none}
+#dlg:is(.g-baucua,.g-xocdia) .cs-d .cs-t{font:800 14px/1.15 'Baloo 2',sans-serif;color:#ffe08a;text-shadow:0 1px 2px #000}
+#dlg:is(.g-baucua,.g-xocdia) .cs-d .cs-n{font:700 11px/1.15 'Baloo 2',sans-serif;color:#e3d2b0}
+#dlg.g-xocdia .bc button:is([data-xd=chan],[data-xd=le]) .cs-t{font-size:clamp(13px,1.6vw,19px)}
+#dlg.g-xocdia .bc button:not([data-xd=chan],[data-xd=le]) .cs-t{font-size:12px}
+
+/* Sicbo: ngay trong o Tai, Xiu */
+#dlg.g-sicbo .sbdoor .cs-d{display:flex;flex-direction:column;align-items:center;pointer-events:none}
+#dlg.g-sicbo .sbdoor .cs-d .cs-t{font:800 14px/1.2 'Baloo 2',sans-serif;color:#fff;text-shadow:0 1px 2px #000}
+#dlg.g-sicbo .sbdoor .cs-d .cs-n{font:700 11px/1.2 'Baloo 2',sans-serif;color:#f1dcae}
+
+/* man ngang thap, man doc thap: thu lai, bo so nguoi o o nho */
+@media (max-height:500px) and (orientation:landscape){
+  #dlg.g-taixiu .txben .cs-t{font-size:13px}
+  #dlg.g-taixiu .txben .cs-n{font-size:11px;line-height:13px}
+  #dlg.g-taixiu .txben:has(.cs-t):after{display:none}
+  #dlg.g-xocdia .cs-d .cs-n{display:none}
+}
+@media (orientation:portrait) and (max-width:699px) and (max-height:740px){
+  #dlg.g-taixiu .txben:has(.cs-t){height:92px}
+  #dlg.g-taixiu .txben .cs-t{font-size:14px;line-height:1.1}
+  #dlg.g-taixiu .txben .cs-n{font-size:11px;line-height:12px}
+  #dlg.g-taixiu .txben:has(.cs-t):after{display:none}
+  #dlg.g-taixiu .table:has(.cs-t){margin-bottom:108px}
+}
+
+/* thanh cam ket bam cuoi ban (chi ban Dev co cam ket) */
+#dlg .cs-cam{grid-column:1/-1;display:flex;align-items:center;gap:8px;width:100%;max-width:560px;margin:8px auto 0;padding:3px 3px 3px 12px;border:2px solid #e0a040;border-radius:22px;background:linear-gradient(#5a2c06,#2a1204);box-shadow:0 0 0 1px #5a3008,0 4px 10px #000a;color:#f3dcaa;font:700 12px/1.3 'Baloo 2',sans-serif;order:9}
+#dlg .cs-cam b{flex:none;color:#ffd257}
+#dlg .cs-cam code{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px}
+#dlg .cs-cam button{flex:none;min-width:40px;min-height:40px;padding:0 12px;border:1px solid #ffd98a;border-radius:18px;background:linear-gradient(#7a4a10,#3a1c04);color:#ffe9b0;font:800 12px 'Baloo 2',sans-serif}
+#dlg.g-xocdia #body>.cs-cam{grid-row:20}
+#dlg:is(.g-taixiu,.g-baucua) #body>.cs-cam{grid-column:1/-1!important}
+/* ===== Ban theo anh mau (chu du an 25/12): khung vat goc ho phach, thanh tong tren dinh, dem nguoc, ma van ===== */
+#dlg:is(.g-taixiu,.g-sicbo,.g-baucua,.g-xocdia){--ho:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23ffe9a8'/%3E%3Cstop offset='.5' stop-color='%23e08a14'/%3E%3Cstop offset='1' stop-color='%237a3c04'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M30 0H90L120 30V90L90 120H30L0 90V30Z' fill='url%28%23g%29'/%3E%3Cpath d='M31 4H89L116 31V89L89 116H31L4 89V31Z' fill='%23a9560a'/%3E%3Cpath d='M34 11H86L109 34V86L86 109H34L11 86V34Z' fill='%23e08a14'/%3E%3Cpath d='M35 13H85L107 35V85L85 107H35L13 85V35Z' fill='%234a2306'/%3E%3C/svg%3E");--o:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23f0c067'/%3E%3Cstop offset='.5' stop-color='%239a5a12'/%3E%3Cstop offset='1' stop-color='%235e3308'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M30 0H90L120 30V90L90 120H30L0 90V30Z' fill='url%28%23g%29'/%3E%3Cpath d='M31 4H89L116 31V89L89 116H31L4 89V31Z' fill='%232a1203'/%3E%3Cpath d='M34 11H86L109 34V86L86 109H34L11 86V34Z' fill='%239a5a12'/%3E%3Cpath d='M35 13H85L107 35V85L85 107H35L13 85V35Z' fill='%23241003'/%3E%3C/svg%3E")}
+.cs-khung{position:absolute;z-index:-1;pointer-events:none;border:22px solid #0000;border-image:var(--ho) 40 fill/22px stretch;filter:drop-shadow(0 10px 14px #000c)}
+/* tong dat ca cac cua va dem nguoc: chi ve khi co nguon so (ban LIVE chua co nen khong hien) */
+#dlg .cs-hu{position:absolute;z-index:7;left:50%;top:-13px;translate:-50% 0;padding:0 18px;border:2px solid #f0c067;border-radius:4px 4px 18px 18px;background:linear-gradient(#8d1420,#3c050c);box-shadow:0 0 14px #ffae3a77,0 3px 8px #000c;font:800 clamp(15px,2.6dvh,28px)/1.45 'Baloo 2',sans-serif;font-style:normal;color:#fff;white-space:nowrap;font-variant-numeric:tabular-nums;pointer-events:none}
+#dlg .cs-hu:before{content:'\2684';margin-right:8px;color:#ffe3a0}
+#dlg .cs-dem{position:absolute;z-index:7;display:grid;place-items:center;width:38px;height:38px;border:2px solid #f0c067;border-radius:50%;background:radial-gradient(#3a2a20,#0a0605);box-shadow:0 3px 8px #000c;font:800 17px/1 'Baloo 2',sans-serif;font-style:normal;color:#fff;font-variant-numeric:tabular-nums;pointer-events:none;left:var(--dem-x,calc(100% - 48px));top:var(--dem-y,8px)}
+#dlg .cs-dem:empty,#dlg .cs-hu:empty,#dlg #body.busy .cs-dem{display:none}
+#dlg.g-taixiu .cs-dem{--dem-x:calc(50% + var(--k)*86px);--dem-y:calc(50% - var(--k)*66px)}
+#dlg.g-xocdia .cs-dem{--dem-x:calc(50% + var(--d)*.4);--dem-y:calc(var(--d)*.18)}
+/* hang cham lich su trong ray toi, so van cua may nay dung dau ray */
+#dlg :is(.txls,.vls .dai,.sbhist)[data-ma]{align-items:center}
+#dlg :is(.txls,.vls .dai,.sbhist)[data-ma]:before{content:'#' attr(data-ma);flex:none;margin-right:5px;font:800 12px/1 'Baloo 2',sans-serif;color:#c9a96e}
+#dlg :is(.txls,.vls .dai){min-height:28px;min-width:min(240px,70vw);padding:3px 10px;border:1px solid #c99a4e;border-radius:18px;background:#160a02e6;box-shadow:inset 0 2px 6px #000c}
+/* chua co van nao: ray hien cac o cham trong */
+#dlg :is(.txls,.vls .dai):empty{background:radial-gradient(circle,#0000 0 6px,#c99a4e55 7px 8px,#0000 9px) center/24px 100% space,#160a02e6}
+
+/* dien thoai doc thap: so them vao o nao thi thu dia lai bay nhieu, de chip va nut van nam trong man */
+@media(orientation:portrait) and (max-width:699px){
+  #dlg:is(.g-baucua,.g-xocdia,.g-sicbo) .cs-d{flex-direction:row;justify-content:center;align-items:baseline;gap:6px}
+  #dlg.g-baucua .bc button:has(.cs-d) small:empty,#dlg.g-sicbo .sbdoor:has(.cs-d) small:empty{display:none}
+  #dlg.g-baucua .cs-d{gap:4px}
+  #dlg.g-baucua .cs-d .cs-t{font-size:12.5px}
+}
+@media(orientation:portrait) and (max-width:699px) and (max-height:780px){
+  #dlg.g-baucua #body:has(.cs-d) .table:has(>.cube){--k:clamp(.5,calc((100dvh - var(--db,0px) - 496px)/214px),.88)}
+  #dlg.g-baucua #body:has(.cs-d) .chips{margin-top:13px}
+  #dlg.g-xocdia #body:has(.cs-d){--d:clamp(84px,calc(100dvh - var(--db,0px) - 510px),min(40vw,21vh))}
+}
+@media(max-height:500px) and (orientation:landscape) and (min-width:600px){
+  #dlg.g-baucua .bc button:has(.cs-d) small:empty,#dlg.g-sicbo .sbdoor .cs-n{display:none}
+  #dlg.g-baucua #body>h2+p{grid-column:1!important}
+  #dlg.g-baucua #body>.msg{grid-column:2!important}
+}
+/* dien thoai: chip dang dat nam o goc o, de o khong cao them (ban nhay) va khong day tong tien ra khoi o */
+@media(orientation:portrait) and (max-width:699px),(max-height:500px) and (orientation:landscape){
+  #dlg:is(.g-baucua,.g-xocdia) .bc button:has(.cs-d){position:relative}
+  #dlg:is(.g-baucua,.g-xocdia) .bc button:has(.cs-d) small:not(:empty){position:absolute;z-index:2;top:1px;width:auto;min-height:0;margin:0;padding:0 7px;line-height:18px;font-size:12px}
+  #dlg.g-baucua .bc button:has(.cs-d) small:not(:empty){left:2px;right:auto}
+  #dlg.g-xocdia .bc button:has(.cs-d) small:not(:empty){right:-2px;left:auto;top:-4px}
+  #dlg.g-taixiu .txben:has(.cs-t) small{position:absolute;top:2px;right:-4px;margin:0}
+  #dlg.g-sicbo .sbfoot .go{line-height:1.15}
+}
+/* man ngang thap, khong co thanh Thu ket qua (ban LIVE): chua hang dau cho nut Xem thu va nut Dong */
+@media(max-height:500px) and (orientation:landscape) and (min-width:600px){
+  #dlg:is(.g-taixiu,.g-baucua,.g-xocdia):not(:has(#devBang:not(:empty))){--db:18px}
+  #dlg:is(.g-taixiu,.g-baucua):not(:has(#devBang:not(:empty))) #body>h2+p{justify-self:start;margin:0 0 0 88px}
+  #dlg:is(.g-taixiu,.g-baucua):not(:has(#devBang:not(:empty))) #body>.msg{min-height:42px;align-content:center}
+  #dlg.g-xocdia:not(:has(#devBang:not(:empty))) #body>h2+p{margin:4px 0 20px}
+}

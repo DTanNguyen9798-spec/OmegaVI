@@ -1,5 +1,5 @@
 const test = require('node:test'), assert = require('node:assert'), http = require('node:http'), fs = require('node:fs'), os = require('node:os'), path = require('node:path'), crypto = require('node:crypto');
-const { create } = require('../server.js'), { taoDev } = require('../dev.js'), { LUAT, NHIEU, hopLuat, CA_TRO, theoCa } = require('../choi.js');
+const { create } = require('../server.js'), { taoDev } = require('../dev.js'), { LUAT, NHIEU, hopLuat, CA_TRO, theoCa } = require('../choi.js'), { load } = require('./load.js');
 
 async function mo(t, tao = taoDev) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'omegavi-choi-')), app = tao({ dir, limits: { register: 1000 } });
@@ -95,7 +95,7 @@ test('lo 1: ti le tra dem het ket qua dung nhu luat ban choi', () => {
   const la = (r, c = 0) => [r, c], lh = (d, t) => ({ d: la(d), t: la(t, 1), win: d === t ? 'h' : (d % 14 === 0 ? 1 : d) > (t === 14 ? 1 : t) ? 'd' : 't' });
   assert.equal(LUAT.longho.tra({ cua: { d: 100, t: 30, h: 10 } }, lh(13, 13)), 130 + 50 + 15);
   assert.equal(LUAT.longho.tra({ cua: { d: 100, t: 30 } }, lh(13, 14)), 200);
-  assert.equal(LUAT.baccarat.tra({ cua: { p: 100, b: 10, t: 10 } }, { win: 't' }), 100 + 10 + 100);
+  assert.equal(LUAT.baccarat.tra({ cua: { p: 100, b: 10, t: 10 } }, { win: 't' }), 100 + 10 + 90);
   assert.equal(LUAT.baccarat.tra({ cua: { b: 10 } }, { win: 'b' }), 19);
   assert.equal(LUAT.baccarat.tra({ cua: { p: 100, b: 100 } }, { win: 'p' }), 200);
   assert.equal(LUAT.sicbo.tra({ cua: { tai: 100, s6: 10, any: 10 } }, [6, 6, 6]), 130 + 350);
@@ -152,7 +152,7 @@ test('lo 1: van sap san cua DEV chay o may chu', async t => {
   r = await thu('xocdia', 'suyt', { trang4: 20, do4: 10 }); assert.deepEqual(r.kq, [0, 0, 0, 1]);
   r = await thu('xocdia', 'suyt', { do4: 10 }); assert.deepEqual(r.kq, [1, 1, 1, 0]);
   r = await thu('longho', 'hoa', { h: 10 }); assert.equal(r.kq.win, 'h'); assert.equal(r.kq.d[0], 13); assert.equal(r.tra, 130);
-  r = await thu('baccarat', 'hoa', { t: 10 }); assert.equal(r.kq.win, 't'); assert.equal(r.kq.ps, 9); assert.equal(r.tra, 100);
+  r = await thu('baccarat', 'hoa', { t: 10 }); assert.equal(r.kq.win, 't'); assert.equal(r.kq.ps, 9); assert.equal(r.tra, 90);
   r = await thu('baccarat', 'suyt', { p: 10 }); assert.equal(r.kq.ps, 8); assert.equal(r.kq.bs, 9);
   r = await thu('sicbo', 'boba', { b6: 10 }); assert.deepEqual(r.kq, [6, 6, 6]); assert.equal(r.tra, 2100);
 });
@@ -294,11 +294,13 @@ const choiBuoc = async (a, tro, cuoc, ma) => {
 };
 const tiep = (v, viec, them) => ({ viec, van: v.van, buoc: v.buoc, ...them });
 const MO = { xidach: { muc: 100 }, caothap: { muc: 100 }, hainhip: { muc: 100, cua: 'tai' }, thuyen: { muc: 100, lv: 'vua' }, khobau: { muc: 100, n: 3 } };
+// Xi Dach du 16 diem moi duoc dan. A tinh 1, 10 hoac 11
+const duDan = h => { const t = h.reduce((s, [r]) => s + (r === 14 ? 1 : Math.min(r, 10)), 0); return t >= 16 || (h.some(c => c[0] === 14) && t >= 6 && t <= 12); };
 // Choi mot van toi khi xong
 async function hetVan(a, tro) {
   let r = await choiBuoc(a, tro, { viec: 'mo', ...MO[tro] }), k = 0;
   while (!r.v.done) {
-    const v = r.v, c = tro === 'xidach' ? tiep(v, k ? 'dung' : 'rut') : tro === 'caothap' ? tiep(v, v.n >= 2 ? 'lay' : v.c[0] <= 8 ? 'cao' : 'thap')
+    const v = r.v, c = tro === 'xidach' ? tiep(v, duDan(v.me) ? 'dung' : 'rut') : tro === 'caothap' ? tiep(v, v.n >= 2 ? 'lay' : v.c[0] <= 8 ? 'cao' : 'thap')
       : tro === 'hainhip' ? tiep(v, v.d[0] > 3 ? 'them' : 'xem', { muc: 50, cua: 'xiu' }) : tro === 'thuyen' ? tiep(v, v.n >= 3 ? 'ben' : 'song')
         : tiep(v, v.open.length >= 3 ? 'lay' : 'lat', { i: [0, 1, 2, 3, 4].find(i => !v.open.includes(i)) });
     k++; r = await choiBuoc(a, tro, c); assert.equal(r.st, 200, tro + JSON.stringify(r));
@@ -332,7 +334,7 @@ test('lo 4: chip, so van, lich su khop so sach; bi mat khong lo truoc khi van xo
 // Danh not van dang do (r la ket qua buoc mo)
 async function choiLai(a, tro, r) {
   for (let k = 0; !r.v.done; k++) {
-    const v = r.v, c = tro === 'xidach' ? tiep(v, k ? 'dung' : 'rut') : tro === 'caothap' ? tiep(v, v.n >= 2 ? 'lay' : v.c[0] <= 8 ? 'cao' : 'thap')
+    const v = r.v, c = tro === 'xidach' ? tiep(v, duDan(v.me) ? 'dung' : 'rut') : tro === 'caothap' ? tiep(v, v.n >= 2 ? 'lay' : v.c[0] <= 8 ? 'cao' : 'thap')
       : tro === 'hainhip' ? tiep(v, v.d[0] > 3 ? 'them' : 'xem', { muc: 50, cua: 'xiu' }) : tro === 'thuyen' ? tiep(v, v.n >= 3 ? 'ben' : 'song')
         : tiep(v, v.open.length >= 3 ? 'lay' : 'lat', { i: [0, 1, 2, 3, 4].find(i => !v.open.includes(i)) });
     r = await choiBuoc(a, tro, c); assert.equal(r.st, 200, tro + JSON.stringify(r));
@@ -366,7 +368,9 @@ test('lo 4: van sap san cua DEV chay o may chu, luat tra nhu ban choi', async t 
   const sap = async (tro, kb, them) => { assert.equal((await goi('POST', 'dev/next', { tro, kb })).status, 200, tro + kb); const r = await choiBuoc(a, tro, { viec: 'mo', ...MO[tro], ...them }); assert.equal(r.kb, kb, JSON.stringify(r).slice(0, 200)); return r; };
   const di = async (tro, r, viec, them) => choiBuoc(a, tro, tiep(r.v, viec, them));
   let r = await sap('xidach', 'xidach'); assert.ok(r.v.done); assert.equal(r.tra, 250);
-  r = await sap('xidach', 'nhacai'); r = await di('xidach', r, 'dung'); assert.equal(r.tra, 0);
+  r = await sap('xidach', 'xiban'); assert.ok(r.v.done); assert.equal(r.tra, 400); assert.equal(r.v.luat, 2);
+  r = await sap('xidach', 'ngulinh'); for (let i = 0; i < 3; i++) { assert.ok(!r.v.done); assert.equal((await di('xidach', r, 'dung')).st, 400, 'chua du 16 thi may chu khong cho dan'); r = await di('xidach', r, 'rut'); } assert.ok(r.v.done, 'du nam la tu het luot'); assert.equal(r.tra, 300);
+  r = await sap('xidach', 'nhacai'); assert.ok(r.v.done, 'nha cai xi dach thi xong ngay'); assert.equal(r.tra, 0); assert.equal(r.v.b.length, 2);
   r = await sap('xidach', 'suyt'); r = await di('xidach', r, 'rut'); assert.ok(r.v.done); assert.equal(r.tra, 0); assert.equal(r.v.me.length, 3);
   r = await sap('caothap', 'bang'); r = await di('caothap', r, 'cao'); assert.ok(r.v.done); assert.equal(r.tra, 0);
   r = await sap('caothap', 'leo'); let pot = 100;
@@ -471,7 +475,7 @@ test('lo 5: van sap san cua DEV chay o may chu', async t => {
 });
 
 test('ban DEV: danh sach tro may chu o trinh duyet khop choi.js (g/bay.js dua vao de ghi luat)', () => {
-  const s = fs.readFileSync(path.join(__dirname, '../dev/choi.js'), 'utf8').match(/window\.choiTro = (\[[^\]]*\])/)[1];
+  const s = fs.readFileSync(path.join(__dirname, '../g/choi.js'), 'utf8').match(/window\.choiTro = (\[[^\]]*\])/)[1];
   assert.deepEqual(JSON.parse(s.replace(/'/g, '"')).sort(), [...Object.keys(LUAT), ...Object.keys(require('../choi.js').NHIEU), ...CA_TRO].sort());
 });
 
@@ -632,7 +636,7 @@ test('ban ca: no hu rut mot lan luc keo luoi, tinh tren ca me', async t => {
   assert.ok(no > 0 && no < 40, String(no)); assert.equal(a.w().chip, 1e6 + app.q('SELECT SUM(tra - dat) s FROM choi_van').get().s);
 });
 
-// Trinh duyet that (g/net.js, g/luoi.js, dev/choi.js) noi vao may chu that; mang.hong: ham quyet dinh mat yeu cau hay mat cau tra loi
+// Trinh duyet that (g/net.js, g/luoi.js, g/choi.js) noi vao may chu that; mang.hong: ham quyet dinh mat yeu cau hay mat cau tra loi
 async function trinhDuyet(goi, a, mang, suaMa = s => s) {
   const L = require('../maychoi.js').nap(), ctx = L('globalThis'), doc = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8'), viec = []; let dangCho = 0; // so lenh da gui, trinh duyet chua nhan xong cau tra loi
   ctx.setTimeout = (fn, ms) => { const h = setTimeout(fn, Math.min(ms, 5)); h.unref?.(); return h; }; ctx.clearTimeout = clearTimeout;
@@ -645,7 +649,7 @@ async function trinhDuyet(goi, a, mang, suaMa = s => s) {
   };
   const nghe = {}; L('document').documentElement = { dataset: { api: '' } }; L('document').addEventListener = (k, f) => { nghe[k] = f; }; L('document').dispatchEvent = L('document').removeEventListener = () => {}; L('document').head = L('document').body;
   L("var views = {}, leave = () => { const f = onLeave; onLeave = null; f && f(); }, lobby = () => {}, applyCfg = c => { CFG = c; }, rand = (a, b) => a + Math.random() * (b - a); window.onSave = undefined");
-  L(doc('g/net.js')); L(suaMa(doc("dev/choi.js")));
+  L(doc('g/net.js')); L(suaMa(doc("g/choi.js")));
   // save() cua hop la rong; net.js chi can duoc goi khi luu
   await nghe.DOMContentLoaded(); await new Promise(r => setTimeout(r, 60));
   assert.ok(L('choiMayChu.co()')); L("var luThumb = () => '', luSize = () => {}; PLAY.luoi(); luRun(false); lu.loai = luLoai(); var con = id => ({ sp: lu.loai.find(f => f.id === id), x: 50, y: 50, dead: 0 }); lu.W = 800; lu.H = 500; lu.s = 1; var luCatch = (f, b, win) => { f.dead = 1; }; ");
@@ -702,7 +706,9 @@ const SANH_THU = { baccarat: { chinh: [200, 1000] }, baicao: { chinh: [200, 1000
 test('muc sanh doi giua van: van do choi not duoc, mo lai lay dung van; kich ban DEV van con nguyen', async t => {
   const { app, goi, nguoi } = await mo(t), a = await nguoi('sanh_2', 1e6);
   let r; do r = await choiBuoc(a, 'xidach', { viec: 'mo', muc: 50 }); while (r.v.done);
-  let c; do c = await choiBuoc(a, 'caothap', { viec: 'mo', muc: 50 }); while (c.v.c[0] === 2 || c.v.c[0] === 14);
+  while (!r.v.done && !duDan(r.v.me)) { r = await choiBuoc(a, 'xidach', tiep(r.v, 'rut')); if (r.v.done) do r = await choiBuoc(a, 'xidach', { viec: 'mo', muc: 50 }); while (r.v.done); }
+  // La dau 2 hay At khong doan duoc mot phia: bo van do roi mo lai (khong bo thi may chu tra dung van cu, lap mai)
+  let c; for (;;) { c = await choiBuoc(a, 'caothap', { viec: 'mo', muc: 50 }); if (c.v.c[0] !== 2 && c.v.c[0] !== 14) break; app.q("DELETE FROM choi_do WHERE pid = ? AND tro = 'caothap'").run(a.id); }
   datCau(app, { sanh: SANH_THU });
   const l = await choiBuoc(a, 'xidach', { viec: 'mo', muc: 50 }); assert.equal(l.kq.lai, 1, 'van do lay lai duoc');
   r = await choiBuoc(a, 'xidach', tiep(l.v, 'dung')); assert.equal(r.st, 200, JSON.stringify(r)); assert.equal(r.v.done, true); assert.equal(r.v.bet, 50);
@@ -730,7 +736,7 @@ test('ban ca: doi hu hay gia phao giua me thi khong ban tiep theo muc cu, keo lu
 });
 
 // ---- Bai doi khang: Tien Len, Dem La, Phom. May chu giu bai ba may va noc ----
-const BAI = { tienlen: 1, demla: 26, phom: 1 }, goiL = (ten, ...a) => JSON.parse(JSON.stringify(hopLuat(ten)(...a)) ?? 'null');
+const BAI = { tienlen: 1, samloc: 1, demla: 26, phom: 1 }, goiL = (ten, ...a) => JSON.parse(JSON.stringify(hopLuat(ten)(...a)) ?? 'null');
 const giuBai = (app, a, tro) => JSON.parse(app.q('SELECT g FROM choi_do WHERE pid = ? AND tro = ?').get(a.id, tro).g);
 // Mot nuoc hop le bat ky cua nguoi choi, chi dua vao phan duoc thay
 function nuocBai(tro, v, i) {
@@ -738,23 +744,24 @@ function nuocBai(tro, v, i) {
     if (v.phase === 'take') return tiep(v, i % 2 && goiL('pmEatable', v) ? 'an' : 'boc');
     const l = goiL('pmDiscards', v.hands[0], v.eaten[0]); return tiep(v, 'danh', { la: hopLuat('pmKey')(v.hands[0][l[i % l.length]]) });
   }
+  if (tro === 'samloc') { if (v.hoi) return tiep(v, i % 5 ? 'khong' : 'bao'); const l = goiL('TL_SAMLOC.nuoc', v); return l.length && (i % 3 || !v.table) ? tiep(v, 'danh', { la: l[i % l.length] }) : tiep(v, 'bo'); }
   const l = goiL('tlLegal', v.hands[0], v.table, v.must); return l.length && (i % 3 || !v.table) ? tiep(v, 'danh', { la: l[i % l.length] }) : tiep(v, 'bo');
 }
-const KHOA = new Set('bet gia hands turn must table by prev passed say win white first phase stock eaten discards melds sent order turns last winner u done van buoc may tile'.split(' '));
+const KHOA = new Set('bet gia hands turn must table by prev passed say win white first phase stock eaten discards melds sent order turns last winner u done van buoc may tile he dau hoi sam ra bq chan back'.split(' '));
 // Khong ban nao gui ve duoc chua bai cua may, noc hay kich ban khi van chua xong
 function kin(tro, v) {
   for (const k of Object.keys(v)) assert.ok(KHOA.has(k), `${tro} lo ${k}`);
   if (v.stock) assert.ok(v.stock.every(c => c === null));
-  if (!v.done) { assert.ok(v.hands.slice(1).flat().every(c => c === null), tro); assert.ok(!('win' in v) && !('winner' in v)); }
+  if (!v.done) { assert.ok(v.hands.slice(1).flat().every(c => c === null), tro); assert.ok(!('win' in v) && !('winner' in v) && !('back' in v)); }
 }
-const dungTra = (tro, v) => tro === 'tienlen' ? (v.win === 0 ? 380 : 0) : tro === 'demla' ? hopLuat('dlTra')(v) : v.winner === 0 ? 380 : 0;
+const dungTra = (tro, v) => tro === 'tienlen' ? (v.win === 0 ? 380 : 0) : tro === 'demla' ? hopLuat('dlTra')(v) : tro === 'samloc' ? (v.win === 0 ? v.sam === 0 ? 230 : 210 : v.sam === 0 ? 0 : 10 * (10 - v.hands[0].length)) : v.winner === 0 ? 380 : 0;
 
 test('bai doi khang: bai may khong lo, chip khop so sach, luu lai vi khong bi nghi, ai nhat van truoc di dau', async t => {
   const { app, goi, nguoi } = await mo(t), a = await nguoi('bai_1', 1000000); let van = 0;
   for (const tro of Object.keys(BAI)) { let nhat = null; for (let k = 0; k < 15; k++) {
     let r = await choiBuoc(a, tro, { viec: 'mo', muc: 100 }), i = k; assert.equal(r.st, 200, JSON.stringify(r)); assert.equal(r.dat, 100 * BAI[tro]);
     const dau = r.kq.di.length > 1 ? r.kq.di[0][1] : r.v; assert.deepEqual(r.kq.di[0][0], { deal: 1 });
-    if (nhat !== null && !r.v.done) assert.equal(tro === 'phom' ? dau.first : dau.turn, nhat);
+    if (nhat !== null && !r.v.done && tro !== 'samloc') assert.equal(tro === 'phom' ? dau.first : dau.turn, nhat);
     for (;;) {
       kin(tro, r.v); r.kq.di.forEach(([, v], j) => { if (j < r.kq.di.length - 1) { kin(tro, v); assert.ok(!v.done && v.turn !== 0); } else assert.equal(v, undefined); });
       await luu5(goi, a);
@@ -808,7 +815,7 @@ test('bai doi khang: van sap san cua DEV chay o may chu, khong lo kich ban', asy
 
 test('bai doi khang o trinh duyet: dien lai tung nuoc roi khop ban cua may chu; chip khong lo ket qua truoc', async t => {
   const { app, goi, nguoi } = await mo(t), a = await nguoi('bai_4', 1000000), mang = {}, { L } = await trinhDuyet(goi, a, mang, s => s.replaceAll("!$('dlg').classList.contains('g-' + tro)", 'false'));
-  const cho = async dk => { for (let i = 0; i < 600; i++) { if (L(dk)) return; await new Promise(r => setTimeout(r, 5)); } assert.fail('cho qua lau: ' + dk); };
+  const cho = async dk => { for (let i = 0; i < 3000; i++) { if (L(dk)) return; await new Promise(r => setTimeout(r, 5)); } assert.fail('cho qua lau: ' + dk); };
   L(`globalThis.loiDien = []; globalThis.soDien = 0; const veTl = tlRender, vePm = pmDraw;
     const soat = (g, phat) => { if (phat) soDien++; if (phat && (g.done || g.turn === 0)) loiDien.push('ban dien sai'); if (phat && phat.chip !== w.chip - globalThis.traVe()) loiDien.push('lo chip'); };
     globalThis.traVe = () => { const g = w.live[khoaNay]; return !g.done ? 0 : khoaNay === 'phom' ? g.winner === 0 ? pmPrize(g.bet) : 0 : tlKieu.tra(g); };
@@ -822,11 +829,11 @@ test('bai doi khang o trinh duyet: dien lai tung nuoc roi khop ban cua may chu; 
       const c = nuocBai(tro, v, i + k);
       // Giua van dong tro va mo lai, hay mat cau tra loi: van dung ban cua may chu
       if (i === 1) L(`tlStop(); PLAY.${tro}()`); if (i === 2) { let n = 0; mang.hong = p => p.endsWith('/choi') && n++ < 1 ? 've' : null; }
-      L(c.viec === 'danh' ? tro === 'phom' ? `pmSel = ${c.la}; pmOut()` : `tlAct(0, ${JSON.stringify(c.la)})` : c.viec === 'bo' ? 'tlAct(0, null)' : `pmMyTake(${c.viec === 'an'})`);
+      L(c.viec === 'danh' ? tro === 'phom' ? `pmSel = ${c.la}; pmOut()` : `tlAct(0, ${JSON.stringify(c.la)})` : c.viec === 'bo' ? 'tlAct(0, null)' : tro === 'samloc' ? `smHoi(${c.viec === 'bao'})` : `pmMyTake(${c.viec === 'an'})`);
     }
     L(`w.live.${tro} = undefined; delete w.live.${tro}`);
   }
-  assert.equal(L('loiDien.join()'), ''); assert.ok(L('soDien') > 40, 'co dien tung nuoc'); await cho('true'); assert.equal(a.w().played, 12); khongNghi(app);
+  assert.equal(L('loiDien.join()'), ''); assert.ok(L('soDien') > 40, 'co dien tung nuoc'); await cho('true'); assert.equal(a.w().played, 4 * Object.keys(BAI).length); khongNghi(app);
   assert.equal(a.w().chip, 1000000 + app.q('SELECT SUM(tra - dat) s FROM choi_van').get().s);
 });
 
@@ -847,7 +854,7 @@ test('lo to: may chu kiem to, rut bi, tra dung luat; to sai khong mat chip; gui 
 });
 
 // ---- Muc cuoc cua sanh do quan tri dat: may chu ap ca khi goi thang /api/choi ----
-const MUC_THU = { tienlen: [50, 200], demla: [50, 200], phom: [50, 200], xidach: [50, 200], caothap: [50, 200], pokerdoi: [50, 200], baicao: [50, 200], poker: [50, 200], baccarat: [50, 200] };
+const MUC_THU = { tienlen: [50, 200], samloc: [50, 200], demla: [50, 200], phom: [50, 200], xidach: [50, 200], caothap: [50, 200], pokerdoi: [50, 200], baicao: [50, 200], lieng: [50, 200], maubinh: [50, 200], poker: [50, 200], baccarat: [50, 200] };
 const cuocThu = (tro, muc) => tro === 'baccarat' ? { cua: { p: muc } } : Object.hasOwn(NHIEU, tro) ? { viec: 'mo', muc } : { muc };
 const docNghi = app => app.q('SELECT pid, ma, n, nd FROM nghi_van').all();
 
@@ -906,7 +913,7 @@ test('muc sanh: Baccarat 300 o sanh 200/500 khong ghep duoc tu chip nao nen bi t
 
 test('muc sanh o trinh duyet: man ve tu truoc khi doi muc thi bao va ve lai voi muc moi, khong gui nen khong bi nghi oan; van do choi not', async t => {
   const { app, goi, nguoi } = await mo(t), DAU = { chinh: [50, 100] }, SAU = { chinh: [200, 500] }, cho = () => new Promise(r => setTimeout(r, 200));
-  const NUT = { baicao: "$('deal').onclick()", poker: "$('deal').onclick()", tienlen: 'tlDeal()', demla: 'tlDeal()', phom: 'pmMo()' }, NHIEU_NUT = { xidach: '#deal', caothap: '#start', pokerdoi: '#pdChia' };
+  const NUT = { baicao: "$('deal').onclick()", poker: "$('deal').onclick()", tienlen: 'tlDeal()', samloc: 'tlDeal()', demla: 'tlDeal()', phom: 'pmMo()' }, NHIEU_NUT = { xidach: '#deal', caothap: '#start', pokerdoi: '#pdChia', lieng: '#deal', maubinh: '#deal' };
   assert.deepEqual([...Object.keys(NUT), ...Object.keys(NHIEU_NUT), 'baccarat'].sort(), Object.keys(MUC_THU).sort(), 'tro moi co sanh thi them vao day');
   for (const tro of [...Object.keys(NUT), ...Object.keys(NHIEU_NUT)]) {
     const a = await nguoi('ve_' + tro, 1e6), { L, viec } = await trinhDuyet(goi, a, {}, s => s.replaceAll("!$('dlg').classList.contains('g-' + tro)", 'false'));
@@ -970,4 +977,195 @@ test('lo to: quan tri doi muc tra thi chip le lam tron dung trung binh, bang tra
   const n = 20000; let s = 0; for (let i = 0; i < n; i++) { const x = LUAT.loto.tra({ muc: 10, to }, { bi }, 90); assert.ok(x === 9 || x === 10); s += x; }
   hopLuat('TILE.ap({ loto: 90 })'); const he = hopLuat('LO_BAC[5][1]'); hopLuat('TILE.ap({})');
   assert.ok(Math.abs(s / n - 10 * he) < .02, `${s / n} ${he}`); assert.equal(LUAT.loto.tra({ muc: 10, to }, { bi }), 10);
+});
+
+test('lieng: may chu chia va giu chip; bai may kin toi khi xong; muc la, gui lai, thieu chip khong tru', async t => {
+  const { app, nguoi } = await mo(t), a = await nguoi('lan_90', 100000);
+  let chip = 100000;
+  for (const nuoc of ['up', 'theo', 'to', 'theo', 'to']) {
+    const m = await choiBuoc(a, 'lieng', { viec: 'mo', muc: 100 });
+    assert.equal(m.v.done, undefined); assert.deepEqual(m.v.tay, [[null, null, null], [null, null, null], [null, null, null]]);
+    assert.equal(a.w().chip, chip - 100);
+    if (nuoc !== 'up') { // muc khac muc luc chia: tu choi, khong tru
+      assert.equal((await a.dat({ tro: 'lieng', cuoc: tiep(m.v, nuoc, { muc: 10 }) })).status, 400); assert.equal(a.w().chip, chip - 100);
+    }
+    const cuoc = tiep(m.v, nuoc, { muc: 100 }), ma = crypto.randomUUID(), r = await a.dat({ tro: 'lieng', ma, cuoc });
+    assert.equal(r.status, 200, JSON.stringify(r.json)); const g = r.json.kq.live, them = { up: 0, theo: 1, to: 3 }[nuoc];
+    assert.ok(g.done); assert.equal(g.bet, 100 * (1 + them)); assert.equal(g.tay.flat().filter(Boolean).length, 9);
+    const vao = g.theo.filter(Boolean).length;
+    assert.equal(g.back, g.win === 0 ? Math.floor((g.bet * (1 + vao) + 100 * (3 - vao)) * 19 / 20) : 0);
+    chip += g.back - g.bet; assert.equal(a.w().chip, chip); a.ver = r.json.ver;
+    assert.equal((await a.dat({ tro: 'lieng', ma, cuoc })).json.lap, true); assert.equal(a.w().chip, chip);
+  }
+  assert.equal(a.w().played, 5); assert.equal(app.q('SELECT SUM(tra - dat) s FROM choi_van').get().s, chip - 100000);
+  const b = await nguoi('lan_91', 250), m = await choiBuoc(b, 'lieng', { viec: 'mo', muc: 100 });
+  assert.equal((await b.dat({ tro: 'lieng', cuoc: tiep(m.v, 'to', { muc: 100 }) })).json.thieu, true); assert.equal(b.w().chip, 150);
+  assert.equal((await b.dat({ tro: 'lieng', cuoc: tiep(m.v, 'up') })).status, 200); assert.equal(b.w().chip, 150);
+});
+
+test('lieng: muc qua 2.500.000, con duoi 2 lan muc, gioi han nguoi choi duoi 2 lan muc thi khong chia, khong tru chip', async t => {
+  const { app, nguoi } = await mo(t), mo1 = async (p, muc) => { const r = await p.dat({ tro: 'lieng', cuoc: { viec: 'mo', muc } }); if (r.json.ver) p.ver = r.json.ver; return r; };
+  const a = await nguoi('lan_93', 1e8); for (const muc of [2500001, 1e7]) { const r = await mo1(a, muc); assert.equal(r.status, 400); assert.match(r.json.error, /mức cao nhất là 2\.500\.000/); } assert.equal(a.w().chip, 1e8); assert.equal((await mo1(a, 2500000)).status, 200);
+  const b = await nguoi('lan_94', 199); let r = await mo1(b, 100); assert.equal(r.status, 400); assert.match(r.json.error, /ít nhất 2 lần mức.*200 chip/); assert.ok(!r.json.thieu, 'trình duyệt phải hiện câu này, không đổi thành câu thiếu chip'); assert.equal(b.w().chip, 199);
+  const it = await nguoi('lan_95', 99); assert.equal((await mo1(it, 100)).json.thieu, true);
+  // Gioi han tu dat: moi van, moi ngay. So da cuoc trong ngay chi ghi phan that su dat
+  const gh = (p, muc) => app.q('INSERT OR REPLACE INTO gh VALUES(?, ?, ?, 0)').run(p.id, JSON.stringify(muc), '{}'), ngay = p => app.q('SELECT TOTAL(dat) n FROM gh_ngay WHERE pid = ?').get(p.id).n;
+  for (const [i, k] of ['moiVan', 'moiNgay'].entries()) {
+    const p = await nguoi('lan_97' + i, 1000); gh(p, { [k]: 199 }); r = await mo1(p, 100); assert.equal(r.status, 403, JSON.stringify(r.json)); assert.match(r.json.error, /Vượt giới hạn.*2 lần mức/); assert.equal(p.w().chip, 1000); assert.equal(ngay(p), 0);
+    if (k === 'moiNgay') { // cau bao ghi dung so da cuoc truoc van nay, khong gop ca muc dang xin
+      const p2 = await nguoi('lan_98', 1000); assert.equal((await p2.dat({ tro: 'taixiu', cuoc: { cua: 'tai', muc: 100 } })).status, 200); p2.ver = app.q('SELECT ver FROM players WHERE id = ?').get(p2.id).ver;
+      gh(p2, { moiNgay: 250 }); r = await mo1(p2, 100); assert.equal(r.status, 403); assert.match(r.json.error, /hôm nay đã cược 100\. Trò này cần 2 lần mức/); assert.equal(ngay(p2), 100);
+      gh(p2, { moiNgay: 150 }); r = await mo1(p2, 100); assert.match(r.json.error, /hôm nay đã cược 100\.$/);
+    }
+    gh(p, { [k]: 200 }); r = await mo1(p, 100); assert.equal(r.status, 200, JSON.stringify(r.json)); assert.equal(ngay(p), 100);
+    r = await p.dat({ tro: 'lieng', cuoc: tiep(r.json.kq.live, 'theo', { muc: 100 }) }); assert.equal(r.status, 200, JSON.stringify(r.json)); assert.equal(ngay(p), 200);
+  }
+});
+
+// ---- Dua Thu: nhieu cua; may chu rut thu hang va giu chip ----
+test('dua thu: may chu rut thu hang, tra dung cua ve nhat; cuoc sai khong mat chip; gui lai cung ma khong tru hai lan', async t => {
+  const { app, nguoi } = await mo(t), a = await nguoi('lan_82', 100000), cua = { bao: 100, bo: 50 };
+  for (const cuoc of [{ muc: 100 }, { cua: {} }, { cua: { meo: 100 } }, { cua: { bao: 9 } }, { cua: { bao: -100 } }, { cua: { bao: 10.5 } }]) assert.equal((await a.dat({ tro: 'duathu', cuoc })).status, 400, JSON.stringify(cuoc));
+  for (let i = 0; i < 20; i++) {
+    const ma = crypto.randomUUID(), r = await a.dat({ tro: 'duathu', ma, cuoc: { cua } });
+    assert.equal(r.status, 200, JSON.stringify(r.json)); a.ver = r.json.ver;
+    assert.equal(new Set(r.json.kq.thu).size, 6);
+    assert.equal(r.json.dat, 150);
+    assert.equal(r.json.tra, r.json.kq.thu[0] === 'bao' ? 320 : r.json.kq.thu[0] === 'bo' ? 960 : 0);
+    const lai = await a.dat({ tro: 'duathu', ma, cuoc: { cua: { ho: 500 } } }); assert.equal(lai.json.tra, r.json.tra); assert.equal(lai.json.dat, 150);
+  }
+  assert.equal(a.w().chip, 100000 + app.q('SELECT SUM(tra - dat) s FROM choi_van').get().s);
+  assert.equal(app.q('SELECT COUNT(*) n FROM choi_van').get().n, 20);
+  assert.equal(app.q('SELECT COUNT(*) n FROM nghi_van').get().n, 0);
+  const ngheo = await nguoi('lan_83', 100);
+  assert.equal((await ngheo.dat({ tro: 'duathu', cuoc: { cua } })).json.thieu, true); assert.equal(ngheo.w().chip, 100);
+});
+test('dua thu: dem het lan rut dau o luat may chu, moi cua tra dung muc va duoi 100% o moi muc quan tri', () => {
+  const L = LUAT.duathu, p = { bao: 30, ngua: 24, soi: 18, huou: 14, ho: 9, bo: 5 }, goc = { bao: 96, ngua: 96, soi: 95.4, huou: 95.2, ho: 95.4, bo: 96 }, muc = 10000;
+  for (const tile of [undefined, 85, 90.5, 99]) for (const k in p) {
+    let tra = 0, thang = 0;
+    for (let v = 0; v < 100; v++) { let dau = true; const x = L.tra({ cua: { [k]: muc } }, L.rut(n => { if (!dau) return 0; dau = false; assert.equal(n, 100); return v; }), tile); tra += x; thang += x > 0; }
+    assert.equal(thang, p[k]); const rtp = tra / muc;
+    if (tile === undefined) assert.ok(Math.abs(rtp - goc[k]) < 1e-9, `${k} ${rtp}`); else assert.ok(rtp <= tile + 1e-9 && rtp > tile - .31, `${k} ${tile} ${rtp}`);
+  }
+});
+test('dua thu: gui song song cung ma chi mot van; khac ma cung phien ban chi mot van duoc nhan; no hu tach rieng, chip khop', async t => {
+  const { app, nguoi } = await mo(t), a = await nguoi('lan_84', 100000), cuoc = { cua: { bao: 100, bo: 50 } }, ma = crypto.randomUUID();
+  const r = await Promise.all(Array.from({ length: 10 }, () => a.dat({ tro: 'duathu', ma, cuoc })));
+  assert.ok(r.every(x => x.status === 200)); assert.equal(new Set(r.map(x => JSON.stringify([x.json.kq, x.json.dat, x.json.tra, x.json.chip]))).size, 1);
+  assert.equal(r.filter(x => !x.json.lap).length, 1); a.ver = r[0].json.ver;
+  const s = await Promise.all(Array.from({ length: 10 }, () => a.dat({ tro: 'duathu', cuoc })));
+  assert.equal(s.filter(x => x.status === 200).length, 1); assert.ok(s.every(x => x.status === 200 || x.status === 409)); a.ver = s.find(x => x.status === 200).json.ver;
+  assert.equal(app.q('SELECT COUNT(*) n FROM choi_van').get().n, 2);
+  const cfg = JSON.parse(app.q('SELECT json FROM config').get().json); let hu = 0;
+  app.q('UPDATE config SET json = ?').run(JSON.stringify({ ...cfg, tile: { duathu: 85, 'hu:duathu': { bat: true, n: 10, x: 1 } } }));
+  for (let i = 0; i < 80; i++) { const x = (await a.dat({ tro: 'duathu', cuoc: { cua: { bao: 100 } } })).json; a.ver = x.ver; assert.equal(x.tra, x.kq.thu[0] === 'bao' ? 283 : 0); if (x.hu) { hu++; assert.equal(x.hu, 100); } }
+  assert.ok(hu > 0 && hu < 40, String(hu));
+  assert.equal(a.w().chip, 100000 + app.q('SELECT SUM(tra - dat) s FROM choi_van').get().s);
+});
+
+// ===== Vi sat 2^53: tu choi 400, khong mat chip, khong ket van, khong lo truoc ket qua =====
+const MAX = Number.MAX_SAFE_INTEGER, datVi = (app, a, chip) => app.q("UPDATE players SET w = json_set(w, '$.chip', ?) WHERE id = ?").run(chip, a.id), sauDo = () => new Promise(r => setTimeout(r, 20));
+const biChan = (r, m) => { assert.equal(r.st, 400, `${m}: ${JSON.stringify(r)}`); assert.equal(r.error, 'Ví đã quá lớn.', m); };
+test('vi sat tran, tro mot buoc: van thang bi tu choi thi bo hat, dat lai (ke ca dat lon hon) khong biet truoc ket qua', async t => {
+  const { app, nguoi } = await mo(t), a = await nguoi('tran_1'), hat = () => app.q("SELECT hat FROM cb_cam WHERE pid = ? AND tro = 'taixiu'").get(a.id)?.hat; let chan = 0;
+  for (let i = 0; i < 40 && chan < 3; i++) {
+    datVi(app, a, MAX - 2); const ck = hat(), n = app.q('SELECT COUNT(*) n FROM choi_van').get().n, r = await choiBuoc(a, 'taixiu', { cua: 'tai', muc: 100 });
+    if (r.st === 200) continue;
+    biChan(r, 'tai xiu'); chan++; await sauDo(); assert.equal(a.w().chip, MAX - 2); assert.equal(app.q('SELECT COUNT(*) n FROM choi_van').get().n, n); assert.notEqual(hat() ?? 'moi', ck ?? 'cu', 'hat da lo ket qua thi bo');
+  }
+  assert.equal(chan, 3); datVi(app, a, 1000); assert.equal((await choiBuoc(a, 'taixiu', { cua: 'tai', muc: 100 })).st, 200);
+});
+test('vi sat tran, van nhieu buoc: buoc thang bi tu choi thi van giu nguyen, ket qua chot san, bot chip roi bam nut nao cung nhan du', async t => {
+  const { app, nguoi } = await mo(t), a = await nguoi('tran_2', 1e6);
+  // Cao Thap: Lay bi chan; sau do bam Cao van nhan so da lay, khong phai lieu them
+  let r; do { r = await choiBuoc(a, 'caothap', { viec: 'mo', muc: 100 }); r = await choiBuoc(a, 'caothap', tiep(r.v, r.v.c[0] < 8 ? 'cao' : 'thap')); } while (r.v.done || r.st !== 200);
+  const v = r.v, live = JSON.stringify(a.w().live), an = Math.floor(v.pot); datVi(app, a, MAX - 5);
+  for (let i = 0; i < 3; i++) { biChan(await choiBuoc(a, 'caothap', tiep(v, 'lay')), 'lay'); await sauDo(); assert.equal(a.w().chip, MAX - 5); assert.equal(JSON.stringify(a.w().live), live); }
+  const lai = await choiBuoc(a, 'caothap', { viec: 'mo', muc: 100 }); assert.equal(lai.kq.lai, 1); assert.equal(lai.v.van, v.van); assert.equal(lai.v.done, undefined, 'tai lai trang van thay van dang do');
+  datVi(app, a, 5000); r = await choiBuoc(a, 'caothap', tiep(v, 'cao')); assert.equal(r.st, 200); assert.equal(r.v.done, true); assert.equal(r.tra, an); assert.equal(a.w().chip, 5000 + an);
+  assert.equal(app.q("SELECT COUNT(*) n FROM choi_do WHERE pid = ? AND tro = 'caothap'").get(a.id).n, 0);
+  // Dieu: thu day bi chan roi day dut: van nhan dung he so luc thu
+  do r = await choiBuoc(a, 'dieu', { viec: 'mo', muc: 1000, auto: 0 }); while (r.v.done);
+  app.q("UPDATE choi_do SET g = json_set(g, '$.c', 100000, '$.t0', json_extract(g, '$.t0') - 5000) WHERE pid = ?").run(a.id); datVi(app, a, MAX - 5);
+  biChan(await choiBuoc(a, 'dieu', tiep(r.v, 'lay')), 'dieu'); await sauDo(); app.q("UPDATE choi_do SET g = json_set(g, '$.c', 101) WHERE pid = ?").run(a.id);
+  datVi(app, a, 0); r = await choiBuoc(a, 'dieu', tiep(r.v, 'xem')); assert.equal(r.st, 200); assert.ok(r.tra >= 1400, JSON.stringify(r)); assert.equal(a.w().chip, r.tra);
+  // Hai Nhip: biet Xem se thang roi cung khong them cuoc lon duoc
+  let co = false;
+  for (let i = 0; i < 60 && !co; i++) {
+    datVi(app, a, 1e6); const m = await choiBuoc(a, 'hainhip', { viec: 'mo', muc: 100, cua: 'tai' }); datVi(app, a, MAX - 5); r = await choiBuoc(a, 'hainhip', tiep(m.v, 'xem')); if (r.st === 200) continue;
+    biChan(r, 'hai nhip'); co = true; await sauDo(); datVi(app, a, 1e6); r = await choiBuoc(a, 'hainhip', tiep(m.v, 'them', { cua: 'tai', muc: 1e6 })); assert.equal(r.dat, 0); assert.equal(r.kq.tong, 100); assert.ok(r.tra > 0); assert.equal(a.w().chip, 1e6 + r.tra);
+  }
+  assert.ok(co);
+  // Them cuoc ma bi chan: cuoc them chi tru mot lan, luc chot
+  co = false;
+  for (let i = 0; i < 60 && !co; i++) {
+    datVi(app, a, 1e6); const m = await choiBuoc(a, 'hainhip', { viec: 'mo', muc: 100, cua: 'tai' }), them = tiep(m.v, 'them', { cua: 'tai', muc: 500 }); datVi(app, a, MAX - 5); r = await choiBuoc(a, 'hainhip', them); if (r.st === 200) continue;
+    biChan(r, 'them'); co = true; await sauDo(); assert.equal(a.w().chip, MAX - 5); datVi(app, a, 0); r = await choiBuoc(a, 'hainhip', them); assert.equal(r.dat, 500, JSON.stringify(r)); assert.equal(r.kq.tong, 600); assert.equal(a.w().chip, r.tra - 500);
+  }
+  assert.ok(co);
+});
+test('vi sat tran, ban ca: loat co the vuot tran bi tu choi truoc khi rut; no hu bi chan thi giu me, keo lai la nhan', async t => {
+  const { app, nguoi } = await mo(t), a = await nguoi('tran_3', MAX - 5), hat = () => JSON.stringify(app.q('SELECT g FROM choi_do WHERE pid = ?').get(a.id));
+  biChan(await banCa(app, a, 'luoi', 'ban', { dan: [[100, 'com', 0]] }), 'ban'); assert.equal(a.w().chip, MAX - 5);
+  datCau(app, { tile: { luoi: 85, 'hu:luoi': { n: 10, x: 1, bat: true } } }); let co = false;
+  for (let i = 0; i < 200 && !co; i++) {
+    datVi(app, a, 1e6); assert.equal((await banCa(app, a, 'luoi', 'ban', { dan: [[100, 'com', 0]] })).st, 200); datVi(app, a, MAX - 5); let r = await banCa(app, a, 'luoi', 'keo'); if (r.st === 200) continue;
+    biChan(r, 'keo'); co = true; await sauDo(); datVi(app, a, 1e6); biChan(await banCa(app, a, 'luoi', 'ban', { dan: [[100, 'com', 0]] }), 'con hu cho nhan thi keo luoi truoc'); assert.ok(hat());
+    r = await banCa(app, a, 'luoi', 'keo'); assert.equal(r.st, 200); assert.equal(r.hu, 100); assert.equal(a.w().chip, 1e6 + 100); assert.equal((await banCa(app, a, 'luoi', 'ban', { dan: [[100, 'com', 0]] })).st, 200);
+  }
+  assert.ok(co);
+});
+// Ba goi ghi cung luc tren ba ket noi: may chu xu ly lien nhau trong mot luot, khong kip lam viec hen lai sau
+test('vi sat tran, gui song song: goi toi ngay sau goi bi chan khong gap lai hat hay van da lo ket qua', async t => {
+  const { app, goi, nguoi } = await mo(t), a = await nguoi('tran_4'), port = app.server.address().port;
+  const day = await Promise.all([1, 2, 3].map(() => new Promise(ok => { const s = require('node:net').connect(port, '127.0.0.1', () => ok(s)); s.setNoDelay(true); }))); t.after(() => day.forEach(s => s.destroy()));
+  const doc = s => new Promise(ok => { let d = ''; const f = x => { d += x; if (!d.endsWith('0\r\n\r\n')) return; s.off('data', f); const i = d.indexOf('\r\n\r\n'); ok({ st: +d.slice(9, 12), ...JSON.parse(d.slice(i + 4).replace(/(^|\r\n)[0-9a-f]+\r\n/gi, '')) }); }; s.on('data', f); });
+  const cung = async l => { const ra = l.map((_, i) => doc(day[i])); l.forEach(([p, b], i) => { const s = JSON.stringify({ uid: a.id, ma: crypto.randomUUID(), ...b }); day[i].write(`POST /api/${p} HTTP/1.1\r\nHost: 127.0.0.1:${port}\r\nOrigin: http://127.0.0.1:${port}\r\nCookie: ${a.ck}\r\nContent-Type: application/json\r\nContent-Length: ${Buffer.byteLength(s)}\r\n\r\n${s}`); }); return Promise.all(ra); };
+  const ver = () => app.q('SELECT ver FROM players WHERE id = ?').get(a.id).ver; let van = 0, hat = 0;
+  for (let i = 0; i < 50; i++) {
+    datVi(app, a, 1e6); a.ver = ver(); const m = await choiBuoc(a, 'hainhip', { viec: 'mo', cua: 'tai', muc: 10 }); datVi(app, a, MAX - 5); const v = ver();
+    const [x, n, c] = await cung([['choi', { ver: v, tro: 'hainhip', cuoc: tiep(m.v, 'xem') }], ['live/nap', { ver: v, so: 1e7 }], ['choi', { ver: v + 1, tro: 'hainhip', cuoc: tiep(m.v, 'them', { cua: 'tai', muc: 1e6 }) }]]);
+    if (x.st === 400 && n.st === 200 && c.st === 200) { van++; assert.equal(c.dat, 0, 'khong them cuoc duoc vao van da biet thang'); assert.equal(c.kq.tong, 10); }
+    app.q('DELETE FROM choi_do WHERE pid = ?').run(a.id); app.q("UPDATE players SET w = json_set(w, '$.live', json('{}')) WHERE id = ?").run(a.id);
+    const ck = (await goi('GET', 'congbang/camket?tro=taixiu', null, a.ck)).json.camKet; datVi(app, a, MAX - 5); const v2 = ver();
+    const [y, n2, d] = await cung([['choi', { ver: v2, tro: 'taixiu', cuoc: { cua: 'tai', muc: 10 } }], ['live/nap', { ver: v2, so: 1e7 }], ['choi', { ver: v2 + 1, tro: 'taixiu', cuoc: { cua: 'tai', muc: 1e6 } }]]);
+    if (y.st === 400 && n2.st === 200 && d.st === 200) { hat++; assert.notEqual(d.cb.camKet, ck, 'hat da lo phai bo truoc khi nhan goi ke'); }
+  }
+  assert.ok(van > 5 && hat > 5, `chi ${van} va ${hat} lan trung canh can thu`);
+});
+test('vi sat tran: cuoc them cua van treo van ghi vao so cuoc ngay du luc tra da co gioi han, tu khoa', async t => {
+  const { app, goi, nguoi } = await mo(t), a = await nguoi('tran_5'), so = b => app.q(`SELECT ${b === 'gh_ngay' ? 'dat' : 'tra'} n FROM ${b} WHERE pid = ?`).get(a.id)?.n ?? 0;
+  for (const siet of [['gioihan', { muc: { moiVan: 100 } }], ['gioihan/khoa', { ngay: 1, dongY: true }]]) for (;;) {
+    app.q('DELETE FROM gh').run(); datVi(app, a, 1e6); const m = await choiBuoc(a, 'hainhip', { viec: 'mo', cua: 'tai', muc: 100 }), them = tiep(m.v, 'them', { cua: 'tai', muc: 500 }); datVi(app, a, MAX - 5); if ((await choiBuoc(a, 'hainhip', them)).st === 200) continue;
+    datVi(app, a, 1e6); const dat = so('gh_ngay'), tra = so('gh_tra'); assert.equal((await goi('POST', siet[0], { uid: a.id, ...siet[1] }, a.ck)).status, 200);
+    const r = await choiBuoc(a, 'hainhip', them); assert.equal(r.st, 200); assert.equal(r.dat, 500); assert.equal(so('gh_ngay') - dat, 500, siet[0]); assert.equal(so('gh_tra') - tra, r.tra); break;
+  }
+});
+test('vi sat tran: la quan tri xep da dung cho van treo thi khong con lai cho van sau', async t => {
+  const { app, goi, nguoi } = await mo(t), a = await nguoi('tran_6', 1e6), MK = 'mat-khau-quan-tri-1', ban = 'ban-thu-0001'; await require('../server.js').setAdmin(app, 'sep', MK);
+  const { ck } = await goi('POST', 'admin/login', { name: 'sep', pass: MK }), con = async () => (await goi('GET', 'admin/ban/xem?ban=' + ban, null, ck)).json.rut;
+  let m; do m = await choiBuoc(a, 'xidach', { viec: 'mo', muc: 100 }); while (m.v.done);
+  assert.equal((await goi('POST', 'dev/ban/nhip', { ban, tro: 'xidach', tt: {}, may: true }, a.ck)).status, 200); assert.equal((await goi('POST', 'admin/ban/vao', { ban }, ck)).status, 200);
+  app.q("UPDATE choi_do SET g = json_set(g, '$.me', json('[[2,0],[3,0],[4,0],[2,1]]'), '$.d', json('[[13,1],[12,1],[11,1],[10,1],[9,1],[3,2]]')) WHERE pid = ?").run(a.id); // rut 3: ngu linh
+  assert.equal((await goi('POST', 'admin/ban/rut', { ban, la: [[3, 2]] }, ck)).status, 200);
+  datVi(app, a, 0); assert.equal((await choiBuoc(a, 'xidach', tiep(m.v, 'la'))).st, 400); assert.equal((await con()).length, 1, 'lenh sai thi la con nguyen');
+  datVi(app, a, MAX - 5); biChan(await choiBuoc(a, 'xidach', tiep(m.v, 'rut')), 'ngu linh'); assert.deepEqual(await con(), [], 'la da nam trong van treo');
+  datVi(app, a, 1000); const r = await choiBuoc(a, 'xidach', tiep(m.v, 'dung')); assert.equal(r.st, 200); assert.equal(r.kb, 'epbai'); assert.ok(r.tra > 100); assert.deepEqual(await con(), []);
+});
+
+test('baccarat cua phu: may chu nhan dat, tra theo la bai, muc quan tri dat van ap, gui lap khong tra hai lan, cuoc gia bi tu choi', async t => {
+  const { app, nguoi } = await mo(t), a = await nguoi('phu_1', 100000), g = load('g/ban.js');
+  const cua = { pp: 10, bp: 20, pf: 30, ep: 40, tai: 50, xiu: 60, t: 10 }, ma = crypto.randomUUID();
+  const l = await Promise.all([1, 2, 3].map(() => a.dat({ ma, tro: 'baccarat', cuoc: { cua } })));
+  assert.ok(l.every(r => r.status === 200), JSON.stringify(l[0].json)); assert.equal(l.filter(r => !r.json.lap).length, 1);
+  const r = l.find(x => !x.json.lap).json;
+  assert.equal(r.dat, 220); assert.equal(r.tra, g.run(`bnBacBack(${JSON.stringify(cua)}, ${JSON.stringify(r.kq)})`));
+  assert.equal(a.w().chip, 100000 - 220 + r.tra); a.ver = r.ver;
+  for (const sai of [{ pair: 10 }, { pp: 9 }, { tai: 10.5 }, { pf: -10 }, { ep: '10' }, { pf2: 10 }]) assert.equal((await a.dat({ tro: 'baccarat', cuoc: { cua: sai } })).status, 400, JSON.stringify(sai));
+  assert.equal(a.w().chip, 100000 - 220 + r.tra);
+  const kq = { win: 'p', p: [[9, 0], [9, 0]], b: [[2, 0], [3, 0]] };
+  assert.equal(LUAT.baccarat.tra({ cua: { pf: 100 } }, kq), 2600);
+  const moi = LUAT.baccarat.tra({ cua: { pf: 100 } }, kq, 90); assert.ok(moi > 2600 && moi < 2700, `${moi}`); // muc quan tri 90% / 3,345% = x26,91
+  assert.equal(LUAT.baccarat.tra({ cua: { pf: 100 } }, kq), 2600);
 });

@@ -29,15 +29,19 @@ Viết ngày 24/12/2026 cho chủ dự án. Đây là bản kế hoạch, **khô
 ### 1.1. Đang có gì
 | Phần | Tình trạng ngày 24/12/2026 |
 |---|---|
-| Trò chơi | 39 trò, sảnh, tài khoản, trang quản trị, báo cáo |
-| Máy chủ giữ chip | Nhánh chính: Casino Live, và Tài Xỉu trên DEV. Nhánh `claude/may-chu-giu-chip` ghi đã chuyển mọi trò trên DEV (3 trò Tiến Lên, Đếm Lá, Phỏm mới nhất), **chưa gộp** và **chưa khóa** đường ghi chip |
-| Người chơi tự sửa chip | **Còn sửa được** qua `PUT /api/save` (`docs/chong-an-gian.md`) |
+| Trò chơi | 45 trò, sảnh, tài khoản, trang quản trị, báo cáo |
+| Máy chủ giữ chip | DEV: mọi trò, đã khóa đường ghi chip. LIVE: mới có Casino Live, phần còn lại **chưa chuyển sang** (`docs/live-may-chu-giu-chip.md`) |
+| Người chơi tự sửa chip | LIVE **còn sửa được** qua `PUT /api/save`. DEV đã khóa (`docs/chong-an-gian.md`) |
 | Đầu tư mô phỏng, giới thiệu nhiều tầng, ép bài, ghế máy | Có trên DEV; có test chứng minh LIVE không có đường gọi |
-| Trang hoa hồng cho người chơi, mã khuyến mãi theo đại lý, báo cáo dự báo, nhiều ngôn ngữ | Đang làm ở các nhánh khác |
-| Nhãn 18+ | Có ở đầu và chân sảnh. Chỉ là nhãn, chưa hỏi tuổi |
-| Cửa hàng chip, ứng dụng Android, Play Billing | Chưa có |
-| Đổi mật khẩu, xóa tài khoản, điều khoản, chính sách riêng tư, hộp thư hỗ trợ | Chưa có |
-| HTTPS, tên miền, sao lưu tự động, báo động khi hỏng | Chưa có |
+| Trang hoa hồng cho người chơi, mã khuyến mãi theo đại lý, báo cáo dự báo, nhiều ngôn ngữ | Hoa hồng, mã khuyến mãi, dự báo: có trên DEV. 18 thứ tiếng: đã có, bản dịch máy |
+| Nhãn 18+ và hỏi tuổi | Nhãn ở đầu và chân sảnh. Lần đầu vào sảnh phải tự khai đủ 18 tuổi mới chơi được. Là tự khai, không phải kiểm tuổi |
+| Cửa hàng chip | Có bản mô phỏng trên DEV, không thu tiền |
+| Ứng dụng Android, Play Billing | Chưa có |
+| Đổi mật khẩu, xóa tài khoản | Đã có |
+| Hộp thư hỗ trợ | Có trên DEV |
+| Điều khoản, chính sách riêng tư | Chưa có |
+| HTTPS, tên miền | Chưa có |
+| Sao lưu tự động, gửi cảnh báo ra ngoài | Có mã, đang tắt. Chép thêm sang thư mục thứ hai: có mã, đang tắt (mục 6.2) |
 
 ### 1.2. Điều kiện bắt buộc trước khi nhận đồng đầu tiên
 Thiếu một dòng là chưa bán.
@@ -57,7 +61,8 @@ Thiếu một dòng là chưa bán.
 - [ ] Xác định pháp nhân đứng bán và nước đó được nhận tiền từ Google Play ([bảng nước](https://support.google.com/googleplay/android-developer/answer/9306917)) [?].
 
 **C. Vận hành**
-- [ ] Hỏi xác nhận 18+; hạn mức chi; tự khóa; xem lịch sử mua.
+- [x] Hỏi xác nhận 18+ trước khi vào sảnh (tự khai, không phải kiểm tuổi).
+- [ ] Hạn mức chi; tự khóa; xem lịch sử mua.
 - [ ] Hoàn tiền chạy thử đủ các tình huống trên DEV.
 - [ ] Xóa tài khoản được trong ứng dụng và qua một trang web. Google Play bắt buộc cả hai ([Google](https://support.google.com/googleplay/android-developer/answer/13327111?hl=en)) [G].
 - [ ] Hộp thư hỗ trợ có người trực; có người thay khi vắng.
@@ -114,16 +119,16 @@ Cột LIVE là đề xuất cho bản **bán chip**. Bạn duyệt lại khi ch�
 
 | Tính năng | Trên DEV làm thế nào | Kiểm tra và đánh giá | Khi lên LIVE | Lý do |
 |---|---|---|---|---|
-| Cửa hàng chip | Gói, giá, nút mua, "Google giả lập" trả lời thành công, chờ, hủy, lỗi. **Chưa có** | 12 tình huống ở mục 3.4 | **Sửa** | Thay phần giả lập bằng Play Billing thật |
-| Hoàn tiền | Nút mô phỏng hoàn và đòi tiền qua ngân hàng. **Chưa có** | Chip thu hồi đúng, không thu hai lần | **Sửa** | Nối với Google |
-| Hạn mức chi, tự khóa | Người chơi tự đặt. **Chưa có** | Không vượt được bằng hai máy hay đổi giờ | **Giữ** | |
-| Marketing mô phỏng | Tạo chiến dịch, kênh, nước, ngân sách, mẫu quảng cáo; số nhập tay hoặc sinh giả. **Chưa có** | Tính đúng CPI, giữ chân, ARPPU, hoàn vốn; bị chặn khi chọn nước cấm | **Sửa** | Số lấy từ kênh thật, chỉ nước đã duyệt |
-| Hộp thư hỗ trợ | Phiếu, loại, hạn trả lời, mẫu trả lời, nhật ký. **Chưa có** | Chạy 20 phiếu mẫu, đo thời gian và số phiếu trễ | **Giữ** | |
+| Cửa hàng chip | Gói, giá, nút mua, "Google giả lập" trả lời thành công, chờ, hủy, lỗi. Đã có (`cuahang.js`) | 12 tình huống ở mục 3.4 | **Sửa** | Thay phần giả lập bằng Play Billing thật |
+| Hoàn tiền | Nút mô phỏng hoàn và đòi tiền qua ngân hàng. Đã có (`cuahang.js`) | Chip thu hồi đúng, không thu hai lần | **Sửa** | Nối với Google |
+| Hạn mức chi, tự khóa | Người chơi tự đặt. Đã có, cùng giới hạn cược, thua và thời gian ở trang `/toi` | Không vượt được bằng hai máy hay đổi giờ | **Giữ** | |
+| Marketing mô phỏng | Tạo chiến dịch, kênh, nước, ngân sách, mẫu quảng cáo; số nhập tay hoặc sinh giả. Đã có (`marketing.js`) | Tính đúng CPI, giữ chân, ARPPU, hoàn vốn; bị chặn khi chọn nước cấm | **Sửa** | Số lấy từ kênh thật, chỉ nước đã duyệt |
+| Hộp thư hỗ trợ | Phiếu, loại, hạn trả lời, mẫu trả lời, nhật ký. Đã có (`hotro.js`) | Chạy 20 phiếu mẫu, đo thời gian và số phiếu trễ | **Giữ** | |
 | Quảng cáo đối tác ở sảnh | Có nhãn "Quảng cáo", đếm lượt | Đếm đúng | **Sửa** | Không nhận casino tiền thật, cá cược, vay tiền, đầu tư |
 | Cộng, trừ, chuyển chip | Quản trị, có nhật ký | Hai người bấm cùng lúc; hoàn tác | **Sửa** | Giữ cộng trừ có lý do. Bỏ chuyển chip giữa người chơi |
 | Đổi điểm lấy chip, khung ảnh, danh hiệu | Đang có | Không đổi hai lần | **Giữ** | Không đổi điểm hay chip lấy quà thật, thẻ nạp |
-| Nhiều ngôn ngữ, có Papiamentu | Mặc định tiếng Việt trên DEV. Đang làm, bản dịch máy | Người bản xứ đọc luật chơi, giá, hoàn tiền | **Giữ, sửa** | Chỉ bật ngôn ngữ đã có người đọc lại, nhất là phần tiền |
-| Nhãn 18+ | Đã có | Thêm màn hỏi tuổi, thử người khai dưới 18 | **Sửa** | Nhãn không ngăn được ai |
+| Nhiều ngôn ngữ, có Papiamentu | Mặc định tiếng Việt. Đã có 18 thứ tiếng, bản dịch máy | Người bản xứ đọc luật chơi, giá, hoàn tiền | **Giữ, sửa** | Chỉ bật ngôn ngữ đã có người đọc lại, nhất là phần tiền |
+| Nhãn 18+, hỏi tuổi | Đã có, đã thử người khai dưới 18 | Kiểm tuổi thật nếu luật sư nói cần | **Giữ** | Tự khai không ngăn được người khai sai |
 | Người chơi ở Việt Nam | DEV không chặn; có công tắc giả lập nước | Thử từng nước: cho chơi, cho mua, cho quảng cáo | **Chặn mua**; phần chơi miễn phí chờ luật sư | Mục 4.2 |
 
 ### 2.3. Cách bảo đảm "bỏ" là bỏ thật
@@ -426,7 +431,7 @@ Không dùng danh sách này để bán hàng. Người chi nhiều nhất cần
 - Thời gian giữ đề xuất [GĐ]: phiếu hỗ trợ 24 tháng, nhật ký kỹ thuật 90 ngày. Đơn mua giữ theo luật thuế, kế toán xác nhận.
 - Khách xóa tài khoản: hỏi xác nhận, báo số chip sẽ mất, xóa trong 30 ngày, nói rõ phần nào phải giữ vì thuế.
 - **Khi lộ dữ liệu:** chặn, giữ bằng chứng, xác định ai bị ảnh hưởng, gọi luật sư trong ngày, báo cơ quan và khách theo hạn của từng nước. Luật châu Âu có mốc 72 giờ kể từ khi biết (theo hiểu biết chung, chưa tra lại). Luật Bảo vệ dữ liệu cá nhân của Việt Nam hiệu lực từ 1/1/2026 cũng có mốc 72 giờ; các nguồn khác nhau về lúc bắt đầu đếm ([EY](https://www.ey.com/en_vn/technical/tax/tax-and-law-updates/legal-alert-july-2025-personal-data-protection-law), [DFDL](https://www.dfdl.com/insights/legal-and-tax-updates/vietnam-personal-data-protection-2026-what-foreign-organizations-need-to-know/)) [P]. Kế hoạch lấy mốc sớm nhất.
-- Phông chữ đang tải từ Google, nên Google thấy địa chỉ mạng của người chơi. Nên tự chứa phông trước khi mở.
+- Phông chữ đã nằm trên máy chủ của mình (`assets/phong`), không còn tải từ Google.
 
 ### 5.9. Mẫu trả lời
 Thay phần trong ngoặc vuông. Không gửi mẫu khi chưa tra sổ.
@@ -510,6 +515,17 @@ AI được soạn trả lời, phân loại phiếu, làm báo cáo. **Người
 - **Khi trên khoảng 200 phiếu mỗi tháng:** cân nhắc phần mềm hỗ trợ trả phí.
 - **Khi chạy quảng cáo từ 5.000 USD:** cân nhắc công cụ đo lượt cài. Trước đó dùng số của Google Play và kênh quảng cáo.
 - Trước khi gửi dữ liệu người chơi cho dịch vụ nào, kiểm nơi lưu và hợp đồng xử lý dữ liệu.
+
+**Bật chép bản sao lưu sang nơi thứ hai** (tắt sẵn): thêm vào `may-chu.env` hai dòng rồi chạy lại máy chủ.
+```
+SAO_LUU_GIO=24
+SAO_LUU_THU_HAI=E:\omegavi-sao-luu
+```
+- Ghi đường dẫn đầy đủ tới một thư mục **đã tạo sẵn**, dành riêng cho một máy chủ, ở ổ đĩa khác hoặc máy khác. Máy chủ không tự tạo thư mục. Trên Linux hãy tạo một thư mục con **trên ổ đó** rồi ghi thư mục con, đừng ghi chính điểm gắn ổ: ổ chưa gắn thì điểm gắn vẫn còn, bản sao sẽ rơi vào ổ chính mà không báo. Không chỉnh được từ trang web.
+- Chỉ chép sau khi bản chính đã mở thử đạt. Nơi thứ hai giữ cùng số bản (`SAO_LUU_GIU`), chỉ xóa tệp `tu-dong-*.db`.
+- `node server.js --sao-luu` cũng chép bản chép tay sang nơi thứ hai và không xóa bản nào ở đó. Đặt `SAO_LUU_THU_HAI` mà thiếu `SAO_LUU_GIO` thì máy chủ cảnh báo khi mở: không có sao lưu tự động.
+- Chép không được (không thấy thư mục, đĩa đầy, trùng thư mục dữ liệu) thì máy chủ vẫn chạy và ghi cảnh báo "sao lưu". Lần sao lưu sau mới chép lại, chỉ chép bản mới; bản bị lỡ thì chép tay.
+- Tệp `khoa-bi-mat` không được chép theo: chép tay một lần và cất riêng. Bản sao chứa dữ liệu người chơi và không được mã hóa, nên nơi thứ hai phải là chỗ chỉ bạn mở được.
 
 ### 6.3. Chi phí
 Tất cả là **[GĐ]** để hình dung, chưa có báo giá. Không gồm giấy phép cờ bạc; nếu luật sư nói phải có thì tính lại cả dự án, vì riêng phí Curaçao khoảng 47.450 euro mỗi năm (`docs/ban-chip-curacao.md`) [P].

@@ -25,6 +25,10 @@
 #dlg.g-xidach .busy .xd-nhan{visibility:hidden}
 #dlg.g-xidach #body:not(.busy) .hang:has(.quac) .la{filter:saturate(.35) brightness(.72)}
 .g-xidach .xdban .hopbai{right:9%;top:24px;scale:.8}
+/* bang muc an ngay trong tro */
+.g-xidach .xd-an{display:flex;flex-wrap:wrap;justify-content:center;gap:5px 6px;max-width:520px;margin:10px auto 0;padding:0;list-style:none;font-size:13.5px;line-height:1.35}
+.g-xidach .xd-an li{padding:3px 10px;border-radius:12px;color:#dccbaa;background:#0a0504c4;box-shadow:0 0 0 1px #c99a4e80;white-space:nowrap}
+.g-xidach .xd-an b{color:#ffdf94}
 @keyframes xd-nhan{from{opacity:0;scale:.4}}
 @media(min-width:700px){
 .g-xidach .xdban{--la:clamp(62px,11.4dvh,100px);width:min(100%,860px,(100dvh - 300px)*2);height:clamp(360px,100dvh - 336px,520px);background-image:url(../assets/generated/xidach/lop/ban_ngang.webp)}
@@ -40,3 +44,14 @@
 .g-xidach .xd-cho>span{width:30px;height:30px}
 }
 @media(prefers-reduced-motion:reduce){.g-xidach .xd-nhan{animation:none}}
+
+/* Canh thang (xdCanh trong games.js): nguyet que va tia sang nam sau bai cua ban, sao va mu mien nam truoc */
+.g-xidach .xd-canh{position:absolute;z-index:-1;left:50%;top:50%;width:calc(var(--la)*(2.6 + var(--n)*.5));height:auto;aspect-ratio:240/160;translate:calc(-50% + 0px) -50%;overflow:visible}
+.g-xidach .xd-canh.truoc{z-index:3}
+.xd-canh .xd-que{transform-origin:50% 100%;animation:xd-que .4s calc(var(--i)*.07s) cubic-bezier(.2,1.4,.4,1) both}
+.xd-canh .xd-mien{animation:xd-mien .6s .35s cubic-bezier(.3,1.4,.5,1) both}
+.g-xidach .hang.ban:has(.xd-canh.b3) .la{transform-origin:50% 110%;animation:xd-xoe 1.9s ease-in-out both}
+.g-xidach .hang.ban:has(.xd-canh.b3) .la:nth-child(2){--h:-1}
+@keyframes xd-que{from{opacity:0;transform:scale(0)}}
+@keyframes xd-mien{from{opacity:0;transform:translateY(-70px) scale(1.5)}}
+@keyframes xd-xoe{18%,82%{transform:rotate(calc(var(--h,1)*-11deg)) scale(1.06)}}

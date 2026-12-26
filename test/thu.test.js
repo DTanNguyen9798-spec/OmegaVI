@@ -6,7 +6,7 @@ const ROOT = path.join(__dirname, '..'), doc = f => fs.readFileSync(path.join(RO
 
 // Sanh DEV dong goi tinh: index.html + khongmaychu, kichban, thu, sanh
 function sanh() {
-  const els = {}, nut = {}, kho = new Map(), nhan = [], loi = [];
+  const els = {}, nut = {}, kho = new Map([['omegavi_tuoi', 'du']]), nhan = [], loi = [];
   const gia = (o = {}) => new Proxy(Object.assign(() => {}, { style: { setProperty() {}, removeProperty() {} }, dataset: {}, classList: { add() {}, remove() {}, toggle() {}, contains: () => false }, innerHTML: '', className: '', children: [], elements: {}, isConnected: true, clientWidth: 0, clientHeight: 0 }, o), {
     get: (x, k) => k === Symbol.toPrimitive ? () => '' : k === Symbol.iterator ? undefined : k === 'then' ? undefined : k in x && k !== 'length' && k !== 'name' ? x[k] : k === 'showModal' ? () => { x.open = true; } : k === 'close' ? () => { x.open = false; x.onclose?.(); } : /^on/.test(String(k)) ? undefined : gia(),
     set: (x, k, v) => (x[k] = v, true), apply: () => gia(),
@@ -38,10 +38,10 @@ const song = n => g => { g.bam('sail'); for (let i = 0; i < n && !g.json('w.live
 const CHOI = {
   taixiu: g => { g.ctx.DEV_CUA = 'xiu'; g.bam('xiu'); },
   baucua: g => { dat('bc', 'cua', 'tom')(g); g.bam('shake'); },
-  xidach: (g, m) => { g.bam('deal'); if (m !== 'lon') g.bam('stand'); },
+  xidach: (g, m) => { g.bam('deal'); if (m === 'nho') g.bam('stand'); }, // nha cai xi dach, minh xi bang: xong ngay luc chia
   caothap: (g, m) => { g.bam('start'); g.ctx.DEV_CUA = 'hi'; const n = m === 'hu' ? 12 : m === 'lon' ? 6 : 1; for (let i = 0; i < n; i++) g.bam('hi'); if (m !== 'thua') g.bam('take'); },
   xocdia: (g, m) => { dat('xd', ...m === 'hu' ? ['do4'] : ['do4', 'chan'])(g); g.bam('shake'); },
-  baicao: g => g.bam('deal'), vongquay: g => g.bam('vqQuay'), loto: g => g.bam('loDo'), pokerdoi: g => { g.bam('pdChia'); g.bam('pdDoi'); }, tienlen: g => g.bam('tl-deal'), demla: g => g.bam('tl-deal'), phom: g => g.bam('pm-deal'), poker: g => g.bam('deal'),
+  baicao: g => g.bam('deal'), vongquay: g => g.bam('vqQuay'), loto: g => g.bam('loDo'), duathu: g => { dat('dt', 'bao', 'ho')(g); g.bam('dtGo'); }, pokerdoi: g => { g.bam('pdChia'); g.bam('pdDoi'); }, tienlen: g => g.bam('tl-deal'), demla: g => g.bam('tl-deal'), samloc: (g, m) => m === 'lon' ? (g => { g.bam('tl-deal'); g.run('smHoi(true); for (const la of [[48, 49, 50], [44, 45, 46], [40, 41, 42], [0]]) { tlAct(0, la); { const v = w.live.samloc; while (!v.done && v.turn) tlKieu.may(v); } }'); })(g) : g.bam('tl-deal'), phom: g => g.bam('pm-deal'), lieng: g => { g.bam('deal'); g.bam('lgTheo'); }, maubinh: g => { g.bam('deal'); g.bam('mbGoi'); g.bam('mbChot'); }, poker: g => g.bam('deal'),
   denlong: slot, trungthu: slot, thantai: quay, khongoc: quay, caoboi: quay, movang: quay, rongbien: quay, xuongkeo: quay, ruong: quay, vuontrai: quay,
   thabi: (g, m) => { if (m !== 'nho') g.cham('lv:gat'); quay(g); },
   dieu: (g, m) => dieu({ thua: 1.01, nho: 2, lon: 9, hu: 1000 }[m])(g),
@@ -127,7 +127,7 @@ test('lap lai, tra ve ngau nhien, dong bo voi nut Thu ket qua trong tro', async 
 });
 
 test('ban ca: ca nam tro nhan kich ban theo vien', () => {
-  for (const tro of ['luoi', 'mientay', 'vucsau', 'longcung', 'bangcuc']) for (const kb of ['batca', 'truot', 'suyt']) assert.equal(sanh().run(`!!DEV_THU.lay('${tro}', '${kb}')`), true, tro + kb);
+  for (const tro of ['luoi', 'mientay', 'vucsau', 'sanquai', 'longcung', 'bangcuc']) for (const kb of ['batca', 'truot', 'suyt']) assert.equal(sanh().run(`!!DEV_THU.lay('${tro}', '${kb}')`), true, tro + kb);
 });
 
 // ===== Chi ban DEV =====

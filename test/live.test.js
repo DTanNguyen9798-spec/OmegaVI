@@ -51,7 +51,7 @@ test('luat va ti le dung bang ban choi don, dat theo boi cua 10 thi tra luon la 
   const g = load('g/ban.js', 'g/so.js'), J = c => JSON.parse(g.run(`JSON.stringify(${c})`)), r = n => crypto.randomInt(n);
   for (const [id, l] of Object.entries(LUAT)) for (let i = 0; i < 400; i++) {
     const k = l.rut(r), b = Object.fromEntries([...l.cua].filter(() => r(3) === 0).map(c => [c, 10 * (1 + r(50))])), s = JSON.stringify(b);
-    const don = { longho: () => `bnLhBack(${s}, '${k.win}')`, baccarat: () => `bnBacBack(${s}, '${k.win}')`, roulette: () => `Object.entries(${s}).reduce((t, [c, v]) => t + v * bnRouMul(c, ${k.n}), 0)`, sicbo: () => `sbBack(${s}, ${JSON.stringify(k.d)})`, xocdia: () => `Object.entries(${s}).reduce((t, [c, v]) => t + (XD[c][2](${k.d.reduce((a, x) => a + x, 0)}) ? Math.round(v * XD[c][1]) : 0), 0)` }[id]();
+    const don = { longho: () => `bnLhBack(${s}, '${k.win}')`, baccarat: () => `bnBacBack(${s}, ${JSON.stringify(k)})`, roulette: () => `Object.entries(${s}).reduce((t, [c, v]) => t + v * bnRouMul(c, ${k.n}), 0)`, sicbo: () => `sbBack(${s}, ${JSON.stringify(k.d)})`, xocdia: () => `Object.entries(${s}).reduce((t, [c, v]) => t + (XD[c][2](${k.d.reduce((a, x) => a + x, 0)}) ? Math.round(v * XD[c][1]) : 0), 0)` }[id]();
     const tra = l.tra(b, k); assert.equal(tra, J(don), `${id} ${s} ${JSON.stringify(k)}`); assert.ok(Number.isSafeInteger(tra) && tra >= 0);
     if (id === 'longho') assert.equal(k.win, J(`bnLhWin(${JSON.stringify(k.d)}, ${JSON.stringify(k.t)})`));
   }
@@ -114,7 +114,7 @@ test('hai tab: cung thay cuoc cua nhau, dem mot nguoi; ban luu cu khong xoa hay 
   assert.equal((await a.put('save', cu)).status, 409, 'ban luu 1000 chip truoc khi chuyen khong ghi de duoc'); assert.equal(tongChip(), 1000);
   const t1 = await a.nghe('xocdia'), t2 = await a.nghe('xocdia'), { van } = await vanMoi(t2);
   await a.dat('xocdia', van, { chan: 100 }); assert.deepEqual((await t2.cho('toi', g => g.dat === 100, 0)).cua, { chan: 100 }); await a.dat('xocdia', van, { le: 50 });
-  assert.equal((await t1.cho('toi', g => g.dat === 150, 0)).chip, 250); assert.equal((await a.get('live')).ban.find(b => b.id === 'xocdia').n, 1);
+  assert.equal((await t1.cho('toi', g => g.dat === 150, 0)).chip, 250); { const b = (await a.get('live')).ban.find(b => b.id === 'xocdia'); assert.equal(b.n, 1); assert.ok(b.con >= 0, 'sảnh có giây còn lại của pha'); }
   // Choi don va luu binh thuong trong luc cuoc dang cho: khong dung toi chip o ban, khong bi 409
   const s = await a.put('save', { uid: a.uid, ver: a.ver, w: { ...a.w, chip: 555 } }); assert.equal(s.status, 200); a.ver = s.ver; a.w.chip = 555;
   const m = await t1.cho('mo', g => g.van === van, 0), con = 250 + (m.ra[0]?.[2] ?? 0); assert.equal(chipO(a.uid), con);
@@ -178,4 +178,28 @@ test('cong ngoai: mac dinh tat; vi chip vui khong ap dung lenh hai lan', async t
 test('giao dien: cua o trinh duyet khop may chu, tep hinh co that, khong co may chu thi bao Can may chu', () => {
   const s = fs.readFileSync(path.join(__dirname, '../g/live.js'), 'utf8'); assert.match(s, /!COMAY\) return 'Cần máy chủ'/); assert.ok(!/Math\.random\(\)[^;]*(rut|kq)/.test(s));
   for (const [, f] of s.matchAll(/vat: '([^']+)'/g)) assert.ok(fs.existsSync(path.join(__dirname, '../assets/generated', f + '.webp')), f);
+});
+
+test('sanh: o ban ve day ket qua may chu gui, van moi nhat ben phai, co cau nhac', async () => {
+  const g = load('g/ban.js', 'g/so.js'); let html = '';
+  Object.assign(g.ctx, { AbortController, fetch: async () => ({ ok: true, status: 200, json: async () => ({ ban: [{ id: 'longho', pha: 'mo', n: 0, cau: ['d', 'h', 't'] }, { id: 'roulette', pha: 'dat', n: 2, cau: [0, 7] }], toi: null }) }) });
+  g.ctx.document.documentElement = { dataset: { api: '' } };
+  g.ctx.document.getElementById = g.ctx.ghi = () => ({ insertAdjacentHTML: (_, h) => { html = h; }, set innerHTML(_) {} });
+  g.run('var tab = "game", cat = "all", onlyFav = false, lobby = () => {}');
+  const s = fs.readFileSync(path.join(__dirname, '../g/live.js'), 'utf8').replaceAll("$('", "ghi('"); g.run(s);
+  g.run('lobby()'); assert.match(html, /Kết quả trước không ảnh hưởng ván sau/); assert.match(html, /data-lvk="longho" aria-hidden="true"><\/span>/, 'chua co tin thi de trong');
+  await cho(20); g.run('lobby()');
+  const day = id => [...new RegExp(`data-lvk="${id}"[^>]*>(.*?)</span>`).exec(html)[1].matchAll(/<i[^>]*>(.*?)<\/i>/g)].map(x => x[1]);
+  assert.deepEqual(day('longho'), ['H', '=', 'R']); assert.deepEqual(day('roulette'), ['7', '0']); assert.deepEqual(day('sicbo'), []);
+});
+
+test('baccarat cua phu: ban Live nhan dat, tra theo la bai cua van, dung mot lan', async t => {
+  // rnd tra 0: xao mot phan giu nguyen thu tu giay, ket qua tinh duoc tu chinh goi mo van
+  const { nguoi, chipO } = await mo(t, { nhip: { dat: 500 } }), a = await nguoi('Phu_A', 2000, 2000), tab = await a.nghe('baccarat'), { van } = await vanMoi(tab);
+  const cua = { pp: 10, bp: 10, pf: 10, ep: 10, tai: 10, xiu: 10, t: 10 };
+  for (const sai of [{ pair: 10 }, { pp: 9 }, { tai: 10.5 }, { pf: -10 }]) assert.equal((await a.dat('baccarat', van, sai)).status, 400);
+  const d = await a.dat('baccarat', van, cua); assert.equal(d.status, 200, d.error); assert.equal(d.dat, 70);
+  const m = await tab.cho('mo', x => x.van === van), g = load('g/ban.js'), tra = g.run(`bnBacBack(${JSON.stringify(cua)}, ${JSON.stringify(m.kq)})`);
+  assert.deepEqual(m.ra.map(x => x.slice(1, 3)), [[70, tra]]);
+  assert.equal(chipO(a.uid), 2000 - 70 + tra);
 });

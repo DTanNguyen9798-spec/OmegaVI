@@ -4,17 +4,29 @@ dialog.g-vongquay{width:min(94vw,520px);padding:12px 14px;border:2px solid #c99a
 .g-vongquay h2{color:#f6d58d}
 .g-vongquay #body>h2+p b{color:#ffdf94;font-variant-numeric:tabular-nums}
 .g-vongquay .vq-khung{display:flex;justify-content:center}
-.g-vongquay .vq-banh{width:min(100%,38dvh,340px);height:auto;aspect-ratio:200/206;filter:drop-shadow(0 8px 14px #000a)}
-.g-vongquay .vq-banh text{font-family:'Baloo 2',sans-serif}
+/* Cac lop chong len nhau: mat banh (quay), anh sang dung yen, vanh, den, truc, kim. Ty le lay tu nguon/vongthat.py */
+.g-vongquay .vq-banh{--w:min(100%,38dvh,340px);position:relative;flex:none;width:var(--w);margin:calc(min(38dvh,340px)*.035) 0 calc(min(38dvh,340px)*.03);aspect-ratio:1}
+.g-vongquay .vq-banh:before{content:"";position:absolute;inset:2%;border-radius:50%;box-shadow:0 10px 20px 2px #000c,0 3px 5px #000a}
+.g-vongquay .vq-banh :is(img,svg,.vq-quay){position:absolute;inset:0;width:100%;height:100%}
+.g-vongquay .vq-banh text{font-family:'Baloo 2',sans-serif;font-weight:800;paint-order:stroke;stroke:#1a0307b0;stroke-width:2;stroke-linejoin:round}
+.g-vongquay .vq-banh .vq-toi{stroke:#fff0b0a0;stroke-width:1.4}
 .g-vongquay .vq-quay{transform:rotate(var(--den))}
-.g-vongquay .busy .vq-quay{animation:vq-quay var(--ms) cubic-bezier(.12,.64,.16,1) both}
+.g-vongquay .vq-dia:before{content:"";position:absolute;inset:8%;border-radius:50%;background:conic-gradient(from -7.5deg,var(--nen))}
+.g-vongquay .busy .vq-quay{will-change:transform;animation:vq-quay var(--ms) cubic-bezier(.12,.64,.16,1) both}
 @keyframes vq-quay{from{transform:rotate(var(--tu))}to{transform:rotate(var(--den))}}
+.g-vongquay .vq-banh .vq-truc{inset:36%;width:28%;height:28%}
+.g-vongquay .vq-banh .vq-kim{inset:-4.5% auto auto 41.5%;width:17%;height:17%;transform-origin:50% 31%}
+/* Kim gat theo chot vang: nhanh luc dau, cham dan, dung thang truoc khi banh dung */
+.g-vongquay .busy .vq-kim{animation:vq-gat .11s ease-in-out 22 alternate,vq-gat .22s 2.42s ease-in-out 4 alternate,vq-gat .4s 3.3s ease-in-out 2 alternate}
+@keyframes vq-gat{from{transform:none}to{transform:rotate(-9deg)}}
 .g-vongquay .vq-cho,.g-vongquay .busy .vq-kq{visibility:hidden}
 .g-vongquay .busy .vq-cho{visibility:visible}
-.g-vongquay #body:not(.busy) .vq-trung path{stroke:#fff;stroke-width:2.5;animation:vq-sang .5s 4 alternate}
-@keyframes vq-sang{to{filter:brightness(1.7)}}
-.g-vongquay .busy .vq-bong{animation:vq-nhay .3s calc(var(--i) * .15s) infinite alternate}
-@keyframes vq-nhay{to{opacity:.25}}
+.g-vongquay #body:not(.busy) .vq-trung path{fill:#fff6c840;stroke:#fff;stroke-width:2;stroke-linejoin:round;animation:vq-sang .5s 4 alternate}
+@keyframes vq-sang{to{fill:#fff6c868}}
+.g-vongquay .vq-le{transform:rotate(15deg)}
+.g-vongquay .busy .vq-den{animation:vq-nhay .3s infinite alternate}
+.g-vongquay .busy .vq-le{animation-delay:-.3s}
+@keyframes vq-nhay{to{opacity:.08}}
 .g-vongquay .msg{margin:4px 0;font-size:16px;color:#ffdc93}
 .g-vongquay .chips{margin:10px 0}
 .g-vongquay #vqQuay{display:block;min-width:220px;min-height:48px;margin:0 auto;color:#2a1503;border-radius:12px;background:linear-gradient(#f0d494,#cf9a45 46%,#a56e22 54%,#c8923e)}
@@ -24,15 +36,20 @@ dialog.g-vongquay{width:min(94vw,520px);padding:12px 14px;border:2px solid #c99a
 .g-vongquay .vq-bang small{color:#fff;font-size:11px;text-shadow:0 1px 2px #000}
 .g-vongquay .vq-bang span:first-child :is(b,small){color:#4a1200;text-shadow:none}
 .g-vongquay .rule{margin:4px 0;font-size:13px}
+/* Dang quay: nut Bo qua noi o day man hinh, an dong luat de khong chong chu */
+.g-vongquay #body.busy .rule{visibility:hidden}
 @media(max-width:400px){.g-vongquay h2{font-size:21px;margin-bottom:2px}.g-vongquay .chips{gap:6px;margin:8px 0}.g-vongquay .chips button{width:48px;height:48px;font-size:14px}}
 @media(max-height:500px) and (orientation:landscape) and (min-width:600px){
   dialog.g-vongquay{width:min(96vw,800px);padding:8px 12px}
   #dlg.g-vongquay #body{display:grid;grid-template-columns:auto minmax(0,1fr);grid-auto-rows:min-content;column-gap:14px;align-content:start}
   #dlg.g-vongquay #body>*{grid-column:2;min-width:0}
   #dlg.g-vongquay #body>.vq-khung{grid-column:1;grid-row:1/span 12;align-self:start}
-  .g-vongquay .vq-banh{width:min(42vw,calc(92dvh - 30px))}
+  .g-vongquay .vq-banh{--w:min(42vw,calc(92dvh - 34px));margin:calc(var(--w)*.035) 0 0}
   .g-vongquay h2{font-size:21px;margin:0 40px 2px}
   .g-vongquay #body>p{margin:2px 0}
   .g-vongquay .chips{margin:12px 0 10px;gap:8px}
   .g-vongquay .chips button{width:46px;height:46px;font-size:14px}
+  /* nut Bo qua nam duoi cot phai, khong de len banh xe; bang he so tam an cho no */
+  .g-vongquay #body.busy .vq-bang{visibility:hidden}
+  #dlg.g-vongquay>.boqua{left:calc(50% + 155px);white-space:nowrap}
 }

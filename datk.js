@@ -1,14 +1,118 @@
 // Nhieu tai khoan mot nguoi va thong dong an hoa hong, ma, qua. CHI ban DEV (dev.js THEM).
 // Luu TOI THIEU: ma bam co khoa bi mat cua dai mang (PT.mang) va cua mot so ngau nhien trong cookie, kem NGAY, giu 30 ngay.
 // Khong luu dia chi mang, trinh duyet hay gio. Chi canh bao va khoa thuong khi quan tri bam; khong tu tru chip, khong tu khoa.
+const { Worker, isMainThread, workerData, parentPort } = require('node:worker_threads'), { DatabaseSync } = require('node:sqlite');
 const crypto = require('node:crypto'), PT = require('./phongthu.js'), { BAN } = require('./naprut.js'); // BAN: ban VIP theo luat cua ban nao
 const NGAY = 864e5, GIU = 30, COOKIE = 'ov_may_dev';
 const TEP = { '/qt-datk.html': 'qt-datk.html', '/qt-datk.js': 'qt-datk.js', '/gioithieu.css': 'gioithieu.css' };
 // Cac cap cua doi nhau tren ban Live: hai tai khoan om hai ben thi gan nhu khong mat gi ma van tinh doanh so
-const DOI = { baccarat: [['p', 'b']], longho: [['d', 't']], sicbo: [['tai', 'xiu'], ['chan', 'le']], xocdia: [['chan', 'le']], roulette: [['red', 'black'], ['even', 'odd'], ['low', 'high']] };
+const DOI = { baccarat: [['p', 'b'], ['tai', 'xiu']], longho: [['d', 't']], sicbo: [['tai', 'xiu'], ['chan', 'le']], xocdia: [['chan', 'le']], roulette: [['red', 'black'], ['even', 'odd'], ['low', 'high']] };
 const MUC = { cao: 3, vua: 2, thap: 1 };
 const ngayCua = t => new Date(t).toLocaleDateString('sv');
 const noiBo = ip => ip === '::1' || /^127\./.test(ip);
+
+// ===== Nghi may choi ho va thang qua may =====
+// CHI BAO tren trang nay cho Chu: khong khoa, khong tru chip, khong ghi gi them (ket qua chi nam trong bo nho, theo so tai khoan). Tinh o luong phu, ket noi chi doc, moi luc mot nguoi.
+// Doc van may chu giu san 30 ngay (choi_van, lv_cuoc). Do bao nham va bat duoc: DATK_DO=2000 node --test test/datk-bot.test.js
+const CUA_SO = 28, PHUT = 6e4, GIO = 60 * PHUT; // 28 ngay, ngan hon 30 ngay luu
+// Choi lien: suot 'dai' khong co quang nao nghi du 'nghi'. Dong dau: khong nghi 10 phut; dong hai: khong co giac ngu
+const LIEN = [{ ma: 'lien', nghi: 10 * PHUT, dai: 12 * GIO }, { ma: 'thuc', nghi: 3 * GIO, dai: 48 * GIO }];
+const DEU = { van: 200, rong: 60, phan: .8 }; // 80% quang nghi giua hai van nam gon trong 60 ms
+const DUOI = { van: 500, dai: 2 * GIO, ti: 2.6 }; // nguoi that thinh thoang ngap ngung lau; may cho ngau nhien (phan bo deu, chuan) thi khong
+const NGHI_MAY = .01, MAY_CAO = 1e-4, VAN_IT = 20; // moi lan soi, xac suat bao nham BAT KY ai khong qua 1%
+// Thang qua may. x = nhan lai - ti le tra . dat, chia cho muc dat hay mot co chip co dinh nen x > -1. Voi moi l trong (0, 1), exp(l.x - (-ln(1-l) - l).x^2) co ky vong khong qua 1,
+// du nguoi choi doi muc dat hay dung luc nao. Vay xac suat gap tong S va tong binh phuong Q khong qua exp(-(l.S - (-ln(1-l) - l).Q)). Q do ngay tren van da choi, nen mot giai hiem khong bi bao nham.
+// Can hai cach: moi van nhu nhau (bat nguoi thang deu), va theo chip (bat nguoi biet van nao thang moi dat lon). Moi l la mot phep thu, nhan vao tong so phep thu.
+// TRAN: thu them ban cat phan lai qua 3 lan dat (cat bot lai thi can tren van dung), de vai van trung lon khong che mat viec thang deu.
+const L1 = Array.from({ length: 10 }, (_, k) => 2 ** -(k + 1)), LC = Array.from({ length: 33 }, (_, k) => 2 ** -(k + 3)), TRAN = [Infinity, 3], PHEP = TRAN.length * (L1.length + LC.length);
+const lnMay = (S, Q, ds) => ds.reduce((m, l) => Math.max(m, l * S + (Math.log1p(-l) + l) * Q), 0); // -ln cua can tren xac suat
+
+// Ti le tra cao nhat tung ap trong cua so (mac dinh cua muc dang dat, moi lan doi, no hu, phao) cua tro co muc cong bo. Tro dau tri (Tien Len, Phom, Lieng, Xi Dach) khong co: nguoi gioi thang that.
+// tuDong: tro co nut Tu quay, Tu ban (lay tu ma cua tro) hay loat van tu dong (loatGan o mini.js, g/*.js: them tro thi them ma o day, test giu)
+function luatSoi(q, run, tu) {
+  const J = s => JSON.parse(run(`JSON.stringify(${s})`)), cfg = JSON.parse(q('SELECT json FROM config').get().json), tile = cfg.tile || {}, su = {}, R = {};
+  const them = (k, v) => (su[k] ||= []).push(v), json = s => JSON.parse(s ?? 'null');
+  for (const [k, v] of Object.entries(tile)) them(k, v);
+  for (const [k, v] of Object.entries(cfg.phao || {})) them('phao:' + k, v);
+  for (const x of q('SELECT tro, truoc, sau FROM tile_so WHERE at >= ?').all(tu)) them(x.tro, x.truoc), them(x.tro, x.sau);
+  for (const x of q('SELECT khoa, truoc, sau FROM them_so WHERE at >= ?').all(tu)) them(x.khoa, json(x.truoc)), them(x.khoa, json(x.sau));
+  for (const x of q("SELECT tro, truoc, sau FROM sanh_so WHERE tro LIKE 'phao:%' AND at >= ?").all(tu)) them(x.tro, json(x.truoc)), them(x.tro, json(x.sau));
+  run('TILE.ap({})'); const goc = J('TILE.bang()'), ca = J('TILE.bangThem({}).ca'), phao = J('PHAO_GOC');
+  for (const id in goc) {
+    let r = Math.max(...goc[id].map(c => c[1]));
+    for (const v of su[id] ?? []) if (v !== null) r = Math.max(r, ...J(`(TILE.ap(${JSON.stringify({ [id]: v })}, ${JSON.stringify(id)}), TILE.TRO[${JSON.stringify(id)}].cua())`).map(c => c[1]));
+    if (ca[id]) r = Math.max(...ca[id].ds.flatMap(f => [r * 1e6 / f.m, ...su[`ca:${id}:${f.id}`] ?? []].flatMap(c => [c * f.m / 1e6, ...[{}, ...su['phao:' + id] ?? []].map(p => { const { gia, bat } = { ...phao, ...p }; return Math.min(1, c / 1e6 * bat) * f.m / gia; })])));
+    R[id] = r + .001 + Math.max(0, ...(su['hu:' + id] ?? []).map(h => h?.bat ? h.x / h.n : 0)); // .001: bang mo phong va lam tron
+  }
+  run('TILE.ap({})');
+  return { R, ca: new Set(Object.keys(ca)), tuDong: new Set(J("[...Object.keys(SL_GAME), ...Object.keys(QY), 'vuontrai', 'poker', 'thabi', ...Object.keys(LU_VUNG)]")) };
+}
+
+// Mot nguoi. dong: cac dong choi_van xep theo van { van, tro, luc, dat, tra, kb }; live: { tro, luc, dat, tra }; ep: ma cac van co can thiep
+function soiNguoi(dong, live, { R, ca, tuDong }, ep = new Set()) {
+  const nhom = new Map(), luc = [], van = [], may = [];
+  const cong = (k, d, x, deu) => {
+    const g = nhom.get(k) ?? nhom.set(k, { tro: k, n: 0, d: 0, t: 0, max: 0, n1: 0, can: TRAN.map(() => [0, 0, 0, 0]) }).get(k); // can: S, Q theo chip roi S, Q moi van nhu nhau
+    g.n++; g.d += d; g.t += x.tra; g.max = Math.max(g.max, d); if (deu) g.n1++;
+    TRAN.forEach((tran, i) => { const c = g.can[i], lai = Math.min(x.lai, tran * d), y = lai / d; c[0] += lai; c[1] += lai * lai; if (deu) { c[2] += y; c[3] += y * y; } });
+  };
+  // Hai Nhip cho dat them sau khi thay vien dau: chia cho tong dat thi lech, chi can theo chip
+  const tinh = (tro, dat, tra) => { if (!(dat > 0) || R[tro] === undefined) return; const x = { tra, lai: tra - R[tro] * dat }, deu = tro !== 'hainhip'; cong(tro, dat, x, deu); cong('', dat, x, deu); };
+  let v = null;
+  const xong = () => { if (!v) return; if (!v.ep && !ep.has(v.van)) tinh(v.tro, v.dat, v.tra); if (!tuDong.has(v.tro)) van.push(v); v = null; };
+  for (const x of dong) {
+    if (ca.has(x.tro)) { if (x.kb === null && !ep.has(x.van)) tinh(x.tro, x.dat, x.tra); continue; } // ban ca: tung loat dan la mot lan dat
+    if (!tuDong.has(x.tro)) luc.push(x.luc);
+    if (v?.van !== x.van) { xong(); v = { van: x.van, tro: x.tro, a: x.luc, b: x.luc, dat: 0, tra: 0, ep: false }; }
+    v.a = Math.min(v.a, x.luc); v.b = Math.max(v.b, x.luc); v.dat += x.dat; v.tra += x.tra; if (x.kb !== null) v.ep = true;
+  }
+  xong();
+  for (const x of live) { luc.push(x.luc); tinh(x.tro, x.dat, x.tra); }
+
+  // Choi lien. Van tu quay, tu ban khong tinh la dang choi, nen quang chi co chung duoc tinh la nghi
+  luc.sort((a, b) => a - b);
+  for (const m of LIEN) {
+    let dau = 0, hon = null;
+    for (let i = 1; i <= luc.length; i++) if (i === luc.length || luc[i] - luc[i - 1] >= m.nghi) { const dai = luc[i - 1] - luc[dau]; if (dai >= m.dai && dai > (hon?.dai ?? 0)) hon = { ma: m.ma, dai, tu: luc[dau], lan: i - dau }; dau = i; }
+    if (hon) may.push(hon);
+  }
+  // Nhip: tu luc xong van truoc toi luc dat van sau cua cung mot tro. Ban Live theo gio cua ban nen khong tinh
+  van.sort((a, b) => a.a - b.a); const nhip = {};
+  for (let i = 1; i < van.length; i++) { const k = van[i].a - van[i - 1].b; if (van[i].tro === van[i - 1].tro && k >= 0 && k < 10 * PHUT) (nhip[van[i].tro] ||= []).push(k); }
+  for (const tro in nhip) {
+    const l = nhip[tro].sort((a, b) => a - b), n = l.length, o = p => l[Math.floor(p * (n - 1))]; let tot = 0, dau = 0;
+    if (n >= DEU.van) for (let i = 0, j = 0; i < n; i++) { while (l[i] - l[j] > DEU.rong) j++; if (i - j + 1 > tot) { tot = i - j + 1; dau = j; } }
+    if (tot >= DEU.phan * n && n >= DEU.van) may.push({ ma: 'deu', tro, n, phan: tot / n, tu: l[dau], den: l[dau + tot - 1] });
+    else if (n >= DUOI.van && l.reduce((s, x) => s + x, 0) >= DUOI.dai && o(.99) - o(.05) < DUOI.ti * (o(.5) - o(.05))) may.push({ ma: 'duoi', tro, n, giua: o(.5), lau: o(.99) });
+  }
+  if (nhom.size === 2) nhom.delete(''); // choi mot tro thi tong trung voi tro do
+  const thu = [...nhom.values()].filter(g => g.n >= VAN_IT);
+  for (const g of thu) { const lc = LC.filter(l => l * g.max < 1); g.ln = Math.max(...g.can.map(([s, q, s1, q1]) => Math.max(lnMay(s1, q1, L1), lnMay(s, q, lc)))); }
+  return { may, thu, van: luc.length };
+}
+// Sau khi biet da soi bao nhieu nhom: moi (nguoi, tro) la PHEP phep thu, xac suat nhan voi tong so phep thu. Tra ve muc va xac suat da chinh
+const chinhMay = (g, soThu) => { const p = Math.exp(Math.log(soThu * PHEP) - g.ln); return p < NGHI_MAY ? { muc: p < MAY_CAO ? 'cao' : 'vua', p } : null; };
+
+function soiHet(db, run, luc = Date.now()) {
+  const cau = new Map(), q = sql => cau.get(sql) ?? cau.set(sql, db.prepare(sql)).get(sql), tu = luc - CUA_SO * NGAY, luat = luatSoi(q, run, tu), ep = new Map(), may = [], hen = [];
+  const co = t => !!q('SELECT 1 FROM sqlite_master WHERE name = ?').get(t), coLive = co('lv_cuoc');
+  for (const x of q(`SELECT pid, van FROM choi_van INDEXED BY choi_van_ep WHERE instr(cb, '"ep":true') > 0`).iterate()) (ep.get(x.pid) ?? ep.set(x.pid, new Set()).get(x.pid)).add(x.van);
+  // Chi muc choi_van_mb (minhbach.js) du cot: khong mo dong choi_van nang vai KB. Moi nguoi mot cau doc ngan, khong giu anh chup lau
+  const doc = q('SELECT van, tro, luc, dat * 1.0 dat, tra * 1.0 tra, kb FROM choi_van INDEXED BY choi_van_mb WHERE pid = ? AND van IS NOT NULL AND luc >= ? ORDER BY van');
+  const docLive = coLive && q('SELECT ban, van luc, dat * 1.0 dat, tra * 1.0 tra FROM lv_cuoc WHERE pid = ? AND van >= ? AND tra IS NOT NULL AND hoan = 0');
+  const loc = function* (l) { for (const x of l) if (x.luc >= tu) yield { tro: BAN[x.ban] ?? x.ban, luc: x.luc, dat: x.dat, tra: x.tra }; };
+  let nguoi = 0, van = 0, soThu = 0;
+  for (const { id } of q("SELECT id FROM players WHERE loai = 'nguoi' AND name NOT LIKE 'da\\_xoa\\_%' ESCAPE '\\'").all()) {
+    let n = 0; const dem = function* (l) { for (const x of l) { n++; yield x; } };
+    const r = soiNguoi(dem(doc.all(id, tu)), coLive ? dem(loc(docLive.all(id, tu))) : [], luat, ep.get(id)); // all() nhanh hon iterate() gan nua
+    if (n) nguoi++; van += n; soThu += r.thu.length;
+    if (r.may.length) may.push({ id, dau: r.may });
+    for (const g of r.thu) if (g.ln > 4) hen.push({ id, g }); // duoi 4 thi khong bao gio dat nguong (can it nhat ln(PHEP / NGHI_MAY) = 9)
+  }
+  const maySo = new Map();
+  for (const { id, g } of hen) { const m = chinhMay(g, soThu); if (m) (maySo.get(id) ?? maySo.set(id, []).get(id)).push({ tro: g.tro, n: g.n, dat: g.d, nhan: g.t, cho: g.t - g.can[0][0], lech: Math.sqrt(g.can[0][1]), deu: g.n1 ? g.can[0][2] / g.n1 : null, ...m }); }
+  return { luc, ngay: CUA_SO, nguoi, van, may, thang: [...maySo].map(([id, dau]) => ({ id, dau: dau.sort((a, b) => a.p - b.p) })).sort((a, b) => a.dau[0].p - b.dau[0].p).slice(0, 200) };
+}
 
 function gan({ store, Err, admin, getPlayer, reason, qt, bao }) {
   const { db, q, audit } = store, loi = (s, m) => { throw new Err(s, m); }, khoaMat = store.khoa;
@@ -111,7 +215,23 @@ function gan({ store, Err, admin, getPlayer, reason, qt, bao }) {
     })).sort((a, b) => MUC[b.muc] - MUC[a.muc] || b.nguoi.length - a.nguoi.length).slice(0, 200);
   }
 
+  // ---- Soi may choi ho, thang qua may: moi luc mot luong phu, giu ket qua 10 phut ----
+  const file = q("SELECT file FROM pragma_database_list WHERE name = 'main'").get().file; let nho = null, dang = null, tatLuong = null;
+  const soi = () => dang ??= new Promise((ok, sai) => {
+    const w = new Worker(__filename, { workerData: { datkSoi: file } }), hen = setTimeout(() => { sai(new Error('Soi quá 2 phút nên đã dừng')); w.terminate(); }, 120000); hen.unref();
+    tatLuong = () => w.terminate();
+    w.once('message', m => { m.loi ? sai(new Error(m.loi)) : ok(nho = m.kq); w.terminate(); }); // maychoi.js cung nghe lenh nen luong khong tu het
+    w.once('error', sai); w.once('exit', () => { clearTimeout(hen); sai(new Error('Luồng soi dừng giữa chừng')); });
+  }).catch(e => { if (tatLuong) console.error(e); throw new Err(503, 'Chưa soi được số liệu ván. Đợi một lát rồi tải lại trang.'); }).finally(() => { dang = tatLuong = null; });
+  async function nghi() {
+    const kq = nho && Date.now() - nho.luc < 10 * PHUT ? nho : await soi(); // ten va khoa doc luc tra loi, khong giu cung ket qua
+    const ten = id => q("SELECT p.id, p.name ten, k.pid IS NOT NULL khoa FROM players p LEFT JOIN dtk_khoa k ON k.pid = p.id WHERE p.id = ? AND p.name NOT LIKE 'da\\_xoa\\_%' ESCAPE '\\'").get(id);
+    const gon = l => l.flatMap(({ id, dau }) => { const n = ten(id); return n ? [{ id, ten: n.ten, khoa: !!n.khoa, dau }] : []; });
+    return { luc: kq.luc, ngay: kq.ngay, nguoi: kq.nguoi, van: kq.van, may: gon(kq.may), thang: gon(kq.thang) };
+  }
+
   const routes = {
+    'GET /api/admin/datk/nghi': admin(nghi),
     'GET /api/admin/datk': admin(() => ({ vu: timVu(), khoa: q('SELECT k.pid id, p.name ten, k.at, k.ai, k.lydo FROM dtk_khoa k JOIN players p ON p.id = k.pid ORDER BY k.at DESC').all() })),
     'POST /api/admin/datk/khoa': admin(c => {
       const p = getPlayer(c.body.id), r = reason(c); if (typeof c.body.khoa !== 'boolean') loi(400, 'Dữ liệu không hợp lệ');
@@ -124,7 +244,15 @@ function gan({ store, Err, admin, getPlayer, reason, qt, bao }) {
     routes, thay, dangKy: thay, timVu,
     file: p => Object.hasOwn(TEP, p) ? TEP[p] : null,
     html: (f, d) => f === 'admin.html' ? d.replace('<a href="index.html">', '<a href="qt-datk.html">Nhiều tài khoản</a><a href="index.html">') : d,
-    dong: () => clearInterval(hen),
+    dong: () => { clearInterval(hen); const f = tatLuong; tatLuong = null; f?.(); },
   };
 }
-module.exports = { gan };
+module.exports = { gan, soiNguoi, chinhMay, luatSoi };
+
+// Khong dung moDoc cua baocao-dev-luong.js: no giu mot anh chup suot luc tinh
+if (!isMainThread && workerData?.datkSoi) {
+  let tra;
+  try { const db = new DatabaseSync(workerData.datkSoi, { readOnly: true }); db.exec('PRAGMA busy_timeout=5000; PRAGMA query_only=ON'); try { tra = { kq: soiHet(db, require('./maychoi.js').nap()) }; } finally { db.close(); } }
+  catch (e) { tra = { loi: e.stack || String(e) }; }
+  parentPort.postMessage(tra);
+}

@@ -1,8 +1,22 @@
-/* Thanh thong bao no hu (g/nohu.js). Nam o mep tren, chua cho hai ben cho nut Dong, khong nhan cham */
-#noHu{position:fixed;top:calc(6px + env(safe-area-inset-top));left:56px;right:56px;z-index:40;display:flex;align-items:center;gap:10px;height:36px;padding:0 14px 0 0;overflow:hidden;border:1px solid #f3cf7a;border-radius:18px;background:linear-gradient(#3a0d14f5,#1a0508f5);color:#ffeec9;font:600 15px/1 'Baloo 2',system-ui,sans-serif;box-shadow:0 4px 18px #000a,inset 0 1px #ffe9b055;pointer-events:none;opacity:0;visibility:hidden;transform:translateY(-14px);transition:opacity .25s,transform .25s,visibility 0s .25s}
-#noHu.hien{opacity:1;visibility:visible;transform:none;transition:opacity .25s,transform .25s}
-#noHu i{flex:none;align-self:stretch;display:grid;place-items:center;position:relative;z-index:1;padding:0 14px;border-radius:14px;background:linear-gradient(#ffe49a,#c98a1c);color:#3a0d14;font-style:normal;font-weight:800;font-size:13px}
-#noHu p{margin:0;flex:none;white-space:nowrap}
-#noHu b{color:#fff}#noHu strong{color:#ffd65c;font-size:17px}
-#noHu.tinh{height:auto;min-height:36px;transition:none;transform:none}#noHu.tinh p{flex:1;white-space:normal;line-height:1.3;padding:4px 0}
-@media(min-width:760px){#noHu{left:50%;right:auto;width:max-content;max-width:680px;translate:-50% 0}}
+/* Bien bao no hu (g/nohu.js): truot ngang tren dau man, chua cho hai ben cho nut Xem thu va nut Dong, khong nhan cham */
+#noHu{position:fixed;top:calc(4px + env(safe-area-inset-top));left:50%;z-index:40;display:flex;align-items:center;gap:8px;width:max-content;max-width:calc(100vw - 116px);height:48px;padding:0 18px 0 4px;border:2px solid #f3cf7a;border-radius:24px;background:linear-gradient(#7a0f1c,#2a040a);color:#ffeec9;font:600 13px/1.15 'Baloo 2',system-ui,sans-serif;box-shadow:0 4px 18px #000a,inset 0 1px #ffe9b055,0 0 22px #ffae3a77;pointer-events:none;opacity:0;visibility:hidden;translate:-50% 0;transform:translateX(100vw);transition:transform .45s cubic-bezier(.3,.8,.3,1),opacity .4s,visibility 0s .45s}
+#noHu.hien{opacity:1;visibility:visible;transform:none;transition:transform .55s cubic-bezier(.2,1.15,.35,1),opacity .25s}
+#noHu.ra{transform:translateX(-100vw);transition:transform .45s ease-in,opacity .4s,visibility 0s .45s}
+#noHu .nh-hinh{flex:none;width:40px;height:40px;border-radius:50%;border:2px solid #ffd96a;background:#3a0d14 center/cover;overflow:hidden}
+#noHu .nh-hinh img{display:block;width:100%;height:100%;object-fit:cover}
+#noHu p{margin:0;min-width:0;display:grid}
+#noHu p>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#noHu i{font-style:normal;font-weight:800;color:#ffd257}
+#noHu b{color:#fff}
+#noHu strong{flex:none;font:400 22px/1 'Paytone One','Baloo 2',sans-serif;color:#ffd83a;text-shadow:0 2px 0 #7a3a00,0 0 12px #ffae3a;font-variant-numeric:tabular-nums}
+/* xu bay quanh bien */
+#noHu u{position:absolute;width:16px;height:16px;background:url(../assets/generated/trong/lop/chipdo.webp) 50%/contain no-repeat;text-decoration:none;opacity:0}
+#noHu.hien:not(.tinh) u{animation:nh-xu 1.1s ease-out infinite}
+@keyframes nh-xu{0%{opacity:0;transform:translateY(0) scale(.5)}20%{opacity:1}100%{opacity:0;transform:translateY(34px) rotate(300deg) scale(1.1)}}
+#noHu.tinh,#noHu.tinh.hien{height:auto;min-height:48px;transition:none;transform:none}
+@media(max-width:420px){#noHu{gap:6px;padding-right:12px;font-size:11.5px}#noHu strong{font-size:17px}}
+@media(min-width:600px){#noHu{max-width:min(620px,calc(100vw - 190px))}}
+/* o sanh: nam duoi hang vi, nut Doi chip */
+body>#noHu{top:calc(68px + env(safe-area-inset-top));max-width:calc(100vw - 16px)}
+/* ban Baccarat, Rong Ho man doc: hang dau co nut Luat choi, bien xuong duoi no */
+@media(orientation:portrait) and (max-width:699px){#dlg:is(.g-baccarat,.g-longho)>#noHu{top:calc(52px + env(safe-area-inset-top))}}

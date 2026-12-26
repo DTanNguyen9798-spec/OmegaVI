@@ -14,15 +14,18 @@ const NGAY = 864e5, GIU = 30 * NGAY;
 
 // Dung lai dung cong thuc cua ban choi don: nap ca bo tro nhu sanh (maychoi.js), chi lay phan luat
 const L = napTro();
-const { bnShoe, bnLhWin, bnLhBack, bnBacPlay, bnBacBack, bnRouMul, BN_OUT, SB, sbBack, XD, tron } = L('({ bnShoe, bnLhWin, bnLhBack, bnBacPlay, bnBacBack, bnRouMul, BN_OUT, SB, sbBack, XD, tron })');
+const { bnShoe, bnLhWin, bnLhBack, bnBacPlay, bnBacBack, BN_BAC_CUA, bnRouMul, BN_OUT, SB, sbBack, XD, tron } = L('({ bnShoe, bnLhWin, bnLhBack, bnBacPlay, bnBacBack, BN_BAC_CUA, bnRouMul, BN_OUT, SB, sbBack, XD, tron })');
 // Quan tri doi muc tra thi tinh bang chinh g/tile.js roi tra bang ve mac dinh ngay
 const traTheo = (id, tile, b, kq) => { const i = JSON.stringify(id); return Number(L(`TILE.ap(${JSON.stringify({ [id]: tile })}, ${i}); { const x = TILE.ban(${i}, ${JSON.stringify(b)}, ${JSON.stringify(kq)}); TILE.ap({}, ${i}); x; }`)); };
 const tong = o => Object.values(o).reduce((a, b) => a + b, 0);
+// Giay Baccarat, Rong Ho giu thu tu tu van truoc. Chi khi co cam ket (DEV) moi xep lai nhu moi, de ket qua chi phu thuoc so cua van
+const SHOE_MOI = L('BN_SHOE.slice()');
+const xepLaiShoe = () => L('BN_SHOE').splice(0, SHOE_MOI.length, ...SHOE_MOI);
 
 // cua: cac cua hop le; rut(r): r(n) la so deu trong [0, n); ma: ghi vao bang cau; tra: tong nhan lai (gom chip dat); dien: mili giay hoat canh
 const LUAT = {
   longho: { cua: ['d', 't', 'h'], rut: r => { const [d, t] = bnShoe(2, r); return { d, t, win: bnLhWin(d, t) }; }, ma: k => k.win, tra: (b, k) => bnLhBack(b, k.win), dien: () => 3800 },
-  baccarat: { cua: ['p', 'b', 't'], rut: r => { const l = bnShoe(6, r); let i = 0; return bnBacPlay(() => l[i++]); }, ma: k => k.win, tra: (b, k) => bnBacBack(b, k.win), dien: k => 5400 + 1700 * (k.p.length + k.b.length - 4) },
+  baccarat: { cua: BN_BAC_CUA, rut: r => { const l = bnShoe(6, r); let i = 0; return bnBacPlay(() => l[i++]); }, ma: k => k.win, tra: (b, k) => bnBacBack(b, k), dien: k => 5400 + 1700 * (k.p.length + k.b.length - 4) },
   roulette: { cua: [...Array.from({ length: 37 }, (_, i) => 'n' + i), ...Object.keys(BN_OUT)], rut: r => ({ n: r(37) }), ma: k => k.n, tra: (b, k) => Object.entries(b).reduce((s, [c, v]) => s + v * bnRouMul(c, k.n), 0), dien: () => 5200 },
   sicbo: { cua: Object.keys(SB), rut: r => ({ d: [r(6) + 1, r(6) + 1, r(6) + 1] }), ma: k => tong(k.d), tra: (b, k) => sbBack(b, k.d), dien: () => 2800 },
   xocdia: { cua: Object.keys(XD), rut: r => ({ d: [r(2), r(2), r(2), r(2)] }), ma: k => tong(k.d), tra: (b, k) => Object.entries(b).reduce((s, [c, v]) => s + (XD[c][2](tong(k.d)) ? tron(v * XD[c][1]) : 0), 0), dien: () => 2800 },
@@ -40,10 +43,13 @@ const BANG = `
   CREATE TABLE IF NOT EXISTS lv_ngoai(ma TEXT PRIMARY KEY, pid INTEGER NOT NULL, dat INTEGER NOT NULL, tra INTEGER, huy INTEGER NOT NULL DEFAULT 0, luc INTEGER NOT NULL) WITHOUT ROWID;`;
 
 // nhip: { dat, khoa, xem } mili giay, dien la he so hoat canh; rnd: chi bai kiem thu moi doi. Mac dinh la crypto.randomInt
-function taoLive({ store, Err, playerOf, mine, putW, tat = () => false, tile = () => undefined, nhip = {}, rnd = n => crypto.randomInt(n), env = process.env, chan = () => {}, banThem = {}, vaoBan = () => false }) { // chan(pid, them, van): chi ban DEV truyen vao. banThem: { ma ban: ma tro }, ban rieng cung luat va muc tra voi tro do; ai vao duoc do vaoBan(ma, pid) quyet
+function taoLive({ store, Err, playerOf, mine, putW, tat = () => false, tile = () => undefined, nhip = {}, rnd = n => crypto.randomInt(n), env = process.env, chan = () => {}, nha = () => {}, traVe = () => {}, hu: hu0 = null, onHu = () => {}, cb = null, banThem = {}, vaoBan = () => false }) { // chan(pid, them, van), nha(pid, so, van), traVe(pid, so, luc), hu(id): { n, x } hay null la muc no hu dang bat, cb (cam ket bam, congbang.js): chi ban DEV truyen vao. banThem: { ma ban: ma tro }, ban rieng cung luat va muc tra voi tro do; ai vao duoc do vaoBan(ma, pid) quyet
   const { db, q, tx } = store, N = { dat: 15000, khoa: 1200, xem: 4000, dien: 1, gom: 400, ...nhip };
   const loi = (st, m, them) => { throw new Err(st, m, them); };
   db.exec(BANG);
+  // No hu (chi DEV): so rut tu hat da cam ket cua van nen phai co cb. hu: phan no hu nam trong cot tra; huThu: so thu may trong day so cua van la luot rut hu cua nguoi do
+  const coHu = !!(hu0 && cb), hu = coHu ? hu0 : () => null;
+  if (coHu) for (const k of ['hu', 'huThu']) if (!q("SELECT 1 FROM pragma_table_info('lv_cuoc') WHERE name = ?").get(k)) db.exec(`ALTER TABLE lv_cuoc ADD COLUMN ${k} INTEGER NOT NULL DEFAULT 0`);
 
   // ---- Vi Live ----
   const vi = pid => q('SELECT chip FROM lv_vi WHERE pid = ?').get(pid)?.chip ?? 0;
@@ -55,11 +61,11 @@ function taoLive({ store, Err, playerOf, mine, putW, tat = () => false, tile = (
   function hoan(dk = '', ...a) {
     return tx(() => {
       const l = q(`SELECT van, ban, pid, dat FROM lv_cuoc WHERE tra IS NULL${dk}`).all(...a);
-      for (const c of l) { cong(c.pid, c.dat); q('UPDATE lv_cuoc SET tra = dat, hoan = 1 WHERE van = ? AND ban = ? AND pid = ?').run(c.van, c.ban, c.pid); }
+      for (const c of l) { cong(c.pid, c.dat); traVe(c.pid, c.dat, c.van); q('UPDATE lv_cuoc SET tra = dat, hoan = 1 WHERE van = ? AND ban = ? AND pid = ?').run(c.van, c.ban, c.pid); }
       return l.length;
     });
   }
-  const don = () => { const m = Date.now() - GIU; q('DELETE FROM lv_cuoc WHERE van < ? AND tra IS NOT NULL').run(m); q('DELETE FROM lv_van WHERE van < ?').run(m); q('DELETE FROM lv_lenh WHERE luc < ?').run(Date.now() - 600000); };
+  const don = () => { const m = Date.now() - GIU; q('DELETE FROM lv_cuoc WHERE van < ? AND tra IS NOT NULL').run(m); q('DELETE FROM lv_van WHERE van < ?').run(m); q('DELETE FROM lv_lenh WHERE luc < ?').run(Date.now() - 600000); cb?.don(m); };
   const daHoan = hoan();
   if (daHoan) console.log(`Casino Live: đã hoàn chip cho ${daHoan} cược của ván bị ngắt.`);
   tx(don);
@@ -73,7 +79,7 @@ function taoLive({ store, Err, playerOf, mine, putW, tat = () => false, tile = (
   const con = b => Math.max(0, b.den - Date.now());
   const goi = (ten, o) => `event:${ten}\ndata:${JSON.stringify(o)}\n\n`;
   const toi = (b, pid) => {
-    const c = b.cuoc.get(pid), cu = q('SELECT van, dat, tra, hoan FROM lv_cuoc WHERE pid = ? AND ban = ? AND tra IS NOT NULL ORDER BY van DESC LIMIT 1').get(pid, b.id);
+    const c = b.cuoc.get(pid), cu = q(`SELECT van, dat, tra, hoan${coHu ? ', hu' : ''} FROM lv_cuoc WHERE pid = ? AND ban = ? AND tra IS NOT NULL ORDER BY van DESC LIMIT 1`).get(pid, b.id);
     return { chip: vi(pid), van: b.van, cua: c?.cua ?? {}, dat: c?.dat ?? 0, treo: treo(pid), cu };
   };
   const dong1 = (b, pid) => { const c = b.cuoc.get(pid); return [c?.ten ?? b.ngoi.get(pid).ten, c?.dat ?? 0, c?.cua ?? {}]; };
@@ -109,9 +115,10 @@ function taoLive({ store, Err, playerOf, mine, putW, tat = () => false, tile = (
     const tam = tat(b.goc);
     if (tam || !b.ngoi.size) { vaoPha(b, 'nghi', 0); phat(b, goi('nghi', { tam, roi })); if (b.ngoi.size) hen(b, 5000, moVan); return; }
     b.van = vanCuoi = Math.max(vanCuoi + 1, Date.now());
-    b.tile = tile(b.goc); // van nay tra theo muc luc mo van
+    b.hu = hu(b.goc); b.tile = tile(b.goc); // van nay tra theo muc luc mo van
+    cb?.mo(b.van, b.id, { tile: b.tile ?? null, hu: b.hu }); // cam ket truoc khi nhan cuoc dau tien
     vaoPha(b, 'dat', N.dat); hen(b, N.dat, khoa);
-    phat(b, goi('van', { van: b.van, con: N.dat, lau: N.dat, n: b.ngoi.size, roi }), pid => goi('toi', toi(b, pid)));
+    phat(b, goi('van', { van: b.van, con: N.dat, lau: N.dat, n: b.ngoi.size, roi, ...(coHu && { hu: b.hu }) }), pid => goi('toi', toi(b, pid)));
   }
   function khoa(b) {
     vaoPha(b, 'khoa', N.khoa); xa(b); hen(b, N.khoa, mo);
@@ -119,23 +126,32 @@ function taoLive({ store, Err, playerOf, mine, putW, tat = () => false, tile = (
   }
   // Da khoa cuoc roi moi rut. Rut, tra chip va ghi van nam trong mot giao dich
   function mo(b) {
-    const kq = b.luat.rut(rnd);
+    const st = cb?.lay(b.van, b.id);
+    if (cb && !st) throw new Error(`Mất hạt đã cam kết của ván ${b.van}`); // khong rut bang so khac: ngat() hoan chip
+    if (st) xepLaiShoe();
+    const kq = b.luat.rut(st ? st.so : rnd);
     const ds = tx(() => {
-      const l = q('SELECT pid, cua, dat FROM lv_cuoc WHERE van = ? AND ban = ? AND tra IS NULL').all(b.van, b.id);
+      const l = q('SELECT pid, cua, dat FROM lv_cuoc WHERE van = ? AND ban = ? AND tra IS NULL ORDER BY pid').all(b.van, b.id);
       for (const c of l) {
         c.tra = b.tile === undefined ? b.luat.tra(JSON.parse(c.cua), kq) : traTheo(b.goc, b.tile, JSON.parse(c.cua), kq);
         if (!Number.isSafeInteger(c.tra) || c.tra < 0) throw new Error(`Số trả sai: ${c.tra}`);
-        q('UPDATE lv_cuoc SET tra = ? WHERE van = ? AND ban = ? AND pid = ?').run(c.tra, b.van, b.id, c.pid);
+        if (c.tra) traVe(c.pid, c.tra, b.van); // gioi han thua khong tinh no hu
+        // Moi nguoi mot luot, rut sau ket qua, theo thu tu ma tai khoan; muc hu chot luc mo van
+        if (b.hu) { c.hu = st.so(b.hu.n) === 0 ? c.dat * b.hu.x : 0; c.tra += c.hu; if (!Number.isSafeInteger(c.tra)) throw new Error(`Số trả sai: ${c.tra}`); q('UPDATE lv_cuoc SET tra = ?, hu = ?, huThu = ? WHERE van = ? AND ban = ? AND pid = ?').run(c.tra, c.hu, st.thu(), b.van, b.id, c.pid); }
+        else q('UPDATE lv_cuoc SET tra = ? WHERE van = ? AND ban = ? AND pid = ?').run(c.tra, b.van, b.id, c.pid);
         if (c.tra) cong(c.pid, c.tra);
       }
       if (l.length) {
         q('INSERT INTO lv_van VALUES(?, ?, ?, ?, ?, ?)').run(b.van, b.id, JSON.stringify(kq), l.length, l.reduce((s, c) => s + c.dat, 0), l.reduce((s, c) => s + c.tra, 0));
         q('INSERT INTO plays VALUES(?, ?) ON CONFLICT(game) DO UPDATE SET n = n + excluded.n').run(b.goc, l.length);
       }
+      st?.luu(l.length);
       return l;
     });
     b.kq = kq; b.cau = [...b.cau, b.luat.ma(kq)].slice(-72); b.dien = Math.round(b.luat.dien(kq) * N.dien);
-    b.ra = ds.map(c => [b.cuoc.get(c.pid)?.ten ?? '', c.dat, c.tra]);
+    b.ra = ds.map(c => [b.cuoc.get(c.pid)?.ten ?? '', c.dat, c.tra, ...(c.hu ? [c.hu] : [])]);
+    // Tin no hu cho ca sanh doi trinh duyet dien xong ket qua
+    const trung = ds.filter(c => c.hu); if (trung.length) setTimeout(() => { if (!dung) trung.forEach(c => onHu({ ten: q('SELECT name FROM players WHERE id = ?').get(c.pid)?.name, tro: b.goc, chip: c.hu })); }, b.dien + 500).unref();
     const co = new Set(ds.map(c => c.pid));
     vaoPha(b, 'mo', b.dien + N.xem); hen(b, b.lau, moVan);
     phat(b, goi('mo', { van: b.van, con: b.lau, lau: b.lau, dien: b.dien, kq, ra: b.ra, cau: b.cau }), pid => co.has(pid) ? goi('toi', toi(b, pid)) : '');
@@ -148,15 +164,15 @@ function taoLive({ store, Err, playerOf, mine, putW, tat = () => false, tile = (
   // ---- Noi (SSE) ----
   function chup(b) {
     const ds = [...new Set([...b.ngoi.keys(), ...b.cuoc.keys()])].map(pid => dong1(b, pid));
-    return { ban: b.id, van: b.van, pha: b.pha, tam: b.pha === 'nghi' && tat(b.goc), con: con(b), lau: b.lau, dien: b.dien, n: b.ngoi.size, ds, kq: b.kq, ra: b.ra, cau: b.cau };
+    return { ban: b.id, van: b.van, pha: b.pha, tam: b.pha === 'nghi' && tat(b.goc), con: con(b), lau: b.lau, dien: b.dien, n: b.ngoi.size, ds, kq: b.kq, ra: b.ra, cau: b.cau, ...(coHu && { hu: b.pha === 'nghi' ? hu(b.goc) : b.hu }) };
   }
   function roi(b, k) {
     if (!k.song) return; k.song = false; noi--; clearInterval(k.nhip);
     const g = b.ngoi.get(k.pid); g.noi.delete(k);
     if (!g.noi.size) { b.ngoi.delete(k.pid); if (!dung) { b.ten.set(k.pid, g.ten); doi(b, k.pid); } }
   }
-  function kiemPhien(b) { // phien het han, dang xuat hay bi khoa thi moi ra
-    for (const [pid, g] of b.ngoi) for (const k of g.noi) if (playerOf(k.c)?.id !== pid) { ghi(k.res, goi('het', {})); k.res.end(); roi(b, k); }
+  function kiemPhien(b) { // phien het han, dang xuat, bi khoa, hay het quyen vao ban rieng thi moi ra
+    for (const [pid, g] of b.ngoi) for (const k of g.noi) if (playerOf(k.c)?.id !== pid || (b.id !== b.goc && !vaoBan(b.id, pid))) { ghi(k.res, goi('het', {})); k.res.end(); roi(b, k); }
   }
   function nghe(c) {
     const b = banVao(c.query.get('ban'), c.player.id), p = c.player, res = c.res;
@@ -192,7 +208,8 @@ function taoLive({ store, Err, playerOf, mine, putW, tat = () => false, tile = (
     const cu = b.cuoc.get(pid), them = tong(cua), moi = { ...cu?.cua }, dat = (cu?.dat ?? 0) + them;
     if (dat > TOI_DA) loi(400, 'Mỗi ván đặt tối đa 1.000.000.000 chip.');
     for (const [k, v] of l) moi[k] = (moi[k] ?? 0) + v;
-    chan(pid, them, dat);
+    cb?.gop(b.van, b.id, pid, c.body); // sai cam ket thi ca lenh huy
+    chan(pid, them, dat, b.van); // b.van: luc mo van, cuoc tinh vao ngay do nhu luc rut va luc tra
     tru(pid, them);
     q('INSERT INTO lv_lenh VALUES(?, ?, ?)').run(pid, ma, Date.now());
     q('INSERT INTO lv_cuoc(van, ban, pid, cua, dat) VALUES(?, ?, ?, ?, ?) ON CONFLICT DO UPDATE SET cua = excluded.cua, dat = excluded.dat').run(b.van, b.id, pid, JSON.stringify(moi), dat);
@@ -202,7 +219,7 @@ function taoLive({ store, Err, playerOf, mine, putW, tat = () => false, tile = (
   function xoa(c) {
     dungNguoi(c);
     const b = layBan(c.body.ban), pid = c.player.id, r = b.cuoc.get(pid); moCuoc(b, c.body.van);
-    if (r) { hoanTra(pid, r.dat); q('DELETE FROM lv_cuoc WHERE van = ? AND ban = ? AND pid = ?').run(b.van, b.id, pid); b.cuoc.delete(pid); sauDo(b, pid); }
+    if (r) { cb?.bo(b.van, b.id, pid); hoanTra(pid, r.dat); nha(pid, r.dat, b.van); q('DELETE FROM lv_cuoc WHERE van = ? AND ban = ? AND pid = ?').run(b.van, b.id, pid); b.cuoc.delete(pid); sauDo(b, pid); }
     return toi(b, pid);
   }
   const baoVi = pid => setImmediate(() => { if (!dung) for (const b of Object.values(ban)) gui1(b, pid); });
@@ -221,15 +238,19 @@ function taoLive({ store, Err, playerOf, mine, putW, tat = () => false, tile = (
   }
   const sanh = c => {
     const p = playerOf(c);
-    return { ban: Object.values(ban).filter(b => b.id === b.goc).map(b => ({ id: b.id, pha: tat(b.id) ? 'dong' : b.pha, n: b.ngoi.size, cau: b.pha === 'mo' ? b.cau.slice(0, -1).slice(-8) : b.cau.slice(-8) })), toi: p ? { chip: vi(p.id), treo: treo(p.id) } : null };
+    return { ban: Object.values(ban).filter(b => b.id === b.goc).map(b => ({ id: b.id, pha: tat(b.id) ? 'dong' : b.pha, con: con(b), n: b.ngoi.size, cau: b.pha === 'mo' ? b.cau.slice(0, -1).slice(-8) : b.cau.slice(-8) })), toi: p ? { chip: vi(p.id), treo: treo(p.id) } : null };
   };
+
+  // Cam ket cua van dang nhan cuoc: trinh duyet DEV hoi truoc khi dat
+  const hoiCamKet = c => { const b = banVao(c.query.get('ban'), c.player.id); return b.pha === 'nghi' ? {} : { van: b.van, camKet: cb.camKet(b.van, b.id) }; };
 
   return {
     routes: ({ pub, player }) => ({
+      ...(cb && { 'GET /api/congbang/live': player(0, hoiCamKet) }),
       'GET /api/live': pub(0, sanh), 'GET /api/live/nghe': player(0, nghe),
       'POST /api/live/dat': player(4096, dat), 'POST /api/live/xoa': player(1024, xoa), 'POST /api/live/nap': player(1024, nap), 'POST /api/live/rut': player(1024, rut),
     }),
-    ban, daHoan, cong: congNgoai({ store, vi, tru, cong, hoanTra, loi, env, chan }),
+    ban, daHoan, cong: congNgoai({ store, vi, tru, cong, hoanTra, loi, env, chan, nha, traVe }),
     // Doi chieu so sach: tra ve danh sach sai lech, rong la khop
     kiem: () => [
       ...q('SELECT pid, chip, nap - rut - dat + tra AS phai FROM lv_vi WHERE chip <> nap - rut - dat + tra').all(),
@@ -244,7 +265,7 @@ function taoLive({ store, Err, playerOf, mine, putW, tat = () => false, tile = (
 // Bat bang bien moi truong CASINO_NGOAI=<ten bo noi>. Ban noi bo o tren khong di qua lop nay.
 const NHA_CUNG_CAP = {}; // ten -> env => bo noi
 const HAM_CONG = ['dsBan', 'vaoBan'];
-function congNgoai({ store: { q, tx }, vi, tru, cong, hoanTra, loi, env, chan }) {
+function congNgoai({ store: { q, tx }, vi, tru, cong, hoanTra, loi, env, chan, nha, traVe }) {
   const ten = env.CASINO_NGOAI;
   if (!ten) return null;
   if (!Object.hasOwn(NHA_CUNG_CAP, ten)) throw new Error(`CASINO_NGOAI=${ten}: chưa có bộ nối này. Xem docs/cong-casino.md`);
@@ -266,7 +287,7 @@ function congNgoai({ store: { q, tx }, vi, tru, cong, hoanTra, loi, env, chan })
       const r = lay(ma) ?? loi(404, 'Không có lệnh đặt này.');
       if (r.huy || (r.tra !== null && r.tra !== so)) loi(409, 'Lệnh đặt này đã hủy hoặc đã trả số khác.');
       if (r.tra !== null) return { chip: vi(r.pid), lap: true };
-      q('UPDATE lv_ngoai SET tra = ? WHERE ma = ?').run(duong(so), r.ma); cong(r.pid, so);
+      q('UPDATE lv_ngoai SET tra = ? WHERE ma = ?').run(duong(so), r.ma); cong(r.pid, so); traVe(r.pid, so, r.luc);
       return { chip: vi(r.pid) };
     }),
     huy: ({ pid, ma }) => tx(() => {
@@ -274,9 +295,9 @@ function congNgoai({ store: { q, tx }, vi, tru, cong, hoanTra, loi, env, chan })
       if (!r) { q('INSERT INTO lv_ngoai VALUES(?, ?, 0, NULL, 1, ?)').run(k, pid, Date.now()); return { chip: vi(pid) }; } // huy toi truoc dat: ghi lai de lenh dat den muon bi tu choi
       if (r.huy) return { chip: vi(r.pid), lap: true };
       if (r.tra !== null) loi(409, 'Lệnh đặt này đã trả, không hủy được.');
-      hoanTra(r.pid, r.dat); q('UPDATE lv_ngoai SET huy = 1 WHERE ma = ?').run(r.ma);
+      hoanTra(r.pid, r.dat); nha(r.pid, r.dat, r.luc); q('UPDATE lv_ngoai SET huy = 1 WHERE ma = ?').run(r.ma);
       return { chip: vi(r.pid) };
     }),
   };
 }
-module.exports = { traTheo, taoLive, LUAT, NHA_CUNG_CAP };
+module.exports = { traTheo, taoLive, LUAT, xepLaiShoe, NHA_CUNG_CAP };

@@ -47,7 +47,7 @@ Dở (dùng được nhưng chưa phải bản cuối):
 - H4 macu, makhi, H5 ththuyen: ĐÃ XONG đủ cỡ (24/12, chưa xem trong game).
 
 Chưa làm:
-- H1: ĐÃ XONG đủ 17 hình, chữ "PHÚC" đọc được (24/12). Còn yếu: slcuoi rối ở cỡ 64 px, slbanh và slbuoi còn viền gãy góc.
+- H1: ĐÃ XONG đủ 17 hình, chữ "PHÚC" đọc được (24/12). Còn yếu: slcuoi rối ở cỡ 64 px, slbanh và slbuoi còn viền gãy góc. (Đã vẽ lại 24/12.)
 - H5 kbngoc: ĐÃ XONG (24/12, chưa xem trong game).
 - README của `nguon/`: ĐÃ THÊM sauo.py, slhinh.py, vatpham.py.
 
@@ -125,7 +125,7 @@ Làm tiếp, theo thứ tự:
 1. Gộp `claude/dung-hinh-local` vào nhánh làm việc của cloud (cloud có 8 commit sau `80fc7e2`, chưa gộp ở máy). Chạy đủ `node --test`; agent Opus review chỗ đụng chip và quyền, kèm dòng `datk.js` ở trên.
 2. Lệnh chờ duyệt có từ trước khi có cột `n`: bị từ chối với câu "Số dư đã đổi", chưa đúng lý do. Vẫn an toàn, chỉ sửa câu báo.
 3. Nén hoặc tách hình rồng, phượng ở bảng quảng cáo (1,7 MB), không giảm chất lượng nhìn thấy.
-4. Việc hình còn yếu: `slcuoi` rối ở 64 px, `slbanh` và `slbuoi` viền gãy góc; mũ, cuốc ở ô Leo Tháp; chữ "Lộc" ở ô Vòng Quay tối.
+4. Việc hình còn yếu: `slcuoi` rối ở 64 px, `slbanh` và `slbuoi` viền gãy góc; mũ, cuốc ở ô Leo Tháp; chữ "Lộc" ở ô Vòng Quay tối. (Đã xong 24/12.)
 
 Chờ chủ dự án, đừng tự chọn:
 - Ngưỡng 10 triệu chip/ngày tính theo từng người nhận, chia nhiều tài khoản thì qua. `datk.js` chỉ cảnh báo khi chung trình duyệt. Muốn chặn cần thêm ngưỡng tổng cả ngày.

@@ -11,12 +11,16 @@ const GAMES = [
   { id: 'caothap', name: 'Cao Thấp', cat: 'card', sec: 0, ready: 1, bg: '#5b7bff,#33118f' },
   { id: 'xocdia', name: 'Xóc Đĩa', cat: 'dice', sec: 0, ready: 1, fresh: 1, bg: '#ff4d7a,#5b1190' },
   { id: 'tienlen', name: 'Tiến Lên', cat: 'card', sec: 1, ready: 1, fresh: 1, bg: '#ff6a4d,#8a1050' },
+  { id: 'samloc', name: 'Sâm Lốc', cat: 'card', sec: 1, ready: 1, fresh: 1, bg: '#2f9a8a,#04261a' },
   { id: 'demla', name: 'Tiến Lên Đếm Lá', cat: 'card', sec: 1, ready: 1, fresh: 1, bg: '#c43a5e,#2a0620' },
   { id: 'phom', name: 'Phỏm', cat: 'card', sec: 1, ready: 1, fresh: 1, bg: '#19c9c0,#0b3f8a' },
+  { id: 'lieng', name: 'Liêng', cat: 'card', sec: 0, ready: 1, fresh: 1, bg: '#2a3f7a,#080c1c' },
+  { id: 'maubinh', name: 'Mậu Binh', cat: 'card', sec: 0, ready: 1, fresh: 1, bg: '#4a2a63,#0f0716' },
   { id: 'baicao', name: 'Bài Cào', cat: 'card', sec: 0, ready: 1, fresh: 1, bg: '#a3202c,#1c0508' },
   { id: 'poker', name: 'Poker Năm Lá', cat: 'card', sec: 0, ready: 1, fresh: 1, bg: '#a24dff,#3b0f8f' },
   { id: 'pokerdoi', name: 'Poker Đổi Bài', cat: 'card', sec: 0, ready: 1, fresh: 1, bg: '#1d6fb8,#061a33' },
   { id: 'loto', name: 'Lô Tô', cat: 'table', sec: 0, ready: 1, fresh: 1, bg: '#b4442a,#2a0a05' },
+  { id: 'duathu', name: 'Đua Thú', cat: 'table', sec: 0, ready: 1, fresh: 1, bg: '#8a5229,#140a20' },
   { id: 'vongquay', name: 'Vòng Quay Lộc', cat: 'table', sec: 0, ready: 1, fresh: 1, bg: '#d8342c,#3a0610' },
   { id: 'denlong', name: 'Phố Đèn Lồng', cat: 'reel', sec: 1, ready: 1, fresh: 1, bg: '#4a5cff,#1a1160' },
   { id: 'caoboi', name: 'Thị Trấn Bụi Đỏ', cat: 'reel', sec: 0, ready: 1, fresh: 1, bg: '#ff8a2e,#7a1a10' },
@@ -27,6 +31,7 @@ const GAMES = [
   { id: 'luoi', name: 'Mẻ Lưới Đầy', cat: 'fun', sec: 1, ready: 1, fresh: 1, bg: '#2b9dff,#101f86' },
   { id: 'mientay', name: 'Sông Nước Miền Tây', cat: 'fun', sec: 1, ready: 1, fresh: 1, bg: '#5ad83a,#0a5aa0' },
   { id: 'vucsau', name: 'Vực Sâu', cat: 'fun', sec: 1, ready: 1, fresh: 1, bg: '#a84aff,#0c0a3c' },
+  { id: 'sanquai', name: 'Săn Thủy Quái', cat: 'fun', sec: 1, ready: 1, fresh: 1, bg: '#e8381f,#14060c' },
   { id: 'longcung', name: 'Long Cung', cat: 'fun', sec: 1, ready: 1, fresh: 1, bg: '#2ad8a0,#04363a' },
   { id: 'bangcuc', name: 'Biển Băng', cat: 'fun', sec: 1, ready: 1, fresh: 1, bg: '#8ae0ff,#1c4a78' },
   { id: 'dieu', name: 'Diều Gặp Gió', cat: 'fun', sec: 1, ready: 1, fresh: 1, bg: '#5cd0ff,#2a4fc4' },
@@ -67,7 +72,8 @@ const SK_NOI = { '': 'Chỉ trong mục Sự kiện', popup: 'Cửa sổ khi đ�
 const SK_KIEU = { anh: 'Hình, chữ và nút', muc: 'Bảng mức thưởng', nv: 'Danh sách nhiệm vụ' };
 const SK_DK = { '': 'Mọi người', moi: 'Tài khoản mới', diemdanh: 'Có chuỗi điểm danh' };
 // Tung phan thuong nhan rieng cua mot su kien: ma dung cho w.claims, w.prog va gui len may chu
-const skMoc = p => p.type === 'mission' && p.moc?.length ? p.moc.map((m, i) => ({ ...m, ma: `${p.id}-m${i + 1}`, tien: p.kieu === 'nv' ? `${p.id}-m${i + 1}` : p.id, game: p.kieu === 'nv' ? m.game : p.game }))
+// m.so: so co dinh cua muc (server.js cleanPromo cap luc luu); du lieu cu chua co thi la vi tri
+const skMoc = p => p.type === 'mission' && p.moc?.length ? p.moc.map((m, i) => ({ ...m, ma: `${p.id}-m${m.so ?? i + 1}`, tien: p.kieu === 'nv' ? `${p.id}-m${m.so ?? i + 1}` : p.id, game: p.kieu === 'nv' ? m.game : p.game }))
   : [{ ma: p.id, tien: p.id, ten: '', game: p.game, goal: p.type === 'mission' ? p.goal : 0, reward: p.reward, amount: p.amount }];
 // Xong mot van o tro id: cong tien do cho moi nhiem vu hop voi tro do
 const skTien = (prog, promos, id) => { for (const p of promos) if (p.type === 'mission') for (const k of new Set(skMoc(p).filter(m => !m.game || m.game === id).map(m => m.tien))) prog[k] = (prog[k] || 0) + 1; };
@@ -85,11 +91,11 @@ const activePromos = () => CFG.promos.filter(promoLive);
 
 // ===== Muc cua tung sanh (dan moi vien, chip moi van) do quan tri dat: CFG.sanh = { tro: { sanh: [muc] } }. Khong dat thi tro giu muc cua minh =====
 const SANH_BAN = [{ id: 'thuong', ten: 'Sảnh Thường', muc: [100, 500] }, { id: 'lon', ten: 'Sảnh Lớn', muc: [1000, 5000] }], SANH_BAI = [{ id: 'chinh', ten: 'Sảnh chính', muc: [10, 50, 100, 500] }];
-const SANH = { ...Object.fromEntries(['luoi', 'mientay', 'vucsau', 'longcung', 'bangcuc'].map(id => [id, SANH_BAN])), ...Object.fromEntries(['tienlen', 'demla', 'phom', 'xidach', 'caothap', 'baicao', 'poker', 'pokerdoi', 'baccarat'].map(id => [id, SANH_BAI])) };
+const SANH = { ...Object.fromEntries(['luoi', 'mientay', 'vucsau', 'sanquai', 'longcung', 'bangcuc'].map(id => [id, SANH_BAN])), ...Object.fromEntries(['tienlen', 'samloc', 'demla', 'phom', 'xidach', 'caothap', 'lieng', 'maubinh', 'baicao', 'poker', 'pokerdoi', 'baccarat'].map(id => [id, SANH_BAI])) };
 // Tro da doc muc tu day. Chua noi thi quan tri va may chu khong nhan muc rieng (neu nhan, nguoi choi dat muc cu se bi ghi nghi van oan)
-const SANH_NOI = ['luoi', 'mientay', 'vucsau', 'longcung', 'bangcuc', 'phom', 'baicao', 'poker', 'pokerdoi', 'tienlen', 'demla', 'xidach', 'caothap', 'baccarat'];
+const SANH_NOI = ['luoi', 'mientay', 'vucsau', 'sanquai', 'longcung', 'bangcuc', 'phom', 'baicao', 'poker', 'pokerdoi', 'tienlen', 'samloc', 'demla', 'xidach', 'caothap', 'baccarat', 'lieng', 'maubinh'];
 // Dem La giu truoc 26 lan muc nen tran thap hon (26 x muc <= 10 trieu)
-const sanhGioi = id => SANH[id] === SANH_BAN ? { min: 10, max: 1e5, tu: 1, den: 4 } : { min: 10, max: id === 'demla' ? 384615 : 1e7, tu: 1, den: 5 };
+const sanhGioi = id => SANH[id] === SANH_BAN ? { min: 10, max: 1e5, tu: 1, den: 4 } : { min: 10, max: id === 'demla' ? 384615 : id === 'lieng' ? 2500000 : 1e7, tu: 1, den: 5 };
 // '' la hop le, nguoc lai la cau bao loi. Muc tang dan qua ca cac sanh cua tro
 function kiemSanh(id, c) {
   if (!SANH_NOI.includes(id)) return 'Trò này chưa chỉnh được mức.';

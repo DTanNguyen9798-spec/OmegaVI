@@ -79,6 +79,21 @@ test('dữ liệu mẫu: cố định theo ngày, đủ cho so năm và dự bá
   const s = KT.soKy(a, { kieu: 'nam', moc: '2026-12-24' }, '2026-12-24'); assert.equal(s.phuB, 'du'); assert.ok(KT.duBaoHet(a, '2026-12-24')[0].ba.du);
 });
 
+test('giữ chân: đúng ngày thứ 1, 7, 30, chưa đủ ngày thì null, bỏ tài khoản thử, dòng chung chỉ cộng nhóm đã đủ', () => {
+  const d = rong('2026-11-01'), choi = (pid, ...l) => l.forEach(x => them(d, x, pid, 10, 5));
+  d.moi.push({ day: '2026-11-23', pid: 1 }, { day: '2026-11-23', pid: 2 }, { day: '2026-11-24', pid: 3 }, { day: '2026-12-22', pid: 4 }, { day: '2026-12-23', pid: 5 }, { day: '2026-11-23', pid: 9 }, { day: '2026-11-01', pid: 8 });
+  choi(1, '2026-11-23', '2026-11-24', '2026-11-24', '2026-12-23'); choi(2, '2026-11-25', '2026-11-30'); // chơi hai trò một ngày vẫn là một người; ngày thứ 2 không tính
+  choi(3, '2026-11-25', '2026-12-24'); choi(4, '2026-12-23'); choi(5, '2026-12-24'); choi(9, '2026-11-24'); choi(8, '2026-11-02');
+  const g = KT.giuChan(d, '2026-11-20', '2026-12-24', '2026-12-24', new Set([9]));
+  assert.deepEqual(g.dong, [
+    { day: '2026-12-23', nguoi: 1, ve: [null, null, null] }, // ngày thứ 1 là hôm nay, chưa trọn
+    { day: '2026-12-22', nguoi: 1, ve: [1, null, null] },
+    { day: '2026-11-24', nguoi: 1, ve: [1, 0, null] }, // ngày thứ 30 là hôm nay
+    { day: '2026-11-23', nguoi: 2, ve: [1, 1, 1] }]);
+  assert.deepEqual([g.moc, g.nguoi, g.chung], [[1, 7, 30], 5, [{ nguoi: 4, ve: 3 }, { nguoi: 3, ve: 1 }, { nguoi: 2, ve: 1 }]]);
+  const e = KT.giuChan(rong(null), '2026-11-01', '2026-12-24', '2026-12-24'); assert.deepEqual([e.dong, e.chung[0]], [[], { nguoi: 0, ve: null }]);
+});
+
 async function may(t, tao) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'bkt-')), app = tao({ dir, limits: { register: 1e5 } }); await new Promise(r => app.server.listen(0, '127.0.0.1', r));
   t.after(async () => { await app.close(); fs.rmSync(dir, { recursive: true, force: true }); });
@@ -101,6 +116,20 @@ test('DEV: đường so kỳ đọc số thật, dữ liệu mẫu không ghi v�
   for (const q of ['kieu=x', 'moc=2026-02-31', 'kieu=tuy&tu=2026-02-02&den=2026-01-01', 'kieu=tuy&tu=2020-01-01&den=2026-01-01', 'moc=2099-01-01']) assert.equal((await a('GET', 'api/admin/qt/bc/kytinh?' + q)).status, 400, q);
   assert.equal((await khach()('GET', 'api/admin/qt/bc/kytinh')).status, 401);
   assert.match((await a('GET', 'admin.html')).chu, /baocao-them\.js/); assert.equal((await a('GET', 'baocao-them.js')).status, 200);
+});
+
+test('DEV: giữ chân chỉ tính người thật ở mọi bộ lọc, bỏ máy và tài khoản thử, không gửi tên hay mã người', async t => {
+  const { app, a } = await may(t, o => taoDev(o)), truoc = n => new Date(Date.now() - n * 864e5), ngay = n => truoc(n).toLocaleDateString('sv');
+  const tao = (ten, loai = 'nguoi') => { const id = Number(app.q("INSERT INTO players(name, key, salt, hash, w, created, seen, loai) VALUES(?, ?, x'00', x'00', ?, ?, 0, ?)").run(ten, ten, JSON.stringify(blank()), +truoc(10), loai).lastInsertRowid); app.q("INSERT INTO tro_nguoi VALUES(?, ?, 'taixiu', 100, 60, 4)").run(id, ngay(9)); return id; };
+  tao('that_mot'); app.q("INSERT INTO tro_ngay VALUES(?, 'nguoi', 'taixiu', 100, 60, 4)").run(ngay(12));
+  app.q('INSERT INTO players(name, key, salt, hash, w, created, seen) SELECT ?, ?, salt, hash, w, created, 0 FROM players WHERE key = ?').run('that_hai', 'that_hai', 'that_mot');
+  tao('may_mot', 'may'); app.q('INSERT INTO dev_tk VALUES(1, ?)').run(tao('thu_001')); app.q('INSERT INTO dev_xoa VALUES(?)').run(tao('da_xoa_x'));
+  for (const loai of ['nguoi', 'may', 'tatca']) {
+    const r = await a('GET', 'api/admin/qt/bc/kytinh?loai=' + loai), g = r.j.giuChan;
+    assert.deepEqual(g.dong, [{ day: ngay(10), nguoi: 2, ve: [1, 0, null] }], loai); assert.ok(!/that_|pid/.test(JSON.stringify(g)));
+  }
+  const m = (await a('GET', `api/admin/qt/bc/kytinh?mau=1&gt=${ngay(400)}`)).j.giuChan; assert.ok(m.nguoi > 5 && m.dong.every(x => x.day >= ngay(400)));
+  for (const q of ['gt=x', 'gt=2026-02-02&gd=2026-01-01', 'gt=2020-01-01&gd=2026-01-01']) assert.equal((await a('GET', 'api/admin/qt/bc/kytinh?' + q)).status, 400, q);
 });
 
 test('LIVE: không có đường, tệp hay thẻ script so kỳ', async t => {

@@ -36,10 +36,22 @@ function hoiCuoc(dau, co, xong) {
 }
 const balance = (chip = w.chip) => `<p>Chip: <b>${fmt(chip)}</b></p>`;
 const need = 'Không đủ chip. <button class="go alt" data-open="shop">Đổi chip</button>';
-function pay(n) { if (!Number.isSafeInteger(stake) || stake <= 0 || !Number.isSafeInteger(n) || n <= 0 || w.chip < n) return false; w.chip -= n; save(); return true; }
+// Chong bam dup: vua dat hay vua chot mot van xong ma nguoi bam nut dat lan nua trong CHO_DUP ms thi khong tinh (Giam chuyen dong khong co hoat canh khoa nut).
+// Chi xet cu bam that vao cac nut dat duoi day; loat tu dong, tu quay goi thang ham nen khong bi cham. Chip, cua dat, nut Thu / Dung, ban ca khong nam trong danh sach.
+const CHO_DUP = 350, NUT_DAT = ['tai', 'xiu', 'txt', 'txx', 'shake', 'deal', 'start', 'sail', 'act', 'loDo', 'dtGo', 'vqQuay', 'pdChia', 'ltGo', 'ctMua', 'bnGo', 'sbshake', 'knspin', 'dvFly', 'kbGo', 'pm-deal', 'tl-deal'];
+let datLuc = -1e9;
+const vuaDat = () => { datLuc = performance.now(); };
+const nutDat = e => { const b = e.isTrusted && e.target?.closest?.('#body button, #body .txben'); return b && NUT_DAT.includes(b.id); };
+const chanBam = e => { e.preventDefault(); e.stopImmediatePropagation(); };
+let bamLuc = -1e9; // cu bam gan nhat duoc nhan
+document.addEventListener('devVan', () => { datLuc = Math.max(datLuc, bamLuc); }); // may chu vua nhan lenh (g/choi.js): tinh tu luc bam, khong phai luc may chu tra loi, khong thi mang cham la nuot cu bam binh thuong
+document.addEventListener('click', e => { if (!nutDat(e)) return; if (e.timeStamp - datLuc < CHO_DUP) return chanBam(e); bamLuc = e.timeStamp; }, true); // timeStamp: luc ngon tay bam, khong phai luc ham duoc chay
+document.addEventListener('keydown', e => { if (e.repeat && e.key === 'Enter' && nutDat(e)) chanBam(e); }, true); // giu Enter chi tinh mot lan
+function pay(n) { if (!Number.isSafeInteger(stake) || stake <= 0 || !Number.isSafeInteger(n) || n <= 0 || w.chip < n) return false; w.chip -= n; vuaDat(); save(); return true; }
 // bet: tong da dat, back: tong tra lai
 const chime = win => win ? beep(520, 660, 880) : beep(300, 220);
 function settle(id, bet, back) {
+  vuaDat();
   w.chip += back; if (bet >= 10) w.played++;
   if (bet >= 10) skTien(w.prog, activePromos(), id);
   w.log = [[id, back - bet], ...w.log].slice(0, 20);
@@ -47,6 +59,10 @@ function settle(id, bet, back) {
 }
 // Chip le chi co khi quan tri doi ti le (g/tile.js): lam tron len voi co hoi dung bang phan le, nen ti le tra khong lech
 const tron = x => { const n = Math.round(x); return Math.abs(x - n) < 1e-6 ? n : Math.floor(x) + (crypto.getRandomValues(new Uint32Array(1))[0] / 2 ** 32 < x - Math.floor(x)); };
+// Chot cho tro nhieu buoc: ham cua nut giu van g luc ve. Goi lai (goi thang, su kien toi tre) thi khong duoc dong vao chip lan nua.
+// Chi ngan bam nham va goi thang, khong ngan nguoi sua ma hay sua w trong trinh duyet.
+const vanHet = (id, g) => g.done || (w.live[id] !== g && (PLAY[id](), true)); // van da chot, hoac man dang ve van cu: ve lai theo van that
+const vanDang = id => !!w.live[id] && !w.live[id].done && (PLAY[id](), true); // con van do thi khong mo van moi de len (mat tien dat cu)
 const outcome = net => net > 0 ? `Thắng ${fmt(net)} chip` : net < 0 ? `Thua ${fmt(-net)} chip` : 'Huề vốn';
 // Tro tra theo phan cua muc dat (muc le ra so le): lam tron tong mot lan bang tron(), chia lai cho tung buoc de cong khop
 function tronBuoc(buoc) {
@@ -68,7 +84,7 @@ const onStake = redraw => document.querySelectorAll('[data-stake]').forEach(b =>
 // ===== Hoat canh ban choi (CSS: g/dien.css) =====
 // Van da chot chip va ve san ket qua; phan nay chi dien lai. Dong ban, bo qua hay Giam chuyen dong deu khong doi ket qua.
 const dien = { hen: [], hinh: [], xx: null, ket: null };
-const TRO_DIEN = /g-(taixiu|baucua|hainhip|xidach|caothap|sicbo|baicao|vongquay|pokerdoi)\b/;
+const TRO_DIEN = /g-(taixiu|baucua|hainhip|xidach|caothap|sicbo|baicao|lieng|maubinh|vongquay|pokerdoi)\b/;
 const trongBody = s => [...document.querySelectorAll('#body ' + s)];
 const sau = (ms, fn) => dien.hen.push(setTimeout(fn, ms));
 const ve = (el, khung, o) => { const a = el.animate(khung, { fill: 'backwards', ...o }); dien.hinh.push(a); return a; };
@@ -285,6 +301,8 @@ PLAY.baucua = (res = ['bau', 'cua', 'ca'], msg = 'Chạm vào con vật để đ
   });
   $('clear').onclick = () => { bets = {}; PLAY.baucua(res); };
   $('shake').onclick = () => {
+    const total = Object.values(bets).reduce((a, b) => a + b, 0); // cong lai luc bam: ham cu khong duoc tru theo so cu
+    if (!total) return;
     if (!pay(total)) return PLAY.baucua(res, need);
     const keys = Object.keys(BC), r = [1, 2, 3].map(() => keys[rnd(6)]), dat = bets;
     const back = Object.entries(bets).reduce((s, [k, v]) => { const n = r.filter(x => x === k).length; return s + (n ? tron(v * bcHe(n)) : 0); }, 0);
@@ -292,7 +310,7 @@ PLAY.baucua = (res = ['bau', 'cua', 'ca'], msg = 'Chạm vào con vật để đ
     bcDien(r, dat, total, back);
   };
 };
-// Dien lai mot van da chot: dung chung voi van do may chu rut (dev/choi.js)
+// Dien lai mot van da chot: dung chung voi van do may chu rut (g/choi.js)
 function bcDien(r, dat, total, back) {
   PLAY.baucua(r, `${r.map(k => BC[k][0]).join(', ')}. ${outcome(back - total)}`, r, dat);
   $('dlg').scrollTop = 0;
@@ -318,44 +336,84 @@ const score = h => {
   while (t > 21 && a--) t -= 10;
   return t;
 };
+// Xi Dach luat Viet (tai/do-xidach.js, bang 2: danh toi uu thu 96,298%). choi.js dung chung cac ham nay de tinh o may chu.
+// g.luat = 2 ghi luc chia. Van do khong co dau nay la van chia truoc khi doi luat: choi not theo luat cu (score, dung luc nao cung duoc, 21 hai la an 3:2)
+const XD_LUAT = 2, XD_DAN = 16, XD_CAI = 17, XD_HE = [1.9, 3, 2.5, 4]; // tong tra gom von: thang thuong, ngu linh, xi dach, xi bang
+// A tinh 1, 10 hoac 11, lay cach cao nhat khong qua 21. Hai A cung tinh 10 thi chi hai la A A moi khong quac, ma A A la xi bang nen khong can xet
+const xdDiem = h => {
+  const t = h.reduce((s, [r]) => s + (r === 14 ? 1 : Math.min(r, 10)), 0);
+  return !h.some(c => c[0] === 14) || t > 12 ? t : t === 12 ? 21 : t + 10;
+};
+// 3 xi bang, 2 xi dach, 1 ngu linh, 0 diem thuong
+const xdBac = h => h.length === 2 && h.some(c => c[0] === 14) ? h[0][0] === h[1][0] ? 3 : xdDiem(h) === 21 ? 2 : 0 : h.length === 5 && xdDiem(h) <= 21 ? 1 : 0;
+const xdSo = (g, h) => g.luat ? xdDiem(h) : score(h); // diem theo luat cua van
+const xdDuDan = g => !g.luat || xdDiem(g.me) >= XD_DAN;
+// Van tu ket thuc, khong cho nguoi choi: hai la dau dac biet, du 21, quac, du nam la
+const xdHet = g => xdSo(g, g.me) >= 21 || !!g.luat && (g.me.length === 5 || xdBac(g.me) > 1 || xdBac(g.b) > 1);
+// Nha cai rut cho xong roi so bai, tra ve tong nhan. lam: ham lam tron chip le (choi.js dua ham lay so cua van)
+function xdKet(g, lam = tron) {
+  const me = xdSo(g, g.me);
+  if (!g.luat) {
+    const nat = h => h.length === 2 && score(h) === 21;
+    if (me <= 21 && !nat(g.me)) while (score(g.b) < 17) g.b.push(g.d.pop());
+    const b = score(g.b);
+    return me > 21 ? 0 : nat(g.me) ? (nat(g.b) ? g.bet : Math.floor(g.bet * 2.5)) : nat(g.b) ? 0 : b > 21 || me > b ? g.bet * 2 : me === b ? g.bet : 0;
+  }
+  if (me > 21) return 0;
+  if (xdBac(g.me) < 2 && xdBac(g.b) < 2) while (g.b.length < 5 && xdDiem(g.b) < XD_CAI) g.b.push(g.d.pop());
+  const b = xdDiem(g.b), x = xdBac(g.me), y = xdBac(g.b), hon = b > 21 ? 1 : x - y || (x ? 0 : me - b);
+  return hon > 0 ? lam(g.bet * XD_HE[x]) : hon ? 0 : g.bet;
+}
 // Van dang do luu trong w.live nen dong cua so hay tai lai trang van choi tiep
 // La bo moi (bnLa) va lung chung; khi test khong nap g/ thi la SVG cu
 const xdLung = '<b class="xd-lung"></b>';
 const xdLa = c => typeof bnLa !== 'function' ? laLat(c) : `<span class="la"><span>${c ? bnLa(c) : xdLung}<i aria-hidden="true">${xdLung}</i></span></span>`;
 // moi: { me, b } la vi tri la moi dau tien moi ben, lat: lat la up cua nha cai, kq: 1 thang, 0 hue, -1 thua
 PLAY.xidach = (msg = '', moi = {}) => {
-  const g = w.live.xidach, on = g && !g.done, { kq } = moi;
+  canhDon();
+  const g = w.live.xidach, on = g && !g.done, { kq } = moi, cu = on && !g.luat, khoa = on && !xdDuDan(g);
+  const so = l => xdSo(g, l), bac = l => g.luat ? xdBac(l) : l.length === 2 && score(l) === 21 ? 2 : 0, diem = l => bac(l) === 3 ? '' : `: ${so(l)}`; // xi bang khong tinh diem
   // Nhan tren bai: chi ghi dieu da ro (bai nha cai con up thi khong ghi). Luc dang dien thi g/xidach.css giau
-  const nhan = l => score(l) > 21 ? ['Quắc', 'quac'] : l.length === 2 && score(l) === 21 ? ['Xì dách', 'xi'] : !on && g && l === g.me ? ['Dừng', 'dung'] : null;
+  const nhan = l => so(l) > 21 ? ['Quắc', 'quac'] : bac(l) ? [['Ngũ linh', 'Xì dách', 'Xì bàng'][bac(l) - 1], 'xi'] : !on && g && l === g.me && xdDuDan(g) && bac(g.b) < 2 ? [g.luat ? 'Dằn' : 'Dừng', 'dung'] : null;
   const hang = (l, cls, up) => { const n = l.length && !up && nhan(l); return `<div class="hang ${cls}">${l.map((c, i) => xdLa(up && i ? null : c)).join('')}${n ? `<b class="xd-nhan ${n[1]}">${n[0]}</b>` : ''}</div>`; };
   const cho = (cls, chu, ten) => `<div class="xd-cho ${cls}"><span aria-hidden="true">${chu}</span><p class="diem">${ten}</p></div>`;
-  $('body').innerHTML = `<h2>Xì Dách</h2>${balance()}<div class="xdban ${g ? '' : 'trong'}">${hopBai}${cho('xd-nc', 'C', `Nhà cái${!g || on ? '' : `: ${score(g.b)}`}`)}${hang(g ? g.b : [], `cai ${kq < 0 ? 'an' : kq > 0 ? 'kem' : ''}`, on)}
-    <div class="xd-giua">${g && (on || kq !== undefined) ? `<span class="coc" ${kq > 0 ? 'data-coc' : ''}><img src="${chipAnh(g.bet)}" alt=""><b>${fmt(g.bet)}</b></span>` : ''}</div>${hang(g ? g.me : [], `ban ${kq > 0 ? 'an' : kq < 0 ? 'kem' : ''}`)}${cho('xd-toi', 'B', g ? `Bạn: ${score(g.me)}` : 'Bạn')}</div>
-    <p class="msg">${msg || (on ? `Đang đặt ${fmt(g.bet)}` : 'Chọn mức rồi chia bài')}</p>${on ? '<div class="acts"><button class="go" id="hit">Rút thêm</button><button class="go alt" id="stand">Dừng</button></div>' : chipsSanh('xidach') + '<button class="go" id="deal">Chia bài</button>'}
-    <p class="rule">Gần 21 hơn thì thắng, quá 21 là thua. Nhà cái rút tới 17. Hai lá đầu được 21 ăn 3:2.</p>`;
+  $('body').innerHTML = `<h2>Xì Dách</h2>${balance()}<div class="xdban ${g ? '' : 'trong'}">${hopBai}${cho('xd-nc', 'C', `Nhà cái${!g || on ? '' : diem(g.b)}`)}${hang(g ? g.b : [], `cai ${kq < 0 ? 'an' : kq > 0 ? 'kem' : ''}`, on)}
+    <div class="xd-giua">${g && (on || kq !== undefined) ? `<span class="coc" ${kq > 0 ? 'data-coc' : ''}><img src="${chipAnh(g.bet)}" alt=""><b>${fmt(g.bet)}</b></span>` : ''}</div>${hang(g ? g.me : [], `ban ${kq > 0 ? 'an' : kq < 0 ? 'kem' : ''}`)}${cho('xd-toi', 'B', g ? `Bạn${diem(g.me)}` : 'Bạn')}</div>
+    <p class="msg">${msg || (khoa ? 'Đủ 16 điểm mới được dằn' : on ? `Đang đặt ${fmt(g.bet)}` : 'Chọn mức rồi chia bài')}</p>${on ? `<div class="acts"><button class="go" id="hit">Rút thêm</button><button class="go alt" id="stand" ${khoa ? 'disabled title="Đủ 16 điểm mới được dằn"' : ''}>${cu ? 'Dừng' : 'Dằn'}</button></div>` : chipsSanh('xidach') + '<button class="go" id="deal">Chia bài</button>'}
+    ${cu ? '<p class="rule">Gần 21 hơn thì thắng, quá 21 là thua. Nhà cái rút tới 17. Hai lá đầu được 21 ăn 3:2.</p>' : `<ul class="xd-an">${[['Xì bàng', 3], ['Xì dách', 2], ['Ngũ linh', 1], ['Thắng thường', 0]].map(([t, i]) => `<li><span>${t}</span> <b>x${String(XD_HE[i]).replace('.', ',')}</b></li>`).join('')}</ul>
+    <p class="rule">Hệ số là số chip nhận lại, gồm cả tiền đặt. Cùng bậc hoặc bằng điểm thì hoàn chip.</p>
+    <p class="rule">Xì bàng là hai lá A, xì dách là A với 10, J, Q hoặc K, ngũ linh là 5 lá không quá 21. Xếp từ lớn xuống: xì bàng, xì dách, ngũ linh, rồi tới điểm.</p>
+    <p class="rule">Hai lá đầu, bạn hoặc nhà cái có xì dách hay xì bàng thì ván xong ngay, không được rút thêm.</p>
+    <p class="rule">Gần 21 hơn thì thắng, quá 21 là thua. A tính 1, 10 hoặc 11. Đủ 16 điểm mới được dằn, nhà cái dằn từ 17.</p>`}`;
   onStake(() => PLAY.xidach(msg));
   const finish = tu => {
-    const nat = h => h.length === 2 && score(h) === 21, me = score(g2().me);
     const x = g2();
-    if (me <= 21 && !nat(x.me)) while (score(x.b) < 17) x.b.push(x.d.pop());
-    const b = score(x.b);
-    const back = me > 21 ? 0 : nat(x.me) ? (nat(x.b) ? x.bet : Math.floor(x.bet * 2.5)) : nat(x.b) ? 0 : b > 21 || me > b ? x.bet * 2 : me === b ? x.bet : 0;
-    x.done = true; settle('xidach', x.bet, back); xiXong(tu, back, x.bet);
+    if (!x || x.done) return;
+    const back = xdKet(x);
+    x.done = true; x.back = back; settle('xidach', x.bet, back); xiXong(tu, back, x.bet);
   };
   const g2 = () => w.live.xidach;
   if (on) {
-    $('hit').onclick = () => { const n = g.me.length; g.me.push(g.d.pop()); save(); if (score(g.me) >= 21) return finish(n); PLAY.xidach(); xiBai({ me: n }); };
-    $('stand').onclick = () => finish(g.me.length);
+    $('hit').onclick = () => { if (vanHet('xidach', g)) return; const n = g.me.length; g.me.push(g.d.pop()); save(); if (xdHet(g)) return finish(n); PLAY.xidach(); xiBai({ me: n }); };
+    $('stand').onclick = () => { if (!vanHet('xidach', g) && xdDuDan(g)) finish(g.me.length); };
   } else $('deal').onclick = () => {
+    if (vanDang('xidach')) return;
     if (!pay(stake)) return PLAY.xidach(need);
     const d = deck();
-    w.live.xidach = { bet: stake, d, me: [d.pop(), d.pop()], b: [d.pop(), d.pop()] }; save();
-    if (score(g2().me) === 21) return finish(0);
+    w.live.xidach = { bet: stake, d, me: [d.pop(), d.pop()], b: [d.pop(), d.pop()], luat: XD_LUAT }; save();
+    if (xdHet(g2())) return finish(0);
     const nut = document.querySelector('#body [data-stake][aria-pressed=true]').getBoundingClientRect();
     xiChia(nut);
   };
 };
-// Cac ham dien cua Xi Dach: dung chung voi van do may chu giu (dev/choi.js)
+// Canh thang: canh nguyet que om lay bai cua ban; lai tu 1,5 lan (xi dach, ngu linh) them tia sang va sao; lai tu 3 lan (xi bang) them mu mien, hai la xoe ra
+const xdQue = d => canhTron(8, i => { const a = 1.25 - i * .27, x = 120 + d * 96 * Math.cos(a), y = 74 + 62 * Math.sin(a), g = d * (90 - a * 57.3); return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${g.toFixed(0)})"><path class="xd-que" style="--i:${i}" d="M0 0Q${d * 9} -7 ${d * 3} -20Q${d * -7} -9 0 0Z" fill="url(#canhV)" stroke="#5a340a" stroke-width=".6"/></g>`; });
+function xdCanh(bac) {
+  const n = trongBody('.ban .la').length;
+  canhVao('#body .hang.ban', `<svg class="canh xd-canh b${bac}" style="--n:${n}" viewBox="0 0 240 160" aria-hidden="true">${CANH_MAU}${bac > 1 ? canhTia(120, 80, bac === 3 ? 170 : 130, 18) : ''}<ellipse class="canh-hien" cx="120" cy="80" rx="118" ry="78" fill="url(#canhQ)"/>${xdQue(-1)}${xdQue(1)}</svg>
+    ${bac > 1 ? `<svg class="canh xd-canh truoc b${bac}" style="--n:${n}" viewBox="0 0 240 160" aria-hidden="true">${bac === 3 ? `<g class="xd-mien"><path d="M88 16L82-18L102-2L120-28L138-2L158-18L152 16Q120 6 88 16Z" fill="url(#canhV)" stroke="#5a340a" stroke-width="1.5"/><path d="M88 16Q120 6 152 16L151 23Q120 13 89 23Z" fill="#a3142c" stroke="#ffe3a0"/><g fill="#fff6d8" stroke="#b8701a"><circle cx="82" cy="-20" r="4"/><circle cx="120" cy="-30" r="5"/><circle cx="158" cy="-20" r="4"/></g><path d="M120-8l5 7-5 8-5-8Z" fill="#ff4d6a" stroke="#fff"/></g>` : ''}${[[22, 34], [218, 30], [48, 6], [192, 4], [8, 82], [232, 84]].slice(0, bac * 2).map(([x, y], i) => canhSao(x, y, 11 - i % 3 * 2, i + 2)).join('')}</svg>` : ''}`);
+}
+// Cac ham dien cua Xi Dach: dung chung voi van do may chu giu (g/choi.js)
 // Dien: chia xen ke hai ben, lat la up, roi nha cai rut tung la
 function xiBai({ me, b, lat }, net, bet) {
   if (still()) return reveal(0, 'bai', net, bet);
@@ -370,6 +428,7 @@ function xiBai({ me, b, lat }, net, bet) {
   reveal(t + 400, 'bai', net, bet);
 }
 function xiXong(tu, back, bet) {
+  canhDat('xidach', back - bet, bet, xdCanh, [1.5, 3]); // mini.js
   PLAY.xidach(outcome(back - bet), { kq: Math.sign(back - bet) });
   xiBai({ me: tu, b: 2, lat: true }, back - bet, bet);
 }
@@ -378,23 +437,38 @@ function xiChia(nut) {
 }
 
 const draw = () => [rnd(13) + 2, rnd(4)];
-let ctCu = null, ctLich = []; // la truoc va cac la da ra trong luot, chi de ve
+let ctCu = null, ctLich = []; // la truoc va lich su doan (nhieu luot, khong luu), chi de ve
+let ctDoan = null, ctMoBang = false; // nut vua bam (can khi hai la bang nhau), bang he so dang mo
+// Ca van tren may (g/choi.js thay onclick) lan van may chu deu di qua day
+document.addEventListener('click', e => { const id = e.target?.closest?.('#hi,#lo')?.id; if (id) ctDoan = id === 'hi'; }, true);
 // Bo bai moi (bnLa, g/ban.js) va lung bai chung; khi test khong nap g/ thi dung la SVG cu
 const ctLung = '<b class="ct-lung"></b>';
 const ctMat = c => !c ? ctLung : typeof bnLa === 'function' ? bnLa(c) : cardSvg(c);
 const ctLa = (c, cls) => `<span class="la ${cls}"><span>${ctMat(c)}<i aria-hidden="true">${ctLung}</i></span></span>`;
 // He so mot buoc khi con n bac thang = 0.96 / xac suat trung
 const ctMul = n => n ? Math.max(1.01, (window.tile?.('caothap') ?? .96) * 13 / n) : 0;
-// Dien mot buoc da chot (van o w.live.caothap): dung chung voi van do may chu giu (dev/choi.js)
+// Dien mot buoc da chot (van o w.live.caothap): dung chung voi van do may chu giu (g/choi.js)
 function ctDien(kq, back) {
   const g = w.live.caothap;
-  if (kq === 'mo') ctLich = [g.c]; else if (kq !== 'lay') ctLich.push(g.c);
+  if (kq === 'mo') ctLich.push({ c: g.c });
+  else if (kq !== 'lay') {
+    // Hai la khac bac thi suy ra duoc da doan gi tu ket qua; bang nhau moi can nut vua bam
+    const hi = ctCu && g.c[0] !== ctCu[0] ? (kq === 'dung') === (g.c[0] > ctCu[0]) : ctDoan;
+    ctLich.push({ c: g.c, hi, ok: kq === 'dung', m: kq === 'dung' ? ctMul(hi ? 14 - ctCu[0] : ctCu[0] - 2) : 0 });
+  }
+  ctLich = ctLich.slice(-16);
   const lat = (net, bet) => { if (!still()) { stopReveal(); chiaBai(document.querySelector('#body .la.moi'), 0, { cham: 420 }); } reveal(760, 'bai', net, bet); };
   if (kq === 'dung') { PLAY.caothap(`Đúng! Đang giữ ${fmt(Math.floor(g.pot))} chip`, 'dung'); lat(); if (!still()) sau(700, () => { tieng('hit', g.n); if (typeof hdNo === 'function') hdNo(document.querySelector('#body .la.moi'), { n: 12 }); }); }
   else if (kq === 'sai') { PLAY.caothap(outcome(-g.bet), 'sai'); lat(-g.bet, g.bet); }
   else if (kq === 'lay') { PLAY.caothap(outcome(back - g.bet), 'lay'); celebrate(back - g.bet, g.bet); }
   else { PLAY.caothap('', 'mo'); lat(); }
 }
+// Mot o lich su: la da ra, doan gi, dung/sai, he so (sai thi mat: x0)
+const ctO = x => `<li class="${x.ok === undefined ? 'ct-mo' : x.ok ? 'dung' : 'sai'}"><b class="${x.c[1] > 1 ? 'do' : ''}">${face(x.c[0])}${'♠♣♦♥'[x.c[1]]}</b><small>${x.ok === undefined ? 'Lá đầu' : `${x.hi === true ? '▲' : x.hi === false ? '▼' : ''}${x.ok ? '✓' : '✕'} x${x.ok ? x.m.toFixed(2) : 0}`}</small></li>`;
+// Bang he so: cung ham ctMul voi luc tra, theo muc dang ap dung
+const ctBang = () => `<details class="ct-bang"${ctMoBang ? ' open' : ''}><summary>Bảng hệ số</summary>
+  <p>Hệ số mỗi bước = ${String(window.tile?.('caothap') ?? .96).replace('.', ',')} × 13 ÷ số bậc trúng, ít nhất x1.01. Các bước nhân dồn; số chip lấy về làm tròn xuống.</p>
+  <table><thead><tr><th>Đoán cao từ lá</th><th>Đoán thấp từ lá</th><th>Bậc trúng</th><th>Hệ số</th></tr></thead><tbody>${Array.from({ length: 12 }, (_, i) => 12 - i).map(n => `<tr><td>${face(14 - n)}</td><td>${face(n + 2)}</td><td>${n}/13</td><td>x${ctMul(n).toFixed(2)}</td></tr>`).join('')}</tbody></table></details>`;
 // kq: mo (la dau), dung, sai, lay (dung lai lay chip)
 PLAY.caothap = (msg = '', kq = '') => {
   const g = w.live.caothap, on = g && !g.done;
@@ -402,23 +476,30 @@ PLAY.caothap = (msg = '', kq = '') => {
   const mul = n => n ? Math.max(1.01, (window.tile?.('caothap') ?? .96) * 13 / n) : 0, up = on ? 14 - g.c[0] : 0, down = on ? g.c[0] - 2 : 0;
   // Hai nut lon hai ben la bai; chua vao luot thi chi la tam khoa
   const nut = (id, ten, ben, n) => on ? `<button class="ct-nut ct-${id}" id="${id}" ${n ? '' : 'disabled'}><b>${ten} hơn</b>${n ? `<em>x${mul(n).toFixed(2)}</em><small>trúng ${n}/13 bậc</small>` : `<small>Không có lá ${ben} hơn</small>`}</button>` : `<span class="ct-nut ct-${id} cho"><b>${ten} hơn</b></span>`;
-  const lich = g && ctLich.length && `${ctLich.at(-1)}` === `${g.c}` ? ctLich : g ? [g.c] : [];
-  $('body').innerHTML = `<h2>Cao Thấp</h2>${balance()}<div class="ct-lich" role="img" aria-label="Các lá đã ra trong lượt">${lich.slice(-12).map(c => `<span>${ctMat(c)}</span>`).join('')}</div>
+  if (g && `${ctLich.at(-1)?.c}` !== `${g.c}`) ctLich = [{ c: g.c }]; // mo lai tro: chi biet la dang nam
+  $('body').innerHTML = `<h2>Cao Thấp</h2>${balance()}<ol class="ct-lich" aria-label="Lịch sử đoán">${ctLich.map(ctO).join('')}</ol>
     <div class="ct-khu">${nut('lo', 'Thấp', 'thấp', down)}<div class="ctsan ct ${kq}">${g && ctCu ? ctLa(ctCu, 'cu') : ''}${ctLa(g ? g.c : null, 'moi')}${hopBai}${kq === 'dung' ? '<b class="ct-dau">✓ Đúng</b>' : kq === 'sai' ? '<b class="ct-dau">✕ Chưa đúng</b>' : ''}${on || kq === 'lay' ? `<span class="coc chong" data-coc>${`<img src="${chipAnh(g.bet)}" alt="">`.repeat(Math.min(9, g.n + 1))}<b>${fmt(Math.floor(g.pot))}</b></span>` : ''}</div>${nut('hi', 'Cao', 'cao', up)}</div>
     <p class="msg">${msg || (on ? `Đang giữ ${fmt(Math.floor(g.pot))} chip` : 'Chọn mức rồi lật lá đầu')}</p>
     ${on ? `<button class="ct-dung" id="take" ${g.n ? '' : 'disabled'}>Dừng, lấy <u>${fmt(Math.floor(g.pot))}</u></button>` : chipsSanh('caothap') + '<button class="ct-batdau" id="start">Lật bài</button>'}
-    <p class="rule">Đoán lá sau cao hay thấp hơn. Bằng nhau tính là thua. A lớn nhất, 2 nhỏ nhất.</p>`;
+    <p class="rule">Đoán lá sau cao hay thấp hơn. Bằng nhau tính là thua. A lớn nhất, 2 nhỏ nhất.</p>${ctBang()}`;
+  const bang = document.querySelector('#body .ct-bang');
+  if (bang) bang.ontoggle = () => { ctMoBang = bang.open; };
   onStake(() => PLAY.caothap(msg));
   if (on) {
-    const guess = (hi, m) => {
+    const guess = hi => {
+      if (vanHet('caothap', g)) return;
+      ctDoan = hi;
+      const m = mul(hi ? 14 - g.c[0] : g.c[0] - 2); // tinh theo la dang nam tren ban, khong theo la luc ve nut
+      if (!m) return;
       const c = draw(), ok = hi ? c[0] > g.c[0] : c[0] < g.c[0];
       ctCu = g.c; g.c = c;
       if (ok) { g.pot *= m; g.n++; save(); ctDien('dung'); }
       else { g.done = true; settle('caothap', g.bet, 0); ctDien('sai'); }
     };
-    $('hi').onclick = () => guess(true, mul(up)); $('lo').onclick = () => guess(false, mul(down));
-    $('take').onclick = () => { const back = Math.floor(g.pot); g.done = true; settle('caothap', g.bet, back); ctDien('lay', back); };
+    $('hi').onclick = () => guess(true); $('lo').onclick = () => guess(false);
+    $('take').onclick = () => { if (vanHet('caothap', g) || !g.n) return; const back = Math.floor(g.pot); g.done = true; settle('caothap', g.bet, back); ctDien('lay', back); };
   } else $('start').onclick = () => {
+    if (vanDang('caothap')) return;
     if (!pay(stake)) return PLAY.caothap(need);
     w.live.caothap = { bet: stake, pot: stake, n: 0, c: draw(), ...window.tileMoi?.('caothap') }; ctCu = null; save(); ctDien('mo');
   };

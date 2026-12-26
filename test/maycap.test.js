@@ -2,7 +2,7 @@
 const test = require('node:test'), assert = require('node:assert'), fs = require('node:fs'), path = require('node:path');
 const http = require('node:http'), os = require('node:os'), crypto = require('node:crypto');
 const { nap } = require('../maychoi.js'), { tuHoc } = require('../dev/maycap.js');
-const { taoDev } = require('../dev.js'), { setAdmin } = require('../server.js'), { hopLuat } = require('../choi.js');
+const { taoDev } = require('../dev.js'), { setAdmin } = require('../server.js'), { hopLuat, NHIEU } = require('../choi.js');
 const run = nap();
 run(fs.readFileSync(path.join(__dirname, '../dev/maycap-luat.js'), 'utf8'));
 run(`var xao = () => { const d = capBo(); for (let i = 51; i; i--) { const j = rnd(i + 1); [d[i], d[j]] = [d[j], d[i]]; } return d; };
@@ -31,8 +31,23 @@ test('năm cấp Phỏm đánh trọn ván; cấp 4, 5 không nhìn bài ngườ
       const x = capPm(a, t < 3 ? 4 : 5), y = capPm(b, t < 3 ? 4 : 5); if (x.type !== y.type || (x.type === 'out' && pmKey(x.c) !== pmKey(y.c))) return 'khac ' + x.type; } } return 'giong'; })()`), 'giong');
 });
 
+test('năm cấp Sâm Lốc đi đúng luật; đổi bài người khác không đổi nước đi, cả lúc báo Sâm; cấp gốc y bản chơi', () => {
+  run(`var smThu = (N, cap, th) => { let sai = 0, n = 0, het = 0;
+    for (let t = 0; t < N; t++) { const a = smNew(100, t % 4, xao().map(tlCode), t + 1);
+      while (!a.done) { const p = a.turn, b = structuredClone(a), an = [0, 1, 2, 3].filter(q => q !== p).flatMap(q => b.hands[q]).reverse();
+        for (const q of [0, 1, 2, 3]) if (q !== p) b.hands[q] = tlSort(an.splice(0, b.hands[q].length));
+        const goc = cap === CAP_GOC.samloc && !th && structuredClone(a);
+        const x = capSmDi(a, cap, th), y = capSmDi(b, cap, th); n++; if (!x) return 'nuoc loi';
+        if (String(x.bao) !== String(y?.bao) || String(x.cards) !== String(y?.cards)) sai++;
+        if (goc) { const z = smMay(goc); if (String(x.bao) !== String(z.bao) || String(x.cards) !== String(z.cards)) return 'khac ban choi'; } }
+      het++; }
+    return [sai, n > 20, het === N]; };`);
+  for (let cap = 1; cap <= 5; cap++) assert.deepEqual(JSON.parse(run(`JSON.stringify(smThu(${cap > 3 ? 3 : 20}, ${cap}))`)), [0, true, true], `cấp ${cap}`);
+  assert.deepEqual(JSON.parse(run('JSON.stringify(smThu(10, 3, { chan: .5, bo: .3, heo: .5 }))')), [0, true, true], 'tham số đã học');
+});
+
 test('tự đấu trả về tham số trong khoảng và đủ số ván', () => {
-  for (const tro of ['tienlen', 'phom']) {
+  for (const tro of ['tienlen', 'samloc', 'phom']) {
     const th = JSON.parse(run(`JSON.stringify(CAP_TH.${tro})`)), r = tuHoc({ tro, cap: 3, th, van: 60, chan: null, hat: 5 }, nap);
     assert.equal(r.van, 60); assert.deepEqual(Object.keys(r.th), Object.keys(th)); assert.ok(Object.values(r.th).every(v => v >= 0 && v <= 60));
   }
@@ -59,7 +74,7 @@ test('quản trị chỉnh cấp từng ghế; ván thật được cộng vào 
   assert.equal((await goi('POST', 'admin/maycap/dat', { tro: 'tienlen', ghe: [1, 2, 3] }, qt)).status, 200);
   assert.deepEqual((await goi('GET', 'dev/maycap', null)).json.tienlen.ghe, [1, 2, 3]);
   // Người chơi cứ đánh lá nhỏ nhất hợp lệ hoặc bỏ lượt tới hết ván
-  const run = hopLuat('({ tlLegal })');
+  const run = hopLuat('({ tlLegal, smBeats, smType })');
   const motVan = async () => {
     let r = await choi('tienlen', { viec: 'mo', muc: 100 });
     for (let i = 0; !r.kq.live.done && i < 60; i++) {
@@ -83,4 +98,30 @@ test('quản trị chỉnh cấp từng ghế; ván thật được cộng vào 
   assert.equal((await bang()).hoc.reduce((s, h) => s + h.that, 0), 3);
   assert.equal((await goi('POST', 'admin/maycap/datlai', { tro: 'tienlen' }, qt)).status, 200);
   assert.equal((await bang()).hoc.reduce((s, h) => s + h.that, 0), 0);
+  // Sâm Lốc: cùng cách; máy ở cấp đã chọn đi nước (cả trong luồng phụ) và ván thật được cộng
+  const sam = async () => (await goi('GET', 'admin/maycap', null, qt)).json.tro.find(x => x.tro === 'samloc');
+  assert.deepEqual((await sam()).ghe, [5, 5, 5]);
+  assert.equal((await goi('POST', 'admin/maycap/dat', { tro: 'samloc', ghe: [1, 2, 3] }, qt)).status, 200);
+  const choiSam = async r => {
+    for (let i = 0; !r.kq.live.done && i < 60; i++) {
+      const g = r.kq.live, to = { van: g.van, buoc: g.buoc };
+      const l = g.hoi || !g.table ? null : run.tlLegal(g.hands[0], g.table, null).find(c => run.smBeats(run.smType(c), run.smType(g.table)));
+      r = await choi('samloc', g.hoi ? { viec: 'khong', ...to } : !g.table ? { viec: 'danh', ...to, la: [Math.min(...g.hands[0])] } : l ? { viec: 'danh', ...to, la: [...l] } : { viec: 'bo', ...to });
+    }
+    assert.ok(r.kq.live.done);
+  };
+  for (let v = 0; v < 20 && !(await sam()).hoc.some(h => h.that); v++) await choiSam(await choi('samloc', { viec: 'mo', muc: 100 }));
+  assert.deepEqual((await sam()).hoc.map(h => h.that), [1, 1, 1, 0, 0]);
+  // Đổi cấp khi ván đã chia mà máy chưa đi nước nào: ván đang dở giữ cấp lúc chia, ván sau mới theo cấp mới
+  let r; do { r = await choi('samloc', { viec: 'mo', muc: 100 }); } while (r.kq.live.done);
+  assert.equal(r.kq.live.hoi, 1); assert.equal(r.kq.live.capMay, undefined);
+  assert.equal((await goi('POST', 'admin/maycap/dat', { tro: 'samloc', ghe: [2, 2, 2] }, qt)).status, 200);
+  await choiSam(r);
+  assert.deepEqual((await sam()).hoc.map(h => h.that), [2, 2, 2, 0, 0]);
+  // Ván có quản trị ngồi ghế máy đánh thay (choi.js ghi canThiep) không tính vào thống kê
+  const vanCuoi = them => ({ ...hopLuat('smNew')(100, 0, [...Array(52).keys()], 1), done: false, white: undefined, hoi: 0, turn: 0, hands: [[0], [4], [8], [12]], capMay: [null, 2, 2, 2], ...them });
+  assert.notEqual(NHIEU.samloc.viec.danh(vanCuoi({ canThiep: true }), { la: [0] }), null);
+  assert.deepEqual((await sam()).hoc.map(h => h.that), [2, 2, 2, 0, 0]);
+  assert.notEqual(NHIEU.samloc.viec.danh(vanCuoi(), { la: [0] }), null);
+  assert.deepEqual((await sam()).hoc.map(h => h.that), [2, 5, 2, 0, 0]);
 });

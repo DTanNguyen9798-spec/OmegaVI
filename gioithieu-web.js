@@ -1,4 +1,6 @@
 // Trang thanh vien: ma gioi thieu, cap bac, hoa hong. Moi phep tinh o may chu (gioithieu.js)
+// Chua tu khai du 18 tuoi o sanh (app.js, omegavi_tuoi) thi ve sanh tra loi
+try { if (localStorage.getItem('omegavi_tuoi') !== 'du') throw 0; } catch { document.documentElement.hidden = true; location.replace('index.html'); throw new Error('Chưa tự khai đủ 18 tuổi, về sảnh'); }
 const $ = id => document.getElementById(id), fmt = n => (n || 0).toLocaleString('vi-VN');
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const LOAI = { cuoc: 'Cược', nhan: 'Chip quà', quanly: 'Thưởng quản lý', doanhso: 'Thưởng doanh số' };
@@ -7,8 +9,8 @@ const bang = (dau, dong, trong) => dong.length ? `<div class="wrap"><table><thea
 const goc = s => `<span data-goc>${esc(s)}</span>`;
 const tyLe = ds => ds.map((x, i) => x ? `F${i + 1} ${x.toLocaleString('vi-VN')}%` : '').filter(Boolean).join(' · ');
 async function api(path, body) {
-  const r = await fetch('/api/' + path, body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {});
-  const d = await r.json(); if (!r.ok) throw Object.assign(new Error(d.error), { status: r.status }); return d;
+  const r = await fetch('/api/' + path, body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {}).catch(() => { throw new Error('Mất kết nối máy chủ.'); });
+  const d = await r.json().catch(() => { throw new Error('Máy chủ đang bận'); }); if (!r.ok) throw Object.assign(new Error(d.error), { status: r.status }); return d;
 }
 // Chep vao bo nho tam; trang khong chay qua https (mang noi bo) thi dung cach cu
 async function chep(nut, chu) {
@@ -45,7 +47,7 @@ async function tai(bao = '') {
       <h2>Các cấp bậc</h2><div class="luoi">${d.ds.map((x, i) => theCap(x, i, d)).join('')}</div>
       <p class="mo">F1 hoạt động là F1 cược hợp lệ từ ${fmt(d.f1Toi)} chip trong 30 ngày.</p><p class="mo">Lên cấp ngay khi đủ. Không còn đủ thì được giữ ${d.giuNgay} ngày rồi xuống một bậc.</p>
       <h2>Thưởng doanh số F1 trong tháng, cấp nào cũng được</h2><div class="card">${d.mocDs.map(m => `<p>Đạt ${fmt(m.ds)} thưởng ${fmt(m.thuong)} chip</p>`).join('') || '<p>Chưa có mốc thưởng.</p>'}<p class="mo">Doanh số F1 tháng này: ${fmt(d.dsThang)}</p>${moc ? `<p class="mo">Còn ${fmt(moc.ds - d.dsThang)} nữa đến mốc kế tiếp</p>` : ''}<p class="mo">Chỉ lấy mốc cao nhất đạt được, không cộng dồn.</p></div>
-      <p class="mo">Tối đa ${fmt(d.tran.nguoiNgay)} chip mỗi ngày cho mỗi người.</p><p class="mo">Cả hệ thống tối đa ${fmt(d.tran.heThongNgay)} chip mỗi ngày.</p><p class="mo">Vượt trần thì phần dư có thể không được trả.</p><p class="mo">Mỗi khoản làm tròn xuống đến chip nguyên.</p><p class="mo">Chỉ tính cược ở bàn do máy chủ rút kết quả và chip quà sự kiện.</p>
+      <p class="mo">Tối đa ${fmt(d.tran.nguoiNgay)} chip mỗi ngày cho mỗi người.</p><p class="mo">Cả hệ thống tối đa ${fmt(d.tran.heThongNgay)} chip mỗi ngày.</p><p class="mo">Vượt trần thì phần dư có thể không được trả.</p><p class="mo">Mỗi khoản làm tròn xuống đến chip nguyên.</p><p class="mo">Chỉ tính cược ở bàn do máy chủ rút kết quả và chip quà sự kiện.</p><p class="mo">Hoa hồng chỉ là chip chơi, không đổi ra tiền.</p>
       <h2>Sổ hoa hồng</h2>${bang(['Ngày', 'Khoản', 'Từ', 'Tính trên', 'Chip'], d.so.map(x => [x.ngay, LOAI[x.loai], x.tang ? `F${x.tang} ${goc(x.tu)}` : '', fmt(x.goc), '+' + fmt(x.so)]), 'Chưa có khoản nào.')}`;
     $('chepMa').onclick = e => chep(e.target, d.ma);
     $('chepLink').onclick = e => chep(e.target, link);
@@ -54,8 +56,9 @@ async function tai(bao = '') {
       try {
         const s = await api('state');
         const r = await api('gt/nhan', { uid: s.user.id, ver: s.ver });
-        tai(`Đã nhận ${fmt(r.so)} chip vào ví.`);
-      } catch (e) { tai(e.message); }
+        await tai(`Đã nhận ${fmt(r.so)} chip vào ví.`);
+      } catch (e) { await tai(e.message); }
+      $('trang').scrollIntoView({ block: 'start' }); // cau bao o dau trang
     };
   } catch (e) { $('trang').innerHTML = e.status === 401 ? '<p class="card">Hãy đăng nhập ở sảnh, mục Tính năng, rồi mở lại trang này.</p>' : `<p class="loi">${esc(e.message)}</p>`; }
 }

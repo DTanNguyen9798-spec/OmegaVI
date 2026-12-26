@@ -1,16 +1,27 @@
 // Ban Tai Xiu: xuc xac nga, dia son mai, bat up (hinh dung o assets/generated/nguon/taixiu_ban.py).
-// Chi lo phan nhin: khong dung toi ket qua, so du hay muc tra. Nap sau games.js, truoc dev/choi.js.
+// Chi lo phan nhin: khong dung toi ket qua, so du hay muc tra. Nap sau games.js, truoc g/choi.js.
 {
   const ve = PLAY.taixiu, mo = window.reveal, dung = window.stopReveal;
   const TX_SO = 17; // so van giu trong lich su
   let lanTruoc = null; // ket qua da ghi, de ve lai ban (doi chip) khong ghi trung
+  // So van da choi tren may nay, hien o dau day cham (ca Sicbo, Bau Cua, Xoc Dia). Chi de nhin nen giu rieng, khong nam trong vi gui len may chu
+  window.soVan = (tro, tang = 0) => {
+    try { const k = 'omegavi.van.' + tro, n = (+localStorage.getItem(k) || 0) + tang; if (tang) localStorage.setItem(k, n); return n; } catch { return 0; }
+  };
   PLAY.taixiu = (...a) => {
     ve(...a);
     const [dice, , kq] = a;
+    // Khung vat goc om ca ban lan hai nut; nut duoi hai cua ghi "Dat cuoc" (ten cua da ghi to tren o)
+    document.querySelector('#body .table')?.insertAdjacentHTML?.('afterbegin', '<span class="cs-khung" aria-hidden="true"></span>');
+    for (const id of ['tai', 'xiu']) { const b = $(id); if (b?.setAttribute) { b.setAttribute('aria-label', 'Đặt cược ' + b.textContent); b.textContent = 'Đặt cược'; } }
     // Danh so sau mat de CSS gan hinh: mat dau la ket qua, hai mat doi nhau cong lai bang 7
     for (const c of document.querySelectorAll('#body .table .cube')) {
       const n = +c.getAttribute('aria-label'), [x, y] = [1, 2, 3].filter(v => v !== n && v !== 7 - n);
       [n, x, y, 7 - y, 7 - x, 7 - n].forEach((v, i) => { c.firstElementChild.children[i].dataset.n = v; });
+    }
+    // Cham thang vao o Tai, Xiu giua ban: goi dung nut ben duoi (mot duong dat chip duy nhat). Nut dang khoa (dang dien, dang nan) thi thoi
+    for (const [o, nut] of [['txt', 'tai'], ['txx', 'xiu']]) {
+      const e = $(o); if (e) e.onclick = () => { const b = $(nut); if (b && !b.disabled && !b.closest?.('[inert]')) b.click(); };
     }
     const chip = document.querySelector('#body .txben small');
     if (chip && kq) chip.dataset.muc = [500, 100, 50].find(m => kq.bet >= m) || 10;
@@ -19,12 +30,13 @@
     if (kq && kq !== lanTruoc) {
       lanTruoc = kq;
       const tong = dice[0] + dice[1] + dice[2], ba = dice[0] === dice[1] && dice[1] === dice[2];
+      soVan('taixiu', 1);
       m.ls = [...(m.ls || []), ba ? -tong : tong].slice(-TX_SO);
       save();
     }
     const hat = (m.ls || []).map(t => `<i class="${t < 0 ? 'ba' : t >= 11 ? 'tai' : 'xiu'}">${Math.abs(t)}</i>`).join('');
     document.querySelector('#body .acts')?.insertAdjacentHTML('afterend',
-      `<label class="txnan"><input type="checkbox" id="txnan" ${w.txNan ? 'checked' : ''}>Nặn bát</label><div class="txls" aria-label="Các ván gần đây">${hat}</div>`);
+      `<label class="txnan"><input type="checkbox" id="txnan" ${w.txNan ? 'checked' : ''}>Nặn bát</label><div class="txls" aria-label="Các ván gần đây"${soVan('taixiu') ? ` data-ma="${soVan('taixiu')}"` : ''}>${hat}</div>`);
     const o = $('txnan'); if (o) o.onchange = () => { w.txNan = o.checked; save(); };
   };
 

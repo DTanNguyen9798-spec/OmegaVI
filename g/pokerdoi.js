@@ -21,7 +21,7 @@ const pdTen = k => k < 0 ? 'Chưa có bộ' : PK[k][0];
 let pdLuc = -1e9; // luc bam Chia hoac Doi gan nhat: cham doi khong duoc lam ca hai viec
 const pdChamDoi = e => { if (!e) return false; if (e.timeStamp - pdLuc < 450) return true; pdLuc = e.timeStamp; return false; };
 
-// Dien chia bai va doi bai cua van o w.live.pokerdoi: dung chung voi van do may chu giu (dev/choi.js)
+// Dien chia bai va doi bai cua van o w.live.pokerdoi: dung chung voi van do may chu giu (g/choi.js)
 function pdDienChia() {
   PLAY.pokerdoi();
   if (still()) return;

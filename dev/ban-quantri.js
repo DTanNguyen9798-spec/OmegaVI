@@ -6,7 +6,7 @@
   let soan = { ghe: {}, dich: '0', rut: [] }, chonDanh = new Set(), dang = false;
   const la = c => `<span class="bq-la${c[1] > 1 ? ' do' : ''}">${esc(B.ten(c))}</span>`;
   const ds = l => l?.length ? l.map(la).join('') : '<small>chưa có</small>';
-  const nutLa = (c, chon, data, tat) => `<button type="button" class="bq-la${c[1] > 1 ? ' do' : ''}" aria-pressed="${chon}" ${data}="${c[0]}.${c[1]}" ${tat ? 'disabled' : ''}>${esc(B.ten(c))}</button>`;
+  const nutLa = (c, chon, data, tat) => `<button type="button" class="bq-la${c[1] > 1 ? ' do' : ''}" aria-pressed="${chon}" ${data}="${esc(c[0])}.${esc(c[1])}" ${tat ? 'disabled' : ''}>${esc(B.ten(c))}</button>`;
   const tuMa = s => s.split('.').map(Number);
   const bo52 = [0, 1, 2, 3].flatMap(s => [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 2].map(r => [r, s]));
 
@@ -37,7 +37,15 @@
     if (info.danh) {
       const cong = `<div class="bq-hang"><b>Ghế ${esc(info.ghe[toi])}:</b><button data-bqche="1" class="${tu ? 'main' : ''}" aria-pressed="${tu}">Tự đánh</button><button data-bqche="0" class="${tu ? '' : 'main'}" aria-pressed="${!tu}">Máy tự chơi</button></div>`;
       let nuoc = '';
-      if (tu && denLuot) {
+      if (B.TRO[x.tro].datTruoc) {
+        if (tu) nuoc = tt.xong || !tt.ma ? '<p class="hint">Chờ người chơi chia bài. Có bài rồi thì chọn theo hay úp trước khi người chơi đi.</p>'
+          : [['theo', 'theo gà'], ['to', 'tố']].map(([khi, ten], k) => { const c = x.chon?.[khi];
+            return `<div class="bq-hang"><b>Nếu người chơi ${ten}:</b>${[['theo', 'Theo', c === true], ['up', 'Úp', c === false], ['may', `Để máy (${tt.mayTheo?.[toi - 1]?.[k] ? 'theo' : 'úp'})`, c == null]].map(([v, t, chon]) => `<button data-bqlg="${khi}.${v}" class="${chon ? 'main' : ''}" aria-pressed="${chon}">${t}</button>`).join('')}</div>`; }).join('')
+            + '<p class="hint">Người chơi đi là ván xong ngay. Chưa chọn thì máy của ghế này quyết.</p>';
+      } else if (tu && denLuot && tt.hoi) {
+        nuoc = `<p class="ok">Ghế của bạn có báo Sâm không?${tt.han != null ? ` (còn ${Math.ceil(tt.han / 1000)} giây, hết giờ máy trả lời hộ)` : ''}${x.nuocCho ? ' Đã gửi, đang chờ bàn nhận' : ''}</p>
+          <div>${ds(tt.bai[toi])}</div><div class="bq-hang"><button class="main" data-bqnuoc="bao">Báo Sâm</button><button data-bqnuoc="khong">Không báo</button></div>`;
+      } else if (tu && denLuot) {
         const han = tt.han != null ? ` (còn ${Math.ceil(tt.han / 1000)} giây, hết giờ máy đánh hộ)` : '';
         chonDanh = new Set([...chonDanh].filter(k => tt.bai[toi].some(c => c.join('.') === k)));
         const tay = tt.bai[toi].slice().sort((a, b) => (a[0] === 2 ? 15 : a[0]) - (b[0] === 2 ? 15 : b[0]) || a[1] - b[1]);
@@ -48,7 +56,7 @@
             <div class="bq-hang"><button class="main" data-bqnuoc="danh" ${chonDanh.size ? '' : 'disabled'}>Đánh</button>${x.tro === 'phom' ? '' : `<button data-bqnuoc="bo" ${tt.giua?.length ? '' : 'disabled'}>Bỏ lượt</button>`}</div>`}`;
       }
       danh = cong + nuoc;
-    } else danh = '<p class="hint">Nhà cái đánh theo luật cố định nên không có nước để chọn. Bạn xem bài và chọn lá sắp ra.</p>';
+    } else danh = `<p class="hint">Nhà cái đánh theo luật cố định nên không có nước để chọn. Bạn xem bài${info.rut ? ' và chọn lá sắp ra' : info.la.some(Boolean) ? ' và ép bài ván sau' : ''}.</p>`;
     return `<div class="bq-hang"><button data-bqra>← Rời bàn</button><b>${esc(x.ten)}</b><span>người chơi ${esc(x.nguoi)}</span>${x.ep ? '<span class="bq-ep">BÀN ĐANG ÉP BÀI</span>' : ''}</div>
       ${tt.loi ? `<p class="err">${esc(tt.loi)}</p>` : ''}${danh}
       ${tt.giua?.length ? `<p>Trên bàn: ${ds(tt.giua)}</p>` : ''}${tt.ke?.length ? `<p>Sắp ra theo thứ tự: ${ds(tt.ke)}${tt.noc != null ? ` <small>nọc còn ${+tt.noc}</small>` : ''}</p>` : ''}
@@ -114,6 +122,7 @@
     } else if ('bqra' in d) { const id = ban; roiCho = null; veBoDi(); await gui('ban/ra', { ban: id }); }
     else if (!ban || !x) return;
     else if (d.bqche) await gui('ban/che', { ban, tu: d.bqche === '1' });
+    else if (d.bqlg) { const [khi, viec] = d.bqlg.split('.'); await gui('ban/nuoc', { ban, ma: x.tt.ma, khi, viec }); }
     else if (d.bqtay) { if (x.tro === 'phom') chonDanh = new Set([d.bqtay]); else chonDanh.has(d.bqtay) ? chonDanh.delete(d.bqtay) : chonDanh.add(d.bqtay); ve(); }
     else if (d.bqnuoc) { await gui('ban/nuoc', { ban, ma: x.tt.ma, viec: d.bqnuoc, la: d.bqnuoc === 'danh' ? [...chonDanh].map(tuMa) : null }); chonDanh.clear(); }
     else if (d.bqla) {

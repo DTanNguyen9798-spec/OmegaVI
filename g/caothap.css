@@ -2,10 +2,26 @@
 #dlg.g-caothap{--nen:url(../assets/generated/longhoban/lop/phongngang.webp)}
 #dlg.g-caothap #body{display:flex;flex-direction:column;align-items:center;gap:0;max-width:none}
 #dlg.g-caothap #body>*{min-width:0;flex:none}
-.g-caothap .ct-lich{display:flex;justify-content:center;gap:5px;height:46px;margin:2px 0 6px}
-.g-caothap .ct-lich>span{position:relative;width:32px;height:45px;flex:none;border-radius:4px;box-shadow:0 2px 5px #000a}
-.g-caothap .ct-lich>span:last-child{box-shadow:0 0 0 2px #ffd47a,0 0 10px #ffb63288}
-.g-caothap .busy .ct-lich>span:last-child{visibility:hidden}
+.g-caothap .ct-lich{display:flex;justify-content:flex-end;gap:4px;width:100%;height:34px;flex:none;margin:2px 0 6px;padding:1px;list-style:none;overflow:hidden}
+.g-caothap .ct-lich>li{flex:none;width:52px;height:32px;box-sizing:border-box;border-radius:6px;text-align:center;white-space:nowrap;background:#0a0504d9;box-shadow:inset 0 0 0 1px #6b5738;color:#f1dfb8;line-height:1}
+.g-caothap .ct-lich>li:first-child{margin-left:auto}
+.g-caothap .ct-lich>li:last-child{margin-right:auto;box-shadow:0 0 0 1.5px #ffd47a}
+.g-caothap .ct-lich>li.ct-mo:not(:first-child){position:relative;margin-left:8px}
+.g-caothap .ct-lich b{display:block;margin-top:3px;font-size:13.5px}
+.g-caothap .ct-lich b.do{color:#ff7a70}
+.g-caothap .ct-lich small{display:block;margin-top:2px;font-size:10px;font-variant-numeric:tabular-nums}
+.g-caothap .ct-lich>li.dung{background:#0d3a22e6}
+.g-caothap .ct-lich>li.dung small{color:#9dffc4}
+.g-caothap .ct-lich>li.sai{background:#3c1c22e6}
+.g-caothap .ct-lich>li.sai small{color:#ffb9bd}
+.g-caothap .busy .ct-lich>li:last-child{visibility:hidden}
+/* bang he so trong phan luat */
+.g-caothap .ct-bang{width:min(100%,420px);margin:8px auto 2px;border-radius:12px;background:#0a0504d9;color:#dccbaa;font-size:13px;text-align:center}
+.g-caothap .ct-bang summary{min-height:40px;line-height:40px;font-weight:800;color:#ffdc93;cursor:pointer}
+.g-caothap .ct-bang p{margin:0 10px 6px;line-height:1.35}
+.g-caothap .ct-bang table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.g-caothap .ct-bang :is(th,td){padding:3px 4px;border-top:1px solid #6b573866}
+.g-caothap .ct-bang th{font-size:11.5px}
 .g-caothap .ct-khu{--h:clamp(200px,calc(100dvh - 362px),470px);display:grid;grid-template-columns:auto auto auto;grid-template-areas:'lo san hi';align-items:center;justify-content:center;column-gap:clamp(8px,2vw,30px)}
 .g-caothap .ctsan{grid-area:san;position:relative;height:var(--h);width:calc(var(--h)*1.5625);background:url(../assets/generated/caothap/lop/san_ngang.webp) 50%/100% 100% no-repeat;filter:drop-shadow(0 14px 18px #000c)}
 #dlg.g-caothap .ctsan .la{position:absolute;aspect-ratio:63/88;height:auto;translate:-50% -50%;top:50%}
@@ -58,7 +74,11 @@
 }
 /* dien thoai xoay ngang */
 @media(min-aspect-ratio:1/1) and (max-height:480px){
-#dlg.g-caothap :is(.ct-lich,.rule){display:none}
+/* lich su xep doc o mep trai, cho trong ben canh nut: khong an chieu cao cua khung bai */
+#dlg.g-caothap #body{position:relative}
+#dlg.g-caothap .ct-lich{position:absolute;left:0;top:44px;width:54px;height:calc(100dvh - 150px);margin:0;flex-direction:column}
+.g-caothap .ct-lich>li:is(:first-child,:last-child){margin:0}
+.g-caothap .ct-lich>li.ct-mo:not(:first-child){margin:6px 0 0}
 .g-caothap .ct-khu{--h:calc(100dvh - 180px)}
 .g-caothap .ct-khu:has(.cho){--h:calc(100dvh - 222px)}
 .g-caothap .chips{margin:4px 0}
@@ -66,11 +86,10 @@
 .g-caothap .ct-nut em{font-size:19px}.g-caothap .ct-nut b{font-size:14px}
 .g-caothap :is(.ct-dung,.ct-batdau){min-height:42px;font-size:17px}
 }
-@media(max-aspect-ratio:1/1) and (max-height:720px){.g-caothap .ct-lich{display:none}.g-caothap .ct-khu{--w:min(100%,calc((100dvh - 410px)*1.18),520px)}}
 @media(max-width:380px){#dlg.g-caothap .chips{gap:6px}#dlg.g-caothap .chips button{width:44px;height:44px;font-size:13px}}
 /* man doc thap: thu gon khung va nut, nut Lat bai/Dung luon bam day man hinh (ke ca khi trinh duyet con thanh dia chi) */
 @media(max-aspect-ratio:1/1) and (max-height:720px){
-.g-caothap .ct-khu{--w:min(100%,calc((100dvh - 440px)*1.18),520px)}
+.g-caothap .ct-khu{--w:min(100%,calc((100dvh - 468px)*1.18),520px)}
 .g-caothap .ctsan{width:max(var(--w),200px)}
 .g-caothap .ct-khu .ct-nut{aspect-ratio:3/1.6;padding-bottom:4%}
 .g-caothap .ct-khu .ct-nut.cho::before,.g-caothap .ct-khu button.ct-nut:disabled::before{font-size:20px;line-height:1.1}
