@@ -173,3 +173,17 @@ for (const [ten, env] of [['cờ tắt', {}], ['cờ bật', SDT]]) test(`xóa t
   const p2 = await m.nguoi('tron_2', p.may()); if (env === SDT) await p2.xacMinh('0912345678'); assert.match((await p2.km()).xm.nhac[0] ?? '', /Cảnh cáo lần 1 trên 3/);
   assert.equal(m.q('SELECT COUNT(*) n FROM nr_km_vp WHERE pid = ?').get(p.id).n, 0); assert.equal(m.q("SELECT COUNT(*) n FROM sqlite_master WHERE name = 'nr_km_treo'").get().n && m.q('SELECT COUNT(*) n FROM nr_km_treo').get().n, 0, 'xử lý xong vụ thì không giữ gì nối số với tài khoản');
 });
+
+// ===== Chốt 26/12: máy có hai tài khoản bị khóa vì bào thì không ai trên máy đó nhận khuyến mãi nữa; một tài khoản thì vẫn nhận =====
+test('máy có một tài khoản bị khóa vì bào vẫn nhận được; máy có hai thì không ai nhận được', async t => {
+  const m = await mo(t), a = await m.quan(), id = await a.ct({ lan: 10 });
+  const x = await m.nguoi('bao_m1'), w = await m.nguoi('bao_m2', x.may()), y = await m.nguoi('bao_m3', x.may()), z = await m.nguoi('bao_m4', x.may());
+  assert.equal((await x.nhan(await a.nap(x), [id])).status, 200);
+  const may = m.q('SELECT may FROM nr_km_nho WHERE xoa = 0 LIMIT 1').get().may; // ma may thuc te cua may nay trong so
+  const khoaBao = p => { m.q('UPDATE players SET locked = 1 WHERE id = ?').run(p.id); m.q("INSERT OR REPLACE INTO nr_km_khoa VALUES(?, ?, 'bao')").run(p.id, Date.now()); m.q("INSERT INTO nr_km_vp(luc, pid, may, so, loai, viec) VALUES(?, ?, ?, 'tk:x', 'bao', 'bao')").run(Date.now(), p.id, may); };
+  khoaBao(x);
+  assert.equal((await w.nhan(await a.nap(w), [id])).status, 200, 'một tài khoản bị khóa vì bào thì máy vẫn nhận được');
+  khoaBao(y);
+  const r = await z.nhan(await a.nap(z), [id]);
+  assert.equal(r.status, 403); assert.match(r.j.error, /hai tài khoản bị khóa vì bào/);
+});
