@@ -276,9 +276,13 @@ Sửa `g/luoi.js`, thêm câu trong `g/en.js`, thêm test trong `test/luoi.test.
 - `node --test` trừ `live.test.js`: 427 đạt, 0 trượt. Ảnh trước (trái), sau (phải): `C:\Users\Admin\AppData\Local\Temp\claude\s\494828186870\scratchpad\jqk\truoc-sau-*.png` (thư mục tạm, có thể mất).
 - Còn thiếu: mảng sọc bên má hổ vẫn hơi to; trong bàn Rồng Hổ hổ bị game làm tối khi không thắng; lá rất nhỏ (34 px) chỉ phân biệt nhờ dáng mũ; chưa thử trên điện thoại thật.
 
-## Rồng nguyên con mới (viet-script, 25/12/2026): DỞ, mới có ảnh tĩnh thử
-- Script: `nguon/rong_moi.py`, `nguon/rong_moi_khoi.py`. Chạy: `D:\Code\OMEGAVI-bl\Scripts\python.exe rong_moi.py <thư mục ra> --px 1100 --mau 24` (`--cat u0,u1,v0,v1` để soi một vùng, `--pha 0..1` cho chuyển động).
-- Ảnh thử trên máy: `D:\Code\OMEGAVI-thamkhao\thu-dung\rong-moi\rong_x.png`, bản cũ `cu.png`.
-- Hướng: lưng ngọc lục viền vàng, bụng tấm ngà, bờm và chùm đuôi lọn lửa đỏ sang vàng, đầu cùng họ rồng Rồng Hổ, mặt quay phải. Mẫu tham khảo chỉ học dáng, không chép.
-- Chủ dự án xem ảnh thử 25/12, khen "đẹp rồi": GIỮ dáng và màu này, không đổi hướng. Chỉ còn sửa chi tiết: mảng vảy nhọn ở đùi sau xòe rời khỏi chân; gai lưng quá dài và rối ở sau vai; chân trước phía xa mảnh; râu dưới thẳng, thô. Chưa xem ở 200 px và trên nền sáng.
-- Sau khi duyệt: dựng 40 khung lặp, râu và đuôi trễ hơn thân, thay `ca/lop/rong.webp`, giữ số khung và số cột trong `g/thu.js`; đo dung lượng (bản cũ 0,7 MB).
+## Rồng nguyên con mới (viet-script, 26/12/2026): xong ảnh tĩnh và 40 khung, CHƯA ghép game, bản sửa chưa commit
+
+- Script: `nguon/rong_moi.py`, `nguon/rong_moi_khoi.py`. `PY` = `D:\Code\OMEGAVI-bl\Scripts\python.exe`, luôn 8 luồng.
+- Ảnh tĩnh: `PY rong_moi.py <ra> --px 1800 --mau 96 --ten rong2` (khoảng 2 phút). Soi một vùng: `--cat=u0,u1,v0,v1` (phải có dấu `=` khi số đầu âm); thử tư thế: `--pha 0..1`.
+- 40 khung lặp: `PY rong_moi.py <ra> --px 900 --mau 64 --dai 40`. Khung đã có thì bỏ qua nên dừng rồi chạy tiếp được. `--buoc 4` dựng nháp 10 khung; `--mau 0` chỉ đo hộp hình.
+- Kết quả ở thư mục tạm `C:\Users\Admin\AppData\Local\Temp\claude\s\112236715683\scratchpad\rongmoi\`: `rong2.png`, `rong2_x.png`, `truocsau.png`, `trang.png` (nền sáng và 200 px), `khung\rong_00..39.png`, `dong.webp`. Cần giữ lâu thì chép sang `thu-dung\rong-moi\`.
+- Chủ dự án khen đẹp 25/12: GIỮ dáng, màu, chất liệu, ánh sáng, góc máy. Mẫu tham khảo chỉ học dáng, không chép.
+- Điều cần giữ: da, vảy, bụng, móng dựng MỘT lần ở thế nghỉ rồi uốn theo xương (`Buoc.keo`); mỗi mảnh gán cứng vào thân hoặc một khúc chân (`gan`), gán theo khoảng cách sẽ rách ở khuỷu và móng. Đừng rải lại vảy từng khung, sẽ trượt và nhấp nháy. Bờm, râu, gai dựng lại mỗi khung từ hạt cố định.
+- Chỉnh chuyển động: sóng thân ở `_xuong`, góc khớp chân ở `goc_chan`, hàm và đầu ở đầu `dau_rong`, độ trễ lọn ở `day_lua`. Đổi biên độ thì đo lại `HOP` bản động bằng `--mau 0`.
+- Ghép game: thay `ca/lop/rong.webp`, giữ số khung và số cột trong `g/thu.js`; đo dung lượng (bản cũ 0,7 MB). Tỉ lệ khung mới 1,44:1, khác bản cũ nên phải tính lại dòng `LU_ANH.rong`; bóng `rongb.webp` cũng phải làm lại.
