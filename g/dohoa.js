@@ -33,6 +33,8 @@
   function ap() { goc.dataset.dohoa = muc; hoan(); nghe.forEach(f => f()); }
   window.DH = {
     cfg: () => MUC[muc],
+    chonHien: () => chon, // Tu dong hoac ten muc da chon tay
+    ten: k => MUC[k]?.ten,
     dpr: () => Math.min(window.devicePixelRatio || 1, MUC[muc].dpr),
     // f(t) duoc goi toi da hz() lan moi giay; tra ve false thi thoi
     vong(f, hz) { viec.set(++so, { f, hz, luc: -1e9 }); hen(); return so; },
