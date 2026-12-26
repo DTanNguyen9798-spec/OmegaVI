@@ -2705,4 +2705,20 @@ Cao thủ|마스터
 Ngân hàng Sao Biển (giả lập) GIA-#|불가사리 은행(모의) GIA-#
 Ngân hàng Trăng Vịnh (giả lập) GIA-#|만월 은행(모의) GIA-#
 Ví Đom Đóm (giả lập) GIA-#|반딧불 지갑(모의) GIA-#
+Xem chi tiết|자세히 보기
+Từ #/#/# đến #/#/#|#/#/#부터 #/#/#까지
+Tết Tây|새해 첫날
+Chúc mừng năm mới! Chúc bạn một năm bình an và nhiều niềm vui.|새해 복 많이 받으세요! 평안하고 즐거운 한 해 되세요.
+Tết Nguyên Đán|음력설
+Cung chúc tân xuân! Chúc bạn và gia đình an khang thịnh vượng.|설날을 축하합니다! 가족 모두 건강하고 번창하세요.
+Ngày Thống nhất #/#|통일 기념일 #/#
+Mừng ngày Thống nhất. Chúc bạn kỳ nghỉ lễ thư thái.|통일 기념일을 축하합니다. 편안한 휴일 보내세요.
+Quốc tế Lao động #/#|노동절 #/#
+Mừng ngày Quốc tế Lao động. Nghỉ ngơi xứng đáng nhé.|노동절을 축하합니다. 푹 쉬세요.
+Quốc khánh #/#|국경일 #/#
+Mừng Quốc khánh. Chúc bạn một kỳ nghỉ rực rỡ.|국경일을 축하합니다. 빛나는 휴일 보내세요.
+Tết Trung Thu|추석
+Trăng tròn đêm hội. Chúc bạn một mùa Trung Thu ấm áp.|보름달이 뜨는 명절 밤. 따뜻한 추석 보내세요.
+Giáng Sinh|크리스마스
+Giáng Sinh an lành! Chúc bạn một đêm đông ấm cúng.|메리 크리스마스! 포근한 겨울밤 되세요.
 `);

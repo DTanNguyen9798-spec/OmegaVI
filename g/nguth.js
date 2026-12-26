@@ -2705,4 +2705,20 @@ Cao thủ|เซียน
 Ngân hàng Sao Biển (giả lập) GIA-#|ธนาคารดาวทะเล (จำลอง) GIA-#
 Ngân hàng Trăng Vịnh (giả lập) GIA-#|ธนาคารจันทร์อ่าว (จำลอง) GIA-#
 Ví Đom Đóm (giả lập) GIA-#|กระเป๋าหิ่งห้อย (จำลอง) GIA-#
+Xem chi tiết|ดูรายละเอียด
+Từ #/#/# đến #/#/#|ตั้งแต่ #/#/# ถึง #/#/#
+Tết Tây|วันปีใหม่
+Chúc mừng năm mới! Chúc bạn một năm bình an và nhiều niềm vui.|สวัสดีปีใหม่! ขอให้เป็นปีที่สงบสุขและเต็มไปด้วยความยินดี
+Tết Nguyên Đán|ตรุษจีน
+Cung chúc tân xuân! Chúc bạn và gia đình an khang thịnh vượng.|สุขสันต์วันตรุษจีน! ขอให้คุณและครอบครัวแข็งแรงและรุ่งเรือง
+Ngày Thống nhất #/#|วันรวมชาติ #/#
+Mừng ngày Thống nhất. Chúc bạn kỳ nghỉ lễ thư thái.|สุขสันต์วันรวมชาติ ขอให้พักผ่อนอย่างสบาย
+Quốc tế Lao động #/#|วันแรงงาน #/#
+Mừng ngày Quốc tế Lao động. Nghỉ ngơi xứng đáng nhé.|สุขสันต์วันแรงงานสากล พักผ่อนให้เต็มที่นะ
+Quốc khánh #/#|วันชาติ #/#
+Mừng Quốc khánh. Chúc bạn một kỳ nghỉ rực rỡ.|สุขสันต์วันชาติ ขอให้วันหยุดสดใส
+Tết Trung Thu|เทศกาลไหว้พระจันทร์
+Trăng tròn đêm hội. Chúc bạn một mùa Trung Thu ấm áp.|พระจันทร์เต็มดวงคืนเทศกาล ขอให้อบอุ่นตลอดเทศกาล
+Giáng Sinh|คริสต์มาส
+Giáng Sinh an lành! Chúc bạn một đêm đông ấm cúng.|สุขสันต์วันคริสต์มาส! ขอให้คืนฤดูหนาวอบอุ่น
 `);

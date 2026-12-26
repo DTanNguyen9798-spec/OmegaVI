@@ -2705,4 +2705,20 @@ Cao thủ|خبير
 Ngân hàng Sao Biển (giả lập) GIA-#|مصرف نجم البحر (محاكى) GIA-#
 Ngân hàng Trăng Vịnh (giả lập) GIA-#|مصرف قمر الخليج (محاكى) GIA-#
 Ví Đom Đóm (giả lập) GIA-#|محفظة اليراعة (محاكاة) GIA-#
+Xem chi tiết|عرض التفاصيل
+Từ #/#/# đến #/#/#|من #/#/# إلى #/#/#
+Tết Tây|رأس السنة
+Chúc mừng năm mới! Chúc bạn một năm bình an và nhiều niềm vui.|سنة جديدة سعيدة! نتمنى لك عامًا من السلام والفرح.
+Tết Nguyên Đán|رأس السنة القمرية
+Cung chúc tân xuân! Chúc bạn và gia đình an khang thịnh vượng.|سنة قمرية سعيدة! دوام الصحة والازدهار لك ولعائلتك.
+Ngày Thống nhất #/#|يوم إعادة التوحيد #/#
+Mừng ngày Thống nhất. Chúc bạn kỳ nghỉ lễ thư thái.|يوم توحيد سعيد. نتمنى لك عطلة هادئة.
+Quốc tế Lao động #/#|عيد العمال #/#
+Mừng ngày Quốc tế Lao động. Nghỉ ngơi xứng đáng nhé.|عيد عمال سعيد. راحة تستحقها.
+Quốc khánh #/#|اليوم الوطني #/#
+Mừng Quốc khánh. Chúc bạn một kỳ nghỉ rực rỡ.|يوم وطني سعيد. عطلة رائعة لك.
+Tết Trung Thu|عيد منتصف الخريف
+Trăng tròn đêm hội. Chúc bạn một mùa Trung Thu ấm áp.|بدر ليلة العيد. نتمنى لك موسم خريف دافئًا.
+Giáng Sinh|عيد الميلاد
+Giáng Sinh an lành! Chúc bạn một đêm đông ấm cúng.|ميلاد مجيد! نتمنى لك ليلة شتاء دافئة.
 `);

@@ -2705,4 +2705,20 @@ Cao thủ|高手
 Ngân hàng Sao Biển (giả lập) GIA-#|海星银行（模拟） GIA-#
 Ngân hàng Trăng Vịnh (giả lập) GIA-#|湾月银行（模拟） GIA-#
 Ví Đom Đóm (giả lập) GIA-#|萤火虫钱包（模拟） GIA-#
+Xem chi tiết|查看详情
+Từ #/#/# đến #/#/#|从 #/#/# 到 #/#/#
+Tết Tây|元旦
+Chúc mừng năm mới! Chúc bạn một năm bình an và nhiều niềm vui.|新年快乐！祝您新的一年平安喜乐。
+Tết Nguyên Đán|春节
+Cung chúc tân xuân! Chúc bạn và gia đình an khang thịnh vượng.|恭贺新春！祝您和家人安康兴旺。
+Ngày Thống nhất #/#|统一日 #/#
+Mừng ngày Thống nhất. Chúc bạn kỳ nghỉ lễ thư thái.|统一日快乐。祝您假期舒心。
+Quốc tế Lao động #/#|劳动节 #/#
+Mừng ngày Quốc tế Lao động. Nghỉ ngơi xứng đáng nhé.|国际劳动节快乐。好好休息一下吧。
+Quốc khánh #/#|国庆节 #/#
+Mừng Quốc khánh. Chúc bạn một kỳ nghỉ rực rỡ.|国庆快乐。祝您假期精彩。
+Tết Trung Thu|中秋节
+Trăng tròn đêm hội. Chúc bạn một mùa Trung Thu ấm áp.|月圆佳节。祝您度过温馨的中秋。
+Giáng Sinh|圣诞节
+Giáng Sinh an lành! Chúc bạn một đêm đông ấm cúng.|圣诞快乐！祝您冬夜温暖。
 `);

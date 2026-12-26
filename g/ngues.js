@@ -2705,4 +2705,20 @@ Cao thủ|Maestro
 Ngân hàng Sao Biển (giả lập) GIA-#|Banco Estrella de Mar (simulado) GIA-#
 Ngân hàng Trăng Vịnh (giả lập) GIA-#|Banco Luna de la Bahía (simulado) GIA-#
 Ví Đom Đóm (giả lập) GIA-#|Cartera Luciérnaga (simulada) GIA-#
+Xem chi tiết|Ver detalles
+Từ #/#/# đến #/#/#|Del #/#/# al #/#/#
+Tết Tây|Año Nuevo
+Chúc mừng năm mới! Chúc bạn một năm bình an và nhiều niềm vui.|¡Feliz Año Nuevo! Te deseamos un año tranquilo y lleno de alegrías.
+Tết Nguyên Đán|Año Nuevo Lunar
+Cung chúc tân xuân! Chúc bạn và gia đình an khang thịnh vượng.|¡Feliz Año Nuevo Lunar! Salud y prosperidad para ti y tu familia.
+Ngày Thống nhất #/#|Día de la Reunificación #/#
+Mừng ngày Thống nhất. Chúc bạn kỳ nghỉ lễ thư thái.|Feliz Día de la Reunificación. Disfruta de un descanso tranquilo.
+Quốc tế Lao động #/#|Día del Trabajo #/#
+Mừng ngày Quốc tế Lao động. Nghỉ ngơi xứng đáng nhé.|Feliz Día del Trabajo. Te has ganado un descanso.
+Quốc khánh #/#|Día Nacional #/#
+Mừng Quốc khánh. Chúc bạn một kỳ nghỉ rực rỡ.|Feliz Día Nacional. Que tengas un feriado espléndido.
+Tết Trung Thu|Fiesta del Medio Otoño
+Trăng tròn đêm hội. Chúc bạn một mùa Trung Thu ấm áp.|Luna llena de fiesta. Te deseamos un cálido Medio Otoño.
+Giáng Sinh|Navidad
+Giáng Sinh an lành! Chúc bạn một đêm đông ấm cúng.|¡Feliz Navidad! Que tengas una acogedora noche de invierno.
 `);

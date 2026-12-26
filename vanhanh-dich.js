@@ -616,6 +616,22 @@ Cao thủ|Master
 Ngân hàng Sao Biển (giả lập) GIA-#|Starfish Bank (simulated) GIA-#
 Ngân hàng Trăng Vịnh (giả lập) GIA-#|Bay Moon Bank (simulated) GIA-#
 Ví Đom Đóm (giả lập) GIA-#|Firefly Wallet (simulated) GIA-#
+Xem chi tiết|View details
+Từ #/#/# đến #/#/#|From #/#/# to #/#/#
+Tết Tây|New Year
+Chúc mừng năm mới! Chúc bạn một năm bình an và nhiều niềm vui.|Happy New Year! Wishing you a peaceful and joyful year.
+Tết Nguyên Đán|Lunar New Year
+Cung chúc tân xuân! Chúc bạn và gia đình an khang thịnh vượng.|Happy Lunar New Year! Wishing you and your family health and prosperity.
+Ngày Thống nhất #/#|Reunification Day #/#
+Mừng ngày Thống nhất. Chúc bạn kỳ nghỉ lễ thư thái.|Happy Reunification Day. Enjoy a relaxing holiday.
+Quốc tế Lao động #/#|Labour Day #/#
+Mừng ngày Quốc tế Lao động. Nghỉ ngơi xứng đáng nhé.|Happy Labour Day. You have earned your rest.
+Quốc khánh #/#|National Day #/#
+Mừng Quốc khánh. Chúc bạn một kỳ nghỉ rực rỡ.|Happy National Day. Have a splendid holiday.
+Tết Trung Thu|Mid-Autumn Festival
+Trăng tròn đêm hội. Chúc bạn một mùa Trung Thu ấm áp.|A full moon for the festival. Wishing you a warm Mid-Autumn.
+Giáng Sinh|Christmas
+Giáng Sinh an lành! Chúc bạn một đêm đông ấm cúng.|Merry Christmas! Wishing you a cosy winter night.
 `;
 for (const l of VH_TU.trim().split('\n')) { const i = l.indexOf('|'); if (!enMap.has(l.slice(0, i))) enMap.set(l.slice(0, i), l.slice(i + 1)); } // tep g/ngu<ma>.js co the da nap truoc
 // g/en.js da dich trang truoc khi co cac dong tren: quet lai chu co san (tieng Anh; ngon ngu khac quet sau khi nap xong tep)

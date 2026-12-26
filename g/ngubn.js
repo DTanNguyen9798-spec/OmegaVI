@@ -2705,4 +2705,20 @@ Cao thủ|ওস্তাদ
 Ngân hàng Sao Biển (giả lập) GIA-#|তারামাছ ব্যাংক (সিমুলেটেড) GIA-#
 Ngân hàng Trăng Vịnh (giả lập) GIA-#|উপসাগর চাঁদ ব্যাংক (সিমুলেটেড) GIA-#
 Ví Đom Đóm (giả lập) GIA-#|জোনাকি ওয়ালেট (সিমুলেটেড) GIA-#
+Xem chi tiết|বিস্তারিত দেখুন
+Từ #/#/# đến #/#/#|#/#/# থেকে #/#/# পর্যন্ত
+Tết Tây|নববর্ষ
+Chúc mừng năm mới! Chúc bạn một năm bình an và nhiều niềm vui.|শুভ নববর্ষ! আপনার বছরটি শান্তি ও আনন্দে ভরে উঠুক।
+Tết Nguyên Đán|চান্দ্র নববর্ষ
+Cung chúc tân xuân! Chúc bạn và gia đình an khang thịnh vượng.|শুভ চান্দ্র নববর্ষ! আপনার ও পরিবারের সুস্বাস্থ্য ও সমৃদ্ধি কামনা করি।
+Ngày Thống nhất #/#|পুনরেকত্রীকরণ দিবস #/#
+Mừng ngày Thống nhất. Chúc bạn kỳ nghỉ lễ thư thái.|পুনরেকত্রীকরণ দিবসের শুভেচ্ছা। আপনার ছুটি আরামে কাটুক।
+Quốc tế Lao động #/#|শ্রমিক দিবস #/#
+Mừng ngày Quốc tế Lao động. Nghỉ ngơi xứng đáng nhé.|আন্তর্জাতিক শ্রমিক দিবসের শুভেচ্ছা। বিশ্রাম আপনার প্রাপ্য।
+Quốc khánh #/#|জাতীয় দিবস #/#
+Mừng Quốc khánh. Chúc bạn một kỳ nghỉ rực rỡ.|জাতীয় দিবসের শুভেচ্ছা। আপনার ছুটি উজ্জ্বল হোক।
+Tết Trung Thu|মধ্য-শরৎ উৎসব
+Trăng tròn đêm hội. Chúc bạn một mùa Trung Thu ấm áp.|উৎসবের রাতে পূর্ণিমা। আপনার মধ্য-শরৎ উৎসব উষ্ণ হোক।
+Giáng Sinh|বড়দিন
+Giáng Sinh an lành! Chúc bạn một đêm đông ấm cúng.|শুভ বড়দিন! আপনার শীতের রাত আরামদায়ক হোক।
 `);

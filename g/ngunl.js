@@ -2705,4 +2705,20 @@ Cao thủ|Meester
 Ngân hàng Sao Biển (giả lập) GIA-#|Zeesterbank (gesimuleerd) GIA-#
 Ngân hàng Trăng Vịnh (giả lập) GIA-#|Baaimaanbank (gesimuleerd) GIA-#
 Ví Đom Đóm (giả lập) GIA-#|Vuurvliegwallet (gesimuleerd) GIA-#
+Xem chi tiết|Details bekijken
+Từ #/#/# đến #/#/#|Van #/#/# tot #/#/#
+Tết Tây|Nieuwjaar
+Chúc mừng năm mới! Chúc bạn một năm bình an và nhiều niềm vui.|Gelukkig nieuwjaar! Een vredig en vreugdevol jaar gewenst.
+Tết Nguyên Đán|Maannieuwjaar
+Cung chúc tân xuân! Chúc bạn và gia đình an khang thịnh vượng.|Gelukkig maannieuwjaar! Gezondheid en voorspoed voor jou en je familie.
+Ngày Thống nhất #/#|Herenigingsdag #/#
+Mừng ngày Thống nhất. Chúc bạn kỳ nghỉ lễ thư thái.|Fijne Herenigingsdag. Geniet van een rustige vrije tijd.
+Quốc tế Lao động #/#|Dag van de Arbeid #/#
+Mừng ngày Quốc tế Lao động. Nghỉ ngơi xứng đáng nhé.|Fijne Dag van de Arbeid. Je hebt je rust verdiend.
+Quốc khánh #/#|Nationale feestdag #/#
+Mừng Quốc khánh. Chúc bạn một kỳ nghỉ rực rỡ.|Fijne nationale feestdag. Een schitterende vrije dag gewenst.
+Tết Trung Thu|Midherfstfestival
+Trăng tròn đêm hội. Chúc bạn một mùa Trung Thu ấm áp.|Volle maan op de feestavond. Een warm Midherfstfeest gewenst.
+Giáng Sinh|Kerstmis
+Giáng Sinh an lành! Chúc bạn một đêm đông ấm cúng.|Vrolijk kerstfeest! Een knusse winteravond gewenst.
 `);

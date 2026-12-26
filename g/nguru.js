@@ -2705,4 +2705,20 @@ Cao thủ|Мастер
 Ngân hàng Sao Biển (giả lập) GIA-#|Банк «Морская звезда» (симуляция) GIA-#
 Ngân hàng Trăng Vịnh (giả lập) GIA-#|Банк «Луна залива» (симуляция) GIA-#
 Ví Đom Đóm (giả lập) GIA-#|Кошелёк «Светлячок» (симуляция) GIA-#
+Xem chi tiết|Подробнее
+Từ #/#/# đến #/#/#|С #/#/# по #/#/#
+Tết Tây|Новый год
+Chúc mừng năm mới! Chúc bạn một năm bình an và nhiều niềm vui.|С Новым годом! Желаем мирного и радостного года.
+Tết Nguyên Đán|Лунный Новый год
+Cung chúc tân xuân! Chúc bạn và gia đình an khang thịnh vượng.|С лунным Новым годом! Здоровья и благополучия вам и вашей семье.
+Ngày Thống nhất #/#|День воссоединения #/#
+Mừng ngày Thống nhất. Chúc bạn kỳ nghỉ lễ thư thái.|С Днём воссоединения. Приятного отдыха.
+Quốc tế Lao động #/#|День труда #/#
+Mừng ngày Quốc tế Lao động. Nghỉ ngơi xứng đáng nhé.|С Днём труда. Вы заслужили отдых.
+Quốc khánh #/#|Национальный день #/#
+Mừng Quốc khánh. Chúc bạn một kỳ nghỉ rực rỡ.|С Национальным днём. Ярких вам выходных.
+Tết Trung Thu|Праздник середины осени
+Trăng tròn đêm hội. Chúc bạn một mùa Trung Thu ấm áp.|Полная луна праздничной ночи. Тёплого вам праздника середины осени.
+Giáng Sinh|Рождество
+Giáng Sinh an lành! Chúc bạn một đêm đông ấm cúng.|С Рождеством! Уютной вам зимней ночи.
 `);

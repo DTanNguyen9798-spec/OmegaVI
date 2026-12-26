@@ -2705,4 +2705,20 @@ Cao thủ|उस्ताद
 Ngân hàng Sao Biển (giả lập) GIA-#|स्टारफ़िश बैंक (सिम्युलेटेड) GIA-#
 Ngân hàng Trăng Vịnh (giả lập) GIA-#|खाड़ी चाँद बैंक (सिम्युलेटेड) GIA-#
 Ví Đom Đóm (giả lập) GIA-#|जुगनू वॉलेट (सिम्युलेटेड) GIA-#
+Xem chi tiết|विवरण देखें
+Từ #/#/# đến #/#/#|#/#/# से #/#/# तक
+Tết Tây|नव वर्ष
+Chúc mừng năm mới! Chúc bạn một năm bình an và nhiều niềm vui.|नव वर्ष की शुभकामनाएँ! आपका साल शांति और खुशियों से भरा रहे।
+Tết Nguyên Đán|चंद्र नव वर्ष
+Cung chúc tân xuân! Chúc bạn và gia đình an khang thịnh vượng.|चंद्र नव वर्ष मुबारक! आपको और आपके परिवार को स्वास्थ्य और समृद्धि मिले।
+Ngày Thống nhất #/#|एकीकरण दिवस #/#
+Mừng ngày Thống nhất. Chúc bạn kỳ nghỉ lễ thư thái.|एकीकरण दिवस की शुभकामनाएँ। आपकी छुट्टी सुकून भरी हो।
+Quốc tế Lao động #/#|श्रम दिवस #/#
+Mừng ngày Quốc tế Lao động. Nghỉ ngơi xứng đáng nhé.|अंतरराष्ट्रीय श्रम दिवस की शुभकामनाएँ। आराम के आप हकदार हैं।
+Quốc khánh #/#|राष्ट्रीय दिवस #/#
+Mừng Quốc khánh. Chúc bạn một kỳ nghỉ rực rỡ.|राष्ट्रीय दिवस की शुभकामनाएँ। आपकी छुट्टी शानदार हो।
+Tết Trung Thu|मध्य-शरद उत्सव
+Trăng tròn đêm hội. Chúc bạn một mùa Trung Thu ấm áp.|उत्सव की रात पूरा चाँद। आपका मध्य-शरद उत्सव गर्मजोशी भरा हो।
+Giáng Sinh|क्रिसमस
+Giáng Sinh an lành! Chúc bạn một đêm đông ấm cúng.|मेरी क्रिसमस! आपकी सर्दियों की रात सुखद हो।
 `);

@@ -2705,4 +2705,20 @@ Cao thủ|Maestro
 Ngân hàng Sao Biển (giả lập) GIA-#|Banko Strea di Laman (simulá) GIA-#
 Ngân hàng Trăng Vịnh (giả lập) GIA-#|Banko Luna di Baai (simulá) GIA-#
 Ví Đom Đóm (giả lập) GIA-#|Karter Kokolishi di Kandela (simulá) GIA-#
+Xem chi tiết|Wak detayenan
+Từ #/#/# đến #/#/#|Di #/#/# te #/#/#
+Tết Tây|Aña Nobo
+Chúc mừng năm mới! Chúc bạn một năm bình an và nhiều niềm vui.|Bon aña! Nos ta deseá bo un aña di pas i hopi alegria.
+Tết Nguyên Đán|Aña Nobo Lunar
+Cung chúc tân xuân! Chúc bạn và gia đình an khang thịnh vượng.|Bon Aña Nobo Lunar! Salú i prosperidat pa abo i bo famia.
+Ngày Thống nhất #/#|Dia di Reunifikashon #/#
+Mừng ngày Thống nhất. Chúc bạn kỳ nghỉ lễ thư thái.|Felis Dia di Reunifikashon. Disfrutá di un sosiegu trankil.
+Quốc tế Lao động #/#|Dia di Labor #/#
+Mừng ngày Quốc tế Lao động. Nghỉ ngơi xứng đáng nhé.|Felis Dia di Labor. Bo ta meresé e deskanso.
+Quốc khánh #/#|Dia Nashonal #/#
+Mừng Quốc khánh. Chúc bạn một kỳ nghỉ rực rỡ.|Felis Dia Nashonal. Pasa un dia liber briante.
+Tết Trung Thu|Fiesta di Mitar Otoño
+Trăng tròn đêm hội. Chúc bạn một mùa Trung Thu ấm áp.|Luna yen den anochi di fiesta. Un Mitar Otoño kayente pa bo.
+Giáng Sinh|Pasku
+Giáng Sinh an lành! Chúc bạn một đêm đông ấm cúng.|Bon Pasku! Pasa un anochi di invierno agradabel.
 `);
