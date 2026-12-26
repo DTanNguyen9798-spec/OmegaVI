@@ -138,4 +138,5 @@ Nạp, rút chỉ ở DEV và là giả lập; không đưa lên LIVE khi chủ 
 ## Rồng mới: XONG, đã vào game (26/12)
 - Thay ở sảnh (băng Ghé vịnh, ô Rồng Biển Mây), trò Rồng Biển Mây, trùm Mẻ Lưới Đầy. Chỉ đổi hình. Chi tiết: `dung-hinh.md`, mục "Rồng nguyên con mới".
 - Chưa thử điện thoại thật. Việc 3 ở trên nay chỉ còn phượng.
-- Test của cloud chạy trên Windows: một số test trong `angian`, `chuyenvi`, `dautu`, `gioihan`, `gop`, `khoidonglai`, `khoiphuc` hỏng vì Windows không trả tín hiệu SIGKILL và không xóa được thư mục tạm khi tệp SQLite còn mở (EPERM); `angian`, `gop` hỏng vì so chuỗi theo `\n` trong khi tệp trên máy là CRLF. Đã so với `62f7b80` chưa có rồng: danh sách hỏng giống hệt. Test hỏng còn để lại tiến trình nên cả bộ treo; chạy kèm `--test-force-exit`. Cloud nên sửa test cho chạy được cả hai hệ.
+- Test chạy được cả Windows (26/12), không còn treo. Test mới có thư mục tạm hay tiến trình con tự giết thì dùng `test/win.js`: `xoaSau(t, dir)`, `xoa(dir)`, `tuGiet`, `maChet`. So chuỗi mã nguồn thì bỏ CRLF trước.
+- `test/xephang.test.js` bài "doi mat khau, xoa tai khoan khi hang day" thỉnh thoảng hỏng khi máy bận ("chưa gặp 503"): chỉ chờ 15 ms cho hàng đầy. Chạy lại riêng 6 lần đều đạt. Chưa sửa.

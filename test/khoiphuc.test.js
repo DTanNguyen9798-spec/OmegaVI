@@ -1,3 +1,4 @@
+const { xoaSau } = require('./win.js');
 const test = require('node:test'), assert = require('node:assert'), fs = require('node:fs'), os = require('node:os'), path = require('node:path');
 const { create, setAdmin } = require('../server.js'), { taoDev } = require('../dev.js');
 const PASS = 'mat-khau-thu-1', MOI = 'mat-khau-moi-2', ADMIN = 'quan-tri-thu-123';
@@ -337,7 +338,7 @@ test('LIVE dò mã: tên không có, bị khóa, chưa có mã, mã sai đều t
   const ra = []; for (let i = 0; i < 12; i++) ra.push((await khach().post('kp/dat', { name: `ten_${i}`, ma, moi: MOI })).status); assert.deepEqual(ra, [400, ...Array(11).fill(429)]);
 });
 test('LIVE dữ liệu cũ chưa có bảng mã: mở lên tự thêm, mở lại nhiều lần được, bản sao cũ vẫn khôi phục thử được, tài khoản cũ vẫn vào được', async t => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'omegavi-kpc-')), { openDb } = require('../server.js'), { kiemBanSao } = require('../saoluu.js'); t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'omegavi-kpc-')), { openDb } = require('../server.js'), { kiemBanSao } = require('../saoluu.js'); xoaSau(t, dir);
   const cu = await mo(t, () => create({ dir: path.join(dir, 'a') })), { id } = await cu.tk('nguoi_cu'); cu.app.db.exec('DROP TABLE kp_ma'); const sao = path.join(dir, 'cu.db'); cu.app.q('VACUUM INTO ?').run(sao);
   const k = kiemBanSao(openDb, sao, path.join(dir, 'a')); assert.deepEqual([k.ok, k.nguoi, k.nk.hong], ['ok', 1, null]);
   fs.mkdirSync(path.join(dir, 'b')); fs.copyFileSync(sao, path.join(dir, 'b', 'omegavi.db')); fs.copyFileSync(path.join(dir, 'a', 'khoa-bi-mat'), path.join(dir, 'b', 'khoa-bi-mat'));

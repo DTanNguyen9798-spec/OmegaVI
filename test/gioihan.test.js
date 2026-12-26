@@ -1,3 +1,4 @@
+const { xoaSau } = require('./win.js');
 const test = require('node:test'), assert = require('node:assert'), http = require('node:http'), fs = require('node:fs'), os = require('node:os'), path = require('node:path'), crypto = require('node:crypto');
 const { create } = require('../server.js'), { taoDev } = require('../dev.js'), { hopLuat } = require('../choi.js');
 
@@ -186,7 +187,7 @@ test('gioi han thua: tro nhieu buoc, Lieng 2 lan muc, ban ca theo loat, van mo h
 });
 
 test('gioi han thua o Casino Live: cong chung voi tro khac, rut cuoc thi nha, van bi ngat thi hoan, tinh theo tien tra that; bang moi them lay lai so hom nay', async t => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'omegavi-gh2-')); t.after(() => fs.rmSync(dir, { recursive: true, force: true })); const mo2 = async nhip => { const m = await mo(t, o => taoDev({ ...o, dir }), { live: { nhip } }), dong = m.app.close; let p; m.app.close = () => p ??= dong(); return m; }; // test tu tat may giua chung, t.after khong tat lan hai
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'omegavi-gh2-')); xoaSau(t, dir); const mo2 = async nhip => { const m = await mo(t, o => taoDev({ ...o, dir }), { live: { nhip } }), dong = m.app.close; let p; m.app.close = () => p ??= dong(); return m; }; // test tu tat may giua chung, t.after khong tat lan hai
   const { nguoi, app } = await mo2({ dat: 60000 }), a = await nguoi('gh_25'); await a.goi('POST', 'live/nap', { uid: a.id, ver: a.ver, so: 5000 }); a.ver = app.q('SELECT ver FROM players WHERE id = ?').get(a.id).ver;
   await a.dat({ thuaNgay: 300 }); const lo = async () => (await a.goi('GET', 'gioihan')).json.homNay.lo, b = app.casino.ban.sicbo;
   const nghe = async cua => { const c = new AbortController(); t.after(() => c.abort()); await fetch(`http://127.0.0.1:${cua.server.address().port}/api/live/nghe?ban=sicbo`, { headers: { cookie: a.ck }, signal: c.signal }); const x = cua.casino.ban.sicbo; for (let i = 0; i < 200 && x.pha !== 'dat'; i++) await new Promise(r => setTimeout(r, 10)); return c; };
@@ -202,7 +203,7 @@ test('gioi han thua o Casino Live: cong chung voi tro khac, rut cuoc thi nha, va
 });
 
 test('nang cap dung luc con cuoc Live bi ngat: phan hoan chi tinh la da tra mot lan', async t => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'omegavi-gh3-')); t.after(() => fs.rmSync(dir, { recursive: true, force: true })); const mo2 = async () => { const m = await mo(t, o => taoDev({ ...o, dir }), { live: { nhip: { dat: 60000 } } }), dong = m.app.close; let p; m.app.close = () => p ??= dong(); return m; };
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'omegavi-gh3-')); xoaSau(t, dir); const mo2 = async () => { const m = await mo(t, o => taoDev({ ...o, dir }), { live: { nhip: { dat: 60000 } } }), dong = m.app.close; let p; m.app.close = () => p ??= dong(); return m; };
   const { nguoi, app } = await mo2(), a = await nguoi('gh_31'), c = new AbortController(); t.after(() => c.abort());
   assert.equal((await a.goi('POST', 'live/nap', { uid: a.id, ver: app.q('SELECT ver FROM players WHERE id = ?').get(a.id).ver, so: 5000 })).status, 200);
   await fetch(`http://127.0.0.1:${app.server.address().port}/api/live/nghe?ban=sicbo`, { headers: { cookie: a.ck }, signal: c.signal }); const b = app.casino.ban.sicbo; for (let i = 0; i < 200 && b.pha !== 'dat'; i++) await new Promise(r => setTimeout(r, 10));
@@ -286,7 +287,7 @@ test('nang cap kho cu: thieu so tra cac ngay truoc thi khong tinh thua oan, bao 
 });
 
 test('nang cap giua ngay tu kho chua co bang gioi han nao: lay lai ca so dat lan so tra hom nay, khong thanh dang loi oan', async t => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'omegavi-gh5-')); t.after(() => fs.rmSync(dir, { recursive: true, force: true })); const mo2 = async () => { const m = await mo(t, o => taoDev({ ...o, dir })), dong = m.app.close; let p; m.app.close = () => p ??= dong(); return m; };
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'omegavi-gh5-')); xoaSau(t, dir); const mo2 = async () => { const m = await mo(t, o => taoDev({ ...o, dir })), dong = m.app.close; let p; m.app.close = () => p ??= dong(); return m; };
   const m = await mo2(), a = await m.nguoi('gh_41'); for (let i = 0; i < 5; i++) assert.equal((await a.tx(100)).status, 200);
   const truoc = (await xemGh(a)).homNay; for (const b of ['gh_ngay', 'gh_tra', 'gh_moc']) m.app.q(`DROP TABLE ${b}`).run(); await m.app.close();
   const m2 = await mo2(), d = (await m2.goi('GET', 'gioihan', null, a.ck)).json; assert.deepEqual([d.homNay.dat, d.homNay.lo, d.thang.lo], [500, truoc.lo, truoc.lo]);

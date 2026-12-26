@@ -7,8 +7,8 @@ const khai = () => JSON.parse(GOI['g/gop.js'].match(/JS = (\[\[.*?\]\]),/)[1]);
 
 test('bản gộp đủ mọi script và CSS của index.html, đúng thứ tự; dòng thứ n của mỗi tệp vẫn tìm lại được', () => {
   assert.ok(JS.length > 40 && CSS.length > 35); assert.deepEqual(khai().map(x => x[1]), JS); assert.deepEqual(JSON.parse(GOI['g/gop.js'].match(/CSS = (\[.*?\]);/)[1]), CSS);
-  const ma = GOI['g/gopma.js'].split('\n'), khac = [];
-  for (const [d, f] of khai()) doc(f).split('\n').forEach((l, i) => { const g = ma[d - 1 + i]; if (g !== l && !(g === '' && /^\s*\/\//.test(l))) khac.push(`${f}:${i + 1}`); });
+  const ma = GOI['g/gopma.js'].split(/\r?\n/), khac = [];
+  for (const [d, f] of khai()) doc(f).split(/\r?\n/).forEach((l, i) => { const g = ma[d - 1 + i]; if (g !== l && !(g === '' && /^\s*\/\//.test(l))) khac.push(`${f}:${i + 1}`); });
   assert.deepEqual(khac, [], 'chỉ dòng chú thích được bỏ trống'); assert.match(GOI['g/gopma.js'], /GOP\.xong = true;\n$/);
   new vm.Script(GOI['g/gopma.js']); // khong trung ten const, let giua cac tep
 });

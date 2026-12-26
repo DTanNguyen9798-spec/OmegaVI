@@ -1,3 +1,4 @@
+const { xoaSau } = require('./win.js');
 const test = require('node:test'), assert = require('node:assert'), http = require('node:http'), fs = require('node:fs'), os = require('node:os'), path = require('node:path');
 const { spawnSync } = require('node:child_process'), { create, setAdmin } = require('../server.js');
 const PASS = 'mat-khau-thu-1', today = new Date().toLocaleDateString('sv');
@@ -217,7 +218,7 @@ test('loi bat ngo khong lo chi tiet', async t => {
 });
 
 test('dong lenh: tao admin qua stdin, sao luu', t => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'omegavi-')); t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'omegavi-')); xoaSau(t, dir);
   const run = (args, input = '') => spawnSync(process.execPath, [path.join(__dirname, '..', 'server.js'), ...args], { input, encoding: 'utf8', env: { ...process.env, OMEGAVI_DATA: dir } });
   assert.equal(run(['--tao-admin', 'sep', PASS]).status, 1, 'khong nhan mat khau qua doi so');
   assert.equal(run(['--tao-admin', 'sep'], 'ngan\n').status, 1);

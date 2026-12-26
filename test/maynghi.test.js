@@ -1,8 +1,9 @@
 // May nghi nuoc o luong phu (maynghi.js, choi.js): cung nuoc nhu nghi tai cho, khong tru chip hai lan, khong huy duoc van da chia, luong chet hay may chu tat ngang van choi tiep
+const { xoaSau } = require('./win.js');
 const test = require('node:test'), assert = require('node:assert'), fs = require('node:fs'), os = require('node:os'), path = require('node:path'), crypto = require('node:crypto'), { spawnSync } = require('node:child_process');
 const { taoDev } = require('../dev.js'), { Err, setAdmin } = require('../server.js'), { NHIEU, hopLuat: L } = require('../choi.js'), { taoMayNghi } = require('../maynghi.js');
 const ROOT = path.join(__dirname, '..'), J = x => JSON.parse(JSON.stringify(x)), ma = () => crypto.randomUUID(), doi = ms => new Promise(r => setTimeout(r, ms));
-const tam = t => { const d = fs.mkdtempSync(path.join(os.tmpdir(), 'omegavi-nghi-')); t.after(() => fs.rmSync(d, { recursive: true, force: true })); return d; };
+const tam = t => { const d = fs.mkdtempSync(path.join(os.tmpdir(), 'omegavi-nghi-')); xoaSau(t, d); return d; };
 
 async function mo(t, dir = tam(t), chip = 100000) {
   const app = taoDev({ dir, hanNghi: 60000, limits: { register: 1000 } }); await new Promise(r => app.server.listen(0, '127.0.0.1', r));

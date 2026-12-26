@@ -1,8 +1,9 @@
 // Cac cho nho review 25/12 de lai: nhan "tu ngung", may bo tro tu ngung, nut Khoa mua theo quyen, gui lai lenh rut, chep tay sang noi thu hai
+const { xoaSau } = require('./win.js');
 const test = require('node:test'), assert = require('node:assert'), fs = require('node:fs'), os = require('node:os'), path = require('node:path'), vm = require('node:vm');
 const { spawn, spawnSync } = require('node:child_process'), { taoDev } = require('../dev.js');
 const ROOT = path.join(__dirname, '..'), MK = 'mat-khau-thu-1', doc = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
-const tam = t => { const d = fs.mkdtempSync(path.join(os.tmpdir(), 'rv-')); t.after(() => fs.rmSync(d, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 })); return d; };
+const tam = t => { const d = fs.mkdtempSync(path.join(os.tmpdir(), 'rv-')); xoaSau(t, d); return d; };
 const el = () => ({ style: {}, dataset: {}, elements: new Proxy({}, { get: (o, k) => o[k] ??= {} }), addEventListener() {}, appendChild: x => x, classList: { add() {} } });
 
 test('trang Trò chơi: trò tự ngừng ghi "Tự ngừng", không ghi "Đang mở"', async () => {
