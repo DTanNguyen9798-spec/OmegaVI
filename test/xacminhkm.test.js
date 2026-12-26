@@ -187,3 +187,38 @@ test('máy có một tài khoản bị khóa vì bào vẫn nhận được; má
   const r = await z.nhan(await a.nap(z), [id]);
   assert.equal(r.status, 403); assert.match(r.j.error, /hai tài khoản bị khóa vì bào/);
 });
+
+// ===== Loi tim thay luc review doc lap commit 0a77a6c =====
+for (const [ten, env] of [['cờ tắt', {}], ['cờ bật', SDT]]) test(`máy chung đã đủ hai người: về máy nhà vẫn thấy nút và nhận được, ở máy chung thì ẩn nút (${ten})`, async t => {
+  const m = await mo(t, env), a = await m.quan(), id = await a.ct();
+  for (let i = 0; i < 4; i++) { // may luu theo ma bam nen thu tu ngau nhien: lap lai de khong dung nho may
+    const x = await m.nguoi(`chung_a${i}`), y = await m.nguoi(`chung_b${i}`, x.may()), z = await m.nguoi(`ve_nha${i}`, x.may());
+    if (env === SDT) { await x.xacMinh(`091200${i}001`); await y.xacMinh(`091200${i}002`); } for (const p of [x, y]) assert.equal((await p.nhan(await a.nap(p), [id])).status, 200);
+    const nha = m.khach(); assert.equal((await nha.post('login', { name: z.ten, pass: MK })).status, 200); const gd = await a.nap(z);
+    assert.equal((await z.km()).xm.full, true, 'ở máy chung'); assert.equal((await nha.get('nr')).j.km.xm.full, false, 'ở máy nhà');
+    if (env === SDT) { m.lui(); const r = await nha.post('nr/km/ma', { uid: z.id, so: `091200${i}003` }); assert.equal(r.status, 200, JSON.stringify(r.j)); assert.equal((await nha.post('nr/km/xacnhan', { uid: z.id, ma: r.j.maGia })).status, 200); }
+    assert.equal((await nha.post('nr/km/nhan', { uid: z.id, gd, ds: [id] })).status, 200); assert.deepEqual(m.vp(z.id), []);
+  }
+});
+
+test('hai người chỉ đăng nhập ở máy chung rồi nhận ở nhà không chiếm chỗ của máy chung', async t => {
+  const m = await mo(t), a = await m.quan(), id = await a.ct(), x = await m.nguoi('ghe_1'), y = await m.nguoi('ghe_2', x.may()), z = await m.nguoi('chu_may', x.may());
+  for (const p of [x, y]) { const nha = m.khach(); await nha.post('login', { name: p.ten, pass: MK }); assert.equal((await nha.post('nr/km/nhan', { uid: p.id, gd: await a.nap(p), ds: [id] })).status, 200); }
+  const gd = await a.nap(z); assert.equal((await z.km()).xm.full, false); const r = await z.nhan(gd, [id]); assert.equal(r.status, 200, JSON.stringify(r.j));
+});
+
+test('gỡ cookie máy: xét mọi máy đã dùng, không né được máy chung bằng một máy khác còn chỗ', async t => {
+  const m = await mo(t), a = await m.quan(), id = await a.ct();
+  for (let i = 0; i < 6; i++) {
+    const x = await m.nguoi(`gck_a${i}`), y = await m.nguoi(`gck_b${i}`, x.may()), z = await m.nguoi(`gck_c${i}`, x.may()); for (const p of [x, y]) await p.nhan(await a.nap(p), [id]);
+    await m.khach().post('login', { name: z.ten, pass: MK }); z.bo(); assert.equal((await z.km()).xm.full, true); assert.equal((await z.nhan(await a.nap(z), [id])).status, 403);
+  }
+});
+
+test('hai tài khoản bị khóa vì bào từng nhận ở hai máy: cả hai máy đều tính, dù lần bào chỉ ghi một máy', async t => {
+  const m = await mo(t), a = await m.quan(), id = await a.ct({ lan: 10 }), x = await m.nguoi('hm_1'), y = await m.nguoi('hm_2', x.may()), hai = m.khach(); await hai.post('login', { name: 'hm_1', pass: MK });
+  const y2 = m.khach(hai.may()); await y2.post('login', { name: 'hm_2', pass: MK });
+  for (const [p, c] of [[x, hai], [y, y2]]) { assert.equal((await p.nhan(await a.nap(p), [id])).status, 200); assert.equal((await c.post('nr/km/nhan', { uid: p.id, gd: await a.nap(p), ds: [id] })).status, 200); }
+  for (const p of [x, y]) { for (let i = 0; i < 2; i++) m.q("INSERT INTO nr_km_vp(luc, pid, so, loai, viec) VALUES(?, ?, 'tk:x', 'bao', 'bao')").run(Date.now() - 1000, p.id); assert.equal((await a.lam('kmnghi', { id: vuCho(m, p), dung: true, huy: [p.id], coTinh: true })).status, 200); assert.equal(p.khoa(), true); }
+  for (const [ten, may] of [['hm_3', x.may()], ['hm_4', hai.may()]]) { const z = await m.nguoi(ten, may), r = await z.nhan(await a.nap(z), [id]); assert.equal(r.status, 403); assert.match(r.j.error, /hai tài khoản bị khóa vì bào/, ten); assert.deepEqual(m.vp(z.id), []); }
+});

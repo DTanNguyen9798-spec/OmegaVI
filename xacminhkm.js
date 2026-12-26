@@ -72,6 +72,10 @@ function gan({ store, Err, lim, player, viec, reason, bao, dung, tenNg, laDev = 
     const m = bamDau(khoa, 't', v); if (co(q, 'dtk_dau')) q("INSERT INTO dtk_dau VALUES(?, 't', ?, ?) ON CONFLICT DO UPDATE SET ngay = excluded.ngay").run(pid, m, new Date().toLocaleDateString('sv'));
     return [m, ...cu.filter(x => x !== m)];
   }
+  // May dang dung trong cac may cua layMay: theo cookie dang gui. Khong co cookie thi khong biet dang o may nao, xet het de go cookie khong thanh cach lach
+  const dangDung = (c, may) => docMay(c.req) ? may.slice(0, 1) : may;
+  // May da co hai tai khoan dang bi khoa vi bao co tinh: tinh may ho da nhan khuyen mai va may ghi trong canh cao
+  const mayBao = m => q("SELECT pid FROM nr_km_khoa WHERE vi = 'bao'").all().filter(({ pid }) => q('SELECT 1 FROM nr_km_nho WHERE may = ? AND so = ?').get(m, nguoiCua(store, pid)) || q('SELECT 1 FROM nr_km_vp WHERE may = ? AND pid = ?').get(m, pid)).length >= 2;
   // May nay da du nguoi nhan va nguoi nay khong nam trong do. bo: ma tam cua chinh tai khoan, se nhap vao so dien thoai
   const dayMay = (may, nguoi, bo = nguoi) => may.find(m => { const ds = q('SELECT DISTINCT so FROM nr_km_nho WHERE may = ?').all(m).map(x => x.so).filter(x => x !== bo); return !ds.includes(nguoi) && ds.length >= NGUOI_MAY; });
   // Da nhan khuyen mai km may lan, tinh ca lan cua cung so va cua tai khoan da xoa tren cung may. Da xac minh so thi tai khoan xoa co so KHAC la nguoi khac
@@ -109,16 +113,15 @@ function gan({ store, Err, lim, player, viec, reason, bao, dung, tenNg, laDev = 
   }
 
   // ===== Kiem truoc khi nhan, ghi sau khi nhan =====
-  function kiem(c, p, ct) { // tra ve cac may de ghiNhan ghi
+  function kiem(c, p, ct) { // tra ve may dang dung de ghiNhan ghi: may chi moi dang nhap ma khong nhan o do thi khong mat cho
     if (bat && !nha.sanSang) loi(503, 'Khuyến mãi chưa mở vì chưa có dịch vụ gửi mã xác minh.');
     if (bat && !daXacMinh(p.id)) loi(403, 'Cần xác minh số điện thoại trước khi nhận khuyến mãi.', { canSdt: true });
-    const may = layMay(c, p.id); // chi may dang dung
+    const may = layMay(c, p.id), dang = dangDung(c, may);
     // Chu dong (26/12): may da co hai tai khoan bi khoa vi bao co tinh thi khong ai tren may do nhan khuyen mai nua; mot tai khoan bi khoa thi van nhan duoc
-    const baoMay = may.slice(0, 1).some(m => q("SELECT COUNT(DISTINCT k.pid) n FROM nr_km_khoa k WHERE k.vi = 'bao' AND k.pid IN (SELECT DISTINCT pid FROM nr_km_vp WHERE may = ?)").get(m).n >= 2);
-    if (baoMay) loi(403, 'Máy này đã có hai tài khoản bị khóa vì bào khuyến mãi, nên không nhận được khuyến mãi. Liên hệ hỗ trợ.', { khoa: false });
-    if (dayMay(may.slice(0, 1), nguoiCua(store, p.id))) viPham(p, may, 'vuot');
+    if (dang.some(mayBao)) loi(403, 'Máy này đã có hai tài khoản bị khóa vì bào khuyến mãi, nên không nhận được khuyến mãi. Liên hệ hỗ trợ.', { khoa: false });
+    if (dayMay(dang, nguoiCua(store, p.id))) viPham(p, may, 'vuot');
     for (const x of ct) if (luot(p.id, x.id, may) >= x.lan) viPham(p, may, 'lai');
-    return may;
+    return dang;
   }
   const themSo = (so, km, n) => q('INSERT INTO nr_km_so VALUES(?, ?, ?, ?) ON CONFLICT DO UPDATE SET lan = lan + excluded.lan, luc = excluded.luc').run(so, km, n, Date.now());
   function ghiNhan(pid, may, ds) {
@@ -135,7 +138,7 @@ function gan({ store, Err, lim, player, viec, reason, bao, dung, tenNg, laDev = 
       const sdt = require('./dangky.js').chuanSo(c.body.so), pid = c.player.id, nay = Date.now(); if (!sdt) loi(400, 'Số điện thoại chưa đúng. Nhập số di động Việt Nam, ví dụ 0912 345 678.');
       const so = bamSo(khoa, sdt), duoi = sdt.slice(-3); if (daXacMinh(pid)?.so === so) return { xong: true, duoi };
       lim.take(`kmma:${c.ip}`, 60, 3600000); const may = layMay(c, pid), cua = `(pid = ? OR may = ?) AND ${SONG}`;
-      if (dayMay(may, so, bamTk(khoa, pid))) viPham(c.player, may, 'vuot'); // khong ton tin nhan cho so chac chan khong nhan duoc
+      if (dayMay(dangDung(c, may), so, bamTk(khoa, pid))) viPham(c.player, may, 'vuot'); // khong ton tin nhan cho so chac chan khong nhan duoc
       const con = MA_NGHI - (nay - (q(`SELECT MAX(luc) n FROM nr_km_ma WHERE ${cua}`).get(pid, may[0]).n ?? 0)); if (con > 0) loi(429, `Đợi ${Math.ceil(con / 1000)} giây rồi xin mã khác.`);
       if (dem(`SELECT COUNT(*) n FROM nr_km_ma WHERE ${cua} AND luc > ?`, pid, may[0], nay - NGAY) >= MA_NGAY) viPham(c.player, may, 'guilai');
       const soKhac = (cot, v) => dem(`SELECT COUNT(DISTINCT so) n FROM nr_km_ma WHERE ${cot} = ? AND so <> ? AND ${SONG} AND luc > ?`, v, so, nay - 30 * NGAY);
@@ -179,9 +182,9 @@ function gan({ store, Err, lim, player, viec, reason, bao, dung, tenNg, laDev = 
   store.tx(don); const hen = setInterval(() => { if (db.isOpen === false) return clearInterval(hen); try { store.tx(don); } catch (e) { console.error('xacminhkm', e); } }, 36e5); hen.unref();
   return {
     routes, kiem, ghiNhan, luot, baoCoTinh, xongVu: () => q(`DELETE FROM nr_km_treo WHERE pid NOT IN (${VU_CHO})`).run(), dong: () => clearInterval(hen),
-    cua(pid) { // trang nguoi choi
+    cua(pid, req) { // trang nguoi choi
       const may = mayCua(store, pid), nhac = q("SELECT viec FROM nr_km_vp WHERE pid = ? AND loai <> 'bao' AND go IS NULL ORDER BY id DESC LIMIT 1").get(pid), canh = demCanh(pid, may), b = dsBao(pid).length;
-      const full = !!dayMay(may.slice(0, 1), nguoiCua(store, pid)); // may dang dung da du hai nguoi thi an nut nhan
+      const v = req && docMay(req), full = !!dayMay(v ? [bamDau(khoa, 't', v)] : may, nguoiCua(store, pid)); // may dang dung da du hai nguoi thi an nut nhan
       return { can: bat, san: nha.sanSang, duoi: daXacMinh(pid)?.duoi ?? null, full, nhac: [nhac && `${CAU_VIEC[nhac.viec]}${canh ? ` Cảnh cáo lần ${canh} trên ${KHOA_LAN}.` : ''} ${THU_LAI}`, b && `Thưởng đã bị bỏ vì bào khuyến mãi. Cảnh cáo lần ${b} trên ${KHOA_LAN}. Lần ${KHOA_LAN} khóa tài khoản.`].filter(Boolean) };
     },
     quanTri: () => ({ sms: { bat, nha: nha.ten, sanSang: nha.sanSang }, khoaLan: KHOA_LAN,
