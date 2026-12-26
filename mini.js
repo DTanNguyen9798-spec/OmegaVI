@@ -111,7 +111,7 @@ function hdTaoMan(cha, lop = 'hd', giu = false) {
     }
     if (hat.length || giu) requestAnimationFrame(ve); else { chay = false; cv.remove(); }
   };
-  const them = p => { if (hat.length < 420) hat.push(p); if (!chay) { chay = true; truoc = performance.now(); requestAnimationFrame(ve); } };
+  const them = p => { const m = window.DH?.giam?.()?.hat ?? 1; if (hat.length < 420 * m && (m === 1 || p.k === 'loe' || Math.random() < m)) hat.push(p); if (!chay) { chay = true; truoc = performance.now(); requestAnimationFrame(ve); } };
   return {
     con: () => cv.isConnected,
     no(x, y, { mau = HD_VANG, n = 14, luc = 80, vong = true, cho = 0, to = 8 } = {}) {

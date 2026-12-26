@@ -144,6 +144,7 @@
     w.chip += them; w.devCong = (w.devCong || 0) + them; w.devBu = (w.devBu || 0) + them; goc.save();
   }
   napThu();
+  window.DH?.batTrongTro?.(); // nut Do hoa trong tung tro (g/dohoa.js). Dua sang LIVE: chuyen dong nay vao cuoi g/dohoa.js
   if (window.MutationObserver) new MutationObserver(() => { napThu(); ve(); veBang(); }).observe($('dlg'), { attributes: true, attributeFilter: ['class'] });
 
   // Van do may chu rut (g/choi.js): kich ban da duoc lay o may chu, o day chi hien nhan va sap lai neu dang lap

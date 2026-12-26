@@ -11,3 +11,46 @@ html:is([data-dohoa=vua],[data-dohoa=nhe]) :is(.tile,.tile3d) .vien{display:none
 /* Nhe: sanh chi con canh canvas, bo hoat anh trang tri */
 html[data-dohoa=nhe] :is(main,.bottom) *,html[data-dohoa=nhe] :is(main,.bottom) *:before,html[data-dohoa=nhe] :is(main,.bottom) *:after{animation:none!important}
 html[data-dohoa=nhe] .ticker span{padding-left:0}
+
+/* Nut Do hoa, mot kieu cho moi tro (DH.napNut): vien vang, nen vang nau, muc dang chon nam trong o sam co mui ten.
+   O <select> trong suot cao 44px phu len ca nut. Le am de thanh thong tin khong cao them */
+#dlg .dh-nut{position:relative;z-index:2;box-sizing:border-box;display:inline-flex;align-items:center;gap:5px;height:34px;margin:-6px 0 -6px 8px;padding:0 3px 0 8px;border:2px solid #ffe08a;border-radius:18px;background:linear-gradient(#fff0bd,#f7cd62 42%,#e3a030 70%,#a5630f);box-shadow:0 0 0 1px #3a1c04,0 3px 6px #000a,inset 0 1px 0 #fffbe0;color:#2c1301;white-space:nowrap;vertical-align:middle;cursor:pointer;transition:box-shadow .15s,filter .15s}
+#dlg .dh-nut svg{position:static;flex:none;width:17px;height:17px;margin:0;animation:none;fill:#2c1301;stroke:#2c1301;stroke-width:2;stroke-linecap:round}
+#dlg .dh-nut small{margin:0;font:800 13px/1 'Baloo 2',system-ui,sans-serif;color:#2c1301;letter-spacing:0;text-shadow:0 1px 0 #ffe9a8aa}
+#dlg .dh-nut .dh-muc{display:inline-flex;align-items:center;gap:5px;height:24px;margin:0;padding:0 8px;border:1px solid #5a2f08;border-radius:12px;background:linear-gradient(#1c0b03,#3b1a07);box-shadow:inset 0 2px 4px #000c,0 1px 0 #ffd98a66;color:#ffe08a;font:800 13px/1 'Baloo 2',system-ui,sans-serif;letter-spacing:0;text-shadow:none}
+#dlg .dh-nut .dh-muc:after{content:'';border:5px solid #0000;border-top:6px solid #ffd23e;border-bottom:0}
+#dlg .dh-nut select{position:absolute;left:0;top:-7px;width:100%;height:44px;min-height:0;max-width:none;margin:0;padding:0;border:0;opacity:0;font-size:16px;cursor:pointer}
+#dlg .dh-nut option{background:#2a1204;color:#ffe9b0}
+#dlg .lu-hud>.dh-nut{margin:0}
+#dlg .dh-nut:hover{filter:brightness(1.1);box-shadow:0 0 0 1px #3a1c04,0 0 12px #ffcf4a,inset 0 1px 0 #fffbe0}
+#dlg .dh-nut:focus-within{box-shadow:0 0 0 1px #3a1c04,0 0 0 3px #fff3c4,0 0 14px #ffcf4a}
+/* Thanh chat (tro quay hinh da co o Thang; ban Baccarat, Rong Ho, Casino Live o man hep): chu nam tren, muc nam duoi */
+#dlg :is(.qy-bal,.sl-bal,.vt-bal)>.dh-nut{display:inline-grid;grid-template-columns:auto auto;justify-content:center;gap:1px 3px;height:42px;margin:-5px 0;padding:1px 3px 2px;border-radius:13px}
+#dlg :is(.qy-bal,.sl-bal,.vt-bal)>.dh-nut svg{width:13px;height:13px;align-self:center;justify-self:end}
+#dlg :is(.qy-bal,.sl-bal,.vt-bal)>.dh-nut small{justify-self:start;font-size:11px;line-height:14px}
+#dlg :is(.qy-bal,.sl-bal,.vt-bal)>.dh-nut .dh-muc{grid-column:1/-1;justify-content:center;height:20px;padding:0 6px;font-size:12px;border-radius:9px}
+#dlg :is(.qy-bal,.sl-bal,.vt-bal)>.dh-nut select{top:-3px}
+dialog[class^=g-] :is(.qy-bal,.sl-bal,.vt-bal):has(.dh-nut){position:relative;z-index:3;align-items:center;column-gap:8px}
+@media(max-width:560px),(max-height:500px){
+  #dlg :is(.bn-tren,.lv-tren)>.dh-nut{display:inline-grid;grid-template-columns:auto auto;justify-content:center;gap:1px 3px;height:42px;margin:-5px 0;padding:1px 3px 2px;border-radius:13px}
+  #dlg :is(.bn-tren,.lv-tren)>.dh-nut svg{width:13px;height:13px;align-self:center;justify-self:end}
+  #dlg :is(.bn-tren,.lv-tren)>.dh-nut small{justify-self:start;font-size:11px;line-height:14px}
+  #dlg :is(.bn-tren,.lv-tren)>.dh-nut .dh-muc{grid-column:1/-1;justify-content:center;height:20px;padding:0 6px;font-size:12px;border-radius:9px}
+  #dlg :is(.bn-tren,.lv-tren)>.dh-nut select{top:-3px}
+}
+@media(max-width:560px){.g-baccarat .bn-tren:has(.dh-nut)>h2{position:static;translate:none;margin-right:auto;font-size:16px}}
+@media(max-height:500px){ /* Tai Xiu nam ngang: khung Chip hep, dung dang gon de khong rot dong */
+  #dlg.g-taixiu p>.dh-nut{display:inline-grid;grid-template-columns:auto auto;justify-content:center;gap:1px 3px;height:42px;margin:-8px 0 -8px 6px;padding:1px 3px 2px;border-radius:13px}
+  #dlg.g-taixiu p>.dh-nut svg{width:13px;height:13px;align-self:center;justify-self:end}
+  #dlg.g-taixiu p>.dh-nut small{justify-self:start;font-size:11px;line-height:14px}
+  #dlg.g-taixiu p>.dh-nut .dh-muc{grid-column:1/-1;justify-content:center;height:20px;padding:0 6px;font-size:12px;border-radius:9px}
+  #dlg.g-taixiu p>.dh-nut select{top:-3px}
+}
+
+/* Trong tro (html.dh-tro). Vua: bo tia sang xoay va luot sang tren nut. Nhe: bo them nhip trang tri lap lai.
+   Khong dong toi hoat canh dien ket qua (cuon, lat, lac) vi van choi can no */
+html.dh-tro:is([data-dohoa=vua],[data-dohoa=nhe]) #dlg :is(.canh-tia,.kn-tia,.hd-tia,.xt-tia,.sl-rays,.sl-sun,.qy-sun,.kb-spin){animation:none!important}
+html.dh-tro:is([data-dohoa=vua],[data-dohoa=nhe]) #dlg :is(.xdmo,.txben,.qy-c:not(.lan)):before{animation:none!important}
+html.dh-tro:is([data-dohoa=vua],[data-dohoa=nhe]) #dlg :is(.go,.knglobe):after{animation:none!important}
+html.dh-tro[data-dohoa=nhe] #dlg :is(.bob,.glint,.spark,.bub,.glow,.eye,.mas,.wave,.wing,.back,.bn-bulb,.bn-chia,.kb-gem,.tl-den,.qy-nv img,.qy-rong img,.qy-bay i,.knglobe b,.sl-aura,.kn-canh s,.tv-loang,.tv-mua,.tv-chop,.lv-nguoi,.lv-cum){animation:none!important}
+html.dh-tro[data-dohoa=nhe] #dlg :is(.tl-felt,.pkm3,.pkm4):before,html.dh-tro[data-dohoa=nhe] #dlg :is(.tl-felt,.kb-front):after{animation:none!important}
