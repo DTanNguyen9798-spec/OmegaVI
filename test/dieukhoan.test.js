@@ -17,8 +17,8 @@ test('hai trang viết đủ, ghi bản gốc, không còn ô chờ điền, kh�
     assert.doesNotMatch(s, /[\w.]+@[\w.]+|https?:|\d{9,}|được cấp phép|giấy phép số/, f);
   }
 });
-test('chân sảnh dẫn tới hai trang, LIVE phục vụ được cùng mọi tệp chúng gọi', async t => {
-  const chan = /<footer>[^]*<\/footer>/.exec(doc('index.html'))[0], { goc } = await mo(t);
+test('mục Tính năng dẫn tới hai trang (sảnh không còn chân trang), LIVE phục vụ được cùng mọi tệp chúng gọi', async t => {
+  assert.doesNotMatch(doc('index.html'), /<footer>/); const chan = doc('app.js'), { goc } = await mo(t);
   for (const f of ['dieukhoan.html', 'riengtu.html']) {
     assert.ok(chan.includes(`href="${f}"`), f); const r = await fetch(`${goc}/${f}`), s = await r.text(); assert.equal(r.status, 200); assert.match(s, /<html data-api data-moi="LIVE"/);
     for (const [, u] of s.matchAll(/(?:src|href)="([^"#]+)/g)) assert.equal((await fetch(`${goc}/${u}`)).status, 200, `${f} gọi ${u}`);
