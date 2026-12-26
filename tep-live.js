@@ -1,7 +1,7 @@
 // DANH SACH CHO PHEP cua ban LIVE. Tep nao khong co ten o day thi may chu LIVE khong phuc vu va goi LIVE (dong-goi.js) khong chep.
 // Truoc khi them mot dong, tu hoi: tep nay co phai cong cu DEV (ep bai, sap ket qua, gia lap) khong? Co thi KHONG them.
 // test/tep-live.test.js bao loi khi index.html, admin.html goi tep chua khai, hay khi LIVE co duong API chua duyet.
-const TRANG = ['index.html', 'admin.html', 'bieutuong.svg', 'phong.js', 'style.css', 'admin.css', 'config.js', 'art.js', 'sym.js', 'app.js', 'fx.js', 'games.js', 'mini.js', 'admin.js', 'admin-qt.js', 'admin-qt.css', 'baocao-tinh.js', 'admin-bc.js', 'admin-pt.js', 'dieukhoan.html', 'riengtu.html', 'dieukhoan.css',
+const TRANG = ['index.html', 'admin.html', 'bieutuong.svg', 'phong.js', 'style.css', 'admin.css', 'config.js', 'art.js', 'sym.js', 'app.js', 'fx.js', 'games.js', 'mini.js', 'admin.js', 'admin-qt.js', 'admin-qt.css', 'baocao-tinh.js', 'admin-bc.js', 'admin-pt.js', 'dieukhoan.html', 'riengtu.html', 'dieukhoan.css', 'vanban.js',
   // Phong chu va giay phep cua no
   'assets/phong/phong.css', 'assets/phong/OFL-baloo2.txt', 'assets/phong/OFL-paytone.txt',
   ...['baloo2-5.3.1-hindi', 'baloo2-5.3.1-viet', 'baloo2-5.3.1-latin-ext', 'baloo2-5.3.1-latin', 'paytone-5.3.1-viet', 'paytone-5.3.1-latin-ext', 'paytone-5.3.1-latin'].map(f => `assets/phong/${f}.woff2`)];
@@ -15,6 +15,8 @@ const G = [
   'vuontrai.css', 'vuontrai.js', 'xemthu.css', 'xemthu.js', 'xidach.css', 'xocdia.css', 'xocdia.js',
   // Ban dich, chi nap khi nguoi choi chon ngon ngu do
   ...'zhcn zhtw hi es fr ar bn pt ru id ja de ko th nl pap'.split(' ').map(m => `ngu${m}.js`),
+  // Dieu khoan va Rieng tu may dich, vanban.js nap theo ngon ngu
+  ...'en zhcn zhtw hi es fr ar bn pt ru id ja de ko th nl pap'.split(' ').map(m => `vb${m}.js`),
 ];
 // Chi phuc vu va chen vao index.html khi bat MAY_CHU_GIU_CHIP (docs/live-may-chu-giu-chip.md). Co tat thi 404, du tep nam trong goi
 const GIU_CHIP = ['g/choi.js'];

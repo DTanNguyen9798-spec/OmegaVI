@@ -1,15 +1,19 @@
 <!doctype html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<title>OmegaVI · Điều khoản sử dụng (bản nháp)</title><link rel="icon" href="bieutuong.svg" type="image/svg+xml">
-<script src="phong.js" async></script><link rel="stylesheet" href="dieukhoan.css"></head><body>
+<title>OmegaVI · Điều khoản sử dụng</title><link rel="icon" href="bieutuong.svg" type="image/svg+xml">
+<script src="phong.js" async></script><link rel="stylesheet" href="dieukhoan.css"></head><body data-vb="dieukhoan">
 <main>
-<nav class="di"><a href="index.html">‹ Về sảnh</a><a href="riengtu.html">Chính sách riêng tư</a></nav>
-<h1>Điều khoản sử dụng</h1>
-<p class="nhap" role="note">Bản nháp, chưa có luật sư duyệt. Các ô tô vàng là chỗ chủ dự án chưa điền.</p>
-<p>Ngày hiệu lực: <mark class="trong">[CẦN ĐIỀN: ngày hiệu lực]</mark></p>
+<nav class="di"><a href="index.html" data-k="ve">‹ Về sảnh</a><a href="riengtu.html" data-k="riengtu">Chính sách riêng tư</a><select id="ngu" aria-label="Language" hidden></select></nav>
+<h1 data-k="dieukhoan">Điều khoản sử dụng</h1>
+<p class="goc" data-k="may">Bản tiếng Việt này là bản gốc.</p>
+<p><span data-k="hieuluc">Ngày hiệu lực</span>: <time datetime="2026-12-25">25/12/2026</time></p>
+<!--donvi-->
+<article id="vb">
+<p>Dùng OmegaVI nghĩa là bạn đồng ý với điều khoản này. Không đồng ý thì đừng chơi.</p>
 
 <h2>1. Ai vận hành OmegaVI</h2>
-<p>Đơn vị vận hành: <mark class="trong">[CẦN ĐIỀN: tên đơn vị]</mark>, địa chỉ <mark class="trong">[CẦN ĐIỀN: địa chỉ]</mark>. Liên hệ: <mark class="trong">[CẦN ĐIỀN: email hoặc kênh liên hệ]</mark>.</p>
+<p>OmegaVI do người quản lý máy chủ của trang này vận hành (dưới đây gọi là đơn vị vận hành). Khi đơn vị vận hành công bố tên, địa chỉ hay kênh liên hệ riêng thì các thông tin đó được ghi ở đầu trang này. Chưa ghi thì hãy liên hệ qua người hoặc kênh đã đưa bạn tới trang.</p>
+<p>OmegaVI là trò chơi giải trí bằng chip ảo. Điều khoản này không công bố hay khẳng định giấy phép nào. Bạn tự kiểm tra nơi mình ở có cho phép chơi loại trò này không.</p>
 
 <h2>2. Chỉ dành cho người từ 18 tuổi</h2>
 <p>Trước khi vào sảnh, trang hỏi bạn đã đủ 18 tuổi chưa. Đây là bạn tự khai: trang không kiểm giấy tờ và không xác minh tuổi. Chưa đủ 18 tuổi thì không được chơi.</p>
@@ -21,6 +25,7 @@
 <li>Điểm đổi được lấy chip. Mục đổi thưởng chỉ có chip, khung ảnh và danh hiệu dùng trong trò chơi.</li>
 <li class="live">Người chơi không chuyển chip hay điểm cho nhau được.</li>
 <li>Quản trị có thể cộng hoặc trừ chip, điểm của một tài khoản. Mỗi lần đều phải ghi lý do và được lưu vào nhật ký.</li>
+<li>Chơi thắng ở đây không nói lên điều gì về đánh bạc bằng tiền thật.</li>
 </ul>
 
 <h2>4. Tài khoản</h2>
@@ -38,10 +43,9 @@
 <h2>5. Kết quả trò chơi</h2>
 <ul>
 <li>Trong Casino Live, máy chủ rút kết quả và giữ chip trên bàn. Ván bị ngắt giữa chừng thì chip đặt được hoàn lại.</li>
-<li class="live">Ở các trò khác, kết quả được rút ngẫu nhiên ngay trong trình duyệt của bạn rồi gửi lên máy chủ để lưu. Máy chủ không tự chứng thực được từng ván này.</li>
+<li class="live">Ở các trò khác, tùy cách máy chủ được cài đặt, kết quả được rút ngẫu nhiên trong trình duyệt của bạn rồi gửi lên máy chủ để lưu (máy chủ không tự chứng thực được từng ván này), hoặc do máy chủ rút.</li>
 <li>Quản trị có thể đổi tỉ lệ trả của một số trò. Mức đã đặt áp chung cho mọi người chơi trò đó. Tỉ lệ trả là trung bình của rất nhiều ván, không phải lời hứa cho ván sắp tới.</li>
 <li>Nhiều trò có đối thủ do máy điều khiển.</li>
-<li>Không sửa dữ liệu gửi lên máy chủ hay dùng công cụ để có thêm chip. Máy chủ ghi lại dấu hiệu bất thường để quản trị xem; việc ghi này không tự khóa tài khoản và không tự trừ chip.</li>
 </ul>
 
 <h2>6. Sự kiện và mã quà</h2>
@@ -51,14 +55,27 @@
 <p class="live">Bản này chưa có chức năng tự đặt giới hạn cược, giới hạn thời gian hay tự khóa. Nếu thấy mình chơi quá nhiều, hãy nghỉ, hoặc xóa tài khoản như ở mục 4.</p>
 <p class="dev">Bản DEV có giới hạn tự đặt ở trang Ván của tôi (<code>/toi</code>): cược mỗi ván, cược và thua theo ngày, tuần, tháng, và số phút mỗi ngày. Siết thì áp ngay, nới hoặc bỏ phải chờ 7 ngày. Bạn cũng tự khóa đặt cược được, từ 24 giờ tới vĩnh viễn; đã khóa thì không ai mở sớm được. Ván đang dở vẫn chơi nốt được.</p>
 
-<h2>8. Tạm dừng và thay đổi</h2>
-<p>Quản trị có thể tạm đóng từng trò. Cách báo khi điều khoản thay đổi: <mark class="trong">[CẦN ĐIỀN: cách báo và báo trước bao lâu]</mark>.</p>
+<h2>8. Việc không được làm</h2>
+<ul>
+<li>Không sửa dữ liệu gửi lên máy chủ hay dùng công cụ để có thêm chip. Máy chủ ghi lại dấu hiệu bất thường để quản trị xem; việc ghi này không tự khóa tài khoản và không tự trừ chip.</li>
+<li>Không dò mật khẩu, không chiếm tài khoản của người khác, không cố làm trang ngừng chạy.</li>
+<li>Không đặt tên xúc phạm, mạo danh người khác hoặc mạo danh quản trị.</li>
+<li>Không mua bán chip, điểm hay tài khoản lấy tiền hoặc vật có giá trị.</li>
+</ul>
 
-<h2>9. Trách nhiệm, luật áp dụng và khiếu nại</h2>
-<p>Giới hạn trách nhiệm: <mark class="trong">[CẦN ĐIỀN: luật sư soạn]</mark></p>
-<p>Luật áp dụng và nơi giải quyết tranh chấp: <mark class="trong">[CẦN ĐIỀN: nước, tòa án hoặc cơ quan]</mark></p>
-<p>Nơi nhận khiếu nại và thời hạn trả lời: <mark class="trong">[CẦN ĐIỀN: kênh khiếu nại, số ngày]</mark></p>
+<h2>9. Quyền sở hữu</h2>
+<p>Phần mềm, hình ảnh và âm thanh của OmegaVI thuộc đơn vị vận hành hoặc người cấp phép cho họ. Bạn được dùng để chơi cho cá nhân, không được chép lại để kinh doanh.</p>
+
+<h2>10. Tạm dừng và thay đổi</h2>
+<p>Quản trị có thể tạm đóng từng trò, sửa hoặc ngừng cả trang. Điều khoản mới được đăng ở trang này kèm ngày hiệu lực mới. Bạn tiếp tục chơi sau ngày đó nghĩa là đồng ý; không đồng ý thì ngừng chơi, và có thể xóa tài khoản.</p>
+
+<h2>11. Trách nhiệm</h2>
+<p>Trang được cung cấp đúng như hiện có, để giải trí. Trang có thể có lỗi, gián đoạn hoặc mất dữ liệu trò chơi. Vì chip và điểm không có giá trị tiền, mất chúng không làm phát sinh khoản tiền phải trả. Không điều nào ở đây loại bỏ quyền hay trách nhiệm mà pháp luật không cho loại bỏ.</p>
+
+<h2>12. Luật áp dụng và khiếu nại</h2>
+<p>Áp dụng pháp luật nơi đơn vị vận hành đặt trụ sở hoặc cư trú, trừ khi pháp luật nơi bạn ở bắt buộc khác. Có khiếu nại thì gửi cho đơn vị vận hành theo mục 1 trước; đơn vị trả lời trong 30 ngày. Không giải quyết được thì bạn có quyền đưa đến cơ quan hoặc tòa án có thẩm quyền.</p>
 
 <section class="dev"><h2>Riêng bản DEV</h2>
 <p>Đây là bản thử, chỉ mở trên máy đang chạy nó. Các mục nạp, rút, cửa hàng và đầu tư chỉ để thử, không có tiền thật. Bản này có công cụ ép bài và sắp kết quả để thử, nên kết quả ở đây không đại diện cho bản LIVE.</p></section>
-</main></body></html>
+</article>
+</main><script src="vanban.js"></script></body></html>

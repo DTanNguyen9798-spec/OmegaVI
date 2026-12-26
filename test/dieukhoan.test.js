@@ -10,12 +10,11 @@ const mo = async t => {
   const goc = `http://127.0.0.1:${app.server.address().port}`; return { app, goc, goi: (duong, b, cookie = '') => fetch(`${goc}/api/${duong}`, { method: 'POST', headers: { 'Content-Type': 'application/json', Origin: goc, cookie }, body: JSON.stringify(b) }) };
 };
 
-test('hai trang ghi rõ bản nháp ở đầu, chỗ chưa biết để ô trống, không bịa liên hệ', () => {
+test('hai trang viết đủ, ghi bản gốc, không còn ô chờ điền, không bịa liên hệ hay giấy phép', () => {
   for (const [f, s] of [['dieukhoan', DK], ['riengtu', RT]]) {
-    assert.ok(s.indexOf('Bản nháp, chưa có luật sư duyệt') > 0 && s.indexOf('Bản nháp, chưa có luật sư duyệt') < s.indexOf('<h2>'), f);
-    for (const x of ['tên đơn vị', 'liên hệ', 'ngày hiệu lực']) assert.match(s, new RegExp(`<mark class="trong">\\[CẦN ĐIỀN: [^<]*${x}`), `${f}: ${x}`);
-    assert.equal((s.match(/CẦN ĐIỀN/g)).length, (s.match(/<mark class="trong">\[CẦN ĐIỀN: [^\]<]+\]<\/mark>/g)).length, f);
-    assert.doesNotMatch(s, /[\w.]+@[\w.]+|https?:|\d{9,}/, f);
+    assert.match(s, /Bản tiếng Việt này là bản gốc/, f); assert.match(s, /<time datetime="\d{4}-\d\d-\d\d">/, f);
+    assert.doesNotMatch(s, /CẦN ĐIỀN|class="trong"|Bản nháp|bản nháp/, f);
+    assert.doesNotMatch(s, /[\w.]+@[\w.]+|https?:|\d{9,}|được cấp phép|giấy phép số/, f);
   }
 });
 test('chân sảnh dẫn tới hai trang, LIVE phục vụ được cùng mọi tệp chúng gọi', async t => {

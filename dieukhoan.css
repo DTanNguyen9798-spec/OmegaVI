@@ -12,10 +12,12 @@ code{font-size:15px}
 :focus-visible{outline:3px solid #fff;outline-offset:2px}
 .di{display:flex;flex-wrap:wrap;gap:0 24px}
 .di a{display:inline-flex;align-items:center;min-height:44px}
-.nhap{border:3px solid #ffc62e;background:#3a2a05;border-radius:12px;padding:10px 14px;font-weight:700}
-.trong{background:#ffe27a;color:#2a0a4a;border-radius:6px;padding:0 6px;font-weight:700}
+.di select{margin-inline-start:auto;min-height:44px;font:inherit;color:inherit;background:#1a0f3a;border:1px solid #6d52b8;border-radius:10px;padding:0 8px}
+.di select[hidden]{display:none}
+.goc{border:2px solid #6d52b8;border-radius:12px;padding:8px 14px}
+.donvi{border:1px solid #6d52b8;border-radius:12px;padding:8px 14px;margin-top:8px}
 .dev{border:2px dashed #b79cf0;border-radius:12px;padding:4px 14px 14px;margin-top:28px}
 .dev h2{margin-top:10px}
 /* data-moi do may chu ghi vao the html: doan .dev chi hien o ban DEV, doan .live chi an o ban DEV */
 html:not([data-moi=DEV]) .dev,html[data-moi=DEV] .live{display:none}
-@media print{body{background:#fff;color:#000}h1,h2,a{color:#000}.nhap{background:#fff}}
+@media print{body{background:#fff;color:#000}h1,h2,a{color:#000}.di select{display:none}}
