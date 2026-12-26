@@ -2705,4 +2705,13 @@ Cao thủ|Meister
 Ngân hàng Sao Biển (giả lập) GIA-#|Seestern-Bank (simuliert) GIA-#
 Ngân hàng Trăng Vịnh (giả lập) GIA-#|Buchtmond-Bank (simuliert) GIA-#
 Ví Đom Đóm (giả lập) GIA-#|Glühwürmchen-Wallet (simuliert) GIA-#
+Còn phải cược # chip tiền thưởng nữa mới rút được.|Vor der Auszahlung müssen Sie noch # Bonus-Chips setzen.
+Đã cược # / # chip theo điều kiện thưởng|# / # Chips der Bonusbedingung gesetzt
+Mỗi ván chỉ tính phần chip thắng hoặc thua thật, tối đa bằng tiền cược.|Jede Runde zählt nur die tatsächlich gewonnenen oder verlorenen Chips, höchstens den Einsatz.
+Hòa vốn thì không tính.|Runden ohne Gewinn und Verlust zählen nicht.
+Riêng bắn cá tính theo tiền đạn.|Bei Angelspielen zählen die Kosten der Schüsse.
+Tuần này đã rút # / # chip|Diese Woche ausgezahlt: # / # Chips
+Tháng này đã rút # / # chip|Diesen Monat ausgezahlt: # / # Chips
+Mỗi tuần rút tối đa # chip.|Sie können höchstens # Chips pro Woche auszahlen.
+Mỗi tháng rút tối đa # chip.|Sie können höchstens # Chips pro Monat auszahlen.
 `);

@@ -47,3 +47,5 @@
 | 24/12 | DEV: khóa ví. Chip cũ giữ nguyên thành "số dư đầu"; tài khoản mới không nhận chip của khách; ván dở cũ ở trình duyệt được hoàn tiền đặt một lần | Theo mục "Tạm chọn trên DEV"; máy chủ không kiểm được ván dở cũ thắng hay thua nên hoàn vốn | Được, trước khi lên LIVE |
 | 24/12 | Địa chỉ máy chủ chỉ khai ở `may-chu.env`; trang web và máy chủ cùng một tên miền | Đổi máy chủ không phải sửa mã; không phải mở quyền gọi từ trang khác | Được |
 | 24/12 | Gộp nhánh làm việc vào `main` | Chủ dự án giao làm phần chờ và tự quyết; `node --test` 584/584 | Được: revert commit gộp |
+| 26/12 | DEV: chip thưởng phải cược đủ 5 lần mới rút (quản trị cộng chip mặc định không tính); mỗi ván tính phần thắng thua thật, bắn cá tính tiền đạn; chưa đủ thì chặn cả lệnh rút | Chặn nhận quà rồi rút, chặn đặt hai cửa để quay vòng; Anh cho tối đa 10 lần | Được: tắt ở trang Nạp, rút quản trị |
+| 26/12 | DEV: trần rút 2 triệu chip mỗi tuần, 5 triệu mỗi tháng (thêm vào trần ngày) | Giữ trần ngày 500 nghìn không bị cộng dồn không giới hạn | Được: đặt 0 để bỏ |

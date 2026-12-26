@@ -3,7 +3,7 @@ let tab = 'nap', kieu = 'nganhang', D = null, cuoi = '', khoaRut = null;
 const TAB = [['nap', 'Nạp'], ['rut', 'Rút'], ['vip', 'Hạng VIP']];
 async function lam(fn, xong) {
   const nut = document.querySelectorAll('#trang button'); nut.forEach(b => { b.disabled = true; });
-  try { const r = await fn(); await tai(true); bao(typeof xong === 'function' ? xong(r) : xong); } catch (e) { await tai(); nut.forEach(b => { b.disabled = false; }); bao(e.message, true); } // loi: chi thay so du va lich su, giu chu dang go
+  try { const r = await fn(); await tai(true); bao(typeof xong === 'function' ? xong(r) : xong); } catch (e) { nut.forEach(b => { b.disabled = false; }); await tai(); if ($('rut') && D.dk.con) $('rut').querySelector('button').disabled = true; bao(e.message, true); } // loi: chi thay so du va lich su, giu chu dang go
 }
 const chep = (ten, v) => `<div class="chep"><div><small>${ten}</small><b data-goc>${esc(v)}</b></div><button type="button" data-chep="${esc(v)}">Chép</button></div>`;
 const huy = v => v ? `<span class="huy" data-vip="${v.ma}">${esc(v.ten)}</span>` : '<span class="mo">Chưa có hạng</span>';
@@ -25,9 +25,13 @@ function khungNap() {
     <div class="card"><p>Hôm nay đã dùng ${usd(D.daMua.ngay)} / ${usd(D.han.ngay)} USD giả lập</p><p>Tháng này đã dùng ${usd(D.daMua.thang)} / ${usd(D.han.thang)} USD giả lập</p><p class="mo">Tính chung với cửa hàng chip.</p><div class="hang"><a href="cuahang.html">Đặt hạn mức hoặc tự khóa mua</a><a href="hotro.html?loai=muaHang">Cần giúp về giao dịch</a></div></div>
     <h2>Giao dịch nạp</h2><div class="card" id="ds"></div>`;
 }
-const khungRut = () => `<form id="rut" class="card"><label>Tài khoản nhận giả<select name="nh">${D.nhan.map(n => `<option value="${n.id}">${esc(n.ten)} ${esc(n.so)}</option>`).join('')}</select></label>
-    <label>Số chip muốn rút<input name="chip" type="number" inputmode="numeric" min="${D.muc.rutMin}" step="1" required></label><p class="mo">Rút ít nhất ${fmt(D.muc.rutMin)} chip.</p><p class="mo">Khi rút, ${fmt(D.muc.tiGiaRut)} chip đổi 1 USD giả lập.</p><p class="mo">Hôm nay đã rút ${fmt(D.muc.rutDa)} / ${fmt(D.muc.rutNgay)} chip</p>
-    <p class="mo">Chip được giữ lại ngay khi gửi lệnh. Bạn hủy được khi lệnh chưa duyệt.</p><div class="hang"><button class="main">Gửi lệnh rút giả lập</button></div></form><h2>Lệnh rút</h2><div class="card" id="ds"></div>`;
+function khungDk() {
+  const d = D.dk;
+  return `${d.con ? `<p class="canh">Còn phải cược ${fmt(d.con)} chip tiền thưởng nữa mới rút được.</p><p>Đã cược ${fmt(d.da)} / ${fmt(d.can)} chip theo điều kiện thưởng</p><progress max="${d.can}" value="${d.da}"></progress><p class="mo">Mỗi ván chỉ tính phần chip thắng hoặc thua thật, tối đa bằng tiền cược. Hòa vốn thì không tính. Riêng bắn cá tính theo tiền đạn.</p>` : ''}<p class="mo">Hôm nay đã rút ${fmt(D.muc.rutDa)} / ${fmt(D.muc.rutNgay)} chip</p>${d.rutTuan ? `<p class="mo">Tuần này đã rút ${fmt(d.daTuan)} / ${fmt(d.rutTuan)} chip</p>` : ''}${d.rutThang ? `<p class="mo">Tháng này đã rút ${fmt(d.daThang)} / ${fmt(d.rutThang)} chip</p>` : ''}`;
+}
+const khungRut = () => `<div class="card" id="dk">${khungDk()}</div><form id="rut" class="card"><label>Tài khoản nhận giả<select name="nh">${D.nhan.map(n => `<option value="${n.id}">${esc(n.ten)} ${esc(n.so)}</option>`).join('')}</select></label>
+    <label>Số chip muốn rút<input name="chip" type="number" inputmode="numeric" min="${D.muc.rutMin}" step="1" required></label><p class="mo">Rút ít nhất ${fmt(D.muc.rutMin)} chip.</p><p class="mo">Khi rút, ${fmt(D.muc.tiGiaRut)} chip đổi 1 USD giả lập.</p>
+    <p class="mo">Chip được giữ lại ngay khi gửi lệnh. Bạn hủy được khi lệnh chưa duyệt.</p><div class="hang"><button class="main" ${D.dk.con ? 'disabled' : ''}>Gửi lệnh rút giả lập</button></div></form><h2>Lệnh rút</h2><div class="card" id="ds"></div>`;
 const khungVip = () => `<div class="card"><p>Tổng nạp giả lập: ${usd(D.tong)} USD</p>${D.vip?.nv ? '<p>Bạn đã có nhân viên phụ trách riêng.</p>' : ''}<div class="hang">${D.vip?.ban ? '<a href="banvip.html">Vào bàn riêng Rồng Hổ</a>' : ''}<a href="hotro.html">Trung tâm hỗ trợ</a></div></div>
     ${D.hang.map(h => `<div class="card"><div class="dong"><span class="huy" data-vip="${h.ma}">${esc(h.ten)}</span><span class="mo">Từ ${usd(h.tu)} USD giả lập</span></div><p>${h.quyen.map(x => `<span>${esc(x)}</span>`).join(' · ')}</p></div>`).join('')}
     <p class="mo">Hạng không đổi tỉ lệ trả, không tặng chip và không nới hạn mức. Mọi hạng đều tự đặt được hạn mức nạp và tự khóa.</p><p><a href="cuahang.html">Đặt hạn mức hoặc tự khóa mua</a></p>`;
@@ -56,7 +60,7 @@ async function tai(het) {
     const d = await api('nr'), s = JSON.stringify(d); if (s === cuoi && !het) return;
     const cu = D; D = d; cuoi = s;
     // Tu cap nhat: chi thay so du va lich su, khong dung toi o dang go
-    if (!het && cu?.tuoi && $('ds')) { $('dau').innerHTML = dauTrang(); $('ds').innerHTML = lichSu(); noiLichSu(); } else ve();
+    if (!het && cu?.tuoi && $('ds')) { $('dau').innerHTML = dauTrang(); $('ds').innerHTML = lichSu(); noiLichSu(); if ($('dk')) { $('dk').innerHTML = khungDk(); $('rut').querySelector('button').disabled = !!D.dk.con; } } else ve();
   } catch (e) { if (het || e.status === 401) { cuoi = ''; loiTrang(e); } } // xoa cuoi de lan tu cap nhat sau ve lai trang
 }
 tai(true); setInterval(() => { if (!document.hidden && D) tai(); }, 3000);

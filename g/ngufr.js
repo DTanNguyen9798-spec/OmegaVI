@@ -2705,4 +2705,13 @@ Cao thủ|Maître
 Ngân hàng Sao Biển (giả lập) GIA-#|Banque Étoile de mer (simulée) GIA-#
 Ngân hàng Trăng Vịnh (giả lập) GIA-#|Banque Lune de la Baie (simulée) GIA-#
 Ví Đom Đóm (giả lập) GIA-#|Portefeuille Luciole (simulé) GIA-#
+Còn phải cược # chip tiền thưởng nữa mới rút được.|Vous devez encore miser # jetons bonus avant de pouvoir retirer.
+Đã cược # / # chip theo điều kiện thưởng|# / # jetons misés pour la condition du bonus
+Mỗi ván chỉ tính phần chip thắng hoặc thua thật, tối đa bằng tiền cược.|Chaque manche ne compte que les jetons réellement gagnés ou perdus, dans la limite de la mise.
+Hòa vốn thì không tính.|Les manches sans gain ni perte ne comptent pas.
+Riêng bắn cá tính theo tiền đạn.|Aux jeux de pêche, c’est le coût des tirs qui compte.
+Tuần này đã rút # / # chip|Retiré cette semaine : # / # jetons
+Tháng này đã rút # / # chip|Retiré ce mois-ci : # / # jetons
+Mỗi tuần rút tối đa # chip.|Vous pouvez retirer au maximum # jetons par semaine.
+Mỗi tháng rút tối đa # chip.|Vous pouvez retirer au maximum # jetons par mois.
 `);

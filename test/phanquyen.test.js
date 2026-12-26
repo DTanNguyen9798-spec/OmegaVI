@@ -193,7 +193,7 @@ test('trang quản trị: mỗi mục, mỗi liên kết qt-*.html đều khai �
 
 test('DEV: trang qt-*.html hiện nút theo quyền thật của vai tự tạo và vai có sẵn đã sửa; nhân viên vai tự tạo nhận được phiếu', async t => {
   const m = await mo(t, taoDev), chu = await m.quan('sep'), p = await m.nguoi('khach_a'), B = PQ.bang(true), a = await m.quan('nv_a', await m.vai(chu, 'Đủ', [...B.QUYEN.keys()])), b = await m.quan('nv_b', await m.vai(chu, 'Chỉ xem', [...B.QUYEN.keys()].filter(k => k.endsWith('.xem')))), ht = await m.quan('nv_ht', 'hotro');
-  for (const [c, co] of [[a, true], [b, false]]) { const nr = (await c('GET', 'admin/nr')).j, h = (await c('GET', 'admin/ht')).j; assert.deepEqual(nr.quyen, { cs: co, ql: co, chu: false }); assert.equal(nr.nv.length > 0, co); assert.equal((await c('GET', 'admin/mk')).j.sua, co); assert.equal(h.suaMau, co); assert.deepEqual(h.admin, co ? ['nv_a', 'nv_b', 'nv_ht', 'sep'] : []); }
+  for (const [c, co] of [[a, true], [b, false]]) { const nr = (await c('GET', 'admin/nr')).j, h = (await c('GET', 'admin/ht')).j; assert.deepEqual(nr.quyen, { cs: co, ql: co, chu: false, dk: co }); assert.equal(nr.nv.length > 0, co); assert.equal((await c('GET', 'admin/mk')).j.sua, co); assert.equal(h.suaMau, co); assert.deepEqual(h.admin, co ? ['nv_a', 'nv_b', 'nv_ht', 'sep'] : []); }
   const mo2 = c => c('POST', 'admin/ch/khoa', { id: p.id, khoa: false, reason: LY }).then(r => r.st); assert.equal(await mo2(ht), 403); assert.equal((await doi(chu, 'hotro', ['cuahang.xem', 'cuahang.sua', 'cuahang.duyet'])).st, 200); assert.equal(await mo2(ht), 200);
   assert.deepEqual((await a('GET', 'admin/ht')).j.admin, ['nv_a', 'nv_b', 'sep'], 'Hỗ trợ vừa mất quyền xem phiếu'); assert.match(doc('qt-cuahang.js'), /lamDuoc\('POST ch\/hoan'\)/);
 });

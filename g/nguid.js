@@ -2705,4 +2705,13 @@ Cao thủ|Jago
 Ngân hàng Sao Biển (giả lập) GIA-#|Bank Bintang Laut (simulasi) GIA-#
 Ngân hàng Trăng Vịnh (giả lập) GIA-#|Bank Bulan Teluk (simulasi) GIA-#
 Ví Đom Đóm (giả lập) GIA-#|Dompet Kunang-kunang (simulasi) GIA-#
+Còn phải cược # chip tiền thưởng nữa mới rút được.|Anda harus bertaruh # chip bonus lagi sebelum bisa menarik.
+Đã cược # / # chip theo điều kiện thưởng|Sudah bertaruh # / # chip untuk syarat bonus
+Mỗi ván chỉ tính phần chip thắng hoặc thua thật, tối đa bằng tiền cược.|Tiap ronde hanya menghitung chip yang benar-benar dimenangkan atau hilang, paling banyak sebesar taruhan.
+Hòa vốn thì không tính.|Ronde impas tidak dihitung.
+Riêng bắn cá tính theo tiền đạn.|Permainan memancing menghitung biaya tembakan.
+Tuần này đã rút # / # chip|Ditarik minggu ini: # / # chip
+Tháng này đã rút # / # chip|Ditarik bulan ini: # / # chip
+Mỗi tuần rút tối đa # chip.|Anda bisa menarik paling banyak # chip per minggu.
+Mỗi tháng rút tối đa # chip.|Anda bisa menarik paling banyak # chip per bulan.
 `);

@@ -2705,4 +2705,13 @@ Cao thủ|Meester
 Ngân hàng Sao Biển (giả lập) GIA-#|Zeesterbank (gesimuleerd) GIA-#
 Ngân hàng Trăng Vịnh (giả lập) GIA-#|Baaimaanbank (gesimuleerd) GIA-#
 Ví Đom Đóm (giả lập) GIA-#|Vuurvliegwallet (gesimuleerd) GIA-#
+Còn phải cược # chip tiền thưởng nữa mới rút được.|Je moet nog # bonuschips inzetten voordat je kunt opnemen.
+Đã cược # / # chip theo điều kiện thưởng|# / # chips ingezet voor de bonusvoorwaarde
+Mỗi ván chỉ tính phần chip thắng hoặc thua thật, tối đa bằng tiền cược.|Elke ronde telt alleen de werkelijk gewonnen of verloren chips, tot het ingezette bedrag.
+Hòa vốn thì không tính.|Rondes zonder winst of verlies tellen niet.
+Riêng bắn cá tính theo tiền đạn.|Bij visspellen tellen de kosten van de schoten.
+Tuần này đã rút # / # chip|Deze week opgenomen: # / # chips
+Tháng này đã rút # / # chip|Deze maand opgenomen: # / # chips
+Mỗi tuần rút tối đa # chip.|Je kunt maximaal # chips per week opnemen.
+Mỗi tháng rút tối đa # chip.|Je kunt maximaal # chips per maand opnemen.
 `);

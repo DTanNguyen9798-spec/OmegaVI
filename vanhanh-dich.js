@@ -616,6 +616,15 @@ Cao thủ|Master
 Ngân hàng Sao Biển (giả lập) GIA-#|Starfish Bank (simulated) GIA-#
 Ngân hàng Trăng Vịnh (giả lập) GIA-#|Bay Moon Bank (simulated) GIA-#
 Ví Đom Đóm (giả lập) GIA-#|Firefly Wallet (simulated) GIA-#
+Còn phải cược # chip tiền thưởng nữa mới rút được.|You must wager # more bonus chips before you can withdraw.
+Đã cược # / # chip theo điều kiện thưởng|Wagered # / # chips toward the bonus requirement
+Mỗi ván chỉ tính phần chip thắng hoặc thua thật, tối đa bằng tiền cược.|Each round counts only the chips actually won or lost, up to the amount staked.
+Hòa vốn thì không tính.|Break-even rounds do not count.
+Riêng bắn cá tính theo tiền đạn.|Fishing games count the cost of the shots instead.
+Tuần này đã rút # / # chip|Withdrawn this week: # / # chips
+Tháng này đã rút # / # chip|Withdrawn this month: # / # chips
+Mỗi tuần rút tối đa # chip.|You can withdraw at most # chips a week.
+Mỗi tháng rút tối đa # chip.|You can withdraw at most # chips a month.
 `;
 for (const l of VH_TU.trim().split('\n')) { const i = l.indexOf('|'); if (!enMap.has(l.slice(0, i))) enMap.set(l.slice(0, i), l.slice(i + 1)); } // tep g/ngu<ma>.js co the da nap truoc
 // g/en.js da dich trang truoc khi co cac dong tren: quet lai chu co san (tieng Anh; ngon ngu khac quet sau khi nap xong tep)

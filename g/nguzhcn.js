@@ -2705,4 +2705,13 @@ Cao thủ|高手
 Ngân hàng Sao Biển (giả lập) GIA-#|海星银行（模拟） GIA-#
 Ngân hàng Trăng Vịnh (giả lập) GIA-#|湾月银行（模拟） GIA-#
 Ví Đom Đóm (giả lập) GIA-#|萤火虫钱包（模拟） GIA-#
+Còn phải cược # chip tiền thưởng nữa mới rút được.|还需投注 # 奖励筹码才能提现。
+Đã cược # / # chip theo điều kiện thưởng|奖励条件已投注 # / # 筹码
+Mỗi ván chỉ tính phần chip thắng hoặc thua thật, tối đa bằng tiền cược.|每局只计实际输赢的筹码，最多为下注额。
+Hòa vốn thì không tính.|不输不赢的局不计。
+Riêng bắn cá tính theo tiền đạn.|捕鱼按子弹费用计算。
+Tuần này đã rút # / # chip|本周已提现 # / # 筹码
+Tháng này đã rút # / # chip|本月已提现 # / # 筹码
+Mỗi tuần rút tối đa # chip.|每周最多提现 # 筹码。
+Mỗi tháng rút tối đa # chip.|每月最多提现 # 筹码。
 `);

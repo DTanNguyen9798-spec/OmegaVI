@@ -3,7 +3,7 @@ const test = require('node:test'), assert = require('node:assert'), fs = require
 const { create, setAdmin, blank } = require('../server.js'), { taoDev } = require('../dev.js'), { dongGoi } = require('../dong-goi.js'), NR = require('../naprut.js');
 const ROOT = path.join(__dirname, '..'), MK = 'mat-khau-thu-1', khoa = () => crypto.randomUUID(), doc = f => fs.readFileSync(path.join(ROOT, f), 'utf8').replace(/\r/g, '');
 const TEP = ['naprut.html', 'naprut-web.js', 'naprut.css', 'qt-naprut.html', 'qt-naprut.js', 'nganhang.html', 'nganhang-web.js', 'nganhang.webmanifest', 'nganhang.svg', 'banvip.html', 'banvip-web.js', 'banvip-ten.js'];
-const DUONG = ['GET nr', 'GET nr/vip', 'GET nr/nganhang', 'POST nr/chuyen', 'POST nr/the', 'POST nr/rut', 'POST nr/rut/huy', 'GET admin/nr', ...['gan', 'cong', 'tuchoi', 'rut', 'tk', 'vip', 'cau', 'the'].map(x => 'POST admin/nr/' + x)];
+const DUONG = ['GET nr', 'GET nr/vip', 'GET nr/nganhang', 'POST nr/chuyen', 'POST nr/the', 'POST nr/rut', 'POST nr/rut/huy', 'GET admin/nr', ...['gan', 'cong', 'tuchoi', 'rut', 'tk', 'vip', 'cau', 'the', 'dkc'].map(x => 'POST admin/nr/' + x)];
 
 async function mo(t, dev = true, them = {}) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'nr-')), app = (dev ? taoDev : create)({ dir, limits: { register: 1e5 }, ...them });
@@ -453,6 +453,7 @@ test('tự cộng không né được người thứ hai: dồn trong ngày theo
 test('cửa hàng: mua gói đếm chung với nạp tự cộng, tới ngưỡng thì thành đơn chờ, giao tay phải có người thứ hai', async t => {
   const { GOI } = require('../cuahang.js'), m = await mo(t), p = await m.nguoi('mua_to'), q = await m.quan(), b = await m.quan('chu_hai'), mua = (x, goi, k = khoa()) => x.post('ch/mua', { uid: x.id, ver: m.app.q('SELECT ver FROM players WHERE id = ?').get(x.id).ver, goi, key: k, lan2: true });
   const dat = chip => q.post('admin/ch/goi', { goi: GOI.map((g, i) => i ? g : { ...g, chip }) }), nho = GOI[0].id, giao = (ai, don, duyet = true) => ai.post('admin/ch/cho', { don, duyet, reason: 'thử nghiệm' });
+  assert.equal((await q.post('admin/nr/dkc', { ...require('../dkcuoc.js').CAU, rutTuan: 0, rutThang: 0, reason: 'thử nghiệm' })).status, 200); // rutMin 1e7 cao hon tran tuan, thang mac dinh thi bi tu choi
   assert.equal((await q.cau({ tiGiaRut: 1e9, rutMin: 1e7, rutNgay: 1e9 })).status, 200); assert.equal((await dat(1e7)).status, 200);
   const k = khoa(), r = (await mua(p, nho, k)).j; assert.deepEqual([r.tt, r.lon, p.chip()], ['cho', true, 0]); assert.deepEqual([(await mua(p, nho, k)).j.don, (await mua(p, nho)).j.tt, p.chip()], [r.don, 'cho', 0]); assert.equal((await p.get('ch')).j.daMua.ngay, 2 * GOI[0].gia, 'đơn chờ vẫn tính trần');
   const x = await giao(q, r.don); assert.equal(x.status, 409); assert.equal(p.chip(), 0); assert.equal((await q.post('admin/pt/duyet', { id: x.j.choDuyet, ok: true })).status, 403); assert.equal((await b.post('admin/pt/duyet', { id: x.j.choDuyet, ok: true })).status, 200); assert.equal(p.chip(), 1e7);
@@ -551,7 +552,7 @@ test('máy chủ bị giết giữa lúc nạp, rút, hủy: mở lại không l
 });
 
 test('trang quản trị: tạo thẻ gửi tỉ giá đang hiện trên màn hình, không phải tỉ giá vừa tự cập nhật ngầm, nên máy chủ từ chối khi tỉ giá đã đổi', async () => {
-  const D = { cau: structuredClone(NR.CAU), hang: NR.HANG, tran: { ngay: 2000 }, quyen: { cs: true, ql: true, chu: true }, dem: {}, doiSoat: {}, tk: [], the: [], vip: [], nv: [], gd: [], rut: [], ttTen: NR.TT, ttRut: NR.TTR, viTen: NR.VI };
+  const D = { cau: structuredClone(NR.CAU), hang: NR.HANG, tran: { ngay: 2000 }, quyen: { cs: true, ql: true, chu: true }, dem: {}, doiSoat: {}, tk: [], the: [], vip: [], nv: [], gd: [], rut: [], dk: require('../dkcuoc.js').CAU, dkLoai: require('../dkcuoc.js').LOAI, ttTen: NR.TT, ttRut: NR.TTR, viTen: NR.VI };
   const o = {}, el = id => o[id] ??= { elements: {} }, gui = [], nut = { dataset: { tab: 'cai' } }; let hen; const cho = () => new Promise(r => setTimeout(r, 5));
   const c = vm.createContext({ Date, URLSearchParams, location: { pathname: '/qt-naprut.html' }, addEventListener() {}, setInterval: f => { hen = f; }, document: { hidden: false, getElementById: id => ['loc', 'ds', 'tuDong'].includes(id) ? null : el(id), querySelectorAll: s => s === '[data-tab]' ? [nut] : [] },
     fetch: async (u, b) => { if (b.body) gui.push([u, JSON.parse(b.body)]); return { ok: true, status: 200, json: async () => b.body ? { ds: [] } : structuredClone(D) }; } });

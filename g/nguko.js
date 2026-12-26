@@ -2705,4 +2705,13 @@ Cao thủ|마스터
 Ngân hàng Sao Biển (giả lập) GIA-#|불가사리 은행(모의) GIA-#
 Ngân hàng Trăng Vịnh (giả lập) GIA-#|만월 은행(모의) GIA-#
 Ví Đom Đóm (giả lập) GIA-#|반딧불 지갑(모의) GIA-#
+Còn phải cược # chip tiền thưởng nữa mới rút được.|출금하려면 보너스 칩 #을 더 베팅해야 합니다.
+Đã cược # / # chip theo điều kiện thưởng|보너스 조건 베팅 # / # 칩
+Mỗi ván chỉ tính phần chip thắng hoặc thua thật, tối đa bằng tiền cược.|각 라운드는 실제로 따거나 잃은 칩만 베팅액 한도 내에서 계산합니다.
+Hòa vốn thì không tính.|본전인 라운드는 계산하지 않습니다.
+Riêng bắn cá tính theo tiền đạn.|낚시 게임은 발사 비용으로 계산합니다.
+Tuần này đã rút # / # chip|이번 주 출금: # / # 칩
+Tháng này đã rút # / # chip|이번 달 출금: # / # 칩
+Mỗi tuần rút tối đa # chip.|주당 최대 # 칩까지 출금할 수 있습니다.
+Mỗi tháng rút tối đa # chip.|월 최대 # 칩까지 출금할 수 있습니다.
 `);

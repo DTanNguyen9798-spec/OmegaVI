@@ -2705,4 +2705,13 @@ Cao thủ|เซียน
 Ngân hàng Sao Biển (giả lập) GIA-#|ธนาคารดาวทะเล (จำลอง) GIA-#
 Ngân hàng Trăng Vịnh (giả lập) GIA-#|ธนาคารจันทร์อ่าว (จำลอง) GIA-#
 Ví Đom Đóm (giả lập) GIA-#|กระเป๋าหิ่งห้อย (จำลอง) GIA-#
+Còn phải cược # chip tiền thưởng nữa mới rút được.|คุณต้องเดิมพันชิปโบนัสอีก # ก่อนจึงจะถอนได้
+Đã cược # / # chip theo điều kiện thưởng|เดิมพันแล้ว # / # ชิปตามเงื่อนไขโบนัส
+Mỗi ván chỉ tính phần chip thắng hoặc thua thật, tối đa bằng tiền cược.|แต่ละรอบนับเฉพาะชิปที่ได้หรือเสียจริง ไม่เกินจำนวนเดิมพัน
+Hòa vốn thì không tính.|รอบที่เสมอทุนจะไม่นับ
+Riêng bắn cá tính theo tiền đạn.|เกมยิงปลานับตามค่ากระสุน
+Tuần này đã rút # / # chip|ถอนในสัปดาห์นี้: # / # ชิป
+Tháng này đã rút # / # chip|ถอนในเดือนนี้: # / # ชิป
+Mỗi tuần rút tối đa # chip.|ถอนได้สูงสุด # ชิปต่อสัปดาห์
+Mỗi tháng rút tối đa # chip.|ถอนได้สูงสุด # ชิปต่อเดือน
 `);

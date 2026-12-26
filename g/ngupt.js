@@ -2705,4 +2705,13 @@ Cao thủ|Mestre
 Ngân hàng Sao Biển (giả lập) GIA-#|Banco Estrela-do-mar (simulado) GIA-#
 Ngân hàng Trăng Vịnh (giả lập) GIA-#|Banco Lua da Baía (simulado) GIA-#
 Ví Đom Đóm (giả lập) GIA-#|Carteira Vaga-lume (simulada) GIA-#
+Còn phải cược # chip tiền thưởng nữa mới rút được.|Você precisa apostar mais # fichas de bônus antes de sacar.
+Đã cược # / # chip theo điều kiện thưởng|Apostadas # / # fichas da exigência do bônus
+Mỗi ván chỉ tính phần chip thắng hoặc thua thật, tối đa bằng tiền cược.|Cada rodada conta apenas as fichas realmente ganhas ou perdidas, até o valor apostado.
+Hòa vốn thì không tính.|Rodadas sem ganho nem perda não contam.
+Riêng bắn cá tính theo tiền đạn.|Nos jogos de pesca conta o custo dos tiros.
+Tuần này đã rút # / # chip|Sacado nesta semana: # / # fichas
+Tháng này đã rút # / # chip|Sacado neste mês: # / # fichas
+Mỗi tuần rút tối đa # chip.|Você pode sacar no máximo # fichas por semana.
+Mỗi tháng rút tối đa # chip.|Você pode sacar no máximo # fichas por mês.
 `);
