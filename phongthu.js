@@ -377,7 +377,7 @@ function gan({ store, Err, lim, LIM, pub, admin, day, playerOf, getPlayer, reaso
   // Nhat ky, canh bao cho nguoi khong phai Chu: bo dong noi ve muc chi Chu, va lenh cho duyet cua viec nguoi do khong lam duoc
   const lenhCua = (vai, id) => { const x = duyet && q('SELECT duong FROM pt_duyet WHERE id = ?').get(id); return !!x && coQuyen(vai, x.duong); };
   const thayNk = (vai, x) => vai === 'chu' || !B.nhatKyChu.includes(x.action) && (!/ lệnh lớn$/.test(x.action) || lenhCua(vai, Number(/^#(\d+)/.exec(x.detail)?.[1] ?? 0)));
-  const thayCb = (vai, khoa) => { const [, loai, id] = khoa.split(/[|:]/); return vai === 'chu' || !['doi_quyen', 'doi_nguong', 'doi_vai', 'tao_qt', 'dt_cu', 'km_cu'].includes(loai) && (!['cho_duyet', 'duyet_moi'].includes(loai) || lenhCua(vai, Number(id))); };
+  const thayCb = (vai, khoa) => { const [, loai, id] = khoa.split(/[|:]/); return vai === 'chu' || !['doi_quyen', 'doi_nguong', 'doi_vai', 'tao_qt', 'dt_cu', 'km_cu', 'may_nghi', 'may_nghi_ban'].includes(loai) && (!['cho_duyet', 'duyet_moi'].includes(loai) || lenhCua(vai, Number(id))); };
   // Dong cu con ghi nguyen ma qua (nhat ky khong sua duoc) nen che luc tra ra
   const cheMa = s => s.replace(/"code":"[^"]+"/g, '"code":"(đã che)"').replace(/\bcode: "[^"]*" → "[^"]*"/g, 'code: (đã che)');
   function docNk(vai, truoc, n) {

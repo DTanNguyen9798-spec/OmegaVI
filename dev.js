@@ -13,7 +13,7 @@ const VIEC = { credit: 'Cộng', burn: 'Trừ', set: 'Đặt đúng' };
 const bad = msg => { throw new Err(400, msg); };
 const vi = n => n.toLocaleString('vi-VN');
 
-const { taoChoi, hopLuat, mucHu } = require('./choi.js'), { taoDangKy } = require('./dangky.js'), { taoBan } = require('./dev/ban-may-chu.js'), { taoMayCap } = require('./dev/maycap.js'), viMay = require('./vi.js'), { taoCongBang, taoCongBangLive } = require('./congbang.js'), { taoBienLai } = require('./dev/bienlai.js'), { taoGioiHan, coTra, ghiTra } = require('./dev/gioihan.js'), { taoCanSoi } = require('./dev/cansoi.js');
+const { taoChoi, hopLuat, mucHu } = require('./choi.js'), { taoDangKy } = require('./dangky.js'), { taoBan } = require('./dev/ban-may-chu.js'), { taoMayCap } = require('./dev/maycap.js'), viMay = require('./vi.js'), { taoCongBang, taoCongBangLive } = require('./congbang.js'), { taoBienLai } = require('./dev/bienlai.js'), { taoGioiHan, coTra, ghiTra } = require('./dev/gioihan.js'), { taoCanSoi } = require('./dev/cansoi.js'), { taoSoNghi, taoMayNghiQt } = require('./dev/maynghi-cap.js');
 require('./phanquyen.js').napDev(require('./dev/phanquyen-dev.js')); // quyen cua cac muc chi co o DEV
 openDb.soCai = require('./socai.js').moSoCai; // so cai cho moi lan mo co so du lieu Dev, ke ca lenh go tay
 const KICHBAN = JSON.parse(vm.runInNewContext(fs.readFileSync(path.join(__dirname, 'dev/kichban.js'), 'utf8') + ';JSON.stringify(DEV_KICHBAN)')); // chi con ten va mo ta
@@ -159,11 +159,12 @@ function congCu(store) {
 // ---- Phan gan vao server.js ----
 const TEP = { '/dev': 'dev/index.html', '/dev/': 'dev/index.html', '/dev/dev.css': 'dev/dev.css', '/dev/trang.js': 'dev/trang.js', '/dev/sanh.js': 'dev/sanh.js', '/dev/cuaso-gialap.js': 'dev/cuaso-gialap.js', '/dev/toi-sanh.js': 'dev/toi-sanh.js', '/dev/nhac-gio.js': 'dev/nhac-gio.js', '/dev/kichban.js': 'dev/kichban.js', '/dev/choi.js': 'g/choi.js', '/dev/banbai.js': 'dev/banbai.js', '/dev/ban.js': 'dev/ban.js', '/dev/ban-quantri.js': 'dev/ban-quantri.js', '/dev/ban-quantri.css': 'dev/ban-quantri.css',
   '/toi': 'dev/toi.html', '/dev/toi.css': 'dev/toi.css', '/dev/toi.js': 'dev/toi.js', '/dev/toi-gioihan.js': 'dev/toi-gioihan.js', '/dev/congbang-tinh.js': 'congbang-tinh.js', '/congbang-tinh.js': 'congbang-tinh.js', '/dev/tinhlai-tho.js': 'dev/tinhlai-tho.js',
-  '/dev/cansoi-quantri.js': 'dev/cansoi-quantri.js', '/dev/maycap-luat.js': 'dev/maycap-luat.js', '/dev/maycap-web.js': 'dev/maycap-web.js', '/dev/maycap-quantri.js': 'dev/maycap-quantri.js' };
+  '/dev/cansoi-quantri.js': 'dev/cansoi-quantri.js', '/dev/maycap-luat.js': 'dev/maycap-luat.js', '/dev/maycap-web.js': 'dev/maycap-web.js', '/dev/maycap-quantri.js': 'dev/maycap-quantri.js', '/dev/maynghi-quantri.js': 'dev/maynghi-quantri.js' };
 // Phan chi co o DEV, moi tep co ham gan(). server.js chi biet dev.them, goi LIVE khong co tep nao trong so nay
 const THEM = ['./gioithieu.js', './dautu.js', './baocao-dev.js', './phat-dev.js', './khuyenmai.js', './vanhanh.js', './khoiphuc.js', './datk.js', './minhbach.js', './marketing.js', './dev/caudao.js'];
 function gan(captcha, canSoi, hanNghi) { // canSoi: tu ngung nhan cuoc khi so chip lech
   let dk, chanDat = () => {}, nhaDat = () => {}, cbl, traDat = () => {};
+  const soNghi = taoSoNghi(); // do thoi gian cho cua may nghi
   return {
     chan: (...a) => chanDat(...a), // Casino Live dung truoc khi routes() chay
     cbLive(store) { // cam ket bam cua Casino Live, server.js goi luc tao ban
@@ -173,14 +174,14 @@ function gan(captcha, canSoi, hanNghi) { // canSoi: tu ngung nhan cuoc khi so ch
     },
     nha: (pid, so, tu) => nhaDat(pid, so, tu), traVe: (pid, so, luc) => traDat(pid, so, luc),
     hu: (cfg, id) => mucHu(id, cfg, cfg.tile?.[id]), // Casino Live no hu theo muc cua tro cung ma
-    them: THEM.map(m => require(m)), mayNghi: { phu: path.join(__dirname, 'dev/maycap-phu.js'), ...(hanNghi && { han: hanNghi }) }, // may chia cap trong luong phu
+    them: THEM.map(m => require(m)), mayNghi: { phu: path.join(__dirname, 'dev/maycap-phu.js'), ghi: soNghi.ghi, ...(hanNghi && { han: hanNghi }) }, // may chia cap trong luong phu
     kiemDangKy: c => dk.kiem(c), maCaptcha: id => dk._ma(id), dong: () => dk?.dong(),
     hosts: LOOP, khoaVi: { cai: viMay.CAI, ve: viMay.VE }, // sanh chi gui len cac muc nay
     bu: (cu, moi) => [cu, moi].map(w => Number.isSafeInteger(w.devBu) ? w.devBu : 0).reduce((a, b) => b - a), // chip do cong cu Dev cong o sanh.js
     banThem: require('./naprut.js').BAN, csp: "; manifest-src 'self'", // ban VIP cung luat ban chung; app ngan hang gia lap cai duoc
     file: p => Object.hasOwn(TEP, p) ? TEP[p] : null,
     html: (f, data) => f === 'index.html' ? data.replace('</body>', '<script src="/dev/kichban.js"></script><script src="/dev/sanh.js"></script><script src="/dev/choi.js"></script><script src="/dev/banbai.js"></script><script src="/dev/ban.js"></script><script src="/dev/maycap-luat.js"></script><script src="/dev/maycap-web.js"></script><script src="/dev/toi-sanh.js"></script><script src="/dev/nhac-gio.js"></script><script src="/dev/cuaso-gialap.js"></script></body>')
-      : f === 'admin.html' ? data.replace('</head>', '<link rel="stylesheet" href="/dev/ban-quantri.css"></head>').replace('</body>', '<script src="/dev/banbai.js"></script><script src="/dev/ban-quantri.js"></script><script src="/dev/maycap-quantri.js"></script><script src="/dev/cansoi-quantri.js"></script></body>') : data,
+      : f === 'admin.html' ? data.replace('</head>', '<link rel="stylesheet" href="/dev/ban-quantri.css"></head>').replace('</body>', '<script src="/dev/banbai.js"></script><script src="/dev/ban-quantri.js"></script><script src="/dev/maycap-quantri.js"></script><script src="/dev/maynghi-quantri.js"></script><script src="/dev/cansoi-quantri.js"></script></body>') : data,
     routes({ store, pub, player, playerOf, mine, putW, countPlays, publicCfg, startSession, phatNoHu, lim, chot, skTien, nguon, admin, getPlayer, ghiNghi, day, phat, bao, casino, nghi }) {
       dk = taoDangKy({ store, lim, Err, pub, player, captcha });
       const gh = taoGioiHan({ store, Err, player, day }), cs = canSoi ? taoCanSoi({ store, Err, admin, bao, casino }) : null;
@@ -193,7 +194,8 @@ function gan(captcha, canSoi, hanNghi) { // canSoi: tu ngung nhan cuoc khi so ch
         if (g && !('nho' in g)) return g;
         const v = p && JSON.parse(p.w).live[tro]; return v?.may ? v : null;
       };
-      const ban = taoBan({ audit: store.audit, Err, pub, playerOf, vanDo }), mayCap = taoMayCap({ store, pub, Err, audit: store.audit });
+      const ban = taoBan({ audit: store.audit, Err, pub, playerOf, vanDo });
+      const mayNghiQt = taoMayNghiQt({ store, Err, admin, bao, nghi, so: soNghi }), mayCap = taoMayCap({ store, pub, Err, audit: store.audit, mau: mayNghiQt.mau });
       const cb = taoCongBang({ store, Err });
       // Cap may va tham so hoc (dev/maycap.js) gui kem moi viec. Phom chi nghi lau tu cap 4 (choi thu)
       const capPhom = () => JSON.parse(store.q("SELECT ghe FROM dev_maycap WHERE tro = 'phom'").get()?.ghe ?? '[]');
@@ -215,7 +217,7 @@ function gan(captcha, canSoi, hanNghi) { // canSoi: tu ngung nhan cuoc khi so ch
       });
       return {
         ...viMay.gan({ store, Err, player, admin, getPlayer, mine, putW, chot, ghiNghi, day, phat }).routes, 'POST /api/dev/nap': nap,
-        ...choi.routes, ...taoBienLai({ store, Err, player, lim, cbLive: cbl, banThem: require('./naprut.js').BAN }).routes, ...gh.routes, ...cs?.routes, ...dk.routes, ...ban.routes, ...mayCap.routes,
+        ...choi.routes, ...taoBienLai({ store, Err, player, lim, cbLive: cbl, banThem: require('./naprut.js').BAN }).routes, ...gh.routes, ...cs?.routes, ...dk.routes, ...ban.routes, ...mayCap.routes, ...mayNghiQt.routes,
         'GET /api/dev/trang': pub(0, c => ({ moiTruong: 'DEV', nghi: docNghi(store), gian: Object.fromEntries(require('./dev/angian.js').NHOM.slice(1).map(id => [id, tenTro(id)])), toi: playerOf(c)?.id ?? null, ds: cc.list(), cho: cc.cho(), so: cc.so(), kichban: KICHBAN, tro: Object.fromEntries(Object.keys(KICHBAN).map(id => [id, tenTro(id)])) })),
         'GET /api/dev/cho': pub(0, c => { const p = playerOf(c); return { cho: Object.fromEntries(cc.cho().map(x => [x.tro, x.kb])), ver: p ? `${p.id}:${p.ver}` : '' }; }),
         'POST /api/dev/seed': pub(1024, c => cc.seed(c.body.n)),

@@ -19,6 +19,7 @@ const CHI_CHU = [
   ['Nhiều tài khoản', 'GET datk', 'GET datk/nghi', 'POST datk/khoa'],
   ['Bàn bài và ép bài', 'GET ban/ds', 'GET ban/xem', 'POST ban/che', 'POST ban/dat', 'POST ban/nuoc', 'POST ban/ra', 'POST ban/rut', 'POST ban/vao'],
   ['Cấp máy', 'GET maycap', 'POST maycap/dat', 'POST maycap/datlai', 'POST maycap/hoc'],
+  ['Máy nghĩ: đo tải và cấp nghĩ', 'GET maynghi', 'POST maynghi/dat'],
   ['Mở lại nhận cược, so kỳ và dự báo', 'GET dungcuoc', 'POST dungcuoc/mo', 'GET qt/bc/kytinh'],
   ['Tự ngừng trò trả lệch: bật tắt, mở lại trò', 'GET caudao', 'POST caudao/bat', 'POST caudao/mo'],
   ['Gói chip, tỉ giá và thẻ cào giả lập', 'POST ch/goi', 'POST nr/cau', 'POST nr/the'],
@@ -29,7 +30,7 @@ const NHAT_KY_CHU = ['Thêm số suất cho gói đầu tư', 'Tạm tắt gói 
   'Đổi cấu hình giới thiệu', 'Khóa hoa hồng', 'Mở khóa hoa hồng', 'Gắn người giới thiệu', 'Chốt hoa hồng',
   'Tạm tắt bộ mã khuyến mãi', 'Sửa bộ mã khuyến mãi', 'Tạo bộ mã khuyến mãi', 'Tạo mã khuyến mãi', 'Khóa mã khuyến mãi', 'Mở mã khuyến mãi', 'Đổi quyền đại lý',
   'Duyệt đặt lại mật khẩu', 'Từ chối đặt lại mật khẩu', 'Mở lại mật khẩu cũ', 'Khóa thưởng', 'Mở khóa thưởng',
-  'Vào bàn (DEV)', 'Bỏ ép bài (DEV)', 'Ép bài ván sau (DEV)', 'Chọn lá sắp ra (DEV)', 'Chỉnh cấp máy (DEV)', 'Máy tự đấu (DEV)', 'Đặt lại việc học của máy (DEV)',
+  'Vào bàn (DEV)', 'Bỏ ép bài (DEV)', 'Ép bài ván sau (DEV)', 'Chọn lá sắp ra (DEV)', 'Chỉnh cấp máy (DEV)', 'Máy tự đấu (DEV)', 'Đặt lại việc học của máy (DEV)', 'Đổi cấp nghĩ của máy (DEV)',
   'Tự ngừng nhận cược', 'Mở lại nhận cược', 'Tự ngừng nhận cược một trò', 'Mở lại nhận cược một trò', 'Bật tự ngừng trò trả lệch', 'Tắt tự ngừng trò trả lệch', 'Đổi ngưỡng duyệt', 'Đổi gói chip (mô phỏng)', 'Đổi cấu hình nạp, rút, VIP (giả lập)', 'Tạo thẻ cào giả lập'];
 const MAC_DINH = {
   hotro: 'hotro.xem hotro.sua cuahang.xem cuahang.sua naprut.xem naprut.duyet',
