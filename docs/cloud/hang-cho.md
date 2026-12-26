@@ -57,7 +57,7 @@ C. Các trò còn lại: đối chiếu đặc tả và dựng hình mới, mỗ
 - Khuyến mãi nạp, luật chủ dự án chốt lại (26/12, thay mọi cách hiểu trước). Làm sau khi review xong điều kiện cược (commit 38fb7dd):
   - Một lần nạp thỏa nhiều khuyến mãi thì người chơi nhận được tất cả. Điều kiện mỗi khuyến mãi = (tiền nạp + tiền thưởng của nó) x tỉ lệ (mặc định 1), ván thắng hay thua đều tính.
   - KHÔNG cộng dồn (mặc định): mỗi chip cược chỉ tính cho một khuyến mãi, nên tổng phải cược = tổng điều kiện của các khuyến mãi. Ví dụ nạp 10tr, thưởng 5tr, 3tr, 1tr: 15 + 13 + 11 = 39tr. Cược tính trước cho khuyến mãi có thưởng cao nhất; xong cái nào thì trả thưởng cái đó, rút được phần thưởng đó. Tiền nạp chỉ rút được khi xong hết.
-  - CỘNG DỒN (quản trị bật và chọn khuyến mãi nào): cách hiểu của phiên chính, chờ chủ dự án xác nhận: tiền nạp tính một lần, ví dụ trên là 10 + 9 = 19tr.
+  - CỘNG DỒN (quản trị bật và chọn khuyến mãi nào): chủ dự án chốt 26/12: tiền nạp tính một lần, cộng tổng tiền thưởng, ví dụ trên là 10 + 9 = 19tr.
   - Quản trị chỉnh tỉ lệ, cách tính, bật cộng dồn, chọn nhóm. Nạp không nhận khuyến mãi thì không có điều kiện này.
   - Chống bào khuyến mãi (chủ dự án yêu cầu rào mọi trường hợp):
     a. Một người đặt hai cửa đối nhau hay phủ gần hết cửa (roulette, sicbo, xóc đĩa...): chỉ tính phần thật sự chịu rủi ro.
