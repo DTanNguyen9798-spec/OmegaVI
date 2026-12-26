@@ -2705,4 +2705,13 @@ Cao thủ|達人
 Ngân hàng Sao Biển (giả lập) GIA-#|ヒトデ銀行（模擬） GIA-#
 Ngân hàng Trăng Vịnh (giả lập) GIA-#|湾の月銀行（模擬） GIA-#
 Ví Đom Đóm (giả lập) GIA-#|ホタルウォレット（模擬） GIA-#
+Còn phải cược # chip tiền thưởng nữa mới rút được.|出金するにはボーナスチップをあと # 賭ける必要があります。
+Đã cược # / # chip theo điều kiện thưởng|ボーナス条件の賭け済み # / # チップ
+Mỗi ván chỉ tính phần chip thắng hoặc thua thật, tối đa bằng tiền cược.|各ラウンドは実際に勝ち負けしたチップのみ、賭け額を上限として数えます。
+Hòa vốn thì không tính.|引き分けのラウンドは数えません。
+Riêng bắn cá tính theo tiền đạn.|フィッシングゲームは弾の費用で数えます。
+Tuần này đã rút # / # chip|今週の出金: # / # チップ
+Tháng này đã rút # / # chip|今月の出金: # / # チップ
+Mỗi tuần rút tối đa # chip.|出金は週に最大 # チップです。
+Mỗi tháng rút tối đa # chip.|出金は月に最大 # チップです。
 `);

@@ -2705,4 +2705,13 @@ Cao thủ|Maestro
 Ngân hàng Sao Biển (giả lập) GIA-#|Banco Estrella de Mar (simulado) GIA-#
 Ngân hàng Trăng Vịnh (giả lập) GIA-#|Banco Luna de la Bahía (simulado) GIA-#
 Ví Đom Đóm (giả lập) GIA-#|Cartera Luciérnaga (simulada) GIA-#
+Còn phải cược # chip tiền thưởng nữa mới rút được.|Debes apostar # fichas de bono más antes de poder retirar.
+Đã cược # / # chip theo điều kiện thưởng|Apostadas # / # fichas del requisito de bono
+Mỗi ván chỉ tính phần chip thắng hoặc thua thật, tối đa bằng tiền cược.|Cada ronda cuenta solo las fichas realmente ganadas o perdidas, hasta el importe apostado.
+Hòa vốn thì không tính.|Las rondas sin ganancia ni pérdida no cuentan.
+Riêng bắn cá tính theo tiền đạn.|En los juegos de pesca cuenta el coste de los disparos.
+Tuần này đã rút # / # chip|Retirado esta semana: # / # fichas
+Tháng này đã rút # / # chip|Retirado este mes: # / # fichas
+Mỗi tuần rút tối đa # chip.|Puedes retirar como máximo # fichas por semana.
+Mỗi tháng rút tối đa # chip.|Puedes retirar como máximo # fichas al mes.
 `);

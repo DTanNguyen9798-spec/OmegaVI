@@ -23,3 +23,5 @@ body.nh .mo,body.nh .chep small{color:#b7ddd8}body.nh select option{background:#
 .ban3 small{display:block;font-weight:500;min-height:1.4em}.ban3 .thang{border-color:#ffd23e;box-shadow:0 0 16px #ffd23e88}
 .la{display:flex;justify-content:center;gap:28px;text-align:center;margin:10px 0}.la b{display:grid;place-items:center;width:64px;height:90px;border-radius:10px;background:#fff;color:#1a1036;font-size:28px;margin-top:4px}.la b.do{color:#c3202e}
 .cau{display:flex;gap:4px;flex-wrap:wrap}.cau i{font-style:normal;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;background:#12804a}.cau .d{background:#c3202e}.cau .t{background:#1c62bd}
+
+#dk progress { width: 100%; accent-color: #ffd23f; }

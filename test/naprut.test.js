@@ -3,7 +3,7 @@ const test = require('node:test'), assert = require('node:assert'), fs = require
 const { create, setAdmin, blank } = require('../server.js'), { taoDev } = require('../dev.js'), { dongGoi } = require('../dong-goi.js'), NR = require('../naprut.js');
 const ROOT = path.join(__dirname, '..'), MK = 'mat-khau-thu-1', khoa = () => crypto.randomUUID(), doc = f => fs.readFileSync(path.join(ROOT, f), 'utf8').replace(/\r/g, '');
 const TEP = ['naprut.html', 'naprut-web.js', 'naprut.css', 'qt-naprut.html', 'qt-naprut.js', 'nganhang.html', 'nganhang-web.js', 'nganhang.webmanifest', 'nganhang.svg', 'banvip.html', 'banvip-web.js', 'banvip-ten.js'];
-const DUONG = ['GET nr', 'GET nr/vip', 'GET nr/nganhang', 'POST nr/chuyen', 'POST nr/the', 'POST nr/rut', 'POST nr/rut/huy', 'GET admin/nr', ...['gan', 'cong', 'tuchoi', 'rut', 'tk', 'vip', 'cau', 'the'].map(x => 'POST admin/nr/' + x)];
+const DUONG = ['GET nr', 'GET nr/vip', 'GET nr/nganhang', 'POST nr/chuyen', 'POST nr/the', 'POST nr/rut', 'POST nr/rut/huy', 'GET admin/nr', ...['gan', 'cong', 'tuchoi', 'rut', 'tk', 'vip', 'cau', 'the', 'dkc'].map(x => 'POST admin/nr/' + x)];
 
 async function mo(t, dev = true, them = {}) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'nr-')), app = (dev ? taoDev : create)({ dir, limits: { register: 1e5 }, ...them });
@@ -551,7 +551,7 @@ test('máy chủ bị giết giữa lúc nạp, rút, hủy: mở lại không l
 });
 
 test('trang quản trị: tạo thẻ gửi tỉ giá đang hiện trên màn hình, không phải tỉ giá vừa tự cập nhật ngầm, nên máy chủ từ chối khi tỉ giá đã đổi', async () => {
-  const D = { cau: structuredClone(NR.CAU), hang: NR.HANG, tran: { ngay: 2000 }, quyen: { cs: true, ql: true, chu: true }, dem: {}, doiSoat: {}, tk: [], the: [], vip: [], nv: [], gd: [], rut: [], ttTen: NR.TT, ttRut: NR.TTR, viTen: NR.VI };
+  const D = { cau: structuredClone(NR.CAU), hang: NR.HANG, tran: { ngay: 2000 }, quyen: { cs: true, ql: true, chu: true }, dem: {}, doiSoat: {}, tk: [], the: [], vip: [], nv: [], gd: [], rut: [], dk: require('../dkcuoc.js').CAU, dkLoai: require('../dkcuoc.js').LOAI, ttTen: NR.TT, ttRut: NR.TTR, viTen: NR.VI };
   const o = {}, el = id => o[id] ??= { elements: {} }, gui = [], nut = { dataset: { tab: 'cai' } }; let hen; const cho = () => new Promise(r => setTimeout(r, 5));
   const c = vm.createContext({ Date, URLSearchParams, location: { pathname: '/qt-naprut.html' }, addEventListener() {}, setInterval: f => { hen = f; }, document: { hidden: false, getElementById: id => ['loc', 'ds', 'tuDong'].includes(id) ? null : el(id), querySelectorAll: s => s === '[data-tab]' ? [nut] : [] },
     fetch: async (u, b) => { if (b.body) gui.push([u, JSON.parse(b.body)]); return { ok: true, status: 200, json: async () => b.body ? { ds: [] } : structuredClone(D) }; } });

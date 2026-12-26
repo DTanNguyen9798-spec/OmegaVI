@@ -2705,4 +2705,13 @@ Cao thủ|Maestro
 Ngân hàng Sao Biển (giả lập) GIA-#|Banko Strea di Laman (simulá) GIA-#
 Ngân hàng Trăng Vịnh (giả lập) GIA-#|Banko Luna di Baai (simulá) GIA-#
 Ví Đom Đóm (giả lập) GIA-#|Karter Kokolishi di Kandela (simulá) GIA-#
+Còn phải cược # chip tiền thưởng nữa mới rút được.|Bo mester pusta # chip di bono mas promé ku bo por saka.
+Đã cược # / # chip theo điều kiện thưởng|Pustá # / # chip di e kondishon di bono
+Mỗi ván chỉ tính phần chip thắng hoặc thua thật, tối đa bằng tiền cược.|Kada ronda ta konta solamente e chipnan realmente ganá òf pèrdí, te na e montante pustá.
+Hòa vốn thì không tính.|Rondanan sin ganashi ni pèrdida no ta konta.
+Riêng bắn cá tính theo tiền đạn.|Den weganan di piska ta konta e kosto di e tirunan.
+Tuần này đã rút # / # chip|Sakí e siman aki: # / # chip
+Tháng này đã rút # / # chip|Sakí e luna aki: # / # chip
+Mỗi tuần rút tối đa # chip.|Bo por saka máksimo # chip pa siman.
+Mỗi tháng rút tối đa # chip.|Bo por saka máksimo # chip pa luna.
 `);
