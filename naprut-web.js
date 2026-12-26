@@ -36,7 +36,7 @@ function khungKmNap() {
   const k = D.km; if (!k) return '';
   return k.cho.map(n => { const bo = boChon.get(n.gd) ?? new Set(), chon = n.ds.filter(x => !bo.has(x.id)); return `<form class="card kmNhan" data-kmnhan="${n.gd}"><h2>Khoản nạp ${fmt(n.chip)} chip nhận được khuyến mãi</h2>${n.vuong ? `<p class="canh">${esc(n.vuong)}</p>` : ''}
       ${n.ds.map(x => `<label class="kmChon"><input type="checkbox" value="${x.id}" ${bo.has(x.id) ? '' : 'checked'} ${n.vuong ? 'disabled' : ''}><span>${tenKm(x)}<br>Thưởng ${fmt(x.thuong)} chip</span></label>`).join('')}
-      <p>Tổng phải cược ${fmt(Math.ceil(canXem(chon, n.chip)))} chip</p><p class="mo">Không nhận thì khoản nạp này không có điều kiện cược.</p><div class="hang"><button class="main" ${chon.length && !n.vuong ? '' : 'disabled'}>Nhận khuyến mãi</button></div></form>`; }).join('')
+      <p>Tổng phải cược ${fmt(Math.ceil(+canXem(chon, n.chip).toFixed(3)))} chip</p><p class="mo">Không nhận thì khoản nạp này không có điều kiện cược.</p><div class="hang"><button class="main" ${chon.length && !n.vuong ? '' : 'disabled'}>Nhận khuyến mãi</button></div></form>`; }).join('')
     + (k.ct.length ? `<div class="card"><h2>Khuyến mãi nạp</h2>${k.ct.map(x => `<div class="dong"><div>${tenKm(x)}<p>Thưởng ${x.pt}%, nhiều nhất ${fmt(x.tran)} chip</p><p class="mo">Nạp từ ${fmt(x.min)} chip</p></div>${x.den ? `<span class="mo"><span>Đến hết ngày</span> ${goc(x.den.split('-').reverse().join('/'))}</span>` : ''}</div>`).join('')}<p class="mo">Nạp xong thì chọn khuyến mãi ngay ở trang này, trong 24 giờ.</p></div>` : '');
 }
 function khungKmDo() {

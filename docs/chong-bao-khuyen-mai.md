@@ -20,7 +20,10 @@ Chỉ bản DEV, chip chơi, nạp rút giả lập. Mã: `khuyennap.js` (luật
 | Hoàn, hủy, hòa, ván bị ép | Không tính |
 | Rút sớm sát hệ số 1 (cao thấp, phi thuyền, kho báu, leo tháp, thả diều, casino ngoài) | Thắng thì chỉ tính phần lãi, thua thì tính đủ |
 | Trò kỹ năng | Tiến Lên và Đếm Lá 0%; Phỏm, Sâm, Liêng, Mậu Binh 10%; Xì Dách, Poker đổi bài 50%. Quản trị đổi được |
-| Dồn vài ván lớn cho xong | Mỗi ván đặt nhiều nhất 5% mức phải cược của khuyến mãi lớn nhất đang dở, nên cái đó cần ít nhất 20 ván |
+| Hai Nhịp: đặt Tài rồi đặt thêm Xỉu | Tính như rút sớm: chỉ tính phần thắng thua thật |
+| Dồn vài ván lớn cho xong | Mỗi ván đặt nhiều nhất 5% mức phải cược của khuyến mãi phải cược nhiều nhất đang dở. Mỗi khuyến mãi cũng chỉ nhận nhiều nhất 5% mức của chính nó từ một ván, phần dư chuyển sang cái sau, nên cái nào cũng cần khoảng 20 ván |
+| Cược sẵn trong ván nhiều bước hay mẻ cá rồi mới nhận khuyến mãi | Còn ván đang dở thì chưa cho nhận |
+| Thêm ván vài chip ở bàn khác để trông như không ngồi cùng nhau | Cân theo số chip cược, không đếm đầu ván |
 | Nhiều tài khoản ôm hai bên trên bàn Live | Soi gộp nhiều ván theo cặp, nhóm và người thay nhau, số đo ở dưới |
 | Một thiết bị, nhiều tài khoản nhận cùng khuyến mãi | Vào hàng nghi ngay. Cùng mạng từ 3 tài khoản thì chỉ báo |
 | Chuyển chip sang tài khoản khác | Quản trị chỉ chuyển được phần đã rút được |
@@ -36,7 +39,7 @@ Mỗi ván chung, máy lấy tương quan tiền thắng thua của hai người
 - ít nhất 10 ván đối nhau (4 ván nếu cùng thiết bị hoặc có quan hệ giới thiệu);
 - 80% chip ở ván chung nằm đối nhau;
 - 75% tiền cược được bên kia bù;
-- 75% số ván là cùng vào cùng ra;
+- 75% là cùng vào cùng ra, tính theo số chip cược;
 - khả năng trùng hợp dưới 1%.
 
 Máy soi lại khoảng 5 giây một lần khi người đó đang chơi, và luôn soi trước khi trả thưởng, lúc gửi lệnh rút, lúc duyệt rút.
@@ -56,19 +59,20 @@ Máy soi lại khoảng 5 giây một lần khi người đó đang chơi, và l
 | Một bên bỏ 20% ván | 95,5% | 96,3% | 13 |
 | Ba người, 100 = 50 + 50 | 100% | 100% | 10 |
 | Bốn người, 90 = 30 × 3 | 100% | 100% | 10 |
-| Sáu người, đổi cặp, có hoặc không đổi vai | 100% | 100% | 10 |
-| Đổi bạn chơi sau mỗi 5 ván | 98,8% | 82,0% | 10 |
-| **Chỉ bù một nửa (100 đối 50)** | **5,8%** | **27,5%** | 31 đến 34 |
+| Sáu người, đổi cặp, có hoặc không đổi vai | 100% | 99,3% trở lên | 10 |
+| Đổi bạn chơi sau mỗi 5 ván | 98,8% | 82,3% | 10 |
+| **Chỉ bù một nửa (100 đối 50)** | **5,5%** | **23,3%** | 34 đến 37 |
 | **Một phần ba số ván cố ý cùng bên** | **13,5%** | **9,0%** | 19 đến 22 |
-| **Đổi bạn chơi sau mỗi 2 ván** | **0%** | **3,3%** | 34 |
+| **Đổi bạn chơi sau mỗi 2 ván** | **0%** | **3,8%** | 37 |
+| Thêm ván 10 chip ở bàn khác sau mỗi ván đối nhau (100 phiên mỗi kiểu, trước khi sửa chỉ bắt 8%) | 100% | 100% | |
 
 **Giữ nhầm người chơi thường**: người mô phỏng gồm đặt ngẫu nhiên, theo cầu, bẻ cầu, gần như chỉ một cửa, gấp thếp; mỗi người chơi trung bình khoảng 70 ván trong một phiên 300 ván.
 
 | Người một bàn | Số phiên | Số người | Bị nghi nhầm |
 |---|---|---|---|
 | 5 | 400 | 2.000 | 2 (0,10%) |
-| 20 | 240 | 4.800 | 36 (0,75%) |
-| 60 | 60 | 3.600 | 107 (2,97%) |
+| 20 | 240 | 4.800 | 42 (0,88%) |
+| 60 | 60 | 3.600 | 119 (3,31%) |
 
 Tỉ lệ này tính trên người đang bị soi trong một phiên. Chơi nhiều phiên thì khả năng dính ít nhất một lần cao hơn. Một vụ nhầm còn kéo theo người ở phía bên kia.
 
@@ -78,6 +82,7 @@ Tỉ lệ này tính trên người đang bị soi trong một phiên. Chơi nhi
 - Dưới 10 ván đối nhau thì chưa nghi. Trần 5% làm khuyến mãi lớn nhất cần ít nhất 20 ván; nếu nâng trần quá 10% thì có thể xong thưởng trước khi máy kịp thấy.
 - Người luôn theo cầu và người luôn bẻ cầu ngồi cùng bàn, cùng lúc, cùng mức thì nhìn dữ liệu giống hệt hai người thông đồng. Phải có người xem.
 - Ngưỡng được chỉnh trên cùng kiểu mô phỏng này nên số thật có thể kém hơn. Nên đo lại khi có người chơi thật.
+- Tự xóa tài khoản thì dấu thiết bị cũng bị xóa (quyền riêng tư), nên đăng ký lại trên cùng máy và nhận lại khuyến mãi thì máy không thấy.
 - Chỉ soi được bàn Casino Live của trang, nơi nhiều người chung một ván. Casino ngoài không cho biết ai đặt cửa nào.
 - Hai người đặt đối nhau ở hai bàn khác nhau thì kết quả độc lập, không bù rủi ro được cho nhau nên không soi.
 - Bằng chứng ván Live chỉ giữ 30 ngày; mỗi lần soi xem tối đa 400 ván gần nhất.

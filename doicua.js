@@ -53,7 +53,7 @@ function lnMayRui(w, s) {
   for (let i = -8; i <= 12; i++) { const l = 2 ** (i / 2) / m; let g = -l * s; for (const x of w) { const y = l * x; g += y + Math.log1p(Math.exp(-2 * y)) - Math.LN2; } if (g < tot) tot = g; }
   return tot;
 }
-// van: cac van Live cua A theo thu tu [{ van, ban, cua, khac: [{ pid, cua }] }]; lucCua(pid): Map (van + ban) -> van cua nguoi do; quen(pid): cung thiet bi hay gioi thieu nhau.
+// van: cac van Live cua A theo thu tu [{ van, ban, cua, khac: [{ pid, cua }] }]; lucCua(pid): Map (van + ban) -> { van, ban, cua } cua nguoi do; quen(pid): cung thiet bi hay gioi thieu nhau.
 // ng (%, tru van): van it nhat bao nhieu van doi nhau; doi phan chip nam doi nhau; che phan cuoc cua A duoc ben kia do; chung cung vao cung ra; saiSo phan nghin, xac suat chon cua doc lap ma trung.
 // Ba kieu, tra ve kieu dau tien thay (null: khong nghi):
 //   cap:  mot nguoi om ben kia, lech 30-70 roi 70-30 cung thay vi xet TONG hai ben qua nhieu van, khong xet tung van.
@@ -67,15 +67,17 @@ function soiDoi({ van, lucCua, quen = () => false, ng }) {
     tongA += aa; const i = A.push({ ...v, b, aa }) - 1;
     for (const o of v.khac) {
       const bb = Math.sqrt(hiepCuoc(b, o.cua, o.cua)); if (!(bb > 0)) continue;
-      const x = cap.get(o.pid) ?? cap.set(o.pid, { b: o.pid, n: 0, nDoi: 0, a: 0, bT: 0, doi: 0, cung: 0, w: [], luc: [], cua: new Map(), bang: 0 }).get(o.pid), r = hiepCuoc(b, v.cua, o.cua) / aa / bb;
-      x.n++; x.luc.push(v.van); x.cua.set(i, o.cua); if (Math.abs(r) < XA) continue;
+      const x = cap.get(o.pid) ?? cap.set(o.pid, { b: o.pid, n: 0, nDoi: 0, tA: 0, tB: 0, a: 0, bT: 0, doi: 0, cung: 0, w: [], luc: [], cua: new Map(), bang: 0 }).get(o.pid), r = hiepCuoc(b, v.cua, o.cua) / aa / bb;
+      x.n++; x.tA += aa; x.tB += bb; x.luc.push(v.van); x.cua.set(i, o.cua); if (Math.abs(r) < XA) continue;
       const w = Math.min(aa, bb) * Math.min(1, Math.abs(r)); x.w.push(w);
       if (r < 0) { x.nDoi++; x.doi += w; x.a += aa; x.bT += bb; if (Math.abs(aa - bb) <= .1 * Math.max(aa, bb)) x.bang++; } else x.cung += w;
     }
   }
-  const M = Math.max(1, cap.size), sai = Math.log(ng.saiSo / 1000), lucA = new Map(A.map(v => [v.van + v.ban, v.van])), pt = (x, k) => x >= ng[k] / 100;
-  // Cung vao cung ra: van chung tren moi van cua ca hai, tu van chung dau toi van chung cuoi, noi them 15 phut moi dau
-  const chungCua = x => { if (x.chung !== undefined) return x.chung; const tu = x.luc[0] - QUANH, den = x.luc.at(-1) + QUANH, hop = new Set(); x.rieng = 0; for (const [k, t] of lucA) if (t >= tu && t <= den) hop.add(k); for (const [k, t] of lucCua(x.b)) if (t >= tu && t <= den) { hop.add(k); x.rieng++; } return x.chung = x.n / hop.size; };
+  const M = Math.max(1, cap.size), sai = Math.log(ng.saiSo / 1000), pt = (x, k) => x >= ng[k] / 100;
+  // Cung vao cung ra: van chung tren moi van cua ca hai, tu van chung dau toi van chung cuoi, noi them 15 phut moi dau.
+  // Can theo do lon cuoc, khong dem dau van: dem thi chi can them mot van 10 chip o ban khac la xuong duoi nguong. rieng: tong do lon cuoc cua B
+  const chungCua = x => { if (x.chung !== undefined) return x.chung; const tu = x.luc[0] - QUANH, den = x.luc.at(-1) + QUANH, trong = v => v.van >= tu && v.van <= den, s = (x.tA + x.tB) / 2; let a = 0; x.rieng = 0; for (const v of A) if (trong(v)) a += v.aa; for (const v of lucCua(x.b).values()) if (trong(v)) { const b = bang(v.ban); x.rieng += Math.sqrt(Math.max(0, hiepCuoc(b, v.cua, v.cua))); }
+    return x.chung = s / (s + Math.max(0, a - x.tA) + Math.max(0, x.rieng - x.tB)); };
 
   let hon = null;
   for (const x of cap.values()) {
@@ -89,7 +91,7 @@ function soiDoi({ van, lucCua, quen = () => false, ng }) {
   if (A.length < ng.van) return null;
 
   // Nhom: gom dan nguoi lam tong rui ro cua ca nhom giam nhieu nhat
-  const ung = [...cap.values()].filter(x => x.nDoi >= ng.van / 2 && x.n >= A.length * .5 && pt(chungCua(x), 'chung')), nhom = [], cua = A.map(v => v.cua);
+  const ung = [...cap.values()].filter(x => x.nDoi >= ng.van / 2 && x.tA >= tongA * .5 && pt(chungCua(x), 'chung')), nhom = [], cua = A.map(v => v.cua);
   let E = A.reduce((s, v) => s + v.aa ** 2, 0), tong2 = E;
   while (nhom.length < NHOM_MAX - 1 && ung.length) {
     let tot = null;
@@ -99,7 +101,7 @@ function soiDoi({ van, lucCua, quen = () => false, ng }) {
   }
   // Doi vai va doi cap nhau thi khong ai rieng le doi han voi A, gom dan khong thay: bat dau tu ca dam cung ngoi roi bot dan nguoi lam lech nhieu nhat
   if (!(nhom.length > 1 && E <= SOT * tong2)) {
-    const ds = [...cap.values()].filter(x => x.n >= A.length * .5 && pt(chungCua(x), 'chung')).sort((x, y) => y.chung - x.chung).slice(0, 14);
+    const ds = [...cap.values()].filter(x => x.tA >= tongA * .5 && pt(chungCua(x), 'chung')).sort((x, y) => y.chung - x.chung).slice(0, 14);
     nhom.length = 0; A.forEach((v, i) => { cua[i] = v.cua; for (const x of ds) if (x.cua.has(i)) cua[i] = tongCua(cua[i], x.cua.get(i)); });
     E = A.reduce((s, v, i) => s + hiepCuoc(v.b, cua[i], cua[i]), 0); tong2 = A.reduce((s, v) => s + v.aa ** 2, 0); const r = new Map(ds.map(x => [x, [...x.cua].reduce((s, [i, c]) => s + hiepCuoc(A[i].b, c, c), 0)])); for (const v of r.values()) tong2 += v;
     while (ds.length > 1 && (E > SOT * tong2 || ds.length > NHOM_MAX - 1)) {
@@ -112,7 +114,7 @@ function soiDoi({ van, lucCua, quen = () => false, ng }) {
 
   // Xoay: chi dem nguoi ma gan het van cua ho la de choi voi A
   let ln = 0, a = 0, bT = 0; const xoay = [];
-  for (const x of cap.values()) { if (x.n < 3 || x.nDoi < .9 * x.n) continue; chungCua(x); const d = x.nDoi * Math.LN2 - Math.log(M); if (d <= 0 || x.n < .9 * x.rieng) continue; ln -= d; a += x.a; bT += x.bT; xoay.push(x); }
+  for (const x of cap.values()) { if (x.n < 3 || x.nDoi < .9 * x.n) continue; chungCua(x); const d = x.nDoi * Math.LN2 - Math.log(M); if (d <= 0 || x.tB < .9 * x.rieng) continue; ln -= d; a += x.a; bT += x.bT; xoay.push(x); }
   const phu = new Set(xoay.flatMap(x => [...x.cua.keys()])).size, luot = xoay.reduce((s, x) => s + x.n, 0); // thay nhau ngoi: moi van gan nhu chi mot nguoi trong dam nay
   const che = Math.min(a, bT) / tongA, can = Math.min(a, bT) / Math.max(a, bT);
   return xoay.length > 1 && luot <= 1.2 * phu && ln < sai && pt(che, 'che') && pt(can, 'che') ? { kieu: 'xoay', ds: xoay.map(x => x.b), n: A.length, doi: xoay.reduce((s, x) => s + x.nDoi, 0), che, can, ln, quen: false } : null;
