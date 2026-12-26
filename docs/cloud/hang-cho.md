@@ -73,6 +73,7 @@ C. Các trò còn lại: đối chiếu đặc tả và dựng hình mới, mỗ
 2. Tỉ lệ 1 bị lợi dụng: tăng tỉ lệ thua trong các trò (nhà cái lời nhiều hơn), không giảm thưởng. Cần lưu ý tỉ lệ trả công khai trên trang phải được cập nhật cho đúng.
 3. Chip nhận giữa lúc đang dở khuyến mãi (mua cửa hàng, quà): giữ đến khi xong hết. Đồng ý.
 4. "Xác nhận bào": tiền nạp và tiền đã thắng rút được ngay, chỉ bỏ phần thưởng chưa trả. Cố tình làm ba lần thì khóa tài khoản.
+Chủ dự án chốt tiếp (26/12): làm khung xác minh SĐT trên DEV; trên DEV tạm TẮT xác minh SĐT để test (có cờ, mặc định bật ở LIVE, LIVE chưa có nhà cung cấp thì khuyến mãi không mở); xác minh SĐT chỉ áp cho người NHẬN khuyến mãi, không áp cho mọi người chơi.
 Chờ chủ dự án: nhà cung cấp SMS (tốn tiền, cần tài khoản dịch vụ, không tự làm), và phạm vi "tăng tỉ lệ thua" (toàn bộ trò hay chỉ người nhận khuyến mãi).
 
 ## Sẵn sàng (làm từ trên xuống)
