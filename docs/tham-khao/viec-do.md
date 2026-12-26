@@ -1,5 +1,11 @@
 # Việc dở (chốt lúc chủ dự án "sắp off", 23/12/2026)
 
+## VIỆC MỚI cho cloud (chủ dự án chốt 26/12): Bầu Cua tự lắc
+- Yêu cầu nguyên văn: "bầu cua cho vài giây là lắc đi, đâu cho phép người chơi tự lắc đâu". Máy (nhà cái) lắc theo đồng hồ; bỏ nút Lắc của người chơi.
+- Phiên trên máy CHƯA sửa mã nào. Chỗ cần xem: `games.js` `PLAY.baucua` (nút `#shake`, câu "Đặt thêm hoặc bấm Lắc"), `g/baucua.js` (bọc `PLAY.baucua`), `g/choi.js` `gan('baucua', ['shake'])` (chế độ máy chủ giữ chip), `dev/angian.js`, `dev/thu.js`; test đang bấm `shake`: `dev`, `goilai`, `live-giuchip-chaylai`, `thu`, `vi`.
+- Chủ dự án chưa nói rõ, đề xuất: đếm ngược khoảng 10 giây, hiện số giây, khóa đặt khi đang lắc; hết giờ mà chưa đặt thì không trừ chip; đóng trò thì dừng đồng hồ, không trừ; đồng hồ không được làm chip bị trừ hai lần khi máy chủ đang xử lý. Thêm câu mới thì đủ từ điển. Đụng chip nên agent Opus review.
+- Chỉ Bầu Cua. Xóc Đĩa, Sicbo có đổi theo không thì hỏi chủ dự án.
+
 ## Xong (claude/dung-hinh-local, đã ghép game bản DEV)
 - Tài Xỉu đợt A, Rồng Hổ, Xóc Đĩa Mini, 4 con bắn cá, Bầu Cua, Mini Poker, Cao Thấp, Thả Bi, Sicbo, Tài Xỉu Hai Nhịp.
 - Opus review đạt: Bầu Cua (Cược lại, Gấp đôi), Mini Poker.
