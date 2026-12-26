@@ -2755,6 +2755,7 @@ Số chip còn lại ít hơn khoản nạp nên khoản này không nhận khuy
 Đang có khuyến mãi nạp chưa xong: lúc này rút được nhiều nhất # chip.|Eine Einzahlungsaktion ist offen: derzeit höchstens # Chips auszahlbar.
 Phần còn lại rút được khi xong hết điều kiện.|Der Rest ist auszahlbar, wenn alle Bedingungen erfüllt sind.
 Máy này đã đủ # người nhận khuyến mãi.|Auf diesem Gerät haben bereits # Personen Aktionen angenommen.
+Máy này đã đủ hai người nhận khuyến mãi, nên không nhận thêm được.|This device already has two people who claimed promotions, so no more can be claimed.
 Khuyến mãi này đã được nhận trên máy này hoặc bằng số này.|Diese Aktion wurde auf diesem Gerät oder mit dieser Nummer bereits angenommen.
 Đã xin gửi mã quá nhiều lần.|Zu viele Codes angefordert.
 Đã thử quá nhiều số điện thoại.|Zu viele Telefonnummern ausprobiert.

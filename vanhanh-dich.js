@@ -666,6 +666,7 @@ Số chip còn lại ít hơn khoản nạp nên khoản này không nhận khuy
 Đang có khuyến mãi nạp chưa xong: lúc này rút được nhiều nhất # chip.|A deposit promotion is not finished: you can withdraw up to # chips right now.
 Phần còn lại rút được khi xong hết điều kiện.|The rest can be withdrawn once every requirement is met.
 Máy này đã đủ # người nhận khuyến mãi.|# people have already claimed promotions on this device.
+Máy này đã đủ hai người nhận khuyến mãi, nên không nhận thêm được.|This device already has two people who claimed promotions, so no more can be claimed.
 Khuyến mãi này đã được nhận trên máy này hoặc bằng số này.|This promotion was already claimed on this device or with this number.
 Đã xin gửi mã quá nhiều lần.|Too many codes requested.
 Đã thử quá nhiều số điện thoại.|Too many phone numbers tried.

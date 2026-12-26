@@ -2755,6 +2755,7 @@ Số chip còn lại ít hơn khoản nạp nên khoản này không nhận khuy
 Đang có khuyến mãi nạp chưa xong: lúc này rút được nhiều nhất # chip.|入金プロモーションが未達成です。現在の出金上限は # チップです。
 Phần còn lại rút được khi xong hết điều kiện.|残りはすべての条件達成後に出金できます。
 Máy này đã đủ # người nhận khuyến mãi.|この端末ではすでに # 人がプロモーションを受け取っています。
+Máy này đã đủ hai người nhận khuyến mãi, nên không nhận thêm được.|This device already has two people who claimed promotions, so no more can be claimed.
 Khuyến mãi này đã được nhận trên máy này hoặc bằng số này.|このプロモーションは、この端末またはこの番号ですでに受け取り済みです。
 Đã xin gửi mã quá nhiều lần.|コードの請求回数が多すぎます。
 Đã thử quá nhiều số điện thoại.|試した電話番号が多すぎます。

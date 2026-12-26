@@ -2755,6 +2755,7 @@ Số chip còn lại ít hơn khoản nạp nên khoản này không nhận khuy
 Đang có khuyến mãi nạp chưa xong: lúc này rút được nhiều nhất # chip.|Un promoshon di depósito no ta kla: awor bo por retirá máksimo # chip.
 Phần còn lại rút được khi xong hết điều kiện.|E resto por wòrdu retirá ora tur kondishon ta kumplí.
 Máy này đã đủ # người nhận khuyến mãi.|# persona a tuma promoshon kaba riba e aparato aki.
+Máy này đã đủ hai người nhận khuyến mãi, nên không nhận thêm được.|This device already has two people who claimed promotions, so no more can be claimed.
 Khuyến mãi này đã được nhận trên máy này hoặc bằng số này.|E promoshon aki a keda tumá kaba riba e aparato aki òf ku e number aki.
 Đã xin gửi mã quá nhiều lần.|A pidi demasiado kódigo.
 Đã thử quá nhiều số điện thoại.|A purba demasiado number di telefòn.
