@@ -1901,6 +1901,8 @@ Bắn|發射
 Số dư đã tới mức dừng, tự bắn đã tắt|餘額已到停止線,自動射擊已關閉
 : chọn số viên (mặc định #) và mức số dư để dừng, mỗi viên vẫn trừ chip như thường.|:選擇發數(預設 #)和停止餘額;每發仍照常扣籌碼。
 Xem ngay|立即查看
+Bật tiếng|開啟聲音
+Tắt tiếng|關閉聲音
 Mất mã khôi phục: gửi yêu cầu hỗ trợ|復原碼遺失：提交支援請求
 Tài khoản đang tạm khóa vì có người báo bị chiếm.|有人回報此賬戶遭盜用，因此賬戶已暫時鎖定。
 Vào trang Quên mật khẩu: dùng mã phiếu để đặt mật khẩu mới.|請前往「忘記密碼」頁面：用工單碼設定新密碼。

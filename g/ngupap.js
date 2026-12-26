@@ -1901,6 +1901,8 @@ Số dư đã tới mức dừng, tự bắn đã tắt|Saldo a yega bo límite,
 Quên mật khẩu?|Bo a lubidá bo kontraseña?
 Có yêu cầu đặt lại mật khẩu tài khoản của bạn.|Tin un petishon pa reset e kontraseña di bo kuenta.
 Xem ngay|Wak awor
+Bật tiếng|Sende zonido
+Tắt tiếng|Paga zonido
 Mất mã khôi phục: gửi yêu cầu hỗ trợ|Mi a pèrdè e kódigo di rekuperashon: manda un petishon pa yudansa
 Tài khoản đang tạm khóa vì có người báo bị chiếm.|E kuenta aki ta será temporalmente pasobra un hende a rapòrtá ku otro a tuma e kuenta over.
 Vào trang Quên mật khẩu: dùng mã phiếu để đặt mật khẩu mới.|Bai na e página Mi a lubidá mi kontraseña: usa e kódigo di bo petishon pa pone un kontraseña nobo.

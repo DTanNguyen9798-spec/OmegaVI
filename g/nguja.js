@@ -1901,6 +1901,8 @@ Bắn|発射
 Số dư đã tới mức dừng, tự bắn đã tắt|残高が停止ラインに達したため、自動射撃をオフにしました
 : chọn số viên (mặc định #) và mức số dư để dừng, mỗi viên vẫn trừ chip như thường.|:発射数(初期値 #)と停止する残高を選びます。1発ごとに通常どおりチップがかかります。
 Xem ngay|今すぐ見る
+Bật tiếng|音声をオン
+Tắt tiếng|音声をオフ
 Mất mã khôi phục: gửi yêu cầu hỗ trợ|復旧コードをなくした場合：サポートに申請する
 Tài khoản đang tạm khóa vì có người báo bị chiếm.|乗っ取られたという報告があったため、このアカウントは一時的にロックされています。
 Vào trang Quên mật khẩu: dùng mã phiếu để đặt mật khẩu mới.|「パスワードを忘れた」ページを開き、受付コードで新しいパスワードを設定してください。

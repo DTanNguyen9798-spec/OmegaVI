@@ -756,6 +756,12 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
     if (req.method !== 'GET') {
       const site = req.headers['sec-fetch-site'];
       if (req.headers.origin !== `http${https ? 's' : ''}://${req.headers.host}` || (site && site !== 'same-origin')) throw new Err(403, 'Yêu cầu không đến từ trang này');
+      // Duong nhan tep lon (chi phan DEV khai luong: true, lehoi.js): kiem dang nhap va quyen TRUOC khi doc than, fn tu doc c.req theo luong ra dia
+      if (r.luong) {
+        tx(() => { if (r.role !== 'admin' || !(c.admin = adminOf(c))) throw new Err(401, 'Hãy đăng nhập quản trị.'); pt.truoc(c, `${req.method} ${p}`); });
+        if (!/^application\/octet-stream$/i.test(req.headers['content-type'] || '')) throw new Err(415, 'Cần gửi tệp');
+        return send(res, 200, await r.fn(c));
+      }
       if (!/^application\/json\s*(;|$)/i.test(req.headers['content-type'] || '')) throw new Err(415, 'Cần gửi JSON');
       c.body = await readBody(req, r.max);
     }
@@ -787,7 +793,7 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
     res.end(JSON.stringify(obj));
   }
   // keepAliveTimeout: lau hon 60 giay cua proxy thuong dung. Mac dinh 5 giay thi proxy hay trinh duyet dung lai dung ket noi vua bi dong, thanh loi 502 lac dac
-  const server = http.createServer({ requestTimeout: 15000, headersTimeout: 10000, keepAliveTimeout: 65000 }, (req, res) => {
+  const server = http.createServer({ requestTimeout: dev?.choThan ?? 15000, headersTimeout: 10000, keepAliveTimeout: 65000 }, (req, res) => {
     handle(req, res).catch(e => {
       if (!(e instanceof Err)) { if (e.code === 'ECONNRESET' || req.destroyed && !req.complete) return res.destroy(); console.error(e); }
       if (res.headersSent) return res.destroy();

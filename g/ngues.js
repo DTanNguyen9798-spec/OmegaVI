@@ -1901,6 +1901,8 @@ Số dư đã tới mức dừng, tự bắn đã tắt|El saldo llegó a tu lí
 Quên mật khẩu?|¿Olvidaste tu contraseña?
 Có yêu cầu đặt lại mật khẩu tài khoản của bạn.|Hay una solicitud para restablecer la contraseña de tu cuenta.
 Xem ngay|Ver ahora
+Bật tiếng|Activar sonido
+Tắt tiếng|Silenciar
 Mất mã khôi phục: gửi yêu cầu hỗ trợ|Perdí el código de recuperación: enviar una solicitud de ayuda
 Tài khoản đang tạm khóa vì có người báo bị chiếm.|Esta cuenta está bloqueada temporalmente porque alguien avisó de que se la habían robado.
 Vào trang Quên mật khẩu: dùng mã phiếu để đặt mật khẩu mới.|Ve a la página Olvidé mi contraseña: usa el código de tu solicitud para poner una contraseña nueva.

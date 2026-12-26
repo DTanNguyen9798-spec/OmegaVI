@@ -1901,6 +1901,8 @@ Số dư đã tới mức dừng, tự bắn đã tắt|Saldo heeft je stopgrens
 Quên mật khẩu?|Wachtwoord vergeten?
 Có yêu cầu đặt lại mật khẩu tài khoản của bạn.|Er is een verzoek om het wachtwoord van je account opnieuw in te stellen.
 Xem ngay|Nu bekijken
+Bật tiếng|Geluid aanzetten
+Tắt tiếng|Geluid uitzetten
 Mất mã khôi phục: gửi yêu cầu hỗ trợ|Herstelcode kwijt: hulpverzoek sturen
 Tài khoản đang tạm khóa vì có người báo bị chiếm.|Dit account is tijdelijk vergrendeld omdat iemand heeft gemeld dat het is overgenomen.
 Vào trang Quên mật khẩu: dùng mã phiếu để đặt mật khẩu mới.|Ga naar de pagina Wachtwoord vergeten: stel met je ticketcode een nieuw wachtwoord in.

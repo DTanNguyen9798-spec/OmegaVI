@@ -28,6 +28,8 @@ Nếu bạn không báo việc này, gửi yêu cầu hỗ trợ ở đó ngay.|
 Quên mật khẩu?|Forgot password?
 Có yêu cầu đặt lại mật khẩu tài khoản của bạn.|Someone asked to reset the password of your account.
 Xem ngay|Check now
+Bật tiếng|Unmute
+Tắt tiếng|Mute
 Hãy liên hệ người quản lý game.|Please contact the game operator.
 Ai được chơi?|Who may play?
 Chỉ người từ # tuổi.|Only people aged # and over.

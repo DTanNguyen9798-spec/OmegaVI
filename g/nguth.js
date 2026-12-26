@@ -2027,6 +2027,8 @@ Dùng mã khôi phục được cấp lúc tạo tài khoản, hoặc gửi yêu
 Quên mật khẩu?|ลืมรหัสผ่าน?
 Có yêu cầu đặt lại mật khẩu tài khoản của bạn.|มีคำขอรีเซ็ตรหัสผ่านบัญชีของคุณ
 Xem ngay|ดูเลย
+Bật tiếng|เปิดเสียง
+Tắt tiếng|ปิดเสียง
 Mất mã khôi phục: gửi yêu cầu hỗ trợ|รหัสกู้คืนหาย: ส่งคำขอความช่วยเหลือ
 Tài khoản đang tạm khóa vì có người báo bị chiếm.|บัญชีนี้ถูกล็อกชั่วคราวเพราะมีผู้แจ้งว่าบัญชีถูกยึด
 Vào trang Quên mật khẩu: dùng mã phiếu để đặt mật khẩu mới.|ไปที่หน้า "ลืมรหัสผ่าน": ใช้รหัสคำขอเพื่อตั้งรหัสผ่านใหม่

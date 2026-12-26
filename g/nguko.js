@@ -1901,6 +1901,8 @@ Bắn|발사
 Số dư đã tới mức dừng, tự bắn đã tắt|잔액이 정지 기준에 도달해 자동 발사가 꺼졌습니다
 : chọn số viên (mặc định #) và mức số dư để dừng, mỗi viên vẫn trừ chip như thường.|: 발사 수(기본 #)와 멈출 잔액을 고르세요. 발마다 평소처럼 칩이 듭니다.
 Xem ngay|지금 보기
+Bật tiếng|소리 켜기
+Tắt tiếng|소리 끄기
 Mất mã khôi phục: gửi yêu cầu hỗ trợ|복구 코드를 잃어버렸다면: 지원 요청 보내기
 Tài khoản đang tạm khóa vì có người báo bị chiếm.|계정을 빼앗겼다는 신고가 있어 이 계정이 일시적으로 잠겼습니다.
 Vào trang Quên mật khẩu: dùng mã phiếu để đặt mật khẩu mới.|"비밀번호 찾기" 페이지에서 접수 코드로 새 비밀번호를 설정하세요.

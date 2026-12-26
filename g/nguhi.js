@@ -2027,6 +2027,8 @@ Dùng mã khôi phục được cấp lúc tạo tài khoản, hoặc gửi yêu
 Quên mật khẩu?|पासवर्ड भूल गए?
 Có yêu cầu đặt lại mật khẩu tài khoản của bạn.|आपके खाते का पासवर्ड रीसेट करने का अनुरोध आया है।
 Xem ngay|अभी देखें
+Bật tiếng|आवाज़ चालू करें
+Tắt tiếng|आवाज़ बंद करें
 Mất mã khôi phục: gửi yêu cầu hỗ trợ|रिकवरी कोड खो गया: मदद का अनुरोध भेजें
 Tài khoản đang tạm khóa vì có người báo bị chiếm.|यह खाता कुछ समय के लिए लॉक है, क्योंकि किसी ने इस पर कब्ज़ा होने की सूचना दी है।
 Vào trang Quên mật khẩu: dùng mã phiếu để đặt mật khẩu mới.|"पासवर्ड भूल गए" पेज पर जाएँ: अनुरोध कोड से नया पासवर्ड सेट करें।

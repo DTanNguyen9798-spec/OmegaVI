@@ -1901,6 +1901,8 @@ Bắn|Tirer
 Số dư đã tới mức dừng, tự bắn đã tắt|Le solde a atteint votre seuil, tir auto désactivé
 : chọn số viên (mặc định #) và mức số dư để dừng, mỗi viên vẫn trừ chip như thường.| : choisissez le nombre de coups (# par défaut) et le solde d'arrêt ; chaque coup coûte toujours des jetons.
 Xem ngay|Voir maintenant
+Bật tiếng|Activer le son
+Tắt tiếng|Couper le son
 Mất mã khôi phục: gửi yêu cầu hỗ trợ|Code de récupération perdu : envoyer une demande d'aide
 Tài khoản đang tạm khóa vì có người báo bị chiếm.|Ce compte est temporairement bloqué car quelqu'un a signalé qu'il avait été piraté.
 Vào trang Quên mật khẩu: dùng mã phiếu để đặt mật khẩu mới.|Ouvrez la page Mot de passe oublié : utilisez le code de votre demande pour définir un nouveau mot de passe.

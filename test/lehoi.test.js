@@ -1,6 +1,7 @@
 // Su kien le (lehoi.js, chi DEV): ngay am lich tung nam, mac dinh tat, phan quyen, tai hinh, LIVE khong co gi
 const test = require('node:test'), assert = require('node:assert'), fs = require('node:fs'), os = require('node:os'), path = require('node:path'), crypto = require('node:crypto');
-const { create, setAdmin, blank } = require('../server.js'), { taoDev } = require('../dev.js');
+const http = require('node:http');
+const { create, setAdmin, blank } = require('../server.js'), { xet, CAU_HINH } = require('../lehoi-tep.js'), { taoDev } = require('../dev.js');
 const { amSangDuong, khoang, LE } = require('../lehoi-lich.js'), { TRANG, G, MAYCHU } = require('../tep-live.js');
 const MK = 'mat-khau-thu-1';
 
@@ -29,7 +30,7 @@ async function mo(t, tao) {
   t.after(async () => { await app.close(); fs.rmSync(dir, { recursive: true, force: true }); });
   await new Promise(r => app.server.listen(0, '127.0.0.1', r));
   const g = `http://127.0.0.1:${app.server.address().port}`;
-  const khach = () => { let ck = ''; return async (m, p, b) => { const r = await fetch(g + p, { method: m, headers: { cookie: ck, ...(m !== 'GET' && { origin: g, 'content-type': 'application/json' }) }, body: b && JSON.stringify(b) }); const s = r.headers.getSetCookie().map(x => x.split(';')[0]).filter(x => !x.endsWith('=')); if (s.length) ck = s.join('; '); const text = await r.text(); let j; try { j = JSON.parse(text); } catch {} return { st: r.status, j, text, h: r.headers }; }; };
+  const khach = () => { let ck = ''; const goi = async (m, p, b, h) => { const tho = Buffer.isBuffer(b) || b instanceof ReadableStream; const r = await fetch(g + p, { method: m, headers: { cookie: ck, ...(m !== 'GET' && { origin: g, 'content-type': tho ? 'application/octet-stream' : 'application/json' }), ...h }, body: !b ? undefined : tho ? b : JSON.stringify(b), duplex: 'half' }); const s = r.headers.getSetCookie().map(x => x.split(';')[0]).filter(x => !x.endsWith('=')); if (s.length) ck = s.join('; '); const text = await r.text(); let j; try { j = JSON.parse(text); } catch {} return { st: r.status, j, text, h: r.headers }; }; goi.ck = () => ck; return goi; };
   const quan = async (ten, vai) => { await setAdmin(app, ten, MK); app.q('UPDATE admins SET vai = ? WHERE key = ?').run(vai, ten); const c = khach(); assert.equal((await c('POST', '/api/admin/login', { name: ten, pass: MK })).st, 200); return c; };
   return { app, khach, quan };
 }
@@ -40,10 +41,10 @@ test('mặc định tắt; chỉ Chủ sửa; bật thì người chơi thấy; 
   const ds = (await chu('GET', '/api/admin/lh')).j.ds;
   assert.equal(ds.length, 7); assert.ok(ds.every(x => !x.bat && !x.dangHien));
   assert.deepEqual((await k('GET', '/api/lh')).j, { ds: [], qc: [] });
-  for (const [m, p] of [['GET', '/api/admin/lh'], ['POST', '/api/admin/lh'], ['POST', '/api/admin/lh/hinh']]) { assert.equal((await ql(m, p, m === 'POST' ? {} : undefined)).st, 403, p); assert.equal((await k(m, p, m === 'POST' ? {} : undefined)).st, 401, p); }
+  for (const [m, p] of [['GET', '/api/admin/lh'], ['POST', '/api/admin/lh'], ['GET', '/api/admin/lh/xem']]) { assert.equal((await ql(m, p, m === 'POST' ? {} : undefined)).st, 403, p); assert.equal((await k(m, p, m === 'POST' ? {} : undefined)).st, 401, p); }
 
-  const nay = new Date().toLocaleDateString('sv'), gui = { ma: 'noel', bat: true, ten: 'Giáng Sinh', loi: 'Lời <b>riêng</b>', tu: nay, den: nay, truoc: 7, sau: 1, hinh: '', thutu: 10 };
-  for (const sai of [{ ma: 'x' }, { ma: 'constructor' }, { ten: '' }, { loi: 'a'.repeat(241) }, { tu: '' }, { den: '2000-01-01' }, { tu: '2026-02-30', den: '2026-03-01' }, { truoc: 31 }, { sau: -1 }, { thutu: 1000 }, { hinh: 'khong-co' }, { bat: 'co' }]) assert.equal((await chu('POST', '/api/admin/lh', { ...gui, ...sai })).st, 400, JSON.stringify(sai));
+  const nay = new Date().toLocaleDateString('sv'), gui = { ma: 'noel', bat: true, ten: 'Giáng Sinh', loi: 'Lời <b>riêng</b>', tu: nay, den: nay, truoc: 7, sau: 1, hinh: '', thutu: 10, bia: '', lienket: '', nut: '' };
+  for (const sai of [{ ma: 'x' }, { ma: 'constructor' }, { ten: '' }, { loi: 'a'.repeat(241) }, { tu: '' }, { den: '2000-01-01' }, { tu: '2026-02-30', den: '2026-03-01' }, { truoc: 31 }, { sau: -1 }, { thutu: 1000 }, { hinh: 'khong-co' }, { lienket: 'javascript:alert(1)' }, { bat: 'co' }]) assert.equal((await chu('POST', '/api/admin/lh', { ...gui, ...sai })).st, 400, JSON.stringify(sai));
   const truoc = app.q('SELECT COUNT(*) n FROM audit').get().n;
   assert.equal((await chu('POST', '/api/admin/lh', gui)).st, 200);
   assert.ok(app.q('SELECT COUNT(*) n FROM audit').get().n > truoc);
@@ -58,33 +59,113 @@ test('mặc định tắt; chỉ Chủ sửa; bật thì người chơi thấy; 
   assert.deepEqual((await nguoi('GET', '/api/lh')).j, { ds: [], qc: [] });
 });
 
-test('tải hình: chỉ PNG, JPEG, WebP theo chữ ký tệp; giới hạn dung lượng; máy chủ đặt tên; phục vụ với nosniff', async t => {
-  const { khach, quan } = await mo(t, taoDev), chu = await quan('chu', 'chu'), len = b => chu('POST', '/api/admin/lh/hinh', { data: b.toString('base64') });
-  for (const b of [Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="640" height="240"><script>alert(1)</script></svg>'), Buffer.from('GIF89a'.padEnd(64)), Buffer.from('<html>'.padEnd(64)), png(10, 10), png(640, 240, 401 * 1024)]) assert.equal((await len(b)).st, 400);
-  const b = png(640, 240), r = await len(b); assert.equal(r.st, 200, JSON.stringify(r.j));
-  assert.equal(r.j.ma, crypto.createHash('sha256').update(b).digest('hex').slice(0, 40));
-  const h = await khach()('GET', '/api/qc/hinh?ma=' + r.j.ma);
-  assert.equal(h.st, 200); assert.equal(h.h.get('content-type'), 'image/png'); assert.equal(h.h.get('x-content-type-options'), 'nosniff');
-  const x = (await chu('GET', '/api/admin/lh')).j.ds[0];
-  assert.equal((await chu('POST', '/api/admin/lh', { ma: x.ma, bat: false, ten: x.ten, loi: x.loi, tu: '', den: '', truoc: x.truoc, sau: x.sau, thutu: x.thutu, hinh: r.j.ma })).st, 200);
+// Gui tep dang tho; tra ma trang thai va than
+const gui = (c, duong = 'lh/tep') => (b, h) => c('POST', '/api/admin/' + duong, b, h);
+const gif = (them = 0) => { const b = Buffer.alloc(64 + them); b.write('GIF89a', 0, 'latin1'); b.writeUInt16LE(640, 6); b.writeUInt16LE(240, 8); return b; };
+const mp4 = (them = 0) => { const b = Buffer.alloc(64 + them); b.writeUInt32BE(24, 0); b.write('ftypisom', 4, 'latin1'); return b; };
+const webm = () => { const b = Buffer.alloc(64); b.writeUInt32BE(0x1a45dfa3, 0); b.write('webm', 31, 'latin1'); return b; };
+const webp = dong => { const b = Buffer.alloc(64); b.write('RIFF', 0); b.write('WEBPVP8X', 8); b[20] = dong ? 2 : 0; b.writeUIntLE(639, 24, 3); b.writeUIntLE(239, 27, 3); return b; };
+const apng = () => { const b = png(640, 240, 40); b.writeUInt32BE(13, 8); b.writeUInt32BE(8, 33); b.write('acTL', 37, 'latin1'); return b; };
+const thuMuc = app => path.join(path.dirname(app.q('PRAGMA database_list').all().find(x => x.name === 'main').file), 'le-tep');
+
+test('chữ ký tệp: hình, hình động, video được nhận đúng loại; SVG, HTML, MOV, MKV bị loại', () => {
+  const loai = b => xet(b) && `${xet(b).kieu} ${xet(b).loai}`;
+  assert.deepEqual([png(640, 240), apng(), gif(), webp(false), webp(true), mp4(), webm()].map(loai),
+    ['image/png anh', 'image/png dong', 'image/gif dong', 'image/webp anh', 'image/webp dong', 'video/mp4 video', 'video/webm video']);
+  const mov = mp4(); mov.write('qt  ', 8, 'latin1'); const mkv = webm(); mkv.write('matr', 31, 'latin1');
+  for (const b of [Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="640" height="240"></svg>'), Buffer.from('<!doctype html><script>alert(1)</script>'), mov, mkv, Buffer.alloc(64), Buffer.from('MZ'.padEnd(64))]) assert.equal(xet(b), null);
+});
+
+test('tải tệp: kiểm quyền trước khi đọc thân, máy chủ đặt tên, Range, nosniff, không lưu vào SQLite', async t => {
+  const { app, khach, quan } = await mo(t, taoDev), chu = await quan('chu', 'chu'), ql = await quan('qly', 'quanly'), k = khach();
+  for (const d of ['lh/tep', 'qct/tep']) { assert.equal((await gui(k, d)(mp4())).st, 401, d); assert.equal((await gui(ql, d)(mp4())).st, 403, d); }
+  assert.equal(fs.readdirSync(thuMuc(app)).length, 0);
+  assert.equal((await chu('POST', '/api/admin/lh/tep', { data: 'AAAA' })).st, 415);
+  assert.equal((await gui(chu)(mp4(), { origin: 'https://ke-xau.example' })).st, 403);
+  for (const b of [Buffer.from('<svg xmlns="http://www.w3.org/2000/svg"><script>alert(1)</script></svg>'), Buffer.from('<html>'.padEnd(64)), png(10, 10), Buffer.alloc(0)]) assert.equal((await gui(chu)(b)).st, 400);
+  const b = mp4(1000), r = await gui(chu)(b); assert.equal(r.st, 200, JSON.stringify(r.j));
+  assert.deepEqual(r.j, { ma: crypto.createHash('sha256').update(b).digest('hex').slice(0, 40), loai: 'video', byte: b.length });
+  assert.ok(fs.readFileSync(path.join(thuMuc(app), r.j.ma)).equals(b));
+  assert.equal(app.q('SELECT COUNT(*) n FROM qc_hinh').get().n, 0);
+  const lay = (h = {}, ma = r.j.ma) => khach()('GET', '/api/le/tep?ma=' + ma, undefined, h);
+  const ca = await lay(); assert.equal(ca.st, 200); assert.equal(ca.h.get('content-type'), 'video/mp4'); assert.equal(ca.h.get('x-content-type-options'), 'nosniff'); assert.equal(ca.h.get('accept-ranges'), 'bytes'); assert.match(ca.h.get('cache-control'), /immutable/); assert.equal(+ca.h.get('content-length'), b.length);
+  const mot = await lay({ range: 'bytes=0-1' }); assert.equal(mot.st, 206); assert.equal(mot.h.get('content-range'), `bytes 0-1/${b.length}`); assert.equal(+mot.h.get('content-length'), 2);
+  assert.equal((await lay({ range: 'bytes=-10' })).h.get('content-range'), `bytes ${b.length - 10}-${b.length - 1}/${b.length}`);
+  assert.equal((await lay({ range: 'bytes=999999-' })).st, 416);
+  for (const ma of ['../omegavi.db', '..%2Fomegavi.db', 'a'.repeat(40), '']) assert.equal((await lay({}, ma)).st, 404, ma);
+});
+
+test('giới hạn dung lượng: trần theo loại, tổng kho, lượt tải cùng lúc, ổ đĩa, tệp dở được dọn; chỉ Chủ đổi mức, có trần cứng', async t => {
+  const { app, khach, quan } = await mo(t, taoDev), chu = await quan('chu', 'chu'), ql = await quan('qly', 'quanly');
+  assert.deepEqual((await chu('GET', '/api/admin/qct')).j.tran, { anh: 10, dong: 20, video: 60, kho: 3072 });
+  const muc = { anh: 1, dong: 2, video: 3, kho: 6 };
+  assert.equal((await ql('POST', '/api/admin/qct/tran', muc)).st, 403);
+  for (const sai of [{ anh: 26 }, { dong: 51 }, { video: 201 }, { kho: 20481 }, { anh: 0 }, { video: 1.5 }]) assert.equal((await chu('POST', '/api/admin/qct/tran', { ...muc, ...sai })).st, 400, JSON.stringify(sai));
+  assert.equal((await chu('POST', '/api/admin/qct/tran', muc)).st, 200);
+  assert.ok(app.q("SELECT 1 FROM audit WHERE action = 'Đổi trần dung lượng tệp quảng cáo'").get());
+  const tai = gui(chu), mb = 1024 * 1024;
+  for (const [b, st] of [[png(640, 240, mb), 413], [gif(2 * mb), 413], [mp4(3 * mb), 413], [mp4(2 * mb), 200], [gif(mb + 5), 200]]) assert.equal((await tai(b)).st, st, `${b.length}`);
+  assert.equal((await tai(mp4(3 * mb - 64))).st, 413); // tong kho 6 MB, da dung hon 3 MB
+  // khong khai do dai (chunked): van cat khi vuot
+  const dong = new ReadableStream({ start(c) { c.enqueue(mp4()); for (let i = 0; i < 4; i++) c.enqueue(new Uint8Array(mb)); c.close(); } });
+  assert.equal((await tai(dong)).st, 413);
+  // cung luc toi da 2 luot; ngat giua chung thi khong de lai tep do
+  const g = `http://127.0.0.1:${app.server.address().port}`, cho = [];
+  for (let i = 0; i < 2; i++) { const q = http.request(g + '/api/admin/lh/tep', { method: 'POST', headers: { cookie: chu.ck(), origin: g, 'content-type': 'application/octet-stream', 'content-length': 100000 } }); q.on('error', () => {}); q.write(mp4(5000)); cho.push(q); }
+  const doi = async f => { for (let i = 0; i < 200 && !f(); i++) await new Promise(r => setTimeout(r, 20)); assert.ok(f()); };
+  await doi(() => fs.readdirSync(thuMuc(app)).filter(x => x.endsWith('.tam')).length === 2);
+  assert.equal((await tai(mp4())).st, 429);
+  cho.forEach(q => q.destroy());
+  await doi(() => !fs.readdirSync(thuMuc(app)).some(x => x.endsWith('.tam')));
+  const cu = CAU_HINH.duTru; CAU_HINH.duTru = Number.MAX_SAFE_INTEGER;
+  try { assert.equal((await tai(mp4(7))).st, 507); } finally { CAU_HINH.duTru = cu; }
+  assert.equal((await tai(mp4(7))).st, 200);
+});
+
+test('gắn tệp, hình bìa; liên kết nguy hiểm bị chặn; xem trước; đếm bấm; dọn tệp không dùng', async t => {
+  const { app, khach, quan } = await mo(t, taoDev), chu = await quan('chu', 'chu'), k = khach(), tai = gui(chu, 'qct/tep');
+  const video = (await tai(mp4(10))).j.ma, bia = (await tai(png(640, 240))).j.ma, thua = (await tai(gif())).j.ma, to = (await tai(png(640, 240, 1100 * 1024))).j.ma;
+  const x = { ten: 'Đêm hội', loi: 'Mời xem.', hinh: video, bia, lienket: 'https://vi.du.example/a?b=1', nut: 'Vào xem', cho: 'ca', tu: '', den: '', thutu: 5, moiNgay: 1, bat: false };
+  for (const lienket of ['javascript:alert(1)', 'JAVASCRIPT:alert(1)', ' https://a.example', 'data:text/html,<b>', 'http://a.example', '//a.example', 'https:a.example', 'https://u:p@a.example', 'https://a.example/"onmouseover="1', 'https://a.example/\n', 'https://localhost', 'vbscript:x', 'https://' + 'a'.repeat(600) + '.example'])
+    assert.equal((await chu('POST', '/api/admin/qct', { ...x, lienket })).st, 400, lienket);
+  for (const sai of [{ bia: video }, { bia: to }, { bia: thua }, { nut: 'n'.repeat(31) }, { hinh: '../x' }]) assert.equal((await chu('POST', '/api/admin/qct', { ...x, ...sai })).st, 400, JSON.stringify(sai));
+  assert.equal((await chu('POST', '/api/admin/qct', x)).st, 200);
+  const { id, loai } = (await chu('GET', '/api/admin/qct')).j.ds[0]; assert.equal(loai, 'video');
+  // chua bat: nguoi choi khong thay, quan tri xem truoc dung du lieu nguoi choi se nhan
+  assert.deepEqual((await k('GET', '/api/lh')).j.qc, []);
+  assert.equal((await k('GET', '/api/admin/qct/xem?id=' + id)).st, 401);
+  const xem = (await chu('GET', '/api/admin/qct/xem?id=' + id)).j.qc;
+  assert.equal((await k('POST', '/api/lh/bam', { khoa: `qc${id}` })).j.n, 0);
+  assert.equal((await chu('POST', '/api/admin/qct', { ...x, id, bat: true })).st, 200);
+  assert.deepEqual((await k('GET', '/api/lh')).j.qc, xem);
+  assert.equal((await k('POST', '/api/lh/bam', { khoa: `qc${id}` })).j.n, 1);
+  assert.equal((await k('POST', '/api/lh/bam', { khoa: `qc${id}` })).j.n, 0);
+  for (const khoa of ['qc999', 'constructor', 'noel', 5]) assert.equal((await k('POST', '/api/lh/bam', { khoa })).j.n, 0);
+  assert.equal((await chu('GET', '/api/admin/qct')).j.ds[0].bam, 1);
+  // don: chi tep khong ai tro toi va da qua 10 phut
+  app.q('UPDATE le_tep SET at = 0').run();
+  assert.equal((await chu('GET', '/api/admin/qct')).j.kho.thua, 2);
+  assert.equal((await chu('POST', '/api/admin/qct/don', {})).j.so, 2);
+  assert.deepEqual(app.q('SELECT ma FROM le_tep ORDER BY ma').all().map(r => r.ma), [video, bia].sort());
+  assert.equal((await k('GET', '/api/le/tep?ma=' + thua)).st, 404);
 });
 
 test('DEV chèn tệp vào sảnh và trang quản trị; LIVE không phục vụ, không khai, không có đường nào', async t => {
-  const dev = await mo(t, taoDev), live = await mo(t, create), d = dev.khach(), l = live.khach(), TEP = ['lehoi-web.js', 'lehoi.css', 'lehoi-qc-quantri.js', 'qt-lehoi.html', 'qt-lehoi.js'];
+  const dev = await mo(t, taoDev), live = await mo(t, create), d = dev.khach(), l = live.khach(), TEP = ['lehoi-web.js', 'lehoi.css', 'lehoi-truong.js', 'lehoi-qc-quantri.js', 'qt-lehoi.html', 'qt-lehoi.js'];
   assert.match((await d('GET', '/index.html')).text, /lehoi\.css[^]*lehoi-web\.js/);
   assert.ok(!(await l('GET', '/index.html')).text.includes('lehoi'));
   assert.ok(!(await l('GET', '/admin.html')).text.includes('lehoi'));
   for (const f of TEP) { assert.equal((await d('GET', '/' + f)).st, 200, f); assert.equal((await l('GET', '/' + f)).st, 404, f); }
-  assert.ok(!Object.keys(live.app.routes).some(k => /\/(lh|qct)\b/.test(k)));
+  assert.ok(!Object.keys(live.app.routes).some(k => /\/(lh|qct|le)\b/.test(k)));
   assert.ok(![...TRANG, ...G, ...MAYCHU].some(f => f.includes('lehoi')));
 });
 
 test('quảng cáo của trang: chỉ Chủ, liên kết trong trang, ngày chạy, lọc nội dung, người tự khóa không thấy', async t => {
   const { app, khach, quan } = await mo(t, taoDev), chu = await quan('chu', 'chu'), ql = await quan('qly', 'quanly'), k = khach();
-  const gui = { ten: 'Đêm hội Baccarat', loi: 'Bàn mới mở tối nay.', hinh: '', lienket: 'game:baccarat', cho: 'ca', tu: '', den: '', thutu: 5, moiNgay: 2, bat: true };
-  for (const p of ['qct', 'qct/xoa', 'qct/hinh']) { assert.equal((await ql('POST', '/api/admin/' + p, {})).st, 403, p); assert.equal((await k('POST', '/api/admin/' + p, {})).st, 401, p); }
+  const gui = { ten: 'Đêm hội Baccarat', loi: 'Bàn mới mở tối nay.', hinh: '', bia: '', nut: '', lienket: 'game:baccarat', cho: 'ca', tu: '', den: '', thutu: 5, moiNgay: 2, bat: true };
+  for (const p of ['qct', 'qct/xoa', 'qct/don']) { assert.equal((await ql('POST', '/api/admin/' + p, {})).st, 403, p); assert.equal((await k('POST', '/api/admin/' + p, {})).st, 401, p); }
   assert.equal((await ql('GET', '/api/admin/qct')).st, 403);
-  for (const sai of [{ lienket: 'https://vi.du' }, { lienket: 'page:../dev.js' }, { lienket: 'constructor' }, { lienket: 'game:khong-co' }, { cho: 'dau' }, { ten: '' }, { loi: '' }, { loi: 'Chơi là kiếm tiền thật' }, { loi: 'Mời các bạn 16 tuổi' }, { moiNgay: 0 }, { moiNgay: 11 }, { thutu: -1 }, { tu: '2027-01-02', den: '2027-01-01' }, { hinh: 'khong-co' }, { id: 99 }, { bat: 1 }])
+  for (const sai of [{ lienket: 'http://vi.du.example' }, { lienket: 'page:../dev.js' }, { lienket: 'constructor' }, { lienket: 'game:khong-co' }, { cho: 'dau' }, { ten: '' }, { loi: '' }, { loi: 'Chơi là kiếm tiền thật' }, { loi: 'Mời các bạn 16 tuổi' }, { moiNgay: 0 }, { moiNgay: 11 }, { thutu: -1 }, { tu: '2027-01-02', den: '2027-01-01' }, { hinh: 'khong-co' }, { id: 99 }, { bat: 1 }])
     assert.equal((await chu('POST', '/api/admin/qct', { ...gui, ...sai })).st, 400, JSON.stringify(sai));
   for (const x of [gui, { ...gui, ten: 'Đã hết', den: '2000-01-01' }, { ...gui, ten: 'Chưa tới', tu: '2099-01-01' }, { ...gui, ten: 'Đang tắt', bat: false }, { ...gui, ten: 'Trước nhất', thutu: 1, cho: 'popup', lienket: 'page:minhbach.html' }])
     assert.equal((await chu('POST', '/api/admin/qct', x)).st, 200, x.ten);

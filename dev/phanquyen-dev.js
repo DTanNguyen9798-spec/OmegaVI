@@ -8,12 +8,13 @@ const MUC = [
   m('htmau', 'Bản DEV', 'Mẫu trả lời hỗ trợ', { sua: ['Sửa mẫu trả lời, nạp phiếu mẫu.', 'POST ht/mau', 'POST ht/phieumau'] }, { can: ['hotro.xem'] }),
   m('cuahang', 'Bản DEV', 'Cửa hàng (mô phỏng)', { xem: ['Sổ đơn và đối soát.', 'GET ch'], sua: ['Khóa mua của người chơi. Không mở khóa được.', 'POST ch/khoa'], duyet: ['Giao hoặc hủy đơn chờ, hoàn đơn, mở khóa mua.', 'POST ch/cho', 'POST ch/hoan', 'POST ch/khoa'] }, { chu: 'Đổi gói chip' }),
   m('naprut', 'Bản DEV', 'Nạp, rút, VIP (giả lập)', { xem: ['Giao dịch nạp, lệnh rút, hạng VIP.', 'GET nr'], sua: ['Tài khoản nhận giả, nhân viên phụ trách VIP.', 'POST nr/tk', 'POST nr/vip'], duyet: ['Gán, cộng tay, từ chối giao dịch nạp; duyệt lệnh rút.', 'POST nr/gan', 'POST nr/cong', 'POST nr/tuchoi', 'POST nr/rut'] }, { chu: 'Đổi tỉ giá và mức, tạo thẻ cào' }),
-  m('lehoi', 'Bản DEV', 'Sự kiện lễ', { xem: ['Bảy sự kiện lễ: ngày, lời, hình.', 'GET lh'], sua: ['Bật tắt, sửa tên, lời, ngày, tải hình sự kiện lễ.', 'POST lh', 'POST lh/hinh'] }),
-  m('qctrang', 'Bản DEV', 'Popup và bảng quảng cáo của trang', { xem: ['Quảng cáo của chính trang: popup và bảng ở sảnh.', 'GET qct'], sua: ['Thêm, sửa, bật tắt, xóa, tải hình.', 'POST qct', 'POST qct/xoa', 'POST qct/hinh'] }),
+  m('lehoi', 'Bản DEV', 'Sự kiện lễ', { xem: ['Bảy sự kiện lễ: ngày, lời, hình.', 'GET lh', 'GET lh/xem'], sua: ['Bật tắt, sửa tên, lời, ngày, liên kết, tải hình và video sự kiện lễ.', 'POST lh', 'POST lh/tep'] }),
+  m('qctrang', 'Bản DEV', 'Popup và bảng quảng cáo của trang', { xem: ['Quảng cáo của chính trang: popup và bảng ở sảnh.', 'GET qct', 'GET qct/xem'], sua: ['Thêm, sửa, bật tắt, xóa, tải hình và video, dọn tệp không dùng.', 'POST qct', 'POST qct/xoa', 'POST qct/tep', 'POST qct/don'] }),
   m('marketing', 'Bản DEV', 'Marketing (mô phỏng)', { xem: ['Chiến dịch, nước được duyệt, số theo ngày.', 'GET mk'], sua: ['Tạo, bật tắt, xóa chiến dịch, nhập số, bỏ duyệt nước.', 'POST mk/cd', 'POST mk/bat', 'POST mk/xoa', 'POST mk/ngay', 'POST mk/mau', 'POST mk/nuoc'] }, { chu: 'Duyệt nước được chạy' }),
 ];
 const CHI_CHU = [
   ['Hệ số điểm và ngưỡng cả hệ thống của lệnh cần người thứ hai duyệt', 'POST pt/nguong'],
+  ['Trần dung lượng tệp quảng cáo của trang', 'POST qct/tran'],
   ['Đầu tư mô phỏng', 'GET dt', 'POST dt/cau', 'POST dt/day', 'POST dt/goi', 'POST dt/xem'],
   ['Giới thiệu và hoa hồng', 'GET gt', 'GET gt/cay', 'GET gt/so', 'POST gt/cau', 'POST gt/chot', 'POST gt/gan', 'POST gt/khoa', 'POST gt/xem'],
   ['Mã khuyến mãi đại lý', 'GET km', 'GET km/ma', 'GET km/nk', 'POST km/bo', 'POST km/daily', 'POST km/khoa', 'POST km/tao'],
