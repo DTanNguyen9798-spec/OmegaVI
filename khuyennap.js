@@ -231,7 +231,7 @@ function gan({ store, Err, lim, player, admin, reason, getPlayer, qt, bao, dung,
         for (const x of dangCua(p)) bo += x.thuong; q("UPDATE nr_km SET tt = 'huy', xong = ? WHERE pid = ? AND tt = 'dang'").run(Date.now(), p); q('DELETE FROM nr_km_dot WHERE pid = ?').run(p);
         if (coTinh) { const b = xm.baoCoTinh(p, n); lan.push(`#${p} ${b.dem ? `lần ${b.lan}` : `cùng đợt với lần ${b.lan}, không đếm thêm`}${b.khoa ? ', đã khóa' : ''}`); }
       }
-      for (const p of tv) xuLy(p);
+      xm.xongVu(); for (const p of tv) xuLy(p);
       audit(c.admin.name, d ? 'Xác nhận bào khuyến mãi' : 'Bỏ nghi bào khuyến mãi', `Vụ #${id}: ${tv.map(p => `${tenNg(p)} (#${p})`).join(', ')}${d ? `. Bỏ ${so(bo)} chip thưởng chưa trả của ${huy.map(p => '#' + p).join(', ')}` : ''}${lan.length ? `. Cố tình: ${lan.join('; ')}` : ''}. Lý do: ${r}`);
       return { bo };
     }),
@@ -262,6 +262,7 @@ function gan({ store, Err, lim, player, admin, reason, getPlayer, qt, bao, dung,
     daRut: (pid, chip) => congDuoc(pid, -chip), traRut: (pid, chip) => congDuoc(pid, chip),
     // Truoc khi duyet lenh rut: dang nghi thi giu. Vu vua thay phai ghi o giao dich sau, vi loi o day lui ca giao dich nay
     vuongDuyet(pid) {
+      if (getPlayer(pid).locked) loi(409, 'Tài khoản này đang bị khóa nên không duyệt rút được. Gỡ khóa trước, hoặc từ chối để trả chip về ví.');
       const cu = nghiCua(pid); if (cu) loi(409, `Người chơi này đang có vụ nghi bào khuyến mãi #${cu}. Xem và xử lý ở tab Khuyến mãi trước.`);
       if (timNghi(pid)) { setImmediate(() => { try { store.tx(() => soi(pid, true)); } catch {} }); loi(409, 'Vừa thấy dấu hiệu bào khuyến mãi ở người chơi này nên lệnh rút được giữ lại. Xem tab Khuyến mãi.'); }
     },

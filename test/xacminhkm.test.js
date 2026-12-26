@@ -138,3 +138,38 @@ test('xác nhận bào cố tình ba lần thì khóa; không cố tình không 
   // Xoa roi dang ky lai cung may: lan bao cu van dem
   await p.nhan(await a.nap(p), [id]); const c = m.khach(p.may()); await c.post('login', { name: 'bao_km', pass: MK }); await qua(); await xn(vu()); assert.equal((await c.post('xoataikhoan', { uid: p.id, pass: MK })).status, 200); const p2 = await m.nguoi('bao_lai', p.may()); assert.match((await p2.km()).xm.nhac[0], /lần 1 trên 3/);
 });
+
+// ===== Loi tim thay luc review doc lap 26/12 =====
+const vuCho = (m, p) => { const n = Number(m.q("INSERT INTO nr_km_nghi(luc, kieu, nd, tt) VALUES(?, 'cap', '{}', 'cho')").run(Date.now()).lastInsertRowid); m.q('INSERT INTO nr_km_tv VALUES(?, ?)').run(n, p.id); return n; };
+
+test('đã khóa thì lệnh rút gửi từ trước cũng không duyệt được; gỡ khóa rồi mới duyệt; từ chối thì chip về ví', async t => {
+  const m = await mo(t), a = await m.quan(), id = await a.ct(), p = await m.nguoi('khoa_rut'); await a.nap(p, 50000);
+  const rut = async () => { const x = (await p.get('nr')).j, r = await p.post('nr/rut', { uid: p.id, ver: x.ver, key: khoa(), chip: 10000, nh: 0 }); assert.equal(r.status, 200, JSON.stringify(r.j)); return r.j.id; }, r1 = await rut(), r2 = await rut();
+  await p.nhan(await a.nap(p), [id]); for (let i = 0; i < 2; i++) m.q("INSERT INTO nr_km_vp(luc, pid, so, loai, viec) VALUES(?, ?, 'tk:x', 'bao', 'bao')").run(Date.now() - 1000, p.id);
+  assert.equal((await a.lam('kmnghi', { id: vuCho(m, p), dung: true, huy: [p.id], coTinh: true })).status, 200); assert.equal(p.khoa(), true);
+  const r = await a.lam('rut', { id: r1, duyet: true }); assert.equal(r.status, 409, JSON.stringify(r.j)); assert.match(r.j.error, /đang bị khóa/); assert.equal(m.q('SELECT COUNT(*) n FROM nr_rut_xl').get().n, 0);
+  const chip = () => JSON.parse(m.q('SELECT w FROM players WHERE id = ?').get(p.id).w).chip, cu = chip(); assert.equal((await a.lam('rut', { id: r2, duyet: false })).status, 200); assert.equal(chip(), cu + 10000);
+  assert.equal((await a.lam('kmgo', { pid: p.id })).j.mo, true); assert.equal((await a.lam('rut', { id: r1, duyet: true })).status, 200);
+});
+
+test('gỡ một dòng: còn đủ ba lần ở loại kia thì chưa mở khóa', async t => {
+  const m = await mo(t), a = await m.quan();
+  for (const [ten, vi, kia] of [['hai_loai_a', 'canh', 'bao'], ['hai_loai_b', 'bao', 'canh']]) {
+    const p = await m.nguoi(ten), them = l => Number(m.q("INSERT INTO nr_km_vp(luc, pid, so, loai, viec) VALUES(?, ?, 'tk:x', ?, ?)").run(Date.now(), p.id, l, l === 'bao' ? 'bao' : 'vuot').lastInsertRowid); let x, y; for (let i = 0; i < 3; i++) { x = them(vi); y = them(kia); }
+    m.q('UPDATE players SET locked = 1 WHERE id = ?').run(p.id); m.q('INSERT INTO nr_km_khoa VALUES(?, ?, ?)').run(p.id, Date.now(), vi);
+    assert.equal((await a.lam('kmgo', { id: x })).j.mo, false, ten); assert.equal(p.khoa(), true); assert.equal((await a.lam('kmgo', { id: y })).j.mo, true); assert.equal(p.khoa(), false);
+  }
+});
+
+test('quản trị khóa tay đè lên khóa của máy: gỡ cảnh cáo không mở', async t => {
+  const m = await mo(t), a = await m.quan(), p = await m.nguoi('khoa_de'); for (let i = 0; i < 3; i++) m.q("INSERT INTO nr_km_vp(luc, pid, so, loai, viec) VALUES(?, ?, 'tk:x', 'canh', 'vuot')").run(Date.now(), p.id);
+  m.q('UPDATE players SET locked = 1 WHERE id = ?').run(p.id); m.q("INSERT INTO nr_km_khoa VALUES(?, ?, 'canh')").run(p.id, Date.now());
+  assert.equal((await a.post('admin/player/lock', { id: p.id, locked: true, reason: 'việc khác' })).status, 200); assert.equal((await a.lam('kmgo', { pid: p.id })).j.mo, false); assert.equal(p.khoa(), true);
+});
+
+for (const [ten, env] of [['cờ tắt', {}], ['cờ bật', SDT]]) test(`xóa tài khoản khi vụ nghi đang chờ xem không trốn được lần bào cố tình (${ten})`, async t => {
+  const m = await mo(t, env), a = await m.quan(), id = await a.ct(), p = await m.nguoi('tron_1'); if (env === SDT) await p.xacMinh('0912345678'); assert.equal((await p.nhan(await a.nap(p), [id])).status, 200);
+  const v = vuCho(m, p); assert.equal((await p.xoa()).status, 200); assert.equal((await a.lam('kmnghi', { id: v, dung: true, huy: [p.id], coTinh: true })).status, 200);
+  const p2 = await m.nguoi('tron_2', p.may()); if (env === SDT) await p2.xacMinh('0912345678'); assert.match((await p2.km()).xm.nhac[0] ?? '', /Cảnh cáo lần 1 trên 3/);
+  assert.equal(m.q('SELECT COUNT(*) n FROM nr_km_vp WHERE pid = ?').get(p.id).n, 0); assert.equal(m.q("SELECT COUNT(*) n FROM sqlite_master WHERE name = 'nr_km_treo'").get().n && m.q('SELECT COUNT(*) n FROM nr_km_treo').get().n, 0, 'xử lý xong vụ thì không giữ gì nối số với tài khoản');
+});
