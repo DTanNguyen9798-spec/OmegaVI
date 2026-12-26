@@ -95,10 +95,10 @@ test('Casino Live: trả xong mới tính, phần thắng thua thật; xóa cư�
   assert.equal((await p.post('live/nap', { uid: p.id, ver: p.ver(), so: 10000 })).status, 200);
   let { b, ngat } = await banSe(t, p, m, 'longho');
   const dat = cua => p.post('live/dat', { uid: p.id, ma: khoa(), ban: 'longho', van: b.van, cua });
-  assert.equal((await dat({ d: 1000, t: 1000 })).status, 200);
+  assert.equal((await dat({ d: 1000 })).status, 200); // mot cua: thang, thua hay hoa deu co phan chenh, tinh hai lan la lo ngay
   const van = b.van, cuoc = v => m.app.q("SELECT dat, tra, hoan FROM lv_cuoc WHERE van = ? AND pid = ?").get(v, p.id);
   for (let i = 0; i < 300 && cuoc(van).tra === null; i++) await cho();
-  const x = cuoc(van), mong = Math.abs(x.tra - x.dat); assert.equal(m.h(p.id).da, mong);
+  const x = cuoc(van), mong = Math.min(x.dat, Math.abs(x.tra - x.dat)); assert.ok(mong > 0); assert.equal(m.h(p.id).da, mong, 'một ván Live chỉ tính một lần');
   for (let i = 0; i < 300 && !(b.pha === 'dat' && b.van !== van); i++) await cho();
   assert.equal((await dat({ d: 500 })).status, 200); assert.equal((await p.post('live/xoa', { uid: p.id, ban: 'longho', van: b.van })).status, 200);
   assert.equal((await dat({ d: 700 })).status, 200); const do_ = b.van; ngat(); const dir = m.dir; await m.dong();
@@ -145,4 +145,39 @@ test('quyền và kiểm dữ liệu: mặc định chỉ Chủ, Chủ giao đư
   // Tai khoan chua co lich su bi xoa han (ma so co the dung lai)
   const moi = await m.nguoi('chua_choi'); m.app.q('INSERT INTO nr_dk VALUES(?, 5, 0)').run(moi.id);
   const x = await moi.post('dev/delete', { pid: moi.id }); assert.equal(x.status, 200, JSON.stringify(x.j)); assert.equal(x.j.han, true); assert.deepEqual(m.h(moi.id), { can: 0, da: 0 });
+});
+
+test('Casino Live và casino ngoài: thắng, thua, hòa đều tính đúng một lần; kho còn trigger bản đầu (tính hai lần) thì mở lại là hết', async t => {
+  let m = await mo(t); const p = await m.nguoi('live_mot_lan'); let ma = 0;
+  const thu = () => {
+    m.app.q('INSERT OR REPLACE INTO nr_dk VALUES(?, 1000000, 0)').run(p.id);
+    const them = (chay, mong, ten) => { const truoc = m.h(p.id).da; chay(++ma); assert.equal(m.h(p.id).da - truoc, mong, ten); };
+    for (const [tra, mong] of [[0, 1000], [2000, 1000], [1000, 0], [500, 500], [9000, 1000]]) {
+      them(i => { m.app.q("INSERT INTO lv_cuoc(van, ban, pid, cua, dat) VALUES(?, 'longho', ?, '{}', 1000)").run(i, p.id); m.app.q('UPDATE lv_cuoc SET tra = ? WHERE van = ?').run(tra, i); }, mong, `live trả ${tra}`);
+      them(i => { m.app.q('INSERT INTO lv_ngoai(ma, pid, dat, luc) VALUES(?, ?, 1000, 1)').run('x:' + i, p.id); m.app.q('UPDATE lv_ngoai SET tra = ? WHERE ma = ?').run(tra, 'x:' + i); }, mong, `ngoài trả ${tra}`);
+    }
+    them(i => { m.app.q('INSERT INTO lv_ngoai(ma, pid, dat, luc) VALUES(?, ?, 1000, 1)').run('x:' + i, p.id); m.app.q('UPDATE lv_ngoai SET huy = 1 WHERE ma = ?').run('x:' + i); }, 0, 'hủy');
+  };
+  thu();
+  m.app.q('CREATE TRIGGER nr_dk_live AFTER UPDATE OF tra ON lv_cuoc BEGIN UPDATE nr_dk SET da = da + NEW.dat WHERE pid = NEW.pid; END').run();
+  const dir = m.dir; await m.dong(); m = await mo(t, { dir }); thu();
+});
+
+test('loại thưởng mới thêm vào mã: cấu hình đã lưu từ trước cũng có hệ số, trigger không bỏ sót', async t => {
+  let m = await mo(t); const p = await m.nguoi('loai_moi'); const k = structuredClone(DK.CAU); delete k.he.qua; k.he.ma = 9;
+  m.app.q('UPDATE nr_dk_cau SET json = ?').run(JSON.stringify(k)); const dir = m.dir; await m.dong(); m = await mo(t, { dir });
+  m.app.q("INSERT INTO nguon_nguoi VALUES(?, '2026-01-01', 'qua', 'chip', 100, 0)").run(p.id); assert.equal(m.h(p.id).can, 500);
+  m.app.q("INSERT INTO nguon_nguoi VALUES(?, '2026-01-01', 'ma', 'chip', 100, 0)").run(p.id); assert.equal(m.h(p.id).can, 1400, 'hệ số đã đặt giữ nguyên');
+});
+
+test('mọi nguồn chip đều đã xếp loại thưởng hay không thưởng: thêm nguồn mới phải quyết ở đây', () => {
+  const KHONG = ['dau', 'diemdanh', 'vongquay', 'capmay', 'lech', 'dev', 'xoa', 'dautu', 'epbai', 'cuahang', 'napgia', 'rutgia']; // diemdanh, vongquay chi ra diem: tinh luc doi diem
+  assert.deepEqual(Object.keys(require('../quantri.js').NGUON).sort(), [...KHONG, ...Object.keys(DK.LOAI), 'chuyen'].sort());
+});
+
+test('mức rút tối thiểu không được đặt cao hơn trần tuần, tháng: không thì không ai rút được', async t => {
+  const m = await mo(t), q = await m.quan(); assert.equal((await q.dkc({ rutTuan: 20000 })).status, 200);
+  const cau = x => q.lam('cau', { ...(({ cau: k }) => k)(m.k), ...x }); m.k = await q.xem();
+  const r = await cau({ rutMin: 30000 }); assert.equal(r.status, 400); assert.match(r.j.error, /trần rút mỗi tuần/);
+  assert.equal((await cau({ rutMin: 20000 })).status, 200);
 });
