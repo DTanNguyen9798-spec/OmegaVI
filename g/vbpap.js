@@ -55,7 +55,7 @@ Administradó por sera weganan, kambia òf stòp henter e sitio. Kondishonnan no
 ## 11. Responsabilidat
 E sitio ta wòrdu ofresé manera e ta, pa entretenimentu. Por tin fout, interupshon òf pèrdida di data di wega. Komo fishi i punto no tin balor di plaka, pèrdè nan no ta krea debe. Nada aki no ta kita derecho òf responsabilidat ku lei no ta permití kita.
 ## 12. Lei aplikabel i keho
-Ta apliká e lei di e lugá kaminda e operadó ta establesí òf ta biba, a ménos ku lei di bo lugá ta eksigí otro kos. Manda keho promé na e operadó manera den punto 1; e ta kontestá den 30 dia. Si no resolvé, bo por bai serka e outoridat òf korte kompetente.
+Ta apliká e lei di e lugá kaminda e operadó ta establesí òf ta biba, a ménos ku lei di bo lugá ta eksigí otro kos. Manda keho promé na e operadó manera den punto 1; e ta kontestá denter di e término ku lei ta fiha. Si no resolvé, bo por bai serka e outoridat òf korte kompetente.
 @dev
 ## Solamente vershon DEV
 Esaki ta un vershon di prueba ku ta habri solamente riba e kòmpiuter ku ta kor'é. Depósito, retiro, tienda i invershon ta solamente pa prueba, sin plaka real. E tin hèrment pa regla karta i resultado pa prueba, pues e resultadonan no ta representá vershon LIVE.`,
@@ -69,6 +69,7 @@ E kosnan aki ta keda riba bo aparato te ora bo kita e data di e sitio den browse
 - \`omegavi_lang\`, \`omegavi_muc\`, \`omegavi_dohoa\`: idioma, nivel di aposta i nivel di gráfiko skohé.
 - \`omegavi_sk\`: kua evento ya a wòrdu mustrá.
 - \`omegavi_live\`: mesanan favorito di Casino Live i esun último ku bo a sinta.
+- \`omegavi.van.*\`: kantidat di ronda di Tai Xiu, Sicbo, Bau Cua i Xoc Dia hungá riba e aparato aki.
 - \`ov_tailai\`: pa kua vershon e página a karga su mes atrobe, pa no sigui karga sin fin. Ta pèrdè ora sera e tab.
 ~- \`ov_camket\`: solamente ora e server ta warda e fishinan; komitmentu i resibu pa bo kontrolá ronda.
 ## 3. Cookie
@@ -89,11 +90,13 @@ E data ta sirbi pa kore e weganan, manehá kuenta, prevení rai contraseña i tr
 - E server ta usa IP pa stòp rai contraseña òf kódigo i avalancha di petishon, i pa konta kuenta nobo pa ret pa dia: si ta demasiado, ta pidi tambe un kódigo di potrèt. E kontadónan ta den memoria i ta pèrdè ora server start di nobo.
 - Ora hopi kuenta nobo bini di un mes ret den un dia, e server ta warda un alerta ku e adrès di ret ei.
 - E registro di atministrashon ta anotá loke administradó hasi, tin biaha ku nòmber di hungadó, i ora un kuenta (pa number) a resèt contraseña òf kita su mes. E software no ta permití kambia ni kita e registro aki.
+- E registro aki ta skibi tambe e adrès IP di kada login na e página di atministrashon ku nòmber di un atministradó, inkluso ku contraseña robes.
 - Ora e página tin fout, browser ta manda e mensahe, su posishon den kódigo, e wega, tipo di browser i sistema. No ta warda nòmber ni IP; server ta filtra email i seri di number tambe.
 - E software no ta registrá kada bishita. E proveedor di server òf proxy por registrá segun su mes maneho.
 ## 6. Kuantu tempu
 - Sesion: ta kaduká despues di 30 dia. Liñanan kaduká, ku IP, ta wòrdu kitá e siguiente biaha ku un hende login; logout ta kita mes ora.
 - Apostanan kaba di Casino Live: 30 dia.
+- Ora server ta warda e chipnan: detaye di kada ronda 30 dia; e buki di kada kambio di chip no ta wòrdu kitá outomátikamente.
 - Rapòrt di fout: 30 dia for di último biaha.
 - Kuenta, estadístika, regalo, señal straño, alerta i registro di atministrashon: e software ainda no ta kita nan ku tempu; nan ta keda mientras e operadó ta warda e base di data.
 - Kopia di siguridat: e operadó por sende kopia outomátiko òf kopia na man, tambe pa un di dos lugá. Kopianan outomátiko bieu ta wòrdu kitá poko poko; kopianan na man ta keda te ora e operadó kita nan.
@@ -101,6 +104,7 @@ E data ta sirbi pa kore e weganan, manehá kuenta, prevení rai contraseña i tr
 Bai na Funshonnan, despues Contraseña i kuenta, i tek bo contraseña. Si tin fishi òf aposta riba un mesa di Casino Live, trese nan bèk promé.
 - Kitá mes ora: nòmber, contraseña i kódigo, portemòni, progreso, rondanan resien i tur sesion ku IP.
 - Ta keda, mará na un number na lugá di nòmber: fecha di kreashon, último uso, estadístika, regalo, historia di korekshon i señal straño.
+- Tambe ta keda bou di e number ei: apuesta di Casino Live i, ora server ta warda e chipnan, detaye di kada ronda, tur dos te ora 30 dia kaba; i e buki di kada kambio di chip.
 - E nòmber bieu por keda den registro di atministrashon, alerta i kopianan anterior.
 - Data den browser no ta wòrdu kitá huntu; kita nan den ajuste di browser.
 ## 8. Ken ta mira e data
@@ -110,14 +114,16 @@ Bai na Funshonnan, despues Contraseña i kuenta, i tek bo contraseña. Si tin fi
 - Propaganda di partner, si tin, ta sali for di e server aki mes, ku ta warda solamente total pa dia di mustra i klik. Klik ta hiba bo na sitio di partner, bou di su maneho.
 - E operadó por tin ku entregá data ora un outoridat kompetente eksig'é segun lei.
 ## 9. Bo derechonan
-Bo por kambia contraseña i kita kuenta den lobby. Pa mira, koregí, haña kopia òf kita e resto, tuma kontakto manera den punto 1; kontesta den 30 dia. E registro di atministrashon no por wòrdu kambiá ni kitá. Lei di bo lugá por duna bo mas derecho, inkluso keha serka un outoridat di protekshon di data; e maneho aki no ta kita nan.
+Bo por kambia contraseña i kita kuenta den lobby. Pa mira, koregí, haña kopia òf kita e resto, tuma kontakto manera den punto 1; kontesta denter di e término ku lei ta fiha. E registro di atministrashon no por wòrdu kambiá ni kitá. Lei di bo lugá por duna bo mas derecho, inkluso keha serka un outoridat di protekshon di data; e maneho aki no ta kita nan.
 ## 10. Siguridat, menor di edat i kambio
 Ningun sistema no ta kompletamente sigur. Usa un contraseña apart pa e sitio aki. E sitio no ta pa hende bou di 18; si bo sa di un menor ku ta us'é, avisa manera den punto 1. Maneho nobo ta wòrdu publiká aki ku un fecha nobo.
 @dev
 ## Solamente vershon DEV
 E vershon di prueba aki ta warda tambe:
 - Cookie \`ov_choi_dev\` (login) i \`ov_may_dev\` (number na suerte pa rekonosé hopi kuenta riba un aparato), 30 dia kada un. Marka di aparato i ret ta wardá hash pa 30 dia.
+- E marka di ret di registrashon, hash, ta wòrdu wardá te ora kita e kuenta. Despues ta keda un hash di e nòmber bieu.
 - \`ov_camket\` den browser: komitmentu i resibu di rondanan ku server a saka.
+- \`ov_nhacgio\` den browser: kua rekordatorio di tempu di wega a wòrdu mustrá kaba.
 - Number di telefòn si bo pone; tiket di yudansa; relashon di rekomendashon; òrder di prueba di depósito, retiro, kompra i invershon; límite ku bo pone; buki di ronda.
 Kita kuenta ta kita number di telefòn i marka di aparato. Tiket i òrder di prueba ta keda.`,
   },

@@ -55,7 +55,7 @@ Administratoren können einzelne Spiele schließen, die Website ändern oder ein
 ## 11. Haftung
 Die Website wird wie besehen zur Unterhaltung bereitgestellt. Fehler, Ausfälle oder Verlust von Spieldaten sind möglich. Da Chips und Punkte keinen Geldwert haben, entsteht durch ihren Verlust keine Forderung. Rechte und Haftungen, die gesetzlich nicht ausgeschlossen werden dürfen, bleiben unberührt.
 ## 12. Anwendbares Recht und Beschwerden
-Es gilt das Recht am Sitz oder Wohnort des Betreibers, sofern das Recht deines Wohnorts nichts Zwingendes vorschreibt. Beschwerden gehen zuerst wie in Abschnitt 1 an den Betreiber; er antwortet innerhalb von 30 Tagen. Ohne Einigung kannst du die zuständige Stelle oder ein Gericht anrufen.
+Es gilt das Recht am Sitz oder Wohnort des Betreibers, sofern das Recht deines Wohnorts nichts Zwingendes vorschreibt. Beschwerden gehen zuerst wie in Abschnitt 1 an den Betreiber; er antwortet innerhalb der gesetzlichen Frist. Ohne Einigung kannst du die zuständige Stelle oder ein Gericht anrufen.
 @dev
 ## Nur DEV-Version
 Dies ist eine Testfassung, die nur auf dem ausführenden Rechner öffnet. Einzahlung, Auszahlung, Shop und Investment dienen nur dem Test, ohne echtes Geld. Sie enthält Werkzeuge zum Manipulieren von Karten und Vorgeben von Ergebnissen; die Ergebnisse entsprechen nicht der LIVE-Version.`,
@@ -69,6 +69,7 @@ Diese Einträge bleiben auf deinem Gerät, bis du die Browserdaten der Website l
 - \`omegavi_lang\`, \`omegavi_muc\`, \`omegavi_dohoa\`: gewählte Sprache, Einsatzstufe und Grafikstufe.
 - \`omegavi_sk\`: welche Aktionen dir schon gezeigt wurden.
 - \`omegavi_live\`: favorisierte und zuletzt besuchte Casino-Live-Tische.
+- \`omegavi.van.*\`: Anzahl der auf diesem Gerät gespielten Runden Tai Xiu, Sicbo, Bau Cua und Xoc Dia.
 - \`ov_tailai\`: für welche Version sich die Seite schon neu geladen hat, um Endlosschleifen zu vermeiden. Verfällt beim Schließen des Tabs.
 ~- \`ov_camket\`: nur wenn der Server die Chips verwahrt; Festlegungen und Belege zum Prüfen der Runden.
 ## 3. Cookies
@@ -89,11 +90,13 @@ Die Daten dienen dem Spielbetrieb, der Kontoführung, dem Schutz vor Passwortrat
 - Der Server nutzt die IP, um Passwort- und Coderaten und Anfragefluten zu stoppen und neue Konten je Netz und Tag zu zählen: Bei zu vielen wird zusätzlich ein Bildcode verlangt. Die Zähler liegen im Arbeitsspeicher und gehen beim Neustart verloren.
 - Kommen an einem Tag viele neue Konten aus einem Netz, speichert der Server eine Warnung mit dieser Netzadresse.
 - Das Verwaltungsprotokoll hält Handlungen der Administratoren fest, mitunter mit Spielernamen, und wann ein Konto (als Nummer) sein Passwort zurücksetzte oder sich löschte. Die Software lässt weder Ändern noch Löschen zu.
+- Dieses Protokoll enthält auch die IP-Adresse jeder Anmeldung an der Verwaltungsseite unter dem Namen eines Administrators, auch bei falschem Passwort.
 - Bei Seitenfehlern sendet der Browser Fehlermeldung, Codeposition, Spiel, Browsertyp und Betriebssystem. Name oder IP werden nicht gespeichert; E-Mails und Ziffernfolgen werden gefiltert.
 - Die Software protokolliert nicht jeden Seitenaufruf. Server- oder Proxy-Anbieter können dies nach eigenen Regeln tun.
 ## 6. Speicherdauer
 - Sitzungen: laufen nach 30 Tagen ab. Abgelaufene Einträge samt IP werden bei der nächsten Anmeldung irgendeines Nutzers gelöscht; Abmelden löscht sofort.
 - Abgeschlossene Casino-Live-Einsätze: 30 Tage.
+- Wenn der Server die Chips verwahrt: Einzelheiten jeder Runde 30 Tage; das Buch jeder Chipänderung wird nicht automatisch gelöscht.
 - Fehlerberichte: 30 Tage ab dem letzten Auftreten.
 - Konten, Statistiken, Geschenke, Auffälligkeiten, Warnungen und Verwaltungsprotokoll: Die Software löscht sie noch nicht zeitgesteuert; sie bleiben, solange der Betreiber die Datenbank behält.
 - Sicherungen: Der Betreiber kann automatische Sicherungen einschalten oder von Hand kopieren, auch an einen zweiten Ort. Alte automatische Kopien werden nach und nach entfernt; manuelle bleiben bis zur Löschung durch den Betreiber.
@@ -101,6 +104,7 @@ Die Daten dienen dem Spielbetrieb, der Kontoführung, dem Schutz vor Passwortrat
 Gehe zu Funktionen, dann Passwort und Konto, und gib dein Passwort ein. Chips oder Einsätze an einem Casino-Live-Tisch musst du vorher zurückholen.
 - Sofort gelöscht: Name, Passwort und Code, Guthaben, Fortschritt, letzte Runden und alle Sitzungen mit IP.
 - Bleibt unter einer Nummer statt des Namens: Erstellungsdatum, letzte Nutzung, Statistiken, Geschenke, Korrekturverlauf und Auffälligkeiten.
+- Unter dieser Nummer bleiben auch: Casino-Live-Einsätze und, wenn der Server die Chips verwahrt, Einzelheiten jeder Runde, beides bis zum Ablauf der 30 Tage; sowie das Buch jeder Chipänderung.
 - Der alte Name kann in Verwaltungsprotokoll, Warnungen und früheren Sicherungen verbleiben.
 - Browserdaten werden nicht mitgelöscht; lösche sie in den Browsereinstellungen.
 ## 8. Wer die Daten sieht
@@ -110,14 +114,16 @@ Gehe zu Funktionen, dann Passwort und Konto, und gib dein Passwort ein. Chips od
 - Etwaige Partnerwerbung kommt von diesem Server selbst; gespeichert werden nur Tagessummen von Anzeigen und Klicks. Ein Klick führt zur Partnerseite mit deren Regeln.
 - Der Betreiber muss Daten ggf. herausgeben, wenn eine zuständige Behörde dies gesetzlich verlangt.
 ## 9. Deine Rechte
-Passwort ändern und Konto löschen kannst du in der Lobby. Für Auskunft, Berichtigung, Kopie oder Löschung des Übrigen melde dich wie in Abschnitt 1; Antwort innerhalb von 30 Tagen. Das Verwaltungsprotokoll kann nicht geändert oder gelöscht werden. Das Recht deines Wohnorts kann weitere Rechte geben, auch Beschwerde bei einer Datenschutzbehörde; diese Erklärung nimmt sie nicht.
+Passwort ändern und Konto löschen kannst du in der Lobby. Für Auskunft, Berichtigung, Kopie oder Löschung des Übrigen melde dich wie in Abschnitt 1; Antwort innerhalb der gesetzlichen Frist. Das Verwaltungsprotokoll kann nicht geändert oder gelöscht werden. Das Recht deines Wohnorts kann weitere Rechte geben, auch Beschwerde bei einer Datenschutzbehörde; diese Erklärung nimmt sie nicht.
 ## 10. Sicherheit, Minderjährige und Änderungen
 Kein System ist vollkommen sicher. Nutze ein eigenes Passwort für diese Website. Sie ist nicht für unter 18-Jährige; weißt du von einer minderjährigen Nutzung, melde es wie in Abschnitt 1. Neue Fassungen erscheinen hier mit neuem Gültigkeitsdatum.
 @dev
 ## Nur DEV-Version
 Diese Testfassung speichert zusätzlich:
 - Cookies \`ov_choi_dev\` (Anmeldung) und \`ov_may_dev\` (Zufallszahl zum Erkennen mehrerer Konten auf einem Gerät), je 30 Tage. Geräte- und Netzmerkmale werden gehasht 30 Tage gespeichert.
+- Das Netzmerkmal der Registrierung bleibt gehasht bis zur Kontolöschung gespeichert. Danach bleibt ein Hash des alten Namens.
 - \`ov_camket\` im Browser: Festlegungen und Belege der vom Server gezogenen Runden.
+- \`ov_nhacgio\` im Browser: welche Spielzeit-Hinweise schon angezeigt wurden.
 - Telefonnummer, falls eingegeben; Supporttickets; Empfehlungsbeziehungen; Testaufträge für Einzahlung, Auszahlung, Kauf und Investment; eigene Limits; das Rundenbuch.
 Beim Löschen des Kontos werden Telefonnummer und Gerätemerkmal gelöscht. Tickets und Testaufträge bleiben.`,
   },

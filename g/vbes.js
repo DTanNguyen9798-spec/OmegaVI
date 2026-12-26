@@ -55,7 +55,7 @@ Los administradores pueden cerrar juegos, modificar o detener todo el sitio. Los
 ## 11. Responsabilidad
 El sitio se ofrece tal como está, para entretenimiento. Puede tener errores, interrupciones o pérdida de datos de juego. Como las fichas y los puntos no valen dinero, perderlos no genera ninguna deuda. Nada de esto elimina derechos o responsabilidades que la ley no permita eliminar.
 ## 12. Ley aplicable y reclamaciones
-Se aplica la ley del lugar donde el operador está establecido o reside, salvo que la ley de tu lugar exija otra cosa. Presenta primero tu reclamación al operador según el punto 1; responderá en 30 días. Si no se resuelve, puedes acudir a la autoridad o tribunal competente.
+Se aplica la ley del lugar donde el operador está establecido o reside, salvo que la ley de tu lugar exija otra cosa. Presenta primero tu reclamación al operador según el punto 1; responderá en el plazo que fije la ley. Si no se resuelve, puedes acudir a la autoridad o tribunal competente.
 @dev
 ## Solo la versión DEV
 Es una versión de prueba que solo se abre en el equipo que la ejecuta. Depósitos, retiros, tienda e inversión son solo de prueba, sin dinero real. Incluye herramientas para amañar cartas y fijar resultados en las pruebas, así que sus resultados no representan la versión LIVE.`,
@@ -69,6 +69,7 @@ Esto permanece en tu dispositivo hasta que borres los datos del sitio en el nave
 - \`omegavi_lang\`, \`omegavi_muc\`, \`omegavi_dohoa\`: idioma, nivel de apuesta y nivel gráfico elegidos.
 - \`omegavi_sk\`: qué eventos ya se te han mostrado.
 - \`omegavi_live\`: mesas de Casino Live favoritas y la última en la que te sentaste.
+- \`omegavi.van.*\`: número de rondas de Tai Xiu, Sicbo, Bau Cua y Xoc Dia jugadas en este dispositivo.
 - \`ov_tailai\`: para qué versión ya se recargó la página, para no recargar sin fin. Se pierde al cerrar la pestaña.
 ~- \`ov_camket\`: solo cuando el servidor guarda las fichas; compromisos y recibos para que verifiques las rondas.
 ## 3. Cookies
@@ -89,11 +90,13 @@ Los datos sirven para hacer funcionar los juegos, mantener las cuentas, evitar a
 - El servidor usa la IP para frenar intentos de adivinar contraseñas o códigos y las avalanchas de peticiones, y para contar cuentas nuevas por red y día: si son demasiadas, pide además un código en imagen. Los contadores están en memoria y se pierden al reiniciar.
 - Si desde una misma red se crean muchas cuentas en un día, el servidor guarda una alerta con esa dirección de red.
 - El registro de administración anota lo que hacen los administradores, a veces con nombres de jugadores, y cuándo una cuenta (por número) restableció su contraseña o se borró. El software no permite editarlo ni borrarlo.
+- Este registro también anota la dirección IP de cada acceso a la página de administración con el nombre de un administrador, incluso con contraseña incorrecta.
 - Si la página falla, el navegador envía el mensaje de error, su posición en el código, el juego, el navegador y el sistema. No se guardan nombre ni IP; el servidor además filtra correos y series de números.
 - El software no registra cada visita. El proveedor del servidor o proxy puede hacerlo según su propia política.
 ## 6. Cuánto se conserva
 - Sesiones: caducan a los 30 días. Las caducadas, con su IP, se borran la próxima vez que alguien inicie sesión; al cerrar sesión se borra al momento.
 - Apuestas terminadas de Casino Live: 30 días.
+- Cuando el servidor guarda las fichas: detalle de cada ronda, 30 días; el libro de cada cambio de fichas no se borra automáticamente.
 - Informes de error: 30 días desde la última vez.
 - Cuentas, estadísticas, regalos, señales anómalas, alertas y registro de administración: el software aún no los borra con el tiempo; se conservan mientras el operador conserve la base de datos.
 - Copias de seguridad: el operador puede activar copias automáticas o hacerlas a mano, incluso en un segundo lugar. Las automáticas antiguas se van eliminando; las manuales quedan hasta que el operador las borre.
@@ -101,6 +104,7 @@ Los datos sirven para hacer funcionar los juegos, mantener las cuentas, evitar a
 Ve a Funciones, luego Contraseña y cuenta, y escribe la contraseña. Si tienes fichas o apuestas en una mesa de Casino Live, devuélvelas antes a la cartera.
 - Se borra al instante: nombre, contraseña y código, cartera, progreso, rondas recientes y todas las sesiones con IP.
 - Se conserva, ligado a un número en lugar del nombre: fecha de creación, último uso, estadísticas, regalos, historial de ajustes y señales anómalas.
+- También se conservan con ese número: las apuestas de Casino Live y, cuando el servidor guarda las fichas, el detalle de cada ronda, ambos hasta cumplir 30 días; y el libro de cada cambio de fichas.
 - El nombre antiguo puede seguir en el registro de administración, alertas y copias anteriores.
 - Los datos del navegador no se borran con ello; bórralos en sus ajustes.
 ## 8. Quién ve los datos
@@ -110,14 +114,16 @@ Ve a Funciones, luego Contraseña y cuenta, y escribe la contraseña. Si tienes 
 - Los anuncios de socios, si los hay, se sirven desde este mismo servidor, que solo guarda totales diarios de vistas y clics. Al pulsar uno vas al sitio del socio, bajo su política.
 - El operador puede tener que entregar datos si una autoridad competente lo exige por ley.
 ## 9. Tus derechos
-Puedes cambiar la contraseña y borrar la cuenta en el vestíbulo. Para ver, corregir, obtener copia o borrar lo demás, contacta según el punto 1; el operador responde en 30 días. El registro de administración no se puede editar ni borrar. La ley de tu lugar puede darte más derechos, incluido reclamar ante la autoridad de protección de datos; esta política no los elimina.
+Puedes cambiar la contraseña y borrar la cuenta en el vestíbulo. Para ver, corregir, obtener copia o borrar lo demás, contacta según el punto 1; el operador responde en el plazo que fije la ley. El registro de administración no se puede editar ni borrar. La ley de tu lugar puede darte más derechos, incluido reclamar ante la autoridad de protección de datos; esta política no los elimina.
 ## 10. Seguridad, menores y cambios
 Ningún sistema es totalmente seguro. Usa una contraseña exclusiva para este sitio. El sitio no es para menores de 18 años; si sabes de alguno que lo usa, avisa según el punto 1. La política nueva se publica en esta página con su fecha de vigencia.
 @dev
 ## Solo la versión DEV
 Esta versión de prueba guarda además:
 - Las cookies \`ov_choi_dev\` (sesión) y \`ov_may_dev\` (número aleatorio para detectar varias cuentas en un equipo), 30 días cada una. Las huellas de dispositivo y red se guardan con hash durante 30 días.
+- La huella de red del registro, con hash, se guarda hasta borrar la cuenta. Después queda un hash del nombre antiguo.
 - \`ov_camket\` en el navegador: compromisos y recibos de las rondas sorteadas por el servidor.
+- \`ov_nhacgio\` en el navegador: qué avisos de tiempo de juego ya se mostraron.
 - El teléfono si lo introduces; tiques de soporte; vínculos de referidos; pedidos de prueba de depósito, retiro, compra e inversión; límites que fijes; el libro de rondas.
 Al borrar la cuenta se borran el teléfono y la huella del dispositivo. Los tiques y pedidos de prueba se conservan.`,
   },

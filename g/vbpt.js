@@ -55,7 +55,7 @@ Administradores podem fechar jogos, alterar ou encerrar o site. Novos termos sã
 ## 11. Responsabilidade
 O site é oferecido como está, para entretenimento. Pode ter erros, interrupções ou perda de dados de jogo. Como fichas e pontos não valem dinheiro, perdê-los não gera dívida. Nada aqui afasta direitos ou responsabilidades que a lei não permite afastar.
 ## 12. Lei aplicável e reclamações
-Aplica-se a lei do local onde o operador está estabelecido ou reside, salvo se a lei de onde você mora exigir outra coisa. Envie a reclamação primeiro ao operador, conforme o item 1; ele responde em 30 dias. Sem solução, você pode recorrer à autoridade ou ao tribunal competente.
+Aplica-se a lei do local onde o operador está estabelecido ou reside, salvo se a lei de onde você mora exigir outra coisa. Envie a reclamação primeiro ao operador, conforme o item 1; ele responde no prazo previsto em lei. Sem solução, você pode recorrer à autoridade ou ao tribunal competente.
 @dev
 ## Somente a versão DEV
 É uma versão de teste que abre só na máquina que a executa. Depósitos, saques, loja e investimento são apenas testes, sem dinheiro real. Há ferramentas para manipular cartas e preparar resultados em testes, por isso eles não representam a versão LIVE.`,
@@ -69,6 +69,7 @@ Estes itens ficam no seu aparelho até você apagar os dados do site no navegado
 - \`omegavi_lang\`, \`omegavi_muc\`, \`omegavi_dohoa\`: idioma, nível de aposta e nível gráfico escolhidos.
 - \`omegavi_sk\`: quais eventos já foram mostrados.
 - \`omegavi_live\`: mesas favoritas do Casino Live e a última em que você sentou.
+- \`omegavi.van.*\`: número de rodadas de Tai Xiu, Sicbo, Bau Cua e Xoc Dia jogadas neste aparelho.
 - \`ov_tailai\`: para qual versão a página já se recarregou, para não recarregar sem fim. Some ao fechar a aba.
 ~- \`ov_camket\`: só quando o servidor guarda as fichas; compromissos e recibos para você conferir rodadas.
 ## 3. Cookies
@@ -89,11 +90,13 @@ Os dados servem para rodar os jogos, manter contas, impedir adivinhação de sen
 - O servidor usa o IP para barrar adivinhação de senhas ou códigos e enxurradas de pedidos, e para contar contas novas por rede e dia: se forem muitas, pede também um código em imagem. Esses contadores ficam na memória e somem ao reiniciar.
 - Quando muitas contas vêm da mesma rede num dia, o servidor grava um alerta com esse endereço de rede.
 - O registro de administração anota o que os administradores fazem, às vezes com nomes de jogadores, e quando uma conta (por número) redefiniu a senha ou se excluiu. O software não permite editar nem apagar esse registro.
+- Esse registro também anota o endereço IP de cada login na página de administração com o nome de um administrador, inclusive com senha errada.
 - Quando a página dá erro, o navegador envia a mensagem, a posição no código, o jogo, o navegador e o sistema. Não se guarda nome nem IP; o servidor ainda filtra e-mails e sequências de números.
 - O software não registra cada visita. O provedor do servidor ou proxy pode registrar conforme a política dele.
 ## 6. Por quanto tempo
 - Sessões: vencem em 30 dias. As vencidas, com IP, são apagadas no próximo login de alguém; sair apaga na hora.
 - Apostas concluídas do Casino Live: 30 dias.
+- Quando o servidor guarda as fichas: detalhes de cada rodada, 30 dias; o livro de cada mudança de fichas não é apagado automaticamente.
 - Relatórios de erro: 30 dias desde a última ocorrência.
 - Contas, estatísticas, presentes, sinais anormais, alertas e registro de administração: o software ainda não os apaga com o tempo; ficam enquanto o operador mantiver o banco de dados.
 - Cópias de segurança: o operador pode ligar cópias automáticas ou copiar à mão, inclusive para um segundo local. As automáticas antigas são removidas aos poucos; as manuais ficam até o operador apagar.
@@ -101,6 +104,7 @@ Os dados servem para rodar os jogos, manter contas, impedir adivinhação de sen
 Vá em Recursos, depois Senha e conta, e digite a senha. Se ainda houver fichas ou apostas numa mesa do Casino Live, traga-as antes para a carteira.
 - Apagado na hora: nome, senha e código, carteira, progresso, rodadas recentes e todas as sessões com IP.
 - Mantido, ligado a um número em vez do nome: data de criação, último uso, estatísticas, presentes, histórico de ajustes e sinais anormais.
+- Também ficam sob esse número: as apostas do Casino Live e, quando o servidor guarda as fichas, os detalhes de cada rodada, ambos até completar 30 dias; e o livro de cada mudança de fichas.
 - O nome antigo pode continuar no registro de administração, em alertas e em cópias anteriores.
 - Os dados do navegador não são apagados junto; apague-os nas configurações dele.
 ## 8. Quem vê os dados
@@ -110,14 +114,16 @@ Vá em Recursos, depois Senha e conta, e digite a senha. Se ainda houver fichas 
 - Anúncios de parceiros, se houver, saem deste próprio servidor, que guarda só totais diários de exibições e cliques. Clicar leva ao site do parceiro, sob a política dele.
 - O operador pode ter de fornecer dados quando uma autoridade competente exigir por lei.
 ## 9. Seus direitos
-Você pode mudar a senha e excluir a conta no saguão. Para ver, corrigir, obter cópia ou apagar o restante, fale conforme o item 1; o operador responde em 30 dias. O registro de administração não pode ser editado nem apagado. A lei de onde você mora pode dar mais direitos, inclusive reclamar a uma autoridade de proteção de dados; esta política não os retira.
+Você pode mudar a senha e excluir a conta no saguão. Para ver, corrigir, obter cópia ou apagar o restante, fale conforme o item 1; o operador responde no prazo previsto em lei. O registro de administração não pode ser editado nem apagado. A lei de onde você mora pode dar mais direitos, inclusive reclamar a uma autoridade de proteção de dados; esta política não os retira.
 ## 10. Segurança, menores e alterações
 Nenhum sistema é totalmente seguro. Use uma senha só para este site. O site não é para menores de 18 anos; se souber de algum usando, avise conforme o item 1. A nova política é publicada nesta página com nova data de vigência.
 @dev
 ## Somente a versão DEV
 Esta versão de teste também guarda:
 - Os cookies \`ov_choi_dev\` (login) e \`ov_may_dev\` (número aleatório para notar várias contas num aparelho), 30 dias cada. Marcas do aparelho e da rede ficam em hash por 30 dias.
+- A marca de rede do cadastro, em hash, fica até a exclusão da conta. Depois disso, resta um hash do nome antigo.
 - \`ov_camket\` no navegador: compromissos e recibos das rodadas sorteadas pelo servidor.
+- \`ov_nhacgio\` no navegador: quais lembretes de tempo de jogo já foram mostrados.
 - O telefone, se informado; chamados de suporte; vínculos de indicação; pedidos de teste de depósito, saque, compra e investimento; limites que você definir; o livro de rodadas.
 Excluir a conta apaga o telefone e a marca do aparelho. Chamados e pedidos de teste são mantidos.`,
   },

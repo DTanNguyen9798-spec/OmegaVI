@@ -55,7 +55,7 @@ Beheerders kunnen spellen sluiten, de site wijzigen of stoppen. Nieuwe voorwaard
 ## 11. Aansprakelijkheid
 De site wordt aangeboden zoals hij is, ter vermaak. Er kunnen fouten, storingen of verlies van spelgegevens zijn. Omdat chips en punten geen geldwaarde hebben, ontstaat door verlies geen vordering. Niets hier sluit rechten of aansprakelijkheid uit die wettelijk niet uitgesloten mogen worden.
 ## 12. Toepasselijk recht en klachten
-Het recht van de vestigings- of woonplaats van de exploitant geldt, tenzij het recht van jouw woonplaats dwingend anders bepaalt. Dien klachten eerst in bij de exploitant zoals in punt 1; die antwoordt binnen 30 dagen. Komt er geen oplossing, dan kun je naar de bevoegde instantie of rechter.
+Het recht van de vestigings- of woonplaats van de exploitant geldt, tenzij het recht van jouw woonplaats dwingend anders bepaalt. Dien klachten eerst in bij de exploitant zoals in punt 1; die antwoordt binnen de wettelijke termijn. Komt er geen oplossing, dan kun je naar de bevoegde instantie of rechter.
 @dev
 ## Alleen de DEV-versie
 Dit is een testversie die alleen opent op de machine die hem draait. Storten, opnemen, winkel en investeren zijn alleen om te testen, zonder echt geld. Er zijn hulpmiddelen om kaarten te sturen en uitslagen klaar te zetten, dus de resultaten staan niet voor de LIVE-versie.`,
@@ -69,6 +69,7 @@ Deze gegevens blijven op je apparaat tot je de sitegegevens in de browser wist:
 - \`omegavi_lang\`, \`omegavi_muc\`, \`omegavi_dohoa\`: gekozen taal, inzetniveau en grafisch niveau.
 - \`omegavi_sk\`: welke acties je al zijn getoond.
 - \`omegavi_live\`: favoriete en laatst bezochte Casino Live-tafels.
+- \`omegavi.van.*\`: aantal op dit apparaat gespeelde rondes Tai Xiu, Sicbo, Bau Cua en Xoc Dia.
 - \`ov_tailai\`: voor welke versie de pagina zichzelf al herlaadde, om eindeloos herladen te voorkomen. Verdwijnt bij sluiten van het tabblad.
 ~- \`ov_camket\`: alleen als de server de chips bewaart; vastleggingen en bonnen om rondes te controleren.
 ## 3. Cookies
@@ -89,11 +90,13 @@ De gegevens dienen om de spellen te draaien, accounts te beheren, wachtwoordrade
 - De server gebruikt IP-adressen om raden van wachtwoorden of codes en stortvloeden van verzoeken te blokkeren, en om nieuwe accounts per netwerk per dag te tellen: bij te veel wordt ook een beeldcode gevraagd. De tellers staan in het geheugen en verdwijnen bij herstart.
 - Komen er op een dag veel nieuwe accounts uit één netwerk, dan slaat de server een waarschuwing met dat netwerkadres op.
 - Het beheerlogboek noteert wat beheerders doen, soms met spelersnamen, en wanneer een account (als nummer) zijn wachtwoord resette of zich verwijderde. De software laat wijzigen of wissen niet toe.
+- Dit logboek bevat ook het IP-adres van elke aanmelding op de beheerpagina onder de naam van een beheerder, ook met een fout wachtwoord.
 - Bij een paginafout stuurt de browser de melding, plaats in de code, het spel, browsertype en besturingssysteem. Geen naam of IP wordt bewaard; e-mails en cijferreeksen worden gefilterd.
 - De software registreert niet elk paginabezoek. De server- of proxyaanbieder kan dat volgens eigen beleid doen.
 ## 6. Bewaartermijn
 - Sessies: verlopen na 30 dagen. Verlopen regels met IP worden gewist bij de volgende login van wie dan ook; uitloggen wist direct.
 - Afgeronde Casino Live-inzetten: 30 dagen.
+- Als de server de chips bewaart: details van elke ronde 30 dagen; het boek van elke chipwijziging wordt niet automatisch gewist.
 - Foutrapporten: 30 dagen na de laatste keer.
 - Accounts, statistieken, cadeaus, afwijkingen, waarschuwingen en beheerlogboek: de software wist deze nog niet op termijn; ze blijven zolang de exploitant de database bewaart.
 - Back-ups: de exploitant kan automatische back-ups aanzetten of handmatig kopiëren, ook naar een tweede plek. Oude automatische kopieën verdwijnen geleidelijk; handmatige blijven tot de exploitant ze wist.
@@ -101,6 +104,7 @@ De gegevens dienen om de spellen te draaien, accounts te beheren, wachtwoordrade
 Ga naar Functies, dan Wachtwoord en account, en typ je wachtwoord. Staan er nog chips of inzetten op een Casino Live-tafel, haal die eerst terug.
 - Direct gewist: naam, wachtwoord en code, portemonnee, voortgang, recente rondes en alle sessies met IP.
 - Bewaard onder een nummer in plaats van de naam: aanmaakdatum, laatste gebruik, statistieken, cadeaus, correctiegeschiedenis en afwijkingen.
+- Onder dat nummer blijven ook: Casino Live-inzetten en, als de server de chips bewaart, details van elke ronde, beide tot de 30 dagen om zijn; en het boek van elke chipwijziging.
 - De oude naam kan in beheerlogboek, waarschuwingen en eerdere back-ups blijven staan.
 - Browsergegevens worden niet mee gewist; doe dat in de browserinstellingen.
 ## 8. Wie de gegevens ziet
@@ -110,14 +114,16 @@ Ga naar Functies, dan Wachtwoord en account, en typ je wachtwoord. Staan er nog 
 - Eventuele partneradvertenties komen van deze server zelf, die alleen dagtotalen van vertoningen en klikken bewaart. Klikken leidt naar de partnersite, onder diens beleid.
 - De exploitant kan gegevens moeten verstrekken als een bevoegde autoriteit dat wettelijk eist.
 ## 9. Je rechten
-Wachtwoord wijzigen en account verwijderen kan in de lobby. Voor inzage, correctie, kopie of wissen van de rest neem je contact op zoals in punt 1; antwoord binnen 30 dagen. Het beheerlogboek kan niet worden gewijzigd of gewist. Het recht van je woonplaats kan meer rechten geven, ook een klacht bij een privacytoezichthouder; dit beleid neemt die niet weg.
+Wachtwoord wijzigen en account verwijderen kan in de lobby. Voor inzage, correctie, kopie of wissen van de rest neem je contact op zoals in punt 1; antwoord binnen de wettelijke termijn. Het beheerlogboek kan niet worden gewijzigd of gewist. Het recht van je woonplaats kan meer rechten geven, ook een klacht bij een privacytoezichthouder; dit beleid neemt die niet weg.
 ## 10. Veiligheid, minderjarigen en wijzigingen
 Geen systeem is volledig veilig. Gebruik een eigen wachtwoord voor deze site. De site is niet voor mensen onder 18; weet je van een minderjarige gebruiker, meld het zoals in punt 1. Nieuw beleid verschijnt hier met een nieuwe ingangsdatum.
 @dev
 ## Alleen de DEV-versie
 Deze testversie bewaart ook:
 - Cookies \`ov_choi_dev\` (inloggen) en \`ov_may_dev\` (willekeurig getal om meerdere accounts op één apparaat te herkennen), elk 30 dagen. Apparaat- en netwerkkenmerken worden gehasht 30 dagen bewaard.
+- Het netwerkkenmerk van de registratie blijft gehasht bewaard tot het account is verwijderd. Daarna blijft een hash van de oude naam.
 - \`ov_camket\` in de browser: vastleggingen en bonnen van door de server getrokken rondes.
+- \`ov_nhacgio\` in de browser: welke speeltijdmeldingen al zijn getoond.
 - Telefoonnummer als je dat invult; supporttickets; verwijzingen; testorders voor storten, opnemen, kopen en investeren; eigen limieten; het rondeboek.
 Account verwijderen wist telefoonnummer en apparaatkenmerk. Tickets en testorders blijven.`,
   },

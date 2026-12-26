@@ -55,7 +55,7 @@ Administrators may close individual games, change or stop the whole site. New te
 ## 11. Liability
 The site is provided as is, for entertainment. It may have errors, interruptions or loss of game data. Because chips and points have no money value, losing them creates no sum owed. Nothing here removes rights or duties that the law does not allow to be removed.
 ## 12. Governing law and complaints
-The law of the place where the operator is established or resides applies, unless the law where you live requires otherwise. Send complaints to the operator first, as in section 1; the operator replies within 30 days. If it is not resolved, you may take it to a competent authority or court.
+The law of the place where the operator is established or resides applies, unless the law where you live requires otherwise. Send complaints to the operator first, as in section 1; the operator replies within the time the law requires. If it is not resolved, you may take it to a competent authority or court.
 @dev
 ## DEV version only
 This is a test build that opens only on the machine running it. Deposits, withdrawals, the shop and investment sections are for testing only, with no real money. This build has tools to rig cards and arrange results for testing, so results here do not represent the LIVE version.`,
@@ -69,6 +69,7 @@ These items stay on your device until you clear this site's browser data:
 - \`omegavi_lang\`, \`omegavi_muc\`, \`omegavi_dohoa\`: chosen language, stake level and graphics level.
 - \`omegavi_sk\`: which events have been shown to you.
 - \`omegavi_live\`: Casino Live tables you marked as favourite and last sat at.
+- \`omegavi.van.*\`: number of rounds of Tai Xiu, Sicbo, Bau Cua and Xoc Dia played on this device.
 - \`ov_tailai\`: which version the page has already reloaded itself for, to avoid reloading forever. Lost when the tab is closed.
 ~- \`ov_camket\`: only when the server holds the chips, commitments and receipts so you can check rounds.
 ## 3. Cookies
@@ -89,11 +90,13 @@ The data is used to run the games, keep accounts, prevent password guessing and 
 - The server uses IP addresses to block password guessing, recovery-code guessing and floods of requests, and to count new accounts from one network per day: if too many, a picture code is also asked. These counters are held in memory and lost when the server restarts.
 - When many new accounts come from one network in a day, the server saves an alert containing that network address.
 - The administration log records what administrators do, possibly with the names of players concerned, and when an account (by number) had its password reset or deleted itself. The software does not allow this log to be edited or deleted.
+- This log also records the IP address of each login to the administration page under an administrator's name, including wrong passwords.
 - When the page has an error, the browser sends the error message, its position in the code, the game name, browser type and operating system. No name or IP is stored in error reports; the server also filters out emails and number strings.
 - The OmegaVI software does not record each page visit. The server or proxy provider may record visits under its own policy.
 ## 6. How long it is kept
 - Login sessions: expire after 30 days. Expired entries, with IP, are removed the next time anyone logs in; logging out removes yours at once.
 - Finished Casino Live bets: 30 days.
+- When the server holds the chips: details of each round 30 days; the ledger of each change in chips is not deleted automatically.
 - Error reports: 30 days from the last occurrence.
 - Accounts, statistics, claimed gifts, unusual signs, alerts and the administration log: the software does not yet delete these over time, so they are kept as long as the operator keeps the database.
 - Backups: the operator may turn on automatic backups or copy by hand, including to a second location. Old automatic copies are gradually removed; manual copies stay until the operator deletes them.
@@ -101,6 +104,7 @@ The data is used to run the games, keep accounts, prevent password guessing and 
 Go to Features, then Password and account, and type your password to delete. If you still have chips or bets at a Casino Live table, bring them back to your wallet first.
 - Deleted at once: the account's name, password and recovery code, wallet, progress, recent rounds and all login sessions with IP.
 - Kept, linked to a number instead of the name: creation date, last use, statistics, claimed gifts, balance adjustment history and unusual signs.
+- Also kept under that number: Casino Live bets and, when the server holds the chips, details of each round, both until their 30 days end; and the ledger of each change in chips.
 - The old name may remain in the administration log, alerts and earlier backups.
 - Data in your browser is not deleted with it. Delete it in your browser settings.
 ## 8. Who sees the data
@@ -110,14 +114,16 @@ Go to Features, then Password and account, and type your password to delete. If 
 - Partner advertisements, if any, are served from this server itself. The server keeps only daily totals of views and clicks. Clicking one takes you to the partner's site, under its policy.
 - The operator may have to provide data when a competent authority requires it by law.
 ## 9. Your rights
-You can change your password and delete your account in the lobby. To see, correct, get a copy of or delete the rest, make contact as in section 1; the operator replies within 30 days. The administration log cannot be edited or deleted. The law where you live may give you further rights, including complaining to a data protection authority; this policy does not remove them.
+You can change your password and delete your account in the lobby. To see, correct, get a copy of or delete the rest, make contact as in section 1; the operator replies within the time the law requires. The administration log cannot be edited or deleted. The law where you live may give you further rights, including complaining to a data protection authority; this policy does not remove them.
 ## 10. Security, minors and changes
 No system is completely secure. Use a password only for this site. The site is not for people under 18; if you know someone under 18 is using it, report it as in section 1. A new policy is posted on this page with a new effective date.
 @dev
 ## DEV version only
 This test build also stores:
 - Cookies \`ov_choi_dev\` (login) and \`ov_may_dev\` (a random number to spot many accounts on one device), 30 days each. Device and network fingerprints are stored hashed and kept 30 days.
+- The network fingerprint from registration, hashed, is kept until the account is deleted. After that, a hash of the old name remains.
 - \`ov_camket\` in the browser: commitments and receipts for rounds drawn by the server.
+- \`ov_nhacgio\` in the browser: which play-time reminders were already shown.
 - Phone number if you enter one; support tickets; referral links; test orders for deposits, withdrawals, purchases and investment; limits you set; the ledger of rounds.
 Deleting the account deletes the phone number and device fingerprint. Support tickets and test orders are kept.`,
   },

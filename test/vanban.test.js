@@ -1,6 +1,6 @@
 // Ban may dich cua Dieu khoan, Rieng tu (vanban.js, g/vb*.js) va viec sua noi dung o trang quan tri DEV (vanban-qt.js)
 const test = require('node:test'), assert = require('node:assert'), fs = require('node:fs'), os = require('node:os'), path = require('node:path'), vm = require('node:vm');
-const { create, setAdmin } = require('../server.js'), { taoDev } = require('../dev.js'), { dangChu, thanhHtml } = require('../vanban-qt.js'), { TRANG, G } = require('../tep-live.js');
+const { create, setAdmin } = require('../server.js'), { taoDev } = require('../dev.js'), { dangChu, thanhHtml } = require('../vanban-qt.js'), { TRANG, G } = require('../tep-live.js'), { dongGoi } = require('../dong-goi.js');
 const doc = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8'), PASS = 'mat-khau-thu-1';
 const hom = (cong = 0) => new Date(Date.now() + cong * 864e5).toLocaleDateString('sv');
 const MA = 'en zhcn zhtw hi es fr ar bn pt ru id ja de ko th nl pap'.split(' ');
@@ -70,9 +70,43 @@ test('lưu, ngày hiệu lực, quay lại mặc định, ghi nhật ký, thoát
 
   const ver = (await chu.get('admin/vanban')).j.van[0].ver;
   assert.equal((await chu.post('admin/vanban/macdinh', { muc: 'dieukhoan', ver, hieuluc: hom(), reason: 'quay lại' })).status, 200);
-  assert.equal(await xem(), goc);
+  const ngay = hom().split('-').reverse().join('/'); assert.equal(await xem(), goc.replace(/<time datetime="[^"]*">[^<]*<\/time>/, `<time datetime="${hom()}">${ngay}</time>`)); // ngay hieu luc la ngay doi ve
   assert.equal((await chu.get('admin/vanban')).j.van[0].lichSu.length, 3);
   assert.equal(m.app.q("SELECT COUNT(*) n FROM audit WHERE action IN ('Sửa văn bản', 'Đưa văn bản về mặc định')").get().n, 3);
+});
+test('bản hẹn ngày cũ không tự hiện lên đè bản lưu sau; hẹn tiếp thì vẫn lần lượt có hiệu lực', async t => {
+  const m = await mo(t), chu = await m.quan(), k = m.khach(); let ver = 0;
+  const luu = async (chu_, cong) => { const r = await gui(chu, { ver, hieuluc: hom(cong), noidung: CHU.replace('Mục mới', chu_) }); assert.equal(r.status, 200, r.chu); return ver = r.j.id; };
+  const qua = n => m.app.q('UPDATE vanban SET hieuluc = date(hieuluc, ?)').run(`-${n} days`), xem = async () => /<h2>1\. ([^&]*) &lt;/.exec((await k.raw('dieukhoan.html')).chu)[1];
+  await luu('Bản hẹn sai', 3); await luu('Bản sửa', 0); assert.equal(await xem(), 'Bản sửa');
+  qua(3); assert.equal(await xem(), 'Bản sửa');
+  await luu('Hẹn một', 2); await luu('Hẹn hai', 4); assert.equal(await xem(), 'Bản sửa');
+  qua(2); assert.equal(await xem(), 'Hẹn một'); qua(2); assert.equal(await xem(), 'Hẹn hai');
+});
+test('gói LIVE bỏ hẳn phần riêng bản DEV của Điều khoản, Riêng tư ở mọi ngôn ngữ, các dòng khác giữ nguyên', t => {
+  const goc = fs.mkdtempSync(path.join(os.tmpdir(), 'vbg-')), ra = path.join(goc, 'goi'); t.after(() => fs.rmSync(goc, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 })); dongGoi(ra);
+  const lay = f => fs.readFileSync(path.join(ra, f), 'utf8'), boDev = c => c.trim().split('\n@dev\n')[0].split('\n').filter(l => l[0] !== '^').join('\n');
+  const nap = s => { let d; vm.runInNewContext(s, { napVanBan: x => { d = x; } }); return d; };
+  for (const f of ['dieukhoan', 'riengtu']) { const s = lay(f + '.html'); assert.doesNotMatch(s, /DEV|ép bài|class="dev"/, f); assert.equal(dangChu(s), boDev(dangChu(doc(f + '.html')))); assert.match(s, /<\/article>\n<\/main><script src="vanban\.js">/); }
+  for (const m of MA) {
+    const s = lay(`g/vb${m}.js`), a = nap(s), b = nap(doc(`g/vb${m}.js`)); assert.doesNotMatch(s, /DEV|@dev/, m);
+    for (const f of ['dieukhoan', 'riengtu']) { assert.equal(a.noi[f], boDev(b.noi[f]), m); b.noi[f] = a.noi[f]; } assert.equal(JSON.stringify(a), JSON.stringify(b), m);
+  }
+  assert.ok(!fs.existsSync(path.join(ra, 'vanban-qt.js')) && !fs.existsSync(path.join(ra, 'qt-vanban.js')));
+});
+test('trang sửa: lưu một form không làm mất chữ đang gõ ở form khác, và vẫn gửi số phiên bản lúc bắt đầu gõ', async () => {
+  const o = (name, v) => ({ name, value: v, defaultValue: v }), gui = []; let lan = 0, form = [];
+  const taoForm = (van, ds) => { const e = Object.assign(ds, Object.fromEntries(ds.map(x => [x.name, x]))); return { dataset: van ? { van } : {}, elements: e, querySelector: () => ({}) }; };
+  const trang = { set innerHTML(_) { form = [taoForm(null, [o('ten', ''), o('reason', '')]), ...['dieukhoan', 'riengtu'].map(m => taoForm(m, [o('noidung', 'gốc ' + lan), o('hieuluc', '2030-01-01'), o('reason', '')]))]; } };
+  const ctx = vm.createContext({ esc: String, fmt: String, goc: String, gio: String, bang: () => '', bao() {}, loiTrang(e) { throw e; }, confirm: () => true, $: id => id === 'trang' ? trang : form[0],
+    document: { querySelectorAll: s => s === '[data-nap]' ? [] : s.startsWith('#donvi') ? form : form.slice(1) },
+    api: async (p, b) => { if (b) return gui.push(b); lan++; return { homNay: '2030-01-01', dai: [50, 30000], verDonVi: lan, truong: { ten: '' }, truongTen: { ten: { ten: 'Tên', max: 9 } }, van: ['dieukhoan', 'riengtu'].map(muc => ({ muc, ten: muc, ver: lan * 10, dang: null, macDinh: '', lichSu: [] })) }; } });
+  const cho = () => new Promise(r => setImmediate(r)); vm.runInContext(doc('qt-vanban.js'), ctx); await cho();
+  const nop = f => f.onsubmit({ preventDefault() {}, target: f });
+  form[1].elements.noidung.value = 'đang gõ dở'; form[0].elements.ten.value = 'Tên mới'; nop(form[0]); await cho();
+  assert.equal(gui[0].truong.ten, 'Tên mới'); assert.equal(form[1].elements.noidung.value, 'đang gõ dở'); assert.equal(form[2].elements.noidung.value, 'gốc 2'); assert.equal(form[0].elements.ten.value, '');
+  nop(form[1]); await cho(); assert.equal(gui[1].ver, 10); assert.equal(gui[1].noidung, 'đang gõ dở');
+  assert.equal(form[1].elements.noidung.value, 'gốc 3'); nop(form[2]); await cho(); assert.equal(gui[2].ver, 30);
 });
 test('từ chối dữ liệu sai; thông tin đơn vị được thoát HTML và giới hạn độ dài', async t => {
   const m = await mo(t), chu = await m.quan(), k = m.khach();

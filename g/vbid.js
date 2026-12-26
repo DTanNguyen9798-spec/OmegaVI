@@ -55,7 +55,7 @@ Admin dapat menutup permainan tertentu, mengubah atau menghentikan seluruh situs
 ## 11. Tanggung jawab
 Situs disediakan apa adanya untuk hiburan. Bisa terjadi kesalahan, gangguan, atau hilangnya data permainan. Karena chip dan poin tidak bernilai uang, kehilangannya tidak menimbulkan utang. Tidak ada bagian yang menghapus hak atau tanggung jawab yang menurut hukum tidak boleh dihapus.
 ## 12. Hukum yang berlaku dan pengaduan
-Berlaku hukum tempat pengelola berkedudukan atau tinggal, kecuali hukum tempat Anda mewajibkan lain. Sampaikan pengaduan lebih dulu kepada pengelola sesuai butir 1; pengelola menjawab dalam 30 hari. Jika tidak selesai, Anda dapat membawanya ke lembaga atau pengadilan yang berwenang.
+Berlaku hukum tempat pengelola berkedudukan atau tinggal, kecuali hukum tempat Anda mewajibkan lain. Sampaikan pengaduan lebih dulu kepada pengelola sesuai butir 1; pengelola menjawab dalam jangka waktu yang ditetapkan hukum. Jika tidak selesai, Anda dapat membawanya ke lembaga atau pengadilan yang berwenang.
 @dev
 ## Khusus versi DEV
 Ini versi uji yang hanya terbuka di komputer yang menjalankannya. Setoran, penarikan, toko, dan investasi hanya untuk uji, tanpa uang asli. Versi ini punya alat untuk mengatur kartu dan menyiapkan hasil, sehingga hasilnya tidak mewakili versi LIVE.`,
@@ -69,6 +69,7 @@ Data berikut ada di perangkat Anda sampai Anda menghapus data situs di browser:
 - \`omegavi_lang\`, \`omegavi_muc\`, \`omegavi_dohoa\`: bahasa, tingkat taruhan, dan tingkat grafis pilihan.
 - \`omegavi_sk\`: acara mana yang sudah ditampilkan.
 - \`omegavi_live\`: meja Casino Live favorit dan yang terakhir diduduki.
+- \`omegavi.van.*\`: jumlah ronde Tai Xiu, Sicbo, Bau Cua, dan Xoc Dia yang dimainkan di perangkat ini.
 - \`ov_tailai\`: versi yang sudah dimuat ulang otomatis, agar tidak memuat ulang terus. Hilang saat tab ditutup.
 ~- \`ov_camket\`: hanya bila server memegang chip; komitmen dan tanda terima untuk memeriksa ronde.
 ## 3. Cookie
@@ -89,11 +90,13 @@ Data dipakai untuk menjalankan permainan, mengelola akun, mencegah penebakan kat
 - Server memakai IP untuk menahan penebakan kata sandi atau kode dan banjir permintaan, serta menghitung akun baru per jaringan per hari: jika terlalu banyak, diminta juga kode gambar. Hitungan ada di memori dan hilang saat server dimulai ulang.
 - Bila banyak akun baru dari satu jaringan dalam sehari, server menyimpan peringatan berisi alamat jaringan itu.
 - Log admin mencatat tindakan admin, kadang dengan nama pemain, dan kapan sebuah akun (dengan nomor) mengatur ulang kata sandi atau menghapus diri. Perangkat lunak tidak mengizinkan log ini diubah atau dihapus.
+- Log ini juga mencatat alamat IP setiap login ke halaman admin dengan nama seorang admin, termasuk yang salah kata sandi.
 - Saat halaman galat, browser mengirim pesan galat, posisinya di kode, nama permainan, jenis browser, dan sistem operasi. Nama atau IP tidak disimpan; server juga menyaring email dan deretan angka.
 - Perangkat lunak tidak mencatat setiap kunjungan. Penyedia server atau proxy bisa mencatat menurut kebijakannya.
 ## 6. Berapa lama disimpan
 - Sesi: kedaluwarsa setelah 30 hari. Baris kedaluwarsa beserta IP dihapus saat ada yang masuk berikutnya; keluar langsung menghapusnya.
 - Taruhan Casino Live yang selesai: 30 hari.
+- Saat server menyimpan chip: rincian tiap ronde 30 hari; buku setiap perubahan chip tidak dihapus otomatis.
 - Laporan galat: 30 hari sejak terakhir muncul.
 - Akun, statistik, hadiah, tanda janggal, peringatan, dan log admin: belum dihapus otomatis menurut waktu; disimpan selama pengelola menyimpan basis data.
 - Cadangan: pengelola dapat menyalakan cadangan otomatis atau menyalin manual, termasuk ke tempat kedua. Salinan otomatis lama dibuang bertahap; salinan manual disimpan sampai dihapus pengelola.
@@ -101,6 +104,7 @@ Data dipakai untuk menjalankan permainan, mengelola akun, mencegah penebakan kat
 Buka Fitur, lalu Kata sandi dan akun, ketik kata sandi. Jika masih ada chip atau taruhan di meja Casino Live, bawa dulu ke dompet.
 - Langsung dihapus: nama, kata sandi dan kode, dompet, kemajuan, ronde terbaru, dan semua sesi beserta IP.
 - Masih disimpan, terikat nomor pengganti nama: tanggal dibuat, pemakaian terakhir, statistik, hadiah, riwayat penyesuaian, dan tanda janggal.
+- Juga disimpan dengan nomor itu: taruhan Casino Live dan, saat server menyimpan chip, rincian tiap ronde, keduanya sampai genap 30 hari; serta buku setiap perubahan chip.
 - Nama lama mungkin masih ada di log admin, peringatan, dan cadangan sebelumnya.
 - Data di browser tidak ikut terhapus; hapus di pengaturan browser.
 ## 8. Siapa yang melihat data
@@ -110,14 +114,16 @@ Buka Fitur, lalu Kata sandi dan akun, ketik kata sandi. Jika masih ada chip atau
 - Iklan mitra, bila ada, disajikan dari server ini sendiri, yang hanya menyimpan total harian tayangan dan klik. Mengklik membawa ke situs mitra dengan kebijakannya.
 - Pengelola mungkin harus menyerahkan data bila diminta lembaga berwenang menurut hukum.
 ## 9. Hak Anda
-Anda dapat mengganti kata sandi dan menghapus akun di lobi. Untuk melihat, memperbaiki, meminta salinan, atau menghapus sisanya, hubungi sesuai butir 1; pengelola menjawab dalam 30 hari. Log admin tidak dapat diubah atau dihapus. Hukum di tempat Anda bisa memberi hak tambahan, termasuk mengadu ke lembaga pelindung data; kebijakan ini tidak menghapusnya.
+Anda dapat mengganti kata sandi dan menghapus akun di lobi. Untuk melihat, memperbaiki, meminta salinan, atau menghapus sisanya, hubungi sesuai butir 1; pengelola menjawab dalam jangka waktu yang ditetapkan hukum. Log admin tidak dapat diubah atau dihapus. Hukum di tempat Anda bisa memberi hak tambahan, termasuk mengadu ke lembaga pelindung data; kebijakan ini tidak menghapusnya.
 ## 10. Keamanan, anak di bawah umur, dan perubahan
 Tidak ada sistem yang sepenuhnya aman. Pakai kata sandi khusus untuk situs ini. Situs bukan untuk yang di bawah 18 tahun; bila tahu ada anak yang memakai, laporkan sesuai butir 1. Kebijakan baru dimuat di halaman ini dengan tanggal berlaku baru.
 @dev
 ## Khusus versi DEV
 Versi uji ini juga menyimpan:
 - Cookie \`ov_choi_dev\` (masuk) dan \`ov_may_dev\` (angka acak untuk mengenali banyak akun di satu perangkat), masing-masing 30 hari. Tanda perangkat dan jaringan disimpan sebagai hash selama 30 hari.
+- Tanda jaringan saat pendaftaran, berupa hash, disimpan sampai akun dihapus. Setelah itu tersisa hash nama lama.
 - \`ov_camket\` di browser: komitmen dan tanda terima ronde yang diundi server.
+- \`ov_nhacgio\` di browser: pengingat waktu bermain yang sudah ditampilkan.
 - Nomor telepon bila diisi; tiket bantuan; hubungan rujukan; pesanan uji setoran, penarikan, pembelian, dan investasi; batas yang Anda pasang; buku ronde.
 Menghapus akun menghapus nomor telepon dan tanda perangkat. Tiket dan pesanan uji tetap disimpan.`,
   },

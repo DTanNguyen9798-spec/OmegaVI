@@ -1,5 +1,6 @@
 // Sua noi dung Dieu khoan va Rieng tu o trang quan tri. Chi ban DEV (dev.js THEM): LIVE khong co duong nao va phuc vu nguyen dieukhoan.html, riengtu.html.
-// Bang vanban chi them: moi lan luu la mot phien ban (noidung NULL = ve ban mac dinh). Ban dang hien: hieuluc <= hom nay, lay hieuluc moi nhat roi lan luu sau cung.
+// Bang vanban chi them: moi lan luu la mot phien ban (noidung NULL = ve ban mac dinh). Ban dang hien: lan luu sau cung trong cac ban co hieuluc <= hom nay.
+// Nen luu ban moi la thay luon ban dang cho co ngay bang hoac sau no: ban cho cu khong tu hien len de ban sua sau.
 // Noi dung la chu thuong: "## " muc, "- " gach dau dong, con lai moi dong mot doan, `ma` thanh <code>. Luon thoat HTML khi dung trang.
 const fs = require('node:fs'), path = require('node:path');
 const TEP = { '/qt-vanban.html': 'qt-vanban.html', '/qt-vanban.js': 'qt-vanban.js' };
@@ -36,7 +37,7 @@ function thanhHtml(chu) {
 function gan({ store, Err, admin, reason }) {
   const { db, q } = store, bad = (m, ma = 400) => { throw new Err(ma, m); };
   db.exec('CREATE TABLE IF NOT EXISTS vanban(id INTEGER PRIMARY KEY AUTOINCREMENT, muc TEXT NOT NULL, luc INTEGER NOT NULL, admin TEXT NOT NULL, hieuluc TEXT NOT NULL, noidung TEXT, lydo TEXT NOT NULL)');
-  const dang = muc => q('SELECT * FROM vanban WHERE muc = ? AND hieuluc <= ? ORDER BY hieuluc DESC, id DESC LIMIT 1').get(muc, homNay());
+  const dang = muc => q('SELECT * FROM vanban WHERE muc = ? AND hieuluc <= ? ORDER BY id DESC LIMIT 1').get(muc, homNay());
   const verCua = muc => q('SELECT MAX(id) v FROM vanban WHERE muc = ?').get(muc).v ?? 0;
   const truong = () => { let x = {}; try { x = JSON.parse(dang('donvi')?.noidung ?? '{}') ?? {}; } catch {} return Object.fromEntries(Object.keys(TRUONG).map(k => [k, typeof x[k] === 'string' ? x[k] : ''])); };
   const tep = muc => fs.readFileSync(path.join(__dirname, muc + '.html'), 'utf8');
@@ -85,9 +86,9 @@ function gan({ store, Err, admin, reason }) {
   function trang(muc, d) {
     const x = truong(), dong = Object.entries(TRUONG).filter(([k]) => x[k]).map(([k, [ten, khoa]]) => `<div><b data-k="${khoa}">${ten}</b>: <span dir="auto">${esc(x[k])}</span></div>`);
     if (dong.length) d = d.replace('<!--donvi-->', () => `<div class="donvi">${dong.join('')}</div>`);
-    const v = dang(muc); if (!v || v.noidung === null) return d;
-    return d.replace(/<time datetime="[^"]*">[^<]*<\/time>/, () => `<time datetime="${esc(v.hieuluc)}">${esc(ngayVn(v.hieuluc))}</time>`)
-      .replace(/<article id="vb">[^]*<\/article>/, () => `<article id="vb" data-tuy>\n${thanhHtml(v.noidung)}</article>`);
+    const v = dang(muc); if (!v) return d;
+    d = d.replace(/<time datetime="[^"]*">[^<]*<\/time>/, () => `<time datetime="${esc(v.hieuluc)}">${esc(ngayVn(v.hieuluc))}</time>`); // ve mac dinh cung la doi van ban: van theo ngay da dat
+    return v.noidung === null ? d : d.replace(/<article id="vb">[^]*<\/article>/, () => `<article id="vb" data-tuy>\n${thanhHtml(v.noidung)}</article>`);
   }
   return {
     routes,

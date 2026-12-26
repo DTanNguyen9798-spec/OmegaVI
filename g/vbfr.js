@@ -55,7 +55,7 @@ Les administrateurs peuvent fermer des jeux, modifier ou arrêter le site. Les n
 ## 11. Responsabilité
 Le site est fourni en l’état, pour le divertissement. Il peut connaître des erreurs, des interruptions ou des pertes de données de jeu. Jetons et points n’ayant aucune valeur monétaire, leur perte ne crée aucune dette. Rien ici n’écarte les droits ou responsabilités que la loi interdit d’écarter.
 ## 12. Droit applicable et réclamations
-Le droit du lieu d’établissement ou de résidence de l’exploitant s’applique, sauf si la loi de votre lieu en dispose impérativement autrement. Adressez d’abord votre réclamation à l’exploitant selon le point 1 ; il répond sous 30 jours. À défaut de solution, vous pouvez saisir l’autorité ou le tribunal compétent.
+Le droit du lieu d’établissement ou de résidence de l’exploitant s’applique, sauf si la loi de votre lieu en dispose impérativement autrement. Adressez d’abord votre réclamation à l’exploitant selon le point 1 ; il répond dans le délai fixé par la loi. À défaut de solution, vous pouvez saisir l’autorité ou le tribunal compétent.
 @dev
 ## Version DEV uniquement
 C’est une version d’essai, ouverte seulement sur la machine qui l’exécute. Dépôts, retraits, boutique et investissement ne sont que des essais, sans argent réel. Elle comporte des outils pour truquer les cartes et préparer les résultats : ils ne représentent pas la version LIVE.`,
@@ -69,6 +69,7 @@ Ces éléments restent sur votre appareil jusqu’à l’effacement des données
 - \`omegavi_lang\`, \`omegavi_muc\`, \`omegavi_dohoa\` : langue, niveau de mise et niveau graphique choisis.
 - \`omegavi_sk\` : événements déjà affichés.
 - \`omegavi_live\` : tables Casino Live favorites et dernière table occupée.
+- \`omegavi.van.*\` : nombre de manches de Tai Xiu, Sicbo, Bau Cua et Xoc Dia jouées sur cet appareil.
 - \`ov_tailai\` : version pour laquelle la page s’est déjà rechargée, pour éviter les boucles. Perdu à la fermeture de l’onglet.
 ~- \`ov_camket\` : seulement si le serveur garde les jetons ; engagements et reçus pour vérifier les manches.
 ## 3. Cookies
@@ -89,11 +90,13 @@ Les données servent à faire fonctionner les jeux, gérer les comptes, empêche
 - Le serveur utilise l’IP pour bloquer la recherche de mots de passe ou de codes et les rafales de requêtes, et pour compter les nouveaux comptes par réseau et par jour : au-delà, un code image est demandé. Ces compteurs sont en mémoire et perdus au redémarrage.
 - Quand beaucoup de comptes viennent d’un même réseau en un jour, le serveur enregistre une alerte avec cette adresse réseau.
 - Le journal d’administration note les actions des administrateurs, parfois avec le nom des joueurs, et le moment où un compte (par numéro) a réinitialisé son mot de passe ou s’est supprimé. Le logiciel interdit de le modifier ou de l’effacer.
+- Ce journal note aussi l’adresse IP de chaque connexion à la page d’administration sous le nom d’un administrateur, même avec un mot de passe erroné.
 - En cas d’erreur, le navigateur envoie le message, sa position dans le code, le jeu, le type de navigateur et le système. Ni nom ni IP ne sont conservés ; le serveur filtre aussi e-mails et suites de chiffres.
 - Le logiciel n’enregistre pas chaque visite. L’hébergeur ou le proxy peut le faire selon sa propre politique.
 ## 6. Durée de conservation
 - Sessions : expirent après 30 jours. Les sessions expirées, avec l’IP, sont effacées à la prochaine connexion d’un utilisateur ; la déconnexion les efface aussitôt.
 - Mises Casino Live terminées : 30 jours.
+- Quand le serveur détient les jetons : détail de chaque manche, 30 jours ; le registre de chaque variation de jetons n’est pas effacé automatiquement.
 - Rapports d’erreur : 30 jours après la dernière occurrence.
 - Comptes, statistiques, cadeaux, signes anormaux, alertes et journal d’administration : le logiciel ne les efface pas encore avec le temps ; ils sont gardés tant que l’exploitant garde la base de données.
 - Sauvegardes : l’exploitant peut activer des sauvegardes automatiques ou copier à la main, y compris vers un second emplacement. Les anciennes copies automatiques sont supprimées peu à peu ; les copies manuelles restent jusqu’à leur suppression par l’exploitant.
@@ -101,6 +104,7 @@ Les données servent à faire fonctionner les jeux, gérer les comptes, empêche
 Allez dans Fonctions, puis Mot de passe et compte, et saisissez le mot de passe. S’il reste des jetons ou des mises à une table Casino Live, rapatriez-les d’abord.
 - Effacés aussitôt : nom, mot de passe et code, portefeuille, progression, manches récentes et toutes les sessions avec IP.
 - Conservés, liés à un numéro au lieu du nom : date de création, dernière utilisation, statistiques, cadeaux, historique des ajustements et signes anormaux.
+- Sont aussi conservés sous ce numéro : les mises Casino Live et, quand le serveur détient les jetons, le détail de chaque manche, tous deux jusqu’au terme des 30 jours ; ainsi que le registre de chaque variation de jetons.
 - L’ancien nom peut rester dans le journal d’administration, les alertes et des sauvegardes antérieures.
 - Les données du navigateur ne sont pas effacées ; faites-le dans ses réglages.
 ## 8. Qui voit les données
@@ -110,14 +114,16 @@ Allez dans Fonctions, puis Mot de passe et compte, et saisissez le mot de passe.
 - Les publicités partenaires éventuelles sont servies par ce serveur, qui ne garde que les totaux quotidiens d’affichages et de clics. Cliquer mène au site du partenaire, sous sa politique.
 - L’exploitant peut devoir fournir des données lorsqu’une autorité compétente l’exige légalement.
 ## 9. Vos droits
-Vous pouvez changer le mot de passe et supprimer le compte dans le hall. Pour consulter, corriger, obtenir une copie ou effacer le reste, contactez selon le point 1 ; réponse sous 30 jours. Le journal d’administration ne peut être ni modifié ni effacé. La loi de votre lieu peut vous donner d’autres droits, dont la plainte auprès d’une autorité de protection des données ; cette politique ne les supprime pas.
+Vous pouvez changer le mot de passe et supprimer le compte dans le hall. Pour consulter, corriger, obtenir une copie ou effacer le reste, contactez selon le point 1 ; réponse dans le délai fixé par la loi. Le journal d’administration ne peut être ni modifié ni effacé. La loi de votre lieu peut vous donner d’autres droits, dont la plainte auprès d’une autorité de protection des données ; cette politique ne les supprime pas.
 ## 10. Sécurité, mineurs et modifications
 Aucun système n’est totalement sûr. Utilisez un mot de passe propre à ce site. Le site n’est pas destiné aux moins de 18 ans ; si vous savez qu’un mineur l’utilise, signalez-le selon le point 1. La nouvelle politique est publiée ici avec sa date d’effet.
 @dev
 ## Version DEV uniquement
 Cette version d’essai conserve en plus :
 - Les cookies \`ov_choi_dev\` (connexion) et \`ov_may_dev\` (nombre aléatoire pour repérer plusieurs comptes sur un appareil), 30 jours chacun. Les empreintes d’appareil et de réseau sont hachées et gardées 30 jours.
+- L’empreinte de réseau de l’inscription, hachée, est gardée jusqu’à la suppression du compte. Ensuite, un hachage de l’ancien nom subsiste.
 - \`ov_camket\` dans le navigateur : engagements et reçus des manches tirées par le serveur.
+- \`ov_nhacgio\` dans le navigateur : rappels de temps de jeu déjà affichés.
 - Le numéro de téléphone si vous le saisissez ; tickets d’assistance ; liens de parrainage ; commandes d’essai de dépôt, retrait, achat et investissement ; vos limites ; le registre des manches.
 La suppression du compte efface le téléphone et l’empreinte d’appareil. Les tickets et commandes d’essai sont conservés.`,
   },
