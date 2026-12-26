@@ -66,6 +66,7 @@ C. Các trò còn lại: đối chiếu đặc tả và dựng hình mới, mỗ
     d. Trần cược mỗi ván khi còn điều kiện; nhiều tài khoản cùng nhận một khuyến mãi; nạp rồi hủy, hoàn; chuyển chip giữa tài khoản.
     e. Có test mô phỏng từng cách bào và đo cả tỉ lệ bắt nhầm người chơi thường. Agent khác review.
 - Sự kiện lễ (26/12): Tết Tây, Tết Ta, Trung Thu, Noel, 30/4, 1/5, 2/9; quản trị thêm hình; hiện ở sảnh, popup, bảng quảng cáo, hàng chữ chạy trên đầu.
+- Quảng cáo và popup chung cho trang (26/12): nhận hình động, video ngắn, gắn link; chọn hiện ở bảng, popup hay cả hai. Đang làm cùng phần sự kiện lễ.
 
 ## Sẵn sàng (làm từ trên xuống)
 **Ca `ca-2612-0115` (rạng sáng 26/12), đã push:**
