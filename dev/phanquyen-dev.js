@@ -10,6 +10,8 @@ const MUC = [
   m('naprut', 'Bản DEV', 'Nạp, rút, VIP (giả lập)', { xem: ['Giao dịch nạp, lệnh rút, hạng VIP.', 'GET nr'], sua: ['Tài khoản nhận giả, nhân viên phụ trách VIP.', 'POST nr/tk', 'POST nr/vip'], duyet: ['Gán, cộng tay, từ chối giao dịch nạp; duyệt lệnh rút.', 'POST nr/gan', 'POST nr/cong', 'POST nr/tuchoi', 'POST nr/rut'] }, { chu: 'Đổi tỉ giá và mức, tạo thẻ cào' }),
   m('dkcuoc', 'Bản DEV', 'Điều kiện cược, trần rút', { sua: ['Bật tắt điều kiện cược cho chip thưởng, đổi hệ số và trần rút tuần, tháng.', 'POST nr/dkc'] }, { can: ['naprut.xem'] }),
   m('marketing', 'Bản DEV', 'Marketing (mô phỏng)', { xem: ['Chiến dịch, nước được duyệt, số theo ngày.', 'GET mk'], sua: ['Tạo, bật tắt, xóa chiến dịch, nhập số, bỏ duyệt nước.', 'POST mk/cd', 'POST mk/bat', 'POST mk/xoa', 'POST mk/ngay', 'POST mk/mau', 'POST mk/nuoc'] }, { chu: 'Duyệt nước được chạy' }),
+  // Khong vai nao co san: mac dinh chi Chu, Chu giao them o trang Phan quyen
+  m('vanban', 'Bản DEV', 'Điều khoản và Riêng tư', { xem: ['Nội dung, lịch sử phiên bản, thông tin đơn vị vận hành.', 'GET vanban'], sua: ['Sửa, đặt ngày hiệu lực, đưa về mặc định.', 'POST vanban', 'POST vanban/macdinh'] }),
 ];
 const CHI_CHU = [
   ['Hệ số điểm và ngưỡng cả hệ thống của lệnh cần người thứ hai duyệt', 'POST pt/nguong'],
@@ -40,7 +42,7 @@ const MAC_DINH = {
 // Mot duong lam hai viec khac quyen nhau: xem them noi dung lenh
 const THEO_BODY = { 'POST ch/khoa': b => b.khoa === false ? 'cuahang.duyet' : 'cuahang.sua' };
 // Lien ket qt-*.html o trang quan tri: hien cho ai doc duoc duong nay
-const LIEN_KET = { 'qt-hotro.html': 'GET ht', 'qt-cuahang.html': 'GET ch', 'qt-naprut.html': 'GET nr', 'qt-marketing.html': 'GET mk', 'qt-khoiphuc.html': 'GET kp', 'qt-datk.html': 'GET datk', 'qt-dautu.html': 'GET dt', 'qt-gioithieu.html': 'GET gt', 'qt-khuyenmai.html': 'GET km' };
+const LIEN_KET = { 'qt-hotro.html': 'GET ht', 'qt-cuahang.html': 'GET ch', 'qt-naprut.html': 'GET nr', 'qt-marketing.html': 'GET mk', 'qt-khoiphuc.html': 'GET kp', 'qt-datk.html': 'GET datk', 'qt-dautu.html': 'GET dt', 'qt-gioithieu.html': 'GET gt', 'qt-khuyenmai.html': 'GET km', 'qt-vanban.html': 'GET vanban' };
 // Noi vao cau giai thich han muc o muc Phan quyen (admin-pt.js)
 const HAN_MUC_THEM = '; mức phát chip và cộng tay nạp giả lập. Giao đơn chờ của cửa hàng mô phỏng không tính vào hạn mức này';
 module.exports = { HAN_MUC_THEM, MUC, AI_CUNG, NHAT_KY_CHU, CHI_CHU, MAC_DINH, THEO_BODY, LIEN_KET };

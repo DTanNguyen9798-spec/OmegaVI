@@ -3,7 +3,7 @@
 const fs = require('node:fs'), path = require('node:path'), crypto = require('node:crypto'), vm = require('node:vm');
 const { TRANG, G, MAYCHU } = require('./tep-live.js');
 const ROOT = __dirname, KIEM = 'kiem-tra.txt';
-const CAM = /(^|\/)(dev|test|docs|data)(\/|$)|(^|\/)dev\.js$|dautu|gioithieu|baocao-dev|phat-|khuyenmai|vanhanh|hotro|cuahang|naprut|nganhang|banvip|daily|dangky|marketing|\.db|khoa-bi-mat|\.env/; // nho khai nham vao danh sach thi dung lai
+const CAM = /(^|\/)(dev|test|docs|data)(\/|$)|(^|\/)dev\.js$|dautu|gioithieu|baocao-dev|phat-|khuyenmai|vanhanh|hotro|cuahang|naprut|nganhang|banvip|daily|dangky|marketing|vanban-qt|qt-vanban|\.db|khoa-bi-mat|\.env/; // nho khai nham vao danh sach thi dung lai
 
 function hinh() {
   const goc = path.join(ROOT, 'assets/generated');
@@ -14,6 +14,13 @@ function hinh() {
 function cauDev() {
   const khoa = (f, n) => { const m = fs.readFileSync(path.join(ROOT, f), 'utf8').match(new RegExp(`const ${n} = \`([^\`]*)\``)); if (!m) throw new Error(`Không đọc được ${n} trong ${f}`); return m[1].trim().split(/\r?\n/).map(l => l.slice(0, l.indexOf('|'))); };
   const en = new Set(khoa('g/en.js', 'EN_TU')); return new Set(khoa('vanhanh-dich.js', 'VH_TU').filter(k => !en.has(k)));
+}
+// Dieu khoan, Rieng tu: bo phan chi trang DEV co (class="dev" trong html, dong "^" va phan "@dev" trong g/vb<ma>.js). Con sot hay doi hinh dang thi dung lai, khong chep
+function boPhanDev(f, s) {
+  const vb = /^g\/vb\w+\.js$/.test(f); if (!vb && f !== 'dieukhoan.html' && f !== 'riengtu.html') return s;
+  const m = vb ? s.replace(/^\^.*\n/gm, '').replace(/\n@dev\n[^]*?(?<!\\)`/g, '`') : s.replace(/<(section|p|li) class="dev">[^]*?<\/\1>\n?/g, '');
+  if (m === s || /\bDEV\b|@dev|_dev\b|class="dev"/.test(m)) throw new Error(`Không bỏ hết được phần riêng của bản DEV trong ${f}.`);
+  return m;
 }
 // Gop JS va CSS cua index.html: tra ve noi dung moi cua bon tep, cac tep khac chep nguyen (ban du phong ?roi=1 va trang quan tri van goi tung tep).
 // Script noi nguyen van trong cung mot pham vi. Khac voi nap rieng: ham duoc nang len dau ca khoi va const co ten tu dau. Cho nao khac nghia vi the thi dung lai o day
@@ -63,6 +70,7 @@ function dongGoi(ra) {
   for (const f of ds) {
     let b = moi[f] ? Buffer.from(moi[f]) : fs.readFileSync(path.join(ROOT, f)); const den = path.join(ra, f);
     if (/^g\/ngu\w+\.js$/.test(f)) b = Buffer.from(b.toString('utf8').split('\n').filter(l => !l.includes('|') || !bo.has(l.slice(0, l.indexOf('|')))).join('\n'));
+    if (!moi[f] && /\.(js|html)$/.test(f)) { const s = b.toString('utf8'), m = boPhanDev(f, s); if (m !== s) b = Buffer.from(m); }
     fs.mkdirSync(path.dirname(den), { recursive: true }); fs.writeFileSync(den, b);
     dong.push(`${crypto.createHash('sha256').update(b).digest('hex')}  ${f}`);
   }

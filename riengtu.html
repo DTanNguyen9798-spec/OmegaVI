@@ -1,16 +1,18 @@
 <!doctype html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<title>OmegaVI · Chính sách riêng tư (bản nháp)</title><link rel="icon" href="bieutuong.svg" type="image/svg+xml">
-<script src="phong.js" async></script><link rel="stylesheet" href="dieukhoan.css"></head><body>
+<title>OmegaVI · Chính sách riêng tư</title><link rel="icon" href="bieutuong.svg" type="image/svg+xml">
+<script src="phong.js" async></script><link rel="stylesheet" href="dieukhoan.css"></head><body data-vb="riengtu">
 <main>
-<nav class="di"><a href="index.html">‹ Về sảnh</a><a href="dieukhoan.html">Điều khoản sử dụng</a></nav>
-<h1>Chính sách riêng tư</h1>
-<p class="nhap" role="note">Bản nháp, chưa có luật sư duyệt. Các ô tô vàng là chỗ chủ dự án chưa điền.</p>
-<p>Ngày hiệu lực: <mark class="trong">[CẦN ĐIỀN: ngày hiệu lực]</mark></p>
+<nav class="di"><a href="index.html" data-k="ve">‹ Về sảnh</a><a href="dieukhoan.html" data-k="dieukhoan">Điều khoản sử dụng</a><select id="ngu" aria-label="Language" hidden></select></nav>
+<h1 data-k="riengtu">Chính sách riêng tư</h1>
+<p class="goc" data-k="may">Bản tiếng Việt này là bản gốc.</p>
+<p><span data-k="hieuluc">Ngày hiệu lực</span>: <time datetime="2026-12-25">25/12/2026</time></p>
+<!--donvi-->
+<article id="vb">
 <p>Trang này nói phần mềm OmegaVI lưu gì, ở đâu và bao lâu.</p>
 
 <h2>1. Ai giữ dữ liệu</h2>
-<p>Đơn vị chịu trách nhiệm: <mark class="trong">[CẦN ĐIỀN: tên đơn vị, địa chỉ]</mark>. Liên hệ về dữ liệu cá nhân: <mark class="trong">[CẦN ĐIỀN: email hoặc kênh liên hệ]</mark>. Máy chủ đặt tại: <mark class="trong">[CẦN ĐIỀN: nước, nhà cung cấp máy chủ]</mark>.</p>
+<p>Người quản lý máy chủ của trang này (đơn vị vận hành) chịu trách nhiệm về dữ liệu. Khi đơn vị vận hành công bố tên, địa chỉ, kênh liên hệ hay nơi đặt máy chủ thì các thông tin đó được ghi ở đầu trang này. Chưa ghi thì hãy liên hệ qua người hoặc kênh đã đưa bạn tới trang.</p>
 
 <h2>2. Lưu trong trình duyệt của bạn</h2>
 <p>Các mục này nằm trên máy bạn tới khi bạn xóa dữ liệu trình duyệt của trang:</p>
@@ -20,7 +22,9 @@
 <li><code>omegavi_lang</code>, <code>omegavi_muc</code>, <code>omegavi_dohoa</code>: ngôn ngữ, mức cược và mức đồ họa đã chọn.</li>
 <li><code>omegavi_sk</code>: sự kiện nào đã hiện cho bạn.</li>
 <li><code>omegavi_live</code>: bàn Casino Live bạn đánh dấu yêu thích và vừa ngồi.</li>
+<li><code>omegavi.van.*</code>: số ván Tài Xỉu, Sicbo, Bầu Cua, Xóc Đĩa đã chơi trên máy này.</li>
 <li><code>ov_tailai</code>: đã tự tải lại trang cho bản nào, để không tải lại mãi. Mất khi đóng thẻ trình duyệt.</li>
+<li class="live"><code>ov_camket</code>: chỉ khi máy chủ giữ chip, cam kết và biên lai để bạn đối chiếu ván.</li>
 </ul>
 
 <h2>3. Cookie</h2>
@@ -33,28 +37,32 @@
 <li>Mã khôi phục đã băm (không lưu mã gốc) và lúc tạo mã.</li>
 <li class="live">Lúc đăng ký, ví và tiến độ đang có trong trình duyệt được chép vào tài khoản mới.</li>
 <li>Chip, điểm, lượt quay, chuỗi điểm danh, trò yêu thích, cài đặt, ván đang dở và 20 ván gần nhất.</li>
+<li class="live">Nếu máy chủ giữ chip: thêm sổ ghi từng ván và từng lần chip thay đổi.</li>
 <li>Quà, mã và món đổi thưởng đã nhận; tổng đặt, trả và số ván theo ngày của từng trò; các lần quản trị chỉnh số dư.</li>
 <li>Phiên đăng nhập kèm địa chỉ IP, tối đa 10 phiên cho mỗi tài khoản.</li>
 <li>Dấu hiệu bất thường khi lưu ví, để quản trị xem lại.</li>
 </ul>
 <p class="live">OmegaVI không hỏi email, số điện thoại, ngày sinh hay số thẻ.</p>
+<p>Dữ liệu được dùng để chạy trò chơi, giữ tài khoản, chống dò mật khẩu và gian lận, và sửa lỗi.</p>
 
 <h2>5. Địa chỉ IP và nhật ký</h2>
 <ul>
 <li>Máy chủ dùng địa chỉ IP để chặn dò mật khẩu, dò mã khôi phục và gửi yêu cầu dồn dập, và để đếm số tài khoản mới của một mạng trong ngày: nhiều quá thì hỏi thêm mã trong hình. Các bộ đếm này nằm trong bộ nhớ, mất khi máy chủ khởi động lại.</li>
 <li>Khi có nhiều tài khoản mới trong ngày từ cùng một mạng, máy chủ lưu một cảnh báo có địa chỉ mạng đó.</li>
 <li>Nhật ký quản trị ghi việc quản trị làm, có thể có tên người chơi liên quan, và lúc một tài khoản (ghi bằng mã số) được đặt lại mật khẩu hay tự xóa. Phần mềm không cho sửa hay xóa nhật ký này.</li>
+<li>Nhật ký này cũng ghi địa chỉ IP mỗi lần đăng nhập trang quản trị bằng tên của một quản trị, kể cả lần gõ sai mật khẩu.</li>
 <li>Khi trang gặp lỗi, trình duyệt gửi câu báo lỗi, vị trí lỗi trong mã, tên trò, loại trình duyệt và hệ máy. Không lưu tên hay IP trong báo lỗi; máy chủ còn lọc bớt email và dãy số.</li>
-<li>Phần mềm OmegaVI không ghi lại từng lượt mở trang. Nhà cung cấp máy chủ hoặc proxy có thể tự ghi: <mark class="trong">[CẦN ĐIỀN: có ghi không, giữ bao lâu]</mark>.</li>
+<li>Phần mềm OmegaVI không ghi lại từng lượt mở trang. Nhà cung cấp máy chủ hoặc proxy có thể tự ghi theo chính sách của họ.</li>
 </ul>
 
 <h2>6. Giữ bao lâu</h2>
 <ul>
 <li>Phiên đăng nhập: hết hạn sau 30 ngày. Dòng đã hết hạn, kèm IP, bị xóa ở lần có người đăng nhập kế tiếp; đăng xuất thì xóa ngay.</li>
 <li>Cược trong Casino Live đã xong: 30 ngày.</li>
+<li>Khi máy chủ giữ chip: chi tiết từng ván 30 ngày; sổ ghi từng lần chip thay đổi thì không tự xóa.</li>
 <li>Báo lỗi: 30 ngày kể từ lần gặp cuối.</li>
-<li>Tài khoản, sổ thống kê, quà đã nhận, dấu hiệu bất thường, cảnh báo và nhật ký quản trị: phần mềm chưa tự xóa theo thời gian. Thời hạn: <mark class="trong">[CẦN ĐIỀN: thời hạn giữ]</mark>.</li>
-<li>Bản sao lưu: <mark class="trong">[CẦN ĐIỀN: có bật sao lưu không, giữ bao lâu, để ở đâu]</mark>.</li>
+<li>Tài khoản, sổ thống kê, quà đã nhận, dấu hiệu bất thường, cảnh báo và nhật ký quản trị: phần mềm chưa tự xóa theo thời gian, nên được giữ chừng nào đơn vị vận hành còn giữ cơ sở dữ liệu.</li>
+<li>Bản sao lưu: đơn vị vận hành có thể bật sao lưu tự động hoặc chép tay, kể cả sang nơi thứ hai. Bản tự động cũ được bỏ dần; bản chép tay được giữ tới khi đơn vị vận hành xóa.</li>
 </ul>
 
 <h2 id="xoa">7. Khi bạn xóa tài khoản</h2>
@@ -62,6 +70,7 @@
 <ul>
 <li>Xóa ngay: tên, mật khẩu và mã khôi phục của tài khoản, ví, tiến độ, ván gần đây và mọi phiên đăng nhập kèm IP.</li>
 <li>Còn giữ, gắn với một mã số thay cho tên: ngày tạo, lần dùng gần nhất, sổ thống kê, quà đã nhận, lịch sử chỉnh số dư và dấu hiệu bất thường.</li>
+<li>Cũng còn giữ theo mã số đó: cược Casino Live và, khi máy chủ giữ chip, chi tiết từng ván, cả hai tới hết 30 ngày; và sổ ghi từng lần chip thay đổi.</li>
 <li>Tên cũ có thể vẫn còn trong nhật ký quản trị, cảnh báo và bản sao lưu có từ trước.</li>
 <li>Dữ liệu trong trình duyệt không bị xóa theo. Bạn xóa ở phần cài đặt của trình duyệt.</li>
 </ul>
@@ -72,17 +81,24 @@
 <li>Quản trị xem được tài khoản, số dư, ván gần đây và sổ của bạn, tùy vai trò. Không xem được mật khẩu.</li>
 <li>Phần mềm không gửi dữ liệu người chơi cho công ty quảng cáo hay dịch vụ đo lường. Nếu bật cảnh báo ra ngoài, tin gửi đi chỉ có loại cảnh báo, không có tên hay IP.</li>
 <li>Quảng cáo của đối tác, nếu có, được phát từ chính máy chủ này. Máy chủ chỉ lưu tổng lượt hiện và lượt bấm theo ngày. Bấm vào quảng cáo là sang trang của đối tác, theo chính sách của họ.</li>
+<li>Đơn vị vận hành có thể phải cung cấp dữ liệu khi cơ quan có thẩm quyền yêu cầu theo pháp luật.</li>
 </ul>
 
 <h2>9. Quyền của bạn</h2>
-<p>Bạn tự đổi mật khẩu và xóa tài khoản được ở sảnh. Muốn xem, sửa, nhận bản sao hay xóa phần còn lại thì liên hệ theo mục 1. Thời hạn trả lời: <mark class="trong">[CẦN ĐIỀN: số ngày]</mark>. Quyền theo luật từng nước và cơ quan nhận khiếu nại: <mark class="trong">[CẦN ĐIỀN: luật sư soạn]</mark>.</p>
+<p>Bạn tự đổi mật khẩu và xóa tài khoản được ở sảnh. Muốn xem, sửa, nhận bản sao hay xóa phần còn lại thì liên hệ theo mục 1; đơn vị vận hành trả lời trong thời hạn pháp luật quy định. Nhật ký quản trị không sửa hay xóa được. Luật nơi bạn ở có thể cho bạn thêm quyền, gồm quyền khiếu nại tới cơ quan bảo vệ dữ liệu; chính sách này không làm mất các quyền đó.</p>
+
+<h2>10. An toàn, trẻ vị thành niên và thay đổi</h2>
+<p>Không hệ thống nào an toàn tuyệt đối. Hãy dùng mật khẩu riêng cho trang này. Trang không dành cho người dưới 18 tuổi; biết có người dưới 18 đang dùng thì báo theo mục 1. Chính sách mới được đăng ở trang này kèm ngày hiệu lực mới.</p>
 
 <section class="dev"><h2>Riêng bản DEV</h2>
 <p>Bản thử này lưu thêm:</p>
 <ul>
 <li>Cookie <code>ov_choi_dev</code> (đăng nhập) và <code>ov_may_dev</code> (số ngẫu nhiên để nhận ra nhiều tài khoản trên một máy), mỗi cái 30 ngày. Dấu thiết bị và dấu mạng lưu ở dạng mã băm, giữ 30 ngày.</li>
+<li>Dấu mạng lúc đăng ký, dạng mã băm, giữ tới khi xóa tài khoản. Xóa rồi thì còn mã băm của tên cũ.</li>
 <li><code>ov_camket</code> trong trình duyệt: cam kết và biên lai các ván máy chủ rút.</li>
+<li><code>ov_nhacgio</code> trong trình duyệt: mốc giờ chơi đã nhắc.</li>
 <li>Số điện thoại nếu bạn nhập; phiếu hỗ trợ; quan hệ giới thiệu; đơn thử của mục nạp, rút, mua và đầu tư; giới hạn chơi bạn tự đặt; sổ các ván.</li>
 </ul>
 <p>Xóa tài khoản thì số điện thoại và dấu thiết bị bị xóa. Phiếu hỗ trợ và các đơn thử còn giữ.</p></section>
-</main></body></html>
+</article>
+</main><script src="vanban.js"></script></body></html>
