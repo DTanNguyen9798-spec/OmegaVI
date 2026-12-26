@@ -76,6 +76,10 @@ C. Các trò còn lại: đối chiếu đặc tả và dựng hình mới, mỗ
 Chủ dự án chốt tiếp (26/12): làm khung xác minh SĐT trên DEV; trên DEV tạm TẮT xác minh SĐT để test (có cờ, mặc định bật ở LIVE, LIVE chưa có nhà cung cấp thì khuyến mãi không mở); xác minh SĐT chỉ áp cho người NHẬN khuyến mãi, không áp cho mọi người chơi.
 Chờ chủ dự án: nhà cung cấp SMS (tốn tiền, cần tài khoản dịch vụ, không tự làm), và phạm vi "tăng tỉ lệ thua" (toàn bộ trò hay chỉ người nhận khuyến mãi).
 
+## Chủ dự án chốt (26/12, sau báo cáo cb849a1)
+- Người bị khóa vì bào cố tình: GIỮ chip, KHÔNG rút được cho đến khi quản trị gỡ khóa. (Không làm kiểu "rút ngay".)
+- Nhà cung cấp SMS: để chủ dự án tự xử khi lên LIVE; ở DEV mọi việc vẫn làm theo khung hiện có, không chọn nhà cung cấp.
+
 ## Sẵn sàng (làm từ trên xuống)
 **Ca `ca-2612-0115` (rạng sáng 26/12), đã push:**
 - Ô Keno, lá Phỏm và Mậu Binh, ô Leo Tháp chạm được từ 40px. Mậu Binh vào "Bàn bài" DEV. 132 chuỗi dịch còn thiếu (máy dịch). Chữ tràn ở máy tính, điện thoại ngang.
