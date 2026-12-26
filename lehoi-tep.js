@@ -1,7 +1,7 @@
 // Kho tep cua su kien le va quang cao cua trang (chi DEV): hinh tinh, hinh dong, video ngan.
 // Tep nam tren dia (thu muc le-tep canh co so du lieu), ten la ma bam noi dung do may chu dat; co so du lieu chi giu mo ta, de sao luu khong phinh.
 // Nhan theo luong: khong giu ca tep trong bo nho, dem byte va cat ngay khi vuot.
-const fs = require('node:fs'), path = require('node:path'), crypto = require('node:crypto'), { pipeline } = require('node:stream/promises');
+const fs = require('node:fs'), path = require('node:path'), crypto = require('node:crypto'), { pipeline } = require('node:stream/promises'), { DatabaseSync } = require('node:sqlite');
 const { docHinh } = require('./quantri.js');
 const MB = 1024 * 1024;
 const MAC_DINH = { anh: 10 * MB, dong: 20 * MB, video: 60 * MB, kho: 3072 * MB };
@@ -23,15 +23,53 @@ function xet(b) {
 }
 const laVideo = b => b.toString('latin1', 4, 8) === 'ftyp' || b.length >= 4 && b.readUInt32BE(0) === 0x1a45dfa3;
 
+// Sao luu tep kem ban sao co so du lieu cua DEV (dev.js): soi guong le-tep/ sang sao-luu/le-tep/. Ten la ma bam, noi dung khong doi
+// nen chi chep tep moi. Chi bo tep khi no khong con o kho dang chay VA khong ban .db nao trong sao-luu/ con tro toi.
+async function saoLuuTep(dir) {
+  const goc = path.join(dir, 'le-tep'), ra = path.join(dir, 'sao-luu'), dich = path.join(ra, 'le-tep'), laTep = f => /^[a-f0-9]{40}$/.test(f);
+  const dang = await fs.promises.readdir(goc).then(l => l.filter(laTep), e => { if (e.code === 'ENOENT') return []; throw e; });
+  if (!dang.length && !fs.existsSync(dich)) return { chep: 0, xoa: 0 }; // chua co tep nao: khong them gi vao sao-luu/
+  await fs.promises.mkdir(dich, { recursive: true, mode: 0o700 });
+  let chep = 0, xoa = 0;
+  for (const f of await fs.promises.readdir(dich)) if (f.endsWith('.tam')) await fs.promises.rm(path.join(dich, f), { force: true });
+  for (const f of dang) {
+    const tu = path.join(goc, f), den = path.join(dich, f), tam = den + '.tam';
+    const st = await fs.promises.stat(tu).catch(() => null); if (!st) continue; // vua bi don
+    if ((await fs.promises.stat(den).catch(() => null))?.size === st.size) continue;
+    const o = await fs.promises.statfs(dich); if (o.bavail * o.bsize < st.size + CAU_HINH.duTru) throw new Error('Ổ đĩa sắp đầy, chưa chép hết tệp quảng cáo.');
+    try { await fs.promises.copyFile(tu, tam); await fs.promises.rename(tam, den); chep++; } finally { await fs.promises.rm(tam, { force: true }); }
+  }
+  const ban = (await fs.promises.readdir(ra)).filter(f => f.endsWith('.db')), can = new Set(dang);
+  try {
+    for (const f of ban) {
+      const d = new DatabaseSync(path.join(ra, f), { readOnly: true });
+      try { if (d.prepare("SELECT 1 FROM sqlite_master WHERE name = 'le_tep'").get()) for (const x of d.prepare('SELECT ma FROM le_tep').all()) can.add(x.ma); } finally { d.close(); }
+    }
+  } catch { return { chep, xoa }; } // co ban khong doc duoc: khong biet no can gi, giu het
+  if (ban.length) for (const f of await fs.promises.readdir(dich)) if (laTep(f) && !can.has(f)) { await fs.promises.rm(path.join(dich, f), { force: true }); xoa++; }
+  return { chep, xoa };
+}
+// Noi viec chep tep sau lan sao luu co so du lieu p (saoluu.js). Giu p.dung de tat may chu van dung duoc
+function kemTep(p, dir) {
+  const q = p.then(async r => {
+    try { await saoLuuTep(dir); } catch (e) { throw new Error(`Cơ sở dữ liệu đã sao lưu, nhưng chép tệp quảng cáo thất bại: ${e.message}`); }
+    return r;
+  });
+  q.dung = p.dung; return q;
+}
+
 function taoKho({ store, Err }) {
   const { db, q, audit } = store, loi = (m, s = 400) => { throw new Err(s, m); };
   const dir = path.join(path.dirname(q('PRAGMA database_list').all().find(x => x.name === 'main').file), 'le-tep');
   fs.mkdirSync(dir, { recursive: true });
-  for (const f of fs.readdirSync(dir)) if (f.endsWith('.tam')) fs.rmSync(path.join(dir, f), { force: true }); // tep do tu lan chay truoc
   db.exec(`CREATE TABLE IF NOT EXISTS le_tep(ma TEXT PRIMARY KEY, kieu TEXT NOT NULL, loai TEXT NOT NULL, byte INTEGER NOT NULL, at INTEGER NOT NULL);
     CREATE TABLE IF NOT EXISTS le_cauhinh(k TEXT PRIMARY KEY, v INTEGER NOT NULL)`);
+  // Don khi mo may: tep do cua lan chay truoc va tep khong co dong nao trong co so du lieu (vd. vua khoi phuc ban cu; ban chep o sao-luu/ van con)
+  for (const f of fs.readdirSync(dir)) if (f.endsWith('.tam') || /^[a-f0-9]{40}$/.test(f) && !q('SELECT 1 FROM le_tep WHERE ma = ?').get(f)) fs.rmSync(path.join(dir, f), { force: true });
+  const that = ma => fs.statSync(path.join(dir, ma), { throwIfNoEntry: false })?.size; // co tren dia bao nhieu byte; undefined la khong con
+  const lay = ma => { const x = typeof ma === 'string' && ma && q('SELECT loai FROM le_tep WHERE ma = ?').get(ma), byte = x ? that(ma) : undefined; return byte === undefined ? undefined : { loai: x.loai, byte }; };
   const tran = () => ({ ...MAC_DINH, ...Object.fromEntries(q('SELECT k, v FROM le_cauhinh').all().map(x => [x.k, x.v])) });
-  const tong = () => q('SELECT TOTAL(byte) n FROM le_tep').get().n;
+  const tong = () => q('SELECT ma FROM le_tep').all().reduce((n, x) => n + (that(x.ma) ?? 0), 0);
   let dangTai = 0, dangNhan = 0; // dangNhan: byte khai truoc cua cac luot dang tai, giu cho trong tran kho
   const mb = n => `${Math.round(n / MB * 10) / 10} MB`;
 
@@ -66,7 +104,7 @@ function taoKho({ store, Err }) {
       if (h.loai !== 'video' && (h.r < 200 || h.c < 50 || h.r > 4096 || h.c > 4096)) loi(`Hình ${h.r} x ${h.c} điểm. Cần rộng 200 đến 4.096, cao 50 đến 4.096.`);
       c.kiemLai(); // tai co the mat ca phut: phien bi huy hay vai bi ha giua chung thi khong nhan tep
       const ma = bam.digest('hex').slice(0, 40);
-      if (!q('SELECT 1 FROM le_tep WHERE ma = ?').get(ma) && tong() + byte > t.kho) loi('Kho tệp đã đầy. Dọn tệp không dùng rồi tải lại.', 413);
+      if (!lay(ma) && tong() + byte > t.kho) loi('Kho tệp đã đầy. Dọn tệp không dùng rồi tải lại.', 413);
       await fs.promises.rename(tam, path.join(dir, ma));
       q('INSERT INTO le_tep VALUES(?, ?, ?, ?, ?) ON CONFLICT(ma) DO UPDATE SET at = excluded.at').run(ma, h.kieu, h.loai, byte, Date.now());
       audit(c.admin.name, 'Tải tệp sự kiện, quảng cáo của trang', `${h.kieu}, ${h.loai}, ${mb(byte)}, mã ${ma}`);
@@ -90,8 +128,8 @@ function taoKho({ store, Err }) {
 
   return {
     dir, nhan, phat, tran, tong,
-    co: ma => typeof ma === 'string' && !!q('SELECT 1 FROM le_tep WHERE ma = ?').get(ma),
-    lay: ma => ma ? q('SELECT loai, byte FROM le_tep WHERE ma = ?').get(ma) : undefined,
+    co: ma => !!lay(ma),
+    lay,
     // dung: tap ma dang duoc tro toi. Tep moi tai chua kip luu (10 phut) khong tinh la thua
     thua: (dung, cu = Date.now() - 6e5) => q('SELECT ma, byte FROM le_tep WHERE at <= ?').all(cu).filter(x => !dung.has(x.ma)),
     don(ds) { for (const x of ds) { q('DELETE FROM le_tep WHERE ma = ?').run(x.ma); fs.rmSync(path.join(dir, x.ma), { force: true }); } },
@@ -103,4 +141,4 @@ function taoKho({ store, Err }) {
     },
   };
 }
-module.exports = { taoKho, xet, CAU_HINH, MAC_DINH, TRAN, MB };
+module.exports = { taoKho, xet, saoLuuTep, kemTep, CAU_HINH, MAC_DINH, TRAN, MB };

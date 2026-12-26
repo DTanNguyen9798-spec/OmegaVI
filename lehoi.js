@@ -13,8 +13,16 @@ const CHO = { bang: 'Bảng quảng cáo ở sảnh', popup: 'Popup', ca: 'Cả 
 function gan({ store, Err, admin, pub, playerOf }) {
   const { GAMES } = require('./server.js'), lienKet = { ...MUC_SANH, ...TRANG_TRONG, ...Object.fromEntries(GAMES.map(g => [`game:${g.id}`, `Trò: ${g.name}`])) };
   const { db, q, audit } = store, bad = m => { throw new Err(400, m); }, hom = () => new Date().toLocaleDateString('sv');
-  db.exec('CREATE TABLE IF NOT EXISTS le_sk(ma TEXT PRIMARY KEY, bat INTEGER NOT NULL, ten TEXT NOT NULL, loi TEXT NOT NULL, tu TEXT NOT NULL, den TEXT NOT NULL, truoc INTEGER NOT NULL, sau INTEGER NOT NULL, hinh TEXT NOT NULL, thutu INTEGER NOT NULL, bia TEXT NOT NULL, lienket TEXT NOT NULL, nut TEXT NOT NULL, bam INTEGER NOT NULL DEFAULT 0)');
-  db.exec('CREATE TABLE IF NOT EXISTS le_qc(id INTEGER PRIMARY KEY AUTOINCREMENT, ten TEXT NOT NULL, loi TEXT NOT NULL, hinh TEXT NOT NULL, lienket TEXT NOT NULL, cho TEXT NOT NULL, tu TEXT NOT NULL, den TEXT NOT NULL, thutu INTEGER NOT NULL, moiNgay INTEGER NOT NULL, bat INTEGER NOT NULL, bia TEXT NOT NULL, nut TEXT NOT NULL, bam INTEGER NOT NULL DEFAULT 0)');
+  // Du lieu DEV la du lieu thu: cot khac voi ma dang chay thi bo bang cu va tao lai, khoi phai DROP TABLE bang tay.
+  // Sua danh sach cot duoi day la xoa su kien, quang cao da nhap o may DEV (tep trong kho con lai, don duoc o trang quan tri).
+  const bang = (ten, cot) => {
+    const co = q('SELECT name FROM pragma_table_info(?)').all(ten).map(x => x.name);
+    if (co.length && co.join() !== cot.map(c => c.split(' ')[0]).join()) { db.exec(`DROP TABLE ${ten}`); console.log(`[DEV] Bảng ${ten} đổi cột: đã xóa dữ liệu thử cũ và tạo lại.`); }
+    db.exec(`CREATE TABLE IF NOT EXISTS ${ten}(${cot.join(', ')})`);
+  };
+  const chu_ = 'TEXT NOT NULL', so_ = 'INTEGER NOT NULL';
+  bang('le_sk', ['ma TEXT PRIMARY KEY', `bat ${so_}`, `ten ${chu_}`, `loi ${chu_}`, `tu ${chu_}`, `den ${chu_}`, `truoc ${so_}`, `sau ${so_}`, `hinh ${chu_}`, `thutu ${so_}`, `bia ${chu_}`, `lienket ${chu_}`, `nut ${chu_}`, 'bam INTEGER NOT NULL DEFAULT 0']);
+  bang('le_qc', ['id INTEGER PRIMARY KEY AUTOINCREMENT', `ten ${chu_}`, `loi ${chu_}`, `hinh ${chu_}`, `lienket ${chu_}`, `cho ${chu_}`, `tu ${chu_}`, `den ${chu_}`, `thutu ${so_}`, `moiNgay ${so_}`, `bat ${so_}`, `bia ${chu_}`, `nut ${chu_}`, 'bam INTEGER NOT NULL DEFAULT 0']);
   const kho = taoKho({ store, Err });
   // Chua luu lan nao thi la mau: TAT
   const doc = homNay => {
@@ -39,7 +47,8 @@ function gan({ store, Err, admin, pub, playerOf }) {
     return u.protocol === 'https:' && !u.username && !u.password && u.hostname.includes('.') ? u.href : sai();
   };
   const chuNut = v => { const s = typeof v === 'string' ? v.normalize('NFC').replace(/[\p{Cc}\p{Cf}\s]+/gu, ' ').trim() : bad('Chữ nút không hợp lệ.'); return s.length <= 30 ? s : bad('Chữ nút tối đa 30 ký tự.'); };
-  const kem = x => ({ ...x, loai: kho.lay(x.hinh)?.loai ?? '' }); // them loai tep chinh cho trinh duyet
+  // Them loai tep chinh cho trinh duyet. Tep da mat khoi dia thi coi nhu chua co: sanh dung hinh ve san
+  const kem = x => { const t = kho.lay(x.hinh); return { ...x, hinh: t ? x.hinh : '', bia: kho.lay(x.bia) ? x.bia : '', loai: t?.loai ?? '' }; };
   const dungTep = () => new Set(['le_sk', 'le_qc'].flatMap(b => q(`SELECT hinh, bia FROM ${b}`).all().flatMap(x => [x.hinh, x.bia])).filter(Boolean));
   const tranMb = () => Object.fromEntries(Object.entries(kho.tran()).map(([k, v]) => [k, v / MB]));
   const qcDangChay = (x, d) => !!x.bat && (!x.tu || x.tu <= d) && (!x.den || d <= x.den);
@@ -81,6 +90,7 @@ function gan({ store, Err, admin, pub, playerOf }) {
       const x = { bat: +b.bat, ten: chu(b.ten, 2, 60, 'Tên sự kiện'), loi: chu(b.loi, 2, 240, 'Lời chúc'), tu: ngay(b.tu), den: ngay(b.den), truoc: so(b.truoc), sau: so(b.sau), hinh: coTep(b.hinh), thutu: nguyen(b.thutu, 0, 999, 'Thứ tự popup'), bia: coBia(b.bia), lienket: coLienKet(b.lienket), nut: chuNut(b.nut) };
       if (!x.tu !== !x.den) bad('Đặt ngày riêng thì điền cả ngày bắt đầu và ngày kết thúc.');
       if (x.tu && (x.den < x.tu || Date.parse(x.den) - Date.parse(x.tu) > 92 * 864e5)) bad('Ngày kết thúc phải từ ngày bắt đầu, tối đa 92 ngày.');
+      const loiNd = loiNoiDung(`${x.ten}\n${x.loi}\n${x.nut}`); if (loiNd) bad(loiNd);
       const k = Object.keys(x); q(`INSERT INTO le_sk(ma, ${k.join(', ')}) VALUES(?, ${k.map(() => '?').join(', ')}) ON CONFLICT(ma) DO UPDATE SET ${k.map(n => `${n} = excluded.${n}`).join(', ')}`).run(b.ma, ...Object.values(x)); // giu so dem bam
       audit(c.admin.name, 'Sửa sự kiện lễ', `${x.ten} (${b.ma}): ${x.bat ? 'đang bật' : 'đang tắt'}, ${x.tu ? `ngày riêng ${x.tu} đến ${x.den}` : `tự tính, trước ${x.truoc} sau ${x.sau} ngày`}, ${x.hinh ? 'tệp tải lên' : 'hình vẽ sẵn'}, liên kết ${x.lienket || 'không'}. Lời: ${x.loi}`);
       return {};
