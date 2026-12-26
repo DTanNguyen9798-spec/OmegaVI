@@ -39,11 +39,11 @@ test('mặc định tắt; chỉ Chủ sửa; bật thì người chơi thấy; 
   const { app, khach, quan } = await mo(t, taoDev), chu = await quan('chu', 'chu'), ql = await quan('qly', 'quanly'), k = khach();
   const ds = (await chu('GET', '/api/admin/lh')).j.ds;
   assert.equal(ds.length, 7); assert.ok(ds.every(x => !x.bat && !x.dangHien));
-  assert.deepEqual((await k('GET', '/api/lh')).j, { ds: [] });
+  assert.deepEqual((await k('GET', '/api/lh')).j, { ds: [], qc: [] });
   for (const [m, p] of [['GET', '/api/admin/lh'], ['POST', '/api/admin/lh'], ['POST', '/api/admin/lh/hinh']]) { assert.equal((await ql(m, p, m === 'POST' ? {} : undefined)).st, 403, p); assert.equal((await k(m, p, m === 'POST' ? {} : undefined)).st, 401, p); }
 
-  const nay = new Date().toLocaleDateString('sv'), gui = { ma: 'noel', bat: true, ten: 'Giáng Sinh', loi: 'Lời <b>riêng</b>', tu: nay, den: nay, truoc: 7, sau: 1, hinh: '' };
-  for (const sai of [{ ma: 'x' }, { ma: 'constructor' }, { ten: '' }, { loi: 'a'.repeat(241) }, { tu: '' }, { den: '2000-01-01' }, { tu: '2026-02-30', den: '2026-03-01' }, { truoc: 31 }, { sau: -1 }, { hinh: 'khong-co' }, { bat: 'co' }]) assert.equal((await chu('POST', '/api/admin/lh', { ...gui, ...sai })).st, 400, JSON.stringify(sai));
+  const nay = new Date().toLocaleDateString('sv'), gui = { ma: 'noel', bat: true, ten: 'Giáng Sinh', loi: 'Lời <b>riêng</b>', tu: nay, den: nay, truoc: 7, sau: 1, hinh: '', thutu: 10 };
+  for (const sai of [{ ma: 'x' }, { ma: 'constructor' }, { ten: '' }, { loi: 'a'.repeat(241) }, { tu: '' }, { den: '2000-01-01' }, { tu: '2026-02-30', den: '2026-03-01' }, { truoc: 31 }, { sau: -1 }, { thutu: 1000 }, { hinh: 'khong-co' }, { bat: 'co' }]) assert.equal((await chu('POST', '/api/admin/lh', { ...gui, ...sai })).st, 400, JSON.stringify(sai));
   const truoc = app.q('SELECT COUNT(*) n FROM audit').get().n;
   assert.equal((await chu('POST', '/api/admin/lh', gui)).st, 200);
   assert.ok(app.q('SELECT COUNT(*) n FROM audit').get().n > truoc);
@@ -55,7 +55,7 @@ test('mặc định tắt; chỉ Chủ sửa; bật thì người chơi thấy; 
   assert.equal((await nguoi('GET', '/api/lh')).j.ds.length, 1); assert.equal(w(), cu);
   // dang tu khoa cuoc: khong nhan loi moi
   app.q('INSERT INTO gh(pid, muc, cho, khoa) VALUES((SELECT id FROM players WHERE key = ?), \'{}\', \'{}\', ?)').run('le1', Date.now() + 864e5);
-  assert.deepEqual((await nguoi('GET', '/api/lh')).j, { ds: [] });
+  assert.deepEqual((await nguoi('GET', '/api/lh')).j, { ds: [], qc: [] });
 });
 
 test('tải hình: chỉ PNG, JPEG, WebP theo chữ ký tệp; giới hạn dung lượng; máy chủ đặt tên; phục vụ với nosniff', async t => {
@@ -66,15 +66,37 @@ test('tải hình: chỉ PNG, JPEG, WebP theo chữ ký tệp; giới hạn dung
   const h = await khach()('GET', '/api/qc/hinh?ma=' + r.j.ma);
   assert.equal(h.st, 200); assert.equal(h.h.get('content-type'), 'image/png'); assert.equal(h.h.get('x-content-type-options'), 'nosniff');
   const x = (await chu('GET', '/api/admin/lh')).j.ds[0];
-  assert.equal((await chu('POST', '/api/admin/lh', { ma: x.ma, bat: false, ten: x.ten, loi: x.loi, tu: '', den: '', truoc: x.truoc, sau: x.sau, hinh: r.j.ma })).st, 200);
+  assert.equal((await chu('POST', '/api/admin/lh', { ma: x.ma, bat: false, ten: x.ten, loi: x.loi, tu: '', den: '', truoc: x.truoc, sau: x.sau, thutu: x.thutu, hinh: r.j.ma })).st, 200);
 });
 
 test('DEV chèn tệp vào sảnh và trang quản trị; LIVE không phục vụ, không khai, không có đường nào', async t => {
-  const dev = await mo(t, taoDev), live = await mo(t, create), d = dev.khach(), l = live.khach(), TEP = ['lehoi-web.js', 'lehoi.css', 'qt-lehoi.html', 'qt-lehoi.js'];
+  const dev = await mo(t, taoDev), live = await mo(t, create), d = dev.khach(), l = live.khach(), TEP = ['lehoi-web.js', 'lehoi.css', 'lehoi-qc-quantri.js', 'qt-lehoi.html', 'qt-lehoi.js'];
   assert.match((await d('GET', '/index.html')).text, /lehoi\.css[^]*lehoi-web\.js/);
   assert.ok(!(await l('GET', '/index.html')).text.includes('lehoi'));
   assert.ok(!(await l('GET', '/admin.html')).text.includes('lehoi'));
   for (const f of TEP) { assert.equal((await d('GET', '/' + f)).st, 200, f); assert.equal((await l('GET', '/' + f)).st, 404, f); }
-  assert.ok(!Object.keys(live.app.routes).some(k => /\/lh\b/.test(k)));
+  assert.ok(!Object.keys(live.app.routes).some(k => /\/(lh|qct)\b/.test(k)));
   assert.ok(![...TRANG, ...G, ...MAYCHU].some(f => f.includes('lehoi')));
+});
+
+test('quảng cáo của trang: chỉ Chủ, liên kết trong trang, ngày chạy, lọc nội dung, người tự khóa không thấy', async t => {
+  const { app, khach, quan } = await mo(t, taoDev), chu = await quan('chu', 'chu'), ql = await quan('qly', 'quanly'), k = khach();
+  const gui = { ten: 'Đêm hội Baccarat', loi: 'Bàn mới mở tối nay.', hinh: '', lienket: 'game:baccarat', cho: 'ca', tu: '', den: '', thutu: 5, moiNgay: 2, bat: true };
+  for (const p of ['qct', 'qct/xoa', 'qct/hinh']) { assert.equal((await ql('POST', '/api/admin/' + p, {})).st, 403, p); assert.equal((await k('POST', '/api/admin/' + p, {})).st, 401, p); }
+  assert.equal((await ql('GET', '/api/admin/qct')).st, 403);
+  for (const sai of [{ lienket: 'https://vi.du' }, { lienket: 'page:../dev.js' }, { lienket: 'constructor' }, { lienket: 'game:khong-co' }, { cho: 'dau' }, { ten: '' }, { loi: '' }, { loi: 'Chơi là kiếm tiền thật' }, { loi: 'Mời các bạn 16 tuổi' }, { moiNgay: 0 }, { moiNgay: 11 }, { thutu: -1 }, { tu: '2027-01-02', den: '2027-01-01' }, { hinh: 'khong-co' }, { id: 99 }, { bat: 1 }])
+    assert.equal((await chu('POST', '/api/admin/qct', { ...gui, ...sai })).st, 400, JSON.stringify(sai));
+  for (const x of [gui, { ...gui, ten: 'Đã hết', den: '2000-01-01' }, { ...gui, ten: 'Chưa tới', tu: '2099-01-01' }, { ...gui, ten: 'Đang tắt', bat: false }, { ...gui, ten: 'Trước nhất', thutu: 1, cho: 'popup', lienket: 'page:minhbach.html' }])
+    assert.equal((await chu('POST', '/api/admin/qct', x)).st, 200, x.ten);
+  const thay = async c => (await c('GET', '/api/lh')).j.qc.map(x => x.ten);
+  assert.deepEqual(await thay(k), ['Trước nhất', 'Đêm hội Baccarat']);
+  const nguoi = khach(); assert.equal((await nguoi('POST', '/api/register', { name: 'qc1', pass: MK, w: blank() })).st, 200);
+  assert.equal((await thay(nguoi)).length, 2);
+  app.q('INSERT INTO gh(pid, muc, cho, khoa) VALUES((SELECT id FROM players WHERE key = ?), \'{}\', \'{}\', ?)').run('qc1', Date.now() + 864e5);
+  assert.deepEqual(await thay(nguoi), []);
+  const { id } = (await chu('GET', '/api/admin/qct')).j.ds[0];
+  assert.equal((await chu('POST', '/api/admin/qct/xoa', { id })).st, 200);
+  assert.deepEqual(await thay(k), ['Đêm hội Baccarat']);
+  assert.ok(app.q("SELECT COUNT(*) n FROM audit WHERE action LIKE '%quảng cáo của trang'").get().n >= 6);
+  assert.match((await k('GET', '/admin.html')).text, /lehoi-qc-quantri\.js/);
 });

@@ -1,9 +1,10 @@
-// Su kien le o sanh (chi DEV, may chu lehoi.js): the o sanh, slide o bang quang cao, chu chay tren dau va popup. Chi trang tri, khong phat thuong.
+// Su kien le va quang cao cua trang o sanh (chi DEV, may chu lehoi.js): the o sanh, slide o bang quang cao, chu chay tren dau va popup. Khong phat thuong.
+// Popup dung chung: moi lan mo trang toi da mot, xep theo thu tu uu tien.
 // Chua tai hinh thi dung hinh tu ve bang SVG ngay trong tep nay.
 (() => {
   if (!('api' in document.documentElement.dataset)) return;
   const NHO = 'omegavi_dle';
-  let ds = [], cuaAi, lanTai = 0, so = 0, henPop = 0, daHien = false;
+  let ds = [], qc = [], cuaAi, lanTai = 0, so = 0, henPop = 0, daHien = false;
 
   // ---- Hinh ve san 640 x 240: vat chinh nam ben phai de chu de ben trai ----
   const sao = (x, y, r, mau) => `<path fill="${mau}" d="M${Array.from({ length: 10 }, (_, i) => { const a = i * Math.PI / 5, k = i % 2 ? r * .4 : r; return `${(x + k * Math.sin(a)).toFixed(1)} ${(y - k * Math.cos(a)).toFixed(1)}`; }).join('L')}Z"/>`;
@@ -13,6 +14,8 @@
   const thong = (x, y, s, mau) => `<path transform="translate(${x} ${y}) scale(${s})" fill="${mau}" d="M0-110L28-62H14L44-18H26L62 34H10V52H-10V34H-62L-26-18H-44L-14-62H-28Z"/>`;
   const hoaSen = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})" fill="#ff8fa8" stroke="#ffd9a0" stroke-width="1.5">${[-62, -32, 32, 62, 0].map(a => `<path transform="rotate(${a})" d="M0 0C-20-22-16-52 0-70C16-52 20-22 0 0Z"/>`).join('')}</g>`;
   const VE = {
+    // Quang cao khong co hinh: hoa van quat vang
+    qc: g => ['#0c0614', '#3a1030', `<g fill="none" stroke="url(#${g}v)" stroke-width="3">${[40, 70, 100, 130, 160].map(r => `<path d="M${520 - r} 240A${r} ${r} 0 0 1 ${520 + r} 240"/>`).join('')}${Array.from({ length: 11 }, (_, i) => { const a = Math.PI * (i + 1) / 12; return `<path d="M520 240L${(520 - 190 * Math.cos(a)).toFixed(0)} ${(240 - 190 * Math.sin(a)).toFixed(0)}" stroke-width="1.5"/>`; }).join('')}</g>` + sao(520, 44, 18, '#ffe7a0') + sao(430, 70, 9, '#f3c768') + sao(610, 70, 9, '#f3c768')],
     tettay: g => ['#050a24', '#1b2458', no(520, 80, 66, '#ffd97a', 24) + no(420, 150, 40, '#9fd4ff') + no(590, 170, 34, '#ff9ab0') + `<path fill="#03061a" d="M0 240V205h50v-22h34v30h42v-44h30v36h52v-20h40v32h60v-50h26v-14h14v14h26v46h50v-28h44v24h50v-40h36v30h52v-20h34v41Z"/>`],
     tetta: g => ['#3d0509', '#96121a', long(520, 92, 46, g) + long(438, 62, 28, g) + long(596, 56, 26, g) + `<path fill="none" stroke="#5a2a10" stroke-width="7" stroke-linecap="round" d="M640 232C560 206 500 224 404 172M520 209c-8-30 6-44 30-52M462 198c-20 4-34 20-44 30"/>` + mai(404, 170, 16) + mai(552, 156, 15) + mai(486, 198, 12) + mai(600, 214, 14) + mai(432, 222, 10)],
     trungthu: g => ['#070b2c', '#2a2f6e', `<circle cx="514" cy="100" r="96" fill="#ffe9a8" opacity=".14"/><circle cx="514" cy="100" r="70" fill="url(#${g}v)"/><g fill="#c99a3e" opacity=".35"><circle cx="490" cy="80" r="14"/><circle cx="534" cy="120" r="20"/><circle cx="542" cy="72" r="8"/></g>` + long(412, 112, 24, g) + long(604, 150, 20, g) + `<path fill="#05071c" d="M0 240v-34c90-26 150-4 230-14s130-26 220-6s130 8 190-12v66Z"/>`],
@@ -25,10 +28,19 @@
     const g = `dle${++so}`, [a, b, vat] = (VE[ma] || VE.tettay)(g);
     return `<svg class="dle-anh" viewBox="0 0 640 240" preserveAspectRatio="${cat}" aria-hidden="true" focusable="false"><defs><linearGradient id="${g}n" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient><linearGradient id="${g}v" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff0b8"/><stop offset=".55" stop-color="#f0b84a"/><stop offset="1" stop-color="#b9761f"/></linearGradient><radialGradient id="${g}d"><stop stop-color="#ff8a4a"/><stop offset="1" stop-color="#a40f16"/></radialGradient></defs><rect width="640" height="240" fill="url(#${g}n)"/>${vat}</svg>`;
   };
-  const anh = (x, cat) => x.hinh ? `<img class="dle-anh" src="/api/qc/hinh?ma=${encodeURIComponent(x.hinh)}" alt="" draggable="false">` : veLe(x.ma, cat);
+  const anh = (x, cat) => x.hinh ? `<img class="dle-anh" src="/api/qc/hinh?ma=${encodeURIComponent(x.hinh)}" alt="" draggable="false">` : veLe(x.hinhMa || x.ma, cat);
   const ten = x => x.tenRieng ? goc(x.ten) : esc(x.ten), loi = x => x.loiRieng ? goc(x.loi) : esc(x.loi);
   const goc = s => `<span data-goc>${esc(s)}</span>`;
   const ngayVn = d => d.split('-').reverse().join('/');
+
+  // Quang cao cua trang: ten, loi la chu quan tri go nen bo dich khong dung toi
+  const muc = x => x.id === undefined ? { ...x, khoa: x.ma, hinhMa: x.ma, gioiHan: 1 } : { ...x, khoa: `qc${x.id}`, ma: `qc${x.id}`, hinhMa: 'qc', tenRieng: true, loiRieng: true, laQc: true, gioiHan: x.moiNgay };
+  // Nut dan toi lien ket trong trang: app.js san co xu ly data-open, data-game
+  const nutDi = x => { const [loai, gi] = (x.lienket || '').split(':'); return loai === 'open' ? `data-open="${esc(gi)}"` : loai === 'game' ? `data-game="${esc(gi)}"` : loai === 'page' ? `data-dle-trang="${esc(gi)}"` : `data-dle="${esc(x.ma)}"`; };
+  const nhanNut = x => x.laQc && x.lienket ? 'Xem ngay' : 'Xem chi tiết';
+  const nhanQc = x => x.laQc ? '<small class="dle-nhan">Quảng cáo</small>' : '';
+  const oBang = () => [...ds.map(muc), ...qc.filter(x => x.cho !== 'popup').map(muc)].sort((a, b) => a.thutu - b.thutu);
+  const oPop = () => [...ds.map(muc), ...qc.filter(x => x.cho !== 'bang').map(muc)].sort((a, b) => a.thutu - b.thutu);
 
   // ---- Sanh, bang quang cao, chu chay ----
   function veSanh() {
@@ -40,8 +52,8 @@
   }
   const sanh0 = lobby; lobby = () => { sanh0(); veSanh(); };
   function veBang() {
-    const b = $('banner'); if (!ds.length || !b.querySelector('.dots')) return;
-    b.querySelector('.sl').insertAdjacentHTML('beforebegin', ds.map(x => `<button type="button" class="sl dle-sl" data-dle="${esc(x.ma)}">${anh(x)}<strong>${ten(x)}</strong><span class="dle-mt">${loi(x)}</span><em>Xem chi tiết</em></button>`).join(''));
+    const b = $('banner'), l = oBang(); if (!l.length || !b.querySelector('.dots')) return;
+    b.querySelector('.sl').insertAdjacentHTML('beforebegin', l.map(x => `<button type="button" class="sl dle-sl" ${x.laQc ? nutDi(x) : `data-dle="${esc(x.ma)}"`}>${anh(x)}${nhanQc(x)}<strong>${ten(x)}</strong><span class="dle-mt">${loi(x)}</span><em>${nhanNut(x)}</em></button>`).join(''));
     const dots = b.querySelector('.dots'), n = b.querySelectorAll('.sl').length;
     dots.innerHTML = Array.from({ length: n }, (_, i) => `<button data-dot="${i}" aria-label="${i + 1}/${n}"></button>`).join('');
     dots.querySelectorAll('[data-dot]').forEach(d => d.onclick = e => { e.stopPropagation(); showSlide(+d.dataset.dot); runSlides(); });
@@ -56,33 +68,52 @@
 
   // ---- Chi tiet (mo trong cua so san co) va popup ----
   function mo(ma) {
-    const x = ds.find(y => y.ma === ma); if (!x) return;
+    const x = [...ds, ...qc].map(muc).find(y => y.ma === ma); if (!x) return;
     leave(); $('dlg').className = 'dle'; $('dlg').style.removeProperty('--g');
-    $('body').innerHTML = `<div class="dle-dau">${anh(x, 'xMaxYMid slice')}</div><h2>${ten(x)}</h2><p class="dle-loi">${loi(x)}</p><p class="rule">Từ ${ngayVn(x.tu)} đến ${ngayVn(x.den)}</p>`;
+    $('body').innerHTML = `<div class="dle-dau">${anh(x, 'xMaxYMid slice')}</div><h2>${ten(x)}</h2><p class="dle-loi">${loi(x)}</p>${x.tu && x.den ? `<p class="rule">Từ ${ngayVn(x.tu)} đến ${ngayVn(x.den)}</p>` : ''}`;
     open();
   }
-  document.addEventListener('click', e => { const b = e.target.closest?.('[data-dle]'); if (b) { dongPop(); mo(b.dataset.dle); } });
+  document.addEventListener('click', e => {
+    // Bam ra ngoai popup thi dong (van lam viec cua cho vua bam)
+    if (!pop.hidden && !pop.contains(e.target)) dongPop();
+    const b = e.target.closest?.('button'); if (!b) return;
+    if (b.dataset.dle !== undefined) { dongPop(); mo(b.dataset.dle); }
+    else if (b.dataset.dleTrang) location.href = b.dataset.dleTrang;
+    else if (pop.contains(b) && (b.dataset.open || b.dataset.game)) setTimeout(dongPop); // app.js mo cho can toi
+  }, true);
 
   // Popup la the nho khong chan man hinh, nam tren thanh nut duoi. Moi dip toi da mot lan moi ngay tren moi may; khong hien khi dang mo cua so (ca van choi) hay chua tra loi 18 tuoi
   const pop = document.createElement('aside'); pop.className = 'dle-pop'; pop.hidden = true; pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-labelledby', 'dlePopTen'); document.body.append(pop);
   const nho = () => { try { return JSON.parse(localStorage.getItem(NHO)) || {}; } catch { return {}; } };
   const ban = () => !duTuoi || document.hidden || !!document.querySelector('dialog[open]');
-  const chua = () => { const da = nho(); return ds.find(x => da[x.ma] !== day()); };
+  // Da hien hom nay: { ngay, n: { khoa: so lan } }
+  const daXem = () => { const o = nho(); return o.ngay === day() ? o.n || {} : {}; };
+  const chua = () => { const n = daXem(); return oPop().find(x => (n[x.khoa] || 0) < x.gioiHan); };
   function dongPop() { pop.hidden = true; pop.innerHTML = ''; document.body.classList.remove('dle-mo'); }
   function hienPop() {
     henPop = 0; const x = chua(); if (!x || daHien || ban()) return;
     daHien = true; // moi lan mo trang toi da mot popup
-    try { localStorage.setItem(NHO, JSON.stringify({ ...nho(), [x.ma]: day() })); } catch {}
-    pop.innerHTML = `<div class="dle-pop-anh">${anh(x, 'xMaxYMid slice')}</div><div class="dle-pop-chu"><h3 id="dlePopTen">${ten(x)}</h3><p>${loi(x)}</p><button type="button" class="go" data-dle="${esc(x.ma)}">Xem chi tiết</button></div><button type="button" class="dle-dong" aria-label="Đóng">×</button>`;
+    try { localStorage.setItem(NHO, JSON.stringify({ ngay: day(), n: { ...daXem(), [x.khoa]: (daXem()[x.khoa] || 0) + 1 } })); } catch {}
+    pop.innerHTML = `<div class="dle-pop-anh">${anh(x, 'xMaxYMid slice')}</div><div class="dle-pop-chu">${nhanQc(x)}<h3 id="dlePopTen">${ten(x)}</h3><p>${loi(x)}</p><button type="button" class="go" ${x.laQc ? nutDi(x) : `data-dle="${esc(x.ma)}"`}>${nhanNut(x)}</button></div><button type="button" class="dle-dong" aria-label="Đóng">×</button>`;
     pop.querySelector('.dle-dong').onclick = dongPop; pop.hidden = false; document.body.classList.add('dle-mo');
   }
   const hen = () => { if (!henPop && !daHien) henPop = setTimeout(hienPop, 1600); };
   addEventListener('keydown', e => { if (e.key === 'Escape' && !pop.hidden && !document.querySelector('dialog[open]')) dongPop(); });
 
+  // Bien no hu (g/nohu.js) o sanh nam co dinh dung cho hang chu chay: day no xuong duoi hang chu khi hang chu dang thay duoc
+  const tranhChu = () => {
+    const b = document.getElementById('noHu'), t = document.querySelector('.ticker'); if (!b || !t) return;
+    const day_ = t.getBoundingClientRect().bottom, v = b.parentNode === document.body && b.classList.contains('hien') && day_ > 60 ? `${Math.round(day_ + 4)}px` : '';
+    if (b.style.top !== v && (v || !b.classList.contains('ra'))) b.style.top = v; // dang truot ra thi giu nguyen cho
+  };
+  const theoNoHu = new MutationObserver(tranhChu), batNoHu = () => { const b = document.getElementById('noHu'); if (b) theoNoHu.observe(b, { attributes: true, attributeFilter: ['class'] }); };
+  if (document.getElementById('noHu')) batNoHu(); else addEventListener('DOMContentLoaded', batNoHu);
+  addEventListener('scroll', tranhChu, { passive: true });
+
   async function tai() {
     lanTai = Date.now(); cuaAi = window.taiKhoan?.nguoi()?.id;
-    let moi; try { const r = await fetch('/api/lh'); if (!r.ok) return; moi = (await r.json()).ds; } catch { return; }
-    if (JSON.stringify(moi) !== JSON.stringify(ds)) { ds = moi; if (!ds.length) dongPop(); drawBanner(); lobby(); veChu(); }
+    let moi; try { const r = await fetch('/api/lh'); if (!r.ok) return; moi = await r.json(); } catch { return; }
+    if (JSON.stringify([moi.ds, moi.qc]) !== JSON.stringify([ds, qc])) { ds = moi.ds; qc = moi.qc; if (!oPop().length) dongPop(); drawBanner(); lobby(); veChu(); }
     hen();
   }
   // Mo cua so (vao van) thi cat popup; ve sanh thi hoi lai may chu neu doi nguoi hay da lau

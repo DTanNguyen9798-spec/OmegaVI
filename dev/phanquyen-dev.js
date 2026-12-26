@@ -9,6 +9,7 @@ const MUC = [
   m('cuahang', 'Bản DEV', 'Cửa hàng (mô phỏng)', { xem: ['Sổ đơn và đối soát.', 'GET ch'], sua: ['Khóa mua của người chơi. Không mở khóa được.', 'POST ch/khoa'], duyet: ['Giao hoặc hủy đơn chờ, hoàn đơn, mở khóa mua.', 'POST ch/cho', 'POST ch/hoan', 'POST ch/khoa'] }, { chu: 'Đổi gói chip' }),
   m('naprut', 'Bản DEV', 'Nạp, rút, VIP (giả lập)', { xem: ['Giao dịch nạp, lệnh rút, hạng VIP.', 'GET nr'], sua: ['Tài khoản nhận giả, nhân viên phụ trách VIP.', 'POST nr/tk', 'POST nr/vip'], duyet: ['Gán, cộng tay, từ chối giao dịch nạp; duyệt lệnh rút.', 'POST nr/gan', 'POST nr/cong', 'POST nr/tuchoi', 'POST nr/rut'] }, { chu: 'Đổi tỉ giá và mức, tạo thẻ cào' }),
   m('lehoi', 'Bản DEV', 'Sự kiện lễ', { xem: ['Bảy sự kiện lễ: ngày, lời, hình.', 'GET lh'], sua: ['Bật tắt, sửa tên, lời, ngày, tải hình sự kiện lễ.', 'POST lh', 'POST lh/hinh'] }),
+  m('qctrang', 'Bản DEV', 'Popup và bảng quảng cáo của trang', { xem: ['Quảng cáo của chính trang: popup và bảng ở sảnh.', 'GET qct'], sua: ['Thêm, sửa, bật tắt, xóa, tải hình.', 'POST qct', 'POST qct/xoa', 'POST qct/hinh'] }),
   m('marketing', 'Bản DEV', 'Marketing (mô phỏng)', { xem: ['Chiến dịch, nước được duyệt, số theo ngày.', 'GET mk'], sua: ['Tạo, bật tắt, xóa chiến dịch, nhập số, bỏ duyệt nước.', 'POST mk/cd', 'POST mk/bat', 'POST mk/xoa', 'POST mk/ngay', 'POST mk/mau', 'POST mk/nuoc'] }, { chu: 'Duyệt nước được chạy' }),
 ];
 const CHI_CHU = [

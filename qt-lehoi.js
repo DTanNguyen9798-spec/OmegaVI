@@ -10,6 +10,7 @@ const theLe = x => {
     <label class="rong">Lời chúc<textarea name="loi" required minlength="2" maxlength="240" ${khoa}>${esc(x.loi)}</textarea></label>
     <label>Hiện trước ngày lễ (ngày)<input name="truoc" type="number" min="0" max="30" required value="${x.truoc}" ${khoa}></label>
     <label>Hiện sau ngày lễ (ngày)<input name="sau" type="number" min="0" max="30" required value="${x.sau}" ${khoa}></label>
+    <label>Thứ tự popup (số nhỏ hiện trước)<input name="thutu" type="number" min="0" max="999" required value="${x.thutu}" ${khoa}></label>
     <label>Ngày riêng: từ<input name="tu" type="date" value="${esc(x.tu)}" ${khoa}></label>
     <label>Ngày riêng: đến<input name="den" type="date" value="${esc(x.den)}" ${khoa}></label>
     <p class="rong nguon">Để trống ngày riêng thì máy tự tính theo từng năm (Tết Nguyên Đán, Trung Thu theo âm lịch). Ngày riêng dùng tới hết ngày kết thúc, sau đó tự tính lại.</p>
@@ -25,7 +26,7 @@ async function guiHinh(t) {
 async function luu(f, hinh) {
   const x = f.elements, t = x.tep.files[0];
   try {
-    await api('admin/lh', { ma: f.dataset.ma, bat: x.bat.checked, ten: x.ten.value, loi: x.loi.value, tu: x.tu.value, den: x.den.value, truoc: Number(x.truoc.value), sau: Number(x.sau.value), hinh: t ? await guiHinh(t) : hinh });
+    await api('admin/lh', { ma: f.dataset.ma, bat: x.bat.checked, ten: x.ten.value, loi: x.loi.value, tu: x.tu.value, den: x.den.value, truoc: Number(x.truoc.value), sau: Number(x.sau.value), thutu: Number(x.thutu.value), hinh: t ? await guiHinh(t) : hinh });
     await tai(); bao('Đã lưu.');
   } catch (e) { bao(e.message, true); }
 }
