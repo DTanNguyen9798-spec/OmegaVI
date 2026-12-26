@@ -145,6 +145,23 @@ Năm bước của luật:
 Để ý: lạm dụng nhiều tài khoản được nhắc một lần rồi mới cảnh cáo hai lần, khóa ở lần ba (tức lần vi phạm thứ tư). Nếu muốn bỏ lần nhắc đầu thì báo.
 Còn lại: chờ bạn (tiền thật, SMS, điện thoại thật, dữ liệu thật; Xóc Đĩa, Sicbo có tự lắc như Bầu Cua không); máy nghĩ chưa đo Phỏm cấp 4-5 và Liêng.
 
+## Ca `ca-2712-0015` (rạng sáng 27/12 giờ VN, từ 17:15 UTC 26/12)
+Đã làm:
+- **Gói LIVE bỏ hẳn mã ép bài** (yêu cầu ở `yeu-cau-may-choi.md` phần B còn sót): `dong-goi.js` cắt các đoạn có dấu `/*{DEV*/` trong `choi.js`, `quantri.js`; còn sót thì không đóng gói. DEV không đổi. Agent khác đã review và diễn tập.
+- Khuyến mãi nạp (DEV): hoàn đơn mua trước lúc nhận khuyến mãi từng làm rút được tiền nạp đang giữ; đã sửa.
+- Bầu Cua (DEV): không còn tự lắc khi cảnh Xem thử che màn.
+- Bố cục: sảnh, Lô Tô, Thuyền Vượt Sóng (có cả LIVE); Phỏm, Sicbo, Bánh Xe (chỉ DEV).
+- Hai câu thiếu bản dịch, tài liệu theo mã, lệnh thử khôi phục báo tiếng Việt khi bản sao hỏng.
+- Đo máy Phỏm cấp 3 đến 5: cấp 5 tốn khoảng 600 lần CPU mà chưa chứng minh được mạnh hơn cấp 3, nên giữ cấp 3 (`docs/do-tai-may-nghi.md`).
+
+Năm bước của luật:
+1. Test, nhánh dở: cả bộ 1.652/1.652 đạt ở 2f1353a; sau đó chỉ đổi một dòng CSS và tài liệu. Không có nhánh bàn giao mới.
+2. Nạp việc: đối chiếu tài liệu yêu cầu với mã; ra việc gỡ mã ép bài, đã làm. Phần còn lại ở "Chờ bạn".
+3. Giao diện: 45 trò ở ba cỡ màn trên DEV, 8 trò chơi hết ván; các trò khác mới xem màn đầu.
+4. Review độc lập: hai commit cuối của ca trước, phần gỡ mã ép bài, các sửa đụng chip. Diễn tập gói LIVE bằng dữ liệu giả: 45 trò, tắt ngang, sao lưu, khôi phục, chuyển cờ giữ chip, phân quyền; tổng chip khớp.
+5. Thêm test cho từng lỗi.
+Còn lại, không tự làm được: mục "Chờ bạn", dữ liệu thật, điện thoại thật. Phỏm đo chính xác hơn cần 4 đến 5 giờ CPU, chưa đáng.
+
 ## Sẵn sàng (làm từ trên xuống)
 **Ca `ca-2612-0115` (rạng sáng 26/12), đã push:**
 - Ô Keno, lá Phỏm và Mậu Binh, ô Leo Tháp chạm được từ 40px. Mậu Binh vào "Bàn bài" DEV. 132 chuỗi dịch còn thiếu (máy dịch). Chữ tràn ở máy tính, điện thoại ngang.
@@ -177,6 +194,16 @@ Còn lại cần chủ dự án hoặc máy thật: "Chờ bạn", tiền thật
 - Ngày sinh: không hỏi; chặn theo nước và bật/tắt hỏi ngày sinh đều làm trong quản trị.
 - Dịch Điều khoản, Riêng tư: có, chỉnh trong quản trị.
 - Đo tải máy nghĩ: cần biểu đồ, đo chuyên nghiệp, nhiều cấp, cảnh báo quản trị và ước tính doanh thu giảm để bạn chọn; không tự quyết.
+
+Câu mới hoặc còn mở (27/12):
+1. "Tăng tỉ lệ thua": áp cho mọi người chơi hay chỉ người đang nhận khuyến mãi?
+2. Lạm dụng khuyến mãi: bạn chốt cảnh cáo hai lần, lần ba khóa; mã đang nhắc một lần trước, nên khóa ở lần thứ tư. Bỏ lần nhắc không?
+3. Một người đổi số điện thoại rồi nhận khuyến mãi khác thì chiếm cả hai chỗ của máy, người nhà bị từ chối và bị ghi nghi. Giữ vậy hay tính theo người?
+4. Quản trị trừ chip tay khi khách đang dở khuyến mãi: trừ vào phần rút được trước hay phần đang giữ trước? Hiện phần rút được không giảm.
+5. Casino Live: mức tối đa đang tính trên tổng một ván, không phải từng cửa. Đồng ý không?
+6. Xóc Đĩa, Sicbo có tự lắc như Bầu Cua không?
+7. Nhịp bắn cá: 17-42 hay 3-8 viên mỗi giây?
+8. Máy Liêng hiện không tự học để giữ tỉ lệ trả đã đo. Bạn từng yêu cầu mọi trò đều học: có làm cho Liêng không?
 
 Còn lại, chờ bạn lúc làm đến nơi: diễn tập trên dữ liệu thật, điện thoại thật, và mọi việc LIVE.
 
@@ -257,6 +284,7 @@ Còn lại, chờ bạn lúc làm đến nơi: diễn tập trên dữ liệu th
 - 25/12 sáng, "LIVE máy chủ giữ chip" làm xong bước 1 đến 9, cờ `MAY_CHU_GIU_CHIP` mặc định TẮT; review so 184 mục khi cờ tắt, chỉ khác những chỗ cố ý đổi (trang pháp lý, giữ kết nối 65 giây). CHƯA nên bật.
 
 ## Đã tự chọn
+- 27/12, đụng chip (DEV): hoàn đơn cửa hàng mua trước lúc nhận khuyến mãi thì phần rút được giảm đúng số chip thu lại; người có nhiều khuyến mãi nối nhau có thể bị trừ chặt hơn cho tới khi xong điều kiện.
 - 26/12 (ca `ca-2612-0615`), hộp "Tự đặt số chip" ở Casino Live không nhận số dưới mức tối thiểu của bàn: `hoiCuoc` (games.js) nhận thêm tham số mức, mặc định vẫn 10 nên các trò khác không đổi. Kiểm qua mã nguồn (`test/live-hopcuoc.test.js`), chưa chạy giao diện thật.
 - 26/12, mức cược Casino Live (DEV): mức tối thiểu áp cho MỖI CỬA, mức tối đa áp cho TỔNG cược một ván của người đó ở bàn (không phải mỗi cửa). Chọn vậy để khớp dòng "10 - 1tỷ chip" đang hiện ở sảnh. Test máy chủ dùng `mucBan: {}` để giữ cơ chế chung; muc tung ban có test riêng.
 - 26/12, khuyến mãi nạp (DEV): lần vượt hạn mức đầu tiên chỉ nhắc, sau đó mới cảnh cáo 1, 2, 3; hai lần cách nhau ít nhất 5 phút; dấu máy và cảnh cáo giữ một năm, cookie nhận ra máy cũng một năm; hai tài khoản đầu trên cùng máy không còn bị đưa vào hàng nghi; bào cố tình là nút riêng, nút xác nhận thường không đếm. Chi tiết: `docs/chong-bao-khuyen-mai.md`.

@@ -96,6 +96,7 @@ dialog.sk .sk-nd .sk-mot{margin:4px 0;padding:5px 12px}
 #dlg.g-roulette #body>p.rule{grid-row:6}
 #dlg.g-roulette .bn-wheelbox{width:150px;margin:2px auto}
 #dlg.g-roulette .bn-top .msg{font-size:13px;margin:2px 0}
+#dlg.g-roulette:has(>#devBang:not(:empty)) .bn-wheelbox{width:122px} /* bản DEV: thanh Thử kết quả chiếm chỗ, dòng nhắc không bị cắt đáy */
 #dlg.g-roulette #body>.bn-board{grid-column:2;grid-row:1/-1;margin:max(0px,46px - var(--db,0px)) 0 64px;grid-auto-rows:40px;align-self:start}
 #dlg.g-roulette .bn-board button{line-height:1.05;font-size:13px;padding:0}
 #dlg.g-roulette .bn-board small{font-size:8px;line-height:1}
