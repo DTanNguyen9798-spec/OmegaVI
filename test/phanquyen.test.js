@@ -276,6 +276,7 @@ test('nâng người khác lên Chủ phải nhập mật khẩu và mã hai l�
   for (const v of ['ketoan', 'hotro', 'ketoan']) assert.equal((await gui({ vai: v })).st, 200, 'vai khác thì không hỏi'); assert.equal(chua().length, 3); assert.equal((await gui({ vai: 'chu', cua: MK })).st, 200); assert.equal(vaiA(), 'chu'); assert.equal(chua().length, 4); assert.equal(chua()[3].nang, 1); assert.match(chua()[3].nd, /nv_a.*Kế toán → Chủ/);
   assert.match(m.nk().at(-1).detail, /^nv_a: Kế toán → Chủ\. Lý do: thử phân quyền/);
   // Chu da bat hai lop: thieu ma thi khong nang duoc
+  const con = 30000 - Date.now() % 30000; if (con < 10000) await new Promise(r => setTimeout(r, con + 50)); // ma cua buoc truoc het han khi qua moc 30 giay: sat moc thi cho qua moc
   await m.quan('nv_b', 'hotro'); const { ma } = (await chu('POST', 'admin/2lop/tao')).j, bi = Buffer.from([...ma].map(c => 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567'.indexOf(c).toString(2).padStart(5, '0')).join('').match(/.{8}/g).map(x => parseInt(x, 2))); assert.equal((await chu('POST', 'admin/2lop/bat', { ma: PT.maTotp(bi, PT.buocNay() - 1), pass: MK })).st, 200);
   let r = await gui({ ten: 'nv_b', vai: 'chu', cua: MK }); assert.equal(r.st, 401); assert.equal(r.j.can2, true); assert.equal((await gui({ ten: 'nv_b', vai: 'chu', cua: MK, ma: PT.maTotp(bi, PT.buocNay()) })).st, 200);
 });

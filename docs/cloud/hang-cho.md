@@ -216,7 +216,7 @@ Còn lại, không tự làm được: mục "Chờ bạn", dữ liệu thật, 
 - **Sao lưu (có cả LIVE):** bản mang giờ tương lai (đồng hồ máy từng sai) không đẩy bản tốt ra; bản chính hỏng thì vẫn chép bù sang thư mục thứ hai.
 - **Casino Live (có cả LIVE):** chạm đôi "Mang vào bàn" hay ô bàn ở sảnh từng đặt cược ngoài ý; "Đặt lại" chạm đôi hoặc giữ Enter từng đặt nhiều lần; bấm Xóa lúc lệnh đặt đang gửi từng không có tác dụng; đặt ngay sau khi Xóa thì mạng chậm bị mất lệnh; rớt mạng qua ván mới thì "Đặt lại" ra cược cũ hơn. Đã sửa hết. Bàn VIP (DEV) tự nối lại khi máy chủ từ chối.
 - **Trang cũ ghi đè cái mới (DEV):** gói chip vừa đổi giá thì báo xem lại chứ không bán theo giá mới; hai quản trị cùng sửa gói chip, bộ mã, mức phát, nước marketing thì trang cũ bị từ chối, không bật lại thứ vừa tắt; nhân viên lưu phiếu hỗ trợ khi khách vừa viết thêm thì phải đọc lại. Gửi lại cùng một yêu cầu hỗ trợ hay cùng một gói đầu tư do mất mạng thì không thành hai.
-- **Bàn phím (có cả LIVE):** nút vừa bấm giữ focus sau khi màn vẽ lại; Esc lúc mở bảng Tự quay, Tự bắn, Cẩm nang chỉ đóng bảng. Hình thú trên nút Đua Thú không còn méo lúc vừa mở. Tự quay dừng khi ẩn trang, như Thả Bi và Poker.
+- **Bàn phím (có cả LIVE):** nút vừa bấm giữ focus sau khi màn vẽ lại; Esc lúc mở bảng Tự quay, Tự bắn, Cẩm nang chỉ đóng bảng; Enter hay phím cách bỏ qua được hoạt cảnh ở mọi trò. Hình thú trên nút Đua Thú không còn méo lúc vừa mở. Tự quay dừng khi ẩn trang, như Thả Bi và Poker.
 - Số triệu, tỷ ở danh sách người chơi Casino Live dịch đủ 17 tiếng. Ô số dư ở Baccarat, Rồng Hổ, Đua Thú, bắn cá đúng khi đổi trò lúc mạng chậm. Proxy ghi địa chỉ kèm cổng vẫn đếm là một mạng.
 
 Năm bước của luật:
@@ -226,7 +226,7 @@ Năm bước của luật:
 4. Review bởi agent khác người viết, hai vòng: ba phần của ca trước, khuyến mãi nạp, Casino Live, cửa hàng và hỗ trợ, bàn phím và tự quay; rồi chính bản vá của ca này (mô phỏng hoa hồng 400 kịch bản, 0 sai sau khi sửa ca hiếm review tìm ra).
 5. Thêm test cho từng lỗi, trừ ô số dư khi đổi trò và số tiền ở ghế Casino Live (thử bằng trình duyệt hoặc hàm dịch).
 
-Để ý, chưa sửa: nhật ký bị sửa lén đúng dòng cuối thì các bản sao sau đó không tự dọn (mỗi lần đều có cảnh báo, không mất bản tốt); 10 mạng cùng gõ sai có thể khóa đăng nhập một người chơi 15 phút; các trò quay, Rương, Poker, Xóc Đĩa, Thả Bi, Đua Thú chưa có nút bỏ qua hoạt cảnh cho người chỉ dùng bàn phím (việc cho ca sau).
+Để ý, chưa sửa: nhật ký bị sửa lén đúng dòng cuối thì các bản sao sau đó không tự dọn (mỗi lần đều có cảnh báo, không mất bản tốt); 10 mạng cùng gõ sai có thể khóa đăng nhập một người chơi 15 phút.
 
 ## Sẵn sàng (làm từ trên xuống)
 **Ca `ca-2612-0115` (rạng sáng 26/12), đã push:**
@@ -358,6 +358,9 @@ Còn lại, chờ bạn lúc làm đến nơi: diễn tập trên dữ liệu th
 - 25/12 sáng, "LIVE máy chủ giữ chip" làm xong bước 1 đến 9, cờ `MAY_CHU_GIU_CHIP` mặc định TẮT; review so 184 mục khi cờ tắt, chỉ khác những chỗ cố ý đổi (trang pháp lý, giữ kết nối 65 giây). CHƯA nên bật.
 
 ## Đã tự chọn
+- 27/12: tự quay ở mọi trò quay dừng khi ẩn trang, cho khớp với Thả Bi, Poker, bắn cá (lựa chọn ngày 25/12).
+- 27/12: Casino Live, lệnh Xóa không kịp trước giờ khóa thì giữ cược cũ và bỏ cược vừa chạm thêm.
+- 27/12 (DEV): gửi lại đúng một yêu cầu hỗ trợ trong 10 phút thì tính là gửi trùng, trả về phiếu cũ.
 - 27/12, đụng chip (DEV): đổi người giới thiệu thì cả nhánh dưới chuyển theo; hôm qua không trả thêm cho người mới, trong ngày đổi chỉ trả phần tăng thêm, theo hệ số của người mới.
 - 27/12, đụng chip (DEV): xóa tài khoản lúc đang dở khuyến mãi thì bỏ thưởng chưa trả.
 - 27/12: Giảm chuyển động, sau Dằn, Rút, Thu trong 350 mili giây thì chạm vào mức đặt cũng không tính; nút Thu của Diều không bị chặn.

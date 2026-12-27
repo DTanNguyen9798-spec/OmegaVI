@@ -543,12 +543,21 @@ $('dlg').addEventListener('cancel', e => {
 });
 // Ve lai #body xoa mat nut dang chon, nguoi dung ban phim phai Tab lai tu dau: bam bang phim xong thi tra focus ve nut cung ten, khi ban da mo khoa
 {
-  let phim = false, hen = 0, giu = false; // phim: lan thao tac cuoi la ban phim; giu: dang giu phim da bam, chua nha
+  let phim = false, hen = 0, giu = false, tro = ''; // phim: lan thao tac cuoi la ban phim; tro: tro dang mo luc nhan phim (luc 'close' chay thi lop da bi xoa); giu: dang giu phim da bam, chua nha
   const ten = b => { if (b.id) return '#' + CSS.escape(b.id); return Object.entries(b.dataset).map(([k, v]) => `[data-${k.replace(/[A-Z]/g, c => '-' + c.toLowerCase())}="${CSS.escape(v)}"]`).join(''); }; // ghep du: bang Tu quay co nhieu nut cung data-tq, khac data-v
+  // Dang dien thi moi nut deu khoa nen focus o ngoai: Enter hay phim cach la bo qua, nhu cham vao man
+  const boQua = () => {
+    const a = document.activeElement; if (!$('dlg').open || !a || a !== document.body && a !== $('dlg')) return false;
+    const o = document.querySelector('#dlg .sl-big,#dlg .qy-big') || slBusy && $('slBoard') || qyBusy && $('qyBoard') || vtBusy && $('vtBoard') || dtBan && $('dtSan'); if (o) { o.click(); return true; }
+    if (dien.ket) { if (performance.now() - dien.luc > 280) dien.ket(); return true; }
+    if (hdXong) { if (performance.now() - hdLuc > 250) { const f = hdXong; hdXong = null; f(); } return true; }
+    return false;
+  };
   document.addEventListener('pointerdown', () => { phim = false; clearInterval(hen); }, true);
   document.addEventListener('keyup', () => { giu = false; }, true);
   document.addEventListener('keydown', e => {
-    phim = true; if (e.key === 'Tab') clearInterval(hen);
+    phim = true; tro = $('dlg').className?.match?.(/(?:^| )g-(\w+)/)?.[1] ?? ''; if (e.key === 'Tab') clearInterval(hen);
+    if (!e.repeat && (e.key === 'Enter' || e.key === ' ') && boQua()) { e.preventDefault(); giu = true; moLuc = e.timeStamp; return; } // cu bam ke trong 350 ms khong dat van moi, nhu cham doi
     if (e.repeat && giu && (e.key === 'Enter' || e.key === ' ') && e.target?.closest?.('#body button')) e.preventDefault(); // nut vua duoc tra focus: giu phim khong duoc bam tiep
   }, true);
   document.addEventListener('click', e => {
@@ -562,5 +571,5 @@ $('dlg').addEventListener('cancel', e => {
     }, 60);
   }, true);
   // Dong tro: sanh ve lai nen focus cung mat, tra ve o cua tro vua dong
-  $('dlg').addEventListener('close', () => { const id = $('dlg').className.match(/(?:^| )g-(\w+)/)?.[1]; if (phim && id) setTimeout(() => { if (!$('dlg').open && document.activeElement === document.body) for (const b of document.querySelectorAll(`[data-game="${id}"]`)) { b.focus({ preventScroll: true }); if (document.activeElement === b) break; } }, 0); });
+  $('dlg').addEventListener('close', () => { const id = tro; if (phim && id) setTimeout(() => { if (!$('dlg').open && document.activeElement === document.body) for (const b of document.querySelectorAll(`[data-game="${id}"]`)) { b.focus({ preventScroll: true }); if (document.activeElement === b) break; } }, 0); });
 }
