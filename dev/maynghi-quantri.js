@@ -110,10 +110,10 @@
   }
   function chon() {
     const c = d.cfg, op = v => d.muc.map(m => `<option value="${m.ma}"${m.ma === v ? ' selected' : ''}>${esc(m.ten)} (${m.tienlen} ván)</option>`).join('');
-    const bac = (k, nhan) => `<p>${nhan}: từ <input type="number" name="${k}Hang" min="1" max="120" value="${c[k].hang}"> người đợi hoặc p95 từ <input type="number" name="${k}P95" min="1" max="60000" value="${c[k].p95}"> ms thì dùng <select name="${k}Muc">${op(c[k].muc)}</select></p>`;
+    const bac = (k, nhan) => `<p>${nhan}: từ <input type="number" name="${k}Hang" aria-label="${nhan}: số người đợi" min="1" max="120" value="${c[k].hang}"> người đợi hoặc p95 từ <input type="number" name="${k}P95" aria-label="${nhan}: p95 (ms)" min="1" max="60000" value="${c[k].p95}"> ms thì dùng <select name="${k}Muc" aria-label="${nhan}: mức dùng">${op(c[k].muc)}</select></p>`;
     return `<form class="card mn-form" id="mnForm"><p><label><input type="radio" name="che" value="codinh"${c.che === 'codinh' ? ' checked' : ''}> Cố định một mức</label> <label><input type="radio" name="che" value="tu"${c.che === 'tu' ? ' checked' : ''}> Tự hạ khi đông</label></p>
-      <p>Mức lúc bình thường: <select name="muc">${op(c.muc)}</select></p>${bac('nhe', 'Đông')}${bac('nang', 'Rất đông')}<p class="hint">Chỉ hạ khi đông liên tục khoảng 60 giây. p95 chỉ xét khi có từ 20 lệnh trong 20 giây, mỗi người góp tối đa 5 lệnh.</p>
-      <p>Cảnh báo Chủ khi p95 từ <input type="number" name="canhP95" min="1" max="60000" value="${c.canhP95}"> ms, hàng chờ từ <input type="number" name="canhHang" min="1" max="120" value="${c.canhHang}"> người, hoặc có lần báo bận.</p>
+      <p>Mức lúc bình thường: <select name="muc" aria-label="Mức lúc bình thường">${op(c.muc)}</select></p>${bac('nhe', 'Đông')}${bac('nang', 'Rất đông')}<p class="hint">Chỉ hạ khi đông liên tục khoảng 60 giây. p95 chỉ xét khi có từ 20 lệnh trong 20 giây, mỗi người góp tối đa 5 lệnh.</p>
+      <p>Cảnh báo Chủ khi p95 từ <input type="number" name="canhP95" aria-label="Cảnh báo khi p95 từ (ms)" min="1" max="60000" value="${c.canhP95}"> ms, hàng chờ từ <input type="number" name="canhHang" aria-label="Cảnh báo khi số người đợi từ" min="1" max="120" value="${c.canhHang}"> người, hoặc có lần báo bận.</p>
       <p><button class="main">Lưu</button> <span>Đang áp cho ván mới: <b>${esc(ten(d.dangDung))}</b>. Ván đang chơi giữ mức cũ.</span></p></form>`;
   }
   function baoDong() {

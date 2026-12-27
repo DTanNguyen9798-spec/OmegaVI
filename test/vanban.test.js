@@ -100,7 +100,7 @@ test('trang sửa: lưu một form không làm mất chữ đang gõ ở form kh
   const trang = { set innerHTML(_) { form = [taoForm(null, [o('ten', ''), o('reason', '')]), ...['dieukhoan', 'riengtu'].map(m => taoForm(m, [o('noidung', 'gốc ' + lan), o('hieuluc', '2030-01-01'), o('reason', '')]))]; } };
   const ctx = vm.createContext({ esc: String, fmt: String, goc: String, gio: String, bang: () => '', bao() {}, loiTrang(e) { throw e; }, confirm: () => true, $: id => id === 'trang' ? trang : form[0],
     document: { querySelectorAll: s => s === '[data-nap]' ? [] : s.startsWith('#donvi') ? form : form.slice(1) },
-    api: async (p, b) => { if (b) return gui.push(b); lan++; return { homNay: '2030-01-01', dai: [50, 30000], verDonVi: lan, ngu: 'vi', nguTen: { vi: 'Tiếng Việt' }, truong: { ten: '' }, truongTen: { ten: { ten: 'Tên', max: 9 } }, van: ['dieukhoan', 'riengtu'].map(muc => ({ muc, ten: muc, ver: lan * 10, verVi: lan * 10, dang: null, macDinh: '', lichSu: [], moc: ['2030-01-01'], tinh: {}, vi: [] })) }; } });
+    api: async (p, b) => { if (b) return gui.push(b); lan++; return { sua: true, homNay: '2030-01-01', dai: [50, 30000], verDonVi: lan, ngu: 'vi', nguTen: { vi: 'Tiếng Việt' }, truong: { ten: '' }, truongTen: { ten: { ten: 'Tên', max: 9 } }, van: ['dieukhoan', 'riengtu'].map(muc => ({ muc, ten: muc, ver: lan * 10, verVi: lan * 10, dang: null, macDinh: '', lichSu: [], moc: ['2030-01-01'], tinh: {}, vi: [] })) }; } });
   const cho = () => new Promise(r => setImmediate(r)); vm.runInContext(doc('qt-vanban.js'), ctx); await cho();
   const nop = f => f.onsubmit({ preventDefault() {}, target: f });
   form[1].elements.noidung.value = 'đang gõ dở'; form[0].elements.ten.value = 'Tên mới'; nop(form[0]); await cho();

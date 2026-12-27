@@ -218,7 +218,7 @@ Bàn chung|Shared table
 Hình minh họa|Illustration
 Luật|Rules
 Khóa cược|Bets closed
-Mở|Open
+Mở|Result
 Đang nối|Connecting
 Mời đặt cược|Place your bets
 Đã khóa cược|Bets are closed
@@ -1099,6 +1099,13 @@ Số cách bằng tích số ô khớp của từng cột.|The number of ways is
 Huy hiệu thay mọi hình trừ Tem thư.|Badges stand in for anything but the letter.
 # tem trở lên được #|# or more letters give #
 # ngọc trở lên được #|# or more pearls give #
+# · # · # lì xì trở lên được # · # · # lượt miễn phí.|# · # · # or more envelopes give # · # · # free spins.
+# · # · # lì xì trở lên được # · # · # lượt miễn phí, tiền thắng trong đó nhân #.|# · # · # or more envelopes give # · # · # free spins, with wins times #.
+# · # · # ngọc trở lên được # · # · # lượt miễn phí.|# · # · # or more pearls give # · # · # free spins.
+# · # · # ngọc trở lên được # · # · # lượt miễn phí, tiền thắng trong đó nhân #.|# · # · # or more pearls give # · # · # free spins, with wins times #.
+# · # · # tem trở lên được # · # · # lượt miễn phí, tiền thắng trong đó nhân #.|# · # · # or more letters give # · # · # free spins, with wins times #.
+Chip nhận cho một dòng ở mức đặt #, với # · # · # hình liền nhau từ trái sang.|Chips for one line at a bet of #, with # · # · # in a row from the left.
+Chip nhận cho mỗi cách ở mức đặt #, với # · # · # cột liền nhau từ trái sang.|Chips for each way at a bet of #, with # · # · # reels in a row from the left.
 Cuốc bạc thay mọi hình trừ Cục vàng.|Silver pickaxes stand in for anything but the nugget.
 Giữ Vàng|Hold the Gold
 Giữ Vàng: cục vàng đứng yên, được # lượt.|Hold the Gold: nuggets stay put and you get # turns.
@@ -1510,6 +1517,8 @@ Mã bạn đã tạo|Your codes
 Đã đổi|Used
 Riêng cho|Only for
 Quản trị đã khóa|Locked by admin
+Khóa mã|Lock code
+Mở khóa mã|Unlock code
 Chưa tạo mã nào.|You have not created any codes.
 Đã lưu.|Saved.
 Doanh thu nhánh|Branch revenue
@@ -1724,6 +1733,8 @@ Bạn không có mã này.|You do not own this code.
 Quản trị đã khóa mã này.|An admin has locked this code.
 Không có mã này.|No such code.
 Số mã là số nguyên từ # đến #.|The number of codes must be a whole number from # to #.
+Số lượt mỗi mã là số nguyên từ # đến #.|Uses per code must be a whole number from # to #.
+Không thấy tài khoản này.|This account was not found.
 Không có bàn này|No such table
 Bạn đang mở quá nhiều bàn Live.|You have too many Live tables open.
 Bàn Live đang đầy|The Live table is full
@@ -2096,14 +2107,14 @@ const NGU_DS = [['vi', 'Tiếng Việt'], ['en', 'English'], ['zhcn', '简体中
 const NGU = (() => { try { const v = localStorage.getItem('omegavi_lang'); return NGU_DS.some(x => x[0] === v) ? v : 'vi'; } catch { return 'vi'; } })();
 const DAU = /[À-ÖØ-öø-ÿĂăĐđĨĩŨũƠơƯưẠ-ỹ]/, SO = /\d+(?:[.,]\d+)*/g;
 const enSo = n => n.replace(/[.,]/g, (c, i) => /^\d{3}(?!\d)/.test(n.slice(i + 1)) && c === '.' ? ',' : '.');
-const GIU_SO = /^(es|fr|pt|ru|id|de|nl|pap)$/, daDich = new Set(); // cac thu tieng nay viet so nhu tieng Viet: 1.250 va 1,95
+const GIU_SO = /^(es|fr|pt|ru|id|de|nl|pap)$/, soNgu = n => GIU_SO.test(NGU) ? n : enSo(n), daDich = new Set(); // cac thu tieng nay viet so nhu tieng Viet: 1.250 va 1,95
 const enMap = new Map(EN_TU.trim().split('\n').map(l => { const i = l.indexOf('|'); return [l.slice(0, i), l.slice(i + 1)]; }));
 const enBai = s => s.replace(/^đôi thông/, 'pair run').replace(/^đôi (.+)/, 'pair of $1').replace(/^ba con (.+)/, 'three $1').replace(/^tứ quý/, 'four').replace(/^sảnh/, 'straight').replace(/^(\d+) đôi thông.*/, 'run of $1 pairs');
 const EN_MAU = [
   // Cot quay: "9 Thỏ ngọc", "Ủng da 2 cách" (ten hinh da co trong tu dien)
   [/^(\d+) (\D+)$/, (_, n, a) => enMap.has(a) ? `${n} × ${enMap.get(a)}` : null],
   [/^(\D+) (\d+) cách$/, (_, a, n) => enMap.has(a) ? `${enMap.get(a)}: ${n} ${n === '1' ? 'way' : 'ways'}` : null],
-  [/^(\D+) (\d+) cột × ([\d.,]+)(\.?)$/, (_, a, n, m, c) => enMap.has(a) ? `${enMap.get(a)}: ${n} ${n === '1' ? 'reel' : 'reels'} × ${m}${c}` : null],
+  [/^(\D+) (\d+) cột × ([\d.,]+)(\.?)$/, (_, a, n, m, c) => enMap.has(a) ? `${enMap.get(a)}: ${n} ${n === '1' ? 'reel' : 'reels'} × ${enSo(m)}${c}` : null],
   [/^N(\d)$/, (_, a) => 'D' + a],
   [/^(Rồng|Hổ) ([AJQK])$/, (_, a, b) => `${enDich(a)} ${b}`],
   [/^Yêu thích (.+)$/, (_, a) => `Favorite ${enDich(a)}`],
@@ -2127,7 +2138,7 @@ const EN_MAU = [
     if (/^bốc nọc/.test(v)) return `${t} draw${s}`;
     if (/^đang tính/.test(v)) return `${t} ${ban ? 'are' : 'is'} thinking…`;
     if (/^về nhất/.test(v)) return `${t} ${ban ? 'come' : 'comes'} first${v.endsWith('.') ? '.' : ''}`;
-    if (/^ù/.test(v)) return `${t} ${ban ? 'have' : 'has'} a full meld!`;
+    if (/^ù/.test(v)) return `${t} ${ban ? 'have' : 'has'} a full meld${v.endsWith('.') ? '.' : ''}`;
     if (v === 'đánh') return `${t} play${s}`;
     if (/^ăn /.test(v)) return `${t} take${s} ${v.slice(3)}`;
     const m = /^đánh (.+?)( và hạ bài)?(\.?)$/.exec(v);
@@ -2153,7 +2164,7 @@ function enTra(s) {
 function tenSo(s) {
   const n = /^(Tuyết Lan|Tám Nghĩa|Hai Thành|Cáo Lém|Bảy Phong|Út Diễm|Năm Khôi|Bạn) (\d+ lá\.?)$/.exec(s) ?? /^(\D+) (Live)$/.exec(s);
   if (n && enMap.has(n[1])) return `${enMap.get(n[1])} ${enTra(n[2]) ?? n[2]}`;
-  const m = /^(\D+?) ([x×]?\d[\d.,]*)$/.exec(s); return m && enMap.has(m[1]) ? `${enMap.get(m[1])} ${m[2]}` : null;
+  const m = /^(\D+?) ([x×]?\d[\d.,]*)$/.exec(s); return m && enMap.has(m[1]) ? `${enMap.get(m[1])} ${soNgu(m[2])}` : null;
 }
 // Ngon ngu khac tieng Anh: cau co ten, la bai tra theo cac khoa co @ trong bang (khoa cu the hon xet truoc)
 let mauDs;
@@ -2166,12 +2177,12 @@ function mauTra(s) {
   const la = /^(đôi thông|đôi|ba con|tứ quý|sảnh) /;
   for (const [r, v] of mauDs) {
     const m = r.exec(s);
-    if (m) { let i = 1; return v.replace(/@/g, () => { const x = m[i++]; return la.test(x) ? mauTra(x) ?? x : enDich(x); }) + m[m.length - 1]; }
+    if (m) { let i = 1; return v.replace(/@/g, () => { const x = m[i++]; return /^\d[\d.,]*$/.test(x) ? soNgu(x) : la.test(x) ? mauTra(x) ?? x : enDich(x); }) + m[m.length - 1]; }
   }
   // "9 Thỏ ngọc", "Hồng ngọc 3 cột × 1": ten hinh da co trong bang
   const h = /^(\d+) (\D+)$/.exec(s), c = /^(\D+) (\d+) cột × ([\d.,]+)(\.?)$/.exec(s);
   if (h && enMap.has(h[2])) return `${h[1]} × ${enMap.get(h[2])}`;
-  if (c && enMap.has(c[1])) return `${enMap.get(c[1])} ${enTra(c[2] + ' cột ×') ?? c[2] + ' ×'} ${c[3]}${c[4]}`;
+  if (c && enMap.has(c[1])) return `${enMap.get(c[1])} ${enTra(c[2] + ' cột ×') ?? c[2] + ' ×'} ${soNgu(c[3])}${c[4]}`;
   const ca = /^(\D+) (\d+) cách$/.exec(s); if (ca && enMap.has(ca[1])) return `${enMap.get(ca[1])}: ${enTra(ca[2] + ' cách') ?? ca[2]}`;
   const rh = /^(Rồng|Hổ) ([AJQK])$/.exec(s); if (rh) return `${enDich(rh[1])} ${rh[2]}`;
   const n = /^(Tuyết Lan|Tám Nghĩa|Hai Thành|Cáo Lém|Bảy Phong|Út Diễm|Năm Khôi|Bạn): (.+)$/.exec(s), x = n && enTra(n[2]);
@@ -2179,7 +2190,7 @@ function mauTra(s) {
 }
 function enDich(s) {
   // Cau tieng Viet khong dau nao: phai ke ten, neu khong se bi coi la chu nuoc ngoai va bo qua
-  if (!DAU.test(s) && !/\b(chip|Con|Cua|Hoa sen|Nai|Quay|Xem)\b|^N\d$|^\s*(?:Chia \(|(?:Chip:?|Tham gia|Cao|CAO|Long Cung|Bom|Thanh long|THAY|Thua|Chia nhanh|xanh|Xanh \d+)\s*$|Ra \d+ xanh|Bi \d+\/|(?:Heo|Voi|Casino Live|Xung EMP|[\d.,]+tr|Ra \d+, \d+, \d+ con)\s*$)/.test(s)) return s;
+  if (!DAU.test(s) && !/\b(chip|Con|Cua|Hoa sen|Nai|Quay|Xem)\b|^N\d$|^\s*(?:Chia \(|(?:Chip:?|Tham gia|Cao|CAO|Long Cung|Bom|Thanh long|THAY|Thua|Chia nhanh|xong|xanh|Xanh \d+)\s*$|Ra \d+ xanh|Bi \d+\/|(?:Heo|Voi|Casino Live|Xung EMP|[\d.,]+tr|Ra \d+, \d+, \d+ con)\s*$)/.test(s)) return s;
   // Chu da dich co the co dau (Phap, Duc...): khong dich lai, neu khong MutationObserver quay vong
   if (daDich.has(s.trim())) return s;
   const [, a, t, b] = /^(\s*)([\s\S]*?)(\s*)$/.exec(s), gon = t.replace(/\s+/g, ' '), ca = enTra(gon);

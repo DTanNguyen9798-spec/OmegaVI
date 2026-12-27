@@ -247,6 +247,15 @@ test('nhật ký không lộ mã quà, kể cả dòng cũ; dòng của mục ch
   const sot = []; for (const f of ['dautu.js', 'gioithieu.js', 'khuyenmai.js', 'khoiphuc.js', 'datk.js', 'dev/ban-may-chu.js', 'dev/cansoi.js', 'dev/caudao.js', 'dev/maycap.js']) for (const x of doc(f).matchAll(/audit\((?:c\.admin\.name|ai|'\(máy chủ\)'), *(?:[^,']{0,60}\? *)?'([^']+)'(?: *: *'([^']+)')?/g)) for (const v of [x[1], x[2]]) if (v && !DEV.nhatKyChu.includes(v)) sot.push(`${f}: ${v}`); assert.deepEqual(sot, [], 'khai ở NHAT_KY_CHU (dev/phanquyen-dev.js)');
 });
 
+test('khuyến mãi nạp (DEV): nhật ký, cảnh báo nghi lạm dụng chỉ tới người xem được mục đó; dòng đặt lại mật khẩu chỉ Chủ thấy', async t => {
+  const m = await mo(t, taoDev), chu = await m.quan('sep'), quen = await m.vai(chu, 'Trông khuyến mãi', ['nhatky.xem', 'canhbao.xem', 'naprut.xem', 'khuyennap.xem']);
+  for (const v of ['Nghi lạm dụng khuyến mãi', 'Cảnh cáo lạm dụng khuyến mãi', 'Tự khóa tài khoản', 'Gỡ cảnh cáo khuyến mãi', 'Đặt lại mật khẩu']) m.app.audit('(máy chủ)', v, 'KÍN');
+  for (const k of ['km_nghi:1', 'km_vp:2', 'km_khoa:3', 'km_mang:4']) m.app.pt.bao(k, true, 'KÍN ' + k);
+  const dem = async c => { const j = (await c('GET', 'admin/pt')).j; return (j.canhBao ?? []).filter(x => /KÍN/.test(x.nd)).length; }, ql = await m.quan('quan_ly_a', 'quanly'), km = await m.quan('trong_km', quen);
+  assert.equal(await dem(chu), 4); assert.equal(await dem(ql), 0); assert.equal(await dem(km), 4);
+  const nk = async c => (await c('GET', 'admin/audit')).j; assert.match(JSON.stringify(await nk(chu)), /KÍN/); const l = await nk(ql); assert.doesNotMatch(JSON.stringify(l), /KÍN/); assert.match(JSON.stringify(l), /Đăng nhập/);
+});
+
 test('DEV: người xin rút lại được lệnh của mình dù không có quyền duyệt; không rút được lệnh người khác', async t => {
   const m = await mo(t, taoDev, { limits: { canDuyet: 1000 } }), chu = await m.quan('sep'), ma = await m.vai(chu, 'Cộng', ['nguoi.xem', 'sodu.sua']), a = await m.quan('nv_a', ma), b = await m.quan('nv_b', ma), p = await m.nguoi('khach_a'), dau = m.chip(p);
   const id = (await a('POST', 'admin/qt/chinh', { id: p.id, viec: 'cong', dv: 'chip', so: 5000, reason: LY, key: khoa() })).j.choDuyet, rut = (c, id) => c('POST', 'admin/pt/rutlai', { id }).then(r => r.st), tt = () => ({ ...m.app.q('SELECT tt, ai2 FROM pt_duyet WHERE id = ?').get(id) });

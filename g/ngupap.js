@@ -215,7 +215,7 @@ Bàn chung|Mesa kompartí
 Hình minh họa|Ilustrashon
 Luật|Reglanan
 Khóa cược|Apuesta será
-Mở|Habri
+Mở|Resultado
 Đang nối|Ta konektando
 Mời đặt cược|Hinka boso apuesta
 Đã khóa cược|Apuesta a sera
@@ -1096,6 +1096,13 @@ Số cách bằng tích số ô khớp của từng cột.|E kantidat di manera 
 Huy hiệu thay mọi hình trừ Tem thư.|Plachinan ta remplasá tur kos ménos e karta.
 # tem trở lên được #|# òf mas karta ta duna #
 # ngọc trở lên được #|# òf mas pèrla ta duna #
+# · # · # lì xì trở lên được # · # · # lượt miễn phí.|# · # · # òf mas envelòp ta duna # · # · # bira grátis.
+# · # · # lì xì trở lên được # · # · # lượt miễn phí, tiền thắng trong đó nhân #.|# · # · # òf mas envelòp ta duna # · # · # bira grátis ku gananshi biaha #.
+# · # · # ngọc trở lên được # · # · # lượt miễn phí.|# · # · # òf mas pèrla ta duna # · # · # bira grátis.
+# · # · # ngọc trở lên được # · # · # lượt miễn phí, tiền thắng trong đó nhân #.|# · # · # òf mas pèrla ta duna # · # · # bira grátis ku gananshi biaha #.
+# · # · # tem trở lên được # · # · # lượt miễn phí, tiền thắng trong đó nhân #.|# · # · # òf mas karta ta duna # · # · # bira grátis ku gananshi biaha #.
+Chip nhận cho một dòng ở mức đặt #, với # · # · # hình liền nhau từ trái sang.|Chip pa un liña na apuesta #, ku # · # · # siguí for di robes.
+Chip nhận cho mỗi cách ở mức đặt #, với # · # · # cột liền nhau từ trái sang.|Chip pa kada manera na apuesta #, ku # · # · # rol siguí for di robes.
 Cuốc bạc thay mọi hình trừ Cục vàng.|Piki di plata ta remplasá tur kos ménos e pida oro.
 Giữ Vàng|Wanta e Oro
 Giữ Vàng: cục vàng đứng yên, được # lượt.|Wanta e Oro: e pidanan ta keda i bo ta haña # turno.
@@ -1481,6 +1488,8 @@ Mã bạn đã tạo|Bo kódigonan
 Đã đổi|Usá
 Riêng cho|Solamente pa
 Quản trị đã khóa|Blòkiá pa atministradó
+Khóa mã|Blòkia kódigo
+Mở khóa mã|Desblòkia kódigo
 Chưa tạo mã nào.|Bo no a krea ningun kódigo.
 Đã lưu.|Wardá.
 Doanh thu nhánh|Benta di e rama
@@ -1828,6 +1837,8 @@ Bạn không có mã này.|E kódigo ei no ta di bo.
 Quản trị đã khóa mã này.|Un atministradó a blòkia e kódigo aki.
 Không có mã này.|E kódigo ei no ta eksistí.
 Số mã là số nguyên từ # đến #.|Kantidat di kódigo mester ta un number kompleto di # te #.
+Số lượt mỗi mã là số nguyên từ # đến #.|Uso pa kódigo mester ta un number kompleto di # te #.
+Không thấy tài khoản này.|No a haña e kuenta aki.
 Không có bàn này|E mesa ei no ta eksistí
 Bạn đang mở quá nhiều bàn Live.|Bo tin muchu mesa Live habrí.
 Bàn Live đang đầy|E mesa Live ta yen
@@ -2364,7 +2375,7 @@ Còn #/# ván|Falta #/# ronda
 Loạt này:|E seri aki:
 Đã chơi #/# ván.|A hunga #/# ronda.
 Mỗi lần đặt thêm tối đa # chip một cửa|Kada biaha bo por agregá máksimo # chip pa kaha
-# - #tỷ chip|# - #.000 mion chip
+# - #tỷ chip|# - # mil mion chip
 Đang mở|Resultado
 Lọc bàn|Filtra mesa
 Xúc xắc, xóc đĩa|Dobbel i moneda
@@ -2675,7 +2686,7 @@ Ghế đang để máy tự chơi.|E asiento aki ta hunga outomátiko.
 Bật "Tự đánh" trước.|Sende "Hunga outomátiko" promé.
 Ván này đã xong.|E ronde aki a kaba.
 Chờ người chơi chia ván mới.|Warda te ora un hungadó parti un ronde nobo.
-Các máy trong phòng đã đầy.|Tur mákina den e kamber ta okupá.
+Các máy trong phòng đã đầy.|Tur asiento di bot den e kamber ta okupá.
 (tự đánh)|(outomátiko)
 Vào bàn (DEV)|Drenta mesa (DEV)
 (điểm danh đang tạm dừng)|(registro na pousa)
@@ -2797,9 +2808,9 @@ Xung EMP|Pulso EMP
 # - #tr chip|# - # mion chip
 #k - #k chip|# mil - # mil chip
 #k - #tr chip|# mil - # mion chip
-#k - #tỷ chip|# mil - #.000 mion chip
+#k - #tỷ chip|# mil - # mil mion chip
 #tr - #tr chip|# mion - # mion chip
-#tr - #tỷ chip|# mion - #.000 mion chip
+#tr - #tỷ chip|# mion - # mil mion chip
 Lý do|Motibu
 -# USD giả lập|-# USD simulá
 Cam kết ván tới|Kompromiso di e próksimo ronda

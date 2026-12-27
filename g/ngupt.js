@@ -215,7 +215,7 @@ Bàn chung|Mesa compartilhada
 Hình minh họa|Ilustração
 Luật|Regras
 Khóa cược|Apostas encerradas
-Mở|Abrir
+Mở|Sorteio
 Đang nối|Conectando
 Mời đặt cược|Façam suas apostas
 Đã khóa cược|Apostas encerradas
@@ -1096,6 +1096,13 @@ Số cách bằng tích số ô khớp của từng cột.|O número de formas s
 Huy hiệu thay mọi hình trừ Tem thư.|Distintivos substituem tudo menos a carta.
 # tem trở lên được #|# ou mais cartas dão #
 # ngọc trở lên được #|# ou mais pérolas dão #
+# · # · # lì xì trở lên được # · # · # lượt miễn phí.|# · # · # ou mais envelopes dão # · # · # giros grátis.
+# · # · # lì xì trở lên được # · # · # lượt miễn phí, tiền thắng trong đó nhân #.|# · # · # ou mais envelopes dão # · # · # giros grátis com prêmios multiplicados por #.
+# · # · # ngọc trở lên được # · # · # lượt miễn phí.|# · # · # ou mais pérolas dão # · # · # giros grátis.
+# · # · # ngọc trở lên được # · # · # lượt miễn phí, tiền thắng trong đó nhân #.|# · # · # ou mais pérolas dão # · # · # giros grátis com prêmios multiplicados por #.
+# · # · # tem trở lên được # · # · # lượt miễn phí, tiền thắng trong đó nhân #.|# · # · # ou mais cartas dão # · # · # giros grátis com prêmios multiplicados por #.
+Chip nhận cho một dòng ở mức đặt #, với # · # · # hình liền nhau từ trái sang.|Fichas de uma linha com aposta de #, com # · # · # seguidos a partir da esquerda.
+Chip nhận cho mỗi cách ở mức đặt #, với # · # · # cột liền nhau từ trái sang.|Fichas por forma com aposta de #, com # · # · # rolos seguidos a partir da esquerda.
 Cuốc bạc thay mọi hình trừ Cục vàng.|Picaretas de prata substituem tudo menos a pepita.
 Giữ Vàng|Segure o Ouro
 Giữ Vàng: cục vàng đứng yên, được # lượt.|Segure o Ouro: as pepitas ficam e você tem # tentativas.
@@ -1481,6 +1488,8 @@ Mã bạn đã tạo|Os seus códigos
 Đã đổi|Usados
 Riêng cho|Só para
 Quản trị đã khóa|Bloqueado pelo administrador
+Khóa mã|Bloquear código
+Mở khóa mã|Desbloquear código
 Chưa tạo mã nào.|Ainda não criou códigos.
 Đã lưu.|Guardado.
 Doanh thu nhánh|Vendas do ramo
@@ -1828,6 +1837,8 @@ Bạn không có mã này.|Esse código não é seu.
 Quản trị đã khóa mã này.|O administrador bloqueou este código.
 Không có mã này.|Esse código não existe.
 Số mã là số nguyên từ # đến #.|A quantidade de códigos deve ser um inteiro de # a #.
+Số lượt mỗi mã là số nguyên từ # đến #.|Os usos por código devem ser um inteiro de # a #.
+Không thấy tài khoản này.|Esta conta não foi encontrada.
 Không có bàn này|Essa mesa não existe
 Bạn đang mở quá nhiều bàn Live.|Você tem mesas Live demais abertas.
 Bàn Live đang đầy|A mesa Live está cheia
@@ -2675,7 +2686,7 @@ Ghế đang để máy tự chơi.|O lugar está em jogo automático.
 Bật "Tự đánh" trước.|Ative primeiro "Jogo automático".
 Ván này đã xong.|Esta rodada acabou.
 Chờ người chơi chia ván mới.|Aguarde um jogador dar uma nova rodada.
-Các máy trong phòng đã đầy.|As máquinas da sala estão cheias.
+Các máy trong phòng đã đầy.|Os lugares de bots da sala estão cheios.
 (tự đánh)|(jogo automático)
 Vào bàn (DEV)|Entrar na mesa (DEV)
 (điểm danh đang tạm dừng)|(check-in pausado)

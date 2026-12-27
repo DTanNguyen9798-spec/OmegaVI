@@ -57,8 +57,9 @@ function ve() {
   document.querySelectorAll('[data-muc]').forEach((b, i) => { const v = nutMuc()[i]; b.hidden = v > khoang[1]; b.dataset.muc = v; b.textContent = fmt(v); b.classList.toggle('main', v === muc); });
 }
 async function gui(duong, b) { try { const t = await api(duong, { uid, ...b }); if (t.van === S.van) S.toi = t; bao(''); ve(); return true; } catch (e) { bao(e.message, true); } } // tra loi cua van cu toi muon thi bo
+const viToi = async () => { const s = await api('state'); if (!s.user) throw Object.assign(new Error('Phiên đã hết, hãy đăng nhập lại.'), { status: 401 }); return s; };
 // Khoa hai nut trong luc gui: bam hai lan khong mang chip hai lan
-async function chuyen(duong, b) { const nut = [...document.querySelectorAll('#nap button')]; nut.forEach(x => { x.disabled = true; }); try { const s = await api('state'); const r = await api(duong, { uid: s.user.id, ver: s.ver, ...b }); S.toi.chip = r.live; bao(r.chip < 0 ? 'Đã mang chip vào bàn.' : 'Đã mang chip về ví.'); ve(); } catch (e) { bao(e.message, true); } nut.forEach(x => { x.disabled = false; }); }
+async function chuyen(duong, b) { const nut = [...document.querySelectorAll('#nap button')]; nut.forEach(x => { x.disabled = true; }); try { const s = await viToi(); const r = await api(duong, { uid: s.user.id, ver: s.ver, ...b }); S.toi.chip = r.live; bao(r.chip < 0 ? 'Đã mang chip vào bàn.' : 'Đã mang chip về ví.'); ve(); } catch (e) { bao(e.message, true); } nut.forEach(x => { x.disabled = false; }); }
 function noi() {
   es = new EventSource('/api/live/nghe?ban=' + BAN);
   const nghe = (ten, fn) => es.addEventListener(ten, e => { fn(JSON.parse(e.data)); ve(); }), pha = (p, g) => { S.pha = p; S.van = g.van ?? S.van; S.den = Date.now() + (g.con ?? 0); };
@@ -77,7 +78,7 @@ function noi() {
 async function hetHang(mat) {
   $('trang').innerHTML = `<div class="card">${mat ? '<p>Hạng của bạn đã đổi nên bạn không còn vào được bàn riêng.</p>' : ''}<p>Bàn riêng mở từ hạng Vàng. Bàn Rồng Hổ chung có cùng luật và tỉ lệ trả.</p></div>
     <div class="card" id="conChip" hidden><p><span>Chip ở bàn</span>: <b id="chipCon" data-goc></b></p><p>Chip này vẫn là của bạn. Bấm nút dưới đây để lấy về, hoặc dùng ở các bàn Casino Live chung.</p><p id="choKq" role="status"></p><button id="veVi">Mang hết về ví</button></div>`;
-  $('veVi').onclick = async () => { try { const s = await api('state'); await api('live/rut', { uid: s.user.id, ver: s.ver }); bao('Đã mang chip về ví.'); await xem(); } catch (e) { bao(e.message, true); } };
+  $('veVi').onclick = async () => { try { const s = await viToi(); await api('live/rut', { uid: s.user.id, ver: s.ver }); bao('Đã mang chip về ví.'); await xem(); } catch (e) { bao(e.message, true); } };
   const xem = async () => {
     const t = (await api('live')).toi ?? { chip: 0, treo: 0 };
     $('conChip').hidden = !t.chip && !t.treo; $('chipCon').textContent = fmt(t.chip); $('veVi').disabled = !t.chip;

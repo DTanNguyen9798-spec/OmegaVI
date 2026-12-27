@@ -215,7 +215,7 @@ Bàn chung|Gemeinsamer Tisch
 Hình minh họa|Illustration
 Luật|Regeln
 Khóa cược|Einsätze geschlossen
-Mở|Öffnen
+Mở|Ergebnis
 Đang nối|Verbindung wird aufgebaut
 Mời đặt cược|Bitte setzen
 Đã khóa cược|Nichts geht mehr
@@ -1096,6 +1096,13 @@ Số cách bằng tích số ô khớp của từng cột.|Die Zahl der Wege sin
 Huy hiệu thay mọi hình trừ Tem thư.|Abzeichen ersetzen alles außer dem Brief.
 # tem trở lên được #|# oder mehr Briefe geben #
 # ngọc trở lên được #|# oder mehr Perlen geben #
+# · # · # lì xì trở lên được # · # · # lượt miễn phí.|# · # · # oder mehr Umschläge geben # · # · # Freidrehs.
+# · # · # lì xì trở lên được # · # · # lượt miễn phí, tiền thắng trong đó nhân #.|# · # · # oder mehr Umschläge geben # · # · # Freidrehs mit Gewinnen mal #.
+# · # · # ngọc trở lên được # · # · # lượt miễn phí.|# · # · # oder mehr Perlen geben # · # · # Freidrehs.
+# · # · # ngọc trở lên được # · # · # lượt miễn phí, tiền thắng trong đó nhân #.|# · # · # oder mehr Perlen geben # · # · # Freidrehs mit Gewinnen mal #.
+# · # · # tem trở lên được # · # · # lượt miễn phí, tiền thắng trong đó nhân #.|# · # · # oder mehr Briefe geben # · # · # Freidrehs mit Gewinnen mal #.
+Chip nhận cho một dòng ở mức đặt #, với # · # · # hình liền nhau từ trái sang.|Chips für eine Linie bei Einsatz #, mit # · # · # in Folge von links.
+Chip nhận cho mỗi cách ở mức đặt #, với # · # · # cột liền nhau từ trái sang.|Chips je Weg bei Einsatz #, mit # · # · # Walzen in Folge von links.
 Cuốc bạc thay mọi hình trừ Cục vàng.|Silberhacken ersetzen alles außer dem Nugget.
 Giữ Vàng|Gold halten
 Giữ Vàng: cục vàng đứng yên, được # lượt.|Gold halten: Nuggets bleiben liegen und du hast # Versuche.
@@ -1481,6 +1488,8 @@ Mã bạn đã tạo|Deine Codes
 Đã đổi|Genutzt
 Riêng cho|Nur für
 Quản trị đã khóa|Vom Admin gesperrt
+Khóa mã|Code sperren
+Mở khóa mã|Code entsperren
 Chưa tạo mã nào.|Du hast noch keine Codes erstellt.
 Đã lưu.|Gespeichert.
 Doanh thu nhánh|Umsatz des Zweigs
@@ -1828,6 +1837,8 @@ Bạn không có mã này.|Dieser Code gehört dir nicht.
 Quản trị đã khóa mã này.|Ein Admin hat diesen Code gesperrt.
 Không có mã này.|Diesen Code gibt es nicht.
 Số mã là số nguyên từ # đến #.|Die Anzahl der Codes muss eine ganze Zahl von # bis # sein.
+Số lượt mỗi mã là số nguyên từ # đến #.|Die Nutzungen je Code müssen eine ganze Zahl von # bis # sein.
+Không thấy tài khoản này.|Dieses Konto wurde nicht gefunden.
 Không có bàn này|Diesen Tisch gibt es nicht
 Bạn đang mở quá nhiều bàn Live.|Du hast zu viele Live-Tische offen.
 Bàn Live đang đầy|Der Live-Tisch ist voll

@@ -604,7 +604,7 @@ Ghế đang để máy tự chơi.|This seat is on auto-play.
 Bật "Tự đánh" trước.|Turn on "Auto play" first.
 Ván này đã xong.|This round is over.
 Chờ người chơi chia ván mới.|Wait for a player to deal a new round.
-Các máy trong phòng đã đầy.|All machines in the room are taken.
+Các máy trong phòng đã đầy.|All bot seats in the room are taken.
 (tự đánh)|(auto play)
 Vào bàn (DEV)|Join table (DEV)
 (điểm danh đang tạm dừng)|(check-in is paused)

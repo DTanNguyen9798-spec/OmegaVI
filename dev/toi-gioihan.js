@@ -29,7 +29,7 @@ window.addEventListener('toiSanSang', async ({ detail: { uid, api, tao, vi, gio,
     };
     o.append(f, tao('h2', 'Tự khóa đặt cược'));
     if (d.khoa) o.append(tao('p', `Đang khóa tới ${gio(d.khoa)}.`, 'ep'));
-    const chon = tao('select');
+    const chon = tao('select'); chon.ariaLabel = 'Thời hạn tự khóa';
     for (const [n, ten] of [[1, '24 giờ'], [7, '7 ngày'], [30, '30 ngày'], [180, '6 tháng'], [365, '1 năm'], [36500, 'Vĩnh viễn']]) { const x = tao('option', ten); x.value = n; chon.append(x); }
     const nut = tao('button', 'Tự khóa');
     nut.onclick = () => { if (confirm('Đã khóa thì không ai mở sớm được, kể cả quản trị. Khóa?')) api('POST', 'gioihan/khoa', { uid, ngay: Number(chon.value), dongY: true }).then(ve, loi); };

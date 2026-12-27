@@ -77,7 +77,8 @@ const LeTruong = (() => {
     if (o.name === 'lienket' && o.form.elements.ngoai) o.form.elements.ngoai.value = '';
     if (o.name === 'ngoai' && o.value.trim() && o.form.elements.lienket) o.form.elements.lienket.value = '';
     if (o.name !== 'tep') return;
-    const f = o.files[0], cho = o.form.querySelector('[data-canh]'); cho.textContent = '';
+    const f = o.files[0], cho = o.form.querySelector('[data-canh]'); if (!cho) return; // o tep cua form khac (su kien, doi tac quang cao)
+    cho.textContent = '';
     if (!f) return;
     const t = { byte: f.size, loai: loaiTep(f) }; cho.textContent = canhBao(t);
     if (t.loai !== 'video') return;

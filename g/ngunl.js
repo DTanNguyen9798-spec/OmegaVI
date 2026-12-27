@@ -215,7 +215,7 @@ Bàn chung|Gedeelde tafel
 Hình minh họa|Illustratie
 Luật|Regels
 Khóa cược|Inzetten gesloten
-Mở|Openen
+Mở|Uitslag
 Đang nối|Bezig met verbinden
 Mời đặt cược|Zet in
 Đã khóa cược|Inzetten is gesloten
@@ -1096,6 +1096,13 @@ Số cách bằng tích số ô khớp của từng cột.|Het aantal manieren i
 Huy hiệu thay mọi hình trừ Tem thư.|Penningen vervangen alles behalve de brief.
 # tem trở lên được #|# of meer brieven geven #
 # ngọc trở lên được #|# of meer parels geven #
+# · # · # lì xì trở lên được # · # · # lượt miễn phí.|# · # · # of meer enveloppen geven # · # · # gratis draaien.
+# · # · # lì xì trở lên được # · # · # lượt miễn phí, tiền thắng trong đó nhân #.|# · # · # of meer enveloppen geven # · # · # gratis draaien met winst keer #.
+# · # · # ngọc trở lên được # · # · # lượt miễn phí.|# · # · # of meer parels geven # · # · # gratis draaien.
+# · # · # ngọc trở lên được # · # · # lượt miễn phí, tiền thắng trong đó nhân #.|# · # · # of meer parels geven # · # · # gratis draaien met winst keer #.
+# · # · # tem trở lên được # · # · # lượt miễn phí, tiền thắng trong đó nhân #.|# · # · # of meer brieven geven # · # · # gratis draaien met winst keer #.
+Chip nhận cho một dòng ở mức đặt #, với # · # · # hình liền nhau từ trái sang.|Chips voor één lijn bij inzet #, met # · # · # op rij vanaf links.
+Chip nhận cho mỗi cách ở mức đặt #, với # · # · # cột liền nhau từ trái sang.|Chips per manier bij inzet #, met # · # · # rollen op rij vanaf links.
 Cuốc bạc thay mọi hình trừ Cục vàng.|Zilveren houwelen vervangen alles behalve de klomp.
 Giữ Vàng|Houd het Goud
 Giữ Vàng: cục vàng đứng yên, được # lượt.|Houd het Goud: klompen blijven liggen en je krijgt # beurten.
@@ -1481,6 +1488,8 @@ Mã bạn đã tạo|Jouw codes
 Đã đổi|Gebruikt
 Riêng cho|Alleen voor
 Quản trị đã khóa|Geblokkeerd door beheerder
+Khóa mã|Code blokkeren
+Mở khóa mã|Code deblokkeren
 Chưa tạo mã nào.|Je hebt nog geen codes gemaakt.
 Đã lưu.|Opgeslagen.
 Doanh thu nhánh|Omzet van de tak
@@ -1828,6 +1837,8 @@ Bạn không có mã này.|Die code is niet van jou.
 Quản trị đã khóa mã này.|Een beheerder heeft deze code geblokkeerd.
 Không có mã này.|Die code bestaat niet.
 Số mã là số nguyên từ # đến #.|Het aantal codes moet een geheel getal van # tot # zijn.
+Số lượt mỗi mã là số nguyên từ # đến #.|Het gebruik per code moet een geheel getal van # tot # zijn.
+Không thấy tài khoản này.|Dit account is niet gevonden.
 Không có bàn này|Die tafel bestaat niet
 Bạn đang mở quá nhiều bàn Live.|Je hebt te veel Live-tafels open.
 Bàn Live đang đầy|De Live-tafel is vol
@@ -2675,7 +2686,7 @@ Ghế đang để máy tự chơi.|Deze plaats speelt automatisch.
 Bật "Tự đánh" trước.|Zet eerst "Automatisch spelen" aan.
 Ván này đã xong.|Deze ronde is voorbij.
 Chờ người chơi chia ván mới.|Wacht tot een speler opnieuw deelt.
-Các máy trong phòng đã đầy.|Alle machines in de kamer zijn bezet.
+Các máy trong phòng đã đầy.|Alle botplaatsen in de kamer zijn bezet.
 (tự đánh)|(automatisch)
 Vào bàn (DEV)|Aan tafel (DEV)
 (điểm danh đang tạm dừng)|(inchecken gepauzeerd)

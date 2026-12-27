@@ -26,7 +26,7 @@ function gan({ store, Err, player, admin, getPlayer, reason, cfg, them, qt, bao,
   if (!q("SELECT 1 FROM pragma_table_info('km_bo') WHERE name = 'tinh'").get()) db.exec('ALTER TABLE km_bo ADD COLUMN tinh INTEGER NOT NULL DEFAULT 0');
   const nk = (vai, ai, viec, bo, ma, nd = '') => q('INSERT INTO km_nk(at, vai, ai, viec, bo, ma, nd) VALUES(?, ?, ?, ?, ?, ?, ?)').run(Date.now(), vai, ai, viec, bo, ma, nd);
   const ten = pid => pid == null ? null : q('SELECT name FROM players WHERE id = ?').get(pid)?.name ?? `#${pid}`;
-  const tim = v => { const p = typeof v === 'string' && q("SELECT id FROM players WHERE key = ? AND loai = 'nguoi'").get(v.normalize('NFKC').trim().toLowerCase()); if (!p) loi(404, `Không thấy người chơi ${String(v).slice(0, 30)}.`); return p.id; };
+  const tim = v => { const p = typeof v === 'string' && q("SELECT id FROM players WHERE key = ? AND loai = 'nguoi'").get(v.normalize('NFKC').trim().toLowerCase()); if (!p) loi(404, `Không thấy người chơi ${typeof v === 'string' ? v.slice(0, 30) : 'này'}.`); return p.id; };
   const bo = id => { const b = Number.isSafeInteger(id) && q('SELECT * FROM km_bo WHERE id = ?').get(id); if (!b) loi(404, 'Không có bộ mã này.'); return { ...b, caps: JSON.parse(b.caps), dl: JSON.parse(b.dl) }; };
 
   // Nhat ky chi giu ma so (#id), ten tra luc doc: xoa tai khoan thi ten khong con sot trong so chi them
@@ -216,7 +216,7 @@ function gan({ store, Err, player, admin, getPlayer, reason, cfg, them, qt, bao,
       return { ds };
     }),
     'POST /api/dl/khoa': player(1024, c => {
-      const m = q('SELECT * FROM km_ma WHERE ma = ?').get(String(c.body.ma)); chiDaiLy(c.player.id);
+      const m = q('SELECT * FROM km_ma WHERE ma = ?').get(typeof c.body.ma === 'string' ? c.body.ma : ''); chiDaiLy(c.player.id);
       if (!m || m.chu !== c.player.id) loi(404, 'Bạn không có mã này.');
       if (typeof c.body.khoa !== 'boolean') loi(400, 'Dữ liệu không hợp lệ');
       if (m.khoa === 2) loi(403, 'Quản trị đã khóa mã này.');
@@ -262,7 +262,7 @@ function gan({ store, Err, player, admin, getPlayer, reason, cfg, them, qt, bao,
       return { more: l.length > 50, list: l.slice(0, 50) };
     }),
     'POST /api/admin/km/khoa': admin(c => {
-      const m = q('SELECT * FROM km_ma WHERE ma = ?').get(String(c.body.ma)); if (!m) loi(404, 'Không có mã này.');
+      const m = q('SELECT * FROM km_ma WHERE ma = ?').get(typeof c.body.ma === 'string' ? c.body.ma : ''); if (!m) loi(404, 'Không có mã này.');
       if (typeof c.body.khoa !== 'boolean') loi(400, 'Dữ liệu không hợp lệ');
       q('UPDATE km_ma SET khoa = ? WHERE ma = ?').run(c.body.khoa ? 2 : 0, m.ma); nk('qt', c.admin.name, c.body.khoa ? 'Khóa mã' : 'Mở mã', m.bo, m.ma); audit(c.admin.name, c.body.khoa ? 'Khóa mã khuyến mãi' : 'Mở mã khuyến mãi', m.ma);
       return {};

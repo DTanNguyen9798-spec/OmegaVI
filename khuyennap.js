@@ -68,9 +68,10 @@ function gan({ store, Err, lim, player, admin, reason, getPlayer, qt, bao, dung,
     if (nghiCua(pid)) return false;
     const hang = q('SELECT * FROM nr_km_cho WHERE pid = ? ORDER BY id').all(pid), k = cau(), ds = dangCua(pid); let doi = false;
     if (!hang.length && !ds.some(x => x.da >= x.can)) return false;
-    const them = hang.reduce((s, r) => s + tinhVan(r, k), 0), gan = Math.min(...ds.map(x => x.can - x.da));
+    const kv = new Map(hang.map(r => [r.id, r.cau ? JSON.parse(r.cau) : k])), them = hang.reduce((s, r) => s + tinhVan(r, kv.get(r.id)), 0), gan = Math.min(...ds.map(x => x.can - x.da));
     if (ds.length && soi(pid, them >= gan)) return false; // luon soi truoc khi mot khuyen mai kip xong
     for (const r of hang) {
+      const k = kv.get(r.id); // luat luc van xong: van bi giu vi nghi khong doi theo cau hinh sua sau do
       const mo = ds.filter(x => x.da < x.can), hop = mo.filter(x => !r.van || r.van >= x.tu); // van Live mo truoc luc nhan thi khong tinh
       const t = hop.length ? Math.min(k.tranChip || Infinity, tinhVan(r, k)) : 0; let con = t, tiep = false;
       // Moi khuyen mai nhan tu mot van nhieu nhat theo tran cua CHINH no, khong thi cai phai cuoc it xong trong vai van nho tran cua cai phai cuoc nhieu.
@@ -143,7 +144,7 @@ function gan({ store, Err, lim, player, admin, reason, getPlayer, qt, bao, dung,
   const ctCong = ct => ({ id: ct.id, ten: ct.ten, pt: ct.pt, tran: ct.tran, min: ct.min, tu: ct.tu, den: ct.den, tile: ct.tile, tinh: ct.tinh, don: !!ct.don });
   function cuaNguoi(p, req) {
     const conLuot = x => xm.luot(p.id, x.id) < x.lan; // da nhan bang tai khoan da xoa thi khong hien nua
-    const k = cau(), ct = ctDs().filter(x => x.bat && (!x.den || ngayCua(Date.now()) <= x.den)), ds = dangCua(p.id);
+    const k = cau(), ct = ctDs().filter(x => x.bat), ds = dangCua(p.id);
     const nap = q("SELECT gd, at, chip FROM nr_xl WHERE pid = ? AND kq = 'cong' AND at > ? AND NOT EXISTS (SELECT 1 FROM nr_km k WHERE k.gd = nr_xl.gd) ORDER BY gd DESC LIMIT 5").all(p.id, Date.now() - HAN_NHAN);
     return {
       congDon: k.congDon, xm: xm.cua(p.id, req), ct: ct.filter(x => coHan(x) && conLuot(x) && daNhan(x.id) < x.suat).map(ctCong),
@@ -203,7 +204,7 @@ function gan({ store, Err, lim, player, admin, reason, getPlayer, qt, bao, dung,
       if (nghiCua(p.id)) { setImmediate(() => { try { store.tx(() => soi(p.id, true)); } catch {} }); loi(400, 'Khuyến mãi của bạn đang được xem xét, chưa nhận thêm được.'); }
       const luc = Date.now(), k = cau(), th = ct.map(y => thuongCua(y, nap)), can = tinhCan(ct.map((y, i) => ({ thuong: th[i], tile: y.tile, tinh: y.tinh, don: !!y.don })), nap, k.congDon);
       const goi = q(`SELECT ${vonGoi('?1')} n`).get(p.id).n, con = Math.max(0, conCua(getPlayer(p.id), goi) - nap); // von trong goi dau tu la chip cua minh, se quay ve vi
-      q('INSERT INTO nr_km_dot VALUES(?, ?) ON CONFLICT(pid) DO UPDATE SET duoc = excluded.duoc').run(p.id, con);
+      q('INSERT INTO nr_km_dot(pid, duoc, tu) VALUES(?, ?, ?) ON CONFLICT(pid) DO UPDATE SET duoc = excluded.duoc').run(p.id, con, luc); // tu: luc bat dau giu, khong doi khi nhan them
       ct.forEach((y, i) => q("INSERT INTO nr_km(gd, pid, km, nap, thuong, can, da, tt, tu) VALUES(?, ?, ?, ?, ?, ?, 0, 'dang', ?)").run(gd, p.id, y.id, nap, th[i], can[i], luc));
       xm.ghiNhan(p.id, may, ds); kiemMang(p.id, ds, luc); Object.assign(p, getPlayer(p.id));
       return { trung: false, can: can.reduce((a, b) => a + b, 0) };
@@ -222,6 +223,7 @@ function gan({ store, Err, lim, player, admin, reason, getPlayer, qt, bao, dung,
     }, { dem: (c, r) => r.them, lenh: { so: (c, r) => r.them, nhan: () => 'sk', mota: c => `${c.body.id != null ? 'Sửa' : 'Tạo'} khuyến mãi nạp "${String(c.body.ten).trim()}": thưởng ${c.body.pt}%, tối đa ${so(c.body.tran)} chip × ${so(c.body.suat)} suất, phần tăng thêm`, xin: c => { if (c.body.id != null) c.body.cu ??= dau(motCt(c.body.id)); } } }),
     'POST /api/admin/nr/kmcau': viec([], c => {
       const r = reason(c), moi = docCau(c.body), a = phang(cau()), b = phang(moi);
+      q('UPDATE nr_km_cho SET cau = ? WHERE cau IS NULL').run(JSON.stringify(cau())); // van da xong ma chua doc (dang nghi) giu luat luc choi
       q('UPDATE nr_km_cau SET json = ?').run(JSON.stringify(moi));
       audit(c.admin.name, 'Đổi luật khuyến mãi nạp', `${Object.keys(b).filter(i => a[i] !== b[i]).map(i => `${i}: ${a[i]} → ${b[i]}`).join('; ') || 'không đổi gì'}. Lý do: ${r}`);
       return {};
@@ -277,15 +279,22 @@ function gan({ store, Err, lim, player, admin, reason, getPlayer, qt, bao, dung,
 // Von con nam trong cac goi dau tu cua mot nguoi (dautu.js), khong tinh lai; goi lo thi chi tinh phan se tra ve
 const vonGoi = pid => `COALESCE((SELECT SUM(MAX(0, MIN(m.gia, m.ky * m.moiKy + m.cuoi) - COALESCE((SELECT SUM(t.so) FROM dt_tra t WHERE t.mua = m.id), 0))) FROM dt_mua m WHERE m.pid = ${pid}), 0)`;
 // Bang tao o day, dkcuoc.js goi truoc khi tao trigger
-const taoBang = db => db.exec(`CREATE TABLE IF NOT EXISTS nr_km_ct(id INTEGER PRIMARY KEY AUTOINCREMENT, ten TEXT NOT NULL, pt INTEGER NOT NULL, tran INTEGER NOT NULL, min INTEGER NOT NULL, tu TEXT NOT NULL, den TEXT NOT NULL, tile REAL NOT NULL, tinh TEXT NOT NULL, don INTEGER NOT NULL, lan INTEGER NOT NULL, suat INTEGER NOT NULL, bat INTEGER NOT NULL, phat INTEGER NOT NULL DEFAULT 0, at INTEGER NOT NULL);
+function taoBang(db) {
+  db.exec(`CREATE TABLE IF NOT EXISTS nr_km_ct(id INTEGER PRIMARY KEY AUTOINCREMENT, ten TEXT NOT NULL, pt INTEGER NOT NULL, tran INTEGER NOT NULL, min INTEGER NOT NULL, tu TEXT NOT NULL, den TEXT NOT NULL, tile REAL NOT NULL, tinh TEXT NOT NULL, don INTEGER NOT NULL, lan INTEGER NOT NULL, suat INTEGER NOT NULL, bat INTEGER NOT NULL, phat INTEGER NOT NULL DEFAULT 0, at INTEGER NOT NULL);
   CREATE TABLE IF NOT EXISTS nr_km_cau(id INTEGER PRIMARY KEY CHECK(id = 1), json TEXT NOT NULL);
   CREATE TABLE IF NOT EXISTS nr_km(id INTEGER PRIMARY KEY AUTOINCREMENT, gd INTEGER NOT NULL, pid INTEGER NOT NULL, km INTEGER NOT NULL, nap INTEGER NOT NULL, thuong INTEGER NOT NULL, can INTEGER NOT NULL, da INTEGER NOT NULL, tt TEXT NOT NULL CHECK(tt IN ('dang', 'tra', 'huy')), tu INTEGER NOT NULL, xong INTEGER, UNIQUE(gd, km));
   CREATE INDEX IF NOT EXISTS nr_km_pid ON nr_km(pid, tt);
   CREATE INDEX IF NOT EXISTS nr_km_km ON nr_km(km, pid);
-  CREATE TABLE IF NOT EXISTS nr_km_dot(pid INTEGER PRIMARY KEY, duoc INTEGER NOT NULL);
-  CREATE TABLE IF NOT EXISTS nr_km_cho(id INTEGER PRIMARY KEY AUTOINCREMENT, pid INTEGER NOT NULL, tro TEXT NOT NULL, van INTEGER, cua TEXT, dat INTEGER NOT NULL, tra INTEGER NOT NULL);
+  CREATE TABLE IF NOT EXISTS nr_km_dot(pid INTEGER PRIMARY KEY, duoc INTEGER NOT NULL, tu INTEGER NOT NULL DEFAULT 0);
+  CREATE TABLE IF NOT EXISTS nr_km_cho(id INTEGER PRIMARY KEY AUTOINCREMENT, pid INTEGER NOT NULL, tro TEXT NOT NULL, van INTEGER, cua TEXT, dat INTEGER NOT NULL, tra INTEGER NOT NULL, cau TEXT);
   CREATE INDEX IF NOT EXISTS nr_km_cho_pid ON nr_km_cho(pid, id);
   CREATE TABLE IF NOT EXISTS nr_km_nghi(id INTEGER PRIMARY KEY AUTOINCREMENT, luc INTEGER NOT NULL, kieu TEXT NOT NULL, nd TEXT NOT NULL, tt TEXT NOT NULL, ai TEXT, xong INTEGER, lydo TEXT);
   CREATE TABLE IF NOT EXISTS nr_km_tv(nghi INTEGER NOT NULL, pid INTEGER NOT NULL, PRIMARY KEY(nghi, pid));
   CREATE INDEX IF NOT EXISTS nr_km_tv_pid ON nr_km_tv(pid);`);
+  // Kho DEV mo tu truoc chua co hai cot nay
+  const co = (b, c) => db.prepare('SELECT 1 FROM pragma_table_info(?) WHERE name = ?').get(b, c);
+  if (!co('nr_km_cho', 'cau')) db.exec('ALTER TABLE nr_km_cho ADD COLUMN cau TEXT');
+  if (!co('nr_km_dot', 'tu')) db.exec('ALTER TABLE nr_km_dot ADD COLUMN tu INTEGER NOT NULL DEFAULT 0');
+  db.exec("UPDATE nr_km_dot SET tu = COALESCE((SELECT MIN(tu) FROM nr_km WHERE pid = nr_km_dot.pid AND tt = 'dang'), 0) WHERE tu = 0"); // chay moi lan mo: tat may giua hai lenh van dien du
+}
 module.exports = { gan, taoBang, vonGoi, tinhCan, thuongCua, CAU, TY_LE, TRO, KIEU, RUT_SOM };

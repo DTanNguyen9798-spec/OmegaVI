@@ -215,7 +215,7 @@ Bàn chung|Table partagée
 Hình minh họa|Illustration
 Luật|Règles
 Khóa cược|Mises fermées
-Mở|Ouvrir
+Mở|Tirage
 Đang nối|Connexion en cours
 Mời đặt cược|Faites vos jeux
 Đã khóa cược|Les mises sont fermées
@@ -1096,6 +1096,13 @@ Số cách bằng tích số ô khớp của từng cột.|Le nombre de façons 
 Huy hiệu thay mọi hình trừ Tem thư.|Les insignes remplacent tout sauf la lettre.
 # tem trở lên được #|# lettres ou plus donnent #
 # ngọc trở lên được #|# perles ou plus donnent #
+# · # · # lì xì trở lên được # · # · # lượt miễn phí.|# · # · # enveloppes ou plus donnent # · # · # tours gratuits.
+# · # · # lì xì trở lên được # · # · # lượt miễn phí, tiền thắng trong đó nhân #.|# · # · # enveloppes ou plus donnent # · # · # tours gratuits avec gains multipliés par #.
+# · # · # ngọc trở lên được # · # · # lượt miễn phí.|# · # · # perles ou plus donnent # · # · # tours gratuits.
+# · # · # ngọc trở lên được # · # · # lượt miễn phí, tiền thắng trong đó nhân #.|# · # · # perles ou plus donnent # · # · # tours gratuits avec gains multipliés par #.
+# · # · # tem trở lên được # · # · # lượt miễn phí, tiền thắng trong đó nhân #.|# · # · # lettres ou plus donnent # · # · # tours gratuits avec gains multipliés par #.
+Chip nhận cho một dòng ở mức đặt #, với # · # · # hình liền nhau từ trái sang.|Jetons pour une ligne avec une mise de #, avec # · # · # d'affilée depuis la gauche.
+Chip nhận cho mỗi cách ở mức đặt #, với # · # · # cột liền nhau từ trái sang.|Jetons par façon avec une mise de #, avec # · # · # rouleaux d'affilée depuis la gauche.
 Cuốc bạc thay mọi hình trừ Cục vàng.|Les pioches d'argent remplacent tout sauf la pépite.
 Giữ Vàng|Retenir l'Or
 Giữ Vàng: cục vàng đứng yên, được # lượt.|Retenir l'Or : les pépites restent et vous avez # essais.
@@ -1481,6 +1488,8 @@ Mã bạn đã tạo|Vos codes
 Đã đổi|Utilisés
 Riêng cho|Réservé à
 Quản trị đã khóa|Bloqué par l'administrateur
+Khóa mã|Bloquer le code
+Mở khóa mã|Débloquer le code
 Chưa tạo mã nào.|Vous n'avez créé aucun code.
 Đã lưu.|Enregistré.
 Doanh thu nhánh|Ventes de la branche
@@ -1828,6 +1837,8 @@ Bạn không có mã này.|Ce code n'est pas à vous.
 Quản trị đã khóa mã này.|L'administrateur a bloqué ce code.
 Không có mã này.|Ce code n'existe pas.
 Số mã là số nguyên từ # đến #.|Le nombre de codes doit être un entier de # à #.
+Số lượt mỗi mã là số nguyên từ # đến #.|Le nombre d'utilisations par code doit être un entier de # à #.
+Không thấy tài khoản này.|Ce compte est introuvable.
 Không có bàn này|Cette table n'existe pas
 Bạn đang mở quá nhiều bàn Live.|Vous avez trop de tables Live ouvertes.
 Bàn Live đang đầy|La table Live est complète
@@ -2675,7 +2686,7 @@ Ghế đang để máy tự chơi.|Ce siège est en jeu automatique.
 Bật "Tự đánh" trước.|Activez d'abord « Jeu auto ».
 Ván này đã xong.|Cette manche est terminée.
 Chờ người chơi chia ván mới.|Attendez qu'un joueur distribue une nouvelle manche.
-Các máy trong phòng đã đầy.|Les machines de la salle sont au complet.
+Các máy trong phòng đã đầy.|Les places de bots de la salle sont toutes prises.
 (tự đánh)|(jeu auto)
 Vào bàn (DEV)|Rejoindre la table (DEV)
 (điểm danh đang tạm dừng)|(pointage suspendu)

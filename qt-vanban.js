@@ -21,11 +21,11 @@ const dichHtml = v => D.ngu === 'vi' ? '' : `<p>${tinhHtml(v, D.ngu)}</p>${v.vi.
 const vanHtml = v => {
   const dang = v.lichSu.find(x => x.id === v.dang), chu = dang?.noidung ?? v.macDinh;
   return `<h2>${esc(v.ten)}${D.ngu === 'vi' ? '' : ` · ${esc(D.nguTen[D.ngu])}`}</h2><p class="mo">${D.ngu === 'vi' ? 'Đang hiện' : 'Bản dịch đang dùng'}: ${dang?.noidung != null ? `phiên bản #${dang.id}, hiệu lực ${ngayVn(dang.hieuluc)}` : D.ngu === 'vi' ? 'bản mặc định' : 'bản máy dịch'}. <a href="${v.muc}.html">Xem trang</a></p>
-    <form class="card" data-van="${v.muc}">${dichHtml(v)}<label>Nội dung ("## " là tên mục, "- " là gạch đầu dòng, mỗi dòng một đoạn; tối đa ${fmt(D.dai[1])} ký tự)<textarea class="van" name="noidung" lang="${{ zhcn: 'zh-Hans', zhtw: 'zh-Hant' }[D.ngu] ?? D.ngu}"${D.ngu === 'ar' ? ' dir="rtl"' : ''} required minlength="${D.dai[0]}" maxlength="${D.dai[1]}">${esc(chu)}</textarea></label>
-    <label>Ngày hiệu lực<input name="hieuluc" type="date" required min="${D.homNay}" value="${D.homNay}"></label><label>Lý do<input name="reason" required minlength="3" maxlength="200"></label>
+    <form class="card" data-van="${v.muc}">${dichHtml(v)}<label>Nội dung ("## " là tên mục, "- " là gạch đầu dòng, mỗi dòng một đoạn; tối đa ${fmt(D.dai[1])} ký tự)<textarea class="van" name="noidung" lang="${{ zhcn: 'zh-Hans', zhtw: 'zh-Hant' }[D.ngu] ?? D.ngu}"${D.ngu === 'ar' ? ' dir="rtl"' : ''} ${D.sua ? '' : 'readonly'} required minlength="${D.dai[0]}" maxlength="${D.dai[1]}">${esc(chu)}</textarea></label>
+    ${D.sua ? `<label>Ngày hiệu lực<input name="hieuluc" type="date" required min="${D.homNay}" value="${D.homNay}"></label><label>Lý do<input name="reason" required minlength="3" maxlength="200"></label>
     <p class="mo">Bản mới thay luôn các bản đang chờ có ngày hiệu lực bằng hoặc sau ngày này.</p>
-    <div class="hang"><button class="main">Lưu phiên bản mới</button><button type="button" data-macdinh="${v.muc}">${D.ngu === 'vi' ? 'Về mặc định' : 'Về bản máy dịch'}</button></div></form>
-    ${v.lichSu.length ? `<details class="card"><summary>20 phiên bản gần nhất</summary>${bang(['#', 'Lưu lúc', 'Ai', 'Hiệu lực', 'Loại', 'Lý do', ''], v.lichSu.map(x => [x.id, gio(x.luc), goc(x.admin), ngayVn(x.hieuluc) + (x.hieuluc <= D.homNay ? '' : v.lichSu.some(y => y.id > x.id && y.hieuluc <= x.hieuluc) ? ' (đã bị thay)' : ' (chờ)'), x.noidung === null ? 'Về mặc định' : 'Sửa', goc(x.lydo), x.noidung === null ? '' : `<button data-nap="${v.muc}" data-id="${x.id}">Đưa vào ô sửa</button>`]), '')}</details>` : ''}`;
+    <div class="hang"><button class="main">Lưu phiên bản mới</button><button type="button" data-macdinh="${v.muc}">${D.ngu === 'vi' ? 'Về mặc định' : 'Về bản máy dịch'}</button></div>` : ''}</form>
+    ${v.lichSu.length ? `<details class="card"><summary>20 phiên bản gần nhất</summary>${bang(['#', 'Lưu lúc', 'Ai', 'Hiệu lực', 'Loại', 'Lý do', ''], v.lichSu.map(x => [x.id, gio(x.luc), goc(x.admin), ngayVn(x.hieuluc) + (x.hieuluc <= D.homNay ? '' : v.lichSu.some(y => y.id > x.id && y.hieuluc <= x.hieuluc) ? ' (đã bị thay)' : ' (chờ)'), x.noidung === null ? 'Về mặc định' : 'Sửa', goc(x.lydo), x.noidung === null || !D.sua ? '' : `<button data-nap="${v.muc}" data-id="${x.id}">Đưa vào ô sửa</button>`]), '')}</details>` : ''}`;
 };
 // Luu mot form thi ca trang ve lai: chu dang go do o form khac phai con, kem so phien ban luc bat dau go (nguoi khac vua luu thi may chu van bao 409, khong de len)
 const oCua = f => [...f.elements].filter(o => o.name), khoaCua = f => f.dataset.van ? `${f.dataset.van}/${D.ngu}` : 'donvi';
@@ -42,9 +42,9 @@ function traLai(ds) {
 }
 async function tai(xong, ngu = D?.ngu ?? 'vi') {
   let moi; try { moi = await api(`admin/vanban?ngu=${ngu}`); } catch (e) { return D && ngu !== D.ngu && e.status !== 401 ? bao(e.message, true) : loiTrang(e, true); } // doi tieng hong thi giu trang dang mo
-  const giu = D ? dangGo(xong) : []; D = moi;
-  $('trang').innerHTML = `<h2>Đơn vị vận hành</h2><form id="donvi" class="card">${Object.entries(D.truongTen).map(([k, t]) => `<label>${esc(t.ten)}<input name="${k}" maxlength="${t.max}" value="${esc(D.truong[k])}"></label>`).join('')}
-    <p class="mo">Để trống thì trang không hiện dòng đó. Chỉ điền thông tin có thật.</p><label>Lý do<input name="reason" required minlength="3" maxlength="200"></label><div class="hang"><button class="main">Lưu thông tin</button></div></form>${nguHtml()}${D.van.map(vanHtml).join('')}`;
+  const giu = D ? dangGo(xong) : []; D = moi; const khoa = D.sua ? '' : 'disabled'; // vai chi xem
+  $('trang').innerHTML = `<h2>Đơn vị vận hành</h2><form id="donvi" class="card">${Object.entries(D.truongTen).map(([k, t]) => `<label>${esc(t.ten)}<input name="${k}" maxlength="${t.max}" value="${esc(D.truong[k])}" ${khoa}></label>`).join('')}
+    <p class="mo">Để trống thì trang không hiện dòng đó. Chỉ điền thông tin có thật.</p>${D.sua ? '<label>Lý do<input name="reason" required minlength="3" maxlength="200"></label><div class="hang"><button class="main">Lưu thông tin</button></div>' : ''}</form>${nguHtml()}${D.van.map(vanHtml).join('')}`;
   traLai(giu);
   $('ngon').onchange = ev => {
     const n = ev.target.value; ev.target.value = D.ngu; // tai xong moi doi that
@@ -54,7 +54,7 @@ async function tai(xong, ngu = D?.ngu ?? 'vi') {
     ev.preventDefault(); const e = ev.target.elements;
     lam(() => api('admin/vanban', { muc: 'donvi', ver: D.verDonVi, reason: e.reason.value, truong: Object.fromEntries(Object.keys(D.truongTen).map(k => [k, e[k].value])) }), 'Đã lưu thông tin đơn vị.', ev.target);
   };
-  for (const f of document.querySelectorAll('form[data-van]')) {
+  if (D.sua) for (const f of document.querySelectorAll('form[data-van]')) {
     const v = D.van.find(x => x.muc === f.dataset.van), e = f.elements, gui = them => ({ muc: v.muc, ngu: D.ngu, ver: v.ver, verVi: v.verVi, reason: e.reason.value, hieuluc: e.hieuluc.value, ...them });
     f.onsubmit = ev => { ev.preventDefault(); lam(() => api('admin/vanban', gui({ noidung: e.noidung.value })), 'Đã lưu phiên bản mới.', f); };
     f.querySelector('[data-macdinh]').onclick = () => confirm(D.ngu === 'vi' ? 'Đưa văn bản này về bản mặc định?' : 'Bỏ bản dịch đã sửa, dùng lại bản máy dịch?') && lam(() => api('admin/vanban/macdinh', gui({})), 'Đã đưa về mặc định.', f);

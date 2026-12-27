@@ -3,7 +3,7 @@
 // Chi trang tri va thong bao: KHONG phat chip, diem hay luot quay, khong dung toi vi. Phan thuong cua su kien van o muc Su kien san co (CFG.promos).
 // Hinh, hinh dong, video tai len: lehoi-tep.js. Lien ket: muc trong trang hoac https ben ngoai.
 const crypto = require('node:crypto'), { LE, khoang } = require('./lehoi-lich.js'), { taoKho, MB } = require('./lehoi-tep.js'), { dangKhoa } = require('./dev/gioihan.js'), { loiNoiDung } = require('./marketing.js'), PT = require('./phongthu.js');
-const TEP = Object.fromEntries(['lehoi-web.js', 'lehoi.css', 'lehoi-truong.js', 'lehoi-qc-quantri.js', 'qt-lehoi.html', 'qt-lehoi.js'].map(f => ['/' + f, f]));
+const TEP = Object.fromEntries(['lehoi-web.js', 'lehoi.css', 'lehoi-truong.js', 'lehoi-qc-quantri.js', 'qt-lehoi.html', 'qt-lehoi.js', 'giuchu.js'].map(f => ['/' + f, f]));
 const QC_TOI_DA = 100, BIA_TOI_DA = MB; // hinh bia tai truoc nen phai nhe
 // Lien ket trong trang ma quang cao duoc tro toi: danh sach co dinh, khong nhan dia chi tu go
 const MUC_SANH = { 'open:promo': 'Sự kiện', 'open:spin': 'Vòng quay', 'open:shop': 'Đổi chip', 'open:checkin': 'Điểm danh' };
@@ -139,7 +139,7 @@ function gan({ store, Err, admin, pub, playerOf }) {
     routes,
     file: p => Object.hasOwn(TEP, p) ? TEP[p] : null,
     html: (f, d) => f === 'index.html' ? d.replace('</head>', '<link rel="stylesheet" href="lehoi.css"></head>').replace('</body>', '<script src="lehoi-web.js"></script></body>')
-      : f === 'admin.html' ? d.replace('<a href="index.html">', '<a href="qt-lehoi.html">Sự kiện lễ</a><a href="index.html">').replace('</body>', '<script src="lehoi-truong.js"></script><script src="lehoi-qc-quantri.js"></script></body>') : d,
+      : f === 'admin.html' ? d.replace('<a href="index.html">', '<a href="qt-lehoi.html">Sự kiện lễ</a><a href="index.html">').replace('</body>', '<script src="giuchu.js"></script><script src="lehoi-truong.js"></script><script src="lehoi-qc-quantri.js"></script></body>') : d,
     dong() {},
   };
 }

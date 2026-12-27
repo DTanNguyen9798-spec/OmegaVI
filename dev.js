@@ -102,7 +102,7 @@ function congCu(store) {
     }),
     // Cung khoa cung noi dung: tra lai ket qua cu. Kiem khoa va ap lenh nam trong mot giao dich nen gui song song van chi ap mot lan
     chip: ({ viec, pid, loai, so, key }) => tx(() => {
-      if (!Object.hasOwn(VIEC, viec ?? '') || !Object.hasOwn(LOAI, loai ?? '')) bad('Lệnh không hợp lệ.');
+      if (typeof viec !== 'string' || typeof loai !== 'string' || !Object.hasOwn(VIEC, viec) || !Object.hasOwn(LOAI, loai)) bad('Lệnh không hợp lệ.');
       if (!Number.isSafeInteger(so) || so < (viec === 'set' ? 0 : 1) || so > TOI_DA) bad(`Số lượng là số nguyên từ ${viec === 'set' ? 0 : 1} đến ${vi(TOI_DA)}.`);
       if (typeof key !== 'string' || !/^[\w-]{8,64}$/.test(key)) bad('Khóa gồm 8 đến 64 chữ cái không dấu, số, gạch ngang hoặc gạch dưới.');
       const nd = JSON.stringify([viec, pid, loai, so]), cu = q('SELECT * FROM dev_so WHERE key = ?').get(key);

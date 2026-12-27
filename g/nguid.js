@@ -215,7 +215,7 @@ Bàn chung|Meja bersama
 Hình minh họa|Ilustrasi
 Luật|Aturan
 Khóa cược|Taruhan ditutup
-Mở|Buka
+Mở|Hasil
 Đang nối|Sedang menghubungkan
 Mời đặt cược|Silakan pasang taruhan
 Đã khóa cược|Taruhan ditutup
@@ -1096,6 +1096,13 @@ Số cách bằng tích số ô khớp của từng cột.|Jumlah cara adalah pe
 Huy hiệu thay mọi hình trừ Tem thư.|Lencana menggantikan semua kecuali surat.
 # tem trở lên được #|# surat atau lebih memberi #
 # ngọc trở lên được #|# mutiara atau lebih memberi #
+# · # · # lì xì trở lên được # · # · # lượt miễn phí.|# · # · # angpau atau lebih memberi # · # · # putaran gratis.
+# · # · # lì xì trở lên được # · # · # lượt miễn phí, tiền thắng trong đó nhân #.|# · # · # angpau atau lebih memberi # · # · # putaran gratis dengan kemenangan dikali #.
+# · # · # ngọc trở lên được # · # · # lượt miễn phí.|# · # · # mutiara atau lebih memberi # · # · # putaran gratis.
+# · # · # ngọc trở lên được # · # · # lượt miễn phí, tiền thắng trong đó nhân #.|# · # · # mutiara atau lebih memberi # · # · # putaran gratis dengan kemenangan dikali #.
+# · # · # tem trở lên được # · # · # lượt miễn phí, tiền thắng trong đó nhân #.|# · # · # surat atau lebih memberi # · # · # putaran gratis dengan kemenangan dikali #.
+Chip nhận cho một dòng ở mức đặt #, với # · # · # hình liền nhau từ trái sang.|Chip satu garis pada taruhan #, dengan # · # · # berderet dari kiri.
+Chip nhận cho mỗi cách ở mức đặt #, với # · # · # cột liền nhau từ trái sang.|Chip tiap cara pada taruhan #, dengan # · # · # gulungan berurutan dari kiri.
 Cuốc bạc thay mọi hình trừ Cục vàng.|Beliung perak menggantikan semua kecuali bongkah emas.
 Giữ Vàng|Tahan Emas
 Giữ Vàng: cục vàng đứng yên, được # lượt.|Tahan Emas: bongkah tetap di tempat dan kamu dapat # giliran.
@@ -1481,6 +1488,8 @@ Mã bạn đã tạo|Kode Anda
 Đã đổi|Terpakai
 Riêng cho|Khusus untuk
 Quản trị đã khóa|Dikunci admin
+Khóa mã|Kunci kode
+Mở khóa mã|Buka kunci kode
 Chưa tạo mã nào.|Anda belum membuat kode.
 Đã lưu.|Tersimpan.
 Doanh thu nhánh|Omzet cabang
@@ -1828,6 +1837,8 @@ Bạn không có mã này.|Kode itu bukan milikmu.
 Quản trị đã khóa mã này.|Admin telah mengunci kode ini.
 Không có mã này.|Kode itu tidak ada.
 Số mã là số nguyên từ # đến #.|Jumlah kode harus bilangan bulat # sampai #.
+Số lượt mỗi mã là số nguyên từ # đến #.|Pemakaian per kode harus bilangan bulat # sampai #.
+Không thấy tài khoản này.|Akun ini tidak ditemukan.
 Không có bàn này|Meja itu tidak ada
 Bạn đang mở quá nhiều bàn Live.|Terlalu banyak meja Live terbuka.
 Bàn Live đang đầy|Meja Live penuh
@@ -2675,7 +2686,7 @@ Ghế đang để máy tự chơi.|Kursi ini sedang dimainkan otomatis.
 Bật "Tự đánh" trước.|Aktifkan "Main otomatis" dulu.
 Ván này đã xong.|Ronde ini sudah selesai.
 Chờ người chơi chia ván mới.|Tunggu pemain membagikan ronde baru.
-Các máy trong phòng đã đầy.|Semua mesin di ruangan sudah penuh.
+Các máy trong phòng đã đầy.|Semua kursi bot di ruangan sudah penuh.
 (tự đánh)|(main otomatis)
 Vào bàn (DEV)|Masuk meja (DEV)
 (điểm danh đang tạm dừng)|(absen sedang dijeda)

@@ -473,7 +473,7 @@ function gan({ store, laDev, Err, GAMES, blank, day, cfg, setCfg, lim, reason, g
       const lydo = reason(c), d = c.body.doi; if (!d || typeof d !== 'object' || Array.isArray(d) || !Object.keys(d).length) bad('Chưa đổi gì.');
       for (const [id, m] of Object.entries(d)) { if (!CHINH.includes(id)) bad(`${ten[id] ?? 'Trò này'} không chỉnh được.`); kiemMuc(m); }
       const giu = await kiemThem(d);
-      return tx(() => motLan(c, 'tile', d, (key, ai) => {
+      return tx(() => c.conQuyen() ?? motLan(c, 'tile', d, (key, ai) => {
         giu();
         const k = cfg(), t = k.tile || {}, doi = Object.entries(d).filter(([id, m]) => (t[id] ?? null) !== m); if (!doi.length) bad('Mức mới giống mức đang chạy.');
         chinhNho = null;
@@ -490,7 +490,7 @@ function gan({ store, laDev, Err, GAMES, blank, day, cfg, setCfg, lim, reason, g
       const lydo = reason(c), d = c.body.doi; if (!d || typeof d !== 'object' || Array.isArray(d) || !Object.keys(d).length) bad('Chưa đổi gì.');
       if (!Object.keys(d).every(k => /^(ca:\w+:\w+|hu:\w+)$/.test(k))) bad();
       const giu = await kiemThem(d);
-      return tx(() => motLan(c, 'them', d, (key, ai) => {
+      return tx(() => c.conQuyen() ?? motLan(c, 'them', d, (key, ai) => {
         giu();
         const k = cfg(), t = k.tile || {}, doi = Object.entries(d).filter(([x, v]) => JSON.stringify(t[x] ?? null) !== JSON.stringify(v)); if (!doi.length) bad('Mức mới giống mức đang chạy.');
         chinhNho = null;
@@ -523,7 +523,7 @@ function gan({ store, laDev, Err, GAMES, blank, day, cfg, setCfg, lim, reason, g
       const tile = JSON.stringify(cfg().tile || {}), muc = JSON.parse(tile), { ca } = await luong.goi('them', { tile: muc });
       const ti = Object.fromEntries(Object.entries(d).map(([id, v]) => [id, tiLePhao({ muc, ca }, id, v ?? PHAO_GOC)])), lo = Object.keys(d).filter(id => phaoLo(ti[id]));
       if (lo.length && c.body.xacnhan !== true) bad(`Pháo trả trên 100% ở ${lo.map(id => ten[id]).join(', ')}: người chơi lãi dài hạn. Cần đánh dấu xác nhận mới lưu được.`);
-      return tx(() => motLan(c, 'phao', d, (key, ai) => {
+      return tx(() => c.conQuyen() ?? motLan(c, 'phao', d, (key, ai) => {
         const k = cfg(), t = k.phao || {}; if (JSON.stringify(k.tile || {}) !== tile) throw new Err(409, 'Tỉ lệ trả vừa được người khác đổi. Tải lại trang rồi lưu lại.');
         const doi = Object.entries(d).map(([id, v]) => [id, v && { gia: v.gia, bat: v.bat, nhip: v.nhip, phi: v.phi }]).filter(([id, v]) => JSON.stringify(t[id] ?? null) !== JSON.stringify(v)); if (!doi.length) bad('Mức mới giống mức đang chạy.');
         for (const [id, v] of doi) { q('INSERT INTO sanh_so(at, ai, tro, truoc, sau, lydo) VALUES(?, ?, ?, ?, ?, ?)').run(Date.now(), ai, 'phao:' + id, JSON.stringify(t[id] ?? null), JSON.stringify(v), lydo); if (v === null) delete t[id]; else t[id] = v; }

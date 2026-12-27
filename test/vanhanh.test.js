@@ -242,7 +242,7 @@ test('trang hỗ trợ: vai chỉ xem không có nút trả lời, sửa phiếu
   const dung = quyen => {
     const o = {}, c = vm.createContext({ URLSearchParams, Date, location: { pathname: '/qt-hotro.html' }, document: { getElementById: id => o[id] ??= { elements: { mau: {}, id: {} }, scrollIntoView() {} }, querySelectorAll: s => s.startsWith('button') ? nut.filter(b => !b.disabled) : [] },
       fetch: async u => ({ ok: true, json: async () => /admin\/me/.test(u) ? { quyen } : /\/mau/.test(u) ? { ds: [] } : /\/phieu/.test(u) ? { phieu, khach: null, log: [], tin: [{ at: 1, vai: 'khach', ai: '<b>', nd: '<script>' }] } : { loai: { loi: ['Lỗi'] }, muc: { cao: 'Cao' }, tt: { moi: 'Mới' }, admin: [], toi: 'nv', suaMau: false, dem: {}, ds: [], tong: 0 } }) });
-    vm.runInContext(doc('vanhanh-chung.js') + ';' + doc('qt-hotro.js') + ';mo = 1; this.tai = tai; this.lam = lam;', c); return { o, c };
+    vm.runInContext(doc('vanhanh-chung.js') + ';' + doc('giuchu.js') + ';' + doc('qt-hotro.js') + ';mo = 1; this.tai = tai; this.lam = lam;', c); return { o, c };
   };
   const xem = ['GET ht', 'GET ht/phieu', 'GET ht/mau', 'GET ht/baocao'];
   for (const [quyen, co] of [[xem, false], [[...xem, 'POST ht/sua', 'POST ht/traloi'], true], [undefined, true]]) {

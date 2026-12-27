@@ -5,7 +5,7 @@
   const BUOC = { ngay: 'Ngày', tuan: 'Tuần', thang: 'Tháng', quy: 'Quý', nam: 'Năm' }, DU_BAO = ['dat', 'giu', 'phat', 'van', 'choi', 'moi'];
   const THU = ['Chủ nhật', 'Thứ hai', 'Thứ ba', 'Thứ tư', 'Thứ năm', 'Thứ sáu', 'Thứ bảy'];
   const CHIEU = { tro: 'Trò chơi', nguoi: 'Người chơi', nguon: 'Nguồn chip', nhom: 'Người mới và cũ', thu: 'Thứ trong tuần', gio: 'Giờ trong ngày' };
-  let the = 'tong', loc = { kieu: 'thang', moc: '', sanh: 'truoc', tu: '', den: '', tu2: '', den2: '', loai: 'nguoi', buoc: 'thang', xt: '', xd: '', gt: '', gd: '', mau: '' }, cs = 'dat', chieu = 'tro', d = null;
+  let the = 'tong', loc = { kieu: 'thang', moc: '', sanh: 'truoc', tu: '', den: '', tu2: '', den2: '', loai: 'nguoi', buoc: 'thang', xt: '', xd: '', gt: '', gd: '', mau: '' }, locTot = loc, cs = 'dat', chieu = 'tro', d = null;
 
   const n = v => v == null ? '—' : num(Math.round(v)), dau = v => (Math.round(v) > 0 ? '+' : '') + num(Math.round(v));
   const pt = v => v == null ? null : `${v > 0.0005 ? '▲ +' : v < -0.0005 ? '▼ ' : ''}${(v * 100).toFixed(1).replace('.', ',')}%`;
@@ -101,8 +101,9 @@
   }
 
   async function trang() {
-    const q = new URLSearchParams(Object.entries(loc).filter(([, v]) => v));
-    d = await api('qt/bc/kytinh?' + q);
+    const dung = loc, q = new URLSearchParams(Object.entries(dung).filter(([, v]) => v));
+    try { d = await api('qt/bc/kytinh?' + q); locTot = dung; }
+    catch (e) { if (dung === locTot) throw e; if (loc === dung) loc = locTot; note(e.message, true); return trang(); } // khoang ngay sai: ve lai khoang truoc, khong de trang chi con cau loi
     const f = d.o;
     return `<p class="hint bc-sat">Chưa bán chip nên "doanh thu" tính bằng chip (cược, thu về, phát ra). Không có số tiền.${d.batDau ? ` Dữ liệu ${d.mau ? 'mẫu ' : ''}có từ ${dateVi(d.batDau)}.` : ' Chưa có dữ liệu nào.'}</p>
       ${d.mau ? '<p class="bc-canh" role="note"><b>DỮ LIỆU MẪU</b> 60 người chơi giả, sinh trong bộ nhớ để xem thử biểu đồ. Không phải số thật, không ghi vào cơ sở dữ liệu. Bộ lọc loại tài khoản không áp dụng. <button data-bkt="mau" data-v="">Về số thật</button></p>' : '<p><button data-bkt="mau" data-v="1">Tạo dữ liệu mẫu để xem thử (chỉ DEV)</button></p>'}
@@ -138,7 +139,7 @@
   const veLai = async () => { const y = scrollY; await render(); scrollTo(0, y); };
   document.addEventListener('submit', e => {
     if (!('bktf' in e.target.dataset)) return; e.preventDefault();
-    for (const x of e.target.elements) if (x.name === 'cs') cs = x.value; else if (x.name) loc[x.name] = x.value;
+    const { cs: ve = cs, ...them } = Object.fromEntries(new FormData(e.target)); cs = ve; loc = { ...loc, ...them };
     veLai();
   });
   // Doi kieu so thi ve lai ngay de hien dung o nhap
@@ -147,6 +148,6 @@
     const b = e.target.closest('[data-bkt]'); if (!b) return;
     const { bkt, v } = b.dataset;
     if (bkt === 'csv') xuat(v);
-    else { if (bkt === 'the') the = v; else if (bkt === 'chieu') chieu = v; else loc.mau = v; veLai(); }
+    else { if (bkt === 'the') the = v; else if (bkt === 'chieu') chieu = v; else loc = { ...loc, mau: v }; veLai(); }
   });
 })();

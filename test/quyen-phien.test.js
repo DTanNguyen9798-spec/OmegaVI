@@ -95,3 +95,14 @@ test('quản trị bị đặt lại mật khẩu trong lúc đang đăng nhập
   await assert.rejects(v.kq, { status: 401 });
   assert.equal(m.app.q('SELECT COUNT(*) n FROM sessions').get().n, 0); assert.deepEqual(v.cookie, []);
 });
+
+test('đuổi hay hạ vai lúc lệnh đổi tỉ lệ, hệ số, pháo còn chờ luồng phụ tính: lệnh không được áp', async t => {
+  const m = await mo(t), cfg = () => m.app.q('SELECT json FROM config').get().json, dem = () => m.app.q("SELECT COUNT(*) n FROM audit WHERE admin = 'sep_b' AND action <> 'Đăng nhập'").get().n;
+  for (const [duong, doi] of [['tile', { taixiu: 90 }], ['them', { 'hu:taixiu': { bat: true, n: 100000, x: 100 } }], ['phao', { luoi: { gia: 2, bat: 2, nhip: 3, phi: 6000 } }]]) for (const kieu of ['duoi', 'ha', 'giu']) {
+    const b = await m.quan('sep_b'), r0 = m.app.routes[`POST /api/admin/qt/${duong}`], goc = r0.fn, truoc = cfg(), n = dem(); m.app.q("UPDATE admins SET vai = 'chu' WHERE name = 'sep_b'").run();
+    r0.fn = c => { const cho = goc(c); // da qua cua dau, dang doi luong phu
+      if (kieu === 'duoi') m.app.q("DELETE FROM sessions WHERE kind = 'a' AND uid = ?").run(c.admin.id); if (kieu === 'ha') m.app.q("UPDATE admins SET vai = 'hotro' WHERE id = ?").run(c.admin.id); return cho; };
+    const r = await b('POST', `admin/qt/${duong}`, { doi, key: require('node:crypto').randomUUID(), reason: 'thử nghiệm', xacnhan: true }); r0.fn = goc;
+    assert.equal(r.st, { duoi: 401, ha: 403, giu: 200 }[kieu], `${duong} ${kieu} ${JSON.stringify(r.j)}`); if (kieu !== 'giu') { assert.equal(cfg(), truoc); assert.equal(dem(), n); }
+  }
+});

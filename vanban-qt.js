@@ -100,7 +100,7 @@ function gan({ store, Err, admin, reason }) {
     'GET /api/admin/vanban': admin(c => { // ?ngu=en: noi dung cua mot tieng; tinh trang thi luc nao cung du moi tieng
       const ngu = nguVan(c.query.get('ngu') ?? 'vi');
       return {
-        homNay: homNay(), dai: DAI, verDonVi: verCua('donvi'), truong: truong(), truongTen: Object.fromEntries(Object.entries(TRUONG).map(([k, [ten, , max]]) => [k, { ten, max }])),
+        sua: c.admin.co('POST vanban'), homNay: homNay(), dai: DAI, verDonVi: verCua('donvi'), truong: truong(), truongTen: Object.fromEntries(Object.entries(TRUONG).map(([k, [ten, , max]]) => [k, { ten, max }])),
         ngu, nguTen: { vi: 'Tiếng Việt', ...NGU },
         van: Object.entries(VAN).map(([muc, ten]) => {
           const k = khoa(muc, ngu), ngay = moc(muc), dau = ngay.map(x => dauCua(viLuc(muc, x)));

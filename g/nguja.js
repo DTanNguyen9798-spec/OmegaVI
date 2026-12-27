@@ -215,7 +215,7 @@ Bàn chung|共有テーブル
 Hình minh họa|イメージイラスト
 Luật|ルール
 Khóa cược|ベット締切
-Mở|開く
+Mở|結果発表
 Đang nối|接続しています
 Mời đặt cược|ベットしてください
 Đã khóa cược|ベット締め切り
@@ -243,8 +243,8 @@ Ví đang hết chip.|財布が空です。
 Rời bàn thì chip còn lại tự về ví. Chip chỉ để chơi, không đổi ra tiền hay quà.|テーブルを離れると残りのチップは財布に戻ります。チップは遊び専用で、現金や景品にはなりません。
 Đã mang # chip vào bàn|# チップをテーブルに持ち込みました
 Đã mang # chip về ví|# チップを財布に戻しました
-Ván trước bị ngắt, đã hoàn # chip|前のラウンドが中断され、# チップを返金しました
-Ván này bị ngắt, chip đặt đã được hoàn.|このラウンドは中断され、ベットは返金されました。
+Ván trước bị ngắt, đã hoàn # chip|前のラウンドが中断され、# チップを返却しました
+Ván này bị ngắt, chip đặt đã được hoàn.|このラウンドは中断され、ベットは返却されました。
 Cần đăng nhập để ngồi bàn Live|ライブテーブルに座るにはログインしてください
 Chip ở bàn chung do máy chủ giữ, nên cần có tài khoản.|テーブルのチップはサーバーが管理するため、アカウントが必要です。
 Bàn Live do máy chủ OmegaVI chia bài và giữ chip. Trang xem thử này không có máy chủ nên chưa vào được.|ライブテーブルは OmegaVI サーバーが配札・管理します。このプレビューページにはサーバーがないため参加できません。
@@ -823,7 +823,7 @@ Con nào ai bắt được thì người đó nhận; viên của bạn vẫn đ
 Kỹ năng, khóa mục tiêu và súng máy không đổi tỉ lệ này.|スキル・ロック・ボット砲はこれを変えません。
 Khóa mục tiêu và kỹ năng|ロックとスキル
 Cẩm nang: danh sách cá, hệ số và kỹ năng|ガイド:魚一覧・倍率・スキル
-Hoàn|返金
+Hoàn|返却
 Kéo lưới|網を引き上げる
 Viên|発射数
 Lãi lỗ|網
@@ -833,7 +833,7 @@ Vịnh cá.|魚の湾。
 Chạm vào đâu súng bắn về đó, giữ tay để bắn liên tục.|タップした場所へ発射、長押しで連射。
 Viên trúng cá có tỉ lệ bắt bằng #% chia cho hệ số của cá; bắt được thì nhận mức đạn nhân hệ số.|命中時の捕獲確率は #% を魚の倍率で割った値。捕獲すると1発の額×倍率を支払います。
 Trả về lý thuyết #% trên mỗi viên trúng cá, không phụ thuộc người chơi hay các viên trước.|理論還元率は命中ごとに #%。誰が遊んでも、直前に何があっても同じです。
-Đạn nảy tường, không trúng con nào thì được hoàn chip.|弾は壁で跳ね返ります。何にも当たらない弾は返金されます。
+Đạn nảy tường, không trúng con nào thì được hoàn chip.|弾は壁で跳ね返ります。何にも当たらない弾はチップが戻ります。
 Bấm Kéo lưới hoặc đóng trò để ghi mẻ vào lịch sử.|「網を引き上げる」を押すかゲームを閉じると漁獲が記録されます。
 Mẻ dở vẫn còn, bắn tiếp hoặc bấm Kéo lưới|漁獲は未確定です:撃ち続けるか「網を引き上げる」を押してください
 Chạm vào cá để bắn|魚をタップして撃つ
@@ -854,7 +854,7 @@ Mức đạn này không còn trong sảnh. Đóng trò rồi mở lại.|この
 Chưa đổi sang pháo.|まだ大砲に切り替えていません。
 mỗi viên # chip|1発 #チップ
 Đổi sang pháo?|大砲に切り替えますか？
-Phí # chip, không hoàn.|料金#チップ、返金されません。
+Phí # chip, không hoàn.|料金#チップ、返却されません。
 Mỗi viên trừ x# mức đạn, tỉ lệ bắt x#, bắn chậm hơn # lần.|1発はベットのx#、捕獲率x#、連射は#倍遅くなります。
 Đổi, trừ # chip|切替（#チップ）
 Thôi|やめる
@@ -1020,8 +1020,8 @@ Mèo tài lộc|招き猫
 Đèn thần|魔法のランタン
 Lì xì|お年玉袋
 Lì xì (ô bất kỳ)|お年玉袋(どこでも)
-PHÚC|ワイルド
-THAY|ラッキー
+PHÚC|ラッキー
+THAY|ワイルド
 MIỄN PHÍ|フリー
 Bưởi|ザボン
 Đèn cá chép|鯉ちょうちん
@@ -1096,6 +1096,13 @@ Số cách bằng tích số ô khớp của từng cột.|ウェイ数は各リ
 Huy hiệu thay mọi hình trừ Tem thư.|バッジは手紙以外の代わりになります。
 # tem trở lên được #|手紙 # 通以上で #
 # ngọc trở lên được #|龍の珠 # 個以上で #
+# · # · # lì xì trở lên được # · # · # lượt miễn phí.|お年玉袋 # · # · # 個以上でフリースピン # · # · # 回。
+# · # · # lì xì trở lên được # · # · # lượt miễn phí, tiền thắng trong đó nhân #.|お年玉袋 # · # · # 個以上でフリースピン # · # · # 回、当たりは # 倍。
+# · # · # ngọc trở lên được # · # · # lượt miễn phí.|龍の珠 # · # · # 個以上でフリースピン # · # · # 回。
+# · # · # ngọc trở lên được # · # · # lượt miễn phí, tiền thắng trong đó nhân #.|龍の珠 # · # · # 個以上でフリースピン # · # · # 回、当たりは # 倍。
+# · # · # tem trở lên được # · # · # lượt miễn phí, tiền thắng trong đó nhân #.|手紙 # · # · # 通以上でフリースピン # · # · # 回、当たりは # 倍。
+Chip nhận cho một dòng ở mức đặt #, với # · # · # hình liền nhau từ trái sang.|賭け金 # のときの1ラインのチップ(左から # · # · # 個連続)。
+Chip nhận cho mỗi cách ở mức đặt #, với # · # · # cột liền nhau từ trái sang.|賭け金 # のときの1ウェイのチップ(左から # · # · # リール連続)。
 Cuốc bạc thay mọi hình trừ Cục vàng.|銀のつるはしは金塊以外の代わりになります。
 Giữ Vàng|ホールド・ザ・ゴールド
 Giữ Vàng: cục vàng đứng yên, được # lượt.|ホールド・ザ・ゴールド:金塊は残り、# 回のチャンス。
@@ -1481,6 +1488,8 @@ Mã bạn đã tạo|あなたのコード
 Đã đổi|使用済み
 Riêng cho|対象者
 Quản trị đã khóa|管理者がロック
+Khóa mã|コードをロック
+Mở khóa mã|コードのロックを解除
 Chưa tạo mã nào.|コードはまだ作成していません。
 Đã lưu.|保存しました。
 Doanh thu nhánh|系列の売上
@@ -1828,6 +1837,8 @@ Bạn không có mã này.|そのコードはあなたのものではありま�
 Quản trị đã khóa mã này.|管理者がこのコードをロックしました。
 Không có mã này.|そのコードはありません。
 Số mã là số nguyên từ # đến #.|コード数は#～#の整数です。
+Số lượt mỗi mã là số nguyên từ # đến #.|1コードの利用回数は#～#の整数です。
+Không thấy tài khoản này.|このアカウントは見つかりません。
 Không có bàn này|そのテーブルはありません
 Bạn đang mở quá nhiều bàn Live.|開いているLiveテーブルが多すぎます。
 Bàn Live đang đầy|Liveテーブルは満員です
@@ -2364,7 +2375,7 @@ Còn #/# ván|残り #/# 回
 Loạt này:|今回:
 Đã chơi #/# ván.|#/# 回プレイしました。
 Mỗi lần đặt thêm tối đa # chip một cửa|1回の追加は1か所につき最大 # チップです
-# - #tỷ chip|# - #0億 チップ
+# - #tỷ chip|# - #十億 チップ
 Đang mở|結果発表
 Lọc bàn|テーブルを絞り込む
 Xúc xắc, xóc đĩa|サイコロとコイン
@@ -2504,7 +2515,7 @@ Báo Sâm: trước lá đầu, bạn được hỏi trước, sau đó từng m
 Người báo đi trước và phải ra hết bài mà không bị ai chặn.|宣言者は先手となり、一度も上回られずに全カードを出し切る必要があります。
 Chặn được một lần là ván kết thúc ngay, người chặn thắng và nhận như về nhất.|一度でも上回られるとすぐに終了し、阻止した人の勝ちで1着と同じ配当を受けます。
 Bạn báo Sâm trọn lọt thì nhận x# mức đặt.|あなたのサム宣言が最後まで成功すれば、賭け金の x# を受け取ります。
-Báo hỏng mất cả mức đặt, không được hoàn.|失敗すると賭け金をすべて失い、返金はありません。
+Báo hỏng mất cả mức đặt, không được hoàn.|失敗すると賭け金をすべて失い、返却はありません。
 Đây là trò đối kháng có kỹ năng nên tỉ lệ trả về tùy cách đánh.|これは相手と競う実力ゲームなので、還元率は打ち方によって変わります。
 Đo bằng máy chơi thử nhiều ván:|コンピューターで多数の対戦を行って測定:
 Đánh đơn giản, chặn được là chặn: khoảng #%.|単純な打ち方(上回れるなら必ず出す):約 #%。
@@ -2573,9 +2584,9 @@ Sảnh mười lá|10枚ストレート
 tổng #|合計 #
 Báo #|残り#枚
 @ đang tính…|@ が考え中…
-Về nhất x#, Sâm x#.|1位 x#、Sam x#。
+Về nhất x#, Sâm x#.|1着 x#、サム x#。
 Đánh đơn giản, chặn được là chặn|単純な打ち方：出せるときは必ず出す
-Đánh và báo Sâm như máy|ボットと同じように打ち、Samを宣言する
+Đánh và báo Sâm như máy|CPUと同じように打ち、サム宣言する
 Người chơi giỏi nhất đo được|測定された最も上手なプレイヤー
 Máy chủ gặp lỗi, thử lại sau|サーバーエラーです。後でもう一度お試しください
 Sổ chip lệch, máy chủ đang ngừng nhận cược.|チップ台帳が一致しないため、サーバーは賭けの受付を停止しています。
@@ -2716,7 +2727,7 @@ Xong cái nào thì thưởng vào ví và rút được ngay.|達成したボ�
 Tiền nạp rút được khi xong hết.|入金分はすべて達成後に出金できます。
 Thắng hay thua đều tính.|勝ち負けどちらも集計します。
 Đặt hai cửa đối nhau chỉ tính phần chênh.|反対同士の賭けは差額だけ集計します。
-Hòa và hoàn cược không tính.|引き分けと返金された賭けは数えません。
+Hòa và hoàn cược không tính.|引き分けと返却された賭けは数えません。
 Mỗi ván đặt nhiều nhất # chip khi còn điều kiện|条件達成までは1ラウンド最大 # チップ
 Trò không tính|対象外のゲーム
 Trò chỉ tính một phần|一部だけ集計するゲーム
@@ -2797,9 +2808,9 @@ Xung EMP|EMPパルス
 # - #tr chip|# - #百万 チップ
 #k - #k chip|#千 - #千 チップ
 #k - #tr chip|#千 - #百万 チップ
-#k - #tỷ chip|#千 - #0億 チップ
+#k - #tỷ chip|#千 - #十億 チップ
 #tr - #tr chip|#百万 - #百万 チップ
-#tr - #tỷ chip|#百万 - #0億 チップ
+#tr - #tỷ chip|#百万 - #十億 チップ
 Lý do|理由
 -# USD giả lập|模擬米ドル-#
 Cam kết ván tới|次の回のコミットメント

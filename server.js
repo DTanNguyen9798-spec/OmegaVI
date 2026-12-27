@@ -777,7 +777,8 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
       if (r.role === 'player') lim.take(`u:${c.player.id}`, LIM.nguoi, 60000);
       if (r.role === 'admin' && !(c.admin = adminOf(c))) throw new Err(401, 'Hãy đăng nhập quản trị.');
       if (!['public', 'player', 'admin'].includes(r.role)) throw new Err(403, 'Không có quyền');
-      const duong = `${req.method} ${p}`; if (r.role === 'admin') pt.truoc(c, duong);
+      const duong = `${req.method} ${p}`; if (r.role === 'admin') { pt.truoc(c, duong);
+        c.conQuyen = () => { if (!(c.admin = adminOf(c))) throw new Err(401, 'Hãy đăng nhập quản trị.'); pt.truoc(c, duong); }; } // lenh cho luong phu tinh xong moi ghi: goi lai trong giao dich ghi
       const ra = r.fn(c); if (r.role === 'admin') pt.sau(c, duong, ra, r);
       return ra;
     };

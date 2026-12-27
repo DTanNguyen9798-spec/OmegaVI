@@ -193,3 +193,8 @@ test('trang quản trị mã: nhật ký có nút Xem thêm, tải tiếp tới 
   hong.lan = 1; await bam(); assert.equal(co().length, 50); assert.equal(nut('nkThem').disabled, false, 'lỗi thì bấm lại được'); assert.match(nut('bao').textContent, /Không nối được/);
   await bam(); assert.equal(co().length, 100); await bam(); assert.deepEqual(co(), Array.from({ length: 120 }, (_, i) => 120 - i)); assert.doesNotMatch(nut('nk').innerHTML, /Xem thêm/);
 });
+
+test('trường chữ gửi lên là đối tượng không đổi được ra chuỗi: báo lỗi thường, không 500', async t => {
+  const m = await mo(t), { a, q, bo } = await dung(m), x = { toString: 1, valueOf: 1 };
+  for (const r of [await a.post('dl/khoa', { ma: x }), await a.post('dl/tao', { bo, so: 1, luot: 1, nhan: x }), await q.post('admin/km/khoa', { ma: x, reason: 'thử nghiệm' }), await q.post('admin/km/tao', { bo, so: 1, luot: 1, chu: x, reason: 'thử nghiệm' }), await q.post('admin/km/daily', { ten: x, chon: true, reason: 'thử nghiệm' }), await q.post('dev/chip', { viec: x, loai: x })]) assert.ok(r.status >= 400 && r.status < 500, `${r.status} ${r.chu}`);
+});

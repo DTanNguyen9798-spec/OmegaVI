@@ -215,7 +215,7 @@ Bàn chung|공용 테이블
 Hình minh họa|삽화
 Luật|규칙
 Khóa cược|베팅 마감
-Mở|열기
+Mở|결과
 Đang nối|연결하는 중
 Mời đặt cược|베팅하세요
 Đã khóa cược|베팅 마감
@@ -1096,6 +1096,13 @@ Số cách bằng tích số ô khớp của từng cột.|방식 수는 각 릴
 Huy hiệu thay mọi hình trừ Tem thư.|배지는 편지를 제외한 모든 것을 대신합니다.
 # tem trở lên được #|편지 # 개 이상이면 #
 # ngọc trở lên được #|용의 구슬 # 개 이상이면 #
+# · # · # lì xì trở lên được # · # · # lượt miễn phí.|복 봉투 # · # · # 개 이상이면 무료 스핀 # · # · # 회.
+# · # · # lì xì trở lên được # · # · # lượt miễn phí, tiền thắng trong đó nhân #.|복 봉투 # · # · # 개 이상이면 무료 스핀 # · # · # 회, 당첨 # 배.
+# · # · # ngọc trở lên được # · # · # lượt miễn phí.|용의 구슬 # · # · # 개 이상이면 무료 스핀 # · # · # 회.
+# · # · # ngọc trở lên được # · # · # lượt miễn phí, tiền thắng trong đó nhân #.|용의 구슬 # · # · # 개 이상이면 무료 스핀 # · # · # 회, 당첨 # 배.
+# · # · # tem trở lên được # · # · # lượt miễn phí, tiền thắng trong đó nhân #.|편지 # · # · # 개 이상이면 무료 스핀 # · # · # 회, 당첨 # 배.
+Chip nhận cho một dòng ở mức đặt #, với # · # · # hình liền nhau từ trái sang.|베팅 # 일 때 한 라인의 칩 (왼쪽부터 # · # · # 개 연속).
+Chip nhận cho mỗi cách ở mức đặt #, với # · # · # cột liền nhau từ trái sang.|베팅 # 일 때 방식당 칩 (왼쪽부터 릴 # · # · # 개 연속).
 Cuốc bạc thay mọi hình trừ Cục vàng.|은 곡괭이는 금덩이를 제외한 모든 것을 대신합니다.
 Giữ Vàng|황금 지키기
 Giữ Vàng: cục vàng đứng yên, được # lượt.|황금 지키기: 금덩이는 남고 # 번의 기회를 얻습니다.
@@ -1481,6 +1488,8 @@ Mã bạn đã tạo|내 코드
 Đã đổi|사용됨
 Riêng cho|지정 대상
 Quản trị đã khóa|관리자 잠금
+Khóa mã|코드 잠그기
+Mở khóa mã|코드 잠금 해제
 Chưa tạo mã nào.|만든 코드가 없습니다.
 Đã lưu.|저장했습니다.
 Doanh thu nhánh|계열 실적
@@ -1828,6 +1837,8 @@ Bạn không có mã này.|보유한 코드가 아닙니다.
 Quản trị đã khóa mã này.|관리자가 이 코드를 잠갔습니다.
 Không có mã này.|해당 코드가 없습니다.
 Số mã là số nguyên từ # đến #.|코드 수는 #~# 사이의 정수입니다.
+Số lượt mỗi mã là số nguyên từ # đến #.|코드당 사용 횟수는 #~# 사이의 정수입니다.
+Không thấy tài khoản này.|이 계정을 찾을 수 없습니다.
 Không có bàn này|해당 테이블이 없습니다
 Bạn đang mở quá nhiều bàn Live.|열린 라이브 테이블이 너무 많습니다.
 Bàn Live đang đầy|라이브 테이블이 가득 찼습니다
@@ -2364,7 +2375,7 @@ Còn #/# ván|#/#판 남음
 Loạt này:|이번 연속:
 Đã chơi #/# ván.|#/#판을 했습니다.
 Mỗi lần đặt thêm tối đa # chip một cửa|한 번에 칸마다 최대 # 칩까지 추가할 수 있습니다
-# - #tỷ chip|# - #0억 칩
+# - #tỷ chip|# - #십억 칩
 Đang mở|결과
 Lọc bàn|테이블 고르기
 Xúc xắc, xóc đĩa|주사위와 동전
@@ -2573,9 +2584,9 @@ Sảnh mười lá|10장 스트레이트
 tổng #|합 #
 Báo #|#장 남음
 @ đang tính…|@ 생각 중…
-Về nhất x#, Sâm x#.|1등 x#, Sam x#.
+Về nhất x#, Sâm x#.|1등 x#, 삼 x#.
 Đánh đơn giản, chặn được là chặn|단순 플레이: 낼 수 있으면 항상 낸다
-Đánh và báo Sâm như máy|봇처럼 플레이하고 Sam 선언
+Đánh và báo Sâm như máy|봇처럼 플레이하고 삼 선언
 Người chơi giỏi nhất đo được|측정된 최고 플레이어
 Máy chủ gặp lỗi, thử lại sau|서버 오류입니다. 나중에 다시 시도하세요
 Sổ chip lệch, máy chủ đang ngừng nhận cược.|칩 장부가 맞지 않아 서버가 베팅을 받지 않습니다.
@@ -2797,9 +2808,9 @@ Xung EMP|EMP 파동
 # - #tr chip|# - #백만 칩
 #k - #k chip|#천 - #천 칩
 #k - #tr chip|#천 - #백만 칩
-#k - #tỷ chip|#천 - #0억 칩
+#k - #tỷ chip|#천 - #십억 칩
 #tr - #tr chip|#백만 - #백만 칩
-#tr - #tỷ chip|#백만 - #0억 칩
+#tr - #tỷ chip|#백만 - #십억 칩
 Lý do|사유
 -# USD giả lập|-#모의 USD
 Cam kết ván tới|다음 판의 커밋 값

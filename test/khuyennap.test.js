@@ -249,3 +249,36 @@ test('review: hoàn đơn cửa hàng mua trước khi nhận khuyến mãi thì
   const sau = await mua(); assert.equal((await p.km()).duoc, truoc.chip, 'mua giữa chừng thì chip bị giữ'); await hoan(sau); assert.equal((await p.km()).duoc, truoc.chip, 'hoàn đơn đang bị giữ: phần của mình không đổi');
   await hoan(truoc); assert.equal(p.chip(), 100000); assert.equal((await p.km()).duoc, 0); assert.match((await p.rut(10000)).j.error, /nhiều nhất 0 chip/);
 });
+
+test('review: hoàn đơn mua lúc đang giữ không trừ phần rút được, kể cả khi khuyến mãi đầu đã xong và đang dở cái sau; kho cũ thiếu cột vẫn mở được', async t => {
+  const m = await mo(t), a = await m.quan(), A = await a.ct({ ten: 'Khuyến mãi lớn', tran: 300000 }), B = await a.ct({ ten: 'Khuyến mãi nhỏ', tran: 1000 }), p = await m.nguoi('hoan_sau');
+  await a.cau({ tranPt: 100 }); assert.equal((await p.nhan(await a.nap(p, 300000), [A])).status, 200); await cho(5);
+  assert.equal((await p.post('ch/mua', { uid: p.id, ver: p.ver(), goi: 'nho', key: khoa(), lan2: true })).status, 200); const don = m.q('SELECT id FROM ch_don WHERE pid = ?').get(p.id).id; await cho(5);
+  assert.equal((await p.nhan(await a.nap(p, 300000), [B])).status, 200); for (let i = 0; i < 2; i++) p.van('taixiu', 300000); await m.xong();
+  assert.deepEqual(p.dong().map(x => x.tt), ['tra', 'dang']); assert.equal((await p.km()).duoc, 300000);
+  assert.equal((await a.post('admin/ch/hoan', { don, ly: 'nham', reason: 'thử nghiệm' })).status, 200); assert.equal((await p.km()).duoc, 300000);
+  // Kho mo tu ban truoc: them cot, dien gio bat dau giu theo khuyen mai dang do
+  const db = new (require('node:sqlite').DatabaseSync)(':memory:'); KN.taoBang(db); db.exec("ALTER TABLE nr_km_dot DROP COLUMN tu; ALTER TABLE nr_km_cho DROP COLUMN cau; INSERT INTO nr_km_dot VALUES(7, 5); INSERT INTO nr_km(gd, pid, km, nap, thuong, can, da, tt, tu) VALUES(1, 7, 1, 1, 1, 1, 0, 'tra', 10), (2, 7, 1, 1, 1, 1, 0, 'dang', 20)");
+  KN.taoBang(db); KN.taoBang(db); assert.equal(db.prepare('SELECT tu FROM nr_km_dot').get().tu, 20); assert.ok(db.prepare("SELECT 1 FROM pragma_table_info('nr_km_cho') WHERE name = 'cau'").get()); db.close();
+});
+
+test('review: nạp trong ngày cuối, qua nửa đêm trang vẫn cho nhận trong 24 giờ', async t => {
+  const m = await mo(t), a = await m.quan(), p = await m.nguoi('nua_dem'), hom = new Date(Date.now() - 864e5).toLocaleDateString('sv'), id = await a.ct({ den: hom }), gd = await a.nap(p, 100000);
+  assert.equal((await p.km()).cho.length, 0, 'nạp sau ngày cuối thì không');
+  const d = new Date(); d.setHours(0, 0, 0, 0); const cuoi = d - 1; if (Date.now() - cuoi > 864e5 - 6e4) return t.skip('sát nửa đêm');
+  m.q('DROP TRIGGER nr_xl_upd').run(); m.q('UPDATE nr_xl SET at = ? WHERE gd = ?').run(cuoi, gd); const s = await p.km(); assert.equal(s.cho.length, 1); assert.equal(s.ct.length, 0, 'danh sách giới thiệu không còn'); assert.equal((await p.nhan(gd, [id])).status, 200);
+});
+
+test('review: ván bị giữ vì nghi tính theo luật lúc chơi, không theo luật quản trị sửa sau', async t => {
+  const m = await mo(t), a = await m.quan(), id = await a.ct({ tran: 100000 }), p = await m.nguoi('bi_nghi'); await p.nhan(await a.nap(p, 100000), [id]);
+  const n = Number(m.q("INSERT INTO nr_km_nghi(luc, kieu, nd, tt) VALUES(?, 'cap', '{\"dau\":[],\"mau\":[]}', 'cho')").run(Date.now()).lastInsertRowid); m.q('INSERT INTO nr_km_tv VALUES(?, ?)').run(n, p.id);
+  for (let i = 0; i < 5; i++) p.van('taixiu', 10000); await a.cau({ tyLe: { taixiu: 0 } }); await a.cau({ tyLe: { taixiu: 50 } }); for (let i = 0; i < 2; i++) p.van('taixiu', 10000);
+  assert.equal((await a.lam('kmnghi', { id: n, dung: false })).status, 200); await m.xong(); assert.equal(p.dong()[0].da, 60000);
+});
+
+test('review: mua gói lúc mẻ cá còn mở thì gói vẫn bị giữ như khi đã kéo lưới', async t => {
+  const m = await mo(t), a = await m.quan(), id = await a.ct({ tran: 100000 }), p = await m.nguoi('me_ca'); await a.nap(p, 50000); assert.equal((await p.nhan(await a.nap(p, 100000), [id])).status, 200); assert.equal((await p.km()).duoc, 50000);
+  // Me ca da ban het vi: vi 0, so_chip chua tru vi chua keo luoi
+  m.q("UPDATE players SET w = json_set(w, '$.chip', 0) WHERE id = ?").run(p.id); m.q('INSERT INTO choi_do SELECT id, ?, created, ? FROM players WHERE id = ?').run('luoi', JSON.stringify({ me: { bet: 160000, back: 10000 } }), p.id);
+  assert.equal((await a.post('admin/qt/chinh', { id: p.id, viec: 'cong', dv: 'chip', so: 20000, reason: 'thử nghiệm', key: khoa() })).status, 200); assert.equal((await p.km()).duoc, 0);
+});

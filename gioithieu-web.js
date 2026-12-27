@@ -54,7 +54,7 @@ async function tai(bao = '') {
     $('nhan').onclick = async () => {
       $('nhan').disabled = true;
       try {
-        const s = await api('state');
+        const s = await api('state'); if (!s.user) throw Object.assign(new Error('Phiên đã hết, hãy đăng nhập lại.'), { status: 401 });
         const r = await api('gt/nhan', { uid: s.user.id, ver: s.ver });
         await tai(`Đã nhận ${fmt(r.so)} chip vào ví.`);
       } catch (e) { await tai(e.message); }

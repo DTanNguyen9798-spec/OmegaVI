@@ -27,7 +27,7 @@ function gan({ store, Err, pub, admin, reason }) {
 
   const routes = {
     'GET /api/vungtuoi': pub(0, () => ({ hoi: doc().hoiNgaySinh })),
-    'GET /api/admin/vungtuoi': admin(c => ({ ...doc(), nuocCuaBan: c.nuoc ?? null })),
+    'GET /api/admin/vungtuoi': admin(c => ({ ...doc(), sua: c.admin.co('POST vungtuoi'), nuocCuaBan: c.nuoc ?? null })),
     'POST /api/admin/vungtuoi': admin(c => {
       const ly = reason(c), cu = doc(), { nuoc, hoiNgaySinh, ver } = c.body;
       if (!Array.isArray(nuoc) || nuoc.length > 250 || !nuoc.every(nuocHopLe)) bad('Mã nước gồm đúng hai chữ cái in hoa theo ISO 3166, ví dụ VN, US.');

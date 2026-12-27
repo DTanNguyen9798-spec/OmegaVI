@@ -8,7 +8,7 @@
   const dm = d => `${d.slice(8)}/${d.slice(5, 7)}`;
   const pt1 = x => x == null ? '—' : pt(x, 1);
 
-  let chon = '30', tuy = null, loai = 'nguoi', du = null, so = null, bd = [], trangNg = 0;
+  let chon = '30', tuy = null, tuyTot = null, loai = 'nguoi', du = null, so = null, bd = [], trangNg = 0;
   const ky = () => chon === 'tuy' ? tuy : [day(+chon - 1), day()];
 
   // ===== Bieu do =====
@@ -116,8 +116,11 @@
   }
 
   // ===== Trang =====
-  pages.baocao = async () => {
-    const [tu, den] = ky(); du = await api(`qt/bc?tu=${tu}&den=${den}&loai=${loai}`); so = tinh(du); bd = []; trangNg = 0;
+  pages.baocao = async function trang() {
+    const dung = tuy, [tu, den] = ky();
+    try { du = await api(`qt/bc?tu=${tu}&den=${den}&loai=${loai}`); if (chon === 'tuy') tuyTot = dung; }
+    catch (e) { if (chon !== 'tuy' || !tuyTot || dung === tuyTot) throw e; if (tuy === dung) tuy = tuyTot; note(e.message, true); return trang(); } // khoang ngay sai: ve lai khoang truoc, khong de trang chi con cau loi
+    so = tinh(du); bd = []; trangNg = 0;
     const tinhDev = !du.mayChu;
     setTimeout(ve);
     return `<div class="bc"><div class="head"><h2>Báo cáo</h2></div>
@@ -177,7 +180,7 @@
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-bc]'); if (!b) return;
     const { bc, v } = b.dataset;
-    if (bc === 'ky') { if (v === 'tuy') tuy = ky(); chon = v; veLai(); }
+    if (bc === 'ky') { if (v === 'tuy') tuy = tuyTot = ky(); chon = v; veLai(); }
     else if (bc === 'loai') { loai = v; veLai(); }
     else if (bc === 'csv') xuat(v);
     else if (bc === 'xoaphi') { if (confirm('Xóa khoản chi này?')) act(b, () => api('qt/phi/xoa', { id: +v }), 'Đã xóa khoản chi.'); }

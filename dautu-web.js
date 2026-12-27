@@ -17,7 +17,7 @@ const gio = t => new Date(t).toLocaleString('vi-VN', { dateStyle: 'short', timeS
 const khoang = p => p >= 1440 ? `${+(p / 1440).toFixed(1)} ngày` : p >= 60 ? `${+(p / 60).toFixed(1)} giờ` : `${p} phút`;
 async function lenh(path, them, xong) {
   document.querySelectorAll('button').forEach(b => { b.disabled = true; });
-  try { const s = await api('state'); const r = await api(path, { uid: s.user.id, ver: s.ver, ...them }); bao(xong(r)); } catch (e) { bao(e.message, true); }
+  try { const s = await api('state'); if (!s.user) throw Object.assign(new Error('Phiên đã hết, hãy đăng nhập lại.'), { status: 401 }); const r = await api(path, { uid: s.user.id, ver: s.ver, ...them }); bao(xong(r)); } catch (e) { bao(e.message, true); }
   await tai(); $('bao').scrollIntoView({ block: 'center' }); // nut o cuoi trang, cau bao o dau trang
 }
 async function tai() {
