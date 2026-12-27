@@ -2004,6 +2004,8 @@ Số chip nạp trong ngày đã lớn, cần người xem tay.|Setoran chip har
 Người chơi đang tự khóa đặt cược.|Pemain mengunci sendiri taruhannya.
 Bạn đang tự khóa đặt cược nên không mua được.|Taruhanmu sedang kamu kunci, jadi tidak bisa membeli.
 Bạn đang tự khóa đặt cược nên không nạp được. Rút vẫn được.|Taruhanmu sedang kamu kunci, jadi tidak bisa setor. Tarik tetap bisa.
+Bạn đang tự khóa đặt cược nên không nạp được. Phần chip còn điều kiện cược chưa rút được cho tới khi cược đủ.|Taruhanmu sedang kamu kunci, jadi tidak bisa setor. Chip yang masih punya syarat taruhan belum bisa ditarik sampai syaratnya terpenuhi.
+Khuyến mãi vừa đổi. Xem lại điều kiện rồi nhận.|Promo baru saja berubah. Periksa lagi syaratnya, lalu klaim.
 Vượt hạn mức trong ngày của người chơi.|Melebihi batas harian pemain.
 Vượt hạn mức trong tháng của người chơi.|Melebihi batas bulanan pemain.
 Trang này chỉ tạo giao dịch thử trong bản DEV, không nối với ngân hàng nào.|Halaman ini hanya membuat transaksi uji di versi DEV dan tidak terhubung ke bank mana pun.
@@ -2794,6 +2796,11 @@ Nhập ngày sinh của bạn để đăng ký.|Masukkan tanggal lahirmu untuk m
 Bạn chưa đủ # tuổi nên chưa đăng ký được.|Usiamu belum # tahun, jadi belum bisa mendaftar.
 Trang chưa phục vụ ở nước của bạn.|Situs ini belum tersedia di negaramu.
 #tr|# juta
++#tr|+# juta
+-#tr|-# juta
+#tỷ|# miliar
++#tỷ|+# miliar
+-#tỷ|-# miliar
 # chip|# chip
 # - # chip|# - # chip
 Ván trước|Ronde terakhir
@@ -2814,6 +2821,8 @@ Xung EMP|Denyut EMP
 #tr - #tỷ chip|# juta - # miliar chip
 Lý do|Alasan
 -# USD giả lập|-# USD simulasi
++# USD giả lập|+# USD simulasi
+Thời hạn tự khóa|Lama kunci diri
 Cam kết ván tới|Komitmen ronde berikutnya
 Không chép được|Gagal menyalin
 Máy này đã có hai tài khoản bị khóa vì bào khuyến mãi, nên không nhận được khuyến mãi.|Dua akun di perangkat ini dikunci karena penyalahgunaan promo, jadi promo tidak bisa diambil.

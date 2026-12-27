@@ -207,6 +207,24 @@ Năm bước của luật:
 5. Thêm test cho từng lỗi.
 Còn lại, không tự làm được: mục "Chờ bạn", dữ liệu thật, điện thoại thật, Windows, người bản ngữ xem bản dịch.
 
+## Ca `ca-2712-2115` (27/12, từ 14:15 UTC)
+Đã làm:
+- **Nặn bát (có cả LIVE):** đang nặn mà chạm một lần ra ngoài bát thì Tài Xỉu tự đặt luôn ván mới, Bầu Cua đặt thêm chip vào cửa. Đã sửa.
+- **Giảm chuyển động (có cả LIVE):** chạm đôi từng rút hai lá, đoán hai lần, đi hai sóng ở Xì Dách, Cao Thấp, Thuyền. Nay trong 350 mili giây chỉ tính một lần. Giữ Enter ở Mậu Binh không còn tự Chốt.
+- **Hoa hồng (DEV, đụng chip):** đổi người giới thiệu thì người mới từng được trả cả phần cược trước lúc gắn (hôm qua và hôm nay). Nay chỉ tính từ lúc gắn, mọi tầng.
+- **Khuyến mãi nạp (DEV, đụng chip):** xóa tài khoản lúc đang dở thì thưởng không còn rơi vào ví đã xóa; quản trị sửa khuyến mãi ngay trước lúc người chơi bấm nhận thì báo xem lại; trang Nạp không còn ghi "Rút vẫn được" khi chip còn bị giữ.
+- **Sao lưu (có cả LIVE):** bản mang giờ tương lai (đồng hồ máy từng sai) không đẩy bản tốt ra; bản chính hỏng thì vẫn chép bù sang thư mục thứ hai.
+- Số triệu, tỷ ở danh sách người chơi Casino Live dịch đủ 17 tiếng. Ô số dư ở Baccarat, Rồng Hổ, Đua Thú, bắn cá đúng khi đổi trò lúc mạng chậm. Proxy ghi địa chỉ kèm cổng vẫn đếm là một mạng.
+
+Năm bước của luật:
+1. Test, nhánh dở: đầu ca đạt 1.677/1.677, sau khi sửa 1.684/1.684. Không có nhánh bàn giao mới.
+2. Nạp việc: theo kế hoạch 28 đến 30/12, soát bản dịch còn thiếu (xong); đo tải làm sau khi đẩy, xem dòng dưới.
+3. Giao diện: 45 trò mở màn đầu trên LIVE và DEV ở ba cỡ màn, không lỗi console, không tràn; thử chạm, chuột, bàn phím, kéo bát bằng Chromium.
+4. Review bởi agent khác người viết: ba phần của ca trước, khuyến mãi nạp, rồi chính bản vá của ca này (mô phỏng hoa hồng 400 kịch bản, 0 sai sau khi sửa ca hiếm review tìm ra).
+5. Thêm test cho từng lỗi, trừ ô số dư khi đổi trò và số tiền ở ghế Casino Live (thử bằng trình duyệt hoặc hàm dịch).
+
+Để ý, chưa sửa: nhật ký bị sửa lén đúng dòng cuối thì các bản sao sau đó không tự dọn (mỗi lần đều có cảnh báo, không mất bản tốt); 10 mạng cùng gõ sai có thể khóa đăng nhập một người chơi 15 phút.
+
 ## Sẵn sàng (làm từ trên xuống)
 **Ca `ca-2612-0115` (rạng sáng 26/12), đã push:**
 - Ô Keno, lá Phỏm và Mậu Binh, ô Leo Tháp chạm được từ 40px. Mậu Binh vào "Bàn bài" DEV. 132 chuỗi dịch còn thiếu (máy dịch). Chữ tràn ở máy tính, điện thoại ngang.
@@ -255,6 +273,8 @@ Câu mới hoặc còn mở (27/12):
 12. Chính sách riêng tư (phần DEV) chưa khớp mã: lịch sử nhận khuyến mãi ghi giữ một năm nhưng mã giữ mãi; chưa kể yêu cầu khôi phục tài khoản và việc máy tự khóa khi lạm dụng khuyến mãi. Sửa câu chữ hay sửa mã? Nên hỏi luật sư cùng lúc.
 13. Vai Quản lý, Kế toán thấy địa chỉ mạng đăng nhập của mọi quản trị trong Nhật ký, kể cả Chủ. Có che không?
 14. Tiến Lên: câu luật "Bộ cùng loại lớn hơn chặt bộ nhỏ" dễ hiểu là 4 đôi thông chặt được 3 đôi thông, nhưng mã không cho. Đề xuất giữ luật, thêm chữ "cùng số lá" vào câu. Đồng ý không, hay cho chặt được (phải đo lại máy)?
+15. Người đang dở khuyến mãi (hay còn điều kiện hệ số 5) mà tự khóa đặt cược thì tiền nạp kẹt tới hết hạn khóa; khóa vĩnh viễn thì kẹt luôn, quản trị cũng chưa có nút gỡ. Đề xuất: cho họ bấm "Bỏ khuyến mãi để rút", chỉ mất phần thưởng chưa trả. Đồng ý không?
+16. Khách chuyển khoản trong ngày cuối của khuyến mãi, nhân viên cộng sau nửa đêm thì mất khuyến mãi. Đề xuất tính theo giờ khách chuyển. Đồng ý không?
 
 Còn lại, chờ bạn lúc làm đến nơi: diễn tập trên dữ liệu thật, điện thoại thật, và mọi việc LIVE.
 
@@ -335,6 +355,9 @@ Còn lại, chờ bạn lúc làm đến nơi: diễn tập trên dữ liệu th
 - 25/12 sáng, "LIVE máy chủ giữ chip" làm xong bước 1 đến 9, cờ `MAY_CHU_GIU_CHIP` mặc định TẮT; review so 184 mục khi cờ tắt, chỉ khác những chỗ cố ý đổi (trang pháp lý, giữ kết nối 65 giây). CHƯA nên bật.
 
 ## Đã tự chọn
+- 27/12, đụng chip (DEV): đổi người giới thiệu thì cả nhánh dưới chuyển theo; hôm qua không trả thêm cho người mới, trong ngày đổi chỉ trả phần tăng thêm, theo hệ số của người mới.
+- 27/12, đụng chip (DEV): xóa tài khoản lúc đang dở khuyến mãi thì bỏ thưởng chưa trả.
+- 27/12: Giảm chuyển động, sau Dằn, Rút, Thu trong 350 mili giây thì chạm vào mức đặt cũng không tính; nút Thu của Diều không bị chặn.
 - 27/12 (DEV, đụng chip): chip mua lúc mẻ cá còn mở cũng bị giữ như khi đã kéo lưới; ván đang giữ vì nghi giữ nguyên luật tính cược lúc chơi, đổi luật sau không áp ngược.
 - 27/12: dòng nhật ký "Đặt lại mật khẩu" của người chơi chỉ Chủ thấy, như `docs/phong-thu.md` ghi.
 - 27/12: "Mở" ở bàn Casino Live dịch là pha mở kết quả, không phải còn nhận cược.

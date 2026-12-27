@@ -42,7 +42,9 @@ function dutChac(f, dir) {
 // Bo ban tu dong cu trong thu muc ra, giu `giu` ban ke ca ban vua tao (ten)
 function boCu(ra, ten, giu, laDev, hong, dir) {
   const xoa = [], giuLai = [], moi = dem(path.join(ra, ten), laDev);
-  for (const cu of fs.readdirSync(ra).filter(x => TU_DONG.test(x) && x !== ten).sort().reverse().slice(giu - 1)) {
+  // Ban mang gio sau ban moi (dong ho may tung chay sai): khong duoc chiem cho cua ban that, giu lai va bao
+  const ds = fs.readdirSync(ra).filter(x => TU_DONG.test(x) && x !== ten).sort().reverse(), sau = ds.filter(x => luc(x) > luc(ten)); giuLai.push(...sau);
+  for (const cu of ds.slice(sau.length).slice(giu - 1)) {
     // Ban cu co nhieu nguoi hay nhieu dong nhat ky hon ban moi: du lieu dang chay da mat bot (tep bi mat, bi thay). Khong bo ban cu do
     // Nhat ky dut: chi bo ban cu chac chan cung da dut, ban cu khac co the la ban cuoi con lanh
     try { const g = path.join(ra, cu); if (hong !== null && !dutChac(g, dir)) continue; const d = dem(g, laDev); if (d.nguoi > moi.nguoi || d.nk > moi.nk) { giuLai.push(cu); continue; } fs.rmSync(g); xoa.push(cu); } catch { giuLai.push(cu); }
@@ -138,7 +140,7 @@ function lenLich({ store, openDb, dir, gio, giu, bao, log = console, moi = 60000
   const loiChep = e => { dangChep = null; if (dong) return; log.error(e); keu(`Chép bản sao lưu sang thư mục thứ hai thất bại: ${/disk is full|ENOSPC/.test(e.message) ? 'ổ đĩa đích đầy giữa lúc chép. Các bản cũ ở đó còn nguyên.' : e.message} Bản ở thư mục chính vẫn đạt.`, 'sao_luu:2'); };
   const chepXong = r => {
     dangChep = null; if (dong || r.roi) return; log.log(`Đã chép sang thư mục thứ hai: ${r.tep}`);
-    if (r.giuLai.length) keu(`Thư mục thứ hai: giữ lại ${r.giuLai.length} bản cũ quá hạn (nhiều dữ liệu hơn bản mới, hoặc không đọc hay không xóa được). Bản cũ nhất: ${r.giuLai.at(-1)}`, 'sao_luu:2');
+    if (r.giuLai.length) keu(`Thư mục thứ hai: giữ lại ${r.giuLai.length} bản cũ quá hạn (nhiều dữ liệu hơn bản mới, mang giờ ở tương lai, hoặc không đọc hay không xóa được). Bản cũ nhất: ${r.giuLai.at(-1)}`, 'sao_luu:2');
   };
   // Lan truoc co the bi tat giua luc chep sang thu muc thu hai: mo may thi chep bu ban moi nhat, mot lan. Khong dua giu nen khong bo ban nao
   const chepBu = () => {
@@ -155,17 +157,17 @@ function lenLich({ store, openDb, dir, gio, giu, bao, log = console, moi = 60000
     } catch (e) { loiChep(e); }
   };
   const xong = r => {
-    dang = null; if (dong) return; log.log(`Đã sao lưu tự động: ${r.tep}`);
+    dang = null; if (dong) return; bu = false; log.log(`Đã sao lưu tự động: ${r.tep}`);
     if (r.nk.hong !== null) keu(`Bản sao lưu mới có nhật ký đứt ở dòng #${r.nk.hong}. Bản cũ còn liền mạch, hoặc không chắc đã đứt, được giữ lại hết.`);
-    else if (r.giuLai.length) keu(`Giữ lại ${r.giuLai.length} bản sao lưu cũ quá hạn: bản cũ có nhiều dữ liệu hơn bản mới, hoặc không đọc hay không xóa được. Kiểm tra xem dữ liệu đang chạy có bị mất không. Bản cũ nhất: ${r.giuLai.at(-1)}`);
+    else if (r.giuLai.length) keu(`Giữ lại ${r.giuLai.length} bản sao lưu cũ quá hạn: bản cũ có nhiều dữ liệu hơn bản mới, mang giờ ở tương lai, hoặc không đọc hay không xóa được. Kiểm tra xem dữ liệu đang chạy có bị mất không. Bản cũ nhất: ${r.giuLai.at(-1)}`);
     chepSang(r);
   };
-  const hong = e => { dang = null; if (dong) return; nghi = Date.now() + 36e5; log.error(e); keu(`Sao lưu tự động thất bại: ${/disk is full|ENOSPC/.test(e.message) ? 'ổ đĩa đầy giữa lúc chép. Các bản cũ còn nguyên.' : e.message}`); };
+  const hong = e => { dang = null; if (dong) return; nghi = Date.now() + 36e5; log.error(e); keu(`Sao lưu tự động thất bại: ${/disk is full|ENOSPC/.test(e.message) ? 'ổ đĩa đầy giữa lúc chép. Các bản cũ còn nguyên.' : e.message}`); try { chepBu(); } catch (x) { log.error(x); } }; // ban chinh moi khong co: van chep bu ban tot gan nhat
   const chay = () => {
     if (dang || Date.now() < nghi) return;
     try {
       if (!denHan(dir, gio)) { donDoDang(dir, path.join(dir, 'sao-luu')); return chepBu(); } // tat ngang giua luc chep co the de lai hai lan co du lieu: khong doi toi lan chep sau
-      bu = false; const r = lam({ store, openDb, dir, giu });
+      const r = lam({ store, openDb, dir, giu });
       if (r instanceof Promise) { dang = r; r.then(xong, hong); } else xong(r);
     } catch (e) { hong(e); }
   };

@@ -2004,6 +2004,8 @@ Số chip nạp trong ngày đã lớn, cần người xem tay.|오늘 입금한
 Người chơi đang tự khóa đặt cược.|플레이어가 베팅을 직접 잠갔습니다.
 Bạn đang tự khóa đặt cược nên không mua được.|베팅을 직접 잠근 상태라 구매할 수 없습니다.
 Bạn đang tự khóa đặt cược nên không nạp được. Rút vẫn được.|베팅을 직접 잠근 상태라 입금할 수 없습니다. 출금은 가능합니다.
+Bạn đang tự khóa đặt cược nên không nạp được. Phần chip còn điều kiện cược chưa rút được cho tới khi cược đủ.|베팅을 직접 잠근 상태라 입금할 수 없습니다. 베팅 조건이 남은 칩은 조건을 채울 때까지 출금할 수 없습니다.
+Khuyến mãi vừa đổi. Xem lại điều kiện rồi nhận.|프로모션이 방금 변경되었습니다. 조건을 다시 확인한 뒤 받으세요.
 Vượt hạn mức trong ngày của người chơi.|플레이어의 일일 한도를 넘습니다.
 Vượt hạn mức trong tháng của người chơi.|플레이어의 월간 한도를 넘습니다.
 Trang này chỉ tạo giao dịch thử trong bản DEV, không nối với ngân hàng nào.|이 페이지는 DEV판에서 테스트 거래만 만들며 어떤 은행과도 연결되지 않습니다.
@@ -2794,6 +2796,11 @@ Nhập ngày sinh của bạn để đăng ký.|가입하려면 생년월일을 
 Bạn chưa đủ # tuổi nên chưa đăng ký được.|만 #세 미만이므로 가입할 수 없습니다.
 Trang chưa phục vụ ở nước của bạn.|이 사이트는 아직 거주 국가에서 이용할 수 없습니다.
 #tr|#백만
++#tr|+#백만
+-#tr|-#백만
+#tỷ|#십억
++#tỷ|+#십억
+-#tỷ|-#십억
 # chip|# 칩
 # - # chip|# - # 칩
 Ván trước|지난 판
@@ -2814,6 +2821,8 @@ Xung EMP|EMP 파동
 #tr - #tỷ chip|#백만 - #십억 칩
 Lý do|사유
 -# USD giả lập|-#모의 USD
++# USD giả lập|+#모의 USD
+Thời hạn tự khóa|자가 잠금 기간
 Cam kết ván tới|다음 판의 커밋 값
 Không chép được|복사하지 못했습니다
 Máy này đã có hai tài khoản bị khóa vì bào khuyến mãi, nên không nhận được khuyến mãi.|이 기기에서 두 계정이 프로모션 악용으로 잠겨 프로모션을 받을 수 없습니다.

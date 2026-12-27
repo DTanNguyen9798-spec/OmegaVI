@@ -2004,6 +2004,8 @@ Số chip nạp trong ngày đã lớn, cần người xem tay.|رقائق ال�
 Người chơi đang tự khóa đặt cược.|اللاعب قفل رهانه بنفسه.
 Bạn đang tự khóa đặt cược nên không mua được.|رهانك مقفل ذاتيًا، فلا يمكنك الشراء.
 Bạn đang tự khóa đặt cược nên không nạp được. Rút vẫn được.|رهانك مقفل ذاتيًا، فلا يمكنك الإيداع. السحب متاح.
+Bạn đang tự khóa đặt cược nên không nạp được. Phần chip còn điều kiện cược chưa rút được cho tới khi cược đủ.|رهانك مقفل ذاتيًا، فلا يمكنك الإيداع. الرقائق التي ما زالت خاضعة لشرط الرهان لا يمكن سحبها حتى يكتمل الشرط.
+Khuyến mãi vừa đổi. Xem lại điều kiện rồi nhận.|تغيّر العرض للتو. راجع الشروط ثم احصل عليه.
 Vượt hạn mức trong ngày của người chơi.|تجاوز الحد اليومي للاعب.
 Vượt hạn mức trong tháng của người chơi.|تجاوز الحد الشهري للاعب.
 Trang này chỉ tạo giao dịch thử trong bản DEV, không nối với ngân hàng nào.|تنشئ هذه الصفحة معاملات تجريبية في نسخة DEV فقط، ولا تتصل بأي مصرف.
@@ -2794,6 +2796,11 @@ Nhập ngày sinh của bạn để đăng ký.|أدخل تاريخ ميلادك
 Bạn chưa đủ # tuổi nên chưa đăng ký được.|لم تبلغ # سنة بعد، لذا لا يمكنك التسجيل.
 Trang chưa phục vụ ở nước của bạn.|هذا الموقع غير متاح في بلدك حتى الآن.
 #tr|# مليون
++#tr|+# مليون
+-#tr|-# مليون
+#tỷ|# مليار
++#tỷ|+# مليار
+-#tỷ|-# مليار
 # chip|# رقاقة
 # - # chip|# - # رقاقة
 Ván trước|الجولة السابقة
@@ -2814,6 +2821,8 @@ Xung EMP|نبضة EMP
 #tr - #tỷ chip|# مليون - # مليار رقاقة
 Lý do|السبب
 -# USD giả lập|-# دولار وهمي
++# USD giả lập|+# دولار وهمي
+Thời hạn tự khóa|مدة الحظر الذاتي
 Cam kết ván tới|التزام الجولة القادمة
 Không chép được|تعذّر النسخ
 Máy này đã có hai tài khoản bị khóa vì bào khuyến mãi, nên không nhận được khuyến mãi.|قُفل حسابان على هذا الجهاز بسبب إساءة استخدام العروض، لذا لا يمكن الحصول على العروض منه.

@@ -202,6 +202,7 @@ test('thêm quản trị: đổi mật khẩu cùng lúc thì phiên cũ không 
 test('sau proxy: IPv4 viết dạng ::ffff:1.2.3.4 vẫn là từng mạng riêng', async t => {
   const m = await mo(t, { proxy: true, limits: { sucKhoe: 1 } }), goi = async ip => (await fetch(`http://127.0.0.1:${m.app.server.address().port}/api/suckhoe`, { headers: { 'x-forwarded-for': ip } })).status;
   assert.deepEqual([await goi('::ffff:10.0.0.1'), await goi('::FFFF:10.0.0.2'), await goi('10.0.0.1'), await goi('2001:db8::1')], [200, 200, 429, 200]);
+  assert.deepEqual([await goi('10.0.0.9:5000'), await goi('10.0.0.9:5001'), await goi('[2001:db8:9::1]:443'), await goi('2001:db8:9::2')], [200, 429, 200, 429], 'kèm cổng vẫn là một mạng');
 });
 
 test('kẻ có hàng vạn mạng gọi đường công khai không đẩy được bộ đếm đăng nhập sai ra', async t => {

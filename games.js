@@ -47,7 +47,9 @@ const nutDat = e => { const b = e.isTrusted && e.target?.closest?.('#body button
 const chanBam = e => { e.preventDefault(); e.stopImmediatePropagation(); };
 // Cham doi de bo qua hoat canh: cham dau mo khoa #body, cham sau roi vao nut nam san o cho do (Chia thanh Doi, Rut; dat van moi) thi khong tinh.
 // Chi tinh khi chinh cu cham do mo khoa: hoat canh tu het thi cu bam ke tiep duoc nhan ngay
-const banKhoa = () => !!$('body')?.inert;
+// Dang nan bat (#body.nan) thi #body khong inert de keo duoc bat, nhung cham ra ngoai bat cung la cham de bo qua
+const dangNan = () => /(^| )nan( |$)/.test($('body')?.className) && !!$('body').querySelector('.table [role=button]'); // phai con bat dang nan: ban ve lai ma lop nan con sot thi khong duoc nuot cu bam
+const banKhoa = () => !!$('body')?.inert || dangNan();
 let dangKhoa = false, moLuc = -1e9, moTay = false, nhanLuc = null; // nhanLuc: luc nhan xuong cua cu cham nay; dangKhoa: ban con khoa luc su kien nay bat dau; moLuc: luc cham mo khoa gan nhat; moTay: mo khoa tu luc nhan xuong, chua nha tay
 for (const loai of ['pointerdown', 'click']) { // co hoat canh bo qua luc nhan xuong (ben duoi), co cai luc click (mini.js)
   document.addEventListener(loai, e => { dangKhoa = e.isTrusted && banKhoa(); }, true);
@@ -63,7 +65,17 @@ document.addEventListener('click', e => { // tinh tu luc nhan xuong: giu tay lau
 let bamLuc = -1e9; // cu bam gan nhat duoc nhan
 document.addEventListener('devVan', () => { datLuc = Math.max(datLuc, bamLuc); }); // may chu vua nhan lenh (g/choi.js): tinh tu luc bam, khong phai luc may chu tra loi, khong thi mang cham la nuot cu bam binh thuong
 document.addEventListener('click', e => { if (!nutDat(e)) return; if (e.timeStamp - datLuc < CHO_DUP) return chanBam(e); bamLuc = e.timeStamp; }, true); // timeStamp: luc ngon tay bam, khong phai luc ham duoc chay
-document.addEventListener('keydown', e => { if (e.repeat && e.key === 'Enter' && nutDat(e)) chanBam(e); }, true); // giu Enter chi tinh mot lan
+document.addEventListener('keydown', e => { if (e.repeat && e.key === 'Enter' && (nutDat(e) || nutBuoc(e, NUT_GIU))) chanBam(e); }, true); // giu Enter chi tinh mot lan
+// Nut di mot buoc trong van. Giam chuyen dong khong co hoat canh khoa ban nen cu sau cua cham doi roi vao nut vua ve lai o cung cho: rut hai la, doan hai lan, hay doi muc dat ngay sau khi Dan
+const NUT_BUOC = ['hit', 'stand', 'hi', 'lo', 'next', 'take', 'open2'], NUT_GIU = [...NUT_BUOC, 'mbChot', 'pdDoi', 'lgUp', 'lgTheo', 'lgTo'];
+const nutBuoc = (e, ds) => { const b = e.isTrusted && e.target?.closest?.('#body button'); return !!b && ds.includes(b.id); };
+let buocLuc = -1e9, moVanLuc = -1e9; // cu bam gan nhat duoc nhan vao nut buoc, vao nut dat
+document.addEventListener('click', e => {
+  if (!still() || !e.isTrusted) return;
+  const buoc = nutBuoc(e, NUT_BUOC), muc = !!e.target?.closest?.('#body button')?.dataset?.stake;
+  if (buoc && e.timeStamp - Math.max(buocLuc, moVanLuc) < CHO_DUP || muc && e.timeStamp - buocLuc < CHO_DUP) return chanBam(e);
+  if (buoc) buocLuc = e.timeStamp; else if (nutDat(e)) moVanLuc = e.timeStamp;
+}, true);
 function pay(n) { if (!Number.isSafeInteger(stake) || stake <= 0 || !Number.isSafeInteger(n) || n <= 0 || w.chip < n) return false; w.chip -= n; vuaDat(); save(); return true; }
 // bet: tong da dat, back: tong tra lai
 const chime = win => win ? beep(520, 660, 880) : beep(300, 220);

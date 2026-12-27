@@ -282,3 +282,17 @@ test('review: mua gói lúc mẻ cá còn mở thì gói vẫn bị giữ như k
   m.q("UPDATE players SET w = json_set(w, '$.chip', 0) WHERE id = ?").run(p.id); m.q('INSERT INTO choi_do SELECT id, ?, created, ? FROM players WHERE id = ?').run('luoi', JSON.stringify({ me: { bet: 160000, back: 10000 } }), p.id);
   assert.equal((await a.post('admin/qt/chinh', { id: p.id, viec: 'cong', dv: 'chip', so: 20000, reason: 'thử nghiệm', key: khoa() })).status, 200); assert.equal((await p.km()).duoc, 0);
 });
+
+test('xóa tài khoản lúc đang dở khuyến mãi: thưởng không rơi vào ví đã xóa', async t => {
+  const m = await mo(t), a = await m.quan(), id = await a.ct(), p = await m.nguoi('xoa_do'), gd = await a.nap(p, 100000); assert.equal((await p.nhan(gd, [id])).status, 200);
+  m.q('UPDATE nr_km SET da = can WHERE pid = ?').run(p.id); p.van('taixiu', 5000); // xong van cuoi, may chua kip doc
+  require('../naprut.js').nhoTenXoa(m.app, 'xoa_do', p.id); const truoc = p.chip(); await m.xong(); await cho(1200);
+  assert.equal(p.chip(), truoc); assert.equal(p.dong()[0].tt, 'huy'); for (const b of ['nr_km_dot', 'nr_km_cho']) assert.equal(m.q(`SELECT COUNT(*) n FROM ${b} WHERE pid = ?`).get(p.id).n, 0, b);
+});
+
+test('quản trị sửa khuyến mãi ngay trước lúc bấm nhận: báo xem lại, không gắn điều kiện khác điều đang hiện', async t => {
+  const m = await mo(t), a = await m.quan(), id = await a.ct(), p = await m.nguoi('doi_luat'), gd = await a.nap(p, 100000), dau = async () => (await p.km()).cho[0].ds.map(x => x.dau), nhan = d => p.post('nr/km/nhan', { uid: p.id, gd, ds: [id], dau: d });
+  const cu = await dau(); m.q('UPDATE nr_km_ct SET tile = 20 WHERE id = ?').run(id); let r = await nhan(cu); assert.equal(r.status, 409); assert.match(r.j.error, /vừa đổi/); assert.equal(p.dong().length, 0);
+  for (const sai of [[], 'x', [1, 2], [null]]) assert.equal((await nhan(sai)).status, 409);
+  const moi = await dau(); assert.equal((await nhan(moi)).status, 200); assert.equal((await nhan(cu)).j.trung, true, 'gửi lại sau khi đã nhận thì trả kết quả cũ');
+});

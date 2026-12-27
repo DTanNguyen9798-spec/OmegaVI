@@ -1976,6 +1976,8 @@ Số chip nạp trong ngày đã lớn, cần người xem tay.|आज जमा
 Người chơi đang tự khóa đặt cược.|खिलाड़ी ने अपनी बाज़ी लॉक की है।
 Bạn đang tự khóa đặt cược nên không mua được.|आपने अपनी बाज़ी लॉक की है, इसलिए खरीद नहीं सकते।
 Bạn đang tự khóa đặt cược nên không nạp được. Rút vẫn được.|आपने अपनी बाज़ी लॉक की है, इसलिए जमा नहीं कर सकते। निकासी हो सकती है।
+Bạn đang tự khóa đặt cược nên không nạp được. Phần chip còn điều kiện cược chưa rút được cho tới khi cược đủ.|आपने अपनी बाज़ी लॉक की है, इसलिए जमा नहीं कर सकते। जिन चिप पर बाज़ी की शर्त बाकी है, वे शर्त पूरी होने तक नहीं निकाली जा सकतीं।
+Khuyến mãi vừa đổi. Xem lại điều kiện rồi nhận.|ऑफ़र अभी बदला है। शर्तें फिर से देखें, फिर लें।
 Vượt hạn mức trong ngày của người chơi.|खिलाड़ी की दैनिक सीमा पार।
 Vượt hạn mức trong tháng của người chơi.|खिलाड़ी की मासिक सीमा पार।
 Trang này chỉ tạo giao dịch thử trong bản DEV, không nối với ngân hàng nào.|यह पेज केवल DEV संस्करण में परीक्षण लेन-देन बनाता है, किसी बैंक से जुड़ा नहीं।
@@ -2794,6 +2796,11 @@ Nhập ngày sinh của bạn để đăng ký.|पंजीकरण के ल
 Bạn chưa đủ # tuổi nên chưa đăng ký được.|आपकी आयु # वर्ष से कम है, इसलिए आप अभी पंजीकरण नहीं कर सकते।
 Trang chưa phục vụ ở nước của bạn.|यह साइट अभी आपके देश में उपलब्ध नहीं है।
 #tr|# मिलियन
++#tr|+# मिलियन
+-#tr|-# मिलियन
+#tỷ|# अरब
++#tỷ|+# अरब
+-#tỷ|-# अरब
 # chip|# चिप
 # - # chip|# - # चिप
 Ván trước|पिछला दौर
@@ -2814,6 +2821,8 @@ Xung EMP|EMP तरंग
 #tr - #tỷ chip|# मिलियन - # अरब चिप
 Lý do|कारण
 -# USD giả lập|-# नकली USD
++# USD giả lập|+# नकली USD
+Thời hạn tự khóa|लॉक की अवधि
 Cam kết ván tới|अगले दौर की प्रतिबद्धता
 Không chép được|कॉपी नहीं हुआ
 Máy này đã có hai tài khoản bị khóa vì bào khuyến mãi, nên không nhận được khuyến mãi.|इस डिवाइस के दो खाते ऑफ़र के दुरुपयोग के कारण लॉक हैं, इसलिए यहाँ ऑफ़र नहीं लिए जा सकते।

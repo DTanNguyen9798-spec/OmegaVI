@@ -2004,6 +2004,8 @@ Số chip nạp trong ngày đã lớn, cần người xem tay.|Chip rekargá aw
 Người chơi đang tự khóa đặt cược.|E hungadó a blòkia su mes apuestanan.
 Bạn đang tự khóa đặt cược nên không mua được.|Bo a blòkia bo apuestanan, p'esei bo no por kumpra.
 Bạn đang tự khóa đặt cược nên không nạp được. Rút vẫn được.|Bo a blòkia bo apuestanan, p'esei bo no por rekargá. Retirá si por.
+Bạn đang tự khóa đặt cược nên không nạp được. Phần chip còn điều kiện cược chưa rút được cho tới khi cược đủ.|Bo a blòkia bo apuestanan, p'esei bo no por rekargá. Chip ku ainda tin kondishon di apuesta no por wòrdu retirá te ora e kondishon ta kumplí.
+Khuyến mãi vừa đổi. Xem lại điều kiện rồi nhận.|E promoshon a kaba di kambia. Wak e kondishonnan atrobe i despues aseptá.
 Vượt hạn mức trong ngày của người chơi.|Ta pasa límite di dia di e hungadó.
 Vượt hạn mức trong tháng của người chơi.|Ta pasa límite di luna di e hungadó.
 Trang này chỉ tạo giao dịch thử trong bản DEV, không nối với ngân hàng nào.|E página aki ta krea solamente transakshon di tèst den DEV i no ta konektá ku niun banko.
@@ -2794,6 +2796,11 @@ Nhập ngày sinh của bạn để đăng ký.|Yena bo fecha di nasementu pa re
 Bạn chưa đủ # tuổi nên chưa đăng ký được.|Bo no tin # aña ainda, pues bo no por registrá.
 Trang chưa phục vụ ở nước của bạn.|E sitio aki no ta disponibel ainda den bo pais.
 #tr|# mion
++#tr|+# mion
+-#tr|-# mion
+#tỷ|# mil mion
++#tỷ|+# mil mion
+-#tỷ|-# mil mion
 # chip|# chip
 # - # chip|# - # chip
 Ván trước|Último ronda
@@ -2814,6 +2821,8 @@ Xung EMP|Pulso EMP
 #tr - #tỷ chip|# mion - # mil mion chip
 Lý do|Motibu
 -# USD giả lập|-# USD simulá
++# USD giả lập|+# USD simulá
+Thời hạn tự khóa|Durashon di blòkeo
 Cam kết ván tới|Kompromiso di e próksimo ronda
 Không chép được|No por a kopia
 Máy này đã có hai tài khoản bị khóa vì bào khuyến mãi, nên không nhận được khuyến mãi.|Riba e aparato aki dos kuenta ta será pa abusu di promoshon, p'esei no por tuma promoshon.

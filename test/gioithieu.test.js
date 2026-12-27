@@ -346,3 +346,17 @@ test('đổi người giới thiệu: thưởng quản lý không trả lại ph
   m.app.db.exec('ALTER TABLE gt_gan DROP COLUMN hh'); const khong = () => {};
   require('../gioithieu.js').gan({ store: m.app, Err: Error, mine: khong, putW: khong, player: () => ({}), admin: () => ({}), getPlayer: khong, reason: khong, lim: { take: khong }, qt: m.app.qt }).dong(); assert.equal(m.app.q('SELECT hh FROM gt_gan WHERE pid = ?').get(b.id).hh, 0);
 });
+
+test('đổi người giới thiệu: hoa hồng của người mới chỉ tính phần cược có từ lúc gắn, kể cả tầng dưới; người cũ giữ phần đã có', async t => {
+  const m = await mo(t, true, { canDuyet: 1e12 }), cu = await m.nguoi('cha_cu'), moi = await m.nguoi('cha_moi'), b = await m.nguoi('con_b', cu.ma), c = await m.nguoi('chau_c', b.ma), x = await m.nguoi('khong_cha'), q = await m.quan();
+  await q.post('admin/gt/cau', { cau: capDu({ mocDs: [], cap: [{ ten: 'Thường', f1: 0, nhom: 0, heSo: 1, tang: 3, ql: 0 }, { ten: 'Cao', f1: 50, nhom: 0, heSo: 3, tang: 3, ql: 0 }] }) });
+  m.app.db.exec('DROP TRIGGER gt_cau_ls_upd'); m.app.q('UPDATE gt_cau_ls SET at = at - ?').run(3 * 864e5); m.app.q('UPDATE gt_tv SET cap = 1, cap_luc = ? WHERE pid = ?').run(Date.now(), moi.id); // hệ số cao hơn: không được bù phần chênh
+  for (const p of [b, c, x]) { m.app.q('INSERT INTO gt_ds VALUES(?, ?, 100000, 0)').run(ngayTruoc(1), p.id); m.van(p, 100000, 0); }
+  const so = () => [m.so(cu.id, 'cuoc'), m.so(moi.id, 'cuoc')], gan = async (id, cha) => assert.equal((await q.post('admin/gt/gan', { id, cha, reason: 'thử gắn' })).status, 200), chot = () => q.post('admin/gt/chot');
+  await chot(); assert.deepEqual(so(), [800, 0], 'hai ngày, mỗi ngày 300 của B và 100 của C');
+  await gan(b.id, 'cha_moi'); await gan(x.id, 'cha_moi'); await chot(); await chot(); assert.deepEqual(so(), [800, 0], 'không ai cược thêm thì không ai được thêm');
+  m.van(b, 100000, 0); m.van(c, 100000, 0); m.van(x, 100000, 0); await chot(); await chot(); assert.deepEqual(so(), [800, 900 + 300 + 900], 'phần mới tính đủ, không bị trừ phần người cũ đã nhận');
+  await gan(b.id, 'cha_cu'); await chot(); assert.deepEqual(so(), [800, 2100]); m.van(b, 100000, 0); await chot(); assert.deepEqual(so(), [1100, 2100], 'chuyển về người cũ cũng chỉ tính phần mới');
+  await gan(c.id, ''); m.van(c, 100000, 0); await gan(b.id, 'cha_moi'); await gan(c.id, 'con_b'); await chot(); assert.deepEqual(so(), [1100, 2100], 'cháu tạm gỡ lúc cha nó đổi chỗ: phần cược trước đó không trả cho người mới');
+  m.van(c, 100000, 0); await chot(); assert.deepEqual(so(), [1100, 2400]);
+});

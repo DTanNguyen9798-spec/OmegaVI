@@ -145,8 +145,8 @@ window.rain = n => { if (!hdTat()) { const m = hdMan(); m.mua(n > 100 ? 60 : 16,
 { const cu = celebrate; window.celebrate = (net, bet = 10) => { cu(net, bet); if (net > 0 && net >= bet * 8) hdThangLon(); }; }
 // Cham luc #body dang khoa la cham de bo qua: neu man mo khoa ngay luc nhan xuong thi cu bam do khong duoc lot vao nut dat chip ben duoi
 let hdKhoa = false;
-document.addEventListener('pointerdown', () => { hdKhoa = $('body').inert; }, true);
-document.addEventListener('click', e => { if (hdKhoa && e.target.closest?.('#body')) { e.stopPropagation(); e.preventDefault(); } hdKhoa = false; }, true);
+document.addEventListener('pointerdown', e => { hdKhoa = $('body').inert || dangNan() && !e.target.closest?.('.batup,.xdbat'); }, true); // dang nan bat: cham ngoai bat cung la bo qua
+document.addEventListener('click', e => { if (hdKhoa && e.detail && e.target.closest?.('#body')) { e.stopPropagation(); e.preventDefault(); } hdKhoa = false; }, true);
 function hdRung(el, luc = 6, ms = 260, cho = 0) {
   if (typeof el === 'string') el = document.querySelector(el);
   if (hdTat() || !el?.animate) return;

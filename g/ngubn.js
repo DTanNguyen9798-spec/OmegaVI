@@ -2004,6 +2004,8 @@ Số chip nạp trong ngày đã lớn, cần người xem tay.|আজ জমা
 Người chơi đang tự khóa đặt cược.|খেলোয়াড় নিজের বাজি লক করেছেন।
 Bạn đang tự khóa đặt cược nên không mua được.|আপনার বাজি লক করা, তাই কিনতে পারবেন না।
 Bạn đang tự khóa đặt cược nên không nạp được. Rút vẫn được.|আপনার বাজি লক করা, তাই জমা দিতে পারবেন না। উত্তোলন করা যাবে।
+Bạn đang tự khóa đặt cược nên không nạp được. Phần chip còn điều kiện cược chưa rút được cho tới khi cược đủ.|আপনার বাজি লক করা, তাই জমা দিতে পারবেন না। যে চিপে বাজির শর্ত বাকি আছে, শর্ত পূরণ না হওয়া পর্যন্ত তা তোলা যাবে না।
+Khuyến mãi vừa đổi. Xem lại điều kiện rồi nhận.|অফারটি এইমাত্র বদলেছে। শর্ত আবার দেখে তারপর নিন।
 Vượt hạn mức trong ngày của người chơi.|খেলোয়াড়ের দৈনিক সীমা পেরিয়েছে।
 Vượt hạn mức trong tháng của người chơi.|খেলোয়াড়ের মাসিক সীমা পেরিয়েছে।
 Trang này chỉ tạo giao dịch thử trong bản DEV, không nối với ngân hàng nào.|এই পাতা শুধু DEV সংস্করণে পরীক্ষামূলক লেনদেন তৈরি করে, কোনো ব্যাংকের সাথে যুক্ত নয়।
@@ -2794,6 +2796,11 @@ Nhập ngày sinh của bạn để đăng ký.|নিবন্ধন করত�
 Bạn chưa đủ # tuổi nên chưa đăng ký được.|আপনার বয়স এখনও # বছর হয়নি, তাই নিবন্ধন করা যাবে না।
 Trang chưa phục vụ ở nước của bạn.|এই সাইটটি এখনও আপনার দেশে উপলব্ধ নয়।
 #tr|# মিলিয়ন
++#tr|+# মিলিয়ন
+-#tr|-# মিলিয়ন
+#tỷ|# বিলিয়ন
++#tỷ|+# বিলিয়ন
+-#tỷ|-# বিলিয়ন
 # chip|# চিপ
 # - # chip|# - # চিপ
 Ván trước|আগের রাউন্ড
@@ -2814,6 +2821,8 @@ Xung EMP|EMP তরঙ্গ
 #tr - #tỷ chip|# মিলিয়ন - # বিলিয়ন চিপ
 Lý do|কারণ
 -# USD giả lập|-# নকল USD
++# USD giả lập|+# নকল USD
+Thời hạn tự khóa|নিজেকে লক রাখার মেয়াদ
 Cam kết ván tới|পরের রাউন্ডের প্রতিশ্রুতি
 Không chép được|কপি করা যায়নি
 Máy này đã có hai tài khoản bị khóa vì bào khuyến mãi, nên không nhận được khuyến mãi.|অফারের অপব্যবহারের জন্য এই ডিভাইসের দুটি অ্যাকাউন্ট লক করা হয়েছে, তাই এখানে অফার নেওয়া যাবে না।

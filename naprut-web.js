@@ -18,7 +18,7 @@ const dauTrang = () => `<div class="dau"><span class="khung" data-vip="${D.vip?.
 const gan = (chon, fn) => document.querySelectorAll(chon).forEach(fn);
 function noiLichSu() { gan('[data-huy]', b => { b.onclick = () => lam(() => api('nr/rut/huy', { uid: D.uid, id: +b.dataset.huy }), 'Đã hủy, chip đã về ví.'); }); }
 function khungNap() {
-  const m = D.muc, chan = D.khoaQt ? '<p class="canh">Tài khoản này đang bị khóa mua.</p>' : D.tuKhoa ? '<p class="canh">Bạn đang tự khóa mua.</p>' : D.khoaCuoc ? '<p class="canh">Bạn đang tự khóa đặt cược nên không nạp được. Rút vẫn được.</p>' : '';
+  const m = D.muc, chan = D.khoaQt ? '<p class="canh">Tài khoản này đang bị khóa mua.</p>' : D.tuKhoa ? '<p class="canh">Bạn đang tự khóa mua.</p>' : D.khoaCuoc ? D.dk.con || D.km?.dang.length ? '<p class="canh">Bạn đang tự khóa đặt cược nên không nạp được. Phần chip còn điều kiện cược chưa rút được cho tới khi cược đủ.</p>' : '<p class="canh">Bạn đang tự khóa đặt cược nên không nạp được. Rút vẫn được.</p>' : '';
   const phan = kieu === 'nganhang' ? `<div class="card">${D.trungTen ? '<p class="loi">Bỏ dấu thì tên của bạn trùng với tên khác. Hãy chép đúng cả dấu. Nội dung không dấu sẽ được xem tay.</p>' : ''}
       ${D.tk.map(t => chep('Ngân hàng', t.ten) + chep('Số tài khoản giả', t.so)).join('') || '<p class="mo">Chưa có tài khoản nhận nào đang bật.</p>'}${chep('Nội dung chuyển khoản', D.ten)}
       <p class="mo">Ghi đúng nội dung, không thêm chữ nào khác.</p><div class="muc">${m.ds.map(x => `<span class="tt">${usd(x)} USD · ${fmt(Math.floor(x * m.tiGia / 100))} chip</span>`).join('')}</div>
@@ -65,7 +65,7 @@ function noiKm() {
   gan('[data-kmnhan]', f => {
     const gd = +f.dataset.kmnhan;
     f.onchange = () => { boChon.set(gd, new Set([...f.querySelectorAll('input')].filter(x => !x.checked).map(x => +x.value))); veKm(); };
-    f.onsubmit = e => { e.preventDefault(); const ds = [...f.querySelectorAll('input:checked')].map(x => +x.value); lam(() => api('nr/km/nhan', { uid: D.uid, gd, ds }), 'Đã nhận khuyến mãi. Xem tiến độ ở mục Rút.'); };
+    f.onsubmit = e => { e.preventDefault(); const ds = [...f.querySelectorAll('input:checked')].map(x => +x.value), n = D.km.cho.find(x => x.gd === gd); lam(() => api('nr/km/nhan', { uid: D.uid, gd, ds, dau: ds.map(i => n?.ds.find(x => x.id === i)?.dau ?? '') }), 'Đã nhận khuyến mãi. Xem tiến độ ở mục Rút.'); };
   });
 }
 function veKm() { if ($('kmNap')) { const dang = document.activeElement?.type === 'checkbox' && document.activeElement.closest('#kmNap') && document.activeElement.value; $('kmNap').innerHTML = khungKmNap(); noiKm(); if (dang) $('kmNap').querySelector(`input[value="${dang}"]`)?.focus(); } if ($('kmDo')) { $('kmDo').innerHTML = khungKmDo(); $('kmDo').hidden = !$('kmDo').innerHTML; } }

@@ -2004,6 +2004,8 @@ Số chip nạp trong ngày đã lớn, cần người xem tay.|Er zijn vandaag 
 Người chơi đang tự khóa đặt cược.|De speler heeft de eigen inzetten geblokkeerd.
 Bạn đang tự khóa đặt cược nên không mua được.|Je hebt je inzetten geblokkeerd, dus kun je niet kopen.
 Bạn đang tự khóa đặt cược nên không nạp được. Rút vẫn được.|Je hebt je inzetten geblokkeerd, dus kun je niet storten. Opnemen kan nog.
+Bạn đang tự khóa đặt cược nên không nạp được. Phần chip còn điều kiện cược chưa rút được cho tới khi cược đủ.|Je hebt je inzetten geblokkeerd, dus kun je niet storten. Chips met een inzetvoorwaarde kun je pas opnemen als die is vervuld.
+Khuyến mãi vừa đổi. Xem lại điều kiện rồi nhận.|De actie is net gewijzigd. Bekijk de voorwaarden opnieuw en claim daarna.
 Vượt hạn mức trong ngày của người chơi.|Boven de daglimiet van de speler.
 Vượt hạn mức trong tháng của người chơi.|Boven de maandlimiet van de speler.
 Trang này chỉ tạo giao dịch thử trong bản DEV, không nối với ngân hàng nào.|Deze pagina maakt alleen testtransacties in de DEV-build en is met geen enkele bank verbonden.
@@ -2794,6 +2796,11 @@ Nhập ngày sinh của bạn để đăng ký.|Vul je geboortedatum in om je te
 Bạn chưa đủ # tuổi nên chưa đăng ký được.|Je bent nog geen # jaar en kunt je daarom niet registreren.
 Trang chưa phục vụ ở nước của bạn.|Deze site is nog niet beschikbaar in jouw land.
 #tr|# mln.
++#tr|+# mln.
+-#tr|-# mln.
+#tỷ|# mld.
++#tỷ|+# mld.
+-#tỷ|-# mld.
 # chip|# chips
 # - # chip|# - # chips
 Ván trước|Vorige ronde
@@ -2814,6 +2821,8 @@ Xung EMP|EMP-puls
 #tr - #tỷ chip|# mln. - # mld. chips
 Lý do|Reden
 -# USD giả lập|-# gesimuleerde USD
++# USD giả lập|+# gesimuleerde USD
+Thời hạn tự khóa|Duur van de blokkering
 Cam kết ván tới|Vastlegging van de volgende ronde
 Không chép được|Kopiëren mislukt
 Máy này đã có hai tài khoản bị khóa vì bào khuyến mãi, nên không nhận được khuyến mãi.|Op dit apparaat zijn twee accounts vergrendeld wegens misbruik van acties, dus er kunnen geen acties worden geclaimd.

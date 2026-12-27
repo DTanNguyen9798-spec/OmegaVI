@@ -2004,6 +2004,8 @@ Số chip nạp trong ngày đã lớn, cần người xem tay.|本日の入金�
 Người chơi đang tự khóa đặt cược.|プレイヤーは賭けを自己ロックしています。
 Bạn đang tự khóa đặt cược nên không mua được.|賭けを自己ロック中のため、購入できません。
 Bạn đang tự khóa đặt cược nên không nạp được. Rút vẫn được.|賭けを自己ロック中のため、入金できません。出金はできます。
+Bạn đang tự khóa đặt cược nên không nạp được. Phần chip còn điều kiện cược chưa rút được cho tới khi cược đủ.|賭けを自己ロック中のため、入金できません。賭け条件が残っているチップは、条件を満たすまで出金できません。
+Khuyến mãi vừa đổi. Xem lại điều kiện rồi nhận.|プロモーションが変更されました。条件を確認してから受け取ってください。
 Vượt hạn mức trong ngày của người chơi.|プレイヤーの1日の上限を超えています。
 Vượt hạn mức trong tháng của người chơi.|プレイヤーの月間上限を超えています。
 Trang này chỉ tạo giao dịch thử trong bản DEV, không nối với ngân hàng nào.|このページはDEV版でテスト取引を作るだけで、どの銀行にも接続していません。
@@ -2794,6 +2796,11 @@ Nhập ngày sinh của bạn để đăng ký.|登録するには生年月日�
 Bạn chưa đủ # tuổi nên chưa đăng ký được.|#歳未満のため、登録できません。
 Trang chưa phục vụ ở nước của bạn.|このサイトはお住まいの国ではまだご利用いただけません。
 #tr|#百万
++#tr|+#百万
+-#tr|-#百万
+#tỷ|#十億
++#tỷ|+#十億
+-#tỷ|-#十億
 # chip|# チップ
 # - # chip|# - # チップ
 Ván trước|前のラウンド
@@ -2814,6 +2821,8 @@ Xung EMP|EMPパルス
 #tr - #tỷ chip|#百万 - #十億 チップ
 Lý do|理由
 -# USD giả lập|模擬米ドル-#
++# USD giả lập|模擬米ドル+#
+Thời hạn tự khóa|自己ロックの期間
 Cam kết ván tới|次の回のコミットメント
 Không chép được|コピーできませんでした
 Máy này đã có hai tài khoản bị khóa vì bào khuyến mãi, nên không nhận được khuyến mãi.|この端末では2つのアカウントがプロモーションの不正利用でロックされているため、プロモーションを受け取れません。

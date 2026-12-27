@@ -110,7 +110,7 @@ Nên làm thêm trước khi mở thật: xác minh số điện thoại mới c
 - Mọi bản cấu hình được giữ lại (bảng `gt_cau_ls`, chỉ thêm). Ngày đã qua luôn chốt theo bản cuối cùng của ngày đó; ngày trước khi có lịch sử thì theo bản đầu tiên ghi được. Nâng mức hôm nay không trả bù ngày cũ.
 - Mở máy chỉ chốt bù từ ngày chốt gần nhất (bảng `gt_chot`), tối đa 7 ngày, luôn có hôm qua. Ngày cũ hơn không tính lại, nên khởi động lại máy không làm người vừa lên cấp được trả bù. Hôm nay và hôm qua vẫn tính theo cấp hiện tại.
 - Quản trị đặt trần phát mỗi ngày (mục Phát chip) thì bấm Nhận trả phần còn trong trần, phần dư chờ sang hôm sau.
-- Đổi người giới thiệu: thưởng quản lý và thưởng doanh số của người mới chỉ tính phần có từ lúc gắn. Giới hạn còn lại: trong đúng ngày đổi, người cũ (hoặc người được gắn lại) có thể nhận thiếu thưởng quản lý, không bao giờ thừa.
+- Đổi người giới thiệu: hoa hồng mọi tầng, thưởng quản lý và thưởng doanh số của người mới chỉ tính phần có từ lúc gắn, kể cả của những người bên dưới chuyển theo; người cũ giữ phần đã có. Giới hạn còn lại: trong đúng ngày đổi, người cũ (hoặc người được gắn lại) có thể nhận thiếu thưởng quản lý, không bao giờ thừa.
 - Lưu thì chốt theo bản cũ trước, nên hạ mức không làm mất hoa hồng của phần đã cược. Nâng mức thì áp cho cả ngày hôm nay; mốc thưởng doanh số áp cho cả tháng.
 - Mỗi lần nâng (tỉ lệ, trần, hạ điều kiện cấp hay mốc, bỏ chặn cùng mạng) tính bằng trần hệ thống × 30 ngày vào mức 10 triệu cần người thứ hai duyệt, chung với sự kiện, mã khuyến mãi và gói đầu tư. Hạ thì không cần.
 - Lưu từ trang cũ hoặc duyệt lệnh cũ khi đã có người sửa thì máy chủ từ chối.

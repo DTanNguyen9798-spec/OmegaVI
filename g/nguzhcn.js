@@ -2004,6 +2004,8 @@ Số chip nạp trong ngày đã lớn, cần người xem tay.|当日充值筹�
 Người chơi đang tự khóa đặt cược.|玩家已自行锁定下注。
 Bạn đang tự khóa đặt cược nên không mua được.|您已自行锁定下注，无法购买。
 Bạn đang tự khóa đặt cược nên không nạp được. Rút vẫn được.|您已自行锁定下注，无法充值。仍可提现。
+Bạn đang tự khóa đặt cược nên không nạp được. Phần chip còn điều kiện cược chưa rút được cho tới khi cược đủ.|您已自行锁定下注，无法充值。仍有投注要求的筹码须完成要求后才能提现。
+Khuyến mãi vừa đổi. Xem lại điều kiện rồi nhận.|优惠刚刚变更。请重新查看条件后再领取。
 Vượt hạn mức trong ngày của người chơi.|超过该玩家的每日限额。
 Vượt hạn mức trong tháng của người chơi.|超过该玩家的每月限额。
 Trang này chỉ tạo giao dịch thử trong bản DEV, không nối với ngân hàng nào.|此页面仅在DEV版中创建测试交易，未连接任何银行。
@@ -2794,6 +2796,11 @@ Nhập ngày sinh của bạn để đăng ký.|请输入出生日期以注册�
 Bạn chưa đủ # tuổi nên chưa đăng ký được.|您未满 # 岁，暂时无法注册。
 Trang chưa phục vụ ở nước của bạn.|本站尚未在您所在的国家或地区提供服务。
 #tr|#百万
++#tr|+#百万
+-#tr|-#百万
+#tỷ|#十亿
++#tỷ|+#十亿
+-#tỷ|-#十亿
 # chip|# 筹码
 # - # chip|# - # 筹码
 Ván trước|上一局
@@ -2814,6 +2821,8 @@ Xung EMP|电磁脉冲
 #tr - #tỷ chip|#百万 - #十亿 筹码
 Lý do|原因
 -# USD giả lập|-#模拟美元
++# USD giả lập|+#模拟美元
+Thời hạn tự khóa|自我锁定时长
 Cam kết ván tới|下一局承诺值
 Không chép được|无法复制
 Máy này đã có hai tài khoản bị khóa vì bào khuyến mãi, nên không nhận được khuyến mãi.|此设备已有两个账户因滥用优惠被锁定，因此无法领取优惠。

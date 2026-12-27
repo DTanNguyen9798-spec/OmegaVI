@@ -2004,6 +2004,8 @@ Số chip nạp trong ngày đã lớn, cần người xem tay.|As fichas recarr
 Người chơi đang tự khóa đặt cược.|O jogador bloqueou as próprias apostas.
 Bạn đang tự khóa đặt cược nên không mua được.|Você bloqueou suas apostas, por isso não pode comprar.
 Bạn đang tự khóa đặt cược nên không nạp được. Rút vẫn được.|Você bloqueou suas apostas, por isso não pode recarregar. Ainda pode sacar.
+Bạn đang tự khóa đặt cược nên không nạp được. Phần chip còn điều kiện cược chưa rút được cho tới khi cược đủ.|Você bloqueou suas apostas, por isso não pode recarregar. As fichas com requisito de aposta pendente só podem ser sacadas quando ele for cumprido.
+Khuyến mãi vừa đổi. Xem lại điều kiện rồi nhận.|A promoção acabou de mudar. Revise as condições e depois aceite.
 Vượt hạn mức trong ngày của người chơi.|Acima do limite diário do jogador.
 Vượt hạn mức trong tháng của người chơi.|Acima do limite mensal do jogador.
 Trang này chỉ tạo giao dịch thử trong bản DEV, không nối với ngân hàng nào.|Esta página só cria transações de teste na versão DEV e não se conecta a nenhum banco.
@@ -2794,6 +2796,11 @@ Nhập ngày sinh của bạn để đăng ký.|Informe sua data de nascimento p
 Bạn chưa đủ # tuổi nên chưa đăng ký được.|Você ainda não tem # anos, por isso não pode se cadastrar.
 Trang chưa phục vụ ở nước của bạn.|Este site ainda não está disponível no seu país.
 #tr|# mi
++#tr|+# mi
+-#tr|-# mi
+#tỷ|# bi
++#tỷ|+# bi
+-#tỷ|-# bi
 # chip|# fichas
 # - # chip|# - # fichas
 Ván trước|Última rodada
@@ -2814,6 +2821,8 @@ Xung EMP|Pulso EMP
 #tr - #tỷ chip|# mi - # bi fichas
 Lý do|Motivo
 -# USD giả lập|-# USD simulados
++# USD giả lập|+# USD simulados
+Thời hạn tự khóa|Duração da autoexclusão
 Cam kết ván tới|Compromisso da próxima rodada
 Không chép được|Não foi possível copiar
 Máy này đã có hai tài khoản bị khóa vì bào khuyến mãi, nên không nhận được khuyến mãi.|Há duas contas bloqueadas por abuso de promoções neste dispositivo, por isso não é possível aceitar promoções.

@@ -755,7 +755,7 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
     // Sau reverse proxy cung may (bien PROXY=1): lay dia chi cuoi trong X-Forwarded-For, la dia chi do chinh proxy ghi. Cac muc truoc do khach tu khai duoc
     let ip = req.socket.remoteAddress?.replace(/^::ffff:/, '');
     if (!ip) return void res.destroy(); // khach da ngat: khong con dia chi de gioi han, va khong con ai nhan tra loi
-    if (proxy && (ip === '127.0.0.1' || ip === '::1')) ip = String(req.headers['x-forwarded-for'] || '').split(',').pop().trim().replace(/^::ffff:(?=\d+\.)/i, '') || ip; // proxy nghe chung IPv4, IPv6 ghi ::ffff:1.2.3.4
+    if (proxy && (ip === '127.0.0.1' || ip === '::1')) ip = String(req.headers['x-forwarded-for'] || '').split(',').pop().trim().replace(/^\[(.+)\](:\d+)?$/, '$1').replace(/^::ffff:(?=\d+\.)/i, '').replace(/^(\d+\.\d+\.\d+\.\d+):\d+$/, '$1') || ip; // proxy nghe chung IPv4, IPv6 ghi ::ffff:1.2.3.4; co proxy ghi kem cong
     else if (!dev && !proxy && !nhacProxy && 'x-forwarded-for' in req.headers && PT.tuMayNay(ip)) { nhacProxy = true; pt.bao('proxy', true, 'Trang đang đứng sau proxy nhưng chưa bật PROXY=1: mọi khách bị coi là một địa chỉ, giới hạn dò mật khẩu và đăng ký không còn đúng.'); }
     lim.take(`ip:${PT.mang(ip)}`, LIM.ip, 60000);
     const c = { req, res, query: new URLSearchParams(qs), ip, nuoc, body: {} };

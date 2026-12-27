@@ -140,6 +140,8 @@ function gan({ store, Err, lim, player, admin, reason, getPlayer, qt, bao, dung,
     if (co('lv_ngoai') && q('SELECT 1 FROM lv_ngoai WHERE pid = ? AND tra IS NULL AND huy = 0 AND dat > 0').get(p.id)) return 'Còn ván đang dở'; // casino ngoai: hang cho khong biet cuoc dat luc nao
     return null;
   }
+  // Dau cua dieu dang hien cho nguoi choi: quan tri sua ngay truoc luc bam nhan thi khong bi gan dieu kien khac
+  const dauXem = (ct, k) => crypto.createHash('sha256').update(JSON.stringify([ct.pt, ct.tran, ct.tile, ct.tinh, !!ct.don, k.congDon])).digest('hex').slice(0, 16);
   const khoanNap = (pid, gd) => q("SELECT gd, at, chip FROM nr_xl WHERE gd = ? AND pid = ? AND kq = 'cong'").get(gd, pid);
   const ctCong = ct => ({ id: ct.id, ten: ct.ten, pt: ct.pt, tran: ct.tran, min: ct.min, tu: ct.tu, den: ct.den, tile: ct.tile, tinh: ct.tinh, don: !!ct.don });
   function cuaNguoi(p, req) {
@@ -148,7 +150,7 @@ function gan({ store, Err, lim, player, admin, reason, getPlayer, qt, bao, dung,
     const nap = q("SELECT gd, at, chip FROM nr_xl WHERE pid = ? AND kq = 'cong' AND at > ? AND NOT EXISTS (SELECT 1 FROM nr_km k WHERE k.gd = nr_xl.gd) ORDER BY gd DESC LIMIT 5").all(p.id, Date.now() - HAN_NHAN);
     return {
       congDon: k.congDon, xm: xm.cua(p.id, req), ct: ct.filter(x => coHan(x) && conLuot(x) && daNhan(x.id) < x.suat).map(ctCong),
-      cho: nap.map(x => ({ gd: x.gd, at: x.at, chip: Math.floor(x.chip), vuong: vuongNap(p, x), ds: ct.filter(c => hopLe(c, p.id, x.chip, x.at) && conLuot(c)).map(c => ({ ...ctCong(c), thuong: thuongCua(c, x.chip) })).sort((a, b) => b.thuong - a.thuong) })).filter(x => x.ds.length),
+      cho: nap.map(x => ({ gd: x.gd, at: x.at, chip: Math.floor(x.chip), vuong: vuongNap(p, x), ds: ct.filter(c => hopLe(c, p.id, x.chip, x.at) && conLuot(c)).map(c => ({ ...ctCong(c), thuong: thuongCua(c, x.chip), dau: dauXem(c, k) })).sort((a, b) => b.thuong - a.thuong) })).filter(x => x.ds.length),
       dang: ds.map(x => ({ id: x.id, ten: x.ten, thuong: x.thuong, nap: x.nap, can: x.can, da: x.da })), tranVan: tranVan(ds, k), duoc: duocRut(p.id), nghi: !!nghiCua(p.id),
       xong: q("SELECT k.id, c.ten, k.thuong, k.tt, k.xong FROM nr_km k JOIN nr_km_ct c ON c.id = k.km WHERE k.pid = ? AND k.tt <> 'dang' ORDER BY k.xong DESC, k.id DESC LIMIT 10").all(p.id),
       khongTinh: TRO.filter(t => (k.tyLe[t] ?? 100) === 0).map(ten), motPhan: TRO.filter(t => (k.tyLe[t] ?? 100) > 0 && (k.tyLe[t] ?? 100) < 100).map(t => ({ ten: ten(t), pt: k.tyLe[t] })),
@@ -190,14 +192,15 @@ function gan({ store, Err, lim, player, admin, reason, getPlayer, qt, bao, dung,
     ...xm.routes,
     // gd: khoan nap; ds: cac khuyen mai duoc chon. Moi khoan nap nhan mot lan: gui lai dung danh sach cu thi tra ket qua cu
     'POST /api/nr/km/nhan': player(1024, c => {
-      dung(c); const { gd, ds } = c.body, p = c.player;
-      if (Object.keys(c.body).some(k => !['uid', 'gd', 'ds'].includes(k)) || !Array.isArray(ds) || !ds.length || ds.length > 20 || !ds.every(Number.isSafeInteger) || new Set(ds).size !== ds.length) loi(400, 'Chọn ít nhất một khuyến mãi.');
+      dung(c); const { gd, ds, dau: thay } = c.body, p = c.player;
+      if (Object.keys(c.body).some(k => !['uid', 'gd', 'ds', 'dau'].includes(k)) || !Array.isArray(ds) || !ds.length || ds.length > 20 || !ds.every(Number.isSafeInteger) || new Set(ds).size !== ds.length) loi(400, 'Chọn ít nhất một khuyến mãi.');
       const x = Number.isSafeInteger(gd) && khoanNap(p.id, gd); if (!x) loi(404, 'Không có khoản nạp này.');
       const cu = q('SELECT km FROM nr_km WHERE gd = ?').all(gd).map(y => y.km);
       if (cu.length) { if (cu.length === ds.length && cu.every(i => ds.includes(i))) return { trung: true }; loi(409, 'Khoản nạp này đã nhận khuyến mãi rồi.'); }
       lim.take(`nrk:${p.id}`, 30, 600000);
       const v = vuongNap(p, x); if (v) loi(400, v);
       const nap = Math.floor(x.chip), ct = ds.map(motCt); for (const y of ct) if (!hopLe(y, p.id, nap, x.at)) loi(409, 'Khuyến mãi này không còn nhận được.');
+      if (thay !== undefined && !(Array.isArray(thay) && thay.length === ct.length && ct.every((y, i) => thay[i] === dauXem(y, cau())))) loi(409, 'Khuyến mãi vừa đổi. Xem lại điều kiện rồi nhận.');
       const may = xm.kiem(c, p, ct);
       xuLy(p.id); // van da xong truoc luc nhan thuoc ve khuyen mai cu
       // Lan doc do vua mo vu nghi: hang con nguyen, nhan luc nay thi van cu se tinh cho khuyen mai moi. Loi o day lui ca vu nghi nen ghi lai o giao dich sau

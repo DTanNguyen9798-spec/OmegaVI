@@ -2004,6 +2004,8 @@ Số chip nạp trong ngày đã lớn, cần người xem tay.|Heute eingezahlt
 Người chơi đang tự khóa đặt cược.|Die Person hat ihre Einsätze selbst gesperrt.
 Bạn đang tự khóa đặt cược nên không mua được.|Du hast deine Einsätze selbst gesperrt und kannst daher nicht kaufen.
 Bạn đang tự khóa đặt cược nên không nạp được. Rút vẫn được.|Du hast deine Einsätze selbst gesperrt und kannst daher nicht einzahlen. Auszahlen geht weiterhin.
+Bạn đang tự khóa đặt cược nên không nạp được. Phần chip còn điều kiện cược chưa rút được cho tới khi cược đủ.|Du hast deine Einsätze selbst gesperrt und kannst daher nicht einzahlen. Chips mit offener Umsatzbedingung kannst du erst auszahlen, wenn sie erfüllt ist.
+Khuyến mãi vừa đổi. Xem lại điều kiện rồi nhận.|Die Aktion wurde gerade geändert. Prüfe die Bedingungen erneut und nimm sie dann an.
 Vượt hạn mức trong ngày của người chơi.|Über dem Tageslimit der Person.
 Vượt hạn mức trong tháng của người chơi.|Über dem Monatslimit der Person.
 Trang này chỉ tạo giao dịch thử trong bản DEV, không nối với ngân hàng nào.|Diese Seite erstellt nur Testtransaktionen im DEV-Build und ist mit keiner Bank verbunden.
@@ -2794,6 +2796,11 @@ Nhập ngày sinh của bạn để đăng ký.|Gib zur Registrierung dein Gebur
 Bạn chưa đủ # tuổi nên chưa đăng ký được.|Du bist noch keine # Jahre alt und kannst dich daher nicht registrieren.
 Trang chưa phục vụ ở nước của bạn.|Diese Seite ist in deinem Land noch nicht verfügbar.
 #tr|# Mio.
++#tr|+# Mio.
+-#tr|-# Mio.
+#tỷ|# Mrd.
++#tỷ|+# Mrd.
+-#tỷ|-# Mrd.
 # chip|# Chips
 # - # chip|# - # Chips
 Ván trước|Letzte Runde
@@ -2814,6 +2821,8 @@ Xung EMP|EMP-Puls
 #tr - #tỷ chip|# Mio. - # Mrd. Chips
 Lý do|Grund
 -# USD giả lập|-# simulierte USD
++# USD giả lập|+# simulierte USD
+Thời hạn tự khóa|Dauer der Selbstsperre
 Cam kết ván tới|Festlegung der nächsten Runde
 Không chép được|Kopieren fehlgeschlagen
 Máy này đã có hai tài khoản bị khóa vì bào khuyến mãi, nên không nhận được khuyến mãi.|Auf diesem Gerät sind zwei Konten wegen Missbrauchs von Aktionen gesperrt, daher können keine Aktionen angenommen werden.

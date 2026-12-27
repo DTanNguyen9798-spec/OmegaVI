@@ -48,6 +48,8 @@ const BANG_AN = 'CREATE TABLE IF NOT EXISTS nr_an(bam TEXT PRIMARY KEY, luc INTE
 function nhoTenXoa(store, ten, pid) { // goi truoc khi ten mat: nho ca dau may cua nguoi da nhan khuyen mai (xacminhkm.js)
   const { db, q, khoa } = store; if (!coBangNr(q)) return; nhoMayXoa(store, pid);
   db.exec(BANG_AN); q('INSERT INTO nr_an VALUES(?, ?) ON CONFLICT(bam) DO UPDATE SET luc = excluded.luc').run(bamTen(khoa, chuan(ten)), Date.now());
+  // Khuyen mai con do: bo phan thuong chua tra va cac van dang cho, khong thi thuong roi vao vi da xoa. Sau nhoMayXoa vi no dem so lan nhan
+  if (q("SELECT 1 FROM sqlite_master WHERE name = 'nr_km'").get()) { q("UPDATE nr_km SET tt = 'huy', xong = ? WHERE pid = ? AND tt = 'dang'").run(Date.now(), pid); for (const b of ['nr_km_dot', 'nr_km_cho']) q(`DELETE FROM ${b} WHERE pid = ?`).run(pid); }
 }
 const NGUOI_HUY = '(người chơi)'; // so chi ghi them: khong chep ten vao, tai khoan xoa roi thi ten khong xoa duoc nua
 const NGAYCUA = t => new Date(t).toLocaleDateString('sv');

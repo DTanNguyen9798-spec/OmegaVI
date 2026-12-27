@@ -82,6 +82,7 @@ function congCu(store) {
       .map(({ w, ...p }) => { w = JSON.parse(w); return { id: p.id, ten: p.name, khoa: !!p.locked, xoa: !!p.xoa, chip: w.chip, diem: w.free, van: w.played }; }),
     rename: (pid, ten) => tx(() => {
       const p = lay(pid), moi = cleanName(ten), key = moi.toLowerCase(), ai = q('SELECT id FROM players WHERE key = ?').get(key);
+      if (/^da_xoa_/.test(key)) bad('Tên bắt đầu bằng da_xoa_ dành cho tài khoản đã xóa.');
       if (ai && ai.id !== p.id) throw new Err(409, 'Tên này đã có người dùng.');
       if (moi === p.name) return { ten: moi };
       q('UPDATE players SET name = ?, key = ?, ver = ver + 1 WHERE id = ?').run(moi, key, p.id);

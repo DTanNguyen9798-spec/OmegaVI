@@ -54,7 +54,7 @@ test('ô ngày sinh, câu chặn nước hay tuổi, mức tối đa bàn Live �
     assert.doesNotMatch(c.enDich(s), /[ăâđêôơưạ-ỹ]/i, s);
 });
 test('mức cược từng bàn Live, khuyến mãi nạp, nạp rút: 17 thứ tiếng đều dịch, không tạm tiếng Anh', () => {
-  const cau = ['10k - 1tỷ chip', '1.000 - 10tr chip', '100 - 500k chip', '10tr - 100tr chip', '10 - 5.000 chip', '-0,01 USD giả lập', 'Lý do', 'Cam kết ván tới', 'Máy này đã đủ hai người nhận khuyến mãi, nên không nhận thêm được.',
+  const cau = ['10k - 1tỷ chip', '1.000 - 10tr chip', '100 - 500k chip', '10tr - 100tr chip', '10 - 5.000 chip', '-0,01 USD giả lập', '+0,50 USD giả lập', '1,2tr', '+1,5tr', '-1,5tr', '1,2tỷ', '+1,2tỷ', '-1,2tỷ', 'Thời hạn tự khóa', 'Lý do', 'Cam kết ván tới', 'Máy này đã đủ hai người nhận khuyến mãi, nên không nhận thêm được.',
     'Máy này đã có hai tài khoản bị khóa vì bào khuyến mãi, nên không nhận được khuyến mãi.', 'Bản này đang tắt xác minh số điện thoại.', 'Bàn này dành riêng.'], anh = [], vh = doc('vanhanh-dich.js');
   for (const m of ['en', ...ma]) {
     const c = nap(m); vm.runInContext(vh.slice(0, vh.indexOf('if (NGU ===')), c); if (m !== 'en') vm.runInContext(doc(`g/ngu${m}.js`), c);

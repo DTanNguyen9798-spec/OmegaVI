@@ -2004,6 +2004,8 @@ Số chip nạp trong ngày đã lớn, cần người xem tay.|Les jetons recha
 Người chơi đang tự khóa đặt cược.|Le joueur a bloqué ses propres mises.
 Bạn đang tự khóa đặt cược nên không mua được.|Vous avez bloqué vos mises, l'achat est donc impossible.
 Bạn đang tự khóa đặt cược nên không nạp được. Rút vẫn được.|Vous avez bloqué vos mises, la recharge est donc impossible. Le retrait reste possible.
+Bạn đang tự khóa đặt cược nên không nạp được. Phần chip còn điều kiện cược chưa rút được cho tới khi cược đủ.|Vous avez bloqué vos mises, la recharge est donc impossible. Les jetons encore soumis à une condition de mise ne sont retirables qu'une fois celle-ci remplie.
+Khuyến mãi vừa đổi. Xem lại điều kiện rồi nhận.|La promotion vient de changer. Relisez les conditions, puis acceptez-la.
 Vượt hạn mức trong ngày của người chơi.|Dépasse la limite journalière du joueur.
 Vượt hạn mức trong tháng của người chơi.|Dépasse la limite mensuelle du joueur.
 Trang này chỉ tạo giao dịch thử trong bản DEV, không nối với ngân hàng nào.|Cette page crée seulement des transactions d'essai dans la version DEV et n'est reliée à aucune banque.
@@ -2794,6 +2796,11 @@ Nhập ngày sinh của bạn để đăng ký.|Saisissez votre date de naissanc
 Bạn chưa đủ # tuổi nên chưa đăng ký được.|Vous n’avez pas encore # ans et ne pouvez donc pas vous inscrire.
 Trang chưa phục vụ ở nước của bạn.|Ce site n’est pas encore disponible dans votre pays.
 #tr|# M
++#tr|+# M
+-#tr|-# M
+#tỷ|# Md
++#tỷ|+# Md
+-#tỷ|-# Md
 # chip|# jetons
 # - # chip|# - # jetons
 Ván trước|Dernier tour
@@ -2814,6 +2821,8 @@ Xung EMP|Impulsion EMP
 #tr - #tỷ chip|# M - # Md jetons
 Lý do|Motif
 -# USD giả lập|-# USD simulés
++# USD giả lập|+# USD simulés
+Thời hạn tự khóa|Durée de l'auto-exclusion
 Cam kết ván tới|Engagement de la prochaine manche
 Không chép được|Copie impossible
 Máy này đã có hai tài khoản bị khóa vì bào khuyến mãi, nên không nhận được khuyến mãi.|Deux comptes de cet appareil sont verrouillés pour abus de promotions : impossible d'y prendre des promotions.

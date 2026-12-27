@@ -245,6 +245,8 @@ Số chip nạp trong ngày đã lớn, cần người xem tay.|Today's top-up c
 Người chơi đang tự khóa đặt cược.|The player has locked their own betting.
 Bạn đang tự khóa đặt cược nên không mua được.|You have locked your own betting, so you cannot buy.
 Bạn đang tự khóa đặt cược nên không nạp được. Rút vẫn được.|You have locked your own betting, so you cannot top up. You can still withdraw.
+Bạn đang tự khóa đặt cược nên không nạp được. Phần chip còn điều kiện cược chưa rút được cho tới khi cược đủ.|You have locked your own betting, so you cannot top up. Chips still under a wagering requirement cannot be withdrawn until it is met.
+Khuyến mãi vừa đổi. Xem lại điều kiện rồi nhận.|The promotion has just changed. Check the terms again, then claim.
 Vượt hạn mức trong ngày của người chơi.|Over the player's daily limit.
 Vượt hạn mức trong tháng của người chơi.|Over the player's monthly limit.
 Trang này chỉ tạo giao dịch thử trong bản DEV, không nối với ngân hàng nào.|This page only creates test transactions in the DEV build and is not connected to any bank.
@@ -718,6 +720,8 @@ Trang chưa phục vụ ở nước của bạn.|This site is not yet available 
 #tr - #tr chip|#M - #M chips
 #tr - #tỷ chip|#M - #B chips
 -# USD giả lập|-# simulated USD
++# USD giả lập|+# simulated USD
+Thời hạn tự khóa|Self-exclusion length
 Cam kết ván tới|Next round's commitment
 Không chép được|Could not copy
 Máy này đã có hai tài khoản bị khóa vì bào khuyến mãi, nên không nhận được khuyến mãi.|Two accounts on this device have been locked for promotion abuse, so promotions cannot be claimed on it.

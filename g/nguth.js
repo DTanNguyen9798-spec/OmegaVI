@@ -1977,6 +1977,8 @@ Số chip nạp trong ngày đã lớn, cần người xem tay.|วันนี�
 Người chơi đang tự khóa đặt cược.|ผู้เล่นล็อกการเดิมพันของตนเอง
 Bạn đang tự khóa đặt cược nên không mua được.|คุณล็อกการเดิมพันอยู่ จึงซื้อไม่ได้
 Bạn đang tự khóa đặt cược nên không nạp được. Rút vẫn được.|คุณล็อกการเดิมพันอยู่ จึงฝากไม่ได้ แต่ยังถอนได้
+Bạn đang tự khóa đặt cược nên không nạp được. Phần chip còn điều kiện cược chưa rút được cho tới khi cược đủ.|คุณล็อกการเดิมพันอยู่ จึงฝากไม่ได้ ชิปที่ยังติดเงื่อนไขเดิมพันจะถอนได้เมื่อทำครบเงื่อนไข
+Khuyến mãi vừa đổi. Xem lại điều kiện rồi nhận.|โปรโมชันเพิ่งเปลี่ยน ตรวจเงื่อนไขอีกครั้งแล้วค่อยรับ
 Vượt hạn mức trong ngày của người chơi.|เกินวงเงินรายวันของผู้เล่น
 Vượt hạn mức trong tháng của người chơi.|เกินวงเงินรายเดือนของผู้เล่น
 Trang này chỉ tạo giao dịch thử trong bản DEV, không nối với ngân hàng nào.|หน้านี้สร้างรายการทดสอบในรุ่น DEV เท่านั้น ไม่เชื่อมกับธนาคารใด
@@ -2794,6 +2796,11 @@ Nhập ngày sinh của bạn để đăng ký.|กรอกวันเกิ�
 Bạn chưa đủ # tuổi nên chưa đăng ký được.|คุณอายุยังไม่ถึง # ปี จึงยังสมัครไม่ได้
 Trang chưa phục vụ ở nước của bạn.|เว็บไซต์นี้ยังไม่เปิดให้บริการในประเทศของคุณ
 #tr|# ล้าน
++#tr|+# ล้าน
+-#tr|-# ล้าน
+#tỷ|# พันล้าน
++#tỷ|+# พันล้าน
+-#tỷ|-# พันล้าน
 # chip|#ชิป
 # - # chip|# - #ชิป
 Ván trước|ตาก่อน
@@ -2814,6 +2821,8 @@ Xung EMP|คลื่น EMP
 #tr - #tỷ chip|# ล้าน - # พันล้านชิป
 Lý do|เหตุผล
 -# USD giả lập|-# USD จำลอง
++# USD giả lập|+# USD จำลอง
+Thời hạn tự khóa|ระยะเวลาล็อกตัวเอง
 Cam kết ván tới|ค่ายืนยันล่วงหน้าของตาถัดไป
 Không chép được|คัดลอกไม่ได้
 Máy này đã có hai tài khoản bị khóa vì bào khuyến mãi, nên không nhận được khuyến mãi.|เครื่องนี้มีสองบัญชีถูกล็อกเพราะใช้โปรโมชันในทางที่ผิด จึงรับโปรโมชันไม่ได้

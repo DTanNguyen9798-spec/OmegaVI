@@ -2089,6 +2089,11 @@ Nhiều hơn giá # chip chơi|Play chips above the price: #
 Bằng đúng giá gói|Exactly the package price
 Hoa hồng chỉ là chip chơi, không đổi ra tiền.|Commission is only play chips and cannot be exchanged for money.
 #tr|#M
++#tr|+#M
+-#tr|-#M
+#tỷ|#B
++#tỷ|+#B
+-#tỷ|-#B
 # chip|# chips
 # - # chip|# - # chips
 Ván trước|Last round
@@ -2191,7 +2196,7 @@ function mauTra(s) {
 }
 function enDich(s) {
   // Cau tieng Viet khong dau nao: phai ke ten, neu khong se bi coi la chu nuoc ngoai va bo qua
-  if (!DAU.test(s) && !/\b(chip|Con|Cua|Hoa sen|Nai|Quay|Xem)\b|^N\d$|^\s*(?:Chia \(|(?:Chip:?|Tham gia|Cao|CAO|Long Cung|Bom|Thanh long|THAY|Thua|Chia nhanh|xong|xanh|Xanh \d+)\s*$|Ra \d+ xanh|Bi \d+\/|(?:Heo|Voi|Casino Live|Xung EMP|[\d.,]+tr|Ra \d+, \d+, \d+ con)\s*$)/.test(s)) return s;
+  if (!DAU.test(s) && !/\b(chip|Con|Cua|Hoa sen|Nai|Quay|Xem)\b|^N\d$|^\s*(?:Chia \(|(?:Chip:?|Tham gia|Cao|CAO|Long Cung|Bom|Thanh long|THAY|Thua|Chia nhanh|xong|xanh|Xanh \d+)\s*$|Ra \d+ xanh|Bi \d+\/|(?:Heo|Voi|Casino Live|Xung EMP|[+-]?[\d.,]+tr|Ra \d+, \d+, \d+ con)\s*$)/.test(s)) return s;
   // Chu da dich co the co dau (Phap, Duc...): khong dich lai, neu khong MutationObserver quay vong
   if (daDich.has(s.trim())) return s;
   const [, a, t, b] = /^(\s*)([\s\S]*?)(\s*)$/.exec(s), gon = t.replace(/\s+/g, ' '), ca = enTra(gon);

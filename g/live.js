@@ -198,12 +198,12 @@
         <div class="lv-san"><span class="lv-ma" id="lvMa" data-goc></span><div class="lv-gio" id="lvGio"><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="26"/><circle class="v" cx="30" cy="30" r="26" pathLength="100"/></svg><b></b><small></small></div><div class="lv-dien" id="lvDien"></div><p class="lv-tin" id="lvTin" aria-live="polite">Đang nối bàn…</p></div>
         <div class="lv-o" id="lvO">${VEO[id]()}</div>
         <div class="lv-cau lv-dai" id="lvDai" aria-hidden="true"></div>
-        <ul class="lv-ghe" id="lvGhe" data-goc></ul></div>
+        <ul class="lv-ghe" id="lvGhe"></ul></div>
       <div class="lv-duoi"><button class="lv-vi" id="lvVi" aria-label="Chip ở bàn, bấm để mang thêm hoặc mang về"><img src="${anhDuong(w.deo?.anh)}" alt=""><span data-goc>${esc(nguoi()?.name ?? '')}</span><b id="lvChip">…</b><i>+</i></button>
         <div class="lv-dock"><button class="lv-cuon" data-cuon="-1" aria-hidden="true" tabindex="-1">‹</button><div class="lv-chip">${CHIPL.map(n => `<button data-lvchip="${n}" style="--k:${{ 10: '#c4183c', 50: '#1768c4', 100: '#0c8a5a', 500: '#6a2fc8', 1000: '#1a1a1f', 5000: '#b87a10' }[n]}" aria-pressed="${n === chipL}">${n >= 1000 ? n / 1000 + 'k' : n}</button>`).join('')}<button data-lvchip="${CHIPL.includes(chipL) ? 0 : chipL}" data-tu style="--k:#8a5a10" aria-pressed="${!CHIPL.includes(chipL)}" aria-label="Tự đặt số chip">${CHIPL.includes(chipL) ? 'Khác' : gon(chipL)}</button></div><button class="lv-cuon" data-cuon="1" aria-hidden="true" tabindex="-1">›</button></div>
         <div class="lv-nut"><span id="lvTong">Đặt 0</span><button id="lvLai">Đặt lại</button><button id="lvXoa">Xóa</button></div>
         <button class="lv-xem" id="lvXem" aria-expanded="false" aria-controls="lvBang"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21c0-5 4-8 8-8s8 3 8 8z"/><circle cx="4" cy="10" r="2.5"/><circle cx="20" cy="10" r="2.5"/></svg><b id="lvDem" data-goc></b></button></div>
-      <div class="lv-ds" id="lvBang" hidden><h3 id="lvN">Đang nối…</h3><ul id="lvDs" data-goc></ul></div>
+      <div class="lv-ds" id="lvBang" hidden><h3 id="lvN">Đang nối…</h3><ul id="lvDs"></ul></div>
       <form class="lv-nap" id="lvNap" hidden></form></div>`;
     const nutXem = $('lvXem'); nutXem.onclick = () => { const p = $('lvBang'); p.hidden = !p.hidden; nutXem.setAttribute('aria-expanded', !p.hidden); };
     document.querySelectorAll('.lvr [data-cuon]').forEach(x => { x.onclick = () => el('.lv-chip').scrollBy({ left: +x.dataset.cuon * 140, behavior: 'smooth' }); });
@@ -430,14 +430,14 @@
     $('lvGhe').innerHTML = Array.from({ length: 6 }, (_, i) => {
       if (!l[i]) return '<li class="trong"><i></i></li>';
       const [t, v] = l[i], net = xong && v.tra !== undefined ? v.tra - v.dat : null, ma = THU[[...t].reduce((a, c) => (a * 31 + c.codePointAt(0)) % 997, 7) % THU.length];
-      return `<li><img src="${anhDuong(ma)}" alt=""><span>${esc(t)}</span><b class="${net > 0 ? 'an' : ''}">${net === null ? v.dat ? gon(v.dat) : '–' : `${net > 0 ? '+' : ''}${gon2(net)}`}</b></li>`;
+      return `<li><img src="${anhDuong(ma)}" alt=""><span data-goc>${esc(t)}</span><b class="${net > 0 ? 'an' : ''}">${net === null ? v.dat ? gon(v.dat) : '–' : `${net > 0 ? '+' : ''}${gon2(net)}`}</b></li>`;
     }).join('');
   }
   function hoanVe() { if (S.ve) return; S.ve = requestAnimationFrame(() => { if (!S) return; S.ve = 0; veDs(); veO(); }); }
   function veDs() {
     chu('#lvN', NGU === 'en' ? `${S.n} seated` : `${S.n} người đang ngồi`); chu('#lvDem', S.n); veGhe();
     const minh = nguoi()?.name, l = [...S.ds].sort((a, b) => (b[0] === minh) - (a[0] === minh) || b[1].dat - a[1].dat), xong = !S.dien && S.pha === 'mo';
-    $('lvDs').innerHTML = l.slice(0, 60).map(([t, v]) => { const net = xong && v.tra !== undefined ? v.tra - v.dat : null; return `<li class="${t === minh ? 'minh' : ''}"><span>${esc(t)}</span><b class="${net > 0 ? 'an' : ''}">${net === null ? v.dat ? gon(v.dat) : '–' : `${net > 0 ? '+' : ''}${gon2(net)}`}</b></li>`; }).join('') + (l.length > 60 ? `<li><span>+${l.length - 60}</span></li>` : '');
+    $('lvDs').innerHTML = l.slice(0, 60).map(([t, v]) => { const net = xong && v.tra !== undefined ? v.tra - v.dat : null; return `<li class="${t === minh ? 'minh' : ''}"><span data-goc>${esc(t)}</span><b class="${net > 0 ? 'an' : ''}">${net === null ? v.dat ? gon(v.dat) : '–' : `${net > 0 ? '+' : ''}${gon2(net)}`}</b></li>`; }).join('') + (l.length > 60 ? `<li><span>+${l.length - 60}</span></li>` : '');
   }
   const gon2 = n => n < 0 ? '-' + gon(-n) : gon(n);
   function veO() {

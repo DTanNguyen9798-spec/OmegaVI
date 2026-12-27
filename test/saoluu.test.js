@@ -262,3 +262,15 @@ test('chép sang thư mục thứ hai: không đụng tệp dở của tiến tr
   const dang = path.join(dich, ten + '.tam'), khac = path.join(dich, `${ten}.99999.tam`), cu = path.join(dich, `${ten}.88888.tam`); for (const f of [dang, khac, cu]) fs.writeFileSync(f, 'dang chep'); fs.utimesSync(cu, 1, 1);
   assert.equal(chepThuHai({ dir, tep: r.tep, dich }).tep, path.join(dich, ten)); for (const f of [dang, khac]) assert.equal(fs.readFileSync(f, 'utf8'), 'dang chep'); assert.equal(fs.existsSync(cu), false);
 });
+
+test('sao lưu: bản mang giờ tương lai (đồng hồ từng sai) không chiếm chỗ bản thật, được giữ và báo', t => {
+  const dir = tam(t), store = mo(t, dir), sai = [T + 9e10, T + 9e10 + GIO].map(now => path.basename(saoLuu({ store, openDb, dir, giu: 3, now }).tep));
+  const ra = [0, 1, 2, 3, 4].map(i => saoLuu({ store, openDb, dir, giu: 3, now: T + i * GIO }));
+  assert.deepEqual(ds(dir), [...ra.slice(-3).map(r => path.basename(r.tep)), ...sai].sort()); assert.deepEqual(ra[4].giuLai.sort(), sai);
+});
+
+test('thư mục thứ hai: mở máy đúng lúc đến hạn mà bản chính hỏng thì vẫn chép bù bản tốt gần nhất', t => {
+  const dir = tam(t), dich = tam(t), store = mo(t, dir), r = saoLuu({ store, openDb, dir, giu: 3, now: Date.now() - 48 * GIO }), bao = [];
+  lenLich({ store, openDb, dir, gio: 24, giu: 3, bao: (...a) => bao.push(a), log: im, thuHai: dich, chep: chepThuHai, lam: () => { throw new Error('thử hỏng'); } })();
+  assert.deepEqual(tuDong(dich), [path.basename(r.tep)]); assert.match(bao[0][2], /thử hỏng/);
+});
