@@ -1,0 +1,97 @@
+/* Trang "Dau tu cung chung toi" (tro mo phong bang chip, chi DEV): bo cuc bang dieu khien. Nap sau gioithieu.css */
+body{background:#0b0918 radial-gradient(90% 50% at 50% 0,#2a1656 0,transparent 70%) fixed;font-variant-numeric:tabular-nums}
+main{max-width:960px}
+.dau{display:flex;align-items:center;gap:14px;margin:8px 0 4px}
+.dau h1{margin:0;font-size:clamp(22px,6.2vw,32px);min-width:0}
+.xu{width:60px;height:60px;flex:none;filter:drop-shadow(0 4px 12px #ffc62e66);animation:xu-lac 4s ease-in-out infinite}
+.xu .bong{transform:skewX(-20deg);animation:xu-bong 4s ease-in-out infinite}
+@keyframes xu-lac{0%,100%{transform:perspective(220px) rotateY(-32deg) translateY(2px)}50%{transform:perspective(220px) rotateY(32deg) translateY(-3px)}}
+@keyframes xu-bong{0%,35%{translate:0}75%,100%{translate:100px}}
+#bao:empty{display:none}
+h2{display:flex;align-items:center;gap:8px;margin:28px 0 8px}
+h2::before{content:"";width:4px;height:1em;border-radius:2px;background:#ffc62e}
+.card{background:linear-gradient(160deg,#21134aee,#150c31ee);border-color:#4b3790;box-shadow:0 8px 24px #0005}
+#trang>*{animation:hien .35s ease-out both}
+@keyframes hien{from{opacity:0;transform:translateY(8px)}}
+
+/* Bieu do chi so kieu san (dautu-bieudo.js). --len, --xuong: mau nen, cung duoc canvas doc */
+.chiso{--len:#3ddc84;--xuong:#ff5a6a;--nen:#110a28;padding:14px;background:var(--nen)}
+.tang{color:#4be39a}.giam{color:#ff8b97}
+.bd-dau{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;margin-top:4px}
+.bd-dau b{font-size:38px;line-height:1.15}
+.bd-dau .doi{font-weight:800;font-size:17px}
+.bd-moc{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:6px;font-size:14px;color:#c9b8f0}
+.bd-moc b{color:#fff}
+.bd-moc i{display:inline-block;width:16px;border-top:2px dashed;vertical-align:middle;margin-inline-end:6px}
+.bd-nut{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:12px}
+.bd-nhom{display:flex;flex-wrap:wrap;gap:3px;padding:3px;border-radius:10px;background:#ffffff0d}
+.bd-nhom button{min-height:38px;min-width:38px;padding:0 11px;border:0;border-radius:8px;background:none;color:#c9b8f0;font-size:14px;white-space:nowrap}
+.bd-nhom button[aria-pressed=true]{background:#ffc62e;color:#2a0a4a}
+.bd-doc{display:grid;grid-template-columns:1.7fr repeat(4,1fr) 1.5fr;gap:4px 10px;margin-top:12px;padding:7px 10px;border-radius:8px 8px 0 0;background:#ffffff0d;font-size:15px;font-weight:700}
+.bd-doc span{min-width:0;white-space:nowrap}
+.bd-doc small{display:block;font-size:12px;font-weight:500;color:#b3a2e0}
+.bd-khung{height:420px;direction:ltr;border:1px solid #ffffff14;border-top:0;border-radius:0 0 8px 8px;overflow:hidden}
+.bd-khung canvas{display:block;width:100%;height:100%;touch-action:pan-y;cursor:crosshair}
+.bd-khung canvas:focus-visible{outline:2px solid #ffc62e;outline-offset:-2px}
+.bd-keo{display:flex;align-items:center;gap:10px;margin-top:8px;direction:ltr}
+.bd-keo input{flex:1;min-width:0;height:38px;accent-color:#ffc62e}
+.bd-keo .bd-nhom{margin-left:auto}
+.bd-ghi{margin-top:6px;font-size:13px}
+.bd-bang summary{cursor:pointer;padding:9px 0;color:#ffd23e;font-weight:700}
+.bd-bang>div{max-height:340px;overflow:auto}
+.bd-bang table{font-size:14px}
+.bd-bang th{position:sticky;top:0;background:#21134a;white-space:nowrap}
+.bd-bang td,.bd-bang th{padding:6px;text-align:end}
+.bd-bang td:first-child,.bd-bang th:first-child{text-align:start}
+
+/* Cac goi */
+.luuy{border-inline-start:3px solid #ffc62e;background:#ffc62e12;border-radius:8px;padding:8px 12px}
+.luuy .mo{color:#e6dcff}.luuy .mo+.mo{margin-top:4px}
+.goi-luoi{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin-top:12px}
+.goi{display:flex;flex-direction:column;margin:0;transition:transform .2s,border-color .2s}
+.goi:hover{transform:translateY(-3px);border-color:#ffc62e99}
+.goi span{display:block;color:#c9b8f0;font-size:14px;padding:5px 0;border-bottom:1px solid #6d52b840}
+.goi .ten{font-size:19px;color:#ffd23e}
+.goi .gia{font-size:24px;font-weight:800;color:#fff}
+.goi .tongnhan{font-size:17px;font-weight:700;color:#fff}
+.goi .chenh{border:0;flex:1}
+.goi .hang button{width:100%}
+button{transition:filter .15s,transform .15s}
+button:not(:disabled):hover{filter:brightness(1.12)}
+button:not(:disabled):active{transform:scale(.97)}
+button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+
+/* Hop dong */
+.nhan button{width:100%;min-height:48px}
+.bang{padding:6px 10px}
+.bang th{font-size:13px;white-space:nowrap}
+.bang tbody tr:last-child td{border-bottom:0}
+.bang tbody tr:hover{background:#ffffff0a}
+.tiendo{display:block;height:5px;margin-top:4px;min-width:56px;border-radius:3px;background:#ffffff1f;overflow:hidden}
+.tiendo i{display:block;height:100%;background:linear-gradient(90deg,#ffc62e,#fff0a0)}
+
+@media (max-width:560px){
+  body{padding:12px}
+  .chiso{padding:12px 10px}
+  .bd-nut{gap:8px}
+  .bd-nhom button{padding:0 8px;font-size:13px}
+  .bd-khoang{width:100%;gap:0}.bd-khoang button{flex:1 1 auto;padding:0 3px;min-width:0}
+  .bd-moc{gap:2px 10px;font-size:12px}.bd-moc i{width:10px;margin-inline-end:4px}
+  .bd-doc{grid-template-columns:1.35fr 1fr 1fr;font-size:14px}
+  .bd-doc span:nth-child(4){order:5}.bd-doc span:nth-child(5){order:6}.bd-doc span:nth-child(6){order:4}
+  .bd-khung{height:360px}
+  .bd-bang table{font-size:12.5px}.bd-bang td,.bd-bang th{padding:5px 3px}
+  .bang{padding:0;background:none;border:0;box-shadow:none}
+  .bang table,.bang tbody,.bang tr,.bang td{display:block}
+  .bang thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .bang tr{border:1px solid #4b3790;border-radius:14px;background:#1a0f3a;padding:6px 12px;margin-bottom:10px}
+  .bang td{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;padding:5px 0;text-align:end}
+  .bang tr td{border:0}
+  .bang td::before{content:attr(data-t);color:#c9b8f0;text-align:start}
+  .bang td:first-child{font-weight:800;color:#ffd23e}
+  .tiendo{flex-basis:100%}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .goi:hover{transform:none}
+}

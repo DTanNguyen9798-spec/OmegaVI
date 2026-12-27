@@ -3,11 +3,12 @@
 // Khong co duong nap, rut hay mua ban chip nao o day.
 // Gia, lai, suat tung goi CHI CHU chinh (phongthu.js: duong khong khai quyen thi chi Chu). Chip sinh them = suat con lai x (tong tra - gia), tinh chung nguong can nguoi thu hai voi su kien va ma khuyen mai.
 const crypto = require('node:crypto'), { dangKhoa } = require('./dev/gioihan.js');
-const TEP = { '/dautu.html': 'dautu.html', '/dautu-web.js': 'dautu-web.js', '/dautu-sanh.js': 'dautu-sanh.js', '/qt-dautu.html': 'qt-dautu.html', '/qt-dautu.js': 'qt-dautu.js', '/gioithieu.css': 'gioithieu.css' };
+const TEP = { '/dautu.html': 'dautu.html', '/dautu-web.js': 'dautu-web.js', '/dautu-bieudo.js': 'dautu-bieudo.js', '/dautu-sanh.js': 'dautu-sanh.js', '/qt-dautu.html': 'qt-dautu.html', '/qt-dautu.js': 'qt-dautu.js', '/gioithieu.css': 'gioithieu.css', '/dautu.css': 'dautu.css' };
 const SUAT = 1000; // tong so hop dong moi goi duoc ban tu truoc toi nay, muc dau
 const goi = (id, ten, gia, ky, moiKy, cuoi) => ({ id, ten, gia, ky, phut: 1440, moiKy, cuoi, toiDa: 2, suat: SUAT, bat: true });
 // Lai vua phai: +2%, +4%, +7%
 const MAC_DINH = { bat: true, tranNo: 10000000, goi: [goi('mam', 'Gói Mầm', 1000, 3, 340, 0), goi('choi', 'Gói Chồi', 5000, 7, 100, 4500), goi('cay', 'Gói Cây', 20000, 30, 214, 15000)] };
+const PHUT_NEN = [1, 5, 15, 30, 60, 240, 1440]; // do dai mot nen cua bieu do
 const NGAY = 864e5, SINH_MAX = 1e9, tongTra = g => g.ky * g.moiKy + g.cuoi, laiChip = g => tongTra(g) - g.gia, vi = n => n.toLocaleString('vi-VN');
 const bam = x => crypto.createHash('sha256').update(JSON.stringify(x)).digest('hex').slice(0, 24);
 const dauGoi = g => bam([g.gia, g.ky, g.phut, g.moiKy, g.cuoi]); // dieu kien nguoi mua dang nhin thay
@@ -66,7 +67,7 @@ const toiHan = (m, nay) => Math.max(0, Math.min(m.ky, Math.floor((nay - m.at) / 
 const soKy = (m, i) => m.moiKy + (i === m.ky ? m.cuoi : 0);
 const den = (m, k) => k * m.moiKy + (k === m.ky ? m.cuoi : 0);
 
-function gan({ store, Err, mine, putW, player, admin, qt, bao, canDuyet = Infinity }) {
+function gan({ store, Err, mine, putW, player, admin, qt, bao, lim, canDuyet = Infinity }) {
   const { db, q, audit } = store, loi = (s, m) => { throw new Err(s, m); };
   const chiThem = b => `CREATE TRIGGER IF NOT EXISTS ${b}_upd BEFORE UPDATE ON ${b} BEGIN SELECT RAISE(ABORT, 'so chi them'); END; CREATE TRIGGER IF NOT EXISTS ${b}_del BEFORE DELETE ON ${b} BEGIN SELECT RAISE(ABORT, 'so chi them'); END;`;
   db.exec(`CREATE TABLE IF NOT EXISTS dt_mua(id INTEGER PRIMARY KEY AUTOINCREMENT, pid INTEGER NOT NULL, key TEXT NOT NULL, goi TEXT NOT NULL, ten TEXT NOT NULL, gia INTEGER NOT NULL, ky INTEGER NOT NULL, phut INTEGER NOT NULL, moiKy INTEGER NOT NULL, cuoi INTEGER NOT NULL, at INTEGER NOT NULL, UNIQUE(pid, key));
@@ -101,13 +102,33 @@ function gan({ store, Err, mine, putW, player, admin, qt, bao, canDuyet = Infini
   const tongNo = () => q('SELECT TOTAL(ky * moiKy + cuoi) n FROM dt_mua').get().n - q('SELECT TOTAL(so) n FROM dt_tra').get().n;
 
   // Do thi mo phong: ham cua phut (ai hoi cung ra nhu nhau) cong cac lan quan tri day
-  function doThi(nay = Date.now()) {
-    const p1 = Math.floor(nay / 60000), day = q('SELECT at, so FROM dt_day ORDER BY id').all(), ds = [];
-    for (let p = p1 - 119; p <= p1; p++) {
-      const nhieu = ((Math.imul(p, 2654435761) >>> 0) % 1000) / 1000 - .5, lech = day.reduce((s, x) => s + (Math.floor(x.at / 60000) <= p ? x.so : 0), 0);
+  // Chi so tung phut tu p0 toi p1; cac lan day cong don mot luot nen chuoi dai van re
+  function chiSo(p0, p1) {
+    const day = q('SELECT at, so FROM dt_day ORDER BY at').all(), ds = []; let i = 0, lech = 0;
+    for (let p = p0; p <= p1; p++) {
+      while (i < day.length && Math.floor(day[i].at / 60000) <= p) lech += day[i++].so;
+      const nhieu = ((Math.imul(p, 2654435761) >>> 0) % 1000) / 1000 - .5;
       ds.push(Math.round(Math.max(1, 100 + 8 * Math.sin(p / 37) + 4 * Math.sin(p / 11 + 1.7) + 4 * nhieu + lech) * 100) / 100);
     }
     return ds;
+  }
+  const doThi = (nay = Date.now()) => { const p1 = Math.floor(nay / 60000); return chiSo(p1 - 119, p1); };
+  // Nen [mo, cao, thap, dong] gop tu chuoi tung phut. Mo = gia tri phut ngay truoc nen (dong cua nen truoc), nen cao/thap tinh ca diem mo.
+  // Chi toi phut hien tai: khong bao gio tra gia tri tuong lai. lech: getTimezoneOffset() cua nguoi xem, de nen gio, nen ngay bat dau dung gio cua ho
+  const nho = new Map(); let nhoPhut = '';
+  function nen(tu, phut, lech, nay = Date.now()) {
+    const p1 = Math.floor(nay / 60000), dau = p => Math.floor((p - lech) / phut) * phut + lech;
+    const p0 = dau(Math.min(p1, Math.floor(tu / 60000))); // may nguoi xem chay nhanh gio: tra nen hien tai kem gio may chu
+    if (!PHUT_NEN.includes(phut) || !Number.isInteger(lech) || Math.abs(lech) > 900 || !Number.isFinite(tu) || p1 - p0 > 32 * 1440 || (p1 - p0) / phut > 1500) loi(400, 'Khung xem không hợp lệ.');
+    const luc = p1 + '|' + q('SELECT COALESCE(MAX(id), 0) n FROM dt_day').get().n, k = p0 + '|' + phut + '|' + lech;
+    if (luc !== nhoPhut) { nho.clear(); nhoPhut = luc; }
+    let ds = nho.get(k);
+    if (!ds) {
+      const v = chiSo(p0 - 1, p1); ds = [];
+      for (let i = 1; i < v.length; i += phut) { let cao = v[i - 1], thap = cao, j = i; for (; j < v.length && j < i + phut; j++) { cao = Math.max(cao, v[j]); thap = Math.min(thap, v[j]); } ds.push([v[i - 1], cao, thap, v[j - 1]]); }
+      if (nho.size < 100) nho.set(k, ds);
+    }
+    return { nay, tu: p0 * 60000, phut, nen: ds };
   }
   const chiPhi = c => c.goi.map(g => ({ id: g.id, ten: g.ten, bat: g.bat, gia: g.gia, ky: g.ky, moiKy: g.moiKy, cuoi: g.cuoi, tong: tongTra(g), laiChip: laiChip(g), lai: phanTram(g), suat: g.suat, daBan: daBan(g.id), con: conSuat(g), sinh: conSinh(g) }));
   const dung = c => { if (c.body.uid !== c.player.id) mine(c); };
@@ -123,6 +144,8 @@ function gan({ store, Err, mine, putW, player, admin, qt, bao, canDuyet = Infini
         hd: ds.toSorted((a, b) => hang(a) - hang(b)).slice(0, 50).map(m => { const h = toiHan(m, nay); return { id: m.id, ten: m.ten, gia: m.gia, ky: m.ky, daKy: m.daKy, daTra: m.daTra, tong: tongTra(m), cho: choCua(m), ke: h < m.ky ? m.at + (h + 1) * m.phut * 60000 : null }; }),
       };
     }),
+    // Lich su chi so de ve bieu do, chi doc
+    'GET /api/dt/nen': player(0, c => { lim.take(`dtnen:${c.player.id}`, 120, 60000); const so = k => { const v = c.query.get(k); return v === null || v === '' ? NaN : Number(v); }; return nen(so('tu'), so('phut'), so('lech')); }),
     'POST /api/dt/mua': player(1024, c => {
       dung(c);
       const { key } = c.body, pid = c.player.id;

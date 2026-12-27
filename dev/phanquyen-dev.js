@@ -26,6 +26,7 @@ const CHI_CHU = [
   ['Máy nghĩ: đo tải và cấp nghĩ', 'GET maynghi', 'POST maynghi/dat'],
   ['Mở lại nhận cược, so kỳ và dự báo', 'GET dungcuoc', 'POST dungcuoc/mo', 'GET qt/bc/kytinh'],
   ['Tự ngừng trò trả lệch: bật tắt, mở lại trò', 'GET caudao', 'POST caudao/bat', 'POST caudao/mo'],
+  ['Cấu hình máy chủ', 'GET maychu', 'POST maychu'],
   ['Gói chip, tỉ giá và thẻ cào giả lập', 'POST ch/goi', 'POST nr/cau', 'POST nr/the'],
 ];
 // Moi quan tri deu lam duoc: rut lenh cho duyet do chinh minh xin
@@ -36,7 +37,7 @@ const NHAT_KY_CHU = ['Thêm số suất cho gói đầu tư', 'Tạm tắt gói 
   'Duyệt đặt lại mật khẩu', 'Từ chối đặt lại mật khẩu', 'Mở lại mật khẩu cũ', 'Khóa thưởng', 'Mở khóa thưởng',
   'Vào bàn (DEV)', 'Bỏ ép bài (DEV)', 'Ép bài ván sau (DEV)', 'Chọn lá sắp ra (DEV)', 'Chỉnh cấp máy (DEV)', 'Máy tự đấu (DEV)', 'Đặt lại việc học của máy (DEV)', 'Đổi cấp nghĩ của máy (DEV)',
   'Tự ngừng nhận cược', 'Mở lại nhận cược', 'Tự ngừng nhận cược một trò', 'Mở lại nhận cược một trò', 'Bật tự ngừng trò trả lệch', 'Tắt tự ngừng trò trả lệch', 'Đổi ngưỡng duyệt', 'Đổi gói chip (mô phỏng)', 'Đổi cấu hình nạp, rút, VIP (giả lập)', 'Đổi điều kiện cược, trần rút (giả lập)', 'Tạo thẻ cào giả lập',
-  'Tạo khuyến mãi nạp', 'Sửa khuyến mãi nạp', 'Đổi luật khuyến mãi nạp', 'Nghi bào khuyến mãi', 'Xác nhận bào khuyến mãi', 'Bỏ nghi bào khuyến mãi'];
+  'Tạo khuyến mãi nạp', 'Sửa khuyến mãi nạp', 'Đổi luật khuyến mãi nạp', 'Nghi bào khuyến mãi', 'Xác nhận bào khuyến mãi', 'Bỏ nghi bào khuyến mãi', 'Đổi cấu hình máy chủ'];
 const MAC_DINH = {
   hotro: 'hotro.xem hotro.sua cuahang.xem cuahang.sua naprut.xem naprut.duyet',
   ketoan: 'phat.xem cuahang.xem naprut.xem marketing.xem',
@@ -45,7 +46,7 @@ const MAC_DINH = {
 // Mot duong lam hai viec khac quyen nhau: xem them noi dung lenh
 const THEO_BODY = { 'POST ch/khoa': b => b.khoa === false ? 'cuahang.duyet' : 'cuahang.sua' };
 // Lien ket qt-*.html o trang quan tri: hien cho ai doc duoc duong nay
-const LIEN_KET = { 'qt-hotro.html': 'GET ht', 'qt-cuahang.html': 'GET ch', 'qt-naprut.html': 'GET nr', 'qt-marketing.html': 'GET mk', 'qt-khoiphuc.html': 'GET kp', 'qt-datk.html': 'GET datk', 'qt-dautu.html': 'GET dt', 'qt-gioithieu.html': 'GET gt', 'qt-khuyenmai.html': 'GET km', 'qt-vanban.html': 'GET vanban' };
+const LIEN_KET = { 'qt-hotro.html': 'GET ht', 'qt-cuahang.html': 'GET ch', 'qt-naprut.html': 'GET nr', 'qt-marketing.html': 'GET mk', 'qt-khoiphuc.html': 'GET kp', 'qt-datk.html': 'GET datk', 'qt-dautu.html': 'GET dt', 'qt-gioithieu.html': 'GET gt', 'qt-khuyenmai.html': 'GET km', 'qt-vanban.html': 'GET vanban', 'qt-cauhinh.html': 'GET maychu' };
 // Noi vao cau giai thich han muc o muc Phan quyen (admin-pt.js)
 const HAN_MUC_THEM = '; mức phát chip và cộng tay nạp giả lập. Giao đơn chờ của cửa hàng mô phỏng không tính vào hạn mức này';
 module.exports = { HAN_MUC_THEM, MUC, AI_CUNG, NHAT_KY_CHU, CHI_CHU, MAC_DINH, THEO_BODY, LIEN_KET };

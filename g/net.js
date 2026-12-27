@@ -24,6 +24,7 @@
 .tkf a{color:#ffe27a}.tkf .quen{display:block;margin:10px auto 0;padding:9px 14px;color:#ffe27a;font-weight:700;text-decoration:underline}.tkf>form+form{margin-top:18px;padding-top:4px;border-top:1px solid var(--line)}
 #hopMa{text-align:center}#hopMa .ma{margin:12px 0;padding:10px;border:2px dashed #ffc62e;border-radius:14px;background:#0006;font:700 clamp(18px,5.4vw,24px)/1.4 ui-monospace,Consolas,monospace;user-select:all;overflow-wrap:anywhere}
 #banMoi{position:absolute;bottom:100%;left:0;right:0;width:max-content;max-width:calc(100% - 24px);margin:0 auto 8px;display:flex;align-items:center;gap:12px;padding:6px 6px 6px 16px;border:2px solid #ffc62e;border-radius:16px;background:#2a1170;font-weight:700;font-size:15px;line-height:1.3;box-shadow:0 6px 20px #000a}.bottom:has(#banMoi:not([hidden])){z-index:3}#banMoi[hidden]{display:none}#banMoi .go{flex:none;min-height:40px;padding:6px 14px;font-size:15px}
+#baoTri{position:sticky;top:0;z-index:9;padding:4px 12px;background:#ffc62e;color:#2a1170;font:700 14px/1.35 'Baloo 2',system-ui,sans-serif;text-align:center;overflow-wrap:anywhere;pointer-events:none}#baoTri[hidden]{display:none}
 .me span:last-child{max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}@media(max-width:560px){.me span:last-child{max-width:84px}}`;
   document.head.append(css);
   const toastBox = document.createElement('div');
@@ -215,13 +216,23 @@
   }
   const veBan = () => { if (banMoi) banMoi.hidden = !banMoi.dataset.co || !ranh(); };
 
+  // Bao tri (may-chu.json): bang chu tren cung. LIVE con giu chip o trinh duyet thi chan van moi tai day; may chu giu chip thi may chu tu tu choi
+  let baoTri = '', bangBt = null;
+  function veBaoTri(t) {
+    if (t === baoTri) return; baoTri = t; if (t) toast(t);
+    if (!bangBt && t) { bangBt = document.createElement('div'); bangBt.id = 'baoTri'; bangBt.setAttribute('role', 'status'); bangBt.dataset.goc = ''; document.body.prepend(bangBt); }
+    if (bangBt) { bangBt.textContent = t; bangBt.hidden = !t; }
+  }
+  // tro: chi hai cho dat them giua van truyen ten tro (g/lieng.js, mini.js hainhip); van do cua dung tro do moi duoc dat not. Ban ca khong truyen: ngung ban, van keo luoi duoc
+  if (LIVE && typeof pay === 'function') { const goc = pay; pay = (n, tro) => { const v = tro && w.live[tro]; if (baoTri && !khoa && !(v && !v.done)) { toast(baoTri); return false; } return goc(n); }; }
+
   async function sync() {
     if (treo && cur) return tuNoi();
     let r = await api('GET', 'state?ver=' + (cur ? ver : ''));
     // Nguoi khac ma trung so phien ban thi khong co w: hoi lai ngay, khong kem ver (xep hang lai o day thi hang tu cho chinh no)
     if (r.ok && r.user && r.user.id !== cur?.id && !r.w) r = await api('GET', 'state?ver=');
     if (!r.ok) return;
-    khoa = r.khoaVi || null; if (buocTai(r.ban)) return; xemBan(r.ban);
+    khoa = r.khoaVi || null; veBaoTri(r.baoTri || ''); if (buocTai(r.ban)) return; xemBan(r.ban);
     const t = JSON.stringify(r.cfg);
     if (t !== cfgText) { cfgText = t; applyCfg(r.cfg); }
     if (!r.user) { if (cur) { toGuest(); toast('Bạn đã đăng xuất.'); } return; }
