@@ -27,12 +27,12 @@ Antes de entrar no saguão, o site pergunta se você tem 18 anos ou mais. É uma
 ## 4. Contas
 - Dá para testar sem conta. O progresso fica no navegador; apagar os dados dele apaga tudo.
 - Nome de 3 a 20 caracteres, senha com pelo menos 8. Outros veem seu nome, então não use nome real nem telefone.
-- No cadastro, o site mostra um código de recuperação uma única vez. Se esquecer a senha, use-o para criar outra: no saguão, Recursos, Entrar e depois Esqueci a senha. Conta sem código pode criá-lo em Recursos, Senha e conta.
+- No cadastro, o site mostra um código de recuperação uma única vez. Se esquecer a senha, use-o para criar outra: no saguão, Menu, Entrar e depois Esqueci a senha. Conta sem código pode criá-lo em Menu, Senha e conta.
 - O código vale uma vez e deixa de valer se você mudar a senha ou criar outro. Quem tiver o código redefine sua senha; não o compartilhe.
 ~- Se perder a senha e o código, por enquanto não há como recuperar a conta.
 - Quando muitas contas novas são criadas, o site pode pedir o código de uma imagem. Se não conseguir ver, toque em Não consigo ver a imagem e espere cerca de um minuto, sem digitar. Se ainda não conseguir se cadastrar, fale conforme o item 1.
 - Administradores podem bloquear uma conta e precisam registrar o motivo. A conta bloqueada é desconectada e não entra mais, portanto não pode se excluir. Nesse caso, fale conforme o item 1.
-- Você pode excluir a conta no saguão: Recursos, depois Senha e conta. Fichas, pontos e progresso se perdem para sempre. O que é mantido está na Política de privacidade.
+- Você pode excluir a conta no saguão: Menu, depois Senha e conta. Fichas, pontos e progresso se perdem para sempre. O que é mantido está na Política de privacidade.
 ## 5. Resultados dos jogos
 - No Casino Live, o servidor sorteia os resultados e guarda as fichas na mesa. Se a rodada for interrompida, as fichas apostadas voltam.
 ~- Nos outros jogos, conforme a configuração do servidor, o resultado é sorteado no seu navegador e enviado ao servidor para salvar (o servidor não consegue certificar cada uma dessas rodadas), ou é sorteado pelo servidor.
@@ -101,7 +101,7 @@ Os dados servem para rodar os jogos, manter contas, impedir adivinhação de sen
 - Contas, estatísticas, presentes, sinais anormais, alertas e registro de administração: o software ainda não os apaga com o tempo; ficam enquanto o operador mantiver o banco de dados.
 - Cópias de segurança: o operador pode ligar cópias automáticas ou copiar à mão, inclusive para um segundo local. As automáticas antigas são removidas aos poucos; as manuais ficam até o operador apagar.
 ## 7. Quando você exclui a conta
-Vá em Recursos, depois Senha e conta, e digite a senha. Se ainda houver fichas ou apostas numa mesa do Casino Live, traga-as antes para a carteira.
+Vá em Menu, depois Senha e conta, e digite a senha. Se ainda houver fichas ou apostas numa mesa do Casino Live, traga-as antes para a carteira.
 - Apagado na hora: nome, senha e código, carteira, progresso, rodadas recentes e todas as sessões com IP.
 - Mantido, ligado a um número em vez do nome: data de criação, último uso, estatísticas, presentes, histórico de ajustes e sinais anormais.
 - Também ficam sob esse número: as apostas do Casino Live e, quando o servidor guarda as fichas, os detalhes de cada rodada, ambos até completar 30 dias; e o livro de cada mudança de fichas.
@@ -125,7 +125,7 @@ Esta versão de teste também guarda:
 - \`ov_camket\` no navegador: compromissos e recibos das rodadas sorteadas pelo servidor.
 - \`ov_nhacgio\` no navegador: quais lembretes de tempo de jogo já foram mostrados.
 - O telefone, se informado; chamados de suporte; vínculos de indicação; pedidos de teste de depósito, saque, compra e investimento; limites que você definir; o livro de rodadas.
-- Quando aceita ou tenta aceitar uma promoção de depósito: a marca do aparelho em hash, as promoções aceites e os avisos por abuso de promoções, durante um ano. Se um telefone for verificado para uma promoção, só se guardam o hash e os três últimos dígitos.
-Excluir a conta apaga o telefone que indicou e a marca do aparelho, exceto se aceitou ou tentou aceitar uma promoção de depósito: nesse caso o hash do aparelho (e do número verificado) fica guardado até um ano, sem o seu nome, para que as promoções não sejam aceites de novo no mesmo aparelho. Chamados e pedidos de teste são mantidos.`,
+- Quando aceita ou tenta aceitar uma promoção de depósito: a marca do aparelho em hash, as promoções aceitas e os avisos por abuso de promoções, durante um ano. Se um telefone for verificado para uma promoção, só se guardam o hash e os três últimos dígitos.
+Excluir a conta apaga o telefone que indicou e a marca do aparelho, exceto se aceitou ou tentou aceitar uma promoção de depósito: nesse caso o hash do aparelho (e do número verificado) fica guardado até um ano, sem o seu nome, para que as promoções não sejam aceitas de novo no mesmo aparelho. Chamados e pedidos de teste são mantidos.`,
   },
 });

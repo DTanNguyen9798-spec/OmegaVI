@@ -45,6 +45,10 @@ let datLuc = -1e9;
 const vuaDat = () => { datLuc = performance.now(); };
 const nutDat = e => { const b = e.isTrusted && e.target?.closest?.('#body button, #body .txben'); return b && NUT_DAT.includes(b.id); };
 const chanBam = e => { e.preventDefault(); e.stopImmediatePropagation(); };
+// Cham doi de bo qua hoat canh: cham dau mo khoa, cham sau roi dung nut dat nam o cho do thi khong tinh la dat van moi
+let chamKhoa = false;
+document.addEventListener('pointerdown', () => { chamKhoa = !!$('body')?.inert; }, true);
+document.addEventListener('pointerup', () => { if (chamKhoa) { chamKhoa = false; vuaDat(); } }, true);
 let bamLuc = -1e9; // cu bam gan nhat duoc nhan
 document.addEventListener('devVan', () => { datLuc = Math.max(datLuc, bamLuc); }); // may chu vua nhan lenh (g/choi.js): tinh tu luc bam, khong phai luc may chu tra loi, khong thi mang cham la nuot cu bam binh thuong
 document.addEventListener('click', e => { if (!nutDat(e)) return; if (e.timeStamp - datLuc < CHO_DUP) return chanBam(e); bamLuc = e.timeStamp; }, true); // timeStamp: luc ngon tay bam, khong phai luc ham duoc chay

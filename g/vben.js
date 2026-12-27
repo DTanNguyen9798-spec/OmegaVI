@@ -27,12 +27,12 @@ Before you enter the lobby, the site asks whether you are 18 or older. This is s
 ## 4. Accounts
 - You can try the games without an account. Progress then stays in your browser; clearing browser data erases it.
 - Names are 3 to 20 characters, passwords at least 8. Others can see your name, so do not use your real name or phone number.
-- When you register, the site shows a recovery code exactly once. If you forget your password, use it to set a new one: in the lobby, choose Features, Log in, then Forgot password. An account without a code can create one under Features, Password and account.
+- When you register, the site shows a recovery code exactly once. If you forget your password, use it to set a new one: in the lobby, choose Menu, Log in, then Forgot password. An account without a code can create one under Menu, Password and account.
 - A code works once, and stops working when you change your password or create another code. Anyone with the code can reset your password, so do not share it.
 ~- If you lose both your password and your recovery code, there is currently no way to get the account back.
-- When many new accounts are being created, the site may ask for the code in a picture. If you cannot see it, press I cannot see the picture and wait about a minute; no typing is needed. If you still cannot register, make contact as in section 1.
+- When many new accounts are being created, the site may ask for the code in a picture. If you cannot see it, press I can't see the picture and wait about a minute; no typing is needed. If you still cannot register, make contact as in section 1.
 - Administrators can lock an account and must record a reason. A locked account is logged out and cannot log in again, so it cannot delete itself either. In that case make contact as in section 1.
-- You can delete your account in the lobby: Features, then Password and account. Chips, points and progress are permanently lost. What is kept is listed in the Privacy Policy.
+- You can delete your account in the lobby: Menu, then Password and account. Chips, points and progress are permanently lost. What is kept is listed in the Privacy Policy.
 ## 5. Game results
 - In Casino Live the server draws the results and holds the chips on the table. If a round is interrupted, the chips staked are returned.
 ~- In the other games, depending on how the server is set up, results are drawn at random in your browser and sent to the server for saving (the server cannot itself certify each such round), or are drawn by the server.
@@ -101,7 +101,7 @@ The data is used to run the games, keep accounts, prevent password guessing and 
 - Accounts, statistics, claimed gifts, unusual signs, alerts and the administration log: the software does not yet delete these over time, so they are kept as long as the operator keeps the database.
 - Backups: the operator may turn on automatic backups or copy by hand, including to a second location. Old automatic copies are gradually removed; manual copies stay until the operator deletes them.
 ## 7. When you delete your account
-Go to Features, then Password and account, and type your password to delete. If you still have chips or bets at a Casino Live table, bring them back to your wallet first.
+Go to Menu, then Password and account, and type your password to delete. If you still have chips or bets at a Casino Live table, bring them back to your wallet first.
 - Deleted at once: the account's name, password and recovery code, wallet, progress, recent rounds and all login sessions with IP.
 - Kept, linked to a number instead of the name: creation date, last use, statistics, claimed gifts, balance adjustment history and unusual signs.
 - Also kept under that number: Casino Live bets and, when the server holds the chips, details of each round, both until their 30 days end; and the ledger of each change in chips.

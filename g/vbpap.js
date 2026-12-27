@@ -27,12 +27,12 @@ Promé ku drenta e lobby, e sitio ta puntra si bo tin 18 aña òf mas. Ta bo mes
 ## 4. Kuenta
 - Por purba sin kuenta. E progreso ta keda den bo browser; si bo kita e datonan di browser, e ta pèrdí.
 - Nòmber tin 3 te 20 karakter, contraseña por lo ménos 8. Otro hende ta mira bo nòmber, pues no usa bo nòmber real ni number di telefòn.
-- Ora bo registrá, e sitio ta mustra un kódigo di rekuperashon un solo biaha. Si bo lubidá e contraseña, usa e kódigo pa krea un nobo: den lobby, Funshonnan, Login, despues Mi a lubidá contraseña. Un kuenta sin kódigo por krea un bou di Funshonnan, Contraseña i kuenta.
+- Ora bo registrá, e sitio ta mustra un kódigo di rekuperashon un solo biaha. Si bo lubidá e contraseña, usa e kódigo pa krea un nobo: den lobby, Menú, Drenta, despues Mi a lubidá mi kontraseña. Un kuenta sin kódigo por krea un bou di Menú, Kontraseña i kuenta.
 - Un kódigo ta sirbi un biaha, i ta stòp di vale si bo kambia contraseña òf krea otro. Ken ku tin e kódigo por resèt bo contraseña, pues no duné na niun hende.
 ~- Si bo pèrdè tantu contraseña komo kódigo, pa awor no tin manera pa haña e kuenta bèk.
-- Ora ta krea hopi kuenta nobo, e sitio por pidi e kódigo den un potrèt. Si bo no por mir'é, primi Mi no por mira e potrèt i warda mas o ménos un minüt, sin tek nada. Si ainda bo no por registrá, tuma kontakto manera den punto 1.
+- Ora ta krea hopi kuenta nobo, e sitio por pidi e kódigo den un potrèt. Si bo no por mir'é, primi Mi no por mira e imágen i warda mas o ménos un minüt, sin tek nada. Si ainda bo no por registrá, tuma kontakto manera den punto 1.
 - Administradó por blòkia un kuenta i mester skirbi motibu. Un kuenta blòkiá ta wòrdu saká i no por drenta mas, pues tampoko por kita su mes. Tuma kontakto manera den punto 1.
-- Bo por kita bo kuenta den lobby: Funshonnan, despues Contraseña i kuenta. Fishi, punto i progreso ta pèrdí pa semper. Loke ta keda wardá ta pará den e Maneho di privasidat.
+- Bo por kita bo kuenta den lobby: Menú, despues Kontraseña i kuenta. Fishi, punto i progreso ta pèrdí pa semper. Loke ta keda wardá ta pará den e Maneho di privasidat.
 ## 5. Resultado di wega
 - Den Casino Live, e server ta saka e resultadonan i ta warda e fishinan riba mesa. Si un ronda wòrdu interumpí, e fishi apostá ta bolbe.
 ~- Den e otro weganan, dependiendo di kon e server ta instalá, e resultado ta wòrdu sakí na suerte den bo browser i manda na server pa warda (e server mes no por konfirmá kada ronda), òf ta server ta sak'é.
@@ -96,15 +96,15 @@ E data ta sirbi pa kore e weganan, manehá kuenta, prevení rai contraseña i tr
 ## 6. Kuantu tempu
 - Sesion: ta kaduká despues di 30 dia. Liñanan kaduká, ku IP, ta wòrdu kitá e siguiente biaha ku un hende login; logout ta kita mes ora.
 - Apostanan kaba di Casino Live: 30 dia.
-- Ora server ta warda e chipnan: detaye di kada ronda 30 dia; e buki di kada kambio di chip no ta wòrdu kitá outomátikamente.
+- Ora server ta warda e fishinan: detaye di kada ronda 30 dia; e buki di kada kambio di fishi no ta wòrdu kitá outomátikamente.
 - Rapòrt di fout: 30 dia for di último biaha.
 - Kuenta, estadístika, regalo, señal straño, alerta i registro di atministrashon: e software ainda no ta kita nan ku tempu; nan ta keda mientras e operadó ta warda e base di data.
 - Kopia di siguridat: e operadó por sende kopia outomátiko òf kopia na man, tambe pa un di dos lugá. Kopianan outomátiko bieu ta wòrdu kitá poko poko; kopianan na man ta keda te ora e operadó kita nan.
 ## 7. Ora bo kita bo kuenta
-Bai na Funshonnan, despues Contraseña i kuenta, i tek bo contraseña. Si tin fishi òf aposta riba un mesa di Casino Live, trese nan bèk promé.
+Bai na Menú, despues Kontraseña i kuenta, i tek bo contraseña. Si tin fishi òf aposta riba un mesa di Casino Live, trese nan bèk promé.
 - Kitá mes ora: nòmber, contraseña i kódigo, portemòni, progreso, rondanan resien i tur sesion ku IP.
 - Ta keda, mará na un number na lugá di nòmber: fecha di kreashon, último uso, estadístika, regalo, historia di korekshon i señal straño.
-- Tambe ta keda bou di e number ei: apuesta di Casino Live i, ora server ta warda e chipnan, detaye di kada ronda, tur dos te ora 30 dia kaba; i e buki di kada kambio di chip.
+- Tambe ta keda bou di e number ei: aposta di Casino Live i, ora server ta warda e fishinan, detaye di kada ronda, tur dos te ora 30 dia kaba; i e buki di kada kambio di fishi.
 - E nòmber bieu por keda den registro di atministrashon, alerta i kopianan anterior.
 - Data den browser no ta wòrdu kitá huntu; kita nan den ajuste di browser.
 ## 8. Ken ta mira e data

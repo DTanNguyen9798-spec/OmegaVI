@@ -27,12 +27,12 @@ Antes de entrar al vestíbulo, el sitio pregunta si tienes 18 años o más. Es u
 ## 4. Cuentas
 - Puedes probar sin cuenta. El progreso queda en tu navegador; si borras sus datos, se pierde.
 - El nombre tiene de 3 a 20 caracteres y la contraseña al menos 8. Otros ven tu nombre, así que no uses tu nombre real ni tu teléfono.
-- Al registrarte, el sitio muestra un código de recuperación una sola vez. Si olvidas la contraseña, úsalo para crear otra: en el vestíbulo, Funciones, Iniciar sesión y luego Olvidé la contraseña. Una cuenta sin código puede crearlo en Funciones, Contraseña y cuenta.
+- Al registrarte, el sitio muestra un código de recuperación una sola vez. Si olvidas la contraseña, úsalo para crear otra: en el vestíbulo, Menú, Iniciar sesión y luego Olvidé mi contraseña. Una cuenta sin código puede crearlo en Menú, Contraseña y cuenta.
 - El código sirve una vez y deja de valer si cambias la contraseña o creas otro. Quien lo tenga puede restablecer tu contraseña, así que no lo compartas.
 ~- Si pierdes la contraseña y el código, por ahora no hay forma de recuperar la cuenta.
 - Cuando se crean muchas cuentas nuevas, el sitio puede pedir el código de una imagen. Si no la ves, pulsa No puedo ver la imagen y espera cerca de un minuto, sin escribir nada. Si aun así no puedes registrarte, contacta según el punto 1.
 - Los administradores pueden bloquear una cuenta y deben anotar el motivo. Una cuenta bloqueada se cierra y no puede volver a entrar, por lo que tampoco puede borrarse sola. En ese caso contacta según el punto 1.
-- Puedes borrar tu cuenta en el vestíbulo: Funciones y luego Contraseña y cuenta. Las fichas, los puntos y el progreso se pierden para siempre. Lo que se conserva figura en la Política de privacidad.
+- Puedes borrar tu cuenta en el vestíbulo: Menú y luego Contraseña y cuenta. Las fichas, los puntos y el progreso se pierden para siempre. Lo que se conserva figura en la Política de privacidad.
 ## 5. Resultados de los juegos
 - En Casino Live, el servidor sortea los resultados y guarda las fichas de la mesa. Si una ronda se interrumpe, se devuelven las fichas apostadas.
 ~- En los demás juegos, según la configuración del servidor, el resultado se sortea al azar en tu navegador y se envía al servidor para guardarlo (el servidor no puede certificar cada una de esas rondas), o lo sortea el servidor.
@@ -101,7 +101,7 @@ Los datos sirven para hacer funcionar los juegos, mantener las cuentas, evitar a
 - Cuentas, estadísticas, regalos, señales anómalas, alertas y registro de administración: el software aún no los borra con el tiempo; se conservan mientras el operador conserve la base de datos.
 - Copias de seguridad: el operador puede activar copias automáticas o hacerlas a mano, incluso en un segundo lugar. Las automáticas antiguas se van eliminando; las manuales quedan hasta que el operador las borre.
 ## 7. Cuando borras tu cuenta
-Ve a Funciones, luego Contraseña y cuenta, y escribe la contraseña. Si tienes fichas o apuestas en una mesa de Casino Live, devuélvelas antes a la cartera.
+Ve a Menú, luego Contraseña y cuenta, y escribe la contraseña. Si tienes fichas o apuestas en una mesa de Casino Live, devuélvelas antes a la cartera.
 - Se borra al instante: nombre, contraseña y código, cartera, progreso, rondas recientes y todas las sesiones con IP.
 - Se conserva, ligado a un número en lugar del nombre: fecha de creación, último uso, estadísticas, regalos, historial de ajustes y señales anómalas.
 - También se conservan con ese número: las apuestas de Casino Live y, cuando el servidor guarda las fichas, el detalle de cada ronda, ambos hasta cumplir 30 días; y el libro de cada cambio de fichas.

@@ -184,7 +184,8 @@ function gan({ store, Err, player, pub, admin, lim, coSoThe, vip = () => null })
     'GET /api/admin/ht/baocao': admin(c => {
       donDep();
       const ngay = (k, md) => { const v = c.query.get(k); if (!v) return md; const t = /^\d{4}-\d\d-\d\d$/.test(v) ? new Date(v + 'T00:00:00').getTime() : NaN; if (isNaN(t)) loi(400, 'Ngày không hợp lệ.'); return t; };
-      const nay = Date.now(), tu = ngay('tu', nay - 30 * NGAY), den = ngay('den', nay) + (c.query.get('den') ? NGAY : 1);
+      const nay = Date.now(), den = ngay('den', nay) + (c.query.get('den') ? NGAY : 1), tu = ngay('tu', den - 30 * NGAY); // chi dat ngay cuoi: 30 ngay tinh toi ngay do
+      if (den <= tu) loi(400, 'Ngày kết thúc phải từ ngày bắt đầu.');
       const ds = q('SELECT * FROM ht_phieu WHERE luc >= ? AND luc < ?').all(tu, den), co = a => a.length;
       const tb = a => a.length ? a.reduce((s, x) => s + x, 0) / a.length : null, pt = (a, b) => b ? Math.round(a * 1000 / b) / 10 : null;
       const theo = (k, ten) => Object.entries(Object.groupBy(ds, k)).map(([v, l]) => ({ ten: ten(v), so: co(l), mo: co(l.filter(p => p.tt !== 'xong' && p.tt !== 'dong')), tre: co(l.filter(p => tre(p, nay))) })).sort((a, b) => b.so - a.so);

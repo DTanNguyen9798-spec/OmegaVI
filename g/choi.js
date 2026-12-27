@@ -358,6 +358,7 @@
       if (!w.live[x.tro]?.may || w.live[x.tro].done) if (!roi) return;
       const r = await window.choiMayChu.dat(x.tro, { viec: 'keo', ...(roi && { roi: 1 }) }, x.uid);
       if (r.ok) { baoKv(x.tro, null); if (roi) phaoMo = false; }
+      if (r.ok && roi && lu && luVg === x.tro && !luCur()) { luHud(); luSay('Chạm vào cá để bắn'); } // roi tro roi vao lai truoc khi may chu tra loi: ban moi con ve me cu
       if (!lu || lu !== x.ban) return;
       luHud();
       if (!r.ok) return luSay(r.error);

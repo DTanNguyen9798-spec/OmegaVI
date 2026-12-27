@@ -66,3 +66,15 @@ test('trang quản trị, trợ giúp, khôi phục dùng chung tệp thì khôn
   for (const p of ['/qt-hotro.html', '/qt-naprut.html', '/qt-cuahang.html', '/qt-khoiphuc.html', '/qt-marketing.html', '/hotro.html', '/khoiphuc.html']) assert.deepEqual(chay(p, null), { di: [], goi: ['/api/x'], an: false }, p);
   assert.doesNotMatch(doc('app.js'), /location\.(replace|assign|href)/);
 });
+
+test('hạn giữ 30 ngày ghi ở Chính sách riêng tư: chi tiết ván và báo lỗi quá hạn được dọn mỗi giờ, không chờ mở lại máy chủ', async t => {
+  const fs = require('node:fs'), os = require('node:os'), path = require('node:path'), dir = fs.mkdtempSync(path.join(os.tmpdir(), 'dk-')), goc = global.setInterval, gio = [];
+  global.setInterval = (f, ms, ...x) => { if (ms === 36e5) gio.push(f); return goc(f, ms, ...x); };
+  let app; try { app = require('../dev.js').taoDev({ dir }); } finally { global.setInterval = goc; }
+  t.after(async () => { await app.close(); fs.rmSync(dir, { recursive: true, force: true }); });
+  const cu = Date.now() - 31 * 864e5, moi = Date.now() - 29 * 864e5, cot = b => app.q(`SELECT name, type FROM pragma_table_info('${b}')`).all();
+  const them = (b, luc, khac) => { const c = cot(b); app.q(`INSERT INTO ${b}(${c.map(x => x.name)}) VALUES(${c.map(() => '?')})`).run(...c.map(x => x.name in khac ? khac[x.name] : x.type === 'TEXT' ? '{}' + luc : luc)); };
+  for (const l of [cu, moi]) { them('choi_van', l, { pid: 1, tro: 'taixiu' }); them('loi_js', l, {}); }
+  for (const f of gio) f();
+  assert.deepEqual(app.q('SELECT luc FROM choi_van').all().map(x => x.luc), [moi]); assert.deepEqual(app.q('SELECT cuoi FROM loi_js').all().map(x => x.cuoi), [moi]);
+});

@@ -137,7 +137,7 @@ test('Casino Live: xoa cuoc truoc khi khoa thi khong tinh vao tong cuoc ngay; va
 
 test('trang /toi: dang cho noi thi go lai muc cu hoac bam huy deu huy duoc; chi sua o khac thi yeu cau van con', async t => {
   const { nguoi } = await mo(t), a = await nguoi('gh_8'), nghe = {};
-  const tao = (ten, chu = '') => ({ ten, chu, con: [], gt: '', get value() { return this.gt; }, set value(v) { this.gt = String(v); }, append(...x) { this.con.push(...x); }, set textContent(_) { this.con = []; }, tim(f) { return f(this) ? this : this.con.reduce((k, c) => k || c.tim?.(f), null); } }), o = tao('section');
+  const tao = (ten, chu = '') => ({ ten, chu, con: [], gt: '', get value() { return this.gt; }, set value(v) { this.gt = String(v); }, append(...x) { this.con.push(...x); }, set textContent(v) { this.con = []; this.chu = v; }, tim(f) { return f(this) ? this : this.con.reduce((k, c) => k || c.tim?.(f), null); } }), o = tao('section');
   require('node:vm').runInNewContext(fs.readFileSync(path.join(__dirname, '../dev/toi-gioihan.js'), 'utf8'), { window: { addEventListener: (k, f) => { nghe[k] = f; } }, document: { getElementById: () => o, createTextNode: chu => ({ chu }) }, confirm: () => true });
   let gui = 0, xong = Promise.resolve(); const loi = [];
   const api = (m, p, b) => { if (m === 'POST') gui++; return xong = a.goi(m, p, b).then(r => { if (r.status !== 200) throw new Error(r.json.error); return r.json; }); };
@@ -150,6 +150,7 @@ test('trang /toi: dang cho noi thi go lai muc cu hoac bam huy deu huy duoc; chi 
   go(0, '1000'); await luu(); assert.equal(gui, 2); assert.equal(await cho(), undefined);
   await a.dat({ moiVan: null }); await nghe.toiSanSang({ detail: { uid: a.id, api, tao, vi: String, gio: String, loi: e => loi.push(e) } }); await yen(); assert.equal(await cho(), null);
   o.tim(x => x.chu?.startsWith?.('Hủy yêu cầu')).onclick(); await yen();
+  assert.equal(o.tim(x => x.ten === 'form').tim(x => x.ten === 'p').chu, 'Đã lưu.', 'lưu xong có câu báo');
   assert.equal(await cho(), undefined); assert.equal((await a.goi('GET', 'gioihan')).json.muc.moiVan, 1000); assert.deepEqual(loi, []);
 });
 

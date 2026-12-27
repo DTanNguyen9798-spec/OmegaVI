@@ -60,7 +60,10 @@ async function baoCao() {
     ${d.mau ? `<p class="canh">Có ${d.mau} phiếu mẫu trong số liệu.</p>` : ''}
     <div class="card so">${[['Số phiếu', fmt(d.so)], ['Đã xong', fmt(d.xong)], ['Quá hạn', fmt(d.tre)], ['Trả lời đầu đúng hạn (muốn từ 95%)', pt(d.traDungHan)], ['Phiếu tiền xong trong 1 ngày (muốn từ 90%)', pt(d.tienTrong1Ngay)], ['Phải mở lại (muốn dưới 10%)', pt(d.moLai)], ['Giờ tới trả lời đầu', so(d.gioTraDau)], ['Giờ tới khi xong', so(d.gioXong)], [`Hài lòng trên 5 (${d.soDanhGia} đánh giá)`, so(d.sao)]].map(([a, b]) => `<div><span>${a}</span><b>${b}</b></div>`).join('')}</div>
     ${theo('Theo loại', d.theoLoai)}${theo('Theo mức', d.theoMuc)}${theo('Theo người nhận', d.theoNguoi)}<h2>Theo ngày</h2>${bang(['Ngày', 'Số phiếu'], d.theoNgay.map(x => [esc(x.ngay), fmt(x.so)]), 'Chưa có.')}`;
-  $('ky').onsubmit = e => { e.preventDefault(); khoang = Object.fromEntries([...new FormData(e.target)].filter(([, v]) => v)); tai(); };
+  $('ky').onsubmit = async e => { // khoang ngay nguoc: bao loi, giu nguyen trang va khoang truoc
+    e.preventDefault(); const cu = khoang; bao(''); khoang = Object.fromEntries([...new FormData(e.target)].filter(([, v]) => v));
+    try { await baoCao(); } catch (x) { if (x.status !== 400) return loiTrang(x, true); khoang = cu; bao(x.message, true); }
+  };
 }
 async function tai(xong) {
   try {

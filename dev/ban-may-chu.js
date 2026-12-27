@@ -197,7 +197,8 @@ function taoBan({ audit, Err, pub, nay = Date.now, playerOf = () => null, vanDo 
     return {};
   }
   function xem(c) {
-    const [b, i] = phaiNgoi(c, c.query.get('ban')), t = B.TRO[b.tro]; tuoi(b);
+    const id = c.query.get('ban'); if (gheCua(lay(id), c.admin.name) === null) loi(403, 'Bạn không còn ngồi ở bàn này: người chơi đã rời bàn, hoặc bạn đã vào bàn khác.');
+    const [b, i] = phaiNgoi(c, id), t = B.TRO[b.tro]; tuoi(b);
     return { ...tom(b), toi: i, tt: b.tt, nk: b.nk, dat: b.dat, rut: b.rut, nuocCho: !!b.nuoc, chon: b.lg && b.lg.ma === b.tt?.ma && b.lg.ghe[i]?.qt === c.admin.name ? { theo: b.lg.ghe[i].theo, to: b.lg.ghe[i].to } : {}, cho: CHO,
       info: { ghe: t.ghe, may: t.may, la: t.la, rut: t.rut ?? null, danh: !!t.danh, mau: Object.fromEntries(Object.entries(t.mau).map(([k, v]) => [k, v[0]])) } };
   }

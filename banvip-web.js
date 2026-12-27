@@ -50,6 +50,7 @@ function ve() {
     $('ve').onclick = () => chuyen('live/rut', {});
   }
   $('pha').textContent = PHA[S.pha]; $('laD').innerHTML = la(S.kq?.d); $('laT').innerHTML = la(S.kq?.t); $('chip').textContent = fmt(S.toi.chip);
+  if (!dangChuyen) $('ve').disabled = !S.toi.chip; // ban khong con chip thi khong co gi de mang ve
   $('cau').innerHTML = S.cau.slice(-24).map(x => `<i class="${x}">${{ d: 'R', t: 'H', h: '=' }[x]}</i>`).join('');
   document.querySelectorAll('[data-cua]').forEach(b => { b.disabled = S.pha !== 'dat' || K.van !== S.van || !K.xong; b.classList.toggle('thang', S.kq?.win === b.dataset.cua); b.querySelector('small').textContent = S.toi.cua[b.dataset.cua] ? fmt(S.toi.cua[b.dataset.cua]) : ''; });
   $('ck').textContent = K.ck ?? ''; $('ckNgan').toggleAttribute('data-goc', !!K.ck);
@@ -59,7 +60,8 @@ function ve() {
 async function gui(duong, b) { try { const t = await api(duong, { uid, ...b }); if (t.van === S.van) S.toi = t; bao(''); ve(); return true; } catch (e) { bao(e.message, true); } } // tra loi cua van cu toi muon thi bo
 const viToi = async () => { const s = await api('state'); if (!s.user) throw Object.assign(new Error('Phiên đã hết, hãy đăng nhập lại.'), { status: 401 }); return s; };
 // Khoa hai nut trong luc gui: bam hai lan khong mang chip hai lan
-async function chuyen(duong, b) { const nut = [...document.querySelectorAll('#nap button')]; nut.forEach(x => { x.disabled = true; }); try { const s = await viToi(); const r = await api(duong, { uid: s.user.id, ver: s.ver, ...b }); S.toi.chip = r.live; bao(r.chip < 0 ? 'Đã mang chip vào bàn.' : 'Đã mang chip về ví.'); ve(); } catch (e) { bao(e.message, true); } nut.forEach(x => { x.disabled = false; }); }
+let dangChuyen = false;
+async function chuyen(duong, b) { dangChuyen = true; const nut = [...document.querySelectorAll('#nap button')]; nut.forEach(x => { x.disabled = true; }); try { const s = await viToi(); const r = await api(duong, { uid: s.user.id, ver: s.ver, ...b }); S.toi.chip = r.live; bao(r.chip < 0 ? 'Đã mang chip vào bàn.' : 'Đã mang chip về ví.'); ve(); } catch (e) { bao(e.message, true); } dangChuyen = false; nut.forEach(x => { x.disabled = x.id === 've' && !S.toi.chip; }); }
 function noi() {
   es = new EventSource('/api/live/nghe?ban=' + BAN);
   const nghe = (ten, fn) => es.addEventListener(ten, e => { fn(JSON.parse(e.data)); ve(); }), pha = (p, g) => { S.pha = p; S.van = g.van ?? S.van; S.den = Date.now() + (g.con ?? 0); };

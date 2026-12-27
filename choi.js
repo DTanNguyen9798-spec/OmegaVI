@@ -360,14 +360,15 @@ function taoChoi({ store, skTien, Err, player, mine, putW, countPlays, publicCfg
     const cua = tro === 'baccarat', la = cua ? Object.values(cuoc.cua) : [cuoc.muc], dung = cua ? dungCua : dungMuc; // Dem La: cuoc.muc la gia mot la
     if (!la.every(n => dung(ds, n))) ngoaiSanh(pid, tro, la, dung, 'Mức đặt này không còn trong sảnh. Đóng trò rồi mở lại.');
   }
-  q('DELETE FROM choi_van WHERE luc < ?').run(Date.now() - GIU);
+  const donVan = () => q('DELETE FROM choi_van WHERE luc < ?').run(Date.now() - GIU); donVan();
+  const henDon = globalThis.setInterval?.(() => { if (db.isOpen === false) return clearInterval(henDon); try { donVan(); } catch (e) { console.error('choi_van', e); } }, 36e5); henDon?.unref?.(); // goi tinh chay tep nay trong trinh duyet: khong co unref. May it van chay lau van dung han 30 ngay da ghi o Chinh sach rieng tu
   const ra = (v, lap) => ({ tro: v.tro, kq: JSON.parse(v.kq), dat: v.dat, tra: v.tra - v.hu, ...(v.hu && { hu: v.hu }), chip: v.chip, ver: v.ver, kb: v.kb, ...(v.cb && { cb: JSON.parse(v.cb) }), lap }); // tra: tien cua tro, hu: tach rieng
 
   const bocSo = (hang, goc = rnd) => n => { let v = hang.shift(); if (typeof v === 'function') v = v(n); return Number.isInteger(v) && v >= 0 && v < n ? v : goc(n); };
   const soCua = st => st ? n => cb.so(st, n) : rnd;
   let soGhi = 0; // ban ca ghi nhieu dong: don dong qua han ca trong luc chay
   const ghiVan = (p, ma, tro, cuoc, dat, tra, w, kq, kb, hu = 0, { cbv = null, van = null } = {}) => {
-    if (++soGhi % 1000 === 0) q('DELETE FROM choi_van WHERE luc < ?').run(Date.now() - GIU);
+    if (++soGhi % 1000 === 0) donVan();
     store.lyDo?.(p.id, 'chip', tra + hu - dat, (/*{DEV*/kb ? 'epbai:' : /*LIVE:}*/'van:') + tro, ma);
     const v = { tro, kq: JSON.stringify(kq), dat, tra: tra + hu, hu, chip: w.chip, ver: putW(p, w), kb, cb: cbv && JSON.stringify(cbv) };
     q('INSERT INTO choi_van(pid, ma, tro, luc, cuoc, dat, tra, chip, ver, kq, kb, hu, cb, van) VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)').run(p.id, ma, tro, Date.now(), JSON.stringify(cuoc), dat, v.tra, v.chip, v.ver, v.kq, v.kb, hu, v.cb, van);

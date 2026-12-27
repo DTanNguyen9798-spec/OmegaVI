@@ -27,12 +27,12 @@ Avant d’entrer dans le hall, le site demande si vous avez 18 ans ou plus. C’
 ## 4. Comptes
 - On peut essayer sans compte. La progression reste alors dans votre navigateur ; effacer ses données la supprime.
 - Le nom compte 3 à 20 caractères, le mot de passe au moins 8. Les autres voient votre nom : n’utilisez ni votre vrai nom ni votre numéro.
-- À l’inscription, le site affiche une seule fois un code de récupération. En cas d’oubli du mot de passe, il permet d’en définir un nouveau : dans le hall, Fonctions, Connexion, puis Mot de passe oublié. Un compte sans code peut en créer un dans Fonctions, Mot de passe et compte.
+- À l’inscription, le site affiche une seule fois un code de récupération. En cas d’oubli du mot de passe, il permet d’en définir un nouveau : dans le hall, Menu, Se connecter, puis Mot de passe oublié. Un compte sans code peut en créer un dans Menu, Mot de passe et compte.
 - Le code sert une fois et n’est plus valable si vous changez de mot de passe ou créez un autre code. Quiconque l’a peut réinitialiser votre mot de passe : ne le donnez à personne.
 ~- Si vous perdez le mot de passe et le code, il n’existe pour l’instant aucun moyen de récupérer le compte.
 - Quand beaucoup de comptes sont créés, le site peut demander le code d’une image. Si vous ne la voyez pas, appuyez sur Je ne vois pas l’image et patientez environ une minute, sans rien saisir. Si l’inscription reste impossible, contactez selon le point 1.
 - Les administrateurs peuvent bloquer un compte et doivent en noter le motif. Un compte bloqué est déconnecté et ne peut plus se reconnecter, ni donc se supprimer. Contactez alors selon le point 1.
-- Vous pouvez supprimer votre compte dans le hall : Fonctions, puis Mot de passe et compte. Jetons, points et progression sont définitivement perdus. Ce qui est conservé est indiqué dans la Politique de confidentialité.
+- Vous pouvez supprimer votre compte dans le hall : Menu, puis Mot de passe et compte. Jetons, points et progression sont définitivement perdus. Ce qui est conservé est indiqué dans la Politique de confidentialité.
 ## 5. Résultats des jeux
 - Au Casino Live, le serveur tire les résultats et garde les jetons sur la table. Si une manche est interrompue, les mises sont rendues.
 ~- Dans les autres jeux, selon la configuration du serveur, le résultat est tiré au hasard dans votre navigateur puis envoyé au serveur pour enregistrement (le serveur ne peut pas certifier chacune de ces manches), ou tiré par le serveur.
@@ -101,7 +101,7 @@ Les données servent à faire fonctionner les jeux, gérer les comptes, empêche
 - Comptes, statistiques, cadeaux, signes anormaux, alertes et journal d’administration : le logiciel ne les efface pas encore avec le temps ; ils sont gardés tant que l’exploitant garde la base de données.
 - Sauvegardes : l’exploitant peut activer des sauvegardes automatiques ou copier à la main, y compris vers un second emplacement. Les anciennes copies automatiques sont supprimées peu à peu ; les copies manuelles restent jusqu’à leur suppression par l’exploitant.
 ## 7. Quand vous supprimez votre compte
-Allez dans Fonctions, puis Mot de passe et compte, et saisissez le mot de passe. S’il reste des jetons ou des mises à une table Casino Live, rapatriez-les d’abord.
+Allez dans Menu, puis Mot de passe et compte, et saisissez le mot de passe. S’il reste des jetons ou des mises à une table Casino Live, rapatriez-les d’abord.
 - Effacés aussitôt : nom, mot de passe et code, portefeuille, progression, manches récentes et toutes les sessions avec IP.
 - Conservés, liés à un numéro au lieu du nom : date de création, dernière utilisation, statistiques, cadeaux, historique des ajustements et signes anormaux.
 - Sont aussi conservés sous ce numéro : les mises Casino Live et, quand le serveur détient les jetons, le détail de chaque manche, tous deux jusqu’au terme des 30 jours ; ainsi que le registre de chaque variation de jetons.

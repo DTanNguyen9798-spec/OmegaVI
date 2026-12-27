@@ -121,6 +121,7 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, can
     'GET /api/admin/ch': admin(c => {
       const f = k => c.query.get(k) || '', s = f('q').normalize('NFKC').trim().toLowerCase();
       for (const k of ['tu', 'den']) if (f(k) && !/^\d{4}-\d\d-\d\d$/.test(f(k))) loi(400, 'Ngày không hợp lệ.');
+      if (f('tu') && f('den') && f('den') < f('tu')) loi(400, 'Ngày kết thúc phải từ ngày bắt đầu.');
       const tat = donDs().map(d => ({ ...d, n: new Date(d.at).toLocaleDateString('sv') }));
       const trong = tat.filter(d => (!f('tu') || d.n >= f('tu')) && (!f('den') || d.n <= f('den')));
       const tong = l => ({ don: l.length, giao: l.filter(giao).length, cho: l.filter(d => d.tt === 'cho').length, hoan: l.filter(d => d.tt === 'hoan').length, gop: l.filter(giao).reduce((x, d) => x + d.gia, 0), hoanTien: l.filter(d => d.tt === 'hoan').reduce((x, d) => x + d.gia, 0),

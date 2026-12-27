@@ -27,12 +27,12 @@ Sebelum masuk lobi, situs menanyakan apakah Anda sudah 18 tahun. Ini pernyataan 
 ## 4. Akun
 - Coba main tidak perlu akun. Kemajuan tersimpan di browser; menghapus data browser akan menghilangkannya.
 - Nama 3 sampai 20 karakter, kata sandi minimal 8. Orang lain melihat nama Anda, jadi jangan pakai nama asli atau nomor telepon.
-- Saat mendaftar, situs menampilkan kode pemulihan tepat satu kali. Jika lupa kata sandi, gunakan kode itu untuk membuat yang baru: di lobi, pilih Fitur, Masuk, lalu Lupa kata sandi. Akun tanpa kode dapat membuatnya di Fitur, Kata sandi dan akun.
+- Saat mendaftar, situs menampilkan kode pemulihan tepat satu kali. Jika lupa kata sandi, gunakan kode itu untuk membuat yang baru: di lobi, pilih Menu, Masuk, lalu Lupa kata sandi. Akun tanpa kode dapat membuatnya di Menu, Kata sandi dan akun.
 - Kode berlaku sekali, dan hangus bila Anda mengganti kata sandi atau membuat kode lain. Siapa pun yang punya kode dapat mengatur ulang kata sandi Anda, jadi jangan berikan.
 ~- Jika kata sandi dan kode pemulihan sama-sama hilang, saat ini akun tidak bisa dipulihkan.
 - Saat banyak akun baru dibuat, situs bisa meminta kode pada gambar. Jika tidak bisa melihatnya, tekan Tidak bisa melihat gambar dan tunggu sekitar satu menit tanpa mengetik. Jika tetap tidak bisa mendaftar, hubungi sesuai butir 1.
 - Admin dapat mengunci akun dan wajib menulis alasan. Akun terkunci dikeluarkan dan tidak bisa masuk lagi, sehingga tidak bisa menghapus diri sendiri. Hubungi sesuai butir 1.
-- Anda dapat menghapus akun di lobi: Fitur, lalu Kata sandi dan akun. Chip, poin, dan kemajuan hilang permanen. Yang masih disimpan tertulis di Kebijakan Privasi.
+- Anda dapat menghapus akun di lobi: Menu, lalu Kata sandi dan akun. Chip, poin, dan kemajuan hilang permanen. Yang masih disimpan tertulis di Kebijakan Privasi.
 ## 5. Hasil permainan
 - Di Casino Live, server mengundi hasil dan memegang chip di meja. Jika ronde terputus, chip taruhan dikembalikan.
 ~- Di permainan lain, tergantung pengaturan server, hasil diundi acak di browser Anda lalu dikirim ke server untuk disimpan (server tidak dapat memastikan tiap ronde itu), atau diundi oleh server.
@@ -101,7 +101,7 @@ Data dipakai untuk menjalankan permainan, mengelola akun, mencegah penebakan kat
 - Akun, statistik, hadiah, tanda janggal, peringatan, dan log admin: belum dihapus otomatis menurut waktu; disimpan selama pengelola menyimpan basis data.
 - Cadangan: pengelola dapat menyalakan cadangan otomatis atau menyalin manual, termasuk ke tempat kedua. Salinan otomatis lama dibuang bertahap; salinan manual disimpan sampai dihapus pengelola.
 ## 7. Saat Anda menghapus akun
-Buka Fitur, lalu Kata sandi dan akun, ketik kata sandi. Jika masih ada chip atau taruhan di meja Casino Live, bawa dulu ke dompet.
+Buka Menu, lalu Kata sandi dan akun, ketik kata sandi. Jika masih ada chip atau taruhan di meja Casino Live, bawa dulu ke dompet.
 - Langsung dihapus: nama, kata sandi dan kode, dompet, kemajuan, ronde terbaru, dan semua sesi beserta IP.
 - Masih disimpan, terikat nomor pengganti nama: tanggal dibuat, pemakaian terakhir, statistik, hadiah, riwayat penyesuaian, dan tanda janggal.
 - Juga disimpan dengan nomor itu: taruhan Casino Live dan, saat server menyimpan chip, rincian tiap ronde, keduanya sampai genap 30 hari; serta buku setiap perubahan chip.

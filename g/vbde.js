@@ -27,12 +27,12 @@ Vor dem Betreten der Lobby fragt die Website, ob du mindestens 18 bist. Das ist 
 ## 4. Konten
 - Ausprobieren geht ohne Konto. Der Fortschritt liegt dann im Browser; das Löschen der Browserdaten löscht ihn.
 - Namen haben 3 bis 20 Zeichen, Passwörter mindestens 8. Andere sehen deinen Namen, also nimm weder Klarnamen noch Telefonnummer.
-- Bei der Registrierung zeigt die Website genau einmal einen Wiederherstellungscode. Bei vergessenem Passwort setzt du damit ein neues: in der Lobby Funktionen, Anmelden, dann Passwort vergessen. Konten ohne Code erstellen ihn unter Funktionen, Passwort und Konto.
+- Bei der Registrierung zeigt die Website genau einmal einen Wiederherstellungscode. Bei vergessenem Passwort setzt du damit ein neues: in der Lobby Menü, Anmelden, dann Passwort vergessen. Konten ohne Code erstellen ihn unter Menü, Passwort und Konto.
 - Ein Code gilt einmal und verfällt, wenn du das Passwort änderst oder einen neuen erstellst. Wer ihn hat, kann dein Passwort zurücksetzen; gib ihn nicht weiter.
 ~- Sind Passwort und Code verloren, gibt es derzeit keinen Weg, das Konto zurückzubekommen.
 - Werden viele neue Konten angelegt, kann die Website einen Bildcode verlangen. Kannst du das Bild nicht sehen, drücke Ich kann das Bild nicht sehen und warte etwa eine Minute; du musst nichts eingeben. Klappt die Registrierung trotzdem nicht, melde dich wie in Abschnitt 1.
 - Administratoren können Konten sperren und müssen den Grund erfassen. Ein gesperrtes Konto wird abgemeldet und kann sich nicht mehr anmelden, also auch nicht selbst löschen. Melde dich dann wie in Abschnitt 1.
-- Du kannst dein Konto in der Lobby löschen: Funktionen, dann Passwort und Konto. Chips, Punkte und Fortschritt sind unwiderruflich verloren. Was gespeichert bleibt, steht in der Datenschutzerklärung.
+- Du kannst dein Konto in der Lobby löschen: Menü, dann Passwort und Konto. Chips, Punkte und Fortschritt sind unwiderruflich verloren. Was gespeichert bleibt, steht in der Datenschutzerklärung.
 ## 5. Spielergebnisse
 - Im Casino Live zieht der Server die Ergebnisse und verwahrt die Chips am Tisch. Wird eine Runde unterbrochen, werden die Einsätze erstattet.
 ~- In den anderen Spielen wird das Ergebnis je nach Servereinrichtung in deinem Browser zufällig gezogen und zum Speichern an den Server geschickt (der Server kann diese Runden nicht selbst bestätigen), oder der Server zieht es.
@@ -101,7 +101,7 @@ Die Daten dienen dem Spielbetrieb, der Kontoführung, dem Schutz vor Passwortrat
 - Konten, Statistiken, Geschenke, Auffälligkeiten, Warnungen und Verwaltungsprotokoll: Die Software löscht sie noch nicht zeitgesteuert; sie bleiben, solange der Betreiber die Datenbank behält.
 - Sicherungen: Der Betreiber kann automatische Sicherungen einschalten oder von Hand kopieren, auch an einen zweiten Ort. Alte automatische Kopien werden nach und nach entfernt; manuelle bleiben bis zur Löschung durch den Betreiber.
 ## 7. Wenn du dein Konto löschst
-Gehe zu Funktionen, dann Passwort und Konto, und gib dein Passwort ein. Chips oder Einsätze an einem Casino-Live-Tisch musst du vorher zurückholen.
+Gehe zu Menü, dann Passwort und Konto, und gib dein Passwort ein. Chips oder Einsätze an einem Casino-Live-Tisch musst du vorher zurückholen.
 - Sofort gelöscht: Name, Passwort und Code, Guthaben, Fortschritt, letzte Runden und alle Sitzungen mit IP.
 - Bleibt unter einer Nummer statt des Namens: Erstellungsdatum, letzte Nutzung, Statistiken, Geschenke, Korrekturverlauf und Auffälligkeiten.
 - Unter dieser Nummer bleiben auch: Casino-Live-Einsätze und, wenn der Server die Chips verwahrt, Einzelheiten jeder Runde, beides bis zum Ablauf der 30 Tage; sowie das Buch jeder Chipänderung.
@@ -125,7 +125,7 @@ Diese Testfassung speichert zusätzlich:
 - \`ov_camket\` im Browser: Festlegungen und Belege der vom Server gezogenen Runden.
 - \`ov_nhacgio\` im Browser: welche Spielzeit-Hinweise schon angezeigt wurden.
 - Telefonnummer, falls eingegeben; Supporttickets; Empfehlungsbeziehungen; Testaufträge für Einzahlung, Auszahlung, Kauf und Investment; eigene Limits; das Rundenbuch.
-- Wenn Sie eine Einzahlungsaktion annehmen oder es versuchen: gehashtes Gerätemerkmal, angenommene Aktionen und Verwarnungen wegen Missbrauchs von Aktionen, ein Jahr lang. Wird für eine Aktion eine Telefonnummer bestätigt, werden nur ihr Hash und die letzten drei Ziffern gespeichert.
-Beim Löschen des Kontos werden die eingegebene Telefonnummer und das Gerätemerkmal gelöscht, außer Sie haben eine Einzahlungsaktion angenommen oder es versucht: Dann bleibt der Hash des Geräts (und der bestätigten Nummer) bis zu ein Jahr ohne Ihren Namen gespeichert, damit Aktionen auf demselben Gerät nicht erneut angenommen werden. Tickets und Testaufträge bleiben.`,
+- Wenn du eine Einzahlungsaktion annimmst oder es versuchst: gehashtes Gerätemerkmal, angenommene Aktionen und Verwarnungen wegen Missbrauchs von Aktionen, ein Jahr lang. Wird für eine Aktion eine Telefonnummer bestätigt, werden nur ihr Hash und die letzten drei Ziffern gespeichert.
+Beim Löschen des Kontos werden die eingegebene Telefonnummer und das Gerätemerkmal gelöscht, außer du hast eine Einzahlungsaktion angenommen oder es versucht: Dann bleibt der Hash des Geräts (und der bestätigten Nummer) bis zu ein Jahr ohne deinen Namen gespeichert, damit Aktionen auf demselben Gerät nicht erneut angenommen werden. Tickets und Testaufträge bleiben.`,
   },
 });

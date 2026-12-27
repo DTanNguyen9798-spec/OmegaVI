@@ -201,3 +201,11 @@ test('chốt chung: giữ Enter chỉ tính một lần, các nút cần nhanh k
   const bam = luc => { const e = { isTrusted: true, timeStamp: luc, target: { closest: () => ({ id: 'tai' }) } }; return h.phat('click', e); };
   h.run('datLuc = -1e9'); assert.ok(bam(1000)); h.phat('devVan', {}); assert.equal(h.run('datLuc'), 1000); assert.ok(!bam(1120), 'bấm đúp'); assert.ok(bam(1400), 'cú sau 400 ms vẫn nhận');
 });
+
+test('chạm đôi để bỏ qua hoạt cảnh: chạm sau rơi đúng nút đặt thì không mở ván mới; chạm lúc bàn đang mở thì đặt được ngay', () => {
+  const h = hopBam(); h.run('var T = 5000; performance = { now: () => T }; moiVi(); datLuc = -1e9');
+  const cham = (khoa, luc) => { h.run(`$('body').inert = ${khoa}`); h.phat('pointerdown', {}); h.run("$('body').inert = false; T = " + luc); h.phat('pointerup', {}); };
+  const bam = luc => h.phat('click', { isTrusted: true, timeStamp: luc, target: { closest: () => ({ id: 'act' }) } });
+  cham(true, 5000); assert.equal(bam(5130), false, 'chạm sau của chạm đôi'); assert.equal(bam(5400), true, 'sau 350 ms là ván mới');
+  h.run('datLuc = -1e9'); cham(false, 6000); assert.equal(bam(6005), true, 'bàn không khóa thì không chờ');
+});

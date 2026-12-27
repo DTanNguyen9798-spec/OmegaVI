@@ -27,12 +27,12 @@ Voor je de lobby betreedt, vraagt de site of je 18 of ouder bent. Dit is een eig
 ## 4. Accounts
 - Uitproberen kan zonder account. De voortgang staat dan in je browser; browsergegevens wissen verwijdert die.
 - Namen hebben 3 tot 20 tekens, wachtwoorden minstens 8. Anderen zien je naam, gebruik dus niet je echte naam of telefoonnummer.
-- Bij registratie toont de site één keer een herstelcode. Ben je je wachtwoord vergeten, stel er dan een nieuw mee in: in de lobby Functies, Inloggen, dan Wachtwoord vergeten. Een account zonder code maakt er een aan onder Functies, Wachtwoord en account.
+- Bij registratie toont de site één keer een herstelcode. Ben je je wachtwoord vergeten, stel er dan een nieuw mee in: in de lobby Menu, Inloggen, dan Wachtwoord vergeten. Een account zonder code maakt er een aan onder Menu, Wachtwoord en account.
 - Een code werkt één keer en vervalt als je je wachtwoord wijzigt of een nieuwe maakt. Wie de code heeft kan je wachtwoord resetten, deel hem dus niet.
 ~- Raak je zowel wachtwoord als code kwijt, dan is het account voorlopig niet terug te krijgen.
 - Als er veel nieuwe accounts worden gemaakt, kan de site een code uit een afbeelding vragen. Zie je de afbeelding niet, druk op Ik kan de afbeelding niet zien en wacht ongeveer een minuut; typen hoeft niet. Lukt registreren dan nog niet, neem contact op zoals in punt 1.
 - Beheerders kunnen een account blokkeren en moeten de reden vastleggen. Een geblokkeerd account wordt uitgelogd en kan niet meer inloggen, dus ook zichzelf niet verwijderen. Neem dan contact op zoals in punt 1.
-- Je kunt je account in de lobby verwijderen: Functies, dan Wachtwoord en account. Chips, punten en voortgang zijn voorgoed weg. Wat bewaard blijft staat in het Privacybeleid.
+- Je kunt je account in de lobby verwijderen: Menu, dan Wachtwoord en account. Chips, punten en voortgang zijn voorgoed weg. Wat bewaard blijft staat in het Privacybeleid.
 ## 5. Spelresultaten
 - In Casino Live trekt de server de uitslagen en houdt de chips op tafel vast. Wordt een ronde onderbroken, dan worden de inzetten teruggegeven.
 ~- In de andere spellen wordt, afhankelijk van de serverinstelling, de uitslag willekeurig in je browser getrokken en ter opslag naar de server gestuurd (de server kan zulke rondes niet zelf bevestigen), of door de server getrokken.
@@ -101,7 +101,7 @@ De gegevens dienen om de spellen te draaien, accounts te beheren, wachtwoordrade
 - Accounts, statistieken, cadeaus, afwijkingen, waarschuwingen en beheerlogboek: de software wist deze nog niet op termijn; ze blijven zolang de exploitant de database bewaart.
 - Back-ups: de exploitant kan automatische back-ups aanzetten of handmatig kopiëren, ook naar een tweede plek. Oude automatische kopieën verdwijnen geleidelijk; handmatige blijven tot de exploitant ze wist.
 ## 7. Als je je account verwijdert
-Ga naar Functies, dan Wachtwoord en account, en typ je wachtwoord. Staan er nog chips of inzetten op een Casino Live-tafel, haal die eerst terug.
+Ga naar Menu, dan Wachtwoord en account, en typ je wachtwoord. Staan er nog chips of inzetten op een Casino Live-tafel, haal die eerst terug.
 - Direct gewist: naam, wachtwoord en code, portemonnee, voortgang, recente rondes en alle sessies met IP.
 - Bewaard onder een nummer in plaats van de naam: aanmaakdatum, laatste gebruik, statistieken, cadeaus, correctiegeschiedenis en afwijkingen.
 - Onder dat nummer blijven ook: Casino Live-inzetten en, als de server de chips bewaart, details van elke ronde, beide tot de 30 dagen om zijn; en het boek van elke chipwijziging.
@@ -125,7 +125,7 @@ Deze testversie bewaart ook:
 - \`ov_camket\` in de browser: vastleggingen en bonnen van door de server getrokken rondes.
 - \`ov_nhacgio\` in de browser: welke speeltijdmeldingen al zijn getoond.
 - Telefoonnummer als je dat invult; supporttickets; verwijzingen; testorders voor storten, opnemen, kopen en investeren; eigen limieten; het rondeboek.
-- Wanneer u een stortingsactie claimt of dat probeert: het gehashte apparaatkenmerk, de geclaimde acties en waarschuwingen wegens misbruik van acties, een jaar lang. Wordt voor een actie een telefoonnummer geverifieerd, dan bewaren we alleen de hash en de laatste drie cijfers.
-Account verwijderen wist het ingevulde telefoonnummer en het apparaatkenmerk, tenzij u een stortingsactie hebt geclaimd of dat hebt geprobeerd: dan blijft de hash van het apparaat (en van het geverifieerde nummer) tot een jaar bewaard, zonder uw naam, zodat acties niet opnieuw op hetzelfde apparaat worden geclaimd. Tickets en testorders blijven.`,
+- Wanneer je een stortingsactie claimt of dat probeert: het gehashte apparaatkenmerk, de geclaimde acties en waarschuwingen wegens misbruik van acties, een jaar lang. Wordt voor een actie een telefoonnummer geverifieerd, dan bewaren we alleen de hash en de laatste drie cijfers.
+Account verwijderen wist het ingevulde telefoonnummer en het apparaatkenmerk, tenzij je een stortingsactie hebt geclaimd of dat hebt geprobeerd: dan blijft de hash van het apparaat (en van het geverifieerde nummer) tot een jaar bewaard, zonder je naam, zodat acties niet opnieuw op hetzelfde apparaat worden geclaimd. Tickets en testorders blijven.`,
   },
 });

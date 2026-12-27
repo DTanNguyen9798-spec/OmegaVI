@@ -9,7 +9,7 @@ async function lam(fn, xong) {
   nut.forEach(b => { b.disabled = false; });
 }
 const lyDo = () => prompt('Lý do (ít nhất 3 ký tự):');
-async function tai() {
+async function tai(cu) { // cu: bo loc truoc, co khi vua bam Loc. Loc sai (vd khoang ngay nguoc) thi bao loi va giu nguyen trang
   try {
     quyen = (await api('admin/me')).quyen;
     const d = await api2('?' + new URLSearchParams(loc)), t = d.tong, ql = lamDuoc('POST ch/hoan'), khoa = d.khoaDuoc; // khoa va mo khoa chung mot duong, may chu noi vai nay co khoa duoc khong
@@ -22,7 +22,7 @@ async function tai() {
       ${nhom('Theo gói', d.theoGoi)}${nhom('Theo ngày', d.theoNgay)}
       <h2>Đang khóa mua</h2>${bang(['Người chơi', 'Kiểu', ''], d.khoa.map(x => [esc(x.ten), x.khoaQt ? 'Quản trị khóa' : 'Tự khóa', x.khoaQt && ql ? `<button data-mokhoa="${x.id}">Mở khóa</button>` : '']), 'Không có ai.')}
       ${lamDuoc('POST ch/goi') ? `<h2>Gói chip</h2><form id="goi" class="card">${bang(['Mã', 'Tên', 'Giá (USD giả lập)', 'Chip', 'Bán'], d.goi.map(g => [esc(g.id), `<input name="ten" aria-label="Tên gói ${esc(g.id)}" value="${esc(g.ten)}" maxlength="30">`, `<input name="gia" aria-label="Giá gói ${esc(g.id)} (USD giả lập)" value="${g.gia / 100}" type="number" min="0.01" max="20" step="0.01">`, `<input name="chip" aria-label="Chip gói ${esc(g.id)}" value="${g.chip}" type="number" min="1">`, `<input name="bat" aria-label="Bán gói ${esc(g.id)}" type="checkbox" ${g.bat ? 'checked' : ''}>`]), '')}<div class="hang"><button class="main">Lưu gói</button></div></form>` : ''}`;
-    $('loc').onsubmit = e => { e.preventDefault(); loc = Object.fromEntries([...new FormData(e.target)].filter(([, v]) => v)); tai(); };
+    $('loc').onsubmit = e => { e.preventDefault(); const cu = loc; loc = Object.fromEntries([...new FormData(e.target)].filter(([, v]) => v)); bao(''); tai(cu); };
     const nut = (ten, fn) => document.querySelectorAll(`[data-${ten}]`).forEach(b => b.onclick = () => { const r = lyDo(); if (r !== null) fn(+b.dataset[ten], r); });
     nut('hoan', (don, reason) => lam(() => api2('/hoan', { don, reason, ly: document.querySelector(`[data-ly="${don}"]`).value }), r => `Đã hoàn, thu ${fmt(r.thu)} chip, thiếu ${fmt(r.thieu)}.`));
     nut('duyet', (don, reason) => lam(() => api2('/cho', { don, reason, duyet: true }), 'Đã giao chip.'));
@@ -34,6 +34,6 @@ async function tai() {
       const cot = n => [...e.target.querySelectorAll(`[name="${n}"]`)], [ten, gia, chip, bat] = ['ten', 'gia', 'chip', 'bat'].map(cot);
       lam(() => api2('/goi', { goi: d.goi.map((g, i) => ({ id: g.id, ten: ten[i].value, gia: Math.round(gia[i].value * 100), chip: Number(chip[i].value), bat: bat[i].checked })) }), 'Đã lưu gói.');
     };
-  } catch (e) { loiTrang(e, true); }
+  } catch (e) { if (!cu || e.status !== 400) return loiTrang(e, true); loc = cu; bao(e.message, true); }
 }
 tai();
