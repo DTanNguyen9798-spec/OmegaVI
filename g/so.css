@@ -75,7 +75,8 @@ dialog.g-sicbo,dialog.g-keno{width:min(94vw,540px)}
 .g-keno .knboard button.out{background:linear-gradient(#2a8ac8,#14507a);border-color:#8ae8ff}
 .g-keno .knboard button.hit{color:#fff;background:linear-gradient(#6affb0,#0a9a54);border-color:#fff;box-shadow:0 0 0 2px #ffd23e,0 0 14px #2fe08a;text-shadow:0 1px 2px #000a;animation:kn-pop .45s}
 /* O so rong tu 40px: may hep bot khe; dien thoai ngang 10 cot cao 40, thu cot long bong lai (trong.css dung !important) */
-@media(max-width:370px){.g-keno .knboard{gap:2px}}
+/* Man hep (320px): o so khong duoi 40px, lay so cot vua du thay vi ep 8 cot */
+@media(max-width:400px){.g-keno .knboard{gap:2px;grid-template-columns:repeat(auto-fill,minmax(40px,1fr))}}
 @media(max-height:480px) and (min-width:600px) and (orientation:landscape){
   #dlg.g-keno #body{grid-template-columns:minmax(0,calc(100vw - 470px)) auto minmax(0,1fr)!important;column-gap:10px}
   #dlg.g-keno .knboard{grid-template-columns:repeat(10,minmax(0,1fr));gap:3px 2px}
