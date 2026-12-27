@@ -32,6 +32,7 @@
   pages.qc = async () => {
     const dau = await goc();
     try { D = await api('qct'); } catch { return dau; } // vai khong co quyen: chi thay quang cao doi tac
+    if (!document.querySelector('form[data-qct]')) giuKho.clear(); // tu muc khac sang, hay nguoi khac vua dang nhap: khong do lai chu nhap cu
     setTimeout(giuChu(vua)); vua = null;
     return dau + khoi();
   };

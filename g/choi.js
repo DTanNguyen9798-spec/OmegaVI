@@ -68,6 +68,8 @@
   const lechMuc = (tro, muc) => { const ds = window.mucSanh?.(tro)?.flatMap(s => s.muc); return !!ds && !ds.includes(muc); }; // Dem La: muc la gia mot la, dung so trong sanh
 
   // van(): { cuoc, tong, bao(loi), ghi(r): cap nhat trang thai tro, dien(r) }
+  // Da sang tro khac truoc khi may chu tra loi: o Chip cua tro do ve luc chua co ket qua nen phai ghi lai. Dang dien thi thoi, dien xong tro tu ghi
+  const veChip = () => { if (!$('dlg').open || $('body').inert || slBusy || qyBusy || vtBusy) return; const o = $('slChip') || $('qyChip') || $('vtChip') || document.querySelector('#body>h2+p b:not(.giu)'); if (o) o.textContent = fmt($('ctMoHet') ? Math.max(0, w.chip - (w.live.caothe?.back ?? 0)) : w.chip); }; // Cao The con che: khong lo tien thuong truoc khi cao
   async function gui(tro, nut, van) {
     if (dang) return;
     if ('muc' in van.cuoc && lechMuc(tro, van.cuoc.muc)) return van.bao(BN_LECH);
@@ -77,7 +79,7 @@
     let r;
     try { r = await window.choiMayChu.dat(tro, { ...van.cuoc, ...hien(tro) }); } finally { dang = ''; }
     if (r.ok) { document.dispatchEvent(new CustomEvent('devVan', { detail: { tro, kb: r.kb } })); van.ghi?.(r); save(); }
-    if (!$('dlg').open || !$('dlg').classList.contains('g-' + tro) || !$(nut)) return; // da roi tro: chip van dung, khong dien lai
+    if (!$('dlg').open || !$('dlg').classList.contains('g-' + tro) || !$(nut)) return veChip(); // da roi tro: chip van dung, khong dien lai
     if (!r.ok) return van.bao(r.thieu ? need : r.error);
     van.dien(r);
   }
@@ -163,7 +165,7 @@
     try { r = await window.choiMayChu.dat(tro, { viec, ...(viec === 'mo' ? hien(tro) : cu), ...them }); } finally { dang = ''; }
     if (r.ok) { document.dispatchEvent(new CustomEvent('devVan', { detail: { tro, kb: r.kb } })); save(); }
     if (r.ok && !r.kq.lai && w.live[tro]?.done) ghi?.(w.live[tro]);
-    if (!$('dlg').open || !$('dlg').classList.contains('g-' + tro) || (tro === 'tienlen' && ['g-demla', 'g-samloc'].some(c => $('dlg').classList.contains(c)))) return; // da roi tro: chip van dung, khong dien lai
+    if (!$('dlg').open || !$('dlg').classList.contains('g-' + tro) || (tro === 'tienlen' && ['g-demla', 'g-samloc'].some(c => $('dlg').classList.contains(c)))) return veChip(); // da roi tro: chip van dung, khong dien lai
     if (!r.ok) return PLAY[tro](r.thieu ? need : r.error);
     if (r.kq.lai) return PLAY[tro](); // van da doi o noi khac: ve lai theo may chu
     dien(w.live[tro], r, truoc);

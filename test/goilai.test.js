@@ -209,3 +209,9 @@ test('chạm đôi để bỏ qua hoạt cảnh: chạm sau rơi đúng nút đ�
   cham(true, 5000); assert.equal(bam(5130), false, 'chạm sau của chạm đôi'); assert.equal(bam(5400), true, 'sau 350 ms là ván mới');
   h.run('datLuc = -1e9'); cham(false, 6000); assert.equal(bam(6005), true, 'bàn không khóa thì không chờ');
 });
+
+test('bảng Tự quay ở bốn trò quay nền riêng không bị kéo khỏi màn; Phỏm bản DEV giữ câu báo', () => {
+  const fs = require('node:fs'), path = require('node:path'), doc = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
+  const css = doc('g/quay.css'), chung = css.indexOf('.qy>*{position:relative'), rieng = css.indexOf('.qy>.tq{position:fixed'); assert.ok(chung >= 0 && rieng > chung);
+  assert.match(doc('dev/ban.js'), /pmDraw = \(fx, msg\) => \{\s*goc\.pmDraw\(fx, msg\)/);
+});

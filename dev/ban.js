@@ -83,8 +83,8 @@
     tlT = hen(`${tro}|${maTl(g)}`, () => { if ($('dlg').open && tlState() === g && !g.done) tlKieu.may(g); });
   };
   function mayPhom(g) { const act = pmBotStep(g); window.sfx?.(act.type === 'out' ? act.lay ? 'meld' : 'place' : act.type, act.p); pmAfter(act); }
-  pmDraw = fx => {
-    goc.pmDraw(fx);
+  pmDraw = (fx, msg) => {
+    goc.pmDraw(fx, msg);
     const g = w.live.phom;
     if (g?.may) { if (!pmPhat && g.turn) clearTimeout(pmTimer); return; }
     if (!g || g.done || g.turn === 0 || !tuDanh('phom', g.turn)) return;

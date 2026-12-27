@@ -162,6 +162,30 @@ Năm bước của luật:
 5. Thêm test cho từng lỗi.
 Còn lại, không tự làm được: mục "Chờ bạn", dữ liệu thật, điện thoại thật. Phỏm đo chính xác hơn cần 4 đến 5 giờ CPU, chưa đáng.
 
+## Ca `ca-2712-1015` (27/12, từ 03:15 UTC)
+Ca `ca-2712-0515` trước đó bị ngắt lúc 23:16 UTC, không đẩy gì; các việc nó đang làm đã làm lại ở ca này.
+
+Đã làm:
+- **Khuyến mãi nạp (DEV, đụng chip, agent khác review):** hoàn đơn mua lúc đang giữ từng trừ oan phần rút được; mua gói lúc mẻ cá còn mở từng lọt phần giữ; ván bị giữ vì nghi nay tính theo luật lúc chơi; nạp ngày cuối, qua nửa đêm vẫn thấy ô nhận.
+- **Quyền (có cả LIVE):** quản trị vừa bị đuổi hay hạ vai từng vẫn đổi được tỉ lệ trả bằng lệnh đang chờ tính. Nay kiểm lại quyền đúng lúc ghi. Rà 270 đường API theo mọi vai: không đường nào thiếu chặn.
+- **Chạm đôi để bỏ qua hoạt cảnh (có cả LIVE):** từng tự đặt luôn ván mới ở Keno, Thần Tài, Kho Ngọc, Rương, Hai Nhịp. Nay chạm sau trong 350 mili giây không tính.
+- Bắn cá: đóng rồi mở lại ngay không còn hiện mẻ cũ.
+- Dọn chi tiết ván và báo lỗi quá 30 ngày mỗi giờ (có cả LIVE), đúng như Chính sách riêng tư ghi.
+- Trang quản trị và trang phụ (DEV): khoảng ngày sai không làm kẹt trang, không mất chữ đang gõ, hết phiên báo rõ, vai chỉ xem không thấy nút lưu, có câu "Đã lưu", thêm nhãn ô nhập.
+- Bản dịch 17 tiếng: đảo vế số, giá trị tỷ, chữ lẫn, tên nút sai trong Điều khoản, thiếu câu (máy dịch, chưa có người bản ngữ xem).
+
+- Bảng "Tự quay" ở Cao Bồi, Mỏ Vàng, Rồng Biển, Xưởng Kẹo (có cả LIVE): sảnh đã cuộn thì bảng từng nằm ngoài màn, bấm không thấy gì. Đã sửa.
+- Đổi trò lúc mạng chậm: ô Chip không còn hiện số cũ. Phỏm (DEV) hiện lại câu "Không đủ chip".
+
+Năm bước của luật:
+1. Test, nhánh dở: cả bộ đạt ở mỗi đợt đẩy (đầu ca 1.652, cuối ca 1.672). Không có nhánh bàn giao mới.
+2. Nạp việc: nhận lại việc ca bị ngắt; thử các luồng chưa ai bấm (bàn VIP, bàn bài DEV, vụ nghi bào, popup lễ, so kỳ).
+3. Giao diện: đủ 45 trò chơi hết ván ở ba cỡ màn trên DEV, có đóng, tải lại giữa ván, hết chip, mạng chậm; gói LIVE thử chạm đôi, tự quay, hai tab, xoay màn với cờ giữ chip tắt và bật.
+4. Review bởi agent khác người viết: khuyến mãi nạp (trộn ngẫu nhiên hơn 80.000 bước không lệch), quyền, giao diện; lỗi tìm ra đã sửa.
+5. Thêm test cho từng lỗi, trừ bắn cá mở lại, lộ thưởng Cào Thẻ và chữ nháp quảng cáo (đã thử bằng trình duyệt).
+Còn lại, không tự làm được: mục "Chờ bạn", dữ liệu thật, điện thoại thật, người bản ngữ xem bản dịch. Nhỏ, chưa làm: Liêng còn 10 đến 19 chip bấm Chia thì máy chủ từ chối đúng nhưng trình duyệt ghi lỗi đỏ.
+Chạy cả bộ test nhanh: mỗi tệp một tiến trình, bốn làn, tệp lâu chạy trước thì khoảng 7 phút thay vì 17.
+
 ## Sẵn sàng (làm từ trên xuống)
 **Ca `ca-2612-0115` (rạng sáng 26/12), đã push:**
 - Ô Keno, lá Phỏm và Mậu Binh, ô Leo Tháp chạm được từ 40px. Mậu Binh vào "Bàn bài" DEV. 132 chuỗi dịch còn thiếu (máy dịch). Chữ tràn ở máy tính, điện thoại ngang.
@@ -204,6 +228,11 @@ Câu mới hoặc còn mở (27/12):
 6. Xóc Đĩa, Sicbo có tự lắc như Bầu Cua không?
 7. Nhịp bắn cá: 17-42 hay 3-8 viên mỗi giây?
 8. Máy Liêng hiện không tự học để giữ tỉ lệ trả đã đo. Bạn từng yêu cầu mọi trò đều học: có làm cho Liêng không?
+9. Khuyến mãi nạp: đặt nhiều cửa khác nhau mà ván ra huề (vd Bầu Cua hai con) thì không tính cược, đúng câu "Hòa không tính" trên trang. Vì vậy người đặt hai cửa chỉ được tính khoảng 57 trên 200 chip, phải chơi lâu hơn. Giữ vậy hay tính phần rủi ro thật (khoảng 103)?
+10. Đang dở khuyến mãi mà đổi điểm lấy ít chip thì phát sinh điều kiện hệ số 5, khóa luôn cả thưởng đã xong cho tới khi xong hết. Trái với câu bạn chốt "xong cái nào rút được phần thưởng đó". Đề xuất: quà nhận giữa chừng không khóa thưởng đã xong. Đồng ý không?
+11. Máy đã đủ hai người nhận khuyến mãi: người thứ ba vẫn thấy ô nhập số điện thoại, nhập vào thì bị nhắc rồi cảnh cáo. Đề xuất ghi rõ cảnh báo trước ô đó. Đồng ý không?
+12. Chính sách riêng tư (phần DEV) chưa khớp mã: lịch sử nhận khuyến mãi ghi giữ một năm nhưng mã giữ mãi; chưa kể yêu cầu khôi phục tài khoản và việc máy tự khóa khi lạm dụng khuyến mãi. Sửa câu chữ hay sửa mã? Nên hỏi luật sư cùng lúc.
+13. Vai Quản lý, Kế toán thấy địa chỉ mạng đăng nhập của mọi quản trị trong Nhật ký, kể cả Chủ. Có che không?
 
 Còn lại, chờ bạn lúc làm đến nơi: diễn tập trên dữ liệu thật, điện thoại thật, và mọi việc LIVE.
 
@@ -284,6 +313,9 @@ Còn lại, chờ bạn lúc làm đến nơi: diễn tập trên dữ liệu th
 - 25/12 sáng, "LIVE máy chủ giữ chip" làm xong bước 1 đến 9, cờ `MAY_CHU_GIU_CHIP` mặc định TẮT; review so 184 mục khi cờ tắt, chỉ khác những chỗ cố ý đổi (trang pháp lý, giữ kết nối 65 giây). CHƯA nên bật.
 
 ## Đã tự chọn
+- 27/12 (DEV, đụng chip): chip mua lúc mẻ cá còn mở cũng bị giữ như khi đã kéo lưới; ván đang giữ vì nghi giữ nguyên luật tính cược lúc chơi, đổi luật sau không áp ngược.
+- 27/12: dòng nhật ký "Đặt lại mật khẩu" của người chơi chỉ Chủ thấy, như `docs/phong-thu.md` ghi.
+- 27/12: "Mở" ở bàn Casino Live dịch là pha mở kết quả, không phải còn nhận cược.
 - 27/12, đụng chip (DEV): hoàn đơn cửa hàng mua trước lúc nhận khuyến mãi thì phần rút được giảm đúng số chip thu lại; người có nhiều khuyến mãi nối nhau có thể bị trừ chặt hơn cho tới khi xong điều kiện.
 - 26/12 (ca `ca-2612-0615`), hộp "Tự đặt số chip" ở Casino Live không nhận số dưới mức tối thiểu của bàn: `hoiCuoc` (games.js) nhận thêm tham số mức, mặc định vẫn 10 nên các trò khác không đổi. Kiểm qua mã nguồn (`test/live-hopcuoc.test.js`), chưa chạy giao diện thật.
 - 26/12, mức cược Casino Live (DEV): mức tối thiểu áp cho MỖI CỬA, mức tối đa áp cho TỔNG cược một ván của người đó ở bàn (không phải mỗi cửa). Chọn vậy để khớp dòng "10 - 1tỷ chip" đang hiện ở sảnh. Test máy chủ dùng `mucBan: {}` để giữ cơ chế chung; muc tung ban có test riêng.
