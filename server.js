@@ -338,11 +338,13 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
     const t = crypto.randomBytes(32).toString('base64url'), ms = COOKIE[kind][2];
     q('INSERT INTO sessions(token, kind, uid, expires, seen, ip) VALUES(?, ?, ?, ?, ?, ?)').run(sha(t), kind, uid, Date.now() + ms, Date.now(), c.ip);
     if (kind === 'p') q("DELETE FROM sessions WHERE kind = 'p' AND uid = ?1 AND rowid NOT IN (SELECT rowid FROM sessions WHERE kind = 'p' AND uid = ?1 ORDER BY rowid DESC LIMIT ?2)").run(uid, LIM.phienChoi);
+    if (kind === 'p') nhoMang(uid, PT.mang(c.ip));
     setCookie(c, kind, t, ms / 1000);
   }
   // Phien quan tri khong dung qua nghiQt phut thi het, du chua toi 12 gio
   const uidOf = (c, kind) => {
     const t = token(c, kind), now = Date.now(), s = t && q('SELECT uid, seen FROM sessions WHERE token = ? AND kind = ? AND expires > ?').get(sha(t), kind, now); if (!s) return undefined;
+    if (kind === 'p') { const m = PT.mang(c.ip); if (now - lucQuen(s.uid, m) > DAY) nhoMang(s.uid, m); } // con dung thi con quen, khong doi toi lan dang nhap sau
     if (kind === 'a') { if (s.seen && now - s.seen > LIM.nghiQt * 60000) { q('DELETE FROM sessions WHERE token = ?').run(sha(t)); return undefined; } if (!s.seen || now - s.seen > 30000) q('UPDATE sessions SET seen = ? WHERE token = ?').run(now, sha(t)); }
     return s.uid;
   };
@@ -359,16 +361,27 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
   // Luot cua mang (loginIp) gom ca lenh dang cho bam. Ca quan ca phe vao dung cung luc thi het luot vi dang cho chu khong vi sai: bao 503 kem so giay, trang tu thu lai.
   // Khong nhan them lenh nao nen tong so lan bam chua biet dung sai van khong qua loginIp. Mang da sai tu nua muc tro len thi van 429
   const dangVao = new Map(), CHO_VAO = 3;
+  // Mang nguoi choi da vao trong 30 ngay: khong dinh tran sai chung theo ten, de nguoi la go sai lien tuc khong khoa duoc cho dang nhap cua ho. Van con tran theo mang va theo cap mang + ten.
+  // Gan voi muoi cua mat khau: doi hay dat lai mat khau thi quen het. Chi o bo nho, moi nguoi 10 mang; mo lai may thi lay tu cac phien con han (da dang xuat thi khong con dau)
+  const quenNg = new Map(), muoiCua = pid => { const r = q('SELECT salt FROM players WHERE id = ?').get(pid); return r && Buffer.from(r.salt).toString('base64'); };
+  function nhoMang(pid, mang) {
+    const muoi = muoiCua(pid); if (!muoi) return; /* phien khong con chu: du lieu sua tay, khoi phuc lech */ let x = quenNg.get(pid); if (x?.muoi !== muoi) x = { muoi, ds: new Map() };
+    x.ds.delete(mang); x.ds.set(mang, Date.now()); if (x.ds.size > 10) x.ds.delete(x.ds.keys().next().value);
+    quenNg.delete(pid); quenNg.set(pid, x); if (quenNg.size > 20000) quenNg.delete(quenNg.keys().next().value);
+  }
+  const lucQuen = (pid, mang) => quenNg.get(pid)?.ds.get(mang) ?? -Infinity;
+  const mangQuen = (row, mang) => Date.now() - lucQuen(row.id, mang) < QUEN && quenNg.get(row.id).muoi === Buffer.from(row.salt).toString('base64');
+  for (const s of q("SELECT uid, ip FROM sessions WHERE kind = 'p' AND ip IS NOT NULL AND expires > ? ORDER BY expires DESC LIMIT 20000").all(Date.now()).reverse()) nhoMang(s.uid, PT.mang(s.ip));
   async function login(c, kind) {
     const { name, pass } = c.body;
     if (typeof name !== 'string' || typeof pass !== 'string' || name.length > 60 || pass.length > 128) bad('Sai tên hoặc mật khẩu.');
     const key = name.normalize('NFKC').trim().toLowerCase();
-    const bam = xepBam(c, kind);
-    const keys = [[`${kind}ip:${PT.mang(c.ip)}`, LIM.loginIp], [`${kind}ni:${PT.mang(c.ip)}:${key}`, LIM.login], ...(bam.lan === 'quen' ? [] : [[`${kind}n:${key}`, LIM.loginName]])];
+    const bam = xepBam(c, kind), table = kind === 'p' ? 'players' : 'admins', row = q(`SELECT * FROM ${table} WHERE key = ?`).get(key);
+    const quen = bam.lan === 'quen' || kind === 'p' && !!row && mangQuen(row, bam.mang);
+    const keys = [[`${kind}ip:${PT.mang(c.ip)}`, LIM.loginIp], [`${kind}ni:${PT.mang(c.ip)}:${key}`, LIM.login], ...(quen ? [] : [[`${kind}n:${key}`, LIM.loginName]])];
     const kIp = keys[0][0], cho = dangVao.get(kIp) ?? 0, daDung = lim.dem(kIp);
     if (daDung >= LIM.loginIp && (daDung - cho) * 2 < LIM.loginIp) throw new Err(503, 'Đang có nhiều người cùng vào. Đợi vài giây rồi thử lại.', { cho: CHO_VAO });
     keys.forEach(([k, n]) => lim.take(k, n, 15 * 60000));
-    const table = kind === 'p' ? 'players' : 'admins', row = q(`SELECT * FROM ${table} WHERE key = ?`).get(key);
     dangVao.set(kIp, cho + 1); let dung;
     try { dung = await checkPass(pass, row, bam); } catch (e) { if (e instanceof Err) keys.forEach(([k]) => lim.refund(k)); throw e; } // chua bam (hang day, khach dong trang) thi chua doan duoc gi
     finally { const n = dangVao.get(kIp) - 1; if (n) dangVao.set(kIp, n); else dangVao.delete(kIp); }

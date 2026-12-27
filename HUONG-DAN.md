@@ -220,7 +220,7 @@ Không có tiền thật, không nối ngân hàng hay nhà mạng nào. Chạy 
 
 Tỉ giá rút (mặc định 12.500 chip cho 1 USD) tách khỏi tỉ giá nạp (10.000). Máy chủ từ chối tỉ giá hay giá gói nào làm mua rồi rút có lời, kể cả gói đang tắt. Hỗ trợ và Quản lý cũng đọc, trả lời được phiếu ở http://localhost:8130/qt-hotro.html. Còn lệnh rút chờ thì chưa xóa được tài khoản.
 
-Nạp giả lập tính chung vào trần mua của cửa hàng (20 USD một ngày, 100 USD một tháng, giả lập) và tuân theo tự khóa mua, kể cả khi nhân viên cộng tay. Tự khóa đặt cược ở trang Của tôi cũng chặn nạp (chuyển khoản, thẻ cào, cộng tay); rút vẫn được. Test: `node --test test/naprut.test.js`.
+Nạp giả lập tính chung vào trần mua của cửa hàng (20 USD một ngày, 100 USD một tháng, giả lập) và tuân theo tự khóa mua, kể cả khi nhân viên cộng tay. Tự khóa đặt cược ở trang Của tôi cũng chặn nạp (chuyển khoản, thẻ cào, cộng tay); rút vẫn được, trừ phần chip còn điều kiện cược. Test: `node --test test/naprut.test.js`.
 
 Cộng tay, duyệt rút và tạo thẻ cào tính dồn 24 giờ gần nhất, theo cả người làm lệnh lẫn người nhận: từ 10.000.000 chip thì lệnh chưa áp dụng mà chờ **người thứ hai** duyệt ở quản trị, mục Bảo vệ.
 

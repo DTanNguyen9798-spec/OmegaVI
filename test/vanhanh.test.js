@@ -318,4 +318,8 @@ test('trang cũ không đè cái mới: mua gói vừa đổi giá, quản trị
   for (let i = 0; i < 2; i++) assert.equal((await a.post('ht/them', { id, noidung: 'Mã đơn là 12.' })).status, 200); assert.equal(m.app.q("SELECT COUNT(*) n FROM ht_tin WHERE vai = 'khach'").get().n, 2);
   assert.equal((await q.post('admin/ht/sua', { id, thay, tt: 'cho', muc: 'cao' })).status, 409); assert.equal((await q.post('admin/ht/traloi', { id, thay, noidung: 'Đã rõ, cảm ơn bạn.', noibo: false, tt: 'xong' })).status, 409);
   assert.equal((await q.get('admin/ht/phieu?id=' + id)).j.phieu.tt, 'dang'); assert.equal((await q.post('admin/ht/sua', { id, thay: (await q.get('admin/ht/phieu?id=' + id)).j.phieu.thay, tt: 'xong' })).status, 200);
+  // Hai nhan vien: nguoi kia vua luu thi trang mo tu truoc bi bao, phieu khong ve lai trang thai cu
+  const x = (await q.get('admin/ht/phieu?id=' + id)).j.phieu.thay; assert.equal((await q.post('admin/ht/sua', { id, thay: x, muc: 'khan' })).status, 200); const y = (await q.get('admin/ht/phieu?id=' + id)).j.phieu.thay;
+  await q.post('admin/ht/traloi', { id, noidung: 'Đã xem.', noibo: true }); assert.equal((await q.get('admin/ht/phieu?id=' + id)).j.phieu.thay, y, 'ghi chú nội bộ không làm người khác phải đọc lại');
+  r = await q.post('admin/ht/sua', { id, thay: x, tt: 'cho' }); assert.equal(r.status, 409); assert.match(r.j.error, /người khác xử lý/); assert.equal((await q.get('admin/ht/phieu?id=' + id)).j.phieu.tt, 'xong');
 });

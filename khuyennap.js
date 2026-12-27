@@ -159,6 +159,7 @@ function gan({ store, Err, lim, player, admin, reason, getPlayer, qt, bao, dung,
   const ten = t => qt.tenTro[t] ?? t;
 
   // ===== Quan tri =====
+  const bamCau = k => crypto.createHash('sha256').update(JSON.stringify(k)).digest('hex').slice(0, 24);
   const dau = ct => crypto.createHash('sha256').update(JSON.stringify(COT.map(k => ct[k]))).digest('hex'), motCt = id => (Number.isSafeInteger(id) && q('SELECT * FROM nr_km_ct WHERE id = ?').get(id)) || loi(404, 'Không có khuyến mãi này.');
   const laNgay = s => typeof s === 'string' && /^\d{4}-\d\d-\d\d$/.test(s) && !Number.isNaN(Date.parse(s)) && new Date(s).toISOString().slice(0, 10) === s;
   function docCt(x) {
@@ -225,6 +226,7 @@ function gan({ store, Err, lim, player, admin, reason, getPlayer, qt, bao, dung,
       return { id, them };
     }, { dem: (c, r) => r.them, lenh: { so: (c, r) => r.them, nhan: () => 'sk', mota: c => `${c.body.id != null ? 'Sửa' : 'Tạo'} khuyến mãi nạp "${String(c.body.ten).trim()}": thưởng ${c.body.pt}%, tối đa ${so(c.body.tran)} chip × ${so(c.body.suat)} suất, phần tăng thêm`, xin: c => { if (c.body.id != null) c.body.cu ??= dau(motCt(c.body.id)); } } }),
     'POST /api/admin/nr/kmcau': viec([], c => {
+      if (c.body.cu !== undefined && c.body.cu !== bamCau(cau())) loi(409, 'Phần này vừa được người khác sửa. Tải lại trang rồi làm lại.');
       const r = reason(c), moi = docCau(c.body), a = phang(cau()), b = phang(moi);
       q('UPDATE nr_km_cho SET cau = ? WHERE cau IS NULL').run(JSON.stringify(cau())); // van da xong ma chua doc (dang nghi) giu luat luc choi
       q('UPDATE nr_km_cau SET json = ?').run(JSON.stringify(moi));
@@ -247,7 +249,7 @@ function gan({ store, Err, lim, player, admin, reason, getPlayer, qt, bao, dung,
     }),
     'GET /api/admin/nr/km': viec([], c => {
       const k = cau();
-      return { sua: c.admin.co('POST nr/km'), duyet: c.admin.co('POST nr/kmnghi'), cau: { ...k, tyLe: Object.fromEntries(TRO.map(t => [t, k.tyLe[t] ?? 100])) }, han: NGHI_HAN, tro: TRO.map(t => ({ id: t, ten: ten(t) })), ds: ctDs().map(x => ({ ...x, cu: dau(x), nhan: daNhan(x.id), dang: q("SELECT COUNT(*) n FROM nr_km WHERE km = ? AND tt = 'dang'").get(x.id).n, tra: q("SELECT TOTAL(thuong) n FROM nr_km WHERE km = ? AND tt = 'tra'").get(x.id).n })), nghi: nghiDs(), ...xm.quanTri() };
+      return { sua: c.admin.co('POST nr/km'), duyet: c.admin.co('POST nr/kmnghi'), cau: { ...k, tyLe: Object.fromEntries(TRO.map(t => [t, k.tyLe[t] ?? 100])) }, cuCau: bamCau(k), han: NGHI_HAN, tro: TRO.map(t => ({ id: t, ten: ten(t) })), ds: ctDs().map(x => ({ ...x, cu: dau(x), nhan: daNhan(x.id), dang: q("SELECT COUNT(*) n FROM nr_km WHERE km = ? AND tt = 'dang'").get(x.id).n, tra: q("SELECT TOTAL(thuong) n FROM nr_km WHERE km = ? AND tt = 'tra'").get(x.id).n })), nghi: nghiDs(), ...xm.quanTri() };
     }),
   };
   // Quan tri chuyen chip giua hai tai khoan: phan dang ngam trong dieu kien khong duoc dua sang tai khoan khac. Sua o day de tep cua LIVE khong doi

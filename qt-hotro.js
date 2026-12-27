@@ -39,7 +39,7 @@ async function hop(xong) {
   document.querySelectorAll('[data-mo]').forEach(b => b.onclick = () => { mo = +b.dataset.mo; tai(); });
   if (mo && suaPhieu) {
     $('sua').onsubmit = e => { e.preventDefault(); const f = e.target.elements; lam(() => api2('/sua', { id: mo, thay, tt: f.tt.value, muc: f.muc.value, loai: f.loai.value, nguoi: f.nguoi.value }), 'Đã lưu.'); };
-    $('nhan').onclick = () => lam(() => api2('/sua', { id: mo, nguoi: d.toi }), 'Đã nhận phiếu.');
+    $('nhan').onclick = () => lam(() => api2('/sua', { id: mo, thay, nguoi: d.toi }), 'Đã nhận phiếu.');
   }
   if (mo && traLoi) {
     const tl = $('tl');

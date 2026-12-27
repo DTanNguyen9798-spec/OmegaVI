@@ -260,6 +260,7 @@
     const s = S; if (!s) return; S = null;
     s.es?.close(); clearInterval(s.dong); s.hen.forEach(clearTimeout); clearTimeout(s.gui); clearTimeout(s.noiLai);
     // Dung day: chip con lai tu ve vi. Con cuoc dang cho mo thi de o may chu, sanh hien nut mang ve
+    if (!s.bay && s.xoaSau && s.xoaSau === s.van) goi('/xoa', { uid: nguoi()?.id, ban: s.id, van: s.van }).then(() => hoi(true)); // bam Xoa, rot mang, dong ban truoc khi noi lai
     hoiLuc = 0; const t = { ...s.toi, ...s.toiCho };
     if (nguoi() && t.chip > 0 && !t.treo && !s.bay && !tongO(s.cho)) hoiLuc = Date.now(), taiKhoan.chuyen('live/rut', {}).then(() => { hoiLuc = 0; hoi(); }); else hoi();
   }
@@ -275,16 +276,15 @@
     };
     nghe('nhip', () => {});
     nghe('chup', g => {
-      s.hen.forEach(clearTimeout); s.hen = []; s.dien = false; dangDien(false); s.toiCho = null; if (!s.bay) s.cho = {};
+      s.hen.forEach(clearTimeout); s.hen = []; s.dien = false; dangDien(false); s.toiCho = null; if (!s.bay || g.van !== s.van) s.cho = {}; // da sang van khac thi bo ca cuoc dang cho gui, khong dat nham vao van moi
       if ((g.van !== s.van || g.pha !== 'dat') && s.toi.dat) s.truoc = { ...s.toi.cua }; // rot mang qua luc mo van moi: khong co goi 'van'
       Object.assign(s, { n: g.n, cau: g.cau, ra: g.ra, ds: new Map(g.ds.map(([t, d, c]) => [t, { dat: d, cua: c }])) });
       vaoPha(g.pha, g.van, g.con, g.lau); veHu(g.hu); apMuc(g.muc);
       if (g.pha === 'mo') { const qua = g.lau - g.con; if (qua < g.dien) { s.cau = g.cau.slice(0, -1); dien(g, qua / 1000); } else { s.kq = g.kq; dien1(g.kq, 99); ketThuc(g, true); } }
       else { s.kq = null; dien0(); tinNhan(g.pha === 'dat' ? 'Mời đặt cược' : g.pha === 'khoa' ? 'Đã khóa cược' : g.tam ? 'Bàn đang tạm đóng' : 'Đang mở ván mới'); }
       veCau1(); veDs(); veO();
-      if (g.pha === 'dat' && s.xoaSau === g.van && !s.bay) { s.xoaSau = 0; xoa(true); }
     });
-    nghe('toi', t => nhanToi(t));
+    nghe('toi', t => { nhanToi(t); if (s.pha === 'dat' && s.xoaSau === s.van && !s.bay) { s.xoaSau = 0; xoa(true); } }); // noi lai: 'toi' den sau 'chup', luc nay moi biet cuoc nao da nhan de xoa
     nghe('doi', g => { s.n = g.n; for (const [t, d, c] of g.ds) s.ds.set(t, { ...s.ds.get(t), dat: d, cua: c }); g.roi.forEach(t => s.ds.delete(t)); hoanVe(); });
     const moi = g => { g.roi?.forEach(t => s.ds.delete(t)); for (const v of s.ds.values()) { v.dat = 0; v.cua = {}; v.tra = undefined; } };
     nghe('van', g => {
@@ -344,14 +344,14 @@
   async function gui() {
     const s = S; clearTimeout(s?.gui);
     if (!s || s.bay || !tongO(s.cho)) return;
-    const l = s.bay = { ma: crypto.getRandomValues(new Uint32Array(4)).join('-').slice(0, 40), van: s.van, cua: s.cho }; s.cho = {};
+    const uid = nguoi()?.id, l = s.bay = { ma: crypto.getRandomValues(new Uint32Array(4)).join('-').slice(0, 40), van: s.van, cua: s.cho }; s.cho = {};
     let r;
     for (let i = 0; ; i++) {
-      r = await goi('/dat', { uid: nguoi()?.id, ban: s.id, tile: TILE.nay[s.id] ?? null, ...l });
+      r = await goi('/dat', { uid, ban: s.id, tile: TILE.nay[s.id] ?? null, ...l });
       if (r.status || S !== s || i >= 5) break;
       await new Promise(f => setTimeout(f, 400 * (i + 1)));
     }
-    s.bay = null; if (S !== s) return;
+    s.bay = null; if (S !== s) { if (s.xoaSau === l.van && S?.id !== s.id) goi('/xoa', { uid, ban: s.id, van: l.van }).then(() => hoi(true)); return; } // bam Xoa roi dong ban ngay. Da mo lai chinh ban nay thi thoi: xoa luc nay mat ca cuoc vua dat them
     if (r.ok) nhanToi(r); else {
       if (s.toiCho) nhanToi(s.toiCho);
       tinNhan(r.error); if (r.thieu) moNap(); if (r.status === 401 || r.other) return $('dlg').close();

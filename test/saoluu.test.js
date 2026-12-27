@@ -41,6 +41,14 @@ test('sao lưu: bản mới không đạt thì giữ nguyên bản cũ; nhật k
   assert.equal(r.nk.hong, 1); assert.equal(ds(dir).length, 2);
 });
 
+test('sao lưu: nhật ký bị sửa đúng dòng cuối thì bản cũ đứt cùng chỗ vẫn được dọn, bản lành còn nguyên', t => {
+  const dir = tam(t), dich = tam(t), store = mo(t, dir); for (let i = 1; i <= 5; i++) store.audit('sep', 'Thử', String(i));
+  const lan = i => { const r = saoLuu({ store, openDb, dir, giu: 2, now: T + i * GIO }); chepThuHai({ dir, tep: r.tep, dich, giu: 2, hong: r.nk.hong }); return r; };
+  for (let i = 0; i < 3; i++) lan(i); const lanh = ds(dir); assert.equal(lanh.length, 2);
+  store.db.exec("DROP TRIGGER audit_upd; UPDATE audit SET detail = 'sửa lén' WHERE id = 5"); let r; for (let i = 3; i < 9; i++) r = lan(i);
+  assert.equal(r.nk.hong, 5); for (const d of [dir, dich]) { const con = tuDong(d === dir ? path.join(dir, 'sao-luu') : dich); assert.equal(con.length, 4); for (const x of lanh) assert.ok(con.includes(x)); }
+});
+
 test('sao lưu: theo lịch, chưa đến hạn thì không chép thêm, thất bại thì báo', t => {
   const dir = tam(t), store = mo(t, dir), bao = [];
   assert.equal(denHan(dir, 24), true);

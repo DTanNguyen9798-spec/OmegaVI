@@ -4,6 +4,8 @@
 // Chip chi doi o hai cho: congChip (nap da duyet, nhan lai chip rut) va lenh rut (giu chip). Ket qua cuoi cua moi giao dich hay lenh rut
 // la MOT dong trong nr_xl, nr_rut_xl (khoa chinh), ghi cung giao dich SQLite voi vi: cong, duyet, tu choi, huy loai tru nhau.
 const crypto = require('node:crypto'), { TRAN, CHAN, daXoa: tenXoa } = require('./cuahang.js'), { nhanVien } = require('./hotro.js'), { NGUON } = require('./quantri.js'), { dangKhoa } = require('./dev/gioihan.js'), DK = require('./dkcuoc.js'), KN = require('./khuyennap.js'), { nhoMayXoa } = require('./xacminhkm.js');
+const dauTk = t => bamCau([t.ten, t.so, !!t.bat]);
+const bamCau = x => crypto.createHash('sha256').update(JSON.stringify(x)).digest('hex').slice(0, 24); // dau cua cau hinh trang dang hien: luu tu trang cu thi bao, khong de len
 Object.assign(NGUON, { napgia: 'Nạp giả lập', rutgia: 'Rút giả lập' }); // ten trong bao cao; dat o day de tep cua LIVE khong nhac toi
 const BAN = { 'longho-vip': 'longho' }, TEN_BAN = { 'longho-vip': 'Rồng Hổ bàn VIP' }; // ban rieng: dung luat, dung muc tra cua ban chung (live.js)
 const HANG = [{ ma: 'dong', ten: 'Đồng' }, { ma: 'bac', ten: 'Bạc' }, { ma: 'vang', ten: 'Vàng' }, { ma: 'kimcuong', ten: 'Kim cương' }];
@@ -286,10 +288,10 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, lim
       const cong = tat.filter(g => g.tt === 'cong').reduce((n, g) => n + g.chip, 0), giu = rut.filter(r => r.tt === 'cho' || r.tt === 'duyet').reduce((n, r) => n + r.chip, 0);
       const soNguon = n => q("SELECT TOTAL(vao) - TOTAL(ra) n FROM nguon_nguoi WHERE nguon = ? AND dv = 'chip'").get(n).n;
       return {
-        quyen: { cs, ql, chu, dk: c.admin.co('POST nr/dkc') }, thayKm: c.admin.co('GET nr/km'), dk: dk.cau(), dkLoai: DK.LOAI, cau: cau(), hang: HANG, tran: TRAN, ttTen: TT, ttRut: TTR, viTen: VI,
+        quyen: { cs, ql, chu, dk: c.admin.co('POST nr/dkc') }, thayKm: c.admin.co('GET nr/km'), dk: dk.cau(), cuDk: bamCau(dk.cau()), dkLoai: DK.LOAI, cau: cau(), cuCau: bamCau(cau()), hang: HANG, tran: TRAN, ttTen: TT, ttRut: TTR, viTen: VI,
         dem: { cho: tat.filter(g => g.tt === 'cho').length, xem: tat.filter(g => g.tt === 'xem').length, rut: rut.filter(r => r.tt === 'cho').length },
         gd: loc(tat, f('tt')).filter(g => !f('nguon') || g.nguon === f('nguon')).slice(0, 200).map(them), rut: loc(rut, f('ttRut')).slice(0, 200).map(them),
-        tk: q('SELECT id, ten, so, bat FROM nr_tk WHERE xoa = 0 ORDER BY id').all(),
+        tk: q('SELECT id, ten, so, bat FROM nr_tk WHERE xoa = 0 ORDER BY id').all().map(t => ({ ...t, dau: dauTk(t) })),
         doiSoat: { nap: cong, soNap: soNguon('napgia'), rut: giu, soRut: -soNguon('rutgia') || 0, lech: cong - soNguon('napgia') + giu + soNguon('rutgia') },
         // Ma the chua dung la thu nap duoc: chi Chu thay
         the: chu ? q("SELECT t.seri, t.ma, t.tien, t.chip, t.at, t.ai, p.name nguoi FROM nr_the t LEFT JOIN nr_gd g ON g.ma = 'THE-' || t.seri LEFT JOIN players p ON p.id = g.gui ORDER BY t.seri DESC LIMIT 100").all() : null,
@@ -334,6 +336,7 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, lim
     'POST /api/admin/nr/tk': viec(QL, c => {
       const { id, xoa, bat } = c.body, cu = id === undefined ? null : motTk(id);
       if (xoa === true) { if (!cu) loi(400, 'Dữ liệu không hợp lệ'); q('UPDATE nr_tk SET xoa = 1, bat = 0 WHERE id = ?').run(cu.id); audit(c.admin.name, 'Xóa tài khoản nhận giả lập', `${cu.ten} ${cu.so}`); return {}; }
+      if (cu && c.body.cu !== undefined && c.body.cu !== dauTk(cu)) loi(409, 'Phần này vừa được người khác sửa. Tải lại trang rồi làm lại.');
       const m = tkOk(c); if (typeof bat !== 'boolean') loi(400, 'Dữ liệu không hợp lệ');
       if (q('SELECT 1 FROM nr_tk WHERE so = ? AND xoa = 0 AND id <> ?').get(m.so, cu?.id ?? 0)) loi(400, 'Số tài khoản giả này đã có.');
       if (cu) q('UPDATE nr_tk SET ten = ?, so = ?, bat = ? WHERE id = ?').run(m.ten, m.so, +bat, cu.id);
@@ -353,7 +356,7 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, lim
     }),
     // ---------- Chi Chu ----------
     'POST /api/admin/nr/cau': viec(CHU, c => {
-      const x = c.body, v = x.vip ?? {}, nguong = HANG.map(h => v[h.ma]);
+      const x = c.body, v = x.vip ?? {}, nguong = HANG.map(h => v[h.ma]); if (x.cu !== undefined && x.cu !== bamCau(cau())) loi(409, 'Phần này vừa được người khác sửa. Tải lại trang rồi làm lại.');
       if (typeof x.tuDong !== 'boolean') loi(400, 'Dữ liệu không hợp lệ');
       if (!nguyen(x.tiGia, 1, TI_GIA_MAX)) loi(400, `Mức chip từ 1 đến ${so(TI_GIA_MAX)} cho 1 USD giả lập.`);
       if (!nguyen(x.tiGiaRut, 1, 1e9)) loi(400, 'Tỉ giá rút là số chip nguyên cho 1 USD giả lập.');
@@ -380,7 +383,7 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, lim
     }),
     // Dieu kien cuoc va tran rut tuan, thang. He so chot luc nhan thuong: doi o day chi ap cho thuong nhan tu nay
     'POST /api/admin/nr/dkc': viec(CHU, c => {
-      const x = c.body, he = x.he ?? {}, lydo = reason(c);
+      const x = c.body, he = x.he ?? {}, lydo = reason(c); if (x.cu !== undefined && x.cu !== bamCau(dk.cau())) loi(409, 'Phần này vừa được người khác sửa. Tải lại trang rồi làm lại.');
       if (typeof x.bat !== 'boolean') loi(400, 'Dữ liệu không hợp lệ');
       if (!Object.keys(DK.LOAI).every(k => nguyen(he[k], 0, DK.HE_MAX))) loi(400, `Hệ số cược là số nguyên từ 0 đến ${DK.HE_MAX}, 0 là không yêu cầu.`);
       if (![x.rutTuan, x.rutThang].every(n => n === 0 || nguyen(n, cau().rutMin, DK.TRAN_MAX))) loi(400, 'Trần rút tuần, tháng là 0 (không giới hạn) hoặc không dưới mức rút tối thiểu.');

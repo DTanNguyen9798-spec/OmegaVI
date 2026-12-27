@@ -228,6 +228,25 @@ Năm bước của luật:
 
 Để ý, chưa sửa: nhật ký bị sửa lén đúng dòng cuối thì các bản sao sau đó không tự dọn (mỗi lần đều có cảnh báo, không mất bản tốt); 10 mạng cùng gõ sai có thể khóa đăng nhập một người chơi 15 phút.
 
+## Ca `ca-2812-0315` (28/12, từ 20:15 UTC 27/12)
+Đã làm:
+- **Casino Live (có cả LIVE, đụng chip):** mạng rớt đúng lúc đang đặt rồi nối lại ở ván sau thì cược chạm thêm của ván cũ từng tự đặt sang ván mới; bấm Xóa rồi đóng bàn ngay, hay rớt mạng, thì lệnh Xóa từng bị mất và cược vẫn chạy. Đã sửa.
+- **Đăng nhập (có cả LIVE):** người lạ gõ sai liên tục không còn khóa được tài khoản người chơi ở mạng họ vẫn dùng.
+- **Sao lưu (có cả LIVE):** nhật ký bị sửa đúng dòng cuối thì các bản sao sau đó không còn dồn lại mãi.
+- **Trang quản trị cũ ghi đè cái mới (DEV, đụng chip):** thêm chỗ kiểm cho mức nạp rút, điều kiện cược, luật khuyến mãi nạp, tài khoản nhận giả, mức phát đã hẹn, phiếu hỗ trợ (cả nút "Tôi nhận").
+- Rút và chuyển giả lập (DEV): máy chủ báo lỗi 5xx rồi bấm lại thì không thành hai lệnh.
+- **Mở sảnh (có cả LIVE):** bớt 113 KB phông Hindi tải thừa cho mọi người mới; tính cỡ tên trò một lượt thay vì từng ô (`hieu-nang.md`).
+- Đóng bàn Casino Live bằng bàn phím thì focus về đúng ô bàn. Sửa vài câu tài liệu lệch mã.
+
+Năm bước của luật:
+1. Test, nhánh dở: đầu ca đạt 1.686/1.686; cuối ca 1.693/1.693. Không có nhánh bàn giao mới.
+2. Nạp việc: đối chiếu lại mọi tài liệu yêu cầu với mã; không còn việc chủ dự án giao mà chưa làm, ngoài mục "Chờ bạn".
+3. Giao diện: đo tốc độ mở sảnh LIVE, có giả CPU yếu; sảnh ở ba cỡ màn; Casino Live với mạng chậm, rớt; giữ Enter ở 13 trò. Không mở lại đủ 45 trò vì ca này không đổi bố cục trong trò.
+4. Review bởi agent khác người viết: ba commit cuối của ca trước, năm tệp máy chủ LIVE kèm diễn tập gói LIVE (tắt ngang, sao lưu, khôi phục, chip khớp), rồi chính bản vá của ca này. Review bản vá tìm ra lỗi mới (có lỗi làm máy chủ không mở được khi dữ liệu lệch), đã sửa hết trước khi đẩy.
+5. Thêm test cho từng lỗi, trừ Xóa khi nối lại cùng ván, khóa chống gửi trùng khi lỗi 5xx và phông (thử bằng trình duyệt hoặc đọc mã).
+
+Để ý, chưa làm: tách bảng tiếng Anh và tải muộn `g/luoi.js` để máy yếu mở sảnh nhanh hơn; mẫu trả lời hỗ trợ và nhân viên phụ trách VIP chưa có kiểm trang cũ; người ở mạng mới hoặc 4G đổi địa chỉ vẫn có thể bị khóa đăng nhập 15 phút.
+
 ## Sẵn sàng (làm từ trên xuống)
 **Ca `ca-2612-0115` (rạng sáng 26/12), đã push:**
 - Ô Keno, lá Phỏm và Mậu Binh, ô Leo Tháp chạm được từ 40px. Mậu Binh vào "Bàn bài" DEV. 132 chuỗi dịch còn thiếu (máy dịch). Chữ tràn ở máy tính, điện thoại ngang.
@@ -358,6 +377,9 @@ Còn lại, chờ bạn lúc làm đến nơi: diễn tập trên dữ liệu th
 - 25/12 sáng, "LIVE máy chủ giữ chip" làm xong bước 1 đến 9, cờ `MAY_CHU_GIU_CHIP` mặc định TẮT; review so 184 mục khi cờ tắt, chỉ khác những chỗ cố ý đổi (trang pháp lý, giữ kết nối 65 giây). CHƯA nên bật.
 
 ## Đã tự chọn
+- 28/12 (có cả LIVE): mạng người chơi đã vào trong 30 ngày không dính trần sai chung theo tên; chỉ nhớ trong bộ nhớ, tối đa 10 mạng mỗi người, không lưu thêm dữ liệu cá nhân. Đổi lại: người cùng mạng với nạn nhân có thể đoán được tên đó từng vào từ mạng này.
+- 28/12 (có cả LIVE): bản sao lưu có nhật ký đứt đúng cùng chỗ với bản mới thì được dọn theo số bản giữ; bản lành không bao giờ bị bỏ vì lý do này.
+- 28/12 (DEV): hai quản trị cùng sửa thì người lưu sau từ trang cũ bị báo tải lại; lệnh chờ người thứ hai duyệt chỉ hỏng khi mức đang chạy đã đổi, không hỏng vì có người hẹn thêm.
 - 27/12: tự quay ở mọi trò quay dừng khi ẩn trang, cho khớp với Thả Bi, Poker, bắn cá (lựa chọn ngày 25/12).
 - 27/12: Casino Live, lệnh Xóa không kịp trước giờ khóa thì giữ cược cũ và bỏ cược vừa chạm thêm.
 - 27/12 (DEV): gửi lại đúng một yêu cầu hỗ trợ trong 10 phút thì tính là gửi trùng, trả về phiếu cũ.

@@ -93,3 +93,29 @@ test('Chromium: "Tự đặt số chip" mở được ở mọi bàn, từ chố
   }
   assert.deepEqual(c.loi, []);
 });
+
+test('Chromium: mạng chậm, cược của ván cũ không đặt sang ván mới; Xóa rồi đóng bàn thì lệnh Xóa vẫn tới máy chủ; đóng bàn bằng Esc thì focus về ô bàn', { skip: !CHROME && 'không có Chrome/Chromium', timeout: 90000 }, async t => {
+  const { c } = await moSanh(t);
+  // Giu lenh /dat lai cho toi khi goi tha(); ghi moi lenh dat, xoa; giu luong nghe de tu phat goi 'chup'
+  await c.chay(`(() => {
+    const goc = window.fetch, ES = window.EventSource; window.lenhGui = []; window.giu = null;
+    window.fetch = async (u, o) => { if (/\\/api\\/live\\/(dat|xoa)$/.test(u)) { lenhGui.push([u.split('/').at(-1), JSON.parse(o.body).van]); if (u.endsWith('dat') && giu) await giu; } return goc(u, o); };
+    window.EventSource = class extends ES { constructor(u) { super(u); window.nguon = this; this.addEventListener('chup', e => { window.chup = JSON.parse(e.data); }); } };
+    window.EventSource.CLOSED = 2; window.khoaLai = () => { lenhGui = []; giu = new Promise(r => { window.tha = r; }); };
+  })()`);
+  const cho = () => c.toiKhi("(() => { const g = document.getElementById('lvGio'); return g?.dataset.pha === 'dat' && +g.querySelector('b').textContent >= 6 && document.getElementById('lvTong').textContent === 'Đặt 0'; })()", 'chưa tới lúc nhận cược');
+  const cua = k => c.chay(`document.querySelector('.lvr [data-cua=${k}]').click()`), gui = n => c.toiKhi(`lenhGui.length >= ${n}`, 'chưa gửi lệnh ' + n);
+  await vao(c, 'longho'); await cho(); await c.chay('khoaLai()'); await cua('d'); await gui(1); await c.chay("document.getElementById('lvXoa').click()"); await c.chay(dongHop); await c.chay('tha()'); await gui(2);
+  const l = await c.chay('lenhGui'); assert.deepEqual(l.map(x => x[0]), ['dat', 'xoa']); assert.equal(l[0][1], l[1][1]);
+  // Dong ban luc lenh con dang gui thi chip o lai ban (sanh co nut ve vi): mo lai khong can mang them
+  await c.chay("document.querySelector('[data-live=longho]').click()"); await c.toiKhi("/[1-9]/.test(document.querySelector('.lvr #lvChip')?.textContent ?? '')", 'chip không còn ở bàn');
+  await cho(); await c.chay('khoaLai()'); await cua('d'); await gui(1); await cua('t');
+  await c.chay("nguon.dispatchEvent(new MessageEvent('chup', { data: JSON.stringify({ ...chup, van: lenhGui[0][1] + 1, pha: 'dat', con: 9000, lau: 9000 }) }))");
+  await c.chay('tha()'); await nghi(900);
+  assert.equal((await c.chay('lenhGui')).length, 1, 'cược chờ gửi của ván cũ không được gửi vào ván mới');
+  await c.chay(dongHop);
+  await c.chay("document.querySelector('[data-live=longho]').focus()"); const phim = async (key, code) => { for (const type of ['keyDown', 'keyUp']) await c.lenh('Input.dispatchKeyEvent', { type, key, code: key, windowsVirtualKeyCode: code, ...(key === 'Enter' && type === 'keyDown' ? { text: '\r' } : {}) }); };
+  await phim('Enter', 13); await c.toiKhi("document.getElementById('dlg').open && !!document.querySelector('.lvr')", 'Enter không mở bàn'); await phim('Escape', 27);
+  await c.toiKhi("document.activeElement?.dataset?.live === 'longho'", 'focus không về ô bàn');
+  assert.deepEqual(c.loi, []);
+});

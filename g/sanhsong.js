@@ -795,21 +795,30 @@ const SS_CANHS = {
 // O sanh: phong canh [he so, tam doc theo ti le o] cho vat chinh gan kin o
 const SS_PHONG = { poker: [1.14, .55], caothap: [1.16, .45], sicbo: [1.3, .66], hainhip: [1.18, .55], roulette: [1.2, .5], keno: [1.1, .5], thabi: [1.08, .5] };
 // Ten tro kieu logo: co chu vua be ngang o (ten dai thi hai dong), dat lai khi doi co o, doi chu hay co them dai so
+// Do het roi moi ghi het: xen ke tung o thi trinh duyet tinh lai bo cuc ca sanh 45 lan
 function ssTen_o() {
+  let ds = [];
   for (const b of document.querySelectorAll('.tile>.play>b')) {
     const nut = b.parentNode, W = nut.clientWidth, H = nut.clientHeight;
     if (!W) continue;
-    const dai = !!nut.querySelector(':scope>.cs-o'), rongO = W > H * 1.3, k = `${W}|${H}|${dai}|${b.textContent}`;
-    if (b.dataset.vua === k) continue;
-    b.dataset.vua = k; b.classList.remove('hai'); b.style.fontSize = '20px';
-    const ve = document.createRange(); ve.selectNodeContents(b);
-    const chu = ve.getBoundingClientRect().width / (nut.getBoundingClientRect().width / W) || 1; // bo phong to khi re chuot
-    const cho = dai && !rongO ? W - 44 : dai ? W * .4 : W - 10, toi = Math.min(30, (rongO ? H : W) * (dai && !rongO ? .12 : .16));
+    const dai = !!nut.querySelector(':scope>.cs-o'), k = `${W}|${H}|${dai}|${b.textContent}`;
+    if (b.dataset.vua !== k) ds.push({ b, nut, W, H, dai, rongO: W > H * 1.3, k });
+  }
+  for (const { b, k } of ds) { b.dataset.vua = k; b.classList.remove('hai'); b.style.fontSize = '20px'; }
+  for (const o of ds) {
+    const ve = document.createRange(); ve.selectNodeContents(o.b);
+    o.chu = ve.getBoundingClientRect().width / (o.nut.getBoundingClientRect().width / o.W) || 1; // bo phong to khi re chuot
+  }
+  for (const o of ds) {
+    const { b, W, H, dai, rongO, chu } = o, cho = dai && !rongO ? W - 44 : dai ? W * .4 : W - 10, toi = Math.min(30, (rongO ? H : W) * (dai && !rongO ? .12 : .16));
     let co = Math.min(toi, 20 * cho / chu);
     if (dai && rongO) { b.classList.add('hai'); co = Math.min(34, H * .2, W * .1); }
     else if (co < 12.5) { b.classList.add('hai'); co = Math.min(toi, Math.max(10, 20 * cho / chu * 1.7)); }
-    b.style.fontSize = co.toFixed(1) + 'px';
-    for (let i = 0; i < 6 && co > 9 && b.offsetHeight > co * 2.9; i++) b.style.fontSize = (co *= .92).toFixed(1) + 'px'; // toi da hai dong
+    b.style.fontSize = co.toFixed(1) + 'px'; o.co = co;
+  }
+  for (let i = 0; i < 6 && ds.length; i++) { // toi da hai dong
+    ds = ds.filter(o => o.co > 9 && o.b.offsetHeight > o.co * 2.9);
+    for (const o of ds) o.b.style.fontSize = (o.co *= .92).toFixed(1) + 'px';
   }
 }
 // ---- Vong ve ----

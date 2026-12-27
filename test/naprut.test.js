@@ -603,3 +603,15 @@ test('tiếng Anh: mọi câu người chơi gặp đều dịch được', () =
     'Khoản nạp 1.000 chip nhận được khuyến mãi', 'Thưởng 100%, nhiều nhất 5.000 chip', 'Thưởng 5.000 chip', 'Nạp từ 10 chip', 'Tổng phải cược 39.000.000 chip', 'Đã cược 1 / 2 chip', 'Lúc này rút được nhiều nhất 0 chip', 'Mỗi ván đặt nhiều nhất 100 chip khi còn điều kiện', 'Casino ngoài'].filter(x => !/chep\(|Không có người chơi này|ngân hàng từ 5|ngân hàng, ví hay|Số tài khoản giả phải/.test(x));
   assert.deepEqual([...new Set(thu.filter(s => /[ăâđêôơưạ-ỹ]/i.test(c.enDich(s.trim()))))], []);
 });
+
+test('trang quản trị cũ không đè mức nạp rút và điều kiện cược người khác vừa đổi', async t => {
+  const m = await mo(t), q = await m.quan(), x = async () => (await q.get('admin/nr')).j, cu = await x(), DKC = require('../dkcuoc.js').CAU;
+  const cau = (them, dau) => q.post('admin/nr/cau', { ...cu.cau, ...them, cu: dau, reason: 'thử nghiệm' }), dkc = (them, dau) => q.post('admin/nr/dkc', { ...DKC, ...them, cu: dau, reason: 'thử nghiệm' });
+  assert.equal((await cau({ tuDong: false }, cu.cuCau)).status, 200); let r = await cau({ rutNgay: 400000 }, cu.cuCau); assert.equal(r.status, 409); assert.match(r.j.error, /người khác sửa/); assert.equal((await x()).cau.tuDong, false);
+  assert.equal((await cau({ tuDong: false, rutNgay: 400000 }, (await x()).cuCau)).status, 200);
+  assert.equal((await dkc({ rutTuan: 20000 }, cu.cuDk)).status, 200); r = await dkc({ bat: false }, cu.cuDk); assert.equal(r.status, 409); assert.equal((await x()).dk.rutTuan, 20000);
+  const tk = (await x()).tk[0], luuTk = b => q.post('admin/nr/tk', { id: tk.id, ten: tk.ten, so: tk.so, cu: tk.dau, reason: 'thử nghiệm', ...b });
+  assert.equal((await luuTk({ bat: false })).status, 200); assert.equal((await luuTk({ bat: true })).status, 409); assert.equal(!!(await x()).tk.find(i => i.id === tk.id).bat, false);
+  const km = (await q.get('admin/nr/km')).j, luat = (them, dau) => q.post('admin/nr/kmcau', { ...km.cau, ...them, cu: dau, reason: 'thử nghiệm' });
+  assert.equal((await luat({ tranPt: 1 }, km.cuCau)).status, 200); assert.equal((await luat({ congDon: true }, km.cuCau)).status, 409); assert.equal((await q.get('admin/nr/km')).j.cau.tranPt, 1);
+});

@@ -30,11 +30,12 @@ const laTam = x => /\.tam(-journal)?$/.test(x) && TU_DONG.test(x.replace(/(\.\d+
 function donDoDang(dir, ra) { don(ra, laTam); don(dir, x => /^tam-tu-dong-[A-Za-z0-9]{6}$/.test(x)); }
 
 // Ban sao chac chan co tu SAU cho dut: nhat ky dut, nhung dong cuoi van do khoa dang dung ky. Con lanh, thieu tep khoa, hay dong cuoi do khoa khac ky (mat khoa roi tao lai) thi khong chac: false
-function dutChac(f, dir) {
+function dutChac(f, dir, hong) {
   if (!fs.existsSync(path.join(dir, TEP_KHOA))) return false; // noiNhatKy se tao khoa moi
   const db = new DatabaseSync(f, { readOnly: true });
   try {
-    const q = s => db.prepare(s), nk = noiNhatKy({ db, q, dir }); if (nk.kiemNhatKy().hong === null) return false;
+    const q = s => db.prepare(s), nk = noiNhatKy({ db, q, dir }), k = nk.kiemNhatKy(); if (k.hong === null) return false;
+    if (k.so > 0 && k.hong === hong) return true;
     const [d, truoc] = q('SELECT a.*, b.bam FROM audit a JOIN audit_bam b ON b.id = a.id ORDER BY a.id DESC LIMIT 2').all();
     return !!truoc && crypto.createHmac('sha256', nk.khoa).update(truoc.bam + JSON.stringify([d.id, d.at, d.admin, d.action, d.detail])).digest('hex') === d.bam; // cach bam cua noiNhatKy (phongthu.js)
   } finally { db.close(); }
@@ -47,7 +48,7 @@ function boCu(ra, ten, giu, laDev, hong, dir) {
   for (const cu of ds.slice(sau.length).slice(giu - 1)) {
     // Ban cu co nhieu nguoi hay nhieu dong nhat ky hon ban moi: du lieu dang chay da mat bot (tep bi mat, bi thay). Khong bo ban cu do
     // Nhat ky dut: chi bo ban cu chac chan cung da dut, ban cu khac co the la ban cuoi con lanh
-    try { const g = path.join(ra, cu); if (hong !== null && !dutChac(g, dir)) continue; const d = dem(g, laDev); if (d.nguoi > moi.nguoi || d.nk > moi.nk) { giuLai.push(cu); continue; } fs.rmSync(g); xoa.push(cu); } catch { giuLai.push(cu); }
+    try { const g = path.join(ra, cu); if (hong !== null && !dutChac(g, dir, hong)) continue; const d = dem(g, laDev); if (d.nguoi > moi.nguoi || d.nk > moi.nk) { giuLai.push(cu); continue; } fs.rmSync(g); xoa.push(cu); } catch { giuLai.push(cu); }
   }
   return { xoa, giuLai };
 }

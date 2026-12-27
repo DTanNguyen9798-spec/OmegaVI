@@ -165,9 +165,19 @@ test('LIVE: không có đường, tệp hay cấu hình phát; điểm danh gi�
   await p.goi('PUT', 'save', { w: { ...p.vi(), free: 99999, spun: hom() } }); assert.equal(p.vi().free, 1100);
 });
 
+test('lệnh hẹn chờ người thứ hai: có người hẹn thêm trong lúc chờ thì vẫn duyệt được', async t => {
+  const { a, dat, khach, app } = await may(t, taoD), xem = async () => (await a('GET', 'api/admin/phat')).j.hoatDong.find(x => x.khoa === 'hd:vongquay'), hen = h => Date.now() + h * 36e5, x = await xem();
+  const r = await dat('hd:vongquay', { muc: x.muc.map(v => v * 2) }, { cu: x.cu, tu: hen(24) }); assert.equal(r.status, 409); assert.ok(r.j.choDuyet);
+  assert.equal((await dat('hd:vongquay', { muc: x.muc, capMay: 5000000 }, { cu: (await xem()).cu, tu: hen(72) })).status, 200);
+  const b = khach(); await setAdmin(app, 'nguoi_hai', 'mat-khau-thu-1'); await b('POST', 'api/admin/login', { name: 'nguoi_hai', pass: 'mat-khau-thu-1' });
+  const d = await b('POST', 'api/admin/pt/duyet', { id: r.j.choDuyet, ok: true }); assert.equal(d.status, 200, d.chu);
+});
+
 test('hai quản trị cùng chỉnh mức phát: trang cũ không bật lại hoạt động vừa tắt', async t => {
   const { a, dat } = await may(t, taoD), xem = async () => JSON.parse((await a('GET', 'api/admin/phat')).chu).hoatDong.find(x => x.khoa === 'hd:vongquay'), cu = await xem();
   assert.equal((await dat('hd:vongquay', { bat: false, muc: cu.muc }, { cu: cu.cu })).status, 200);
   const r = await dat('hd:vongquay', { muc: cu.muc, capMay: 5000 }, { cu: cu.cu }); assert.equal(r.status, 409); assert.match(r.chu, /vừa được người khác đổi/); assert.equal((await xem()).bat, false);
   assert.equal((await dat('hd:vongquay', { bat: false, muc: cu.muc, capMay: 5000 }, { cu: (await xem()).cu })).status, 200);
+  // Hen doi chua toi gio cung tinh: trang mo truoc luc hen thi phai tai lai
+  const y = await xem(), hen = h => Date.now() + h * 36e5; assert.equal((await dat('hd:vongquay', { muc: cu.muc }, { cu: y.cu, tu: hen(1) })).status, 200); assert.equal((await dat('hd:vongquay', { muc: cu.muc, capMay: 6000 }, { cu: y.cu, tu: hen(2) })).status, 409);
 });

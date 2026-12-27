@@ -84,6 +84,7 @@ function gan({ store, Err, player, pub, admin, lim, coSoThe, vip = () => null })
     return q('SELECT * FROM ht_phieu WHERE id = ?').get(id);
   }
   // Tin khach moi nhat. Nhan vien gui kem tin dang thay (thay): khach vua viet them thi khong luu de, khong thi phieu ve "Cho khach" roi tu dong
+  const dauThay = id => `${tinKhach(id)}|${q("SELECT MAX(id) n FROM ht_log WHERE phieu = ? AND viec <> 'Ghi chú nội bộ' AND viec NOT LIKE 'Đánh giá %'").get(id).n}`; // trang nhan vien gui lai luc luu. Ghi chu noi bo va cham sao khong doi gi o phieu nen khong tinh
   const tinKhach = id => q("SELECT MAX(id) n FROM ht_tin WHERE phieu = ? AND vai = 'khach'").get(id).n;
   const cuaToi = c => { const p = phieu(c.body.id); if (p.pid !== c.player.id) loi(404, 'Không có yêu cầu này.'); return p; }; // khong lo phieu nguoi khac co ton tai
   const congKhai = p => ({ id: p.id, loai: LOAI[p.loai][0], tt: p.tt, ttTen: TT[p.tt], tieude: p.tieude, van: p.van, luc: p.luc, han1: p.tra1 ? null : p.han1, sao: p.sao, traLoiDuoc: moLaiDuoc(p),
@@ -148,7 +149,7 @@ function gan({ store, Err, player, pub, admin, lim, coSoThe, vip = () => null })
     }),
     'GET /api/admin/ht/phieu': admin(c => {
       const p = phieu(Number(c.query.get('id'))), khach = p.pid && q('SELECT id, name, locked, created FROM players WHERE id = ?').get(p.pid);
-      return { phieu: { ...p, tre: tre(p), thay: tinKhach(p.id) }, khach: khach || null, tin: q('SELECT at, vai, ai, nd FROM ht_tin WHERE phieu = ? ORDER BY id').all(p.id).map(hienTen), log: q('SELECT at, ai, viec FROM ht_log WHERE phieu = ? ORDER BY id').all(p.id).map(hienTen) };
+      return { phieu: { ...p, tre: tre(p), thay: dauThay(p.id) }, khach: khach || null, tin: q('SELECT at, vai, ai, nd FROM ht_tin WHERE phieu = ? ORDER BY id').all(p.id).map(hienTen), log: q('SELECT at, ai, viec FROM ht_log WHERE phieu = ? ORDER BY id').all(p.id).map(hienTen) };
     }),
     'POST /api/admin/ht/traloi': admin(c => {
       const p = phieu(c.body.id), nd = chu(c.body.noidung, 2, 2000, 'Nội dung'), { noibo, tt } = c.body, nay = Date.now();
@@ -212,7 +213,7 @@ function gan({ store, Err, player, pub, admin, lim, coSoThe, vip = () => null })
       return { so: n };
     }),
   };
-  function kiemThay(c, p) { if (c.body.thay !== undefined && c.body.thay !== tinKhach(p.id)) loi(409, 'Khách vừa viết thêm trong yêu cầu này. Bấm Mở để đọc rồi làm lại.'); } // chi nhan vien gap cau nay
+  function kiemThay(c, p) { const { thay } = c.body; if (thay === undefined || thay === dauThay(p.id)) return; loi(409, String(thay).split('|')[0] === String(tinKhach(p.id)) ? 'Yêu cầu này vừa có người khác xử lý. Bấm Mở để đọc rồi làm lại.' : 'Khách vừa viết thêm trong yêu cầu này. Bấm Mở để đọc rồi làm lại.'); } // chi nhan vien gap cau nay
   return { routes };
 }
 module.exports = { gan, LOAI, FAQ, nhanVien };

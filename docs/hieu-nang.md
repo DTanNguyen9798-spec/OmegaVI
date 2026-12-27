@@ -49,7 +49,7 @@ Trung vị 3-5 lần. "Xong" = từ lúc bấm tới byte cuối.
 So trước đợt ảnh nhẹ (`7ca52c7`): Long Cung 3,4 MB, 17,5 s (một lượt 1,7 MB, 13,9 s), nay nhanh gần gấp đôi; Mẻ Lưới Đầy 2,4 MB, 12,5 s, chỉ nhanh hơn khoảng 10%.
 
 ### Chưa đo
-Điện thoại thật, 4G thật, CPU yếu (không bóp CPU vì máy đo đã quá tải), khung hình và giật khi chơi, pin, HTTPS/HTTP2 qua proxy (đo bằng HTTP/1.1 tại chỗ, giả lập trễ theo từng yêu cầu, không tính bắt tay TCP/TLS), máy tính bảng, 37 trò còn lại, bản DEV.
+Điện thoại thật, 4G thật, khung hình và giật khi chơi, pin, HTTPS/HTTP2 qua proxy (đo bằng HTTP/1.1 tại chỗ, giả lập trễ theo từng yêu cầu, không tính bắt tay TCP/TLS), máy tính bảng, 37 trò còn lại, bản DEV.
 
 ## Tải máy chủ đo lại (25/12/2026)
 Cùng máy, load average 7-12 (nhẹ hơn các lần đo 24/12, nên số nhanh hơn không phải do sửa mã). Máy khách giả chạy chung máy.
@@ -204,3 +204,9 @@ Hai ảnh `ca_rong.webp`, `linhthu_phuong.webp` thuộc trang đầu của bản
 - `gioithieu.js`: mỗi lượt chốt đọc gọn một lần (cây, tài khoản, tổng sổ của ngày, thưởng doanh số của tháng) và nhớ doanh số từng người, thay cho vài trăm nghìn câu hỏi lẻ. Không ghi lại dòng `gt_ds` không đổi. Thêm chỉ mục phần `gt_so_ds` (chỉ dòng thưởng doanh số). Bảng "người nhận nhiều nhất" cộng theo ngày trước rồi mới nối tên.
 - `datk.js`: đọc ván bằng `all()` thay `iterate()`. Phần còn lại chủ yếu là nạp trò, tính tỉ lệ trả và đọc ván Casino Live; muốn giảm nữa phải thêm chỉ mục trên bảng đặt cược, chưa làm.
 - Kết quả giống từng byte: `test/gioithieu-nhanh.test.js` (mã băm lấy từ mã cũ, 3 bộ cấu hình). Đã so thêm cũ/mới một lần trên 5000 người (4 kịch bản: khóa, nghi, trần chạm, đổi cấu hình), gồm cả kết quả soi máy.
+
+## Tốc độ mở sảnh, có giả CPU yếu (28/12/2026)
+Gói LIVE, Chromium 390x844, vẽ bằng phần mềm (không GPU); bộ test chạy cùng lúc nên thời gian chỉ để tham khảo. "Chậm": 1,6 Mbps, trễ 150 ms, CPU chậm 4 lần.
+- Lần đầu: 2,3 MB; bấm có phản hồi sau 1,4-1,7 s, giả chậm 5,6-7,4 s. Lần hai: có lượt chỉ 9 KB, nhưng giả chậm vẫn 5,5-7,7 s. Với máy yếu, chỗ nghẽn là CPU chứ không phải mạng.
+- Đã sửa: chữ "हिन्दी" ở ô chọn tiếng kéo 113 KB phông Hindi cho mọi người mới; tính cỡ tên trò làm trình duyệt tính lại bố cục từng ô (số lần tính kiểu chữ khoảng 334 còn 71, cỡ chữ 45 ô không đổi). Chưa đo được giờ bấm nhanh hơn, chênh lệch nằm trong nhiễu.
+- Chưa làm: tách bảng tiếng Anh khỏi `g/gopma.js` (bớt khoảng 29 KB cho người dùng tiếng Việt), tải muộn `g/luoi.js` (55 KB).
