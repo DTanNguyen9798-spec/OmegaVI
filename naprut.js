@@ -349,7 +349,7 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, lim
       const p = getPlayer(c.body.id), { nv } = c.body, i = bacCua(tongNap(p.id));
       if (nv !== '' && i < TU.nv) loi(400, `Nhân viên phụ trách chỉ có từ hạng ${HANG[TU.nv].ten}.`);
       if (nv !== '' && !(typeof nv === 'string' && nhanVien(q).includes(nv))) loi(400, 'Không có nhân viên này, hoặc vai trò của họ không mở được trang hỗ trợ.');
-      const cu = q('SELECT nv FROM nr_vip WHERE pid = ?').get(p.id)?.nv;
+      const cu = q('SELECT nv FROM nr_vip WHERE pid = ?').get(p.id)?.nv; if (c.body.cu !== undefined && c.body.cu !== (cu ?? '')) loi(409, 'Người phụ trách vừa được người khác đổi. Tải lại trang rồi làm lại.');
       if (nv) q('INSERT INTO nr_vip VALUES(?, ?) ON CONFLICT(pid) DO UPDATE SET nv = excluded.nv').run(p.id, nv); else q('DELETE FROM nr_vip WHERE pid = ?').run(p.id);
       audit(c.admin.name, 'Đổi nhân viên phụ trách VIP', `${p.name} (#${p.id}): ${cu ?? 'chưa có'} → ${nv || 'chưa có'}`);
       return {};

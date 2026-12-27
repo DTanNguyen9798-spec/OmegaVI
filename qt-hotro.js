@@ -1,5 +1,5 @@
 // Quan tri ho tro. Moi quyen o may chu (hotro.js)
-let loc = { tt: 'mo' }, mo = 0, tab = 'hop', quyen; // quyen: cac duong vai nay goi duoc, Chu thi khong co (goi duoc het)
+let gocMau, loc = { tt: 'mo' }, mo = 0, tab = 'hop', quyen; // quyen: cac duong vai nay goi duoc, Chu thi khong co (goi duoc het)
 const lamDuoc = d => !quyen || quyen.includes(d); // chi de an nut, quyen that kiem o may chu (phongthu.js)
 const api2 = (p, b) => api('admin/ht' + p, b);
 // Khoa nut trong luc gui: bam hai lan khong gui khach hai tin giong nhau. Loi thi giu nguyen chu dang go
@@ -47,9 +47,10 @@ async function hop(xong) {
     tl.onsubmit = e => { e.preventDefault(); const noibo = e.submitter?.value === 'noibo'; lam(() => api2('/traloi', { id: mo, noidung: tl.elements.noidung.value, noibo, ...(noibo ? {} : { thay, tt: tl.elements.sau.value }) }), noibo ? 'Đã ghi chú.' : 'Đã gửi.', tl); };
   }
   const mm = $('mauMoi'); if (!mm) return;
-  mm.elements.id.onchange = e => { const m = mau.find(x => String(x.id) === e.target.value); mm.elements.ten.value = m?.ten ?? ''; mm.elements.noidung.value = m?.nd ?? ''; };
-  mm.onsubmit = e => { e.preventDefault(); const f = mm.elements; lam(() => api2('/mau', { ...(f.id.value ? { id: +f.id.value } : {}), ten: f.ten.value, noidung: f.noidung.value }), 'Đã lưu mẫu.', mm); };
-  $('xoaMau').onclick = () => { if (mm.elements.id.value && confirm('Xóa mẫu này?')) lam(() => api2('/mau', { id: +mm.elements.id.value, xoa: true }), 'Đã xóa mẫu.', mm); };
+  mm.elements.id.onchange = e => { const m = mau.find(x => String(x.id) === e.target.value); gocMau = m; mm.elements.ten.value = m?.ten ?? ''; mm.elements.noidung.value = m?.nd ?? ''; };
+  const cuMau = () => { const m = mm.elements.id.value && gocMau; return m ? { id: m.id, cu: `${m.ten}\n${m.nd}` } : {}; }; // cu: noi dung luc chon mau, khong lay ban vua tai lai: chu dang go duoc giu qua lan tai
+  mm.onsubmit = e => { e.preventDefault(); const f = mm.elements; lam(() => api2('/mau', { ...cuMau(), ten: f.ten.value, noidung: f.noidung.value }), 'Đã lưu mẫu.', mm); };
+  $('xoaMau').onclick = () => { if (mm.elements.id.value && confirm('Xóa mẫu này?')) lam(() => api2('/mau', { ...cuMau(), xoa: true }), 'Đã xóa mẫu.', mm); };
 }
 let khoang = {};
 async function baoCao() {

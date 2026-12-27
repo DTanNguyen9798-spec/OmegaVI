@@ -233,7 +233,7 @@ Năm bước của luật:
 - **Casino Live (có cả LIVE, đụng chip):** mạng rớt đúng lúc đang đặt rồi nối lại ở ván sau thì cược chạm thêm của ván cũ từng tự đặt sang ván mới; bấm Xóa rồi đóng bàn ngay, hay rớt mạng, thì lệnh Xóa từng bị mất và cược vẫn chạy. Đã sửa.
 - **Đăng nhập (có cả LIVE):** người lạ gõ sai liên tục không còn khóa được tài khoản người chơi ở mạng họ vẫn dùng.
 - **Sao lưu (có cả LIVE):** nhật ký bị sửa đúng dòng cuối thì các bản sao sau đó không còn dồn lại mãi.
-- **Trang quản trị cũ ghi đè cái mới (DEV, đụng chip):** thêm chỗ kiểm cho mức nạp rút, điều kiện cược, luật khuyến mãi nạp, tài khoản nhận giả, mức phát đã hẹn, phiếu hỗ trợ (cả nút "Tôi nhận").
+- **Trang quản trị cũ ghi đè cái mới (DEV, đụng chip):** thêm chỗ kiểm cho mức nạp rút, điều kiện cược, luật khuyến mãi nạp, tài khoản nhận giả, mức phát đã hẹn, phiếu và mẫu trả lời hỗ trợ (cả nút "Tôi nhận"), nhân viên phụ trách VIP.
 - Rút và chuyển giả lập (DEV): máy chủ báo lỗi 5xx rồi bấm lại thì không thành hai lệnh.
 - **Mở sảnh (có cả LIVE):** bớt 113 KB phông Hindi tải thừa cho mọi người mới; tính cỡ tên trò một lượt thay vì từng ô (`hieu-nang.md`).
 - Đóng bàn Casino Live bằng bàn phím thì focus về đúng ô bàn. Sửa vài câu tài liệu lệch mã.
@@ -245,7 +245,7 @@ Năm bước của luật:
 4. Review bởi agent khác người viết: ba commit cuối của ca trước, năm tệp máy chủ LIVE kèm diễn tập gói LIVE (tắt ngang, sao lưu, khôi phục, chip khớp), rồi chính bản vá của ca này. Review bản vá tìm ra lỗi mới (có lỗi làm máy chủ không mở được khi dữ liệu lệch), đã sửa hết trước khi đẩy.
 5. Thêm test cho từng lỗi, trừ Xóa khi nối lại cùng ván, khóa chống gửi trùng khi lỗi 5xx và phông (thử bằng trình duyệt hoặc đọc mã).
 
-Để ý, chưa làm: tách bảng tiếng Anh và tải muộn `g/luoi.js` để máy yếu mở sảnh nhanh hơn; mẫu trả lời hỗ trợ và nhân viên phụ trách VIP chưa có kiểm trang cũ; người ở mạng mới hoặc 4G đổi địa chỉ vẫn có thể bị khóa đăng nhập 15 phút.
+Để ý, chưa làm: tách bảng tiếng Anh (chỉ bớt khoảng 1% dung lượng, không đáng đổi thứ tự nạp) và tải muộn `g/luoi.js` (việc lớn, chưa chắc nhanh hơn); người ở mạng mới hoặc 4G đổi địa chỉ vẫn có thể bị khóa đăng nhập 15 phút.
 
 ## Sẵn sàng (làm từ trên xuống)
 **Ca `ca-2612-0115` (rạng sáng 26/12), đã push:**

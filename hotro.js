@@ -180,6 +180,7 @@ function gan({ store, Err, player, pub, admin, lim, coSoThe, vip = () => null })
     'GET /api/admin/ht/mau': admin(() => ({ ds: q('SELECT * FROM ht_mau ORDER BY id').all() })),
     'POST /api/admin/ht/mau': admin(c => {
       const { id, xoa } = c.body, cu = id === undefined ? null : q('SELECT * FROM ht_mau WHERE id = ?').get(Number.isSafeInteger(id) ? id : -1) || loi(404, 'Không có mẫu này.');
+      if (cu && c.body.cu !== undefined && c.body.cu !== `${cu.ten}\n${cu.nd}`) loi(409, 'Mẫu này vừa được người khác sửa. Tải lại trang rồi làm lại.');
       if (xoa) { if (!cu) loi(400, 'Dữ liệu không hợp lệ'); q('DELETE FROM ht_mau WHERE id = ?').run(cu.id); audit(c.admin.name, 'Xóa mẫu trả lời', cu.ten); return {}; }
       const ten = chu(c.body.ten, 3, 60, 'Tên mẫu'), nd = chu(c.body.noidung, 5, 2000, 'Nội dung');
       if (cu) q('UPDATE ht_mau SET ten = ?, nd = ? WHERE id = ?').run(ten, nd, cu.id);

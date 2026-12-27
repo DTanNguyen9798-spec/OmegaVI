@@ -318,6 +318,9 @@ test('trang cũ không đè cái mới: mua gói vừa đổi giá, quản trị
   for (let i = 0; i < 2; i++) assert.equal((await a.post('ht/them', { id, noidung: 'Mã đơn là 12.' })).status, 200); assert.equal(m.app.q("SELECT COUNT(*) n FROM ht_tin WHERE vai = 'khach'").get().n, 2);
   assert.equal((await q.post('admin/ht/sua', { id, thay, tt: 'cho', muc: 'cao' })).status, 409); assert.equal((await q.post('admin/ht/traloi', { id, thay, noidung: 'Đã rõ, cảm ơn bạn.', noibo: false, tt: 'xong' })).status, 409);
   assert.equal((await q.get('admin/ht/phieu?id=' + id)).j.phieu.tt, 'dang'); assert.equal((await q.post('admin/ht/sua', { id, thay: (await q.get('admin/ht/phieu?id=' + id)).j.phieu.thay, tt: 'xong' })).status, 200);
+  const mau = (await q.get('admin/ht/mau')).j.ds[0], cuMau = `${mau.ten}\n${mau.nd}`, luuMau = b => q.post('admin/ht/mau', { id: mau.id, cu: cuMau, ten: mau.ten, noidung: 'Nội dung vừa sửa.', ...b });
+  assert.equal((await luuMau()).status, 200); assert.equal((await luuMau({ noidung: 'Từ trang cũ.' })).status, 409); assert.equal((await luuMau({ xoa: true })).status, 409);
+  assert.equal((await q.get('admin/ht/mau')).j.ds.find(x => x.id === mau.id).nd, 'Nội dung vừa sửa.');
   // Hai nhan vien: nguoi kia vua luu thi trang mo tu truoc bi bao, phieu khong ve lai trang thai cu
   const x = (await q.get('admin/ht/phieu?id=' + id)).j.phieu.thay; assert.equal((await q.post('admin/ht/sua', { id, thay: x, muc: 'khan' })).status, 200); const y = (await q.get('admin/ht/phieu?id=' + id)).j.phieu.thay;
   await q.post('admin/ht/traloi', { id, noidung: 'Đã xem.', noibo: true }); assert.equal((await q.get('admin/ht/phieu?id=' + id)).j.phieu.thay, y, 'ghi chú nội bộ không làm người khác phải đọc lại');
