@@ -45,10 +45,21 @@ let datLuc = -1e9;
 const vuaDat = () => { datLuc = performance.now(); };
 const nutDat = e => { const b = e.isTrusted && e.target?.closest?.('#body button, #body .txben'); return b && NUT_DAT.includes(b.id); };
 const chanBam = e => { e.preventDefault(); e.stopImmediatePropagation(); };
-// Cham doi de bo qua hoat canh: cham dau mo khoa, cham sau roi dung nut dat nam o cho do thi khong tinh la dat van moi
-let chamKhoa = false;
-document.addEventListener('pointerdown', () => { chamKhoa = !!$('body')?.inert; }, true);
-document.addEventListener('pointerup', () => { if (chamKhoa) { chamKhoa = false; vuaDat(); } }, true);
+// Cham doi de bo qua hoat canh: cham dau mo khoa #body, cham sau roi vao nut nam san o cho do (Chia thanh Doi, Rut; dat van moi) thi khong tinh.
+// Chi tinh khi chinh cu cham do mo khoa: hoat canh tu het thi cu bam ke tiep duoc nhan ngay
+const banKhoa = () => !!$('body')?.inert;
+let dangKhoa = false, moLuc = -1e9, moTay = false, nhanLuc = null; // nhanLuc: luc nhan xuong cua cu cham nay; dangKhoa: ban con khoa luc su kien nay bat dau; moLuc: luc cham mo khoa gan nhat; moTay: mo khoa tu luc nhan xuong, chua nha tay
+for (const loai of ['pointerdown', 'click']) { // co hoat canh bo qua luc nhan xuong (ben duoi), co cai luc click (mini.js)
+  document.addEventListener(loai, e => { dangKhoa = e.isTrusted && banKhoa(); }, true);
+  document.addEventListener(loai, e => { if (dangKhoa && !banKhoa()) { moLuc = e.timeStamp; moTay = loai === 'pointerdown'; } dangKhoa = false; });
+}
+document.addEventListener('pointerup', e => { if (moTay) { moTay = false; moLuc = e.timeStamp; } }, true);
+document.addEventListener('pointerdown', e => { nhanLuc = e.timeStamp; moTay = false; }, true);
+document.addEventListener('pointercancel', () => { nhanLuc = null; moTay = false; }, true); // vuot de cuon: khong co pointerup
+document.addEventListener('click', e => { // tinh tu luc nhan xuong: giu tay lau hay may cham khong lam cham doi lot qua. detail 0: bam bang phim
+  const luc = e.detail === 0 ? e.timeStamp : nhanLuc ?? e.timeStamp; nhanLuc = null;
+  if (e.isTrusted && luc - moLuc < CHO_DUP && e.target?.closest?.('#body')) chanBam(e);
+}, true);
 let bamLuc = -1e9; // cu bam gan nhat duoc nhan
 document.addEventListener('devVan', () => { datLuc = Math.max(datLuc, bamLuc); }); // may chu vua nhan lenh (g/choi.js): tinh tu luc bam, khong phai luc may chu tra loi, khong thi mang cham la nuot cu bam binh thuong
 document.addEventListener('click', e => { if (!nutDat(e)) return; if (e.timeStamp - datLuc < CHO_DUP) return chanBam(e); bamLuc = e.timeStamp; }, true); // timeStamp: luc ngon tay bam, khong phai luc ham duoc chay

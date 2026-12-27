@@ -1360,6 +1360,7 @@ Thưởng quản lý|Prime de gestion
 Thưởng doanh số|Prime de volume
 Chưa có khoản nào.|Rien pour l'instant.
 Đã nhận # chip vào ví.|# jetons ajoutés à votre portefeuille.
+Còn # chip chờ nhận: hôm nay đã đủ mức, mai nhận tiếp.|Il reste # jetons en attente : la limite du jour est atteinte, récupérez la suite demain.
 Hãy đăng nhập ở sảnh (mục Tính năng) rồi mở lại trang này.|Connectez-vous depuis le hall (rubrique Fonctions), puis rouvrez cette page.
 Trò mô phỏng bằng chip|Jeu de simulation joué en jetons
 không phải đầu tư thật|ce n'est pas un vrai investissement

@@ -1360,6 +1360,7 @@ Thưởng quản lý|Leitungsbonus
 Thưởng doanh số|Umsatzbonus
 Chưa có khoản nào.|Noch nichts.
 Đã nhận # chip vào ví.|# Chips deiner Geldbörse gutgeschrieben.
+Còn # chip chờ nhận: hôm nay đã đủ mức, mai nhận tiếp.|Noch # Chips ausstehend: Das Tageslimit ist erreicht, den Rest morgen abholen.
 Hãy đăng nhập ở sảnh (mục Tính năng) rồi mở lại trang này.|Melde dich in der Lobby an (Bereich Funktionen) und öffne diese Seite erneut.
 Trò mô phỏng bằng chip|Ein Simulationsspiel mit Chips
 không phải đầu tư thật|keine echte Geldanlage

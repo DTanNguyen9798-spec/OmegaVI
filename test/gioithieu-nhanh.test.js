@@ -33,6 +33,7 @@ function chay(kichBan) {
   }
   // Da co so tu truoc (ca thuong doanh so thang): chot chi duoc bu phan thieu
   for (let i = 0; i < 400; i++) x('INSERT INTO gt_so(at, ngay, pid, loai, tu, tang, khoa, goc, so) VALUES(0, ?, ?, ?, ?, ?, ?, 1, ?)', ngay(rnd(8)), 1 + rnd(90), ['cuoc', 'nhan', 'quanly', 'doanhso'][rnd(4)], 1 + rnd(N), 1 + rnd(3), ngay(rnd(40)).slice(0, 7), 1 + rnd(30));
+  x('UPDATE gt_chot SET ngay = ?', ngay(7)); // may tat tu 7 ngay truoc
   const gt = moi(); gt.dong(); // luc mo may: chot bu 7 ngay
   const bang = (b, xep) => q(`SELECT * FROM ${b} ORDER BY ${xep}`).all(), moiGhi = q('SELECT COUNT(*) n FROM gt_so WHERE at = ?').get(NAY).n;
   return { moiGhi, so: bam(bang('gt_so', 'id')), tv: bam(bang('gt_tv', 'pid')), ds: bam(bang('gt_ds', 'ngay, pid')), quanTri: bam(gt.routes['GET /api/admin/gt']({})), toi: bam(gt.routes['GET /api/gt/toi']({ player: { id: 1 } })) };

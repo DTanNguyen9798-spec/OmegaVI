@@ -1360,6 +1360,7 @@ Thưởng quản lý|Bonus pengelolaan
 Thưởng doanh số|Bonus omzet
 Chưa có khoản nào.|Belum ada apa-apa.
 Đã nhận # chip vào ví.|# chip masuk ke dompet Anda.
+Còn # chip chờ nhận: hôm nay đã đủ mức, mai nhận tiếp.|# chip masih menunggu: batas hari ini sudah tercapai, ambil sisanya besok.
 Hãy đăng nhập ở sảnh (mục Tính năng) rồi mở lại trang này.|Masuk dari lobi (bagian Fitur), lalu buka lagi halaman ini.
 Trò mô phỏng bằng chip|Permainan simulasi dengan chip
 không phải đầu tư thật|bukan investasi sungguhan

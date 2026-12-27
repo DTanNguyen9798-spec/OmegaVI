@@ -99,6 +99,11 @@ function gan({ store, Err, admin, qt, cfg, reason }) {
     if (['quachao', 'maqua', 'nhiemvu', 'sukien', 'khuyenmai'].includes(id)) return sk(so.sk.filter(x => hoatDong(promos.find(p => p.id === x.promo) ?? { id: x.promo }) === id));
     return so.nguoi.filter(x => x.nguon === id && x.vao).map(x => ({ day: x.day, pid: x.pid, n: quyChip(x.dv, x.vao) }));
   }
+  // So chip quy doi con phat duoc hom nay, xet tran moi nguoi va tran may chu; khong tran la Infinity
+  function conTran(pid, khoa, m = muc(khoa)) {
+    const hom = ngayCua(Date.now()), con = (tran, them) => tran === null ? Infinity : Math.max(0, tran - lanPhat(docPhat(q, { tu: hom, den: hom, tran: true, ...them }), khoa, cfg().promos).reduce((s, x) => s + x.n, 0));
+    return Math.min(con(m.capNguoi, { pid }), con(m.capMay));
+  }
   function kiem(pid, khoa, them, m = muc(khoa)) {
     if (!m.bat) bad('Phần thưởng này đang tạm dừng.');
     if (!them || (m.capNguoi === null && m.capMay === null)) return;
@@ -107,7 +112,7 @@ function gan({ store, Err, admin, qt, cfg, reason }) {
     if (m.capMay !== null && tong(lanPhat(docPhat(q, { tu: hom, den: hom, tran: true }), khoa, promos)) + them > m.capMay) bad('Hôm nay phần thưởng này đã phát hết mức, mai quay lại nhé.');
   }
   // so: chip quy doi sap phat. Duong phat cua phan khac (gioi thieu, ma khuyen mai, vong quay o may chu) chi can goi ham nay
-  const duyet = (pid, id, so) => kiem(pid, 'hd:' + id, so);
+  const duyet = (pid, id, so) => kiem(pid, 'hd:' + id, so), con = (pid, id) => conTran(pid, 'hd:' + id);
   function diemDanh(pid, chuoi) {
     const m = muc('hd:diemdanh'), so = m.muc[(chuoi - 1) % 7];
     kiem(pid, 'hd:diemdanh', quyChip('diem', so), m); return so;
@@ -150,7 +155,7 @@ function gan({ store, Err, admin, qt, cfg, reason }) {
     const quay = quayToiDa();
     return [[0, (qt.phat.luotKm?.() ?? 0) * quay], ...cfg().promos.filter(p => p.suat).map(p => phanThem(p, null, q('SELECT COUNT(*) n FROM claims WHERE promo = ?').get(p.id).n, quay, apCao)[0])]; // luotKm: luot quay con trong cac bo ma khuyen mai (khuyenmai.js)
   }
-  Object.assign(qt.phat, { duyet, diemDanh, vongQuay, sk, cong, giaiToiDa, quayToiDa, apCao });
+  Object.assign(qt.phat, { duyet, con, diemDanh, vongQuay, sk, cong, giaiToiDa, quayToiDa, apCao });
 
   // ----- Quan tri -----
   function docKhoa(khoa) {

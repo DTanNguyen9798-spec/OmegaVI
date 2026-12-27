@@ -360,7 +360,8 @@ function taoChoi({ store, skTien, Err, player, mine, putW, countPlays, publicCfg
     const cua = tro === 'baccarat', la = cua ? Object.values(cuoc.cua) : [cuoc.muc], dung = cua ? dungCua : dungMuc; // Dem La: cuoc.muc la gia mot la
     if (!la.every(n => dung(ds, n))) ngoaiSanh(pid, tro, la, dung, 'Mức đặt này không còn trong sảnh. Đóng trò rồi mở lại.');
   }
-  const donVan = () => q('DELETE FROM choi_van WHERE luc < ?').run(Date.now() - GIU); donVan();
+  // Dong ma may dang nghi do (ghiCho) con phai cap nhat luc lam not (ghiThem): xoa thi van ket mai, chip khong ve
+  const donVan = () => q(`DELETE FROM choi_van WHERE luc < ? AND NOT EXISTS (SELECT 1 FROM choi_do d WHERE d.pid = choi_van.pid AND d.tro = choi_van.tro AND json_extract(d.g, '$.nghi.ma') = choi_van.ma)`).run(Date.now() - GIU); donVan();
   const henDon = globalThis.setInterval?.(() => { if (db.isOpen === false) return clearInterval(henDon); try { donVan(); } catch (e) { console.error('choi_van', e); } }, 36e5); henDon?.unref?.(); // goi tinh chay tep nay trong trinh duyet: khong co unref. May it van chay lau van dung han 30 ngay da ghi o Chinh sach rieng tu
   const ra = (v, lap) => ({ tro: v.tro, kq: JSON.parse(v.kq), dat: v.dat, tra: v.tra - v.hu, ...(v.hu && { hu: v.hu }), chip: v.chip, ver: v.ver, kb: v.kb, ...(v.cb && { cb: JSON.parse(v.cb) }), lap }); // tra: tien cua tro, hu: tach rieng
 

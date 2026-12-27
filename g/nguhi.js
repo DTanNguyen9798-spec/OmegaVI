@@ -1360,6 +1360,7 @@ Thưởng quản lý|प्रबंधन बोनस
 Thưởng doanh số|कारोबार बोनस
 Chưa có khoản nào.|अभी कुछ नहीं।
 Đã nhận # chip vào ví.|# चिप आपके बटुए में जोड़ी गईं।
+Còn # chip chờ nhận: hôm nay đã đủ mức, mai nhận tiếp.|# चिप अभी बाकी हैं: आज की सीमा पूरी हो गई है, बाकी कल लें।
 Hãy đăng nhập ở sảnh (mục Tính năng) rồi mở lại trang này.|लॉबी (सुविधाएँ) से लॉग इन करें, फिर यह पेज दोबारा खोलें।
 Trò mô phỏng bằng chip|चिप से खेला जाने वाला सिमुलेशन खेल
 không phải đầu tư thật|यह असली निवेश नहीं है

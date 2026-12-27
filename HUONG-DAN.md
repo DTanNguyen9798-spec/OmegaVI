@@ -47,7 +47,7 @@ Vài trò mới ở sảnh:
 
 **Casino Live** (đầu sảnh): năm bàn chung Rồng Hổ, Baccarat, Roulette, Sicbo, Xóc Đĩa. Phải đăng nhập; máy chủ giữ kết quả và chip.
 
-Cuối sảnh có **Điều khoản sử dụng** và **Chính sách riêng tư**.
+Mục **Tính năng** ở sảnh có **Điều khoản sử dụng** và **Chính sách riêng tư**.
 
 ## 4. Trang quản trị làm được gì
 - **Tổng quan:** số liệu chung.
@@ -84,15 +84,15 @@ SAO_LUU_GIO=24
 # số bản tự động được giữ
 SAO_LUU_GIU=14
 ```
-Bản sao tên `tu-dong-...db` nằm trong `data\sao-luu`, mỗi bản được mở thử xong mới tính là đạt. Khi quá số bản, máy xóa bản `tu-dong-` cũ nhất; bản chép tay không bị đụng. Bản mới hỏng, ổ đĩa sắp đầy, hoặc bản cũ có nhiều dữ liệu hơn bản mới thì không xóa và báo ở mục **Bảo vệ**. Máy tắt thì không sao lưu; bật lại, quá hạn là chép ngay.
+Bản sao tên `tu-dong-...db` nằm trong `data\sao-luu`, mỗi bản được mở thử xong mới tính là đạt. Khi quá số bản, máy xóa bản `tu-dong-` cũ nhất; bản chép tay không bị đụng. Bản mới hỏng, ổ đĩa sắp đầy, hoặc bản cũ có nhiều dữ liệu hơn bản mới thì không xóa và báo ở mục **Bảo vệ**. Nhật ký bị đứt thì các bản cũ còn liền mạch, hoặc không chắc đã đứt, được giữ lại hết; máy chỉ bỏ bản quá số mà chắc chắn cũng đã đứt. Máy tắt thì không sao lưu; bật lại, quá hạn là chép ngay.
 
 Chép tay một bản, lúc nào cũng được:
 ```
 node server.js --sao-luu
 ```
-Bản sao nằm trong `data\sao-luu`. Chép nó sang ổ khác hoặc USB, hoặc thêm `SAO_LUU_THU_HAI=<đường dẫn đầy đủ tới thư mục ở ổ khác>` vào `may-chu.env` để máy tự chép thêm (tắt sẵn; bản tự động vẫn cần `SAO_LUU_GIO`). Thư mục `data` không lên GitHub, nên mất máy là mất dữ liệu nếu chưa chép.
+Bản chép tay cũng được mở thử xong mới tính là đạt, nên ổ đĩa cần trống hai lần cỡ tệp `data\omegavi.db`, thêm 200 MB. Bản sao nằm trong `data\sao-luu`. Chép nó sang ổ khác hoặc USB, hoặc thêm `SAO_LUU_THU_HAI=<đường dẫn đầy đủ tới thư mục ở ổ khác>` vào `may-chu.env` để máy tự chép thêm (tắt sẵn; bản tự động vẫn cần `SAO_LUU_GIO`). Thư mục `data` không lên GitHub, nên mất máy là mất dữ liệu nếu chưa chép.
 
-Thử xem bản sao có dùng được không: `node server.js --thu-khoi-phuc <tệp>`. Cất riêng tệp `data\khoa-bi-mat`: thiếu nó thì phải cài lại xác thực hai lớp.
+Thử xem bản sao có dùng được không: `node server.js --thu-khoi-phuc <tệp>`. Cất riêng tệp `data\khoa-bi-mat`: thiếu nó thì phải cài lại xác thực hai lớp, và nhật ký bị coi là đứt.
 
 ### Thử trên bản chép rồi mới bật
 Đã thử với dữ liệu giả (5.000 tài khoản, 411 MB) và đạt; chưa thử với dữ liệu thật. Mở một cửa sổ PowerShell **mới**, chạy lần lượt:
@@ -285,7 +285,7 @@ Bản Dev không đưa lên mạng được: nó tự từ chối `HOST` ngoài 
 Ở `node dev.js`, chip và điểm chỉ máy chủ đổi được; trình duyệt chỉ lưu cài đặt. Khách chơi ví riêng trên máy, đăng ký thì bắt đầu từ 0 và có quà chào. Mỗi lần ví đổi là một dòng trong sổ cái. So sổ với ví của mọi tài khoản: `node dev.js doichieu`.
 
 ### Máy chủ giữ chip ở bản thật (đang thử, chưa nên bật)
-`MAY_CHU_GIU_CHIP=1` trong `may-chu.env` cho bản thật chạy như trên. Mặc định tắt. Chưa diễn tập trên bản chép dữ liệu thật và chưa đo tải, nên **chưa bật lúc này**. Đổi giá trị thì lần mở máy kế tiếp tự sao lưu rồi chuyển dữ liệu. Chi tiết: `docs/live-may-chu-giu-chip.md`.
+`MAY_CHU_GIU_CHIP=1` trong `may-chu.env` cho bản thật chạy như trên. Mặc định tắt. Đã đo tải trên dữ liệu giả, nhưng chưa diễn tập trên bản chép dữ liệu thật, nên **chưa bật lúc này**. Đổi giá trị thì lần mở máy kế tiếp tự sao lưu rồi chuyển dữ liệu. Chi tiết: `docs/live-may-chu-giu-chip.md`.
 
 ## 7. Hình 3D
 Mỗi trò có một thư mục ở `assets/generated/<tên trò>/lop`. Mỗi tệp `.webp` là một lớp chuyển động. Cách dựng lại hình: xem `assets/generated/nguon/README.md`.

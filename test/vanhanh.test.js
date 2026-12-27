@@ -77,6 +77,13 @@ test('cửa hàng: không giao đơn chờ cho tài khoản đã tự xóa, kể
   assert.equal((await xl(false)).status, 200); assert.equal(p.chip(), 0); assert.equal((await q.get('admin/ch')).j.don.find(d => d.id === don).tt, 'huy');
 });
 
+test('cửa hàng: không giao đơn chờ khi tài khoản đang bị khóa; gỡ khóa thì giao được, còn khóa vẫn hủy được', async t => {
+  const m = await mo(t), p = await m.nguoi('bi_khoa'), q = await m.quan(); await p.post('ch/tuoi', { du18: true });
+  const don = async lan2 => (await p.mua('nho', { kichban: 'cho', lan2 })).j.don, d1 = await don(), d2 = await don(true), xl = (don, duyet) => q.post('admin/ch/cho', { don, duyet, reason: 'giả lập đã trả' }), khoaTk = locked => q.post('admin/player/lock', { id: p.id, locked, reason: 'thử khóa' });
+  await khoaTk(true); const r = await xl(d1, true); assert.equal(r.status, 400, r.chu); assert.match(r.j.error, /đang bị khóa/); assert.deepEqual([p.chip(), nguon(m)], [0, 0]);
+  assert.equal((await xl(d2, false)).status, 200); await khoaTk(false); assert.equal((await xl(d1, true)).status, 200); assert.deepEqual([p.chip(), nguon(m)], [10000, 10000]);
+});
+
 test('cửa hàng: hạn mức ngày, hạ ngay, nâng phải chờ 24 giờ, tự khóa không mở sớm', async t => {
   const m = await mo(t), p = await m.nguoi('han_muc');
   await p.post('ch/tuoi', { du18: true });

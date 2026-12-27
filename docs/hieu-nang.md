@@ -154,7 +154,9 @@ Báo cáo không nhanh hơn: mở luồng tốn thêm một chút, và luồng p
 
 Không lỗi, tổng chip khớp từng chip. Bộ nhớ đỉnh 86 MB, CPU khoảng 6% một nhân, mỗi người nhận 0,28 KB/giây. Vòng lặp máy chủ bị giữ lâu nhất 230 ms, một lần.
 
-## Còn chậm, chưa sửa (2000 người, DEV)
+## Còn chậm lúc đo (2000 người, DEV)
+Cập nhật: 25/12 đã giảm, xem mục "Ba đường DEV chậm" bên dưới. `/api/dl` nay hỏi một lần cho cả nhánh nhưng vẫn chạy ở luồng chính.
+
 Các đường quản trị này cộng gộp cả lịch sử, chỉ chạy khi quản trị mở trang, nhưng vẫn chặn mọi người trong lúc chạy:
 - `/api/admin/socai` (đối chiếu 400 nghìn dòng sổ cái): 2 s, đã chạy ở luồng phụ (`socai.js`) nên không chặn người chơi.
 - `/api/admin/qt/bc`: 0,7 s.
@@ -180,7 +182,7 @@ Hai ảnh `ca_rong.webp`, `linhthu_phuong.webp` thuộc trang đầu của bản
 - `quantri.js`: số người chơi, top thắng, top thua dùng chung một lần cộng (cả LIVE). Ở DEV phần đọc nặng chạy ở luồng báo cáo (`baocao-dev-luong.js`), chung hàng với `phat/bc` và `qt/bc/kytinh` nên có thể phải đợi báo cáo đang chạy.
 - Kết quả: `/api/dl` (15 lần hỏi), `qt/bc` (5) và `/api/minhbach` của bản cũ và mới giống nhau từng byte (trừ giờ tính `luc`), trên dữ liệu 5000 người đã thêm ván nhiều bước, tài khoản máy, tiền trả khác nhau. Có test `test/hieunang.test.js`.
 - `tai/lon.js`: in thêm thời gian lần gọi đầu; 6 đường trước đây 404 vì thiếu tham số nay gọi đúng. Dữ liệu giả của nó để `choi_van.van` trống, nên số `minhbach` ở bảng trên chủ yếu là phần Casino Live (điền `van` vào thì 10,9 s còn 1,5 s).
-- Thấy khi đo, chưa sửa: `/api/gt/toi` lần đầu 2,1 s, `/api/admin/datk/nghi` lần đầu 0,9 s, `/api/admin/gt` 0,33 s.
+- Thấy khi đo (đã giảm ở đợt sau, xem mục dưới): `/api/gt/toi` lần đầu 2,1 s, `/api/admin/datk/nghi` lần đầu 0,9 s, `/api/admin/gt` 0,33 s.
 
 ## Cây giới thiệu và soi máy ở 5000 người (25/12/2026, đợt sau)
 `node tai/lon.js 5000` (DEV), máy 4 nhân, load average 1-4, chạy xen kẽ mã cũ và mới, mỗi bản 2 lượt.

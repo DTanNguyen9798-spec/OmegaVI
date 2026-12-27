@@ -1360,6 +1360,7 @@ Thưởng quản lý|管理獎勵
 Thưởng doanh số|業績獎勵
 Chưa có khoản nào.|暫無記錄。
 Đã nhận # chip vào ví.|# 籌碼已存入錢包。
+Còn # chip chờ nhận: hôm nay đã đủ mức, mai nhận tiếp.|還有#籌碼待領取：今日已達上限，明天可繼續領取。
 Hãy đăng nhập ở sảnh (mục Tính năng) rồi mở lại trang này.|請在大廳登入（功能欄目），然後重新開啟本頁。
 Trò mô phỏng bằng chip|用籌碼進行的模擬遊戲
 không phải đầu tư thật|不是真實投資

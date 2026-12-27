@@ -141,6 +141,7 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, can
       const d = motDon(c.body.don), r = reason(c); if (typeof c.body.duyet !== 'boolean') loi(400, 'Dữ liệu không hợp lệ');
       if (d.tt !== 'cho') loi(400, 'Đơn này không còn chờ.');
       if (c.body.duyet && daXoa(d.nguoi)) loi(400, 'Không giao được. Người chơi đã xóa tài khoản này, hãy hủy đơn.');
+      if (c.body.duyet && getPlayer(d.pid).locked) loi(400, 'Không giao được. Tài khoản này đang bị khóa: gỡ khóa trước, hoặc hủy đơn.'); // nhu nap (naprut.js)
       const v = c.body.duyet && chanMua(d.pid, 0); if (v) loi(400, `Không giao được. ${CHAN[v]}`); // gia 0: don cho da nam trong daMua
       q('INSERT INTO ch_xl VALUES(?, ?, ?, ?, ?)').run(d.id, Date.now(), c.admin.name, c.body.duyet ? 'ok' : 'huy', r);
       if (c.body.duyet) congChip(getPlayer(d.pid), d.chip);

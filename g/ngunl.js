@@ -1360,6 +1360,7 @@ Thưởng quản lý|Beheerbonus
 Thưởng doanh số|Omzetbonus
 Chưa có khoản nào.|Nog niets.
 Đã nhận # chip vào ví.|# chips aan je portemonnee toegevoegd.
+Còn # chip chờ nhận: hôm nay đã đủ mức, mai nhận tiếp.|Nog # chips in afwachting: de daglimiet is bereikt, haal de rest morgen op.
 Hãy đăng nhập ở sảnh (mục Tính năng) rồi mở lại trang này.|Log in via de lobby (onderdeel Functies) en open deze pagina opnieuw.
 Trò mô phỏng bằng chip|Een simulatiespel met chips
 không phải đầu tư thật|geen echte investering

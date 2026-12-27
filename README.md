@@ -69,7 +69,7 @@ Năm bàn chung (Rồng Hổ, Baccarat, Roulette, Sicbo, Xóc Đĩa) ở đầu 
 - `server.js`: trang tĩnh, tài khoản, khuyến mãi, quản trị. Dữ liệu ở `data/` (không đưa lên git).
 - `admin-bc.js`, `baocao-tinh.js`: trang Báo cáo. `soi.js`: ghi dấu hiệu lạ khi lưu ví.
 - `cauhinh.js` (cấu hình, `may-chu.env`), `phongthu.js` (xác thực hai lớp, vai trò, hạn mức), `saoluu.js`, `canhbao.js`: vận hành.
-- `dieukhoan.html`, `riengtu.html`: điều khoản sử dụng, chính sách riêng tư (liên kết ở chân sảnh).
+- `dieukhoan.html`, `riengtu.html`: điều khoản sử dụng, chính sách riêng tư (liên kết trong mục Tính năng).
 - `phanquyen.js`, `admin-pt.js`: vai trò và quyền từng mục; `nhatloi.js`: gom lỗi trang trên máy người chơi.
 - `tep-live.js` (danh sách tệp bản thật được phát), `dong-goi.js` (đóng gói).
 - `socai.js`, `vi.js`: sổ cái và ví khóa (đang dùng ở Dev).

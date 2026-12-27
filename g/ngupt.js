@@ -1360,6 +1360,7 @@ Thưởng quản lý|Bónus de gestão
 Thưởng doanh số|Bónus de volume
 Chưa có khoản nào.|Ainda não há nada.
 Đã nhận # chip vào ví.|# fichas adicionadas à sua carteira.
+Còn # chip chờ nhận: hôm nay đã đủ mức, mai nhận tiếp.|Ainda há # fichas pendentes: o limite de hoje foi atingido, receba o restante amanhã.
 Hãy đăng nhập ở sảnh (mục Tính năng) rồi mở lại trang này.|Inicie sessão no salão (secção Funcionalidades) e volte a abrir esta página.
 Trò mô phỏng bằng chip|Jogo de simulação jogado com fichas
 không phải đầu tư thật|não é um investimento real

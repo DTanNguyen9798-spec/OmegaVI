@@ -1360,6 +1360,7 @@ Thưởng quản lý|관리 보너스
 Thưởng doanh số|실적 보너스
 Chưa có khoản nào.|아직 내역이 없습니다.
 Đã nhận # chip vào ví.|#칩이 지갑에 추가되었습니다.
+Còn # chip chờ nhận: hôm nay đã đủ mức, mai nhận tiếp.|#칩이 아직 남아 있습니다. 오늘 한도에 도달했으니 나머지는 내일 받으세요.
 Hãy đăng nhập ở sảnh (mục Tính năng) rồi mở lại trang này.|로비(기능 메뉴)에서 로그인한 뒤 이 페이지를 다시 여세요.
 Trò mô phỏng bằng chip|칩으로 하는 시뮬레이션 게임
 không phải đầu tư thật|실제 투자가 아닙니다

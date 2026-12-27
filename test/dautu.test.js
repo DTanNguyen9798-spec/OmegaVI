@@ -216,6 +216,7 @@ test('kho cũ chưa có số suất: hợp đồng giữ nguyên, gói nhỏ bá
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'dt-cu-')); xoaSau(t, dir);
   const cu = taoDev({ dir }), cauCu = structuredClone(MAC_DINH); cauCu.goi.forEach(g => { delete g.suat; }); cauCu.goi[1].bat = false; cauCu.goi[2].moiKy = 600; // Cay: lai 13.000 moi hop dong
   cu.q('INSERT INTO dt_cau VALUES(1, ?)').run(JSON.stringify(cauCu)); cu.db.exec('DROP INDEX dt_mua_goi');
+  cu.q("INSERT INTO players(id, name, key, salt, hash, w, created, seen) VALUES(1, 'nguoi_cu', 'nguoi_cu', x'00', x'00', '{}', 1, 1)").run();
   cu.q("INSERT INTO dt_mua(pid, key, goi, ten, gia, ky, phut, moiKy, cuoi, at) VALUES(1, 'khoa-cu-1', 'cay', 'Gói Cây', 20000, 30, 1440, 600, 15000, ?)").run(Date.now() - 2 * NGAY); await cu.close();
   const m = await mo(t, true, {}, dir), q = await m.quan(), d = (await q.get('admin/dt')).j;
   assert.deepEqual(d.cau.goi.map(g => [g.id, g.bat, g.suat]), [['mam', true, 1000], ['choi', false, 0], ['cay', false, 1]]); assert.equal(d.sinh, 20000);
@@ -252,4 +253,15 @@ test('hơn 50 hợp đồng: nút Nhận vẫn thấy hết chip đến hạn, h
   const d = (await p.get('dt')).j; assert.equal(d.cho, 110); assert.equal(d.hd.length, 50); assert.equal(d.hd[0].id, cu, 'đến hạn thì lên đầu');
   assert.equal((await p.nhan()).j.so, 110); const sau = (await p.get('dt')).j; assert.equal(sau.cho, 0); assert.ok(sau.hd.every(h => h.tong > h.daTra), 'xong rồi thì xuống cuối');
   assert.match((await p.raw('dautu-web.js')).chu, /d\.cho/);
+});
+
+test('hợp đồng của tài khoản đã tự xóa không còn chiếm trần phải trả; bị khóa thì vẫn tính', async t => {
+  const m = await mo(t), q = await m.quan(), a = await m.nguoi('se_xoa', 100000), k = await m.nguoi('bi_khoa', 100000), n = await m.nguoi('nguoi_moi', 100000), c = structuredClone(MAC_DINH); c.tranNo = 64260;
+  assert.equal((await q.post('admin/dt/cau', { cau: c })).status, 200); for (const p of [a, a, k]) assert.equal((await p.mua('cay')).status, 200);
+  assert.equal((await q.post('admin/player/lock', { id: k.id, locked: true, reason: 'thử khóa' })).status, 200); assert.match((await n.mua('mam')).j.error, /hết suất/);
+  assert.equal((await a.post('xoataikhoan', { uid: a.id, pass: MK })).status, 200);
+  const d = (await q.get('admin/dt')).j; assert.deepEqual([d.baoCao.hopDong, d.baoCao.dangChay, d.baoCao.conPhaiTra, d.baoCao.vao, d.hd.length], [3, 1, 21420, 60000, 1]);
+  assert.equal((await n.mua('mam')).status, 200); m.troi(4 * NGAY); assert.equal((await n.nhan()).j.so, 1020);
+  assert.equal((await q.get('admin/dt')).j.baoCao.denHan, 4 * 214);
+  const no = async () => (await q.get('admin/dt')).j.baoCao.conPhaiTra, truoc = await no(); m.app.db.exec('PRAGMA foreign_keys = OFF'); m.app.q('DELETE FROM players WHERE id = ?').run(k.id); assert.equal(truoc - await no(), 21420, 'xóa hẳn cũng không còn nợ');
 });

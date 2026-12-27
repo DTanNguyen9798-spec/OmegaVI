@@ -1360,6 +1360,7 @@ Thưởng quản lý|管理ボーナス
 Thưởng doanh số|売上ボーナス
 Chưa có khoản nào.|まだ何もありません。
 Đã nhận # chip vào ví.|#チップをウォレットに追加しました。
+Còn # chip chờ nhận: hôm nay đã đủ mức, mai nhận tiếp.|残り#チップは受取待ちです。本日の上限に達したため、続きは明日受け取れます。
 Hãy đăng nhập ở sảnh (mục Tính năng) rồi mở lại trang này.|ロビー（機能メニュー）からログインして、このページを開き直してください。
 Trò mô phỏng bằng chip|チップで遊ぶシミュレーションゲーム
 không phải đầu tư thật|実際の投資ではありません

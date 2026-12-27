@@ -1360,6 +1360,7 @@ Thưởng quản lý|Bono di maneho
 Thưởng doanh số|Bono di volúmen
 Chưa có khoản nào.|Ainda no tin nada.
 Đã nhận # chip vào ví.|# chip añadí na bo portefeuille.
+Còn # chip chờ nhận: hôm nay đã đủ mức, mai nhận tiếp.|Ainda tin # chip ta warda: e límite di awe a yena, risibí e resto mañan.
 Hãy đăng nhập ở sảnh (mục Tính năng) rồi mở lại trang này.|Drenta for di lobby (parti Funshonnan) i habri e página aki atrobe.
 Trò mô phỏng bằng chip|Un wega di simulashon ku chip
 không phải đầu tư thật|no ta un inversion real

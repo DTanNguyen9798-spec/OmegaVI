@@ -186,6 +186,27 @@ Năm bước của luật:
 Còn lại, không tự làm được: mục "Chờ bạn", dữ liệu thật, điện thoại thật, người bản ngữ xem bản dịch. Nhỏ, chưa làm: Liêng còn 10 đến 19 chip bấm Chia thì máy chủ từ chối đúng nhưng trình duyệt ghi lỗi đỏ.
 Chạy cả bộ test nhanh: mỗi tệp một tiến trình, bốn làn, tệp lâu chạy trước thì khoảng 7 phút thay vì 17.
 
+## Ca `ca-2712-1615` (27/12, từ 09:15 UTC)
+Đã làm:
+- **Chạm đôi để bỏ qua hoạt cảnh (có cả LIVE):** ở Poker Đổi Bài, Xì Dách, cú chạm sau từng bấm trúng Đổi, Rút nên mất ván ngoài ý. Đã sửa cho mọi trò có hoạt cảnh khóa bàn. Mậu Binh chưa nhận Chốt trong giây đầu khi bài còn đang chia.
+- **Sao lưu (có cả LIVE):** bản chép tay bị ngắt giữa chừng không còn được tính là bản tốt; nhật ký đứt thì bản cũ chắc chắn đã đứt mới bị bỏ, bản liền mạch luôn được giữ; tắt máy giữa lúc chép sang thư mục thứ hai thì mở lại chép bù.
+- **Chống dò mật khẩu (có cả LIVE):** gọi dồn từ hàng vạn mạng không còn xóa được bộ đếm đăng nhập sai. Sau proxy, khách ghi dạng `::ffff:` không còn bị gộp chung một mạng.
+- **Hoa hồng, đầu tư, cửa hàng (DEV):** mở lại máy không trả bù hoa hồng ngày đã chốt; hoa hồng chờ lớn hơn trần ngày thì nhận dần; đổi người giới thiệu không trả thưởng quản lý hai lần; hợp đồng của tài khoản đã xóa không chiếm trần nợ; không giao đơn cho tài khoản đang bị khóa.
+- Dọn dữ liệu 30 ngày không còn làm kẹt ván máy đang nghĩ dở; tên ảnh đại diện không bị số chip ghi đè; Liêng thiếu chip báo tại chỗ; giới hạn thua dựng lại không tính nổ hũ Casino Live.
+- Sửa các câu tài liệu lệch mã (`HUONG-DAN.md`, `README.md`, `viec-can-lam.md`, `hieu-nang.md`, `viec-do.md`).
+
+Cần bạn biết: `node server.js --sao-luu` nay từ chối khi ổ trống ít hơn hai lần cỡ dữ liệu cộng 200 MB (trước đây vẫn cố chép). Nên chạy `--thu-khoi-phuc` với các bản chép tay cũ một lần, vì đèn Sao lưu chỉ đọc tên tệp.
+
+Đã tự chọn: bộ đếm giới hạn chia ngăn theo loại khóa, mỗi ngăn tối đa 20.000; trong đúng ngày đổi người giới thiệu thì người cũ có thể nhận thiếu thưởng quản lý, không bao giờ thừa.
+
+Năm bước của luật:
+1. Test, nhánh dở: đầu ca đạt 1.662/1.662; cuối ca 1.677/1.677. Không có nhánh bàn giao mới.
+2. Nạp việc: đối chiếu mọi tài liệu yêu cầu với mã; không còn việc chủ dự án giao mà chưa làm, ngoài mục "Chờ bạn".
+3. Giao diện: Chromium cỡ điện thoại, chạm đôi ở 28 trò, cờ giữ chip tắt và bật. Không soi lại đủ ba cỡ màn vì ca này không đổi bố cục.
+4. Review bởi agent khác người viết: hai commit cuối ca trước, chip ngoài ván, sao lưu và khôi phục, 14 trò bài nhiều bước (mô phỏng hàng nghìn ván mỗi trò, không thấy lỗi), rồi mọi bản sửa của ca này.
+5. Thêm test cho từng lỗi.
+Còn lại, không tự làm được: mục "Chờ bạn", dữ liệu thật, điện thoại thật, Windows, người bản ngữ xem bản dịch.
+
 ## Sẵn sàng (làm từ trên xuống)
 **Ca `ca-2612-0115` (rạng sáng 26/12), đã push:**
 - Ô Keno, lá Phỏm và Mậu Binh, ô Leo Tháp chạm được từ 40px. Mậu Binh vào "Bàn bài" DEV. 132 chuỗi dịch còn thiếu (máy dịch). Chữ tràn ở máy tính, điện thoại ngang.
@@ -233,6 +254,7 @@ Câu mới hoặc còn mở (27/12):
 11. Máy đã đủ hai người nhận khuyến mãi: người thứ ba vẫn thấy ô nhập số điện thoại, nhập vào thì bị nhắc rồi cảnh cáo. Đề xuất ghi rõ cảnh báo trước ô đó. Đồng ý không?
 12. Chính sách riêng tư (phần DEV) chưa khớp mã: lịch sử nhận khuyến mãi ghi giữ một năm nhưng mã giữ mãi; chưa kể yêu cầu khôi phục tài khoản và việc máy tự khóa khi lạm dụng khuyến mãi. Sửa câu chữ hay sửa mã? Nên hỏi luật sư cùng lúc.
 13. Vai Quản lý, Kế toán thấy địa chỉ mạng đăng nhập của mọi quản trị trong Nhật ký, kể cả Chủ. Có che không?
+14. Tiến Lên: câu luật "Bộ cùng loại lớn hơn chặt bộ nhỏ" dễ hiểu là 4 đôi thông chặt được 3 đôi thông, nhưng mã không cho. Đề xuất giữ luật, thêm chữ "cùng số lá" vào câu. Đồng ý không, hay cho chặt được (phải đo lại máy)?
 
 Còn lại, chờ bạn lúc làm đến nơi: diễn tập trên dữ liệu thật, điện thoại thật, và mọi việc LIVE.
 
@@ -346,7 +368,7 @@ Còn lại, chờ bạn lúc làm đến nơi: diễn tập trên dữ liệu th
 - 25/12 (DEV): cảnh báo máy chơi hộ và thắng quá may chỉ báo cho Chủ, không tự khóa. Không soi trò có tự quay hay chơi tự động.
 - 25/12: máy chủ giữ kết nối rỗi 65 giây (trước là 5 giây) để proxy không gặp lỗi 502 lác đác.
 - Đối chiếu ba nhánh bị ngắt (25/12): hạn mức duyệt đã được làm lại đủ ở bản mới, riêng "1 điểm tính 10 chip" vẫn chờ chủ dự án (mục "Chờ bạn"). Cam kết Casino Live (DEV): hai máy cùng tài khoản đặt một ván thì giữ hạt của cả hai (tối đa 8), trước đây máy đặt trước bị báo oan "không khớp"; trang `/toi` nói rõ Live chỉ kiểm được một phần. Dịch câu báo của máy chủ ra 17 thứ tiếng (dịch máy, chưa có người bản ngữ đọc). CHƯA có agent khác review.
-- 25/12: hộp 18+ nhớ câu trả lời ở máy người chơi, không gửi lên máy chủ; chọn "chưa đủ" thì không vào được sảnh nhưng cho trả lời lại nếu bấm nhầm. Trang riêng như bàn VIP (DEV) chưa hỏi.
+- 25/12: hộp 18+ nhớ câu trả lời ở máy người chơi, không gửi lên máy chủ; chọn "chưa đủ" thì không vào được sảnh nhưng cho trả lời lại nếu bấm nhầm. Trang riêng như bàn VIP (DEV): chưa khai thì đưa về sảnh.
 - 25/12: lỗi trang giữ tối đa 500 dòng, 30 ngày, chỉ Chủ xem, không kèm tên, ví, địa chỉ mạng.
 - 25/12, đụng chip (DEV): mẻ bắn cá cũ còn dở từ trước khi khóa ví chỉ được hoàn đạn đang bay; trước đó máy hoàn cả phần đã thua. Chip đã hoàn dư trước đây không thu lại.
 - 25/12, đụng chip (DEV): cược Live bị ngắt được hoàn thì trừ luôn khỏi số thua trong ngày.

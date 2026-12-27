@@ -1360,6 +1360,7 @@ Thưởng quản lý|পরিচালনা বোনাস
 Thưởng doanh số|লেনদেন বোনাস
 Chưa có khoản nào.|এখনো কিছু নেই।
 Đã nhận # chip vào ví.|# চিপ আপনার ওয়ালেটে যোগ হয়েছে।
+Còn # chip chờ nhận: hôm nay đã đủ mức, mai nhận tiếp.|আরও # চিপ বাকি আছে: আজকের সীমা পূর্ণ হয়েছে, বাকিটা কাল নিন।
 Hãy đăng nhập ở sảnh (mục Tính năng) rồi mở lại trang này.|লবি (ফিচার অংশ) থেকে লগ ইন করে এই পাতা আবার খুলুন।
 Trò mô phỏng bằng chip|চিপ দিয়ে খেলা অনুকরণ খেলা
 không phải đầu tư thật|এটি আসল বিনিয়োগ নয়

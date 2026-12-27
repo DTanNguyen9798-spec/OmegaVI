@@ -294,14 +294,55 @@ test('kho cũ vừa nâng cấp: nâng hoa hồng không trả bù cho ngày đ�
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'gt-cu-')); xoaSau(t, dir);
   let m = await mo(t, true, {}, dir); const a = await m.nguoi('ong_a'), b = await m.nguoi('ong_b', a.ma);
   for (let i = 7; i >= 1; i--) { const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() - i); m.app.q('INSERT INTO gt_ds VALUES(?, ?, 500000, 0)').run(d.toLocaleDateString('sv'), b.id); }
-  m.app.db.exec('DROP TABLE gt_cau_ls'); await m.dong(); // kho cu chua co lich su
+  const tatLau = () => m.app.q('UPDATE gt_chot SET ngay = ?').run(new Date(Date.now() - 7 * 864e5).toLocaleDateString('sv')); // như máy tắt 7 ngày
+  m.app.db.exec('DROP TABLE gt_cau_ls'); tatLau(); await m.dong(); // kho cu chua co lich su
   m = await mo(t, true, {}, dir); const tong = () => m.app.q("SELECT TOTAL(so) n FROM gt_so WHERE loai = 'cuoc'").get().n; assert.equal(tong(), 7 * 1500, 'bản đang chạy: 0,3%');
   const q = await m.quan(), cau = structuredClone(MAC_DINH); cau.tyLe = [2, 0.1, 0.05]; const r = await q.post('admin/gt/cau', { cau }); assert.equal(r.status, 200, r.chu);
-  await q.post('admin/gt/chot'); assert.equal(tong(), 10500); await m.dong(); m = await mo(t, true, {}, dir); assert.equal(tong(), 10500, 'mở lại máy chốt 7 ngày cũng không bù');
+  await q.post('admin/gt/chot'); assert.equal(tong(), 10500); tatLau(); await m.dong(); m = await mo(t, true, {}, dir); assert.equal(tong(), 10500, 'mở lại máy chốt 7 ngày cũng không bù');
 });
 
 test('lưu hoa hồng thiếu bản đang thấy thì từ chối, không đè bản người khác vừa lưu', async t => {
   const m = await mo(t), q = await m.quan(), c = structuredClone(MAC_DINH); c.tyLe[0] = 0.1; assert.equal((await q.post('admin/gt/cau', { cau: c })).status, 200);
   for (const cu of [undefined, null, '']) { const r = await q.tho('admin/gt/cau', { cau: { ...structuredClone(MAC_DINH), f1Toi: 1500 }, cu }); assert.equal(r.status, 409, r.chu); assert.match(r.j.error, /Tải lại trang/); }
   assert.equal((await q.get('admin/gt')).j.cau.tyLe[0], 0.1);
+});
+
+const ngayTruoc = n => { const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() - n); return d.toLocaleDateString('sv'); };
+test('mở lại máy không trả bù ngày đã chốt cho người vừa lên cấp; kho cũ chưa có mốc cũng vậy; máy tắt thật thì bù đúng số ngày', async t => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'gt-bu-')); xoaSau(t, dir);
+  let m = await mo(t, true, {}, dir); const a = await m.nguoi('ong_a'), f1 = []; for (let i = 0; i < 3; i++) f1.push(await m.nguoi('con_' + i, a.ma)); const f2 = await m.nguoi('chau_x', f1[0].ma);
+  // Bảy ngày qua F2 của A cược nhiều, lúc đó A chưa được hưởng tầng 2. Hôm nay A lên Đồng
+  for (let i = 7; i >= 1; i--) m.app.q('INSERT INTO gt_ds VALUES(?, ?, 1000000, 0)').run(ngayTruoc(i), f2.id);
+  for (const p of f1) m.van(p, 20000, 0);
+  const q = await m.quan(); for (let i = 0; i < 3; i++) await q.post('admin/gt/chot');
+  assert.equal((await a.get('gt/toi')).j.cap, 1); const n = m.so(a.id); assert.equal(n, 180 + 1000, 'hôm nay và tầng 2 của hôm qua');
+  const moLai = async truoc => { truoc?.(); await m.dong(); m = await mo(t, true, {}, dir); return m.so(a.id); };
+  assert.equal(await moLai(), n); assert.equal(await moLai(() => m.app.db.exec('DROP TABLE gt_chot')), n, 'kho cũ chưa có mốc');
+  assert.equal(await moLai(() => m.app.q('UPDATE gt_chot SET ngay = ?').run(ngayTruoc(3))), n + 2000, 'tắt từ 3 ngày trước: bù thêm hai ngày'); assert.equal(await moLai(), n + 2000);
+});
+
+test('hoa hồng chờ nhiều hơn trần phát ngày: nhận phần còn trong trần, phần dư vẫn chờ, không mất, không trả hai lần', async t => {
+  const m = await mo(t), { a, b } = await m.cay(), q = await m.quan(); m.van(b, 1000000, 0); await q.post('admin/gt/chot');
+  const tong = m.so(a.id), tran = async (capNguoi, capMay = null, bat = true) => assert.equal((await q.post('admin/phat', { khoa: 'hd:gioithieu', muc: { bat, muc: null, capNguoi, capMay }, reason: 'thử trần' })).status, 200), cho = async () => (await a.get('gt/toi')).j.cho;
+  assert.equal(tong, 4000); await tran(1000);
+  const kq = await Promise.all([a.nhan(), a.nhan(), a.nhan()]); assert.equal(kq.filter(r => r.status === 200).length, 1); assert.deepEqual([a.chip(), await cho()], [1000, 3000]);
+  const het = await a.nhan(); assert.equal(het.status, 400); assert.match(het.j.error, /Hôm nay bạn đã nhận đủ mức/);
+  await tran(null, 1500); assert.equal((await a.nhan()).j.so, 500); assert.match((await a.nhan()).j.error, /đã phát hết mức/);
+  await tran(null, null, false); assert.match((await a.nhan()).j.error, /tạm dừng/); assert.equal(await cho(), 2500);
+  await tran(null); const r = await a.nhan(); assert.deepEqual([r.j.so, r.j.con, a.chip(), await cho()], [2500, 0, tong, 0]); assert.equal((await a.nhan()).status, 400);
+  const { tong: t2 } = (await q.get('admin/qt/baocao')).j; assert.deepEqual([t2.nguoi.lech, t2.nguoi.lechSo], [0, 0]); assert.deepEqual(m.app.soCai.doiChieu().lech, []);
+});
+
+test('đổi người giới thiệu: thưởng quản lý không trả lại phần cha cũ đã hưởng, cha mới chỉ tính từ lúc gắn', async t => {
+  const m = await mo(t, true, { canDuyet: 1e12 }), a = await m.nguoi('cha_cu'), z = await m.nguoi('cha_moi'), b = await m.nguoi('con_b', a.ma), c = await m.nguoi('chau_c', b.ma), q = await m.quan();
+  await q.post('admin/gt/cau', { cau: capDu({ mocDs: [], cap: [{ ten: 'Quan ly', f1: 0, nhom: 0, heSo: 1, tang: 1, ql: 10 }] }) });
+  m.app.db.exec('DROP TRIGGER gt_cau_ls_upd'); m.app.q('UPDATE gt_cau_ls SET at = at - ?').run(3 * 864e5); // hôm qua cũng chốt theo bản này
+  const gan = async cha => assert.equal((await q.post('admin/gt/gan', { id: b.id, cha, reason: 'thử gắn' })).status, 200), ql = () => [m.so(a.id, 'quanly'), m.so(z.id, 'quanly')];
+  m.app.q('INSERT INTO gt_ds VALUES(?, ?, 1000000, 0)').run(ngayTruoc(1), c.id); m.van(c, 100000, 0); await q.post('admin/gt/chot'); assert.deepEqual(ql(), [330, 0]);
+  await gan(''); await gan('cha_cu'); await q.post('admin/gt/chot'); assert.deepEqual(ql(), [330, 0], 'gỡ rồi gắn lại đúng cha cũ');
+  await gan('cha_moi'); await q.post('admin/gt/chot'); assert.deepEqual(ql(), [330, 0]);
+  m.van(c, 100000, 0); await q.post('admin/gt/chot'); assert.deepEqual(ql(), [330, 30], 'phần mới phát sinh thuộc cha mới');
+  // Kho cũ: bảng chưa có cột hh vẫn mở được
+  m.app.db.exec('ALTER TABLE gt_gan DROP COLUMN hh'); const khong = () => {};
+  require('../gioithieu.js').gan({ store: m.app, Err: Error, mine: khong, putW: khong, player: () => ({}), admin: () => ({}), getPlayer: khong, reason: khong, lim: { take: khong }, qt: m.app.qt }).dong(); assert.equal(m.app.q('SELECT hh FROM gt_gan WHERE pid = ?').get(b.id).hh, 0);
 });

@@ -87,10 +87,10 @@ const MB_CHI = ['Chi đầu', 'Chi giữa', 'Chi cuối'];
 const mbMat = c => !c ? '<b class="mb-lung"></b>' : typeof bnLa === 'function' ? bnLa(c) : cardSvg(c);
 const mbTen = c => MB_LOAI[mbXet(c) >> 20];
 const mbSo = n => String(MB_TRA[n] / 100).replace('.', ',');
-const mbDat = xep => { const g = w.live.maubinh; if (!g || g.done) return; g.xep = xep; save(); tieng('card'); PLAY.maubinh(); };
+const mbDat = xep => { const g = w.live.maubinh; if (!g || g.done) return; g.xep = xep; save(); tieng('card'); mbLuc = Math.min(mbLuc, performance.now() - 650); PLAY.maubinh(); }; // da xep tay: la het bay, chi con cho 350 ms
 let mbChon = -1; // vi tri la dang cam (cham la thu hai thi doi cho)
-let mbLuc = -1e9; // cham dup vao Chia bai khong duoc roi trung nut Chot vua hien ra
-const mbChamDoi = e => !!(e?.isTrusted && performance.now() - mbLuc < 350);
+let mbLuc = -1e9; // cham dup, hay cham cho nhanh luc bai con dang chia (13 la, khoang 1 giay), khong duoc roi trung nut Chot vua hien ra
+const mbChamDoi = e => !!(e?.isTrusted && performance.now() - mbLuc < (still() ? 350 : 1000));
 PLAY.maubinh = msg => {
   const g = w.live.maubinh, on = !!g && !g.done, xong = !!g?.done;
   if (!on) mbChon = -1;

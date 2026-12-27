@@ -198,3 +198,18 @@ test('thêm quản trị: đổi mật khẩu cùng lúc thì phiên cũ không 
   const l = m.app.q("SELECT action FROM audit WHERE action IN ('Đổi mật khẩu', 'Tạo quản trị') ORDER BY id").all().map(x => x.action);
   assert.ok(!l.slice(l.indexOf('Đổi mật khẩu') + 1).includes('Tạo quản trị'), `tạo quản trị sau khi đổi mật khẩu (trả ${tao.st})`);
 });
+
+test('sau proxy: IPv4 viết dạng ::ffff:1.2.3.4 vẫn là từng mạng riêng', async t => {
+  const m = await mo(t, { proxy: true, limits: { sucKhoe: 1 } }), goi = async ip => (await fetch(`http://127.0.0.1:${m.app.server.address().port}/api/suckhoe`, { headers: { 'x-forwarded-for': ip } })).status;
+  assert.deepEqual([await goi('::ffff:10.0.0.1'), await goi('::FFFF:10.0.0.2'), await goi('10.0.0.1'), await goi('2001:db8::1')], [200, 200, 429, 200]);
+});
+
+test('kẻ có hàng vạn mạng gọi đường công khai không đẩy được bộ đếm đăng nhập sai ra', async t => {
+  const m = await mo(t, { proxy: true }), sai = () => fetch(`${goc}/api/login`, { method: 'POST', headers: { origin: goc, 'content-type': 'application/json', 'x-forwarded-for': '5.5.5.5' }, body: '{"name":"ai_do","pass":"sai-mat-khau"}' }).then(r => r.status), goc = `http://127.0.0.1:${m.app.server.address().port}`;
+  const ds = []; for (let i = 0; i < 6; i++) ds.push(await sai()); assert.deepEqual(ds, [401, 401, 401, 401, 401, 429]);
+  let xong = 0; const ip = i => `2001:db8:1:${i.toString(16)}::1`, res = { setHeader() {}, writeHead() {}, end() { xong++; } }, loi = m.app.routes['POST /api/loi'].fn, dk = m.app.routes['POST /api/register'].fn; await m.nguoi('da_co'); let trung = 0;
+  for (let i = 0; i < 20100; i++) { m.app.server.emit('request', { method: 'GET', url: '/api/suckhoe', complete: true, headers: { host: 'localhost', 'x-forwarded-for': ip(i) }, socket: { remoteAddress: '127.0.0.1' } }, res); assert.throws(() => loi({ ip: ip(i), body: {}, req: { headers: {} } })); }
+  for (let i = 0; i < 20100; i++) await dk({ ip: ip(i), body: { name: 'da_co', pass: MK }, req: { headers: {} }, res }).catch(e => { trung += e.status === 409; }); assert.equal(trung, 20100); // ten da co: bi tu choi truoc khi bam mat khau, nen goi rat re
+  for (let i = 0; i < 100 && xong < 20100; i++) await new Promise(r => setTimeout(r, 20)); assert.equal(xong, 20100);
+  assert.equal(await sai(), 429);
+});

@@ -1389,6 +1389,7 @@ Thưởng quản lý|Manager bonus
 Thưởng doanh số|Volume bonus
 Chưa có khoản nào.|Nothing yet.
 Đã nhận # chip vào ví.|# chips added to your wallet.
+Còn # chip chờ nhận: hôm nay đã đủ mức, mai nhận tiếp.|# chips still waiting: today's limit is reached, claim the rest tomorrow.
 Hãy đăng nhập ở sảnh (mục Tính năng) rồi mở lại trang này.|Log in from the lobby (Features section), then open this page again.
 Trò mô phỏng bằng chip|A simulation game played with chips
 không phải đầu tư thật|not a real investment

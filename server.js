@@ -285,11 +285,12 @@ async function setAdmin({ q, tx, audit }, name, pass) {
 }
 
 // ---- Gioi han so lan thu (trong bo nho, tinh theo cua so thoi gian) ----
+// Moi loai khoa (phan truoc dau ':') mot ngan rieng: loai ai cung tao duoc hang loat bang nhieu mang (ip, sk, r...) co day cung khong day bo dem dang nhap sai, hai lop ra
 function limiter() {
-  const m = new Map();
+  const ngan = new Map(), lay = key => { const i = key.indexOf(':'), k = i < 0 ? '' : key.slice(0, i); let m = ngan.get(k); if (!m) ngan.set(k, m = new Map()); return m; };
   return {
     take(key, max, ms) {
-      const now = Date.now(); let e = m.get(key);
+      const m = lay(key), now = Date.now(); let e = m.get(key);
       if (!e || e.until < now) {
         if (m.size > 20000) for (const [k, v] of m) if (v.until < now || m.size > 20000) m.delete(k);
         m.set(key, e = { n: 0, until: now + ms });
@@ -297,8 +298,8 @@ function limiter() {
       if (e.n >= max) throw new Err(429, `Thử quá nhiều lần. Đợi ${Math.ceil((e.until - now) / 60000)} phút rồi thử lại.`);
       e.n++;
     },
-    dem: key => { const e = m.get(key); return e && e.until >= Date.now() ? e.n : 0; },
-    refund(key) { const e = m.get(key); if (e?.n) e.n--; },
+    dem: key => { const e = lay(key).get(key); return e && e.until >= Date.now() ? e.n : 0; },
+    refund(key) { const e = lay(key).get(key); if (e?.n) e.n--; },
   };
 }
 
@@ -754,7 +755,7 @@ function create({ dir = path.join(ROOT, 'data'), https = false, hosts = [], limi
     // Sau reverse proxy cung may (bien PROXY=1): lay dia chi cuoi trong X-Forwarded-For, la dia chi do chinh proxy ghi. Cac muc truoc do khach tu khai duoc
     let ip = req.socket.remoteAddress?.replace(/^::ffff:/, '');
     if (!ip) return void res.destroy(); // khach da ngat: khong con dia chi de gioi han, va khong con ai nhan tra loi
-    if (proxy && (ip === '127.0.0.1' || ip === '::1')) ip = String(req.headers['x-forwarded-for'] || '').split(',').pop().trim() || ip;
+    if (proxy && (ip === '127.0.0.1' || ip === '::1')) ip = String(req.headers['x-forwarded-for'] || '').split(',').pop().trim().replace(/^::ffff:(?=\d+\.)/i, '') || ip; // proxy nghe chung IPv4, IPv6 ghi ::ffff:1.2.3.4
     else if (!dev && !proxy && !nhacProxy && 'x-forwarded-for' in req.headers && PT.tuMayNay(ip)) { nhacProxy = true; pt.bao('proxy', true, 'Trang đang đứng sau proxy nhưng chưa bật PROXY=1: mọi khách bị coi là một địa chỉ, giới hạn dò mật khẩu và đăng ký không còn đúng.'); }
     lim.take(`ip:${PT.mang(ip)}`, LIM.ip, 60000);
     const c = { req, res, query: new URLSearchParams(qs), ip, nuoc, body: {} };
@@ -836,10 +837,8 @@ async function main([cmd, ...args]) {
     return console.log(fresh ? 'Đã tạo tài khoản quản trị.' : 'Đã đặt lại mật khẩu và đăng xuất các phiên cũ.');
   }
   if (cmd === '--sao-luu') {
-    const s = openDb(dir), out = path.join(dir, 'sao-luu');
-    fs.mkdirSync(out, { recursive: true });
-    const f = path.join(out, `omegavi-${new Date().toISOString().replace(/[:.]/g, '-')}.db`);
-    s.q('VACUUM INTO ?').run(f); s.db.close(); try { fs.chmodSync(f, 0o600); } catch {}
+    const s = openDb(dir), out = path.join(dir, 'sao-luu'); let f;
+    try { f = SL.chepDat({ store: s, openDb, dir, dau: 'omegavi' }).tep; } catch (e) { throw new Err(500, `Sao lưu thất bại, chưa có bản mới: ${e.message}`); } finally { s.db.close(); }
     console.log(`Đã sao lưu: ${f}\nChép tệp này sang máy khác. Chép riêng một lần tệp ${path.join(dir, PT.TEP_KHOA)} và cất chỗ khác: thiếu nó thì xác thực hai lớp phải cài lại và nhật ký không kiểm được.`);
     // Chep tay cung sang noi thu hai. Khong dua giu: chep tay khong bo ban nao o do
     if (ch.saoLuuThuHai) try { console.log(`Đã chép sang thư mục thứ hai: ${SL.chepThuHai({ dir, tep: f, dich: ch.saoLuuThuHai }).tep}`); } catch (e) { console.error(`Chép sang thư mục thứ hai thất bại: ${e.message} Bản ở ${out} vẫn còn.`); process.exitCode = 1; }

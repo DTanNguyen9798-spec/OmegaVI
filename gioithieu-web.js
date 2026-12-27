@@ -56,7 +56,7 @@ async function tai(bao = '') {
       try {
         const s = await api('state'); if (!s.user) throw Object.assign(new Error('Phiên đã hết, hãy đăng nhập lại.'), { status: 401 });
         const r = await api('gt/nhan', { uid: s.user.id, ver: s.ver });
-        await tai(`Đã nhận ${fmt(r.so)} chip vào ví.`);
+        await tai(`Đã nhận ${fmt(r.so)} chip vào ví.${r.con ? ` Còn ${fmt(r.con)} chip chờ nhận: hôm nay đã đủ mức, mai nhận tiếp.` : ''}`);
       } catch (e) { await tai(e.message); }
       $('trang').scrollIntoView({ block: 'start' }); // cau bao o dau trang
     };

@@ -3,11 +3,11 @@
 ## Máy đã gộp cloud tới 54846dd (26/12)
 - Thêm `.gitattributes` (`eol=lf`): trên Windows, tệp xuống dòng CRLF làm không đóng được gói LIVE.
 - Sửa test: `dkcuoc`, `khuyennap` dọn thư mục tạm bằng `test/win.js`; `dieukhoan` còn tìm chân trang đã bỏ ở 54846dd, nay tìm liên kết trong `app.js`.
-- Chạy đủ bộ trên máy còn 2 mục chập chờn, chạy riêng thì đạt: `dkcuoc` "Casino Live: trả xong mới tính" (409, có vẻ hết giờ đặt khi máy bận) và `xephang` "tran lien tuc tu nhieu mang" (rớt kết nối khi tràn). Nên nới để khỏi phụ thuộc tốc độ máy.
+- Chạy đủ bộ trên máy còn 2 mục chập chờn, chạy riêng thì đạt: `dkcuoc` "Casino Live: trả xong mới tính" (409, có vẻ hết giờ đặt khi máy bận) và `xephang` "tran lien tuc tu nhieu mang" (rớt kết nối khi tràn). Đã nới cả hai.
 
 ## DEV không khởi động trên kho cũ: đã sửa 26/12
 - `dev/gioihan.js`: `choi_van` cũ chưa có cột `hu` thì không trừ nổ hũ (có test, agent Opus review đạt).
-- Còn lại, rủi ro nhỏ có từ trước: `laySo` lấy `lv_cuoc.tra` gồm cả nổ hũ, `live.js` thì không tính; chỉ lệch khi mất `gh_tra` mà đã có ván Live nổ hũ. Nên trừ `hu` khi có cột.
+- Còn lại, rủi ro nhỏ có từ trước: `laySo` lấy `lv_cuoc.tra` gồm cả nổ hũ, `live.js` thì không tính; chỉ lệch khi mất `gh_tra` mà đã có ván Live nổ hũ. Đã sửa 27/12: trừ `hu` khi bảng có cột.
 
 ## VIỆC MỚI cho cloud (chủ dự án chốt 26/12): Bầu Cua tự lắc (XONG ở DEV, ca ca-2612-1115)
 - Yêu cầu nguyên văn: "bầu cua cho vài giây là lắc đi, đâu cho phép người chơi tự lắc đâu". Máy (nhà cái) lắc theo đồng hồ; bỏ nút Lắc của người chơi.
@@ -152,6 +152,6 @@ Nạp, rút chỉ ở DEV và là giả lập; không đưa lên LIVE khi chủ 
 
 ## Rồng mới: XONG, đã vào game (26/12)
 - Thay ở sảnh (băng Ghé vịnh, ô Rồng Biển Mây), trò Rồng Biển Mây, trùm Mẻ Lưới Đầy. Chỉ đổi hình. Chi tiết: `dung-hinh.md`, mục "Rồng nguyên con mới".
-- Chưa thử điện thoại thật. Việc 3 ở trên nay chỉ còn phượng.
+- Chưa thử điện thoại thật. Việc 3 đóng 27/12: nén lại phượng (409 KB) ở chất lượng 75 chỉ bớt 8% mà hình kém đi, nén lại rồng (380 KB) còn nặng hơn, nên giữ nguyên.
 - Test chạy được cả Windows (26/12), không còn treo. Test mới có thư mục tạm hay tiến trình con tự giết thì dùng `test/win.js`: `xoaSau(t, dir)`, `xoa(dir)`, `tuGiet`, `maChet`. So chuỗi mã nguồn thì bỏ CRLF trước.
-- `test/xephang.test.js` bài "doi mat khau, xoa tai khoan khi hang day" thỉnh thoảng hỏng khi máy bận ("chưa gặp 503"): chỉ chờ 15 ms cho hàng đầy. Chạy lại riêng 6 lần đều đạt. Chưa sửa.
+- `test/xephang.test.js` bài "doi mat khau, xoa tai khoan khi hang day" thỉnh thoảng hỏng khi máy bận ("chưa gặp 503"): chỉ chờ 15 ms cho hàng đầy. Đã sửa: test gửi tới khi gặp 503.
