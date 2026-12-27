@@ -218,7 +218,7 @@ Còn lại, không tự làm được: mục "Chờ bạn", dữ liệu thật, 
 
 Năm bước của luật:
 1. Test, nhánh dở: đầu ca đạt 1.677/1.677, sau khi sửa 1.684/1.684. Không có nhánh bàn giao mới.
-2. Nạp việc: theo kế hoạch 28 đến 30/12, soát bản dịch còn thiếu (xong); đo tải làm sau khi đẩy, xem dòng dưới.
+2. Nạp việc: theo kế hoạch 28 đến 30/12, soát bản dịch còn thiếu (xong); đo tải lại (`hieu-nang.md`): 300 người không lỗi, chip khớp; 200 người cùng đánh Tiến Lên, Đếm Lá trên LIVE bật cờ giữ chip vẫn quá tải như đã biết.
 3. Giao diện: 45 trò mở màn đầu trên LIVE và DEV ở ba cỡ màn, không lỗi console, không tràn; thử chạm, chuột, bàn phím, kéo bát bằng Chromium.
 4. Review bởi agent khác người viết: ba phần của ca trước, khuyến mãi nạp, rồi chính bản vá của ca này (mô phỏng hoa hồng 400 kịch bản, 0 sai sau khi sửa ca hiếm review tìm ra).
 5. Thêm test cho từng lỗi, trừ ô số dư khi đổi trò và số tiền ở ghế Casino Live (thử bằng trình duyệt hoặc hàm dịch).

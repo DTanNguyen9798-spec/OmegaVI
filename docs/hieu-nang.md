@@ -74,6 +74,12 @@ Cùng máy, load average 7-12 (nhẹ hơn các lần đo 24/12, nên số nhanh 
 LIVE ở 5000 người không có đường GET nào quá 100 ms; tải đồng thời p99 0,24 s, khoảng 1.400 lệnh/s cả hai loại.
 Chưa đo: qua mạng và proxy thật, trên máy chủ sẽ chạy thật, chạy kéo dài nhiều giờ, trên 5000 người.
 
+## Tải máy chủ đo lại (27/12/2026, mã `faf11b3`)
+Máy cloud 4 nhân, load average dưới 5, máy khách giả chạy chung máy; ba phép đo chạy nối nhau.
+- `node tai/nguoi300.js`: 300 người đăng ký cùng lúc xong trong 9,7 s (p99 9,6 s); sau đó `PUT /api/save` và `GET /api/state` p99 dưới 5 ms, không lỗi, 115 MB.
+- `node tai/live.js 300 2`: đặt cược p99 4,7 ms, nhận kết quả p99 8,8 ms, CPU 7,1% một nhân, chip khớp.
+- `node tai/do-giu-chip.js bai 200 25` (LIVE bật cờ giữ chip, 200 người cùng đánh Tiến Lên, Đếm Lá): quá tải. Nước đi được nhận chờ khoảng 6,5 s, nhiều lệnh bị trả 503 "Đang có quá nhiều ván cùng lúc"; lệnh nhẹ của người khác vẫn p99 3 ms, sổ cái không lệch. Lượt đo chỉ 25 giây, số đo đầy đủ theo số người ở `live-may-chu-giu-chip.md`.
+
 # Hiệu năng máy chủ (đo cục bộ, 24/12)
 
 ## Cách đo
