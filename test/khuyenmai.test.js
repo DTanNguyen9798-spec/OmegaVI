@@ -104,6 +104,7 @@ test('mã quản trị đưa xuống đúng người thấy và đổi được;
   assert.equal((await a.get('admin/km')).status, 401);
   assert.equal((await a.post('admin/km/bo', { bo: BO })).status, 401);
   assert.equal((await q.post('admin/km/bo', { bo: { ...BO, id: bo, amount: 999999 } })).status, 400);
+  { const thay = (await q.get('admin/km')).j.bo.find(x => x.id === bo); assert.equal((await q.post('admin/km/bo', { bo: { ...BO, id: bo, bat: false, cu: thay.cu } })).status, 200); assert.equal((await q.post('admin/km/bo', { bo: { ...BO, id: bo, ten: 'Tên khác', cu: thay.cu } })).status, 409, 'trang cũ không bật lại bộ vừa tắt'); assert.equal((await q.post('admin/km/bo', { bo: { ...BO, id: bo } })).status, 200); }
 });
 
 test('tự xóa tài khoản: nhật ký mã không còn giữ tên người đó', async t => {

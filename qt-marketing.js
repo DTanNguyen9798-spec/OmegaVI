@@ -70,7 +70,7 @@ function gan() {
   });
   document.querySelectorAll('form[data-nuoc]').forEach(f => f.onsubmit = ev => {
     ev.preventDefault(); const reason = prompt('Lý do (ít nhất 3 ký tự):'), e = f.elements; if (reason === null) return;
-    lam(() => api2('/nuoc', { ma: f.dataset.nuoc, luat: e.luat.checked, moBan: e.moBan.checked, kenh: Object.keys(D.kenh).filter(k => e['k_' + k].checked), reason }), r => r.dung.length ? `Đã lưu. Đã dừng ${r.dung.length} chiến dịch ở nước này.` : 'Đã lưu.');
+    lam(() => api2('/nuoc', { ma: f.dataset.nuoc, cu: D.nuoc.find(n => n.ma === f.dataset.nuoc).cu, luat: e.luat.checked, moBan: e.moBan.checked, kenh: Object.keys(D.kenh).filter(k => e['k_' + k].checked), reason }), r => r.dung.length ? `Đã lưu. Đã dừng ${r.dung.length} chiến dịch ở nước này.` : 'Đã lưu.');
   });
   if ($('thoi')) $('thoi').onclick = () => veMau(null);
   if ($('cd')) $('cd').onsubmit = ev => {

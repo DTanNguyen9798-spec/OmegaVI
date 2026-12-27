@@ -170,7 +170,7 @@ test('hỗ trợ: gửi, chỉ xem được của mình, ghi chú nội bộ kh�
 
 test('hỗ trợ: giới hạn gửi, hạn xử lý và quá hạn, tự đóng khi chờ quá 7 ngày, 20 phiếu mẫu', async t => {
   const m = await mo(t), a = await m.nguoi('khach_a'), q = await m.quan();
-  const gui = () => a.post('ht/gui', { loai: 'muaHang', tieude: 'Chưa thấy chip', noidung: 'Tôi mua mà chưa thấy chip.' });
+  let lan = 0; const gui = () => a.post('ht/gui', { loai: 'muaHang', tieude: `Chưa thấy chip ${++lan}`, noidung: 'Tôi mua mà chưa thấy chip.' });
   for (let i = 0; i < 5; i++) assert.equal((await gui()).status, 200);
   assert.equal((await gui()).status, 429);
   const [p] = (await q.get('admin/ht?tt=mo')).j.ds;
@@ -296,7 +296,7 @@ test('khiếu nại ván: biên lai ghi phiên bản luật, chỉ chủ ván g�
   assert.equal((await q.get('admin/ht/phieu?id=' + id)).j.phieu.van, v1);
   assert.deepEqual((await q.get('admin/ht?q=' + v1)).j.ds.map(p => p.id), [id]);
   // Gioi han 5 yeu cau cua ho tro tinh ca khieu nai van
-  for (let i = 0; i < 3; i++) assert.equal((await gui(a, { loai: 'khac' })).status, 200);
+  for (let i = 0; i < 3; i++) assert.equal((await gui(a, { loai: 'khac', tieude: `Hỏi thêm ${i}` })).status, 200);
   await dat();
   const v3 = (await a.get('bienlai')).j.ds[0].van;
   assert.equal((await gui(a, { van: v3 })).status, 429);
@@ -304,4 +304,18 @@ test('khiếu nại ván: biên lai ghi phiên bản luật, chỉ chủ ván g�
   const c = { localStorage: { getItem: () => 'en' }, window: {}, NodeFilter: {}, document: { documentElement: {}, body: {}, createTreeWalker: () => ({ nextNode: () => false }), addEventListener() {} } };
   vm.createContext(c); vm.runInContext(doc('g/en.js').replace("if (NGU !== 'vi' && typeof document", "if (false && typeof document") + doc('vanhanh-dich.js') + ';this.enDich=enDich', c);
   for (const s of ['Phiên bản luật:', 'Ván này không ghi phiên bản luật.', 'Khiếu nại ván này', 'Ván này đã có yêu cầu số 7. Hãy trả lời thêm trong yêu cầu đó.', 'Không có ván này, hoặc ván đã quá hạn giữ.', 'Khiếu nại ván phải chọn loại Khiếu nại ván chơi.', 'Mã ván']) assert.doesNotMatch(c.enDich(s), /[ăâđêôơưạ-ỹ]/i, s);
+});
+
+test('trang cũ không đè cái mới: mua gói vừa đổi giá, quản trị lưu gói, nhân viên lưu phiếu khách vừa trả lời; gửi lại cùng nội dung không ra phiếu thứ hai', async t => {
+  const m = await mo(t), a = await m.nguoi('khach_cu'), q = await m.quan(); await a.post('ch/tuoi', { du18: true });
+  const g = (await a.get('ch')).j.goi.find(x => x.id === 'nho'), cu = (await q.get('admin/ch')).j, moi = cu.goi.map(x => x.id === 'nho' ? { ...x, gia: 1999, chip: 100 } : x);
+  assert.equal((await q.post('admin/ch/goi', { cu: cu.cuGoi, goi: moi })).status, 200); assert.equal((await q.post('admin/ch/goi', { cu: cu.cuGoi, goi: cu.goi })).status, 409, 'trang quản trị cũ');
+  let r = await a.mua('nho', { dau: g.dau }); assert.equal(r.status, 409); assert.match(r.j.error, /vừa đổi giá/); assert.equal(m.app.q('SELECT COUNT(*) n FROM ch_don').get().n, 0);
+  const key = khoa(), dau = (await a.get('ch')).j.goi.find(x => x.id === 'nho').dau; assert.equal((await a.mua('nho', { dau, key })).status, 200);
+  await q.post('admin/ch/goi', { goi: cu.goi }); assert.equal((await a.mua('nho', { dau, key })).j.trung, true, 'gửi lại đơn cũ sau khi đổi giá vẫn trả đơn cũ');
+  const yc = { loai: 'muaHang', tieude: 'Chưa thấy chip', noidung: 'Tôi mua mà chưa thấy chip.' }, id = (await a.post('ht/gui', yc)).j.id; assert.equal((await a.post('ht/gui', yc)).j.id, id); assert.equal(m.app.q('SELECT COUNT(*) n FROM ht_phieu').get().n, 1);
+  assert.equal((await q.post('admin/ht/traloi', { id, noidung: 'Bạn gửi giúp mã đơn.', noibo: false })).status, 200); const { thay } = (await q.get('admin/ht/phieu?id=' + id)).j.phieu;
+  for (let i = 0; i < 2; i++) assert.equal((await a.post('ht/them', { id, noidung: 'Mã đơn là 12.' })).status, 200); assert.equal(m.app.q("SELECT COUNT(*) n FROM ht_tin WHERE vai = 'khach'").get().n, 2);
+  assert.equal((await q.post('admin/ht/sua', { id, thay, tt: 'cho', muc: 'cao' })).status, 409); assert.equal((await q.post('admin/ht/traloi', { id, thay, noidung: 'Đã rõ, cảm ơn bạn.', noibo: false, tt: 'xong' })).status, 409);
+  assert.equal((await q.get('admin/ht/phieu?id=' + id)).j.phieu.tt, 'dang'); assert.equal((await q.post('admin/ht/sua', { id, thay: (await q.get('admin/ht/phieu?id=' + id)).j.phieu.thay, tt: 'xong' })).status, 200);
 });

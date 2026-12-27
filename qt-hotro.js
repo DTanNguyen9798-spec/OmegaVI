@@ -15,9 +15,9 @@ const pt = v => v === null ? 'chưa đủ số liệu' : so(v) + '%';
 async function hop(xong) {
   const d = await api2('?' + new URLSearchParams(loc)), mau = (await api2('/mau')).ds;
   const loai = Object.entries(d.loai).map(([k, v]) => [k, v[0]]), muc = Object.entries(d.muc), tt = Object.entries(d.tt), nguoi = (d.admin.length ? d.admin : [d.toi]).map(a => [a, a]), suaMau = d.suaMau, suaPhieu = lamDuoc('POST ht/sua'), traLoi = lamDuoc('POST ht/traloi'); // Ho tro khong sua mau, khong nap phieu mau
-  let ct = '';
+  let ct = '', thay;
   if (mo) {
-    const x = await api2('/phieu?id=' + mo), p = x.phieu;
+    const x = await api2('/phieu?id=' + mo), p = x.phieu; thay = p.thay;
     ct = `<div class="card"><p><b>#${p.id} ${esc(p.tieude)}</b>${p.tre ? ' <span class="loi">QUÁ HẠN</span>' : ''}</p>
       <p class="mo">${x.khach ? `${esc(x.khach.name)} (#${x.khach.id})${x.khach.locked ? ', đang bị khóa' : ''}` : p.mau ? 'Khách mẫu' : 'Tài khoản đã xóa'} · tạo ${gio(p.luc)} · hạn trả lời ${gio(p.han1)}${p.tra1 ? ' (đã trả ' + gio(p.tra1) + ')' : ''} · hạn xử lý ${gio(p.hanx)}${p.sao ? ` · khách chấm ${p.sao} sao` : ''}</p>
       ${p.van ? `<p>Mã ván: <b>${esc(p.van)}</b></p>` : ''}
@@ -38,13 +38,13 @@ async function hop(xong) {
   if (suaMau) $('mauPhieu').onclick = () => lam(() => api2('/phieumau', {}), 'Đã nạp 20 phiếu mẫu.');
   document.querySelectorAll('[data-mo]').forEach(b => b.onclick = () => { mo = +b.dataset.mo; tai(); });
   if (mo && suaPhieu) {
-    $('sua').onsubmit = e => { e.preventDefault(); const f = e.target.elements; lam(() => api2('/sua', { id: mo, tt: f.tt.value, muc: f.muc.value, loai: f.loai.value, nguoi: f.nguoi.value }), 'Đã lưu.'); };
+    $('sua').onsubmit = e => { e.preventDefault(); const f = e.target.elements; lam(() => api2('/sua', { id: mo, thay, tt: f.tt.value, muc: f.muc.value, loai: f.loai.value, nguoi: f.nguoi.value }), 'Đã lưu.'); };
     $('nhan').onclick = () => lam(() => api2('/sua', { id: mo, nguoi: d.toi }), 'Đã nhận phiếu.');
   }
   if (mo && traLoi) {
     const tl = $('tl');
     tl.elements.mau.onchange = e => { const m = mau.find(x => String(x.id) === e.target.value); if (m) tl.elements.noidung.value = m.nd; };
-    tl.onsubmit = e => { e.preventDefault(); const noibo = e.submitter?.value === 'noibo'; lam(() => api2('/traloi', { id: mo, noidung: tl.elements.noidung.value, noibo, ...(noibo ? {} : { tt: tl.elements.sau.value }) }), noibo ? 'Đã ghi chú.' : 'Đã gửi.', tl); };
+    tl.onsubmit = e => { e.preventDefault(); const noibo = e.submitter?.value === 'noibo'; lam(() => api2('/traloi', { id: mo, noidung: tl.elements.noidung.value, noibo, ...(noibo ? {} : { thay, tt: tl.elements.sau.value }) }), noibo ? 'Đã ghi chú.' : 'Đã gửi.', tl); };
   }
   const mm = $('mauMoi'); if (!mm) return;
   mm.elements.id.onchange = e => { const m = mau.find(x => String(x.id) === e.target.value); mm.elements.ten.value = m?.ten ?? ''; mm.elements.noidung.value = m?.nd ?? ''; };

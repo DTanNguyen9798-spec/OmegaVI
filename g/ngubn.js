@@ -2006,6 +2006,8 @@ Bạn đang tự khóa đặt cược nên không mua được.|আপনার 
 Bạn đang tự khóa đặt cược nên không nạp được. Rút vẫn được.|আপনার বাজি লক করা, তাই জমা দিতে পারবেন না। উত্তোলন করা যাবে।
 Bạn đang tự khóa đặt cược nên không nạp được. Phần chip còn điều kiện cược chưa rút được cho tới khi cược đủ.|আপনার বাজি লক করা, তাই জমা দিতে পারবেন না। যে চিপে বাজির শর্ত বাকি আছে, শর্ত পূরণ না হওয়া পর্যন্ত তা তোলা যাবে না।
 Khuyến mãi vừa đổi. Xem lại điều kiện rồi nhận.|অফারটি এইমাত্র বদলেছে। শর্ত আবার দেখে তারপর নিন।
+Gói này vừa đổi giá hoặc số chip. Xem lại rồi hãy mua.|এই প্যাকেজের দাম বা চিপের সংখ্যা এইমাত্র বদলেছে। কেনার আগে আবার দেখুন।
+Lần bấm trước đã đăng ký xong, lần này không mua thêm.|আগের চাপেই নিবন্ধন হয়ে গেছে, এবার আর কিছু কেনা হয়নি।
 Vượt hạn mức trong ngày của người chơi.|খেলোয়াড়ের দৈনিক সীমা পেরিয়েছে।
 Vượt hạn mức trong tháng của người chơi.|খেলোয়াড়ের মাসিক সীমা পেরিয়েছে।
 Trang này chỉ tạo giao dịch thử trong bản DEV, không nối với ngân hàng nào.|এই পাতা শুধু DEV সংস্করণে পরীক্ষামূলক লেনদেন তৈরি করে, কোনো ব্যাংকের সাথে যুক্ত নয়।

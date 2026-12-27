@@ -164,3 +164,10 @@ test('LIVE: không có đường, tệp hay cấu hình phát; điểm danh gi�
   const p = m.nguoi(), r = await p.goi('POST', 'checkin'); assert.deepEqual([r.status, r.j.amount], [200, 1000]);
   await p.goi('PUT', 'save', { w: { ...p.vi(), free: 99999, spun: hom() } }); assert.equal(p.vi().free, 1100);
 });
+
+test('hai quản trị cùng chỉnh mức phát: trang cũ không bật lại hoạt động vừa tắt', async t => {
+  const { a, dat } = await may(t, taoD), xem = async () => JSON.parse((await a('GET', 'api/admin/phat')).chu).hoatDong.find(x => x.khoa === 'hd:vongquay'), cu = await xem();
+  assert.equal((await dat('hd:vongquay', { bat: false, muc: cu.muc }, { cu: cu.cu })).status, 200);
+  const r = await dat('hd:vongquay', { muc: cu.muc, capMay: 5000 }, { cu: cu.cu }); assert.equal(r.status, 409); assert.match(r.chu, /vừa được người khác đổi/); assert.equal((await xem()).bat, false);
+  assert.equal((await dat('hd:vongquay', { bat: false, muc: cu.muc, capMay: 5000 }, { cu: (await xem()).cu })).status, 200);
+});

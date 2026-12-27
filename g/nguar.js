@@ -2006,6 +2006,8 @@ Bạn đang tự khóa đặt cược nên không mua được.|رهانك مق�
 Bạn đang tự khóa đặt cược nên không nạp được. Rút vẫn được.|رهانك مقفل ذاتيًا، فلا يمكنك الإيداع. السحب متاح.
 Bạn đang tự khóa đặt cược nên không nạp được. Phần chip còn điều kiện cược chưa rút được cho tới khi cược đủ.|رهانك مقفل ذاتيًا، فلا يمكنك الإيداع. الرقائق التي ما زالت خاضعة لشرط الرهان لا يمكن سحبها حتى يكتمل الشرط.
 Khuyến mãi vừa đổi. Xem lại điều kiện rồi nhận.|تغيّر العرض للتو. راجع الشروط ثم احصل عليه.
+Gói này vừa đổi giá hoặc số chip. Xem lại rồi hãy mua.|تغيّر سعر هذه الباقة أو عدد رقائقها للتو. راجعها قبل الشراء.
+Lần bấm trước đã đăng ký xong, lần này không mua thêm.|اكتمل التسجيل بالضغطة السابقة، ولم يُشترَ شيء إضافي هذه المرة.
 Vượt hạn mức trong ngày của người chơi.|تجاوز الحد اليومي للاعب.
 Vượt hạn mức trong tháng của người chơi.|تجاوز الحد الشهري للاعب.
 Trang này chỉ tạo giao dịch thử trong bản DEV, không nối với ngân hàng nào.|تنشئ هذه الصفحة معاملات تجريبية في نسخة DEV فقط، ولا تتصل بأي مصرف.

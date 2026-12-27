@@ -1978,6 +1978,8 @@ Bạn đang tự khóa đặt cược nên không mua được.|आपने अ
 Bạn đang tự khóa đặt cược nên không nạp được. Rút vẫn được.|आपने अपनी बाज़ी लॉक की है, इसलिए जमा नहीं कर सकते। निकासी हो सकती है।
 Bạn đang tự khóa đặt cược nên không nạp được. Phần chip còn điều kiện cược chưa rút được cho tới khi cược đủ.|आपने अपनी बाज़ी लॉक की है, इसलिए जमा नहीं कर सकते। जिन चिप पर बाज़ी की शर्त बाकी है, वे शर्त पूरी होने तक नहीं निकाली जा सकतीं।
 Khuyến mãi vừa đổi. Xem lại điều kiện rồi nhận.|ऑफ़र अभी बदला है। शर्तें फिर से देखें, फिर लें।
+Gói này vừa đổi giá hoặc số chip. Xem lại rồi hãy mua.|इस पैकेज की कीमत या चिप संख्या अभी बदली है। खरीदने से पहले फिर से देखें।
+Lần bấm trước đã đăng ký xong, lần này không mua thêm.|पिछले टैप से पंजीकरण हो चुका है, इस बार और कुछ नहीं खरीदा गया।
 Vượt hạn mức trong ngày của người chơi.|खिलाड़ी की दैनिक सीमा पार।
 Vượt hạn mức trong tháng của người chơi.|खिलाड़ी की मासिक सीमा पार।
 Trang này chỉ tạo giao dịch thử trong bản DEV, không nối với ngân hàng nào.|यह पेज केवल DEV संस्करण में परीक्षण लेन-देन बनाता है, किसी बैंक से जुड़ा नहीं।

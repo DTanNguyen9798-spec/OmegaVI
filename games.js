@@ -533,3 +533,34 @@ PLAY.caothap = (msg = '', kq = '') => {
     w.live.caothap = { bet: stake, pot: stake, n: 0, c: draw(), ...window.tileMoi?.('caothap') }; ctCu = null; save(); ctDien('mo');
   };
 };
+
+// ===== Ban phim =====
+// Esc luc dang mo bang con (Tu quay, Tu ban, Cam nang): chi dong bang do, khong dong ca tro (ban ca se keo luoi)
+$('dlg').addEventListener('cancel', e => {
+  const tq = document.querySelector('#body .tq:not([hidden])'), cam = document.querySelector('#body #lu-cam:not([hidden])'), tu = document.querySelector('#body .lu-tu-bang');
+  if (e.target !== $('dlg') || !(tq || cam || tu)) return;
+  e.preventDefault(); if (tq) { tq.hidden = true; tq.hidePopover?.(); } else (cam ? $('lu-dong') : $('lu-tu-thoi'))?.click();
+});
+// Ve lai #body xoa mat nut dang chon, nguoi dung ban phim phai Tab lai tu dau: bam bang phim xong thi tra focus ve nut cung ten, khi ban da mo khoa
+{
+  let phim = false, hen = 0, giu = false; // phim: lan thao tac cuoi la ban phim; giu: dang giu phim da bam, chua nha
+  const ten = b => { if (b.id) return '#' + CSS.escape(b.id); return Object.entries(b.dataset).map(([k, v]) => `[data-${k.replace(/[A-Z]/g, c => '-' + c.toLowerCase())}="${CSS.escape(v)}"]`).join(''); }; // ghep du: bang Tu quay co nhieu nut cung data-tq, khac data-v
+  document.addEventListener('pointerdown', () => { phim = false; clearInterval(hen); }, true);
+  document.addEventListener('keyup', () => { giu = false; }, true);
+  document.addEventListener('keydown', e => {
+    phim = true; if (e.key === 'Tab') clearInterval(hen);
+    if (e.repeat && giu && (e.key === 'Enter' || e.key === ' ') && e.target?.closest?.('#body button')) e.preventDefault(); // nut vua duoc tra focus: giu phim khong duoc bam tiep
+  }, true);
+  document.addEventListener('click', e => {
+    const b = e.isTrusted && e.detail === 0 && phim && e.target?.closest?.('#body button'), t = b && ten(b); if (!t) return;
+    clearInterval(hen); giu = true; const het = performance.now() + 20000, lop = $('dlg').className;
+    hen = setInterval(() => {
+      const a = document.activeElement;
+      if (!$('dlg').open || $('dlg').className !== lop || performance.now() > het) return clearInterval(hen);
+      if (a && a !== document.body && a !== $('dlg')) return b.isConnected || clearInterval(hen);
+      const n = !$('body').inert && document.querySelector('#body ' + t); if (n && !n.disabled) { n.focus({ preventScroll: true }); if (document.activeElement === n) clearInterval(hen); }
+    }, 60);
+  }, true);
+  // Dong tro: sanh ve lai nen focus cung mat, tra ve o cua tro vua dong
+  $('dlg').addEventListener('close', () => { const id = $('dlg').className.match(/(?:^| )g-(\w+)/)?.[1]; if (phim && id) setTimeout(() => { if (!$('dlg').open && document.activeElement === document.body) for (const b of document.querySelectorAll(`[data-game="${id}"]`)) { b.focus({ preventScroll: true }); if (document.activeElement === b) break; } }, 0); });
+}

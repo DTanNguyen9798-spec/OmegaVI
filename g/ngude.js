@@ -2006,6 +2006,8 @@ Bạn đang tự khóa đặt cược nên không mua được.|Du hast deine Ei
 Bạn đang tự khóa đặt cược nên không nạp được. Rút vẫn được.|Du hast deine Einsätze selbst gesperrt und kannst daher nicht einzahlen. Auszahlen geht weiterhin.
 Bạn đang tự khóa đặt cược nên không nạp được. Phần chip còn điều kiện cược chưa rút được cho tới khi cược đủ.|Du hast deine Einsätze selbst gesperrt und kannst daher nicht einzahlen. Chips mit offener Umsatzbedingung kannst du erst auszahlen, wenn sie erfüllt ist.
 Khuyến mãi vừa đổi. Xem lại điều kiện rồi nhận.|Die Aktion wurde gerade geändert. Prüfe die Bedingungen erneut und nimm sie dann an.
+Gói này vừa đổi giá hoặc số chip. Xem lại rồi hãy mua.|Preis oder Chipmenge dieses Pakets wurde gerade geändert. Bitte vor dem Kauf erneut prüfen.
+Lần bấm trước đã đăng ký xong, lần này không mua thêm.|Der vorige Tipp war bereits erfolgreich, diesmal wurde nichts zusätzlich gekauft.
 Vượt hạn mức trong ngày của người chơi.|Über dem Tageslimit der Person.
 Vượt hạn mức trong tháng của người chơi.|Über dem Monatslimit der Person.
 Trang này chỉ tạo giao dịch thử trong bản DEV, không nối với ngân hàng nào.|Diese Seite erstellt nur Testtransaktionen im DEV-Build und ist mit keiner Bank verbunden.

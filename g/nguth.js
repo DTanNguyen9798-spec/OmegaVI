@@ -1979,6 +1979,8 @@ Bạn đang tự khóa đặt cược nên không mua được.|คุณล็�
 Bạn đang tự khóa đặt cược nên không nạp được. Rút vẫn được.|คุณล็อกการเดิมพันอยู่ จึงฝากไม่ได้ แต่ยังถอนได้
 Bạn đang tự khóa đặt cược nên không nạp được. Phần chip còn điều kiện cược chưa rút được cho tới khi cược đủ.|คุณล็อกการเดิมพันอยู่ จึงฝากไม่ได้ ชิปที่ยังติดเงื่อนไขเดิมพันจะถอนได้เมื่อทำครบเงื่อนไข
 Khuyến mãi vừa đổi. Xem lại điều kiện rồi nhận.|โปรโมชันเพิ่งเปลี่ยน ตรวจเงื่อนไขอีกครั้งแล้วค่อยรับ
+Gói này vừa đổi giá hoặc số chip. Xem lại rồi hãy mua.|ราคาหรือจำนวนชิปของแพ็กนี้เพิ่งเปลี่ยน ตรวจดูอีกครั้งก่อนซื้อ
+Lần bấm trước đã đăng ký xong, lần này không mua thêm.|การกดครั้งก่อนสมัครสำเร็จแล้ว ครั้งนี้ไม่ได้ซื้อเพิ่ม
 Vượt hạn mức trong ngày của người chơi.|เกินวงเงินรายวันของผู้เล่น
 Vượt hạn mức trong tháng của người chơi.|เกินวงเงินรายเดือนของผู้เล่น
 Trang này chỉ tạo giao dịch thử trong bản DEV, không nối với ngân hàng nào.|หน้านี้สร้างรายการทดสอบในรุ่น DEV เท่านั้น ไม่เชื่อมกับธนาคารใด

@@ -2006,6 +2006,8 @@ Bạn đang tự khóa đặt cược nên không mua được.|您已自行锁�
 Bạn đang tự khóa đặt cược nên không nạp được. Rút vẫn được.|您已自行锁定下注，无法充值。仍可提现。
 Bạn đang tự khóa đặt cược nên không nạp được. Phần chip còn điều kiện cược chưa rút được cho tới khi cược đủ.|您已自行锁定下注，无法充值。仍有投注要求的筹码须完成要求后才能提现。
 Khuyến mãi vừa đổi. Xem lại điều kiện rồi nhận.|优惠刚刚变更。请重新查看条件后再领取。
+Gói này vừa đổi giá hoặc số chip. Xem lại rồi hãy mua.|该礼包的价格或筹码数刚刚变更。请重新查看后再购买。
+Lần bấm trước đã đăng ký xong, lần này không mua thêm.|上次点击已完成登记，这次没有再次购买。
 Vượt hạn mức trong ngày của người chơi.|超过该玩家的每日限额。
 Vượt hạn mức trong tháng của người chơi.|超过该玩家的每月限额。
 Trang này chỉ tạo giao dịch thử trong bản DEV, không nối với ngân hàng nào.|此页面仅在DEV版中创建测试交易，未连接任何银行。

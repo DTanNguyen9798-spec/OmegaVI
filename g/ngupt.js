@@ -2006,6 +2006,8 @@ Bạn đang tự khóa đặt cược nên không mua được.|Você bloqueou s
 Bạn đang tự khóa đặt cược nên không nạp được. Rút vẫn được.|Você bloqueou suas apostas, por isso não pode recarregar. Ainda pode sacar.
 Bạn đang tự khóa đặt cược nên không nạp được. Phần chip còn điều kiện cược chưa rút được cho tới khi cược đủ.|Você bloqueou suas apostas, por isso não pode recarregar. As fichas com requisito de aposta pendente só podem ser sacadas quando ele for cumprido.
 Khuyến mãi vừa đổi. Xem lại điều kiện rồi nhận.|A promoção acabou de mudar. Revise as condições e depois aceite.
+Gói này vừa đổi giá hoặc số chip. Xem lại rồi hãy mua.|O preço ou a quantidade de fichas deste pacote acabou de mudar. Confira antes de comprar.
+Lần bấm trước đã đăng ký xong, lần này không mua thêm.|O toque anterior já fez a inscrição; nada mais foi comprado desta vez.
 Vượt hạn mức trong ngày của người chơi.|Acima do limite diário do jogador.
 Vượt hạn mức trong tháng của người chơi.|Acima do limite mensal do jogador.
 Trang này chỉ tạo giao dịch thử trong bản DEV, không nối với ngân hàng nào.|Esta página só cria transações de teste na versão DEV e não se conecta a nenhum banco.

@@ -229,7 +229,7 @@ function gan({ store, Err, player, admin, getPlayer, reason, cfg, them, qt, bao,
       const ids = new Set([...q('SELECT pid FROM km_dl').all(), ...q('SELECT pid FROM gt_tv WHERE cap >= 1').all()].map(x => x.pid));
       return {
         cap: gt.cau().cap.map(k => k.ten),
-        bo: q('SELECT id FROM km_bo ORDER BY id DESC').all().map(x => bo(x.id)).map(b => ({ ...b, dl: b.dl.map(ten), daTao: demMa(b.id), daDung: q('SELECT COUNT(*) n FROM km_dung WHERE bo = ?').get(b.id).n })),
+        bo: q('SELECT id FROM km_bo ORDER BY id DESC').all().map(x => bo(x.id)).map(b => ({ ...b, cu: dauBo(dongBo(b.id)), dl: b.dl.map(ten), daTao: demMa(b.id), daDung: q('SELECT COUNT(*) n FROM km_dung WHERE bo = ?').get(b.id).n })),
         daiLy: [...ids].map(pid => ({ id: pid, ten: ten(pid), cap: gt.cau().cap[capCua(pid)].ten, ...tinhTrang(pid), ma: q('SELECT COUNT(*) n FROM km_ma WHERE chu = ?').get(pid).n, nhanh: nhanh(pid).length })),
         baoCao: tomTat(tu, den), truoc: tomTat(lui(tu, Math.round(dai)), lui(tu, 1)),
       };

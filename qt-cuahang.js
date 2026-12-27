@@ -32,7 +32,7 @@ async function tai(cu) { // cu: bo loc truoc, co khi vua bam Loc. Loc sai (vd kh
     if ($('goi')) $('goi').onsubmit = e => {
       e.preventDefault();
       const cot = n => [...e.target.querySelectorAll(`[name="${n}"]`)], [ten, gia, chip, bat] = ['ten', 'gia', 'chip', 'bat'].map(cot);
-      lam(() => api2('/goi', { goi: d.goi.map((g, i) => ({ id: g.id, ten: ten[i].value, gia: Math.round(gia[i].value * 100), chip: Number(chip[i].value), bat: bat[i].checked })) }), 'Đã lưu gói.');
+      lam(() => api2('/goi', { cu: d.cuGoi, goi: d.goi.map((g, i) => ({ id: g.id, ten: ten[i].value, gia: Math.round(gia[i].value * 100), chip: Number(chip[i].value), bat: bat[i].checked })) }), 'Đã lưu gói.');
     };
   } catch (e) { if (!cu || e.status !== 400) return loiTrang(e, true); loc = cu; bao(e.message, true); }
 }

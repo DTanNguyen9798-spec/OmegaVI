@@ -2006,6 +2006,8 @@ Bạn đang tự khóa đặt cược nên không mua được.|Bo a blòkia bo 
 Bạn đang tự khóa đặt cược nên không nạp được. Rút vẫn được.|Bo a blòkia bo apuestanan, p'esei bo no por rekargá. Retirá si por.
 Bạn đang tự khóa đặt cược nên không nạp được. Phần chip còn điều kiện cược chưa rút được cho tới khi cược đủ.|Bo a blòkia bo apuestanan, p'esei bo no por rekargá. Chip ku ainda tin kondishon di apuesta no por wòrdu retirá te ora e kondishon ta kumplí.
 Khuyến mãi vừa đổi. Xem lại điều kiện rồi nhận.|E promoshon a kaba di kambia. Wak e kondishonnan atrobe i despues aseptá.
+Gói này vừa đổi giá hoặc số chip. Xem lại rồi hãy mua.|E preis òf kantidat di chip di e pakete aki a kaba di kambia. Wak e atrobe promé ku bo kumpra.
+Lần bấm trước đã đăng ký xong, lần này không mua thêm.|Bo tòk anterior a registrá bo kaba; e biaha aki no a kumpra nada mas.
 Vượt hạn mức trong ngày của người chơi.|Ta pasa límite di dia di e hungadó.
 Vượt hạn mức trong tháng của người chơi.|Ta pasa límite di luna di e hungadó.
 Trang này chỉ tạo giao dịch thử trong bản DEV, không nối với ngân hàng nào.|E página aki ta krea solamente transakshon di tèst den DEV i no ta konektá ku niun banko.

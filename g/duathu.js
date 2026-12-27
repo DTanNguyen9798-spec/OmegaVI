@@ -300,7 +300,8 @@ PLAY.duathu = (msg = 'Chạm vào con vật để đặt') => {
     <p class="rule">Hệ số là số chip nhận lại khi con đó về nhất, gồm cả tiền đặt.</p>
     <p class="rule">Thứ hạng được chốt lúc bấm Đua, đường đua chỉ diễn lại.</p>
     <p class="rule">Tổng trả về lý thuyết từ ${dtSo(Math.min(...rtp))}% đến ${dtSo(Math.max(...rtp))}% tùy con.</p>`;
-  document.querySelectorAll('#body [data-mat]').forEach(cv => dtVeMat(cv, cv.dataset.mat));
+  const mat = () => document.querySelectorAll('#body [data-mat]').forEach(cv => dtVeMat(cv, cv.dataset.mat)); mat();
+  if (!$('dtSan').clientWidth) requestAnimationFrame(mat); // vua mo tro: cua so chua hien nen chua co co that, hinh se bi keo meo
   onStake(() => PLAY.duathu(msg));
   if (dtBan) document.querySelectorAll('#body [data-stake]').forEach(b => { b.disabled = true; });
   document.querySelectorAll('#body [data-dt]').forEach(b => b.onclick = () => {

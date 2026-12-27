@@ -208,8 +208,9 @@
     const nutXem = $('lvXem'); nutXem.onclick = () => { const p = $('lvBang'); p.hidden = !p.hidden; nutXem.setAttribute('aria-expanded', !p.hidden); };
     document.querySelectorAll('.lvr [data-cuon]').forEach(x => { x.onclick = () => el('.lv-chip').scrollBy({ left: +x.dataset.cuon * 140, behavior: 'smooth' }); });
     S = { id, van: 0, pha: 'noi', den: 0, lau: 0, ds: new Map(), n: 0, toi: { chip: 0, cua: {}, dat: 0 }, cho: {}, bay: null, kq: null, cau: [], ra: [], dien: false, hen: [], cu: undefined, truoc: null, datVan: 0, daBao: 0, lan: 0 };
+    doiMan = performance.now(); laiLuc = -1e9;
     apMuc(tinBan(id)?.muc);
-    document.querySelectorAll('.lvr [data-cua]').forEach(x => { x.onclick = () => dat(x.dataset.cua); });
+    document.querySelectorAll('.lvr [data-cua]').forEach(x => { x.onclick = e => { if (!vuaDoi(e)) dat(x.dataset.cua); }; });
     document.querySelectorAll('.lvr [data-lvchip]').forEach(x => { x.onclick = () => {
       const chon = n => { chipL = n; document.querySelectorAll('.lvr [data-lvchip]').forEach(y => y.setAttribute('aria-pressed', y === x)); };
       if (x.dataset.tu === undefined) return chon(+x.dataset.lvchip);
@@ -219,7 +220,7 @@
     }; });
     const tabs = document.querySelectorAll('.lvr [data-lvtab]'), chonTab = k => { el('.lvb-sb').dataset.tab = k; tabs.forEach(x => x.setAttribute('aria-selected', x.dataset.lvtab === k)); };
     tabs.forEach(x => { x.onclick = () => chonTab(x.dataset.lvtab); }); if (tabs.length) chonTab('chinh');
-    $('lvXoa').onclick = xoa; $('lvLai').onclick = datLai; $('lvVi').onclick = () => moNap(); $('lvNap').onsubmit = e => { e.preventDefault(); chuyenVao(+$('lvSo').value); };
+    $('lvXoa').onclick = xoa; $('lvLai').onclick = e => { const nay = e?.timeStamp ?? performance.now(), dup = e?.isTrusted && nay - laiLuc < 350; if (dup || vuaDoi(e)) return; laiLuc = nay; datLai(); }; $('lvVi').onclick = () => moNap(); $('lvNap').onsubmit = e => { e.preventDefault(); chuyenVao(+$('lvSo').value); };
     onLeave = roi;
     dien0(); mo(); S.dong = setInterval(nhipGio, 200);
   }
@@ -275,11 +276,13 @@
     nghe('nhip', () => {});
     nghe('chup', g => {
       s.hen.forEach(clearTimeout); s.hen = []; s.dien = false; dangDien(false); s.toiCho = null; if (!s.bay) s.cho = {};
+      if ((g.van !== s.van || g.pha !== 'dat') && s.toi.dat) s.truoc = { ...s.toi.cua }; // rot mang qua luc mo van moi: khong co goi 'van'
       Object.assign(s, { n: g.n, cau: g.cau, ra: g.ra, ds: new Map(g.ds.map(([t, d, c]) => [t, { dat: d, cua: c }])) });
       vaoPha(g.pha, g.van, g.con, g.lau); veHu(g.hu); apMuc(g.muc);
       if (g.pha === 'mo') { const qua = g.lau - g.con; if (qua < g.dien) { s.cau = g.cau.slice(0, -1); dien(g, qua / 1000); } else { s.kq = g.kq; dien1(g.kq, 99); ketThuc(g, true); } }
       else { s.kq = null; dien0(); tinNhan(g.pha === 'dat' ? 'Mời đặt cược' : g.pha === 'khoa' ? 'Đã khóa cược' : g.tam ? 'Bàn đang tạm đóng' : 'Đang mở ván mới'); }
       veCau1(); veDs(); veO();
+      if (g.pha === 'dat' && s.xoaSau === g.van && !s.bay) { s.xoaSau = 0; xoa(true); }
     });
     nghe('toi', t => nhanToi(t));
     nghe('doi', g => { s.n = g.n; for (const [t, d, c] of g.ds) s.ds.set(t, { ...s.ds.get(t), dat: d, cua: c }); g.roi.forEach(t => s.ds.delete(t)); hoanVe(); });
@@ -318,6 +321,9 @@
   }
 
   // ----- Dat cuoc: gom cac lan cham trong 0,2 giay thanh mot lenh co ma rieng; mat mang thi gui lai DUNG ma do -----
+  // Vua vao ban hay vua dong o mang chip: cu sau cua cham doi roi vao o cuoc nam san o cho do thi khong tinh. laiLuc: Dat lai cong don nen cham doi khong duoc dat hai lan
+  let doiMan = -1e9, laiLuc = -1e9; const vuaDoi = e => !!e?.isTrusted && (e.timeStamp - doiMan < 350 || !!$('lvNap')?.dataset.ban); // timeStamp: luc ngon tay bam, khong phai luc ve ban xong
+  document.addEventListener('keydown', e => { if (e.repeat && (e.key === 'Enter' || e.key === ' ') && e.target?.closest?.('#lvLai,.lvr [data-cua]')) e.preventDefault(); }, true); // giu phim chi tinh mot lan
   const dangDat = () => cong(S.toi.cua, S.bay?.cua, S.cho), conChip = () => S.toi.chip - tongO(S.cho) - tongO(S.bay?.cua ?? {});
   const nhanDuoc = () => S.pha === 'dat' && S.den - performance.now() > 400;
   function dat(k, n = chipL) {
@@ -350,16 +356,24 @@
       if (s.toiCho) nhanToi(s.toiCho);
       tinNhan(r.error); if (r.thieu) moNap(); if (r.status === 401 || r.other) return $('dlg').close();
     }
-    veO(); if (tongO(s.cho)) gui();
+    veO(); if (s.xoaSau) { const v = s.xoaSau; s.xoaSau = 0; if (s.van === v) return xoa(true); }
+    if (tongO(s.cho)) gui();
   }
-  async function xoa() {
-    const s = S; if (!nhanDuoc() || s.bay) return;
-    s.cho = {}; clearTimeout(s.gui); veO();
-    if (!s.toi.dat) return;
-    s.bay = { cua: {} }; const r = await goi('/xoa', { uid: nguoi()?.id, ban: s.id, van: s.van }); s.bay = null;
-    if (S !== s) return;
-    if (r.ok) { s.toiCho = null; nhanToi(r); } else tinNhan(r.error);
-    veO();
+  // Bam Xoa luc lenh dat con dang gui: nho lai, gui xong thi xoa (tiep). Cuoc cham them sau khi bam Xoa thi giu, xoa xong moi gui
+  async function xoa(tiep) {
+    const s = S;
+    if (tiep === true ? s.pha !== 'dat' : !nhanDuoc()) { // tiep, sat gio khoa: van gui, de may chu quyet
+      if (tiep === true) { s.cho = {}; if (s.pha === 'noi') s.xoaSau = s.van; else tinNhan('Đã khóa cược, đợi ván sau'); veO(); } // dang rot mang: noi lai cung van thi xoa tiep
+      return;
+    }
+    if (tiep !== true) { s.cho = {}; clearTimeout(s.gui); veO(); if (s.bay) { s.xoaSau = s.bay.ma ? s.van : 0; return; } }
+    if (s.toi.dat) {
+      s.bay = { cua: {} }; const r = await goi('/xoa', { uid: nguoi()?.id, ban: s.id, van: s.van }); s.bay = null;
+      if (S !== s) return;
+      if (r.ok) { s.toiCho = null; nhanToi(r); } else { s.cho = {}; tinNhan(r.error); } // khong xoa duoc thi cuoc cham sau do cung bo, khong de chong len cuoc cu
+      veO();
+    }
+    if (tongO(s.cho)) gui();
   }
   // So chip va cuoc cua minh. Dang dien ket qua thi giu lai, het hinh moi hien, khong lo truoc
   function nhanToi(t) {
@@ -466,14 +480,14 @@
       <label>Số chip mang vào<input id="lvSo" type="number" inputmode="numeric" min="1" max="${co}" step="1" value="${goiY}"></label><button class="lv-ok">Mang vào bàn</button>` : '<p>Ví đang hết chip.</p><button type="button" class="lv-ok" data-open="shop">Đổi chip</button>'}
       <div class="lv-hang">${S.toi.chip ? '<button type="button" id="lvRut">Mang hết về ví</button>' : ''}<button type="button" id="lvThoi">${dau ? 'Chỉ xem' : 'Đóng'}</button></div><p class="lv-loi" role="alert"></p><p class="lv-nho">Rời bàn thì chip còn lại tự về ví. Chip chỉ để chơi, không đổi ra tiền hay quà.</p><p class="lv-nho">Còn cược chưa mở thì chip ở lại bàn, lấy về bằng nút Mang về ví ở sảnh.</p>`;
     f.querySelectorAll('[data-so]').forEach(b => { b.onclick = () => chuyenVao(+b.dataset.so); });
-    $('lvThoi').onclick = () => { f.hidden = true; }; if ($('lvRut')) $('lvRut').onclick = () => chuyen('live/rut', {});
+    $('lvThoi').onclick = () => { f.hidden = true; doiMan = performance.now(); }; if ($('lvRut')) $('lvRut').onclick = () => chuyen('live/rut', {});
   }
   const chuyenVao = n => Number.isSafeInteger(n) && n > 0 && n <= w.chip ? chuyen('live/nap', { so: n }) : void (el('.lv-loi').textContent = `Nhập từ 1 đến ${fmt(w.chip)} chip`);
   async function chuyen(path, body) {
     const s = S, f = $('lvNap'); if (f.dataset.ban) return; f.dataset.ban = 1; f.inert = true;
     const r = await taiKhoan.chuyen(path, body); f.inert = false; delete f.dataset.ban;
     if (S !== s) return;
-    if (r.ok) { s.toi.chip = r.live; if (!s.dien) veO(); f.hidden = true; tinNhan(r.chip < 0 ? `Đã mang ${fmt(-r.chip)} chip vào bàn` : `Đã mang ${fmt(r.chip)} chip về ví`); }
+    if (r.ok) { s.toi.chip = r.live; if (!s.dien) veO(); f.hidden = true; doiMan = performance.now(); tinNhan(r.chip < 0 ? `Đã mang ${fmt(-r.chip)} chip vào bàn` : `Đã mang ${fmt(r.chip)} chip về ví`); }
     else { moNap(); el('.lv-loi').textContent = r.error; }
   }
 })();

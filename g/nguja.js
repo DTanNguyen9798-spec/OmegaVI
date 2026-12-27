@@ -2006,6 +2006,8 @@ Bạn đang tự khóa đặt cược nên không mua được.|賭けを自己�
 Bạn đang tự khóa đặt cược nên không nạp được. Rút vẫn được.|賭けを自己ロック中のため、入金できません。出金はできます。
 Bạn đang tự khóa đặt cược nên không nạp được. Phần chip còn điều kiện cược chưa rút được cho tới khi cược đủ.|賭けを自己ロック中のため、入金できません。賭け条件が残っているチップは、条件を満たすまで出金できません。
 Khuyến mãi vừa đổi. Xem lại điều kiện rồi nhận.|プロモーションが変更されました。条件を確認してから受け取ってください。
+Gói này vừa đổi giá hoặc số chip. Xem lại rồi hãy mua.|このパックの価格またはチップ数が変更されました。確認してから購入してください。
+Lần bấm trước đã đăng ký xong, lần này không mua thêm.|前回の操作で登録済みです。今回は追加購入されていません。
 Vượt hạn mức trong ngày của người chơi.|プレイヤーの1日の上限を超えています。
 Vượt hạn mức trong tháng của người chơi.|プレイヤーの月間上限を超えています。
 Trang này chỉ tạo giao dịch thử trong bản DEV, không nối với ngân hàng nào.|このページはDEV版でテスト取引を作るだけで、どの銀行にも接続していません。

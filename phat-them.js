@@ -51,7 +51,7 @@
     form.querySelector('[data-ph=uoc]').onclick = xemUoc;
     form.onsubmit = async e => {
       e.preventDefault(); const b = form.querySelector('.main'); if (b.disabled) return; b.disabled = true;
-      try { await api('phat', { khoa, muc: doc(), reason: f.reason.value, tu: f.tu.value ? new Date(f.tu.value).getTime() : null }); hop.close(); note('Đã lưu mức phát và ghi nhật ký.'); await render(); } catch (y) { loi.textContent = y.message; b.disabled = false; }
+      try { await api('phat', { khoa, cu: x.cu, muc: doc(), reason: f.reason.value, tu: f.tu.value ? new Date(f.tu.value).getTime() : null }); hop.close(); note('Đã lưu mức phát và ghi nhật ký.'); await render(); } catch (y) { loi.textContent = y.message; b.disabled = false; }
     };
     hop.showModal();
   }

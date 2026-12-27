@@ -2006,6 +2006,8 @@ Bạn đang tự khóa đặt cược nên không mua được.|Vous avez bloqu�
 Bạn đang tự khóa đặt cược nên không nạp được. Rút vẫn được.|Vous avez bloqué vos mises, la recharge est donc impossible. Le retrait reste possible.
 Bạn đang tự khóa đặt cược nên không nạp được. Phần chip còn điều kiện cược chưa rút được cho tới khi cược đủ.|Vous avez bloqué vos mises, la recharge est donc impossible. Les jetons encore soumis à une condition de mise ne sont retirables qu'une fois celle-ci remplie.
 Khuyến mãi vừa đổi. Xem lại điều kiện rồi nhận.|La promotion vient de changer. Relisez les conditions, puis acceptez-la.
+Gói này vừa đổi giá hoặc số chip. Xem lại rồi hãy mua.|Le prix ou le nombre de jetons de ce pack vient de changer. Vérifiez avant d'acheter.
+Lần bấm trước đã đăng ký xong, lần này không mua thêm.|Votre appui précédent avait déjà abouti ; rien de plus n'a été acheté cette fois.
 Vượt hạn mức trong ngày của người chơi.|Dépasse la limite journalière du joueur.
 Vượt hạn mức trong tháng của người chơi.|Dépasse la limite mensuelle du joueur.
 Trang này chỉ tạo giao dịch thử trong bản DEV, không nối với ngân hàng nào.|Cette page crée seulement des transactions d'essai dans la version DEV et n'est reliée à aucune banque.

@@ -84,7 +84,7 @@ async function tai(xong) {
     moi('ma', x => lam('km/khoa', { ma: x.ma, khoa: !!x.k }, () => 'Đã lưu.'));
     $('bo').onsubmit = e => {
       e.preventDefault(); const f = e.target.elements, v = n => f[n].value;
-      lam('km/bo', { bo: { id: sua?.id, ten: v('ten'), reward: v('reward'), amount: +v('amount'), luot: +v('luot'), moiDaiLy: +v('moiDaiLy'), tong: +v('tong'), moiNguoi: +v('moiNguoi'), tu: v('tu'), den: v('den'), chiNhanh: f.chiNhanh.checked, bat: f.bat.checked, caps: [...e.target.querySelectorAll('[name=cap]:checked')].map(x => +x.value), dl: v('dl').split(',').map(x => x.trim()).filter(Boolean) } }, () => { sua = null; return 'Đã lưu bộ mã.'; }, e.target);
+      lam('km/bo', { bo: { id: sua?.id, cu: sua?.cu, ten: v('ten'), reward: v('reward'), amount: +v('amount'), luot: +v('luot'), moiDaiLy: +v('moiDaiLy'), tong: +v('tong'), moiNguoi: +v('moiNguoi'), tu: v('tu'), den: v('den'), chiNhanh: f.chiNhanh.checked, bat: f.bat.checked, caps: [...e.target.querySelectorAll('[name=cap]:checked')].map(x => +x.value), dl: v('dl').split(',').map(x => x.trim()).filter(Boolean) } }, () => { sua = null; return 'Đã lưu bộ mã.'; }, e.target);
     };
     if ($('boMoi')) $('boMoi').onclick = () => { sua = null; tai($('bo')); };
     $('chiDinh').onsubmit = e => { e.preventDefault(); const ten = e.target.elements.ten.value.trim(), reason = ten && prompt('Lý do (3 đến 200 ký tự):', ''); if (reason) lam('km/daily', { ten, chon: true, reason }, () => 'Đã chỉ định đại lý.', e.target); };

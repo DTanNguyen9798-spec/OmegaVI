@@ -74,8 +74,10 @@ function noi() {
   nghe('khoa', g => pha('khoa', g)); nghe('mo', g => { pha('mo', g); S.kq = g.kq; S.cau = g.cau; });
   nghe('nghi', g => { apKhoang(g.muc); pha('nghi', g); }); nghe('ngat', () => bao('Ván này bị ngắt, chip đặt đã được hoàn.'));
   es.addEventListener('het', () => { es.close(); S.pha = 'noi'; ve(); api('nr/vip').then(r => r.vip?.ban ? setTimeout(noi, 3000) : hetHang(true)).catch(loiTrang); }); // may chu dong ban: mat hang, hay phien da het
-  es.onerror = () => { S.pha = 'noi'; if ($('ban')) ve(); };
+  // readyState 2: may chu tu choi (qua dong, het phien, mat hang), EventSource khong tu noi lai
+  const e0 = es; es.onerror = () => { if (es !== e0) return; S.pha = 'noi'; if ($('ban')) ve(); if (e0.readyState === 2) setTimeout(noiLai, 3000 + Math.random() * 2000); };
 }
+const noiLai = () => api('nr/vip').then(r => r.vip?.ban ? noi() : hetHang(true)).catch(e => e.status === 401 ? loiTrang(e) : setTimeout(noiLai, 5000 + Math.random() * 5000));
 // Khong vao duoc ban rieng: noi ro, va van cho mang chip con o ban ve vi (chip o ban chung mot so voi moi ban Casino Live). mat: vua mat hang luc dang ngoi
 async function hetHang(mat) {
   $('trang').innerHTML = `<div class="card">${mat ? '<p>Hạng của bạn đã đổi nên bạn không còn vào được bàn riêng.</p>' : ''}<p>Bàn riêng mở từ hạng Vàng. Bàn Rồng Hổ chung có cùng luật và tỉ lệ trả.</p></div>

@@ -2006,6 +2006,8 @@ Bạn đang tự khóa đặt cược nên không mua được.|Je hebt je inzet
 Bạn đang tự khóa đặt cược nên không nạp được. Rút vẫn được.|Je hebt je inzetten geblokkeerd, dus kun je niet storten. Opnemen kan nog.
 Bạn đang tự khóa đặt cược nên không nạp được. Phần chip còn điều kiện cược chưa rút được cho tới khi cược đủ.|Je hebt je inzetten geblokkeerd, dus kun je niet storten. Chips met een inzetvoorwaarde kun je pas opnemen als die is vervuld.
 Khuyến mãi vừa đổi. Xem lại điều kiện rồi nhận.|De actie is net gewijzigd. Bekijk de voorwaarden opnieuw en claim daarna.
+Gói này vừa đổi giá hoặc số chip. Xem lại rồi hãy mua.|De prijs of het aantal chips van dit pakket is net gewijzigd. Bekijk het opnieuw voordat je koopt.
+Lần bấm trước đã đăng ký xong, lần này không mua thêm.|Je vorige tik was al geslaagd; er is nu niets extra gekocht.
 Vượt hạn mức trong ngày của người chơi.|Boven de daglimiet van de speler.
 Vượt hạn mức trong tháng của người chơi.|Boven de maandlimiet van de speler.
 Trang này chỉ tạo giao dịch thử trong bản DEV, không nối với ngân hàng nào.|Deze pagina maakt alleen testtransacties in de DEV-build en is met geen enkele bank verbonden.

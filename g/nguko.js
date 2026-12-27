@@ -2006,6 +2006,8 @@ Bạn đang tự khóa đặt cược nên không mua được.|베팅을 직접
 Bạn đang tự khóa đặt cược nên không nạp được. Rút vẫn được.|베팅을 직접 잠근 상태라 입금할 수 없습니다. 출금은 가능합니다.
 Bạn đang tự khóa đặt cược nên không nạp được. Phần chip còn điều kiện cược chưa rút được cho tới khi cược đủ.|베팅을 직접 잠근 상태라 입금할 수 없습니다. 베팅 조건이 남은 칩은 조건을 채울 때까지 출금할 수 없습니다.
 Khuyến mãi vừa đổi. Xem lại điều kiện rồi nhận.|프로모션이 방금 변경되었습니다. 조건을 다시 확인한 뒤 받으세요.
+Gói này vừa đổi giá hoặc số chip. Xem lại rồi hãy mua.|이 패키지의 가격 또는 칩 수가 방금 변경되었습니다. 다시 확인한 뒤 구매하세요.
+Lần bấm trước đã đăng ký xong, lần này không mua thêm.|이전 클릭으로 이미 등록되었습니다. 이번에는 추가로 구매되지 않았습니다.
 Vượt hạn mức trong ngày của người chơi.|플레이어의 일일 한도를 넘습니다.
 Vượt hạn mức trong tháng của người chơi.|플레이어의 월간 한도를 넘습니다.
 Trang này chỉ tạo giao dịch thử trong bản DEV, không nối với ngân hàng nào.|이 페이지는 DEV판에서 테스트 거래만 만들며 어떤 은행과도 연결되지 않습니다.

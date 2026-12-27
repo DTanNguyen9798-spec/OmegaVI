@@ -2006,6 +2006,8 @@ Bạn đang tự khóa đặt cược nên không mua được.|Taruhanmu sedang
 Bạn đang tự khóa đặt cược nên không nạp được. Rút vẫn được.|Taruhanmu sedang kamu kunci, jadi tidak bisa setor. Tarik tetap bisa.
 Bạn đang tự khóa đặt cược nên không nạp được. Phần chip còn điều kiện cược chưa rút được cho tới khi cược đủ.|Taruhanmu sedang kamu kunci, jadi tidak bisa setor. Chip yang masih punya syarat taruhan belum bisa ditarik sampai syaratnya terpenuhi.
 Khuyến mãi vừa đổi. Xem lại điều kiện rồi nhận.|Promo baru saja berubah. Periksa lagi syaratnya, lalu klaim.
+Gói này vừa đổi giá hoặc số chip. Xem lại rồi hãy mua.|Harga atau jumlah chip paket ini baru saja berubah. Periksa lagi sebelum membeli.
+Lần bấm trước đã đăng ký xong, lần này không mua thêm.|Ketukan sebelumnya sudah berhasil mendaftar; kali ini tidak ada pembelian tambahan.
 Vượt hạn mức trong ngày của người chơi.|Melebihi batas harian pemain.
 Vượt hạn mức trong tháng của người chơi.|Melebihi batas bulanan pemain.
 Trang này chỉ tạo giao dịch thử trong bản DEV, không nối với ngân hàng nào.|Halaman ini hanya membuat transaksi uji di versi DEV dan tidak terhubung ke bank mana pun.

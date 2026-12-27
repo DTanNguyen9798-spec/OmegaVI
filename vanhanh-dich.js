@@ -247,6 +247,8 @@ Bạn đang tự khóa đặt cược nên không mua được.|You have locked 
 Bạn đang tự khóa đặt cược nên không nạp được. Rút vẫn được.|You have locked your own betting, so you cannot top up. You can still withdraw.
 Bạn đang tự khóa đặt cược nên không nạp được. Phần chip còn điều kiện cược chưa rút được cho tới khi cược đủ.|You have locked your own betting, so you cannot top up. Chips still under a wagering requirement cannot be withdrawn until it is met.
 Khuyến mãi vừa đổi. Xem lại điều kiện rồi nhận.|The promotion has just changed. Check the terms again, then claim.
+Gói này vừa đổi giá hoặc số chip. Xem lại rồi hãy mua.|The price or chip amount of this package has just changed. Check it again before buying.
+Lần bấm trước đã đăng ký xong, lần này không mua thêm.|Your previous tap already signed you up; nothing more was bought this time.
 Vượt hạn mức trong ngày của người chơi.|Over the player's daily limit.
 Vượt hạn mức trong tháng của người chơi.|Over the player's monthly limit.
 Trang này chỉ tạo giao dịch thử trong bản DEV, không nối với ngân hàng nào.|This page only creates test transactions in the DEV build and is not connected to any bank.
