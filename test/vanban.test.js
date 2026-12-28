@@ -10,7 +10,7 @@ const hinh = chu => chu.trim().split('\n').map(l => l === '@dev' ? l : /^[~^]?(#
 const ma = chu => [...chu.matchAll(/`([^`]*)`/g)].map(m => m[1]).sort();
 
 test('mọi ngôn ngữ của trang đều có bản dịch đủ từng mục, từng dòng như bản tiếng Việt', () => {
-  assert.deepEqual([...vm.runInNewContext(doc('g/en.js') + ';NGU_DS.map(x => x[0])', { localStorage: { getItem: () => null } })], ['vi', ...MA]);
+  assert.deepEqual([...vm.runInNewContext(doc('g/en.js').replace(/\/\*\{DEV\*\/[^]*?\/\*LIVE:([^]*?)\}\*\//g, (_, t) => t) + ';NGU_DS.map(x => x[0])', { localStorage: { getItem: () => null } })], ['vi', ...MA]);
   for (const m of MA) assert.ok(G.includes(`vb${m}.js`), m);
   assert.ok(TRANG.includes('vanban.js')); for (const m of ['vi', ...MA]) assert.match(doc('vanban.js'), new RegExp(`\\['${m}', `));
   const khoa = [...new Set(['dieukhoan', 'riengtu'].flatMap(f => [...doc(f + '.html').matchAll(/data-k="(\w+)"/g)].map(x => x[1])).concat('cu', 'dv_ten', 'dv_diachi', 'dv_lienhe', 'dv_maychu'))];

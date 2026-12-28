@@ -98,7 +98,7 @@ test('gói LIVE: từ điển bỏ câu chỉ có ở trang DEV, giữ đủ câ
     for (const re of [/'([^'\n]{2,300})'/g, /"([^"\n]{2,300})"/g, /`([^`]{2,300})`/g, />([^<>`]{2,300})[<`]/g, /([^<>`'"\n]{2,300})</g]) for (const [, x] of s.matchAll(re)) chuoi.add(x.trim());
   }
   assert.ok(chuoi.has('Dữ liệu không hợp lệ') && chuoi.size > 2000);
-  const mo = (goc, f) => { const c = { localStorage: { getItem: () => f.slice(3, -3) }, window: {} }; vm.createContext(c); vm.runInContext(doc(path.join(goc, 'g/en.js')) + ';this.d = enDich; this.m = enMap;', c); c.nap = 0; vm.runInContext(`{ const g = nguNap; nguNap = b => { this.nap = b; g(b); }; }` + doc(path.join(goc, 'g', f)), c); return c; };
+  const mo = (goc, f) => { const c = { localStorage: { getItem: () => f.slice(3, -3) }, window: {} }; vm.createContext(c); vm.runInContext(doc(path.join(goc, 'g/en.js')).replace(/\/\*\{DEV\*\/[^]*?\/\*LIVE:([^]*?)\}\*\//g, (_, t) => t) + ';this.d = enDich; this.m = enMap;', c); c.nap = 0; vm.runInContext(`{ const g = nguNap; nguNap = b => { this.nap = b; g(b); }; }` + doc(path.join(goc, 'g', f)), c); return c; };
   for (const f of ngu) {
     const a = mo(ROOT, f), b = mo(ra, f), co = new Set(dong(b.nap).map(khoa));
     assert.deepEqual([...en].filter(k => !co.has(k)), [], f + ' thiếu câu LIVE'); assert.deepEqual(rieng.filter(k => co.has(k)), [], f + ' còn câu DEV');

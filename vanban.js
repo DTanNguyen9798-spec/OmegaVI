@@ -2,7 +2,7 @@
 // Dung DOM va textContent, khong ghep chuoi html. Dang chu: "## " muc, "- " gach dau dong, con lai la doan; dau dong "~" chi LIVE, "^" chi DEV; dong "@dev" mo phan chi DEV; `ma` thanh <code>
 (() => {
   const DS = [['vi', 'Tiếng Việt'], ['en', 'English'], ['zhcn', '简体中文', 'zh-Hans'], ['zhtw', '繁體中文', 'zh-Hant'], ['hi', 'हिन्दी'], ['es', 'Español'], ['fr', 'Français'], ['ar', 'العربية'], ['bn', 'বাংলা'], ['pt', 'Português'],
-    ['ru', 'Русский'], ['id', 'Bahasa Indonesia'], ['ja', '日本語'], ['de', 'Deutsch'], ['ko', '한국어'], ['th', 'ไทย'], ['nl', 'Nederlands'], ['pap', 'Papiamentu']];
+    ['ru', 'Русский'], ['id', 'Bahasa Indonesia'], ['ja', '日本語'], ['de', 'Deutsch'], ['ko', '한국어'], ['th', 'ไทย'], ['nl', 'Nederlands'], ['pap', 'Papiamentu']]/*{DEV*/.filter(x => ['vi', 'en', 'zhcn', 'zhtw', 'ja', 'ko', 'th', 'ru'].includes(x[0]))/*LIVE:}*/;
   let ngu = 'vi';
   try { const v = localStorage.getItem('omegavi_lang'); if (DS.some(x => x[0] === v)) ngu = v; } catch {}
   const chon = document.getElementById('ngu');

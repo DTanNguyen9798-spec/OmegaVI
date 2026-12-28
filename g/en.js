@@ -2108,7 +2108,8 @@ Xung EMP|EMP pulse
 Lý do|Reason
 `;
 const NGU_DS = [['vi', 'Tiếng Việt'], ['en', 'English'], ['zhcn', '简体中文', 'zh-Hans'], ['zhtw', '繁體中文', 'zh-Hant'], ['hi', 'हिन्दी'], ['es', 'Español'], ['fr', 'Français'], ['ar', 'العربية'], ['bn', 'বাংলা'], ['pt', 'Português'],
-  ['ru', 'Русский'], ['id', 'Bahasa Indonesia'], ['ja', '日本語'], ['de', 'Deutsch'], ['ko', '한국어'], ['th', 'ไทย'], ['nl', 'Nederlands'], ['pap', 'Papiamentu']];
+  ['ru', 'Русский'], ['id', 'Bahasa Indonesia'], ['ja', '日本語'], ['de', 'Deutsch'], ['ko', '한국어'], ['th', 'ไทย'], ['nl', 'Nederlands'], ['pap', 'Papiamentu']]/*{DEV*/.filter(x => ['vi', 'en', 'zhcn', 'zhtw', 'ja', 'ko', 'th', 'ru'].includes(x[0]))/*LIVE:}*/;
+// Ban DEV chi giu 8 ma tren (tieng Viet, Anh, Trung hai chu, Nhat, Han, Thai, Nga); goi LIVE (dong-goi.js) giu du. Khmer, Lao chua co tep g/ngu*.js nen chua dua vao.
 // Chua chon (hoac ma la) thi tieng Viet
 const NGU = (() => { try { const v = localStorage.getItem('omegavi_lang'); return NGU_DS.some(x => x[0] === v) ? v : 'vi'; } catch { return 'vi'; } })();
 const DAU = /[À-ÖØ-öø-ÿĂăĐđĨĩŨũƠơƯưẠ-ỹ]/, SO = /\d+(?:[.,]\d+)*/g;

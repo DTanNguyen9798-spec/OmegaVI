@@ -2,7 +2,8 @@ const test = require('node:test'), assert = require('node:assert'), fs = require
 const doc = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
 const nap = ngu => {
   const c = { localStorage: { getItem: () => ngu }, window: {} };
-  vm.createContext(c); vm.runInContext(doc('g/en.js') + ';this.enDich=enDich;this.enTu=EN_TU;this.ds=NGU_DS;this.ngu=NGU', c);
+  // Kiem tra ban LIVE (du 18 ma): bo phan /*{DEV*/...*/LIVE:}*/ de ban DEV chi con 8 ma khong anh huong
+  vm.createContext(c); vm.runInContext(doc('g/en.js').replace(/\/\*\{DEV\*\/[^]*?\/\*LIVE:([^]*?)\}\*\//g, (_, t) => t) + ';this.enDich=enDich;this.enTu=EN_TU;this.ds=NGU_DS;this.ngu=NGU', c);
   return c;
 };
 const goc = nap('vi');
