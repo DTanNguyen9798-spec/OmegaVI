@@ -245,7 +245,7 @@ const TILE = (() => {
   // Tro nap sau tep nay (Than Tai, Kho Ngoc, Bai Cao) van phai ghi dong hu khi hu dang bat
   const daGhi = new Set(moiTro().filter(id => PLAY[id]));
   if (typeof addEventListener === 'function') addEventListener('DOMContentLoaded', () => {
-    for (const id of moiTro()) if (PLAY[id] && !daGhi.has(id)) { const ve0 = PLAY[id]; PLAY[id] = (...a) => { const r = ve0(...a); vietHu(id); return r; }; }
+    for (const id of moiTro()) if (PLAY[id] && !daGhi.has(id)) { const ve0 = PLAY[id]; PLAY[id] = (...a) => { const r = ve0(...a); vietHu(id);/*{DEV*/ vietKm(id);/*LIVE:}*/ return r; }; }
   });
 
   // No hu: hien tin va hieu ung sau khi tro dien xong ket qua

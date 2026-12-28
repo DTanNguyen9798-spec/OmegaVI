@@ -277,7 +277,10 @@
       }
       busy = '';
       if (!r.ok) {
-        // lap: lan truoc da mat cau tra loi, nen lan nay bi tu choi (429...) khong co nghia la van chua tinh
+/*{DEV*/        // Vi vua doi o noi khac (nap roi nhan khuyen mai o tab khac): muc tra cua nguoi nay co the cung doi. Lay cau hinh truoc khi nap vi va dong tro,
+        // de tro mo lai la dung muc moi, khong bi tu choi them lan nua vi muc
+        if (r.status === 409 && r.w) { await sync(); if (cur?.id !== goi.uid) return r; }
+/*LIVE:}*/        // lap: lan truoc da mat cau tra loi, nen lan nay bi tu choi (429...) khong co nghia la van chua tinh
         if (!refused(r) && (lap || matMang(r))) { if (!r.status || !matMang(r)) r.error = 'Mất kết nối. Nếu ván đã được tính, số chip sẽ tự cập nhật khi có mạng lại.'; giuTreo(r.error, goi, !!uid); }
 /*{DEV*/        if (r.doiMuc) await sync(); // muc tra cua nguoi nay vua doi (khuyen mai bat dau, het): lay cau hinh moi ngay, dong tro mo lai la dung, khong cho nhip 60 giay
 /*LIVE:}*/        return r;
