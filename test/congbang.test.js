@@ -224,7 +224,9 @@ test('ban VIP: trang gui kem cam ket dang hien va hat, bien lai ghi da nhan cam 
   const q = await goi('POST', 'admin/login', { name: 'quan_ly', pass: 'mat-khau-thu-1' });
   const cau = await goi('POST', 'admin/nr/cau', { reason: 'thử nghiệm', ...structuredClone(NR.CAU), vip: { dong: 100, bac: 200, vang: 300, kimcuong: 400 } }, q.ck); assert.equal(cau.status, 200, cau.json.error);
   await a.goi('POST', 'ch/tuoi', { du18: true });
-  await a.goi('POST', 'nr/chuyen', { uid: a.id, key: crypto.randomUUID(), tk: 1, tien: 500, nd: 'cbv_1' });
+  // nap qua lenh co ma (1.000 đ = 1 chip), du 5.000 chip de gui vao ban
+  const lenh = await a.goi('POST', 'nr/nap', { uid: a.id, key: crypto.randomUUID(), nh: 'Ngân hàng Sao Biển (giả lập)', tien: 5000000 }), le = app.q('SELECT tk, tien, ma FROM nr_lenh WHERE pid = ?').get(a.id); assert.equal(lenh.status, 200, lenh.json.error);
+  const ve = await a.goi('POST', 'nr/chuyen', { uid: a.id, key: crypto.randomUUID(), tk: le.tk, tien: le.tien, nd: le.ma }); assert.equal(ve.status, 200, ve.json.error);
   const nap = await a.goi('POST', 'live/nap', { uid: a.id, ver: app.q('SELECT ver FROM players WHERE id = ?').get(a.id).ver, so: 5000 }); assert.equal(nap.status, 200, nap.json.error);
   const port = app.server.address().port, sse = http.get({ host: '127.0.0.1', port, path: '/api/live/nghe?ban=longho-vip', agent: false, headers: { cookie: a.ck } }, s => { s.resume(); s.on('error', () => {}); }); sse.on('error', () => {}); t.after(() => sse.destroy());
   const b = app.casino.ban['longho-vip']; for (let i = 0; i < 200 && b.pha !== 'dat'; i++) await new Promise(r => setTimeout(r, 10));

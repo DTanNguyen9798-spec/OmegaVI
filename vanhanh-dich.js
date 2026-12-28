@@ -52,6 +52,7 @@ Chúng tôi không bao giờ hỏi mật khẩu, mã OTP hay số thẻ.|We neve
 Đừng gửi những thứ đó.|Do not send them.
 MÔ PHỎNG, KHÔNG THU TIỀN.|SIMULATION, NO MONEY IS CHARGED.
 Giá là USD giả lập, không hỏi số thẻ hay thông tin trả tiền.|Prices are simulated USD; no card number or payment details are asked for.
+Giá là đồng giả lập (# đ = # chip), không hỏi số thẻ hay thông tin trả tiền.|Prices are simulated VND (# VND = # chip); no card number or payment details are asked for.
 Chip chỉ dùng để chơi trong OmegaVI, không đổi ra tiền, quà hay hàng hóa, không chuyển hay bán lại được.|Chips are only for playing in OmegaVI. They cannot be exchanged for money, gifts or goods, transferred or resold.
 Chỉ dành cho người từ # tuổi.|For people aged # and over only.
 Câu hỏi thường gặp|Frequently asked questions
@@ -197,6 +198,7 @@ Gói này vượt hạn mức mua trong ngày của bạn.|This pack is over you
 Gói này vượt hạn mức mua trong tháng của bạn.|This pack is over your monthly purchase limit.
 Đây là lần mua thêm trong ngày, cần xác nhận lại.|This is another purchase today and needs confirmation.
 Hạn mức không vượt # USD một ngày và # USD một tháng.|Limits cannot exceed # USD a day and # USD a month.
+Hạn mức không vượt # triệu đ một ngày và # triệu đ một tháng.|Limits cannot exceed # million VND a day and # million VND a month.
 Chọn thời gian khóa.|Choose a lock period.
 Không có đơn này.|No such order.
 Ví đã quá lớn.|Your wallet is too large.
