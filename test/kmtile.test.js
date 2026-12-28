@@ -162,12 +162,33 @@ test('van muc rieng khong vao phep do muc chung: khong tu ngung tro; van muc chu
   assert.deepEqual(cb(a, 'taixiu'), [true]); assert.deepEqual(cb(a, 'caothap'), [true, true]); assert.deepEqual(cb(b, 'taixiu'), [undefined]);
   assert.equal(MB.doVan(app.q, { taixiu: 0, caothap: 0 }, {}).taixiu.n, 1); assert.equal(MB.doVan(app.q, { taixiu: 0, caothap: 0 }, {}).caothap, undefined);
   // 40.000 van dung ti le 87% cua nguoi dang nhan khuyen mai (chep nguyen dong that, chi doi ma, chip)
-  const chep = p => { app.db.exec('BEGIN'); app.q(`WITH RECURSIVE s(i) AS (SELECT 1 UNION ALL SELECT i + 1 FROM s WHERE i < 40000)
-    INSERT INTO choi_van(pid, ma, tro, luc, cuoc, dat, tra, chip, ver, kq, kb, hu, cb, van) SELECT v.pid, 'chep-' || v.pid || '-' || i, v.tro, v.luc, '{}', 100, CASE WHEN i % 1000 < 487 THEN 179 ELSE 0 END, 0, 0, '{}', NULL, 0, v.cb, 'chep-' || v.pid || '-' || i FROM s, choi_van v WHERE v.pid = ? AND v.tro = 'taixiu'`).run(p.id); app.db.exec('COMMIT'); };
+  const chep = (p, he = 179) => { app.db.exec('BEGIN'); app.q(`WITH RECURSIVE s(i) AS (SELECT 1 UNION ALL SELECT i + 1 FROM s WHERE i < 40000)
+    INSERT INTO choi_van(pid, ma, tro, luc, cuoc, dat, tra, chip, ver, kq, kb, hu, cb, van) SELECT v.pid, 'chep-' || v.pid || '-' || i, v.tro, v.luc, '{}', 100, CASE WHEN i % 1000 < 487 THEN ${he} ELSE 0 END, 0, 0, '{}', NULL, 0, v.cb, 'chep-' || v.pid || '-' || i FROM s, choi_van v WHERE v.pid = ? AND v.tro = 'taixiu'`).run(p.id); app.db.exec('COMMIT'); };
   app.q('UPDATE ngung_tro_bat SET bat = 1').run(); const run = require('../maychoi.js').nap();
   const soi = async () => { const bao = [], cd = CD.gan({ store: app, them: [{ soDo: async () => MB.tinh(app.q, run, { luc: Date.now() }) }], bao: (...x) => bao.push(x) }); await cd.soi(); cd.dong(); return [bao.length, cd.ngungTro()]; };
   chep(a); assert.deepEqual(await soi(), [0, []]);
+  // Trang cong khai khong dem van rieng; nhom rieng do dung muc cua no
+  const kq = MB.tinh(app.q, run, { luc: Date.now() }); assert.equal(kq.tho.taixiu.n, 1); assert.deepEqual(kq.tho.taixiu.rieng.map(x => [x.khoa, x.n, x.muc]), [['taixiu:87', 40001, [87.01, 87.01]]]);
   chep(b); const [n, ngung] = await soi(); assert.ok(n > 0); assert.deepEqual(ngung, ['taixiu'], 'van o muc chung ma tra 87% thi van phai bat duoc');
+});
+
+test('van muc rieng tra lech muc cua chinh no: bao va tu ngung tro, du nhieu van thuong tra dung; dung muc thi khong', async t => {
+  const { app, nguoi, cau, congKm } = await mo(t), a = await nguoi('lech_a'), b = await nguoi('lech_b'), MB = require('../minhbach.js'), CD = require('../dev/caudao.js'), run = require('../maychoi.js').nap();
+  congKm(a.id); cau({ bat: true, diem: 10 }); assert.equal((await a.dat(87)).status, 200); assert.equal((await b.dat(null)).status, 200); app.q('UPDATE ngung_tro_bat SET bat = 1').run();
+  // n van chep tu dong that, moi 1.000 van co 500 van thang duoc he chip: ti le tra he / 200
+  const chep = (p, n, he) => app.q(`WITH RECURSIVE s(i) AS (SELECT 1 UNION ALL SELECT i + 1 FROM s WHERE i < ${n})
+    INSERT INTO choi_van(pid, ma, tro, luc, cuoc, dat, tra, chip, ver, kq, kb, hu, cb, van) SELECT v.pid, 'chep-' || v.pid || '-' || i, v.tro, v.luc, '{}', 100, CASE WHEN i % 2 THEN ${he} ELSE 0 END, 0, 0, '{}', NULL, 0, v.cb, 'chep-' || v.pid || '-' || i FROM s, choi_van v WHERE v.pid = ? AND v.tro = 'taixiu' AND v.ma NOT LIKE 'chep-%'`).run(p.id);
+  const xoa = p => app.q("DELETE FROM choi_van WHERE pid = ? AND ma LIKE 'chep-%'").run(p.id), dot = () => app.q('SELECT tro FROM cau_dao').all().map(x => x.tro);
+  const soi = async () => { const bao = [], mb = MB.tinh(app.q, run, { luc: Date.now() }), cd = CD.gan({ store: app, them: [{ soDo: async () => mb }], bao: (...x) => bao.push(x) }); await cd.soi(); cd.dong(); return [bao, cd.ngungTro()]; };
+  chep(b, 100000, 194); chep(a, 40000, 174); assert.deepEqual(await soi(), [[], []]);
+  xoa(a); chep(a, 6000, 240); let [bao, ngung] = await soi(); assert.deepEqual(ngung, ['taixiu'], 'tra 120% o muc rieng 87%'); assert.deepEqual(dot(), ['taixiu:87']);
+  assert.match(bao[0][2], /Tài Xỉu \(các ván ở mức riêng 87%\) .*cao hơn mức riêng: đo được 1(19,98|20,01)%.* qua 6\.001 ván, mức riêng 87,01%/); assert.match(bao[1][2], /đang trả cao hơn mức riêng/); assert.doesNotMatch(JSON.stringify(bao), /lech_a/);
+  assert.deepEqual([(await soi())[0], MB.tinh(app.q, run).tho.taixiu.rieng.length], [[], 1], 'cung mot dot khong bao lai');
+  // Mo lai: chi xet van sau luc mo
+  app.q('UPDATE ngung_tro SET co = NULL, mo = ?').run(Date.now()); await new Promise(x => setTimeout(x, 5)); assert.deepEqual((await soi())[1], []);
+  // Tra thap hon muc rieng cung bat; het van rieng thi dot cu bo
+  app.q('DELETE FROM ngung_tro').run(); xoa(a); chep(a, 40000, 100); [bao, ngung] = await soi(); assert.deepEqual(ngung, ['taixiu']); assert.match(bao.at(-1)[2], /thấp hơn mức riêng/);
+  app.q('DELETE FROM choi_van WHERE pid = ?').run(a.id); await soi(); assert.deepEqual(dot(), []);
 });
 
 test('nghi thang qua may (datk.js): van mo o muc rieng cao hon thi so voi muc cua van do, khong bao oan', () => {

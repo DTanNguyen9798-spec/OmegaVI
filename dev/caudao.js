@@ -2,6 +2,7 @@
 // Chu bat cong tac (mac dinh TAT) thi tro lech qua nguong NGUNG, chat hon nguong bao, tu ngung nhan cuoc: khong mo van moi, van dang do choi not va tra dung nhu khi quan tri tam dong tro.
 // Ngung bang cach them tro vao danh sach dong cua server.js (dongTro), khong ghi vao cau hinh: ai co quyen dong mo tro cung khong mo duoc, chi Chu mo o muc "Tự ngừng trò" (dev/caudao-quantri.js).
 // So do lay nguyen tu minhbach.js (van that cua nguoi that trong 28 ngay, tinh tu lan doi ti le gan nhat); o day chi so voi muc cong bo.
+// Van o muc rieng cua nguoi choi (dev/kmtile.js) la nhom khac, moi (tro, muc) mot nhom, so voi dung muc cua no: gop chung thi hoac bao oan, hoac bi van thuong che mat.
 // Khong can du so nguoi nhu trang cong khai: mot nguoi tim ra lo cung phai thay. Canh bao chi co ten tro, so do, so van.
 // Nguong va so lieu mo phong: docs/thieu-gi-de-van-hanh.md muc 4.3 y 14.
 const { uocLuong } = require('../minhbach.js'), { GAMES } = require('../server.js');
@@ -42,37 +43,42 @@ function phaiNgung(s, { thap, cao, dao, le }) {
 
 function gan({ store, them, bao, Err, admin, reason }, { nhip = NHIP, dau = DAU } = {}) {
   const { db, q, tx, audit } = store, pt = v => `${(v * 100).toLocaleString('vi-VN', { maximumFractionDigits: 2 })}%`;
-  db.exec('CREATE TABLE IF NOT EXISTS cau_dao(tro TEXT PRIMARY KEY, chieu INTEGER NOT NULL, luc INTEGER NOT NULL)'); // cac dot lech dang mo, giu qua lan mo may
+  db.exec('CREATE TABLE IF NOT EXISTS cau_dao(tro TEXT PRIMARY KEY, chieu INTEGER NOT NULL, luc INTEGER NOT NULL)'); // cac dot lech dang mo, giu qua lan mo may. tro: ma tro, hoac 'ma tro:muc' cho nhom van o muc rieng
   // co: ly do dang ngung, NULL la dang nhan cuoc. mo: lan Chu mo lai gan nhat, tu do chi xet cac van sau luc ay (khong thi van cu trong 28 ngay lam ngung lai ngay)
   db.exec('CREATE TABLE IF NOT EXISTS ngung_tro(tro TEXT PRIMARY KEY, co TEXT, luc INTEGER, mo INTEGER NOT NULL DEFAULT 0); CREATE TABLE IF NOT EXISTS ngung_tro_bat(id INTEGER PRIMARY KEY CHECK(id = 1), bat INTEGER NOT NULL); INSERT OR IGNORE INTO ngung_tro_bat VALUES(1, 0)');
   const bat = () => !!q('SELECT bat FROM ngung_tro_bat').get().bat, ngungTro = () => q('SELECT tro FROM ngung_tro WHERE co IS NOT NULL').all().map(x => x.tro), tenTro = id => GAMES.find(g => g.id === id)?.name ?? id;
   // Cau noi so do, dung chung cho canh bao va ly do ngung
-  const cauDo = (s, k) => { const { tiLe, sai } = uocLuong(s); return `đo được ${pt(tiLe)}${sai === null ? '' : ` (sai số ${pt(sai)})`} qua ${s.n.toLocaleString('vi-VN')} ván, mức công bố ${k.thap === null ? 'cao nhất ' : k.thap === k.cao ? '' : `${pt(k.thap)} đến `}${pt(k.cao)}`; };
+  const cauDo = (s, k) => { const { tiLe, sai } = uocLuong(s); return `đo được ${pt(tiLe)}${sai === null ? '' : ` (sai số ${pt(sai)})`} qua ${s.n.toLocaleString('vi-VN')} ván, ${k.goi} ${k.thap === null ? 'cao nhất ' : k.thap === k.cao ? '' : `${pt(k.thap)} đến `}${pt(k.cao)}`; };
   // Goi trong giao dich cua soi()
-  function xetNgung(x, k, s, luc) {
+  function xetNgung(x, ten, k, s, luc) {
     const cu = q('SELECT co, mo FROM ngung_tro WHERE tro = ?').get(x.id);
     if (cu?.co != null || luc <= (cu?.mo ?? 0)) return; // so do chup truoc luc mo lai thi bo
     const do_ = s.lai ?? s, chieu = phaiNgung(do_, k); if (!chieu) return;
-    const nd = `đang trả ${chieu > 0 ? 'cao' : 'thấp'} hơn mức công bố: ${cauDo(do_, k)}`;
+    const nd = `đang trả ${chieu > 0 ? 'cao' : 'thấp'} hơn ${k.goi}: ${cauDo(do_, k)}`;
     q('INSERT INTO ngung_tro(tro, co, luc) VALUES(?, ?, ?) ON CONFLICT(tro) DO UPDATE SET co = excluded.co, luc = excluded.luc').run(x.id, nd, Date.now());
-    audit('(máy chủ)', 'Tự ngừng nhận cược một trò', `${x.ten} ${nd}`);
-    bao(`lech_so_tra:${x.id}`, true, `Đã tự ngừng nhận cược ở ${x.ten} vì ${nd}. Ván đang dở vẫn chơi nốt được. Chỉ Chủ mở lại được, ở mục Tự ngừng trò.`); // ma bat dau bang lech_so: ngung lan nua trong ngay thi hien lai la chua xem (phongthu.js)
+    audit('(máy chủ)', 'Tự ngừng nhận cược một trò', `${ten} ${nd}`);
+    bao(`lech_so_tra:${x.id}`, true, `Đã tự ngừng nhận cược ở ${ten} vì ${nd}. Ván đang dở vẫn chơi nốt được. Chỉ Chủ mở lại được, ở mục Tự ngừng trò.`); // ma bat dau bang lech_so: ngung lan nua trong ngay thi hien lai la chua xem (phongthu.js)
   }
   let dong = false;
   async function soi() {
     const kq = await them.find(x => x.soDo).soDo(); if (dong) return;
     tx(() => {
       const tuNgung = bat();
-      for (const x of kq.tro) {
-        const k = khoang(x), s = kq.tho[x.id]; if (!k) continue;
-        if (tuNgung) xetNgung(x, k, s, kq.luc);
-        let cu = q('SELECT chieu, luc FROM cau_dao WHERE tro = ?').get(x.id);
-        if (cu && s.doi > cu.luc) { q('DELETE FROM cau_dao WHERE tro = ?').run(x.id); cu = null; } // vua doi ti le: do lai tu dau, dot cu khong con nghia
+      // Het van o mot muc rieng (qua 28 ngay, doi ti le) thi khong con gi de xet: bo dot cua nhom do
+      const con = new Set(Object.values(kq.tho).flatMap(s => (s.rieng ?? []).map(r => r.khoa)));
+      for (const { tro } of q("SELECT tro FROM cau_dao WHERE instr(tro, ':') > 0").all()) if (!con.has(tro)) q('DELETE FROM cau_dao WHERE tro = ?').run(tro);
+      const nhom = kq.tro.flatMap(x => [{ x, khoa: x.id, ten: x.ten, k: khoang(x), goi: 'mức công bố', s: kq.tho[x.id] },
+        ...(kq.tho[x.id].rieng ?? []).map(s => ({ x, khoa: s.khoa, ten: `${x.ten} (các ván ở mức riêng ${s.ten})`, k: khoang({ ...x, muc: s.muc }), goi: 'mức riêng', s }))]);
+      for (const { x, khoa, ten, k: k0, goi, s } of nhom) {
+        if (!k0) continue; const k = { ...k0, goi };
+        if (tuNgung) xetNgung(x, ten, k, s, kq.luc);
+        let cu = q('SELECT chieu, luc FROM cau_dao WHERE tro = ?').get(khoa);
+        if (cu && s.doi > cu.luc) { q('DELETE FROM cau_dao WHERE tro = ?').run(khoa); cu = null; } // vua doi ti le: do lai tu dau, dot cu khong con nghia
         const moi = xet(s, k, cu?.chieu); if (moi === null || moi === (cu?.chieu ?? 0)) continue;
         const so = cauDo(s, k);
-        if (!moi) { q('DELETE FROM cau_dao WHERE tro = ?').run(x.id); bao(`tra_ve:${x.id}`, false, `Tỉ lệ trả của ${x.ten} đã về gần mức công bố: ${so}.`); continue; }
-        q('INSERT INTO cau_dao VALUES(?, ?, ?) ON CONFLICT(tro) DO UPDATE SET chieu = excluded.chieu, luc = excluded.luc').run(x.id, moi, Date.now());
-        bao(`tra_lech:${x.id}`, true, `${x.ten} đang trả ${moi > 0 ? 'cao' : 'thấp'} hơn mức công bố: ${so}. ${ngungTro().includes(x.id) ? 'Trò đã ngừng nhận cược' : 'Trò vẫn chạy bình thường'}, hãy kiểm tra luật và bảng trả.`);
+        if (!moi) { q('DELETE FROM cau_dao WHERE tro = ?').run(khoa); bao(`tra_ve:${khoa}`, false, `Tỉ lệ trả của ${ten} đã về gần ${goi}: ${so}.`); continue; }
+        q('INSERT INTO cau_dao VALUES(?, ?, ?) ON CONFLICT(tro) DO UPDATE SET chieu = excluded.chieu, luc = excluded.luc').run(khoa, moi, Date.now());
+        bao(`tra_lech:${khoa}`, true, `${ten} đang trả ${moi > 0 ? 'cao' : 'thấp'} hơn ${goi}: ${so}. ${ngungTro().includes(x.id) ? 'Trò đã ngừng nhận cược' : 'Trò vẫn chạy bình thường'}, hãy kiểm tra luật và bảng trả.`);
       }
     });
   }

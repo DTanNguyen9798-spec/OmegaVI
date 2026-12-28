@@ -19,21 +19,22 @@ function uocLuong({ n, d, t, dd, tt, dt }) {
 }
 
 // Hai chi muc du cot de khong phai mo dong choi_van (moi dong vai KB): 300.000 van doc het 0,4 giay thay vi hon 5 giay
-// RIENG: van mo o muc rieng cua nguoi do (ti le rieng, khuyen mai: dev/kmtile.js), khac muc chung luc mo. Khong do chung voi muc cong bo, neu khong dev/caudao.js tuong tro tra lech
+// RIENG: van mo o muc rieng cua nguoi do (ti le rieng, khuyen mai: dev/kmtile.js), khac muc chung luc mo. Khong do chung voi muc cong bo, neu khong dev/caudao.js tuong tro tra lech; do rieng theo tung muc (cb.ap.tile) cho dev/caudao.js
 const EP = `instr(cb, '"ep":true') > 0`, RIENG = `instr(cb, '"rieng":true') > 0`, CHI_MUC = `CREATE INDEX IF NOT EXISTS choi_van_mb ON choi_van(pid, van, tro, luc, dat, tra, kb) WHERE van IS NOT NULL; CREATE INDEX IF NOT EXISTS choi_van_ep ON choi_van(pid, van) WHERE ${EP}; CREATE INDEX IF NOT EXISTS choi_van_rieng ON choi_van(pid, van) WHERE ${RIENG}`;
 
-// Van that cua nguoi that tu moc cua tung tro. moc: { tro: ms }, banThem: { ma ban Live rieng: ma tro }
+// Van that cua nguoi that tu moc cua tung tro. moc: { tro: ms }, banThem: { ma ban Live rieng: ma tro }. Khoa tra ve: ma tro la van o muc chung, 'ma tro:muc' (vd. taixiu:87) la van o muc rieng do
 function doVan(q, moc, banThem) {
   const AI = "pid IN (SELECT id FROM players WHERE loai = 'nguoi' AND id NOT IN (SELECT pid FROM dev_tk) AND id NOT IN (SELECT pid FROM dev_xoa))", M = 'm(tro, luc) AS MATERIALIZED (SELECT key, value FROM json_each(?))';
   const TONG = 'COUNT(*) n, TOTAL(d) d, TOTAL(t) t, TOTAL(1.0 * d * d) dd, TOTAL(1.0 * t * t) tt, TOTAL(1.0 * d * t) dt', ds = JSON.stringify(moc), ra = {};
   const cua = tro => ra[tro] ||= { n: 0, d: 0, t: 0, dd: 0, tt: 0, dt: 0, ai: new Map() }; // ai: pid -> [chip dat, so van co dat]
   const cong = (tro, x) => { const o = cua(tro); for (const k of ['n', 'd', 't', 'dd', 'tt', 'dt']) o[k] += x[k]; return o; };
   const gop = (o, x) => { const a = o.ai.get(x.pid) || [0, 0]; o.ai.set(x.pid, [a[0] + x.d, a[1] + x.n]); };
-  // Van nhieu buoc va me ca gom moi dong cung ma van. Bo van con do, va ca van neu co buoc nao bi ep (kich ban, sap bai, quan tri danh thay) hay mo o muc rieng
+  // Van nhieu buoc va me ca gom moi dong cung ma van. Bo van con do, va ca van neu co buoc nao bi ep (kich ban, sap bai, quan tri danh thay)
   for (const x of q(`WITH ${M}, dang AS (SELECT json_extract(g, '$.van') van FROM choi_do WHERE json_extract(g, '$.van') IS NOT NULL),
-      e AS (SELECT van FROM choi_van INDEXED BY choi_van_ep WHERE ${EP} UNION ALL SELECT van FROM choi_van INDEXED BY choi_van_rieng WHERE ${RIENG}),
-      v AS (SELECT tro, pid, MIN(luc) luc, SUM(dat) d, SUM(tra) t, MAX(kb IS NOT NULL) ep FROM choi_van INDEXED BY choi_van_mb WHERE van IS NOT NULL AND van NOT IN (SELECT van FROM dang) AND van NOT IN (SELECT van FROM e WHERE van IS NOT NULL) AND ${AI} GROUP BY pid, van)
-    SELECT v.tro, v.pid, ${TONG} FROM v JOIN m ON m.tro = v.tro WHERE v.luc >= m.luc AND v.ep = 0 AND v.d > 0 GROUP BY v.tro, v.pid`).all(ds)) gop(cong(x.tro, x), x);
+      e AS (SELECT van FROM choi_van INDEXED BY choi_van_ep WHERE ${EP}),
+      r AS MATERIALIZED (SELECT van, ':' || COALESCE(MAX(json_extract(cb, '$.ap.tile')), '') muc FROM choi_van INDEXED BY choi_van_rieng WHERE ${RIENG} AND van IS NOT NULL GROUP BY van),
+      v AS (SELECT van, tro, pid, MIN(luc) luc, SUM(dat) d, SUM(tra) t, MAX(kb IS NOT NULL) ep FROM choi_van INDEXED BY choi_van_mb WHERE van IS NOT NULL AND van NOT IN (SELECT van FROM dang) AND van NOT IN (SELECT van FROM e WHERE van IS NOT NULL) AND ${AI} GROUP BY pid, van)
+    SELECT v.tro || COALESCE(r.muc, '') tro, v.pid, ${TONG} FROM v JOIN m ON m.tro = v.tro LEFT JOIN r ON r.van = v.van WHERE v.luc >= m.luc AND v.ep = 0 AND v.d > 0 GROUP BY v.tro, r.muc, v.pid`).all(ds)) gop(cong(x.tro, x), x);
   // Casino Live: ca ban chung mot ket qua nen mot van cua ban la MOT quan sat, khong phai moi nguoi mot quan sat
   const coLive = q("SELECT 1 FROM sqlite_master WHERE name = 'lv_cuoc'").get(), ban = JSON.stringify(banThem);
   const LIVE = `${M}, b(ban, tro) AS (SELECT key, value FROM json_each(?)), c AS (SELECT COALESCE(b.tro, l.ban) tro, l.ban, l.van, l.pid, l.dat, l.tra FROM lv_cuoc l LEFT JOIN b ON b.ban = l.ban WHERE l.tra IS NOT NULL AND l.hoan = 0 AND l.${AI}),
@@ -86,7 +87,13 @@ function tinh(q, run, { banThem = {}, luc = Date.now() } = {}) {
   const soLai = Object.keys(mocLai).length ? doVan(q, mocLai, banThem) : {}, gop = ({ n = 0, d = 0, t = 0, dd = 0, tt = 0, dt = 0 } = {}) => ({ n, d, t, dd, tt, dt });
 
   // tho: tong gop chua lam tron va luc doi ti le gan nhat, chi cho dev/caudao.js o may chu; gui() bo di truoc khi tra ra trang
-  const tho = Object.fromEntries(tro.map(({ id }) => [id, { ...gop(so[id]), doi: su[id]?.[0].at ?? 0, ...(mocLai[id] && { lai: gop(soLai[id]) }) }]));
+  const thoCua = (id, khoa) => ({ ...gop(so[khoa]), doi: su[id]?.[0].at ?? 0, ...(mocLai[id] && { lai: gop(soLai[khoa]) }) }), tho = Object.fromEntries(tro.map(({ id }) => [id, thoCua(id, id)]));
+  // rieng: van o muc rieng, moi (tro, muc) mot nhom kem ti le tra dung luat cua chinh muc do
+  for (const khoa of Object.keys(so)) {
+    const [id, v] = khoa.split(':'), i = JSON.stringify(id); if (v === undefined || !nay[id]) continue;
+    const cua = J(`(TILE.ap(${JSON.stringify(v ? { [id]: +v } : {})}, ${i}), TILE.TRO[${i}].cua())`); run(`TILE.ap({}, ${i})`);
+    (tho[id].rieng ||= []).push({ khoa, ten: v ? `${v.replace('.', ',')}%` : 'mặc định', muc: hep(cua), ...thoCua(id, khoa) });
+  }
   return { luc, tho, khoa: khoaCua(cfg), nguong: VAN_IT, ngay: CUA_SO, tro: tro.map(({ id, ten }) => {
     const c = nay[id], o = { id, ten, chinh: !!c, do: gonDo(so[id], moc[id]), suN: su[id]?.length || 0, su: (su[id] || []).slice(0, DONG_SU).map(({ at: _, ...x }) => x) };
     if (c) Object.assign(o, { muc: hep(c), macDinh: hep(goc[id]), cua: c.map(([t, v]) => [t, phanTram(v)]) });
@@ -125,7 +132,7 @@ function gan({ store, Err, pub, cfg }, { giu = GIU, han = HAN } = {}) {
   function denTra() {
     const co = t => store.q('SELECT 1 FROM sqlite_master WHERE name = ?').get(t), ngung = co('ngung_tro') ? store.q('SELECT tro FROM ngung_tro WHERE co IS NOT NULL ORDER BY luc').all().map(x => x.tro) : [];
     if (ngung.length) return { muc: 'do', chu: `${ngung.length} trò đã tự ngừng nhận cược vì trả lệch xa mức công bố:`, tro: ngung };
-    const tro = co('cau_dao') ? store.q('SELECT tro FROM cau_dao ORDER BY luc').all().map(x => x.tro) : [];
+    const tro = co('cau_dao') ? [...new Set(store.q('SELECT tro FROM cau_dao ORDER BY luc').all().map(x => x.tro.split(':')[0]))] : [];
     if (tro.length) return { muc: 'do', chu: `${tro.length} trò trả lệch xa mức công bố:`, tro };
     if (!nho) return { muc: 'xam', chu: 'Chưa đo xong từ lúc mở máy chủ. Lần đo đầu bắt đầu sau khoảng 2 phút.' };
     if (nho.khoa !== khoaCua(cfg())) return { muc: 'xam', chu: 'Tỉ lệ vừa đổi, chờ lần đo sau.' };
