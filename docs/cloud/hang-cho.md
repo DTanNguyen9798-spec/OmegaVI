@@ -277,7 +277,7 @@ Năm bước của luật:
 4. Review bởi agent khác người viết: f9f1e35, 8307bdc..12ebc0b, trò Liêng (thử trên trình duyệt), bản sửa của ca này. Không thấy lỗi chắc chắn.
 5. Test: sửa test chập chờn; chưa có test trang cho nhánh 429.
 
-Còn lại, chưa làm: ô số Roulette Live cao khoảng 22px ở màn dọc 360px (muốn đủ 40px phải đổi bố cục); trang Chuyển giả lập vẫn báo "Đã chuyển" khi máy chủ nói lệnh đã gửi từ trước. Trạng thái của phiên `dem-2712` có ghi việc bật/tắt "tăng tỉ lệ thua" cho người nhận khuyến mãi nhưng nhánh chưa có mã; kho chưa có câu trả lời cho câu 1 ở "Chờ bạn" nên ca này không làm. Nếu chỉ người nhận khuyến mãi bị giảm tỉ lệ trả thì trang tỉ lệ công khai phải nói rõ, không thì người chơi bị hiểu sai.
+Còn lại, chưa làm: ô số Roulette Live cao khoảng 22px ở màn dọc 360px (muốn đủ 40px phải đổi bố cục); trang Chuyển giả lập vẫn báo "Đã chuyển" khi máy chủ nói lệnh đã gửi từ trước. Cuối ca thấy phiên `dem-2712` đã đẩy "tăng tỉ lệ thua" (16ba28b, DEV, tắt) và đang làm tiếp cùng việc nạp giả lập mới: ca này không đụng và chưa review hai phần đó.
 
 ## Sẵn sàng (làm từ trên xuống)
 **Ca `ca-2612-0115` (rạng sáng 26/12), đã push:**
