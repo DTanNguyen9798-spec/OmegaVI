@@ -83,6 +83,16 @@ Năm bước của luật:
 4. Review bởi agent khác người viết: ba lượt, lỗi tìm ra đã sửa.
 5. Thêm test cho từng lỗi.
 
+## Ca `ca-2812-2215` (28/12, từ 22:15 UTC): không có việc mới
+Không sửa mã. `main` và nhánh làm việc không đổi từ ca trước.
+
+Năm bước của luật:
+1. Test, nhánh dở: `node --test` 1824/1824 ở 700199c; `dung-hinh-local`, `omegavi-nap-lenh` không có gì cần gộp thêm; không có PR mở.
+2. Nạp việc: không có yêu cầu mới trong kho. Xem lại các điểm ca trước để lại: báo "gửi từ trước" ở trang chuyển và rút giả lập đã đúng; `tranChip` tính bằng chip do quản trị đặt, mặc định 0, không đổi. Việc còn lại nằm ở "Chờ bạn".
+3. Giao diện (DEV, khách chưa đăng nhập): trang người chơi và 45 trò ở 360x740, 844x390, 1366x768, Việt và Anh; không tràn ngang (Rồng Hổ chỉ rộng quá trong lúc hoạt cảnh mở, bị ẩn, không cuộn được). Lỗi console còn lại là do chưa đăng nhập.
+4. Review: mã mới từ các ca trước đã có agent khác review; ca này không có mã mới nên không review thêm.
+5. Test: không có mã mới.
+
 ## Sửa lỗi nạp sau review (28/12, agent sửa nạp) — XONG DEV, CHƯA GỘP
 Đã sửa, mỗi mục có test trong `test/nap-sua.test.js`: DB nâng cấp không còn cho người mới hạn mức 2.000 đ (dòng đã tạo sai được sửa một lần); chuyển thiếu rồi bù hay chuyển hai lần cùng mã thì nhân viên cộng được khoản thêm sau khi xác nhận; nâng cấp từ xu giữ nguyên hạng VIP, nạp cũ không lấp đầy hạn mức, giữ ngưỡng VIP, mức rút, tên gói đã đặt; đường nạp có ngưỡng cả hệ thống 125.000 chip/24 giờ; trang quản trị có danh sách lệnh chờ. Lỗi tăng đồng khi rút (lệnh cũ giữ chip) đã được sửa từ trước, không đổi thêm. `node --test` 1767/1767.
 
