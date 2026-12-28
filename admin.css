@@ -54,6 +54,7 @@ button.del{border-color:#a83a5c}
 .ok{color:#8dffc0;font-weight:700}
 dialog{margin:auto;border:3px solid #ffc62e;border-radius:22px;padding:20px;width:min(94vw,560px);max-height:94dvh;overflow:auto;color:inherit;background:linear-gradient(#3a1284,#17063c)}
 dialog::backdrop{background:#0c0226d9}
+dialog h2,dialog h3,dialog td{overflow-wrap:anywhere}
 label{display:block;margin-top:10px;font-size:15px;font-weight:700}
 input:not([type=checkbox]),select,textarea{display:block;width:100%;min-width:0;min-height:42px;font-weight:500;padding:8px 12px;border:2px solid var(--line);border-radius:12px;background:#12063c;color-scheme:dark}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end}

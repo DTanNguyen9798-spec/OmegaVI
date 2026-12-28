@@ -60,6 +60,29 @@ Năm bước của luật:
 - LIVE chạy thẳng từ mã nguồn khác gói ở vài đoạn chữ DEV bị ẩn: chấp nhận, đường phát hành là gói `dong-goi.js`.
 5. Thêm test cho từng lỗi.
 
+## Ca `ca-2812-1615` (28/12, từ 16:15 UTC) — CHƯA GỘP
+Đã làm (mỗi lỗi chip có test; phần đụng chip có agent Opus khác review):
+- Nhánh `claude/omegavi-nap-lenh` là bản nạp làm song song, KHÔNG cần gộp. Đã đối chiếu các lỗi nó sửa; bản chính thức còn mắc hai lỗi dữ liệu cũ (mức nạp tối thiểu đã chỉnh bị bỏ; khuyến mãi nạp cũ chưa đổi đơn vị nên trần thưởng lỏng gấp 10), đã sửa. Thêm ô tra cứu người chơi ở tab Rút, sửa nhãn tự cộng.
+- Giảm tỉ lệ trả (DEV): mức đổi lúc đang mở trò thì trò tự mở lại và báo mức mới (trước đó bấm mãi vẫn đỏ). Thêm bản dịch máy cho các câu tỉ lệ riêng.
+- Trang quản trị: hết tràn ngang, chữ bị cắt, ô bấm nhỏ (soi cả khi trống lẫn có dữ liệu dài).
+- Test cho nhánh máy chủ báo bận (429) ở trang rút, chuyển, nạp giả lập.
+
+Đã tự chọn (chủ dự án review):
+- Khuyến mãi nạp và mức nạp tối thiểu cũ quy 1 xu = 10.000 đ (cùng tỉ lệ hạn mức). Số chip đã duyệt phát hạ theo, nên nâng trần lại vẫn tính là phát thêm.
+- Mức trả đổi giữa chừng: cú bấm đầu thành thông báo, người chơi bấm lại; không tự gửi cược ở mức chưa thấy.
+
+Để ý, chưa sửa được: DB đã ở đơn vị đồng, ghi mốc muộn (28/12 05:26–09:49) và không có dấu vết nào khác thì khuyến mãi mới vẫn bị chia 10 một lần; trần cược mỗi ván của khuyến mãi (`tranChip`) chưa quy đổi.
+
+Chờ bạn:
+1. Xóa nhánh `claude/omegavi-nap-lenh` được chưa? (Phiên tự động không xóa.)
+
+Năm bước của luật:
+1. Test, nhánh dở: nhánh nạp song song đã đối chiếu; ba nhánh cũ `quyen-tien`, `samloc-*` chỉ là số đo và bản thử cũ, không gộp. Không có nhánh bàn giao mới, không có PR mở.
+2. Nạp việc: `main` không đổi; việc còn lại nằm ở "Chờ bạn".
+3. Giao diện: trang quản trị ở 360x740, 844x390, 1366x768; trang người chơi không đổi bố cục từ ca trước.
+4. Review bởi agent khác người viết: ba lượt, lỗi tìm ra đã sửa.
+5. Thêm test cho từng lỗi.
+
 ## Sửa lỗi nạp sau review (28/12, agent sửa nạp) — XONG DEV, CHƯA GỘP
 Đã sửa, mỗi mục có test trong `test/nap-sua.test.js`: DB nâng cấp không còn cho người mới hạn mức 2.000 đ (dòng đã tạo sai được sửa một lần); chuyển thiếu rồi bù hay chuyển hai lần cùng mã thì nhân viên cộng được khoản thêm sau khi xác nhận; nâng cấp từ xu giữ nguyên hạng VIP, nạp cũ không lấp đầy hạn mức, giữ ngưỡng VIP, mức rút, tên gói đã đặt; đường nạp có ngưỡng cả hệ thống 125.000 chip/24 giờ; trang quản trị có danh sách lệnh chờ. Lỗi tăng đồng khi rút (lệnh cũ giữ chip) đã được sửa từ trước, không đổi thêm. `node --test` 1767/1767.
 
@@ -73,7 +96,7 @@ Chờ bạn: hạn mức tự đặt cũ đang quy 1 xu = 100.000 đ rồi kẹp
 
 Cần review độc lập (agent khác) trước khi gộp main, cùng bốn commit của `ca-2812-0415`.
 
-## Đang chạy (28/12, phiên `dem-2712`)
+## Việc của phiên `dem-2712` (không còn chạy từ 28/12 03:22 UTC)
 - Tỉ lệ thua, sổ kiểm chứng và cam kết (`choi.js` phần phí, `congbang.js`, `dev/tinhlai-tho.js`, `dev/kmtile.js`, `live.js` phần phí). Mục 1 rồi 2 trong báo cáo 16ba28b. Giữ TẮT đến khi xong và review.
 - Đã hết (kiểm 28/12): Liêng báo lỗi đỏ khi chip 10–19 (`g/lieng.js`, dòng Liêng của `g/choi.js`): tái hiện bằng trình duyệt rồi sửa.
 - Gỡ ngôn ngữ khỏi DEV, chỉ giữ 9: Anh, Trung, Nhật, Hàn, Việt, Campuchia, Lào, Thái, Nga (`g/ngu*.js`, bộ nạp; LIVE giữ nguyên).
