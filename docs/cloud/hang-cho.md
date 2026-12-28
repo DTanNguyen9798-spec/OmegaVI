@@ -56,7 +56,8 @@ Năm bước của luật:
 1. Test, nhánh dở: đầu ca 1769/1769, cuối ca đạt toàn bộ. Không có nhánh bàn giao mới.
 2. Nạp việc: `main` không đổi, không có yêu cầu mới trong kho; việc còn lại nằm ở "Chờ bạn".
 3. Giao diện: trang nạp, rút, ngân hàng giả, quản trị nạp ở 360x740, 844x390, 1366x768 (Việt, Anh); Roulette Live ở nhiều cỡ dọc; Liêng thiếu chip.
-4. Review bởi agent khác người viết, ba vòng: mọi phần đụng chip, quyền chưa ai xem (nạp, tỉ lệ trả, quản sát, ngôn ngữ) rồi chính các bản sửa. Bản vá nhỏ cuối cùng (trần rút tự đặt, cửa hàng đã tắt hết) chỉ có test, chưa review.
+4. Review bởi agent khác người viết, ba vòng: mọi phần đụng chip, quyền chưa ai xem (nạp, tỉ lệ trả, quản sát, ngôn ngữ) rồi chính các bản sửa. Bản vá cuối (7a5f4ac) đã review: không lách được trần. Còn hai trường hợp hiếm chặn chặt quá tới hết tuần hoặc tháng (Chủ đổi trần, hay mức rút tối thiểu lớn hơn trần mới, lúc còn lệnh rút đơn vị cũ): để nguyên.
+- LIVE chạy thẳng từ mã nguồn khác gói ở vài đoạn chữ DEV bị ẩn: chấp nhận, đường phát hành là gói `dong-goi.js`.
 5. Thêm test cho từng lỗi.
 
 ## Sửa lỗi nạp sau review (28/12, agent sửa nạp) — XONG DEV, CHƯA GỘP
