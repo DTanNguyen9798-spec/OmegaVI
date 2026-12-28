@@ -885,3 +885,15 @@ test('lệnh đã hủy hay hết hạn: chuyển đúng tiền không dùng chi
   await q.cau({ dongNap: 2000, dongRut: 2000 }); const gB = await gui(B); assert.equal(gB.tt, 'xem'); assert.equal(gB.chip, 500, 'lệnh hết hạn: chip theo tỉ giá hiện tại');
   assert.equal((await q.lam('cong', { gd: gB.id, pid: p.id })).status, 200); assert.equal(p.chip(), 1000); await m.khop(q);
 });
+
+test('mã lệnh có ký tự khoảng trắng lạ (tab, dọc, tab dọc): JS và SQL cùng một quy tắc, nên không lách được chống cộng hai lần', async t => {
+  const m = await mo(t), p = await m.nguoi('ma_tab'), q = await m.quan(), z = await m.nguoi('ma_tab_b');
+  const L = (await p.post('nr/nap', { uid: p.id, key: khoa(), ngan: 'Ngân hàng Sao Biển (giả lập)', tien: DL(100) })).j.lenh;
+  const gui = async (nd, chip = 90) => { const r = await p.post('nr/chuyen', { uid: p.id, key: khoa(), tk: L.tk.id, tien: DL(chip), nd }); assert.equal(r.status, 200, r.chu); return (await q.xem()).gd.find(g => g.ma === r.j.ma); };
+  const a = await gui('NAP\t' + L.ma.slice(3)), b = await gui('NAP\v' + L.ma.slice(3)); assert.equal(a.tt, 'xem'); assert.equal(b.tt, 'xem');
+  assert.equal((await q.lam('gan', { gd: a.id, ten: 'ma_tab_b' })).status, 200); assert.equal((await q.lam('cong', { gd: a.id, pid: z.id })).status, 200, 'giao dịch đầu cộng tay được');
+  assert.equal((await q.lam('gan', { gd: b.id, ten: 'ma_tab_b' })).status, 200);
+  const hai = await q.lam('cong', { gd: b.id, pid: z.id }); assert.equal(hai.status, 409, 'cùng mã lệnh, khác khoảng trắng: không cộng lần hai'); assert.match(hai.chu, /đã được cộng rồi/);
+  assert.equal(z.chip(), 90);
+  await m.khop(q);
+});
