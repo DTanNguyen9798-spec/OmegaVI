@@ -93,6 +93,13 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, lim, qt
     ${['gt_so', 'gt_nhan', 'gt_cau_ls'].map(chiThem).join('\n')}`);
   // Cha hien tai, hay cha vua go (cha), ngay gan (tu) va doanh so ngay do da co luc gan (ds). Khong co dong (gan tu truoc, hay gan luc dang ky), hay tu = '': tinh het
   db.exec('CREATE TABLE IF NOT EXISTS gt_gan(pid INTEGER PRIMARY KEY, cha INTEGER NOT NULL, tu TEXT NOT NULL, ds INTEGER NOT NULL)');
+  // hh: hoa hong nguoi do da co trong ngay gan (tu), cha cu da huong thuong quan ly tren phan nay
+  if (!q("SELECT 1 FROM pragma_table_info('gt_gan') WHERE name = 'hh'").get()) db.exec('ALTER TABLE gt_gan ADD COLUMN hh INTEGER NOT NULL DEFAULT 0');
+  // Moc hoa hong khi doi cho trong cay: tu tang nay tro len cua nguon pid, nguoi gioi thieu moi chi huong phan phat sinh sau moc. so: dong gt_so cuoi luc do, dong toi do la phan nguoi cu da nhan
+  db.exec('CREATE TABLE IF NOT EXISTS gt_moc(pid INTEGER NOT NULL, tang INTEGER NOT NULL, ngay TEXT NOT NULL, ds INTEGER NOT NULL, nhan INTEGER NOT NULL, so INTEGER NOT NULL, PRIMARY KEY(pid, tang)) WITHOUT ROWID; CREATE INDEX IF NOT EXISTS gt_moc_ngay ON gt_moc(ngay)');
+  // Ngay chot gan nhat: mo may chi bu tu ngay do. Kho cu chua co moc thi lay lan ghi so hay xet cap sau cung (xetCap ghi gio cho moi nguoi gioi thieu o moi lan chot)
+  db.exec('CREATE TABLE IF NOT EXISTS gt_chot(id INTEGER PRIMARY KEY CHECK(id = 1), ngay TEXT NOT NULL)');
+  tx(() => { const t = Math.max(q('SELECT MAX(at) n FROM gt_so').get().n ?? 0, q('SELECT MAX(cap_luc) n FROM gt_tv').get().n ?? 0); if (t) q('INSERT OR IGNORE INTO gt_chot VALUES(1, ?)').run(ngayCua(t)); });
 
   const cau = () => { const r = q('SELECT json FROM gt_cau').get(); return r ? { ...MAC_DINH, ...JSON.parse(r.json) } : structuredClone(MAC_DINH); };
   const bam = x => crypto.createHash('sha256').update(JSON.stringify(x)).digest('hex').slice(0, 24), ghiLs = (ai, c) => q('INSERT INTO gt_cau_ls(at, ai, json) VALUES(?, ?, ?)').run(Date.now(), ai, JSON.stringify(c));
@@ -124,11 +131,17 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, lim, qt
     q('UPDATE gt_tv SET cha = ?, nghi = 0 WHERE pid = ?').run(cha, con);
     if (moi || cha === cu) return;
     // Go cha: nho lai cha do, gan lai dung nguoi ay thi tinh nhu chua go
-    if (cha === null) { q("INSERT OR IGNORE INTO gt_gan VALUES(?, ?, '', 0)").run(con, cu); return; }
+    if (cha === null) { q("INSERT OR IGNORE INTO gt_gan(pid, cha, tu, ds) VALUES(?, ?, '', 0)").run(con, cu); return; }
     if (cha === (cu ?? q('SELECT cha FROM gt_gan WHERE pid = ?').get(con)?.cha)) return;
     // Doanh so toi luc nay da tinh moc cho cha cu: cha moi chi tinh phan phat sinh tu day
     const nay = ngayCua(Date.now()); gomNgay(nay);
-    q('INSERT OR REPLACE INTO gt_gan VALUES(?, ?, ?, ?)').run(con, cha, nay, ds1(con, nay, nay));
+    q('INSERT OR REPLACE INTO gt_gan(pid, cha, tu, ds, hh) VALUES(?, ?, ?, ?, ?)').run(con, cha, nay, ds1(con, nay, nay), q("SELECT TOTAL(so) n FROM gt_so WHERE ngay = ? AND pid = ? AND loai IN ('cuoc', 'nhan')").get(nay, con).n);
+    // Ca nhanh duoi con doi cho theo: nguoi o duoi con t tang thi doi tu tang t + 1 tro len. Ke ca nguoi dang tam go: gan lai dung cha cu thi khong ghi moc nua
+    const cuoi = q('SELECT MAX(id) n FROM gt_so').get().n ?? 0, thay = new Set([con]);
+    for (let t = 1, lop = [con]; t <= 5 && lop.length; t++) {
+      for (const x of lop) q('INSERT OR REPLACE INTO gt_moc SELECT ?1, ?2, ?3, COALESCE(MAX(ds), 0), COALESCE(MAX(nhan), 0), ?4 FROM gt_ds WHERE pid = ?1 AND ngay = ?3').run(x, t, nay, cuoi);
+      lop = lop.flatMap(x => q('SELECT pid FROM gt_tv WHERE cha = ?1 UNION SELECT g.pid FROM gt_gan g JOIN gt_tv v ON v.pid = g.pid WHERE v.cha IS NULL AND g.cha = ?1').all(x).map(y => y.pid)).filter(x => !thay.has(x) && thay.add(x));
+    }
   }
   const theoMa = m => q("SELECT t.pid FROM gt_tv t JOIN players p ON p.id = t.pid WHERE t.ma = ? AND p.locked = 0 AND p.loai = 'nguoi'").get(m)?.pid;
   const maGui = c => typeof c.body.gt === 'string' ? c.body.gt.trim().toUpperCase().slice(0, 20) : c.body.gt == null ? '' : '?';
@@ -166,7 +179,7 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, lim, qt
   }
   const ds1 = (pid, tu, den) => q('SELECT TOTAL(ds) n FROM gt_ds WHERE pid = ? AND ngay BETWEEN ? AND ?').get(pid, tu, den).n;
   // Doanh so cua mot F1 tinh cho moc thuong cua cha hien tai trong [tu, den]. tong: ham doc doanh so ca khoang (co nho)
-  const ganCua = () => new Map(q('SELECT pid, tu, ds FROM gt_gan').all().map(g => [g.pid, g]));
+  const ganCua = () => new Map(q('SELECT pid, tu, ds, hh FROM gt_gan').all().map(g => [g.pid, g]));
   const dsF1 = (pid, g, tu, den, tong = ds1) => !g || g.tu < tu ? tong(pid, tu, den) : g.tu > den ? 0 : ds1(pid, g.tu, den) - Math.min(g.ds, ds1(pid, g.tu, g.tu));
   const conCua = pid => q('SELECT pid FROM gt_tv WHERE cha = ? AND nghi = 0').all(pid).map(x => x.pid);
   // Khoang 30 ngay ket thuc o gio nay. Nho lan truoc: doi gio ra ngay ton, ma xet cap goi hang nghin lan cung mot gio
@@ -221,11 +234,14 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, lim, qt
     // Cac tong cua so ngay d (theo nguoi, theo nguon): doc mot lan roi cong don khi ghi
     const theoNguoi = new Map(), theoNguon = new Map(), tuCuoc = new Map(), quanLy = new Map();
     const cong = (m, k, so) => m.set(k, (m.get(k) ?? 0) + so), doc = (m, k) => m.get(k) ?? 0;
-    const vaoSo = (pid, loai, tu, tang, so) => {
-      caNgay += so; cong(theoNguoi, pid, so); cong(theoNguon, `${loai} ${tu} ${tang}`, so);
+    // Moc moi nhat dung toi tang nay cua nguon; moc truoc ngay d thi khong anh huong
+    const moc_ = Map.groupBy(q('SELECT * FROM gt_moc WHERE ngay >= ?').all(d), m => m.pid);
+    const mocCua = (pid, tang) => moc_.get(pid)?.reduce((a, m) => m.tang <= tang && (!a || m.so > a.so || m.so === a.so && (m.ngay > a.ngay || m.ngay === a.ngay && m.ds + m.nhan >= a.ds + a.nhan)) ? m : a, null);
+    const vaoSo = (pid, loai, tu, tang, so, id = Infinity) => {
+      caNgay += so; cong(theoNguoi, pid, so); if (id > (mocCua(tu, tang)?.so ?? 0)) cong(theoNguon, `${loai} ${tu} ${tang}`, so);
       if (loai === 'cuoc' || loai === 'nhan') cong(tuCuoc, pid, so); else if (loai === 'quanly') cong(quanLy, pid, so);
     };
-    for (const x of q('SELECT pid, loai, tu, tang, so FROM gt_so WHERE ngay = ?').all(d)) vaoSo(x.pid, x.loai, x.tu, x.tang, x.so);
+    for (const x of q('SELECT id, pid, loai, tu, tang, so FROM gt_so WHERE ngay = ?').all(d)) vaoSo(x.pid, x.loai, x.tu, x.tang, x.so, x.id);
     const thang = d.slice(0, 7), gan_ = ganCua(), dsThang = dsNho(), daThuong = new Map(q("SELECT pid, TOTAL(so) n FROM gt_so WHERE loai = 'doanhso' AND khoa = ? GROUP BY pid").all(thang).map(x => [x.pid, x.n]));
     // daCo: so da ghi cho cung mot nguon; chi bu phan thieu, roi cat theo tran nguoi va tran he thong cua ngay
     const ghi = (pid, loai, tu, tang, khoa, goc, muon, daCo) => {
@@ -237,17 +253,20 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, lim, qt
       if (x.nghi && c.chanCungMang) continue;
       chuoi(x.pid, 5, chaNho).forEach((nguoi, t) => {
         const k = nhanDuoc(nguoi); if (!k || t >= k.tang) return;
-        for (const [loai, goc, ty] of [['cuoc', x.ds, c.tyLe[t]], ['nhan', x.nhan, c.tyLeNhan[t]]]) {
-          // Moi (ngay, nguon, tang) chi tra mot lan, du sau do nguoi gioi thieu co bi doi
+        const m = mocCua(x.pid, t + 1), tu = n => !m ? 0 : m.ngay > d ? Infinity : n; // doi nguoi gioi thieu: phan truoc luc doi thuoc ve nguoi cu
+        for (const [loai, goc, ty] of [['cuoc', Math.max(0, x.ds - tu(m?.ds)), c.tyLe[t]], ['nhan', Math.max(0, x.nhan - tu(m?.nhan)), c.tyLeNhan[t]]]) {
+          // Moi (ngay, nguon, tang) chi tra mot lan
           if (goc && ty) ghi(nguoi, loai, x.pid, t + 1, '', goc, goc * ty / 100 * k.heSo, doc(theoNguon, `${loai} ${x.pid} ${t + 1}`));
         }
       });
     }
+    // Hoa hong cua mot F1 tinh thuong quan ly cho cha hien tai: chi phan co tu luc gan, nhu dsF1
+    const hhF1 = y => { const g = gan_.get(y), n = doc(tuCuoc, y); return !g || g.tu < d ? n : g.tu > d ? 0 : Math.max(0, n - g.hh); };
     for (const m of q('SELECT DISTINCT cha pid FROM gt_tv WHERE cha IS NOT NULL ORDER BY cha').all()) {
       const k = nhanDuoc(m.pid); if (!k) continue;
       const f1 = con(m.pid);
       if (k.ql) {
-        const goc = f1.reduce((s, y) => s + doc(tuCuoc, y), 0);
+        const goc = f1.reduce((s, y) => s + hhF1(y), 0);
         if (goc) ghi(m.pid, 'quanly', 0, 0, '', goc, goc * k.ql / 100, doc(quanLy, m.pid));
       }
       const ds = f1.reduce((s, y) => s + dsF1(y, gan_.get(y), thang + '-01', d, dsThang), 0), moc = c.mocDs.filter(x => ds >= x.ds).at(-1);
@@ -255,7 +274,12 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, lim, qt
     }
     return them;
   }
-  const chotGan = (n = 1, nay = Date.now()) => { let t = 0; for (let i = n; i >= 0; i--) t += chot(lui(ngayCua(nay), i), nay); return t; };
+  // So ngay can chot lai: luon co hom qua, may tat lau thi tu ngay chot gan nhat, toi da 7. Khong chot lai ngay cu hon: nguoi vua len cap se duoc tra bu theo cap moi
+  const canBu = nay => { const m = q('SELECT ngay FROM gt_chot').get()?.ngay; return m ? Math.min(7, Math.max(1, Math.round((new Date(`${ngayCua(nay)}T12:00:00`) - new Date(`${m}T12:00:00`)) / NGAY))) : 7; };
+  const chotGan = (n, nay = Date.now()) => {
+    let t = 0; for (let i = n ?? canBu(nay); i >= 0; i--) t += chot(lui(ngayCua(nay), i), nay);
+    q('INSERT INTO gt_chot VALUES(1, ?) ON CONFLICT(id) DO UPDATE SET ngay = excluded.ngay').run(ngayCua(nay)); return t;
+  };
   // Uoc tinh: 30 ngay da tron vua qua ma dung cau hinh c thi ghi vao so bao nhieu chip. Chi doc. Cung cach tinh voi chot(), bac xet theo thanh tich hien tai
   function uoc(c, nay = Date.now()) {
     const den = lui(ngayCua(nay), 1), tu = lui(ngayCua(nay), 30), ra = { cuoc: 0, nhan: 0, quanly: 0, doanhso: 0, tong: 0, vuotTran: 0, ds: 0, ngay: 0 };
@@ -285,10 +309,11 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, lim, qt
   }
   let lanChot = 0;
   const tuChot = () => { if (Date.now() - lanChot > 60000) { lanChot = Date.now(); chotGan(); } };
-  tx(() => chotGan(7)); // bu cac ngay may tat
+  tx(() => chotGan()); // bu cac ngay may tat
   const hen = setInterval(() => { try { tx(() => chotGan()); } catch (e) { console.error(e); } }, 600000); hen.unref();
 
-  const choNhan = pid => { const den = q('SELECT MAX(den) m FROM gt_nhan WHERE pid = ?').get(pid).m ?? 0, r = q('SELECT TOTAL(so) so, MAX(id) den FROM gt_so WHERE pid = ? AND id > ?').get(pid, den); return { so: r.so, den: r.den }; };
+  // Cho nhan = tong so ghi tru tong da nhan: mot lan nhan co the chi lay mot phan (tran phat trong ngay). den chi de tra cuu
+  const choNhan = pid => { const r = q('SELECT TOTAL(so) so, MAX(id) den FROM gt_so WHERE pid = ?').get(pid); return { so: Math.max(0, r.so - q('SELECT TOTAL(so) n FROM gt_nhan WHERE pid = ?').get(pid).n), den: r.den }; };
   const ten = pid => chuTk(pid)?.name ?? `#${pid}`;
   const tim = v => { const p = typeof v === 'string' && (q('SELECT id FROM players WHERE key = ?').get(v.normalize('NFKC').trim().toLowerCase()) ?? (/^#?\d+$/.test(v.trim()) && q('SELECT id FROM players WHERE id = ?').get(Number(v.trim().replace('#', ''))))); if (!p) loi(404, 'Không thấy tài khoản này.'); return p.id; };
   const ghiChon = c => getPlayer(c.body.id);
@@ -321,12 +346,13 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, lim, qt
     'POST /api/gt/nhan': player(1024, c => {
       const pid = c.player.id; if (c.body.uid !== pid) mine(c);
       if (tv(pid).khoa) loi(403, 'Hoa hồng của tài khoản này đang bị khóa.');
-      const { so, den } = choNhan(pid); if (!so) loi(400, 'Chưa có hoa hồng để nhận.');
-      const w = mine(c); if (w.chip + so > Number.MAX_SAFE_INTEGER) loi(400, 'Ví đã quá lớn.');
-      qt.phat.duyet?.(pid, 'gioithieu', so); // tran phat do quan tri dat
+      const { so: cho, den } = choNhan(pid); if (!cho) loi(400, 'Chưa có hoa hồng để nhận.');
+      // Tran phat do quan tri dat: tra phan con trong tran, phan du van cho. Het tran thi duyet(1) bao dung ly do
+      const w = mine(c), so = Math.min(cho, Math.max(1, qt.phat.con?.(pid, 'gioithieu') ?? Infinity)); qt.phat.duyet?.(pid, 'gioithieu', so);
+      if (w.chip + so > Number.MAX_SAFE_INTEGER) loi(400, 'Ví đã quá lớn.');
       w.chip += so; qt.nguon(pid, 'gioithieu', 'chip', so);
       q('INSERT INTO gt_nhan(at, pid, so, den) VALUES(?, ?, ?, ?)').run(Date.now(), pid, so, den);
-      return { ver: putW(c.player, w), so, chip: w.chip };
+      return { ver: putW(c.player, w), so, con: cho - so, chip: w.chip };
     }),
 
     'GET /api/admin/gt': admin(() => {

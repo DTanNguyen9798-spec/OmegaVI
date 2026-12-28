@@ -421,13 +421,14 @@ function lhVong(ms) {
   lhKhung = 0;
   const ds = document.querySelectorAll('canvas[data-thu]');
   if (!lhTrong || !ds.length) return;
+  if (window.DH?.nghiKhung?.('longho', ms)) { lhKhung = requestAnimationFrame(lhVong); return; }
   const t = ms / 1000, tinh = still();
   ds.forEach(cv => {
     const ten = cv.dataset.thu, kieu = cv.dataset.kieu, mo = kieu === 'mo', anh = lhAnh(ten);
     const W = cv.clientWidth, H = cv.clientHeight;
     if (!W || !H) return;
     const bat = !mo && $('body').classList.contains('busy');
-    const dpr = Math.min(2, window.devicePixelRatio || 1), w0 = Math.round(W * dpr), h0 = Math.round(H * dpr);
+    const dpr0 = Math.min(2, window.devicePixelRatio || 1), dpr = window.DH?.dprTro?.(dpr0) ?? dpr0, w0 = Math.round(W * dpr), h0 = Math.round(H * dpr);
     if (cv.width !== w0 || cv.height !== h0) { cv.width = w0; cv.height = h0; cv.dataset.ve = ''; }
     else if (tinh && cv.dataset.ve === '' + bat) return;
     const c = cv.getContext('2d');

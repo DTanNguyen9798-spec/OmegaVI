@@ -3,7 +3,9 @@
 //   node tai/do-may-nghi.js tai [giay-moi-o]                  hang cho that cua maynghi.js: nang luc 1..3 luong, va 10/50/100/300 nguoi
 //   node tai/do-may-nghi.js thu <tep-ra> <phut> <phan>/<tong> <don|gioi> <tro>   phan nguoi choi thu lai, chay nhieu tien trinh duoc
 //   node tai/do-may-nghi.js gop <tep...>                      gop cac tep thu vao bang
-// Ket qua gop vao dev/maynghi-so.json (kem ngay va cau hinh may); trang quan tri DEV doc tep do.
+//   node tai/do-may-nghi.js phom <giay> <phan>/<tong> <tep-ra>   Phom cap 3, 4, 5 tren cung bo bai: CPU moi nuoc, moi luot va phan nguoi choi (danh nhu cap 3) thu lai; tep ra: tung van, gop bang phomgop
+//   node tai/do-may-nghi.js phomgop <tep...>
+// Ket qua (tru phom) gop vao dev/maynghi-so.json (kem ngay va cau hinh may); trang quan tri DEV doc tep do.
 const fs = require('node:fs'), path = require('node:path'), os = require('node:os');
 const { MAY_BAI, NHIEU, hopLuat } = require('../choi.js');
 require('../dev/maycap-phu.js'); // gan may chia cap: cung cach tinh voi may chu DEV (g.mau)
@@ -191,9 +193,32 @@ function gop(tep) {
   luu({ thu, thuInfo: { ngay: new Date().toISOString(), may: may() } });
 }
 
+// Phom: ba ghe may cung cap, ghe 0 danh nhu cap 3. So chenh voi cap 3 tren cung bo bai va cung nguoi di truoc. Lieng: ba may tra bang nguong, khong choi thu nen khong can do
+const PM = hopLuat('({ capPm, pmPrize })'), PM_CAP = [3, 4, 5];
+function vanPhom(i, cap, nuoc, luot) {
+  const { g } = chia('phom', i); let L = 0;
+  for (let n = 0; !g.done && n < 300; n++) {
+    if (!g.turn) { if (L) luot.push(L); L = 0; PM.capPm(g, 3); continue; }
+    const t = process.cpuUsage(); PM.capPm(g, cap); const c = process.cpuUsage(t), ms = (c.user + c.system) / 1000; nuoc.push(ms); L += ms;
+  }
+  if (!g.done) throw new Error('van khong dung'); if (L) luot.push(L);
+  return g.winner === 0 ? PM.pmPrize(COC) / COC : 0;
+}
+function doPhom(giay, phan, ra) {
+  const [k, tong] = phan.split('/').map(Number), het = Date.now() + giay * 1000, l = [], nuoc = PM_CAP.map(() => []), luot = PM_CAP.map(() => []);
+  for (let i = k; Date.now() < het; i += tong) l.push([i, ...PM_CAP.map((c, j) => vanPhom(i, c, nuoc[j], luot[j]))]);
+  fs.writeFileSync(ra, JSON.stringify({ l, nuoc: nuoc.map(tomMs), luot: luot.map(tomMs) }));
+}
+function gopPhom(tep) {
+  const ds = tep.map(f => JSON.parse(fs.readFileSync(f, 'utf8'))), l = [...new Map(ds.flatMap(x => x.l).map(v => [v[0], v])).values()];
+  PM_CAP.forEach((c, j) => { const [tb, ci] = tk(l.map(v => v[j + 1])), [ch, chCi] = tk(l.map(v => v[j + 1] - v[1])); console.log(`cap ${c}: ${l.length} van, thu ${tb}% +-${ci}, chenh cap 3 ${ch} +-${chCi} | ms tung tep, nuoc tb/p95: ${ds.map(x => `${x.nuoc[j].tb}/${x.nuoc[j].p95}`).join(' ')} | luot: ${ds.map(x => `${x.luot[j].tb}/${x.luot[j].p95}`).join(' ')}`); });
+}
+
 const [che, ...a] = process.argv.slice(2);
 if (che === 'cpu') doCpu(+a[0] || 200);
 else if (che === 'tai') doTai(+a[0] || 20);
 else if (che === 'thu' && a.length === 5) doThu(a[0], +a[1], a[2], a[3], a[4]);
 else if (che === 'gop' && a.length) gop(a);
+else if (che === 'phom' && a.length === 3) doPhom(+a[0], a[1], a[2]);
+else if (che === 'phomgop' && a.length) gopPhom(a);
 else { console.error('Xem cách dùng ở đầu tệp.'); process.exit(1); }

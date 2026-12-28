@@ -218,7 +218,9 @@ async function tqTiep(m, { bet, net, bonus, tok }) {
   const con = () => tok === m.tok && m.auto && !m.ban;
   await m.cho(still() ? 900 : net > 0 ? 1500 : 650);
   await tqCho(con, m.cho, m.bao);
-  if (con()) m.quay();
+  if (!con()) return;
+  if (document.hidden === true) { m.auto = 0; m.ve(); return $(m.p + 'Msg').insertAdjacentHTML('beforeend', ' <span>Đã dừng: trang đang ẩn.</span>'); } // nhu loat tu dong o mini.js
+  m.quay();
 }
 
 // Phep tinh cua mot man Pho Den Long (co lines) hoac mot lan trung Dem Trung Thu (co hits)

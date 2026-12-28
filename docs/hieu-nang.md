@@ -49,7 +49,7 @@ Trung vị 3-5 lần. "Xong" = từ lúc bấm tới byte cuối.
 So trước đợt ảnh nhẹ (`7ca52c7`): Long Cung 3,4 MB, 17,5 s (một lượt 1,7 MB, 13,9 s), nay nhanh gần gấp đôi; Mẻ Lưới Đầy 2,4 MB, 12,5 s, chỉ nhanh hơn khoảng 10%.
 
 ### Chưa đo
-Điện thoại thật, 4G thật, CPU yếu (không bóp CPU vì máy đo đã quá tải), khung hình và giật khi chơi, pin, HTTPS/HTTP2 qua proxy (đo bằng HTTP/1.1 tại chỗ, giả lập trễ theo từng yêu cầu, không tính bắt tay TCP/TLS), máy tính bảng, 37 trò còn lại, bản DEV.
+Điện thoại thật, 4G thật, khung hình và giật khi chơi, pin, HTTPS/HTTP2 qua proxy (đo bằng HTTP/1.1 tại chỗ, giả lập trễ theo từng yêu cầu, không tính bắt tay TCP/TLS), máy tính bảng, 37 trò còn lại, bản DEV.
 
 ## Tải máy chủ đo lại (25/12/2026)
 Cùng máy, load average 7-12 (nhẹ hơn các lần đo 24/12, nên số nhanh hơn không phải do sửa mã). Máy khách giả chạy chung máy.
@@ -73,6 +73,12 @@ Cùng máy, load average 7-12 (nhẹ hơn các lần đo 24/12, nên số nhanh 
 
 LIVE ở 5000 người không có đường GET nào quá 100 ms; tải đồng thời p99 0,24 s, khoảng 1.400 lệnh/s cả hai loại.
 Chưa đo: qua mạng và proxy thật, trên máy chủ sẽ chạy thật, chạy kéo dài nhiều giờ, trên 5000 người.
+
+## Tải máy chủ đo lại (27/12/2026, mã `faf11b3`)
+Máy cloud 4 nhân, load average dưới 5, máy khách giả chạy chung máy; ba phép đo chạy nối nhau.
+- `node tai/nguoi300.js`: 300 người đăng ký cùng lúc xong trong 9,7 s (p99 9,6 s); sau đó `PUT /api/save` và `GET /api/state` p99 dưới 5 ms, không lỗi, 115 MB.
+- `node tai/live.js 300 2`: đặt cược p99 4,7 ms, nhận kết quả p99 8,8 ms, CPU 7,1% một nhân, chip khớp.
+- `node tai/do-giu-chip.js bai 200 25` (LIVE bật cờ giữ chip, 200 người cùng đánh Tiến Lên, Đếm Lá): quá tải. Nước đi được nhận chờ khoảng 6,5 s, nhiều lệnh bị trả 503 "Đang có quá nhiều ván cùng lúc"; lệnh nhẹ của người khác vẫn p99 3 ms, sổ cái không lệch. Lượt đo chỉ 25 giây, số đo đầy đủ theo số người ở `live-may-chu-giu-chip.md`.
 
 # Hiệu năng máy chủ (đo cục bộ, 24/12)
 
@@ -154,7 +160,9 @@ Báo cáo không nhanh hơn: mở luồng tốn thêm một chút, và luồng p
 
 Không lỗi, tổng chip khớp từng chip. Bộ nhớ đỉnh 86 MB, CPU khoảng 6% một nhân, mỗi người nhận 0,28 KB/giây. Vòng lặp máy chủ bị giữ lâu nhất 230 ms, một lần.
 
-## Còn chậm, chưa sửa (2000 người, DEV)
+## Còn chậm lúc đo (2000 người, DEV)
+Cập nhật: 25/12 đã giảm, xem mục "Ba đường DEV chậm" bên dưới. `/api/dl` nay hỏi một lần cho cả nhánh nhưng vẫn chạy ở luồng chính.
+
 Các đường quản trị này cộng gộp cả lịch sử, chỉ chạy khi quản trị mở trang, nhưng vẫn chặn mọi người trong lúc chạy:
 - `/api/admin/socai` (đối chiếu 400 nghìn dòng sổ cái): 2 s, đã chạy ở luồng phụ (`socai.js`) nên không chặn người chơi.
 - `/api/admin/qt/bc`: 0,7 s.
@@ -180,7 +188,7 @@ Hai ảnh `ca_rong.webp`, `linhthu_phuong.webp` thuộc trang đầu của bản
 - `quantri.js`: số người chơi, top thắng, top thua dùng chung một lần cộng (cả LIVE). Ở DEV phần đọc nặng chạy ở luồng báo cáo (`baocao-dev-luong.js`), chung hàng với `phat/bc` và `qt/bc/kytinh` nên có thể phải đợi báo cáo đang chạy.
 - Kết quả: `/api/dl` (15 lần hỏi), `qt/bc` (5) và `/api/minhbach` của bản cũ và mới giống nhau từng byte (trừ giờ tính `luc`), trên dữ liệu 5000 người đã thêm ván nhiều bước, tài khoản máy, tiền trả khác nhau. Có test `test/hieunang.test.js`.
 - `tai/lon.js`: in thêm thời gian lần gọi đầu; 6 đường trước đây 404 vì thiếu tham số nay gọi đúng. Dữ liệu giả của nó để `choi_van.van` trống, nên số `minhbach` ở bảng trên chủ yếu là phần Casino Live (điền `van` vào thì 10,9 s còn 1,5 s).
-- Thấy khi đo, chưa sửa: `/api/gt/toi` lần đầu 2,1 s, `/api/admin/datk/nghi` lần đầu 0,9 s, `/api/admin/gt` 0,33 s.
+- Thấy khi đo (đã giảm ở đợt sau, xem mục dưới): `/api/gt/toi` lần đầu 2,1 s, `/api/admin/datk/nghi` lần đầu 0,9 s, `/api/admin/gt` 0,33 s.
 
 ## Cây giới thiệu và soi máy ở 5000 người (25/12/2026, đợt sau)
 `node tai/lon.js 5000` (DEV), máy 4 nhân, load average 1-4, chạy xen kẽ mã cũ và mới, mỗi bản 2 lượt.
@@ -196,3 +204,9 @@ Hai ảnh `ca_rong.webp`, `linhthu_phuong.webp` thuộc trang đầu của bản
 - `gioithieu.js`: mỗi lượt chốt đọc gọn một lần (cây, tài khoản, tổng sổ của ngày, thưởng doanh số của tháng) và nhớ doanh số từng người, thay cho vài trăm nghìn câu hỏi lẻ. Không ghi lại dòng `gt_ds` không đổi. Thêm chỉ mục phần `gt_so_ds` (chỉ dòng thưởng doanh số). Bảng "người nhận nhiều nhất" cộng theo ngày trước rồi mới nối tên.
 - `datk.js`: đọc ván bằng `all()` thay `iterate()`. Phần còn lại chủ yếu là nạp trò, tính tỉ lệ trả và đọc ván Casino Live; muốn giảm nữa phải thêm chỉ mục trên bảng đặt cược, chưa làm.
 - Kết quả giống từng byte: `test/gioithieu-nhanh.test.js` (mã băm lấy từ mã cũ, 3 bộ cấu hình). Đã so thêm cũ/mới một lần trên 5000 người (4 kịch bản: khóa, nghi, trần chạm, đổi cấu hình), gồm cả kết quả soi máy.
+
+## Tốc độ mở sảnh, có giả CPU yếu (28/12/2026)
+Gói LIVE, Chromium 390x844, vẽ bằng phần mềm (không GPU); bộ test chạy cùng lúc nên thời gian chỉ để tham khảo. "Chậm": 1,6 Mbps, trễ 150 ms, CPU chậm 4 lần.
+- Lần đầu: 2,3 MB; bấm có phản hồi sau 1,4-1,7 s, giả chậm 5,6-7,4 s. Lần hai: có lượt chỉ 9 KB, nhưng giả chậm vẫn 5,5-7,7 s. Với máy yếu, chỗ nghẽn là CPU chứ không phải mạng.
+- Đã sửa: chữ "हिन्दी" ở ô chọn tiếng kéo 113 KB phông Hindi cho mọi người mới; tính cỡ tên trò làm trình duyệt tính lại bố cục từng ô (số lần tính kiểu chữ khoảng 334 còn 71, cỡ chữ 45 ô không đổi). Chưa đo được giờ bấm nhanh hơn, chênh lệch nằm trong nhiễu.
+- Chưa làm: tách bảng tiếng Anh khỏi `g/gopma.js` (bớt khoảng 29 KB cho người dùng tiếng Việt), tải muộn `g/luoi.js` (55 KB).

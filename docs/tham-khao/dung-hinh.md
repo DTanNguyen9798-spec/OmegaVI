@@ -268,7 +268,7 @@ Sửa `g/luoi.js`, thêm câu trong `g/en.js`, thêm test trong `test/luoi.test.
 
 ## Sửa ba chỗ hình yếu: J Q K, đầu hổ, nai Bầu Cua (dung-hinh, 24/12/2026, chưa commit)
 
-- J Q K là hình người: hoàng tử (khăn vấn, lông trĩ, áo giao lĩnh, kiếm), hoàng hậu (khăn vành, phượng, áo nhật bình, kiềng), vua (mũ cánh chuồn nạm ngọc, râu ba chòm, ngọc khuê). Bản đỏ và bản đen. `nguon/longho_nguoi.py <tạm> het xuat`.
+- (26/12/2026: đã bỏ hình người, J Q K là biểu tượng, xem `docs/bo-hinh-nguoi-la-bai.md`.) J Q K là hình người: hoàng tử (khăn vấn, lông trĩ, áo giao lĩnh, kiếm), hoàng hậu (khăn vành, phượng, áo nhật bình, kiềng), vua (mũ cánh chuồn nạm ngọc, râu ba chòm, ngọc khuê). Bản đỏ và bản đen. `nguon/longho_nguoi.py <tạm> het xuat`.
 - Đầu hổ: nét sọc liền, bớt vân lông nhỏ, thêm lông che viền hàm dưới. `nguon/ho_gon.py <tạm>` (mắt khớp khung cũ 440x427).
 - Nai: gạc gỗ mun dày, mặt nâu sẫm (`matnai`, `connai`, `x2`, `x3`). `nguon/baucua_nai.py <tạm> xuat`.
 - Ghép lại lớp ô sảnh có các hình này: `longho/o_ho`, `poker/o_js, o_qs, o_ks`, `caothap/o_ks`, `xidach/o_2`.

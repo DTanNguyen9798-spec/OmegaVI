@@ -18,7 +18,7 @@ Cách kiểm: đọc code, chạy `node --test` (441 bài, đạt hết), chạy
 ### Máy chơi và bàn bài (`yeu-cau-may-choi.md`)
 | Yêu cầu | Tình trạng | Bằng chứng, ghi chú |
 |---|---|---|
-| Máy 5 cấp, chỉnh cấp theo trò và ghế | **[Xong DEV]** | Tiến Lên, Đếm Lá, Phỏm, Liêng. `dev/maycap*.js`, `test/maycap.test.js` |
+| Máy 5 cấp, chỉnh cấp theo trò và ghế | **[Xong DEV]** | Tiến Lên, Đếm Lá, Phỏm, Liêng, Sâm Lốc. `dev/maycap*.js`, `test/maycap.test.js` |
 | Máy tự học, xem số ván đã học, đặt lại | **[Xong DEV]** | Như trên; ván ép bài không tính. Liêng không tự học |
 | Đo tỉ lệ người chơi ăn lại từng cấp | **[Một phần]** | Đã đo, số ở `cloud/hang-cho.md`. Liêng dưới 100% ở mọi cấp; Tiến Lên, Đếm Lá chưa chứng minh được với người chơi giỏi nhất nên hũ vẫn khóa. Trước khi sửa: người chơi giỏi ăn 136% ở Tiến Lên và 116% ở Đếm Lá (`cloud/hang-cho.md`, tôi không đo lại) |
 | Quản trị vào bàn, xem bài mọi ghế | Có | `dev/ban-may-chu.js`, `test/banbai.test.js` |
@@ -62,7 +62,7 @@ Cách kiểm: đọc code, chạy `node --test` (441 bài, đạt hết), chạy
 | **Nặng** **[Xong]** vai trò, hai lớp, hạn mức ngày; **[Xong DEV]** người thứ hai duyệt (`phongthu.js`, `test/phongthu.test.js`, `test/quyen-duyet.test.js`) | Mọi quản trị có quyền như nhau: cộng tới 1 tỷ chip mỗi lệnh, đổi tỉ lệ. Chỉ có mật khẩu | Đọc `quantri.js`, `server.js` | Chia quyền xem, vận hành, chủ; mã xác thực thứ hai; lệnh lớn cần người thứ hai duyệt |
 | Vừa **[Xong DEV]** | Khai đủ ván để lấy quà nhiệm vụ mà không chơi | `angian`: lọt | Máy chủ tự đếm ván |
 | Vừa **[Xong DEV]** | Vòng quay ngày lúc nào cũng khai trúng ô 100 | `angian`: lọt, tối đa 100 điểm mỗi lượt | Máy chủ quay |
-| Vừa | LIVE chưa có captcha; captcha chữ số ở DEV chỉ chặn bot đơn giản | Đọc `dangky.js` | Dùng dịch vụ như Turnstile |
+| Vừa | Captcha chữ số (LIVE và DEV, hỏi khi đăng ký dồn dập) chỉ chặn bot đơn giản | Đọc `dangky.js` | Dùng dịch vụ như Turnstile |
 | Vừa **[Xong]** | Người chơi chưa đổi được mật khẩu, chưa xóa được tài khoản | Không thấy đường gọi nào | Phải có trước khi mở |
 | Nhẹ **[Một phần]**: HSTS đã có khi `HTTPS=1`; phông chữ đã nằm trên máy chủ của mình, không còn tải từ Google | Chưa ép trình duyệt luôn dùng HTTPS (HSTS) khi chưa đặt `HTTPS=1` | Xem phản hồi máy chủ | Bật khi có tên miền |
 
@@ -108,7 +108,7 @@ Thiếu một mục trong phần A hoặc B thì chưa mở. Dấu [x] là đã 
 - [ ] Mọi máy ghi "Máy"; tỉ lệ trả công bố, áp chung mọi người
 - [x] Hỏi xác nhận đủ 18 tuổi trước khi vào sảnh (tự khai, không phải kiểm tuổi; trang mở riêng ngoài sảnh như bàn VIP trên DEV chưa hỏi)
 - [x] Đổi mật khẩu, xóa tài khoản
-- [ ] Điều khoản, chính sách riêng tư, kênh khiếu nại (DEV có trang hỗ trợ)
+- [ ] Điều khoản, chính sách riêng tư (đã có bản nháp `dieukhoan.html`, `riengtu.html`, chờ luật sư), kênh khiếu nại (DEV có trang hỗ trợ)
 - [x] Phân quyền quản trị và xác thực hai bước (bắt buộc khi `HTTPS=1`)
 - [ ] HTTPS, tên miền, múi giờ đã chọn
 - [ ] Sao lưu tự động ra máy khác, **đã thử khôi phục một lần** (có mã sao lưu và lệnh thử khôi phục; đang tắt, chưa tự chép ra máy khác)

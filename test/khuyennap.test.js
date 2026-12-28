@@ -207,3 +207,92 @@ test('review: thêm ván vài chip ở bàn khác không che được hai ngư�
   for (let i = 0; i < 14; i++) { m.live('longho', [[x, { d: 50000 }], [y, { t: 50000 }]]); m.live('baccarat', [[x, { p: 10 }]]); m.live('sicbo', [[y, { tai: 10 }]]); }
   for (let i = 0; i < 300 && !m.q('SELECT 1 FROM nr_km_nghi').get(); i++) await cho(); assert.equal(m.q('SELECT COUNT(*) n FROM nr_km_nghi').get().n, 1);
 });
+
+test('review: thua hết rồi nạp lại và nhận khuyến mãi mới thì tiền nạp mới vẫn bị giữ', async t => {
+  const m = await mo(t), a = await m.quan(), id = await a.ct(), p = await m.nguoi('nap_lai'), con = n => m.q("UPDATE players SET w = json_set(w, '$.chip', ?) WHERE id = ?").run(n, p.id);
+  await a.nap(p, 50000); assert.equal((await p.nhan(await a.nap(p, 100000), [id])).status, 200); assert.equal((await p.km()).duoc, 50000); con(0);
+  const gd = await a.nap(p, 100000); assert.equal((await p.nhan(gd, [id])).status, 200); assert.equal((await p.km()).duoc, 0); assert.match((await p.rut(50000)).j.error, /nhiều nhất 0 chip/);
+});
+
+test('review: nạp hai lần, thua mất một lần thì chỉ nhận khuyến mãi được cho một khoản', async t => {
+  const m = await mo(t), a = await m.quan(), id = await a.ct(), p = await m.nguoi('nap_doi'), g1 = await a.nap(p, 100000), g2 = await a.nap(p, 100000); m.q("UPDATE players SET w = json_set(w, '$.chip', 100000) WHERE id = ?").run(p.id);
+  assert.equal((await p.nhan(g1, [id])).status, 200); const r = await p.nhan(g2, [id]); assert.equal(r.status, 400, JSON.stringify(r.j)); assert.match(r.j.error, /ít hơn khoản nạp/);
+  const y = await m.nguoi('du_ca_hai'), h1 = await a.nap(y, 100000), h2 = await a.nap(y, 100000); for (const g of [h1, h2]) assert.equal((await y.nhan(g, [id])).status, 200, 'còn đủ thì nhận được cả hai'); assert.equal((await y.km()).duoc, 0);
+});
+
+test('review: chip nhận giữa lúc dở khuyến mãi bị giữ tới khi xong, kể cả sau khi đã thua sạch', async t => {
+  const m = await mo(t), a = await m.quan(), id = await a.ct(), p = await m.nguoi('thua_sach'), cong = so => a.post('admin/qt/chinh', { id: p.id, viec: 'cong', dv: 'chip', so, reason: 'thử nghiệm', key: khoa() });
+  await a.nap(p, 50000); await p.nhan(await a.nap(p, 100000), [id]); assert.equal((await cong(20000)).status, 200); assert.equal((await p.km()).duoc, 50000, 'còn đủ chip: phần của mình không đổi');
+  assert.equal((await a.post('admin/qt/chinh', { id: p.id, viec: 'dat', dv: 'chip', so: 0, reason: 'thử nghiệm', key: khoa() })).status, 200); assert.equal((await cong(50000)).status, 200); assert.equal((await p.km()).duoc, 0); assert.match((await p.rut(50000)).j.error, /nhiều nhất 0 chip/);
+  await a.nap(p, 30000); assert.equal((await p.km()).duoc, 30000, 'nạp thêm không nhận khuyến mãi vẫn rút được');
+});
+
+test('review: còn cược ở casino ngoài chưa trả thì chưa nhận được', async t => {
+  const m = await mo(t), a = await m.quan(), id = await a.ct(), p = await m.nguoi('ngoai_do'), gd = await a.nap(p, 100000); m.q("INSERT INTO lv_ngoai(ma, pid, dat, luc) VALUES('x:1', ?, 5000, ?)").run(p.id, Date.now());
+  assert.match((await p.nhan(gd, [id])).j.error, /ván đang dở/); m.q("UPDATE lv_ngoai SET tra = 0 WHERE ma = 'x:1'").run(); assert.equal((await p.nhan(gd, [id])).status, 200); await m.xong(); assert.equal(p.dong()[0].da, 0);
+});
+
+test('review: chip đang nằm trong gói đầu tư vẫn là chip của mình, nhận quà hay nhận khuyến mãi mới không làm mất phần rút được', async t => {
+  const m = await mo(t), a = await m.quan(), id = await a.ct(), cong = (p, so) => a.post('admin/qt/chinh', { id: p.id, viec: 'cong', dv: 'chip', so, reason: 'thử nghiệm', key: khoa() });
+  const mua = async p => { const g = (await p.get('dt')).j.goi[0], r = await p.post('dt/mua', { uid: p.id, ver: m.q('SELECT ver FROM players WHERE id = ?').get(p.id).ver, key: khoa(), goi: g.id, dau: g.dau }); assert.equal(r.status, 200, JSON.stringify(r.j)); return g.gia; };
+  const p = await m.nguoi('dau_tu'), gia = (await p.get('dt')).j.goi[0].gia; await a.nap(p, gia); await p.nhan(await a.nap(p, gia), [id]); assert.equal((await p.km()).duoc, gia);
+  await mua(p); m.q("UPDATE players SET w = json_set(w, '$.chip', 0) WHERE id = ?").run(p.id); m.q('UPDATE so_du SET so_chip = 0 WHERE pid = ?').run(p.id); assert.equal((await cong(p, 100)).status, 200); assert.equal((await p.km()).duoc, gia, 'thua phần còn lại, vốn trong gói vẫn còn');
+  const y = await m.nguoi('dau_tu_hai'); await a.nap(y, gia); await mua(y); assert.equal((await y.nhan(await a.nap(y, gia), [id])).status, 200); assert.equal((await y.km()).duoc, gia, 'nhận khuyến mãi khi vốn đang trong gói');
+  assert.equal((await y.nhan(await a.nap(y, gia), [id])).status, 200); assert.equal((await y.km()).duoc, gia, 'nhận thêm lần nữa');
+});
+
+test('review: hoàn đơn cửa hàng mua trước khi nhận khuyến mãi thì phần rút được giảm theo, không rút sang tiền nạp đang giữ', async t => {
+  const m = await mo(t), a = await m.quan(), id = await a.ct(), p = await m.nguoi('hoan_don');
+  const mua = async () => { assert.equal((await p.post('ch/mua', { uid: p.id, ver: p.ver(), goi: 'nho', key: khoa(), lan2: true })).status, 200); return { ...m.q('SELECT id, chip FROM ch_don WHERE pid = ? ORDER BY id DESC').get(p.id) }; };
+  const hoan = async d => { const r = await a.post('admin/ch/hoan', { don: d.id, ly: 'nham', reason: 'thử nghiệm' }); assert.equal(r.status, 200, JSON.stringify(r.j)); };
+  const truoc = await mua(); await cho(5); assert.equal((await p.nhan(await a.nap(p, 100000), [id])).status, 200); assert.equal((await p.km()).duoc, truoc.chip); await cho(5);
+  const sau = await mua(); assert.equal((await p.km()).duoc, truoc.chip, 'mua giữa chừng thì chip bị giữ'); await hoan(sau); assert.equal((await p.km()).duoc, truoc.chip, 'hoàn đơn đang bị giữ: phần của mình không đổi');
+  await hoan(truoc); assert.equal(p.chip(), 100000); assert.equal((await p.km()).duoc, 0); assert.match((await p.rut(10000)).j.error, /nhiều nhất 0 chip/);
+});
+
+test('review: hoàn đơn mua lúc đang giữ không trừ phần rút được, kể cả khi khuyến mãi đầu đã xong và đang dở cái sau; kho cũ thiếu cột vẫn mở được', async t => {
+  const m = await mo(t), a = await m.quan(), A = await a.ct({ ten: 'Khuyến mãi lớn', tran: 300000 }), B = await a.ct({ ten: 'Khuyến mãi nhỏ', tran: 1000 }), p = await m.nguoi('hoan_sau');
+  await a.cau({ tranPt: 100 }); assert.equal((await p.nhan(await a.nap(p, 300000), [A])).status, 200); await cho(5);
+  assert.equal((await p.post('ch/mua', { uid: p.id, ver: p.ver(), goi: 'nho', key: khoa(), lan2: true })).status, 200); const don = m.q('SELECT id FROM ch_don WHERE pid = ?').get(p.id).id; await cho(5);
+  assert.equal((await p.nhan(await a.nap(p, 300000), [B])).status, 200); for (let i = 0; i < 2; i++) p.van('taixiu', 300000); await m.xong();
+  assert.deepEqual(p.dong().map(x => x.tt), ['tra', 'dang']); assert.equal((await p.km()).duoc, 300000);
+  assert.equal((await a.post('admin/ch/hoan', { don, ly: 'nham', reason: 'thử nghiệm' })).status, 200); assert.equal((await p.km()).duoc, 300000);
+  // Kho mo tu ban truoc: them cot, dien gio bat dau giu theo khuyen mai dang do
+  const db = new (require('node:sqlite').DatabaseSync)(':memory:'); KN.taoBang(db); db.exec("ALTER TABLE nr_km_dot DROP COLUMN tu; ALTER TABLE nr_km_cho DROP COLUMN cau; INSERT INTO nr_km_dot VALUES(7, 5); INSERT INTO nr_km(gd, pid, km, nap, thuong, can, da, tt, tu) VALUES(1, 7, 1, 1, 1, 1, 0, 'tra', 10), (2, 7, 1, 1, 1, 1, 0, 'dang', 20)");
+  KN.taoBang(db); KN.taoBang(db); assert.equal(db.prepare('SELECT tu FROM nr_km_dot').get().tu, 20); assert.ok(db.prepare("SELECT 1 FROM pragma_table_info('nr_km_cho') WHERE name = 'cau'").get()); db.close();
+});
+
+test('review: nạp trong ngày cuối, qua nửa đêm trang vẫn cho nhận trong 24 giờ', async t => {
+  const m = await mo(t), a = await m.quan(), p = await m.nguoi('nua_dem'), hom = new Date(Date.now() - 864e5).toLocaleDateString('sv'), id = await a.ct({ den: hom }), gd = await a.nap(p, 100000);
+  assert.equal((await p.km()).cho.length, 0, 'nạp sau ngày cuối thì không');
+  const d = new Date(); d.setHours(0, 0, 0, 0); const cuoi = d - 1; if (Date.now() - cuoi > 864e5 - 6e4) return t.skip('sát nửa đêm');
+  m.q('DROP TRIGGER nr_xl_upd').run(); m.q('UPDATE nr_xl SET at = ? WHERE gd = ?').run(cuoi, gd); const s = await p.km(); assert.equal(s.cho.length, 1); assert.equal(s.ct.length, 0, 'danh sách giới thiệu không còn'); assert.equal((await p.nhan(gd, [id])).status, 200);
+});
+
+test('review: ván bị giữ vì nghi tính theo luật lúc chơi, không theo luật quản trị sửa sau', async t => {
+  const m = await mo(t), a = await m.quan(), id = await a.ct({ tran: 100000 }), p = await m.nguoi('bi_nghi'); await p.nhan(await a.nap(p, 100000), [id]);
+  const n = Number(m.q("INSERT INTO nr_km_nghi(luc, kieu, nd, tt) VALUES(?, 'cap', '{\"dau\":[],\"mau\":[]}', 'cho')").run(Date.now()).lastInsertRowid); m.q('INSERT INTO nr_km_tv VALUES(?, ?)').run(n, p.id);
+  for (let i = 0; i < 5; i++) p.van('taixiu', 10000); await a.cau({ tyLe: { taixiu: 0 } }); await a.cau({ tyLe: { taixiu: 50 } }); for (let i = 0; i < 2; i++) p.van('taixiu', 10000);
+  assert.equal((await a.lam('kmnghi', { id: n, dung: false })).status, 200); await m.xong(); assert.equal(p.dong()[0].da, 60000);
+});
+
+test('review: mua gói lúc mẻ cá còn mở thì gói vẫn bị giữ như khi đã kéo lưới', async t => {
+  const m = await mo(t), a = await m.quan(), id = await a.ct({ tran: 100000 }), p = await m.nguoi('me_ca'); await a.nap(p, 50000); assert.equal((await p.nhan(await a.nap(p, 100000), [id])).status, 200); assert.equal((await p.km()).duoc, 50000);
+  // Me ca da ban het vi: vi 0, so_chip chua tru vi chua keo luoi
+  m.q("UPDATE players SET w = json_set(w, '$.chip', 0) WHERE id = ?").run(p.id); m.q('INSERT INTO choi_do SELECT id, ?, created, ? FROM players WHERE id = ?').run('luoi', JSON.stringify({ me: { bet: 160000, back: 10000 } }), p.id);
+  assert.equal((await a.post('admin/qt/chinh', { id: p.id, viec: 'cong', dv: 'chip', so: 20000, reason: 'thử nghiệm', key: khoa() })).status, 200); assert.equal((await p.km()).duoc, 0);
+});
+
+test('xóa tài khoản lúc đang dở khuyến mãi: thưởng không rơi vào ví đã xóa', async t => {
+  const m = await mo(t), a = await m.quan(), id = await a.ct(), p = await m.nguoi('xoa_do'), gd = await a.nap(p, 100000); assert.equal((await p.nhan(gd, [id])).status, 200);
+  m.q('UPDATE nr_km SET da = can WHERE pid = ?').run(p.id); p.van('taixiu', 5000); // xong van cuoi, may chua kip doc
+  require('../naprut.js').nhoTenXoa(m.app, 'xoa_do', p.id); const truoc = p.chip(); await m.xong(); await cho(1200);
+  assert.equal(p.chip(), truoc); assert.equal(p.dong()[0].tt, 'huy'); for (const b of ['nr_km_dot', 'nr_km_cho']) assert.equal(m.q(`SELECT COUNT(*) n FROM ${b} WHERE pid = ?`).get(p.id).n, 0, b);
+});
+
+test('quản trị sửa khuyến mãi ngay trước lúc bấm nhận: báo xem lại, không gắn điều kiện khác điều đang hiện', async t => {
+  const m = await mo(t), a = await m.quan(), id = await a.ct(), p = await m.nguoi('doi_luat'), gd = await a.nap(p, 100000), dau = async () => (await p.km()).cho[0].ds.map(x => x.dau), nhan = d => p.post('nr/km/nhan', { uid: p.id, gd, ds: [id], dau: d });
+  const cu = await dau(); m.q('UPDATE nr_km_ct SET tile = 20 WHERE id = ?').run(id); let r = await nhan(cu); assert.equal(r.status, 409); assert.match(r.j.error, /vừa đổi/); assert.equal(p.dong().length, 0);
+  for (const sai of [[], 'x', [1, 2], [null]]) assert.equal((await nhan(sai)).status, 409);
+  const moi = await dau(); assert.equal((await nhan(moi)).status, 200); assert.equal((await nhan(cu)).j.trung, true, 'gửi lại sau khi đã nhận thì trả kết quả cũ');
+});

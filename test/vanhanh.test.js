@@ -77,6 +77,13 @@ test('cửa hàng: không giao đơn chờ cho tài khoản đã tự xóa, kể
   assert.equal((await xl(false)).status, 200); assert.equal(p.chip(), 0); assert.equal((await q.get('admin/ch')).j.don.find(d => d.id === don).tt, 'huy');
 });
 
+test('cửa hàng: không giao đơn chờ khi tài khoản đang bị khóa; gỡ khóa thì giao được, còn khóa vẫn hủy được', async t => {
+  const m = await mo(t), p = await m.nguoi('bi_khoa'), q = await m.quan(); await p.post('ch/tuoi', { du18: true });
+  const don = async lan2 => (await p.mua('nho', { kichban: 'cho', lan2 })).j.don, d1 = await don(), d2 = await don(true), xl = (don, duyet) => q.post('admin/ch/cho', { don, duyet, reason: 'giả lập đã trả' }), khoaTk = locked => q.post('admin/player/lock', { id: p.id, locked, reason: 'thử khóa' });
+  await khoaTk(true); const r = await xl(d1, true); assert.equal(r.status, 400, r.chu); assert.match(r.j.error, /đang bị khóa/); assert.deepEqual([p.chip(), nguon(m)], [0, 0]);
+  assert.equal((await xl(d2, false)).status, 200); await khoaTk(false); assert.equal((await xl(d1, true)).status, 200); assert.deepEqual([p.chip(), nguon(m)], [10000, 10000]);
+});
+
 test('cửa hàng: hạn mức ngày, hạ ngay, nâng phải chờ 24 giờ, tự khóa không mở sớm', async t => {
   const m = await mo(t), p = await m.nguoi('han_muc');
   await p.post('ch/tuoi', { du18: true });
@@ -163,7 +170,7 @@ test('hỗ trợ: gửi, chỉ xem được của mình, ghi chú nội bộ kh�
 
 test('hỗ trợ: giới hạn gửi, hạn xử lý và quá hạn, tự đóng khi chờ quá 7 ngày, 20 phiếu mẫu', async t => {
   const m = await mo(t), a = await m.nguoi('khach_a'), q = await m.quan();
-  const gui = () => a.post('ht/gui', { loai: 'muaHang', tieude: 'Chưa thấy chip', noidung: 'Tôi mua mà chưa thấy chip.' });
+  let lan = 0; const gui = () => a.post('ht/gui', { loai: 'muaHang', tieude: `Chưa thấy chip ${++lan}`, noidung: 'Tôi mua mà chưa thấy chip.' });
   for (let i = 0; i < 5; i++) assert.equal((await gui()).status, 200);
   assert.equal((await gui()).status, 429);
   const [p] = (await q.get('admin/ht?tt=mo')).j.ds;
@@ -242,7 +249,7 @@ test('trang hỗ trợ: vai chỉ xem không có nút trả lời, sửa phiếu
   const dung = quyen => {
     const o = {}, c = vm.createContext({ URLSearchParams, Date, location: { pathname: '/qt-hotro.html' }, document: { getElementById: id => o[id] ??= { elements: { mau: {}, id: {} }, scrollIntoView() {} }, querySelectorAll: s => s.startsWith('button') ? nut.filter(b => !b.disabled) : [] },
       fetch: async u => ({ ok: true, json: async () => /admin\/me/.test(u) ? { quyen } : /\/mau/.test(u) ? { ds: [] } : /\/phieu/.test(u) ? { phieu, khach: null, log: [], tin: [{ at: 1, vai: 'khach', ai: '<b>', nd: '<script>' }] } : { loai: { loi: ['Lỗi'] }, muc: { cao: 'Cao' }, tt: { moi: 'Mới' }, admin: [], toi: 'nv', suaMau: false, dem: {}, ds: [], tong: 0 } }) });
-    vm.runInContext(doc('vanhanh-chung.js') + ';' + doc('qt-hotro.js') + ';mo = 1; this.tai = tai; this.lam = lam;', c); return { o, c };
+    vm.runInContext(doc('vanhanh-chung.js') + ';' + doc('giuchu.js') + ';' + doc('qt-hotro.js') + ';mo = 1; this.tai = tai; this.lam = lam;', c); return { o, c };
   };
   const xem = ['GET ht', 'GET ht/phieu', 'GET ht/mau', 'GET ht/baocao'];
   for (const [quyen, co] of [[xem, false], [[...xem, 'POST ht/sua', 'POST ht/traloi'], true], [undefined, true]]) {
@@ -289,7 +296,7 @@ test('khiếu nại ván: biên lai ghi phiên bản luật, chỉ chủ ván g�
   assert.equal((await q.get('admin/ht/phieu?id=' + id)).j.phieu.van, v1);
   assert.deepEqual((await q.get('admin/ht?q=' + v1)).j.ds.map(p => p.id), [id]);
   // Gioi han 5 yeu cau cua ho tro tinh ca khieu nai van
-  for (let i = 0; i < 3; i++) assert.equal((await gui(a, { loai: 'khac' })).status, 200);
+  for (let i = 0; i < 3; i++) assert.equal((await gui(a, { loai: 'khac', tieude: `Hỏi thêm ${i}` })).status, 200);
   await dat();
   const v3 = (await a.get('bienlai')).j.ds[0].van;
   assert.equal((await gui(a, { van: v3 })).status, 429);
@@ -297,4 +304,25 @@ test('khiếu nại ván: biên lai ghi phiên bản luật, chỉ chủ ván g�
   const c = { localStorage: { getItem: () => 'en' }, window: {}, NodeFilter: {}, document: { documentElement: {}, body: {}, createTreeWalker: () => ({ nextNode: () => false }), addEventListener() {} } };
   vm.createContext(c); vm.runInContext(doc('g/en.js').replace("if (NGU !== 'vi' && typeof document", "if (false && typeof document") + doc('vanhanh-dich.js') + ';this.enDich=enDich', c);
   for (const s of ['Phiên bản luật:', 'Ván này không ghi phiên bản luật.', 'Khiếu nại ván này', 'Ván này đã có yêu cầu số 7. Hãy trả lời thêm trong yêu cầu đó.', 'Không có ván này, hoặc ván đã quá hạn giữ.', 'Khiếu nại ván phải chọn loại Khiếu nại ván chơi.', 'Mã ván']) assert.doesNotMatch(c.enDich(s), /[ăâđêôơưạ-ỹ]/i, s);
+});
+
+test('trang cũ không đè cái mới: mua gói vừa đổi giá, quản trị lưu gói, nhân viên lưu phiếu khách vừa trả lời; gửi lại cùng nội dung không ra phiếu thứ hai', async t => {
+  const m = await mo(t), a = await m.nguoi('khach_cu'), q = await m.quan(); await a.post('ch/tuoi', { du18: true });
+  const g = (await a.get('ch')).j.goi.find(x => x.id === 'nho'), cu = (await q.get('admin/ch')).j, moi = cu.goi.map(x => x.id === 'nho' ? { ...x, gia: 1999, chip: 100 } : x);
+  assert.equal((await q.post('admin/ch/goi', { cu: cu.cuGoi, goi: moi })).status, 200); assert.equal((await q.post('admin/ch/goi', { cu: cu.cuGoi, goi: cu.goi })).status, 409, 'trang quản trị cũ');
+  let r = await a.mua('nho', { dau: g.dau }); assert.equal(r.status, 409); assert.match(r.j.error, /vừa đổi giá/); assert.equal(m.app.q('SELECT COUNT(*) n FROM ch_don').get().n, 0);
+  const key = khoa(), dau = (await a.get('ch')).j.goi.find(x => x.id === 'nho').dau; assert.equal((await a.mua('nho', { dau, key })).status, 200);
+  await q.post('admin/ch/goi', { goi: cu.goi }); assert.equal((await a.mua('nho', { dau, key })).j.trung, true, 'gửi lại đơn cũ sau khi đổi giá vẫn trả đơn cũ');
+  const yc = { loai: 'muaHang', tieude: 'Chưa thấy chip', noidung: 'Tôi mua mà chưa thấy chip.' }, id = (await a.post('ht/gui', yc)).j.id; assert.equal((await a.post('ht/gui', yc)).j.id, id); assert.equal(m.app.q('SELECT COUNT(*) n FROM ht_phieu').get().n, 1);
+  assert.equal((await q.post('admin/ht/traloi', { id, noidung: 'Bạn gửi giúp mã đơn.', noibo: false })).status, 200); const { thay } = (await q.get('admin/ht/phieu?id=' + id)).j.phieu;
+  for (let i = 0; i < 2; i++) assert.equal((await a.post('ht/them', { id, noidung: 'Mã đơn là 12.' })).status, 200); assert.equal(m.app.q("SELECT COUNT(*) n FROM ht_tin WHERE vai = 'khach'").get().n, 2);
+  assert.equal((await q.post('admin/ht/sua', { id, thay, tt: 'cho', muc: 'cao' })).status, 409); assert.equal((await q.post('admin/ht/traloi', { id, thay, noidung: 'Đã rõ, cảm ơn bạn.', noibo: false, tt: 'xong' })).status, 409);
+  assert.equal((await q.get('admin/ht/phieu?id=' + id)).j.phieu.tt, 'dang'); assert.equal((await q.post('admin/ht/sua', { id, thay: (await q.get('admin/ht/phieu?id=' + id)).j.phieu.thay, tt: 'xong' })).status, 200);
+  const mau = (await q.get('admin/ht/mau')).j.ds[0], cuMau = `${mau.ten}\n${mau.nd}`, luuMau = b => q.post('admin/ht/mau', { id: mau.id, cu: cuMau, ten: mau.ten, noidung: 'Nội dung vừa sửa.', ...b });
+  assert.equal((await luuMau()).status, 200); assert.equal((await luuMau({ noidung: 'Từ trang cũ.' })).status, 409); assert.equal((await luuMau({ xoa: true })).status, 409);
+  assert.equal((await q.get('admin/ht/mau')).j.ds.find(x => x.id === mau.id).nd, 'Nội dung vừa sửa.');
+  // Hai nhan vien: nguoi kia vua luu thi trang mo tu truoc bi bao, phieu khong ve lai trang thai cu
+  const x = (await q.get('admin/ht/phieu?id=' + id)).j.phieu.thay; assert.equal((await q.post('admin/ht/sua', { id, thay: x, muc: 'khan' })).status, 200); const y = (await q.get('admin/ht/phieu?id=' + id)).j.phieu.thay;
+  await q.post('admin/ht/traloi', { id, noidung: 'Đã xem.', noibo: true }); assert.equal((await q.get('admin/ht/phieu?id=' + id)).j.phieu.thay, y, 'ghi chú nội bộ không làm người khác phải đọc lại');
+  r = await q.post('admin/ht/sua', { id, thay: x, tt: 'cho' }); assert.equal(r.status, 409); assert.match(r.j.error, /người khác xử lý/); assert.equal((await q.get('admin/ht/phieu?id=' + id)).j.phieu.tt, 'xong');
 });

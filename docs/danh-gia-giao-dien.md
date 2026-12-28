@@ -1,5 +1,7 @@
 # Đánh giá giao diện, symbol và hiệu ứng từng trò
 
+Bản chụp ngày 23/12/2026, nhiều chỗ đã sửa sau đó; hiện trạng xem `cloud/hang-cho.md`.
+
 Chỉ đánh giá, chưa sửa mã. Khán giả là người lớn, nên thước đo là: đẹp, ngầu, có chất liệu thật, kỹ xảo đã tay.
 
 **Cách làm.** Mở đủ 27 trò trong `config.js` ở 1280x720 và 390x844, chụp lúc chờ, lúc đang chạy, lúc có kết quả, bảng trả thưởng, cẩm nang cá. So với ảnh chụp các trò thương mại đã có sẵn (chỉ để học, không chép hình, tên hay nhân vật).

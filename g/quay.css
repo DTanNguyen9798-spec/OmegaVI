@@ -7,6 +7,7 @@ html dialog:is(.g-caoboi,.g-movang,.g-rongbien,.g-xuongkeo) #body{max-width:1160
 .g-xuongkeo{--v1:#ff5f94;--v2:#b8134f;--v3:#fff0f5;--cot:#5a0f4ee0;--cot2:#a8347cc0;--diem:#ffd0e4}
 .qy{position:relative}
 .qy>*{position:relative;z-index:1}
+.qy>.tq{position:fixed;z-index:6} /* dong tren de vi tri bang Tu quay: sanh da cuon thi bang nam ngoai man */
 .qy h2{margin:2px 44px 0}
 .qy-bal{display:flex;justify-content:center;gap:4px 10px;flex-wrap:wrap;margin:4px 0;font-weight:700}
 .qy-bal span{padding:1px 14px;border-radius:20px;background:#1a0530cc;border:2px solid #ffd36a88}

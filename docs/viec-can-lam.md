@@ -42,7 +42,7 @@ Mục tiêu: khách vào nhanh, chơi không khựng, không mất chip. Làm th
 - [x] **Nén và bộ nhớ đệm** (`phatTep` trong `server.js`, chỉ chạy ở LIVE). Chữ nén br hoặc gzip; vào lại mà tệp chưa đổi thì trả 304. Ảnh dùng lại 1 giờ, nên thay ảnh cùng tên có thể chậm tối đa 1 giờ mới hiện. Đo ở commit 090263a: trang chủ cùng JS, CSS (36 tệp, chưa tính ảnh) từ 610 KB còn 213 KB, lần vào sau 0 KB nội dung.
 - [ ] **HTTPS và tên miền**: chưa có máy chủ, tên miền. Mã đã sẵn: `HTTPS=1`, `TEN_MIEN=<tên miền>`, và `PROXY=1` để tính đúng IP từng khách khi proxy ở cùng máy.
 - [ ] **CDN** (như Cloudflare) phát ảnh thay máy chủ. Không lưu đệm `/api/`.
-- [ ] **Giảm dung lượng ảnh**: chỉ tải ảnh của trò đang mở, có cỡ nhỏ cho điện thoại.
+- [ ] **Giảm dung lượng ảnh**: chỉ tải ảnh của trò đang mở. Cỡ nhỏ cho điện thoại đã có ở sảnh và bắn cá.
 - [x] **Đăng ký và đăng nhập dồn dập**: đã xếp hàng bước mã hóa mật khẩu, đăng nhập đi trước đăng ký, không hạ độ mạnh mã hóa. Hàng quá dài thì báo đợi vài giây rồi thử lại. Thử 300 người đăng ký cùng lúc ngày 24/12: vào được hết, chờ lâu nhất 18,8 giây. Muốn nhanh hơn thì cần máy nhiều nhân hơn.
 - [ ] **Máy chủ tính kết quả và giữ chip**: bắt buộc trước khi mở cho người lạ. Chủ dự án đã duyệt.
   - Xong trên DEV: mọi trò, nổ hũ, vòng quay, đổi điểm, sổ cái, khóa ví (`choi.js`, `vi.js`, `socai.js`, `test/choi.test.js`, `test/vi.test.js`). Gửi lại cùng mã ván thì không trừ hai lần. Quản trị chỉnh tỉ lệ thì máy chủ dùng cùng mức.
@@ -54,23 +54,24 @@ Mục tiêu: khách vào nhanh, chơi không khựng, không mất chip. Làm th
 ## Tài khoản, sự kiện (chủ dự án yêu cầu 23/12/2026, làm trên DEV)
 - [x] **Đăng ký**: tên tài khoản, mật khẩu, captcha 5 số tự vẽ (`dangky.js`, `captcha.js`). DEV luôn hỏi; LIVE chỉ hỏi khi đăng ký dồn dập (`CAPTCHA_DANG_KY`, mặc định bật). Khi lên online nên cân nhắc Cloudflare Turnstile vì captcha chữ số chỉ chặn được bot đơn giản.
 - [x] **Số điện thoại**: lưu ở bảng `sdt`, chỉ trả về số đã che, luôn là "chưa xác minh".
-- [ ] **Gửi OTP xác minh số**: cần chọn nhà gửi tin. Khi có OTP thì mới chặn một số dùng cho nhiều tài khoản.
+- [ ] **Gửi OTP xác minh số**: DEV có khung cho người nhận khuyến mãi nạp (`xacminhkm.js`, `guima.js`, mặc định tắt). Nhà gửi tin do chủ dự án chọn khi lên LIVE (chốt 26/12). Khi có OTP thì mới chặn một số dùng cho nhiều tài khoản.
 - [x] **Popup sự kiện và bảng quảng cáo khi đăng nhập** (`g/sukien.js`, trang quản trị mục Sự kiện). Dữ liệu nằm chung danh sách khuyến mãi. Sự kiện mẫu chỉ có ở DEV. Giờ bắt đầu, kết thúc theo giờ của máy chủ: khi lên online phải chạy với `TZ=Asia/Ho_Chi_Minh`.
-- [ ] **Cài đặt tài khoản**: lịch sử. Đã có ảnh đại diện (15 hình có sẵn), đổi mật khẩu, đăng xuất máy khác, xóa tài khoản.
+- [x] **Cài đặt tài khoản**: đã có lịch sử ván (mục Tính năng), ảnh đại diện (15 hình có sẵn), đổi mật khẩu, đăng xuất máy khác, xóa tài khoản.
 - [ ] **Bảo mật còn lại** (`docs/phong-thu.md`). Xong trên DEV: người thứ hai duyệt lệnh lớn, lấy lại mật khẩu (LIVE mới có mã khôi phục). Có mã nhưng đang tắt: gửi cảnh báo ra ngoài (`CANH_BAO_URL`), sao lưu tự động. Còn: đưa phần DEV sang LIVE.
 - [x] **Gộp Casino Live và chống ăn gian** (`live.js`, `soi.js`, `docs/chong-an-gian.md`). Báo cáo quản trị đã cộng chip ở bàn, cược treo và ván đã chốt của Casino Live.
 
 ## Cá bắn và nổ hũ trong quản trị (23/12/2026, nhánh `viec-tileca`)
-Xong: tỉ lệ chết từng con ở 5 trò bắn cá và hũ cho từng trò (khóa `ca:<trò>:<cá>`, `hu:<trò>` trong `cfg.tile`, logic ở `g/tile.js`, `test/them.test.js`). Còn thiếu:
+Xong: tỉ lệ chết từng con ở 6 trò bắn cá và hũ cho từng trò (khóa `ca:<trò>:<cá>`, `hu:<trò>` trong `cfg.tile`, logic ở `g/tile.js`, `test/them.test.js`). Còn thiếu:
 - Hũ ở Casino Live (`live.js`): DEV đã rút, LIVE chưa. Các trò khác trên DEV đã do máy chủ rút (`choi.js`); LIVE vẫn rút ở trình duyệt.
-- Hũ Tiến Lên, Đếm Lá, Liêng đang khóa (`CAM_HU` trong `g/tile.js`).
-- Xì Dách, Tiến Lên, Đếm Lá, Phỏm, Liêng không có tỉ lệ cố định: mức gốc dùng để chặn hũ là ước tính 96,3%, 95%, 98%, 95%, 95%.
+- Hũ Tiến Lên, Đếm Lá, Sâm Lốc, Liêng, Mậu Binh đang khóa (`CAM_HU` trong `g/tile.js`).
+- Xì Dách, Tiến Lên, Đếm Lá, Phỏm, Liêng, Mậu Binh không có tỉ lệ cố định: mức gốc dùng để chặn hũ là ước tính 96,3%, 95%, 98%, 95%, 95%, 97%.
 
 ## Làm sau
-- Dựng lại 12 bộ symbol và nhân vật theo thứ tự trong `danh-gia-giao-dien.md`; bỏ mắt to, thú bông, tên "Khỉ Tí", "Mèo Mun".
+- Dựng lại 12 bộ symbol và nhân vật theo thứ tự trong `danh-gia-giao-dien.md`; bỏ mắt to, thú bông. (Tên "Khỉ Tí", "Mèo Mun" đã bỏ.)
 - Trò mới theo `tro-moi.md`. 15 trò làm trước đã đủ.
 - Thử trên điện thoại thật: độ mượt và âm thanh.
-- Chờ chủ dự án quyết: thuê họa sĩ cho nhân vật và logo; đổi đề tài Xưởng Kẹo; đổi tên Mỏ Vàng Chuột Chũi.
+- Đã quyết: nhân vật Bụi Đỏ, Mỏ Vàng, Xưởng Kẹo thay bằng vật chủ đề (25/12, đã làm); tên Mỏ Vàng Chuột Chũi giữ nguyên (26/12).
+- Chờ chủ dự án quyết: nhịp bắn cá chung; có thuê họa sĩ vẽ logo không.
 
 ## Hai trang thử riêng (chỉ chủ dự án xem)
 LIVE: https://claude.ai/artifact/TvcRmg8DvufUmx6BWTaSUY

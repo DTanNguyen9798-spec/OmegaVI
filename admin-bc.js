@@ -8,7 +8,7 @@
   const dm = d => `${d.slice(8)}/${d.slice(5, 7)}`;
   const pt1 = x => x == null ? '—' : pt(x, 1);
 
-  let chon = '30', tuy = null, loai = 'nguoi', du = null, so = null, bd = [], trangNg = 0;
+  let chon = '30', tuy = null, tuyTot = null, loai = 'nguoi', du = null, so = null, bd = [], trangNg = 0;
   const ky = () => chon === 'tuy' ? tuy : [day(+chon - 1), day()];
 
   // ===== Bieu do =====
@@ -76,6 +76,7 @@
     const { a, b, mucChung } = so, lech = a.tiLe != null && mucChung != null ? `Mức đặt ước tính ${pt1(mucChung)} (${a.tiLe >= mucChung ? 'cao' : 'thấp'} hơn ${Math.abs((a.tiLe - mucChung) * 100).toFixed(1).replace('.', ',')} điểm %)` : 'Chưa đủ số liệu để so mức đặt';
     return `<div class="stats bc-the">${the('Người chơi hoạt động', num(a.choi), soVoi(a.choi, b.choi))}${the('Người chơi mới', num(a.moi), soVoi(a.moi, b.moi))}${the('Số ván', num(a.van), soVoi(a.van, b.van))}${the('Chip đặt', ngan(a.dat), soVoi(a.dat, b.dat))}${the('Chip trả', ngan(a.tra), soVoi(a.tra, b.tra))}${the('Chênh lệch chip nhà cái', (a.lech > 0 ? '+' : '') + ngan(a.lech), 'Đặt trừ trả. Không phải tiền')}${the('Tỉ lệ trả thực', pt1(a.tiLe), lech)}${the('Trung bình mỗi người', a.datMoiNguoi == null ? '—' : ngan(a.datMoiNguoi), a.vanMoiNguoi == null ? 'Chip đặt' : `chip đặt, ${num(Math.round(a.vanMoiNguoi))} ván`)}</div>`;
   }
+  let moPhi = false; // khung chi phi dang mo: them, xoa mot khoan xong ve lai thi van mo
   function khoiTien() {
     const { tien: t, tienTruoc: tr } = so, ds = du.phi;
     const chinh = t.doiTac.slice(0, 3).map((x, i) => ({ ten: x.ten, mau: MAU[i], y: x.ngay })), con = t.doiTac.slice(3);
@@ -85,7 +86,7 @@
       <div class="stats bc-the">${the('Doanh thu quảng cáo', dong(t.doanhThu), soVoi(t.doanhThu, tr.doanhThu))}${the('Chi phí đã nhập', dong(t.chiPhi), soVoi(t.chiPhi, tr.chiPhi))}${the(t.lai < 0 ? 'Lỗ (tiền thật)' : 'Lãi (tiền thật)', `${dau(t.lai)} đ`, 'Doanh thu quảng cáo trừ chi phí', t.lai < 0 ? 'am' : '')}</div>
       <div class="haicot bc-hai">${khung({ ...chung, ten: 'Doanh thu quảng cáo theo ngày và đối tác', kieu: 'chong', chuoi: chinh.length ? chinh : [{ ten: 'Doanh thu', mau: MAU[0], y: so.nay.map(() => 0) }], trong: 'Chưa có doanh thu quảng cáo trong khoảng này.' })}${khung({ ...chung, ten: 'Lãi, lỗ tiền theo ngày', kieu: 'lech', duong: 'Lãi', am: 'Lỗ', chuoi: [{ ten: 'Lãi, lỗ', mau: MAU[0], y: t.ngay.map(x => x.lai) }], trong: 'Chưa có doanh thu hay chi phí.' })}</div>
       ${dauh('Theo đối tác', nutCsv('qc'))}${bangCuon(['Đối tác', 'Lượt hiện', 'Lượt bấm', 'Tỉ lệ bấm', 'Doanh thu'], t.doiTac.map(x => `<tr><td>${esc(x.ten)}</td>${o(num(x.hien))}${o(num(x.bam))}${o(x.hien ? pt(x.bam / x.hien, 2) : '—')}${o(dong(x.tien))}</tr>`), 'Chưa có lượt quảng cáo nào trong khoảng này.')}
-      <details class="bc-phi" ${ds.length ? '' : 'open'}><summary>Chi phí tự nhập (${num(ds.length)} khoản)</summary><form class="loc" data-phi><label>Ngày<input type="date" name="day" value="${day()}" required></label><label class="rong">Khoản chi<input name="ten" required minlength="2" maxlength="60" placeholder="Ví dụ: tiền máy chủ"></label><label>Số tiền (đồng)<input name="tien" type="number" inputmode="numeric" min="1" max="10000000000" step="1" required></label><label class="check"><input type="checkbox" name="thang">Chia đều cả tháng</label><button class="main">Thêm</button></form>
+      <details class="bc-phi" ${ds.length && !moPhi ? '' : 'open'}><summary>Chi phí tự nhập (${num(ds.length)} khoản)</summary><form class="loc" data-phi><label>Ngày<input type="date" name="day" value="${day()}" required></label><label class="rong">Khoản chi<input name="ten" required minlength="2" maxlength="60" placeholder="Ví dụ: tiền máy chủ"></label><label>Số tiền (đồng)<input name="tien" type="number" inputmode="numeric" min="1" max="10000000000" step="1" required></label><label class="check"><input type="checkbox" name="thang">Chia đều cả tháng</label><button class="main">Thêm</button></form>
       ${bangCuon(['Khoản chi', 'Ngày', 'Số tiền', ''], ds.slice(0, 100).map(p => `<tr><td>${esc(p.ten)}</td>${o(p.thang ? `Tháng ${p.day.slice(5, 7)}/${p.day.slice(0, 4)}` : dateVi(p.day))}${o(dong(p.tien))}${o(`<button class="del" data-bc="xoaphi" data-v="${p.id}">Xóa</button>`)}</tr>`), 'Chưa nhập khoản chi nào, lãi đang bằng doanh thu.')}</details>`;
   }
   function khoiNgay() {
@@ -116,8 +117,11 @@
   }
 
   // ===== Trang =====
-  pages.baocao = async () => {
-    const [tu, den] = ky(); du = await api(`qt/bc?tu=${tu}&den=${den}&loai=${loai}`); so = tinh(du); bd = []; trangNg = 0;
+  pages.baocao = async function trang() {
+    const dung = tuy, [tu, den] = ky();
+    try { du = await api(`qt/bc?tu=${tu}&den=${den}&loai=${loai}`); if (chon === 'tuy') tuyTot = dung; }
+    catch (e) { if (chon !== 'tuy' || !tuyTot || dung === tuyTot) throw e; if (tuy === dung) tuy = tuyTot; note(e.message, true); return trang(); } // khoang ngay sai: ve lai khoang truoc, khong de trang chi con cau loi
+    so = tinh(du); bd = []; trangNg = 0;
     const tinhDev = !du.mayChu;
     setTimeout(ve);
     return `<div class="bc"><div class="head"><h2>Báo cáo</h2></div>
@@ -142,7 +146,7 @@
     const r = await api(`qt/baocao/nguoi?loai=${du.loai}&trang=${trangNg}&tu=${du.tu}&den=${du.den}`);
     $('bcn').innerHTML = `${bangCuon(['Tên', 'Chip đang có', 'Đặt', 'Trả', 'Lãi, lỗ chip', 'Chip nhận', 'Ván'], r.list.map(p => `<tr><td><button class="bc-ten" data-player="${p.id}">${esc(p.name)}</button></td>${[p.chip, p.dat, p.tra].map(v => o(num(v))).join('')}${o(dau(p.tra - p.dat))}${o(num(p.nhan))}${o(num(p.van))}</tr>`), 'Chưa có ai chơi trong khoảng này.')}<div class="acts pager" ${trangNg || r.more ? '' : 'hidden'}><button data-bc="trang" data-v="-1" ${trangNg ? '' : 'disabled'}>Trang trước</button><button data-bc="trang" data-v="1" ${r.more ? '' : 'disabled'}>Trang sau</button></div>`;
   }
-  document.addEventListener('toggle', e => { const d = e.target; if (!d.open) return; const fn = 'so' in d.dataset ? taiSo : 'ng' in d.dataset ? taiNguoi : null; if (fn) fn().catch(x => note(x.message, true)); }, true);
+  document.addEventListener('toggle', e => { const d = e.target; if (d.classList.contains('bc-phi')) moPhi = d.open; if (!d.open) return; const fn = 'so' in d.dataset ? taiSo : 'ng' in d.dataset ? taiNguoi : null; if (fn) fn().catch(x => note(x.message, true)); }, true);
 
   // ===== Xuat CSV tu dung so lieu dang hien =====
   function xuat(bang) {
@@ -177,7 +181,7 @@
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-bc]'); if (!b) return;
     const { bc, v } = b.dataset;
-    if (bc === 'ky') { if (v === 'tuy') tuy = ky(); chon = v; veLai(); }
+    if (bc === 'ky') { if (v === 'tuy') tuy = tuyTot = ky(); chon = v; veLai(); }
     else if (bc === 'loai') { loai = v; veLai(); }
     else if (bc === 'csv') xuat(v);
     else if (bc === 'xoaphi') { if (confirm('Xóa khoản chi này?')) act(b, () => api('qt/phi/xoa', { id: +v }), 'Đã xóa khoản chi.'); }

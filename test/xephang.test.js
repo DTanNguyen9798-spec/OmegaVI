@@ -1,6 +1,9 @@
 // Hang doi bam mat khau (server.js taoHang): nhieu nguoi dang ky cung luc thi xep hang, dang nhap duoc uu tien, mot mang khong chiem het hang
 const { xoaSau } = require('./win.js');
 const test = require('node:test'), assert = require('node:assert'), http = require('node:http'), fs = require('node:fs'), os = require('node:os'), path = require('node:path'), { EventEmitter } = require('node:events');
+// Giu bam: khi giu la mang thi lan bam mat khau xong van chua bao xong, nen hang doi dung yen cho toi khi nha(). Phai gan truoc khi nap server.js
+const crypto = require('node:crypto'), scryptGoc = crypto.scrypt; let giu = null; const nha = () => { const l = giu ?? []; giu = null; l.forEach(f => f()); };
+crypto.scrypt = (...a) => { const xong = a.pop(); return scryptGoc(...a, (...kq) => giu ? giu.push(() => xong(...kq)) : xong(...kq)); };
 const { create, taoHang } = require('../server.js'), nghi = ms => new Promise(r => setTimeout(r, ms));
 
 // Viec gia: chay(ten) dung cho toi khi goi xong(); chay ghi lai thu tu bat dau
@@ -38,7 +41,7 @@ test('mot minh thi mot mang (4G, quan chung mot IPv4) duoc dung cho trong toi 10
 async function mo(t, limits) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'xh-')), app = create({ dir, proxy: true, limits }); await new Promise(r => app.server.listen(0, '127.0.0.1', r)); t.after(async () => { await app.close(); fs.rmSync(dir, { recursive: true, force: true }); });
   const port = app.server.address().port, origin = `http://127.0.0.1:${port}`, ag = new http.Agent({ keepAlive: true, maxSockets: 400 }); t.after(() => ag.destroy());
-  return { app, goi: (p, body, ip, ck = '') => new Promise((ok, no) => { const r = http.request({ host: '127.0.0.1', port, method: 'POST', path: '/api/' + p, agent: ag, headers: { origin, 'content-type': 'application/json', 'x-forwarded-for': ip, cookie: ck } }, s => { let d = ''; s.on('data', x => d += x); s.on('end', () => ok({ st: s.statusCode, j: JSON.parse(d), ck: s.headers['set-cookie']?.at(-1).split(';')[0] })); }); r.on('error', no); r.end(JSON.stringify(body)); }) };
+  return { app, goi: (p, body, ip, ck = '') => new Promise((ok, no) => { const r = http.request({ host: '127.0.0.1', port, method: body ? 'POST' : 'GET', path: '/api/' + p, agent: ag, headers: { origin, 'content-type': 'application/json', 'x-forwarded-for': ip, cookie: ck } }, s => { let d = ''; s.on('data', x => d += x); s.on('end', () => ok({ st: s.statusCode, j: JSON.parse(d), ck: s.headers['set-cookie']?.at(-1).split(';')[0] })); }); r.on('error', no); r.end(JSON.stringify(body)); }) };
 }
 test('120 nguoi dang ky cung luc tu nhieu mang: ai cung duoc; nguoi dang nhap giua luc do khong phai cho het hang', async t => {
   const m = await mo(t), pass = 'mat-khau-thu-1'; assert.equal((await m.goi('register', { name: 'co_san', pass }, '9.9.9.9')).st, 200);
@@ -56,10 +59,12 @@ test('hang day: bi tu choi thi khong mat luot dang ky hay luot dang nhap, thu la
 
 test('tran lien tuc tu nhieu mang vao dang nhap thuong khong khoa duoc quan tri; tran vao dang nhap quan tri khong khoa nguoi choi, va dia chi quan tri da tung vao van vao duoc, ke ca khi ke pha go dung ten quan tri', async t => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'xh2-')); xoaSau(t, dir); const { setAdmin } = require('../server.js'), pass = 'mat-khau-thu-1';
-  const chay = async f => { const app = create({ dir, proxy: true }); await new Promise(r => app.server.listen(0, '127.0.0.1', r)); const port = app.server.address().port, origin = `http://127.0.0.1:${port}`, ag = new http.Agent({ keepAlive: true, maxSockets: 2000 });
-    const goi = (p, body, ip) => new Promise(ok => { const t0 = performance.now(), r = http.request({ host: '127.0.0.1', port, method: 'POST', path: '/api/' + p, agent: ag, headers: { origin, 'content-type': 'application/json', 'x-forwarded-for': ip } }, s => { let d = ''; s.on('data', x => d += x); s.on('end', () => ok({ st: s.statusCode, j: JSON.parse(d), ms: performance.now() - t0 })); s.on('close', () => ok({ st: 0 })); }); r.on('error', () => ok({ st: 0 })); r.end(JSON.stringify(body)); });
-    let k = 0, dang = true; const ngap = async (p, ten) => { // giu hang luon day tu nhieu mang; tra ve ham dung
-      let day = 0; const l = Array.from({ length: 1000 }, async (_, z) => { while (dang) { const i = k++, r = await goi(p, { name: ten && z % 2 ? ten : 'k' + i, pass: 'sai-mat-khau' }, `2001:db8:${(i >> 16).toString(16)}:${(i & 65535).toString(16)}::1`); if (r.st === 503) day++; if (r.st !== 401) await nghi(150); } });
+  const chay = async f => { const app = create({ dir, proxy: true }); await new Promise(r => app.server.listen(0, '127.0.0.1', r)); const port = app.server.address().port, origin = `http://127.0.0.1:${port}`, ag = new http.Agent({ keepAlive: true, maxSockets: 3000 });
+    // Windows: 2500 khach cung noi thi hang cho cua he dieu hanh day, tu choi ngay (ECONNREFUSED). Lenh chua toi may chu nen noi lai; loi khac van tinh la hong
+    const goi = async (p, body, ip) => { for (let i = 0; ; i++) { const r = await goi1(p, body, ip); if (r.loi !== 'ECONNREFUSED' || i >= 40 || !dang) return r; await nghi(25); } };
+    const goi1 = (p, body, ip) => new Promise(ok => { const t0 = performance.now(), r = http.request({ host: '127.0.0.1', port, method: 'POST', path: '/api/' + p, agent: ag, headers: { origin, 'content-type': 'application/json', 'x-forwarded-for': ip } }, s => { let d = ''; s.on('data', x => d += x); s.on('end', () => ok({ st: s.statusCode, j: JSON.parse(d), ms: performance.now() - t0 })); s.on('close', () => ok({ st: 0 })); }); r.on('error', e => ok({ st: 0, loi: e.code })); r.end(JSON.stringify(body)); });
+    let k = 0, dang = true; const ngap = async (p, ten) => { // giu hang luon day tu nhieu mang; tra ve ham dung. 2500 khach: hang day khi uoc cho qua 25 giay, may nhanh thi 1000 khach khong du
+      let day = 0; const l = Array.from({ length: 2500 }, async (_, z) => { while (dang) { const i = k++, r = await goi(p, { name: ten && z % 2 ? ten : 'k' + i, pass: 'sai-mat-khau' }, `2001:db8:${(i >> 16).toString(16)}:${(i & 65535).toString(16)}::1`); if (r.st === 503) day++; if (r.st !== 401) await nghi(150); } });
       for (let i = 0; i < 1500 && day < 50; i++) await nghi(10); assert.ok(day >= 50, 'hàng chưa đầy'); return () => { dang = false; ag.destroy(); return Promise.all(l); };
     };
     try { await f({ app, goi, ngap }); } finally { dang = false; ag.destroy(); await app.close(); } };
@@ -76,11 +81,15 @@ test('tran lien tuc tu nhieu mang vao dang nhap thuong khong khoa duoc quan tri;
 });
 test('doi mat khau, xoa tai khoan khi hang day: 503 thi khong mat luot thu, theo dung mang cua khach', async t => {
   const m = await mo(t, { bamMang: 1, login: 2 }), pass = 'mat-khau-thu-1', ip = '5.5.5.5'; const r0 = await m.goi('register', { name: 'doi_mk', pass }, ip); assert.equal(r0.st, 200);
-  let tu = 0; for (let i = 0; i < 4; i++) { // 1 dang cho cung mang + mang khac cho -> lenh doi mat khau cua mang nay bi 503
-    const nen = Array.from({ length: 12 }, (_, k) => m.goi('login', { name: 'khong_co_' + k, pass }, k === 11 ? ip : `4.4.${k}.4`)); await nghi(15);
-    const r = await m.goi('matkhau', { uid: r0.j.user.id, cu: 'sai-mat-khau-1', moi: 'mat-khau-moi-22' }, ip, r0.ck); if (r.st === 503) tu++; await Promise.all(nen); if (r.st !== 503) break;
-  }
-  assert.ok(tu > 0, 'chưa gặp 503'); const d = await m.goi('matkhau', { uid: r0.j.user.id, cu: pass, moi: 'mat-khau-moi-22' }, ip, r0.ck); assert.equal(d.st, 200, JSON.stringify(d.j));
+  // Hang dung yen; mang khac dang cho thi mang nay chi duoc 1 cho. Gui dang nhap tu mang nay toi khi co lenh bi 503: hang chac chan da day va con day toi luc nha()
+  // Lenh lot vao hang thi se cho mai: 30 giay la tu nha, de test hong chu khong treo
+  giu = []; const hen = setTimeout(nha, 30000); t.after(() => { clearTimeout(hen); nha(); }); const nen = Array.from({ length: 11 }, (_, k) => m.goi('login', { name: 'khong_co_' + k, pass }, `4.4.${k}.4`)); let day = false;
+  for (let k = 0, het = Date.now() + 20000; !day && Date.now() < het; k++) { nen.push(m.goi('login', { name: 'cung_mang_' + k, pass }, ip).then(r => { day ||= r.st === 503; })); await nghi(20); }
+  assert.ok(day, 'hàng chưa đầy');
+  // Qua so lan thu (login: 2) ma van chi la 503, khong phai 429
+  for (let i = 0; i < 4; i++) { const r = await m.goi('matkhau', { uid: r0.j.user.id, cu: 'sai-mat-khau-1', moi: 'mat-khau-moi-22' }, ip, r0.ck); assert.equal(r.st, 503, JSON.stringify(r.j)); }
+  nha(); await Promise.all(nen);
+  const d = await m.goi('matkhau', { uid: r0.j.user.id, cu: pass, moi: 'mat-khau-moi-22' }, ip, r0.ck); assert.equal(d.st, 200, JSON.stringify(d.j));
 });
 
 test('60 nguoi dang nhap DUNG cung luc tu mot IPv4: khong ai bi bao doi 15 phut, thu lai theo so giay thi ai cung vao; do mat khau song song van chi duoc 30 lan moi mang', async t => {
@@ -97,4 +106,27 @@ test('mang quan tri quen het han sau 30 ngay ke ca khi may khong mo lai', async 
   await pha(); assert.equal(await vao('9.1.3.1'), 429, 'mang la: dinh tran theo ten'); assert.equal(await vao('9.1.1.1'), 200, 'mang quen');
   Date.now = () => that() + 31 * 864e5; await pha(); assert.equal(await vao('9.1.1.1'), 429, 'qua 30 ngay thi la mang la');
   Date.now = () => that() + 31 * 864e5 + 16 * 60000; assert.equal(await vao('9.1.1.1'), 200); await pha(); assert.equal(await vao('9.1.1.1'), 200, 'vao lai thi quen lai');
+});
+
+test('phien khong con nguoi choi (du lieu lech) khong lam may chu loi hay khong mo duoc', async t => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'xh-')); t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const dau = create({ dir }), het = Date.now() + 864e5;
+  dau.q("INSERT INTO sessions(token, kind, uid, expires, seen, ip) VALUES('mo-coi', 'p', 987654, ?, ?, '9.4.1.1')").run(het, Date.now()); await dau.close();
+  const lai = create({ dir }); assert.equal(lai.q("SELECT COUNT(*) n FROM sessions WHERE uid = 987654").get().n, 1); await lai.close();
+});
+test('nguoi choi: mang quen con khi phien con dung qua 30 ngay, het khi doi mat khau', async t => {
+  const m = await mo(t, { loginName: 2 }), pass = 'mat-khau-thu-1', moi = 'mat-khau-thu-2', that = Date.now; t.after(() => { Date.now = that; });
+  const vao = (ip, p = pass) => m.goi('login', { name: 'chu_that', pass: p }, ip), pha = async () => { for (const i of [2, 3, 4]) await vao(`9.3.9.${i}`, 'sai-mat-khau'); };
+  const r = await m.goi('register', { name: 'chu_that', pass }, '9.3.1.1'); assert.equal(r.st, 200);
+  Date.now = () => that() + 29 * 864e5; assert.equal((await m.goi('state', undefined, '9.3.1.1', r.ck)).st, 200);
+  Date.now = () => that() + 31 * 864e5; await pha(); assert.equal((await vao('9.3.5.1')).st, 429); const x = await vao('9.3.1.1'); assert.equal(x.st, 200, 'phiên còn dùng tới ngày 29');
+  assert.equal((await m.goi('matkhau', { uid: x.j.user.id, cu: pass, moi }, '9.3.6.1', x.ck)).st, 200);
+  await pha(); assert.equal((await vao('9.3.1.1', moi)).st, 429, 'đổi mật khẩu thì mạng cũ thành lạ'); assert.equal((await vao('9.3.6.1', moi)).st, 200, 'mạng vừa đổi mật khẩu');
+});
+test('nguoi choi: mang la go sai du tran theo ten thi chu that o mang quen van vao duoc, mang quen van chi duoc sai it lan', async t => {
+  const m = await mo(t, { loginName: 4, login: 3 }), pass = 'mat-khau-thu-1', vao = (ip, p = pass) => m.goi('login', { name: 'chu_that', pass: p }, ip).then(r => r.st);
+  assert.equal((await m.goi('register', { name: 'chu_that', pass }, '9.2.1.1')).st, 200);
+  for (let i = 2; i < 6; i++) assert.equal(await vao(`9.2.${i}.1`, 'sai-mat-khau'), 401);
+  assert.equal(await vao('9.2.7.1'), 429, 'mang la: dinh tran theo ten'); assert.equal(await vao('9.2.1.1'), 200, 'mang quen');
+  for (let i = 0; i < 3; i++) assert.equal(await vao('9.2.1.1', 'sai-mat-khau'), 401); assert.equal(await vao('9.2.1.1'), 429, 'mang quen van co tran rieng');
 });

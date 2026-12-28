@@ -21,11 +21,11 @@
     const d = await api('maycap'); setTimeout(() => hienTai(d));
     return '<div class="head"><h2>Cấp máy</h2></div><p class="hint">Chỉ có ở bản DEV. Máy chỉ thấy bài của nó và những gì cả bàn thấy. Ván bị ép bài hay sắp sẵn không tính vào việc học. Tự đấu: cấp 4 và 5 chậm (có thể hơn 1 giây mỗi ván), nên thử 100 đến 500 ván.</p><div id="mcXem" aria-live="polite"></div>';
   };
-  const goi = (p, body) => api('maycap/' + p, body).then(hienTai, e => alert(e.message));
-  document.addEventListener('change', e => { const t = e.target.dataset?.mcghe; if (t) goi('dat', { tro: t, ghe: [...document.querySelectorAll(`[data-mcghe="${t}"]`)].map(s => +s.value) }); });
+  const goi = (p, body, xong) => api('maycap/' + p, body).then(d => { hienTai(d); note(xong); }, e => { note(e.message, true); return api('maycap').then(hienTai, () => {}); }); // loi: ve lai muc dang luu, khong de o chon giu muc chua luu
+  document.addEventListener('change', e => { const t = e.target.dataset?.mcghe; if (t) goi('dat', { tro: t, ghe: [...document.querySelectorAll(`[data-mcghe="${t}"]`)].map(s => +s.value) }, 'Đã lưu. Có hiệu lực từ ván sau.'); });
   document.addEventListener('click', e => {
     const b = e.target.closest?.('button'); if (!b) return;
-    if (b.dataset.mchoc) { const n = +prompt('Số ván tự đấu', +b.dataset.cap > 3 ? '200' : '2000'); if (n) goi('hoc', { tro: b.dataset.mchoc, cap: +b.dataset.cap, van: n }); }
-    if (b.dataset.mclai && confirm('Xóa mọi điều máy đã học ở trò này?')) goi('datlai', { tro: b.dataset.mclai });
+    if (b.dataset.mchoc) { const n = prompt('Số ván tự đấu', +b.dataset.cap > 3 ? '200' : '2000'); if (n !== null) goi('hoc', { tro: b.dataset.mchoc, cap: +b.dataset.cap, van: +n }, 'Đã bắt đầu tự đấu.'); }
+    if (b.dataset.mclai && confirm('Xóa mọi điều máy đã học ở trò này?')) goi('datlai', { tro: b.dataset.mclai }, 'Đã đặt lại việc học.');
   });
 })();

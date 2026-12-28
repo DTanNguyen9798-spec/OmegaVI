@@ -46,7 +46,7 @@ const MAC_DINH = {
   quanly: 'tongquan.xem nguoi.xem nguoi.sua sodu.sua nghi.xem sukien.xem sukien.sua tro.xem tro.sua mon.xem mon.sua qc.xem qc.sua may.xem may.sua tile.xem them.xem sanh.xem phao.xem baocao.xem nhatky.xem canhbao.xem',
 };
 // Viec nay trong nhat ky chi tra cho Chu: noi ve muc ma vai khac khong xem duoc. Che luc doc, nhat ky van ghi du
-const NHAT_KY_CHU = ['Tạo vai trò', 'Sửa vai trò', 'Đưa vai trò về mặc định', 'Xóa vai trò', 'Tạo quản trị', 'Đổi vai trò quản trị', 'Đặt lại mật khẩu quản trị', 'Đăng xuất mọi máy của quản trị'];
+const NHAT_KY_CHU = ['Tạo vai trò', 'Sửa vai trò', 'Đưa vai trò về mặc định', 'Xóa vai trò', 'Tạo quản trị', 'Đổi vai trò quản trị', 'Đặt lại mật khẩu quản trị', 'Đăng xuất mọi máy của quản trị', 'Đặt lại mật khẩu'];
 const ngan = duong => duong.replace('/api/admin/', '');
 
 // Ten vai tro: vai co san, va vai Chu tu tao (bang vai_tro)

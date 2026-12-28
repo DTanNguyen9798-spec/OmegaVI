@@ -4,7 +4,7 @@
 const crypto = require('node:crypto'), { moLuong } = require('./maychoi.js'), BC = require('./baocao-tinh.js'), PT = require('./phongthu.js');
 const { SANH, SANH_NOI, kiemSanh, PHAO_GOC, coPhao, kiemPhao, tiLePhao, phaoLo, phaoVuot, PHAO_VUOT } = require('node:vm').runInNewContext(require('node:fs').readFileSync(require('node:path').join(__dirname, 'config.js'), 'utf8') + ';({ SANH, SANH_NOI, kiemSanh, PHAO_GOC, coPhao, kiemPhao, tiLePhao, phaoLo, phaoVuot, PHAO_VUOT })', { structuredClone, localStorage: { getItem: () => null } });
 const KHONG_CHINH = ['xidach', 'lieng', 'maubinh', 'tienlen', 'demla', 'phom'], MUC = { min: 85, max: 99, buoc: .5 };
-const NGUON = { dau: 'Số dư lúc mở sổ', qua: 'Quà sự kiện', ma: 'Mã quà', diemdanh: 'Điểm danh', vongquay: 'Vòng quay', doidiem: 'Đổi điểm lấy chip', quantri: 'Quản trị cộng trừ', chuyen: 'Chuyển giữa tài khoản', doithuong: 'Đổi thưởng', capmay: 'Cấp cho máy', lech: 'Lệch đã xác nhận', dev: 'Công cụ Dev', xoa: 'Xóa tài khoản chưa chơi', gioithieu: 'Hoa hồng giới thiệu', khuyenmai: 'Mã khuyến mãi theo cấp', dautu: 'Đầu tư mô phỏng', epbai: 'Ván thử bị ép kết quả (DEV)', cuahang: 'Cửa hàng chip (mô phỏng)' };
+const NGUON = { dau: 'Số dư lúc mở sổ', qua: 'Quà sự kiện', ma: 'Mã quà', diemdanh: 'Điểm danh', vongquay: 'Vòng quay', doidiem: 'Đổi điểm lấy chip', quantri: 'Quản trị cộng trừ', chuyen: 'Chuyển giữa tài khoản', doithuong: 'Đổi thưởng', capmay: 'Cấp cho máy', lech: 'Lệch đã xác nhận', dev: 'Công cụ Dev', xoa: 'Xóa tài khoản chưa chơi', gioithieu: 'Hoa hồng giới thiệu', khuyenmai: 'Mã khuyến mãi theo cấp', dautu: 'Đầu tư mô phỏng', /*{DEV*/epbai: 'Ván thử bị ép kết quả (DEV)', /*LIVE:}*/cuahang: 'Cửa hàng chip (mô phỏng)' };
 const KHUNG = { vang: 'Khung vàng', ngoc: 'Khung ngọc', lua: 'Khung lửa', bang: 'Khung băng', sen: 'Khung sen', saobang: 'Khung sao băng' };
 // Anh dai dien co san (assets/generated/avatar/lop, ten hien o g/sanhqt.js); nguoi choi khong tai anh len duoc
 const ANH_DD = ['ho', 'trau', 'meo', 'cho', 'tho', 'heo', 'ga', 'vit', 'ech', 'voi', 'khi', 'cu', 'rua', 'sen', 'den'];
@@ -160,7 +160,7 @@ function gan({ store, laDev, Err, GAMES, blank, day, cfg, setCfg, lim, reason, g
   // ===== So chip =====
   function nguon(pid, ng, dv, so) {
     if (!so) return;
-    if (!['dau', 'lech', 'epbai', 'xoa'].includes(ng)) store.lyDo?.(pid, dv, so, ng); // so cai (socai.js): cac muc kia khong doi vi luc nay, hay noi goi tu bao ly do
+    if (!['dau', 'lech', /*{DEV*/'epbai', /*LIVE:}*/'xoa'].includes(ng)) store.lyDo?.(pid, dv, so, ng); // so cai (socai.js): cac muc kia khong doi vi luc nay, hay noi goi tu bao ly do
     const { loai } = q('SELECT loai FROM so_du WHERE pid = ?').get(pid), v = Math.max(0, so), r = Math.max(0, -so);
     q('INSERT INTO nguon_nguoi VALUES(?, ?, ?, ?, ?, ?) ON CONFLICT DO UPDATE SET vao = vao + excluded.vao, ra = ra + excluded.ra').run(pid, day(), ng, dv, v, r);
     q('INSERT INTO nguon_ngay VALUES(?, ?, ?, ?, ?, ?) ON CONFLICT DO UPDATE SET vao = vao + excluded.vao, ra = ra + excluded.ra').run(day(), loai, ng, dv, v, r);
@@ -473,7 +473,7 @@ function gan({ store, laDev, Err, GAMES, blank, day, cfg, setCfg, lim, reason, g
       const lydo = reason(c), d = c.body.doi; if (!d || typeof d !== 'object' || Array.isArray(d) || !Object.keys(d).length) bad('Chưa đổi gì.');
       for (const [id, m] of Object.entries(d)) { if (!CHINH.includes(id)) bad(`${ten[id] ?? 'Trò này'} không chỉnh được.`); kiemMuc(m); }
       const giu = await kiemThem(d);
-      return tx(() => motLan(c, 'tile', d, (key, ai) => {
+      return tx(() => c.conQuyen() ?? motLan(c, 'tile', d, (key, ai) => {
         giu();
         const k = cfg(), t = k.tile || {}, doi = Object.entries(d).filter(([id, m]) => (t[id] ?? null) !== m); if (!doi.length) bad('Mức mới giống mức đang chạy.');
         chinhNho = null;
@@ -490,7 +490,7 @@ function gan({ store, laDev, Err, GAMES, blank, day, cfg, setCfg, lim, reason, g
       const lydo = reason(c), d = c.body.doi; if (!d || typeof d !== 'object' || Array.isArray(d) || !Object.keys(d).length) bad('Chưa đổi gì.');
       if (!Object.keys(d).every(k => /^(ca:\w+:\w+|hu:\w+)$/.test(k))) bad();
       const giu = await kiemThem(d);
-      return tx(() => motLan(c, 'them', d, (key, ai) => {
+      return tx(() => c.conQuyen() ?? motLan(c, 'them', d, (key, ai) => {
         giu();
         const k = cfg(), t = k.tile || {}, doi = Object.entries(d).filter(([x, v]) => JSON.stringify(t[x] ?? null) !== JSON.stringify(v)); if (!doi.length) bad('Mức mới giống mức đang chạy.');
         chinhNho = null;
@@ -523,7 +523,7 @@ function gan({ store, laDev, Err, GAMES, blank, day, cfg, setCfg, lim, reason, g
       const tile = JSON.stringify(cfg().tile || {}), muc = JSON.parse(tile), { ca } = await luong.goi('them', { tile: muc });
       const ti = Object.fromEntries(Object.entries(d).map(([id, v]) => [id, tiLePhao({ muc, ca }, id, v ?? PHAO_GOC)])), lo = Object.keys(d).filter(id => phaoLo(ti[id]));
       if (lo.length && c.body.xacnhan !== true) bad(`Pháo trả trên 100% ở ${lo.map(id => ten[id]).join(', ')}: người chơi lãi dài hạn. Cần đánh dấu xác nhận mới lưu được.`);
-      return tx(() => motLan(c, 'phao', d, (key, ai) => {
+      return tx(() => c.conQuyen() ?? motLan(c, 'phao', d, (key, ai) => {
         const k = cfg(), t = k.phao || {}; if (JSON.stringify(k.tile || {}) !== tile) throw new Err(409, 'Tỉ lệ trả vừa được người khác đổi. Tải lại trang rồi lưu lại.');
         const doi = Object.entries(d).map(([id, v]) => [id, v && { gia: v.gia, bat: v.bat, nhip: v.nhip, phi: v.phi }]).filter(([id, v]) => JSON.stringify(t[id] ?? null) !== JSON.stringify(v)); if (!doi.length) bad('Mức mới giống mức đang chạy.');
         for (const [id, v] of doi) { q('INSERT INTO sanh_so(at, ai, tro, truoc, sau, lydo) VALUES(?, ?, ?, ?, ?, ?)').run(Date.now(), ai, 'phao:' + id, JSON.stringify(t[id] ?? null), JSON.stringify(v), lydo); if (v === null) delete t[id]; else t[id] = v; }

@@ -160,7 +160,7 @@ function hopBam() {
   };
   let run; try { run = nap(); } finally { vm.runInContext = that; }
   run(SO); run(`${JSON.stringify(NUT)}.forEach(gan)`);
-  const phat = (loai, e) => { let chan = false; Object.assign(e, { preventDefault() { chan = true; }, stopImmediatePropagation() {} }); for (const [l, f] of nghe) if (l === loai) f(e); return !chan; };
+  const phat = (loai, e, giua) => { let chan = false; Object.assign(e, { preventDefault() { chan = true; }, stopImmediatePropagation() {} }); for (const luot of [true, false]) { for (const [l, f, truoc] of nghe) if (l === loai && !!truoc === luot && !chan) f(e); if (luot && !chan) giua?.(); } return !chan; }; // giua: viec cua nut va #dlg, giua hai luot nghe cua document
   const dich = id => ({ closest: () => ({ id }) });
   return {
     run, phat, ds: JSON.parse(run('JSON.stringify(NUT_DAT)')),
@@ -189,15 +189,66 @@ for (const calm of [false, true]) test(`chốt chung, ${calm ? 'bật' : 'tắt'
 });
 
 test('chốt chung: giữ Enter chỉ tính một lần, các nút cần nhanh không bị chặn', () => {
-  const h = hopBam(); h.run('moiVi(); pay(100)');
+  const h = hopBam(); h.run('moiVi(); w.calm = false; pay(100)');
   for (const id of h.ds) { assert.equal(h.enter(id, false), true); assert.equal(h.enter(id, true), false, id); assert.equal(h.enter(id, true, 'Tab'), true); }
   for (const id of ['dvTake', 'take', 'next', 'ltTake', 'ltO0', 'kbTake', 'hit', 'stand', 'hi', 'lo', 'open2', 'clear', 'loatDung', 'slAuto', 'qyAuto', 'vtAuto', 'lu-haul', 'lu-tu', 'lu-bom', '']) {
     const e = { isTrusted: true, timeStamp: h.run('datLuc') + 5, target: { closest: () => ({ id }) } };
-    assert.equal(h.phat('click', e), true, id); assert.equal(h.enter(id, true), true, id);
+    assert.equal(h.phat('click', e), true, id); assert.equal(h.enter(id, true), !JSON.parse(h.run('JSON.stringify(NUT_GIU)')).includes(id), id);
   }
   // Bi tu choi vi thieu chip thi khong tinh la vua dat
   h.run('moiVi(); datLuc = -1e9; w.chip = 5'); assert.equal(h.run('pay(100)'), false); assert.equal(h.run('datLuc'), -1e9);
   // Van may chu giu (g/choi.js phat devVan luc may chu tra loi): tinh tu luc bam, nen bam deu binh thuong khong bi nuot du mang cham
   const bam = luc => { const e = { isTrusted: true, timeStamp: luc, target: { closest: () => ({ id: 'tai' }) } }; return h.phat('click', e); };
   h.run('datLuc = -1e9'); assert.ok(bam(1000)); h.phat('devVan', {}); assert.equal(h.run('datLuc'), 1000); assert.ok(!bam(1120), 'bấm đúp'); assert.ok(bam(1400), 'cú sau 400 ms vẫn nhận');
+});
+
+test('chạm đôi để bỏ qua hoạt cảnh: chạm sau không bấm nút nào vừa hiện ra ở chỗ đó, kể cả Đổi, Rút; hoạt cảnh tự hết hay bấm nhanh giữa ván thì không chặn', () => {
+  const h = hopBam(); h.run('var T = 0; performance = { now: () => T }; moiVi(); w.calm = false; datLuc = -1e9');
+  const khoa = k => h.run(`$('body').inert = ${k}`), bam = (id, luc, giua) => h.phat('click', { isTrusted: true, timeStamp: luc, target: { closest: s => id === 'dlg' ? null : { id } } }, giua);
+  let luc = 5000;
+  for (const id of ['pdDoi', 'act', 'hit', 'stand', 'hi', 'lo', 'take', 'open2', 'lgTo', 'mbChot']) {
+    khoa(true); h.phat('pointerdown', { isTrusted: true, timeStamp: luc - 30 }); h.phat('pointerup', { isTrusted: true, timeStamp: luc }); bam('dlg', luc, () => khoa(false));
+    assert.equal(bam(id, luc + 130), false, `${id}: chạm sau của chạm đôi`); assert.equal(bam(id, luc + 360), true, `${id}: sau 350 ms`); luc += 1000;
+  }
+  // Hoat canh bo qua ngay luc nhan xuong (Xi Dach, Poker Doi Bai): tinh tu luc nha tay
+  khoa(true); h.phat('pointerdown', { isTrusted: true, timeStamp: luc }, () => khoa(false)); h.phat('pointerup', { isTrusted: true, timeStamp: luc + 90 });
+  assert.equal(bam('hit', luc + 91), false, 'chính cú chạm mở khóa'); assert.equal(bam('hit', luc + 400), false, 'chạm sau'); assert.equal(bam('hit', luc + 450), true); luc += 1000;
+  khoa(true); bam('dlg', luc, () => khoa(false)); h.phat('pointerdown', { isTrusted: true, timeStamp: luc + 300 }); assert.equal(bam('hit', luc + 420), false, 'chạm sau giữ tay lâu: tính từ lúc nhấn'); assert.equal(bam('hit', luc + 440), true); luc += 1000;
+  for (const [i, id] of ['hit', 'hi', 'hit', 'pdDoi'].entries()) assert.equal(bam(id, luc + i * 60), true, 'bấm nhanh giữa ván'); luc += 1000;
+  // Cham luc dang khoa ma chua bo qua duoc (250 ms dau), roi hoat canh tu het: cu bam ke tiep duoc nhan ngay
+  khoa(true); h.phat('pointerdown', { isTrusted: true, timeStamp: luc }); h.phat('pointerup', { isTrusted: true, timeStamp: luc }); bam('dlg', luc); khoa(false); for (const id of ['act', 'hit', 'pdDoi']) assert.equal(bam(id, luc + 100), true, `${id}: hoạt cảnh tự hết`); luc += 1000;
+  // Nhan xuong mo khoa roi vuot de cuon: trinh duyet bao pointercancel, khong co pointerup. Cu cham co chu y sau do khong duoc bi nuot
+  khoa(true); h.phat('pointerdown', { isTrusted: true, timeStamp: luc }, () => khoa(false)); h.phat('pointercancel', { isTrusted: true, timeStamp: luc + 40 });
+  h.phat('pointerdown', { isTrusted: true, timeStamp: luc + 2000 }); h.phat('pointerup', { isTrusted: true, timeStamp: luc + 2050 }); assert.equal(bam('tai', luc + 2051), true, 'chạm sau khi vuốt cuộn');
+});
+
+test('Mậu Binh: Chốt chưa nhận trong giây đầu lúc bài đang chia; đã xếp tay thì chỉ chờ tới hết 350 ms', () => {
+  const { run } = hopBam(), choDoi = t => run(`T = ${t}; mbChamDoi({ isTrusted: true })`); run('var T = 0; performance = { now: () => T }; moiVi(); w.calm = false');
+  run('mbLuc = T = 5000'); assert.deepEqual([5130, 5700, 5990, 6000].map(choDoi), [true, true, true, false]);
+  run('w.live.maubinh = mbMoi(100, deck()); mbLuc = 5000; T = 5400; mbDat(w.live.maubinh.xep)'); assert.deepEqual([5500, 5760].map(choDoi), [true, false]);
+});
+
+test('bảng Tự quay ở bốn trò quay nền riêng không bị kéo khỏi màn; Phỏm bản DEV giữ câu báo', () => {
+  const fs = require('node:fs'), path = require('node:path'), doc = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
+  const css = doc('g/quay.css'), chung = css.indexOf('.qy>*{position:relative'), rieng = css.indexOf('.qy>.tq{position:fixed'); assert.ok(chung >= 0 && rieng > chung);
+  assert.match(doc('dev/ban.js'), /pmDraw = \(fx, msg\) => \{\s*goc\.pmDraw\(fx, msg\)/);
+});
+
+test('nặn bát: chạm ngoài bát để mở thì chính cú chạm đó không đặt ván mới; kéo bát thì không ảnh hưởng', () => {
+  const h = hopBam(); h.run("moiVi(); w.calm = false; datLuc = -1e9; $('body').inert = false");
+  const bam = (id, luc) => h.phat('click', { isTrusted: true, timeStamp: luc, target: { closest: () => ({ id }) } });
+  h.run("$('body').className = 'busy roll bat nan'"); h.phat('pointerdown', { isTrusted: true, timeStamp: 5000 }, () => h.run("$('body').className = ''")); h.phat('pointerup', { isTrusted: true, timeStamp: 5060 });
+  assert.equal(bam('tai', 5061), false, 'chính cú chạm mở bát'); assert.equal(bam('tai', 5200), false, 'chạm sau'); assert.equal(bam('tai', 5500), true);
+  // Keo: bat mo luc dang di chuyen, giua nhan xuong va nha tay
+  h.run("$('body').className = 'busy roll bat nan'"); h.phat('pointerdown', { isTrusted: true, timeStamp: 8000 }); h.run("$('body').className = ''"); h.phat('pointerup', { isTrusted: true, timeStamp: 8400 }); assert.equal(bam('tai', 9000), true, 'sau khi kéo xong');
+});
+
+test('Giảm chuyển động: chạm đôi nút trong ván chỉ tính một lần, chạm sau không rơi vào nút hay chip vừa hiện ra', () => {
+  const h = hopBam(); h.run('moiVi(); datLuc = -1e9'); let luc = 5000;
+  const bam = (id, t, stake) => h.phat('click', { isTrusted: true, timeStamp: t, target: { closest: () => ({ id, dataset: { stake } }) } });
+  for (const [a, b] of [['hit', 'hit'], ['hi', 'lo'], ['next', 'next'], ['deal', 'hit'], ['start', 'hi'], ['sail', 'next']]) { assert.equal(bam(a, luc), true); assert.equal(bam(b, luc + 170), false, `${a} rồi ${b}`); assert.equal(bam(b, luc + 360), true); luc += 1000; }
+  assert.equal(bam('stand', luc), true); assert.equal(bam('', luc + 170, '500'), false, 'Dằn rồi trúng mức đặt'); luc += 1000;
+  for (const i of [0, 60, 120]) assert.equal(bam('', luc + i, '100'), true, 'chọn mức liên tiếp vẫn nhận'); luc += 1000;
+  assert.equal(bam('dvTake', luc), true); assert.equal(bam('dvTake', luc + 20), true, 'nút Thu của Diều không bao giờ bị chặn');
+  h.run('w.calm = false'); assert.equal(bam('hit', luc + 1000), true); assert.equal(bam('hit', luc + 1060), true, 'có hoạt cảnh thì đã có khóa bàn');
 });

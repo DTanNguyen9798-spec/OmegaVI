@@ -215,7 +215,7 @@ Bàn chung|โต๊ะร่วม
 Hình minh họa|ภาพประกอบ
 Luật|กติกา
 Khóa cược|ปิดรับเดิมพัน
-Mở|เปิด
+Mở|ออกผล
 Đang nối|กำลังเชื่อมต่อ
 Mời đặt cược|เชิญวางเดิมพัน
 Đã khóa cược|ปิดรับเดิมพันแล้ว
@@ -422,6 +422,9 @@ Xóa đặt|ล้างเดิมพัน
 Xóa|ล้าง
 Ra #, #, # con thì ăn #, #, # lần tiền đặt.|ตรง #, # หรือ # จ่าย #, # หรือ # เท่าของเดิมพัน
 Đặt thêm hoặc bấm Lắc|เพิ่มเดิมพันหรือแตะ เขย่า
+Đặt thêm, hết giờ nhà cái tự lắc|เพิ่มเดิมพันได้ หมดเวลาแล้วเจ้ามือจะเขย่า
+Lắc sau # giây|เขย่าใน # วิ
+Đang lắc|กำลังเขย่า
 Đặt thêm hoặc bấm Xóc|เพิ่มเดิมพันหรือแตะ เขย่า
 Bầu|น้ำเต้า
 Cua|ปู
@@ -797,7 +800,6 @@ Thép Xanh|เหล็กกล้าสีน้ำเงิน
 Lục Bảo|มรกต
 Hoàng Kim|ทองคำหลวง
 Hỏa Long|มังกรไฟ
-Trùm|บอส
 Cá lớn|ปลาใหญ่
 Cá vừa|ปลากลาง
 Cá nhỏ|ปลาเล็ก
@@ -810,16 +812,10 @@ Tỉ lệ bắt #%|โอกาสจับได้ #%
 Bắt được nhận #|จับได้จ่าย #
 Chạm vào cá để khóa|แตะปลาเพื่อล็อกเป้า
 Tự bắn đã hết lượt, bấm lại để bắn tiếp|ยิงอัตโนมัติจบแล้ว แตะอีกครั้งเพื่อต่อ
-Vòng nổ chưa có cá, không tốn chip|ไม่มีปลาในรัศมีระเบิด ไม่เสียชิป
-Kéo vòng nổ tới đàn cá rồi thả tay|ลากวงระเบิดไปที่ฝูงปลาแล้วปล่อย
 : đạn đuổi theo đúng con đã chọn, bỏ qua con khác.|: กระสุนไล่ตามปลาที่เลือกและผ่านตัวอื่น
 Chạm vào cá để đổi con.|แตะปลาตัวอื่นเพื่อเปลี่ยน
-: bắn liên tục tối đa # viên rồi tắt, mỗi viên vẫn trừ chip như thường.|: ยิงสูงสุด # นัดแล้วหยุด ทุกนัดยังเสียชิป
 Tắt khi đổi súng, hết chip hoặc rời trò.|หยุดเมื่อเปลี่ยนปืน ชิปหมด หรือออก
 : cá đứng yên # giây, miễn phí, hồi # giây.|: ปลาหยุดนิ่ง # วินาที ฟรี คูลดาวน์ # วินาที
-: kéo vòng tròn tới chỗ muốn rồi thả tay.|: ลากวงไปตำแหน่งที่ต้องการแล้วปล่อย
-Mỗi con trong vòng tính là một viên, tối đa # con; số chip trừ hiện trên vòng trước khi thả.|ปลาแต่ละตัวในวงนับเป็นหนึ่งนัด สูงสุด # ตัว ค่าใช้จ่ายแสดงบนวงก่อนปล่อย
-: gọi thêm một đàn cá, miễn phí, hồi # giây.|: เรียกปลาเพิ่ม ฟรี คูลดาวน์ # วินาที
 Kỹ năng không đổi tỉ lệ bắt: mỗi viên trúng cá luôn trả về lý thuyết #%.|สกิลไม่เปลี่ยนโอกาส: ยิงโดนทุกครั้งคืนทางทฤษฎี #%
 Ba súng còn lại do máy điều khiển, không phải người thật.|ปืนอีกสามกระบอกเป็นบอต ไม่ใช่คนจริง
 Điểm của máy chỉ để xem, không lấy và không cộng chip của bạn.|แต้มของบอตเป็นแค่การแสดง ไม่หักหรือเพิ่มชิปของคุณ
@@ -829,18 +825,14 @@ Khóa mục tiêu và kỹ năng|ล็อกเป้าและสกิล
 Cẩm nang: danh sách cá, hệ số và kỹ năng|คู่มือ: รายชื่อปลา ตัวคูณ และสกิล
 Hoàn|คืนชิป
 Kéo lưới|เก็บแห
-Kéo lưới: # viên, bắn #|เก็บแล้ว: # นัด ใช้ไป #
 Viên|จำนวนนัด
 Lãi lỗ|แห
 Chip mỗi viên|ชิปต่อนัด
 Luật và hệ số|กติกาและโอกาส
 Vịnh cá.|อ่าวปลา
-Chạm hoặc giữ để bắn lưới; phím mũi tên xoay súng, phím cách để bắn|แตะหรือกดค้างเพื่อยิงแห ปุ่มลูกศรใช้เล็ง เว้นวรรคใช้ยิง
 Chạm vào đâu súng bắn về đó, giữ tay để bắn liên tục.|แตะเพื่อยิงจุดนั้น กดค้างเพื่อยิงต่อเนื่อง
-Mỗi viên tốn đúng mức đã chọn.|ทุกนัดเสียตามจำนวนที่คุณเลือก
 Viên trúng cá có tỉ lệ bắt bằng #% chia cho hệ số của cá; bắt được thì nhận mức đạn nhân hệ số.|ยิงโดนมีโอกาสจับได้ #% หารด้วยตัวคูณของปลา จับได้จ่ายค่านัดคูณตัวคูณนั้น
 Trả về lý thuyết #% trên mỗi viên trúng cá, không phụ thuộc người chơi hay các viên trước.|อัตราคืนทางทฤษฎี #% ต่อการยิงโดน ไม่ว่าใครเล่นหรือก่อนหน้าเกิดอะไร
-Mỗi viên chỉ tính một con, lưới bung chỉ là hình.|หนึ่งนัดนับปลาตัวเดียว แหที่กางออกเป็นเพียงภาพ
 Đạn nảy tường, không trúng con nào thì được hoàn chip.|กระสุนเด้งผนัง นัดที่ไม่โดนอะไรจะคืนชิป
 Bấm Kéo lưới hoặc đóng trò để ghi mẻ vào lịch sử.|แตะ เก็บแห หรือปิดเกมเพื่อบันทึกปลาที่จับได้
 Mẻ dở vẫn còn, bắn tiếp hoặc bấm Kéo lưới|ปลาที่จับยังไม่ปิดยอด: ยิงต่อหรือแตะ เก็บแห
@@ -862,7 +854,7 @@ Mức đạn này không còn trong sảnh. Đóng trò rồi mở lại.|ไม
 Chưa đổi sang pháo.|คุณยังไม่ได้เปลี่ยนเป็นปืนใหญ่
 mỗi viên # chip|นัดละ # ชิป
 Đổi sang pháo?|เปลี่ยนเป็นปืนใหญ่หรือไม่?
-Phí # chip, không hoàn.|ค่าธรรมเนียม # ชิป ไม่คืนเงิน
+Phí # chip, không hoàn.|ค่าธรรมเนียม # ชิป ไม่คืนชิป
 Mỗi viên trừ x# mức đạn, tỉ lệ bắt x#, bắn chậm hơn # lần.|แต่ละนัดหัก x# ของเดิมพัน โอกาสจับ x# ยิงช้าลง # เท่า
 Đổi, trừ # chip|เปลี่ยน หัก # ชิป
 Thôi|ยกเลิก
@@ -1104,6 +1096,13 @@ Số cách bằng tích số ô khớp của từng cột.|จำนวนทา
 Huy hiệu thay mọi hình trừ Tem thư.|ตราแทนได้ทุกอย่างยกเว้นจดหมาย
 # tem trở lên được #|จดหมาย # ฉบับขึ้นไปได้ #
 # ngọc trở lên được #|ไข่มุก # เม็ดขึ้นไปได้ #
+# · # · # lì xì trở lên được # · # · # lượt miễn phí.|ซองอั่งเปา # · # · # ซองขึ้นไปได้ฟรีสปิน # · # · # ครั้ง
+# · # · # lì xì trở lên được # · # · # lượt miễn phí, tiền thắng trong đó nhân #.|ซองอั่งเปา # · # · # ซองขึ้นไปได้ฟรีสปิน # · # · # ครั้ง รางวัลคูณ #
+# · # · # ngọc trở lên được # · # · # lượt miễn phí.|ไข่มุก # · # · # เม็ดขึ้นไปได้ฟรีสปิน # · # · # ครั้ง
+# · # · # ngọc trở lên được # · # · # lượt miễn phí, tiền thắng trong đó nhân #.|ไข่มุก # · # · # เม็ดขึ้นไปได้ฟรีสปิน # · # · # ครั้ง รางวัลคูณ #
+# · # · # tem trở lên được # · # · # lượt miễn phí, tiền thắng trong đó nhân #.|จดหมาย # · # · # ฉบับขึ้นไปได้ฟรีสปิน # · # · # ครั้ง รางวัลคูณ #
+Chip nhận cho một dòng ở mức đặt #, với # · # · # hình liền nhau từ trái sang.|ชิปของหนึ่งไลน์เมื่อเดิมพัน # เมื่อมี # · # · # อันต่อเนื่องจากซ้าย
+Chip nhận cho mỗi cách ở mức đặt #, với # · # · # cột liền nhau từ trái sang.|ชิปต่อหนึ่งทางเมื่อเดิมพัน # เมื่อมี # · # · # รีลต่อเนื่องจากซ้าย
 Cuốc bạc thay mọi hình trừ Cục vàng.|อีเต้อเงินแทนได้ทุกอย่างยกเว้นก้อนทอง
 Giữ Vàng|รักษาทอง
 Giữ Vàng: cục vàng đứng yên, được # lượt.|รักษาทอง: ก้อนทองค้างอยู่ และคุณได้ # ครั้ง
@@ -1189,6 +1188,8 @@ Tứ quý heo|สอง สี่ใบ
 Tứ quý heo!|สอง สี่ใบ!
 Sáu đôi|หกคู่
 Sáu đôi!|หกคู่!
+Năm đôi|ห้าคู่
+Con không chỉnh riêng|ปลาที่ไม่ได้ตั้งค่าแยก
 CHẶT CHỒNG!|ตัดสองชั้น!
 CHẶT HEO!|สองโดนตัด!
 Bạn về nhất.|คุณออกเป็นคนแรก
@@ -1298,7 +1299,6 @@ tứ quý @|โฟร์ @
 sảnh @|เรียง @
 đôi thông @|คู่เรียง @
 # đôi thông|คู่เรียง # คู่
-vừa nổ hũ ở|ถูกแจ็กพอตที่
 , nhận|, ได้
 NỔ HŨ|แจ็กพอต
 Quảng cáo|โฆษณา
@@ -1337,29 +1337,18 @@ Thành viên|สมาชิก
 Bạc|เงิน
 Vàng|ทอง
 Kim Cương|เพชร
-Lên Đồng|ขึ้นระดับบรอนซ์
-Lên Bạc|ขึ้นระดับเงิน
-Lên Vàng|ขึ้นระดับทอง
-Lên Kim Cương|ขึ้นระดับเพชร
-Đội của bạn (# ngày)|ทีมของคุณ (# วัน)
 Tầng # (F#)|ชั้นที่ # (F#)
 F# hoạt động|F# ที่ใช้งาน
 Doanh số nhóm|ยอดของกลุ่ม
-cần # F# hoạt động (còn thiếu #) và doanh số nhóm # (còn thiếu #).|ต้องมี # คนที่เป็น F# ที่ใช้งาน (ขาด #) และยอดกลุ่ม # (ขาด #)
 F# hoạt động là F# cược hợp lệ từ # chip.|F# ที่ใช้งานคือ F# ที่มียอดเดิมพันถูกต้องตั้งแต่ # ชิป
-Bạn đang ở cấp cao nhất.|คุณอยู่ระดับสูงสุดแล้ว
 Cược hợp lệ # ngày|เดิมพันที่ถูกต้อง # วัน
 Chưa có ai nhập mã của bạn.|ยังไม่มีใครใช้รหัสของคุณ
-Các cấp và mức hưởng|ระดับและผลตอบแทน
 Hệ số|ตัวคูณ
 Nhận tới|รับถึงชั้น
 Quản lý|การจัดการ
-Trên cược hợp lệ|จากเดิมพันที่ถูกต้อง
-Trên chip nhận từ sự kiện|จากชิปที่ได้จากกิจกรรม
 không có|ไม่มี
 Thưởng doanh số F# trong tháng|โบนัสยอด F# รายเดือน
 Tối đa # chip mỗi ngày.|สูงสุด # ชิปต่อวัน
-Chỉ tính bàn do máy chủ rút kết quả (Casino Live).|นับเฉพาะโต๊ะที่เซิร์ฟเวอร์เป็นผู้ออกผล (คาสิโนสด)
 Sổ hoa hồng|สมุดค่าคอมมิชชัน
 Ngày|วันที่
 Khoản|รายการ
@@ -1371,6 +1360,7 @@ Thưởng quản lý|โบนัสการจัดการ
 Thưởng doanh số|โบนัสยอด
 Chưa có khoản nào.|ยังไม่มีรายการ
 Đã nhận # chip vào ví.|เพิ่ม # ชิปเข้ากระเป๋าแล้ว
+Còn # chip chờ nhận: hôm nay đã đủ mức, mai nhận tiếp.|ยังมีชิปรอรับอีก # ชิป: วันนี้ครบวงเงินแล้ว รับต่อได้พรุ่งนี้
 Hãy đăng nhập ở sảnh (mục Tính năng) rồi mở lại trang này.|เข้าสู่ระบบจากล็อบบี้ (หมวดฟีเจอร์) แล้วเปิดหน้านี้อีกครั้ง
 Trò mô phỏng bằng chip|เกมจำลองที่เล่นด้วยชิป
 không phải đầu tư thật|ไม่ใช่การลงทุนจริง
@@ -1499,6 +1489,8 @@ Mã bạn đã tạo|รหัสของคุณ
 Đã đổi|ใช้แล้ว
 Riêng cho|เฉพาะ
 Quản trị đã khóa|ผู้ดูแลล็อก
+Khóa mã|ล็อกรหัส
+Mở khóa mã|ปลดล็อกรหัส
 Chưa tạo mã nào.|คุณยังไม่ได้สร้างรหัส
 Đã lưu.|บันทึกแล้ว
 Doanh thu nhánh|ยอดของสาย
@@ -1559,7 +1551,6 @@ Chip chỉ để chơi, không đổi ra tiền, quà hay hàng hóa, không chu
 Cửa hàng chip có thu tiền thật không?|ร้านชิปเก็บเงินจริงไหม
 Cửa hàng là bản mô phỏng, không thu tiền và không hỏi số thẻ.|ร้านเป็นแบบจำลอง ไม่เก็บเงินและไม่ถามหมายเลขบัตร
 Tôi quên mật khẩu thì làm sao?|ถ้าลืมรหัสผ่านต้องทำอย่างไร
-Hãy liên hệ người quản lý game.|โปรดติดต่อผู้ดูแลเกม
 Ai được chơi?|ใครเล่นได้บ้าง
 Chỉ người từ # tuổi.|เฉพาะผู้มีอายุ # ปีขึ้นไป
 Tôi muốn hạn chế hoặc dừng chơi?|ฉันต้องการจำกัดหรือหยุดเล่น
@@ -1847,6 +1838,8 @@ Bạn không có mã này.|รหัสนี้ไม่ใช่ของค�
 Quản trị đã khóa mã này.|ผู้ดูแลล็อกรหัสนี้แล้ว
 Không có mã này.|ไม่มีรหัสนี้
 Số mã là số nguyên từ # đến #.|จำนวนรหัสต้องเป็นจำนวนเต็ม # ถึง #
+Số lượt mỗi mã là số nguyên từ # đến #.|จำนวนครั้งต่อรหัสต้องเป็นจำนวนเต็ม # ถึง #
+Không thấy tài khoản này.|ไม่พบบัญชีนี้
 Không có bàn này|ไม่มีโต๊ะนี้
 Bạn đang mở quá nhiều bàn Live.|คุณเปิดโต๊ะ Live มากเกินไป
 Bàn Live đang đầy|โต๊ะ Live เต็ม
@@ -1984,6 +1977,10 @@ Số chip nạp trong ngày đã lớn, cần người xem tay.|วันนี�
 Người chơi đang tự khóa đặt cược.|ผู้เล่นล็อกการเดิมพันของตนเอง
 Bạn đang tự khóa đặt cược nên không mua được.|คุณล็อกการเดิมพันอยู่ จึงซื้อไม่ได้
 Bạn đang tự khóa đặt cược nên không nạp được. Rút vẫn được.|คุณล็อกการเดิมพันอยู่ จึงฝากไม่ได้ แต่ยังถอนได้
+Bạn đang tự khóa đặt cược nên không nạp được. Phần chip còn điều kiện cược chưa rút được cho tới khi cược đủ.|คุณล็อกการเดิมพันอยู่ จึงฝากไม่ได้ ชิปที่ยังติดเงื่อนไขเดิมพันจะถอนได้เมื่อทำครบเงื่อนไข
+Khuyến mãi vừa đổi. Xem lại điều kiện rồi nhận.|โปรโมชันเพิ่งเปลี่ยน ตรวจเงื่อนไขอีกครั้งแล้วค่อยรับ
+Gói này vừa đổi giá hoặc số chip. Xem lại rồi hãy mua.|ราคาหรือจำนวนชิปของแพ็กนี้เพิ่งเปลี่ยน ตรวจดูอีกครั้งก่อนซื้อ
+Lần bấm trước đã đăng ký xong, lần này không mua thêm.|การกดครั้งก่อนสมัครสำเร็จแล้ว ครั้งนี้ไม่ได้ซื้อเพิ่ม
 Vượt hạn mức trong ngày của người chơi.|เกินวงเงินรายวันของผู้เล่น
 Vượt hạn mức trong tháng của người chơi.|เกินวงเงินรายเดือนของผู้เล่น
 Trang này chỉ tạo giao dịch thử trong bản DEV, không nối với ngân hàng nào.|หน้านี้สร้างรายการทดสอบในรุ่น DEV เท่านั้น ไม่เชื่อมกับธนาคารใด
@@ -2027,6 +2024,8 @@ Dùng mã khôi phục được cấp lúc tạo tài khoản, hoặc gửi yêu
 Quên mật khẩu?|ลืมรหัสผ่าน?
 Có yêu cầu đặt lại mật khẩu tài khoản của bạn.|มีคำขอรีเซ็ตรหัสผ่านบัญชีของคุณ
 Xem ngay|ดูเลย
+Bật tiếng|เปิดเสียง
+Tắt tiếng|ปิดเสียง
 Mất mã khôi phục: gửi yêu cầu hỗ trợ|รหัสกู้คืนหาย: ส่งคำขอความช่วยเหลือ
 Tài khoản đang tạm khóa vì có người báo bị chiếm.|บัญชีนี้ถูกล็อกชั่วคราวเพราะมีผู้แจ้งว่าบัญชีถูกยึด
 Vào trang Quên mật khẩu: dùng mã phiếu để đặt mật khẩu mới.|ไปที่หน้า "ลืมรหัสผ่าน": ใช้รหัสคำขอเพื่อตั้งรหัสผ่านใหม่
@@ -2447,7 +2446,6 @@ Bạn đã có món này rồi.|คุณมีรายการนี้แล
 Món này đã phát hết mức.|รายการนี้แจกครบแล้ว
 Bạn còn chip ở bàn Casino Live.|คุณยังมีชิปอยู่ที่โต๊ะ Casino Live
 Mang chip về ví rồi xóa.|ย้ายชิปกลับกระเป๋าก่อนแล้วจึงลบ
-Nhập tên tài khoản.|กรอกชื่อบัญชี
 Tạm ngừng nhận cược để đối chiếu sổ chip.|หยุดรับเดิมพันชั่วคราวเพื่อกระทบยอดบัญชีชิป
 Ván đang dở vẫn chơi nốt được.|เล่นตาที่ค้างให้จบได้
 Phần thưởng của tài khoản này đang bị khóa.|รางวัลของบัญชีนี้ถูกล็อก
@@ -2591,9 +2589,9 @@ Sảnh mười lá|เรียงสิบใบ
 tổng #|รวม #
 Báo #|เหลือ #
 @ đang tính…|@ กำลังคิด…
-Về nhất x#, Sâm x#.|ที่หนึ่ง x# Sam x#
+Về nhất x#, Sâm x#.|ที่หนึ่ง x# ซาม x#
 Đánh đơn giản, chặn được là chặn|เล่นง่าย ๆ: ทับได้ก็ทับ
-Đánh và báo Sâm như máy|เล่นและประกาศ Sam แบบบอต
+Đánh và báo Sâm như máy|เล่นและประกาศซามแบบบอต
 Người chơi giỏi nhất đo được|ผู้เล่นเก่งสุดที่วัดได้
 Máy chủ gặp lỗi, thử lại sau|เซิร์ฟเวอร์ขัดข้อง ลองใหม่ภายหลัง
 Sổ chip lệch, máy chủ đang ngừng nhận cược.|บัญชีชิปไม่ตรงกัน เซิร์ฟเวอร์หยุดรับเดิมพันแล้ว
@@ -2755,7 +2753,7 @@ Số chip còn lại ít hơn khoản nạp nên khoản này không nhận khuy
 Đang có khuyến mãi nạp chưa xong: lúc này rút được nhiều nhất # chip.|โปรโมชันฝากยังไม่ครบ: ตอนนี้ถอนได้สูงสุด # ชิป
 Phần còn lại rút được khi xong hết điều kiện.|ส่วนที่เหลือถอนได้เมื่อครบทุกเงื่อนไข
 Máy này đã đủ # người nhận khuyến mãi.|เครื่องนี้มีผู้รับโปรโมชันครบ # คนแล้ว
-Máy này đã đủ hai người nhận khuyến mãi, nên không nhận thêm được.|This device already has two people who claimed promotions, so no more can be claimed.
+Máy này đã đủ hai người nhận khuyến mãi, nên không nhận thêm được.|เครื่องนี้มีผู้รับโปรโมชันครบสองคนแล้ว จึงรับเพิ่มไม่ได้
 Khuyến mãi này đã được nhận trên máy này hoặc bằng số này.|โปรโมชันนี้ถูกรับไปแล้วบนเครื่องนี้หรือด้วยหมายเลขนี้
 Đã xin gửi mã quá nhiều lần.|ขอรหัสบ่อยเกินไป
 Đã thử quá nhiều số điện thoại.|ลองหมายเลขโทรศัพท์มากเกินไป
@@ -2778,4 +2776,57 @@ Xác minh|ยืนยัน
 Đã gửi mã.|ส่งรหัสแล้ว
 Mã giả lập, không gửi tin nhắn nào|รหัสจำลอง ไม่มีการส่งข้อความ
 Đã xác minh số điện thoại.|ยืนยันหมายเลขโทรศัพท์แล้ว
+Xem chi tiết|ดูรายละเอียด
+Từ #/#/# đến #/#/#|ตั้งแต่ #/#/# ถึง #/#/#
+Tết Tây|วันปีใหม่
+Chúc mừng năm mới! Chúc bạn một năm bình an và nhiều niềm vui.|สวัสดีปีใหม่! ขอให้เป็นปีที่สงบสุขและเต็มไปด้วยความยินดี
+Tết Nguyên Đán|ตรุษจีน
+Cung chúc tân xuân! Chúc bạn và gia đình an khang thịnh vượng.|สุขสันต์วันตรุษจีน! ขอให้คุณและครอบครัวแข็งแรงและรุ่งเรือง
+Ngày Thống nhất #/#|วันรวมชาติ #/#
+Mừng ngày Thống nhất. Chúc bạn kỳ nghỉ lễ thư thái.|สุขสันต์วันรวมชาติ ขอให้พักผ่อนอย่างสบาย
+Quốc tế Lao động #/#|วันแรงงาน #/#
+Mừng ngày Quốc tế Lao động. Nghỉ ngơi xứng đáng nhé.|สุขสันต์วันแรงงานสากล พักผ่อนให้เต็มที่นะ
+Quốc khánh #/#|วันชาติ #/#
+Mừng Quốc khánh. Chúc bạn một kỳ nghỉ rực rỡ.|สุขสันต์วันชาติ ขอให้วันหยุดสดใส
+Tết Trung Thu|เทศกาลไหว้พระจันทร์
+Trăng tròn đêm hội. Chúc bạn một mùa Trung Thu ấm áp.|พระจันทร์เต็มดวงคืนเทศกาล ขอให้อบอุ่นตลอดเทศกาล
+Giáng Sinh|คริสต์มาส
+Giáng Sinh an lành! Chúc bạn một đêm đông ấm cúng.|สุขสันต์วันคริสต์มาส! ขอให้คืนฤดูหนาวอบอุ่น
+Ngày sinh|วันเกิด
+Chỉ dùng để xét đủ # tuổi, không lưu lại.|ใช้เพื่อตรวจสอบว่าคุณอายุ # ปีขึ้นไปเท่านั้น และไม่มีการบันทึก
+Nhập ngày sinh của bạn để đăng ký.|กรอกวันเกิดของคุณเพื่อสมัคร
+Bạn chưa đủ # tuổi nên chưa đăng ký được.|คุณอายุยังไม่ถึง # ปี จึงยังสมัครไม่ได้
+Trang chưa phục vụ ở nước của bạn.|เว็บไซต์นี้ยังไม่เปิดให้บริการในประเทศของคุณ
+#tr|# ล้าน
++#tr|+# ล้าน
+-#tr|-# ล้าน
+#tỷ|# พันล้าน
++#tỷ|+# พันล้าน
+-#tỷ|-# พันล้าน
+# chip|#ชิป
+# - # chip|# - #ชิป
+Ván trước|ตาก่อน
+Rồng, Hổ nhận lại x#, Hòa x#.|มังกรและเสือได้คืน x# เสมอได้คืน x#
+Ra #, #, # con thì nhận lại x#, x#, x# tiền đặt.|ตรง #, # หรือ # ได้คืน x#, x# หรือ x# ของเดิมพัน
+Ra #, #, # con|ตรง #, # หรือ #
+Đặt cược Tài #-#|เดิมพันใหญ่ #-#
+Đặt cược Xỉu #-#|เดิมพันเล็ก #-#
+Kéo lưới: # viên, bắn #, thu # chip.|เก็บแล้ว: # นัด ใช้ไป # ได้ # ชิป
+Bàn này dành riêng.|โต๊ะนี้เป็นโต๊ะส่วนตัว
+Xung EMP|คลื่น EMP
+# - #k chip|# - # พันชิป
+# - #tr chip|# - # ล้านชิป
+#k - #k chip|# พัน - # พันชิป
+#k - #tr chip|# พัน - # ล้านชิป
+#k - #tỷ chip|# พัน - # พันล้านชิป
+#tr - #tr chip|# ล้าน - # ล้านชิป
+#tr - #tỷ chip|# ล้าน - # พันล้านชิป
+Lý do|เหตุผล
+-# USD giả lập|-# USD จำลอง
++# USD giả lập|+# USD จำลอง
+Thời hạn tự khóa|ระยะเวลาล็อกตัวเอง
+Cam kết ván tới|ค่ายืนยันล่วงหน้าของตาถัดไป
+Không chép được|คัดลอกไม่ได้
+Máy này đã có hai tài khoản bị khóa vì bào khuyến mãi, nên không nhận được khuyến mãi.|เครื่องนี้มีสองบัญชีถูกล็อกเพราะใช้โปรโมชันในทางที่ผิด จึงรับโปรโมชันไม่ได้
+Bản này đang tắt xác minh số điện thoại.|เวอร์ชันนี้ปิดการยืนยันหมายเลขโทรศัพท์อยู่
 `);

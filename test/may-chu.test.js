@@ -91,6 +91,13 @@ test('sao lưu và khôi phục: đúng chip, giữ dữ liệu cũ, từ chối
   await assert.rejects(dh.datSaoLuu({ ...cu, thuMuc: path.join(duLieu, 'x') }), /trùng hoặc lồng/);
 });
 
+test('sao lưu, nạp sang thư mục khác: mang theo tệp quảng cáo của bản DEV; tệp mất thì đếm, không chặn', async t => {
+  const { d, m, duLieu } = dung(t), a = 'a'.repeat(40), b = 'b'.repeat(40), le = path.join(duLieu, 'le-tep'), thuMuc = path.join(d, 'sl'), moi = path.join(d, 'nap'); fs.mkdirSync(le, { recursive: true }); fs.writeFileSync(path.join(le, a), 'hinh');
+  const c = new DatabaseSync(path.join(duLieu, kho.DB)); c.exec('CREATE TABLE IF NOT EXISTS le_tep(ma TEXT PRIMARY KEY, kieu TEXT NOT NULL, loai TEXT NOT NULL, byte INTEGER NOT NULL, at INTEGER NOT NULL)'); for (const x of [a, b]) c.prepare("INSERT INTO le_tep VALUES(?, 'image/png', 'anh', 4, 1)").run(x); c.close();
+  const ban = await kho.phu('saoLuu', { duLieu, thuMuc, may: m.ma, tenMay: 'A', loai: 'tay', cheDo: 'dev' }); assert.deepEqual(kho.danhSach(thuMuc).map(x => x.ten), [ban.ten]);
+  const r = await kho.phu('khoiPhuc', { duLieu: moi, thuMuc, ten: ban.ten, cheDo: 'dev' }); assert.equal(r.thieuLe, 1); assert.deepEqual(fs.readdirSync(path.join(moi, 'le-tep')), [a]); assert.equal(fs.readFileSync(path.join(moi, 'le-tep', a), 'utf8'), 'hinh');
+});
+
 test('chuyển máy: dữ liệu khớp, chỉ máy mới chạy, máy cũ bị khóa; chuyển ngược lại', { timeout: 400000 }, async t => {
   const { d, dh, m, duLieu } = dung(t), goc = chip(duLieu), moi = path.join(d, 'moi'); await dh.bat(m.ma);
   fs.mkdirSync(path.join(d, 'co-do')); fs.writeFileSync(path.join(d, 'co-do', 'a.txt'), 'x');

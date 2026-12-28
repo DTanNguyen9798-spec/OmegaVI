@@ -159,3 +159,8 @@ test('luồng soi lỗi hay tự thoát: trang báo chưa soi được, máy ch�
     }
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 });
+
+test('Bầu Cua lắc theo đồng hồ nhà cái: nhịp đều không bị coi là máy chơi hộ, trò khác vẫn bị', () => {
+  const l = tro => gioChoi([[9 * H, 2 * H]], () => 11700 + u() * 60 + mang(), KHONG, tro), ma = tro => dauMay(l(tro)).map(x => x.ma);
+  assert.ok(!ma('baucua').includes('deu')); assert.ok(ma('taixiu').includes('deu'));
+});

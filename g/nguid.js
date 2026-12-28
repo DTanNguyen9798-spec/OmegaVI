@@ -215,7 +215,7 @@ Bàn chung|Meja bersama
 Hình minh họa|Ilustrasi
 Luật|Aturan
 Khóa cược|Taruhan ditutup
-Mở|Buka
+Mở|Hasil
 Đang nối|Sedang menghubungkan
 Mời đặt cược|Silakan pasang taruhan
 Đã khóa cược|Taruhan ditutup
@@ -422,6 +422,9 @@ Xóa đặt|Hapus taruhan
 Xóa|Hapus
 Ra #, #, # con thì ăn #, #, # lần tiền đặt.|#, # atau # yang cocok dibayar #, # atau # kali taruhan.
 Đặt thêm hoặc bấm Lắc|Tambah taruhan atau ketuk Kocok
+Đặt thêm, hết giờ nhà cái tự lắc|Tambah taruhan; bandar mengocok saat waktu habis
+Lắc sau # giây|Kocok dalam # dtk
+Đang lắc|Mengocok
 Đặt thêm hoặc bấm Xóc|Tambah taruhan atau ketuk Kocok
 Bầu|Labu
 Cua|Kepiting
@@ -797,7 +800,6 @@ Thép Xanh|Baja Biru
 Lục Bảo|Zamrud
 Hoàng Kim|Emas Kerajaan
 Hỏa Long|Naga Api
-Trùm|Bos
 Cá lớn|Ikan besar
 Cá vừa|Ikan sedang
 Cá nhỏ|Ikan kecil
@@ -810,16 +812,10 @@ Tỉ lệ bắt #%|Peluang tangkap #%
 Bắt được nhận #|Tangkapan bayar #
 Chạm vào cá để khóa|Ketuk ikan untuk membidik
 Tự bắn đã hết lượt, bấm lại để bắn tiếp|Tembak otomatis selesai, ketuk lagi untuk lanjut
-Vòng nổ chưa có cá, không tốn chip|Tidak ada ikan dalam ledakan, chip tidak terpakai
-Kéo vòng nổ tới đàn cá rồi thả tay|Seret lingkaran ledakan ke ikan lalu lepas
 : đạn đuổi theo đúng con đã chọn, bỏ qua con khác.|: tembakan mengejar ikan pilihan dan melewati yang lain.
 Chạm vào cá để đổi con.|Ketuk ikan lain untuk ganti.
-: bắn liên tục tối đa # viên rồi tắt, mỗi viên vẫn trừ chip như thường.|: menembak sampai # kali lalu berhenti; tiap tembakan tetap memakai chip.
 Tắt khi đổi súng, hết chip hoặc rời trò.|Berhenti saat ganti meriam, chip habis atau keluar.
 : cá đứng yên # giây, miễn phí, hồi # giây.|: ikan diam # detik, gratis, jeda # detik.
-: kéo vòng tròn tới chỗ muốn rồi thả tay.|: seret lingkaran ke tempat yang diinginkan lalu lepas.
-Mỗi con trong vòng tính là một viên, tối đa # con; số chip trừ hiện trên vòng trước khi thả.|Tiap ikan di dalamnya dihitung satu tembakan, sampai # ikan; biaya terlihat di lingkaran sebelum dilepas.
-: gọi thêm một đàn cá, miễn phí, hồi # giây.|: memanggil lebih banyak ikan, gratis, jeda # detik.
 Kỹ năng không đổi tỉ lệ bắt: mỗi viên trúng cá luôn trả về lý thuyết #%.|Jurus tidak mengubah peluang: tiap kena secara teori mengembalikan #%.
 Ba súng còn lại do máy điều khiển, không phải người thật.|Tiga meriam lainnya adalah bot, bukan orang asli.
 Điểm của máy chỉ để xem, không lấy và không cộng chip của bạn.|Poin bot hanya hiasan; tidak mengambil atau menambah chipmu.
@@ -829,18 +825,14 @@ Khóa mục tiêu và kỹ năng|Bidikan dan jurus
 Cẩm nang: danh sách cá, hệ số và kỹ năng|Panduan: daftar ikan, pengali dan jurus
 Hoàn|Pengembalian
 Kéo lưới|Angkat jaring
-Kéo lưới: # viên, bắn #|Diangkat: # tembakan, # terpakai
 Viên|Tembakan
 Lãi lỗ|Jaring
 Chip mỗi viên|Chip per tembakan
 Luật và hệ số|Aturan dan peluang
 Vịnh cá.|Teluk ikan.
-Chạm hoặc giữ để bắn lưới; phím mũi tên xoay súng, phím cách để bắn|Ketuk atau tahan untuk menembak jaring; tombol panah membidik, spasi menembak
 Chạm vào đâu súng bắn về đó, giữ tay để bắn liên tục.|Ketuk untuk menembak ke sana, tahan untuk menembak terus.
-Mỗi viên tốn đúng mức đã chọn.|Tiap tembakan seharga jumlah yang kamu pilih.
 Viên trúng cá có tỉ lệ bắt bằng #% chia cho hệ số của cá; bắt được thì nhận mức đạn nhân hệ số.|Kena menangkap dengan peluang #% dibagi pengali ikan; tangkapan membayar tembakan kali pengali itu.
 Trả về lý thuyết #% trên mỗi viên trúng cá, không phụ thuộc người chơi hay các viên trước.|Pengembalian teoretis #% tiap kena, siapa pun yang main dan apa pun sebelumnya.
-Mỗi viên chỉ tính một con, lưới bung chỉ là hình.|Tiap tembakan hanya dihitung satu ikan; mekarnya jaring hanya gambar.
 Đạn nảy tường, không trúng con nào thì được hoàn chip.|Tembakan memantul di dinding; tembakan yang tidak kena apa-apa dikembalikan.
 Bấm Kéo lưới hoặc đóng trò để ghi mẻ vào lịch sử.|Ketuk Angkat jaring atau tutup permainan untuk mencatat tangkapan.
 Mẻ dở vẫn còn, bắn tiếp hoặc bấm Kéo lưới|Tangkapanmu masih terbuka: terus menembak atau ketuk Angkat jaring
@@ -1104,6 +1096,13 @@ Số cách bằng tích số ô khớp của từng cột.|Jumlah cara adalah pe
 Huy hiệu thay mọi hình trừ Tem thư.|Lencana menggantikan semua kecuali surat.
 # tem trở lên được #|# surat atau lebih memberi #
 # ngọc trở lên được #|# mutiara atau lebih memberi #
+# · # · # lì xì trở lên được # · # · # lượt miễn phí.|# · # · # angpau atau lebih memberi # · # · # putaran gratis.
+# · # · # lì xì trở lên được # · # · # lượt miễn phí, tiền thắng trong đó nhân #.|# · # · # angpau atau lebih memberi # · # · # putaran gratis dengan kemenangan dikali #.
+# · # · # ngọc trở lên được # · # · # lượt miễn phí.|# · # · # mutiara atau lebih memberi # · # · # putaran gratis.
+# · # · # ngọc trở lên được # · # · # lượt miễn phí, tiền thắng trong đó nhân #.|# · # · # mutiara atau lebih memberi # · # · # putaran gratis dengan kemenangan dikali #.
+# · # · # tem trở lên được # · # · # lượt miễn phí, tiền thắng trong đó nhân #.|# · # · # surat atau lebih memberi # · # · # putaran gratis dengan kemenangan dikali #.
+Chip nhận cho một dòng ở mức đặt #, với # · # · # hình liền nhau từ trái sang.|Chip satu garis pada taruhan #, dengan # · # · # berderet dari kiri.
+Chip nhận cho mỗi cách ở mức đặt #, với # · # · # cột liền nhau từ trái sang.|Chip tiap cara pada taruhan #, dengan # · # · # gulungan berurutan dari kiri.
 Cuốc bạc thay mọi hình trừ Cục vàng.|Beliung perak menggantikan semua kecuali bongkah emas.
 Giữ Vàng|Tahan Emas
 Giữ Vàng: cục vàng đứng yên, được # lượt.|Tahan Emas: bongkah tetap di tempat dan kamu dapat # giliran.
@@ -1189,6 +1188,8 @@ Tứ quý heo|Empat kartu dua
 Tứ quý heo!|Empat kartu dua!
 Sáu đôi|Enam pasang
 Sáu đôi!|Enam pasang!
+Năm đôi|Lima pasang
+Con không chỉnh riêng|Ikan tanpa setelan sendiri
 CHẶT CHỒNG!|TEBAS GANDA!
 CHẶT HEO!|KARTU DUA DITEBAS!
 Bạn về nhất.|Kamu keluar pertama.
@@ -1298,7 +1299,6 @@ tứ quý @|empat @
 sảnh @|urutan @
 đôi thông @|pasangan berurutan @
 # đôi thông|# pasang berurutan
-vừa nổ hũ ở|meraih jackpot di
 , nhận|, menang
 NỔ HŨ|JACKPOT
 Quảng cáo|Iklan
@@ -1337,29 +1337,18 @@ Thành viên|Anggota
 Bạc|Perak
 Vàng|Emas
 Kim Cương|Berlian
-Lên Đồng|Naik ke Perunggu
-Lên Bạc|Naik ke Perak
-Lên Vàng|Naik ke Emas
-Lên Kim Cương|Naik ke Berlian
-Đội của bạn (# ngày)|Tim Anda (# hari)
 Tầng # (F#)|Lapis # (F#)
 F# hoạt động|F# aktif
 Doanh số nhóm|Omzet grup
-cần # F# hoạt động (còn thiếu #) và doanh số nhóm # (còn thiếu #).|butuh # F# aktif (kurang #) dan omzet grup # (kurang #).
 F# hoạt động là F# cược hợp lệ từ # chip.|F# aktif adalah F# dengan taruhan sah minimal # chip.
-Bạn đang ở cấp cao nhất.|Anda di peringkat tertinggi.
 Cược hợp lệ # ngày|Taruhan sah, # hari
 Chưa có ai nhập mã của bạn.|Belum ada yang memakai kode Anda.
-Các cấp và mức hưởng|Peringkat dan imbalan
 Hệ số|Faktor
 Nhận tới|Menerima sampai
 Quản lý|Pengelolaan
-Trên cược hợp lệ|Dari taruhan sah
-Trên chip nhận từ sự kiện|Dari chip hasil event
 không có|tidak ada
 Thưởng doanh số F# trong tháng|Bonus omzet F# bulanan
 Tối đa # chip mỗi ngày.|Maksimal # chip per hari.
-Chỉ tính bàn do máy chủ rút kết quả (Casino Live).|Hanya menghitung meja yang hasilnya diundi server (Live Casino).
 Sổ hoa hồng|Buku komisi
 Ngày|Tanggal
 Khoản|Pos
@@ -1371,6 +1360,7 @@ Thưởng quản lý|Bonus pengelolaan
 Thưởng doanh số|Bonus omzet
 Chưa có khoản nào.|Belum ada apa-apa.
 Đã nhận # chip vào ví.|# chip masuk ke dompet Anda.
+Còn # chip chờ nhận: hôm nay đã đủ mức, mai nhận tiếp.|# chip masih menunggu: batas hari ini sudah tercapai, ambil sisanya besok.
 Hãy đăng nhập ở sảnh (mục Tính năng) rồi mở lại trang này.|Masuk dari lobi (bagian Fitur), lalu buka lagi halaman ini.
 Trò mô phỏng bằng chip|Permainan simulasi dengan chip
 không phải đầu tư thật|bukan investasi sungguhan
@@ -1499,6 +1489,8 @@ Mã bạn đã tạo|Kode Anda
 Đã đổi|Terpakai
 Riêng cho|Khusus untuk
 Quản trị đã khóa|Dikunci admin
+Khóa mã|Kunci kode
+Mở khóa mã|Buka kunci kode
 Chưa tạo mã nào.|Anda belum membuat kode.
 Đã lưu.|Tersimpan.
 Doanh thu nhánh|Omzet cabang
@@ -1559,7 +1551,6 @@ Chip chỉ để chơi, không đổi ra tiền, quà hay hàng hóa, không chu
 Cửa hàng chip có thu tiền thật không?|Apakah toko chip menarik uang asli?
 Cửa hàng là bản mô phỏng, không thu tiền và không hỏi số thẻ.|Toko hanya simulasi, tidak menarik biaya dan tidak meminta nomor kartu.
 Tôi quên mật khẩu thì làm sao?|Bagaimana jika lupa kata sandi?
-Hãy liên hệ người quản lý game.|Hubungi pengelola game.
 Ai được chơi?|Siapa boleh bermain?
 Chỉ người từ # tuổi.|Hanya usia # tahun ke atas.
 Tôi muốn hạn chế hoặc dừng chơi?|Saya ingin membatasi atau berhenti bermain
@@ -1847,6 +1838,8 @@ Bạn không có mã này.|Kode itu bukan milikmu.
 Quản trị đã khóa mã này.|Admin telah mengunci kode ini.
 Không có mã này.|Kode itu tidak ada.
 Số mã là số nguyên từ # đến #.|Jumlah kode harus bilangan bulat # sampai #.
+Số lượt mỗi mã là số nguyên từ # đến #.|Pemakaian per kode harus bilangan bulat # sampai #.
+Không thấy tài khoản này.|Akun ini tidak ditemukan.
 Không có bàn này|Meja itu tidak ada
 Bạn đang mở quá nhiều bàn Live.|Terlalu banyak meja Live terbuka.
 Bàn Live đang đầy|Meja Live penuh
@@ -1901,6 +1894,8 @@ Bắn|Tembak
 Số dư đã tới mức dừng, tự bắn đã tắt|Saldo mencapai batas berhenti, tembak otomatis mati
 : chọn số viên (mặc định #) và mức số dư để dừng, mỗi viên vẫn trừ chip như thường.|: pilih jumlah tembakan (bawaan #) dan saldo untuk berhenti; tiap tembakan tetap memakai chip.
 Xem ngay|Lihat sekarang
+Bật tiếng|Nyalakan suara
+Tắt tiếng|Matikan suara
 Mất mã khôi phục: gửi yêu cầu hỗ trợ|Kode pemulihan hilang: kirim permintaan bantuan
 Tài khoản đang tạm khóa vì có người báo bị chiếm.|Akun ini dikunci sementara karena ada yang melaporkan akun diambil alih.
 Vào trang Quên mật khẩu: dùng mã phiếu để đặt mật khẩu mới.|Buka halaman Lupa kata sandi: gunakan kode tiket untuk memasang kata sandi baru.
@@ -2009,6 +2004,10 @@ Số chip nạp trong ngày đã lớn, cần người xem tay.|Setoran chip har
 Người chơi đang tự khóa đặt cược.|Pemain mengunci sendiri taruhannya.
 Bạn đang tự khóa đặt cược nên không mua được.|Taruhanmu sedang kamu kunci, jadi tidak bisa membeli.
 Bạn đang tự khóa đặt cược nên không nạp được. Rút vẫn được.|Taruhanmu sedang kamu kunci, jadi tidak bisa setor. Tarik tetap bisa.
+Bạn đang tự khóa đặt cược nên không nạp được. Phần chip còn điều kiện cược chưa rút được cho tới khi cược đủ.|Taruhanmu sedang kamu kunci, jadi tidak bisa setor. Chip yang masih punya syarat taruhan belum bisa ditarik sampai syaratnya terpenuhi.
+Khuyến mãi vừa đổi. Xem lại điều kiện rồi nhận.|Promo baru saja berubah. Periksa lagi syaratnya, lalu klaim.
+Gói này vừa đổi giá hoặc số chip. Xem lại rồi hãy mua.|Harga atau jumlah chip paket ini baru saja berubah. Periksa lagi sebelum membeli.
+Lần bấm trước đã đăng ký xong, lần này không mua thêm.|Ketukan sebelumnya sudah berhasil mendaftar; kali ini tidak ada pembelian tambahan.
 Vượt hạn mức trong ngày của người chơi.|Melebihi batas harian pemain.
 Vượt hạn mức trong tháng của người chơi.|Melebihi batas bulanan pemain.
 Trang này chỉ tạo giao dịch thử trong bản DEV, không nối với ngân hàng nào.|Halaman ini hanya membuat transaksi uji di versi DEV dan tidak terhubung ke bank mana pun.
@@ -2447,7 +2446,6 @@ Bạn đã có món này rồi.|Kamu sudah punya barang ini.
 Món này đã phát hết mức.|Barang ini sudah habis dibagikan.
 Bạn còn chip ở bàn Casino Live.|Kamu masih punya chip di meja Casino Live.
 Mang chip về ví rồi xóa.|Pindahkan chip ke dompet, lalu hapus.
-Nhập tên tài khoản.|Masukkan nama akun.
 Tạm ngừng nhận cược để đối chiếu sổ chip.|Taruhan dijeda untuk mencocokkan buku chip.
 Ván đang dở vẫn chơi nốt được.|Ronde yang berjalan tetap bisa diselesaikan.
 Phần thưởng của tài khoản này đang bị khóa.|Hadiah akun ini terkunci.
@@ -2693,7 +2691,7 @@ Ghế đang để máy tự chơi.|Kursi ini sedang dimainkan otomatis.
 Bật "Tự đánh" trước.|Aktifkan "Main otomatis" dulu.
 Ván này đã xong.|Ronde ini sudah selesai.
 Chờ người chơi chia ván mới.|Tunggu pemain membagikan ronde baru.
-Các máy trong phòng đã đầy.|Semua mesin di ruangan sudah penuh.
+Các máy trong phòng đã đầy.|Semua kursi bot di ruangan sudah penuh.
 (tự đánh)|(main otomatis)
 Vào bàn (DEV)|Masuk meja (DEV)
 (điểm danh đang tạm dừng)|(absen sedang dijeda)
@@ -2755,7 +2753,7 @@ Số chip còn lại ít hơn khoản nạp nên khoản này không nhận khuy
 Đang có khuyến mãi nạp chưa xong: lúc này rút được nhiều nhất # chip.|Promo deposit belum selesai: saat ini bisa menarik maksimal # chip.
 Phần còn lại rút được khi xong hết điều kiện.|Sisanya bisa ditarik setelah semua syarat terpenuhi.
 Máy này đã đủ # người nhận khuyến mãi.|Sudah ada # orang yang mengambil promo di perangkat ini.
-Máy này đã đủ hai người nhận khuyến mãi, nên không nhận thêm được.|This device already has two people who claimed promotions, so no more can be claimed.
+Máy này đã đủ hai người nhận khuyến mãi, nên không nhận thêm được.|Sudah ada dua orang yang mengambil promo di perangkat ini, jadi tidak bisa mengambil lagi.
 Khuyến mãi này đã được nhận trên máy này hoặc bằng số này.|Promo ini sudah diambil di perangkat ini atau dengan nomor ini.
 Đã xin gửi mã quá nhiều lần.|Terlalu banyak meminta kode.
 Đã thử quá nhiều số điện thoại.|Terlalu banyak nomor telepon yang dicoba.
@@ -2778,4 +2776,57 @@ Xác minh|Verifikasi
 Đã gửi mã.|Kode terkirim.
 Mã giả lập, không gửi tin nhắn nào|Kode simulasi, tidak ada pesan yang dikirim
 Đã xác minh số điện thoại.|Nomor telepon terverifikasi.
+Xem chi tiết|Lihat rincian
+Từ #/#/# đến #/#/#|Dari #/#/# sampai #/#/#
+Tết Tây|Tahun Baru
+Chúc mừng năm mới! Chúc bạn một năm bình an và nhiều niềm vui.|Selamat Tahun Baru! Semoga tahun Anda damai dan penuh sukacita.
+Tết Nguyên Đán|Tahun Baru Imlek
+Cung chúc tân xuân! Chúc bạn và gia đình an khang thịnh vượng.|Selamat Tahun Baru Imlek! Semoga Anda dan keluarga sehat dan sejahtera.
+Ngày Thống nhất #/#|Hari Reunifikasi #/#
+Mừng ngày Thống nhất. Chúc bạn kỳ nghỉ lễ thư thái.|Selamat Hari Reunifikasi. Selamat menikmati liburan yang tenang.
+Quốc tế Lao động #/#|Hari Buruh #/#
+Mừng ngày Quốc tế Lao động. Nghỉ ngơi xứng đáng nhé.|Selamat Hari Buruh. Anda pantas beristirahat.
+Quốc khánh #/#|Hari Nasional #/#
+Mừng Quốc khánh. Chúc bạn một kỳ nghỉ rực rỡ.|Selamat Hari Nasional. Semoga liburan Anda gemilang.
+Tết Trung Thu|Festival Pertengahan Musim Gugur
+Trăng tròn đêm hội. Chúc bạn một mùa Trung Thu ấm áp.|Bulan purnama di malam pesta. Semoga festival Anda hangat.
+Giáng Sinh|Natal
+Giáng Sinh an lành! Chúc bạn một đêm đông ấm cúng.|Selamat Natal! Semoga malam musim dingin Anda hangat.
+Ngày sinh|Tanggal lahir
+Chỉ dùng để xét đủ # tuổi, không lưu lại.|Hanya dipakai untuk memastikan usiamu # tahun atau lebih; tidak disimpan.
+Nhập ngày sinh của bạn để đăng ký.|Masukkan tanggal lahirmu untuk mendaftar.
+Bạn chưa đủ # tuổi nên chưa đăng ký được.|Usiamu belum # tahun, jadi belum bisa mendaftar.
+Trang chưa phục vụ ở nước của bạn.|Situs ini belum tersedia di negaramu.
+#tr|# juta
++#tr|+# juta
+-#tr|-# juta
+#tỷ|# miliar
++#tỷ|+# miliar
+-#tỷ|-# miliar
+# chip|# chip
+# - # chip|# - # chip
+Ván trước|Ronde terakhir
+Rồng, Hổ nhận lại x#, Hòa x#.|Naga dan Harimau mengembalikan x#, Seri x#.
+Ra #, #, # con thì nhận lại x#, x#, x# tiền đặt.|#, # atau # yang cocok mengembalikan x#, x# atau x# taruhan.
+Ra #, #, # con|#, # atau # yang cocok
+Đặt cược Tài #-#|Taruhan Besar #-#
+Đặt cược Xỉu #-#|Taruhan Kecil #-#
+Kéo lưới: # viên, bắn #, thu # chip.|Diangkat: # tembakan, # terpakai, # chip didapat.
+Bàn này dành riêng.|Meja ini privat.
+Xung EMP|Denyut EMP
+# - #k chip|# - # ribu chip
+# - #tr chip|# - # juta chip
+#k - #k chip|# ribu - # ribu chip
+#k - #tr chip|# ribu - # juta chip
+#k - #tỷ chip|# ribu - # miliar chip
+#tr - #tr chip|# juta - # juta chip
+#tr - #tỷ chip|# juta - # miliar chip
+Lý do|Alasan
+-# USD giả lập|-# USD simulasi
++# USD giả lập|+# USD simulasi
+Thời hạn tự khóa|Lama kunci diri
+Cam kết ván tới|Komitmen ronde berikutnya
+Không chép được|Gagal menyalin
+Máy này đã có hai tài khoản bị khóa vì bào khuyến mãi, nên không nhận được khuyến mãi.|Dua akun di perangkat ini dikunci karena penyalahgunaan promo, jadi promo tidak bisa diambil.
+Bản này đang tắt xác minh số điện thoại.|Verifikasi nomor telepon dinonaktifkan di versi ini.
 `);

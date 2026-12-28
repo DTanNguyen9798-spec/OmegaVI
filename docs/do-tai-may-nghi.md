@@ -6,7 +6,8 @@ Máy đo: Intel Xeon 2,3 GHz, 4 nhân, Node 22.24. Máy dùng chung, lúc đo CP
 
 ## Kết luận
 - **Giữ mức đầy đủ, chưa nên giới hạn.** Chưa có người chơi thật nào để tạo tải. Theo mô phỏng, mức đầy đủ chịu được khoảng 100 người nếu mỗi người 5 giây mới đánh một nước (p95 khoảng 0,2 giây); 300 người thì p95 khoảng 1,6 giây, và nếu đánh dồn (1,5 giây) thì khoảng 40% lệnh bị báo bận.
-- **Khi đông thật:** bật "tự hạ khi đông" (mặc định đang tắt) với mức "Một phần tư" (60 ván): giờ CPU còn khoảng một phần tư đến một phần ba. Cái giá: người chơi thu về nhiều hơn (bảng dưới).
+- **Khi đông thật:** bật "tự hạ khi đông" (mặc định đang tắt). Mức tự hạ mặc định là "Một nửa": giờ CPU còn khoảng hai phần ba. "Một phần tư" (60 ván) nhẹ hơn nữa nhưng người đánh giỏi ở Tiến Lên thu trung bình trên 100%, trang quản trị không khuyên mức đó.
+- Tự hạ chỉ khi đông liên tục khoảng 60 giây. "Hàng chờ" là số người đang đợi luồng (không tính việc xếp sau việc của chính họ); p95 tính từ lúc việc đủ điều kiện chạy, mỗi người góp tối đa 5 lệnh.
 - **Không nên để "Tối thiểu" hay "Một phần tám" thường trực.** Người đánh giỏi ở Tiến Lên đang thu khoảng 92% (±10); ở mức tối thiểu đo được khoảng 122% (±11), tức nhà cái lỗ.
 
 ## Giờ CPU (một luồng)
@@ -97,9 +98,20 @@ Chip nhà cái giữ đổi = −(chênh phần thu lại) × tổng cược. Tr
 - Tiến Lên: khoảng tin cậy rộng (±8 đến ±11 điểm, hơn 950 đến 1.600 ván). Muốn ±3 cần khoảng 10 lần số ván.
 - "Chưa đánh dấu *" nghĩa là chưa chứng minh được có chênh, không phải không chênh. Nhiều ô được so cùng lúc nên vài ô sát ngưỡng có thể là ngẫu nhiên.
 - Hai kiểu người chơi đều là máy. Người thật có thể giỏi hơn "giỏi" và khai thác máy yếu mạnh hơn.
-- Phỏm (cấp 4, 5 nghĩ ở luồng phụ) và Liêng chưa nằm trong phần này. Lúc báo Sâm, máy vẫn nghĩ đủ ở mọi mức.
+- Phỏm (cấp 4, 5 nghĩ ở luồng phụ) đo riêng ở mục dưới, chưa có mô phỏng hàng chờ. Liêng trả lời theo ngưỡng, không chơi thử nên không đo. Lúc báo Sâm, máy vẫn nghĩ đủ ở mọi mức.
 - Mức "tự hạ" chốt lúc chia ván: ván chia lúc vắng giữ mức cao tới hết ván.
 - Chưa đo trên máy chủ sẽ chạy thật.
+
+## Phỏm cấp 3, 4, 5 (27/12)
+Ba ghế máy cùng cấp, người chơi đánh như cấp 3, 933 bộ bài, mỗi bộ chơi ở cả ba cấp. Giờ CPU một luồng, ms: trung bình / 95%.
+
+| Cấp | Nước | Lượt | Người chơi thu | Chênh cấp 3 |
+|---|---|---|---|---|
+| 3 (đang chạy) | 0,1 / 0,2 | 0,5 / 0,9 | 96,1% ±10,6 | |
+| 4 | 16,4 / 52 | 84 / 191 | 99,0% ±10,7 | +2,9 ±10,4 |
+| 5 | 65 / 206 | 335 / 757 | 90,4% ±10,4 | -5,7 ±12,1 |
+
+Vẫn chưa chứng minh được cấp 4 hay 5 mạnh hơn cấp 3, mà cấp 5 tốn khoảng 600 lần CPU. Nên giữ cấp 3. Muốn chênh còn ±4 cần khoảng 9 lần số ván (chừng 4 đến 5 giờ CPU).
 
 ## Đo lại
 ```
@@ -107,4 +119,6 @@ node tai/do-may-nghi.js cpu 600
 node tai/do-may-nghi.js tai 20                # chạy khi máy rảnh
 node tai/do-may-nghi.js thu /tmp/tl.json 60 0/1 don tienlen   # don|gioi; tienlen|demla|samloc
 node tai/do-may-nghi.js gop /tmp/*.json
+node tai/do-may-nghi.js phom 900 0/2 /tmp/pm0.json   # Phỏm; tiến trình thứ hai dùng 1/2
+node tai/do-may-nghi.js phomgop /tmp/pm*.json
 ```

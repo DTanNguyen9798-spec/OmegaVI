@@ -8,7 +8,12 @@ const giaMoi = x => x.giaMoi === null ? '-' : usd(Math.round(x.giaMoi)), COT = [
 const cot = x => [usd(x.chi), fmt(x.moi), giaMoi(x), ...x.giu.map(giuHtml), x.hoi === null ? '-' : pt(x.hoi)];
 const chon = (ds, v) => ds.map(([k, t]) => `<option value="${esc(k)}" ${k === v ? 'selected' : ''}>${esc(t)}</option>`).join('');
 const xu = v => Math.round(Number(v) * 100);
-async function lam(fn, xong) { try { const r = await fn(); await tai(); bao(typeof xong === 'function' ? xong(r) : xong); } catch (e) { bao(e.message, true); } } // loi thi giu nguyen o dang nhap
+// Khoa nut trong luc gui: bam hai lan khong gui hai lenh. Loi thi giu nguyen o dang nhap
+async function lam(fn, xong) {
+  const nut = [...document.querySelectorAll('button:not(:disabled)')]; nut.forEach(b => { b.disabled = true; });
+  try { const r = await fn(); await tai(); bao(typeof xong === 'function' ? xong(r) : xong); } catch (e) { bao(e.message, true); }
+  nut.forEach(b => { b.disabled = false; });
+}
 
 const mauHtml = () => {
   const x = sua ?? { ten: '', kenh: 'google', nuoc: 'CW', tuoi: 18, nsNgay: 1000, tu: D.homNay, den: D.homNay, mau: '' }, khoa = x.batLuc ? 'disabled' : '';
@@ -65,7 +70,7 @@ function gan() {
   });
   document.querySelectorAll('form[data-nuoc]').forEach(f => f.onsubmit = ev => {
     ev.preventDefault(); const reason = prompt('Lý do (ít nhất 3 ký tự):'), e = f.elements; if (reason === null) return;
-    lam(() => api2('/nuoc', { ma: f.dataset.nuoc, luat: e.luat.checked, moBan: e.moBan.checked, kenh: Object.keys(D.kenh).filter(k => e['k_' + k].checked), reason }), r => r.dung.length ? `Đã lưu. Đã dừng ${r.dung.length} chiến dịch ở nước này.` : 'Đã lưu.');
+    lam(() => api2('/nuoc', { ma: f.dataset.nuoc, cu: D.nuoc.find(n => n.ma === f.dataset.nuoc).cu, luat: e.luat.checked, moBan: e.moBan.checked, kenh: Object.keys(D.kenh).filter(k => e['k_' + k].checked), reason }), r => r.dung.length ? `Đã lưu. Đã dừng ${r.dung.length} chiến dịch ở nước này.` : 'Đã lưu.');
   });
   if ($('thoi')) $('thoi').onclick = () => veMau(null);
   if ($('cd')) $('cd').onsubmit = ev => {

@@ -128,6 +128,7 @@ function gan({ store, Err, admin, reason }) {
   const chu = (v, min, max, ten) => { const s = typeof v === 'string' ? v.normalize('NFC').trim() : ''; return s.length >= min && s.length <= max ? s : bad(`${ten} từ ${min} đến ${max} ký tự.`); };
   const lay = id => (Number.isSafeInteger(id) && q('SELECT * FROM mk_cd WHERE id = ?').get(id)) || bad('Không có chiến dịch này.');
   const dongCua = id => q('SELECT day, chi, moi, ve, thu, ns, nguon FROM mk_ngay WHERE cd = ? ORDER BY day').all(id).map(x => ({ ...x, ve: JSON.parse(x.ve) }));
+  const dauNuoc = x => JSON.stringify([x.luat, x.moBan, x.kenh]); // dau cua dieu trang dang hien
   const duyet = ma => { const x = q('SELECT * FROM mk_nuoc WHERE ma = ?').get(ma); return x ? { ...x, at: x.at || null, luat: !!x.luat, moBan: !!x.moBan, kenh: JSON.parse(x.kenh) } : { ma, luat: false, moBan: false, kenh: [], ly: '', ai: '', at: null, boLy: '', boAi: '', boAt: null }; };
   // Muc 4.1: thieu mot trong ba dieu thi khong chay. '' la duoc
   function chanNuoc(ma, kenh) {
@@ -149,7 +150,7 @@ function gan({ store, Err, admin, reason }) {
       });
       const nhom = (k, ten) => Object.entries(Object.groupBy(tat, o => o.x[k])).map(([ma, l]) => ({ ten: ten(ma), so: l.length, ...tinh(l.flatMap(o => o.dong), homNay) }));
       return { homNay, sua: c.admin.co('POST mk/cd'), chu: laChu(c), phi: PHI, cau: CAU, loaiTru: LOAI_TRU, kenh: KENH, kb: Object.fromEntries(Object.entries(KB).map(([k, v]) => [k, v.ten])), cam: Object.entries(CAM).map(([ma, [ten, ly]]) => ({ ma, ten, ly })),
-        nuoc: Object.entries(NUOC).map(([ma, ten]) => ({ ...duyet(ma), ten })), cd, tong: tinh(tat.flatMap(o => o.dong), homNay), theoKenh: nhom('kenh', k => KENH[k]), theoNuoc: nhom('nuoc', k => NUOC[k]) };
+        nuoc: Object.entries(NUOC).map(([ma, ten]) => ({ ...duyet(ma), ten, cu: dauNuoc(duyet(ma)) })), cd, tong: tinh(tat.flatMap(o => o.dong), homNay), theoKenh: nhom('kenh', k => KENH[k]), theoNuoc: nhom('nuoc', k => NUOC[k]) };
     }),
     'POST /api/admin/mk/cd': viec(SUA, c => {
       const b = c.body, cu = b.id == null ? null : lay(b.id);
@@ -200,7 +201,8 @@ function gan({ store, Err, admin, reason }) {
       if (typeof ma === 'string' && Object.hasOwn(CAM, ma)) bad(chanNuoc(ma));
       if (typeof ma !== 'string' || !Object.hasOwn(NUOC, ma)) bad('Nước này không có trong danh sách cho phép.');
       if (typeof luat !== 'boolean' || typeof moBan !== 'boolean' || !Array.isArray(kenh) || kenh.some(k => typeof k !== 'string' || !Object.hasOwn(KENH, k))) bad('Dữ liệu không hợp lệ');
-      const cu = duyet(ma), them = luat && !cu.luat || moBan && !cu.moBan || kenh.some(k => !cu.kenh.includes(k)), bo = !luat && cu.luat || !moBan && cu.moBan || cu.kenh.some(k => !kenh.includes(k));
+      const cu = duyet(ma); if (c.body.cu !== undefined && c.body.cu !== dauNuoc(cu)) throw new Err(409, 'Nước này vừa được người khác sửa. Tải lại trang rồi làm lại.');
+      const them = luat && !cu.luat || moBan && !cu.moBan || kenh.some(k => !cu.kenh.includes(k)), bo = !luat && cu.luat || !moBan && cu.moBan || cu.kenh.some(k => !kenh.includes(k));
       if (them && !laChu(c)) throw new Err(403, 'Chỉ Chủ được duyệt nước. Quản lý chỉ bỏ duyệt được.');
       if (!them && !bo) bad('Không có gì thay đổi.');
       const ai = [ly, c.admin.name, Date.now()], duyetBoi = them ? ai : [cu.ly, cu.ai, cu.at ?? 0], boBoi = bo ? ai : [cu.boLy, cu.boAi, cu.boAt]; // bo duyet khong che ten nguoi da duyet

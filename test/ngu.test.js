@@ -47,6 +47,20 @@ test('nạp bảng rồi dịch được câu ghép, giữ đúng số', () => {
     assert.doesNotMatch(c.enDich('Hai Thành đánh 9♠'), /đánh|[#@]/, m);
   }
 });
+test('ô ngày sinh, câu chặn nước hay tuổi, mức tối đa bàn Live đều có bản dịch', () => {
+  const c = nap('vi');
+  vm.runInContext(doc('vanhanh-dich.js'), c);
+  for (const s of ['Ngày sinh', 'Chỉ dùng để xét đủ 18 tuổi, không lưu lại.', 'Nhập ngày sinh của bạn để đăng ký.', 'Bạn chưa đủ 18 tuổi nên chưa đăng ký được.', 'Trang chưa phục vụ ở nước của bạn.', 'Mỗi ván đặt tối đa 1.000 chip.'])
+    assert.doesNotMatch(c.enDich(s), /[ăâđêôơưạ-ỹ]/i, s);
+});
+test('mức cược từng bàn Live, khuyến mãi nạp, nạp rút: 17 thứ tiếng đều dịch, không tạm tiếng Anh', () => {
+  const cau = ['10k - 1tỷ chip', '1.000 - 10tr chip', '100 - 500k chip', '10tr - 100tr chip', '10 - 5.000 chip', '-0,01 USD giả lập', '+0,50 USD giả lập', '1,2tr', '+1,5tr', '-1,5tr', '1,2tỷ', '+1,2tỷ', '-1,2tỷ', 'Thời hạn tự khóa', 'Lý do', 'Cam kết ván tới', 'Máy này đã đủ hai người nhận khuyến mãi, nên không nhận thêm được.',
+    'Máy này đã có hai tài khoản bị khóa vì bào khuyến mãi, nên không nhận được khuyến mãi.', 'Bản này đang tắt xác minh số điện thoại.', 'Bàn này dành riêng.'], anh = [], vh = doc('vanhanh-dich.js');
+  for (const m of ['en', ...ma]) {
+    const c = nap(m); vm.runInContext(vh.slice(0, vh.indexOf('if (NGU ===')), c); if (m !== 'en') vm.runInContext(doc(`g/ngu${m}.js`), c);
+    cau.forEach((s, i) => { const v = c.enDich(s); assert.doesNotMatch(v, /[đơưạ-ỹ]|\dtr\b/i, `${m}: ${s} => ${v}`); if (m === 'en') anh[i] = v; else if (s.length > 20) assert.notEqual(v, anh[i], `${m}: ${s}`); });
+  }
+});
 test('LIVE phục vụ và đóng gói đủ tệp ngôn ngữ', () => {
   const { G } = require('../tep-live.js');
   for (const m of ma) assert.ok(G.includes(`ngu${m}.js`), m);

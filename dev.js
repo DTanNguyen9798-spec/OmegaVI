@@ -82,6 +82,7 @@ function congCu(store) {
       .map(({ w, ...p }) => { w = JSON.parse(w); return { id: p.id, ten: p.name, khoa: !!p.locked, xoa: !!p.xoa, chip: w.chip, diem: w.free, van: w.played }; }),
     rename: (pid, ten) => tx(() => {
       const p = lay(pid), moi = cleanName(ten), key = moi.toLowerCase(), ai = q('SELECT id FROM players WHERE key = ?').get(key);
+      if (/^da_xoa_/.test(key)) bad('Tên bắt đầu bằng da_xoa_ dành cho tài khoản đã xóa.');
       if (ai && ai.id !== p.id) throw new Err(409, 'Tên này đã có người dùng.');
       if (moi === p.name) return { ten: moi };
       q('UPDATE players SET name = ?, key = ?, ver = ver + 1 WHERE id = ?').run(moi, key, p.id);
@@ -102,7 +103,7 @@ function congCu(store) {
     }),
     // Cung khoa cung noi dung: tra lai ket qua cu. Kiem khoa va ap lenh nam trong mot giao dich nen gui song song van chi ap mot lan
     chip: ({ viec, pid, loai, so, key }) => tx(() => {
-      if (!Object.hasOwn(VIEC, viec ?? '') || !Object.hasOwn(LOAI, loai ?? '')) bad('Lệnh không hợp lệ.');
+      if (typeof viec !== 'string' || typeof loai !== 'string' || !Object.hasOwn(VIEC, viec) || !Object.hasOwn(LOAI, loai)) bad('Lệnh không hợp lệ.');
       if (!Number.isSafeInteger(so) || so < (viec === 'set' ? 0 : 1) || so > TOI_DA) bad(`Số lượng là số nguyên từ ${viec === 'set' ? 0 : 1} đến ${vi(TOI_DA)}.`);
       if (typeof key !== 'string' || !/^[\w-]{8,64}$/.test(key)) bad('Khóa gồm 8 đến 64 chữ cái không dấu, số, gạch ngang hoặc gạch dưới.');
       const nd = JSON.stringify([viec, pid, loai, so]), cu = q('SELECT * FROM dev_so WHERE key = ?').get(key);
@@ -161,12 +162,13 @@ const TEP = { '/dev': 'dev/index.html', '/dev/': 'dev/index.html', '/dev/dev.css
   '/toi': 'dev/toi.html', '/dev/toi.css': 'dev/toi.css', '/dev/toi.js': 'dev/toi.js', '/dev/toi-gioihan.js': 'dev/toi-gioihan.js', '/dev/congbang-tinh.js': 'congbang-tinh.js', '/congbang-tinh.js': 'congbang-tinh.js', '/dev/tinhlai-tho.js': 'dev/tinhlai-tho.js',
   '/dev/cansoi-quantri.js': 'dev/cansoi-quantri.js', '/dev/maycap-luat.js': 'dev/maycap-luat.js', '/dev/maycap-web.js': 'dev/maycap-web.js', '/dev/maycap-quantri.js': 'dev/maycap-quantri.js', '/dev/maynghi-quantri.js': 'dev/maynghi-quantri.js' };
 // Phan chi co o DEV, moi tep co ham gan(). server.js chi biet dev.them, goi LIVE khong co tep nao trong so nay
-const THEM = ['./gioithieu.js', './dautu.js', './baocao-dev.js', './phat-dev.js', './khuyenmai.js', './vanhanh.js', './khoiphuc.js', './datk.js', './minhbach.js', './marketing.js', './vanban-qt.js', './dev/caudao.js', './maychu-qt.js'];
+const THEM = ['./gioithieu.js', './dautu.js', './baocao-dev.js', './phat-dev.js', './khuyenmai.js', './vanhanh.js', './khoiphuc.js', './datk.js', './minhbach.js', './marketing.js', './vanban-qt.js', './vungtuoi.js', './dev/caudao.js', './lehoi.js', './dev/mucban.js', './maychu-qt.js'];
 function gan(captcha, canSoi, hanNghi) { // canSoi: tu ngung nhan cuoc khi so chip lech
   let dk, chanDat = () => {}, nhaDat = () => {}, cbl, traDat = () => {};
   const soNghi = taoSoNghi(); // do thoi gian cho cua may nghi
   return {
     chan: (...a) => chanDat(...a), // Casino Live dung truoc khi routes() chay
+    mucBan: store => require('./dev/mucban.js').doc(store), // muc cuoc tung ban Live, chinh o trang quan tri
     cbLive(store) { // cam ket bam cua Casino Live, server.js goi luc tao ban
       // Van Live bi ngat duoc hoan ngay sau day, truoc khi co gioi han: ghi phan hoan trong chinh giao dich hoan. Chua co bang (nang cap) thi thoi, taoGioiHan lay lai tu so van, da gom phan hoan
       traDat = (...a) => { if (coTra(store.q)) ghiTra(store.q, ...a); };
@@ -176,6 +178,7 @@ function gan(captcha, canSoi, hanNghi) { // canSoi: tu ngung nhan cuoc khi so ch
     hu: (cfg, id) => mucHu(id, cfg, cfg.tile?.[id]), // Casino Live no hu theo muc cua tro cung ma
     them: THEM.map(m => require(m)), mayNghi: { phu: path.join(__dirname, 'dev/maycap-phu.js'), ghi: soNghi.ghi, ...(hanNghi && { han: hanNghi }) }, // may chia cap trong luong phu
     kiemDangKy: c => dk.kiem(c), maCaptcha: id => dk._ma(id), dong: () => dk?.dong(),
+    choThan: 120000, // tep quang cao lon (lehoi.js) can lau hon 15 giay; DEV chi nghe tren may nay
     hosts: LOOP, khoaVi: { cai: viMay.CAI, ve: viMay.VE }, // sanh chi gui len cac muc nay
     bu: (cu, moi) => [cu, moi].map(w => Number.isSafeInteger(w.devBu) ? w.devBu : 0).reduce((a, b) => b - a), // chip do cong cu Dev cong o sanh.js
     banThem: require('./naprut.js').BAN, csp: "; manifest-src 'self'", // ban VIP cung luat ban chung; app ngan hang gia lap cai duoc
@@ -353,8 +356,9 @@ async function main(args) {
   app.server.on('error', e => { console.error(e.code === 'EADDRINUSE' ? `Cổng ${port} đang có chương trình khác dùng. Đổi cổng bằng biến PORT.` : e.message); process.exit(1); });
   app.server.listen(port, host, () => {
     console.log(`[DEV] Bản DEV, chỉ trên máy này, dữ liệu thử: ${path.join(dir, 'omegavi.db')}\nTrang Dev: http://localhost:${port}/dev   Sảnh: http://localhost:${port}`);
+    if (new Date().getTimezoneOffset() !== -420) console.warn('CẢNH BÁO: máy không chạy theo giờ Việt Nam, ngày mới (điểm danh, sự kiện lễ) sẽ sai giờ. Đặt biến TZ=Asia/Ho_Chi_Minh rồi chạy lại.');
     console.log(gio ? `Sao lưu tự động mỗi ${gio} giờ, giữ ${giu} bản trong ${path.join(dir, 'sao-luu')}. Tắt bằng biến DEV_SAO_LUU_GIO=0.` : 'Sao lưu tự động đang tắt (DEV_SAO_LUU_GIO=0).');
-    dungLich = SL.lenLich({ store: app, openDb, dir, gio, giu, bao: app.pt.bao, lam: x => SL.saoLuuPhu({ ...x, laDev: true }) });
+    dungLich = SL.lenLich({ store: app, openDb, dir, gio, giu, bao: app.pt.bao, lam: x => require('./lehoi-tep.js').kemTep(SL.saoLuuPhu({ ...x, laDev: true }), x.dir) }); // kem tep quang cao trong le-tep/
   });
   for (const s of ['SIGINT', 'SIGTERM']) process.once(s, () => { dungLich(); app.close().then(() => process.exit(0)); });
 }

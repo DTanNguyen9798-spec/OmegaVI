@@ -83,6 +83,9 @@ function gan({ store, Err, player, pub, admin, lim, coSoThe, vip = () => null })
     if (v?.nv) { q('UPDATE ht_phieu SET nguoi = ? WHERE id = ?').run(v.nv, id); log(id, '(hệ thống)', `Giao cho nhân viên phụ trách VIP: ${v.nv}`); }
     return q('SELECT * FROM ht_phieu WHERE id = ?').get(id);
   }
+  // Tin khach moi nhat. Nhan vien gui kem tin dang thay (thay): khach vua viet them thi khong luu de, khong thi phieu ve "Cho khach" roi tu dong
+  const dauThay = id => `${tinKhach(id)}|${q("SELECT MAX(id) n FROM ht_log WHERE phieu = ? AND viec <> 'Ghi chú nội bộ' AND viec NOT LIKE 'Đánh giá %'").get(id).n}`; // trang nhan vien gui lai luc luu. Ghi chu noi bo va cham sao khong doi gi o phieu nen khong tinh
+  const tinKhach = id => q("SELECT MAX(id) n FROM ht_tin WHERE phieu = ? AND vai = 'khach'").get(id).n;
   const cuaToi = c => { const p = phieu(c.body.id); if (p.pid !== c.player.id) loi(404, 'Không có yêu cầu này.'); return p; }; // khong lo phieu nguoi khac co ton tai
   const congKhai = p => ({ id: p.id, loai: LOAI[p.loai][0], tt: p.tt, ttTen: TT[p.tt], tieude: p.tieude, van: p.van, luc: p.luc, han1: p.tra1 ? null : p.han1, sao: p.sao, traLoiDuoc: moLaiDuoc(p),
     tin: q("SELECT at, vai, nd FROM ht_tin WHERE phieu = ? AND vai <> 'noibo' ORDER BY id").all(p.id) }); // khong gui ghi chu noi bo, ten nhan vien
@@ -94,6 +97,8 @@ function gan({ store, Err, player, pub, admin, lim, coSoThe, vip = () => null })
       const pid = c.player.id, { loai } = c.body;
       if (!co(LOAI, loai)) loi(400, 'Chọn loại yêu cầu.');
       const tieude = chu(c.body.tieude, 5, 100, 'Tiêu đề'), noidung = chu(c.body.noidung, 10, 2000, 'Nội dung');
+      // Mat mang roi bam lai: cung noi dung trong 10 phut thi tra lai phieu da co
+      const gan = c.body.van == null && q("SELECT p.id, p.han1 FROM ht_phieu p JOIN ht_tin t ON t.phieu = p.id AND t.vai = 'khach' WHERE p.pid = ? AND p.loai = ? AND p.tieude = ? AND p.luc > ? AND p.van IS NULL AND t.nd = ? AND p.tt NOT IN ('xong', 'dong') LIMIT 1").get(pid, loai, tieude, Date.now() - 600000, noidung); if (gan) return { ...gan, trung: true };
       const van = c.body.van ?? null;
       if (van !== null) {
         if (loai !== 'khieuNai') loi(400, 'Khiếu nại ván phải chọn loại Khiếu nại ván chơi.');
@@ -110,6 +115,7 @@ function gan({ store, Err, player, pub, admin, lim, coSoThe, vip = () => null })
     'POST /api/ht/them': player(8192, c => {
       const p = cuaToi(c), nd = chu(c.body.noidung, 2, 2000, 'Nội dung');
       if (!moLaiDuoc(p)) loi(400, 'Yêu cầu này đã đóng quá 30 ngày. Hãy gửi yêu cầu mới.');
+      const cuoi = q('SELECT vai, nd, at FROM ht_tin WHERE phieu = ? ORDER BY id DESC LIMIT 1').get(p.id); if (cuoi?.vai === 'khach' && cuoi.nd === nd && Date.now() - cuoi.at < 600000 && p.tt !== 'xong' && p.tt !== 'dong' && p.tt !== 'cho') return { trung: true }; // mat mang roi bam lai
       if (p.tieude === 'Chat hỗ trợ') lim.take(`htchat:${c.player.id}`, 60, GIO); else lim.take(`ht:${c.player.id}`, 10, GIO); // khung chat o sanh gui nhieu tin ngan
       if (q("SELECT COUNT(*) n FROM ht_tin WHERE phieu = ? AND vai = 'khach'").get(p.id).n >= 30) loi(429, 'Yêu cầu này đã quá dài. Hãy gửi yêu cầu mới.');
       tin(p.id, 'khach', `#${c.player.id}`, nd);
@@ -143,11 +149,11 @@ function gan({ store, Err, player, pub, admin, lim, coSoThe, vip = () => null })
     }),
     'GET /api/admin/ht/phieu': admin(c => {
       const p = phieu(Number(c.query.get('id'))), khach = p.pid && q('SELECT id, name, locked, created FROM players WHERE id = ?').get(p.pid);
-      return { phieu: { ...p, tre: tre(p) }, khach: khach || null, tin: q('SELECT at, vai, ai, nd FROM ht_tin WHERE phieu = ? ORDER BY id').all(p.id).map(hienTen), log: q('SELECT at, ai, viec FROM ht_log WHERE phieu = ? ORDER BY id').all(p.id).map(hienTen) };
+      return { phieu: { ...p, tre: tre(p), thay: dauThay(p.id) }, khach: khach || null, tin: q('SELECT at, vai, ai, nd FROM ht_tin WHERE phieu = ? ORDER BY id').all(p.id).map(hienTen), log: q('SELECT at, ai, viec FROM ht_log WHERE phieu = ? ORDER BY id').all(p.id).map(hienTen) };
     }),
     'POST /api/admin/ht/traloi': admin(c => {
       const p = phieu(c.body.id), nd = chu(c.body.noidung, 2, 2000, 'Nội dung'), { noibo, tt } = c.body, nay = Date.now();
-      if (typeof noibo !== 'boolean' || (tt !== undefined && !co(TT, tt))) loi(400, 'Dữ liệu không hợp lệ');
+      if (typeof noibo !== 'boolean' || (tt !== undefined && !co(TT, tt))) loi(400, 'Dữ liệu không hợp lệ'); if (!noibo) kiemThay(c, p);
       tin(p.id, noibo ? 'noibo' : 'nv', c.admin.name, nd); log(p.id, c.admin.name, noibo ? 'Ghi chú nội bộ' : 'Trả lời khách');
       if (!noibo) {
         const moi = tt ?? 'cho';
@@ -160,7 +166,7 @@ function gan({ store, Err, player, pub, admin, lim, coSoThe, vip = () => null })
     }),
     'POST /api/admin/ht/sua': admin(c => {
       const p = phieu(c.body.id), tt = c.body.tt ?? p.tt, muc = c.body.muc ?? p.muc, nguoi = c.body.nguoi ?? p.nguoi, loai = c.body.loai ?? p.loai, nay = Date.now();
-      if (!co(TT, tt) || !co(MUC, muc) || !co(LOAI, loai)) loi(400, 'Dữ liệu không hợp lệ');
+      if (!co(TT, tt) || !co(MUC, muc) || !co(LOAI, loai)) loi(400, 'Dữ liệu không hợp lệ'); kiemThay(c, p);
       if (nguoi !== '' && nguoi !== p.nguoi && !nhanVien(q).includes(nguoi)) loi(400, 'Không có nhân viên này, hoặc vai trò của họ không mở được trang hỗ trợ.');
       const doi = [['Trạng thái', TT[p.tt], TT[tt]], ['Mức', MUC[p.muc], MUC[muc]], ['Loại', LOAI[p.loai][0], LOAI[loai][0]], ['Người nhận', p.nguoi || 'chưa có', nguoi || 'chưa có']].filter(([, a, b]) => a !== b).map(([k, a, b]) => `${k}: ${a} → ${b}`);
       if (!doi.length) return {};
@@ -174,6 +180,7 @@ function gan({ store, Err, player, pub, admin, lim, coSoThe, vip = () => null })
     'GET /api/admin/ht/mau': admin(() => ({ ds: q('SELECT * FROM ht_mau ORDER BY id').all() })),
     'POST /api/admin/ht/mau': admin(c => {
       const { id, xoa } = c.body, cu = id === undefined ? null : q('SELECT * FROM ht_mau WHERE id = ?').get(Number.isSafeInteger(id) ? id : -1) || loi(404, 'Không có mẫu này.');
+      if (cu && c.body.cu !== undefined && c.body.cu !== `${cu.ten}\n${cu.nd}`) loi(409, 'Mẫu này vừa được người khác sửa. Tải lại trang rồi làm lại.');
       if (xoa) { if (!cu) loi(400, 'Dữ liệu không hợp lệ'); q('DELETE FROM ht_mau WHERE id = ?').run(cu.id); audit(c.admin.name, 'Xóa mẫu trả lời', cu.ten); return {}; }
       const ten = chu(c.body.ten, 3, 60, 'Tên mẫu'), nd = chu(c.body.noidung, 5, 2000, 'Nội dung');
       if (cu) q('UPDATE ht_mau SET ten = ?, nd = ? WHERE id = ?').run(ten, nd, cu.id);
@@ -184,7 +191,8 @@ function gan({ store, Err, player, pub, admin, lim, coSoThe, vip = () => null })
     'GET /api/admin/ht/baocao': admin(c => {
       donDep();
       const ngay = (k, md) => { const v = c.query.get(k); if (!v) return md; const t = /^\d{4}-\d\d-\d\d$/.test(v) ? new Date(v + 'T00:00:00').getTime() : NaN; if (isNaN(t)) loi(400, 'Ngày không hợp lệ.'); return t; };
-      const nay = Date.now(), tu = ngay('tu', nay - 30 * NGAY), den = ngay('den', nay) + (c.query.get('den') ? NGAY : 1);
+      const nay = Date.now(), den = ngay('den', nay) + (c.query.get('den') ? NGAY : 1), tu = ngay('tu', den - 30 * NGAY); // chi dat ngay cuoi: 30 ngay tinh toi ngay do
+      if (den <= tu) loi(400, 'Ngày kết thúc phải từ ngày bắt đầu.');
       const ds = q('SELECT * FROM ht_phieu WHERE luc >= ? AND luc < ?').all(tu, den), co = a => a.length;
       const tb = a => a.length ? a.reduce((s, x) => s + x, 0) / a.length : null, pt = (a, b) => b ? Math.round(a * 1000 / b) / 10 : null;
       const theo = (k, ten) => Object.entries(Object.groupBy(ds, k)).map(([v, l]) => ({ ten: ten(v), so: co(l), mo: co(l.filter(p => p.tt !== 'xong' && p.tt !== 'dong')), tre: co(l.filter(p => tre(p, nay))) })).sort((a, b) => b.so - a.so);
@@ -206,6 +214,7 @@ function gan({ store, Err, player, pub, admin, lim, coSoThe, vip = () => null })
       return { so: n };
     }),
   };
+  function kiemThay(c, p) { const { thay } = c.body; if (thay === undefined || thay === dauThay(p.id)) return; loi(409, String(thay).split('|')[0] === String(tinKhach(p.id)) ? 'Yêu cầu này vừa có người khác xử lý. Bấm Mở để đọc rồi làm lại.' : 'Khách vừa viết thêm trong yêu cầu này. Bấm Mở để đọc rồi làm lại.'); } // chi nhan vien gap cau nay
   return { routes };
 }
 module.exports = { gan, LOAI, FAQ, nhanVien };

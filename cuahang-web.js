@@ -7,7 +7,8 @@ async function lam(fn, xong) {
 }
 // Moi lan bam co mot khoa rieng: gui lai cung khoa khong cong chip hai lan
 async function mua(g) {
-  const s = await api('state'), body = { uid: s.user.id, ver: s.ver, goi: g.id, key: crypto.randomUUID(), kichban };
+  const s = await api('state'); if (!s.user) throw Object.assign(new Error('Phiên đã hết, hãy đăng nhập lại.'), { status: 401 });
+  const body = { uid: s.user.id, ver: s.ver, goi: g.id, dau: g.dau, key: crypto.randomUUID(), kichban };
   try { return await api('ch/mua', body); } catch (e) {
     if (e.xacNhan && confirm(dich('Đây là lần mua thêm trong ngày. Bạn vẫn muốn mua?'))) return api('ch/mua', { ...body, lan2: true });
     throw e;

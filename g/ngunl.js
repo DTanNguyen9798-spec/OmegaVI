@@ -215,7 +215,7 @@ Bàn chung|Gedeelde tafel
 Hình minh họa|Illustratie
 Luật|Regels
 Khóa cược|Inzetten gesloten
-Mở|Openen
+Mở|Uitslag
 Đang nối|Bezig met verbinden
 Mời đặt cược|Zet in
 Đã khóa cược|Inzetten is gesloten
@@ -422,6 +422,9 @@ Xóa đặt|Inzetten wissen
 Xóa|Wissen
 Ra #, #, # con thì ăn #, #, # lần tiền đặt.|#, # of # treffers betalen #, # of # keer de inzet.
 Đặt thêm hoặc bấm Lắc|Voeg een inzet toe of tik op Schudden
+Đặt thêm, hết giờ nhà cái tự lắc|Zet nog iets in; als de tijd om is, schudt de dealer
+Lắc sau # giây|Schudt over # s
+Đang lắc|Schudt
 Đặt thêm hoặc bấm Xóc|Voeg een inzet toe of tik op Schudden
 Bầu|Kalebas
 Cua|Krab
@@ -797,7 +800,6 @@ Thép Xanh|Blauw staal
 Lục Bảo|Smaragd
 Hoàng Kim|Koningsgoud
 Hỏa Long|Vuurdraak
-Trùm|Baas
 Cá lớn|Grote vis
 Cá vừa|Middelgrote vis
 Cá nhỏ|Kleine vis
@@ -810,16 +812,10 @@ Tỉ lệ bắt #%|Vangkans #%
 Bắt được nhận #|Vangst betaalt #
 Chạm vào cá để khóa|Tik op een vis om te richten
 Tự bắn đã hết lượt, bấm lại để bắn tiếp|Automatisch schieten klaar, tik opnieuw om door te gaan
-Vòng nổ chưa có cá, không tốn chip|Geen vis in de ontploffing, geen chips gebruikt
-Kéo vòng nổ tới đàn cá rồi thả tay|Sleep de bomring op de vissen en laat los
 : đạn đuổi theo đúng con đã chọn, bỏ qua con khác.|: schoten jagen op de gekozen vis en gaan langs de andere.
 Chạm vào cá để đổi con.|Tik op een andere vis om te wisselen.
-: bắn liên tục tối đa # viên rồi tắt, mỗi viên vẫn trừ chip như thường.|: vuurt tot # schoten en stopt; elk schot kost nog steeds chips.
 Tắt khi đổi súng, hết chip hoặc rời trò.|Stopt bij wisselen van kanon, geen chips meer of vertrek.
 : cá đứng yên # giây, miễn phí, hồi # giây.|: vissen staan # seconden stil, gratis, # seconden afkoeltijd.
-: kéo vòng tròn tới chỗ muốn rồi thả tay.|: sleep de ring waar je wilt en laat los.
-Mỗi con trong vòng tính là một viên, tối đa # con; số chip trừ hiện trên vòng trước khi thả.|Elke vis erin telt als één schot, tot # vissen; de kosten staan op de ring voor je loslaat.
-: gọi thêm một đàn cá, miễn phí, hồi # giây.|: lokt meer vissen, gratis, # seconden afkoeltijd.
 Kỹ năng không đổi tỉ lệ bắt: mỗi viên trúng cá luôn trả về lý thuyết #%.|Krachten veranderen de kansen niet: elke treffer geeft theoretisch #% terug.
 Ba súng còn lại do máy điều khiển, không phải người thật.|De andere drie kanonnen zijn bots, geen echte mensen.
 Điểm của máy chỉ để xem, không lấy và không cộng chip của bạn.|Botpunten zijn alleen voor de show; ze nemen of geven nooit jouw chips.
@@ -829,18 +825,14 @@ Khóa mục tiêu và kỹ năng|Vizier en krachten
 Cẩm nang: danh sách cá, hệ số và kỹ năng|Uitleg: vissenlijst, vermenigvuldigers en krachten
 Hoàn|Terugbetaling
 Kéo lưới|Net ophalen
-Kéo lưới: # viên, bắn #|Opgehaald: # schoten, # uitgegeven
 Viên|Schoten
 Lãi lỗ|Net
 Chip mỗi viên|Chips per schot
 Luật và hệ số|Regels en kansen
 Vịnh cá.|Visbaai.
-Chạm hoặc giữ để bắn lưới; phím mũi tên xoay súng, phím cách để bắn|Tik of houd vast om netten te schieten; pijltjes richten, spatie schiet
 Chạm vào đâu súng bắn về đó, giữ tay để bắn liên tục.|Tik om daarheen te schieten, houd vast om door te schieten.
-Mỗi viên tốn đúng mức đã chọn.|Elk schot kost het gekozen bedrag.
 Viên trúng cá có tỉ lệ bắt bằng #% chia cho hệ số của cá; bắt được thì nhận mức đạn nhân hệ số.|Een treffer vangt met een kans van #% gedeeld door de vermenigvuldiger van de vis; een vangst betaalt het schot keer die vermenigvuldiger.
 Trả về lý thuyết #% trên mỗi viên trúng cá, không phụ thuộc người chơi hay các viên trước.|De theoretische uitkering is #% per treffer, wie er ook speelt en wat er ook vooraf ging.
-Mỗi viên chỉ tính một con, lưới bung chỉ là hình.|Elk schot telt één vis; het openspringen van het net is alleen beeld.
 Đạn nảy tường, không trúng con nào thì được hoàn chip.|Schoten kaatsen van de wanden; een schot dat niets raakt wordt terugbetaald.
 Bấm Kéo lưới hoặc đóng trò để ghi mẻ vào lịch sử.|Tik op Net ophalen of sluit het spel om de vangst vast te leggen.
 Mẻ dở vẫn còn, bắn tiếp hoặc bấm Kéo lưới|Je vangst is nog open: blijf schieten of tik op Net ophalen
@@ -1104,6 +1096,13 @@ Số cách bằng tích số ô khớp của từng cột.|Het aantal manieren i
 Huy hiệu thay mọi hình trừ Tem thư.|Penningen vervangen alles behalve de brief.
 # tem trở lên được #|# of meer brieven geven #
 # ngọc trở lên được #|# of meer parels geven #
+# · # · # lì xì trở lên được # · # · # lượt miễn phí.|# · # · # of meer enveloppen geven # · # · # gratis draaien.
+# · # · # lì xì trở lên được # · # · # lượt miễn phí, tiền thắng trong đó nhân #.|# · # · # of meer enveloppen geven # · # · # gratis draaien met winst keer #.
+# · # · # ngọc trở lên được # · # · # lượt miễn phí.|# · # · # of meer parels geven # · # · # gratis draaien.
+# · # · # ngọc trở lên được # · # · # lượt miễn phí, tiền thắng trong đó nhân #.|# · # · # of meer parels geven # · # · # gratis draaien met winst keer #.
+# · # · # tem trở lên được # · # · # lượt miễn phí, tiền thắng trong đó nhân #.|# · # · # of meer brieven geven # · # · # gratis draaien met winst keer #.
+Chip nhận cho một dòng ở mức đặt #, với # · # · # hình liền nhau từ trái sang.|Chips voor één lijn bij inzet #, met # · # · # op rij vanaf links.
+Chip nhận cho mỗi cách ở mức đặt #, với # · # · # cột liền nhau từ trái sang.|Chips per manier bij inzet #, met # · # · # rollen op rij vanaf links.
 Cuốc bạc thay mọi hình trừ Cục vàng.|Zilveren houwelen vervangen alles behalve de klomp.
 Giữ Vàng|Houd het Goud
 Giữ Vàng: cục vàng đứng yên, được # lượt.|Houd het Goud: klompen blijven liggen en je krijgt # beurten.
@@ -1189,6 +1188,8 @@ Tứ quý heo|Vier tweeën
 Tứ quý heo!|Vier tweeën!
 Sáu đôi|Zes paren
 Sáu đôi!|Zes paren!
+Năm đôi|Vijf paren
+Con không chỉnh riêng|Vissen zonder eigen instelling
 CHẶT CHỒNG!|DUBBELE KAP!
 CHẶT HEO!|TWEE GEKAPT!
 Bạn về nhất.|Jij bent eerste.
@@ -1298,7 +1299,6 @@ tứ quý @|vier @
 sảnh @|straat @
 đôi thông @|paren op rij @
 # đôi thông|# paren op rij
-vừa nổ hũ ở|won de jackpot bij
 , nhận|, goed voor
 NỔ HŨ|JACKPOT
 Quảng cáo|Advertentie
@@ -1337,29 +1337,18 @@ Thành viên|Lid
 Bạc|Zilver
 Vàng|Goud
 Kim Cương|Diamant
-Lên Đồng|Naar Brons
-Lên Bạc|Naar Zilver
-Lên Vàng|Naar Goud
-Lên Kim Cương|Naar Diamant
-Đội của bạn (# ngày)|Je team (# dagen)
 Tầng # (F#)|Laag # (F#)
 F# hoạt động|Actieve F#
 Doanh số nhóm|Groepsomzet
-cần # F# hoạt động (còn thiếu #) và doanh số nhóm # (còn thiếu #).|je hebt # actieve F# nodig (nog #) en # groepsomzet (nog #).
 F# hoạt động là F# cược hợp lệ từ # chip.|Een actieve F# is een F# met geldige inzetten van minstens # chips.
-Bạn đang ở cấp cao nhất.|Je hebt de hoogste rang.
 Cược hợp lệ # ngày|Geldige inzetten, # dagen
 Chưa có ai nhập mã của bạn.|Niemand heeft je code nog gebruikt.
-Các cấp và mức hưởng|Rangen en beloningen
 Hệ số|Factor
 Nhận tới|Verdient tot
 Quản lý|Beheer
-Trên cược hợp lệ|Over geldige inzetten
-Trên chip nhận từ sự kiện|Over chips uit evenementen
 không có|geen
 Thưởng doanh số F# trong tháng|Maandelijkse F#-omzetbonus
 Tối đa # chip mỗi ngày.|Maximaal # chips per dag.
-Chỉ tính bàn do máy chủ rút kết quả (Casino Live).|Alleen tafels waarvan de server de uitslag trekt tellen mee (Live Casino).
 Sổ hoa hồng|Commissieboek
 Ngày|Datum
 Khoản|Post
@@ -1371,6 +1360,7 @@ Thưởng quản lý|Beheerbonus
 Thưởng doanh số|Omzetbonus
 Chưa có khoản nào.|Nog niets.
 Đã nhận # chip vào ví.|# chips aan je portemonnee toegevoegd.
+Còn # chip chờ nhận: hôm nay đã đủ mức, mai nhận tiếp.|Nog # chips in afwachting: de daglimiet is bereikt, haal de rest morgen op.
 Hãy đăng nhập ở sảnh (mục Tính năng) rồi mở lại trang này.|Log in via de lobby (onderdeel Functies) en open deze pagina opnieuw.
 Trò mô phỏng bằng chip|Een simulatiespel met chips
 không phải đầu tư thật|geen echte investering
@@ -1499,6 +1489,8 @@ Mã bạn đã tạo|Jouw codes
 Đã đổi|Gebruikt
 Riêng cho|Alleen voor
 Quản trị đã khóa|Geblokkeerd door beheerder
+Khóa mã|Code blokkeren
+Mở khóa mã|Code deblokkeren
 Chưa tạo mã nào.|Je hebt nog geen codes gemaakt.
 Đã lưu.|Opgeslagen.
 Doanh thu nhánh|Omzet van de tak
@@ -1559,7 +1551,6 @@ Chip chỉ để chơi, không đổi ra tiền, quà hay hàng hóa, không chu
 Cửa hàng chip có thu tiền thật không?|Rekent de chipwinkel echt geld?
 Cửa hàng là bản mô phỏng, không thu tiền và không hỏi số thẻ.|De winkel is een simulatie. Er wordt niets gerekend en nooit een kaartnummer gevraagd.
 Tôi quên mật khẩu thì làm sao?|Wat als ik mijn wachtwoord vergeet?
-Hãy liên hệ người quản lý game.|Neem contact op met de spelbeheerder.
 Ai được chơi?|Wie mag spelen?
 Chỉ người từ # tuổi.|Alleen personen van # jaar en ouder.
 Tôi muốn hạn chế hoặc dừng chơi?|Ik wil mijn spel beperken of stoppen
@@ -1847,6 +1838,8 @@ Bạn không có mã này.|Die code is niet van jou.
 Quản trị đã khóa mã này.|Een beheerder heeft deze code geblokkeerd.
 Không có mã này.|Die code bestaat niet.
 Số mã là số nguyên từ # đến #.|Het aantal codes moet een geheel getal van # tot # zijn.
+Số lượt mỗi mã là số nguyên từ # đến #.|Het gebruik per code moet een geheel getal van # tot # zijn.
+Không thấy tài khoản này.|Dit account is niet gevonden.
 Không có bàn này|Die tafel bestaat niet
 Bạn đang mở quá nhiều bàn Live.|Je hebt te veel Live-tafels open.
 Bàn Live đang đầy|De Live-tafel is vol
@@ -1901,6 +1894,8 @@ Số dư đã tới mức dừng, tự bắn đã tắt|Saldo heeft je stopgrens
 Quên mật khẩu?|Wachtwoord vergeten?
 Có yêu cầu đặt lại mật khẩu tài khoản của bạn.|Er is een verzoek om het wachtwoord van je account opnieuw in te stellen.
 Xem ngay|Nu bekijken
+Bật tiếng|Geluid aanzetten
+Tắt tiếng|Geluid uitzetten
 Mất mã khôi phục: gửi yêu cầu hỗ trợ|Herstelcode kwijt: hulpverzoek sturen
 Tài khoản đang tạm khóa vì có người báo bị chiếm.|Dit account is tijdelijk vergrendeld omdat iemand heeft gemeld dat het is overgenomen.
 Vào trang Quên mật khẩu: dùng mã phiếu để đặt mật khẩu mới.|Ga naar de pagina Wachtwoord vergeten: stel met je ticketcode een nieuw wachtwoord in.
@@ -2009,6 +2004,10 @@ Số chip nạp trong ngày đã lớn, cần người xem tay.|Er zijn vandaag 
 Người chơi đang tự khóa đặt cược.|De speler heeft de eigen inzetten geblokkeerd.
 Bạn đang tự khóa đặt cược nên không mua được.|Je hebt je inzetten geblokkeerd, dus kun je niet kopen.
 Bạn đang tự khóa đặt cược nên không nạp được. Rút vẫn được.|Je hebt je inzetten geblokkeerd, dus kun je niet storten. Opnemen kan nog.
+Bạn đang tự khóa đặt cược nên không nạp được. Phần chip còn điều kiện cược chưa rút được cho tới khi cược đủ.|Je hebt je inzetten geblokkeerd, dus kun je niet storten. Chips met een inzetvoorwaarde kun je pas opnemen als die is vervuld.
+Khuyến mãi vừa đổi. Xem lại điều kiện rồi nhận.|De actie is net gewijzigd. Bekijk de voorwaarden opnieuw en claim daarna.
+Gói này vừa đổi giá hoặc số chip. Xem lại rồi hãy mua.|De prijs of het aantal chips van dit pakket is net gewijzigd. Bekijk het opnieuw voordat je koopt.
+Lần bấm trước đã đăng ký xong, lần này không mua thêm.|Je vorige tik was al geslaagd; er is nu niets extra gekocht.
 Vượt hạn mức trong ngày của người chơi.|Boven de daglimiet van de speler.
 Vượt hạn mức trong tháng của người chơi.|Boven de maandlimiet van de speler.
 Trang này chỉ tạo giao dịch thử trong bản DEV, không nối với ngân hàng nào.|Deze pagina maakt alleen testtransacties in de DEV-build en is met geen enkele bank verbonden.
@@ -2447,7 +2446,6 @@ Bạn đã có món này rồi.|Je hebt dit item al.
 Món này đã phát hết mức.|Dit item is op.
 Bạn còn chip ở bàn Casino Live.|Je hebt nog fiches aan een Casino Live-tafel.
 Mang chip về ví rồi xóa.|Haal de fiches terug naar je portemonnee en verwijder daarna.
-Nhập tên tài khoản.|Voer de accountnaam in.
 Tạm ngừng nhận cược để đối chiếu sổ chip.|Inzetten gepauzeerd om de fichesadministratie te controleren.
 Ván đang dở vẫn chơi nốt được.|Een lopende ronde kun je afmaken.
 Phần thưởng của tài khoản này đang bị khóa.|De beloningen van dit account zijn geblokkeerd.
@@ -2693,7 +2691,7 @@ Ghế đang để máy tự chơi.|Deze plaats speelt automatisch.
 Bật "Tự đánh" trước.|Zet eerst "Automatisch spelen" aan.
 Ván này đã xong.|Deze ronde is voorbij.
 Chờ người chơi chia ván mới.|Wacht tot een speler opnieuw deelt.
-Các máy trong phòng đã đầy.|Alle machines in de kamer zijn bezet.
+Các máy trong phòng đã đầy.|Alle botplaatsen in de kamer zijn bezet.
 (tự đánh)|(automatisch)
 Vào bàn (DEV)|Aan tafel (DEV)
 (điểm danh đang tạm dừng)|(inchecken gepauzeerd)
@@ -2755,7 +2753,7 @@ Số chip còn lại ít hơn khoản nạp nên khoản này không nhận khuy
 Đang có khuyến mãi nạp chưa xong: lúc này rút được nhiều nhất # chip.|Een stortingsactie is niet voltooid: u kunt nu maximaal # chips opnemen.
 Phần còn lại rút được khi xong hết điều kiện.|De rest is opneembaar zodra aan alle voorwaarden is voldaan.
 Máy này đã đủ # người nhận khuyến mãi.|Op dit apparaat hebben al # mensen acties geclaimd.
-Máy này đã đủ hai người nhận khuyến mãi, nên không nhận thêm được.|This device already has two people who claimed promotions, so no more can be claimed.
+Máy này đã đủ hai người nhận khuyến mãi, nên không nhận thêm được.|Op dit apparaat hebben al twee mensen acties geclaimd, dus er kan niets meer worden geclaimd.
 Khuyến mãi này đã được nhận trên máy này hoặc bằng số này.|Deze actie is al geclaimd op dit apparaat of met dit nummer.
 Đã xin gửi mã quá nhiều lần.|Te veel codes aangevraagd.
 Đã thử quá nhiều số điện thoại.|Te veel telefoonnummers geprobeerd.
@@ -2778,4 +2776,57 @@ Xác minh|Verifiëren
 Đã gửi mã.|Code verstuurd.
 Mã giả lập, không gửi tin nhắn nào|Gesimuleerde code, er wordt geen bericht verstuurd
 Đã xác minh số điện thoại.|Telefoonnummer geverifieerd.
+Xem chi tiết|Details bekijken
+Từ #/#/# đến #/#/#|Van #/#/# tot #/#/#
+Tết Tây|Nieuwjaar
+Chúc mừng năm mới! Chúc bạn một năm bình an và nhiều niềm vui.|Gelukkig nieuwjaar! Een vredig en vreugdevol jaar gewenst.
+Tết Nguyên Đán|Maannieuwjaar
+Cung chúc tân xuân! Chúc bạn và gia đình an khang thịnh vượng.|Gelukkig maannieuwjaar! Gezondheid en voorspoed voor jou en je familie.
+Ngày Thống nhất #/#|Herenigingsdag #/#
+Mừng ngày Thống nhất. Chúc bạn kỳ nghỉ lễ thư thái.|Fijne Herenigingsdag. Geniet van een rustige vrije tijd.
+Quốc tế Lao động #/#|Dag van de Arbeid #/#
+Mừng ngày Quốc tế Lao động. Nghỉ ngơi xứng đáng nhé.|Fijne Dag van de Arbeid. Je hebt je rust verdiend.
+Quốc khánh #/#|Nationale feestdag #/#
+Mừng Quốc khánh. Chúc bạn một kỳ nghỉ rực rỡ.|Fijne nationale feestdag. Een schitterende vrije dag gewenst.
+Tết Trung Thu|Midherfstfestival
+Trăng tròn đêm hội. Chúc bạn một mùa Trung Thu ấm áp.|Volle maan op de feestavond. Een warm Midherfstfeest gewenst.
+Giáng Sinh|Kerstmis
+Giáng Sinh an lành! Chúc bạn một đêm đông ấm cúng.|Vrolijk kerstfeest! Een knusse winteravond gewenst.
+Ngày sinh|Geboortedatum
+Chỉ dùng để xét đủ # tuổi, không lưu lại.|Wordt alleen gebruikt om te controleren of je # jaar of ouder bent; het wordt niet bewaard.
+Nhập ngày sinh của bạn để đăng ký.|Vul je geboortedatum in om je te registreren.
+Bạn chưa đủ # tuổi nên chưa đăng ký được.|Je bent nog geen # jaar en kunt je daarom niet registreren.
+Trang chưa phục vụ ở nước của bạn.|Deze site is nog niet beschikbaar in jouw land.
+#tr|# mln.
++#tr|+# mln.
+-#tr|-# mln.
+#tỷ|# mld.
++#tỷ|+# mld.
+-#tỷ|-# mld.
+# chip|# chips
+# - # chip|# - # chips
+Ván trước|Vorige ronde
+Rồng, Hổ nhận lại x#, Hòa x#.|Draak en Tijger geven x#, Gelijk x#.
+Ra #, #, # con thì nhận lại x#, x#, x# tiền đặt.|#, # of # treffers geven x#, x# of x# de inzet terug.
+Ra #, #, # con|#, # of # treffers
+Đặt cược Tài #-#|Inzetten op Groot #-#
+Đặt cược Xỉu #-#|Inzetten op Klein #-#
+Kéo lưới: # viên, bắn #, thu # chip.|Opgehaald: # schoten, # uitgegeven, # chips gewonnen.
+Bàn này dành riêng.|Deze tafel is privé.
+Xung EMP|EMP-puls
+# - #k chip|# - #k chips
+# - #tr chip|# - # mln. chips
+#k - #k chip|#k - #k chips
+#k - #tr chip|#k - # mln. chips
+#k - #tỷ chip|#k - # mld. chips
+#tr - #tr chip|# mln. - # mln. chips
+#tr - #tỷ chip|# mln. - # mld. chips
+Lý do|Reden
+-# USD giả lập|-# gesimuleerde USD
++# USD giả lập|+# gesimuleerde USD
+Thời hạn tự khóa|Duur van de blokkering
+Cam kết ván tới|Vastlegging van de volgende ronde
+Không chép được|Kopiëren mislukt
+Máy này đã có hai tài khoản bị khóa vì bào khuyến mãi, nên không nhận được khuyến mãi.|Op dit apparaat zijn twee accounts vergrendeld wegens misbruik van acties, dus er kunnen geen acties worden geclaimd.
+Bản này đang tắt xác minh số điện thoại.|Telefoonverificatie staat uit in deze versie.
 `);

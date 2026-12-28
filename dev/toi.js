@@ -5,8 +5,9 @@
   const tao = (ten, chu, lop) => { const e = document.createElement(ten); if (chu !== undefined) e.textContent = chu; if (lop) e.className = lop; return e; };
   let toi = null; // { uid }
   async function api(method, path, body) {
-    const r = await fetch('/api/' + path, { method, ...(body && { headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }) });
-    const d = await r.json();
+    if (body) $('loi').textContent = ''; // gui lenh moi thi xoa cau bao loi cu, khong de no nam duoi mot lan luu da xong
+    const r = await fetch('/api/' + path, { method, ...(body && { headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }) }).catch(() => { throw new Error('Mất kết nối máy chủ.'); });
+    const d = await r.json().catch(() => { throw new Error('Máy chủ đang bận'); });
     if (!r.ok) throw new Error(d.error || `Lỗi ${r.status}`);
     return d;
   }

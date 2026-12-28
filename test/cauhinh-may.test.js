@@ -35,7 +35,7 @@ test('bảo trì: chặn cược và nạp mới, ván dở chơi xong được 
   // Mo toi khi con van xi dach dang do
   let v; for (let i = 0; i < 50 && !(v && !v.done); i++) { const r = await a.choi('xidach', { viec: 'mo', muc: 100 }); assert.equal(r.st, 200, JSON.stringify(r.j)); v = a.p().w.live.xidach; } assert.ok(v && !v.done);
   await m.bat(true);
-  for (const [tro, cuoc] of [['taixiu', { cua: 'tai', muc: 100 }], ['poker', { viec: 'mo', muc: 100 }]]) { const truoc = a.p(), r = await a.choi(tro, cuoc); assert.equal(r.st, 403, tro + JSON.stringify(r.j)); assert.equal(r.j.error, 'Nghỉ tới 9 giờ', tro); assert.equal(r.j.baoTri, true); assert.deepEqual(a.p(), truoc); }
+  for (const [tro, cuoc] of [['taixiu', { cua: 'tai', muc: 100 }], ['baucua', { cua: { bau: 100 } }], ['poker', { viec: 'mo', muc: 100 }]]) { const truoc = a.p(), r = await a.choi(tro, cuoc); assert.equal(r.st, 403, tro + JSON.stringify(r.j)); assert.equal(r.j.error, 'Nghỉ tới 9 giờ', tro); assert.equal(r.j.baoTri, true); assert.deepEqual(a.p(), truoc); }
   assert.equal((await a.choi('taixiu', { cua: 'tai', muc: 100 }, ma)).st, 200, 'gửi lặp');
   // Chua du 16 diem thi luat khong cho dan: rut toi khi dan duoc hoac van tu xong
   const chip = a.p().w.chip; for (let i = 0; i < 12 && !a.p().w.live.xidach.done; i++) {
@@ -68,6 +68,9 @@ test('bảo trì: Casino Live không nhận cược thêm, cược đã đặt v
   const cua = { [[...b.luat.cua][0]]: 10000 }, dat = () => a.c('POST', 'live/dat', { uid: a.id, ban: b.id, van: b.van, ma: crypto.randomUUID(), cua }), van = b.van;
   const d1 = await dat(); assert.equal(d1.st, 200, JSON.stringify(d1.j)); await m.bat(true); assert.equal(b.van, van); const d2 = await dat(); assert.equal(d2.j.baoTri, true, JSON.stringify(d2.j));
   let x; for (let i = 0; i < 200 && (x = m.app.q('SELECT dat, tra FROM lv_cuoc WHERE van = ? AND pid = ?').get(van, a.id)).tra === null; i++) await doi(20); assert.equal(x.dat, 10000); assert.notEqual(x.tra, null); assert.deepEqual(casino.kiem(), []);
+  // Doi muc cuoc ban (dev/mucban.js) giua luc bao tri: van moi theo muc moi nhung van khong nhan cuoc
+  const chu = await m.quan('sep', 'chu'); assert.equal((await chu('POST', 'admin/mucban', { doi: { [b.id]: [500, 2e6] }, reason: LY })).st, 200);
+  for (let i = 0; i < 300 && !(b.pha === 'dat' && b.muc[0] === 500); i++) await doi(20); assert.deepEqual(b.muc, [500, 2e6]); const d3 = await dat(); assert.equal(d3.st, 403); assert.equal(d3.j.baoTri, true, JSON.stringify(d3.j));
 });
 test('trang quản trị: chỉ Chủ; kiểm giá trị ở máy chủ; nhật ký cũ → mới; không đè lên người vừa sửa; giữ mục lạ của công cụ khác', async t => {
   const m = await mo(t, { json: { cuaCongCu: 7 } }), chu = await m.quan('sep', 'chu'), ql = await m.quan('nv_ql', 'quanly'), gui = (doi, them) => chu('GET', 'admin/maychu').then(r => chu('POST', 'admin/maychu', { ver: r.j.ver, doi, reason: LY, ...them }));

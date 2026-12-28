@@ -249,8 +249,8 @@ test('V3: rút rồi hủy hay bị từ chối không làm phồng chip phát r
 test('V4, N6: Hỗ trợ và Quản lý làm phiếu theo bảng quyền; mẫu chỉ Quản lý và Chủ sửa; phụ trách VIP phải mở được trang hỗ trợ; tên quản trị chỉ Quản lý và Chủ thấy', async t => {
   const m = await mo(t), p = await m.nguoi('khach_vip'), chu = await m.quan(), ht = await m.quan('nv_hotro', 'hotro'), ql = await m.quan('nv_quanly', 'quanly'), kt = await m.quan('nv_ketoan', 'ketoan');
   await chu.cau({ vip: { dong: 100, bac: 200, vang: 300, kimcuong: 400 } }); await p.chuyen('khach_vip', 500);
-  assert.equal((await ql.lam('vip', { id: p.id, nv: 'nv_ketoan' })).status, 400); assert.equal((await ql.lam('vip', { id: p.id, nv: 'nv_hotro' })).status, 200);
-  const gui = async () => (await p.post('ht/gui', { loai: 'loi', tieude: 'Cần giúp một việc', noidung: 'Nội dung cần giúp đỡ.' })).j.id, id = await gui(), nguoi = i => m.app.q('SELECT nguoi FROM ht_phieu WHERE id = ?').get(i).nguoi; assert.equal(nguoi(id), 'nv_hotro');
+  assert.equal((await ql.lam('vip', { id: p.id, nv: 'nv_ketoan' })).status, 400); assert.equal((await ql.lam('vip', { id: p.id, cu: '', nv: 'nv_hotro' })).status, 200); assert.equal((await ql.lam('vip', { id: p.id, cu: '', nv: '' })).status, 409, 'trang cũ'); assert.equal((await ql.lam('vip', { id: p.id, cu: 'nv_hotro', nv: 'nv_hotro' })).status, 200);
+  let lan = 0; const gui = async () => (await p.post('ht/gui', { loai: 'loi', tieude: `Cần giúp việc ${++lan}`, noidung: 'Nội dung cần giúp đỡ.' })).j.id, id = await gui(), nguoi = i => m.app.q('SELECT nguoi FROM ht_phieu WHERE id = ?').get(i).nguoi; assert.equal(nguoi(id), 'nv_hotro');
   for (const ai of [ht, ql]) { for (const u of ['', '/phieu?id=' + id, '/mau']) assert.equal((await ai.get('admin/ht' + u)).status, 200, u); assert.equal((await ai.post('admin/ht/traloi', { id, noidung: 'Chào bạn, chúng tôi đang xem.', noibo: false })).status, 200); }
   for (const u of ['', '/phieu?id=' + id, '/mau', '/baocao']) assert.equal((await kt.get('admin/ht' + u)).status, 403, u); assert.equal((await kt.post('admin/ht/traloi', { id, noidung: 'Chào bạn.', noibo: false })).status, 403);
   for (const ai of [ht, ql]) { assert.equal((await ai.post('admin/ht/sua', { id, muc: 'khan' })).status, 200); assert.equal((await ai.get('admin/ht/baocao')).status, 200); assert.equal((await ai.post('admin/ch/goi', { goi: [] })).status, 403); }
@@ -562,6 +562,37 @@ test('trang quản trị: tạo thẻ gửi tỉ giá đang hiện trên màn h�
   o.bao.scrollIntoView = () => {}; o.the.onsubmit({ preventDefault() {}, target: { elements: { tien: { value: '5' }, n: { value: '2' } } } }); await cho(); assert.deepEqual(gui, [['/api/admin/nr/the', { tiGia: 10000, tien: 500, n: 2 }]]);
 });
 
+test('tự hủy lệnh rút không chép tên người chơi vào sổ chỉ ghi thêm; dòng cũ giữ nguyên (chủ dự án chốt 25/12)', async t => {
+  const m = await mo(t), p = await m.nguoi('ten_rieng'), q = await m.quan(), xl = app => app.q('SELECT ai, kq FROM nr_rut_xl ORDER BY rut').all().map(x => ({ ...x })); await p.chuyen('ten_rieng', 500);
+  await p.huy((await p.rut(20000)).j.id); await q.lam('rut', { id: (await p.rut(20000)).j.id, duyet: false }); const dung = [{ ai: '(người chơi)', kq: 'huy' }, { ai: 'quan_ly', kq: 'tuchoi' }]; assert.deepEqual(xl(m.app), dung);
+  assert.equal((await p.post('xoataikhoan', { uid: p.id, pass: MK })).status, 200); assert.doesNotMatch(JSON.stringify((await q.xem()).rut), /ten_rieng/); await m.khop(q);
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'nr-ten-')); m.app.db.exec(`VACUUM INTO '${path.join(dir, 'x.db').replace(/'/g, "''")}'`);
+  const { DatabaseSync } = require('node:sqlite'), db = new DatabaseSync(path.join(dir, 'x.db')), qq = s => db.prepare(s); t.after(() => { db.close(); fs.rmSync(dir, { recursive: true, force: true }); });
+  db.exec("DROP TRIGGER nr_rut_xl_upd; UPDATE nr_rut_xl SET ai = 'ten_rieng' WHERE kq = 'huy'");
+  NR.gan({ store: { db, q: qq, audit() {}, tx: fn => fn() }, admin: fn => ({ fn }), player: (max, fn) => ({ fn }), qt: { tenTro: {} }, cuaHang: { goiDs: () => [], tinhThem() {}, tinhTuCong() {}, khiDoiGoi() {}, khiHoan() {} } });
+  assert.equal(xl({ q: qq })[0].ai, 'ten_rieng'); assert.throws(() => db.exec("UPDATE nr_rut_xl SET ai = 'x'"), /chi them/);
+});
+
+// Trang chay trong hop gia: gui: cac lenh da gui, dang bi giu lai toi khi goi tha()
+const hopTrang = (tep, D, nutDau = []) => {
+  const o = {}, nut = { disabled: false }, el = id => o[id] ??= { elements: {}, scrollIntoView() {}, querySelector: () => nut }, gui = []; let hen, tha = () => {};
+  const c = vm.createContext({ Date, URLSearchParams, crypto, confirm: () => true, location: { pathname: '/' }, addEventListener() {}, setInterval: f => { hen = f; }, document: { hidden: false, activeElement: null, getElementById: id => ['the', 'xmSo', 'xmMa', 'kmNap', 'kmDo', 'loc', 'tuDong'].includes(id) && !(tep === 'qt-naprut.js' && id === 'the') ? null : el(id), querySelectorAll: s => s === '#trang button' ? [nut, ...nutDau] : s === '[data-tab]' ? o.tab ?? [] : [] },
+    fetch: async (u, b) => { if (b.body) { gui.push([u, JSON.parse(b.body)]); if (await new Promise(r => { tha = r; })) return { ok: false, status: 400, json: async () => ({ error: 'Lỗi thử' }) }; } return { ok: true, status: 200, json: async () => b.body ? { ds: [], trung: false } : structuredClone(D) }; } });
+  o.tab = [{ dataset: { tab: tep === 'qt-naprut.js' ? 'cai' : 'rut' } }]; vm.runInContext(doc('vanhanh-chung.js') + '\n' + doc(tep), c);
+  return { o, nut, gui, nhip: () => hen(), tha: loi => tha(loi), cho: () => new Promise(r => setTimeout(r, 5)) };
+};
+test('trang quản trị: bấm Tạo thẻ hai lần liền chỉ gửi một lệnh, xong thì tạo tiếp được', async () => {
+  const h = hopTrang('qt-naprut.js', { cau: structuredClone(NR.CAU), hang: NR.HANG, tran: { ngay: 2000 }, quyen: { cs: true, ql: true, chu: true }, dem: {}, doiSoat: {}, tk: [], the: [], vip: [], nv: [], gd: [], rut: [], dk: require('../dkcuoc.js').CAU, dkLoai: require('../dkcuoc.js').LOAI, ttTen: NR.TT, ttRut: NR.TTR, viTen: NR.VI });
+  await h.cho(); h.o.tab[0].onclick(); await h.cho(); const bam = () => h.o.the.onsubmit({ preventDefault() {}, target: { elements: { tien: { value: '5' }, n: { value: '2' } } } });
+  bam(); bam(); await h.cho(); assert.equal(h.gui.length, 1); h.tha(); await h.cho(); bam(); await h.cho(); assert.equal(h.gui.length, 2); h.tha();
+});
+test('trang người chơi: đang gửi lệnh rút mà trang tự cập nhật thì nút vẫn khóa; lỗi thì không mở nút vốn đang khóa', async () => {
+  const D = { ten: 'a', uid: 1, ver: 1, chip: 50000, tuoi: true, gd: [], rut: [], tk: [], nhan: [], hang: [], vip: null, daMua: { ngay: 0, thang: 0 }, han: { ngay: 2000, thang: 10000 }, muc: { ...NR.CAU, ds: NR.CAU.muc, rutDa: 0 }, dk: { con: 0 }, km: null };
+  const khoaSan = { disabled: true }, h = hopTrang('naprut-web.js', D, [khoaSan]); await h.cho(); h.o.tab[0].onclick(); h.o.rut.onsubmit({ preventDefault() {}, target: { elements: { chip: { value: '10000' }, nh: { value: '0' } } } }); await h.cho();
+  assert.equal(h.gui.length, 1); assert.equal(h.nut.disabled, true); D.chip = 40000; h.nhip(); await h.cho(); assert.equal(h.nut.disabled, true, 'nút Gửi lệnh rút bị mở lại giữa chừng');
+  h.tha(true); await h.cho(); assert.equal(h.o.bao.textContent, 'Lỗi thử'); assert.deepEqual([h.nut.disabled, khoaSan.disabled], [false, true]);
+});
+
 test('tiếng Anh: mọi câu người chơi gặp đều dịch được', () => {
   const c = { localStorage: { getItem: () => 'vi' }, window: {} }; vm.createContext(c); vm.runInContext(doc('g/en.js') + '\n' + doc('vanhanh-dich.js') + ';this.enDich = enDich;', c);
   const chu = s => [...s.matchAll(/'([^'\n]*[ăâđêôơưạ-ỹ][^'\n]*)'/gi)].map(x => x[1]).filter(x => !/[<>$]/.test(x)), the = s => [...s.matchAll(/>([^<>${}`]*[ăâđêôơưạ-ỹ][^<>${}`]*)</gi)].map(x => x[1]);
@@ -571,4 +602,16 @@ test('tiếng Anh: mọi câu người chơi gặp đều dịch được', () =
     ...(k => [...k.matchAll(/loi\(\d+, '([^']+)'/g), ...k.matchAll(/return '([^']+)';/g)].map(x => x[1]))(doc('khuyennap.js').split('// ===== Quan tri')[0]), 'Đang có khuyến mãi nạp: mỗi ván đặt nhiều nhất 100 chip.', 'Đang có khuyến mãi nạp chưa xong: lúc này rút được nhiều nhất 0 chip. Phần còn lại rút được khi xong hết điều kiện.', 'Khuyến mãi này không còn nhận được.', 'Chọn ít nhất một khuyến mãi.', 'Không có khoản nạp này.', 'Khoản nạp này đã nhận khuyến mãi rồi.',
     'Khoản nạp 1.000 chip nhận được khuyến mãi', 'Thưởng 100%, nhiều nhất 5.000 chip', 'Thưởng 5.000 chip', 'Nạp từ 10 chip', 'Tổng phải cược 39.000.000 chip', 'Đã cược 1 / 2 chip', 'Lúc này rút được nhiều nhất 0 chip', 'Mỗi ván đặt nhiều nhất 100 chip khi còn điều kiện', 'Casino ngoài'].filter(x => !/chep\(|Không có người chơi này|ngân hàng từ 5|ngân hàng, ví hay|Số tài khoản giả phải/.test(x));
   assert.deepEqual([...new Set(thu.filter(s => /[ăâđêôơưạ-ỹ]/i.test(c.enDich(s.trim()))))], []);
+});
+
+test('trang quản trị cũ không đè mức nạp rút và điều kiện cược người khác vừa đổi', async t => {
+  const m = await mo(t), q = await m.quan(), x = async () => (await q.get('admin/nr')).j, cu = await x(), DKC = require('../dkcuoc.js').CAU;
+  const cau = (them, dau) => q.post('admin/nr/cau', { ...cu.cau, ...them, cu: dau, reason: 'thử nghiệm' }), dkc = (them, dau) => q.post('admin/nr/dkc', { ...DKC, ...them, cu: dau, reason: 'thử nghiệm' });
+  assert.equal((await cau({ tuDong: false }, cu.cuCau)).status, 200); let r = await cau({ rutNgay: 400000 }, cu.cuCau); assert.equal(r.status, 409); assert.match(r.j.error, /người khác sửa/); assert.equal((await x()).cau.tuDong, false);
+  assert.equal((await cau({ tuDong: false, rutNgay: 400000 }, (await x()).cuCau)).status, 200);
+  assert.equal((await dkc({ rutTuan: 20000 }, cu.cuDk)).status, 200); r = await dkc({ bat: false }, cu.cuDk); assert.equal(r.status, 409); assert.equal((await x()).dk.rutTuan, 20000);
+  const tk = (await x()).tk[0], luuTk = b => q.post('admin/nr/tk', { id: tk.id, ten: tk.ten, so: tk.so, cu: tk.dau, reason: 'thử nghiệm', ...b });
+  assert.equal((await luuTk({ bat: false })).status, 200); assert.equal((await luuTk({ bat: true })).status, 409); assert.equal(!!(await x()).tk.find(i => i.id === tk.id).bat, false);
+  const km = (await q.get('admin/nr/km')).j, luat = (them, dau) => q.post('admin/nr/kmcau', { ...km.cau, ...them, cu: dau, reason: 'thử nghiệm' });
+  assert.equal((await luat({ tranPt: 1 }, km.cuCau)).status, 200); assert.equal((await luat({ congDon: true }, km.cuCau)).status, 409); assert.equal((await q.get('admin/nr/km')).j.cau.tranPt, 1);
 });

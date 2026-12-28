@@ -230,7 +230,7 @@ function knAnimate(res) {
   };
   res.balls.forEach((_, i) => run.timers.push(setTimeout(() => show(i), 380 + i * 290)));
   run.timers.push(setTimeout(finish, 380 + KN_DRAW * 290 + 330));
-  $('knskip').onclick = finish;
+  $('knskip').onclick = () => { vuaDat(); finish(); }; // cham sau cua cham doi roi dung nut Quay bong
   onLeave = knStop;
 }
 

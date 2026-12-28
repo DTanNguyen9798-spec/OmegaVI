@@ -1,7 +1,7 @@
 // Trang "Phat chip" cua quan tri (chi ban DEV, may chu gan vao admin.html): chinh muc phat va thong ke. Moi phep tinh, moi quyen o phat-dev.js.
 (() => {
   const DV = { chip: 'chip', diem: 'điểm', luot: 'lượt quay' }, LOAI = { nguoi: 'Người thật', may: 'Máy' }, GOP = { ngay: 'Ngày', tuan: 'Tuần', thang: 'Tháng' };
-  let the = 'muc', loai = 'nguoi', loc = { tu: '', den: '', nhom: 'ngay' }, c = null, d = null;
+  let the = 'muc', loai = 'nguoi', loc = { tu: '', den: '', nhom: 'ngay' }, locTot = loc, c = null, d = null;
   const n = v => v == null ? '—' : num(Math.round(v)), o = v => `<td class="so">${v}</td>`;
   const chon = (ten, ds, dang) => `<select name="${ten}">${Object.entries(ds).map(([k, v]) => `<option value="${k}" ${k === dang ? 'selected' : ''}>${v}</option>`).join('')}</select>`;
   const bang = (dau, dong, trong) => dong.length ? `<div class="wrap bc-cuon"><table class="bc-t"><thead><tr>${dau.map((h, i) => `<th${i ? ' class="so"' : ''}>${h}</th>`).join('')}</tr></thead><tbody>${dong.join('')}</tbody></table></div>` : `<p class="empty">${trong}</p>`;
@@ -51,7 +51,7 @@
     form.querySelector('[data-ph=uoc]').onclick = xemUoc;
     form.onsubmit = async e => {
       e.preventDefault(); const b = form.querySelector('.main'); if (b.disabled) return; b.disabled = true;
-      try { await api('phat', { khoa, muc: doc(), reason: f.reason.value, tu: f.tu.value ? new Date(f.tu.value).getTime() : null }); hop.close(); note('Đã lưu mức phát và ghi nhật ký.'); await render(); } catch (y) { loi.textContent = y.message; b.disabled = false; }
+      try { await api('phat', { khoa, cu: x.cu, muc: doc(), reason: f.reason.value, tu: f.tu.value ? new Date(f.tu.value).getTime() : null }); hop.close(); note('Đã lưu mức phát và ghi nhật ký.'); await render(); } catch (y) { loi.textContent = y.message; b.disabled = false; }
     };
     hop.showModal();
   }
@@ -64,7 +64,9 @@
       ${[0, cao / 2, cao].map(v => `<path d="M${L} ${y(v)}H${W}" stroke="#ffffff22"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${n(v)}</text>`).join('')}${ds.map((x, i) => `<g><title>${esc(x.ten)}: ${n(x.v)}</title><rect x="${L + b * i + 1}" y="${y(x.v)}" width="${Math.max(1, b - 2)}" height="${y(0) - y(x.v)}" rx="2" fill="#3987e5"/>${i % cach ? '' : `<text x="${L + b * (i + .5)}" y="${H - 6}" text-anchor="middle">${x.nhan}</text>`}</g>`).join('')}</svg></div></figure>`;
   }
   async function khoiThongKe() {
-    d = await api('phat/bc?' + new URLSearchParams(Object.entries(loc).filter(([, v]) => v)));
+    const dung = loc;
+    try { d = await api('phat/bc?' + new URLSearchParams(Object.entries(dung).filter(([, v]) => v))); locTot = dung; }
+    catch (e) { if (dung === locTot) throw e; if (loc === dung) loc = locTot; note(e.message, true); return khoiThongKe(); } // khoang ngay sai: ve lai khoang truoc, khong de trang chi con cau loi
     const t = d.tong[loai], of = l => l.filter(x => x.loai === loai);
     const the2 = (ten, gt, phu) => `<div class="card"><span>${ten}</span><b>${gt}</b><small>${phu}</small></div>`;
     return `<form class="loc" data-phf><label>Từ ngày<input type="date" name="tu" value="${d.tu}"></label><label>Đến ngày<input type="date" name="den" value="${d.den}"></label><label>Gộp theo${chon('nhom', GOP, d.nhom)}</label><button class="main">Xem</button></form>
@@ -90,7 +92,7 @@
   }
 
   pages.phat = async () => `<div class="bc"><div class="head"><h2>Phát chip</h2></div>${nhom('the', { muc: 'Mức phát', tk: 'Thống kê và báo cáo' }, the)}${the === 'muc' ? await khoiMuc() : await khoiThongKe()}</div>`;
-  document.addEventListener('submit', e => { if (!('phf' in e.target.dataset)) return; e.preventDefault(); for (const x of e.target.elements) if (x.name) loc[x.name] = x.value; render(); });
+  document.addEventListener('submit', e => { if (!('phf' in e.target.dataset)) return; e.preventDefault(); loc = { ...loc, ...Object.fromEntries(new FormData(e.target)) }; render(); });
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-ph]'); if (!b) return;
     const { ph, v } = b.dataset;

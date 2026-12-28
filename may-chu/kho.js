@@ -50,6 +50,20 @@ const namHan = f => { const h = fs.openSync(f, 'r+'); try { fs.fsyncSync(h); } f
 const duCho = (d, can) => { let s; try { s = fs.statfsSync(d); } catch { return; } if (s.bavail * s.bsize < can + TRONG) throw new Error(`Ổ đĩa chứa ${d} sắp đầy: cần trống ${Math.ceil((can + TRONG) / 2 ** 20)} MB.`); };
 const coCua = d => [DB, DB + '-wal'].reduce((a, f) => { try { return a + fs.statSync(path.join(d, f)).size; } catch { return a; } }, 0);
 
+// Tep quang cao, su kien le cua ban DEV (lehoi-tep.js): le-tep/ canh co so du lieu, ten la ma bam noi dung nen moi ban sao luu dung chung mot kho <thu muc sao luu>/le-tep.
+// Chi them, khong bao gio xoa: ban cu con co the can. Khong co tep nao thi khong tao gi
+const LE = 'le-tep', maLe = f => { const d = new DatabaseSync(f, { readOnly: true }); try { return d.prepare("SELECT 1 FROM sqlite_master WHERE name = 'le_tep'").get() ? d.prepare('SELECT ma FROM le_tep').all().map(x => x.ma).filter(x => /^[a-f0-9]{40}$/.test(x)) : []; } finally { d.close(); } };
+function chepLe(tu, den, ds) { // tra ve so tep khong tim thay o noi chep
+  let thieu = 0;
+  for (const x of ds) {
+    const a = path.join(tu, x), b = path.join(den, x), st = fs.statSync(a, { throwIfNoEntry: false }); if (!st) { if (!fs.existsSync(b)) thieu++; continue; }
+    if (fs.statSync(b, { throwIfNoEntry: false })?.size === st.size) continue;
+    fs.mkdirSync(den, { recursive: true, mode: 0o700 }); duCho(den, st.size); const tam = `${b}.${process.pid}.tam`;
+    try { fs.copyFileSync(a, tam); namHan(tam); fs.renameSync(tam, b); } finally { fs.rmSync(tam, { force: true }); }
+  }
+  return thieu;
+}
+
 // Chep an toan khi may chu dang chay (VACUUM INTO tu ket noi chi doc), kiem xong moi dat ten that
 function saoLuu({ duLieu, thuMuc, may, tenMay, loai, cheDo, cauHinh }) {
   const nguon = path.join(duLieu, DB); if (!fs.existsSync(nguon)) throw new Error('Máy này chưa có dữ liệu để sao lưu.');
@@ -66,7 +80,8 @@ function saoLuu({ duLieu, thuMuc, may, tenMay, loai, cheDo, cauHinh }) {
     namHan(f);
     const tin = { phienBan: 1, luc: Date.now(), may, tenMay, loai, cheDo, co: fs.statSync(f).size, bam: bamTep(f), bamKhoa: coKhoa ? bamTep(path.join(tam, KHOA)) : null, dau };
     ghiJson(path.join(tam, TIN), tin); fs.renameSync(tam, path.join(thuMuc, ten));
-    return { ten, ...tin };
+    let thieuLe = 0; try { thieuLe = chepLe(path.join(duLieu, LE), path.join(thuMuc, LE), maLe(path.join(thuMuc, ten, DB))); } catch (e) { throw new Error(`Cơ sở dữ liệu đã sao lưu (${ten}), nhưng chép tệp quảng cáo thất bại: ${e.message}`); }
+    return { ten, ...tin, thieuLe };
   } finally { fs.rmSync(tam, { recursive: true, force: true }); }
 }
 function danhSach(thuMuc) {
@@ -101,6 +116,7 @@ function khoiPhuc({ duLieu, thuMuc, ten, cheDo }) {
     for (const x of fs.readdirSync(tam)) { namHan(path.join(tam, x)); try { fs.chmodSync(path.join(tam, x), 0o600); } catch {} }
     const ok = lanh(g); if (ok !== 'ok') throw new Error(`Cơ sở dữ liệu chép sang bị hỏng: ${ok}`);
     if (!khop(dauVan(g), tin.dau)) throw new Error('Dữ liệu chép sang không khớp bản sao lưu.');
+    const thieuLe = chepLe(path.join(thuMuc, LE), path.join(duLieu, LE), maLe(g)); // truoc khi doi co so du lieu; tep thua thi may chu tu don
     const cu = [DB, ...PHU.map(x => DB + x), ...(k ? [KHOA] : [])].filter(x => fs.existsSync(path.join(duLieu, x)));
     if (cu.length) fs.mkdirSync(giuLai, { mode: 0o700 });
     ghiJson(path.join(duLieu, DO), { giuLai: path.basename(giuLai) }); // mat dien giua luc doi ten thi lan mo sau biet duong ma don (donDo)
@@ -115,7 +131,7 @@ function khoiPhuc({ duLieu, thuMuc, ten, cheDo }) {
       throw new Error(`Không đổi được tệp dữ liệu (${e.code ?? e.message}). Dữ liệu cũ đã được đặt lại như trước.`);
     }
     fs.rmSync(path.join(duLieu, DO), { force: true });
-    return { giuLai: cu.length ? giuLai : null, dau: tin.dau };
+    return { giuLai: cu.length ? giuLai : null, dau: tin.dau, thieuLe };
   } finally { fs.rmSync(tam, { recursive: true, force: true }); }
 }
 // Lan khoi phuc truoc bi tat ngang luc doi ten. Co so du lieu luon dat vao sau cung: da co thi xong roi, chua co thi dua tep cu ve

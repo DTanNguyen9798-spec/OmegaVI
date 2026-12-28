@@ -3,7 +3,7 @@
 const fs = require('node:fs'), path = require('node:path'), crypto = require('node:crypto'), vm = require('node:vm');
 const { TRANG, G, MAYCHU } = require('./tep-live.js');
 const ROOT = __dirname, KIEM = 'kiem-tra.txt';
-const CAM = /(^|\/)(dev|test|docs|data)(\/|$)|(^|\/)dev\.js$|dautu|gioithieu|baocao-dev|phat-|khuyenmai|khuyennap|xacminhkm|guima|doicua|dkcuoc|vanhanh|hotro|cuahang|naprut|nganhang|banvip|daily|dangky|marketing|vanban-qt|qt-vanban|maychu-qt|qt-cauhinh|may-chu|\.db|khoa-bi-mat|\.env/; // nho khai nham vao danh sach thi dung lai
+const CAM = /(^|\/)(dev|test|docs|data)(\/|$)|(^|\/)dev\.js$|dautu|gioithieu|baocao-(dev|them|kytinh)|(^|\/)(qt-|khoiphuc|dong-goi)|minhbach|datk|phat-|khuyenmai|khuyennap|xacminhkm|guima|giuchu|doicua|dkcuoc|vanhanh|hotro|cuahang|naprut|nganhang|banvip|daily|dangky|marketing|vanban-qt|qt-vanban|lehoi|vungtuoi|maychu-qt|may-chu|\.db|khoa-bi-mat|\.env/; // nho khai nham vao danh sach thi dung lai
 
 function hinh() {
   const goc = path.join(ROOT, 'assets/generated');
@@ -20,6 +20,14 @@ function boPhanDev(f, s) {
   const vb = /^g\/vb\w+\.js$/.test(f); if (!vb && f !== 'dieukhoan.html' && f !== 'riengtu.html') return s;
   const m = vb ? s.replace(/^\^.*\n/gm, '').replace(/\n@dev\n[^]*?(?<!\\)`/g, '`') : s.replace(/<(section|p|li) class="dev">[^]*?<\/\1>\n?/g, '');
   if (m === s || /\bDEV\b|@dev|_dev\b|class="dev"/.test(m)) throw new Error(`Không bỏ hết được phần riêng của bản DEV trong ${f}.`);
+  return m;
+}
+// Ma ep bai, sap ket qua (chi DEV) trong choi.js, quantri.js: /*{DEV*/ ma DEV /*LIVE: ma thay the}*/. Goi LIVE bo han, khong chi tat (docs/yeu-cau-may-choi.md, phan B). Con sot thi dung lai
+function boEpBai(f, s) {
+  if (!s.includes('/*{DEV*/')) { if (f === 'choi.js') throw new Error('choi.js mất dấu /*{DEV*/ nên không bỏ được mã ép bài.'); return s; }
+  const m = s.replace(/\/\*\{DEV\*\/[^]*?\/\*LIVE:([^]*?)\}\*\//g, (_, thay) => thay).replace(/\bbai \? \[\.\.\.bai\] : |\bbai \?\? /g, '');
+  if (/\{DEV\*|\/\*LIVE:|\bcuDev\b|\bepSo\b|\bepTu\b|\bxong_\b|\bdevBu\b|\bcanThiep\b|epbai|\bsap\(|\.sap\b|\bme\.dev\b|\btay\?\./.test(m)) throw new Error(`Không bỏ hết được mã ép bài trong ${f}.`);
+  try { new vm.Script(`(function (require, module, exports) {${m.replace(/^#!.*/, '')}\n})`, { filename: f }); } catch (e) { throw new Error(`Bỏ mã ép bài làm hỏng ${f}: ${e.message}`); }
   return m;
 }
 // Gop JS va CSS cua index.html: tra ve noi dung moi cua bon tep, cac tep khac chep nguyen (ban du phong ?roi=1 va trang quan tri van goi tung tep).
@@ -71,11 +79,12 @@ function dongGoi(ra) {
     let b = moi[f] ? Buffer.from(moi[f]) : fs.readFileSync(path.join(ROOT, f)); const den = path.join(ra, f);
     if (/^g\/ngu\w+\.js$/.test(f)) b = Buffer.from(b.toString('utf8').split('\n').filter(l => !l.includes('|') || !bo.has(l.slice(0, l.indexOf('|')))).join('\n'));
     if (!moi[f] && /\.(js|html)$/.test(f)) { const s = b.toString('utf8'), m = boPhanDev(f, s); if (m !== s) b = Buffer.from(m); }
+    if (MAYCHU.includes(f) && f.endsWith('.js')) { const s = b.toString('utf8'), m = boEpBai(f, s); if (m !== s) b = Buffer.from(m); }
     fs.mkdirSync(path.dirname(den), { recursive: true }); fs.writeFileSync(den, b);
     dong.push(`${crypto.createHash('sha256').update(b).digest('hex')}  ${f}`);
   }
   fs.writeFileSync(path.join(ra, KIEM), dong.join('\n') + '\n'); // tren may chu: sha256sum -c kiem-tra.txt
   return { ra, ds };
 }
-module.exports = { dongGoi, gop };
+module.exports = { dongGoi, gop, CAM };
 if (require.main === module) try { const { ra, ds } = dongGoi(process.argv[2] || path.join(ROOT, 'dist/live')); console.log(`Đã đóng gói ${ds.length} tệp vào ${ra}\nKiểm trên máy chủ: sha256sum -c ${KIEM}`); } catch (e) { console.error(e.message); process.exit(1); }

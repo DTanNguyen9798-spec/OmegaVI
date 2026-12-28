@@ -218,7 +218,7 @@ Bàn chung|Shared table
 Hình minh họa|Illustration
 Luật|Rules
 Khóa cược|Bets closed
-Mở|Open
+Mở|Result
 Đang nối|Connecting
 Mời đặt cược|Place your bets
 Đã khóa cược|Bets are closed
@@ -425,6 +425,9 @@ Xóa đặt|Clear bets
 Xóa|Clear
 Ra #, #, # con thì ăn #, #, # lần tiền đặt.|#, # or # matches pay #, # or # times the bet.
 Đặt thêm hoặc bấm Lắc|Add a bet or tap Shake
+Đặt thêm, hết giờ nhà cái tự lắc|Add a bet; the dealer shakes when time runs out
+Lắc sau # giây|Shake in #s
+Đang lắc|Shaking
 Đặt thêm hoặc bấm Xóc|Add a bet or tap Shake
 Bầu|Gourd
 Cua|Crab
@@ -800,7 +803,6 @@ Thép Xanh|Blue Steel
 Lục Bảo|Emerald
 Hoàng Kim|Royal Gold
 Hỏa Long|Fire Dragon
-Trùm|Boss
 Cá lớn|Big fish
 Cá vừa|Medium fish
 Cá nhỏ|Small fish
@@ -813,16 +815,10 @@ Tỉ lệ bắt #%|Catch chance #%
 Bắt được nhận #|Catch pays #
 Chạm vào cá để khóa|Tap a fish to lock on
 Tự bắn đã hết lượt, bấm lại để bắn tiếp|Auto run finished, tap again to continue
-Vòng nổ chưa có cá, không tốn chip|No fish in the blast, no chips spent
-Kéo vòng nổ tới đàn cá rồi thả tay|Drag the blast ring onto the fish, then let go
 : đạn đuổi theo đúng con đã chọn, bỏ qua con khác.|: shots chase the chosen fish and pass the others.
 Chạm vào cá để đổi con.|Tap another fish to switch.
-: bắn liên tục tối đa # viên rồi tắt, mỗi viên vẫn trừ chip như thường.|: fires up to # shots, then stops; every shot still costs chips.
 Tắt khi đổi súng, hết chip hoặc rời trò.|Stops when you change guns, run out of chips or leave.
 : cá đứng yên # giây, miễn phí, hồi # giây.|: fish stay still for # seconds, free, # second cooldown.
-: kéo vòng tròn tới chỗ muốn rồi thả tay.|: drag the ring where you want it, then let go.
-Mỗi con trong vòng tính là một viên, tối đa # con; số chip trừ hiện trên vòng trước khi thả.|Each fish inside counts as one shot, up to # fish; the cost shows on the ring before you let go.
-: gọi thêm một đàn cá, miễn phí, hồi # giây.|: calls in more fish, free, # second cooldown.
 Kỹ năng không đổi tỉ lệ bắt: mỗi viên trúng cá luôn trả về lý thuyết #%.|Skills never change the odds: every hit returns a theoretical #%.
 Ba súng còn lại do máy điều khiển, không phải người thật.|The other three guns are bots, not real people.
 Điểm của máy chỉ để xem, không lấy và không cộng chip của bạn.|Bot points are for show; they never take or add your chips.
@@ -832,18 +828,14 @@ Khóa mục tiêu và kỹ năng|Target lock and skills
 Cẩm nang: danh sách cá, hệ số và kỹ năng|Guide: fish list, multipliers and skills
 Hoàn|Refund
 Kéo lưới|Haul in
-Kéo lưới: # viên, bắn #|Hauled in: # shots, # spent
 Viên|Shots
 Lãi lỗ|Net
 Chip mỗi viên|Chips per shot
 Luật và hệ số|Rules and odds
 Vịnh cá.|Fish bay.
-Chạm hoặc giữ để bắn lưới; phím mũi tên xoay súng, phím cách để bắn|Tap or hold to shoot nets; arrow keys aim, space shoots
 Chạm vào đâu súng bắn về đó, giữ tay để bắn liên tục.|Tap to shoot there, hold to keep shooting.
-Mỗi viên tốn đúng mức đã chọn.|Each shot costs the amount you picked.
 Viên trúng cá có tỉ lệ bắt bằng #% chia cho hệ số của cá; bắt được thì nhận mức đạn nhân hệ số.|A hit catches with a chance of #% divided by the fish's multiplier; a catch pays the shot times that multiplier.
 Trả về lý thuyết #% trên mỗi viên trúng cá, không phụ thuộc người chơi hay các viên trước.|The theoretical return is #% per hit, whoever plays and whatever came before.
-Mỗi viên chỉ tính một con, lưới bung chỉ là hình.|Each shot counts one fish; the net burst is only a picture.
 Đạn nảy tường, không trúng con nào thì được hoàn chip.|Shots bounce off walls; a shot that hits nothing is refunded.
 Bấm Kéo lưới hoặc đóng trò để ghi mẻ vào lịch sử.|Tap Haul in or close the game to record the catch.
 Mẻ dở vẫn còn, bắn tiếp hoặc bấm Kéo lưới|Your catch is still open: keep shooting or tap Haul in
@@ -1107,6 +1099,13 @@ Số cách bằng tích số ô khớp của từng cột.|The number of ways is
 Huy hiệu thay mọi hình trừ Tem thư.|Badges stand in for anything but the letter.
 # tem trở lên được #|# or more letters give #
 # ngọc trở lên được #|# or more pearls give #
+# · # · # lì xì trở lên được # · # · # lượt miễn phí.|# · # · # or more envelopes give # · # · # free spins.
+# · # · # lì xì trở lên được # · # · # lượt miễn phí, tiền thắng trong đó nhân #.|# · # · # or more envelopes give # · # · # free spins, with wins times #.
+# · # · # ngọc trở lên được # · # · # lượt miễn phí.|# · # · # or more pearls give # · # · # free spins.
+# · # · # ngọc trở lên được # · # · # lượt miễn phí, tiền thắng trong đó nhân #.|# · # · # or more pearls give # · # · # free spins, with wins times #.
+# · # · # tem trở lên được # · # · # lượt miễn phí, tiền thắng trong đó nhân #.|# · # · # or more letters give # · # · # free spins, with wins times #.
+Chip nhận cho một dòng ở mức đặt #, với # · # · # hình liền nhau từ trái sang.|Chips for one line at a bet of #, with # · # · # in a row from the left.
+Chip nhận cho mỗi cách ở mức đặt #, với # · # · # cột liền nhau từ trái sang.|Chips for each way at a bet of #, with # · # · # reels in a row from the left.
 Cuốc bạc thay mọi hình trừ Cục vàng.|Silver pickaxes stand in for anything but the nugget.
 Giữ Vàng|Hold the Gold
 Giữ Vàng: cục vàng đứng yên, được # lượt.|Hold the Gold: nuggets stay put and you get # turns.
@@ -1196,6 +1195,8 @@ Tứ quý heo|Four twos
 Tứ quý heo!|Four twos!
 Sáu đôi|Six pairs
 Sáu đôi!|Six pairs!
+Năm đôi|Five pairs
+Con không chỉnh riêng|Fish without their own rate
 CHẶT CHỒNG!|DOUBLE CHOP!
 CHẶT HEO!|TWO CHOPPED!
 Bạn về nhất.|You came first.
@@ -1327,7 +1328,6 @@ tứ quý @|four @
 sảnh @|straight @
 đôi thông @|pair run @
 # đôi thông|run of # pairs
-vừa nổ hũ ở|hit the jackpot in
 , nhận|, winning
 NỔ HŨ|JACKPOT
 Quảng cáo|Ad
@@ -1366,29 +1366,18 @@ Thành viên|Member
 Bạc|Silver
 Vàng|Gold
 Kim Cương|Diamond
-Lên Đồng|To reach Bronze
-Lên Bạc|To reach Silver
-Lên Vàng|To reach Gold
-Lên Kim Cương|To reach Diamond
-Đội của bạn (# ngày)|Your team (# days)
 Tầng # (F#)|Level # (F#)
 F# hoạt động|Active F#
 Doanh số nhóm|Group volume
-cần # F# hoạt động (còn thiếu #) và doanh số nhóm # (còn thiếu #).|you need # active F# (# more) and group volume of # (# more).
 F# hoạt động là F# cược hợp lệ từ # chip.|An active F# is an F# with valid bets of at least # chips.
-Bạn đang ở cấp cao nhất.|You are at the highest rank.
 Cược hợp lệ # ngày|Valid bets, # days
 Chưa có ai nhập mã của bạn.|No one has used your code yet.
-Các cấp và mức hưởng|Ranks and rewards
 Hệ số|Factor
 Nhận tới|Earns down to
 Quản lý|Manager
-Trên cược hợp lệ|On valid bets
-Trên chip nhận từ sự kiện|On chips received from events
 không có|none
 Thưởng doanh số F# trong tháng|Monthly F# volume bonus
 Tối đa # chip mỗi ngày.|Up to # chips per day.
-Chỉ tính bàn do máy chủ rút kết quả (Casino Live).|Only tables where the server draws the result count (Live Casino).
 Sổ hoa hồng|Commission ledger
 Ngày|Date
 Khoản|Item
@@ -1400,6 +1389,7 @@ Thưởng quản lý|Manager bonus
 Thưởng doanh số|Volume bonus
 Chưa có khoản nào.|Nothing yet.
 Đã nhận # chip vào ví.|# chips added to your wallet.
+Còn # chip chờ nhận: hôm nay đã đủ mức, mai nhận tiếp.|# chips still waiting: today's limit is reached, claim the rest tomorrow.
 Hãy đăng nhập ở sảnh (mục Tính năng) rồi mở lại trang này.|Log in from the lobby (Features section), then open this page again.
 Trò mô phỏng bằng chip|A simulation game played with chips
 không phải đầu tư thật|not a real investment
@@ -1528,6 +1518,8 @@ Mã bạn đã tạo|Your codes
 Đã đổi|Used
 Riêng cho|Only for
 Quản trị đã khóa|Locked by admin
+Khóa mã|Lock code
+Mở khóa mã|Unlock code
 Chưa tạo mã nào.|You have not created any codes.
 Đã lưu.|Saved.
 Doanh thu nhánh|Branch revenue
@@ -1742,6 +1734,8 @@ Bạn không có mã này.|You do not own this code.
 Quản trị đã khóa mã này.|An admin has locked this code.
 Không có mã này.|No such code.
 Số mã là số nguyên từ # đến #.|The number of codes must be a whole number from # to #.
+Số lượt mỗi mã là số nguyên từ # đến #.|Uses per code must be a whole number from # to #.
+Không thấy tài khoản này.|This account was not found.
 Không có bàn này|No such table
 Bạn đang mở quá nhiều bàn Live.|You have too many Live tables open.
 Bàn Live đang đầy|The Live table is full
@@ -2094,6 +2088,24 @@ Nhiều hơn giá # chip chơi|Play chips above the price: #
 Ít hơn giá # chip chơi|Play chips below the price: #
 Bằng đúng giá gói|Exactly the package price
 Hoa hồng chỉ là chip chơi, không đổi ra tiền.|Commission is only play chips and cannot be exchanged for money.
+#tr|#M
++#tr|+#M
+-#tr|-#M
+#tỷ|#B
++#tỷ|+#B
+-#tỷ|-#B
+# chip|# chips
+# - # chip|# - # chips
+Ván trước|Last round
+Rồng, Hổ nhận lại x#, Hòa x#.|Dragon and Tiger return x#, Tie x#.
+Ra #, #, # con thì nhận lại x#, x#, x# tiền đặt.|#, # or # matches return x#, x# or x# your bet.
+Ra #, #, # con|#, # or # matches
+Đặt cược Tài #-#|Bet Big #-#
+Đặt cược Xỉu #-#|Bet Small #-#
+Kéo lưới: # viên, bắn #, thu # chip.|Hauled in: # shots, # spent, # chips won.
+Bàn này dành riêng.|This table is private.
+Xung EMP|EMP pulse
+Lý do|Reason
 `;
 const NGU_DS = [['vi', 'Tiếng Việt'], ['en', 'English'], ['zhcn', '简体中文', 'zh-Hans'], ['zhtw', '繁體中文', 'zh-Hant'], ['hi', 'हिन्दी'], ['es', 'Español'], ['fr', 'Français'], ['ar', 'العربية'], ['bn', 'বাংলা'], ['pt', 'Português'],
   ['ru', 'Русский'], ['id', 'Bahasa Indonesia'], ['ja', '日本語'], ['de', 'Deutsch'], ['ko', '한국어'], ['th', 'ไทย'], ['nl', 'Nederlands'], ['pap', 'Papiamentu']];
@@ -2101,14 +2113,14 @@ const NGU_DS = [['vi', 'Tiếng Việt'], ['en', 'English'], ['zhcn', '简体中
 const NGU = (() => { try { const v = localStorage.getItem('omegavi_lang'); return NGU_DS.some(x => x[0] === v) ? v : 'vi'; } catch { return 'vi'; } })();
 const DAU = /[À-ÖØ-öø-ÿĂăĐđĨĩŨũƠơƯưẠ-ỹ]/, SO = /\d+(?:[.,]\d+)*/g;
 const enSo = n => n.replace(/[.,]/g, (c, i) => /^\d{3}(?!\d)/.test(n.slice(i + 1)) && c === '.' ? ',' : '.');
-const GIU_SO = /^(es|fr|pt|ru|id|de|nl|pap)$/, daDich = new Set(); // cac thu tieng nay viet so nhu tieng Viet: 1.250 va 1,95
+const GIU_SO = /^(es|fr|pt|ru|id|de|nl|pap)$/, soNgu = n => GIU_SO.test(NGU) ? n : enSo(n), daDich = new Set(); // cac thu tieng nay viet so nhu tieng Viet: 1.250 va 1,95
 const enMap = new Map(EN_TU.trim().split('\n').map(l => { const i = l.indexOf('|'); return [l.slice(0, i), l.slice(i + 1)]; }));
 const enBai = s => s.replace(/^đôi thông/, 'pair run').replace(/^đôi (.+)/, 'pair of $1').replace(/^ba con (.+)/, 'three $1').replace(/^tứ quý/, 'four').replace(/^sảnh/, 'straight').replace(/^(\d+) đôi thông.*/, 'run of $1 pairs');
 const EN_MAU = [
   // Cot quay: "9 Thỏ ngọc", "Ủng da 2 cách" (ten hinh da co trong tu dien)
   [/^(\d+) (\D+)$/, (_, n, a) => enMap.has(a) ? `${n} × ${enMap.get(a)}` : null],
   [/^(\D+) (\d+) cách$/, (_, a, n) => enMap.has(a) ? `${enMap.get(a)}: ${n} ${n === '1' ? 'way' : 'ways'}` : null],
-  [/^(\D+) (\d+) cột × ([\d.,]+)(\.?)$/, (_, a, n, m, c) => enMap.has(a) ? `${enMap.get(a)}: ${n} ${n === '1' ? 'reel' : 'reels'} × ${m}${c}` : null],
+  [/^(\D+) (\d+) cột × ([\d.,]+)(\.?)$/, (_, a, n, m, c) => enMap.has(a) ? `${enMap.get(a)}: ${n} ${n === '1' ? 'reel' : 'reels'} × ${enSo(m)}${c}` : null],
   [/^N(\d)$/, (_, a) => 'D' + a],
   [/^(Rồng|Hổ) ([AJQK])$/, (_, a, b) => `${enDich(a)} ${b}`],
   [/^Yêu thích (.+)$/, (_, a) => `Favorite ${enDich(a)}`],
@@ -2132,7 +2144,7 @@ const EN_MAU = [
     if (/^bốc nọc/.test(v)) return `${t} draw${s}`;
     if (/^đang tính/.test(v)) return `${t} ${ban ? 'are' : 'is'} thinking…`;
     if (/^về nhất/.test(v)) return `${t} ${ban ? 'come' : 'comes'} first${v.endsWith('.') ? '.' : ''}`;
-    if (/^ù/.test(v)) return `${t} ${ban ? 'have' : 'has'} a full meld!`;
+    if (/^ù/.test(v)) return `${t} ${ban ? 'have' : 'has'} a full meld${v.endsWith('.') ? '.' : ''}`;
     if (v === 'đánh') return `${t} play${s}`;
     if (/^ăn /.test(v)) return `${t} take${s} ${v.slice(3)}`;
     const m = /^đánh (.+?)( và hạ bài)?(\.?)$/.exec(v);
@@ -2154,8 +2166,12 @@ function enTra(s) {
   for (const [r, f] of EN_MAU) { const m = r.exec(s), v = m && f(...m); if (v) return v; }
   return tenSo(s);
 }
-// Ten da co trong bang kem so: "Mực ống x30", "Trấn Hải 12" (ca, ky nang o cac vung ban ca)
-function tenSo(s) { const m = /^(\D+?) ([x×]?\d[\d.,]*)$/.exec(s); return m && enMap.has(m[1]) ? `${enMap.get(m[1])} ${m[2]}` : null; }
+// Ten da co trong bang kem so: "Mực ống x30", "Trấn Hải 12" (ca, ky nang o cac vung ban ca); "Tám Nghĩa 5 lá" (Dem La), "Rồng Hổ Live"
+function tenSo(s) {
+  const n = /^(Tuyết Lan|Tám Nghĩa|Hai Thành|Cáo Lém|Bảy Phong|Út Diễm|Năm Khôi|Bạn) (\d+ lá\.?)$/.exec(s) ?? /^(\D+) (Live)$/.exec(s);
+  if (n && enMap.has(n[1])) return `${enMap.get(n[1])} ${enTra(n[2]) ?? n[2]}`;
+  const m = /^(\D+?) ([x×]?\d[\d.,]*)$/.exec(s); return m && enMap.has(m[1]) ? `${enMap.get(m[1])} ${soNgu(m[2])}` : null;
+}
 // Ngon ngu khac tieng Anh: cau co ten, la bai tra theo cac khoa co @ trong bang (khoa cu the hon xet truoc)
 let mauDs;
 function mauTra(s) {
@@ -2167,12 +2183,12 @@ function mauTra(s) {
   const la = /^(đôi thông|đôi|ba con|tứ quý|sảnh) /;
   for (const [r, v] of mauDs) {
     const m = r.exec(s);
-    if (m) { let i = 1; return v.replace(/@/g, () => { const x = m[i++]; return la.test(x) ? mauTra(x) ?? x : enDich(x); }) + m[m.length - 1]; }
+    if (m) { let i = 1; return v.replace(/@/g, () => { const x = m[i++]; return /^\d[\d.,]*$/.test(x) ? soNgu(x) : la.test(x) ? mauTra(x) ?? x : enDich(x); }) + m[m.length - 1]; }
   }
   // "9 Thỏ ngọc", "Hồng ngọc 3 cột × 1": ten hinh da co trong bang
   const h = /^(\d+) (\D+)$/.exec(s), c = /^(\D+) (\d+) cột × ([\d.,]+)(\.?)$/.exec(s);
   if (h && enMap.has(h[2])) return `${h[1]} × ${enMap.get(h[2])}`;
-  if (c && enMap.has(c[1])) return `${enMap.get(c[1])} ${enTra(c[2] + ' cột ×') ?? c[2] + ' ×'} ${c[3]}${c[4]}`;
+  if (c && enMap.has(c[1])) return `${enMap.get(c[1])} ${enTra(c[2] + ' cột ×') ?? c[2] + ' ×'} ${soNgu(c[3])}${c[4]}`;
   const ca = /^(\D+) (\d+) cách$/.exec(s); if (ca && enMap.has(ca[1])) return `${enMap.get(ca[1])}: ${enTra(ca[2] + ' cách') ?? ca[2]}`;
   const rh = /^(Rồng|Hổ) ([AJQK])$/.exec(s); if (rh) return `${enDich(rh[1])} ${rh[2]}`;
   const n = /^(Tuyết Lan|Tám Nghĩa|Hai Thành|Cáo Lém|Bảy Phong|Út Diễm|Năm Khôi|Bạn): (.+)$/.exec(s), x = n && enTra(n[2]);
@@ -2180,7 +2196,7 @@ function mauTra(s) {
 }
 function enDich(s) {
   // Cau tieng Viet khong dau nao: phai ke ten, neu khong se bi coi la chu nuoc ngoai va bo qua
-  if (!DAU.test(s) && !/\b(chip|Con|Cua|Hoa sen|Nai|Quay|Xem)\b|^N\d$|^\s*(?:Chia \(|(?:Chip:?|Tham gia|Cao|CAO|Long Cung|Bom|Thanh long|THAY|Thua|Chia nhanh|xanh|Xanh \d+)\s*$|Ra \d+ xanh|Bi \d+\/)/.test(s)) return s;
+  if (!DAU.test(s) && !/\b(chip|Con|Cua|Hoa sen|Nai|Quay|Xem)\b|^N\d$|^\s*(?:Chia \(|(?:Chip:?|Tham gia|Cao|CAO|Long Cung|Bom|Thanh long|THAY|Thua|Chia nhanh|xong|xanh|Xanh \d+)\s*$|Ra \d+ xanh|Bi \d+\/|(?:Heo|Voi|Casino Live|Xung EMP|[+-]?[\d.,]+tr|Ra \d+, \d+, \d+ con)\s*$)/.test(s)) return s;
   // Chu da dich co the co dau (Phap, Duc...): khong dich lai, neu khong MutationObserver quay vong
   if (daDich.has(s.trim())) return s;
   const [, a, t, b] = /^(\s*)([\s\S]*?)(\s*)$/.exec(s), gon = t.replace(/\s+/g, ' '), ca = enTra(gon);

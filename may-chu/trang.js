@@ -16,7 +16,7 @@ function hoi(chu, { co = 'Đồng ý', nhap } = {}) { // nhap: hoi them mot o ch
 }
 async function lam(lenh, than = {}, xong) {
   if (dangGui) return; dangGui = true; khoaNut(); const hen = setInterval(tai, 1000);
-  try { const { ket } = await goi('/api/lam', { lenh, ...than }); tin(typeof xong === 'function' ? xong(ket) : xong || 'Xong.'); return ket ?? true; }
+  try { const { ket } = await goi('/api/lam', { lenh, ...than }); tin((typeof xong === 'function' ? xong(ket) : xong || 'Xong.') + (ket?.thieuLe ? ` Cảnh báo: thiếu ${ket.thieuLe} tệp quảng cáo.` : '')); return ket ?? true; }
   catch (e) {
     if (e.ma === 409 && /mở bằng tay/.test(e.message)) { dangGui = false; if (await hoi(`${e.message}\nTắt máy chủ mở tay ở cổng này?`, { co: 'Tắt máy đó' })) return await lam(lenh, { ...than, ngoai: true }, xong); }
     else tin(e.message);

@@ -38,6 +38,7 @@ function gan({ store: { db, q, tx }, Err, lim, LIM, pub, admin, playerOf, ban })
   db.exec(`CREATE TABLE IF NOT EXISTS loi_js(dau TEXT PRIMARY KEY, loai TEXT NOT NULL, nd TEXT NOT NULL, vet TEXT NOT NULL, tro TEXT NOT NULL, ban TEXT NOT NULL, may TEXT NOT NULL, n INTEGER NOT NULL, luc INTEGER NOT NULL, cuoi INTEGER NOT NULL);
     CREATE INDEX IF NOT EXISTS loi_js_cuoi ON loi_js(cuoi);`);
   const don = () => q('DELETE FROM loi_js WHERE cuoi < ?').run(Date.now() - GIU); don();
+  const hen = setInterval(() => { if (db.isOpen === false) return clearInterval(hen); try { don(); } catch (e) { console.error('loi_js', e); } }, 36e5); hen.unref(); // dung han 30 ngay da ghi o Chinh sach rieng tu
   const routes = {
     'POST /api/loi': pub(4096, c => {
       lim.take(`loi:${mang(c.ip)}`, LIM.loi, 60000); lim.take('loi*', LIM.loiChung, 60000);

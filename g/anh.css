@@ -58,6 +58,8 @@ body:has(dialog[open])>:not(dialog),body:has(dialog[open])>:not(dialog) *,body:h
 .banner .sl.rong .anh img{object-position:72% 50%}
 .banner .sl.tro>.tile3d{left:auto;width:min(46%,210px);-webkit-mask:linear-gradient(90deg,#0000,#000 28%);mask:linear-gradient(90deg,#0000,#000 28%)}
 .banner .sl>.tile3d .anh{animation:none}
+/* isolation: chấm chuyển ảnh không nổi đè thanh nút dưới của sảnh */
+.banner{isolation:isolate}
 .banner .dots{position:absolute;z-index:3;left:0;right:0;bottom:3px;display:flex;justify-content:center;gap:2px}
 .banner .dots button{position:static;opacity:1;pointer-events:auto;width:22px;height:20px;padding:0;border:0;background:none;overflow:visible}
 .banner .dots button:before{content:'';display:block;position:static;width:9px;height:9px;margin:auto;border-radius:9px;background:#fff9;box-shadow:0 0 3px #000;-webkit-mask:none;mask:none;animation:none}

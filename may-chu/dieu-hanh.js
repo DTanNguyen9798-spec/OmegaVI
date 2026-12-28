@@ -182,7 +182,7 @@ class DieuHanh {
         r = await this.buoc('Nạp bản sao lưu, giữ lại dữ liệu cũ', () => kho.phu('khoiPhuc', { duLieu: m.duLieu, thuMuc: this.tt.saoLuu.thuMuc, ten, cheDo: m.cheDo }));
       } catch (e) { if (chay) await this.moMay(m).catch(x => loi(`${e.message} Và chưa bật lại được máy chủ: ${x.message}`)); throw e; }
       if (chay) await this.buoc('Bật lại máy chủ', () => this.moMay(m));
-      return { giuLai: r.giuLai, nguoi: r.dau.nguoi, chip: r.dau.chip };
+      return { giuLai: r.giuLai, nguoi: r.dau.nguoi, chip: r.dau.chip, ...(r.thieuLe && { thieuLe: r.thieuLe }) };
     });
   }
 
@@ -291,7 +291,7 @@ class DieuHanh {
         banGiao = true;
         await this.buoc('Mở máy mới cho người chơi', () => { CH.ghiJson(moi.cauHinh, dich); });
         const dns = await tc.troTenMien(tenMien, moi);
-        return { may: moi.ma, cong, ban: ban.ten, ...kiem, giuLaiDuLieu: nap.giuLai, giuLaiMa, giuMa, dns: dns.ghiChu };
+        return { may: moi.ma, cong, ban: ban.ten, ...kiem, thieuLe: (ban.thieuLe || 0) + (nap.thieuLe || 0), giuLaiDuLieu: nap.giuLai, giuLaiMa, giuMa, dns: dns.ghiChu };
       } catch (e) {
         if (banGiao) loi(`Đã chuyển sang máy mới, nhưng chưa tắt được bảo trì: ${e.message} Tắt bảo trì ở mục Bảo trì.`);
         try { await this.buoc('Có lỗi: quay về máy cũ', () => this._quayVe()); } catch (x) { loi(!this.tt.chuyen ? `${e.message} ${x.message}` : `${e.message} Chưa quay về máy cũ được: ${x.message} Bấm "Quay về máy cũ" để thử lại.`); }

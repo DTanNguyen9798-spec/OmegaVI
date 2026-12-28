@@ -1,6 +1,8 @@
 // Bon tro choi bang chip. Chip bi tru khi dat, tra lai khi co ket qua.
 // Muc dat: cac chip co san hoac so nguyen tu dat trong [CUOC_MIN, CUOC_MAX] va khong qua so chip dang co
 const STAKES = [10, 50, 100, 500], CUOC_MIN = 10, CUOC_MAX = 1e7;
+// Ban DEV: dev.js ghi data-moi, goi tinh DEV khong co thi tep chi DEV dat window.goiDev. LIVE khong co ca hai. Hoi luc dung, khong hoi luc nap
+const laDev = () => window.goiDev === true || document.documentElement?.dataset?.moi === 'DEV';
 const hopCuoc = n => Number.isSafeInteger(n) && n >= CUOC_MIN && n <= CUOC_MAX;
 let stake = 10;
 try { const m = +localStorage.getItem('omegavi_muc'); if (hopCuoc(m)) stake = m; } catch {}
@@ -11,11 +13,11 @@ const chipsRow = () => `<div class="chips">${STAKES.map(s => `<button data-stake
 // Chuoi nguoi nhap -> so chip; chi nhan chu so (cho phep cham hay cach ngan nghin). Sai thi NaN
 const docMuc = s => /^(\d+|\d{1,3}([. ]\d{3})+)$/.test(String(s).trim()) ? Number(String(s).replace(/[. ]/g, '')) : NaN;
 // Hop nhap so chip (dung chung voi Casino Live). co: so chip dang dung duoc; xong(n) chi nhan so hop le
-function hoiCuoc(dau, co, xong, toiThieu = CUOC_MIN) { // toiThieu: muc cuoc nho nhat cua ban (Live), khong thap hon CUOC_MIN
-  const lo = Math.max(CUOC_MIN, toiThieu), d = document.createElement('dialog'), max = Math.min(co, CUOC_MAX);
+function hoiCuoc(dau, co, xong, toiThieu = CUOC_MIN, toiDa = CUOC_MAX) { // toiThieu, toiDa: khoang cuoc cua ban (Live), khong ra ngoai CUOC_MIN..CUOC_MAX. Rieng ban DEV: ban Live nhan tren CUOC_MAX thi theo muc cua ban
+  const lo = Math.max(CUOC_MIN, toiThieu), d = document.createElement('dialog'), tran = laDev() ? toiDa : Math.min(CUOC_MAX, toiDa), max = Math.min(co, tran);
   if (!d.showModal) return;
   d.className = 'cuoc-hop';
-  d.innerHTML = `<form novalidate><h3>Tự đặt số chip</h3><p>Từ ${fmt(lo)} đến ${fmt(CUOC_MAX)}, đang có <b>${fmt(co)}</b></p><input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="10" aria-label="Số chip muốn đặt" value="${hopCuoc(dau) && dau >= lo ? dau : lo}">
+  d.innerHTML = `<form novalidate><h3>Tự đặt số chip</h3><p>Từ ${fmt(lo)} đến ${fmt(tran)}, đang có <b>${fmt(co)}</b></p><input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="${tran > CUOC_MAX ? 13 : 10}" aria-label="Số chip muốn đặt" value="${(hopCuoc(dau) || (Number.isSafeInteger(dau) && dau <= tran)) && dau >= lo ? dau : lo}">
     <div class="cuoc-nhanh"><button type="button" data-nhanh="nua">½</button><button type="button" data-nhanh="doi">x2</button><button type="button" data-nhanh="het">Tất tay</button></div><p class="cuoc-loi" role="alert"></p>
     <div class="cuoc-nut"><button type="button" data-nhanh="thoi">Đóng</button><button class="cuoc-ok">Đặt mức này</button></div></form>`;
   $('dlg').append(d);
@@ -29,7 +31,7 @@ function hoiCuoc(dau, co, xong, toiThieu = CUOC_MIN) { // toiThieu: muc cuoc nho
   d.querySelector('form').onsubmit = e => {
     e.preventDefault();
     const n = docMuc(o.value);
-    if (!hopCuoc(n) || n > co || n < lo) { loi.textContent = co < lo ? 'Không đủ chip.' : `Nhập số nguyên từ ${fmt(lo)} đến ${fmt(max)}`; return; }
+    if (!Number.isSafeInteger(n) || n > max || n < lo) { loi.textContent = co < lo ? 'Không đủ chip.' : `Nhập số nguyên từ ${fmt(lo)} đến ${fmt(max)}`; return; }
     dong(); xong(n);
   };
   d.showModal(); o.select?.();
@@ -43,10 +45,37 @@ let datLuc = -1e9;
 const vuaDat = () => { datLuc = performance.now(); };
 const nutDat = e => { const b = e.isTrusted && e.target?.closest?.('#body button, #body .txben'); return b && NUT_DAT.includes(b.id); };
 const chanBam = e => { e.preventDefault(); e.stopImmediatePropagation(); };
+// Cham doi de bo qua hoat canh: cham dau mo khoa #body, cham sau roi vao nut nam san o cho do (Chia thanh Doi, Rut; dat van moi) thi khong tinh.
+// Chi tinh khi chinh cu cham do mo khoa: hoat canh tu het thi cu bam ke tiep duoc nhan ngay
+// Dang nan bat (#body.nan) thi #body khong inert de keo duoc bat, nhung cham ra ngoai bat cung la cham de bo qua
+const dangNan = () => /(^| )nan( |$)/.test($('body')?.className) && !!$('body').querySelector('.table [role=button]'); // phai con bat dang nan: ban ve lai ma lop nan con sot thi khong duoc nuot cu bam
+const banKhoa = () => !!$('body')?.inert || dangNan();
+let dangKhoa = false, moLuc = -1e9, moTay = false, nhanLuc = null; // nhanLuc: luc nhan xuong cua cu cham nay; dangKhoa: ban con khoa luc su kien nay bat dau; moLuc: luc cham mo khoa gan nhat; moTay: mo khoa tu luc nhan xuong, chua nha tay
+for (const loai of ['pointerdown', 'click']) { // co hoat canh bo qua luc nhan xuong (ben duoi), co cai luc click (mini.js)
+  document.addEventListener(loai, e => { dangKhoa = e.isTrusted && banKhoa(); }, true);
+  document.addEventListener(loai, e => { if (dangKhoa && !banKhoa()) { moLuc = e.timeStamp; moTay = loai === 'pointerdown'; } dangKhoa = false; });
+}
+document.addEventListener('pointerup', e => { if (moTay) { moTay = false; moLuc = e.timeStamp; } }, true);
+document.addEventListener('pointerdown', e => { nhanLuc = e.timeStamp; moTay = false; }, true);
+document.addEventListener('pointercancel', () => { nhanLuc = null; moTay = false; }, true); // vuot de cuon: khong co pointerup
+document.addEventListener('click', e => { // tinh tu luc nhan xuong: giu tay lau hay may cham khong lam cham doi lot qua. detail 0: bam bang phim
+  const luc = e.detail === 0 ? e.timeStamp : nhanLuc ?? e.timeStamp; nhanLuc = null;
+  if (e.isTrusted && luc - moLuc < CHO_DUP && e.target?.closest?.('#body')) chanBam(e);
+}, true);
 let bamLuc = -1e9; // cu bam gan nhat duoc nhan
 document.addEventListener('devVan', () => { datLuc = Math.max(datLuc, bamLuc); }); // may chu vua nhan lenh (g/choi.js): tinh tu luc bam, khong phai luc may chu tra loi, khong thi mang cham la nuot cu bam binh thuong
 document.addEventListener('click', e => { if (!nutDat(e)) return; if (e.timeStamp - datLuc < CHO_DUP) return chanBam(e); bamLuc = e.timeStamp; }, true); // timeStamp: luc ngon tay bam, khong phai luc ham duoc chay
-document.addEventListener('keydown', e => { if (e.repeat && e.key === 'Enter' && nutDat(e)) chanBam(e); }, true); // giu Enter chi tinh mot lan
+document.addEventListener('keydown', e => { if (e.repeat && e.key === 'Enter' && (nutDat(e) || nutBuoc(e, NUT_GIU))) chanBam(e); }, true); // giu Enter chi tinh mot lan
+// Nut di mot buoc trong van. Giam chuyen dong khong co hoat canh khoa ban nen cu sau cua cham doi roi vao nut vua ve lai o cung cho: rut hai la, doan hai lan, hay doi muc dat ngay sau khi Dan
+const NUT_BUOC = ['hit', 'stand', 'hi', 'lo', 'next', 'take', 'open2'], NUT_GIU = [...NUT_BUOC, 'mbChot', 'pdDoi', 'lgUp', 'lgTheo', 'lgTo'];
+const nutBuoc = (e, ds) => { const b = e.isTrusted && e.target?.closest?.('#body button'); return !!b && ds.includes(b.id); };
+let buocLuc = -1e9, moVanLuc = -1e9; // cu bam gan nhat duoc nhan vao nut buoc, vao nut dat
+document.addEventListener('click', e => {
+  if (!still() || !e.isTrusted) return;
+  const buoc = nutBuoc(e, NUT_BUOC), muc = !!e.target?.closest?.('#body button')?.dataset?.stake;
+  if (buoc && e.timeStamp - Math.max(buocLuc, moVanLuc) < CHO_DUP || muc && e.timeStamp - buocLuc < CHO_DUP) return chanBam(e);
+  if (buoc) buocLuc = e.timeStamp; else if (nutDat(e)) moVanLuc = e.timeStamp;
+}, true);
 function pay(n) { if (!Number.isSafeInteger(stake) || stake <= 0 || !Number.isSafeInteger(n) || n <= 0 || w.chip < n) return false; w.chip -= n; vuaDat(); save(); return true; }
 // bet: tong da dat, back: tong tra lai
 const chime = win => win ? beep(520, 660, 880) : beep(300, 220);
@@ -504,3 +533,44 @@ PLAY.caothap = (msg = '', kq = '') => {
     w.live.caothap = { bet: stake, pot: stake, n: 0, c: draw(), ...window.tileMoi?.('caothap') }; ctCu = null; save(); ctDien('mo');
   };
 };
+
+// ===== Ban phim =====
+// Esc luc dang mo bang con (Tu quay, Tu ban, Cam nang): chi dong bang do, khong dong ca tro (ban ca se keo luoi)
+$('dlg').addEventListener('cancel', e => {
+  const tq = document.querySelector('#body .tq:not([hidden])'), cam = document.querySelector('#body #lu-cam:not([hidden])'), tu = document.querySelector('#body .lu-tu-bang');
+  if (e.target !== $('dlg') || !(tq || cam || tu)) return;
+  e.preventDefault(); if (tq) { tq.hidden = true; tq.hidePopover?.(); } else (cam ? $('lu-dong') : $('lu-tu-thoi'))?.click();
+});
+// Ve lai #body xoa mat nut dang chon, nguoi dung ban phim phai Tab lai tu dau: bam bang phim xong thi tra focus ve nut cung ten, khi ban da mo khoa
+{
+  let phim = false, hen = 0, giu = false, tro = ''; // phim: lan thao tac cuoi la ban phim; tro: cho tim o cua tro (hay ban Casino Live) dang mo luc nhan phim (luc 'close' chay thi lop da bi xoa); giu: dang giu phim da bam, chua nha
+  const ten = b => { if (b.id) return '#' + CSS.escape(b.id); return Object.entries(b.dataset).map(([k, v]) => `[data-${k.replace(/[A-Z]/g, c => '-' + c.toLowerCase())}="${CSS.escape(v)}"]`).join(''); }; // ghep du: bang Tu quay co nhieu nut cung data-tq, khac data-v
+  // Dang dien thi moi nut deu khoa nen focus o ngoai: Enter hay phim cach la bo qua, nhu cham vao man
+  const boQua = () => {
+    const a = document.activeElement; if (!$('dlg').open || !a || a !== document.body && a !== $('dlg')) return false;
+    const o = document.querySelector('#dlg .sl-big,#dlg .qy-big') || slBusy && $('slBoard') || qyBusy && $('qyBoard') || vtBusy && $('vtBoard') || dtBan && $('dtSan'); if (o) { o.click(); return true; }
+    if (dien.ket) { if (performance.now() - dien.luc > 280) dien.ket(); return true; }
+    if (hdXong) { if (performance.now() - hdLuc > 250) { const f = hdXong; hdXong = null; f(); } return true; }
+    return false;
+  };
+  document.addEventListener('pointerdown', () => { phim = false; clearInterval(hen); }, true);
+  document.addEventListener('keyup', () => { giu = false; }, true);
+  document.addEventListener('keydown', e => {
+    phim = true; const lop = (x, dau) => x?.className?.match?.(new RegExp(`(?:^| )${dau}-(\\w+)`))?.[1], id = lop($('dlg'), 'g'), ban = id === 'live' && lop($('dlg').querySelector('.lvr'), 'lv');
+    tro = ban ? `[data-live="${ban}"]` : id ? `[data-game="${id}"]` : ''; if (e.key === 'Tab') clearInterval(hen);
+    if (!e.repeat && (e.key === 'Enter' || e.key === ' ') && boQua()) { e.preventDefault(); giu = true; moLuc = e.timeStamp; return; } // cu bam ke trong 350 ms khong dat van moi, nhu cham doi
+    if (e.repeat && giu && (e.key === 'Enter' || e.key === ' ') && e.target?.closest?.('#body button')) e.preventDefault(); // nut vua duoc tra focus: giu phim khong duoc bam tiep
+  }, true);
+  document.addEventListener('click', e => {
+    const b = e.isTrusted && e.detail === 0 && phim && e.target?.closest?.('#body button'), t = b && ten(b); if (!t) return;
+    clearInterval(hen); giu = true; const het = performance.now() + 20000, lop = $('dlg').className;
+    hen = setInterval(() => {
+      const a = document.activeElement;
+      if (!$('dlg').open || $('dlg').className !== lop || performance.now() > het) return clearInterval(hen);
+      if (a && a !== document.body && a !== $('dlg')) return b.isConnected || clearInterval(hen);
+      const n = !$('body').inert && document.querySelector('#body ' + t); if (n && !n.disabled) { n.focus({ preventScroll: true }); if (document.activeElement === n) clearInterval(hen); }
+    }, 60);
+  }, true);
+  // Dong tro: sanh ve lai nen focus cung mat, tra ve o cua tro vua dong
+  $('dlg').addEventListener('close', () => { const id = tro; if (phim && id) setTimeout(() => { if (!$('dlg').open && document.activeElement === document.body) for (const b of document.querySelectorAll(id)) { b.focus({ preventScroll: true }); if (document.activeElement === b) break; } }, 0); });
+}

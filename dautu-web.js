@@ -11,11 +11,13 @@ const bao = (t, loi) => { $('bao').textContent = t; $('bao').className = loi ? '
 const tong = g => g.ky * g.moiKy + g.cuoi;
 const gio = t => new Date(t).toLocaleString('vi-VN', { dateStyle: 'short', timeStyle: 'short' });
 const khoang = p => p >= 1440 ? `${+(p / 1440).toFixed(1)} ngày` : p >= 60 ? `${+(p / 60).toFixed(1)} giờ` : `${p} phút`;
-async function lenh(path, them, xong) {
+async function lenh(path, them, xong, ro) { // ro: goi khi may chu da tra loi, thanh cong hay tu choi
   document.querySelectorAll('#trang button').forEach(b => { b.disabled = true; });
-  try { const s = await api('state'); const r = await api(path, { uid: s.user.id, ver: s.ver, ...them }); bao(xong(r)); } catch (e) { bao(e.message, true); }
+  let gui = false; // da goi chinh lenh nay: loi cua api('state') hay loi 5xx thi chua ro ket qua, giu khoa
+  try { const s = await api('state'); if (!s.user) throw Object.assign(new Error('Phiên đã hết, hãy đăng nhập lại.'), { status: 401 }); gui = true; const r = await api(path, { uid: s.user.id, ver: s.ver, ...them }); ro?.(); bao(xong(r)); } catch (e) { if (gui && e.status && e.status < 500) ro?.(); bao(e.message, true); }
   await tai(); $('bao').scrollIntoView({ block: 'center' }); // nut o cuoi trang, cau bao o dau trang
 }
+const khoaMua = new Map(); // goi -> khoa cua lan bam chua ro ket qua (mat mang): bam lai dung khoa cu nen khong mua hai hop dong
 async function tai() {
   try {
     const d = await api('dt'), { cho } = d; // d.cho: tong moi hop dong, bang duoi chi hien 50
@@ -24,8 +26,9 @@ async function tai() {
       ${d.hd.length ? `<div class="card wrap bang"><table><thead><tr><th>Gói</th><th>Đã nộp</th><th>Kỳ đã nhận</th><th>Đã nhận / tổng</th><th>Kỳ tới</th></tr></thead><tbody>${d.hd.map(h => `<tr><td data-t="Gói">${esc(h.ten)}</td><td data-t="Đã nộp">${fmt(h.gia)}</td><td data-t="Kỳ đã nhận">${h.daKy}/${h.ky}<span class="tiendo" aria-hidden="true"><i style="width:${h.daKy * 100 / h.ky}%"></i></span></td><td data-t="Đã nhận / tổng">${fmt(h.daTra)} / ${fmt(h.tong)}</td><td data-t="Kỳ tới">${h.ke ? gio(h.ke) : h.cho ? 'chờ nhận' : 'xong'}</td></tr>`).join('')}</tbody></table></div>` : '<p class="mo">Bạn chưa đăng ký gói nào.</p>'}`;
     document.querySelectorAll('[data-mua]').forEach(b => b.onclick = () => {
       const g = d.goi.find(x => x.id === b.dataset.mua);
+      const k = `${g.id}|${g.dau}`; if (!khoaMua.has(k)) khoaMua.set(k, crypto.randomUUID());
       if (confirm(`Đăng ký ${g.ten} giá ${fmt(g.gia)} chip? Không hủy giữa chừng được.`)) // dau: goi vua doi dieu kien thi may chu bao lai, khong mua nham
-        lenh('dt/mua', { goi: g.id, dau: g.dau, key: crypto.randomUUID() }, () => `Đã đăng ký ${g.ten}.`);
+        lenh('dt/mua', { goi: g.id, dau: g.dau, key: khoaMua.get(k) }, r => r.trung ? 'Lần bấm trước đã đăng ký xong, lần này không mua thêm.' : `Đã đăng ký ${g.ten}.`, () => khoaMua.delete(k));
     });
     $('nhan').onclick = () => lenh('dt/nhan', {}, r => `Đã nhận ${fmt(r.so)} chip vào ví.`);
   } catch (e) { $('trang').innerHTML = e.status === 401 ? '<p class="card">Hãy đăng nhập ở sảnh (mục Tính năng) rồi mở lại trang này.</p>' : `<p class="loi">${esc(e.message)}</p>`; }

@@ -41,7 +41,7 @@ async function tai() {
       <h2>Bộ mã được dùng</h2>${d.bo.length ? '' : '<p class="mo">Chưa có bộ nào dành cho bạn.</p>'}
       ${d.bo.map(b => `<form class="card tao" data-bo="${b.id}"><b data-goc>${esc(b.ten)}</b><p>Mỗi lượt đổi được ${fmt(b.amount)} ${DV[b.reward]}</p><p class="mo">Bạn đã tạo ${fmt(b.daTao)} trên ${fmt(b.hanMuc)} mã. Còn tạo được ${fmt(b.con)} mã.</p>${b.chiNhanh ? '<p class="mo">Chỉ người trong nhánh của bạn đổi được.</p>' : ''}
         <div class="hang"><label>Số mã <input name="so" type="number" min="1" max="${b.con}" value="1" style="width:80px"></label><label>Lượt mỗi mã <input name="luot" type="number" min="1" max="${b.luot}" value="1" style="width:80px"></label><label>Hạn <input name="han" type="date" min="${new Date().toLocaleDateString('sv')}" max="${b.den}"></label><label>Riêng cho (tên) <input name="nhan" maxlength="20" style="width:130px"></label><button class="main" ${b.con ? '' : 'disabled'}>Tạo mã</button></div></form>`).join('')}
-      <h2>Mã bạn đã tạo</h2>${bang(['Mã', 'Bộ', 'Đã đổi', 'Riêng cho', 'Hạn'], d.ma.map(m => [`<b data-goc>${m.ma}</b><br>${m.khoa === 2 ? 'Quản trị đã khóa' : `<button data-khoa="${m.ma}" data-v="${m.khoa ? '' : 1}">${m.khoa ? 'Mở' : 'Khóa'}</button>`}`, `<div class="dai">${goc(m.ten)}</div>`, `${fmt(m.daDung)}/${fmt(m.luot)}`, m.nhan ? goc(m.nhan) : '—', m.han || '—']), 'Chưa tạo mã nào.')}
+      <h2>Mã bạn đã tạo</h2>${bang(['Mã', 'Bộ', 'Đã đổi', 'Riêng cho', 'Hạn'], d.ma.map(m => [`<b data-goc>${m.ma}</b><br>${m.khoa === 2 ? 'Quản trị đã khóa' : `<button data-khoa="${m.ma}" data-v="${m.khoa ? '' : 1}">${m.khoa ? 'Mở khóa mã' : 'Khóa mã'}</button>`}`, `<div class="dai">${goc(m.ten)}</div>`, `${fmt(m.daDung)}/${fmt(m.luot)}`, m.nhan ? goc(m.nhan) : '—', m.han || '—']), 'Chưa tạo mã nào.')}
       ${baoCao(d)}`;
     for (const f of document.querySelectorAll('.tao')) f.onsubmit = e => {
       e.preventDefault(); const v = n => f.elements[n].value;
@@ -53,7 +53,7 @@ async function tai() {
     $('loc').onsubmit = e => { e.preventDefault(); loc.tu = e.target.elements.tu.value; loc.den = e.target.elements.den.value; bao(''); tai(); };
   } catch (e) {
     if (e.status === 401) $('trang').innerHTML = '<p class="card">Hãy đăng nhập ở sảnh, mục Tính năng, rồi mở lại trang này.</p>';
-    else bao(e.message, true);
+    else { if ($('trang').textContent === 'Đang tải…') $('trang').textContent = ''; bao(e.message, true); } // khong de chu Dang tai dung mai duoi cau bao loi
   }
 }
 tai();

@@ -8,7 +8,7 @@
 - **Bật, Tắt, Khởi động lại**, xem PID, cổng, thời gian chạy, HTTP, lỗi gần nhất, nhật ký.
 - **Bảo trì:** áp dụng ngay, không cần khởi động lại.
 - **Cấu hình:** ghi vào `may-chu.json` trong thư mục dữ liệu. Mục nào cần khởi động lại thì công cụ hỏi. Để trống là dùng mặc định.
-- **Sao lưu:** bấm tay hoặc tự động (tắt sẵn). Mặc định cất ở thư mục cạnh mã nguồn, tên có đuôi `-sao-luu`. Mỗi bản có cơ sở dữ liệu và `khoa-bi-mat`, nên giữ thư mục này kín.
+- **Sao lưu:** bấm tay hoặc tự động (tắt sẵn). Mặc định cất ở thư mục cạnh mã nguồn, tên có đuôi `-sao-luu`. Mỗi bản có cơ sở dữ liệu và `khoa-bi-mat`, nên giữ thư mục này kín. Hình, video quảng cáo và sự kiện lễ của bản DEV nằm chung ở `le-tep` trong thư mục đó, công cụ không tự xóa.
 - **Khôi phục:** dữ liệu đang có được dời vào `giu-lai-<lúc>` trong thư mục dữ liệu, không bị xóa.
 - **Chuyển máy:** nhập tên, địa chỉ, thư mục, cổng. Công cụ chép mã, bật bảo trì, tắt máy cũ, sao lưu lần cuối, nạp vào máy mới, kiểm toàn vẹn và sổ chip, rồi bật máy mới. Lỗi thì tự quay về máy cũ. Máy cũ sau đó không bật được từ công cụ, trừ khi chuyển ngược lại hoặc bấm "Dùng máy này".
 

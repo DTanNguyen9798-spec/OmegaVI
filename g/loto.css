@@ -44,5 +44,7 @@ dialog.g-loto{width:min(94vw,520px);padding:12px 10px;border:2px solid #b9893f;b
   .g-loto .chips{margin:40px 0 10px;gap:8px}
   .g-loto .chips button{width:46px;height:46px;font-size:14px}
   #dlg.g-loto #body>.chips{grid-row:1/span 3;align-self:end}
+  #dlg.g-loto #body>.lo-nut{grid-row:4} /* cạnh nút Đổi tờ, không rơi xuống dưới màn */
+  #dlg.g-loto #body>.msg{grid-area:3/2;align-self:start} /* câu kết quả ở chỗ trống trên hàng chip */
 }
 @media(max-width:400px){.g-loto h2{font-size:22px}.g-loto .chips{gap:6px;margin:8px 0}.g-loto .chips button{width:48px;height:48px;font-size:14px}}

@@ -215,7 +215,7 @@ Bàn chung|공용 테이블
 Hình minh họa|삽화
 Luật|규칙
 Khóa cược|베팅 마감
-Mở|열기
+Mở|결과
 Đang nối|연결하는 중
 Mời đặt cược|베팅하세요
 Đã khóa cược|베팅 마감
@@ -422,6 +422,9 @@ Xóa đặt|베팅 지우기
 Xóa|지우기
 Ra #, #, # con thì ăn #, #, # lần tiền đặt.|#, #, # 개 일치 시 베팅액의 #, #, # 배 지급.
 Đặt thêm hoặc bấm Lắc|베팅을 추가하거나 '흔들기'를 누르세요
+Đặt thêm, hết giờ nhà cái tự lắc|베팅을 추가하세요. 시간이 끝나면 딜러가 흔듭니다
+Lắc sau # giây|#초 후 흔들기
+Đang lắc|흔드는 중
 Đặt thêm hoặc bấm Xóc|베팅을 추가하거나 '흔들기'를 누르세요
 Bầu|호리병
 Cua|게
@@ -797,7 +800,6 @@ Thép Xanh|푸른 강철
 Lục Bảo|에메랄드
 Hoàng Kim|로열 골드
 Hỏa Long|화룡
-Trùm|보스
 Cá lớn|큰 물고기
 Cá vừa|중간 물고기
 Cá nhỏ|작은 물고기
@@ -810,16 +812,10 @@ Tỉ lệ bắt #%|포획 확률 #%
 Bắt được nhận #|포획 시 # 지급
 Chạm vào cá để khóa|물고기를 눌러 조준
 Tự bắn đã hết lượt, bấm lại để bắn tiếp|자동 발사가 끝났습니다. 다시 누르면 계속
-Vòng nổ chưa có cá, không tốn chip|폭발 범위에 물고기가 없어 칩을 쓰지 않았습니다
-Kéo vòng nổ tới đàn cá rồi thả tay|폭발 고리를 물고기 위로 끌어다 놓으세요
 : đạn đuổi theo đúng con đã chọn, bỏ qua con khác.|: 선택한 물고기를 쫓고 다른 물고기는 지나칩니다.
 Chạm vào cá để đổi con.|다른 물고기를 누르면 바뀝니다.
-: bắn liên tục tối đa # viên rồi tắt, mỗi viên vẫn trừ chip như thường.|: 최대 # 발 쏘고 멈추며, 발마다 칩이 듭니다.
 Tắt khi đổi súng, hết chip hoặc rời trò.|포를 바꾸거나 칩이 떨어지거나 나가면 멈춥니다.
 : cá đứng yên # giây, miễn phí, hồi # giây.|: 물고기가 # 초 멈춤, 무료, 대기 # 초.
-: kéo vòng tròn tới chỗ muốn rồi thả tay.|: 고리를 원하는 곳에 끌어다 놓으세요.
-Mỗi con trong vòng tính là một viên, tối đa # con; số chip trừ hiện trên vòng trước khi thả.|안의 물고기 한 마리가 한 발이며 최대 # 마리입니다. 비용은 놓기 전에 고리에 표시됩니다.
-: gọi thêm một đàn cá, miễn phí, hồi # giây.|: 물고기를 더 부릅니다. 무료, 대기 # 초.
 Kỹ năng không đổi tỉ lệ bắt: mỗi viên trúng cá luôn trả về lý thuyết #%.|기술은 확률을 바꾸지 않습니다: 명중마다 이론 환급률은 #%입니다.
 Ba súng còn lại do máy điều khiển, không phải người thật.|나머지 세 포는 실제 사람이 아닌 봇입니다.
 Điểm của máy chỉ để xem, không lấy và không cộng chip của bạn.|봇 점수는 보여주기용이며 내 칩을 가져가거나 더하지 않습니다.
@@ -829,18 +825,14 @@ Khóa mục tiêu và kỹ năng|조준과 기술
 Cẩm nang: danh sách cá, hệ số và kỹ năng|안내: 물고기 목록, 배수, 기술
 Hoàn|환불
 Kéo lưới|그물 걷기
-Kéo lưới: # viên, bắn #|걷음: # 발, # 사용
 Viên|발사 수
 Lãi lỗ|그물
 Chip mỗi viên|발당 칩
 Luật và hệ số|규칙과 확률
 Vịnh cá.|물고기 만.
-Chạm hoặc giữ để bắn lưới; phím mũi tên xoay súng, phím cách để bắn|누르거나 길게 눌러 그물을 쏩니다. 화살표 키로 조준, 스페이스로 발사
 Chạm vào đâu súng bắn về đó, giữ tay để bắn liên tục.|눌러서 그곳으로 쏘고, 길게 누르면 연사합니다.
-Mỗi viên tốn đúng mức đã chọn.|발마다 고른 금액이 듭니다.
 Viên trúng cá có tỉ lệ bắt bằng #% chia cho hệ số của cá; bắt được thì nhận mức đạn nhân hệ số.|명중 시 포획 확률은 #%를 물고기 배수로 나눈 값이며, 잡으면 발 금액 × 배수를 지급합니다.
 Trả về lý thuyết #% trên mỗi viên trúng cá, không phụ thuộc người chơi hay các viên trước.|이론 환급률은 명중당 #%이며, 누가 하든 이전에 무슨 일이 있었든 같습니다.
-Mỗi viên chỉ tính một con, lưới bung chỉ là hình.|한 발은 물고기 한 마리만 셉니다. 그물이 퍼지는 것은 그림일 뿐입니다.
 Đạn nảy tường, không trúng con nào thì được hoàn chip.|탄은 벽에 튕기며, 아무것도 맞히지 못하면 환불됩니다.
 Bấm Kéo lưới hoặc đóng trò để ghi mẻ vào lịch sử.|'그물 걷기'를 누르거나 게임을 닫으면 어획이 기록됩니다.
 Mẻ dở vẫn còn, bắn tiếp hoặc bấm Kéo lưới|어획이 아직 열려 있습니다: 계속 쏘거나 '그물 걷기'를 누르세요
@@ -1104,6 +1096,13 @@ Số cách bằng tích số ô khớp của từng cột.|방식 수는 각 릴
 Huy hiệu thay mọi hình trừ Tem thư.|배지는 편지를 제외한 모든 것을 대신합니다.
 # tem trở lên được #|편지 # 개 이상이면 #
 # ngọc trở lên được #|용의 구슬 # 개 이상이면 #
+# · # · # lì xì trở lên được # · # · # lượt miễn phí.|복 봉투 # · # · # 개 이상이면 무료 스핀 # · # · # 회.
+# · # · # lì xì trở lên được # · # · # lượt miễn phí, tiền thắng trong đó nhân #.|복 봉투 # · # · # 개 이상이면 무료 스핀 # · # · # 회, 당첨 # 배.
+# · # · # ngọc trở lên được # · # · # lượt miễn phí.|용의 구슬 # · # · # 개 이상이면 무료 스핀 # · # · # 회.
+# · # · # ngọc trở lên được # · # · # lượt miễn phí, tiền thắng trong đó nhân #.|용의 구슬 # · # · # 개 이상이면 무료 스핀 # · # · # 회, 당첨 # 배.
+# · # · # tem trở lên được # · # · # lượt miễn phí, tiền thắng trong đó nhân #.|편지 # · # · # 개 이상이면 무료 스핀 # · # · # 회, 당첨 # 배.
+Chip nhận cho một dòng ở mức đặt #, với # · # · # hình liền nhau từ trái sang.|베팅 # 일 때 한 라인의 칩 (왼쪽부터 # · # · # 개 연속).
+Chip nhận cho mỗi cách ở mức đặt #, với # · # · # cột liền nhau từ trái sang.|베팅 # 일 때 방식당 칩 (왼쪽부터 릴 # · # · # 개 연속).
 Cuốc bạc thay mọi hình trừ Cục vàng.|은 곡괭이는 금덩이를 제외한 모든 것을 대신합니다.
 Giữ Vàng|황금 지키기
 Giữ Vàng: cục vàng đứng yên, được # lượt.|황금 지키기: 금덩이는 남고 # 번의 기회를 얻습니다.
@@ -1189,6 +1188,8 @@ Tứ quý heo|2 네 장
 Tứ quý heo!|2 네 장!
 Sáu đôi|여섯 쌍
 Sáu đôi!|여섯 쌍!
+Năm đôi|다섯 쌍
+Con không chỉnh riêng|개별 설정이 없는 물고기
 CHẶT CHỒNG!|더블 컷!
 CHẶT HEO!|2를 잘랐다!
 Bạn về nhất.|당신이 1등입니다.
@@ -1298,7 +1299,6 @@ tứ quý @|@ 포카드
 sảnh @|스트레이트 @
 đôi thông @|연속 페어 @
 # đôi thông|연속 페어 # 쌍
-vừa nổ hũ ở|님 잭팟 당첨:
 , nhận|, 획득
 NỔ HŨ|잭팟
 Quảng cáo|광고
@@ -1337,29 +1337,18 @@ Thành viên|회원
 Bạc|실버
 Vàng|골드
 Kim Cương|다이아몬드
-Lên Đồng|브론즈까지
-Lên Bạc|실버까지
-Lên Vàng|골드까지
-Lên Kim Cương|다이아몬드까지
-Đội của bạn (# ngày)|내 팀(#일)
 Tầng # (F#)|#단계(F#)
 F# hoạt động|활동 F#
 Doanh số nhóm|그룹 실적
-cần # F# hoạt động (còn thiếu #) và doanh số nhóm # (còn thiếu #).|#명의 활동 F#(#명 부족)과 그룹 실적 #(# 부족)이 필요합니다.
 F# hoạt động là F# cược hợp lệ từ # chip.|활동 F#란 F# 중 유효 베팅이 #칩 이상인 사람입니다.
-Bạn đang ở cấp cao nhất.|최고 등급입니다.
 Cược hợp lệ # ngày|#일간 유효 베팅
 Chưa có ai nhập mã của bạn.|아직 내 코드를 사용한 사람이 없습니다.
-Các cấp và mức hưởng|등급과 혜택
 Hệ số|배수
 Nhận tới|수령 단계
 Quản lý|관리
-Trên cược hợp lệ|유효 베팅 기준
-Trên chip nhận từ sự kiện|이벤트로 받은 칩 기준
 không có|없음
 Thưởng doanh số F# trong tháng|월간 F# 실적 보너스
 Tối đa # chip mỗi ngày.|하루 최대 #칩.
-Chỉ tính bàn do máy chủ rút kết quả (Casino Live).|서버가 결과를 추첨하는 테이블만 인정됩니다(라이브 카지노).
 Sổ hoa hồng|수수료 내역
 Ngày|날짜
 Khoản|항목
@@ -1371,6 +1360,7 @@ Thưởng quản lý|관리 보너스
 Thưởng doanh số|실적 보너스
 Chưa có khoản nào.|아직 내역이 없습니다.
 Đã nhận # chip vào ví.|#칩이 지갑에 추가되었습니다.
+Còn # chip chờ nhận: hôm nay đã đủ mức, mai nhận tiếp.|#칩이 아직 남아 있습니다. 오늘 한도에 도달했으니 나머지는 내일 받으세요.
 Hãy đăng nhập ở sảnh (mục Tính năng) rồi mở lại trang này.|로비(기능 메뉴)에서 로그인한 뒤 이 페이지를 다시 여세요.
 Trò mô phỏng bằng chip|칩으로 하는 시뮬레이션 게임
 không phải đầu tư thật|실제 투자가 아닙니다
@@ -1499,6 +1489,8 @@ Mã bạn đã tạo|내 코드
 Đã đổi|사용됨
 Riêng cho|지정 대상
 Quản trị đã khóa|관리자 잠금
+Khóa mã|코드 잠그기
+Mở khóa mã|코드 잠금 해제
 Chưa tạo mã nào.|만든 코드가 없습니다.
 Đã lưu.|저장했습니다.
 Doanh thu nhánh|계열 실적
@@ -1559,7 +1551,6 @@ Chip chỉ để chơi, không đổi ra tiền, quà hay hàng hóa, không chu
 Cửa hàng chip có thu tiền thật không?|칩 상점은 실제 돈을 받나요?
 Cửa hàng là bản mô phỏng, không thu tiền và không hỏi số thẻ.|상점은 모의이며 요금이 없고 카드 번호를 묻지 않습니다.
 Tôi quên mật khẩu thì làm sao?|비밀번호를 잊으면 어떻게 하나요?
-Hãy liên hệ người quản lý game.|게임 운영자에게 문의하세요.
 Ai được chơi?|누가 할 수 있나요?
 Chỉ người từ # tuổi.|#세 이상만 가능합니다.
 Tôi muốn hạn chế hoặc dừng chơi?|게임을 제한하거나 그만하고 싶어요
@@ -1847,6 +1838,8 @@ Bạn không có mã này.|보유한 코드가 아닙니다.
 Quản trị đã khóa mã này.|관리자가 이 코드를 잠갔습니다.
 Không có mã này.|해당 코드가 없습니다.
 Số mã là số nguyên từ # đến #.|코드 수는 #~# 사이의 정수입니다.
+Số lượt mỗi mã là số nguyên từ # đến #.|코드당 사용 횟수는 #~# 사이의 정수입니다.
+Không thấy tài khoản này.|이 계정을 찾을 수 없습니다.
 Không có bàn này|해당 테이블이 없습니다
 Bạn đang mở quá nhiều bàn Live.|열린 라이브 테이블이 너무 많습니다.
 Bàn Live đang đầy|라이브 테이블이 가득 찼습니다
@@ -1901,6 +1894,8 @@ Bắn|발사
 Số dư đã tới mức dừng, tự bắn đã tắt|잔액이 정지 기준에 도달해 자동 발사가 꺼졌습니다
 : chọn số viên (mặc định #) và mức số dư để dừng, mỗi viên vẫn trừ chip như thường.|: 발사 수(기본 #)와 멈출 잔액을 고르세요. 발마다 평소처럼 칩이 듭니다.
 Xem ngay|지금 보기
+Bật tiếng|소리 켜기
+Tắt tiếng|소리 끄기
 Mất mã khôi phục: gửi yêu cầu hỗ trợ|복구 코드를 잃어버렸다면: 지원 요청 보내기
 Tài khoản đang tạm khóa vì có người báo bị chiếm.|계정을 빼앗겼다는 신고가 있어 이 계정이 일시적으로 잠겼습니다.
 Vào trang Quên mật khẩu: dùng mã phiếu để đặt mật khẩu mới.|"비밀번호 찾기" 페이지에서 접수 코드로 새 비밀번호를 설정하세요.
@@ -2009,6 +2004,10 @@ Số chip nạp trong ngày đã lớn, cần người xem tay.|오늘 입금한
 Người chơi đang tự khóa đặt cược.|플레이어가 베팅을 직접 잠갔습니다.
 Bạn đang tự khóa đặt cược nên không mua được.|베팅을 직접 잠근 상태라 구매할 수 없습니다.
 Bạn đang tự khóa đặt cược nên không nạp được. Rút vẫn được.|베팅을 직접 잠근 상태라 입금할 수 없습니다. 출금은 가능합니다.
+Bạn đang tự khóa đặt cược nên không nạp được. Phần chip còn điều kiện cược chưa rút được cho tới khi cược đủ.|베팅을 직접 잠근 상태라 입금할 수 없습니다. 베팅 조건이 남은 칩은 조건을 채울 때까지 출금할 수 없습니다.
+Khuyến mãi vừa đổi. Xem lại điều kiện rồi nhận.|프로모션이 방금 변경되었습니다. 조건을 다시 확인한 뒤 받으세요.
+Gói này vừa đổi giá hoặc số chip. Xem lại rồi hãy mua.|이 패키지의 가격 또는 칩 수가 방금 변경되었습니다. 다시 확인한 뒤 구매하세요.
+Lần bấm trước đã đăng ký xong, lần này không mua thêm.|이전 클릭으로 이미 등록되었습니다. 이번에는 추가로 구매되지 않았습니다.
 Vượt hạn mức trong ngày của người chơi.|플레이어의 일일 한도를 넘습니다.
 Vượt hạn mức trong tháng của người chơi.|플레이어의 월간 한도를 넘습니다.
 Trang này chỉ tạo giao dịch thử trong bản DEV, không nối với ngân hàng nào.|이 페이지는 DEV판에서 테스트 거래만 만들며 어떤 은행과도 연결되지 않습니다.
@@ -2381,7 +2380,7 @@ Còn #/# ván|#/#판 남음
 Loạt này:|이번 연속:
 Đã chơi #/# ván.|#/#판을 했습니다.
 Mỗi lần đặt thêm tối đa # chip một cửa|한 번에 칸마다 최대 # 칩까지 추가할 수 있습니다
-# - #tỷ chip|# - #0억 칩
+# - #tỷ chip|# - #십억 칩
 Đang mở|결과
 Lọc bàn|테이블 고르기
 Xúc xắc, xóc đĩa|주사위와 동전
@@ -2447,7 +2446,6 @@ Bạn đã có món này rồi.|이미 보유한 아이템입니다.
 Món này đã phát hết mức.|이 아이템은 모두 소진되었습니다.
 Bạn còn chip ở bàn Casino Live.|Casino Live 테이블에 칩이 남아 있습니다.
 Mang chip về ví rồi xóa.|칩을 지갑으로 옮긴 뒤 삭제하세요.
-Nhập tên tài khoản.|계정 이름을 입력하세요.
 Tạm ngừng nhận cược để đối chiếu sổ chip.|칩 장부 대조를 위해 베팅을 잠시 중단합니다.
 Ván đang dở vẫn chơi nốt được.|진행 중인 게임은 마칠 수 있습니다.
 Phần thưởng của tài khoản này đang bị khóa.|이 계정의 보상이 잠겨 있습니다.
@@ -2591,9 +2589,9 @@ Sảnh mười lá|10장 스트레이트
 tổng #|합 #
 Báo #|#장 남음
 @ đang tính…|@ 생각 중…
-Về nhất x#, Sâm x#.|1등 x#, Sam x#.
+Về nhất x#, Sâm x#.|1등 x#, 삼 x#.
 Đánh đơn giản, chặn được là chặn|단순 플레이: 낼 수 있으면 항상 낸다
-Đánh và báo Sâm như máy|봇처럼 플레이하고 Sam 선언
+Đánh và báo Sâm như máy|봇처럼 플레이하고 삼 선언
 Người chơi giỏi nhất đo được|측정된 최고 플레이어
 Máy chủ gặp lỗi, thử lại sau|서버 오류입니다. 나중에 다시 시도하세요
 Sổ chip lệch, máy chủ đang ngừng nhận cược.|칩 장부가 맞지 않아 서버가 베팅을 받지 않습니다.
@@ -2755,7 +2753,7 @@ Số chip còn lại ít hơn khoản nạp nên khoản này không nhận khuy
 Đang có khuyến mãi nạp chưa xong: lúc này rút được nhiều nhất # chip.|충전 프로모션이 끝나지 않아 지금은 최대 # 칩까지 출금할 수 있습니다.
 Phần còn lại rút được khi xong hết điều kiện.|나머지는 모든 조건을 완료하면 출금할 수 있습니다.
 Máy này đã đủ # người nhận khuyến mãi.|이 기기에서 이미 #명이 프로모션을 받았습니다.
-Máy này đã đủ hai người nhận khuyến mãi, nên không nhận thêm được.|This device already has two people who claimed promotions, so no more can be claimed.
+Máy này đã đủ hai người nhận khuyến mãi, nên không nhận thêm được.|이 기기에서 이미 두 명이 프로모션을 받아 더 받을 수 없습니다.
 Khuyến mãi này đã được nhận trên máy này hoặc bằng số này.|이 프로모션은 이 기기 또는 이 번호로 이미 받았습니다.
 Đã xin gửi mã quá nhiều lần.|코드를 너무 많이 요청했습니다.
 Đã thử quá nhiều số điện thoại.|너무 많은 전화번호를 시도했습니다.
@@ -2778,4 +2776,57 @@ Xác minh|인증하기
 Đã gửi mã.|코드를 보냈습니다.
 Mã giả lập, không gửi tin nhắn nào|모의 코드, 메시지는 전송되지 않습니다
 Đã xác minh số điện thoại.|전화번호가 인증되었습니다.
+Xem chi tiết|자세히 보기
+Từ #/#/# đến #/#/#|#/#/#부터 #/#/#까지
+Tết Tây|새해 첫날
+Chúc mừng năm mới! Chúc bạn một năm bình an và nhiều niềm vui.|새해 복 많이 받으세요! 평안하고 즐거운 한 해 되세요.
+Tết Nguyên Đán|음력설
+Cung chúc tân xuân! Chúc bạn và gia đình an khang thịnh vượng.|설날을 축하합니다! 가족 모두 건강하고 번창하세요.
+Ngày Thống nhất #/#|통일 기념일 #/#
+Mừng ngày Thống nhất. Chúc bạn kỳ nghỉ lễ thư thái.|통일 기념일을 축하합니다. 편안한 휴일 보내세요.
+Quốc tế Lao động #/#|노동절 #/#
+Mừng ngày Quốc tế Lao động. Nghỉ ngơi xứng đáng nhé.|노동절을 축하합니다. 푹 쉬세요.
+Quốc khánh #/#|국경일 #/#
+Mừng Quốc khánh. Chúc bạn một kỳ nghỉ rực rỡ.|국경일을 축하합니다. 빛나는 휴일 보내세요.
+Tết Trung Thu|추석
+Trăng tròn đêm hội. Chúc bạn một mùa Trung Thu ấm áp.|보름달이 뜨는 명절 밤. 따뜻한 추석 보내세요.
+Giáng Sinh|크리스마스
+Giáng Sinh an lành! Chúc bạn một đêm đông ấm cúng.|메리 크리스마스! 포근한 겨울밤 되세요.
+Ngày sinh|생년월일
+Chỉ dùng để xét đủ # tuổi, không lưu lại.|만 #세 이상인지 확인하는 데만 사용하며 저장하지 않습니다.
+Nhập ngày sinh của bạn để đăng ký.|가입하려면 생년월일을 입력하세요.
+Bạn chưa đủ # tuổi nên chưa đăng ký được.|만 #세 미만이므로 가입할 수 없습니다.
+Trang chưa phục vụ ở nước của bạn.|이 사이트는 아직 거주 국가에서 이용할 수 없습니다.
+#tr|#백만
++#tr|+#백만
+-#tr|-#백만
+#tỷ|#십억
++#tỷ|+#십억
+-#tỷ|-#십억
+# chip|# 칩
+# - # chip|# - # 칩
+Ván trước|지난 판
+Rồng, Hổ nhận lại x#, Hòa x#.|용과 호랑이는 x#, 무승부는 x#.
+Ra #, #, # con thì nhận lại x#, x#, x# tiền đặt.|#, #, # 개 일치 시 베팅액의 x#, x#, x#를 돌려받습니다.
+Ra #, #, # con|#, #, # 개 일치
+Đặt cược Tài #-#|대에 베팅 #-#
+Đặt cược Xỉu #-#|소에 베팅 #-#
+Kéo lưới: # viên, bắn #, thu # chip.|걷음: # 발, # 사용, # 칩 획득.
+Bàn này dành riêng.|이 테이블은 전용입니다.
+Xung EMP|EMP 파동
+# - #k chip|# - #천 칩
+# - #tr chip|# - #백만 칩
+#k - #k chip|#천 - #천 칩
+#k - #tr chip|#천 - #백만 칩
+#k - #tỷ chip|#천 - #십억 칩
+#tr - #tr chip|#백만 - #백만 칩
+#tr - #tỷ chip|#백만 - #십억 칩
+Lý do|사유
+-# USD giả lập|-#모의 USD
++# USD giả lập|+#모의 USD
+Thời hạn tự khóa|자가 잠금 기간
+Cam kết ván tới|다음 판의 커밋 값
+Không chép được|복사하지 못했습니다
+Máy này đã có hai tài khoản bị khóa vì bào khuyến mãi, nên không nhận được khuyến mãi.|이 기기에서 두 계정이 프로모션 악용으로 잠겨 프로모션을 받을 수 없습니다.
+Bản này đang tắt xác minh số điện thoại.|이 버전에서는 전화번호 인증이 꺼져 있습니다.
 `);

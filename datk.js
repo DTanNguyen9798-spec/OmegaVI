@@ -19,6 +19,7 @@ const CUA_SO = 28, PHUT = 6e4, GIO = 60 * PHUT; // 28 ngay, ngan hon 30 ngay luu
 const LIEN = [{ ma: 'lien', nghi: 10 * PHUT, dai: 12 * GIO }, { ma: 'thuc', nghi: 3 * GIO, dai: 48 * GIO }];
 const DEU = { van: 200, rong: 60, phan: .8 }; // 80% quang nghi giua hai van nam gon trong 60 ms
 const DUOI = { van: 500, dai: 2 * GIO, ti: 2.6 }; // nguoi that thinh thoang ngap ngung lau; may cho ngau nhien (phan bo deu, chuan) thi khong
+const NHA_LAC = { baucua: 9000 }; // nha cai lac theo dong ho 10 giay (g/baucua.js): quang tu day tro len la nhip cua dong ho; ngan hon la goi thang may chu, van xet
 const NGHI_MAY = .01, MAY_CAO = 1e-4, VAN_IT = 20; // moi lan soi, xac suat bao nham BAT KY ai khong qua 1%
 // Thang qua may. x = nhan lai - ti le tra . dat, chia cho muc dat hay mot co chip co dinh nen x > -1. Voi moi l trong (0, 1), exp(l.x - (-ln(1-l) - l).x^2) co ky vong khong qua 1,
 // du nguoi choi doi muc dat hay dung luc nao. Vay xac suat gap tong S va tong binh phuong Q khong qua exp(-(l.S - (-ln(1-l) - l).Q)). Q do ngay tren van da choi, nen mot giai hiem khong bi bao nham.
@@ -78,7 +79,7 @@ function soiNguoi(dong, live, { R, ca, tuDong }, ep = new Set()) {
   }
   // Nhip: tu luc xong van truoc toi luc dat van sau cua cung mot tro. Ban Live theo gio cua ban nen khong tinh
   van.sort((a, b) => a.a - b.a); const nhip = {};
-  for (let i = 1; i < van.length; i++) { const k = van[i].a - van[i - 1].b; if (van[i].tro === van[i - 1].tro && k >= 0 && k < 10 * PHUT) (nhip[van[i].tro] ||= []).push(k); }
+  for (let i = 1; i < van.length; i++) { const k = van[i].a - van[i - 1].b; if (!(k >= NHA_LAC[van[i].tro]) && van[i].tro === van[i - 1].tro && k >= 0 && k < 10 * PHUT) (nhip[van[i].tro] ||= []).push(k); }
   for (const tro in nhip) {
     const l = nhip[tro].sort((a, b) => a - b), n = l.length, o = p => l[Math.floor(p * (n - 1))]; let tot = 0, dau = 0;
     if (n >= DEU.van) for (let i = 0, j = 0; i < n; i++) { while (l[i] - l[j] > DEU.rong) j++; if (i - j + 1 > tot) { tot = i - j + 1; dau = j; } }

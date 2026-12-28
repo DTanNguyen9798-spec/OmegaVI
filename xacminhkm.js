@@ -38,10 +38,11 @@ function nhoMayXoa(store, pid) {
   // Con vu nghi cho xem: giu bam so toi khi xu ly xong vu (xongVu), khong thi xoa tai khoan la tron duoc lan bao co tinh
   if (!nguoi.startsWith('tk:')) q(`INSERT OR REPLACE INTO nr_km_treo SELECT ?1, ?2 WHERE ?1 IN (${VU_CHO})`).run(pid, nguoi);
   for (const b of ['nr_km_sdt', 'nr_km_khoa']) q(`DELETE FROM ${b} WHERE pid = ?`).run(pid);
-  for (const b of ['nr_km_ma', 'nr_km_vp']) q(`UPDATE ${b} SET pid = NULL WHERE pid = ?`).run(pid);
+  q('UPDATE nr_km_vp SET pid = NULL WHERE pid = ?').run(pid);
+  q(`UPDATE nr_km_ma SET pid = NULL WHERE pid = ? AND (tt <> 'dung' OR pid NOT IN (SELECT pid FROM nr_km_treo))`).run(pid); // con vu cho xem thi giu ca cac so cu da xac minh, xongVu bo sau
 }
 // nr_km_nho: nguoi nao nhan khuyen mai nao tren may nao, xoa = 1 la tai khoan do da xoa. nr_km_so: moi so da nhan tung khuyen mai may lan.
-// nr_km_sdt: so da xac minh cua tai khoan dang song (chi ma bam va 3 so cuoi). nr_km_ma: cac ma da gui. nr_km_vp: nhac (nghi), canh cao (canh), bao co tinh (bao). nr_km_khoa: tai khoan do may khoa. nr_km_treo: bam so cua tai khoan da xoa ma con vu nghi cho xem
+// nr_km_sdt: so da xac minh cua tai khoan dang song (chi ma bam va 3 so cuoi). nr_km_ma: cac ma da gui. nr_km_vp: nhac (nghi), canh cao (canh), bao co tinh (bao). nr_km_vpso: cac so khac cua nguoi bi bao co tinh (doi so). nr_km_khoa: tai khoan do may khoa. nr_km_treo: bam so cua tai khoan da xoa ma con vu nghi cho xem
 const taoBang = db => db.exec(`CREATE TABLE IF NOT EXISTS nr_km_nho(may TEXT NOT NULL, so TEXT NOT NULL, km INTEGER NOT NULL, lan INTEGER NOT NULL, xoa INTEGER NOT NULL DEFAULT 0, luc INTEGER NOT NULL, PRIMARY KEY(may, so, km)) WITHOUT ROWID;
   CREATE INDEX IF NOT EXISTS nr_km_nho_so ON nr_km_nho(so);
   CREATE TABLE IF NOT EXISTS nr_km_so(so TEXT NOT NULL, km INTEGER NOT NULL, lan INTEGER NOT NULL, luc INTEGER NOT NULL, PRIMARY KEY(so, km)) WITHOUT ROWID;
@@ -53,6 +54,8 @@ const taoBang = db => db.exec(`CREATE TABLE IF NOT EXISTS nr_km_nho(may TEXT NOT
   CREATE TABLE IF NOT EXISTS nr_km_vp(id INTEGER PRIMARY KEY AUTOINCREMENT, luc INTEGER NOT NULL, pid INTEGER, may TEXT, so TEXT NOT NULL, loai TEXT NOT NULL CHECK(loai IN ('nghi', 'canh', 'bao')), viec TEXT NOT NULL, vu INTEGER, go INTEGER, goAi TEXT, goLy TEXT);
   CREATE INDEX IF NOT EXISTS nr_km_vp_pid ON nr_km_vp(pid);
   CREATE INDEX IF NOT EXISTS nr_km_vp_may ON nr_km_vp(may);
+  CREATE TABLE IF NOT EXISTS nr_km_vpso(vp INTEGER NOT NULL, so TEXT NOT NULL, PRIMARY KEY(vp, so)) WITHOUT ROWID;
+  CREATE INDEX IF NOT EXISTS nr_km_vpso_so ON nr_km_vpso(so);
   CREATE TABLE IF NOT EXISTS nr_km_khoa(pid INTEGER PRIMARY KEY, luc INTEGER NOT NULL, vi TEXT NOT NULL);
   CREATE TABLE IF NOT EXISTS nr_km_treo(pid INTEGER PRIMARY KEY, so TEXT NOT NULL);
   DROP TRIGGER IF EXISTS nr_km_mokhoa; DROP TRIGGER IF EXISTS nr_km_xoanguoi;
@@ -72,6 +75,10 @@ function gan({ store, Err, lim, player, viec, reason, bao, dung, tenNg, laDev = 
     const m = bamDau(khoa, 't', v); if (co(q, 'dtk_dau')) q("INSERT INTO dtk_dau VALUES(?, 't', ?, ?) ON CONFLICT DO UPDATE SET ngay = excluded.ngay").run(pid, m, new Date().toLocaleDateString('sv'));
     return [m, ...cu.filter(x => x !== m)];
   }
+  // May dang dung trong cac may cua layMay: theo cookie dang gui. Khong co cookie thi khong biet dang o may nao, xet het de go cookie khong thanh cach lach
+  const dangDung = (c, may) => docMay(c.req) ? may.slice(0, 1) : may;
+  // May da co hai tai khoan dang bi khoa vi bao co tinh: tinh may ho da nhan khuyen mai va may ghi trong canh cao
+  const mayBao = m => q("SELECT pid FROM nr_km_khoa WHERE vi = 'bao'").all().filter(({ pid }) => q('SELECT 1 FROM nr_km_nho WHERE may = ? AND so = ?').get(m, nguoiCua(store, pid)) || q('SELECT 1 FROM nr_km_vp WHERE may = ? AND pid = ?').get(m, pid)).length >= 2;
   // May nay da du nguoi nhan va nguoi nay khong nam trong do. bo: ma tam cua chinh tai khoan, se nhap vao so dien thoai
   const dayMay = (may, nguoi, bo = nguoi) => may.find(m => { const ds = q('SELECT DISTINCT so FROM nr_km_nho WHERE may = ?').all(m).map(x => x.so).filter(x => x !== bo); return !ds.includes(nguoi) && ds.length >= NGUOI_MAY; });
   // Da nhan khuyen mai km may lan, tinh ca lan cua cung so va cua tai khoan da xoa tren cung may. Da xac minh so thi tai khoan xoa co so KHAC la nguoi khac
@@ -100,25 +107,25 @@ function gan({ store, Err, lim, player, viec, reason, bao, dung, tenNg, laDev = 
     loi(403, `${cau} Cảnh cáo lần ${n} trên ${KHOA_LAN}. ${THU_LAI}`, { canh: n }, ghi);
   }
   // Lan bao co tinh cua nguoi nay: theo tai khoan, theo so, va cua tai khoan da xoa tren cung may
-  const dsBao = pid => { const so = nguoiCua(store, pid), may = mayCua(store, pid); return q(`SELECT id, luc FROM nr_km_vp WHERE loai = 'bao' AND go IS NULL AND luc > ? AND (pid = ? OR so = ? OR pid IS NULL AND may IN (${oHoi(may)})${laTk(so) ? '' : " AND so LIKE 'tk:%'"})`).all(Date.now() - GIU, pid, so, ...may); };
+  const dsBao = pid => { const so = nguoiCua(store, pid), may = mayCua(store, pid); return q(`SELECT id, luc FROM nr_km_vp WHERE loai = 'bao' AND go IS NULL AND luc > ? AND (pid = ? OR so = ? OR id IN (SELECT vp FROM nr_km_vpso WHERE so = ?) OR pid IS NULL AND may IN (${oHoi(may)})${laTk(so) ? '' : " AND so LIKE 'tk:%'"})`).all(Date.now() - GIU, pid, so, so, ...may); };
   // Vu mo truoc lan xac nhan gan nhat la cung mot dot: chua kip biet minh bi canh cao, khong dem them
   function baoCoTinh(pid, vu) {
     const cu = dsBao(pid); if (cu.length && vu.luc <= Math.max(...cu.map(x => x.luc))) return { lan: cu.length, dem: false, khoa: false };
-    const daXoa = /^da_xoa_/.test(tenNg(pid)); ghiVp(daXoa ? null : pid, mayCua(store, pid)[0] ?? null, nguoiCua(store, pid), 'bao', 'bao', vu.id);
+    const daXoa = /^da_xoa_/.test(tenNg(pid)); const vp = ghiVp(daXoa ? null : pid, mayCua(store, pid)[0] ?? null, nguoiCua(store, pid), 'bao', 'bao', vu.id).lastInsertRowid;
+    q("INSERT OR IGNORE INTO nr_km_vpso SELECT ?, so FROM nr_km_ma WHERE pid = ? AND tt = 'dung'").run(vp, pid); // so cu da xac minh trong 30 ngay
     const lan = cu.length + 1; return { lan, dem: true, khoa: lan >= KHOA_LAN && !daXoa && khoaTk(pid, 'bao', `Bị xác nhận bào khuyến mãi cố tình ${lan} lần`) };
   }
 
   // ===== Kiem truoc khi nhan, ghi sau khi nhan =====
-  function kiem(c, p, ct) { // tra ve cac may de ghiNhan ghi
+  function kiem(c, p, ct) { // tra ve may dang dung de ghiNhan ghi: may chi moi dang nhap ma khong nhan o do thi khong mat cho
     if (bat && !nha.sanSang) loi(503, 'Khuyến mãi chưa mở vì chưa có dịch vụ gửi mã xác minh.');
     if (bat && !daXacMinh(p.id)) loi(403, 'Cần xác minh số điện thoại trước khi nhận khuyến mãi.', { canSdt: true });
-    const may = layMay(c, p.id); // chi may dang dung
+    const may = layMay(c, p.id), dang = dangDung(c, may);
     // Chu dong (26/12): may da co hai tai khoan bi khoa vi bao co tinh thi khong ai tren may do nhan khuyen mai nua; mot tai khoan bi khoa thi van nhan duoc
-    const baoMay = may.slice(0, 1).some(m => q("SELECT COUNT(DISTINCT k.pid) n FROM nr_km_khoa k WHERE k.vi = 'bao' AND k.pid IN (SELECT DISTINCT pid FROM nr_km_vp WHERE may = ?)").get(m).n >= 2);
-    if (baoMay) loi(403, 'Máy này đã có hai tài khoản bị khóa vì bào khuyến mãi, nên không nhận được khuyến mãi. Liên hệ hỗ trợ.', { khoa: false });
-    if (dayMay(may.slice(0, 1), nguoiCua(store, p.id))) viPham(p, may, 'vuot');
+    if (dang.some(mayBao)) loi(403, 'Máy này đã có hai tài khoản bị khóa vì bào khuyến mãi, nên không nhận được khuyến mãi. Liên hệ hỗ trợ.', { khoa: false });
+    if (dayMay(dang, nguoiCua(store, p.id))) viPham(p, may, 'vuot');
     for (const x of ct) if (luot(p.id, x.id, may) >= x.lan) viPham(p, may, 'lai');
-    return may;
+    return dang;
   }
   const themSo = (so, km, n) => q('INSERT INTO nr_km_so VALUES(?, ?, ?, ?) ON CONFLICT DO UPDATE SET lan = lan + excluded.lan, luc = excluded.luc').run(so, km, n, Date.now());
   function ghiNhan(pid, may, ds) {
@@ -135,7 +142,7 @@ function gan({ store, Err, lim, player, viec, reason, bao, dung, tenNg, laDev = 
       const sdt = require('./dangky.js').chuanSo(c.body.so), pid = c.player.id, nay = Date.now(); if (!sdt) loi(400, 'Số điện thoại chưa đúng. Nhập số di động Việt Nam, ví dụ 0912 345 678.');
       const so = bamSo(khoa, sdt), duoi = sdt.slice(-3); if (daXacMinh(pid)?.so === so) return { xong: true, duoi };
       lim.take(`kmma:${c.ip}`, 60, 3600000); const may = layMay(c, pid), cua = `(pid = ? OR may = ?) AND ${SONG}`;
-      if (dayMay(may, so, bamTk(khoa, pid))) viPham(c.player, may, 'vuot'); // khong ton tin nhan cho so chac chan khong nhan duoc
+      if (dayMay(dangDung(c, may), so, bamTk(khoa, pid))) viPham(c.player, may, 'vuot'); // khong ton tin nhan cho so chac chan khong nhan duoc
       const con = MA_NGHI - (nay - (q(`SELECT MAX(luc) n FROM nr_km_ma WHERE ${cua}`).get(pid, may[0]).n ?? 0)); if (con > 0) loi(429, `Đợi ${Math.ceil(con / 1000)} giây rồi xin mã khác.`);
       if (dem(`SELECT COUNT(*) n FROM nr_km_ma WHERE ${cua} AND luc > ?`, pid, may[0], nay - NGAY) >= MA_NGAY) viPham(c.player, may, 'guilai');
       const soKhac = (cot, v) => dem(`SELECT COUNT(DISTINCT so) n FROM nr_km_ma WHERE ${cot} = ? AND so <> ? AND ${SONG} AND luc > ?`, v, so, nay - 30 * NGAY);
@@ -153,12 +160,15 @@ function gan({ store, Err, lim, player, viec, reason, bao, dung, tenNg, laDev = 
       if (!bat || !nha.sanSang || !x) loi(400, sai);
       if (!/^\d{6}$/.test(ma) || !crypto.timingSafeEqual(mucMa(x.id).update(ma).digest(), Buffer.from(x.bam, 'hex'))) loi(400, sai, undefined, () => q('UPDATE nr_km_ma SET sai = sai + 1 WHERE id = ?').run(x.id));
       const chu = q('SELECT pid, nha FROM nr_km_sdt WHERE so = ?').get(x.so); if (chu && chu.pid !== pid && chu.nha === nha.ma) loi(409, 'Số này đang dùng cho tài khoản khác.', undefined, () => q("UPDATE nr_km_ma SET tt = 'bo' WHERE id = ?").run(x.id));
-      const tk = bamTk(khoa, pid), dau = nguoiCua(store, pid) === tk;
+      const tk = bamTk(khoa, pid), dau = nguoiCua(store, pid) === tk, cu = nguoiCua(store, pid), bao = q("SELECT id FROM nr_km_vp WHERE loai = 'bao' AND (pid = ? OR so = ? OR id IN (SELECT vp FROM nr_km_vpso WHERE so = ?))").all(pid, cu, cu); // khong lay lan cua nguoi khac tung dung chung may
       q('DELETE FROM nr_km_sdt WHERE pid = ? OR so = ?').run(pid, x.so); q('INSERT INTO nr_km_sdt VALUES(?, ?, ?, ?, ?)').run(pid, x.so, x.duoi, nha.ma, Date.now()); q("UPDATE nr_km_ma SET tt = 'dung' WHERE id = ?").run(x.id);
       if (dau) { // so dau tien cua tai khoan: nhung gi da ghi theo ma tai khoan chuyen sang so, khong thanh hai nguoi
         for (const y of q('SELECT km, COUNT(*) n FROM nr_km WHERE pid = ? GROUP BY km').all(pid)) themSo(x.so, y.km, y.n);
         q('UPDATE OR REPLACE nr_km_nho SET so = ? WHERE so = ?').run(x.so, tk); q('UPDATE nr_km_vp SET so = ? WHERE so = ?').run(x.so, tk);
       }
+      for (const y of bao) q('INSERT OR IGNORE INTO nr_km_vpso VALUES(?, ?)').run(y.id, x.so); // lan bao co tinh theo sang so moi, khong thi doi so roi xoa tai khoan la tron duoc
+      if (!dau) for (const y of q('SELECT km, COUNT(*) n FROM nr_km WHERE pid = ? GROUP BY km').all(pid)) // doi so: so moi mang theo khuyen mai da nhan, khong thi doi so, xoa tai khoan roi dang ky lai bang so moi la nhan lai duoc
+        q('INSERT INTO nr_km_so VALUES(?, ?, ?, ?) ON CONFLICT DO UPDATE SET lan = MAX(lan, excluded.lan), luc = excluded.luc').run(x.so, y.km, y.n, Date.now());
       return { duoi: x.duoi };
     }),
     // Go: { id } mot dong, hoac { pid } moi dong cua tai khoan. Tai khoan do may khoa, ca canh cao lan bao co tinh deu con duoi ba lan thi mo lai; khoa do quan tri bam (ke ca bam de len khoa cua may) thi khong dung toi
@@ -174,14 +184,14 @@ function gan({ store, Err, lim, player, viec, reason, bao, dung, tenNg, laDev = 
   };
   function don() {
     const moc = Date.now() - GIU; for (const b of ['nr_km_nho', 'nr_km_so', 'nr_km_vp']) q(`DELETE FROM ${b} WHERE luc < ?`).run(moc);
-    q('DELETE FROM nr_km_ma WHERE luc < ?').run(Date.now() - 30 * NGAY);
+    q('DELETE FROM nr_km_vpso WHERE vp NOT IN (SELECT id FROM nr_km_vp)').run(); q('DELETE FROM nr_km_ma WHERE luc < ?').run(Date.now() - 30 * NGAY);
   }
   store.tx(don); const hen = setInterval(() => { if (db.isOpen === false) return clearInterval(hen); try { store.tx(don); } catch (e) { console.error('xacminhkm', e); } }, 36e5); hen.unref();
   return {
-    routes, kiem, ghiNhan, luot, baoCoTinh, xongVu: () => q(`DELETE FROM nr_km_treo WHERE pid NOT IN (${VU_CHO})`).run(), dong: () => clearInterval(hen),
-    cua(pid) { // trang nguoi choi
+    routes, kiem, ghiNhan, luot, baoCoTinh, xongVu: () => { q(`UPDATE nr_km_ma SET pid = NULL WHERE pid IN (SELECT pid FROM nr_km_treo WHERE pid NOT IN (${VU_CHO}))`).run(); q(`DELETE FROM nr_km_treo WHERE pid NOT IN (${VU_CHO})`).run(); }, dong: () => clearInterval(hen),
+    cua(pid, req) { // trang nguoi choi
       const may = mayCua(store, pid), nhac = q("SELECT viec FROM nr_km_vp WHERE pid = ? AND loai <> 'bao' AND go IS NULL ORDER BY id DESC LIMIT 1").get(pid), canh = demCanh(pid, may), b = dsBao(pid).length;
-      const full = !!dayMay(may.slice(0, 1), nguoiCua(store, pid)); // may dang dung da du hai nguoi thi an nut nhan
+      const v = req && docMay(req), full = !!dayMay(v ? [bamDau(khoa, 't', v)] : may, nguoiCua(store, pid)); // may dang dung da du hai nguoi thi an nut nhan
       return { can: bat, san: nha.sanSang, duoi: daXacMinh(pid)?.duoi ?? null, full, nhac: [nhac && `${CAU_VIEC[nhac.viec]}${canh ? ` Cảnh cáo lần ${canh} trên ${KHOA_LAN}.` : ''} ${THU_LAI}`, b && `Thưởng đã bị bỏ vì bào khuyến mãi. Cảnh cáo lần ${b} trên ${KHOA_LAN}. Lần ${KHOA_LAN} khóa tài khoản.`].filter(Boolean) };
     },
     quanTri: () => ({ sms: { bat, nha: nha.ten, sanSang: nha.sanSang }, khoaLan: KHOA_LAN,

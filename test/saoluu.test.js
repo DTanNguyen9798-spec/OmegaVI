@@ -1,7 +1,7 @@
 // Sao luu tu dong va canh bao ra ngoai. Chi dung thu muc tam va ham gui gia: khong gui gi ra mang
 const test = require('node:test'), assert = require('node:assert'), fs = require('node:fs'), os = require('node:os'), path = require('node:path');
 const { spawn, spawnSync } = require('node:child_process'), { taoDev, congCu, lichDev } = require('../dev.js');
-const { create, openDb } = require('../server.js'), { saoLuu, saoLuuPhu, chepThuHai, chepPhu, kiemBanSao, denHan, lenLich } = require('../saoluu.js'), { taoGui } = require('../canhbao.js'), { cauHinh } = require('../cauhinh.js');
+const { create, openDb } = require('../server.js'), { chepDat, saoLuu, saoLuuPhu, chepThuHai, chepPhu, kiemBanSao, denHan, lenLich } = require('../saoluu.js'), { taoGui } = require('../canhbao.js'), { cauHinh } = require('../cauhinh.js');
 const rac = []; process.on('exit', () => rac.forEach(d => fs.rmSync(d, { recursive: true, force: true }))); // Windows khong xoa duoc tep dang mo: don sau khi moi kho da dong
 const tam = () => { const d = fs.mkdtempSync(path.join(os.tmpdir(), 'sl-')); rac.push(d); return d; };
 const mo = (t, dir) => { const s = openDb(dir); t.after(() => s.db.close()); return s; };
@@ -24,6 +24,13 @@ test('sao lưu: tệp hỏng hay rỗng không qua được khôi phục thử',
   for (const nd of ['', 'không phải cơ sở dữ liệu '.repeat(100)]) { fs.writeFileSync(f, nd); assert.throws(() => kiemBanSao(openDb, f, dir)); }
 });
 
+test('--thu-khoi-phuc: tệp chép thiếu, rỗng hay lạ thì mã 1 và một câu dễ hiểu, không in vết lỗi của Node', t => {
+  const dir = tam(t), store = mo(t, dir); store.audit('sep', 'Thử', ''); const { tep } = saoLuu({ store, openDb, dir, giu: 1, now: T }), f = path.join(dir, 'thieu.db'), nd = fs.readFileSync(tep);
+  const thu = b => { fs.writeFileSync(f, b); return spawnSync(process.execPath, ['server.js', '--thu-khoi-phuc', f], { cwd: path.join(__dirname, '..'), env: { ...process.env, OMEGAVI_DATA: dir }, encoding: 'utf8' }); };
+  assert.equal(thu(nd).status, 0);
+  for (const b of [nd.subarray(0, nd.length >> 1), '', 'không phải cơ sở dữ liệu '.repeat(100)]) { const r = thu(b); assert.equal(r.status, 1); assert.match(r.stderr, /Bản sao này KHÔNG dùng được/); assert.doesNotMatch(r.stderr, /\n\s+at /); }
+});
+
 test('sao lưu: bản mới không đạt thì giữ nguyên bản cũ; nhật ký đứt thì không bỏ bản nào', t => {
   const dir = tam(t), store = mo(t, dir); store.audit('sep', 'Thử', '');
   saoLuu({ store, openDb, dir, giu: 1, now: T }); const cu = ds(dir);
@@ -32,6 +39,14 @@ test('sao lưu: bản mới không đạt thì giữ nguyên bản cũ; nhật k
   store.db.exec("DROP TRIGGER audit_upd; UPDATE audit SET detail = 'sửa lén'");
   const r = saoLuu({ store, openDb, dir, giu: 1, now: T + 2 * GIO });
   assert.equal(r.nk.hong, 1); assert.equal(ds(dir).length, 2);
+});
+
+test('sao lưu: nhật ký bị sửa đúng dòng cuối thì bản cũ đứt cùng chỗ vẫn được dọn, bản lành còn nguyên', t => {
+  const dir = tam(t), dich = tam(t), store = mo(t, dir); for (let i = 1; i <= 5; i++) store.audit('sep', 'Thử', String(i));
+  const lan = i => { const r = saoLuu({ store, openDb, dir, giu: 2, now: T + i * GIO }); chepThuHai({ dir, tep: r.tep, dich, giu: 2, hong: r.nk.hong }); return r; };
+  for (let i = 0; i < 3; i++) lan(i); const lanh = ds(dir); assert.equal(lanh.length, 2);
+  store.db.exec("DROP TRIGGER audit_upd; UPDATE audit SET detail = 'sửa lén' WHERE id = 5"); let r; for (let i = 3; i < 9; i++) r = lan(i);
+  assert.equal(r.nk.hong, 5); for (const d of [dir, dich]) { const con = tuDong(d === dir ? path.join(dir, 'sao-luu') : dich); assert.equal(con.length, 4); for (const x of lanh) assert.ok(con.includes(x)); }
 });
 
 test('sao lưu: theo lịch, chưa đến hạn thì không chép thêm, thất bại thì báo', t => {
@@ -211,4 +226,59 @@ test('thư mục thứ hai: ổ đích treo thì máy chủ vẫn tắt được
   const dir = tam(t), dich = tam(t), tep = path.join(dir, 'tu-dong-treo.db'); assert.equal(spawnSync('mkfifo', [tep]).status, 0); // doc ong khong ai ghi: treo mai nhu o mang mat ket noi
   const ma = `const p = require(${JSON.stringify(path.join(__dirname, '..', 'saoluu.js'))}).chepPhu(${JSON.stringify({ dir, tep, dich, giu: 1, hong: null })}); p.catch(() => {}); setTimeout(() => { p.dung(); process.exit(0); }, 1500);`;
   const r = spawnSync(process.execPath, ['-e', ma], { timeout: 15000, killSignal: 'SIGKILL' }); assert.deepEqual([r.status, r.signal], [0, null]);
+});
+
+test('chép tay: bị ngắt giữa chừng hay không đạt thì không để lại tệp mang tên thật; đồ dở quá một giờ mới dọn', { skip: process.platform === 'win32' }, async t => {
+  const dir = tam(t), store = mo(t, dir), ra = path.join(dir, 'sao-luu'), env = { ...process.env, OMEGAVI_DATA: dir }, SV = path.join(__dirname, '..', 'server.js');
+  store.db.exec('CREATE TABLE rac(x BLOB)'); for (let i = 0; i < 80; i++) store.q('INSERT INTO rac VALUES(randomblob(1000000))').run();
+  const p = spawn(process.execPath, [SV, '--sao-luu'], { env, stdio: 'ignore' }), het = new Promise(r => p.on('exit', (_, th) => r(th)));
+  const h = setInterval(() => { try { if (fs.readdirSync(ra).some(x => fs.statSync(path.join(ra, x)).size > 1e6)) p.kill('SIGKILL'); } catch {} }, 1);
+  const th = await het; clearInterval(h); assert.equal(th, 'SIGKILL', 'phải ngắt được giữa chừng');
+  const dodang = ds(dir); assert.ok(dodang.length); assert.deepEqual(dodang.filter(x => x.endsWith('.db')), []);
+  assert.throws(() => chepDat({ store, openDb: () => { throw new Error('hỏng'); }, dir, dau: 'omegavi' }), /hỏng/); assert.deepEqual(ds(dir), dodang, 'tệp còn mới có thể đang được ghi: không dọn');
+  const xua = new Date(Date.now() - 2 * GIO); for (const x of dodang) fs.utimesSync(path.join(ra, x), xua, xua);
+  const r = spawnSync(process.execPath, [SV, '--sao-luu'], { env, encoding: 'utf8' }); assert.equal(r.status, 0, r.stderr);
+  assert.equal(ds(dir).length, 1); assert.match(ds(dir)[0], /^omegavi-.*Z\.db$/); assert.equal(kiemBanSao(openDb, path.join(ra, ds(dir)[0]), dir).ok, 'ok');
+});
+
+test('nhật ký đứt: bản cũ không tăng mãi, vẫn giữ N bản mới nhất, mọi bản còn liền mạch hay không chắc, bản chép tay và tệp lạ', t => {
+  for (const matKhoa of [false, true]) {
+    const dir = tam(t), dich = tam(t), la = ['omegavi-2020-01-01T00-00-00-000Z.db', 'tu-dong-2020-01-01.db']; let s = openDb(dir);
+    const lan = i => { s.audit('sep', 'Thử', `dòng ${i}`); const r = saoLuu({ store: s, openDb, dir, giu: 2, now: T + i * GIO }); chepThuHai({ dir, tep: r.tep, dich, giu: 2, hong: r.nk.hong }); return r; };
+    const lanh = [0, 1, 2].map(lan).slice(1).map(r => path.basename(r.tep)); for (const x of la) for (const d of [path.join(dir, 'sao-luu'), dich]) fs.writeFileSync(path.join(d, x), 'x');
+    // Mat tep khoa: ban cu khong kiem duoc nua nen la "khong chac". Bi sua len: ban cu van lien mach
+    if (matKhoa) { s.db.close(); fs.rmSync(path.join(dir, 'khoa-bi-mat')); s = openDb(dir); } else s.db.exec("DROP TRIGGER audit_upd; UPDATE audit SET detail = 'sửa lén' WHERE id = 1");
+    const ra = [3, 4, 5, 6, 7, 8].map(lan); s.db.close(); assert.equal(ra[5].nk.hong, 1);
+    const con = [...la, ...lanh, ...ra.slice(-2).map(r => path.basename(r.tep))].sort();
+    assert.deepEqual(ds(dir), con, `mất khóa: ${matKhoa}`); assert.deepEqual(tuDong(dich), con);
+    // Khong con tep khoa thi khong biet ban nao da dut: khong bo gi
+    fs.rmSync(path.join(dir, 'khoa-bi-mat')); const moi = path.join(dich, 'tu-dong-2026-12-25T00-00-00-000Z.db'); fs.copyFileSync(ra[5].tep, path.join(dir, path.basename(moi)));
+    assert.deepEqual(chepThuHai({ dir, tep: path.join(dir, path.basename(moi)), dich, giu: 1, hong: 1 }).xoa, []); assert.equal(fs.existsSync(path.join(dir, 'khoa-bi-mat')), false);
+  }
+});
+
+test('thư mục thứ hai: tắt máy giữa lúc chép thì mở lại chép bù bản mới nhất một lần, đã có thì thôi, không bỏ bản nào', async t => {
+  const dir = tam(t), dich = tam(t), store = mo(t, dir), bao = [], goi = []; fs.writeFileSync(path.join(dich, 'tu-dong-2020-01-01T00-00-00-000Z.db'), 'x');
+  const lich = chep => lenLich({ store, openDb, dir, gio: 24, giu: 1, bao: (...a) => bao.push(a), log: im, thuHai: dich, chep: x => { goi.push(x); return chep(x); } })();
+  lich(() => { const p = new Promise(() => {}); p.dung = () => {}; return p; }); assert.equal(tuDong(dich).length, 1);
+  lich(chepThuHai); assert.deepEqual(tuDong(dich), ['tu-dong-2020-01-01T00-00-00-000Z.db', ...ds(dir)]); assert.deepEqual([goi.length, ds(dir).length, bao], [2, 1, []]);
+  assert.equal((await chepPhu(goi[1])).roi, true);
+});
+
+test('chép sang thư mục thứ hai: không đụng tệp dở của tiến trình khác đang chép cùng bản, tệp dở cũ thì dọn', async t => {
+  const dir = tam(t), dich = tam(t), store = mo(t, dir), r = saoLuu({ store, openDb, dir, giu: 3 }), ten = path.basename(r.tep);
+  const dang = path.join(dich, ten + '.tam'), khac = path.join(dich, `${ten}.99999.tam`), cu = path.join(dich, `${ten}.88888.tam`); for (const f of [dang, khac, cu]) fs.writeFileSync(f, 'dang chep'); fs.utimesSync(cu, 1, 1);
+  assert.equal(chepThuHai({ dir, tep: r.tep, dich }).tep, path.join(dich, ten)); for (const f of [dang, khac]) assert.equal(fs.readFileSync(f, 'utf8'), 'dang chep'); assert.equal(fs.existsSync(cu), false);
+});
+
+test('sao lưu: bản mang giờ tương lai (đồng hồ từng sai) không chiếm chỗ bản thật, được giữ và báo', t => {
+  const dir = tam(t), store = mo(t, dir), sai = [T + 9e10, T + 9e10 + GIO].map(now => path.basename(saoLuu({ store, openDb, dir, giu: 3, now }).tep));
+  const ra = [0, 1, 2, 3, 4].map(i => saoLuu({ store, openDb, dir, giu: 3, now: T + i * GIO }));
+  assert.deepEqual(ds(dir), [...ra.slice(-3).map(r => path.basename(r.tep)), ...sai].sort()); assert.deepEqual(ra[4].giuLai.sort(), sai);
+});
+
+test('thư mục thứ hai: mở máy đúng lúc đến hạn mà bản chính hỏng thì vẫn chép bù bản tốt gần nhất', t => {
+  const dir = tam(t), dich = tam(t), store = mo(t, dir), r = saoLuu({ store, openDb, dir, giu: 3, now: Date.now() - 48 * GIO }), bao = [];
+  lenLich({ store, openDb, dir, gio: 24, giu: 3, bao: (...a) => bao.push(a), log: im, thuHai: dich, chep: chepThuHai, lam: () => { throw new Error('thử hỏng'); } })();
+  assert.deepEqual(tuDong(dich), [path.basename(r.tep)]); assert.match(bao[0][2], /thử hỏng/);
 });

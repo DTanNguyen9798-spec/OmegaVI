@@ -63,3 +63,8 @@ dialog.g-maubinh{width:min(94vw,560px);padding:12px 10px;border:2px solid #c99a4
   .g-maubinh .chips button{width:46px;height:46px;font-size:14px}
 }
 .g-maubinh .mb-toi .la:disabled{touch-action:auto} /* bai da khoa thi vuot de cuon duoc */
+/* Man hep (320px dung, 568x320 ngang): hang bai cua minh duoi 40px. Thu cot nha cai va khe, bai nha cai la ban khong cham duoc */
+@media (max-width:359px),(max-height:340px) and (orientation:landscape){
+  .g-maubinh .mb-hang{column-gap:5px;grid-template-columns:minmax(0,1fr) 16%}
+  .g-maubinh .mb-toi{gap:3px}
+}

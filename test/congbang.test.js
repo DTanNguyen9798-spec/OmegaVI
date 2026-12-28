@@ -377,6 +377,9 @@ test('Casino Live no hu (DEV): moi nguoi moi van mot luot, rut tu hat da cam ket
   // Bao cao tinh ca hu; gioi han thua thi khong tinh hu la thang
   const n = app.q("SELECT SUM(dat) dat, SUM(tra) tra, SUM(hu) hu FROM lv_cuoc WHERE pid = ? AND tra IS NOT NULL").get(ds[0].id), nn = app.q("SELECT SUM(dat) dat, SUM(tra) tra FROM tro_nguoi WHERE pid = ? AND tro = 'longho'").get(ds[0].id); assert.deepEqual([nn.dat, nn.tra], [n.dat, n.tra]);
   assert.equal(app.q('SELECT tra FROM gh_tra WHERE pid = ?').get(ds[0].id)?.tra ?? 0, n.tra - n.hu);
+  // Mat bang gh_tra thi dung lai tu so van: cung khong tinh hu la thang
+  const doc = () => app.q('SELECT pid, tra FROM gh_tra WHERE tra > 0 ORDER BY pid').all().map(x => ({ ...x })), cu = doc(); app.q('DROP TABLE gh_tra').run();
+  require('../dev/gioihan.js').taoGioiHan({ store: app, Err: Error, player: x => x, day: () => new Date().toLocaleDateString('sv') }); assert.deepEqual(doc(), cu);
   const { taoCanSoi } = require('../dev/cansoi.js'); app.tx(() => {}); assert.ok(!(await taoCanSoi({ store: app, Err: Error, admin: x => x, casino: app.casino }).soi()).some(x => /Live/.test(x)));
   const live = await mo(t, require('../server.js').create, {}); assert.equal(live.app.q("SELECT COUNT(*) n FROM pragma_table_info('lv_cuoc') WHERE name IN ('hu', 'huThu')").get().n, 0);
   });

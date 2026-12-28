@@ -80,8 +80,10 @@ function gan({ store, Err, mine, putW, player, admin, qt, bao, lim, canDuyet = I
   const cau = () => { const r = q('SELECT json FROM dt_cau').get(); return r ? JSON.parse(r.json) : structuredClone(MAC_DINH); };
   const luuCau = c => q('INSERT INTO dt_cau VALUES(1, ?) ON CONFLICT(id) DO UPDATE SET json = excluded.json').run(JSON.stringify(c));
   // Hop dong kem so ky da tra
-  const hopDong = (dk = '', ...a) => q(`SELECT m.*, (SELECT COUNT(*) FROM dt_tra t WHERE t.mua = m.id) daKy, (SELECT TOTAL(so) FROM dt_tra t WHERE t.mua = m.id) daTra FROM dt_mua m ${dk} ORDER BY m.id DESC`).all(...a);
-  const conNo = m => tongTra(m) - m.daTra;
+  // Chu da xoa tai khoan (ten nhu daXoa o cuahang.js): khong ai nhan duoc nua nen khong con no (boNo)
+  const conChu = b => `EXISTS(SELECT 1 FROM players p WHERE p.id = ${b}.pid AND p.name NOT GLOB 'da_xoa_*')`; // tra theo khoa chinh, xoa han (ban Dev) cung tinh la khong con chu
+  const hopDong = (dk = '', ...a) => q(`SELECT m.*, NOT ${conChu('m')} boNo, (SELECT COUNT(*) FROM dt_tra t WHERE t.mua = m.id) daKy, (SELECT TOTAL(so) FROM dt_tra t WHERE t.mua = m.id) daTra FROM dt_mua m ${dk} ORDER BY m.id DESC`).all(...a);
+  const conNo = m => m.boNo ? 0 : tongTra(m) - m.daTra;
   // Suat dem theo ma goi, ca hop dong da xong: xoa goi roi tao lai cung ma thi khong ban lai suat cu
   const daBan = id => q('SELECT COUNT(*) n FROM dt_mua WHERE goi = ?').get(id).n, conSuat = g => Math.max(0, g.suat - daBan(g.id));
   const conSinh = g => conSuat(g) * Math.max(0, laiChip(g)), tongSinh = c => c.goi.reduce((s, g) => s + conSinh(g), 0); // chip goi con co the sinh ra, dem ca khi dang tat nen bat lai khong tinh nua
@@ -99,7 +101,7 @@ function gan({ store, Err, mine, putW, player, admin, qt, bao, lim, canDuyet = I
     luuCau(c); audit('(máy chủ)', 'Thêm số suất cho gói đầu tư', c.goi.map(g => `${g.id}: ${vi(g.suat)}`).join(', '));
     if (tat.length) { const nd = `Gói đầu tư có từ trước còn có thể sinh quá nhiều chip mà chưa ai duyệt nên đã tắt: ${tat.join(', ')}. Đặt lại số suất ở trang Đầu tư mô phỏng để bán tiếp.`; audit('(máy chủ)', 'Tạm tắt gói đầu tư', nd); bao?.('dt_cu', true, nd); }
   });
-  const tongNo = () => q('SELECT TOTAL(ky * moiKy + cuoi) n FROM dt_mua').get().n - q('SELECT TOTAL(so) n FROM dt_tra').get().n;
+  const tongNo = () => q(`SELECT TOTAL(ky * moiKy + cuoi) n FROM dt_mua m WHERE ${conChu('m')}`).get().n - q(`SELECT TOTAL(so) n FROM dt_tra t WHERE ${conChu('t')}`).get().n;
 
   // Do thi mo phong: ham cua phut (ai hoi cung ra nhu nhau) cong cac lan quan tri day
   // Chi so tung phut tu p0 toi p1; cac lan day cong don mot luot nen chuoi dai van re
@@ -181,7 +183,7 @@ function gan({ store, Err, mine, putW, player, admin, qt, bao, lim, canDuyet = I
       for (const m of ds) {
         const h = toiHan(m, nay), t = theo[m.goi] ||= { goi: m.goi, ten: m.ten, ban: 0, chay: 0, vao: 0, daTra: 0, conNo: 0 };
         t.ban++; t.vao += m.gia; t.daTra += m.daTra; t.conNo += conNo(m); if (conNo(m) > 0) t.chay++;
-        vao += m.gia; daTra += m.daTra; conPhaiTra += conNo(m); denHan += den(m, h) - m.daTra;
+        vao += m.gia; daTra += m.daTra; conPhaiTra += conNo(m); if (m.boNo) continue; denHan += den(m, h) - m.daTra;
         for (let i = h + 1; i <= m.ky; i++) { const d = Math.floor((m.at + i * m.phut * 60000 - nay) / NGAY); if (d < 30) duBao[Math.max(0, d)] += soKy(m, i); }
       }
       const ten = Object.fromEntries(q('SELECT id, name FROM players').all().map(p => [p.id, p.name]));

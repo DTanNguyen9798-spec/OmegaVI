@@ -6,6 +6,7 @@
 Dung lai luoi, net ve, den va may anh cua baucua_xx.py (khong sua tep do).
 """
 import os, sys
+sys.exit('KHONG CHAY NUA: la bai khong dung hinh nguoi (docs/bo-hinh-nguoi-la-bai.md). J Q K dung longho_bai.py.')
 _D = os.path.dirname(os.path.abspath(__file__))
 _CAN = sys.argv[2] if len(sys.argv) > 2 else 'het'
 _XUAT = 'xuat' in sys.argv[3:]

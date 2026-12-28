@@ -1,6 +1,6 @@
 // LIVE theo DANH SACH CHO PHEP: thua mot tep, mot duong API hay mot tep trong goi la bao loi
 const test = require('node:test'), assert = require('node:assert'), fs = require('node:fs'), os = require('node:os'), path = require('node:path'), net = require('node:net'), vm = require('node:vm'), crypto = require('node:crypto');
-const { spawn, spawnSync } = require('node:child_process'), { create } = require('../server.js'), { TRANG, G, MAYCHU } = require('../tep-live.js'), { dongGoi } = require('../dong-goi.js');
+const { spawn, spawnSync } = require('node:child_process'), { create } = require('../server.js'), { TRANG, G, MAYCHU } = require('../tep-live.js'), { dongGoi, CAM } = require('../dong-goi.js');
 // Windows: tep co so du lieu vua dong co the con bi giu mot luc. Chi bo qua dung ba ma loi nay va chi o buoc don thu muc tam
 const donTam = d => { try { fs.rmSync(d, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 }); } catch (e) { if (!['EPERM', 'EBUSY', 'ENOTEMPTY'].includes(e.code)) throw e; } };
 const ROOT = path.join(__dirname, '..'), tam = t => { const d = fs.mkdtempSync(path.join(os.tmpdir(), 'tl-')); t.after(() => donTam(d)); return d; };
@@ -82,6 +82,10 @@ test('gói LIVE chạy thật: tài khoản thứ tư cùng mạng bị hỏi ca
     assert.equal((await goi('kp/dat', { name: 'nguoi_0', ma: dk[1].maKhoiPhuc, moi: 'mat-khau-moi-2' })).st, 400); assert.equal((await goi('kp/dat', { name: 'nguoi_0', ma: dk[0].maKhoiPhuc, moi: 'mat-khau-moi-2' })).st, 200); assert.equal((await goi('login', { name: 'nguoi_0', pass: 'mat-khau-moi-2' })).st, 200);
     p.kill(); await new Promise(r => p.exitCode === null && p.signalCode === null ? p.once('exit', r) : r());
   }
+});
+test('chốt chặn thứ hai: khai nhầm bất kỳ tệp DEV nào ở gốc hay dev/ vào tep-live.js thì dong-goi.js dừng lại', () => {
+  const cho = new Set([...TRANG, ...MAYCHU]), rieng = [...fs.readdirSync(ROOT).filter(f => /\.(js|html|css|svg|webmanifest)$/.test(f) && !cho.has(f)), ...fs.readdirSync(path.join(ROOT, 'dev')).map(f => 'dev/' + f)]; assert.ok(rieng.length > 60);
+  assert.deepEqual(rieng.filter(f => !CAM.test(f)), [], 'thêm tên tệp vào CAM trong dong-goi.js'); assert.deepEqual([...cho, ...G.map(f => 'g/' + f)].filter(f => CAM.test(f)), []);
 });
 test('gói LIVE: từ điển bỏ câu chỉ có ở trang DEV, giữ đủ câu LIVE dùng ở 16 ngôn ngữ, mã băm đúng tệp đã lọc', t => {
   const doc = f => fs.readFileSync(f, 'utf8'), dong = s => s.trim().split(/\r?\n/), khoa = l => l.slice(0, l.indexOf('|')), bam = b => crypto.createHash('sha256').update(b).digest('hex');

@@ -6,6 +6,7 @@
 (() => {
   // Chot an toan: khong phai goi DEV thi khong lam gi
   if (!(window.DEV_TINH || document.documentElement?.dataset?.moi === 'DEV') || typeof DEV_KICHBAN !== 'object') return;
+  window.goiDev = true; // goi tinh khong co data-moi: bao cho laDev() (games.js) biet day la ban DEV
   const KB = DEV_KICHBAN, KHO = 'omegavi_thu', HU = 'omegavi_thu_hu';
   const CA = ['mientay', 'vucsau', 'sanquai', 'longcung', 'bangcuc']; // ban ca dung chung may voi Me Luoi Day
 

@@ -160,3 +160,16 @@
 /* khung vat goc ho phach (--ho o g/cuaso.css) */
 #dlg.g-baucua #body .table:has(>.cube){border:20px solid #0000;border-radius:0;border-image:var(--ho) 40 fill/20px stretch;background:none;box-shadow:none}
 #dlg.g-baucua .table .cs-hu{top:-20px}
+
+/* ===== Nha cai tu lac (chi ban DEV, g/baucua.js): o dem nguoc thay nut Lac. Bang gio, khong phai nut ===== */
+#dlg.g-baucua .acts #shake[hidden]{display:none}
+#dlg.g-baucua .bcdh{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;min-height:40px;padding:2px 6px;border-radius:14px;background:#140806e6;box-shadow:inset 0 0 0 2px #e0a040;color:#ffe6a6;text-align:center;font-variant-numeric:tabular-nums}
+#dlg.g-baucua .bcdh b{font-size:17px;line-height:1.15}
+#dlg.g-baucua .bcdh small{font-size:12px;line-height:1.2;color:#f3d9a0}
+#dlg.g-baucua .bcdh small:empty{display:none}
+#dlg.g-baucua .bcdh.gap{background:#7a1010;box-shadow:inset 0 0 0 2px #ffb08a;color:#fff}
+/* so giay mo phong trong ban (g/cuaso.js) khac dong ho that: an di */
+#dlg.g-baucua #body:has(.bcdh) .cs-dem{display:none}
+@media (max-height:480px) and (orientation:landscape),(orientation:portrait) and (max-width:699px){#dlg.g-baucua .bcdh b{font-size:14px}#dlg.g-baucua .bcdh small{font-size:11px}}
+/* dien thoai nam ngang: hang nut rong bang cac o cuoc, khong thi o dem nguoc ep cot trai lam chip Khac rot xuong hang */
+@media (max-height:500px) and (orientation:landscape) and (min-width:600px){#dlg.g-baucua #body>.acts:has(.bcdh){grid-area:3/2/4/4!important}}

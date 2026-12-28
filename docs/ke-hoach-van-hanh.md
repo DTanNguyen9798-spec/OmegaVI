@@ -39,7 +39,7 @@ Viết ngày 24/12/2026 cho chủ dự án. Đây là bản kế hoạch, **khô
 | Ứng dụng Android, Play Billing | Chưa có |
 | Đổi mật khẩu, xóa tài khoản | Đã có |
 | Hộp thư hỗ trợ | Có trên DEV |
-| Điều khoản, chính sách riêng tư | Chưa có |
+| Điều khoản, chính sách riêng tư | Có bản nháp, dịch máy 17 thứ tiếng; chưa luật sư duyệt, ở LIVE còn trống tên đơn vị, địa chỉ, liên hệ |
 | HTTPS, tên miền | Chưa có |
 | Sao lưu tự động, gửi cảnh báo ra ngoài | Có mã, đang tắt. Chép thêm sang thư mục thứ hai: có mã, đang tắt (mục 6.2) |
 
@@ -288,7 +288,7 @@ Chưa nước nào được duyệt. Bảng này là thứ tự **đi hỏi**, k
 ### 4.5. Nội dung quảng cáo
 | Nên | Không |
 |---|---|
-| "39 trò giải trí cho người từ 18 tuổi" | "Chơi là có tiền" |
+| "45 trò giải trí cho người từ 18 tuổi" | "Chơi là có tiền" |
 | "Chip chỉ để chơi, không đổi ra tiền" | "Nổ hũ 1 tỷ" mà không ghi là chip |
 | Cảnh chơi thật, hình rồng, bàn, hiệu ứng | Mưa tiền mặt, thẻ ngân hàng, xe sang |
 | Kết quả bình thường, có thắng có thua | Toàn thắng, người thật khóc vì trúng |

@@ -67,6 +67,7 @@ test('tai khoan: tao khong trung, doi ten, xoa giu lich su, dang nhap nhanh', as
   const [p1, p2, p3] = l;
   assert.equal((await a.post('rename', { pid: p1.id, ten: 'THU_002' })).status, 409);
   assert.equal((await a.post('rename', { pid: p1.id, ten: '<b>' })).status, 400);
+  assert.equal((await a.post('rename', { pid: p1.id, ten: 'Da_xoa_1' })).status, 400);
   assert.equal((await a.post('rename', { pid: p1.id, ten: 'Lan_test' })).status, 200);
   assert.equal((await a.post('seed', { n: 6 })).json.tao, 0, 'doi ten roi van khong tao lai');
   // dang nhap nhanh

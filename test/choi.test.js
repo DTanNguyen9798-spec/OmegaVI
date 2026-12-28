@@ -1,5 +1,5 @@
 const test = require('node:test'), assert = require('node:assert'), http = require('node:http'), fs = require('node:fs'), os = require('node:os'), path = require('node:path'), crypto = require('node:crypto');
-const { create } = require('../server.js'), { taoDev } = require('../dev.js'), { LUAT, NHIEU, hopLuat, CA_TRO, theoCa } = require('../choi.js'), { load } = require('./load.js');
+const { create } = require('../server.js'), { taoDev } = require('../dev.js'), { LUAT, NHIEU, hopLuat, CA_TRO, theoCa, taoChoi } = require('../choi.js'), { load } = require('./load.js');
 
 async function mo(t, tao = taoDev) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'omegavi-choi-')), app = tao({ dir, limits: { register: 1000 } });
@@ -676,6 +676,29 @@ test('ban ca o trinh duyet: gom loat, vien truot khong gui, chip hai ben khop; m
   L("luShoot(200); luHit(100, { ...lu.loai[0], tra: 200, bat: 2 }, undefined, con('com')); luShoot(100); luQuit()"); await yen();
   const w = a.w(); assert.equal(w.live.luoi.done, true); assert.equal(w.live.luoi.shots, 44); assert.equal(w.played, 1); assert.equal(L('w.chip'), w.chip); assert.equal(L('JSON.stringify([w.log, w.so, w.live, w.played])'), JSON.stringify([w.log, w.so, w.live, w.played]));
   assert.equal(w.chip, 100000 + app.q('SELECT SUM(tra - dat) s FROM choi_van').get().s); assert.equal(app.q('SELECT COUNT(*) n FROM choi_do').get().n, 0); khongNghi(app);
+});
+
+test('roi tro truoc khi may chu tra loi: o Chip cua tro dang mo duoc ghi lai, cua so khac (Anh dai dien) thi giu nguyen chu', async t => {
+  const { goi, nguoi } = await mo(t), a = await nguoi('ve_chip', 100000), { L } = await trinhDuyet(goi, a, {}, s => s.replace("$('slChip') || $('qyChip') || $('vtChip') || document", 'document').replace("$('ctMoHet') ?", 'false ?')); // hop gia: $ nao cung ra mot phan tu
+  L("var oChip = { textContent: '' }, tim0 = document.querySelector; document.querySelector = s => s.startsWith('#body>h2+p') ? oChip : tim0(s); document.querySelectorAll = s => s === '#body #start' ? [$('start')] : []; $('body').inert = false; stake = 100");
+  for (const [tro, nut] of [['taixiu', 'tai'], ['caothap', 'start']]) for (const [lop, doi] of [['g-xocdia', true], ['', false]]) {
+    L(`delete w.live.${tro}; $('dlg').className = 'g-${tro}'; PLAY.${tro}(); oChip.textContent = 'Hổ'; $('dlg').open = true; var cho = $('${nut}').onclick(); $('dlg').className = '${lop}'`); await L('cho');
+    assert.equal(L('oChip.textContent'), doi ? L('fmt(w.chip)') : 'Hổ', `${tro}, lop "${lop}"`);
+  }
+});
+
+test('don van qua 30 ngay: giu dong ma may dang nghi do nen lam not duoc, dong cu khac van xoa; di bang chi muc', async t => {
+  const { app, nguoi } = await mo(t), a = await nguoi('don_nghi', 1000), cu = Date.now() - 31 * 864e5;
+  const them = (ma, tro, luc) => app.q("INSERT INTO choi_van(pid, ma, tro, luc, cuoc, dat, tra, chip, ver, kq) VALUES(?, ?, ?, ?, '{}', 0, 0, 0, 0, '{}')").run(a.id, ma, tro, luc);
+  them('nghi', 'tienlen', cu); them('buoc_truoc', 'tienlen', cu); them('khac_tro', 'phom', cu); them('moi', 'phom', Date.now());
+  const tao = app.q('SELECT created FROM players WHERE id = ?').get(a.id).created, ghi = (tro, g) => app.q('INSERT OR REPLACE INTO choi_do VALUES(?, ?, ?, ?)').run(a.id, tro, tao, JSON.stringify(g));
+  ghi('tienlen', { nghi: { ma: 'nghi' } }); ghi('phom', { nho: 0 });
+  const sql = [], store = { db: app.db, q: s => { sql.push(s); return app.q(s); }, tx: app.tx };
+  taoChoi({ store, player: () => {}, publicCfg: () => ({}) }); // luc dung len don ngay, cung ham voi don moi gio
+  const con = () => app.q('SELECT ma FROM choi_van ORDER BY ma').all().map(x => x.ma); assert.deepEqual(con(), ['moi', 'nghi']);
+  const ke = app.q('EXPLAIN QUERY PLAN ' + sql.find(s => /^DELETE FROM choi_van/.test(s))).all(0).map(x => x.detail).join('; ');
+  assert.match(ke, /SEARCH choi_van USING (COVERING )?INDEX choi_van_luc/); assert.match(ke, /SEARCH d USING PRIMARY KEY/); assert.doesNotMatch(ke, /SCAN/);
+  ghi('tienlen', { nho: 0 }); taoChoi({ store, player: () => {}, publicCfg: () => ({}) }); assert.deepEqual(con(), ['moi'], 'lam not xong thi don');
 });
 
 test('ban ca o trinh duyet: het chip giu cho thi khong ban duoc; me cu cua trinh duyet dong theo cach cu', async t => {

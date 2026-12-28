@@ -14,7 +14,7 @@ async function api(path, body) {
 }
 const bao = (t, loi) => { $('bao').textContent = t; $('bao').className = !t ? '' : loi ? 'loi' : 'canh'; if (t) $('bao').scrollIntoView({ block: 'nearest' }); };
 const le = n => typeof n === 'number' ? n.toLocaleString('vi-VN', { maximumFractionDigits: 6 }) : n ?? '';
-const o = (name, v, w = 90) => `<input name="${name}" inputmode="${/ten$|^q$/.test(name) ? 'text' : 'decimal'}" value="${esc(v)}" style="width:${w}px;background:#0006;border:1px solid #6d52b8;border-radius:8px;padding:4px 8px">`;
+const o = (name, nhan, v, w = 90) => `<input name="${name}" aria-label="${esc(nhan)}" inputmode="${/ten$|^q$/.test(name) ? 'text' : 'decimal'}" value="${esc(v)}" style="width:${w}px;background:#0006;border:1px solid #6d52b8;border-radius:8px;padding:4px 8px">`;
 // O trong: null, may chu bao loi. Go sai: bao ngay, khong gui NaN
 const doc = (v, sach) => { v = sach(String(v).trim()); if (v === '') return null; if (!/^\d+(\.\d+)?$/.test(v)) throw new Error(`"${v}" không phải là số.`); return Number(v); };
 const so = v => doc(v, x => x.replace(/[.\s]/g, '')), phanTram = v => doc(v, x => x.replace('%', '').replace(',', '.'));
@@ -35,18 +35,18 @@ async function tai() {
         <label class="hang"><input type="checkbox" name="bat" ${c.bat ? 'checked' : ''}> Bật chương trình</label>
         <label class="hang"><input type="checkbox" name="chanCungMang" ${c.chanCungMang ? 'checked' : ''}> Không trả cho tài khoản đăng ký cùng địa chỉ mạng với người giới thiệu</label>
         <h2>Tỉ lệ hoa hồng từng tầng</h2>
-        ${bang(['Tầng', '% trên cược', '% trên chip nhận'], [0, 1, 2, 3, 4].map(i => [`F${i + 1}`, o('tyLe', le(c.tyLe[i]), 90), o('tyLeNhan', le(c.tyLeNhan[i]), 90)]), '')}
+        ${bang(['Tầng', '% trên cược', '% trên chip nhận'], [0, 1, 2, 3, 4].map(i => [`F${i + 1}`, o('tyLe', `F${i + 1}, % trên cược`, le(c.tyLe[i]), 90), o('tyLeNhan', `F${i + 1}, % trên chip nhận`, le(c.tyLeNhan[i]), 90)]), '')}
         <p class="mo">Để trống các tầng cuối là không dùng tầng đó. Số lẻ dùng dấu phẩy hoặc chấm, ví dụ 0,3. Mức trả thật còn nhân hệ số của cấp.</p>
-        <p class="hang">F1 hoạt động từ (chip/30 ngày) ${o('f1Toi', fmt(c.f1Toi))} Giữ cấp (ngày) ${o('giuNgay', c.giuNgay, 60)}</p>
-        <p class="hang">Trần mỗi người/ngày ${o('nguoiNgay', fmt(c.tran.nguoiNgay))} Trần hệ thống/ngày ${o('heThongNgay', fmt(c.tran.heThongNgay), 120)}</p>
+        <p class="hang">F1 hoạt động từ (chip/30 ngày) ${o('f1Toi', 'F1 hoạt động từ (chip/30 ngày)', fmt(c.f1Toi))} Giữ cấp (ngày) ${o('giuNgay', 'Giữ cấp (ngày)', c.giuNgay, 60)}</p>
+        <p class="hang">Trần mỗi người/ngày ${o('nguoiNgay', 'Trần mỗi người/ngày', fmt(c.tran.nguoiNgay))} Trần hệ thống/ngày ${o('heThongNgay', 'Trần hệ thống/ngày', fmt(c.tran.heThongNgay), 120)}</p>
         <h2>Cấp bậc</h2><p class="mo">Xóa tên để bỏ một cấp; dòng trống cuối để thêm cấp.</p>
-        ${bang(['Tên', 'F1', 'Doanh số nhóm', 'Hệ số', 'Nhận tới tầng', 'Quản lý %'], [...c.cap, ...(c.cap.length < 8 ? [{ ten: '', f1: '', nhom: '', heSo: '', tang: '', ql: '' }] : [])].map(k => [o('cap_ten', k.ten, 110), o('cap_f1', le(k.f1), 60), o('cap_nhom', le(k.nhom), 110), o('cap_heSo', le(k.heSo), 60), o('cap_tang', k.tang, 50), o('cap_ql', le(k.ql), 60)]), '')}
+        ${bang(['Tên', 'F1', 'Doanh số nhóm', 'Hệ số', 'Nhận tới tầng', 'Quản lý %'], [...c.cap, ...(c.cap.length < 8 ? [{ ten: '', f1: '', nhom: '', heSo: '', tang: '', ql: '' }] : [])].map((k, i) => [o('cap_ten', `Cấp ${i + 1}, tên`, k.ten, 110), o('cap_f1', `Cấp ${i + 1}, F1`, le(k.f1), 60), o('cap_nhom', `Cấp ${i + 1}, doanh số nhóm`, le(k.nhom), 110), o('cap_heSo', `Cấp ${i + 1}, hệ số`, le(k.heSo), 60), o('cap_tang', `Cấp ${i + 1}, nhận tới tầng`, k.tang, 50), o('cap_ql', `Cấp ${i + 1}, quản lý %`, le(k.ql), 60)]), '')}
         <h2>Thưởng doanh số (F1, theo tháng)</h2>
-        ${bang(['Doanh số từ', 'Thưởng chip'], [...c.mocDs, ...(c.mocDs.length < 8 ? [{ ds: '', thuong: '' }] : [])].map(m => [o('moc_ds', le(m.ds), 130), o('moc_thuong', le(m.thuong), 110)]), '')}
+        ${bang(['Doanh số từ', 'Thưởng chip'], [...c.mocDs, ...(c.mocDs.length < 8 ? [{ ds: '', thuong: '' }] : [])].map((m, i) => [o('moc_ds', `Mốc ${i + 1}, doanh số từ`, le(m.ds), 130), o('moc_thuong', `Mốc ${i + 1}, thưởng chip`, le(m.thuong), 110)]), '')}
         <p class="mo">Bản mới áp cho cả ngày hôm nay và các ngày sau. Các ngày trước giữ mức của ngày đó, khoản đã ghi sổ không đổi.</p>
         <div id="xem"></div><div class="hang"><button type="button" id="xemTruoc">Xem trước chi phí</button><button class="main">Lưu cấu hình</button></div></form>
       <h2>Lịch sử đổi cấu hình</h2>${bang(['Lúc', 'Ai', 'Trước → sau'], d.lichSu.map(x => [new Date(x.at).toLocaleString('vi-VN', { dateStyle: 'short', timeStyle: 'short' }), esc(x.admin), `<div class="nk">${esc(x.detail)}</div>`]), 'Chưa đổi lần nào.')}
-      <h2>Cây giới thiệu</h2><form id="tim" class="hang">${o('q', xem, 220)}<button>Xem tài khoản</button>${xem ? '<button type="button" id="goc">Về gốc</button>' : ''}</form>
+      <h2>Cây giới thiệu</h2><form id="tim" class="hang">${o('q', 'Tài khoản cần xem', xem, 220)}<button>Xem tài khoản</button>${xem ? '<button type="button" id="goc">Về gốc</button>' : ''}</form>
       ${cay.nguoi ? `<div class="card"><p><b>${esc(cay.nguoi.ten)}</b> · #${cay.nguoi.id} · mã ${esc(cay.nguoi.ma)} · cấp ${esc(cay.nguoi.cap)}${cay.nguoi.khoa ? ' · <span class="loi">đang khóa hoa hồng</span>' : ''}${cay.nguoi.nghi ? ' · <span class="loi">nghi tài khoản ảo</span>' : ''}</p>
         <p class="mo">Tuyến trên: ${cay.nguoi.tren.map(esc).join(' ← ') || 'không có'}</p><p class="mo">Cược hợp lệ 30 ngày ${fmt(cay.nguoi.ds)} · F1 hoạt động ${fmt(cay.nguoi.f1)} · doanh số nhóm ${fmt(cay.nguoi.nhom)} · chờ nhận ${fmt(cay.nguoi.cho)}</p>
         <div class="hang"><button id="khoa">${cay.nguoi.khoa ? 'Mở khóa hoa hồng' : 'Khóa hoa hồng'}</button><button id="gan">Đổi người giới thiệu</button></div></div>
@@ -54,7 +54,12 @@ async function tai() {
       : bang(['Tài khoản gốc', 'Số F1', ''], cay.goc.map(x => [esc(x.ten), fmt(x.con), `<button data-xem="#${x.id}">Xem</button>`]), 'Chưa có ai.')}
       <h2>Người nhận nhiều nhất (30 ngày)</h2>${bang(['Tên', 'Chip'], d.dau.map(x => [esc(x.ten), fmt(x.so)]), 'Chưa có.')}
       <h2>Sổ hoa hồng (50 dòng mới nhất)</h2>${bang(['Ngày', 'Người nhận', 'Khoản', 'Từ', 'Tính trên', 'Chip'], s.list.map(x => [x.ngay, esc(x.ten ?? '#' + x.pid), LOAI[x.loai], x.tang ? `F${x.tang} ${esc(x.tuTen ?? '')}` : '', fmt(x.goc), fmt(x.so)]), 'Sổ trống.')}`;
-    const lam = async (fn, xong) => { try { const r = await fn(); await tai(); bao(typeof xong === 'function' ? xong(r) : xong); } catch (e) { bao(e.message, true); } };
+    // Khoa nut trong luc gui: bam hai lan khong gui hai lenh
+    const lam = async (fn, xong) => {
+      const nut = [...document.querySelectorAll('button:not(:disabled)')]; nut.forEach(b => { b.disabled = true; });
+      try { const r = await fn(); await tai(); bao(typeof xong === 'function' ? xong(r) : xong); } catch (e) { bao(e.message, true); }
+      nut.forEach(b => { b.disabled = false; });
+    };
     const f = $('cau'), chac = () => !ban || confirm('Có chỗ sửa chưa lưu, làm tiếp thì mất chỗ sửa đó. Tiếp tục?');
     f.oninput = () => { ban = true; $('xem').innerHTML = ''; };
     $('chot').onclick = () => chac() && lam(() => api('gt/chot', {}), r => `Đã chốt, thêm ${fmt(r.them)} chip vào sổ.`);

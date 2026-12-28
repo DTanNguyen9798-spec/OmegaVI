@@ -104,6 +104,7 @@ test('mã quản trị đưa xuống đúng người thấy và đổi được;
   assert.equal((await a.get('admin/km')).status, 401);
   assert.equal((await a.post('admin/km/bo', { bo: BO })).status, 401);
   assert.equal((await q.post('admin/km/bo', { bo: { ...BO, id: bo, amount: 999999 } })).status, 400);
+  { const thay = (await q.get('admin/km')).j.bo.find(x => x.id === bo); assert.equal((await q.post('admin/km/bo', { bo: { ...BO, id: bo, bat: false, cu: thay.cu } })).status, 200); assert.equal((await q.post('admin/km/bo', { bo: { ...BO, id: bo, ten: 'Tên khác', cu: thay.cu } })).status, 409, 'trang cũ không bật lại bộ vừa tắt'); assert.equal((await q.post('admin/km/bo', { bo: { ...BO, id: bo } })).status, 200); }
 });
 
 test('tự xóa tài khoản: nhật ký mã không còn giữ tên người đó', async t => {
@@ -180,4 +181,21 @@ test('trang đại lý: ô chọn hạn mã không cho chọn ngày đã qua', a
   vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../daily-web.js'), 'utf8'), { URLSearchParams, localStorage: { getItem: () => 'du' }, document: { getElementById: nut, querySelectorAll: () => [] }, fetch: async () => ({ ok: true, json: async () => d }) });
   await new Promise(r => setImmediate(r));
   assert.match(nut('trang').innerHTML, new RegExp(`name="han" type="date" min="${new Date().toLocaleDateString('sv')}" max="2099-12-31"`));
+});
+
+test('trang quản trị mã: nhật ký có nút Xem thêm, tải tiếp tới hết, không lặp không sót', async t => {
+  const vm = require('node:vm'), m = await mo(t), q = await m.quan();
+  for (let i = 1; i <= 120; i++) m.app.q("INSERT INTO km_nk(at, vai, ai, viec, nd) VALUES(?, 'qt', 'quan_ly', 'Thử', ?)").run(i, `dòng <${i}>.`);
+  const o = {}, hong = { lan: 0 }, nut = id => { const x = o[id] ||= { elements: {}, scrollIntoView() {}, isConnected: true }; return x; };
+  vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../qt-khuyenmai.js'), 'utf8'), { URLSearchParams, document: { getElementById: nut, querySelectorAll: () => [] }, fetch: async u => { if (hong.lan-- > 0) throw new Error('x'); const r = await q.get(u.slice(5)); return { ok: r.status === 200, status: r.status, json: async () => r.j }; } });
+  for (const het = Date.now() + 10000; !nut('nk').innerHTML && Date.now() < het;) await new Promise(r => setTimeout(r, 10));
+  const co = () => [...nut('nk').innerHTML.matchAll(/dòng &lt;(\d+)&gt;/g)].map(x => +x[1]), bam = () => { const b = nut('nkThem'); return b.onclick({ currentTarget: b }); };
+  assert.equal(co().length, 50); assert.match(nut('nk').innerHTML, /Xem thêm/);
+  hong.lan = 1; await bam(); assert.equal(co().length, 50); assert.equal(nut('nkThem').disabled, false, 'lỗi thì bấm lại được'); assert.match(nut('bao').textContent, /Không nối được/);
+  await bam(); assert.equal(co().length, 100); await bam(); assert.deepEqual(co(), Array.from({ length: 120 }, (_, i) => 120 - i)); assert.doesNotMatch(nut('nk').innerHTML, /Xem thêm/);
+});
+
+test('trường chữ gửi lên là đối tượng không đổi được ra chuỗi: báo lỗi thường, không 500', async t => {
+  const m = await mo(t), { a, q, bo } = await dung(m), x = { toString: 1, valueOf: 1 };
+  for (const r of [await a.post('dl/khoa', { ma: x }), await a.post('dl/tao', { bo, so: 1, luot: 1, nhan: x }), await q.post('admin/km/khoa', { ma: x, reason: 'thử nghiệm' }), await q.post('admin/km/tao', { bo, so: 1, luot: 1, chu: x, reason: 'thử nghiệm' }), await q.post('admin/km/daily', { ten: x, chon: true, reason: 'thử nghiệm' }), await q.post('dev/chip', { viec: x, loai: x })]) assert.ok(r.status >= 400 && r.status < 500, `${r.status} ${r.chu}`);
 });

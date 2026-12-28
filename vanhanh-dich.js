@@ -28,7 +28,8 @@ Nếu bạn không báo việc này, gửi yêu cầu hỗ trợ ở đó ngay.|
 Quên mật khẩu?|Forgot password?
 Có yêu cầu đặt lại mật khẩu tài khoản của bạn.|Someone asked to reset the password of your account.
 Xem ngay|Check now
-Hãy liên hệ người quản lý game.|Please contact the game operator.
+Bật tiếng|Unmute
+Tắt tiếng|Mute
 Ai được chơi?|Who may play?
 Chỉ người từ # tuổi.|Only people aged # and over.
 Tôi muốn hạn chế hoặc dừng chơi?|I want to limit or stop playing
@@ -244,6 +245,10 @@ Số chip nạp trong ngày đã lớn, cần người xem tay.|Today's top-up c
 Người chơi đang tự khóa đặt cược.|The player has locked their own betting.
 Bạn đang tự khóa đặt cược nên không mua được.|You have locked your own betting, so you cannot buy.
 Bạn đang tự khóa đặt cược nên không nạp được. Rút vẫn được.|You have locked your own betting, so you cannot top up. You can still withdraw.
+Bạn đang tự khóa đặt cược nên không nạp được. Phần chip còn điều kiện cược chưa rút được cho tới khi cược đủ.|You have locked your own betting, so you cannot top up. Chips still under a wagering requirement cannot be withdrawn until it is met.
+Khuyến mãi vừa đổi. Xem lại điều kiện rồi nhận.|The promotion has just changed. Check the terms again, then claim.
+Gói này vừa đổi giá hoặc số chip. Xem lại rồi hãy mua.|The price or chip amount of this package has just changed. Check it again before buying.
+Lần bấm trước đã đăng ký xong, lần này không mua thêm.|Your previous tap already signed you up; nothing more was bought this time.
 Vượt hạn mức trong ngày của người chơi.|Over the player's daily limit.
 Vượt hạn mức trong tháng của người chơi.|Over the player's monthly limit.
 Trang này chỉ tạo giao dịch thử trong bản DEV, không nối với ngân hàng nào.|This page only creates test transactions in the DEV build and is not connected to any bank.
@@ -498,7 +503,6 @@ Tuần này: số thua chỉ tính từ ngày #/#/#, các ngày trước máy ch
 Tháng này: số thua chỉ tính từ ngày #/#/#, các ngày trước máy chủ chưa ghi đủ.|This month: losses are only counted from #/#/#; the server has no full record of earlier days.
 Tuần bắt đầu thứ Hai, tháng tính theo lịch, theo giờ máy chủ.|Weeks start on Monday and months follow the calendar, in server time.
 Số thua là chip đã đặt trừ chip các ván trả lại, tính vào ngày mở ván.|Loss is the chips you bet minus the chips rounds paid back, counted on the day the round opened.
-Nhập tên tài khoản.|Enter the account name.
 Tạm ngừng nhận cược để đối chiếu sổ chip.|Betting is paused to reconcile the chip ledger.
 Phần thưởng của tài khoản này đang bị khóa.|Rewards for this account are locked.
 Liên hệ hỗ trợ.|Contact support.
@@ -604,7 +608,7 @@ Ghế đang để máy tự chơi.|This seat is on auto-play.
 Bật "Tự đánh" trước.|Turn on "Auto play" first.
 Ván này đã xong.|This round is over.
 Chờ người chơi chia ván mới.|Wait for a player to deal a new round.
-Các máy trong phòng đã đầy.|All machines in the room are taken.
+Các máy trong phòng đã đầy.|All bot seats in the room are taken.
 (tự đánh)|(auto play)
 Vào bàn (DEV)|Join table (DEV)
 (điểm danh đang tạm dừng)|(check-in is paused)
@@ -689,6 +693,41 @@ Xác minh|Verify
 Đã gửi mã.|Code sent.
 Mã giả lập, không gửi tin nhắn nào|Simulated code, no message is sent
 Đã xác minh số điện thoại.|Phone number verified.
+Xem chi tiết|View details
+Từ #/#/# đến #/#/#|From #/#/# to #/#/#
+Tết Tây|New Year
+Chúc mừng năm mới! Chúc bạn một năm bình an và nhiều niềm vui.|Happy New Year! Wishing you a peaceful and joyful year.
+Tết Nguyên Đán|Lunar New Year
+Cung chúc tân xuân! Chúc bạn và gia đình an khang thịnh vượng.|Happy Lunar New Year! Wishing you and your family health and prosperity.
+Ngày Thống nhất #/#|Reunification Day #/#
+Mừng ngày Thống nhất. Chúc bạn kỳ nghỉ lễ thư thái.|Happy Reunification Day. Enjoy a relaxing holiday.
+Quốc tế Lao động #/#|Labour Day #/#
+Mừng ngày Quốc tế Lao động. Nghỉ ngơi xứng đáng nhé.|Happy Labour Day. You have earned your rest.
+Quốc khánh #/#|National Day #/#
+Mừng Quốc khánh. Chúc bạn một kỳ nghỉ rực rỡ.|Happy National Day. Have a splendid holiday.
+Tết Trung Thu|Mid-Autumn Festival
+Trăng tròn đêm hội. Chúc bạn một mùa Trung Thu ấm áp.|A full moon for the festival. Wishing you a warm Mid-Autumn.
+Giáng Sinh|Christmas
+Giáng Sinh an lành! Chúc bạn một đêm đông ấm cúng.|Merry Christmas! Wishing you a cosy winter night.
+Ngày sinh|Date of birth
+Chỉ dùng để xét đủ # tuổi, không lưu lại.|Only used to check that you are # or older; it is not saved.
+Nhập ngày sinh của bạn để đăng ký.|Enter your date of birth to sign up.
+Bạn chưa đủ # tuổi nên chưa đăng ký được.|You are not yet #, so you cannot sign up.
+Trang chưa phục vụ ở nước của bạn.|This site is not yet available in your country.
+# - #k chip|# - #k chips
+# - #tr chip|# - #M chips
+#k - #k chip|#k - #k chips
+#k - #tr chip|#k - #M chips
+#k - #tỷ chip|#k - #B chips
+#tr - #tr chip|#M - #M chips
+#tr - #tỷ chip|#M - #B chips
+-# USD giả lập|-# simulated USD
++# USD giả lập|+# simulated USD
+Thời hạn tự khóa|Self-exclusion length
+Cam kết ván tới|Next round's commitment
+Không chép được|Could not copy
+Máy này đã có hai tài khoản bị khóa vì bào khuyến mãi, nên không nhận được khuyến mãi.|Two accounts on this device have been locked for promotion abuse, so promotions cannot be claimed on it.
+Bản này đang tắt xác minh số điện thoại.|Phone verification is turned off in this version.
 `;
 for (const l of VH_TU.trim().split('\n')) { const i = l.indexOf('|'); if (!enMap.has(l.slice(0, i))) enMap.set(l.slice(0, i), l.slice(i + 1)); } // tep g/ngu<ma>.js co the da nap truoc
 // g/en.js da dich trang truoc khi co cac dong tren: quet lai chu co san (tieng Anh; ngon ngu khac quet sau khi nap xong tep)
