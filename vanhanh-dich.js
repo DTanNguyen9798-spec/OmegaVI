@@ -171,6 +171,9 @@ Rút|Withdraw
 Hạng VIP|VIP tier
 Ngân hàng giả lập|Simulated bank
 Thẻ cào giả lập|Simulated scratch card
+Chuyển khoản giả lập|Simulated transfer
+Lý do từ chối|Reason for rejection
+Lý do cần xem tay|Reason for manual review
 Chưa có hạng|No tier yet
 Kim cương|Diamond
 Ngân hàng|Bank

@@ -706,3 +706,20 @@ test('lệnh nạp bị từ chối hay đang xem tay không chiếm suất; t�
   assert.equal((await p.post('xoataikhoan', { uid: p.id, pass: MK })).status, 200);
   assert.ok(ls6);
 });
+
+test('lịch sử nạp: chuyển khoản cũ, chuyển chỉ ghi tên (cần xem tay), lệnh và giao dịch từ chối đều hiện trạng thái và lý do', async t => {
+  const m = await mo(t), p = await m.nguoi('nguoi_lich_su'), q = await m.quan();
+  // Chuyen chi ghi ten khong ton tai: vao hang xem tay, ly do ghi ro
+  const ten = await p.post('nr/chuyen', { uid: p.id, key: khoa(), tk: 1, tien: DL(50), nd: 'ten_khong_ton_tai' }); assert.equal(ten.status, 200);
+  // Lenh nap gui sai so tien roi bi tu choi: lenh co ly do
+  const l = (await p.post('nr/nap', { uid: p.id, key: khoa(), ngan: 'Ngân hàng Sao Biển (giả lập)', tien: DL(100) })).j.lenh;
+  const sai = await p.post('nr/chuyen', { uid: p.id, key: khoa(), tk: l.tk.id, tien: DL(90), nd: l.ma }); assert.equal(sai.status, 200);
+  assert.equal((await q.lam('tuchoi', { gd: (await q.xem()).gd.find(g => g.ma === sai.j.ma).id })).status, 200);
+  // Chuyen khoan cu (don vi xu) cung hien don vi cu
+  m.app.q("INSERT INTO nr_gd(at, ma, nguon, gui, tk, den, tien, chip, nd, pid, dau) VALUES(?, 'GL-LSCU1', 'nganhang', ?, 1, 'Ngân hàng Sao Biển (giả lập) GIA-000001', 100, 100, 'cu', ?, 'cho')").run(Date.now(), p.id, p.id);
+  const j = (await p.get('nr')).j, h = hopTrang('naprut-web.js', j); await h.cho();
+  const ds = h.o.ds.innerHTML;
+  assert.match(ds, /Cần xem tay/); assert.match(ds, /Không có tài khoản nào khớp nội dung\./, 'lý do cần xem tay hiện');
+  assert.match(ds, /Từ chối/); assert.match(ds, /Lý do từ chối<\/span>: <span data-goc>thử nghiệm/, 'lý do từ chối hiện cho lệnh và giao dịch');
+  assert.match(ds, /ten_khong_ton_tai/); assert.match(ds, /1,00 USD giả lập \(đơn vị cũ\)/);
+});
