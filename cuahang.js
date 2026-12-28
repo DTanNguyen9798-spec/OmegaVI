@@ -1,11 +1,11 @@
 // Cua hang chip MO PHONG (docs/ke-hoach-van-hanh.md muc 3). Chi ban DEV. KHONG thu tien, KHONG noi cong thanh toan,
-// KHONG nhan so the hay thong tin tra tien: duong mua chi nhan dung cac truong trong MUA_TRUONG. Gia la "USD gia lap", luu bang xu (cent).
+// KHONG nhan so the hay thong tin tra tien: duong mua chi nhan dung cac truong trong MUA_TRUONG. Gia la "dong gia lap" (dong, so nguyen): 1 chip = 1.000 dong.
 const { dangKhoa } = require('./dev/gioihan.js'), { dangGiu } = require('./quantri.js');
 const NGAY = 864e5;
 // Goi theo ke hoach muc 3.2
-const GOI = [{ id: 'nho', ten: 'Gói Nhỏ', gia: 99, chip: 10000 }, { id: 'vua', ten: 'Gói Vừa', gia: 199, chip: 21000 }, { id: 'lon', ten: 'Gói Lớn', gia: 499, chip: 55000 },
-  { id: 'ratlon', ten: 'Gói Rất lớn', gia: 999, chip: 115000 }, { id: 'lonnhat', ten: 'Gói Lớn nhất', gia: 1999, chip: 240000 }].map(g => ({ ...g, bat: true }));
-const TRAN = { ngay: 2000, thang: 10000 }; // tran chung moi tai khoan, muc 3.6
+const GOI = [{ id: 'nho', ten: 'Gói Nhỏ', gia: 50000, chip: 50 }, { id: 'vua', ten: 'Gói Vừa', gia: 100000, chip: 100 }, { id: 'lon', ten: 'Gói Lớn', gia: 200000, chip: 200 },
+  { id: 'ratlon', ten: 'Gói Rất lớn', gia: 500000, chip: 500 }, { id: 'lonnhat', ten: 'Gói Lớn nhất', gia: 1000000, chip: 1000 }].map(g => ({ ...g, bat: true })); // dung ti le 1.000 dong = 1 chip
+const TRAN = { ngay: 20000000, thang: 100000000 }; // tran chung moi tai khoan, dong (20 trieu mot ngay, 100 trieu mot thang), muc 3.6
 const KHOA = { '24h': NGAY, '7d': 7 * NGAY, '30d': 30 * NGAY, mai: 1000 * 365 * NGAY };
 // Vi sao khong mua, nap duoc (chanMua). naprut.js dung lai cac cau nay
 const CHAN = {
@@ -32,7 +32,7 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, can
     ${['ch_don', 'ch_xl', 'ch_hoan'].map(chiThem).join('\n')}`);
 
   const goiDs = () => { const r = q('SELECT json FROM ch_cau').get(); return r ? JSON.parse(r.json) : structuredClone(GOI); };
-  const nguoi = pid => q('SELECT * FROM ch_nguoi WHERE pid = ?').get(pid) ?? (q('INSERT INTO ch_nguoi(pid) VALUES(?)').run(pid), q('SELECT * FROM ch_nguoi WHERE pid = ?').get(pid));
+  const nguoi = pid => q('SELECT * FROM ch_nguoi WHERE pid = ?').get(pid) ?? (q('INSERT INTO ch_nguoi(pid, ngay, thang) VALUES(?, ?, ?)').run(pid, TRAN.ngay, TRAN.thang), q('SELECT * FROM ch_nguoi WHERE pid = ?').get(pid)); // ghi han muc ro, khong dua vao mac dinh cot (co the la so cu)
   // Trang thai hien tai cua don: hoan > ket qua xu ly don cho > ket qua luc mua
   const donDs = (dk = '', ...a) => q(`SELECT d.*, p.name nguoi, x.kq, h.at hoanLuc, h.ly, h.lydo, h.thu, h.thieu FROM ch_don d LEFT JOIN players p ON p.id = d.pid LEFT JOIN ch_xl x ON x.don = d.id LEFT JOIN ch_hoan h ON h.don = d.id ${dk} ORDER BY d.id DESC`).all(...a)
     .map(({ key, kq, ...d }) => ({ ...d, tt: d.hoanLuc ? 'hoan' : d.dau === 'cho' && kq ? kq : d.dau }));
@@ -106,7 +106,7 @@ function gan({ store, Err, mine, putW, player, admin, getPlayer, reason, qt, can
     'POST /api/ch/han': player(256, c => {
       const { ngay, thang } = c.body, pid = c.player.id, n = nguoi(pid), nay = Date.now();
       const ok = (v, max) => Number.isSafeInteger(v) && v >= 0 && v <= max;
-      if (!ok(ngay, TRAN.ngay) || !ok(thang, TRAN.thang)) loi(400, 'Hạn mức không vượt 20 USD một ngày và 100 USD một tháng.');
+      if (!ok(ngay, TRAN.ngay) || !ok(thang, TRAN.thang)) loi(400, 'Hạn mức không vượt 20 triệu đ một ngày và 100 triệu đ một tháng.');
       const nang = ngay > n.ngay || thang > n.thang, chin = n.cho_luc && nay >= n.cho_luc && n.cho_ngay === ngay && n.cho_thang === thang;
       if (!nang || chin) { q('UPDATE ch_nguoi SET ngay = ?, thang = ?, cho_ngay = NULL, cho_thang = NULL, cho_luc = NULL WHERE pid = ?').run(ngay, thang, pid); return { ngay }; }
       // Phan ha co tac dung ngay, phan nang cho
