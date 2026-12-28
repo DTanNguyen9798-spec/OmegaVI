@@ -693,6 +693,16 @@ test('xu cũ: giao dịch, lệnh rút và sao kê trả kèm đơn vị; trang 
   assert.match(h.o.ds.innerHTML, /1,00 USD giả lập \(đơn vị cũ\)/); assert.doesNotMatch(h.o.ds.innerHTML, />100 đ</);
 });
 
+test('lịch sử nạp: mỗi lệnh một dòng, chuyển khoản đúng mã đã nằm trong dòng lệnh nên không lặp như nạp hai lần', async t => {
+  const m = await mo(t), p = await m.nguoi('lich_su_nap');
+  await p.chuyen(1000); // lenh va chuyen dung ma: tu cong
+  await p.post('nr/nap', { uid: p.id, key: khoa(), ngan: 'Ngân hàng Sao Biển (giả lập)', tien: DL(500) }); // lenh cho, chua chuyen
+  const h = hopTrang('naprut-web.js', (await p.get('nr')).j); await h.cho(); // tab Nạp là mặc định
+  const s = h.o.ds.innerHTML;
+  assert.equal((s.match(/<details/g) || []).length, 2, 'hai lệnh, mỗi lệnh đúng một dòng');
+  assert.equal((s.match(/Chuyển khoản giả lập/g) || []).length, 0, 'chuyển đúng mã đã nằm trong dòng lệnh, không hiện thêm dòng giao dịch');
+});
+
 test('cấu hình xu cũ: tự cộng tắt vẫn tắt; gói cửa hàng đã tắt vẫn tắt, không bật lại', async t => {
   const m = await mo(t), p = await m.nguoi('nguoi_cau_cu'), q = await m.quan();
   // Cau hinh cu (khong co donvi, tinh bang xu): tu cong tat, va goi nho da tat
