@@ -18,6 +18,8 @@ Từ # đ giả lập|From # VND (simulated)
 Tổng nạp giả lập: # đ|Total deposits (simulated): # VND
 đ|VND
 Chưa thấy tiền về. Chuyển đúng số tiền, đúng tài khoản và ghi đúng mã dưới đây.|No money has arrived yet. Transfer the exact amount to the exact account and write the code below.
+Đã nhận tiền, chờ xem tay|Money received, awaiting manual review
+Đã nhận được tiền. Đang chờ quản trị xem tay rồi cộng chip.|We received the money. An admin will review it and then add the chips.
 Đã có tiền về nhưng không khớp đủ. Quản trị sẽ xem tay.|Money arrived but does not fully match. Admin will review it manually.
 Đã cộng chip vào ví.|Chips were added to your wallet.
 Lệnh này đã hủy. Nếu đã chuyển tiền, hãy hỏi hỗ trợ.|This order was cancelled. If you already transferred, contact support.

@@ -2846,6 +2846,8 @@ Từ # đ giả lập|Desde # VND (simulá)
 Tổng nạp giả lập: # đ|Total depositá (simulá): # VND
 đ|VND
 Chưa thấy tiền về. Chuyển đúng số tiền, đúng tài khoản và ghi đúng mã dưới đây.|Plaka no a yega ainda. Transferí e suma eksakto na e kuenta eksakto i skirbi e kódigo aki bou.
+Đã nhận tiền, chờ xem tay|Plaka risibí, ta warda revishon manual
+Đã nhận được tiền. Đang chờ quản trị xem tay rồi cộng chip.|Nos a risibí e plaka. Un atministradó lo revis'é i despues agregá e chips.
 Đã có tiền về nhưng không khớp đủ. Quản trị sẽ xem tay.|Plaka a yega pero no ta kuadra kompletamente. Atministradó lo revis'é na man.
 Đã cộng chip vào ví.|E fiches a wòrdu agregá na bo portefòlio.
 Lệnh này đã hủy. Nếu đã chuyển tiền, hãy hỏi hỗ trợ.|E òrdu aki a wòrdu kanselá. Si bo a transferí kaba, tuma kontakto ku sosten.

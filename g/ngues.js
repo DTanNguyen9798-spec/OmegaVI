@@ -2846,6 +2846,8 @@ Từ # đ giả lập|Desde # VND (simulado)
 Tổng nạp giả lập: # đ|Total depositado (simulado): # VND
 đ|VND
 Chưa thấy tiền về. Chuyển đúng số tiền, đúng tài khoản và ghi đúng mã dưới đây.|Aún no ha llegado dinero. Transfiere el importe exacto a la cuenta exacta y escribe el código de abajo.
+Đã nhận tiền, chờ xem tay|Dinero recibido, pendiente de revisión manual
+Đã nhận được tiền. Đang chờ quản trị xem tay rồi cộng chip.|Hemos recibido el dinero. Un administrador lo revisará y luego añadirá las fichas.
 Đã có tiền về nhưng không khớp đủ. Quản trị sẽ xem tay.|El dinero llegó pero no coincide del todo. Un administrador lo revisará manualmente.
 Đã cộng chip vào ví.|Las fichas se añadieron a tu monedero.
 Lệnh này đã hủy. Nếu đã chuyển tiền, hãy hỏi hỗ trợ.|Esta orden fue cancelada. Si ya transferiste, contacta con soporte.

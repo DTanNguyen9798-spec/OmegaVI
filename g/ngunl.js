@@ -2846,6 +2846,8 @@ Từ # đ giả lập|Vanaf # VND (gesimuleerd)
 Tổng nạp giả lập: # đ|Totaal gestort (gesimuleerd): # VND
 đ|VND
 Chưa thấy tiền về. Chuyển đúng số tiền, đúng tài khoản và ghi đúng mã dưới đây.|Er is nog geen geld binnen. Maak het exacte bedrag over naar de juiste rekening en vermeld de onderstaande code.
+Đã nhận tiền, chờ xem tay|Geld ontvangen, wacht op handmatige controle
+Đã nhận được tiền. Đang chờ quản trị xem tay rồi cộng chip.|Het geld is ontvangen. Een beheerder controleert het handmatig en voegt daarna de fiches toe.
 Đã có tiền về nhưng không khớp đủ. Quản trị sẽ xem tay.|Het geld is binnen maar klopt niet helemaal. Een beheerder controleert het handmatig.
 Đã cộng chip vào ví.|De fiches zijn aan je portemonnee toegevoegd.
 Lệnh này đã hủy. Nếu đã chuyển tiền, hãy hỏi hỗ trợ.|Deze order is geannuleerd. Heb je al overgemaakt, neem dan contact op met support.

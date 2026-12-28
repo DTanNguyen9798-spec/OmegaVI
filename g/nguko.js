@@ -2846,6 +2846,8 @@ Từ # đ giả lập|# 동부터 (모의)
 Tổng nạp giả lập: # đ|총 입금액 (모의): # 동
 đ|동
 Chưa thấy tiền về. Chuyển đúng số tiền, đúng tài khoản và ghi đúng mã dưới đây.|아직 돈이 도착하지 않았습니다. 정확한 계좌로 정확한 금액을 보내고 아래 코드를 적으세요.
+Đã nhận tiền, chờ xem tay|입금 확인됨, 수동 검토 대기
+Đã nhận được tiền. Đang chờ quản trị xem tay rồi cộng chip.|돈이 입금되었습니다. 관리자가 직접 확인한 뒤 칩을 추가합니다.
 Đã có tiền về nhưng không khớp đủ. Quản trị sẽ xem tay.|돈이 도착했지만 완전히 일치하지 않습니다. 관리자가 직접 확인합니다.
 Đã cộng chip vào ví.|칩이 지갑에 추가되었습니다.
 Lệnh này đã hủy. Nếu đã chuyển tiền, hãy hỏi hỗ trợ.|이 주문은 취소되었습니다. 이미 이체했다면 고객 지원에 문의하세요.

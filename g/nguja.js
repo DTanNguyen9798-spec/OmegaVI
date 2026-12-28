@@ -2846,6 +2846,8 @@ Từ # đ giả lập|# ドンから（模擬）
 Tổng nạp giả lập: # đ|入金合計（模擬）：# ドン
 đ|ドン
 Chưa thấy tiền về. Chuyển đúng số tiền, đúng tài khoản và ghi đúng mã dưới đây.|まだ着金していません。正しい口座へ正確な金額を送り、下のコードを記入してください。
+Đã nhận tiền, chờ xem tay|入金済み、手動確認待ち
+Đã nhận được tiền. Đang chờ quản trị xem tay rồi cộng chip.|入金を確認しました。管理者が手動で確認した後、チップを追加します。
 Đã có tiền về nhưng không khớp đủ. Quản trị sẽ xem tay.|着金しましたが完全には一致しません。管理者が手動で確認します。
 Đã cộng chip vào ví.|チップがウォレットに追加されました。
 Lệnh này đã hủy. Nếu đã chuyển tiền, hãy hỏi hỗ trợ.|この注文はキャンセルされました。送金済みの場合はサポートにお問い合わせください。

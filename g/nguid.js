@@ -2846,6 +2846,8 @@ Từ # đ giả lập|Mulai # VND (simulasi)
 Tổng nạp giả lập: # đ|Total setoran (simulasi): # VND
 đ|VND
 Chưa thấy tiền về. Chuyển đúng số tiền, đúng tài khoản và ghi đúng mã dưới đây.|Uang belum masuk. Transfer jumlah yang tepat ke rekening yang tepat dan tulis kode di bawah.
+Đã nhận tiền, chờ xem tay|Uang diterima, menunggu pemeriksaan manual
+Đã nhận được tiền. Đang chờ quản trị xem tay rồi cộng chip.|Uang sudah diterima. Admin akan memeriksanya secara manual lalu menambahkan chip.
 Đã có tiền về nhưng không khớp đủ. Quản trị sẽ xem tay.|Uang sudah masuk tetapi tidak sepenuhnya cocok. Admin akan meninjau manual.
 Đã cộng chip vào ví.|Chip sudah ditambahkan ke dompet Anda.
 Lệnh này đã hủy. Nếu đã chuyển tiền, hãy hỏi hỗ trợ.|Pesanan ini sudah dibatalkan. Jika sudah transfer, hubungi dukungan.

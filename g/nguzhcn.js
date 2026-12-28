@@ -2846,6 +2846,8 @@ Từ # đ giả lập|# 越南盾起（模拟）
 Tổng nạp giả lập: # đ|累计充值（模拟）：# 越南盾
 đ|越南盾
 Chưa thấy tiền về. Chuyển đúng số tiền, đúng tài khoản và ghi đúng mã dưới đây.|尚未收到款项。请向正确账户转入准确金额，并填写下面的代码。
+Đã nhận tiền, chờ xem tay|已收到款项，等待人工审核
+Đã nhận được tiền. Đang chờ quản trị xem tay rồi cộng chip.|款项已收到。管理员人工审核后会添加筹码。
 Đã có tiền về nhưng không khớp đủ. Quản trị sẽ xem tay.|款项已到账但未完全匹配，管理员会人工查看。
 Đã cộng chip vào ví.|筹码已加入您的钱包。
 Lệnh này đã hủy. Nếu đã chuyển tiền, hãy hỏi hỗ trợ.|此订单已取消。如已转账，请联系客服。
