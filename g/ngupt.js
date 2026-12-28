@@ -2829,4 +2829,48 @@ Cam kết ván tới|Compromisso da próxima rodada
 Không chép được|Não foi possível copiar
 Máy này đã có hai tài khoản bị khóa vì bào khuyến mãi, nên không nhận được khuyến mãi.|Há duas contas bloqueadas por abuso de promoções neste dispositivo, por isso não é possível aceitar promoções.
 Bản này đang tắt xác minh số điện thoại.|A verificação por telefone está desativada nesta versão.
+Nội dung chỉ có tên, không có mã lệnh nạp.|A descrição da transferência tem só um nome, sem código de ordem de depósito.
+Mã lệnh không đúng hoặc không còn. Cần xem tay.|O código da ordem está errado ou não é mais válido. Precisa de análise manual.
+Có mã lệnh nhưng nội dung còn chữ khác. Cần xem tay.|A descrição tem o código da ordem e outro texto. Precisa de análise manual.
+Lệnh nạp này đã hủy.|Esta ordem de depósito foi cancelada.
+Lệnh nạp này đã hết hạn.|Esta ordem de depósito expirou.
+Lệnh nạp này đã có tiền về rồi.|O dinheiro desta ordem de depósito já chegou.
+Sai số tiền, hoặc sai tài khoản nhận so với lệnh.|Valor errado ou conta de destino diferente da ordem.
+Người chuyển không phải người lập lệnh.|Quem enviou não é quem criou a ordem.
+Chờ chuyển tiền|Aguardando transferência
+Hết hạn|Expirada
+Khi rút, # đ cho # chip.|Ao sacar, # VND por # fichas.
+Mỗi lần từ # đ đến # đ giả lập|Cada depósito de # VND a # VND (simulado)
+# đ · # chip|# VND · # fichas
+Từ # đ giả lập|A partir de # VND (simulado)
+Tổng nạp giả lập: # đ|Total depositado (simulado): # VND
+đ|VND
+Chưa thấy tiền về. Chuyển đúng số tiền, đúng tài khoản và ghi đúng mã dưới đây.|Ainda não chegou dinheiro. Transfira o valor exato para a conta exata e escreva o código abaixo.
+Đã có tiền về nhưng không khớp đủ. Quản trị sẽ xem tay.|O dinheiro chegou, mas não confere totalmente. Um administrador vai analisar manualmente.
+Đã cộng chip vào ví.|As fichas foram adicionadas à sua carteira.
+Lệnh này đã hủy. Nếu đã chuyển tiền, hãy hỏi hỗ trợ.|Esta ordem foi cancelada. Se você já transferiu, fale com o suporte.
+Lệnh này đã hết hạn. Nếu đã chuyển tiền, hãy hỏi hỗ trợ.|Esta ordem expirou. Se você já transferiu, fale com o suporte.
+Giao dịch này bị từ chối.|Esta transação foi recusada.
+Số tài khoản giả lập|Número de conta simulado
+Số tiền (đ)|Valor (VND)
+Nội dung chuyển khoản (mã lệnh)|Descrição da transferência (código da ordem)
+Lệnh vẫn chờ. Mở lại ở mục Giao dịch nạp.|A ordem ainda está aguardando. Reabra em Depósitos.
+Đã hủy lệnh nạp.|Ordem de depósito cancelada.
+Lệnh này đã lập từ trước.|Esta ordem já tinha sido criada.
+Đã lập lệnh nạp. Chuyển đúng mã để chip về.|Ordem de depósito criada. Transfira com o código exato para receber fichas.
+Chuyển khoản không có mã lệnh|Transferência sem código de ordem
+Ghi đúng mã, không thêm chữ nào. Sai số tiền hoặc sai tài khoản thì lệnh phải chờ quản trị xem tay.|Escreva o código exatamente, sem mais nada. Com valor ou conta errados, a ordem aguarda análise do administrador.
+Trở về|Voltar
+Hủy lệnh nạp|Cancelar ordem de depósito
+Bỏ dấu thì tên của bạn trùng với tên khác. Nội dung chuyển khoản do máy chủ đặt, không cần gõ tên.|Sem acentos, seu nome coincide com outro. O servidor define a descrição, não é preciso digitar seu nome.
+Chưa có ngân hàng nào đang bật.|Nenhum banco está ativo no momento.
+Số tiền (đ giả lập)|Valor (VND simulados)
+Không có lệnh nạp này.|Essa ordem de depósito não existe.
+Số tiền từ # đ đến # đ giả lập.|Valor de # VND a # VND (simulado).
+Nội dung có dãy số dài giống số tài khoản hay số điện thoại. Hãy xóa dãy số đó, chỉ ghi mã lệnh hoặc tên tài khoản.|A descrição tem uma sequência longa de dígitos como número de conta ou telefone. Apague-a e escreva só o código da ordem ou o nome da conta.
+Số tiền không hợp lệ.|Valor inválido.
+Ngân hàng này đang tạm tắt. Chọn ngân hàng khác.|Este banco está temporariamente fechado. Escolha outro banco.
+Lệnh này không còn chờ chuyển tiền.|Esta ordem não está mais aguardando transferência.
+Giá là đồng giả lập (# đ = # chip), không hỏi số thẻ hay thông tin trả tiền.|Os preços são em VND simulados (# VND = # fichas); não pedimos número de cartão nem dados de pagamento.
+Hạn mức không vượt # triệu đ một ngày và # triệu đ một tháng.|Os limites não podem passar de # milhões de VND por dia e # milhões de VND por mês.
 `);

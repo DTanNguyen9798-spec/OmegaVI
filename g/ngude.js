@@ -2829,4 +2829,48 @@ Cam kết ván tới|Festlegung der nächsten Runde
 Không chép được|Kopieren fehlgeschlagen
 Máy này đã có hai tài khoản bị khóa vì bào khuyến mãi, nên không nhận được khuyến mãi.|Auf diesem Gerät sind zwei Konten wegen Missbrauchs von Aktionen gesperrt, daher können keine Aktionen angenommen werden.
 Bản này đang tắt xác minh số điện thoại.|Die Telefonbestätigung ist in dieser Version ausgeschaltet.
+Nội dung chỉ có tên, không có mã lệnh nạp.|Der Verwendungszweck enthält nur einen Namen, aber keinen Einzahlungscode.
+Mã lệnh không đúng hoặc không còn. Cần xem tay.|Der Auftragscode ist falsch oder nicht mehr gültig. Manuelle Prüfung nötig.
+Có mã lệnh nhưng nội dung còn chữ khác. Cần xem tay.|Der Verwendungszweck enthält einen Auftragscode und weiteren Text. Manuelle Prüfung nötig.
+Lệnh nạp này đã hủy.|Dieser Einzahlungsauftrag wurde storniert.
+Lệnh nạp này đã hết hạn.|Dieser Einzahlungsauftrag ist abgelaufen.
+Lệnh nạp này đã có tiền về rồi.|Das Geld für diesen Einzahlungsauftrag ist bereits eingegangen.
+Sai số tiền, hoặc sai tài khoản nhận so với lệnh.|Falscher Betrag oder falsches Empfängerkonto für diesen Auftrag.
+Người chuyển không phải người lập lệnh.|Der Absender ist nicht die Person, die den Auftrag erstellt hat.
+Chờ chuyển tiền|Wartet auf Überweisung
+Hết hạn|Abgelaufen
+Khi rút, # đ cho # chip.|Beim Auszahlen: # VND je # Chips.
+Mỗi lần từ # đ đến # đ giả lập|Jede Einzahlung von # VND bis # VND (simuliert)
+# đ · # chip|# VND · # Chips
+Từ # đ giả lập|Ab # VND (simuliert)
+Tổng nạp giả lập: # đ|Einzahlungen gesamt (simuliert): # VND
+đ|VND
+Chưa thấy tiền về. Chuyển đúng số tiền, đúng tài khoản và ghi đúng mã dưới đây.|Noch kein Geld eingegangen. Überweise den genauen Betrag auf das richtige Konto und gib den Code unten an.
+Đã có tiền về nhưng không khớp đủ. Quản trị sẽ xem tay.|Das Geld ist da, passt aber nicht vollständig. Ein Admin prüft es manuell.
+Đã cộng chip vào ví.|Die Chips wurden deiner Geldbörse gutgeschrieben.
+Lệnh này đã hủy. Nếu đã chuyển tiền, hãy hỏi hỗ trợ.|Dieser Auftrag wurde storniert. Falls du schon überwiesen hast, wende dich an den Support.
+Lệnh này đã hết hạn. Nếu đã chuyển tiền, hãy hỏi hỗ trợ.|Dieser Auftrag ist abgelaufen. Falls du schon überwiesen hast, wende dich an den Support.
+Giao dịch này bị từ chối.|Diese Transaktion wurde abgelehnt.
+Số tài khoản giả lập|Simulierte Kontonummer
+Số tiền (đ)|Betrag (VND)
+Nội dung chuyển khoản (mã lệnh)|Verwendungszweck (Auftragscode)
+Lệnh vẫn chờ. Mở lại ở mục Giao dịch nạp.|Der Auftrag wartet noch. Öffne ihn erneut unter Einzahlungen.
+Đã hủy lệnh nạp.|Einzahlungsauftrag storniert.
+Lệnh này đã lập từ trước.|Dieser Auftrag wurde schon erstellt.
+Đã lập lệnh nạp. Chuyển đúng mã để chip về.|Einzahlungsauftrag erstellt. Überweise mit dem genauen Code, um Chips zu erhalten.
+Chuyển khoản không có mã lệnh|Überweisung ohne Auftragscode
+Ghi đúng mã, không thêm chữ nào. Sai số tiền hoặc sai tài khoản thì lệnh phải chờ quản trị xem tay.|Gib den Code genau an, ohne weiteren Text. Bei falschem Betrag oder Konto wartet der Auftrag auf die Prüfung durch einen Admin.
+Trở về|Zurück
+Hủy lệnh nạp|Einzahlungsauftrag stornieren
+Bỏ dấu thì tên của bạn trùng với tên khác. Nội dung chuyển khoản do máy chủ đặt, không cần gõ tên.|Ohne Akzente gleicht dein Name einem anderen. Den Verwendungszweck legt der Server fest, du musst keinen Namen eingeben.
+Chưa có ngân hàng nào đang bật.|Derzeit ist keine Bank aktiv.
+Số tiền (đ giả lập)|Betrag (VND, simuliert)
+Không có lệnh nạp này.|Diesen Einzahlungsauftrag gibt es nicht.
+Số tiền từ # đ đến # đ giả lập.|Betrag von # VND bis # VND (simuliert).
+Nội dung có dãy số dài giống số tài khoản hay số điện thoại. Hãy xóa dãy số đó, chỉ ghi mã lệnh hoặc tên tài khoản.|Der Verwendungszweck enthält eine lange Ziffernfolge wie eine Konto- oder Telefonnummer. Entferne sie und schreibe nur den Auftragscode oder Kontonamen.
+Số tiền không hợp lệ.|Ungültiger Betrag.
+Ngân hàng này đang tạm tắt. Chọn ngân hàng khác.|Diese Bank ist vorübergehend geschlossen. Wähle eine andere Bank.
+Lệnh này không còn chờ chuyển tiền.|Dieser Auftrag wartet nicht mehr auf eine Überweisung.
+Giá là đồng giả lập (# đ = # chip), không hỏi số thẻ hay thông tin trả tiền.|Preise sind in simulierten VND (# VND = # Chips); Kartennummer oder Zahlungsdaten werden nicht abgefragt.
+Hạn mức không vượt # triệu đ một ngày và # triệu đ một tháng.|Limits dürfen # Millionen VND pro Tag und # Millionen VND pro Monat nicht übersteigen.
 `);

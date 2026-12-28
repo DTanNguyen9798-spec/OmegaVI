@@ -2829,4 +2829,48 @@ Cam kết ván tới|Vastlegging van de volgende ronde
 Không chép được|Kopiëren mislukt
 Máy này đã có hai tài khoản bị khóa vì bào khuyến mãi, nên không nhận được khuyến mãi.|Op dit apparaat zijn twee accounts vergrendeld wegens misbruik van acties, dus er kunnen geen acties worden geclaimd.
 Bản này đang tắt xác minh số điện thoại.|Telefoonverificatie staat uit in deze versie.
+Nội dung chỉ có tên, không có mã lệnh nạp.|De overschrijvingsomschrijving bevat alleen een naam, geen stortingsordercode.
+Mã lệnh không đúng hoặc không còn. Cần xem tay.|De ordercode is onjuist of niet meer geldig. Handmatige controle nodig.
+Có mã lệnh nhưng nội dung còn chữ khác. Cần xem tay.|De omschrijving bevat een ordercode en andere tekst. Handmatige controle nodig.
+Lệnh nạp này đã hủy.|Deze stortingsorder is geannuleerd.
+Lệnh nạp này đã hết hạn.|Deze stortingsorder is verlopen.
+Lệnh nạp này đã có tiền về rồi.|Het geld voor deze stortingsorder is al binnen.
+Sai số tiền, hoặc sai tài khoản nhận so với lệnh.|Verkeerd bedrag, of verkeerde ontvangende rekening voor deze order.
+Người chuyển không phải người lập lệnh.|De afzender is niet degene die de order heeft geplaatst.
+Chờ chuyển tiền|Wacht op overschrijving
+Hết hạn|Verlopen
+Khi rút, # đ cho # chip.|Bij opnemen: # VND per # fiches.
+Mỗi lần từ # đ đến # đ giả lập|Elke storting van # VND tot # VND (gesimuleerd)
+# đ · # chip|# VND · # fiches
+Từ # đ giả lập|Vanaf # VND (gesimuleerd)
+Tổng nạp giả lập: # đ|Totaal gestort (gesimuleerd): # VND
+đ|VND
+Chưa thấy tiền về. Chuyển đúng số tiền, đúng tài khoản và ghi đúng mã dưới đây.|Er is nog geen geld binnen. Maak het exacte bedrag over naar de juiste rekening en vermeld de onderstaande code.
+Đã có tiền về nhưng không khớp đủ. Quản trị sẽ xem tay.|Het geld is binnen maar klopt niet helemaal. Een beheerder controleert het handmatig.
+Đã cộng chip vào ví.|De fiches zijn aan je portemonnee toegevoegd.
+Lệnh này đã hủy. Nếu đã chuyển tiền, hãy hỏi hỗ trợ.|Deze order is geannuleerd. Heb je al overgemaakt, neem dan contact op met support.
+Lệnh này đã hết hạn. Nếu đã chuyển tiền, hãy hỏi hỗ trợ.|Deze order is verlopen. Heb je al overgemaakt, neem dan contact op met support.
+Giao dịch này bị từ chối.|Deze transactie is geweigerd.
+Số tài khoản giả lập|Gesimuleerd rekeningnummer
+Số tiền (đ)|Bedrag (VND)
+Nội dung chuyển khoản (mã lệnh)|Omschrijving (ordercode)
+Lệnh vẫn chờ. Mở lại ở mục Giao dịch nạp.|De order wacht nog. Open hem opnieuw bij Stortingen.
+Đã hủy lệnh nạp.|Stortingsorder geannuleerd.
+Lệnh này đã lập từ trước.|Deze order was al geplaatst.
+Đã lập lệnh nạp. Chuyển đúng mã để chip về.|Stortingsorder geplaatst. Maak over met de exacte code om fiches te ontvangen.
+Chuyển khoản không có mã lệnh|Overschrijving zonder ordercode
+Ghi đúng mã, không thêm chữ nào. Sai số tiền hoặc sai tài khoản thì lệnh phải chờ quản trị xem tay.|Vermeld de code exact, zonder extra tekst. Bij een verkeerd bedrag of rekening wacht de order op controle door een beheerder.
+Trở về|Terug
+Hủy lệnh nạp|Stortingsorder annuleren
+Bỏ dấu thì tên của bạn trùng với tên khác. Nội dung chuyển khoản do máy chủ đặt, không cần gõ tên.|Zonder accenten is je naam gelijk aan een andere. De server bepaalt de omschrijving, je hoeft je naam niet te typen.
+Chưa có ngân hàng nào đang bật.|Er is momenteel geen bank actief.
+Số tiền (đ giả lập)|Bedrag (VND, gesimuleerd)
+Không có lệnh nạp này.|Deze stortingsorder bestaat niet.
+Số tiền từ # đ đến # đ giả lập.|Bedrag van # VND tot # VND (gesimuleerd).
+Nội dung có dãy số dài giống số tài khoản hay số điện thoại. Hãy xóa dãy số đó, chỉ ghi mã lệnh hoặc tên tài khoản.|De omschrijving bevat een lange cijferreeks zoals een rekening- of telefoonnummer. Verwijder die en schrijf alleen de ordercode of accountnaam.
+Số tiền không hợp lệ.|Ongeldig bedrag.
+Ngân hàng này đang tạm tắt. Chọn ngân hàng khác.|Deze bank is tijdelijk gesloten. Kies een andere bank.
+Lệnh này không còn chờ chuyển tiền.|Deze order wacht niet meer op overschrijving.
+Giá là đồng giả lập (# đ = # chip), không hỏi số thẻ hay thông tin trả tiền.|Prijzen zijn in gesimuleerde VND (# VND = # fiches); er wordt geen kaartnummer of betaalgegevens gevraagd.
+Hạn mức không vượt # triệu đ một ngày và # triệu đ một tháng.|Limieten mogen niet hoger zijn dan # miljoen VND per dag en # miljoen VND per maand.
 `);

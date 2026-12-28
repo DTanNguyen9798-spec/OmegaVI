@@ -2829,4 +2829,48 @@ Cam kết ván tới|ค่ายืนยันล่วงหน้าขอ�
 Không chép được|คัดลอกไม่ได้
 Máy này đã có hai tài khoản bị khóa vì bào khuyến mãi, nên không nhận được khuyến mãi.|เครื่องนี้มีสองบัญชีถูกล็อกเพราะใช้โปรโมชันในทางที่ผิด จึงรับโปรโมชันไม่ได้
 Bản này đang tắt xác minh số điện thoại.|เวอร์ชันนี้ปิดการยืนยันหมายเลขโทรศัพท์อยู่
+Nội dung chỉ có tên, không có mã lệnh nạp.|ข้อความโอนมีแต่ชื่อ ไม่มีรหัสคำสั่งฝาก
+Mã lệnh không đúng hoặc không còn. Cần xem tay.|รหัสคำสั่งไม่ถูกต้องหรือใช้ไม่ได้แล้ว ต้องตรวจสอบด้วยมือ
+Có mã lệnh nhưng nội dung còn chữ khác. Cần xem tay.|ข้อความมีรหัสคำสั่งและข้อความอื่นด้วย ต้องตรวจสอบด้วยมือ
+Lệnh nạp này đã hủy.|คำสั่งฝากนี้ถูกยกเลิกแล้ว
+Lệnh nạp này đã hết hạn.|คำสั่งฝากนี้หมดอายุแล้ว
+Lệnh nạp này đã có tiền về rồi.|เงินของคำสั่งฝากนี้เข้าแล้ว
+Sai số tiền, hoặc sai tài khoản nhận so với lệnh.|จำนวนเงินผิด หรือบัญชีรับไม่ตรงกับคำสั่ง
+Người chuyển không phải người lập lệnh.|ผู้โอนไม่ใช่ผู้สร้างคำสั่ง
+Chờ chuyển tiền|รอการโอน
+Hết hạn|หมดอายุ
+Khi rút, # đ cho # chip.|เมื่อถอน # VND ต่อ # ชิป
+Mỗi lần từ # đ đến # đ giả lập|ฝากครั้งละ # VND ถึง # VND (จำลอง)
+# đ · # chip|# VND · # ชิป
+Từ # đ giả lập|ตั้งแต่ # VND (จำลอง)
+Tổng nạp giả lập: # đ|ยอดฝากรวม (จำลอง): # VND
+đ|VND
+Chưa thấy tiền về. Chuyển đúng số tiền, đúng tài khoản và ghi đúng mã dưới đây.|ยังไม่มีเงินเข้า โอนจำนวนที่ถูกต้องไปยังบัญชีที่ถูกต้องและใส่รหัสด้านล่าง
+Đã có tiền về nhưng không khớp đủ. Quản trị sẽ xem tay.|เงินเข้าแล้วแต่ไม่ตรงทั้งหมด ผู้ดูแลจะตรวจสอบด้วยมือ
+Đã cộng chip vào ví.|เพิ่มชิปเข้ากระเป๋าของคุณแล้ว
+Lệnh này đã hủy. Nếu đã chuyển tiền, hãy hỏi hỗ trợ.|คำสั่งนี้ถูกยกเลิกแล้ว หากโอนแล้ว โปรดติดต่อฝ่ายสนับสนุน
+Lệnh này đã hết hạn. Nếu đã chuyển tiền, hãy hỏi hỗ trợ.|คำสั่งนี้หมดอายุแล้ว หากโอนแล้ว โปรดติดต่อฝ่ายสนับสนุน
+Giao dịch này bị từ chối.|รายการนี้ถูกปฏิเสธ
+Số tài khoản giả lập|เลขบัญชีจำลอง
+Số tiền (đ)|จำนวนเงิน (VND)
+Nội dung chuyển khoản (mã lệnh)|ข้อความโอน (รหัสคำสั่ง)
+Lệnh vẫn chờ. Mở lại ở mục Giao dịch nạp.|คำสั่งยังรออยู่ เปิดอีกครั้งได้ที่รายการฝาก
+Đã hủy lệnh nạp.|ยกเลิกคำสั่งฝากแล้ว
+Lệnh này đã lập từ trước.|คำสั่งนี้ถูกสร้างไว้แล้ว
+Đã lập lệnh nạp. Chuyển đúng mã để chip về.|สร้างคำสั่งฝากแล้ว โอนพร้อมรหัสที่ถูกต้องเพื่อรับชิป
+Chuyển khoản không có mã lệnh|การโอนที่ไม่มีรหัสคำสั่ง
+Ghi đúng mã, không thêm chữ nào. Sai số tiền hoặc sai tài khoản thì lệnh phải chờ quản trị xem tay.|ใส่รหัสให้ตรง ห้ามเพิ่มข้อความอื่น หากจำนวนเงินหรือบัญชีผิด คำสั่งจะรอผู้ดูแลตรวจสอบ
+Trở về|ย้อนกลับ
+Hủy lệnh nạp|ยกเลิกคำสั่งฝาก
+Bỏ dấu thì tên của bạn trùng với tên khác. Nội dung chuyển khoản do máy chủ đặt, không cần gõ tên.|เมื่อตัดวรรณยุกต์ออก ชื่อของคุณจะซ้ำกับชื่ออื่น เซิร์ฟเวอร์เป็นผู้กำหนดข้อความโอน ไม่ต้องพิมพ์ชื่อ
+Chưa có ngân hàng nào đang bật.|ขณะนี้ไม่มีธนาคารที่เปิดใช้
+Số tiền (đ giả lập)|จำนวนเงิน (VND จำลอง)
+Không có lệnh nạp này.|ไม่มีคำสั่งฝากนี้
+Số tiền từ # đ đến # đ giả lập.|จำนวนเงินตั้งแต่ # VND ถึง # VND (จำลอง)
+Nội dung có dãy số dài giống số tài khoản hay số điện thoại. Hãy xóa dãy số đó, chỉ ghi mã lệnh hoặc tên tài khoản.|ข้อความมีตัวเลขยาวคล้ายเลขบัญชีหรือเบอร์โทร โปรดลบออกและใส่เฉพาะรหัสคำสั่งหรือชื่อบัญชี
+Số tiền không hợp lệ.|จำนวนเงินไม่ถูกต้อง
+Ngân hàng này đang tạm tắt. Chọn ngân hàng khác.|ธนาคารนี้ปิดชั่วคราว โปรดเลือกธนาคารอื่น
+Lệnh này không còn chờ chuyển tiền.|คำสั่งนี้ไม่ได้รอการโอนแล้ว
+Giá là đồng giả lập (# đ = # chip), không hỏi số thẻ hay thông tin trả tiền.|ราคาเป็น VND จำลอง (# VND = # ชิป) ไม่ถามเลขบัตรหรือข้อมูลการชำระเงิน
+Hạn mức không vượt # triệu đ một ngày và # triệu đ một tháng.|วงเงินต้องไม่เกิน # ล้าน VND ต่อวัน และ # ล้าน VND ต่อเดือน
 `);

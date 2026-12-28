@@ -2829,4 +2829,48 @@ Cam kết ván tới|次の回のコミットメント
 Không chép được|コピーできませんでした
 Máy này đã có hai tài khoản bị khóa vì bào khuyến mãi, nên không nhận được khuyến mãi.|この端末では2つのアカウントがプロモーションの不正利用でロックされているため、プロモーションを受け取れません。
 Bản này đang tắt xác minh số điện thoại.|このバージョンでは電話番号認証が無効です。
+Nội dung chỉ có tên, không có mã lệnh nạp.|振込内容に名前だけがあり、入金注文コードがありません。
+Mã lệnh không đúng hoặc không còn. Cần xem tay.|注文コードが違うか、無効になっています。手動確認が必要です。
+Có mã lệnh nhưng nội dung còn chữ khác. Cần xem tay.|注文コードはありますが、他の文字も含まれています。手動確認が必要です。
+Lệnh nạp này đã hủy.|この入金注文はキャンセルされました。
+Lệnh nạp này đã hết hạn.|この入金注文は期限切れです。
+Lệnh nạp này đã có tiền về rồi.|この入金注文の代金はすでに着金しています。
+Sai số tiền, hoặc sai tài khoản nhận so với lệnh.|金額が違うか、受取口座が注文と一致しません。
+Người chuyển không phải người lập lệnh.|送金者が注文者と異なります。
+Chờ chuyển tiền|送金待ち
+Hết hạn|期限切れ
+Khi rút, # đ cho # chip.|出金時は # ドンにつき # チップです。
+Mỗi lần từ # đ đến # đ giả lập|1回の入金は # ドンから # ドンまで（模擬）
+# đ · # chip|# ドン · # チップ
+Từ # đ giả lập|# ドンから（模擬）
+Tổng nạp giả lập: # đ|入金合計（模擬）：# ドン
+đ|ドン
+Chưa thấy tiền về. Chuyển đúng số tiền, đúng tài khoản và ghi đúng mã dưới đây.|まだ着金していません。正しい口座へ正確な金額を送り、下のコードを記入してください。
+Đã có tiền về nhưng không khớp đủ. Quản trị sẽ xem tay.|着金しましたが完全には一致しません。管理者が手動で確認します。
+Đã cộng chip vào ví.|チップがウォレットに追加されました。
+Lệnh này đã hủy. Nếu đã chuyển tiền, hãy hỏi hỗ trợ.|この注文はキャンセルされました。送金済みの場合はサポートにお問い合わせください。
+Lệnh này đã hết hạn. Nếu đã chuyển tiền, hãy hỏi hỗ trợ.|この注文は期限切れです。送金済みの場合はサポートにお問い合わせください。
+Giao dịch này bị từ chối.|この取引は拒否されました。
+Số tài khoản giả lập|模擬口座番号
+Số tiền (đ)|金額（ドン）
+Nội dung chuyển khoản (mã lệnh)|振込内容（注文コード）
+Lệnh vẫn chờ. Mở lại ở mục Giao dịch nạp.|注文はまだ待機中です。入金取引から再度開けます。
+Đã hủy lệnh nạp.|入金注文をキャンセルしました。
+Lệnh này đã lập từ trước.|この注文はすでに作成されています。
+Đã lập lệnh nạp. Chuyển đúng mã để chip về.|入金注文を作成しました。正しいコードで送金するとチップが届きます。
+Chuyển khoản không có mã lệnh|注文コードのない振込
+Ghi đúng mã, không thêm chữ nào. Sai số tiền hoặc sai tài khoản thì lệnh phải chờ quản trị xem tay.|コードは他の文字を加えず正確に記入してください。金額や口座が違う場合、注文は管理者の手動確認待ちになります。
+Trở về|戻る
+Hủy lệnh nạp|入金注文をキャンセル
+Bỏ dấu thì tên của bạn trùng với tên khác. Nội dung chuyển khoản do máy chủ đặt, không cần gõ tên.|声調記号を外すと、あなたの名前は他の名前と同じになります。振込内容はサーバーが設定するため、名前の入力は不要です。
+Chưa có ngân hàng nào đang bật.|現在利用できる銀行はありません。
+Số tiền (đ giả lập)|金額（模擬ドン）
+Không có lệnh nạp này.|この入金注文はありません。
+Số tiền từ # đ đến # đ giả lập.|金額は # ドンから # ドンまで（模擬）です。
+Nội dung có dãy số dài giống số tài khoản hay số điện thoại. Hãy xóa dãy số đó, chỉ ghi mã lệnh hoặc tên tài khoản.|内容に口座番号や電話番号のような長い数字列があります。削除して、注文コードかアカウント名だけを記入してください。
+Số tiền không hợp lệ.|金額が無効です。
+Ngân hàng này đang tạm tắt. Chọn ngân hàng khác.|この銀行は一時停止中です。別の銀行を選んでください。
+Lệnh này không còn chờ chuyển tiền.|この注文はもう送金待ちではありません。
+Giá là đồng giả lập (# đ = # chip), không hỏi số thẻ hay thông tin trả tiền.|価格は模擬ドンです（# ドン = # チップ）。カード番号や支払い情報は聞きません。
+Hạn mức không vượt # triệu đ một ngày và # triệu đ một tháng.|限度額は1日 # 百万ドン、1か月 # 百万ドンを超えられません。
 `);

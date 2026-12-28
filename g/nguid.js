@@ -2829,4 +2829,48 @@ Cam kết ván tới|Komitmen ronde berikutnya
 Không chép được|Gagal menyalin
 Máy này đã có hai tài khoản bị khóa vì bào khuyến mãi, nên không nhận được khuyến mãi.|Dua akun di perangkat ini dikunci karena penyalahgunaan promo, jadi promo tidak bisa diambil.
 Bản này đang tắt xác minh số điện thoại.|Verifikasi nomor telepon dinonaktifkan di versi ini.
+Nội dung chỉ có tên, không có mã lệnh nạp.|Berita transfer hanya berisi nama, tanpa kode pesanan setoran.
+Mã lệnh không đúng hoặc không còn. Cần xem tay.|Kode pesanan salah atau sudah tidak berlaku. Perlu ditinjau manual.
+Có mã lệnh nhưng nội dung còn chữ khác. Cần xem tay.|Berita berisi kode pesanan dan teks lain. Perlu ditinjau manual.
+Lệnh nạp này đã hủy.|Pesanan setoran ini sudah dibatalkan.
+Lệnh nạp này đã hết hạn.|Pesanan setoran ini sudah kedaluwarsa.
+Lệnh nạp này đã có tiền về rồi.|Uang untuk pesanan setoran ini sudah masuk.
+Sai số tiền, hoặc sai tài khoản nhận so với lệnh.|Jumlah salah, atau rekening penerima tidak sesuai pesanan.
+Người chuyển không phải người lập lệnh.|Pengirim bukan orang yang membuat pesanan.
+Chờ chuyển tiền|Menunggu transfer
+Hết hạn|Kedaluwarsa
+Khi rút, # đ cho # chip.|Saat menarik, # VND untuk # chip.
+Mỗi lần từ # đ đến # đ giả lập|Setiap setoran dari # VND hingga # VND (simulasi)
+# đ · # chip|# VND · # chip
+Từ # đ giả lập|Mulai # VND (simulasi)
+Tổng nạp giả lập: # đ|Total setoran (simulasi): # VND
+đ|VND
+Chưa thấy tiền về. Chuyển đúng số tiền, đúng tài khoản và ghi đúng mã dưới đây.|Uang belum masuk. Transfer jumlah yang tepat ke rekening yang tepat dan tulis kode di bawah.
+Đã có tiền về nhưng không khớp đủ. Quản trị sẽ xem tay.|Uang sudah masuk tetapi tidak sepenuhnya cocok. Admin akan meninjau manual.
+Đã cộng chip vào ví.|Chip sudah ditambahkan ke dompet Anda.
+Lệnh này đã hủy. Nếu đã chuyển tiền, hãy hỏi hỗ trợ.|Pesanan ini sudah dibatalkan. Jika sudah transfer, hubungi dukungan.
+Lệnh này đã hết hạn. Nếu đã chuyển tiền, hãy hỏi hỗ trợ.|Pesanan ini sudah kedaluwarsa. Jika sudah transfer, hubungi dukungan.
+Giao dịch này bị từ chối.|Transaksi ini ditolak.
+Số tài khoản giả lập|Nomor rekening simulasi
+Số tiền (đ)|Jumlah (VND)
+Nội dung chuyển khoản (mã lệnh)|Berita transfer (kode pesanan)
+Lệnh vẫn chờ. Mở lại ở mục Giao dịch nạp.|Pesanan masih menunggu. Buka lagi di Setoran.
+Đã hủy lệnh nạp.|Pesanan setoran dibatalkan.
+Lệnh này đã lập từ trước.|Pesanan ini sudah dibuat sebelumnya.
+Đã lập lệnh nạp. Chuyển đúng mã để chip về.|Pesanan setoran dibuat. Transfer dengan kode yang tepat untuk menerima chip.
+Chuyển khoản không có mã lệnh|Transfer tanpa kode pesanan
+Ghi đúng mã, không thêm chữ nào. Sai số tiền hoặc sai tài khoản thì lệnh phải chờ quản trị xem tay.|Tulis kode dengan tepat, tanpa teks tambahan. Jika jumlah atau rekening salah, pesanan menunggu tinjauan admin.
+Trở về|Kembali
+Hủy lệnh nạp|Batalkan pesanan setoran
+Bỏ dấu thì tên của bạn trùng với tên khác. Nội dung chuyển khoản do máy chủ đặt, không cần gõ tên.|Tanpa tanda aksen, nama Anda sama dengan nama lain. Berita transfer ditetapkan server, tidak perlu mengetik nama.
+Chưa có ngân hàng nào đang bật.|Belum ada bank yang aktif.
+Số tiền (đ giả lập)|Jumlah (VND simulasi)
+Không có lệnh nạp này.|Pesanan setoran itu tidak ada.
+Số tiền từ # đ đến # đ giả lập.|Jumlah dari # VND hingga # VND (simulasi).
+Nội dung có dãy số dài giống số tài khoản hay số điện thoại. Hãy xóa dãy số đó, chỉ ghi mã lệnh hoặc tên tài khoản.|Berita berisi deretan angka panjang seperti nomor rekening atau telepon. Hapus dan tulis hanya kode pesanan atau nama akun.
+Số tiền không hợp lệ.|Jumlah tidak valid.
+Ngân hàng này đang tạm tắt. Chọn ngân hàng khác.|Bank ini ditutup sementara. Pilih bank lain.
+Lệnh này không còn chờ chuyển tiền.|Pesanan ini tidak lagi menunggu transfer.
+Giá là đồng giả lập (# đ = # chip), không hỏi số thẻ hay thông tin trả tiền.|Harga dalam VND simulasi (# VND = # chip); tidak meminta nomor kartu atau data pembayaran.
+Hạn mức không vượt # triệu đ một ngày và # triệu đ một tháng.|Batas tidak boleh melebihi # juta VND per hari dan # juta VND per bulan.
 `);

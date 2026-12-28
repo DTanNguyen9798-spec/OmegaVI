@@ -2829,4 +2829,48 @@ Cam kết ván tới|التزام الجولة القادمة
 Không chép được|تعذّر النسخ
 Máy này đã có hai tài khoản bị khóa vì bào khuyến mãi, nên không nhận được khuyến mãi.|قُفل حسابان على هذا الجهاز بسبب إساءة استخدام العروض، لذا لا يمكن الحصول على العروض منه.
 Bản này đang tắt xác minh số điện thoại.|التحقق من رقم الهاتف متوقف في هذه النسخة.
+Nội dung chỉ có tên, không có mã lệnh nạp.|ملاحظة التحويل تحتوي على اسم فقط دون رمز طلب الإيداع.
+Mã lệnh không đúng hoặc không còn. Cần xem tay.|رمز الطلب خاطئ أو لم يعد صالحًا. يلزم الفحص اليدوي.
+Có mã lệnh nhưng nội dung còn chữ khác. Cần xem tay.|الملاحظة تحتوي على رمز الطلب ونص آخر. يلزم الفحص اليدوي.
+Lệnh nạp này đã hủy.|أُلغي طلب الإيداع هذا.
+Lệnh nạp này đã hết hạn.|انتهت صلاحية طلب الإيداع هذا.
+Lệnh nạp này đã có tiền về rồi.|وصل مال طلب الإيداع هذا بالفعل.
+Sai số tiền, hoặc sai tài khoản nhận so với lệnh.|المبلغ خاطئ، أو حساب الاستلام لا يطابق الطلب.
+Người chuyển không phải người lập lệnh.|المُرسِل ليس من أنشأ الطلب.
+Chờ chuyển tiền|بانتظار التحويل
+Hết hạn|منتهي الصلاحية
+Khi rút, # đ cho # chip.|عند السحب، # VND مقابل # رقاقة.
+Mỗi lần từ # đ đến # đ giả lập|كل إيداع من # VND إلى # VND (محاكاة)
+# đ · # chip|# VND · # رقاقة
+Từ # đ giả lập|من # VND (محاكاة)
+Tổng nạp giả lập: # đ|إجمالي الإيداع (محاكاة): # VND
+đ|VND
+Chưa thấy tiền về. Chuyển đúng số tiền, đúng tài khoản và ghi đúng mã dưới đây.|لم يصل المال بعد. حوّل المبلغ الدقيق إلى الحساب الدقيق واكتب الرمز أدناه.
+Đã có tiền về nhưng không khớp đủ. Quản trị sẽ xem tay.|وصل المال لكنه لا يطابق تمامًا. سيفحصه المشرف يدويًا.
+Đã cộng chip vào ví.|أُضيفت الرقاقات إلى محفظتك.
+Lệnh này đã hủy. Nếu đã chuyển tiền, hãy hỏi hỗ trợ.|أُلغي هذا الطلب. إن كنت قد حوّلت، فاتصل بالدعم.
+Lệnh này đã hết hạn. Nếu đã chuyển tiền, hãy hỏi hỗ trợ.|انتهت صلاحية هذا الطلب. إن كنت قد حوّلت، فاتصل بالدعم.
+Giao dịch này bị từ chối.|رُفضت هذه المعاملة.
+Số tài khoản giả lập|رقم حساب محاكى
+Số tiền (đ)|المبلغ (VND)
+Nội dung chuyển khoản (mã lệnh)|ملاحظة التحويل (رمز الطلب)
+Lệnh vẫn chờ. Mở lại ở mục Giao dịch nạp.|لا يزال الطلب منتظرًا. افتحه من جديد في قسم الإيداعات.
+Đã hủy lệnh nạp.|أُلغي طلب الإيداع.
+Lệnh này đã lập từ trước.|أُنشئ هذا الطلب من قبل.
+Đã lập lệnh nạp. Chuyển đúng mã để chip về.|أُنشئ طلب الإيداع. حوّل بالرمز الدقيق لتصلك الرقاقات.
+Chuyển khoản không có mã lệnh|تحويل بلا رمز طلب
+Ghi đúng mã, không thêm chữ nào. Sai số tiền hoặc sai tài khoản thì lệnh phải chờ quản trị xem tay.|اكتب الرمز بدقة دون أي نص إضافي. إذا كان المبلغ أو الحساب خاطئًا انتظر الطلب فحص المشرف.
+Trở về|رجوع
+Hủy lệnh nạp|إلغاء طلب الإيداع
+Bỏ dấu thì tên của bạn trùng với tên khác. Nội dung chuyển khoản do máy chủ đặt, không cần gõ tên.|بدون علامات التشكيل يتطابق اسمك مع اسم آخر. الخادم يحدد ملاحظة التحويل، فلا حاجة لكتابة اسمك.
+Chưa có ngân hàng nào đang bật.|لا يوجد بنك مفعّل حاليًا.
+Số tiền (đ giả lập)|المبلغ (VND محاكاة)
+Không có lệnh nạp này.|لا يوجد طلب إيداع كهذا.
+Số tiền từ # đ đến # đ giả lập.|المبلغ من # VND إلى # VND (محاكاة).
+Nội dung có dãy số dài giống số tài khoản hay số điện thoại. Hãy xóa dãy số đó, chỉ ghi mã lệnh hoặc tên tài khoản.|الملاحظة تحتوي على سلسلة أرقام طويلة تشبه رقم حساب أو هاتف. احذفها واكتب رمز الطلب أو اسم الحساب فقط.
+Số tiền không hợp lệ.|المبلغ غير صالح.
+Ngân hàng này đang tạm tắt. Chọn ngân hàng khác.|هذا البنك متوقف مؤقتًا. اختر بنكًا آخر.
+Lệnh này không còn chờ chuyển tiền.|هذا الطلب لم يعد بانتظار التحويل.
+Giá là đồng giả lập (# đ = # chip), không hỏi số thẻ hay thông tin trả tiền.|الأسعار بعملة VND محاكاة (# VND = # رقاقة)؛ لا يُطلب رقم بطاقة ولا بيانات دفع.
+Hạn mức không vượt # triệu đ một ngày và # triệu đ một tháng.|لا تتجاوز الحدود # مليون VND يوميًا و# مليون VND شهريًا.
 `);

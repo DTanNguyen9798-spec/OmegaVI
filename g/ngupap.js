@@ -2829,4 +2829,48 @@ Cam kết ván tới|Kompromiso di e próksimo ronda
 Không chép được|No por a kopia
 Máy này đã có hai tài khoản bị khóa vì bào khuyến mãi, nên không nhận được khuyến mãi.|Riba e aparato aki dos kuenta ta será pa abusu di promoshon, p'esei no por tuma promoshon.
 Bản này đang tắt xác minh số điện thoại.|Verifikashon di telefòn ta pagá den e vershon aki.
+Nội dung chỉ có tên, không có mã lệnh nạp.|E notashon di transferensia tin solamente un nòmber, sin kódigo di òrdu di depósito.
+Mã lệnh không đúng hoặc không còn. Cần xem tay.|E kódigo di òrdu ta robes òf no ta bálido mas. Mester wòrdu revisá na man.
+Có mã lệnh nhưng nội dung còn chữ khác. Cần xem tay.|E notashon tin un kódigo di òrdu i otro teksto. Mester wòrdu revisá na man.
+Lệnh nạp này đã hủy.|E òrdu di depósito aki a wòrdu kanselá.
+Lệnh nạp này đã hết hạn.|E òrdu di depósito aki a kaduká.
+Lệnh nạp này đã có tiền về rồi.|E plaka pa e òrdu di depósito aki a yega kaba.
+Sai số tiền, hoặc sai tài khoản nhận so với lệnh.|Suma robes, òf kuenta risibidó robes pa e òrdu.
+Người chuyển không phải người lập lệnh.|Esun ku a manda no ta esun ku a hasi e òrdu.
+Chờ chuyển tiền|Ta warda transferensia
+Hết hạn|Kaduká
+Khi rút, # đ cho # chip.|Ora di saka, # VND pa # fiches.
+Mỗi lần từ # đ đến # đ giả lập|Kada depósito di # VND te # VND (simulá)
+# đ · # chip|# VND · # fiches
+Từ # đ giả lập|Desde # VND (simulá)
+Tổng nạp giả lập: # đ|Total depositá (simulá): # VND
+đ|VND
+Chưa thấy tiền về. Chuyển đúng số tiền, đúng tài khoản và ghi đúng mã dưới đây.|Plaka no a yega ainda. Transferí e suma eksakto na e kuenta eksakto i skirbi e kódigo aki bou.
+Đã có tiền về nhưng không khớp đủ. Quản trị sẽ xem tay.|Plaka a yega pero no ta kuadra kompletamente. Atministradó lo revis'é na man.
+Đã cộng chip vào ví.|E fiches a wòrdu agregá na bo portefòlio.
+Lệnh này đã hủy. Nếu đã chuyển tiền, hãy hỏi hỗ trợ.|E òrdu aki a wòrdu kanselá. Si bo a transferí kaba, tuma kontakto ku sosten.
+Lệnh này đã hết hạn. Nếu đã chuyển tiền, hãy hỏi hỗ trợ.|E òrdu aki a kaduká. Si bo a transferí kaba, tuma kontakto ku sosten.
+Giao dịch này bị từ chối.|E transakshon aki a wòrdu rechasá.
+Số tài khoản giả lập|Number di kuenta simulá
+Số tiền (đ)|Suma (VND)
+Nội dung chuyển khoản (mã lệnh)|Notashon di transferensia (kódigo di òrdu)
+Lệnh vẫn chờ. Mở lại ở mục Giao dịch nạp.|E òrdu ta warda ainda. Habri'é atrobe bou di Depósitonan.
+Đã hủy lệnh nạp.|Òrdu di depósito kanselá.
+Lệnh này đã lập từ trước.|E òrdu aki a wòrdu hasí kaba.
+Đã lập lệnh nạp. Chuyển đúng mã để chip về.|Òrdu di depósito hasí. Transferí ku e kódigo eksakto pa risibí fiches.
+Chuyển khoản không có mã lệnh|Transferensia sin kódigo di òrdu
+Ghi đúng mã, không thêm chữ nào. Sai số tiền hoặc sai tài khoản thì lệnh phải chờ quản trị xem tay.|Skirbi e kódigo eksaktamente, sin otro teksto. Ku suma òf kuenta robes, e òrdu ta warda revishon di atministradó.
+Trở về|Bèk
+Hủy lệnh nạp|Kanselá òrdu di depósito
+Bỏ dấu thì tên của bạn trùng với tên khác. Nội dung chuyển khoản do máy chủ đặt, không cần gõ tên.|Sin aksènt bo nòmber ta meskos ku otro. E server ta pone e notashon, bo no mester tek bo nòmber.
+Chưa có ngân hàng nào đang bật.|No tin ningun banko aktivo awor.
+Số tiền (đ giả lập)|Suma (VND simulá)
+Không có lệnh nạp này.|No tin e òrdu di depósito ei.
+Số tiền từ # đ đến # đ giả lập.|Suma di # VND te # VND (simulá).
+Nội dung có dãy số dài giống số tài khoản hay số điện thoại. Hãy xóa dãy số đó, chỉ ghi mã lệnh hoặc tên tài khoản.|E notashon tin un seri largu di sifra manera number di kuenta òf telefòn. Kita nan i skirbi solamente e kódigo di òrdu òf nòmber di kuenta.
+Số tiền không hợp lệ.|Suma no ta bálido.
+Ngân hàng này đang tạm tắt. Chọn ngân hàng khác.|E banko aki ta temporalmente será. Skohe otro banko.
+Lệnh này không còn chờ chuyển tiền.|E òrdu aki no ta warda transferensia mas.
+Giá là đồng giả lập (# đ = # chip), không hỏi số thẻ hay thông tin trả tiền.|Preisnan ta den VND simulá (# VND = # fiches); no ta puntra number di karchi ni dato di pago.
+Hạn mức không vượt # triệu đ một ngày và # triệu đ một tháng.|Límitenan no por pasa # mion VND pa dia i # mion VND pa luna.
 `);

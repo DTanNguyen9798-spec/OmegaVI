@@ -2829,4 +2829,48 @@ Cam kết ván tới|下一局承诺值
 Không chép được|无法复制
 Máy này đã có hai tài khoản bị khóa vì bào khuyến mãi, nên không nhận được khuyến mãi.|此设备已有两个账户因滥用优惠被锁定，因此无法领取优惠。
 Bản này đang tắt xác minh số điện thoại.|此版本已关闭手机号验证。
+Nội dung chỉ có tên, không có mã lệnh nạp.|转账附言只有姓名，没有充值订单码。
+Mã lệnh không đúng hoặc không còn. Cần xem tay.|订单码错误或已失效，需要人工查看。
+Có mã lệnh nhưng nội dung còn chữ khác. Cần xem tay.|附言中有订单码，但还有其他文字，需要人工查看。
+Lệnh nạp này đã hủy.|此充值订单已取消。
+Lệnh nạp này đã hết hạn.|此充值订单已过期。
+Lệnh nạp này đã có tiền về rồi.|此充值订单的款项已经到账。
+Sai số tiền, hoặc sai tài khoản nhận so với lệnh.|金额错误，或收款账户与订单不符。
+Người chuyển không phải người lập lệnh.|转账人不是下单人。
+Chờ chuyển tiền|等待转账
+Hết hạn|已过期
+Khi rút, # đ cho # chip.|提现时，每 # 越南盾兑 # 筹码。
+Mỗi lần từ # đ đến # đ giả lập|每次充值 # 至 # 越南盾（模拟）
+# đ · # chip|# 越南盾 · # 筹码
+Từ # đ giả lập|# 越南盾起（模拟）
+Tổng nạp giả lập: # đ|累计充值（模拟）：# 越南盾
+đ|越南盾
+Chưa thấy tiền về. Chuyển đúng số tiền, đúng tài khoản và ghi đúng mã dưới đây.|尚未收到款项。请向正确账户转入准确金额，并填写下面的代码。
+Đã có tiền về nhưng không khớp đủ. Quản trị sẽ xem tay.|款项已到账但未完全匹配，管理员会人工查看。
+Đã cộng chip vào ví.|筹码已加入您的钱包。
+Lệnh này đã hủy. Nếu đã chuyển tiền, hãy hỏi hỗ trợ.|此订单已取消。如已转账，请联系客服。
+Lệnh này đã hết hạn. Nếu đã chuyển tiền, hãy hỏi hỗ trợ.|此订单已过期。如已转账，请联系客服。
+Giao dịch này bị từ chối.|此交易被拒绝。
+Số tài khoản giả lập|模拟账号
+Số tiền (đ)|金额（越南盾）
+Nội dung chuyển khoản (mã lệnh)|转账附言（订单码）
+Lệnh vẫn chờ. Mở lại ở mục Giao dịch nạp.|订单仍在等待中。可在“充值记录”中重新打开。
+Đã hủy lệnh nạp.|充值订单已取消。
+Lệnh này đã lập từ trước.|此订单此前已创建。
+Đã lập lệnh nạp. Chuyển đúng mã để chip về.|充值订单已创建。请按准确代码转账以获得筹码。
+Chuyển khoản không có mã lệnh|无订单码的转账
+Ghi đúng mã, không thêm chữ nào. Sai số tiền hoặc sai tài khoản thì lệnh phải chờ quản trị xem tay.|请准确填写代码，不要添加任何文字。金额或账户错误时，订单需等待管理员人工查看。
+Trở về|返回
+Hủy lệnh nạp|取消充值订单
+Bỏ dấu thì tên của bạn trùng với tên khác. Nội dung chuyển khoản do máy chủ đặt, không cần gõ tên.|去掉声调后，您的姓名与其他姓名重复。转账附言由服务器设定，无需输入姓名。
+Chưa có ngân hàng nào đang bật.|目前没有启用的银行。
+Số tiền (đ giả lập)|金额（模拟越南盾）
+Không có lệnh nạp này.|没有此充值订单。
+Số tiền từ # đ đến # đ giả lập.|金额须为 # 至 # 越南盾（模拟）。
+Nội dung có dãy số dài giống số tài khoản hay số điện thoại. Hãy xóa dãy số đó, chỉ ghi mã lệnh hoặc tên tài khoản.|附言中有类似账号或电话号码的长串数字。请删除，只填写订单码或账户名。
+Số tiền không hợp lệ.|金额无效。
+Ngân hàng này đang tạm tắt. Chọn ngân hàng khác.|该银行暂时关闭，请选择其他银行。
+Lệnh này không còn chờ chuyển tiền.|此订单已不在等待转账状态。
+Giá là đồng giả lập (# đ = # chip), không hỏi số thẻ hay thông tin trả tiền.|价格为模拟越南盾（# 越南盾 = # 筹码），不会要求银行卡号或支付信息。
+Hạn mức không vượt # triệu đ một ngày và # triệu đ một tháng.|限额不得超过每天 # 百万越南盾和每月 # 百万越南盾。
 `);

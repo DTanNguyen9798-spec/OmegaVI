@@ -2829,4 +2829,48 @@ Cam kết ván tới|다음 판의 커밋 값
 Không chép được|복사하지 못했습니다
 Máy này đã có hai tài khoản bị khóa vì bào khuyến mãi, nên không nhận được khuyến mãi.|이 기기에서 두 계정이 프로모션 악용으로 잠겨 프로모션을 받을 수 없습니다.
 Bản này đang tắt xác minh số điện thoại.|이 버전에서는 전화번호 인증이 꺼져 있습니다.
+Nội dung chỉ có tên, không có mã lệnh nạp.|이체 메모에 이름만 있고 입금 주문 코드가 없습니다.
+Mã lệnh không đúng hoặc không còn. Cần xem tay.|주문 코드가 틀렸거나 더 이상 유효하지 않습니다. 수동 확인이 필요합니다.
+Có mã lệnh nhưng nội dung còn chữ khác. Cần xem tay.|메모에 주문 코드와 다른 글자가 함께 있습니다. 수동 확인이 필요합니다.
+Lệnh nạp này đã hủy.|이 입금 주문은 취소되었습니다.
+Lệnh nạp này đã hết hạn.|이 입금 주문은 만료되었습니다.
+Lệnh nạp này đã có tiền về rồi.|이 입금 주문의 돈은 이미 도착했습니다.
+Sai số tiền, hoặc sai tài khoản nhận so với lệnh.|금액이 틀렸거나 수취 계좌가 주문과 다릅니다.
+Người chuyển không phải người lập lệnh.|송금인이 주문한 사람이 아닙니다.
+Chờ chuyển tiền|이체 대기
+Hết hạn|만료됨
+Khi rút, # đ cho # chip.|출금 시 # 동당 # 칩입니다.
+Mỗi lần từ # đ đến # đ giả lập|1회 입금 # 동 ~ # 동 (모의)
+# đ · # chip|# 동 · # 칩
+Từ # đ giả lập|# 동부터 (모의)
+Tổng nạp giả lập: # đ|총 입금액 (모의): # 동
+đ|동
+Chưa thấy tiền về. Chuyển đúng số tiền, đúng tài khoản và ghi đúng mã dưới đây.|아직 돈이 도착하지 않았습니다. 정확한 계좌로 정확한 금액을 보내고 아래 코드를 적으세요.
+Đã có tiền về nhưng không khớp đủ. Quản trị sẽ xem tay.|돈이 도착했지만 완전히 일치하지 않습니다. 관리자가 직접 확인합니다.
+Đã cộng chip vào ví.|칩이 지갑에 추가되었습니다.
+Lệnh này đã hủy. Nếu đã chuyển tiền, hãy hỏi hỗ trợ.|이 주문은 취소되었습니다. 이미 이체했다면 고객 지원에 문의하세요.
+Lệnh này đã hết hạn. Nếu đã chuyển tiền, hãy hỏi hỗ trợ.|이 주문은 만료되었습니다. 이미 이체했다면 고객 지원에 문의하세요.
+Giao dịch này bị từ chối.|이 거래는 거절되었습니다.
+Số tài khoản giả lập|모의 계좌 번호
+Số tiền (đ)|금액 (동)
+Nội dung chuyển khoản (mã lệnh)|이체 메모 (주문 코드)
+Lệnh vẫn chờ. Mở lại ở mục Giao dịch nạp.|주문이 아직 대기 중입니다. 입금 내역에서 다시 여세요.
+Đã hủy lệnh nạp.|입금 주문을 취소했습니다.
+Lệnh này đã lập từ trước.|이 주문은 이미 만들어졌습니다.
+Đã lập lệnh nạp. Chuyển đúng mã để chip về.|입금 주문을 만들었습니다. 정확한 코드로 이체하면 칩이 들어옵니다.
+Chuyển khoản không có mã lệnh|주문 코드 없는 이체
+Ghi đúng mã, không thêm chữ nào. Sai số tiền hoặc sai tài khoản thì lệnh phải chờ quản trị xem tay.|다른 글자 없이 코드를 정확히 적으세요. 금액이나 계좌가 틀리면 주문은 관리자 수동 확인을 기다립니다.
+Trở về|뒤로
+Hủy lệnh nạp|입금 주문 취소
+Bỏ dấu thì tên của bạn trùng với tên khác. Nội dung chuyển khoản do máy chủ đặt, không cần gõ tên.|성조 표시를 빼면 당신의 이름이 다른 이름과 겹칩니다. 이체 메모는 서버가 정하므로 이름을 입력할 필요가 없습니다.
+Chưa có ngân hàng nào đang bật.|현재 이용 가능한 은행이 없습니다.
+Số tiền (đ giả lập)|금액 (모의 동)
+Không có lệnh nạp này.|해당 입금 주문이 없습니다.
+Số tiền từ # đ đến # đ giả lập.|금액은 # 동 ~ # 동 (모의)입니다.
+Nội dung có dãy số dài giống số tài khoản hay số điện thoại. Hãy xóa dãy số đó, chỉ ghi mã lệnh hoặc tên tài khoản.|메모에 계좌 번호나 전화번호 같은 긴 숫자가 있습니다. 지우고 주문 코드나 계정 이름만 적으세요.
+Số tiền không hợp lệ.|금액이 올바르지 않습니다.
+Ngân hàng này đang tạm tắt. Chọn ngân hàng khác.|이 은행은 일시 중단되었습니다. 다른 은행을 선택하세요.
+Lệnh này không còn chờ chuyển tiền.|이 주문은 더 이상 이체 대기 상태가 아닙니다.
+Giá là đồng giả lập (# đ = # chip), không hỏi số thẻ hay thông tin trả tiền.|가격은 모의 동입니다 (# 동 = # 칩). 카드 번호나 결제 정보는 묻지 않습니다.
+Hạn mức không vượt # triệu đ một ngày và # triệu đ một tháng.|한도는 하루 # 백만 동, 한 달 # 백만 동을 넘을 수 없습니다.
 `);
