@@ -37,6 +37,7 @@ Sebelum masuk lobi, situs menanyakan apakah Anda sudah 18 tahun. Ini pernyataan 
 - Di Casino Live, server mengundi hasil dan memegang chip di meja. Jika ronde terputus, chip taruhan dikembalikan.
 ~- Di permainan lain, tergantung pengaturan server, hasil diundi acak di browser Anda lalu dikirim ke server untuk disimpan (server tidak dapat memastikan tiap ronde itu), atau diundi oleh server.
 - Admin dapat mengubah tingkat pembayaran beberapa permainan. Angkanya berlaku untuk semua pemain permainan itu. Itu rata-rata dari sangat banyak ronde, bukan janji untuk ronde berikutnya.
+^- Pengecualian di versi DEV: sebuah akun dapat memiliki tingkat pembayaran sendiri, dan pemain yang sedang memakai promosi deposit dapat memiliki tingkat pembayaran berbeda di banyak permainan. Tingkat Anda yang sebenarnya tampil tepat di bawah aturan permainan.
 - Banyak permainan memiliki lawan yang dikendalikan komputer.
 ## 6. Acara dan kode hadiah
 Setiap acara dapat memiliki jadwal, syarat, batas per orang, dan kuota sendiri yang tertulis pada acara itu. Jika kuota habis atau lewat waktu, tidak bisa diklaim lagi.

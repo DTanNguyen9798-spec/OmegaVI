@@ -479,7 +479,7 @@ function taoChoi({ store, skTien, Err, player, mine, putW, countPlays, publicCfg
     const treo = g?.treo; if (treo) them = treo.them;
     const tile = viec === 'mo' ? /*{DEV*/mucNguoi?.(store, cfg, p.id, tro) ?? /*LIVE:}*/cfg.tile?.[tro] : g.tile;
     const muc = viec === 'mo' ? mucHu(tro, cfg, tile) : g.hu;
-    if (viec === 'mo' && (('tile' in cuoc && cuoc.tile !== (tile ?? null)) || khacHu(cuoc, muc))) loi(400, 'Tỉ lệ trả vừa đổi. Đóng trò rồi mở lại để xem mức mới.');
+    if (viec === 'mo' && (('tile' in cuoc && cuoc.tile !== (tile ?? null)) || khacHu(cuoc, muc))) loi(400, 'Tỉ lệ trả vừa đổi. Đóng trò rồi mở lại để xem mức mới.'/*{DEV*/, { doiMuc: true }/*LIVE:}*/);
     if (!treo && w.chip < them) loi(400, 'Không đủ chip.', { thieu: true }); // treo: chip thang luon nhieu hon cuoc them
     const khongMo = viec === 'mo' && luat.mo.loi?.(cuoc, w.chip); if (khongMo) loi(400, khongMo);
     // Gioi han phai con cho cho buoc sau. Chi xet roi tra lai: so da cuoc trong ngay chi ghi phan that su dat. Xet truoc khi ghi muc dat that de cau bao ghi dung so da cuoc
@@ -503,7 +503,7 @@ function taoChoi({ store, skTien, Err, player, mine, putW, countPlays, publicCfg
     if (epTu) { s = g.sap = { id: null, kb: 'epbai', q: [] }; w.devBu = (w.devBu || 0) - tongDat(luat, g); q("UPDATE choi_van SET kb = 'epbai' WHERE pid = ? AND tro = ? AND kb IS NULL AND json_extract(kq, '$.live.van') = ?").run(p.id, tro, g.van); }
     if (chon) s.q.unshift(...chon.q);
 /*LIVE:}*/    // Hat cam ket luc mo van, giu trong g (chi may chu thay) toi khi van xong
-    const st = viec === 'mo' ? cb?.lay(p.id, tro, cuoc, { tile: tile ?? null, hu: muc ?? null }) : g.cb, goc = soCua(st);
+    const st = viec === 'mo' ? cb?.lay(p.id, tro, cuoc, { tile: tile ?? null, hu: muc ?? null/*{DEV*/, ...(tile !== cfg.tile?.[tro] && { rieng: true })/*LIVE:}*/ }) : g.cb, goc = soCua(st);
 /*{DEV*/    let canThiep = !!g?.canThiep; // quan tri ngoi ghe may danh thay: van bi ep, du bai chia ngau nhien
 /*LIVE:}*/    const r = bocSo(/*{DEV*/cuDev && s ? s.q : /*LIVE:}*/[], goc), may = ngheMay(p.id, tro), nguoi = may.di;
     if (treo) ({ g, back } = treo);
@@ -592,7 +592,7 @@ function taoChoi({ store, skTien, Err, player, mine, putW, countPlays, publicCfg
       if (cu && !cu.done && !cu.may) loi(400, 'Còn ván đang dở, chơi nốt đã.'); // me cu do trinh duyet giu
       theoCa(tro, cfg, () => {
         const muc = L(`(h => h ? { n: h.n, x: h.x } : null)(TILE.hu[${JSON.stringify(tro)}])`);
-        if (JSON.stringify([cuoc.ti, cuoc.hu]) !== JSON.stringify([L('luLoai().map(luChet)'), muc])) loi(400, 'Tỉ lệ trả vừa đổi. Đóng trò rồi mở lại để xem mức mới.');
+        if (JSON.stringify([cuoc.ti, cuoc.hu]) !== JSON.stringify([L('luLoai().map(luChet)'), muc])) loi(400, 'Tỉ lệ trả vừa đổi. Đóng trò rồi mở lại để xem mức mới.'/*{DEV*/, { doiMuc: true }/*LIVE:}*/);
         // Hu rut tren tong dat cua ca me: muc hu doi giua me thi phai keo luoi truoc, khong cho van cu huong muc moi
         if (g.me && JSON.stringify(g.me.hu ?? null) !== JSON.stringify(muc)) loi(400, 'Nổ hũ vừa đổi. Kéo lưới, đóng trò rồi mở lại.');
         const me = g.me || caMe();
@@ -668,10 +668,10 @@ function taoChoi({ store, skTien, Err, player, mine, putW, countPlays, publicCfg
     const w = mine(c), truoc = w.played, vi0 = JSON.parse(p.w), tile = /*{DEV*/mucNguoi?.(store, cfg, p.id, tro) ?? /*LIVE:}*/cfg.tile?.[tro];
     kiemMuc(p.id, tro, cuoc, cfg);
     const muc = mucHu(tro, cfg, tile);
-    if (('tile' in cuoc && cuoc.tile !== (tile ?? null)) || khacHu(cuoc, muc)) loi(400, 'Tỉ lệ trả vừa đổi. Đóng trò rồi mở lại để xem mức mới.');
+    if (('tile' in cuoc && cuoc.tile !== (tile ?? null)) || khacHu(cuoc, muc)) loi(400, 'Tỉ lệ trả vừa đổi. Đóng trò rồi mở lại để xem mức mới.'/*{DEV*/, { doiMuc: true }/*LIVE:}*/);
     if (w.chip < dat) loi(400, 'Không đủ chip.', { thieu: true });
     chan(p.id, dat);
-    const /*{DEV*/s = sap(tro, p.id, cuoc), st/*LIVE:st}*/ = cb?.lay(p.id, tro, cuoc, { tile: tile ?? null, hu: muc }), goc = soCua(st);
+    const /*{DEV*/s = sap(tro, p.id, cuoc), st/*LIVE:st}*/ = cb?.lay(p.id, tro, cuoc, { tile: tile ?? null, hu: muc/*{DEV*/, ...(tile !== cfg.tile?.[tro] && { rieng: true })/*LIVE:}*/ }), goc = soCua(st);
     const [kq, tra] = voiNguon(goc, () => { const kq = luat.rut(bocSo(/*{DEV*/s ? [...s.q] : [], goc), s?.bai, cuoc/*LIVE:[], goc), undefined, cuoc}*/, tile); return [kq, luat.tra(cuoc, kq, tile)]; }, true);
     /*{DEV*/const hu = s ? 0 : /*LIVE:const hu = }*/rutHu(tro, muc, dat, tra, goc);
     w.chip += tra + hu - dat;

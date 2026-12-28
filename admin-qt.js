@@ -74,13 +74,19 @@ const QT = (() => {
       <h3>Lịch sử đổi</h3>${table(['Lúc', 'Trò', 'Đổi', 'Ai, lý do'], tl.lichsu.map(h => `<tr><td class="nw">${when(h.at)}</td><td>${esc(gameName(h.tro))}</td><td>${muc(h.truoc)} → <b>${muc(h.sau)}</b></td><td>${esc(h.ai)}<small>${esc(h.lydo)}</small></td></tr>`), 'Chưa đổi lần nào, mọi trò đang chạy mức mặc định.')}`;
   };
 /*{DEV*/let km = null; // khuyen mai giam ti le tra (dev/kmtile.js), chi ban DEV
-  const kmHtml = () => `<h3>Khuyến mãi nạp: giảm tỉ lệ trả</h3><p class="luu-y">Chỉ áp cho người chơi đang nhận khuyến mãi nạp, không áp cho mọi người. Điểm dương làm tỉ lệ trả của người đó giảm đúng số điểm, điểm âm thì tăng. Người đó thấy tỉ lệ thật của mình ngay dưới luật trò. Không áp cho bàn cá và Casino Live.</p>
+  const tile0 = pages.tile; pages.tile = async () => (await tile0()).replace('không theo người, số dư hay thắng thua.', s => s + (km ? ' Ngoại lệ ở bản DEV: tài khoản có tỉ lệ trả riêng, và người đang nhận khuyến mãi nạp khi bật giảm tỉ lệ trả, hai mục ở cuối trang này.' : ''));
+  const kmDoi = d => d > 0 ? `giảm ${num(d)} điểm` : d < 0 ? `tăng ${num(-d)} điểm` : 'không đổi';
+  const kmKhong = r => [...r.khong, ...r.bang.filter(x => !x.giam).map(x => x.tro)].map(id => esc(gameName(id))).join(', '); // khong co mot muc co dinh, hoac da cham san, tran
+  // Tro doi khac so diem da dat: lam tron luoi 0,5 hoac cham san, tran
+  const kmBangHtml = r => `<p><b>Không đổi tỉ lệ ở:</b> ${kmKhong(r)}, và mọi bàn Casino Live.</p>${table(['Trò', 'Tỉ lệ chung', 'Khi nhận khuyến mãi', 'Thật sự'], r.bang.filter(x => x.giam).map(x => `<tr><td><b>${esc(gameName(x.tro))}</b></td><td>${num(x.chung)}%</td><td>${num(x.moi)}%</td><td>${kmDoi(x.giam)}</td></tr>`), 'Điểm đang là 0, không trò nào đổi.')}`;
+  const kmHtml = () => `<h3>Khuyến mãi nạp: giảm tỉ lệ trả</h3><p class="luu-y">Chỉ áp cho người chơi đang nhận khuyến mãi nạp, không áp cho mọi người. Điểm dương làm giảm tỉ lệ trả của người đó, điểm âm thì tăng. Số giảm thật có thể khác số điểm đã đặt: mức mới làm tròn về bước 0,5 và không xuống dưới ${num(km.san)}%. Người có tỉ lệ riêng thì tính từ tỉ lệ riêng đó. Người đó thấy tỉ lệ thật của mình ngay dưới luật trò.</p>
+    <details><summary>${km.kmTile.bat ? 'Đang bật' : 'Đang tắt'}, ${num(km.kmTile.diem)} điểm: từng trò đổi bao nhiêu, trò nào không đổi</summary>${kmBangHtml(km)}</details>
     <form class="loc" data-kmform><label><input type="checkbox" name="bat" ${km.kmTile.bat ? 'checked' : ''}> Bật</label><label>Điểm (từ ${-km.gioiHan.max} đến ${km.gioiHan.max})<input name="diem" type="number" min="${-km.gioiHan.max}" max="${km.gioiHan.max}" step="${km.gioiHan.buoc}" value="${km.kmTile.diem}" required></label><button type="button" data-qt="kmxem">Xem lại và lưu</button></form>${tkHtml()}`;
   // Ti le rieng tung tai khoan (chi cho tro co muc co dinh): dat ma tai khoan, tro, muc; de trong thi tra ve muc chung
   const tkHtml = () => `<h3>Tỉ lệ trả riêng từng tài khoản</h3><p class="luu-y">Chỉ chỉnh được trò có một mức cố định. Để trống mức để trả về tỉ lệ chung của trò. Tài khoản có tỉ lệ riêng thấy tỉ lệ thật của mình ngay dưới luật trò.</p>
     <form class="loc" data-tkform><label>Mã tài khoản<input name="pid" type="number" min="1" step="1" required></label><label>Trò<select name="tro">${Object.keys(km.tk.mac).filter(id => km.tk.mac[id] != null).map(id => `<option value="${id}">${esc(gameName(id))}</option>`).join('')}</select></label><label>Mức (85 đến 99, lẻ 0,5)<input name="muc" type="number" min="85" max="99" step="0.5" placeholder="Theo tỉ lệ chung"></label><button type="button" data-qt="tkxem">Xem lại và lưu</button></form>
     ${table(['Tài khoản', 'Trò', 'Mức riêng'], km.tk.tk.map(x => `<tr><td>#${x.pid}</td><td>${esc(gameName(x.tro))}</td><td>${muc(x.muc)}</td></tr>`), 'Chưa tài khoản nào có mức riêng.')}`;
-  document.addEventListener('click', e => {
+  document.addEventListener('click', async e => {
     const t = e.target.closest('[data-qt="tkxem"]'); if (t) {
       const f = t.closest('form'); if (!f.reportValidity()) return;
       const pid = +f.elements.pid.value, tro = f.elements.tro.value, muc = f.elements.muc.value === '' ? null : +f.elements.muc.value;
@@ -92,7 +98,8 @@ const QT = (() => {
     const f = b.closest('form'); if (!f.reportValidity()) return;
     const bat = f.elements.bat.checked, diem = +f.elements.diem.value, cu = km.kmTile;
     if (bat === cu.bat && diem === cu.diem) return note('Mức mới giống mức đang chạy.', true);
-    mo(`<h2>Lưu khuyến mãi giảm tỉ lệ trả</h2><p>${bat ? `Bật: người đang nhận khuyến mãi nạp có tỉ lệ trả giảm ${num(diem)} điểm. Người khác không đổi.` : 'Tắt: không ai bị giảm.'}</p><form id="kmf">${lyDo}<div class="acts"><button type="button" data-close>Hủy</button><button class="main">Lưu</button></div></form>`);
+    let r = null; if (bat) try { r = await api('qt/kmtile?diem=' + diem); } catch (x) { return note(x.message, true); }
+    mo(`<h2>Lưu khuyến mãi giảm tỉ lệ trả</h2>${bat ? `<p>Bật ${num(diem)} điểm: chỉ người đang nhận khuyến mãi nạp bị đổi tỉ lệ trả, như bảng dưới. Người khác không đổi.</p>${kmBangHtml(r)}` : '<p>Tắt: không ai bị đổi tỉ lệ trả vì khuyến mãi.</p>'}<form id="kmf">${lyDo}<div class="acts"><button type="button" data-close>Hủy</button><button class="main">Lưu</button></div></form>`);
     gui($('kmf'), 'qt/kmtile', () => ({ bat, diem }), () => { hop.close(); note('Đã lưu khuyến mãi giảm tỉ lệ trả.'); return render(); });
   });
   /*LIVE:}*/  function datMuc(id, v) { // v: chuoi trong o nhap

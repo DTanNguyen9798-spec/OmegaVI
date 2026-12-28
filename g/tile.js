@@ -202,7 +202,7 @@ const TILE = (() => {
     }
     const e = luat.at(-1) || body.querySelector('.pays') || body.querySelector('.msg');
     if (!e || body.querySelector('.tile-chu') || ca[id]) return; // ca chinh rieng: luat cua tro ban ca tu ghi theo tung loai
-    /*{DEV*/if (typeof CFG !== 'undefined' && CFG.kmTile?.tile?.[id] !== undefined) return; /*LIVE:}*/const x = document.createElement('p'); x.className = 'rule tile-chu';
+    /*{DEV*/if (kmKhac(id)) return; /*LIVE:}*/const x = document.createElement('p'); x.className = 'rule tile-chu';
     x.textContent = `Tỉ lệ trả về lý thuyết của trò này: khoảng ${vi(p)}%${TRO[id].buoc && !LU_VUNG[id] ? ' mỗi bước' : ''}${hu[id] ? ' (chưa tính hũ)' : ''}. Áp dụng như nhau cho mọi người chơi.${TRO[id].buoc ? '' : ' ' + LE}`;
     e.after(x);
   }
@@ -216,13 +216,29 @@ const TILE = (() => {
     const e = [...body.querySelectorAll('.rule')].at(-1);
     if (e) e.after(x); else body.append(x);
   }
-  /*{DEV*/// Khuyen mai nap giam ti le tra (dev/kmtile.js): nguoi choi thay ti le that cua minh ngay duoi luat, may chu gui kem trong CFG.kmTile
+  /*{DEV*/// Ti le rieng va khuyen mai nap (dev/kmtile.js): may chu gui kem trong CFG.kmTile. Chu phai theo muc cua bang dang hien:
+  // van dang do giu muc luc mo, ke ca khi khuyen mai bat dau hay het giua chung. kmDung: cac muc rieng dang ap vao nay
+  let kmDung = {};
+  const cfgNay = () => typeof CFG !== 'undefined' && CFG || {}, vanDo = id => { const g = w.live?.[id]; return g && !g.done && (TRO[id]?.buoc || g.may && g.van) ? g : null; };
+  // Tro nay dang co muc khac muc chung (van dang do, bang dang hien, hoac van sap mo)
+  function kmKhac(id) {
+    if (!TRO[id] || laCa(id)) return false;
+    const g = vanDo(id), c = cfgNay(); return c.kmTile?.tile?.[id] !== undefined || (g ? g.tile !== c.tile?.[id] : kmDung[id] !== undefined);
+  }
   function vietKm(id) {
-    const k = typeof CFG !== 'undefined' ? CFG.kmTile : null, e = k?.tile?.[id]; if (e === undefined || laCa(id)) return;
-    const body = $('body'); if (!body?.querySelectorAll || body.querySelector('.km-chu')) return;
-    const c = k.chung?.[id], ly = k.diem ? (k.diem > 0 ? `giảm ${vi(Math.abs(k.diem))} điểm vì bạn đang nhận khuyến mãi nạp` : `tăng ${vi(Math.abs(k.diem))} điểm vì bạn đang nhận khuyến mãi nạp`) : '';
-    const x = document.createElement('p'); x.className = 'rule km-chu';
-    x.textContent = `Tỉ lệ trả thật của bạn ở trò này: khoảng ${vi(e)}%${c == null ? '' : `, tỉ lệ chung của trò là ${vi(c)}%`}${ly ? ` (${ly})` : ''}. Chỉ áp cho tài khoản của bạn.`;
+    const body = $('body'); if (!body?.querySelectorAll || body.querySelector('.km-chu') || !kmKhac(id)) return;
+    const c = cfgNay(), k = c.kmTile, e = k?.tile?.[id], g = vanDo(id), chung = c.tile?.[id] ?? k?.chung?.[id] ?? TRO[id].macDinh, moi = TRO[id].buoc ? ' mỗi bước' : '', cau = [];
+    if (g) {
+      const p = g.tile ?? TRO[id].macDinh ?? (c.tile?.[id] === undefined ? chung : undefined); // van khong ghi muc = mac dinh cua tro
+      cau.push(p === undefined ? 'Ván đang dở giữ mức trả mặc định của trò, như lúc mở ván.' : `Ván đang dở giữ tỉ lệ trả lúc mở ván: khoảng ${vi(p)}%${moi}.`);
+      if (e === undefined) cau.push(chung === undefined ? 'Ván sau theo tỉ lệ chung của trò.' : `Ván sau theo tỉ lệ chung của trò: khoảng ${vi(chung)}%${moi}.`);
+      else if (e !== g.tile) cau.push('Ván sau theo tỉ lệ trả của bạn.');
+    } else if (kmDung[id] !== e) cau.push('Tỉ lệ trả vừa đổi. Đóng trò rồi mở lại để xem mức mới.');
+    if (e !== undefined && (g || kmDung[id] === e)) {
+      const d = k.giam?.[id];
+      cau.push(`Tỉ lệ trả thật của bạn ở trò này: khoảng ${vi(e)}%${moi}${chung === undefined ? '' : `, tỉ lệ chung của trò là ${vi(chung)}%`}${d ? ` (${d > 0 ? 'giảm' : 'tăng'} ${vi(Math.abs(d))} điểm vì bạn đang nhận khuyến mãi nạp)` : ''}. Chỉ áp cho tài khoản của bạn.`);
+    }
+    const x = document.createElement('p'); x.className = 'rule km-chu'; x.textContent = cau.join(' ');
     const r = [...body.querySelectorAll('.rule')].at(-1); if (r) r.after(x); else body.append(x);
   }
 /*LIVE:}*/for (const id of moiTro()) if (PLAY[id]) { const ve0 = PLAY[id]; PLAY[id] = (...a) => { const r = ve0(...a); if (TRO[id]) vietLuat(id); vietHu(id);/*{DEV*/ vietKm(id);/*LIVE:}*/ return r; }; }
@@ -255,7 +271,9 @@ const TILE = (() => {
     if (them) setTimeout(() => baoHu(id, them, bet)); // sau khi tro bat dau dien, de tin hu doi dien xong
   };
 
-/*{DEV*/const kmCfg = () => (typeof CFG !== 'undefined' && CFG.kmTile?.tile ? { ...CFG.tile, ...CFG.kmTile.tile } : CFG.tile); // ti le rieng va khuyen mai: may chu gui kem muc that cua nguoi nay
+/*{DEV*/const kmCfg = () => { kmDung = { ...CFG.kmTile?.tile }; return { ...CFG.tile, ...kmDung }; }; // ti le rieng va khuyen mai: may chu gui kem muc that cua nguoi nay. Goi ngay luc ap
+  // Casino Live la ban chung, khong co muc rieng: ve ban Live thi ap lai muc chung (dong ban thi leave() ap lai muc rieng)
+  const kmBoLive = () => { if (Object.keys(kmDung).length) { kmDung = {}; ap(CFG.tile); } };
 /*LIVE:}*/  if (typeof leave === 'function' && typeof applyCfg === 'function') {
     const leave0 = leave, cfg0 = applyCfg;
     leave = () => { leave0(); ap(/*{DEV*/kmCfg() ?? /*LIVE:}*/CFG.tile); };
@@ -265,8 +283,8 @@ const TILE = (() => {
   // ----- Ban chung Casino Live: may chu (live.js) tra bang ban(), giao dien (g/live.js) hien bang heLive() va luatLive() -----
   const ban = (id, b, k) => id === 'longho' ? bnLhBack(b, k.win) : id === 'baccarat' ? bnBacBack(b, k) : id === 'sicbo' ? sbBack(b, k.d)
     : tong(Object.entries(b).map(([c, v]) => id === 'xocdia' ? XD[c][2](tong(k.d)) ? tron(v * XD[c][1]) : 0 : c[0] === 'n' ? +c.slice(1) === k.n ? tron(v * so36) : 0 : tron(v * bnRouMul(c, k.n))));
-  const heLive = (id, k) => { const m = id === 'longho' ? lh : bac; return m && 'x' + String(m[k]).replace('.', ','); };
-  const luatLive = (id, s) => { const phu = id === 'baccarat' ? ' ' + bnLuatPhu(nay[id] === undefined ? undefined : k => `nhận ${heLive(id, k)}`) : ''; if (nay[id] === undefined) return s + phu; const h = x => 'x' + String(x).replace('.', ','), cua = { longho: () => `Rồng, Hổ nhận lại ${h(lh.d)}, Hòa ${h(lh.h)}.`, baccarat: () => `Con nhận lại ${h(bac.p)}, Cái ${h(bac.b)}, Hòa ${h(bac.t)}.`, roulette: () => `Số đơn nhận lại ${h(so36)}. Đỏ/Đen, Chẵn/Lẻ, 1-18/19-36 nhận lại ${h(BN_OUT.red[1])}. Tá và Cột nhận lại ${h(BN_OUT.d1[1])}.` }[id];
+  const heLive = (id, k) => { /*{DEV*/kmBoLive(); /*LIVE:}*/const m = id === 'longho' ? lh : bac; return m && 'x' + String(m[k]).replace('.', ','); };
+  const luatLive = (id, s) => { /*{DEV*/kmBoLive(); /*LIVE:}*/const phu = id === 'baccarat' ? ' ' + bnLuatPhu(nay[id] === undefined ? undefined : k => `nhận ${heLive(id, k)}`) : ''; if (nay[id] === undefined) return s + phu; const h = x => 'x' + String(x).replace('.', ','), cua = { longho: () => `Rồng, Hổ nhận lại ${h(lh.d)}, Hòa ${h(lh.h)}.`, baccarat: () => `Con nhận lại ${h(bac.p)}, Cái ${h(bac.b)}, Hòa ${h(bac.t)}.`, roulette: () => `Số đơn nhận lại ${h(so36)}. Đỏ/Đen, Chẵn/Lẻ, 1-18/19-36 nhận lại ${h(BN_OUT.red[1])}. Tá và Cột nhận lại ${h(BN_OUT.d1[1])}.` }[id];
     return `${cua ? s.replace(/(Rồng, Hổ ăn|Con ăn|Số đơn ăn).*?(12:1|8:1|ăn 2:1)\./, cua) : s}${phu} Tỉ lệ trả về lý thuyết của trò này: khoảng ${vi(nay[id])}%. ${LE}`; };
 
   /*{DEV*/// Muc mac dinh cua tung tro cho ti le khuyen mai (dev/kmtile.js): tro co mot muc chung (lech khong qua 0,5 diem) thi co so; ban ca khong tinh

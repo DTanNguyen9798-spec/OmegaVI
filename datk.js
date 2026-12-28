@@ -31,7 +31,7 @@ const lnMay = (S, Q, ds) => ds.reduce((m, l) => Math.max(m, l * S + (Math.log1p(
 // Ti le tra cao nhat tung ap trong cua so (mac dinh cua muc dang dat, moi lan doi, no hu, phao) cua tro co muc cong bo. Tro dau tri (Tien Len, Phom, Lieng, Xi Dach) khong co: nguoi gioi thang that.
 // tuDong: tro co nut Tu quay, Tu ban (lay tu ma cua tro) hay loat van tu dong (loatGan o mini.js, g/*.js: them tro thi them ma o day, test giu)
 function luatSoi(q, run, tu) {
-  const J = s => JSON.parse(run(`JSON.stringify(${s})`)), cfg = JSON.parse(q('SELECT json FROM config').get().json), tile = cfg.tile || {}, su = {}, R = {};
+  const J = s => JSON.parse(run(`JSON.stringify(${s})`)), cfg = JSON.parse(q('SELECT json FROM config').get().json), tile = cfg.tile || {}, su = {}, R = {}, them_ = {}, nho = new Map();
   const them = (k, v) => (su[k] ||= []).push(v), json = s => JSON.parse(s ?? 'null');
   for (const [k, v] of Object.entries(tile)) them(k, v);
   for (const [k, v] of Object.entries(cfg.phao || {})) them('phao:' + k, v);
@@ -43,14 +43,22 @@ function luatSoi(q, run, tu) {
     let r = Math.max(...goc[id].map(c => c[1]));
     for (const v of su[id] ?? []) if (v !== null) r = Math.max(r, ...J(`(TILE.ap(${JSON.stringify({ [id]: v })}, ${JSON.stringify(id)}), TILE.TRO[${JSON.stringify(id)}].cua())`).map(c => c[1]));
     if (ca[id]) r = Math.max(...ca[id].ds.flatMap(f => [r * 1e6 / f.m, ...su[`ca:${id}:${f.id}`] ?? []].flatMap(c => [c * f.m / 1e6, ...[{}, ...su['phao:' + id] ?? []].map(p => { const { gia, bat } = { ...phao, ...p }; return Math.min(1, c / 1e6 * bat) * f.m / gia; })])));
-    R[id] = r + .001 + Math.max(0, ...(su['hu:' + id] ?? []).map(h => h?.bat ? h.x / h.n : 0)); // .001: bang mo phong va lam tron
+    them_[id] = .001 + Math.max(0, ...(su['hu:' + id] ?? []).map(h => h?.bat ? h.x / h.n : 0)); R[id] = r + them_[id]; // .001: bang mo phong va lam tron
   }
   run('TILE.ap({})');
-  return { R, ca: new Set(Object.keys(ca)), tuDong: new Set(J("[...Object.keys(SL_GAME), ...Object.keys(QY), 'vuontrai', 'poker', 'thabi', ...Object.keys(LU_VUNG)]")) };
+  // Van mo o muc rieng cao hon muc chung (dev/kmtile.js): so voi muc cua chinh van do, khong thi nguoi duoc dat ti le cao bi bao oan
+  const rMuc = (id, v) => {
+    if (R[id] === undefined || typeof v !== 'number') return R[id];
+    const k = id + ':' + v, i = JSON.stringify(id);
+    if (!nho.has(k)) { nho.set(k, Math.max(R[id], them_[id] + Math.max(...J(`(TILE.ap(${JSON.stringify({ [id]: v })}, ${i}), TILE.TRO[${i}].cua())`).map(c => c[1])))); run(`TILE.ap({}, ${i})`); }
+    return nho.get(k);
+  };
+  return { R, rMuc, ca: new Set(Object.keys(ca)), tuDong: new Set(J("[...Object.keys(SL_GAME), ...Object.keys(QY), 'vuontrai', 'poker', 'thabi', ...Object.keys(LU_VUNG)]")) };
 }
 
+// rieng: { ma van: ti le tra cao nhat } cua cac van mo o muc rieng.
 // Mot nguoi. dong: cac dong choi_van xep theo van { van, tro, luc, dat, tra, kb }; live: { tro, luc, dat, tra }; ep: ma cac van co can thiep
-function soiNguoi(dong, live, { R, ca, tuDong }, ep = new Set()) {
+function soiNguoi(dong, live, { R, ca, tuDong }, ep = new Set(), rieng = new Map()) {
   const nhom = new Map(), luc = [], van = [], may = [];
   const cong = (k, d, x, deu) => {
     const g = nhom.get(k) ?? nhom.set(k, { tro: k, n: 0, d: 0, t: 0, max: 0, n1: 0, can: TRAN.map(() => [0, 0, 0, 0]) }).get(k); // can: S, Q theo chip roi S, Q moi van nhu nhau
@@ -58,9 +66,9 @@ function soiNguoi(dong, live, { R, ca, tuDong }, ep = new Set()) {
     TRAN.forEach((tran, i) => { const c = g.can[i], lai = Math.min(x.lai, tran * d), y = lai / d; c[0] += lai; c[1] += lai * lai; if (deu) { c[2] += y; c[3] += y * y; } });
   };
   // Hai Nhip cho dat them sau khi thay vien dau: chia cho tong dat thi lech, chi can theo chip
-  const tinh = (tro, dat, tra) => { if (!(dat > 0) || R[tro] === undefined) return; const x = { tra, lai: tra - R[tro] * dat }, deu = tro !== 'hainhip'; cong(tro, dat, x, deu); cong('', dat, x, deu); };
+  const tinh = (tro, dat, tra, r = R[tro]) => { if (!(dat > 0) || R[tro] === undefined) return; const x = { tra, lai: tra - r * dat }, deu = tro !== 'hainhip'; cong(tro, dat, x, deu); cong('', dat, x, deu); };
   let v = null;
-  const xong = () => { if (!v) return; if (!v.ep && !ep.has(v.van)) tinh(v.tro, v.dat, v.tra); if (!tuDong.has(v.tro)) van.push(v); v = null; };
+  const xong = () => { if (!v) return; if (!v.ep && !ep.has(v.van)) tinh(v.tro, v.dat, v.tra, rieng.get(v.van)); if (!tuDong.has(v.tro)) van.push(v); v = null; };
   for (const x of dong) {
     if (ca.has(x.tro)) { if (x.kb === null && !ep.has(x.van)) tinh(x.tro, x.dat, x.tra); continue; } // ban ca: tung loat dan la mot lan dat
     if (!tuDong.has(x.tro)) luc.push(x.luc);
@@ -95,9 +103,10 @@ function soiNguoi(dong, live, { R, ca, tuDong }, ep = new Set()) {
 const chinhMay = (g, soThu) => { const p = Math.exp(Math.log(soThu * PHEP) - g.ln); return p < NGHI_MAY ? { muc: p < MAY_CAO ? 'cao' : 'vua', p } : null; };
 
 function soiHet(db, run, luc = Date.now()) {
-  const cau = new Map(), q = sql => cau.get(sql) ?? cau.set(sql, db.prepare(sql)).get(sql), tu = luc - CUA_SO * NGAY, luat = luatSoi(q, run, tu), ep = new Map(), may = [], hen = [];
+  const cau = new Map(), q = sql => cau.get(sql) ?? cau.set(sql, db.prepare(sql)).get(sql), tu = luc - CUA_SO * NGAY, luat = luatSoi(q, run, tu), ep = new Map(), rieng = new Map(), may = [], hen = [];
   const co = t => !!q('SELECT 1 FROM sqlite_master WHERE name = ?').get(t), coLive = co('lv_cuoc');
   for (const x of q(`SELECT pid, van FROM choi_van INDEXED BY choi_van_ep WHERE instr(cb, '"ep":true') > 0`).iterate()) (ep.get(x.pid) ?? ep.set(x.pid, new Set()).get(x.pid)).add(x.van);
+  for (const x of q(`SELECT pid, van, tro, json_extract(cb, '$.ap.tile') tile FROM choi_van INDEXED BY choi_van_rieng WHERE instr(cb, '"rieng":true') > 0`).iterate()) { const r = luat.rMuc(x.tro, x.tile); if (r > luat.R[x.tro]) (rieng.get(x.pid) ?? rieng.set(x.pid, new Map()).get(x.pid)).set(x.van, r); }
   // Chi muc choi_van_mb (minhbach.js) du cot: khong mo dong choi_van nang vai KB. Moi nguoi mot cau doc ngan, khong giu anh chup lau
   const doc = q('SELECT van, tro, luc, dat * 1.0 dat, tra * 1.0 tra, kb FROM choi_van INDEXED BY choi_van_mb WHERE pid = ? AND van IS NOT NULL AND luc >= ? ORDER BY van');
   const docLive = coLive && q('SELECT ban, van luc, dat * 1.0 dat, tra * 1.0 tra FROM lv_cuoc WHERE pid = ? AND van >= ? AND tra IS NOT NULL AND hoan = 0');
@@ -105,7 +114,7 @@ function soiHet(db, run, luc = Date.now()) {
   let nguoi = 0, van = 0, soThu = 0;
   for (const { id } of q("SELECT id FROM players WHERE loai = 'nguoi' AND name NOT LIKE 'da\\_xoa\\_%' ESCAPE '\\'").all()) {
     let n = 0; const dem = function* (l) { for (const x of l) { n++; yield x; } };
-    const r = soiNguoi(dem(doc.all(id, tu)), coLive ? dem(loc(docLive.all(id, tu))) : [], luat, ep.get(id)); // all() nhanh hon iterate() gan nua
+    const r = soiNguoi(dem(doc.all(id, tu)), coLive ? dem(loc(docLive.all(id, tu))) : [], luat, ep.get(id), rieng.get(id)); // all() nhanh hon iterate() gan nua
     if (n) nguoi++; van += n; soThu += r.thu.length;
     if (r.may.length) may.push({ id, dau: r.may });
     for (const g of r.thu) if (g.ln > 4) hen.push({ id, g }); // duoi 4 thi khong bao gio dat nguong (can it nhat ln(PHEP / NGHI_MAY) = 9)

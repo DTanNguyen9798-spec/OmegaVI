@@ -37,6 +37,7 @@ Voor je de lobby betreedt, vraagt de site of je 18 of ouder bent. Dit is een eig
 - In Casino Live trekt de server de uitslagen en houdt de chips op tafel vast. Wordt een ronde onderbroken, dan worden de inzetten teruggegeven.
 ~- In de andere spellen wordt, afhankelijk van de serverinstelling, de uitslag willekeurig in je browser getrokken en ter opslag naar de server gestuurd (de server kan zulke rondes niet zelf bevestigen), of door de server getrokken.
 - Beheerders kunnen het uitbetalingspercentage van sommige spellen wijzigen. Het geldt voor iedereen die dat spel speelt. Het is een gemiddelde over zeer veel rondes, geen belofte voor de volgende.
+^- Uitzondering in de DEV-versie: een account kan een eigen uitbetalingspercentage hebben, en wie een stortingspromotie gebruikt kan in veel spellen een ander uitbetalingspercentage hebben. Je werkelijke percentage staat direct onder de spelregels.
 - Veel spellen hebben tegenstanders die door de computer worden bestuurd.
 ## 6. Acties en cadeaucodes
 Elke actie kan eigen data, voorwaarden, een limiet per persoon en een aantal plaatsen hebben, vermeld bij de actie zelf. Zijn de plaatsen op of is de termijn voorbij, dan kun je niets meer ophalen.

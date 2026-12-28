@@ -19,7 +19,8 @@ function uocLuong({ n, d, t, dd, tt, dt }) {
 }
 
 // Hai chi muc du cot de khong phai mo dong choi_van (moi dong vai KB): 300.000 van doc het 0,4 giay thay vi hon 5 giay
-const EP = `instr(cb, '"ep":true') > 0`, CHI_MUC = `CREATE INDEX IF NOT EXISTS choi_van_mb ON choi_van(pid, van, tro, luc, dat, tra, kb) WHERE van IS NOT NULL; CREATE INDEX IF NOT EXISTS choi_van_ep ON choi_van(pid, van) WHERE ${EP}`;
+// RIENG: van mo o muc rieng cua nguoi do (ti le rieng, khuyen mai: dev/kmtile.js), khac muc chung luc mo. Khong do chung voi muc cong bo, neu khong dev/caudao.js tuong tro tra lech
+const EP = `instr(cb, '"ep":true') > 0`, RIENG = `instr(cb, '"rieng":true') > 0`, CHI_MUC = `CREATE INDEX IF NOT EXISTS choi_van_mb ON choi_van(pid, van, tro, luc, dat, tra, kb) WHERE van IS NOT NULL; CREATE INDEX IF NOT EXISTS choi_van_ep ON choi_van(pid, van) WHERE ${EP}; CREATE INDEX IF NOT EXISTS choi_van_rieng ON choi_van(pid, van) WHERE ${RIENG}`;
 
 // Van that cua nguoi that tu moc cua tung tro. moc: { tro: ms }, banThem: { ma ban Live rieng: ma tro }
 function doVan(q, moc, banThem) {
@@ -28,9 +29,9 @@ function doVan(q, moc, banThem) {
   const cua = tro => ra[tro] ||= { n: 0, d: 0, t: 0, dd: 0, tt: 0, dt: 0, ai: new Map() }; // ai: pid -> [chip dat, so van co dat]
   const cong = (tro, x) => { const o = cua(tro); for (const k of ['n', 'd', 't', 'dd', 'tt', 'dt']) o[k] += x[k]; return o; };
   const gop = (o, x) => { const a = o.ai.get(x.pid) || [0, 0]; o.ai.set(x.pid, [a[0] + x.d, a[1] + x.n]); };
-  // Van nhieu buoc va me ca gom moi dong cung ma van. Bo van con do, va ca van neu co buoc nao bi ep (kich ban, sap bai, quan tri danh thay)
+  // Van nhieu buoc va me ca gom moi dong cung ma van. Bo van con do, va ca van neu co buoc nao bi ep (kich ban, sap bai, quan tri danh thay) hay mo o muc rieng
   for (const x of q(`WITH ${M}, dang AS (SELECT json_extract(g, '$.van') van FROM choi_do WHERE json_extract(g, '$.van') IS NOT NULL),
-      e AS (SELECT van FROM choi_van INDEXED BY choi_van_ep WHERE ${EP}),
+      e AS (SELECT van FROM choi_van INDEXED BY choi_van_ep WHERE ${EP} UNION ALL SELECT van FROM choi_van INDEXED BY choi_van_rieng WHERE ${RIENG}),
       v AS (SELECT tro, pid, MIN(luc) luc, SUM(dat) d, SUM(tra) t, MAX(kb IS NOT NULL) ep FROM choi_van INDEXED BY choi_van_mb WHERE van IS NOT NULL AND van NOT IN (SELECT van FROM dang) AND van NOT IN (SELECT van FROM e WHERE van IS NOT NULL) AND ${AI} GROUP BY pid, van)
     SELECT v.tro, v.pid, ${TONG} FROM v JOIN m ON m.tro = v.tro WHERE v.luc >= m.luc AND v.ep = 0 AND v.d > 0 GROUP BY v.tro, v.pid`).all(ds)) gop(cong(x.tro, x), x);
   // Casino Live: ca ban chung mot ket qua nen mot van cua ban la MOT quan sat, khong phai moi nguoi mot quan sat

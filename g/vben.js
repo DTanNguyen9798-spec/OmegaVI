@@ -37,6 +37,7 @@ Before you enter the lobby, the site asks whether you are 18 or older. This is s
 - In Casino Live the server draws the results and holds the chips on the table. If a round is interrupted, the chips staked are returned.
 ~- In the other games, depending on how the server is set up, results are drawn at random in your browser and sent to the server for saving (the server cannot itself certify each such round), or are drawn by the server.
 - Administrators can change the payout rate of some games. The rate set applies to everyone playing that game. A payout rate is an average over very many rounds, not a promise about the next one.
+^- Exception in the DEV version: an account may have its own payout rate, and players currently using a deposit promotion may have a different payout rate in many games. You see your actual rate right below the rules of the game.
 - Many games have computer-controlled opponents.
 ## 6. Events and gift codes
 Each event may have its own dates, conditions, limit per person and number of places, stated in the event itself. Once places run out or it expires, it can no longer be claimed.

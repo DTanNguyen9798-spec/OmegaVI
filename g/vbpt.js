@@ -37,6 +37,7 @@ Antes de entrar no saguão, o site pergunta se você tem 18 anos ou mais. É uma
 - No Casino Live, o servidor sorteia os resultados e guarda as fichas na mesa. Se a rodada for interrompida, as fichas apostadas voltam.
 ~- Nos outros jogos, conforme a configuração do servidor, o resultado é sorteado no seu navegador e enviado ao servidor para salvar (o servidor não consegue certificar cada uma dessas rodadas), ou é sorteado pelo servidor.
 - Administradores podem mudar a taxa de retorno de alguns jogos. O valor vale para todos que jogam o mesmo jogo. É a média de muitíssimas rodadas, não uma promessa para a próxima.
+^- Exceção na versão DEV: uma conta pode ter a sua própria taxa de retorno, e quem está usando uma promoção de depósito pode ter uma taxa diferente em muitos jogos. Sua taxa real aparece logo abaixo das regras do jogo.
 - Muitos jogos têm adversários controlados pela máquina.
 ## 6. Eventos e códigos de presente
 Cada evento pode ter datas, condições, limite por pessoa e número de vagas, indicados no próprio evento. Esgotadas as vagas ou o prazo, não se pode mais resgatar.
